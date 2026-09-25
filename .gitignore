@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+out/
+next-env.d.ts
+
+# testing
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# typescript
+*.tsbuildinfo
+
+# local tool state
+.omc/
+.claude/
+.vercel/
+
+# os and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# env
+.env*
+!.env.example
+
+# python
+__pycache__/
+*.pyc

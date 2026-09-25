@@ -1,0 +1,4183 @@
+[block 1]
+---
+document_type: excel_sheet_conversion
+source_workbook: "AI Tokenomics and AI Source Model Cost Analysis Research.xlsx"
+source_sheet: "Infra TCO"
+generated_at_kst: "2026-09-22 10:44:46 +0900"
+batch: 4
+batch_part: "index"
+precision_policy: preserve_raw_numeric_value
+formula_policy: preserve_formula_and_cached_value
+---
+
+[block 2]
+# Infra TCO Batch 4 Index
+
+[block 3]
+Batch 4 산출물의 역할과 Agent 권장 읽기 순서를 제공한다.
+
+[block 4]
+## Files
+
+[block 5]
+| Order | File | Role |
+|---:|---|---|
+| 1 | 05A_infra_tco_structure_summary.md | 기간별 TCO 비교와 시나리오 구조 |
+| 2 | 05B_infra_tco_components.md | 인프라 비용 구성과 용량 산정 블록 |
+| 3 | 05C_infra_tco_formulas.md | 전체 수식 및 참조 관계 |
+| 4 | 05D_infra_tco_cell_ledger.md | 모든 비어 있지 않은 셀의 완전 원장 |
+
+[block 6]
+## Recommended Agent Reading
+
+[block 7]
+KPI와 비교 차트 구성은 5A를 우선 읽는다.
+
+[block 8]
+비용 구성과 용량 상세는 5B를 사용한다.
+
+[block 9]
+파생 지표의 근거는 5C에서 추적한다.
+
+[block 10]
+감사 및 원본 역추적 시 5D를 사용한다.
+
+[block 12]
+---
+
+[block 13]
+document_type: excel_sheet_conversion
+
+[block 14]
+source_workbook: "AI Tokenomics and AI Source Model Cost Analysis Research.xlsx"
+
+[block 15]
+source_sheet: "Infra TCO"
+
+[block 16]
+generated_at_kst: "2026-09-22 10:44:46 +0900"
+
+[block 17]
+batch: 4
+
+[block 18]
+batch_part: "4A"
+
+[block 19]
+precision_policy: preserve_raw_numeric_value
+
+[block 20]
+formula_policy: preserve_formula_and_cached_value
+
+[block 21]
+---
+
+[block 23]
+# Infra TCO 4A: Scenario Structure and Summary Matrices
+
+[block 25]
+Infra TCO 시트의 기간별 TCO 비교와 주요 시나리오 영역을 원본 좌표와 함께 보존한다.
+
+[block 27]
+## 1. Sheet Metadata
+
+[block 29]
+- Used range: `A1:AI98`
+
+[block 30]
+- Non-empty cells: 833
+
+[block 31]
+- Formula cells: 323
+
+[block 32]
+- Merged ranges: 34
+
+[block 33]
+- Charts: 0
+
+[block 34]
+- Images: 0
+
+[block 36]
+## 2. Logical Region Index
+
+[block 38]
+| Region | Source Range |
+
+[block 39]
+|---|---|
+
+[block 40]
+| 1-Year TCO Summary | `A6:K12` |
+
+[block 41]
+| Short-Duration Monthly Comparison | `N5:T12` |
+
+[block 42]
+| 2-Year TCO Summary | `A13:K18` |
+
+[block 43]
+| Longer-Duration Monthly Comparison | `N13:T18` |
+
+[block 44]
+| 3-Year TCO Summary | `A19:K24` |
+
+[block 45]
+| Detailed Cost / Capacity Block A | `B31:T46` |
+
+[block 46]
+| Detailed Cost / Capacity Block B | `B47:AH63` |
+
+[block 47]
+| Detailed Cost / Capacity Block C | `B64:AH80` |
+
+[block 48]
+| API Cost Summary / Supporting Calculations | `B81:AI98` |
+
+[block 50]
+## 3. Summary and Scenario Matrices
+
+[block 52]
+### 1-Year TCO Summary
+
+[block 54]
+- Source range: `A6:K12`
+
+[block 56]
+| Row | A | B | C | D | E | F | G | H | I | J | K |
+
+[block 57]
+|---:|---|---|---|---|---|---|---|---|---|---|---|
+
+[block 58]
+| 6 |  | TCO for 1 years (Around 10bn Token per Month) |  |  |  |  |  |  |  |  |  |
+
+[block 59]
+| 7 | No of Employees (7K) | Use Case Category / Infra | On Premise (Nemotron 3 Super, Llama 4 Scout, qwen3.6) | Hyperscalers (Nemotron 3 Super, Llama 4 Scout, qwen3.6)) | NeoCloud ( (Nemotron 3 Super, Llama 4 Scout, qwen3.6)) | Closed API - Basic | Closed API - Balanced  | Closed API - Flagship | Open API - Basic | Open API - Balanced  | Open API - Flagship |
+
+[block 60]
+| 8 |  | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | =$Q$75 → 581000 | =$Q$40 → 359857.2 | =$Q$55 → 78573.59999999999 | =H43 → 94786.56000000003 | =I43 → 284359.68000000005 | =J43 → 473932.8000000001 | =K43 → 4460.544000000002 | =L43 → 15890.688000000002 | =M43 → 111513.60000000003 |
+
+[block 61]
+| 9 |  | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | =$Q$75 → 581000 | =$Q$40 → 359857.2 | =$Q$55 → 78573.59999999999 | =H44 → 48787.20000000001 | =I44 → 146361.60000000003 | =J44 → 0 | =K44 → 0 | =L44 → 0 | =M44 → 0 |
+
+[block 62]
+| 10 |  | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | =$Q$75 → 581000 | =$Q$40 → 359857.2 | =$Q$55 → 78573.59999999999 | =H45 → - | =I45 → 307929.60000000003 | =J45 → 0 | =K45 → 0 | =L45 → 0 | =M45 → 0 |
+
+[block 63]
+| 11 |  | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | =$Q$75 → 581000 | =$Q$40 → 359857.2 | =$Q$55 → 78573.59999999999 | =H46 → - | =I46 → - | =J46 → 0 | =K46 → 0 | =L46 → 0 | =M46 → 0 |
+
+[block 64]
+| 12 |  | Total | =C10 → 581000 | =D10 → 359857.2 | =E10 → 78573.59999999999 | =F8+F9+G10+H11 → 451503.3600000001 | =SUM(G8:G10)+H11 → 738650.8800000001 | =SUM(H8:H11) → 473932.8000000001 | =I8+I9+J10+K11 → 4460.544000000002 | =SUM(J8:J10)+K11 → 15890.688000000002 | =SUM(K8:K11) → 111513.60000000003 |
+
+[block 66]
+### Short-Duration Monthly Comparison
+
+[block 68]
+- Source range: `N5:T12`
+
+[block 70]
+| Row | N | O | P | Q | R | S | T |
+
+[block 71]
+|---:|---|---|---|---|---|---|---|
+
+[block 72]
+| 5 | No of Employees (7K) |  |  |  |  |  |  |
+
+[block 73]
+| 6 | Use Case Category / Infra | Short Duration 1 Month (500Mn Token per Month) |  |  |  |  |  |
+
+[block 74]
+| 7 |  | On Premise | Hyperscalers | NeoCloud | Native Providers - Basic | Native Providers - Balanced Performance | Native Providers - Flagship |
+
+[block 75]
+| 8 | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | =$W$69 → -- | =(Y38*24)*30 → 19584 | =(((Y55*24)*30)+(AB55*1)) → 3183.4 | =H83 → 0 | =I83 → 0 | =J83 → 0 |
+
+[block 76]
+| 9 | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | =$W$69 → -- | =(Y38*24)*30 → 19584 | =(((Y54*24)*30)+(AB54*1)) → 6855.4 | =H84 → 0 | =I84 → 0 | =J84 → 0 |
+
+[block 77]
+| 10 | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | =$W$69 → -- | =(Y37*24)*30 → 23594.4 | =(((Y54*24)*30)+(AB54*1)) → 6855.4 | =H85 → 0 | =I85 → 0 | =J85 → 0 |
+
+[block 78]
+| 11 | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | - | =(Y37*24)*30 → 23594.4 | =(((Y54*24)*30)+(AB54*1)) → 6855.4 | =H86 → 0 | =I86 → 0 | =J86 → 0 |
+
+[block 79]
+| 12 | Total | =O10 → -- | =P11 → 23594.4 | =Q11 → 6855.4 | =R8+R9+S10+T11 → 0 | =SUM(S8:S10)+T11 → 0 | =SUM(T8:T11) → 0 |
+
+[block 81]
+### 2-Year TCO Summary
+
+[block 83]
+- Source range: `A13:K18`
+
+[block 85]
+| Row | A | B | C | D | E | F | G | H | I | J | K |
+
+[block 86]
+|---:|---|---|---|---|---|---|---|---|---|---|---|
+
+[block 87]
+| 13 | No of Employees (50K) | TCO for 2 years (Around 50bn Token per Month) |  |  |  |  |  |  |  |  |  |
+
+[block 88]
+| 14 |  | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | =$R$75 → 940000 | =$R$40 → 3238714.8000000003 | =$R$55 → 637812 | =H51+F8 → 568719.3600000001 | =I51+G8 → 1706158.08 | =J51+H8 → 473932.8000000001 | =K51+I8 → 4460.544000000002 | =L51+J8 → 15890.688000000002 | =M51+K8 → 111513.60000000003 |
+
+[block 89]
+| 15 |  | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | =$R$75 → 940000 | =$R$40 → 3238714.8000000003 | =$R$55 → 637812 | =H52+F9 → 292723.20000000007 | =I52+G9 → 878169.6000000003 | =J52+H9 → 0 | =K52+I9 → 0 | =L52+J9 → 0 | =M52+K9 → 0 |
+
+[block 90]
+| 16 |  | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | =$R$75 → 940000 | =$R$40 → 3238714.8000000003 | =$R$55 → 637812 | - | =I53+G10 → 1847577.6 | =J53+H10 → 0 |  | =L53+J10 → 0 | =M53+K10 → 0 |
+
+[block 91]
+| 17 |  | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | =$R$75 → 940000 | =$R$40 → 3238714.8000000003 | =$R$55 → 637812 | - | - | =J54+H11 → 0 |  |  | =M54+K11 → 0 |
+
+[block 92]
+| 18 |  | Total | =C16 → 940000 | =D16 → 3238714.8000000003 | =E16 → 637812 | =F14+F15+G16+H17 → 2709020.16 | =SUM(G14:G16)+H17 → 4431905.280000001 | =SUM(H14:H17) → 473932.8000000001 | =I14+I15+J16+K17 → 4460.544000000002 | =SUM(J14:J16)+K17 → 15890.688000000002 | =SUM(K14:K17) → 111513.60000000003 |
+
+[block 94]
+### Longer-Duration Monthly Comparison
+
+[block 96]
+- Source range: `N13:T18`
+
+[block 98]
+| Row | N | O | P | Q | R | S | T |
+
+[block 99]
+|---:|---|---|---|---|---|---|---|
+
+[block 100]
+| 13 | Short Duration 1 Month (3Bn Token per Month) |  |  |  |  |  |  |
+
+[block 101]
+| 14 | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | =$W$69 → -- | =(Y38*24)*30 → 19584 | =(((Y55*24)*30)+(AB55*1)) → 3183.4 | =H67 → 0 | =I67 → 0 | =J67 → 0 |
+
+[block 102]
+| 15 | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | =$W$69 → -- | =(Y38*24)*30 → 19584 | =(((Y54*24)*30)+(AB54*1)) → 6855.4 | =H68 → 0 | =I68 → 0 | =J68 → 0 |
+
+[block 103]
+| 16 | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | =$W$69 → -- | =(Y37*24)*30 → 23594.4 | =(((Y54*24)*30)+(AB54*1)) → 6855.4 | =H69 → 0 | =I69 → 0 | =J69 → 0 |
+
+[block 104]
+| 17 | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | - | =(Y37*24)*30 → 23594.4 | =(((Y54*24)*30)+(AB54*1)) → 6855.4 | =H70 → 0 | =I70 → 0 | =J70 → 0 |
+
+[block 105]
+| 18 | Total | =O16 → -- | =P17 → 23594.4 | =Q17 → 6855.4 | =R14+R15+S16+T17 → 0 | =SUM(S14:S16)+T17 → 0 | =SUM(T14:T17) → 0 |
+
+[block 107]
+### 3-Year TCO Summary
+
+[block 109]
+- Source range: `A19:K24`
+
+[block 111]
+| Row | A | B | C | D | E | F | G | H | I | J | K |
+
+[block 112]
+|---:|---|---|---|---|---|---|---|---|---|---|---|
+
+[block 113]
+| 19 | No of Employees (100K) | TCO for 3 years (Around 100bn Token per Month) |  |  |  |  |  |  |  |  |  |
+
+[block 114]
+| 20 |  | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | =$S$75 → 3062000 | =$S$40 → 7916858.4 | =$S$55 → 2435364 | =H60+F14 → 1990517.7600000002 | =I60+G14 → 5971553.280000001 | =J60+H14 → 473932.8000000001 | =K60+I14 → 4460.544000000002 | =L60+J14 → 15890.688000000002 | =M60+K14 → 1784217.6000000003 |
+
+[block 115]
+| 21 |  | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | =$S$75 → 3062000 | =$S$40 → 7916858.4 | =$S$55 → 2435364 | =H61+F15 → 1024531.2000000003 | =I61+G15 → 3073593.6000000015 | =J61+H15 → 0 | =K61+I15 → 0 | =L61+J15 → 0 | =M61+K15 → 1280664.0000000002 |
+
+[block 116]
+| 22 |  | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | =$S$75 → 3062000 | =$S$40 → 7916858.4 | =$S$55 → 2435364 | - | =I62+G16 → 6466521.6 | =J62+H16 → 0 |  | =L62+J16 → 0 | =M62+K16 → 2566080 |
+
+[block 117]
+| 23 |  | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | =$S$75 → 3062000 | =$S$40 → 7916858.4 | =$S$55 → 2435364 | - | - | =J63+H17 → 0 |  |  | =M63+K17 → 534600 |
+
+[block 118]
+| 24 |  | Total | =C22 → 3062000 | =D22 → 7916858.4 | =E22 → 2435364 | =F20+F21+G22+H23 → 9481570.56 | =SUM(G20:G22)+H23 → 15511668.480000002 | =SUM(H20:H23) → 473932.8000000001 | =I20+I21+J22+K23 → 539060.544 | =SUM(J20:J22)+K23 → 550490.688 | =SUM(K20:K23) → 6165561.600000001 |
+
+[block 120]
+## 4. Merged Ranges
+
+[block 122]
+`H35:I35`, `N19:T19`, `N13:T13`, `K41:M41`, `K40:M40`, `P58:U59`, `P47:AH47`, `B6:K6`, `B58:B59`, `C65:C66`, `D35:E35`, `C41:C42`, `A2:AA2`, `C58:C59`, `P64:AH64`, `P43:U45`, `B49:B50`, `B65:B66`, `P34:S34`, `P31:AH31`, `N6:N7`, `B4:J4`, `D49:G49`, `P77:U80`, `P49:S49`, `D41:G41`, `O6:T6`, `H41:J41`, `B13:K13`, `B41:B42`, `H40:J40`, `C49:C50`, `B19:K19`, `P66:S66`
+
+[block 124]
+## 5. Agent Interpretation Notes
+
+[block 126]
+- 각 표의 `Row`는 원본 Excel 행 번호다.
+
+[block 127]
+- `Formula → Cached Value` 표기는 원본 수식과 저장된 계산 결과를 동시에 나타낸다.
+
+[block 128]
+- 기간, 사용 사례, 인프라 유형을 차원으로 사용하고 TCO 값을 측정값으로 사용할 수 있다.
+
+[block 130]
+---
+
+[block 131]
+document_type: excel_sheet_conversion
+
+[block 132]
+source_workbook: "AI Tokenomics and AI Source Model Cost Analysis Research.xlsx"
+
+[block 133]
+source_sheet: "Infra TCO"
+
+[block 134]
+generated_at_kst: "2026-09-22 10:44:46 +0900"
+
+[block 135]
+batch: 4
+
+[block 136]
+batch_part: "4B"
+
+[block 137]
+precision_policy: preserve_raw_numeric_value
+
+[block 138]
+formula_policy: preserve_formula_and_cached_value
+
+[block 139]
+---
+
+[block 141]
+# Infra TCO 4B: Infrastructure Cost and Capacity Blocks
+
+[block 143]
+인프라 비용 구성, 용량 가정, 연도별 비용 블록을 영역 단위로 보존한다.
+
+[block 145]
+## 1. Dataset Guidance
+
+[block 147]
+- 이 문서는 시트 하단의 비용 구성 및 용량 산정 블록을 원본 배치에 가깝게 제공한다.
+
+[block 148]
+- 넓은 표의 의미 손실을 줄이기 위해 원본 행·열 좌표를 유지한다.
+
+[block 150]
+### Detailed Cost / Capacity Block A
+
+[block 152]
+- Source range: `B31:T46`
+
+[block 154]
+| Row | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q | R | S | T |
+
+[block 155]
+|---:|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+[block 156]
+| 31 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Hyperscalers Calculation |  |  |  |  |
+
+[block 157]
+| 34 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | TCO - Hyperscalers GPU Rent (AWS) |  |  |  |  |
+
+[block 158]
+| 35 |  |  | Closed Source |  |  |  | Open Source |  |  |  |  |  |  |  | Year | 1st Year | 2nd Year | 3rd Year |  |
+
+[block 159]
+| 36 | Model | Model Tier | Input Token Cost (Per Million) | Output Token Cost (Per Million) | Model | Model Tier | Input Token Cost (Per Million) | Output Token Cost (Per Million) |  |  |  |  |  |  | Token Consumption | 10-15bn | 50-80bn  | 150-200bn  |  |
+
+[block 160]
+| 37 | Claude Haiku 4.5 | Basic | 1 | 5 | Llama 3.1 8B, Nemotron 3 Nano, Mistral Small 4 | Basic | 0.1 | 0.2 |  |  |  |  |  |  | p4de.24xlarge 8x A100 80GB SXM<br>80GB | One cluster | 8 Cluster | 13 Cluster |  |
+
+[block 161]
+| 38 | Claude Sonnet 4.6 | Balanced Performance | 3 | 15 | Llama 4 Scout, Nemotron 3 Super, Mistral Large 3 | Balanced Performance | 0.3 | 0.75 |  |  |  |  |  |  | GPU Rent Cost | =((Y36*24)*365) → 358897.2 | =(Q38*8)+Q38 → 3230074.8000000003 | =(Q38*13)+R38 → 7895738.4 |  |
+
+[block 162]
+| 39 | Claude Opus 4.8 | Frontier / Flagship | 5 | 25 | Llama 4 Maverick, Nemotron 3 Ultra, Mistral Medium 3.5 | Frontier / Flagship | 2.5 | 5 |  |  |  |  |  |  | Other Cost | =(Z36*12) → 960 | =(Q39*8)+Q39 → 8640 | =(Q39*13)+R39 → 21120 |  |
+
+[block 163]
+| 40 |  |  |  |  |  |  | Values in US$ |  |  | Values in US$ |  |  |  |  | Total Cost | =SUM(Q38:Q39) → 359857.2 | =SUM(R38:R39) → 3238714.8000000003 | =SUM(S38:S39) → 7916858.4 |  |
+
+[block 164]
+| 41 | Model Tier Capable of | Use Case | Around 10bn Token per Month |  |  |  | Closed Source |  |  | Closed Source |  |  |  |  |  |  |  |  |  |
+
+[block 165]
+| 42 |  |  | Input (in MN) | Output (in MN) | Total |  | Native Providers - Basic | Native Providers - Balanced Performance | Native Providers - Flagship | Native Providers - Basic  | Native Providers - Balanced Performance | Native Providers - Flagship |  |  | Note: TCO is calculated over a three-year period, with costs from previous years rolled forward into subsequent years. |  |  |  |  |
+
+[block 166]
+| 43 | All | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | ='Calculation - AI Tokenomics Sum'!D47 → 11151.36 | ='Calculation - AI Tokenomics Sum'!E47 → 16727.040000000005 | =D43+E43 → 27878.400000000005 | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | =(D43*$D$37)+(E43*$E$37) → 94786.56000000003 | =(D43*$D$38)+(E43*$E$38) → 284359.68000000005 | =(D43*$D$39)+(E43*$E$39) → 473932.8000000001 | =(D43*$H$37)+(E43*$I$37) → 4460.544000000002 | =(D43*$H$38)+(E43*$I$38) → 15890.688000000002 | =(D43*$H$39)+(E43*$I$39) → 111513.60000000003 |  |  | - For 1st year, we have considered having one cluster of p4de.24xlarge 8x A100 80GB SXM 80GB<br>- For 2nd year as the load per month increases to 50-80Bn based on that requirement increased the GPU clusters to 8<br>- For 3rd year as the load per month increases to 150-200Bn based on that requirement increased the GPU clusters to 13 |  |  |  |  |
+
+[block 167]
+| 44 | Balance and Agentic | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | ='Calculation - AI Tokenomics Sum'!D48 → 24393.600000000006 | ='Calculation - AI Tokenomics Sum'!E48 → 4878.720000000002 | =D44+E44 → 29272.320000000007 | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | =(D44*$D$37)+(E44*$E$37) → 48787.20000000001 | =(D44*$D$38)+(E44*$E$38) → 146361.60000000003 |  |  |  |  |  |  |  |  |  |  |  |
+
+[block 168]
+| 45 | Balance and Agentic | Long Reasoning | ='Calculation - AI Tokenomics Sum'!D49 → 45619.200000000004 | ='Calculation - AI Tokenomics Sum'!E49 → 11404.800000000001 | =D45+E45 → 57024.00000000001 | Long Reasoning | - | =(D45*$D$38)+(E45*$E$38) → 307929.60000000003 |  |  |  |  |  |  |  |  |  |  |  |
+
+[block 169]
+| 46 | Agentic | Agentic coding | ='Calculation - AI Tokenomics Sum'!D50 → 5702.400000000001 | ='Calculation - AI Tokenomics Sum'!E50 → 1900.8 | =D46+E46 → 7603.200000000001 | Agentic coding | - | - |  |  |  |  |  |  |  |  |  |  |  |
+
+[block 171]
+### Detailed Cost / Capacity Block B
+
+[block 173]
+- Source range: `B47:AH63`
+
+[block 175]
+| Row | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q | R | S | T | U | V | W | X | Y | Z | AA | AB | AC | AD | AE | AF | AG | AH |
+
+[block 176]
+|---:|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+[block 177]
+| 47 |  |  |  |  | =SUM(F43:F46) → 121777.92000000003 |  |  |  |  |  |  |  |  |  | NeoCloud Calculation |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+
+[block 178]
+| 49 | Model Tier Capable of | Use Case | Around 50bn Token per Month |  |  |  | Closed Source |  |  |  |  |  |  |  | TCO - NeoCloud GPU Rent (CoreWeave) |  |  |  |  | NeoCloud infra | Company | Model Tier | GPU | On-Demand (per hour) | 1-Month Reserved | 1-Year Reserved | Other Cost Per Month |  | Optimistic Planning (75% effective utilization = 2.0B tokens/GPU/month) |  |  |  |  |
+
+[block 179]
+| 50 |  |  | Input (in MN) | Output (in MN) | Total |  | Native Providers - Basic | Native Providers - Balanced Performance |  |  |  |  |  |  | Year | 1st Year | 2nd Year | 3rd Year |  | H100 80GB SXM5 | CoreWeave | Frontier | 1 | 4.76 | 3.57 | 2.21 | 1 |  |  |  |  |  |  |
+
+[block 180]
+| 51 | All | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | ='Calculation - AI Tokenomics Sum'!D55 → 55756.799999999996 | ='Calculation - AI Tokenomics Sum'!E55 → 83635.20000000001 | ='Calculation - AI Tokenomics Sum'!F55 → 139392 | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | =(D51*$D$37)+(E51*$E$37) → 473932.80000000005 | =(D51*$D$38)+(E51*$E$38) → 1421798.4000000001 |  |  |  |  |  |  | Token Consumption | 10-15bn | 50-80bn  | 150-200bn  |  | A100 80GB SXM4 | CoreWeave | Mid | 1 | 2.21 | 1.66 | 1.28 | 1 |  | Monthly Volume | GPUs Needed (Base) | With 20% Buffer | Recommended | Server Count (4-GPU) |
+
+[block 181]
+| 52 | Balance and Agentic | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | ='Calculation - AI Tokenomics Sum'!D56 → 121968.00000000003 | ='Calculation - AI Tokenomics Sum'!E56 → 24393.60000000001 | ='Calculation - AI Tokenomics Sum'!F56 → 146361.60000000003 | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | =(D52*$D$37)+(E52*$E$37) → 243936.00000000006 | =(D52*$D$38)+(E52*$E$38) → 731808.0000000002 |  |  |  |  |  |  | A100 80GB SXM4 | 7 GPUs | 28 GPUs | 90 GPUs |  | H100 SXM5 | Lambda Labs | Frontier | 1 | 2.49 | - | - | 1 |  | 100B | 50 GPUs | 60 GPUs | 58-62 GPUs | 15-16 servers |
+
+[block 182]
+| 53 | Balance and Agentic | Long Reasoning | ='Calculation - AI Tokenomics Sum'!D57 → 228096 | ='Calculation - AI Tokenomics Sum'!E57 → 57024 | ='Calculation - AI Tokenomics Sum'!F57 → 285120 | Long Reasoning | - | =(D53*$D$38)+(E53*$E$38) → 1539648 |  |  |  |  |  |  | GPU Rent Cost | =((AA51*24)*365)*7 → 78489.59999999999 | =(((AA51*24)*365)*28)+Q53 → 392447.99999999994 | =(((AA51*24)*365)*90)+R53 → 1401599.9999999998 |  | A100 SXM4 | Lambda Labs | Mid | 1 | 1.99 | - | - | 1 |  | 120B | 60 GPUs | 72 GPUs | 70-74 GPUs | 18-19 servers |
+
+[block 183]
+| 54 | Agentic | Agentic coding | ='Calculation - AI Tokenomics Sum'!D58 → 42768 | ='Calculation - AI Tokenomics Sum'!E58 → 14256 | ='Calculation - AI Tokenomics Sum'!F58 → 57024 | Agentic coding | - | - |  |  |  |  |  |  | Other Cost | =(AB51*12)*7 → 84 | =(((AB51*24)*365)*28)+Q54 → 245364 | =(((AB51*24)*365)*90)+R54 → 1033764 |  | H100 80GB SXM5 | CoreWeave | Frontier | 2 | =$X$54*Y50 → 9.52 | =$X$54*Z50 → 7.14 | =$X$54*AA50 → 4.42 | 1 |  | 150B | 75 GPUs | 90 GPUs | 88-92 GPUs | 22-23 servers |
+
+[block 184]
+| 55 |  |  |  |  | =SUM(F51:F54) → 627897.6000000001 |  |  |  |  |  |  |  |  |  | Total Cost | =SUM(Q53:Q54) → 78573.59999999999 | =SUM(R53:R54) → 637812 | =SUM(S53:S54) → 2435364 |  | A100 80GB SXM4 | CoreWeave | Mid | 2 | =$X$55*Y51 → 4.42 | =$X$55*Z51 → 3.32 | =$X$55*AA51 → 2.56 | 1 |  | 180B | 90 GPUs | 108 GPUs | 105-110 GPUs | 27-28 servers |
+
+[block 185]
+| 56 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  | H100 80GB SXM5 | CoreWeave | Frontier | 4 | =$X$56*Y50 → 19.04 | =$X$56*Z50 → 14.28 | =$X$56*AA50 → 8.84 | 2 |  | 200B | 100 GPUs | 120 GPUs | 118-122 GPUs | 30-31 servers |
+
+[block 186]
+| 57 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Note: TCO is calculated over a three-year period, with costs from previous years rolled forward into subsequent years. |  |  |  |  | A100 80GB SXM4 | CoreWeave | Mid | 4 | =$X$57*Y51 → 8.84 | =$X$57*Z51 → 6.64 | =$X$57*AA51 → 5.12 | 1 |  | 250B | 125 GPUs | 150 GPUs | 148-152 GPUs | 37-38 servers |
+
+[block 187]
+| 58 | Model Tier Capable of | Use Case | Around 150bn Token per Month |  |  |  | Closed Source |  |  |  |  |  |  |  | - For 1st year, we have considered having 7 cluster of A100 80GB SXM4 (1 GPUs)<br>- For 2nd year as the load per month increases to 50-80Bn based on that required increased the GPU to 28 GPU clusters |  |  |  |  |  |  |  |  |  |  |  |  |  | 300B | 150 GPUs | 180 GPUs | 178-182 GPUs | 45-46 servers |
+
+[block 188]
+| 59 |  |  | Input (in MN) | Output (in MN) | Total |  | Native Providers - Basic | Native Providers - Balanced Performance |  |  |  | Native Providers - Flagship |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+
+[block 189]
+| 60 | All | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | ='Calculation - AI Tokenomics Sum'!D63 → 167270.4 | ='Calculation - AI Tokenomics Sum'!E63 → 250905.60000000006 | ='Calculation - AI Tokenomics Sum'!F63 → 418176.00000000006 | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | =(D60*$D$37)+(E60*$E$37) → 1421798.4000000001 | =(D60*$D$38)+(E60*$E$38) → 4265395.200000001 |  |  |  | =(D60*$H$39)+(E60*$I$39) → 1672704.0000000002 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+
+[block 190]
+| 61 | Balance and Agentic | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | ='Calculation - AI Tokenomics Sum'!D64 → 365904.00000000006 | ='Calculation - AI Tokenomics Sum'!E64 → 73180.80000000003 | ='Calculation - AI Tokenomics Sum'!F64 → 439084.8000000001 | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | =(D61*$D$37)+(E61*$E$37) → 731808.0000000002 | =(D61*$D$38)+(E61*$E$38) → 2195424.000000001 |  |  |  | =(D61*$H$39)+(E61*$I$39) → 1280664.0000000002 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+
+[block 191]
+| 62 | Balance and Agentic | Long Reasoning | ='Calculation - AI Tokenomics Sum'!D65 → 684288 | ='Calculation - AI Tokenomics Sum'!E65 → 171072 | ='Calculation - AI Tokenomics Sum'!F65 → 855360 | Long Reasoning | - | =(D62*$D$38)+(E62*$E$38) → 4618944 |  |  |  | =(D62*$H$39)+(E62*$I$39) → 2566080 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+
+[block 192]
+| 63 | Agentic | Agentic coding | ='Calculation - AI Tokenomics Sum'!D66 → 128304.00000000001 | ='Calculation - AI Tokenomics Sum'!E66 → 42768 | ='Calculation - AI Tokenomics Sum'!F66 → 171072 | Agentic coding | - | - |  |  |  | =(D63*$H$39)+(E63*$I$39) → 534600 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+
+[block 194]
+### Detailed Cost / Capacity Block C
+
+[block 196]
+- Source range: `B64:AH80`
+
+[block 198]
+| Row | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q | R | S | T | U | V | W | X | Y | Z | AA | AB | AC | AD | AE | AF | AG | AH |
+
+[block 199]
+|---:|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+[block 200]
+| 64 |  |  |  |  | =SUM(F60:F63) → 1883692.8000000003 |  |  |  |  |  |  |  |  |  | On-Premisis Infra |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+
+[block 201]
+| 65 | Model Tier Capable of | Use Case | Short Duration 1 Month (3Bn Token per Month) |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+
+[block 202]
+| 66 |  |  | Input | Output | Total |  | Native Providers - Basic | Native Providers - Balanced Performance |  |  |  |  |  |  | TCO - On-Premises  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+
+[block 203]
+| 67 | All | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | ='Calculation - AI Tokenomics Sum'!D71 → 0 | ='Calculation - AI Tokenomics Sum'!E71 → 0 | =D67+E67 → 0 | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | =(D67*$D$37)+(E67*$E$37) → 0 | =(D67*$D$38)+(E67*$E$38) → 0 |  |  |  |  |  |  | Year | 1st Year | 2nd Year | 3rd Year |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+
+[block 204]
+| 68 | Balance and Agentic | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | ='Calculation - AI Tokenomics Sum'!D72 → 0 | ='Calculation - AI Tokenomics Sum'!E72 → 0 | =D68+E68 → 0 | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | =(D68*$D$37)+(E68*$E$37) → 0 | =(D68*$D$39)+(E68*$E$39) → 0 |  |  |  |  |  |  | Token Consumption | 10-20bn | 50-80bn  | 150-200bn  |  |  | Year 1 | Year 2 | Year 3 |  | GPU Requirements for Different Monthly Volumes |  |  |  |  |  |  |  |  |
+
+[block 205]
+| 69 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | No of 4x NVIDIA A100 servers (16 GPUs total): | One cluster | 2 clusters (32 GPUs) | 6 clusters (96 GPUs) |  | Hardware (incl. 25% spares) | 290000 | -- | $58,000 refresh |  | Scaling Table: How Many 4-Server Clusters (16 GPUs each)? |  |  |  |  |  |  |  |  |
+
+[block 206]
+| 70 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Hardware  | 232000 | 232000 | =(Q70*4) → 928000 |  | Infrastructure (space + power) | 79000 | 64000 | 64000 |  | Monthly Volume | Conservative (60% util) | Typical (70% util) | Optimistic (80% util) |  |  |  |  |  |
+
+[block 207]
+| 71 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Infrastructure (space + power) | 79000 | =Q71+W70 → 143000 | =(Q71*4)+R71 → 459000 |  | Software (orchestration, monitoring) | 30000 | 30000 | 30000 |  | 50B tokens | 2 clusters (32 GPUs) | 2 clusters (32 GPUs) | 2 clusters (32 GPUs) |  |  |  |  |  |
+
+[block 208]
+| 72 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Software (orchestration, monitoring) | 30000 | =Q72+W71 → 60000 | =(Q72*4)+R72 → 180000 |  | Personnel (ML infra + DevOps) | 240000 | 250000 | 260000 |  | 100B tokens | 4 clusters (64 GPUs) | 4 clusters (64 GPUs) | 3 clusters (48 GPUs) |  |  |  |  |  |
+
+[block 209]
+| 73 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Personnel (ML infra + DevOps) | 240000 | =Q73+W72 → 490000 | =(Q73*4)+R73 → 1450000 |  | Maintenance | -- | 15000 | 20000 |  | 150B tokens | 6 clusters (96 GPUs) | 6 clusters (96 GPUs) | 5 clusters (80 GPUs) |  |  |  |  |  |
+
+[block 210]
+| 74 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Maintenance | - | 15000 | =R74*3 → 45000 |  | Subtotal | 639000 | 359000 | 432000 |  | 200B tokens | 8 clusters (128 GPUs) | 7 clusters (112 GPUs) | 6 clusters (96 GPUs) |  |  |  |  |  |
+
+[block 211]
+| 75 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Total | =SUM(Q70:Q74) → 581000 | =SUM(R70:R74) → 940000 | =SUM(S70:S74) → 3062000 |  |  |  |  |  |  | 300B tokens | 12 clusters (192 GPUs) | 11 clusters (176 GPUs) | 9 clusters (144 GPUs) |  |  |  |  |  |
+
+[block 212]
+| 76 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | Note: TCO is calculated over a three-year period, with costs from previous years rolled forward into subsequent years. |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+
+[block 213]
+| 77 |  |  |  |  |  |  |  |  |  |  |  |  |  |  | - For 1st year, we have considered having one cluster of 4x NVIDIA A100 servers (16 GPUs total)<br>- For 2nd year as the load per month increases to 50-80Bn based on that requirement increased the GPU clusters to 2<br>- For 3rd year as the load per month increases to 150-200Bn based on that  requirement increased the GPU clusters to 6 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+
+[block 215]
+### API Cost Summary / Supporting Calculations
+
+[block 217]
+- Source range: `B81:AI98`
+
+[block 219]
+| Row | B | C | D | E | F | G | H | I | J | K | L | M | N | O | P | Q | R | S | T | U | V | W | X | Y | Z | AA | AB | AC | AD | AE | AF | AG | AH | AI |
+
+[block 220]
+|---:|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+[block 222]
+---
+
+[block 223]
+document_type: excel_sheet_conversion
+
+[block 224]
+source_workbook: "AI Tokenomics and AI Source Model Cost Analysis Research.xlsx"
+
+[block 225]
+source_sheet: "Infra TCO"
+
+[block 226]
+generated_at_kst: "2026-09-22 10:44:46 +0900"
+
+[block 227]
+batch: 4
+
+[block 228]
+batch_part: "4C"
+
+[block 229]
+precision_policy: preserve_raw_numeric_value
+
+[block 230]
+formula_policy: preserve_formula_and_cached_value
+
+[block 231]
+---
+
+[block 233]
+# Infra TCO 4C: Formula and Dependency Ledger
+
+[block 235]
+Infra TCO의 모든 수식, 계산 결과, 표시 형식 및 참조 관계를 기록한다.
+
+[block 237]
+## 1. Formula Summary
+
+[block 239]
+- Formula count: 323
+
+[block 241]
+| Column | Formula Count |
+
+[block 242]
+|---|---:|
+
+[block 243]
+| `C` | 15 |
+
+[block 244]
+| `D` | 29 |
+
+[block 245]
+| `E` | 29 |
+
+[block 246]
+| `F` | 28 |
+
+[block 247]
+| `G` | 13 |
+
+[block 248]
+| `H` | 23 |
+
+[block 249]
+| `I` | 22 |
+
+[block 250]
+| `J` | 14 |
+
+[block 251]
+| `K` | 16 |
+
+[block 252]
+| `L` | 1 |
+
+[block 253]
+| `M` | 5 |
+
+[block 254]
+| `O` | 12 |
+
+[block 255]
+| `P` | 15 |
+
+[block 256]
+| `Q` | 22 |
+
+[block 257]
+| `R` | 25 |
+
+[block 258]
+| `S` | 27 |
+
+[block 259]
+| `T` | 15 |
+
+[block 260]
+| `Y` | 4 |
+
+[block 261]
+| `Z` | 4 |
+
+[block 262]
+| `AA` | 4 |
+
+[block 264]
+## 2. Formula Ledger
+
+[block 266]
+| Output Cell | Source Row | Formula | Cached Value | Number Format | Dependencies |
+
+[block 267]
+|---|---:|---|---:|---|---|
+
+[block 268]
+| C8 | 8 | =$Q$75 | 581000 | "$"#,##0 | `$Q$75` |
+
+[block 269]
+| D8 | 8 | =$Q$40 | 359857.2 | "$"#,##0_);\\("$"#,##0\\) | `$Q$40` |
+
+[block 270]
+| E8 | 8 | =$Q$55 | 78573.59999999999 | "$"#,##0_);\\("$"#,##0\\) | `$Q$55` |
+
+[block 271]
+| F8 | 8 | =H43 | 94786.56000000003 | "$"#,##0 | `H43` |
+
+[block 272]
+| G8 | 8 | =I43 | 284359.68000000005 | "$"#,##0 | `I43` |
+
+[block 273]
+| H8 | 8 | =J43 | 473932.8000000001 | "$"#,##0 | `J43` |
+
+[block 274]
+| I8 | 8 | =K43 | 4460.544000000002 | "$"#,##0.00 | `K43` |
+
+[block 275]
+| J8 | 8 | =L43 | 15890.688000000002 | "$"#,##0.00 | `L43` |
+
+[block 276]
+| K8 | 8 | =M43 | 111513.60000000003 | "$"#,##0.00 | `M43` |
+
+[block 277]
+| O8 | 8 | =$W$69 | -- | "$"#,##0 | `$W$69` |
+
+[block 278]
+| P8 | 8 | =(Y38*24)*30 | 19584 | "$"#,##0.0_);\\("$"#,##0.0\\) | `Y38` |
+
+[block 279]
+| Q8 | 8 | =(((Y55*24)*30)+(AB55*1)) | 3183.4 | "$"#,##0.00 | `Y55`, `AB55` |
+
+[block 280]
+| R8 | 8 | =H83 | 0 | "$"#,##0 | `H83` |
+
+[block 281]
+| S8 | 8 | =I83 | 0 | "$"#,##0 | `I83` |
+
+[block 282]
+| T8 | 8 | =J83 | 0 | "$"#,##0 | `J83` |
+
+[block 283]
+| C9 | 9 | =$Q$75 | 581000 | "$"#,##0 | `$Q$75` |
+
+[block 284]
+| D9 | 9 | =$Q$40 | 359857.2 | "$"#,##0_);\\("$"#,##0\\) | `$Q$40` |
+
+[block 285]
+| E9 | 9 | =$Q$55 | 78573.59999999999 | "$"#,##0_);\\("$"#,##0\\) | `$Q$55` |
+
+[block 286]
+| F9 | 9 | =H44 | 48787.20000000001 | "$"#,##0 | `H44` |
+
+[block 287]
+| G9 | 9 | =I44 | 146361.60000000003 | "$"#,##0 | `I44` |
+
+[block 288]
+| H9 | 9 | =J44 | 0 | "$"#,##0 | `J44` |
+
+[block 289]
+| I9 | 9 | =K44 | 0 | "$"#,##0.00 | `K44` |
+
+[block 290]
+| J9 | 9 | =L44 | 0 | "$"#,##0.00 | `L44` |
+
+[block 291]
+| K9 | 9 | =M44 | 0 | "$"#,##0.00 | `M44` |
+
+[block 292]
+| O9 | 9 | =$W$69 | -- | "$"#,##0 | `$W$69` |
+
+[block 293]
+| P9 | 9 | =(Y38*24)*30 | 19584 | "$"#,##0.0_);\\("$"#,##0.0\\) | `Y38` |
+
+[block 294]
+| Q9 | 9 | =(((Y54*24)*30)+(AB54*1)) | 6855.4 | "$"#,##0.00 | `Y54`, `AB54` |
+
+[block 295]
+| R9 | 9 | =H84 | 0 | "$"#,##0 | `H84` |
+
+[block 296]
+| S9 | 9 | =I84 | 0 | "$"#,##0 | `I84` |
+
+[block 297]
+| T9 | 9 | =J84 | 0 | "$"#,##0 | `J84` |
+
+[block 298]
+| C10 | 10 | =$Q$75 | 581000 | "$"#,##0 | `$Q$75` |
+
+[block 299]
+| D10 | 10 | =$Q$40 | 359857.2 | "$"#,##0_);\\("$"#,##0\\) | `$Q$40` |
+
+[block 300]
+| E10 | 10 | =$Q$55 | 78573.59999999999 | "$"#,##0_);\\("$"#,##0\\) | `$Q$55` |
+
+[block 301]
+| F10 | 10 | =H45 | - | "$"#,##0 | `H45` |
+
+[block 302]
+| G10 | 10 | =I45 | 307929.60000000003 | "$"#,##0 | `I45` |
+
+[block 303]
+| H10 | 10 | =J45 | 0 | "$"#,##0 | `J45` |
+
+[block 304]
+| I10 | 10 | =K45 | 0 | "$"#,##0.00 | `K45` |
+
+[block 305]
+| J10 | 10 | =L45 | 0 | "$"#,##0.00 | `L45` |
+
+[block 306]
+| K10 | 10 | =M45 | 0 | "$"#,##0.00 | `M45` |
+
+[block 307]
+| O10 | 10 | =$W$69 | -- | "$"#,##0 | `$W$69` |
+
+[block 308]
+| P10 | 10 | =(Y37*24)*30 | 23594.4 | "$"#,##0.00_);\\("$"#,##0.00\\) | `Y37` |
+
+[block 309]
+| Q10 | 10 | =(((Y54*24)*30)+(AB54*1)) | 6855.4 | "$"#,##0.00 | `Y54`, `AB54` |
+
+[block 310]
+| R10 | 10 | =H85 | 0 | "$"#,##0 | `H85` |
+
+[block 311]
+| S10 | 10 | =I85 | 0 | "$"#,##0 | `I85` |
+
+[block 312]
+| T10 | 10 | =J85 | 0 | "$"#,##0 | `J85` |
+
+[block 313]
+| C11 | 11 | =$Q$75 | 581000 | "$"#,##0 | `$Q$75` |
+
+[block 314]
+| D11 | 11 | =$Q$40 | 359857.2 | "$"#,##0_);\\("$"#,##0\\) | `$Q$40` |
+
+[block 315]
+| E11 | 11 | =$Q$55 | 78573.59999999999 | "$"#,##0_);\\("$"#,##0\\) | `$Q$55` |
+
+[block 316]
+| F11 | 11 | =H46 | - | "$"#,##0 | `H46` |
+
+[block 317]
+| G11 | 11 | =I46 | - | "$"#,##0 | `I46` |
+
+[block 318]
+| H11 | 11 | =J46 | 0 | "$"#,##0 | `J46` |
+
+[block 319]
+| I11 | 11 | =K46 | 0 | "$"#,##0.00 | `K46` |
+
+[block 320]
+| J11 | 11 | =L46 | 0 | "$"#,##0.00 | `L46` |
+
+[block 321]
+| K11 | 11 | =M46 | 0 | "$"#,##0.00 | `M46` |
+
+[block 322]
+| P11 | 11 | =(Y37*24)*30 | 23594.4 | "$"#,##0.00_);\\("$"#,##0.00\\) | `Y37` |
+
+[block 323]
+| Q11 | 11 | =(((Y54*24)*30)+(AB54*1)) | 6855.4 | "$"#,##0.00 | `Y54`, `AB54` |
+
+[block 324]
+| R11 | 11 | =H86 | 0 | "$"#,##0 | `H86` |
+
+[block 325]
+| S11 | 11 | =I86 | 0 | "$"#,##0 | `I86` |
+
+[block 326]
+| T11 | 11 | =J86 | 0 | "$"#,##0 | `J86` |
+
+[block 327]
+| C12 | 12 | =C10 | 581000 | "$"#,##0 | `C10` |
+
+[block 328]
+| D12 | 12 | =D10 | 359857.2 | "$"#,##0 | `D10` |
+
+[block 329]
+| E12 | 12 | =E10 | 78573.59999999999 | "$"#,##0 | `E10` |
+
+[block 330]
+| F12 | 12 | =F8+F9+G10+H11 | 451503.3600000001 | "$"#,##0 | `F8`, `F9`, `G10`, `H11` |
+
+[block 331]
+| G12 | 12 | =SUM(G8:G10)+H11 | 738650.8800000001 | "$"#,##0 | `G8:G10`, `H11` |
+
+[block 332]
+| H12 | 12 | =SUM(H8:H11) | 473932.8000000001 | "$"#,##0 | `H8:H11` |
+
+[block 333]
+| I12 | 12 | =I8+I9+J10+K11 | 4460.544000000002 | "$"#,##0 | `I8`, `I9`, `J10`, `K11` |
+
+[block 334]
+| J12 | 12 | =SUM(J8:J10)+K11 | 15890.688000000002 | "$"#,##0 | `J8:J10`, `K11` |
+
+[block 335]
+| K12 | 12 | =SUM(K8:K11) | 111513.60000000003 | "$"#,##0 | `K8:K11` |
+
+[block 336]
+| O12 | 12 | =O10 | -- | "$"#,##0 | `O10` |
+
+[block 337]
+| P12 | 12 | =P11 | 23594.4 | "$"#,##0_);\\("$"#,##0\\) | `P11` |
+
+[block 338]
+| Q12 | 12 | =Q11 | 6855.4 | "$"#,##0_);\\("$"#,##0\\) | `Q11` |
+
+[block 339]
+| R12 | 12 | =R8+R9+S10+T11 | 0 | "$"#,##0 | `R8`, `R9`, `S10`, `T11` |
+
+[block 340]
+| S12 | 12 | =SUM(S8:S10)+T11 | 0 | "$"#,##0 | `S8:S10`, `T11` |
+
+[block 341]
+| T12 | 12 | =SUM(T8:T11) | 0 | "$"#,##0 | `T8:T11` |
+
+[block 342]
+| C14 | 14 | =$R$75 | 940000 | "$"#,##0 | `$R$75` |
+
+[block 343]
+| D14 | 14 | =$R$40 | 3238714.8000000003 | "$"#,##0_);\\("$"#,##0\\) | `$R$40` |
+
+[block 344]
+| E14 | 14 | =$R$55 | 637812 | "$"#,##0_);\\("$"#,##0\\) | `$R$55` |
+
+[block 345]
+| F14 | 14 | =H51+F8 | 568719.3600000001 | "$"#,##0 | `H51`, `F8` |
+
+[block 346]
+| G14 | 14 | =I51+G8 | 1706158.08 | "$"#,##0 | `I51`, `G8` |
+
+[block 347]
+| H14 | 14 | =J51+H8 | 473932.8000000001 | "$"#,##0 | `J51`, `H8` |
+
+[block 348]
+| I14 | 14 | =K51+I8 | 4460.544000000002 | "$"#,##0.00 | `K51`, `I8` |
+
+[block 349]
+| J14 | 14 | =L51+J8 | 15890.688000000002 | "$"#,##0.00 | `L51`, `J8` |
+
+[block 350]
+| K14 | 14 | =M51+K8 | 111513.60000000003 | "$"#,##0.00 | `M51`, `K8` |
+
+[block 351]
+| O14 | 14 | =$W$69 | -- | "$"#,##0 | `$W$69` |
+
+[block 352]
+| P14 | 14 | =(Y38*24)*30 | 19584 | "$"#,##0 | `Y38` |
+
+[block 353]
+| Q14 | 14 | =(((Y55*24)*30)+(AB55*1)) | 3183.4 | "$"#,##0 | `Y55`, `AB55` |
+
+[block 354]
+| R14 | 14 | =H67 | 0 | "$"#,##0 | `H67` |
+
+[block 355]
+| S14 | 14 | =I67 | 0 | "$"#,##0 | `I67` |
+
+[block 356]
+| T14 | 14 | =J67 | 0 | "$"#,##0 | `J67` |
+
+[block 357]
+| C15 | 15 | =$R$75 | 940000 | "$"#,##0 | `$R$75` |
+
+[block 358]
+| D15 | 15 | =$R$40 | 3238714.8000000003 | "$"#,##0_);\\("$"#,##0\\) | `$R$40` |
+
+[block 359]
+| E15 | 15 | =$R$55 | 637812 | "$"#,##0_);\\("$"#,##0\\) | `$R$55` |
+
+[block 360]
+| F15 | 15 | =H52+F9 | 292723.20000000007 | "$"#,##0 | `H52`, `F9` |
+
+[block 361]
+| G15 | 15 | =I52+G9 | 878169.6000000003 | "$"#,##0 | `I52`, `G9` |
+
+[block 362]
+| H15 | 15 | =J52+H9 | 0 | "$"#,##0 | `J52`, `H9` |
+
+[block 363]
+| I15 | 15 | =K52+I9 | 0 | "$"#,##0.00 | `K52`, `I9` |
+
+[block 364]
+| J15 | 15 | =L52+J9 | 0 | "$"#,##0.00 | `L52`, `J9` |
+
+[block 365]
+| K15 | 15 | =M52+K9 | 0 | "$"#,##0.00 | `M52`, `K9` |
+
+[block 366]
+| O15 | 15 | =$W$69 | -- | "$"#,##0 | `$W$69` |
+
+[block 367]
+| P15 | 15 | =(Y38*24)*30 | 19584 | "$"#,##0 | `Y38` |
+
+[block 368]
+| Q15 | 15 | =(((Y54*24)*30)+(AB54*1)) | 6855.4 | "$"#,##0 | `Y54`, `AB54` |
+
+[block 369]
+| R15 | 15 | =H68 | 0 | "$"#,##0 | `H68` |
+
+[block 370]
+| S15 | 15 | =I68 | 0 | "$"#,##0 | `I68` |
+
+[block 371]
+| T15 | 15 | =J68 | 0 | "$"#,##0 | `J68` |
+
+[block 372]
+| C16 | 16 | =$R$75 | 940000 | "$"#,##0 | `$R$75` |
+
+[block 373]
+| D16 | 16 | =$R$40 | 3238714.8000000003 | "$"#,##0_);\\("$"#,##0\\) | `$R$40` |
+
+[block 374]
+| E16 | 16 | =$R$55 | 637812 | "$"#,##0_);\\("$"#,##0\\) | `$R$55` |
+
+[block 375]
+| G16 | 16 | =I53+G10 | 1847577.6 | "$"#,##0 | `I53`, `G10` |
+
+[block 376]
+| H16 | 16 | =J53+H10 | 0 | "$"#,##0 | `J53`, `H10` |
+
+[block 377]
+| J16 | 16 | =L53+J10 | 0 | "$"#,##0.00 | `L53`, `J10` |
+
+[block 378]
+| K16 | 16 | =M53+K10 | 0 | "$"#,##0.00 | `M53`, `K10` |
+
+[block 379]
+| O16 | 16 | =$W$69 | -- | "$"#,##0 | `$W$69` |
+
+[block 380]
+| P16 | 16 | =(Y37*24)*30 | 23594.4 | "$"#,##0 | `Y37` |
+
+[block 381]
+| Q16 | 16 | =(((Y54*24)*30)+(AB54*1)) | 6855.4 | "$"#,##0 | `Y54`, `AB54` |
+
+[block 382]
+| R16 | 16 | =H69 | 0 | "$"#,##0 | `H69` |
+
+[block 383]
+| S16 | 16 | =I69 | 0 | "$"#,##0 | `I69` |
+
+[block 384]
+| T16 | 16 | =J69 | 0 | "$"#,##0 | `J69` |
+
+[block 385]
+| C17 | 17 | =$R$75 | 940000 | "$"#,##0 | `$R$75` |
+
+[block 386]
+| D17 | 17 | =$R$40 | 3238714.8000000003 | "$"#,##0_);\\("$"#,##0\\) | `$R$40` |
+
+[block 387]
+| E17 | 17 | =$R$55 | 637812 | "$"#,##0_);\\("$"#,##0\\) | `$R$55` |
+
+[block 388]
+| H17 | 17 | =J54+H11 | 0 | "$"#,##0 | `J54`, `H11` |
+
+[block 389]
+| K17 | 17 | =M54+K11 | 0 | "$"#,##0.00 | `M54`, `K11` |
+
+[block 390]
+| P17 | 17 | =(Y37*24)*30 | 23594.4 | "$"#,##0 | `Y37` |
+
+[block 391]
+| Q17 | 17 | =(((Y54*24)*30)+(AB54*1)) | 6855.4 | "$"#,##0 | `Y54`, `AB54` |
+
+[block 392]
+| R17 | 17 | =H70 | 0 | "$"#,##0 | `H70` |
+
+[block 393]
+| S17 | 17 | =I70 | 0 | "$"#,##0 | `I70` |
+
+[block 394]
+| T17 | 17 | =J70 | 0 | "$"#,##0 | `J70` |
+
+[block 395]
+| C18 | 18 | =C16 | 940000 | "$"#,##0 | `C16` |
+
+[block 396]
+| D18 | 18 | =D16 | 3238714.8000000003 | "$"#,##0 | `D16` |
+
+[block 397]
+| E18 | 18 | =E16 | 637812 | "$"#,##0 | `E16` |
+
+[block 398]
+| F18 | 18 | =F14+F15+G16+H17 | 2709020.16 | "$"#,##0 | `F14`, `F15`, `G16`, `H17` |
+
+[block 399]
+| G18 | 18 | =SUM(G14:G16)+H17 | 4431905.280000001 | "$"#,##0 | `G14:G16`, `H17` |
+
+[block 400]
+| H18 | 18 | =SUM(H14:H17) | 473932.8000000001 | "$"#,##0 | `H14:H17` |
+
+[block 401]
+| I18 | 18 | =I14+I15+J16+K17 | 4460.544000000002 | "$"#,##0 | `I14`, `I15`, `J16`, `K17` |
+
+[block 402]
+| J18 | 18 | =SUM(J14:J16)+K17 | 15890.688000000002 | "$"#,##0 | `J14:J16`, `K17` |
+
+[block 403]
+| K18 | 18 | =SUM(K14:K17) | 111513.60000000003 | "$"#,##0 | `K14:K17` |
+
+[block 404]
+| O18 | 18 | =O16 | -- | "$"#,##0 | `O16` |
+
+[block 405]
+| P18 | 18 | =P17 | 23594.4 | "$"#,##0_);\\("$"#,##0\\) | `P17` |
+
+[block 406]
+| Q18 | 18 | =Q17 | 6855.4 | "$"#,##0_);\\("$"#,##0\\) | `Q17` |
+
+[block 407]
+| R18 | 18 | =R14+R15+S16+T17 | 0 | "$"#,##0 | `R14`, `R15`, `S16`, `T17` |
+
+[block 408]
+| S18 | 18 | =SUM(S14:S16)+T17 | 0 | "$"#,##0 | `S14:S16`, `T17` |
+
+[block 409]
+| T18 | 18 | =SUM(T14:T17) | 0 | "$"#,##0 | `T14:T17` |
+
+[block 410]
+| C20 | 20 | =$S$75 | 3062000 | "$"#,##0 | `$S$75` |
+
+[block 411]
+| D20 | 20 | =$S$40 | 7916858.4 | "$"#,##0_);\\("$"#,##0\\) | `$S$40` |
+
+[block 412]
+| E20 | 20 | =$S$55 | 2435364 | "$"#,##0_);\\("$"#,##0\\) | `$S$55` |
+
+[block 413]
+| F20 | 20 | =H60+F14 | 1990517.7600000002 | "$"#,##0 | `H60`, `F14` |
+
+[block 414]
+| G20 | 20 | =I60+G14 | 5971553.280000001 | "$"#,##0 | `I60`, `G14` |
+
+[block 415]
+| H20 | 20 | =J60+H14 | 473932.8000000001 | "$"#,##0 | `J60`, `H14` |
+
+[block 416]
+| I20 | 20 | =K60+I14 | 4460.544000000002 | "$"#,##0.00 | `K60`, `I14` |
+
+[block 417]
+| J20 | 20 | =L60+J14 | 15890.688000000002 | "$"#,##0.00 | `L60`, `J14` |
+
+[block 418]
+| K20 | 20 | =M60+K14 | 1784217.6000000003 | "$"#,##0.00 | `M60`, `K14` |
+
+[block 419]
+| O20 | 20 | =$W$69 | -- | "$"#,##0 | `$W$69` |
+
+[block 420]
+| P20 | 20 | =(32.7*24)*22 | 17265.600000000002 | "$"#,##0.0_);\\("$"#,##0.0\\) |  |
+
+[block 421]
+| Q20 | 20 | =Q14 | 3183.4 | "$"#,##0 | `Q14` |
+
+[block 422]
+| R20 | 20 | =H75 | 0 | "$"#,##0 | `H75` |
+
+[block 423]
+| S20 | 20 | =I75 | 0 | "$"#,##0 | `I75` |
+
+[block 424]
+| T20 | 20 | =J75 | 0 | "$"#,##0 | `J75` |
+
+[block 425]
+| C21 | 21 | =$S$75 | 3062000 | "$"#,##0 | `$S$75` |
+
+[block 426]
+| D21 | 21 | =$S$40 | 7916858.4 | "$"#,##0_);\\("$"#,##0\\) | `$S$40` |
+
+[block 427]
+| E21 | 21 | =$S$55 | 2435364 | "$"#,##0_);\\("$"#,##0\\) | `$S$55` |
+
+[block 428]
+| F21 | 21 | =H61+F15 | 1024531.2000000003 | "$"#,##0 | `H61`, `F15` |
+
+[block 429]
+| G21 | 21 | =I61+G15 | 3073593.6000000015 | "$"#,##0 | `I61`, `G15` |
+
+[block 430]
+| H21 | 21 | =J61+H15 | 0 | "$"#,##0 | `J61`, `H15` |
+
+[block 431]
+| I21 | 21 | =K61+I15 | 0 | "$"#,##0.00 | `K61`, `I15` |
+
+[block 432]
+| J21 | 21 | =L61+J15 | 0 | "$"#,##0.00 | `L61`, `J15` |
+
+[block 433]
+| K21 | 21 | =M61+K15 | 1280664.0000000002 | "$"#,##0.00 | `M61`, `K15` |
+
+[block 434]
+| O21 | 21 | =$W$69 | -- | "$"#,##0 | `$W$69` |
+
+[block 435]
+| P21 | 21 | =(32.7*24)*22 | 17265.600000000002 | "$"#,##0.0_);\\("$"#,##0.0\\) |  |
+
+[block 436]
+| Q21 | 21 | =Q15 | 6855.4 | "$"#,##0 | `Q15` |
+
+[block 437]
+| R21 | 21 | =H76 | 0 | "$"#,##0 | `H76` |
+
+[block 438]
+| S21 | 21 | =I76 | 0 | "$"#,##0 | `I76` |
+
+[block 439]
+| T21 | 21 | =J76 | 0 | "$"#,##0 | `J76` |
+
+[block 440]
+| C22 | 22 | =$S$75 | 3062000 | "$"#,##0 | `$S$75` |
+
+[block 441]
+| D22 | 22 | =$S$40 | 7916858.4 | "$"#,##0_);\\("$"#,##0\\) | `$S$40` |
+
+[block 442]
+| E22 | 22 | =$S$55 | 2435364 | "$"#,##0_);\\("$"#,##0\\) | `$S$55` |
+
+[block 443]
+| G22 | 22 | =I62+G16 | 6466521.6 | "$"#,##0 | `I62`, `G16` |
+
+[block 444]
+| H22 | 22 | =J62+H16 | 0 | "$"#,##0 | `J62`, `H16` |
+
+[block 445]
+| J22 | 22 | =L62+J16 | 0 | "$"#,##0.00 | `L62`, `J16` |
+
+[block 446]
+| K22 | 22 | =M62+K16 | 2566080 | "$"#,##0.00 | `M62`, `K16` |
+
+[block 447]
+| O22 | 22 | =$W$69 | -- | "$"#,##0 | `$W$69` |
+
+[block 448]
+| P22 | 22 | =(32.7*24)*22 | 17265.600000000002 | "$"#,##0.0_);\\("$"#,##0.0\\) |  |
+
+[block 449]
+| Q22 | 22 | =Q16 | 6855.4 | "$"#,##0 | `Q16` |
+
+[block 450]
+| R22 | 22 | =H77 | 0 | "$"#,##0 | `H77` |
+
+[block 451]
+| S22 | 22 | =I77 | 0 | "$"#,##0 | `I77` |
+
+[block 452]
+| T22 | 22 | =J77 | 0 | "$"#,##0 | `J77` |
+
+[block 453]
+| C23 | 23 | =$S$75 | 3062000 | "$"#,##0 | `$S$75` |
+
+[block 454]
+| D23 | 23 | =$S$40 | 7916858.4 | "$"#,##0_);\\("$"#,##0\\) | `$S$40` |
+
+[block 455]
+| E23 | 23 | =$S$55 | 2435364 | "$"#,##0_);\\("$"#,##0\\) | `$S$55` |
+
+[block 456]
+| H23 | 23 | =J63+H17 | 0 | "$"#,##0 | `J63`, `H17` |
+
+[block 457]
+| K23 | 23 | =M63+K17 | 534600 | "$"#,##0.00 | `M63`, `K17` |
+
+[block 458]
+| P23 | 23 | =(32.7*24)*22 | 17265.600000000002 | "$"#,##0.0_);\\("$"#,##0.0\\) |  |
+
+[block 459]
+| Q23 | 23 | =Q17 | 6855.4 | "$"#,##0 | `Q17` |
+
+[block 460]
+| R23 | 23 | =H78 | 0 | "$"#,##0 | `H78` |
+
+[block 461]
+| S23 | 23 | =I78 | 0 | "$"#,##0 | `I78` |
+
+[block 462]
+| T23 | 23 | =J78 | 0 | "$"#,##0 | `J78` |
+
+[block 463]
+| C24 | 24 | =C22 | 3062000 | "$"#,##0 | `C22` |
+
+[block 464]
+| D24 | 24 | =D22 | 7916858.4 | "$"#,##0 | `D22` |
+
+[block 465]
+| E24 | 24 | =E22 | 2435364 | "$"#,##0 | `E22` |
+
+[block 466]
+| F24 | 24 | =F20+F21+G22+H23 | 9481570.56 | "$"#,##0 | `F20`, `F21`, `G22`, `H23` |
+
+[block 467]
+| G24 | 24 | =SUM(G20:G22)+H23 | 15511668.480000002 | "$"#,##0 | `G20:G22`, `H23` |
+
+[block 468]
+| H24 | 24 | =SUM(H20:H23) | 473932.8000000001 | "$"#,##0 | `H20:H23` |
+
+[block 469]
+| I24 | 24 | =I20+I21+J22+K23 | 539060.544 | "$"#,##0 | `I20`, `I21`, `J22`, `K23` |
+
+[block 470]
+| J24 | 24 | =SUM(J20:J22)+K23 | 550490.688 | "$"#,##0 | `J20:J22`, `K23` |
+
+[block 471]
+| K24 | 24 | =SUM(K20:K23) | 6165561.600000001 | "$"#,##0 | `K20:K23` |
+
+[block 472]
+| O24 | 24 | =O22 | -- | "$"#,##0 | `O22` |
+
+[block 473]
+| P24 | 24 | =P23 | 17265.600000000002 | "$"#,##0_);\\("$"#,##0\\) | `P23` |
+
+[block 474]
+| Q24 | 24 | =Q23 | 6855.4 | "$"#,##0_);\\("$"#,##0\\) | `Q23` |
+
+[block 475]
+| R24 | 24 | =R20+R21+S22+T23 | 0 | "$"#,##0 | `R20`, `R21`, `S22`, `T23` |
+
+[block 476]
+| S24 | 24 | =SUM(S20:S22)+T23 | 0 | "$"#,##0 | `S20:S22`, `T23` |
+
+[block 477]
+| T24 | 24 | =SUM(T20:T23) | 0 | "$"#,##0 | `T20:T23` |
+
+[block 478]
+| Q38 | 38 | =((Y36*24)*365) | 358897.2 | #,##0 | `Y36` |
+
+[block 479]
+| R38 | 38 | =(Q38*8)+Q38 | 3230074.8000000003 | #,##0 | `Q38` |
+
+[block 480]
+| S38 | 38 | =(Q38*13)+R38 | 7895738.4 | #,##0 | `Q38`, `R38` |
+
+[block 481]
+| Q39 | 39 | =(Z36*12) | 960 | "$"#,##0_);[Red]\\("$"#,##0\\) | `Z36` |
+
+[block 482]
+| R39 | 39 | =(Q39*8)+Q39 | 8640 | #,##0 | `Q39` |
+
+[block 483]
+| S39 | 39 | =(Q39*13)+R39 | 21120 | #,##0 | `Q39`, `R39` |
+
+[block 484]
+| Q40 | 40 | =SUM(Q38:Q39) | 359857.2 | "$"#,##0 | `Q38:Q39` |
+
+[block 485]
+| R40 | 40 | =SUM(R38:R39) | 3238714.8000000003 | "$"#,##0 | `R38:R39` |
+
+[block 486]
+| S40 | 40 | =SUM(S38:S39) | 7916858.4 | "$"#,##0 | `S38:S39` |
+
+[block 487]
+| D43 | 43 | ='Calculation - AI Tokenomics Sum'!D47 | 11151.36 | #,##0 | `'Calculation - AI Tokenomics Sum'!D47` |
+
+[block 488]
+| E43 | 43 | ='Calculation - AI Tokenomics Sum'!E47 | 16727.040000000005 | #,##0 | `'Calculation - AI Tokenomics Sum'!E47` |
+
+[block 489]
+| F43 | 43 | =D43+E43 | 27878.400000000005 | #,##0 | `D43`, `E43` |
+
+[block 490]
+| H43 | 43 | =(D43*$D$37)+(E43*$E$37) | 94786.56000000003 | "$"#,##0.00 | `D43`, `$D$37`, `E43`, `$E$37` |
+
+[block 491]
+| I43 | 43 | =(D43*$D$38)+(E43*$E$38) | 284359.68000000005 | "$"#,##0.00 | `D43`, `$D$38`, `E43`, `$E$38` |
+
+[block 492]
+| J43 | 43 | =(D43*$D$39)+(E43*$E$39) | 473932.8000000001 | "$"#,##0 | `D43`, `$D$39`, `E43`, `$E$39` |
+
+[block 493]
+| K43 | 43 | =(D43*$H$37)+(E43*$I$37) | 4460.544000000002 | "$"#,##0.00 | `D43`, `$H$37`, `E43`, `$I$37` |
+
+[block 494]
+| L43 | 43 | =(D43*$H$38)+(E43*$I$38) | 15890.688000000002 | "$"#,##0.00 | `D43`, `$H$38`, `E43`, `$I$38` |
+
+[block 495]
+| M43 | 43 | =(D43*$H$39)+(E43*$I$39) | 111513.60000000003 | "$"#,##0 | `D43`, `$H$39`, `E43`, `$I$39` |
+
+[block 496]
+| D44 | 44 | ='Calculation - AI Tokenomics Sum'!D48 | 24393.600000000006 | #,##0 | `'Calculation - AI Tokenomics Sum'!D48` |
+
+[block 497]
+| E44 | 44 | ='Calculation - AI Tokenomics Sum'!E48 | 4878.720000000002 | #,##0 | `'Calculation - AI Tokenomics Sum'!E48` |
+
+[block 498]
+| F44 | 44 | =D44+E44 | 29272.320000000007 | #,##0 | `D44`, `E44` |
+
+[block 499]
+| H44 | 44 | =(D44*$D$37)+(E44*$E$37) | 48787.20000000001 | "$"#,##0 | `D44`, `$D$37`, `E44`, `$E$37` |
+
+[block 500]
+| I44 | 44 | =(D44*$D$38)+(E44*$E$38) | 146361.60000000003 | "$"#,##0.00 | `D44`, `$D$38`, `E44`, `$E$38` |
+
+[block 501]
+| D45 | 45 | ='Calculation - AI Tokenomics Sum'!D49 | 45619.200000000004 | #,##0 | `'Calculation - AI Tokenomics Sum'!D49` |
+
+[block 502]
+| E45 | 45 | ='Calculation - AI Tokenomics Sum'!E49 | 11404.800000000001 | #,##0 | `'Calculation - AI Tokenomics Sum'!E49` |
+
+[block 503]
+| F45 | 45 | =D45+E45 | 57024.00000000001 | #,##0 | `D45`, `E45` |
+
+[block 504]
+| I45 | 45 | =(D45*$D$38)+(E45*$E$38) | 307929.60000000003 | "$"#,##0.00 | `D45`, `$D$38`, `E45`, `$E$38` |
+
+[block 505]
+| D46 | 46 | ='Calculation - AI Tokenomics Sum'!D50 | 5702.400000000001 | #,##0 | `'Calculation - AI Tokenomics Sum'!D50` |
+
+[block 506]
+| E46 | 46 | ='Calculation - AI Tokenomics Sum'!E50 | 1900.8 | #,##0 | `'Calculation - AI Tokenomics Sum'!E50` |
+
+[block 507]
+| F46 | 46 | =D46+E46 | 7603.200000000001 | #,##0 | `D46`, `E46` |
+
+[block 508]
+| F47 | 47 | =SUM(F43:F46) | 121777.92000000003 | #,##0 | `F43:F46` |
+
+[block 509]
+| D51 | 51 | ='Calculation - AI Tokenomics Sum'!D55 | 55756.799999999996 | #,##0 | `'Calculation - AI Tokenomics Sum'!D55` |
+
+[block 510]
+| E51 | 51 | ='Calculation - AI Tokenomics Sum'!E55 | 83635.20000000001 | #,##0 | `'Calculation - AI Tokenomics Sum'!E55` |
+
+[block 511]
+| F51 | 51 | ='Calculation - AI Tokenomics Sum'!F55 | 139392 | #,##0 | `'Calculation - AI Tokenomics Sum'!F55` |
+
+[block 512]
+| H51 | 51 | =(D51*$D$37)+(E51*$E$37) | 473932.80000000005 | "$"#,##0.00 | `D51`, `$D$37`, `E51`, `$E$37` |
+
+[block 513]
+| I51 | 51 | =(D51*$D$38)+(E51*$E$38) | 1421798.4000000001 | "$"#,##0.00 | `D51`, `$D$38`, `E51`, `$E$38` |
+
+[block 514]
+| D52 | 52 | ='Calculation - AI Tokenomics Sum'!D56 | 121968.00000000003 | #,##0 | `'Calculation - AI Tokenomics Sum'!D56` |
+
+[block 515]
+| E52 | 52 | ='Calculation - AI Tokenomics Sum'!E56 | 24393.60000000001 | #,##0 | `'Calculation - AI Tokenomics Sum'!E56` |
+
+[block 516]
+| F52 | 52 | ='Calculation - AI Tokenomics Sum'!F56 | 146361.60000000003 | #,##0 | `'Calculation - AI Tokenomics Sum'!F56` |
+
+[block 517]
+| H52 | 52 | =(D52*$D$37)+(E52*$E$37) | 243936.00000000006 | "$"#,##0 | `D52`, `$D$37`, `E52`, `$E$37` |
+
+[block 518]
+| I52 | 52 | =(D52*$D$38)+(E52*$E$38) | 731808.0000000002 | "$"#,##0.00 | `D52`, `$D$38`, `E52`, `$E$38` |
+
+[block 519]
+| D53 | 53 | ='Calculation - AI Tokenomics Sum'!D57 | 228096 | #,##0 | `'Calculation - AI Tokenomics Sum'!D57` |
+
+[block 520]
+| E53 | 53 | ='Calculation - AI Tokenomics Sum'!E57 | 57024 | #,##0 | `'Calculation - AI Tokenomics Sum'!E57` |
+
+[block 521]
+| F53 | 53 | ='Calculation - AI Tokenomics Sum'!F57 | 285120 | #,##0 | `'Calculation - AI Tokenomics Sum'!F57` |
+
+[block 522]
+| I53 | 53 | =(D53*$D$38)+(E53*$E$38) | 1539648 | "$"#,##0.00 | `D53`, `$D$38`, `E53`, `$E$38` |
+
+[block 523]
+| Q53 | 53 | =((AA51*24)*365)*7 | 78489.59999999999 | #,##0 | `AA51` |
+
+[block 524]
+| R53 | 53 | =(((AA51*24)*365)*28)+Q53 | 392447.99999999994 | #,##0 | `AA51`, `Q53` |
+
+[block 525]
+| S53 | 53 | =(((AA51*24)*365)*90)+R53 | 1401599.9999999998 | #,##0 | `AA51`, `R53` |
+
+[block 526]
+| D54 | 54 | ='Calculation - AI Tokenomics Sum'!D58 | 42768 | #,##0 | `'Calculation - AI Tokenomics Sum'!D58` |
+
+[block 527]
+| E54 | 54 | ='Calculation - AI Tokenomics Sum'!E58 | 14256 | #,##0 | `'Calculation - AI Tokenomics Sum'!E58` |
+
+[block 528]
+| F54 | 54 | ='Calculation - AI Tokenomics Sum'!F58 | 57024 | #,##0 | `'Calculation - AI Tokenomics Sum'!F58` |
+
+[block 529]
+| Q54 | 54 | =(AB51*12)*7 | 84 | "$"#,##0_);[Red]\\("$"#,##0\\) | `AB51` |
+
+[block 530]
+| R54 | 54 | =(((AB51*24)*365)*28)+Q54 | 245364 | #,##0 | `AB51`, `Q54` |
+
+[block 531]
+| S54 | 54 | =(((AB51*24)*365)*90)+R54 | 1033764 | #,##0 | `AB51`, `R54` |
+
+[block 532]
+| Y54 | 54 | =$X$54*Y50 | 9.52 | "$"#,##0.0 | `$X$54`, `Y50` |
+
+[block 533]
+| Z54 | 54 | =$X$54*Z50 | 7.14 | "$"#,##0.0 | `$X$54`, `Z50` |
+
+[block 534]
+| AA54 | 54 | =$X$54*AA50 | 4.42 | "$"#,##0.0 | `$X$54`, `AA50` |
+
+[block 535]
+| F55 | 55 | =SUM(F51:F54) | 627897.6000000001 | #,##0 | `F51:F54` |
+
+[block 536]
+| Q55 | 55 | =SUM(Q53:Q54) | 78573.59999999999 | "$"#,##0 | `Q53:Q54` |
+
+[block 537]
+| R55 | 55 | =SUM(R53:R54) | 637812 | "$"#,##0 | `R53:R54` |
+
+[block 538]
+| S55 | 55 | =SUM(S53:S54) | 2435364 | "$"#,##0 | `S53:S54` |
+
+[block 539]
+| Y55 | 55 | =$X$55*Y51 | 4.42 | "$"#,##0.0 | `$X$55`, `Y51` |
+
+[block 540]
+| Z55 | 55 | =$X$55*Z51 | 3.32 | "$"#,##0.0 | `$X$55`, `Z51` |
+
+[block 541]
+| AA55 | 55 | =$X$55*AA51 | 2.56 | "$"#,##0.0 | `$X$55`, `AA51` |
+
+[block 542]
+| Y56 | 56 | =$X$56*Y50 | 19.04 | "$"#,##0.0 | `$X$56`, `Y50` |
+
+[block 543]
+| Z56 | 56 | =$X$56*Z50 | 14.28 | "$"#,##0.0 | `$X$56`, `Z50` |
+
+[block 544]
+| AA56 | 56 | =$X$56*AA50 | 8.84 | "$"#,##0.0 | `$X$56`, `AA50` |
+
+[block 545]
+| Y57 | 57 | =$X$57*Y51 | 8.84 | "$"#,##0.0 | `$X$57`, `Y51` |
+
+[block 546]
+| Z57 | 57 | =$X$57*Z51 | 6.64 | "$"#,##0.0 | `$X$57`, `Z51` |
+
+[block 547]
+| AA57 | 57 | =$X$57*AA51 | 5.12 | "$"#,##0.0 | `$X$57`, `AA51` |
+
+[block 548]
+| D60 | 60 | ='Calculation - AI Tokenomics Sum'!D63 | 167270.4 | #,##0 | `'Calculation - AI Tokenomics Sum'!D63` |
+
+[block 549]
+| E60 | 60 | ='Calculation - AI Tokenomics Sum'!E63 | 250905.60000000006 | #,##0 | `'Calculation - AI Tokenomics Sum'!E63` |
+
+[block 550]
+| F60 | 60 | ='Calculation - AI Tokenomics Sum'!F63 | 418176.00000000006 | #,##0 | `'Calculation - AI Tokenomics Sum'!F63` |
+
+[block 551]
+| H60 | 60 | =(D60*$D$37)+(E60*$E$37) | 1421798.4000000001 | "$"#,##0.0 | `D60`, `$D$37`, `E60`, `$E$37` |
+
+[block 552]
+| I60 | 60 | =(D60*$D$38)+(E60*$E$38) | 4265395.200000001 | "$"#,##0.0 | `D60`, `$D$38`, `E60`, `$E$38` |
+
+[block 553]
+| M60 | 60 | =(D60*$H$39)+(E60*$I$39) | 1672704.0000000002 | "$"#,##0 | `D60`, `$H$39`, `E60`, `$I$39` |
+
+[block 554]
+| D61 | 61 | ='Calculation - AI Tokenomics Sum'!D64 | 365904.00000000006 | #,##0 | `'Calculation - AI Tokenomics Sum'!D64` |
+
+[block 555]
+| E61 | 61 | ='Calculation - AI Tokenomics Sum'!E64 | 73180.80000000003 | #,##0 | `'Calculation - AI Tokenomics Sum'!E64` |
+
+[block 556]
+| F61 | 61 | ='Calculation - AI Tokenomics Sum'!F64 | 439084.8000000001 | #,##0 | `'Calculation - AI Tokenomics Sum'!F64` |
+
+[block 557]
+| H61 | 61 | =(D61*$D$37)+(E61*$E$37) | 731808.0000000002 | "$"#,##0.0 | `D61`, `$D$37`, `E61`, `$E$37` |
+
+[block 558]
+| I61 | 61 | =(D61*$D$38)+(E61*$E$38) | 2195424.000000001 | "$"#,##0.0 | `D61`, `$D$38`, `E61`, `$E$38` |
+
+[block 559]
+| M61 | 61 | =(D61*$H$39)+(E61*$I$39) | 1280664.0000000002 | "$"#,##0 | `D61`, `$H$39`, `E61`, `$I$39` |
+
+[block 560]
+| D62 | 62 | ='Calculation - AI Tokenomics Sum'!D65 | 684288 | #,##0 | `'Calculation - AI Tokenomics Sum'!D65` |
+
+[block 561]
+| E62 | 62 | ='Calculation - AI Tokenomics Sum'!E65 | 171072 | #,##0 | `'Calculation - AI Tokenomics Sum'!E65` |
+
+[block 562]
+| F62 | 62 | ='Calculation - AI Tokenomics Sum'!F65 | 855360 | #,##0 | `'Calculation - AI Tokenomics Sum'!F65` |
+
+[block 563]
+| I62 | 62 | =(D62*$D$38)+(E62*$E$38) | 4618944 | "$"#,##0.0 | `D62`, `$D$38`, `E62`, `$E$38` |
+
+[block 564]
+| M62 | 62 | =(D62*$H$39)+(E62*$I$39) | 2566080 | "$"#,##0 | `D62`, `$H$39`, `E62`, `$I$39` |
+
+[block 565]
+| D63 | 63 | ='Calculation - AI Tokenomics Sum'!D66 | 128304.00000000001 | #,##0 | `'Calculation - AI Tokenomics Sum'!D66` |
+
+[block 566]
+| E63 | 63 | ='Calculation - AI Tokenomics Sum'!E66 | 42768 | #,##0 | `'Calculation - AI Tokenomics Sum'!E66` |
+
+[block 567]
+| F63 | 63 | ='Calculation - AI Tokenomics Sum'!F66 | 171072 | #,##0 | `'Calculation - AI Tokenomics Sum'!F66` |
+
+[block 568]
+| M63 | 63 | =(D63*$H$39)+(E63*$I$39) | 534600 | "$"#,##0 | `D63`, `$H$39`, `E63`, `$I$39` |
+
+[block 569]
+| F64 | 64 | =SUM(F60:F63) | 1883692.8000000003 | #,##0 | `F60:F63` |
+
+[block 570]
+| D67 | 67 | ='Calculation - AI Tokenomics Sum'!D71 | 0 | #,##0 | `'Calculation - AI Tokenomics Sum'!D71` |
+
+[block 571]
+| E67 | 67 | ='Calculation - AI Tokenomics Sum'!E71 | 0 | #,##0 | `'Calculation - AI Tokenomics Sum'!E71` |
+
+[block 572]
+| F67 | 67 | =D67+E67 | 0 | #,##0 | `D67`, `E67` |
+
+[block 573]
+| H67 | 67 | =(D67*$D$37)+(E67*$E$37) | 0 | "$"#,##0 | `D67`, `$D$37`, `E67`, `$E$37` |
+
+[block 574]
+| I67 | 67 | =(D67*$D$38)+(E67*$E$38) | 0 | "$"#,##0 | `D67`, `$D$38`, `E67`, `$E$38` |
+
+[block 575]
+| D68 | 68 | ='Calculation - AI Tokenomics Sum'!D72 | 0 | #,##0 | `'Calculation - AI Tokenomics Sum'!D72` |
+
+[block 576]
+| E68 | 68 | ='Calculation - AI Tokenomics Sum'!E72 | 0 | #,##0 | `'Calculation - AI Tokenomics Sum'!E72` |
+
+[block 577]
+| F68 | 68 | =D68+E68 | 0 | #,##0 | `D68`, `E68` |
+
+[block 578]
+| H68 | 68 | =(D68*$D$37)+(E68*$E$37) | 0 | "$"#,##0 | `D68`, `$D$37`, `E68`, `$E$37` |
+
+[block 579]
+| I68 | 68 | =(D68*$D$39)+(E68*$E$39) | 0 | "$"#,##0 | `D68`, `$D$39`, `E68`, `$E$39` |
+
+[block 580]
+| S70 | 70 | =(Q70*4) | 928000 | #,##0 | `Q70` |
+
+[block 581]
+| R71 | 71 | =Q71+W70 | 143000 | "$"#,##0_);[Red]\\("$"#,##0\\) | `Q71`, `W70` |
+
+[block 582]
+| S71 | 71 | =(Q71*4)+R71 | 459000 | #,##0 | `Q71`, `R71` |
+
+[block 583]
+| R72 | 72 | =Q72+W71 | 60000 | "$"#,##0_);[Red]\\("$"#,##0\\) | `Q72`, `W71` |
+
+[block 584]
+| S72 | 72 | =(Q72*4)+R72 | 180000 | #,##0 | `Q72`, `R72` |
+
+[block 585]
+| R73 | 73 | =Q73+W72 | 490000 | "$"#,##0_);[Red]\\("$"#,##0\\) | `Q73`, `W72` |
+
+[block 586]
+| S73 | 73 | =(Q73*4)+R73 | 1450000 | #,##0 | `Q73`, `R73` |
+
+[block 587]
+| S74 | 74 | =R74*3 | 45000 | "$"#,##0_);[Red]\\("$"#,##0\\) | `R74` |
+
+[block 588]
+| Q75 | 75 | =SUM(Q70:Q74) | 581000 | "$"#,##0 | `Q70:Q74` |
+
+[block 589]
+| R75 | 75 | =SUM(R70:R74) | 940000 | "$"#,##0 | `R70:R74` |
+
+[block 590]
+| S75 | 75 | =SUM(S70:S74) | 3062000 | "$"#,##0 | `S70:S74` |
+
+[block 592]
+## 3. Dependency Guidance
+
+[block 594]
+- 다른 계산 시트를 참조하는 식은 시트명을 포함한 원본 수식 그대로 유지했다.
+
+[block 595]
+- 절대 참조와 상대 참조를 변경하지 않았다.
+
+[block 596]
+- cached value는 원본 Excel에 저장된 계산 결과다.
+
+[block 598]
+---
+
+[block 599]
+document_type: excel_sheet_conversion
+
+[block 600]
+source_workbook: "AI Tokenomics and AI Source Model Cost Analysis Research.xlsx"
+
+[block 601]
+source_sheet: "Infra TCO"
+
+[block 602]
+generated_at_kst: "2026-09-22 10:44:46 +0900"
+
+[block 603]
+batch: 4
+
+[block 604]
+batch_part: "4D"
+
+[block 605]
+precision_policy: preserve_raw_numeric_value
+
+[block 606]
+formula_policy: preserve_formula_and_cached_value
+
+[block 607]
+---
+
+[block 609]
+# Infra TCO 4D: Complete Cell Ledger
+
+[block 611]
+Infra TCO의 모든 비어 있지 않은 셀을 셀 주소 기준으로 기록한다.
+
+[block 613]
+## Canonical Cell Ledger
+
+[block 615]
+| Cell | Row | Column | Value Type | Raw Value / Formula | Cached Value | Number Format |
+
+[block 616]
+|---|---:|---|---|---|---|---|
+
+[block 617]
+| A2 | 2 | A | text_or_label | Do Not Delete this Sheet | Do Not Delete this Sheet | General |
+
+[block 618]
+| B4 | 4 | B | text_or_label | Summary AI Source Model | Summary AI Source Model | General |
+
+[block 619]
+| N5 | 5 | N | text_or_label | No of Employees (7K) | No of Employees (7K) | General |
+
+[block 620]
+| B6 | 6 | B | text_or_label | TCO for 1 years (Around 10bn Token per Month) | TCO for 1 years (Around 10bn Token per Month) | General |
+
+[block 621]
+| N6 | 6 | N | text_or_label | Use Case Category / Infra | Use Case Category / Infra | General |
+
+[block 622]
+| O6 | 6 | O | text_or_label | Short Duration 1 Month (500Mn Token per Month) | Short Duration 1 Month (500Mn Token per Month) | General |
+
+[block 623]
+| A7 | 7 | A | text_or_label | No of Employees (7K) | No of Employees (7K) | General |
+
+[block 624]
+| B7 | 7 | B | text_or_label | Use Case Category / Infra | Use Case Category / Infra | General |
+
+[block 625]
+| C7 | 7 | C | text_or_label | On Premise (Nemotron 3 Super, Llama 4 Scout, qwen3.6) | On Premise (Nemotron 3 Super, Llama 4 Scout, qwen3.6) | General |
+
+[block 626]
+| D7 | 7 | D | text_or_label | Hyperscalers (Nemotron 3 Super, Llama 4 Scout, qwen3.6)) | Hyperscalers (Nemotron 3 Super, Llama 4 Scout, qwen3.6)) | General |
+
+[block 627]
+| E7 | 7 | E | text_or_label | NeoCloud ( (Nemotron 3 Super, Llama 4 Scout, qwen3.6)) | NeoCloud ( (Nemotron 3 Super, Llama 4 Scout, qwen3.6)) | General |
+
+[block 628]
+| F7 | 7 | F | text_or_label | Closed API - Basic | Closed API - Basic | General |
+
+[block 629]
+| G7 | 7 | G | text_or_label | Closed API - Balanced  | Closed API - Balanced  | General |
+
+[block 630]
+| H7 | 7 | H | text_or_label | Closed API - Flagship | Closed API - Flagship | General |
+
+[block 631]
+| I7 | 7 | I | text_or_label | Open API - Basic | Open API - Basic | General |
+
+[block 632]
+| J7 | 7 | J | text_or_label | Open API - Balanced  | Open API - Balanced  | General |
+
+[block 633]
+| K7 | 7 | K | text_or_label | Open API - Flagship | Open API - Flagship | General |
+
+[block 634]
+| O7 | 7 | O | text_or_label | On Premise | On Premise | General |
+
+[block 635]
+| P7 | 7 | P | text_or_label | Hyperscalers | Hyperscalers | General |
+
+[block 636]
+| Q7 | 7 | Q | text_or_label | NeoCloud | NeoCloud | General |
+
+[block 637]
+| R7 | 7 | R | text_or_label | Native Providers - Basic | Native Providers - Basic | General |
+
+[block 638]
+| S7 | 7 | S | text_or_label | Native Providers - Balanced Performance | Native Providers - Balanced Performance | General |
+
+[block 639]
+| T7 | 7 | T | text_or_label | Native Providers - Flagship | Native Providers - Flagship | General |
+
+[block 640]
+| B8 | 8 | B | text_or_label | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | General |
+
+[block 641]
+| C8 | 8 | C | formula | =$Q$75 | 581000 | "$"#,##0 |
+
+[block 642]
+| D8 | 8 | D | formula | =$Q$40 | 359857.2 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 643]
+| E8 | 8 | E | formula | =$Q$55 | 78573.59999999999 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 644]
+| F8 | 8 | F | formula | =H43 | 94786.56000000003 | "$"#,##0 |
+
+[block 645]
+| G8 | 8 | G | formula | =I43 | 284359.68000000005 | "$"#,##0 |
+
+[block 646]
+| H8 | 8 | H | formula | =J43 | 473932.8000000001 | "$"#,##0 |
+
+[block 647]
+| I8 | 8 | I | formula | =K43 | 4460.544000000002 | "$"#,##0.00 |
+
+[block 648]
+| J8 | 8 | J | formula | =L43 | 15890.688000000002 | "$"#,##0.00 |
+
+[block 649]
+| K8 | 8 | K | formula | =M43 | 111513.60000000003 | "$"#,##0.00 |
+
+[block 650]
+| N8 | 8 | N | text_or_label | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | General |
+
+[block 651]
+| O8 | 8 | O | formula | =$W$69 | -- | "$"#,##0 |
+
+[block 652]
+| P8 | 8 | P | formula | =(Y38*24)*30 | 19584 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 653]
+| Q8 | 8 | Q | formula | =(((Y55*24)*30)+(AB55*1)) | 3183.4 | "$"#,##0.00 |
+
+[block 654]
+| R8 | 8 | R | formula | =H83 | 0 | "$"#,##0 |
+
+[block 655]
+| S8 | 8 | S | formula | =I83 | 0 | "$"#,##0 |
+
+[block 656]
+| T8 | 8 | T | formula | =J83 | 0 | "$"#,##0 |
+
+[block 657]
+| B9 | 9 | B | text_or_label | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | General |
+
+[block 658]
+| C9 | 9 | C | formula | =$Q$75 | 581000 | "$"#,##0 |
+
+[block 659]
+| D9 | 9 | D | formula | =$Q$40 | 359857.2 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 660]
+| E9 | 9 | E | formula | =$Q$55 | 78573.59999999999 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 661]
+| F9 | 9 | F | formula | =H44 | 48787.20000000001 | "$"#,##0 |
+
+[block 662]
+| G9 | 9 | G | formula | =I44 | 146361.60000000003 | "$"#,##0 |
+
+[block 663]
+| H9 | 9 | H | formula | =J44 | 0 | "$"#,##0 |
+
+[block 664]
+| I9 | 9 | I | formula | =K44 | 0 | "$"#,##0.00 |
+
+[block 665]
+| J9 | 9 | J | formula | =L44 | 0 | "$"#,##0.00 |
+
+[block 666]
+| K9 | 9 | K | formula | =M44 | 0 | "$"#,##0.00 |
+
+[block 667]
+| N9 | 9 | N | text_or_label | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | General |
+
+[block 668]
+| O9 | 9 | O | formula | =$W$69 | -- | "$"#,##0 |
+
+[block 669]
+| P9 | 9 | P | formula | =(Y38*24)*30 | 19584 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 670]
+| Q9 | 9 | Q | formula | =(((Y54*24)*30)+(AB54*1)) | 6855.4 | "$"#,##0.00 |
+
+[block 671]
+| R9 | 9 | R | formula | =H84 | 0 | "$"#,##0 |
+
+[block 672]
+| S9 | 9 | S | formula | =I84 | 0 | "$"#,##0 |
+
+[block 673]
+| T9 | 9 | T | formula | =J84 | 0 | "$"#,##0 |
+
+[block 674]
+| B10 | 10 | B | text_or_label | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | General |
+
+[block 675]
+| C10 | 10 | C | formula | =$Q$75 | 581000 | "$"#,##0 |
+
+[block 676]
+| D10 | 10 | D | formula | =$Q$40 | 359857.2 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 677]
+| E10 | 10 | E | formula | =$Q$55 | 78573.59999999999 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 678]
+| F10 | 10 | F | formula | =H45 | - | "$"#,##0 |
+
+[block 679]
+| G10 | 10 | G | formula | =I45 | 307929.60000000003 | "$"#,##0 |
+
+[block 680]
+| H10 | 10 | H | formula | =J45 | 0 | "$"#,##0 |
+
+[block 681]
+| I10 | 10 | I | formula | =K45 | 0 | "$"#,##0.00 |
+
+[block 682]
+| J10 | 10 | J | formula | =L45 | 0 | "$"#,##0.00 |
+
+[block 683]
+| K10 | 10 | K | formula | =M45 | 0 | "$"#,##0.00 |
+
+[block 684]
+| N10 | 10 | N | text_or_label | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | General |
+
+[block 685]
+| O10 | 10 | O | formula | =$W$69 | -- | "$"#,##0 |
+
+[block 686]
+| P10 | 10 | P | formula | =(Y37*24)*30 | 23594.4 | "$"#,##0.00_);\\("$"#,##0.00\\) |
+
+[block 687]
+| Q10 | 10 | Q | formula | =(((Y54*24)*30)+(AB54*1)) | 6855.4 | "$"#,##0.00 |
+
+[block 688]
+| R10 | 10 | R | formula | =H85 | 0 | "$"#,##0 |
+
+[block 689]
+| S10 | 10 | S | formula | =I85 | 0 | "$"#,##0 |
+
+[block 690]
+| T10 | 10 | T | formula | =J85 | 0 | "$"#,##0 |
+
+[block 691]
+| B11 | 11 | B | text_or_label | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | General |
+
+[block 692]
+| C11 | 11 | C | formula | =$Q$75 | 581000 | "$"#,##0 |
+
+[block 693]
+| D11 | 11 | D | formula | =$Q$40 | 359857.2 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 694]
+| E11 | 11 | E | formula | =$Q$55 | 78573.59999999999 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 695]
+| F11 | 11 | F | formula | =H46 | - | "$"#,##0 |
+
+[block 696]
+| G11 | 11 | G | formula | =I46 | - | "$"#,##0 |
+
+[block 697]
+| H11 | 11 | H | formula | =J46 | 0 | "$"#,##0 |
+
+[block 698]
+| I11 | 11 | I | formula | =K46 | 0 | "$"#,##0.00 |
+
+[block 699]
+| J11 | 11 | J | formula | =L46 | 0 | "$"#,##0.00 |
+
+[block 700]
+| K11 | 11 | K | formula | =M46 | 0 | "$"#,##0.00 |
+
+[block 701]
+| N11 | 11 | N | text_or_label | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | General |
+
+[block 702]
+| O11 | 11 | O | text_or_label | - | - | General |
+
+[block 703]
+| P11 | 11 | P | formula | =(Y37*24)*30 | 23594.4 | "$"#,##0.00_);\\("$"#,##0.00\\) |
+
+[block 704]
+| Q11 | 11 | Q | formula | =(((Y54*24)*30)+(AB54*1)) | 6855.4 | "$"#,##0.00 |
+
+[block 705]
+| R11 | 11 | R | formula | =H86 | 0 | "$"#,##0 |
+
+[block 706]
+| S11 | 11 | S | formula | =I86 | 0 | "$"#,##0 |
+
+[block 707]
+| T11 | 11 | T | formula | =J86 | 0 | "$"#,##0 |
+
+[block 708]
+| B12 | 12 | B | text_or_label | Total | Total | General |
+
+[block 709]
+| C12 | 12 | C | formula | =C10 | 581000 | "$"#,##0 |
+
+[block 710]
+| D12 | 12 | D | formula | =D10 | 359857.2 | "$"#,##0 |
+
+[block 711]
+| E12 | 12 | E | formula | =E10 | 78573.59999999999 | "$"#,##0 |
+
+[block 712]
+| F12 | 12 | F | formula | =F8+F9+G10+H11 | 451503.3600000001 | "$"#,##0 |
+
+[block 713]
+| G12 | 12 | G | formula | =SUM(G8:G10)+H11 | 738650.8800000001 | "$"#,##0 |
+
+[block 714]
+| H12 | 12 | H | formula | =SUM(H8:H11) | 473932.8000000001 | "$"#,##0 |
+
+[block 715]
+| I12 | 12 | I | formula | =I8+I9+J10+K11 | 4460.544000000002 | "$"#,##0 |
+
+[block 716]
+| J12 | 12 | J | formula | =SUM(J8:J10)+K11 | 15890.688000000002 | "$"#,##0 |
+
+[block 717]
+| K12 | 12 | K | formula | =SUM(K8:K11) | 111513.60000000003 | "$"#,##0 |
+
+[block 718]
+| N12 | 12 | N | text_or_label | Total | Total | General |
+
+[block 719]
+| O12 | 12 | O | formula | =O10 | -- | "$"#,##0 |
+
+[block 720]
+| P12 | 12 | P | formula | =P11 | 23594.4 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 721]
+| Q12 | 12 | Q | formula | =Q11 | 6855.4 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 722]
+| R12 | 12 | R | formula | =R8+R9+S10+T11 | 0 | "$"#,##0 |
+
+[block 723]
+| S12 | 12 | S | formula | =SUM(S8:S10)+T11 | 0 | "$"#,##0 |
+
+[block 724]
+| T12 | 12 | T | formula | =SUM(T8:T11) | 0 | "$"#,##0 |
+
+[block 725]
+| A13 | 13 | A | text_or_label | No of Employees (50K) | No of Employees (50K) | General |
+
+[block 726]
+| B13 | 13 | B | text_or_label | TCO for 2 years (Around 50bn Token per Month) | TCO for 2 years (Around 50bn Token per Month) | General |
+
+[block 727]
+| N13 | 13 | N | text_or_label | Short Duration 1 Month (3Bn Token per Month) | Short Duration 1 Month (3Bn Token per Month) | General |
+
+[block 728]
+| B14 | 14 | B | text_or_label | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | General |
+
+[block 729]
+| C14 | 14 | C | formula | =$R$75 | 940000 | "$"#,##0 |
+
+[block 730]
+| D14 | 14 | D | formula | =$R$40 | 3238714.8000000003 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 731]
+| E14 | 14 | E | formula | =$R$55 | 637812 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 732]
+| F14 | 14 | F | formula | =H51+F8 | 568719.3600000001 | "$"#,##0 |
+
+[block 733]
+| G14 | 14 | G | formula | =I51+G8 | 1706158.08 | "$"#,##0 |
+
+[block 734]
+| H14 | 14 | H | formula | =J51+H8 | 473932.8000000001 | "$"#,##0 |
+
+[block 735]
+| I14 | 14 | I | formula | =K51+I8 | 4460.544000000002 | "$"#,##0.00 |
+
+[block 736]
+| J14 | 14 | J | formula | =L51+J8 | 15890.688000000002 | "$"#,##0.00 |
+
+[block 737]
+| K14 | 14 | K | formula | =M51+K8 | 111513.60000000003 | "$"#,##0.00 |
+
+[block 738]
+| N14 | 14 | N | text_or_label | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | General |
+
+[block 739]
+| O14 | 14 | O | formula | =$W$69 | -- | "$"#,##0 |
+
+[block 740]
+| P14 | 14 | P | formula | =(Y38*24)*30 | 19584 | "$"#,##0 |
+
+[block 741]
+| Q14 | 14 | Q | formula | =(((Y55*24)*30)+(AB55*1)) | 3183.4 | "$"#,##0 |
+
+[block 742]
+| R14 | 14 | R | formula | =H67 | 0 | "$"#,##0 |
+
+[block 743]
+| S14 | 14 | S | formula | =I67 | 0 | "$"#,##0 |
+
+[block 744]
+| T14 | 14 | T | formula | =J67 | 0 | "$"#,##0 |
+
+[block 745]
+| B15 | 15 | B | text_or_label | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | General |
+
+[block 746]
+| C15 | 15 | C | formula | =$R$75 | 940000 | "$"#,##0 |
+
+[block 747]
+| D15 | 15 | D | formula | =$R$40 | 3238714.8000000003 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 748]
+| E15 | 15 | E | formula | =$R$55 | 637812 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 749]
+| F15 | 15 | F | formula | =H52+F9 | 292723.20000000007 | "$"#,##0 |
+
+[block 750]
+| G15 | 15 | G | formula | =I52+G9 | 878169.6000000003 | "$"#,##0 |
+
+[block 751]
+| H15 | 15 | H | formula | =J52+H9 | 0 | "$"#,##0 |
+
+[block 752]
+| I15 | 15 | I | formula | =K52+I9 | 0 | "$"#,##0.00 |
+
+[block 753]
+| J15 | 15 | J | formula | =L52+J9 | 0 | "$"#,##0.00 |
+
+[block 754]
+| K15 | 15 | K | formula | =M52+K9 | 0 | "$"#,##0.00 |
+
+[block 755]
+| N15 | 15 | N | text_or_label | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | General |
+
+[block 756]
+| O15 | 15 | O | formula | =$W$69 | -- | "$"#,##0 |
+
+[block 757]
+| P15 | 15 | P | formula | =(Y38*24)*30 | 19584 | "$"#,##0 |
+
+[block 758]
+| Q15 | 15 | Q | formula | =(((Y54*24)*30)+(AB54*1)) | 6855.4 | "$"#,##0 |
+
+[block 759]
+| R15 | 15 | R | formula | =H68 | 0 | "$"#,##0 |
+
+[block 760]
+| S15 | 15 | S | formula | =I68 | 0 | "$"#,##0 |
+
+[block 761]
+| T15 | 15 | T | formula | =J68 | 0 | "$"#,##0 |
+
+[block 762]
+| B16 | 16 | B | text_or_label | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | General |
+
+[block 763]
+| C16 | 16 | C | formula | =$R$75 | 940000 | "$"#,##0 |
+
+[block 764]
+| D16 | 16 | D | formula | =$R$40 | 3238714.8000000003 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 765]
+| E16 | 16 | E | formula | =$R$55 | 637812 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 766]
+| F16 | 16 | F | text_or_label | - | - | "$"#,##0 |
+
+[block 767]
+| G16 | 16 | G | formula | =I53+G10 | 1847577.6 | "$"#,##0 |
+
+[block 768]
+| H16 | 16 | H | formula | =J53+H10 | 0 | "$"#,##0 |
+
+[block 769]
+| J16 | 16 | J | formula | =L53+J10 | 0 | "$"#,##0.00 |
+
+[block 770]
+| K16 | 16 | K | formula | =M53+K10 | 0 | "$"#,##0.00 |
+
+[block 771]
+| N16 | 16 | N | text_or_label | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | General |
+
+[block 772]
+| O16 | 16 | O | formula | =$W$69 | -- | "$"#,##0 |
+
+[block 773]
+| P16 | 16 | P | formula | =(Y37*24)*30 | 23594.4 | "$"#,##0 |
+
+[block 774]
+| Q16 | 16 | Q | formula | =(((Y54*24)*30)+(AB54*1)) | 6855.4 | "$"#,##0 |
+
+[block 775]
+| R16 | 16 | R | formula | =H69 | 0 | "$"#,##0 |
+
+[block 776]
+| S16 | 16 | S | formula | =I69 | 0 | "$"#,##0 |
+
+[block 777]
+| T16 | 16 | T | formula | =J69 | 0 | "$"#,##0 |
+
+[block 778]
+| B17 | 17 | B | text_or_label | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | General |
+
+[block 779]
+| C17 | 17 | C | formula | =$R$75 | 940000 | "$"#,##0 |
+
+[block 780]
+| D17 | 17 | D | formula | =$R$40 | 3238714.8000000003 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 781]
+| E17 | 17 | E | formula | =$R$55 | 637812 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 782]
+| F17 | 17 | F | text_or_label | - | - | "$"#,##0 |
+
+[block 783]
+| G17 | 17 | G | text_or_label | - | - | "$"#,##0 |
+
+[block 784]
+| H17 | 17 | H | formula | =J54+H11 | 0 | "$"#,##0 |
+
+[block 785]
+| K17 | 17 | K | formula | =M54+K11 | 0 | "$"#,##0.00 |
+
+[block 786]
+| N17 | 17 | N | text_or_label | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | General |
+
+[block 787]
+| O17 | 17 | O | text_or_label | - | - | "$"#,##0 |
+
+[block 788]
+| P17 | 17 | P | formula | =(Y37*24)*30 | 23594.4 | "$"#,##0 |
+
+[block 789]
+| Q17 | 17 | Q | formula | =(((Y54*24)*30)+(AB54*1)) | 6855.4 | "$"#,##0 |
+
+[block 790]
+| R17 | 17 | R | formula | =H70 | 0 | "$"#,##0 |
+
+[block 791]
+| S17 | 17 | S | formula | =I70 | 0 | "$"#,##0 |
+
+[block 792]
+| T17 | 17 | T | formula | =J70 | 0 | "$"#,##0 |
+
+[block 793]
+| B18 | 18 | B | text_or_label | Total | Total | General |
+
+[block 794]
+| C18 | 18 | C | formula | =C16 | 940000 | "$"#,##0 |
+
+[block 795]
+| D18 | 18 | D | formula | =D16 | 3238714.8000000003 | "$"#,##0 |
+
+[block 796]
+| E18 | 18 | E | formula | =E16 | 637812 | "$"#,##0 |
+
+[block 797]
+| F18 | 18 | F | formula | =F14+F15+G16+H17 | 2709020.16 | "$"#,##0 |
+
+[block 798]
+| G18 | 18 | G | formula | =SUM(G14:G16)+H17 | 4431905.280000001 | "$"#,##0 |
+
+[block 799]
+| H18 | 18 | H | formula | =SUM(H14:H17) | 473932.8000000001 | "$"#,##0 |
+
+[block 800]
+| I18 | 18 | I | formula | =I14+I15+J16+K17 | 4460.544000000002 | "$"#,##0 |
+
+[block 801]
+| J18 | 18 | J | formula | =SUM(J14:J16)+K17 | 15890.688000000002 | "$"#,##0 |
+
+[block 802]
+| K18 | 18 | K | formula | =SUM(K14:K17) | 111513.60000000003 | "$"#,##0 |
+
+[block 803]
+| N18 | 18 | N | text_or_label | Total | Total | General |
+
+[block 804]
+| O18 | 18 | O | formula | =O16 | -- | "$"#,##0 |
+
+[block 805]
+| P18 | 18 | P | formula | =P17 | 23594.4 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 806]
+| Q18 | 18 | Q | formula | =Q17 | 6855.4 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 807]
+| R18 | 18 | R | formula | =R14+R15+S16+T17 | 0 | "$"#,##0 |
+
+[block 808]
+| S18 | 18 | S | formula | =SUM(S14:S16)+T17 | 0 | "$"#,##0 |
+
+[block 809]
+| T18 | 18 | T | formula | =SUM(T14:T17) | 0 | "$"#,##0 |
+
+[block 810]
+| A19 | 19 | A | text_or_label | No of Employees (100K) | No of Employees (100K) | General |
+
+[block 811]
+| B19 | 19 | B | text_or_label | TCO for 3 years (Around 100bn Token per Month) | TCO for 3 years (Around 100bn Token per Month) | General |
+
+[block 812]
+| N19 | 19 | N | text_or_label | Mid Duration 6 Month (5Bn Token per Month) | Mid Duration 6 Month (5Bn Token per Month) | General |
+
+[block 813]
+| B20 | 20 | B | text_or_label | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | General |
+
+[block 814]
+| C20 | 20 | C | formula | =$S$75 | 3062000 | "$"#,##0 |
+
+[block 815]
+| D20 | 20 | D | formula | =$S$40 | 7916858.4 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 816]
+| E20 | 20 | E | formula | =$S$55 | 2435364 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 817]
+| F20 | 20 | F | formula | =H60+F14 | 1990517.7600000002 | "$"#,##0 |
+
+[block 818]
+| G20 | 20 | G | formula | =I60+G14 | 5971553.280000001 | "$"#,##0 |
+
+[block 819]
+| H20 | 20 | H | formula | =J60+H14 | 473932.8000000001 | "$"#,##0 |
+
+[block 820]
+| I20 | 20 | I | formula | =K60+I14 | 4460.544000000002 | "$"#,##0.00 |
+
+[block 821]
+| J20 | 20 | J | formula | =L60+J14 | 15890.688000000002 | "$"#,##0.00 |
+
+[block 822]
+| K20 | 20 | K | formula | =M60+K14 | 1784217.6000000003 | "$"#,##0.00 |
+
+[block 823]
+| N20 | 20 | N | text_or_label | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | General |
+
+[block 824]
+| O20 | 20 | O | formula | =$W$69 | -- | "$"#,##0 |
+
+[block 825]
+| P20 | 20 | P | formula | =(32.7*24)*22 | 17265.600000000002 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 826]
+| Q20 | 20 | Q | formula | =Q14 | 3183.4 | "$"#,##0 |
+
+[block 827]
+| R20 | 20 | R | formula | =H75 | 0 | "$"#,##0 |
+
+[block 828]
+| S20 | 20 | S | formula | =I75 | 0 | "$"#,##0 |
+
+[block 829]
+| T20 | 20 | T | formula | =J75 | 0 | "$"#,##0 |
+
+[block 830]
+| B21 | 21 | B | text_or_label | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | General |
+
+[block 831]
+| C21 | 21 | C | formula | =$S$75 | 3062000 | "$"#,##0 |
+
+[block 832]
+| D21 | 21 | D | formula | =$S$40 | 7916858.4 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 833]
+| E21 | 21 | E | formula | =$S$55 | 2435364 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 834]
+| F21 | 21 | F | formula | =H61+F15 | 1024531.2000000003 | "$"#,##0 |
+
+[block 835]
+| G21 | 21 | G | formula | =I61+G15 | 3073593.6000000015 | "$"#,##0 |
+
+[block 836]
+| H21 | 21 | H | formula | =J61+H15 | 0 | "$"#,##0 |
+
+[block 837]
+| I21 | 21 | I | formula | =K61+I15 | 0 | "$"#,##0.00 |
+
+[block 838]
+| J21 | 21 | J | formula | =L61+J15 | 0 | "$"#,##0.00 |
+
+[block 839]
+| K21 | 21 | K | formula | =M61+K15 | 1280664.0000000002 | "$"#,##0.00 |
+
+[block 840]
+| N21 | 21 | N | text_or_label | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | General |
+
+[block 841]
+| O21 | 21 | O | formula | =$W$69 | -- | "$"#,##0 |
+
+[block 842]
+| P21 | 21 | P | formula | =(32.7*24)*22 | 17265.600000000002 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 843]
+| Q21 | 21 | Q | formula | =Q15 | 6855.4 | "$"#,##0 |
+
+[block 844]
+| R21 | 21 | R | formula | =H76 | 0 | "$"#,##0 |
+
+[block 845]
+| S21 | 21 | S | formula | =I76 | 0 | "$"#,##0 |
+
+[block 846]
+| T21 | 21 | T | formula | =J76 | 0 | "$"#,##0 |
+
+[block 847]
+| B22 | 22 | B | text_or_label | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | General |
+
+[block 848]
+| C22 | 22 | C | formula | =$S$75 | 3062000 | "$"#,##0 |
+
+[block 849]
+| D22 | 22 | D | formula | =$S$40 | 7916858.4 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 850]
+| E22 | 22 | E | formula | =$S$55 | 2435364 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 851]
+| F22 | 22 | F | text_or_label | - | - | "$"#,##0 |
+
+[block 852]
+| G22 | 22 | G | formula | =I62+G16 | 6466521.6 | "$"#,##0 |
+
+[block 853]
+| H22 | 22 | H | formula | =J62+H16 | 0 | "$"#,##0 |
+
+[block 854]
+| J22 | 22 | J | formula | =L62+J16 | 0 | "$"#,##0.00 |
+
+[block 855]
+| K22 | 22 | K | formula | =M62+K16 | 2566080 | "$"#,##0.00 |
+
+[block 856]
+| N22 | 22 | N | text_or_label | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | General |
+
+[block 857]
+| O22 | 22 | O | formula | =$W$69 | -- | "$"#,##0 |
+
+[block 858]
+| P22 | 22 | P | formula | =(32.7*24)*22 | 17265.600000000002 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 859]
+| Q22 | 22 | Q | formula | =Q16 | 6855.4 | "$"#,##0 |
+
+[block 860]
+| R22 | 22 | R | formula | =H77 | 0 | "$"#,##0 |
+
+[block 861]
+| S22 | 22 | S | formula | =I77 | 0 | "$"#,##0 |
+
+[block 862]
+| T22 | 22 | T | formula | =J77 | 0 | "$"#,##0 |
+
+[block 863]
+| B23 | 23 | B | text_or_label | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | General |
+
+[block 864]
+| C23 | 23 | C | formula | =$S$75 | 3062000 | "$"#,##0 |
+
+[block 865]
+| D23 | 23 | D | formula | =$S$40 | 7916858.4 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 866]
+| E23 | 23 | E | formula | =$S$55 | 2435364 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 867]
+| F23 | 23 | F | text_or_label | - | - | "$"#,##0 |
+
+[block 868]
+| G23 | 23 | G | text_or_label | - | - | "$"#,##0 |
+
+[block 869]
+| H23 | 23 | H | formula | =J63+H17 | 0 | "$"#,##0 |
+
+[block 870]
+| K23 | 23 | K | formula | =M63+K17 | 534600 | "$"#,##0.00 |
+
+[block 871]
+| N23 | 23 | N | text_or_label | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | General |
+
+[block 872]
+| O23 | 23 | O | text_or_label | - | - | "$"#,##0 |
+
+[block 873]
+| P23 | 23 | P | formula | =(32.7*24)*22 | 17265.600000000002 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 874]
+| Q23 | 23 | Q | formula | =Q17 | 6855.4 | "$"#,##0 |
+
+[block 875]
+| R23 | 23 | R | formula | =H78 | 0 | "$"#,##0 |
+
+[block 876]
+| S23 | 23 | S | formula | =I78 | 0 | "$"#,##0 |
+
+[block 877]
+| T23 | 23 | T | formula | =J78 | 0 | "$"#,##0 |
+
+[block 878]
+| B24 | 24 | B | text_or_label | Total | Total | General |
+
+[block 879]
+| C24 | 24 | C | formula | =C22 | 3062000 | "$"#,##0 |
+
+[block 880]
+| D24 | 24 | D | formula | =D22 | 7916858.4 | "$"#,##0 |
+
+[block 881]
+| E24 | 24 | E | formula | =E22 | 2435364 | "$"#,##0 |
+
+[block 882]
+| F24 | 24 | F | formula | =F20+F21+G22+H23 | 9481570.56 | "$"#,##0 |
+
+[block 883]
+| G24 | 24 | G | formula | =SUM(G20:G22)+H23 | 15511668.480000002 | "$"#,##0 |
+
+[block 884]
+| H24 | 24 | H | formula | =SUM(H20:H23) | 473932.8000000001 | "$"#,##0 |
+
+[block 885]
+| I24 | 24 | I | formula | =I20+I21+J22+K23 | 539060.544 | "$"#,##0 |
+
+[block 886]
+| J24 | 24 | J | formula | =SUM(J20:J22)+K23 | 550490.688 | "$"#,##0 |
+
+[block 887]
+| K24 | 24 | K | formula | =SUM(K20:K23) | 6165561.600000001 | "$"#,##0 |
+
+[block 888]
+| N24 | 24 | N | text_or_label | Total | Total | General |
+
+[block 889]
+| O24 | 24 | O | formula | =O22 | -- | "$"#,##0 |
+
+[block 890]
+| P24 | 24 | P | formula | =P23 | 17265.600000000002 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 891]
+| Q24 | 24 | Q | formula | =Q23 | 6855.4 | "$"#,##0_);\\("$"#,##0\\) |
+
+[block 892]
+| R24 | 24 | R | formula | =R20+R21+S22+T23 | 0 | "$"#,##0 |
+
+[block 893]
+| S24 | 24 | S | formula | =SUM(S20:S22)+T23 | 0 | "$"#,##0 |
+
+[block 894]
+| T24 | 24 | T | formula | =SUM(T20:T23) | 0 | "$"#,##0 |
+
+[block 895]
+| P31 | 31 | P | text_or_label | Hyperscalers Calculation | Hyperscalers Calculation | General |
+
+[block 896]
+| P34 | 34 | P | text_or_label | TCO - Hyperscalers GPU Rent (AWS) | TCO - Hyperscalers GPU Rent (AWS) | General |
+
+[block 897]
+| U34 | 34 | U | text_or_label | HyperScalers Cloud infra | HyperScalers Cloud infra | General |
+
+[block 898]
+| V34 | 34 | V | text_or_label | Company | Company | General |
+
+[block 899]
+| W34 | 34 | W | text_or_label | Model Tier | Model Tier | General |
+
+[block 900]
+| X34 | 34 | X | text_or_label | GPU | GPU | General |
+
+[block 901]
+| Y34 | 34 | Y | text_or_label | On-Demand (per hour) | On-Demand (per hour) | General |
+
+[block 902]
+| Z34 | 34 | Z | text_or_label | Other Cost Per Month | Other Cost Per Month | General |
+
+[block 903]
+| AA34 | 34 | AA | text_or_label |   |   | General |
+
+[block 904]
+| AB34 | 34 | AB | text_or_label | p4de.24xlarge (8x A100 80GB) - Conservative Planning | p4de.24xlarge (8x A100 80GB) - Conservative Planning | General |
+
+[block 905]
+| D35 | 35 | D | text_or_label | Closed Source | Closed Source | General |
+
+[block 906]
+| H35 | 35 | H | text_or_label | Open Source | Open Source | General |
+
+[block 907]
+| P35 | 35 | P | text_or_label | Year | Year | General |
+
+[block 908]
+| Q35 | 35 | Q | text_or_label | 1st Year | 1st Year | General |
+
+[block 909]
+| R35 | 35 | R | text_or_label | 2nd Year | 2nd Year | General |
+
+[block 910]
+| S35 | 35 | S | text_or_label | 3rd Year | 3rd Year | General |
+
+[block 911]
+| U35 | 35 | U | text_or_label | p5.48xlarge (8x H100 80GB) --> Per hour | p5.48xlarge (8x H100 80GB) --> Per hour | General |
+
+[block 912]
+| V35 | 35 | V | text_or_label | AWS | AWS | General |
+
+[block 913]
+| W35 | 35 | W | text_or_label | Frontier | Frontier | General |
+
+[block 914]
+| X35 | 35 | X | numeric | 8 | 8 | General |
+
+[block 915]
+| Y35 | 35 | Y | numeric | 98.32 | 98.32 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 916]
+| Z35 | 35 | Z | numeric | 80 | 80 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 917]
+| B36 | 36 | B | text_or_label | Model | Model | General |
+
+[block 918]
+| C36 | 36 | C | text_or_label | Model Tier | Model Tier | General |
+
+[block 919]
+| D36 | 36 | D | text_or_label | Input Token Cost (Per Million) | Input Token Cost (Per Million) | General |
+
+[block 920]
+| E36 | 36 | E | text_or_label | Output Token Cost (Per Million) | Output Token Cost (Per Million) | General |
+
+[block 921]
+| F36 | 36 | F | text_or_label | Model | Model | General |
+
+[block 922]
+| G36 | 36 | G | text_or_label | Model Tier | Model Tier | General |
+
+[block 923]
+| H36 | 36 | H | text_or_label | Input Token Cost (Per Million) | Input Token Cost (Per Million) | General |
+
+[block 924]
+| I36 | 36 | I | text_or_label | Output Token Cost (Per Million) | Output Token Cost (Per Million) | General |
+
+[block 925]
+| P36 | 36 | P | text_or_label | Token Consumption | Token Consumption | General |
+
+[block 926]
+| Q36 | 36 | Q | text_or_label | 10-15bn | 10-15bn | General |
+
+[block 927]
+| R36 | 36 | R | text_or_label | 50-80bn  | 50-80bn  | General |
+
+[block 928]
+| S36 | 36 | S | text_or_label | 150-200bn  | 150-200bn  | General |
+
+[block 929]
+| U36 | 36 | U | text_or_label | p4de.24xlarge 8x A100 80GB SXM<br>80GB | p4de.24xlarge 8x A100 80GB SXM<br>80GB | General |
+
+[block 930]
+| V36 | 36 | V | text_or_label | AWS | AWS | General |
+
+[block 931]
+| W36 | 36 | W | text_or_label | Mid | Mid | General |
+
+[block 932]
+| X36 | 36 | X | numeric | 8 | 8 | General |
+
+[block 933]
+| Y36 | 36 | Y | numeric | 40.97 | 40.97 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 934]
+| Z36 | 36 | Z | numeric | 80 | 80 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 935]
+| AB36 | 36 | AB | text_or_label | Monthly Volume | Monthly Volume | General |
+
+[block 936]
+| AC36 | 36 | AC | text_or_label | Instances Needed | Instances Needed | General |
+
+[block 937]
+| AD36 | 36 | AD | text_or_label | Total GPUs | Total GPUs | General |
+
+[block 938]
+| AE36 | 36 | AE | text_or_label | With 20% Buffer | With 20% Buffer | General |
+
+[block 939]
+| AF36 | 36 | AF | text_or_label | Recommendation | Recommendation | General |
+
+[block 940]
+| B37 | 37 | B | text_or_label | Claude Haiku 4.5 | Claude Haiku 4.5 | General |
+
+[block 941]
+| C37 | 37 | C | text_or_label | Basic | Basic | General |
+
+[block 942]
+| D37 | 37 | D | numeric | 1 | 1 | "$"#,##0.00 |
+
+[block 943]
+| E37 | 37 | E | numeric | 5 | 5 | "$"#,##0.00 |
+
+[block 944]
+| F37 | 37 | F | text_or_label | Llama 3.1 8B, Nemotron 3 Nano, Mistral Small 4 | Llama 3.1 8B, Nemotron 3 Nano, Mistral Small 4 | General |
+
+[block 945]
+| G37 | 37 | G | text_or_label | Basic | Basic | General |
+
+[block 946]
+| H37 | 37 | H | numeric | 0.1 | 0.1 | "$"#,##0.00 |
+
+[block 947]
+| I37 | 37 | I | numeric | 0.2 | 0.2 | "$"#,##0.00 |
+
+[block 948]
+| P37 | 37 | P | text_or_label | p4de.24xlarge 8x A100 80GB SXM<br>80GB | p4de.24xlarge 8x A100 80GB SXM<br>80GB | General |
+
+[block 949]
+| Q37 | 37 | Q | text_or_label | One cluster | One cluster | General |
+
+[block 950]
+| R37 | 37 | R | text_or_label | 8 Cluster | 8 Cluster | General |
+
+[block 951]
+| S37 | 37 | S | text_or_label | 13 Cluster | 13 Cluster | General |
+
+[block 952]
+| U37 | 37 | U | text_or_label | p4de.24xlarge 8x A100 40GB SXM<br>80GB | p4de.24xlarge 8x A100 40GB SXM<br>80GB | General |
+
+[block 953]
+| V37 | 37 | V | text_or_label | AWS | AWS | General |
+
+[block 954]
+| W37 | 37 | W | text_or_label | Mid | Mid | General |
+
+[block 955]
+| X37 | 37 | X | numeric | 8 | 8 | General |
+
+[block 956]
+| Y37 | 37 | Y | numeric | 32.77 | 32.77 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 957]
+| Z37 | 37 | Z | numeric | 80 | 80 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 958]
+| AB37 | 37 | AB | text_or_label | 100B | 100B | General |
+
+[block 959]
+| AC37 | 37 | AC | text_or_label | 6.8 → 7 | 6.8 → 7 | General |
+
+[block 960]
+| AD37 | 37 | AD | text_or_label | 56 GPUs | 56 GPUs | General |
+
+[block 961]
+| AE37 | 37 | AE | text_or_label | 9 instances (72 GPUs) | 9 instances (72 GPUs) | General |
+
+[block 962]
+| AF37 | 37 | AF | text_or_label | 8-9 instances | 8-9 instances | General |
+
+[block 963]
+| B38 | 38 | B | text_or_label | Claude Sonnet 4.6 | Claude Sonnet 4.6 | General |
+
+[block 964]
+| C38 | 38 | C | text_or_label | Balanced Performance | Balanced Performance | General |
+
+[block 965]
+| D38 | 38 | D | numeric | 3 | 3 | "$"#,##0.00 |
+
+[block 966]
+| E38 | 38 | E | numeric | 15 | 15 | "$"#,##0.00 |
+
+[block 967]
+| F38 | 38 | F | text_or_label | Llama 4 Scout, Nemotron 3 Super, Mistral Large 3 | Llama 4 Scout, Nemotron 3 Super, Mistral Large 3 | General |
+
+[block 968]
+| G38 | 38 | G | text_or_label | Balanced Performance | Balanced Performance | General |
+
+[block 969]
+| H38 | 38 | H | numeric | 0.3 | 0.3 | "$"#,##0.00 |
+
+[block 970]
+| I38 | 38 | I | numeric | 0.75 | 0.75 | "$"#,##0.00 |
+
+[block 971]
+| P38 | 38 | P | text_or_label | GPU Rent Cost | GPU Rent Cost | General |
+
+[block 972]
+| Q38 | 38 | Q | formula | =((Y36*24)*365) | 358897.2 | #,##0 |
+
+[block 973]
+| R38 | 38 | R | formula | =(Q38*8)+Q38 | 3230074.8000000003 | #,##0 |
+
+[block 974]
+| S38 | 38 | S | formula | =(Q38*13)+R38 | 7895738.4 | #,##0 |
+
+[block 975]
+| U38 | 38 | U | text_or_label | ND96amsr_A100_v4<br>8x A100 80GB 8 | ND96amsr_A100_v4<br>8x A100 80GB 8 | General |
+
+[block 976]
+| V38 | 38 | V | text_or_label | Azure | Azure | General |
+
+[block 977]
+| W38 | 38 | W | text_or_label | Mid | Mid | General |
+
+[block 978]
+| X38 | 38 | X | numeric | 8 | 8 | General |
+
+[block 979]
+| Y38 | 38 | Y | numeric | 27.2 | 27.2 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 980]
+| Z38 | 38 | Z | numeric | 80 | 80 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 981]
+| AB38 | 38 | AB | text_or_label | 120B | 120B | General |
+
+[block 982]
+| AC38 | 38 | AC | text_or_label | 8.2 → 9 | 8.2 → 9 | General |
+
+[block 983]
+| AD38 | 38 | AD | text_or_label | 72 GPUs | 72 GPUs | General |
+
+[block 984]
+| AE38 | 38 | AE | text_or_label | 10 instances (80 GPUs) | 10 instances (80 GPUs) | General |
+
+[block 985]
+| AF38 | 38 | AF | text_or_label | 9-10 instances | 9-10 instances | General |
+
+[block 986]
+| B39 | 39 | B | text_or_label | Claude Opus 4.8 | Claude Opus 4.8 | General |
+
+[block 987]
+| C39 | 39 | C | text_or_label | Frontier / Flagship | Frontier / Flagship | General |
+
+[block 988]
+| D39 | 39 | D | numeric | 5 | 5 | "$"#,##0.00 |
+
+[block 989]
+| E39 | 39 | E | numeric | 25 | 25 | "$"#,##0.00 |
+
+[block 990]
+| F39 | 39 | F | text_or_label | Llama 4 Maverick, Nemotron 3 Ultra, Mistral Medium 3.5 | Llama 4 Maverick, Nemotron 3 Ultra, Mistral Medium 3.5 | General |
+
+[block 991]
+| G39 | 39 | G | text_or_label | Frontier / Flagship | Frontier / Flagship | General |
+
+[block 992]
+| H39 | 39 | H | numeric | 2.5 | 2.5 | "$"#,##0.00 |
+
+[block 993]
+| I39 | 39 | I | numeric | 5 | 5 | "$"#,##0.00 |
+
+[block 994]
+| P39 | 39 | P | text_or_label | Other Cost | Other Cost | General |
+
+[block 995]
+| Q39 | 39 | Q | formula | =(Z36*12) | 960 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 996]
+| R39 | 39 | R | formula | =(Q39*8)+Q39 | 8640 | #,##0 |
+
+[block 997]
+| S39 | 39 | S | formula | =(Q39*13)+R39 | 21120 | #,##0 |
+
+[block 998]
+| U39 | 39 | U | text_or_label | NC48ads_A100_v4 | NC48ads_A100_v4 | General |
+
+[block 999]
+| V39 | 39 | V | text_or_label | Azure | Azure | General |
+
+[block 1000]
+| W39 | 39 | W | text_or_label | Mid | Mid | General |
+
+[block 1001]
+| X39 | 39 | X | numeric | 2 | 2 | General |
+
+[block 1002]
+| Y39 | 39 | Y | numeric | 7.353 | 7.353 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 1003]
+| Z39 | 39 | Z | numeric | 80 | 80 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 1004]
+| AB39 | 39 | AB | text_or_label | 150B | 150B | General |
+
+[block 1005]
+| AC39 | 39 | AC | text_or_label | 10.3 → 11 | 10.3 → 11 | General |
+
+[block 1006]
+| AD39 | 39 | AD | text_or_label | 88 GPUs | 88 GPUs | General |
+
+[block 1007]
+| AE39 | 39 | AE | text_or_label | 13 instances (104 GPUs) | 13 instances (104 GPUs) | General |
+
+[block 1008]
+| AF39 | 39 | AF | text_or_label | 11-12 instances | 11-12 instances | General |
+
+[block 1009]
+| H40 | 40 | H | text_or_label | Values in US$ | Values in US$ | General |
+
+[block 1010]
+| K40 | 40 | K | text_or_label | Values in US$ | Values in US$ | General |
+
+[block 1011]
+| P40 | 40 | P | text_or_label | Total Cost | Total Cost | General |
+
+[block 1012]
+| Q40 | 40 | Q | formula | =SUM(Q38:Q39) | 359857.2 | "$"#,##0 |
+
+[block 1013]
+| R40 | 40 | R | formula | =SUM(R38:R39) | 3238714.8000000003 | "$"#,##0 |
+
+[block 1014]
+| S40 | 40 | S | formula | =SUM(S38:S39) | 7916858.4 | "$"#,##0 |
+
+[block 1015]
+| U40 | 40 | U | text_or_label | NC96ads_A100_v4 | NC96ads_A100_v4 | General |
+
+[block 1016]
+| V40 | 40 | V | text_or_label | Azure | Azure | General |
+
+[block 1017]
+| W40 | 40 | W | text_or_label | Mid | Mid | General |
+
+[block 1018]
+| X40 | 40 | X | numeric | 4 | 4 | General |
+
+[block 1019]
+| Y40 | 40 | Y | numeric | 14.711 | 14.711 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 1020]
+| Z40 | 40 | Z | numeric | 80 | 80 | "$"#,##0.0_);\\("$"#,##0.0\\) |
+
+[block 1021]
+| AB40 | 40 | AB | text_or_label | 180B | 180B | General |
+
+[block 1022]
+| AC40 | 40 | AC | text_or_label | 12.3 → 13 | 12.3 → 13 | General |
+
+[block 1023]
+| AD40 | 40 | AD | text_or_label | 104 GPUs | 104 GPUs | General |
+
+[block 1024]
+| AE40 | 40 | AE | text_or_label | 15 instances (120 GPUs) | 15 instances (120 GPUs) | General |
+
+[block 1025]
+| AF40 | 40 | AF | text_or_label | 13-15 instances | 13-15 instances | General |
+
+[block 1026]
+| B41 | 41 | B | text_or_label | Model Tier Capable of | Model Tier Capable of | General |
+
+[block 1027]
+| C41 | 41 | C | text_or_label | Use Case | Use Case | General |
+
+[block 1028]
+| D41 | 41 | D | text_or_label | Around 10bn Token per Month | Around 10bn Token per Month | General |
+
+[block 1029]
+| H41 | 41 | H | text_or_label | Closed Source | Closed Source | General |
+
+[block 1030]
+| K41 | 41 | K | text_or_label | Closed Source | Closed Source | General |
+
+[block 1031]
+| AB41 | 41 | AB | text_or_label | 200B | 200B | General |
+
+[block 1032]
+| AC41 | 41 | AC | text_or_label | 13.7 → 14 | 13.7 → 14 | General |
+
+[block 1033]
+| AD41 | 41 | AD | text_or_label | 112 GPUs | 112 GPUs | General |
+
+[block 1034]
+| AE41 | 41 | AE | text_or_label | 17 instances (136 GPUs) | 17 instances (136 GPUs) | General |
+
+[block 1035]
+| AF41 | 41 | AF | text_or_label | 14-16 instances | 14-16 instances | General |
+
+[block 1036]
+| D42 | 42 | D | text_or_label | Input (in MN) | Input (in MN) | General |
+
+[block 1037]
+| E42 | 42 | E | text_or_label | Output (in MN) | Output (in MN) | General |
+
+[block 1038]
+| F42 | 42 | F | text_or_label | Total | Total | General |
+
+[block 1039]
+| H42 | 42 | H | text_or_label | Native Providers - Basic | Native Providers - Basic | General |
+
+[block 1040]
+| I42 | 42 | I | text_or_label | Native Providers - Balanced Performance | Native Providers - Balanced Performance | General |
+
+[block 1041]
+| J42 | 42 | J | text_or_label | Native Providers - Flagship | Native Providers - Flagship | General |
+
+[block 1042]
+| K42 | 42 | K | text_or_label | Native Providers - Basic  | Native Providers - Basic  | General |
+
+[block 1043]
+| L42 | 42 | L | text_or_label | Native Providers - Balanced Performance | Native Providers - Balanced Performance | General |
+
+[block 1044]
+| M42 | 42 | M | text_or_label | Native Providers - Flagship | Native Providers - Flagship | General |
+
+[block 1045]
+| P42 | 42 | P | text_or_label | Note: TCO is calculated over a three-year period, with costs from previous years rolled forward into subsequent years. | Note: TCO is calculated over a three-year period, with costs from previous years rolled forward into subsequent years. | General |
+
+[block 1046]
+| AB42 | 42 | AB | text_or_label | 250B | 250B | General |
+
+[block 1047]
+| AC42 | 42 | AC | text_or_label | 17.1 → 18 | 17.1 → 18 | General |
+
+[block 1048]
+| AD42 | 42 | AD | text_or_label | 144 GPUs | 144 GPUs | General |
+
+[block 1049]
+| AE42 | 42 | AE | text_or_label | 21 instances (168 GPUs) | 21 instances (168 GPUs) | General |
+
+[block 1050]
+| AF42 | 42 | AF | text_or_label | 18-20 instances | 18-20 instances | General |
+
+[block 1051]
+| B43 | 43 | B | text_or_label | All | All | General |
+
+[block 1052]
+| C43 | 43 | C | text_or_label | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | General |
+
+[block 1053]
+| D43 | 43 | D | formula | ='Calculation - AI Tokenomics Sum'!D47 | 11151.36 | #,##0 |
+
+[block 1054]
+| E43 | 43 | E | formula | ='Calculation - AI Tokenomics Sum'!E47 | 16727.040000000005 | #,##0 |
+
+[block 1055]
+| F43 | 43 | F | formula | =D43+E43 | 27878.400000000005 | #,##0 |
+
+[block 1056]
+| G43 | 43 | G | text_or_label | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | General |
+
+[block 1057]
+| H43 | 43 | H | formula | =(D43*$D$37)+(E43*$E$37) | 94786.56000000003 | "$"#,##0.00 |
+
+[block 1058]
+| I43 | 43 | I | formula | =(D43*$D$38)+(E43*$E$38) | 284359.68000000005 | "$"#,##0.00 |
+
+[block 1059]
+| J43 | 43 | J | formula | =(D43*$D$39)+(E43*$E$39) | 473932.8000000001 | "$"#,##0 |
+
+[block 1060]
+| K43 | 43 | K | formula | =(D43*$H$37)+(E43*$I$37) | 4460.544000000002 | "$"#,##0.00 |
+
+[block 1061]
+| L43 | 43 | L | formula | =(D43*$H$38)+(E43*$I$38) | 15890.688000000002 | "$"#,##0.00 |
+
+[block 1062]
+| M43 | 43 | M | formula | =(D43*$H$39)+(E43*$I$39) | 111513.60000000003 | "$"#,##0 |
+
+[block 1063]
+| P43 | 43 | P | text_or_label | - For 1st year, we have considered having one cluster of p4de.24xlarge 8x A100 80GB SXM 80GB<br>- For 2nd year as the load per month increases to 50-80Bn based on that requirement increased the GPU clusters to 8<br>- For 3rd year as the load per month increases to 150-200Bn based on that requirement increased the GPU clusters to 13 | - For 1st year, we have considered having one cluster of p4de.24xlarge 8x A100 80GB SXM 80GB<br>- For 2nd year as the load per month increases to 50-80Bn based on that requirement increased the GPU clusters to 8<br>- For 3rd year as the load per month increases to 150-200Bn based on that requirement increased the GPU clusters to 13 | General |
+
+[block 1064]
+| AB43 | 43 | AB | text_or_label | 300B | 300B | General |
+
+[block 1065]
+| AC43 | 43 | AC | text_or_label | 20.5 → 21 | 20.5 → 21 | General |
+
+[block 1066]
+| AD43 | 43 | AD | text_or_label | 168 GPUs | 168 GPUs | General |
+
+[block 1067]
+| AE43 | 43 | AE | text_or_label | 25 instances (200 GPUs) | 25 instances (200 GPUs) | General |
+
+[block 1068]
+| AF43 | 43 | AF | text_or_label | 21-24 instances | 21-24 instances | General |
+
+[block 1069]
+| B44 | 44 | B | text_or_label | Balance and Agentic | Balance and Agentic | General |
+
+[block 1070]
+| C44 | 44 | C | text_or_label | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | General |
+
+[block 1071]
+| D44 | 44 | D | formula | ='Calculation - AI Tokenomics Sum'!D48 | 24393.600000000006 | #,##0 |
+
+[block 1072]
+| E44 | 44 | E | formula | ='Calculation - AI Tokenomics Sum'!E48 | 4878.720000000002 | #,##0 |
+
+[block 1073]
+| F44 | 44 | F | formula | =D44+E44 | 29272.320000000007 | #,##0 |
+
+[block 1074]
+| G44 | 44 | G | text_or_label | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | General |
+
+[block 1075]
+| H44 | 44 | H | formula | =(D44*$D$37)+(E44*$E$37) | 48787.20000000001 | "$"#,##0 |
+
+[block 1076]
+| I44 | 44 | I | formula | =(D44*$D$38)+(E44*$E$38) | 146361.60000000003 | "$"#,##0.00 |
+
+[block 1077]
+| B45 | 45 | B | text_or_label | Balance and Agentic | Balance and Agentic | General |
+
+[block 1078]
+| C45 | 45 | C | text_or_label | Long Reasoning | Long Reasoning | General |
+
+[block 1079]
+| D45 | 45 | D | formula | ='Calculation - AI Tokenomics Sum'!D49 | 45619.200000000004 | #,##0 |
+
+[block 1080]
+| E45 | 45 | E | formula | ='Calculation - AI Tokenomics Sum'!E49 | 11404.800000000001 | #,##0 |
+
+[block 1081]
+| F45 | 45 | F | formula | =D45+E45 | 57024.00000000001 | #,##0 |
+
+[block 1082]
+| G45 | 45 | G | text_or_label | Long Reasoning | Long Reasoning | General |
+
+[block 1083]
+| H45 | 45 | H | text_or_label | - | - | "$"#,##0.00 |
+
+[block 1084]
+| I45 | 45 | I | formula | =(D45*$D$38)+(E45*$E$38) | 307929.60000000003 | "$"#,##0.00 |
+
+[block 1085]
+| B46 | 46 | B | text_or_label | Agentic | Agentic | General |
+
+[block 1086]
+| C46 | 46 | C | text_or_label | Agentic coding | Agentic coding | General |
+
+[block 1087]
+| D46 | 46 | D | formula | ='Calculation - AI Tokenomics Sum'!D50 | 5702.400000000001 | #,##0 |
+
+[block 1088]
+| E46 | 46 | E | formula | ='Calculation - AI Tokenomics Sum'!E50 | 1900.8 | #,##0 |
+
+[block 1089]
+| F46 | 46 | F | formula | =D46+E46 | 7603.200000000001 | #,##0 |
+
+[block 1090]
+| G46 | 46 | G | text_or_label | Agentic coding | Agentic coding | General |
+
+[block 1091]
+| H46 | 46 | H | text_or_label | - | - | General |
+
+[block 1092]
+| I46 | 46 | I | text_or_label | - | - | General |
+
+[block 1093]
+| F47 | 47 | F | formula | =SUM(F43:F46) | 121777.92000000003 | #,##0 |
+
+[block 1094]
+| P47 | 47 | P | text_or_label | NeoCloud Calculation | NeoCloud Calculation | General |
+
+[block 1095]
+| B49 | 49 | B | text_or_label | Model Tier Capable of | Model Tier Capable of | General |
+
+[block 1096]
+| C49 | 49 | C | text_or_label | Use Case | Use Case | General |
+
+[block 1097]
+| D49 | 49 | D | text_or_label | Around 50bn Token per Month | Around 50bn Token per Month | General |
+
+[block 1098]
+| H49 | 49 | H | text_or_label | Closed Source | Closed Source | General |
+
+[block 1099]
+| P49 | 49 | P | text_or_label | TCO - NeoCloud GPU Rent (CoreWeave) | TCO - NeoCloud GPU Rent (CoreWeave) | General |
+
+[block 1100]
+| U49 | 49 | U | text_or_label | NeoCloud infra | NeoCloud infra | General |
+
+[block 1101]
+| V49 | 49 | V | text_or_label | Company | Company | General |
+
+[block 1102]
+| W49 | 49 | W | text_or_label | Model Tier | Model Tier | General |
+
+[block 1103]
+| X49 | 49 | X | text_or_label | GPU | GPU | General |
+
+[block 1104]
+| Y49 | 49 | Y | text_or_label | On-Demand (per hour) | On-Demand (per hour) | General |
+
+[block 1105]
+| Z49 | 49 | Z | text_or_label | 1-Month Reserved | 1-Month Reserved | General |
+
+[block 1106]
+| AA49 | 49 | AA | text_or_label | 1-Year Reserved | 1-Year Reserved | General |
+
+[block 1107]
+| AB49 | 49 | AB | text_or_label | Other Cost Per Month | Other Cost Per Month | General |
+
+[block 1108]
+| AD49 | 49 | AD | text_or_label | Optimistic Planning (75% effective utilization = 2.0B tokens/GPU/month) | Optimistic Planning (75% effective utilization = 2.0B tokens/GPU/month) | General |
+
+[block 1109]
+| AI49 | 49 | AI | text_or_label |   |   | General |
+
+[block 1110]
+| D50 | 50 | D | text_or_label | Input (in MN) | Input (in MN) | General |
+
+[block 1111]
+| E50 | 50 | E | text_or_label | Output (in MN) | Output (in MN) | General |
+
+[block 1112]
+| F50 | 50 | F | text_or_label | Total | Total | General |
+
+[block 1113]
+| H50 | 50 | H | text_or_label | Native Providers - Basic | Native Providers - Basic | General |
+
+[block 1114]
+| I50 | 50 | I | text_or_label | Native Providers - Balanced Performance | Native Providers - Balanced Performance | General |
+
+[block 1115]
+| P50 | 50 | P | text_or_label | Year | Year | General |
+
+[block 1116]
+| Q50 | 50 | Q | text_or_label | 1st Year | 1st Year | General |
+
+[block 1117]
+| R50 | 50 | R | text_or_label | 2nd Year | 2nd Year | General |
+
+[block 1118]
+| S50 | 50 | S | text_or_label | 3rd Year | 3rd Year | General |
+
+[block 1119]
+| U50 | 50 | U | text_or_label | H100 80GB SXM5 | H100 80GB SXM5 | General |
+
+[block 1120]
+| V50 | 50 | V | text_or_label | CoreWeave | CoreWeave | General |
+
+[block 1121]
+| W50 | 50 | W | text_or_label | Frontier | Frontier | General |
+
+[block 1122]
+| X50 | 50 | X | numeric | 1 | 1 | General |
+
+[block 1123]
+| Y50 | 50 | Y | numeric | 4.76 | 4.76 | "$"#,##0.0 |
+
+[block 1124]
+| Z50 | 50 | Z | numeric | 3.57 | 3.57 | "$"#,##0.0 |
+
+[block 1125]
+| AA50 | 50 | AA | numeric | 2.21 | 2.21 | "$"#,##0.0 |
+
+[block 1126]
+| AB50 | 50 | AB | numeric | 1 | 1 | "$"#,##0.0 |
+
+[block 1127]
+| B51 | 51 | B | text_or_label | All | All | General |
+
+[block 1128]
+| C51 | 51 | C | text_or_label | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | General |
+
+[block 1129]
+| D51 | 51 | D | formula | ='Calculation - AI Tokenomics Sum'!D55 | 55756.799999999996 | #,##0 |
+
+[block 1130]
+| E51 | 51 | E | formula | ='Calculation - AI Tokenomics Sum'!E55 | 83635.20000000001 | #,##0 |
+
+[block 1131]
+| F51 | 51 | F | formula | ='Calculation - AI Tokenomics Sum'!F55 | 139392 | #,##0 |
+
+[block 1132]
+| G51 | 51 | G | text_or_label | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | General |
+
+[block 1133]
+| H51 | 51 | H | formula | =(D51*$D$37)+(E51*$E$37) | 473932.80000000005 | "$"#,##0.00 |
+
+[block 1134]
+| I51 | 51 | I | formula | =(D51*$D$38)+(E51*$E$38) | 1421798.4000000001 | "$"#,##0.00 |
+
+[block 1135]
+| P51 | 51 | P | text_or_label | Token Consumption | Token Consumption | General |
+
+[block 1136]
+| Q51 | 51 | Q | text_or_label | 10-15bn | 10-15bn | General |
+
+[block 1137]
+| R51 | 51 | R | text_or_label | 50-80bn  | 50-80bn  | General |
+
+[block 1138]
+| S51 | 51 | S | text_or_label | 150-200bn  | 150-200bn  | General |
+
+[block 1139]
+| U51 | 51 | U | text_or_label | A100 80GB SXM4 | A100 80GB SXM4 | General |
+
+[block 1140]
+| V51 | 51 | V | text_or_label | CoreWeave | CoreWeave | General |
+
+[block 1141]
+| W51 | 51 | W | text_or_label | Mid | Mid | General |
+
+[block 1142]
+| X51 | 51 | X | numeric | 1 | 1 | General |
+
+[block 1143]
+| Y51 | 51 | Y | numeric | 2.21 | 2.21 | "$"#,##0.0 |
+
+[block 1144]
+| Z51 | 51 | Z | numeric | 1.66 | 1.66 | "$"#,##0.0 |
+
+[block 1145]
+| AA51 | 51 | AA | numeric | 1.28 | 1.28 | "$"#,##0.0 |
+
+[block 1146]
+| AB51 | 51 | AB | numeric | 1 | 1 | "$"#,##0.0 |
+
+[block 1147]
+| AD51 | 51 | AD | text_or_label | Monthly Volume | Monthly Volume | General |
+
+[block 1148]
+| AE51 | 51 | AE | text_or_label | GPUs Needed (Base) | GPUs Needed (Base) | General |
+
+[block 1149]
+| AF51 | 51 | AF | text_or_label | With 20% Buffer | With 20% Buffer | General |
+
+[block 1150]
+| AG51 | 51 | AG | text_or_label | Recommended | Recommended | General |
+
+[block 1151]
+| AH51 | 51 | AH | text_or_label | Server Count (4-GPU) | Server Count (4-GPU) | General |
+
+[block 1152]
+| AI51 | 51 | AI | text_or_label |   |   | General |
+
+[block 1153]
+| B52 | 52 | B | text_or_label | Balance and Agentic | Balance and Agentic | General |
+
+[block 1154]
+| C52 | 52 | C | text_or_label | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | General |
+
+[block 1155]
+| D52 | 52 | D | formula | ='Calculation - AI Tokenomics Sum'!D56 | 121968.00000000003 | #,##0 |
+
+[block 1156]
+| E52 | 52 | E | formula | ='Calculation - AI Tokenomics Sum'!E56 | 24393.60000000001 | #,##0 |
+
+[block 1157]
+| F52 | 52 | F | formula | ='Calculation - AI Tokenomics Sum'!F56 | 146361.60000000003 | #,##0 |
+
+[block 1158]
+| G52 | 52 | G | text_or_label | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | General |
+
+[block 1159]
+| H52 | 52 | H | formula | =(D52*$D$37)+(E52*$E$37) | 243936.00000000006 | "$"#,##0 |
+
+[block 1160]
+| I52 | 52 | I | formula | =(D52*$D$38)+(E52*$E$38) | 731808.0000000002 | "$"#,##0.00 |
+
+[block 1161]
+| P52 | 52 | P | text_or_label | A100 80GB SXM4 | A100 80GB SXM4 | General |
+
+[block 1162]
+| Q52 | 52 | Q | text_or_label | 7 GPUs | 7 GPUs | General |
+
+[block 1163]
+| R52 | 52 | R | text_or_label | 28 GPUs | 28 GPUs | General |
+
+[block 1164]
+| S52 | 52 | S | text_or_label | 90 GPUs | 90 GPUs | General |
+
+[block 1165]
+| U52 | 52 | U | text_or_label | H100 SXM5 | H100 SXM5 | General |
+
+[block 1166]
+| V52 | 52 | V | text_or_label | Lambda Labs | Lambda Labs | General |
+
+[block 1167]
+| W52 | 52 | W | text_or_label | Frontier | Frontier | General |
+
+[block 1168]
+| X52 | 52 | X | numeric | 1 | 1 | General |
+
+[block 1169]
+| Y52 | 52 | Y | numeric | 2.49 | 2.49 | "$"#,##0.0 |
+
+[block 1170]
+| Z52 | 52 | Z | text_or_label | - | - | "$"#,##0.0 |
+
+[block 1171]
+| AA52 | 52 | AA | text_or_label | - | - | "$"#,##0.0 |
+
+[block 1172]
+| AB52 | 52 | AB | numeric | 1 | 1 | "$"#,##0.0 |
+
+[block 1173]
+| AD52 | 52 | AD | text_or_label | 100B | 100B | General |
+
+[block 1174]
+| AE52 | 52 | AE | text_or_label | 50 GPUs | 50 GPUs | General |
+
+[block 1175]
+| AF52 | 52 | AF | text_or_label | 60 GPUs | 60 GPUs | General |
+
+[block 1176]
+| AG52 | 52 | AG | text_or_label | 58-62 GPUs | 58-62 GPUs | General |
+
+[block 1177]
+| AH52 | 52 | AH | text_or_label | 15-16 servers | 15-16 servers | General |
+
+[block 1178]
+| AI52 | 52 | AI | text_or_label |   |   | General |
+
+[block 1179]
+| B53 | 53 | B | text_or_label | Balance and Agentic | Balance and Agentic | General |
+
+[block 1180]
+| C53 | 53 | C | text_or_label | Long Reasoning | Long Reasoning | General |
+
+[block 1181]
+| D53 | 53 | D | formula | ='Calculation - AI Tokenomics Sum'!D57 | 228096 | #,##0 |
+
+[block 1182]
+| E53 | 53 | E | formula | ='Calculation - AI Tokenomics Sum'!E57 | 57024 | #,##0 |
+
+[block 1183]
+| F53 | 53 | F | formula | ='Calculation - AI Tokenomics Sum'!F57 | 285120 | #,##0 |
+
+[block 1184]
+| G53 | 53 | G | text_or_label | Long Reasoning | Long Reasoning | General |
+
+[block 1185]
+| H53 | 53 | H | text_or_label | - | - | "$"#,##0.00 |
+
+[block 1186]
+| I53 | 53 | I | formula | =(D53*$D$38)+(E53*$E$38) | 1539648 | "$"#,##0.00 |
+
+[block 1187]
+| P53 | 53 | P | text_or_label | GPU Rent Cost | GPU Rent Cost | General |
+
+[block 1188]
+| Q53 | 53 | Q | formula | =((AA51*24)*365)*7 | 78489.59999999999 | #,##0 |
+
+[block 1189]
+| R53 | 53 | R | formula | =(((AA51*24)*365)*28)+Q53 | 392447.99999999994 | #,##0 |
+
+[block 1190]
+| S53 | 53 | S | formula | =(((AA51*24)*365)*90)+R53 | 1401599.9999999998 | #,##0 |
+
+[block 1191]
+| U53 | 53 | U | text_or_label | A100 SXM4 | A100 SXM4 | General |
+
+[block 1192]
+| V53 | 53 | V | text_or_label | Lambda Labs | Lambda Labs | General |
+
+[block 1193]
+| W53 | 53 | W | text_or_label | Mid | Mid | General |
+
+[block 1194]
+| X53 | 53 | X | numeric | 1 | 1 | General |
+
+[block 1195]
+| Y53 | 53 | Y | numeric | 1.99 | 1.99 | "$"#,##0.0 |
+
+[block 1196]
+| Z53 | 53 | Z | text_or_label | - | - | "$"#,##0.0 |
+
+[block 1197]
+| AA53 | 53 | AA | text_or_label | - | - | "$"#,##0.0 |
+
+[block 1198]
+| AB53 | 53 | AB | numeric | 1 | 1 | "$"#,##0.0 |
+
+[block 1199]
+| AD53 | 53 | AD | text_or_label | 120B | 120B | General |
+
+[block 1200]
+| AE53 | 53 | AE | text_or_label | 60 GPUs | 60 GPUs | General |
+
+[block 1201]
+| AF53 | 53 | AF | text_or_label | 72 GPUs | 72 GPUs | General |
+
+[block 1202]
+| AG53 | 53 | AG | text_or_label | 70-74 GPUs | 70-74 GPUs | General |
+
+[block 1203]
+| AH53 | 53 | AH | text_or_label | 18-19 servers | 18-19 servers | General |
+
+[block 1204]
+| AI53 | 53 | AI | text_or_label |   |   | General |
+
+[block 1205]
+| B54 | 54 | B | text_or_label | Agentic | Agentic | General |
+
+[block 1206]
+| C54 | 54 | C | text_or_label | Agentic coding | Agentic coding | General |
+
+[block 1207]
+| D54 | 54 | D | formula | ='Calculation - AI Tokenomics Sum'!D58 | 42768 | #,##0 |
+
+[block 1208]
+| E54 | 54 | E | formula | ='Calculation - AI Tokenomics Sum'!E58 | 14256 | #,##0 |
+
+[block 1209]
+| F54 | 54 | F | formula | ='Calculation - AI Tokenomics Sum'!F58 | 57024 | #,##0 |
+
+[block 1210]
+| G54 | 54 | G | text_or_label | Agentic coding | Agentic coding | General |
+
+[block 1211]
+| H54 | 54 | H | text_or_label | - | - | General |
+
+[block 1212]
+| I54 | 54 | I | text_or_label | - | - | General |
+
+[block 1213]
+| P54 | 54 | P | text_or_label | Other Cost | Other Cost | General |
+
+[block 1214]
+| Q54 | 54 | Q | formula | =(AB51*12)*7 | 84 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1215]
+| R54 | 54 | R | formula | =(((AB51*24)*365)*28)+Q54 | 245364 | #,##0 |
+
+[block 1216]
+| S54 | 54 | S | formula | =(((AB51*24)*365)*90)+R54 | 1033764 | #,##0 |
+
+[block 1217]
+| U54 | 54 | U | text_or_label | H100 80GB SXM5 | H100 80GB SXM5 | General |
+
+[block 1218]
+| V54 | 54 | V | text_or_label | CoreWeave | CoreWeave | General |
+
+[block 1219]
+| W54 | 54 | W | text_or_label | Frontier | Frontier | General |
+
+[block 1220]
+| X54 | 54 | X | numeric | 2 | 2 | General |
+
+[block 1221]
+| Y54 | 54 | Y | formula | =$X$54*Y50 | 9.52 | "$"#,##0.0 |
+
+[block 1222]
+| Z54 | 54 | Z | formula | =$X$54*Z50 | 7.14 | "$"#,##0.0 |
+
+[block 1223]
+| AA54 | 54 | AA | formula | =$X$54*AA50 | 4.42 | "$"#,##0.0 |
+
+[block 1224]
+| AB54 | 54 | AB | numeric | 1 | 1 | "$"#,##0.0 |
+
+[block 1225]
+| AD54 | 54 | AD | text_or_label | 150B | 150B | General |
+
+[block 1226]
+| AE54 | 54 | AE | text_or_label | 75 GPUs | 75 GPUs | General |
+
+[block 1227]
+| AF54 | 54 | AF | text_or_label | 90 GPUs | 90 GPUs | General |
+
+[block 1228]
+| AG54 | 54 | AG | text_or_label | 88-92 GPUs | 88-92 GPUs | General |
+
+[block 1229]
+| AH54 | 54 | AH | text_or_label | 22-23 servers | 22-23 servers | General |
+
+[block 1230]
+| AI54 | 54 | AI | text_or_label |   |   | General |
+
+[block 1231]
+| F55 | 55 | F | formula | =SUM(F51:F54) | 627897.6000000001 | #,##0 |
+
+[block 1232]
+| P55 | 55 | P | text_or_label | Total Cost | Total Cost | General |
+
+[block 1233]
+| Q55 | 55 | Q | formula | =SUM(Q53:Q54) | 78573.59999999999 | "$"#,##0 |
+
+[block 1234]
+| R55 | 55 | R | formula | =SUM(R53:R54) | 637812 | "$"#,##0 |
+
+[block 1235]
+| S55 | 55 | S | formula | =SUM(S53:S54) | 2435364 | "$"#,##0 |
+
+[block 1236]
+| U55 | 55 | U | text_or_label | A100 80GB SXM4 | A100 80GB SXM4 | General |
+
+[block 1237]
+| V55 | 55 | V | text_or_label | CoreWeave | CoreWeave | General |
+
+[block 1238]
+| W55 | 55 | W | text_or_label | Mid | Mid | General |
+
+[block 1239]
+| X55 | 55 | X | numeric | 2 | 2 | General |
+
+[block 1240]
+| Y55 | 55 | Y | formula | =$X$55*Y51 | 4.42 | "$"#,##0.0 |
+
+[block 1241]
+| Z55 | 55 | Z | formula | =$X$55*Z51 | 3.32 | "$"#,##0.0 |
+
+[block 1242]
+| AA55 | 55 | AA | formula | =$X$55*AA51 | 2.56 | "$"#,##0.0 |
+
+[block 1243]
+| AB55 | 55 | AB | numeric | 1 | 1 | "$"#,##0.0 |
+
+[block 1244]
+| AD55 | 55 | AD | text_or_label | 180B | 180B | General |
+
+[block 1245]
+| AE55 | 55 | AE | text_or_label | 90 GPUs | 90 GPUs | General |
+
+[block 1246]
+| AF55 | 55 | AF | text_or_label | 108 GPUs | 108 GPUs | General |
+
+[block 1247]
+| AG55 | 55 | AG | text_or_label | 105-110 GPUs | 105-110 GPUs | General |
+
+[block 1248]
+| AH55 | 55 | AH | text_or_label | 27-28 servers | 27-28 servers | General |
+
+[block 1249]
+| AI55 | 55 | AI | text_or_label |   |   | General |
+
+[block 1250]
+| U56 | 56 | U | text_or_label | H100 80GB SXM5 | H100 80GB SXM5 | General |
+
+[block 1251]
+| V56 | 56 | V | text_or_label | CoreWeave | CoreWeave | General |
+
+[block 1252]
+| W56 | 56 | W | text_or_label | Frontier | Frontier | General |
+
+[block 1253]
+| X56 | 56 | X | numeric | 4 | 4 | General |
+
+[block 1254]
+| Y56 | 56 | Y | formula | =$X$56*Y50 | 19.04 | "$"#,##0.0 |
+
+[block 1255]
+| Z56 | 56 | Z | formula | =$X$56*Z50 | 14.28 | "$"#,##0.0 |
+
+[block 1256]
+| AA56 | 56 | AA | formula | =$X$56*AA50 | 8.84 | "$"#,##0.0 |
+
+[block 1257]
+| AB56 | 56 | AB | numeric | 2 | 2 | "$"#,##0.0 |
+
+[block 1258]
+| AD56 | 56 | AD | text_or_label | 200B | 200B | General |
+
+[block 1259]
+| AE56 | 56 | AE | text_or_label | 100 GPUs | 100 GPUs | General |
+
+[block 1260]
+| AF56 | 56 | AF | text_or_label | 120 GPUs | 120 GPUs | General |
+
+[block 1261]
+| AG56 | 56 | AG | text_or_label | 118-122 GPUs | 118-122 GPUs | General |
+
+[block 1262]
+| AH56 | 56 | AH | text_or_label | 30-31 servers | 30-31 servers | General |
+
+[block 1263]
+| AI56 | 56 | AI | text_or_label |   |   | General |
+
+[block 1264]
+| P57 | 57 | P | text_or_label | Note: TCO is calculated over a three-year period, with costs from previous years rolled forward into subsequent years. | Note: TCO is calculated over a three-year period, with costs from previous years rolled forward into subsequent years. | General |
+
+[block 1265]
+| U57 | 57 | U | text_or_label | A100 80GB SXM4 | A100 80GB SXM4 | General |
+
+[block 1266]
+| V57 | 57 | V | text_or_label | CoreWeave | CoreWeave | General |
+
+[block 1267]
+| W57 | 57 | W | text_or_label | Mid | Mid | General |
+
+[block 1268]
+| X57 | 57 | X | numeric | 4 | 4 | General |
+
+[block 1269]
+| Y57 | 57 | Y | formula | =$X$57*Y51 | 8.84 | "$"#,##0.0 |
+
+[block 1270]
+| Z57 | 57 | Z | formula | =$X$57*Z51 | 6.64 | "$"#,##0.0 |
+
+[block 1271]
+| AA57 | 57 | AA | formula | =$X$57*AA51 | 5.12 | "$"#,##0.0 |
+
+[block 1272]
+| AB57 | 57 | AB | numeric | 1 | 1 | "$"#,##0.0 |
+
+[block 1273]
+| AD57 | 57 | AD | text_or_label | 250B | 250B | General |
+
+[block 1274]
+| AE57 | 57 | AE | text_or_label | 125 GPUs | 125 GPUs | General |
+
+[block 1275]
+| AF57 | 57 | AF | text_or_label | 150 GPUs | 150 GPUs | General |
+
+[block 1276]
+| AG57 | 57 | AG | text_or_label | 148-152 GPUs | 148-152 GPUs | General |
+
+[block 1277]
+| AH57 | 57 | AH | text_or_label | 37-38 servers | 37-38 servers | General |
+
+[block 1278]
+| AI57 | 57 | AI | text_or_label |   |   | General |
+
+[block 1279]
+| B58 | 58 | B | text_or_label | Model Tier Capable of | Model Tier Capable of | General |
+
+[block 1280]
+| C58 | 58 | C | text_or_label | Use Case | Use Case | General |
+
+[block 1281]
+| D58 | 58 | D | text_or_label | Around 150bn Token per Month | Around 150bn Token per Month | General |
+
+[block 1282]
+| H58 | 58 | H | text_or_label | Closed Source | Closed Source | General |
+
+[block 1283]
+| P58 | 58 | P | text_or_label | - For 1st year, we have considered having 7 cluster of A100 80GB SXM4 (1 GPUs)<br>- For 2nd year as the load per month increases to 50-80Bn based on that required increased the GPU to 28 GPU clusters | - For 1st year, we have considered having 7 cluster of A100 80GB SXM4 (1 GPUs)<br>- For 2nd year as the load per month increases to 50-80Bn based on that required increased the GPU to 28 GPU clusters | General |
+
+[block 1284]
+| AD58 | 58 | AD | text_or_label | 300B | 300B | General |
+
+[block 1285]
+| AE58 | 58 | AE | text_or_label | 150 GPUs | 150 GPUs | General |
+
+[block 1286]
+| AF58 | 58 | AF | text_or_label | 180 GPUs | 180 GPUs | General |
+
+[block 1287]
+| AG58 | 58 | AG | text_or_label | 178-182 GPUs | 178-182 GPUs | General |
+
+[block 1288]
+| AH58 | 58 | AH | text_or_label | 45-46 servers | 45-46 servers | General |
+
+[block 1289]
+| AI58 | 58 | AI | text_or_label |   |   | General |
+
+[block 1290]
+| D59 | 59 | D | text_or_label | Input (in MN) | Input (in MN) | General |
+
+[block 1291]
+| E59 | 59 | E | text_or_label | Output (in MN) | Output (in MN) | General |
+
+[block 1292]
+| F59 | 59 | F | text_or_label | Total | Total | General |
+
+[block 1293]
+| H59 | 59 | H | text_or_label | Native Providers - Basic | Native Providers - Basic | General |
+
+[block 1294]
+| I59 | 59 | I | text_or_label | Native Providers - Balanced Performance | Native Providers - Balanced Performance | General |
+
+[block 1295]
+| M59 | 59 | M | text_or_label | Native Providers - Flagship | Native Providers - Flagship | General |
+
+[block 1296]
+| B60 | 60 | B | text_or_label | All | All | General |
+
+[block 1297]
+| C60 | 60 | C | text_or_label | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | General |
+
+[block 1298]
+| D60 | 60 | D | formula | ='Calculation - AI Tokenomics Sum'!D63 | 167270.4 | #,##0 |
+
+[block 1299]
+| E60 | 60 | E | formula | ='Calculation - AI Tokenomics Sum'!E63 | 250905.60000000006 | #,##0 |
+
+[block 1300]
+| F60 | 60 | F | formula | ='Calculation - AI Tokenomics Sum'!F63 | 418176.00000000006 | #,##0 |
+
+[block 1301]
+| G60 | 60 | G | text_or_label | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | General |
+
+[block 1302]
+| H60 | 60 | H | formula | =(D60*$D$37)+(E60*$E$37) | 1421798.4000000001 | "$"#,##0.0 |
+
+[block 1303]
+| I60 | 60 | I | formula | =(D60*$D$38)+(E60*$E$38) | 4265395.200000001 | "$"#,##0.0 |
+
+[block 1304]
+| M60 | 60 | M | formula | =(D60*$H$39)+(E60*$I$39) | 1672704.0000000002 | "$"#,##0 |
+
+[block 1305]
+| B61 | 61 | B | text_or_label | Balance and Agentic | Balance and Agentic | General |
+
+[block 1306]
+| C61 | 61 | C | text_or_label | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | General |
+
+[block 1307]
+| D61 | 61 | D | formula | ='Calculation - AI Tokenomics Sum'!D64 | 365904.00000000006 | #,##0 |
+
+[block 1308]
+| E61 | 61 | E | formula | ='Calculation - AI Tokenomics Sum'!E64 | 73180.80000000003 | #,##0 |
+
+[block 1309]
+| F61 | 61 | F | formula | ='Calculation - AI Tokenomics Sum'!F64 | 439084.8000000001 | #,##0 |
+
+[block 1310]
+| G61 | 61 | G | text_or_label | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | General |
+
+[block 1311]
+| H61 | 61 | H | formula | =(D61*$D$37)+(E61*$E$37) | 731808.0000000002 | "$"#,##0.0 |
+
+[block 1312]
+| I61 | 61 | I | formula | =(D61*$D$38)+(E61*$E$38) | 2195424.000000001 | "$"#,##0.0 |
+
+[block 1313]
+| M61 | 61 | M | formula | =(D61*$H$39)+(E61*$I$39) | 1280664.0000000002 | "$"#,##0 |
+
+[block 1314]
+| B62 | 62 | B | text_or_label | Balance and Agentic | Balance and Agentic | General |
+
+[block 1315]
+| C62 | 62 | C | text_or_label | Long Reasoning | Long Reasoning | General |
+
+[block 1316]
+| D62 | 62 | D | formula | ='Calculation - AI Tokenomics Sum'!D65 | 684288 | #,##0 |
+
+[block 1317]
+| E62 | 62 | E | formula | ='Calculation - AI Tokenomics Sum'!E65 | 171072 | #,##0 |
+
+[block 1318]
+| F62 | 62 | F | formula | ='Calculation - AI Tokenomics Sum'!F65 | 855360 | #,##0 |
+
+[block 1319]
+| G62 | 62 | G | text_or_label | Long Reasoning | Long Reasoning | General |
+
+[block 1320]
+| H62 | 62 | H | text_or_label | - | - | "$"#,##0.0 |
+
+[block 1321]
+| I62 | 62 | I | formula | =(D62*$D$38)+(E62*$E$38) | 4618944 | "$"#,##0.0 |
+
+[block 1322]
+| M62 | 62 | M | formula | =(D62*$H$39)+(E62*$I$39) | 2566080 | "$"#,##0 |
+
+[block 1323]
+| B63 | 63 | B | text_or_label | Agentic | Agentic | General |
+
+[block 1324]
+| C63 | 63 | C | text_or_label | Agentic coding | Agentic coding | General |
+
+[block 1325]
+| D63 | 63 | D | formula | ='Calculation - AI Tokenomics Sum'!D66 | 128304.00000000001 | #,##0 |
+
+[block 1326]
+| E63 | 63 | E | formula | ='Calculation - AI Tokenomics Sum'!E66 | 42768 | #,##0 |
+
+[block 1327]
+| F63 | 63 | F | formula | ='Calculation - AI Tokenomics Sum'!F66 | 171072 | #,##0 |
+
+[block 1328]
+| G63 | 63 | G | text_or_label | Agentic coding | Agentic coding | General |
+
+[block 1329]
+| H63 | 63 | H | text_or_label | - | - | "$"#,##0.0 |
+
+[block 1330]
+| I63 | 63 | I | text_or_label | - | - | "$"#,##0.0 |
+
+[block 1331]
+| M63 | 63 | M | formula | =(D63*$H$39)+(E63*$I$39) | 534600 | "$"#,##0 |
+
+[block 1332]
+| F64 | 64 | F | formula | =SUM(F60:F63) | 1883692.8000000003 | #,##0 |
+
+[block 1333]
+| P64 | 64 | P | text_or_label | On-Premisis Infra | On-Premisis Infra | General |
+
+[block 1334]
+| B65 | 65 | B | text_or_label | Model Tier Capable of | Model Tier Capable of | General |
+
+[block 1335]
+| C65 | 65 | C | text_or_label | Use Case | Use Case | General |
+
+[block 1336]
+| D65 | 65 | D | text_or_label | Short Duration 1 Month (3Bn Token per Month) | Short Duration 1 Month (3Bn Token per Month) | General |
+
+[block 1337]
+| D66 | 66 | D | text_or_label | Input | Input | General |
+
+[block 1338]
+| E66 | 66 | E | text_or_label | Output | Output | General |
+
+[block 1339]
+| F66 | 66 | F | text_or_label | Total | Total | General |
+
+[block 1340]
+| H66 | 66 | H | text_or_label | Native Providers - Basic | Native Providers - Basic | General |
+
+[block 1341]
+| I66 | 66 | I | text_or_label | Native Providers - Balanced Performance | Native Providers - Balanced Performance | General |
+
+[block 1342]
+| P66 | 66 | P | text_or_label | TCO - On-Premises  | TCO - On-Premises  | General |
+
+[block 1343]
+| B67 | 67 | B | text_or_label | All | All | General |
+
+[block 1344]
+| C67 | 67 | C | text_or_label | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | General |
+
+[block 1345]
+| D67 | 67 | D | formula | ='Calculation - AI Tokenomics Sum'!D71 | 0 | #,##0 |
+
+[block 1346]
+| E67 | 67 | E | formula | ='Calculation - AI Tokenomics Sum'!E71 | 0 | #,##0 |
+
+[block 1347]
+| F67 | 67 | F | formula | =D67+E67 | 0 | #,##0 |
+
+[block 1348]
+| G67 | 67 | G | text_or_label | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | Basic Operational (Newsletter, Internal Helpdesk, Email draft, Social Media post) | General |
+
+[block 1349]
+| H67 | 67 | H | formula | =(D67*$D$37)+(E67*$E$37) | 0 | "$"#,##0 |
+
+[block 1350]
+| I67 | 67 | I | formula | =(D67*$D$38)+(E67*$E$38) | 0 | "$"#,##0 |
+
+[block 1351]
+| P67 | 67 | P | text_or_label | Year | Year | General |
+
+[block 1352]
+| Q67 | 67 | Q | text_or_label | 1st Year | 1st Year | General |
+
+[block 1353]
+| R67 | 67 | R | text_or_label | 2nd Year | 2nd Year | General |
+
+[block 1354]
+| S67 | 67 | S | text_or_label | 3rd Year | 3rd Year | General |
+
+[block 1355]
+| B68 | 68 | B | text_or_label | Balance and Agentic | Balance and Agentic | General |
+
+[block 1356]
+| C68 | 68 | C | text_or_label | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | General |
+
+[block 1357]
+| D68 | 68 | D | formula | ='Calculation - AI Tokenomics Sum'!D72 | 0 | #,##0 |
+
+[block 1358]
+| E68 | 68 | E | formula | ='Calculation - AI Tokenomics Sum'!E72 | 0 | #,##0 |
+
+[block 1359]
+| F68 | 68 | F | formula | =D68+E68 | 0 | #,##0 |
+
+[block 1360]
+| G68 | 68 | G | text_or_label | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | Mid Operational (Data summarization (table), Screenshot analysis (vision), etc) | General |
+
+[block 1361]
+| H68 | 68 | H | formula | =(D68*$D$37)+(E68*$E$37) | 0 | "$"#,##0 |
+
+[block 1362]
+| I68 | 68 | I | formula | =(D68*$D$39)+(E68*$E$39) | 0 | "$"#,##0 |
+
+[block 1363]
+| P68 | 68 | P | text_or_label | Token Consumption | Token Consumption | General |
+
+[block 1364]
+| Q68 | 68 | Q | text_or_label | 10-20bn | 10-20bn | General |
+
+[block 1365]
+| R68 | 68 | R | text_or_label | 50-80bn  | 50-80bn  | General |
+
+[block 1366]
+| S68 | 68 | S | text_or_label | 150-200bn  | 150-200bn  | General |
+
+[block 1367]
+| V68 | 68 | V | text_or_label | Year 1 | Year 1 | General |
+
+[block 1368]
+| W68 | 68 | W | text_or_label | Year 2 | Year 2 | General |
+
+[block 1369]
+| X68 | 68 | X | text_or_label | Year 3 | Year 3 | General |
+
+[block 1370]
+| Z68 | 68 | Z | text_or_label | GPU Requirements for Different Monthly Volumes | GPU Requirements for Different Monthly Volumes | General |
+
+[block 1371]
+| P69 | 69 | P | text_or_label | No of 4x NVIDIA A100 servers (16 GPUs total): | No of 4x NVIDIA A100 servers (16 GPUs total): | General |
+
+[block 1372]
+| Q69 | 69 | Q | text_or_label | One cluster | One cluster | General |
+
+[block 1373]
+| R69 | 69 | R | text_or_label | 2 clusters (32 GPUs) | 2 clusters (32 GPUs) | General |
+
+[block 1374]
+| S69 | 69 | S | text_or_label | 6 clusters (96 GPUs) | 6 clusters (96 GPUs) | General |
+
+[block 1375]
+| U69 | 69 | U | text_or_label | Hardware (incl. 25% spares) | Hardware (incl. 25% spares) | General |
+
+[block 1376]
+| V69 | 69 | V | numeric | 290000 | 290000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1377]
+| W69 | 69 | W | text_or_label | -- | -- | General |
+
+[block 1378]
+| X69 | 69 | X | text_or_label | $58,000 refresh | $58,000 refresh | General |
+
+[block 1379]
+| Z69 | 69 | Z | text_or_label | Scaling Table: How Many 4-Server Clusters (16 GPUs each)? | Scaling Table: How Many 4-Server Clusters (16 GPUs each)? | General |
+
+[block 1380]
+| P70 | 70 | P | text_or_label | Hardware  | Hardware  | General |
+
+[block 1381]
+| Q70 | 70 | Q | numeric | 232000 | 232000 | #,##0 |
+
+[block 1382]
+| R70 | 70 | R | numeric | 232000 | 232000 | #,##0 |
+
+[block 1383]
+| S70 | 70 | S | formula | =(Q70*4) | 928000 | #,##0 |
+
+[block 1384]
+| U70 | 70 | U | text_or_label | Infrastructure (space + power) | Infrastructure (space + power) | General |
+
+[block 1385]
+| V70 | 70 | V | numeric | 79000 | 79000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1386]
+| W70 | 70 | W | numeric | 64000 | 64000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1387]
+| X70 | 70 | X | numeric | 64000 | 64000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1388]
+| Z70 | 70 | Z | text_or_label | Monthly Volume | Monthly Volume | General |
+
+[block 1389]
+| AA70 | 70 | AA | text_or_label | Conservative (60% util) | Conservative (60% util) | General |
+
+[block 1390]
+| AB70 | 70 | AB | text_or_label | Typical (70% util) | Typical (70% util) | General |
+
+[block 1391]
+| AC70 | 70 | AC | text_or_label | Optimistic (80% util) | Optimistic (80% util) | General |
+
+[block 1392]
+| P71 | 71 | P | text_or_label | Infrastructure (space + power) | Infrastructure (space + power) | General |
+
+[block 1393]
+| Q71 | 71 | Q | numeric | 79000 | 79000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1394]
+| R71 | 71 | R | formula | =Q71+W70 | 143000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1395]
+| S71 | 71 | S | formula | =(Q71*4)+R71 | 459000 | #,##0 |
+
+[block 1396]
+| U71 | 71 | U | text_or_label | Software (orchestration, monitoring) | Software (orchestration, monitoring) | General |
+
+[block 1397]
+| V71 | 71 | V | numeric | 30000 | 30000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1398]
+| W71 | 71 | W | numeric | 30000 | 30000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1399]
+| X71 | 71 | X | numeric | 30000 | 30000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1400]
+| Z71 | 71 | Z | text_or_label | 50B tokens | 50B tokens | General |
+
+[block 1401]
+| AA71 | 71 | AA | text_or_label | 2 clusters (32 GPUs) | 2 clusters (32 GPUs) | General |
+
+[block 1402]
+| AB71 | 71 | AB | text_or_label | 2 clusters (32 GPUs) | 2 clusters (32 GPUs) | General |
+
+[block 1403]
+| AC71 | 71 | AC | text_or_label | 2 clusters (32 GPUs) | 2 clusters (32 GPUs) | General |
+
+[block 1404]
+| P72 | 72 | P | text_or_label | Software (orchestration, monitoring) | Software (orchestration, monitoring) | General |
+
+[block 1405]
+| Q72 | 72 | Q | numeric | 30000 | 30000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1406]
+| R72 | 72 | R | formula | =Q72+W71 | 60000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1407]
+| S72 | 72 | S | formula | =(Q72*4)+R72 | 180000 | #,##0 |
+
+[block 1408]
+| U72 | 72 | U | text_or_label | Personnel (ML infra + DevOps) | Personnel (ML infra + DevOps) | General |
+
+[block 1409]
+| V72 | 72 | V | numeric | 240000 | 240000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1410]
+| W72 | 72 | W | numeric | 250000 | 250000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1411]
+| X72 | 72 | X | numeric | 260000 | 260000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1412]
+| Z72 | 72 | Z | text_or_label | 100B tokens | 100B tokens | General |
+
+[block 1413]
+| AA72 | 72 | AA | text_or_label | 4 clusters (64 GPUs) | 4 clusters (64 GPUs) | General |
+
+[block 1414]
+| AB72 | 72 | AB | text_or_label | 4 clusters (64 GPUs) | 4 clusters (64 GPUs) | General |
+
+[block 1415]
+| AC72 | 72 | AC | text_or_label | 3 clusters (48 GPUs) | 3 clusters (48 GPUs) | General |
+
+[block 1416]
+| P73 | 73 | P | text_or_label | Personnel (ML infra + DevOps) | Personnel (ML infra + DevOps) | General |
+
+[block 1417]
+| Q73 | 73 | Q | numeric | 240000 | 240000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1418]
+| R73 | 73 | R | formula | =Q73+W72 | 490000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1419]
+| S73 | 73 | S | formula | =(Q73*4)+R73 | 1450000 | #,##0 |
+
+[block 1420]
+| U73 | 73 | U | text_or_label | Maintenance | Maintenance | General |
+
+[block 1421]
+| V73 | 73 | V | text_or_label | -- | -- | General |
+
+[block 1422]
+| W73 | 73 | W | numeric | 15000 | 15000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1423]
+| X73 | 73 | X | numeric | 20000 | 20000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1424]
+| Z73 | 73 | Z | text_or_label | 150B tokens | 150B tokens | General |
+
+[block 1425]
+| AA73 | 73 | AA | text_or_label | 6 clusters (96 GPUs) | 6 clusters (96 GPUs) | General |
+
+[block 1426]
+| AB73 | 73 | AB | text_or_label | 6 clusters (96 GPUs) | 6 clusters (96 GPUs) | General |
+
+[block 1427]
+| AC73 | 73 | AC | text_or_label | 5 clusters (80 GPUs) | 5 clusters (80 GPUs) | General |
+
+[block 1428]
+| P74 | 74 | P | text_or_label | Maintenance | Maintenance | General |
+
+[block 1429]
+| Q74 | 74 | Q | text_or_label | - | - | General |
+
+[block 1430]
+| R74 | 74 | R | numeric | 15000 | 15000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1431]
+| S74 | 74 | S | formula | =R74*3 | 45000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1432]
+| U74 | 74 | U | text_or_label | Subtotal | Subtotal | General |
+
+[block 1433]
+| V74 | 74 | V | numeric | 639000 | 639000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1434]
+| W74 | 74 | W | numeric | 359000 | 359000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1435]
+| X74 | 74 | X | numeric | 432000 | 432000 | "$"#,##0_);[Red]\\("$"#,##0\\) |
+
+[block 1436]
+| Z74 | 74 | Z | text_or_label | 200B tokens | 200B tokens | General |
+
+[block 1437]
+| AA74 | 74 | AA | text_or_label | 8 clusters (128 GPUs) | 8 clusters (128 GPUs) | General |
+
+[block 1438]
+| AB74 | 74 | AB | text_or_label | 7 clusters (112 GPUs) | 7 clusters (112 GPUs) | General |
+
+[block 1439]
+| AC74 | 74 | AC | text_or_label | 6 clusters (96 GPUs) | 6 clusters (96 GPUs) | General |
+
+[block 1440]
+| P75 | 75 | P | text_or_label | Total | Total | General |
+
+[block 1441]
+| Q75 | 75 | Q | formula | =SUM(Q70:Q74) | 581000 | "$"#,##0 |
+
+[block 1442]
+| R75 | 75 | R | formula | =SUM(R70:R74) | 940000 | "$"#,##0 |
+
+[block 1443]
+| S75 | 75 | S | formula | =SUM(S70:S74) | 3062000 | "$"#,##0 |
+
+[block 1444]
+| Z75 | 75 | Z | text_or_label | 300B tokens | 300B tokens | General |
+
+[block 1445]
+| AA75 | 75 | AA | text_or_label | 12 clusters (192 GPUs) | 12 clusters (192 GPUs) | General |
+
+[block 1446]
+| AB75 | 75 | AB | text_or_label | 11 clusters (176 GPUs) | 11 clusters (176 GPUs) | General |
+
+[block 1447]
+| AC75 | 75 | AC | text_or_label | 9 clusters (144 GPUs) | 9 clusters (144 GPUs) | General |
+
+[block 1448]
+| P76 | 76 | P | text_or_label | Note: TCO is calculated over a three-year period, with costs from previous years rolled forward into subsequent years. | Note: TCO is calculated over a three-year period, with costs from previous years rolled forward into subsequent years. | General |
+
+[block 1449]
+| P77 | 77 | P | text_or_label | - For 1st year, we have considered having one cluster of 4x NVIDIA A100 servers (16 GPUs total)<br>- For 2nd year as the load per month increases to 50-80Bn based on that requirement increased the GPU clusters to 2<br>- For 3rd year as the load per month increases to 150-200Bn based on that  requirement increased the GPU clusters to 6 | - For 1st year, we have considered having one cluster of 4x NVIDIA A100 servers (16 GPUs total)<br>- For 2nd year as the load per month increases to 50-80Bn based on that requirement increased the GPU clusters to 2<br>- For 3rd year as the load per month increases to 150-200Bn based on that  requirement increased the GPU clusters to 6 | General |

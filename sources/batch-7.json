@@ -1,0 +1,1687 @@
+[
+  {
+    "block": 1,
+    "kind": "paragraph",
+    "text": "---\ndocument_type: batch_index\ngenerated_at_kst: \"2026-09-22 10:48:11 +0900\"\nbatch: 6\n---"
+  },
+  {
+    "block": 2,
+    "kind": "paragraph",
+    "text": "# Batch 6 Index"
+  },
+  {
+    "block": 3,
+    "kind": "paragraph",
+    "text": "| Order | File | Role |\n|---:|---|---|\n| 1 | 10_metric_dictionary.md | KPI, measure, dimension, grain, 단위 및 집계 규칙 |\n| 2 | 11_relationship_map.md | 수식 기반 의존관계, 의미 기반 조인 후보, 스타 스키마 |"
+  },
+  {
+    "block": 4,
+    "kind": "paragraph",
+    "text": "## Recommended Agent Usage"
+  },
+  {
+    "block": 5,
+    "kind": "paragraph",
+    "text": "10_metric_dictionary.md에서 필요한 measure와 dimension을 선택한다."
+  },
+  {
+    "block": 6,
+    "kind": "paragraph",
+    "text": "11_relationship_map.md에서 데이터셋 연결 방식과 로딩 순서를 확인한다."
+  },
+  {
+    "block": 7,
+    "kind": "paragraph",
+    "text": "formula-backed 관계를 우선 사용하고, proposed 관계는 키 정규화 이후 적용한다."
+  },
+  {
+    "block": 10,
+    "kind": "paragraph",
+    "text": "---"
+  },
+  {
+    "block": 11,
+    "kind": "paragraph",
+    "text": "document_type: metric_dictionary"
+  },
+  {
+    "block": 12,
+    "kind": "paragraph",
+    "text": "source_workbook: \"AI Tokenomics and AI Source Model Cost Analysis Research.xlsx\""
+  },
+  {
+    "block": 13,
+    "kind": "paragraph",
+    "text": "generated_at_kst: \"2026-09-22 10:48:11 +0900\""
+  },
+  {
+    "block": 14,
+    "kind": "paragraph",
+    "text": "batch: 6"
+  },
+  {
+    "block": 15,
+    "kind": "paragraph",
+    "text": "status: generated_from_workbook"
+  },
+  {
+    "block": 16,
+    "kind": "paragraph",
+    "text": "---"
+  },
+  {
+    "block": 18,
+    "kind": "paragraph",
+    "text": "# Metric Dictionary"
+  },
+  {
+    "block": 20,
+    "kind": "paragraph",
+    "text": "## 1. 사용 원칙"
+  },
+  {
+    "block": 22,
+    "kind": "paragraph",
+    "text": "- `Metric ID`는 대시보드 및 후속 Agent가 사용할 안정적인 식별자다."
+  },
+  {
+    "block": 23,
+    "kind": "paragraph",
+    "text": "- `Source Range`는 값의 원본 위치다."
+  },
+  {
+    "block": 24,
+    "kind": "paragraph",
+    "text": "- `Default Aggregation`이 `none`인 항목은 이미 집계된 값이거나 단순 합계가 부적절한 지표다."
+  },
+  {
+    "block": 25,
+    "kind": "paragraph",
+    "text": "- 단위와 정의는 원본 헤더 및 시트 문구를 기준으로 작성했다."
+  },
+  {
+    "block": 27,
+    "kind": "paragraph",
+    "text": "## 2. Metrics"
+  },
+  {
+    "block": 29,
+    "kind": "paragraph",
+    "text": "| Metric ID | Metric Name | Definition | Unit | Grain | Source Sheet | Source Range | Value Type | Default Aggregation | Filter Dimensions |"
+  },
+  {
+    "block": 30,
+    "kind": "paragraph",
+    "text": "|---|---|---|---|---|---|---|---|---|---|"
+  },
+  {
+    "block": 31,
+    "kind": "paragraph",
+    "text": "| METRIC_EMPLOYEE_STRENGTH | Employee/User Strength | 조직의 연도별 직원 또는 사용자 수 | count | Year | Tokenomics Summary | C6:C8 | user_input | none | Year |"
+  },
+  {
+    "block": 32,
+    "kind": "paragraph",
+    "text": "| METRIC_ANNUAL_TOKEN_BN | Overall Token Consumed in a Year | 연간 전체 토큰 소비량 | billion tokens | Year | Tokenomics Summary | D6:D8 | formula | none | Year |"
+  },
+  {
+    "block": 33,
+    "kind": "paragraph",
+    "text": "| METRIC_MONTHLY_TOKEN_BN | Overall Token Consumed in a Month | 월간 전체 토큰 소비량 | billion tokens | Year | Tokenomics Summary | E6:E8 | formula | none | Year |"
+  },
+  {
+    "block": 34,
+    "kind": "paragraph",
+    "text": "| METRIC_TCO_1Y | TCO for 1 Year | 사용 사례 및 인프라 조합의 1년 TCO | USD | Use Case × Infrastructure | Tokenomics Summary | G48:G92 | formula | sum | Use Case, Infrastructure, Open/Closed, Company, Model |"
+  },
+  {
+    "block": 35,
+    "kind": "paragraph",
+    "text": "| METRIC_TCO_2Y | TCO for 2 Years | 사용 사례 및 인프라 조합의 2년 TCO | USD | Use Case × Infrastructure | Tokenomics Summary | H48:H92 | formula | sum | Use Case, Infrastructure, Open/Closed, Company, Model |"
+  },
+  {
+    "block": 36,
+    "kind": "paragraph",
+    "text": "| METRIC_TCO_3Y | TCO for 3 Years | 사용 사례 및 인프라 조합의 3년 TCO | USD | Use Case × Infrastructure | Tokenomics Summary | I48:I92 | formula | sum | Use Case, Infrastructure, Open/Closed, Company, Model |"
+  },
+  {
+    "block": 37,
+    "kind": "paragraph",
+    "text": "| METRIC_INPUT_TOKEN_COST_PM | Input Token Cost per Million | 모델별 백만 입력 토큰 가격 | USD per million tokens | Model | AI Source Model Cost Data Colle | H10:H43 | source_data | none | Company, Model, Source Model Type, Model Tier |"
+  },
+  {
+    "block": 38,
+    "kind": "paragraph",
+    "text": "| METRIC_OUTPUT_TOKEN_COST_PM | Output Token Cost per Million | 모델별 백만 출력 토큰 가격 | USD per million tokens | Model | AI Source Model Cost Data Colle | I10:I43 | source_data | none | Company, Model, Source Model Type, Model Tier |"
+  },
+  {
+    "block": 39,
+    "kind": "paragraph",
+    "text": "| METRIC_CALCULATED_API_VALUE | Calculated API Value | 입력 및 출력 토큰 가격을 사용한 계산 API 값 | USD | Model | AI Source Model Cost Data Colle | J10:J43 | formula | none | Company, Model, Model Tier |"
+  },
+  {
+    "block": 40,
+    "kind": "paragraph",
+    "text": "| METRIC_USECASE_REQUEST_COUNT | Number of Tasks/Requests | 사용 사례별 요청 횟수 | requests | Use Case | Cost Analysis | G5:G12 | user_input | none | Use Case |"
+  },
+  {
+    "block": 41,
+    "kind": "paragraph",
+    "text": "| METRIC_USERS_PER_ASK | Number of Users per Ask | 사용 사례별 요청 사용자 수 | users | Use Case | Cost Analysis | H5:H12 | user_input | none | Use Case |"
+  },
+  {
+    "block": 42,
+    "kind": "paragraph",
+    "text": "| METRIC_YEARLY_INPUT_TOKEN_MN | Yearly Input Token Consumption | 사용 사례별 연간 입력 토큰 소비량 | million tokens | Use Case | Cost Analysis | I5:I12 | formula | sum | Use Case |"
+  },
+  {
+    "block": 43,
+    "kind": "paragraph",
+    "text": "| METRIC_YEARLY_OUTPUT_TOKEN_MN | Yearly Output Token Consumption | 사용 사례별 연간 출력 토큰 소비량 | million tokens | Use Case | Cost Analysis | J5:J12 | formula | sum | Use Case |"
+  },
+  {
+    "block": 44,
+    "kind": "paragraph",
+    "text": "| METRIC_YEARLY_TOTAL_TOKEN_MN | Yearly Total Token Consumption | 사용 사례별 연간 총 토큰 소비량 | million tokens | Use Case | Cost Analysis | K5:K12 | formula | sum | Use Case |"
+  },
+  {
+    "block": 45,
+    "kind": "paragraph",
+    "text": "| METRIC_CLOUD_API_VALUE_1Y | Calculated Cloud AI API Value for 1 Year | 사용 사례와 모델 조합별 1년 Cloud AI API 계산값, multiplier 제외 | USD | Use Case × Model | Cost Analysis | I21:I233 | formula | sum | Use Case, Company, Open/Closed, Model, Model Tier |"
+  },
+  {
+    "block": 46,
+    "kind": "paragraph",
+    "text": "| METRIC_TASK_INPUT_TOKENS | Input Tokens per Person per Task | 1인 1회 작업의 입력 토큰 | tokens | Use Case | Calculation - AI Source Model | D6:D13 | input_or_formula | none | Use Case, Model Tier Capable of |"
+  },
+  {
+    "block": 47,
+    "kind": "paragraph",
+    "text": "| METRIC_TASK_OUTPUT_TOKENS | Output Tokens per Person per Task | 1인 1회 작업의 출력 토큰 | tokens | Use Case | Calculation - AI Source Model | E6:E13 | input_or_formula | none | Use Case, Model Tier Capable of |"
+  },
+  {
+    "block": 48,
+    "kind": "paragraph",
+    "text": "| METRIC_TASK_TOTAL_TOKENS | Total Tokens per Person per Task | 1인 1회 작업의 총 토큰 | tokens | Use Case | Calculation - AI Source Model | F6:F13 | formula_or_input | none | Use Case, Model Tier Capable of |"
+  },
+  {
+    "block": 49,
+    "kind": "paragraph",
+    "text": "| METRIC_PIVOT_TCO_1Y | Aggregated TCO for 1 Year | 배포 모델별 집계 1년 TCO | USD | Deployment Model | PIVOT Table - AI Tokenomics | B7:B15 | summary | none | Deployment Model |"
+  },
+  {
+    "block": 50,
+    "kind": "paragraph",
+    "text": "| METRIC_PIVOT_TCO_2Y | Aggregated TCO for 2 Years | 배포 모델별 집계 2년 TCO | USD | Deployment Model | PIVOT Table - AI Tokenomics | C7:C15 | summary | none | Deployment Model |"
+  },
+  {
+    "block": 51,
+    "kind": "paragraph",
+    "text": "| METRIC_PIVOT_TCO_3Y | Aggregated TCO for 3 Years | 배포 모델별 집계 3년 TCO | USD | Deployment Model | PIVOT Table - AI Tokenomics | D7:D15 | summary | none | Deployment Model |"
+  },
+  {
+    "block": 53,
+    "kind": "paragraph",
+    "text": "## 3. Dimensions"
+  },
+  {
+    "block": 55,
+    "kind": "paragraph",
+    "text": "| Dimension ID | Dimension | Source Sheet | Source Range | Meaning |"
+  },
+  {
+    "block": 56,
+    "kind": "paragraph",
+    "text": "|---|---|---|---|---|"
+  },
+  {
+    "block": 57,
+    "kind": "paragraph",
+    "text": "| DIM_YEAR | Year | Tokenomics Summary | B6:B8 | Year 1, Year 2, Year 3 |"
+  },
+  {
+    "block": 58,
+    "kind": "paragraph",
+    "text": "| DIM_USE_CASE | Use Case | Cost Analysis | B21:B233 | 사용 사례 |"
+  },
+  {
+    "block": 59,
+    "kind": "paragraph",
+    "text": "| DIM_COMPANY | Company | AI Source Model Cost Data Colle | B10:B43 | 모델 제공 회사 |"
+  },
+  {
+    "block": 60,
+    "kind": "paragraph",
+    "text": "| DIM_MODEL | Model | AI Source Model Cost Data Colle | C10:C43 | AI 모델명 |"
+  },
+  {
+    "block": 61,
+    "kind": "paragraph",
+    "text": "| DIM_SOURCE_MODEL_TYPE | Source Model Type | AI Source Model Cost Data Colle | D10:D43 | Open Weights 또는 Closed / Proprietary 등 |"
+  },
+  {
+    "block": 62,
+    "kind": "paragraph",
+    "text": "| DIM_MODEL_TIER | Model Tier | AI Source Model Cost Data Colle | E10:E43 | Basic, Balanced Performance, Frontier / Flagship 등 |"
+  },
+  {
+    "block": 63,
+    "kind": "paragraph",
+    "text": "| DIM_INFRASTRUCTURE | Infrastructure | Tokenomics Summary | C48:C92 | On Premise, Hyperscalers Cloud, NeoCloud, API 유형 |"
+  },
+  {
+    "block": 64,
+    "kind": "paragraph",
+    "text": "| DIM_OPEN_CLOSED | Open/Closed | Tokenomics Summary | D48:D92 | Open 또는 Closed |"
+  },
+  {
+    "block": 65,
+    "kind": "paragraph",
+    "text": "| DIM_DEPLOYMENT_MODEL | Deployment Model | PIVOT Table - AI Tokenomics | A7:A15 | TCO 집계 행 레이블 |"
+  },
+  {
+    "block": 67,
+    "kind": "paragraph",
+    "text": "## 4. Metric Handling Rules"
+  },
+  {
+    "block": 69,
+    "kind": "paragraph",
+    "text": "- 토큰 지표는 `tokens`, `million tokens`, `billion tokens` 단위를 혼합하지 않고 단위 변환 후 비교한다."
+  },
+  {
+    "block": 70,
+    "kind": "paragraph",
+    "text": "- TCO 기간별 값은 별도 measure로 유지하거나 long format의 `period_years` 차원으로 정규화한다."
+  },
+  {
+    "block": 71,
+    "kind": "paragraph",
+    "text": "- 모델 단가의 기본 집계는 합계가 아니다. 비교 시 모델별 원값을 사용한다."
+  },
+  {
+    "block": 72,
+    "kind": "paragraph",
+    "text": "- Cost Analysis의 연간 API 값은 multiplier 제외라는 원본 정의를 유지한다."
+  },
+  {
+    "block": 73,
+    "kind": "paragraph",
+    "text": "- Pivot 시트 값은 이미 집계된 summary 값으로 취급한다."
+  },
+  {
+    "block": 76,
+    "kind": "paragraph",
+    "text": "4---"
+  },
+  {
+    "block": 77,
+    "kind": "paragraph",
+    "text": "document_type: relationship_map"
+  },
+  {
+    "block": 78,
+    "kind": "paragraph",
+    "text": "source_workbook: \"AI Tokenomics and AI Source Model Cost Analysis Research.xlsx\""
+  },
+  {
+    "block": 79,
+    "kind": "paragraph",
+    "text": "generated_at_kst: \"2026-09-22 10:48:11 +0900\""
+  },
+  {
+    "block": 80,
+    "kind": "paragraph",
+    "text": "batch: 6"
+  },
+  {
+    "block": 81,
+    "kind": "paragraph",
+    "text": "---"
+  },
+  {
+    "block": 83,
+    "kind": "paragraph",
+    "text": "# Relationship Map"
+  },
+  {
+    "block": 85,
+    "kind": "paragraph",
+    "text": "## 1. Verified Formula Dependencies"
+  },
+  {
+    "block": 87,
+    "kind": "paragraph",
+    "text": "아래 관계는 실제 Excel 수식에서 확인된 시트 간 참조다."
+  },
+  {
+    "block": 89,
+    "kind": "paragraph",
+    "text": "| From Sheet | To Sheet | Formula Occurrences | Relationship Type |"
+  },
+  {
+    "block": 90,
+    "kind": "paragraph",
+    "text": "|---|---|---:|---|"
+  },
+  {
+    "block": 91,
+    "kind": "paragraph",
+    "text": "| AI Source Model Cost Data Colle | Calculation - AI Source Model | 6 | verified_formula_reference |"
+  },
+  {
+    "block": 92,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | Cost Analysis | 16 | verified_formula_reference |"
+  },
+  {
+    "block": 93,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Tokenomics Sum | Tokenomics Summary | 3 | verified_formula_reference |"
+  },
+  {
+    "block": 94,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | Calculation - AI Source Model | 16 | verified_formula_reference |"
+  },
+  {
+    "block": 95,
+    "kind": "paragraph",
+    "text": "| Infra TCO | Calculation - AI Tokenomics Sum | 36 | verified_formula_reference |"
+  },
+  {
+    "block": 96,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | Calculation - AI Tokenomics Sum | 3 | verified_formula_reference |"
+  },
+  {
+    "block": 97,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | Infra TCO | 126 | verified_formula_reference |"
+  },
+  {
+    "block": 99,
+    "kind": "paragraph",
+    "text": "## 2. Proposed Semantic Joins"
+  },
+  {
+    "block": 101,
+    "kind": "paragraph",
+    "text": "아래 관계는 동일한 원본 필드명과 값의 의미를 기반으로 한 대시보드 모델링 제안이다. Excel 수식 참조가 아니라 후속 Agent의 조인 후보이므로 `proposed`로 표시한다."
+  },
+  {
+    "block": 103,
+    "kind": "paragraph",
+    "text": "| From Dataset | To Dataset | Candidate Key(s) | Cardinality | Status | Usage |"
+  },
+  {
+    "block": 104,
+    "kind": "paragraph",
+    "text": "|---|---|---|---|---|---|"
+  },
+  {
+    "block": 105,
+    "kind": "paragraph",
+    "text": "| Cost Analysis detail | AI Source Model Cost Data Collection | Company + Model + Model Tier | many-to-one expected | proposed | 상세 API 비용에 모델 속성 및 단가 연결 |"
+  },
+  {
+    "block": 106,
+    "kind": "paragraph",
+    "text": "| AI Models Competitive Research | AI Source Model Cost Data Collection | Model | one-to-one or unmatched | proposed | 경쟁력 설명과 비용 데이터 연결 |"
+  },
+  {
+    "block": 107,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary TCO detail | Infra TCO | Use Case + Infrastructure + Period | many-to-one expected | formula-backed values, semantic key proposed | 요약 TCO와 인프라 원천값 연결 |"
+  },
+  {
+    "block": 108,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary yearly usage | Calculation - AI Tokenomics Sum | Year / Employee Strength | one-to-one expected | formula-backed | 연도별 토큰 소비량 계산 근거 연결 |"
+  },
+  {
+    "block": 109,
+    "kind": "paragraph",
+    "text": "| Cost Analysis use-case assumptions | Calculation - AI Source Model | Use Case | one-to-one expected | formula-backed | 요청 수와 토큰 계산 단계 연결 |"
+  },
+  {
+    "block": 110,
+    "kind": "paragraph",
+    "text": "| Pivot TCO summary | Tokenomics Summary TCO detail | Deployment Model / Infrastructure grouping | one-to-many expected | proposed | 상세 결과를 배포 모델 단위로 집계 |"
+  },
+  {
+    "block": 112,
+    "kind": "paragraph",
+    "text": "## 3. Canonical Entities"
+  },
+  {
+    "block": 114,
+    "kind": "paragraph",
+    "text": "| Entity | Canonical Key | Source Fields | Notes |"
+  },
+  {
+    "block": 115,
+    "kind": "paragraph",
+    "text": "|---|---|---|---|"
+  },
+  {
+    "block": 116,
+    "kind": "paragraph",
+    "text": "| Use Case | normalized use-case text | Cost Analysis `B`, Tokenomics Summary `B`, calculation sheets `B/C` | 공백과 괄호 설명 차이를 정규화하되 원문도 유지 |"
+  },
+  {
+    "block": 117,
+    "kind": "paragraph",
+    "text": "| Model | normalized exact model name | Cost Analysis `E`, source model data `C`, competitive research `C` | fuzzy join은 기본적으로 사용하지 않음 |"
+  },
+  {
+    "block": 118,
+    "kind": "paragraph",
+    "text": "| Company | normalized company name | Cost Analysis `C`, source model data `B` | 복수 회사 문자열은 별도 bridge로 분리 가능 |"
+  },
+  {
+    "block": 119,
+    "kind": "paragraph",
+    "text": "| Model Tier | normalized tier text | Cost Analysis `F`, source model data `E` | Basic, Balanced, Flagship 계열 |"
+  },
+  {
+    "block": 120,
+    "kind": "paragraph",
+    "text": "| Infrastructure | normalized deployment label | Tokenomics Summary `C`, Infra TCO headers | 공백 및 표기 차이 정규화 필요 |"
+  },
+  {
+    "block": 121,
+    "kind": "paragraph",
+    "text": "| Year | year ordinal | Tokenomics Summary `B6:B8` | Year 1, Year 2, Year 3 |"
+  },
+  {
+    "block": 123,
+    "kind": "paragraph",
+    "text": "## 4. Recommended Star Schema"
+  },
+  {
+    "block": 125,
+    "kind": "paragraph",
+    "text": "### Fact Tables"
+  },
+  {
+    "block": 127,
+    "kind": "paragraph",
+    "text": "- `fact_model_api_cost`: Cost Analysis `B20:I233`"
+  },
+  {
+    "block": 128,
+    "kind": "paragraph",
+    "text": "- `fact_tco_by_usecase_infra`: Tokenomics Summary `B47:I92`"
+  },
+  {
+    "block": 129,
+    "kind": "paragraph",
+    "text": "- `fact_tco_summary`: PIVOT Table - AI Tokenomics `A6:D15`"
+  },
+  {
+    "block": 130,
+    "kind": "paragraph",
+    "text": "- `fact_token_consumption`: Tokenomics Summary `B5:E8`"
+  },
+  {
+    "block": 131,
+    "kind": "paragraph",
+    "text": "- `fact_infra_cost_components`: Infra TCO의 비용·용량 블록"
+  },
+  {
+    "block": 133,
+    "kind": "paragraph",
+    "text": "### Dimension Tables"
+  },
+  {
+    "block": 135,
+    "kind": "paragraph",
+    "text": "- `dim_use_case`"
+  },
+  {
+    "block": 136,
+    "kind": "paragraph",
+    "text": "- `dim_model`"
+  },
+  {
+    "block": 137,
+    "kind": "paragraph",
+    "text": "- `dim_company`"
+  },
+  {
+    "block": 138,
+    "kind": "paragraph",
+    "text": "- `dim_model_tier`"
+  },
+  {
+    "block": 139,
+    "kind": "paragraph",
+    "text": "- `dim_source_model_type`"
+  },
+  {
+    "block": 140,
+    "kind": "paragraph",
+    "text": "- `dim_infrastructure`"
+  },
+  {
+    "block": 141,
+    "kind": "paragraph",
+    "text": "- `dim_year`"
+  },
+  {
+    "block": 143,
+    "kind": "paragraph",
+    "text": "## 5. Load Order"
+  },
+  {
+    "block": 145,
+    "kind": "paragraph",
+    "text": "1. AI Source Model Cost Data Collection"
+  },
+  {
+    "block": 146,
+    "kind": "paragraph",
+    "text": "2. AI Models Competitive Research"
+  },
+  {
+    "block": 147,
+    "kind": "paragraph",
+    "text": "3. Cost Analysis 및 Calculation - AI Source Model"
+  },
+  {
+    "block": 148,
+    "kind": "paragraph",
+    "text": "4. Calculation - AI Tokenomics Sum"
+  },
+  {
+    "block": 149,
+    "kind": "paragraph",
+    "text": "5. Infra TCO"
+  },
+  {
+    "block": 150,
+    "kind": "paragraph",
+    "text": "6. Tokenomics Summary"
+  },
+  {
+    "block": 151,
+    "kind": "paragraph",
+    "text": "7. PIVOT Table - AI Tokenomics"
+  },
+  {
+    "block": 153,
+    "kind": "paragraph",
+    "text": "## 6. Join Safety Rules"
+  },
+  {
+    "block": 155,
+    "kind": "paragraph",
+    "text": "- 모델명은 정규화된 exact match를 기본값으로 사용한다."
+  },
+  {
+    "block": 156,
+    "kind": "paragraph",
+    "text": "- `Open API`, `Closed API`, `On Premise`, `Hyperscalers Cloud`, `NeoCloud` 표기를 임의로 합치지 않는다."
+  },
+  {
+    "block": 157,
+    "kind": "paragraph",
+    "text": "- 복수 회사나 복수 모델이 한 셀에 포함된 경우 원문을 보존하고 bridge table 변환 여부를 별도로 결정한다."
+  },
+  {
+    "block": 158,
+    "kind": "paragraph",
+    "text": "- 집계된 Pivot 값을 상세 데이터와 다시 합산하지 않는다."
+  },
+  {
+    "block": 159,
+    "kind": "paragraph",
+    "text": "- 수식 기반 관계와 의미 기반 제안 관계를 구분해 처리한다."
+  },
+  {
+    "block": 161,
+    "kind": "paragraph",
+    "text": "## 7. Verified Formula Reference Detail"
+  },
+  {
+    "block": 163,
+    "kind": "paragraph",
+    "text": "| From Sheet | Output Cell | To Sheet | Formula | Cached Value |"
+  },
+  {
+    "block": 164,
+    "kind": "paragraph",
+    "text": "|---|---|---|---|---:|"
+  },
+  {
+    "block": 165,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | D6 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!F52 | 121.77792000000002 |"
+  },
+  {
+    "block": 166,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | D7 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!F60 | 627.8976000000001 |"
+  },
+  {
+    "block": 167,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | D8 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!F68 | 1883.6928000000003 |"
+  },
+  {
+    "block": 168,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G48 | Infra TCO | ='Infra TCO'!C8 | 581000 |"
+  },
+  {
+    "block": 169,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H48 | Infra TCO | ='Infra TCO'!C14 | 940000 |"
+  },
+  {
+    "block": 170,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I48 | Infra TCO | ='Infra TCO'!C20 | 3062000 |"
+  },
+  {
+    "block": 171,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G49 | Infra TCO | ='Infra TCO'!D8 | 359857.2 |"
+  },
+  {
+    "block": 172,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H49 | Infra TCO | ='Infra TCO'!D14 | 3238714.8000000003 |"
+  },
+  {
+    "block": 173,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I49 | Infra TCO | ='Infra TCO'!D20 | 7916858.4 |"
+  },
+  {
+    "block": 174,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G50 | Infra TCO | ='Infra TCO'!E8 | 78573.59999999999 |"
+  },
+  {
+    "block": 175,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H50 | Infra TCO | ='Infra TCO'!E14 | 637812 |"
+  },
+  {
+    "block": 176,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I50 | Infra TCO | ='Infra TCO'!E20 | 2435364 |"
+  },
+  {
+    "block": 177,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G51 | Infra TCO | ='Infra TCO'!H43 | 94786.56000000003 |"
+  },
+  {
+    "block": 178,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H51 | Infra TCO | ='Infra TCO'!H51 | 473932.80000000005 |"
+  },
+  {
+    "block": 179,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I51 | Infra TCO | ='Infra TCO'!H60 | 1421798.4000000001 |"
+  },
+  {
+    "block": 180,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G52 | Infra TCO | ='Infra TCO'!I43 | 284359.68000000005 |"
+  },
+  {
+    "block": 181,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H52 | Infra TCO | ='Infra TCO'!I51 | 1421798.4000000001 |"
+  },
+  {
+    "block": 182,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I52 | Infra TCO | ='Infra TCO'!I60 | 4265395.200000001 |"
+  },
+  {
+    "block": 183,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G53 | Infra TCO | ='Infra TCO'!J43 | 473932.8000000001 |"
+  },
+  {
+    "block": 184,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H53 | Infra TCO | ='Infra TCO'!J51 | 0 |"
+  },
+  {
+    "block": 185,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I53 | Infra TCO | ='Infra TCO'!J60 | 0 |"
+  },
+  {
+    "block": 186,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G54 | Infra TCO | ='Infra TCO'!K43 | 4460.544000000002 |"
+  },
+  {
+    "block": 187,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H54 | Infra TCO | ='Infra TCO'!K51 | 0 |"
+  },
+  {
+    "block": 188,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I54 | Infra TCO | ='Infra TCO'!K60 | 0 |"
+  },
+  {
+    "block": 189,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G55 | Infra TCO | ='Infra TCO'!L43 | 15890.688000000002 |"
+  },
+  {
+    "block": 190,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H55 | Infra TCO | ='Infra TCO'!L51 | 0 |"
+  },
+  {
+    "block": 191,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I55 | Infra TCO | ='Infra TCO'!L60 | 0 |"
+  },
+  {
+    "block": 192,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G56 | Infra TCO | ='Infra TCO'!M43 | 111513.60000000003 |"
+  },
+  {
+    "block": 193,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H56 | Infra TCO | ='Infra TCO'!M51 | 0 |"
+  },
+  {
+    "block": 194,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I56 | Infra TCO | ='Infra TCO'!M60 | 1672704.0000000002 |"
+  },
+  {
+    "block": 195,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G57 | Infra TCO | ='Infra TCO'!C9 | 581000 |"
+  },
+  {
+    "block": 196,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H57 | Infra TCO | ='Infra TCO'!C15 | 940000 |"
+  },
+  {
+    "block": 197,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I57 | Infra TCO | ='Infra TCO'!C21 | 3062000 |"
+  },
+  {
+    "block": 198,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G58 | Infra TCO | =-'Infra TCO'!D9 | -359857.2 |"
+  },
+  {
+    "block": 199,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H58 | Infra TCO | ='Infra TCO'!D15 | 3238714.8000000003 |"
+  },
+  {
+    "block": 200,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I58 | Infra TCO | ='Infra TCO'!D21 | 7916858.4 |"
+  },
+  {
+    "block": 201,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G59 | Infra TCO | ='Infra TCO'!E9 | 78573.59999999999 |"
+  },
+  {
+    "block": 202,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H59 | Infra TCO | ='Infra TCO'!E15 | 637812 |"
+  },
+  {
+    "block": 203,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I59 | Infra TCO | ='Infra TCO'!E21 | 2435364 |"
+  },
+  {
+    "block": 204,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G60 | Infra TCO | ='Infra TCO'!H44 | 48787.20000000001 |"
+  },
+  {
+    "block": 205,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H60 | Infra TCO | ='Infra TCO'!H52 | 243936.00000000006 |"
+  },
+  {
+    "block": 206,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I60 | Infra TCO | ='Infra TCO'!H61 | 731808.0000000002 |"
+  },
+  {
+    "block": 207,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G61 | Infra TCO | ='Infra TCO'!I44 | 146361.60000000003 |"
+  },
+  {
+    "block": 208,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H61 | Infra TCO | ='Infra TCO'!I52 | 731808.0000000002 |"
+  },
+  {
+    "block": 209,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I61 | Infra TCO | ='Infra TCO'!I61 | 2195424.000000001 |"
+  },
+  {
+    "block": 210,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G62 | Infra TCO | ='Infra TCO'!J44 | 0 |"
+  },
+  {
+    "block": 211,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H62 | Infra TCO | ='Infra TCO'!J52 | 0 |"
+  },
+  {
+    "block": 212,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I62 | Infra TCO | ='Infra TCO'!J61 | 0 |"
+  },
+  {
+    "block": 213,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G63 | Infra TCO | ='Infra TCO'!K44 | 0 |"
+  },
+  {
+    "block": 214,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H63 | Infra TCO | ='Infra TCO'!K52 | 0 |"
+  },
+  {
+    "block": 215,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I63 | Infra TCO | ='Infra TCO'!K61 | 0 |"
+  },
+  {
+    "block": 216,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G64 | Infra TCO | ='Infra TCO'!L44 | 0 |"
+  },
+  {
+    "block": 217,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H64 | Infra TCO | ='Infra TCO'!L52 | 0 |"
+  },
+  {
+    "block": 218,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I64 | Infra TCO | ='Infra TCO'!L61 | 0 |"
+  },
+  {
+    "block": 219,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G65 | Infra TCO | ='Infra TCO'!M44 | 0 |"
+  },
+  {
+    "block": 220,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H65 | Infra TCO | ='Infra TCO'!M52 | 0 |"
+  },
+  {
+    "block": 221,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I65 | Infra TCO | ='Infra TCO'!M61 | 1280664.0000000002 |"
+  },
+  {
+    "block": 222,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G66 | Infra TCO | ='Infra TCO'!C10 | 581000 |"
+  },
+  {
+    "block": 223,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H66 | Infra TCO | ='Infra TCO'!C16 | 940000 |"
+  },
+  {
+    "block": 224,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I66 | Infra TCO | ='Infra TCO'!C22 | 3062000 |"
+  },
+  {
+    "block": 225,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G67 | Infra TCO | ='Infra TCO'!D10 | 359857.2 |"
+  },
+  {
+    "block": 226,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H67 | Infra TCO | ='Infra TCO'!D16 | 3238714.8000000003 |"
+  },
+  {
+    "block": 227,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I67 | Infra TCO | ='Infra TCO'!D22 | 7916858.4 |"
+  },
+  {
+    "block": 228,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G68 | Infra TCO | ='Infra TCO'!E10 | 78573.59999999999 |"
+  },
+  {
+    "block": 229,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H68 | Infra TCO | ='Infra TCO'!E16 | 637812 |"
+  },
+  {
+    "block": 230,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I68 | Infra TCO | ='Infra TCO'!E22 | 2435364 |"
+  },
+  {
+    "block": 231,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G69 | Infra TCO | ='Infra TCO'!H45 | - |"
+  },
+  {
+    "block": 232,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H69 | Infra TCO | ='Infra TCO'!H53 | - |"
+  },
+  {
+    "block": 233,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I69 | Infra TCO | ='Infra TCO'!H62 | - |"
+  },
+  {
+    "block": 234,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G70 | Infra TCO | ='Infra TCO'!I45 | 307929.60000000003 |"
+  },
+  {
+    "block": 235,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H70 | Infra TCO | ='Infra TCO'!I53 | 1539648 |"
+  },
+  {
+    "block": 236,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I70 | Infra TCO | ='Infra TCO'!I62 | 4618944 |"
+  },
+  {
+    "block": 237,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G71 | Infra TCO | ='Infra TCO'!J45 | 0 |"
+  },
+  {
+    "block": 238,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H71 | Infra TCO | ='Infra TCO'!J53 | 0 |"
+  },
+  {
+    "block": 239,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I71 | Infra TCO | ='Infra TCO'!J62 | 0 |"
+  },
+  {
+    "block": 240,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G72 | Infra TCO | ='Infra TCO'!K45 | 0 |"
+  },
+  {
+    "block": 241,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H72 | Infra TCO | ='Infra TCO'!K53 | 0 |"
+  },
+  {
+    "block": 242,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I72 | Infra TCO | ='Infra TCO'!K62 | 0 |"
+  },
+  {
+    "block": 243,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G73 | Infra TCO | ='Infra TCO'!L45 | 0 |"
+  },
+  {
+    "block": 244,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H73 | Infra TCO | ='Infra TCO'!L53 | 0 |"
+  },
+  {
+    "block": 245,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I73 | Infra TCO | ='Infra TCO'!L62 | 0 |"
+  },
+  {
+    "block": 246,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G74 | Infra TCO | ='Infra TCO'!M45 | 0 |"
+  },
+  {
+    "block": 247,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H74 | Infra TCO | ='Infra TCO'!M53 | 0 |"
+  },
+  {
+    "block": 248,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I74 | Infra TCO | ='Infra TCO'!M62 | 2566080 |"
+  },
+  {
+    "block": 249,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G75 | Infra TCO | ='Infra TCO'!C11 | 581000 |"
+  },
+  {
+    "block": 250,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H75 | Infra TCO | ='Infra TCO'!C17 | 940000 |"
+  },
+  {
+    "block": 251,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I75 | Infra TCO | ='Infra TCO'!C23 | 3062000 |"
+  },
+  {
+    "block": 252,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G76 | Infra TCO | ='Infra TCO'!D11 | 359857.2 |"
+  },
+  {
+    "block": 253,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H76 | Infra TCO | ='Infra TCO'!D17 | 3238714.8000000003 |"
+  },
+  {
+    "block": 254,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I76 | Infra TCO | ='Infra TCO'!D23 | 7916858.4 |"
+  },
+  {
+    "block": 255,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G77 | Infra TCO | ='Infra TCO'!E11 | 78573.59999999999 |"
+  },
+  {
+    "block": 256,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H77 | Infra TCO | ='Infra TCO'!E17 | 637812 |"
+  },
+  {
+    "block": 257,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I77 | Infra TCO | ='Infra TCO'!E23 | 2435364 |"
+  },
+  {
+    "block": 258,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G78 | Infra TCO | ='Infra TCO'!H46 | - |"
+  },
+  {
+    "block": 259,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H78 | Infra TCO | ='Infra TCO'!H54 | - |"
+  },
+  {
+    "block": 260,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I78 | Infra TCO | ='Infra TCO'!H63 | - |"
+  },
+  {
+    "block": 261,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G79 | Infra TCO | ='Infra TCO'!I46 | - |"
+  },
+  {
+    "block": 262,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H79 | Infra TCO | ='Infra TCO'!I54 | - |"
+  },
+  {
+    "block": 263,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I79 | Infra TCO | ='Infra TCO'!I63 | - |"
+  },
+  {
+    "block": 264,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G80 | Infra TCO | ='Infra TCO'!J46 | 0 |"
+  },
+  {
+    "block": 265,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H80 | Infra TCO | ='Infra TCO'!J54 | 0 |"
+  },
+  {
+    "block": 266,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I80 | Infra TCO | ='Infra TCO'!J63 | 0 |"
+  },
+  {
+    "block": 267,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G81 | Infra TCO | ='Infra TCO'!K46 | 0 |"
+  },
+  {
+    "block": 268,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H81 | Infra TCO | ='Infra TCO'!K54 | 0 |"
+  },
+  {
+    "block": 269,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I81 | Infra TCO | ='Infra TCO'!K63 | 0 |"
+  },
+  {
+    "block": 270,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G82 | Infra TCO | ='Infra TCO'!L46 | 0 |"
+  },
+  {
+    "block": 271,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H82 | Infra TCO | ='Infra TCO'!L54 | 0 |"
+  },
+  {
+    "block": 272,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I82 | Infra TCO | ='Infra TCO'!L63 | 0 |"
+  },
+  {
+    "block": 273,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G83 | Infra TCO | ='Infra TCO'!M46 | 0 |"
+  },
+  {
+    "block": 274,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H83 | Infra TCO | ='Infra TCO'!M54 | 0 |"
+  },
+  {
+    "block": 275,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I83 | Infra TCO | ='Infra TCO'!M63 | 534600 |"
+  },
+  {
+    "block": 276,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G87 | Infra TCO | ='Infra TCO'!F12 | 451503.3600000001 |"
+  },
+  {
+    "block": 277,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H87 | Infra TCO | ='Infra TCO'!F18 | 2709020.16 |"
+  },
+  {
+    "block": 278,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I87 | Infra TCO | ='Infra TCO'!F24 | 9481570.56 |"
+  },
+  {
+    "block": 279,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G88 | Infra TCO | ='Infra TCO'!G12 | 738650.8800000001 |"
+  },
+  {
+    "block": 280,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H88 | Infra TCO | ='Infra TCO'!G18 | 4431905.280000001 |"
+  },
+  {
+    "block": 281,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I88 | Infra TCO | ='Infra TCO'!G24 | 15511668.480000002 |"
+  },
+  {
+    "block": 282,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G89 | Infra TCO | ='Infra TCO'!H12 | 473932.8000000001 |"
+  },
+  {
+    "block": 283,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H89 | Infra TCO | ='Infra TCO'!H18 | 473932.8000000001 |"
+  },
+  {
+    "block": 284,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I89 | Infra TCO | ='Infra TCO'!H24 | 473932.8000000001 |"
+  },
+  {
+    "block": 285,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G90 | Infra TCO | ='Infra TCO'!I12 | 4460.544000000002 |"
+  },
+  {
+    "block": 286,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H90 | Infra TCO | ='Infra TCO'!I18 | 4460.544000000002 |"
+  },
+  {
+    "block": 287,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I90 | Infra TCO | ='Infra TCO'!I24 | 539060.544 |"
+  },
+  {
+    "block": 288,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G91 | Infra TCO | ='Infra TCO'!J12 | 15890.688000000002 |"
+  },
+  {
+    "block": 289,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H91 | Infra TCO | ='Infra TCO'!J18 | 15890.688000000002 |"
+  },
+  {
+    "block": 290,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I91 | Infra TCO | ='Infra TCO'!J24 | 550490.688 |"
+  },
+  {
+    "block": 291,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | G92 | Infra TCO | ='Infra TCO'!K12 | 111513.60000000003 |"
+  },
+  {
+    "block": 292,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | H92 | Infra TCO | ='Infra TCO'!K18 | 111513.60000000003 |"
+  },
+  {
+    "block": 293,
+    "kind": "paragraph",
+    "text": "| Tokenomics Summary | I92 | Infra TCO | ='Infra TCO'!K24 | 6165561.600000001 |"
+  },
+  {
+    "block": 294,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | I5 | Calculation - AI Source Model | ='Calculation - AI Source Model'!D46 | 13200 |"
+  },
+  {
+    "block": 295,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | J5 | Calculation - AI Source Model | ='Calculation - AI Source Model'!E46 | 26400 |"
+  },
+  {
+    "block": 296,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | I6 | Calculation - AI Source Model | ='Calculation - AI Source Model'!D47 | 36960 |"
+  },
+  {
+    "block": 297,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | J6 | Calculation - AI Source Model | ='Calculation - AI Source Model'!E47 | 13200 |"
+  },
+  {
+    "block": 298,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | I7 | Calculation - AI Source Model | ='Calculation - AI Source Model'!D48 | 26400 |"
+  },
+  {
+    "block": 299,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | J7 | Calculation - AI Source Model | ='Calculation - AI Source Model'!E48 | 42240 |"
+  },
+  {
+    "block": 300,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | I8 | Calculation - AI Source Model | ='Calculation - AI Source Model'!D49 | 15840 |"
+  },
+  {
+    "block": 301,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | J8 | Calculation - AI Source Model | ='Calculation - AI Source Model'!E49 | 26400 |"
+  },
+  {
+    "block": 302,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | I9 | Calculation - AI Source Model | ='Calculation - AI Source Model'!D50 | 132000 |"
+  },
+  {
+    "block": 303,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | J9 | Calculation - AI Source Model | ='Calculation - AI Source Model'!E50 | 21120 |"
+  },
+  {
+    "block": 304,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | I10 | Calculation - AI Source Model | ='Calculation - AI Source Model'!D51 | 25344 |"
+  },
+  {
+    "block": 305,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | J10 | Calculation - AI Source Model | ='Calculation - AI Source Model'!E51 | 8448 |"
+  },
+  {
+    "block": 306,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | I11 | Calculation - AI Source Model | ='Calculation - AI Source Model'!D52 | 739200 |"
+  },
+  {
+    "block": 307,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | J11 | Calculation - AI Source Model | ='Calculation - AI Source Model'!E52 | 44352 |"
+  },
+  {
+    "block": 308,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | I12 | Calculation - AI Source Model | ='Calculation - AI Source Model'!D53 | 2970000 |"
+  },
+  {
+    "block": 309,
+    "kind": "paragraph",
+    "text": "| Cost Analysis | J12 | Calculation - AI Source Model | ='Calculation - AI Source Model'!E53 | 990000 |"
+  },
+  {
+    "block": 310,
+    "kind": "paragraph",
+    "text": "| Infra TCO | D43 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!D47 | 11151.36 |"
+  },
+  {
+    "block": 311,
+    "kind": "paragraph",
+    "text": "| Infra TCO | E43 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!E47 | 16727.040000000005 |"
+  },
+  {
+    "block": 312,
+    "kind": "paragraph",
+    "text": "| Infra TCO | D44 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!D48 | 24393.600000000006 |"
+  },
+  {
+    "block": 313,
+    "kind": "paragraph",
+    "text": "| Infra TCO | E44 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!E48 | 4878.720000000002 |"
+  },
+  {
+    "block": 314,
+    "kind": "paragraph",
+    "text": "| Infra TCO | D45 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!D49 | 45619.200000000004 |"
+  },
+  {
+    "block": 315,
+    "kind": "paragraph",
+    "text": "| Infra TCO | E45 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!E49 | 11404.800000000001 |"
+  },
+  {
+    "block": 316,
+    "kind": "paragraph",
+    "text": "| Infra TCO | D46 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!D50 | 5702.400000000001 |"
+  },
+  {
+    "block": 317,
+    "kind": "paragraph",
+    "text": "| Infra TCO | E46 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!E50 | 1900.8 |"
+  },
+  {
+    "block": 318,
+    "kind": "paragraph",
+    "text": "| Infra TCO | D51 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!D55 | 55756.799999999996 |"
+  },
+  {
+    "block": 319,
+    "kind": "paragraph",
+    "text": "| Infra TCO | E51 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!E55 | 83635.20000000001 |"
+  },
+  {
+    "block": 320,
+    "kind": "paragraph",
+    "text": "| Infra TCO | F51 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!F55 | 139392 |"
+  },
+  {
+    "block": 321,
+    "kind": "paragraph",
+    "text": "| Infra TCO | D52 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!D56 | 121968.00000000003 |"
+  },
+  {
+    "block": 322,
+    "kind": "paragraph",
+    "text": "| Infra TCO | E52 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!E56 | 24393.60000000001 |"
+  },
+  {
+    "block": 323,
+    "kind": "paragraph",
+    "text": "| Infra TCO | F52 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!F56 | 146361.60000000003 |"
+  },
+  {
+    "block": 324,
+    "kind": "paragraph",
+    "text": "| Infra TCO | D53 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!D57 | 228096 |"
+  },
+  {
+    "block": 325,
+    "kind": "paragraph",
+    "text": "| Infra TCO | E53 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!E57 | 57024 |"
+  },
+  {
+    "block": 326,
+    "kind": "paragraph",
+    "text": "| Infra TCO | F53 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!F57 | 285120 |"
+  },
+  {
+    "block": 327,
+    "kind": "paragraph",
+    "text": "| Infra TCO | D54 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!D58 | 42768 |"
+  },
+  {
+    "block": 328,
+    "kind": "paragraph",
+    "text": "| Infra TCO | E54 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!E58 | 14256 |"
+  },
+  {
+    "block": 329,
+    "kind": "paragraph",
+    "text": "| Infra TCO | F54 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!F58 | 57024 |"
+  },
+  {
+    "block": 330,
+    "kind": "paragraph",
+    "text": "| Infra TCO | D60 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!D63 | 167270.4 |"
+  },
+  {
+    "block": 331,
+    "kind": "paragraph",
+    "text": "| Infra TCO | E60 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!E63 | 250905.60000000006 |"
+  },
+  {
+    "block": 332,
+    "kind": "paragraph",
+    "text": "| Infra TCO | F60 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!F63 | 418176.00000000006 |"
+  },
+  {
+    "block": 333,
+    "kind": "paragraph",
+    "text": "| Infra TCO | D61 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!D64 | 365904.00000000006 |"
+  },
+  {
+    "block": 334,
+    "kind": "paragraph",
+    "text": "| Infra TCO | E61 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!E64 | 73180.80000000003 |"
+  },
+  {
+    "block": 335,
+    "kind": "paragraph",
+    "text": "| Infra TCO | F61 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!F64 | 439084.8000000001 |"
+  },
+  {
+    "block": 336,
+    "kind": "paragraph",
+    "text": "| Infra TCO | D62 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!D65 | 684288 |"
+  },
+  {
+    "block": 337,
+    "kind": "paragraph",
+    "text": "| Infra TCO | E62 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!E65 | 171072 |"
+  },
+  {
+    "block": 338,
+    "kind": "paragraph",
+    "text": "| Infra TCO | F62 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!F65 | 855360 |"
+  },
+  {
+    "block": 339,
+    "kind": "paragraph",
+    "text": "| Infra TCO | D63 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!D66 | 128304.00000000001 |"
+  },
+  {
+    "block": 340,
+    "kind": "paragraph",
+    "text": "| Infra TCO | E63 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!E66 | 42768 |"
+  },
+  {
+    "block": 341,
+    "kind": "paragraph",
+    "text": "| Infra TCO | F63 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!F66 | 171072 |"
+  },
+  {
+    "block": 342,
+    "kind": "paragraph",
+    "text": "| Infra TCO | D67 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!D71 | 0 |"
+  },
+  {
+    "block": 343,
+    "kind": "paragraph",
+    "text": "| Infra TCO | E67 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!E71 | 0 |"
+  },
+  {
+    "block": 344,
+    "kind": "paragraph",
+    "text": "| Infra TCO | D68 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!D72 | 0 |"
+  },
+  {
+    "block": 345,
+    "kind": "paragraph",
+    "text": "| Infra TCO | E68 | Calculation - AI Tokenomics Sum | ='Calculation - AI Tokenomics Sum'!E72 | 0 |"
+  },
+  {
+    "block": 346,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | C16 | Cost Analysis | ='Cost Analysis'!G5 | 5 |"
+  },
+  {
+    "block": 347,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | C17 | Cost Analysis | ='Cost Analysis'!G6 | 5 |"
+  },
+  {
+    "block": 348,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | C18 | Cost Analysis | ='Cost Analysis'!G7 | 10 |"
+  },
+  {
+    "block": 349,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | C19 | Cost Analysis | ='Cost Analysis'!G8 | 10 |"
+  },
+  {
+    "block": 350,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | C20 | Cost Analysis | ='Cost Analysis'!G9 | 5 |"
+  },
+  {
+    "block": 351,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | C21 | Cost Analysis | ='Cost Analysis'!G10 | 4 |"
+  },
+  {
+    "block": 352,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | C22 | Cost Analysis | ='Cost Analysis'!G11 | 7 |"
+  },
+  {
+    "block": 353,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | C23 | Cost Analysis | ='Cost Analysis'!G12 | 3 |"
+  },
+  {
+    "block": 354,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | C36 | Cost Analysis | ='Cost Analysis'!H5 | 20000 |"
+  },
+  {
+    "block": 355,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | C37 | Cost Analysis | ='Cost Analysis'!H6 | 20000 |"
+  },
+  {
+    "block": 356,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | C38 | Cost Analysis | ='Cost Analysis'!H7 | 20000 |"
+  },
+  {
+    "block": 357,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | C39 | Cost Analysis | ='Cost Analysis'!H8 | 20000 |"
+  },
+  {
+    "block": 358,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | C40 | Cost Analysis | ='Cost Analysis'!H9 | 20000 |"
+  },
+  {
+    "block": 359,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | C41 | Cost Analysis | ='Cost Analysis'!H10 | 20000 |"
+  },
+  {
+    "block": 360,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | C42 | Cost Analysis | ='Cost Analysis'!H11 | 20000 |"
+  },
+  {
+    "block": 361,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Source Model | C43 | Cost Analysis | ='Cost Analysis'!H12 | 5000 |"
+  },
+  {
+    "block": 362,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Tokenomics Sum | B46 | Tokenomics Summary | ='Tokenomics Summary'!C6 | 6000 |"
+  },
+  {
+    "block": 363,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Tokenomics Sum | B54 | Tokenomics Summary | ='Tokenomics Summary'!C7 | 30000 |"
+  },
+  {
+    "block": 364,
+    "kind": "paragraph",
+    "text": "| Calculation - AI Tokenomics Sum | B62 | Tokenomics Summary | ='Tokenomics Summary'!C8 | 90000 |"
+  },
+  {
+    "block": 365,
+    "kind": "paragraph",
+    "text": "| AI Source Model Cost Data Colle | K5 | Calculation - AI Source Model | ='Calculation - AI Source Model'!D36 | 1100 |"
+  },
+  {
+    "block": 366,
+    "kind": "paragraph",
+    "text": "| AI Source Model Cost Data Colle | L5 | Calculation - AI Source Model | ='Calculation - AI Source Model'!E36 | 2200 |"
+  },
+  {
+    "block": 367,
+    "kind": "paragraph",
+    "text": "| AI Source Model Cost Data Colle | K6 | Calculation - AI Source Model | ='Calculation - AI Source Model'!D40 | 11000 |"
+  },
+  {
+    "block": 368,
+    "kind": "paragraph",
+    "text": "| AI Source Model Cost Data Colle | L6 | Calculation - AI Source Model | ='Calculation - AI Source Model'!E40 | 1760 |"
+  },
+  {
+    "block": 369,
+    "kind": "paragraph",
+    "text": "| AI Source Model Cost Data Colle | K7 | Calculation - AI Source Model | ='Calculation - AI Source Model'!D43 | 247500 |"
+  },
+  {
+    "block": 370,
+    "kind": "paragraph",
+    "text": "| AI Source Model Cost Data Colle | L7 | Calculation - AI Source Model | ='Calculation - AI Source Model'!E43 | 82500 |"
+  }
+]

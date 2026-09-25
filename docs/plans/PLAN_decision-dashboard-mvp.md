@@ -1,0 +1,428 @@
+# Implementation Plan: 의사결정 중심 AI 비용 대시보드 1차 버전
+
+**Status**: In Progress
+**Started**: 2026-09-25
+**Last Updated**: 2026-09-25
+
+**CRITICAL INSTRUCTIONS**: 각 단계를 마친 뒤 아래 순서를 지킨다.
+1. 완료한 작업의 체크박스를 표시한다.
+2. 품질 기준 검증 명령을 모두 실행한다.
+3. 모든 품질 기준 항목의 통과를 확인한다.
+4. 'Last Updated' 날짜를 갱신한다.
+5. Notes & Learnings 절에 확인한 사항을 기록한다.
+6. 위 항목을 모두 마친 뒤 다음 단계로 진행한다.
+
+품질 기준을 생략하거나, 실패한 검사가 남은 상태로 다음 단계를 진행하지 않는다.
+
+## Overview
+
+### Feature Description
+
+원본 워크북 대시보드를 대체하는 의사결정 중심 웹 앱의 1차 버전을 구현한다. 범위는 개선안 보고서(https://claude.ai/artifact/CAy8BPGenvZU9Eg1usrxzK)의 P0 과제와 시안 A, B, C다. 사용자는 업무별 조건을 설정하고, 조건을 충족하는 배포 방식만 비교하며, 선택한 조합의 비용, 결론, 결론이 달라지는 조건을 확인한다. 또한 계산 엔진은 누락, 적용 불가, 실제 0원을 구분하고, 모든 배포 방식을 같은 수요량, 단가 조건, 비용 포함 범위로 비교한다.
+
+### Success Criteria
+
+- [ ] 미산정 값과 적용 불가 값이 화면, 차트, CSV 어디에서도 0으로 표시되지 않는다.
+- [ ] 서로 대체 관계인 대안의 합계를 표시하지 않고, 사용자가 선택한 조합만 합산한다.
+- [ ] 모든 배포 방식에 같은 단가 조건과 같은 GPU 산정 규칙을 적용하고, 비용 포함 범위가 다르면 경고를 표시한다.
+- [ ] 결론 문장은 결론 표시 조건을 충족할 때만 표시하고, 충족하지 않으면 비교 결과와 사유를 표시한다.
+- [ ] 화면의 모든 금액에서 산식, 입력값, 단가 출처, 기준정보 버전을 확인할 수 있다.
+- [ ] 공유 링크로 시나리오 입력과 조합 선택을 복원할 수 있다.
+- [ ] 시안 B는 GPU 처리량이 추정값이면 경고를 표시한다.
+- [ ] 키보드만으로 입력, 선택, 근거 보기를 수행할 수 있다.
+
+### Scope
+
+**포함**: 계산 엔진(값 상태, 비교 조건, 결론 규칙), 시안 C 업무별 조합 화면, 시안 A 의사결정 요약 화면, 시안 B 전환 지점 화면, 시나리오 입력 패널, 발표 보기와 검토 보기, 근거 보기, 공유 링크, CSV 내보내기, 처리량 측정값 가져오기 포트.
+
+**제외**: 로그인과 조직 권한(M08), DB 저장(M01 영속화), 가격 자동 수집(M02), 가격 검토·발행 흐름(M03), 예산 기준안 승인(M06 승인), 실제 청구 데이터 연동, 원화 환산, 좌석형 구독 비교, InferenceX 자동 수집.
+
+**기본값**: 첫 화면은 검토 보기를 기본으로 하고 발표 보기로 전환할 수 있다. 결론 문장은 결론 표시 조건을 충족할 때만 표시한다.
+
+## Architecture Decisions (Clean Architecture)
+
+### Layer Mapping for This Feature
+
+| Layer | Components | Responsibility |
+|-------|-----------|---------------|
+| Domain | `Decimal`, `Money`, `CostValue`, `QualityTier`, `PricingCondition`, `CostBoundary`, `Evidence` 값 객체. `Workload`, `DeploymentOption` 엔터티. 수요, API 비용, GPU 수, 자체 운영 비용, TCO, 공유 인프라 계산 서비스. 조건 충족, 비교 조건, 결론 표시 정책. 조합, 전환 지점, 민감도, 결론 구성 서비스 | 비즈니스 규칙과 순수 계산. 외부 패키지, 입출력, 현재 시각에 의존하지 않는다 |
+| Application | `CalculateScenario`, `BuildDeploymentMix`, `ComposeDecisionSummary`, `AnalyzeCrossover`, `ExportResultCsv`, `ImportThroughputMeasurements` 유스케이스. `ReferenceDataRepository`, `ScenarioRepository`, `ShareStateCodec`, `ResultExporter` 포트. 경계 DTO | 흐름 조정과 경계 데이터 변환. 포트 인터페이스에만 의존한다 |
+| Infrastructure | `JsonReferenceDataRepository`(zod 스키마 검증), `LocalStorageScenarioRepository`, `UrlShareStateCodec`, `CsvResultExporter`, `ThroughputCsvParser`, 의존성 조립(`config/container.ts`) | 외부 형식과 저장 방식을 처리한다 |
+| Presentation | Next.js 라우트(`/`, `/mix`, `/crossover`), 뷰 모델 매퍼, 컴포넌트(시나리오 입력, 조합 표, 결론 카드, 근거 보기, 전환 지점 차트), 디자인 토큰 | 입력 수집과 출력 형식 변환만 담당한다 |
+
+### Directory Layout
+
+```text
+src/
+├── domain/
+│   ├── value-objects/     Decimal, Money, CostValue, QualityTier, PricingCondition, CostBoundary, Evidence
+│   ├── entities/          Workload, DeploymentOption
+│   ├── services/          demand, api-cost, gpu-sizing, self-host-cost, tco, shared-infrastructure, mix, crossover, sensitivity, decision-statement
+│   ├── policies/          eligibility, comparability, decision-gate
+│   └── errors/
+├── application/
+│   ├── ports/
+│   ├── dtos/
+│   └── use-cases/
+├── infrastructure/
+│   ├── reference-data/    releases/2026-06-workbook.json, schema, repository
+│   ├── persistence/       URL 상태 코덱, 브라우저 저장소
+│   ├── export/            CSV
+│   ├── import/            처리량 CSV 파서
+│   └── config/            container.ts (composition root)
+├── presentation/
+│   ├── components/
+│   ├── view-models/
+│   └── styles/
+└── app/                   Next.js App Router (framework layer)
+
+test/
+├── unit/domain/
+├── unit/application/
+├── unit/presentation/
+├── integration/infrastructure/
+└── e2e/
+```
+
+### Key Decisions
+
+| Decision | Rationale | Trade-offs |
+|----------|-----------|------------|
+| Next.js(App Router) + TypeScript | DESIGN.md와 웹 구성안의 후보안이며, 이후 로그인·DB·가격 수집을 같은 코드베이스에 추가할 수 있다 | 정적 SPA보다 설정 항목이 많다 |
+| 계산은 브라우저에서 순수 함수로 실행한다 | 입력을 변경하면 즉시 결과를 갱신할 수 있고 서버가 필요 없다 | 대규모 입력은 이후 서버 계산으로 전환해야 한다 |
+| Domain의 10진 연산은 BigInt 기반 `Decimal` 값 객체로 구현한다 | 부동소수점 오차 없이 금액을 계산하면서 Domain의 외부 의존성을 0으로 유지한다 | 직접 구현한 연산을 충분히 테스트해야 한다 |
+| 기준정보는 저장소의 JSON 릴리스로 관리하고, Infrastructure에서 zod로 검증한다 | 가격 변경 이력을 git으로 추적하고 검토할 수 있다 | 1차 버전에는 가격 편집 화면이 없다 |
+| 시나리오는 URL 상태와 브라우저 저장소에 보관한다 | 로그인과 DB 없이 공유 링크를 제공한다 | 여러 사용자의 동시 편집과 권한 관리는 지원하지 않는다 |
+| 자체 운영 비용은 배포 방식별로 한 번 계산하고, 업무별 금액은 표시용 배분값으로만 제공한다 | 공유 인프라 중복 합산(진단 D3)을 방지한다 | 배분 기준(토큰 비중)을 별도로 표시해야 한다 |
+| On-premise 비용은 현금 지출 기준으로 계산하고, 기존 장비를 다음 해에 다시 구매하지 않는다 | 모듈 설계서의 TCO 규칙(명목 현금 지출 누적)을 따른다 | 감가상각 관점의 비교는 제공하지 않는다 |
+| 결론 문장은 구조화된 토큰과 규칙 템플릿으로 구성하고 LLM을 사용하지 않는다 | DESIGN.md의 콘텐츠 원칙과 결과 재현성을 지킨다 | 문장 표현의 다양성이 낮다 |
+| 스타일은 CSS 변수와 CSS Modules로 구성하고, 차트는 SVG로 직접 구현한다 | 의존성을 줄이고 상태 표기와 접근성을 직접 통제한다 | 차트 라이브러리보다 구현 분량이 많다 |
+| 계층 의존 규칙은 dependency-cruiser로 자동 검사한다 | Clean Architecture 위반을 품질 기준에서 차단한다 | 규칙 설정 파일을 유지해야 한다 |
+| 금액 통화는 1차 버전에서 USD만 지원한다 | 워크북의 원천 통화가 USD다 | 원화 표시는 이후 환율 기준정보와 함께 추가한다 |
+
+## Dependencies
+
+### Required Before Starting
+
+- [x] 개선안 보고서 확정 (2026-09-25)
+- [x] 기술 스택, 범위, 저장 방식 결정 (2026-09-25 사용자 승인)
+- [ ] git 저장소 초기화와 기준 커밋
+
+### External Dependencies
+
+설치 시점의 정확한 버전을 `package.json`에 고정한다.
+
+- 런타임: next, react, react-dom, zod(Infrastructure 전용)
+- 개발: typescript, @types/node, @types/react, @types/react-dom
+- 테스트: vitest, @vitest/coverage-v8, jsdom, @testing-library/react, @testing-library/jest-dom, @testing-library/user-event, @playwright/test, fast-check(테스트 전용)
+- 품질: eslint, eslint-config-next, prettier, dependency-cruiser
+
+## Test Strategy
+
+**TDD Principle**: 테스트를 먼저 작성하고 실패를 확인한 뒤 구현한다.
+
+| Test Type | Coverage Target | Purpose |
+|-----------|-----------------|---------|
+| Unit (Domain) | 90% 이상 | 값 객체, 계산 서비스, 정책 |
+| Unit (Application) | 90% 이상 | 유스케이스 흐름. 포트는 모의 객체로 대체한다 |
+| Integration (Infrastructure) | 80% 이상 | 실제 기준정보 파일 로드, URL 코덱, 브라우저 저장소, CSV |
+| Component (Presentation) | 70% 이상 | 상태 표기, 선택, 결론 표시 조건, 보기 전환 |
+| E2E | 핵심 흐름 4개 | 조합 선택, 결론 표시, 공유 링크 복원, 전환 지점 조작 |
+
+**검증 원칙**: 워크북 합계를 테스트 정답으로 사용하지 않는다. 모듈 설계서의 합성 산술 사례와, 워크북 입력값으로 독립 계산한 값을 기준으로 검증한다.
+
+### Quality Gate Commands
+
+```bash
+pnpm typecheck        # tsc --noEmit
+pnpm lint             # eslint
+pnpm format:check     # prettier --check
+pnpm lint:arch        # dependency-cruiser 계층 규칙
+pnpm test:coverage    # vitest + v8 커버리지
+pnpm build            # next build
+pnpm test:e2e         # playwright (5단계부터)
+```
+
+## Implementation Phases
+
+### Phase 1: 프로젝트 기반과 값 객체
+**Goal**: 프로젝트 구성과 계층 규칙 검사를 준비하고, 모든 계산의 기반인 값 객체를 구현한다.
+**Status**: In Progress
+**Estimated**: 3~4시간
+
+#### RED: Write Failing Tests First
+- [ ] Test 1.1: `Decimal` 값 객체
+  - File(s): `test/unit/domain/value-objects/decimal.test.ts`
+  - Scenarios: 문자열 파싱("0.435", "-12.5", "1000000"), 잘못된 형식 거부("1e3", "abc", 소수점 13자리 이상), 덧셈·뺄셈·곱셈 정확도(0.1 + 0.2 = 0.3), 나눗셈의 half-even 반올림, 0으로 나누기 오류, 올림, 비교, 표시용 자릿수 변환
+  - Property tests(fast-check): a + b - b = a, 덧셈 교환법칙
+  - Expected: 모듈이 없어 테스트가 실패한다
+- [ ] Test 1.2: `Money` 값 객체
+  - File(s): `test/unit/domain/value-objects/money.test.ts`
+  - Scenarios: 같은 통화 합산, 다른 통화 합산 시 `CurrencyMismatchError`, 통화 코드 형식 검증, 차이 계산을 위한 음수 허용
+- [ ] Test 1.3: `CostValue` 상태
+  - File(s): `test/unit/domain/value-objects/cost-value.test.ts`
+  - Scenarios: 미산정 값을 포함한 합계는 미산정이며 확인된 부분합을 보존한다. 적용 불가 값은 합계에서 제외한다. 모든 값이 적용 불가이면 결과도 적용 불가다. 빈 목록은 적용 불가(`NO_COMPONENTS`)다. 순위 비교에는 산정 값만 사용한다. 미산정 값을 숫자 0으로 변환하는 공개 함수가 없다
+- [ ] Test 1.4: `QualityTier` 순서
+  - File(s): `test/unit/domain/value-objects/quality-tier.test.ts`
+  - Scenarios: basic < balanced < flagship, 요구 등급 충족 판단, 알 수 없는 등급 거부
+- [ ] Test 1.5: 계층 의존 규칙
+  - File(s): `.dependency-cruiser.cjs`
+  - Scenarios: Domain에서 npm 패키지나 바깥 계층을 가져오는 임시 파일을 만들면 `pnpm lint:arch`가 실패하는지 확인한 뒤 임시 파일을 삭제한다
+
+#### GREEN: Implement to Make Tests Pass
+- [ ] Task 1.6: 프로젝트 구성
+  - git 저장소 초기화, `.gitignore`, `package.json`(`ai-cost-dashboard`), `tsconfig.json`(strict), Next.js 최소 페이지, Vitest·ESLint·Prettier·dependency-cruiser 설정, 폴더 구조 생성
+- [ ] Task 1.7: 값 객체 구현
+  - File(s): `src/domain/value-objects/decimal.ts`, `money.ts`, `cost-value.ts`, `quality-tier.ts`, `src/domain/errors/domain-error.ts`
+
+#### REFACTOR: Clean Up Code
+- [ ] Task 1.8: 중복 제거, 오류 코드 이름 정리, 공개 API 최소화
+
+#### Quality Gate
+- [ ] TDD compliance verified
+- [ ] Build passes
+- [ ] All tests pass
+- [ ] Linting and formatting clean
+- [ ] Type checking passes
+- [ ] Clean Architecture: dependency rule respected (`pnpm lint:arch`)
+- [ ] Clean Architecture: domain has no external dependencies
+- [ ] Domain coverage 90% 이상
+- [ ] No security issues
+
+### Phase 2: 수요와 비용 계산 엔진
+**Goal**: 업무 수요, API 비용, GPU 수, 자체 운영 비용, 연간·누적 TCO, 공유 인프라 비용을 계산하고, 모든 산정 값에 근거를 기록한다.
+**Status**: Pending
+**Estimated**: 3~4시간
+
+#### RED: Write Failing Tests First
+- [ ] Test 2.1: 수요 계산
+  - File(s): `test/unit/domain/services/demand.test.ts`
+  - Scenarios: 직원 6,000명 × 참여율 80% × 일 10회 × 요청당 입력 800·출력 1,200 토큰 × 배수 1.1 × 월 22일 × 12개월 = 입력 11,151.36M, 출력 16,727.04M. 참여율 0은 0 토큰. 참여율은 0~1 범위만 허용. 업무 간 참여율 합계를 100%로 강제하지 않음
+- [ ] Test 2.2: API 비용
+  - File(s): `test/unit/domain/services/api-cost.test.ts`
+  - Scenarios: 입력 2,000,000 토큰 × 백만당 $1 + 출력 500,000 토큰 × 백만당 $4 = $4. 출력 단가 누락은 미산정(`missingFields: ['outputPrice']`). 토큰 0은 $0 산정
+- [ ] Test 2.3: GPU 수 산정
+  - File(s): `test/unit/domain/services/gpu-sizing.test.ts`
+  - Scenarios: 월 52.325B × 1.2 ÷ 2.0B = 31.395, 올림 32개. 처리량 누락은 미산정. 처리량 0 이하는 오류. 여유율 1 미만은 거부
+- [ ] Test 2.4: 자체 운영 비용
+  - File(s): `test/unit/domain/services/self-host-cost.test.ts`
+  - Scenarios: 월 GPU 비용 10 × 2개 × 12개월 = 240(시간 환산을 추가하지 않음). 시간 단가는 월 730시간 고정값으로 환산하고 환산 기준을 근거에 기록. 비용 요소(compute, personnel, software, facility)별 산정. 인력비 미포함 대안은 포함 범위에 personnel이 없음. On-premise는 신규 GPU만 구매(16 → 32 → 96개이면 구매 16, 16, 64개). 사용자 0명이면 사용량 비용 0, 인당 비용 적용 불가, 고정비 유지
+- [ ] Test 2.5: TCO
+  - File(s): `test/unit/domain/services/tco.test.ts`
+  - Scenarios: 연간 100·150·200은 누적 100·250·450. 연간과 누적을 별도 필드로 반환. 한 해라도 미산정이면 그 해 이후 누적은 미산정
+- [ ] Test 2.6: 공유 인프라
+  - File(s): `test/unit/domain/services/shared-infrastructure.test.ts`
+  - Scenarios: 공유 클러스터 1,000을 업무 4개가 사용하면 전체 1,000. 토큰 비중 배분 합계 1,000, 배분 전 총액 보존
+- [ ] Test 2.7: 근거와 결정성
+  - Scenarios: 모든 산정 값에 산식 ID와 입력값 목록이 있다. 같은 입력은 같은 결과를 반환한다
+
+#### GREEN: Implement to Make Tests Pass
+- [ ] Task 2.8: `src/domain/entities/workload.ts`, `deployment-option.ts`
+- [ ] Task 2.9: `src/domain/services/demand.ts`, `api-cost.ts`, `gpu-sizing.ts`, `self-host-cost.ts`, `tco.ts`, `shared-infrastructure.ts`
+- [ ] Task 2.10: `src/domain/value-objects/evidence.ts`, `pricing-condition.ts`, `cost-boundary.ts`
+
+#### REFACTOR: Clean Up Code
+- [ ] Task 2.11: 단위 변환을 한 곳으로 모으고 산식 ID 상수를 정리한다
+
+#### Quality Gate
+- [ ] Phase 1과 같은 항목 전체 통과
+- [ ] 모듈 설계서의 합성 산술 사례 7개 통과
+
+### Phase 3: 조건, 비교, 결론 규칙
+**Goal**: 업무 조건에 따른 대안 차단, 비교 조건 점검, 업무별 조합 계산, 결론 표시 조건, 전환 지점, 민감도를 구현한다.
+**Status**: Pending
+**Estimated**: 3~4시간
+
+#### RED: Write Failing Tests First
+- [ ] Test 3.1: 조건 충족 여부
+  - File(s): `test/unit/domain/policies/eligibility.test.ts`
+  - Scenarios: Flagship 업무와 Balanced 자체 운영 대안은 `TIER_INSUFFICIENT`로 차단. 자체 관리 환경이 필요한 업무와 외부 API 대안은 `DATA_CONSTRAINT`로 차단. 여러 조건을 위반하면 사유를 모두 반환. 조건이 없으면 선택 가능
+- [ ] Test 3.2: 비교 조건 점검
+  - File(s): `test/unit/domain/policies/comparability.test.ts`
+  - Scenarios: GPU 단가 조건 혼재는 `PRICING_CONDITION`. 비용 포함 범위 차이는 `COST_BOUNDARY`와 누락 요소 목록. 수요 기준 차이는 `DEMAND_BASIS`. 모두 일치하면 비교 가능
+- [ ] Test 3.3: 업무별 조합
+  - File(s): `test/unit/domain/services/mix.test.ts`
+  - Scenarios: 업무마다 정확히 1개를 선택해야 한다. 차단된 대안 선택은 거부한다. 합계는 선택한 조합만 더한다. 자체 운영은 해당 대안을 선택한 업무의 토큰 합으로 GPU 수를 다시 계산한다(업무 1개만 선택해도 최소 GPU와 고정비 포함). 미산정 셀을 선택하면 합계는 미산정이고 부분합을 보존한다. 기준안이 0이면 증감률은 적용 불가이고 절대 차이만 제공한다
+- [ ] Test 3.4: 결론 표시 조건
+  - File(s): `test/unit/domain/policies/decision-gate.test.ts`
+  - Scenarios: 모든 선택 값 산정, 비교 조건 일치, 업무별 품질 조건 설정을 충족하면 결론 표시. 하나라도 실패하면 `comparison_only` 상태와 사유 목록. 추정 처리량이 결론에 영향을 주면 `conditional` 상태
+- [ ] Test 3.5: 전환 지점
+  - File(s): `test/unit/domain/services/crossover.test.ts`
+  - Scenarios: 워크북 가정(A100 1년 예약 $1.28/시간, GPU당 월 2.0B, 고정비 월 $22,500, Balanced Open API)은 월 1~300B 범위에 전환 지점이 없다. 처리량 10B이면 전환 지점이 있다. 월 156.974B의 처리량 임계값은 4.1B(0.1 단위 탐색)다. 고정비가 API 비용 이상이면 `FIXED_COST_EXCEEDS`
+- [ ] Test 3.6: 민감도
+  - File(s): `test/unit/domain/services/sensitivity.test.ts`
+  - Scenarios: 가정별 낮음·기준·높음 값의 총비용 변화, 영향 크기 순 정렬, 결론이 달라지는 가정 표시
+- [ ] Test 3.7: 결론 구성
+  - File(s): `test/unit/domain/services/decision-statement.test.ts`
+  - Scenarios: 결론은 문장 문자열이 아닌 구조화된 토큰(질문 유형, 권장 조합, 조건 목록)으로 반환. 금지 표현 목록('최적', '정확', '실시간', '검증 완료')을 상수로 제공
+
+#### GREEN: Implement to Make Tests Pass
+- [ ] Task 3.8: `src/domain/policies/eligibility.ts`, `comparability.ts`, `decision-gate.ts`
+- [ ] Task 3.9: `src/domain/services/mix.ts`, `crossover.ts`, `sensitivity.ts`, `decision-statement.ts`
+
+#### REFACTOR: Clean Up Code
+- [ ] Task 3.10: 사유 코드를 한 곳에 정리하고 정책 함수의 입력 형태를 통일한다
+
+#### Quality Gate
+- [ ] Phase 1과 같은 항목 전체 통과
+
+### Phase 4: 기준정보, 저장 어댑터, 유스케이스
+**Goal**: 워크북 기반 기준정보 릴리스, 스키마 검증, 저장 어댑터, 유스케이스, 의존성 조립을 구현한다.
+**Status**: Pending
+**Estimated**: 3~4시간
+
+#### RED: Write Failing Tests First
+- [ ] Test 4.1: 유스케이스(포트 모의 객체 사용)
+  - File(s): `test/unit/application/use-cases/calculate-scenario.test.ts`, `build-deployment-mix.test.ts`, `compose-decision-summary.test.ts`, `analyze-crossover.test.ts`, `export-result-csv.test.ts`
+  - Scenarios: 계산 시작 시 기준정보 버전을 하나로 고정하고 계산 중 다시 조회하지 않는다. 계산 기록에 releaseId, engineVersion, inputHash를 포함한다. 같은 입력은 같은 hash를 만든다. CSV는 업무, 배포 방식, 기간, 상태, 금액, 통화, 사유, 기준정보 버전, 계산 실행 ID 열을 포함한다
+- [ ] Test 4.2: JSON 기준정보 저장소
+  - File(s): `test/integration/infrastructure/json-reference-data-repository.test.ts`
+  - Scenarios: 실제 릴리스 파일 로드. 필수 필드 누락은 필드 경로를 포함한 오류. 중복 단가 조건은 오류. 근거 없는 0원 단가는 오류. 모델 ID 중복은 오류
+- [ ] Test 4.3: URL 상태 코덱
+  - File(s): `test/integration/infrastructure/url-share-state-codec.test.ts`
+  - Scenarios: 왕복 복원. 스키마 버전 불일치는 오류. 손상된 문자열은 오류이며 기본값으로 대체하지 않는다
+- [ ] Test 4.4: 브라우저 저장소
+  - File(s): `test/integration/infrastructure/local-storage-scenario-repository.test.ts`
+  - Scenarios: 저장, 조회, 목록. 저장소 접근 예외는 오류로 반환하고 앱 동작은 유지한다
+- [ ] Test 4.5: 의존성 조립
+  - File(s): `test/integration/infrastructure/container.test.ts`
+  - Scenarios: 조립한 유스케이스로 실제 기준정보의 기본 시나리오를 계산한다
+
+#### GREEN: Implement to Make Tests Pass
+- [ ] Task 4.6: `src/application/ports/*`, `src/application/dtos/*`, `src/application/use-cases/*`
+- [ ] Task 4.7: `src/infrastructure/reference-data/releases/2026-06-workbook.json`(모든 값에 원본 셀 위치와 '검증 전' 상태 기록), `schema.ts`, `json-reference-data-repository.ts`
+- [ ] Task 4.8: `src/infrastructure/persistence/url-share-state-codec.ts`, `local-storage-scenario-repository.ts`, `src/infrastructure/export/csv-result-exporter.ts`, `src/infrastructure/config/container.ts`
+
+#### REFACTOR: Clean Up Code
+- [ ] Task 4.9: DTO 이름과 필드를 화면 요구에 맞춰 정리한다
+
+#### Quality Gate
+- [ ] Phase 1과 같은 항목 전체 통과
+- [ ] Application 커버리지 90% 이상, Infrastructure 커버리지 80% 이상
+
+### Phase 5: 시안 C 업무별 조합 화면과 시나리오 입력
+**Goal**: 업무별 조건 설정, 조건 충족 대안 선택, 선택 조합 합계, 근거 보기를 제공하는 `/mix` 화면을 구현한다.
+**Status**: Pending
+**Estimated**: 3~4시간
+
+#### RED: Write Failing Tests First
+- [ ] Test 5.1: 컴포넌트
+  - File(s): `test/unit/presentation/components/cost-value-cell.test.tsx`, `mix-matrix.test.tsx`, `mix-summary.test.tsx`, `scenario-panel.test.tsx`, `evidence-drawer.test.tsx`
+  - Scenarios: 산정, 미산정, 적용 불가를 서로 다른 텍스트와 아이콘으로 표시하고 미산정을 '$0'으로 표시하지 않는다. 차단된 셀은 사유를 표시하고 선택할 수 없다. 선택 셀은 `aria-pressed`로 표시하고 키보드로 선택할 수 있다. 참여율 입력 범위 오류 메시지를 표시한다. 근거 보기는 산식, 입력값, 원본 셀 위치를 표시한다
+- [ ] Test 5.2: 뷰 모델
+  - File(s): `test/unit/presentation/view-models/format.test.ts`
+  - Scenarios: `$22.4K`, `52.3B 토큰`, 상태 라벨, 기간 표기
+- [ ] Test 5.3: E2E
+  - File(s): `test/e2e/mix-builder.spec.ts`
+  - Scenarios: 기본 조합 합계 표시, 업무 대안 변경 시 합계 갱신, 차단 셀 선택 불가, 근거 보기에서 산식 확인
+
+#### GREEN: Implement to Make Tests Pass
+- [ ] Task 5.4: `src/app/mix/page.tsx`, `src/presentation/components/*`, `src/presentation/view-models/*`, `src/presentation/styles/tokens.css`
+
+#### REFACTOR: Clean Up Code
+- [ ] Task 5.5: 화면 문구를 `copy.ts` 한 파일로 모으고 공통 컴포넌트를 분리한다
+
+#### Quality Gate
+- [ ] Phase 1과 같은 항목 전체 통과
+- [ ] Presentation 커버리지 70% 이상
+- [ ] E2E 통과
+- [ ] 다크 모드와 좁은 화면(400px)에서 수동 확인
+
+### Phase 6: 시안 A 의사결정 요약 화면, 보기 전환, 공유와 내보내기
+**Goal**: 결정 질문별 결론, 비교 조건 점검, 전환 조건, 확인할 가정을 표시하는 첫 화면과 보기 전환, 공유 링크, CSV 내보내기를 구현한다.
+**Status**: Pending
+**Estimated**: 3~4시간
+
+#### RED: Write Failing Tests First
+- [ ] Test 6.1: 결론 카드
+  - File(s): `test/unit/presentation/components/decision-card.test.tsx`
+  - Scenarios: 결론 표시 조건을 충족하면 결론 문장, 미충족이면 '비교 결과' 상태와 사유, 조건부 결론은 조건 문장을 포함한다. 렌더링 결과에 금지 표현이 없다
+- [ ] Test 6.2: 보조 컴포넌트
+  - File(s): `comparability-checklist.test.tsx`, `tipping-point-card.test.tsx`, `assumption-list.test.tsx`, `view-mode-toggle.test.tsx`
+  - Scenarios: 발표 보기는 근거 영역을 숨기고 검토 보기는 표시한다. 두 보기는 같은 계산 실행 ID를 사용한다
+- [ ] Test 6.3: E2E
+  - File(s): `test/e2e/decision-summary.spec.ts`
+  - Scenarios: 질문 탭 전환, 공유 링크를 새 페이지에서 열면 같은 상태 복원, CSV 파일의 필수 열 확인
+
+#### GREEN: Implement to Make Tests Pass
+- [ ] Task 6.4: `src/app/page.tsx`, 결론 카드와 보조 컴포넌트, 공유와 내보내기 버튼
+
+#### REFACTOR: Clean Up Code
+- [ ] Task 6.5: 결론 문장 템플릿과 화면 문구를 정리한다
+
+#### Quality Gate
+- [ ] Phase 1과 같은 항목 전체 통과
+- [ ] Presentation 커버리지 70% 이상
+- [ ] E2E 통과
+
+### Phase 7: 시안 B 전환 지점 화면
+**Goal**: 사용량에 따른 배포 방식별 월 비용 곡선, 전환 지점, 처리량 임계값을 표시하는 `/crossover` 화면과 처리량 측정값 가져오기 포트를 구현한다.
+**Status**: Pending
+**Estimated**: 3~4시간
+
+#### RED: Write Failing Tests First
+- [ ] Test 7.1: 차트
+  - File(s): `test/unit/presentation/components/crossover-chart.test.tsx`
+  - Scenarios: 로그 축 눈금, 계열 3개, 선택 사용량 표시, 차트와 같은 값의 표 보기 제공
+- [ ] Test 7.2: 처리량 출처 표시
+  - File(s): `test/unit/presentation/components/throughput-source-banner.test.tsx`
+  - Scenarios: 추정값이면 경고, 측정값이면 출처와 측정일 표시
+- [ ] Test 7.3: 처리량 측정값 가져오기
+  - File(s): `test/unit/application/use-cases/import-throughput-measurements.test.ts`, `test/integration/infrastructure/throughput-csv-parser.test.ts`
+  - Scenarios: 모델, 하드웨어, 응답 속도, GPU당 처리량, 출처, 측정일 열을 읽는다. 잘못된 행은 행 번호와 함께 오류로 반환한다
+- [ ] Test 7.4: E2E
+  - File(s): `test/e2e/crossover.spec.ts`
+  - Scenarios: 처리량을 변경하면 결론 문장 갱신, 연차 버튼으로 사용량 이동
+
+#### GREEN: Implement to Make Tests Pass
+- [ ] Task 7.5: `src/app/crossover/page.tsx`, 차트와 제어 컴포넌트, `src/infrastructure/import/throughput-csv-parser.ts`
+
+#### REFACTOR: Clean Up Code
+- [ ] Task 7.6: 차트 척도 계산을 뷰 모델로 분리한다
+
+#### Quality Gate
+- [ ] Phase 1과 같은 항목 전체 통과
+- [ ] E2E 통과
+
+## Risk Assessment
+
+| Risk | Probability | Impact | Mitigation |
+|------|-------------|--------|------------|
+| 워크북 기준정보의 오류가 결과에 전달된다 | High | High | 모든 값에 원본 셀 위치와 '검증 전' 상태를 기록한다. 워크북 합계를 테스트 정답으로 사용하지 않고 합성 산술 사례로 검증한다 |
+| GPU 처리량 가정 하나가 결론을 바꾼다 | High | High | 처리량 출처 상태(추정, 측정) 필드를 두고, 추정값이 결론에 영향을 주면 조건부 결론으로 표시한다 |
+| 직접 구현한 `Decimal` 연산에 결함이 있다 | Medium | High | 속성 기반 테스트와 경계값 테스트를 작성하고, 표시 반올림 규칙을 계산 규칙과 분리한다 |
+| Windows의 공백 포함 경로에서 도구가 오동작한다 | Medium | Medium | 1단계에서 build, test, lint 명령을 먼저 검증한다 |
+| 범위가 모듈 설계서의 M02, M03, DB, 로그인으로 확대된다 | Medium | Medium | 제외 범위를 명시하고, 이후 확장을 위해 포트 인터페이스만 유지한다 |
+| Next.js 주요 버전의 설정 방식이 달라진다 | Medium | Low | 설치 버전을 고정하고 공식 문서로 설정을 확인한다 |
+| 화면 문구가 한국어 문체 규칙을 위반한다 | Medium | Low | 문구를 `copy.ts`에서 관리하고 금지 표현 검사 테스트를 적용한다 |
+
+## Rollback Strategy
+
+각 단계를 완료하면 `feat/decision-dashboard-mvp` 브랜치에 커밋하고 `phase-N` 태그를 남긴다. DB 마이그레이션이 없으므로 코드 되돌리기만으로 이전 상태를 복구할 수 있다.
+
+### If Phase 1 Fails
+- 생성한 설정 파일, `src/`, `test/`를 삭제하고 기준 커밋으로 되돌린다.
+
+### If Phase 2~4 Fails
+- 직전 단계 태그로 되돌린다. Domain과 Application 파일만 변경되므로 화면에는 영향이 없다.
+
+### If Phase 5~7 Fails
+- 직전 단계 태그로 되돌린다. 해당 라우트(`/mix`, `/`, `/crossover`)와 Presentation 컴포넌트만 영향을 받는다.
+
+## Progress Tracking
+
+- Phase 1: 0%
+- Phase 2: 0%
+- Phase 3: 0%
+- Phase 4: 0%
+- Phase 5: 0%
+- Phase 6: 0%
+- Phase 7: 0%
+
+Overall: 0%
+
+## Notes & Learnings
+
+- 2026-09-25: 사용자 결정을 반영했다. 기술 스택은 Next.js + TypeScript, 범위는 1~7단계 전체, 저장 방식은 파일과 브라우저 저장소이며, 문서 작성 후 1단계를 시작한다.
+- 2026-09-25: 첫 화면의 기본 보기는 검토 보기로 설정했다. 사용자가 요청하면 발표 보기로 변경한다.
+- 기본 시나리오는 워크북 설정값을 사용한다. 직원 수는 6,000명, 30,000명, 90,000명이고, 업무별 참여율은 80%, 50%, 30%, 2~3%다(Calculation - AI Tokenomics Sum B45:H68).

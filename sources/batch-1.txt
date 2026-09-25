@@ -1,0 +1,2391 @@
+[block 2]
+document_type: workbook_manifest
+source_workbook: "AI Tokenomics and AI Source Model Cost Analysis Research.xlsx"
+generated_at_kst: "2026-09-22 10:30:24 +0900"
+conversion_status: batch_0_and_1_complete
+formula_policy: preserve_formula_and_cached_value
+precision_policy: preserve_raw_numeric_value
+
+[block 3]
+AI Tokenomics Workbook Manifest
+
+[block 4]
+1. 목적
+
+[block 5]
+이 패키지는 원본 Excel의 값, 수식, 표시 형식, 셀 위치 및 시트 간 계산 관계를 Markdown으로 보존하여 후속 Agent가 대시보드를 재구성할 수 있도록 한다.
+
+[block 6]
+2. 워크북 인벤토리
+
+[block 7]
+Order | Sheet | Used Range | Rows | Columns | Non-empty Cells | Formula Cells | Merged Ranges | Tables | Charts | Images
+1 | Home | A1:J24 | 24 | 10 | 11 | 0 | 1 | 0 | 0 | 0
+2 | Tokenomics Summary | A1:J94 | 94 | 10 | 394 | 141 | 8 | 1 | 1 | 1
+3 | Cost Analysis | A1:Q233 | 233 | 17 | 1779 | 237 | 7 | 1 | 0 | 1
+4 | AI Models Competitive Research | A1:R20 | 20 | 18 | 230 | 0 | 5 | 0 | 0 | 1
+5 | Infra TCO | A1:AI98 | 98 | 35 | 833 | 323 | 34 | 0 | 0 | 0
+6 | Calculation - AI Source Model | A1:U83 | 83 | 21 | 238 | 125 | 11 | 0 | 0 | 0
+7 | Calculation - AI Tokenomics Sum | A1:U73 | 73 | 21 | 310 | 130 | 30 | 0 | 0 | 0
+8 | AI Source Model Cost Data Colle | A1:M43 | 43 | 13 | 390 | 52 | 2 | 1 | 0 | 0
+9 | PIVOT Table - AI Tokenomics | A1:J16 | 16 | 10 | 47 | 0 | 1 | 0 | 0 | 0
+
+[block 8]
+3. 배치 맵
+
+[block 9]
+Batch | Scope | Output | Status
+0 | Workbook inventory, conversion rules, index | 00_manifest.md, 01_home.md | Complete
+1 | Tokenomics summary and dashboard aggregate data | 02_tokenomics_summary.md, 09_pivot_ai_tokenomics.md | Complete
+2 | Model master and competitive research | 04_ai_models_competitive_research.md, 08_ai_source_model_cost_data.md | Pending
+3 | Detailed cost analysis | 03_cost_analysis.md or split files | Pending
+4 | Infrastructure TCO | 05_infra_tco.md | Pending
+5 | Calculation sheets | 06_calc_ai_source_model.md, 07_calc_ai_tokenomics_summary.md | Pending
+6 | Metric dictionary, relationship map, dashboard blueprint | 10_metric_dictionary.md, 11_relationship_map.md, 12_dashboard_blueprint.md | Pending
+7 | Completeness validation | 99_conversion_validation.md | Pending
+
+[block 10]
+4. 정규화 규칙
+
+[block 11]
+모든 비어 있지 않은 셀은 원본 셀 주소와 함께 기록한다.
+
+[block 12]
+수식 셀은 formula, cached_value, number_format, dependencies를 함께 기록한다.
+
+[block 13]
+숫자는 원본 Python/Excel 값의 문자열 표현을 사용하며 임의 반올림하지 않는다.
+
+[block 14]
+셀의 줄바꿈은 Markdown 표 안에서 <br>로 보존한다.
+
+[block 15]
+병합 범위, 표 범위, 차트 및 이미지 개수는 시트 메타데이터로 기록한다.
+
+[block 16]
+색상 기반 의미는 확실히 식별 가능한 경우에만 user_input으로 표시하고, 그 외에는 일반 속성으로 유지한다.
+
+[block 17]
+원본 수식의 계산 결과는 Excel 파일에 저장된 cached value를 사용한다.
+
+[block 18]
+5. 권장 Agent 읽기 순서
+
+[block 19]
+00_manifest.md
+
+[block 20]
+02_tokenomics_summary.md
+
+[block 21]
+09_pivot_ai_tokenomics.md
+
+[block 22]
+이후 원천 데이터 및 계산 시트
+
+[block 23]
+마지막으로 metric dictionary와 dashboard blueprint
+
+[block 24]
+6. 데이터 기준 시점
+
+[block 25]
+원본 Home 시트에는 비용 데이터 기준 시점이 June 2026으로 기재되어 있다.
+
+[block 26]
+이 문서는 해당 내용을 원본의 메타데이터로만 보존하며 별도 외부 검증은 수행하지 않는다.
+
+[block 28]
+document_type: excel_sheet_conversion
+source_workbook: "AI Tokenomics and AI Source Model Cost Analysis Research.xlsx"
+source_sheet: "Home"
+source_range: "A1:J24"
+generated_at_kst: "2026-09-22 10:30:24 +0900"
+extraction_mode: values_formulas_formats
+
+[block 29]
+Home / Table of Contents
+
+[block 30]
+1. Sheet Metadata
+
+[block 31]
+Used range: A1:J24
+
+[block 32]
+Non-empty cells: 11
+
+[block 33]
+Formula cells: 0
+
+[block 34]
+Merged ranges: 1
+
+[block 35]
+Excel tables: 0
+
+[block 36]
+Charts: 0
+
+[block 37]
+Images: 0
+
+[block 38]
+Merged Ranges
+
+[block 39]
+D8:H8
+
+[block 40]
+2. Spatial Data Matrix
+
+[block 41]
+아래 표는 원본 시트의 공간 배치를 유지한다. 수식 셀은 Formula → Cached Value 형식으로 표시한다.
+
+[block 42]
+Row | A | B | C | D | E | F | G | H | I | J
+8 |  |  |  | Table of Contents |  |  |  |  |  | 
+11 |  |  |  | Tokenomics Summary |  | Source Models Cost Analysis |  | AI Models Competitive Research |  | 
+13 |  |  |  | A 3-year TCO analysis showcasing costs across infrastructure options, AI models, and use cases. |  | Cost comparison of AI models (open vs. closed-source) across multiple native providers and use cases |  | An in-depth analysis of leading AI models in the market |  | 
+19 |  |  |  | Click on the |  |  |  |  |  | 
+20 |  |  |  | icon to go to tab |  |  |  |  |  | 
+22 |  | Global AI & Emerging Markets |  |  |  |  |  |  |  | 
+24 |  | Note: Cost data source as of June 2026 |  |  |  |  |  |  |  | 
+
+[block 43]
+3. Canonical Cell Ledger
+
+[block 44]
+후속 Agent는 이 섹션을 우선 사용한다. 각 레코드는 원본 셀로 역추적할 수 있다.
+
+[block 45]
+Cell | Value Type | Raw Value / Formula | Cached Value | Number Format | Dependencies
+D8 | label_or_note | Table of Contents | Table of Contents | General | 
+D11 | label_or_note | Tokenomics Summary | Tokenomics Summary | General | 
+F11 | label_or_note | Source Models Cost Analysis | Source Models Cost Analysis | General | 
+H11 | label_or_note | AI Models Competitive Research | AI Models Competitive Research | General | 
+D13 | label_or_note | A 3-year TCO analysis showcasing costs across infrastructure options, AI models, and use cases. | A 3-year TCO analysis showcasing costs across infrastructure options, AI models, and use cases. | General | 
+F13 | label_or_note | Cost comparison of AI models (open vs. closed-source) across multiple native providers and use cases | Cost comparison of AI models (open vs. closed-source) across multiple native providers and use cases | General | 
+H13 | label_or_note | An in-depth analysis of leading AI models in the market | An in-depth analysis of leading AI models in the market | General | 
+D19 | label_or_note | Click on the | Click on the | General | 
+D20 | label_or_note | icon to go to tab | icon to go to tab | General | 
+B22 | label_or_note | Global AI & Emerging Markets | Global AI & Emerging Markets | General | 
+B24 | label_or_note | Note: Cost data source as of June 2026 | Note: Cost data source as of June 2026 | General | 
+
+[block 46]
+4. Formula Ledger
+
+[block 47]
+이 시트에는 수식 셀이 없다.
+
+[block 48]
+5. Conversion Notes
+
+[block 49]
+빈 셀은 canonical ledger에서 제외했다.
+
+[block 50]
+공간적 문맥은 Spatial Data Matrix에서 보존했다.
+
+[block 51]
+수식 해석 시 Formula Ledger와 원본 셀 주소를 함께 사용한다.
+
+[block 52]
+Batch 0–1 Conversion Check
+
+[block 53]
+Source workbook: AI Tokenomics and AI Source Model Cost Analysis Research.xlsx
+
+[block 54]
+Generated at: 2026-09-22 10:30:24 +0900
+
+[block 55]
+Output | Bytes | SHA-256
+00_manifest.md | 3572 | 9b4301a331a6c5ec6f41a42034be28d0028b453af38b3b4c587e30b0e105dc29
+01_home.md | 3299 | 0ea2b07ab9481ff0461572b5f4e1a8a49265002c66ba62761f6f4e406923bebc
+02_tokenomics_summary.md | 65335 | 3103799698cd5acc4f17b577984cbc634b8321f3d4f4f44069e5e9c82756daf4
+09_pivot_ai_tokenomics.md | 6470 | 0102983dfb6fbd1c30919c3f599cbdd01e403ba8adac5ef0c79292eb87fe739d
+
+[block 56]
+Coverage
+
+[block 57]
+Home: 11 / 11 non-empty cells recorded
+
+[block 58]
+Tokenomics Summary: 394 / 394 non-empty cells recorded
+
+[block 59]
+PIVOT Table - AI Tokenomics: 47 / 47 non-empty cells recorded
+
+[block 60]
+Formula cells included: 141 / 141 in Tokenomics Summary
+
+[block 62]
+---
+
+[block 63]
+document_type: excel_sheet_conversion
+
+[block 64]
+source_workbook: "AI Tokenomics and AI Source Model Cost Analysis Research.xlsx"
+
+[block 65]
+source_sheet: "Tokenomics Summary"
+
+[block 66]
+source_range: "A1:J94"
+
+[block 67]
+generated_at_kst: "2026-09-22 10:30:24 +0900"
+
+[block 68]
+extraction_mode: values_formulas_formats
+
+[block 69]
+---
+
+[block 71]
+# Tokenomics Summary
+
+[block 73]
+## 1. Sheet Metadata
+
+[block 75]
+- Used range: `A1:J94`
+
+[block 76]
+- Non-empty cells: 394
+
+[block 77]
+- Formula cells: 141
+
+[block 78]
+- Merged ranges: 8
+
+[block 79]
+- Excel tables: 1
+
+[block 80]
+- Charts: 1
+
+[block 81]
+- Images: 1
+
+[block 83]
+### Merged Ranges
+
+[block 85]
+`B9:E9`, `B2:I2`, `G46:I46`, `B33:E33`, `G4:I4`, `G5:I9`, `B31:I31`, `B10:E10`
+
+[block 87]
+### Excel Tables
+
+[block 89]
+| Table Name | Range |
+
+[block 90]
+|---|---|
+
+[block 91]
+| Table4 | `B47:I92` |
+
+[block 93]
+## 2. Spatial Data Matrix
+
+[block 95]
+아래 표는 원본 시트의 공간 배치를 유지한다. 수식 셀은 `Formula → Cached Value` 형식으로 표시한다.
+
+[block 97]
+| Row | A | B | C | D | E | F | G | H | I | J |
+
+[block 98]
+|---:|---|---|---|---|---|---|---|---|---|---|
+
+[block 99]
+| 2 |   | AI Source Models and Tokenomics |  |  |  |  |  |  |  |  |
+
+[block 100]
+| 4 |  | Cells highlighted in yellow are user input cells |  |  |  |  | AI Deployment Model Glossary |  |  |  |
+
+[block 101]
+| 5 |  | Year | Employee/User Strength | Overall Token Consumed in a Year(in Bn) | Overall Token Consumed in a Month (in Bn) |  | -On-premise: Models run on own infrastructure (GPUs, servers, data centers), typically using open-source models (e.g., Llama, Mistral).<br>- Closed API: Proprietary models accessed via APIs from commercial providers (e.g., OpenAI, Anthropic, Google), with all processing on provider-hosted infrastructure<br>- Open API: Open-source models (Mistral, DeepSeek, Llama) accessed via API services from third-party providers (e.g., DeepSeek, Together AI, Replicate) who host and manage the infrastructure<br>- Hyperscalers Cloud:  Infrastructure rental from major cloud providers (AWS, Azure, GCP) where you deploy and manage your own models on rented GPU instances<br>- NeoCloud:  GPU rental from major Neocloud providers (CoreWave, Lambda) where you deploy and manage your own models on rented GPU instances at lesser cost than Hyperscalers |  |  |  |
+
+[block 102]
+| 6 |  | Year 1 | 6000 | `='Calculation - AI Tokenomics Sum'!F52` → 121.77792000000002 | `=D6/12` → 10.148160000000003 |  |  |  |  |  |
+
+[block 103]
+| 7 |  | Year 2 | 30000 | `='Calculation - AI Tokenomics Sum'!F60` → 627.8976000000001 | `=D7/12` → 52.32480000000001 |  |  |  |  |  |
+
+[block 104]
+| 8 |  | Year 3 | 90000 | `='Calculation - AI Tokenomics Sum'!F68` → 1883.6928000000003 | `=D8/12` → 156.97440000000003 |  |  |  |  |  |
+
+[block 105]
+| 9 |  | Assumptions: 1. Enterprise workloads will grow YoY, driven by increasing reasoning requirements and an expanding user base. <br>2. As monthly AI token consumption increases over the forecast period, GPU infrastructure requirements are assumed to scale proportionally across On-Premise, Neo Cloud, and Hyperscaler deployments. Additional GPU clusters are added in Years 2 and 3 to support projected token volumes of approximately 50–80Bn and 150–200Bn tokens per month, respectively |  |  |  |  |  |  |  |  |
+
+[block 106]
+| 10 |  | Note: Closed API pricing is based exclusively on Claude model rates. |  |  |  |  |  |  |  |  |
+
+[block 107]
+| 31 |  | Detailed TCO costs by infrastructure and AI source models for each use case |  |  |  |  |  |  |  |  |
+
+[block 108]
+| 33 |  | Note: Please use the slicer below for the table. The slicer above is intended for the chart only. |  |  |  |  |  |  |  |  |
+
+[block 109]
+| 46 |  |  |  |  |  |  | Values in US$ |  |  |  |
+
+[block 110]
+| 47 |  | Use Case | Infrastructure | Open/Closed | Company | Model | TCO for 1 years | TCO for 2 years | TCO for 3 years  |  |
+
+[block 111]
+| 48 |  | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | On Premise | Open | Own | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | `='Infra TCO'!C8` → 581000 | `='Infra TCO'!C14` → 940000 | `='Infra TCO'!C20` → 3062000 |  |
+
+[block 112]
+| 49 |  | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Hyperscalers Cloud | Open | AWS, Azure | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | `='Infra TCO'!D8` → 359857.2 | `='Infra TCO'!D14` → 3238714.8000000003 | `='Infra TCO'!D20` → 7916858.4 |  |
+
+[block 113]
+| 50 |  | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | NeoCloud  | Open | CoreWare, Llama | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | `='Infra TCO'!E8` → 78573.59999999999 | `='Infra TCO'!E14` → 637812 | `='Infra TCO'!E20` → 2435364 |  |
+
+[block 114]
+| 51 |  | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Closed API - Basic | Closed | Anthropic, Open AI | Claude Haiku 4.5 | `='Infra TCO'!H43` → 94786.56000000003 | `='Infra TCO'!H51` → 473932.80000000005 | `='Infra TCO'!H60` → 1421798.4000000001 |  |
+
+[block 115]
+| 52 |  | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Closed API - Balanced  | Closed | Anthropic, Open AI | Claude Sonnet 4.6 | `='Infra TCO'!I43` → 284359.68000000005 | `='Infra TCO'!I51` → 1421798.4000000001 | `='Infra TCO'!I60` → 4265395.200000001 |  |
+
+[block 116]
+| 53 |  | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Closed API - Flagship | Closed | Anthropic, Open AI | Claude Opus 4.8 | `='Infra TCO'!J43` → 473932.8000000001 | `='Infra TCO'!J51` → 0 | `='Infra TCO'!J60` → 0 |  |
+
+[block 117]
+| 54 |  | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Open API - Basic | Open | NVIDIA | Nemotron 3 Nano | `='Infra TCO'!K43` → 4460.544000000002 | `='Infra TCO'!K51` → 0 | `='Infra TCO'!K60` → 0 |  |
+
+[block 118]
+| 55 |  | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Open API - Balanced  | Open | DeepSeek | DeepSeek‑V4‑Flash | `='Infra TCO'!L43` → 15890.688000000002 | `='Infra TCO'!L51` → 0 | `='Infra TCO'!L60` → 0 |  |
+
+[block 119]
+| 56 |  | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Open API - Flagship | Open | DeepSeek | DeepSeek‑V4‑Pro | `='Infra TCO'!M43` → 111513.60000000003 | `='Infra TCO'!M51` → 0 | `='Infra TCO'!M60` → 1672704.0000000002 |  |
+
+[block 120]
+| 57 |  | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | On Premise | Open | Own | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | `='Infra TCO'!C9` → 581000 | `='Infra TCO'!C15` → 940000 | `='Infra TCO'!C21` → 3062000 |  |
+
+[block 121]
+| 58 |  | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Hyperscalers Cloud | Open | AWS, Azure | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | `=-'Infra TCO'!D9` → -359857.2 | `='Infra TCO'!D15` → 3238714.8000000003 | `='Infra TCO'!D21` → 7916858.4 |  |
+
+[block 122]
+| 59 |  | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | NeoCloud  | Open | CoreWare, Llama | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | `='Infra TCO'!E9` → 78573.59999999999 | `='Infra TCO'!E15` → 637812 | `='Infra TCO'!E21` → 2435364 |  |
+
+[block 123]
+| 60 |  | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Closed API - Basic | Closed | Anthropic, Open AI | Claude Haiku 4.5 | `='Infra TCO'!H44` → 48787.20000000001 | `='Infra TCO'!H52` → 243936.00000000006 | `='Infra TCO'!H61` → 731808.0000000002 |  |
+
+[block 124]
+| 61 |  | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Closed API - Balanced  | Closed | Anthropic, Open AI | Claude Sonnet 4.6 | `='Infra TCO'!I44` → 146361.60000000003 | `='Infra TCO'!I52` → 731808.0000000002 | `='Infra TCO'!I61` → 2195424.000000001 |  |
+
+[block 125]
+| 62 |  | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Closed API - Flagship | Closed | Anthropic, Open AI | Claude Opus 4.8 | `='Infra TCO'!J44` → 0 | `='Infra TCO'!J52` → 0 | `='Infra TCO'!J61` → 0 |  |
+
+[block 126]
+| 63 |  | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Open API - Basic | Open | NVIDIA | Nemotron 3 Nano | `='Infra TCO'!K44` → 0 | `='Infra TCO'!K52` → 0 | `='Infra TCO'!K61` → 0 |  |
+
+[block 127]
+| 64 |  | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Open API - Balanced  | Open | DeepSeek | DeepSeek‑V4‑Flash | `='Infra TCO'!L44` → 0 | `='Infra TCO'!L52` → 0 | `='Infra TCO'!L61` → 0 |  |
+
+[block 128]
+| 65 |  | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Open API - Flagship | Open | DeepSeek | DeepSeek‑V4‑Pro | `='Infra TCO'!M44` → 0 | `='Infra TCO'!M52` → 0 | `='Infra TCO'!M61` → 1280664.0000000002 |  |
+
+[block 129]
+| 66 |  | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | On Premise | Open | Own | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | `='Infra TCO'!C10` → 581000 | `='Infra TCO'!C16` → 940000 | `='Infra TCO'!C22` → 3062000 |  |
+
+[block 130]
+| 67 |  | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Hyperscalers Cloud | Open | AWS, Azure | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | `='Infra TCO'!D10` → 359857.2 | `='Infra TCO'!D16` → 3238714.8000000003 | `='Infra TCO'!D22` → 7916858.4 |  |
+
+[block 131]
+| 68 |  | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | NeoCloud  | Open | CoreWare, Llama | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | `='Infra TCO'!E10` → 78573.59999999999 | `='Infra TCO'!E16` → 637812 | `='Infra TCO'!E22` → 2435364 |  |
+
+[block 132]
+| 69 |  | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Closed API - Basic | Closed | Anthropic, Open AI | Claude Haiku 4.5 | `='Infra TCO'!H45` → - | `='Infra TCO'!H53` → - | `='Infra TCO'!H62` → - |  |
+
+[block 133]
+| 70 |  | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Closed API - Balanced  | Closed | Anthropic, Open AI | Claude Sonnet 4.6 | `='Infra TCO'!I45` → 307929.60000000003 | `='Infra TCO'!I53` → 1539648 | `='Infra TCO'!I62` → 4618944 |  |
+
+[block 134]
+| 71 |  | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Closed API - Flagship | Closed | Anthropic, Open AI | Claude Opus 4.8 | `='Infra TCO'!J45` → 0 | `='Infra TCO'!J53` → 0 | `='Infra TCO'!J62` → 0 |  |
+
+[block 135]
+| 72 |  | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Open API - Basic | Open | NVIDIA | Nemotron 3 Nano | `='Infra TCO'!K45` → 0 | `='Infra TCO'!K53` → 0 | `='Infra TCO'!K62` → 0 |  |
+
+[block 136]
+| 73 |  | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Open API - Balanced  | Open | DeepSeek | DeepSeek‑V4‑Flash | `='Infra TCO'!L45` → 0 | `='Infra TCO'!L53` → 0 | `='Infra TCO'!L62` → 0 |  |
+
+[block 137]
+| 74 |  | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Open API - Flagship | Open | DeepSeek | DeepSeek‑V4‑Pro | `='Infra TCO'!M45` → 0 | `='Infra TCO'!M53` → 0 | `='Infra TCO'!M62` → 2566080 |  |
+
+[block 138]
+| 75 |  | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | On Premise | Open | Own | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | `='Infra TCO'!C11` → 581000 | `='Infra TCO'!C17` → 940000 | `='Infra TCO'!C23` → 3062000 |  |
+
+[block 139]
+| 76 |  | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Hyperscalers Cloud | Open | AWS, Azure | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | `='Infra TCO'!D11` → 359857.2 | `='Infra TCO'!D17` → 3238714.8000000003 | `='Infra TCO'!D23` → 7916858.4 |  |
+
+[block 140]
+| 77 |  | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | NeoCloud  | Open | CoreWare, Llama | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | `='Infra TCO'!E11` → 78573.59999999999 | `='Infra TCO'!E17` → 637812 | `='Infra TCO'!E23` → 2435364 |  |
+
+[block 141]
+| 78 |  | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Closed API - Basic | Closed | Anthropic, Open AI | Claude Haiku 4.5 | `='Infra TCO'!H46` → - | `='Infra TCO'!H54` → - | `='Infra TCO'!H63` → - |  |
+
+[block 142]
+| 79 |  | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Closed API - Balanced Performance  | Closed | Anthropic, Open AI | Claude Sonnet 4.6 | `='Infra TCO'!I46` → - | `='Infra TCO'!I54` → - | `='Infra TCO'!I63` → - |  |
+
+[block 143]
+| 80 |  | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Closed API - Flagship | Closed | Anthropic, Open AI | Claude Opus 4.8 | `='Infra TCO'!J46` → 0 | `='Infra TCO'!J54` → 0 | `='Infra TCO'!J63` → 0 |  |
+
+[block 144]
+| 81 |  | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Open API - Basic | Open | NVIDIA | Nemotron 3 Nano | `='Infra TCO'!K46` → 0 | `='Infra TCO'!K54` → 0 | `='Infra TCO'!K63` → 0 |  |
+
+[block 145]
+| 82 |  | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Open API - Balanced Performance  | Open | DeepSeek | DeepSeek‑V4‑Flash | `='Infra TCO'!L46` → 0 | `='Infra TCO'!L54` → 0 | `='Infra TCO'!L63` → 0 |  |
+
+[block 146]
+| 83 |  | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Open API - Flagship | Open | DeepSeek | DeepSeek‑V4‑Pro | `='Infra TCO'!M46` → 0 | `='Infra TCO'!M54` → 0 | `='Infra TCO'!M63` → 534600 |  |
+
+[block 147]
+| 84 |  | All Use Cases | On Premise | Open | Own | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | `=G75` → 581000 | `=H75` → 940000 | `=I75` → 3062000 |  |
+
+[block 148]
+| 85 |  | All Use Cases | Hyperscalers Cloud | Open | AWS, Azure | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | `=G76` → 359857.2 | `=H76` → 3238714.8000000003 | `=I76` → 7916858.4 |  |
+
+[block 149]
+| 86 |  | All Use Cases | NeoCloud  | Open | CoreWare, Llama | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | `=G77` → 78573.59999999999 | `=H77` → 637812 | `=I77` → 2435364 |  |
+
+[block 150]
+| 87 |  | All Use Cases | Closed API - Basic + Balanced + Flagship | Closed | Anthropic, Open AI | Claude Haiku 4.5 | `='Infra TCO'!F12` → 451503.3600000001 | `='Infra TCO'!F18` → 2709020.16 | `='Infra TCO'!F24` → 9481570.56 |  |
+
+[block 151]
+| 88 |  | All Use Cases | Closed API - Balanced + Flagship  | Closed | Anthropic, Open AI | Claude Sonnet 4.6 | `='Infra TCO'!G12` → 738650.8800000001 | `='Infra TCO'!G18` → 4431905.280000001 | `='Infra TCO'!G24` → 15511668.480000002 |  |
+
+[block 152]
+| 89 |  | All Use Cases | Closed API - Only Flagship | Closed | Anthropic, Open AI | Claude Opus 4.8 | `='Infra TCO'!H12` → 473932.8000000001 | `='Infra TCO'!H18` → 473932.8000000001 | `='Infra TCO'!H24` → 473932.8000000001 |  |
+
+[block 153]
+| 90 |  | All Use Cases | Open API - Basic + Balanced + Flagship | Open | NVIDIA | Nemotron 3 Nano | `='Infra TCO'!I12` → 4460.544000000002 | `='Infra TCO'!I18` → 4460.544000000002 | `='Infra TCO'!I24` → 539060.544 |  |
+
+[block 154]
+| 91 |  | All Use Cases | Open API - Balanced + Flagship  | Open | DeepSeek | DeepSeek‑V4‑Flash | `='Infra TCO'!J12` → 15890.688000000002 | `='Infra TCO'!J18` → 15890.688000000002 | `='Infra TCO'!J24` → 550490.688 |  |
+
+[block 155]
+| 92 |  | All Use Cases | Open API - Only Flagship | Open | DeepSeek | DeepSeek‑V4‑Pro | `='Infra TCO'!K12` → 111513.60000000003 | `='Infra TCO'!K18` → 111513.60000000003 | `='Infra TCO'!K24` → 6165561.600000001 |  |
+
+[block 157]
+## 3. Canonical Cell Ledger
+
+[block 159]
+후속 Agent는 이 섹션을 우선 사용한다. 각 레코드는 원본 셀로 역추적할 수 있다.
+
+[block 161]
+| Cell | Value Type | Raw Value / Formula | Cached Value | Number Format | Dependencies |
+
+[block 162]
+|---|---|---|---|---|---|
+
+[block 163]
+| A2 | label_or_note |   |   | General |  |
+
+[block 164]
+| B2 | label_or_note | AI Source Models and Tokenomics | AI Source Models and Tokenomics | General |  |
+
+[block 165]
+| B4 | user_input | Cells highlighted in yellow are user input cells | Cells highlighted in yellow are user input cells | General |  |
+
+[block 166]
+| G4 | label_or_note | AI Deployment Model Glossary | AI Deployment Model Glossary | General |  |
+
+[block 167]
+| B5 | label_or_note | Year | Year | General |  |
+
+[block 168]
+| C5 | label_or_note | Employee/User Strength | Employee/User Strength | General |  |
+
+[block 169]
+| D5 | label_or_note | Overall Token Consumed in a Year(in Bn) | Overall Token Consumed in a Year(in Bn) | General |  |
+
+[block 170]
+| E5 | label_or_note | Overall Token Consumed in a Month (in Bn) | Overall Token Consumed in a Month (in Bn) | General |  |
+
+[block 171]
+| G5 | label_or_note | -On-premise: Models run on own infrastructure (GPUs, servers, data centers), typically using open-source models (e.g., Llama, Mistral).<br>- Closed API: Proprietary models accessed via APIs from commercial providers (e.g., OpenAI, Anthropic, Google), with all processing on provider-hosted infrastructure<br>- Open API: Open-source models (Mistral, DeepSeek, Llama) accessed via API services from third-party providers (e.g., DeepSeek, Together AI, Replicate) who host and manage the infrastructure<br>- Hyperscalers Cloud:  Infrastructure rental from major cloud providers (AWS, Azure, GCP) where you deploy and manage your own models on rented GPU instances<br>- NeoCloud:  GPU rental from major Neocloud providers (CoreWave, Lambda) where you deploy and manage your own models on rented GPU instances at lesser cost than Hyperscalers | -On-premise: Models run on own infrastructure (GPUs, servers, data centers), typically using open-source models (e.g., Llama, Mistral).<br>- Closed API: Proprietary models accessed via APIs from commercial providers (e.g., OpenAI, Anthropic, Google), with all processing on provider-hosted infrastructure<br>- Open API: Open-source models (Mistral, DeepSeek, Llama) accessed via API services from third-party providers (e.g., DeepSeek, Together AI, Replicate) who host and manage the infrastructure<br>- Hyperscalers Cloud:  Infrastructure rental from major cloud providers (AWS, Azure, GCP) where you deploy and manage your own models on rented GPU instances<br>- NeoCloud:  GPU rental from major Neocloud providers (CoreWave, Lambda) where you deploy and manage your own models on rented GPU instances at lesser cost than Hyperscalers | General |  |
+
+[block 172]
+| B6 | label_or_note | Year 1 | Year 1 | General |  |
+
+[block 173]
+| C6 | user_input | 6000 | 6000 | #,##0 |  |
+
+[block 174]
+| D6 | formula | ='Calculation - AI Tokenomics Sum'!F52 | 121.77792000000002 | #,##0 | `'Calculation - AI Tokenomics Sum'!F52` |
+
+[block 175]
+| E6 | formula | =D6/12 | 10.148160000000003 | #,##0 | `D6` |
+
+[block 176]
+| B7 | label_or_note | Year 2 | Year 2 | General |  |
+
+[block 177]
+| C7 | user_input | 30000 | 30000 | #,##0 |  |
+
+[block 178]
+| D7 | formula | ='Calculation - AI Tokenomics Sum'!F60 | 627.8976000000001 | #,##0 | `'Calculation - AI Tokenomics Sum'!F60` |
+
+[block 179]
+| E7 | formula | =D7/12 | 52.32480000000001 | #,##0 | `D7` |
+
+[block 180]
+| B8 | label_or_note | Year 3 | Year 3 | General |  |
+
+[block 181]
+| C8 | user_input | 90000 | 90000 | #,##0 |  |
+
+[block 182]
+| D8 | formula | ='Calculation - AI Tokenomics Sum'!F68 | 1883.6928000000003 | #,##0 | `'Calculation - AI Tokenomics Sum'!F68` |
+
+[block 183]
+| E8 | formula | =D8/12 | 156.97440000000003 | #,##0 | `D8` |
+
+[block 184]
+| B9 | label_or_note | Assumptions: 1. Enterprise workloads will grow YoY, driven by increasing reasoning requirements and an expanding user base. <br>2. As monthly AI token consumption increases over the forecast period, GPU infrastructure requirements are assumed to scale proportionally across On-Premise, Neo Cloud, and Hyperscaler deployments. Additional GPU clusters are added in Years 2 and 3 to support projected token volumes of approximately 50–80Bn and 150–200Bn tokens per month, respectively | Assumptions: 1. Enterprise workloads will grow YoY, driven by increasing reasoning requirements and an expanding user base. <br>2. As monthly AI token consumption increases over the forecast period, GPU infrastructure requirements are assumed to scale proportionally across On-Premise, Neo Cloud, and Hyperscaler deployments. Additional GPU clusters are added in Years 2 and 3 to support projected token volumes of approximately 50–80Bn and 150–200Bn tokens per month, respectively | General |  |
+
+[block 185]
+| B10 | label_or_note | Note: Closed API pricing is based exclusively on Claude model rates. | Note: Closed API pricing is based exclusively on Claude model rates. | General |  |
+
+[block 186]
+| B31 | label_or_note | Detailed TCO costs by infrastructure and AI source models for each use case | Detailed TCO costs by infrastructure and AI source models for each use case | General |  |
+
+[block 187]
+| B33 | label_or_note | Note: Please use the slicer below for the table. The slicer above is intended for the chart only. | Note: Please use the slicer below for the table. The slicer above is intended for the chart only. | General |  |
+
+[block 188]
+| G46 | label_or_note | Values in US$ | Values in US$ | General |  |
+
+[block 189]
+| B47 | label_or_note | Use Case | Use Case | General |  |
+
+[block 190]
+| C47 | label_or_note | Infrastructure | Infrastructure | General |  |
+
+[block 191]
+| D47 | label_or_note | Open/Closed | Open/Closed | General |  |
+
+[block 192]
+| E47 | label_or_note | Company | Company | General |  |
+
+[block 193]
+| F47 | label_or_note | Model | Model | General |  |
+
+[block 194]
+| G47 | label_or_note | TCO for 1 years | TCO for 1 years | General |  |
+
+[block 195]
+| H47 | label_or_note | TCO for 2 years | TCO for 2 years | General |  |
+
+[block 196]
+| I47 | label_or_note | TCO for 3 years  | TCO for 3 years  | General |  |
+
+[block 197]
+| B48 | label_or_note | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | General |  |
+
+[block 198]
+| C48 | label_or_note | On Premise | On Premise | General |  |
+
+[block 199]
+| D48 | label_or_note | Open | Open | General |  |
+
+[block 200]
+| E48 | label_or_note | Own | Own | General |  |
+
+[block 201]
+| F48 | label_or_note | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | General |  |
+
+[block 202]
+| G48 | formula | ='Infra TCO'!C8 | 581000 | "$"#,##0 | `'Infra TCO'!C8` |
+
+[block 203]
+| H48 | formula | ='Infra TCO'!C14 | 940000 | "$"#,##0 | `'Infra TCO'!C14` |
+
+[block 204]
+| I48 | formula | ='Infra TCO'!C20 | 3062000 | "$"#,##0 | `'Infra TCO'!C20` |
+
+[block 205]
+| B49 | label_or_note | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | General |  |
+
+[block 206]
+| C49 | label_or_note | Hyperscalers Cloud | Hyperscalers Cloud | General |  |
+
+[block 207]
+| D49 | label_or_note | Open | Open | General |  |
+
+[block 208]
+| E49 | label_or_note | AWS, Azure | AWS, Azure | General |  |
+
+[block 209]
+| F49 | label_or_note | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | General |  |
+
+[block 210]
+| G49 | formula | ='Infra TCO'!D8 | 359857.2 | "$"#,##0 | `'Infra TCO'!D8` |
+
+[block 211]
+| H49 | formula | ='Infra TCO'!D14 | 3238714.8000000003 | "$"#,##0 | `'Infra TCO'!D14` |
+
+[block 212]
+| I49 | formula | ='Infra TCO'!D20 | 7916858.4 | "$"#,##0 | `'Infra TCO'!D20` |
+
+[block 213]
+| B50 | label_or_note | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | General |  |
+
+[block 214]
+| C50 | label_or_note | NeoCloud  | NeoCloud  | General |  |
+
+[block 215]
+| D50 | label_or_note | Open | Open | General |  |
+
+[block 216]
+| E50 | label_or_note | CoreWare, Llama | CoreWare, Llama | General |  |
+
+[block 217]
+| F50 | label_or_note | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | General |  |
+
+[block 218]
+| G50 | formula | ='Infra TCO'!E8 | 78573.59999999999 | "$"#,##0 | `'Infra TCO'!E8` |
+
+[block 219]
+| H50 | formula | ='Infra TCO'!E14 | 637812 | "$"#,##0 | `'Infra TCO'!E14` |
+
+[block 220]
+| I50 | formula | ='Infra TCO'!E20 | 2435364 | "$"#,##0 | `'Infra TCO'!E20` |
+
+[block 221]
+| B51 | label_or_note | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | General |  |
+
+[block 222]
+| C51 | label_or_note | Closed API - Basic | Closed API - Basic | General |  |
+
+[block 223]
+| D51 | label_or_note | Closed | Closed | General |  |
+
+[block 224]
+| E51 | label_or_note | Anthropic, Open AI | Anthropic, Open AI | General |  |
+
+[block 225]
+| F51 | label_or_note | Claude Haiku 4.5 | Claude Haiku 4.5 | General |  |
+
+[block 226]
+| G51 | formula | ='Infra TCO'!H43 | 94786.56000000003 | "$"#,##0 | `'Infra TCO'!H43` |
+
+[block 227]
+| H51 | formula | ='Infra TCO'!H51 | 473932.80000000005 | "$"#,##0 | `'Infra TCO'!H51` |
+
+[block 228]
+| I51 | formula | ='Infra TCO'!H60 | 1421798.4000000001 | "$"#,##0 | `'Infra TCO'!H60` |
+
+[block 229]
+| B52 | label_or_note | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | General |  |
+
+[block 230]
+| C52 | label_or_note | Closed API - Balanced  | Closed API - Balanced  | General |  |
+
+[block 231]
+| D52 | label_or_note | Closed | Closed | General |  |
+
+[block 232]
+| E52 | label_or_note | Anthropic, Open AI | Anthropic, Open AI | General |  |
+
+[block 233]
+| F52 | label_or_note | Claude Sonnet 4.6 | Claude Sonnet 4.6 | General |  |
+
+[block 234]
+| G52 | formula | ='Infra TCO'!I43 | 284359.68000000005 | "$"#,##0 | `'Infra TCO'!I43` |
+
+[block 235]
+| H52 | formula | ='Infra TCO'!I51 | 1421798.4000000001 | "$"#,##0 | `'Infra TCO'!I51` |
+
+[block 236]
+| I52 | formula | ='Infra TCO'!I60 | 4265395.200000001 | "$"#,##0 | `'Infra TCO'!I60` |
+
+[block 237]
+| B53 | label_or_note | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | General |  |
+
+[block 238]
+| C53 | label_or_note | Closed API - Flagship | Closed API - Flagship | General |  |
+
+[block 239]
+| D53 | label_or_note | Closed | Closed | General |  |
+
+[block 240]
+| E53 | label_or_note | Anthropic, Open AI | Anthropic, Open AI | General |  |
+
+[block 241]
+| F53 | label_or_note | Claude Opus 4.8 | Claude Opus 4.8 | General |  |
+
+[block 242]
+| G53 | formula | ='Infra TCO'!J43 | 473932.8000000001 | "$"#,##0 | `'Infra TCO'!J43` |
+
+[block 243]
+| H53 | formula | ='Infra TCO'!J51 | 0 | "$"#,##0 | `'Infra TCO'!J51` |
+
+[block 244]
+| I53 | formula | ='Infra TCO'!J60 | 0 | "$"#,##0 | `'Infra TCO'!J60` |
+
+[block 245]
+| B54 | label_or_note | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | General |  |
+
+[block 246]
+| C54 | label_or_note | Open API - Basic | Open API - Basic | General |  |
+
+[block 247]
+| D54 | label_or_note | Open | Open | General |  |
+
+[block 248]
+| E54 | label_or_note | NVIDIA | NVIDIA | General |  |
+
+[block 249]
+| F54 | label_or_note | Nemotron 3 Nano | Nemotron 3 Nano | General |  |
+
+[block 250]
+| G54 | formula | ='Infra TCO'!K43 | 4460.544000000002 | "$"#,##0 | `'Infra TCO'!K43` |
+
+[block 251]
+| H54 | formula | ='Infra TCO'!K51 | 0 | "$"#,##0 | `'Infra TCO'!K51` |
+
+[block 252]
+| I54 | formula | ='Infra TCO'!K60 | 0 | "$"#,##0 | `'Infra TCO'!K60` |
+
+[block 253]
+| B55 | label_or_note | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | General |  |
+
+[block 254]
+| C55 | label_or_note | Open API - Balanced  | Open API - Balanced  | General |  |
+
+[block 255]
+| D55 | label_or_note | Open | Open | General |  |
+
+[block 256]
+| E55 | label_or_note | DeepSeek | DeepSeek | General |  |
+
+[block 257]
+| F55 | label_or_note | DeepSeek‑V4‑Flash | DeepSeek‑V4‑Flash | General |  |
+
+[block 258]
+| G55 | formula | ='Infra TCO'!L43 | 15890.688000000002 | "$"#,##0 | `'Infra TCO'!L43` |
+
+[block 259]
+| H55 | formula | ='Infra TCO'!L51 | 0 | "$"#,##0 | `'Infra TCO'!L51` |
+
+[block 260]
+| I55 | formula | ='Infra TCO'!L60 | 0 | "$"#,##0 | `'Infra TCO'!L60` |
+
+[block 261]
+| B56 | label_or_note | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | Productivity & Operations (Summarising Email, document, newsletter, social media, and internal helpdesk assistance) | General |  |
+
+[block 262]
+| C56 | label_or_note | Open API - Flagship | Open API - Flagship | General |  |
+
+[block 263]
+| D56 | label_or_note | Open | Open | General |  |
+
+[block 264]
+| E56 | label_or_note | DeepSeek | DeepSeek | General |  |
+
+[block 265]
+| F56 | label_or_note | DeepSeek‑V4‑Pro | DeepSeek‑V4‑Pro | General |  |
+
+[block 266]
+| G56 | formula | ='Infra TCO'!M43 | 111513.60000000003 | "$"#,##0 | `'Infra TCO'!M43` |
+
+[block 267]
+| H56 | formula | ='Infra TCO'!M51 | 0 | "$"#,##0 | `'Infra TCO'!M51` |
+
+[block 268]
+| I56 | formula | ='Infra TCO'!M60 | 1672704.0000000002 | "$"#,##0 | `'Infra TCO'!M60` |
+
+[block 269]
+| B57 | label_or_note | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | General |  |
+
+[block 270]
+| C57 | label_or_note | On Premise | On Premise | General |  |
+
+[block 271]
+| D57 | label_or_note | Open | Open | General |  |
+
+[block 272]
+| E57 | label_or_note | Own | Own | General |  |
+
+[block 273]
+| F57 | label_or_note | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | General |  |
+
+[block 274]
+| G57 | formula | ='Infra TCO'!C9 | 581000 | "$"#,##0 | `'Infra TCO'!C9` |
+
+[block 275]
+| H57 | formula | ='Infra TCO'!C15 | 940000 | "$"#,##0 | `'Infra TCO'!C15` |
+
+[block 276]
+| I57 | formula | ='Infra TCO'!C21 | 3062000 | "$"#,##0 | `'Infra TCO'!C21` |
+
+[block 277]
+| B58 | label_or_note | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | General |  |
+
+[block 278]
+| C58 | label_or_note | Hyperscalers Cloud | Hyperscalers Cloud | General |  |
+
+[block 279]
+| D58 | label_or_note | Open | Open | General |  |
+
+[block 280]
+| E58 | label_or_note | AWS, Azure | AWS, Azure | General |  |
+
+[block 281]
+| F58 | label_or_note | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | General |  |
+
+[block 282]
+| G58 | formula | =-'Infra TCO'!D9 | -359857.2 | "$"#,##0 | `'Infra TCO'!D9` |
+
+[block 283]
+| H58 | formula | ='Infra TCO'!D15 | 3238714.8000000003 | "$"#,##0 | `'Infra TCO'!D15` |
+
+[block 284]
+| I58 | formula | ='Infra TCO'!D21 | 7916858.4 | "$"#,##0 | `'Infra TCO'!D21` |
+
+[block 285]
+| B59 | label_or_note | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | General |  |
+
+[block 286]
+| C59 | label_or_note | NeoCloud  | NeoCloud  | General |  |
+
+[block 287]
+| D59 | label_or_note | Open | Open | General |  |
+
+[block 288]
+| E59 | label_or_note | CoreWare, Llama | CoreWare, Llama | General |  |
+
+[block 289]
+| F59 | label_or_note | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | General |  |
+
+[block 290]
+| G59 | formula | ='Infra TCO'!E9 | 78573.59999999999 | "$"#,##0 | `'Infra TCO'!E9` |
+
+[block 291]
+| H59 | formula | ='Infra TCO'!E15 | 637812 | "$"#,##0 | `'Infra TCO'!E15` |
+
+[block 292]
+| I59 | formula | ='Infra TCO'!E21 | 2435364 | "$"#,##0 | `'Infra TCO'!E21` |
+
+[block 293]
+| B60 | label_or_note | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | General |  |
+
+[block 294]
+| C60 | label_or_note | Closed API - Basic | Closed API - Basic | General |  |
+
+[block 295]
+| D60 | label_or_note | Closed | Closed | General |  |
+
+[block 296]
+| E60 | label_or_note | Anthropic, Open AI | Anthropic, Open AI | General |  |
+
+[block 297]
+| F60 | label_or_note | Claude Haiku 4.5 | Claude Haiku 4.5 | General |  |
+
+[block 298]
+| G60 | formula | ='Infra TCO'!H44 | 48787.20000000001 | "$"#,##0 | `'Infra TCO'!H44` |
+
+[block 299]
+| H60 | formula | ='Infra TCO'!H52 | 243936.00000000006 | "$"#,##0 | `'Infra TCO'!H52` |
+
+[block 300]
+| I60 | formula | ='Infra TCO'!H61 | 731808.0000000002 | "$"#,##0 | `'Infra TCO'!H61` |
+
+[block 301]
+| B61 | label_or_note | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | General |  |
+
+[block 302]
+| C61 | label_or_note | Closed API - Balanced  | Closed API - Balanced  | General |  |
+
+[block 303]
+| D61 | label_or_note | Closed | Closed | General |  |
+
+[block 304]
+| E61 | label_or_note | Anthropic, Open AI | Anthropic, Open AI | General |  |
+
+[block 305]
+| F61 | label_or_note | Claude Sonnet 4.6 | Claude Sonnet 4.6 | General |  |
+
+[block 306]
+| G61 | formula | ='Infra TCO'!I44 | 146361.60000000003 | "$"#,##0 | `'Infra TCO'!I44` |
+
+[block 307]
+| H61 | formula | ='Infra TCO'!I52 | 731808.0000000002 | "$"#,##0 | `'Infra TCO'!I52` |
+
+[block 308]
+| I61 | formula | ='Infra TCO'!I61 | 2195424.000000001 | "$"#,##0 | `'Infra TCO'!I61` |
+
+[block 309]
+| B62 | label_or_note | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | General |  |
+
+[block 310]
+| C62 | label_or_note | Closed API - Flagship | Closed API - Flagship | General |  |
+
+[block 311]
+| D62 | label_or_note | Closed | Closed | General |  |
+
+[block 312]
+| E62 | label_or_note | Anthropic, Open AI | Anthropic, Open AI | General |  |
+
+[block 313]
+| F62 | label_or_note | Claude Opus 4.8 | Claude Opus 4.8 | General |  |
+
+[block 314]
+| G62 | formula | ='Infra TCO'!J44 | 0 | "$"#,##0 | `'Infra TCO'!J44` |
+
+[block 315]
+| H62 | formula | ='Infra TCO'!J52 | 0 | "$"#,##0 | `'Infra TCO'!J52` |
+
+[block 316]
+| I62 | formula | ='Infra TCO'!J61 | 0 | "$"#,##0 | `'Infra TCO'!J61` |
+
+[block 317]
+| B63 | label_or_note | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | General |  |
+
+[block 318]
+| C63 | label_or_note | Open API - Basic | Open API - Basic | General |  |
+
+[block 319]
+| D63 | label_or_note | Open | Open | General |  |
+
+[block 320]
+| E63 | label_or_note | NVIDIA | NVIDIA | General |  |
+
+[block 321]
+| F63 | label_or_note | Nemotron 3 Nano | Nemotron 3 Nano | General |  |
+
+[block 322]
+| G63 | formula | ='Infra TCO'!K44 | 0 | "$"#,##0 | `'Infra TCO'!K44` |
+
+[block 323]
+| H63 | formula | ='Infra TCO'!K52 | 0 | "$"#,##0 | `'Infra TCO'!K52` |
+
+[block 324]
+| I63 | formula | ='Infra TCO'!K61 | 0 | "$"#,##0 | `'Infra TCO'!K61` |
+
+[block 325]
+| B64 | label_or_note | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | General |  |
+
+[block 326]
+| C64 | label_or_note | Open API - Balanced  | Open API - Balanced  | General |  |
+
+[block 327]
+| D64 | label_or_note | Open | Open | General |  |
+
+[block 328]
+| E64 | label_or_note | DeepSeek | DeepSeek | General |  |
+
+[block 329]
+| F64 | label_or_note | DeepSeek‑V4‑Flash | DeepSeek‑V4‑Flash | General |  |
+
+[block 330]
+| G64 | formula | ='Infra TCO'!L44 | 0 | "$"#,##0 | `'Infra TCO'!L44` |
+
+[block 331]
+| H64 | formula | ='Infra TCO'!L52 | 0 | "$"#,##0 | `'Infra TCO'!L52` |
+
+[block 332]
+| I64 | formula | ='Infra TCO'!L61 | 0 | "$"#,##0 | `'Infra TCO'!L61` |
+
+[block 333]
+| B65 | label_or_note | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | Data Analysis (Data summarization, spreadsheet/table analysis, document extraction & scanning, Image analysis (Vision), etc) | General |  |
+
+[block 334]
+| C65 | label_or_note | Open API - Flagship | Open API - Flagship | General |  |
+
+[block 335]
+| D65 | label_or_note | Open | Open | General |  |
+
+[block 336]
+| E65 | label_or_note | DeepSeek | DeepSeek | General |  |
+
+[block 337]
+| F65 | label_or_note | DeepSeek‑V4‑Pro | DeepSeek‑V4‑Pro | General |  |
+
+[block 338]
+| G65 | formula | ='Infra TCO'!M44 | 0 | "$"#,##0 | `'Infra TCO'!M44` |
+
+[block 339]
+| H65 | formula | ='Infra TCO'!M52 | 0 | "$"#,##0 | `'Infra TCO'!M52` |
+
+[block 340]
+| I65 | formula | ='Infra TCO'!M61 | 1280664.0000000002 | "$"#,##0 | `'Infra TCO'!M61` |
+
+[block 341]
+| B66 | label_or_note | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | General |  |
+
+[block 342]
+| C66 | label_or_note | On Premise | On Premise | General |  |
+
+[block 343]
+| D66 | label_or_note | Open | Open | General |  |
+
+[block 344]
+| E66 | label_or_note | Own | Own | General |  |
+
+[block 345]
+| F66 | label_or_note | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | General |  |
+
+[block 346]
+| G66 | formula | ='Infra TCO'!C10 | 581000 | "$"#,##0 | `'Infra TCO'!C10` |
+
+[block 347]
+| H66 | formula | ='Infra TCO'!C16 | 940000 | "$"#,##0 | `'Infra TCO'!C16` |
+
+[block 348]
+| I66 | formula | ='Infra TCO'!C22 | 3062000 | "$"#,##0 | `'Infra TCO'!C22` |
+
+[block 349]
+| B67 | label_or_note | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | General |  |
+
+[block 350]
+| C67 | label_or_note | Hyperscalers Cloud | Hyperscalers Cloud | General |  |
+
+[block 351]
+| D67 | label_or_note | Open | Open | General |  |
+
+[block 352]
+| E67 | label_or_note | AWS, Azure | AWS, Azure | General |  |
+
+[block 353]
+| F67 | label_or_note | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | General |  |
+
+[block 354]
+| G67 | formula | ='Infra TCO'!D10 | 359857.2 | "$"#,##0 | `'Infra TCO'!D10` |
+
+[block 355]
+| H67 | formula | ='Infra TCO'!D16 | 3238714.8000000003 | "$"#,##0 | `'Infra TCO'!D16` |
+
+[block 356]
+| I67 | formula | ='Infra TCO'!D22 | 7916858.4 | "$"#,##0 | `'Infra TCO'!D22` |
+
+[block 357]
+| B68 | label_or_note | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | General |  |
+
+[block 358]
+| C68 | label_or_note | NeoCloud  | NeoCloud  | General |  |
+
+[block 359]
+| D68 | label_or_note | Open | Open | General |  |
+
+[block 360]
+| E68 | label_or_note | CoreWare, Llama | CoreWare, Llama | General |  |
+
+[block 361]
+| F68 | label_or_note | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | General |  |
+
+[block 362]
+| G68 | formula | ='Infra TCO'!E10 | 78573.59999999999 | "$"#,##0 | `'Infra TCO'!E10` |
+
+[block 363]
+| H68 | formula | ='Infra TCO'!E16 | 637812 | "$"#,##0 | `'Infra TCO'!E16` |
+
+[block 364]
+| I68 | formula | ='Infra TCO'!E22 | 2435364 | "$"#,##0 | `'Infra TCO'!E22` |
+
+[block 365]
+| B69 | label_or_note | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | General |  |
+
+[block 366]
+| C69 | label_or_note | Closed API - Basic | Closed API - Basic | General |  |
+
+[block 367]
+| D69 | label_or_note | Closed | Closed | General |  |
+
+[block 368]
+| E69 | label_or_note | Anthropic, Open AI | Anthropic, Open AI | General |  |
+
+[block 369]
+| F69 | label_or_note | Claude Haiku 4.5 | Claude Haiku 4.5 | General |  |
+
+[block 370]
+| G69 | formula | ='Infra TCO'!H45 | - | "$"#,##0 | `'Infra TCO'!H45` |
+
+[block 371]
+| H69 | formula | ='Infra TCO'!H53 | - | "$"#,##0 | `'Infra TCO'!H53` |
+
+[block 372]
+| I69 | formula | ='Infra TCO'!H62 | - | "$"#,##0 | `'Infra TCO'!H62` |
+
+[block 373]
+| B70 | label_or_note | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | General |  |
+
+[block 374]
+| C70 | label_or_note | Closed API - Balanced  | Closed API - Balanced  | General |  |
+
+[block 375]
+| D70 | label_or_note | Closed | Closed | General |  |
+
+[block 376]
+| E70 | label_or_note | Anthropic, Open AI | Anthropic, Open AI | General |  |
+
+[block 377]
+| F70 | label_or_note | Claude Sonnet 4.6 | Claude Sonnet 4.6 | General |  |
+
+[block 378]
+| G70 | formula | ='Infra TCO'!I45 | 307929.60000000003 | "$"#,##0 | `'Infra TCO'!I45` |
+
+[block 379]
+| H70 | formula | ='Infra TCO'!I53 | 1539648 | "$"#,##0 | `'Infra TCO'!I53` |
+
+[block 380]
+| I70 | formula | ='Infra TCO'!I62 | 4618944 | "$"#,##0 | `'Infra TCO'!I62` |
+
+[block 381]
+| B71 | label_or_note | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | General |  |
+
+[block 382]
+| C71 | label_or_note | Closed API - Flagship | Closed API - Flagship | General |  |
+
+[block 383]
+| D71 | label_or_note | Closed | Closed | General |  |
+
+[block 384]
+| E71 | label_or_note | Anthropic, Open AI | Anthropic, Open AI | General |  |
+
+[block 385]
+| F71 | label_or_note | Claude Opus 4.8 | Claude Opus 4.8 | General |  |
+
+[block 386]
+| G71 | formula | ='Infra TCO'!J45 | 0 | "$"#,##0 | `'Infra TCO'!J45` |
+
+[block 387]
+| H71 | formula | ='Infra TCO'!J53 | 0 | "$"#,##0 | `'Infra TCO'!J53` |
+
+[block 388]
+| I71 | formula | ='Infra TCO'!J62 | 0 | "$"#,##0 | `'Infra TCO'!J62` |
+
+[block 389]
+| B72 | label_or_note | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | General |  |
+
+[block 390]
+| C72 | label_or_note | Open API - Basic | Open API - Basic | General |  |
+
+[block 391]
+| D72 | label_or_note | Open | Open | General |  |
+
+[block 392]
+| E72 | label_or_note | NVIDIA | NVIDIA | General |  |
+
+[block 393]
+| F72 | label_or_note | Nemotron 3 Nano | Nemotron 3 Nano | General |  |
+
+[block 394]
+| G72 | formula | ='Infra TCO'!K45 | 0 | "$"#,##0 | `'Infra TCO'!K45` |
+
+[block 395]
+| H72 | formula | ='Infra TCO'!K53 | 0 | "$"#,##0 | `'Infra TCO'!K53` |
+
+[block 396]
+| I72 | formula | ='Infra TCO'!K62 | 0 | "$"#,##0 | `'Infra TCO'!K62` |
+
+[block 397]
+| B73 | label_or_note | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | General |  |
+
+[block 398]
+| C73 | label_or_note | Open API - Balanced  | Open API - Balanced  | General |  |
+
+[block 399]
+| D73 | label_or_note | Open | Open | General |  |
+
+[block 400]
+| E73 | label_or_note | DeepSeek | DeepSeek | General |  |
+
+[block 401]
+| F73 | label_or_note | DeepSeek‑V4‑Flash | DeepSeek‑V4‑Flash | General |  |
+
+[block 402]
+| G73 | formula | ='Infra TCO'!L45 | 0 | "$"#,##0 | `'Infra TCO'!L45` |
+
+[block 403]
+| H73 | formula | ='Infra TCO'!L53 | 0 | "$"#,##0 | `'Infra TCO'!L53` |
+
+[block 404]
+| I73 | formula | ='Infra TCO'!L62 | 0 | "$"#,##0 | `'Infra TCO'!L62` |
+
+[block 405]
+| B74 | label_or_note | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | Research & Decision (Report generation, market research, brainstorming, long-form reasoning, synthesis of multiple sources) | General |  |
+
+[block 406]
+| C74 | label_or_note | Open API - Flagship | Open API - Flagship | General |  |
+
+[block 407]
+| D74 | label_or_note | Open | Open | General |  |
+
+[block 408]
+| E74 | label_or_note | DeepSeek | DeepSeek | General |  |
+
+[block 409]
+| F74 | label_or_note | DeepSeek‑V4‑Pro | DeepSeek‑V4‑Pro | General |  |
+
+[block 410]
+| G74 | formula | ='Infra TCO'!M45 | 0 | "$"#,##0 | `'Infra TCO'!M45` |
+
+[block 411]
+| H74 | formula | ='Infra TCO'!M53 | 0 | "$"#,##0 | `'Infra TCO'!M53` |
+
+[block 412]
+| I74 | formula | ='Infra TCO'!M62 | 2566080 | "$"#,##0 | `'Infra TCO'!M62` |
+
+[block 413]
+| B75 | label_or_note | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | General |  |
+
+[block 414]
+| C75 | label_or_note | On Premise | On Premise | General |  |
+
+[block 415]
+| D75 | label_or_note | Open | Open | General |  |
+
+[block 416]
+| E75 | label_or_note | Own | Own | General |  |
+
+[block 417]
+| F75 | label_or_note | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | General |  |
+
+[block 418]
+| G75 | formula | ='Infra TCO'!C11 | 581000 | "$"#,##0 | `'Infra TCO'!C11` |
+
+[block 419]
+| H75 | formula | ='Infra TCO'!C17 | 940000 | "$"#,##0 | `'Infra TCO'!C17` |
+
+[block 420]
+| I75 | formula | ='Infra TCO'!C23 | 3062000 | "$"#,##0 | `'Infra TCO'!C23` |
+
+[block 421]
+| B76 | label_or_note | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | General |  |
+
+[block 422]
+| C76 | label_or_note | Hyperscalers Cloud | Hyperscalers Cloud | General |  |
+
+[block 423]
+| D76 | label_or_note | Open | Open | General |  |
+
+[block 424]
+| E76 | label_or_note | AWS, Azure | AWS, Azure | General |  |
+
+[block 425]
+| F76 | label_or_note | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | General |  |
+
+[block 426]
+| G76 | formula | ='Infra TCO'!D11 | 359857.2 | "$"#,##0 | `'Infra TCO'!D11` |
+
+[block 427]
+| H76 | formula | ='Infra TCO'!D17 | 3238714.8000000003 | "$"#,##0 | `'Infra TCO'!D17` |
+
+[block 428]
+| I76 | formula | ='Infra TCO'!D23 | 7916858.4 | "$"#,##0 | `'Infra TCO'!D23` |
+
+[block 429]
+| B77 | label_or_note | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | General |  |
+
+[block 430]
+| C77 | label_or_note | NeoCloud  | NeoCloud  | General |  |
+
+[block 431]
+| D77 | label_or_note | Open | Open | General |  |
+
+[block 432]
+| E77 | label_or_note | CoreWare, Llama | CoreWare, Llama | General |  |
+
+[block 433]
+| F77 | label_or_note | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | General |  |
+
+[block 434]
+| G77 | formula | ='Infra TCO'!E11 | 78573.59999999999 | "$"#,##0 | `'Infra TCO'!E11` |
+
+[block 435]
+| H77 | formula | ='Infra TCO'!E17 | 637812 | "$"#,##0 | `'Infra TCO'!E17` |
+
+[block 436]
+| I77 | formula | ='Infra TCO'!E23 | 2435364 | "$"#,##0 | `'Infra TCO'!E23` |
+
+[block 437]
+| B78 | label_or_note | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | General |  |
+
+[block 438]
+| C78 | label_or_note | Closed API - Basic | Closed API - Basic | General |  |
+
+[block 439]
+| D78 | label_or_note | Closed | Closed | General |  |
+
+[block 440]
+| E78 | label_or_note | Anthropic, Open AI | Anthropic, Open AI | General |  |
+
+[block 441]
+| F78 | label_or_note | Claude Haiku 4.5 | Claude Haiku 4.5 | General |  |
+
+[block 442]
+| G78 | formula | ='Infra TCO'!H46 | - | "$"#,##0 | `'Infra TCO'!H46` |
+
+[block 443]
+| H78 | formula | ='Infra TCO'!H54 | - | "$"#,##0 | `'Infra TCO'!H54` |
+
+[block 444]
+| I78 | formula | ='Infra TCO'!H63 | - | "$"#,##0 | `'Infra TCO'!H63` |
+
+[block 445]
+| B79 | label_or_note | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | General |  |
+
+[block 446]
+| C79 | label_or_note | Closed API - Balanced Performance  | Closed API - Balanced Performance  | General |  |
+
+[block 447]
+| D79 | label_or_note | Closed | Closed | General |  |
+
+[block 448]
+| E79 | label_or_note | Anthropic, Open AI | Anthropic, Open AI | General |  |
+
+[block 449]
+| F79 | label_or_note | Claude Sonnet 4.6 | Claude Sonnet 4.6 | General |  |
+
+[block 450]
+| G79 | formula | ='Infra TCO'!I46 | - | "$"#,##0 | `'Infra TCO'!I46` |
+
+[block 451]
+| H79 | formula | ='Infra TCO'!I54 | - | "$"#,##0 | `'Infra TCO'!I54` |
+
+[block 452]
+| I79 | formula | ='Infra TCO'!I63 | - | "$"#,##0 | `'Infra TCO'!I63` |
+
+[block 453]
+| B80 | label_or_note | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | General |  |
+
+[block 454]
+| C80 | label_or_note | Closed API - Flagship | Closed API - Flagship | General |  |
+
+[block 455]
+| D80 | label_or_note | Closed | Closed | General |  |
+
+[block 456]
+| E80 | label_or_note | Anthropic, Open AI | Anthropic, Open AI | General |  |
+
+[block 457]
+| F80 | label_or_note | Claude Opus 4.8 | Claude Opus 4.8 | General |  |
+
+[block 458]
+| G80 | formula | ='Infra TCO'!J46 | 0 | "$"#,##0 | `'Infra TCO'!J46` |
+
+[block 459]
+| H80 | formula | ='Infra TCO'!J54 | 0 | "$"#,##0 | `'Infra TCO'!J54` |
+
+[block 460]
+| I80 | formula | ='Infra TCO'!J63 | 0 | "$"#,##0 | `'Infra TCO'!J63` |
+
+[block 461]
+| B81 | label_or_note | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | General |  |
+
+[block 462]
+| C81 | label_or_note | Open API - Basic | Open API - Basic | General |  |
+
+[block 463]
+| D81 | label_or_note | Open | Open | General |  |
+
+[block 464]
+| E81 | label_or_note | NVIDIA | NVIDIA | General |  |
+
+[block 465]
+| F81 | label_or_note | Nemotron 3 Nano | Nemotron 3 Nano | General |  |
+
+[block 466]
+| G81 | formula | ='Infra TCO'!K46 | 0 | "$"#,##0 | `'Infra TCO'!K46` |
+
+[block 467]
+| H81 | formula | ='Infra TCO'!K54 | 0 | "$"#,##0 | `'Infra TCO'!K54` |
+
+[block 468]
+| I81 | formula | ='Infra TCO'!K63 | 0 | "$"#,##0 | `'Infra TCO'!K63` |
+
+[block 469]
+| B82 | label_or_note | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | General |  |
+
+[block 470]
+| C82 | label_or_note | Open API - Balanced Performance  | Open API - Balanced Performance  | General |  |
+
+[block 471]
+| D82 | label_or_note | Open | Open | General |  |
+
+[block 472]
+| E82 | label_or_note | DeepSeek | DeepSeek | General |  |
+
+[block 473]
+| F82 | label_or_note | DeepSeek‑V4‑Flash | DeepSeek‑V4‑Flash | General |  |
+
+[block 474]
+| G82 | formula | ='Infra TCO'!L46 | 0 | "$"#,##0 | `'Infra TCO'!L46` |
+
+[block 475]
+| H82 | formula | ='Infra TCO'!L54 | 0 | "$"#,##0 | `'Infra TCO'!L54` |
+
+[block 476]
+| I82 | formula | ='Infra TCO'!L63 | 0 | "$"#,##0 | `'Infra TCO'!L63` |
+
+[block 477]
+| B83 | label_or_note | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | Agentic Automation (Code generation, code review, debugging, test creation, autonomous workflows, multi-step agentic execution) | General |  |
+
+[block 478]
+| C83 | label_or_note | Open API - Flagship | Open API - Flagship | General |  |
+
+[block 479]
+| D83 | label_or_note | Open | Open | General |  |
+
+[block 480]
+| E83 | label_or_note | DeepSeek | DeepSeek | General |  |
+
+[block 481]
+| F83 | label_or_note | DeepSeek‑V4‑Pro | DeepSeek‑V4‑Pro | General |  |
+
+[block 482]
+| G83 | formula | ='Infra TCO'!M46 | 0 | "$"#,##0 | `'Infra TCO'!M46` |
+
+[block 483]
+| H83 | formula | ='Infra TCO'!M54 | 0 | "$"#,##0 | `'Infra TCO'!M54` |
+
+[block 484]
+| I83 | formula | ='Infra TCO'!M63 | 534600 | "$"#,##0 | `'Infra TCO'!M63` |
+
+[block 485]
+| B84 | label_or_note | All Use Cases | All Use Cases | General |  |
+
+[block 486]
+| C84 | label_or_note | On Premise | On Premise | General |  |
+
+[block 487]
+| D84 | label_or_note | Open | Open | General |  |
+
+[block 488]
+| E84 | label_or_note | Own | Own | General |  |
+
+[block 489]
+| F84 | label_or_note | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | General |  |
+
+[block 490]
+| G84 | formula | =G75 | 581000 | "$"#,##0 | `G75` |
+
+[block 491]
+| H84 | formula | =H75 | 940000 | "$"#,##0 | `H75` |
+
+[block 492]
+| I84 | formula | =I75 | 3062000 | "$"#,##0 | `I75` |
+
+[block 493]
+| B85 | label_or_note | All Use Cases | All Use Cases | General |  |
+
+[block 494]
+| C85 | label_or_note | Hyperscalers Cloud | Hyperscalers Cloud | General |  |
+
+[block 495]
+| D85 | label_or_note | Open | Open | General |  |
+
+[block 496]
+| E85 | label_or_note | AWS, Azure | AWS, Azure | General |  |
+
+[block 497]
+| F85 | label_or_note | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | General |  |
+
+[block 498]
+| G85 | formula | =G76 | 359857.2 | "$"#,##0 | `G76` |
+
+[block 499]
+| H85 | formula | =H76 | 3238714.8000000003 | "$"#,##0 | `H76` |
+
+[block 500]
+| I85 | formula | =I76 | 7916858.4 | "$"#,##0 | `I76` |
+
+[block 501]
+| B86 | label_or_note | All Use Cases | All Use Cases | General |  |
+
+[block 502]
+| C86 | label_or_note | NeoCloud  | NeoCloud  | General |  |
+
+[block 503]
+| D86 | label_or_note | Open | Open | General |  |
+
+[block 504]
+| E86 | label_or_note | CoreWare, Llama | CoreWare, Llama | General |  |
+
+[block 505]
+| F86 | label_or_note | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | Nemotron 3 Super, Llama 4 Scout, qwen3.6 | General |  |
+
+[block 506]
+| G86 | formula | =G77 | 78573.59999999999 | "$"#,##0 | `G77` |
+
+[block 507]
+| H86 | formula | =H77 | 637812 | "$"#,##0 | `H77` |
+
+[block 508]
+| I86 | formula | =I77 | 2435364 | "$"#,##0 | `I77` |
+
+[block 509]
+| B87 | label_or_note | All Use Cases | All Use Cases | General |  |
+
+[block 510]
+| C87 | label_or_note | Closed API - Basic + Balanced + Flagship | Closed API - Basic + Balanced + Flagship | General |  |
+
+[block 511]
+| D87 | label_or_note | Closed | Closed | General |  |
+
+[block 512]
+| E87 | label_or_note | Anthropic, Open AI | Anthropic, Open AI | General |  |
+
+[block 513]
+| F87 | label_or_note | Claude Haiku 4.5 | Claude Haiku 4.5 | General |  |
+
+[block 514]
+| G87 | formula | ='Infra TCO'!F12 | 451503.3600000001 | "$"#,##0 | `'Infra TCO'!F12` |
+
+[block 515]
+| H87 | formula | ='Infra TCO'!F18 | 2709020.16 | "$"#,##0 | `'Infra TCO'!F18` |
+
+[block 516]
+| I87 | formula | ='Infra TCO'!F24 | 9481570.56 | "$"#,##0 | `'Infra TCO'!F24` |
+
+[block 517]
+| B88 | label_or_note | All Use Cases | All Use Cases | General |  |
+
+[block 518]
+| C88 | label_or_note | Closed API - Balanced + Flagship  | Closed API - Balanced + Flagship  | General |  |
+
+[block 519]
+| D88 | label_or_note | Closed | Closed | General |  |
+
+[block 520]
+| E88 | label_or_note | Anthropic, Open AI | Anthropic, Open AI | General |  |
+
+[block 521]
+| F88 | label_or_note | Claude Sonnet 4.6 | Claude Sonnet 4.6 | General |  |
+
+[block 522]
+| G88 | formula | ='Infra TCO'!G12 | 738650.8800000001 | "$"#,##0 | `'Infra TCO'!G12` |
+
+[block 523]
+| H88 | formula | ='Infra TCO'!G18 | 4431905.280000001 | "$"#,##0 | `'Infra TCO'!G18` |
+
+[block 524]
+| I88 | formula | ='Infra TCO'!G24 | 15511668.480000002 | "$"#,##0 | `'Infra TCO'!G24` |
+
+[block 525]
+| B89 | label_or_note | All Use Cases | All Use Cases | General |  |
+
+[block 526]
+| C89 | label_or_note | Closed API - Only Flagship | Closed API - Only Flagship | General |  |
+
+[block 527]
+| D89 | label_or_note | Closed | Closed | General |  |
+
+[block 528]
+| E89 | label_or_note | Anthropic, Open AI | Anthropic, Open AI | General |  |
+
+[block 529]
+| F89 | label_or_note | Claude Opus 4.8 | Claude Opus 4.8 | General |  |
+
+[block 530]
+| G89 | formula | ='Infra TCO'!H12 | 473932.8000000001 | "$"#,##0 | `'Infra TCO'!H12` |
+
+[block 531]
+| H89 | formula | ='Infra TCO'!H18 | 473932.8000000001 | "$"#,##0 | `'Infra TCO'!H18` |
+
+[block 532]
+| I89 | formula | ='Infra TCO'!H24 | 473932.8000000001 | "$"#,##0 | `'Infra TCO'!H24` |
+
+[block 533]
+| B90 | label_or_note | All Use Cases | All Use Cases | General |  |
+
+[block 534]
+| C90 | label_or_note | Open API - Basic + Balanced + Flagship | Open API - Basic + Balanced + Flagship | General |  |
+
+[block 535]
+| D90 | label_or_note | Open | Open | General |  |
+
+[block 536]
+| E90 | label_or_note | NVIDIA | NVIDIA | General |  |
+
+[block 537]
+| F90 | label_or_note | Nemotron 3 Nano | Nemotron 3 Nano | General |  |
+
+[block 538]
+| G90 | formula | ='Infra TCO'!I12 | 4460.544000000002 | "$"#,##0 | `'Infra TCO'!I12` |
+
+[block 539]
+| H90 | formula | ='Infra TCO'!I18 | 4460.544000000002 | "$"#,##0 | `'Infra TCO'!I18` |
+
+[block 540]
+| I90 | formula | ='Infra TCO'!I24 | 539060.544 | "$"#,##0 | `'Infra TCO'!I24` |
+
+[block 541]
+| B91 | label_or_note | All Use Cases | All Use Cases | General |  |
+
+[block 542]
+| C91 | label_or_note | Open API - Balanced + Flagship  | Open API - Balanced + Flagship  | General |  |
+
+[block 543]
+| D91 | label_or_note | Open | Open | General |  |
+
+[block 544]
+| E91 | label_or_note | DeepSeek | DeepSeek | General |  |
+
+[block 545]
+| F91 | label_or_note | DeepSeek‑V4‑Flash | DeepSeek‑V4‑Flash | General |  |
+
+[block 546]
+| G91 | formula | ='Infra TCO'!J12 | 15890.688000000002 | "$"#,##0 | `'Infra TCO'!J12` |
+
+[block 547]
+| H91 | formula | ='Infra TCO'!J18 | 15890.688000000002 | "$"#,##0 | `'Infra TCO'!J18` |
+
+[block 548]
+| I91 | formula | ='Infra TCO'!J24 | 550490.688 | "$"#,##0 | `'Infra TCO'!J24` |
+
+[block 549]
+| B92 | label_or_note | All Use Cases | All Use Cases | General |  |
+
+[block 550]
+| C92 | label_or_note | Open API - Only Flagship | Open API - Only Flagship | General |  |
+
+[block 551]
+| D92 | label_or_note | Open | Open | General |  |
+
+[block 552]
+| E92 | label_or_note | DeepSeek | DeepSeek | General |  |
+
+[block 553]
+| F92 | label_or_note | DeepSeek‑V4‑Pro | DeepSeek‑V4‑Pro | General |  |
+
+[block 554]
+| G92 | formula | ='Infra TCO'!K12 | 111513.60000000003 | "$"#,##0 | `'Infra TCO'!K12` |
+
+[block 555]
+| H92 | formula | ='Infra TCO'!K18 | 111513.60000000003 | "$"#,##0 | `'Infra TCO'!K18` |
+
+[block 556]
+| I92 | formula | ='Infra TCO'!K24 | 6165561.600000001 | "$"#,##0 | `'Infra TCO'!K24` |
+
+[block 558]
+## 4. Formula Ledger
+
+[block 560]
+| Output Cell | Formula | Cached Value | Dependencies |
+
+[block 561]
+|---|---|---:|---|
+
+[block 562]
+| D6 | ='Calculation - AI Tokenomics Sum'!F52 | 121.77792000000002 | `'Calculation - AI Tokenomics Sum'!F52` |
+
+[block 563]
+| E6 | =D6/12 | 10.148160000000003 | `D6` |
+
+[block 564]
+| D7 | ='Calculation - AI Tokenomics Sum'!F60 | 627.8976000000001 | `'Calculation - AI Tokenomics Sum'!F60` |
+
+[block 565]
+| E7 | =D7/12 | 52.32480000000001 | `D7` |
+
+[block 566]
+| D8 | ='Calculation - AI Tokenomics Sum'!F68 | 1883.6928000000003 | `'Calculation - AI Tokenomics Sum'!F68` |
+
+[block 567]
+| E8 | =D8/12 | 156.97440000000003 | `D8` |
+
+[block 568]
+| G48 | ='Infra TCO'!C8 | 581000 | `'Infra TCO'!C8` |
+
+[block 569]
+| H48 | ='Infra TCO'!C14 | 940000 | `'Infra TCO'!C14` |
+
+[block 570]
+| I48 | ='Infra TCO'!C20 | 3062000 | `'Infra TCO'!C20` |
+
+[block 571]
+| G49 | ='Infra TCO'!D8 | 359857.2 | `'Infra TCO'!D8` |
+
+[block 572]
+| H49 | ='Infra TCO'!D14 | 3238714.8000000003 | `'Infra TCO'!D14` |
+
+[block 573]
+| I49 | ='Infra TCO'!D20 | 7916858.4 | `'Infra TCO'!D20` |
+
+[block 574]
+| G50 | ='Infra TCO'!E8 | 78573.59999999999 | `'Infra TCO'!E8` |
+
+[block 575]
+| H50 | ='Infra TCO'!E14 | 637812 | `'Infra TCO'!E14` |
+
+[block 576]
+| I50 | ='Infra TCO'!E20 | 2435364 | `'Infra TCO'!E20` |
+
+[block 577]
+| G51 | ='Infra TCO'!H43 | 94786.56000000003 | `'Infra TCO'!H43` |
+
+[block 578]
+| H51 | ='Infra TCO'!H51 | 473932.80000000005 | `'Infra TCO'!H51` |
+
+[block 579]
+| I51 | ='Infra TCO'!H60 | 1421798.4000000001 | `'Infra TCO'!H60` |
+
+[block 580]
+| G52 | ='Infra TCO'!I43 | 284359.68000000005 | `'Infra TCO'!I43` |
+
+[block 581]
+| H52 | ='Infra TCO'!I51 | 1421798.4000000001 | `'Infra TCO'!I51` |
+
+[block 582]
+| I52 | ='Infra TCO'!I60 | 4265395.200000001 | `'Infra TCO'!I60` |
+
+[block 583]
+| G53 | ='Infra TCO'!J43 | 473932.8000000001 | `'Infra TCO'!J43` |
+
+[block 584]
+| H53 | ='Infra TCO'!J51 | 0 | `'Infra TCO'!J51` |
+
+[block 585]
+| I53 | ='Infra TCO'!J60 | 0 | `'Infra TCO'!J60` |
+
+[block 586]
+| G54 | ='Infra TCO'!K43 | 4460.544000000002 | `'Infra TCO'!K43` |
+
+[block 587]
+| H54 | ='Infra TCO'!K51 | 0 | `'Infra TCO'!K51` |
+
+[block 588]
+| I54 | ='Infra TCO'!K60 | 0 | `'Infra TCO'!K60` |
+
+[block 589]
+| G55 | ='Infra TCO'!L43 | 15890.688000000002 | `'Infra TCO'!L43` |
+
+[block 590]
+| H55 | ='Infra TCO'!L51 | 0 | `'Infra TCO'!L51` |
+
+[block 591]
+| I55 | ='Infra TCO'!L60 | 0 | `'Infra TCO'!L60` |
+
+[block 592]
+| G56 | ='Infra TCO'!M43 | 111513.60000000003 | `'Infra TCO'!M43` |
+
+[block 593]
+| H56 | ='Infra TCO'!M51 | 0 | `'Infra TCO'!M51` |
+
+[block 594]
+| I56 | ='Infra TCO'!M60 | 1672704.0000000002 | `'Infra TCO'!M60` |
+
+[block 595]
+| G57 | ='Infra TCO'!C9 | 581000 | `'Infra TCO'!C9` |
+
+[block 596]
+| H57 | ='Infra TCO'!C15 | 940000 | `'Infra TCO'!C15` |
+
+[block 597]
+| I57 | ='Infra TCO'!C21 | 3062000 | `'Infra TCO'!C21` |
+
+[block 598]
+| G58 | =-'Infra TCO'!D9 | -359857.2 | `'Infra TCO'!D9` |
+
+[block 599]
+| H58 | ='Infra TCO'!D15 | 3238714.8000000003 | `'Infra TCO'!D15` |
+
+[block 600]
+| I58 | ='Infra TCO'!D21 | 7916858.4 | `'Infra TCO'!D21` |
+
+[block 601]
+| G59 | ='Infra TCO'!E9 | 78573.59999999999 | `'Infra TCO'!E9` |
+
+[block 602]
+| H59 | ='Infra TCO'!E15 | 637812 | `'Infra TCO'!E15` |
+
+[block 603]
+| I59 | ='Infra TCO'!E21 | 2435364 | `'Infra TCO'!E21` |
+
+[block 604]
+| G60 | ='Infra TCO'!H44 | 48787.20000000001 | `'Infra TCO'!H44` |
+
+[block 605]
+| H60 | ='Infra TCO'!H52 | 243936.00000000006 | `'Infra TCO'!H52` |
+
+[block 606]
+| I60 | ='Infra TCO'!H61 | 731808.0000000002 | `'Infra TCO'!H61` |
+
+[block 607]
+| G61 | ='Infra TCO'!I44 | 146361.60000000003 | `'Infra TCO'!I44` |
+
+[block 608]
+| H61 | ='Infra TCO'!I52 | 731808.0000000002 | `'Infra TCO'!I52` |
+
+[block 609]
+| I61 | ='Infra TCO'!I61 | 2195424.000000001 | `'Infra TCO'!I61` |
+
+[block 610]
+| G62 | ='Infra TCO'!J44 | 0 | `'Infra TCO'!J44` |
+
+[block 611]
+| H62 | ='Infra TCO'!J52 | 0 | `'Infra TCO'!J52` |
+
+[block 612]
+| I62 | ='Infra TCO'!J61 | 0 | `'Infra TCO'!J61` |
+
+[block 613]
+| G63 | ='Infra TCO'!K44 | 0 | `'Infra TCO'!K44` |
+
+[block 614]
+| H63 | ='Infra TCO'!K52 | 0 | `'Infra TCO'!K52` |
+
+[block 615]
+| I63 | ='Infra TCO'!K61 | 0 | `'Infra TCO'!K61` |
+
+[block 616]
+| G64 | ='Infra TCO'!L44 | 0 | `'Infra TCO'!L44` |
+
+[block 617]
+| H64 | ='Infra TCO'!L52 | 0 | `'Infra TCO'!L52` |
+
+[block 618]
+| I64 | ='Infra TCO'!L61 | 0 | `'Infra TCO'!L61` |
+
+[block 619]
+| G65 | ='Infra TCO'!M44 | 0 | `'Infra TCO'!M44` |
+
+[block 620]
+| H65 | ='Infra TCO'!M52 | 0 | `'Infra TCO'!M52` |
+
+[block 621]
+| I65 | ='Infra TCO'!M61 | 1280664.0000000002 | `'Infra TCO'!M61` |
+
+[block 622]
+| G66 | ='Infra TCO'!C10 | 581000 | `'Infra TCO'!C10` |
+
+[block 623]
+| H66 | ='Infra TCO'!C16 | 940000 | `'Infra TCO'!C16` |
+
+[block 624]
+| I66 | ='Infra TCO'!C22 | 3062000 | `'Infra TCO'!C22` |
+
+[block 625]
+| G67 | ='Infra TCO'!D10 | 359857.2 | `'Infra TCO'!D10` |
+
+[block 626]
+| H67 | ='Infra TCO'!D16 | 3238714.8000000003 | `'Infra TCO'!D16` |
+
+[block 627]
+| I67 | ='Infra TCO'!D22 | 7916858.4 | `'Infra TCO'!D22` |
+
+[block 628]
+| G68 | ='Infra TCO'!E10 | 78573.59999999999 | `'Infra TCO'!E10` |
+
+[block 629]
+| H68 | ='Infra TCO'!E16 | 637812 | `'Infra TCO'!E16` |
+
+[block 630]
+| I68 | ='Infra TCO'!E22 | 2435364 | `'Infra TCO'!E22` |
+
+[block 631]
+| G69 | ='Infra TCO'!H45 | - | `'Infra TCO'!H45` |
+
+[block 632]
+| H69 | ='Infra TCO'!H53 | - | `'Infra TCO'!H53` |
+
+[block 633]
+| I69 | ='Infra TCO'!H62 | - | `'Infra TCO'!H62` |
+
+[block 634]
+| G70 | ='Infra TCO'!I45 | 307929.60000000003 | `'Infra TCO'!I45` |
+
+[block 635]
+| H70 | ='Infra TCO'!I53 | 1539648 | `'Infra TCO'!I53` |
+
+[block 636]
+| I70 | ='Infra TCO'!I62 | 4618944 | `'Infra TCO'!I62` |
+
+[block 637]
+| G71 | ='Infra TCO'!J45 | 0 | `'Infra TCO'!J45` |
+
+[block 638]
+| H71 | ='Infra TCO'!J53 | 0 | `'Infra TCO'!J53` |
+
+[block 639]
+| I71 | ='Infra TCO'!J62 | 0 | `'Infra TCO'!J62` |
+
+[block 640]
+| G72 | ='Infra TCO'!K45 | 0 | `'Infra TCO'!K45` |
+
+[block 641]
+| H72 | ='Infra TCO'!K53 | 0 | `'Infra TCO'!K53` |
+
+[block 642]
+| I72 | ='Infra TCO'!K62 | 0 | `'Infra TCO'!K62` |
+
+[block 643]
+| G73 | ='Infra TCO'!L45 | 0 | `'Infra TCO'!L45` |
+
+[block 644]
+| H73 | ='Infra TCO'!L53 | 0 | `'Infra TCO'!L53` |
+
+[block 645]
+| I73 | ='Infra TCO'!L62 | 0 | `'Infra TCO'!L62` |
+
+[block 646]
+| G74 | ='Infra TCO'!M45 | 0 | `'Infra TCO'!M45` |
+
+[block 647]
+| H74 | ='Infra TCO'!M53 | 0 | `'Infra TCO'!M53` |
+
+[block 648]
+| I74 | ='Infra TCO'!M62 | 2566080 | `'Infra TCO'!M62` |
+
+[block 649]
+| G75 | ='Infra TCO'!C11 | 581000 | `'Infra TCO'!C11` |
+
+[block 650]
+| H75 | ='Infra TCO'!C17 | 940000 | `'Infra TCO'!C17` |
+
+[block 651]
+| I75 | ='Infra TCO'!C23 | 3062000 | `'Infra TCO'!C23` |
+
+[block 652]
+| G76 | ='Infra TCO'!D11 | 359857.2 | `'Infra TCO'!D11` |
+
+[block 653]
+| H76 | ='Infra TCO'!D17 | 3238714.8000000003 | `'Infra TCO'!D17` |
+
+[block 654]
+| I76 | ='Infra TCO'!D23 | 7916858.4 | `'Infra TCO'!D23` |
+
+[block 655]
+| G77 | ='Infra TCO'!E11 | 78573.59999999999 | `'Infra TCO'!E11` |
+
+[block 656]
+| H77 | ='Infra TCO'!E17 | 637812 | `'Infra TCO'!E17` |
+
+[block 657]
+| I77 | ='Infra TCO'!E23 | 2435364 | `'Infra TCO'!E23` |
+
+[block 658]
+| G78 | ='Infra TCO'!H46 | - | `'Infra TCO'!H46` |
+
+[block 659]
+| H78 | ='Infra TCO'!H54 | - | `'Infra TCO'!H54` |
+
+[block 660]
+| I78 | ='Infra TCO'!H63 | - | `'Infra TCO'!H63` |
+
+[block 661]
+| G79 | ='Infra TCO'!I46 | - | `'Infra TCO'!I46` |
+
+[block 662]
+| H79 | ='Infra TCO'!I54 | - | `'Infra TCO'!I54` |
+
+[block 663]
+| I79 | ='Infra TCO'!I63 | - | `'Infra TCO'!I63` |
+
+[block 664]
+| G80 | ='Infra TCO'!J46 | 0 | `'Infra TCO'!J46` |
+
+[block 665]
+| H80 | ='Infra TCO'!J54 | 0 | `'Infra TCO'!J54` |
+
+[block 666]
+| I80 | ='Infra TCO'!J63 | 0 | `'Infra TCO'!J63` |
+
+[block 667]
+| G81 | ='Infra TCO'!K46 | 0 | `'Infra TCO'!K46` |
+
+[block 668]
+| H81 | ='Infra TCO'!K54 | 0 | `'Infra TCO'!K54` |
+
+[block 669]
+| I81 | ='Infra TCO'!K63 | 0 | `'Infra TCO'!K63` |
+
+[block 670]
+| G82 | ='Infra TCO'!L46 | 0 | `'Infra TCO'!L46` |
+
+[block 671]
+| H82 | ='Infra TCO'!L54 | 0 | `'Infra TCO'!L54` |
+
+[block 672]
+| I82 | ='Infra TCO'!L63 | 0 | `'Infra TCO'!L63` |
+
+[block 673]
+| G83 | ='Infra TCO'!M46 | 0 | `'Infra TCO'!M46` |
+
+[block 674]
+| H83 | ='Infra TCO'!M54 | 0 | `'Infra TCO'!M54` |
+
+[block 675]
+| I83 | ='Infra TCO'!M63 | 534600 | `'Infra TCO'!M63` |
+
+[block 676]
+| G84 | =G75 | 581000 | `G75` |
+
+[block 677]
+| H84 | =H75 | 940000 | `H75` |
+
+[block 678]
+| I84 | =I75 | 3062000 | `I75` |
+
+[block 679]
+| G85 | =G76 | 359857.2 | `G76` |
+
+[block 680]
+| H85 | =H76 | 3238714.8000000003 | `H76` |
+
+[block 681]
+| I85 | =I76 | 7916858.4 | `I76` |
+
+[block 682]
+| G86 | =G77 | 78573.59999999999 | `G77` |
+
+[block 683]
+| H86 | =H77 | 637812 | `H77` |
+
+[block 684]
+| I86 | =I77 | 2435364 | `I77` |
+
+[block 685]
+| G87 | ='Infra TCO'!F12 | 451503.3600000001 | `'Infra TCO'!F12` |
+
+[block 686]
+| H87 | ='Infra TCO'!F18 | 2709020.16 | `'Infra TCO'!F18` |
+
+[block 687]
+| I87 | ='Infra TCO'!F24 | 9481570.56 | `'Infra TCO'!F24` |
+
+[block 688]
+| G88 | ='Infra TCO'!G12 | 738650.8800000001 | `'Infra TCO'!G12` |
+
+[block 689]
+| H88 | ='Infra TCO'!G18 | 4431905.280000001 | `'Infra TCO'!G18` |
+
+[block 690]
+| I88 | ='Infra TCO'!G24 | 15511668.480000002 | `'Infra TCO'!G24` |
+
+[block 691]
+| G89 | ='Infra TCO'!H12 | 473932.8000000001 | `'Infra TCO'!H12` |
+
+[block 692]
+| H89 | ='Infra TCO'!H18 | 473932.8000000001 | `'Infra TCO'!H18` |
+
+[block 693]
+| I89 | ='Infra TCO'!H24 | 473932.8000000001 | `'Infra TCO'!H24` |
+
+[block 694]
+| G90 | ='Infra TCO'!I12 | 4460.544000000002 | `'Infra TCO'!I12` |
+
+[block 695]
+| H90 | ='Infra TCO'!I18 | 4460.544000000002 | `'Infra TCO'!I18` |
+
+[block 696]
+| I90 | ='Infra TCO'!I24 | 539060.544 | `'Infra TCO'!I24` |
+
+[block 697]
+| G91 | ='Infra TCO'!J12 | 15890.688000000002 | `'Infra TCO'!J12` |
+
+[block 698]
+| H91 | ='Infra TCO'!J18 | 15890.688000000002 | `'Infra TCO'!J18` |
+
+[block 699]
+| I91 | ='Infra TCO'!J24 | 550490.688 | `'Infra TCO'!J24` |
+
+[block 700]
+| G92 | ='Infra TCO'!K12 | 111513.60000000003 | `'Infra TCO'!K12` |
+
+[block 701]
+| H92 | ='Infra TCO'!K18 | 111513.60000000003 | `'Infra TCO'!K18` |
+
+[block 702]
+| I92 | ='Infra TCO'!K24 | 6165561.600000001 | `'Infra TCO'!K24` |
+
+[block 704]
+## 5. Conversion Notes
+
+[block 706]
+- 빈 셀은 canonical ledger에서 제외했다.
+
+[block 707]
+- 공간적 문맥은 Spatial Data Matrix에서 보존했다.
+
+[block 708]
+- 수식 해석 시 Formula Ledger와 원본 셀 주소를 함께 사용한다.
+
+[block 711]
+---
+
+[block 712]
+document_type: excel_sheet_conversion
+
+[block 713]
+source_workbook: "AI Tokenomics and AI Source Model Cost Analysis Research.xlsx"
+
+[block 714]
+source_sheet: "PIVOT Table - AI Tokenomics"
+
+[block 715]
+source_range: "A1:J16"
+
+[block 716]
+generated_at_kst: "2026-09-22 10:30:24 +0900"
+
+[block 717]
+extraction_mode: values_formulas_formats
+
+[block 718]
+---
+
+[block 720]
+# Pivot Table - AI Tokenomics
+
+[block 722]
+## 1. Sheet Metadata
+
+[block 724]
+- Used range: `A1:J16`
+
+[block 725]
+- Non-empty cells: 47
+
+[block 726]
+- Formula cells: 0
+
+[block 727]
+- Merged ranges: 1
+
+[block 728]
+- Excel tables: 0
+
+[block 729]
+- Charts: 0
+
+[block 730]
+- Images: 0
+
+[block 732]
+### Merged Ranges
+
+[block 734]
+`B2:J2`
+
+[block 736]
+## 2. Spatial Data Matrix
+
+[block 738]
+ì•„ëž˜ í‘œëŠ” ì›ë³¸ ì‹œíŠ¸ì˜ ê³µê°„ ë°°ì¹˜ë¥¼ ìœ ì§€í•œë‹¤. ìˆ˜ì‹ ì…€ì€ `Formula â†’ Cached Value` í˜•ì‹ìœ¼ë¡œ í‘œì‹œí•œë‹¤.
+
+[block 740]
+| Row | A | B | C | D | E | F | G | H | I | J |
+
+[block 741]
+|---:|---|---|---|---|---|---|---|---|---|---|
+
+[block 742]
+| 2 | Do Not Delete this Sheet |  |  |  |  |  |  |  |  |  |
+
+[block 743]
+| 4 | Use Case | All Use Cases |  |  |  |  |  |  |  |  |
+
+[block 744]
+| 6 | Row Labels | Sum of TCO for 1 years | Sum of TCO for 2 years | Sum of TCO for 3 years  |  |  |  |  |  |  |
+
+[block 745]
+| 7 | Open API - Basic + Balanced + Flagship | 53875.008 | 382650.048 | 1368975.168 |  |  |  |  |  |  |
+
+[block 746]
+| 8 | Open API - Balanced + Flagship  | 72867.168 | 496603.00800000003 | 1767810.5280000002 |  |  |  |  |  |  |
+
+[block 747]
+| 9 | NeoCloud  | 78573.59999999999 | 637812 | 2435364 |  |  |  |  |  |  |
+
+[block 748]
+| 10 | On Premise | 581000 | 940000 | 3062000 |  |  |  |  |  |  |
+
+[block 749]
+| 11 | Hyperscalers Cloud | 359857.2 | 3238714.8000000003 | 7916858.4 |  |  |  |  |  |  |
+
+[block 750]
+| 12 | Open API - Only Flagship | 391723.20000000007 | 2409739.2 | 8463787.200000001 |  |  |  |  |  |  |
+
+[block 751]
+| 13 | Closed API - Basic + Balanced + Flagship | 527535.3600000001 | 3355292.16 | 11838562.56 |  |  |  |  |  |  |
+
+[block 752]
+| 14 | Closed API - Balanced + Flagship  | 814682.8800000001 | 5078177.280000001 | 17868660.480000004 |  |  |  |  |  |  |
+
+[block 753]
+| 15 | Closed API - Only Flagship | 1307116.8000000003 | 8032780.800000001 | 28209772.800000004 |  |  |  |  |  |  |
+
+[block 754]
+| 16 | Grand Total | 4187231.2160000005 | 24571769.296000004 | 82931791.136 |  |  |  |  |  |  |
+
+[block 756]
+## 3. Canonical Cell Ledger
+
+[block 758]
+í›„ì† AgentëŠ” ì´ ì„¹ì…˜ì„ ìš°ì„  ì‚¬ìš©í•œë‹¤. ê° ë ˆì½”ë“œëŠ” ì›ë³¸ ì…€ë¡œ ì—­ì¶”ì í•  ìˆ˜ ìžˆë‹¤.
+
+[block 760]
+| Cell | Value Type | Raw Value / Formula | Cached Value | Number Format | Dependencies |
+
+[block 761]
+|---|---|---|---|---|---|
+
+[block 762]
+| A2 | label_or_note | Do Not Delete this Sheet | Do Not Delete this Sheet | General |  |
+
+[block 763]
+| A4 | label_or_note | Use Case | Use Case | General |  |
+
+[block 764]
+| B4 | label_or_note | All Use Cases | All Use Cases | General |  |
+
+[block 765]
+| A6 | label_or_note | Row Labels | Row Labels | General |  |
+
+[block 766]
+| B6 | label_or_note | Sum of TCO for 1 years | Sum of TCO for 1 years | General |  |
+
+[block 767]
+| C6 | label_or_note | Sum of TCO for 2 years | Sum of TCO for 2 years | General |  |
+
+[block 768]
+| D6 | label_or_note | Sum of TCO for 3 years  | Sum of TCO for 3 years  | General |  |
+
+[block 769]
+| A7 | label_or_note | Open API - Basic + Balanced + Flagship | Open API - Basic + Balanced + Flagship | General |  |
+
+[block 770]
+| B7 | source_or_input_numeric | 53875.008 | 53875.008 | "$"#,##0.0,, |  |
+
+[block 771]
+| C7 | source_or_input_numeric | 382650.048 | 382650.048 | "$"#,##0.0,, |  |
+
+[block 772]
+| D7 | source_or_input_numeric | 1368975.168 | 1368975.168 | "$"#,##0.0,, |  |
+
+[block 773]
+| A8 | label_or_note | Open API - Balanced + Flagship  | Open API - Balanced + Flagship  | General |  |
+
+[block 774]
+| B8 | source_or_input_numeric | 72867.168 | 72867.168 | "$"#,##0.0,, |  |
+
+[block 775]
+| C8 | source_or_input_numeric | 496603.00800000003 | 496603.00800000003 | "$"#,##0.0,, |  |
+
+[block 776]
+| D8 | source_or_input_numeric | 1767810.5280000002 | 1767810.5280000002 | "$"#,##0.0,, |  |
+
+[block 777]
+| A9 | label_or_note | NeoCloud  | NeoCloud  | General |  |
+
+[block 778]
+| B9 | source_or_input_numeric | 78573.59999999999 | 78573.59999999999 | "$"#,##0.0,, |  |
+
+[block 779]
+| C9 | source_or_input_numeric | 637812 | 637812 | "$"#,##0.0,, |  |
+
+[block 780]
+| D9 | source_or_input_numeric | 2435364 | 2435364 | "$"#,##0.0,, |  |
+
+[block 781]
+| A10 | label_or_note | On Premise | On Premise | General |  |
+
+[block 782]
+| B10 | source_or_input_numeric | 581000 | 581000 | "$"#,##0.0,, |  |
+
+[block 783]
+| C10 | source_or_input_numeric | 940000 | 940000 | "$"#,##0.0,, |  |
+
+[block 784]
+| D10 | source_or_input_numeric | 3062000 | 3062000 | "$"#,##0.0,, |  |
+
+[block 785]
+| A11 | label_or_note | Hyperscalers Cloud | Hyperscalers Cloud | General |  |
+
+[block 786]
+| B11 | source_or_input_numeric | 359857.2 | 359857.2 | "$"#,##0.0,, |  |
+
+[block 787]
+| C11 | source_or_input_numeric | 3238714.8000000003 | 3238714.8000000003 | "$"#,##0.0,, |  |
+
+[block 788]
+| D11 | source_or_input_numeric | 7916858.4 | 7916858.4 | "$"#,##0.0,, |  |
+
+[block 789]
+| A12 | label_or_note | Open API - Only Flagship | Open API - Only Flagship | General |  |
+
+[block 790]
+| B12 | source_or_input_numeric | 391723.20000000007 | 391723.20000000007 | "$"#,##0.0,, |  |
+
+[block 791]
+| C12 | source_or_input_numeric | 2409739.2 | 2409739.2 | "$"#,##0.0,, |  |
+
+[block 792]
+| D12 | source_or_input_numeric | 8463787.200000001 | 8463787.200000001 | "$"#,##0.0,, |  |
+
+[block 793]
+| A13 | label_or_note | Closed API - Basic + Balanced + Flagship | Closed API - Basic + Balanced + Flagship | General |  |
+
+[block 794]
+| B13 | source_or_input_numeric | 527535.3600000001 | 527535.3600000001 | "$"#,##0.0,, |  |
+
+[block 795]
+| C13 | source_or_input_numeric | 3355292.16 | 3355292.16 | "$"#,##0.0,, |  |
+
+[block 796]
+| D13 | source_or_input_numeric | 11838562.56 | 11838562.56 | "$"#,##0.0,, |  |
+
+[block 797]
+| A14 | label_or_note | Closed API - Balanced + Flagship  | Closed API - Balanced + Flagship  | General |  |
+
+[block 798]
+| B14 | source_or_input_numeric | 814682.8800000001 | 814682.8800000001 | "$"#,##0.0,, |  |
+
+[block 799]
+| C14 | source_or_input_numeric | 5078177.280000001 | 5078177.280000001 | "$"#,##0.0,, |  |
+
+[block 800]
+| D14 | source_or_input_numeric | 17868660.480000004 | 17868660.480000004 | "$"#,##0.0,, |  |
+
+[block 801]
+| A15 | label_or_note | Closed API - Only Flagship | Closed API - Only Flagship | General |  |
+
+[block 802]
+| B15 | source_or_input_numeric | 1307116.8000000003 | 1307116.8000000003 | "$"#,##0.0,, |  |
+
+[block 803]
+| C15 | source_or_input_numeric | 8032780.800000001 | 8032780.800000001 | "$"#,##0.0,, |  |
+
+[block 804]
+| D15 | source_or_input_numeric | 28209772.800000004 | 28209772.800000004 | "$"#,##0.0,, |  |
+
+[block 805]
+| A16 | label_or_note | Grand Total | Grand Total | General |  |
+
+[block 806]
+| B16 | source_or_input_numeric | 4187231.2160000005 | 4187231.2160000005 | "$"#,##0.0,, |  |
+
+[block 807]
+| C16 | source_or_input_numeric | 24571769.296000004 | 24571769.296000004 | "$"#,##0.0,, |  |
+
+[block 808]
+| D16 | source_or_input_numeric | 82931791.136 | 82931791.136 | "$"#,##0.0,, |  |
+
+[block 810]
+## 4. Formula Ledger
+
+[block 812]
+ì´ ì‹œíŠ¸ì—ëŠ” ìˆ˜ì‹ ì…€ì´ ì—†ë‹¤.
+
+[block 814]
+## 5. Conversion Notes
+
+[block 816]
+- ë¹ˆ ì…€ì€ canonical ledgerì—ì„œ ì œì™¸í–ˆë‹¤.
+
+[block 817]
+- ê³µê°„ì  ë¬¸ë§¥ì€ Spatial Data Matrixì—ì„œ ë³´ì¡´í–ˆë‹¤.
+
+[block 818]
+- ìˆ˜ì‹ í•´ì„ ì‹œ Formula Ledgerì™€ ì›ë³¸ ì…€ ì£¼ì†Œë¥¼ í•¨ê»˜ ì‚¬ìš©í•œë‹¤.

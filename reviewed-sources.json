@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "document-structure",
+      "title": "제공 문서의 구성과 중복",
+      "queries": [{
+        "id": "workbook-documents",
+        "source": {
+          "label": "AI Tokenomics 문서",
+          "files": [{"label":"Batch1.docx"},{"label":"Batch 2.docx"},{"label":"Batch 3.docx"},{"label":"Batch 4.docx"},{"label":"Batch 5.docx"},{"label":"Batch 6.docx"},{"label":"Batch 7.docx"}],
+          "metricDefinitions": [{"label":"자료 범위","definition":"7개 DOCX에는 9개 Excel 시트의 인벤토리와 비용·사용량·계산식 기록이 들어 있다. 상세 비용 비교는 8개 업무와 모델의 조합 213개이고, 가격 목록에는 모델 34개가 있다."}],
+          "caveats": ["가격 기준 시점은 Home의 2026년 6월 표기다. 2026년 9월 22일은 문서 변환일이며 가격 검증일이 아니다.","원본 XLSX와 실제 차트 이미지는 제공되지 않았다."],
+          "evidenceFlow": [{"kind":"validation","title":"중복 대조","detail":"Batch 2와 Batch 3에서 경쟁력 시트 230개 셀, 가격 시트 390개 셀의 주소별 원값·저장된 계산값·타입을 비교했으며 차이가 없었다."}]
+        }
+      }]
+    },
+    {
+      "id": "calculation-consistency",
+      "title": "웹 계산기로 이전하기 전 정리할 값과 수식",
+      "queries": [{
+        "id": "source-cell-comparison",
+        "source": {
+          "label": "요약과 계산 셀 대조",
+          "files": [{"label":"Batch1.docx"},{"label":"Batch 4.docx"},{"label":"Batch 5.docx"},{"label":"Batch 6.docx"},{"label":"Batch 7.docx"}],
+          "metricDefinitions": [{"label":"TCO 대조","definition":"All Use Cases의 배포 대안 9개를 동일한 배포명과 1·2·3년 기간별로 연결하면, API 대안 6개는 Summary와 Pivot의 저장값이 다르다."}],
+          "caveats": ["값의 불일치를 확인했지만 피벗 갱신 상태나 과거 편집 이력 등 원인은 원본 XLSX 확인이 필요하다.","0으로 나타난 일부 비용은 빈 셀 참조 결과다. 이를 실제 무료 비용으로 해석할 수 없다."],
+          "evidenceFlow": [{"kind":"validation","title":"기간 기준 대조","detail":"Summary H51은 Infra TCO H51의 연도 2 비용 473932.8 USD를 참조하고, Infra TCO F14는 전년을 포함해 568719.36 USD를 계산한다."},{"kind":"validation","title":"단위 대조","detail":"Infra TCO AB49에는 월 기타비용으로 적혀 있으나 Q54는 12개월을 곱하고 R54·S54는 24×365시간을 곱한다."}]
+        },
+        "columns": [{"field":"location","label":"원본 위치"},{"field":"observation","label":"확인 내용"}],
+        "rows": [
+          {"location":"Tokenomics Summary G58","observation":"음수 부호가 포함된 수식으로 -359857.2 USD가 기록됨"},
+          {"location":"Infra TCO J44·J46","observation":"셀 원장에 값이 없고 이를 참조한 Summary에서는 0으로 표시됨"},
+          {"location":"Cost Analysis 모델 연결","observation":"상세 모델명 36종 중 Qwen3.6과 Sarvam-105B는 34개 가격 목록에 정확히 일치하는 모델명이 없음"}
+        ],
+        "preview":{"kind":"partial","note":"웹 이전 결정에 영향을 주는 확인 사항 일부다. 전체 수식을 재계산한 검증 결과는 아니다."}
+      }]
+    },
+    {
+      "id": "update-and-hosting",
+      "title": "최신화와 Vercel 구성의 공식 근거",
+      "queries": [{
+        "id": "official-platform-documentation",
+        "source": {
+          "label":"공식 제품 문서",
+          "links":[
+            {"label":"Next.js on Vercel","url":"https://vercel.com/docs/frameworks/full-stack/nextjs"},
+            {"label":"Vercel Cron Jobs","url":"https://vercel.com/docs/cron-jobs"},
+            {"label":"Deployment Protection","url":"https://vercel.com/docs/deployment-protection"},
+            {"label":"Vercel Fair Use Guidelines","url":"https://vercel.com/docs/limits/fair-use-guidelines"},
+            {"label":"AWS Price List Bulk API","url":"https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/using-the-aws-price-list-bulk-api.html"},
+            {"label":"Claude Pricing","url":"https://platform.claude.com/docs/en/about-claude/pricing"}
+          ],
+          "caveats":["정기 수집 주기, 담당자 검토 및 가격 버전 고정은 이번에 제안한 운영 설계다. 수집 예약이나 외부 배포를 실행한 것은 아니다."]
+        },
+        "summary":"Vercel은 Next.js와 정기 실행 및 배포 보호를 지원하며 상업적 사용에는 Pro 또는 Enterprise가 필요하다. AWS에는 공식 가격표 API가 있고, Claude의 과금에는 캐시·배치 등 조건별 차이가 있다."
+      }]
+    }
+  ]
+}

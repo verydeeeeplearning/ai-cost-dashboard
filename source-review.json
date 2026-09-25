@@ -1,0 +1,426 @@
+{
+  "coverage": {
+    "Tokenomics Summary": {
+      "cells": 394,
+      "formulas": 141
+    },
+    "PIVOT Table - AI Tokenomics": {
+      "cells": 47,
+      "formulas": 0
+    },
+    "AI Models Competitive Research": {
+      "cells": 230,
+      "formulas": 0
+    },
+    "AI Source Model Cost Data Colle": {
+      "cells": 390,
+      "formulas": 52
+    },
+    "Cost Analysis": {
+      "cells": 1779,
+      "formulas": 237
+    },
+    "Infra TCO": {
+      "cells": 833,
+      "formulas": 323
+    },
+    "Calculation - AI Source Model": {
+      "cells": 238,
+      "formulas": 125
+    },
+    "Calculation - AI Tokenomics Sum": {
+      "cells": 310,
+      "formulas": 130
+    }
+  },
+  "batch_2_3_duplicate_checks": {
+    "AI Models Competitive Research": {
+      "batch2_cells": 230,
+      "batch3_cells": 230,
+      "differing_cells": []
+    },
+    "AI Source Model Cost Data Colle": {
+      "batch2_cells": 390,
+      "batch3_cells": 390,
+      "differing_cells": []
+    }
+  },
+  "cost_records": 213,
+  "cost_records_by_usecase": {
+    "Newsletter draft": 35,
+    "Internal helpdesk": 34,
+    "Email draft (outreach)": 34,
+    "Social media post (LinkedIn)": 34,
+    "Data summarization (table)": 27,
+    "Screenshot analysis (vision)": 19,
+    "Codebase Q&A (large context)": 15,
+    "Agentic coding (SWE-bench class)": 15
+  },
+  "master_model_count": 34,
+  "cost_detail_unique_models": 36,
+  "detail_model_names_not_exactly_in_master": [
+    "Qwen3.6",
+    "Sarvam-105B"
+  ],
+  "tco_summary_pivot_comparison": [
+    {
+      "deployment": "On Premise",
+      "summary": [
+        581000.0,
+        940000.0,
+        3062000.0
+      ],
+      "pivot": [
+        581000.0,
+        940000.0,
+        3062000.0
+      ],
+      "matches": true
+    },
+    {
+      "deployment": "Hyperscalers Cloud",
+      "summary": [
+        359857.2,
+        3238714.8000000003,
+        7916858.4
+      ],
+      "pivot": [
+        359857.2,
+        3238714.8000000003,
+        7916858.4
+      ],
+      "matches": true
+    },
+    {
+      "deployment": "NeoCloud",
+      "summary": [
+        78573.59999999999,
+        637812.0,
+        2435364.0
+      ],
+      "pivot": [
+        78573.59999999999,
+        637812.0,
+        2435364.0
+      ],
+      "matches": true
+    },
+    {
+      "deployment": "Closed API - Basic + Balanced + Flagship",
+      "summary": [
+        451503.3600000001,
+        2709020.16,
+        9481570.56
+      ],
+      "pivot": [
+        527535.3600000001,
+        3355292.16,
+        11838562.56
+      ],
+      "matches": false
+    },
+    {
+      "deployment": "Closed API - Balanced + Flagship",
+      "summary": [
+        738650.8800000001,
+        4431905.280000001,
+        15511668.480000002
+      ],
+      "pivot": [
+        814682.8800000001,
+        5078177.280000001,
+        17868660.480000004
+      ],
+      "matches": false
+    },
+    {
+      "deployment": "Closed API - Only Flagship",
+      "summary": [
+        473932.8000000001,
+        473932.8000000001,
+        473932.8000000001
+      ],
+      "pivot": [
+        1307116.8000000003,
+        8032780.800000001,
+        28209772.800000004
+      ],
+      "matches": false
+    },
+    {
+      "deployment": "Open API - Basic + Balanced + Flagship",
+      "summary": [
+        4460.544000000002,
+        4460.544000000002,
+        539060.544
+      ],
+      "pivot": [
+        53875.008,
+        382650.048,
+        1368975.168
+      ],
+      "matches": false
+    },
+    {
+      "deployment": "Open API - Balanced + Flagship",
+      "summary": [
+        15890.688000000002,
+        15890.688000000002,
+        550490.688
+      ],
+      "pivot": [
+        72867.168,
+        496603.00800000003,
+        1767810.5280000002
+      ],
+      "matches": false
+    },
+    {
+      "deployment": "Open API - Only Flagship",
+      "summary": [
+        111513.60000000003,
+        111513.60000000003,
+        6165561.600000001
+      ],
+      "pivot": [
+        391723.20000000007,
+        2409739.2,
+        8463787.200000001
+      ],
+      "matches": false
+    }
+  ],
+  "key_cells": {
+    "Tokenomics Summary": {
+      "C6": {
+        "raw": "6000",
+        "cached": "6000",
+        "type": "user_input",
+        "block": 173,
+        "batch": 1
+      },
+      "C7": {
+        "raw": "30000",
+        "cached": "30000",
+        "type": "user_input",
+        "block": 177,
+        "batch": 1
+      },
+      "C8": {
+        "raw": "90000",
+        "cached": "90000",
+        "type": "user_input",
+        "block": 181,
+        "batch": 1
+      },
+      "D6": {
+        "raw": "='Calculation - AI Tokenomics Sum'!F52",
+        "cached": "121.77792000000002",
+        "type": "formula",
+        "block": 174,
+        "batch": 1
+      },
+      "D7": {
+        "raw": "='Calculation - AI Tokenomics Sum'!F60",
+        "cached": "627.8976000000001",
+        "type": "formula",
+        "block": 178,
+        "batch": 1
+      },
+      "D8": {
+        "raw": "='Calculation - AI Tokenomics Sum'!F68",
+        "cached": "1883.6928000000003",
+        "type": "formula",
+        "block": 182,
+        "batch": 1
+      },
+      "E6": {
+        "raw": "=D6/12",
+        "cached": "10.148160000000003",
+        "type": "formula",
+        "block": 175,
+        "batch": 1
+      },
+      "E7": {
+        "raw": "=D7/12",
+        "cached": "52.32480000000001",
+        "type": "formula",
+        "block": 179,
+        "batch": 1
+      },
+      "E8": {
+        "raw": "=D8/12",
+        "cached": "156.97440000000003",
+        "type": "formula",
+        "block": 183,
+        "batch": 1
+      },
+      "G58": {
+        "raw": "=-'Infra TCO'!D9",
+        "cached": "-359857.2",
+        "type": "formula",
+        "block": 282,
+        "batch": 1
+      },
+      "H51": {
+        "raw": "='Infra TCO'!H51",
+        "cached": "473932.80000000005",
+        "type": "formula",
+        "block": 227,
+        "batch": 1
+      },
+      "I51": {
+        "raw": "='Infra TCO'!H60",
+        "cached": "1421798.4000000001",
+        "type": "formula",
+        "block": 228,
+        "batch": 1
+      }
+    },
+    "Infra TCO": {
+      "Q54": {
+        "raw": "=(AB51*12)*7",
+        "cached": "84",
+        "type": "formula",
+        "block": 1214,
+        "batch": 5
+      },
+      "R54": {
+        "raw": "=(((AB51*24)*365)*28)+Q54",
+        "cached": "245364",
+        "type": "formula",
+        "block": 1215,
+        "batch": 5
+      },
+      "S54": {
+        "raw": "=(((AB51*24)*365)*90)+R54",
+        "cached": "1033764",
+        "type": "formula",
+        "block": 1216,
+        "batch": 5
+      },
+      "AB51": {
+        "raw": "1",
+        "cached": "1",
+        "type": "numeric",
+        "block": 1146,
+        "batch": 5
+      },
+      "H43": {
+        "raw": "=(D43*$D$37)+(E43*$E$37)",
+        "cached": "94786.56000000003",
+        "type": "formula",
+        "block": 1057,
+        "batch": 5
+      },
+      "H51": {
+        "raw": "=(D51*$D$37)+(E51*$E$37)",
+        "cached": "473932.80000000005",
+        "type": "formula",
+        "block": 1133,
+        "batch": 5
+      },
+      "H60": {
+        "raw": "=(D60*$D$37)+(E60*$E$37)",
+        "cached": "1421798.4000000001",
+        "type": "formula",
+        "block": 1302,
+        "batch": 5
+      },
+      "F14": {
+        "raw": "=H51+F8",
+        "cached": "568719.3600000001",
+        "type": "formula",
+        "block": 732,
+        "batch": 5
+      },
+      "F20": {
+        "raw": "=H60+F14",
+        "cached": "1990517.7600000002",
+        "type": "formula",
+        "block": 817,
+        "batch": 5
+      },
+      "J44": null,
+      "J46": null,
+      "M63": {
+        "raw": "=(D63*$H$39)+(E63*$I$39)",
+        "cached": "534600",
+        "type": "formula",
+        "block": 1331,
+        "batch": 5
+      }
+    },
+    "Calculation - AI Tokenomics Sum": {
+      "D45": {
+        "raw": "Tokens Consumption by Firm per Month (in Mn)",
+        "cached": "Tokens Consumption by Firm per Month (in Mn)",
+        "type": "text_or_label",
+        "block": 762,
+        "batch": 6
+      },
+      "D47": {
+        "raw": "=($D$31*C47)",
+        "cached": "11151.36",
+        "type": "formula",
+        "block": 771,
+        "batch": 6
+      },
+      "D31": {
+        "raw": "=(D25*C31)/10^6",
+        "cached": "2.3232",
+        "type": "formula",
+        "block": 678,
+        "batch": 6
+      },
+      "C18": {
+        "raw": "1.1",
+        "cached": "1.1",
+        "type": "numeric",
+        "block": 625,
+        "batch": 6
+      },
+      "C19": {
+        "raw": "1.1",
+        "cached": "1.1",
+        "type": "numeric",
+        "block": 630,
+        "batch": 6
+      },
+      "C20": {
+        "raw": "1.2",
+        "cached": "1.2",
+        "type": "numeric",
+        "block": 635,
+        "batch": 6
+      },
+      "C21": {
+        "raw": "1.2",
+        "cached": "1.2",
+        "type": "numeric",
+        "block": 640,
+        "batch": 6
+      },
+      "F9": {
+        "raw": "100000",
+        "cached": "100000",
+        "type": "numeric",
+        "block": 590,
+        "batch": 6
+      }
+    },
+    "Calculation - AI Source Model": {
+      "F13": {
+        "raw": "1000000",
+        "cached": "1000000",
+        "type": "numeric",
+        "block": 87,
+        "batch": 6
+      }
+    }
+  },
+  "missing_potential_delivery_sections": {
+    "dashboard_blueprint_present": false,
+    "final_conversion_validation_present": false
+  }
+}
