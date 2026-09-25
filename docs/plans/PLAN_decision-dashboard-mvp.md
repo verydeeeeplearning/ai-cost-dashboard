@@ -106,7 +106,7 @@ test/
 
 - [x] 개선안 보고서 확정 (2026-09-25)
 - [x] 기술 스택, 범위, 저장 방식 결정 (2026-09-25 사용자 승인)
-- [ ] git 저장소 초기화와 기준 커밋
+- [x] git 저장소 초기화와 기준 커밋 (2026-09-25, 기준 커밋 ddc8418)
 
 ### External Dependencies
 
@@ -147,47 +147,47 @@ pnpm test:e2e         # playwright (5단계부터)
 
 ### Phase 1: 프로젝트 기반과 값 객체
 **Goal**: 프로젝트 구성과 계층 규칙 검사를 준비하고, 모든 계산의 기반인 값 객체를 구현한다.
-**Status**: In Progress
+**Status**: Complete
 **Estimated**: 3~4시간
 
 #### RED: Write Failing Tests First
-- [ ] Test 1.1: `Decimal` 값 객체
+- [x] Test 1.1: `Decimal` 값 객체
   - File(s): `test/unit/domain/value-objects/decimal.test.ts`
   - Scenarios: 문자열 파싱("0.435", "-12.5", "1000000"), 잘못된 형식 거부("1e3", "abc", 소수점 13자리 이상), 덧셈·뺄셈·곱셈 정확도(0.1 + 0.2 = 0.3), 나눗셈의 half-even 반올림, 0으로 나누기 오류, 올림, 비교, 표시용 자릿수 변환
   - Property tests(fast-check): a + b - b = a, 덧셈 교환법칙
   - Expected: 모듈이 없어 테스트가 실패한다
-- [ ] Test 1.2: `Money` 값 객체
+- [x] Test 1.2: `Money` 값 객체
   - File(s): `test/unit/domain/value-objects/money.test.ts`
   - Scenarios: 같은 통화 합산, 다른 통화 합산 시 `CurrencyMismatchError`, 통화 코드 형식 검증, 차이 계산을 위한 음수 허용
-- [ ] Test 1.3: `CostValue` 상태
+- [x] Test 1.3: `CostValue` 상태
   - File(s): `test/unit/domain/value-objects/cost-value.test.ts`
   - Scenarios: 미산정 값을 포함한 합계는 미산정이며 확인된 부분합을 보존한다. 적용 불가 값은 합계에서 제외한다. 모든 값이 적용 불가이면 결과도 적용 불가다. 빈 목록은 적용 불가(`NO_COMPONENTS`)다. 순위 비교에는 산정 값만 사용한다. 미산정 값을 숫자 0으로 변환하는 공개 함수가 없다
-- [ ] Test 1.4: `QualityTier` 순서
+- [x] Test 1.4: `QualityTier` 순서
   - File(s): `test/unit/domain/value-objects/quality-tier.test.ts`
   - Scenarios: basic < balanced < flagship, 요구 등급 충족 판단, 알 수 없는 등급 거부
-- [ ] Test 1.5: 계층 의존 규칙
+- [x] Test 1.5: 계층 의존 규칙
   - File(s): `.dependency-cruiser.cjs`
   - Scenarios: Domain에서 npm 패키지나 바깥 계층을 가져오는 임시 파일을 만들면 `pnpm lint:arch`가 실패하는지 확인한 뒤 임시 파일을 삭제한다
 
 #### GREEN: Implement to Make Tests Pass
-- [ ] Task 1.6: 프로젝트 구성
+- [x] Task 1.6: 프로젝트 구성
   - git 저장소 초기화, `.gitignore`, `package.json`(`ai-cost-dashboard`), `tsconfig.json`(strict), Next.js 최소 페이지, Vitest·ESLint·Prettier·dependency-cruiser 설정, 폴더 구조 생성
-- [ ] Task 1.7: 값 객체 구현
+- [x] Task 1.7: 값 객체 구현
   - File(s): `src/domain/value-objects/decimal.ts`, `money.ts`, `cost-value.ts`, `quality-tier.ts`, `src/domain/errors/domain-error.ts`
 
 #### REFACTOR: Clean Up Code
-- [ ] Task 1.8: 중복 제거, 오류 코드 이름 정리, 공개 API 최소화
+- [x] Task 1.8: 중복 제거, 오류 코드 이름 정리, 공개 API 최소화
 
 #### Quality Gate
-- [ ] TDD compliance verified
-- [ ] Build passes
-- [ ] All tests pass
-- [ ] Linting and formatting clean
-- [ ] Type checking passes
-- [ ] Clean Architecture: dependency rule respected (`pnpm lint:arch`)
-- [ ] Clean Architecture: domain has no external dependencies
-- [ ] Domain coverage 90% 이상
-- [ ] No security issues
+- [x] TDD compliance verified
+- [x] Build passes
+- [x] All tests pass
+- [x] Linting and formatting clean
+- [x] Type checking passes
+- [x] Clean Architecture: dependency rule respected (`pnpm lint:arch`)
+- [x] Clean Architecture: domain has no external dependencies
+- [x] Domain coverage 90% 이상
+- [x] No security issues
 
 ### Phase 2: 수요와 비용 계산 엔진
 **Goal**: 업무 수요, API 비용, GPU 수, 자체 운영 비용, 연간·누적 TCO, 공유 인프라 비용을 계산하고, 모든 산정 값에 근거를 기록한다.
@@ -411,7 +411,7 @@ pnpm test:e2e         # playwright (5단계부터)
 
 ## Progress Tracking
 
-- Phase 1: 0%
+- Phase 1: 100% (2026-09-25 완료, 태그 `phase-1`)
 - Phase 2: 0%
 - Phase 3: 0%
 - Phase 4: 0%
@@ -419,10 +419,23 @@ pnpm test:e2e         # playwright (5단계부터)
 - Phase 6: 0%
 - Phase 7: 0%
 
-Overall: 0%
+Overall: 14% (7단계 중 1단계 완료)
 
 ## Notes & Learnings
 
 - 2026-09-25: 사용자 결정을 반영했다. 기술 스택은 Next.js + TypeScript, 범위는 1~7단계 전체, 저장 방식은 파일과 브라우저 저장소이며, 문서 작성 후 1단계를 시작한다.
 - 2026-09-25: 첫 화면의 기본 보기는 검토 보기로 설정했다. 사용자가 요청하면 발표 보기로 변경한다.
 - 기본 시나리오는 워크북 설정값을 사용한다. 직원 수는 6,000명, 30,000명, 90,000명이고, 업무별 참여율은 80%, 50%, 30%, 2~3%다(Calculation - AI Tokenomics Sum B45:H68).
+
+### Phase 1 기록 (2026-09-25)
+
+- 1단계를 완료했다. Domain 값 객체 파일 5개(`decimal`, `money`, `cost-value`, `quality-tier`, `comparison`)와 오류 파일 1개를 구현했고, 테스트 112개가 통과했다. 또한 Domain 커버리지는 구문, 분기, 함수, 줄 모두 100%다.
+- 도구 버전은 호환성 때문에 고정했다. 예를 들어 TypeScript 7은 typescript-eslint가 지원하지 않으므로 6.0.3을 사용하고, ESLint 10은 eslint-plugin-react의 peer 범위를 벗어나므로 9.39.5를 사용한다. 또한 Vitest 5는 vite를 peer 의존성으로 요구하므로 vite 8.3.1을 함께 설치했다.
+- Vitest 설정 파일은 `vitest.config.mts`로 작성했다. package.json에 `"type": "module"`이 없으면 Vite가 `.ts` 설정 파일을 CommonJS로 해석하고 경고를 출력하기 때문이다. 또한 pnpm은 unrs-resolver의 빌드 스크립트를 기본으로 차단하므로, package.json의 `pnpm.onlyBuiltDependencies`에 등록했다.
+- 품질 기준의 동작을 직접 확인했다. 먼저 규칙을 위반하는 임시 파일 4개로 위반 5건(Domain에서 npm 패키지, Node 내장 모듈, Infrastructure 참조, Application에서 Infrastructure 참조, Presentation에서 Domain 참조)을 감지하는 것을 확인하고 파일을 삭제했다. 다음으로 테스트 파일 1개만 실행하면 `src/domain/**` 커버리지 기준(90%) 미달로 실패하는 것을 확인했다.
+- Vitest 5의 text 커버리지 보고서는 커버리지가 100%인 파일을 표에 표시하지 않았다. 따라서 파일별 수치는 `coverage/coverage-summary.json`에서 확인한다.
+- 계산 반올림과 표시 반올림을 분리했다. 곱셈과 나눗셈은 소수점 이하 12자리에서 half-even 규칙을 적용하고, 표시용 `toFixed`는 정확한 중간값을 0에서 먼 쪽으로 반올림한다. 따라서 `toFixed` 결과를 다시 계산에 사용하지 않는다.
+- `sumCosts`는 구성 요소의 사유 코드가 모두 같으면 그 사유를 유지하고, 사유가 다르면 집계 사유 코드(`INCOMPLETE_COMPONENTS`, `ALL_COMPONENTS_NOT_APPLICABLE`)를 사용한다. 또한 확인된 금액이 없으면 `knownPartial`을 0으로 채우지 않고 필드를 생략한다.
+- `rankByCost`는 산정 값만 순위에 포함하고, 같은 금액에는 같은 순위(1, 1, 3)를 부여한다. 따라서 부분 금액이 가장 낮은 미산정 대안도 최저 비용 대안으로 표시하지 않는다.
+- `cost-value` 모듈의 공개 함수 목록을 테스트로 고정했다. 따라서 미산정 값을 0으로 변환하는 함수를 추가하면 테스트가 실패하고, 목록을 검토해야 한다.
+- 테스트 보조 함수는 `test/support/`에 둔다. `pnpm audit` 결과 알려진 취약점은 없다.
