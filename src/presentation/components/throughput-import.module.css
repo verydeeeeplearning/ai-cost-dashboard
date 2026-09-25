@@ -1,0 +1,97 @@
+.panel {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+
+.heading {
+  margin: 0;
+  font-size: 16px;
+}
+
+.description,
+.hint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.fileRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.fileLabel {
+  font-weight: 600;
+}
+
+.result {
+  display: grid;
+  gap: 10px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.caption {
+  text-align: left;
+  font-size: 12.5px;
+  color: var(--muted);
+  padding-bottom: 4px;
+}
+
+.number {
+  font-family: var(--font-mono);
+}
+
+.button {
+  font: inherit;
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent-weak);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.errors {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  color: var(--crit-ink);
+  display: grid;
+  gap: 4px;
+}

@@ -124,7 +124,7 @@ describe('buildScenarioModel', () => {
     const base = syntheticRelease()
     const release = syntheticRelease({
       gpuSizing: {
-        headroomFactor: base.gpuSizing.headroomFactor,
+        ...base.gpuSizing,
         throughput: { value: d('1000000000'), source: 'estimated' },
       },
     })

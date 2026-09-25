@@ -1,12 +1,14 @@
 import type { MoneyDto } from '@/application/dtos/common'
+import type { UsageRankingDto } from '@/application/dtos/crossover-view'
 import type { SearchResultDto } from '@/application/dtos/decision-summary'
 import type {
   CrossoverResult,
+  MonthlyCostComparison,
   SearchNotFound,
   SearchUnknown,
   ThroughputThresholdResult,
 } from '@/domain/services/crossover'
-import { toMoneyDto } from './domain-dto'
+import { toCostValueDto, toMoneyDto } from './domain-dto'
 
 export function toCrossoverResultDto(result: CrossoverResult): SearchResultDto<{
   readonly monthlyTokens: string
@@ -44,4 +46,20 @@ function notFoundDto(result: SearchNotFound | SearchUnknown): SearchResultDto<ne
   return result.status === 'not_found'
     ? { status: 'not_found', reasonCode: result.reasonCode }
     : { status: 'unknown', reasonCode: result.reasonCode, missingFields: [...result.missingFields] }
+}
+
+export function toUsageRankingDto(comparison: MonthlyCostComparison<string>): UsageRankingDto {
+  const { ranking, gapToRunnerUp } = comparison
+  return {
+    ranked: ranking.ranked.map(({ key, rank, amount }) => ({
+      optionId: key,
+      rank,
+      amount: toMoneyDto(amount),
+    })),
+    excluded: ranking.excluded.map(({ key, cost }) => ({
+      optionId: key,
+      cost: toCostValueDto(cost),
+    })),
+    ...(gapToRunnerUp === undefined ? {} : { gapToRunnerUp: toMoneyDto(gapToRunnerUp) }),
+  }
 }

@@ -6,6 +6,7 @@ import { FORMULA_IDS } from '@/domain/services/formula-ids'
 import { sizeGpus } from '@/domain/services/gpu-sizing'
 import { calculateSelfHostCost } from '@/domain/services/self-host-cost'
 import { allocateSharedCost } from '@/domain/services/shared-infrastructure'
+import { monthlyThroughputOf } from '@/domain/services/throughput'
 import { accumulateTco } from '@/domain/services/tco'
 import { calculateCostPerUser } from '@/domain/services/unit-cost'
 import { calculatedCost } from '@/domain/value-objects/cost-value'
@@ -58,6 +59,10 @@ function runAllCalculations() {
     { key: 'b', tokens: d('3') },
   ])
   const perUser = calculateCostPerUser(calculatedCost(usd('1000')), d('4'))
+  const throughput = monthlyThroughputOf({
+    tokensPerSecondPerGpu: d('1000'),
+    utilization: d('0.75'),
+  })
 
   const evidences: Evidence[] = [
     demand.evidence,
@@ -72,9 +77,10 @@ function runAllCalculations() {
     ...tco.map((period) => period.evidence),
     allocation.evidence,
     perUser.evidence,
+    throughput.evidence,
   ]
   return {
-    results: { demand, apiCost, sizing, selfHost, purchase, tco, allocation, perUser },
+    results: { demand, apiCost, sizing, selfHost, purchase, tco, allocation, perUser, throughput },
     evidences,
   }
 }

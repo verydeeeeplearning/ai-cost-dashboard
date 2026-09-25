@@ -1,4 +1,9 @@
-import type { CalculationRecordDto, CostValueDto, MoneyDto } from '@/application/dtos/common'
+import type {
+  CalculationRecordDto,
+  CostValueDto,
+  EvidenceDto,
+  MoneyDto,
+} from '@/application/dtos/common'
 import type { SearchResultDto } from '@/application/dtos/decision-summary'
 import type { QualityTier } from '@/application/dtos/scenario-input'
 import type { ThroughputDto } from '@/application/dtos/scenario-overview'
@@ -20,6 +25,30 @@ export interface CrossoverSeriesDto {
   readonly points: readonly { readonly monthlyTokens: string; readonly cost: CostValueDto }[]
 }
 
+/** 선택한 사용량에서 대안 하나의 월 비용이다. */
+export interface CostAtUsageDto {
+  readonly optionId: string
+  readonly cost: CostValueDto
+  /** GPU 대안이면 이 사용량에서 산정한 GPU 수다. */
+  readonly provisionedGpus?: string
+  /** 계산 순서대로 나열한 근거다. */
+  readonly evidence: readonly EvidenceDto[]
+}
+
+/** 선택한 사용량의 월 비용 순위다. 순위와 금액 차이는 계산 엔진으로 구한다. */
+export interface UsageRankingDto {
+  /** 산정한 월 비용을 낮은 순으로 정렬했다. 금액이 같으면 순위도 같다. */
+  readonly ranked: readonly {
+    readonly optionId: string
+    readonly rank: number
+    readonly amount: MoneyDto
+  }[]
+  /** 미산정이거나 적용 불가인 대안이다. 순위에서 제외한다. */
+  readonly excluded: readonly { readonly optionId: string; readonly cost: CostValueDto }[]
+  /** 가장 낮은 월 비용과 두 번째로 낮은 월 비용의 차이다. 산정한 대안이 2개 미만이면 없다. */
+  readonly gapToRunnerUp?: MoneyDto
+}
+
 export interface UsagePresetDto {
   readonly periodId: string
   readonly label: string
@@ -31,6 +60,8 @@ export interface CrossoverViewDto {
   readonly record: CalculationRecordDto
   readonly tier: QualityTier
   readonly selfHostOptionId: string
+  /** 전환 지점을 분석할 수 있는 자체 운영 대안이다. GPU 임대 대안이고 같은 등급의 API 대안이 있다. */
+  readonly selfHostCandidates: readonly string[]
   readonly apiOptionIds: readonly string[]
   /** 자체 운영 대안과 같은 등급의 API 대안의 조건을 모두 충족하는 업무다. 사용량은 이 업무들의 토큰 합이다. */
   readonly workloadIds: readonly string[]
@@ -41,11 +72,8 @@ export interface CrossoverViewDto {
   readonly throughput: ThroughputDto
   readonly operatingCostPerMonth: CostValueDto
   readonly series: readonly CrossoverSeriesDto[]
-  readonly costsAtUsage: readonly {
-    readonly optionId: string
-    readonly cost: CostValueDto
-    readonly provisionedGpus?: string
-  }[]
+  readonly costsAtUsage: readonly CostAtUsageDto[]
+  readonly ranking: UsageRankingDto
   readonly crossovers: readonly {
     readonly apiOptionId: string
     readonly result: SearchResultDto<{

@@ -94,6 +94,7 @@ export function syntheticRelease(overrides: Partial<ReferenceRelease> = {}): Ref
     gpuSizing: {
       headroomFactor: sourced('1', 'Sheet!H1'),
       throughput: { ...sourced('1000000000', 'Sheet!T1'), source: 'estimated' },
+      utilization: sourced('0.75', 'Sheet!U1'),
     },
     options: [
       api('api-basic', 'basic', '1', '2'),

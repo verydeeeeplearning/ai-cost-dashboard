@@ -10,4 +10,7 @@ export const HOURS_PER_MONTH = Decimal.fromInteger(730)
 
 export const MONTHS_PER_YEAR = Decimal.fromInteger(12)
 
+/** 초당 처리량을 시간당 처리량으로 환산한다. */
+export const SECONDS_PER_HOUR = Decimal.fromInteger(3600)
+
 export const MAX_DAYS_PER_MONTH = Decimal.fromInteger(31)

@@ -3,6 +3,7 @@ export const FORMULA_IDS = Object.freeze({
   periodDemand: 'demand.period_tokens',
   apiTokenCost: 'api.token_cost',
   gpuSizing: 'capacity.gpu_count',
+  monthlyThroughput: 'capacity.monthly_throughput',
   gpuRent: 'self_host.gpu_rent',
   gpuPurchase: 'self_host.gpu_purchase',
   recurringCost: 'recurring.component_cost',
@@ -14,6 +15,7 @@ export const FORMULA_IDS = Object.freeze({
 /** 계산 근거에 기록하는 가정 코드다. */
 export const ASSUMPTION_CODES = Object.freeze({
   hoursPerMonth: 'HOURS_PER_MONTH',
+  secondsPerHour: 'SECONDS_PER_HOUR',
   monthsPerYear: 'MONTHS_PER_YEAR',
   pricingCondition: 'PRICING_CONDITION',
   throughputSource: 'THROUGHPUT_SOURCE',

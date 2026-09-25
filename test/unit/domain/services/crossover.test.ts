@@ -2,13 +2,17 @@ import { describe, expect, it } from 'vitest'
 import { createApiOption, createGpuOption } from '@/domain/entities/deployment-option'
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import {
+  apiMonthlyCostDetailAt,
+  compareMonthlyCosts,
   findCrossover,
   findThroughputThreshold,
   monthlyCostsAt,
+  selfHostMonthlyCostDetailAt,
   type CrossoverInput,
   type ThroughputThresholdInput,
 } from '@/domain/services/crossover'
-import { calculatedCost } from '@/domain/value-objects/cost-value'
+import { FORMULA_IDS } from '@/domain/services/formula-ids'
+import { calculatedCost, unknownCost } from '@/domain/value-objects/cost-value'
 import { apiOptionProps, gpuOptionProps } from '../../../support/builders'
 import { captureError } from '../../../support/capture-error'
 import { d, usd } from '../../../support/values'
@@ -350,5 +354,117 @@ describe('findThroughputThreshold', () => {
     // Assert
     expect(error).toBeInstanceOf(InvalidInputError)
     expect((error as InvalidInputError).field).toBe(field)
+  })
+})
+
+describe('apiMonthlyCostDetailAt', () => {
+  it('월 비용과 입력·출력 토큰으로 나눈 토큰 비용 근거를 반환한다', () => {
+    // Arrange
+    const tokens = d('1000000000')
+
+    // Act
+    const detail = apiMonthlyCostDetailAt(openBalanced, inputShare, tokens)
+
+    // Assert
+    expect(detail.cost).toEqual(monthlyCostsAt(crossoverInput(), tokens).api)
+    expect(detail.evidence.map(({ formulaId }) => formulaId)).toEqual([FORMULA_IDS.apiTokenCost])
+    expect(detail.sizing).toBeUndefined()
+  })
+
+  it('API 고정비가 있으면 토큰 비용 다음에 고정비 근거를 둔다', () => {
+    // Arrange
+    const api = createApiOption(
+      apiOptionProps({
+        recurringCosts: [{ component: 'software', basis: 'per_month', amount: d('100') }],
+      }),
+    )
+
+    // Act
+    const detail = apiMonthlyCostDetailAt(api, inputShare, d('0'))
+
+    // Assert
+    expect(detail.cost).toEqual(calculatedCost(usd('100')))
+    expect(detail.evidence.map(({ formulaId }) => formulaId)).toEqual([
+      FORMULA_IDS.apiTokenCost,
+      FORMULA_IDS.recurringCost,
+    ])
+  })
+})
+
+describe('selfHostMonthlyCostDetailAt', () => {
+  it('월 비용, GPU 수, 계산 순서대로 나열한 근거를 반환한다', () => {
+    // Arrange: 올림(156.9744B × 1.2 ÷ 2B) = 95개, 95 × $1.28 × 730시간 + 월 $22,500
+    const tokens = d('156974400000')
+
+    // Act
+    const detail = selfHostMonthlyCostDetailAt(neocloud('2'), tokens)
+
+    // Assert
+    expect(detail.cost).toEqual(calculatedCost(usd('111268')))
+    expect(detail.cost).toEqual(monthlyCostsAt(crossoverInput(), tokens).selfHost)
+    expect(detail.sizing?.status === 'calculated' && detail.sizing.provisionedGpus).toEqual(d('95'))
+    expect(detail.evidence.map(({ formulaId }) => formulaId)).toEqual([
+      FORMULA_IDS.gpuSizing,
+      FORMULA_IDS.gpuRent,
+      FORMULA_IDS.recurringCost,
+      FORMULA_IDS.recurringCost,
+    ])
+  })
+
+  it('GPU 구매 대안은 월 비용 근거를 지원하지 않는다', () => {
+    // Arrange
+    const purchase = createGpuOption(
+      gpuOptionProps({ acquisition: { kind: 'purchase', pricePerGpu: d('14500') } }),
+    )
+
+    // Act
+    const error = captureError(() => selfHostMonthlyCostDetailAt(purchase, d('1')))
+
+    // Assert
+    expect(error).toBeInstanceOf(InvalidInputError)
+  })
+})
+
+describe('compareMonthlyCosts', () => {
+  it('산정한 비용을 낮은 순으로 정렬하고 가장 낮은 비용과 두 번째 비용의 차이를 구한다', () => {
+    // Act
+    const comparison = compareMonthlyCosts([
+      { key: 'closed', cost: calculatedCost(usd('923313.6')) },
+      { key: 'open', cost: calculatedCost(usd('61383.96')) },
+      { key: 'gpu', cost: calculatedCost(usd('102858.4')) },
+    ])
+
+    // Assert
+    expect(comparison.ranking.ranked.map(({ key, rank }) => [key, rank])).toEqual([
+      ['open', 1],
+      ['gpu', 2],
+      ['closed', 3],
+    ])
+    expect(comparison.gapToRunnerUp).toEqual(usd('41474.44'))
+  })
+
+  it('미산정 비용은 순위에서 제외하고 산정한 비용이 2개 미만이면 차이가 없다', () => {
+    // Act
+    const comparison = compareMonthlyCosts([
+      { key: 'open', cost: calculatedCost(usd('10')) },
+      { key: 'gpu', cost: unknownCost('MISSING_PRICE', ['pricePerGpu']) },
+    ])
+
+    // Assert
+    expect(comparison.ranking.ranked.map(({ key }) => key)).toEqual(['open'])
+    expect(comparison.ranking.excluded.map(({ key }) => key)).toEqual(['gpu'])
+    expect(comparison.gapToRunnerUp).toBeUndefined()
+  })
+
+  it('가장 낮은 비용이 같으면 차이는 $0이고 같은 순위다', () => {
+    // Act
+    const comparison = compareMonthlyCosts([
+      { key: 'open', cost: calculatedCost(usd('10')) },
+      { key: 'gpu', cost: calculatedCost(usd('10')) },
+    ])
+
+    // Assert
+    expect(comparison.ranking.ranked.map(({ rank }) => rank)).toEqual([1, 1])
+    expect(comparison.gapToRunnerUp).toEqual(usd('0'))
   })
 })

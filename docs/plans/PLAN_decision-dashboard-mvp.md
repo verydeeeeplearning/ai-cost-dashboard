@@ -377,32 +377,35 @@ pnpm test:e2e         # playwright (5단계부터)
 
 ### Phase 7: 시안 B 전환 지점 화면
 **Goal**: 사용량에 따른 배포 방식별 월 비용 곡선, 전환 지점, 처리량 임계값을 표시하는 `/crossover` 화면과 처리량 측정값 가져오기 포트를 구현한다.
-**Status**: Pending
+**Status**: Complete
 **Estimated**: 3~4시간
 
 #### RED: Write Failing Tests First
-- [ ] Test 7.1: 차트
+- [x] Test 7.1: 차트
   - File(s): `test/unit/presentation/components/crossover-chart.test.tsx`
   - Scenarios: 로그 축 눈금, 계열 3개, 선택 사용량 표시, 차트와 같은 값의 표 보기 제공
-- [ ] Test 7.2: 처리량 출처 표시
+- [x] Test 7.2: 처리량 출처 표시
   - File(s): `test/unit/presentation/components/throughput-source-banner.test.tsx`
   - Scenarios: 추정값이면 경고, 측정값이면 출처와 측정일 표시
-- [ ] Test 7.3: 처리량 측정값 가져오기
+- [x] Test 7.3: 처리량 측정값 가져오기
   - File(s): `test/unit/application/use-cases/import-throughput-measurements.test.ts`, `test/integration/infrastructure/throughput-csv-parser.test.ts`
   - Scenarios: 모델, 하드웨어, 응답 속도, GPU당 처리량, 출처, 측정일 열을 읽는다. 잘못된 행은 행 번호와 함께 오류로 반환한다
-- [ ] Test 7.4: E2E
+- [x] Test 7.4: E2E
   - File(s): `test/e2e/crossover.spec.ts`
   - Scenarios: 처리량을 변경하면 결론 문장 갱신, 연차 버튼으로 사용량 이동
+- [x] 추가 테스트(계획 외)
+  - File(s): `test/unit/domain/services/throughput.test.ts`, `crossover.test.ts`(월 비용 근거, 순위와 차이), `test/unit/application/use-cases/analyze-crossover.test.ts`(순위, 근거, 대안 선택지), `test/integration/infrastructure/json-reference-data-repository.test.ts`(가동률), `container.test.ts`(측정값 적용), `test/unit/presentation/view-models/crossover-chart.test.ts`, `crossover-text.test.ts`, `token-units.test.ts`, `test/unit/presentation/components/crossover-screen.test.tsx`, `throughput-import.test.tsx`
+  - Scenarios: 초당 처리량을 가동률로 월 처리량으로 바꾸기. 선택 사용량의 월 비용 순위와 차이. 금액별 근거. 비교 결과 문장 템플릿. 조작 값 변경, 입력 오류, 측정값 적용과 해제. 측정값 적용 후 새로 고쳐도 출처 유지와 근거 보기(E2E)
 
 #### GREEN: Implement to Make Tests Pass
-- [ ] Task 7.5: `src/app/crossover/page.tsx`, 차트와 제어 컴포넌트, `src/infrastructure/import/throughput-csv-parser.ts`
+- [x] Task 7.5: `src/app/crossover/page.tsx`, 차트와 제어 컴포넌트, `src/infrastructure/import/throughput-csv-parser.ts`
 
 #### REFACTOR: Clean Up Code
-- [ ] Task 7.6: 차트 척도 계산을 뷰 모델로 분리한다
+- [x] Task 7.6: 차트 척도 계산을 뷰 모델로 분리한다
 
 #### Quality Gate
-- [ ] Phase 1과 같은 항목 전체 통과
-- [ ] E2E 통과
+- [x] Phase 1과 같은 항목 전체 통과
+- [x] E2E 통과
 
 ## Risk Assessment
 
@@ -437,9 +440,9 @@ pnpm test:e2e         # playwright (5단계부터)
 - Phase 4: 100% (2026-09-25 완료. main 반영과 태그 `phase-4`는 사용자 확인 대기)
 - Phase 5: 100% (2026-09-25 완료. main 반영과 태그 `phase-5`는 사용자 확인 대기)
 - Phase 6: 100% (2026-09-25 완료. main 반영과 태그 `phase-6`는 사용자 확인 대기)
-- Phase 7: 0%
+- Phase 7: 100% (2026-09-25 완료. main 반영과 태그 `phase-7`은 사용자 확인 대기)
 
-Overall: 86% (7단계 중 6단계 완료)
+Overall: 100% (7단계 완료)
 
 ## Notes & Learnings
 
@@ -557,3 +560,17 @@ Overall: 86% (7단계 중 6단계 완료)
 - 질문 탭은 WAI-ARIA 탭 패턴을 따른다. 선택한 탭만 Tab 키로 들어가고 좌우 화살표, Home, End 키로 옮기면 바로 선택한다.
 - Next.js의 경로 안내 요소(route announcer)도 `role="alert"`를 가진다. 손상된 공유 링크를 검사하는 E2E가 알림 두 개를 찾아 실패해서 검색 범위를 `main` 영역으로 좁혔다.
 - 다크 모드와 400px 화면을 스크린숏으로 확인했다. 세 경우 모두 페이지 가로 넘침은 0px이고 좁은 화면에서는 카드가 한 열로 쌓인다. 확인 중에 계산 기록 줄(기준정보 버전과 계산 실행 ID)을 도구 막대 바로 아래로 옮겼다. 카드 높이도 가장 긴 카드에 맞춰 늘어나지 않게 했다.
+
+### Phase 7 기록 (2026-09-25)
+
+- 7단계를 완료했다. 테스트는 827개(E2E 14개 별도)이고 Presentation 커버리지는 구문 95.48%, 분기 80.80%, 함수 97.69%, 줄 95.59%다.
+- `/crossover` 화면은 시안 B의 구성(월 사용량 막대와 연차 버튼, GPU당 월 처리량, 운영 고정비, 로그 축 차트, 월 비용 순위, 비교 결과 문장)을 따른다. 시안의 품질 등급 버튼과 GPU 시간당 단가 선택 대신 자체 운영 대안 선택을 두었다. 등급은 자체 운영 대안의 등급으로 정하고, 단가는 모든 화면이 함께 쓰는 시나리오의 단가 조건으로 정하기 때문이다.
+- 이 화면은 권장 문장을 만들지 않고 '비교 결과'만 표시한다. 처리량이 추정값이면 전환 지점과 처리량 임계값이 이 가정에 따라 달라진다고 경고한다.
+- 선택 사용량의 월 비용 순위, 가장 낮은 대안과 두 번째 대안의 차이는 계산 엔진(`compareMonthlyCosts`)으로 구한다. 화면은 금액을 더하거나 빼지 않는다. 순위의 금액마다 근거 보기(GPU 수, 임대비, 운영비의 산식과 원본 위치)를 연다. 금액마다 근거를 보여주려고 월 비용과 근거를 함께 반환하는 계산 엔진 함수(`apiMonthlyCostDetailAt`, `selfHostMonthlyCostDetailAt`)를 추가했다.
+- 차트는 SVG로 직접 그린다. 척도, 눈금(사용량은 1·3·10 간격, 금액은 10의 거듭제곱), 곡선 경로, 선택 사용량과 전환 지점의 위치는 뷰 모델(`crossover-chart.ts`)에서 계산했다. 부동소수점은 화면 위치를 정할 때만 쓰고 위치 값을 금액 계산에 다시 쓰지 않는다. 미산정 점에서는 선을 끊으며 표 보기도 같은 값을 '미산정'으로 표시한다.
+- 측정 도구는 GPU당 초당 토큰을 보고한다. 월 처리량으로 바꾸는 가동률(0.75, Infra TCO!AD49 메모)을 코드에 적지 않고 기준정보 릴리스에 추가했다. 계산 엔진(`monthlyThroughputOf`)이 초당 토큰 × 3,600초 × 730시간 × 가동률로 월 처리량을 구하고 1토큰 미만은 버린다.
+- CSV 파서(`ThroughputCsvParser`)는 따옴표, CRLF, BOM, 한국어·영문 머리글을 처리한다. 형식이 잘못된 행은 스프레드시트 행 번호와 함께 반환한다. 필수 열 누락, 닫히지 않은 따옴표, 1MB 또는 1,000행 초과는 파일 오류(`INVALID_MEASUREMENT_FILE`)다. 값의 범위(양수, 달력 날짜, 글자 수, 변환 후 1토큰 이상)는 유스케이스가 검사한다.
+- 측정값을 적용하면 시나리오의 처리량이 측정값(출처, 측정일)으로 바뀌고 주소에 기록된다. 다른 화면으로 옮기거나 새로 고쳐도 유지되는지 E2E로 확인했다. 처리량 출처 문자열은 출처, 모델, 하드웨어, 응답 속도를 이어 만든다. 공유 링크의 글자 수 제한(200자)을 넘지 않도록 열별 글자 수를 제한했다.
+- 기본 시나리오의 전환 지점 분석 1회는 약 15~30ms가 걸렸다. 입력할 때마다 다시 계산해도 화면이 멈추지 않으므로 Web Worker는 도입하지 않았다.
+- 다크 모드와 400px 화면을 스크린숏으로 확인했다. 가로 넘침은 0px이다. 확인 중에 곡선 끝 이름표가 잘려 넓은 화면의 오른쪽 여백을 184px로 늘렸다. 좁은 화면에서는 '선택 143B' 표시가 잘려 오른쪽 끝 근처에서는 선의 왼쪽에 두었다.
+- jsdom의 user-event는 range 입력의 키보드 조작을 지원하지 않는다. 사용량 막대 테스트는 change 이벤트로 확인했고, 실제 브라우저 동작은 E2E의 연차 버튼과 막대 표시값(aria-valuetext)으로 확인했다.

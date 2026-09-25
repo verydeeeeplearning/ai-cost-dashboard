@@ -107,6 +107,8 @@ export type DeploymentOptionTemplate = ApiOptionTemplate | GpuOptionTemplate
 export interface GpuSizingRule {
   readonly headroomFactor: SourcedValue<Decimal>
   readonly throughput: SourcedValue<Decimal> & { readonly source: ThroughputSource }
+  /** 월 평균 가동률이다. 측정한 초당 처리량을 GPU당 월 처리량으로 바꿀 때 쓴다. */
+  readonly utilization: SourcedValue<Decimal>
 }
 
 export interface CrossoverDefaults {

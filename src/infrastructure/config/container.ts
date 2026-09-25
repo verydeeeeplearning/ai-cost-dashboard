@@ -6,8 +6,10 @@ import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
 import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision-summary'
 import { CreateDefaultScenario } from '@/application/use-cases/create-default-scenario'
 import { ExportResultCsv } from '@/application/use-cases/export-result-csv'
+import { ImportThroughputMeasurements } from '@/application/use-cases/import-throughput-measurements'
 import { CsvResultExporter } from '@/infrastructure/export/csv-result-exporter'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
+import { ThroughputCsvParser } from '@/infrastructure/import/throughput-csv-parser'
 import {
   LocalStorageScenarioRepository,
   type ScenarioStorage,
@@ -24,6 +26,7 @@ export interface Container {
   readonly composeDecisionSummary: ComposeDecisionSummary
   readonly analyzeCrossover: AnalyzeCrossover
   readonly exportResultCsv: ExportResultCsv
+  readonly importThroughputMeasurements: ImportThroughputMeasurements
   readonly shareStateCodec: ShareStateCodec
   readonly scenarioRepository: ScenarioRepository
 }
@@ -50,6 +53,10 @@ export function createContainer(options: ContainerOptions = {}): Container {
     composeDecisionSummary: new ComposeDecisionSummary(dependencies),
     analyzeCrossover: new AnalyzeCrossover(dependencies),
     exportResultCsv: new ExportResultCsv({ ...dependencies, exporter: new CsvResultExporter() }),
+    importThroughputMeasurements: new ImportThroughputMeasurements({
+      referenceData,
+      parser: new ThroughputCsvParser(),
+    }),
     shareStateCodec: new UrlShareStateCodec(),
     scenarioRepository: new LocalStorageScenarioRepository(
       options.storage ?? (() => globalThis.localStorage),

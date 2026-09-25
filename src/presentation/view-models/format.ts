@@ -40,12 +40,15 @@ export function formatDelta(money: MoneyDto): string {
   return value > 0 ? `+${formatMoney(money)}` : formatMoney(money)
 }
 
-export function formatTokens(tokens: string): string {
-  return COPY.tokens(
-    new Intl.NumberFormat(LOCALE, { notation: 'compact', maximumSignificantDigits: 3 }).format(
-      Number(tokens),
-    ),
+/** 수를 세 자리 유효숫자로 줄여 표기한다. 예를 들어 52,325,000,000은 '52.3B'다. */
+export function compactNumber(value: string | number): string {
+  return new Intl.NumberFormat(LOCALE, { notation: 'compact', maximumSignificantDigits: 3 }).format(
+    Number(value),
   )
+}
+
+export function formatTokens(tokens: string): string {
+  return COPY.tokens(compactNumber(tokens))
 }
 
 export function formatPercent(ratio: string): string {

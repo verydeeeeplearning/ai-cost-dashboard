@@ -20,7 +20,7 @@ function throughputSensitiveRelease(): ReferenceRelease {
   const base = syntheticRelease()
   return syntheticRelease({
     gpuSizing: {
-      headroomFactor: base.gpuSizing.headroomFactor,
+      ...base.gpuSizing,
       throughput: { value: d('10000000'), source: 'estimated', sourceRef: 'Sheet!T1' },
     },
     options: base.options.map((option) =>

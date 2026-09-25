@@ -8,6 +8,7 @@ import { SCENARIO_PARAM } from './app-services'
 const ROUTES = [
   { path: '/', label: COPY.nav.summary },
   { path: '/mix', label: COPY.nav.mix },
+  { path: '/crossover', label: COPY.nav.crossover },
 ] as const
 
 /** 화면을 옮겨도 시나리오를 유지하도록 주소의 시나리오 상태를 이동 링크에 붙인다. */

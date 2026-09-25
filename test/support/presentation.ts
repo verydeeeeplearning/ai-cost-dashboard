@@ -1,6 +1,11 @@
+import type { CrossoverSettings } from '@/application/dtos/crossover-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { Result } from '@/application/errors'
-import type { ReferenceRelease } from '@/application/reference-data/reference-release'
+import type {
+  ApiOptionTemplate,
+  ReferenceRelease,
+} from '@/application/reference-data/reference-release'
+import { AnalyzeCrossover } from '@/application/use-cases/analyze-crossover'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
 import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
 import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision-summary'
@@ -10,6 +15,7 @@ import {
   syntheticRelease,
   syntheticScenario,
 } from './application'
+import { d } from './values'
 
 function valueOf<T>(result: Result<T>): T {
   if (!result.ok) throw new Error(JSON.stringify(result.error))
@@ -46,4 +52,41 @@ export async function summaryFixture(
     new ComposeDecisionSummary(dependencies).execute(scenario).then(valueOf),
   ])
   return { scenario, overview, summary }
+}
+
+/** Balanced 등급의 두 번째 API 대안이다. 백만 토큰당 입력 $2, 출력 $4다. */
+const premiumApi: ApiOptionTemplate = {
+  kind: 'api',
+  id: 'api-premium',
+  name: 'API 프리미엄',
+  model: 'model-premium',
+  channel: 'closed',
+  qualityTier: 'balanced',
+  dataEnvironment: 'provider_managed',
+  pricing: { inputPerMillion: d('2'), outputPerMillion: d('4'), sourceRef: 'Price!premium' },
+  recurringCosts: [],
+  bundledComponents: ['facility', 'maintenance'],
+}
+
+/** 전환 지점 화면용 합성 기준정보다. Balanced 등급에 API 대안 2개와 GPU 임대 대안이 있어 곡선이 3개다. */
+export function crossoverRelease(): ReferenceRelease {
+  const base = syntheticRelease()
+  return syntheticRelease({ options: [...base.options, premiumApi] })
+}
+
+/** 합성 기준정보로 계산한 전환 지점 DTO다. 대안 이름은 시나리오 개요에서 가져온다. */
+export async function crossoverFixture(
+  settings: CrossoverSettings = {},
+  scenario: ScenarioInput = syntheticScenario(),
+  release: ReferenceRelease = crossoverRelease(),
+) {
+  const dependencies = {
+    referenceData: new FakeReferenceDataRepository(release),
+    hasher: new FakeHasher(),
+  }
+  const [overview, view] = await Promise.all([
+    new CalculateScenario(dependencies).execute(scenario).then(valueOf),
+    new AnalyzeCrossover(dependencies).execute(scenario, settings).then(valueOf),
+  ])
+  return { scenario, overview, view }
 }

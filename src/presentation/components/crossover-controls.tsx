@@ -1,0 +1,144 @@
+import { useId } from 'react'
+import type { CrossoverViewDto } from '@/application/dtos/crossover-view'
+import type { FieldIssue } from '@/application/errors'
+import { COPY } from '@/presentation/copy'
+import {
+  SLIDER_STEPS,
+  sliderToUsage,
+  usageToSlider,
+} from '@/presentation/view-models/crossover-chart'
+import { compactNumber, formatTokens } from '@/presentation/view-models/format'
+import styles from './crossover-controls.module.css'
+
+interface CrossoverControlsProps {
+  readonly view: CrossoverViewDto
+  readonly optionName: (optionId: string) => string
+  readonly selfHostOptionId: string
+  /** 선택한 월 사용량이다. 계산이 끝나기 전에도 막대가 바로 움직이도록 조작 값을 쓴다. */
+  readonly monthlyTokens: string
+  readonly throughputText: string
+  readonly operatingCostText: string
+  readonly issues: readonly FieldIssue[]
+  readonly onSelfHostChange: (optionId: string) => void
+  readonly onUsageChange: (monthlyTokens: string) => void
+  readonly onThroughputChange: (text: string) => void
+  readonly onOperatingCostChange: (text: string) => void
+  readonly onReset: () => void
+}
+
+/** 전환 지점 분석 조건이다. 자체 운영 대안, 월 사용량, GPU당 월 처리량, 운영 고정비를 바꾼다. */
+export function CrossoverControls(props: CrossoverControlsProps) {
+  const { view, optionName, monthlyTokens, issues } = props
+  const copy = COPY.crossoverPage
+  const ids = { select: useId(), slider: useId(), throughput: useId(), operating: useId() }
+  const issueOf = (field: string) =>
+    issues.find((issue) => issue.path === `crossover.${field}`)?.message
+  const throughputIssue = issueOf('tokensPerGpuPerMonth')
+  const operatingIssue = issueOf('operatingCostPerMonth')
+  return (
+    <section aria-label={copy.controls} className={styles.controls}>
+      <div className={styles.control}>
+        <label htmlFor={ids.select}>{copy.selfHostLabel}</label>
+        <select
+          id={ids.select}
+          value={props.selfHostOptionId}
+          onChange={(event) => props.onSelfHostChange(event.target.value)}
+        >
+          {view.selfHostCandidates.map((optionId) => (
+            <option key={optionId} value={optionId}>
+              {optionName(optionId)}
+            </option>
+          ))}
+        </select>
+        <span className={styles.hint}>{copy.selfHostHint}</span>
+      </div>
+      <div className={styles.control}>
+        <div className={styles.row}>
+          <label htmlFor={ids.slider}>{copy.usageLabel}</label>
+          <span className={styles.readout}>{copy.usageReadout(formatTokens(monthlyTokens))}</span>
+        </div>
+        <input
+          id={ids.slider}
+          type="range"
+          min={0}
+          max={SLIDER_STEPS}
+          step={1}
+          value={usageToSlider(monthlyTokens, view.range)}
+          aria-valuetext={formatTokens(monthlyTokens)}
+          onChange={(event) =>
+            props.onUsageChange(sliderToUsage(Number(event.target.value), view.range))
+          }
+        />
+        <div role="group" aria-label={copy.usagePresets} className={styles.presets}>
+          {view.usagePresets.map((preset) => (
+            <button
+              key={preset.periodId}
+              type="button"
+              className={styles.preset}
+              aria-pressed={preset.monthlyTokens === monthlyTokens}
+              onClick={() => props.onUsageChange(preset.monthlyTokens)}
+            >
+              {copy.presetButton(preset.label, compactNumber(preset.monthlyTokens))}
+            </button>
+          ))}
+        </div>
+      </div>
+      <TextControl
+        id={ids.throughput}
+        label={copy.throughputLabel}
+        hint={copy.throughputHint}
+        value={props.throughputText}
+        issue={throughputIssue}
+        onChange={props.onThroughputChange}
+      />
+      <TextControl
+        id={ids.operating}
+        label={copy.operatingCostLabel}
+        hint={copy.operatingCostHint}
+        value={props.operatingCostText}
+        issue={operatingIssue}
+        onChange={props.onOperatingCostChange}
+      />
+      <button type="button" className={styles.reset} onClick={props.onReset}>
+        {copy.reset}
+      </button>
+    </section>
+  )
+}
+
+interface TextControlProps {
+  readonly id: string
+  readonly label: string
+  readonly hint: string
+  readonly value: string
+  readonly issue: string | undefined
+  readonly onChange: (text: string) => void
+}
+
+function TextControl({ id, label, hint, value, issue, onChange }: TextControlProps) {
+  const hintId = `${id}-hint`
+  const issueId = `${id}-issue`
+  return (
+    <div className={styles.control}>
+      <label htmlFor={id}>{label}</label>
+      <input
+        id={id}
+        type="text"
+        inputMode="decimal"
+        value={value}
+        aria-invalid={issue !== undefined}
+        aria-describedby={issue === undefined ? hintId : `${issueId} ${hintId}`}
+        className={styles.input}
+        onChange={(event) => onChange(event.target.value)}
+      />
+      {issue === undefined ? null : (
+        <span id={issueId} className={styles.issue}>
+          {issue}
+        </span>
+      )}
+      <span id={hintId} className={styles.hint}>
+        {hint}
+      </span>
+    </div>
+  )
+}

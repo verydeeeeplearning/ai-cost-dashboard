@@ -65,6 +65,8 @@ describe('parseReferenceRelease', () => {
           ?.pricePerGpu?.toString(),
     ).toBe('1.28')
     expect(release.gpuSizing.throughput).toMatchObject({ source: 'estimated' })
+    expect(release.gpuSizing.utilization.value.toString()).toBe('0.75')
+    expect(release.gpuSizing.utilization.sourceRef).toBe('Infra TCO!AD49')
     expect(release.defaults.crossover.operatingCosts.map((cost) => cost.component)).toEqual([
       'personnel',
       'software',
@@ -265,6 +267,20 @@ describe('parseReferenceRelease', () => {
         at(document, 'defaults', 'crossover').thresholdStep = '0'
       },
       'defaults.crossover.thresholdStep',
+    ],
+    [
+      '0인 가동률',
+      (document) => {
+        at(document, 'gpuSizing', 'utilization').value = '0'
+      },
+      'gpuSizing.utilization.value',
+    ],
+    [
+      '1을 넘는 가동률',
+      (document) => {
+        at(document, 'gpuSizing', 'utilization').value = '1.5'
+      },
+      'gpuSizing.utilization.value',
     ],
     [
       '같은 비용 요소의 반복 비용 중복',

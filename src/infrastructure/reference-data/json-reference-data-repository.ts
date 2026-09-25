@@ -174,13 +174,22 @@ function workloadIssues(
 }
 
 function gpuSizingIssues(document: Document): FieldIssue[] {
-  const { headroomFactor, throughput } = document.gpuSizing
+  const { headroomFactor, throughput, utilization } = document.gpuSizing
   return [
     ...(Decimal.parse(headroomFactor.value).compare(Decimal.ONE) < 0
       ? [issue('gpuSizing.headroomFactor.value', 'OUT_OF_RANGE', '여유율은 1 이상이어야 한다')]
       : []),
     ...(isZero(throughput.value)
       ? [issue('gpuSizing.throughput.value', 'OUT_OF_RANGE', '처리량은 0보다 커야 한다')]
+      : []),
+    ...(isZero(utilization.value) || Decimal.parse(utilization.value).compare(Decimal.ONE) > 0
+      ? [
+          issue(
+            'gpuSizing.utilization.value',
+            'OUT_OF_RANGE',
+            '가동률은 0보다 크고 1 이하여야 한다',
+          ),
+        ]
       : []),
   ]
 }
@@ -489,6 +498,7 @@ function toReferenceRelease(document: Document): ReferenceRelease {
         ...sourcedDecimal(document.gpuSizing.throughput),
         source: document.gpuSizing.throughput.source,
       }),
+      utilization: sourcedDecimal(document.gpuSizing.utilization),
     }),
     options: freezeAll(document.deploymentOptions.map(toOptionTemplate)),
     defaults: Object.freeze({

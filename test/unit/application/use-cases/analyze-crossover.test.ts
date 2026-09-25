@@ -85,11 +85,83 @@ describe('AnalyzeCrossover', () => {
     const view = await crossoverOf()
 
     // Assert
-    expect(view.costsAtUsage).toEqual([
-      { optionId: 'api-balanced', cost: usd('360') },
+    expect(
+      view.costsAtUsage.map(({ optionId, cost, provisionedGpus }) => ({
+        optionId,
+        cost,
+        provisionedGpus,
+      })),
+    ).toEqual([
+      { optionId: 'api-balanced', cost: usd('360'), provisionedGpus: undefined },
       { optionId: 'gpu-rental', cost: usd('1730'), provisionedGpus: '1' },
     ])
     expect(view.operatingCostPerMonth).toEqual(usd('1000'))
+  })
+
+  it('선택한 사용량의 대안별 월 비용에 계산 순서대로 근거를 붙인다', async () => {
+    // Act
+    const view = await crossoverOf()
+
+    // Assert
+    const formulas = (optionId: string) =>
+      view.costsAtUsage
+        .find((item) => item.optionId === optionId)
+        ?.evidence.map(({ formulaId }) => formulaId)
+    expect(formulas('api-balanced')).toEqual(['api.token_cost'])
+    expect(formulas('gpu-rental')).toEqual([
+      'capacity.gpu_count',
+      'self_host.gpu_rent',
+      'recurring.component_cost',
+    ])
+    const sizing = view.costsAtUsage.find((item) => item.optionId === 'gpu-rental')?.evidence[0]
+    expect(sizing?.inputs).toContainEqual({
+      name: 'monthlyTokens',
+      value: '500000000',
+      unit: 'tokens/month',
+    })
+  })
+
+  it('선택한 사용량의 월 비용을 낮은 순으로 정렬하고 가장 낮은 대안과 다음 대안의 차이를 계산한다', async () => {
+    // Act
+    const view = await crossoverOf()
+
+    // Assert
+    expect(view.ranking).toEqual({
+      ranked: [
+        { optionId: 'api-balanced', rank: 1, amount: { amount: '360', currency: 'USD' } },
+        { optionId: 'gpu-rental', rank: 2, amount: { amount: '1730', currency: 'USD' } },
+      ],
+      excluded: [],
+      gapToRunnerUp: { amount: '1370', currency: 'USD' },
+    })
+  })
+
+  it('미산정 대안은 순위에서 제외하고 사유를 함께 반환한다', async () => {
+    // Act: 1년 예약 단가가 없는 인스턴스 대안
+    const view = await crossoverOf({ selfHostOptionId: 'gpu-instance' })
+
+    // Assert
+    expect(view.ranking.ranked.map(({ optionId }) => optionId)).toEqual(['api-balanced'])
+    expect(view.ranking.excluded).toEqual([
+      {
+        optionId: 'gpu-instance',
+        cost: {
+          status: 'unknown',
+          reasonCode: 'MISSING_PRICE',
+          missingFields: ['pricePerGpu'],
+          knownPartial: { amount: '1000', currency: 'USD' },
+        },
+      },
+    ])
+    expect(view.ranking.gapToRunnerUp).toBeUndefined()
+  })
+
+  it('전환 지점을 분석할 수 있는 자체 운영 대안을 선택지로 제공한다', async () => {
+    // Act
+    const view = await crossoverOf()
+
+    // Assert
+    expect(view.selfHostCandidates).toEqual(['gpu-rental', 'gpu-instance'])
   })
 
   it('처리량과 운영 고정비를 바꾸면 전환 지점을 다시 계산한다', async () => {
@@ -183,7 +255,7 @@ describe('AnalyzeCrossover', () => {
 
     // Assert
     expect(view.selfHostOptionId).toBe('gpu-instance')
-    expect(view.costsAtUsage.find((item) => item.optionId === 'gpu-instance')).toEqual({
+    expect(view.costsAtUsage.find((item) => item.optionId === 'gpu-instance')).toMatchObject({
       optionId: 'gpu-instance',
       cost: usd('12680'),
       provisionedGpus: '8',

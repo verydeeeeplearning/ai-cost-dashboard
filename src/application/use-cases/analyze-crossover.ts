@@ -2,8 +2,12 @@ import type { CrossoverSettings, CrossoverViewDto } from '@/application/dtos/cro
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { ApplicationError, type FieldIssue, type Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
-import { toCostValueDto } from '@/application/mappers/domain-dto'
-import { toCrossoverResultDto, toThresholdResultDto } from '@/application/mappers/search-dto'
+import { toCostValueDto, toEvidenceDto } from '@/application/mappers/domain-dto'
+import {
+  toCrossoverResultDto,
+  toThresholdResultDto,
+  toUsageRankingDto,
+} from '@/application/mappers/search-dto'
 import { toThroughputDto } from '@/application/mappers/throughput-dto'
 import type { ReferenceRelease } from '@/application/reference-data/reference-release'
 import {
@@ -25,12 +29,15 @@ import {
 import { buildScenarioModel } from '@/application/scenario/scenario-model'
 import { decimalIssues, issue, MIN_THROUGHPUT } from '@/application/scenario/scenario-validation'
 import {
+  apiMonthlyCostDetailAt,
+  compareMonthlyCosts,
   findCrossover,
   findThroughputThreshold,
   monthlyCostsAt,
   selfHostMonthlyCostAt,
+  selfHostMonthlyCostDetailAt,
+  type MonthlyCostDetail,
 } from '@/domain/services/crossover'
-import { sizeGpus } from '@/domain/services/gpu-sizing'
 import { Decimal } from '@/domain/value-objects/decimal'
 
 /**
@@ -131,12 +138,21 @@ function crossoverView(
     defaults.maxMonthlyTokens,
     defaults.chartPoints,
   )
-  const sizing = sizeGpus({ monthlyTokens, capacity: selfHost.capacity })
   const thresholdApi = cheapestApiAt(basis, monthlyTokens)
+  const atUsage: { readonly optionId: string; readonly detail: MonthlyCostDetail }[] = [
+    ...apiOptions.map((api) => ({
+      optionId: api.id,
+      detail: apiMonthlyCostDetailAt(api, inputShare, monthlyTokens),
+    })),
+    { optionId: selfHost.id, detail: selfHostMonthlyCostDetailAt(selfHost, monthlyTokens) },
+  ]
   return deepFreeze({
     record,
     tier: selfHost.qualityTier,
     selfHostOptionId: selfHost.id,
+    selfHostCandidates: release.options
+      .filter(({ id }) => crossoverOptionIssues(release, id).length === 0)
+      .map(({ id }) => id),
     apiOptionIds: apiOptions.map(({ id }) => id),
     workloadIds: [...basis.workloadIds],
     usagePresets: basis.usagePresets.map((preset) => ({
@@ -170,19 +186,19 @@ function crossoverView(
         })),
       },
     ],
-    costsAtUsage: [
-      ...apiOptions.map((api) => ({
-        optionId: api.id,
-        cost: toCostValueDto(apiCostAt(api, monthlyTokens)),
-      })),
-      {
-        optionId: selfHost.id,
-        cost: toCostValueDto(selfHostMonthlyCostAt(selfHost, monthlyTokens)),
-        ...(sizing.status === 'calculated'
-          ? { provisionedGpus: sizing.provisionedGpus.toString() }
-          : {}),
-      },
-    ],
+    costsAtUsage: atUsage.map(({ optionId, detail }) => ({
+      optionId,
+      cost: toCostValueDto(detail.cost),
+      ...(detail.sizing?.status === 'calculated'
+        ? { provisionedGpus: detail.sizing.provisionedGpus.toString() }
+        : {}),
+      evidence: detail.evidence.map(toEvidenceDto),
+    })),
+    ranking: toUsageRankingDto(
+      compareMonthlyCosts(
+        atUsage.map(({ optionId, detail }) => ({ key: optionId, cost: detail.cost })),
+      ),
+    ),
     crossovers: apiOptions.map((api) => ({
       apiOptionId: api.id,
       result: toCrossoverResultDto(

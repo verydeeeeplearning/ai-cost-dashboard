@@ -77,6 +77,38 @@ describe('createContainer', () => {
     }
   })
 
+  it('처리량 측정값 파일을 읽어 기준정보의 가동률로 월 처리량을 구하고 시나리오에 적용한다', async () => {
+    // Arrange
+    const container = createContainer()
+    const scenario = await defaultScenario()
+    const csv = [
+      '모델,하드웨어,응답 속도,GPU당 처리량,출처,측정일',
+      'Llama 4 Scout,A100,50,2500,InferenceX,2026-09-01',
+      'Llama 4 Scout,A100,50,0,InferenceX,2026-09-01',
+    ].join('\n')
+
+    // Act
+    const imported = valueOf(await container.importThroughputMeasurements.execute(csv))
+    const [measurement] = imported.measurements
+    if (measurement === undefined) throw new Error('측정값이 없다')
+    const crossover = valueOf(
+      await container.analyzeCrossover.execute({ ...scenario, throughput: measurement.throughput }),
+    )
+
+    // Assert: 2,500 × 3,600 × 730 × 0.75(Infra TCO!AD49)
+    expect(imported.utilization).toEqual({ value: '0.75', sourceRef: 'Infra TCO!AD49' })
+    expect(measurement.tokensPerGpuPerMonth).toBe('4927500000')
+    expect(imported.errors.map(({ rowNumber, field }) => [rowNumber, field])).toEqual([
+      [3, 'tokensPerSecondPerGpu'],
+    ])
+    expect(crossover.throughput).toEqual({
+      tokensPerGpuPerMonth: '4927500000',
+      source: 'measured',
+      sourceRef: 'InferenceX · Llama 4 Scout · A100 · 50 tok/s/user',
+      measuredAt: '2026-09-01',
+    })
+  })
+
   it('공유 링크로 기본 시나리오를 복원한다', async () => {
     // Arrange
     const { shareStateCodec } = createContainer()

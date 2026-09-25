@@ -1,0 +1,81 @@
+.ranking {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.heading {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  background: var(--surface);
+}
+
+.item[data-lowest='true'] {
+  border-color: var(--accent);
+  background: var(--accent-weak);
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+.name small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tag,
+.excluded {
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.tag {
+  color: var(--accent-ink);
+}
+
+.excluded {
+  color: var(--warn-ink);
+}
+
+.cost {
+  font-family: var(--font-mono);
+  font-weight: 600;
+}
+
+.evidence {
+  font: inherit;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}

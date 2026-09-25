@@ -96,6 +96,11 @@ export const FORMULA_LABELS: Readonly<
     formula: '기간별 비용의 누적 합이다. 할인율과 잔존가치는 반영하지 않는다.',
   },
   'unit.cost_per_user': { title: '인당 비용', formula: '비용 ÷ 사용자 수' },
+  'capacity.monthly_throughput': {
+    title: 'GPU당 월 처리량',
+    formula:
+      'GPU당 월 처리량 = GPU 1개의 초당 토큰 × 3,600초 × 월 730시간 × 가동률. 처리량을 크게 잡지 않도록 1토큰 미만은 버린다.',
+  },
 }
 
 /** 근거 입력값의 이름이다. */
@@ -126,6 +131,8 @@ export const EVIDENCE_INPUT_LABELS: Readonly<Record<string, string>> = {
   amount: '금액',
   activeGpus: 'GPU 수',
   total: '배분 전 총액',
+  tokensPerSecondPerGpu: 'GPU 1개의 초당 토큰',
+  utilization: '가동률',
 }
 
 /** 근거 입력값의 단위다. 목록에 없는 단위는 그대로 표시한다. */
@@ -142,10 +149,12 @@ export const UNIT_LABELS: Readonly<Record<string, string>> = {
   'GPUs/unit': 'GPU/단위',
   GPUs: '개',
   units: '단위',
+  'tokens/s': '토큰/초',
 }
 
 export const ASSUMPTION_LABELS: Readonly<Record<string, string>> = {
   HOURS_PER_MONTH: '월 시간',
+  SECONDS_PER_HOUR: '시간당 초',
   MONTHS_PER_YEAR: '연 개월 수',
   PRICING_CONDITION: '단가 조건',
   THROUGHPUT_SOURCE: '처리량 출처',
@@ -401,5 +410,149 @@ export const COPY = {
       `기준정보 ${title} · 가격 기준 ${priceAsOf} · ${verification} · 계산 실행 ${runId}`,
     unverified: '검증 전',
     verified: '가격 확인',
+  },
+  crossoverPage: {
+    title: '사용량별 전환 지점',
+    description:
+      '월 토큰 사용량에 따라 같은 품질 등급의 API 대안과 자체 운영(GPU 임대) 대안의 월 비용을 비교한다. 월 비용이 역전되는 사용량과 결론이 달라지는 GPU 처리량을 함께 보여준다.',
+    loading: '전환 지점을 계산하는 중이다.',
+    failed: (code: string, message: string) => `전환 지점을 계산할 수 없다(${code}): ${message}`,
+    status: '분석 상태',
+    calculating: '다시 계산하는 중이다.',
+    invalid: '입력 오류가 있어 이전 입력 기준 결과를 표시한다.',
+    controls: '분석 조건',
+    selfHostLabel: '자체 운영 대안',
+    selfHostHint: 'GPU 임대 대안만 고를 수 있다. 같은 품질 등급의 API 대안과 비교한다.',
+    usageLabel: '월 토큰 사용량',
+    usageReadout: (tokens: string) => `${tokens}/월`,
+    usagePresets: '연차 사용량',
+    presetButton: (label: string, tokens: string) => `${label} ${tokens}`,
+    throughputLabel: 'GPU당 월 처리량(B 토큰)',
+    throughputHint: '값을 바꾸면 추정값으로 계산한다. 측정값은 아래 측정값 가져오기에서 적용한다.',
+    operatingCostLabel: '운영 고정비(월, USD)',
+    operatingCostHint:
+      '자체 운영에 더하는 인력비와 소프트웨어비의 월 합계다. 기본값은 기준정보의 운영비다.',
+    reset: '조작 값 되돌리기',
+    verdict: '비교 결과',
+    lowest: '가장 낮음',
+    gpuCount: (count: string) => `GPU ${count}개`,
+    evidenceButton: (name: string) => `${name} 월 비용 근거 보기`,
+    evidenceTitle: (name: string) => `${name} 월 비용 근거`,
+    evidenceSection: (tokens: string) => `월 ${tokens} 사용량의 월 비용`,
+    excluded: '순위에서 제외',
+  },
+  throughputBanner: {
+    label: '처리량 출처',
+    estimated: (tokens: string) => `GPU당 월 처리량 ${tokens}은 추정값이다.`,
+    estimatedDetail:
+      '측정 근거가 없다. 전환 지점과 처리량 임계값은 이 가정에 따라 달라지므로 측정값을 가져와 확인한다.',
+    sourceRef: (ref: string) => `기준정보 위치 ${ref}`,
+    measured: (tokens: string) => `GPU당 월 처리량 ${tokens}은 측정값이다.`,
+    measuredSource: (source: string, measuredAt: string) => `출처 ${source} · 측정일 ${measuredAt}`,
+    notRecorded: '기록 없음',
+  },
+  chart: {
+    title: '월 토큰 사용량에 따른 대안별 월 비용',
+    viewToggle: '차트 보기 방식',
+    chartView: '차트',
+    tableView: '표',
+    legend: '범례',
+    description: (usage: string) =>
+      `월 토큰 사용량(가로축, 로그 척도)에 따른 대안별 월 비용(세로축, 로그 척도) 차트다. 선택 사용량은 월 ${usage}이다.`,
+    yAxis: '월 비용(로그 척도)',
+    xAxis: '월 토큰 사용량(로그 척도)',
+    usageMarker: (tokens: string) => `선택 ${tokens}`,
+    tableCaption: '사용량별 월 비용',
+    tokensColumn: '월 토큰 사용량',
+  },
+  throughputImport: {
+    heading: '처리량 측정값 가져오기',
+    description:
+      'GPU 처리량 측정 결과(CSV)를 가져와 처리량 가정 대신 적용한다. 적용한 측정값은 모든 화면의 계산에 쓴다.',
+    fileLabel: '측정값 CSV 파일',
+    columnsHint:
+      '열: 모델, 하드웨어, 응답 속도(사용자당 초당 토큰), GPU당 처리량(GPU 1개의 초당 토큰), 출처, 측정일(YYYY-MM-DD). 영문 머리글 model, hardware, interactivity, tokens_per_second_per_gpu, source, measured_at도 읽는다.',
+    conversionHint: (utilization: string, sourceRef: string) =>
+      `GPU당 처리량에 가동률 ${utilization}${sourceRef}를 적용해 GPU당 월 처리량으로 바꾼다.`,
+    reading: '파일을 읽는 중이다.',
+    tableCaption: '가져온 측정값',
+    columns: {
+      row: '행',
+      model: '모델',
+      hardware: '하드웨어',
+      interactivity: '응답 속도(사용자당 초당 토큰)',
+      perSecond: 'GPU당 처리량(초당 토큰)',
+      perMonth: 'GPU당 월 처리량',
+      source: '출처',
+      measuredAt: '측정일',
+      action: '적용',
+    },
+    apply: '적용',
+    applied: '적용함',
+    applyLabel: (row: string) => `${row}행 측정값 적용`,
+    clear: '측정값 해제',
+    errorsLabel: '가져오지 못한 행',
+    rowError: (row: string, field: string, message: string) => `${row}행 ${field}: ${message}`,
+    rowErrorWithoutField: (row: string, message: string) => `${row}행: ${message}`,
+    empty: '가져온 측정값이 없다.',
+    failed: (code: string, detail: string) => `측정값 파일을 읽을 수 없다(${code}): ${detail}`,
+    fields: {
+      model: '모델',
+      hardware: '하드웨어',
+      interactivity: '응답 속도',
+      tokensPerSecondPerGpu: 'GPU당 처리량',
+      source: '출처',
+      measuredAt: '측정일',
+    } as Readonly<Record<string, string>>,
+    missingColumn: (field: string) => `${field} 열이 없다`,
+    duplicateColumn: (field: string) => `${field} 열이 두 번 이상 있다`,
+    unterminatedQuote: (row: string) => `${row}행에 닫히지 않은 따옴표가 있다`,
+    fileIssues: {
+      EMPTY_FILE: '머리글과 측정값이 없다',
+      FILE_TOO_LARGE: '1MB 이하의 파일만 읽는다',
+      TOO_MANY_ROWS: '측정값은 1,000행까지 읽는다',
+    } as Readonly<Record<string, string>>,
+  },
+  crossoverText: {
+    heading: (tokens: string, tier: string) => `월 ${tokens} · ${tier} 등급의 월 비용`,
+    lowest: (tokens: string, name: string) => `월 ${tokens}에서는 ${name}의 월 비용이 가장 낮다.`,
+    gap: (name: string, gap: string) => `두 번째로 낮은 ${name}보다 월 ${gap} 낮다.`,
+    tie: (tokens: string, names: string) =>
+      `월 ${tokens}에서는 ${names}의 월 비용이 같고 가장 낮다.`,
+    only: (tokens: string, name: string) =>
+      `월 ${tokens}에서 월 비용을 산정한 대안은 ${name}뿐이다.`,
+    none: (tokens: string) => `월 ${tokens}에서 월 비용을 산정한 대안이 없다.`,
+    crossoverFound: (tokens: string, selfHost: string, api: string) =>
+      `월 사용량이 ${tokens}에 이르면 ${selfHost}의 월 비용이 ${api} 이하가 된다.`,
+    crossoverAtStart: (tokens: string, selfHost: string, api: string) =>
+      `사용량 범위의 시작(월 ${tokens})부터 ${selfHost}의 월 비용이 ${api} 이하다.`,
+    crossoverNone: (min: string, max: string, selfHost: string, api: string) =>
+      `월 ${min}~${max} 범위에서는 ${selfHost}의 월 비용이 ${api} 이하가 되지 않는다.`,
+    crossoverUnknown: (selfHost: string, api: string, reason: string) =>
+      `${selfHost}, ${api}의 전환 지점을 산정하지 못했다(${reason}).`,
+    thresholdNeeded: (
+      selfHost: string,
+      api: string,
+      threshold: string,
+      current: string,
+      source: string,
+    ) =>
+      `이 사용량에서 ${selfHost}의 월 비용이 ${api} 이하가 되려면 GPU당 월 처리량이 ${threshold} 이상이어야 한다. 현재 가정은 GPU당 월 ${current}(${source})이다.`,
+    thresholdMet: (
+      current: string,
+      source: string,
+      selfHost: string,
+      api: string,
+      threshold: string,
+    ) =>
+      `현재 처리량 가정(GPU당 월 ${current}, ${source})에서 ${selfHost}의 월 비용이 ${api} 이하다. 이 사용량에서 ${api} 이하가 되는 최소 처리량은 GPU당 월 ${threshold}이다.`,
+    fixedCostExceeds: (operating: string, api: string, apiCost: string, selfHost: string) =>
+      `운영 고정비(월 ${operating})만으로 ${api}의 월 비용(${apiCost}) 이상이다. 처리량을 높여도 ${selfHost}의 월 비용이 ${api} 이하가 되지 않는다.`,
+    minCapacityCostExceeds: (selfHost: string, api: string) =>
+      `GPU 1개로 이 사용량을 처리해도 ${selfHost}의 월 비용이 ${api}보다 높다.`,
+    notFoundInRange: (selfHost: string, api: string) =>
+      `탐색 범위 안에서 ${selfHost}의 월 비용이 ${api} 이하가 되는 처리량을 찾지 못했다.`,
+    thresholdUnknown: (reason: string) => `처리량 임계값을 산정하지 못했다(${reason}).`,
+    note: '같은 품질 등급의 대안만 비교한다. 같은 등급이어도 모델이 다르면 품질 차이를 함께 검토한다.',
   },
 } as const

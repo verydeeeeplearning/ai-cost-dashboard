@@ -1,0 +1,251 @@
+'use client'
+
+import { useCallback, useEffect, useState } from 'react'
+import type { CrossoverSettings, CrossoverViewDto } from '@/application/dtos/crossover-view'
+import type { ScenarioInput, ThroughputInput } from '@/application/dtos/scenario-input'
+import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
+import type { ThroughputImportDto } from '@/application/dtos/throughput-import'
+import type { ApplicationErrorDto, Result } from '@/application/errors'
+import { COPY } from '@/presentation/copy'
+import { crossoverStatement } from '@/presentation/view-models/crossover-text'
+import { formatTokens } from '@/presentation/view-models/format'
+import { billionsToTokens, tokensToBillions } from '@/presentation/view-models/token-units'
+import { CrossoverChart } from './crossover-chart'
+import { CrossoverControls } from './crossover-controls'
+import { CrossoverRanking } from './crossover-ranking'
+import styles from './crossover-screen.module.css'
+import { EvidenceDrawer } from './evidence-drawer'
+import { RecordLine } from './record-line'
+import { ThroughputImport } from './throughput-import'
+import { ThroughputSourceBanner } from './throughput-source-banner'
+
+/** 전환 지점 화면이 사용하는 유스케이스다. 화면은 계산 엔진을 직접 호출하지 않는다. */
+export interface CrossoverServices {
+  readonly calculateScenario: (input: ScenarioInput) => Promise<Result<ScenarioOverviewDto>>
+  readonly analyzeCrossover: (
+    input: ScenarioInput,
+    settings: CrossoverSettings,
+  ) => Promise<Result<CrossoverViewDto>>
+  readonly importMeasurements: (
+    text: string,
+    releaseId: string,
+  ) => Promise<Result<ThroughputImportDto>>
+}
+
+interface CrossoverScreenProps {
+  readonly initialScenario: ScenarioInput
+  readonly services: CrossoverServices
+  /** 시나리오가 바뀔 때마다 호출한다. 측정값을 적용하면 시나리오의 처리량이 바뀐다. */
+  readonly onScenarioChange?: (scenario: ScenarioInput) => void
+}
+
+interface Request {
+  readonly scenario: ScenarioInput
+  readonly settings: CrossoverSettings
+}
+
+interface Calculated {
+  readonly request: Request
+  readonly overview: ScenarioOverviewDto
+  readonly view: CrossoverViewDto
+}
+
+interface Outcome {
+  readonly request: Request
+  readonly error?: ApplicationErrorDto
+}
+
+/** 입력 칸에 사용자가 입력한 문자열이다. 입력 전에는 계산 결과의 값을 보여준다. */
+interface Drafts {
+  readonly throughput?: string
+  readonly operatingCost?: string
+}
+
+/**
+ * 사용량별 전환 지점 화면(시안 B)이다. 조작 값이나 시나리오가 바뀌면 유스케이스로 다시 계산하고,
+ * 계산이 끝나기 전이나 입력 오류가 있을 때는 이전 결과를 이전 입력 기준이라고 표시한다.
+ */
+export function CrossoverScreen({
+  initialScenario,
+  services,
+  onScenarioChange,
+}: CrossoverScreenProps) {
+  const [request, setRequest] = useState<Request>({ scenario: initialScenario, settings: {} })
+  const [drafts, setDrafts] = useState<Drafts>({})
+  const [calculated, setCalculated] = useState<Calculated>()
+  const [outcome, setOutcome] = useState<Outcome>()
+  const [evidenceOptionId, setEvidenceOptionId] = useState<string>()
+
+  useEffect(() => {
+    let cancelled = false
+    void Promise.all([
+      services.calculateScenario(request.scenario),
+      services.analyzeCrossover(request.scenario, request.settings),
+    ]).then(([overview, view]) => {
+      if (cancelled) {
+        return
+      }
+      if (overview.ok && view.ok) {
+        setCalculated({ request, overview: overview.value, view: view.value })
+        setOutcome({ request })
+        return
+      }
+      setOutcome({
+        request,
+        error: overview.ok ? (view.ok ? undefined : view.error) : overview.error,
+      })
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [request, services])
+
+  const { scenario, settings } = request
+  useEffect(() => {
+    onScenarioChange?.(scenario)
+  }, [scenario, onScenarioChange])
+
+  const closeEvidence = useCallback(() => setEvidenceOptionId(undefined), [])
+  const copy = COPY.crossoverPage
+  const error = outcome?.request === request ? outcome.error : undefined
+  const calculating = outcome?.request !== request
+
+  if (calculated === undefined) {
+    return error === undefined ? (
+      <p role="status">{copy.loading}</p>
+    ) : (
+      <p role="alert">{copy.failed(error.code, error.message)}</p>
+    )
+  }
+
+  const { overview, view } = calculated
+  const optionName = (optionId: string) =>
+    overview.options.find((option) => option.optionId === optionId)?.name ?? optionId
+  const statement = crossoverStatement(view, optionName)
+  const updateSettings = (key: keyof CrossoverSettings, value: string | undefined) =>
+    setRequest((current) => ({ ...current, settings: withSetting(current.settings, key, value) }))
+  const changeThroughput = (throughput: ThroughputInput | undefined) => {
+    setDrafts((current) => ({ ...current, throughput: undefined }))
+    setRequest((current) => ({
+      scenario: withThroughput(current.scenario, throughput),
+      settings: withSetting(current.settings, 'tokensPerGpuPerMonth', undefined),
+    }))
+  }
+  const evidenceTarget = view.costsAtUsage.find((item) => item.optionId === evidenceOptionId)
+  const statusText = error !== undefined ? copy.invalid : calculating ? copy.calculating : ''
+
+  return (
+    <div className={styles.screen}>
+      <RecordLine record={view.record} />
+      <p role="status" aria-label={copy.status} className={styles.status}>
+        {statusText}
+      </p>
+      {error !== undefined && error.code !== 'INVALID_SCENARIO' ? (
+        <p role="alert">{copy.failed(error.code, error.message)}</p>
+      ) : null}
+      <div
+        className={styles.results}
+        data-stale={calculated.request !== request}
+        aria-busy={calculating}
+      >
+        <ThroughputSourceBanner throughput={view.throughput} />
+        <div className={styles.lab}>
+          <CrossoverControls
+            view={view}
+            optionName={optionName}
+            selfHostOptionId={settings.selfHostOptionId ?? view.selfHostOptionId}
+            monthlyTokens={settings.monthlyTokens ?? view.monthlyTokens}
+            throughputText={
+              drafts.throughput ?? tokensToBillions(view.throughput.tokensPerGpuPerMonth)
+            }
+            operatingCostText={
+              drafts.operatingCost ??
+              (view.operatingCostPerMonth.status === 'calculated'
+                ? view.operatingCostPerMonth.value.amount
+                : '')
+            }
+            issues={error?.issues ?? []}
+            onSelfHostChange={(optionId) => updateSettings('selfHostOptionId', optionId)}
+            onUsageChange={(tokens) => updateSettings('monthlyTokens', tokens)}
+            onThroughputChange={(text) => {
+              setDrafts((current) => ({ ...current, throughput: text }))
+              updateSettings(
+                'tokensPerGpuPerMonth',
+                text.trim() === '' ? undefined : billionsToTokens(text),
+              )
+            }}
+            onOperatingCostChange={(text) => {
+              setDrafts((current) => ({ ...current, operatingCost: text }))
+              updateSettings('operatingCostPerMonth', text.trim() === '' ? undefined : text.trim())
+            }}
+            onReset={() => {
+              setDrafts({})
+              setRequest((current) => ({ ...current, settings: {} }))
+            }}
+          />
+          <CrossoverChart view={view} optionName={optionName} />
+        </div>
+        <div className={styles.verdict}>
+          <CrossoverRanking
+            view={view}
+            heading={statement.heading}
+            optionName={optionName}
+            onShowEvidence={setEvidenceOptionId}
+          />
+          <section aria-label={copy.verdict} className={styles.statement}>
+            <span className={styles.statusLabel}>{copy.verdict}</span>
+            <p className={styles.headline}>{statement.headline}</p>
+            <ul className={styles.sentences}>
+              {statement.crossovers.map((text) => (
+                <li key={text}>{text}</li>
+              ))}
+            </ul>
+            <p>{statement.threshold}</p>
+            <p className={styles.note}>{statement.note}</p>
+          </section>
+        </div>
+      </div>
+      <ThroughputImport
+        importMeasurements={(text) => services.importMeasurements(text, scenario.releaseId)}
+        {...(scenario.throughput === undefined ? {} : { applied: scenario.throughput })}
+        onApply={changeThroughput}
+        onClear={() => changeThroughput(undefined)}
+      />
+      {evidenceTarget === undefined ? null : (
+        <EvidenceDrawer
+          title={copy.evidenceTitle(optionName(evidenceTarget.optionId))}
+          sections={[
+            {
+              heading: copy.evidenceSection(formatTokens(view.monthlyTokens)),
+              cost: evidenceTarget.cost,
+              evidence: evidenceTarget.evidence,
+            },
+          ]}
+          record={view.record}
+          onClose={closeEvidence}
+        />
+      )}
+    </div>
+  )
+}
+
+/** 조작 값 하나를 바꾼다. 값이 없으면 조작 값을 빼서 기본값으로 계산하게 한다. */
+function withSetting(
+  settings: CrossoverSettings,
+  key: keyof CrossoverSettings,
+  value: string | undefined,
+): CrossoverSettings {
+  const rest = Object.entries(settings).filter(([name]) => name !== key)
+  return Object.fromEntries(value === undefined ? rest : [...rest, [key, value]])
+}
+
+/** 시나리오의 처리량을 바꾼다. 값이 없으면 기준정보의 처리량으로 계산한다. */
+function withThroughput(
+  scenario: ScenarioInput,
+  throughput: ThroughputInput | undefined,
+): ScenarioInput {
+  const rest = Object.fromEntries(
+    Object.entries(scenario).filter(([name]) => name !== 'throughput'),
+  ) as Omit<ScenarioInput, 'throughput'>
+  return throughput === undefined ? rest : { ...rest, throughput }
+}

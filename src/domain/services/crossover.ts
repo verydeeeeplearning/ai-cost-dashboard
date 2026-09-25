@@ -13,12 +13,22 @@ import {
 import { firstIntegerWhere } from '@/domain/shared/integer-search'
 import { mergeMissingReasons, type MissingReason } from '@/domain/shared/missing-reasons'
 import { SEARCH_REASON_CODES, type SearchReasonCode } from '@/domain/shared/reason-codes'
-import { sumCosts, type CostValue, type UnknownCost } from '@/domain/value-objects/cost-value'
+import { COST_COMPONENTS } from '@/domain/value-objects/cost-boundary'
+import {
+  rankByCost,
+  type CostEntry,
+  type CostRanking,
+  type CostValue,
+  type UnknownCost,
+} from '@/domain/value-objects/cost-value'
 import { Decimal } from '@/domain/value-objects/decimal'
+import type { Evidence } from '@/domain/value-objects/evidence'
 import type { Money } from '@/domain/value-objects/money'
 import { splitTokenVolume } from '@/domain/value-objects/token-volume'
-import { calculateApiOptionCost } from './api-cost'
-import { calculateSelfHostCost } from './self-host-cost'
+import { calculateApiOptionCost, type ApiOptionCost } from './api-cost'
+import type { GpuSizing } from './gpu-sizing'
+import type { ComponentCosts } from './recurring-cost'
+import { calculateSelfHostCost, type SelfHostPeriodCost } from './self-host-cost'
 
 /** 월 비용을 비교하는 API 대안과 자체 운영 대안이다. */
 export interface MonthlyCostModel {
@@ -75,6 +85,20 @@ export type CrossoverResult = CrossoverFound | SearchNotFound | SearchUnknown
 
 export type ThroughputThresholdResult = ThroughputThresholdFound | SearchNotFound | SearchUnknown
 
+/** 한 달 비용과 그 근거다. 근거는 계산 순서대로 나열한다. */
+export interface MonthlyCostDetail {
+  readonly cost: CostValue
+  readonly evidence: readonly Evidence[]
+  /** GPU 대안이면 이 사용량의 GPU 수 산정이다. */
+  readonly sizing?: GpuSizing
+}
+
+export interface MonthlyCostComparison<K> {
+  readonly ranking: CostRanking<K>
+  /** 가장 낮은 비용과 두 번째로 낮은 비용의 차이다. 산정한 비용이 2개 미만이면 없다. */
+  readonly gapToRunnerUp?: Money
+}
+
 const ONE_MONTH = Decimal.ONE
 const MONTHLY_PERIOD_ID = 'month'
 const MONTHLY_USAGE_KEY = 'monthly-usage'
@@ -91,6 +115,54 @@ export function monthlyCostsAt(model: MonthlyCostModel, monthlyTokens: Decimal):
     selfHost: selfHostMonthlyCost(model.selfHost, monthlyTokens),
   }
   return Object.freeze(costs)
+}
+
+/** API 대안의 1개월 비용과 근거다. 토큰 비용 근거 다음에 고정비 요소의 근거를 둔다. */
+export function apiMonthlyCostDetailAt(
+  api: ApiDeploymentOption,
+  inputShare: Decimal,
+  monthlyTokens: Decimal,
+): MonthlyCostDetail {
+  requireBetween(inputShare, Decimal.ZERO, Decimal.ONE, 'inputShare')
+  requireNonNegative(monthlyTokens, 'monthlyTokens')
+  const result = apiMonthlyResult(api, inputShare, monthlyTokens)
+  const detail: MonthlyCostDetail = {
+    cost: result.total,
+    evidence: Object.freeze([
+      ...result.usageCosts.map(({ calculation }) => calculation.evidence),
+      ...componentEvidence(result.fixedComponents),
+    ]),
+  }
+  return Object.freeze(detail)
+}
+
+/** GPU 임대 대안의 1개월 비용과 근거다. GPU 수 산정, 비용 요소 순서로 근거를 둔다. */
+export function selfHostMonthlyCostDetailAt(
+  option: GpuDeploymentOption,
+  monthlyTokens: Decimal,
+): MonthlyCostDetail {
+  requireRental(option)
+  requireNonNegative(monthlyTokens, 'monthlyTokens')
+  const period = selfHostMonthlyPeriod(option, monthlyTokens)
+  const detail: MonthlyCostDetail = {
+    cost: period.total,
+    sizing: period.sizing,
+    evidence: Object.freeze([period.sizing.evidence, ...componentEvidence(period.components)]),
+  }
+  return Object.freeze(detail)
+}
+
+/** 월 비용을 낮은 순으로 정렬하고, 가장 낮은 비용과 두 번째로 낮은 비용의 차이를 구한다. 미산정 비용은 순위에서 제외한다. */
+export function compareMonthlyCosts<K>(entries: readonly CostEntry<K>[]): MonthlyCostComparison<K> {
+  const ranking = rankByCost(entries)
+  const [lowest, runnerUp] = ranking.ranked
+  const comparison: MonthlyCostComparison<K> = {
+    ranking,
+    ...(lowest === undefined || runnerUp === undefined
+      ? {}
+      : { gapToRunnerUp: runnerUp.amount.minus(lowest.amount) }),
+  }
+  return Object.freeze(comparison)
 }
 
 /**
@@ -226,11 +298,16 @@ function requireRental(option: GpuDeploymentOption): void {
 }
 
 function apiMonthlyCost(model: MonthlyCostModel, monthlyTokens: Decimal): CostValue {
-  const usage = {
-    key: MONTHLY_USAGE_KEY,
-    volume: splitTokenVolume(monthlyTokens, model.inputShare),
-  }
-  return calculateApiOptionCost(model.api, [usage], ONE_MONTH).total
+  return apiMonthlyResult(model.api, model.inputShare, monthlyTokens).total
+}
+
+function apiMonthlyResult(
+  api: ApiDeploymentOption,
+  inputShare: Decimal,
+  monthlyTokens: Decimal,
+): ApiOptionCost {
+  const usage = { key: MONTHLY_USAGE_KEY, volume: splitTokenVolume(monthlyTokens, inputShare) }
+  return calculateApiOptionCost(api, [usage], ONE_MONTH)
 }
 
 /** GPU 임대 대안의 1개월 비용을 계산 엔진으로 구한다. 월 사용량이 0이면 고정비만 남는다. */
@@ -244,11 +321,28 @@ export function selfHostMonthlyCostAt(
 }
 
 function selfHostMonthlyCost(option: GpuDeploymentOption, monthlyTokens: Decimal): CostValue {
-  const result = calculateSelfHostCost(option, [
+  return selfHostMonthlyPeriod(option, monthlyTokens).total
+}
+
+/** 계산 기간이 1개월 하나이므로 그 기간의 비용이 월 비용이다. */
+function selfHostMonthlyPeriod(
+  option: GpuDeploymentOption,
+  monthlyTokens: Decimal,
+): SelfHostPeriodCost {
+  const [period] = calculateSelfHostCost(option, [
     { periodId: MONTHLY_PERIOD_ID, months: ONE_MONTH, monthlyTokens },
-  ])
-  // 계산 기간이 1개월 하나이므로 기간 합계가 월 비용이다.
-  return sumCosts(result.periods.map(({ total }) => total))
+  ]).periods
+  if (period === undefined) {
+    throw new InvalidArgumentError('1개월 비용 계산 결과가 없다.')
+  }
+  return period
+}
+
+function componentEvidence(components: ComponentCosts): Evidence[] {
+  return COST_COMPONENTS.flatMap((component) => {
+    const calculation = components[component]
+    return calculation === undefined ? [] : [calculation.evidence]
+  })
 }
 
 /** 임계값 탐색에서 가정한 처리량은 측정값이 아니므로 추정값으로 표시한다. */

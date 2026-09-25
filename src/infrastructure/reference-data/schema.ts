@@ -137,6 +137,7 @@ export const releaseDocumentSchema = z.strictObject({
       sourceRef: text.optional(),
       note: text.optional(),
     }),
+    utilization: sourced(decimalString),
   }),
   deploymentOptions: z.array(z.discriminatedUnion('kind', [apiOption, gpuOption])).min(1),
   defaults: z.strictObject({
