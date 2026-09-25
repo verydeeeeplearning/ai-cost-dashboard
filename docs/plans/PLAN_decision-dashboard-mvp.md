@@ -232,35 +232,39 @@ pnpm test:e2e         # playwright (5단계부터)
 
 ### Phase 3: 조건, 비교, 결론 규칙
 **Goal**: 업무 조건에 따른 대안 차단, 비교 조건 점검, 업무별 조합 계산, 결론 표시 조건, 전환 지점, 민감도를 구현한다.
-**Status**: Pending
+**Status**: In Progress (RED 완료, GREEN 미착수)
 **Estimated**: 3~4시간
 
 #### RED: Write Failing Tests First
-- [ ] Test 3.1: 조건 충족 여부
+- [x] Test 3.1: 조건 충족 여부
   - File(s): `test/unit/domain/policies/eligibility.test.ts`
   - Scenarios: Flagship 업무와 Balanced 자체 운영 대안은 `TIER_INSUFFICIENT`로 차단. 자체 관리 환경이 필요한 업무와 외부 API 대안은 `DATA_CONSTRAINT`로 차단. 여러 조건을 위반하면 사유를 모두 반환. 조건이 없으면 선택 가능
-- [ ] Test 3.2: 비교 조건 점검
+- [x] Test 3.2: 비교 조건 점검
   - File(s): `test/unit/domain/policies/comparability.test.ts`
   - Scenarios: GPU 단가 조건 혼재는 `PRICING_CONDITION`. 비용 포함 범위 차이는 `COST_BOUNDARY`와 누락 요소 목록. 수요 기준 차이는 `DEMAND_BASIS`. 모두 일치하면 비교 가능
-- [ ] Test 3.3: 업무별 조합
+- [x] Test 3.3: 업무별 조합
   - File(s): `test/unit/domain/services/mix.test.ts`
   - Scenarios: 업무마다 정확히 1개를 선택해야 한다. 차단된 대안 선택은 거부한다. 합계는 선택한 조합만 더한다. 자체 운영은 해당 대안을 선택한 업무의 토큰 합으로 GPU 수를 다시 계산한다(업무 1개만 선택해도 최소 GPU와 고정비 포함). 미산정 셀을 선택하면 합계는 미산정이고 부분합을 보존한다. 기준안이 0이면 증감률은 적용 불가이고 절대 차이만 제공한다
-- [ ] Test 3.4: 결론 표시 조건
+- [x] Test 3.4: 결론 표시 조건
   - File(s): `test/unit/domain/policies/decision-gate.test.ts`
   - Scenarios: 모든 선택 값 산정, 비교 조건 일치, 업무별 품질 조건 설정을 충족하면 결론 표시. 하나라도 실패하면 `comparison_only` 상태와 사유 목록. 추정 처리량이 결론에 영향을 주면 `conditional` 상태
-- [ ] Test 3.5: 전환 지점
+- [x] Test 3.5: 전환 지점
   - File(s): `test/unit/domain/services/crossover.test.ts`
   - Scenarios: 워크북 가정(A100 1년 예약 $1.28/시간, GPU당 월 2.0B, 고정비 월 $22,500, Balanced Open API)은 월 1~300B 범위에 전환 지점이 없다. 처리량 10B이면 전환 지점이 있다. 월 156.974B의 처리량 임계값은 4.1B(0.1 단위 탐색)다. 고정비가 API 비용 이상이면 `FIXED_COST_EXCEEDS`
-- [ ] Test 3.6: 민감도
+- [x] Test 3.6: 민감도
   - File(s): `test/unit/domain/services/sensitivity.test.ts`
   - Scenarios: 가정별 낮음·기준·높음 값의 총비용 변화, 영향 크기 순 정렬, 결론이 달라지는 가정 표시
-- [ ] Test 3.7: 결론 구성
+- [x] Test 3.7: 결론 구성
   - File(s): `test/unit/domain/services/decision-statement.test.ts`
   - Scenarios: 결론은 문장 문자열이 아닌 구조화된 토큰(질문 유형, 권장 조합, 조건 목록)으로 반환. 금지 표현 목록('최적', '정확', '실시간', '검증 완료')을 상수로 제공
+- [x] 추가 테스트(계획 외)
+  - File(s): `test/unit/domain/services/baseline-comparison.test.ts`, `test/unit/domain/shared/missing-reasons.test.ts`, `test/unit/domain/value-objects/decimal.test.ts`
+  - Scenarios: 기준안 대비 절대 차이와 증감률(기준안이 0이면 증감률 적용 불가). 서로 다른 미산정 사유의 병합(`INCOMPLETE_COMPONENTS`). `Decimal.floor`와 JSON 직렬화
 
 #### GREEN: Implement to Make Tests Pass
 - [ ] Task 3.8: `src/domain/policies/eligibility.ts`, `comparability.ts`, `decision-gate.ts`
-- [ ] Task 3.9: `src/domain/services/mix.ts`, `crossover.ts`, `sensitivity.ts`, `decision-statement.ts`
+- [ ] Task 3.9: `src/domain/services/mix.ts`, `crossover.ts`, `sensitivity.ts`, `decision-statement.ts`, `baseline-comparison.ts`
+- [ ] 추가 구현(계획 외 테스트 대응): `Decimal.floor()`, `Decimal.toJSON()`, `InvalidSelectionError`(오류 코드 `INVALID_SELECTION`), `src/domain/shared/missing-reasons.ts`
 
 #### REFACTOR: Clean Up Code
 - [ ] Task 3.10: 사유 코드를 한 곳에 정리하고 정책 함수의 입력 형태를 통일한다
@@ -400,7 +404,7 @@ pnpm test:e2e         # playwright (5단계부터)
 
 ## Rollback Strategy
 
-각 단계를 완료하면 `feat/decision-dashboard-mvp` 브랜치에 커밋하고 `phase-N` 태그를 남긴다. DB 마이그레이션이 없으므로 코드 되돌리기만으로 이전 상태를 복구할 수 있다.
+각 단계를 완료하면 `feat/decision-dashboard-mvp` 브랜치에 커밋하고 `phase-N` 태그를 남긴다. 다음으로 로컬 main을 fast-forward로 반영하고, main과 태그를 비공개 원격 저장소(origin, https://github.com/verydeeeeplearning/ai-cost-dashboard)에 push한다. DB 마이그레이션이 없으므로 코드 되돌리기만으로 이전 상태를 복구할 수 있다.
 
 ### If Phase 1 Fails
 - 생성한 설정 파일, `src/`, `test/`를 삭제하고 기준 커밋으로 되돌린다.
@@ -415,13 +419,13 @@ pnpm test:e2e         # playwright (5단계부터)
 
 - Phase 1: 100% (2026-09-25 완료, 태그 `phase-1`)
 - Phase 2: 100% (2026-09-25 완료, 태그 `phase-2`)
-- Phase 3: 0%
+- Phase 3: 40% (RED 완료, GREEN 미착수. 2026-09-25 사용자 요청으로 main 반영, 태그 없음)
 - Phase 4: 0%
 - Phase 5: 0%
 - Phase 6: 0%
 - Phase 7: 0%
 
-Overall: 29% (7단계 중 2단계 완료)
+Overall: 34% (7단계 중 2단계 완료, 3단계 진행 중)
 
 ## Notes & Learnings
 
@@ -452,3 +456,14 @@ Overall: 29% (7단계 중 2단계 완료)
 - 커밋 전에 코드 리뷰 에이전트로 Domain 계층 16개 파일의 계산 정확성을 점검했고, 결함은 보고되지 않았다. 다만 직접 점검에서 API 비용과 GPU 수 산정의 수요 0 처리 규칙이 서로 다른 것을 확인했다. 따라서 테스트 2개를 먼저 추가해 실패를 확인한 뒤 GPU 수 산정 규칙을 수정했다.
 - 공유 인프라 배분의 반올림 차이는 토큰 비중이 가장 큰 업무에 더한다. 따라서 배분 합계는 배분 전 총액과 항상 같다. 또한 전체 토큰이 0이면 배분을 적용하지 않고 총액만 유지한다.
 - 반복 비용 금액은 기간 전체에 같은 값을 적용한다. 워크북처럼 연차별로 인력비가 달라지는 경우는 4단계 기준정보에서 기간별 값으로 표현하는 방안을 검토한다.
+
+### Phase 3 진행 기록 (2026-09-25)
+
+- 3단계 RED 테스트를 작성했고, 사용자 요청에 따라 구현 전 상태를 main에 반영했다. 따라서 main의 최신 커밋에서는 테스트 파일 10개가 실패한다. 이 중 9개는 구현 모듈이 없어서 실패하고, `decimal.test.ts`는 `floor`와 JSON 직렬화 테스트 7건이 실패한다. 또한 `pnpm typecheck`도 같은 이유로 실패하며, 기존 테스트 253개는 통과한다.
+- 다음 작업은 GREEN 구현이다. 구현할 함수의 이름, 입력 형식, 반환 형식은 테스트 파일이 정의한다. 따라서 테스트 기대값을 바꾸지 않고 구현으로 통과시키는 것을 원칙으로 한다. 품질 기준을 모두 통과한 뒤에 `phase-3` 태그를 추가하고, main과 태그를 origin에 push한다.
+- 미산정 사유 병합 규칙은 `mergeMissingReasons`로 통일한다. 사유가 하나이면 그 사유를 유지하고, 사유가 여러 개이면 `INCOMPLETE_COMPONENTS`를 사용하며, 누락 필드는 입력 순서대로 중복 없이 합친다. 예를 들어 `compareWithBaseline`과 `findCrossover`는 양쪽 값이 서로 다른 사유로 미산정이면 이 규칙으로 사유와 누락 필드를 합친다. 또한 결론 구성 결과는 JSON으로 직렬화하므로, `Decimal.toJSON()`은 정규 문자열을 반환해야 한다.
+- 전환 지점 계산에는 백만 토큰당 단가를 그대로 사용한다. 토큰당 단가(약 4.3e-7)로 환산하면 소수점 이하 12자리 고정소수점에서 유효숫자가 6자리만 남기 때문이다. 따라서 금액은 토큰 수 × 백만 토큰당 단가 ÷ 1,000,000 순서로 계산한다.
+- 전환 지점 탐색 방식은 다음과 같이 설계했다. 먼저 GPU 수별 구간마다 자체 운영 비용이 API 비용 이하가 되는 최소 토큰 수를 닫힌 형식(closed-form) 식으로 계산한다. 다음으로 후보 구간과 앞뒤 1개 구간을 확인하고, 마지막으로 1개월 기준 엔진 계산(`calculateSelfHostCost`, `calculateApiCost`)으로 결과를 검증한다. 처리량 임계값은 탐색 단위의 배수에서 이진 탐색으로 계산하고, 고정비가 API 비용 이상이면 `FIXED_COST_EXCEEDS`를 반환한다.
+- 테스트 기대값은 직접 계산으로 확인했다. 워크북 가정(GPU당 월 2.0B)에서는 월 1~300B 범위에 전환 지점이 없고, GPU당 월 10B이면 전환 지점은 월 약 72.13B다. 또한 월 156,974,400,000 토큰의 처리량 임계값은 GPU당 월 4.1B이며, 이때 GPU 46개의 자체 운영 비용은 $65,482.40이고 API 비용은 $67,264.56이다. 입력 토큰 비중은 워크북 2년차 수요 기준(입력 448,588.8M ÷ 전체 627,897.6M)이다.
+- 테스트 제목에서 자리표시자(`%s`) 바로 뒤에 조사나 서술격 조사를 쓰지 않는다. 값에 따라 알맞은 조사 형태가 달라지기 때문이다. 따라서 기존 테스트 파일 10개의 제목을 'ceil(%s) = %s' 또는 '범위를 벗어난 입력값을 거부한다: %s' 형식으로 수정했다.
+- 4단계 기준정보 작업에서 확인해야 할 사항이 있다. 워크북의 Open API 단가가 시트마다 다르다. 예를 들어 Infra TCO 시트(H37:I39)는 백만 토큰당 입력·출력 단가를 0.1/0.2, 0.3/0.75, 2.5/5로 기록하고, Calculation - AI Tokenomics Sum 시트(L34:M36)는 0.07/0.2, 0.25/0.75, 2.25/4로 기록한다. 3단계 테스트는 Infra TCO 시트의 Balanced 단가(0.3/0.75)를 사용한다. 따라서 기준정보에는 사용한 값의 원본 셀 위치를 기록하고, 두 값의 차이를 '검증 전' 항목으로 표시해야 한다.

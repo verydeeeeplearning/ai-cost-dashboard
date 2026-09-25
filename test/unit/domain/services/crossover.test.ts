@@ -1,0 +1,245 @@
+import { describe, expect, it } from 'vitest'
+import { createApiOption, createGpuOption } from '@/domain/entities/deployment-option'
+import { InvalidInputError } from '@/domain/errors/domain-error'
+import {
+  findCrossover,
+  findThroughputThreshold,
+  monthlyCostsAt,
+  type CrossoverInput,
+  type ThroughputThresholdInput,
+} from '@/domain/services/crossover'
+import { apiOptionProps, gpuOptionProps } from '../../../support/builders'
+import { captureError } from '../../../support/capture-error'
+import { d } from '../../../support/values'
+
+const BILLION = d('1000000000')
+const billions = (value: string) => d(value).times(BILLION)
+
+// 워크북 2년차 수요의 입력 토큰 비중이다(입력 448,588.8M ÷ 전체 627,897.6M).
+const inputShare = d('448588.8').dividedBy(d('627897.6'))
+
+// Balanced Open API: 백만 토큰당 입력 $0.3, 출력 $0.75
+const openBalanced = createApiOption(apiOptionProps())
+
+// NeoCloud A100 1년 예약 $1.28/시간, 여유율 1.2, 인력비와 소프트웨어 비용 합계 월 $22,500
+function neocloud(throughputBillions?: string) {
+  return createGpuOption(
+    gpuOptionProps({
+      capacity: {
+        headroomFactor: d('1.2'),
+        gpusPerUnit: d('1'),
+        ...(throughputBillions === undefined
+          ? {}
+          : {
+              throughput: {
+                tokensPerGpuPerMonth: billions(throughputBillions),
+                source: 'estimated' as const,
+              },
+            }),
+      },
+      acquisition: {
+        kind: 'rental',
+        pricingCondition: 'reserved_1_year',
+        pricePerGpu: d('1.28'),
+        billingUnit: 'gpu_hour',
+      },
+      recurringCosts: [
+        { component: 'personnel', basis: 'per_year', amount: d('240000') },
+        { component: 'software', basis: 'per_year', amount: d('30000') },
+      ],
+    }),
+  )
+}
+
+const crossoverInput = (overrides: Partial<CrossoverInput> = {}): CrossoverInput => ({
+  api: openBalanced,
+  selfHost: neocloud('2'),
+  inputShare,
+  minMonthlyTokens: billions('1'),
+  maxMonthlyTokens: billions('300'),
+  ...overrides,
+})
+
+const thresholdInput = (
+  overrides: Partial<ThroughputThresholdInput> = {},
+): ThroughputThresholdInput => ({
+  api: openBalanced,
+  selfHost: neocloud('2'),
+  inputShare,
+  monthlyTokens: d('156974400000'),
+  step: billions('0.1'),
+  maxThroughput: billions('100'),
+  ...overrides,
+})
+
+describe('findCrossover', () => {
+  it('워크북 가정(GPU당 월 2.0B)에서는 월 1~300B 범위에 전환 지점이 없다', () => {
+    expect(findCrossover(crossoverInput())).toEqual({
+      status: 'not_found',
+      reasonCode: 'NO_CROSSOVER_IN_RANGE',
+    })
+  })
+
+  it('GPU당 처리량이 월 10B이면 월 약 72.13B에서 전환 지점이 생긴다', () => {
+    // Arrange
+    const input = crossoverInput({ selfHost: neocloud('10') })
+
+    // Act
+    const result = findCrossover(input)
+
+    // Assert
+    expect(result.status).toBe('found')
+    if (result.status !== 'found') return
+    expect(result.monthlyTokens.compare(billions('72.13'))).toBe(1)
+    expect(result.monthlyTokens.compare(billions('72.14'))).toBe(-1)
+    expect(result.selfHostCost.compare(result.apiCost)).toBeLessThanOrEqual(0)
+    const justBefore = monthlyCostsAt(input, result.monthlyTokens.minus(d('1')))
+    expect(
+      justBefore.selfHost.status === 'calculated' && justBefore.api.status === 'calculated',
+    ).toBe(true)
+    if (justBefore.selfHost.status !== 'calculated' || justBefore.api.status !== 'calculated')
+      return
+    expect(justBefore.selfHost.value.compare(justBefore.api.value)).toBe(1)
+  })
+
+  it('API 고정비가 커서 범위 시작점부터 자체 운영 비용이 낮으면 시작점이 전환 지점이다', () => {
+    // Arrange
+    const api = createApiOption(
+      apiOptionProps({
+        recurringCosts: [{ component: 'software', basis: 'per_month', amount: d('100000') }],
+      }),
+    )
+
+    // Act
+    const result = findCrossover(crossoverInput({ api }))
+
+    // Assert
+    expect(result.status).toBe('found')
+    if (result.status !== 'found') return
+    expect(result.monthlyTokens.toString()).toBe('1000000000')
+  })
+
+  it('API 단가가 없으면 전환 지점은 미산정이다', () => {
+    // Arrange
+    const api = createApiOption(apiOptionProps({ pricing: { inputPerMillion: d('0.3') } }))
+
+    // Act & Assert
+    expect(findCrossover(crossoverInput({ api }))).toEqual({
+      status: 'unknown',
+      reasonCode: 'MISSING_PRICE',
+      missingFields: ['outputPrice'],
+    })
+  })
+
+  it('GPU 처리량이 없으면 전환 지점은 미산정이다', () => {
+    expect(findCrossover(crossoverInput({ selfHost: neocloud() }))).toEqual({
+      status: 'unknown',
+      reasonCode: 'MISSING_THROUGHPUT',
+      missingFields: ['throughputPerGpu'],
+    })
+  })
+
+  it('API 단가와 GPU 처리량이 모두 없으면 누락 필드를 모두 반환한다', () => {
+    // Arrange
+    const api = createApiOption(apiOptionProps({ pricing: { inputPerMillion: d('0.3') } }))
+
+    // Act & Assert
+    expect(findCrossover(crossoverInput({ api, selfHost: neocloud() }))).toEqual({
+      status: 'unknown',
+      reasonCode: 'INCOMPLETE_COMPONENTS',
+      missingFields: ['outputPrice', 'throughputPerGpu'],
+    })
+  })
+
+  it('GPU 구매 대안은 월 비용 전환 지점 분석을 지원하지 않는다', () => {
+    // Arrange
+    const onPremise = createGpuOption(
+      gpuOptionProps({ acquisition: { kind: 'purchase', pricePerGpu: d('14500') } }),
+    )
+
+    // Act
+    const error = captureError(() => findCrossover(crossoverInput({ selfHost: onPremise })))
+
+    // Assert
+    expect(error).toBeInstanceOf(InvalidInputError)
+    expect((error as InvalidInputError).field).toBe('acquisition')
+  })
+
+  it.each<[string, Partial<CrossoverInput>]>([
+    ['minMonthlyTokens', { minMonthlyTokens: d('0') }],
+    ['maxMonthlyTokens', { minMonthlyTokens: billions('10'), maxMonthlyTokens: billions('5') }],
+    ['inputShare', { inputShare: d('1.5') }],
+  ])('%s 값이 규칙에 맞지 않으면 거부한다', (field, overrides) => {
+    // Act
+    const error = captureError(() => findCrossover(crossoverInput(overrides)))
+
+    // Assert
+    expect(error).toBeInstanceOf(InvalidInputError)
+    expect((error as InvalidInputError).field).toBe(field)
+  })
+})
+
+describe('findThroughputThreshold', () => {
+  it('월 156.974B의 처리량 임계값은 0.1B 단위 탐색에서 GPU당 월 4.1B다', () => {
+    // Act
+    const result = findThroughputThreshold(thresholdInput())
+
+    // Assert
+    expect(result.status).toBe('found')
+    if (result.status !== 'found') return
+    expect(result.tokensPerGpuPerMonth.toString()).toBe('4100000000')
+    expect(result.selfHostCost.toString()).toBe('65482.4 USD')
+    expect(result.selfHostCost.compare(result.apiCost)).toBe(-1)
+  })
+
+  it('자체 운영 고정비가 API 비용 이상이면 FIXED_COST_EXCEEDS다', () => {
+    // Arrange
+    const expensive = createGpuOption(
+      gpuOptionProps({
+        recurringCosts: [{ component: 'personnel', basis: 'per_year', amount: d('1200000') }],
+      }),
+    )
+
+    // Act & Assert
+    expect(findThroughputThreshold(thresholdInput({ selfHost: expensive }))).toEqual({
+      status: 'not_found',
+      reasonCode: 'FIXED_COST_EXCEEDS',
+    })
+  })
+
+  it('탐색 범위에서 임계값을 찾지 못하면 NOT_FOUND_IN_RANGE다', () => {
+    expect(findThroughputThreshold(thresholdInput({ maxThroughput: billions('3') }))).toEqual({
+      status: 'not_found',
+      reasonCode: 'NOT_FOUND_IN_RANGE',
+    })
+  })
+
+  it('처리량 입력이 없는 대안도 임계값을 탐색할 수 있다', () => {
+    expect(findThroughputThreshold(thresholdInput({ selfHost: neocloud() })).status).toBe('found')
+  })
+
+  it('API 단가가 없으면 임계값은 미산정이다', () => {
+    // Arrange
+    const api = createApiOption(apiOptionProps({ pricing: { outputPerMillion: d('0.75') } }))
+
+    // Act & Assert
+    expect(findThroughputThreshold(thresholdInput({ api }))).toEqual({
+      status: 'unknown',
+      reasonCode: 'MISSING_PRICE',
+      missingFields: ['inputPrice'],
+    })
+  })
+
+  it.each<[string, Partial<ThroughputThresholdInput>]>([
+    ['monthlyTokens', { monthlyTokens: d('0') }],
+    ['step', { step: d('0') }],
+    ['maxThroughput', { step: billions('1'), maxThroughput: billions('0.5') }],
+  ])('%s 값이 규칙에 맞지 않으면 거부한다', (field, overrides) => {
+    // Act
+    const error = captureError(() => findThroughputThreshold(thresholdInput(overrides)))
+
+    // Assert
+    expect(error).toBeInstanceOf(InvalidInputError)
+    expect((error as InvalidInputError).field).toBe(field)
+  })
+})

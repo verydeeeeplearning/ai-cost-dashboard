@@ -39,7 +39,7 @@ describe('Decimal', () => {
         '123456789012345678901234567890.123456789012',
         '123456789012345678901234567890.123456789012',
       ],
-    ])('문자열 %s 해석 결과는 %s다', (input, expected) => {
+    ])('parse(%s) = %s', (input, expected) => {
       // Act
       const value = Decimal.parse(input)
 
@@ -77,7 +77,7 @@ describe('Decimal', () => {
     })
 
     it.each([1.5, Number.NaN, Number.POSITIVE_INFINITY, 2 ** 53])(
-      '안전한 정수가 아닌 값 %s를 거부한다',
+      '안전한 정수가 아닌 값을 거부한다: %s',
       (input) => {
         expect(() => Decimal.fromInteger(input)).toThrow(InvalidDecimalError)
       },
@@ -139,8 +139,21 @@ describe('Decimal', () => {
       ['-1.2', '-1'],
       ['-0.5', '0'],
       ['0', '0'],
-    ])('%s 올림 결과는 %s다', (input, expected) => {
+    ])('ceil(%s) = %s', (input, expected) => {
       expect(d(input).ceil().toString()).toBe(expected)
+    })
+  })
+
+  describe('floor', () => {
+    it.each([
+      ['1.2', '1'],
+      ['3', '3'],
+      ['-1.2', '-2'],
+      ['-0.5', '-1'],
+      ['0.999999999999', '0'],
+      ['0', '0'],
+    ])('floor(%s) = %s', (input, expected) => {
+      expect(d(input).floor().toString()).toBe(expected)
     })
   })
 
@@ -179,12 +192,18 @@ describe('Decimal', () => {
       ['-0.001', 2, '0.00'],
       ['22400.456', 1, '22400.5'],
       ['0.000000000001', 12, '0.000000000001'],
-    ])('표시용 %s 값을 소수점 이하 %i자리로 변환하면 %s다', (input, digits, expected) => {
+    ])('toFixed(%s, %i) = %s', (input, digits, expected) => {
       expect(d(input).toFixed(digits)).toBe(expected)
     })
 
-    it.each([-1, 13, 1.5])('표시 자릿수 %s는 거부한다', (digits) => {
+    it.each([-1, 13, 1.5])('범위를 벗어난 표시 자릿수를 거부한다: %s', (digits) => {
       expect(() => d('1').toFixed(digits)).toThrow(InvalidArgumentError)
+    })
+  })
+
+  describe('JSON 직렬화', () => {
+    it('JSON 직렬화는 정규 문자열을 사용한다', () => {
+      expect(JSON.stringify({ amount: d('1.500') })).toBe('{"amount":"1.5"}')
     })
   })
 
