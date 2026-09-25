@@ -3,6 +3,7 @@ import { InvalidInputError } from '@/domain/errors/domain-error'
 import { Decimal } from '@/domain/value-objects/decimal'
 import {
   scaleTokenVolume,
+  splitTokenVolume,
   sumTokenVolumes,
   tokenVolume,
   totalTokens,
@@ -66,5 +67,33 @@ describe('TokenVolume', () => {
     expect(() => scaleTokenVolume(tokenVolume(Decimal.ONE, Decimal.ONE), d('-1'))).toThrow(
       InvalidInputError,
     )
+  })
+
+  describe('splitTokenVolume', () => {
+    it('전체 토큰을 입력 토큰 비중으로 나눈다', () => {
+      // Act
+      const volume = splitTokenVolume(d('1000'), d('0.7'))
+
+      // Assert
+      expect([volume.input.toString(), volume.output.toString()]).toEqual(['700', '300'])
+    })
+
+    it('입력 토큰을 반올림해도 입력과 출력의 합은 전체 토큰과 같다', () => {
+      // Act
+      const volume = splitTokenVolume(d('1'), d('0.333333333333'))
+
+      // Assert
+      expect(volume.output.toString()).toBe('0.666666666667')
+      expect(totalTokens(volume).toString()).toBe('1')
+    })
+
+    it.each(['-0.1', '1.5'])('범위를 벗어난 입력 토큰 비중을 거부한다: %s', (share) => {
+      // Act
+      const error = captureError(() => splitTokenVolume(d('1000'), d(share)))
+
+      // Assert
+      expect(error).toBeInstanceOf(InvalidInputError)
+      expect((error as InvalidInputError).field).toBe('inputShare')
+    })
   })
 })

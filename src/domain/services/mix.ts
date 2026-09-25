@@ -1,0 +1,380 @@
+import type {
+  ApiDeploymentOption,
+  DeploymentOption,
+  GpuDeploymentOption,
+} from '@/domain/entities/deployment-option'
+import type { Workload } from '@/domain/entities/workload'
+import { InvalidInputError, InvalidSelectionError } from '@/domain/errors/domain-error'
+import { evaluateEligibility } from '@/domain/policies/eligibility'
+import { requirePositive } from '@/domain/shared/input-guards'
+import { SELECTION_ERROR_REASONS } from '@/domain/shared/reason-codes'
+import { sumCosts, type CostValue } from '@/domain/value-objects/cost-value'
+import type { Decimal } from '@/domain/value-objects/decimal'
+import type { CostCalculation } from '@/domain/value-objects/evidence'
+import {
+  scaleTokenVolume,
+  sumTokenVolumes,
+  totalTokens,
+  type TokenVolume,
+} from '@/domain/value-objects/token-volume'
+import { calculateApiOptionCost } from './api-cost'
+import type { ComponentCosts } from './recurring-cost'
+import { calculateSelfHostCost, type SelfHostPeriodCost } from './self-host-cost'
+import {
+  allocateSharedCost,
+  type AllocationWeight,
+  type SharedCostAllocation,
+} from './shared-infrastructure'
+import { accumulateTco, type TcoPeriod } from './tco'
+
+export interface MixPeriod {
+  readonly periodId: string
+  readonly months: Decimal
+}
+
+/** 업무의 기간별 월 평균 토큰 수요다. */
+export interface WorkloadMonthlyDemand {
+  readonly workloadId: string
+  readonly periodId: string
+  readonly monthly: TokenVolume
+}
+
+export interface MixInput {
+  readonly workloads: readonly Workload[]
+  /** 비교할 배포 방식이다. 결과의 대안 순서는 이 목록의 순서를 따른다. */
+  readonly options: readonly DeploymentOption[]
+  readonly periods: readonly MixPeriod[]
+  readonly demands: readonly WorkloadMonthlyDemand[]
+  /** 업무 ID별로 선택한 배포 방식 ID다. 업무마다 정확히 1개를 선택한다. */
+  readonly selection: Readonly<Record<string, string>>
+}
+
+export interface WorkloadDirectCost {
+  readonly workloadId: string
+  readonly calculation: CostCalculation
+}
+
+/** 선택한 배포 방식의 기간 비용이다. */
+export interface MixOptionPeriod {
+  readonly optionId: string
+  /** 이 배포 방식을 선택한 업무다. 업무 입력 순서를 따른다. */
+  readonly workloadIds: readonly string[]
+  /** 업무별로 산정하는 비용이다. API 대안의 토큰 비용이며, GPU 대안은 비어 있다. */
+  readonly directCosts: readonly WorkloadDirectCost[]
+  /** 대안 단위로 한 번 계산하는 공유 비용의 요소별 계산이다. */
+  readonly sharedComponents: ComponentCosts
+  /** 공유 비용 합계다. 공유 비용 요소가 없으면 적용 불가다. */
+  readonly sharedCost: CostValue
+  /** GPU 대안의 기간 계산 결과다. GPU 수는 이 대안을 선택한 업무의 토큰 합으로 계산한다. */
+  readonly selfHostPeriod?: SelfHostPeriodCost
+  /** 공유 비용을 업무별 월 토큰 비중으로 배분한 결과다. 표시용이며 합계 계산에 사용하지 않는다. */
+  readonly allocation: SharedCostAllocation
+  /** 대안 비용 = 업무별 직접 비용 합계 + 공유 비용이다. */
+  readonly cost: CostValue
+}
+
+/** 업무별 표시 금액이다. 직접 비용과 공유 비용 배분액의 합이다. */
+export interface MixWorkloadCost {
+  readonly workloadId: string
+  readonly optionId: string
+  readonly cost: CostValue
+}
+
+export interface MixPeriodResult {
+  readonly periodId: string
+  readonly options: readonly MixOptionPeriod[]
+  /** 업무 입력 순서를 따른다. */
+  readonly workloads: readonly MixWorkloadCost[]
+  /** 선택한 조합의 합계다. 선택하지 않은 대안은 포함하지 않는다. */
+  readonly total: CostValue
+}
+
+export interface MixResult {
+  readonly periods: readonly MixPeriodResult[]
+  /** 기간별 합계의 누적 TCO다. */
+  readonly tco: readonly TcoPeriod[]
+}
+
+interface SelectedOption {
+  readonly option: DeploymentOption
+  readonly workloadIds: readonly string[]
+}
+
+type DemandLookup = (workloadId: string, periodId: string) => TokenVolume
+
+interface OptionPeriodEntry {
+  readonly periodId: string
+  readonly result: MixOptionPeriod
+}
+
+/**
+ * 업무별로 선택한 배포 방식의 조합 비용을 계산한다. 합계는 선택한 조합만 더한다.
+ * 공유 비용(자체 운영 비용, API 고정비)은 배포 방식마다 한 번 계산하고, 업무별 금액은 토큰 비중으로 배분한다.
+ * 자체 운영 GPU 수는 해당 배포 방식을 선택한 업무의 토큰 합으로 계산한다.
+ */
+export function buildDeploymentMix(input: MixInput): MixResult {
+  validatePeriods(input.periods)
+  const selected = selectOptions(input)
+  const demandOf = demandLookup(input)
+  const optionPeriods = selected.flatMap(({ option, workloadIds }) =>
+    option.kind === 'api'
+      ? apiOptionPeriods(option, workloadIds, input.periods, demandOf)
+      : gpuOptionPeriods(option, workloadIds, input.periods, demandOf),
+  )
+  const periods = input.periods.map(({ periodId }) =>
+    periodResult(
+      periodId,
+      optionPeriods.filter((entry) => entry.periodId === periodId).map(({ result }) => result),
+      input.workloads,
+    ),
+  )
+  const result: MixResult = {
+    periods: Object.freeze(periods),
+    tco: accumulateTco(periods.map(({ periodId, total }) => ({ periodId, cost: total }))),
+  }
+  return Object.freeze(result)
+}
+
+function validatePeriods(periods: readonly MixPeriod[]): void {
+  requireUniqueIds(
+    periods.map(({ periodId }) => periodId),
+    'periods',
+  )
+  for (const period of periods) {
+    requirePositive(period.months, 'months')
+  }
+}
+
+/** 업무마다 선택한 배포 방식을 검증하고, 선택된 배포 방식을 입력 순서대로 반환한다. */
+function selectOptions(input: MixInput): SelectedOption[] {
+  requireUniqueIds(
+    input.workloads.map(({ id }) => id),
+    'workloads',
+  )
+  requireUniqueIds(
+    input.options.map(({ id }) => id),
+    'options',
+  )
+  const selectedOptionIds = new Map(
+    input.workloads.map((workload) => [workload.id, selectedOptionOf(workload, input)]),
+  )
+  const unknownWorkloadId = Object.keys(input.selection).find((id) => !selectedOptionIds.has(id))
+  if (unknownWorkloadId !== undefined) {
+    throw new InvalidSelectionError(
+      SELECTION_ERROR_REASONS.unknownWorkload,
+      unknownWorkloadId,
+      `정의되지 않은 업무의 선택이다: '${unknownWorkloadId}'`,
+    )
+  }
+  return input.options.flatMap((option) => {
+    const workloadIds = input.workloads
+      .filter((workload) => selectedOptionIds.get(workload.id) === option.id)
+      .map(({ id }) => id)
+    return workloadIds.length === 0 ? [] : [{ option, workloadIds: Object.freeze(workloadIds) }]
+  })
+}
+
+function selectedOptionOf(workload: Workload, input: MixInput): string {
+  // 업무 ID가 'constructor' 같은 이름이어도 프로토타입 속성을 선택으로 읽지 않는다.
+  const optionId = Object.hasOwn(input.selection, workload.id)
+    ? input.selection[workload.id]
+    : undefined
+  if (optionId === undefined) {
+    throw new InvalidSelectionError(
+      SELECTION_ERROR_REASONS.missingSelection,
+      workload.id,
+      `업무의 배포 방식을 선택하지 않았다: '${workload.id}'`,
+    )
+  }
+  const option = input.options.find(({ id }) => id === optionId)
+  if (option === undefined) {
+    throw new InvalidSelectionError(
+      SELECTION_ERROR_REASONS.unknownOption,
+      workload.id,
+      `정의되지 않은 배포 방식을 선택했다: '${optionId}'`,
+    )
+  }
+  const eligibility = evaluateEligibility(workload, option)
+  if (!eligibility.eligible) {
+    throw new InvalidSelectionError(
+      SELECTION_ERROR_REASONS.ineligibleOption,
+      workload.id,
+      `업무 조건을 충족하지 않는 배포 방식을 선택했다: '${optionId}'`,
+      eligibility.violations,
+    )
+  }
+  return optionId
+}
+
+/** 업무와 기간의 월 수요 조회 함수를 만든다. 계산 전에 모든 업무와 기간의 수요가 있는지 확인한다. */
+function demandLookup(input: MixInput): DemandLookup {
+  const keyOf = (workloadId: string, periodId: string) => JSON.stringify([workloadId, periodId])
+  const volumes = new Map<string, TokenVolume>()
+  for (const { workloadId, periodId, monthly } of input.demands) {
+    const key = keyOf(workloadId, periodId)
+    if (volumes.has(key)) {
+      throw new InvalidInputError(
+        'demands',
+        `같은 업무와 기간의 수요를 두 번 지정할 수 없다: '${workloadId}', '${periodId}'`,
+      )
+    }
+    volumes.set(key, monthly)
+  }
+  const demandOf: DemandLookup = (workloadId, periodId) => {
+    const volume = volumes.get(keyOf(workloadId, periodId))
+    if (volume === undefined) {
+      throw new InvalidInputError(
+        'demands',
+        `업무와 기간의 수요가 없다: '${workloadId}', '${periodId}'`,
+      )
+    }
+    return volume
+  }
+  for (const workload of input.workloads) {
+    for (const period of input.periods) {
+      demandOf(workload.id, period.periodId)
+    }
+  }
+  return demandOf
+}
+
+/** API 대안은 업무별 토큰 비용을 직접 산정하고, 고정비는 대안 단위로 한 번 계산한다. */
+function apiOptionPeriods(
+  option: ApiDeploymentOption,
+  workloadIds: readonly string[],
+  periods: readonly MixPeriod[],
+  demandOf: DemandLookup,
+): OptionPeriodEntry[] {
+  return periods.map(({ periodId, months }) => {
+    const optionCost = calculateApiOptionCost(
+      option,
+      workloadIds.map((workloadId) => ({
+        key: workloadId,
+        volume: scaleTokenVolume(demandOf(workloadId, periodId), months),
+      })),
+      months,
+    )
+    return {
+      periodId,
+      result: optionPeriod({
+        optionId: option.id,
+        workloadIds,
+        directCosts: optionCost.usageCosts.map(({ key, calculation }) =>
+          Object.freeze({ workloadId: key, calculation }),
+        ),
+        sharedComponents: optionCost.fixedComponents,
+        sharedCost: optionCost.fixedCost,
+        cost: optionCost.total,
+        weights: allocationWeights(workloadIds, periodId, demandOf),
+      }),
+    }
+  })
+}
+
+/** GPU 대안은 선택한 업무의 토큰 합으로 GPU 수를 계산하고, 기간 비용 전체를 공유 비용으로 배분한다. */
+function gpuOptionPeriods(
+  option: GpuDeploymentOption,
+  workloadIds: readonly string[],
+  periods: readonly MixPeriod[],
+  demandOf: DemandLookup,
+): OptionPeriodEntry[] {
+  const selfHost = calculateSelfHostCost(
+    option,
+    periods.map(({ periodId, months }) => ({
+      periodId,
+      months,
+      monthlyTokens: totalTokens(
+        sumTokenVolumes(workloadIds.map((workloadId) => demandOf(workloadId, periodId))),
+      ),
+    })),
+  )
+  return selfHost.periods.map((selfHostPeriod) => ({
+    periodId: selfHostPeriod.periodId,
+    result: optionPeriod({
+      optionId: option.id,
+      workloadIds,
+      directCosts: [],
+      sharedComponents: selfHostPeriod.components,
+      sharedCost: selfHostPeriod.total,
+      cost: selfHostPeriod.total,
+      selfHostPeriod,
+      weights: allocationWeights(workloadIds, selfHostPeriod.periodId, demandOf),
+    }),
+  }))
+}
+
+function allocationWeights(
+  workloadIds: readonly string[],
+  periodId: string,
+  demandOf: DemandLookup,
+): AllocationWeight[] {
+  return workloadIds.map((workloadId) => ({
+    key: workloadId,
+    tokens: totalTokens(demandOf(workloadId, periodId)),
+  }))
+}
+
+interface OptionPeriodParts {
+  readonly optionId: string
+  readonly workloadIds: readonly string[]
+  readonly directCosts: readonly WorkloadDirectCost[]
+  readonly sharedComponents: ComponentCosts
+  readonly sharedCost: CostValue
+  /** 계산 엔진이 산정한 대안 비용이다. */
+  readonly cost: CostValue
+  readonly selfHostPeriod?: SelfHostPeriodCost
+  /** 업무별 월 토큰이다. 공유 비용의 배분 비중으로 사용한다. */
+  readonly weights: readonly AllocationWeight[]
+}
+
+function optionPeriod(parts: OptionPeriodParts): MixOptionPeriod {
+  const { selfHostPeriod } = parts
+  const result: MixOptionPeriod = {
+    optionId: parts.optionId,
+    workloadIds: parts.workloadIds,
+    directCosts: Object.freeze([...parts.directCosts]),
+    sharedComponents: Object.freeze({ ...parts.sharedComponents }),
+    sharedCost: parts.sharedCost,
+    ...(selfHostPeriod === undefined ? {} : { selfHostPeriod }),
+    allocation: allocateSharedCost(parts.sharedCost, parts.weights),
+    cost: parts.cost,
+  }
+  return Object.freeze(result)
+}
+
+function periodResult(
+  periodId: string,
+  options: readonly MixOptionPeriod[],
+  workloads: readonly Workload[],
+): MixPeriodResult {
+  const workloadCosts = options.flatMap((option) =>
+    option.allocation.allocations.map((allocated) =>
+      Object.freeze({
+        workloadId: allocated.key,
+        optionId: option.optionId,
+        cost: sumCosts([
+          ...option.directCosts
+            .filter(({ workloadId }) => workloadId === allocated.key)
+            .map(({ calculation }) => calculation.cost),
+          allocated.cost,
+        ]),
+      }),
+    ),
+  )
+  const result: MixPeriodResult = {
+    periodId,
+    options: Object.freeze([...options]),
+    workloads: Object.freeze(
+      workloads.flatMap(({ id }) => workloadCosts.filter(({ workloadId }) => workloadId === id)),
+    ),
+    total: sumCosts(options.map(({ cost }) => cost)),
+  }
+  return Object.freeze(result)
+}
+
+function requireUniqueIds(ids: readonly string[], field: string): void {
+  const duplicate = ids.find((id, index) => ids.indexOf(id) !== index)
+  if (duplicate !== undefined) {
+    throw new InvalidInputError(field, `${field}에 같은 ID가 두 번 있다: '${duplicate}'`)
+  }
+}

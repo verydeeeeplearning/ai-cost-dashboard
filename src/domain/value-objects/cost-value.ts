@@ -1,5 +1,9 @@
 import { InvalidArgumentError } from '@/domain/errors/domain-error'
+import { mergeMissingReasons } from '@/domain/shared/missing-reasons'
+import { COST_AGGREGATE_REASON } from '@/domain/shared/reason-codes'
 import type { Money } from './money'
+
+export { COST_AGGREGATE_REASON }
 
 export interface CalculatedCost {
   readonly status: 'calculated'
@@ -46,13 +50,6 @@ export interface CostRanking<K> {
   readonly excluded: readonly ExcludedCostEntry<K>[]
 }
 
-/** 합계를 구할 때 구성 요소의 사유가 하나로 정해지지 않으면 사용하는 사유 코드다. */
-export const COST_AGGREGATE_REASON = Object.freeze({
-  noComponents: 'NO_COMPONENTS',
-  allComponentsNotApplicable: 'ALL_COMPONENTS_NOT_APPLICABLE',
-  incompleteComponents: 'INCOMPLETE_COMPONENTS',
-} as const)
-
 const REASON_CODE_PATTERN = /^[A-Z][A-Z0-9_]*$/
 
 export function calculatedCost(value: Money): CalculatedCost {
@@ -97,11 +94,8 @@ export function sumCosts(values: readonly CostValue[]): CostValue {
   const unknowns = values.filter((cost) => cost.status === 'unknown')
   const knownTotal = addAll(values.flatMap(knownAmountOf))
   if (unknowns.length > 0) {
-    return unknownCost(
-      commonReason(unknowns, COST_AGGREGATE_REASON.incompleteComponents),
-      [...new Set(unknowns.flatMap((cost) => cost.missingFields))],
-      knownTotal,
-    )
+    const merged = mergeMissingReasons(unknowns)
+    return unknownCost(merged.reasonCode, merged.missingFields, knownTotal)
   }
   if (knownTotal === undefined) {
     const notApplicables = values.filter((cost) => cost.status === 'not_applicable')

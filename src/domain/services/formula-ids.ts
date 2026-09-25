@@ -20,11 +20,3 @@ export const ASSUMPTION_CODES = Object.freeze({
   costBasis: 'COST_BASIS',
   allocationBasis: 'ALLOCATION_BASIS',
 } as const)
-
-/** 미산정 값과 적용 불가 값의 사유 코드다. */
-export const REASON_CODES = Object.freeze({
-  missingPrice: 'MISSING_PRICE',
-  missingThroughput: 'MISSING_THROUGHPUT',
-  zeroUsers: 'ZERO_USERS',
-  zeroAllocationWeight: 'ZERO_ALLOCATION_WEIGHT',
-} as const)

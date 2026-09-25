@@ -8,7 +8,11 @@ import {
   requirePositiveInteger,
   requireText,
 } from '@/domain/shared/input-guards'
-import type { CostComponent } from '@/domain/value-objects/cost-boundary'
+import {
+  buildCostBoundary,
+  type CostBoundary,
+  type CostComponent,
+} from '@/domain/value-objects/cost-boundary'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { isCurrencyCode } from '@/domain/value-objects/money'
 import type { PricingCondition } from '@/domain/value-objects/pricing-condition'
@@ -156,6 +160,17 @@ export function createGpuOption(props: GpuOptionProps): GpuDeploymentOption {
     acquisition: Object.freeze({ ...props.acquisition }),
   }
   return Object.freeze(option)
+}
+
+/**
+ * 배포 방식의 비용 포함 범위다. compute(토큰 비용 또는 GPU 비용)와 반복 비용 요소는 산정 요소이고,
+ * 가격 포함 요소는 bundled이며, 나머지 요소는 범위 밖이다.
+ */
+export function costBoundaryOf(option: DeploymentOption): CostBoundary {
+  return buildCostBoundary(
+    ['compute', ...option.recurringCosts.map((item) => item.component)],
+    option.bundledComponents,
+  )
 }
 
 export function validateTokenPricing(pricing: TokenPricing): void {

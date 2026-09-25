@@ -1,8 +1,9 @@
 import { validateGpuCapacity, type GpuCapacity } from '@/domain/entities/deployment-option'
 import { requireNonNegative } from '@/domain/shared/input-guards'
+import { REASON_CODES } from '@/domain/shared/reason-codes'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { createEvidence, evidenceInput, type Evidence } from '@/domain/value-objects/evidence'
-import { ASSUMPTION_CODES, FORMULA_IDS, REASON_CODES } from './formula-ids'
+import { ASSUMPTION_CODES, FORMULA_IDS } from './formula-ids'
 
 export interface GpuSizingInput {
   readonly monthlyTokens: Decimal

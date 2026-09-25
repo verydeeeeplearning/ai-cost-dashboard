@@ -1,3 +1,5 @@
+import type { SelectionErrorReason } from '@/domain/shared/reason-codes'
+
 export type DomainErrorCode =
   | 'INVALID_ARGUMENT'
   | 'INVALID_INPUT'
@@ -6,6 +8,7 @@ export type DomainErrorCode =
   | 'INVALID_CURRENCY'
   | 'CURRENCY_MISMATCH'
   | 'UNKNOWN_QUALITY_TIER'
+  | 'INVALID_SELECTION'
 
 /** Domain 규칙 위반을 나타내는 오류의 기반 클래스다. 화면 문구는 code로 연결한다. */
 export class DomainError extends Error {
@@ -61,5 +64,32 @@ export class CurrencyMismatchError extends DomainError {
 export class UnknownQualityTierError extends DomainError {
   constructor(value: string) {
     super('UNKNOWN_QUALITY_TIER', `정의되지 않은 품질 등급이다: '${value}'`)
+  }
+}
+
+/** 선택을 차단한 조건이다. 조건별 세부 항목은 code로 구분한다. */
+export interface SelectionViolation {
+  readonly code: string
+}
+
+/**
+ * 업무별 배포 방식 선택이 규칙을 벗어났음을 나타낸다. 화면은 workloadId로 업무 행을 찾는다.
+ * 조건을 충족하지 않는 대안을 선택하면 차단 사유를 violations에 담는다.
+ */
+export class InvalidSelectionError extends DomainError {
+  readonly reason: SelectionErrorReason
+  readonly workloadId: string
+  readonly violations: readonly SelectionViolation[]
+
+  constructor(
+    reason: SelectionErrorReason,
+    workloadId: string,
+    message: string,
+    violations: readonly SelectionViolation[] = [],
+  ) {
+    super('INVALID_SELECTION', message)
+    this.reason = reason
+    this.workloadId = workloadId
+    this.violations = Object.freeze([...violations])
   }
 }

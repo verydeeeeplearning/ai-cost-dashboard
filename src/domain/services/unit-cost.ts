@@ -1,4 +1,5 @@
 import { requireNonNegative } from '@/domain/shared/input-guards'
+import { REASON_CODES } from '@/domain/shared/reason-codes'
 import {
   calculatedCost,
   notApplicableCost,
@@ -12,7 +13,7 @@ import {
   evidenceInput,
   type CostCalculation,
 } from '@/domain/value-objects/evidence'
-import { FORMULA_IDS, REASON_CODES } from './formula-ids'
+import { FORMULA_IDS } from './formula-ids'
 
 /**
  * 인당 비용 = 총비용 ÷ 사용자 수다. 사용자가 0명이면 인당 비용은 적용 불가다.

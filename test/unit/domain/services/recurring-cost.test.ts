@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { InvalidInputError } from '@/domain/errors/domain-error'
-import { calculateRecurringCost } from '@/domain/services/recurring-cost'
+import {
+  calculateRecurringComponents,
+  calculateRecurringCost,
+} from '@/domain/services/recurring-cost'
 import { calculatedCost, unknownCost } from '@/domain/value-objects/cost-value'
 import { d, usd } from '../../../support/values'
 
@@ -66,5 +69,30 @@ describe('calculateRecurringCost', () => {
       sourceRef: 'Infra TCO!V72',
     })
     expect(result.evidence.assumptions).toContainEqual({ code: 'MONTHS_PER_YEAR', value: '12' })
+  })
+})
+
+describe('calculateRecurringComponents', () => {
+  it('반복 비용을 비용 요소별로 계산한다', () => {
+    // Act
+    const components = calculateRecurringComponents(
+      [
+        { component: 'personnel', basis: 'per_year', amount: d('240000') },
+        { component: 'facility', basis: 'per_gpu_month', amount: d('100') },
+      ],
+      d('12'),
+      'USD',
+      { status: 'calculated', count: d('4') },
+    )
+
+    // Assert
+    expect(Object.keys(components)).toEqual(['personnel', 'facility'])
+    expect(components.personnel?.cost).toEqual(calculatedCost(usd('240000')))
+    expect(components.facility?.cost).toEqual(calculatedCost(usd('4800')))
+    expect(Object.isFrozen(components)).toBe(true)
+  })
+
+  it('반복 비용이 없으면 비용 요소도 없다', () => {
+    expect(calculateRecurringComponents([], d('12'), 'USD')).toEqual({})
   })
 })

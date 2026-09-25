@@ -1,5 +1,6 @@
 import type { RecurringCost } from '@/domain/entities/deployment-option'
 import { InvalidInputError } from '@/domain/errors/domain-error'
+import type { CostComponent } from '@/domain/value-objects/cost-boundary'
 import { calculatedCost, unknownCost, type CostValue } from '@/domain/value-objects/cost-value'
 import type { Decimal } from '@/domain/value-objects/decimal'
 import {
@@ -19,6 +20,23 @@ export type ActiveGpus =
       readonly reasonCode: string
       readonly missingFields: readonly string[]
     }
+
+/** 비용 요소별 계산 결과다. 포함 범위에서 산정하는 요소만 포함한다. */
+export type ComponentCosts = Readonly<Partial<Record<CostComponent, CostCalculation>>>
+
+/** 반복 비용 목록을 비용 요소별 기간 비용으로 계산한다. */
+export function calculateRecurringComponents(
+  items: readonly RecurringCost[],
+  months: Decimal,
+  currency: string,
+  activeGpus?: ActiveGpus,
+): ComponentCosts {
+  const components: Partial<Record<CostComponent, CostCalculation>> = {}
+  for (const item of items) {
+    components[item.component] = calculateRecurringCost(item, months, currency, activeGpus)
+  }
+  return Object.freeze(components)
+}
 
 /**
  * 반복 비용을 기간 비용으로 환산한다. 월 단위 금액은 개월 수를 곱하고, 연 단위 금액은 개월 수 ÷ 12를 곱한다.

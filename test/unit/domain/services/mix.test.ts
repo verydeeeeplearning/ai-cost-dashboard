@@ -303,6 +303,57 @@ describe('buildDeploymentMix', () => {
       ])
     })
 
+    it('업무 ID가 프로토타입 속성 이름이어도 선택하지 않았으면 MISSING_SELECTION이다', () => {
+      // Arrange
+      const constructorWorkload = createWorkload(workloadProps({ id: 'constructor' }))
+
+      // Act
+      const error = captureError(() =>
+        buildDeploymentMix(
+          mixInput(
+            {},
+            {
+              workloads: [constructorWorkload],
+              demands: [
+                { workloadId: 'constructor', periodId: 'Y1', monthly: tokenVolume(d('1'), d('1')) },
+              ],
+            },
+          ),
+        ),
+      )
+
+      // Assert
+      expect((error as InvalidSelectionError).reason).toBe('MISSING_SELECTION')
+      expect((error as InvalidSelectionError).workloadId).toBe('constructor')
+    })
+
+    it.each<[string, Partial<Omit<MixInput, 'selection'>>]>([
+      ['workloads', { workloads: [...workloads, createWorkload(workloadProps())] }],
+      ['options', { options: [openBasic, openBalanced, openBasic] }],
+      [
+        'periods',
+        {
+          periods: [
+            { periodId: 'Y1', months: d('12') },
+            { periodId: 'Y1', months: d('12') },
+          ],
+        },
+      ],
+      ['months', { periods: [{ periodId: 'Y1', months: d('0') }] }],
+      ['demands', { demands: [...monthlyDemand('Y1'), ...monthlyDemand('Y1')] }],
+    ])('%s 입력이 규칙에 맞지 않으면 거부한다', (field, overrides) => {
+      // Act
+      const error = captureError(() =>
+        buildDeploymentMix(
+          mixInput({ productivity: 'open-api-basic', research: 'open-api-balanced' }, overrides),
+        ),
+      )
+
+      // Assert
+      expect(error).toBeInstanceOf(InvalidInputError)
+      expect((error as InvalidInputError).field).toBe(field)
+    })
+
     it('업무와 기간의 수요가 없으면 거부한다', () => {
       // Act
       const error = captureError(() =>

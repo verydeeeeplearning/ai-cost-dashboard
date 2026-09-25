@@ -8,9 +8,10 @@ import {
   type CrossoverInput,
   type ThroughputThresholdInput,
 } from '@/domain/services/crossover'
+import { calculatedCost } from '@/domain/value-objects/cost-value'
 import { apiOptionProps, gpuOptionProps } from '../../../support/builders'
 import { captureError } from '../../../support/capture-error'
-import { d } from '../../../support/values'
+import { d, usd } from '../../../support/values'
 
 const BILLION = d('1000000000')
 const billions = (value: string) => d(value).times(BILLION)
@@ -165,6 +166,12 @@ describe('findCrossover', () => {
     expect((error as InvalidInputError).field).toBe('acquisition')
   })
 
+  it('범위 안에 정수 토큰 수가 없으면 전환 지점이 없다', () => {
+    expect(
+      findCrossover(crossoverInput({ minMonthlyTokens: d('1.2'), maxMonthlyTokens: d('1.8') })),
+    ).toEqual({ status: 'not_found', reasonCode: 'NO_CROSSOVER_IN_RANGE' })
+  })
+
   it.each<[string, Partial<CrossoverInput>]>([
     ['minMonthlyTokens', { minMonthlyTokens: d('0') }],
     ['maxMonthlyTokens', { minMonthlyTokens: billions('10'), maxMonthlyTokens: billions('5') }],
@@ -176,6 +183,26 @@ describe('findCrossover', () => {
     // Assert
     expect(error).toBeInstanceOf(InvalidInputError)
     expect((error as InvalidInputError).field).toBe(field)
+  })
+})
+
+describe('monthlyCostsAt', () => {
+  it('월 사용량이 0이면 API 비용은 $0이고 자체 운영 비용은 고정비만 남는다', () => {
+    // Act
+    const costs = monthlyCostsAt(crossoverInput(), d('0'))
+
+    // Assert
+    expect(costs.api).toEqual(calculatedCost(usd('0')))
+    expect(costs.selfHost).toEqual(calculatedCost(usd('22500')))
+  })
+
+  it('음수 사용량을 거부한다', () => {
+    // Act
+    const error = captureError(() => monthlyCostsAt(crossoverInput(), d('-1')))
+
+    // Assert
+    expect(error).toBeInstanceOf(InvalidInputError)
+    expect((error as InvalidInputError).field).toBe('monthlyTokens')
   })
 })
 

@@ -232,7 +232,7 @@ pnpm test:e2e         # playwright (5단계부터)
 
 ### Phase 3: 조건, 비교, 결론 규칙
 **Goal**: 업무 조건에 따른 대안 차단, 비교 조건 점검, 업무별 조합 계산, 결론 표시 조건, 전환 지점, 민감도를 구현한다.
-**Status**: In Progress (RED 완료, GREEN 미착수)
+**Status**: Complete
 **Estimated**: 3~4시간
 
 #### RED: Write Failing Tests First
@@ -260,17 +260,21 @@ pnpm test:e2e         # playwright (5단계부터)
 - [x] 추가 테스트(계획 외)
   - File(s): `test/unit/domain/services/baseline-comparison.test.ts`, `test/unit/domain/shared/missing-reasons.test.ts`, `test/unit/domain/value-objects/decimal.test.ts`
   - Scenarios: 기준안 대비 절대 차이와 증감률(기준안이 0이면 증감률 적용 불가). 서로 다른 미산정 사유의 병합(`INCOMPLETE_COMPONENTS`). `Decimal.floor`와 JSON 직렬화
+- [x] 추가 테스트(GREEN·REFACTOR 단계, 계획 외)
+  - File(s): `test/unit/domain/services/api-cost.test.ts`, `recurring-cost.test.ts`, `mix.test.ts`, `crossover.test.ts`, `test/unit/domain/value-objects/token-volume.test.ts`
+  - Scenarios: API 대안 기간 비용(사용량별 토큰 비용과 대안 단위 고정비, 고정비 없음, 단가 누락, 0개월 거부). 요소별 반복 비용. 입력 토큰 비중으로 전체 토큰 분할. 조합 입력 검증(ID 중복, 수요 중복, 0개월, 프로토타입 속성 이름의 업무 ID). 정수 토큰 수가 없는 전환 지점 범위. 사용량 0의 월 비용과 음수 사용량 거부
 
 #### GREEN: Implement to Make Tests Pass
-- [ ] Task 3.8: `src/domain/policies/eligibility.ts`, `comparability.ts`, `decision-gate.ts`
-- [ ] Task 3.9: `src/domain/services/mix.ts`, `crossover.ts`, `sensitivity.ts`, `decision-statement.ts`, `baseline-comparison.ts`
-- [ ] 추가 구현(계획 외 테스트 대응): `Decimal.floor()`, `Decimal.toJSON()`, `InvalidSelectionError`(오류 코드 `INVALID_SELECTION`), `src/domain/shared/missing-reasons.ts`
+- [x] Task 3.8: `src/domain/policies/eligibility.ts`, `comparability.ts`, `decision-gate.ts`
+- [x] Task 3.9: `src/domain/services/mix.ts`, `crossover.ts`, `sensitivity.ts`, `decision-statement.ts`, `baseline-comparison.ts`
+- [x] 추가 구현(계획 외 테스트 대응): `Decimal.floor()`, `Decimal.toJSON()`, `InvalidSelectionError`(오류 코드 `INVALID_SELECTION`), `src/domain/shared/missing-reasons.ts`
+- [x] 추가 구현(사용자 피드백 반영): `calculateApiOptionCost`(API 대안 기간 비용), `calculateRecurringComponents`(요소별 반복 비용), `splitTokenVolume`(입력 토큰 비중 분할), `costBoundaryOf`(비용 포함 범위). 업무별 조합과 전환 지점은 이 엔진 함수로 비용을 계산한다
 
 #### REFACTOR: Clean Up Code
-- [ ] Task 3.10: 사유 코드를 한 곳에 정리하고 정책 함수의 입력 형태를 통일한다
+- [x] Task 3.10: 사유 코드를 한 곳에 정리하고 정책 함수의 입력 형태를 통일한다(`src/domain/shared/reason-codes.ts`)
 
 #### Quality Gate
-- [ ] Phase 1과 같은 항목 전체 통과
+- [x] Phase 1과 같은 항목 전체 통과
 
 ### Phase 4: 기준정보, 저장 어댑터, 유스케이스
 **Goal**: 워크북 기반 기준정보 릴리스, 스키마 검증, 저장 어댑터, 유스케이스, 의존성 조립을 구현한다.
@@ -419,13 +423,13 @@ pnpm test:e2e         # playwright (5단계부터)
 
 - Phase 1: 100% (2026-09-25 완료, 태그 `phase-1`)
 - Phase 2: 100% (2026-09-25 완료, 태그 `phase-2`)
-- Phase 3: 40% (RED 완료, GREEN 미착수. 2026-09-25 사용자 요청으로 main 반영, 태그 없음)
+- Phase 3: 100% (2026-09-25 완료. main 반영과 태그 `phase-3`는 사용자 확인 대기)
 - Phase 4: 0%
 - Phase 5: 0%
 - Phase 6: 0%
 - Phase 7: 0%
 
-Overall: 34% (7단계 중 2단계 완료, 3단계 진행 중)
+Overall: 43% (7단계 중 3단계 완료)
 
 ## Notes & Learnings
 
@@ -467,3 +471,19 @@ Overall: 34% (7단계 중 2단계 완료, 3단계 진행 중)
 - 테스트 기대값은 직접 계산으로 확인했다. 워크북 가정(GPU당 월 2.0B)에서는 월 1~300B 범위에 전환 지점이 없고, GPU당 월 10B이면 전환 지점은 월 약 72.13B다. 또한 월 156,974,400,000 토큰의 처리량 임계값은 GPU당 월 4.1B이며, 이때 GPU 46개의 자체 운영 비용은 $65,482.40이고 API 비용은 $67,264.56이다. 입력 토큰 비중은 워크북 2년차 수요 기준(입력 448,588.8M ÷ 전체 627,897.6M)이다.
 - 테스트 제목에서 자리표시자(`%s`) 바로 뒤에 조사나 서술격 조사를 쓰지 않는다. 값에 따라 알맞은 조사 형태가 달라지기 때문이다. 따라서 기존 테스트 파일 10개의 제목을 'ceil(%s) = %s' 또는 '범위를 벗어난 입력값을 거부한다: %s' 형식으로 수정했다.
 - 4단계 기준정보 작업에서 확인해야 할 사항이 있다. 워크북의 Open API 단가가 시트마다 다르다. 예를 들어 Infra TCO 시트(H37:I39)는 백만 토큰당 입력·출력 단가를 0.1/0.2, 0.3/0.75, 2.5/5로 기록하고, Calculation - AI Tokenomics Sum 시트(L34:M36)는 0.07/0.2, 0.25/0.75, 2.25/4로 기록한다. 3단계 테스트는 Infra TCO 시트의 Balanced 단가(0.3/0.75)를 사용한다. 따라서 기준정보에는 사용한 값의 원본 셀 위치를 기록하고, 두 값의 차이를 '검증 전' 항목으로 표시해야 한다.
+
+### Phase 3 기록 (2026-09-25)
+
+- 3단계를 완료했다. 테스트는 359개이고 Domain 커버리지는 구문 99.85%, 분기 99.69%, 함수 100%, 줄 99.85%다. 커버되지 않은 곳은 `crossover.ts`의 방어 분기 1곳이다. 전환 지점 탐색은 시작 전에 미산정 여부를 확인하므로 탐색 중에는 이 분기에 도달하지 않는다.
+- 사용자 피드백을 반영했다. 모든 비용은 계산 엔진 함수로 계산하고 엔진 밖에 비용 산식을 다시 적지 않는다. 처음 구현한 전환 지점 탐색은 속도를 높이려고 API 비용이 목표 금액에 닿는 사용량을 `(목표 금액 − 고정비) × 1,000,000 ÷ 백만 토큰당 단가` 식으로 추정했다. 이 식은 엔진의 API 비용 산식을 엔진 밖에 한 번 더 적은 코드여서 제거했다.
+- API 대안의 기간 비용은 새 엔진 함수 `calculateApiOptionCost`로 계산한다. 사용량별 토큰 비용과 대안 단위 고정비(반복 비용)를 함께 계산하며 업무별 조합(`mix.ts`)과 전환 지점(`crossover.ts`)이 같은 함수를 사용한다. 요소별 반복 비용은 `calculateRecurringComponents`로 계산하고 자체 운영 비용 계산도 이 함수를 사용한다. 입력·출력 토큰 분할은 값 객체 함수 `splitTokenVolume`에 두었다.
+- 진행 기록에 적은 전환 지점 설계(GPU 수 구간별 닫힌 형식 식)는 사용하지 않는다. 비용 산식을 엔진 밖에 다시 적어야 하기 때문이다. 새 탐색은 계산 엔진의 월 비용만 사용한다. 사용량 T에서 자체 운영 비용이 더 높으면 API 비용이 T의 자체 운영 비용에 처음 닿는 사용량 X 전까지는 전환 지점이 없다. 자체 운영 비용은 GPU 수가 늘 때만 증가하고 API 비용은 사용량에 따라 증가하기 때문이다. 탐색은 X로 건너뛰는 과정을 반복하며 X는 API 비용을 이진 탐색해 1토큰 단위로 찾는다. 결과는 진행 기록의 직접 계산과 같다. 처리량 10B이면 전환 지점은 월 72,133,318,263 토큰이다. 월 156,974,400,000 토큰의 처리량 임계값은 GPU당 월 4.1B다.
+- 탐색 시간을 측정했다. 워크북 가정(월 1~300B)에서는 1~6ms가 걸렸다. 자체 운영 고정비가 0원이고 두 방식의 토큰당 비용 차이가 0.05% 이내이며 범위가 월 0.1~1000B인 조건에서는 약 1초가 걸렸다. 건너뛰기 횟수가 GPU 수 구간 수만큼 늘어나서다. 7단계에서 화면에 적용할 때 Web Worker 실행이나 엔진 값만 쓰는 탐색 개선을 검토한다.
+- 사유 코드는 `src/domain/shared/reason-codes.ts` 한 파일에 모았다(Task 3.10). 미산정·적용 불가 사유, 탐색 결과 사유, 조건 충족·비교 조건·결론 표시 조건 코드, 선택 오류 사유가 모두 이 파일에 있다. `cost-value.ts`는 공개 API를 유지하려고 `COST_AGGREGATE_REASON`을 다시 내보내고 `sumCosts`는 `mergeMissingReasons`로 미산정 사유를 합친다.
+- 정책 함수의 이름과 입력 형식은 RED 테스트가 정한 형식을 유지했다. 세 정책의 결과는 같은 구조로 맞췄다. 결과는 모두 동결한 객체이고 위반·문제·사유 목록의 항목은 `code`로 구분한다.
+- 업무별 조합에 입력 검증을 추가하고 테스트 6건을 보강했다. 업무·배포 방식·기간 ID가 중복되거나 같은 업무와 기간의 수요가 두 번 있거나 기간이 0개월 이하이면 거부한다. 선택은 `Object.hasOwn`으로 읽으므로 업무 ID가 `constructor`여도 프로토타입 속성을 선택으로 읽지 않는다.
+- 결정 질문 유형은 개선안 보고서 시안 A의 질문 탭 3개(필요 예산, 배포 방식 선택, 비용 절감 기회)에 맞춰 `budget`, `deployment_mix`, `savings`로 정했다.
+- 민감도의 변화 폭은 낮음·기준·높음 총비용의 최댓값과 최솟값의 차이다. 적용 불가 값이 있으면 변화 폭도 적용 불가이고 미산정 값이 있으면 미산정이다. 기준안 비교도 같은 우선순위(적용 불가, 미산정, 산정)를 따른다.
+- 비교 조건 점검의 누락 요소는 다른 대안이 산정하거나 가격에 포함한 비용 요소 중 해당 대안이 범위 밖으로 둔 요소다. 모든 대안이 범위 밖으로 둔 요소는 누락으로 보지 않는다.
+- 공유 비용의 배분 비중은 업무별 월 토큰이다. 같은 기간의 업무는 개월 수가 같으므로 기간 토큰으로 배분한 결과와 같다.
+- 이번 작업은 `claude/dreamy-meitner-ifb0we` 브랜치에 커밋하고 push했다. main 반영과 `phase-3` 태그는 사용자 확인 후 진행한다.

@@ -1,14 +1,11 @@
-import type {
-  GpuDeploymentOption,
-  GpuPurchase,
-  GpuRental,
+import {
+  costBoundaryOf,
+  type GpuDeploymentOption,
+  type GpuPurchase,
+  type GpuRental,
 } from '@/domain/entities/deployment-option'
 import { requirePositive } from '@/domain/shared/input-guards'
-import {
-  buildCostBoundary,
-  type CostBoundary,
-  type CostComponent,
-} from '@/domain/value-objects/cost-boundary'
+import type { CostBoundary } from '@/domain/value-objects/cost-boundary'
 import {
   calculatedCost,
   sumCosts,
@@ -26,7 +23,11 @@ import { Money } from '@/domain/value-objects/money'
 import { HOURS_PER_MONTH } from '@/domain/value-objects/units'
 import { ASSUMPTION_CODES, FORMULA_IDS } from './formula-ids'
 import { sizeGpus, type GpuSizing, type UnknownGpuSizing } from './gpu-sizing'
-import { calculateRecurringCost, type ActiveGpus } from './recurring-cost'
+import {
+  calculateRecurringComponents,
+  type ActiveGpus,
+  type ComponentCosts,
+} from './recurring-cost'
 
 export interface CapacityPeriod {
   readonly periodId: string
@@ -34,8 +35,6 @@ export interface CapacityPeriod {
   /** 이 배포 방식을 선택한 업무의 월 평균 토큰 합계다. */
   readonly monthlyTokens: Decimal
 }
-
-export type ComponentCosts = Readonly<Partial<Record<CostComponent, CostCalculation>>>
 
 export interface SelfHostPeriodCost {
   readonly periodId: string
@@ -69,10 +68,7 @@ export function calculateSelfHostCost(
   option: GpuDeploymentOption,
   periods: readonly CapacityPeriod[],
 ): SelfHostCostResult {
-  const boundary = buildCostBoundary(
-    ['compute', ...option.recurringCosts.map((item) => item.component)],
-    option.bundledComponents,
-  )
+  const boundary = costBoundaryOf(option)
   const results: SelfHostPeriodCost[] = []
   // 구매 대안은 이전 기간까지 보유한 GPU 수를 다음 기간으로 넘긴다.
   let ownedGpus = Decimal.ZERO
@@ -103,24 +99,19 @@ function calculatePeriod(
     acquisition.kind === 'rental'
       ? planRental(acquisition, sizing, period.months, currency)
       : planPurchase(acquisition, sizing, ownedGpus, currency)
-  const recurring = option.recurringCosts.map((item) => ({
-    component: item.component,
-    calculation: calculateRecurringCost(item, period.months, currency, plan.activeGpus),
-  }))
-  const components: Partial<Record<CostComponent, CostCalculation>> = { compute: plan.compute }
-  for (const { component, calculation } of recurring) {
-    components[component] = calculation
-  }
-  const costs = [plan.compute, ...recurring.map(({ calculation }) => calculation)].map(
-    ({ cost }) => cost,
+  const recurring = calculateRecurringComponents(
+    option.recurringCosts,
+    period.months,
+    currency,
+    plan.activeGpus,
   )
   const periodCost: SelfHostPeriodCost = {
     periodId: period.periodId,
     sizing,
     ...(plan.activeGpus.status === 'calculated' ? { activeGpus: plan.activeGpus.count } : {}),
     ...(plan.purchasedGpus === undefined ? {} : { purchasedGpus: plan.purchasedGpus }),
-    components: Object.freeze(components),
-    total: sumCosts(costs),
+    components: Object.freeze({ compute: plan.compute, ...recurring }),
+    total: sumCosts([plan.compute, ...Object.values(recurring)].map(({ cost }) => cost)),
   }
   return Object.freeze(periodCost)
 }

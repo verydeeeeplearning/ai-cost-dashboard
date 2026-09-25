@@ -72,6 +72,16 @@ export class Decimal {
     return new Decimal(this.units > 0n ? truncated + UNITS_PER_ONE : truncated)
   }
 
+  /** 이 값 이하인 가장 큰 정수를 반환한다. */
+  floor(): Decimal {
+    const remainder = this.units % UNITS_PER_ONE
+    if (remainder === 0n) {
+      return this
+    }
+    const truncated = this.units - remainder
+    return new Decimal(this.units < 0n ? truncated - UNITS_PER_ONE : truncated)
+  }
+
   compare(other: Decimal): Comparison {
     if (this.units === other.units) {
       return 0
@@ -120,6 +130,11 @@ export class Decimal {
   toString(): string {
     const text = formatFixed(absolute(this.units), SCALE).replace(/\.?0+$/, '')
     return this.units < 0n ? `-${text}` : text
+  }
+
+  /** JSON 직렬화에도 정규 문자열을 사용한다. 내부의 BigInt 값은 JSON으로 직렬화할 수 없기 때문이다. */
+  toJSON(): string {
+    return this.toString()
   }
 }
 

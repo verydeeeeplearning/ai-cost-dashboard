@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import type { TokenPricing } from '@/domain/entities/deployment-option'
+import { createApiOption, type TokenPricing } from '@/domain/entities/deployment-option'
 import { InvalidInputError } from '@/domain/errors/domain-error'
-import { calculateApiCost } from '@/domain/services/api-cost'
-import { calculatedCost } from '@/domain/value-objects/cost-value'
+import { calculateApiCost, calculateApiOptionCost } from '@/domain/services/api-cost'
+import { calculatedCost, notApplicableCost } from '@/domain/value-objects/cost-value'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { tokenVolume } from '@/domain/value-objects/token-volume'
+import { apiOptionProps } from '../../../support/builders'
 import { captureError } from '../../../support/capture-error'
 import { d, usd } from '../../../support/values'
 
@@ -106,5 +107,80 @@ describe('calculateApiCost', () => {
         sourceRef: 'Infra TCO!D37:E37',
       },
     ])
+  })
+})
+
+describe('calculateApiOptionCost', () => {
+  // 백만 토큰당 입력 $1, 출력 $4이고 소프트웨어 비용이 월 $100인 API 대안
+  const option = createApiOption(
+    apiOptionProps({
+      pricing: { inputPerMillion: d('1'), outputPerMillion: d('4') },
+      recurringCosts: [{ component: 'software', basis: 'per_month', amount: d('100') }],
+    }),
+  )
+
+  it('사용량별 토큰 비용과 대안 단위 고정비를 더해 대안 비용을 계산한다', () => {
+    // Act
+    const result = calculateApiOptionCost(
+      option,
+      [
+        { key: 'productivity', volume },
+        { key: 'research', volume: tokenVolume(d('1000000'), d('1000000')) },
+      ],
+      d('12'),
+    )
+
+    // Assert
+    expect(result.usageCosts.map(({ key, calculation }) => [key, calculation.cost])).toEqual([
+      ['productivity', calculatedCost(usd('4'))],
+      ['research', calculatedCost(usd('5'))],
+    ])
+    expect(result.usageCosts[0]?.calculation.evidence.formulaId).toBe('api.token_cost')
+    expect(result.fixedComponents.software?.cost).toEqual(calculatedCost(usd('1200')))
+    expect(result.fixedCost).toEqual(calculatedCost(usd('1200')))
+    expect(result.total).toEqual(calculatedCost(usd('1209')))
+  })
+
+  it('고정비가 없으면 고정비는 적용 불가이고 대안 비용은 토큰 비용 합계다', () => {
+    // Arrange
+    const withoutFee = createApiOption(
+      apiOptionProps({ pricing: { inputPerMillion: d('1'), outputPerMillion: d('4') } }),
+    )
+
+    // Act
+    const result = calculateApiOptionCost(withoutFee, [{ key: 'productivity', volume }], d('1'))
+
+    // Assert
+    expect(result.fixedComponents).toEqual({})
+    expect(result.fixedCost).toEqual(notApplicableCost('NO_COMPONENTS'))
+    expect(result.total).toEqual(calculatedCost(usd('4')))
+  })
+
+  it('단가가 없는 사용량이 있으면 대안 비용은 미산정이고 고정비를 부분합에 포함한다', () => {
+    // Arrange
+    const unpriced = createApiOption(
+      apiOptionProps({
+        pricing: { inputPerMillion: d('1') },
+        recurringCosts: [{ component: 'software', basis: 'per_month', amount: d('100') }],
+      }),
+    )
+
+    // Act
+    const result = calculateApiOptionCost(unpriced, [{ key: 'productivity', volume }], d('1'))
+
+    // Assert
+    expect(result.total.status).toBe('unknown')
+    if (result.total.status !== 'unknown') return
+    expect(result.total.missingFields).toEqual(['outputPrice'])
+    expect(result.total.knownPartial?.toString()).toBe('102 USD')
+  })
+
+  it('기간이 0개월 이하이면 거부한다', () => {
+    // Act
+    const error = captureError(() => calculateApiOptionCost(option, [], d('0')))
+
+    // Assert
+    expect(error).toBeInstanceOf(InvalidInputError)
+    expect((error as InvalidInputError).field).toBe('months')
   })
 })
