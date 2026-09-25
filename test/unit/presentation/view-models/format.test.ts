@@ -1,0 +1,112 @@
+import { describe, expect, it } from 'vitest'
+import {
+  costStatusLabel,
+  formatDelta,
+  formatMoney,
+  formatMoneyFull,
+  formatPercent,
+  formatTokens,
+  periodRangeLabel,
+  reasonText,
+  violationText,
+} from '@/presentation/view-models/format'
+
+const usd = (amount: string) => ({ amount, currency: 'USD' })
+
+describe('formatMoney', () => {
+  it.each<[string, string]>([
+    ['22400', '$22.4K'],
+    ['1744731.744', '$1.74M'],
+    ['13887624.96', '$13.9M'],
+    ['360', '$360'],
+    ['0.72', '$0.72'],
+    ['0', '$0'],
+    ['-16440', '-$16.4K'],
+  ])('금액 %s를 세 자리 유효숫자로 줄여 표기한다', (amount, expected) => {
+    expect(formatMoney(usd(amount))).toBe(expected)
+  })
+
+  it('전체 금액은 센트 단위까지 자릿수 구분 기호와 함께 표기한다', () => {
+    expect(formatMoneyFull(usd('1744731.744'))).toBe('$1,744,731.74')
+  })
+})
+
+describe('formatDelta', () => {
+  it.each<[string, string]>([
+    ['16440', '+$16.4K'],
+    ['-12142893.216', '-$12.1M'],
+    ['0', '$0'],
+  ])('차이 %s에 증감 부호를 붙인다', (amount, expected) => {
+    expect(formatDelta(usd(amount))).toBe(expected)
+  })
+})
+
+describe('formatTokens', () => {
+  it.each<[string, string]>([
+    ['52325000000', '52.3B 토큰'],
+    ['2323200000', '2.32B 토큰'],
+    ['929280000', '929M 토큰'],
+    ['0', '0 토큰'],
+  ])('토큰 %s를 B·M 단위로 표기한다', (tokens, expected) => {
+    expect(formatTokens(tokens)).toBe(expected)
+  })
+})
+
+describe('formatPercent', () => {
+  it.each<[string, string]>([
+    ['0.861635220126', '86.2%'],
+    ['-0.874367881547', '-87.4%'],
+    ['0.8', '80%'],
+  ])('비율 %s를 백분율로 표기한다', (ratio, expected) => {
+    expect(formatPercent(ratio)).toBe(expected)
+  })
+})
+
+describe('상태와 사유 표기', () => {
+  it('비용 상태마다 다른 라벨을 사용한다', () => {
+    expect(['calculated', 'unknown', 'not_applicable'].map(costStatusLabel)).toEqual([
+      '산정',
+      '미산정',
+      '적용 불가',
+    ])
+  })
+
+  it.each<[Parameters<typeof reasonText>[0], string]>([
+    [
+      { status: 'unknown', reasonCode: 'MISSING_PRICE', missingFields: ['pricePerGpu'] },
+      '단가 없음: GPU 단가',
+    ],
+    [
+      {
+        status: 'unknown',
+        reasonCode: 'INCOMPLETE_COMPONENTS',
+        missingFields: ['inputPrice', 'throughputPerGpu'],
+      },
+      '일부 비용 미산정: 입력 토큰 단가, GPU당 월 처리량',
+    ],
+    [{ status: 'not_applicable', reasonCode: 'ZERO_ALLOCATION_WEIGHT' }, '배분할 사용량 없음'],
+    [{ status: 'unknown', reasonCode: 'NEW_CODE', missingFields: [] }, 'NEW_CODE'],
+  ])('미산정과 적용 불가 사유를 설명한다: %#', (cost, expected) => {
+    expect(reasonText(cost)).toBe(expected)
+  })
+
+  it.each<[Parameters<typeof violationText>[0], string]>([
+    [
+      { code: 'TIER_INSUFFICIENT', required: 'flagship', offered: 'balanced' },
+      '모델 등급 부족(Balanced)',
+    ],
+    [
+      { code: 'DATA_CONSTRAINT', required: 'self_managed', offered: 'provider_managed' },
+      '자체 관리 환경 필요',
+    ],
+  ])('조건 불충족 사유를 설명한다: %#', (violation, expected) => {
+    expect(violationText(violation)).toBe(expected)
+  })
+
+  it('기간 범위는 첫 기간과 마지막 기간으로 표기한다', () => {
+    expect(periodRangeLabel([{ label: '1년차' }, { label: '2년차' }, { label: '3년차' }])).toBe(
+      '1년차~3년차 누적',
+    )
+    expect(periodRangeLabel([{ label: '1년차' }])).toBe('1년차')
+  })
+})

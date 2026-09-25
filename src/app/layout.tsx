@@ -1,15 +1,25 @@
 import type { Metadata } from 'next'
-import type { ReactNode } from 'react'
+import { Suspense, type ReactNode } from 'react'
+import { AppNav } from '@/presentation/components/app-nav'
+import { COPY } from '@/presentation/copy'
+import '@/presentation/styles/tokens.css'
+import { AppNavClient } from './app-nav-client'
+import styles from './layout.module.css'
 
 export const metadata: Metadata = {
-  title: 'AI 비용 의사결정 대시보드',
-  description: '업무별 조건을 충족하는 AI 배포 방식을 비교하고, 비용 근거를 확인한다.',
+  title: COPY.appTitle,
+  description: COPY.appDescription,
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko">
-      <body>{children}</body>
+      <body>
+        <Suspense fallback={<AppNav items={[]} />}>
+          <AppNavClient />
+        </Suspense>
+        <main className={styles.main}>{children}</main>
+      </body>
     </html>
   )
 }

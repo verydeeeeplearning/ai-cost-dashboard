@@ -1,0 +1,126 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
+import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
+import { MixBuilder, type MixServices } from '@/presentation/components/mix-builder'
+import {
+  FakeHasher,
+  FakeReferenceDataRepository,
+  syntheticScenario,
+} from '../../../support/application'
+
+function services(): MixServices {
+  const dependencies = {
+    referenceData: new FakeReferenceDataRepository(),
+    hasher: new FakeHasher(),
+  }
+  const calculate = new CalculateScenario(dependencies)
+  const mix = new BuildDeploymentMix(dependencies)
+  return {
+    calculateScenario: (input) => calculate.execute(input),
+    buildDeploymentMix: (input) => mix.execute(input),
+  }
+}
+
+async function renderBuilder() {
+  const onScenarioChange = vi.fn<(scenario: ScenarioInput) => void>()
+  render(
+    <MixBuilder
+      initialScenario={syntheticScenario()}
+      services={services()}
+      onScenarioChange={onScenarioChange}
+    />,
+  )
+  await screen.findByRole('table', { name: '업무별 배포 방식 조합' })
+  return { onScenarioChange }
+}
+
+const total = () => screen.getByTestId('selected-total')
+
+describe('MixBuilder', () => {
+  it('기본 시나리오의 조합 표와 선택 조합 합계를 표시한다', async () => {
+    // Act
+    await renderBuilder()
+
+    // Assert
+    expect(total()).toHaveTextContent('$35.5K')
+    expect(screen.getByRole('form', { name: '시나리오 입력' })).toBeInTheDocument()
+  })
+
+  it('다른 칸을 선택하면 합계를 다시 계산하고 바뀐 시나리오를 알린다', async () => {
+    // Arrange
+    const { onScenarioChange } = await renderBuilder()
+
+    // Act
+    await userEvent.click(
+      screen.getByRole('button', { name: /^업무 analysis · API api-balanced:/ }),
+    )
+
+    // Assert
+    await waitFor(() => expect(total()).toHaveTextContent('$19.1K'))
+    expect(onScenarioChange).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        selection: { chat: 'api-basic', analysis: 'api-balanced', agent: 'api-flagship' },
+      }),
+    )
+  })
+
+  it('입력 오류가 있으면 오류를 표시하고 이전 결과를 이전 입력 기준으로 표시한다', async () => {
+    // Arrange
+    await renderBuilder()
+    const input = screen.getByLabelText('업무 chat 1년차 참여율(%)')
+
+    // Act
+    await userEvent.clear(input)
+    await userEvent.type(input, '150')
+
+    // Assert
+    expect(await screen.findByText('0%~100% 사이로 입력한다')).toBeInTheDocument()
+    expect(screen.getByRole('status', { name: '계산 상태' })).toHaveTextContent(
+      '입력 오류를 고치면 다시 계산한다. 아래 결과는 이전 입력 기준이다.',
+    )
+    expect(screen.getByTestId('mix-results')).toHaveAttribute('data-stale', 'true')
+  })
+
+  it('근거 버튼을 누르면 칸의 근거 보기를 열고 닫는다', async () => {
+    // Arrange
+    await renderBuilder()
+
+    // Act
+    await userEvent.click(
+      screen.getByRole('button', { name: '업무 analysis · GPU 임대 금액 근거 보기' }),
+    )
+    const dialog = screen.getByRole('dialog', { name: '업무 analysis · GPU 임대 금액 근거' })
+    const headings = within(dialog).getAllByRole('heading', { level: 3 })
+    await userEvent.click(within(dialog).getByRole('button', { name: '닫기' }))
+
+    // Assert
+    expect(headings.map((heading) => heading.textContent)).toEqual([
+      expect.stringContaining('1년차'),
+      expect.stringContaining('2년차'),
+    ])
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('계산할 수 없으면 오류 코드와 함께 알린다', async () => {
+    // Arrange
+    const failing: MixServices = {
+      calculateScenario: async () => ({
+        ok: false,
+        error: { code: 'RELEASE_NOT_FOUND', message: '없는 릴리스', issues: [] },
+      }),
+      buildDeploymentMix: async () => ({
+        ok: false,
+        error: { code: 'RELEASE_NOT_FOUND', message: '없는 릴리스', issues: [] },
+      }),
+    }
+
+    // Act
+    render(<MixBuilder initialScenario={syntheticScenario()} services={failing} />)
+
+    // Assert
+    expect(await screen.findByRole('alert')).toHaveTextContent('RELEASE_NOT_FOUND')
+  })
+})

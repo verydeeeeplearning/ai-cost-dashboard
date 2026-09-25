@@ -316,31 +316,34 @@ pnpm test:e2e         # playwright (5단계부터)
 
 ### Phase 5: 시안 C 업무별 조합 화면과 시나리오 입력
 **Goal**: 업무별 조건 설정, 조건 충족 대안 선택, 선택 조합 합계, 근거 보기를 제공하는 `/mix` 화면을 구현한다.
-**Status**: Pending
+**Status**: Complete
 **Estimated**: 3~4시간
 
 #### RED: Write Failing Tests First
-- [ ] Test 5.1: 컴포넌트
+- [x] Test 5.1: 컴포넌트
   - File(s): `test/unit/presentation/components/cost-value-cell.test.tsx`, `mix-matrix.test.tsx`, `mix-summary.test.tsx`, `scenario-panel.test.tsx`, `evidence-drawer.test.tsx`
   - Scenarios: 산정, 미산정, 적용 불가를 서로 다른 텍스트와 아이콘으로 표시하고 미산정을 '$0'으로 표시하지 않는다. 차단된 셀은 사유를 표시하고 선택할 수 없다. 선택 셀은 `aria-pressed`로 표시하고 키보드로 선택할 수 있다. 참여율 입력 범위 오류 메시지를 표시한다. 근거 보기는 산식, 입력값, 원본 셀 위치를 표시한다
-- [ ] Test 5.2: 뷰 모델
+- [x] Test 5.2: 뷰 모델
   - File(s): `test/unit/presentation/view-models/format.test.ts`
   - Scenarios: `$22.4K`, `52.3B 토큰`, 상태 라벨, 기간 표기
-- [ ] Test 5.3: E2E
+- [x] Test 5.3: E2E
   - File(s): `test/e2e/mix-builder.spec.ts`
   - Scenarios: 기본 조합 합계 표시, 업무 대안 변경 시 합계 갱신, 차단 셀 선택 불가, 근거 보기에서 산식 확인
+- [x] 추가 테스트(계획 외)
+  - File(s): `test/unit/presentation/components/mix-builder.test.tsx`, `scenario-gate.test.tsx`, `app-nav.test.tsx`, `test/unit/presentation/view-models/percent.test.ts`, `test/unit/presentation/copy.test.ts`, `test/unit/application/use-cases/build-deployment-mix.test.ts`
+  - Scenarios: 화면 조립(입력 변경 시 재계산, 입력 오류 시 이전 결과 표시, 근거 보기 열고 닫기, 계산 실패 알림). 손상된 공유 상태는 기본값으로 대체하지 않는다. 백분율과 비율의 문자열 변환. 화면 문구의 금지 표현 검사. 선택한 대안별 누적 금액. 새로 고쳐도 선택을 유지한다(E2E)
 
 #### GREEN: Implement to Make Tests Pass
-- [ ] Task 5.4: `src/app/mix/page.tsx`, `src/presentation/components/*`, `src/presentation/view-models/*`, `src/presentation/styles/tokens.css`
+- [x] Task 5.4: `src/app/mix/page.tsx`, `src/presentation/components/*`, `src/presentation/view-models/*`, `src/presentation/styles/tokens.css`
 
 #### REFACTOR: Clean Up Code
-- [ ] Task 5.5: 화면 문구를 `copy.ts` 한 파일로 모으고 공통 컴포넌트를 분리한다
+- [x] Task 5.5: 화면 문구를 `copy.ts` 한 파일로 모으고 공통 컴포넌트를 분리한다
 
 #### Quality Gate
-- [ ] Phase 1과 같은 항목 전체 통과
-- [ ] Presentation 커버리지 70% 이상
-- [ ] E2E 통과
-- [ ] 다크 모드와 좁은 화면(400px)에서 수동 확인
+- [x] Phase 1과 같은 항목 전체 통과
+- [x] Presentation 커버리지 70% 이상
+- [x] E2E 통과
+- [x] 다크 모드와 좁은 화면(400px)에서 수동 확인
 
 ### Phase 6: 시안 A 의사결정 요약 화면, 보기 전환, 공유와 내보내기
 **Goal**: 결정 질문별 결론, 비교 조건 점검, 전환 조건, 확인할 가정을 표시하는 첫 화면과 보기 전환, 공유 링크, CSV 내보내기를 구현한다.
@@ -429,11 +432,11 @@ pnpm test:e2e         # playwright (5단계부터)
 - Phase 2: 100% (2026-09-25 완료, 태그 `phase-2`)
 - Phase 3: 100% (2026-09-25 완료. main 반영과 태그 `phase-3`는 사용자 확인 대기)
 - Phase 4: 100% (2026-09-25 완료. main 반영과 태그 `phase-4`는 사용자 확인 대기)
-- Phase 5: 0%
+- Phase 5: 100% (2026-09-25 완료. main 반영과 태그 `phase-5`는 사용자 확인 대기)
 - Phase 6: 0%
 - Phase 7: 0%
 
-Overall: 57% (7단계 중 4단계 완료)
+Overall: 71% (7단계 중 5단계 완료)
 
 ## Notes & Learnings
 
@@ -526,3 +529,16 @@ Overall: 57% (7단계 중 4단계 완료)
   - 전환 지점 분석의 사용량에는 자체 운영 대안과 같은 등급의 API 대안을 모두 쓸 수 있는 업무만 포함한다.
   - 테스트 제목과 검증 내용이 어긋난 테스트 4건을 바로잡았다. 대상은 릴리스 지정, 계산 실행 ID 일치, `__proto__` 키 거부, 릴리스 1회 조회 검증이다.
 - 반영하지 않은 지적이 하나 있다. 단위 단가를 쓰는 대안도 단가가 없으면 누락 필드를 `pricePerGpu`로 표시한다. 두 단가가 모두 없을 때는 어느 단가가 필요했는지 계산 엔진이 알 수 없어서다. 화면은 이 필드를 'GPU 단가'로 표시한다.
+
+### Phase 5 기록 (2026-09-25)
+
+- 5단계를 완료했다. 테스트는 694개(E2E 5개 별도)이고 Presentation 커버리지는 구문 96.32%, 분기 76.81%, 함수 99.24%, 줄 96.17%다.
+- `/mix` 화면은 계산을 브라우저에서 실행한다. 화면 컴포넌트는 유스케이스를 함수 속성(`MixServices`)으로 받고 계산 엔진을 직접 호출하지 않는다. 의존성 조립(`createContainer`)은 Next.js 라우트 계층(`src/app`)에서만 가져온다.
+- 입력이 바뀌면 다시 계산한다. 결과에는 계산에 쓴 입력을 함께 보관한다. 계산 중이거나 입력 오류가 있으면 이전 결과를 흐리게 표시하고 '이전 입력 기준'이라고 알린다. 이전 금액을 새 결과처럼 보여주지 않기 위해서다. 상태를 효과(effect) 안에서 바로 바꾸지 않고 비동기 결과에서만 바꾸므로 React Hook 린트 규칙을 지킨다.
+- 시나리오는 주소의 `s` 파라미터(공유 상태 코덱으로 부호화)에 기록하고 화면 이동 링크에도 붙인다. 새로 고치거나 화면을 옮겨도 입력과 선택이 그대로 남는다. 손상된 상태는 기본값으로 대체하지 않고 사유를 알린 뒤 사용자가 기본 시나리오로 시작할지 고르게 한다.
+- 참여율은 백분율로 입력받는다. 백분율과 비율은 소수점 위치만 옮기는 문자열 변환으로 바꾸므로 부동소수점 오차가 없다. 형식이 잘못된 입력은 그대로 전달해 유스케이스가 필드 경로와 함께 오류를 알리게 한다.
+- 화면 표시용 금액과 토큰은 `Intl.NumberFormat`으로 줄여 표기한다(예: `$22.4K`, `52.3B 토큰`). 표시 형식은 결과 문자열을 바꾸기만 하고 다시 계산에 쓰지 않는다. 선택한 대안별 누적 금액이 필요해 Application DTO에 `selected.options`를 추가했다. 화면에서 금액을 더하지 않기 위해서다.
+- 칸 선택 버튼의 접근성 이름에 금액이나 미산정 사유를 넣었다. 처음 구현에서는 '업무 · 대안'만 이름으로 써서 화면 낭독기가 금액을 읽지 않았다. 근거 보기는 대화 상자로 열고 닫기 버튼에 초점을 둔다. Esc 키로 닫으면 열기 전 요소로 초점을 돌려준다.
+- 컴포넌트 테스트는 Vitest 프로젝트 설정으로 jsdom 환경에서 실행한다(`test/unit/presentation/**/*.test.tsx`). 테스트용 화면 DTO는 합성 기준정보로 실제 유스케이스를 실행해 만든다(`test/support/presentation.ts`).
+- 설치된 Playwright 1.63은 Chromium r1243을 찾지만 원격 실행 환경에는 r1194만 있다. 이 경로(`/opt/pw-browsers/chromium`)가 있으면 그 실행 파일을 쓰도록 설정했다(`PLAYWRIGHT_CHROMIUM_EXECUTABLE`로 바꿀 수 있다). E2E는 `pnpm build`와 `pnpm start`로 띄운 서버에서 실행한다.
+- 다크 모드와 400px 화면을 스크린숏으로 확인했다. 세 경우 모두 페이지 가로 넘침은 0px이다. 넓은 조합 표는 표 영역 안에서만 가로로 스크롤된다. 확인 중에 열 머리글의 등급 중복 표기를 GPU 대안의 단가 조건 표기로 바꿨다. 긴 모델 이름은 두 줄까지만 보이게 줄였다. 전체 이름은 제목(title)과 근거 보기에서 확인한다.

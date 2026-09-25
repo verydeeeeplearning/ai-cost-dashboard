@@ -1,0 +1,94 @@
+/* 디자인 토큰이다. 색은 중립색 중심이고 선택 상태에만 강조색을 쓴다. 상태는 색과 함께 기호와 문구로 구분한다. */
+:root {
+  color-scheme: light;
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --surface-2: #f0f1f4;
+  --surface-3: #e7e9ed;
+  --ink: #121519;
+  --ink-2: #444b56;
+  --muted: #6f7680;
+  --line: #dcdfe4;
+  --line-strong: #c3c8cf;
+  --accent: #5847d6;
+  --accent-weak: #eeecfd;
+  --accent-ink: #3f30b8;
+  --on-accent: #ffffff;
+  --good: #0ca30c;
+  --good-ink: #006300;
+  --warn: #fab219;
+  --warn-ink: #8a5a00;
+  --crit: #d03b3b;
+  --crit-ink: #b02a2a;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --font-sans:
+    'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0e1013;
+    --surface: #16191e;
+    --surface-2: #1c2026;
+    --surface-3: #252a32;
+    --ink: #eef0f3;
+    --ink-2: #bac0c9;
+    --muted: #8c939d;
+    --line: #2a2f37;
+    --line-strong: #3b424c;
+    --accent: #9d93ff;
+    --accent-weak: #231f45;
+    --accent-ink: #c4bdff;
+    --on-accent: #15122e;
+    --good-ink: #3fc93f;
+    --warn-ink: #fab219;
+    --crit-ink: #f07575;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --series-5: #d55181;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent-ink);
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

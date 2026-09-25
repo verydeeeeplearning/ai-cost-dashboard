@@ -1,0 +1,107 @@
+import type { CostValueDto, MoneyDto, RatioDto } from '@/application/dtos/common'
+import type { ViolationDto } from '@/application/dtos/mix-view'
+import {
+  COPY,
+  COST_STATUS_LABELS,
+  FIELD_LABELS,
+  QUALITY_TIER_LABELS,
+  REASON_LABELS,
+} from '@/presentation/copy'
+
+// 표시용 형식이다. 계산 결과의 10진 문자열을 화면 표기로만 바꾸고, 바꾼 값을 다시 계산에 사용하지 않는다.
+
+const LOCALE = 'en-US'
+
+/** 금액을 세 자리 유효숫자로 줄여 표기한다. 예를 들어 22,400달러는 '$22.4K'다. */
+export function formatMoney(money: MoneyDto): string {
+  return new Intl.NumberFormat(LOCALE, {
+    style: 'currency',
+    currency: money.currency,
+    notation: 'compact',
+    maximumSignificantDigits: 3,
+  }).format(Number(money.amount))
+}
+
+/** 금액을 센트 단위까지 표기한다. 정수 금액은 소수점 이하를 생략한다. 근거 보기와 제목에 사용한다. */
+export function formatMoneyFull(money: MoneyDto): string {
+  const value = Number(money.amount)
+  const fractionDigits = Number.isInteger(value) ? 0 : 2
+  return new Intl.NumberFormat(LOCALE, {
+    style: 'currency',
+    currency: money.currency,
+    minimumFractionDigits: fractionDigits,
+    maximumFractionDigits: fractionDigits,
+  }).format(value)
+}
+
+/** 차이 금액에 증감 부호를 붙인다. 0이면 부호가 없다. */
+export function formatDelta(money: MoneyDto): string {
+  const value = Number(money.amount)
+  return value > 0 ? `+${formatMoney(money)}` : formatMoney(money)
+}
+
+export function formatTokens(tokens: string): string {
+  return COPY.tokens(
+    new Intl.NumberFormat(LOCALE, { notation: 'compact', maximumSignificantDigits: 3 }).format(
+      Number(tokens),
+    ),
+  )
+}
+
+export function formatPercent(ratio: string): string {
+  return new Intl.NumberFormat(LOCALE, { style: 'percent', maximumSignificantDigits: 3 }).format(
+    Number(ratio),
+  )
+}
+
+export function costStatusLabel(status: string): string {
+  return COST_STATUS_LABELS[status] ?? status
+}
+
+type NotCalculated = Exclude<CostValueDto, { readonly status: 'calculated' }>
+
+/** 미산정·적용 불가 사유다. 누락 필드가 있으면 필드 이름을 함께 표시한다. */
+export function reasonText(cost: NotCalculated): string {
+  const reason = REASON_LABELS[cost.reasonCode] ?? cost.reasonCode
+  const fields = cost.status === 'unknown' ? cost.missingFields : []
+  return fields.length === 0
+    ? reason
+    : `${reason}: ${fields.map((field) => FIELD_LABELS[field] ?? field).join(', ')}`
+}
+
+export function violationText(violation: ViolationDto): string {
+  if (violation.code === 'TIER_INSUFFICIENT') {
+    return COPY.violations.tierInsufficient(tierLabel(violation.offered))
+  }
+  return violation.code === 'DATA_CONSTRAINT' ? COPY.violations.dataConstraint : violation.code
+}
+
+export function tierLabel(tier: string): string {
+  return QUALITY_TIER_LABELS[tier] ?? tier
+}
+
+export function periodRangeLabel(periods: readonly { readonly label: string }[]): string {
+  const first = periods[0]?.label ?? ''
+  const last = periods.at(-1)?.label ?? ''
+  return periods.length > 1 ? COPY.periodRange(first, last) : first
+}
+
+/** 기준안 대비 증감률 문구다. 증감률이 없으면 사유를 표시한다. */
+export function changeRateText(ratio: RatioDto): string {
+  if (ratio.status !== 'calculated') {
+    return REASON_LABELS[ratio.reasonCode] ?? ratio.reasonCode
+  }
+  if (Number(ratio.value) === 0) {
+    return COPY.changeRate.same
+  }
+  return ratio.value.startsWith('-')
+    ? COPY.changeRate.lower(formatPercent(ratio.value.slice(1)))
+    : COPY.changeRate.higher(formatPercent(ratio.value))
+}
+
+/** 10진 문자열의 정수 부분에 자릿수 구분 기호를 넣는다. 소수 부분은 그대로 둔다. */
+export function groupDigits(text: string): string {
+  const [integer = '', fraction] = text.split('.')
+  const grouped = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+  return fraction === undefined ? grouped : `${grouped}.${fraction}`
+}

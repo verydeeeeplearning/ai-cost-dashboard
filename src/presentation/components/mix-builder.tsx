@@ -1,0 +1,170 @@
+'use client'
+
+import { useCallback, useEffect, useState } from 'react'
+import type { ApplicationErrorDto, Result } from '@/application/errors'
+import type { MixViewDto } from '@/application/dtos/mix-view'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
+import { COPY } from '@/presentation/copy'
+import { EvidenceDrawer } from './evidence-drawer'
+import styles from './mix-builder.module.css'
+import { MixMatrix } from './mix-matrix'
+import { MixSummary } from './mix-summary'
+import { ScenarioPanel } from './scenario-panel'
+
+/** 조합 화면이 사용하는 유스케이스다. 화면은 계산 엔진을 직접 호출하지 않는다. */
+export interface MixServices {
+  readonly calculateScenario: (input: ScenarioInput) => Promise<Result<ScenarioOverviewDto>>
+  readonly buildDeploymentMix: (input: ScenarioInput) => Promise<Result<MixViewDto>>
+}
+
+interface MixBuilderProps {
+  readonly initialScenario: ScenarioInput
+  readonly services: MixServices
+  /** 시나리오가 바뀔 때마다 호출한다. 공유 링크와 주소를 갱신하는 데 사용한다. */
+  readonly onScenarioChange?: (scenario: ScenarioInput) => void
+}
+
+interface Calculated {
+  readonly scenario: ScenarioInput
+  readonly overview: ScenarioOverviewDto
+  readonly view: MixViewDto
+}
+
+interface Outcome {
+  readonly scenario: ScenarioInput
+  readonly error?: ApplicationErrorDto
+}
+
+interface EvidenceTarget {
+  readonly workloadId: string
+  readonly optionId: string
+}
+
+/**
+ * 업무별 배포 방식 조합 화면(시안 C)이다. 입력이 바뀌면 유스케이스로 다시 계산하고, 계산이 끝나기 전이나
+ * 입력 오류가 있을 때는 이전 결과를 이전 입력 기준이라고 표시한다. 이전 금액을 새 결과처럼 보여주지 않는다.
+ */
+export function MixBuilder({ initialScenario, services, onScenarioChange }: MixBuilderProps) {
+  const [scenario, setScenario] = useState(initialScenario)
+  const [calculated, setCalculated] = useState<Calculated>()
+  const [outcome, setOutcome] = useState<Outcome>()
+  const [evidenceTarget, setEvidenceTarget] = useState<EvidenceTarget>()
+
+  useEffect(() => {
+    let cancelled = false
+    void Promise.all([
+      services.calculateScenario(scenario),
+      services.buildDeploymentMix(scenario),
+    ]).then(([overview, view]) => {
+      if (cancelled) {
+        return
+      }
+      if (overview.ok && view.ok) {
+        setCalculated({ scenario, overview: overview.value, view: view.value })
+        setOutcome({ scenario })
+        return
+      }
+      setOutcome({
+        scenario,
+        error: overview.ok ? (view.ok ? undefined : view.error) : overview.error,
+      })
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [scenario, services])
+
+  useEffect(() => {
+    onScenarioChange?.(scenario)
+  }, [scenario, onScenarioChange])
+
+  const closeEvidence = useCallback(() => setEvidenceTarget(undefined), [])
+  const error = outcome?.scenario === scenario ? outcome.error : undefined
+  const calculating = outcome?.scenario !== scenario
+
+  if (calculated === undefined) {
+    return error === undefined ? (
+      <p role="status">{COPY.mixPage.loading}</p>
+    ) : (
+      <p role="alert">{COPY.mixPage.failed(error.code, error.message)}</p>
+    )
+  }
+
+  const { overview, view } = calculated
+  const stale = calculated.scenario !== scenario
+  const statusText =
+    error !== undefined ? COPY.mixPage.invalid : calculating ? COPY.mixPage.calculating : ''
+  return (
+    <div className={styles.layout}>
+      <aside className={styles.panel}>
+        <ScenarioPanel
+          scenario={scenario}
+          overview={overview}
+          issues={error?.issues ?? []}
+          onChange={setScenario}
+        />
+      </aside>
+      <div
+        className={styles.results}
+        data-testid="mix-results"
+        data-stale={stale}
+        aria-busy={calculating}
+      >
+        <p role="status" aria-label={COPY.mixPage.status} className={styles.status}>
+          {statusText}
+        </p>
+        {error !== undefined && error.code !== 'INVALID_SCENARIO' ? (
+          <p role="alert">{COPY.mixPage.failed(error.code, error.message)}</p>
+        ) : null}
+        <MixMatrix
+          workloads={overview.workloads}
+          options={overview.options}
+          cells={view.cells}
+          comparability={view.comparability}
+          onSelect={(workloadId, optionId) =>
+            setScenario({
+              ...scenario,
+              selection: { ...scenario.selection, [workloadId]: optionId },
+            })
+          }
+          onShowEvidence={(workloadId, optionId) => setEvidenceTarget({ workloadId, optionId })}
+        />
+        <MixSummary
+          view={view}
+          options={overview.options}
+          workloads={overview.workloads}
+          periods={overview.periods}
+        />
+      </div>
+      {evidenceTarget === undefined ? null : (
+        <EvidenceDrawer
+          {...evidenceProps(calculated, evidenceTarget)}
+          record={view.record}
+          onClose={closeEvidence}
+        />
+      )}
+    </div>
+  )
+}
+
+function evidenceProps({ overview, view }: Calculated, target: EvidenceTarget) {
+  const workload = overview.workloads.find((item) => item.workloadId === target.workloadId)
+  const option = overview.options.find((item) => item.optionId === target.optionId)
+  const cell = view.cells.find(
+    (item) => item.workloadId === target.workloadId && item.optionId === target.optionId,
+  )
+  return {
+    title: COPY.mixPage.evidenceTitle(
+      workload?.name ?? target.workloadId,
+      option?.name ?? target.optionId,
+    ),
+    sections: (cell?.periods ?? []).map((period) => ({
+      heading:
+        overview.periods.find((item) => item.periodId === period.periodId)?.label ??
+        period.periodId,
+      cost: period.cost,
+      evidence: period.evidence,
+    })),
+  }
+}
