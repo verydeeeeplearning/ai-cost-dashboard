@@ -105,11 +105,14 @@ export function findCrossover(input: CrossoverInput): CrossoverResult {
   requireAtLeast(input.maxMonthlyTokens, input.minMonthlyTokens, 'maxMonthlyTokens')
   const first = input.minMonthlyTokens.ceil()
   const last = input.maxMonthlyTokens.floor()
+  if (first.compare(last) > 0) {
+    return notFound(SEARCH_REASON_CODES.noCrossoverInRange)
+  }
   const missing = missingReasonOf(monthlyCostsAt(input, first))
   if (missing !== undefined) {
     return unknownResult(missing)
   }
-  let tokens = first.compare(last) <= 0 ? first : undefined
+  let tokens: Decimal | undefined = first
   while (tokens !== undefined) {
     const selfHostCost = amountOf(selfHostMonthlyCost(input.selfHost, tokens))
     const apiCost = amountOf(apiMonthlyCost(input, tokens))
@@ -157,17 +160,11 @@ export function findThroughputThreshold(
     )
   const stepCount = firstIntegerWhere(
     Decimal.ONE,
-    input.maxThroughput.dividedBy(input.step).floor(),
+    stepCountWithin(input.maxThroughput, input.step),
     (count) => selfHostCostAt(count.times(input.step)).compare(apiCost) <= 0,
   )
   if (stepCount === undefined) {
-    // 처리량과 관계없는 고정비만으로 API 비용 이상이면, 처리량을 높여도 자체 운영이 저렴해지지 않는다.
-    const fixedCost = amountOf(selfHostMonthlyCost(input.selfHost, Decimal.ZERO))
-    return notFound(
-      fixedCost.compare(apiCost) >= 0
-        ? SEARCH_REASON_CODES.fixedCostExceeds
-        : SEARCH_REASON_CODES.notFoundInRange,
-    )
+    return notFound(thresholdNotFoundReason(input, apiCost, selfHostCostAt))
   }
   const tokensPerGpuPerMonth = stepCount.times(input.step)
   const found: ThroughputThresholdFound = {
@@ -179,8 +176,42 @@ export function findThroughputThreshold(
   return Object.freeze(found)
 }
 
+/**
+ * 임계값을 찾지 못한 사유를 정한다. 고정비만으로 API 비용 이상이면 FIXED_COST_EXCEEDS다.
+ * 처리량이 월 토큰 × 여유율 이상이면 GPU 1개로 수요를 처리하므로, 이때의 비용이 처리량을 높여 얻을 수 있는
+ * 최소 비용이다. 이 최소 비용도 API 비용보다 크면 MIN_CAPACITY_COST_EXCEEDS이고, 아니면 범위 밖에 임계값이 있다.
+ */
+function thresholdNotFoundReason(
+  input: ThroughputThresholdInput,
+  apiCost: Money,
+  selfHostCostAt: (tokensPerGpuPerMonth: Decimal) => Money,
+): SearchReasonCode {
+  const fixedCost = amountOf(selfHostMonthlyCost(input.selfHost, Decimal.ZERO))
+  if (fixedCost.compare(apiCost) >= 0) {
+    return SEARCH_REASON_CODES.fixedCostExceeds
+  }
+  const minimumCost = selfHostCostAt(
+    input.monthlyTokens.times(input.selfHost.capacity.headroomFactor),
+  )
+  return minimumCost.compare(apiCost) > 0
+    ? SEARCH_REASON_CODES.minCapacityCostExceeds
+    : SEARCH_REASON_CODES.notFoundInRange
+}
+
+/** 최대 처리량 이하인 탐색 단위 배수의 개수다. 나눗셈 몫의 반올림으로 최대 처리량을 넘지 않게 보정한다. */
+function stepCountWithin(maxThroughput: Decimal, step: Decimal): Decimal {
+  const count = maxThroughput.dividedBy(step).floor()
+  return count.times(step).compare(maxThroughput) > 0 ? count.minus(Decimal.ONE) : count
+}
+
 function validateModel(model: MonthlyCostModel): void {
   requireBetween(model.inputShare, Decimal.ZERO, Decimal.ONE, 'inputShare')
+  if (model.api.currency !== model.selfHost.currency) {
+    throw new InvalidInputError(
+      'currency',
+      `통화가 다른 대안은 환산 없이 비교할 수 없다: ${model.api.currency}, ${model.selfHost.currency}`,
+    )
+  }
   if (model.selfHost.acquisition.kind !== 'rental') {
     throw new InvalidInputError(
       'acquisition',

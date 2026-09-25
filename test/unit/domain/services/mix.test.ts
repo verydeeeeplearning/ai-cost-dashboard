@@ -11,7 +11,7 @@ import {
   type MixInput,
   type WorkloadMonthlyDemand,
 } from '@/domain/services/mix'
-import { calculatedCost, sumCosts } from '@/domain/value-objects/cost-value'
+import { calculatedCost, notApplicableCost, sumCosts } from '@/domain/value-objects/cost-value'
 import { tokenVolume } from '@/domain/value-objects/token-volume'
 import { apiOptionProps, gpuOptionProps, workloadProps } from '../../../support/builders'
 import { captureError } from '../../../support/capture-error'
@@ -261,6 +261,37 @@ describe('buildDeploymentMix', () => {
     })
   })
 
+  describe('배분할 수 없는 공유 비용', () => {
+    it('대안을 선택한 업무의 수요가 모두 0이면 업무별 금액은 $0이 아니라 적용 불가다', () => {
+      // Arrange
+      const withFee = createApiOption(
+        apiOptionProps({
+          recurringCosts: [{ component: 'software', basis: 'per_month', amount: d('100') }],
+        }),
+      )
+      const zeroDemand = monthlyDemand('Y1').map((demand) => ({
+        ...demand,
+        monthly: tokenVolume(d('0'), d('0')),
+      }))
+
+      // Act
+      const result = buildDeploymentMix(
+        mixInput(
+          { productivity: 'open-api-balanced', research: 'open-api-balanced' },
+          { options: [withFee], demands: zeroDemand },
+        ),
+      )
+
+      // Assert
+      const [period] = result.periods
+      expect(period?.total).toEqual(calculatedCost(usd('1200')))
+      expect(period?.workloads.map((workload) => workload.cost)).toEqual([
+        notApplicableCost('ZERO_ALLOCATION_WEIGHT'),
+        notApplicableCost('ZERO_ALLOCATION_WEIGHT'),
+      ])
+    })
+  })
+
   describe('선택 검증', () => {
     it.each<[string, Record<string, string>, string]>([
       ['MISSING_SELECTION', { productivity: 'open-api-basic' }, 'research'],
@@ -341,6 +372,7 @@ describe('buildDeploymentMix', () => {
       ],
       ['months', { periods: [{ periodId: 'Y1', months: d('0') }] }],
       ['demands', { demands: [...monthlyDemand('Y1'), ...monthlyDemand('Y1')] }],
+      ['demands', { demands: [...monthlyDemand('Y1'), ...monthlyDemand('Y9')] }],
     ])('%s 입력이 규칙에 맞지 않으면 거부한다', (field, overrides) => {
       // Act
       const error = captureError(() =>

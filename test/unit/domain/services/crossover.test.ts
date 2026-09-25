@@ -166,10 +166,28 @@ describe('findCrossover', () => {
     expect((error as InvalidInputError).field).toBe('acquisition')
   })
 
-  it('범위 안에 정수 토큰 수가 없으면 전환 지점이 없다', () => {
+  it('범위 안에 정수 토큰 수가 없으면 단가가 없어도 전환 지점이 없다', () => {
+    // Arrange
+    const api = createApiOption(apiOptionProps({ pricing: { inputPerMillion: d('0.3') } }))
+
+    // Act & Assert
     expect(
-      findCrossover(crossoverInput({ minMonthlyTokens: d('1.2'), maxMonthlyTokens: d('1.8') })),
+      findCrossover(
+        crossoverInput({ api, minMonthlyTokens: d('1.2'), maxMonthlyTokens: d('1.8') }),
+      ),
     ).toEqual({ status: 'not_found', reasonCode: 'NO_CROSSOVER_IN_RANGE' })
+  })
+
+  it('두 대안의 통화가 다르면 거부한다', () => {
+    // Arrange
+    const api = createApiOption(apiOptionProps({ currency: 'KRW' }))
+
+    // Act
+    const error = captureError(() => findCrossover(crossoverInput({ api })))
+
+    // Assert
+    expect(error).toBeInstanceOf(InvalidInputError)
+    expect((error as InvalidInputError).field).toBe('currency')
   })
 
   it.each<[string, Partial<CrossoverInput>]>([
@@ -232,6 +250,39 @@ describe('findThroughputThreshold', () => {
       status: 'not_found',
       reasonCode: 'FIXED_COST_EXCEEDS',
     })
+  })
+
+  it('처리량을 높여도 GPU 최소 단위와 고정비의 합이 API 비용보다 크면 MIN_CAPACITY_COST_EXCEEDS다', () => {
+    // 고정비 월 $22,500 < API 비용 약 $22,998 < 고정비 + GPU 1개 $934.4
+    expect(
+      findThroughputThreshold(
+        thresholdInput({ monthlyTokens: d('53670000000'), maxThroughput: billions('1000') }),
+      ),
+    ).toEqual({ status: 'not_found', reasonCode: 'MIN_CAPACITY_COST_EXCEEDS' })
+  })
+
+  it('처리량 임계값은 최대 처리량을 넘지 않는다', () => {
+    // Arrange
+    const api = createApiOption(
+      apiOptionProps({
+        recurringCosts: [{ component: 'software', basis: 'per_month', amount: d('30') }],
+      }),
+    )
+    const selfHost = createGpuOption(gpuOptionProps())
+
+    // Act
+    const result = findThroughputThreshold(
+      thresholdInput({
+        api,
+        selfHost,
+        monthlyTokens: d('10'),
+        step: d('3'),
+        maxThroughput: d('5.999999999999'),
+      }),
+    )
+
+    // Assert
+    expect(result).toEqual({ status: 'not_found', reasonCode: 'NOT_FOUND_IN_RANGE' })
   })
 
   it('탐색 범위에서 임계값을 찾지 못하면 NOT_FOUND_IN_RANGE다', () => {

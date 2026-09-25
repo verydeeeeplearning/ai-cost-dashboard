@@ -209,8 +209,16 @@ function selectedOptionOf(workload: Workload, input: MixInput): string {
 /** 업무와 기간의 월 수요 조회 함수를 만든다. 계산 전에 모든 업무와 기간의 수요가 있는지 확인한다. */
 function demandLookup(input: MixInput): DemandLookup {
   const keyOf = (workloadId: string, periodId: string) => JSON.stringify([workloadId, periodId])
+  const workloadIds = new Set(input.workloads.map(({ id }) => id))
+  const periodIds = new Set(input.periods.map(({ periodId }) => periodId))
   const volumes = new Map<string, TokenVolume>()
   for (const { workloadId, periodId, monthly } of input.demands) {
+    if (!workloadIds.has(workloadId) || !periodIds.has(periodId)) {
+      throw new InvalidInputError(
+        'demands',
+        `정의되지 않은 업무나 기간의 수요다: '${workloadId}', '${periodId}'`,
+      )
+    }
     const key = keyOf(workloadId, periodId)
     if (volumes.has(key)) {
       throw new InvalidInputError(
@@ -348,18 +356,23 @@ function periodResult(
   workloads: readonly Workload[],
 ): MixPeriodResult {
   const workloadCosts = options.flatMap((option) =>
-    option.allocation.allocations.map((allocated) =>
-      Object.freeze({
+    option.allocation.allocations.map((allocated) => {
+      // 공유 비용이 있는데 배분할 수 없으면 업무별 금액을 $0으로 표시하지 않고 적용 불가로 둔다.
+      const unallocated =
+        allocated.cost.status === 'not_applicable' && option.sharedCost.status !== 'not_applicable'
+      return Object.freeze({
         workloadId: allocated.key,
         optionId: option.optionId,
-        cost: sumCosts([
-          ...option.directCosts
-            .filter(({ workloadId }) => workloadId === allocated.key)
-            .map(({ calculation }) => calculation.cost),
-          allocated.cost,
-        ]),
-      }),
-    ),
+        cost: unallocated
+          ? allocated.cost
+          : sumCosts([
+              ...option.directCosts
+                .filter(({ workloadId }) => workloadId === allocated.key)
+                .map(({ calculation }) => calculation.cost),
+              allocated.cost,
+            ]),
+      })
+    }),
   )
   const result: MixPeriodResult = {
     periodId,

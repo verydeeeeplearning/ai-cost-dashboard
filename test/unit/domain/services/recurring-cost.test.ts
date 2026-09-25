@@ -5,6 +5,7 @@ import {
   calculateRecurringCost,
 } from '@/domain/services/recurring-cost'
 import { calculatedCost, unknownCost } from '@/domain/value-objects/cost-value'
+import { captureError } from '../../../support/capture-error'
 import { d, usd } from '../../../support/values'
 
 describe('calculateRecurringCost', () => {
@@ -90,6 +91,24 @@ describe('calculateRecurringComponents', () => {
     expect(components.personnel?.cost).toEqual(calculatedCost(usd('240000')))
     expect(components.facility?.cost).toEqual(calculatedCost(usd('4800')))
     expect(Object.isFrozen(components)).toBe(true)
+  })
+
+  it('같은 비용 요소를 두 번 지정하면 거부한다', () => {
+    // Act
+    const error = captureError(() =>
+      calculateRecurringComponents(
+        [
+          { component: 'software', basis: 'per_month', amount: d('1') },
+          { component: 'software', basis: 'per_year', amount: d('2') },
+        ],
+        d('12'),
+        'USD',
+      ),
+    )
+
+    // Assert
+    expect(error).toBeInstanceOf(InvalidInputError)
+    expect((error as InvalidInputError).field).toBe('recurringCosts')
   })
 
   it('반복 비용이 없으면 비용 요소도 없다', () => {

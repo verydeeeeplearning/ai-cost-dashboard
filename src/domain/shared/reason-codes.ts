@@ -22,6 +22,7 @@ export const REASON_CODES = Object.freeze({
 export const SEARCH_REASON_CODES = Object.freeze({
   noCrossoverInRange: 'NO_CROSSOVER_IN_RANGE',
   fixedCostExceeds: 'FIXED_COST_EXCEEDS',
+  minCapacityCostExceeds: 'MIN_CAPACITY_COST_EXCEEDS',
   notFoundInRange: 'NOT_FOUND_IN_RANGE',
 } as const)
 

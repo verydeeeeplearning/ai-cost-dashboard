@@ -12,6 +12,11 @@ const capacity = (overrides: Partial<GpuCapacity> = {}): GpuCapacity => ({
   ...overrides,
 })
 
+const tokensPerGpu = (value: string): GpuCapacity['throughput'] => ({
+  tokensPerGpuPerMonth: d(value),
+  source: 'estimated',
+})
+
 describe('sizeGpus', () => {
   it('월 52.325B 토큰 × 여유율 1.2 ÷ GPU당 월 2.0B = 31.395이며, 올림해서 32개다', () => {
     // Act
@@ -39,6 +44,28 @@ describe('sizeGpus', () => {
     expect(sizing.requiredGpus.toString()).toBe('7')
     expect(sizing.units.toString()).toBe('1')
     expect(sizing.provisionedGpus.toString()).toBe('16')
+  })
+
+  it('반올림한 몫이 정수여도 처리량 합계가 수요보다 작으면 GPU를 1개 더한다', () => {
+    // Act
+    const sizing = sizeGpus({
+      monthlyTokens: d('15.000000000001'),
+      capacity: capacity({ headroomFactor: d('1'), throughput: tokensPerGpu('3') }),
+    })
+
+    // Assert
+    expect(sizing.status === 'calculated' && sizing.requiredGpus.toString()).toBe('6')
+  })
+
+  it('수요가 있으면 처리량이 매우 커도 GPU를 1개 이상 산정한다', () => {
+    // Act
+    const sizing = sizeGpus({
+      monthlyTokens: d('1'),
+      capacity: capacity({ throughput: tokensPerGpu('1000000000000000') }),
+    })
+
+    // Assert
+    expect(sizing.status === 'calculated' && sizing.provisionedGpus.toString()).toBe('1')
   })
 
   it('월 토큰 수요가 0이면 GPU가 필요하지 않다', () => {

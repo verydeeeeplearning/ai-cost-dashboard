@@ -33,6 +33,12 @@ export function calculateRecurringComponents(
 ): ComponentCosts {
   const components: Partial<Record<CostComponent, CostCalculation>> = {}
   for (const item of items) {
+    if (components[item.component] !== undefined) {
+      throw new InvalidInputError(
+        'recurringCosts',
+        `같은 비용 요소의 반복 비용을 두 번 지정할 수 없다: ${item.component}`,
+      )
+    }
     components[item.component] = calculateRecurringCost(item, months, currency, activeGpus)
   }
   return Object.freeze(components)
