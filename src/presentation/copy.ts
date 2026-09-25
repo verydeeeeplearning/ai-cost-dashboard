@@ -268,6 +268,129 @@ export const COPY = {
     mix: '업무별 조합',
     crossover: '전환 지점',
   },
+  statement: {
+    status: {
+      recommend: '결론',
+      conditional: '조건부 결론',
+      comparison_only: '비교 결과',
+    } as Readonly<Record<string, string>>,
+    budget: (range: string, total: string) => `선택 조합의 ${range} 예상 비용은 ${total}이다.`,
+    mix: (range: string, total: string) =>
+      `업무별로 선택한 배포 방식 조합의 ${range} 예상 비용은 ${total}이다.`,
+    mixWithBaseline: (
+      range: string,
+      total: string,
+      difference: string,
+      rate: string,
+      direction: string,
+    ) =>
+      `업무별로 선택한 배포 방식 조합의 ${range} 예상 비용은 ${total}이며 기준안보다 ${difference}(${rate}) ${direction}.`,
+    savingsLower: (range: string, difference: string, rate: string) =>
+      `선택 조합은 기준안보다 ${range} 예상 비용이 ${difference}(${rate}) 낮다.`,
+    savingsHigher: (range: string, difference: string, rate: string) =>
+      `선택 조합은 기준안보다 ${range} 예상 비용이 ${difference}(${rate}) 높아 비용 절감 기회가 없다.`,
+    savingsSame: (range: string) => `선택 조합과 기준안의 ${range} 예상 비용이 같다.`,
+    savingsUnknown: (range: string) => `선택 조합의 ${range} 예상 비용은 기준안과 비교할 수 없다.`,
+    lower: '낮다',
+    higher: '높다',
+    comparisonBudget: (range: string, total: string) =>
+      `결론을 표시하지 않는다. 비교 결과: 선택 조합 ${range} 예상 비용 ${total}.`,
+    comparisonBaseline: (selected: string, baseline: string, range: string) =>
+      `결론을 표시하지 않는다. 비교 결과: 선택 조합 ${selected}, 기준안 ${baseline}(${range}).`,
+    selectionItem: (workload: string, option: string) => `${workload}: ${option}`,
+    conditions: {
+      THROUGHPUT_BELOW: (value: string, subject: string) =>
+        `GPU당 월 처리량이 ${value} 미만일 때 이 비교 결과가 유지된다(${subject}).`,
+      THROUGHPUT_AT_LEAST: (value: string, subject: string) =>
+        `GPU당 월 처리량이 ${value} 이상일 때 이 비교 결과가 유지된다(${subject}).`,
+    },
+    reasons: {
+      INCOMPLETE_COST: (subjects: string) => `비용을 산정하지 못한 업무: ${subjects}`,
+      NOT_COMPARABLE: (subjects: string) => `비교 조건이 다른 항목: ${subjects}`,
+      QUALITY_CONDITION_MISSING: (subjects: string) =>
+        `품질 조건을 설정하지 않은 업무: ${subjects}`,
+      ESTIMATED_THROUGHPUT: (subjects: string) => `GPU 처리량이 추정값인 대안: ${subjects}`,
+    },
+    comparabilityIssues: {
+      COST_BOUNDARY: '비용 포함 범위',
+      PRICING_CONDITION: 'GPU 단가 조건',
+      DEMAND_BASIS: '수요 기준',
+    } as Readonly<Record<string, string>>,
+  },
+  summaryPage: {
+    title: '의사결정 요약',
+    description:
+      '결정 질문마다 결론, 결론이 달라지는 조건, 비교 조건 점검 결과, 확인이 필요한 가정을 보여준다. 결론은 결론 표시 조건을 충족할 때만 표시한다.',
+    questionTabs: '결정 질문',
+    questions: {
+      budget: '필요 예산',
+      deployment_mix: '배포 방식 선택',
+      savings: '비용 절감 기회',
+    } as Readonly<Record<string, string>>,
+    viewModeGroup: '보기 방식',
+    viewModes: { review: '검토 보기', presentation: '발표 보기' },
+    selectionList: '업무별 선택',
+    conditionsList: '결론이 유지되는 조건',
+    reasonsList: '결론을 표시하지 않는 사유',
+    conditionalReasonsList: '조건을 붙인 사유',
+    shareButton: '공유 링크 만들기',
+    shareLabel: '공유 링크',
+    shareStatus: '공유 상태',
+    copied: '공유 링크를 복사했다.',
+    copyManually: '공유 링크를 선택해 복사한다.',
+    shareFailed: '공유 링크를 만들 수 없다. 입력 값의 길이를 확인한다.',
+    exportButton: 'CSV 내보내기',
+    exportFailed: (code: string) => `CSV 파일을 만들 수 없다(${code}).`,
+    editAssumptions: '가정 변경',
+    periodsTable: '기간별 예상 비용',
+    periodColumn: '기간',
+    periodCostColumn: '기간 비용',
+    cumulativeColumn: '누적 비용',
+    baselineCard: '기준안 대비',
+    selectedLabel: '선택 조합',
+    baselineLabel: '기준안',
+    loading: '의사결정 요약을 계산하는 중이다.',
+    failed: (code: string, message: string) => `요약을 계산할 수 없다(${code}): ${message}`,
+  },
+  checklist: {
+    label: '결론 표시 조건 점검',
+    ok: '일치',
+    notOk: '불일치',
+    demand: '같은 수요로 계산',
+    demandIssue: '대안마다 수요 기준이 다르다',
+    pricing: '같은 GPU 단가 조건',
+    pricingIssue: 'GPU 단가 조건이 대안마다 다르다',
+    boundary: '같은 비용 포함 범위',
+    boundaryIssue: '비용 포함 범위가 다르다',
+    quality: '품질 조건 설정 완료',
+    qualityIssue: '품질 조건 미설정',
+    cost: '모든 비용 산정 완료',
+    costIssue: '미산정 비용 있음',
+  },
+  tipping: {
+    title: '결론이 달라지는 조건',
+    value: (tokens: string) => `GPU당 월 ${tokens}`,
+    found: (threshold: string, period: string, usage: string, selfHost: string, api: string) =>
+      `GPU당 월 처리량이 ${threshold} 이상이면 ${period} 사용량(월 ${usage})에서 ${selfHost}의 월 비용이 ${api}보다 낮다.`,
+    current: (throughput: string, source: string) =>
+      `현재 가정은 GPU당 월 ${throughput}(${source})이다.`,
+    noneTitle: '자체 운영 전환 조건 없음',
+    FIXED_COST_EXCEEDS: (operating: string) =>
+      `운영 고정비(월 ${operating})만으로 API 월 비용 이상이어서 처리량을 높여도 자체 운영의 월 비용이 더 낮아지지 않는다.`,
+    MIN_CAPACITY_COST_EXCEEDS:
+      'GPU 최소 단위 비용과 운영 고정비의 합이 API 월 비용보다 커서 처리량을 높여도 자체 운영의 월 비용이 더 낮아지지 않는다.',
+    NOT_FOUND_IN_RANGE: '탐색 범위 안에서는 자체 운영의 월 비용이 더 낮아지는 처리량이 없다.',
+    unknown: (reason: string) => `처리량 임계값을 계산할 수 없다(${reason}).`,
+    noOption: '비교할 GPU 임대 대안이 없다.',
+    sources: { estimated: '추정값', measured: '측정값' } as Readonly<Record<string, string>>,
+  },
+  assumptions: {
+    label: '확인이 필요한 가정',
+    swing: (amount: string) => `변화 폭 ${amount}`,
+    range: (low: string, high: string) => `낮음 ${low} · 높음 ${high}`,
+    changesDecision: '이 가정에 따라 결론이 달라진다',
+    empty: '기준정보에 가정 범위가 없다.',
+  },
   changeRate: {
     higher: (percent: string) => `기준안보다 ${percent} 높음`,
     lower: (percent: string) => `기준안보다 ${percent} 낮음`,

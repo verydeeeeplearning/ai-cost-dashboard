@@ -1,18 +1,28 @@
 import type { ReactNode } from 'react'
+import type { DecisionQuestionTypeDto } from '@/application/dtos/decision-summary'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ApplicationErrorDto } from '@/application/errors'
+import type { ViewMode } from '@/application/ports/share-state-codec'
 import { COPY } from '@/presentation/copy'
 import styles from './scenario-gate.module.css'
 
+/** 공유 링크나 기본값에서 복원한 화면 상태다. 보기 방식과 결정 질문은 공유 링크에만 있다. */
+export interface ReadyScenario {
+  readonly status: 'ready'
+  readonly scenario: ScenarioInput
+  readonly viewMode?: ViewMode
+  readonly questionType?: DecisionQuestionTypeDto
+}
+
 export type ScenarioLoadState =
   | { readonly status: 'loading' }
-  | { readonly status: 'ready'; readonly scenario: ScenarioInput }
+  | ReadyScenario
   | { readonly status: 'error'; readonly error: ApplicationErrorDto }
 
 interface ScenarioGateProps {
   readonly state: ScenarioLoadState
   readonly onStartWithDefault: () => void
-  readonly children: (scenario: ScenarioInput) => ReactNode
+  readonly children: (state: ReadyScenario) => ReactNode
 }
 
 /**
@@ -24,7 +34,7 @@ export function ScenarioGate({ state, onStartWithDefault, children }: ScenarioGa
     return <p role="status">{COPY.gate.loading}</p>
   }
   if (state.status === 'ready') {
-    return <>{children(state.scenario)}</>
+    return <>{children(state)}</>
   }
   const { code, message } = state.error
   const text =

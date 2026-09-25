@@ -1,3 +1,4 @@
+import type { DecisionQuestionTypeDto } from '@/application/dtos/decision-summary'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 
 export const SHARE_STATE_VERSION = 1
@@ -9,7 +10,7 @@ export interface ShareState {
   readonly version: typeof SHARE_STATE_VERSION
   readonly scenario: ScenarioInput
   readonly viewMode?: ViewMode
-  readonly questionType?: string
+  readonly questionType?: DecisionQuestionTypeDto
 }
 
 export interface ShareStateCodec {

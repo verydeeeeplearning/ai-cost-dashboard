@@ -8,7 +8,7 @@ function renderGate(state: ScenarioLoadState) {
   const onStartWithDefault = vi.fn()
   render(
     <ScenarioGate state={state} onStartWithDefault={onStartWithDefault}>
-      {(scenario) => <p>시나리오 {scenario.releaseId}</p>}
+      {({ scenario }) => <p>시나리오 {scenario.releaseId}</p>}
     </ScenarioGate>,
   )
   return { onStartWithDefault }

@@ -15,7 +15,7 @@ export function MixPage() {
   const [initial, startWithDefault] = useInitialScenario()
   return (
     <ScenarioGate state={initial} onStartWithDefault={startWithDefault}>
-      {(scenario) => (
+      {({ scenario }) => (
         <MixBuilder
           initialScenario={scenario}
           services={services}

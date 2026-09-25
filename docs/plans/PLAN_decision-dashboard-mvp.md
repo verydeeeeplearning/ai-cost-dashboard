@@ -347,30 +347,33 @@ pnpm test:e2e         # playwright (5단계부터)
 
 ### Phase 6: 시안 A 의사결정 요약 화면, 보기 전환, 공유와 내보내기
 **Goal**: 결정 질문별 결론, 비교 조건 점검, 전환 조건, 확인할 가정을 표시하는 첫 화면과 보기 전환, 공유 링크, CSV 내보내기를 구현한다.
-**Status**: Pending
+**Status**: Complete
 **Estimated**: 3~4시간
 
 #### RED: Write Failing Tests First
-- [ ] Test 6.1: 결론 카드
+- [x] Test 6.1: 결론 카드
   - File(s): `test/unit/presentation/components/decision-card.test.tsx`
   - Scenarios: 결론 표시 조건을 충족하면 결론 문장, 미충족이면 '비교 결과' 상태와 사유, 조건부 결론은 조건 문장을 포함한다. 렌더링 결과에 금지 표현이 없다
-- [ ] Test 6.2: 보조 컴포넌트
+- [x] Test 6.2: 보조 컴포넌트
   - File(s): `comparability-checklist.test.tsx`, `tipping-point-card.test.tsx`, `assumption-list.test.tsx`, `view-mode-toggle.test.tsx`
   - Scenarios: 발표 보기는 근거 영역을 숨기고 검토 보기는 표시한다. 두 보기는 같은 계산 실행 ID를 사용한다
-- [ ] Test 6.3: E2E
+- [x] Test 6.3: E2E
   - File(s): `test/e2e/decision-summary.spec.ts`
   - Scenarios: 질문 탭 전환, 공유 링크를 새 페이지에서 열면 같은 상태 복원, CSV 파일의 필수 열 확인
+- [x] 추가 테스트(계획 외)
+  - File(s): `test/unit/presentation/view-models/statement-text.test.ts`, `test/unit/presentation/components/decision-summary-screen.test.tsx`, `question-tabs.test.tsx`, `scenario-gate.test.tsx`
+  - Scenarios: 결론 문장 템플릿(질문별 결론, 비교 결과, 조건, 사유). 화면 조립(공유 링크 생성과 복사 실패 안내, CSV 내려받기, 계산 실패 알림). 질문 탭의 화살표, Home, End 키 이동. 공유 링크의 보기 방식과 결정 질문 복원. 손상된 공유 링크는 기본값으로 대체하지 않는다(E2E)
 
 #### GREEN: Implement to Make Tests Pass
-- [ ] Task 6.4: `src/app/page.tsx`, 결론 카드와 보조 컴포넌트, 공유와 내보내기 버튼
+- [x] Task 6.4: `src/app/page.tsx`, 결론 카드와 보조 컴포넌트, 공유와 내보내기 버튼
 
 #### REFACTOR: Clean Up Code
-- [ ] Task 6.5: 결론 문장 템플릿과 화면 문구를 정리한다
+- [x] Task 6.5: 결론 문장 템플릿과 화면 문구를 정리한다
 
 #### Quality Gate
-- [ ] Phase 1과 같은 항목 전체 통과
-- [ ] Presentation 커버리지 70% 이상
-- [ ] E2E 통과
+- [x] Phase 1과 같은 항목 전체 통과
+- [x] Presentation 커버리지 70% 이상
+- [x] E2E 통과
 
 ### Phase 7: 시안 B 전환 지점 화면
 **Goal**: 사용량에 따른 배포 방식별 월 비용 곡선, 전환 지점, 처리량 임계값을 표시하는 `/crossover` 화면과 처리량 측정값 가져오기 포트를 구현한다.
@@ -433,10 +436,10 @@ pnpm test:e2e         # playwright (5단계부터)
 - Phase 3: 100% (2026-09-25 완료. main 반영과 태그 `phase-3`는 사용자 확인 대기)
 - Phase 4: 100% (2026-09-25 완료. main 반영과 태그 `phase-4`는 사용자 확인 대기)
 - Phase 5: 100% (2026-09-25 완료. main 반영과 태그 `phase-5`는 사용자 확인 대기)
-- Phase 6: 0%
+- Phase 6: 100% (2026-09-25 완료. main 반영과 태그 `phase-6`는 사용자 확인 대기)
 - Phase 7: 0%
 
-Overall: 71% (7단계 중 5단계 완료)
+Overall: 86% (7단계 중 6단계 완료)
 
 ## Notes & Learnings
 
@@ -542,3 +545,15 @@ Overall: 71% (7단계 중 5단계 완료)
 - 컴포넌트 테스트는 Vitest 프로젝트 설정으로 jsdom 환경에서 실행한다(`test/unit/presentation/**/*.test.tsx`). 테스트용 화면 DTO는 합성 기준정보로 실제 유스케이스를 실행해 만든다(`test/support/presentation.ts`).
 - 설치된 Playwright 1.63은 Chromium r1243을 찾지만 원격 실행 환경에는 r1194만 있다. 이 경로(`/opt/pw-browsers/chromium`)가 있으면 그 실행 파일을 쓰도록 설정했다(`PLAYWRIGHT_CHROMIUM_EXECUTABLE`로 바꿀 수 있다). E2E는 `pnpm build`와 `pnpm start`로 띄운 서버에서 실행한다.
 - 다크 모드와 400px 화면을 스크린숏으로 확인했다. 세 경우 모두 페이지 가로 넘침은 0px이다. 넓은 조합 표는 표 영역 안에서만 가로로 스크롤된다. 확인 중에 열 머리글의 등급 중복 표기를 GPU 대안의 단가 조건 표기로 바꿨다. 긴 모델 이름은 두 줄까지만 보이게 줄였다. 전체 이름은 제목(title)과 근거 보기에서 확인한다.
+
+### Phase 6 기록 (2026-09-25)
+
+- 6단계를 완료했다. 테스트는 728개(E2E 10개 별도)이고 Presentation 커버리지는 구문 94.23%, 분기 76.57%, 함수 97.31%, 줄 94.15%다.
+- 첫 화면(`/`)은 결정 질문 세 개(필요 예산, 배포 방식 선택, 비용 절감 기회)를 탭으로 나눠 보여준다. 결론 문장은 Application이 만든 결론 항목(질문, 상태, 선택, 조건, 사유)을 규칙 템플릿에 넣어 만들고 LLM을 쓰지 않는다(`statement-text.ts`). 금액은 유스케이스 결과의 표시 형식만 바꿔 넣으며 화면에서 다시 계산하지 않는다.
+- 한국어 조사는 앞말의 받침에 따라 바뀐다(은/는, 이/가). 이름과 금액이 어떤 글자로 끝나도 문장이 맞도록 '…이다', '…이며', '…의 월 비용이 …보다 낮다'처럼 조사가 바뀌지 않는 문형만 템플릿에 썼다.
+- 보기를 바꿔도 다시 계산하지 않는다. 발표 보기는 결론 카드, 전환 조건, 기준안 대비 카드만 보여주고 검토 보기는 결론 표시 조건 점검, 확인할 가정, 기간별 비용 표를 더한다. 두 보기가 같은 계산 결과를 쓰므로 계산 실행 ID도 같다.
+- 공유 링크는 주소의 `s` 파라미터에 시나리오, 보기 방식, 결정 질문을 함께 담는다. 처음 표시할 때와 탭이나 보기를 바꿀 때 현재 주소도 같은 형식으로 고친다(기록을 새로 만들지 않는다). 새 페이지에서 링크를 열면 같은 화면을 복원하는지 E2E로 확인했다. 공유 상태의 결정 질문 타입은 임의 문자열에서 결정 질문 DTO 타입으로 좁혔다. 클립보드에 복사할 수 없으면 링크를 입력칸에 표시하고 직접 복사하도록 안내한다.
+- CSV 내보내기는 `ExportResultCsv` 유스케이스가 만든 파일을 브라우저에서 내려받는다. 필수 열(업무, 배포 방식, 기간, 상태, 금액, 통화, 사유, 기준정보 버전, 계산 실행 ID)은 E2E에서 내려받은 파일로 확인했다.
+- 질문 탭은 WAI-ARIA 탭 패턴을 따른다. 선택한 탭만 Tab 키로 들어가고 좌우 화살표, Home, End 키로 옮기면 바로 선택한다.
+- Next.js의 경로 안내 요소(route announcer)도 `role="alert"`를 가진다. 손상된 공유 링크를 검사하는 E2E가 알림 두 개를 찾아 실패해서 검색 범위를 `main` 영역으로 좁혔다.
+- 다크 모드와 400px 화면을 스크린숏으로 확인했다. 세 경우 모두 페이지 가로 넘침은 0px이고 좁은 화면에서는 카드가 한 열로 쌓인다. 확인 중에 계산 기록 줄(기준정보 버전과 계산 실행 ID)을 도구 막대 바로 아래로 옮겼다. 카드 높이도 가장 긴 카드에 맞춰 늘어나지 않게 했다.
