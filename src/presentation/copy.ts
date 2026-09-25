@@ -133,6 +133,9 @@ export const EVIDENCE_INPUT_LABELS: Readonly<Record<string, string>> = {
   total: '배분 전 총액',
   tokensPerSecondPerGpu: 'GPU 1개의 초당 토큰',
   utilization: '가동률',
+  annual: '기간 비용',
+  tokens: '토큰',
+  users: '사용자 수',
 }
 
 /** 근거 입력값의 단위다. 목록에 없는 단위는 그대로 표시한다. */
@@ -393,8 +396,25 @@ export const COPY = {
     noOption: '비교할 GPU 임대 대안이 없다.',
     sources: { estimated: '추정값', measured: '측정값' } as Readonly<Record<string, string>>,
   },
+  totalsEvidence: {
+    selectedTitle: '선택 조합 합계 근거',
+    baselineTitle: '기준안 합계 근거',
+    differenceTitle: '기준안 대비 차이 근거',
+    differenceNote: '차이 = 선택 조합 누적 금액 − 기준안 누적 금액',
+    optionPeriod: (period: string, option: string) => `${period} · ${option}`,
+    selectedCumulative: (range: string) => `선택 조합 ${range}`,
+    baselineCumulative: (range: string) => `기준안 ${range}`,
+    selectedButton: '선택 조합 합계 근거 보기',
+    baselineButton: '기준안 합계 근거 보기',
+    differenceButton: '기준안 대비 차이 근거 보기',
+    periodsButton: '기간별 비용 근거 보기',
+    button: '근거',
+  },
   assumptions: {
     label: '확인이 필요한 가정',
+    formula:
+      '변화 폭은 가정을 낮음, 기준, 높음 값으로 바꿔 다시 계산한 선택 조합 누적 금액 중 가장 큰 값과 가장 작은 값의 차이다.',
+    source: (ref: string) => `원본 위치 ${ref}`,
     swing: (amount: string) => `변화 폭 ${amount}`,
     range: (low: string, high: string) => `낮음 ${low} · 높음 ${high}`,
     changesDecision: '이 가정에 따라 결론이 달라진다',

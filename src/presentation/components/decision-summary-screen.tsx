@@ -1,24 +1,27 @@
 'use client'
 
-import { useEffect, useId, useState } from 'react'
+import { useCallback, useEffect, useId, useState } from 'react'
 import type {
   DecisionQuestionTypeDto,
   DecisionSummaryDto,
 } from '@/application/dtos/decision-summary'
+import type { MixViewDto } from '@/application/dtos/mix-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
 import type { ApplicationErrorDto, Result } from '@/application/errors'
 import type { ExportedFile } from '@/application/ports/result-exporter'
 import type { ViewMode } from '@/application/ports/share-state-codec'
 import { COPY } from '@/presentation/copy'
-import { changeRateText } from '@/presentation/view-models/format'
+import { changeRateText, periodRangeLabel } from '@/presentation/view-models/format'
 import { statementContextOf } from '@/presentation/view-models/statement-text'
+import { totalsEvidence, type TotalsTarget } from '@/presentation/view-models/totals-evidence'
 import { AssumptionList } from './assumption-list'
 import { ComparabilityChecklist } from './comparability-checklist'
 import { CostValueCell } from './cost-value-cell'
 import { DecisionCard } from './decision-card'
 import styles from './decision-summary-screen.module.css'
 import { downloadFile } from './download-file'
+import { EvidenceDrawer } from './evidence-drawer'
 import { QuestionTabs } from './question-tabs'
 import { RecordLine } from './record-line'
 import summaryCard from './summary-card.module.css'
@@ -29,6 +32,8 @@ import { ViewModeToggle } from './view-mode-toggle'
 export interface SummaryServices {
   readonly calculateScenario: (input: ScenarioInput) => Promise<Result<ScenarioOverviewDto>>
   readonly composeDecisionSummary: (input: ScenarioInput) => Promise<Result<DecisionSummaryDto>>
+  /** 합계 금액의 근거(대안별 기간 금액과 산식)를 가져온다. */
+  readonly buildDeploymentMix: (input: ScenarioInput) => Promise<Result<MixViewDto>>
   readonly exportCsv: (input: ScenarioInput) => Promise<Result<ExportedFile>>
 }
 
@@ -55,6 +60,7 @@ interface DecisionSummaryScreenProps {
 interface Loaded {
   readonly overview: ScenarioOverviewDto
   readonly summary: DecisionSummaryDto
+  readonly mix: MixViewDto
 }
 
 /**
@@ -72,21 +78,25 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
   )
   const [shareUrl, setShareUrl] = useState<string>()
   const [message, setMessage] = useState('')
+  const [evidenceTarget, setEvidenceTarget] = useState<TotalsTarget>()
+  const closeEvidence = useCallback(() => setEvidenceTarget(undefined), [])
 
   useEffect(() => {
     let cancelled = false
     void Promise.all([
       services.calculateScenario(scenario),
       services.composeDecisionSummary(scenario),
-    ]).then(([overview, summary]) => {
+      services.buildDeploymentMix(scenario),
+    ]).then(([overview, summary, mix]) => {
       if (cancelled) {
         return
       }
-      if (overview.ok && summary.ok) {
-        setLoaded({ overview: overview.value, summary: summary.value })
-      } else {
-        setError(overview.ok ? (summary.ok ? undefined : summary.error) : overview.error)
+      if (overview.ok && summary.ok && mix.ok) {
+        setLoaded({ overview: overview.value, summary: summary.value, mix: mix.value })
+        return
       }
+      const failed = [overview, summary, mix].find((result) => !result.ok)
+      setError(failed?.ok === false ? failed.error : undefined)
     })
     return () => {
       cancelled = true
@@ -105,8 +115,9 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
     )
   }
 
-  const { overview, summary } = loaded
+  const { overview, summary, mix } = loaded
   const review = viewMode === 'review'
+  const showEvidence = review ? setEvidenceTarget : undefined
   const statement = summary.statements.find((item) => item.questionType === question)
   const context = statementContextOf(summary, overview)
   const tabId = (item: DecisionQuestionTypeDto) => `${idPrefix}-tab-${item}`
@@ -197,17 +208,54 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
             overview.periods.find((item) => item.periodId === periodId)?.label ?? periodId
           }
         />
-        <BaselineCard summary={summary} />
+        <BaselineCard summary={summary} onShowEvidence={showEvidence} />
         {review ? <AssumptionList assumptions={summary.assumptions} /> : null}
       </div>
-      {review ? <PeriodTable summary={summary} overview={overview} /> : null}
+      {review ? (
+        <PeriodTable
+          summary={summary}
+          overview={overview}
+          onShowEvidence={() => setEvidenceTarget('selected')}
+        />
+      ) : null}
+      {evidenceTarget === undefined ? null : (
+        <EvidenceDrawer
+          {...totalsEvidence(mix, evidenceTarget, {
+            period: (periodId) =>
+              overview.periods.find((item) => item.periodId === periodId)?.label ?? periodId,
+            option: (optionId) =>
+              overview.options.find((item) => item.optionId === optionId)?.name ?? optionId,
+            range: periodRangeLabel(overview.periods),
+          })}
+          record={mix.record}
+          onClose={closeEvidence}
+        />
+      )}
     </div>
   )
 }
 
-function BaselineCard({ summary }: { readonly summary: DecisionSummaryDto }) {
+function BaselineCard({
+  summary,
+  onShowEvidence,
+}: {
+  readonly summary: DecisionSummaryDto
+  /** 검토 보기에서만 지정한다. 지정하면 금액 옆에 근거 보기 버튼을 둔다. */
+  readonly onShowEvidence: ((target: TotalsTarget) => void) | undefined
+}) {
   const headingId = useId()
   const { savings, budget } = summary
+  const button = (target: TotalsTarget, label: string) =>
+    onShowEvidence === undefined ? null : (
+      <button
+        type="button"
+        className={styles.evidence}
+        aria-label={label}
+        onClick={() => onShowEvidence(target)}
+      >
+        {COPY.totalsEvidence.button}
+      </button>
+    )
   return (
     <section aria-labelledby={headingId} className={summaryCard.card}>
       <h3 id={headingId} className={summaryCard.label}>
@@ -215,43 +263,64 @@ function BaselineCard({ summary }: { readonly summary: DecisionSummaryDto }) {
       </h3>
       <p className={summaryCard.value}>
         <CostValueCell cost={savings.difference} compact />
+        {button('difference', COPY.totalsEvidence.differenceButton)}
       </p>
       <p>{changeRateText(savings.changeRate)}</p>
       <p>
-        {COPY.summaryPage.selectedLabel} <CostValueCell cost={budget.cumulative} compact /> ·{' '}
-        {COPY.summaryPage.baselineLabel} <CostValueCell cost={savings.baselineCumulative} compact />
+        {COPY.summaryPage.selectedLabel} <CostValueCell cost={budget.cumulative} compact />
+        {button('selected', COPY.totalsEvidence.selectedButton)} · {COPY.summaryPage.baselineLabel}{' '}
+        <CostValueCell cost={savings.baselineCumulative} compact />
+        {button('baseline', COPY.totalsEvidence.baselineButton)}
       </p>
     </section>
   )
 }
 
-function PeriodTable({ summary, overview }: Loaded) {
+function PeriodTable({
+  summary,
+  overview,
+  onShowEvidence,
+}: {
+  readonly summary: DecisionSummaryDto
+  readonly overview: ScenarioOverviewDto
+  readonly onShowEvidence: () => void
+}) {
   return (
-    <table className={styles.periods}>
-      <caption className={styles.caption}>{COPY.summaryPage.periodsTable}</caption>
-      <thead>
-        <tr>
-          <th scope="col">{COPY.summaryPage.periodColumn}</th>
-          <th scope="col">{COPY.summaryPage.periodCostColumn}</th>
-          <th scope="col">{COPY.summaryPage.cumulativeColumn}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {summary.budget.periods.map((period) => (
-          <tr key={period.periodId}>
-            <th scope="row">
-              {overview.periods.find((item) => item.periodId === period.periodId)?.label ??
-                period.periodId}
-            </th>
-            <td>
-              <CostValueCell cost={period.total} compact />
-            </td>
-            <td>
-              <CostValueCell cost={period.cumulative} compact />
-            </td>
+    <div className={styles.periodsBlock}>
+      <table className={styles.periods}>
+        <caption className={styles.caption}>{COPY.summaryPage.periodsTable}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{COPY.summaryPage.periodColumn}</th>
+            <th scope="col">{COPY.summaryPage.periodCostColumn}</th>
+            <th scope="col">{COPY.summaryPage.cumulativeColumn}</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {summary.budget.periods.map((period) => (
+            <tr key={period.periodId}>
+              <th scope="row">
+                {overview.periods.find((item) => item.periodId === period.periodId)?.label ??
+                  period.periodId}
+              </th>
+              <td>
+                <CostValueCell cost={period.total} compact />
+              </td>
+              <td>
+                <CostValueCell cost={period.cumulative} compact />
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <button
+        type="button"
+        className={styles.evidence}
+        aria-label={COPY.totalsEvidence.periodsButton}
+        onClick={onShowEvidence}
+      >
+        {COPY.totalsEvidence.button}
+      </button>
+    </div>
   )
 }

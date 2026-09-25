@@ -3,6 +3,7 @@ import type { ComparabilityIssueDto, MixViewDto } from '@/application/dtos/mix-v
 import type { OptionOverviewDto, WorkloadOverviewDto } from '@/application/dtos/scenario-overview'
 import { COMPONENT_LABELS, COPY } from '@/presentation/copy'
 import { changeRateText, formatDelta, periodRangeLabel } from '@/presentation/view-models/format'
+import type { TotalsTarget } from '@/presentation/view-models/totals-evidence'
 import { CostValueCell } from './cost-value-cell'
 import styles from './mix-summary.module.css'
 import { RecordLine } from './record-line'
@@ -12,10 +13,12 @@ interface MixSummaryProps {
   readonly options: readonly OptionOverviewDto[]
   readonly workloads: readonly WorkloadOverviewDto[]
   readonly periods: readonly PeriodDto[]
+  /** 지정하면 합계 옆에 근거 보기 버튼을 둔다. */
+  readonly onShowEvidence?: (target: TotalsTarget) => void
 }
 
 /** 선택 조합의 합계, 기준안 대비 차이, 기간별 금액, 배포 방식별 구성, 비교 조건 점검 결과를 표시한다. */
-export function MixSummary({ view, options, workloads, periods }: MixSummaryProps) {
+export function MixSummary({ view, options, workloads, periods, onShowEvidence }: MixSummaryProps) {
   const nameOf = (optionId: string) =>
     options.find((option) => option.optionId === optionId)?.name ?? optionId
   const workloadName = (workloadId: string) =>
@@ -34,6 +37,7 @@ export function MixSummary({ view, options, workloads, periods }: MixSummaryProp
           <span className={styles.total} data-testid="selected-total">
             <CostValueCell cost={view.selected.cumulative} />
           </span>
+          <EvidenceButton target="selected" onShowEvidence={onShowEvidence} />
         </div>
         <div>
           <span className={styles.label}>{COPY.summary.baselineDelta}</span>
@@ -47,12 +51,14 @@ export function MixSummary({ view, options, workloads, periods }: MixSummaryProp
               <CostValueCell cost={difference} />
             )}
           </span>
+          <EvidenceButton target="difference" onShowEvidence={onShowEvidence} />
         </div>
         <div>
           <span className={styles.label}>{COPY.summary.baselineTotal}</span>
           <span data-testid="baseline-total">
             <CostValueCell cost={view.baseline.cumulative} />
           </span>
+          <EvidenceButton target="baseline" onShowEvidence={onShowEvidence} />
         </div>
       </div>
       <table className={styles.periods}>
@@ -116,6 +122,31 @@ export function MixSummary({ view, options, workloads, periods }: MixSummaryProp
       </div>
       <RecordLine record={view.record} />
     </section>
+  )
+}
+
+const EVIDENCE_BUTTON_LABELS: Readonly<Record<TotalsTarget, string>> = {
+  selected: COPY.totalsEvidence.selectedButton,
+  baseline: COPY.totalsEvidence.baselineButton,
+  difference: COPY.totalsEvidence.differenceButton,
+}
+
+function EvidenceButton({
+  target,
+  onShowEvidence,
+}: {
+  readonly target: TotalsTarget
+  readonly onShowEvidence: ((target: TotalsTarget) => void) | undefined
+}) {
+  return onShowEvidence === undefined ? null : (
+    <button
+      type="button"
+      className={styles.evidence}
+      aria-label={EVIDENCE_BUTTON_LABELS[target]}
+      onClick={() => onShowEvidence(target)}
+    >
+      {COPY.totalsEvidence.button}
+    </button>
   )
 }
 

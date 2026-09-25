@@ -20,24 +20,32 @@ export function AssumptionList({
       {assumptions.length === 0 ? (
         <p>{COPY.assumptions.empty}</p>
       ) : (
-        <ul className={styles.list} aria-label={COPY.assumptions.label}>
-          {assumptions.map((assumption) => (
-            <li key={assumption.assumptionId}>
-              <strong>{assumption.label}</strong>
-              <span>{assumption.note}</span>
-              <span>{COPY.assumptions.swing(costText(assumption.swing))}</span>
-              <span>
-                {COPY.assumptions.range(
-                  costText(assumption.low.total),
-                  costText(assumption.high.total),
+        <>
+          <p className={styles.formula}>{COPY.assumptions.formula}</p>
+          <ul className={styles.list} aria-label={COPY.assumptions.label}>
+            {assumptions.map((assumption) => (
+              <li key={assumption.assumptionId}>
+                <strong>{assumption.label}</strong>
+                <span>{assumption.note}</span>
+                {assumption.sourceRef === undefined ? null : (
+                  <span className={styles.source}>
+                    {COPY.assumptions.source(assumption.sourceRef)}
+                  </span>
                 )}
-              </span>
-              {assumption.changesDecision ? (
-                <span className={styles.flag}>{COPY.assumptions.changesDecision}</span>
-              ) : null}
-            </li>
-          ))}
-        </ul>
+                <span>{COPY.assumptions.swing(costText(assumption.swing))}</span>
+                <span>
+                  {COPY.assumptions.range(
+                    costText(assumption.low.total),
+                    costText(assumption.high.total),
+                  )}
+                </span>
+                {assumption.changesDecision ? (
+                  <span className={styles.flag}>{COPY.assumptions.changesDecision}</span>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </section>
   )

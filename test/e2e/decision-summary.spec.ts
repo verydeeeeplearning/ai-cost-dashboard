@@ -98,4 +98,24 @@ test.describe('의사결정 요약 화면', () => {
     await page.getByRole('button', { name: '기본 시나리오로 시작' }).click()
     await expect(page.getByRole('tablist', { name: '결정 질문' })).toBeVisible()
   })
+
+  test('기준안 대비 금액의 근거 보기에서 두 조합의 누적 산식과 기간별 대안 금액을 확인한다', async ({
+    page,
+  }) => {
+    await openSummary(page)
+
+    await page.getByRole('button', { name: '기준안 대비 차이 근거 보기' }).click()
+
+    const difference = page.getByRole('dialog', { name: '기준안 대비 차이 근거' })
+    await expect(difference).toContainText('차이 = 선택 조합 누적 금액 − 기준안 누적 금액')
+    await expect(difference).toContainText('선택 조합 1년차~3년차 누적')
+    await expect(difference).toContainText('기준안 1년차~3년차 누적')
+    await page.keyboard.press('Escape')
+
+    await page.getByRole('button', { name: '선택 조합 합계 근거 보기' }).click()
+
+    const selected = page.getByRole('dialog', { name: '선택 조합 합계 근거' })
+    await expect(selected).toContainText('3년차 · NeoCloud GPU · A100')
+    await expect(selected).toContainText('필요 GPU 수')
+  })
 })

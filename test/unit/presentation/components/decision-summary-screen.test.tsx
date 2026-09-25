@@ -2,6 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type { ExportTable, ExportedFile } from '@/application/ports/result-exporter'
+import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
 import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
 import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision-summary'
 import { ExportResultCsv } from '@/application/use-cases/export-result-csv'
@@ -22,6 +23,7 @@ function services(): SummaryServices {
   }
   const calculate = new CalculateScenario(dependencies)
   const compose = new ComposeDecisionSummary(dependencies)
+  const mix = new BuildDeploymentMix(dependencies)
   const exportCsv = new ExportResultCsv({
     ...dependencies,
     exporter: {
@@ -35,6 +37,7 @@ function services(): SummaryServices {
   return {
     calculateScenario: (input) => calculate.execute(input),
     composeDecisionSummary: (input) => compose.execute(input),
+    buildDeploymentMix: (input) => mix.execute(input),
     exportCsv: (input) => exportCsv.execute(input),
   }
 }
@@ -198,5 +201,41 @@ describe('DecisionSummaryScreen', () => {
     )
     const periods = screen.getByRole('table', { name: '기간별 예상 비용' })
     expect(within(periods).getAllByRole('row')).toHaveLength(3)
+  })
+
+  it('기준안 대비 카드와 기간별 비용 표에서 합계의 근거 보기를 연다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    await renderScreen()
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '기준안 대비 차이 근거 보기' }))
+
+    // Assert
+    const difference = screen.getByRole('dialog', { name: '기준안 대비 차이 근거' })
+    expect(difference).toHaveTextContent('차이 = 선택 조합 누적 금액 − 기준안 누적 금액')
+    await user.click(within(difference).getByRole('button', { name: '닫기' }))
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '기간별 비용 근거 보기' }))
+
+    // Assert
+    expect(
+      within(screen.getByRole('dialog', { name: '선택 조합 합계 근거' })).getByText(
+        '1년차 · GPU 임대',
+      ),
+    ).toBeInTheDocument()
+  })
+
+  it('발표 보기에서는 합계 근거 버튼을 숨긴다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    await renderScreen()
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '발표 보기' }))
+
+    // Assert
+    expect(screen.queryByRole('button', { name: /근거 보기$/ })).not.toBeInTheDocument()
   })
 })

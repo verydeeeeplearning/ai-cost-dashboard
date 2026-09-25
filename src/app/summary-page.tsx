@@ -14,6 +14,7 @@ import { useInitialScenario } from './use-initial-scenario'
 const services: SummaryServices = {
   calculateScenario: (input: ScenarioInput) => container.calculateScenario.execute(input),
   composeDecisionSummary: (input: ScenarioInput) => container.composeDecisionSummary.execute(input),
+  buildDeploymentMix: (input: ScenarioInput) => container.buildDeploymentMix.execute(input),
   exportCsv: (input: ScenarioInput) => container.exportResultCsv.execute(input),
 }
 

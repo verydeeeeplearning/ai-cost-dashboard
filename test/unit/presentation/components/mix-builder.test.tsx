@@ -104,6 +104,26 @@ describe('MixBuilder', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
+  it('선택 조합 합계의 근거 보기에서 대안별 기간 비용과 누적 산식을 확인한다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    await renderBuilder()
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '선택 조합 합계 근거 보기' }))
+
+    // Assert
+    const dialog = screen.getByRole('dialog', { name: '선택 조합 합계 근거' })
+    expect(within(dialog).getByText('1년차 · GPU 임대')).toBeInTheDocument()
+    expect(within(dialog).getByText('누적 비용')).toBeInTheDocument()
+
+    // Act
+    await user.click(within(dialog).getByRole('button', { name: '닫기' }))
+
+    // Assert
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
   it('계산할 수 없으면 오류 코드와 함께 알린다', async () => {
     // Arrange
     const failing: MixServices = {

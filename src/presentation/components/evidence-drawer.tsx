@@ -34,6 +34,8 @@ export interface EvidenceSection {
 
 interface EvidenceDrawerProps {
   readonly title: string
+  /** 제목 아래에 표시하는 산식이다. 예를 들어 합계 차이의 계산식이다. */
+  readonly note?: string
   readonly sections: readonly EvidenceSection[]
   readonly record: CalculationRecordDto
   readonly onClose: () => void
@@ -43,7 +45,7 @@ interface EvidenceDrawerProps {
  * 금액의 근거 보기다. 기간마다 금액을 계산한 산식, 입력값, 원본 위치, 계산 가정을 계산 순서대로 표시한다.
  * 열리면 닫기 버튼에 초점을 두고, 닫히면 열기 전에 초점이 있던 요소로 초점을 돌려준다.
  */
-export function EvidenceDrawer({ title, sections, record, onClose }: EvidenceDrawerProps) {
+export function EvidenceDrawer({ title, note, sections, record, onClose }: EvidenceDrawerProps) {
   const titleId = useId()
   const closeRef = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -73,6 +75,7 @@ export function EvidenceDrawer({ title, sections, record, onClose }: EvidenceDra
             {COPY.evidence.close}
           </button>
         </header>
+        {note === undefined ? null : <p className={styles.note}>{note}</p>}
         {sections.map((section) => (
           <Section key={section.heading} section={section} />
         ))}

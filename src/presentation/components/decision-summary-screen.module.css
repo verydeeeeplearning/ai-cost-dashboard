@@ -102,3 +102,24 @@
     grid-template-columns: 1fr;
   }
 }
+
+.evidence {
+  margin-left: 8px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 400;
+  padding: 1px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.periodsBlock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px;
+}

@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
 import { MixSummary } from '@/presentation/components/mix-summary'
 import { syntheticRelease, syntheticScenario } from '../../../support/application'
 import { mixFixture } from '../../../support/presentation'
@@ -117,5 +118,28 @@ describe('MixSummary', () => {
     // Assert
     expect(screen.getByText(new RegExp(`계산 실행 ${view.record.runId}`))).toBeInTheDocument()
     expect(screen.getByText(/합성 기준정보 · 가격 기준 2026-06 · 검증 전/)).toBeInTheDocument()
+  })
+
+  it('합계 옆의 근거 버튼을 누르면 어떤 합계의 근거인지 알린다', async () => {
+    // Arrange
+    const { overview, view } = await mixFixture()
+    const onShowEvidence = vi.fn()
+    render(
+      <MixSummary
+        view={view}
+        options={overview.options}
+        workloads={overview.workloads}
+        periods={overview.periods}
+        onShowEvidence={onShowEvidence}
+      />,
+    )
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: '선택 조합 합계 근거 보기' }))
+    await userEvent.click(screen.getByRole('button', { name: '기준안 대비 차이 근거 보기' }))
+    await userEvent.click(screen.getByRole('button', { name: '기준안 합계 근거 보기' }))
+
+    // Assert
+    expect(onShowEvidence.mock.calls).toEqual([['selected'], ['difference'], ['baseline']])
   })
 })

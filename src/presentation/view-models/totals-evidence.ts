@@ -1,0 +1,89 @@
+import type { CostValueDto, EvidenceDto } from '@/application/dtos/common'
+import type { MixTotalsDto, MixViewDto, OptionPeriodDto } from '@/application/dtos/mix-view'
+import { COPY } from '@/presentation/copy'
+
+// 합계 금액의 근거 보기 내용이다. 유스케이스가 계산한 대안별 기간 금액과 근거를 그대로 모으고,
+// 화면에서 금액을 다시 계산하지 않는다.
+
+export type TotalsTarget = 'selected' | 'baseline' | 'difference'
+
+export interface EvidenceSectionView {
+  readonly heading: string
+  readonly cost: CostValueDto
+  readonly evidence: readonly EvidenceDto[]
+}
+
+export interface TotalsEvidenceView {
+  readonly title: string
+  /** 근거 보기 제목 아래에 표시하는 산식이다. */
+  readonly note?: string
+  readonly sections: readonly EvidenceSectionView[]
+}
+
+export interface TotalsLabels {
+  readonly period: (periodId: string) => string
+  readonly option: (optionId: string) => string
+  /** 누적 기간 표기다. 예를 들어 '1년차~3년차 누적'이다. */
+  readonly range: string
+}
+
+/**
+ * 합계 금액의 근거다. 조합 합계는 기간마다 선택한 대안의 금액과 그 근거(GPU 수, 토큰 비용, 비용 요소)를
+ * 나열하고 마지막에 누적 산식을 둔다. 기준안 대비 차이는 두 조합의 누적 근거를 보여준다.
+ */
+export function totalsEvidence(
+  view: MixViewDto,
+  target: TotalsTarget,
+  labels: TotalsLabels,
+): TotalsEvidenceView {
+  const copy = COPY.totalsEvidence
+  if (target === 'difference') {
+    return {
+      title: copy.differenceTitle,
+      note: copy.differenceNote,
+      sections: [
+        cumulativeSection(view.selected, copy.selectedCumulative(labels.range)),
+        cumulativeSection(view.baseline, copy.baselineCumulative(labels.range)),
+      ],
+    }
+  }
+  const totals = target === 'selected' ? view.selected : view.baseline
+  const cumulativeHeading =
+    target === 'selected'
+      ? copy.selectedCumulative(labels.range)
+      : copy.baselineCumulative(labels.range)
+  return {
+    title: target === 'selected' ? copy.selectedTitle : copy.baselineTitle,
+    sections: [
+      ...totals.periods.flatMap((period) =>
+        period.options.map((option) => ({
+          heading: copy.optionPeriod(
+            labels.period(period.periodId),
+            labels.option(option.optionId),
+          ),
+          cost: option.cost,
+          evidence: optionEvidence(option),
+        })),
+      ),
+      cumulativeSection(totals, cumulativeHeading),
+    ],
+  }
+}
+
+/** 대안 하나의 기간 금액을 계산한 순서다. GPU 수, 업무별 토큰 비용, 비용 요소 순서다. */
+function optionEvidence(option: OptionPeriodDto): EvidenceDto[] {
+  return [
+    ...(option.sizingEvidence === undefined ? [] : [option.sizingEvidence]),
+    ...option.directCosts.map(({ evidence }) => evidence),
+    ...option.components.map(({ evidence }) => evidence),
+  ]
+}
+
+function cumulativeSection(totals: MixTotalsDto, heading: string): EvidenceSectionView {
+  const last = totals.periods.at(-1)
+  return {
+    heading,
+    cost: totals.cumulative,
+    evidence: last === undefined ? [] : [last.cumulativeEvidence],
+  }
+}

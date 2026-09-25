@@ -6,6 +6,8 @@ import type { MixViewDto } from '@/application/dtos/mix-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
 import { COPY } from '@/presentation/copy'
+import { periodRangeLabel } from '@/presentation/view-models/format'
+import { totalsEvidence, type TotalsTarget } from '@/presentation/view-models/totals-evidence'
 import { EvidenceDrawer } from './evidence-drawer'
 import styles from './mix-builder.module.css'
 import { MixMatrix } from './mix-matrix'
@@ -49,7 +51,7 @@ export function MixBuilder({ initialScenario, services, onScenarioChange }: MixB
   const [scenario, setScenario] = useState(initialScenario)
   const [calculated, setCalculated] = useState<Calculated>()
   const [outcome, setOutcome] = useState<Outcome>()
-  const [evidenceTarget, setEvidenceTarget] = useState<EvidenceTarget>()
+  const [evidenceTarget, setEvidenceTarget] = useState<EvidenceTarget | TotalsTarget>()
 
   useEffect(() => {
     let cancelled = false
@@ -135,6 +137,7 @@ export function MixBuilder({ initialScenario, services, onScenarioChange }: MixB
           options={overview.options}
           workloads={overview.workloads}
           periods={overview.periods}
+          onShowEvidence={setEvidenceTarget}
         />
       </div>
       {evidenceTarget === undefined ? null : (
@@ -148,7 +151,16 @@ export function MixBuilder({ initialScenario, services, onScenarioChange }: MixB
   )
 }
 
-function evidenceProps({ overview, view }: Calculated, target: EvidenceTarget) {
+function evidenceProps({ overview, view }: Calculated, target: EvidenceTarget | TotalsTarget) {
+  if (typeof target === 'string') {
+    return totalsEvidence(view, target, {
+      period: (periodId) =>
+        overview.periods.find((item) => item.periodId === periodId)?.label ?? periodId,
+      option: (optionId) =>
+        overview.options.find((item) => item.optionId === optionId)?.name ?? optionId,
+      range: periodRangeLabel(overview.periods),
+    })
+  }
   const workload = overview.workloads.find((item) => item.workloadId === target.workloadId)
   const option = overview.options.find((item) => item.optionId === target.optionId)
   const cell = view.cells.find(
