@@ -25,7 +25,7 @@ describe('TokenVolume', () => {
   it.each([
     ['inputTokens', '-1', '0'],
     ['outputTokens', '0', '-1'],
-  ])('음수 %s를 거부한다', (field, input, output) => {
+  ])('음수 토큰 수를 거부한다: %s', (field, input, output) => {
     // Act
     const error = captureError(() => tokenVolume(d(input), d(output)))
 

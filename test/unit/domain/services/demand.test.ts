@@ -44,7 +44,7 @@ describe('calculateDemand', () => {
     expect(calculateDemand(demandInput({ employees: d('0') })).users.isZero()).toBe(true)
   })
 
-  it.each(['-0.1', '1.01'])('참여율 %s는 0~1 범위를 벗어나므로 거부한다', (rate) => {
+  it.each(['-0.1', '1.01'])('0~1 범위를 벗어난 참여율을 거부한다: %s', (rate) => {
     // Act
     const error = captureError(() => calculateDemand(demandInput({ participationRate: d(rate) })))
 
@@ -79,7 +79,7 @@ describe('calculateDemand', () => {
     ['multiplier', '0'],
     ['workingDaysPerMonth', '32'],
     ['months', '0'],
-  ])('%s 값 %s를 거부한다', (field, value) => {
+  ])('범위를 벗어난 입력값을 거부한다: %s = %s', (field, value) => {
     // Act
     const error = captureError(() => calculateDemand(demandInput({ [field]: d(value) })))
 

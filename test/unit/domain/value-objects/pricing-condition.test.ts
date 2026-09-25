@@ -23,7 +23,7 @@ describe('PricingCondition', () => {
     expect(isPricingCondition('on_demand')).toBe(true)
   })
 
-  it.each(['spot', 'On_Demand', ''])('알 수 없는 조건 %j를 거부한다', (value) => {
+  it.each(['spot', 'On_Demand', ''])('알 수 없는 단가 조건을 거부한다: %j', (value) => {
     // Act
     const error = captureError(() => parsePricingCondition(value))
 

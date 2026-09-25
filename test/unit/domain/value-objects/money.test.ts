@@ -34,9 +34,12 @@ describe('Money', () => {
     expect((error as CurrencyMismatchError).code).toBe('CURRENCY_MISMATCH')
   })
 
-  it.each(['usd', 'US', 'USDX', '', '12A', 'U$D'])('통화 코드 %j를 거부한다', (currency) => {
-    expect(() => Money.of(d('1'), currency)).toThrow(InvalidCurrencyError)
-  })
+  it.each(['usd', 'US', 'USDX', '', '12A', 'U$D'])(
+    '형식이 맞지 않는 통화 코드를 거부한다: %j',
+    (currency) => {
+      expect(() => Money.of(d('1'), currency)).toThrow(InvalidCurrencyError)
+    },
+  )
 
   it('ISO 4217 형식의 세 글자 대문자 통화 코드를 허용한다', () => {
     expect(krw('1000').currency).toBe('KRW')

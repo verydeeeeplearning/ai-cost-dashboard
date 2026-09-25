@@ -45,7 +45,7 @@ describe('createWorkload', () => {
     ['multiplier', '0'],
     ['workingDaysPerMonth', '32'],
     ['workingDaysPerMonth', '-1'],
-  ])('수요 조건 %s 값 %s를 거부한다', (field, value) => {
+  ])('범위를 벗어난 수요 조건을 거부한다: %s = %s', (field, value) => {
     // Arrange
     const demandProfile = { ...workloadProps().demandProfile, [field]: d(value) }
 

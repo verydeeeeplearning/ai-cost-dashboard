@@ -24,7 +24,7 @@ describe('QualityTier', () => {
     ['balanced', 'basic', true],
     ['balanced', 'flagship', false],
     ['basic', 'balanced', false],
-  ])('제공 등급 %s, 요구 등급 %s의 충족 여부는 %s다', (offered, required, expected) => {
+  ])('제공 등급 %s, 요구 등급 %s: 충족 여부 %s', (offered, required, expected) => {
     expect(meetsQualityTier(offered, required)).toBe(expected)
   })
 
@@ -32,7 +32,7 @@ describe('QualityTier', () => {
     expect(parseQualityTier('balanced')).toBe('balanced')
   })
 
-  it.each(['premium', 'Basic', 'FLAGSHIP', ''])('알 수 없는 등급 %j를 거부한다', (value) => {
+  it.each(['premium', 'Basic', 'FLAGSHIP', ''])('알 수 없는 등급을 거부한다: %j', (value) => {
     expect(() => parseQualityTier(value)).toThrow(UnknownQualityTierError)
   })
 

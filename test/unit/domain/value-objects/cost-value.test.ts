@@ -47,7 +47,7 @@ describe('CostValue', () => {
     })
 
     it.each(['', 'missing price', 'missingPrice', '_MISSING'])(
-      '대문자 스네이크 표기가 아닌 사유 코드 %j를 거부한다',
+      '대문자 스네이크 표기가 아닌 사유 코드를 거부한다: %j',
       (reasonCode) => {
         expect(() => unknownCost(reasonCode, [])).toThrow(InvalidArgumentError)
         expect(() => notApplicableCost(reasonCode)).toThrow(InvalidArgumentError)

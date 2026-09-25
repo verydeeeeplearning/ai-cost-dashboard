@@ -71,7 +71,7 @@ describe('calculateApiCost', () => {
   it.each<[string, Partial<TokenPricing>]>([
     ['inputPrice', { inputPerMillion: d('-1') }],
     ['outputPrice', { outputPerMillion: d('-0.1') }],
-  ])('음수 %s를 거부한다', (field, overrides) => {
+  ])('음수 단가를 거부한다: %s', (field, overrides) => {
     // Act
     const error = captureError(() => calculateApiCost(volume, pricing(overrides), 'USD'))
 

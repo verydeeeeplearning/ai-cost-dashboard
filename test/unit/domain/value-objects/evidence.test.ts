@@ -45,9 +45,12 @@ describe('Evidence', () => {
     expect(Object.keys(evidenceInput('outputPrice', null))).toEqual(['name', 'value'])
   })
 
-  it.each(['', 'Api.cost', 'api', 'api..cost', 'api.cost-v1'])('산식 ID %j를 거부한다', (id) => {
-    expect(() => createEvidence(id, [evidenceInput('x', '1')])).toThrow(InvalidArgumentError)
-  })
+  it.each(['', 'Api.cost', 'api', 'api..cost', 'api.cost-v1'])(
+    '형식이 맞지 않는 산식 ID를 거부한다: %j',
+    (id) => {
+      expect(() => createEvidence(id, [evidenceInput('x', '1')])).toThrow(InvalidArgumentError)
+    },
+  )
 
   it('입력값이 없는 근거를 거부한다', () => {
     expect(() => createEvidence('api.token_cost', [])).toThrow(InvalidArgumentError)
