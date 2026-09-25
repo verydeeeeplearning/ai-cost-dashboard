@@ -1,0 +1,245 @@
+import { InvalidInputError } from '@/domain/errors/domain-error'
+import {
+  requireAtLeast,
+  requireIdentifier,
+  requireNonNegative,
+  requireOneOf,
+  requirePositive,
+  requirePositiveInteger,
+  requireText,
+} from '@/domain/shared/input-guards'
+import type { CostComponent } from '@/domain/value-objects/cost-boundary'
+import { Decimal } from '@/domain/value-objects/decimal'
+import { isCurrencyCode } from '@/domain/value-objects/money'
+import type { PricingCondition } from '@/domain/value-objects/pricing-condition'
+import { parseQualityTier, type QualityTier } from '@/domain/value-objects/quality-tier'
+
+/** provider_managed는 공급업체 환경에서 처리하고, self_managed는 자체 관리 GPU 환경에서 처리한다. */
+export const DATA_ENVIRONMENTS = Object.freeze(['provider_managed', 'self_managed'] as const)
+export type DataEnvironment = (typeof DATA_ENVIRONMENTS)[number]
+
+export const API_CHANNELS = Object.freeze(['closed', 'open'] as const)
+export type ApiChannel = (typeof API_CHANNELS)[number]
+
+export const GPU_HOSTINGS = Object.freeze(['hyperscaler', 'neocloud', 'on_premise'] as const)
+export type GpuHosting = (typeof GPU_HOSTINGS)[number]
+
+/** compute를 제외한 반복 비용 요소다. compute는 토큰 비용 또는 GPU 비용으로 산정한다. */
+export const RECURRING_COMPONENTS = Object.freeze([
+  'personnel',
+  'software',
+  'facility',
+  'maintenance',
+] as const)
+export type RecurringComponent = (typeof RECURRING_COMPONENTS)[number]
+
+export const RECURRING_COST_BASES = Object.freeze([
+  'per_month',
+  'per_year',
+  'per_gpu_month',
+] as const)
+export type RecurringCostBasis = (typeof RECURRING_COST_BASES)[number]
+
+export interface RecurringCost {
+  readonly component: RecurringComponent
+  readonly basis: RecurringCostBasis
+  readonly amount: Decimal
+  readonly sourceRef?: string
+}
+
+/** 백만 토큰당 단가다. 확인하지 못한 단가는 비워 둔다. */
+export interface TokenPricing {
+  readonly inputPerMillion?: Decimal
+  readonly outputPerMillion?: Decimal
+  readonly sourceRef?: string
+}
+
+export const THROUGHPUT_SOURCES = Object.freeze(['estimated', 'measured'] as const)
+export type ThroughputSource = (typeof THROUGHPUT_SOURCES)[number]
+
+export interface GpuThroughput {
+  /** 가동률을 반영한 GPU당 월 처리 토큰 수다. 계산에서 가동률을 다시 차감하지 않는다. */
+  readonly tokensPerGpuPerMonth: Decimal
+  readonly source: ThroughputSource
+  readonly sourceRef?: string
+}
+
+export interface GpuCapacity {
+  /** 수요 대비 여유 용량 배수다. 1 이상이어야 한다. */
+  readonly headroomFactor: Decimal
+  /** 한 번에 임대하거나 구매하는 GPU 수다. 예를 들어 8-GPU 인스턴스는 8이다. */
+  readonly gpusPerUnit: Decimal
+  /** 처리량 근거가 없으면 비워 두고, GPU 수를 미산정으로 처리한다. */
+  readonly throughput?: GpuThroughput
+}
+
+export const RENTAL_PRICING_CONDITIONS = Object.freeze([
+  'on_demand',
+  'reserved_1_month',
+  'reserved_1_year',
+  'reserved_3_year',
+] as const satisfies readonly PricingCondition[])
+export type RentalPricingCondition = (typeof RENTAL_PRICING_CONDITIONS)[number]
+
+export const GPU_BILLING_UNITS = Object.freeze(['gpu_hour', 'gpu_month'] as const)
+export type GpuBillingUnit = (typeof GPU_BILLING_UNITS)[number]
+
+export interface GpuRental {
+  readonly kind: 'rental'
+  readonly pricingCondition: RentalPricingCondition
+  readonly pricePerGpu: Decimal
+  readonly billingUnit: GpuBillingUnit
+  readonly sourceRef?: string
+}
+
+export interface GpuPurchase {
+  readonly kind: 'purchase'
+  readonly pricePerGpu: Decimal
+  readonly sourceRef?: string
+}
+
+interface DeploymentOptionBase {
+  readonly id: string
+  readonly name: string
+  readonly qualityTier: QualityTier
+  readonly dataEnvironment: DataEnvironment
+  readonly currency: string
+  readonly recurringCosts: readonly RecurringCost[]
+  /** 다른 단가에 이미 포함되어 별도로 산정하지 않는 비용 요소다. */
+  readonly bundledComponents: readonly CostComponent[]
+}
+
+export interface ApiDeploymentOption extends DeploymentOptionBase {
+  readonly kind: 'api'
+  readonly channel: ApiChannel
+  readonly pricing: TokenPricing
+}
+
+export interface GpuDeploymentOption extends DeploymentOptionBase {
+  readonly kind: 'gpu'
+  readonly hosting: GpuHosting
+  readonly capacity: GpuCapacity
+  readonly acquisition: GpuRental | GpuPurchase
+}
+
+export type DeploymentOption = ApiDeploymentOption | GpuDeploymentOption
+export type ApiOptionProps = Omit<ApiDeploymentOption, 'kind'>
+export type GpuOptionProps = Omit<GpuDeploymentOption, 'kind'>
+
+export function createApiOption(props: ApiOptionProps): ApiDeploymentOption {
+  const base = validateBase(props, { allowsGpuBasis: false })
+  requireOneOf(props.channel, API_CHANNELS, 'channel')
+  validateTokenPricing(props.pricing)
+  const option: ApiDeploymentOption = {
+    ...props,
+    ...base,
+    kind: 'api',
+    pricing: Object.freeze({ ...props.pricing }),
+  }
+  return Object.freeze(option)
+}
+
+export function createGpuOption(props: GpuOptionProps): GpuDeploymentOption {
+  const base = validateBase(props, { allowsGpuBasis: true })
+  requireOneOf(props.hosting, GPU_HOSTINGS, 'hosting')
+  validateGpuCapacity(props.capacity)
+  validateAcquisition(props.acquisition)
+  const { throughput } = props.capacity
+  const option: GpuDeploymentOption = {
+    ...props,
+    ...base,
+    kind: 'gpu',
+    capacity: Object.freeze({
+      ...props.capacity,
+      ...(throughput === undefined ? {} : { throughput: Object.freeze({ ...throughput }) }),
+    }),
+    acquisition: Object.freeze({ ...props.acquisition }),
+  }
+  return Object.freeze(option)
+}
+
+export function validateTokenPricing(pricing: TokenPricing): void {
+  if (pricing.inputPerMillion !== undefined) {
+    requireNonNegative(pricing.inputPerMillion, 'inputPrice')
+  }
+  if (pricing.outputPerMillion !== undefined) {
+    requireNonNegative(pricing.outputPerMillion, 'outputPrice')
+  }
+}
+
+export function validateGpuCapacity(capacity: GpuCapacity): void {
+  requireAtLeast(capacity.headroomFactor, Decimal.ONE, 'headroomFactor')
+  requirePositiveInteger(capacity.gpusPerUnit, 'gpusPerUnit')
+  if (capacity.throughput !== undefined) {
+    requirePositive(capacity.throughput.tokensPerGpuPerMonth, 'throughputPerGpu')
+    requireOneOf(capacity.throughput.source, THROUGHPUT_SOURCES, 'throughputSource')
+  }
+}
+
+function validateAcquisition(acquisition: GpuRental | GpuPurchase): void {
+  requireOneOf(acquisition.kind, ['rental', 'purchase'], 'acquisition')
+  requireNonNegative(acquisition.pricePerGpu, 'pricePerGpu')
+  if (acquisition.kind === 'rental') {
+    requireOneOf(acquisition.pricingCondition, RENTAL_PRICING_CONDITIONS, 'pricingCondition')
+    requireOneOf(acquisition.billingUnit, GPU_BILLING_UNITS, 'billingUnit')
+  }
+}
+
+type FrozenBase = Pick<DeploymentOptionBase, 'qualityTier' | 'recurringCosts' | 'bundledComponents'>
+
+function validateBase(
+  props: DeploymentOptionBase,
+  rules: { readonly allowsGpuBasis: boolean },
+): FrozenBase {
+  requireIdentifier(props.id, 'id')
+  requireText(props.name, 'name')
+  const qualityTier = parseQualityTier(props.qualityTier)
+  requireOneOf(props.dataEnvironment, DATA_ENVIRONMENTS, 'dataEnvironment')
+  if (!isCurrencyCode(props.currency)) {
+    throw new InvalidInputError('currency', `ISO 4217 형식이 아닌 통화 코드다: '${props.currency}'`)
+  }
+  validateRecurringCosts(props.recurringCosts, rules.allowsGpuBasis)
+  validateBundledComponents(props.bundledComponents, props.recurringCosts)
+  return {
+    qualityTier,
+    recurringCosts: Object.freeze(props.recurringCosts.map((item) => Object.freeze({ ...item }))),
+    bundledComponents: Object.freeze([...props.bundledComponents]),
+  }
+}
+
+function validateRecurringCosts(items: readonly RecurringCost[], allowsGpuBasis: boolean): void {
+  const seen = new Set<string>()
+  for (const item of items) {
+    requireOneOf(item.component, RECURRING_COMPONENTS, 'recurringCosts')
+    requireOneOf(item.basis, RECURRING_COST_BASES, 'recurringCosts')
+    requireNonNegative(item.amount, 'recurringCosts')
+    if (!allowsGpuBasis && item.basis === 'per_gpu_month') {
+      throw new InvalidInputError(
+        'recurringCosts',
+        'API 대안은 GPU 수 기준 반복 비용을 사용할 수 없다.',
+      )
+    }
+    if (seen.has(item.component)) {
+      throw new InvalidInputError(
+        'recurringCosts',
+        `같은 비용 요소의 반복 비용을 두 번 지정할 수 없다: ${item.component}`,
+      )
+    }
+    seen.add(item.component)
+  }
+}
+
+function validateBundledComponents(
+  bundled: readonly CostComponent[],
+  recurringCosts: readonly RecurringCost[],
+): void {
+  for (const component of bundled) {
+    requireOneOf(component, RECURRING_COMPONENTS, 'bundledComponents')
+    if (recurringCosts.some((item) => item.component === component)) {
+      throw new InvalidInputError(
+        'bundledComponents',
+        `반복 비용으로 산정하는 요소를 가격 포함 요소로 지정할 수 없다: ${component}`,
+      )
+    }
+  }
+}

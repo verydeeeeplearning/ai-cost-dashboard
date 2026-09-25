@@ -4,6 +4,11 @@ import { Decimal } from './decimal'
 
 const CURRENCY_CODE_PATTERN = /^[A-Z]{3}$/
 
+/** ISO 4217 형식(대문자 3자리)의 통화 코드인지 판단한다. */
+export function isCurrencyCode(value: string): boolean {
+  return CURRENCY_CODE_PATTERN.test(value)
+}
+
 /** 통화 코드를 가진 불변 금액이다. 통화가 다른 금액은 환산 없이 계산하지 않는다. */
 export class Money {
   readonly amount: Decimal
@@ -16,7 +21,7 @@ export class Money {
 
   /** 통화 코드는 ISO 4217 형식(대문자 3자리)이어야 한다. 차이 계산을 위해 음수 금액을 허용한다. */
   static of(amount: Decimal, currency: string): Money {
-    if (!CURRENCY_CODE_PATTERN.test(currency)) {
+    if (!isCurrencyCode(currency)) {
       throw new InvalidCurrencyError(currency)
     }
     return new Money(amount, currency)

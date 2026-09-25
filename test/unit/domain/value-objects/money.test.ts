@@ -1,11 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { CurrencyMismatchError, InvalidCurrencyError } from '@/domain/errors/domain-error'
-import { Decimal } from '@/domain/value-objects/decimal'
-import { Money } from '@/domain/value-objects/money'
+import { Money, isCurrencyCode } from '@/domain/value-objects/money'
 import { captureError } from '../../../support/capture-error'
+import { d, usd } from '../../../support/values'
 
-const d = (text: string) => Decimal.parse(text)
-const usd = (text: string) => Money.of(d(text), 'USD')
 const krw = (text: string) => Money.of(d(text), 'KRW')
 
 describe('Money', () => {
@@ -42,6 +40,12 @@ describe('Money', () => {
 
   it('ISO 4217 형식의 세 글자 대문자 통화 코드를 허용한다', () => {
     expect(krw('1000').currency).toBe('KRW')
+  })
+
+  it('isCurrencyCode는 세 글자 대문자 통화 코드만 참으로 판단한다', () => {
+    expect(isCurrencyCode('USD')).toBe(true)
+    expect(isCurrencyCode('usd')).toBe(false)
+    expect(isCurrencyCode('USDX')).toBe(false)
   })
 
   it('차이 계산을 위해 음수 금액을 허용한다', () => {

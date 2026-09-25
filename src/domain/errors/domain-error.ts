@@ -1,5 +1,6 @@
 export type DomainErrorCode =
   | 'INVALID_ARGUMENT'
+  | 'INVALID_INPUT'
   | 'INVALID_DECIMAL'
   | 'DIVISION_BY_ZERO'
   | 'INVALID_CURRENCY'
@@ -20,6 +21,16 @@ export class DomainError extends Error {
 export class InvalidArgumentError extends DomainError {
   constructor(message: string) {
     super('INVALID_ARGUMENT', message)
+  }
+}
+
+/** 사용자 입력이나 기준정보 값이 규칙을 벗어났음을 나타낸다. 화면은 field로 입력 항목을 찾는다. */
+export class InvalidInputError extends DomainError {
+  readonly field: string
+
+  constructor(field: string, message: string) {
+    super('INVALID_INPUT', message)
+    this.field = field
   }
 }
 

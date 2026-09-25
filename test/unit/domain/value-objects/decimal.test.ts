@@ -7,8 +7,7 @@ import {
 } from '@/domain/errors/domain-error'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { captureError } from '../../../support/capture-error'
-
-const d = (text: string) => Decimal.parse(text)
+import { d } from '../../../support/values'
 
 const UNITS_PER_ONE = 10n ** 12n
 
@@ -159,6 +158,14 @@ describe('Decimal', () => {
       expect(d('0.000000000001').isPositive()).toBe(true)
       expect(Decimal.ZERO.isNegative()).toBe(false)
       expect(Decimal.ZERO.isPositive()).toBe(false)
+    })
+
+    it('정수 여부를 판단한다', () => {
+      expect(d('16').isInteger()).toBe(true)
+      expect(d('-3').isInteger()).toBe(true)
+      expect(d('0').isInteger()).toBe(true)
+      expect(d('1.5').isInteger()).toBe(false)
+      expect(d('-0.000000000001').isInteger()).toBe(false)
     })
   })
 

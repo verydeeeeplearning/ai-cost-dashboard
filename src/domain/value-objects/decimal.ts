@@ -95,6 +95,10 @@ export class Decimal {
     return this.units > 0n
   }
 
+  isInteger(): boolean {
+    return this.units % UNITS_PER_ONE === 0n
+  }
+
   /**
    * 표시용 문자열을 만든다. 계산용 half-even 규칙과 달리, 정확한 중간값은 0에서 먼 쪽으로 반올림한다.
    * 따라서 이 결과를 다시 계산 입력으로 사용하지 않는다.

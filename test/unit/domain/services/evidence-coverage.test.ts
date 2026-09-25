@@ -1,0 +1,101 @@
+import { describe, expect, it } from 'vitest'
+import { createGpuOption } from '@/domain/entities/deployment-option'
+import { calculateApiCost } from '@/domain/services/api-cost'
+import { calculateDemand } from '@/domain/services/demand'
+import { FORMULA_IDS } from '@/domain/services/formula-ids'
+import { sizeGpus } from '@/domain/services/gpu-sizing'
+import { calculateSelfHostCost } from '@/domain/services/self-host-cost'
+import { allocateSharedCost } from '@/domain/services/shared-infrastructure'
+import { accumulateTco } from '@/domain/services/tco'
+import { calculateCostPerUser } from '@/domain/services/unit-cost'
+import { calculatedCost } from '@/domain/value-objects/cost-value'
+import type { Evidence } from '@/domain/value-objects/evidence'
+import { tokenVolume } from '@/domain/value-objects/token-volume'
+import { capacityPeriod, gpuOptionProps } from '../../../support/builders'
+import { d, usd } from '../../../support/values'
+
+// 각 계산 서비스를 같은 입력으로 두 번 실행해 결정성을 확인하고, 모든 근거를 수집한다.
+function runAllCalculations() {
+  const demand = calculateDemand({
+    employees: d('6000'),
+    participationRate: d('0.8'),
+    requestsPerUserPerDay: d('10'),
+    inputTokensPerRequest: d('800'),
+    outputTokensPerRequest: d('1200'),
+    multiplier: d('1.1'),
+    workingDaysPerMonth: d('22'),
+    months: d('12'),
+  })
+  const apiCost = calculateApiCost(
+    tokenVolume(d('2000000'), d('500000')),
+    { inputPerMillion: d('1'), outputPerMillion: d('4') },
+    'USD',
+  )
+  const option = createGpuOption(
+    gpuOptionProps({
+      recurringCosts: [{ component: 'personnel', basis: 'per_year', amount: d('240000') }],
+    }),
+  )
+  const sizing = sizeGpus({ monthlyTokens: d('2000000000'), capacity: option.capacity })
+  const selfHost = calculateSelfHostCost(option, [
+    capacityPeriod('Y1', '12', '2000000000'),
+    capacityPeriod('Y2', '12', '4000000000'),
+  ])
+  const purchase = calculateSelfHostCost(
+    createGpuOption(
+      gpuOptionProps({
+        hosting: 'on_premise',
+        acquisition: { kind: 'purchase', pricePerGpu: d('14500') },
+      }),
+    ),
+    [capacityPeriod('Y1', '12', '2000000000')],
+  )
+  const tco = accumulateTco(
+    selfHost.periods.map((period) => ({ periodId: period.periodId, cost: period.total })),
+  )
+  const allocation = allocateSharedCost(calculatedCost(usd('1000')), [
+    { key: 'a', tokens: d('1') },
+    { key: 'b', tokens: d('3') },
+  ])
+  const perUser = calculateCostPerUser(calculatedCost(usd('1000')), d('4'))
+
+  const evidences: Evidence[] = [
+    demand.evidence,
+    apiCost.evidence,
+    sizing.evidence,
+    ...[...selfHost.periods, ...purchase.periods].flatMap((period) => [
+      period.sizing.evidence,
+      ...Object.values(period.components).flatMap((component) =>
+        component === undefined ? [] : [component.evidence],
+      ),
+    ]),
+    ...tco.map((period) => period.evidence),
+    allocation.evidence,
+    perUser.evidence,
+  ]
+  return {
+    results: { demand, apiCost, sizing, selfHost, purchase, tco, allocation, perUser },
+    evidences,
+  }
+}
+
+describe('근거와 결정성', () => {
+  it('모든 산정 값의 근거에 등록된 산식 ID와 입력값 목록이 있다', () => {
+    // Act
+    const { evidences } = runAllCalculations()
+
+    // Assert
+    const knownFormulaIds: readonly string[] = Object.values(FORMULA_IDS)
+    for (const evidence of evidences) {
+      expect(knownFormulaIds).toContain(evidence.formulaId)
+      expect(evidence.inputs.length).toBeGreaterThan(0)
+    }
+    expect(new Set(evidences.map((evidence) => evidence.formulaId)).size).toBe(
+      knownFormulaIds.length,
+    )
+  })
+
+  it('같은 입력은 같은 결과와 같은 근거를 반환한다', () => {
+    expect(runAllCalculations()).toEqual(runAllCalculations())
+  })
+})

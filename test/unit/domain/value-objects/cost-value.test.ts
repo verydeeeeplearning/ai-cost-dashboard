@@ -11,8 +11,7 @@ import {
 } from '@/domain/value-objects/cost-value'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { Money } from '@/domain/value-objects/money'
-
-const usd = (text: string) => Money.of(Decimal.parse(text), 'USD')
+import { usd } from '../../../support/values'
 
 describe('CostValue', () => {
   describe('생성', () => {

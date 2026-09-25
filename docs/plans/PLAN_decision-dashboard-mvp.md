@@ -191,42 +191,44 @@ pnpm test:e2e         # playwright (5단계부터)
 
 ### Phase 2: 수요와 비용 계산 엔진
 **Goal**: 업무 수요, API 비용, GPU 수, 자체 운영 비용, 연간·누적 TCO, 공유 인프라 비용을 계산하고, 모든 산정 값에 근거를 기록한다.
-**Status**: Pending
+**Status**: Complete
 **Estimated**: 3~4시간
 
 #### RED: Write Failing Tests First
-- [ ] Test 2.1: 수요 계산
+- [x] Test 2.1: 수요 계산
   - File(s): `test/unit/domain/services/demand.test.ts`
   - Scenarios: 직원 6,000명 × 참여율 80% × 일 10회 × 요청당 입력 800·출력 1,200 토큰 × 배수 1.1 × 월 22일 × 12개월 = 입력 11,151.36M, 출력 16,727.04M. 참여율 0은 0 토큰. 참여율은 0~1 범위만 허용. 업무 간 참여율 합계를 100%로 강제하지 않음
-- [ ] Test 2.2: API 비용
+- [x] Test 2.2: API 비용
   - File(s): `test/unit/domain/services/api-cost.test.ts`
   - Scenarios: 입력 2,000,000 토큰 × 백만당 $1 + 출력 500,000 토큰 × 백만당 $4 = $4. 출력 단가 누락은 미산정(`missingFields: ['outputPrice']`). 토큰 0은 $0 산정
-- [ ] Test 2.3: GPU 수 산정
+- [x] Test 2.3: GPU 수 산정
   - File(s): `test/unit/domain/services/gpu-sizing.test.ts`
   - Scenarios: 월 52.325B × 1.2 ÷ 2.0B = 31.395, 올림 32개. 처리량 누락은 미산정. 처리량 0 이하는 오류. 여유율 1 미만은 거부
-- [ ] Test 2.4: 자체 운영 비용
+- [x] Test 2.4: 자체 운영 비용
   - File(s): `test/unit/domain/services/self-host-cost.test.ts`
   - Scenarios: 월 GPU 비용 10 × 2개 × 12개월 = 240(시간 환산을 추가하지 않음). 시간 단가는 월 730시간 고정값으로 환산하고 환산 기준을 근거에 기록. 비용 요소(compute, personnel, software, facility)별 산정. 인력비 미포함 대안은 포함 범위에 personnel이 없음. On-premise는 신규 GPU만 구매(16 → 32 → 96개이면 구매 16, 16, 64개). 사용자 0명이면 사용량 비용 0, 인당 비용 적용 불가, 고정비 유지
-- [ ] Test 2.5: TCO
+- [x] Test 2.5: TCO
   - File(s): `test/unit/domain/services/tco.test.ts`
   - Scenarios: 연간 100·150·200은 누적 100·250·450. 연간과 누적을 별도 필드로 반환. 한 해라도 미산정이면 그 해 이후 누적은 미산정
-- [ ] Test 2.6: 공유 인프라
+- [x] Test 2.6: 공유 인프라
   - File(s): `test/unit/domain/services/shared-infrastructure.test.ts`
   - Scenarios: 공유 클러스터 1,000을 업무 4개가 사용하면 전체 1,000. 토큰 비중 배분 합계 1,000, 배분 전 총액 보존
-- [ ] Test 2.7: 근거와 결정성
+- [x] Test 2.7: 근거와 결정성
+  - File(s): `test/unit/domain/services/evidence-coverage.test.ts`
   - Scenarios: 모든 산정 값에 산식 ID와 입력값 목록이 있다. 같은 입력은 같은 결과를 반환한다
 
 #### GREEN: Implement to Make Tests Pass
-- [ ] Task 2.8: `src/domain/entities/workload.ts`, `deployment-option.ts`
-- [ ] Task 2.9: `src/domain/services/demand.ts`, `api-cost.ts`, `gpu-sizing.ts`, `self-host-cost.ts`, `tco.ts`, `shared-infrastructure.ts`
-- [ ] Task 2.10: `src/domain/value-objects/evidence.ts`, `pricing-condition.ts`, `cost-boundary.ts`
+- [x] Task 2.8: `src/domain/entities/workload.ts`, `deployment-option.ts`
+- [x] Task 2.9: `src/domain/services/demand.ts`, `api-cost.ts`, `gpu-sizing.ts`, `self-host-cost.ts`, `tco.ts`, `shared-infrastructure.ts`
+- [x] Task 2.10: `src/domain/value-objects/evidence.ts`, `pricing-condition.ts`, `cost-boundary.ts`
+- [x] Task 2.10a (추가): `token-volume.ts`, `units.ts`, `src/domain/shared/input-guards.ts`, `src/domain/services/recurring-cost.ts`, `unit-cost.ts`, `formula-ids.ts`
 
 #### REFACTOR: Clean Up Code
-- [ ] Task 2.11: 단위 변환을 한 곳으로 모으고 산식 ID 상수를 정리한다
+- [x] Task 2.11: 단위 변환을 한 곳으로 모으고 산식 ID 상수를 정리한다
 
 #### Quality Gate
-- [ ] Phase 1과 같은 항목 전체 통과
-- [ ] 모듈 설계서의 합성 산술 사례 7개 통과
+- [x] Phase 1과 같은 항목 전체 통과
+- [x] 모듈 설계서의 합성 산술 사례 7개 통과
 
 ### Phase 3: 조건, 비교, 결론 규칙
 **Goal**: 업무 조건에 따른 대안 차단, 비교 조건 점검, 업무별 조합 계산, 결론 표시 조건, 전환 지점, 민감도를 구현한다.
@@ -412,14 +414,14 @@ pnpm test:e2e         # playwright (5단계부터)
 ## Progress Tracking
 
 - Phase 1: 100% (2026-09-25 완료, 태그 `phase-1`)
-- Phase 2: 0%
+- Phase 2: 100% (2026-09-25 완료, 태그 `phase-2`)
 - Phase 3: 0%
 - Phase 4: 0%
 - Phase 5: 0%
 - Phase 6: 0%
 - Phase 7: 0%
 
-Overall: 14% (7단계 중 1단계 완료)
+Overall: 29% (7단계 중 2단계 완료)
 
 ## Notes & Learnings
 
@@ -439,3 +441,14 @@ Overall: 14% (7단계 중 1단계 완료)
 - `rankByCost`는 산정 값만 순위에 포함하고, 같은 금액에는 같은 순위(1, 1, 3)를 부여한다. 따라서 부분 금액이 가장 낮은 미산정 대안도 최저 비용 대안으로 표시하지 않는다.
 - `cost-value` 모듈의 공개 함수 목록을 테스트로 고정했다. 따라서 미산정 값을 0으로 변환하는 함수를 추가하면 테스트가 실패하고, 목록을 검토해야 한다.
 - 테스트 보조 함수는 `test/support/`에 둔다. `pnpm audit` 결과 알려진 취약점은 없다.
+
+### Phase 2 기록 (2026-09-25)
+
+- 2단계를 완료했다. 테스트는 253개이고, Domain 커버리지는 구문, 분기, 함수, 줄 모두 100%다. 모듈 설계서의 합성 산술 사례 7개 중 6개는 계산 결과로 검증했다. 마지막 사례(같은 입력의 같은 결과 해시)는 이번 단계에서 결과와 근거의 결정성을 검증했고, 해시 값은 4단계의 `inputHash` 테스트에서 검증한다.
+- 계획에 없던 파일을 추가했다. 예를 들어 `token-volume.ts`(입력·출력 토큰 값 객체), `units.ts`(730시간, 12개월, 100만 토큰 상수), `shared/input-guards.ts`(입력 범위 검증), `recurring-cost.ts`(반복 비용), `unit-cost.ts`(인당 비용), `formula-ids.ts`(산식 ID, 가정 코드, 사유 코드)다. 따라서 Task 2.11의 단위 변환과 산식 ID 정리는 GREEN 단계에서 함께 반영했다.
+- GPU 수는 필요 GPU 수를 올림한 뒤, 임대 또는 구매 단위(`gpusPerUnit`)의 배수로 다시 올림한다. 예를 들어 단위가 16개이면 필요 GPU 7개는 16개로, 95개는 96개로 계산한다. 이 규칙을 모든 배포 방식에 같게 적용하고, 단위 크기만 배포 방식별로 다르게 설정한다.
+- 비용 포함 범위는 요소마다 산정(calculated), 가격 포함(bundled), 범위 밖(excluded) 중 하나로 표시한다. 반면 자체 운영 비용의 기간별 결과에는 산정 요소만 포함한다. 따라서 3단계의 비교 조건 점검은 포함 범위 정보로 누락 요소를 판단한다.
+- 사용량이 0인 토큰 항목은 단가가 없어도 비용을 0으로 산정한다. 사용량이 0이면 단가와 관계없이 비용이 0이기 때문이다. 반면 사용량이 있는 항목의 단가가 없으면 미산정으로 처리한다. 같은 원칙에 따라 월 수요가 0이면 처리량 근거가 없어도 GPU 수를 0개로 산정한다.
+- 커밋 전에 코드 리뷰 에이전트로 Domain 계층 16개 파일의 계산 정확성을 점검했고, 결함은 보고되지 않았다. 다만 직접 점검에서 API 비용과 GPU 수 산정의 수요 0 처리 규칙이 서로 다른 것을 확인했다. 따라서 테스트 2개를 먼저 추가해 실패를 확인한 뒤 GPU 수 산정 규칙을 수정했다.
+- 공유 인프라 배분의 반올림 차이는 토큰 비중이 가장 큰 업무에 더한다. 따라서 배분 합계는 배분 전 총액과 항상 같다. 또한 전체 토큰이 0이면 배분을 적용하지 않고 총액만 유지한다.
+- 반복 비용 금액은 기간 전체에 같은 값을 적용한다. 워크북처럼 연차별로 인력비가 달라지는 경우는 4단계 기준정보에서 기간별 값으로 표현하는 방안을 검토한다.
