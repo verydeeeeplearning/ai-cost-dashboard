@@ -1,0 +1,123 @@
+import type {
+  CalculationRecordDto,
+  CostComponent,
+  CostValueDto,
+  EvidenceDto,
+  RatioDto,
+} from '@/application/dtos/common'
+
+export interface ViolationDto {
+  readonly code: string
+  readonly required: string
+  readonly offered: string
+}
+
+export interface CellPeriodCostDto {
+  readonly periodId: string
+  readonly cost: CostValueDto
+  /** 금액을 계산한 순서대로 나열한 근거다. */
+  readonly evidence: readonly EvidenceDto[]
+}
+
+/** 업무 하나와 배포 방식 하나의 칸이다. 조건을 충족하지 않으면 비용 없이 차단 사유만 가진다. */
+export interface MixCellDto {
+  readonly workloadId: string
+  readonly optionId: string
+  readonly eligible: boolean
+  readonly violations: readonly ViolationDto[]
+  readonly selected: boolean
+  readonly baseline: boolean
+  /** 이 칸을 선택했을 때 이 업무에 배분되는 기간별 금액이다. */
+  readonly periods?: readonly CellPeriodCostDto[]
+  readonly cumulative?: CostValueDto
+  /** 이 칸을 선택했을 때 조합 전체의 누적 금액과 현재 선택 대비 차이다. */
+  readonly totalIfSelected?: CostValueDto
+  readonly deltaIfSelected?: CostValueDto
+}
+
+export interface ComponentCostDto {
+  readonly component: CostComponent
+  readonly cost: CostValueDto
+  readonly evidence: EvidenceDto
+}
+
+export interface AllocationDto {
+  readonly workloadId: string
+  /** 토큰 비중이다. 전체 토큰이 0이면 값이 없다. */
+  readonly share?: string
+  readonly cost: CostValueDto
+}
+
+/** 업무별로 산정하는 비용이다. API 대안의 토큰 비용이다. */
+export interface DirectCostDto {
+  readonly workloadId: string
+  readonly cost: CostValueDto
+  readonly evidence: EvidenceDto
+}
+
+/** 선택한 배포 방식 하나의 기간 비용이다. 공유 비용은 대안 단위로 한 번 계산한다. */
+export interface OptionPeriodDto {
+  readonly optionId: string
+  readonly workloadIds: readonly string[]
+  /** 대안 비용 = 업무별 직접 비용 합계 + 공유 비용이다. */
+  readonly cost: CostValueDto
+  readonly sharedCost: CostValueDto
+  /** GPU 대안은 비어 있다. */
+  readonly directCosts: readonly DirectCostDto[]
+  /** 공유 비용의 요소별 금액이다. GPU 대안의 GPU 비용과 반복 비용, API 대안의 고정비다. */
+  readonly components: readonly ComponentCostDto[]
+  readonly allocations: readonly AllocationDto[]
+  readonly allocationEvidence: EvidenceDto
+  readonly sizingEvidence?: EvidenceDto
+  readonly activeGpus?: string
+  readonly purchasedGpus?: string
+}
+
+export interface MixPeriodTotalDto {
+  readonly periodId: string
+  readonly total: CostValueDto
+  readonly cumulative: CostValueDto
+  readonly cumulativeEvidence: EvidenceDto
+  readonly options: readonly OptionPeriodDto[]
+}
+
+/** 선택한 대안 하나의 모든 기간 누적 금액이다. */
+export interface MixOptionTotalDto {
+  readonly optionId: string
+  readonly workloadIds: readonly string[]
+  readonly cumulative: CostValueDto
+}
+
+export interface MixTotalsDto {
+  readonly selection: Readonly<Record<string, string>>
+  readonly periods: readonly MixPeriodTotalDto[]
+  /** 선택한 대안별 누적 금액이다. 기준정보의 대안 순서를 따른다. */
+  readonly options: readonly MixOptionTotalDto[]
+  /** 마지막 기간까지의 누적 금액이다. */
+  readonly cumulative: CostValueDto
+}
+
+export interface ComparabilityIssueDto {
+  readonly code: string
+  readonly optionId?: string
+  readonly missingComponents?: readonly string[]
+  readonly entries?: readonly { readonly optionId: string; readonly value: string }[]
+}
+
+export interface ComparabilityDto {
+  readonly comparable: boolean
+  readonly optionIds: readonly string[]
+  readonly issues: readonly ComparabilityIssueDto[]
+}
+
+/** 업무별 조합 화면(시안 C)의 표시 데이터다. */
+export interface MixViewDto {
+  readonly record: CalculationRecordDto
+  readonly cells: readonly MixCellDto[]
+  readonly selected: MixTotalsDto
+  readonly baseline: MixTotalsDto
+  /** 선택 조합의 누적 금액 - 기준안의 누적 금액이다. */
+  readonly difference: CostValueDto
+  readonly changeRate: RatioDto
+  readonly comparability: ComparabilityDto
+}

@@ -1,0 +1,52 @@
+/** Application 계층이 반환하는 오류 코드다. 화면 문구는 이 코드로 연결한다. */
+export type ApplicationErrorCode =
+  | 'RELEASE_NOT_FOUND'
+  | 'REFERENCE_DATA_INVALID'
+  | 'INVALID_SCENARIO'
+  | 'SHARE_STATE_INVALID'
+  | 'SHARE_STATE_VERSION_MISMATCH'
+  | 'STORAGE_UNAVAILABLE'
+  | 'SCENARIO_NOT_FOUND'
+  | 'STORED_SCENARIO_INVALID'
+  | 'INVALID_MEASUREMENT_FILE'
+
+/** 입력 항목 하나의 오류다. path는 입력 구조의 위치이며, 예를 들어 'workloads.agentic.participationRates.Y1'이다. */
+export interface FieldIssue {
+  readonly path: string
+  readonly code: string
+  readonly message: string
+}
+
+export class ApplicationError extends Error {
+  readonly code: ApplicationErrorCode
+  readonly issues: readonly FieldIssue[]
+
+  constructor(code: ApplicationErrorCode, message: string, issues: readonly FieldIssue[] = []) {
+    super(message)
+    this.name = 'ApplicationError'
+    this.code = code
+    this.issues = Object.freeze(issues.map((issue) => Object.freeze({ ...issue })))
+  }
+}
+
+export interface ApplicationErrorDto {
+  readonly code: ApplicationErrorCode
+  readonly message: string
+  readonly issues: readonly FieldIssue[]
+}
+
+/** 유스케이스 결과다. 실패하면 오류 코드와 입력 항목별 오류를 반환한다. */
+export type Result<T> =
+  | { readonly ok: true; readonly value: T }
+  | { readonly ok: false; readonly error: ApplicationErrorDto }
+
+export function success<T>(value: T): Result<T> {
+  return Object.freeze({ ok: true, value })
+}
+
+export function failure<T>(error: ApplicationError): Result<T> {
+  return Object.freeze({
+    ok: false,
+    error: Object.freeze({ code: error.code, message: error.message, issues: error.issues }),
+  })
+}

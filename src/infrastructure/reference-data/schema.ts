@@ -1,0 +1,176 @@
+import { z } from 'zod'
+
+// 기준정보 릴리스 JSON의 구조 스키마다. 교차 항목 규칙은 json-reference-data-repository.ts에서 검사한다.
+
+const DECIMAL_MESSAGE = '0 이상의 10진 문자열이어야 한다(소수점 이하 최대 12자리)'
+const decimalString = z.string().regex(/^\d+(\.\d{1,12})?$/, DECIMAL_MESSAGE)
+const text = z.string().trim().min(1, '비어 있을 수 없다')
+const identifier = z.string().regex(/^[a-z][a-z0-9-]*$/, '영문 소문자로 시작하는 식별자여야 한다')
+
+const sourced = <T extends z.ZodType>(value: T) =>
+  z.strictObject({
+    value,
+    sourceRef: text.optional(),
+    note: text.optional(),
+  })
+
+const qualityTier = z.enum(['basic', 'balanced', 'flagship'])
+const recurringComponent = z.enum(['personnel', 'software', 'facility', 'maintenance'])
+const rentalPricingCondition = z.enum([
+  'on_demand',
+  'reserved_1_month',
+  'reserved_1_year',
+  'reserved_3_year',
+])
+
+const recurringCost = z.strictObject({
+  component: recurringComponent,
+  basis: z.enum(['per_month', 'per_year', 'per_gpu_month']),
+  amount: decimalString,
+  sourceRef: text.optional(),
+  note: text.optional(),
+})
+
+const optionBase = {
+  id: identifier,
+  name: text,
+  model: text,
+  qualityTier,
+  dataEnvironment: z.enum(['provider_managed', 'self_managed']),
+  recurringCosts: z.array(recurringCost),
+  // 연산 비용(compute)은 토큰 비용이나 GPU 비용으로 항상 산정하므로 가격 포함 요소가 될 수 없다.
+  bundledComponents: z.array(recurringComponent),
+}
+
+const apiOption = z.strictObject({
+  ...optionBase,
+  kind: z.literal('api'),
+  channel: z.enum(['closed', 'open']),
+  pricing: z.strictObject({
+    inputPerMillion: decimalString.optional(),
+    outputPerMillion: decimalString.optional(),
+    sourceRef: text.optional(),
+    note: text.optional(),
+  }),
+})
+
+const unitPrices = {
+  pricePerGpu: decimalString.optional(),
+  pricePerUnit: decimalString.optional(),
+  sourceRef: text.optional(),
+  note: text.optional(),
+}
+
+const gpuOption = z.strictObject({
+  ...optionBase,
+  kind: z.literal('gpu'),
+  hosting: z.enum(['hyperscaler', 'neocloud', 'on_premise']),
+  hardware: text,
+  gpusPerUnit: sourced(decimalString),
+  acquisition: z.discriminatedUnion('kind', [
+    z.strictObject({
+      kind: z.literal('rental'),
+      billingUnit: z.enum(['gpu_hour', 'gpu_month']),
+      prices: z.array(z.strictObject({ pricingCondition: rentalPricingCondition, ...unitPrices })),
+    }),
+    z.strictObject({ kind: z.literal('purchase'), ...unitPrices }),
+  ]),
+})
+
+const multiplierAdjustment = <K extends string>(kind: K) =>
+  z.strictObject({ kind: z.literal(kind), factor: decimalString })
+
+const assumptionAdjustment = z.discriminatedUnion('kind', [
+  multiplierAdjustment('throughput_multiplier'),
+  multiplierAdjustment('employees_multiplier'),
+  multiplierAdjustment('participation_multiplier'),
+  z.strictObject({
+    kind: z.literal('workload_tokens'),
+    workloadId: identifier,
+    inputTokensPerRequest: decimalString,
+    outputTokensPerRequest: decimalString,
+  }),
+])
+
+export const releaseDocumentSchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  releaseId: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, '릴리스 ID 형식이 아니다'),
+  title: text,
+  currency: z.string().regex(/^[A-Z]{3}$/, 'ISO 4217 통화 코드여야 한다'),
+  priceAsOf: text,
+  verification: z.enum(['unverified', 'verified']),
+  sourceNote: text,
+  periods: z
+    .array(
+      z.strictObject({
+        periodId: z.string().regex(/^[A-Za-z0-9-]+$/, '기간 ID 형식이 아니다'),
+        label: text,
+        months: sourced(decimalString),
+        employees: sourced(decimalString),
+      }),
+    )
+    .min(1),
+  workloads: z
+    .array(
+      z.strictObject({
+        id: identifier,
+        name: text,
+        description: text,
+        requiredTier: sourced(qualityTier),
+        dataRequirement: sourced(z.enum(['any', 'self_managed_only'])),
+        demandProfile: z.strictObject({
+          requestsPerUserPerDay: sourced(decimalString),
+          inputTokensPerRequest: sourced(decimalString),
+          outputTokensPerRequest: sourced(decimalString),
+          multiplier: sourced(decimalString),
+          workingDaysPerMonth: sourced(decimalString),
+        }),
+        participationRates: z.record(z.string(), sourced(decimalString)),
+      }),
+    )
+    .min(1),
+  gpuSizing: z.strictObject({
+    headroomFactor: sourced(decimalString),
+    throughput: z.strictObject({
+      value: decimalString,
+      source: z.enum(['estimated', 'measured']),
+      sourceRef: text.optional(),
+      note: text.optional(),
+    }),
+  }),
+  deploymentOptions: z.array(z.discriminatedUnion('kind', [apiOption, gpuOption])).min(1),
+  defaults: z.strictObject({
+    pricingCondition: rentalPricingCondition,
+    selection: z.record(z.string(), z.string()),
+    baselineSelection: z.record(z.string(), z.string()),
+    crossover: z.strictObject({
+      selfHostOptionId: identifier,
+      minMonthlyTokens: decimalString,
+      maxMonthlyTokens: decimalString,
+      chartPoints: z.number().int().min(2).max(200),
+      thresholdStep: decimalString,
+      maxThroughput: decimalString,
+      operatingCosts: z.array(recurringCost),
+    }),
+  }),
+  assumptionRanges: z.array(
+    z.strictObject({
+      assumptionId: identifier,
+      label: text,
+      note: text,
+      sourceRef: text.optional(),
+      low: assumptionAdjustment,
+      high: assumptionAdjustment,
+    }),
+  ),
+  knownIssues: z.array(
+    z.strictObject({
+      id: identifier,
+      title: text,
+      detail: text,
+      refs: z.array(text),
+    }),
+  ),
+})
+
+export type ReleaseDocument = z.infer<typeof releaseDocumentSchema>

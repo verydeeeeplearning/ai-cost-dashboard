@@ -88,6 +88,28 @@ describe('calculateDemand', () => {
     expect((error as InvalidInputError).field).toBe(field)
   })
 
+  it('입력값의 원본 위치를 근거에 기록한다', () => {
+    // Act
+    const { evidence } = calculateDemand(
+      demandInput({
+        sourceRefs: {
+          employees: 'Tokenomics Summary!C6',
+          participationRate: 'Calculation - AI Tokenomics Sum!H47',
+        },
+      }),
+    )
+
+    // Assert
+    expect(evidence.inputs[0]).toEqual({
+      name: 'employees',
+      value: '6000',
+      unit: 'persons',
+      sourceRef: 'Tokenomics Summary!C6',
+    })
+    expect(evidence.inputs[1]?.sourceRef).toBe('Calculation - AI Tokenomics Sum!H47')
+    expect(evidence.inputs[2]).not.toHaveProperty('sourceRef')
+  })
+
   it('근거에 산식 ID와 모든 입력값을 기록한다', () => {
     // Act
     const { evidence } = calculateDemand(demandInput())

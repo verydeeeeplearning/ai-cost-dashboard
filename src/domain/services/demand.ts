@@ -14,7 +14,11 @@ export interface DemandInput extends WorkloadDemandProfile {
   /** 전체 직원 중 이 업무를 사용하는 비율이다. 업무 간 합계는 제한하지 않는다. */
   readonly participationRate: Decimal
   readonly months: Decimal
+  /** 입력값의 원본 위치다. 근거의 입력값에 기록한다. */
+  readonly sourceRefs?: Readonly<Partial<Record<DemandField, string>>>
 }
+
+export type DemandField = Exclude<keyof DemandInput, 'sourceRefs'>
 
 export interface DemandResult {
   readonly users: Decimal
@@ -33,6 +37,8 @@ export function calculateDemand(input: DemandInput): DemandResult {
   validateDemandProfile(input)
   requirePositive(input.months, 'months')
 
+  const sourced = (field: DemandField, unit: string) =>
+    evidenceInput(field, input[field], unit, input.sourceRefs?.[field])
   const users = input.employees.times(input.participationRate)
   const requestsPerMonth = users
     .times(input.requestsPerUserPerDay)
@@ -47,14 +53,14 @@ export function calculateDemand(input: DemandInput): DemandResult {
     monthly,
     period: scaleTokenVolume(monthly, input.months),
     evidence: createEvidence(FORMULA_IDS.periodDemand, [
-      evidenceInput('employees', input.employees, 'persons'),
-      evidenceInput('participationRate', input.participationRate, 'ratio'),
-      evidenceInput('requestsPerUserPerDay', input.requestsPerUserPerDay, 'requests/user/day'),
-      evidenceInput('inputTokensPerRequest', input.inputTokensPerRequest, 'tokens/request'),
-      evidenceInput('outputTokensPerRequest', input.outputTokensPerRequest, 'tokens/request'),
-      evidenceInput('multiplier', input.multiplier, 'factor'),
-      evidenceInput('workingDaysPerMonth', input.workingDaysPerMonth, 'days/month'),
-      evidenceInput('months', input.months, 'months'),
+      sourced('employees', 'persons'),
+      sourced('participationRate', 'ratio'),
+      sourced('requestsPerUserPerDay', 'requests/user/day'),
+      sourced('inputTokensPerRequest', 'tokens/request'),
+      sourced('outputTokensPerRequest', 'tokens/request'),
+      sourced('multiplier', 'factor'),
+      sourced('workingDaysPerMonth', 'days/month'),
+      sourced('months', 'months'),
     ]),
   }
   return Object.freeze(result)

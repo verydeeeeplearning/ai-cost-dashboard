@@ -129,6 +129,12 @@ describe('createGpuOption', () => {
     ],
     ['pricePerGpu', { acquisition: { ...rental, pricePerGpu: d('-1') } }],
     ['pricePerGpu', { acquisition: { kind: 'purchase', pricePerGpu: d('-1') } }],
+    ['pricePerUnit', { acquisition: { ...rental, pricePerGpu: undefined, pricePerUnit: d('-1') } }],
+    ['pricePerUnit', { acquisition: { ...rental, pricePerUnit: d('8') } }],
+    [
+      'pricePerUnit',
+      { acquisition: { kind: 'purchase', pricePerGpu: d('1'), pricePerUnit: d('16') } },
+    ],
     ['pricingCondition', { acquisition: { ...rental, pricingCondition: 'purchase' as never } }],
     ['billingUnit', { acquisition: { ...rental, billingUnit: 'gpu_day' as never } }],
     ['hosting', { hosting: 'edge' as never }],

@@ -1,0 +1,96 @@
+import { z } from 'zod'
+import { ApplicationError, type FieldIssue } from '@/application/errors'
+import {
+  SHARE_STATE_VERSION,
+  type ShareState,
+  type ShareStateCodec,
+} from '@/application/ports/share-state-codec'
+import { DECISION_QUESTION_TYPES } from '@/domain/services/decision-statement'
+import { issuesOf, parseJsonStrict, scenarioInputSchema } from './scenario-schema'
+
+/** 공유 문자열의 최대 길이다. 주소 표시줄과 서버가 처리할 수 있는 길이 안에서 정한다. */
+const MAX_ENCODED_LENGTH = 20_000
+const BASE64URL_PATTERN = /^[A-Za-z0-9_-]+$/
+
+const shareStateSchema = z.strictObject({
+  version: z.literal(SHARE_STATE_VERSION),
+  scenario: scenarioInputSchema,
+  viewMode: z.enum(['review', 'presentation']).optional(),
+  questionType: z.enum(DECISION_QUESTION_TYPES).optional(),
+})
+
+/**
+ * 공유 상태를 JSON으로 직렬화하고 UTF-8 바이트를 base64url로 부호화한다.
+ * 해석할 수 없는 문자열은 기본값으로 대체하지 않고 오류로 거부한다.
+ */
+export class UrlShareStateCodec implements ShareStateCodec {
+  /** 다시 해석할 수 없는 상태는 공유 문자열로 만들지 않고 SHARE_STATE_INVALID 오류로 거부한다. */
+  encode(state: ShareState): string {
+    const parsed = shareStateSchema.safeParse(state)
+    if (!parsed.success) {
+      throw invalid(issuesOf(parsed.error))
+    }
+    return toBase64Url(JSON.stringify(state))
+  }
+
+  decode(text: string): ShareState {
+    const json = parseJson(text)
+    if (versionMismatch(json)) {
+      throw new ApplicationError(
+        'SHARE_STATE_VERSION_MISMATCH',
+        '공유 링크를 만든 앱 버전과 현재 앱 버전이 다르다.',
+      )
+    }
+    const parsed = shareStateSchema.safeParse(json)
+    if (!parsed.success) {
+      throw invalid(issuesOf(parsed.error))
+    }
+    return parsed.data
+  }
+}
+
+function parseJson(text: string): unknown {
+  if (text.length > MAX_ENCODED_LENGTH || !BASE64URL_PATTERN.test(text)) {
+    throw invalid()
+  }
+  try {
+    return parseJsonStrict(fromBase64Url(text))
+  } catch {
+    throw invalid()
+  }
+}
+
+/** 공유 상태나 시나리오 입력에 숫자 버전이 있고 현재 버전과 다르면 true다. */
+function versionMismatch(json: unknown): boolean {
+  const versions = z
+    .looseObject({
+      version: z.number(),
+      scenario: z.looseObject({ schemaVersion: z.number() }).optional(),
+    })
+    .safeParse(json)
+  if (!versions.success) {
+    return false
+  }
+  const { version, scenario } = versions.data
+  return version !== SHARE_STATE_VERSION || (scenario !== undefined && scenario.schemaVersion !== 1)
+}
+
+function invalid(issues: readonly FieldIssue[] = []): ApplicationError {
+  return new ApplicationError('SHARE_STATE_INVALID', '공유 링크의 상태를 해석할 수 없다.', issues)
+}
+
+function toBase64Url(text: string): string {
+  let binary = ''
+  for (const byte of new TextEncoder().encode(text)) {
+    binary += String.fromCharCode(byte)
+  }
+  return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+}
+
+/** base64url을 UTF-8 문자열로 해석한다. 잘못된 UTF-8 바이트는 대체 문자로 바꾸지 않고 거부한다. */
+function fromBase64Url(text: string): string {
+  const base64 = text.replace(/-/g, '+').replace(/_/g, '/')
+  const binary = atob(base64.padEnd(base64.length + ((4 - (base64.length % 4)) % 4), '='))
+  const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0))
+  return new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+}

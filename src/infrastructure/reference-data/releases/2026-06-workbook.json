@@ -1,0 +1,622 @@
+{
+  "schemaVersion": 1,
+  "releaseId": "2026-06-workbook",
+  "title": "워크북 가격 기준 2026년 6월",
+  "currency": "USD",
+  "priceAsOf": "2026-06",
+  "verification": "unverified",
+  "sourceNote": "원본 워크북 'AI Tokenomics and AI Source Model Cost Analysis Research.xlsx'의 추출본(source-cells.json)에서 값을 옮겼다. 가격의 최신성과 워크북 계산식은 검증하지 않았으므로 모든 값은 '검증 전' 상태다.",
+  "periods": [
+    {
+      "periodId": "Y1",
+      "label": "1년차",
+      "months": {
+        "value": "12",
+        "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+      },
+      "employees": {
+        "value": "6000",
+        "sourceRef": "Tokenomics Summary!C6"
+      }
+    },
+    {
+      "periodId": "Y2",
+      "label": "2년차",
+      "months": {
+        "value": "12",
+        "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+      },
+      "employees": {
+        "value": "30000",
+        "sourceRef": "Tokenomics Summary!C7"
+      }
+    },
+    {
+      "periodId": "Y3",
+      "label": "3년차",
+      "months": {
+        "value": "12",
+        "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+      },
+      "employees": {
+        "value": "90000",
+        "sourceRef": "Tokenomics Summary!C8"
+      }
+    }
+  ],
+  "workloads": [
+    {
+      "id": "productivity",
+      "name": "생산성·운영",
+      "description": "이메일, 문서, 뉴스레터, 소셜 미디어 글 요약과 사내 헬프데스크 지원",
+      "requiredTier": {
+        "value": "basic",
+        "sourceRef": "Calculation - AI Tokenomics Sum!C6",
+        "note": "워크북 표기 'All'"
+      },
+      "dataRequirement": {
+        "value": "any",
+        "note": "워크북에 데이터 처리 조건이 없다"
+      },
+      "demandProfile": {
+        "requestsPerUserPerDay": {
+          "value": "10",
+          "sourceRef": "Calculation - AI Tokenomics Sum!C12"
+        },
+        "inputTokensPerRequest": {
+          "value": "800",
+          "sourceRef": "Calculation - AI Tokenomics Sum!D6"
+        },
+        "outputTokensPerRequest": {
+          "value": "1200",
+          "sourceRef": "Calculation - AI Tokenomics Sum!E6"
+        },
+        "multiplier": {
+          "value": "1.1",
+          "sourceRef": "Calculation - AI Tokenomics Sum!C18"
+        },
+        "workingDaysPerMonth": {
+          "value": "22",
+          "sourceRef": "Calculation - AI Tokenomics Sum!C25"
+        }
+      },
+      "participationRates": {
+        "Y1": {
+          "value": "0.8",
+          "sourceRef": "Calculation - AI Tokenomics Sum!H47"
+        },
+        "Y2": {
+          "value": "0.8",
+          "sourceRef": "Calculation - AI Tokenomics Sum!H55"
+        },
+        "Y3": {
+          "value": "0.8",
+          "sourceRef": "Calculation - AI Tokenomics Sum!H63"
+        }
+      }
+    },
+    {
+      "id": "data-analysis",
+      "name": "데이터 분석",
+      "description": "데이터 요약, 표 분석, 문서 추출·스캔, 이미지 분석",
+      "requiredTier": {
+        "value": "balanced",
+        "sourceRef": "Calculation - AI Tokenomics Sum!C7",
+        "note": "워크북 표기 'Balance and Agentic'"
+      },
+      "dataRequirement": {
+        "value": "any",
+        "note": "워크북에 데이터 처리 조건이 없다"
+      },
+      "demandProfile": {
+        "requestsPerUserPerDay": {
+          "value": "7",
+          "sourceRef": "Calculation - AI Tokenomics Sum!C13"
+        },
+        "inputTokensPerRequest": {
+          "value": "4000",
+          "sourceRef": "Calculation - AI Tokenomics Sum!D7"
+        },
+        "outputTokensPerRequest": {
+          "value": "800",
+          "sourceRef": "Calculation - AI Tokenomics Sum!E7"
+        },
+        "multiplier": {
+          "value": "1.1",
+          "sourceRef": "Calculation - AI Tokenomics Sum!C19"
+        },
+        "workingDaysPerMonth": {
+          "value": "22",
+          "sourceRef": "Calculation - AI Tokenomics Sum!C26"
+        }
+      },
+      "participationRates": {
+        "Y1": {
+          "value": "0.5",
+          "sourceRef": "Calculation - AI Tokenomics Sum!H48"
+        },
+        "Y2": {
+          "value": "0.5",
+          "sourceRef": "Calculation - AI Tokenomics Sum!H56"
+        },
+        "Y3": {
+          "value": "0.5",
+          "sourceRef": "Calculation - AI Tokenomics Sum!H64"
+        }
+      }
+    },
+    {
+      "id": "research",
+      "name": "리서치·의사결정",
+      "description": "보고서 작성, 시장 조사, 브레인스토밍, 긴 추론, 여러 출처 종합",
+      "requiredTier": {
+        "value": "balanced",
+        "sourceRef": "Calculation - AI Tokenomics Sum!C8",
+        "note": "워크북 표기 'Balance and Agentic'"
+      },
+      "dataRequirement": {
+        "value": "any",
+        "note": "워크북에 데이터 처리 조건이 없다"
+      },
+      "demandProfile": {
+        "requestsPerUserPerDay": {
+          "value": "4",
+          "sourceRef": "Calculation - AI Tokenomics Sum!C14"
+        },
+        "inputTokensPerRequest": {
+          "value": "20000",
+          "sourceRef": "Calculation - AI Tokenomics Sum!D8"
+        },
+        "outputTokensPerRequest": {
+          "value": "5000",
+          "sourceRef": "Calculation - AI Tokenomics Sum!E8"
+        },
+        "multiplier": {
+          "value": "1.2",
+          "sourceRef": "Calculation - AI Tokenomics Sum!C20"
+        },
+        "workingDaysPerMonth": {
+          "value": "22",
+          "sourceRef": "Calculation - AI Tokenomics Sum!C27"
+        }
+      },
+      "participationRates": {
+        "Y1": {
+          "value": "0.3",
+          "sourceRef": "Calculation - AI Tokenomics Sum!H49"
+        },
+        "Y2": {
+          "value": "0.3",
+          "sourceRef": "Calculation - AI Tokenomics Sum!H57"
+        },
+        "Y3": {
+          "value": "0.3",
+          "sourceRef": "Calculation - AI Tokenomics Sum!H65"
+        }
+      }
+    },
+    {
+      "id": "agentic",
+      "name": "에이전트 자동화",
+      "description": "코드 생성·리뷰, 디버깅, 테스트 작성, 자율 워크플로, 다단계 에이전트 실행",
+      "requiredTier": {
+        "value": "flagship",
+        "sourceRef": "Calculation - AI Tokenomics Sum!C9",
+        "note": "워크북 표기 'Agentic'"
+      },
+      "dataRequirement": {
+        "value": "any",
+        "note": "워크북에 데이터 처리 조건이 없다"
+      },
+      "demandProfile": {
+        "requestsPerUserPerDay": {
+          "value": "2",
+          "sourceRef": "Calculation - AI Tokenomics Sum!C15"
+        },
+        "inputTokensPerRequest": {
+          "value": "75000",
+          "sourceRef": "Calculation - AI Tokenomics Sum!D9",
+          "note": "요청당 전체 토큰 100,000의 75%"
+        },
+        "outputTokensPerRequest": {
+          "value": "25000",
+          "sourceRef": "Calculation - AI Tokenomics Sum!E9",
+          "note": "요청당 전체 토큰 100,000의 25%"
+        },
+        "multiplier": {
+          "value": "1.2",
+          "sourceRef": "Calculation - AI Tokenomics Sum!C21"
+        },
+        "workingDaysPerMonth": {
+          "value": "22",
+          "sourceRef": "Calculation - AI Tokenomics Sum!C28"
+        }
+      },
+      "participationRates": {
+        "Y1": {
+          "value": "0.02",
+          "sourceRef": "Calculation - AI Tokenomics Sum!H50"
+        },
+        "Y2": {
+          "value": "0.03",
+          "sourceRef": "Calculation - AI Tokenomics Sum!H58"
+        },
+        "Y3": {
+          "value": "0.03",
+          "sourceRef": "Calculation - AI Tokenomics Sum!H66"
+        }
+      }
+    }
+  ],
+  "gpuSizing": {
+    "headroomFactor": {
+      "value": "1.2",
+      "sourceRef": "Infra TCO!AE36",
+      "note": "워크북 표기 'With 20% Buffer'"
+    },
+    "throughput": {
+      "value": "2000000000",
+      "source": "estimated",
+      "sourceRef": "Infra TCO!AD49",
+      "note": "A100 1개, 가동률 75% 가정. 측정 근거가 없다"
+    }
+  },
+  "deploymentOptions": [
+    {
+      "kind": "api",
+      "id": "closed-api-basic",
+      "name": "Closed API · Basic",
+      "model": "Claude Haiku 4.5",
+      "channel": "closed",
+      "qualityTier": "basic",
+      "dataEnvironment": "provider_managed",
+      "pricing": {
+        "inputPerMillion": "1",
+        "outputPerMillion": "5",
+        "sourceRef": "Infra TCO!D37:E37",
+        "note": "워크북 표기는 'OpenAI, Anthropic'이지만 비용은 Claude 단가로만 계산했다"
+      },
+      "recurringCosts": [],
+      "bundledComponents": ["facility", "maintenance"]
+    },
+    {
+      "kind": "api",
+      "id": "closed-api-balanced",
+      "name": "Closed API · Balanced",
+      "model": "Claude Sonnet 4.6",
+      "channel": "closed",
+      "qualityTier": "balanced",
+      "dataEnvironment": "provider_managed",
+      "pricing": {
+        "inputPerMillion": "3",
+        "outputPerMillion": "15",
+        "sourceRef": "Infra TCO!D38:E38",
+        "note": "워크북 표기는 'OpenAI, Anthropic'이지만 비용은 Claude 단가로만 계산했다"
+      },
+      "recurringCosts": [],
+      "bundledComponents": ["facility", "maintenance"]
+    },
+    {
+      "kind": "api",
+      "id": "closed-api-flagship",
+      "name": "Closed API · Flagship",
+      "model": "Claude Opus 4.8",
+      "channel": "closed",
+      "qualityTier": "flagship",
+      "dataEnvironment": "provider_managed",
+      "pricing": {
+        "inputPerMillion": "5",
+        "outputPerMillion": "25",
+        "sourceRef": "Infra TCO!D39:E39",
+        "note": "워크북 표기는 'OpenAI, Anthropic'이지만 비용은 Claude 단가로만 계산했다"
+      },
+      "recurringCosts": [],
+      "bundledComponents": ["facility", "maintenance"]
+    },
+    {
+      "kind": "api",
+      "id": "open-api-basic",
+      "name": "Open API · Basic",
+      "model": "Llama 3.1 8B, Nemotron 3 Nano, Mistral Small 4",
+      "channel": "open",
+      "qualityTier": "basic",
+      "dataEnvironment": "provider_managed",
+      "pricing": {
+        "inputPerMillion": "0.1",
+        "outputPerMillion": "0.2",
+        "sourceRef": "Infra TCO!H37:I37",
+        "note": "Calculation - AI Tokenomics Sum 시트(L34:M34)는 0.07/0.2다"
+      },
+      "recurringCosts": [],
+      "bundledComponents": ["facility", "maintenance"]
+    },
+    {
+      "kind": "api",
+      "id": "open-api-balanced",
+      "name": "Open API · Balanced",
+      "model": "Llama 4 Scout, Nemotron 3 Super, Mistral Large 3",
+      "channel": "open",
+      "qualityTier": "balanced",
+      "dataEnvironment": "provider_managed",
+      "pricing": {
+        "inputPerMillion": "0.3",
+        "outputPerMillion": "0.75",
+        "sourceRef": "Infra TCO!H38:I38",
+        "note": "Calculation - AI Tokenomics Sum 시트(L35:M35)는 0.25/0.75다"
+      },
+      "recurringCosts": [],
+      "bundledComponents": ["facility", "maintenance"]
+    },
+    {
+      "kind": "api",
+      "id": "open-api-flagship",
+      "name": "Open API · Flagship",
+      "model": "Llama 4 Maverick, Nemotron 3 Ultra, Mistral Medium 3.5",
+      "channel": "open",
+      "qualityTier": "flagship",
+      "dataEnvironment": "provider_managed",
+      "pricing": {
+        "inputPerMillion": "2.5",
+        "outputPerMillion": "5",
+        "sourceRef": "Infra TCO!H39:I39",
+        "note": "Calculation - AI Tokenomics Sum 시트(L36:M36)는 2.25/4다"
+      },
+      "recurringCosts": [],
+      "bundledComponents": ["facility", "maintenance"]
+    },
+    {
+      "kind": "gpu",
+      "id": "hyperscaler-a100",
+      "name": "Hyperscaler GPU · A100",
+      "model": "Nemotron 3 Super, Llama 4 Scout, Qwen3.6",
+      "hosting": "hyperscaler",
+      "hardware": "AWS p4de.24xlarge(A100 80GB 8개)",
+      "qualityTier": "balanced",
+      "dataEnvironment": "self_managed",
+      "gpusPerUnit": {
+        "value": "8",
+        "sourceRef": "Infra TCO!X36"
+      },
+      "acquisition": {
+        "kind": "rental",
+        "billingUnit": "gpu_hour",
+        "prices": [
+          {
+            "pricingCondition": "on_demand",
+            "pricePerUnit": "40.97",
+            "sourceRef": "Infra TCO!Y36",
+            "note": "인스턴스(GPU 8개) 시간당 단가"
+          }
+        ]
+      },
+      "recurringCosts": [],
+      "bundledComponents": ["facility", "maintenance"]
+    },
+    {
+      "kind": "gpu",
+      "id": "neocloud-a100",
+      "name": "NeoCloud GPU · A100",
+      "model": "Nemotron 3 Super, Llama 4 Scout, Qwen3.6",
+      "hosting": "neocloud",
+      "hardware": "CoreWeave A100 80GB SXM4",
+      "qualityTier": "balanced",
+      "dataEnvironment": "self_managed",
+      "gpusPerUnit": {
+        "value": "1",
+        "sourceRef": "Infra TCO!X51"
+      },
+      "acquisition": {
+        "kind": "rental",
+        "billingUnit": "gpu_hour",
+        "prices": [
+          {
+            "pricingCondition": "on_demand",
+            "pricePerGpu": "2.21",
+            "sourceRef": "Infra TCO!Y51"
+          },
+          {
+            "pricingCondition": "reserved_1_month",
+            "pricePerGpu": "1.66",
+            "sourceRef": "Infra TCO!Z51"
+          },
+          {
+            "pricingCondition": "reserved_1_year",
+            "pricePerGpu": "1.28",
+            "sourceRef": "Infra TCO!AA51"
+          }
+        ]
+      },
+      "recurringCosts": [],
+      "bundledComponents": ["facility", "maintenance"]
+    },
+    {
+      "kind": "gpu",
+      "id": "on-premise-a100",
+      "name": "On-premise GPU · A100",
+      "model": "Nemotron 3 Super, Llama 4 Scout, Qwen3.6",
+      "hosting": "on_premise",
+      "hardware": "NVIDIA A100 서버 4대(GPU 16개) 클러스터",
+      "qualityTier": "balanced",
+      "dataEnvironment": "self_managed",
+      "gpusPerUnit": {
+        "value": "16",
+        "sourceRef": "Infra TCO!P69"
+      },
+      "acquisition": {
+        "kind": "purchase",
+        "pricePerUnit": "232000",
+        "sourceRef": "Infra TCO!Q70",
+        "note": "예비 부품 25%를 포함한 금액은 290,000(V69)이다"
+      },
+      "recurringCosts": [
+        {
+          "component": "personnel",
+          "basis": "per_year",
+          "amount": "240000",
+          "sourceRef": "Infra TCO!V72",
+          "note": "2·3년차 250,000·260,000(W72:X72)을 1년차 값으로 단순화했다"
+        },
+        {
+          "component": "software",
+          "basis": "per_year",
+          "amount": "30000",
+          "sourceRef": "Infra TCO!V71"
+        },
+        {
+          "component": "facility",
+          "basis": "per_year",
+          "amount": "79000",
+          "sourceRef": "Infra TCO!V70",
+          "note": "2·3년차 64,000(W70:X70)을 1년차 값으로 단순화했다"
+        },
+        {
+          "component": "maintenance",
+          "basis": "per_year",
+          "amount": "15000",
+          "sourceRef": "Infra TCO!W73",
+          "note": "1년차는 없고 3년차는 20,000(X73)이다"
+        }
+      ],
+      "bundledComponents": []
+    }
+  ],
+  "defaults": {
+    "pricingCondition": "reserved_1_year",
+    "selection": {
+      "productivity": "open-api-basic",
+      "data-analysis": "open-api-balanced",
+      "research": "neocloud-a100",
+      "agentic": "open-api-flagship"
+    },
+    "baselineSelection": {
+      "productivity": "closed-api-basic",
+      "data-analysis": "closed-api-balanced",
+      "research": "closed-api-balanced",
+      "agentic": "closed-api-flagship"
+    },
+    "crossover": {
+      "selfHostOptionId": "neocloud-a100",
+      "minMonthlyTokens": "1000000000",
+      "maxMonthlyTokens": "300000000000",
+      "chartPoints": 41,
+      "thresholdStep": "100000000",
+      "maxThroughput": "100000000000",
+      "operatingCosts": [
+        {
+          "component": "personnel",
+          "basis": "per_year",
+          "amount": "240000",
+          "sourceRef": "Infra TCO!V72",
+          "note": "On-premise 1년차 ML 인프라·DevOps 인력비"
+        },
+        {
+          "component": "software",
+          "basis": "per_year",
+          "amount": "30000",
+          "sourceRef": "Infra TCO!V71",
+          "note": "On-premise 1년차 오케스트레이션·모니터링 소프트웨어비"
+        }
+      ]
+    }
+  },
+  "assumptionRanges": [
+    {
+      "assumptionId": "gpu-throughput",
+      "label": "GPU당 월 처리량",
+      "note": "워크북 가정 2.0B(A100, 가동률 75%)는 측정 근거가 없다. 절반과 두 배를 확인한다.",
+      "sourceRef": "Infra TCO!AD49",
+      "low": {
+        "kind": "throughput_multiplier",
+        "factor": "0.5"
+      },
+      "high": {
+        "kind": "throughput_multiplier",
+        "factor": "2"
+      }
+    },
+    {
+      "assumptionId": "agentic-tokens",
+      "label": "에이전트 업무의 요청당 토큰",
+      "note": "요청당 토큰이 Calculation - AI Tokenomics Sum 시트(F9)는 100,000이고 Calculation - AI Source Model 시트(F13)는 1,000,000으로 10배 다르다.",
+      "sourceRef": "Calculation - AI Source Model!D13:E13",
+      "low": {
+        "kind": "workload_tokens",
+        "workloadId": "agentic",
+        "inputTokensPerRequest": "75000",
+        "outputTokensPerRequest": "25000"
+      },
+      "high": {
+        "kind": "workload_tokens",
+        "workloadId": "agentic",
+        "inputTokensPerRequest": "750000",
+        "outputTokensPerRequest": "250000"
+      }
+    },
+    {
+      "assumptionId": "employee-growth",
+      "label": "직원 수",
+      "note": "직원 수는 3년 동안 6,000명에서 90,000명으로 15배 증가하는 가정이다. 절반과 1.5배를 확인한다.",
+      "sourceRef": "Tokenomics Summary!C6:C8",
+      "low": {
+        "kind": "employees_multiplier",
+        "factor": "0.5"
+      },
+      "high": {
+        "kind": "employees_multiplier",
+        "factor": "1.5"
+      }
+    },
+    {
+      "assumptionId": "participation",
+      "label": "업무별 참여율",
+      "note": "참여율은 근거가 없는 워크북 가정이다. 20% 낮거나 높은 경우를 확인하며, 참여율은 100%를 넘지 않는다.",
+      "sourceRef": "Calculation - AI Tokenomics Sum!H47:H66",
+      "low": {
+        "kind": "participation_multiplier",
+        "factor": "0.8"
+      },
+      "high": {
+        "kind": "participation_multiplier",
+        "factor": "1.2"
+      }
+    }
+  ],
+  "knownIssues": [
+    {
+      "id": "open-api-price-conflict",
+      "title": "Open API 단가가 시트마다 다르다",
+      "detail": "Infra TCO 시트는 백만 토큰당 입력·출력 단가를 0.1/0.2, 0.3/0.75, 2.5/5로 기록하고 Calculation - AI Tokenomics Sum 시트는 0.07/0.2, 0.25/0.75, 2.25/4로 기록한다. 이 릴리스는 Infra TCO 시트의 값을 사용한다.",
+      "refs": ["Infra TCO!H37:I39", "Calculation - AI Tokenomics Sum!L34:M36"]
+    },
+    {
+      "id": "agentic-tokens-conflict",
+      "title": "에이전트 업무의 요청당 토큰이 시트마다 다르다",
+      "detail": "Calculation - AI Tokenomics Sum 시트는 100,000 토큰, Calculation - AI Source Model 시트는 1,000,000 토큰을 사용한다. 이 릴리스는 100,000을 기본값으로 사용하고 민감도 분석에서 1,000,000을 확인한다.",
+      "refs": ["Calculation - AI Tokenomics Sum!F9", "Calculation - AI Source Model!F13"]
+    },
+    {
+      "id": "hyperscaler-reserved-price-missing",
+      "title": "하이퍼스케일러의 예약 단가가 없다",
+      "detail": "워크북에는 AWS p4de.24xlarge의 온디맨드 단가만 있다. 예약 단가 조건을 선택하면 하이퍼스케일러 GPU 비용은 미산정이다.",
+      "refs": ["Infra TCO!Y36"]
+    },
+    {
+      "id": "rental-other-costs-excluded",
+      "title": "GPU 임대의 기타 비용을 제외했다",
+      "detail": "Infra TCO 시트의 'Other Cost Per Month'(AWS 인스턴스당 $80, CoreWeave $1)는 항목 구성이 없고, NeoCloud 계산식이 월 단가에 연간 시간 수를 곱한다. 이 릴리스는 기타 비용을 포함하지 않는다.",
+      "refs": ["Infra TCO!Z36", "Infra TCO!AB51", "Infra TCO!R54"]
+    },
+    {
+      "id": "on-premise-yearly-costs-simplified",
+      "title": "On-premise 반복 비용을 연간 고정값으로 단순화했다",
+      "detail": "워크북의 인력비는 연 240,000·250,000·260,000, 공간·전력비는 79,000·64,000·64,000, 유지보수비는 1년차 없음·15,000·20,000이다. 계산 엔진은 기간마다 같은 금액을 적용하므로 이 릴리스는 인력비·소프트웨어비·공간·전력비에 1년차 값을, 유지보수비에 2년차 값을 사용한다.",
+      "refs": ["Infra TCO!V70:X73"]
+    },
+    {
+      "id": "workload-tier-mapping",
+      "title": "업무별 필요 등급 표기를 품질 등급으로 옮겼다",
+      "detail": "워크북 표기 'All'은 Basic, 'Balance and Agentic'은 Balanced, 'Agentic'은 Flagship으로 옮겼다.",
+      "refs": ["Calculation - AI Tokenomics Sum!C6:C9"]
+    }
+  ]
+}

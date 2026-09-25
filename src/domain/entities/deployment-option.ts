@@ -88,18 +88,25 @@ export type RentalPricingCondition = (typeof RENTAL_PRICING_CONDITIONS)[number]
 export const GPU_BILLING_UNITS = Object.freeze(['gpu_hour', 'gpu_month'] as const)
 export type GpuBillingUnit = (typeof GPU_BILLING_UNITS)[number]
 
-export interface GpuRental {
-  readonly kind: 'rental'
-  readonly pricingCondition: RentalPricingCondition
-  readonly pricePerGpu: Decimal
-  readonly billingUnit: GpuBillingUnit
+/**
+ * GPU 단가는 GPU 1개의 단가(pricePerGpu)나 임대·구매 단위 1개의 단가(pricePerUnit) 중 하나로 지정한다.
+ * 예를 들어 8-GPU 인스턴스의 시간당 단가는 pricePerUnit이다. 단가를 확인하지 못했으면 둘 다 비워 두고,
+ * GPU 비용을 미산정으로 처리한다.
+ */
+interface GpuPrice {
+  readonly pricePerGpu?: Decimal
+  readonly pricePerUnit?: Decimal
   readonly sourceRef?: string
 }
 
-export interface GpuPurchase {
+export interface GpuRental extends GpuPrice {
+  readonly kind: 'rental'
+  readonly pricingCondition: RentalPricingCondition
+  readonly billingUnit: GpuBillingUnit
+}
+
+export interface GpuPurchase extends GpuPrice {
   readonly kind: 'purchase'
-  readonly pricePerGpu: Decimal
-  readonly sourceRef?: string
 }
 
 interface DeploymentOptionBase {
@@ -193,7 +200,15 @@ export function validateGpuCapacity(capacity: GpuCapacity): void {
 
 function validateAcquisition(acquisition: GpuRental | GpuPurchase): void {
   requireOneOf(acquisition.kind, ['rental', 'purchase'], 'acquisition')
-  requireNonNegative(acquisition.pricePerGpu, 'pricePerGpu')
+  if (acquisition.pricePerGpu !== undefined) {
+    requireNonNegative(acquisition.pricePerGpu, 'pricePerGpu')
+  }
+  if (acquisition.pricePerUnit !== undefined) {
+    requireNonNegative(acquisition.pricePerUnit, 'pricePerUnit')
+    if (acquisition.pricePerGpu !== undefined) {
+      throw new InvalidInputError('pricePerUnit', 'GPU 단가와 단위 단가를 함께 지정할 수 없다.')
+    }
+  }
   if (acquisition.kind === 'rental') {
     requireOneOf(acquisition.pricingCondition, RENTAL_PRICING_CONDITIONS, 'pricingCondition')
     requireOneOf(acquisition.billingUnit, GPU_BILLING_UNITS, 'billingUnit')

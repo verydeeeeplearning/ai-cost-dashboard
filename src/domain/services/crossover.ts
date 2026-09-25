@@ -10,6 +10,7 @@ import {
   requireNonNegative,
   requirePositive,
 } from '@/domain/shared/input-guards'
+import { firstIntegerWhere } from '@/domain/shared/integer-search'
 import { mergeMissingReasons, type MissingReason } from '@/domain/shared/missing-reasons'
 import { SEARCH_REASON_CODES, type SearchReasonCode } from '@/domain/shared/reason-codes'
 import { sumCosts, type CostValue, type UnknownCost } from '@/domain/value-objects/cost-value'
@@ -77,7 +78,6 @@ export type ThroughputThresholdResult = ThroughputThresholdFound | SearchNotFoun
 const ONE_MONTH = Decimal.ONE
 const MONTHLY_PERIOD_ID = 'month'
 const MONTHLY_USAGE_KEY = 'monthly-usage'
-const TWO = Decimal.fromInteger(2)
 
 /**
  * 월 토큰 사용량에서 두 배포 방식의 1개월 비용을 계산 엔진으로 구한다.
@@ -146,18 +146,19 @@ export function findThroughputThreshold(
   requirePositive(input.monthlyTokens, 'monthlyTokens')
   requirePositive(input.step, 'step')
   requireAtLeast(input.maxThroughput, input.step, 'maxThroughput')
-  const api = apiMonthlyCost(input, input.monthlyTokens)
-  if (api.status === 'unknown') {
-    return unknownResult(api)
+  const selfHostAt = (tokensPerGpuPerMonth: Decimal) =>
+    selfHostMonthlyCost(withThroughput(input.selfHost, tokensPerGpuPerMonth), input.monthlyTokens)
+  // 탐색 중에는 처리량만 바뀌므로, 처리량 하나로 계산한 비용이 미산정이면 모든 처리량에서 미산정이다.
+  const missing = missingReasonOf({
+    api: apiMonthlyCost(input, input.monthlyTokens),
+    selfHost: selfHostAt(input.step),
+  })
+  if (missing !== undefined) {
+    return unknownResult(missing)
   }
-  const apiCost = amountOf(api)
+  const apiCost = amountOf(apiMonthlyCost(input, input.monthlyTokens))
   const selfHostCostAt = (tokensPerGpuPerMonth: Decimal) =>
-    amountOf(
-      selfHostMonthlyCost(
-        withThroughput(input.selfHost, tokensPerGpuPerMonth),
-        input.monthlyTokens,
-      ),
-    )
+    amountOf(selfHostAt(tokensPerGpuPerMonth))
   const stepCount = firstIntegerWhere(
     Decimal.ONE,
     stepCountWithin(input.maxThroughput, input.step),
@@ -212,7 +213,11 @@ function validateModel(model: MonthlyCostModel): void {
       `통화가 다른 대안은 환산 없이 비교할 수 없다: ${model.api.currency}, ${model.selfHost.currency}`,
     )
   }
-  if (model.selfHost.acquisition.kind !== 'rental') {
+  requireRental(model.selfHost)
+}
+
+function requireRental(option: GpuDeploymentOption): void {
+  if (option.acquisition.kind !== 'rental') {
     throw new InvalidInputError(
       'acquisition',
       'GPU 구매 대안은 구매한 기간에 비용이 몰리므로 월 비용 전환 지점 분석을 지원하지 않는다.',
@@ -226,6 +231,16 @@ function apiMonthlyCost(model: MonthlyCostModel, monthlyTokens: Decimal): CostVa
     volume: splitTokenVolume(monthlyTokens, model.inputShare),
   }
   return calculateApiOptionCost(model.api, [usage], ONE_MONTH).total
+}
+
+/** GPU 임대 대안의 1개월 비용을 계산 엔진으로 구한다. 월 사용량이 0이면 고정비만 남는다. */
+export function selfHostMonthlyCostAt(
+  option: GpuDeploymentOption,
+  monthlyTokens: Decimal,
+): CostValue {
+  requireRental(option)
+  requireNonNegative(monthlyTokens, 'monthlyTokens')
+  return selfHostMonthlyCost(option, monthlyTokens)
 }
 
 function selfHostMonthlyCost(option: GpuDeploymentOption, monthlyTokens: Decimal): CostValue {
@@ -260,31 +275,6 @@ function amountOf(cost: CostValue): Money {
     throw new InvalidArgumentError(`탐색 중에 산정하지 못한 비용이 있다: ${cost.reasonCode}`)
   }
   return cost.value
-}
-
-/**
- * 조건을 만족하는 가장 작은 정수를 이진 탐색으로 찾는다. 조건은 구간 안에서 거짓에서 참으로 한 번만
- * 바뀌어야 한다. 구간이 비었거나 상한에서도 조건을 만족하지 않으면 값이 없다.
- */
-function firstIntegerWhere(
-  lower: Decimal,
-  upper: Decimal,
-  satisfies: (value: Decimal) => boolean,
-): Decimal | undefined {
-  if (lower.compare(upper) > 0 || !satisfies(upper)) {
-    return undefined
-  }
-  let low = lower
-  let high = upper
-  while (low.compare(high) < 0) {
-    const middle = low.plus(high).dividedBy(TWO).floor()
-    if (satisfies(middle)) {
-      high = middle
-    } else {
-      low = middle.plus(Decimal.ONE)
-    }
-  }
-  return high
 }
 
 function unknownResult(reason: MissingReason): SearchUnknown {

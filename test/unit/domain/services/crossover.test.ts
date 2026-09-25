@@ -308,6 +308,37 @@ describe('findThroughputThreshold', () => {
     })
   })
 
+  it('GPU 단가가 없으면 임계값은 미산정이다', () => {
+    // Arrange
+    const unpriced = createGpuOption({
+      ...neocloud('2'),
+      acquisition: { kind: 'rental', pricingCondition: 'on_demand', billingUnit: 'gpu_hour' },
+    })
+
+    // Act & Assert
+    expect(findThroughputThreshold(thresholdInput({ selfHost: unpriced }))).toEqual({
+      status: 'unknown',
+      reasonCode: 'MISSING_PRICE',
+      missingFields: ['pricePerGpu'],
+    })
+  })
+
+  it('API 단가와 GPU 단가가 모두 없으면 누락 필드를 모두 반환한다', () => {
+    // Arrange
+    const api = createApiOption(apiOptionProps({ pricing: { outputPerMillion: d('0.75') } }))
+    const unpriced = createGpuOption({
+      ...neocloud('2'),
+      acquisition: { kind: 'rental', pricingCondition: 'on_demand', billingUnit: 'gpu_hour' },
+    })
+
+    // Act & Assert
+    expect(findThroughputThreshold(thresholdInput({ api, selfHost: unpriced }))).toEqual({
+      status: 'unknown',
+      reasonCode: 'MISSING_PRICE',
+      missingFields: ['inputPrice', 'pricePerGpu'],
+    })
+  })
+
   it.each<[string, Partial<ThroughputThresholdInput>]>([
     ['monthlyTokens', { monthlyTokens: d('0') }],
     ['step', { step: d('0') }],

@@ -1,0 +1,142 @@
+import type { EvidenceDto } from '@/application/dtos/common'
+import type { CellPeriodCostDto, MixCellDto, MixViewDto } from '@/application/dtos/mix-view'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { Result } from '@/application/errors'
+import { deepFreeze } from '@/application/mappers/deep-freeze'
+import { toCostValueDto, toEvidenceDto, toRatioDto } from '@/application/mappers/domain-dto'
+import { toComparabilityDto, toMixTotalsDto } from '@/application/mappers/mix-dto'
+import {
+  comparabilityOf,
+  evaluateMix,
+  workloadCumulative,
+  type MixEvaluation,
+} from '@/application/scenario/mix-evaluation'
+import {
+  prepareScenario,
+  runUseCase,
+  type PreparedScenario,
+  type ScenarioDependencies,
+} from '@/application/scenario/prepare-scenario'
+import type { ScenarioModel } from '@/application/scenario/scenario-model'
+import type { DeploymentOption } from '@/domain/entities/deployment-option'
+import type { Workload } from '@/domain/entities/workload'
+import { evaluateEligibility } from '@/domain/policies/eligibility'
+import { compareWithBaseline } from '@/domain/services/baseline-comparison'
+import type { MixPeriodResult } from '@/domain/services/mix'
+import { COST_COMPONENTS } from '@/domain/value-objects/cost-boundary'
+
+/**
+ * 업무별 조합 화면의 데이터를 만든다. 선택 조합과 기준안의 기간별 합계, 누적 금액, 차이를 계산하고,
+ * 칸마다 그 칸을 선택했을 때의 업무 배분 금액과 조합 합계의 변화를 계산 엔진으로 계산한다.
+ */
+export class BuildDeploymentMix {
+  constructor(private readonly dependencies: ScenarioDependencies) {}
+
+  execute(input: ScenarioInput): Promise<Result<MixViewDto>> {
+    return runUseCase(async () => buildMixView(await prepareScenario(input, this.dependencies)))
+  }
+}
+
+function buildMixView({ model, record }: PreparedScenario): MixViewDto {
+  const { selection, baselineSelection } = model.input
+  const selected = evaluateMix(model, selection)
+  const baseline = evaluateMix(model, baselineSelection)
+  const comparison = compareWithBaseline(selected.cumulative, baseline.cumulative)
+  return deepFreeze({
+    record,
+    cells: model.workloads.flatMap((workload) =>
+      model.options.map((option) => mixCell(model, selected, workload, option)),
+    ),
+    selected: toMixTotalsDto(selected),
+    baseline: toMixTotalsDto(baseline),
+    difference: toCostValueDto(comparison.difference),
+    changeRate: toRatioDto(comparison.changeRate),
+    comparability: toComparabilityDto(
+      comparabilityOf(model, [selection, baselineSelection], record.inputHash),
+    ),
+  })
+}
+
+function mixCell(
+  model: ScenarioModel,
+  selected: MixEvaluation,
+  workload: Workload,
+  option: DeploymentOption,
+): MixCellDto {
+  const eligibility = evaluateEligibility(workload, option)
+  const isSelected = model.input.selection[workload.id] === option.id
+  const cell = {
+    workloadId: workload.id,
+    optionId: option.id,
+    eligible: eligibility.eligible,
+    violations: eligibility.eligible
+      ? []
+      : eligibility.violations.map(({ code, required, offered }) => ({ code, required, offered })),
+    selected: isSelected,
+    baseline: model.input.baselineSelection[workload.id] === option.id,
+  }
+  if (!eligibility.eligible) {
+    return cell
+  }
+  const candidate = isSelected
+    ? selected
+    : evaluateMix(model, { ...model.input.selection, [workload.id]: option.id })
+  return {
+    ...cell,
+    periods: candidate.result.periods.flatMap((period) => cellPeriods(model, period, workload.id)),
+    cumulative: toCostValueDto(workloadCumulative(candidate.result, workload.id)),
+    totalIfSelected: toCostValueDto(candidate.cumulative),
+    deltaIfSelected: toCostValueDto(
+      compareWithBaseline(candidate.cumulative, selected.cumulative).difference,
+    ),
+  }
+}
+
+function cellPeriods(
+  model: ScenarioModel,
+  period: MixPeriodResult,
+  workloadId: string,
+): CellPeriodCostDto[] {
+  return period.workloads
+    .filter((item) => item.workloadId === workloadId)
+    .map((item) => ({
+      periodId: period.periodId,
+      cost: toCostValueDto(item.cost),
+      evidence: [
+        ...model.demands
+          .filter(
+            (demand) => demand.workloadId === workloadId && demand.periodId === period.periodId,
+          )
+          .map((demand) => toEvidenceDto(demand.result.evidence)),
+        ...period.options
+          .filter((option) => option.optionId === item.optionId)
+          .flatMap((option) => optionEvidence(option, workloadId)),
+      ],
+    }))
+}
+
+/**
+ * 업무 배분 금액의 근거를 계산 순서대로 나열한다. 업무별 직접 비용(API 토큰 비용), GPU 수, 공유 비용의
+ * 요소별 금액, 공유 비용의 업무별 배분 순서다. 공유 비용이 없는 대안은 배분 근거가 없다.
+ */
+function optionEvidence(
+  option: MixPeriodResult['options'][number],
+  workloadId: string,
+): EvidenceDto[] {
+  const direct = option.directCosts
+    .filter((cost) => cost.workloadId === workloadId)
+    .map(({ calculation }) => toEvidenceDto(calculation.evidence))
+  if (option.sharedCost.status === 'not_applicable') {
+    return direct
+  }
+  const { selfHostPeriod } = option
+  return [
+    ...direct,
+    ...(selfHostPeriod === undefined ? [] : [toEvidenceDto(selfHostPeriod.sizing.evidence)]),
+    ...COST_COMPONENTS.flatMap((component) => {
+      const calculation = option.sharedComponents[component]
+      return calculation === undefined ? [] : [toEvidenceDto(calculation.evidence)]
+    }),
+    toEvidenceDto(option.allocation.evidence),
+  ]
+}

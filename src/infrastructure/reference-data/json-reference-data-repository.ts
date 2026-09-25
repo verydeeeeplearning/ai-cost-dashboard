@@ -1,0 +1,641 @@
+import { ApplicationError, type FieldIssue } from '@/application/errors'
+import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
+import type {
+  AssumptionAdjustment,
+  DeploymentOptionTemplate,
+  RecurringCostTemplate,
+  ReferenceRelease,
+  ReleaseSummary,
+  SourcedValue,
+} from '@/application/reference-data/reference-release'
+import { Decimal } from '@/domain/value-objects/decimal'
+import { meetsQualityTier } from '@/domain/value-objects/quality-tier'
+import { releaseDocumentSchema, type ReleaseDocument } from './schema'
+
+type Document = ReleaseDocument
+type OptionDocument = Document['deploymentOptions'][number]
+type PriceDocument = {
+  readonly pricePerGpu?: string | undefined
+  readonly pricePerUnit?: string | undefined
+  readonly sourceRef?: string | undefined
+}
+
+/**
+ * 기준정보 릴리스 JSON을 검증하고 계산에 사용하는 형식으로 변환한다.
+ * 형식이나 규칙을 위반하면 모든 위반 항목의 경로를 담은 REFERENCE_DATA_INVALID 오류를 던진다.
+ */
+export function parseReferenceRelease(raw: unknown): ReferenceRelease {
+  const parsed = releaseDocumentSchema.safeParse(raw)
+  if (!parsed.success) {
+    throw invalidData(
+      parsed.error.issues.map((issue) => ({
+        path: issue.path.join('.'),
+        code: issue.code,
+        message: issue.message,
+      })),
+    )
+  }
+  const issues = ruleIssues(parsed.data)
+  if (issues.length > 0) {
+    throw invalidData(issues)
+  }
+  return toReferenceRelease(parsed.data)
+}
+
+/** 저장소에 포함한 JSON 릴리스를 제공한다. 생성할 때 모든 릴리스를 검증한다. */
+export class JsonReferenceDataRepository implements ReferenceDataRepository {
+  private readonly releases: ReadonlyMap<string, ReferenceRelease>
+  private readonly defaultReleaseId: string
+
+  constructor(documents: readonly unknown[], defaultReleaseId: string) {
+    const releases = new Map<string, ReferenceRelease>()
+    for (const document of documents) {
+      const release = parseReferenceRelease(document)
+      if (releases.has(release.releaseId)) {
+        throw invalidData([
+          issue('releaseId', 'DUPLICATE', `같은 릴리스 ID가 두 번 있다: ${release.releaseId}`),
+        ])
+      }
+      releases.set(release.releaseId, release)
+    }
+    if (!releases.has(defaultReleaseId)) {
+      throw new ApplicationError('RELEASE_NOT_FOUND', `기본 릴리스가 없다: ${defaultReleaseId}`)
+    }
+    this.releases = releases
+    this.defaultReleaseId = defaultReleaseId
+  }
+
+  async getRelease(releaseId: string): Promise<ReferenceRelease> {
+    const release = this.releases.get(releaseId)
+    if (release === undefined) {
+      throw new ApplicationError('RELEASE_NOT_FOUND', `기준정보 릴리스가 없다: ${releaseId}`)
+    }
+    return release
+  }
+
+  async listReleases(): Promise<readonly ReleaseSummary[]> {
+    return Object.freeze(
+      [...this.releases.values()].map(({ releaseId, title, priceAsOf }) =>
+        Object.freeze({ releaseId, title, priceAsOf }),
+      ),
+    )
+  }
+
+  async getDefaultReleaseId(): Promise<string> {
+    return this.defaultReleaseId
+  }
+}
+
+function invalidData(issues: readonly FieldIssue[]): ApplicationError {
+  return new ApplicationError(
+    'REFERENCE_DATA_INVALID',
+    '기준정보 릴리스 형식이 잘못되었다.',
+    issues,
+  )
+}
+
+function issue(path: string, code: string, message: string): FieldIssue {
+  return { path, code, message }
+}
+
+// 교차 항목 규칙
+
+function ruleIssues(document: Document): FieldIssue[] {
+  return [
+    ...duplicateIssues(
+      document.periods.map(({ periodId }) => periodId),
+      (index) => `periods.${index}.periodId`,
+    ),
+    ...document.periods.flatMap(({ months }, index) =>
+      isZero(months.value)
+        ? [issue(`periods.${index}.months.value`, 'OUT_OF_RANGE', '개월 수는 0보다 커야 한다')]
+        : [],
+    ),
+    ...duplicateIssues(
+      document.workloads.map(({ id }) => id),
+      (index) => `workloads.${index}.id`,
+    ),
+    ...document.workloads.flatMap((workload, index) => workloadIssues(document, workload, index)),
+    ...gpuSizingIssues(document),
+    ...duplicateIssues(
+      document.deploymentOptions.map(({ id }) => id),
+      (index) => `deploymentOptions.${index}.id`,
+    ),
+    ...document.deploymentOptions.flatMap((option, index) => optionIssues(option, index)),
+    ...selectionIssues(document, 'selection'),
+    ...selectionIssues(document, 'baselineSelection'),
+    ...crossoverIssues(document),
+    ...assumptionIssues(document),
+  ]
+}
+
+function workloadIssues(
+  document: Document,
+  workload: Document['workloads'][number],
+  index: number,
+): FieldIssue[] {
+  const base = `workloads.${index}`
+  const periodIds = document.periods.map(({ periodId }) => periodId)
+  const { multiplier, workingDaysPerMonth } = workload.demandProfile
+  return [
+    ...periodIds.flatMap((periodId) => {
+      const rate = workload.participationRates[periodId]
+      if (rate === undefined) {
+        return [issue(`${base}.participationRates.${periodId}`, 'MISSING', '기간의 참여율이 없다')]
+      }
+      return Decimal.parse(rate.value).compare(Decimal.ONE) > 0
+        ? [
+            issue(
+              `${base}.participationRates.${periodId}.value`,
+              'OUT_OF_RANGE',
+              '참여율은 1 이하여야 한다',
+            ),
+          ]
+        : []
+    }),
+    ...Object.keys(workload.participationRates)
+      .filter((periodId) => !periodIds.includes(periodId))
+      .map((periodId) =>
+        issue(`${base}.participationRates.${periodId}`, 'UNKNOWN_PERIOD', '정의되지 않은 기간이다'),
+      ),
+    ...(isZero(multiplier.value)
+      ? [issue(`${base}.demandProfile.multiplier.value`, 'OUT_OF_RANGE', '배수는 0보다 커야 한다')]
+      : []),
+    ...(Decimal.parse(workingDaysPerMonth.value).compare(Decimal.fromInteger(31)) > 0
+      ? [
+          issue(
+            `${base}.demandProfile.workingDaysPerMonth.value`,
+            'OUT_OF_RANGE',
+            '월 사용일은 31일 이하여야 한다',
+          ),
+        ]
+      : []),
+  ]
+}
+
+function gpuSizingIssues(document: Document): FieldIssue[] {
+  const { headroomFactor, throughput } = document.gpuSizing
+  return [
+    ...(Decimal.parse(headroomFactor.value).compare(Decimal.ONE) < 0
+      ? [issue('gpuSizing.headroomFactor.value', 'OUT_OF_RANGE', '여유율은 1 이상이어야 한다')]
+      : []),
+    ...(isZero(throughput.value)
+      ? [issue('gpuSizing.throughput.value', 'OUT_OF_RANGE', '처리량은 0보다 커야 한다')]
+      : []),
+  ]
+}
+
+function optionIssues(option: OptionDocument, index: number): FieldIssue[] {
+  const base = `deploymentOptions.${index}`
+  return [...recurringCostIssues(option, base), ...priceRuleIssues(option, base)]
+}
+
+/**
+ * 반복 비용 규칙이다. 같은 비용 요소를 두 번 지정할 수 없고, API 대안은 GPU 수 기준 금액을 사용할 수 없으며,
+ * 반복 비용으로 산정하는 요소를 가격 포함 요소로 함께 지정할 수 없다.
+ */
+function recurringCostIssues(option: OptionDocument, base: string): FieldIssue[] {
+  const components = option.recurringCosts.map(({ component }) => component)
+  return [
+    ...duplicateIssues(components, (index) => `${base}.recurringCosts.${index}.component`),
+    ...option.recurringCosts.flatMap(({ basis }, index) =>
+      option.kind === 'api' && basis === 'per_gpu_month'
+        ? [
+            issue(
+              `${base}.recurringCosts.${index}.basis`,
+              'UNSUPPORTED_BASIS',
+              'API 대안은 GPU 수 기준 반복 비용을 사용할 수 없다',
+            ),
+          ]
+        : [],
+    ),
+    ...option.bundledComponents.flatMap((component, index) =>
+      components.includes(component)
+        ? [
+            issue(
+              `${base}.bundledComponents.${index}`,
+              'CONFLICTING_COMPONENT',
+              '반복 비용으로 산정하는 요소를 가격 포함 요소로 지정할 수 없다',
+            ),
+          ]
+        : [],
+    ),
+  ]
+}
+
+function priceRuleIssues(option: OptionDocument, base: string): FieldIssue[] {
+  if (option.kind === 'api') {
+    const { inputPerMillion, outputPerMillion, sourceRef } = option.pricing
+    return [inputPerMillion, outputPerMillion].some(
+      (price) => price !== undefined && isZero(price),
+    ) && sourceRef === undefined
+      ? [zeroPriceIssue(`${base}.pricing`)]
+      : []
+  }
+  const gpusPerUnit = Decimal.parse(option.gpusPerUnit.value)
+  const unitIssues =
+    gpusPerUnit.isZero() || !gpusPerUnit.isInteger()
+      ? [issue(`${base}.gpusPerUnit.value`, 'OUT_OF_RANGE', '단위 GPU 수는 양의 정수여야 한다')]
+      : []
+  const { acquisition } = option
+  if (acquisition.kind === 'purchase') {
+    return [...unitIssues, ...priceIssues(acquisition, `${base}.acquisition`)]
+  }
+  return [
+    ...unitIssues,
+    ...acquisition.prices.flatMap((price, priceIndex) => {
+      const path = `${base}.acquisition.prices.${priceIndex}`
+      const duplicate = acquisition.prices
+        .slice(0, priceIndex)
+        .some((earlier) => earlier.pricingCondition === price.pricingCondition)
+      return duplicate
+        ? [issue(path, 'DUPLICATE_PRICING_CONDITION', '같은 단가 조건의 단가가 이미 있다')]
+        : priceIssues(price, path)
+    }),
+  ]
+}
+
+/** 단가는 GPU 단가와 단위 단가 중 정확히 하나로 지정하고, 0원 단가에는 근거가 있어야 한다. */
+function priceIssues(price: PriceDocument, path: string): FieldIssue[] {
+  const values = [price.pricePerGpu, price.pricePerUnit].filter(
+    (value): value is string => value !== undefined,
+  )
+  if (values.length !== 1) {
+    return [issue(path, 'PRICE_BASIS', 'GPU 단가와 단위 단가 중 정확히 하나를 지정해야 한다')]
+  }
+  return values.some(isZero) && price.sourceRef === undefined ? [zeroPriceIssue(path)] : []
+}
+
+function zeroPriceIssue(path: string): FieldIssue {
+  return issue(path, 'ZERO_PRICE_WITHOUT_SOURCE', '0원 단가에는 근거(sourceRef)가 있어야 한다')
+}
+
+function selectionIssues(document: Document, key: 'selection' | 'baselineSelection') {
+  const selection = document.defaults[key]
+  const workloadIds = document.workloads.map(({ id }) => id)
+  return [
+    ...document.workloads.flatMap((workload) => {
+      const path = `defaults.${key}.${workload.id}`
+      const optionId = selection[workload.id]
+      if (optionId === undefined) {
+        return [issue(path, 'MISSING', '업무의 기본 선택이 없다')]
+      }
+      const option = document.deploymentOptions.find(({ id }) => id === optionId)
+      if (option === undefined) {
+        return [issue(path, 'UNKNOWN_OPTION', '정의되지 않은 대안이다')]
+      }
+      return meetsWorkloadConditions(workload, option)
+        ? []
+        : [issue(path, 'INELIGIBLE_OPTION', '업무 조건을 충족하지 않는 대안이다')]
+    }),
+    ...Object.keys(selection)
+      .filter((workloadId) => !workloadIds.includes(workloadId))
+      .map((workloadId) =>
+        issue(`defaults.${key}.${workloadId}`, 'UNKNOWN_WORKLOAD', '정의되지 않은 업무다'),
+      ),
+  ]
+}
+
+/** 대안이 업무의 요구 품질 등급과 데이터 처리 조건을 충족하는지 확인한다. */
+function meetsWorkloadConditions(
+  workload: Document['workloads'][number],
+  option: OptionDocument,
+): boolean {
+  const tierMet = meetsQualityTier(option.qualityTier, workload.requiredTier.value)
+  const dataMet =
+    workload.dataRequirement.value !== 'self_managed_only' ||
+    option.dataEnvironment === 'self_managed'
+  return tierMet && dataMet
+}
+
+function crossoverIssues(document: Document): FieldIssue[] {
+  const crossover = document.defaults.crossover
+  const selfHost = document.deploymentOptions.find(({ id }) => id === crossover.selfHostOptionId)
+  const isRental = selfHost?.kind === 'gpu' && selfHost.acquisition.kind === 'rental'
+  const hasApiPeer = document.deploymentOptions.some(
+    (option) => option.kind === 'api' && option.qualityTier === selfHost?.qualityTier,
+  )
+  const min = Decimal.parse(crossover.minMonthlyTokens)
+  const step = Decimal.parse(crossover.thresholdStep)
+  return [
+    ...(isRental
+      ? []
+      : [
+          issue(
+            'defaults.crossover.selfHostOptionId',
+            'NOT_RENTAL_OPTION',
+            '전환 지점 분석에는 GPU 임대 대안이 필요하다',
+          ),
+        ]),
+    ...(!isRental || hasApiPeer
+      ? []
+      : [
+          issue(
+            'defaults.crossover.selfHostOptionId',
+            'NO_API_OPTION',
+            '전환 지점 대안과 품질 등급이 같은 API 대안이 필요하다',
+          ),
+        ]),
+    ...crossover.operatingCosts.flatMap(({ basis }, index) =>
+      basis === 'per_gpu_month'
+        ? [
+            issue(
+              `defaults.crossover.operatingCosts.${index}.basis`,
+              'UNSUPPORTED_BASIS',
+              '운영 고정비는 월 또는 연 금액이어야 한다',
+            ),
+          ]
+        : [],
+    ),
+    ...(min.isZero()
+      ? [
+          issue(
+            'defaults.crossover.minMonthlyTokens',
+            'OUT_OF_RANGE',
+            '사용량 범위의 최솟값은 0보다 커야 한다',
+          ),
+        ]
+      : []),
+    ...(Decimal.parse(crossover.maxMonthlyTokens).compare(min) <= 0
+      ? [
+          issue(
+            'defaults.crossover.maxMonthlyTokens',
+            'OUT_OF_RANGE',
+            '사용량 범위의 최댓값은 최솟값보다 커야 한다',
+          ),
+        ]
+      : []),
+    ...(step.isZero()
+      ? [issue('defaults.crossover.thresholdStep', 'OUT_OF_RANGE', '탐색 단위는 0보다 커야 한다')]
+      : []),
+    ...(Decimal.parse(crossover.maxThroughput).compare(step) < 0
+      ? [
+          issue(
+            'defaults.crossover.maxThroughput',
+            'OUT_OF_RANGE',
+            '최대 처리량은 탐색 단위 이상이어야 한다',
+          ),
+        ]
+      : []),
+    ...duplicateIssues(
+      crossover.operatingCosts.map(({ component }) => component),
+      (index) => `defaults.crossover.operatingCosts.${index}.component`,
+    ),
+  ]
+}
+
+function assumptionIssues(document: Document): FieldIssue[] {
+  const workloadIds = document.workloads.map(({ id }) => id)
+  return [
+    ...duplicateIssues(
+      document.assumptionRanges.map(({ assumptionId }) => assumptionId),
+      (index) => `assumptionRanges.${index}.assumptionId`,
+    ),
+    ...document.assumptionRanges.flatMap((range, index) => [
+      ...(['low', 'high'] as const).flatMap((side) => {
+        const adjustment = range[side]
+        const path = `assumptionRanges.${index}.${side}`
+        if (adjustment.kind === 'workload_tokens') {
+          return workloadIds.includes(adjustment.workloadId)
+            ? []
+            : [issue(`${path}.workloadId`, 'UNKNOWN_WORKLOAD', '정의되지 않은 업무다')]
+        }
+        return isZero(adjustment.factor)
+          ? [issue(`${path}.factor`, 'OUT_OF_RANGE', '배수는 0보다 커야 한다')]
+          : []
+      }),
+      ...multiplierOrderIssues(range, index),
+    ]),
+  ]
+}
+
+/** 같은 종류의 배수이면 높음 값의 배수가 낮음 값의 배수 이상이어야 한다. */
+function multiplierOrderIssues(
+  range: Document['assumptionRanges'][number],
+  index: number,
+): FieldIssue[] {
+  const { low, high } = range
+  if (low.kind === 'workload_tokens' || high.kind !== low.kind) {
+    return []
+  }
+  return Decimal.parse(high.factor).compare(Decimal.parse(low.factor)) < 0
+    ? [
+        issue(
+          `assumptionRanges.${index}.high.factor`,
+          'OUT_OF_RANGE',
+          '높음 값의 배수는 낮음 값의 배수 이상이어야 한다',
+        ),
+      ]
+    : []
+}
+
+function duplicateIssues(ids: readonly string[], pathOf: (index: number) => string): FieldIssue[] {
+  return ids.flatMap((id, index) =>
+    ids.indexOf(id) === index
+      ? []
+      : [issue(pathOf(index), 'DUPLICATE', `같은 ID가 이미 있다: ${id}`)],
+  )
+}
+
+function isZero(value: string): boolean {
+  return Decimal.parse(value).isZero()
+}
+
+// 계산 형식으로 변환
+
+function toReferenceRelease(document: Document): ReferenceRelease {
+  const release: ReferenceRelease = {
+    releaseId: document.releaseId,
+    title: document.title,
+    currency: document.currency,
+    priceAsOf: document.priceAsOf,
+    verification: document.verification,
+    sourceNote: document.sourceNote,
+    periods: freezeAll(
+      document.periods.map((period) => ({
+        periodId: period.periodId,
+        label: period.label,
+        months: sourcedDecimal(period.months),
+        employees: sourcedDecimal(period.employees),
+      })),
+    ),
+    workloads: freezeAll(
+      document.workloads.map((workload) => ({
+        id: workload.id,
+        name: workload.name,
+        description: workload.description,
+        requiredTier: sourcedValue(workload.requiredTier),
+        dataRequirement: sourcedValue(workload.dataRequirement),
+        demandProfile: Object.freeze({
+          requestsPerUserPerDay: sourcedDecimal(workload.demandProfile.requestsPerUserPerDay),
+          inputTokensPerRequest: sourcedDecimal(workload.demandProfile.inputTokensPerRequest),
+          outputTokensPerRequest: sourcedDecimal(workload.demandProfile.outputTokensPerRequest),
+          multiplier: sourcedDecimal(workload.demandProfile.multiplier),
+          workingDaysPerMonth: sourcedDecimal(workload.demandProfile.workingDaysPerMonth),
+        }),
+        participationRates: Object.freeze(
+          Object.fromEntries(
+            Object.entries(workload.participationRates).map(([periodId, rate]) => [
+              periodId,
+              sourcedDecimal(rate),
+            ]),
+          ),
+        ),
+      })),
+    ),
+    gpuSizing: Object.freeze({
+      headroomFactor: sourcedDecimal(document.gpuSizing.headroomFactor),
+      throughput: Object.freeze({
+        ...sourcedDecimal(document.gpuSizing.throughput),
+        source: document.gpuSizing.throughput.source,
+      }),
+    }),
+    options: freezeAll(document.deploymentOptions.map(toOptionTemplate)),
+    defaults: Object.freeze({
+      pricingCondition: document.defaults.pricingCondition,
+      selection: Object.freeze({ ...document.defaults.selection }),
+      baselineSelection: Object.freeze({ ...document.defaults.baselineSelection }),
+      crossover: Object.freeze({
+        selfHostOptionId: document.defaults.crossover.selfHostOptionId,
+        minMonthlyTokens: Decimal.parse(document.defaults.crossover.minMonthlyTokens),
+        maxMonthlyTokens: Decimal.parse(document.defaults.crossover.maxMonthlyTokens),
+        chartPoints: document.defaults.crossover.chartPoints,
+        thresholdStep: Decimal.parse(document.defaults.crossover.thresholdStep),
+        maxThroughput: Decimal.parse(document.defaults.crossover.maxThroughput),
+        operatingCosts: freezeAll(document.defaults.crossover.operatingCosts.map(toRecurringCost)),
+      }),
+    }),
+    assumptionRanges: freezeAll(
+      document.assumptionRanges.map((range) => ({
+        assumptionId: range.assumptionId,
+        label: range.label,
+        note: range.note,
+        ...optional('sourceRef', range.sourceRef),
+        low: toAdjustment(range.low),
+        high: toAdjustment(range.high),
+      })),
+    ),
+    knownIssues: freezeAll(
+      document.knownIssues.map((knownIssue) => ({
+        ...knownIssue,
+        refs: Object.freeze([...knownIssue.refs]),
+      })),
+    ),
+  }
+  return Object.freeze(release)
+}
+
+function toOptionTemplate(option: OptionDocument): DeploymentOptionTemplate {
+  const base = {
+    id: option.id,
+    name: option.name,
+    model: option.model,
+    qualityTier: option.qualityTier,
+    dataEnvironment: option.dataEnvironment,
+    recurringCosts: freezeAll(option.recurringCosts.map(toRecurringCost)),
+    bundledComponents: Object.freeze([...option.bundledComponents]),
+  }
+  if (option.kind === 'api') {
+    return {
+      ...base,
+      kind: 'api',
+      channel: option.channel,
+      pricing: Object.freeze({
+        ...optionalDecimal('inputPerMillion', option.pricing.inputPerMillion),
+        ...optionalDecimal('outputPerMillion', option.pricing.outputPerMillion),
+        ...optional('sourceRef', option.pricing.sourceRef),
+        ...optional('note', option.pricing.note),
+      }),
+    }
+  }
+  const { acquisition } = option
+  return {
+    ...base,
+    kind: 'gpu',
+    hosting: option.hosting,
+    hardware: option.hardware,
+    gpusPerUnit: sourcedDecimal(option.gpusPerUnit),
+    acquisition:
+      acquisition.kind === 'rental'
+        ? Object.freeze({
+            kind: 'rental',
+            billingUnit: acquisition.billingUnit,
+            prices: freezeAll(
+              acquisition.prices.map((price) => ({
+                pricingCondition: price.pricingCondition,
+                ...toPrice(price),
+              })),
+            ),
+          })
+        : Object.freeze({ kind: 'purchase', ...toPrice(acquisition) }),
+  }
+}
+
+function toPrice(price: PriceDocument & { readonly note?: string | undefined }) {
+  return {
+    ...optionalDecimal('pricePerGpu', price.pricePerGpu),
+    ...optionalDecimal('pricePerUnit', price.pricePerUnit),
+    ...optional('sourceRef', price.sourceRef),
+    ...optional('note', price.note),
+  }
+}
+
+function toRecurringCost(cost: Document['defaults']['crossover']['operatingCosts'][number]) {
+  const recurring: RecurringCostTemplate = {
+    component: cost.component,
+    basis: cost.basis,
+    amount: Decimal.parse(cost.amount),
+    ...optional('sourceRef', cost.sourceRef),
+    ...optional('note', cost.note),
+  }
+  return recurring
+}
+
+function toAdjustment(
+  adjustment: Document['assumptionRanges'][number]['low'],
+): AssumptionAdjustment {
+  if (adjustment.kind === 'workload_tokens') {
+    return Object.freeze({
+      kind: adjustment.kind,
+      workloadId: adjustment.workloadId,
+      inputTokensPerRequest: Decimal.parse(adjustment.inputTokensPerRequest),
+      outputTokensPerRequest: Decimal.parse(adjustment.outputTokensPerRequest),
+    })
+  }
+  return Object.freeze({ kind: adjustment.kind, factor: Decimal.parse(adjustment.factor) })
+}
+
+function sourcedDecimal(value: {
+  readonly value: string
+  readonly sourceRef?: string | undefined
+  readonly note?: string | undefined
+}): SourcedValue<Decimal> {
+  return sourcedValue({ ...value, value: Decimal.parse(value.value) })
+}
+
+function sourcedValue<T>(value: {
+  readonly value: T
+  readonly sourceRef?: string | undefined
+  readonly note?: string | undefined
+}): SourcedValue<T> {
+  return Object.freeze({
+    value: value.value,
+    ...optional('sourceRef', value.sourceRef),
+    ...optional('note', value.note),
+  })
+}
+
+function optional<K extends string, V>(key: K, value: V | undefined): Partial<Record<K, V>> {
+  return value === undefined ? {} : ({ [key]: value } as Record<K, V>)
+}
+
+function optionalDecimal<K extends string>(
+  key: K,
+  value: string | undefined,
+): Partial<Record<K, Decimal>> {
+  return optional(key, value === undefined ? undefined : Decimal.parse(value))
+}
+
+function freezeAll<T extends object>(items: readonly T[]): readonly T[] {
+  return Object.freeze(items.map((item) => Object.freeze(item)))
+}

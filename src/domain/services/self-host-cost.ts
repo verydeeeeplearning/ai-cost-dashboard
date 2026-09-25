@@ -5,6 +5,8 @@ import {
   type GpuRental,
 } from '@/domain/entities/deployment-option'
 import { requirePositive } from '@/domain/shared/input-guards'
+import { mergeMissingReasons, type MissingReason } from '@/domain/shared/missing-reasons'
+import { REASON_CODES } from '@/domain/shared/reason-codes'
 import type { CostBoundary } from '@/domain/value-objects/cost-boundary'
 import {
   calculatedCost,
@@ -28,6 +30,11 @@ import {
   type ActiveGpus,
   type ComponentCosts,
 } from './recurring-cost'
+
+const MISSING_GPU_PRICE: MissingReason = Object.freeze({
+  reasonCode: REASON_CODES.missingPrice,
+  missingFields: Object.freeze(['pricePerGpu']),
+})
 
 export interface CapacityPeriod {
   readonly periodId: string
@@ -98,7 +105,7 @@ function calculatePeriod(
   const plan =
     acquisition.kind === 'rental'
       ? planRental(acquisition, sizing, period.months, currency)
-      : planPurchase(acquisition, sizing, ownedGpus, currency)
+      : planPurchase(acquisition, sizing, option.capacity.gpusPerUnit, ownedGpus, currency)
   const recurring = calculateRecurringComponents(
     option.recurringCosts,
     period.months,
@@ -122,35 +129,41 @@ function planRental(
   months: Decimal,
   currency: string,
 ): GpuPlan {
-  const isHourly = rental.billingUnit === 'gpu_hour'
+  const price = unitPriceOf(rental)
+  const timeUnit = rental.billingUnit === 'gpu_hour' ? 'hour' : 'month'
   const evidence = createEvidence(
     FORMULA_IDS.gpuRent,
     [
       evidenceInput('provisionedGpus', provisionedOrNull(sizing), 'GPUs'),
-      evidenceInput(
-        'pricePerGpu',
-        rental.pricePerGpu,
-        isHourly ? `${currency}/GPU-hour` : `${currency}/GPU-month`,
-        rental.sourceRef,
-      ),
+      ...(price?.per === 'unit'
+        ? [
+            evidenceInput(
+              'rentalUnits',
+              sizing.status === 'calculated' ? sizing.units : null,
+              'units',
+            ),
+          ]
+        : []),
+      priceEvidenceInput(rental, price, currency, `-${timeUnit}`),
       evidenceInput('months', months, 'months'),
     ],
     [
-      ...(isHourly
+      ...(timeUnit === 'hour'
         ? [{ code: ASSUMPTION_CODES.hoursPerMonth, value: HOURS_PER_MONTH.toString() }]
         : []),
       { code: ASSUMPTION_CODES.pricingCondition, value: rental.pricingCondition },
     ],
   )
   if (sizing.status === 'unknown') {
-    return unknownPlan(sizing, evidence)
+    return unknownPlan(sizing, evidence, price === undefined ? [MISSING_GPU_PRICE] : [])
   }
-  const monthlyPrice = isHourly ? rental.pricePerGpu.times(HOURS_PER_MONTH) : rental.pricePerGpu
-  const gpus = sizing.provisionedGpus
+  const count = price?.per === 'unit' ? sizing.units : sizing.provisionedGpus
   return {
-    activeGpus: { status: 'calculated', count: gpus },
+    activeGpus: { status: 'calculated', count: sizing.provisionedGpus },
     compute: {
-      cost: calculatedCost(Money.of(gpus.times(monthlyPrice).times(months), currency)),
+      cost: pricedCost(count, price, currency, (amount) =>
+        (timeUnit === 'hour' ? amount.times(HOURS_PER_MONTH) : amount).times(months),
+      ),
       evidence,
     },
   }
@@ -159,29 +172,66 @@ function planRental(
 function planPurchase(
   purchase: GpuPurchase,
   sizing: GpuSizing,
+  gpusPerUnit: Decimal,
   ownedGpus: Decimal,
   currency: string,
 ): GpuPlan {
+  const price = unitPriceOf(purchase)
   if (sizing.status === 'unknown') {
-    return unknownPlan(sizing, purchaseEvidence(purchase, sizing, ownedGpus, null, currency))
+    return unknownPlan(
+      sizing,
+      purchaseEvidence(purchase, price, sizing, ownedGpus, null, null, currency),
+      price === undefined ? [MISSING_GPU_PRICE] : [],
+    )
   }
   const shortfall = sizing.provisionedGpus.minus(ownedGpus)
   const purchasedGpus = shortfall.isNegative() ? Decimal.ZERO : shortfall
+  const purchasedUnits = purchasedGpus.dividedBy(gpusPerUnit)
   return {
     activeGpus: { status: 'calculated', count: ownedGpus.plus(purchasedGpus) },
     purchasedGpus,
     compute: {
-      cost: calculatedCost(Money.of(purchasedGpus.times(purchase.pricePerGpu), currency)),
-      evidence: purchaseEvidence(purchase, sizing, ownedGpus, purchasedGpus, currency),
+      cost: pricedCost(
+        price?.per === 'unit' ? purchasedUnits : purchasedGpus,
+        price,
+        currency,
+        (amount) => amount,
+      ),
+      evidence: purchaseEvidence(
+        purchase,
+        price,
+        sizing,
+        ownedGpus,
+        purchasedGpus,
+        purchasedUnits,
+        currency,
+      ),
     },
   }
 }
 
+/** 단가가 있으면 수량 × 기간 단가이고, 단가가 없으면 미산정이다. 수량이 0이면 단가와 관계없이 0이다. */
+function pricedCost(
+  count: Decimal,
+  price: UnitPrice | undefined,
+  currency: string,
+  periodPrice: (amount: Decimal) => Decimal,
+): CostValue {
+  if (price === undefined) {
+    return count.isZero()
+      ? calculatedCost(Money.zero(currency))
+      : unknownCost(MISSING_GPU_PRICE.reasonCode, MISSING_GPU_PRICE.missingFields)
+  }
+  return calculatedCost(Money.of(count.times(periodPrice(price.amount)), currency))
+}
+
 function purchaseEvidence(
   purchase: GpuPurchase,
+  price: UnitPrice | undefined,
   sizing: GpuSizing,
   ownedGpus: Decimal,
   purchasedGpus: Decimal | null,
+  purchasedUnits: Decimal | null,
   currency: string,
 ): Evidence {
   return createEvidence(
@@ -190,20 +240,63 @@ function purchaseEvidence(
       evidenceInput('provisionedGpus', provisionedOrNull(sizing), 'GPUs'),
       evidenceInput('previouslyOwnedGpus', ownedGpus, 'GPUs'),
       evidenceInput('purchasedGpus', purchasedGpus, 'GPUs'),
-      evidenceInput('pricePerGpu', purchase.pricePerGpu, `${currency}/GPU`, purchase.sourceRef),
+      ...(price?.per === 'unit' ? [evidenceInput('purchasedUnits', purchasedUnits, 'units')] : []),
+      priceEvidenceInput(purchase, price, currency, ''),
     ],
     [{ code: ASSUMPTION_CODES.pricingCondition, value: 'purchase' }],
   )
 }
 
-function unknownPlan(sizing: UnknownGpuSizing, evidence: Evidence): GpuPlan {
+/** GPU 1개 단가 또는 임대·구매 단위 1개 단가다. */
+interface UnitPrice {
+  readonly per: 'gpu' | 'unit'
+  readonly amount: Decimal
+}
+
+function unitPriceOf(acquisition: GpuRental | GpuPurchase): UnitPrice | undefined {
+  if (acquisition.pricePerUnit !== undefined) {
+    return { per: 'unit', amount: acquisition.pricePerUnit }
+  }
+  return acquisition.pricePerGpu === undefined
+    ? undefined
+    : { per: 'gpu', amount: acquisition.pricePerGpu }
+}
+
+/** 단가를 근거 입력으로 기록한다. 단가가 없으면 GPU 1개 단가 항목에 null을 기록한다. */
+function priceEvidenceInput(
+  acquisition: GpuRental | GpuPurchase,
+  price: UnitPrice | undefined,
+  currency: string,
+  timeSuffix: string,
+) {
+  return price?.per === 'unit'
+    ? evidenceInput(
+        'pricePerUnit',
+        price.amount,
+        `${currency}/unit${timeSuffix}`,
+        acquisition.sourceRef,
+      )
+    : evidenceInput(
+        'pricePerGpu',
+        price?.amount ?? null,
+        `${currency}/GPU${timeSuffix}`,
+        acquisition.sourceRef,
+      )
+}
+
+function unknownPlan(
+  sizing: UnknownGpuSizing,
+  evidence: Evidence,
+  otherMissing: readonly MissingReason[] = [],
+): GpuPlan {
+  const missing = mergeMissingReasons([sizing, ...otherMissing])
   return {
     activeGpus: {
       status: 'unknown',
       reasonCode: sizing.reasonCode,
       missingFields: sizing.missingFields,
     },
-    compute: { cost: unknownCost(sizing.reasonCode, sizing.missingFields), evidence },
+    compute: { cost: unknownCost(missing.reasonCode, missing.missingFields), evidence },
   }
 }
 

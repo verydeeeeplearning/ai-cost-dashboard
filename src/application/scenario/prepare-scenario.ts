@@ -1,0 +1,164 @@
+import type { CalculationRecordDto } from '@/application/dtos/common'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { ENGINE_VERSION } from '@/application/engine-version'
+import {
+  ApplicationError,
+  failure,
+  success,
+  type FieldIssue,
+  type Result,
+} from '@/application/errors'
+import type { Hasher } from '@/application/ports/hasher'
+import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
+import type { ReferenceRelease } from '@/application/reference-data/reference-release'
+import { DomainError, InvalidInputError, InvalidSelectionError } from '@/domain/errors/domain-error'
+import { Decimal } from '@/domain/value-objects/decimal'
+import { buildScenarioModel, type ScenarioModel } from './scenario-model'
+import { validateScenarioFields, validateSelections } from './scenario-validation'
+
+export interface ScenarioDependencies {
+  readonly referenceData: ReferenceDataRepository
+  readonly hasher: Hasher
+}
+
+export interface PreparedScenario {
+  readonly release: ReferenceRelease
+  readonly model: ScenarioModel
+  readonly record: CalculationRecordDto
+}
+
+export interface PrepareOptions {
+  /** 유스케이스별 추가 입력의 검사다. 시나리오 입력과 같은 기준정보 릴리스로 검사한다. */
+  readonly validate?: (release: ReferenceRelease) => readonly FieldIssue[]
+  /**
+   * 유스케이스별 추가 입력의 정규 형태다. 검사를 통과한 뒤 호출하며, 결과를 입력 해시에 포함한다.
+   * 추가 입력이 계산을 바꾸지 않으면 null을 반환해 다른 화면과 같은 계산 실행 ID를 사용하게 한다.
+   */
+  readonly extraInput?: (release: ReferenceRelease) => unknown
+}
+
+/**
+ * 기준정보 릴리스를 한 번 조회해 고정하고, 시나리오 입력을 검사한 뒤 계산 모델과 계산 기록을 만든다.
+ * 계산 중에는 기준정보를 다시 조회하지 않는다. 입력 오류는 필드 경로와 함께 INVALID_SCENARIO로 거부한다.
+ */
+export async function prepareScenario(
+  input: ScenarioInput,
+  dependencies: ScenarioDependencies,
+  options: PrepareOptions = {},
+): Promise<PreparedScenario> {
+  const release = await dependencies.referenceData.getRelease(input.releaseId)
+  rejectIssues([...validateScenarioFields(input, release), ...(options.validate?.(release) ?? [])])
+  const model = buildScenarioModel(input, release)
+  rejectIssues(validateSelections(model))
+  const inputHash = await dependencies.hasher.sha256Hex(
+    canonicalJson({
+      engineVersion: ENGINE_VERSION,
+      releaseId: release.releaseId,
+      scenario: normalizeScenario(input),
+      extraInput: options.extraInput?.(release) ?? null,
+    }),
+  )
+  const record: CalculationRecordDto = {
+    runId: `run-${inputHash.slice(0, 16)}`,
+    releaseId: release.releaseId,
+    releaseTitle: release.title,
+    priceAsOf: release.priceAsOf,
+    verification: release.verification,
+    engineVersion: ENGINE_VERSION,
+    inputHash,
+  }
+  return Object.freeze({ release, model, record: Object.freeze(record) })
+}
+
+/**
+ * 유스케이스를 실행하고 결과를 Result로 반환한다. Application 오류는 그대로 반환하고,
+ * Domain 규칙 위반은 INVALID_SCENARIO로 반환한다. 그 밖의 예외는 결함이므로 다시 던진다.
+ */
+export async function runUseCase<T>(action: () => Promise<T>): Promise<Result<T>> {
+  try {
+    return success(await action())
+  } catch (error) {
+    if (error instanceof ApplicationError) {
+      return failure(error)
+    }
+    if (error instanceof DomainError) {
+      return failure(
+        new ApplicationError('INVALID_SCENARIO', error.message, [
+          { path: domainErrorPath(error), code: error.code, message: error.message },
+        ]),
+      )
+    }
+    throw error
+  }
+}
+
+function domainErrorPath(error: DomainError): string {
+  if (error instanceof InvalidSelectionError) {
+    return `selection.${error.workloadId}`
+  }
+  return error instanceof InvalidInputError ? error.field : ''
+}
+
+export function rejectIssues(issues: readonly FieldIssue[]): void {
+  if (issues.length > 0) {
+    throw new ApplicationError('INVALID_SCENARIO', '시나리오 입력이 규칙을 벗어났다.', issues)
+  }
+}
+
+/** 같은 의미의 입력이 같은 문자열이 되도록 배열은 ID 순으로 정렬하고 수치는 정규 문자열로 바꾼다. */
+function normalizeScenario(input: ScenarioInput) {
+  return {
+    schemaVersion: input.schemaVersion,
+    releaseId: input.releaseId,
+    pricingCondition: input.pricingCondition,
+    periods: input.periods
+      .map((period) => ({
+        periodId: period.periodId,
+        employees: normalizeDecimal(period.employees),
+      }))
+      .toSorted((left, right) => compareText(left.periodId, right.periodId)),
+    workloads: input.workloads
+      .map((workload) => ({
+        workloadId: workload.workloadId,
+        requiredTier: workload.requiredTier,
+        dataRequirement: workload.dataRequirement,
+        participationRates: Object.fromEntries(
+          Object.entries(workload.participationRates).map(([periodId, rate]) => [
+            periodId,
+            normalizeDecimal(rate),
+          ]),
+        ),
+      }))
+      .toSorted((left, right) => compareText(left.workloadId, right.workloadId)),
+    selection: input.selection,
+    baselineSelection: input.baselineSelection,
+    throughput:
+      input.throughput === undefined
+        ? null
+        : {
+            ...input.throughput,
+            tokensPerGpuPerMonth: normalizeDecimal(input.throughput.tokensPerGpuPerMonth),
+          },
+  }
+}
+
+/** 10진 문자열을 정규 문자열로 바꾼다. 예를 들어 '0.50'은 '0.5'가 된다. */
+export function normalizeDecimal(text: string): string {
+  return Decimal.parse(text).toString()
+}
+
+/** 객체의 속성을 이름 순으로 정렬해 직렬화한다. */
+export function canonicalJson(value: unknown): string {
+  return JSON.stringify(value, (_key, item: unknown) =>
+    item !== null && typeof item === 'object' && !Array.isArray(item)
+      ? Object.fromEntries(
+          Object.entries(item).toSorted(([left], [right]) => compareText(left, right)),
+        )
+      : item,
+  )
+}
+
+/** 코드 단위 순서로 비교한다. 실행 환경의 언어 설정과 관계없이 같은 순서를 만든다. 비교 대상은 서로 다르다. */
+function compareText(left: string, right: string): number {
+  return left < right ? -1 : 1
+}

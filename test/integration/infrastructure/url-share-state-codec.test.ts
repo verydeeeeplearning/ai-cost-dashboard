@@ -1,0 +1,128 @@
+import { describe, expect, it } from 'vitest'
+import { ApplicationError } from '@/application/errors'
+import type { ShareState } from '@/application/ports/share-state-codec'
+import { UrlShareStateCodec } from '@/infrastructure/persistence/url-share-state-codec'
+import { syntheticScenario } from '../../support/application'
+import { captureError } from '../../support/capture-error'
+
+const codec = new UrlShareStateCodec()
+
+const state = (overrides: Partial<ShareState> = {}): ShareState => ({
+  version: 1,
+  scenario: syntheticScenario(),
+  viewMode: 'presentation',
+  questionType: 'savings',
+  ...overrides,
+})
+
+/** 임의의 JSON 값을 공유 문자열 형식(base64url)으로 만든다. */
+const encodeJson = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url')
+
+function errorCodeOf(text: string): string {
+  const error = captureError(() => codec.decode(text))
+  expect(error).toBeInstanceOf(ApplicationError)
+  return (error as ApplicationError).code
+}
+
+describe('UrlShareStateCodec', () => {
+  it('시나리오 입력, 조합 선택, 보기 상태를 URL에 넣을 수 있는 문자열로 왕복 복원한다', () => {
+    // Arrange
+    const original = state()
+
+    // Act
+    const encoded = codec.encode(original)
+
+    // Assert
+    expect(encoded).toMatch(/^[A-Za-z0-9_-]+$/)
+    expect(codec.decode(encoded)).toEqual(original)
+  })
+
+  it('한글과 측정 처리량 출처를 포함한 상태를 복원한다', () => {
+    // Arrange
+    const original = state({
+      scenario: syntheticScenario({
+        throughput: {
+          tokensPerGpuPerMonth: '3000000000',
+          source: 'measured',
+          sourceRef: '사내 벤치마크.csv',
+          measuredAt: '2026-09-01',
+        },
+      }),
+    })
+
+    // Act & Assert
+    expect(codec.decode(codec.encode(original))).toEqual(original)
+  })
+
+  it('보기 상태가 없는 공유 상태도 복원한다', () => {
+    // Arrange
+    const original: ShareState = { version: 1, scenario: syntheticScenario() }
+
+    // Act & Assert
+    expect(codec.decode(codec.encode(original))).toEqual(original)
+  })
+
+  it.each<[string, unknown]>([
+    ['공유 상태 버전', { ...state(), version: 2 }],
+    ['시나리오 버전', { ...state(), scenario: { ...syntheticScenario(), schemaVersion: 3 } }],
+  ])('버전이 다르면 SHARE_STATE_VERSION_MISMATCH로 거부한다: %s', (_label, value) => {
+    expect(errorCodeOf(encodeJson(value))).toBe('SHARE_STATE_VERSION_MISMATCH')
+  })
+
+  it.each<[string, string]>([
+    ['빈 문자열', ''],
+    ['base64url이 아닌 문자', 'abc$%^'],
+    ['JSON이 아닌 내용', Buffer.from('not json').toString('base64url')],
+    ['UTF-8이 아닌 바이트', Buffer.from([0xff, 0xfe, 0xfd]).toString('base64url')],
+    ['객체가 아닌 JSON', encodeJson([1, 2, 3])],
+    ['버전이 없는 객체', encodeJson({ scenario: syntheticScenario() })],
+    ['필수 필드 누락', encodeJson({ version: 1 })],
+    ['정의되지 않은 보기', encodeJson({ ...state(), viewMode: 'kiosk' })],
+    ['정의되지 않은 속성', encodeJson({ ...state(), extra: true })],
+    [
+      '프로토타입 속성 이름의 키',
+      encodeJson({
+        ...state(),
+        scenario: { ...syntheticScenario(), selection: JSON.parse('{"__proto__":"x"}') },
+      }),
+    ],
+    ['너무 긴 문자열', 'A'.repeat(20_001)],
+  ])(
+    '손상된 문자열은 기본값으로 대체하지 않고 SHARE_STATE_INVALID로 거부한다: %s',
+    (_label, text) => {
+      expect(errorCodeOf(text)).toBe('SHARE_STATE_INVALID')
+    },
+  )
+
+  it('형식 오류에는 필드 경로를 포함한다', () => {
+    // Act
+    const error = captureError(() =>
+      codec.decode(encodeJson({ ...state(), scenario: { ...syntheticScenario(), periods: 'x' } })),
+    )
+
+    // Assert
+    expect((error as ApplicationError).issues.map(({ path }) => path)).toEqual(['scenario.periods'])
+  })
+
+  it('다시 해석할 수 없는 상태는 공유 문자열로 만들지 않고 SHARE_STATE_INVALID로 거부한다', () => {
+    // Arrange
+    const oversized = state({
+      scenario: syntheticScenario({
+        periods: [
+          { periodId: 'Y1', employees: '1'.repeat(41) },
+          { periodId: 'Y2', employees: '2000' },
+        ],
+      }),
+    })
+
+    // Act
+    const error = captureError(() => codec.encode(oversized))
+
+    // Assert
+    expect(error).toBeInstanceOf(ApplicationError)
+    expect((error as ApplicationError).code).toBe('SHARE_STATE_INVALID')
+    expect((error as ApplicationError).issues.map(({ path }) => path)).toEqual([
+      'scenario.periods.0.employees',
+    ])
+  })
+})

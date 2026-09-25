@@ -1,0 +1,264 @@
+import { describe, expect, it } from 'vitest'
+import type { MixViewDto } from '@/application/dtos/mix-view'
+import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
+import {
+  FakeHasher,
+  FakeReferenceDataRepository,
+  releaseWithPurchaseOption,
+  syntheticRelease,
+  syntheticScenario,
+  withParticipation,
+} from '../../../support/application'
+import { d } from '../../../support/values'
+
+const usd = (amount: string) => ({ status: 'calculated', value: { amount, currency: 'USD' } })
+
+async function mixOf(
+  scenario = syntheticScenario(),
+  release = syntheticRelease(),
+): Promise<MixViewDto> {
+  const useCase = new BuildDeploymentMix({
+    referenceData: new FakeReferenceDataRepository(release),
+    hasher: new FakeHasher(),
+  })
+  const result = await useCase.execute(scenario)
+  if (!result.ok) throw new Error(JSON.stringify(result.error))
+  return result.value
+}
+
+const cellOf = (view: MixViewDto, workloadId: string, optionId: string) =>
+  view.cells.find((cell) => cell.workloadId === workloadId && cell.optionId === optionId)
+
+describe('BuildDeploymentMix', () => {
+  it('선택 조합과 기준안의 기간별 합계, 누적 금액, 차이를 계산한다', async () => {
+    // Act
+    const view = await mixOf()
+
+    // Assert
+    expect(view.selected.periods.map((period) => period.total)).toEqual([
+      usd('14760'),
+      usd('20760'),
+    ])
+    expect(view.selected.cumulative).toEqual(usd('35520'))
+    expect(view.baseline.cumulative).toEqual(usd('19080'))
+    expect(view.difference).toEqual(usd('16440'))
+    expect(view.changeRate).toEqual({ status: 'calculated', value: '0.861635220126' })
+    expect(view.selected.periods[1]?.cumulativeEvidence.formulaId).toBe('tco.cumulative')
+  })
+
+  it('칸 금액은 그 칸을 선택했을 때 업무에 배분되는 금액이고 조합 합계의 변화를 함께 보여준다', async () => {
+    // Act
+    const view = await mixOf()
+
+    // Assert
+    expect(cellOf(view, 'analysis', 'api-balanced')).toMatchObject({
+      eligible: true,
+      selected: false,
+      baseline: true,
+      cumulative: usd('1080'),
+      totalIfSelected: usd('19080'),
+      deltaIfSelected: usd('-16440'),
+    })
+    expect(cellOf(view, 'chat', 'gpu-rental')).toMatchObject({
+      cumulative: usd('14016'),
+      totalIfSelected: usd('24720'),
+      deltaIfSelected: usd('-10800'),
+    })
+    expect(cellOf(view, 'analysis', 'gpu-rental')).toMatchObject({
+      selected: true,
+      cumulative: usd('17520'),
+      deltaIfSelected: usd('0'),
+    })
+  })
+
+  it('조건을 충족하지 않는 칸은 금액 없이 차단 사유를 보여준다', async () => {
+    // Act
+    const cell = cellOf(await mixOf(), 'agent', 'gpu-rental')
+
+    // Assert
+    expect(cell).toMatchObject({
+      eligible: false,
+      violations: [{ code: 'TIER_INSUFFICIENT', required: 'flagship', offered: 'balanced' }],
+    })
+    expect(cell?.periods).toBeUndefined()
+    expect(cell?.cumulative).toBeUndefined()
+  })
+
+  it('선택한 단가 조건의 단가가 없는 칸은 $0이 아니라 미산정이다', async () => {
+    // Act
+    const cell = cellOf(await mixOf(), 'analysis', 'gpu-instance')
+
+    // Assert
+    expect(cell?.periods?.[0]?.cost).toEqual({
+      status: 'unknown',
+      reasonCode: 'MISSING_PRICE',
+      missingFields: ['pricePerGpu'],
+    })
+    expect(cell?.cumulative?.status).toBe('unknown')
+    expect(cell?.totalIfSelected?.status).toBe('unknown')
+  })
+
+  it('단가 조건을 바꾸면 모든 GPU 임대 대안에 같은 조건을 적용한다', async () => {
+    // Act
+    const view = await mixOf(syntheticScenario({ pricingCondition: 'on_demand' }))
+
+    // Assert
+    expect(cellOf(view, 'analysis', 'gpu-instance')?.cumulative).toEqual(usd('280320'))
+    expect(cellOf(view, 'analysis', 'gpu-rental')?.cumulative).toEqual(usd('35040'))
+  })
+
+  it('칸의 근거에 수요부터 금액까지의 산식을 순서대로 기록한다', async () => {
+    // Act
+    const view = await mixOf()
+
+    // Assert
+    const formulas = (workloadId: string, optionId: string) =>
+      cellOf(view, workloadId, optionId)?.periods?.[0]?.evidence.map((item) => item.formulaId)
+    expect(formulas('chat', 'api-basic')).toEqual(['demand.period_tokens', 'api.token_cost'])
+    expect(formulas('analysis', 'gpu-rental')).toEqual([
+      'demand.period_tokens',
+      'capacity.gpu_count',
+      'self_host.gpu_rent',
+      'shared.token_share_allocation',
+    ])
+  })
+
+  it('자체 운영 대안의 GPU 수, 요소별 비용, 업무별 배분을 대안 단위로 보여준다', async () => {
+    // Act
+    const [period] = (await mixOf()).selected.periods
+
+    // Assert
+    const gpu = period?.options.find((option) => option.optionId === 'gpu-rental')
+    expect(gpu).toMatchObject({
+      workloadIds: ['analysis'],
+      cost: usd('8760'),
+      sharedCost: usd('8760'),
+      activeGpus: '1',
+    })
+    expect(gpu?.components.map((component) => [component.component, component.cost])).toEqual([
+      ['compute', usd('8760')],
+    ])
+    expect(gpu?.allocations).toEqual([{ workloadId: 'analysis', share: '1', cost: usd('8760') }])
+    expect(gpu?.sizingEvidence?.formulaId).toBe('capacity.gpu_count')
+  })
+
+  it('비교 조건 점검은 선택 조합과 기준안의 대안을 모두 확인한다', async () => {
+    // Act
+    const { comparability } = await mixOf()
+
+    // Assert
+    expect(comparability).toEqual({
+      comparable: true,
+      optionIds: ['api-basic', 'api-balanced', 'api-flagship', 'gpu-rental'],
+      issues: [],
+    })
+  })
+
+  it('비용 포함 범위가 다른 대안이 있으면 COST_BOUNDARY 문제를 반환한다', async () => {
+    // Arrange
+    const base = syntheticRelease()
+    const release = syntheticRelease({
+      options: base.options.map((option) =>
+        option.id === 'gpu-rental'
+          ? {
+              ...option,
+              recurringCosts: [{ component: 'personnel', basis: 'per_month', amount: d('100') }],
+            }
+          : option,
+      ),
+    })
+
+    // Act
+    const { comparability } = await mixOf(syntheticScenario(), release)
+
+    // Assert
+    expect(comparability.comparable).toBe(false)
+    expect(comparability.issues).toContainEqual({
+      code: 'COST_BOUNDARY',
+      optionId: 'api-basic',
+      missingComponents: ['personnel'],
+    })
+  })
+
+  it('유효하지 않은 시나리오는 오류 결과를 반환한다', async () => {
+    // Arrange
+    const useCase = new BuildDeploymentMix({
+      referenceData: new FakeReferenceDataRepository(),
+      hasher: new FakeHasher(),
+    })
+
+    // Act
+    const result = await useCase.execute(
+      syntheticScenario({ selection: { chat: 'api-basic', analysis: 'gpu-rental' } }),
+    )
+
+    // Assert
+    expect(result).toMatchObject({
+      ok: false,
+      error: { code: 'INVALID_SCENARIO', issues: [{ path: 'selection.agent', code: 'MISSING' }] },
+    })
+  })
+
+  it('구매 대안은 기간별로 새로 구매한 GPU 수와 보유 GPU 수를 보여준다', async () => {
+    // Arrange
+    const scenario = syntheticScenario({
+      selection: { chat: 'api-basic', analysis: 'gpu-owned', agent: 'api-flagship' },
+    })
+
+    // Act
+    const view = await mixOf(scenario, releaseWithPurchaseOption())
+
+    // Assert
+    const owned = view.selected.periods.map((period) =>
+      period.options.find((option) => option.optionId === 'gpu-owned'),
+    )
+    expect(
+      owned.map((option) => [option?.activeGpus, option?.purchasedGpus, option?.cost]),
+    ).toEqual([
+      ['8', '8', usd('100000')],
+      ['8', '0', usd('0')],
+    ])
+  })
+
+  it('사용량이 없는 업무에는 공유 비용을 배분하지 않고 적용 불가로 표시한다', async () => {
+    // Arrange
+    const scenario = withParticipation(syntheticScenario(), { analysis: { Y1: '0', Y2: '0' } })
+
+    // Act
+    const [period] = (await mixOf(scenario)).selected.periods
+
+    // Assert
+    const gpu = period?.options.find((option) => option.optionId === 'gpu-rental')
+    expect(gpu?.sharedCost).toEqual(usd('0'))
+    expect(gpu?.allocations).toEqual([
+      {
+        workloadId: 'analysis',
+        cost: { status: 'not_applicable', reasonCode: 'ZERO_ALLOCATION_WEIGHT' },
+      },
+    ])
+  })
+
+  it('API 대안은 업무별 토큰 비용을 직접 비용으로 보여준다', async () => {
+    // Act
+    const [period] = (await mixOf()).selected.periods
+
+    // Assert
+    const api = period?.options.find((option) => option.optionId === 'api-basic')
+    expect(
+      api?.directCosts.map((cost) => [cost.workloadId, cost.cost, cost.evidence.formulaId]),
+    ).toEqual([['chat', usd('3600'), 'api.token_cost']])
+    expect(api?.sharedCost.status).toBe('not_applicable')
+  })
+
+  it('선택한 대안마다 모든 기간의 누적 금액과 담당 업무를 반환한다', async () => {
+    // Act
+    const { selected } = await mixOf()
+
+    // Assert
+    expect(selected.options).toEqual([
+      { optionId: 'api-basic', workloadIds: ['chat'], cumulative: usd('10800') },
+      { optionId: 'api-flagship', workloadIds: ['agent'], cumulative: usd('7200') },
+      { optionId: 'gpu-rental', workloadIds: ['analysis'], cumulative: usd('17520') },
+    ])
+  })
+})

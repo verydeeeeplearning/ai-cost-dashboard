@@ -1,0 +1,338 @@
+import { describe, expect, it } from 'vitest'
+import type { CrossoverSettings, CrossoverViewDto } from '@/application/dtos/crossover-view'
+import type { ReferenceRelease } from '@/application/reference-data/reference-release'
+import { AnalyzeCrossover } from '@/application/use-cases/analyze-crossover'
+import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
+import {
+  FakeHasher,
+  FakeReferenceDataRepository,
+  syntheticRelease,
+  syntheticScenario,
+  withParticipation,
+  withWorkload,
+} from '../../../support/application'
+
+const usd = (amount: string) => ({ status: 'calculated', value: { amount, currency: 'USD' } })
+
+function createUseCase(release: ReferenceRelease = syntheticRelease()) {
+  return new AnalyzeCrossover({
+    referenceData: new FakeReferenceDataRepository(release),
+    hasher: new FakeHasher(),
+  })
+}
+
+async function crossoverOf(
+  settings: CrossoverSettings = {},
+  scenario = syntheticScenario(),
+  release: ReferenceRelease = syntheticRelease(),
+): Promise<CrossoverViewDto> {
+  const result = await createUseCase(release).execute(scenario, settings)
+  if (!result.ok) throw new Error(JSON.stringify(result.error))
+  return result.value
+}
+
+const noUsage = { Y1: '0', Y2: '0' }
+
+describe('AnalyzeCrossover', () => {
+  it('자체 운영 대안과 같은 등급의 API 대안을 비교 대상으로 정한다', async () => {
+    // Act
+    const view = await crossoverOf()
+
+    // Assert
+    expect(view).toMatchObject({
+      tier: 'balanced',
+      selfHostOptionId: 'gpu-rental',
+      apiOptionIds: ['api-balanced'],
+      workloadIds: ['chat', 'analysis'],
+    })
+  })
+
+  it('조건을 충족하는 업무의 기간별 월 사용량을 사용량 선택지로 제공하고 마지막 기간을 기본값으로 쓴다', async () => {
+    // Act
+    const view = await crossoverOf()
+
+    // Assert
+    expect(view.usagePresets).toEqual([
+      { periodId: 'Y1', label: '1년차', monthlyTokens: '250000000' },
+      { periodId: 'Y2', label: '2년차', monthlyTokens: '500000000' },
+    ])
+    expect(view.monthlyTokens).toBe('500000000')
+    expect(view.inputShare).toBe('0.56')
+  })
+
+  it('사용량 범위를 로그 간격으로 나눠 대안별 월 비용 곡선을 계산한다', async () => {
+    // Act
+    const view = await crossoverOf()
+
+    // Assert
+    expect(view.range).toEqual({ minMonthlyTokens: '1000000', maxMonthlyTokens: '10000000000' })
+    const api = view.series.find((series) => series.optionId === 'api-balanced')
+    expect(api?.points.map((point) => point.monthlyTokens)).toEqual([
+      '1000000',
+      '10000000',
+      '100000000',
+      '1000000000',
+      '10000000000',
+    ])
+    expect(api?.points[3]?.cost).toEqual(usd('720'))
+    const selfHost = view.series.find((series) => series.optionId === 'gpu-rental')
+    expect(selfHost?.kind).toBe('gpu')
+    expect(selfHost?.points[3]?.cost).toEqual(usd('1730'))
+  })
+
+  it('선택한 사용량에서 대안별 월 비용과 GPU 수를 계산하고 운영 고정비를 월 비용으로 보여준다', async () => {
+    // Act
+    const view = await crossoverOf()
+
+    // Assert
+    expect(view.costsAtUsage).toEqual([
+      { optionId: 'api-balanced', cost: usd('360') },
+      { optionId: 'gpu-rental', cost: usd('1730'), provisionedGpus: '1' },
+    ])
+    expect(view.operatingCostPerMonth).toEqual(usd('1000'))
+  })
+
+  it('처리량과 운영 고정비를 바꾸면 전환 지점을 다시 계산한다', async () => {
+    // Act
+    const view = await crossoverOf({
+      tokensPerGpuPerMonth: '10000000000',
+      operatingCostPerMonth: '0',
+    })
+
+    // Assert
+    expect(view.throughput).toEqual({ tokensPerGpuPerMonth: '10000000000', source: 'estimated' })
+    expect(view.operatingCostPerMonth).toEqual(usd('0'))
+    expect(view.crossovers).toEqual([
+      {
+        apiOptionId: 'api-balanced',
+        result: {
+          status: 'found',
+          monthlyTokens: '1013888889',
+          selfHostCost: { amount: '730', currency: 'USD' },
+          apiCost: { amount: '730.00000008', currency: 'USD' },
+        },
+      },
+    ])
+  })
+
+  it('선택한 사용량에서 자체 운영이 저렴해지는 처리량 임계값을 계산한다', async () => {
+    // Act
+    const view = await crossoverOf({ operatingCostPerMonth: '0', monthlyTokens: '5000000000' })
+
+    // Assert
+    expect(view.threshold).toEqual({
+      apiOptionId: 'api-balanced',
+      result: {
+        status: 'found',
+        tokensPerGpuPerMonth: '1300000000',
+        selfHostCost: { amount: '2920', currency: 'USD' },
+        apiCost: { amount: '3600', currency: 'USD' },
+      },
+    })
+  })
+
+  it('시나리오에 측정 처리량이 있으면 출처와 측정일을 표시한다', async () => {
+    // Act
+    const view = await crossoverOf(
+      {},
+      syntheticScenario({
+        throughput: {
+          tokensPerGpuPerMonth: '3000000000',
+          source: 'measured',
+          sourceRef: 'bench.csv',
+          measuredAt: '2026-09-01',
+        },
+      }),
+    )
+
+    // Assert
+    expect(view.throughput).toEqual({
+      tokensPerGpuPerMonth: '3000000000',
+      source: 'measured',
+      sourceRef: 'bench.csv',
+      measuredAt: '2026-09-01',
+    })
+  })
+
+  it.each<[string, CrossoverSettings, string]>([
+    [
+      '임대 대안이 아닌 자체 운영 대안',
+      { selfHostOptionId: 'api-basic' },
+      'crossover.selfHostOptionId',
+    ],
+    ['처리량 형식', { tokensPerGpuPerMonth: '-1' }, 'crossover.tokensPerGpuPerMonth'],
+    ['운영 고정비 형식', { operatingCostPerMonth: 'abc' }, 'crossover.operatingCostPerMonth'],
+    ['사용량 범위', { monthlyTokens: '0' }, 'crossover.monthlyTokens'],
+  ])('잘못된 설정은 INVALID_SCENARIO로 반환한다: %s', async (_label, settings, path) => {
+    // Act
+    const result = await createUseCase().execute(syntheticScenario(), settings)
+
+    // Assert
+    expect(result.ok).toBe(false)
+    if (result.ok) return
+    expect(result.error.code).toBe('INVALID_SCENARIO')
+    expect(result.error.issues.map((issue) => issue.path)).toEqual([path])
+  })
+
+  it('자체 운영 대안을 지정하면 그 대안의 단위 단가와 GPU 수로 계산한다', async () => {
+    // Act
+    const view = await crossoverOf(
+      { selfHostOptionId: 'gpu-instance' },
+      syntheticScenario({ pricingCondition: 'on_demand' }),
+    )
+
+    // Assert
+    expect(view.selfHostOptionId).toBe('gpu-instance')
+    expect(view.costsAtUsage.find((item) => item.optionId === 'gpu-instance')).toEqual({
+      optionId: 'gpu-instance',
+      cost: usd('12680'),
+      provisionedGpus: '8',
+    })
+  })
+
+  it('선택한 단가 조건의 단가가 없는 대안은 전환 지점과 처리량 임계값이 미산정이다', async () => {
+    // Act
+    const view = await crossoverOf({ selfHostOptionId: 'gpu-instance' })
+
+    // Assert
+    const missingPrice = {
+      status: 'unknown',
+      reasonCode: 'MISSING_PRICE',
+      missingFields: ['pricePerGpu'],
+    }
+    expect(view.crossovers[0]?.result).toEqual(missingPrice)
+    expect(view.threshold.result).toEqual(missingPrice)
+    expect(view.series.find((series) => series.kind === 'gpu')?.points[0]?.cost.status).toBe(
+      'unknown',
+    )
+  })
+
+  it('API 대안의 비용이 모두 미산정이면 처리량 임계값은 첫 API 대안 기준으로 미산정이다', async () => {
+    // Arrange
+    const base = syntheticRelease()
+    const release = syntheticRelease({
+      options: base.options.map((option) =>
+        option.id === 'api-balanced' && option.kind === 'api' ? { ...option, pricing: {} } : option,
+      ),
+    })
+
+    // Act
+    const view = await crossoverOf({}, syntheticScenario(), release)
+
+    // Assert
+    expect(view.threshold).toEqual({
+      apiOptionId: 'api-balanced',
+      result: {
+        status: 'unknown',
+        reasonCode: 'MISSING_PRICE',
+        missingFields: ['inputPrice', 'outputPrice'],
+      },
+    })
+  })
+
+  it('마지막 기간의 사용량이 0이면 사용량 범위의 최솟값을 기본 사용량으로 쓴다', async () => {
+    // Arrange
+    const scenario = withParticipation(syntheticScenario(), {
+      chat: { Y1: '0.5', Y2: '0' },
+      analysis: { Y1: '0.2', Y2: '0' },
+    })
+
+    // Act
+    const view = await crossoverOf({}, scenario)
+
+    // Assert
+    expect(view.usagePresets.map((preset) => preset.monthlyTokens)).toEqual(['250000000', '0'])
+    expect(view.monthlyTokens).toBe('1000000')
+    expect(view.inputShare).toBe('0.56')
+  })
+
+  it('대안을 사용할 수 있는 업무의 사용량이 모두 0이면 INVALID_SCENARIO로 반환한다', async () => {
+    // Arrange
+    const scenario = withParticipation(syntheticScenario(), { chat: noUsage, analysis: noUsage })
+
+    // Act
+    const result = await createUseCase().execute(scenario, {})
+
+    // Assert
+    expect(result).toMatchObject({
+      ok: false,
+      error: {
+        code: 'INVALID_SCENARIO',
+        issues: [{ path: 'crossover.selfHostOptionId', code: 'NO_USAGE' }],
+      },
+    })
+  })
+
+  it('같은 등급의 API 대안이 없는 자체 운영 대안은 분석하지 않는다', async () => {
+    // Arrange
+    const base = syntheticRelease()
+    const release = syntheticRelease({
+      options: base.options.filter((option) => option.id !== 'api-balanced'),
+    })
+    const scenario = syntheticScenario({
+      baselineSelection: { chat: 'api-basic', analysis: 'gpu-rental', agent: 'api-flagship' },
+    })
+
+    // Act
+    const result = await createUseCase(release).execute(scenario, {})
+
+    // Assert
+    expect(result).toMatchObject({
+      ok: false,
+      error: { issues: [{ path: 'crossover.selfHostOptionId', code: 'NO_API_OPTION' }] },
+    })
+  })
+
+  it('설정이 다르면 계산 실행 ID가 다르다', async () => {
+    // Act
+    const [plain, adjusted] = await Promise.all([
+      crossoverOf(),
+      crossoverOf({ selfHostOptionId: 'gpu-rental', monthlyTokens: '1000000000.0' }),
+    ])
+
+    // Assert
+    expect(adjusted.record.runId).not.toBe(plain.record.runId)
+    expect(adjusted.monthlyTokens).toBe('1000000000')
+  })
+
+  it('기본 설정으로 분석하면 다른 화면과 같은 계산 실행 ID를 사용한다', async () => {
+    // Arrange
+    const mix = await new BuildDeploymentMix({
+      referenceData: new FakeReferenceDataRepository(),
+      hasher: new FakeHasher(),
+    }).execute(syntheticScenario())
+    if (!mix.ok) throw new Error(JSON.stringify(mix.error))
+
+    // Act
+    const [implicit, explicit] = await Promise.all([
+      crossoverOf(),
+      crossoverOf({ selfHostOptionId: 'gpu-rental' }),
+    ])
+
+    // Assert
+    expect(implicit.record.runId).toBe(mix.value.record.runId)
+    expect(explicit.record.runId).toBe(mix.value.record.runId)
+  })
+
+  it('API 대안을 사용할 수 없는 업무는 사용량에서 제외한다', async () => {
+    // Arrange: 자체 관리 환경이 필요한 업무는 API 대안으로 옮길 수 없다.
+    const scenario = withWorkload(
+      syntheticScenario({
+        baselineSelection: { chat: 'api-basic', analysis: 'gpu-rental', agent: 'api-flagship' },
+      }),
+      'analysis',
+      { dataRequirement: 'self_managed_only' },
+    )
+
+    // Act
+    const view = await crossoverOf({}, scenario)
+
+    // Assert
+    expect(view.workloadIds).toEqual(['chat'])
+    expect(view.usagePresets.map((preset) => preset.monthlyTokens)).toEqual([
+      '200000000',
+      '400000000',
+    ])
+    expect(view.inputShare).toBe('0.5')
+  })
+})

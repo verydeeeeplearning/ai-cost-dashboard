@@ -1,0 +1,151 @@
+import { describe, expect, it } from 'vitest'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import {
+  decimalIssues,
+  parseDecimal,
+  validateScenarioFields,
+} from '@/application/scenario/scenario-validation'
+import { syntheticRelease, syntheticScenario } from '../../../support/application'
+import { d } from '../../../support/values'
+
+/** 타입이 허용하지 않는 값을 넣은 입력이다. 저장소나 공유 링크에서 읽은 입력을 흉내 낸다. */
+const unchecked = (value: unknown): ScenarioInput => value as ScenarioInput
+
+const issuesOf = (input: ScenarioInput) =>
+  validateScenarioFields(input, syntheticRelease()).map(({ path, code }) => [path, code])
+
+describe('validateScenarioFields', () => {
+  it('기본 시나리오는 오류가 없다', () => {
+    expect(issuesOf(syntheticScenario())).toEqual([])
+  })
+
+  it.each<[string, ScenarioInput, [string, string][]]>([
+    [
+      '지원하지 않는 버전',
+      unchecked({ ...syntheticScenario(), schemaVersion: 2 }),
+      [['schemaVersion', 'UNSUPPORTED_VERSION']],
+    ],
+    [
+      '정의되지 않은 단가 조건',
+      unchecked({ ...syntheticScenario(), pricingCondition: 'weekly' }),
+      [['pricingCondition', 'INVALID_VALUE']],
+    ],
+    [
+      '같은 기간을 두 번 입력',
+      syntheticScenario({
+        periods: [
+          { periodId: 'Y1', employees: '1000' },
+          { periodId: 'Y1', employees: '1000' },
+          { periodId: 'Y2', employees: '2000' },
+        ],
+      }),
+      [['periods.Y1', 'DUPLICATE']],
+    ],
+    [
+      '기준정보에 없는 기간',
+      syntheticScenario({
+        periods: [
+          { periodId: 'Y1', employees: '1000' },
+          { periodId: 'Y2', employees: '2000' },
+          { periodId: 'Y9', employees: '1' },
+        ],
+      }),
+      [['periods.Y9', 'UNKNOWN_PERIOD']],
+    ],
+    [
+      '기간 누락',
+      syntheticScenario({ periods: [{ periodId: 'Y1', employees: '1000' }] }),
+      [['periods.Y2.employees', 'MISSING']],
+    ],
+  ])('기간 입력을 검사한다: %s', (_label, input, expected) => {
+    expect(issuesOf(input)).toEqual(expected)
+  })
+
+  it.each<[string, (workloads: ScenarioInput['workloads']) => unknown[], [string, string][]]>([
+    ['업무 누락', (workloads) => workloads.slice(1), [['workloads.chat', 'MISSING']]],
+    [
+      '같은 업무를 두 번 입력',
+      (workloads) => [...workloads, workloads[0]],
+      [['workloads.chat', 'DUPLICATE']],
+    ],
+    [
+      '기준정보에 없는 업무',
+      (workloads) => [...workloads, { ...workloads[0], workloadId: 'ghost' }],
+      [['workloads.ghost', 'UNKNOWN_WORKLOAD']],
+    ],
+    [
+      '정의되지 않은 품질 등급과 데이터 처리 조건',
+      (workloads) => [
+        { ...workloads[0], requiredTier: 'premium', dataRequirement: 'on_device' },
+        ...workloads.slice(1),
+      ],
+      [
+        ['workloads.chat.requiredTier', 'INVALID_VALUE'],
+        ['workloads.chat.dataRequirement', 'INVALID_VALUE'],
+      ],
+    ],
+    [
+      '기준정보에 없는 기간의 참여율',
+      (workloads) => [
+        { ...workloads[0], participationRates: { Y1: '0.5', Y2: '0.5', Y3: '0.5' } },
+        ...workloads.slice(1),
+      ],
+      [['workloads.chat.participationRates.Y3', 'UNKNOWN_PERIOD']],
+    ],
+  ])('업무 입력을 검사한다: %s', (_label, change, expected) => {
+    // Arrange
+    const scenario = syntheticScenario()
+    const input = unchecked({ ...scenario, workloads: change(scenario.workloads) })
+
+    // Act & Assert
+    expect(issuesOf(input)).toEqual(expected)
+  })
+
+  it('처리량 출처가 정의되지 않은 값이면 오류다', () => {
+    // Arrange
+    const input = unchecked({
+      ...syntheticScenario(),
+      throughput: { tokensPerGpuPerMonth: '1000', source: 'guessed' },
+    })
+
+    // Act & Assert
+    expect(issuesOf(input)).toEqual([['throughput.source', 'INVALID_VALUE']])
+  })
+
+  it('선택에 기준정보에 없는 업무가 있으면 오류다', () => {
+    // Arrange
+    const input = syntheticScenario({
+      selection: { chat: 'api-basic', analysis: 'gpu-rental', agent: 'api-flagship', ghost: 'x' },
+    })
+
+    // Act & Assert
+    expect(issuesOf(input)).toEqual([['selection.ghost', 'UNKNOWN_WORKLOAD']])
+  })
+
+  it('배포 방식을 선택하지 않은 업무는 MISSING 오류다', () => {
+    // Arrange
+    const input = syntheticScenario({ selection: { chat: 'api-basic', analysis: 'gpu-rental' } })
+
+    // Act & Assert
+    expect(issuesOf(input)).toEqual([['selection.agent', 'MISSING']])
+  })
+})
+
+describe('decimalIssues', () => {
+  it.each<[string, string | undefined, Parameters<typeof decimalIssues>[2], string[]]>([
+    ['정상 값', '5', { min: d('0'), max: d('10') }, []],
+    ['값 없음', undefined, {}, ['MISSING']],
+    ['형식 오류', '1e3', {}, ['INVALID_DECIMAL']],
+    ['최솟값 미만', '-1', { min: d('0') }, ['OUT_OF_RANGE']],
+    ['최댓값 초과', '11', { max: d('10') }, ['OUT_OF_RANGE']],
+    ['양수가 아닌 값', '0', { positive: true }, ['OUT_OF_RANGE']],
+    ['너무 긴 값', '1'.repeat(41), {}, ['TOO_LONG']],
+  ])('10진 문자열을 검사한다: %s', (_label, text, range, codes) => {
+    expect(decimalIssues(text, 'field', range).map(({ code }) => code)).toEqual(codes)
+  })
+
+  it('형식이 잘못된 문자열은 값이 없다', () => {
+    expect(parseDecimal('1,000')).toBeUndefined()
+    expect(parseDecimal('1000')?.toString()).toBe('1000')
+  })
+})

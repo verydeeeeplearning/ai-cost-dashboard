@@ -1,0 +1,102 @@
+import { z } from 'zod'
+import { ApplicationError, failure, success, type Result } from '@/application/errors'
+import type {
+  SavedScenario,
+  SavedScenarioSummary,
+  ScenarioRepository,
+} from '@/application/ports/scenario-repository'
+import { issuesOf, parseJsonStrict, scenarioInputSchema } from './scenario-schema'
+
+/** 브라우저 저장소(localStorage)에서 사용하는 기능이다. */
+export type ScenarioStorage = Pick<Storage, 'getItem' | 'setItem' | 'key' | 'length'>
+
+const KEY_PREFIX = 'ai-cost-dashboard:scenario:'
+
+const savedScenarioSchema = z.strictObject({
+  id: z.string().min(1).max(100),
+  name: z.string().max(200),
+  savedAt: z.string().max(40),
+  scenario: scenarioInputSchema,
+})
+
+/**
+ * 시나리오를 브라우저 저장소에 저장한다. 저장소를 사용할 수 없으면(개인 정보 보호 모드, 용량 초과,
+ * 접근 차단) 예외를 던지지 않고 STORAGE_UNAVAILABLE 결과를 반환한다. 저장소는 호출할 때마다 가져온다.
+ * 브라우저에 따라 저장소에 접근하는 순간 예외가 발생하기 때문이다.
+ */
+export class LocalStorageScenarioRepository implements ScenarioRepository {
+  constructor(private readonly storage: () => ScenarioStorage) {}
+
+  /** 다시 읽을 수 없는 시나리오는 저장하지 않고 INVALID_SCENARIO 결과를 반환한다. */
+  async save(entry: SavedScenario): Promise<Result<SavedScenarioSummary>> {
+    const parsed = savedScenarioSchema.safeParse(entry)
+    if (!parsed.success) {
+      return failure(
+        new ApplicationError(
+          'INVALID_SCENARIO',
+          '저장할 수 없는 시나리오다.',
+          issuesOf(parsed.error),
+        ),
+      )
+    }
+    return this.withStorage((storage) => {
+      storage.setItem(KEY_PREFIX + entry.id, JSON.stringify(entry))
+      return summaryOf(entry)
+    })
+  }
+
+  async get(id: string): Promise<Result<SavedScenario>> {
+    return this.withStorage((storage) => {
+      const text = storage.getItem(KEY_PREFIX + id)
+      if (text === null) {
+        throw new ApplicationError('SCENARIO_NOT_FOUND', `저장한 시나리오가 없다: ${id}`)
+      }
+      const saved = parseEntry(text)
+      if (saved === undefined) {
+        throw new ApplicationError('STORED_SCENARIO_INVALID', `저장한 시나리오가 손상되었다: ${id}`)
+      }
+      return saved
+    })
+  }
+
+  async list(): Promise<Result<readonly SavedScenarioSummary[]>> {
+    return this.withStorage((storage) => {
+      const summaries: SavedScenarioSummary[] = []
+      for (let index = 0; index < storage.length; index += 1) {
+        const key = storage.key(index)
+        const saved = key?.startsWith(KEY_PREFIX)
+          ? parseEntry(storage.getItem(key) ?? '')
+          : undefined
+        if (saved !== undefined) {
+          summaries.push(summaryOf(saved))
+        }
+      }
+      return summaries.toSorted((left, right) => (left.savedAt < right.savedAt ? 1 : -1))
+    })
+  }
+
+  private withStorage<T>(action: (storage: ScenarioStorage) => T): Result<T> {
+    try {
+      return success(action(this.storage()))
+    } catch (error) {
+      return failure(
+        error instanceof ApplicationError
+          ? error
+          : new ApplicationError('STORAGE_UNAVAILABLE', '브라우저 저장소를 사용할 수 없다.'),
+      )
+    }
+  }
+}
+
+function parseEntry(text: string): SavedScenario | undefined {
+  try {
+    const parsed = savedScenarioSchema.safeParse(parseJsonStrict(text))
+    return parsed.success ? parsed.data : undefined
+  } catch {
+    return undefined
+  }
+}
+
+function summaryOf({ id, name, savedAt }: SavedScenario): SavedScenarioSummary {
+  return Object.freeze({ id, name, savedAt })
+}

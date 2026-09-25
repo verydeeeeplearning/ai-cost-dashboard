@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createGpuOption } from '@/domain/entities/deployment-option'
 import { calculateSelfHostCost } from '@/domain/services/self-host-cost'
-import { calculatedCost } from '@/domain/value-objects/cost-value'
+import { calculatedCost, unknownCost } from '@/domain/value-objects/cost-value'
 import { capacityPeriod, gpuOptionProps } from '../../../support/builders'
 import { d, usd } from '../../../support/values'
 
@@ -52,6 +52,74 @@ describe('calculateSelfHostCost', () => {
         code: 'PRICING_CONDITION',
         value: 'reserved_1_year',
       })
+    })
+  })
+
+  describe('임대 단가 누락', () => {
+    it('선택한 단가 조건의 GPU 단가가 없으면 GPU 비용은 미산정이고 GPU 수와 고정비는 산정한다', () => {
+      // Arrange
+      const option = createGpuOption(
+        gpuOptionProps({
+          acquisition: {
+            kind: 'rental',
+            pricingCondition: 'reserved_1_year',
+            billingUnit: 'gpu_hour',
+          },
+          recurringCosts: [{ component: 'personnel', basis: 'per_month', amount: d('100') }],
+        }),
+      )
+
+      // Act
+      const [period] = calculateSelfHostCost(option, [
+        capacityPeriod('Y1', '12', ONE_BILLION),
+      ]).periods
+
+      // Assert
+      expect(period?.activeGpus?.toString()).toBe('1')
+      expect(period?.components.compute?.cost).toEqual(
+        unknownCost('MISSING_PRICE', ['pricePerGpu']),
+      )
+      expect(period?.components.compute?.evidence.inputs).toContainEqual({
+        name: 'pricePerGpu',
+        value: null,
+        unit: 'USD/GPU-hour',
+      })
+      expect(period?.total).toEqual(unknownCost('MISSING_PRICE', ['pricePerGpu'], usd('1200')))
+    })
+
+    it('임대 GPU가 0개이면 단가가 없어도 GPU 비용은 $0이다', () => {
+      // Arrange
+      const option = createGpuOption(
+        gpuOptionProps({
+          acquisition: { kind: 'rental', pricingCondition: 'on_demand', billingUnit: 'gpu_hour' },
+        }),
+      )
+
+      // Act
+      const [period] = calculateSelfHostCost(option, [capacityPeriod('Y1', '12', '0')]).periods
+
+      // Assert
+      expect(period?.components.compute?.cost).toEqual(calculatedCost(usd('0')))
+    })
+
+    it('처리량과 단가가 모두 없으면 누락 필드를 모두 기록한다', () => {
+      // Arrange
+      const option = createGpuOption(
+        gpuOptionProps({
+          capacity: { headroomFactor: d('1'), gpusPerUnit: d('1') },
+          acquisition: { kind: 'rental', pricingCondition: 'on_demand', billingUnit: 'gpu_hour' },
+        }),
+      )
+
+      // Act
+      const [period] = calculateSelfHostCost(option, [
+        capacityPeriod('Y1', '12', ONE_BILLION),
+      ]).periods
+
+      // Assert
+      expect(period?.components.compute?.cost).toEqual(
+        unknownCost('INCOMPLETE_COMPONENTS', ['throughputPerGpu', 'pricePerGpu']),
+      )
     })
   })
 
@@ -135,7 +203,102 @@ describe('calculateSelfHostCost', () => {
     })
   })
 
+  describe('임대 단위 단가', () => {
+    it('인스턴스 단가는 GPU 수가 아니라 임대 단위 수에 곱하고, 근거에 단위 수를 기록한다', () => {
+      // Arrange: 8-GPU 인스턴스 시간당 $40.97, 필요 GPU 9개는 인스턴스 2개다
+      const option = createGpuOption(
+        gpuOptionProps({
+          capacity: {
+            headroomFactor: d('1'),
+            gpusPerUnit: d('8'),
+            throughput: { tokensPerGpuPerMonth: d(ONE_BILLION), source: 'estimated' },
+          },
+          acquisition: {
+            kind: 'rental',
+            pricingCondition: 'on_demand',
+            pricePerUnit: d('40.97'),
+            billingUnit: 'gpu_hour',
+            sourceRef: 'Infra TCO!Y36',
+          },
+        }),
+      )
+
+      // Act
+      const [period] = calculateSelfHostCost(option, [
+        capacityPeriod('M1', '1', '9000000000'),
+      ]).periods
+
+      // Assert
+      const compute = period?.components.compute
+      expect(compute?.cost).toEqual(calculatedCost(usd('59816.2')))
+      expect(compute?.evidence.inputs).toContainEqual({
+        name: 'rentalUnits',
+        value: '2',
+        unit: 'units',
+      })
+      expect(compute?.evidence.inputs).toContainEqual({
+        name: 'pricePerUnit',
+        value: '40.97',
+        unit: 'USD/unit-hour',
+        sourceRef: 'Infra TCO!Y36',
+      })
+    })
+  })
+
   describe('GPU 구매', () => {
+    it('구매 단위 단가는 새로 구매한 단위 수에 곱한다', () => {
+      // Arrange: 16-GPU 클러스터 1개 $232,000
+      const option = createGpuOption(
+        gpuOptionProps({
+          hosting: 'on_premise',
+          capacity: {
+            headroomFactor: d('1'),
+            gpusPerUnit: d('16'),
+            throughput: { tokensPerGpuPerMonth: d(ONE_BILLION), source: 'estimated' },
+          },
+          acquisition: { kind: 'purchase', pricePerUnit: d('232000') },
+        }),
+      )
+
+      // Act
+      const result = calculateSelfHostCost(option, [
+        capacityPeriod('Y1', '12', '10000000000'),
+        capacityPeriod('Y2', '12', '30000000000'),
+        capacityPeriod('Y3', '12', '90000000000'),
+      ])
+
+      // Assert
+      expect(result.periods.map((period) => period.components.compute?.cost)).toEqual([
+        calculatedCost(usd('232000')),
+        calculatedCost(usd('232000')),
+        calculatedCost(usd('928000')),
+      ])
+      expect(result.periods[2]?.components.compute?.evidence.inputs).toContainEqual({
+        name: 'purchasedUnits',
+        value: '4',
+        unit: 'units',
+      })
+    })
+
+    it('구매 단가가 없으면 구매 비용은 미산정이다', () => {
+      // Arrange
+      const option = createGpuOption(
+        gpuOptionProps({ hosting: 'on_premise', acquisition: { kind: 'purchase' } }),
+      )
+
+      // Act
+      const [first, second] = calculateSelfHostCost(option, [
+        capacityPeriod('Y1', '12', ONE_BILLION),
+        capacityPeriod('Y2', '12', ONE_BILLION),
+      ]).periods
+
+      // Assert
+      expect(first?.purchasedGpus?.toString()).toBe('1')
+      expect(first?.components.compute?.cost).toEqual(unknownCost('MISSING_PRICE', ['pricePerGpu']))
+      expect(second?.purchasedGpus?.toString()).toBe('0')
+      expect(second?.components.compute?.cost).toEqual(calculatedCost(usd('0')))
+    })
+
     const purchaseOption = () =>
       createGpuOption(
         gpuOptionProps({

@@ -47,6 +47,15 @@ export const DECISION_GATE_REASON_CODES = Object.freeze({
   estimatedThroughput: 'ESTIMATED_THROUGHPUT',
 } as const)
 
+/**
+ * 결론이 유지되는 조건의 코드다. THROUGHPUT_AT_LEAST는 GPU당 월 처리량이 값 이상일 때,
+ * THROUGHPUT_BELOW는 값 미만일 때 기준 처리량의 비교 결과가 유지된다는 뜻이다.
+ */
+export const DECISION_CONDITION_CODES = Object.freeze({
+  throughputAtLeast: 'THROUGHPUT_AT_LEAST',
+  throughputBelow: 'THROUGHPUT_BELOW',
+} as const)
+
 /** 업무별 배포 방식 선택을 거부한 사유 코드다. */
 export const SELECTION_ERROR_REASONS = Object.freeze({
   missingSelection: 'MISSING_SELECTION',
@@ -60,3 +69,4 @@ export type EligibilityViolationCode = CodeOf<typeof ELIGIBILITY_VIOLATION_CODES
 export type ComparabilityIssueCode = CodeOf<typeof COMPARABILITY_ISSUE_CODES>
 export type DecisionGateReasonCode = CodeOf<typeof DECISION_GATE_REASON_CODES>
 export type SelectionErrorReason = CodeOf<typeof SELECTION_ERROR_REASONS>
+export type DecisionConditionCode = CodeOf<typeof DECISION_CONDITION_CODES>

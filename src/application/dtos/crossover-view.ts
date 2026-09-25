@@ -1,0 +1,65 @@
+import type { CalculationRecordDto, CostValueDto, MoneyDto } from '@/application/dtos/common'
+import type { SearchResultDto } from '@/application/dtos/decision-summary'
+import type { QualityTier } from '@/application/dtos/scenario-input'
+import type { ThroughputDto } from '@/application/dtos/scenario-overview'
+
+/** 전환 지점 화면의 조작 값이다. 값을 비우면 기준정보와 시나리오의 기본값을 사용한다. */
+export interface CrossoverSettings {
+  readonly selfHostOptionId?: string
+  /** GPU당 월 처리량(토큰)이다. 지정하면 추정값으로 계산한다. */
+  readonly tokensPerGpuPerMonth?: string
+  /** 자체 운영의 월 운영 고정비다. 지정하지 않으면 기준정보의 운영 고정비를 사용한다. */
+  readonly operatingCostPerMonth?: string
+  /** 비교할 월 토큰 사용량이다. 지정하지 않으면 마지막 기간의 사용량이다. */
+  readonly monthlyTokens?: string
+}
+
+export interface CrossoverSeriesDto {
+  readonly optionId: string
+  readonly kind: 'api' | 'gpu'
+  readonly points: readonly { readonly monthlyTokens: string; readonly cost: CostValueDto }[]
+}
+
+export interface UsagePresetDto {
+  readonly periodId: string
+  readonly label: string
+  readonly monthlyTokens: string
+}
+
+/** 사용량별 전환 지점 화면(시안 B)의 표시 데이터다. */
+export interface CrossoverViewDto {
+  readonly record: CalculationRecordDto
+  readonly tier: QualityTier
+  readonly selfHostOptionId: string
+  readonly apiOptionIds: readonly string[]
+  /** 자체 운영 대안과 같은 등급의 API 대안의 조건을 모두 충족하는 업무다. 사용량은 이 업무들의 토큰 합이다. */
+  readonly workloadIds: readonly string[]
+  readonly usagePresets: readonly UsagePresetDto[]
+  readonly monthlyTokens: string
+  readonly inputShare: string
+  readonly range: { readonly minMonthlyTokens: string; readonly maxMonthlyTokens: string }
+  readonly throughput: ThroughputDto
+  readonly operatingCostPerMonth: CostValueDto
+  readonly series: readonly CrossoverSeriesDto[]
+  readonly costsAtUsage: readonly {
+    readonly optionId: string
+    readonly cost: CostValueDto
+    readonly provisionedGpus?: string
+  }[]
+  readonly crossovers: readonly {
+    readonly apiOptionId: string
+    readonly result: SearchResultDto<{
+      readonly monthlyTokens: string
+      readonly selfHostCost: MoneyDto
+      readonly apiCost: MoneyDto
+    }>
+  }[]
+  readonly threshold: {
+    readonly apiOptionId: string
+    readonly result: SearchResultDto<{
+      readonly tokensPerGpuPerMonth: string
+      readonly selfHostCost: MoneyDto
+      readonly apiCost: MoneyDto
+    }>
+  }
+}

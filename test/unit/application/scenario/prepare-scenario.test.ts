@@ -1,0 +1,107 @@
+import { describe, expect, it } from 'vitest'
+import { ApplicationError } from '@/application/errors'
+import { canonicalJson, prepareScenario, runUseCase } from '@/application/scenario/prepare-scenario'
+import { DomainError, InvalidInputError, InvalidSelectionError } from '@/domain/errors/domain-error'
+import {
+  FakeHasher,
+  FakeReferenceDataRepository,
+  syntheticScenario,
+} from '../../../support/application'
+
+describe('runUseCase', () => {
+  it('Application 오류는 오류 코드와 입력 항목별 오류를 그대로 반환한다', async () => {
+    // Act
+    const result = await runUseCase(async () => {
+      throw new ApplicationError('STORAGE_UNAVAILABLE', '저장소를 사용할 수 없다.')
+    })
+
+    // Assert
+    expect(result).toEqual({
+      ok: false,
+      error: { code: 'STORAGE_UNAVAILABLE', message: '저장소를 사용할 수 없다.', issues: [] },
+    })
+  })
+
+  it.each<[string, DomainError, string]>([
+    ['입력 오류', new InvalidInputError('months', '개월 수 오류'), 'months'],
+    [
+      '선택 오류',
+      new InvalidSelectionError('INELIGIBLE_OPTION', 'agent', '조건 미충족'),
+      'selection.agent',
+    ],
+    ['그 밖의 Domain 오류', new DomainError('INVALID_ARGUMENT', '인자 오류'), ''],
+  ])('Domain 규칙 위반은 INVALID_SCENARIO로 반환한다: %s', async (_label, error, path) => {
+    // Act
+    const result = await runUseCase(async () => {
+      throw error
+    })
+
+    // Assert
+    expect(result).toMatchObject({
+      ok: false,
+      error: { code: 'INVALID_SCENARIO', issues: [{ path, code: error.code }] },
+    })
+  })
+
+  it('Application 오류나 Domain 오류가 아닌 예외는 결함이므로 다시 던진다', async () => {
+    await expect(
+      runUseCase(async () => {
+        throw new TypeError('결함')
+      }),
+    ).rejects.toThrow(TypeError)
+  })
+})
+
+describe('prepareScenario', () => {
+  const dependencies = () => ({
+    referenceData: new FakeReferenceDataRepository(),
+    hasher: new FakeHasher(),
+  })
+
+  it('처리량 입력의 수치 표기가 달라도 같은 해시를 만든다', async () => {
+    // Arrange
+    const throughput = (tokensPerGpuPerMonth: string) =>
+      syntheticScenario({ throughput: { tokensPerGpuPerMonth, source: 'estimated' } })
+
+    // Act
+    const [first, second] = await Promise.all([
+      prepareScenario(throughput('3000000000'), dependencies()),
+      prepareScenario(throughput('3000000000.000'), dependencies()),
+    ])
+
+    // Assert
+    expect(second.record.inputHash).toBe(first.record.inputHash)
+  })
+
+  it('유스케이스별 추가 입력을 해시에 포함한다', async () => {
+    // Act
+    const [plain, extended] = await Promise.all([
+      prepareScenario(syntheticScenario(), dependencies()),
+      prepareScenario(syntheticScenario(), dependencies(), { extraInput: () => ({ view: 'x' }) }),
+    ])
+
+    // Assert
+    expect(extended.record.inputHash).not.toBe(plain.record.inputHash)
+  })
+
+  it('추가 입력의 검사 오류를 시나리오 입력 오류와 함께 반환한다', async () => {
+    // Act
+    const error = await prepareScenario(syntheticScenario(), dependencies(), {
+      validate: () => [{ path: 'crossover.monthlyTokens', code: 'OUT_OF_RANGE', message: '범위' }],
+    }).catch((caught: unknown) => caught)
+
+    // Assert
+    expect(error).toBeInstanceOf(ApplicationError)
+    expect((error as ApplicationError).issues.map(({ path }) => path)).toEqual([
+      'crossover.monthlyTokens',
+    ])
+  })
+})
+
+describe('canonicalJson', () => {
+  it('중첩된 객체의 속성도 이름 순으로 정렬하고 배열 순서는 유지한다', () => {
+    expect(canonicalJson({ b: 1, a: { d: [3, 1], c: null } })).toBe(
+      '{"a":{"c":null,"d":[3,1]},"b":1}',
+    )
+  })
+})

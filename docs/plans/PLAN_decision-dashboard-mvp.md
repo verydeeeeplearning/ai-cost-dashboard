@@ -278,37 +278,41 @@ pnpm test:e2e         # playwright (5단계부터)
 
 ### Phase 4: 기준정보, 저장 어댑터, 유스케이스
 **Goal**: 워크북 기반 기준정보 릴리스, 스키마 검증, 저장 어댑터, 유스케이스, 의존성 조립을 구현한다.
-**Status**: Pending
+**Status**: Complete
 **Estimated**: 3~4시간
 
 #### RED: Write Failing Tests First
-- [ ] Test 4.1: 유스케이스(포트 모의 객체 사용)
+- [x] Test 4.1: 유스케이스(포트 모의 객체 사용)
   - File(s): `test/unit/application/use-cases/calculate-scenario.test.ts`, `build-deployment-mix.test.ts`, `compose-decision-summary.test.ts`, `analyze-crossover.test.ts`, `export-result-csv.test.ts`
   - Scenarios: 계산 시작 시 기준정보 버전을 하나로 고정하고 계산 중 다시 조회하지 않는다. 계산 기록에 releaseId, engineVersion, inputHash를 포함한다. 같은 입력은 같은 hash를 만든다. CSV는 업무, 배포 방식, 기간, 상태, 금액, 통화, 사유, 기준정보 버전, 계산 실행 ID 열을 포함한다
-- [ ] Test 4.2: JSON 기준정보 저장소
+- [x] Test 4.2: JSON 기준정보 저장소
   - File(s): `test/integration/infrastructure/json-reference-data-repository.test.ts`
   - Scenarios: 실제 릴리스 파일 로드. 필수 필드 누락은 필드 경로를 포함한 오류. 중복 단가 조건은 오류. 근거 없는 0원 단가는 오류. 모델 ID 중복은 오류
-- [ ] Test 4.3: URL 상태 코덱
+- [x] Test 4.3: URL 상태 코덱
   - File(s): `test/integration/infrastructure/url-share-state-codec.test.ts`
   - Scenarios: 왕복 복원. 스키마 버전 불일치는 오류. 손상된 문자열은 오류이며 기본값으로 대체하지 않는다
-- [ ] Test 4.4: 브라우저 저장소
+- [x] Test 4.4: 브라우저 저장소
   - File(s): `test/integration/infrastructure/local-storage-scenario-repository.test.ts`
   - Scenarios: 저장, 조회, 목록. 저장소 접근 예외는 오류로 반환하고 앱 동작은 유지한다
-- [ ] Test 4.5: 의존성 조립
+- [x] Test 4.5: 의존성 조립
   - File(s): `test/integration/infrastructure/container.test.ts`
   - Scenarios: 조립한 유스케이스로 실제 기준정보의 기본 시나리오를 계산한다
+- [x] 추가 테스트(계획 외)
+  - File(s): `test/unit/application/scenario/scenario-validation.test.ts`, `scenario-model.test.ts`, `prepare-scenario.test.ts`, `crossover-basis.test.ts`, `test/unit/application/mappers/mix-dto.test.ts`, `test/unit/application/use-cases/create-default-scenario.test.ts`, `test/integration/infrastructure/csv-result-exporter.test.ts`, `sha256-hasher.test.ts`, `test/unit/domain/services/crossover.test.ts`
+  - Scenarios: 입력 형식 검사(버전, 단가 조건, 기간·업무의 중복과 누락, 정의되지 않은 값). 가정 조정(참여율 상한 1, 업무 토큰, 처리량 배수). 오류 변환(Domain 규칙 위반은 INVALID_SCENARIO로 반환하고 그 밖의 예외는 다시 던진다). 차트 표본 위치. CSV 인용과 수식 주입 방지. SHA-256 표준 시험 벡터. GPU 단가가 없는 처리량 임계값은 미산정
 
 #### GREEN: Implement to Make Tests Pass
-- [ ] Task 4.6: `src/application/ports/*`, `src/application/dtos/*`, `src/application/use-cases/*`
-- [ ] Task 4.7: `src/infrastructure/reference-data/releases/2026-06-workbook.json`(모든 값에 원본 셀 위치와 '검증 전' 상태 기록), `schema.ts`, `json-reference-data-repository.ts`
-- [ ] Task 4.8: `src/infrastructure/persistence/url-share-state-codec.ts`, `local-storage-scenario-repository.ts`, `src/infrastructure/export/csv-result-exporter.ts`, `src/infrastructure/config/container.ts`
+- [x] Task 4.6: `src/application/ports/*`, `src/application/dtos/*`, `src/application/use-cases/*`
+- [x] Task 4.7: `src/infrastructure/reference-data/releases/2026-06-workbook.json`(모든 값에 원본 셀 위치와 '검증 전' 상태 기록), `schema.ts`, `json-reference-data-repository.ts`
+- [x] Task 4.8: `src/infrastructure/persistence/url-share-state-codec.ts`, `local-storage-scenario-repository.ts`, `src/infrastructure/export/csv-result-exporter.ts`, `src/infrastructure/config/container.ts`
+- [x] 추가 구현(계획 외): `src/application/scenario/*`(입력 검사, 계산 모델, 실행 준비, 조합 평가, 전환 지점 기준, 가정 평가), `src/application/mappers/*`, `src/infrastructure/hashing/sha256-hasher.ts`, `src/infrastructure/persistence/scenario-schema.ts`
 
 #### REFACTOR: Clean Up Code
-- [ ] Task 4.9: DTO 이름과 필드를 화면 요구에 맞춰 정리한다
+- [x] Task 4.9: DTO 이름과 필드를 화면 요구에 맞춰 정리한다
 
 #### Quality Gate
-- [ ] Phase 1과 같은 항목 전체 통과
-- [ ] Application 커버리지 90% 이상, Infrastructure 커버리지 80% 이상
+- [x] Phase 1과 같은 항목 전체 통과
+- [x] Application 커버리지 90% 이상, Infrastructure 커버리지 80% 이상
 
 ### Phase 5: 시안 C 업무별 조합 화면과 시나리오 입력
 **Goal**: 업무별 조건 설정, 조건 충족 대안 선택, 선택 조합 합계, 근거 보기를 제공하는 `/mix` 화면을 구현한다.
@@ -424,12 +428,12 @@ pnpm test:e2e         # playwright (5단계부터)
 - Phase 1: 100% (2026-09-25 완료, 태그 `phase-1`)
 - Phase 2: 100% (2026-09-25 완료, 태그 `phase-2`)
 - Phase 3: 100% (2026-09-25 완료. main 반영과 태그 `phase-3`는 사용자 확인 대기)
-- Phase 4: 0%
+- Phase 4: 100% (2026-09-25 완료. main 반영과 태그 `phase-4`는 사용자 확인 대기)
 - Phase 5: 0%
 - Phase 6: 0%
 - Phase 7: 0%
 
-Overall: 43% (7단계 중 3단계 완료)
+Overall: 57% (7단계 중 4단계 완료)
 
 ## Notes & Learnings
 
@@ -490,3 +494,35 @@ Overall: 43% (7단계 중 3단계 완료)
 - GPU 수 산정을 보정했다. 몫을 올림한 GPU 수의 처리량 합계가 수요보다 작으면 1개를 더하므로 수요가 있으면 GPU는 1개 이상이다. 탐색 단위 개수는 반올림으로 최대 처리량을 넘지 않게 줄이고, 통화가 다른 두 대안의 전환 지점 분석, 같은 비용 요소의 중복 지정, 정의되지 않은 업무·기간의 수요는 거부한다.
 - 결론 표시 조건은 적용 불가 값을 통과시키지만 결론 구성은 산정되지 않은 총비용을 거부한다. 4단계 유스케이스는 총비용이 산정 값일 때만 권장 조합을 구성한다.
 - 이번 작업은 `claude/dreamy-meitner-ifb0we` 브랜치에 커밋하고 push했다. main 반영과 `phase-3` 태그는 사용자 확인 후 진행한다.
+
+### Phase 4 기록 (2026-09-25)
+
+- 4단계를 완료했다. 테스트는 597개이고 커버리지는 Application이 구문 100%, 분기 98.23%이며 Infrastructure가 구문 98.73%, 분기 91.39%다.
+- 유스케이스는 실행할 때마다 기준정보 릴리스를 한 번 조회해 고정한다. 입력 검사, 계산 모델 생성, 입력 해시 계산은 `prepareScenario`가 맡고 계산 중에는 릴리스를 다시 조회하지 않는다.
+- 입력 해시는 엔진 버전, 릴리스 ID, 정규화한 시나리오 입력을 SHA-256으로 계산한 값이다. 기간과 업무는 ID 순으로 정렬하고 10진 문자열은 정규 문자열로 바꾸며 객체 속성은 이름 순으로 직렬화한다. 계산 실행 ID는 해시의 앞 16자리로 만든다. 전환 지점 화면의 조작 값도 해시에 포함한다.
+- SHA-256은 WebCrypto 대신 직접 구현했다. WebCrypto는 보안 컨텍스트(HTTPS, localhost)에서만 동작해서 실행 환경마다 결과가 달라질 수 있기 때문이다. 표준 시험 벡터 3개와 Node.js SHA-256 비교(무작위 문자열 200개, 블록 경계 길이)로 검증했다. 입력을 식별하는 용도이며 보안 목적으로 쓰지 않는다.
+- 조합 표의 칸 금액은 그 칸을 선택한 조합을 계산 엔진으로 다시 계산해 구한다. 해당 업무의 선택만 바꾸므로 공유 GPU 수와 고정비 배분도 함께 바뀐다. 워크북 기준정보(업무 4개, 대안 9개)의 조합 화면 계산은 약 36ms가 걸렸다.
+- 품질 조건을 설정하지 않은 업무(requiredTier가 null)는 가장 낮은 등급을 요구 등급으로 사용해 모든 대안을 비교한다. 결론은 표시하지 않는다.
+- 결론 표시 조건은 질문마다 점검한다. 필요 예산은 선택 조합의 비용과 비교 조건만 확인한다. 배포 방식 선택과 비용 절감은 기준안의 비용과 비교 조건도 확인한다. 처리량의 영향도 질문마다 판단한다. 필요 예산은 처리량 가정 범위에서 누적 금액이 바뀌면 조건부 결론이다. 나머지 두 질문은 선택 조합과 기준안의 우열이 바뀔 때 조건부로 표시한다.
+- 결론이 유지되는 처리량 조건은 가정 범위(낮음·높음 배수) 안에서 탐색 단위의 배수를 이진 탐색해 찾는다. 기준 처리량의 우열이 높은 처리량의 우열과 같으면 `THROUGHPUT_AT_LEAST`, 다르면 `THROUGHPUT_BELOW`로 표시한다. 조건 코드는 `reason-codes.ts`의 `DECISION_CONDITION_CODES`에 추가했다.
+- 결론이 달라지는 처리량(전환 조건)은 선택 조합의 GPU 임대 대안을 우선 사용한다. 선택 조합에 없으면 기준정보의 전환 지점 기본 대안을 쓴다. 비교 대상은 사용량이 있는 마지막 기간의 월 사용량에서 엔진 월 비용이 가장 낮은 같은 등급 API 대안이다. 워크북 기본 시나리오에서는 3년차 월 142.7B 토큰 기준 GPU당 월 4.2B가 임계값이다. 3단계의 직접 계산(월 156.974B에서 4.1B)과 같은 범위의 값이다.
+- 구현 중 Domain 결함 1건을 찾았다. `findThroughputThreshold`는 API 비용의 미산정만 확인해서 GPU 단가가 없으면 탐색 중에 예외가 발생했다. 실패하는 테스트 2건을 먼저 추가한 뒤 탐색 전에 GPU 비용의 미산정 여부도 확인해 두 사유를 합치도록 수정했다.
+- 기준정보 규칙 4개를 추가했다. 가정 배수는 0보다 커야 하고 높음 배수는 낮음 배수 이상이어야 한다. 운영 고정비는 월 금액이나 연 금액만 허용한다. 전환 지점 기본 대안에는 품질 등급이 같은 API 대안이 있어야 한다.
+- 전환 지점 화면에서 사용자가 운영 고정비를 입력하면 인력비 하나로 계산한다. 기준정보의 운영 고정비는 인력비와 소프트웨어 비용으로 나뉘지만 화면은 월 합계 하나만 조작하기 때문이다. 운영 고정비의 월 금액도 계산 엔진의 반복 비용 계산으로 구한다.
+- 차트 표본 위치는 로그 간격을 부동소수점으로 계산한 뒤 정수로 반올림한다. 부동소수점은 표본 위치에만 쓰고 금액은 표본마다 계산 엔진으로 계산한다.
+- 공유 링크는 JSON을 UTF-8 base64url로 부호화한다. 손상된 문자열, 잘못된 UTF-8, 정의되지 않은 속성, `__proto__` 키는 SHARE_STATE_INVALID로 거부하고 버전이 다르면 SHARE_STATE_VERSION_MISMATCH로 거부한다. zod 4의 레코드 스키마는 `__proto__` 키를 오류 없이 버려서 JSON 해석 단계에서 먼저 거부한다.
+- 브라우저 저장소는 호출할 때마다 가져온다. 브라우저에 따라 localStorage에 접근하는 순간 예외가 발생하기 때문이다. 손상된 항목을 조회하면 새 오류 코드 STORED_SCENARIO_INVALID를 반환하고 목록에서는 제외한다.
+- CSV는 RFC 4180 형식(CRLF, 큰따옴표 인용)이고 UTF-8 BOM으로 시작한다. 수식으로 해석될 수 있는 문자열(=, +, -, @, 탭, CR로 시작)에는 작은따옴표를 붙이며 음수와 소수는 그대로 둔다.
+- 테스트 보조 함수 이름을 `useCase`에서 `createUseCase`로 바꿨다. use로 시작하는 함수 이름은 ESLint가 React Hook으로 판단해 규칙 위반으로 보고하기 때문이다.
+- 커밋 전에 코드 검토 에이전트로 4단계 변경을 점검했다. 계산 규칙 7개(엔진 밖 비용 산식 금지, 미산정·적용 불가 값의 0 변환 금지, 선택 조합만 합산, 단가 조건 하나, 릴리스 한 번 조회, 결정적 입력 해시, 계층 의존 규칙)를 위반한 곳은 없었다. SHA-256은 700개가 넘는 입력으로 Node.js 결과와 비교했다.
+- 검토에서 확인한 결함은 실패하는 테스트를 먼저 추가한 뒤 고쳤다.
+  - 저장소와 공유 링크가 다시 읽을 수 없는 값을 기록할 수 있었다. 이제 쓰기 전에 읽기와 같은 스키마로 검사한다. 10진 문자열은 입력 검사, 저장소, 공유 링크 모두 40자까지 받는다(`MAX_DECIMAL_TEXT_LENGTH`, 오류 코드 TOO_LONG).
+  - 기준정보 적재 단계가 Domain 규칙 일부를 검사하지 않아서 기준정보의 오류가 사용자 입력 오류로 보고되었다. 이제 적재 단계에서 거부한다. 대상은 연산 비용을 가격 포함 요소로 지정한 경우, 같은 비용 요소의 반복 비용 중복, API 대안의 GPU 수 기준 금액, 반복 비용 요소와 가격 포함 요소의 중복, 운영 고정비의 요소 중복, 업무 조건을 충족하지 않는 기본 선택이다.
+  - 칸 근거의 순서가 계산 순서와 달랐다. 이제 수요, 직접 비용, GPU 수, 요소별 비용, 공유 비용 배분 순서로 기록한다.
+  - 전환 지점 사용량 범위의 최솟값 오류와 탐색 단위 오류가 다른 필드 경로로 보고되었다. 필드마다 따로 보고하도록 고쳤다.
+  - GPU당 월 처리량이 아주 작으면 민감도 분석의 배수를 곱한 값이 0이 되어 결론 구성이 실패했다. 처리량 입력의 최솟값을 GPU당 월 1토큰으로 정했다.
+  - 전환 지점 화면을 기본 설정으로 열면 다른 화면과 같은 계산 실행 ID를 쓴다. 조작 값이 모두 기본값이면 입력 해시에 조작 값을 넣지 않기 때문이다.
+  - 처리량 하한 조건(`THROUGHPUT_AT_LEAST`)은 탐색 단위 때문에 기준 처리량보다 크게 나올 수 있어서 기준 처리량으로 제한했다. 선택 조합과 기준안에 단위 크기가 다른 GPU 대안이 함께 있으면 우열이 여러 번 바뀔 수 있다. 이때 조건 값은 근삿값이다.
+  - 전환 지점 분석의 사용량에는 자체 운영 대안과 같은 등급의 API 대안을 모두 쓸 수 있는 업무만 포함한다.
+  - 테스트 제목과 검증 내용이 어긋난 테스트 4건을 바로잡았다. 대상은 릴리스 지정, 계산 실행 ID 일치, `__proto__` 키 거부, 릴리스 1회 조회 검증이다.
+- 반영하지 않은 지적이 하나 있다. 단위 단가를 쓰는 대안도 단가가 없으면 누락 필드를 `pricePerGpu`로 표시한다. 두 단가가 모두 없을 때는 어느 단가가 필요했는지 계산 엔진이 알 수 없어서다. 화면은 이 필드를 'GPU 단가'로 표시한다.

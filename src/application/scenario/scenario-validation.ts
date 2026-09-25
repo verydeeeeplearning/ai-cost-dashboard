@@ -1,0 +1,216 @@
+import { MAX_DECIMAL_TEXT_LENGTH, type ScenarioInput } from '@/application/dtos/scenario-input'
+import type { FieldIssue } from '@/application/errors'
+import type { ReferenceRelease } from '@/application/reference-data/reference-release'
+import { RENTAL_PRICING_CONDITIONS, THROUGHPUT_SOURCES } from '@/domain/entities/deployment-option'
+import { DATA_REQUIREMENTS } from '@/domain/entities/workload'
+import { evaluateEligibility } from '@/domain/policies/eligibility'
+import { Decimal } from '@/domain/value-objects/decimal'
+import { QUALITY_TIERS } from '@/domain/value-objects/quality-tier'
+import type { ScenarioModel } from './scenario-model'
+
+type SelectionKey = 'selection' | 'baselineSelection'
+
+/**
+ * GPU당 월 처리량의 최솟값이다. 민감도 분석은 처리량에 배수를 곱하므로, 1토큰보다 작은 처리량은
+ * 소수점 이하 12자리에서 0이 되어 계산할 수 없다.
+ */
+export const MIN_THROUGHPUT = Decimal.ONE
+
+/**
+ * 시나리오 입력의 형식과 범위를 검사한다. 오류 경로는 배열 순서가 아니라 ID로 표시한다.
+ * 예를 들어 'workloads.chat.participationRates.Y1'이다.
+ */
+export function validateScenarioFields(
+  input: ScenarioInput,
+  release: ReferenceRelease,
+): FieldIssue[] {
+  return [
+    ...(input.schemaVersion === 1
+      ? []
+      : [issue('schemaVersion', 'UNSUPPORTED_VERSION', '지원하지 않는 시나리오 버전이다')]),
+    ...(oneOf(input.pricingCondition, RENTAL_PRICING_CONDITIONS)
+      ? []
+      : [issue('pricingCondition', 'INVALID_VALUE', '정의되지 않은 GPU 단가 조건이다')]),
+    ...periodIssues(input, release),
+    ...workloadIssues(input, release),
+    ...throughputIssues(input),
+    ...selectionShapeIssues(input, release, 'selection'),
+    ...selectionShapeIssues(input, release, 'baselineSelection'),
+  ]
+}
+
+/** 선택한 배포 방식이 업무 조건을 충족하는지 검사한다. 형식 검사를 통과한 모델에만 사용한다. */
+export function validateSelections(model: ScenarioModel): FieldIssue[] {
+  return (['selection', 'baselineSelection'] as const).flatMap((key) =>
+    model.workloads.flatMap((workload) => {
+      const option = model.options.find(({ id }) => id === model.input[key][workload.id])
+      if (option === undefined || evaluateEligibility(workload, option).eligible) {
+        return []
+      }
+      return [
+        issue(
+          `${key}.${workload.id}`,
+          'INELIGIBLE_OPTION',
+          '업무 조건을 충족하지 않는 배포 방식이다',
+        ),
+      ]
+    }),
+  )
+}
+
+/** 10진 문자열을 해석한다. 형식이 잘못되었으면 값이 없다. */
+export function parseDecimal(text: string): Decimal | undefined {
+  try {
+    return Decimal.parse(text)
+  } catch {
+    return undefined
+  }
+}
+
+/** 0 이상 또는 지정한 범위의 10진 문자열인지 검사한다. */
+export function decimalIssues(
+  text: string | undefined,
+  path: string,
+  range: { readonly min?: Decimal; readonly max?: Decimal; readonly positive?: boolean },
+): FieldIssue[] {
+  if (text === undefined) {
+    return [issue(path, 'MISSING', '값이 없다')]
+  }
+  if (text.length > MAX_DECIMAL_TEXT_LENGTH) {
+    return [issue(path, 'TOO_LONG', `${MAX_DECIMAL_TEXT_LENGTH}자 이하로 입력한다`)]
+  }
+  const value = parseDecimal(text)
+  if (value === undefined) {
+    return [issue(path, 'INVALID_DECIMAL', '10진 숫자 형식이 아니다')]
+  }
+  const tooSmall =
+    (range.positive === true && !value.isPositive()) ||
+    (range.min !== undefined && value.compare(range.min) < 0)
+  const tooLarge = range.max !== undefined && value.compare(range.max) > 0
+  return tooSmall || tooLarge ? [issue(path, 'OUT_OF_RANGE', '허용 범위를 벗어났다')] : []
+}
+
+export function issue(path: string, code: string, message: string): FieldIssue {
+  return { path, code, message }
+}
+
+function periodIssues(input: ScenarioInput, release: ReferenceRelease): FieldIssue[] {
+  const releaseIds = release.periods.map(({ periodId }) => periodId)
+  return [
+    ...release.periods.flatMap(({ periodId }) => {
+      const entries = input.periods.filter((period) => period.periodId === periodId)
+      if (entries.length > 1) {
+        return [issue(`periods.${periodId}`, 'DUPLICATE', '같은 기간을 두 번 입력했다')]
+      }
+      return decimalIssues(entries[0]?.employees, `periods.${periodId}.employees`, {
+        min: Decimal.ZERO,
+      })
+    }),
+    ...input.periods
+      .filter(({ periodId }) => !releaseIds.includes(periodId))
+      .map(({ periodId }) =>
+        issue(`periods.${periodId}`, 'UNKNOWN_PERIOD', '기준정보에 없는 기간이다'),
+      ),
+  ]
+}
+
+function workloadIssues(input: ScenarioInput, release: ReferenceRelease): FieldIssue[] {
+  const releaseIds = release.workloads.map(({ id }) => id)
+  const periodIds = release.periods.map(({ periodId }) => periodId)
+  return [
+    ...release.workloads.flatMap(({ id }) => {
+      const entries = input.workloads.filter(({ workloadId }) => workloadId === id)
+      const [entry] = entries
+      if (entry === undefined || entries.length > 1) {
+        return [
+          entry === undefined
+            ? issue(`workloads.${id}`, 'MISSING', '업무 입력이 없다')
+            : issue(`workloads.${id}`, 'DUPLICATE', '같은 업무를 두 번 입력했다'),
+        ]
+      }
+      const base = `workloads.${id}`
+      return [
+        ...(entry.requiredTier === null || oneOf(entry.requiredTier, QUALITY_TIERS)
+          ? []
+          : [issue(`${base}.requiredTier`, 'INVALID_VALUE', '정의되지 않은 품질 등급이다')]),
+        ...(oneOf(entry.dataRequirement, DATA_REQUIREMENTS)
+          ? []
+          : [
+              issue(
+                `${base}.dataRequirement`,
+                'INVALID_VALUE',
+                '정의되지 않은 데이터 처리 조건이다',
+              ),
+            ]),
+        ...periodIds.flatMap((periodId) =>
+          decimalIssues(
+            Object.hasOwn(entry.participationRates, periodId)
+              ? entry.participationRates[periodId]
+              : undefined,
+            `${base}.participationRates.${periodId}`,
+            { min: Decimal.ZERO, max: Decimal.ONE },
+          ),
+        ),
+        ...Object.keys(entry.participationRates)
+          .filter((periodId) => !periodIds.includes(periodId))
+          .map((periodId) =>
+            issue(
+              `${base}.participationRates.${periodId}`,
+              'UNKNOWN_PERIOD',
+              '기준정보에 없는 기간이다',
+            ),
+          ),
+      ]
+    }),
+    ...input.workloads
+      .filter(({ workloadId }) => !releaseIds.includes(workloadId))
+      .map(({ workloadId }) =>
+        issue(`workloads.${workloadId}`, 'UNKNOWN_WORKLOAD', '기준정보에 없는 업무다'),
+      ),
+  ]
+}
+
+function throughputIssues(input: ScenarioInput): FieldIssue[] {
+  const { throughput } = input
+  if (throughput === undefined) {
+    return []
+  }
+  return [
+    ...decimalIssues(throughput.tokensPerGpuPerMonth, 'throughput.tokensPerGpuPerMonth', {
+      min: MIN_THROUGHPUT,
+    }),
+    ...(oneOf(throughput.source, THROUGHPUT_SOURCES)
+      ? []
+      : [issue('throughput.source', 'INVALID_VALUE', '정의되지 않은 처리량 출처다')]),
+  ]
+}
+
+function selectionShapeIssues(
+  input: ScenarioInput,
+  release: ReferenceRelease,
+  key: SelectionKey,
+): FieldIssue[] {
+  const selection = input[key]
+  const workloadIds = release.workloads.map(({ id }) => id)
+  const optionIds = release.options.map(({ id }) => id)
+  return [
+    ...workloadIds.flatMap((workloadId) => {
+      const optionId = Object.hasOwn(selection, workloadId) ? selection[workloadId] : undefined
+      if (optionId === undefined) {
+        return [issue(`${key}.${workloadId}`, 'MISSING', '업무의 배포 방식을 선택하지 않았다')]
+      }
+      return optionIds.includes(optionId)
+        ? []
+        : [issue(`${key}.${workloadId}`, 'UNKNOWN_OPTION', '기준정보에 없는 배포 방식이다')]
+    }),
+    ...Object.keys(selection)
+      .filter((workloadId) => !workloadIds.includes(workloadId))
+      .map((workloadId) =>
+        issue(`${key}.${workloadId}`, 'UNKNOWN_WORKLOAD', '기준정보에 없는 업무다'),
+      ),
+  ]
+}
+
+function oneOf<T extends string>(value: string, allowed: readonly T[]): value is T {
+  return (allowed as readonly string[]).includes(value)
+}

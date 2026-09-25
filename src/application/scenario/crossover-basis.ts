@@ -1,0 +1,197 @@
+import type { FieldIssue } from '@/application/errors'
+import type {
+  RecurringCostTemplate,
+  ReferenceRelease,
+} from '@/application/reference-data/reference-release'
+import {
+  createGpuOption,
+  type ApiDeploymentOption,
+  type DeploymentOption,
+  type GpuDeploymentOption,
+  type RecurringCost,
+} from '@/domain/entities/deployment-option'
+import { evaluateEligibility } from '@/domain/policies/eligibility'
+import { monthlyCostsAt } from '@/domain/services/crossover'
+import { calculateRecurringComponents } from '@/domain/services/recurring-cost'
+import { rankByCost, sumCosts, type CostValue } from '@/domain/value-objects/cost-value'
+import { Decimal } from '@/domain/value-objects/decimal'
+import { sumTokenVolumes, totalTokens } from '@/domain/value-objects/token-volume'
+import { required } from './required'
+import type { ScenarioModel } from './scenario-model'
+import { issue } from './scenario-validation'
+
+export interface UsagePreset {
+  readonly periodId: string
+  readonly label: string
+  /** 자체 운영 대안의 조건을 충족하는 업무의 월 토큰 합계다. */
+  readonly monthlyTokens: Decimal
+}
+
+/** 월 비용을 비교하는 자체 운영 대안, API 대안, 사용량 기준이다. */
+export interface CrossoverBasis {
+  /** 운영 고정비를 반복 비용에 포함한 GPU 임대 대안이다. */
+  readonly selfHost: GpuDeploymentOption
+  /** 자체 운영 대안과 품질 등급이 같은 API 대안이다. 기준정보 순서를 따른다. */
+  readonly apiOptions: readonly ApiDeploymentOption[]
+  readonly workloadIds: readonly string[]
+  readonly usagePresets: readonly UsagePreset[]
+  /** 입력 토큰 비중이다. 사용량이 있는 마지막 기간의 수요로 정한다. */
+  readonly inputShare: Decimal
+  /** 운영 고정비의 1개월 금액이다. 계산 엔진의 반복 비용 계산으로 구한다. */
+  readonly operatingCostPerMonth: CostValue
+}
+
+export const CROSSOVER_OPTION_PATH = 'crossover.selfHostOptionId'
+
+/** 전환 지점을 분석할 수 있는 대안인지 검사한다. GPU 임대 대안이고 같은 등급의 API 대안이 있어야 한다. */
+export function crossoverOptionIssues(release: ReferenceRelease, optionId: string): FieldIssue[] {
+  const template = release.options.find(({ id }) => id === optionId)
+  if (template?.kind !== 'gpu' || template.acquisition.kind !== 'rental') {
+    return [issue(CROSSOVER_OPTION_PATH, 'UNSUPPORTED_OPTION', 'GPU 임대 대안만 분석할 수 있다')]
+  }
+  const hasPeer = release.options.some(
+    (option) => option.kind === 'api' && option.qualityTier === template.qualityTier,
+  )
+  return hasPeer
+    ? []
+    : [issue(CROSSOVER_OPTION_PATH, 'NO_API_OPTION', '같은 품질 등급의 API 대안이 없다')]
+}
+
+/**
+ * 전환 지점 분석의 기준을 만든다. 사용량은 자체 운영 대안과 같은 등급의 API 대안의 조건을 모두 충족하는
+ * 업무의 수요 합계다. 두 방식 중 하나만 쓸 수 있는 업무는 전환 판단의 대상이 아니기 때문이다.
+ * 조건을 충족하는 업무의 사용량이 모든 기간에 0이면 입력 토큰 비중을 정할 수 없으므로 값이 없다.
+ */
+export function crossoverBasisOf(
+  model: ScenarioModel,
+  selfHostOptionId: string,
+  operatingCosts: readonly RecurringCost[],
+): CrossoverBasis | undefined {
+  const rental = required(
+    model.options.find((option): option is GpuDeploymentOption =>
+      isRentalWithId(option, selfHostOptionId),
+    ),
+    `options.${selfHostOptionId}`,
+  )
+  const selfHost = withOperatingCosts(rental, operatingCosts)
+  const apiOptions = model.options.filter(
+    (option): option is ApiDeploymentOption =>
+      option.kind === 'api' && option.qualityTier === selfHost.qualityTier,
+  )
+  // 자체 운영과 API 중 하나를 고를 수 있는 업무만 사용량에 포함한다.
+  const workloadIds = model.workloads
+    .filter(
+      (workload) =>
+        evaluateEligibility(workload, selfHost).eligible &&
+        apiOptions.some((api) => evaluateEligibility(workload, api).eligible),
+    )
+    .map(({ id }) => id)
+  const volumes = model.periods.map((period) => ({
+    period,
+    volume: sumTokenVolumes(
+      model.demands
+        .filter(
+          (demand) =>
+            demand.periodId === period.periodId && workloadIds.includes(demand.workloadId),
+        )
+        .map(({ result }) => result.monthly),
+    ),
+  }))
+  const shareSource = volumes.findLast(({ volume }) => totalTokens(volume).isPositive())
+  if (shareSource === undefined) {
+    return undefined
+  }
+  const basis: CrossoverBasis = {
+    selfHost,
+    apiOptions: Object.freeze(apiOptions),
+    workloadIds: Object.freeze(workloadIds),
+    usagePresets: Object.freeze(
+      volumes.map(({ period, volume }) =>
+        Object.freeze({
+          periodId: period.periodId,
+          label: period.label,
+          monthlyTokens: totalTokens(volume),
+        }),
+      ),
+    ),
+    inputShare: shareSource.volume.input.dividedBy(totalTokens(shareSource.volume)),
+    operatingCostPerMonth: sumCosts(
+      Object.values(
+        calculateRecurringComponents(operatingCosts, Decimal.ONE, selfHost.currency),
+      ).map(({ cost }) => cost),
+    ),
+  }
+  return Object.freeze(basis)
+}
+
+function isRentalWithId(option: DeploymentOption, optionId: string): boolean {
+  return option.id === optionId && option.kind === 'gpu' && option.acquisition.kind === 'rental'
+}
+
+/**
+ * 운영 고정비를 자체 운영 대안의 반복 비용에 더한다. 대안에 같은 비용 요소가 있으면 운영 고정비로 바꾸고,
+ * 가격 포함 요소였던 비용 요소는 산정 요소로 바뀐다.
+ */
+function withOperatingCosts(
+  option: GpuDeploymentOption,
+  operatingCosts: readonly RecurringCost[],
+): GpuDeploymentOption {
+  const components = new Set<string>(operatingCosts.map(({ component }) => component))
+  return createGpuOption({
+    ...option,
+    recurringCosts: [
+      ...option.recurringCosts.filter(({ component }) => !components.has(component)),
+      ...operatingCosts,
+    ],
+    bundledComponents: option.bundledComponents.filter((component) => !components.has(component)),
+  })
+}
+
+/**
+ * 운영 고정비를 계산 형식으로 바꾼다. 사용자가 월 금액을 입력하면 기준정보의 운영 고정비 대신 인력비 하나로
+ * 계산한다. 기준정보의 운영 고정비는 인력비와 소프트웨어 비용으로 나뉘지만, 화면은 월 합계 하나만 조작하기 때문이다.
+ */
+export function operatingCostsOf(
+  defaults: readonly RecurringCostTemplate[],
+  monthlyOverride?: Decimal,
+): RecurringCost[] {
+  if (monthlyOverride !== undefined) {
+    return [{ component: 'personnel', basis: 'per_month', amount: monthlyOverride }]
+  }
+  return defaults.map(({ component, basis, amount, sourceRef }) => ({
+    component,
+    basis,
+    amount,
+    sourceRef,
+  }))
+}
+
+/** 월 사용량에서 계산 엔진의 월 비용이 가장 낮은 API 대안이다. 모든 비용이 미산정이면 첫 대안이다. */
+export function cheapestApiAt(basis: CrossoverBasis, monthlyTokens: Decimal): ApiDeploymentOption {
+  const { ranked } = rankByCost(
+    basis.apiOptions.map((api) => ({
+      key: api,
+      cost: monthlyCostsAt(
+        { api, selfHost: basis.selfHost, inputShare: basis.inputShare },
+        monthlyTokens,
+      ).api,
+    })),
+  )
+  return ranked[0]?.key ?? required(basis.apiOptions[0], 'apiOptions')
+}
+
+/**
+ * 차트 사용량을 로그 간격으로 정한다. 표본 위치만 부동소수점으로 정하고 정수로 반올림하며,
+ * 금액은 표본 위치마다 계산 엔진으로 계산한다. 첫 표본과 마지막 표본은 범위의 양 끝이다.
+ */
+export function logSpacedTokens(min: Decimal, max: Decimal, count: number): Decimal[] {
+  const low = Math.log10(Number(min.toString()))
+  const high = Math.log10(Number(max.toString()))
+  const inner = Array.from({ length: Math.max(count - 2, 0) }, (_, index) =>
+    Decimal.parse(
+      BigInt(Math.round(10 ** (low + ((high - low) * (index + 1)) / (count - 1)))).toString(),
+    ),
+  )
+  const unique = new Map([min, ...inner, max].map((tokens) => [tokens.toString(), tokens] as const))
+  return [...unique.values()].toSorted((left, right) => left.compare(right))
+}
