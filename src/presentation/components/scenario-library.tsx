@@ -21,7 +21,11 @@ import {
 import type { ApplicationErrorDto, Result } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
 import { formatLocalDateTime } from '@/presentation/view-models/format'
-import { settle, type ScreenResult } from '@/presentation/view-models/screen-result'
+import {
+  settle,
+  withUnexpectedGuidance,
+  type ScreenResult,
+} from '@/presentation/view-models/screen-result'
 import styles from './scenario-library.module.css'
 import { SideDrawer } from './side-drawer'
 
@@ -408,7 +412,9 @@ function LibraryList({ state, titleId, onLoad, onDelete }: LibraryListProps) {
   if (state.status === 'error') {
     return (
       <p className={styles.warning}>
-        {state.code === 'STORAGE_UNAVAILABLE' ? copy.listUnavailable : copy.listFailed(state.code)}
+        {state.code === 'STORAGE_UNAVAILABLE'
+          ? copy.listUnavailable
+          : withUnexpectedGuidance(copy.listFailed(state.code), state.code)}
       </p>
     )
   }

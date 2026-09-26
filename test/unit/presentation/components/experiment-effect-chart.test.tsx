@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ExperimentEffectChart } from '@/presentation/components/experiment-effect-chart'
 import { experimentsFixture, OVERLAPPING_EXPERIMENTS } from '../../../support/presentation'
 
@@ -105,5 +105,40 @@ describe('ExperimentEffectChart', () => {
     ).toEqual(['-$1.8K', '5.07% 낮음', '1개', '0개'])
     const sum = within(table).getByRole('row', { name: /실험별 차이 합계/ })
     expect(within(sum).getAllByRole('cell')[0]).toHaveTextContent('-$3.33K')
+  })
+})
+
+/** jsdom은 배치를 계산하지 않으므로, 차트 영역의 내용이 영역보다 넓다고 정한다. */
+function mockOverflow() {
+  vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(900)
+  vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(360)
+}
+
+describe('키보드 스크롤 영역', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it('넘치는 차트 영역은 보기 방식에 맞는 이름으로 초점 순서에 추가하고, 표 보기에서는 표 영역으로 알린다', async () => {
+    // Arrange
+    mockOverflow()
+    const { view } = await experimentsFixture(OVERLAPPING_EXPERIMENTS)
+    render(<ExperimentEffectChart view={view} rangeLabel="1년차~3년차" width={720} />)
+    expect(screen.getByRole('region', { name: '실험별 비용 절감액 차트' })).toHaveAttribute(
+      'tabindex',
+      '0',
+    )
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: '표' }))
+
+    // Assert
+    expect(screen.getByRole('region', { name: '실험별 비용 절감액 표' })).toHaveAttribute(
+      'tabindex',
+      '0',
+    )
+    expect(
+      screen.queryByRole('region', { name: '실험별 비용 절감액 차트' }),
+    ).not.toBeInTheDocument()
   })
 })

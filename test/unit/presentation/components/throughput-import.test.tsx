@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type { ThroughputInput } from '@/application/dtos/scenario-input'
@@ -108,6 +108,62 @@ describe('ThroughputImport', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       '(UNEXPECTED_ERROR): 예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
     )
+  })
+
+  it('파일을 읽지 못하면 새로 고침 대신 파일을 다시 고르도록 안내하고 가져오기를 호출하지 않는다', async () => {
+    // Arrange
+    const importMeasurements = vi.fn(async () => success(empty))
+    render(
+      <ThroughputImport
+        importMeasurements={importMeasurements}
+        onApply={vi.fn()}
+        onClear={vi.fn()}
+      />,
+    )
+    const file = new File(['csv text'], 'bench.csv', { type: 'text/csv' })
+    vi.spyOn(file, 'text').mockRejectedValue(new Error('읽기 실패'))
+
+    // Act
+    await userEvent.upload(screen.getByLabelText('측정값 CSV 파일'), file)
+
+    // Assert
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      '파일을 읽지 못했다. 파일을 다시 고른다.',
+    )
+    expect(importMeasurements).not.toHaveBeenCalled()
+  })
+
+  it('파일을 연달아 고르면 먼저 고른 파일의 늦게 도착한 결과를 표시하지 않는다', async () => {
+    // Arrange
+    let resolveFirst: (value: Result<ThroughputImportDto>) => void = () => undefined
+    const importMeasurements = vi.fn((text: string) =>
+      text === 'first'
+        ? new Promise<Result<ThroughputImportDto>>((settle) => {
+            resolveFirst = settle
+          })
+        : Promise.resolve(success(empty)),
+    )
+    render(
+      <ThroughputImport
+        importMeasurements={importMeasurements}
+        onApply={vi.fn()}
+        onClear={vi.fn()}
+      />,
+    )
+    const input = screen.getByLabelText('측정값 CSV 파일')
+    await userEvent.upload(input, new File(['first'], 'first.csv', { type: 'text/csv' }))
+    await userEvent.upload(input, new File(['second'], 'second.csv', { type: 'text/csv' }))
+    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument())
+
+    // Act
+    await act(async () => {
+      resolveFirst(failure(new ApplicationError('INVALID_MEASUREMENT_FILE', '첫 파일의 오류')))
+      await Promise.resolve()
+    })
+
+    // Assert
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(screen.getByText('second.csv')).toBeInTheDocument()
   })
 
   it('파일 선택 버튼과 선택한 파일 이름을 한국어로 표시한다', async () => {

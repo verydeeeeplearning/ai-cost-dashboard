@@ -67,7 +67,7 @@ export function ExperimentEffectChart({
       <div
         ref={boxRef}
         className={styles.box}
-        {...keyboardScrollProps(keyboardScroll, COPY.scrollRegion.chart(copy.title))}
+        {...keyboardScrollProps(keyboardScroll, COPY.scrollRegion[mode](copy.title))}
       >
         {model.rows.length === 0 ? (
           <p className={styles.empty}>{copy.empty}</p>

@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { PeriodCostChart } from '@/presentation/components/period-cost-chart'
 import { syntheticScenario } from '../../../support/application'
 import { mixFixture } from '../../../support/presentation'
@@ -142,5 +142,49 @@ describe('PeriodCostChart', () => {
     expect(screen.queryByRole('button', { name: /근거 보기/ })).toBeNull()
     expect(within(table).queryByRole('columnheader', { name: '근거' })).toBeNull()
     expect(within(table).queryByRole('columnheader', { name: '예산' })).toBeNull()
+  })
+})
+
+/** jsdom은 배치를 계산하지 않으므로, 차트 영역의 내용이 영역보다 넓다고 정한다. */
+function mockOverflow() {
+  vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(900)
+  vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(360)
+}
+
+describe('키보드 스크롤 영역', () => {
+  afterEach(() => {
+    vi.restoreAllMocks()
+  })
+
+  it('넘치는 차트 영역은 보기 방식에 맞는 이름으로 초점 순서에 추가하고, 표 보기에서는 표 영역으로 알린다', async () => {
+    // Arrange
+    mockOverflow()
+    // 근거 보기 버튼이 없는 발표 보기다. 버튼이 있으면 버튼으로 초점을 옮겨 스크롤하므로 영역을 추가하지 않는다.
+    const { overview, view } = await mixFixture(syntheticScenario())
+    render(
+      <PeriodCostChart
+        view={view}
+        periods={overview.periods}
+        optionName={(optionId) => optionId}
+        budgets={[]}
+        width={640}
+      />,
+    )
+    expect(screen.getByRole('region', { name: '기간별 선택 조합 비용 차트' })).toHaveAttribute(
+      'tabindex',
+      '0',
+    )
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: '표' }))
+
+    // Assert
+    expect(screen.getByRole('region', { name: '기간별 선택 조합 비용 표' })).toHaveAttribute(
+      'tabindex',
+      '0',
+    )
+    expect(
+      screen.queryByRole('region', { name: '기간별 선택 조합 비용 차트' }),
+    ).not.toBeInTheDocument()
   })
 })

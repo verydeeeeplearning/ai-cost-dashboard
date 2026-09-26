@@ -15,7 +15,11 @@ import {
 import { compactDecimalText } from '@/presentation/view-models/decimal-text'
 import { groupDigits } from '@/presentation/view-models/format'
 import { withDisplayCurrency, withScenarioField } from '@/presentation/view-models/scenario-edits'
-import { settle, type ScreenResult } from '@/presentation/view-models/screen-result'
+import {
+  settle,
+  withUnexpectedGuidance,
+  type ScreenResult,
+} from '@/presentation/view-models/screen-result'
 import styles from './context-bar.module.css'
 import { downloadFile } from './download-file'
 import { ScenarioLibrary, type ScenarioLibraryConnection } from './scenario-library'
@@ -238,7 +242,7 @@ function WorkloadSetField({
     if (result.ok) {
       onScenarioChange?.(result.value)
     } else {
-      setMessage(copy.switchFailed(result.error.code))
+      setMessage(withUnexpectedGuidance(copy.switchFailed(result.error.code), result.error.code))
     }
   }
   return (
@@ -535,7 +539,7 @@ function BarActions({ ready, services, buildShareUrl, download, library }: BarAc
     if (result.ok) {
       download(result.value)
     } else {
-      setMessage(copy.exportFailed(result.error.code))
+      setMessage(withUnexpectedGuidance(copy.exportFailed(result.error.code), result.error.code))
     }
   }
 

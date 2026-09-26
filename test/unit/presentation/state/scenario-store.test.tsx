@@ -72,6 +72,12 @@ function Screen({ name }: { readonly name: string }) {
   )
 }
 
+/** 오류 상태의 오류 코드와 사유다. */
+function ErrorText() {
+  const { state } = useScenarioStore()
+  return state.status === 'error' ? <p>{`${state.error.code}: ${state.error.message}`}</p> : null
+}
+
 /** 현재 시나리오를 transform으로 바꿔 설정하는 버튼이다. */
 function Setter({ transform }: { readonly transform: (scenario: ScenarioInput) => ScenarioInput }) {
   const store = useScenarioStore()
@@ -293,6 +299,40 @@ describe('ScenarioStoreProvider', () => {
     expect(services.loadDefault).not.toHaveBeenCalled()
     expect(services.writeToUrl).not.toHaveBeenCalled()
     expect(services.clearUrl).not.toHaveBeenCalled()
+  })
+
+  it('시나리오를 불러오는 함수가 예외를 던지면 불러오는 중 상태에 남지 않고 새로 고침 안내와 함께 오류 상태로 알린다', async () => {
+    // Arrange
+    const services = {
+      ...fakeServices(),
+      loadInitial: vi.fn(() => Promise.reject(new Error('결함'))),
+      loadDefault: vi.fn(() => Promise.reject(new Error('결함'))),
+    } satisfies ScenarioStoreServices
+    render(
+      provider(
+        services,
+        '/',
+        <>
+          <Screen name="요약" />
+          <ErrorText />
+        </>,
+      ),
+    )
+
+    // Assert
+    expect(await screen.findByText('요약: error')).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'UNEXPECTED_ERROR: 예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
+      ),
+    ).toBeInTheDocument()
+
+    // Act: 기본 시나리오로 시작해도 예외를 던진다.
+    await userEvent.click(screen.getByRole('button', { name: '기본 시나리오로 시작' }))
+
+    // Assert
+    expect(await screen.findByText('요약: error')).toBeInTheDocument()
+    expect(services.loadDefault).toHaveBeenCalledOnce()
   })
 
   it('기본 시나리오로 시작하면 주소의 시나리오를 지우고 기본 시나리오를 불러온다', async () => {

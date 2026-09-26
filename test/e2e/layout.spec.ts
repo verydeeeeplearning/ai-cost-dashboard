@@ -1244,7 +1244,7 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
     { path: '/', ready: '의사결정 요약', region: '기간별 예상 비용 표', table: '기간별 예상 비용' },
     { path: '/report', ready: '비용 검토 보고서', region: '기간별 비용 표', table: '기간별 비용' },
   ]) {
-    test(`390×844 ${target.path}: 넘치는 표 영역은 초점을 받아 방향키로 스크롤하고, 1920×1080에서 넘치지 않으면 초점 순서에서 빠진다`, async ({
+    test(`390×844 ${target.path}: 넘치는 표 영역은 초점을 받아 방향키로 스크롤하고, 1920×1080에서 넘치지 않으면 초점이 벗어난 뒤 초점 순서에서 빠진다`, async ({
       page,
     }) => {
       await page.setViewportSize({ width: 390, height: 844 })
@@ -1260,10 +1260,51 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
 
       await page.setViewportSize({ width: 1920, height: 1080 })
 
+      // 초점이 있는 동안에는 영역을 유지해 초점이 문서 본문으로 이동하지 않는다.
       await expect(page.getByRole('table', { name: target.table })).toBeVisible()
+      await expect(region).toBeFocused()
+
+      await page.keyboard.press('Tab')
+
       await expect(page.getByRole('region', { name: target.region })).toHaveCount(0)
     })
   }
+
+  test('390×844 /: 요약 화면의 확인이 필요한 가정 표도 넘치면 초점을 받아 방향키로 스크롤한다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1, name: '의사결정 요약' })).toBeVisible()
+    const region = page.getByRole('region', { name: '확인이 필요한 가정 표' })
+    await expect(region).toHaveAttribute('tabindex', '0')
+
+    await region.focus()
+    await page.keyboard.press('ArrowRight')
+
+    await expect.poll(() => region.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0)
+  })
+
+  test('390×844 /crossover: 차트를 표 보기로 바꾸면 넘치는 영역을 표 영역 이름으로 초점 순서에 추가한다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/crossover')
+    await expect(page.getByRole('heading', { name: '사용량별 전환 지점' })).toBeVisible()
+    const chart = page.getByRole('region', { name: '월 토큰 사용량에 따른 대안별 월 비용 차트' })
+    await expect(chart).toHaveCount(0)
+
+    await page
+      .getByRole('group', { name: '차트 보기 방식' })
+      .getByRole('button', { name: '표', exact: true })
+      .click()
+
+    const region = page.getByRole('region', { name: '월 토큰 사용량에 따른 대안별 월 비용 표' })
+    await expect(region).toHaveAttribute('tabindex', '0')
+    await region.focus()
+    await page.keyboard.press('ArrowRight')
+    await expect.poll(() => region.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0)
+  })
 
   test('390×844 /catalog: 초점을 받을 요소가 없는 넘치는 표만 초점 순서에 추가하고, 넘치더라도 버튼이 있는 모델 목록 표는 추가하지 않는다', async ({
     page,

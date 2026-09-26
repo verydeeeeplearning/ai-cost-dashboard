@@ -401,11 +401,13 @@ describe('ContextBar 예상하지 못한 오류', () => {
 
     // Assert
     expect(
-      await screen.findByText('CSV 파일을 만들 수 없다(UNEXPECTED_ERROR).'),
+      await screen.findByText(
+        'CSV 파일을 만들 수 없다(UNEXPECTED_ERROR). 예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
+      ),
     ).toBeInTheDocument()
   })
 
-  it('견적 방식 전환 유스케이스가 예외를 던지면 사유를 알리고 시나리오를 바꾸지 않는다', async () => {
+  it('견적 방식 전환 유스케이스가 예외를 던지면 사유와 새로 고침 안내를 알리고 시나리오를 바꾸지 않는다', async () => {
     // Arrange
     const onScenarioChange = vi.fn()
     renderBar(ready(), {
@@ -424,7 +426,9 @@ describe('ContextBar 예상하지 못한 오류', () => {
 
     // Assert
     expect(
-      await within(bar()).findByText('견적 방식을 바꾸지 못했다(UNEXPECTED_ERROR).'),
+      await within(bar()).findByText(
+        '견적 방식을 바꾸지 못했다(UNEXPECTED_ERROR). 예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
+      ),
     ).toBeInTheDocument()
     expect(onScenarioChange).not.toHaveBeenCalled()
   })

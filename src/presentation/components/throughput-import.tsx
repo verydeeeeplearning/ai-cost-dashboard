@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState, type ChangeEvent } from 'react'
+import { useId, useRef, useState, type ChangeEvent } from 'react'
 import type { ThroughputInput } from '@/application/dtos/scenario-input'
 import type {
   MeasurementRowErrorDto,
@@ -24,6 +24,7 @@ import styles from './throughput-import.module.css'
 type ImportState =
   | { readonly status: 'idle' }
   | { readonly status: 'reading' }
+  | { readonly status: 'unreadable' }
   | { readonly status: 'done'; readonly result: ThroughputImportDto }
   | { readonly status: 'failed'; readonly error: ScreenErrorDto }
 
@@ -46,6 +47,8 @@ export function ThroughputImport(props: ThroughputImportProps) {
   const { importMeasurements, applied } = props
   const [state, setState] = useState<ImportState>({ status: 'idle' })
   const [fileName, setFileName] = useState<string>()
+  // 마지막으로 고른 파일의 순번이다. 파일을 연달아 고르면 먼저 고른 파일의 늦게 도착한 결과를 버린다.
+  const latest = useRef(0)
   const inputId = useId()
   const copy = COPY.throughputImport
 
@@ -54,10 +57,24 @@ export function ThroughputImport(props: ThroughputImportProps) {
     if (file === undefined) {
       return
     }
+    latest.current += 1
+    const request = latest.current
     setFileName(file.name)
     setState({ status: 'reading' })
-    // 파일을 읽지 못하거나 유스케이스가 예외를 던져도 읽는 중 상태에 남지 않도록 실패 결과로 바꾼다.
-    const result = await settle(file.text().then((text) => importMeasurements(text)))
+    // 파일을 읽지 못하면 새로 고침으로 해결되지 않으므로 파일을 다시 고르도록 안내한다.
+    const text = await file.text().catch(() => undefined)
+    if (request !== latest.current) {
+      return
+    }
+    if (text === undefined) {
+      setState({ status: 'unreadable' })
+      return
+    }
+    // 유스케이스가 예외를 던져도 읽는 중 상태에 남지 않도록 실패 결과로 바꾼다.
+    const result = await settle(importMeasurements(text))
+    if (request !== latest.current) {
+      return
+    }
     setState(
       result.ok
         ? { status: 'done', result: result.value }
@@ -99,6 +116,7 @@ export function ThroughputImport(props: ThroughputImportProps) {
       </div>
       <p className={styles.hint}>{copy.columnsHint}</p>
       {state.status === 'reading' ? <p role="status">{copy.reading}</p> : null}
+      {state.status === 'unreadable' ? <p role="alert">{copy.unreadable}</p> : null}
       {state.status === 'failed' ? <p role="alert">{failureText(state.error)}</p> : null}
       {state.status === 'done' ? (
         <ImportResult result={state.result} applied={applied} onApply={props.onApply} />

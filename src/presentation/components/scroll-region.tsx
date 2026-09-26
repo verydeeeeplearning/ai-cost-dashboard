@@ -20,20 +20,45 @@ const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]:not([tab
  */
 export function useKeyboardScroll(ref: RefObject<HTMLElement | null>): boolean {
   const [needed, setNeeded] = useState(false)
-  const update = useCallback(() => {
+  const measure = useCallback((): boolean | undefined => {
     const element = ref.current
     if (element === null) {
-      return
+      return undefined
     }
     // 소수점 폭의 반올림 차이를 넘침으로 보지 않도록 1px을 허용한다.
     const overflows = element.scrollWidth > element.clientWidth + 1
-    setNeeded(overflows && element.querySelector(FOCUSABLE) === null)
+    return overflows && element.querySelector(FOCUSABLE) === null
   }, [ref])
+  const update = useCallback(() => {
+    const required = measure()
+    if (required === undefined) {
+      return
+    }
+    // 영역에 초점이 있는 동안에는 넘치지 않게 되어도 초점 순서에서 빼지 않는다. 빼면 초점이 문서 본문으로 이동해 키보드
+    // 사용자가 위치를 잃기 때문이다. 예를 들어 화면을 확대·축소하거나 기기를 회전한 경우다.
+    setNeeded((current) => required || (current && document.activeElement === ref.current))
+  }, [measure, ref])
 
   // 내용이 바뀌어 다시 그리면 다시 확인한다. 값이 같으면 React는 다시 그리지 않는다.
   useLayoutEffect(() => {
     update()
   })
+
+  // 초점이 영역을 벗어나면 초점 조건 없이 다시 확인한다.
+  useEffect(() => {
+    const element = ref.current
+    if (element === null) {
+      return undefined
+    }
+    const recheck = () => {
+      const required = measure()
+      if (required !== undefined) {
+        setNeeded(required)
+      }
+    }
+    element.addEventListener('focusout', recheck)
+    return () => element.removeEventListener('focusout', recheck)
+  }, [ref, measure])
 
   // 화면 폭이 바뀌어 영역의 폭이 바뀌면 다시 확인한다.
   useEffect(() => {

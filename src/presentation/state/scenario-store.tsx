@@ -12,8 +12,9 @@ import {
 } from 'react'
 import type { DecisionQuestionTypeDto } from '@/application/dtos/decision-summary'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
-import type { ApplicationErrorDto } from '@/application/errors'
 import type { ViewMode } from '@/application/ports/share-state-codec'
+import { COPY } from '@/presentation/copy'
+import { UNEXPECTED_ERROR, type ScreenErrorDto } from '@/presentation/view-models/screen-result'
 
 /** 요약 화면의 보기 방식과 결정 질문이다. 주소와 공유 링크에 시나리오와 함께 기록한다. */
 export interface ScenarioView {
@@ -30,7 +31,18 @@ export interface ReadyScenario extends ScenarioView {
 export type ScenarioLoadState =
   | { readonly status: 'loading' }
   | ReadyScenario
-  | { readonly status: 'error'; readonly error: ApplicationErrorDto }
+  | { readonly status: 'error'; readonly error: ScreenErrorDto }
+
+/**
+ * 시나리오를 불러오는 함수가 예외를 던지면 UNEXPECTED_ERROR 오류 상태로 바꾼다. 따라서 모든 화면이 '시나리오를
+ * 불러오는 중' 상태에 남지 않고, 새로 고침 안내와 기본 시나리오로 시작하는 버튼을 표시한다.
+ */
+function settleLoad(pending: Promise<ScenarioLoadState>): Promise<ScenarioLoadState> {
+  return pending.catch(() => ({
+    status: 'error',
+    error: { code: UNEXPECTED_ERROR, message: COPY.unexpectedError, issues: [] },
+  }))
+}
 
 /** 저장소가 사용하는 주소 입출력이다. Presentation 계층은 브라우저 주소를 직접 다루지 않는다. */
 export interface ScenarioStoreServices {
@@ -102,7 +114,7 @@ export function ScenarioStoreProvider({
 
   useEffect(() => {
     let cancelled = false
-    void services.loadInitial().then((load) => {
+    void settleLoad(services.loadInitial()).then((load) => {
       if (!cancelled) {
         setStore((current) => ({ ...current, load, changes: 0 }))
       }
@@ -150,9 +162,9 @@ export function ScenarioStoreProvider({
   const startWithDefault = useCallback(() => {
     services.clearUrl()
     setStore((current) => ({ ...current, load: { status: 'loading' }, changes: 0 }))
-    void services
-      .loadDefault()
-      .then((load) => setStore((current) => ({ ...current, load, changes: 0 })))
+    void settleLoad(services.loadDefault()).then((load) =>
+      setStore((current) => ({ ...current, load, changes: 0 })),
+    )
   }, [services])
 
   const replaceScenario = useCallback((scenario: ScenarioInput) => {

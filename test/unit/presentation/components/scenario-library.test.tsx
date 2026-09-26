@@ -821,7 +821,7 @@ describe('ScenarioLibrary 실패 안내', () => {
     ).toBeVisible()
   })
 
-  it('목록 유스케이스가 예외를 던지면 불러오는 중 상태에 남지 않고 오류 코드와 함께 알린다', async () => {
+  it('목록 유스케이스가 예외를 던지면 불러오는 중 상태에 남지 않고 오류 코드와 새로 고침 안내를 함께 알린다', async () => {
     // Act
     renderLibrary({
       services: { ...libraryServices(), listScenarios: () => Promise.reject(new Error('결함')) },
@@ -829,8 +829,36 @@ describe('ScenarioLibrary 실패 안내', () => {
 
     // Assert
     expect(
-      await within(dialog()).findByText('저장한 시나리오를 표시하지 못했다(UNEXPECTED_ERROR).'),
+      await within(dialog()).findByText(
+        '저장한 시나리오를 표시하지 못했다(UNEXPECTED_ERROR). 예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
+      ),
     ).toBeVisible()
+  })
+
+  it('저장한 뒤 목록을 다시 읽다가 예외가 나면 저장 알림을 유지하고 목록 자리에 새로 고침 안내를 표시한다', async () => {
+    // Arrange
+    const services = libraryServices()
+    let calls = 0
+    const listScenarios: ScenarioLibraryServices['listScenarios'] = () => {
+      calls += 1
+      return calls === 1 ? services.listScenarios() : Promise.reject(new Error('결함'))
+    }
+    renderLibrary({ services: { ...services, listScenarios } })
+    const user = userEvent.setup()
+    await within(dialog()).findByText('저장한 시나리오가 없다.')
+
+    // Act
+    await user.type(nameInput(), '예산 검토안')
+    await user.click(saveButton())
+
+    // Assert
+    expect(
+      await within(dialog()).findByText(
+        '저장한 시나리오를 표시하지 못했다(UNEXPECTED_ERROR). 예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
+      ),
+    ).toBeVisible()
+    expect(within(dialog()).getByText("'예산 검토안' 시나리오를 저장했다.")).toBeVisible()
+    expect(calls).toBe(2)
   })
 
   it('저장하지 못하면 오류 코드와 함께 알린다', async () => {

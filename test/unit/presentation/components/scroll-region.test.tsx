@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { act, render, screen } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ScrollRegion } from '@/presentation/components/scroll-region'
 
@@ -8,8 +8,29 @@ function mockWidths(scrollWidth: number, clientWidth: number) {
   vi.spyOn(Element.prototype, 'clientWidth', 'get').mockReturnValue(clientWidth)
 }
 
+/** 테스트에서 영역 크기 변화를 직접 알리는 ResizeObserver다. */
+class FakeResizeObserver {
+  static instances: FakeResizeObserver[] = []
+
+  constructor(private readonly callback: ResizeObserverCallback) {
+    FakeResizeObserver.instances.push(this)
+  }
+
+  observe() {}
+
+  unobserve() {}
+
+  disconnect() {}
+
+  resize() {
+    this.callback([], this as unknown as ResizeObserver)
+  }
+}
+
 afterEach(() => {
   vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+  FakeResizeObserver.instances = []
 })
 
 describe('ScrollRegion', () => {
@@ -47,6 +68,68 @@ describe('ScrollRegion', () => {
         <button type="button">Alpha</button>
       </ScrollRegion>,
     )
+
+    // Assert
+    expect(screen.queryByRole('region')).not.toBeInTheDocument()
+    expect(container.firstElementChild).not.toHaveAttribute('tabindex')
+  })
+
+  it('초점이 있는 영역은 내용이 영역 안에 들어가게 되어도 초점을 유지하고, 초점이 벗어난 뒤에 초점 순서에서 뺀다', () => {
+    // Arrange
+    vi.stubGlobal('ResizeObserver', FakeResizeObserver)
+    mockWidths(900, 390)
+    render(
+      <>
+        <ScrollRegion label="기간별 비용">
+          <p>표</p>
+        </ScrollRegion>
+        <button type="button">다음</button>
+      </>,
+    )
+    const region = screen.getByRole('region', { name: '기간별 비용' })
+    region.focus()
+
+    // Act: 화면을 확대·축소하거나 기기를 회전해 내용이 영역 안에 들어간다.
+    vi.restoreAllMocks()
+    mockWidths(390, 900)
+    act(() => FakeResizeObserver.instances.at(-1)?.resize())
+
+    // Assert: 초점 순서에서 빼면 초점이 문서 본문으로 이동하므로, 초점이 있는 동안에는 유지한다.
+    expect(region).toHaveAttribute('tabindex', '0')
+    expect(region).toHaveFocus()
+
+    // Act
+    act(() => screen.getByRole('button', { name: '다음' }).focus())
+
+    // Assert
+    expect(screen.queryByRole('region')).not.toBeInTheDocument()
+    expect(region).not.toHaveAttribute('tabindex')
+  })
+
+  it('화면 폭이 바뀌어 영역의 폭이 바뀌면 다시 확인해 초점 순서에 추가하거나 뺀다', () => {
+    // Arrange
+    vi.stubGlobal('ResizeObserver', FakeResizeObserver)
+    mockWidths(390, 390)
+    const { container } = render(
+      <ScrollRegion label="기간별 비용">
+        <p>표</p>
+      </ScrollRegion>,
+    )
+    const observer = FakeResizeObserver.instances.at(-1)
+    expect(screen.queryByRole('region')).not.toBeInTheDocument()
+
+    // Act: 화면이 좁아져 내용이 영역보다 넓어진다.
+    vi.restoreAllMocks()
+    mockWidths(900, 390)
+    act(() => observer?.resize())
+
+    // Assert
+    expect(screen.getByRole('region', { name: '기간별 비용' })).toHaveAttribute('tabindex', '0')
+
+    // Act: 화면이 다시 넓어져 내용이 영역 안에 들어간다.
+    vi.restoreAllMocks()
+    mockWidths(390, 900)
+    act(() => observer?.resize())
 
     // Assert
     expect(screen.queryByRole('region')).not.toBeInTheDocument()

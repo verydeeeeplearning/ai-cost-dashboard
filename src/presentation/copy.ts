@@ -932,6 +932,7 @@ export const COPY = {
     conversionHint: (utilization: string, sourceRef: string) =>
       `GPU당 처리량에 가동률 ${utilization}${sourceRef}를 적용해 GPU당 월 처리량으로 바꾼다.`,
     reading: '파일을 읽는 중이다.',
+    unreadable: '파일을 읽지 못했다. 파일을 다시 고른다.',
     tableCaption: '가져온 측정값',
     columns: {
       row: '행',
