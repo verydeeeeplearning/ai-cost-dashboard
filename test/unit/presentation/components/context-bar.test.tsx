@@ -437,7 +437,7 @@ describe('ContextBar 표시 통화', () => {
     expect(onScenarioChange).not.toHaveBeenCalled()
   })
 
-  it('입력 칸 옆 표시는 세 문구를 한 칸에 겹쳐 두고 현재 문구만 보여, 상태가 바뀌어도 표시 폭이 바뀌지 않는다', async () => {
+  it('입력 칸 옆 표시는 세 문구를 모두 두고 현재 문구만 표시한다', async () => {
     // Arrange
     renderBar(ready(syntheticScenario({ displayCurrency: 'KRW' })), { onScenarioChange: vi.fn() })
     const input = await rateInput()

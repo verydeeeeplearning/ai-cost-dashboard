@@ -246,6 +246,8 @@ test.describe('환율 입력 오류의 배치', () => {
         await rate.press('Enter')
         await expect(bar.getByText('사용자 입력', { exact: true })).toBeVisible()
       }
+      // 계산 중 표시는 계산 실행 ID보다 좁으므로, 실행 ID가 확정된 뒤 측정한다.
+      await expect(bar.getByText(/^run-[0-9a-f]{16}$/)).toBeVisible()
       const measure = () =>
         Promise.all([
           bar.evaluate((node) => node.getBoundingClientRect().height),
@@ -263,6 +265,59 @@ test.describe('환율 입력 오류의 배치', () => {
       }
       expect(boxAfter?.x).toBe(boxBefore?.x)
       expect(boxAfter?.y).toBe(boxBefore?.y)
+    })
+  }
+
+  // 입력 칸 옆 표시는 문구 3개를 한 격자 칸에 겹치고 현재 문구만 보인다. 특정 폭의 줄 경계에 의존하지 않고 원인을 직접
+  // 확인하므로, 글꼴이 달라 줄 경계가 옮겨진 환경에서도 격자나 숨김 규칙이 빠지는 회귀를 발견한다.
+  for (const viewport of [
+    { width: 1920, height: 1080 },
+    { width: 390, height: 844 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 입력 칸 옆 표시는 상태와 관계없이 폭이 같고, 현재 문구 하나만 입력 칸 오른쪽 6px 뒤에 보인다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/')
+      const bar = page.getByRole('banner', { name: '시나리오 정보' })
+      await bar.getByRole('combobox', { name: '표시 통화' }).selectOption('KRW')
+      const rate = bar.getByRole('textbox', { name: '환율 (KRW/USD)' })
+      const tagOf = () =>
+        bar.evaluate((header) => {
+          const tag = header.querySelector('[data-rate-label]')?.parentElement
+          const input = header.querySelector('input[aria-label="환율 (KRW/USD)"]')
+          const visible = Array.from(tag?.children ?? []).filter(
+            (label) => getComputedStyle(label).visibility === 'visible',
+          )
+          return {
+            width: tag?.getBoundingClientRect().width ?? Number.NaN,
+            visible: visible.map((label) => label.textContent),
+            gap:
+              (visible[0]?.getBoundingClientRect().left ?? Number.NaN) -
+              (input?.getBoundingClientRect().right ?? Number.NaN),
+          }
+        })
+      await expect(bar.getByText(/^run-[0-9a-f]{16}$/)).toBeVisible()
+      const reference = await tagOf()
+
+      await rate.fill('1400')
+      await rate.press('Enter')
+      await expect(bar.getByText(/^run-[0-9a-f]{16}$/)).toBeVisible()
+      const user = await tagOf()
+
+      await rate.fill('abc')
+      await rate.press('Enter')
+      await expect(rate).toHaveAttribute('aria-invalid', 'true')
+      const rejected = await tagOf()
+
+      expect(reference.visible).toEqual([expect.stringMatching(/ 기준$/)])
+      expect(user.visible).toEqual(['사용자 입력'])
+      expect(rejected.visible).toEqual(['적용하지 않음'])
+      expect(user.width).toBe(reference.width)
+      expect(rejected.width).toBe(reference.width)
+      for (const state of [reference, user, rejected]) {
+        expect(state.gap).toBeCloseTo(6, 0)
+      }
     })
   }
 
