@@ -541,6 +541,22 @@ describe('ScenarioLibrary 불러오기와 삭제', () => {
     expect(within(await entry('B안')).getByRole('button', { name: '불러오기' })).toHaveFocus()
   })
 
+  it('이름 칸에 초점이 있을 때 다른 탭이 항목을 삭제해도 초점을 이름 칸에 그대로 둔다', async () => {
+    // Arrange
+    const repository = twoEntries()
+    renderLibrary({ repository })
+    expect(await entries()).toHaveLength(2)
+    nameInput().focus()
+    repository.entries.delete('plan-a')
+
+    // Act
+    window.dispatchEvent(new StorageEvent('storage', { key: 'ai-cost-dashboard:scenario:plan-a' }))
+
+    // Assert
+    await waitFor(async () => expect(await entries()).toHaveLength(1))
+    expect(nameInput()).toHaveFocus()
+  })
+
   it('불러오기와 삭제 버튼은 항목의 이름으로 설명한다', async () => {
     // Act
     renderLibrary({ repository: twoEntries() })

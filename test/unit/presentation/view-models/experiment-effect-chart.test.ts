@@ -9,7 +9,7 @@ import { experimentsFixture, OVERLAPPING_EXPERIMENTS } from '../../../support/pr
 const WIDTH = 800
 
 describe('experimentEffectChartModel', () => {
-  it('계산한 실험마다 행을 만들고, 두 개 이상이면 실험별 절감액 합계와 결합 결과 행을 더한다', async () => {
+  it('계산한 실험마다 행을 만들고, 두 개 이상이면 실험별 차이 합계와 결합 결과 행을 더한다', async () => {
     // Arrange
     const { view } = await experimentsFixture(OVERLAPPING_EXPERIMENTS)
 

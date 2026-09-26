@@ -20,7 +20,7 @@ describe('ExperimentEffectChart', () => {
     expect(screen.queryByText(/실험 간 중복 효과/)).not.toBeInTheDocument()
   })
 
-  it('실험별 절감액, 실험별 절감액 합계, 결합 결과를 막대로 그리고 실험 간 중복 효과를 설명한다', async () => {
+  it('실험별 차이, 실험별 차이 합계, 결합 결과를 막대로 그리고 실험 간 중복 효과를 설명한다', async () => {
     // Arrange
     const { view } = await experimentsFixture(OVERLAPPING_EXPERIMENTS)
 

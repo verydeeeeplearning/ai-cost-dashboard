@@ -95,16 +95,19 @@ export function savingsOf(money: MoneyDto): MoneyDto {
 }
 
 /**
- * 기준 대비 차이의 효과 문구다. 절감은 '$1.53K 절감', 증가는 '$945K 증가'로 표기하고, 음수 절감액으로 표기하지 않는다.
- * 산정하지 못했으면 상태를 표시한다.
+ * 문장 안에 넣는 차이 문구다. 차이가 0이면 '변화 없음' 대신 금액($0)을 표기해 문장이 자연스럽게 이어지게 한다.
+ * 산정하지 못했거나 차이가 0이 아니면 effectText와 같다.
  */
-/** 문장 안에 넣는 차이 문구다. 차이가 0이면 '변화 없음' 대신 금액($0)을 표기해 문장이 자연스럽게 이어지게 한다. */
 export function effectAmountText(difference: CostValueDto): string {
   return difference.status === 'calculated' && Number(difference.value.amount) === 0
     ? formatMoney(difference.value)
     : effectText(difference)
 }
 
+/**
+ * 기준 대비 차이의 효과 문구다. 절감은 '$1.53K 절감', 증가는 '$945K 증가'로 표기하고, 음수 절감액으로 표기하지 않는다.
+ * 산정하지 못했으면 상태를 표시한다.
+ */
 export function effectText(difference: CostValueDto): string {
   const copy = COPY.experiments.chart
   if (difference.status !== 'calculated') {

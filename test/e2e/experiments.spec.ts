@@ -40,6 +40,27 @@ test.describe('비용 절감 실험 화면', () => {
     await expect(caching.getByText('GPU 대안 선택')).toHaveCount(1)
   })
 
+  test('고를 수 없는 업무의 확인란은 흐리게 표시하고, 키보드 초점이 있으면 초점 윤곽선이 보이도록 흐림을 해제한다', async ({
+    page,
+  }) => {
+    await openExperiments(page)
+    await settings(page).getByRole('checkbox', { name: '캐시 사용 실험 켜기' }).check()
+    const first = card(page, '캐시 사용')
+      .getByRole('group', { name: '적용 업무' })
+      .getByRole('checkbox')
+      .first()
+    await expect(first).toHaveAttribute('aria-disabled', 'true')
+    await expect(first).toHaveCSS('opacity', '0.45')
+
+    // 키보드로 초점을 옮겨야 :focus-visible이 적용된다.
+    await first.focus()
+    await page.keyboard.press('Shift+Tab')
+    await page.keyboard.press('Tab')
+
+    await expect(first).toBeFocused()
+    await expect(first).toHaveCSS('opacity', '1')
+  })
+
   test('약정 조건을 온디맨드로 바꾸면 비용 증가를 표시하고, 새로 고쳐도 실험 설정을 유지한다', async ({
     page,
   }) => {

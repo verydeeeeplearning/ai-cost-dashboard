@@ -968,7 +968,8 @@ test.describe('시나리오 저장·불러오기 배치', () => {
     }))
     expect(metrics.right).toBeLessThanOrEqual(metrics.clientWidth)
     expect(metrics.scrollWidth).toBe(metrics.clientWidth)
-    // 좁은 화면의 막대는 고정하지 않지만 알림의 위치 기준이므로, 알림은 막대 바로 아래(8px)에 표시한다.
+    // 좁은 화면의 막대는 고정하지 않지만 알림의 위치 기준이므로, 알림은 막대 아래 끝에서 약 8px 아래에 표시한다.
+    // 막대의 아래 테두리(1px) 때문에 측정한 간격은 7px이므로 허용 범위를 7~9px로 둔다.
     const [barBox, statusBox] = await Promise.all([bar.boundingBox(), status.boundingBox()])
     const gap =
       (statusBox?.y ?? Number.NaN) - ((barBox?.y ?? Number.NaN) + (barBox?.height ?? Number.NaN))
