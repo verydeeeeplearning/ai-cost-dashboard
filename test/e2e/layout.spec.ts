@@ -662,6 +662,7 @@ function experimentsAreas(page: Page) {
 test.describe('비용 절감 실험 화면 배치', () => {
   for (const viewport of [
     { width: 1920, height: 1080 },
+    { width: 1536, height: 864 },
     { width: 1440, height: 900 },
   ]) {
     test(`${viewport.width}×${viewport.height}에서 실험 설정과 실험 효과를 한 행에 두고, 지표와 효과 차트가 첫 화면에 보인다`, async ({
@@ -683,6 +684,7 @@ test.describe('비용 절감 실험 화면 배치', () => {
 
   for (const viewport of [
     { width: 1920, height: 1080 },
+    { width: 1536, height: 864 },
     { width: 1440, height: 900 },
   ]) {
     test(`${viewport.width}×${viewport.height}에서 실험 설정을 내려 보는 동안 실험 효과를 문맥 막대 아래에 고정하고 화면 안에 둔다`, async ({
@@ -705,9 +707,9 @@ test.describe('비용 절감 실험 화면 배치', () => {
         effects.boundingBox(),
       ])
       const gap = (box?.y ?? Number.NaN) - ((bar?.y ?? Number.NaN) + (bar?.height ?? Number.NaN))
-      // 고정 위치는 문맥 막대 높이(56px) + 24px이다. 막대가 2줄인 폭과 막대 테두리를 고려해 0~32px 사이를 허용한다.
-      expect(gap).toBeGreaterThanOrEqual(0)
-      expect(gap).toBeLessThanOrEqual(32)
+      // 고정 위치는 문맥 막대의 실제 높이(--bar-offset) + 24px이다. 높이를 올림하므로 24~25px이다.
+      expect(gap).toBeGreaterThanOrEqual(23)
+      expect(gap).toBeLessThanOrEqual(25)
       expect((box?.y ?? 0) + (box?.height ?? Number.POSITIVE_INFINITY)).toBeLessThanOrEqual(
         viewport.height,
       )

@@ -94,6 +94,26 @@ describe('SideDrawer', () => {
     expect(screen.getByRole('textbox', { name: '이름' })).toHaveFocus()
   })
 
+  it('초점이 창 밖에 있을 때 Tab을 누르면 창의 처음 요소로 초점을 옮긴다', async () => {
+    // Arrange: 예를 들어 화면 낭독기나 마우스로 창 뒤의 요소에 초점을 둔 경우다.
+    render(
+      <>
+        <button type="button">창 뒤의 버튼</button>
+        <SideDrawer title="창" onClose={() => undefined}>
+          <button type="button">저장</button>
+        </SideDrawer>
+      </>,
+    )
+    const user = userEvent.setup()
+    screen.getByRole('button', { name: '창 뒤의 버튼' }).focus()
+
+    // Act
+    await user.tab()
+
+    // Assert
+    expect(screen.getByRole('button', { name: '닫기' })).toHaveFocus()
+  })
+
   it('창을 연 동안 배경 스크롤을 막고, 닫으면 이전 상태로 돌려준다', async () => {
     // Arrange
     function Opener() {

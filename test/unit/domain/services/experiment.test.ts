@@ -695,6 +695,34 @@ describe('GPU 운영 조건 실험', () => {
     ])
   })
 
+  it('측정값 처리량은 목표 가동률이 기준 가동률과 다르면 추정값으로 바꾸고, 같으면 측정값으로 유지한다', () => {
+    // Arrange: 측정값은 기준 가동률에서 잰 값이므로, 가동률을 바꿔 환산한 처리량은 측정값이 아니다.
+    const measured = baseInput({
+      options: OPTIONS.map((option) =>
+        option.kind === 'gpu' && option.capacity.throughput !== undefined
+          ? createGpuOption({
+              ...option,
+              capacity: {
+                ...option.capacity,
+                throughput: { ...option.capacity.throughput, source: 'measured' },
+              },
+            })
+          : option,
+      ),
+    })
+    const sourceAfter = (target: string) => {
+      const result = applyExperiments(measured, [
+        { kind: 'gpu_operations', utilization: { target: d(target), base: d('0.75') } },
+      ])
+      const option = result.input.options.find(({ id }) => id === 'gpu-rental')
+      return option?.kind === 'gpu' ? option.capacity.throughput?.source : undefined
+    }
+
+    // Act & Assert
+    expect(sourceAfter('0.9')).toBe('estimated')
+    expect(sourceAfter('0.75')).toBe('measured')
+  })
+
   it('가동률을 높이거나 여유율을 낮추면 응답 지연과 수요 증가 대응의 영향으로 기록한다', () => {
     // Act
     const raised = scopeOf(baseInput(), {
