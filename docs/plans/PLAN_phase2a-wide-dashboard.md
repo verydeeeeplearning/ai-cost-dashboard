@@ -346,7 +346,7 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 ### Phase 6: 최적화 실험과 시나리오 저장
 
 **Goal**: 현재 시나리오의 복사본에 비용 절감 실험 6종을 적용해 다시 계산하는 화면과, 시나리오에 이름을 붙여 저장·불러오기·삭제하는 기능을 추가한다.
-**Status**: In Progress (6-1 완료)
+**Status**: In Progress (6-1, 6-2 완료)
 
 #### 설계 결정 (2026-09-26)
 
@@ -361,6 +361,8 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 - **배치 처리 실험**: 사람이 응답을 기다리지 않는 자동 실행 업무 중 응답 속도 목표가 없는 업무에만 적용한다.
 - **GPU 운영 조건 실험**: 가동률은 기준정보의 처리량 가정(가동률 75%)에 대한 비율로 처리량 곡선을 포함한 GPU당 처리량을 바꾼다. 예를 들어 가동률 90%는 처리량을 1.2배로 바꾸며, 가정으로 바꾼 처리량이므로 추정값으로 표시한다. 또한 가동률을 높이거나 여유율을 낮추면 응답 지연과 수요 증가 대응의 영향을 표시한다.
 - **약정 조건 실험**: 새 단가 조건으로 GPU 임대 대안의 단가와 좌석형 대안의 결제 방식을 다시 정하고, 대안별 약정 기간을 영향으로 표시한다. 단가는 기준정보에 있으므로 유스케이스가 새 단가 조건의 대안을 만들고, 도메인 서비스는 그 대안의 임대 단가와 좌석 구독 조건만 가져온다.
+- **실험 설정의 검사 범위**: 실험 설정은 실험 화면의 유스케이스만 검사한다. 따라서 잘못된 실험 값이 있어도 다른 화면은 계속 계산한다. 반면 실험 화면은 실험마다 '꺼짐', '입력 필요', '입력 오류', '계산 가능' 상태를 표시하고, 입력 오류가 있는 실험을 제외한 나머지 실험은 계속 계산한다. 저장소와 공유 링크는 실험 설정의 구조만 검사한다.
+- **업무 묶음 전환**: 견적 방식을 바꾸면 실험 설정은 유지하고, 실험을 적용할 업무는 새 묶음에 있는 업무만 남긴다. 업무 ID는 묶음마다 다르므로 업무 단위 실험은 대개 '입력 필요' 상태가 된다.
 - **시나리오 저장**: 기존 `ScenarioRepository` 포트에 삭제와 손상 항목 수 보고를 추가하고, 브라우저 저장소 어댑터를 유지한다. 같은 이름으로 저장하면 거부하고 덮어쓰기를 선택하게 한다. 저장한 시나리오를 불러오면 현재 시나리오를 바꾸고, 이전 버전 형식은 공유 링크와 같은 변환 함수로 읽는다. 계획 2B에서 Postgres 어댑터로 바꿀 때 유스케이스는 바꾸지 않는다.
 
 #### 단계 구성
@@ -377,9 +379,12 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 - [x] Test 6.2: 실험 적용과 결합
   - File(s): `test/unit/domain/services/experiment.test.ts`
   - Scenarios: 실험 6종의 적용 대상과 제외 사유, 입력 복사본 사용(기준 입력 불변), 정해진 적용 순서, 상위 모델 비중의 수요 분할, 가동률의 처리량 비율, 약정 조건의 단가 교체, 영향(품질 등급, 응답 속도, 약정 기간, 가동률, 여유율)
-- [ ] Test 6.3: 유스케이스
-  - File(s): `test/unit/application/use-cases/run-optimization-experiments.test.ts`, `save-scenario.test.ts`, `list-scenarios.test.ts`, `load-scenario.test.ts`, `delete-scenario.test.ts`, `test/unit/application/scenario/scenario-validation.test.ts`
-  - Scenarios: 실험별 결과와 결합 결과, 실험 간 중복 효과, 입력 필요 상태, 표시 통화 환산, 실험 설정 입력 검사, 기준 실행 ID가 실험 설정과 무관한지 확인. 저장, 목록, 불러오기, 삭제, 이름 중복과 덮어쓰기, 손상된 저장 항목 제외
+- [x] Test 6.3a: 실험 유스케이스
+  - File(s): `test/unit/application/use-cases/run-optimization-experiments.test.ts`, `test/unit/application/scenario/experiment-settings.test.ts`, `test/integration/infrastructure/url-share-state-codec.test.ts`, `test/unit/application/use-cases/switch-workload-set.test.ts`
+  - Scenarios: 실험별 결과와 결합 결과, 실험 간 중복 효과, 업무별 금액(나눈 요청 합산), 입력 필요와 입력 오류 상태, 표시 통화 환산, 실험 설정 입력 검사, 기준 실행 ID가 실험 설정과 무관한지 확인, 공유 링크의 실험 설정 왕복 복원, 업무 묶음 전환 시 실험 범위 제한
+- [ ] Test 6.3b: 저장 유스케이스
+  - File(s): `save-scenario.test.ts`, `list-scenarios.test.ts`, `load-scenario.test.ts`, `delete-scenario.test.ts`
+  - Scenarios: 저장, 목록, 불러오기, 삭제, 이름 중복과 덮어쓰기, 손상된 저장 항목 제외
 - [ ] Test 6.4: 화면
   - File(s): `test/unit/presentation/components/experiments-screen.test.tsx`, `experiment-effect-chart.test.tsx`, `scenario-library.test.tsx`
 - [ ] Test 6.5: 흐름
@@ -389,8 +394,10 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 #### GREEN: Implement to Make Tests Pass
 - [x] Task 6.6: 캐시·배치 단가 기준정보와 API 비용 확장, 실험 서비스
   - File(s): `deployment-option.ts`, `api-cost.ts`, `mix.ts`, `src/domain/services/experiment.ts`, `reason-codes.ts`, `schema.ts`, `json-reference-data-repository.ts`, `scenario-model.ts`, `2026-06-workbook.json`
-- [ ] Task 6.7: 실험과 저장 유스케이스
-  - File(s): `src/application/use-cases/run-optimization-experiments.ts`, `save-scenario.ts`, `list-scenarios.ts`, `load-scenario.ts`, `delete-scenario.ts`, `scenario-input.ts`, `scenario-validation.ts`, `prepare-scenario.ts`, `scenario-schema.ts`, `local-storage-scenario-repository.ts`
+- [x] Task 6.7a: 실험 유스케이스
+  - File(s): `src/application/use-cases/run-optimization-experiments.ts`, `src/application/scenario/experiment-settings.ts`, `src/application/dtos/experiments-view.ts`, `scenario-input.ts`, `mix-evaluation.ts`, `switch-workload-set.ts`, `scenario-schema.ts`, `experiment.ts`
+- [ ] Task 6.7b: 저장 유스케이스
+  - File(s): `save-scenario.ts`, `list-scenarios.ts`, `load-scenario.ts`, `delete-scenario.ts`, `local-storage-scenario-repository.ts`
 - [ ] Task 6.8: `/experiments` 화면과 문맥 막대의 저장·불러오기
   - File(s): `src/app/experiments/`, `src/presentation/components/experiments-screen.tsx`, `experiment-effect-chart.tsx`, `scenario-library.tsx`
 
@@ -468,7 +475,7 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 - Phase 3: 100%
 - Phase 4: 100%
 - Phase 5: 99% (5-1, 5-2, 5-3과 검토 결함 수정 4회 완료, main 반영 남음)
-- Phase 6: 25% (6-1 캐시·배치 단가와 실험 계산 서비스 완료)
+- Phase 6: 45% (6-1 캐시·배치 단가와 실험 계산 서비스, 6-2 실험 설정과 실험 유스케이스 완료)
 - Phase 7: 0%
 
 Overall: 57% (7단계 중 4단계 완료)
@@ -621,3 +628,12 @@ Overall: 57% (7단계 중 4단계 완료)
 - 실험 계산 서비스(`src/domain/services/experiment.ts`)는 계산 입력의 복사본에 실험 6종을 정해진 순서로 적용하고, 실험마다 적용한 업무, 적용하지 않은 업무와 사유, 영향을 반환한다. 모델 구성 실험으로 나눈 업무는 원래 업무 ID와 함께 기록하므로, 유스케이스가 업무별 결과를 원래 업무로 합칠 수 있다. 또한 화면이 실험을 켜기 전에 적용할 수 없는 업무를 표시할 수 있도록 적용 가능 여부 함수(`experimentApplicability`)를 제공한다.
 - 기준정보: Closed API 대안 3개에 캐시 단가와 배치 할인율을 기록하고, 릴리스 설명(sourceNote)에 외부 공식 자료에서 옮긴 항목이 있음을 적었다. 또한 Open API 대안의 캐시·배치 단가가 없는 이유를 알려진 문제('open-api-cache-batch-missing')로 추가했다.
 - 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(모듈 192개, 위반 0건), 단위·통합 테스트 1,464개 통과(전체 구문 커버리지 98.8%, 분기 커버리지 92.1%, 실험 서비스 구문 커버리지 100%, 분기 커버리지 96.1%). 화면 변경이 없으므로 E2E와 캡처는 6-3에서 실행한다.
+
+### Phase 6-2 구현 (2026-09-26)
+
+- 시나리오 입력에 실험 설정(`experiments`)을 추가했다. 실험 값은 10진 문자열이고 빈 문자열은 입력하지 않은 값이므로, 실험 값의 기본값을 만들지 않는다는 규칙을 입력 형식으로 유지한다. 또한 저장소와 공유 링크의 스키마는 실험 설정의 구조만 검사하고, 값의 범위는 실험 설정 검사(`experiment-settings.ts`)가 필드 경로와 함께 검사한다.
+- 실험 계산 유스케이스(`RunOptimizationExperiments`)는 계산할 수 있는 실험을 하나씩 현재 선택 조합의 복사본에 적용하고, 모두 함께 적용한 결합 결과를 다시 계산한다. 실험 간 중복 효과는 결합 차이에서 실험별 차이의 합을 뺀 값이며, 양수이면 실험별 절감액을 더한 값이 결합 절감액보다 크다. 예를 들어 같은 업무에 캐시 사용과 배치 처리를 적용한 테스트에서 실험별 절감액의 합은 $3,330, 결합 절감액은 $2,947.5, 중복 효과는 $382.5다.
+- 업무별 금액은 모델 구성 실험으로 나눈 요청의 금액을 원래 업무에 합산한다. 또한 적용 범위 DTO는 나눈 요청을 원래 업무 ID와 '나눈 요청' 표시로 반환하므로, 화면은 내부 업무 ID('agent-routed')를 보여주지 않는다.
+- 계산 실행 ID: 계산할 수 있는 실험이 없으면 실험 화면은 다른 화면과 같은 실행 ID를 사용한다. 계산한 실험이 있으면 정규화한 실험 설정을 실행 ID에 포함하며, 다른 화면의 실행 ID는 실험 설정과 관계없이 같다.
+- 도메인 보완: 적용 가능 여부 함수가 실험 값 없이 종류만으로 판단하도록 입력 형식(`ApplicabilityTarget`)을 바꿨다. 따라서 화면은 실험 값을 입력하기 전에도 적용할 수 없는 업무와 사유를 표시할 수 있다. 또한 나눈 업무의 원래 ID를 찾을 때 `Object.hasOwn`을 사용해, 업무 ID가 'constructor' 같은 기본 속성 이름이어도 실험 범위를 올바르게 판단한다.
+- 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(모듈 195개, 위반 0건), 단위·통합 테스트 1,523개 통과(전체 구문 커버리지 98.9%, 분기 커버리지 92.4%, 실험 설정 검사와 실험 유스케이스 구문 커버리지 100%). 화면 변경이 없으므로 E2E와 캡처는 6-3에서 실행한다.

@@ -535,6 +535,38 @@ export function releaseWithSeatOption(
   return { ...base, options: [...base.options, seat] }
 }
 
+/**
+ * api-basic과 api-flagship에 캐시 단가와 배치 할인율을 추가한 기준정보다. 캐시 단가는 입력 단가의 0.1배(읽기),
+ * 1.25배(쓰기)이고 배치 할인율은 50%다. api-balanced에는 캐시 단가와 배치 할인율이 없다.
+ */
+export function releaseWithDiscounts(base: ScopedRelease = syntheticRelease()): ScopedRelease {
+  const cacheOf: Readonly<Record<string, readonly [string, string]>> = {
+    'api-basic': ['0.1', '1.25'],
+    'api-flagship': ['0.5', '6.25'],
+  }
+  return {
+    ...base,
+    options: base.options.map((option) => {
+      const cache = cacheOf[option.id]
+      if (option.kind !== 'api' || cache === undefined) {
+        return option
+      }
+      return {
+        ...option,
+        pricing: {
+          ...option.pricing,
+          cache: {
+            readPerMillion: d(cache[0]),
+            writePerMillion: d(cache[1]),
+            sourceRef: `Cache!${option.id}`,
+          },
+          batch: { discountRate: d('0.5'), sourceRef: `Batch!${option.id}` },
+        },
+      }
+    }),
+  }
+}
+
 /** 모든 업무의 기간별 참여율을 같은 값으로 바꾼 시나리오다. */
 export function withParticipation(
   scenario: ScenarioInput,

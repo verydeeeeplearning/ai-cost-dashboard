@@ -42,6 +42,35 @@ describe('SwitchWorkloadSet', () => {
     })
   })
 
+  it('실험 설정은 유지하고, 실험을 적용할 업무는 새 묶음에 있는 업무로 제한한다', async () => {
+    // Act
+    const result = await switcher().execute(
+      syntheticScenario({
+        experiments: {
+          promptCaching: {
+            enabled: true,
+            workloadIds: ['chat', 'agent'],
+            readShare: '0.5',
+            writeShare: '0.1',
+          },
+          commitment: { enabled: true, pricingCondition: 'on_demand' },
+        },
+      }),
+      'synthetic-tasks',
+    )
+
+    // Assert
+    expect(result).toEqual({
+      ok: true,
+      value: taskScenario({
+        experiments: {
+          promptCaching: { enabled: true, workloadIds: [], readShare: '0.5', writeShare: '0.1' },
+          commitment: { enabled: true, pricingCondition: 'on_demand' },
+        },
+      }),
+    })
+  })
+
   it('원래 묶음으로 돌아가면 그 묶음의 기본값을 사용한다', async () => {
     // Act
     const result = await switcher().execute(

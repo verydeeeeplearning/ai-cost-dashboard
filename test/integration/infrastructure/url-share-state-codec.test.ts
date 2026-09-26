@@ -282,3 +282,57 @@ describe('UrlShareStateCodec 표시 통화', () => {
     expect(errorCodeOf(encodeJson(invalid))).toBe('SHARE_STATE_INVALID')
   })
 })
+
+describe('UrlShareStateCodec 실험 설정', () => {
+  it('최적화 실험 설정을 포함한 상태를 왕복 복원한다', () => {
+    // Arrange
+    const original = state({
+      scenario: syntheticScenario({
+        experiments: {
+          modelRouting: {
+            enabled: true,
+            workloadIds: ['agent'],
+            topShare: '0.3',
+            routedOptionId: 'api-balanced',
+          },
+          contextReduction: { enabled: false, workloadIds: [], reduction: '' },
+          promptCaching: {
+            enabled: true,
+            workloadIds: ['chat', 'agent'],
+            readShare: '0.5',
+            writeShare: '0.1',
+          },
+          batchProcessing: { enabled: true, workloadIds: ['agent'], share: '0.5' },
+          commitment: { enabled: true, pricingCondition: '' },
+          gpuOperations: { enabled: true, utilization: '0.9', headroomFactor: '' },
+        },
+      }),
+    })
+
+    // Act
+    const decoded = codec.decode(codec.encode(original))
+
+    // Assert
+    expect(decoded).toEqual(original)
+  })
+
+  it.each<[string, Record<string, unknown>]>([
+    ['정의되지 않은 실험', { routing: { enabled: true } }],
+    [
+      '실험에 정의되지 않은 항목',
+      { batchProcessing: { enabled: true, workloadIds: [], share: '0.5', extra: '1' } },
+    ],
+    ['정의되지 않은 단가 조건', { commitment: { enabled: true, pricingCondition: 'weekly' } }],
+    [
+      'ID 형식이 아닌 업무',
+      { batchProcessing: { enabled: true, workloadIds: ['__proto__'], share: '0.5' } },
+    ],
+    ['켜짐 여부가 없는 실험', { gpuOperations: { utilization: '0.9', headroomFactor: '' } }],
+  ])('실험 설정의 형식 오류는 SHARE_STATE_INVALID로 거부한다: %s', (_label, experiments) => {
+    // Arrange
+    const invalid = { ...state(), scenario: { ...syntheticScenario(), experiments } }
+
+    // Act & Assert
+    expect(errorCodeOf(encodeJson(invalid))).toBe('SHARE_STATE_INVALID')
+  })
+})

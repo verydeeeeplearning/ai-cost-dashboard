@@ -3,6 +3,7 @@ import {
   MAX_DECIMAL_TEXT_LENGTH,
   MAX_THROUGHPUT_CURVE_POINTS,
   SCENARIO_SCHEMA_VERSION,
+  type ExperimentSettingsInput,
   type ScenarioInput,
 } from '@/application/dtos/scenario-input'
 import { RENTAL_PRICING_CONDITIONS, THROUGHPUT_SOURCES } from '@/domain/entities/deployment-option'
@@ -48,6 +49,37 @@ const budgetSchema = z.discriminatedUnion('mode', [
 ])
 
 const periodValues = z.record(identifier, decimalText)
+
+const experimentWorkloads = { enabled: z.boolean(), workloadIds: z.array(identifier).max(100) }
+
+/** 최적화 실험 설정이다. 켠 실험의 값은 유스케이스가 필드 경로와 함께 검사한다. */
+const experimentsSchema = z.strictObject({
+  modelRouting: z
+    .strictObject({
+      ...experimentWorkloads,
+      topShare: decimalText,
+      routedOptionId: z.union([identifier, z.literal('')]),
+    })
+    .optional(),
+  contextReduction: z.strictObject({ ...experimentWorkloads, reduction: decimalText }).optional(),
+  promptCaching: z
+    .strictObject({ ...experimentWorkloads, readShare: decimalText, writeShare: decimalText })
+    .optional(),
+  batchProcessing: z.strictObject({ ...experimentWorkloads, share: decimalText }).optional(),
+  commitment: z
+    .strictObject({
+      enabled: z.boolean(),
+      pricingCondition: z.union([z.enum(RENTAL_PRICING_CONDITIONS), z.literal('')]),
+    })
+    .optional(),
+  gpuOperations: z
+    .strictObject({
+      enabled: z.boolean(),
+      utilization: decimalText,
+      headroomFactor: decimalText,
+    })
+    .optional(),
+} satisfies Record<keyof ExperimentSettingsInput, z.ZodType>)
 
 const workloadFields = {
   workloadId: identifier,
@@ -109,6 +141,7 @@ const scenarioV3Schema = z.strictObject({
   budget: budgetSchema.optional(),
   displayCurrency: currencyCode.optional(),
   exchangeRate: decimalText.optional(),
+  experiments: experimentsSchema.optional(),
 })
 
 /**

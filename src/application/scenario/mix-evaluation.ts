@@ -3,7 +3,7 @@ import {
   comparisonSubjectOf,
   type Comparability,
 } from '@/domain/policies/comparability'
-import { buildDeploymentMix, type MixResult } from '@/domain/services/mix'
+import { buildDeploymentMix, type MixInput, type MixResult } from '@/domain/services/mix'
 import { sumCosts, type CostValue } from '@/domain/value-objects/cost-value'
 import type { ScenarioModel } from './scenario-model'
 
@@ -18,7 +18,12 @@ export interface MixEvaluation {
 
 /** 선택 조합의 비용을 계산 엔진으로 계산한다. */
 export function evaluateMix(model: ScenarioModel, selection: Selection): MixEvaluation {
-  const result = buildDeploymentMix({
+  return evaluateMixInput(mixInputOf(model, selection))
+}
+
+/** 계산 모델과 선택 조합을 계산 엔진의 입력으로 바꾼다. */
+export function mixInputOf(model: ScenarioModel, selection: Selection): MixInput {
+  return {
     workloads: model.workloads,
     options: model.options,
     periods: model.periods.map(({ periodId, months, employees }) => ({
@@ -33,9 +38,14 @@ export function evaluateMix(model: ScenarioModel, selection: Selection): MixEval
       users: demand.users,
     })),
     selection,
-  })
+  }
+}
+
+/** 계산 엔진의 입력으로 조합 비용을 계산한다. 최적화 실험처럼 입력을 바꾼 복사본을 계산할 때 사용한다. */
+export function evaluateMixInput(input: MixInput): MixEvaluation {
+  const result = buildDeploymentMix(input)
   const evaluation: MixEvaluation = {
-    selection,
+    selection: input.selection,
     result,
     cumulative: sumCosts(result.periods.map(({ total }) => total)),
   }

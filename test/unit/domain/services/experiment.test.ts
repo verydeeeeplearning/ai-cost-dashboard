@@ -739,14 +739,39 @@ describe('GPU 운영 조건 실험', () => {
   })
 })
 
+describe('applyExperiments 업무 ID', () => {
+  it('업무 ID가 객체의 기본 속성 이름과 같아도 실험 범위에 포함한다', () => {
+    // Arrange
+    const named = createWorkload(workloadProps({ id: 'constructor', name: 'Named' }))
+    const input = baseInput({
+      workloads: [named],
+      demands: [
+        {
+          workloadId: 'constructor',
+          periodId: 'Y1',
+          monthly: tokenVolume(d('100000000'), d('0')),
+          users: d('10'),
+        },
+      ],
+      selection: { constructor: 'closed-basic' },
+    })
+
+    // Act
+    const scope = scopeOf(input, {
+      kind: 'context_reduction',
+      workloadIds: ['constructor'],
+      reduction: d('0.5'),
+    })
+
+    // Assert
+    expect(scope?.applied).toEqual(['constructor'])
+  })
+})
+
 describe('experimentApplicability', () => {
   it('실험 범위와 관계없이 모든 업무의 적용 가능 여부와 사유를 업무 순서대로 반환한다', () => {
     // Act
-    const result = experimentApplicability(baseInput(), {
-      kind: 'batch_processing',
-      workloadIds: [],
-      share: d('0.5'),
-    })
+    const result = experimentApplicability(baseInput(), { kind: 'batch_processing' })
 
     // Assert
     expect(result).toEqual([
@@ -762,17 +787,10 @@ describe('experimentApplicability', () => {
     // Act
     const result = experimentApplicability(baseInput(), {
       kind: 'model_routing',
-      workloadIds: [],
-      topShare: d('0.2'),
       routedOptionId: 'closed-basic',
     })
     const error = captureError(() =>
-      experimentApplicability(baseInput(), {
-        kind: 'model_routing',
-        workloadIds: [],
-        topShare: d('0.2'),
-        routedOptionId: 'seat',
-      }),
+      experimentApplicability(baseInput(), { kind: 'model_routing', routedOptionId: 'seat' }),
     )
 
     // Assert
@@ -787,5 +805,33 @@ describe('experimentApplicability', () => {
       },
     ])
     expect((error as InvalidInputError).field).toBe('routedOptionId')
+  })
+
+  it('하위 대안을 정하지 않은 모델 구성 실험은 좌석형 대안의 업무만 적용하지 않는다', () => {
+    // Act
+    const result = experimentApplicability(baseInput(), { kind: 'model_routing' })
+
+    // Assert
+    expect(result).toEqual([
+      { workloadId: 'coding' },
+      { workloadId: 'reports' },
+      { workloadId: 'agent' },
+      { workloadId: 'chat', skip: { reason: 'SEAT_OPTION' } },
+      { workloadId: 'secure' },
+    ])
+  })
+
+  it('실험 값 없이 종류만으로 적용 가능 여부를 판단한다', () => {
+    // Act
+    const result = experimentApplicability(baseInput(), { kind: 'prompt_caching' })
+
+    // Assert
+    expect(result.map(({ skip }) => skip?.reason)).toEqual([
+      undefined,
+      undefined,
+      'NO_CACHE_PRICING',
+      'SEAT_OPTION',
+      'GPU_OPTION',
+    ])
   })
 })

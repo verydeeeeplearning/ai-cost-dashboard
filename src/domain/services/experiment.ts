@@ -110,6 +110,14 @@ export type Experiment =
   | CommitmentExperiment
   | GpuOperationsExperiment
 
+/**
+ * 적용 가능 여부를 판단할 실험이다. 실험 값은 판단에 사용하지 않으므로 종류만 지정한다. 모델 구성 실험은 하위 대안이
+ * 필요하며, 하위 대안을 정하지 않았으면 좌석형 대안의 업무만 적용하지 않는다.
+ */
+export type ApplicabilityTarget =
+  | { readonly kind: Exclude<ExperimentKind, 'model_routing'> }
+  | { readonly kind: 'model_routing'; readonly routedOptionId?: string }
+
 /** 실험을 업무에 적용하지 않은 사유다. */
 export interface SkipDetail {
   readonly reason: ExperimentSkipReason
@@ -229,9 +237,9 @@ export function applyExperiments(
  */
 export function experimentApplicability(
   input: MixInput,
-  experiment: Experiment,
+  target: ApplicabilityTarget,
 ): readonly WorkloadApplicability[] {
-  const skipOf = skipRuleOf(input, experiment)
+  const skipOf = skipRuleOf(input, target)
   return Object.freeze(
     input.workloads.map((workload) => {
       const skip = skipOf(workload, selectedOptionOf(input, workload.id))
@@ -278,11 +286,13 @@ function applyExperiment(state: ExperimentState, experiment: Experiment): Experi
   }
 }
 
-/** 실험 종류별로 업무에 적용하지 않는 조건이다. 설정 값을 검사한 뒤 조건을 만든다. */
-function skipRuleOf(input: MixInput, experiment: Experiment): SkipRule {
-  switch (experiment.kind) {
+/** 실험 종류별로 업무에 적용하지 않는 조건이다. 모델 구성 실험은 하위 대안을 검사한 뒤 조건을 만든다. */
+function skipRuleOf(input: MixInput, target: ApplicabilityTarget): SkipRule {
+  switch (target.kind) {
     case 'model_routing':
-      return routingSkipRule(routedOptionOf(input, experiment.routedOptionId))
+      return target.routedOptionId === undefined
+        ? (_workload, option) => (option.kind === 'seat' ? skip('seatOption') : undefined)
+        : routingSkipRule(routedOptionOf(input, target.routedOptionId))
     case 'context_reduction':
       return (_workload, option) => (option.kind === 'seat' ? skip('seatOption') : undefined)
     case 'prompt_caching':
@@ -703,8 +713,9 @@ function partition(
   skipOf: SkipRule,
 ): { readonly applied: Workload[]; readonly skipped: SkippedWorkload[] } {
   const { input, origins } = state
+  const originOf = (id: string) => (Object.hasOwn(origins, id) ? origins[id] : undefined) ?? id
   const inScope = input.workloads.filter(
-    ({ id }) => workloadIds === undefined || workloadIds.includes(origins[id] ?? id),
+    ({ id }) => workloadIds === undefined || workloadIds.includes(originOf(id)),
   )
   const evaluated = inScope.map((workload) => ({
     workload,
