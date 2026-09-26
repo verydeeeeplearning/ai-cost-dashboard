@@ -81,6 +81,23 @@ const apiOption = z.strictObject({
     outputPerMillion: decimalString.optional(),
     sourceRef: text.optional(),
     note: text.optional(),
+    // 프롬프트 캐시의 백만 토큰당 읽기 단가와 쓰기 단가다. 두 단가를 모두 확인한 대안에만 기록한다.
+    cache: z
+      .strictObject({
+        readPerMillion: decimalString,
+        writePerMillion: decimalString,
+        sourceRef: text.optional(),
+        note: text.optional(),
+      })
+      .optional(),
+    // 배치 처리 요청의 할인율이다. 0보다 크고 1보다 작다. 예를 들어 0.5는 입력·출력 단가의 50% 할인이다.
+    batch: z
+      .strictObject({
+        discountRate: decimalString,
+        sourceRef: text.optional(),
+        note: text.optional(),
+      })
+      .optional(),
   }),
   // 응답 속도(사용자당 초당 토큰)다. 값이 없으면 미확인으로 표시하고 note에 사유를 기록한다.
   responseSpeed: readinessItem.optional(),

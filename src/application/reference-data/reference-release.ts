@@ -101,7 +101,11 @@ interface OptionTemplateBase {
 export interface ApiOptionTemplate extends OptionTemplateBase {
   readonly kind: 'api'
   readonly channel: ApiChannel
-  readonly pricing: TokenPricing & { readonly note?: string }
+  readonly pricing: TokenPricing & {
+    readonly note?: string
+    readonly cache?: { readonly note?: string }
+    readonly batch?: { readonly note?: string }
+  }
   /** 응답 속도(사용자당 초당 토큰)다. 값이 없으면 미확인이며, note에 미확인 사유를 기록한다. */
   readonly responseSpeed?: ReadinessTemplateValue
 }

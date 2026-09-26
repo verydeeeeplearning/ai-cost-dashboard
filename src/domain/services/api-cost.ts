@@ -3,7 +3,8 @@ import {
   type ApiDeploymentOption,
   type TokenPricing,
 } from '@/domain/entities/deployment-option'
-import { requirePositive } from '@/domain/shared/input-guards'
+import { InvalidInputError } from '@/domain/errors/domain-error'
+import { requireBetween, requirePositive } from '@/domain/shared/input-guards'
 import { REASON_CODES } from '@/domain/shared/reason-codes'
 import {
   calculatedCost,
@@ -23,10 +24,22 @@ import { TOKENS_PER_MILLION } from '@/domain/value-objects/units'
 import { FORMULA_IDS } from './formula-ids'
 import { calculateRecurringComponents, type ComponentCosts } from './recurring-cost'
 
+/**
+ * API 요청의 과금 구성이다. 캐시 읽기 비중과 캐시 쓰기 비중은 입력 토큰에 대한 비중이고, 배치 비중은 요청에 대한
+ * 비중이다. 모든 비중은 0 이상 1 이하이며, 캐시 읽기 비중과 캐시 쓰기 비중의 합은 1 이하다.
+ */
+export interface ApiBillingMix {
+  readonly cacheReadShare: Decimal
+  readonly cacheWriteShare: Decimal
+  readonly batchShare: Decimal
+}
+
 /** API 대안을 사용하는 주체의 토큰 사용량이다. key는 업무 ID 같은 사용 주체의 ID다. */
 export interface ApiUsage {
   readonly key: string
   readonly volume: TokenVolume
+  /** 과금 구성이다. 없으면 모든 요청을 캐시와 배치 할인 없이 처리한다. */
+  readonly billing?: ApiBillingMix
 }
 
 export interface ApiUsageCost {
@@ -48,13 +61,21 @@ export interface ApiOptionCost {
 /**
  * API 비용 = 입력 토큰 ÷ 100만 × 입력 단가 + 출력 토큰 ÷ 100만 × 출력 단가다.
  * 단가가 없으면 해당 항목은 미산정이며 0원으로 대체하지 않는다. 다만 사용량이 0인 항목은 단가와 관계없이 0이다.
+ * 과금 구성에 0보다 큰 비중이 있으면 캐시와 배치 할인을 적용하는 산식(calculateDiscountedApiCost)을 사용한다.
  */
 export function calculateApiCost(
   volume: TokenVolume,
   pricing: TokenPricing,
   currency: string,
+  billing?: ApiBillingMix,
 ): CostCalculation {
   validateTokenPricing(pricing)
+  if (billing !== undefined) {
+    validateBillingMix(billing)
+    if (!isPlainBilling(billing)) {
+      return calculateDiscountedApiCost(volume, pricing, currency, billing)
+    }
+  }
   const priceUnit = `${currency}/1M tokens`
   const result: CostCalculation = {
     cost: sumCosts([
@@ -72,6 +93,102 @@ export function calculateApiCost(
 }
 
 /**
+ * 캐시와 배치 할인을 적용한 API 비용이다. 공급업체 가격 문서에 따라 캐시 단가와 배치 할인을 함께 적용한다.
+ * API 비용 = (입력 토큰 × {(1 − 읽기 비중 − 쓰기 비중) × 입력 단가 + 읽기 비중 × 캐시 읽기 단가
+ * + 쓰기 비중 × 캐시 쓰기 단가} + 출력 토큰 × 출력 단가) ÷ 100만 × (1 − 배치 비중 × 배치 할인율)이다.
+ * 캐시 단가나 배치 할인율이 없으면 해당 부분은 미산정이며, 확인된 부분은 부분합으로 보존한다.
+ */
+function calculateDiscountedApiCost(
+  volume: TokenVolume,
+  pricing: TokenPricing,
+  currency: string,
+  billing: ApiBillingMix,
+): CostCalculation {
+  const { cacheReadShare, cacheWriteShare, batchShare } = billing
+  const { cache, batch } = pricing
+  const priceUnit = `${currency}/1M tokens`
+  const result: CostCalculation = {
+    cost: discountedTokenCost(volume, pricing, currency, billing),
+    evidence: createEvidence(FORMULA_IDS.apiTokenCostDiscounted, [
+      evidenceInput('inputTokens', volume.input, 'tokens'),
+      evidenceInput('outputTokens', volume.output, 'tokens'),
+      evidenceInput('inputPrice', pricing.inputPerMillion ?? null, priceUnit, pricing.sourceRef),
+      evidenceInput('outputPrice', pricing.outputPerMillion ?? null, priceUnit, pricing.sourceRef),
+      evidenceInput('cacheReadShare', cacheReadShare, 'ratio'),
+      evidenceInput('cacheWriteShare', cacheWriteShare, 'ratio'),
+      evidenceInput('cacheReadPrice', cache?.readPerMillion ?? null, priceUnit, cache?.sourceRef),
+      evidenceInput('cacheWritePrice', cache?.writePerMillion ?? null, priceUnit, cache?.sourceRef),
+      evidenceInput('batchShare', batchShare, 'ratio'),
+      evidenceInput('batchDiscountRate', batch?.discountRate ?? null, 'ratio', batch?.sourceRef),
+    ]),
+  }
+  return Object.freeze(result)
+}
+
+function discountedTokenCost(
+  volume: TokenVolume,
+  pricing: TokenPricing,
+  currency: string,
+  billing: ApiBillingMix,
+): CostValue {
+  const { cacheReadShare, cacheWriteShare, batchShare } = billing
+  // 배치 할인은 요청 비중에 적용하므로 모든 토큰 항목에 같은 배수(factor)를 곱한다.
+  const lines = (factor: Decimal) => [
+    tokenLineCost(
+      'inputPrice',
+      volume.input.times(Decimal.ONE.minus(cacheReadShare).minus(cacheWriteShare)).times(factor),
+      pricing.inputPerMillion,
+      currency,
+    ),
+    tokenLineCost(
+      'cacheReadPrice',
+      volume.input.times(cacheReadShare).times(factor),
+      pricing.cache?.readPerMillion,
+      currency,
+    ),
+    tokenLineCost(
+      'cacheWritePrice',
+      volume.input.times(cacheWriteShare).times(factor),
+      pricing.cache?.writePerMillion,
+      currency,
+    ),
+    tokenLineCost('outputPrice', volume.output.times(factor), pricing.outputPerMillion, currency),
+  ]
+  if (batchShare.isZero()) {
+    return sumCosts(lines(Decimal.ONE))
+  }
+  if (pricing.batch === undefined) {
+    // 배치 할인율을 모르면 배치 처리분 비용은 미산정이다. 배치하지 않은 요청의 비용은 부분합으로 보존한다.
+    return sumCosts([
+      ...lines(Decimal.ONE.minus(batchShare)),
+      unknownCost(REASON_CODES.missingPrice, ['batchDiscountRate']),
+    ])
+  }
+  return sumCosts(lines(Decimal.ONE.minus(batchShare.times(pricing.batch.discountRate))))
+}
+
+function validateBillingMix(billing: ApiBillingMix): void {
+  requireBetween(billing.cacheReadShare, Decimal.ZERO, Decimal.ONE, 'cacheReadShare')
+  requireBetween(billing.cacheWriteShare, Decimal.ZERO, Decimal.ONE, 'cacheWriteShare')
+  requireBetween(billing.batchShare, Decimal.ZERO, Decimal.ONE, 'batchShare')
+  if (billing.cacheReadShare.plus(billing.cacheWriteShare).compare(Decimal.ONE) > 0) {
+    throw new InvalidInputError(
+      'cacheShares',
+      `캐시 읽기 비중과 쓰기 비중의 합은 1 이하여야 한다: ${billing.cacheReadShare}, ${billing.cacheWriteShare}`,
+    )
+  }
+}
+
+/** 모든 비중이 0이면 할인 조건이 없는 요청과 같다. */
+function isPlainBilling(billing: ApiBillingMix): boolean {
+  return (
+    billing.cacheReadShare.isZero() &&
+    billing.cacheWriteShare.isZero() &&
+    billing.batchShare.isZero()
+  )
+}
+
+/**
  * API 대안의 기간 비용을 계산한다. 토큰 비용은 사용량마다 산정하고, 반복 비용은 사용량과 관계없이
  * 대안 단위로 한 번 산정한다. 따라서 여러 업무가 같은 대안을 사용해도 고정비를 중복 합산하지 않는다.
  */
@@ -81,8 +198,11 @@ export function calculateApiOptionCost(
   months: Decimal,
 ): ApiOptionCost {
   requirePositive(months, 'months')
-  const usageCosts = usages.map(({ key, volume }) =>
-    Object.freeze({ key, calculation: calculateApiCost(volume, option.pricing, option.currency) }),
+  const usageCosts = usages.map(({ key, volume, billing }) =>
+    Object.freeze({
+      key,
+      calculation: calculateApiCost(volume, option.pricing, option.currency, billing),
+    }),
   )
   const fixedComponents = calculateRecurringComponents(
     option.recurringCosts,

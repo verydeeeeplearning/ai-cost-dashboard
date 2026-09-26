@@ -373,6 +373,47 @@ describe('buildScenarioModel 응답 속도 조건', () => {
     })
     expect(balanced.kind === 'api' && balanced.responseSpeed).toBeUndefined()
   })
+
+  it('API 대안의 캐시 단가와 배치 할인율은 기준정보 값과 원본 위치를 사용한다', () => {
+    // Arrange
+    const base = syntheticRelease()
+    const release = syntheticRelease({
+      options: base.options.map((option) =>
+        option.kind === 'api' && option.id === 'api-basic'
+          ? {
+              ...option,
+              pricing: {
+                ...option.pricing,
+                cache: {
+                  readPerMillion: d('0.1'),
+                  writePerMillion: d('1.25'),
+                  sourceRef: 'pricing-docs',
+                  note: '5분 캐시 쓰기 단가다',
+                },
+                batch: { discountRate: d('0.5'), sourceRef: 'Api!L10' },
+              },
+            }
+          : option,
+      ),
+    })
+
+    // Act
+    const model = buildScenarioModel(syntheticScenario(), release)
+
+    // Assert
+    const basic = optionOf(model, 'api-basic')
+    const balanced = optionOf(model, 'api-balanced')
+    expect(basic.kind === 'api' && basic.pricing.cache).toEqual({
+      readPerMillion: d('0.1'),
+      writePerMillion: d('1.25'),
+      sourceRef: 'pricing-docs',
+    })
+    expect(basic.kind === 'api' && basic.pricing.batch).toEqual({
+      discountRate: d('0.5'),
+      sourceRef: 'Api!L10',
+    })
+    expect(balanced.kind === 'api' && balanced.pricing.cache).toBeUndefined()
+  })
 })
 
 describe('buildScenarioModel 업무별 사용자 수', () => {

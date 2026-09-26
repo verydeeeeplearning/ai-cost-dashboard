@@ -3,6 +3,7 @@ export const FORMULA_IDS = Object.freeze({
   periodDemand: 'demand.period_tokens',
   periodDemandByUsers: 'demand.period_tokens_by_users',
   apiTokenCost: 'api.token_cost',
+  apiTokenCostDiscounted: 'api.token_cost_discounted',
   gpuSizing: 'capacity.gpu_count',
   gpuSizingByResponseSpeed: 'capacity.gpu_count_by_response_speed',
   monthlyThroughput: 'capacity.monthly_throughput',

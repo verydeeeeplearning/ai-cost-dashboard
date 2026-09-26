@@ -51,6 +51,17 @@ function runAllCalculations() {
     { inputPerMillion: d('1'), outputPerMillion: d('4') },
     'USD',
   )
+  const discountedApiCost = calculateApiCost(
+    tokenVolume(d('2000000'), d('500000')),
+    {
+      inputPerMillion: d('1'),
+      outputPerMillion: d('4'),
+      cache: { readPerMillion: d('0.1'), writePerMillion: d('1.25') },
+      batch: { discountRate: d('0.5') },
+    },
+    'USD',
+    { cacheReadShare: d('0.5'), cacheWriteShare: d('0.1'), batchShare: d('0.4') },
+  )
   const option = createGpuOption(
     gpuOptionProps({
       recurringCosts: [{ component: 'personnel', basis: 'per_year', amount: d('240000') }],
@@ -140,6 +151,7 @@ function runAllCalculations() {
     demand.evidence,
     demandByUsers.evidence,
     apiCost.evidence,
+    discountedApiCost.evidence,
     sizing.evidence,
     ...[...selfHost.periods, ...purchase.periods].flatMap((period) => [
       period.sizing.evidence,
@@ -164,6 +176,7 @@ function runAllCalculations() {
       demand,
       demandByUsers,
       apiCost,
+      discountedApiCost,
       sizing,
       selfHost,
       purchase,

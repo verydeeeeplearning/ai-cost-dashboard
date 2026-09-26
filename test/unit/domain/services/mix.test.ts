@@ -279,6 +279,73 @@ describe('buildDeploymentMix', () => {
     })
   })
 
+  describe('API 과금 구성', () => {
+    // 백만 토큰당 입력 $1, 출력 $5, 캐시 읽기 $0.1, 캐시 쓰기 $1.25이고 배치 할인율이 50%인 API 대안
+    const cacheable = createApiOption(
+      apiOptionProps({
+        id: 'closed-api-cacheable',
+        channel: 'closed',
+        pricing: {
+          inputPerMillion: d('1'),
+          outputPerMillion: d('5'),
+          cache: { readPerMillion: d('0.1'), writePerMillion: d('1.25') },
+          batch: { discountRate: d('0.5') },
+        },
+      }),
+    )
+
+    it('과금 구성을 지정한 업무의 토큰 비용에만 캐시와 배치 조건을 적용한다', () => {
+      // Act: productivity는 입력 48억·출력 12억 토큰이고, 입력의 50%를 캐시에서 읽고 요청의 50%를 배치로 처리한다.
+      const result = buildDeploymentMix(
+        mixInput(
+          { productivity: 'closed-api-cacheable', research: 'closed-api-cacheable' },
+          {
+            options: [cacheable],
+            apiBilling: {
+              productivity: {
+                cacheReadShare: d('0.5'),
+                cacheWriteShare: d('0'),
+                batchShare: d('0.5'),
+              },
+            },
+          },
+        ),
+      )
+
+      // Assert: ($2,400 + $240 + $6,000) × 0.75 = $6,480, research는 $2,400 + $12,000 = $14,400
+      const [period] = result.periods
+      expect(period?.workloads.map(({ workloadId, cost }) => [workloadId, cost])).toEqual([
+        ['productivity', calculatedCost(usd('6480'))],
+        ['research', calculatedCost(usd('14400'))],
+      ])
+      expect(period?.options[0]?.directCosts[0]?.calculation.evidence.formulaId).toBe(
+        'api.token_cost_discounted',
+      )
+      expect(period?.total).toEqual(calculatedCost(usd('20880')))
+    })
+
+    it('과금 구성에 정의되지 않은 업무가 있으면 거부한다', () => {
+      // Act
+      const error = captureError(() =>
+        buildDeploymentMix(
+          mixInput(
+            { productivity: 'closed-api-cacheable', research: 'closed-api-cacheable' },
+            {
+              options: [cacheable],
+              apiBilling: {
+                unknown: { cacheReadShare: d('0.5'), cacheWriteShare: d('0'), batchShare: d('0') },
+              },
+            },
+          ),
+        ),
+      )
+
+      // Assert
+      expect(error).toBeInstanceOf(InvalidInputError)
+      expect((error as InvalidInputError).field).toBe('apiBilling')
+    })
+  })
+
   describe('좌석형 구독', () => {
     // 좌석당 월 $25, 최소 5석
     const seat = createSeatOption(seatOptionProps())

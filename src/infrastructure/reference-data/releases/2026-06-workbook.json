@@ -5,7 +5,7 @@
   "currency": "USD",
   "priceAsOf": "2026-06",
   "verification": "unverified",
-  "sourceNote": "원본 워크북 'AI Tokenomics and AI Source Model Cost Analysis Research.xlsx'의 추출본(source-cells.json)에서 값을 옮겼다. 가격의 최신성과 워크북 계산식은 검증하지 않았으므로 모든 값은 '검증 전' 상태다.",
+  "sourceNote": "원본 워크북 'AI Tokenomics and AI Source Model Cost Analysis Research.xlsx'의 추출본(source-cells.json)에서 값을 옮겼다. 다만 워크북에 없는 환율과 Closed API 대안의 캐시 단가, 배치 할인율은 외부 공식 자료에서 옮겼으며, 항목마다 원본 위치와 확인일을 기록했다. 가격의 최신성과 워크북 계산식은 검증하지 않았으므로 모든 값은 '검증 전' 상태다.",
   "workloadSets": [
     {
       "id": "enterprise",
@@ -734,7 +734,18 @@
         "inputPerMillion": "1",
         "outputPerMillion": "5",
         "sourceRef": "Infra TCO!D37:E37",
-        "note": "워크북 표기는 'OpenAI, Anthropic'이지만 비용은 Claude 단가로만 계산했다"
+        "note": "워크북 표기는 'OpenAI, Anthropic'이지만 비용은 Claude 단가로만 계산했다",
+        "cache": {
+          "readPerMillion": "0.1",
+          "writePerMillion": "1.25",
+          "sourceRef": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "note": "캐시 읽기 단가($0.10)는 워크북(AI Source Model Cost Data Colle!L10)의 값과 같다. 워크북에 캐시 쓰기 단가가 없으므로 공식 가격 문서(2026-09-26 확인)의 5분 캐시 쓰기 단가(입력 단가의 1.25배)를 기록했다. 1시간 캐시의 쓰기 단가는 입력 단가의 2배다."
+        },
+        "batch": {
+          "discountRate": "0.5",
+          "sourceRef": "AI Source Model Cost Data Colle!L10",
+          "note": "워크북의 배치 API 단가($0.50/$2.50)는 입력·출력 단가의 50% 할인이다. 공식 가격 문서(2026-09-26 확인)도 같다."
+        }
       },
       "responseSpeed": {
         "note": "워크북에 API 응답 속도 자료가 없다"
@@ -767,7 +778,18 @@
         "inputPerMillion": "3",
         "outputPerMillion": "15",
         "sourceRef": "Infra TCO!D38:E38",
-        "note": "워크북 표기는 'OpenAI, Anthropic'이지만 비용은 Claude 단가로만 계산했다"
+        "note": "워크북 표기는 'OpenAI, Anthropic'이지만 비용은 Claude 단가로만 계산했다",
+        "cache": {
+          "readPerMillion": "0.3",
+          "writePerMillion": "3.75",
+          "sourceRef": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "note": "워크북에 캐시 단가가 없으므로 공식 가격 문서(2026-09-26 확인)의 캐시 읽기 단가(입력 단가의 0.1배)와 5분 캐시 쓰기 단가(입력 단가의 1.25배)를 기록했다. 1시간 캐시의 쓰기 단가는 입력 단가의 2배다."
+        },
+        "batch": {
+          "discountRate": "0.5",
+          "sourceRef": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "note": "워크북에 배치 할인이 없으므로 공식 가격 문서(2026-09-26 확인)의 입력·출력 단가 50% 할인을 기록했다."
+        }
       },
       "responseSpeed": {
         "note": "워크북에 API 응답 속도 자료가 없다"
@@ -800,7 +822,18 @@
         "inputPerMillion": "5",
         "outputPerMillion": "25",
         "sourceRef": "Infra TCO!D39:E39",
-        "note": "워크북 표기는 'OpenAI, Anthropic'이지만 비용은 Claude 단가로만 계산했다"
+        "note": "워크북 표기는 'OpenAI, Anthropic'이지만 비용은 Claude 단가로만 계산했다",
+        "cache": {
+          "readPerMillion": "0.5",
+          "writePerMillion": "6.25",
+          "sourceRef": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "note": "워크북에 캐시 단가가 없으므로 공식 가격 문서(2026-09-26 확인)의 캐시 읽기 단가(입력 단가의 0.1배)와 5분 캐시 쓰기 단가(입력 단가의 1.25배)를 기록했다. 1시간 캐시의 쓰기 단가는 입력 단가의 2배다."
+        },
+        "batch": {
+          "discountRate": "0.5",
+          "sourceRef": "https://platform.claude.com/docs/en/about-claude/pricing",
+          "note": "워크북에 배치 할인이 없으므로 공식 가격 문서(2026-09-26 확인)의 입력·출력 단가 50% 할인을 기록했다."
+        }
       },
       "responseSpeed": {
         "note": "워크북에 API 응답 속도 자료가 없다"
@@ -1392,6 +1425,12 @@
         "AI Models Competitive Research!N9",
         "AI Models Competitive Research!N12"
       ]
+    },
+    {
+      "id": "open-api-cache-batch-missing",
+      "title": "Open API 대안의 캐시 단가와 배치 할인율 없음",
+      "detail": "Open API 대안 3개는 공개 모델 여러 개의 평균 단가이고, 공급업체마다 캐시와 배치 처리 조건이 다르다. 따라서 캐시 단가와 배치 할인율을 기록하지 않았으며, 최적화 실험의 캐시 사용과 배치 처리는 이 대안을 선택한 업무에 적용하지 않는다.",
+      "refs": ["Infra TCO!H37:I39"]
     }
   ]
 }

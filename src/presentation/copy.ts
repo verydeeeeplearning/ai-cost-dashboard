@@ -34,6 +34,9 @@ export const FIELD_LABELS: Readonly<Record<string, string>> = {
   pricePerSeat: '좌석당 월 단가',
   inputPrice: '입력 토큰 단가',
   outputPrice: '출력 토큰 단가',
+  cacheReadPrice: '캐시 읽기 단가',
+  cacheWritePrice: '캐시 쓰기 단가',
+  batchDiscountRate: '배치 할인율',
   throughputPerGpu: 'GPU당 월 처리량',
   throughputCurve: '처리량 곡선',
 }
@@ -95,6 +98,11 @@ export const FORMULA_LABELS: Readonly<
   'api.token_cost': {
     title: 'API 토큰 비용',
     formula: '비용 = 입력 토큰 ÷ 100만 × 입력 단가 + 출력 토큰 ÷ 100만 × 출력 단가',
+  },
+  'api.token_cost_discounted': {
+    title: 'API 토큰 비용(캐시·배치 적용)',
+    formula:
+      '비용 = (입력 토큰 × {(1 − 캐시 읽기 비중 − 캐시 쓰기 비중) × 입력 단가 + 캐시 읽기 비중 × 캐시 읽기 단가 + 캐시 쓰기 비중 × 캐시 쓰기 단가} + 출력 토큰 × 출력 단가) ÷ 100만 × (1 − 배치 비중 × 배치 할인율). 공급업체 가격 문서에 따라 캐시 단가와 배치 할인을 함께 적용한다.',
   },
   'capacity.gpu_count': {
     title: '필요 GPU 수',
@@ -180,6 +188,12 @@ export const EVIDENCE_INPUT_LABELS: Readonly<Record<string, string>> = {
   outputTokens: '출력 토큰',
   inputPrice: '입력 단가',
   outputPrice: '출력 단가',
+  cacheReadShare: '캐시 읽기 비중',
+  cacheWriteShare: '캐시 쓰기 비중',
+  cacheReadPrice: '캐시 읽기 단가',
+  cacheWritePrice: '캐시 쓰기 단가',
+  batchShare: '배치 처리 비중',
+  batchDiscountRate: '배치 할인율',
   monthlyTokens: '월 토큰',
   headroomFactor: '여유율',
   throughputPerGpu: 'GPU당 월 처리량',

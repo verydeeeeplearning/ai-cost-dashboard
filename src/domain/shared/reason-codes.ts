@@ -80,6 +80,44 @@ export const SELECTION_ERROR_REASONS = Object.freeze({
   ineligibleOption: 'INELIGIBLE_OPTION',
 } as const)
 
+/** 최적화 실험을 업무에 적용하지 않은 사유 코드다. */
+export const EXPERIMENT_SKIP_REASONS = Object.freeze({
+  /** 좌석형 대안은 요청 수와 토큰 수로 비용이 바뀌지 않는다. */
+  seatOption: 'SEAT_OPTION',
+  /** GPU 대안은 캐시와 배치 처리의 효과를 산정할 근거가 없다. */
+  gpuOption: 'GPU_OPTION',
+  /** API 대안은 단가 조건과 GPU 운영 조건이 없다. */
+  apiOption: 'API_OPTION',
+  /** GPU 구매 대안은 단가 조건이 없다. */
+  purchaseOption: 'PURCHASE_OPTION',
+  noCachePricing: 'NO_CACHE_PRICING',
+  noBatchPricing: 'NO_BATCH_PRICING',
+  /** 사람이 응답을 기다리는 업무는 배치로 처리하지 않는다. */
+  interactiveWorkload: 'INTERACTIVE_WORKLOAD',
+  /** 응답 속도 목표가 있는 업무는 배치로 처리하지 않는다. */
+  responseTarget: 'RESPONSE_TARGET',
+  /** 하위 대안이 현재 선택한 대안과 같다. */
+  sameOption: 'SAME_OPTION',
+  /** 하위 대안의 품질 등급이 현재 선택한 대안보다 낮지 않다. */
+  notLowerTier: 'NOT_LOWER_TIER',
+  /** 하위 대안이 품질 등급 외의 업무 조건(데이터 처리, 사용 방식, 응답 속도)을 충족하지 않는다. */
+  routedOptionIneligible: 'ROUTED_OPTION_INELIGIBLE',
+} as const)
+
+/** 최적화 실험이 비용 외에 영향을 주는 조건의 코드다. 실험 결과와 함께 확인해야 한다. */
+export const EXPERIMENT_IMPACT_CODES = Object.freeze({
+  /** 요구 품질 등급보다 낮은 대안으로 처리하는 요청이 있다. */
+  qualityTierBelowRequired: 'QUALITY_TIER_BELOW_REQUIRED',
+  /** 하위 대안의 응답 속도 자료가 없어 응답 속도 목표 충족 여부를 확인하지 못했다. */
+  responseSpeedUnconfirmed: 'RESPONSE_SPEED_UNCONFIRMED',
+  /** 새 단가 조건이 요구하는 약정 기간이다. */
+  commitmentMonths: 'COMMITMENT_MONTHS',
+  /** GPU 가동률을 높이면 요청 대기 시간이 늘 수 있다. */
+  utilizationIncreased: 'UTILIZATION_INCREASED',
+  /** 여유율을 낮추면 수요 증가에 대응할 용량이 줄어든다. */
+  headroomReduced: 'HEADROOM_REDUCED',
+} as const)
+
 export type SearchReasonCode = CodeOf<typeof SEARCH_REASON_CODES>
 export type EligibilityViolationCode = CodeOf<typeof ELIGIBILITY_VIOLATION_CODES>
 export type UnconfirmedConditionCode = CodeOf<typeof UNCONFIRMED_CONDITION_CODES>
@@ -87,3 +125,5 @@ export type ComparabilityIssueCode = CodeOf<typeof COMPARABILITY_ISSUE_CODES>
 export type DecisionGateReasonCode = CodeOf<typeof DECISION_GATE_REASON_CODES>
 export type SelectionErrorReason = CodeOf<typeof SELECTION_ERROR_REASONS>
 export type DecisionConditionCode = CodeOf<typeof DECISION_CONDITION_CODES>
+export type ExperimentSkipReason = CodeOf<typeof EXPERIMENT_SKIP_REASONS>
+export type ExperimentImpactCode = CodeOf<typeof EXPERIMENT_IMPACT_CODES>

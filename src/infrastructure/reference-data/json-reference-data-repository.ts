@@ -344,12 +344,30 @@ function priceRuleIssues(option: OptionDocument, base: string): FieldIssue[] {
     return seatPriceIssues(option, base)
   }
   if (option.kind === 'api') {
-    const { inputPerMillion, outputPerMillion, sourceRef } = option.pricing
-    return [inputPerMillion, outputPerMillion].some(
-      (price) => price !== undefined && isZero(price),
-    ) && sourceRef === undefined
-      ? [zeroPriceIssue(`${base}.pricing`)]
-      : []
+    const { inputPerMillion, outputPerMillion, sourceRef, cache, batch } = option.pricing
+    const discountRate = batch === undefined ? undefined : Decimal.parse(batch.discountRate)
+    return [
+      ...([inputPerMillion, outputPerMillion].some(
+        (price) => price !== undefined && isZero(price),
+      ) && sourceRef === undefined
+        ? [zeroPriceIssue(`${base}.pricing`)]
+        : []),
+      ...(cache !== undefined &&
+      [cache.readPerMillion, cache.writePerMillion].some(isZero) &&
+      cache.sourceRef === undefined
+        ? [zeroPriceIssue(`${base}.pricing.cache`)]
+        : []),
+      ...(discountRate !== undefined &&
+      (discountRate.isZero() || discountRate.compare(Decimal.ONE) >= 0)
+        ? [
+            issue(
+              `${base}.pricing.batch.discountRate`,
+              'OUT_OF_RANGE',
+              '배치 할인율은 0보다 크고 1보다 작아야 한다',
+            ),
+          ]
+        : []),
+    ]
   }
   const gpusPerUnit = Decimal.parse(option.gpusPerUnit.value)
   const unitIssues =
@@ -798,6 +816,33 @@ function periodValues(
   )
 }
 
+type ApiPricingDocument = Extract<OptionDocument, { kind: 'api' }>['pricing']
+
+function toCachePricing(cache: ApiPricingDocument['cache']) {
+  return cache === undefined
+    ? {}
+    : {
+        cache: Object.freeze({
+          readPerMillion: Decimal.parse(cache.readPerMillion),
+          writePerMillion: Decimal.parse(cache.writePerMillion),
+          ...optional('sourceRef', cache.sourceRef),
+          ...optional('note', cache.note),
+        }),
+      }
+}
+
+function toBatchPricing(batch: ApiPricingDocument['batch']) {
+  return batch === undefined
+    ? {}
+    : {
+        batch: Object.freeze({
+          discountRate: Decimal.parse(batch.discountRate),
+          ...optional('sourceRef', batch.sourceRef),
+          ...optional('note', batch.note),
+        }),
+      }
+}
+
 function toOptionTemplate(option: OptionDocument): DeploymentOptionTemplate {
   const base = {
     id: option.id,
@@ -819,6 +864,8 @@ function toOptionTemplate(option: OptionDocument): DeploymentOptionTemplate {
         ...optionalDecimal('outputPerMillion', option.pricing.outputPerMillion),
         ...optional('sourceRef', option.pricing.sourceRef),
         ...optional('note', option.pricing.note),
+        ...toCachePricing(option.pricing.cache),
+        ...toBatchPricing(option.pricing.batch),
       }),
       ...(option.responseSpeed === undefined
         ? {}

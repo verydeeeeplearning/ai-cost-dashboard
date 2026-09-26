@@ -108,6 +108,80 @@ describe('parseReferenceRelease', () => {
     expect(issues.map((issue) => issue.path)).toContain('deploymentOptions.4.pricing')
   })
 
+  it('Closed API 대안 3개에 캐시 단가와 배치 할인율을 원본 위치와 함께 기록한다', () => {
+    // Act
+    const release = parseReferenceRelease(workbookRelease)
+
+    // Assert
+    const apis = release.options.filter((option) => option.kind === 'api')
+    expect(
+      apis.map((option) => [
+        option.id,
+        option.pricing.cache?.readPerMillion.toString(),
+        option.pricing.cache?.writePerMillion.toString(),
+        option.pricing.batch?.discountRate.toString(),
+      ]),
+    ).toEqual([
+      ['closed-api-basic', '0.1', '1.25', '0.5'],
+      ['closed-api-balanced', '0.3', '3.75', '0.5'],
+      ['closed-api-flagship', '0.5', '6.25', '0.5'],
+      ['open-api-basic', undefined, undefined, undefined],
+      ['open-api-balanced', undefined, undefined, undefined],
+      ['open-api-flagship', undefined, undefined, undefined],
+    ])
+    const haiku = apis[0]
+    expect(haiku?.pricing.batch?.sourceRef).toBe('AI Source Model Cost Data Colle!L10')
+    expect(haiku?.pricing.cache?.sourceRef).toBe(
+      'https://platform.claude.com/docs/en/about-claude/pricing',
+    )
+    expect(apis.slice(0, 3).every(({ pricing }) => pricing.cache?.note !== undefined)).toBe(true)
+  })
+
+  it.each<[string, (document: JsonObject) => void, string]>([
+    [
+      '1보다 큰 배치 할인율',
+      (document) => {
+        at(document, 'deploymentOptions', 0, 'pricing', 'batch').discountRate = '1.5'
+      },
+      'deploymentOptions.0.pricing.batch.discountRate',
+    ],
+    [
+      '0인 배치 할인율',
+      (document) => {
+        at(document, 'deploymentOptions', 0, 'pricing', 'batch').discountRate = '0'
+      },
+      'deploymentOptions.0.pricing.batch.discountRate',
+    ],
+    [
+      '근거 없는 0원 캐시 단가',
+      (document) => {
+        const cache = at(document, 'deploymentOptions', 0, 'pricing', 'cache')
+        cache.readPerMillion = '0'
+        Reflect.deleteProperty(cache, 'sourceRef')
+      },
+      'deploymentOptions.0.pricing.cache',
+    ],
+    [
+      '쓰기 단가가 없는 캐시 단가',
+      (document) => {
+        Reflect.deleteProperty(
+          at(document, 'deploymentOptions', 0, 'pricing', 'cache'),
+          'writePerMillion',
+        )
+      },
+      'deploymentOptions.0.pricing.cache.writePerMillion',
+    ],
+  ])(
+    '캐시 단가와 배치 할인율이 규칙에 맞지 않으면 경로와 함께 거부한다: %s',
+    (_label, change, path) => {
+      // Act
+      const issues = issuesOf(() => parseReferenceRelease(releaseWith(change)))
+
+      // Assert
+      expect(issues.map((issue) => issue.path)).toEqual([path])
+    },
+  )
+
   it('10진 문자열 형식이 아닌 수치는 경로와 함께 거부한다', () => {
     // Act
     const issues = issuesOf(() =>

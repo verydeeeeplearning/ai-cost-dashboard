@@ -18,7 +18,7 @@ import {
   totalTokens,
   type TokenVolume,
 } from '@/domain/value-objects/token-volume'
-import { calculateApiOptionCost } from './api-cost'
+import { calculateApiOptionCost, type ApiBillingMix } from './api-cost'
 import { calculateRecurringComponents, type ComponentCosts } from './recurring-cost'
 import { calculateSeatCost, type SeatCost } from './seat-cost'
 import { calculateSelfHostCost, type SelfHostPeriodCost } from './self-host-cost'
@@ -54,6 +54,11 @@ export interface MixInput {
   readonly demands: readonly WorkloadMonthlyDemand[]
   /** 업무 ID별로 선택한 배포 방식 ID다. 업무마다 정확히 1개를 선택한다. */
   readonly selection: Readonly<Record<string, string>>
+  /**
+   * 업무 ID별 API 과금 구성(캐시 읽기·쓰기 비중, 배치 비중)이다. API 대안을 선택한 업무의 토큰 비용에 적용한다.
+   * 지정하지 않은 업무는 캐시와 배치 할인 없이 계산한다.
+   */
+  readonly apiBilling?: Readonly<Record<string, ApiBillingMix>>
 }
 
 export interface WorkloadDirectCost {
@@ -116,6 +121,8 @@ type DemandLookup = (workloadId: string, periodId: string) => WorkloadMonthlyDem
 
 type ResponseTargetLookup = (workloadId: string) => ResponseTarget | undefined
 
+type BillingLookup = (workloadId: string) => ApiBillingMix | undefined
+
 interface OptionPeriodEntry {
   readonly periodId: string
   readonly result: MixOptionPeriod
@@ -131,12 +138,13 @@ export function buildDeploymentMix(input: MixInput): MixResult {
   validatePeriods(input.periods)
   const selected = selectOptions(input)
   const demandOf = demandLookup(input)
+  const billingOf = billingLookup(input)
   const targetOf: ResponseTargetLookup = (workloadId) =>
     input.workloads.find(({ id }) => id === workloadId)?.responseTarget
   const optionPeriods = selected.flatMap(({ option, workloadIds }) => {
     switch (option.kind) {
       case 'api':
-        return apiOptionPeriods(option, workloadIds, input.periods, demandOf)
+        return apiOptionPeriods(option, workloadIds, input.periods, demandOf, billingOf)
       case 'gpu':
         return gpuOptionPeriods(option, workloadIds, input.periods, demandOf, targetOf)
       case 'seat':
@@ -271,20 +279,40 @@ function demandLookup(input: MixInput): DemandLookup {
   return demandOf
 }
 
+/** 업무 ID별 API 과금 구성의 조회 함수를 만든다. 계산 전에 정의되지 않은 업무의 과금 구성을 거부한다. */
+function billingLookup(input: MixInput): BillingLookup {
+  const billing = input.apiBilling ?? {}
+  const unknownWorkloadId = Object.keys(billing).find(
+    (workloadId) => !input.workloads.some(({ id }) => id === workloadId),
+  )
+  if (unknownWorkloadId !== undefined) {
+    throw new InvalidInputError(
+      'apiBilling',
+      `정의되지 않은 업무의 과금 구성이다: '${unknownWorkloadId}'`,
+    )
+  }
+  return (workloadId) => (Object.hasOwn(billing, workloadId) ? billing[workloadId] : undefined)
+}
+
 /** API 대안은 업무별 토큰 비용을 직접 산정하고, 고정비는 대안 단위로 한 번 계산한다. */
 function apiOptionPeriods(
   option: ApiDeploymentOption,
   workloadIds: readonly string[],
   periods: readonly MixPeriod[],
   demandOf: DemandLookup,
+  billingOf: BillingLookup,
 ): OptionPeriodEntry[] {
   return periods.map(({ periodId, months }) => {
     const optionCost = calculateApiOptionCost(
       option,
-      workloadIds.map((workloadId) => ({
-        key: workloadId,
-        volume: scaleTokenVolume(demandOf(workloadId, periodId).monthly, months),
-      })),
+      workloadIds.map((workloadId) => {
+        const billing = billingOf(workloadId)
+        return {
+          key: workloadId,
+          volume: scaleTokenVolume(demandOf(workloadId, periodId).monthly, months),
+          ...(billing === undefined ? {} : { billing }),
+        }
+      }),
       months,
     )
     return {

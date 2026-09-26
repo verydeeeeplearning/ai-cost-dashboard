@@ -44,6 +44,43 @@ describe('createApiOption', () => {
     expect(option.pricing.outputPerMillion).toBeUndefined()
   })
 
+  it('캐시 단가와 배치 할인율을 보관하고, 하위 구조도 변경할 수 없게 한다', () => {
+    // Act
+    const option = createApiOption(
+      apiOptionProps({
+        pricing: {
+          inputPerMillion: d('1'),
+          outputPerMillion: d('5'),
+          cache: { readPerMillion: d('0.1'), writePerMillion: d('1.25'), sourceRef: 'docs' },
+          batch: { discountRate: d('0.5'), sourceRef: 'docs' },
+        },
+      }),
+    )
+
+    // Assert
+    expect(option.pricing.cache?.readPerMillion.toString()).toBe('0.1')
+    expect(option.pricing.batch?.discountRate.toString()).toBe('0.5')
+    expect(Object.isFrozen(option.pricing.cache)).toBe(true)
+    expect(Object.isFrozen(option.pricing.batch)).toBe(true)
+  })
+
+  it.each<[string, Partial<ApiOptionProps['pricing']>]>([
+    ['cacheReadPrice', { cache: { readPerMillion: d('-0.1'), writePerMillion: d('1') } }],
+    ['cacheWritePrice', { cache: { readPerMillion: d('0.1'), writePerMillion: d('-1') } }],
+    ['batchDiscountRate', { batch: { discountRate: d('1.5') } }],
+    ['batchDiscountRate', { batch: { discountRate: d('-0.5') } }],
+  ])('캐시 단가와 배치 할인율이 규칙에 맞지 않으면 거부한다: %s', (field, pricing) => {
+    expectInvalidField(
+      () =>
+        createApiOption(
+          apiOptionProps({
+            pricing: { inputPerMillion: d('1'), outputPerMillion: d('5'), ...pricing },
+          }),
+        ),
+      field,
+    )
+  })
+
   it.each<[string, Partial<ApiOptionProps>]>([
     ['inputPrice', { pricing: { inputPerMillion: d('-1'), outputPerMillion: d('1') } }],
     ['outputPrice', { pricing: { inputPerMillion: d('1'), outputPerMillion: d('-1') } }],

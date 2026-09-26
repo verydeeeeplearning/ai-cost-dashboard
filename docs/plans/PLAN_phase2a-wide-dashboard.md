@@ -345,30 +345,52 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 
 ### Phase 6: 최적화 실험과 시나리오 저장
 
-**Goal**: 기준 시나리오의 복사본으로 비용 절감 실험을 수행하는 화면과, 시나리오 저장·불러오기 기능을 추가한다.
-**Status**: Pending
+**Goal**: 현재 시나리오의 복사본에 비용 절감 실험 6종을 적용해 다시 계산하는 화면과, 시나리오에 이름을 붙여 저장·불러오기·삭제하는 기능을 추가한다.
+**Status**: In Progress (6-1 완료)
+
+#### 설계 결정 (2026-09-26)
+
+- **실험 종류**: DESIGN.md의 실험 후보 5개를 6종으로 구현한다. 모델 구성(상위 모델 비중), 컨텍스트 조정, 캐시 사용, 배치 처리는 DESIGN.md와 같다. 반면 인프라 조정은 GPU 운영 조건(가동률, 여유율)과 약정 조건(단가 조건)으로 나눈다. 약정 조건은 GPU 임대 단가와 좌석형 결제 방식을 함께 바꾸므로, GPU 운영 조건과 효과를 구분해 표시하기 위해서다.
+- **실험 설정의 위치**: 실험 설정은 시나리오 입력의 선택 항목(`experiments`)으로 기록한다. 따라서 공유 링크와 저장한 시나리오가 실험 설정을 함께 보존하고, 저장 기능이 DESIGN.md의 '변경안 저장'을 겸한다. 반면 요약, 조합, 전환 지점, CSV의 계산은 실험 설정을 사용하지 않으므로, 기준 계산의 실행 ID는 실험 설정을 제외하고 만든다. 실험 결과의 실행 ID는 실험 설정을 포함한다.
+- **실험 값은 사용자가 입력한다**: DESIGN.md의 규칙에 따라 캐시 비중, 배치 비중, 컨텍스트 감소율, 상위 모델 비중, 가동률의 기본값을 만들지 않는다. 실험은 사용자가 켜고 값을 입력해야 계산하며, 값이 없으면 '입력 필요'로 표시하고 결합 결과에서 제외한다. 입력 칸의 자리 표시는 예시임을 밝힌다.
+- **실험의 적용 범위**: 업무 단위 실험(모델 구성, 컨텍스트 조정, 캐시 사용, 배치 처리)은 사용자가 고른 업무에 적용한다. 또한 모든 실험은 적용할 수 있는 업무에만 적용하고, 적용하지 않은 업무는 사유와 함께 표시한다. 예를 들어 캐시 단가가 없는 대안을 선택한 업무는 '캐시 단가 없음'으로 표시한다. 적용하지 않은 업무의 비용은 기준 시나리오와 같으므로, 단가를 모르는 부분을 0원으로 대체하지 않는다는 1차 원칙과 같은 취지다.
+- **결합 결과**: 켠 실험을 모두 한 복사본에 적용해 전체를 다시 계산한다. 개별 절감액의 합과 결합 절감액의 차이를 '실험 간 중복 효과'로 표시하며, 개별 절감액을 더해 결합 결과로 쓰지 않는다. 적용 순서는 모델 구성, 컨텍스트 조정, 캐시 사용, 배치 처리, 약정 조건, GPU 운영 조건이다. 따라서 모델 구성 실험으로 나눈 요청에도 캐시 사용과 배치 처리 실험을 적용한다.
+- **캐시·배치 단가의 근거**: 워크북에는 Claude Haiku 4.5의 캐시 읽기 단가($0.10/1M)와 배치 할인(50%)만 있다('AI Source Model Cost Data Colle'!L10). 따라서 Closed API 대안 3개의 5분 캐시 쓰기 단가와 Sonnet 4.6, Opus 4.8의 캐시 읽기 단가와 배치 할인율은 Anthropic 공식 가격 문서(https://platform.claude.com/docs/en/about-claude/pricing, 2026-09-26 확인)를 원본 위치로 기록한다. 공식 문서의 기본 단가는 워크북 단가(1/5, 3/15, 5/25)와 같다. 반면 Open API 대안 3개는 공개 모델 여러 개의 평균 단가이고 공급업체마다 조건이 다르므로 기록하지 않고, 기준정보의 알려진 문제로 남긴다.
+- **캐시·배치 산식**: API 비용 = (입력 토큰 × {(1 − 읽기 비중 − 쓰기 비중) × 입력 단가 + 읽기 비중 × 캐시 읽기 단가 + 쓰기 비중 × 캐시 쓰기 단가} + 출력 토큰 × 출력 단가) ÷ 100만 × (1 − 배치 비중 × 배치 할인율)이다. 공식 문서에 따라 캐시 단가와 배치 할인을 함께 적용하며, 산식 ID는 'api.token_cost_discounted'다. 캐시 단가나 배치 할인율이 없으면 해당 부분은 미산정이고, 확인된 부분은 부분합으로 보존한다. 또한 GPU 대안의 캐시와 배치는 처리량 근거가 없으므로 적용하지 않는다.
+- **모델 구성 실험**: 업무의 요청 중 상위 모델 비중만 현재 대안으로 처리하고, 나머지는 사용자가 고른 하위 등급 대안(API 또는 GPU)으로 처리한다. 계산은 업무를 두 수요로 나누어 다시 계산한다. 하위 대안이 요구 품질 등급보다 낮으면 차단하지 않고 '요구 품질 등급 미충족 요청 비중'을 영향으로 표시한다. 반면 데이터 처리, 사용 방식, 응답 속도 조건을 위반하는 하위 대안과 좌석형 대안을 선택한 업무에는 적용하지 않는다.
+- **배치 처리 실험**: 사람이 응답을 기다리지 않는 자동 실행 업무 중 응답 속도 목표가 없는 업무에만 적용한다.
+- **GPU 운영 조건 실험**: 가동률은 기준정보의 처리량 가정(가동률 75%)에 대한 비율로 처리량 곡선을 포함한 GPU당 처리량을 바꾼다. 예를 들어 가동률 90%는 처리량을 1.2배로 바꾸며, 가정으로 바꾼 처리량이므로 추정값으로 표시한다. 또한 가동률을 높이거나 여유율을 낮추면 응답 지연과 수요 증가 대응의 영향을 표시한다.
+- **약정 조건 실험**: 새 단가 조건으로 GPU 임대 대안의 단가와 좌석형 대안의 결제 방식을 다시 정하고, 대안별 약정 기간을 영향으로 표시한다. 단가는 기준정보에 있으므로 유스케이스가 새 단가 조건의 대안을 만들고, 도메인 서비스는 그 대안의 임대 단가와 좌석 구독 조건만 가져온다.
+- **시나리오 저장**: 기존 `ScenarioRepository` 포트에 삭제와 손상 항목 수 보고를 추가하고, 브라우저 저장소 어댑터를 유지한다. 같은 이름으로 저장하면 거부하고 덮어쓰기를 선택하게 한다. 저장한 시나리오를 불러오면 현재 시나리오를 바꾸고, 이전 버전 형식은 공유 링크와 같은 변환 함수로 읽는다. 계획 2B에서 Postgres 어댑터로 바꿀 때 유스케이스는 바꾸지 않는다.
+
+#### 단계 구성
+
+- 6-1: 캐시·배치 단가 기준정보, API 비용 확장, 실험 계산 서비스(도메인)
+- 6-2: 실험 설정 입력과 검사, `RunOptimizationExperiments` 유스케이스
+- 6-3: `/experiments` 화면과 실험 효과 차트
+- 6-4: 시나리오 저장·목록·불러오기·삭제 유스케이스와 화면
 
 #### RED: Write Failing Tests First
-- [ ] Test 6.1: 캐시와 배치 단가
-  - File(s): `test/unit/domain/services/api-cost.test.ts`
-  - Scenarios: 캐시 적중 비중만큼 입력 토큰에 캐시 읽기 단가를 적용하고, 배치 비중만큼 배치 할인율을 적용한다. 캐시·배치 단가가 없으면 해당 실험 결과는 미산정이다.
-- [ ] Test 6.2: 실험 적용과 결합
+- [x] Test 6.1: 캐시와 배치 단가
+  - File(s): `test/unit/domain/services/api-cost.test.ts`, `test/unit/domain/services/mix.test.ts`, `test/unit/domain/entities/deployment-option.test.ts`, `test/integration/infrastructure/json-reference-data-repository.test.ts`, `test/unit/application/scenario/scenario-model.test.ts`
+  - Scenarios: 캐시 읽기·쓰기 비중만큼 입력 토큰에 캐시 단가를 적용하고, 배치 비중만큼 배치 할인율을 적용한다. 비중이 모두 0이면 기존 산식과 근거를 유지한다. 단가가 없으면 해당 부분은 미산정이고 부분합을 보존한다. 기준정보의 캐시·배치 단가 형식과 범위(할인율 0 초과 1 미만, 근거 없는 0원 단가 거부)를 검사한다.
+- [x] Test 6.2: 실험 적용과 결합
   - File(s): `test/unit/domain/services/experiment.test.ts`
-  - Scenarios: 실험 5종(캐시, 배치, 컨텍스트 길이 축소, 상위 모델 비중, GPU 가동률과 약정)을 시나리오 복사본에 적용한다. 결합 결과는 다시 계산하고, 개별 절감액의 합과의 차이를 기록한다. 기준 시나리오는 바뀌지 않는다.
+  - Scenarios: 실험 6종의 적용 대상과 제외 사유, 입력 복사본 사용(기준 입력 불변), 정해진 적용 순서, 상위 모델 비중의 수요 분할, 가동률의 처리량 비율, 약정 조건의 단가 교체, 영향(품질 등급, 응답 속도, 약정 기간, 가동률, 여유율)
 - [ ] Test 6.3: 유스케이스
-  - File(s): `test/unit/application/use-cases/run-optimization-experiments.test.ts`, `save-scenario.test.ts`, `list-scenarios.test.ts`, `load-scenario.test.ts`, `delete-scenario.test.ts`
-  - Scenarios: 실험별 결과와 결합 결과, 제약 영향(품질 등급, 응답 속도) 표시. 저장, 목록, 불러오기, 삭제, 이름 중복 처리, 손상된 저장 항목 제외
+  - File(s): `test/unit/application/use-cases/run-optimization-experiments.test.ts`, `save-scenario.test.ts`, `list-scenarios.test.ts`, `load-scenario.test.ts`, `delete-scenario.test.ts`, `test/unit/application/scenario/scenario-validation.test.ts`
+  - Scenarios: 실험별 결과와 결합 결과, 실험 간 중복 효과, 입력 필요 상태, 표시 통화 환산, 실험 설정 입력 검사, 기준 실행 ID가 실험 설정과 무관한지 확인. 저장, 목록, 불러오기, 삭제, 이름 중복과 덮어쓰기, 손상된 저장 항목 제외
 - [ ] Test 6.4: 화면
   - File(s): `test/unit/presentation/components/experiments-screen.test.tsx`, `experiment-effect-chart.test.tsx`, `scenario-library.test.tsx`
 - [ ] Test 6.5: 흐름
-  - File(s): `test/e2e/experiments.spec.ts`, `test/e2e/scenario-library.spec.ts`
-  - Scenarios: 실험 두 개를 켜면 결합 결과가 표시된다. 시나리오를 저장하고 새로 고친 뒤 불러온다.
+  - File(s): `test/e2e/experiments.spec.ts`, `test/e2e/scenario-library.spec.ts`, `test/e2e/layout.spec.ts`
+  - Scenarios: 실험 두 개를 켜면 결합 결과와 실험 간 중복 효과가 표시된다. 시나리오를 저장하고 새로 고친 뒤 목록에서 불러온다. 실험 화면이 3개 해상도 배치 규칙을 통과한다.
 
 #### GREEN: Implement to Make Tests Pass
-- [ ] Task 6.6: 캐시·배치 단가 기준정보와 API 비용 확장, 실험 서비스
-  - File(s): `api-cost.ts`, `src/domain/services/experiment.ts`, `schema.ts`, `2026-06-workbook.json`
+- [x] Task 6.6: 캐시·배치 단가 기준정보와 API 비용 확장, 실험 서비스
+  - File(s): `deployment-option.ts`, `api-cost.ts`, `mix.ts`, `src/domain/services/experiment.ts`, `reason-codes.ts`, `schema.ts`, `json-reference-data-repository.ts`, `scenario-model.ts`, `2026-06-workbook.json`
 - [ ] Task 6.7: 실험과 저장 유스케이스
-  - File(s): `src/application/use-cases/run-optimization-experiments.ts`, `save-scenario.ts`, `list-scenarios.ts`, `load-scenario.ts`, `delete-scenario.ts`
+  - File(s): `src/application/use-cases/run-optimization-experiments.ts`, `save-scenario.ts`, `list-scenarios.ts`, `load-scenario.ts`, `delete-scenario.ts`, `scenario-input.ts`, `scenario-validation.ts`, `prepare-scenario.ts`, `scenario-schema.ts`, `local-storage-scenario-repository.ts`
 - [ ] Task 6.8: `/experiments` 화면과 문맥 막대의 저장·불러오기
   - File(s): `src/app/experiments/`, `src/presentation/components/experiments-screen.tsx`, `experiment-effect-chart.tsx`, `scenario-library.tsx`
 
@@ -446,7 +468,7 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 - Phase 3: 100%
 - Phase 4: 100%
 - Phase 5: 99% (5-1, 5-2, 5-3과 검토 결함 수정 4회 완료, main 반영 남음)
-- Phase 6: 0%
+- Phase 6: 25% (6-1 캐시·배치 단가와 실험 계산 서비스 완료)
 - Phase 7: 0%
 
 Overall: 57% (7단계 중 4단계 완료)
@@ -592,3 +614,10 @@ Overall: 57% (7단계 중 4단계 완료)
 - 함께 고친 항목: 1024px 미만에서 오류 문구가 환율 묶음의 flex 항목으로 추가되면 열 간격(6px)이 하나 더 계산되어, 360~365px에서 입력 칸이 다음 줄로 옮겨졌다. 따라서 환율 묶음의 항목 사이 간격을 열 간격 대신 항목의 왼쪽 여백으로 두었다.
 - 변경하지 않은 확인 항목: 사용자 입력 환율을 적용한 상태에서 거부하면 적용 중인 환율 값을 화면에서 바로 알 수 없는 점, 1024px 이상에서 칸을 벗어난 뒤에는 거부 사유를 입력 칸으로 돌아가야 볼 수 있는 점, webpack 빌드에서 범위 구문이 `max-width: 1023px`로 바뀌어 소수 폭에 1px 틈이 남는 점(배포 빌드는 Turbopack이므로 틈이 없다), 공통 틀과 이동 막대의 중단점 표기가 `max-width: 1023px`인 점, 입력 오류 안내 문구를 직접 확인하는 테스트가 없는 점은 영향이 작으므로 기록만 한다.
 - 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(모듈 191개, 위반 0건), 단위·통합 테스트 1,402개 통과(구문 커버리지 98.7%, 분기 커버리지 91.9%), `pnpm build`, E2E 67개 통과(거부 전후의 막대 높이와 입력 칸 위치를 비교하는 10개 추가). 새 E2E 10개는 수정 전 빌드에서 실패했다. 또한 1px 간격 측정에서 1024~2560px의 막대 높이와 입력 칸 위치 변화, 320~1023px의 입력 칸 위치 변화가 기준정보 환율과 사용자 입력 환율 상태 모두 0건이다(수정 전 각각 109건, 30건). 캡처는 `captures/p5fix4`에 있다.
+
+### Phase 6-1 구현 (2026-09-26)
+
+- API 대안의 단가에 프롬프트 캐시 단가(읽기, 쓰기)와 배치 할인율을 추가하고, 업무별 과금 구성(캐시 읽기 비중, 캐시 쓰기 비중, 배치 비중)을 받는 산식 'api.token_cost_discounted'를 구현했다. 과금 구성의 비중이 모두 0이면 기존 산식과 근거를 그대로 사용하므로, 요약, 조합, 전환 지점의 결과와 계산 실행 ID는 바뀌지 않는다. 또한 조합 계산 입력(`MixInput`)에 업무별 과금 구성을 받는 선택 항목을 추가했다.
+- 실험 계산 서비스(`src/domain/services/experiment.ts`)는 계산 입력의 복사본에 실험 6종을 정해진 순서로 적용하고, 실험마다 적용한 업무, 적용하지 않은 업무와 사유, 영향을 반환한다. 모델 구성 실험으로 나눈 업무는 원래 업무 ID와 함께 기록하므로, 유스케이스가 업무별 결과를 원래 업무로 합칠 수 있다. 또한 화면이 실험을 켜기 전에 적용할 수 없는 업무를 표시할 수 있도록 적용 가능 여부 함수(`experimentApplicability`)를 제공한다.
+- 기준정보: Closed API 대안 3개에 캐시 단가와 배치 할인율을 기록하고, 릴리스 설명(sourceNote)에 외부 공식 자료에서 옮긴 항목이 있음을 적었다. 또한 Open API 대안의 캐시·배치 단가가 없는 이유를 알려진 문제('open-api-cache-batch-missing')로 추가했다.
+- 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(모듈 192개, 위반 0건), 단위·통합 테스트 1,464개 통과(전체 구문 커버리지 98.8%, 분기 커버리지 92.1%, 실험 서비스 구문 커버리지 100%, 분기 커버리지 96.1%). 화면 변경이 없으므로 E2E와 캡처는 6-3에서 실행한다.

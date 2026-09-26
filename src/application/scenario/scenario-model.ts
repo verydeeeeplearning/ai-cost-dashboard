@@ -399,12 +399,33 @@ function optionOf(
     readiness: readinessOf(template),
   }
   if (template.kind === 'api') {
-    const { inputPerMillion, outputPerMillion, sourceRef } = template.pricing
+    const { inputPerMillion, outputPerMillion, sourceRef, cache, batch } = template.pricing
     const responseSpeed = responseSpeedOf(template.responseSpeed)
     return createApiOption({
       ...base,
       channel: template.channel,
-      pricing: { inputPerMillion, outputPerMillion, sourceRef },
+      pricing: {
+        inputPerMillion,
+        outputPerMillion,
+        sourceRef,
+        ...(cache === undefined
+          ? {}
+          : {
+              cache: {
+                readPerMillion: cache.readPerMillion,
+                writePerMillion: cache.writePerMillion,
+                ...(cache.sourceRef === undefined ? {} : { sourceRef: cache.sourceRef }),
+              },
+            }),
+        ...(batch === undefined
+          ? {}
+          : {
+              batch: {
+                discountRate: batch.discountRate,
+                ...(batch.sourceRef === undefined ? {} : { sourceRef: batch.sourceRef }),
+              },
+            }),
+      },
       ...(responseSpeed === undefined ? {} : { responseSpeed }),
     })
   }
