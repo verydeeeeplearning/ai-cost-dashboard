@@ -1,0 +1,165 @@
+import { describe, expect, it } from 'vitest'
+import type { GpuPriceDto, ModelMetricDto } from '@/application/dtos/model-catalog'
+import {
+  agreementText,
+  channelPriceRows,
+  formatUnitPrice,
+  gpuUnitText,
+  metricLabel,
+  tokenPriceText,
+} from '@/presentation/view-models/catalog-view'
+import { catalogFixture } from '../../../support/presentation'
+
+const usd = (amount: string) => ({ amount, currency: 'USD' })
+
+describe('formatUnitPrice', () => {
+  it.each<[string, string]>([
+    ['0.042', '$0.042'],
+    ['1.101', '$1.101'],
+    ['2.5', '$2.50'],
+    ['0.1', '$0.10'],
+    ['40.97', '$40.97'],
+    ['5', '$5'],
+    ['232000', '$232,000'],
+  ])('단가 %s는 원문의 소수 자릿수를 줄이지 않고 %s로 표기한다', (amount, expected) => {
+    // Act & Assert
+    expect(formatUnitPrice(usd(amount))).toBe(expected)
+  })
+})
+
+describe('단가 문구', () => {
+  it('토큰 단가는 입력 단가와 출력 단가를 함께 표기한다', () => {
+    // Act
+    const text = tokenPriceText({
+      source: 'model_price_sheet',
+      recordedName: 'Beta',
+      inputPerMillion: usd('5'),
+      outputPerMillion: usd('2.5'),
+    })
+
+    // Assert
+    expect(text).toBe('입력 $5 · 출력 $2.50')
+  })
+
+  it.each<[string, Partial<GpuPriceDto>, string]>([
+    ['임대 GPU 1개 단가', { per: 'gpu', billingUnit: 'gpu_hour' }, 'GPU 1개 시간당'],
+    ['임대 GPU 1개 월 단가', { per: 'gpu', billingUnit: 'gpu_month' }, 'GPU 1개 월 단가'],
+    [
+      '임대 구성 단위 단가',
+      { per: 'unit', billingUnit: 'gpu_hour', gpusPerUnit: '8' },
+      '구성 단위(GPU 8개) 시간당',
+    ],
+    [
+      '구매 구성 단위 단가',
+      { acquisition: 'purchase', per: 'unit', gpusPerUnit: '16' },
+      '구성 단위(GPU 16개) 구매가',
+    ],
+    ['구매 GPU 1개 단가', { acquisition: 'purchase', per: 'gpu' }, 'GPU 1개 구매가'],
+  ])('%s의 단위 문구를 만든다', (_case, overrides, expected) => {
+    // Arrange
+    const price: GpuPriceDto = {
+      option: { id: 'gpu', name: 'GPU', channel: 'gpu' },
+      recordedName: 'Alpha',
+      hosting: 'neocloud',
+      hardware: 'A100',
+      gpusPerUnit: '1',
+      acquisition: 'rental',
+      per: 'gpu',
+      price: usd('2'),
+      ...overrides,
+    }
+
+    // Act & Assert
+    expect(gpuUnitText(price)).toBe(expected)
+  })
+
+  it.each<[Partial<ModelMetricDto>, string]>([
+    [{ kind: 'context_window' }, '컨텍스트 창'],
+    [{ kind: 'max_output' }, '최대 출력 토큰'],
+    [{ kind: 'speed' }, '응답 속도'],
+    [{ kind: 'benchmark', label: 'SWE-Bench Verified' }, '벤치마크 · SWE-Bench Verified'],
+  ])('공통 지표 %o의 측정 항목 이름은 %s다', (overrides, expected) => {
+    // Act & Assert
+    expect(
+      metricLabel({
+        kind: 'speed',
+        value: '1',
+        recordedName: 'Alpha',
+        sourceRef: 'Models!K1',
+        ...overrides,
+      }),
+    ).toBe(expected)
+  })
+})
+
+describe('모델의 단가 기록 요약과 채널별 단가 행', () => {
+  it('워크북 단가 기록의 일치 여부와 기록 수를 요약한다', async () => {
+    // Arrange
+    const catalog = await catalogFixture()
+
+    // Act & Assert
+    expect(catalog.models.map(agreementText)).toEqual([
+      '일치(2건)',
+      '불일치(3건)',
+      '1건',
+      '기록 없음',
+    ])
+  })
+
+  it('채널별 단가를 API, GPU, 좌석 구독 순서의 행으로 만들고, 단위와 조건을 함께 표기한다', async () => {
+    // Arrange
+    const catalog = await catalogFixture()
+    const [alpha, beta] = catalog.models
+
+    // Act
+    const alphaRows = alpha === undefined ? [] : channelPriceRows(alpha)
+    const betaRows = beta === undefined ? [] : channelPriceRows(beta)
+
+    // Assert
+    expect(
+      alphaRows.map(({ channel, record, price, unit }) => [channel, record, price, unit]),
+    ).toEqual([
+      ['API', '모델 단가표', '입력 $0.10 · 출력 $0.30', '토큰 100만 개당'],
+      ['API', '비용 분석표', '입력 $0.10 · 출력 $0.30', '토큰 100만 개당'],
+      ['API', 'API api-balanced', '입력 $0.50 · 출력 $1', '토큰 100만 개당'],
+      ['GPU', 'GPU 임대', '$2', '온디맨드 · GPU 1개 시간당'],
+      ['GPU', 'GPU 임대', '$1', '1년 예약 · GPU 1개 시간당'],
+      ['GPU', 'GPU 인스턴스', '$16', '온디맨드 · 구성 단위(GPU 8개) 시간당'],
+      ['GPU', 'GPU 구매', '$100,000', '구성 단위(GPU 8개) 구매가'],
+    ])
+    expect(
+      betaRows.map(({ channel, record, price, unit }) => [channel, record, price, unit]),
+    ).toEqual([
+      ['API', '모델 단가표', '입력 $5 · 출력 $2.50', '토큰 100만 개당'],
+      ['API', '비용 분석표', '입력 $0.60 · 출력 $3.60', '토큰 100만 개당'],
+      ['API', '모델 조사표', '입력 $0.50 · 출력 $2.50', '토큰 100만 개당'],
+      ['API', 'API api-flagship', '입력 $5 · 출력 $10', '토큰 100만 개당'],
+      ['좌석 구독', '팀 좌석 구독', '$30', '월 결제 · 좌석당 월 · 최소 5석'],
+      ['좌석 구독', '팀 좌석 구독', '$25', '연 결제 · 좌석당 월 · 최소 5석'],
+    ])
+  })
+
+  it('행의 설명에는 원문의 모델 표기, 대안 구분, 원본 위치, 설명을 담는다', async () => {
+    // Arrange
+    const [alpha, beta] = (await catalogFixture()).models
+
+    // Act
+    const alphaRows = alpha === undefined ? [] : channelPriceRows(alpha)
+    const betaRows = beta === undefined ? [] : channelPriceRows(beta)
+
+    // Assert
+    expect(alphaRows[1]?.details).toEqual(['Cost!G1:H1', '업무 블록 2개에 기록되어 있다.'])
+    expect(alphaRows[2]?.details).toEqual([
+      '대시보드 대안',
+      '모델 표기: Alpha, Omega 7B',
+      'Price!api-balanced',
+    ])
+    expect(alphaRows[3]?.details).toEqual([
+      '대시보드 대안',
+      '모델 표기: Alpha, Omega 7B',
+      'A100',
+      'Gpu!OD',
+    ])
+    expect(betaRows[2]?.details).toEqual(['원문 표기: Vendor Beta', 'Research!L2:M2'])
+  })
+})

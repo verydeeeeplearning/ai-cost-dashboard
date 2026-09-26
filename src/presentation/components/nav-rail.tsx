@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { COPY } from '@/presentation/copy'
 import styles from './nav-rail.module.css'
 
-type RouteIcon = 'summary' | 'mix' | 'crossover' | 'experiments'
+type RouteIcon = 'summary' | 'mix' | 'crossover' | 'experiments' | 'catalog'
 
 /** 이동 막대에 표시하는 화면이다. */
 export const NAV_ROUTES: readonly {
@@ -14,6 +14,7 @@ export const NAV_ROUTES: readonly {
   { path: '/mix', label: COPY.nav.mix, icon: 'mix' },
   { path: '/crossover', label: COPY.nav.crossover, icon: 'crossover' },
   { path: '/experiments', label: COPY.nav.experiments, icon: 'experiments' },
+  { path: '/catalog', label: COPY.nav.catalog, icon: 'catalog' },
 ]
 
 interface NavRailProps {
@@ -62,6 +63,13 @@ function RouteGlyph({ icon }: { readonly icon: RouteIcon }) {
         </>
       ) : icon === 'crossover' ? (
         <path d="M1.5 14.5h13M2.5 12l4-5 3 3 4.5-7" />
+      ) : icon === 'catalog' ? (
+        <>
+          <path d="M6 3h8.5M6 8h8.5M6 13h8.5" />
+          <circle cx="2.75" cy="3" r="1.1" />
+          <circle cx="2.75" cy="8" r="1.1" />
+          <circle cx="2.75" cy="13" r="1.1" />
+        </>
       ) : (
         <path d="M5.5 1.5h5M6.5 1.5v4.5l-4.3 7.1a1 1 0 0 0 .9 1.4h9.8a1 1 0 0 0 .9-1.4L9.5 6V1.5M4.2 10.5h7.6" />
       )}

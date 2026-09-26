@@ -1,4 +1,5 @@
 import type { CrossoverSettings } from '@/application/dtos/crossover-view'
+import type { ModelCatalogDto, ModelCatalogQuery } from '@/application/dtos/model-catalog'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { Result } from '@/application/errors'
 import type {
@@ -10,6 +11,7 @@ import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix
 import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
 import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision-summary'
 import { DeleteScenario } from '@/application/use-cases/delete-scenario'
+import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import { ListScenarios } from '@/application/use-cases/list-scenarios'
 import { LoadScenario } from '@/application/use-cases/load-scenario'
 import { RunOptimizationExperiments } from '@/application/use-cases/run-optimization-experiments'
@@ -26,6 +28,7 @@ import {
   syntheticRelease,
   syntheticScenario,
 } from './application'
+import { catalogRelease, FakeModelCatalogRepository } from './catalog'
 import { d } from './values'
 
 function valueOf<T>(result: Result<T>): T {
@@ -164,4 +167,17 @@ export function savedEntry(
   scenario: ScenarioInput = syntheticScenario(),
 ) {
   return { id, name, savedAt, scenario }
+}
+
+/** 합성 기준정보와 합성 모델 목록으로 만든 모델 목록 유스케이스다. */
+export function catalogLister(): ListModelCatalog {
+  return new ListModelCatalog({
+    referenceData: new FakeReferenceDataRepository(catalogRelease()),
+    catalogs: new FakeModelCatalogRepository(),
+  })
+}
+
+/** 합성 모델 목록으로 조회한 모델 목록 DTO다. */
+export async function catalogFixture(query: ModelCatalogQuery = {}): Promise<ModelCatalogDto> {
+  return valueOf(await catalogLister().execute(query))
 }

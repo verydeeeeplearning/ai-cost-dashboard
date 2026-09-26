@@ -1,0 +1,330 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
+import type { ModelCatalogDto, ModelCatalogQuery } from '@/application/dtos/model-catalog'
+import { ApplicationError, failure, type Result } from '@/application/errors'
+import { CatalogScreen, type CatalogServices } from '@/presentation/components/catalog-screen'
+import { catalogLister } from '../../../support/presentation'
+
+const RELEASE_ID = 'synthetic-release'
+
+function setup(listModelCatalog?: CatalogServices['listModelCatalog']) {
+  const lister = catalogLister()
+  const list = vi.fn(listModelCatalog ?? ((query: ModelCatalogQuery) => lister.execute(query)))
+  render(
+    <CatalogScreen
+      services={{ listModelCatalog: list }}
+      releaseId={RELEASE_ID}
+      crossoverHref="/crossover?s=abc"
+    />,
+  )
+  return { list, user: userEvent.setup() }
+}
+
+async function modelTable() {
+  return screen.findByRole('table', { name: '모델 목록' })
+}
+
+async function modelNames(): Promise<string[]> {
+  const table = await modelTable()
+  return within(table)
+    .getAllByRole('button')
+    .map((button) => button.textContent ?? '')
+}
+
+/** 결과를 직접 정하는 조회 함수다. resolve를 호출할 때까지 조회가 끝나지 않는다. */
+function deferred() {
+  let resolve: (value: Result<ModelCatalogDto>) => void = () => undefined
+  const promise = new Promise<Result<ModelCatalogDto>>((settle) => {
+    resolve = settle
+  })
+  return { promise, resolve }
+}
+
+describe('CatalogScreen 모델 목록', () => {
+  it('모델 목록을 모델 단가표 순서로 표시하고, 표시한 모델 수와 단가 기록 불일치 수를 알린다', async () => {
+    // Act
+    const { list } = setup()
+
+    // Assert
+    const table = await modelTable()
+    expect(list).toHaveBeenCalledWith({ releaseId: RELEASE_ID })
+    expect(await modelNames()).toEqual(['Alpha', 'Beta', 'Gamma', 'Delta'])
+    const alpha = within(table).getAllByRole('row')[1]
+    expect(alpha).toHaveTextContent('Open Lab · 공개 가중치')
+    expect(
+      within(alpha as HTMLElement)
+        .getAllByRole('cell')
+        .map((cell) => cell.textContent),
+    ).toEqual(['Balanced', '$0.10', '$0.30', 'APIGPU', '일치(2건)'])
+    expect(screen.getByRole('status')).toHaveTextContent(
+      '모델 4개 중 4개 표시 · 단가 기록 불일치 1개',
+    )
+    expect(screen.getByText('테스트용 합성 모델 목록이다.')).toBeInTheDocument()
+  })
+
+  it('처음에는 첫 모델의 상세를 표시하고, 모델을 고르면 그 모델의 상세로 바꾼다', async () => {
+    // Arrange
+    const { user } = setup()
+    const table = await modelTable()
+    expect(screen.getByRole('region', { name: 'Alpha' })).toBeInTheDocument()
+    expect(within(table).getByRole('button', { name: 'Alpha' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+
+    // Act
+    await user.click(within(table).getByRole('button', { name: 'Beta' }))
+
+    // Assert
+    const detail = screen.getByRole('region', { name: 'Beta' })
+    expect(within(table).getByRole('button', { name: 'Beta' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    expect(within(table).getByRole('button', { name: 'Alpha' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    )
+    expect(detail).toHaveTextContent('Closed Co · 비공개 · Flagship 등급')
+    expect(detail).toHaveTextContent('다른 표기: Vendor Beta')
+    expect(screen.queryByRole('region', { name: 'Alpha' })).not.toBeInTheDocument()
+  })
+
+  it('상세에 채널별 단가 비교 표와 단가 기록 불일치 안내를 표시한다', async () => {
+    // Arrange
+    const { user } = setup()
+    await user.click(within(await modelTable()).getByRole('button', { name: 'Beta' }))
+
+    // Act
+    const detail = screen.getByRole('region', { name: 'Beta' })
+    const prices = within(detail).getByRole('table', { name: '채널별 단가 비교' })
+
+    // Assert
+    const rows = within(prices).getAllByRole('row').slice(1)
+    expect(rows).toHaveLength(6)
+    expect(rows[2]).toHaveTextContent('모델 조사표')
+    expect(rows[2]).toHaveTextContent('원문 표기: Vendor Beta')
+    expect(rows[2]).toHaveTextContent('입력 $0.50 · 출력 $2.50')
+    expect(rows[4]).toHaveTextContent('팀 좌석 구독')
+    expect(rows[4]).toHaveTextContent('월 결제 · 좌석당 월 · 최소 5석')
+    expect(within(detail).getByRole('note')).toHaveTextContent(
+      '단가 기록 불일치: 워크북 시트의 토큰 단가 기록 3건이 서로 다르다.',
+    )
+    expect(within(detail).getByRole('link', { name: '전환 지점 화면에서 비교' })).toHaveAttribute(
+      'href',
+      '/crossover?s=abc',
+    )
+  })
+
+  it('상세에 공통 지표를 측정 항목, 값, 출처, 측정일로 표시하고 측정일이 없으면 미기재로 표시한다', async () => {
+    // Arrange
+    const { user } = setup()
+    await user.click(within(await modelTable()).getByRole('button', { name: 'Beta' }))
+
+    // Act
+    const detail = screen.getByRole('region', { name: 'Beta' })
+    const metrics = within(detail).getByRole('table', { name: '공통 지표' })
+
+    // Assert
+    expect(
+      within(metrics)
+        .getAllByRole('row')
+        .slice(1)
+        .map((row) =>
+          within(row)
+            .getAllByRole('cell')
+            .map((cell) => cell.textContent),
+        ),
+    ).toEqual([
+      ['80%', 'Research!P2', '2026-05-01'],
+      ['50 tokens/s', 'Models!K2', '미기재'],
+    ])
+    expect(
+      within(metrics).getByRole('rowheader', { name: '벤치마크 · SWE-Bench Verified' }),
+    ).toBeInTheDocument()
+    expect(within(detail).getByText(/모델 사이의 순위로 사용하지 않는다/)).toBeInTheDocument()
+  })
+
+  it('상세에 모델 조사 기록과 모델을 사용하는 대시보드 대안을 표시한다', async () => {
+    // Arrange
+    const { user } = setup()
+    await user.click(within(await modelTable()).getByRole('button', { name: 'Beta' }))
+
+    // Act
+    const detail = screen.getByRole('region', { name: 'Beta' })
+
+    // Assert
+    const options = within(detail).getByRole('list', { name: '이 모델을 사용하는 대시보드 대안' })
+    expect(
+      within(options)
+        .getAllByRole('listitem')
+        .map((item) => item.textContent),
+    ).toEqual(['API api-flagship · API', '팀 좌석 구독 · 좌석 구독'])
+    expect(within(detail).getByText('Beta 설명')).not.toBeVisible()
+    await user.click(within(detail).getByText('Vendor Beta 조사 기록'))
+    expect(within(detail).getByText('Beta 설명')).toBeVisible()
+    expect(within(detail).getByText('추론')).toBeVisible()
+  })
+})
+
+describe('CatalogScreen 필터', () => {
+  it('필터를 바꾸면 조건을 유스케이스에 전달하고 결과만 표시한다', async () => {
+    // Arrange
+    const { list, user } = setup()
+    await modelTable()
+
+    // Act
+    await user.click(
+      within(screen.getByRole('group', { name: '공급 채널' })).getByRole('button', {
+        name: 'GPU',
+      }),
+    )
+
+    // Assert
+    await waitFor(async () => expect(await modelNames()).toEqual(['Alpha']))
+    expect(list).toHaveBeenLastCalledWith({ releaseId: RELEASE_ID, channel: 'gpu' })
+    expect(screen.getByRole('status')).toHaveTextContent('모델 4개 중 1개 표시')
+    expect(
+      within(screen.getByRole('group', { name: '공급 채널' })).getByRole('button', {
+        name: 'GPU',
+      }),
+    ).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('여러 필터를 함께 적용하고, 전체를 고르면 그 조건을 뺀다', async () => {
+    // Arrange
+    const { list, user } = setup()
+    await modelTable()
+    const tier = screen.getByRole('group', { name: '품질 등급' })
+    const weights = screen.getByRole('group', { name: '공개 여부' })
+
+    // Act
+    await user.click(within(tier).getByRole('button', { name: 'Basic' }))
+    await user.click(within(weights).getByRole('button', { name: '공개 가중치' }))
+    await waitFor(async () => expect(await modelNames()).toEqual(['Gamma']))
+    await user.click(within(tier).getByRole('button', { name: '전체' }))
+
+    // Assert
+    await waitFor(async () => expect(await modelNames()).toEqual(['Alpha', 'Gamma']))
+    expect(list).toHaveBeenLastCalledWith({ releaseId: RELEASE_ID, weights: 'open' })
+  })
+
+  it('표시하던 모델이 필터 결과에 없으면 결과의 첫 모델을 표시한다', async () => {
+    // Arrange
+    const { user } = setup()
+    await modelTable()
+
+    // Act
+    await user.click(
+      within(screen.getByRole('group', { name: '공급 채널' })).getByRole('button', {
+        name: '좌석 구독',
+      }),
+    )
+
+    // Assert
+    expect(await screen.findByRole('region', { name: 'Beta' })).toBeInTheDocument()
+  })
+
+  it('조건에 맞는 모델이 없으면 안내하고 상세를 표시하지 않는다', async () => {
+    // Arrange
+    const { user } = setup()
+    await modelTable()
+
+    // Act
+    await user.click(
+      within(screen.getByRole('group', { name: '품질 등급' })).getByRole('button', {
+        name: 'Flagship',
+      }),
+    )
+    await user.click(
+      within(screen.getByRole('group', { name: '공급 채널' })).getByRole('button', {
+        name: 'GPU',
+      }),
+    )
+
+    // Assert
+    expect(await screen.findByText('조건에 맞는 모델이 없다. 필터를 바꾼다.')).toBeInTheDocument()
+    expect(screen.queryByRole('table', { name: '모델 목록' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: /^(Alpha|Beta|Gamma|Delta)$/ })).toBeNull()
+  })
+
+  it('늦게 도착한 이전 조회 결과는 표시하지 않는다', async () => {
+    // Arrange
+    const lister = catalogLister()
+    const first = deferred()
+    const { user } = setup((query) =>
+      query.channel === undefined ? first.promise : lister.execute(query),
+    )
+
+    // Act
+    await user.click(
+      within(screen.getByRole('group', { name: '공급 채널' })).getByRole('button', {
+        name: 'GPU',
+      }),
+    )
+    await waitFor(async () => expect(await modelNames()).toEqual(['Alpha']))
+    first.resolve(await lister.execute({ releaseId: RELEASE_ID }))
+
+    // Assert
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(await modelNames()).toEqual(['Alpha'])
+  })
+})
+
+describe('CatalogScreen 연결하지 않은 이름과 오류', () => {
+  it('모델에 연결하지 않은 이름을 사유, 기록한 단가, 대시보드 대안, 원본 위치와 함께 표시한다', async () => {
+    // Act
+    setup()
+    await modelTable()
+
+    // Assert
+    const section = screen.getByRole('region', { name: '모델에 연결하지 않은 이름' })
+    const rows = within(within(section).getByRole('table')).getAllByRole('row').slice(1)
+    expect(rows).toHaveLength(2)
+    expect(rows[0]).toHaveTextContent('Omega 7B')
+    expect(rows[0]).toHaveTextContent('비용 분석표 입력 $0.02 · 출력 $0.04')
+    expect(rows[0]).toHaveTextContent('API api-balanced, GPU 임대')
+    expect(rows[0]).toHaveTextContent('모델 단가표에 없다.')
+    expect(rows[0]).toHaveTextContent('Cost!G3:H3')
+    expect(rows[1]).toHaveTextContent('Alpha and Beta')
+    expect(rows[1]).toHaveTextContent('Research!C3:O3')
+  })
+
+  it('모델 목록 파일을 불러오지 못하면 사유를 알리고, 다시 불러오면 목록을 표시한다', async () => {
+    // Arrange
+    const lister = catalogLister()
+    let calls = 0
+    const { user } = setup((query) => {
+      calls += 1
+      return calls === 1
+        ? Promise.resolve(
+            failure(new ApplicationError('REFERENCE_DATA_UNAVAILABLE', '불러오지 못했다')),
+          )
+        : lister.execute(query)
+    })
+
+    // Act
+    const alert = await screen.findByRole('alert')
+    await user.click(screen.getByRole('button', { name: '다시 불러오기' }))
+
+    // Assert
+    expect(alert).toHaveTextContent(
+      '모델 목록 파일을 불러오지 못했다. 네트워크 연결을 확인한 뒤 다시 불러온다.',
+    )
+    expect(await modelNames()).toEqual(['Alpha', 'Beta', 'Gamma', 'Delta'])
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  })
+
+  it('그 밖의 오류는 오류 코드와 함께 알린다', async () => {
+    // Act
+    setup(() =>
+      Promise.resolve(failure(new ApplicationError('RELEASE_NOT_FOUND', '모델 목록이 없다'))),
+    )
+
+    // Assert
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      '모델 목록을 불러올 수 없다(RELEASE_NOT_FOUND).',
+    )
+  })
+})

@@ -316,3 +316,116 @@ describe('createContainer 업무 단위 견적', () => {
     })
   })
 })
+
+describe('createContainer 모델 목록', () => {
+  it('실제 기준정보의 모델 34개와 연결하지 않은 이름 4개를 반환한다', async () => {
+    // Act
+    const catalog = valueOf(await createContainer().listModelCatalog.execute())
+
+    // Assert
+    expect(catalog.release).toMatchObject({ releaseId: '2026-06-workbook', currency: 'USD' })
+    expect(catalog.totalModels).toBe(34)
+    expect(catalog.models).toHaveLength(34)
+    expect(catalog.unlinkedNames.map(({ name }) => name)).toEqual([
+      'Sarvam-105B',
+      'Qwen3.6',
+      'DeepSeek V4',
+      'Meta Llama 4 (Scout / Maverick)',
+    ])
+    // Qwen3.6은 GPU 대안 3개의 모델 표기에 있지만 모델에 연결하지 않는다.
+    expect(
+      catalog.unlinkedNames.find(({ name }) => name === 'Qwen3.6')?.options.map(({ id }) => id),
+    ).toEqual(['hyperscaler-a100', 'neocloud-a100', 'on-premise-a100'])
+  })
+
+  it('Nemotron 3 Ultra는 세 시트의 단가가 서로 달라 단가 기록 불일치로 판단한다', async () => {
+    // Act
+    const catalog = valueOf(await createContainer().listModelCatalog.execute())
+
+    // Assert
+    const ultra = catalog.models.find(({ id }) => id === 'nemotron-3-ultra')
+    expect(ultra?.priceAgreement).toBe('inconsistent')
+    expect(
+      ultra?.tokenPrices.map(({ source, inputPerMillion, outputPerMillion, sourceRef }) => [
+        source,
+        inputPerMillion.amount,
+        outputPerMillion.amount,
+        sourceRef,
+      ]),
+    ).toEqual([
+      ['model_price_sheet', '5', '2.5', 'AI Source Model Cost Data Colle!H26:I26'],
+      ['cost_analysis', '0.6', '3.6', 'Cost Analysis!G37:H37'],
+      ['research', '0.5', '2.5', 'AI Models Competitive Research!L13:M13'],
+      ['deployment_option', '2.5', '5', 'Infra TCO!H39:I39'],
+    ])
+    expect(
+      catalog.models
+        .filter(({ priceAgreement }) => priceAgreement === 'inconsistent')
+        .map(({ id }) => id),
+    ).toEqual([
+      'deepseek-v4-pro',
+      'nemotron-3-super',
+      'nemotron-3-ultra',
+      'llama-4-maverick',
+      'qwen3-6-flash',
+      'qwen3-7-plus',
+      'qwen3-7-max',
+    ])
+  })
+
+  it('Llama 4 Scout의 API 대안 단가와 GPU 대안 3개의 단가를 함께 반환한다', async () => {
+    // Act
+    const catalog = valueOf(await createContainer().listModelCatalog.execute())
+
+    // Assert
+    const scout = catalog.models.find(({ id }) => id === 'llama-4-scout')
+    expect(scout?.channels).toEqual(['api', 'gpu'])
+    expect(
+      scout?.gpuPrices.map(({ option, pricingCondition, per, price, sourceRef }) => [
+        option.id,
+        pricingCondition ?? 'purchase',
+        per,
+        price.amount,
+        sourceRef,
+      ]),
+    ).toEqual([
+      ['hyperscaler-a100', 'on_demand', 'unit', '40.97', 'Infra TCO!Y36'],
+      ['neocloud-a100', 'on_demand', 'gpu', '2.21', 'Infra TCO!Y51'],
+      ['neocloud-a100', 'reserved_1_month', 'gpu', '1.66', 'Infra TCO!Z51'],
+      ['neocloud-a100', 'reserved_1_year', 'gpu', '1.28', 'Infra TCO!AA51'],
+      ['on-premise-a100', 'purchase', 'unit', '232000', 'Infra TCO!Q70'],
+    ])
+  })
+
+  it('공급 채널 필터는 대시보드 대안이나 단가 기록이 있는 모델만 남긴다', async () => {
+    // Arrange
+    const container = createContainer()
+
+    // Act
+    const [gpu, seat] = await Promise.all([
+      container.listModelCatalog.execute({ channel: 'gpu' }),
+      container.listModelCatalog.execute({ channel: 'seat' }),
+    ])
+
+    // Assert
+    expect(valueOf(gpu).models.map(({ id }) => id)).toEqual(['nemotron-3-super', 'llama-4-scout'])
+    expect(valueOf(seat).models.map(({ id }) => id)).toEqual([
+      'claude-opus-4-8',
+      'gpt-5-5',
+      'grok-4-3',
+    ])
+    const opus = valueOf(seat).models[0]
+    expect(
+      opus?.seatPrices.map(({ option, billing, pricePerSeatPerMonth }) => [
+        option.id,
+        billing,
+        pricePerSeatPerMonth.amount,
+      ]),
+    ).toEqual([
+      ['claude-team-standard', 'monthly', '25'],
+      ['claude-team-standard', 'annual', '20'],
+      ['claude-team-premium', 'monthly', '125'],
+      ['claude-team-premium', 'annual', '100'],
+    ])
+  })
+})

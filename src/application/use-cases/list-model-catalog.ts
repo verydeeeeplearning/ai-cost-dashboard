@@ -1,0 +1,412 @@
+import type { MoneyDto } from '@/application/dtos/common'
+import {
+  SUPPLY_CHANNELS,
+  type CatalogModelDto,
+  type CatalogOptionRefDto,
+  type GpuPriceDto,
+  type ModelCatalogDto,
+  type ModelCatalogQuery,
+  type ModelMetricDto,
+  type ModelProfileDto,
+  type SeatPriceDto,
+  type SupplyChannel,
+  type TokenPriceDto,
+  type UnlinkedNameDto,
+} from '@/application/dtos/model-catalog'
+import type { Result } from '@/application/errors'
+import { deepFreeze } from '@/application/mappers/deep-freeze'
+import type { ModelCatalogRepository } from '@/application/ports/model-catalog-repository'
+import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
+import type {
+  CatalogAlias,
+  CatalogMetric,
+  CatalogModel,
+  CatalogPriceRecord,
+  CatalogProfile,
+  ModelCatalog,
+  PriceRecordSource,
+} from '@/application/reference-data/model-catalog'
+import type {
+  ApiOptionTemplate,
+  DeploymentOptionTemplate,
+  GpuOptionTemplate,
+  ReferenceRelease,
+  SeatOptionTemplate,
+} from '@/application/reference-data/reference-release'
+import { runUseCase } from '@/application/scenario/prepare-scenario'
+import { ModelNameIndex, priceAgreementOf } from '@/domain/services/model-catalog'
+import type { Decimal } from '@/domain/value-objects/decimal'
+
+/** 대안의 모델 표기에서 모델 이름을 구분하는 문자열이다. 예를 들어 'Llama 4 Scout, Nemotron 3 Super'다. */
+const MODEL_NAME_SEPARATOR = ', '
+
+/** 워크북 토큰 단가 기록의 표시 순서다. 모델 목록의 기준인 모델 단가표를 먼저 둔다. */
+const SOURCE_ORDER: Readonly<Record<PriceRecordSource, number>> = Object.freeze({
+  model_price_sheet: 0,
+  cost_analysis: 1,
+  research: 2,
+})
+
+type ToMoney = (amount: Decimal) => MoneyDto
+
+/** 모델 하나에 연결한 기록이다. */
+interface ModelRecords {
+  readonly workbookPrices: CatalogPriceRecord[]
+  readonly optionTokenPrices: TokenPriceDto[]
+  readonly gpuPrices: GpuPriceDto[]
+  readonly seatPrices: SeatPriceDto[]
+  readonly options: CatalogOptionRefDto[]
+  readonly metrics: ModelMetricDto[]
+  readonly profiles: ModelProfileDto[]
+}
+
+/** 모델에 연결하지 않은 이름 하나의 기록이다. */
+interface UnlinkedRecords {
+  readonly sourceRefs: Set<string>
+  readonly workbookPrices: CatalogPriceRecord[]
+  readonly options: CatalogOptionRefDto[]
+}
+
+/**
+ * 기준정보 릴리스의 모델 목록을 조회한다. 워크북 기록과 대시보드 대안의 모델 표기는 이름이 정확히 같거나 별칭으로
+ * 등록한 경우에만 모델에 연결하고, 연결하지 않은 이름은 따로 반환한다. 모델 목록은 계산에 사용하지 않는다.
+ */
+export class ListModelCatalog {
+  constructor(
+    private readonly dependencies: {
+      readonly referenceData: ReferenceDataRepository
+      readonly catalogs: ModelCatalogRepository
+    },
+  ) {}
+
+  execute(query: ModelCatalogQuery = {}): Promise<Result<ModelCatalogDto>> {
+    return runUseCase(async () => {
+      const { referenceData, catalogs } = this.dependencies
+      const releaseId = query.releaseId ?? (await referenceData.getDefaultReleaseId())
+      const [release, catalog] = await Promise.all([
+        referenceData.getRelease(releaseId),
+        catalogs.getCatalog(releaseId),
+      ])
+      return deepFreeze(catalogView(release, catalog, query))
+    })
+  }
+}
+
+function catalogView(
+  release: ReferenceRelease,
+  catalog: ModelCatalog,
+  query: ModelCatalogQuery,
+): ModelCatalogDto {
+  const index = ModelNameIndex.of(catalog.models, catalog.aliases)
+  const money: ToMoney = (amount) => ({ amount: amount.toString(), currency: release.currency })
+  const linked = new Map<string, ModelRecords>(
+    catalog.models.map(({ id }) => [id, emptyModelRecords()]),
+  )
+  const unlinked = new Map<string, UnlinkedRecords>()
+  const linkedOf = (name: string): ModelRecords | undefined => {
+    const modelId = index.resolve(name)
+    return modelId === undefined ? undefined : linked.get(modelId)
+  }
+  const unlinkedOf = (name: string): UnlinkedRecords => {
+    const known = unlinked.get(name)
+    if (known !== undefined) {
+      return known
+    }
+    const created: UnlinkedRecords = { sourceRefs: new Set(), workbookPrices: [], options: [] }
+    unlinked.set(name, created)
+    return created
+  }
+
+  for (const record of catalog.priceRecords) {
+    const target = linkedOf(record.modelName)
+    if (target === undefined) {
+      const names = unlinkedOf(record.modelName)
+      names.workbookPrices.push(record)
+      names.sourceRefs.add(record.sourceRef)
+    } else {
+      target.workbookPrices.push(record)
+    }
+  }
+  for (const profile of catalog.profiles) {
+    const target = linkedOf(profile.modelName)
+    if (target === undefined) {
+      unlinkedOf(profile.modelName).sourceRefs.add(profile.sourceRef)
+    } else {
+      target.profiles.push(profileDto(profile))
+    }
+  }
+  for (const metric of catalog.metrics) {
+    const target = linkedOf(metric.modelName)
+    if (target === undefined) {
+      unlinkedOf(metric.modelName).sourceRefs.add(metric.sourceRef)
+    } else {
+      target.metrics.push(metricDto(metric))
+    }
+  }
+  for (const option of release.options) {
+    const ref: CatalogOptionRefDto = { id: option.id, name: option.name, channel: option.kind }
+    for (const name of option.model.split(MODEL_NAME_SEPARATOR)) {
+      const target = linkedOf(name)
+      if (target === undefined) {
+        addOption(unlinkedOf(name).options, ref)
+      } else if (addOption(target.options, ref)) {
+        addOptionPrices(target, option, ref, money)
+      }
+    }
+  }
+
+  const models = catalog.models.map((model) =>
+    modelDto(model, linked.get(model.id) ?? emptyModelRecords(), catalog.aliases, money),
+  )
+  return {
+    release: {
+      releaseId: release.releaseId,
+      title: release.title,
+      priceAsOf: release.priceAsOf,
+      verification: release.verification,
+      currency: release.currency,
+    },
+    sourceNote: catalog.sourceNote,
+    totalModels: models.length,
+    models: models.filter((model) => matches(model, query)),
+    unlinkedNames: [...unlinked].map(([name, records]) =>
+      unlinkedNameDto(name, records, catalog, money),
+    ),
+  }
+}
+
+function emptyModelRecords(): ModelRecords {
+  return {
+    workbookPrices: [],
+    optionTokenPrices: [],
+    gpuPrices: [],
+    seatPrices: [],
+    options: [],
+    metrics: [],
+    profiles: [],
+  }
+}
+
+/** 대안을 목록에 추가한다. 같은 대안이 모델 표기에 두 번 나오면 한 번만 추가하고 false를 반환한다. */
+function addOption(options: CatalogOptionRefDto[], ref: CatalogOptionRefDto): boolean {
+  if (options.some(({ id }) => id === ref.id)) {
+    return false
+  }
+  options.push(ref)
+  return true
+}
+
+function addOptionPrices(
+  target: ModelRecords,
+  option: DeploymentOptionTemplate,
+  ref: CatalogOptionRefDto,
+  money: ToMoney,
+): void {
+  switch (option.kind) {
+    case 'api': {
+      const price = apiOptionPrice(option, ref, money)
+      if (price !== undefined) {
+        target.optionTokenPrices.push(price)
+      }
+      return
+    }
+    case 'gpu':
+      target.gpuPrices.push(...gpuOptionPrices(option, ref, money))
+      return
+    case 'seat':
+      target.seatPrices.push(...seatOptionPrices(option, ref, money))
+  }
+}
+
+function modelDto(
+  model: CatalogModel,
+  records: ModelRecords,
+  aliases: readonly CatalogAlias[],
+  money: ToMoney,
+): CatalogModelDto {
+  const workbookPrices = sortedBySource(records.workbookPrices).map((record) =>
+    workbookPriceDto(record, money),
+  )
+  const listPrice = workbookPrices.find(({ source }) => source === 'model_price_sheet')
+  const rows: Readonly<Record<SupplyChannel, number>> = {
+    api: workbookPrices.length + records.optionTokenPrices.length,
+    gpu: records.gpuPrices.length,
+    seat: records.seatPrices.length,
+  }
+  return {
+    id: model.id,
+    name: model.name,
+    company: model.company,
+    weights: model.weights,
+    qualityTier: model.qualityTier,
+    ...(model.useCase === undefined ? {} : { useCase: model.useCase }),
+    ...(model.capabilities === undefined ? {} : { capabilities: model.capabilities }),
+    sourceRef: model.sourceRef,
+    aliases: aliases
+      .filter(({ modelId }) => modelId === model.id)
+      .map((alias) => ({ name: alias.name, ...sourceOf(alias) })),
+    channels: SUPPLY_CHANNELS.filter((channel) => rows[channel] > 0),
+    ...(listPrice === undefined ? {} : { listPrice }),
+    priceAgreement: priceAgreementOf(records.workbookPrices),
+    tokenPrices: [...workbookPrices, ...records.optionTokenPrices],
+    gpuPrices: records.gpuPrices,
+    seatPrices: records.seatPrices,
+    options: records.options,
+    metrics: records.metrics,
+    profiles: records.profiles,
+  }
+}
+
+function matches(model: CatalogModelDto, query: ModelCatalogQuery): boolean {
+  return (
+    (query.qualityTier === undefined || model.qualityTier === query.qualityTier) &&
+    (query.channel === undefined || model.channels.includes(query.channel)) &&
+    (query.weights === undefined || model.weights === query.weights)
+  )
+}
+
+function unlinkedNameDto(
+  name: string,
+  records: UnlinkedRecords,
+  catalog: ModelCatalog,
+  money: ToMoney,
+): UnlinkedNameDto {
+  const note = catalog.nameNotes.find((item) => item.name === name)?.note
+  return {
+    name,
+    ...(note === undefined ? {} : { note }),
+    sourceRefs: [...records.sourceRefs],
+    tokenPrices: sortedBySource(records.workbookPrices).map((record) =>
+      workbookPriceDto(record, money),
+    ),
+    options: records.options,
+  }
+}
+
+function sortedBySource(records: readonly CatalogPriceRecord[]): CatalogPriceRecord[] {
+  return [...records].sort((a, b) => SOURCE_ORDER[a.source] - SOURCE_ORDER[b.source])
+}
+
+function workbookPriceDto(record: CatalogPriceRecord, money: ToMoney): TokenPriceDto {
+  return {
+    source: record.source,
+    recordedName: record.modelName,
+    inputPerMillion: money(record.inputPerMillion),
+    outputPerMillion: money(record.outputPerMillion),
+    ...sourceOf(record),
+  }
+}
+
+/** API 대안의 토큰 단가다. 입력 단가나 출력 단가가 없으면 단가 행을 만들지 않는다. */
+function apiOptionPrice(
+  option: ApiOptionTemplate,
+  ref: CatalogOptionRefDto,
+  money: ToMoney,
+): TokenPriceDto | undefined {
+  const { inputPerMillion, outputPerMillion } = option.pricing
+  if (inputPerMillion === undefined || outputPerMillion === undefined) {
+    return undefined
+  }
+  return {
+    source: 'deployment_option',
+    recordedName: option.model,
+    inputPerMillion: money(inputPerMillion),
+    outputPerMillion: money(outputPerMillion),
+    ...sourceOf(option.pricing),
+    option: ref,
+  }
+}
+
+/** GPU 대안의 단가다. 임대 대안은 단가 조건마다 행을 만들고, 단가가 없는 조건은 행을 만들지 않는다. */
+function gpuOptionPrices(
+  option: GpuOptionTemplate,
+  ref: CatalogOptionRefDto,
+  money: ToMoney,
+): GpuPriceDto[] {
+  const base = {
+    option: ref,
+    recordedName: option.model,
+    hosting: option.hosting,
+    hardware: option.hardware,
+    gpusPerUnit: option.gpusPerUnit.value.toString(),
+  }
+  const { acquisition } = option
+  if (acquisition.kind === 'purchase') {
+    const unitPrice = unitPriceOf(acquisition, money)
+    return unitPrice === undefined
+      ? []
+      : [{ ...base, acquisition: 'purchase', ...unitPrice, ...sourceOf(acquisition) }]
+  }
+  return acquisition.prices.flatMap((entry) => {
+    const unitPrice = unitPriceOf(entry, money)
+    return unitPrice === undefined
+      ? []
+      : [
+          {
+            ...base,
+            acquisition: 'rental' as const,
+            billingUnit: acquisition.billingUnit,
+            pricingCondition: entry.pricingCondition,
+            ...unitPrice,
+            ...sourceOf(entry),
+          },
+        ]
+  })
+}
+
+/** GPU 1개 단가가 있으면 그 단가를, 없으면 구성 단위 단가를 사용한다. */
+function unitPriceOf(
+  entry: { readonly pricePerGpu?: Decimal; readonly pricePerUnit?: Decimal },
+  money: ToMoney,
+): Pick<GpuPriceDto, 'per' | 'price'> | undefined {
+  if (entry.pricePerGpu !== undefined) {
+    return { per: 'gpu', price: money(entry.pricePerGpu) }
+  }
+  return entry.pricePerUnit === undefined
+    ? undefined
+    : { per: 'unit', price: money(entry.pricePerUnit) }
+}
+
+function seatOptionPrices(
+  option: SeatOptionTemplate,
+  ref: CatalogOptionRefDto,
+  money: ToMoney,
+): SeatPriceDto[] {
+  const { minimumSeats } = option
+  return option.prices.map((entry) => ({
+    option: ref,
+    recordedName: option.model,
+    billing: entry.billing,
+    pricePerSeatPerMonth: money(entry.pricePerSeatPerMonth),
+    ...(minimumSeats === undefined
+      ? {}
+      : { minimumSeats: { value: minimumSeats.value.toString(), ...sourceOf(minimumSeats) } }),
+    ...sourceOf(entry),
+  }))
+}
+
+function metricDto(metric: CatalogMetric): ModelMetricDto {
+  return {
+    kind: metric.kind,
+    ...(metric.label === undefined ? {} : { label: metric.label }),
+    value: metric.value,
+    recordedName: metric.modelName,
+    sourceRef: metric.sourceRef,
+    ...(metric.measuredAt === undefined ? {} : { measuredAt: metric.measuredAt }),
+  }
+}
+
+function profileDto({ modelName, ...fields }: CatalogProfile): ModelProfileDto {
+  return { recordedName: modelName, ...fields }
+}
+
+/** 값이 있는 원본 위치와 설명만 속성으로 만든다. */
+function sourceOf(value: { readonly sourceRef?: string; readonly note?: string }): {
+  readonly sourceRef?: string
+  readonly note?: string
+} {
+  return {
+    ...(value.sourceRef === undefined ? {} : { sourceRef: value.sourceRef }),
+    ...(value.note === undefined ? {} : { note: value.note }),
+  }
+}

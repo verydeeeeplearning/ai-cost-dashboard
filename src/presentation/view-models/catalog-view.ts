@@ -1,0 +1,181 @@
+import type { MoneyDto } from '@/application/dtos/common'
+import type {
+  CatalogModelDto,
+  GpuPriceDto,
+  ModelMetricDto,
+  SeatPriceDto,
+  SupplyChannel,
+  TokenPriceDto,
+} from '@/application/dtos/model-catalog'
+import { COPY, PRICING_CONDITION_LABELS, SEAT_BILLING_LABELS } from '@/presentation/copy'
+
+// 모델 목록 화면의 표시 형식이다. 단가는 원문 기록이므로 소수 자릿수를 줄이지 않는다.
+
+const copy = COPY.catalogPage
+
+/** 모델 상세의 채널별 단가 비교 표의 행 하나다. details는 기록 이름 아래에 작게 표시하는 설명이다. */
+export interface ChannelPriceRow {
+  readonly key: string
+  readonly channel: string
+  readonly record: string
+  readonly details: readonly string[]
+  readonly price: string
+  readonly unit: string
+}
+
+/**
+ * 단가를 원문의 소수 자릿수 그대로 표기한다. 정수는 소수점 이하를 생략하고, 소수는 2자리 이상으로 표기한다.
+ * 예를 들어 0.042달러는 '$0.042', 2.5달러는 '$2.50', 232,000달러는 '$232,000'이다.
+ */
+export function formatUnitPrice(money: MoneyDto): string {
+  const fraction = money.amount.split('.')[1] ?? ''
+  const digits = fraction.length === 0 ? 0 : Math.max(2, fraction.length)
+  // 10진 문자열을 그대로 전달해 부동소수점으로 바꾸지 않고 표기한다.
+  return new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: money.currency,
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(money.amount as `${number}`)
+}
+
+export function tokenPriceText(price: TokenPriceDto): string {
+  return copy.price.token(
+    formatUnitPrice(price.inputPerMillion),
+    formatUnitPrice(price.outputPerMillion),
+  )
+}
+
+/** GPU 단가의 기준 수량과 기간이다. 예를 들어 'GPU 1개 시간당', '구성 단위(GPU 16개) 구매가'다. */
+export function gpuUnitText(price: GpuPriceDto): string {
+  const quantity = price.per === 'gpu' ? copy.price.perGpu : copy.price.perUnit(price.gpusPerUnit)
+  if (price.acquisition === 'purchase') {
+    return `${quantity} ${copy.price.purchase}`
+  }
+  return `${quantity} ${price.billingUnit === 'gpu_month' ? copy.price.perMonth : copy.price.perHour}`
+}
+
+export function channelLabel(channel: SupplyChannel): string {
+  return copy.channels[channel]
+}
+
+/** 워크북 토큰 단가 기록의 요약이다. 대시보드 대안의 단가는 기록 수에 포함하지 않는다. */
+export function agreementText(model: CatalogModelDto): string {
+  const count = workbookPriceCount(model)
+  switch (model.priceAgreement) {
+    case 'none':
+      return copy.agreement.none
+    case 'single':
+      return copy.agreement.single
+    case 'consistent':
+      return copy.agreement.consistent(count)
+    case 'inconsistent':
+      return copy.agreement.inconsistent(count)
+  }
+}
+
+/** 워크북 토큰 단가 기록 수다. 단가 기록 불일치 안내에 사용한다. */
+export function workbookPriceCount(model: CatalogModelDto): number {
+  return model.tokenPrices.filter(({ source }) => source !== 'deployment_option').length
+}
+
+export function metricLabel(metric: ModelMetricDto): string {
+  return metric.kind === 'benchmark' && metric.label !== undefined
+    ? copy.benchmark(metric.label)
+    : copy.metricKinds[metric.kind]
+}
+
+/** 모델 상세의 채널별 단가 비교 표의 행이다. API, GPU, 좌석 구독 순서다. */
+export function channelPriceRows(model: CatalogModelDto): ChannelPriceRow[] {
+  return [
+    ...model.tokenPrices.map((price, index) => tokenRow(model, price, index)),
+    ...model.gpuPrices.map((price, index) => gpuRow(model, price, index)),
+    ...model.seatPrices.map((price, index) => seatRow(model, price, index)),
+  ]
+}
+
+function tokenRow(model: CatalogModelDto, price: TokenPriceDto, index: number): ChannelPriceRow {
+  const { option } = price
+  return {
+    key: `api-${index}`,
+    channel: channelLabel('api'),
+    record: option === undefined ? copy.price.sources[price.source] : option.name,
+    details: [
+      ...(option === undefined ? [] : [copy.price.sources.deployment_option]),
+      ...recordedNameDetail(model, price.recordedName, option === undefined),
+      ...sourceDetails(price),
+    ],
+    price: tokenPriceText(price),
+    unit: copy.price.tokenUnit,
+  }
+}
+
+function gpuRow(model: CatalogModelDto, price: GpuPriceDto, index: number): ChannelPriceRow {
+  const unit = gpuUnitText(price)
+  return {
+    key: `gpu-${index}`,
+    channel: channelLabel('gpu'),
+    record: price.option.name,
+    details: [
+      copy.price.sources.deployment_option,
+      ...recordedNameDetail(model, price.recordedName, false),
+      price.hardware,
+      ...sourceDetails(price),
+    ],
+    price: formatUnitPrice(price.price),
+    unit:
+      price.pricingCondition === undefined
+        ? unit
+        : joined([
+            PRICING_CONDITION_LABELS[price.pricingCondition] ?? price.pricingCondition,
+            unit,
+          ]),
+  }
+}
+
+function seatRow(model: CatalogModelDto, price: SeatPriceDto, index: number): ChannelPriceRow {
+  return {
+    key: `seat-${index}`,
+    channel: channelLabel('seat'),
+    record: price.option.name,
+    details: [
+      copy.price.sources.deployment_option,
+      ...recordedNameDetail(model, price.recordedName, false),
+      ...sourceDetails(price),
+    ],
+    price: formatUnitPrice(price.pricePerSeatPerMonth),
+    unit: joined([
+      SEAT_BILLING_LABELS[price.billing] ?? price.billing,
+      copy.price.seatUnit,
+      ...(price.minimumSeats === undefined
+        ? []
+        : [copy.price.minimumSeats(price.minimumSeats.value)]),
+    ]),
+  }
+}
+
+/**
+ * 원문의 모델 표기가 모델 이름과 다르면 설명에 표기를 넣는다. 워크북 기록은 원문 표기로, 대시보드 대안은 여러 모델을
+ * 함께 적은 모델 표기로 표시한다.
+ */
+function recordedNameDetail(
+  model: CatalogModelDto,
+  recordedName: string,
+  workbook: boolean,
+): string[] {
+  if (recordedName === model.name) {
+    return []
+  }
+  return [workbook ? copy.price.recordedName(recordedName) : copy.price.optionModels(recordedName)]
+}
+
+function sourceDetails(value: { readonly sourceRef?: string; readonly note?: string }): string[] {
+  return [
+    ...(value.sourceRef === undefined ? [] : [value.sourceRef]),
+    ...(value.note === undefined ? [] : [value.note]),
+  ]
+}
+
+function joined(parts: readonly string[]): string {
+  return parts.join(copy.price.separator)
+}

@@ -417,30 +417,49 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 ### Phase 7: 모델·가격 목록, 인쇄용 보고서, JSON 내보내기
 
 **Goal**: 모델과 공급 채널별 단가를 비교하는 목록 화면, 인쇄용 보고서, JSON 내보내기를 추가하고 2A 성공 기준을 점검한다.
-**Status**: Pending
+**Status**: In Progress (7-1, 7-2, 7-3 완료)
+
+#### 설계 결정 (2026-09-26)
+
+- **모델 목록의 원본과 연결 규칙**: 모델 단가표('AI Source Model Cost Data Colle'!B10:K43)의 34개 모델을 모델 목록의 기준으로 사용한다. 비용 분석표('Cost Analysis'!B21:H233, 단가 기록 213행)의 이름 36개, 모델 조사표('AI Models Competitive Research'!C7:P20)의 기록 14개, 대시보드 대안의 모델 표기는 이름이 정확히 같거나 별칭 사전에 있는 경우에만 모델에 연결하고, 나머지는 '연결 안 됨'으로 표시한다. 예를 들어 'Qwen3.6'은 비용 분석표의 업무 블록 4개에서 Qwen3.7-Plus와 같은 단가(0.276/1.101)로 기록되어 있지만, 같은 모델인지 원문으로 확인할 수 없으므로 연결하지 않는다. 또한 'Sarvam-105B'는 모델 단가표에 없고, 'DeepSeek V4'와 'Meta Llama 4 (Scout / Maverick)'는 두 모델을 함께 설명하는 조사 기록이므로 한 모델에 연결하지 않는다.
+- **모델 목록 기준정보의 위치**: 모델 목록은 계산에 사용하지 않으므로, 계산용 릴리스 문서와 분리한 JSON(`catalogs/2026-06-workbook-models.json`)과 별도 포트(`ModelCatalogRepository`)로 제공한다. 목록 JSON에는 같은 `releaseId`를 기록하고, 목록 화면에서만 불러온다. 따라서 다른 화면의 번들 크기와 계산 경로는 바뀌지 않는다.
+- **공급 채널**: 채널은 모델을 조달하는 방식이며, 대시보드 대안의 종류와 같게 'API(토큰 단가)', 'GPU 임대·구매', '좌석 구독'으로 구분한다. API 채널에는 워크북의 단가 기록(모델 단가표, 비용 분석표, 모델 조사표)과 그 모델을 사용하는 API 대안을 둔다. GPU 채널과 좌석 채널에는 그 모델을 사용하는 GPU 대안과 좌석형 대안의 단가를 둔다. 반면 워크북은 API 단가의 제공 경로(공급사 API, 클라우드 마켓플레이스 등)를 기록하지 않으므로, API 단가 기록은 출처 시트로 구분하고 제공 경로를 추정하지 않는다.
+- **같은 모델의 채널별 단가 비교**: 모델 상세에서 채널별 단가를 한 표로 보여준다. 단위가 다른 단가(토큰 백만 개당, GPU 시간당, 좌석당 월)는 서로 환산하거나 순위를 매기지 않고, GPU 단가와 토큰 단가의 비교는 전환 지점 화면으로 안내한다. 또한 같은 단위의 API 단가 기록이 서로 다르면 '단가 기록 불일치'로 표시한다. 예를 들어 Nemotron 3 Ultra는 모델 단가표가 5/2.5, 비용 분석표가 0.6/3.6, 모델 조사표가 0.5/2.5다.
+- **공통 지표**: 컨텍스트 창, 최대 출력 토큰, 응답 속도, 벤치마크 점수를 측정 항목, 값, 출처, 측정일로 기록한다. 워크북은 측정일을 기록하지 않으므로 측정일은 '미기재'로 표시하고, 값은 원문 표기를 그대로 사용한다. 또한 벤치마크는 모델마다 항목이 다르므로 모델 사이의 순위로 사용하지 않는다.
+- **필터**: 품질 등급(Basic, Balanced, Flagship), 공급 채널(API, GPU, 좌석 구독), 공개 여부(공개 가중치, 비공개)를 유스케이스 입력으로 받는다. 채널 필터는 그 채널의 단가 기록이 있는 모델만 남긴다. 목록 단가는 기준정보 통화(USD)로 표시한다.
+- **보고서와 JSON 내보내기**: 보고서 유스케이스(`BuildReport`)는 요약 화면과 조합 화면이 사용하는 계산 함수를 한 번 준비한 시나리오(`prepareScenario`)에 적용해 보고서 읽기 모델을 만든다. 따라서 보고서와 JSON의 계산 실행 ID와 금액은 화면과 같다. JSON 내보내기(`ExportResultJson`)는 같은 읽기 모델을 직렬화하며, 미산정 금액은 `null`과 사유 코드로 기록하고, 기준정보 버전, 가격 기준, 검증 상태, 환율 기록을 포함한다. 인쇄용 보고서(`/report`)는 A4 폭에 맞춘 인쇄 스타일을 사용하고, 문맥 막대와 이동 막대는 인쇄하지 않는다.
+
+#### 단계 구성
+
+- 7-1: 모델 목록 기준정보(목록 JSON, 스키마, 저장소 어댑터)와 별칭 연결 규칙
+- 7-2: 모델 목록 유스케이스(필터, 채널별 단가, 단가 기록 불일치, 연결 안 됨)
+- 7-3: `/catalog` 화면
+- 7-4: 보고서와 JSON 내보내기 유스케이스, JSON 어댑터
+- 7-5: `/report` 화면과 JSON 내보내기 버튼
+- 7-6: 2A 성공 기준 점검과 정리
 
 #### RED: Write Failing Tests First
-- [ ] Test 7.1: 모델 목록 기준정보
-  - File(s): `test/integration/infrastructure/json-reference-data-repository.test.ts`
+- [x] Test 7.1: 모델 목록 기준정보
+  - File(s): `test/integration/infrastructure/json-model-catalog-repository.test.ts`, `test/unit/domain/services/model-catalog.test.ts`, `test/integration/infrastructure/container.test.ts`
   - Scenarios: 워크북 모델 단가 기록('AI Source Model Cost Data Colle' 시트)과 모델 조사 기록('AI Models Competitive Research' 시트)의 형식 검증, 별칭 사전으로만 모델을 연결하고 연결하지 못한 이름은 '연결 안 됨'으로 표시한다.
-- [ ] Test 7.2: 모델 목록 유스케이스
+- [x] Test 7.2: 모델 목록 유스케이스
   - File(s): `test/unit/application/use-cases/list-model-catalog.test.ts`
   - Scenarios: 품질 등급, 공급 채널, 공개 여부 필터, 같은 모델의 채널별 단가 비교, 공통 지표 표(측정 항목, 값, 출처, 측정일)
 - [ ] Test 7.3: 보고서와 JSON 내보내기
   - File(s): `test/unit/application/use-cases/build-report.test.ts`, `export-result-json.test.ts`
   - Scenarios: 화면과 같은 계산 실행 ID, 미산정 값은 `null`과 사유, 가격 버전과 환율 기록 포함
-- [ ] Test 7.4: 화면
-  - File(s): `test/unit/presentation/components/catalog-screen.test.tsx`, `report-view.test.tsx`
-- [ ] Test 7.5: 흐름과 최종 배치
+- [ ] Test 7.4: 화면 (모델 목록 완료, 보고서 남음)
+  - File(s): `test/unit/presentation/components/catalog-screen.test.tsx`, `test/unit/presentation/view-models/catalog-view.test.ts`, `report-view.test.tsx`
+- [ ] Test 7.5: 흐름과 최종 배치 (모델 목록 완료, 보고서 남음)
   - File(s): `test/e2e/catalog.spec.ts`, `test/e2e/report.spec.ts`, `test/e2e/layout.spec.ts`
   - Scenarios: 인쇄 매체에서 보고서가 A4 폭에 맞게 배치된다. 모든 화면이 3개 해상도 배치 규칙을 통과한다.
 
 #### GREEN: Implement to Make Tests Pass
-- [ ] Task 7.6: 모델 목록 기준정보와 별칭 사전
-  - File(s): `schema.ts`, `json-reference-data-repository.ts`, `2026-06-workbook.json`
-- [ ] Task 7.7: 목록, 보고서, JSON 유스케이스와 어댑터
+- [x] Task 7.6: 모델 목록 기준정보와 별칭 사전
+  - File(s): `catalogs/2026-06-workbook-models.json`, `catalog-schema.ts`, `json-model-catalog-repository.ts`, `src/domain/services/model-catalog.ts`, `src/application/reference-data/model-catalog.ts`, `model-catalog-repository.ts`
+- [ ] Task 7.7: 목록, 보고서, JSON 유스케이스와 어댑터 (목록 완료)
   - File(s): `src/application/use-cases/list-model-catalog.ts`, `build-report.ts`, `export-result-json.ts`, `src/infrastructure/export/json-result-exporter.ts`
-- [ ] Task 7.8: `/catalog`, `/report` 화면
+- [ ] Task 7.8: `/catalog`, `/report` 화면 (`/catalog` 완료)
   - File(s): `src/app/catalog/`, `src/app/report/`, `src/presentation/components/catalog-screen.tsx`, `report-view.tsx`
 
 #### REFACTOR: Clean Up Code
@@ -483,7 +502,7 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 - Phase 4: 100%
 - Phase 5: 100%
 - Phase 6: 98% (6-1 캐시·배치 단가와 실험 계산 서비스, 6-2 실험 설정과 실험 유스케이스, 6-3 실험 화면, 6-4 시나리오 저장, 검토 결함 수정 완료, 수정 검토와 main 반영 남음)
-- Phase 7: 0%
+- Phase 7: 45% (7-1 모델 목록 기준정보, 7-2 모델 목록 유스케이스, 7-3 모델 목록 화면 완료)
 
 Overall: 71% (7단계 중 5단계 완료)
 
@@ -697,3 +716,11 @@ Overall: 71% (7단계 중 5단계 완료)
 - 반영: 먼저 R-D1은 설명 주석을 `effectText` 위로 옮기고, `effectAmountText`의 설명에 두 함수의 관계를 적었다. 다음으로 테스트가 발견하지 못한 변이 2개를 테스트로 보완했다. 이름 칸에 초점이 있을 때 다른 탭이 항목을 삭제해도 초점을 옮기지 않는 단위 테스트(R-C4)는 초점 기록을 항상 참으로 바꾼 변이(U5)에서 실패하고, 고를 수 없는 확인란의 키보드 초점 E2E(R-C7)는 초점 표시 규칙을 지운 변이 빌드(B6)에서 실패하는 것을 확인했다. 또한 참고 행 이름을 바꾼 뒤 남은 테스트 이름 2개와 390×844 알림 위치 E2E의 주석을 고쳤고(R-C6), 이전 절에 품질 기준 결과를 기록했다(R-C8).
 - 남은 확인 사항: 첫째, 다른 탭이 방금 저장한 항목을 바꾸거나 삭제한 뒤에도 저장 알림이 남는 문구 문제(R-C2)와 창 밖 초점의 Shift+Tab 순환(R-C3)은 기능에 영향이 없으므로 2B의 저장 화면 작업에서 함께 판단한다. 둘째, 높이가 819px보다 낮은 넓은 화면에서 조합 합계 패널의 아래 끝이 화면 밖에 있는 문제(R-C5)는 1920×1080 기준 설계 밖의 크기이므로 기록만 한다. 셋째, 부하 상태에서 조합 화면 단위 테스트가 5초 제한을 넘은 경우(R-C9)와 같은 밀리초 저장 시각(R-C1)은 재현 조건이 제한적이므로 기록만 한다.
 - 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(모듈 222개, 위반 0건), 단위·통합 테스트 1,695개 통과(구문 커버리지 98.78%, 분기 커버리지 92.02%), `pnpm build`, E2E 104개 통과.
+
+### Phase 7-1~7-3 구현 (2026-09-26)
+
+- 모델 목록 기준정보(7-1): 워크북의 모델 단가표 34개 모델, 비용 분석표 단가 기록, 모델 조사표 기록, 공통 지표를 계산용 릴리스 문서와 분리한 JSON(`catalogs/2026-06-workbook-models.json`)으로 옮겼다. 먼저 목록 JSON은 스키마(`catalog-schema.ts`)로 형식을 검사하고, 도메인의 이름 색인(`ModelNameIndex`)이 이름이 정확히 같거나 별칭 사전에 있는 기록만 모델에 연결한다. 다음으로 저장소 어댑터(`JsonModelCatalogRepository`)는 목록 JSON을 목록 화면에서만 동적 가져오기로 불러오므로, 다른 화면의 번들에는 목록 데이터(약 64KB)가 포함되지 않는다. 또한 파일을 불러오지 못하면 새 오류 코드 REFERENCE_DATA_UNAVAILABLE을 반환하고, 다음 요청에서 다시 불러온다. 목록 JSON의 값은 워크북 원문과 파이썬 스크립트로 독립 대조했다.
+- 모델 목록 유스케이스(7-2): `ListModelCatalog`는 품질 등급, 공급 채널, 공개 여부 필터를 받아 모델별로 채널별 단가(워크북 단가 기록, API·GPU·좌석 대안의 단가), 단가 기록 일치 여부, 공통 지표, 모델 조사 기록, 사용하는 대시보드 대안을 반환한다. 단가 기록 일치 여부는 워크북 시트의 토큰 단가 기록만 비교하고, 대시보드 대안의 단가는 여러 모델의 평균이므로 비교에서 뺀다. 실제 기준정보에서 단가 기록이 서로 다른 모델은 7개(DeepSeek‑V4‑Pro, Nemotron 3 Super, Nemotron 3 Ultra, Llama 4 Maverick, Qwen3.6-Flash, Qwen3.7-Plus, Qwen3.7-Max)이고, 모델에 연결하지 않은 이름은 4개(Sarvam-105B, Qwen3.6, DeepSeek V4, Meta Llama 4 (Scout / Maverick))다.
+- 모델 목록 화면(7-3): `/catalog`(이동 막대의 '모델·가격 목록')에 필터 막대, 모델 목록 표, 모델 상세, 연결하지 않은 이름 표를 두었다. 결과 영역의 폭이 1080px 이상이면 모델 목록과 모델 상세를 한 행에 두고, 목록을 내려 보는 동안 모델 상세를 문맥 막대 아래에 고정한다. 고정 위치는 6단계 수정과 같이 막대의 실제 높이(`--bar-offset`)를 사용한다. 모델 상세는 채널별 단가를 채널, 기록, 단가와 단위의 3열 표로 보여주고, 단위가 다른 단가는 환산하지 않으며 전환 지점 화면으로 안내한다. 또한 좁은 화면에서 키보드로 모델을 고르면 화면 아래의 모델 상세 제목으로 초점을 옮긴다.
+- 7-1~7-3은 6단계 검토 동안 별도 브랜치에 보관했고, 6단계 수정(9e84ad0) 위로 옮긴 뒤 린트 경고 1건(사용하지 않는 변수)과 모델 상세의 고정 위치 변수를 고쳤다.
+- 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(모듈 235개, 위반 0건), 단위·통합 테스트 1,772개 통과(구문 커버리지 98.8%, 분기 커버리지 91.9%, 모델 목록 유스케이스 구문 98.1%), `pnpm build`, E2E 111개 통과(모델 목록 흐름 4개, 공통 틀 배치 4개, 모델 목록 배치 4개 추가). 캡처는 1920×1080, 2560×1440, 1440×900, 1536×864, 390×844에서 가로 넘침이 없다.

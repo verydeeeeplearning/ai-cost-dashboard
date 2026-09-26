@@ -11,6 +11,7 @@ const ROUTES: readonly { readonly path: string; readonly ready: (page: Page) => 
   { path: '/mix', ready: (page) => page.getByTestId('mix-results') },
   { path: '/crossover', ready: (page) => page.getByRole('group', { name: '연차 사용량' }) },
   { path: '/experiments', ready: (page) => page.getByRole('region', { name: '실험 설정' }) },
+  { path: '/catalog', ready: (page) => page.getByRole('table', { name: '모델 목록' }) },
 ]
 
 interface Box {
@@ -797,6 +798,69 @@ test.describe('비용 절감 실험 화면 배치', () => {
     expect((noteBox?.x ?? Number.NaN) + (noteBox?.width ?? Number.NaN)).toBeLessThanOrEqual(
       metrics.clientWidth,
     )
+  })
+})
+
+test.describe('모델·가격 목록 화면 배치', () => {
+  for (const viewport of [
+    { width: 1920, height: 1080 },
+    { width: 1536, height: 864 },
+    { width: 1440, height: 900 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 모델 목록과 모델 상세를 한 행에 두고, 목록을 내려 보는 동안 모델 상세를 문맥 막대 아래에 고정한다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/catalog')
+      const list = page.getByRole('table', { name: '모델 목록' })
+      await list.getByRole('button', { name: 'Nemotron 3 Ultra' }).click()
+      const detail = page.getByRole('region', { name: 'Nemotron 3 Ultra' })
+      await expect(detail).toHaveCSS('position', 'sticky')
+      const [listBox, detailBox] = await Promise.all([list.boundingBox(), detail.boundingBox()])
+
+      // 모델 상세는 모델 목록 오른쪽에 있고, 목록보다 좁지만 상세 표를 읽을 수 있는 폭(460px 이상)이다.
+      expect(detailBox?.x ?? Number.NaN).toBeGreaterThanOrEqual(
+        (listBox?.x ?? Number.NaN) + (listBox?.width ?? Number.NaN),
+      )
+      expect(detailBox?.width ?? Number.NaN).toBeGreaterThanOrEqual(459)
+      expect(detailBox?.width ?? Number.NaN).toBeLessThanOrEqual(listBox?.width ?? Number.NaN)
+
+      await page.evaluate(() => window.scrollTo(0, 800))
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+      const [bar, stuck] = await Promise.all([
+        page.getByRole('banner', { name: '시나리오 정보' }).boundingBox(),
+        detail.boundingBox(),
+      ])
+      const gap = (stuck?.y ?? Number.NaN) - ((bar?.y ?? Number.NaN) + (bar?.height ?? Number.NaN))
+
+      // 고정 위치는 문맥 막대의 실제 높이(--bar-offset) + 16px이다. 높이를 올림하므로 15~17px이다.
+      expect(gap).toBeGreaterThanOrEqual(15)
+      expect(gap).toBeLessThanOrEqual(17)
+      expect((stuck?.y ?? 0) + (stuck?.height ?? Number.POSITIVE_INFINITY)).toBeLessThanOrEqual(
+        viewport.height,
+      )
+    })
+  }
+
+  test('390×844에서 모델 목록 다음에 모델 상세를 두고, 목록 표는 표 영역 안에서만 가로로 스크롤한다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/catalog')
+    const list = page.getByRole('table', { name: '모델 목록' })
+    await list.getByRole('button', { name: 'Nemotron 3 Ultra' }).click()
+    const detail = page.getByRole('region', { name: 'Nemotron 3 Ultra' })
+    await expect(detail).toBeVisible()
+
+    const metrics = await page.evaluate(() => {
+      const root = document.documentElement
+      return { scrollWidth: root.scrollWidth, clientWidth: root.clientWidth }
+    })
+    const [listBox, detailBox] = await Promise.all([list.boundingBox(), detail.boundingBox()])
+
+    expect(metrics.scrollWidth).toBe(metrics.clientWidth)
+    expect(detailBox?.y ?? Number.NaN).toBeGreaterThan(listBox?.y ?? Number.NaN)
+    await expect(detail).not.toHaveCSS('position', 'sticky')
   })
 })
 

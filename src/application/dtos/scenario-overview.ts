@@ -158,7 +158,6 @@ export interface ThroughputDto {
   }[]
 }
 
-/** 시나리오 입력과 기준정보를 해석한 결과다. 모든 화면의 공통 머리글과 입력 패널에 사용한다. */
 /** 기준정보에 기록한 환율이다. 기준정보 통화 1단위당 대상 통화 금액이다. */
 export interface ExchangeRateDto {
   readonly currency: string
@@ -168,6 +167,7 @@ export interface ExchangeRateDto {
   readonly note?: string
 }
 
+/** 시나리오 입력과 기준정보를 해석한 결과다. 모든 화면의 공통 머리글과 입력 패널에 사용한다. */
 export interface ScenarioOverviewDto {
   readonly record: CalculationRecordDto
   /** 기준정보 통화다. 입력 칸의 금액(예산, 운영 고정비)은 이 통화로 입력한다. */

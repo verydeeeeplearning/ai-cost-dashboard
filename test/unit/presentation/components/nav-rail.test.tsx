@@ -16,7 +16,12 @@ describe('NavRail', () => {
       '/mix?s=abc',
       '/crossover?s=abc',
       '/experiments?s=abc',
+      '/catalog?s=abc',
     ])
+    expect(within(nav).getByRole('link', { name: '모델·가격 목록' })).toHaveAttribute(
+      'href',
+      '/catalog?s=abc',
+    )
     expect(within(nav).getByRole('link', { name: '비용 절감 실험' })).toHaveAttribute(
       'href',
       '/experiments?s=abc',

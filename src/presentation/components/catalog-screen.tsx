@@ -1,0 +1,566 @@
+'use client'
+
+import { useEffect, useId, useRef, useState, type RefObject } from 'react'
+import {
+  MODEL_WEIGHTS,
+  SUPPLY_CHANNELS,
+  type CatalogModelDto,
+  type ModelCatalogDto,
+  type ModelCatalogQuery,
+  type ModelProfileDto,
+  type ModelWeights,
+  type SupplyChannel,
+  type UnlinkedNameDto,
+} from '@/application/dtos/model-catalog'
+import { QUALITY_TIERS, type QualityTier } from '@/application/dtos/scenario-input'
+import type { ApplicationErrorDto, Result } from '@/application/errors'
+import { COPY } from '@/presentation/copy'
+import {
+  agreementText,
+  channelLabel,
+  channelPriceRows,
+  formatUnitPrice,
+  metricLabel,
+  tokenPriceText,
+  workbookPriceCount,
+} from '@/presentation/view-models/catalog-view'
+import { tierLabel } from '@/presentation/view-models/format'
+import styles from './catalog-screen.module.css'
+
+const copy = COPY.catalogPage
+
+/** 모델 목록 화면이 사용하는 유스케이스다. */
+export interface CatalogServices {
+  readonly listModelCatalog: (query: ModelCatalogQuery) => Promise<Result<ModelCatalogDto>>
+}
+
+interface CatalogScreenProps {
+  readonly services: CatalogServices
+  /** 모델 목록의 릴리스다. 없으면 기본 릴리스의 모델 목록을 표시한다. */
+  readonly releaseId: string | undefined
+  /** 전환 지점 화면의 주소다. 현재 시나리오를 유지한다. */
+  readonly crossoverHref: string
+}
+
+type Filters = Pick<ModelCatalogQuery, 'qualityTier' | 'channel' | 'weights'>
+
+type LoadState =
+  | { readonly status: 'loading' }
+  | { readonly status: 'ready'; readonly catalog: ModelCatalogDto }
+  | { readonly status: 'error'; readonly error: ApplicationErrorDto }
+
+/**
+ * 모델·가격 목록 화면이다. 필터를 바꿀 때마다 유스케이스로 목록을 다시 조회하고, 늦게 도착한 이전 조회 결과는 버린다.
+ * 넓은 화면에서는 모델 표 오른쪽에 고른 모델의 상세를 고정해 표시한다.
+ */
+export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScreenProps) {
+  const [filters, setFilters] = useState<Filters>({})
+  const [attempt, setAttempt] = useState(0)
+  const [state, setState] = useState<LoadState>({ status: 'loading' })
+  const [selectedId, setSelectedId] = useState<string>()
+  const detailRef = useRef<HTMLElement>(null)
+  const headingRef = useRef<HTMLHeadingElement>(null)
+  const revealDetail = useRef(false)
+
+  useEffect(() => {
+    let current = true
+    const query: ModelCatalogQuery = {
+      ...(releaseId === undefined ? {} : { releaseId }),
+      ...filters,
+    }
+    void services.listModelCatalog(query).then((result) => {
+      if (current) {
+        setState(
+          result.ok
+            ? { status: 'ready', catalog: result.value }
+            : { status: 'error', error: result.error },
+        )
+      }
+    })
+    return () => {
+      current = false
+    }
+  }, [services, releaseId, filters, attempt])
+
+  const catalog = state.status === 'ready' ? state.catalog : undefined
+  const shown = catalog?.models.find(({ id }) => id === selectedId) ?? catalog?.models[0]
+
+  // 고른 모델의 상세가 화면 밖에 있으면(좁은 화면에서 표 아래에 있을 때) 상세 제목으로 초점을 옮긴다.
+  useEffect(() => {
+    if (!revealDetail.current) {
+      return
+    }
+    revealDetail.current = false
+    detailRef.current?.scrollTo?.({ top: 0 })
+    const heading = headingRef.current
+    if (heading !== null && !inViewport(heading)) {
+      heading.focus()
+    }
+  }, [selectedId])
+
+  const select = (id: string) => {
+    revealDetail.current = true
+    setSelectedId(id)
+  }
+  const changeFilter = <K extends keyof Filters>(key: K, value: Filters[K] | undefined) => {
+    // 조건을 풀면 항목을 지우고, 고르면 바꾼다. 빈 항목(undefined)을 남기지 않아야 조건이 없는 조회와 같다.
+    setFilters((current) => {
+      const rest = Object.fromEntries(
+        Object.entries(current).filter(([name]) => name !== key),
+      ) as Filters
+      return value === undefined ? rest : { ...rest, [key]: value }
+    })
+  }
+  const retry = () => {
+    setState({ status: 'loading' })
+    setAttempt((count) => count + 1)
+  }
+
+  return (
+    <div className={styles.screen}>
+      <div className={styles.toolbar} aria-label={copy.filters} role="group">
+        <FilterGroup
+          label={copy.tierFilter}
+          values={QUALITY_TIERS}
+          value={filters.qualityTier}
+          labelOf={tierLabel}
+          onChange={(value: QualityTier | undefined) => changeFilter('qualityTier', value)}
+        />
+        <FilterGroup
+          label={copy.channelFilter}
+          values={SUPPLY_CHANNELS}
+          value={filters.channel}
+          labelOf={channelLabel}
+          onChange={(value: SupplyChannel | undefined) => changeFilter('channel', value)}
+        />
+        <FilterGroup
+          label={copy.weightsFilter}
+          values={MODEL_WEIGHTS}
+          value={filters.weights}
+          labelOf={(weights: ModelWeights) => copy.weights[weights]}
+          onChange={(value: ModelWeights | undefined) => changeFilter('weights', value)}
+        />
+        <p role="status" className={styles.count}>
+          {catalog === undefined
+            ? state.status === 'loading'
+              ? copy.loading
+              : ''
+            : countText(catalog)}
+        </p>
+      </div>
+      {state.status === 'error' ? (
+        <div role="alert" className={styles.failure}>
+          <p>
+            {state.error.code === 'REFERENCE_DATA_UNAVAILABLE'
+              ? copy.unavailable
+              : copy.failed(state.error.code)}
+          </p>
+          <button type="button" className={styles.retry} onClick={retry}>
+            {copy.retry}
+          </button>
+        </div>
+      ) : null}
+      {catalog === undefined ? null : (
+        <div className={styles.results}>
+          <div className={styles.board}>
+            <div className={styles.list}>
+              <section className={styles.card}>
+                {catalog.models.length === 0 ? (
+                  <p className={styles.empty}>{copy.empty}</p>
+                ) : (
+                  <ModelTable models={catalog.models} shownId={shown?.id} onSelect={select} />
+                )}
+              </section>
+              <UnlinkedNames names={catalog.unlinkedNames} />
+              <p className={styles.sourceNote}>{catalog.sourceNote}</p>
+            </div>
+            {shown === undefined ? null : (
+              <ModelDetail
+                key={shown.id}
+                model={shown}
+                crossoverHref={crossoverHref}
+                panelRef={detailRef}
+                headingRef={headingRef}
+              />
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function countText(catalog: ModelCatalogDto): string {
+  const inconsistent = catalog.models.filter(
+    ({ priceAgreement }) => priceAgreement === 'inconsistent',
+  ).length
+  const count = copy.count(catalog.models.length, catalog.totalModels)
+  return inconsistent === 0 ? count : `${count} · ${copy.inconsistentCount(inconsistent)}`
+}
+
+function inViewport(element: HTMLElement): boolean {
+  const rect = element.getBoundingClientRect()
+  return rect.top >= 0 && rect.bottom <= window.innerHeight
+}
+
+interface FilterGroupProps<T extends string> {
+  readonly label: string
+  readonly values: readonly T[]
+  readonly value: T | undefined
+  readonly labelOf: (value: T) => string
+  readonly onChange: (value: T | undefined) => void
+}
+
+/** 필터 하나의 선택지다. '전체'를 고르면 조건을 뺀다. */
+function FilterGroup<T extends string>({
+  label,
+  values,
+  value,
+  labelOf,
+  onChange,
+}: FilterGroupProps<T>) {
+  const labelId = useId()
+  const choices: readonly { readonly key: string; readonly value: T | undefined }[] = [
+    { key: 'all', value: undefined },
+    ...values.map((item) => ({ key: item, value: item })),
+  ]
+  return (
+    <div role="group" aria-labelledby={labelId} className={styles.filter}>
+      <span id={labelId} className={styles.filterLabel}>
+        {label}
+      </span>
+      <span className={styles.segmented}>
+        {choices.map((choice) => (
+          <button
+            key={choice.key}
+            type="button"
+            className={styles.segment}
+            aria-pressed={choice.value === value}
+            onClick={() => onChange(choice.value)}
+          >
+            {choice.value === undefined ? copy.all : labelOf(choice.value)}
+          </button>
+        ))}
+      </span>
+    </div>
+  )
+}
+
+interface ModelTableProps {
+  readonly models: readonly CatalogModelDto[]
+  readonly shownId: string | undefined
+  readonly onSelect: (id: string) => void
+}
+
+function ModelTable({ models, shownId, onSelect }: ModelTableProps) {
+  return (
+    <div className={styles.tableWrap}>
+      <table className={styles.table}>
+        <caption className={styles.caption}>{copy.table.caption}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{copy.table.model}</th>
+            <th scope="col">{copy.table.tier}</th>
+            <th scope="col" className={styles.number}>
+              {copy.table.input}
+            </th>
+            <th scope="col" className={styles.number}>
+              {copy.table.output}
+            </th>
+            <th scope="col">{copy.table.channels}</th>
+            <th scope="col">{copy.table.agreement}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {models.map((model) => {
+            const selected = model.id === shownId
+            return (
+              <tr key={model.id} data-selected={selected}>
+                <th scope="row">
+                  <button
+                    type="button"
+                    className={styles.modelButton}
+                    aria-pressed={selected}
+                    onClick={() => onSelect(model.id)}
+                  >
+                    {model.name}
+                  </button>
+                  <span className={styles.sub}>
+                    {copy.table.companyLine(model.company, copy.weights[model.weights])}
+                  </span>
+                </th>
+                <td>{tierLabel(model.qualityTier)}</td>
+                <td className={styles.number}>
+                  {model.listPrice === undefined
+                    ? copy.table.noPrice
+                    : formatUnitPrice(model.listPrice.inputPerMillion)}
+                </td>
+                <td className={styles.number}>
+                  {model.listPrice === undefined
+                    ? copy.table.noPrice
+                    : formatUnitPrice(model.listPrice.outputPerMillion)}
+                </td>
+                <td>
+                  <span className={styles.chips}>
+                    {model.channels.map((channel) => (
+                      <span key={channel} className={styles.chip}>
+                        {channelLabel(channel)}
+                      </span>
+                    ))}
+                  </span>
+                </td>
+                <td
+                  data-tone={model.priceAgreement === 'inconsistent' ? 'warn' : undefined}
+                  className={styles.agreement}
+                >
+                  {agreementText(model)}
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+      <p className={styles.note}>{copy.table.note}</p>
+    </div>
+  )
+}
+
+interface ModelDetailProps {
+  readonly model: CatalogModelDto
+  readonly crossoverHref: string
+  readonly panelRef: RefObject<HTMLElement | null>
+  readonly headingRef: RefObject<HTMLHeadingElement | null>
+}
+
+function ModelDetail({ model, crossoverHref, panelRef, headingRef }: ModelDetailProps) {
+  const headingId = useId()
+  const pricesId = useId()
+  const metricsId = useId()
+  const optionsId = useId()
+  const rows = channelPriceRows(model)
+  return (
+    <section ref={panelRef} aria-labelledby={headingId} className={styles.detail}>
+      <header className={styles.detailHead}>
+        <h2 id={headingId} ref={headingRef} tabIndex={-1} className={styles.detailTitle}>
+          {model.name}
+        </h2>
+        <p className={styles.meta}>
+          {copy.detail.meta(
+            model.company,
+            copy.weights[model.weights],
+            tierLabel(model.qualityTier),
+          )}
+        </p>
+        {model.aliases.length === 0 ? null : (
+          <p className={styles.meta}>
+            {copy.detail.aliases(model.aliases.map(({ name }) => name).join(', '))}
+          </p>
+        )}
+        <p className={styles.ref}>{copy.detail.source(model.sourceRef)}</p>
+      </header>
+      {model.useCase === undefined && model.capabilities === undefined ? null : (
+        <dl className={styles.facts}>
+          {model.useCase === undefined ? null : (
+            <div>
+              <dt>{copy.detail.useCase}</dt>
+              <dd>{model.useCase}</dd>
+            </div>
+          )}
+          {model.capabilities === undefined ? null : (
+            <div>
+              <dt>{copy.detail.capabilities}</dt>
+              <dd>{model.capabilities}</dd>
+            </div>
+          )}
+        </dl>
+      )}
+      <div className={styles.block}>
+        <h3 id={pricesId} className={styles.blockTitle}>
+          {copy.detail.pricesTitle}
+        </h3>
+        {model.priceAgreement === 'inconsistent' ? (
+          <p role="note" className={styles.warning}>
+            {copy.detail.inconsistent(workbookPriceCount(model))}
+          </p>
+        ) : null}
+        {rows.length === 0 ? (
+          <p className={styles.empty}>{copy.detail.noPrices}</p>
+        ) : (
+          <div className={styles.tableWrap}>
+            <table aria-labelledby={pricesId} className={styles.table}>
+              <thead>
+                <tr>
+                  <th scope="col">{copy.detail.channelColumn}</th>
+                  <th scope="col">{copy.detail.recordColumn}</th>
+                  <th scope="col" className={styles.number}>
+                    {copy.detail.priceColumn}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((row) => (
+                  <tr key={row.key}>
+                    <td>{row.channel}</td>
+                    <th scope="row" className={styles.record}>
+                      <span>{row.record}</span>
+                      {row.details.map((detail) => (
+                        <span key={detail} className={styles.sub}>
+                          {detail}
+                        </span>
+                      ))}
+                    </th>
+                    <td className={styles.price}>
+                      <span>{row.price}</span>
+                      <span className={styles.sub}>{row.unit}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p className={styles.note}>
+          {copy.detail.unitNote} <a href={crossoverHref}>{copy.detail.crossoverLink}</a>
+          {copy.detail.unitNoteEnd}
+        </p>
+      </div>
+      <div className={styles.block}>
+        <h3 id={metricsId} className={styles.blockTitle}>
+          {copy.detail.metricsTitle}
+        </h3>
+        {model.metrics.length === 0 ? (
+          <p className={styles.empty}>{copy.detail.noMetrics}</p>
+        ) : (
+          <div className={styles.tableWrap}>
+            <table aria-labelledby={metricsId} className={styles.table}>
+              <thead>
+                <tr>
+                  <th scope="col">{copy.detail.metricColumn}</th>
+                  <th scope="col">{copy.detail.valueColumn}</th>
+                  <th scope="col">{copy.detail.sourceColumn}</th>
+                  <th scope="col">{copy.detail.measuredAtColumn}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {model.metrics.map((metric, index) => (
+                  <tr key={`${metric.kind}-${index}`}>
+                    <th scope="row">{metricLabel(metric)}</th>
+                    <td className={styles.value}>{metric.value}</td>
+                    <td className={styles.ref}>{metric.sourceRef}</td>
+                    <td>{metric.measuredAt ?? copy.detail.notRecorded}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <p className={styles.note}>{copy.detail.metricsNote}</p>
+      </div>
+      <div className={styles.block}>
+        <h3 id={optionsId} className={styles.blockTitle}>
+          {copy.detail.optionsTitle}
+        </h3>
+        {model.options.length === 0 ? (
+          <p className={styles.empty}>{copy.detail.noOptions}</p>
+        ) : (
+          <ul aria-labelledby={optionsId} className={styles.options}>
+            {model.options.map((option) => (
+              <li key={option.id}>
+                {copy.detail.option(option.name, channelLabel(option.channel))}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <div className={styles.block}>
+        <h3 className={styles.blockTitle}>{copy.detail.profileTitle}</h3>
+        {model.profiles.length === 0 ? (
+          <p className={styles.empty}>{copy.detail.noProfile}</p>
+        ) : (
+          model.profiles.map((profile) => (
+            <ProfileRecord key={profile.sourceRef} profile={profile} />
+          ))
+        )}
+      </div>
+    </section>
+  )
+}
+
+const PROFILE_FIELDS = Object.keys(copy.detail.profileFields) as readonly (keyof Omit<
+  ModelProfileDto,
+  'recordedName' | 'sourceRef'
+>)[]
+
+function ProfileRecord({ profile }: { readonly profile: ModelProfileDto }) {
+  return (
+    <details className={styles.profile}>
+      <summary>{copy.detail.profileSummary(profile.recordedName)}</summary>
+      <dl className={styles.facts}>
+        {PROFILE_FIELDS.map((field) => {
+          const value = profile[field]
+          return value === undefined ? null : (
+            <div key={field}>
+              <dt>{copy.detail.profileFields[field]}</dt>
+              <dd>{value}</dd>
+            </div>
+          )
+        })}
+      </dl>
+      <p className={styles.ref}>{copy.detail.source(profile.sourceRef)}</p>
+    </details>
+  )
+}
+
+function UnlinkedNames({ names }: { readonly names: readonly UnlinkedNameDto[] }) {
+  const titleId = useId()
+  if (names.length === 0) {
+    return null
+  }
+  return (
+    <section aria-labelledby={titleId} className={styles.card}>
+      <h2 id={titleId} className={styles.sectionTitle}>
+        {copy.unlinked.title}
+      </h2>
+      <p className={styles.note}>{copy.unlinked.description}</p>
+      <div className={styles.tableWrap}>
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th scope="col">{copy.unlinked.nameColumn}</th>
+              <th scope="col">{copy.unlinked.pricesColumn}</th>
+              <th scope="col">{copy.unlinked.optionsColumn}</th>
+              <th scope="col">{copy.unlinked.noteColumn}</th>
+              <th scope="col">{copy.unlinked.refsColumn}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {names.map((name) => (
+              <tr key={name.name}>
+                <th scope="row">{name.name}</th>
+                <td className={styles.unit}>
+                  {name.tokenPrices.length === 0
+                    ? copy.unlinked.none
+                    : name.tokenPrices.map((price, index) => (
+                        <span key={index} className={styles.line}>
+                          {copy.unlinked.price(
+                            copy.price.sources[price.source],
+                            tokenPriceText(price),
+                          )}
+                        </span>
+                      ))}
+                </td>
+                <td className={styles.unit}>
+                  {name.options.length === 0
+                    ? copy.unlinked.none
+                    : name.options.map(({ name: optionName }) => optionName).join(', ')}
+                </td>
+                <td className={styles.text}>{name.note ?? copy.unlinked.none}</td>
+                <td className={styles.ref}>{name.sourceRefs.join(', ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )
+}

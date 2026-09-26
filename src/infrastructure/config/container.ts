@@ -8,6 +8,7 @@ import { CreateDefaultScenario } from '@/application/use-cases/create-default-sc
 import { DeleteScenario } from '@/application/use-cases/delete-scenario'
 import { ExportResultCsv } from '@/application/use-cases/export-result-csv'
 import { ImportThroughputMeasurements } from '@/application/use-cases/import-throughput-measurements'
+import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import { ListScenarios } from '@/application/use-cases/list-scenarios'
 import { LoadScenario } from '@/application/use-cases/load-scenario'
 import { RunOptimizationExperiments } from '@/application/use-cases/run-optimization-experiments'
@@ -22,6 +23,7 @@ import {
 } from '@/infrastructure/persistence/local-storage-scenario-repository'
 import { UrlShareStateCodec } from '@/infrastructure/persistence/url-share-state-codec'
 import { CryptoIdGenerator, SystemClock } from '@/infrastructure/system/system-services'
+import { JsonModelCatalogRepository } from '@/infrastructure/reference-data/json-model-catalog-repository'
 import { JsonReferenceDataRepository } from '@/infrastructure/reference-data/json-reference-data-repository'
 import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
 
@@ -40,6 +42,7 @@ export interface Container {
   readonly deleteScenario: DeleteScenario
   readonly exportResultCsv: ExportResultCsv
   readonly importThroughputMeasurements: ImportThroughputMeasurements
+  readonly listModelCatalog: ListModelCatalog
   readonly shareStateCodec: ShareStateCodec
   readonly scenarioRepository: ScenarioRepository
 }
@@ -51,13 +54,20 @@ export interface ContainerOptions {
 
 /**
  * 의존성을 조립한다(composition root). 저장소에 포함한 기준정보 릴리스를 생성할 때 한 번 검증하므로,
- * 릴리스 파일이 규칙을 위반하면 앱 시작 시점에 REFERENCE_DATA_INVALID 오류로 드러난다.
+ * 릴리스 파일이 규칙을 위반하면 앱 시작 시점에 REFERENCE_DATA_INVALID 오류로 드러난다. 반면 모델 목록은 계산에
+ * 사용하지 않으므로, 모델 목록 JSON은 목록을 처음 조회할 때 따로 불러와 검증한다.
  */
 export function createContainer(options: ContainerOptions = {}): Container {
   const referenceData = new JsonReferenceDataRepository(
     [workbookRelease],
     workbookRelease.releaseId,
   )
+  const catalogs = new JsonModelCatalogRepository({
+    [workbookRelease.releaseId]: () =>
+      import('@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json').then(
+        (module) => module.default,
+      ),
+  })
   const dependencies = { referenceData, hasher: new Sha256Hasher() }
   const scenarios = new LocalStorageScenarioRepository(
     options.storage ?? (() => globalThis.localStorage),
@@ -84,6 +94,7 @@ export function createContainer(options: ContainerOptions = {}): Container {
       referenceData,
       parser: new ThroughputCsvParser(),
     }),
+    listModelCatalog: new ListModelCatalog({ referenceData, catalogs }),
     shareStateCodec: new UrlShareStateCodec(),
     scenarioRepository: scenarios,
   })
