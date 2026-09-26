@@ -34,8 +34,18 @@ type LibraryState =
   | { readonly status: 'ready'; readonly library: ScenarioLibraryDto }
   | { readonly status: 'error'; readonly code: string }
 
-/** 저장소 작업을 실행한다. 이전 작업이 끝나기 전에 요청한 작업은 실행하지 않는다. */
-type Run = (action: () => Promise<void>) => Promise<void>
+/**
+ * 저장소 작업을 실행한다. 이전 작업이 끝나기 전에 요청한 작업은 실행하지 않는다. 작업이 예상하지 못한 예외로 끝나면
+ * fail로 일반 실패 문구를 전달한다.
+ */
+type Run = (action: () => Promise<void>, fail: (text: string) => void) => Promise<void>
+
+/** 마지막으로 저장에 성공한 항목의 ID, 이름, 저장한 시나리오다. */
+interface LastSaved {
+  readonly id: string
+  readonly name: string
+  readonly scenario: ScenarioInput
+}
 
 interface ScenarioLibraryProps {
   /** 저장할 현재 시나리오다. 없으면 저장 양식을 표시하지 않고 불러오기만 제공한다. */
@@ -52,6 +62,7 @@ interface ScenarioLibraryProps {
 /**
  * 현재 시나리오에 이름을 붙여 저장하고, 저장한 시나리오를 불러오거나 삭제하는 창이다. 같은 이름으로 저장하면 바꿀지
  * 묻고, 삭제는 확인을 받은 뒤 실행한다. 저장소 작업은 하나씩 실행하므로, 작업이 끝나기 전에 누른 버튼은 무시한다.
+ * 또한 저장한 뒤 같은 이름과 같은 시나리오로 다시 저장하면(예를 들어 '저장' 더블 클릭) 저장소를 호출하지 않는다.
  */
 export function ScenarioLibrary({
   scenario,
@@ -65,8 +76,18 @@ export function ScenarioLibrary({
   const listTitleId = useId()
   const listHeading = useRef<HTMLHeadingElement>(null)
   const busy = useRef(false)
+  // 창을 닫은 뒤 끝난 불러오기는 현재 시나리오를 바꾸지 않는다.
+  const open = useRef(true)
   const [library, setLibrary] = useState<LibraryState>({ status: 'loading' })
   const [listMessage, setListMessage] = useState('')
+  const [lastSaved, setLastSaved] = useState<LastSaved>()
+
+  useEffect(() => {
+    open.current = true
+    return () => {
+      open.current = false
+    }
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -80,23 +101,38 @@ export function ScenarioLibrary({
     }
   }, [services])
 
-  const refresh = async () => setLibrary(libraryStateOf(await services.listScenarios()))
+  // 목록을 다시 읽고, 마지막으로 저장한 항목이 목록에 없으면(삭제한 경우) 기억을 지운다.
+  const refresh = async () => {
+    const next = libraryStateOf(await services.listScenarios())
+    setLibrary(next)
+    if (next.status === 'ready') {
+      setLastSaved((current) =>
+        current !== undefined && next.library.entries.some(({ id }) => id === current.id)
+          ? current
+          : undefined,
+      )
+    }
+  }
 
-  const run = useCallback<Run>(async (action) => {
+  const run = useCallback<Run>(async (action, fail) => {
     if (busy.current) {
       return
     }
     busy.current = true
     try {
       await action()
+    } catch {
+      // 유스케이스는 예상한 실패를 결과로 돌려준다. 예외는 실행 환경의 문제이므로 일반 실패 문구로 알린다.
+      fail(COPY.scenarioLibrary.unexpected)
     } finally {
       busy.current = false
     }
   }, [])
 
-  const saved = (summary: SavedScenarioSummaryDto) => {
+  const saved = async (summary: SavedScenarioSummaryDto, savedScenario: ScenarioInput) => {
+    setLastSaved({ id: summary.id, name: summary.name, scenario: savedScenario })
     onSaved(summary)
-    void refresh()
+    await refresh()
   }
 
   const load = (entry: SavedScenarioSummaryDto) =>
@@ -104,14 +140,18 @@ export function ScenarioLibrary({
       setListMessage('')
       const result = await services.loadScenario(entry.id)
       if (result.ok) {
-        onLoaded(result.value)
+        if (open.current) {
+          onLoaded(result.value)
+        }
         return
       }
       setListMessage(loadFailureText(result.error))
       if (result.error.code === 'SCENARIO_NOT_FOUND') {
         await refresh()
+        // 불러오려던 항목의 버튼이 사라지므로 목록 제목으로 초점을 옮긴다.
+        listHeading.current?.focus()
       }
-    })
+    }, setListMessage)
 
   const remove = (entry: SavedScenarioSummaryDto) =>
     run(async () => {
@@ -125,7 +165,7 @@ export function ScenarioLibrary({
       await refresh()
       // 삭제한 항목의 버튼이 사라지므로 목록 제목으로 초점을 옮긴다.
       listHeading.current?.focus()
-    })
+    }, setListMessage)
 
   return (
     <SideDrawer title={copy.title} onClose={onClose}>
@@ -137,6 +177,7 @@ export function ScenarioLibrary({
           scenario={scenario}
           services={services}
           initialName={initialName}
+          lastSaved={lastSaved}
           run={run}
           onSaved={saved}
         />
@@ -164,15 +205,24 @@ interface SaveSectionProps {
   readonly scenario: ScenarioInput
   readonly services: ScenarioLibraryServices
   readonly initialName: string
+  /** 마지막으로 저장한 항목이다. 목록에서 삭제하면 없다. */
+  readonly lastSaved: LastSaved | undefined
   readonly run: Run
-  readonly onSaved: (summary: SavedScenarioSummaryDto) => void
+  readonly onSaved: (summary: SavedScenarioSummaryDto, scenario: ScenarioInput) => Promise<void>
 }
 
 /**
  * 현재 시나리오의 저장 양식이다. 이름 오류는 입력 칸에 연결하고, 같은 이름이 있으면 바꿔 저장할지 묻는다. 묻는 동안
  * 초점은 옮기지 않으므로, 이름을 고치거나 다음 버튼으로 이동해 결정할 수 있다.
  */
-function SaveSection({ scenario, services, initialName, run, onSaved }: SaveSectionProps) {
+function SaveSection({
+  scenario,
+  services,
+  initialName,
+  lastSaved,
+  run,
+  onSaved,
+}: SaveSectionProps) {
   const copy = COPY.scenarioLibrary
   const id = useId()
   const input = useRef<HTMLInputElement>(null)
@@ -183,12 +233,20 @@ function SaveSection({ scenario, services, initialName, run, onSaved }: SaveSect
 
   const save = (overwrite: boolean) =>
     run(async () => {
+      // 방금 저장한 이름과 시나리오를 다시 저장하면 같은 이름 안내 대신 저장했다는 알림을 유지한다.
+      if (!overwrite && lastSaved?.name === name.trim() && lastSaved.scenario === scenario) {
+        return
+      }
       setMessage('')
       const result = await services.saveScenario({ name, scenario, overwrite })
       if (result.ok) {
         setTakenName(undefined)
         setMessage(overwrite ? copy.overwritten(result.value.name) : copy.saved(result.value.name))
-        onSaved(result.value)
+        if (overwrite) {
+          // 초점을 가진 '바꿔 저장' 버튼이 사라지므로 이름 칸으로 초점을 옮긴다.
+          input.current?.focus()
+        }
+        await onSaved(result.value, scenario)
         return
       }
       const { code, issues } = result.error
@@ -207,7 +265,7 @@ function SaveSection({ scenario, services, initialName, run, onSaved }: SaveSect
         return
       }
       setMessage(saveFailureText(result.error))
-    })
+    }, setMessage)
 
   const cancelOverwrite = () => {
     setTakenName(undefined)
@@ -251,7 +309,7 @@ function SaveSection({ scenario, services, initialName, run, onSaved }: SaveSect
           </button>
         </div>
         {nameError === undefined ? null : (
-          <p id={`${id}-error`} className={styles.error}>
+          <p id={`${id}-error`} role="alert" className={styles.error}>
             {nameError}
           </p>
         )}

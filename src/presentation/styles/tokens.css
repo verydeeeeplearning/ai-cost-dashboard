@@ -31,6 +31,11 @@
   /* 공통 틀과 격자 크기다. 1920×1080을 기준으로 정하고 좁은 화면에서 줄인다. */
   --nav-width: 208px;
   --bar-height: 56px;
+  /*
+   * 문맥 막대의 실제 높이다. 막대는 화면 폭과 표시 항목에 따라 여러 줄이 되므로, 문맥 막대가 측정한 높이로 바꾼다
+   * (use-bar-offset.ts). 막대 아래에 고정하는 영역은 이 값을 사용한다.
+   */
+  --bar-offset: var(--bar-height);
   --page-gutter: 32px;
   --grid-gap: 20px;
   --card-radius: 12px;

@@ -39,8 +39,8 @@ function renderLibrary(options: RenderOptions = {}) {
     onLoaded: vi.fn(),
     onClose: vi.fn(),
   }
-  render(<ScenarioLibrary {...props} />)
-  return { repository, ...props }
+  const view = render(<ScenarioLibrary {...props} />)
+  return { repository, unmount: view.unmount, ...props }
 }
 
 /** 두 항목이 있는 저장소다. B안이 최근에 저장한 항목이다. */
@@ -200,6 +200,8 @@ describe('ScenarioLibrary 저장', () => {
     // Assert
     await waitFor(() => expect(nameInput()).toHaveAttribute('aria-invalid', 'true'))
     expect(nameInput()).toHaveAccessibleDescription('시나리오 이름을 입력한다.')
+    // 이름 칸에서 Enter로 저장하면 초점이 옮겨지지 않으므로, 오류 문구를 알림으로도 전달한다.
+    expect(screen.getByRole('alert')).toHaveTextContent('시나리오 이름을 입력한다.')
     expect(repository.entries.size).toBe(0)
     await user.type(nameInput(), 'A')
     expect(nameInput()).toHaveAttribute('aria-invalid', 'false')
@@ -248,6 +250,8 @@ describe('ScenarioLibrary 저장', () => {
       await within(dialog()).findByText("'A안' 시나리오를 현재 시나리오로 바꿨다."),
     ).toBeVisible()
     expect(screen.queryByRole('alert')).toBeNull()
+    // 초점을 가진 '바꿔 저장' 버튼이 사라지므로 이름 칸으로 초점을 옮긴다.
+    expect(nameInput()).toHaveFocus()
     expect(repository.entries.size).toBe(2)
     expect(repository.entries.get('plan-a')?.scenario).toEqual(scenario)
     expect(onSaved).toHaveBeenCalledWith({
@@ -304,6 +308,57 @@ describe('ScenarioLibrary 저장', () => {
     // Assert
     expect(await within(dialog()).findByText("'예산 검토안' 시나리오를 저장했다.")).toBeVisible()
     expect(saveScenario).toHaveBeenCalledOnce()
+  })
+
+  it('저장한 뒤 같은 이름과 같은 시나리오로 다시 저장하면 저장소를 다시 호출하지 않고 저장했다는 알림을 유지한다', async () => {
+    // Arrange: 사람이 '저장'을 더블 클릭하면 첫 저장이 끝난 뒤 두 번째 누름이 도착한다.
+    const repository = new FakeScenarioRepository()
+    const services = libraryServices(repository)
+    const saveScenario = vi.fn(services.saveScenario)
+    renderLibrary({ services: { ...services, saveScenario } })
+    const user = userEvent.setup()
+    await user.type(nameInput(), ' 예산 검토안')
+    await user.click(saveButton())
+    await within(dialog()).findByText("'예산 검토안' 시나리오를 저장했다.")
+
+    // Act
+    await user.click(saveButton())
+
+    // Assert
+    expect(within(dialog()).getByText("'예산 검토안' 시나리오를 저장했다.")).toBeVisible()
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(saveScenario).toHaveBeenCalledOnce()
+    expect(repository.entries.size).toBe(1)
+  })
+
+  it('저장한 항목을 삭제하거나 이름을 고치면 같은 시나리오도 다시 저장한다', async () => {
+    // Arrange
+    const repository = new FakeScenarioRepository()
+    const services = libraryServices(repository)
+    const saveScenario = vi.fn(services.saveScenario)
+    renderLibrary({ services: { ...services, saveScenario } })
+    const user = userEvent.setup()
+    await user.type(nameInput(), '예산 검토안')
+    await user.click(saveButton())
+    const row = await entry('예산 검토안')
+    await user.click(within(row).getByRole('button', { name: '삭제' }))
+    await user.click(within(row).getByRole('button', { name: '삭제 확인' }))
+    await within(dialog()).findByText("'예산 검토안' 시나리오를 삭제했다.")
+
+    // Act: 삭제한 뒤 저장
+    await user.click(saveButton())
+
+    // Assert
+    expect(await entry('예산 검토안')).toBeVisible()
+    expect(saveScenario).toHaveBeenCalledTimes(2)
+
+    // Act: 이름을 고친 뒤 저장
+    await user.type(nameInput(), ' 2')
+    await user.click(saveButton())
+
+    // Assert
+    expect(await entry('예산 검토안 2')).toBeVisible()
+    expect(saveScenario).toHaveBeenCalledTimes(3)
   })
 
   it('현재 시나리오가 없으면 저장 양식 없이 저장한 시나리오를 불러올 수 있다', async () => {
@@ -394,6 +449,8 @@ describe('ScenarioLibrary 불러오기와 삭제', () => {
       ),
     ).toBeVisible()
     await waitFor(async () => expect(await entries()).toHaveLength(1))
+    // 초점을 가진 '불러오기' 버튼이 사라지므로 삭제 경로처럼 목록 제목으로 초점을 옮긴다.
+    expect(screen.getByRole('heading', { name: '저장한 시나리오' })).toHaveFocus()
   })
 
   it('삭제를 누르면 확인을 받은 뒤 삭제하고, 목록 제목으로 초점을 옮긴다', async () => {
@@ -491,6 +548,81 @@ describe('ScenarioLibrary 실패 안내', () => {
     // Assert
     expect(await within(dialog()).findByText(text)).toBeVisible()
     expect(await entries()).toHaveLength(2)
+  })
+
+  it('저장이 예상하지 못한 예외로 끝나면 실패를 알리고, 다음 저장을 실행한다', async () => {
+    // Arrange: 예를 들어 보안 컨텍스트가 아닌 주소에서 ID를 만들지 못한 경우다.
+    const repository = new FakeScenarioRepository()
+    const services = libraryServices(repository)
+    const saveScenario = vi
+      .fn(services.saveScenario)
+      .mockRejectedValueOnce(new TypeError('crypto.randomUUID is not a function'))
+    renderLibrary({ services: { ...services, saveScenario } })
+    const user = userEvent.setup()
+    await user.type(nameInput(), '예산 검토안')
+
+    // Act
+    await user.click(saveButton())
+
+    // Assert
+    expect(
+      await within(dialog()).findByText(
+        '작업을 완료하지 못했다. 페이지를 새로 고친 뒤 다시 시도한다.',
+      ),
+    ).toHaveAttribute('role', 'status')
+
+    // Act: 다시 저장
+    await user.click(saveButton())
+
+    // Assert
+    expect(await within(dialog()).findByText("'예산 검토안' 시나리오를 저장했다.")).toBeVisible()
+    expect(repository.entries.size).toBe(1)
+  })
+
+  it('불러오기가 예상하지 못한 예외로 끝나면 실패를 알리고 시나리오를 전달하지 않는다', async () => {
+    // Arrange
+    const repository = twoEntries()
+    const { onLoaded } = renderLibrary({
+      services: {
+        ...libraryServices(repository),
+        loadScenario: () => Promise.reject(new Error('예상하지 못한 예외')),
+      },
+    })
+
+    // Act
+    await userEvent.click(within(await entry('A안')).getByRole('button', { name: '불러오기' }))
+
+    // Assert
+    expect(
+      await within(dialog()).findByText(
+        '작업을 완료하지 못했다. 페이지를 새로 고친 뒤 다시 시도한다.',
+      ),
+    ).toBeVisible()
+    expect(onLoaded).not.toHaveBeenCalled()
+  })
+
+  it('불러오기가 끝나기 전에 창을 닫으면 불러온 시나리오를 전달하지 않는다', async () => {
+    // Arrange
+    const repository = twoEntries()
+    const services = libraryServices(repository)
+    let finish: () => void = () => undefined
+    const loadScenario = vi.fn(async (id: string) => {
+      await new Promise<void>((resolve) => {
+        finish = resolve
+      })
+      return services.loadScenario(id)
+    })
+    const { onLoaded, unmount } = renderLibrary({ services: { ...services, loadScenario } })
+    await userEvent.click(within(await entry('A안')).getByRole('button', { name: '불러오기' }))
+
+    // Act
+    unmount()
+    finish()
+
+    // Assert
+    await waitFor(() => expect(loadScenario).toHaveBeenCalledOnce())
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    expect(onLoaded).not.toHaveBeenCalled()
   })
 
   it('다른 곳에서 이미 삭제한 시나리오를 삭제하면 사유를 알리고 목록을 다시 표시한다', async () => {

@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -54,8 +54,8 @@ function renderBar(
   const download = vi.fn()
   const buildShareUrl = vi.fn(() => 'https://example.test/?s=shared')
   const props = { state, services: services(), buildShareUrl, download, ...overrides }
-  render(<ContextBar {...props} />)
-  return { download, buildShareUrl, services: props.services }
+  const view = render(<ContextBar {...props} />)
+  return { download, buildShareUrl, services: props.services, unmount: view.unmount }
 }
 
 const bar = () => screen.getByRole('banner', { name: '시나리오 정보' })
@@ -228,6 +228,79 @@ describe('ContextBar', () => {
       '공유 링크를 만들 수 없다. 입력 값의 길이를 확인한다.',
     )
     expect(screen.queryByRole('textbox', { name: '공유 링크' })).not.toBeInTheDocument()
+  })
+
+  it('작업 알림은 막대 아래 화면을 가리므로 8초 동안 표시한 뒤 지운다', () => {
+    vi.useFakeTimers()
+    try {
+      // Arrange
+      renderBar(ready(), {
+        buildShareUrl: () => {
+          throw new Error('too long')
+        },
+      })
+      const status = screen.getByRole('status', { name: '작업 상태' })
+
+      // Act
+      fireEvent.click(screen.getByRole('button', { name: '공유 링크 만들기' }))
+      act(() => {
+        vi.advanceTimersByTime(7999)
+      })
+
+      // Assert
+      expect(status).toHaveTextContent('공유 링크를 만들 수 없다. 입력 값의 길이를 확인한다.')
+
+      // Act
+      act(() => {
+        vi.advanceTimersByTime(1)
+      })
+
+      // Assert
+      expect(status).toBeEmptyDOMElement()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('문맥 막대의 실제 높이를 문서의 --bar-offset 변수로 기록하고, 높이가 바뀌면 다시 기록한다', () => {
+    // Arrange: 막대는 화면 폭과 표시 항목에 따라 여러 줄이 되므로, 막대 아래에 고정하는 영역은 실제 높이를 사용한다.
+    const notify: (() => void)[] = []
+    class FakeResizeObserver {
+      constructor(callback: () => void) {
+        notify.push(callback)
+      }
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal('ResizeObserver', FakeResizeObserver)
+    let height = 70.4
+    const rect = vi
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(() => DOMRect.fromRect({ width: 1920, height }))
+    const offset = () => document.documentElement.style.getPropertyValue('--bar-offset')
+    try {
+      // Act
+      const { unmount } = renderBar()
+
+      // Assert
+      expect(offset()).toBe('71px')
+
+      // Act
+      height = 95
+      act(() => notify.forEach((callback) => callback()))
+
+      // Assert
+      expect(offset()).toBe('95px')
+
+      // Act
+      unmount()
+
+      // Assert
+      expect(offset()).toBe('')
+    } finally {
+      rect.mockRestore()
+      vi.unstubAllGlobals()
+    }
   })
 
   it('현재 시나리오의 CSV 파일을 내려받는다', async () => {

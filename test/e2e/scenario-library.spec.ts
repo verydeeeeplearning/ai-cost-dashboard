@@ -53,13 +53,23 @@ test.describe('시나리오 저장·불러오기', () => {
     await expect(total).toHaveText('$1.71M')
   })
 
-  test('같은 이름으로 저장하면 바꿀지 묻고, 삭제한 시나리오는 새로 고친 뒤에도 목록에 없다', async ({
+  test('저장을 더블 클릭하면 한 번 저장하고, 시나리오를 바꾼 뒤 같은 이름으로 저장하면 바꿀지 묻고, 삭제한 시나리오는 새로 고친 뒤에도 목록에 없다', async ({
     page,
   }) => {
     await page.goto('/')
     await expect(bar(page).getByRole('button', { name: 'CSV 내보내기' })).toBeVisible()
-    await saveAs(page, '검토안')
+    await openLibrary(page)
+    await library(page).getByRole('textbox', { name: '시나리오 이름' }).fill('검토안')
 
+    await library(page).getByRole('button', { name: '저장', exact: true }).dblclick()
+
+    await expect(library(page).getByText("'검토안' 시나리오를 저장했다.")).toBeVisible()
+    await expect(library(page).getByRole('alert')).toHaveCount(0)
+    await expect(library(page).getByRole('listitem')).toHaveCount(1)
+
+    await library(page).getByRole('button', { name: '닫기' }).click()
+    await bar(page).getByRole('combobox', { name: '표시 통화' }).selectOption('KRW')
+    await openLibrary(page)
     await library(page).getByRole('button', { name: '저장', exact: true }).click()
     await expect(library(page).getByRole('alert')).toHaveText(
       "'검토안' 이름의 시나리오가 이미 있다. 저장한 시나리오를 현재 시나리오로 바꿀 수 있다.",

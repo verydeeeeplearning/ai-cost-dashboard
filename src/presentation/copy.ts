@@ -650,6 +650,7 @@ export const COPY = {
     loadInvalid: (code: string) =>
       `지금의 기준정보나 계산 규칙으로 계산할 수 없는 시나리오라 불러오지 않았다(${code}).`,
     loaded: (name: string) => `'${name}' 시나리오를 불러왔다.`,
+    unexpected: '작업을 완료하지 못했다. 페이지를 새로 고친 뒤 다시 시도한다.',
   },
   statement: {
     status: {

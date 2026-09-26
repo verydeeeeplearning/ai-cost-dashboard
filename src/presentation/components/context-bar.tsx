@@ -18,6 +18,7 @@ import { withDisplayCurrency, withScenarioField } from '@/presentation/view-mode
 import styles from './context-bar.module.css'
 import { downloadFile } from './download-file'
 import { ScenarioLibrary, type ScenarioLibraryConnection } from './scenario-library'
+import { useBarOffset } from './use-bar-offset'
 
 /** 환율 입력 형식이다. 0보다 큰 10진 숫자이고, 소수점 이하는 12자리까지다. */
 const RATE_PATTERN = /^\d+(\.\d{1,12})?$/
@@ -66,6 +67,8 @@ export function ContextBar({
   const scenario = state.status === 'ready' ? state.scenario : undefined
   const [calculated, setCalculated] = useState<Calculated>()
   const [lastOverview, setLastOverview] = useState<ScenarioOverviewDto>()
+  const barRef = useRef<HTMLElement>(null)
+  useBarOffset(barRef)
 
   useEffect(() => {
     if (scenario === undefined) {
@@ -90,7 +93,7 @@ export function ContextBar({
   const ready = state.status === 'ready' ? state : undefined
   const showActions = ready !== undefined || (state.status === 'error' && library !== undefined)
   return (
-    <header aria-label={copy.label} className={styles.bar}>
+    <header ref={barRef} aria-label={copy.label} className={styles.bar}>
       {ready === undefined ? (
         <p className={styles.placeholder}>
           {state.status === 'loading' ? copy.loading : copy.unavailable}
@@ -449,6 +452,9 @@ function isExchangeRate(text: string): boolean {
   return text.length <= MAX_DECIMAL_TEXT_LENGTH && RATE_PATTERN.test(text) && Number(text) > 0
 }
 
+/** 작업 알림을 화면에 표시하는 시간이다. 알림은 막대 아래 화면을 가리므로 이 시간이 지나면 지운다. */
+const NOTICE_DURATION_MS = 8000
+
 interface BarActionsProps {
   /** 현재 시나리오다. 없으면 공유 링크와 CSV 내보내기를 표시하지 않는다. */
   readonly ready: ReadyScenario | undefined
@@ -459,8 +465,8 @@ interface BarActionsProps {
 }
 
 /**
- * 문맥 막대의 버튼 영역이다. 작업 결과는 한 알림 영역에 표시한다. 시나리오 저장 창의 이름 칸에는 마지막으로 저장하거나
- * 불러온 이름을 채운다.
+ * 문맥 막대의 버튼 영역이다. 작업 결과는 한 알림 영역에 표시하고, 8초 뒤 지운다. 알림과 공유 링크 창은 막대 아래에 겹쳐
+ * 표시하므로 막대 높이를 바꾸지 않는다. 시나리오 저장 창의 이름 칸에는 마지막으로 저장하거나 불러온 이름을 채운다.
  */
 function BarActions({ ready, services, buildShareUrl, download, library }: BarActionsProps) {
   const copy = COPY.contextBar
@@ -470,6 +476,15 @@ function BarActions({ ready, services, buildShareUrl, download, library }: BarAc
   const [libraryName, setLibraryName] = useState('')
   const shareButton = useRef<HTMLButtonElement>(null)
   const closeLibrary = useCallback(() => setLibraryOpen(false), [])
+
+  // 알림을 계속 두면 막대 아래 화면을 가리고, 예를 들어 불러온 뒤 시나리오를 고쳐도 불러왔다는 알림이 남는다.
+  useEffect(() => {
+    if (message === '') {
+      return undefined
+    }
+    const timer = window.setTimeout(() => setMessage(''), NOTICE_DURATION_MS)
+    return () => window.clearTimeout(timer)
+  }, [message])
 
   const share = async (scenario: ScenarioInput, view: ScenarioView) => {
     let url: string
@@ -517,9 +532,6 @@ function BarActions({ ready, services, buildShareUrl, download, library }: BarAc
 
   return (
     <div className={styles.actions} onKeyDown={onKeyDown}>
-      <p role="status" aria-label={copy.actionStatus} className={styles.message}>
-        {message}
-      </p>
       {library === undefined ? null : (
         <button
           type="button"
@@ -566,27 +578,32 @@ function BarActions({ ready, services, buildShareUrl, download, library }: BarAc
           onClose={closeLibrary}
         />
       )}
-      {shareUrl === undefined ? null : (
-        <div className={styles.sharePanel}>
-          <label className={styles.shareLabel}>
-            <span>{copy.shareLabel}</span>
-            <input
-              readOnly
-              value={shareUrl}
-              className={styles.shareInput}
-              onFocus={(event) => event.target.select()}
-            />
-          </label>
-          <button
-            type="button"
-            className={styles.close}
-            aria-label={copy.closeShare}
-            onClick={closeShare}
-          >
-            {copy.close}
-          </button>
-        </div>
-      )}
+      <div className={styles.overlay}>
+        <p role="status" aria-label={copy.actionStatus} className={styles.message}>
+          {message}
+        </p>
+        {shareUrl === undefined ? null : (
+          <div className={styles.sharePanel}>
+            <label className={styles.shareLabel}>
+              <span>{copy.shareLabel}</span>
+              <input
+                readOnly
+                value={shareUrl}
+                className={styles.shareInput}
+                onFocus={(event) => event.target.select()}
+              />
+            </label>
+            <button
+              type="button"
+              className={styles.close}
+              aria-label={copy.closeShare}
+              onClick={closeShare}
+            >
+              {copy.close}
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   )
 }

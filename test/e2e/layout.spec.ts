@@ -845,4 +845,153 @@ test.describe('시나리오 저장·불러오기 배치', () => {
       await expect(dialog.getByRole('heading', { name: '저장한 시나리오' })).toBeInViewport()
     })
   }
+
+  test('1920×1080에서 저장한 시나리오를 불러와 작업 알림을 표시해도 문맥 막대는 한 줄이고, 알림은 막대 아래에 겹쳐 표시한다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await page.goto('/')
+    const bar = page.getByRole('banner', { name: '시나리오 정보' })
+    await expect(bar).not.toContainText('계산하는 중')
+
+    await saveAndLoad(page, '검토안')
+
+    const status = bar.getByRole('status', { name: '작업 상태' })
+    await expect(status).toHaveText("'검토안' 시나리오를 불러왔다.")
+    const [barBox, statusBox] = await Promise.all([bar.boundingBox(), status.boundingBox()])
+    // 막대의 최소 높이는 56px이고, 아래 테두리 1px을 허용한다.
+    expect(barBox?.height ?? Number.NaN).toBeLessThanOrEqual(57)
+    expect(statusBox?.y ?? Number.NaN).toBeGreaterThanOrEqual(
+      (barBox?.y ?? Number.NaN) + (barBox?.height ?? Number.NaN),
+    )
+  })
+
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 1366, height: 768 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 공유 링크를 만들고 시나리오를 불러온 뒤에도 실험 효과를 문맥 막대 아래에 고정한다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/experiments')
+      const bar = page.getByRole('banner', { name: '시나리오 정보' })
+      await bar.getByRole('button', { name: '공유 링크 만들기' }).click()
+      await expect(bar.getByRole('status', { name: '작업 상태' })).not.toBeEmpty()
+      await page.keyboard.press('Escape')
+      await saveAndLoad(page, '실험 검토안')
+      await expect(bar.getByRole('status', { name: '작업 상태' })).toHaveText(
+        "'실험 검토안' 시나리오를 불러왔다.",
+      )
+
+      const gap = await stickyEffectsGap(page)
+
+      // 고정 위치는 막대의 실제 높이 + 24px이다.
+      expect(gap).toBeGreaterThanOrEqual(0)
+      expect(gap).toBeLessThanOrEqual(32)
+    })
+  }
+
+  test('1440×900에서 문맥 막대가 높아지면 실험 효과의 고정 위치도 막대의 실제 높이를 따른다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/experiments')
+    const bar = page.getByRole('banner', { name: '시나리오 정보' })
+    await expect(bar).not.toContainText('계산하는 중')
+    // 예를 들어 브라우저 확대나 긴 기준정보 이름으로 막대가 여러 줄이 된 경우를 막대의 아래 여백으로 재현한다.
+    await bar.evaluate((node) => {
+      node.style.paddingBottom = '48px'
+    })
+    await expect
+      .poll(() => bar.evaluate((node) => node.getBoundingClientRect().height))
+      .toBeGreaterThan(100)
+
+    const gap = await stickyEffectsGap(page)
+
+    expect(gap).toBeGreaterThanOrEqual(0)
+    expect(gap).toBeLessThanOrEqual(32)
+  })
+
+  test('390×844에서 공백 없는 100자 이름으로 저장, 같은 이름 안내, 삭제 확인, 불러오기를 해도 가로 넘침이 없다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+    const name = 'A'.repeat(100)
+    const bar = page.getByRole('banner', { name: '시나리오 정보' })
+    const dialog = page.getByRole('dialog', { name: '시나리오 저장·불러오기' })
+    const overflow = () =>
+      dialog.evaluate((node) => ({
+        drawer: node.scrollWidth - node.clientWidth,
+        page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      }))
+    await bar.getByRole('button', { name: '저장·불러오기' }).click()
+    await dialog.getByRole('textbox', { name: '시나리오 이름' }).fill(name)
+    await dialog.getByRole('button', { name: '저장', exact: true }).click()
+    await expect(dialog.getByText(`'${name}' 시나리오를 저장했다.`)).toBeVisible()
+    expect(await overflow()).toEqual({ drawer: 0, page: 0 })
+
+    // 창을 다시 열면 이름 칸에 마지막으로 저장한 이름을 채우므로, 저장하면 같은 이름 안내를 표시한다.
+    await dialog.getByRole('button', { name: '닫기' }).click()
+    await bar.getByRole('button', { name: '저장·불러오기' }).click()
+    await dialog.getByRole('button', { name: '저장', exact: true }).click()
+    await expect(dialog.getByRole('alert')).toContainText('이름의 시나리오가 이미 있다.')
+    expect(await overflow()).toEqual({ drawer: 0, page: 0 })
+    await dialog.getByRole('button', { name: '취소' }).click()
+
+    const entry = dialog.getByRole('listitem').filter({ hasText: name })
+    await entry.getByRole('button', { name: '삭제' }).click()
+    await expect(entry.getByRole('alert')).toContainText('시나리오를 삭제한다.')
+    expect(await overflow()).toEqual({ drawer: 0, page: 0 })
+    await entry.getByRole('button', { name: '취소' }).click()
+
+    await entry.getByRole('button', { name: '불러오기' }).click()
+    await expect(dialog).toBeHidden()
+    const status = bar.getByRole('status', { name: '작업 상태' })
+    await expect(status).toHaveText(`'${name}' 시나리오를 불러왔다.`)
+    const metrics = await status.evaluate((node) => ({
+      right: node.getBoundingClientRect().right,
+      clientWidth: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+    }))
+    expect(metrics.right).toBeLessThanOrEqual(metrics.clientWidth)
+    expect(metrics.scrollWidth).toBe(metrics.clientWidth)
+  })
 })
+
+/** 저장·불러오기 창에서 현재 시나리오를 이름을 붙여 저장한 뒤 같은 항목을 불러온다. */
+async function saveAndLoad(page: Page, name: string) {
+  const bar = page.getByRole('banner', { name: '시나리오 정보' })
+  const dialog = page.getByRole('dialog', { name: '시나리오 저장·불러오기' })
+  await bar.getByRole('button', { name: '저장·불러오기' }).click()
+  await dialog.getByRole('textbox', { name: '시나리오 이름' }).fill(name)
+  await dialog.getByRole('button', { name: '저장', exact: true }).click()
+  await expect(dialog.getByText(`'${name}' 시나리오를 저장했다.`)).toBeVisible()
+  await dialog
+    .getByRole('listitem')
+    .filter({ hasText: name })
+    .getByRole('button', { name: '불러오기' })
+    .click()
+  await expect(dialog).toBeHidden()
+}
+
+/**
+ * 실험 5개를 켜고 실험 설정을 내려 본 뒤, 문맥 막대 아래 끝과 고정된 실험 효과 영역 위 끝의 간격을 잰다. 음수이면
+ * 실험 효과 영역이 막대에 가려진다.
+ */
+async function stickyEffectsGap(page: Page): Promise<number> {
+  const settings = page.getByRole('region', { name: '실험 설정' })
+  for (const name of ['모델 구성', '컨텍스트 조정', '캐시 사용', '배치 처리', '약정 조건']) {
+    await settings.getByRole('checkbox', { name: `${name} 실험 켜기` }).check()
+  }
+  const effects = page.locator('[data-area="effects"]')
+  await expect(effects).toHaveCSS('position', 'sticky')
+  await page.evaluate(() => window.scrollTo(0, 900))
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+  const [bar, box] = await Promise.all([
+    page.getByRole('banner', { name: '시나리오 정보' }).boundingBox(),
+    effects.boundingBox(),
+  ])
+  return (box?.y ?? Number.NaN) - ((bar?.y ?? Number.NaN) + (bar?.height ?? Number.NaN))
+}
