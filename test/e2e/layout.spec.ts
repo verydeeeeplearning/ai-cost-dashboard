@@ -897,9 +897,9 @@ test.describe('시나리오 저장·불러오기 배치', () => {
 
       const gap = await stickyEffectsGap(page)
 
-      // 고정 위치는 막대의 실제 높이 + 24px이다.
-      expect(gap).toBeGreaterThanOrEqual(0)
-      expect(gap).toBeLessThanOrEqual(32)
+      // 고정 위치는 막대의 실제 높이 + 24px이다. 높이를 올림하므로 23~25px이다.
+      expect(gap).toBeGreaterThanOrEqual(23)
+      expect(gap).toBeLessThanOrEqual(25)
     })
   }
 
@@ -920,8 +920,8 @@ test.describe('시나리오 저장·불러오기 배치', () => {
 
     const gap = await stickyEffectsGap(page)
 
-    expect(gap).toBeGreaterThanOrEqual(0)
-    expect(gap).toBeLessThanOrEqual(32)
+    expect(gap).toBeGreaterThanOrEqual(23)
+    expect(gap).toBeLessThanOrEqual(25)
   })
 
   test('390×844에서 공백 없는 100자 이름으로 저장, 같은 이름 안내, 삭제 확인, 불러오기를 해도 가로 넘침이 없다', async ({

@@ -26,7 +26,7 @@ interface ExperimentEffectChartProps {
 }
 
 /**
- * 실험별 비용 절감액 차트다. 계산한 실험마다 절감액 막대를 그리고, 두 개 이상이면 실험별 절감액 합계(참고)와 모든 실험을
+ * 실험별 비용 절감액 차트다. 계산한 실험마다 절감액 막대를 그리고, 두 개 이상이면 실험별 차이 합계(참고)와 모든 실험을
  * 함께 적용한 결합 결과를 나란히 그려 실험 간 중복 효과를 보여준다. 같은 값을 표로도 볼 수 있다.
  */
 export function ExperimentEffectChart({ view, rangeLabel, width }: ExperimentEffectChartProps) {

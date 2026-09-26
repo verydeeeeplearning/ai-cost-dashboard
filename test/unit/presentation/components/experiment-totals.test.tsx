@@ -21,7 +21,7 @@ describe('ExperimentTotals', () => {
     expect(within(tile('실험 간 중복 효과')).getByText('계산 전')).toBeInTheDocument()
   })
 
-  it('결합 차이를 부호와 함께 표시하고, 실험별 절감액 합계가 결합 절감액보다 크면 중복 효과로 표시한다', async () => {
+  it('결합 차이를 부호와 함께 표시하고, 실험별 차이 합계의 절감액이 결합 절감액보다 크면 중복 효과로 표시한다', async () => {
     // Arrange
     const { view } = await experimentsFixture(OVERLAPPING_EXPERIMENTS)
 
@@ -42,7 +42,7 @@ describe('ExperimentTotals', () => {
     ).toBeInTheDocument()
   })
 
-  it('결합 절감액이 실험별 절감액 합계보다 크면 상승 효과로 이름을 바꾸고 금액을 양수로 표시한다', async () => {
+  it('결합 절감액이 실험별 차이 합계의 절감액보다 크면 상승 효과로 이름을 바꾸고 금액을 양수로 표시한다', async () => {
     // Arrange
     const { view } = await experimentsFixture(OVERLAPPING_EXPERIMENTS)
     const combined = view.combined
@@ -89,6 +89,28 @@ describe('ExperimentTotals', () => {
     expect(
       within(tile('실험 간 중복 효과')).getByText(
         '실험별 차이의 합계는 $945K 증가이고, 결합 차이는 $1.27M 증가이다. 실험별 차이를 더해 결합 결과로 쓰지 않는다.',
+      ),
+    ).toBeInTheDocument()
+  })
+
+  it('실험별 차이 합계와 결합 차이가 0이면 지표 설명에 변화 없음 대신 $0을 표기한다', async () => {
+    // Arrange
+    const { view } = await experimentsFixture(OVERLAPPING_EXPERIMENTS)
+    const combined = view.combined
+    if (combined === undefined) throw new Error('결합 결과가 없다')
+    const zero = { status: 'calculated' as const, value: { amount: '0', currency: 'USD' } }
+    const unchanged: ExperimentsViewDto = {
+      ...view,
+      combined: { ...combined, sumOfIndividual: zero, difference: zero, overlap: zero },
+    }
+
+    // Act
+    render(<ExperimentTotals view={unchanged} rangeLabel="1년차~2년차" />)
+
+    // Assert
+    expect(
+      within(tile('실험 간 중복 효과')).getByText(
+        '실험별 차이의 합계는 $0이고, 결합 차이는 $0이다. 실험별 차이를 더해 결합 결과로 쓰지 않는다.',
       ),
     ).toBeInTheDocument()
   })

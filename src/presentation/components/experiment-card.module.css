@@ -198,6 +198,11 @@
   cursor: not-allowed;
 }
 
+/* 키보드 초점이 있으면 초점 윤곽선이 흐려지지 않도록 흐림을 해제한다. 고를 수 없는 상태는 사유 문구로 전달한다. */
+.check input[aria-disabled='true']:focus-visible {
+  opacity: 1;
+}
+
 .reason {
   font-size: 11.5px;
   color: var(--muted);

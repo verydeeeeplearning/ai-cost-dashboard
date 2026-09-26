@@ -9,7 +9,7 @@ import type { Comparison } from './comparison'
 export const DECIMAL_SCALE = 12
 const SCALE = DECIMAL_SCALE
 const UNITS_PER_ONE = 10n ** BigInt(SCALE)
-const DECIMAL_PATTERN = /^(-?)(\d+)(?:\.(\d{1,12}))?$/
+const DECIMAL_PATTERN = new RegExp(String.raw`^(-?)(\d+)(?:\.(\d{1,${SCALE}}))?$`)
 
 /**
  * 소수점 이하 12자리까지 표현하는 불변 10진수다.

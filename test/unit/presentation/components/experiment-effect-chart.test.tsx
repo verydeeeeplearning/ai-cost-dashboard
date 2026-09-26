@@ -103,7 +103,7 @@ describe('ExperimentEffectChart', () => {
         .getAllByRole('cell')
         .map((cell) => cell.textContent),
     ).toEqual(['-$1.8K', '5.07% 낮음', '1개', '0개'])
-    const sum = within(table).getByRole('row', { name: /실험별 절감액 합계/ })
+    const sum = within(table).getByRole('row', { name: /실험별 차이 합계/ })
     expect(within(sum).getAllByRole('cell')[0]).toHaveTextContent('-$3.33K')
   })
 })

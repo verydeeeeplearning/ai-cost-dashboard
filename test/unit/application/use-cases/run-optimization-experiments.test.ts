@@ -14,6 +14,7 @@ import {
   syntheticRelease,
   syntheticScenario,
   withoutRecord,
+  withParticipation,
   withWorkload,
 } from '../../../support/application'
 import { d } from '../../../support/values'
@@ -253,6 +254,23 @@ describe('RunOptimizationExperiments', () => {
         { kind: 'model_routing', cumulative: usd('26160'), difference: usd('-15360') },
       ])
       expect(experimentOf(view, 'model_routing').outcome?.difference).toEqual(usd('-15360'))
+    })
+
+    it('기준 시나리오에서 토큰이 없는 업무가 고정비가 있는 대안을 단독으로 선택하면, 기준 열에도 대안 비용 전체를 업무 금액으로 표시한다', async () => {
+      // Arrange: analysis의 참여율이 0이면 기준 시나리오에서도 토큰이 0이므로, 계산 엔진은 업무 금액을 적용 불가로 둔다.
+      const none = { Y1: '0', Y2: '0' }
+      const scenario = withParticipation(syntheticScenario(), { analysis: none })
+
+      // Act
+      const view = await run({ ...scenario, experiments: routeAll(['analysis']) })
+
+      // Assert
+      // gpu-rental은 GPU를 쓰지 않아도 인력비 $1,000 × 24개월 = $24,000이 남으므로, 기준 열과 실험 열이 같은 금액이다.
+      const analysis = view.workloads.find(({ workloadId }) => workloadId === 'analysis')
+      expect(analysis?.base).toEqual(usd('24000'))
+      expect(analysis?.experiments).toEqual([
+        { kind: 'model_routing', cumulative: usd('24000'), difference: usd('0') },
+      ])
     })
 
     it('원래 대안을 선택한 업무가 모두 요청을 나눠 고정비를 배분할 수 없으면 업무 금액을 미산정으로 둔다', async () => {

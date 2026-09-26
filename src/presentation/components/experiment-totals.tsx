@@ -1,7 +1,7 @@
 import type { ExperimentsViewDto } from '@/application/dtos/experiments-view'
 import { COPY } from '@/presentation/copy'
 import type { CostValueDto } from '@/application/dtos/common'
-import { effectText, rateText, savingsOf } from '@/presentation/view-models/experiment-text'
+import { effectAmountText, rateText, savingsOf } from '@/presentation/view-models/experiment-text'
 import { CostValueCell } from './cost-value-cell'
 import styles from './experiment-totals.module.css'
 import { DeltaValue, KpiTile, toneOf } from './kpi-strip'
@@ -22,7 +22,7 @@ export function ExperimentTotals({ view, rangeLabel }: ExperimentTotalsProps) {
   const { combined } = view
   const none = <span className={styles.missing}>{copy.none}</span>
   const pending = <span className={styles.missing}>{copy.pending}</span>
-  // 실험 간 중복 효과가 음수이면 결합 절감액이 실험별 절감액 합계보다 크다. 이때는 상승 효과로 이름을 바꾼다.
+  // 실험 간 중복 효과가 음수이면 결합 절감액이 실험별 차이 합계의 절감액보다 크다. 이때는 상승 효과로 이름을 바꾼다.
   const synergy =
     combined !== undefined &&
     combined.overlap.status === 'calculated' &&
@@ -67,8 +67,8 @@ export function ExperimentTotals({ view, rangeLabel }: ExperimentTotalsProps) {
           combined === undefined || combined.kinds.length < 2
             ? copy.overlapNone
             : copy.overlapNote(
-                effectText(combined.sumOfIndividual),
-                effectText(combined.difference),
+                effectAmountText(combined.sumOfIndividual),
+                effectAmountText(combined.difference),
               )
         }
         actions={[]}

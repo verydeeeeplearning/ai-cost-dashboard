@@ -1108,7 +1108,7 @@ export const COPY = {
       title: '실험별 비용 절감액',
       description: (range: string) =>
         `${range} 누적 기준으로 실험마다 기준 시나리오보다 줄어든 금액이다. 오른쪽은 절감, 왼쪽은 증가다.`,
-      sumRow: '실험별 절감액 합계(참고)',
+      sumRow: '실험별 차이 합계(참고)',
       combinedRow: '모든 실험 적용',
       lower: (amount: string) => `${amount} 절감`,
       higher: (amount: string) => `${amount} 증가`,
