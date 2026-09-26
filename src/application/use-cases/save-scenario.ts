@@ -1,7 +1,7 @@
 import {
   MAX_SCENARIO_NAME_LENGTH,
   type SaveScenarioRequest,
-  type SavedScenarioSummaryDto,
+  type SavedScenarioResultDto,
 } from '@/application/dtos/scenario-library'
 import { ApplicationError, valueOrThrow, type FieldIssue, type Result } from '@/application/errors'
 import type { Clock } from '@/application/ports/clock'
@@ -22,12 +22,12 @@ export interface SaveScenarioDependencies extends ScenarioDependencies {
 /**
  * 현재 시나리오에 이름을 붙여 저장한다. 계산과 같은 규칙으로 시나리오를 검사하므로, 불러올 수 없는 시나리오는
  * 저장하지 않는다. 같은 이름의 시나리오가 있으면 덮어쓰기를 고른 경우에만 같은 ID로 바꾸고, 고르지 않았으면
- * SCENARIO_NAME_TAKEN 결과를 반환한다.
+ * SCENARIO_NAME_TAKEN 결과를 반환한다. 결과의 replaced는 같은 이름의 시나리오를 실제로 바꿨는지다.
  */
 export class SaveScenario {
   constructor(private readonly dependencies: SaveScenarioDependencies) {}
 
-  execute(request: SaveScenarioRequest): Promise<Result<SavedScenarioSummaryDto>> {
+  execute(request: SaveScenarioRequest): Promise<Result<SavedScenarioResultDto>> {
     return runUseCase(async () => {
       const { scenarios, clock, ids } = this.dependencies
       const name = request.name.trim()
@@ -42,7 +42,7 @@ export class SaveScenario {
       if (existing !== undefined && request.overwrite !== true) {
         throw new ApplicationError('SCENARIO_NAME_TAKEN', `같은 이름의 시나리오가 있다: ${name}`)
       }
-      return valueOrThrow(
+      const saved = valueOrThrow(
         await scenarios.save({
           id: existing?.id ?? ids.next(),
           name,
@@ -50,6 +50,7 @@ export class SaveScenario {
           scenario: request.scenario,
         }),
       )
+      return Object.freeze({ ...saved, replaced: existing !== undefined })
     })
   }
 }

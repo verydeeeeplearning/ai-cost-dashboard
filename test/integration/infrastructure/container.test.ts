@@ -215,10 +215,12 @@ describe('createContainer', () => {
     const deleted = valueOf(await container.deleteScenario.execute(saved.id))
 
     // Assert
-    expect(saved.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)
-    expect(Number.isNaN(Date.parse(saved.savedAt))).toBe(false)
-    expect(library).toEqual({ entries: [saved], corruptCount: 0 })
-    expect(loaded).toEqual({ ...saved, name: '기본안', scenario })
+    const { replaced, ...summary } = saved
+    expect(replaced).toBe(false)
+    expect(summary.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)
+    expect(Number.isNaN(Date.parse(summary.savedAt))).toBe(false)
+    expect(library).toEqual({ entries: [summary], corruptCount: 0 })
+    expect(loaded).toEqual({ ...summary, name: '기본안', scenario })
     expect(deleted).toEqual({ id: saved.id })
     expect(items.size).toBe(0)
   })

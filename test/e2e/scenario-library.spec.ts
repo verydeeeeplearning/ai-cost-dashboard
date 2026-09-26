@@ -90,6 +90,65 @@ test.describe('시나리오 저장·불러오기', () => {
     await expect(library(page).getByText('저장한 시나리오가 없다.')).toBeVisible()
   })
 
+  test('요약, 전환 지점, 비용 절감 실험 화면에서 저장한 시나리오를 불러오면 불러온 시나리오로 화면을 다시 시작하고, 이어서 실험을 켜도 불러온 값을 유지한다', async ({
+    page,
+  }) => {
+    const nav = page.getByRole('navigation', { name: '화면' })
+    const employees = page.getByLabel('1년차 직원 수', { exact: true })
+    // 연차 버튼의 이름에는 그 연차의 월 사용량이 들어가므로, 1년차 직원 수가 바뀌면 1년차 버튼의 이름이 바뀐다.
+    const yearOnePreset = page
+      .getByRole('group', { name: '연차 사용량' })
+      .getByRole('button', { name: /^1년차 / })
+    const summaryHeadline = page.getByRole('tabpanel').locator('h3')
+    const experimentsBase = page
+      .getByRole('region', { name: '실험 결과 요약' })
+      .getByText(/^\$[\d.]+M$/)
+      .first()
+    const loadSaved = async () => {
+      await openLibrary(page)
+      await library(page)
+        .getByRole('listitem')
+        .filter({ hasText: '1년차 3천 명' })
+        .getByRole('button', { name: '불러오기' })
+        .click()
+      await expect(library(page)).toBeHidden()
+    }
+    // 1년차 직원 수가 3,000명이면 선택 조합 합계는 $1.71M, 9,000명이면 $1.79M이다.
+    await page.goto('/mix')
+    await employees.fill('3000')
+    await expect(page.getByTestId('selected-total')).toHaveText('$1.71M')
+    await saveAs(page, '1년차 3천 명')
+    await library(page).getByRole('button', { name: '닫기' }).click()
+    await nav.getByRole('link', { name: '전환 지점' }).click()
+    const crossoverAt3000 = await yearOnePreset.textContent()
+    await nav.getByRole('link', { name: '업무별 조합' }).click()
+    await employees.fill('9000')
+    await expect(page.getByTestId('selected-total')).toHaveText('$1.79M')
+
+    await nav.getByRole('link', { name: '의사결정 요약' }).click()
+    await page.getByRole('tab', { name: '필요 예산' }).click()
+    await expect(summaryHeadline).toContainText('$1.79M')
+    await loadSaved()
+    await expect(summaryHeadline).toContainText('$1.71M')
+
+    await nav.getByRole('link', { name: '업무별 조합' }).click()
+    await employees.fill('9000')
+    await nav.getByRole('link', { name: '전환 지점' }).click()
+    await expect(yearOnePreset).not.toHaveText(crossoverAt3000 ?? '')
+    await loadSaved()
+    await expect(yearOnePreset).toHaveText(crossoverAt3000 ?? '')
+
+    await nav.getByRole('link', { name: '업무별 조합' }).click()
+    await employees.fill('9000')
+    await nav.getByRole('link', { name: '비용 절감 실험' }).click()
+    await expect(experimentsBase).toHaveText('$1.79M')
+    await loadSaved()
+    await expect(experimentsBase).toHaveText('$1.71M')
+    await page.getByRole('checkbox', { name: '약정 조건 실험 켜기' }).check()
+    await nav.getByRole('link', { name: '업무별 조합' }).click()
+    await expect(employees).toHaveValue('3000')
+  })
+
   test('브라우저 저장소의 읽을 수 없는 항목은 목록에서 제외하고 개수를 알린다', async ({
     page,
   }) => {

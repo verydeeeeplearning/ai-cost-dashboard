@@ -15,7 +15,7 @@ async function openExperiments(page: Page) {
 }
 
 test.describe('비용 절감 실험 화면', () => {
-  test('실험 6종을 꺼진 상태로 표시하고, 기본 조합에 캐시 단가가 없으면 캐시 사용 실험을 적용할 업무가 없다고 알린다', async ({
+  test('실험 6종을 꺼진 상태로 표시하고, 기본 조합에 캐시 단가가 없으면 캐시 사용 실험을 적용할 업무가 없다고 표시한다', async ({
     page,
   }) => {
     await openExperiments(page)
@@ -25,7 +25,8 @@ test.describe('비용 절감 실험 화면', () => {
     await settings(page).getByRole('checkbox', { name: '캐시 사용 실험 켜기' }).check()
 
     const caching = card(page, '캐시 사용')
-    await expect(caching.getByText('입력 필요')).toBeVisible()
+    await expect(caching.getByText('적용할 업무 없음')).toBeVisible()
+    await expect(caching.getByText(/^입력할 값:/)).toHaveCount(0)
     await expect(
       caching.getByText('현재 선택 조합에는 이 실험을 적용할 수 있는 업무가 없다.'),
     ).toBeVisible()

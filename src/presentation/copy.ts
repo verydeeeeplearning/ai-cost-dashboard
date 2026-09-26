@@ -1001,6 +1001,7 @@ export const COPY = {
       needs_input: '입력 필요',
       invalid: '입력 오류',
       ready: '계산함',
+      unavailable: '적용할 업무 없음',
     } as Readonly<Record<string, string>>,
     fields: {
       routedOptionId: '하위 대안',
@@ -1026,7 +1027,12 @@ export const COPY = {
     routedPlaceholder: '하위 대안 선택',
     routedOption: (name: string, tier: string) => `${name}(${tier} 등급)`,
     routedHint: '현재 대안보다 품질 등급이 낮은 API 또는 GPU 대안을 고른다.',
-    topShareHint: '현재 대안으로 처리하는 요청 비중이다. 나머지 요청은 하위 대안이 처리한다.',
+    topShareHint:
+      '현재 대안으로 처리하는 요청 비중이다. 나머지 요청은 하위 대안이 처리한다. 또한 현재 대안을 계속 선택한 것으로 계산하므로, 비중이 0%여도 현재 대안의 고정비는 유지한다.',
+    cachingHint:
+      '캐시 쓰기 단가는 기준정보에 기록한 단가(예: 5분 캐시)를 사용한다. 캐시 유효 기간, 최소 길이, 저장 비용은 공급업체마다 다르므로 도입 전에 확인해야 한다.',
+    batchHint:
+      '배치 처리는 결과를 받기까지 시간이 걸린다(예: 최대 24시간). 따라서 도입 전에 업무의 처리 기한을 확인해야 한다.',
     pricingPlaceholder: '단가 조건 선택',
     currentPricing: (label: string) => `${label}(현재)`,
     commitmentHint: '1년 이상 약정이면 좌석형 구독에 연 결제 단가를 적용한다.',
@@ -1063,6 +1069,7 @@ export const COPY = {
       TIER_INSUFFICIENT: '모델 등급 부족',
     } as Readonly<Record<string, string>>,
     percentPrecision: '백분율은 소수 10자리까지 입력한다.',
+    decimalPrecision: '소수 12자리까지 입력한다.',
     errors: {
       INVALID_DECIMAL: '숫자로 입력한다.',
       TOO_LONG: '40자 이하로 입력한다.',
@@ -1123,7 +1130,7 @@ export const COPY = {
     },
     workloadTable: {
       title: '업무별 실험 효과',
-      note: '금액은 기간 누적이다. 모델 구성 실험으로 나눈 요청의 금액은 원래 업무에 합산한다.',
+      note: '금액은 기간 누적이다. 모델 구성 실험으로 나눈 요청의 금액은 원래 업무에 합산한다. 또한 여러 업무가 함께 쓰는 GPU 대안의 비용은 업무별 토큰 비중으로 나누므로, 실험을 적용하지 않은 업무의 금액도 바뀔 수 있다.',
       workloadColumn: '업무',
       baseColumn: '기준 시나리오',
       experimentsGroup: '실험별 차이',

@@ -27,6 +27,9 @@ export type BudgetMode = (typeof BUDGET_MODES)[number]
 /** 10진 문자열 입력의 최대 길이다. 저장소와 공유 링크도 같은 길이까지만 받는다. */
 export const MAX_DECIMAL_TEXT_LENGTH = 40
 
+/** 10진 문자열 입력의 소수 자릿수 상한이다. 계산 엔진의 10진수 자릿수와 같다. */
+export { DECIMAL_SCALE as MAX_DECIMAL_FRACTION_DIGITS } from '@/domain/value-objects/decimal'
+
 /** 처리량 곡선의 최대 측정점 수다. 저장소와 공유 링크도 같은 개수까지만 받는다. */
 export const MAX_THROUGHPUT_CURVE_POINTS = 64
 

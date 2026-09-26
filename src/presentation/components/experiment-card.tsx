@@ -32,6 +32,7 @@ import {
   tierLabel,
 } from '@/presentation/view-models/format'
 import {
+  decimalPrecisionExceeded,
   MAX_PERCENT_TEXT_LENGTH,
   percentPrecisionExceeded,
   percentToRatio,
@@ -50,6 +51,14 @@ export type ExperimentSettings = ExperimentSettingsInput[keyof ExperimentSetting
 interface FieldSpec {
   readonly field: string
   readonly type: 'percent' | 'decimal' | 'option' | 'pricing'
+}
+
+/**
+ * 입력 칸 하나에 속하지 않는 오류 중 여러 입력 칸에 함께 연결할 오류다. 예를 들어 캐시 읽기와 쓰기 비중의 합이 100%를
+ * 넘으면 두 칸 모두 오류 상태로 표시한다.
+ */
+const SHARED_ISSUE_FIELDS: Readonly<Record<string, readonly string[]>> = {
+  SHARE_SUM_EXCEEDED: ['readShare', 'writeShare'],
 }
 
 const FIELDS: Readonly<Record<ExperimentKind, readonly FieldSpec[]>> = {
@@ -87,6 +96,16 @@ interface ExperimentCardProps {
   readonly onWorkloadChange: (workloadId: string, checked: boolean) => void
 }
 
+/**
+ * 카드 머리글에 표시하는 상태다. 값을 입력해야 하지만 현재 선택 조합에 적용할 수 있는 업무가 없으면, 입력으로 해결할 수
+ * 없으므로 '입력 필요' 대신 적용할 업무가 없다고 표시한다.
+ */
+function displayStatusOf(result: ExperimentResultDto): string {
+  return result.status === 'needs_input' && !result.applicability.some(selectable)
+    ? 'unavailable'
+    : result.status
+}
+
 /** 설정 항목의 문자열 값이다. 설정이 없거나 항목이 없으면 빈 문자열이다. */
 function valueOf(settings: ExperimentSettings, field: string): string {
   const value = (settings as Readonly<Record<string, unknown>> | undefined)?.[field]
@@ -105,6 +124,7 @@ export function ExperimentCard(props: ExperimentCardProps) {
   const copy = COPY.experiments
   const name = copy.names[result.kind] ?? result.kind
   const enabled = settings?.enabled === true
+  const status = displayStatusOf(result)
   return (
     <section
       aria-labelledby={nameId}
@@ -124,8 +144,8 @@ export function ExperimentCard(props: ExperimentCardProps) {
         <h3 id={nameId} className={styles.name}>
           {name}
         </h3>
-        <span className={styles.status} data-status={result.status}>
-          {copy.statuses[result.status] ?? result.status}
+        <span className={styles.status} data-status={status}>
+          {copy.statuses[status] ?? status}
         </span>
       </div>
       <p className={styles.description}>{copy.descriptions[result.kind]}</p>
@@ -162,6 +182,10 @@ function CardBody({
         return copy.routedHint
       case 'topShare':
         return copy.topShareHint
+      case 'writeShare':
+        return copy.cachingHint
+      case 'share':
+        return copy.batchHint
       case 'pricingCondition':
         return copy.commitmentHint
       case 'utilization':
@@ -179,15 +203,26 @@ function CardBody({
     }
   }
 
-  // 백분율은 비율로 바꿔 검사하므로, 소수 자릿수 초과는 비율의 형식 오류로 돌아온다. 이때는 백분율 기준으로 안내한다.
+  // 소수 자릿수 초과는 형식 오류(INVALID_DECIMAL)로 돌아온다. 이때는 '숫자로 입력한다.' 대신 자릿수 상한을 안내한다.
+  // 백분율은 비율로 바꿔 검사하므로 백분율 기준의 상한으로 안내한다.
   const issueTextOf = (spec: FieldSpec, issue: FieldIssue): string => {
-    const text = drafts[spec.field] ?? ratioToPercent(valueOf(settings, spec.field))
-    return spec.type === 'percent' &&
-      issue.code === 'INVALID_DECIMAL' &&
-      percentPrecisionExceeded(text)
-      ? copy.percentPrecision
-      : experimentIssueText(issue)
+    if (issue.code === 'INVALID_DECIMAL' && spec.type === 'percent') {
+      const text = drafts[spec.field] ?? ratioToPercent(valueOf(settings, spec.field))
+      return percentPrecisionExceeded(text) ? copy.percentPrecision : experimentIssueText(issue)
+    }
+    if (issue.code === 'INVALID_DECIMAL' && spec.type === 'decimal') {
+      const text = drafts[spec.field] ?? valueOf(settings, spec.field)
+      return decimalPrecisionExceeded(text) ? copy.decimalPrecision : experimentIssueText(issue)
+    }
+    return experimentIssueText(issue)
   }
+
+  const cardIssueId = (index: number) => `${baseId}-issue-${index}`
+  // 여러 입력 칸에 함께 연결할 카드 오류의 위치다.
+  const sharedIssueIndexes = (field: string): number[] =>
+    cardIssues.flatMap((issue, index) =>
+      SHARED_ISSUE_FIELDS[issue.code]?.includes(field) === true ? [index] : [],
+    )
 
   const control = (spec: FieldSpec, props: ControlProps): ReactNode => {
     const value = valueOf(settings, spec.field)
@@ -271,12 +306,14 @@ function CardBody({
         {fields.map((spec) => {
           const path = `${settingsPath}.${spec.field}`
           const issue = result.issues.find((item) => item.path === path)
+          const shared = sharedIssueIndexes(spec.field)
           const note = noteOf(spec.field)
           const id = `${baseId}-${spec.field}`
           const errorId = `${id}-error`
           const noteId = `${id}-note`
           const describedBy = [
             ...(issue === undefined ? [] : [errorId]),
+            ...shared.map(cardIssueId),
             ...(note === undefined ? [] : [noteId]),
           ].join(' ')
           return (
@@ -286,7 +323,7 @@ function CardBody({
               </label>
               {control(spec, {
                 id,
-                'aria-invalid': issue !== undefined,
+                'aria-invalid': issue !== undefined || shared.length > 0,
                 'aria-describedby': describedBy === '' ? undefined : describedBy,
               })}
               {issue === undefined ? null : (
@@ -357,7 +394,7 @@ function CardBody({
               )}
         </p>
       )}
-      {result.status === 'needs_input' && result.missing.length > 0 ? (
+      {result.status === 'needs_input' && result.missing.length > 0 && applicable.length > 0 ? (
         <p className={styles.missing}>
           {result.kind === 'gpu_operations' && result.missing.length > 1
             ? copy.gpuHint
@@ -365,7 +402,11 @@ function CardBody({
         </p>
       ) : null}
       {cardIssues.map((issue, index) => (
-        <p key={`${index}:${issue.path}:${issue.code}`} className={styles.error}>
+        <p
+          key={`${index}:${issue.path}:${issue.code}`}
+          id={cardIssueId(index)}
+          className={styles.error}
+        >
           {experimentIssueText(issue)}
         </p>
       ))}

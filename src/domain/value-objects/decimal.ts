@@ -5,7 +5,9 @@ import {
 } from '@/domain/errors/domain-error'
 import type { Comparison } from './comparison'
 
-const SCALE = 12
+/** 소수점 이하 자릿수의 상한이다. 입력 검사와 화면의 자릿수 안내도 같은 상한을 사용한다. */
+export const DECIMAL_SCALE = 12
+const SCALE = DECIMAL_SCALE
 const UNITS_PER_ONE = 10n ** BigInt(SCALE)
 const DECIMAL_PATTERN = /^(-?)(\d+)(?:\.(\d{1,12}))?$/
 

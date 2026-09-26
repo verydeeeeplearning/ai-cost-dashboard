@@ -274,7 +274,7 @@ test.describe('환율 입력 오류의 배치', () => {
     { width: 1920, height: 1080 },
     { width: 390, height: 844 },
   ]) {
-    test(`${viewport.width}×${viewport.height}에서 입력 칸 옆 표시는 상태와 관계없이 폭이 같고, 현재 문구 하나만 입력 칸 오른쪽 6px 뒤에 보인다`, async ({
+    test(`${viewport.width}×${viewport.height}에서 입력 칸 옆 표시는 상태와 관계없이 폭과 높이가 같고, 세 문구를 같은 줄에 겹쳐 현재 문구 하나만 입력 칸 오른쪽 6px 뒤에 보인다`, async ({
       page,
     }) => {
       await page.setViewportSize(viewport)
@@ -291,6 +291,11 @@ test.describe('환율 입력 오류의 배치', () => {
           )
           return {
             width: tag?.getBoundingClientRect().width ?? Number.NaN,
+            height: tag?.getBoundingClientRect().height ?? Number.NaN,
+            tops: Array.from(tag?.children ?? []).map((label) =>
+              Math.round(label.getBoundingClientRect().top),
+            ),
+            lineHeight: visible[0]?.getBoundingClientRect().height ?? Number.NaN,
             visible: visible.map((label) => label.textContent),
             gap:
               (visible[0]?.getBoundingClientRect().left ?? Number.NaN) -
@@ -317,6 +322,10 @@ test.describe('환율 입력 오류의 배치', () => {
       expect(rejected.width).toBe(reference.width)
       for (const state of [reference, user, rejected]) {
         expect(state.gap).toBeCloseTo(6, 0)
+        // 세 문구가 한 격자 칸에 겹치면 위 끝이 같고, 표시의 높이는 문구 한 줄의 높이다.
+        expect(state.tops).toHaveLength(3)
+        expect(new Set(state.tops).size).toBe(1)
+        expect(state.height).toBeCloseTo(state.lineHeight, 0)
       }
     })
   }

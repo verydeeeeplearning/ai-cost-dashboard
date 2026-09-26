@@ -93,7 +93,7 @@ export function experimentEffectChartModel(
   const savings = entries.flatMap(({ difference }) =>
     difference.status === 'calculated' ? [-Number(difference.value.amount)] : [],
   )
-  const { low, high, step } = domainOf(savings)
+  const { low, high, step, flat } = domainOf(savings)
   const x = (value: number) => plot.left + ((value - low) / (high - low)) * (plot.right - plot.left)
   const zero = x(0)
   const currency = currencyOf(view)
@@ -102,17 +102,20 @@ export function experimentEffectChartModel(
     height: plot.bottom + AXIS_HEIGHT,
     plot,
     zero,
-    ticks: thinned(
-      Array.from({ length: Math.round((high - low) / step) + 1 }, (_, index) => {
-        const value = low + step * index
-        return {
-          value,
-          position: x(value),
-          label: formatMoney({ amount: String(value), currency }),
-        }
-      }),
-      Math.round(-low / step),
-    ),
+    // 절감액이 모두 0이면 척도가 임의이므로 0 눈금만 둔다.
+    ticks: flat
+      ? [{ value: 0, position: zero, label: formatMoney({ amount: '0', currency }) }]
+      : thinned(
+          Array.from({ length: Math.round((high - low) / step) + 1 }, (_, index) => {
+            const value = low + step * index
+            return {
+              value,
+              position: x(value),
+              label: formatMoney({ amount: String(value), currency }),
+            }
+          }),
+          Math.round(-low / step),
+        ),
     rows: entries.map(({ key, difference }, index) => {
       const top = plot.top + rowHeight * index
       const y = compact ? top + COMPACT_BAR_OFFSET : top + ROW_HEIGHT / 2
@@ -179,18 +182,24 @@ function thinned<T extends { readonly position: number }>(
   return ticks.filter((_, index) => (index - zeroIndex) % stride === 0)
 }
 
-/** 절감액을 덮는 눈금 척도다. 0을 포함하고, 양쪽 끝은 같은 눈금 간격의 배수다. */
+/**
+ * 절감액을 덮는 눈금 척도다. 0을 포함하고, 양쪽 끝은 같은 눈금 간격의 배수다. 모든 절감액이 0이면 0부터 시작하는 임의
+ * 척도를 사용하고 flat으로 알린다.
+ */
 function domainOf(savings: readonly number[]): {
   readonly low: number
   readonly high: number
   readonly step: number
+  readonly flat: boolean
 } {
   const high = Math.max(0, ...savings)
   const low = Math.min(0, ...savings)
   const { step } = niceScale(Math.max(high, -low))
   const top = Math.ceil(high / step - 1e-9) * step
   const bottom = -Math.ceil(-low / step - 1e-9) * step
-  return top === bottom ? { low: 0, high: step * 4, step } : { low: bottom, high: top, step }
+  return top === bottom
+    ? { low: 0, high: step * 4, step, flat: true }
+    : { low: bottom, high: top, step, flat: false }
 }
 
 function toneOf(difference: number): EffectTone {

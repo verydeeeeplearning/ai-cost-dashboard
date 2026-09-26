@@ -343,6 +343,36 @@ describe('ScenarioStoreProvider', () => {
     expect(services.writeToUrl).toHaveBeenLastCalledWith(loaded, {})
   })
 
+  it('저장한 시나리오를 불러와도 보기 방식과 질문 유형은 유지하고 주소에 함께 기록한다', async () => {
+    // Arrange
+    const services = fakeServices()
+    const loaded = syntheticScenario({ pricingCondition: 'reserved_1_month' })
+    render(
+      provider(
+        services,
+        '/',
+        <>
+          <Screen name="요약" />
+          <Loader scenario={loaded} />
+        </>,
+      ),
+    )
+    await screen.findByText('요약: 직원 1000, 단가 reserved_1_year, 보기 없음')
+    await userEvent.click(screen.getByRole('button', { name: '보기 변경' }))
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: '불러오기' }))
+
+    // Assert
+    expect(
+      await screen.findByText('요약: 직원 1000, 단가 reserved_1_month, 보기 presentation'),
+    ).toBeInTheDocument()
+    expect(services.writeToUrl).toHaveBeenLastCalledWith(loaded, {
+      viewMode: 'presentation',
+      questionType: 'savings',
+    })
+  })
+
   it('주소 상태가 손상된 오류 상태에서도 저장한 시나리오를 불러와 계산을 시작할 수 있다', async () => {
     // Arrange
     const services = fakeServices({

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -65,5 +65,72 @@ describe('SideDrawer', () => {
     await user.keyboard('{Escape}')
     expect(onClose).toHaveBeenCalledOnce()
     expect(onClose).toHaveBeenCalledWith('예산')
+  })
+
+  it('창 안에서 Tab과 Shift+Tab으로 이동하면 초점이 창 밖으로 나가지 않고 처음과 끝을 오간다', async () => {
+    // Arrange
+    render(
+      <>
+        <button type="button">창 뒤의 버튼</button>
+        <SideDrawer title="창" onClose={() => undefined}>
+          <input aria-label="이름" />
+          <button type="button">저장</button>
+        </SideDrawer>
+      </>,
+    )
+    const user = userEvent.setup()
+    const close = screen.getByRole('button', { name: '닫기' })
+    const last = screen.getByRole('button', { name: '저장' })
+    expect(close).toHaveFocus()
+
+    // Act & Assert: 처음에서 Shift+Tab을 누르면 마지막 요소로 이동한다.
+    await user.tab({ shift: true })
+    expect(last).toHaveFocus()
+
+    // Act & Assert: 마지막에서 Tab을 누르면 처음 요소로 이동한다.
+    await user.tab()
+    expect(close).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('textbox', { name: '이름' })).toHaveFocus()
+  })
+
+  it('창을 연 동안 배경 스크롤을 막고, 닫으면 이전 상태로 돌려준다', async () => {
+    // Arrange
+    function Opener() {
+      const [open, setOpen] = useState(true)
+      return open ? (
+        <SideDrawer title="창" onClose={() => setOpen(false)}>
+          <p>내용</p>
+        </SideDrawer>
+      ) : null
+    }
+    document.body.style.overflow = 'auto'
+    render(<Opener />)
+
+    // Assert
+    expect(document.body.style.overflow).toBe('hidden')
+
+    // Act
+    await userEvent.keyboard('{Escape}')
+
+    // Assert
+    expect(document.body.style.overflow).toBe('auto')
+    document.body.style.overflow = ''
+  })
+
+  it('창은 문서 본문에 직접 렌더링하고, 창의 머리글은 페이지의 banner 랜드마크가 아니다', () => {
+    // Act
+    render(
+      <header aria-label="문맥 막대">
+        <SideDrawer title="창" onClose={() => undefined}>
+          <p>내용</p>
+        </SideDrawer>
+      </header>,
+    )
+
+    // Assert
+    const dialog = screen.getByRole('dialog', { name: '창' })
+    expect(dialog.closest('header')).toBeNull()
+    expect(within(dialog).queryByRole('banner')).toBeNull()
   })
 })

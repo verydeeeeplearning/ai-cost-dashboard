@@ -2,7 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
-import type { SavedScenarioSummaryDto } from '@/application/dtos/scenario-library'
+import type { SavedScenarioResultDto } from '@/application/dtos/scenario-library'
 import {
   ApplicationError,
   failure,
@@ -169,6 +169,7 @@ describe('ScenarioLibrary 저장', () => {
       id: 'scenario-1',
       name: '예산 검토안',
       savedAt: '2026-09-26T09:00:00.000Z',
+      replaced: false,
     })
   })
 
@@ -258,7 +259,26 @@ describe('ScenarioLibrary 저장', () => {
       id: 'plan-a',
       name: 'A안',
       savedAt: '2026-09-26T09:00:00.000Z',
+      replaced: true,
     })
+  })
+
+  it('바꿀지 묻는 동안 다른 곳에서 그 시나리오를 삭제하고 바꿔 저장하면, 새로 저장했다고 알린다', async () => {
+    // Arrange
+    const repository = twoEntries()
+    renderLibrary({ repository, scenario: syntheticScenario({ pricingCondition: 'on_demand' }) })
+    const user = userEvent.setup()
+    await user.type(nameInput(), 'A안')
+    await user.click(saveButton())
+    await screen.findByRole('alert')
+    repository.entries.delete('plan-a')
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '바꿔 저장' }))
+
+    // Assert
+    expect(await within(dialog()).findByText("'A안' 시나리오를 저장했다.")).toBeVisible()
+    expect(await entry('A안')).toBeVisible()
   })
 
   it('바꾸기를 취소하거나 이름을 고치면 묻는 안내를 닫고 저장한 시나리오를 바꾸지 않는다', async () => {
@@ -289,10 +309,10 @@ describe('ScenarioLibrary 저장', () => {
 
   it('저장이 끝나기 전에는 다시 저장하지 않는다', async () => {
     // Arrange
-    let finish: (result: Result<SavedScenarioSummaryDto>) => void = () => undefined
+    let finish: (result: Result<SavedScenarioResultDto>) => void = () => undefined
     const saveScenario = vi.fn(
       () =>
-        new Promise<Result<SavedScenarioSummaryDto>>((resolve) => {
+        new Promise<Result<SavedScenarioResultDto>>((resolve) => {
           finish = resolve
         }),
     )
@@ -303,7 +323,14 @@ describe('ScenarioLibrary 저장', () => {
     // Act
     await user.click(saveButton())
     await user.click(saveButton())
-    finish(success({ id: 'scenario-1', name: '예산 검토안', savedAt: '2026-09-26T09:00:00.000Z' }))
+    finish(
+      success({
+        id: 'scenario-1',
+        name: '예산 검토안',
+        savedAt: '2026-09-26T09:00:00.000Z',
+        replaced: false,
+      }),
+    )
 
     // Assert
     expect(await within(dialog()).findByText("'예산 검토안' 시나리오를 저장했다.")).toBeVisible()
@@ -394,6 +421,24 @@ describe('ScenarioLibrary 불러오기와 삭제', () => {
         scenario: syntheticScenario({ pricingCondition: 'on_demand' }),
       }),
     )
+  })
+
+  it('다른 탭에서 브라우저 저장소를 바꾸면 목록을 다시 읽는다', async () => {
+    // Arrange
+    const repository = twoEntries()
+    renderLibrary({ repository })
+    expect(await entries()).toHaveLength(2)
+    repository.entries.set(
+      'plan-c',
+      savedEntry('plan-c', 'C안', new Date(2026, 8, 26, 8, 0).toISOString()),
+    )
+
+    // Act
+    window.dispatchEvent(new StorageEvent('storage', { key: 'ai-cost-dashboard:scenario:plan-c' }))
+
+    // Assert
+    await waitFor(async () => expect(await entries()).toHaveLength(3))
+    expect(await entry('C안')).toBeVisible()
   })
 
   it('불러오기와 삭제 버튼은 항목의 이름으로 설명한다', async () => {
@@ -679,7 +724,7 @@ describe('ScenarioLibrary 실패 안내', () => {
 
   it('이름이 너무 길다는 결과를 받으면 입력 칸에 사유를 연결하고 입력 칸으로 초점을 옮긴다', async () => {
     // Arrange
-    const saveScenario = async (): Promise<Result<SavedScenarioSummaryDto>> =>
+    const saveScenario = async (): Promise<Result<SavedScenarioResultDto>> =>
       failure(
         new ApplicationError('INVALID_SCENARIO', '이름 오류', [
           { path: 'name', code: 'TOO_LONG', message: '시나리오 이름은 100자 이하여야 한다' },

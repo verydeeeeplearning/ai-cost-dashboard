@@ -96,7 +96,7 @@ describe('experimentEffectChartModel', () => {
     expect(model.rows).toEqual([])
   })
 
-  it('비용이 바뀌지 않은 실험만 있으면 0부터 시작하는 척도를 사용하고 변화 없음으로 표시한다', async () => {
+  it('비용이 바뀌지 않은 실험만 있으면 0부터 시작하는 척도를 사용하되 0 눈금만 표시하고, 변화 없음으로 표시한다', async () => {
     // Arrange
     // 기본 처리량에서는 가동률을 높여도 analysis 업무에 필요한 GPU 수가 같으므로 차이가 0이다.
     const { view } = await experimentsFixture({
@@ -110,7 +110,8 @@ describe('experimentEffectChartModel', () => {
     expect(model.rows.map(({ key, tone, bar }) => [key, tone, bar?.width])).toEqual([
       ['gpu_operations', 'neutral', 0],
     ])
-    expect(model.ticks.map(({ value }) => value)).toEqual([0, 1, 2, 3, 4])
+    // 금액이 모두 0이면 '$1~$4' 같은 눈금은 의미가 없으므로 0 눈금만 둔다.
+    expect(model.ticks.map(({ label }) => label)).toEqual(['$0'])
     expect(model.zero).toBe(168)
   })
 

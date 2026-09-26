@@ -1,11 +1,12 @@
 'use client'
 
-import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useEffectEvent, useId, useRef, useState } from 'react'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import {
   MAX_SCENARIO_NAME_LENGTH,
   type LoadedScenarioDto,
   type SaveScenarioRequest,
+  type SavedScenarioResultDto,
   type SavedScenarioSummaryDto,
   type ScenarioLibraryDto,
 } from '@/application/dtos/scenario-library'
@@ -17,7 +18,7 @@ import { SideDrawer } from './side-drawer'
 
 /** 저장한 시나리오를 다루는 유스케이스다. */
 export interface ScenarioLibraryServices {
-  readonly saveScenario: (request: SaveScenarioRequest) => Promise<Result<SavedScenarioSummaryDto>>
+  readonly saveScenario: (request: SaveScenarioRequest) => Promise<Result<SavedScenarioResultDto>>
   readonly listScenarios: () => Promise<Result<ScenarioLibraryDto>>
   readonly loadScenario: (id: string) => Promise<Result<LoadedScenarioDto>>
   readonly deleteScenario: (id: string) => Promise<Result<{ readonly id: string }>>
@@ -113,6 +114,16 @@ export function ScenarioLibrary({
       )
     }
   }
+
+  // 다른 탭에서 저장하거나 삭제한 시나리오를 목록에 반영한다.
+  const onStorageChange = useEffectEvent(() => {
+    void refresh()
+  })
+  useEffect(() => {
+    const listener = () => onStorageChange()
+    window.addEventListener('storage', listener)
+    return () => window.removeEventListener('storage', listener)
+  }, [])
 
   const run = useCallback<Run>(async (action, fail) => {
     if (busy.current) {
@@ -241,7 +252,12 @@ function SaveSection({
       const result = await services.saveScenario({ name, scenario, overwrite })
       if (result.ok) {
         setTakenName(undefined)
-        setMessage(overwrite ? copy.overwritten(result.value.name) : copy.saved(result.value.name))
+        // 바꿀지 묻는 동안 다른 곳에서 삭제했으면 새로 저장했으므로, 실제로 바꿨을 때만 바꿨다고 알린다.
+        setMessage(
+          result.value.replaced
+            ? copy.overwritten(result.value.name)
+            : copy.saved(result.value.name),
+        )
         if (overwrite) {
           // 초점을 가진 '바꿔 저장' 버튼이 사라지므로 이름 칸으로 초점을 옮긴다.
           input.current?.focus()

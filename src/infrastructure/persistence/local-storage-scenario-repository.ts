@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { MAX_SCENARIO_NAME_LENGTH } from '@/application/dtos/scenario-library'
 import { ApplicationError, failure, success, type Result } from '@/application/errors'
 import type {
   SavedScenario,
@@ -13,9 +14,11 @@ export type ScenarioStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'
 
 const KEY_PREFIX = 'ai-cost-dashboard:scenario:'
 
+// 이름은 저장 유스케이스와 같은 규칙(공백을 지운 뒤 1~100자)으로 검사한다. 앱 밖에서 만든 항목도 목록에 표시한 뒤
+// 저장할 때 거부되는 일이 없게 한다.
 const savedScenarioSchema = z.strictObject({
   id: z.string().min(1).max(100),
-  name: z.string().max(200),
+  name: z.string().min(1).max(MAX_SCENARIO_NAME_LENGTH),
   savedAt: z.string().max(40),
   scenario: scenarioInputSchema,
 })
@@ -53,14 +56,17 @@ export class LocalStorageScenarioRepository implements ScenarioRepository {
         throw new ApplicationError('SCENARIO_NOT_FOUND', `저장한 시나리오가 없다: ${id}`)
       }
       const saved = parseEntry(text)
-      if (saved === undefined) {
+      if (saved?.id !== id) {
         throw new ApplicationError('STORED_SCENARIO_INVALID', `저장한 시나리오가 손상되었다: ${id}`)
       }
       return saved
     })
   }
 
-  /** 이 앱의 저장 항목만 읽는다. 읽을 수 없는 항목은 목록에서 빼고 개수만 알린다. */
+  /**
+   * 이 앱의 저장 항목만 읽는다. 읽을 수 없는 항목은 목록에서 빼고 개수만 알린다. 저장소 키의 ID와 항목의 ID가 다른
+   * 항목도 불러오거나 삭제할 수 없으므로 읽을 수 없는 항목으로 센다.
+   */
   async list(): Promise<Result<SavedScenarioList>> {
     return this.withStorage((storage) => {
       const summaries: SavedScenarioSummary[] = []
@@ -71,7 +77,7 @@ export class LocalStorageScenarioRepository implements ScenarioRepository {
           continue
         }
         const saved = parseEntry(storage.getItem(key) ?? '')
-        if (saved === undefined) {
+        if (saved === undefined || key !== KEY_PREFIX + saved.id) {
           corruptCount += 1
         } else {
           summaries.push(summaryOf(saved))

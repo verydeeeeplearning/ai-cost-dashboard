@@ -20,11 +20,11 @@ import { OVERLAPPING_EXPERIMENTS } from '../../../support/presentation'
 function setup(
   initialScenario: ScenarioInput = syntheticScenario(),
   overrides: Partial<ExperimentsServices> = {},
+  referenceData: FakeReferenceDataRepository = new FakeReferenceDataRepository(
+    releaseWithDiscounts(),
+  ),
 ) {
-  const dependencies = {
-    referenceData: new FakeReferenceDataRepository(releaseWithDiscounts()),
-    hasher: new FakeHasher(),
-  }
+  const dependencies = { referenceData, hasher: new FakeHasher() }
   const calculate = new CalculateScenario(dependencies)
   const run = new RunOptimizationExperiments(dependencies)
   const services: ExperimentsServices = {
@@ -139,6 +139,73 @@ describe('ExperimentsScreen', () => {
     await waitFor(() => expect(within(card).getByText('입력 오류')).toBeInTheDocument())
     expect(
       within(card).getByText('캐시 읽기 비중과 쓰기 비중의 합은 100% 이하여야 한다.'),
+    ).toBeVisible()
+    // 두 칸의 합에 대한 오류이므로 두 입력 칸 모두 오류 상태로 표시하고 오류 문구를 연결한다.
+    for (const label of ['캐시 읽기 비중(%)', '캐시 쓰기 비중(%)']) {
+      const input = within(card).getByLabelText(label)
+      expect(input).toHaveAttribute('aria-invalid', 'true')
+      expect(input).toHaveAccessibleDescription(
+        /캐시 읽기 비중과 쓰기 비중의 합은 100% 이하여야 한다\./,
+      )
+    }
+  })
+
+  it('적용할 수 있는 업무가 없는 범위 실험은 입력 필요 대신 적용할 업무 없음으로 표시하고, 입력할 값을 표시하지 않는다', async () => {
+    // Arrange: 캐시 단가가 없는 기준정보에서는 API 업무도 캐시 사용 실험을 적용할 수 없다.
+    const { user } = setup(syntheticScenario(), {}, new FakeReferenceDataRepository())
+
+    // Act
+    await user.click(await screen.findByRole('checkbox', { name: '캐시 사용 실험 켜기' }))
+
+    // Assert
+    const card = screen.getByRole('region', { name: '캐시 사용' })
+    await waitFor(() => expect(within(card).getByText('적용할 업무 없음')).toBeInTheDocument())
+    expect(within(card).queryByText('입력 필요')).toBeNull()
+    expect(within(card).queryByText(/^입력할 값:/)).toBeNull()
+    expect(
+      within(card).getByText('현재 선택 조합에는 이 실험을 적용할 수 있는 업무가 없다.'),
+    ).toBeVisible()
+  })
+
+  it('여유율의 소수 자릿수가 계산 엔진의 상한(12자리)을 넘으면 자릿수를 안내한다', async () => {
+    // Arrange
+    const { user } = setup()
+    await user.click(await screen.findByRole('checkbox', { name: 'GPU 운영 조건 실험 켜기' }))
+    const card = screen.getByRole('region', { name: 'GPU 운영 조건' })
+
+    // Act
+    await user.type(within(card).getByLabelText('여유율(배)'), '1.1234567890123')
+
+    // Assert
+    const input = within(card).getByLabelText('여유율(배)')
+    await waitFor(() => expect(input).toHaveAttribute('aria-invalid', 'true'))
+    expect(input).toHaveAccessibleDescription(/소수 12자리까지 입력한다\./)
+  })
+
+  it('상위 모델 비중은 현재 대안의 고정비를, 캐시와 배치 비중은 도입 전에 확인할 조건을 안내한다', async () => {
+    // Arrange
+    const { user } = setup()
+
+    // Act
+    for (const name of ['모델 구성', '캐시 사용', '배치 처리']) {
+      await user.click(await screen.findByRole('checkbox', { name: `${name} 실험 켜기` }))
+    }
+
+    // Assert
+    expect(
+      within(screen.getByRole('region', { name: '모델 구성' })).getByLabelText('상위 모델 비중(%)'),
+    ).toHaveAccessibleDescription(/비중이 0%여도 현재 대안의 고정비는 유지한다\./)
+    expect(
+      within(screen.getByRole('region', { name: '캐시 사용' })).getByLabelText('캐시 쓰기 비중(%)'),
+    ).toHaveAccessibleDescription(
+      /캐시 유효 기간, 최소 길이, 저장 비용은 공급업체마다 다르므로 도입 전에 확인해야 한다\./,
+    )
+    expect(
+      within(screen.getByRole('region', { name: '배치 처리' })).getByLabelText('배치 처리 비중(%)'),
+    ).toHaveAccessibleDescription(/업무의 처리 기한을 확인해야 한다\./)
+    // 여러 업무가 함께 쓰는 GPU 대안의 비용은 토큰 비중으로 나누므로, 적용하지 않은 업무의 금액도 바뀔 수 있다.
+    expect(
+      screen.getByText(/여러 업무가 함께 쓰는 GPU 대안의 비용은 업무별 토큰 비중으로 나누므로/),
     ).toBeVisible()
   })
 

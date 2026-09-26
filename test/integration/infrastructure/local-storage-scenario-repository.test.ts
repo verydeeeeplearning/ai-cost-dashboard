@@ -134,6 +134,46 @@ describe('LocalStorageScenarioRepository', () => {
     })
   })
 
+  it('저장소 키의 ID와 항목의 ID가 다르면 손상 항목으로 세어 목록에서 빼고, 조회하면 STORED_SCENARIO_INVALID 결과를 반환한다', async () => {
+    // Arrange: 앱 밖에서 저장소를 바꾸면 키와 항목의 ID가 달라질 수 있다. 목록에 두면 불러오기와 삭제를 할 수 없다.
+    const { storage, repository } = repositoryWith()
+    await repository.save(entry('kept', '2026-09-24T10:00:00.000Z'))
+    storage.setItem(
+      'ai-cost-dashboard:scenario:key-x',
+      JSON.stringify(entry('id-y', '2026-09-25T10:00:00.000Z')),
+    )
+
+    // Act
+    const listed = await repository.list()
+    const fetched = await repository.get('key-x')
+
+    // Assert
+    expect(listed.ok && listed.value.entries.map(({ id }) => id)).toEqual(['kept'])
+    expect(listed.ok && listed.value.corruptCount).toBe(1)
+    expect(fetched).toMatchObject({ ok: false, error: { code: 'STORED_SCENARIO_INVALID' } })
+  })
+
+  it.each<[string, string]>([
+    ['빈 이름', ''],
+    ['101자 이름', '가'.repeat(101)],
+  ])(
+    '저장 유스케이스의 이름 규칙(1~100자)을 벗어난 항목은 손상 항목으로 센다: %s',
+    async (_label, name) => {
+      // Arrange
+      const { storage, repository } = repositoryWith()
+      storage.setItem(
+        'ai-cost-dashboard:scenario:named',
+        JSON.stringify(entry('named', '2026-09-25T10:00:00.000Z', name)),
+      )
+
+      // Act
+      const listed = await repository.list()
+
+      // Assert
+      expect(listed).toMatchObject({ ok: true, value: { entries: [], corruptCount: 1 } })
+    },
+  )
+
   it('없는 시나리오는 SCENARIO_NOT_FOUND 결과를 반환한다', async () => {
     expect(await repositoryWith().repository.get('ghost')).toMatchObject({
       ok: false,
