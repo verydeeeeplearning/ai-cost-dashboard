@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { EvidenceDrawer } from '@/presentation/components/evidence-drawer'
+import { formatMoneyFull } from '@/presentation/view-models/format'
 import { syntheticScenario } from '../../../support/application'
 import { mixFixture } from '../../../support/presentation'
 
@@ -94,5 +95,73 @@ describe('EvidenceDrawer', () => {
     // Assert
     expect(close).toHaveFocus()
     expect(onClose).toHaveBeenCalledTimes(2)
+  })
+})
+
+describe('EvidenceDrawer 표시 통화', () => {
+  const conversionStep = () => {
+    const dialog = screen.getByRole('dialog')
+    return within(dialog).getByRole('region', { name: '표시 통화 환산' })
+  }
+
+  it('원화로 표시하면 마지막 단계에 적용 환율, 원본 위치, 기준일을 보여준다', async () => {
+    // Act
+    await renderDrawer(syntheticScenario({ displayCurrency: 'KRW' }))
+
+    // Assert
+    const regions = within(screen.getByRole('dialog')).getAllByRole('region')
+    expect(regions.at(-1)).toBe(conversionStep())
+    const [rates] = within(conversionStep()).getAllByRole('table')
+    const applied = within(rates as HTMLElement).getByRole('row', { name: /적용 환율/ })
+    expect(applied).toHaveTextContent('1,300원/달러')
+    expect(applied).toHaveTextContent('Rates!KRW')
+    expect(conversionStep()).toHaveTextContent('기준정보 환율 기준일: 2026-09-25')
+    expect(conversionStep()).toHaveTextContent('표시 금액 = 계산 금액 × 적용 환율')
+  })
+
+  it('기간마다 환산 전 금액과 표시 금액을 함께 보여준다', async () => {
+    // Act
+    const { view } = await renderDrawer(syntheticScenario({ displayCurrency: 'KRW' }))
+
+    // Assert
+    const cell = view.cells.find(
+      (item) => item.workloadId === 'analysis' && item.optionId === 'gpu-rental',
+    )
+    const [, amounts] = within(conversionStep()).getAllByRole('table')
+    const rows = within(amounts as HTMLElement)
+      .getAllByRole('row')
+      .slice(1)
+    expect(rows.map((row) => row.querySelector('th')?.textContent)).toEqual(['1년차', '2년차'])
+    rows.forEach((row, index) => {
+      const cost = cell?.periods?.[index]?.cost
+      if (cost?.status !== 'calculated' || cost.value.original === undefined) {
+        throw new Error('환산한 산정 값이 아니다')
+      }
+      expect(row).toHaveTextContent(formatMoneyFull(cost.value.original))
+      expect(row).toHaveTextContent(formatMoneyFull(cost.value))
+    })
+  })
+
+  it('사용자가 입력한 환율이면 적용 환율의 출처를 사용자 입력으로 표시하고 기준정보 환율을 함께 보여준다', async () => {
+    // Act
+    await renderDrawer(syntheticScenario({ displayCurrency: 'KRW', exchangeRate: '1400' }))
+
+    // Assert
+    const [rates] = within(conversionStep()).getAllByRole('table')
+    const table = rates as HTMLElement
+    expect(within(table).getByRole('row', { name: /적용 환율/ })).toHaveTextContent('사용자 입력')
+    expect(within(table).getByRole('row', { name: /기준정보 환율/ })).toHaveTextContent(
+      '1,300원/달러',
+    )
+  })
+
+  it('기준정보 통화로 표시하면 환산 단계가 없다', async () => {
+    // Act
+    await renderDrawer()
+
+    // Assert
+    expect(
+      within(screen.getByRole('dialog')).queryByRole('region', { name: '표시 통화 환산' }),
+    ).toBeNull()
   })
 })

@@ -65,6 +65,9 @@ describe('화면 문구', () => {
       releaseWithSeatOption(),
     )
     const { view: crossover } = await crossoverFixture()
+    const { view: krw } = await mixFixture(
+      syntheticScenario({ displayCurrency: 'KRW', exchangeRate: '1400' }),
+    )
     const mixes = [plain, seat]
     const evidences: EvidenceDto[] = [
       ...mixes.flatMap((mix) =>
@@ -84,9 +87,11 @@ describe('화면 문구', () => {
           ]),
         ),
       ...crossover.costsAtUsage.flatMap(({ evidence }) => evidence),
+      ...(krw.record.conversion === undefined ? [] : [krw.record.conversion]),
     ]
 
     // Assert
+    expect(krw.record.conversion).toBeDefined()
     const names = new Set(
       evidences.flatMap(({ inputs }) => inputs.map(({ name }) => name.split(':')[0] ?? name)),
     )

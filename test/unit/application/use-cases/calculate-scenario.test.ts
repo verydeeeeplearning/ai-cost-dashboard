@@ -517,3 +517,30 @@ describe('CalculateScenario 업무 묶음', () => {
     expect(chat?.demand[0]?.participationRate).toBe('0.5')
   })
 })
+
+describe('CalculateScenario 표시 통화', () => {
+  it('입력 화면이 다시 보여주는 기준정보 단가는 원화로 표시해도 기준정보 통화를 유지한다', async () => {
+    // Act
+    const overview = await overviewWith(
+      releaseWithSeatOption(),
+      syntheticScenario({ displayCurrency: 'KRW' }),
+    )
+
+    // Assert
+    expect(overview.currency).toBe('USD')
+    const seat = overview.options.find(({ optionId }) => optionId === 'seat-team')
+    expect(
+      seat?.subscription?.prices.map(({ pricePerSeatPerMonth }) => pricePerSeatPerMonth.currency),
+    ).toEqual(['USD', 'USD'])
+  })
+
+  it('기준정보에 기록한 환율을 표시 통화 선택지로 반환한다', async () => {
+    // Act
+    const overview = await overviewOf()
+
+    // Assert
+    expect(overview.exchangeRates).toEqual([
+      { currency: 'KRW', rate: '1300', asOf: '2026-09-25', sourceRef: 'Rates!KRW' },
+    ])
+  })
+})

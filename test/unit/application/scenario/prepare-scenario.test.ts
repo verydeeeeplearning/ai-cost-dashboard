@@ -208,3 +208,71 @@ describe('canonicalJson', () => {
     )
   })
 })
+
+describe('prepareScenario 표시 통화', () => {
+  const dependencies = () => ({
+    referenceData: new FakeReferenceDataRepository(),
+    hasher: new FakeHasher(),
+  })
+
+  it('표시 통화가 기준정보 통화이면 환산 근거가 없고, 표시 통화를 지정하지 않은 입력과 같은 실행 ID를 만든다', async () => {
+    // Act
+    const [plain, usd] = await Promise.all([
+      prepareScenario(syntheticScenario(), dependencies()),
+      prepareScenario(syntheticScenario({ displayCurrency: 'USD' }), dependencies()),
+    ])
+
+    // Assert
+    expect(usd.record.conversion).toBeUndefined()
+    expect(usd.record.runId).toBe(plain.record.runId)
+  })
+
+  it('원화로 표시하면 기준정보 환율, 원본 위치, 기준일을 계산 기록의 환산 근거에 한 번 기록한다', async () => {
+    // Act
+    const prepared = await prepareScenario(
+      syntheticScenario({ displayCurrency: 'KRW' }),
+      dependencies(),
+    )
+
+    // Assert
+    expect(prepared.record.conversion).toEqual({
+      formulaId: 'currency.conversion',
+      inputs: [{ name: 'exchangeRate', value: '1300', unit: 'KRW/USD', sourceRef: 'Rates!KRW' }],
+      assumptions: [{ code: 'EXCHANGE_RATE_AS_OF', value: '2026-09-25' }],
+    })
+  })
+
+  it('사용자가 입력한 환율은 사용자 입력으로 기록하고, 기준정보 환율을 함께 기록한다', async () => {
+    // Act
+    const prepared = await prepareScenario(
+      syntheticScenario({ displayCurrency: 'KRW', exchangeRate: '1400' }),
+      dependencies(),
+    )
+
+    // Assert
+    expect(prepared.record.conversion?.inputs).toEqual([
+      { name: 'exchangeRate', value: '1400', unit: 'KRW/USD', sourceRef: 'user-input' },
+      { name: 'referenceExchangeRate', value: '1300', unit: 'KRW/USD', sourceRef: 'Rates!KRW' },
+    ])
+  })
+
+  it('계산 실행 ID에 표시 통화와 환율을 반영하고, 환율의 표기 차이는 같은 실행 ID로 정규화한다', async () => {
+    // Act
+    const [plain, krw, userRate, same] = await Promise.all([
+      prepareScenario(syntheticScenario(), dependencies()),
+      prepareScenario(syntheticScenario({ displayCurrency: 'KRW' }), dependencies()),
+      prepareScenario(
+        syntheticScenario({ displayCurrency: 'KRW', exchangeRate: '1400' }),
+        dependencies(),
+      ),
+      prepareScenario(
+        syntheticScenario({ displayCurrency: 'KRW', exchangeRate: '1400.00' }),
+        dependencies(),
+      ),
+    ])
+
+    // Assert
+    expect(new Set([plain, krw, userRate].map(({ record }) => record.runId)).size).toBe(3)
+    expect(same.record.runId).toBe(userRate.record.runId)
+  })
+})

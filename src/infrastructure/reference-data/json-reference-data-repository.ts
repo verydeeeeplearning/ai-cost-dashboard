@@ -125,6 +125,31 @@ function ruleIssues(document: Document): FieldIssue[] {
     ...document.deploymentOptions.flatMap((option, index) => optionIssues(option, index)),
     ...crossoverIssues(document),
     ...assumptionIssues(document),
+    ...exchangeRateIssues(document),
+  ]
+}
+
+/** 환율은 0보다 커야 하고, 릴리스 통화가 아닌 통화마다 하나만 기록한다. */
+function exchangeRateIssues(document: Document): FieldIssue[] {
+  return [
+    ...document.exchangeRates.flatMap(({ currency, rate }, index) => [
+      ...(currency === document.currency
+        ? [
+            issue(
+              `exchangeRates.${index}.currency`,
+              'SAME_CURRENCY',
+              '릴리스 통화의 환율은 기록하지 않는다',
+            ),
+          ]
+        : []),
+      ...(Decimal.parse(rate).isPositive()
+        ? []
+        : [issue(`exchangeRates.${index}.rate`, 'OUT_OF_RANGE', '환율은 0보다 커야 한다')]),
+    ]),
+    ...duplicateIssues(
+      document.exchangeRates.map(({ currency }) => currency),
+      (index) => `exchangeRates.${index}.currency`,
+    ),
   ]
 }
 
@@ -665,6 +690,15 @@ function toReferenceRelease(document: Document): ReferenceRelease {
         low: toAdjustment(range.low),
         high: toAdjustment(range.high),
         workloadSetIds: Object.freeze([...range.workloadSetIds]),
+      })),
+    ),
+    exchangeRates: freezeAll(
+      document.exchangeRates.map(({ currency, rate, asOf, sourceRef, note }) => ({
+        currency,
+        rate: Decimal.parse(rate),
+        asOf,
+        sourceRef,
+        ...optional('note', note),
       })),
     ),
     knownIssues: freezeAll(

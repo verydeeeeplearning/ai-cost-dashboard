@@ -65,6 +65,7 @@ export function validateScenarioFields(input: ScenarioInput, release: ScopedRele
     ...workloadIssues(input, release),
     ...throughputIssues(input),
     ...budgetIssues(input, release),
+    ...displayCurrencyIssues(input, release),
     ...selectionShapeIssues(input, release, 'selection'),
     ...selectionShapeIssues(input, release, 'baselineSelection'),
   ]
@@ -384,6 +385,35 @@ function budgetIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[
         ? currency
         : [issue('budget.mode', 'INVALID_VALUE', '정의되지 않은 예산 입력 방식이다')]
   }
+}
+
+/**
+ * 표시 통화는 기준정보 통화이거나 기준정보에 환율을 기록한 통화여야 한다. 사용자 입력 환율은 환산하는 표시 통화에만
+ * 입력하며, 0보다 커야 한다.
+ */
+function displayCurrencyIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[] {
+  const { displayCurrency, exchangeRate } = input
+  const known = [release.currency, ...release.exchangeRates.map(({ currency }) => currency)]
+  const currencyIssues =
+    displayCurrency === undefined || known.includes(displayCurrency)
+      ? []
+      : [issue('displayCurrency', 'UNKNOWN_CURRENCY', '기준정보에 환율이 없는 표시 통화다')]
+  if (exchangeRate === undefined) {
+    return currencyIssues
+  }
+  const converts = displayCurrency !== undefined && displayCurrency !== release.currency
+  return [
+    ...currencyIssues,
+    ...(converts
+      ? decimalIssues(exchangeRate, 'exchangeRate', { positive: true })
+      : [
+          issue(
+            'exchangeRate',
+            'NOT_APPLICABLE',
+            '환산하지 않는 표시 통화에는 환율을 입력하지 않는다',
+          ),
+        ]),
+  ]
 }
 
 function selectionShapeIssues(

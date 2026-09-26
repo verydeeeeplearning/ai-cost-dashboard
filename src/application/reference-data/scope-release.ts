@@ -26,6 +26,7 @@ export function scopeRelease(
     sourceNote: release.sourceNote,
     gpuSizing: release.gpuSizing,
     options: release.options,
+    exchangeRates: release.exchangeRates,
     knownIssues: release.knownIssues,
     workloadSet: summaryOf(set),
     workloadSets: Object.freeze(release.workloadSets.map(summaryOf)),

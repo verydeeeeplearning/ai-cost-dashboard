@@ -28,6 +28,20 @@ describe('SwitchWorkloadSet', () => {
     })
   })
 
+  it('표시 통화와 사용자 입력 환율은 업무와 관계없으므로 유지한다', async () => {
+    // Act
+    const result = await switcher().execute(
+      syntheticScenario({ displayCurrency: 'KRW', exchangeRate: '1400' }),
+      'synthetic-tasks',
+    )
+
+    // Assert
+    expect(result).toEqual({
+      ok: true,
+      value: taskScenario({ displayCurrency: 'KRW', exchangeRate: '1400' }),
+    })
+  })
+
   it('원래 묶음으로 돌아가면 그 묶음의 기본값을 사용한다', async () => {
     // Act
     const result = await switcher().execute(

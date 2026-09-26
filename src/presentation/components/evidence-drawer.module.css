@@ -48,6 +48,12 @@
   font-weight: 600;
 }
 
+/* 항목 이름은 단어 단위로만 줄을 바꾸고, 원본 주소처럼 긴 출처가 있어도 한 단어 폭 아래로 줄지 않는다. */
+.inputs tbody th {
+  min-width: 6.5em;
+  word-break: keep-all;
+}
+
 .value {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;

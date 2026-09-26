@@ -1331,6 +1331,15 @@
       "workloadSetIds": ["tasks"]
     }
   ],
+  "exchangeRates": [
+    {
+      "currency": "KRW",
+      "rate": "1355.05",
+      "asOf": "2026-09-25",
+      "sourceRef": "https://api.frankfurter.dev/v1/2026-09-25?base=USD&symbols=KRW",
+      "note": "유럽중앙은행(ECB) 기준 환율을 제공하는 Frankfurter API의 2026-09-25 값이다. 워크북에는 환율이 없으므로 외부 기준 환율을 기록했다. 2C 단계에서 환율 자동 수집으로 바꾼다."
+    }
+  ],
   "knownIssues": [
     {
       "id": "open-api-price-conflict",

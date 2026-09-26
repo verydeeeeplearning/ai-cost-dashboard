@@ -8,9 +8,12 @@ import type {
   SearchUnknown,
   ThroughputThresholdResult,
 } from '@/domain/services/crossover'
-import { toCostValueDto, toMoneyDto } from './domain-dto'
+import type { MoneyDisplay } from './money-display'
 
-export function toCrossoverResultDto(result: CrossoverResult): SearchResultDto<{
+export function toCrossoverResultDto(
+  result: CrossoverResult,
+  display: MoneyDisplay,
+): SearchResultDto<{
   readonly monthlyTokens: string
   readonly selfHostCost: MoneyDto
   readonly apiCost: MoneyDto
@@ -21,12 +24,15 @@ export function toCrossoverResultDto(result: CrossoverResult): SearchResultDto<{
   return {
     status: 'found',
     monthlyTokens: result.monthlyTokens.toString(),
-    selfHostCost: toMoneyDto(result.selfHostCost),
-    apiCost: toMoneyDto(result.apiCost),
+    selfHostCost: display.money(result.selfHostCost),
+    apiCost: display.money(result.apiCost),
   }
 }
 
-export function toThresholdResultDto(result: ThroughputThresholdResult): SearchResultDto<{
+export function toThresholdResultDto(
+  result: ThroughputThresholdResult,
+  display: MoneyDisplay,
+): SearchResultDto<{
   readonly tokensPerGpuPerMonth: string
   readonly selfHostCost: MoneyDto
   readonly apiCost: MoneyDto
@@ -37,8 +43,8 @@ export function toThresholdResultDto(result: ThroughputThresholdResult): SearchR
   return {
     status: 'found',
     tokensPerGpuPerMonth: result.tokensPerGpuPerMonth.toString(),
-    selfHostCost: toMoneyDto(result.selfHostCost),
-    apiCost: toMoneyDto(result.apiCost),
+    selfHostCost: display.money(result.selfHostCost),
+    apiCost: display.money(result.apiCost),
   }
 }
 
@@ -48,18 +54,21 @@ function notFoundDto(result: SearchNotFound | SearchUnknown): SearchResultDto<ne
     : { status: 'unknown', reasonCode: result.reasonCode, missingFields: [...result.missingFields] }
 }
 
-export function toUsageRankingDto(comparison: MonthlyCostComparison<string>): UsageRankingDto {
+export function toUsageRankingDto(
+  comparison: MonthlyCostComparison<string>,
+  display: MoneyDisplay,
+): UsageRankingDto {
   const { ranking, gapToRunnerUp } = comparison
   return {
     ranked: ranking.ranked.map(({ key, rank, amount }) => ({
       optionId: key,
       rank,
-      amount: toMoneyDto(amount),
+      amount: display.money(amount),
     })),
     excluded: ranking.excluded.map(({ key, cost }) => ({
       optionId: key,
-      cost: toCostValueDto(cost),
+      cost: display.cost(cost),
     })),
-    ...(gapToRunnerUp === undefined ? {} : { gapToRunnerUp: toMoneyDto(gapToRunnerUp) }),
+    ...(gapToRunnerUp === undefined ? {} : { gapToRunnerUp: display.money(gapToRunnerUp) }),
   }
 }

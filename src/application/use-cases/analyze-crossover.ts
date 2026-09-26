@@ -2,7 +2,7 @@ import type { CrossoverSettings, CrossoverViewDto } from '@/application/dtos/cro
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { ApplicationError, type FieldIssue, type Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
-import { toCostValueDto, toEvidenceDto } from '@/application/mappers/domain-dto'
+import { toEvidenceDto } from '@/application/mappers/domain-dto'
 import {
   toCrossoverResultDto,
   toThresholdResultDto,
@@ -99,7 +99,7 @@ function normalizedSettings(settings: CrossoverSettings, release: ScopedRelease)
 }
 
 function crossoverView(
-  { release, model: scenarioModel, record }: PreparedScenario,
+  { release, model: scenarioModel, record, display }: PreparedScenario,
   settings: CrossoverSettings,
 ): CrossoverViewDto {
   const defaults = release.defaults.crossover
@@ -175,14 +175,14 @@ function crossoverView(
       maxMonthlyTokens: defaults.maxMonthlyTokens.toString(),
     },
     throughput: toThroughputDto(model.throughput),
-    operatingCostPerMonth: toCostValueDto(basis.operatingCostPerMonth),
+    operatingCostPerMonth: display.cost(basis.operatingCostPerMonth),
     series: [
       ...apiOptions.map((api) => ({
         optionId: api.id,
         kind: 'api' as const,
         points: chartTokens.map((tokens) => ({
           monthlyTokens: tokens.toString(),
-          cost: toCostValueDto(apiCostAt(api, tokens)),
+          cost: display.cost(apiCostAt(api, tokens)),
         })),
       })),
       {
@@ -190,13 +190,13 @@ function crossoverView(
         kind: 'gpu' as const,
         points: chartTokens.map((tokens) => ({
           monthlyTokens: tokens.toString(),
-          cost: toCostValueDto(selfHostMonthlyCostAt(selfHost, tokens, usageMix)),
+          cost: display.cost(selfHostMonthlyCostAt(selfHost, tokens, usageMix)),
         })),
       },
     ],
     costsAtUsage: atUsage.map(({ optionId, detail }) => ({
       optionId,
-      cost: toCostValueDto(detail.cost),
+      cost: display.cost(detail.cost),
       ...(detail.sizing?.status === 'calculated'
         ? { provisionedGpus: detail.sizing.provisionedGpus.toString() }
         : {}),
@@ -206,6 +206,7 @@ function crossoverView(
       compareMonthlyCosts(
         atUsage.map(({ optionId, detail }) => ({ key: optionId, cost: detail.cost })),
       ),
+      display,
     ),
     crossovers: apiOptions.map((api) => ({
       apiOptionId: api.id,
@@ -218,6 +219,7 @@ function crossoverView(
           minMonthlyTokens: defaults.minMonthlyTokens,
           maxMonthlyTokens: defaults.maxMonthlyTokens,
         }),
+        display,
       ),
     })),
     threshold: {
@@ -232,6 +234,7 @@ function crossoverView(
           step: defaults.thresholdStep,
           maxThroughput: defaults.maxThroughput,
         }),
+        display,
       ),
     },
   })

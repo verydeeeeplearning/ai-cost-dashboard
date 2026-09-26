@@ -11,12 +11,8 @@ import type {
 import type { BudgetInput, ScenarioInput } from '@/application/dtos/scenario-input'
 import type { Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
-import {
-  toCostValueDto,
-  toEvidenceDto,
-  toMoneyDto,
-  toRatioDto,
-} from '@/application/mappers/domain-dto'
+import { toEvidenceDto, toRatioDto } from '@/application/mappers/domain-dto'
+import type { MoneyDisplay } from '@/application/mappers/money-display'
 import { toComparabilityDto } from '@/application/mappers/mix-dto'
 import { toThresholdResultDto } from '@/application/mappers/search-dto'
 import { toThroughputDto } from '@/application/mappers/throughput-dto'
@@ -80,7 +76,7 @@ export class ComposeDecisionSummary {
   }
 }
 
-function composeSummary({ model, record }: PreparedScenario): DecisionSummaryDto {
+function composeSummary({ model, record, display }: PreparedScenario): DecisionSummaryDto {
   const { selection, baselineSelection } = model.input
   const selected = evaluateMix(model, selection)
   const baseline = evaluateMix(model, baselineSelection)
@@ -124,31 +120,36 @@ function composeSummary({ model, record }: PreparedScenario): DecisionSummaryDto
         conditions: gate.status === 'conditional' && comparesBaseline ? sensitivity.conditions : [],
         ...(comparesBaseline ? { baseline: comparison } : {}),
       }),
+      display,
     )
   })
-  const tippingPoint = tippingPointOf(model)
+  const tippingPoint = tippingPointOf(model, display)
   return deepFreeze({
     record,
     statements,
     comparability: toComparabilityDto(comparability),
     workloadsWithoutQualityCondition: [...model.workloadsWithoutQualityCondition],
     budget: {
-      periods: summaryPeriods(model, selected),
-      cumulative: toCostValueDto(selected.cumulative),
+      periods: summaryPeriods(model, selected, display),
+      cumulative: display.cost(selected.cumulative),
     },
-    kpis: summaryKpis(model, selected),
+    kpis: summaryKpis(model, selected, display),
     savings: {
-      baselineCumulative: toCostValueDto(baseline.cumulative),
-      difference: toCostValueDto(comparison.difference),
+      baselineCumulative: display.cost(baseline.cumulative),
+      difference: display.cost(comparison.difference),
       changeRate: toRatioDto(comparison.changeRate),
     },
     ...(tippingPoint === undefined ? {} : { tippingPoint }),
-    assumptions: assessments.map(toAssumptionDto),
+    assumptions: assessments.map((assessment) => toAssumptionDto(assessment, display)),
   })
 }
 
 /** 기간마다 선택 조합의 금액, 단위 비용, 기간별 예산 대비 차이를 정리한다. */
-function summaryPeriods(model: ScenarioModel, selected: MixEvaluation): SummaryPeriodDto[] {
+function summaryPeriods(
+  model: ScenarioModel,
+  selected: MixEvaluation,
+  display: MoneyDisplay,
+): SummaryPeriodDto[] {
   const { budget } = model.input
   return selected.result.tco.map((period) => {
     const { employees, months } = required(
@@ -158,17 +159,25 @@ function summaryPeriods(model: ScenarioModel, selected: MixEvaluation): SummaryP
     const budgetAmount = budget?.mode === 'periods' ? budget.periods[period.periodId] : undefined
     return {
       periodId: period.periodId,
-      total: toCostValueDto(period.annual),
-      cumulative: toCostValueDto(period.cumulative),
+      total: display.cost(period.annual),
+      cumulative: display.cost(period.cumulative),
       costPerUserPerMonth: toUnitCostDto(
         calculateMonthlyCostPerUser(period.annual, [{ users: employees, months }]),
+        display,
       ),
       costPerRequest: toUnitCostDto(
         calculateCostPerRequest(period.annual, requestsIn(model, [period.periodId])),
+        display,
       ),
       ...(budgetAmount === undefined
         ? {}
-        : { budgetVariance: toBudgetVarianceDto(period.annual, moneyOf(model, budgetAmount)) }),
+        : {
+            budgetVariance: toBudgetVarianceDto(
+              period.annual,
+              moneyOf(model, budgetAmount),
+              display,
+            ),
+          }),
     }
   })
 }
@@ -177,7 +186,11 @@ function summaryPeriods(model: ScenarioModel, selected: MixEvaluation): SummaryP
  * 전체 기간의 단위 비용과 누적 예산 대비 차이다. 1인당 월 비용은 기간별 직원 수를 기준으로 한다. 같은 직원이
  * 여러 업무를 사용할 수 있으므로 업무별 사용자 수를 더하면 사용자를 중복해서 세기 때문이다.
  */
-function summaryKpis(model: ScenarioModel, selected: MixEvaluation): SummaryKpisDto {
+function summaryKpis(
+  model: ScenarioModel,
+  selected: MixEvaluation,
+  display: MoneyDisplay,
+): SummaryKpisDto {
   const { budget } = model.input
   const periodIds = model.periods.map(({ periodId }) => periodId)
   return {
@@ -186,9 +199,11 @@ function summaryKpis(model: ScenarioModel, selected: MixEvaluation): SummaryKpis
         selected.cumulative,
         model.periods.map(({ employees, months }) => ({ users: employees, months })),
       ),
+      display,
     ),
     costPerRequest: toUnitCostDto(
       calculateCostPerRequest(selected.cumulative, requestsIn(model, periodIds)),
+      display,
     ),
     ...(budget === undefined
       ? {}
@@ -198,6 +213,7 @@ function summaryKpis(model: ScenarioModel, selected: MixEvaluation): SummaryKpis
             ...toBudgetVarianceDto(
               selected.cumulative,
               Money.of(totalBudget(budget), model.release.currency),
+              display,
             ),
           },
         }),
@@ -225,16 +241,24 @@ function moneyOf(model: ScenarioModel, amount: string): Money {
   return Money.of(Decimal.parse(amount), model.release.currency)
 }
 
-function toUnitCostDto({ cost, evidence }: CostCalculation): UnitCostDto {
-  return { cost: toCostValueDto(cost), evidence: toEvidenceDto(evidence) }
+function toUnitCostDto({ cost, evidence }: CostCalculation, display: MoneyDisplay): UnitCostDto {
+  return { cost: display.cost(cost), evidence: toEvidenceDto(evidence) }
 }
 
-function toBudgetVarianceDto(forecast: CostValue, budget: Money): BudgetVarianceDto {
+/**
+ * 예산 대비 차이다. 예산 금액도 표시 통화로 환산한다. 예산은 기간별 비용 차트에서 비용과 같은 축에 표시하므로,
+ * 입력 통화로 두면 한 차트 안에서 통화가 섞이기 때문이다. 입력 칸은 환산 전 금액을 사용한다.
+ */
+function toBudgetVarianceDto(
+  forecast: CostValue,
+  budget: Money,
+  display: MoneyDisplay,
+): BudgetVarianceDto {
   const comparison = compareWithBudget(forecast, budget)
   return {
-    budget: toMoneyDto(budget),
-    forecast: toCostValueDto(forecast),
-    variance: toCostValueDto(comparison.variance),
+    budget: display.money(budget),
+    forecast: display.cost(forecast),
+    variance: display.cost(comparison.variance),
     varianceRate: toRatioDto(comparison.varianceRate),
     evidence: toEvidenceDto(comparison.evidence),
   }
@@ -324,7 +348,7 @@ function isZeroCost(cost: CostValue): boolean {
  * 결론이 달라지는 GPU 처리량이다. 선택 조합의 GPU 임대 대안(없으면 기준정보의 전환 지점 기본 대안)과
  * 같은 등급의 API 대안 중 월 비용이 가장 낮은 대안을, 사용량이 있는 마지막 기간의 월 사용량에서 비교한다.
  */
-function tippingPointOf(model: ScenarioModel): TippingPointDto | undefined {
+function tippingPointOf(model: ScenarioModel, display: MoneyDisplay): TippingPointDto | undefined {
   const { release } = model
   const defaults = release.defaults.crossover
   const selfHostOptionId = [
@@ -349,7 +373,7 @@ function tippingPointOf(model: ScenarioModel): TippingPointDto | undefined {
     periodId: usage.periodId,
     monthlyTokens: usage.monthlyTokens.toString(),
     throughput: toThroughputDto(model.throughput),
-    operatingCostPerMonth: toCostValueDto(basis.operatingCostPerMonth),
+    operatingCostPerMonth: display.cost(basis.operatingCostPerMonth),
     result: toThresholdResultDto(
       findThroughputThreshold({
         api,
@@ -360,11 +384,12 @@ function tippingPointOf(model: ScenarioModel): TippingPointDto | undefined {
         step: defaults.thresholdStep,
         maxThroughput: defaults.maxThroughput,
       }),
+      display,
     ),
   }
 }
 
-function toStatementDto(statement: DecisionStatement): DecisionStatementDto {
+function toStatementDto(statement: DecisionStatement, display: MoneyDisplay): DecisionStatementDto {
   const { recommendation } = statement
   const baseline = recommendation?.baseline
   return {
@@ -375,12 +400,12 @@ function toStatementDto(statement: DecisionStatement): DecisionStatementDto {
       : {
           recommendation: {
             selection: recommendation.selection.map((item) => ({ ...item })),
-            total: toMoneyDto(recommendation.total),
+            total: display.money(recommendation.total),
             ...(baseline === undefined
               ? {}
               : {
                   baseline: {
-                    difference: toMoneyDto(baseline.difference),
+                    difference: display.money(baseline.difference),
                     ...(baseline.changeRate === undefined
                       ? {}
                       : { changeRate: baseline.changeRate.toString() }),
@@ -393,10 +418,10 @@ function toStatementDto(statement: DecisionStatement): DecisionStatementDto {
   }
 }
 
-function toAssumptionDto(assessment: AssumptionAssessment): AssumptionDto {
+function toAssumptionDto(assessment: AssumptionAssessment, display: MoneyDisplay): AssumptionDto {
   const { range } = assessment
   const outcome = ({ total, preference }: AssumptionOutcome) => ({
-    total: toCostValueDto(total),
+    total: display.cost(total),
     preferred: preference,
   })
   return {
@@ -407,7 +432,7 @@ function toAssumptionDto(assessment: AssumptionAssessment): AssumptionDto {
     low: outcome(assessment.low),
     base: outcome(assessment.base),
     high: outcome(assessment.high),
-    swing: toCostValueDto(assessment.swing),
+    swing: display.cost(assessment.swing),
     changesDecision: assessment.changesDecision,
   }
 }

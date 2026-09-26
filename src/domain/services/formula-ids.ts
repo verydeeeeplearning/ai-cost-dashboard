@@ -17,6 +17,7 @@ export const FORMULA_IDS = Object.freeze({
   monthlyCostPerUser: 'unit.monthly_cost_per_user',
   costPerRequest: 'unit.cost_per_request',
   budgetVariance: 'budget.variance',
+  currencyConversion: 'currency.conversion',
 } as const)
 
 /** 계산 근거에 기록하는 가정 코드다. */
@@ -30,4 +31,5 @@ export const ASSUMPTION_CODES = Object.freeze({
   costBasis: 'COST_BASIS',
   allocationBasis: 'ALLOCATION_BASIS',
   seatBilling: 'SEAT_BILLING',
+  exchangeRateAsOf: 'EXCHANGE_RATE_AS_OF',
 } as const)

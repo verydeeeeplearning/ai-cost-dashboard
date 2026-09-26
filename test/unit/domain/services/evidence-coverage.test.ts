@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createGpuOption, createSeatOption } from '@/domain/entities/deployment-option'
 import { calculateApiCost } from '@/domain/services/api-cost'
 import { compareWithBudget } from '@/domain/services/budget-comparison'
+import { currencyConversionOf } from '@/domain/services/currency-conversion'
 import { calculateDemand } from '@/domain/services/demand'
 import { FORMULA_IDS } from '@/domain/services/formula-ids'
 import { sizeGpus } from '@/domain/services/gpu-sizing'
@@ -17,6 +18,7 @@ import {
 } from '@/domain/services/unit-cost'
 import { calculatedCost } from '@/domain/value-objects/cost-value'
 import type { Evidence } from '@/domain/value-objects/evidence'
+import { ExchangeRate } from '@/domain/value-objects/exchange-rate'
 import { createResponseTarget } from '@/domain/value-objects/response-target'
 import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
 import { tokenVolume } from '@/domain/value-objects/token-volume'
@@ -128,6 +130,12 @@ function runAllCalculations() {
     },
   })
 
+  const conversion = currencyConversionOf({
+    rate: ExchangeRate.of('USD', 'KRW', d('1355.05')),
+    asOf: '2026-09-25',
+    sourceRef: 'api.frankfurter.dev',
+  })
+
   const evidences: Evidence[] = [
     demand.evidence,
     demandByUsers.evidence,
@@ -149,6 +157,7 @@ function runAllCalculations() {
     budget.evidence,
     throughput.evidence,
     sizingByResponseSpeed.evidence,
+    conversion.evidence,
   ]
   return {
     results: {
@@ -168,6 +177,7 @@ function runAllCalculations() {
       budget,
       throughput,
       sizingByResponseSpeed,
+      conversion,
     },
     evidences,
   }

@@ -6,6 +6,7 @@ import type {
   CostValueDto,
   EvidenceDto,
   EvidenceInputDto,
+  MoneyDto,
 } from '@/application/dtos/common'
 import { USER_INPUT_SOURCE } from '@/application/dtos/common'
 import {
@@ -18,7 +19,7 @@ import {
   PRICING_CONDITION_LABELS,
   UNIT_LABELS,
 } from '@/presentation/copy'
-import { groupDigits } from '@/presentation/view-models/format'
+import { formatMoneyFull, groupDigits } from '@/presentation/view-models/format'
 import { ratioToPercent } from '@/presentation/view-models/percent'
 import { CostValueCell } from './cost-value-cell'
 import styles from './evidence-drawer.module.css'
@@ -43,7 +44,10 @@ interface EvidenceDrawerProps {
   readonly onClose: () => void
 }
 
-/** 금액의 근거 보기다. 기간마다 금액을 계산한 산식, 입력값, 원본 위치, 계산 가정을 계산 순서대로 표시한다. */
+/**
+ * 금액의 근거 보기다. 기간마다 금액을 계산한 산식, 입력값, 원본 위치, 계산 가정을 계산 순서대로 표시한다. 금액을
+ * 표시 통화로 환산했으면 마지막 단계로 적용 환율과 항목별 환산 전 금액을 표시한다.
+ */
 export function EvidenceDrawer({ title, note, sections, record, onClose }: EvidenceDrawerProps) {
   return (
     <SideDrawer title={title} onClose={onClose}>
@@ -51,6 +55,9 @@ export function EvidenceDrawer({ title, note, sections, record, onClose }: Evide
       {sections.map((section) => (
         <Section key={section.heading} section={section} />
       ))}
+      {record.conversion === undefined ? null : (
+        <ConversionStep conversion={record.conversion} sections={sections} />
+      )}
       <RecordLine record={record} />
     </SideDrawer>
   )
@@ -69,6 +76,62 @@ function Section({ section }: { readonly section: EvidenceSection }) {
       ))}
     </section>
   )
+}
+
+/**
+ * 표시 통화 환산 단계다. 결과 금액은 기준정보 통화로 계산한 뒤 표시할 때 환산하므로, 적용 환율의 근거와 항목별
+ * 환산 전 금액을 함께 보여준다.
+ */
+function ConversionStep({
+  conversion,
+  sections,
+}: {
+  readonly conversion: EvidenceDto
+  readonly sections: readonly EvidenceSection[]
+}) {
+  const headingId = useId()
+  const copy = COPY.evidence
+  const rows = sections.flatMap(({ heading, cost }) => {
+    const shown = shownMoneyOf(cost)
+    return shown?.original === undefined ? [] : [{ heading, shown, original: shown.original }]
+  })
+  return (
+    <section aria-labelledby={headingId} className={styles.section}>
+      <h3 id={headingId} className={styles.sectionHeading}>
+        <span>{copy.conversionHeading}</span>
+      </h3>
+      <Evidence evidence={conversion} />
+      {rows.length === 0 ? null : (
+        <table className={styles.inputs}>
+          <caption className={styles.srOnly}>{copy.conversionAmounts}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{copy.nameColumn}</th>
+              <th scope="col">{copy.originalColumn}</th>
+              <th scope="col">{copy.shownColumn}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.heading}>
+                <th scope="row">{row.heading}</th>
+                <td className={styles.value}>{formatMoneyFull(row.original)}</td>
+                <td className={styles.value}>{formatMoneyFull(row.shown)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </section>
+  )
+}
+
+/** 화면에 표시한 금액이다. 산정 값은 금액이고, 미산정 값은 산정 부분 금액이다. */
+function shownMoneyOf(cost: CostValueDto): MoneyDto | undefined {
+  if (cost.status === 'calculated') {
+    return cost.value
+  }
+  return cost.status === 'unknown' ? cost.knownPartial : undefined
 }
 
 function Evidence({ evidence }: { readonly evidence: EvidenceDto }) {

@@ -8,16 +8,20 @@ export function toMoneyDto(money: Money): MoneyDto {
   return Object.freeze({ amount: money.amount.toString(), currency: money.currency })
 }
 
-export function toCostValueDto(cost: CostValue): CostValueDto {
+/** 비용 값을 DTO로 바꾼다. 금액은 moneyDto로 바꾸며, 표시 통화 매퍼가 환산 함수를 전달한다. */
+export function toCostValueDto(
+  cost: CostValue,
+  moneyDto: (money: Money) => MoneyDto = toMoneyDto,
+): CostValueDto {
   switch (cost.status) {
     case 'calculated':
-      return Object.freeze({ status: 'calculated', value: toMoneyDto(cost.value) })
+      return Object.freeze({ status: 'calculated', value: moneyDto(cost.value) })
     case 'unknown':
       return Object.freeze({
         status: 'unknown',
         reasonCode: cost.reasonCode,
         missingFields: Object.freeze([...cost.missingFields]),
-        ...(cost.knownPartial === undefined ? {} : { knownPartial: toMoneyDto(cost.knownPartial) }),
+        ...(cost.knownPartial === undefined ? {} : { knownPartial: moneyDto(cost.knownPartial) }),
       })
     case 'not_applicable':
       return Object.freeze({ status: 'not_applicable', reasonCode: cost.reasonCode })

@@ -1,6 +1,7 @@
-import type { CalculationRecordDto } from '@/application/dtos/common'
+import type { CalculationRecordDto, CostValueDto } from '@/application/dtos/common'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { Result } from '@/application/errors'
+import type { MoneyDisplay } from '@/application/mappers/money-display'
 import type { ExportTable, ExportedFile, ResultExporter } from '@/application/ports/result-exporter'
 import { evaluateMix } from '@/application/scenario/mix-evaluation'
 import {
@@ -40,22 +41,27 @@ export class ExportResultCsv {
 
   execute(input: ScenarioInput): Promise<Result<ExportedFile>> {
     return runUseCase(async () => {
-      const { model, record } = await prepareScenario(input, this.dependencies)
+      const { model, record, display } = await prepareScenario(input, this.dependencies)
       return this.dependencies.exporter.exportTable(
-        resultTable(model, record),
+        resultTable(model, record, display),
         `ai-cost-${record.runId}`,
       )
     })
   }
 }
 
-function resultTable(model: ScenarioModel, record: CalculationRecordDto): ExportTable {
+/** 금액은 화면과 같은 표시 통화로 내보낸다. 파일의 계산 실행 ID가 화면과 같기 때문이다. */
+function resultTable(
+  model: ScenarioModel,
+  record: CalculationRecordDto,
+  display: MoneyDisplay,
+): ExportTable {
   const selected = evaluateMix(model, model.input.selection)
   const row = (subject: string, option: string, period: string, cost: CostValue) => [
     subject,
     option,
     period,
-    ...costColumns(cost),
+    ...costColumns(display.cost(cost)),
     record.releaseId,
     record.runId,
   ]
@@ -100,10 +106,10 @@ function optionNameOf(model: ScenarioModel, optionId: string): string {
 }
 
 /** 상태, 금액, 통화, 사유 열이다. 산정 값이 아니면 금액과 통화를 비운다. */
-function costColumns(cost: CostValue): [string, string, string, string] {
+function costColumns(cost: CostValueDto): [string, string, string, string] {
   switch (cost.status) {
     case 'calculated':
-      return [cost.status, cost.value.amount.toString(), cost.value.currency, '']
+      return [cost.status, cost.value.amount, cost.value.currency, '']
     case 'unknown':
       return [
         cost.status,

@@ -107,6 +107,8 @@ const scenarioV3Schema = z.strictObject({
   workloadSetId: identifier,
   workloads: z.array(workloadSchema).max(100),
   budget: budgetSchema.optional(),
+  displayCurrency: currencyCode.optional(),
+  exchangeRate: decimalText.optional(),
 })
 
 /**

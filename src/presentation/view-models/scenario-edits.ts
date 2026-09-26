@@ -7,7 +7,7 @@ import {
 } from '@/application/dtos/scenario-input'
 
 /** 시나리오에서 비워 둘 수 있는 항목이다. 비우면 기준정보의 기본값으로 계산한다. */
-type OptionalScenarioField = 'budget' | 'throughput'
+type OptionalScenarioField = 'budget' | 'throughput' | 'displayCurrency' | 'exchangeRate'
 
 /**
  * 시나리오의 선택 항목 하나를 바꾼 새 시나리오를 만든다. 값이 없으면 항목을 빼서 기본값으로 계산하게 한다.
@@ -22,6 +22,42 @@ export function withScenarioField<K extends OptionalScenarioField>(
     Object.entries(scenario).filter(([name]) => name !== key),
   ) as ScenarioInput
   return value === undefined ? rest : { ...rest, [key]: value }
+}
+
+/**
+ * 표시 통화를 바꾼 새 시나리오를 만든다. 기준정보 통화를 고르면 표시 통화 항목을 빼서 환산하지 않게 한다. 사용자 입력
+ * 환율은 표시 통화마다 다르므로 표시 통화를 바꾸면 뺀다.
+ */
+export function withDisplayCurrency(
+  scenario: ScenarioInput,
+  currency: string,
+  sourceCurrency: string,
+): ScenarioInput {
+  const withoutRate = withScenarioField(scenario, 'exchangeRate', undefined)
+  return withScenarioField(
+    withoutRate,
+    'displayCurrency',
+    currency === sourceCurrency ? undefined : currency,
+  )
+}
+
+/**
+ * 표시 통화와 환율만 바꾼 새 시나리오를 만든다. 화면이 복사한 시나리오를 문맥 막대에서 바꾼 표시 설정과 맞출 때
+ * 사용하며, 다른 입력은 화면의 값을 유지한다. 표시 설정이 같으면 원래 시나리오를 그대로 반환한다.
+ */
+export function withDisplaySettings(
+  scenario: ScenarioInput,
+  displayCurrency: string | undefined,
+  exchangeRate: string | undefined,
+): ScenarioInput {
+  if (scenario.displayCurrency === displayCurrency && scenario.exchangeRate === exchangeRate) {
+    return scenario
+  }
+  return withScenarioField(
+    withScenarioField(scenario, 'displayCurrency', displayCurrency),
+    'exchangeRate',
+    exchangeRate,
+  )
 }
 
 /**

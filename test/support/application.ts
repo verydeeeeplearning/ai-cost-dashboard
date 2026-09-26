@@ -63,6 +63,9 @@ export const TASK_SET: WorkloadSetSummary = Object.freeze({
   description: '업무별 사용자 수로 수요를 계산하는 합성 업무 묶음이다.',
 })
 
+/** 합성 기준정보에 기록한 1달러당 원화 환율이다. */
+export const SYNTHETIC_KRW_RATE = '1300'
+
 /**
  * 계산하기 쉬운 합성 기준정보다. 월 수요는 chat 입력·출력 100M, analysis 입력 40M·출력 10M,
  * agent 입력 20M·출력 10M이며, 2년차는 직원 수가 두 배라 수요도 두 배다. agent는 자동 실행 업무다.
@@ -195,6 +198,14 @@ export function syntheticRelease(overrides: Partial<ScopedRelease> = {}): Scoped
         high: { kind: 'employees_multiplier', factor: d('1.5') },
       },
     ],
+    exchangeRates: [
+      {
+        currency: 'KRW',
+        rate: d(SYNTHETIC_KRW_RATE),
+        asOf: '2026-09-25',
+        sourceRef: 'Rates!KRW',
+      },
+    ],
     knownIssues: [{ id: 'sample-issue', title: '확인 사항', detail: '설명', refs: ['Sheet!A1'] }],
     ...overrides,
   }
@@ -316,6 +327,7 @@ export function toReferenceReleases(scoped: readonly ScopedRelease[]): Reference
         crossover: first.defaults.crossover,
       },
       assumptionRanges: [...ranges.values()],
+      exchangeRates: first.exchangeRates,
       knownIssues: first.knownIssues,
     }
   })
@@ -535,4 +547,39 @@ export function withParticipation(
       participationRates: rates[item.workloadId] ?? item.participationRates,
     })),
   }
+}
+
+/**
+ * 결과 DTO의 모든 USD 금액을 원화로 환산한 값이다. 표시 통화 테스트의 기대값으로 사용한다. 금액 DTO는
+ * amount와 currency만 가진 객체이며, 근거의 입력값은 형태가 다르므로 바꾸지 않는다.
+ */
+export function convertedToKrw<T>(value: T, rate: string = SYNTHETIC_KRW_RATE): T {
+  if (Array.isArray(value)) {
+    return value.map((item: unknown) => convertedToKrw(item, rate)) as T
+  }
+  if (value === null || typeof value !== 'object') {
+    return value
+  }
+  const entries = Object.entries(value)
+  const record = Object.fromEntries(entries)
+  const isUsdMoney =
+    entries.length === 2 && typeof record.amount === 'string' && record.currency === 'USD'
+  if (isUsdMoney) {
+    return {
+      amount: Decimal.parse(record.amount as string)
+        .times(Decimal.parse(rate))
+        .toString(),
+      currency: 'KRW',
+      original: { amount: record.amount, currency: 'USD' },
+    } as T
+  }
+  return Object.fromEntries(entries.map(([key, item]) => [key, convertedToKrw(item, rate)])) as T
+}
+
+/** 계산 기록을 뺀 결과다. 표시 통화가 다르면 계산 실행 ID가 다르므로 금액만 비교할 때 사용한다. */
+export function withoutRecord<T extends object>(view: T): Omit<T, 'record'> {
+  return Object.fromEntries(Object.entries(view).filter(([key]) => key !== 'record')) as Omit<
+    T,
+    'record'
+  >
 }

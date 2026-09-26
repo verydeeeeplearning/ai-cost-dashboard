@@ -6,6 +6,8 @@ export type { CostComponent }
 export interface MoneyDto {
   readonly amount: string
   readonly currency: string
+  /** 환산 전 금액이다. 표시 통화로 환산한 금액에만 있으며, 입력 칸은 이 금액(입력 통화)을 사용한다. */
+  readonly original?: MoneyDto
 }
 
 /** 비용 값의 상태다. 미산정과 적용 불가는 금액 없이 사유만 가진다. */
@@ -49,6 +51,11 @@ export interface CalculationRecordDto {
   readonly verification: 'unverified' | 'verified'
   readonly engineVersion: string
   readonly inputHash: string
+  /**
+   * 표시 통화 환산의 근거다. 적용 환율, 원본 위치, 환율 기준일을 기록한다. 결과 금액의 근거는 계산 통화로
+   * 기록하므로, 환산 근거는 계산 기록에 한 번만 둔다. 환산하지 않으면 없다.
+   */
+  readonly conversion?: EvidenceDto
 }
 
 export interface PeriodDto {

@@ -1,12 +1,13 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { ApplicationErrorDto, Result } from '@/application/errors'
 import type { MixViewDto } from '@/application/dtos/mix-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
 import { COPY } from '@/presentation/copy'
 import { periodRangeLabel } from '@/presentation/view-models/format'
+import { withDisplaySettings } from '@/presentation/view-models/scenario-edits'
 import { totalsEvidence, type TotalsTarget } from '@/presentation/view-models/totals-evidence'
 import { ConditionTable } from './condition-table'
 import { Panel } from './dashboard-grid'
@@ -51,7 +52,13 @@ interface EvidenceTarget {
  * 이전 입력 기준이라고 표시한다. 이전 금액을 새 결과처럼 보여주지 않는다.
  */
 export function MixBuilder({ initialScenario, services, onScenarioChange }: MixBuilderProps) {
-  const [scenario, setScenario] = useState(initialScenario)
+  const [edited, setScenario] = useState(initialScenario)
+  // 표시 통화와 환율은 문맥 막대가 바꾸므로 저장소의 값을 사용하고, 다른 입력은 화면에서 바꾼 값을 사용한다.
+  const { displayCurrency, exchangeRate } = initialScenario
+  const scenario = useMemo(
+    () => withDisplaySettings(edited, displayCurrency, exchangeRate),
+    [edited, displayCurrency, exchangeRate],
+  )
   const [calculated, setCalculated] = useState<Calculated>()
   const [outcome, setOutcome] = useState<Outcome>()
   const [evidenceTarget, setEvidenceTarget] = useState<EvidenceTarget | TotalsTarget>()

@@ -188,3 +188,40 @@ describe('MixBuilder', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('RELEASE_NOT_FOUND')
   })
 })
+
+describe('MixBuilder 표시 통화', () => {
+  it('문맥 막대에서 바꾼 표시 통화와 환율을 반영하고, 화면에서 바꾼 다른 입력은 유지한다', async () => {
+    // Arrange: 화면에서 수요 가정을 바꾼다.
+    const onScenarioChange = vi.fn<(scenario: ScenarioInput) => void>()
+    const used = services()
+    const { rerender } = render(
+      <MixBuilder
+        initialScenario={syntheticScenario()}
+        services={used}
+        onScenarioChange={onScenarioChange}
+      />,
+    )
+    await screen.findByRole('table', { name: '업무별 배포 방식 조합' })
+    const input = screen.getByLabelText('업무 chat 1인당 일 요청 수')
+    await userEvent.clear(input)
+    await userEvent.type(input, '20')
+    await waitFor(() => expect(total()).toHaveTextContent('$46.3K'))
+    const edited = onScenarioChange.mock.calls.at(-1)?.[0]
+    if (edited === undefined) throw new Error('시나리오 변경이 기록되지 않았다')
+
+    // Act: 문맥 막대가 저장소의 시나리오에 표시 통화와 환율을 기록한다.
+    rerender(
+      <MixBuilder
+        initialScenario={{ ...edited, displayCurrency: 'KRW', exchangeRate: '1400' }}
+        services={used}
+        onScenarioChange={onScenarioChange}
+      />,
+    )
+
+    // Assert
+    await waitFor(() => expect(total()).toHaveTextContent('₩'))
+    const latest = onScenarioChange.mock.calls.at(-1)?.[0]
+    expect(latest).toMatchObject({ displayCurrency: 'KRW', exchangeRate: '1400' })
+    expect(latest?.workloads[0]?.demand).toEqual({ requestsPerUserPerDay: '20' })
+  })
+})

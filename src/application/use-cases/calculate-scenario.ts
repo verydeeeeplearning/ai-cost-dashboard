@@ -10,10 +10,13 @@ import type {
 import type { Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
 import { toEvidenceDto } from '@/application/mappers/domain-dto'
+import { SOURCE_CURRENCY_DISPLAY } from '@/application/mappers/money-display'
 import { toThroughputDto } from '@/application/mappers/throughput-dto'
 import {
   userBasisOf,
+  type ApiOptionTemplate,
   type DeploymentOptionTemplate,
+  type GpuOptionTemplate,
   type SeatOptionTemplate,
   type SourcedValue,
   type WorkloadTemplate,
@@ -33,11 +36,14 @@ import {
   costBoundaryOf,
   maxResponseSpeedOf,
   readinessOf,
+  type ApiDeploymentOption,
   type DeploymentOption,
+  type GpuDeploymentOption,
   type ReadinessField,
   type SeatDeploymentOption,
 } from '@/domain/entities/deployment-option'
 import type { DemandProfileField, Workload } from '@/domain/entities/workload'
+import { Money } from '@/domain/value-objects/money'
 import { totalTokens } from '@/domain/value-objects/token-volume'
 
 /** 시나리오 입력을 검사하고 업무별 수요, 대안별 단가 조건, 처리량 가정을 반환한다. */
@@ -73,6 +79,13 @@ function toScenarioOverview({ release, model, record }: PreparedScenario): Scena
         .map((option) => optionOverview(template, option, pricingCondition)),
     ),
     throughput: toThroughputDto(model.throughput),
+    exchangeRates: release.exchangeRates.map((rate) => ({
+      currency: rate.currency,
+      rate: rate.rate.toString(),
+      asOf: rate.asOf,
+      sourceRef: rate.sourceRef,
+      ...(rate.note === undefined ? {} : { note: rate.note }),
+    })),
     knownIssues: release.knownIssues.map((issue) => ({ ...issue, refs: [...issue.refs] })),
   })
 }
@@ -150,12 +163,45 @@ function demandAssumption(
   }
 }
 
+/** 같은 종류의 기준정보 대안과 계산용 대안이다. 대안 종류별 표시 정보를 한 번의 분기로 만들기 위해 짝으로 묶는다. */
+type OptionPair =
+  | {
+      readonly kind: 'api'
+      readonly template: ApiOptionTemplate
+      readonly option: ApiDeploymentOption
+    }
+  | {
+      readonly kind: 'gpu'
+      readonly template: GpuOptionTemplate
+      readonly option: GpuDeploymentOption
+    }
+  | {
+      readonly kind: 'seat'
+      readonly template: SeatOptionTemplate
+      readonly option: SeatDeploymentOption
+    }
+
+/** 기준정보 대안과 그 대안으로 만든 계산용 대안을 짝으로 묶는다. 종류가 다르면 계산 모델의 결함이다. */
+function pairOf(template: DeploymentOptionTemplate, option: DeploymentOption): OptionPair {
+  if (template.kind === 'api' && option.kind === 'api') {
+    return { kind: 'api', template, option }
+  }
+  if (template.kind === 'gpu' && option.kind === 'gpu') {
+    return { kind: 'gpu', template, option }
+  }
+  if (template.kind === 'seat' && option.kind === 'seat') {
+    return { kind: 'seat', template, option }
+  }
+  throw new Error(`기준정보와 계산용 대안의 종류가 다르다: '${template.id}'`)
+}
+
 /** 대안의 표시 정보는 기준정보에서, 단가 확인 여부와 비용 포함 범위는 계산용 대안에서 가져온다. */
 function optionOverview(
   template: DeploymentOptionTemplate,
   option: DeploymentOption,
   pricingCondition: RentalPricingCondition,
 ): OptionOverviewDto {
+  const pair = pairOf(template, option)
   const common = {
     optionId: template.id,
     name: template.name,
@@ -165,27 +211,33 @@ function optionOverview(
     priced: isPriced(option),
     boundary: costBoundaryOf(option),
     readiness: readinessOverview(template, option),
-    responseSpeed: responseSpeedOverview(template, option),
+    responseSpeed: responseSpeedOverview(pair),
   }
-  if (template.kind === 'api') {
-    return { ...common, kind: 'api', channel: template.channel }
-  }
-  if (template.kind === 'seat' && option.kind === 'seat') {
-    return { ...common, kind: 'seat', subscription: subscriptionOverview(template, option) }
-  }
-  if (template.kind === 'seat') {
-    throw new Error(`기준정보와 계산용 대안의 종류가 다르다: '${template.id}'`)
-  }
-  return {
-    ...common,
-    kind: 'gpu',
-    hosting: template.hosting,
-    hardware: template.hardware,
-    pricingCondition: template.acquisition.kind === 'rental' ? pricingCondition : 'purchase',
+  switch (pair.kind) {
+    case 'api':
+      return { ...common, kind: 'api', channel: pair.template.channel }
+    case 'gpu':
+      return {
+        ...common,
+        kind: 'gpu',
+        hosting: pair.template.hosting,
+        hardware: pair.template.hardware,
+        pricingCondition:
+          pair.template.acquisition.kind === 'rental' ? pricingCondition : 'purchase',
+      }
+    case 'seat':
+      return {
+        ...common,
+        kind: 'seat',
+        subscription: subscriptionOverview(pair.template, pair.option),
+      }
   }
 }
 
-/** 적용한 결제 방식은 계산용 대안에서, 결제 방식별 단가와 최소 좌석 수는 기준정보에서 가져온다. */
+/**
+ * 적용한 결제 방식은 계산용 대안에서, 결제 방식별 단가와 최소 좌석 수는 기준정보에서 가져온다. 기준정보 단가는
+ * 입력값이므로 표시 통화와 관계없이 기준정보 통화로 반환한다.
+ */
 function subscriptionOverview(
   template: SeatOptionTemplate,
   option: SeatDeploymentOption,
@@ -195,10 +247,9 @@ function subscriptionOverview(
     billing: option.subscription.billing,
     prices: template.prices.map((price) => ({
       billing: price.billing,
-      pricePerSeatPerMonth: {
-        amount: price.pricePerSeatPerMonth.toString(),
-        currency: option.currency,
-      },
+      pricePerSeatPerMonth: SOURCE_CURRENCY_DISPLAY.money(
+        Money.of(price.pricePerSeatPerMonth, option.currency),
+      ),
       ...(price.sourceRef === undefined ? {} : { sourceRef: price.sourceRef }),
       ...(price.note === undefined ? {} : { note: price.note }),
     })),
@@ -218,28 +269,32 @@ function subscriptionOverview(
  * 최대 응답 속도는 계산용 대안에서, 설명은 기준정보에서 가져온다. API 대안의 원본 위치는 기준정보 값의
  * 위치이고, GPU 대안의 원본 위치는 처리량 측정값의 출처다.
  */
-function responseSpeedOverview(
-  template: DeploymentOptionTemplate,
-  option: DeploymentOption,
-): ReadinessDto {
-  const reference = template.kind === 'api' ? template.responseSpeed : undefined
+function responseSpeedOverview(pair: OptionPair): ReadinessDto {
+  const reference = pair.kind === 'api' ? pair.template.responseSpeed : undefined
   const described = reference?.note === undefined ? {} : { note: reference.note }
-  const speed = maxResponseSpeedOf(option)
+  const speed = maxResponseSpeedOf(pair.option)
   if (speed === undefined) {
     const related = reference?.sourceRef === undefined ? {} : { sourceRef: reference.sourceRef }
     return { status: 'unknown', ...related, ...described }
   }
-  const sourceRef =
-    option.kind === 'api'
-      ? option.responseSpeed?.sourceRef
-      : option.kind === 'gpu'
-        ? option.capacity.throughput?.sourceRef
-        : undefined
+  const sourceRef = responseSpeedSourceOf(pair)
   return {
     status: 'known',
     value: speed.toString(),
     ...(sourceRef === undefined ? {} : { sourceRef }),
     ...described,
+  }
+}
+
+/** 응답 속도의 원본 위치다. API 대안은 기준정보 값의 위치이고, GPU 대안은 처리량 측정값의 출처다. */
+function responseSpeedSourceOf(pair: OptionPair): string | undefined {
+  switch (pair.kind) {
+    case 'api':
+      return pair.option.responseSpeed?.sourceRef
+    case 'gpu':
+      return pair.option.capacity.throughput?.sourceRef
+    case 'seat':
+      return undefined
   }
 }
 

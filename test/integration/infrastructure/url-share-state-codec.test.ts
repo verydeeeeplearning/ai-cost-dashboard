@@ -256,3 +256,29 @@ describe('UrlShareStateCodec', () => {
     ])
   })
 })
+
+describe('UrlShareStateCodec 표시 통화', () => {
+  it('표시 통화와 사용자 입력 환율을 포함한 상태를 왕복 복원한다', () => {
+    // Arrange
+    const original = state({
+      scenario: syntheticScenario({ displayCurrency: 'KRW', exchangeRate: '1400.5' }),
+    })
+
+    // Act
+    const decoded = codec.decode(codec.encode(original))
+
+    // Assert
+    expect(decoded).toEqual(original)
+  })
+
+  it.each<[string, Record<string, unknown>]>([
+    ['통화 코드 형식이 아닌 표시 통화', { displayCurrency: 'krw' }],
+    ['문자열이 아닌 환율', { displayCurrency: 'KRW', exchangeRate: 1400 }],
+  ])('표시 통화 형식 오류는 SHARE_STATE_INVALID로 거부한다: %s', (_label, change) => {
+    // Arrange
+    const invalid = { ...state(), scenario: { ...syntheticScenario(), ...change } }
+
+    // Act & Assert
+    expect(errorCodeOf(encodeJson(invalid))).toBe('SHARE_STATE_INVALID')
+  })
+})

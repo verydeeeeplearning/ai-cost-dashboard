@@ -912,3 +912,55 @@ describe('parseReferenceRelease 사용 방식', () => {
     ])
   })
 })
+
+describe('parseReferenceRelease 환율', () => {
+  it('유럽중앙은행 기준 환율(1달러당 1,355.05원, 2026-09-25)과 원본 주소를 기록한다', () => {
+    // Act
+    const release = parseReferenceRelease(workbookRelease)
+
+    // Assert
+    expect(release.exchangeRates).toHaveLength(1)
+    expect(release.exchangeRates[0]).toMatchObject({
+      currency: 'KRW',
+      asOf: '2026-09-25',
+      sourceRef: 'https://api.frankfurter.dev/v1/2026-09-25?base=USD&symbols=KRW',
+    })
+    expect(release.exchangeRates[0]?.rate.toString()).toBe('1355.05')
+  })
+
+  it.each<[string, (document: JsonObject) => void, string]>([
+    [
+      '0 이하의 환율',
+      (document) => {
+        at(document, 'exchangeRates', 0).rate = '0'
+      },
+      'exchangeRates.0.rate',
+    ],
+    [
+      '릴리스 통화와 같은 통화의 환율',
+      (document) => {
+        at(document, 'exchangeRates', 0).currency = 'USD'
+      },
+      'exchangeRates.0.currency',
+    ],
+    [
+      '같은 통화의 환율 중복',
+      (document) => {
+        const rates = document.exchangeRates as JsonObject[]
+        rates.push({ ...rates[0] })
+      },
+      'exchangeRates.1.currency',
+    ],
+    [
+      '날짜 형식이 아닌 기준일',
+      (document) => {
+        at(document, 'exchangeRates', 0).asOf = '2026/09/25'
+      },
+      'exchangeRates.0.asOf',
+    ],
+  ])('환율 규칙을 위반하면 경로와 함께 거부한다: %s', (_label, change, path) => {
+    expect(issuesOf(() => parseReferenceRelease(releaseWith(change))).map((i) => i.path)).toEqual([
+      path,
+    ])
+  })
+})

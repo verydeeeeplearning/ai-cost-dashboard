@@ -210,6 +210,16 @@ export const releaseDocumentSchema = z.strictObject({
       workloadSetIds: z.array(identifier).min(1),
     }),
   ),
+  // 표시 통화 환산에 사용하는 환율이다. 릴리스 통화 1단위당 대상 통화 금액이다.
+  exchangeRates: z.array(
+    z.strictObject({
+      currency: z.string().regex(/^[A-Z]{3}$/, 'ISO 4217 통화 코드여야 한다'),
+      rate: decimalString,
+      asOf: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD 형식이어야 한다'),
+      sourceRef: text,
+      note: text.optional(),
+    }),
+  ),
   knownIssues: z.array(
     z.strictObject({
       id: identifier,

@@ -154,6 +154,11 @@ export const FORMULA_LABELS: Readonly<
     title: '예산 대비 차이',
     formula: '차이 = 비용 전망 − 예산, 비율 = 차이 ÷ 예산. 차이가 양수이면 전망이 예산을 넘는다.',
   },
+  'currency.conversion': {
+    title: '환율 적용',
+    formula:
+      '표시 금액 = 계산 금액 × 적용 환율. 금액은 기준정보 통화로 계산을 마친 뒤 결과를 표시할 때 한 번만 환산한다.',
+  },
   'capacity.monthly_throughput': {
     title: 'GPU당 월 처리량',
     formula:
@@ -202,6 +207,8 @@ export const EVIDENCE_INPUT_LABELS: Readonly<Record<string, string>> = {
   minimumSeats: '최소 좌석 수',
   seats: '좌석 수',
   pricePerSeat: '좌석당 월 단가',
+  exchangeRate: '적용 환율',
+  referenceExchangeRate: '기준정보 환율',
 }
 
 /** 산식마다 이름이 다른 근거 입력값이다. 없으면 EVIDENCE_INPUT_LABELS를 사용한다. */
@@ -230,6 +237,7 @@ export const UNIT_LABELS: Readonly<Record<string, string>> = {
   'tokens/s': '토큰/초',
   'tokens/s/user': '토큰/초(사용자당)',
   seats: '석',
+  'KRW/USD': '원/달러',
 }
 
 export const ASSUMPTION_LABELS: Readonly<Record<string, string>> = {
@@ -242,6 +250,7 @@ export const ASSUMPTION_LABELS: Readonly<Record<string, string>> = {
   COST_BASIS: '금액 기준',
   ALLOCATION_BASIS: '배분 기준',
   SEAT_BILLING: '결제 방식',
+  EXCHANGE_RATE_AS_OF: '기준정보 환율 기준일',
 }
 
 export const ASSUMPTION_VALUE_LABELS: Readonly<Record<string, string>> = {
@@ -423,6 +432,10 @@ export const COPY = {
     missingValue: '값 없음',
     assumptions: '계산 가정',
     periodCost: (cost: string) => `배분 금액 ${cost}`,
+    conversionHeading: '표시 통화 환산',
+    conversionAmounts: '항목별 환산 전 금액과 표시 금액',
+    originalColumn: '환산 전 금액',
+    shownColumn: '표시 금액',
   },
   mixPage: {
     title: '업무별 배포 방식 조합',
@@ -553,6 +566,19 @@ export const COPY = {
     workloadSetHint:
       '견적 방식을 바꾸면 업무 조건, 직원 수, 선택 조합, 기준안을 그 방식의 기준값으로 바꾼다.',
     switchFailed: (code: string) => `견적 방식을 바꾸지 못했다(${code}).`,
+    displayCurrency: '표시 통화',
+    displayCurrencyHint:
+      '결과 금액을 선택한 통화로 환산해 표시한다. 입력 칸의 금액은 기준정보 통화로 입력한다.',
+    exchangeRate: '환율',
+    /** 환율 입력 칸의 이름이다. 화면에는 '환율'만 표시하고, 보조 기술에는 통화 쌍을 함께 알린다. */
+    exchangeRateName: (to: string, from: string) => `환율 (${to}/${from})`,
+    referenceRate: (rate: string, asOf: string) =>
+      `기준정보 환율을 적용한다. 기준정보 환율은 ${asOf} 기준 ${rate}이다. 값을 입력하면 입력한 환율을 적용한다.`,
+    userRate: (rate: string, asOf: string) =>
+      `입력한 환율을 적용한다. 기준정보 환율은 ${asOf} 기준 ${rate}이다. 값을 지우면 기준정보 환율을 적용한다.`,
+    referenceRateTag: (asOf: string) => `${asOf} 기준`,
+    userRateTag: '사용자 입력',
+    invalidRate: '환율은 0보다 큰 숫자로 입력한다.',
   },
   statement: {
     status: {

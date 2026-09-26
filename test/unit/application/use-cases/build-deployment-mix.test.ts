@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { MixViewDto } from '@/application/dtos/mix-view'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
 import {
+  convertedToKrw,
   FakeHasher,
   FakeReferenceDataRepository,
   measuredCurve,
@@ -10,6 +11,7 @@ import {
   RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
+  withoutRecord,
   withParticipation,
   withWorkload,
 } from '../../../support/application'
@@ -401,5 +403,40 @@ describe('BuildDeploymentMix 응답 속도 조건', () => {
     expect(sizing?.inputs.find(({ name }) => name === 'throughputPerGpu:analysis')?.value).toBe(
       '600000000',
     )
+  })
+})
+
+describe('BuildDeploymentMix 표시 통화', () => {
+  it('원화로 표시하면 합계, 차이, 칸 금액, 대안별 기간 비용을 모두 같은 환율로 환산한다', async () => {
+    // Act
+    const [inUsd, inKrw] = await Promise.all([
+      mixOf(),
+      mixOf(syntheticScenario({ displayCurrency: 'KRW' })),
+    ])
+
+    // Assert
+    expect(withoutRecord(inKrw)).toEqual(withoutRecord(convertedToKrw(inUsd)))
+    expect(inKrw.difference).toEqual({
+      status: 'calculated',
+      value: {
+        amount: '21372000',
+        currency: 'KRW',
+        original: { amount: '16440', currency: 'USD' },
+      },
+    })
+  })
+
+  it('칸 금액의 근거는 계산 통화(USD)로 유지한다', async () => {
+    // Act
+    const view = await mixOf(syntheticScenario({ displayCurrency: 'KRW' }))
+
+    // Assert
+    const units = view.cells.flatMap((cell) =>
+      (cell.periods ?? []).flatMap((period) =>
+        period.evidence.flatMap((evidence) => evidence.inputs.map(({ unit }) => unit)),
+      ),
+    )
+    expect(units).toContain('USD')
+    expect(units).not.toContain('KRW')
   })
 })

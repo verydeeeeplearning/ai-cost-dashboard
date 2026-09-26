@@ -376,3 +376,38 @@ describe('validateScenarioFields 업무 묶음과 업무별 사용자 수', () =
     ])
   })
 })
+
+describe('validateScenarioFields 표시 통화', () => {
+  it('표시 통화는 기준정보 통화이거나 환율을 기록한 통화여야 한다', () => {
+    expect(issuesOf(syntheticScenario({ displayCurrency: 'USD' }))).toEqual([])
+    expect(issuesOf(syntheticScenario({ displayCurrency: 'KRW' }))).toEqual([])
+    expect(issuesOf(syntheticScenario({ displayCurrency: 'EUR' }))).toEqual([
+      ['displayCurrency', 'UNKNOWN_CURRENCY'],
+    ])
+    expect(issuesOf(unchecked({ ...syntheticScenario(), displayCurrency: 42 }))).toEqual([
+      ['displayCurrency', 'UNKNOWN_CURRENCY'],
+    ])
+  })
+
+  it.each<[string, Partial<ScenarioInput>, [string, string][]]>([
+    ['원화 표시의 사용자 입력 환율', { displayCurrency: 'KRW', exchangeRate: '1400.5' }, []],
+    [
+      '0 이하의 환율',
+      { displayCurrency: 'KRW', exchangeRate: '0' },
+      [['exchangeRate', 'OUT_OF_RANGE']],
+    ],
+    [
+      '숫자 형식이 아닌 환율',
+      { displayCurrency: 'KRW', exchangeRate: '1,400' },
+      [['exchangeRate', 'INVALID_DECIMAL']],
+    ],
+    [
+      '환산하지 않는 표시 통화의 환율',
+      { displayCurrency: 'USD', exchangeRate: '1400' },
+      [['exchangeRate', 'NOT_APPLICABLE']],
+    ],
+    ['표시 통화 없이 입력한 환율', { exchangeRate: '1400' }, [['exchangeRate', 'NOT_APPLICABLE']]],
+  ])('사용자 입력 환율을 검사한다: %s', (_label, change, expected) => {
+    expect(issuesOf(syntheticScenario(change))).toEqual(expected)
+  })
+})

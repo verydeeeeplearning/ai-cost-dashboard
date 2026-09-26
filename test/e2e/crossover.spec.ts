@@ -112,4 +112,20 @@ test.describe('사용량별 전환 지점 화면', () => {
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
   })
+
+  test('원화로 표시하면 비교 결과를 원화로 표시하고, 운영 고정비 입력 칸은 USD 금액을 유지한다', async ({
+    page,
+  }) => {
+    await openCrossover(page)
+    await page.getByLabel('GPU당 월 처리량(B 토큰)').fill('10')
+    await expect(verdict(page)).toContainText('월 $22.1K 낮다.')
+
+    await page
+      .getByRole('banner', { name: '시나리오 정보' })
+      .getByRole('combobox', { name: '표시 통화' })
+      .selectOption('KRW')
+
+    await expect(verdict(page)).toContainText('월 ₩2990만 낮다.')
+    await expect(page.getByLabel('운영 고정비(월, USD)')).toHaveValue('22500')
+  })
 })

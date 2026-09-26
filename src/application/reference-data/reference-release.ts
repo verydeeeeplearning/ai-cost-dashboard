@@ -240,6 +240,16 @@ export interface WorkloadSet extends WorkloadSetSummary {
   readonly baselineSelection: Readonly<Record<string, string>>
 }
 
+/** 기준정보에 기록한 환율이다. 릴리스 통화 1단위당 대상 통화 금액이다. */
+export interface ExchangeRateTemplate {
+  readonly currency: string
+  readonly rate: Decimal
+  /** 환율 기준일(YYYY-MM-DD)이다. */
+  readonly asOf: string
+  readonly sourceRef: string
+  readonly note?: string
+}
+
 interface ReleaseCommon {
   readonly releaseId: string
   readonly title: string
@@ -250,6 +260,8 @@ interface ReleaseCommon {
   readonly sourceNote: string
   readonly gpuSizing: GpuSizingRule
   readonly options: readonly DeploymentOptionTemplate[]
+  /** 표시 통화 환산에 사용하는 환율이다. 목록에 있는 통화만 표시 통화로 선택할 수 있다. */
+  readonly exchangeRates: readonly ExchangeRateTemplate[]
   readonly knownIssues: readonly KnownIssue[]
 }
 

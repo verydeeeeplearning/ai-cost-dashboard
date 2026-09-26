@@ -171,4 +171,26 @@ test.describe('업무별 배포 방식 조합 화면', () => {
       '아래 결과는 이전 입력 기준이다',
     )
   })
+
+  test('문맥 막대에서 표시 통화를 원화로 바꾸면 금액을 원화로 표시하고, 배포 방식을 바꿔도 표시 통화를 유지한다', async ({
+    page,
+  }) => {
+    await openMix(page)
+    const currency = page
+      .getByRole('banner', { name: '시나리오 정보' })
+      .getByRole('combobox', { name: '표시 통화' })
+
+    await currency.selectOption('KRW')
+
+    await expect(page.getByTestId('selected-total')).toHaveText('₩23.6억')
+    await cell(page, '리서치·의사결정 · Open API · Balanced').click()
+    await expect(cell(page, '리서치·의사결정 · Open API · Balanced')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await expect(page.getByTestId('selected-total')).toContainText('₩')
+    await expect(currency).toHaveValue('KRW')
+    await page.reload()
+    await expect(page.getByTestId('selected-total')).toContainText('₩')
+  })
 })

@@ -10,9 +10,10 @@ import { required } from '@/application/scenario/required'
 import type { MixOptionPeriod, MixResult } from '@/domain/services/mix'
 import { COST_COMPONENTS } from '@/domain/value-objects/cost-boundary'
 import { sumCosts } from '@/domain/value-objects/cost-value'
-import { toCostValueDto, toEvidenceDto } from './domain-dto'
+import { toEvidenceDto } from './domain-dto'
+import type { MoneyDisplay } from './money-display'
 
-export function toMixTotalsDto(evaluation: MixEvaluation): MixTotalsDto {
+export function toMixTotalsDto(evaluation: MixEvaluation, display: MoneyDisplay): MixTotalsDto {
   const { result } = evaluation
   return Object.freeze({
     selection: Object.freeze({ ...evaluation.selection }),
@@ -24,20 +25,22 @@ export function toMixTotalsDto(evaluation: MixEvaluation): MixTotalsDto {
         )
         return Object.freeze({
           periodId: period.periodId,
-          total: toCostValueDto(period.total),
-          cumulative: toCostValueDto(tco.cumulative),
+          total: display.cost(period.total),
+          cumulative: display.cost(tco.cumulative),
           cumulativeEvidence: toEvidenceDto(tco.evidence),
-          options: Object.freeze(period.options.map(toOptionPeriodDto)),
+          options: Object.freeze(
+            period.options.map((option) => toOptionPeriodDto(option, display)),
+          ),
         })
       }),
     ),
-    options: Object.freeze(selectedOptionTotals(result)),
-    cumulative: toCostValueDto(evaluation.cumulative),
+    options: Object.freeze(selectedOptionTotals(result, display)),
+    cumulative: display.cost(evaluation.cumulative),
   })
 }
 
 /** 선택한 대안마다 모든 기간의 비용을 계산 엔진의 합산 규칙으로 더한다. */
-function selectedOptionTotals(result: MixResult): MixOptionTotalDto[] {
+function selectedOptionTotals(result: MixResult, display: MoneyDisplay): MixOptionTotalDto[] {
   const optionIds = [
     ...new Set(result.periods.flatMap(({ options }) => options.map(({ optionId }) => optionId))),
   ]
@@ -48,34 +51,34 @@ function selectedOptionTotals(result: MixResult): MixOptionTotalDto[] {
     return Object.freeze({
       optionId,
       workloadIds: Object.freeze([...new Set(periods.flatMap(({ workloadIds }) => workloadIds))]),
-      cumulative: toCostValueDto(sumCosts(periods.map(({ cost }) => cost))),
+      cumulative: display.cost(sumCosts(periods.map(({ cost }) => cost))),
     })
   })
 }
 
-export function toOptionPeriodDto(option: MixOptionPeriod): OptionPeriodDto {
+export function toOptionPeriodDto(option: MixOptionPeriod, display: MoneyDisplay): OptionPeriodDto {
   const { selfHostPeriod, seatSubscription } = option
   const dto: OptionPeriodDto = {
     optionId: option.optionId,
     workloadIds: Object.freeze([...option.workloadIds]),
-    cost: toCostValueDto(option.cost),
-    sharedCost: toCostValueDto(option.sharedCost),
+    cost: display.cost(option.cost),
+    sharedCost: display.cost(option.sharedCost),
     directCosts: Object.freeze(
       option.directCosts.map(({ workloadId, calculation }) =>
         Object.freeze({
           workloadId,
-          cost: toCostValueDto(calculation.cost),
+          cost: display.cost(calculation.cost),
           evidence: toEvidenceDto(calculation.evidence),
         }),
       ),
     ),
-    components: componentDtos(option),
+    components: componentDtos(option, display),
     allocations: Object.freeze(
       option.allocation.allocations.map((allocation) =>
         Object.freeze({
           workloadId: allocation.key,
           ...(allocation.share === undefined ? {} : { share: allocation.share.toString() }),
-          cost: toCostValueDto(allocation.cost),
+          cost: display.cost(allocation.cost),
         }),
       ),
     ),
@@ -97,7 +100,10 @@ export function toOptionPeriodDto(option: MixOptionPeriod): OptionPeriodDto {
 }
 
 /** 공유 비용의 요소별 금액이다. 비용 요소 순서를 따른다. */
-function componentDtos(option: MixOptionPeriod): readonly ComponentCostDto[] {
+function componentDtos(
+  option: MixOptionPeriod,
+  display: MoneyDisplay,
+): readonly ComponentCostDto[] {
   return Object.freeze(
     COST_COMPONENTS.flatMap((component) => {
       const calculation = option.sharedComponents[component]
@@ -106,7 +112,7 @@ function componentDtos(option: MixOptionPeriod): readonly ComponentCostDto[] {
         : [
             Object.freeze({
               component,
-              cost: toCostValueDto(calculation.cost),
+              cost: display.cost(calculation.cost),
               evidence: toEvidenceDto(calculation.evidence),
             }),
           ]

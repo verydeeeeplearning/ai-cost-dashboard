@@ -111,4 +111,11 @@ export interface ScenarioInput {
   readonly throughput?: ThroughputInput
   /** 예산이다. 없으면 예산 대비 차이를 계산하지 않는다. */
   readonly budget?: BudgetInput
+  /**
+   * 결과 금액의 표시 통화다. 기준정보 통화이거나 기준정보에 환율을 기록한 통화여야 한다. 없으면 기준정보 통화로
+   * 표시한다. 금액은 기준정보 통화로 계산하고, 결과를 만들 때 표시 통화로 환산한다.
+   */
+  readonly displayCurrency?: string
+  /** 사용자가 입력한 환율(기준정보 통화 1단위당 표시 통화 금액)이다. 없으면 기준정보 환율을 적용한다. */
+  readonly exchangeRate?: string
 }

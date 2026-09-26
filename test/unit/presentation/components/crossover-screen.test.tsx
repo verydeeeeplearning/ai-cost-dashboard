@@ -87,14 +87,21 @@ function setup(
     },
   }
   const onScenarioChange = vi.fn()
-  render(
+  const screenOf = (scenario: ScenarioInput) => (
     <CrossoverScreen
-      initialScenario={initialScenario}
+      initialScenario={scenario}
       services={services}
       onScenarioChange={onScenarioChange}
-    />,
+    />
   )
-  return { analyzeCalls, importCalls, onScenarioChange }
+  const { rerender } = render(screenOf(initialScenario))
+  return {
+    analyzeCalls,
+    importCalls,
+    onScenarioChange,
+    /** 저장소의 시나리오가 바뀐 것처럼 화면을 다시 그린다. */
+    rerender: (scenario: ScenarioInput) => rerender(screenOf(scenario)),
+  }
 }
 
 const lastSettings = (calls: readonly { settings: CrossoverSettings }[]) => calls.at(-1)?.settings
@@ -439,5 +446,37 @@ describe('CrossoverScreen', () => {
     const dialog = screen.getByRole('dialog', { name: 'GPU 임대 월 비용 근거' })
     expect(within(dialog).getByText('필요 GPU 수')).toBeInTheDocument()
     expect(within(dialog).getByText('GPU 임대 비용')).toBeInTheDocument()
+  })
+})
+
+describe('CrossoverScreen 표시 통화', () => {
+  it('원화로 표시해도 운영 고정비 입력 칸은 기준정보 통화(USD)의 금액을 보여준다', async () => {
+    // Act
+    setup(success(measured), syntheticScenario({ displayCurrency: 'KRW' }))
+
+    // Assert
+    expect(await screen.findByLabelText('운영 고정비(월, USD)')).toHaveValue('1000')
+  })
+})
+
+describe('CrossoverScreen 문맥 막대의 표시 통화', () => {
+  it('문맥 막대에서 바꾼 표시 통화를 반영하고, 화면에서 바꾼 분석 조작 값은 유지한다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    const { analyzeCalls, rerender } = setup()
+    const cost = await screen.findByLabelText('운영 고정비(월, USD)')
+    await user.clear(cost)
+    await user.type(cost, '2000')
+    await waitFor(() =>
+      expect(lastSettings(analyzeCalls)).toEqual({ operatingCostPerMonth: '2000' }),
+    )
+
+    // Act
+    rerender(syntheticScenario({ displayCurrency: 'KRW' }))
+
+    // Assert
+    await waitFor(() => expect(analyzeCalls.at(-1)?.scenario.displayCurrency).toBe('KRW'))
+    expect(lastSettings(analyzeCalls)).toEqual({ operatingCostPerMonth: '2000' })
+    expect(screen.getByLabelText('운영 고정비(월, USD)')).toHaveValue('2000')
   })
 })

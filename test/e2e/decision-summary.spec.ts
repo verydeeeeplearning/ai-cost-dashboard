@@ -122,4 +122,28 @@ test.describe('의사결정 요약 화면', () => {
     await expect(selected).toContainText('3년차 · NeoCloud GPU · A100')
     await expect(selected).toContainText('필요 GPU 수')
   })
+
+  test('원화로 표시하면 결론을 원화로 표시하고, 근거 보기의 마지막 단계에 적용 환율, 기준일, 원본 주소를 표시한다', async ({
+    page,
+  }) => {
+    await openSummary(page)
+    const bar = page.getByRole('banner', { name: '시나리오 정보' })
+    await bar.getByRole('combobox', { name: '표시 통화' }).selectOption('KRW')
+
+    await page.getByRole('tab', { name: '필요 예산' }).click()
+    await expect(headline(page)).toHaveText('선택 조합의 1년차~3년차 누적 예상 비용은 ₩23.6억이다.')
+    await page.getByRole('button', { name: '직원 1인당 월 비용 근거 보기' }).click()
+    const step = page.getByRole('dialog').getByRole('region', { name: '표시 통화 환산' })
+    await expect(step).toContainText('1,355.05원/달러')
+    await expect(step).toContainText('기준정보 환율 기준일: 2026-09-25')
+    await expect(step).toContainText(
+      'https://api.frankfurter.dev/v1/2026-09-25?base=USD&symbols=KRW',
+    )
+    await page.keyboard.press('Escape')
+
+    const rate = bar.getByRole('textbox', { name: '환율 (KRW/USD)' })
+    await rate.fill('1400')
+    await rate.press('Enter')
+    await expect(headline(page)).toHaveText('선택 조합의 1년차~3년차 누적 예상 비용은 ₩24.4억이다.')
+  })
 })

@@ -77,7 +77,7 @@ describe('ContextBar', () => {
     expect(fact('기준정보')).toBe('합성 기준정보')
     expect(fact('가격 기준')).toBe('2026-06 · 검증 전')
     expect(fact('단가 조건')).toBe('1년 예약')
-    expect(fact('통화')).toBe('USD')
+    expect(within(bar()).getByRole('combobox', { name: '표시 통화' })).toHaveValue('USD')
     expect(fact('계산 실행')).toBe(overview.record.runId)
   })
 
@@ -282,5 +282,109 @@ describe('ContextBar 견적 방식', () => {
       await within(bar()).findByText('견적 방식을 바꾸지 못했다(WORKLOAD_SET_NOT_FOUND).'),
     ).toBeInTheDocument()
     expect(onScenarioChange).not.toHaveBeenCalled()
+  })
+})
+
+describe('ContextBar 표시 통화', () => {
+  const currencySelect = () => within(bar()).findByRole('combobox', { name: '표시 통화' })
+  const rateInput = () => within(bar()).findByRole('textbox', { name: '환율 (KRW/USD)' })
+
+  it('기준정보 통화와 환율을 기록한 통화를 표시 통화로 고를 수 있고, 현재 표시 통화를 선택한다', async () => {
+    // Act
+    renderBar(ready(syntheticScenario({ displayCurrency: 'KRW' })), {
+      onScenarioChange: vi.fn(),
+    })
+
+    // Assert
+    const select = await currencySelect()
+    expect(select).toHaveValue('KRW')
+    expect(
+      within(select)
+        .getAllByRole('option')
+        .map((option) => option.textContent),
+    ).toEqual(['USD', 'KRW'])
+    expect(select).toHaveAccessibleDescription(
+      '결과 금액을 선택한 통화로 환산해 표시한다. 입력 칸의 금액은 기준정보 통화로 입력한다.',
+    )
+  })
+
+  it('표시 통화를 원화로 바꾸면 표시 통화를 기록한 시나리오로 바꾼다', async () => {
+    // Arrange
+    const onScenarioChange = vi.fn()
+    renderBar(ready(), { onScenarioChange })
+
+    // Act
+    await userEvent.selectOptions(await currencySelect(), 'KRW')
+
+    // Assert
+    expect(onScenarioChange).toHaveBeenLastCalledWith(syntheticScenario({ displayCurrency: 'KRW' }))
+  })
+
+  it('기준정보 통화로 돌아가면 표시 통화와 사용자 입력 환율을 뺀다', async () => {
+    // Arrange
+    const onScenarioChange = vi.fn()
+    renderBar(ready(syntheticScenario({ displayCurrency: 'KRW', exchangeRate: '1400' })), {
+      onScenarioChange,
+    })
+
+    // Act
+    await userEvent.selectOptions(await currencySelect(), 'USD')
+
+    // Assert
+    expect(onScenarioChange).toHaveBeenLastCalledWith(syntheticScenario())
+  })
+
+  it('원화로 표시하면 기준정보 환율과 기준일을 알리고, 환율을 입력하면 사용자 입력 환율로 바꾼다', async () => {
+    // Arrange
+    const onScenarioChange = vi.fn()
+    renderBar(ready(syntheticScenario({ displayCurrency: 'KRW' })), { onScenarioChange })
+    const input = await rateInput()
+
+    // Act
+    await userEvent.type(input, '1400{Enter}')
+
+    // Assert
+    expect(input).toHaveAttribute('placeholder', '1,300')
+    expect(input).toHaveAccessibleDescription(
+      '기준정보 환율을 적용한다. 기준정보 환율은 2026-09-25 기준 1,300원/달러이다. 값을 입력하면 입력한 환율을 적용한다.',
+    )
+    expect(onScenarioChange).toHaveBeenLastCalledWith(
+      syntheticScenario({ displayCurrency: 'KRW', exchangeRate: '1400' }),
+    )
+  })
+
+  it('0보다 큰 숫자가 아닌 환율은 적용하지 않고 사유를 알리며, 환율을 지우면 기준정보 환율로 돌아간다', async () => {
+    // Arrange
+    const onScenarioChange = vi.fn()
+    renderBar(ready(syntheticScenario({ displayCurrency: 'KRW', exchangeRate: '1400' })), {
+      onScenarioChange,
+    })
+    const input = await rateInput()
+    expect(input).toHaveValue('1400')
+
+    // Act
+    await userEvent.clear(input)
+    await userEvent.type(input, '0{Enter}')
+
+    // Assert
+    expect(input).toHaveAttribute('aria-invalid', 'true')
+    expect(within(bar()).getByText('환율은 0보다 큰 숫자로 입력한다.')).toBeInTheDocument()
+    expect(onScenarioChange).not.toHaveBeenCalled()
+
+    // Act
+    await userEvent.clear(input)
+    await userEvent.tab()
+
+    // Assert
+    expect(onScenarioChange).toHaveBeenLastCalledWith(syntheticScenario({ displayCurrency: 'KRW' }))
+  })
+
+  it('기준정보 통화로 표시하면 환율 입력 칸이 없다', async () => {
+    // Act
+    renderBar(ready(), { onScenarioChange: vi.fn() })
+
+    // Assert
+    await currencySelect()
+    expect(within(bar()).queryByRole('textbox', { name: /환율/ })).toBeNull()
   })
 })

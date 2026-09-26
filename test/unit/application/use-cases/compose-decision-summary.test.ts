@@ -4,12 +4,14 @@ import type { ScopedRelease } from '@/application/reference-data/reference-relea
 import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision-summary'
 import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import {
+  convertedToKrw,
   FakeHasher,
   FakeReferenceDataRepository,
   releaseWithSeatOption,
   RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
+  withoutRecord,
   withParticipation,
   withWorkload,
 } from '../../../support/application'
@@ -515,5 +517,94 @@ describe('ComposeDecisionSummary 핵심 지표', () => {
       budget: { amount: '35000', currency: 'USD' },
       variance: usd('520'),
     })
+  })
+})
+
+describe('ComposeDecisionSummary 표시 통화', () => {
+  const krw = (amount: string, original: string) => ({
+    status: 'calculated',
+    value: { amount, currency: 'KRW', original: { amount: original, currency: 'USD' } },
+  })
+
+  it('원화로 표시하면 결과 금액을 환율로 환산하고, 환산 전 금액을 함께 반환한다', async () => {
+    // Act
+    const summary = await summaryOf(syntheticScenario({ displayCurrency: 'KRW' }))
+
+    // Assert
+    expect(summary.budget.periods.map((period) => period.total)).toEqual([
+      krw('19188000', '14760'),
+      krw('26988000', '20760'),
+    ])
+    expect(summary.budget.cumulative).toEqual(krw('46176000', '35520'))
+    expect(summary.savings).toMatchObject({
+      difference: krw('21372000', '16440'),
+      changeRate: { status: 'calculated', value: '0.861635220126' },
+    })
+    expect(summary.statements[1]?.recommendation?.total).toEqual({
+      amount: '46176000',
+      currency: 'KRW',
+      original: { amount: '35520', currency: 'USD' },
+    })
+  })
+
+  it('원화 결과는 USD 결과의 모든 금액을 같은 환율로 환산한 값과 같다', async () => {
+    // Arrange: 기간별 예산과 전환 조건을 포함한 시나리오다.
+    const scenario = syntheticScenario({
+      budget: { mode: 'periods', currency: 'USD', periods: { Y1: '15000', Y2: '20000' } },
+    })
+
+    // Act
+    const [inUsd, inKrw] = await Promise.all([
+      summaryOf(scenario),
+      summaryOf({ ...scenario, displayCurrency: 'KRW' }),
+    ])
+
+    // Assert
+    expect(withoutRecord(inKrw)).toEqual(withoutRecord(convertedToKrw(inUsd)))
+  })
+
+  it('근거의 입력값은 계산 통화(USD)로 유지하고, 환산 근거는 계산 기록에 한 번 기록한다', async () => {
+    // Act
+    const summary = await summaryOf(syntheticScenario({ displayCurrency: 'KRW' }))
+
+    // Assert
+    expect(summary.kpis.costPerUserPerMonth.evidence.inputs[0]).toEqual({
+      name: 'total',
+      value: '35520',
+      unit: 'USD',
+    })
+    expect(summary.record.conversion).toMatchObject({ formulaId: 'currency.conversion' })
+  })
+
+  it('예산 대비 차이는 예산 금액도 표시 통화로 환산해, 전망과 같은 통화로 비교한다', async () => {
+    // Act
+    const summary = await summaryOf(
+      syntheticScenario({
+        displayCurrency: 'KRW',
+        budget: { mode: 'total', currency: 'USD', total: '40000' },
+      }),
+    )
+
+    // Assert
+    expect(summary.kpis.budgetVariance).toMatchObject({
+      budget: {
+        amount: '52000000',
+        currency: 'KRW',
+        original: { amount: '40000', currency: 'USD' },
+      },
+      forecast: krw('46176000', '35520'),
+      variance: krw('-5824000', '-4480'),
+      varianceRate: { status: 'calculated', value: '-0.112' },
+    })
+  })
+
+  it('사용자가 입력한 환율을 적용한다', async () => {
+    // Act
+    const summary = await summaryOf(
+      syntheticScenario({ displayCurrency: 'KRW', exchangeRate: '1400' }),
+    )
+
+    // Assert
+    expect(summary.budget.cumulative).toEqual(krw('49728000', '35520'))
   })
 })

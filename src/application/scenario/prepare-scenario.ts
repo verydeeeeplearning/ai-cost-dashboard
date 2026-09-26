@@ -8,6 +8,8 @@ import {
   type FieldIssue,
   type Result,
 } from '@/application/errors'
+import { toEvidenceDto } from '@/application/mappers/domain-dto'
+import { moneyDisplayOf, type MoneyDisplay } from '@/application/mappers/money-display'
 import type { Hasher } from '@/application/ports/hasher'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
 import type {
@@ -16,7 +18,9 @@ import type {
 } from '@/application/reference-data/reference-release'
 import { scopeRelease } from '@/application/reference-data/scope-release'
 import { DomainError, InvalidInputError, InvalidSelectionError } from '@/domain/errors/domain-error'
+import type { CurrencyConversion } from '@/domain/services/currency-conversion'
 import { Decimal } from '@/domain/value-objects/decimal'
+import { currencyConversionFor } from './display-currency'
 import { buildScenarioModel, type ScenarioModel } from './scenario-model'
 import { validateScenarioFields, validateSelections } from './scenario-validation'
 
@@ -29,6 +33,8 @@ export interface PreparedScenario {
   readonly release: ScopedRelease
   readonly model: ScenarioModel
   readonly record: CalculationRecordDto
+  /** 결과 금액을 시나리오의 표시 통화로 바꾸는 매퍼다. 결과 DTO의 금액은 모두 이 매퍼로 만든다. */
+  readonly display: MoneyDisplay
 }
 
 export interface PrepareOptions {
@@ -58,11 +64,12 @@ export async function prepareScenario(
   rejectIssues([...validateScenarioFields(input, release), ...(options.validate?.(release) ?? [])])
   const model = buildScenarioModel(input, release)
   rejectIssues(validateSelections(model))
+  const conversion = currencyConversionFor(input, release)
   const inputHash = await dependencies.hasher.sha256Hex(
     canonicalJson({
       engineVersion: ENGINE_VERSION,
       releaseId: release.releaseId,
-      scenario: normalizeScenario(input),
+      scenario: normalizeScenario(input, conversion),
       extraInput: options.extraInput?.(release) ?? null,
     }),
   )
@@ -74,8 +81,14 @@ export async function prepareScenario(
     verification: release.verification,
     engineVersion: ENGINE_VERSION,
     inputHash,
+    ...(conversion === undefined ? {} : { conversion: toEvidenceDto(conversion.evidence) }),
   }
-  return Object.freeze({ release, model, record: Object.freeze(record) })
+  return Object.freeze({
+    release,
+    model,
+    record: Object.freeze(record),
+    display: moneyDisplayOf(conversion?.rate),
+  })
 }
 
 /** 시나리오의 업무 묶음을 적용한다. 릴리스에 없는 업무 묶음은 INVALID_SCENARIO로 거부한다. */
@@ -129,7 +142,7 @@ export function rejectIssues(issues: readonly FieldIssue[]): void {
 }
 
 /** 같은 의미의 입력이 같은 문자열이 되도록 배열은 ID 순으로 정렬하고 수치는 정규 문자열로 바꾼다. */
-function normalizeScenario(input: ScenarioInput) {
+function normalizeScenario(input: ScenarioInput, conversion: CurrencyConversion | undefined) {
   return {
     schemaVersion: input.schemaVersion,
     releaseId: input.releaseId,
@@ -163,7 +176,24 @@ function normalizeScenario(input: ScenarioInput) {
             ...normalizeCurve(input.throughput.curve),
           },
     budget: normalizeBudget(input.budget),
+    ...normalizeDisplay(input, conversion),
   }
+}
+
+/**
+ * 환산하는 표시 통화와 적용 환율이다. 환산하지 않으면 속성을 만들지 않는다. 표시 통화를 지정하지 않은 시나리오와
+ * 기준정보 통화로 표시하는 시나리오는 결과가 같으므로 같은 실행 ID를 사용한다.
+ */
+function normalizeDisplay(input: ScenarioInput, conversion: CurrencyConversion | undefined) {
+  return conversion === undefined
+    ? {}
+    : {
+        display: {
+          currency: conversion.rate.to,
+          exchangeRate: conversion.rate.value.toString(),
+          userInput: input.exchangeRate !== undefined,
+        },
+      }
 }
 
 /** 기간별 값을 정규 문자열로 바꾼다. 입력하지 않은 기준의 값은 속성을 만들지 않는다. */

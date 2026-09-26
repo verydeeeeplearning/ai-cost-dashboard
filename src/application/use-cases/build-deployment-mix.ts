@@ -3,8 +3,9 @@ import type { CellPeriodCostDto, MixCellDto, MixViewDto } from '@/application/dt
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
-import { toCostValueDto, toEvidenceDto, toRatioDto } from '@/application/mappers/domain-dto'
+import { toEvidenceDto, toRatioDto } from '@/application/mappers/domain-dto'
 import { toComparabilityDto, toMixTotalsDto } from '@/application/mappers/mix-dto'
+import type { MoneyDisplay } from '@/application/mappers/money-display'
 import {
   comparabilityOf,
   evaluateMix,
@@ -39,17 +40,17 @@ export class BuildDeploymentMix {
   }
 }
 
-function buildMixView({ model, record }: PreparedScenario): MixViewDto {
+function buildMixView({ model, record, display }: PreparedScenario): MixViewDto {
   const { selection, baselineSelection } = model.input
   const selected = evaluateMix(model, selection)
   const baseline = evaluateMix(model, baselineSelection)
   const comparison = compareWithBaseline(selected.cumulative, baseline.cumulative)
   return deepFreeze({
     record,
-    cells: model.workloads.flatMap((workload) => workloadCells(model, selected, workload)),
-    selected: toMixTotalsDto(selected),
-    baseline: toMixTotalsDto(baseline),
-    difference: toCostValueDto(comparison.difference),
+    cells: model.workloads.flatMap((workload) => workloadCells(model, selected, workload, display)),
+    selected: toMixTotalsDto(selected, display),
+    baseline: toMixTotalsDto(baseline, display),
+    difference: display.cost(comparison.difference),
     changeRate: toRatioDto(comparison.changeRate),
     comparability: toComparabilityDto(
       comparabilityOf(model, [selection, baselineSelection], record.inputHash),
@@ -72,8 +73,9 @@ function workloadCells(
   model: ScenarioModel,
   selected: MixEvaluation,
   workload: Workload,
+  display: MoneyDisplay,
 ): MixCellDto[] {
-  const drafts = model.options.map((option) => mixCell(model, selected, workload, option))
+  const drafts = model.options.map((option) => mixCell(model, selected, workload, option, display))
   const pinned = [model.input.selection[workload.id], model.input.baselineSelection[workload.id]]
   const judgments = judgeDominance(
     drafts.flatMap(({ cell, option, totalIfSelected }) =>
@@ -105,6 +107,7 @@ function mixCell(
   selected: MixEvaluation,
   workload: Workload,
   option: DeploymentOption,
+  display: MoneyDisplay,
 ): CellDraft {
   const eligibility = evaluateEligibility(workload, option)
   const isSelected = model.input.selection[workload.id] === option.id
@@ -138,11 +141,11 @@ function mixCell(
     cell: {
       ...cell,
       periods: candidate.result.periods.flatMap((period) =>
-        cellPeriods(model, period, workload.id),
+        cellPeriods(model, period, workload.id, display),
       ),
-      cumulative: toCostValueDto(workloadCumulative(candidate.result, workload.id)),
-      totalIfSelected: toCostValueDto(candidate.cumulative),
-      deltaIfSelected: toCostValueDto(
+      cumulative: display.cost(workloadCumulative(candidate.result, workload.id)),
+      totalIfSelected: display.cost(candidate.cumulative),
+      deltaIfSelected: display.cost(
         compareWithBaseline(candidate.cumulative, selected.cumulative).difference,
       ),
     },
@@ -155,12 +158,13 @@ function cellPeriods(
   model: ScenarioModel,
   period: MixPeriodResult,
   workloadId: string,
+  display: MoneyDisplay,
 ): CellPeriodCostDto[] {
   return period.workloads
     .filter((item) => item.workloadId === workloadId)
     .map((item) => ({
       periodId: period.periodId,
-      cost: toCostValueDto(item.cost),
+      cost: display.cost(item.cost),
       evidence: [
         ...model.demands
           .filter(

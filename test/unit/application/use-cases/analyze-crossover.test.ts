@@ -4,12 +4,14 @@ import type { ScopedRelease } from '@/application/reference-data/reference-relea
 import { AnalyzeCrossover } from '@/application/use-cases/analyze-crossover'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
 import {
+  convertedToKrw,
   FakeHasher,
   FakeReferenceDataRepository,
   measuredCurve,
   RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
+  withoutRecord,
   withParticipation,
   withWorkload,
 } from '../../../support/application'
@@ -430,5 +432,32 @@ describe('AnalyzeCrossover 응답 속도 조건', () => {
     expect(withTarget.responseTargets).toEqual([{ workloadId: 'chat', interactivity: '50' }])
     expect(gpuCost(without)?.provisionedGpus).toBe('1')
     expect(gpuCost(withTarget)?.provisionedGpus).toBe('2')
+  })
+})
+
+describe('AnalyzeCrossover 표시 통화', () => {
+  it('원화로 표시하면 곡선, 사용량별 비용, 순위, 전환 지점, 임계값을 모두 같은 환율로 환산한다', async () => {
+    // Act
+    const [inUsd, inKrw] = await Promise.all([
+      crossoverOf(),
+      crossoverOf({}, syntheticScenario({ displayCurrency: 'KRW' })),
+    ])
+
+    // Assert
+    expect(withoutRecord(inKrw)).toEqual(withoutRecord(convertedToKrw(inUsd)))
+  })
+
+  it('운영 고정비는 USD로 입력받고, 결과에는 환산한 금액과 입력 금액을 함께 반환한다', async () => {
+    // Act
+    const view = await crossoverOf(
+      { operatingCostPerMonth: '2500' },
+      syntheticScenario({ displayCurrency: 'KRW' }),
+    )
+
+    // Assert
+    expect(view.operatingCostPerMonth).toEqual({
+      status: 'calculated',
+      value: { amount: '3250000', currency: 'KRW', original: { amount: '2500', currency: 'USD' } },
+    })
   })
 })

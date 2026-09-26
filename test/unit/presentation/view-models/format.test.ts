@@ -133,3 +133,35 @@ describe('requiredTierText', () => {
     expect(texts).toEqual(['Basic 이상', 'Balanced 이상', 'Flagship'])
   })
 })
+
+describe('원화 금액 형식', () => {
+  const krw = (amount: string) => ({ amount, currency: 'KRW' })
+
+  it.each<[string, string]>([
+    ['123000000', '₩1.23억'],
+    ['46176000', '₩4620만'],
+    ['1355050000000', '₩1.36조'],
+    ['1.62606', '₩1.63'],
+    ['-5824000', '-₩582만'],
+  ])('원화 금액 %s를 ko-KR 형식의 세 자리 유효숫자로 줄여 표기한다', (amount, expected) => {
+    expect(formatMoney(krw(amount))).toBe(expected)
+  })
+
+  it('원화 전체 금액은 원 단위로 표기하고, 100원 미만의 금액만 소수 둘째 자리까지 표기한다', () => {
+    expect(formatMoneyFull(krw('30353120.525'))).toBe('₩30,353,121')
+    expect(formatMoneyFull(krw('46176000'))).toBe('₩46,176,000')
+    expect(formatMoneyFull(krw('1.62606'))).toBe('₩1.63')
+  })
+
+  it.each<[string, string]>([
+    ['1564.2', '₩1,564'],
+    ['9999.4', '₩9,999'],
+    ['-2500', '-₩2,500'],
+  ])('1만 원 미만의 원화 금액 %s는 줄이지 않고 원 단위로 표기한다', (amount, expected) => {
+    expect(formatMoney(krw(amount))).toBe(expected)
+  })
+
+  it('원화 차이 금액에 증감 부호를 붙인다', () => {
+    expect(formatDelta(krw('21372000'))).toBe('+₩2140만')
+  })
+})

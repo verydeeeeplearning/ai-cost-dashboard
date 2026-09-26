@@ -1,6 +1,7 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import type { MoneyDto } from '@/application/dtos/common'
 import type { CrossoverSettings, CrossoverViewDto } from '@/application/dtos/crossover-view'
 import type { ScenarioInput, ThroughputInput } from '@/application/dtos/scenario-input'
 import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
@@ -9,7 +10,7 @@ import type { ApplicationErrorDto, Result } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
 import { crossoverStatement } from '@/presentation/view-models/crossover-text'
 import { formatTokens } from '@/presentation/view-models/format'
-import { withScenarioField } from '@/presentation/view-models/scenario-edits'
+import { withDisplaySettings, withScenarioField } from '@/presentation/view-models/scenario-edits'
 import { billionsToTokens, tokensToBillions } from '@/presentation/view-models/token-units'
 import { CrossoverChart } from './crossover-chart'
 import { CrossoverControls } from './crossover-controls'
@@ -72,7 +73,13 @@ export function CrossoverScreen({
   services,
   onScenarioChange,
 }: CrossoverScreenProps) {
-  const [request, setRequest] = useState<Request>({ scenario: initialScenario, settings: {} })
+  const [edited, setRequest] = useState<Request>({ scenario: initialScenario, settings: {} })
+  // 표시 통화와 환율은 문맥 막대가 바꾸므로 저장소의 값을 사용한다. 분석 조작 값과 다른 입력은 화면의 값을 유지한다.
+  const { displayCurrency, exchangeRate } = initialScenario
+  const request = useMemo(() => {
+    const scenario = withDisplaySettings(edited.scenario, displayCurrency, exchangeRate)
+    return scenario === edited.scenario ? edited : { ...edited, scenario }
+  }, [edited, displayCurrency, exchangeRate])
   const [drafts, setDrafts] = useState<Drafts>({})
   const [calculated, setCalculated] = useState<Calculated>()
   const [outcome, setOutcome] = useState<Outcome>()
@@ -168,7 +175,7 @@ export function CrossoverScreen({
               operatingCostText={
                 drafts.operatingCost ??
                 (view.operatingCostPerMonth.status === 'calculated'
-                  ? view.operatingCostPerMonth.value.amount
+                  ? inputAmountOf(view.operatingCostPerMonth.value)
                   : '')
               }
               issues={error?.issues ?? []}
@@ -265,4 +272,9 @@ function withSetting(
 ): CrossoverSettings {
   const rest = Object.entries(settings).filter(([name]) => name !== key)
   return Object.fromEntries(value === undefined ? rest : [...rest, [key, value]])
+}
+
+/** 입력 칸에 표시하는 금액이다. 표시 통화로 환산한 금액이면 환산 전 금액(입력 통화)을 사용한다. */
+function inputAmountOf(money: MoneyDto): string {
+  return (money.original ?? money).amount
 }

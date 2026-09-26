@@ -12,9 +12,39 @@ import {
 
 const LOCALE = 'en-US'
 
-/** 금액을 세 자리 유효숫자로 줄여 표기한다. 예를 들어 22,400달러는 '$22.4K'다. */
+/** 통화별 표기 지역이다. 원화는 '만', '억', '조' 단위로 줄이는 ko-KR 형식으로 표기한다. */
+const CURRENCY_LOCALES: Readonly<Record<string, string>> = { KRW: 'ko-KR' }
+
+/**
+ * 줄여 표기하지 않는 금액의 상한이다. 원화는 1만 원 미만이면 '₩1.56천' 대신 '₩1,564'처럼 원 단위로 표기한다.
+ */
+const COMPACT_THRESHOLDS: Readonly<Record<string, number>> = { KRW: 10_000 }
+
+/** 보조 단위가 없는 통화(원)에서 소수점 이하를 표기하는 금액의 상한이다. 요청 1건당 비용처럼 작은 금액에 적용한다. */
+const MINOR_UNIT_FREE_FRACTION_LIMIT = 100
+
+function localeOf(currency: string): string {
+  return CURRENCY_LOCALES[currency] ?? LOCALE
+}
+
+/** 통화의 보조 단위 자릿수다. 예를 들어 달러는 2, 원은 0이다. 확인할 수 없으면 2자리로 본다. */
+function minorDigitsOf(currency: string): number {
+  const { maximumFractionDigits } = new Intl.NumberFormat(LOCALE, {
+    style: 'currency',
+    currency,
+  }).resolvedOptions()
+  return maximumFractionDigits ?? 2
+}
+
+/**
+ * 금액을 세 자리 유효숫자로 줄여 표기한다. 예를 들어 22,400달러는 '$22.4K'이고, 1억 2,300만 원은 '₩1.23억'이다.
+ */
 export function formatMoney(money: MoneyDto): string {
-  return new Intl.NumberFormat(LOCALE, {
+  const threshold = COMPACT_THRESHOLDS[money.currency]
+  if (threshold !== undefined && Math.abs(Number(money.amount)) < threshold) {
+    return formatMoneyFull(money)
+  }
+  return new Intl.NumberFormat(localeOf(money.currency), {
     style: 'currency',
     currency: money.currency,
     notation: 'compact',
@@ -22,11 +52,16 @@ export function formatMoney(money: MoneyDto): string {
   }).format(Number(money.amount))
 }
 
-/** 금액을 센트 단위까지 표기한다. 정수 금액은 소수점 이하를 생략한다. 근거 보기와 제목에 사용한다. */
+/**
+ * 금액을 센트 단위까지 표기한다. 정수 금액은 소수점 이하를 생략한다. 보조 단위가 없는 통화(원)는 원 단위로 표기하고,
+ * 100 미만의 금액만 소수 둘째 자리까지 표기한다. 근거 보기와 제목에 사용한다.
+ */
 export function formatMoneyFull(money: MoneyDto): string {
   const value = Number(money.amount)
-  const fractionDigits = Number.isInteger(value) ? 0 : 2
-  return new Intl.NumberFormat(LOCALE, {
+  const wholeUnits =
+    minorDigitsOf(money.currency) === 0 && Math.abs(value) >= MINOR_UNIT_FREE_FRACTION_LIMIT
+  const fractionDigits = Number.isInteger(value) || wholeUnits ? 0 : 2
+  return new Intl.NumberFormat(localeOf(money.currency), {
     style: 'currency',
     currency: money.currency,
     minimumFractionDigits: fractionDigits,

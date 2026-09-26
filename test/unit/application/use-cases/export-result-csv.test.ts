@@ -143,3 +143,20 @@ describe('ExportResultCsv', () => {
     ])
   })
 })
+
+describe('ExportResultCsv 표시 통화', () => {
+  it('원화로 표시하면 금액과 통화 열을 화면과 같은 표시 통화로 내보낸다', async () => {
+    // Act
+    const { table } = await exportOf(syntheticScenario({ displayCurrency: 'KRW' }))
+
+    // Assert
+    expect(table?.rows.at(-1)?.slice(0, 6)).toEqual([
+      '선택 조합 누적 합계',
+      '',
+      '1년차~2년차',
+      'calculated',
+      '46176000',
+      'KRW',
+    ])
+  })
+})

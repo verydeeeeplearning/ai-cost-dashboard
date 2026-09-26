@@ -1,18 +1,23 @@
 'use client'
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
-import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
+import { MAX_DECIMAL_TEXT_LENGTH, type ScenarioInput } from '@/application/dtos/scenario-input'
+import type { ExchangeRateDto, ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
 import type { Result } from '@/application/errors'
 import type { ExportedFile } from '@/application/ports/result-exporter'
-import { COPY, PRICING_CONDITION_LABELS } from '@/presentation/copy'
+import { COPY, PRICING_CONDITION_LABELS, UNIT_LABELS } from '@/presentation/copy'
 import {
   viewOf,
   type ScenarioLoadState,
   type ScenarioView,
 } from '@/presentation/state/scenario-store'
+import { groupDigits } from '@/presentation/view-models/format'
+import { withDisplayCurrency, withScenarioField } from '@/presentation/view-models/scenario-edits'
 import styles from './context-bar.module.css'
 import { downloadFile } from './download-file'
+
+/** 환율 입력 형식이다. 0보다 큰 10진 숫자이고, 소수점 이하는 12자리까지다. */
+const RATE_PATTERN = /^\d+(\.\d{1,12})?$/
 
 /** 문맥 막대가 사용하는 유스케이스다. 계산 실행 기록과 CSV 파일을 만들고, 견적 방식을 바꾼다. */
 export interface ContextBarServices {
@@ -40,8 +45,8 @@ interface Calculated {
 }
 
 /**
- * 모든 화면의 위에 두는 문맥 막대다. 현재 시나리오의 기준정보 버전, 견적 방식, 가격 기준, 단가 조건, 통화,
- * 계산 실행 ID를 표시하고, 견적 방식 전환, 공유 링크, CSV 내보내기를 제공한다. 계산 실행 ID는 현재 시나리오를
+ * 모든 화면의 위에 두는 문맥 막대다. 현재 시나리오의 기준정보 버전, 견적 방식, 가격 기준, 단가 조건, 표시 통화,
+ * 계산 실행 ID를 표시하고, 견적 방식과 표시 통화 전환, 환율 입력, 공유 링크, CSV 내보내기를 제공한다. 계산 실행 ID는 현재 시나리오를
  * 계산한 결과이며, 계산이 끝나기 전에는 이전 ID를 표시하지 않는다.
  */
 export function ContextBar({
@@ -124,7 +129,11 @@ export function ContextBar({
             state.scenario.pricingCondition
           }
         />
-        <Fact label={copy.currency} value={overview?.currency ?? copy.pending} />
+        <CurrencyField
+          scenario={state.scenario}
+          overview={overview}
+          {...(onScenarioChange === undefined ? {} : { onScenarioChange })}
+        />
         <Fact label={copy.runId} value={runText} mono={current?.ok === true} />
       </dl>
       <BarActions
@@ -220,6 +229,152 @@ function WorkloadSetField({
       </dd>
     </div>
   )
+}
+
+interface CurrencyFieldProps {
+  readonly scenario: ScenarioInput
+  readonly overview: ScenarioOverviewDto | undefined
+  readonly onScenarioChange?: (scenario: ScenarioInput) => void
+}
+
+/**
+ * 표시 통화 선택이다. 기준정보 통화와 기준정보에 환율을 기록한 통화를 고를 수 있다. 환산하는 통화를 고르면 환율 입력
+ * 칸을 함께 표시한다. 입력 칸의 금액은 표시 통화와 관계없이 기준정보 통화로 입력한다.
+ */
+function CurrencyField({ scenario, overview, onScenarioChange }: CurrencyFieldProps) {
+  const copy = COPY.contextBar
+  const id = useId()
+  if (overview === undefined) {
+    return <Fact label={copy.displayCurrency} value={copy.pending} />
+  }
+  const source = overview.currency
+  const current = scenario.displayCurrency ?? source
+  const rate = overview.exchangeRates.find(({ currency }) => currency === current)
+  const currencies = [source, ...overview.exchangeRates.map(({ currency }) => currency)]
+  return (
+    <div className={styles.fact}>
+      <dt className={styles.term}>
+        <label htmlFor={`${id}-currency`}>{copy.displayCurrency}</label>
+      </dt>
+      <dd className={`${styles.value} ${styles.currency}`}>
+        <select
+          id={`${id}-currency`}
+          className={styles.select}
+          value={current}
+          title={copy.displayCurrencyHint}
+          aria-describedby={`${id}-currency-hint`}
+          disabled={onScenarioChange === undefined}
+          onChange={(event) =>
+            onScenarioChange?.(withDisplayCurrency(scenario, event.target.value, source))
+          }
+        >
+          {currencies.map((currency) => (
+            <option key={currency} value={currency}>
+              {currency}
+            </option>
+          ))}
+        </select>
+        <span id={`${id}-currency-hint`} className={styles.srOnly}>
+          {copy.displayCurrencyHint}
+        </span>
+        {rate === undefined ? null : (
+          <ExchangeRateField
+            key={scenario.exchangeRate ?? ''}
+            scenario={scenario}
+            rate={rate}
+            source={source}
+            {...(onScenarioChange === undefined ? {} : { onScenarioChange })}
+          />
+        )}
+      </dd>
+    </div>
+  )
+}
+
+interface ExchangeRateFieldProps {
+  readonly scenario: ScenarioInput
+  readonly rate: ExchangeRateDto
+  readonly source: string
+  readonly onScenarioChange?: (scenario: ScenarioInput) => void
+}
+
+/**
+ * 사용자 입력 환율이다. 비워 두면 기준정보 환율을 적용하고, 값을 입력하면 입력한 환율을 적용한다. 입력은 Enter 키를
+ * 누르거나 칸을 벗어날 때 적용하며, 0보다 큰 숫자가 아니면 적용하지 않고 사유를 알린다.
+ */
+function ExchangeRateField({ scenario, rate, source, onScenarioChange }: ExchangeRateFieldProps) {
+  const copy = COPY.contextBar
+  const id = useId()
+  const [draft, setDraft] = useState<string>()
+  const [rejected, setRejected] = useState(false)
+  const unit = `${rate.currency}/${source}`
+  const reference = `${groupDigits(rate.rate)}${UNIT_LABELS[unit] ?? ` ${unit}`}`
+  const userRate = scenario.exchangeRate !== undefined
+  const hint = userRate
+    ? copy.userRate(reference, rate.asOf)
+    : copy.referenceRate(reference, rate.asOf)
+
+  const commit = () => {
+    if (draft === undefined) {
+      return
+    }
+    const value = draft.trim()
+    if (value !== '' && !isExchangeRate(value)) {
+      setRejected(true)
+      return
+    }
+    setDraft(undefined)
+    if (value !== (scenario.exchangeRate ?? '')) {
+      onScenarioChange?.(
+        withScenarioField(scenario, 'exchangeRate', value === '' ? undefined : value),
+      )
+    }
+  }
+
+  return (
+    <span className={styles.rate}>
+      <label htmlFor={`${id}-rate`} className={styles.rateLabel}>
+        {copy.exchangeRate}
+      </label>
+      <input
+        id={`${id}-rate`}
+        aria-label={copy.exchangeRateName(rate.currency, source)}
+        className={styles.rateInput}
+        inputMode="decimal"
+        value={draft ?? scenario.exchangeRate ?? ''}
+        placeholder={groupDigits(rate.rate)}
+        title={hint}
+        aria-invalid={rejected}
+        aria-describedby={rejected ? `${id}-rate-hint ${id}-rate-error` : `${id}-rate-hint`}
+        disabled={onScenarioChange === undefined}
+        onChange={(event) => {
+          setDraft(event.target.value)
+          setRejected(false)
+        }}
+        onBlur={commit}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter') {
+            commit()
+          }
+        }}
+      />
+      <span className={styles.rateTag} aria-hidden="true">
+        {userRate ? copy.userRateTag : copy.referenceRateTag(rate.asOf)}
+      </span>
+      <span id={`${id}-rate-hint`} className={styles.srOnly}>
+        {hint}
+      </span>
+      {rejected ? (
+        <span id={`${id}-rate-error`} role="alert" className={styles.warning}>
+          {copy.invalidRate}
+        </span>
+      ) : null}
+    </span>
+  )
+}
+
+function isExchangeRate(text: string): boolean {
+  return text.length <= MAX_DECIMAL_TEXT_LENGTH && RATE_PATTERN.test(text) && Number(text) > 0
 }
 
 interface BarActionsProps {
