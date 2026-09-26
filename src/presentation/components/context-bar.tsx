@@ -374,8 +374,12 @@ function ExchangeRateField({ scenario, rate, source, onScenarioChange }: Exchang
           }
         }}
       />
-      <span className={styles.rateTag} aria-hidden="true">
-        {userRate ? copy.userRateTag : copy.referenceRateTag(rate.asOf)}
+      <span className={styles.rateTag} data-rejected={rejected} aria-hidden="true">
+        {rejected
+          ? copy.rejectedRateTag
+          : userRate
+            ? copy.userRateTag
+            : copy.referenceRateTag(rate.asOf)}
       </span>
       <span id={`${id}-rate-hint`} className={styles.srOnly}>
         {hint}

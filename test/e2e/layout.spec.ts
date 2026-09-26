@@ -274,9 +274,30 @@ test.describe('환율 입력 오류의 배치', () => {
 
       await rate.press('Tab')
 
-      await expect(error).toBeHidden()
+      // 초점을 옮기면 오류 상자를 화면에서 숨기고, 입력 칸 옆의 표시와 보조 기술의 설명으로 거부 상태를 남긴다.
+      const box = await error.boundingBox()
+      expect(box?.width ?? 0).toBeLessThanOrEqual(1)
+      expect(box?.height ?? 0).toBeLessThanOrEqual(1)
+      await expect(bar.getByText('적용하지 않음')).toBeVisible()
       await expect(rate).toHaveAttribute('aria-invalid', 'true')
       await expect(rate).toHaveValue('abc')
+    })
+
+    test(`${viewport.width}×${viewport.height}에서 Enter 없이 잘못된 환율을 입력하고 칸을 벗어나도 거부 사실을 표시하고 알린다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/')
+      const bar = page.getByRole('banner', { name: '시나리오 정보' })
+      await bar.getByRole('combobox', { name: '표시 통화' }).selectOption('KRW')
+      const rate = bar.getByRole('textbox', { name: '환율 (KRW/USD)' })
+      await rate.fill('abc')
+
+      await rate.press('Tab')
+
+      await expect(bar.getByRole('alert')).toHaveText('환율은 0보다 큰 숫자로 입력한다.')
+      await expect(bar.getByText('적용하지 않음')).toBeVisible()
+      await expect(rate).toHaveAccessibleDescription(/환율은 0보다 큰 숫자로 입력한다\./)
     })
   }
 })
@@ -358,6 +379,59 @@ test.describe('조합 표 가로 스크롤', () => {
           return Math.max(0, covered - focused.getBoundingClientRect().left)
         })
         expect(overlap).toBeLessThanOrEqual(1)
+      }
+    })
+  }
+
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 머리글 버튼으로 거슬러 이동하거나 행을 따라 앞으로 이동해도 초점 요소가 가려지거나 표 밖으로 벗어나지 않는다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/mix')
+      await page
+        .getByRole('combobox', { name: '견적 방식' })
+        .selectOption({ label: '업무 단위 견적' })
+      await page.getByRole('checkbox', { name: '우위 대안만 표시' }).uncheck()
+      const table = page.getByRole('table', { name: '업무별 배포 방식 조합' })
+      // 초점 요소가 업무 열(오른쪽 간격 포함)에 가려진 폭과 표의 오른쪽 끝을 벗어난 폭의 합이다.
+      const hiddenWidth = () =>
+        page.evaluate(() => {
+          const focused = document.activeElement
+          const wrap = focused?.closest('table')?.parentElement
+          if (!(focused instanceof HTMLElement) || wrap === null || wrap === undefined) {
+            return Number.NaN
+          }
+          const sticky = focused.closest('tr')?.querySelector('th')
+          const area = wrap.getBoundingClientRect()
+          const box = focused.getBoundingClientRect()
+          const coveredLeft =
+            sticky === null || sticky === undefined
+              ? area.left
+              : sticky.getBoundingClientRect().right + 5
+          return (
+            Math.max(0, coveredLeft - box.left) +
+            Math.max(0, box.right - (area.left + wrap.clientWidth))
+          )
+        })
+
+      const headerButtons = await table.locator('thead button').count()
+      expect(headerButtons).toBeGreaterThan(2)
+      await table.locator('tbody tr').first().locator('td button').first().focus()
+      for (let step = 0; step < headerButtons; step += 1) {
+        await page.keyboard.press('Shift+Tab')
+        expect(await hiddenWidth()).toBeLessThanOrEqual(1)
+      }
+
+      const second = table.locator('tbody tr').nth(1).locator('td button')
+      const count = await second.count()
+      await second.first().focus()
+      for (let step = 0; step < count + 1; step += 1) {
+        await page.keyboard.press('Tab')
+        expect(await hiddenWidth()).toBeLessThanOrEqual(1)
       }
     })
   }

@@ -54,8 +54,9 @@ export function CalculationFailure({ text, error, onStartWithDefault }: Calculat
       <p>{text}</p>
       {error.issues.length === 0 ? null : (
         <ul className={styles.issues}>
-          {error.issues.map((issue) => (
-            <li key={`${issue.path}:${issue.code}`}>
+          {error.issues.map((issue, index) => (
+            // 조작한 공유 링크에는 같은 경로와 코드의 오류가 여러 번 있을 수 있으므로 순번을 key에 포함한다.
+            <li key={`${index}:${issue.path}:${issue.code}`}>
               {COPY.gate.issue(issue.message, issue.path)}
             </li>
           ))}
@@ -63,7 +64,11 @@ export function CalculationFailure({ text, error, onStartWithDefault }: Calculat
       )}
       {onStartWithDefault === undefined ? null : (
         <>
-          <p className={styles.hint}>{COPY.gate.startWithDefaultHint}</p>
+          <p className={styles.hint}>
+            {error.code === 'INVALID_SCENARIO'
+              ? COPY.gate.startWithDefaultHint
+              : COPY.gate.startWithDefaultHintOther}
+          </p>
           <button type="button" className={styles.button} onClick={onStartWithDefault}>
             {COPY.gate.startWithDefault}
           </button>

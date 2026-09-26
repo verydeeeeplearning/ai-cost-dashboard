@@ -405,6 +405,24 @@ describe('ContextBar 표시 통화', () => {
     expect(onScenarioChange).toHaveBeenLastCalledWith(syntheticScenario({ displayCurrency: 'KRW' }))
   })
 
+  it('Enter 없이 칸을 벗어나 적용하지 않은 환율은 입력 칸 옆에 적용하지 않음을 표시하고 알림으로 사유를 알린다', async () => {
+    // Arrange
+    const onScenarioChange = vi.fn()
+    renderBar(ready(syntheticScenario({ displayCurrency: 'KRW' })), { onScenarioChange })
+    const input = await rateInput()
+
+    // Act
+    await userEvent.type(input, 'abc')
+    await userEvent.tab()
+
+    // Assert
+    expect(input).toHaveAttribute('aria-invalid', 'true')
+    expect(within(bar()).getByRole('alert')).toHaveTextContent('환율은 0보다 큰 숫자로 입력한다.')
+    expect(within(bar()).getByText('적용하지 않음')).toBeInTheDocument()
+    expect(within(bar()).queryByText('2026-09-25 기준')).toBeNull()
+    expect(onScenarioChange).not.toHaveBeenCalled()
+  })
+
   it('자릿수 구분 쉼표와 공백을 넣은 환율은 쉼표와 공백을 지운 값으로 적용한다', async () => {
     // Arrange
     const onScenarioChange = vi.fn()

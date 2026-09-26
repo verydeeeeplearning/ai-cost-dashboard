@@ -462,6 +462,8 @@ export const COPY = {
     startWithDefault: '기본 시나리오로 시작',
     startWithDefaultHint:
       '입력 오류를 고치려면 기본 시나리오로 다시 시작한다. 이 시나리오에서 바꾼 입력은 적용되지 않는다.',
+    startWithDefaultHintOther:
+      '기본 시나리오로 다시 시작할 수 있다. 이 시나리오에서 바꾼 입력은 적용되지 않는다.',
     issue: (message: string, path: string) => `${message} (${path})`,
   },
   nav: {
@@ -584,6 +586,7 @@ export const COPY = {
       `입력한 환율을 적용한다. 기준정보 환율은 ${asOf} 기준 ${rate}이다. 값을 지우면 기준정보 환율을 적용한다.`,
     referenceRateTag: (asOf: string) => `${asOf} 기준`,
     userRateTag: '사용자 입력',
+    rejectedRateTag: '적용하지 않음',
     invalidRate: '환율은 0보다 큰 숫자로 입력한다.',
   },
   statement: {
