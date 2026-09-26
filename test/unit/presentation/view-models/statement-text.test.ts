@@ -7,6 +7,7 @@ import {
   RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
+  throughputSensitiveRelease,
   withWorkload,
 } from '../../../support/application'
 import { summaryFixture } from '../../../support/presentation'
@@ -19,32 +20,6 @@ async function textsOf(
   const { overview, summary } = await summaryFixture(scenario, release)
   const context = statementContextOf(summary, overview)
   return summary.statements.map((statement) => statementText(statement, context))
-}
-
-/** 처리량 가정에 따라 선택 조합과 기준안의 우열이 바뀌는 기준정보다. */
-function throughputSensitiveRelease(): ScopedRelease {
-  const base = syntheticRelease()
-  return syntheticRelease({
-    gpuSizing: {
-      ...base.gpuSizing,
-      throughput: { value: d('10000000'), source: 'estimated', sourceRef: 'Sheet!T1' },
-    },
-    options: base.options.map((option) =>
-      option.id === 'gpu-rental' && option.kind === 'gpu' && option.acquisition.kind === 'rental'
-        ? {
-            ...option,
-            acquisition: {
-              ...option.acquisition,
-              prices: [{ pricingCondition: 'reserved_1_year', pricePerGpu: d('0.01') }],
-            },
-          }
-        : option,
-    ),
-    defaults: {
-      ...base.defaults,
-      crossover: { ...base.defaults.crossover, thresholdStep: d('1000000') },
-    },
-  })
 }
 
 describe('statementText', () => {

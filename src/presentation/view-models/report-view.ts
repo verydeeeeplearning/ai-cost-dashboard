@@ -1,0 +1,246 @@
+import type { CostValueDto } from '@/application/dtos/common'
+import type { ReportDto, ResultCurrencyDto } from '@/application/dtos/report'
+import { COPY, PRICING_CONDITION_LABELS } from '@/presentation/copy'
+import {
+  changeRateText,
+  costStatusLabel,
+  formatMoneyFull,
+  groupDigits,
+  periodSpanLabel,
+  reasonText,
+} from './format'
+import { statementContextOf, statementText, type StatementText } from './statement-text'
+
+// 인쇄용 보고서의 표시 데이터다. 보고서는 문서로 읽으므로 금액을 줄이지 않고 전체 금액으로 표기한다.
+
+/** 이름과 값의 쌍이다. 계산 기준과 핵심 지표 목록에 사용한다. */
+export interface ReportItem {
+  readonly label: string
+  readonly value: string
+  /** 값이 긴 항목이다. 핵심 지표 목록에서 한 행 전체를 사용한다. */
+  readonly wide?: boolean
+}
+
+/**
+ * 보고서의 금액 문자열이다. 산정하지 못한 금액은 금액 대신 상태와 사유를 표기하고, 미산정 합계 중 확인된 부분합은
+ * 합계와 구분해 표기한다.
+ */
+export function reportCostText(cost: CostValueDto): string {
+  if (cost.status === 'calculated') {
+    return formatMoneyFull(cost.value)
+  }
+  const text = `${costStatusLabel(cost.status)}(${reasonText(cost)})`
+  return cost.status === 'unknown' && cost.knownPartial !== undefined
+    ? `${text} · ${COPY.knownPartial(formatMoneyFull(cost.knownPartial))}`
+    : text
+}
+
+/** 차이 금액 문자열이다. 증가는 + 부호를 붙이고, 산정하지 못한 차이는 상태와 사유를 표기한다. */
+export function reportDeltaText(cost: CostValueDto): string {
+  const text = reportCostText(cost)
+  return cost.status === 'calculated' && Number(cost.value.amount) > 0 ? `+${text}` : text
+}
+
+/** 계산 기준이다. 업무 묶음, 기간, 기준정보 버전, 가격 기준, 검증 상태, 단가 조건, 표시 통화, 계산 실행 기록이다. */
+export function reportBasis(report: ReportDto): readonly ReportItem[] {
+  const { record, overview, currency } = report
+  const copy = COPY.reportPage.basis
+  return [
+    { label: copy.workloadSet, value: overview.workloadSet.name },
+    {
+      label: copy.periods,
+      value: overview.periods
+        .map(({ label, months, employees }) =>
+          copy.period(label, groupDigits(months), groupDigits(employees)),
+        )
+        .join(', '),
+    },
+    { label: copy.release, value: copy.releaseValue(record.releaseTitle, record.releaseId) },
+    { label: copy.priceAsOf, value: record.priceAsOf },
+    {
+      label: copy.verification,
+      value: record.verification === 'verified' ? COPY.record.verified : COPY.record.unverified,
+    },
+    {
+      label: copy.pricingCondition,
+      value: PRICING_CONDITION_LABELS[overview.pricingCondition] ?? overview.pricingCondition,
+    },
+    { label: copy.currency, value: currencyText(currency) },
+    { label: copy.runId, value: record.runId },
+    { label: copy.engineVersion, value: record.engineVersion },
+  ]
+}
+
+/** 표시 통화와 적용 환율이다. 환율은 반올림하지 않고 기준정보나 입력의 자릿수로 표기한다. */
+function currencyText(currency: ResultCurrencyDto): string {
+  const copy = COPY.reportPage.currency
+  const { exchangeRate } = currency
+  if (exchangeRate === undefined) {
+    return copy.source(currency.display)
+  }
+  const rateOf = (value: string) =>
+    copy.rate(currency.calculation, groupDigits(value), currency.display)
+  const { reference } = exchangeRate
+  return exchangeRate.userInput
+    ? copy.user(
+        currency.display,
+        rateOf(exchangeRate.value),
+        rateOf(reference.value),
+        reference.asOf,
+        reference.sourceRef,
+      )
+    : copy.reference(
+        currency.display,
+        rateOf(exchangeRate.value),
+        reference.asOf,
+        reference.sourceRef,
+      )
+}
+
+/** 핵심 지표다. 선택 조합과 기준안의 누적 비용, 기준안 대비 차이, 단위 비용, 예산 대비 차이다. */
+export function reportKpis(report: ReportDto): readonly ReportItem[] {
+  const { summary, overview } = report
+  const copy = COPY.reportPage.kpis
+  const span = periodSpanLabel(overview.periods)
+  const variance = summary.kpis.budgetVariance
+  return [
+    { label: copy.selected(span), value: reportCostText(summary.budget.cumulative) },
+    { label: copy.baseline(span), value: reportCostText(summary.savings.baselineCumulative) },
+    {
+      label: copy.difference,
+      value: copy.differenceValue(
+        reportDeltaText(summary.savings.difference),
+        changeRateText(summary.savings.changeRate),
+      ),
+      wide: true,
+    },
+    { label: copy.perUser, value: reportCostText(summary.kpis.costPerUserPerMonth.cost) },
+    { label: copy.perRequest, value: reportCostText(summary.kpis.costPerRequest.cost) },
+    ...(variance === undefined
+      ? []
+      : [
+          {
+            label: copy.budget,
+            value: copy.budgetValue(
+              reportDeltaText(variance.variance),
+              formatMoneyFull(variance.budget),
+              reportCostText(variance.forecast),
+            ),
+            wide: true,
+          },
+        ]),
+  ]
+}
+
+/** 기간 하나의 비용이다. 예산과 예산 대비 차이는 기간별 예산을 입력했을 때만 있다. */
+export interface ReportPeriodRow {
+  readonly periodId: string
+  readonly label: string
+  readonly total: string
+  readonly cumulative: string
+  readonly baseline: string
+  readonly perUser: string
+  readonly perRequest: string
+  readonly budget: string | undefined
+  readonly variance: string | undefined
+}
+
+export function reportPeriodRows(report: ReportDto): readonly ReportPeriodRow[] {
+  const { summary, mix, overview } = report
+  return summary.budget.periods.map((period) => {
+    const baseline = mix.baseline.periods.find(({ periodId }) => periodId === period.periodId)
+    const { budgetVariance } = period
+    return {
+      periodId: period.periodId,
+      label:
+        overview.periods.find(({ periodId }) => periodId === period.periodId)?.label ??
+        period.periodId,
+      total: reportCostText(period.total),
+      cumulative: reportCostText(period.cumulative),
+      baseline: baseline === undefined ? '' : reportCostText(baseline.total),
+      perUser: reportCostText(period.costPerUserPerMonth.cost),
+      perRequest: reportCostText(period.costPerRequest.cost),
+      budget: budgetVariance === undefined ? undefined : formatMoneyFull(budgetVariance.budget),
+      variance: budgetVariance === undefined ? undefined : reportDeltaText(budgetVariance.variance),
+    }
+  })
+}
+
+/** 업무 하나의 선택 대안, 기준안 대안, 선택 대안에서 업무에 배분한 기간별 금액과 누적 금액이다. */
+export interface ReportWorkloadRow {
+  readonly workloadId: string
+  readonly name: string
+  readonly option: string
+  readonly baselineOption: string
+  /** 보고서 기간 순서의 금액이다. */
+  readonly periods: readonly string[]
+  readonly cumulative: string
+}
+
+export function reportWorkloadRows(report: ReportDto): readonly ReportWorkloadRow[] {
+  const { overview, mix } = report
+  const optionName = (optionId: string | undefined) =>
+    overview.options.find((option) => option.optionId === optionId)?.name ?? optionId ?? ''
+  return overview.workloads.map((workload) => {
+    const cells = mix.cells.filter((cell) => cell.workloadId === workload.workloadId)
+    const selected = cells.find((cell) => cell.selected)
+    const baseline = cells.find((cell) => cell.baseline)
+    return {
+      workloadId: workload.workloadId,
+      name: workload.name,
+      option: optionName(selected?.optionId),
+      baselineOption: optionName(baseline?.optionId),
+      periods: overview.periods.map(({ periodId }) => {
+        const cost = selected?.periods?.find((period) => period.periodId === periodId)?.cost
+        return cost === undefined ? '' : reportCostText(cost)
+      }),
+      cumulative: selected?.cumulative === undefined ? '' : reportCostText(selected.cumulative),
+    }
+  })
+}
+
+/** 결정 질문 하나의 결론이다. 문장은 요약 화면과 같은 규칙 템플릿으로 만든다. */
+export interface ReportStatement {
+  readonly questionType: string
+  readonly question: string
+  readonly status: string
+  readonly text: StatementText
+}
+
+export function reportStatements(report: ReportDto): readonly ReportStatement[] {
+  const context = statementContextOf(report.summary, report.overview)
+  return report.summary.statements.map((statement) => ({
+    questionType: statement.questionType,
+    question: COPY.summaryPage.questions[statement.questionType] ?? statement.questionType,
+    status: statement.status,
+    text: statementText(statement, context),
+  }))
+}
+
+/** 확인이 필요한 가정 하나의 누적 비용 범위다. 행 순서는 유스케이스가 정한 변화 폭 순서를 따른다. */
+export interface ReportAssumptionRow {
+  readonly assumptionId: string
+  readonly label: string
+  readonly note: string
+  readonly sourceRef: string | undefined
+  readonly low: string
+  readonly base: string
+  readonly high: string
+  readonly swing: string
+  readonly decision: string
+}
+
+export function reportAssumptionRows(report: ReportDto): readonly ReportAssumptionRow[] {
+  const copy = COPY.reportPage.assumptionsTable
+  return report.summary.assumptions.map((assumption) => ({
+    assumptionId: assumption.assumptionId,
+    label: assumption.label,
+    note: assumption.note,
+    sourceRef: assumption.sourceRef,
+    low: reportCostText(assumption.low.total),
+    base: reportCostText(assumption.base.total),
+    high: reportCostText(assumption.high.total),
+    swing: reportCostText(assumption.swing),
+    decision: assumption.changesDecision ? copy.changes : copy.keeps,
+  }))
+}

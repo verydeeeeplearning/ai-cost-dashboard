@@ -1,0 +1,420 @@
+import { useId, type ReactNode } from 'react'
+import type { ReportDto } from '@/application/dtos/report'
+import { COPY } from '@/presentation/copy'
+import { periodSpanLabel } from '@/presentation/view-models/format'
+import {
+  reportAssumptionRows,
+  reportBasis,
+  reportKpis,
+  reportPeriodRows,
+  reportStatements,
+  reportWorkloadRows,
+  type ReportItem,
+  type ReportStatement,
+} from '@/presentation/view-models/report-view'
+import { statementContextOf } from '@/presentation/view-models/statement-text'
+import { tippingPointText } from '@/presentation/view-models/tipping-text'
+import { ComparabilityChecklist } from './comparability-checklist'
+import styles from './report-view.module.css'
+
+const SECTIONS = COPY.reportPage.sections
+
+/**
+ * 보고서의 절이다. 결론과 핵심 지표를 먼저 두고, 계산 기준과 확인 사항은 끝에 둔다. 보고서 작업 영역의 목차가 절 제목의
+ * ID로 연결한다.
+ */
+export const REPORT_SECTIONS = [
+  { id: 'report-decisions', label: SECTIONS.decisions },
+  { id: 'report-kpis', label: SECTIONS.kpis },
+  { id: 'report-periods', label: SECTIONS.periods },
+  { id: 'report-workloads', label: SECTIONS.workloads },
+  { id: 'report-conditions', label: SECTIONS.conditions },
+  { id: 'report-assumptions', label: SECTIONS.assumptions },
+  { id: 'report-comparability', label: SECTIONS.comparability },
+  { id: 'report-basis', label: SECTIONS.basis },
+  { id: 'report-issues', label: SECTIONS.issues },
+] as const
+
+type SectionId = (typeof REPORT_SECTIONS)[number]['id']
+
+/**
+ * 인쇄용 보고서 문서다. 결론, 핵심 지표, 기간별 비용, 업무별 선택, 결론이 달라지는 조건, 가정, 비교 조건, 계산 기준,
+ * 확인 사항을 차례로 보여준다. 지표와 표의 금액은 줄이지 않은 전체 금액으로 표기하고, 결론 문장은 요약 화면과 같은
+ * 문장을 사용한다. 조작 요소는 두지 않는다.
+ */
+export function ReportView({ report }: { readonly report: ReportDto }) {
+  const titleId = useId()
+  const copy = COPY.reportPage
+  const { overview, summary, record } = report
+  const { optionName } = statementContextOf(summary, overview)
+  const periodLabel = (periodId: string) =>
+    overview.periods.find((period) => period.periodId === periodId)?.label ?? periodId
+  const mixStatement = summary.statements.find(
+    ({ questionType }) => questionType === 'deployment_mix',
+  )
+  const tipping =
+    summary.tippingPoint === undefined
+      ? undefined
+      : tippingPointText(summary.tippingPoint, optionName, periodLabel)
+  return (
+    <article aria-labelledby={titleId} className={styles.sheet}>
+      <header className={styles.header}>
+        <h1 id={titleId} className={styles.title}>
+          {copy.title}
+        </h1>
+        <p className={styles.subtitle}>
+          {copy.subtitle(overview.workloadSet.name, periodSpanLabel(overview.periods))}
+        </p>
+        {/* 계산 기준 절은 보고서 끝에 있으므로, 인쇄한 첫 쪽에서도 계산을 식별할 수 있도록 실행 기록을 표시한다. */}
+        <p className={styles.meta}>
+          {copy.record(
+            record.runId,
+            record.priceAsOf,
+            record.verification === 'verified' ? COPY.record.verified : COPY.record.unverified,
+          )}
+        </p>
+      </header>
+
+      <ReportSection id="report-decisions">
+        <div className={styles.decisions}>
+          {reportStatements(report).map((statement) => (
+            <Decision key={statement.questionType} statement={statement} />
+          ))}
+        </div>
+      </ReportSection>
+
+      <ReportSection id="report-kpis">
+        <ItemList items={reportKpis(report)} className={styles.kpis} />
+      </ReportSection>
+
+      <ReportSection id="report-periods">
+        <PeriodTable report={report} />
+      </ReportSection>
+
+      <ReportSection id="report-workloads">
+        <WorkloadTable report={report} />
+      </ReportSection>
+
+      <ReportSection id="report-conditions">
+        {tipping === undefined ? (
+          <p className={styles.text}>{COPY.tipping.noOption}</p>
+        ) : (
+          <>
+            <p className={styles.emphasis}>{tipping.headline}</p>
+            {tipping.details.map((detail) => (
+              <p key={detail} className={styles.text}>
+                {detail}
+              </p>
+            ))}
+          </>
+        )}
+      </ReportSection>
+
+      <ReportSection id="report-assumptions">
+        <AssumptionTable report={report} />
+      </ReportSection>
+
+      <ReportSection id="report-comparability">
+        {mixStatement === undefined ? null : (
+          <ComparabilityChecklist
+            comparability={summary.comparability}
+            statement={mixStatement}
+            workloadsWithoutQualityCondition={summary.workloadsWithoutQualityCondition}
+            workloads={overview.workloads}
+            options={overview.options}
+          />
+        )}
+      </ReportSection>
+
+      <ReportSection id="report-basis">
+        <ItemList items={reportBasis(report)} className={styles.basis} />
+      </ReportSection>
+
+      <ReportSection id="report-issues">
+        {overview.knownIssues.length === 0 ? (
+          <p className={styles.text}>{copy.issues.empty}</p>
+        ) : (
+          <ul className={styles.issues}>
+            {overview.knownIssues.map((issue) => (
+              <li key={issue.id} className={styles.issue}>
+                <strong>{issue.title}</strong>
+                <span>{issue.detail}</span>
+                {issue.refs.length === 0 ? null : (
+                  <span className={styles.source}>{copy.issues.refs(issue.refs.join(', '))}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+      </ReportSection>
+
+      <footer className={styles.footer}>
+        <p className={styles.source}>{copy.source(overview.sourceNote)}</p>
+      </footer>
+    </article>
+  )
+}
+
+/** 보고서의 절이다. 절 제목의 ID는 목차 링크의 대상이다. */
+function ReportSection({ id, children }: { readonly id: SectionId; readonly children: ReactNode }) {
+  const label = REPORT_SECTIONS.find((section) => section.id === id)?.label ?? id
+  return (
+    <section aria-labelledby={id} className={styles.section}>
+      <h2 id={id} className={styles.heading}>
+        {label}
+      </h2>
+      {children}
+    </section>
+  )
+}
+
+function ItemList({
+  items,
+  className,
+}: {
+  readonly items: readonly ReportItem[]
+  readonly className: string | undefined
+}) {
+  return (
+    <dl className={className}>
+      {items.map((item) => (
+        <div
+          key={item.label}
+          className={styles.item}
+          data-wide={item.wide === true ? 'true' : undefined}
+        >
+          <dt>{item.label}</dt>
+          <dd>{item.value}</dd>
+        </div>
+      ))}
+    </dl>
+  )
+}
+
+/**
+ * 결정 질문 하나의 결론이다. 결론 문장은 요약 화면과 같은 규칙 템플릿으로 만든다. 세 질문의 결론은 같은 선택 조합을
+ * 사용하므로 업무별 선택은 질문마다 반복하지 않고 업무별 선택 표에만 표시한다.
+ */
+function Decision({ statement }: { readonly statement: ReportStatement }) {
+  const headingId = useId()
+  const { text } = statement
+  const reasonsLabel =
+    statement.status === 'comparison_only'
+      ? COPY.summaryPage.reasonsList
+      : COPY.summaryPage.conditionalReasonsList
+  return (
+    <div
+      role="group"
+      aria-labelledby={headingId}
+      className={styles.decision}
+      data-status={statement.status}
+    >
+      <div className={styles.decisionHead}>
+        <h3 id={headingId} className={styles.question}>
+          {statement.question}
+        </h3>
+        <span className={styles.status}>{text.status}</span>
+      </div>
+      <p className={styles.headline}>{text.headline}</p>
+      <LabeledList
+        label={COPY.summaryPage.conditionsList}
+        items={text.conditions}
+        className={styles.conditions}
+      />
+      <LabeledList label={reasonsLabel} items={text.reasons} className={styles.list} />
+    </div>
+  )
+}
+
+/** 이름을 글자로 표시한 목록이다. 조건과 사유를 인쇄물에서도 구분할 수 있다. 항목이 없으면 표시하지 않는다. */
+function LabeledList({
+  label,
+  items,
+  className,
+}: {
+  readonly label: string
+  readonly items: readonly string[]
+  readonly className: string | undefined
+}) {
+  const labelId = useId()
+  if (items.length === 0) {
+    return null
+  }
+  return (
+    <div className={styles.labeled}>
+      <p id={labelId} className={styles.listLabel}>
+        {label}
+      </p>
+      <ul aria-labelledby={labelId} className={className}>
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function PeriodTable({ report }: { readonly report: ReportDto }) {
+  const copy = COPY.reportPage.periodsTable
+  const rows = reportPeriodRows(report)
+  const withBudget = rows.some((row) => row.budget !== undefined)
+  return (
+    <div className={styles.scroll}>
+      <table className={styles.table}>
+        <caption className={styles.srOnly}>{SECTIONS.periods}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{copy.period}</th>
+            <th scope="col" className={styles.number}>
+              {copy.selected}
+            </th>
+            <th scope="col" className={styles.number}>
+              {copy.cumulative}
+            </th>
+            <th scope="col" className={styles.number}>
+              {copy.baseline}
+            </th>
+            <th scope="col" className={styles.number}>
+              {copy.perUser}
+            </th>
+            <th scope="col" className={styles.number}>
+              {copy.perRequest}
+            </th>
+            {withBudget ? (
+              <>
+                <th scope="col" className={styles.number}>
+                  {copy.budget}
+                </th>
+                <th scope="col" className={styles.number}>
+                  {copy.variance}
+                </th>
+              </>
+            ) : null}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr key={row.periodId}>
+              <th scope="row">{row.label}</th>
+              <td className={styles.number}>{row.total}</td>
+              <td className={styles.number}>{row.cumulative}</td>
+              <td className={styles.number}>{row.baseline}</td>
+              <td className={styles.number}>{row.perUser}</td>
+              <td className={styles.number}>{row.perRequest}</td>
+              {withBudget ? (
+                <>
+                  <td className={styles.number}>{row.budget ?? ''}</td>
+                  <td className={styles.number}>{row.variance ?? ''}</td>
+                </>
+              ) : null}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+function WorkloadTable({ report }: { readonly report: ReportDto }) {
+  const copy = COPY.reportPage.workloadsTable
+  return (
+    <div className={styles.scroll}>
+      <table className={styles.table}>
+        <caption className={styles.srOnly}>{SECTIONS.workloads}</caption>
+        <thead>
+          <tr>
+            <th scope="col">{copy.workload}</th>
+            <th scope="col">{copy.option}</th>
+            <th scope="col">{copy.baselineOption}</th>
+            {report.overview.periods.map((period) => (
+              <th key={period.periodId} scope="col" className={styles.number}>
+                {period.label}
+              </th>
+            ))}
+            <th scope="col" className={styles.number}>
+              {copy.cumulative}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {reportWorkloadRows(report).map((row) => (
+            <tr key={row.workloadId}>
+              <th scope="row">{row.name}</th>
+              <td>{row.option}</td>
+              <td>{row.baselineOption}</td>
+              {row.periods.map((cost, index) => (
+                <td
+                  key={report.overview.periods[index]?.periodId ?? index}
+                  className={styles.number}
+                >
+                  {cost}
+                </td>
+              ))}
+              <td className={styles.number}>{row.cumulative}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+/** 가정 표의 열 수다. 가정, 낮음 값, 기준 가정, 높음 값, 변화 폭, 결론이다. */
+const ASSUMPTION_COLUMNS = 6
+
+function AssumptionTable({ report }: { readonly report: ReportDto }) {
+  const copy = COPY.reportPage.assumptionsTable
+  const rows = reportAssumptionRows(report)
+  if (rows.length === 0) {
+    return <p className={styles.text}>{copy.empty}</p>
+  }
+  return (
+    <>
+      <p className={styles.note}>{copy.formula}</p>
+      <div className={styles.scroll}>
+        <table className={styles.table}>
+          <caption className={styles.srOnly}>{SECTIONS.assumptions}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{copy.assumption}</th>
+              <th scope="col" className={styles.number}>
+                {copy.low}
+              </th>
+              <th scope="col" className={styles.number}>
+                {copy.base}
+              </th>
+              <th scope="col" className={styles.number}>
+                {copy.high}
+              </th>
+              <th scope="col" className={styles.number}>
+                {copy.swing}
+              </th>
+              <th scope="col">{copy.decision}</th>
+            </tr>
+          </thead>
+          {/* 가정마다 금액 행 다음에 설명 행을 두어 설명이 표 전체 폭을 사용하고, 두 행을 같은 쪽에 인쇄한다. */}
+          {rows.map((row) => (
+            <tbody key={row.assumptionId} className={styles.group}>
+              <tr>
+                <th scope="row">{row.label}</th>
+                <td className={styles.number}>{row.low}</td>
+                <td className={styles.number}>{row.base}</td>
+                <td className={styles.number}>{row.high}</td>
+                <td className={styles.number}>{row.swing}</td>
+                <td>{row.decision}</td>
+              </tr>
+              <tr className={styles.noteRow}>
+                <td colSpan={ASSUMPTION_COLUMNS}>
+                  {row.note}
+                  {row.sourceRef === undefined ? null : (
+                    <span className={styles.cellNote}>{copy.source(row.sourceRef)}</span>
+                  )}
+                </td>
+              </tr>
+            </tbody>
+          ))}
+        </table>
+      </div>
+    </>
+  )
+}

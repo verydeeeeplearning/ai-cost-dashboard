@@ -54,10 +54,20 @@ export function formatMoney(money: MoneyDto): string {
 
 /**
  * 금액을 센트 단위까지 표기한다. 정수 금액은 소수점 이하를 생략한다. 보조 단위가 없는 통화(원)는 원 단위로 표기하고,
- * 100 미만의 금액만 소수 둘째 자리까지 표기한다. 근거 보기와 제목에 사용한다.
+ * 100 미만의 금액만 소수 둘째 자리까지 표기한다. 근거 보기, 제목, 보고서에 사용한다.
+ * 다만 1 미만의 금액은 유효숫자 2~3자리로 표기한다. 예를 들어 요청 1건당 0.003118달러를 센트에서 반올림하면 '$0.00'이
+ * 되어 비용이 없는 것으로 읽히므로, '$0.00312'로 표기한다.
  */
 export function formatMoneyFull(money: MoneyDto): string {
   const value = Number(money.amount)
+  if (value !== 0 && Math.abs(value) < 1) {
+    return new Intl.NumberFormat(localeOf(money.currency), {
+      style: 'currency',
+      currency: money.currency,
+      minimumSignificantDigits: 2,
+      maximumSignificantDigits: 3,
+    }).format(value)
+  }
   const wholeUnits =
     minorDigitsOf(money.currency) === 0 && Math.abs(value) >= MINOR_UNIT_FREE_FRACTION_LIMIT
   const fractionDigits = Number.isInteger(value) || wholeUnits ? 0 : 2

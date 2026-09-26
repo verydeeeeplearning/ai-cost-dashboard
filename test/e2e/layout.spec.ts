@@ -12,6 +12,10 @@ const ROUTES: readonly { readonly path: string; readonly ready: (page: Page) => 
   { path: '/crossover', ready: (page) => page.getByRole('group', { name: '연차 사용량' }) },
   { path: '/experiments', ready: (page) => page.getByRole('region', { name: '실험 설정' }) },
   { path: '/catalog', ready: (page) => page.getByRole('table', { name: '모델 목록' }) },
+  {
+    path: '/report',
+    ready: (page) => page.getByRole('heading', { level: 1, name: '비용 검토 보고서' }),
+  },
 ]
 
 interface Box {

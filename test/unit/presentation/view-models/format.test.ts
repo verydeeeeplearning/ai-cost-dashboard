@@ -32,6 +32,19 @@ describe('formatMoney', () => {
   it('전체 금액은 센트 단위까지 자릿수 구분 기호와 함께 표기한다', () => {
     expect(formatMoneyFull(usd('1744731.744'))).toBe('$1,744,731.74')
   })
+
+  it.each<[string, string]>([
+    ['0.003118', '$0.00312'],
+    ['0.0045', '$0.0045'],
+    ['-0.0045', '-$0.0045'],
+    ['0.123456', '$0.123'],
+    ['0.5', '$0.50'],
+  ])(
+    '1 미만의 전체 금액 %s는 센트에서 반올림해 0으로 표기하지 않고 유효숫자 2~3자리로 표기한다',
+    (amount, expected) => {
+      expect(formatMoneyFull(usd(amount))).toBe(expected)
+    },
+  )
 })
 
 describe('formatDelta', () => {

@@ -127,3 +127,41 @@ a {
     animation: none !important;
   }
 }
+
+/*
+ * 인쇄는 A4 용지와 14mm 여백을 사용한다. 보고서 화면의 용지 여백(report-view.module.css)과 같은 값이므로, 화면의 본문
+ * 폭이 인쇄 본문 폭과 같다. 어두운 화면 설정에서도 흰 용지에 맞는 밝은 색으로 인쇄한다. 어두운 색 규칙과 같은
+ * 선택자를 뒤에 두어 어두운 색 규칙보다 우선한다.
+ */
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  :root,
+  :root:not([data-theme='light']) {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f0f1f4;
+    --surface-3: #e7e9ed;
+    --ink: #121519;
+    --ink-2: #444b56;
+    --muted: #5f6670;
+    --line: #dcdfe4;
+    --line-strong: #c3c8cf;
+    --accent: #5847d6;
+    --accent-weak: #eeecfd;
+    --accent-ink: #3f30b8;
+    --on-accent: #ffffff;
+    --good-ink: #006300;
+    --warn-ink: #8a5a00;
+    --crit-ink: #b02a2a;
+    --series-1: #2a78d6;
+    --series-2: #eb6834;
+    --series-3: #1baf7a;
+    --series-4: #eda100;
+    --series-5: #e87ba4;
+  }
+}

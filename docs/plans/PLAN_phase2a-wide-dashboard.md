@@ -417,7 +417,7 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 ### Phase 7: 모델·가격 목록, 인쇄용 보고서, JSON 내보내기
 
 **Goal**: 모델과 공급 채널별 단가를 비교하는 목록 화면, 인쇄용 보고서, JSON 내보내기를 추가하고 2A 성공 기준을 점검한다.
-**Status**: In Progress (7-1, 7-2, 7-3, 7-4 완료)
+**Status**: In Progress (7-1, 7-2, 7-3, 7-4, 7-5 완료)
 
 #### 설계 결정 (2026-09-26)
 
@@ -448,9 +448,9 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 - [x] Test 7.3: 보고서와 JSON 내보내기
   - File(s): `test/unit/application/use-cases/build-report.test.ts`, `export-result-json.test.ts`, `test/unit/application/mappers/result-document.test.ts`, `test/integration/infrastructure/json-result-exporter.test.ts`, `container.test.ts`
   - Scenarios: 화면과 같은 계산 실행 ID, 미산정 값은 `null`과 사유, 가격 버전과 환율 기록 포함
-- [ ] Test 7.4: 화면 (모델 목록 완료, 보고서 남음)
-  - File(s): `test/unit/presentation/components/catalog-screen.test.tsx`, `test/unit/presentation/view-models/catalog-view.test.ts`, `report-view.test.tsx`
-- [ ] Test 7.5: 흐름과 최종 배치 (모델 목록 완료, 보고서 남음)
+- [x] Test 7.4: 화면
+  - File(s): `test/unit/presentation/components/catalog-screen.test.tsx`, `test/unit/presentation/view-models/catalog-view.test.ts`, `test/unit/presentation/view-models/report-view.test.ts`, `test/unit/presentation/components/report-view.test.tsx`, `report-screen.test.tsx`
+- [x] Test 7.5: 흐름과 최종 배치
   - File(s): `test/e2e/catalog.spec.ts`, `test/e2e/report.spec.ts`, `test/e2e/layout.spec.ts`
   - Scenarios: 인쇄 매체에서 보고서가 A4 폭에 맞게 배치된다. 모든 화면이 3개 해상도 배치 규칙을 통과한다.
 
@@ -459,8 +459,8 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
   - File(s): `catalogs/2026-06-workbook-models.json`, `catalog-schema.ts`, `json-model-catalog-repository.ts`, `src/domain/services/model-catalog.ts`, `src/application/reference-data/model-catalog.ts`, `model-catalog-repository.ts`
 - [x] Task 7.7: 목록, 보고서, JSON 유스케이스와 어댑터
   - File(s): `src/application/use-cases/list-model-catalog.ts`, `build-report.ts`, `export-result-json.ts`, `src/application/dtos/report.ts`, `result-document.ts`, `src/application/mappers/result-document.ts`, `src/infrastructure/export/json-result-exporter.ts`, `file-name.ts`
-- [ ] Task 7.8: `/catalog`, `/report` 화면 (`/catalog` 완료)
-  - File(s): `src/app/catalog/`, `src/app/report/`, `src/presentation/components/catalog-screen.tsx`, `report-view.tsx`
+- [x] Task 7.8: `/catalog`, `/report` 화면
+  - File(s): `src/app/catalog/`, `src/app/report/`, `src/presentation/components/catalog-screen.tsx`, `report-view.tsx`, `report-screen.tsx`, `src/presentation/view-models/report-view.ts`, `tipping-text.ts`
 
 #### REFACTOR: Clean Up Code
 - [ ] Task 7.9: 성공 기준 전체 점검, 사용하지 않는 컴포넌트와 문구 제거
@@ -502,7 +502,7 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 - Phase 4: 100%
 - Phase 5: 100%
 - Phase 6: 98% (6-1 캐시·배치 단가와 실험 계산 서비스, 6-2 실험 설정과 실험 유스케이스, 6-3 실험 화면, 6-4 시나리오 저장, 검토 결함 수정 완료, 수정 검토와 main 반영 남음)
-- Phase 7: 60% (7-1 모델 목록 기준정보, 7-2 모델 목록 유스케이스, 7-3 모델 목록 화면, 7-4 보고서와 JSON 내보내기 유스케이스 완료)
+- Phase 7: 80% (7-1 모델 목록 기준정보, 7-2 모델 목록 유스케이스, 7-3 모델 목록 화면, 7-4 보고서와 JSON 내보내기 유스케이스, 7-5 보고서 화면 완료)
 
 Overall: 71% (7단계 중 5단계 완료)
 
@@ -732,3 +732,13 @@ Overall: 71% (7단계 중 5단계 완료)
 - 6단계 검토 확인 항목 C4(JSON의 부분합 표기)를 반영했다. 산정하지 못한 금액과 적용할 수 없는 금액은 0으로 채우지 않고 `amount`, `currency`, `original`을 `null`로 두며 사유 코드와 누락 항목을 기록한다. 또한 미산정 합계 중 확인된 구성 요소의 합계는 합계 전체가 아니므로 `amount`가 아니라 `knownPartial`에 따로 기록한다. 이 규칙은 부분합을 `amount`에 넣는 변형 코드로 테스트 2개가 실패하는 것을 확인했다. 그리고 선택하지 않은 속성도 생략하지 않고 `null`이나 빈 배열로 기록하므로, 문서를 JSON으로 직렬화해도 값이 바뀌지 않는다.
 - 파일 이름 규칙(운영체제에서 사용할 수 없는 문자를 하이픈으로 바꾸는 규칙)은 CSV 어댑터와 JSON 어댑터가 함께 사용하도록 `src/infrastructure/export/file-name.ts`로 옮겼다.
 - 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(모듈 242개, 위반 0건), 단위·통합 테스트 1,814개 통과(구문 커버리지 98.7%, 분기 커버리지 92.0%, 새 유스케이스와 어댑터 구문 100%, 문서 매퍼 구문 97.8%·분기 100%).
+
+### Phase 7-5 구현 (2026-09-26)
+
+- 보고서 화면: `/report`(이동 막대의 '검토 보고서')에 보고서 문서와 보고서 작업 영역을 두었다. 보고서 문서는 결론, 핵심 지표, 기간별 비용, 업무별 선택, 결론이 달라지는 조건, 확인이 필요한 가정, 비교 조건 점검, 계산 기준, 확인 사항의 순서로 구성한다. 처음에는 계산 기준을 첫 절로 두었지만, 1920×1080 캡처에서 계산 기준 표가 첫 화면의 절반을 차지해 결론이 첫 화면 아래로 밀렸다. 따라서 결론을 먼저 두고 계산 기준은 끝으로 옮겼으며, 인쇄한 첫 쪽에서도 계산을 식별할 수 있도록 제목 아래에 계산 실행 ID, 가격 기준, 검증 상태를 한 줄로 표시한다.
+- 화면과 인쇄의 폭: 보고서 문서는 화면에서도 A4 용지 폭(210mm)과 인쇄 여백(14mm)을 사용하므로, 화면의 본문 폭(182mm)이 인쇄 본문 폭과 같다. 보고서 작업 영역(인쇄, JSON 내보내기, 작업 결과 알림, 절 목차)은 화면 폭이 1110px 이상이면 보고서 오른쪽의 문맥 막대 아래에 고정하고, 좁으면 보고서 위에 둔다. 또한 인쇄 스타일은 `@page`(A4, 여백 14mm)를 사용하고, 이동 막대, 문맥 막대, 보고서 작업 영역을 인쇄하지 않는다. 어두운 화면 설정에서도 흰 용지에 맞는 밝은 색으로 인쇄하도록, 인쇄용 색 규칙은 어두운 색 규칙과 같은 선택자를 뒤에 두어 우선한다.
+- 결론과 표의 표기: 결론 문장은 요약 화면과 같은 규칙 템플릿을 사용하고, E2E 테스트가 요약 화면의 결론 문장과 계산 실행 ID가 보고서와 같은지 확인한다. 반면 세 질문의 결론은 같은 선택 조합을 사용하므로(`compose-decision-summary.ts`), 업무별 선택 목록은 질문마다 반복하지 않고 업무별 선택 표에만 표시한다. 또한 결론이 유지되는 조건과 조건을 붙인 사유는 인쇄물에서도 구분할 수 있도록 목록 이름을 글자로 표시한다. 가정 표는 가정마다 금액 행 다음에 설명 행을 두어, 설명이 표 전체 폭을 사용한다.
+- 전체 금액 표기 수정: 보고서의 요청 1건당 비용이 '$0.00'으로 표시되는 문제를 캡처에서 확인했다. 원인은 전체 금액 형식(`formatMoneyFull`)이 1센트 미만의 금액을 센트에서 반올림하기 때문이며, 요약 화면은 유효숫자 3자리 형식을 사용하므로 같은 값을 '$0.0037'로 표시했다. 따라서 0이 아닌 1 미만의 금액은 유효숫자 2~3자리로 표기하도록 고쳤다. 이 형식은 금액 칸의 전체 금액 제목(title), 근거 보기의 통화 환산 표, 조합 표의 화면 낭독용 금액 문구에도 사용하므로, 같은 금액을 0으로 표기하는 문제가 함께 해결된다.
+- JSON 내보내기 버튼: 파일을 만드는 동안에는 `disabled` 대신 `aria-disabled`를 사용해 버튼의 초점을 유지하고, 상태 갱신 전에 다시 눌러도 파일을 두 번 만들지 않도록 진행 여부를 참조 값에 즉시 기록한다. 유스케이스가 예외를 던지면 작업 결과 알림에 새로 고침 안내를 표시하고 버튼을 다시 사용할 수 있게 한다. 또한 보고서 유스케이스가 예외를 던지는 경우도 같은 방식으로 알린다.
+- 정리: 처리량 조건 테스트용 기준정보(`throughputSensitiveRelease`)는 테스트 파일 2개에 같은 정의가 있었으므로 공용 테스트 지원 모듈로 옮겼다. 캡처 스크립트(`pnpm screens`)의 기본 화면에 모델·가격 목록과 검토 보고서를 추가하고, 보고서 준비 문구('만드는 중')를 기다리도록 고쳤다.
+- 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(모듈 250개, 위반 0건), 단위·통합 테스트 1,870개 통과(구문 커버리지 98.8%, 분기 커버리지 91.8%, 보고서 화면 구문 100%, 보고서 문서 구문 95.7%·분기 75.0%), `pnpm build`, E2E 128개 통과(보고서 흐름 5개, 보고서 배치 4개, 공통 틀 배치 4개 추가). 캡처는 1920×1080, 2560×1440, 1536×864, 1440×900, 390×844에서 가로 넘침이 없고, A4 PDF는 4쪽이다.

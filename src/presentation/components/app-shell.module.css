@@ -45,3 +45,19 @@
     height: auto;
   }
 }
+
+/* 인쇄할 때는 이동 막대를 표시하지 않고, 본문은 용지 여백(@page) 안의 전체 폭을 사용한다. */
+@media print {
+  .shell {
+    display: block;
+    min-height: 0;
+  }
+
+  .navColumn {
+    display: none;
+  }
+
+  .main {
+    padding: 0;
+  }
+}

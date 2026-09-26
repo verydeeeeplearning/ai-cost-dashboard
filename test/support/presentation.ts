@@ -8,6 +8,7 @@ import type {
 } from '@/application/reference-data/reference-release'
 import { AnalyzeCrossover } from '@/application/use-cases/analyze-crossover'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
+import { BuildReport } from '@/application/use-cases/build-report'
 import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
 import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision-summary'
 import { DeleteScenario } from '@/application/use-cases/delete-scenario'
@@ -66,6 +67,20 @@ export async function summaryFixture(
     new ComposeDecisionSummary(dependencies).execute(scenario).then(valueOf),
   ])
   return { scenario, overview, summary }
+}
+
+/** 합성 기준정보로 만든 보고서 DTO다. */
+export async function reportFixture(
+  scenario: ScenarioInput = syntheticScenario(),
+  release: ScopedRelease = syntheticRelease(),
+) {
+  const report = await new BuildReport({
+    referenceData: new FakeReferenceDataRepository(release),
+    hasher: new FakeHasher(),
+  })
+    .execute(scenario)
+    .then(valueOf)
+  return { scenario, report }
 }
 
 /** Balanced 등급의 두 번째 API 대안이다. 백만 토큰당 입력 $2, 출력 $4다. */

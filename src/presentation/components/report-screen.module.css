@@ -1,0 +1,165 @@
+/*
+ * 보고서 화면이다. 보고서는 A4 용지 폭으로 가운데에 두고, 넓은 화면에서는 보고서 오른쪽에 작업 영역을 고정한다.
+ * 작업 영역과 보고서를 나란히 둘 폭이 없으면 작업 영역을 보고서 위에 둔다.
+ */
+.screen {
+  container: report-screen / inline-size;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 210mm);
+  justify-content: center;
+  gap: 16px;
+}
+
+.document {
+  min-width: 0;
+}
+
+.actions {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+  padding: var(--card-padding);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+}
+
+.title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.primary,
+.secondary {
+  font: inherit;
+  font-size: 14px;
+  padding: 6px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.primary {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.secondary {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.secondary:hover {
+  background: var(--surface-2);
+}
+
+.secondary[aria-disabled='true'] {
+  cursor: progress;
+  color: var(--muted);
+  background: var(--surface-2);
+}
+
+.status {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+
+.hints {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.contents {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+/* 작업 영역을 보고서 위에 둘 때는 목차를 줄 바꿈하는 가로 목록으로 표시해 보고서를 아래로 밀지 않는다. */
+.contents ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 13.5px;
+}
+
+.contents a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.contents a:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+}
+
+.alert {
+  border: 1px solid var(--crit);
+  border-radius: 10px;
+  padding: 14px 16px;
+  background: var(--surface);
+}
+
+.alert p {
+  margin: 0;
+}
+
+/* 보고서(210mm)와 작업 영역(288px)을 나란히 둘 폭이 있으면 작업 영역을 보고서 오른쪽의 문맥 막대 아래에 고정한다. */
+@container report-screen (min-width: 1110px) {
+  .layout {
+    grid-template-columns: minmax(0, 210mm) 288px;
+    grid-template-areas: 'document actions';
+    align-items: start;
+    gap: 24px;
+  }
+
+  .document {
+    grid-area: document;
+  }
+
+  .actions {
+    grid-area: actions;
+    position: sticky;
+    top: calc(var(--bar-offset) + 16px);
+  }
+
+  .contents ol {
+    display: grid;
+    gap: 2px;
+    padding-left: 20px;
+    list-style: decimal;
+  }
+}
+
+@media print {
+  .layout {
+    display: block;
+  }
+
+  .actions {
+    display: none;
+  }
+}

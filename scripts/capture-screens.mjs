@@ -10,7 +10,8 @@ const DEFAULTS = {
   base: 'http://127.0.0.1:3100',
   // Playwright는 테스트를 실행할 때 test-results를 비우므로 캡처는 별도 폴더에 저장한다.
   out: 'captures',
-  routes: 'summary:/,mix:/mix,crossover:/crossover,experiments:/experiments',
+  routes:
+    'summary:/,mix:/mix,crossover:/crossover,experiments:/experiments,catalog:/catalog,report:/report',
   viewports: 'w1920:1920x1080,w2560:2560x1440,w1440:1440x900',
   scheme: 'light',
 }
@@ -57,7 +58,7 @@ async function waitForSettled(page) {
   await page.waitForFunction(
     () =>
       !document.querySelector('[aria-busy="true"]') &&
-      !/불러오는 중|계산하는 중/.test(document.querySelector('main')?.textContent ?? ''),
+      !/불러오는 중|계산하는 중|만드는 중/.test(document.querySelector('main')?.textContent ?? ''),
     undefined,
     { timeout: 15_000 },
   )

@@ -573,6 +573,32 @@ export function withWorkload(
 
 export const decimalOf = (text: string): Decimal => Decimal.parse(text)
 
+/** GPU가 싸고 처리량이 낮아 처리량 가정에 따라 선택 조합과 기준안의 우열이 바뀌는 기준정보다. */
+export function throughputSensitiveRelease(): ScopedRelease {
+  const base = syntheticRelease()
+  return syntheticRelease({
+    gpuSizing: {
+      ...base.gpuSizing,
+      throughput: { value: d('10000000'), source: 'estimated', sourceRef: 'Sheet!T1' },
+    },
+    options: base.options.map((option) =>
+      option.id === 'gpu-rental' && option.kind === 'gpu' && option.acquisition.kind === 'rental'
+        ? {
+            ...option,
+            acquisition: {
+              ...option.acquisition,
+              prices: [{ pricingCondition: 'reserved_1_year', pricePerGpu: d('0.01') }],
+            },
+          }
+        : option,
+    ),
+    defaults: {
+      ...base.defaults,
+      crossover: { ...base.defaults.crossover, thresholdStep: d('1000000') },
+    },
+  })
+}
+
 /** GPU 8개 단위로 구매하는 대안을 추가한 기준정보다. 단위 가격은 $100,000이다. */
 export function releaseWithPurchaseOption(): ScopedRelease {
   const base = syntheticRelease()

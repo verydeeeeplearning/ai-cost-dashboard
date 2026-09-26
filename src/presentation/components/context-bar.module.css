@@ -333,3 +333,10 @@
   font-weight: 600;
   color: var(--warn-ink);
 }
+
+/* 문맥 막대의 조작 요소는 인쇄하지 않는다. 보고서는 계산 기준 절에 같은 정보를 기록한다. */
+@media print {
+  .bar {
+    display: none;
+  }
+}
