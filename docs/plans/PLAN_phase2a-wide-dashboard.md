@@ -98,7 +98,7 @@
 
 **배치 규칙 테스트**: `test/e2e/layout.spec.ts`는 3개 해상도에서 가로 넘침, 본문 폭, 같은 행 카드의 높이 차이, 조합 표 열 제목 줄 수, 모델 이름 생략 여부를 측정한다. 측정은 `getBoundingClientRect`와 `scrollWidth`로 수행하며 픽셀 비교 스크린숏 테스트는 사용하지 않는다.
 
-**캡처 검토**: `pnpm screens`는 실행 중인 서버의 화면을 3개 해상도로 캡처해 `test-results/screens/`에 저장한다. 화면을 변경한 단계는 캡처를 직접 검토하고 결과를 Notes에 기록한다.
+**캡처 검토**: `pnpm screens`는 실행 중인 서버의 화면을 3개 해상도로 캡처해 `captures/`에 저장한다. Playwright는 테스트를 실행할 때 `test-results/`를 비우므로 캡처는 별도 폴더에 저장한다. 화면을 변경한 단계는 캡처를 직접 검토하고 결과를 Notes에 기록한다.
 
 ### Quality Gate Commands
 
