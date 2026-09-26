@@ -1,11 +1,9 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import type { ExportTable, ExportedFile } from '@/application/ports/result-exporter'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
 import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
 import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision-summary'
-import { ExportResultCsv } from '@/application/use-cases/export-result-csv'
 import {
   DecisionSummaryScreen,
   type SummaryServices,
@@ -24,40 +22,25 @@ function services(): SummaryServices {
   const calculate = new CalculateScenario(dependencies)
   const compose = new ComposeDecisionSummary(dependencies)
   const mix = new BuildDeploymentMix(dependencies)
-  const exportCsv = new ExportResultCsv({
-    ...dependencies,
-    exporter: {
-      exportTable: (table: ExportTable, baseName: string): ExportedFile => ({
-        fileName: `${baseName}.csv`,
-        mimeType: 'text/csv',
-        content: table.columns.join(','),
-      }),
-    },
-  })
   return {
     calculateScenario: (input) => calculate.execute(input),
     composeDecisionSummary: (input) => compose.execute(input),
     buildDeploymentMix: (input) => mix.execute(input),
-    exportCsv: (input) => exportCsv.execute(input),
   }
 }
 
 async function renderScreen(overrides: Partial<Parameters<typeof DecisionSummaryScreen>[0]> = {}) {
   const onStateChange = vi.fn()
-  const download = vi.fn()
-  const buildShareUrl = vi.fn(() => 'https://example.test/?s=shared')
   render(
     <DecisionSummaryScreen
       scenario={syntheticScenario()}
       services={services()}
       onStateChange={onStateChange}
-      buildShareUrl={buildShareUrl}
-      download={download}
       {...overrides}
     />,
   )
   await screen.findByRole('tablist', { name: '결정 질문' })
-  return { onStateChange, download, buildShareUrl }
+  return { onStateChange }
 }
 
 const headline = () => screen.getByRole('tabpanel').querySelector('h3')?.textContent
@@ -100,10 +83,9 @@ describe('DecisionSummaryScreen', () => {
     expect(onStateChange).toHaveBeenLastCalledWith({ viewMode: 'review', questionType: 'savings' })
   })
 
-  it('발표 보기는 근거 영역을 숨기고 두 보기는 같은 계산 실행 ID를 사용한다', async () => {
+  it('발표 보기는 근거 영역을 숨기고, 검토 보기로 되돌리면 다시 표시한다', async () => {
     // Arrange
-    await renderScreen()
-    const reviewRecord = screen.getByText(/계산 실행 run-/).textContent
+    const { onStateChange } = await renderScreen()
 
     // Act
     await userEvent.click(screen.getByRole('button', { name: '발표 보기' }))
@@ -111,61 +93,21 @@ describe('DecisionSummaryScreen', () => {
     // Assert
     expect(screen.queryByRole('list', { name: '결론 표시 조건 점검' })).not.toBeInTheDocument()
     expect(screen.queryByRole('list', { name: '확인이 필요한 가정' })).not.toBeInTheDocument()
-    expect(screen.getByText(/계산 실행 run-/).textContent).toBe(reviewRecord)
+    expect(onStateChange).toHaveBeenLastCalledWith({
+      viewMode: 'presentation',
+      questionType: 'deployment_mix',
+    })
     await userEvent.click(screen.getByRole('button', { name: '검토 보기' }))
     expect(screen.getByRole('list', { name: '결론 표시 조건 점검' })).toBeInTheDocument()
     expect(screen.getByRole('list', { name: '확인이 필요한 가정' })).toBeInTheDocument()
   })
 
-  it('공유 링크를 만들어 복사하고 링크를 표시한다', async () => {
-    // Arrange
-    const { buildShareUrl } = await renderScreen({ initialViewMode: 'presentation' })
-    const user = userEvent.setup()
-
+  it('가정 변경 링크로 업무별 조합 화면을 연다', async () => {
     // Act
-    await user.click(screen.getByRole('button', { name: '공유 링크 만들기' }))
+    await renderScreen({ editHref: '/mix?s=abc' })
 
     // Assert
-    expect(buildShareUrl).toHaveBeenCalledWith(syntheticScenario(), {
-      viewMode: 'presentation',
-      questionType: 'deployment_mix',
-    })
-    expect(screen.getByRole('textbox', { name: '공유 링크' })).toHaveValue(
-      'https://example.test/?s=shared',
-    )
-    expect(await screen.findByText('공유 링크를 복사했다.')).toBeInTheDocument()
-    expect(await navigator.clipboard.readText()).toBe('https://example.test/?s=shared')
-  })
-
-  it('공유 링크를 만들 수 없으면 사유를 알린다', async () => {
-    // Arrange
-    await renderScreen({
-      buildShareUrl: () => {
-        throw new Error('too long')
-      },
-    })
-
-    // Act
-    await userEvent.click(screen.getByRole('button', { name: '공유 링크 만들기' }))
-
-    // Assert
-    expect(screen.getByRole('status', { name: '공유 상태' })).toHaveTextContent(
-      '공유 링크를 만들 수 없다. 입력 값의 길이를 확인한다.',
-    )
-  })
-
-  it('CSV 파일을 내려받는다', async () => {
-    // Arrange
-    const { download } = await renderScreen()
-
-    // Act
-    await userEvent.click(screen.getByRole('button', { name: 'CSV 내보내기' }))
-
-    // Assert
-    await waitFor(() => expect(download).toHaveBeenCalledOnce())
-    const [file] = download.mock.calls[0] as [ExportedFile]
-    expect(file.fileName).toMatch(/^ai-cost-run-[0-9a-f]{16}\.csv$/)
-    expect(file.content).toContain('계산 실행 ID')
+    expect(screen.getByRole('link', { name: '가정 변경' })).toHaveAttribute('href', '/mix?s=abc')
   })
 
   it('계산할 수 없으면 오류를 알린다', async () => {
@@ -179,13 +121,7 @@ describe('DecisionSummaryScreen', () => {
     }
 
     // Act
-    render(
-      <DecisionSummaryScreen
-        scenario={syntheticScenario()}
-        services={failing}
-        buildShareUrl={() => ''}
-      />,
-    )
+    render(<DecisionSummaryScreen scenario={syntheticScenario()} services={failing} />)
 
     // Assert
     expect(await screen.findByRole('alert')).toHaveTextContent('INVALID_SCENARIO')

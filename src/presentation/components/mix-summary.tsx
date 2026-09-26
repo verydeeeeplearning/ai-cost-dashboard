@@ -6,7 +6,6 @@ import { changeRateText, formatDelta, periodRangeLabel } from '@/presentation/vi
 import type { TotalsTarget } from '@/presentation/view-models/totals-evidence'
 import { CostValueCell } from './cost-value-cell'
 import styles from './mix-summary.module.css'
-import { RecordLine } from './record-line'
 
 interface MixSummaryProps {
   readonly view: MixViewDto
@@ -120,7 +119,6 @@ export function MixSummary({ view, options, workloads, periods, onShowEvidence }
           </>
         )}
       </div>
-      <RecordLine record={view.record} />
     </section>
   )
 }

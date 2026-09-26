@@ -1,47 +1,46 @@
 'use client'
 
-import { useCallback, useMemo } from 'react'
+import { useMemo } from 'react'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import {
   DecisionSummaryScreen,
   type SummaryServices,
   type SummaryViewState,
 } from '@/presentation/components/decision-summary-screen'
-import { ScenarioGate, type ReadyScenario } from '@/presentation/components/scenario-gate'
-import { buildShareUrl, container, scenarioHref, writeScenarioToUrl } from './app-services'
-import { useInitialScenario } from './use-initial-scenario'
+import { ScenarioGate } from '@/presentation/components/scenario-gate'
+import { useScenarioStore, viewOf, type ReadyScenario } from '@/presentation/state/scenario-store'
+import { container, scenarioHref } from './app-services'
 
 const services: SummaryServices = {
   calculateScenario: (input: ScenarioInput) => container.calculateScenario.execute(input),
   composeDecisionSummary: (input: ScenarioInput) => container.composeDecisionSummary.execute(input),
   buildDeploymentMix: (input: ScenarioInput) => container.buildDeploymentMix.execute(input),
-  exportCsv: (input: ScenarioInput) => container.exportResultCsv.execute(input),
 }
 
 export function SummaryPage() {
-  const [initial, startWithDefault] = useInitialScenario()
+  const store = useScenarioStore()
   return (
-    <ScenarioGate state={initial} onStartWithDefault={startWithDefault}>
-      {(state) => <SummaryContent state={state} />}
+    <ScenarioGate state={store.state} onStartWithDefault={store.startWithDefault}>
+      {(state) => <SummaryContent state={state} onStateChange={store.setView} />}
     </ScenarioGate>
   )
 }
 
-function SummaryContent({ state }: { readonly state: ReadyScenario }) {
-  const { scenario } = state
-  const onStateChange = useCallback(
-    (view: SummaryViewState) => writeScenarioToUrl(scenario, view),
-    [scenario],
-  )
-  const editHref = useMemo(() => scenarioHref('/mix', scenario), [scenario])
+function SummaryContent({
+  state,
+  onStateChange,
+}: {
+  readonly state: ReadyScenario
+  readonly onStateChange: (view: SummaryViewState) => void
+}) {
+  const editHref = useMemo(() => scenarioHref('/mix', state.scenario, viewOf(state)), [state])
   return (
     <DecisionSummaryScreen
-      scenario={scenario}
+      scenario={state.scenario}
       services={services}
       {...(state.viewMode === undefined ? {} : { initialViewMode: state.viewMode })}
       {...(state.questionType === undefined ? {} : { initialQuestion: state.questionType })}
       onStateChange={onStateChange}
-      buildShareUrl={buildShareUrl}
       editHref={editHref}
     />
   )

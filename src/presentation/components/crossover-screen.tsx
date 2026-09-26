@@ -15,7 +15,6 @@ import { CrossoverControls } from './crossover-controls'
 import { CrossoverRanking } from './crossover-ranking'
 import styles from './crossover-screen.module.css'
 import { EvidenceDrawer } from './evidence-drawer'
-import { RecordLine } from './record-line'
 import { ThroughputImport } from './throughput-import'
 import { ThroughputSourceBanner } from './throughput-source-banner'
 
@@ -136,7 +135,9 @@ export function CrossoverScreen({
 
   return (
     <div className={styles.screen}>
-      <RecordLine record={view.record} />
+      {view.record.runId === overview.record.runId ? null : (
+        <p className={styles.analysisRecord}>{copy.analysisRecord(view.record.runId)}</p>
+      )}
       <p role="status" aria-label={copy.status} className={styles.status}>
         {statusText}
       </p>

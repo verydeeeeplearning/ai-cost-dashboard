@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import { Suspense, type ReactNode } from 'react'
-import { AppNav } from '@/presentation/components/app-nav'
+import type { ReactNode } from 'react'
+import { AppShell } from '@/presentation/components/app-shell'
 import { COPY } from '@/presentation/copy'
 import '@/presentation/styles/tokens.css'
-import { AppNavClient } from './app-nav-client'
-import styles from './layout.module.css'
+import { ScenarioStoreClient } from './scenario-store-client'
+import { ContextBarClient, NavRailClient } from './shell-client'
 
 export const metadata: Metadata = {
   title: COPY.appTitle,
@@ -15,10 +15,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ko">
       <body>
-        <Suspense fallback={<AppNav items={[]} />}>
-          <AppNavClient />
-        </Suspense>
-        <main className={styles.main}>{children}</main>
+        <ScenarioStoreClient>
+          <AppShell nav={<NavRailClient />} bar={<ContextBarClient />}>
+            {children}
+          </AppShell>
+        </ScenarioStoreClient>
       </body>
     </html>
   )

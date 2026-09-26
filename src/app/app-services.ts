@@ -1,11 +1,10 @@
 'use client'
 
-import type { DecisionQuestionTypeDto } from '@/application/dtos/decision-summary'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { ApplicationError } from '@/application/errors'
-import { SHARE_STATE_VERSION, type ViewMode } from '@/application/ports/share-state-codec'
+import { SHARE_STATE_VERSION } from '@/application/ports/share-state-codec'
 import { createContainer } from '@/infrastructure/config/container'
-import type { ScenarioLoadState } from '@/presentation/components/scenario-gate'
+import type { ScenarioLoadState, ScenarioView } from '@/presentation/state/scenario-store'
 
 /** 브라우저에서 사용하는 유스케이스와 어댑터다. 계산은 브라우저에서 실행한다. */
 export const container = createContainer()
@@ -51,18 +50,12 @@ export async function loadDefaultScenario(): Promise<InitialScenario> {
 }
 
 /** 화면 상태를 공유 문자열로 만든다. 공유 문자열로 만들 수 없는 상태이면 ApplicationError를 던진다. */
-export function encodeShareState(
-  scenario: ScenarioInput,
-  view: { readonly viewMode?: ViewMode; readonly questionType?: DecisionQuestionTypeDto } = {},
-): string {
+export function encodeShareState(scenario: ScenarioInput, view: ScenarioView = {}): string {
   return container.shareStateCodec.encode({ version: SHARE_STATE_VERSION, scenario, ...view })
 }
 
 /** 현재 화면 상태를 복원하는 공유 링크를 만든다. */
-export function buildShareUrl(
-  scenario: ScenarioInput,
-  view: { readonly viewMode: ViewMode; readonly questionType: DecisionQuestionTypeDto },
-): string {
+export function buildShareUrl(scenario: ScenarioInput, view: ScenarioView = {}): string {
   const url = new URL(window.location.href)
   url.search = new URLSearchParams({
     [SCENARIO_PARAM]: encodeShareState(scenario, view),
@@ -70,26 +63,31 @@ export function buildShareUrl(
   return url.toString()
 }
 
-/** 다른 화면으로 옮길 때 시나리오를 유지하는 주소다. 공유 문자열로 만들 수 없으면 시나리오 없이 옮긴다. */
-export function scenarioHref(path: string, scenario: ScenarioInput): string {
+/**
+ * 다른 화면으로 옮길 때 시나리오를 유지하는 주소의 검색 문자열이다. 공유 문자열로 만들 수 없으면
+ * 빈 문자열을 반환해 시나리오 없이 옮긴다.
+ */
+export function scenarioQuery(scenario: ScenarioInput, view: ScenarioView = {}): string {
   try {
-    return `${path}?${new URLSearchParams({ [SCENARIO_PARAM]: encodeShareState(scenario) })}`
+    return `?${new URLSearchParams({ [SCENARIO_PARAM]: encodeShareState(scenario, view) })}`
   } catch (error) {
     if (error instanceof ApplicationError) {
-      return path
+      return ''
     }
     throw error
   }
+}
+
+/** 다른 화면으로 옮길 때 시나리오를 유지하는 주소다. */
+export function scenarioHref(path: string, scenario: ScenarioInput, view: ScenarioView = {}) {
+  return `${path}${scenarioQuery(scenario, view)}`
 }
 
 /**
  * 현재 주소에 화면 상태를 기록한다. 새 기록을 만들지 않고 현재 기록을 바꾼다.
  * 공유 문자열로 만들 수 없는 상태이면 이전 상태가 남지 않도록 주소에서 시나리오 상태를 지운다.
  */
-export function writeScenarioToUrl(
-  scenario: ScenarioInput,
-  view: { readonly viewMode?: ViewMode; readonly questionType?: DecisionQuestionTypeDto } = {},
-): void {
+export function writeScenarioToUrl(scenario: ScenarioInput, view: ScenarioView = {}): void {
   let encoded: string
   try {
     encoded = encodeShareState(scenario, view)

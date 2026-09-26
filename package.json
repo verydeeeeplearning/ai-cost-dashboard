@@ -19,7 +19,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "screens": "node scripts/capture-screens.mjs"
   },
   "dependencies": {
     "next": "16.3.6",

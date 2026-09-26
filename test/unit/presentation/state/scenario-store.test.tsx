@@ -1,0 +1,231 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import type { ReactNode } from 'react'
+import { describe, expect, it, vi } from 'vitest'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import {
+  ScenarioStoreProvider,
+  useScenarioStore,
+  type ScenarioLoadState,
+  type ScenarioStoreServices,
+} from '@/presentation/state/scenario-store'
+import { syntheticScenario } from '../../../support/application'
+
+const ready = (scenario: ScenarioInput): ScenarioLoadState => ({ status: 'ready', scenario })
+
+function fakeServices(initial: ScenarioLoadState = ready(syntheticScenario())) {
+  return {
+    loadInitial: vi.fn(async () => initial),
+    loadDefault: vi.fn(async () => ready(syntheticScenario({ pricingCondition: 'on_demand' }))),
+    writeToUrl: vi.fn(),
+    clearUrl: vi.fn(),
+  } satisfies ScenarioStoreServices
+}
+
+/** 저장소를 사용하는 화면 역할의 컴포넌트다. 첫 기간 직원 수, 단가 조건, 보기 방식을 표시한다. */
+function Screen({ name }: { readonly name: string }) {
+  const store = useScenarioStore()
+  const { state } = store
+  const text =
+    state.status === 'ready'
+      ? `${name}: 직원 ${state.scenario.periods[0]?.employees}, 단가 ${state.scenario.pricingCondition}, 보기 ${state.viewMode ?? '없음'}`
+      : `${name}: ${state.status}`
+  const changeEmployees = () => {
+    if (state.status !== 'ready') return
+    const [first, ...rest] = state.scenario.periods
+    if (first === undefined) return
+    store.setScenario({ ...state.scenario, periods: [{ ...first, employees: '1500' }, ...rest] })
+  }
+  return (
+    <section aria-label={name}>
+      <p>{text}</p>
+      <button type="button" onClick={changeEmployees}>
+        직원 수 변경
+      </button>
+      <button
+        type="button"
+        onClick={() => state.status === 'ready' && store.setScenario(state.scenario)}
+      >
+        같은 시나리오 설정
+      </button>
+      <button
+        type="button"
+        onClick={() => store.setView({ viewMode: 'presentation', questionType: 'savings' })}
+      >
+        보기 변경
+      </button>
+      <button type="button" onClick={store.startWithDefault}>
+        기본 시나리오로 시작
+      </button>
+    </section>
+  )
+}
+
+function provider(services: ScenarioStoreServices, locationKey: string, children: ReactNode) {
+  return (
+    <ScenarioStoreProvider services={services} locationKey={locationKey}>
+      {children}
+    </ScenarioStoreProvider>
+  )
+}
+
+describe('ScenarioStoreProvider', () => {
+  it('주소의 시나리오를 한 번 복원하고, 화면을 옮겨도 다시 복원하지 않는다', async () => {
+    // Arrange
+    const services = fakeServices()
+    const { rerender } = render(provider(services, '/', <Screen key="summary" name="요약" />))
+    expect(
+      await screen.findByText('요약: 직원 1000, 단가 reserved_1_year, 보기 없음'),
+    ).toBeInTheDocument()
+
+    // Act
+    rerender(provider(services, '/mix', <Screen key="mix" name="조합" />))
+
+    // Assert
+    expect(screen.getByText('조합: 직원 1000, 단가 reserved_1_year, 보기 없음')).toBeInTheDocument()
+    expect(services.loadInitial).toHaveBeenCalledOnce()
+    expect(services.loadDefault).not.toHaveBeenCalled()
+  })
+
+  it('시나리오를 바꾸면 주소에 기록하고, 화면을 옮겨도 바꾼 시나리오를 유지한다', async () => {
+    // Arrange
+    const services = fakeServices()
+    const { rerender } = render(provider(services, '/mix', <Screen key="mix" name="조합" />))
+    await screen.findByText(/^조합: 직원 1000/)
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: '직원 수 변경' }))
+    rerender(provider(services, '/mix', <Screen key="summary" name="요약" />))
+
+    // Assert
+    expect(screen.getByText('요약: 직원 1500, 단가 reserved_1_year, 보기 없음')).toBeInTheDocument()
+    expect(services.writeToUrl).toHaveBeenCalledOnce()
+    expect(services.writeToUrl).toHaveBeenCalledWith(
+      {
+        ...syntheticScenario(),
+        periods: [
+          { periodId: 'Y1', employees: '1500' },
+          { periodId: 'Y2', employees: '2000' },
+        ],
+      },
+      {},
+    )
+  })
+
+  it('보기 방식과 결정 질문을 바꾸면 시나리오와 함께 주소에 기록한다', async () => {
+    // Arrange
+    const services = fakeServices()
+    render(provider(services, '/', <Screen name="요약" />))
+    await screen.findByText(/^요약: 직원 1000/)
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: '보기 변경' }))
+
+    // Assert
+    expect(
+      screen.getByText('요약: 직원 1000, 단가 reserved_1_year, 보기 presentation'),
+    ).toBeInTheDocument()
+    expect(services.writeToUrl).toHaveBeenCalledWith(syntheticScenario(), {
+      viewMode: 'presentation',
+      questionType: 'savings',
+    })
+  })
+
+  it('같은 시나리오와 같은 보기 상태를 다시 설정하면 주소를 다시 기록하지 않는다', async () => {
+    // Arrange
+    const services = fakeServices()
+    render(provider(services, '/', <Screen name="요약" />))
+    await screen.findByText(/^요약: 직원 1000/)
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: '같은 시나리오 설정' }))
+    await userEvent.click(screen.getByRole('button', { name: '보기 변경' }))
+    await userEvent.click(screen.getByRole('button', { name: '보기 변경' }))
+
+    // Assert
+    expect(services.writeToUrl).toHaveBeenCalledOnce()
+  })
+
+  it('화면 위치가 바뀌면 현재 시나리오와 보기 상태를 주소에 다시 기록한다', async () => {
+    // Arrange
+    const services = fakeServices()
+    const { rerender } = render(provider(services, '/', <Screen name="요약" />))
+    await screen.findByText(/^요약: 직원 1000/)
+    await userEvent.click(screen.getByRole('button', { name: '보기 변경' }))
+
+    // Act
+    rerender(provider(services, '/crossover', <Screen name="요약" />))
+
+    // Assert
+    expect(services.writeToUrl).toHaveBeenCalledTimes(2)
+    expect(services.writeToUrl).toHaveBeenLastCalledWith(syntheticScenario(), {
+      viewMode: 'presentation',
+      questionType: 'savings',
+    })
+  })
+
+  it('시나리오를 불러오는 중에는 화면 위치가 바뀌어도 주소를 기록하지 않는다', async () => {
+    // Arrange
+    const services = {
+      ...fakeServices(),
+      loadInitial: vi.fn(() => new Promise<ScenarioLoadState>(() => {})),
+    }
+    const { rerender } = render(provider(services, '/', <Screen name="요약" />))
+
+    // Act
+    rerender(provider(services, '/mix', <Screen name="요약" />))
+
+    // Assert
+    expect(screen.getByText('요약: loading')).toBeInTheDocument()
+    expect(services.writeToUrl).not.toHaveBeenCalled()
+  })
+
+  it('손상된 주소 상태는 기본값으로 바꾸지 않고 오류 상태로 알린다', async () => {
+    // Arrange
+    const services = fakeServices({
+      status: 'error',
+      error: { code: 'SHARE_STATE_INVALID', message: '해석할 수 없다', issues: [] },
+    })
+
+    // Act
+    render(provider(services, '/', <Screen name="요약" />))
+
+    // Assert
+    expect(await screen.findByText('요약: error')).toBeInTheDocument()
+    expect(services.loadDefault).not.toHaveBeenCalled()
+    expect(services.writeToUrl).not.toHaveBeenCalled()
+    expect(services.clearUrl).not.toHaveBeenCalled()
+  })
+
+  it('기본 시나리오로 시작하면 주소의 시나리오를 지우고 기본 시나리오를 불러온다', async () => {
+    // Arrange
+    const services = fakeServices({
+      status: 'error',
+      error: { code: 'SHARE_STATE_VERSION_MISMATCH', message: '버전이 다르다', issues: [] },
+    })
+    render(provider(services, '/', <Screen name="요약" />))
+    await screen.findByText('요약: error')
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: '기본 시나리오로 시작' }))
+
+    // Assert
+    expect(
+      await screen.findByText('요약: 직원 1000, 단가 on_demand, 보기 없음'),
+    ).toBeInTheDocument()
+    expect(services.clearUrl).toHaveBeenCalledOnce()
+    expect(services.loadDefault).toHaveBeenCalledOnce()
+  })
+
+  it('저장소 밖에서 사용하면 오류를 알린다', () => {
+    // Arrange
+    const quiet = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+    // Act
+    const act = () => render(<Screen name="요약" />)
+
+    // Assert
+    expect(act).toThrow('ScenarioStoreProvider')
+    quiet.mockRestore()
+  })
+})

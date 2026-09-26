@@ -1,23 +1,7 @@
 import type { ReactNode } from 'react'
-import type { DecisionQuestionTypeDto } from '@/application/dtos/decision-summary'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
-import type { ApplicationErrorDto } from '@/application/errors'
-import type { ViewMode } from '@/application/ports/share-state-codec'
 import { COPY } from '@/presentation/copy'
+import type { ReadyScenario, ScenarioLoadState } from '@/presentation/state/scenario-store'
 import styles from './scenario-gate.module.css'
-
-/** 공유 링크나 기본값에서 복원한 화면 상태다. 보기 방식과 결정 질문은 공유 링크에만 있다. */
-export interface ReadyScenario {
-  readonly status: 'ready'
-  readonly scenario: ScenarioInput
-  readonly viewMode?: ViewMode
-  readonly questionType?: DecisionQuestionTypeDto
-}
-
-export type ScenarioLoadState =
-  | { readonly status: 'loading' }
-  | ReadyScenario
-  | { readonly status: 'error'; readonly error: ApplicationErrorDto }
 
 interface ScenarioGateProps {
   readonly state: ScenarioLoadState

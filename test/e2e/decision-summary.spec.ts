@@ -2,6 +2,9 @@ import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 
 const headline = (page: Page) => page.getByRole('tabpanel').locator('h3')
+/** 문맥 막대에 표시한 현재 시나리오의 계산 실행 ID다. */
+const runId = (page: Page) =>
+  page.getByRole('banner', { name: '시나리오 정보' }).getByText(/^run-[0-9a-f]{16}$/)
 
 async function openSummary(page: Page, path = '/') {
   await page.goto(path)
@@ -31,12 +34,12 @@ test.describe('의사결정 요약 화면', () => {
 
   test('발표 보기는 근거 영역을 숨기고 같은 계산 실행 ID를 유지한다', async ({ page }) => {
     await openSummary(page)
-    const record = await page.getByText(/계산 실행 run-/).textContent()
+    const record = await runId(page).textContent()
 
     await page.getByRole('button', { name: '발표 보기' }).click()
 
     await expect(page.getByRole('list', { name: '결론 표시 조건 점검' })).toBeHidden()
-    await expect(page.getByText(/계산 실행 run-/)).toHaveText(record ?? '')
+    await expect(runId(page)).toHaveText(record ?? '')
   })
 
   test('공유 링크를 새 페이지에서 열면 시나리오와 화면 상태를 복원한다', async ({
@@ -55,7 +58,7 @@ test.describe('의사결정 요약 화면', () => {
     await expect(page.getByRole('tablist', { name: '결정 질문' })).toBeVisible()
     await page.getByRole('tab', { name: '비용 절감 기회' }).click()
     await page.getByRole('button', { name: '발표 보기' }).click()
-    const record = await page.getByText(/계산 실행 run-/).textContent()
+    const record = await runId(page).textContent()
 
     await page.getByRole('button', { name: '공유 링크 만들기' }).click()
     const link = await page.getByRole('textbox', { name: '공유 링크' }).inputValue()
@@ -70,18 +73,19 @@ test.describe('의사결정 요약 화면', () => {
       'aria-pressed',
       'true',
     )
-    await expect(shared.getByText(/계산 실행 run-/)).toHaveText(record ?? '')
+    await expect(runId(shared)).toHaveText(record ?? '')
   })
 
-  test('CSV 파일은 필수 열과 계산 실행 ID를 포함한다', async ({ page }) => {
+  test('CSV 파일은 필수 열과 화면에 표시한 계산 실행 ID를 포함한다', async ({ page }) => {
     await openSummary(page)
+    const record = await runId(page).textContent()
 
     const [download] = await Promise.all([
       page.waitForEvent('download'),
       page.getByRole('button', { name: 'CSV 내보내기' }).click(),
     ])
 
-    expect(download.suggestedFilename()).toMatch(/^ai-cost-run-[0-9a-f]{16}\.csv$/)
+    expect(download.suggestedFilename()).toBe(`ai-cost-${record}.csv`)
     const content = await readFile(await download.path(), 'utf8')
     const [header, firstRow] = content.replace(/^﻿/, '').split('\r\n')
     expect(header).toBe('업무,배포 방식,기간,상태,금액,통화,사유,기준정보 버전,계산 실행 ID')

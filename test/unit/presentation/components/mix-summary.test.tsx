@@ -111,15 +111,6 @@ describe('MixSummary', () => {
     expect(screen.getByTestId('baseline-delta')).toHaveTextContent('미산정')
   })
 
-  it('기준정보 버전, 가격 기준, 검증 상태, 계산 실행 ID를 표시한다', async () => {
-    // Act
-    const view = await renderSummary()
-
-    // Assert
-    expect(screen.getByText(new RegExp(`계산 실행 ${view.record.runId}`))).toBeInTheDocument()
-    expect(screen.getByText(/합성 기준정보 · 가격 기준 2026-06 · 검증 전/)).toBeInTheDocument()
-  })
-
   it('합계 옆의 근거 버튼을 누르면 어떤 합계의 근거인지 알린다', async () => {
     // Arrange
     const { overview, view } = await mixFixture()

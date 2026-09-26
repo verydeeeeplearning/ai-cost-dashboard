@@ -144,6 +144,24 @@ describe('CrossoverScreen', () => {
     )
   })
 
+  it('조작 값이 기본값이면 분석 기록을 따로 표시하지 않고, 계산을 바꾸면 분석 조건을 반영한 계산 실행 ID를 표시한다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    setup()
+    const group = await screen.findByRole('group', { name: '연차 사용량' })
+    const before = screen.queryByText(/분석 조건을 반영한 계산 실행/)
+
+    // Act
+    await user.click(within(group).getByRole('button', { name: '1년차 250M' }))
+
+    // Assert
+    expect(before).not.toBeInTheDocument()
+    expect(
+      await screen.findByText(/^분석 조건을 반영한 계산 실행 run-[0-9a-f]{16}$/),
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/가격 기준 .* 계산 실행 run-/)).not.toBeInTheDocument()
+  })
+
   it('사용량 막대를 움직이면 로그 척도의 사용량으로 분석한다', async () => {
     // Arrange
     const { analyzeCalls } = setup()

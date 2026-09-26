@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import { ScenarioGate, type ScenarioLoadState } from '@/presentation/components/scenario-gate'
+import { ScenarioGate } from '@/presentation/components/scenario-gate'
+import type { ScenarioLoadState } from '@/presentation/state/scenario-store'
 import { syntheticScenario } from '../../../support/application'
 
 function renderGate(state: ScenarioLoadState) {

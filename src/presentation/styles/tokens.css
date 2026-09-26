@@ -28,6 +28,32 @@
   --font-sans:
     'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
   --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* 공통 틀과 격자 크기다. 1920×1080을 기준으로 정하고 좁은 화면에서 줄인다. */
+  --nav-width: 208px;
+  --bar-height: 56px;
+  --page-gutter: 32px;
+  --grid-gap: 20px;
+}
+
+@media (max-width: 1439px) {
+  :root {
+    --page-gutter: 24px;
+    --grid-gap: 16px;
+  }
+}
+
+/* 1024px 미만에서는 이동 막대를 본문 위의 가로 메뉴로 옮긴다. */
+@media (max-width: 1023px) {
+  :root {
+    --nav-width: 0px;
+    --page-gutter: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --page-gutter: 16px;
+  }
 }
 
 @media (prefers-color-scheme: dark) {

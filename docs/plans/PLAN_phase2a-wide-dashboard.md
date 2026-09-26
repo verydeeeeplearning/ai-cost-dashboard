@@ -118,44 +118,44 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 ### Phase 1: 대시보드 공통 틀과 화면 캡처 점검 도구
 
 **Goal**: 전체 폭을 사용하는 앱 틀과 시나리오 공유 저장소, 캡처 점검 도구를 구성한다. 기존 화면 3개는 새 틀 안에서 그대로 동작한다.
-**Status**: Pending
+**Status**: Complete (2026-09-26)
 
 #### RED: Write Failing Tests First
-- [ ] Test 1.1: 시나리오 공유 저장소
+- [x] Test 1.1: 시나리오 공유 저장소
   - File(s): `test/unit/presentation/state/scenario-store.test.tsx`
   - Scenarios: 주소의 시나리오를 한 번 복원한다. 입력을 바꾸면 주소에 기록한다. 화면을 옮겨도 같은 시나리오를 유지한다. 손상된 주소 상태는 기본값으로 바꾸지 않고 오류 상태로 알린다.
-- [ ] Test 1.2: 상단 문맥 막대
+- [x] Test 1.2: 상단 문맥 막대
   - File(s): `test/unit/presentation/components/context-bar.test.tsx`
   - Scenarios: 기준정보 버전, 가격 기준, 단가 조건, 통화, 계산 실행 ID를 표시한다. 공유와 내보내기 동작을 호출한다. 시나리오를 불러오는 중이면 자리 표시만 보여준다.
-- [ ] Test 1.3: 왼쪽 이동 막대
+- [x] Test 1.3: 왼쪽 이동 막대
   - File(s): `test/unit/presentation/components/nav-rail.test.tsx`
   - Scenarios: 현재 화면을 `aria-current`로 표시하고, 이동 링크에 시나리오 상태를 붙인다.
-- [ ] Test 1.4: 넓은 화면 배치 규칙
+- [x] Test 1.4: 넓은 화면 배치 규칙
   - File(s): `test/e2e/layout.spec.ts`
   - Scenarios: 1920×1080, 2560×1440, 1440×900에서 화면 3개의 가로 넘침이 0px이고, 본문 폭이 '화면 폭 − 이동 막대 폭 − 좌우 여백'과 같으며, 문맥 막대와 이동 막대가 보인다.
   - Expected: 현재 본문은 최대 1,320px이므로 실패한다.
 
 #### GREEN: Implement to Make Tests Pass
-- [ ] Task 1.5: 공통 틀 컴포넌트와 격자 토큰
+- [x] Task 1.5: 공통 틀 컴포넌트와 격자 토큰
   - File(s): `src/presentation/components/app-shell.tsx`, `context-bar.tsx`, `nav-rail.tsx`, `src/presentation/styles/tokens.css`(격자 간격, 이동 막대 폭, 경계 해상도), `src/app/layout.tsx`, `src/app/layout.module.css`
-- [ ] Task 1.6: 시나리오 공유 저장소와 연결
+- [x] Task 1.6: 시나리오 공유 저장소와 연결
   - File(s): `src/presentation/state/scenario-store.tsx`, `src/app/scenario-store-client.tsx`, 기존 `use-initial-scenario.ts` 대체, 화면 3개의 시나리오 조회 경로 변경
-- [ ] Task 1.7: 화면 제목 막대
+- [x] Task 1.7: 화면 제목 막대
   - File(s): `src/presentation/components/page-header.tsx`: 제목 한 줄과 도움말 버튼으로 바꾸고, 설명은 도움말에서 연다.
-- [ ] Task 1.8: 캡처 스크립트
+- [x] Task 1.8: 캡처 스크립트
   - File(s): `scripts/capture-screens.mjs`, `package.json`의 `screens` 스크립트
 
 #### REFACTOR: Clean Up Code
-- [ ] Task 1.9: 화면별 중복 상단 요소(기록 줄, 공유·내보내기 버튼)를 문맥 막대로 옮기고 중복 코드를 제거한다.
+- [x] Task 1.9: 화면별 중복 상단 요소(기록 줄, 공유·내보내기 버튼)를 문맥 막대로 옮기고 중복 코드를 제거한다.
 
 #### Quality Gate
-- [ ] TDD compliance verified
-- [ ] Build passes
-- [ ] All tests pass (E2E 포함)
-- [ ] Linting and formatting clean
-- [ ] Clean Architecture: dependency rule respected (`pnpm lint:arch`)
-- [ ] 3개 해상도 캡처 검토: 빈 여백, 겹침, 잘림 없음
-- [ ] 1차 성공 기준 유지
+- [x] TDD compliance verified
+- [x] Build passes
+- [x] All tests pass (E2E 포함)
+- [x] Linting and formatting clean
+- [x] Clean Architecture: dependency rule respected (`pnpm lint:arch`)
+- [x] 3개 해상도 캡처 검토: 빈 여백, 겹침, 잘림 없음
+- [x] 1차 성공 기준 유지
 
 ### Phase 2: 요약 화면 재구성, 단위 비용, 예산
 
@@ -413,7 +413,7 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 
 ## Progress Tracking
 
-- Phase 1: 0%
+- Phase 1: 100%
 - Phase 2: 0%
 - Phase 3: 0%
 - Phase 4: 0%
@@ -421,7 +421,7 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 - Phase 6: 0%
 - Phase 7: 0%
 
-Overall: 0%
+Overall: 14% (7단계 중 1단계 완료)
 
 ## Notes & Learnings
 
@@ -433,3 +433,12 @@ Overall: 0%
 - 전환 지점 화면은 차트 폭이 약 800px이고, 곡선 끝 이름표 'NeoCloud GPU · A100'과 'Open API · Balanced'가 겹친다. 측정값 파일 입력은 브라우저 기본 버튼('Choose File')을 사용한다.
 - 화면마다 제목과 2~3줄 설명이 있어 결과 영역이 약 250px 아래에서 시작한다.
 - InferenceX 공개 API(`https://inferencex.semianalysis.com/api/v1`)는 인증 없이 사용할 수 있고, `views/inference`, `views/calculator`, `views/gpu-specs` 등을 제공한다. 웹사이트는 '© 2026 semianalysis.com. All rights reserved.'로 표기하며 데이터 이용 조건을 명시하지 않는다. 사용자는 출처를 표기하고 연동하기로 결정했다(2C).
+
+### Phase 1 결과 (2026-09-26)
+
+- RED 확인: 새 단위 테스트는 모듈 없음 3건, '화면 설명' 버튼 없음 2건, 분석 기록 없음 1건으로 실패했다. 배치 규칙 E2E는 로컬에서 확인할 수 없었다. `next build`가 테스트 파일까지 타입 검사하므로, 구현 전 모듈을 참조하는 테스트가 있으면 빌드가 멈추기 때문이다. 따라서 1차 버전이 배포된 프로덕션 주소를 대상으로 실행했고, 넓은 화면 9건은 문맥 막대가 없어 실패했으며 좁은 화면 3건은 통과했다.
+- 문맥 막대는 현재 시나리오를 `CalculateScenario`로 계산한 계산 실행 ID를 표시한다. 전환 지점 화면의 조작 값이 계산을 바꾸면 계산 실행 ID가 달라지므로, 전환 지점 화면 안에 '분석 조건을 반영한 계산 실행 ID'를 따로 표시한다. 문맥 막대의 CSV 내보내기는 시나리오 계산 결과를 내보내므로 파일의 계산 실행 ID는 문맥 막대의 ID와 같다. E2E는 두 ID가 같은지 확인한다.
+- 공유 저장소는 사용자가 시나리오나 보기 상태를 바꿀 때와 화면 위치가 바뀔 때 주소를 기록하고, 처음 불러올 때는 기록하지 않는다. 화면 컴포넌트는 처음 표시될 때 같은 시나리오 객체로 변경 함수를 호출하므로, 저장소는 같은 객체이면 아무것도 하지 않는다. 또한 요약 화면의 '가정 변경' 링크는 `next/link`로 바꿔 화면을 옮겨도 저장소를 유지한다.
+- 캡처 검토(1920×1080, 2560×1440, 1440×900, 390×844): 공통 틀은 기준을 충족했다. 가로 넘침은 0px이고, 이동 막대는 화면 높이 전체를 차지하며, 문맥 막대는 넓은 화면에서 한 줄로 표시되고, 본문은 이동 막대 오른쪽의 전체 폭을 사용한다. 좁은 화면에서는 문맥 막대가 3줄이 되어 본문을 가리므로 1024px 미만에서는 상단에 고정하지 않도록 바꿨다.
+- 화면 내부의 구도 문제는 다음 단계로 넘긴다. 요약 화면은 2560×1440에서 가정 카드 옆에 약 350px 높이의 빈 공간이 남고, 기간별 비용 표는 폭 약 440px만 사용한다(Phase 2). 조합 화면은 1440×900에서 이동 막대가 208px를 차지해 1차 버전보다 표 폭이 좁아졌고, 표 안의 가로 스크롤 영역에서 On-premise 열이 잘려 보인다. 또한 1920×1080에서도 모델 이름이 생략 부호로 줄어든다(Phase 3). 전환 지점 화면은 제목과 경고 배너 사이에 빈 상태 문장 줄이 약 40px 남는다(Phase 4).
+- 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(157개 모듈, 위반 0건), 단위 테스트 855개 통과(줄 커버리지 98.3%, 문맥 막대 94.5%), `pnpm build`, E2E 27개 통과(1차 흐름 15개, 배치 규칙 12개), `pnpm screens` 가로 넘침 0px.

@@ -4,8 +4,8 @@ import type { CrossoverSettings } from '@/application/dtos/crossover-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { CrossoverScreen, type CrossoverServices } from '@/presentation/components/crossover-screen'
 import { ScenarioGate } from '@/presentation/components/scenario-gate'
-import { container, writeScenarioToUrl } from '../app-services'
-import { useInitialScenario } from '../use-initial-scenario'
+import { useScenarioStore } from '@/presentation/state/scenario-store'
+import { container } from '../app-services'
 
 const services: CrossoverServices = {
   calculateScenario: (input: ScenarioInput) => container.calculateScenario.execute(input),
@@ -16,14 +16,14 @@ const services: CrossoverServices = {
 }
 
 export function CrossoverPage() {
-  const [initial, startWithDefault] = useInitialScenario()
+  const store = useScenarioStore()
   return (
-    <ScenarioGate state={initial} onStartWithDefault={startWithDefault}>
+    <ScenarioGate state={store.state} onStartWithDefault={store.startWithDefault}>
       {({ scenario }) => (
         <CrossoverScreen
           initialScenario={scenario}
           services={services}
-          onScenarioChange={writeScenarioToUrl}
+          onScenarioChange={store.setScenario}
         />
       )}
     </ScenarioGate>
