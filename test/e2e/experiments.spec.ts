@@ -205,7 +205,7 @@ test.describe('비용 절감 실험 화면', () => {
     await expect(row(/^여유율/)).toContainText('Infra TCO!AE36')
   })
 
-  test('390×844의 근거 창에서도 셀 위치의 공백 없는 부분(시트!셀)은 두 줄로 나뉘지 않고, 값 칸의 숫자와 단위는 각각 한 줄에 표시한다', async ({
+  test('390×844의 근거 창에서도 셀 위치의 공백 없는 부분(시트!셀)은 두 줄로 나뉘지 않고, 값 열의 숫자와 단위는 각각 한 줄에 표시한다', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
@@ -221,10 +221,12 @@ test.describe('비용 절감 실험 화면', () => {
     const dialog = page.getByRole('dialog', { name: '리서치·의사결정 실험별 금액 근거' })
     await expect(dialog).toBeVisible()
 
-    // 값 칸의 긴 숫자와 단위가 출처 칸의 폭을 줄이면, 'TCO!AE3'과 '6'처럼 셀 위치가 중간에서 나뉜다. 시트 이름의
-    // 공백('Infra TCO')에서 줄을 바꾸는 것은 허용하므로, 공백이 없는 '시트!셀' 부분만 검사한다.
-    const broken = await dialog.evaluate((node) => {
+    // 값 열의 긴 숫자와 단위가 출처 열의 폭을 줄이면, 'TCO!AE3'과 '6'처럼 셀 위치가 중간에서 나뉜다. 시트 이름의
+    // 공백('Infra TCO')에서 줄을 바꾸는 것은 허용하므로, 공백이 없는 '시트!셀' 부분만 검사한다. 또한 검사한 부분이
+    // 0개이면 열 제목이나 구조가 바뀌어 검사가 비게 된 것이므로 실패하게 한다.
+    const sources = await dialog.evaluate((node) => {
       const result: string[] = []
+      let checked = 0
       for (const table of Array.from(node.querySelectorAll('table'))) {
         const headers = Array.from(table.querySelectorAll('thead th'))
         const column = headers.findIndex((header) => header.textContent === '출처')
@@ -242,22 +244,30 @@ test.describe('비용 절감 실험 화면', () => {
             const lines = new Set(
               Array.from(range.getClientRects(), (rect) => Math.round(rect.top)),
             )
+            checked += 1
             if (lines.size > 1) result.push(token[0])
           }
         }
       }
-      return result
+      return { checked, broken: result }
     })
-    expect(broken).toEqual([])
+    expect(sources.checked).toBeGreaterThan(0)
+    expect(sources.broken).toEqual([])
 
-    // 값 칸은 숫자와 단위 사이에서만 줄을 바꾸므로, 숫자 부분과 단위 부분은 각각 한 줄이다.
-    const splitParts = await dialog.evaluate((node) =>
-      Array.from(node.querySelectorAll('td[data-wrap="unit"] > span')).flatMap((part) => {
-        const lines = new Set(Array.from(part.getClientRects(), (rect) => Math.round(rect.top)))
-        return lines.size > 1 ? [part.textContent ?? ''] : []
-      }),
-    )
-    expect(splitParts).toEqual([])
+    // 값 열은 숫자와 단위 사이에서만 줄을 바꾸므로, 숫자 부분과 단위 부분은 각각 한 줄이다. 또한 검사한 부분이 0개이면
+    // 속성 이름이나 구조가 바뀌어 검사가 비게 된 것이므로 실패하게 한다.
+    const units = await dialog.evaluate((node) => {
+      const parts = Array.from(node.querySelectorAll('td[data-wrap="unit"] > span'))
+      return {
+        checked: parts.length,
+        split: parts.flatMap((part) => {
+          const lines = new Set(Array.from(part.getClientRects(), (rect) => Math.round(rect.top)))
+          return lines.size > 1 ? [part.textContent ?? ''] : []
+        }),
+      }
+    })
+    expect(units.checked).toBeGreaterThan(0)
+    expect(units.split).toEqual([])
   })
 
   test('범위를 벗어난 가동률은 입력 칸 아래에 허용 범위를 표시한다', async ({ page }) => {

@@ -18,9 +18,12 @@ import {
   FakeReferenceDataRepository,
   measuredCurve,
   releaseWithDiscounts,
+  releaseWithSeatOption,
   RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
+  taskScenario,
+  taskSetRelease,
   withoutRecord,
   withParticipation,
   withWorkload,
@@ -371,6 +374,37 @@ describe('RunOptimizationExperiments', () => {
         expect(row?.experiments[0]?.difference).toMatchObject({ status: 'unknown' })
       }
     })
+  })
+
+  it('좌석형 대안을 단독으로 선택한 업무의 사용자 수가 0명이면, 좌석 비용 배분 근거의 산식과 배분 기준(사용자 수 비중)을 바꾸지 않는다', async () => {
+    // Arrange: draft만 좌석형 대안을 선택하고 사용자 수를 0명으로 입력한다. 좌석 수가 0석이므로 좌석 비용은 $0이고,
+    // 대안 비용 전체를 업무 금액으로 사용해도 $0이다. 또한 좌석 비용은 사용자 수로 배분하는 비용이므로, 토큰이 없는
+    // 업무의 규칙으로 배분 근거를 바꾸지 않는다.
+    const base = taskScenario()
+    const scenario = taskScenario({
+      selection: { ...base.selection, draft: 'seat-team' },
+      workloads: base.workloads.map((workload) =>
+        workload.workloadId === 'draft' ? { ...workload, users: { annual: '0' } } : workload,
+      ),
+    })
+
+    // Act
+    const result = await new RunOptimizationExperiments(
+      dependencies(releaseWithSeatOption(taskSetRelease())),
+    ).execute(scenario)
+
+    // Assert
+    if (!result.ok) throw new Error(JSON.stringify(result.error))
+    const period = result.value.workloads.find(({ workloadId }) => workloadId === 'draft')
+      ?.basePeriods[0]
+    expect(period?.cost).toEqual(usd('0'))
+    expect(period?.evidence.map(({ formulaId }) => formulaId)).not.toContain(
+      SOLE_WORKLOAD_ALLOCATION_FORMULA,
+    )
+    expect(
+      period?.evidence.find(({ formulaId }) => formulaId === 'shared.user_share_allocation')
+        ?.assumptions,
+    ).toContainEqual({ code: 'ALLOCATION_BASIS', value: 'user_share' })
   })
 
   it('모델 구성 실험을 계산할 수 있으면 나눈 요청에만 캐시 사용을 적용할 수 있는 업무를 표시한다', async () => {

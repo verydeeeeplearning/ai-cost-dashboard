@@ -233,16 +233,7 @@ test.describe('조합 화면 배치', () => {
       const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
       await expect(table).toBeVisible()
 
-      for (const [field, value] of [
-        ['1인당 일 요청 수', '12'],
-        ['요청당 입력 토큰', '900'],
-        ['요청당 출력 토큰', '1300'],
-        ['배수', '1.3'],
-        ['월 근무일', '21'],
-      ] as const) {
-        await table.getByLabel(`생산성·운영 ${field}`, { exact: true }).fill(value)
-      }
-      await expect(table.getByRole('button', { name: /기준값으로 되돌리기$/ })).toHaveCount(5)
+      await editDemandProfile(table)
 
       const input = table.getByLabel('생산성·운영 월 근무일', { exact: true })
       const reset = table.getByRole('button', { name: '생산성·운영 월 근무일 기준값으로 되돌리기' })
@@ -259,7 +250,97 @@ test.describe('조합 화면 배치', () => {
       )
     })
   }
+
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 768, height: 1024 },
+    { width: 1024, height: 768 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 한 업무의 수요 가정 5개를 모두 바꿔 기준값 설명을 표시해도 페이지는 가로로 넘치지 않고, 조건 표는 표 영역 안에서만 가로로 스크롤한다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/mix')
+      const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
+      await expect(table).toBeVisible()
+
+      await editDemandProfile(table)
+
+      const [layout, pageOverflow] = await Promise.all([
+        conditionLayout(table),
+        page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        ),
+      ])
+
+      expect(layout.overflow).toBeGreaterThan(0)
+      expect(pageOverflow).toBeLessThanOrEqual(1)
+    })
+  }
+
+  test('1440×900에서 조건 표가 최소 폭이어도 좁은 입력 칸은 32768처럼 5자인 값을 자르지 않는다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/mix')
+    const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
+    await expect(table).toBeVisible()
+
+    // 좁은 입력 칸의 항목마다 현실적인 값 중 긴 5자 값을 입력한다. 예를 들어 응답 출력 토큰은 32768처럼 5자리일 수 있다.
+    // 입력한 값에 따라 표의 남는 폭이 열마다 1px 안팎으로 달라지므로, 값을 1개 입력할 때마다 확인한다.
+    for (const [field, value] of [
+      ['응답 출력 토큰', '32768'],
+      ['1인당 일 요청 수', '150.5'],
+      ['배수', '1.125'],
+      ['1년차 참여율(%)', '12.25'],
+      ['응답 완료 시간(초)', '120.5'],
+    ] as const) {
+      await table.getByLabel(`생산성·운영 ${field}`, { exact: true }).fill(value)
+
+      const layout = await conditionLayout(table)
+
+      expect(layout.clipped, field).toEqual([])
+    }
+  })
+
+  for (const viewport of [
+    { width: 1920, height: 1080 },
+    { width: 2560, height: 1440 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 조합 표 안내는 숨긴 대안 알림 때문에 좁아지지 않아, 640px 이상의 폭에서 3줄 이하로 표시한다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/mix')
+      await expect(page.getByRole('status').filter({ hasText: '숨겼다' })).toBeVisible()
+
+      const hint = await page.getByText(/^선택 시 합계가 같거나 낮고/).evaluate((node) => {
+        const rect = node.getBoundingClientRect()
+        return {
+          width: rect.width,
+          lines: Math.round(rect.height / parseFloat(getComputedStyle(node).lineHeight)),
+        }
+      })
+
+      expect(hint.width).toBeGreaterThanOrEqual(640)
+      expect(hint.lines).toBeLessThanOrEqual(3)
+    })
+  }
 })
+
+/** 생산성·운영 업무의 수요 가정 5개를 모두 기준값과 다른 값으로 바꾸고, 되돌리기 버튼 5개가 표시될 때까지 기다린다. */
+async function editDemandProfile(table: Locator) {
+  for (const [field, value] of [
+    ['1인당 일 요청 수', '12'],
+    ['요청당 입력 토큰', '900'],
+    ['요청당 출력 토큰', '1300'],
+    ['배수', '1.3'],
+    ['월 근무일', '21'],
+  ] as const) {
+    await table.getByLabel(`생산성·운영 ${field}`, { exact: true }).fill(value)
+  }
+  await expect(table.getByRole('button', { name: /기준값으로 되돌리기$/ })).toHaveCount(5)
+}
 
 test.describe('카드 안 문단의 글자 규칙', () => {
   test('1920×1080 조합 화면에서 조건 표의 오류, 기준값 설명, 표 안내와 조합 표의 안내는 카드 본문 규칙이 아니라 자기 글자 크기와 색으로 표시한다', async ({
@@ -285,9 +366,15 @@ test.describe('카드 안 문단의 글자 규칙', () => {
     expect(await textStyle(page.getByText(/^선택 시 합계가 같거나 낮고/), '--muted')).toEqual(
       expectedStyle('12px'),
     )
+    expect(
+      await textStyle(page.getByRole('status').filter({ hasText: '숨겼다' }), '--ink-2'),
+    ).toEqual(expectedStyle('12px'))
+    expect(
+      await textStyle(page.getByText(/^모든 GPU 임대 대안에 같은 단가 조건을 적용한다/), '--muted'),
+    ).toEqual(expectedStyle('11.5px'))
   })
 
-  test('1920×1080 요약 화면의 민감도 차트 설명은 카드 본문 규칙이 아니라 자기 글자 크기와 색으로 표시한다', async ({
+  test('1920×1080 요약 화면의 민감도 차트 설명과 값은 카드 본문 규칙이 아니라 자기 글자 크기와 색으로 표시한다', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1920, height: 1080 })
@@ -296,6 +383,29 @@ test.describe('카드 안 문단의 글자 규칙', () => {
     await expect(note).toBeVisible()
 
     expect(await textStyle(note, '--muted')).toEqual(expectedStyle('12.5px'))
+    expect(await textStyle(page.getByText(/^낮음 값 /).first(), '--ink-2')).toEqual(
+      expectedStyle('12px'),
+    )
+  })
+
+  test('1920×1080 요약 화면에서 카드 안의 클래스 없는 문단은 카드 문단의 기본 규칙으로 표시한다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await page.goto('/')
+    const paragraph = page
+      .getByRole('region', { name: '결론이 달라지는 조건' })
+      .locator('p:not([class])')
+      .first()
+    await expect(paragraph).toBeVisible()
+
+    expect(await textStyle(paragraph, '--ink-2')).toEqual(expectedStyle('13.5px'))
+    expect(
+      await paragraph.evaluate((node) => {
+        const style = getComputedStyle(node)
+        return { lineHeight: style.lineHeight, margin: style.margin }
+      }),
+    ).toEqual({ lineHeight: '21.6px', margin: '0px' })
   })
 })
 
@@ -1570,25 +1680,35 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
     await expect.poll(() => list.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0)
   })
 
-  test('1366×768 /mix: 입력 칸 오른쪽에 계산 열이 있는 조건 표는 입력 칸으로 초점을 옮겨도 계산 열이 보이지 않으므로, 초점을 받아 방향키로 끝까지 스크롤한다', async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 1366, height: 768 })
-    await page.goto('/mix')
-    const region = page.getByRole('region', { name: '업무 조건과 수요 가정 표' })
-    await expect(region).toHaveAttribute('tabindex', '0')
+  // 1240×800은 마지막 입력 칸이 처음 보이는 폭의 경계에 걸쳐 있으므로, 입력 칸으로 초점을 옮기면 입력 칸이 보이는
+  // 만큼만 스크롤하고 오른쪽의 월 토큰 수요 열은 보이지 않는다. 반면 1366×768은 입력 칸이 모두 처음 보이는 폭 안에 있다.
+  for (const viewport of [
+    { width: 1240, height: 800 },
+    { width: 1366, height: 768 },
+  ]) {
+    test(`${viewport.width}×${viewport.height} /mix: 입력 칸 오른쪽에 계산 열이 있는 조건 표는 입력 칸으로 초점을 옮겨도 계산 열이 보이지 않으므로, 초점을 받아 방향키로 끝까지 스크롤한다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/mix')
+      const region = page.getByRole('region', { name: '업무 조건과 수요 가정 표' })
+      await expect(region).toHaveAttribute('tabindex', '0')
 
-    await region.focus()
-    // 방향키 1번에 약 40px 스크롤하므로, 넘치는 폭(약 155px)을 모두 지나도록 여러 번 누른다.
-    for (let press = 0; press < 6; press += 1) {
-      await page.keyboard.press('ArrowRight')
-    }
+      await region.focus()
+      await waitForScrollEnd(page)
+      // 방향키 1번에 약 40px 스크롤하므로, 넘치는 폭을 모두 지나도록 여러 번 누른다.
+      for (let press = 0; press < 6; press += 1) {
+        await page.keyboard.press('ArrowRight')
+      }
 
-    // 오른쪽 끝의 월 토큰 수요 열까지 보이도록 최대 위치까지 스크롤한다.
-    await expect
-      .poll(() => region.evaluate((node) => node.scrollWidth - node.clientWidth - node.scrollLeft))
-      .toBeLessThanOrEqual(1)
-  })
+      // 오른쪽 끝의 월 토큰 수요 열까지 보이도록 최대 위치까지 스크롤한다.
+      await expect
+        .poll(() =>
+          region.evaluate((node) => node.scrollWidth - node.clientWidth - node.scrollLeft),
+        )
+        .toBeLessThanOrEqual(1)
+    })
+  }
 
   test('390×844 /report, /experiments: 행마다 첫 열에만 근거 보기 버튼이 있는 표는 넘치면 초점을 받아 방향키로 스크롤한다', async ({
     page,
@@ -1622,3 +1742,22 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
     await scrolls('실험별 비용 절감액 표')
   })
 })
+
+/**
+ * 페이지의 세로 스크롤 위치가 100ms 동안 바뀌지 않을 때까지 기다린다. 영역에 초점을 옮기면 브라우저가 영역이 보이도록
+ * 페이지를 스크롤하고, 이 스크롤이 끝나기 전에 누른 방향키는 늦게 반영되기 때문이다.
+ */
+async function waitForScrollEnd(page: Page) {
+  let previous = Number.NaN
+  await expect
+    .poll(
+      async () => {
+        const current = await page.evaluate(() => window.scrollY)
+        const settled = current === previous
+        previous = current
+        return settled
+      },
+      { intervals: [100] },
+    )
+    .toBe(true)
+}

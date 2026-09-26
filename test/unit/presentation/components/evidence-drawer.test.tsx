@@ -149,7 +149,7 @@ describe('EvidenceDrawer', () => {
       screen.getByRole('row', { name }).querySelector('td') as HTMLElement
     expect(valueOf(/^월 토큰/)).toHaveTextContent('4,752,000,000토큰/월')
     expect(valueOf(/^월 토큰/).querySelectorAll('wbr')).toHaveLength(1)
-    // 숫자와 단위는 각각 줄을 바꾸지 않는 부분으로 두고, 값 칸은 두 부분 사이의 줄바꿈 위치를 허용한다.
+    // 숫자와 단위는 각각 줄을 바꾸지 않는 부분으로 구성하고, 값 열은 두 부분 사이의 줄바꿈 위치를 허용한다.
     expect(
       [...valueOf(/^월 토큰/).querySelectorAll(':scope > span')].map((part) => part.textContent),
     ).toEqual(['4,752,000,000', '토큰/월'])

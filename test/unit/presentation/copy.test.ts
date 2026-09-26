@@ -62,6 +62,16 @@ describe('화면 문구', () => {
     )
   })
 
+  it('필요 GPU 수 산식은 근거 창의 처리량 행 이름으로 가동률 환산 관계를 설명한다', () => {
+    expect(copy.FORMULA_LABELS['capacity.gpu_count']?.formula).toContain(
+      'GPU당 월 처리량 = 환산 전 GPU당 월 처리량 × 목표 가동률 ÷ 기준 가동률',
+    )
+    // 곡선 경로는 업무마다 환산 전 처리량 행과 환산한 처리량 행을 표시한다.
+    expect(copy.FORMULA_LABELS['capacity.gpu_count_by_response_speed']?.formula).toContain(
+      '업무마다 GPU당 월 처리량 = 환산 전 GPU당 월 처리량 × 목표 가동률 ÷ 기준 가동률',
+    )
+  })
+
   it('결론 사유 코드와 조건 위반 코드에 모두 화면 문구가 있다', () => {
     for (const code of Object.values(DECISION_GATE_REASON_CODES)) {
       expect(copy.COPY.statement.reasons[code]).toBeTruthy()

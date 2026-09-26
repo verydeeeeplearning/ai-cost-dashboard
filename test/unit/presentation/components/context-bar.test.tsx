@@ -522,7 +522,7 @@ describe('ContextBar 견적 방식', () => {
     expect(status()).toBeEmptyDOMElement()
   })
 
-  it('전환 실패 뒤 다른 작업의 알림을 표시했으면, 다시 전환해도 그 알림은 지우지 않는다', async () => {
+  it('전환 실패 뒤 다른 작업의 알림을 표시했으면, 다시 전환해도 다른 작업의 알림은 삭제하지 않는다', async () => {
     // Arrange: 전환에 실패한 뒤 CSV 내보내기에도 실패해, 작업 알림이 CSV 실패 알림으로 바뀐다.
     const onScenarioChange = vi.fn()
     const switchWorkloadSet = vi
@@ -550,7 +550,7 @@ describe('ContextBar 견적 방식', () => {
     // Act
     await userEvent.selectOptions(await selector(), 'synthetic-tasks')
 
-    // Assert: 다시 전환하면서 지우는 알림은 이전 전환 실패 알림뿐이다.
+    // Assert: 다시 전환하면서 삭제하는 알림은 이전 전환 실패 알림뿐이다.
     await waitFor(() => expect(onScenarioChange).toHaveBeenCalledWith(taskScenario()))
     expect(status()).toHaveTextContent('CSV 파일을 만들 수 없다(INVALID_SCENARIO).')
   })

@@ -48,8 +48,8 @@ interface FieldOptions {
   /** 입력의 설명이다. 오류 문구 다음에 읽는다. */
   readonly note?: ReactNode
   /**
-   * 입력 아래의 설명 앞에 두는 버튼이다. 입력 옆에 두면 표의 열 폭이 버튼 폭만큼 늘어나 1440px 화면에서 조건 표가
-   * 넘치므로, 설명과 같은 줄에 둔다.
+   * 입력 아래의 설명 줄에서 설명 앞에 배치하는 버튼이다. 버튼을 입력 옆에 배치하면 표의 열 폭이 버튼 폭과 간격만큼(28px)
+   * 늘어나 1440px 화면에서 조건 표가 넘치므로, 설명 줄에 배치한다.
    */
   readonly action?: ReactNode
 }
@@ -59,8 +59,8 @@ const RESPONSE_TARGET_FIELDS = ['outputTokens', 'completionSeconds'] as const
 
 /**
  * 짧은 값을 입력하는 수요 가정 항목이다. 이 항목과 참여율, 응답 속도 목표의 입력 칸은 좁은 입력 칸(`data-size`가
- * 'compact')으로 표시해, 1440px 화면에서도 조건 표가 가로로 넘치지 않고 월 토큰 수요 열까지 보이게 한다. 반면 토큰 수와
- * 사용자 수는 자릿수가 많으므로 기본 폭을 유지한다.
+ * 'compact')으로 표시해, 1440px 화면에서도 조건 표가 가로로 넘치지 않고 월 토큰 수요 열까지 보이게 한다. 반면 요청당
+ * 입력·출력 토큰 수와 사용자 수는 자릿수가 많으므로 기본 폭을 유지한다.
  */
 const COMPACT_DEMAND_FIELDS: ReadonlySet<DemandProfileField> = new Set([
   'requestsPerUserPerDay',

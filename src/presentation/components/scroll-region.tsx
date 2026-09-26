@@ -11,8 +11,9 @@ import {
 } from 'react'
 
 /**
- * 초점을 받을 수 있는 요소의 선택자다. 넘치는 부분에 이 요소가 있으면 그 요소로 초점을 옮겨 영역을 스크롤할 수 있다.
- * 다만 이 선택자에 맞아도 비활성이거나 표시하지 않는 요소는 초점을 받지 않으므로, `tabbable`로 한 번 더 확인한다.
+ * 초점을 받을 수 있는 요소의 선택자다. 넘치는 부분에 초점을 받을 수 있는 요소가 있으면, 키보드 사용자는 해당 요소로
+ * 초점을 옮겨 영역을 스크롤할 수 있다. 다만 선택자와 일치하는 요소 중 비활성이거나 표시하지 않는 요소는 초점을 받지
+ * 않으므로, `tabbable`로 한 번 더 확인한다.
  */
 const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])'
 
@@ -74,10 +75,10 @@ export function useKeyboardScroll(ref: RefObject<HTMLElement | null>): boolean {
 }
 
 /**
- * Tab 이동만으로 볼 수 있는 내용의 오른쪽 끝(px)이다. 브라우저는 초점을 받은 요소가 보이도록 영역을 스크롤하므로, 이
- * 끝은 처음 보이는 폭과 초점 요소가 있는 표 칸(표 칸이 없으면 요소)의 오른쪽 끝 중 가장 먼 위치다. 표 칸을 기준으로
- * 하므로 마지막 열의 입력 칸 오른쪽에 남는 칸 여백은 볼 수 없는 내용으로 보지 않는다. 위치는 영역을 스크롤하지 않은
- * 상태의 내용 좌표로 비교한다.
+ * Tab 이동만으로 볼 수 있는 내용의 오른쪽 끝(px)이다. 브라우저는 초점을 받은 요소가 보이도록 영역을 스크롤하므로, 오른쪽
+ * 끝은 처음 보이는 폭과 초점 요소가 있는 셀(셀이 없으면 요소)의 오른쪽 끝 중 가장 먼 위치다. 셀을 기준으로 하므로 마지막
+ * 열의 입력 칸 오른쪽에 남는 셀 여백은 볼 수 없는 내용으로 보지 않는다. 또한 위치는 영역을 스크롤하지 않은 상태의 내용
+ * 좌표로 비교한다.
  */
 function focusReach(element: HTMLElement): number {
   const contentLeft = element.getBoundingClientRect().left + element.clientLeft - element.scrollLeft
@@ -91,9 +92,10 @@ function focusReach(element: HTMLElement): number {
 }
 
 /**
- * Tab 이동으로 초점을 받을 수 있는 요소인지 확인한다. 비활성 입력, tabindex가 음수인 요소, inert 안의 요소는 초점을 받지
- * 않는다. 또한 표시하지 않는 요소(display, visibility, 접힌 details의 내용)도 초점을 받지 않으므로, 브라우저가
- * `checkVisibility`를 제공하면 표시 여부를 확인한다. 이 메서드가 없는 브라우저는 표시 여부를 확인하지 않는다.
+ * Tab 이동으로 초점을 받을 수 있는 요소인지 확인한다. 비활성 요소(버튼, 입력, 선택 상자), tabindex가 음수인 요소, inert
+ * 안의 요소는 초점을 받지 않는다. 또한 표시하지 않는 요소(display, visibility, 접힌 details의 내용)도 초점을 받지
+ * 않으므로, 브라우저가 `checkVisibility`를 제공하면 표시 여부를 확인한다. 반면 `checkVisibility`가 없는 브라우저에서는
+ * 표시 여부를 확인하지 않는다.
  */
 function tabbable(item: HTMLElement): boolean {
   if (item.tabIndex < 0 || item.matches(':disabled') || item.closest('[inert]') !== null) {

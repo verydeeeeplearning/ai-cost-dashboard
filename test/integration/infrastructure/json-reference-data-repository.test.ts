@@ -106,7 +106,7 @@ describe('parseReferenceRelease', () => {
   })
 
   it('사용자 수 기준이나 GPU 단가 기준이 없으면 거부하고, 오류 문구에 금지 표현을 쓰지 않는다', () => {
-    // Arrange: 기준정보 검사 문구는 계산하지 못한 화면의 항목 목록에 표시된다.
+    // Arrange: 기준정보 검사 문구는 번들 기준정보가 형식을 위반할 때 빌드 오류로 표시된다.
     const withoutAudience = releaseWith((document) =>
       Reflect.deleteProperty(at(document, 'workloadSets', 0, 'workloads', 0), 'participationRates'),
     )
