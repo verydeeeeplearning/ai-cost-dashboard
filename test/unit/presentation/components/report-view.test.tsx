@@ -197,6 +197,10 @@ describe('ReportView', () => {
     for (const { id, label } of REPORT_SECTIONS) {
       expect(view.container.querySelector(`#${id}`)).toHaveTextContent(label)
     }
+    // 문서의 절 제목도 목차와 같은 순서로 둔다.
+    expect(Array.from(view.container.querySelectorAll('h2'), ({ id }) => id)).toEqual(
+      REPORT_SECTIONS.map(({ id }) => id),
+    )
   })
 
   it('기간별 예산을 입력하면 기간별 비용 표에 예산과 예산 대비 차이 열을 추가한다', async () => {

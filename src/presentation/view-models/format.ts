@@ -23,6 +23,9 @@ const COMPACT_THRESHOLDS: Readonly<Record<string, number>> = { KRW: 10_000 }
 /** 보조 단위가 없는 통화(원)에서 소수점 이하를 표기하는 금액의 상한이다. 요청 1건당 비용처럼 작은 금액에 적용한다. */
 const MINOR_UNIT_FREE_FRACTION_LIMIT = 100
 
+/** 전체 금액을 유효숫자로 표기하는 절댓값의 상한이다. 이 값 이상은 유효숫자 3자리로 반올림하면 1이 된다. */
+const SIGNIFICANT_DIGITS_LIMIT = 0.9995
+
 function localeOf(currency: string): string {
   return CURRENCY_LOCALES[currency] ?? LOCALE
 }
@@ -56,11 +59,12 @@ export function formatMoney(money: MoneyDto): string {
  * 금액을 센트 단위까지 표기한다. 정수 금액은 소수점 이하를 생략한다. 보조 단위가 없는 통화(원)는 원 단위로 표기하고,
  * 100 미만의 금액만 소수 둘째 자리까지 표기한다. 근거 보기, 제목, 보고서에 사용한다.
  * 다만 1 미만의 금액은 유효숫자 2~3자리로 표기한다. 예를 들어 요청 1건당 0.003118달러를 센트에서 반올림하면 '$0.00'이
- * 되어 비용이 없는 것으로 읽히므로, '$0.00312'로 표기한다.
+ * 되어 비용이 없는 것으로 읽히므로, '$0.00312'로 표기한다. 반면 유효숫자 3자리로 반올림하면 1이 되는 금액(절댓값
+ * 0.9995 이상)은 '$1.0'이 아니라 1 이상 금액과 같이 '$1.00'으로 표기한다.
  */
 export function formatMoneyFull(money: MoneyDto): string {
   const value = Number(money.amount)
-  if (value !== 0 && Math.abs(value) < 1) {
+  if (value !== 0 && Math.abs(value) < SIGNIFICANT_DIGITS_LIMIT) {
     return new Intl.NumberFormat(localeOf(money.currency), {
       style: 'currency',
       currency: money.currency,

@@ -62,6 +62,13 @@
   break-after: avoid;
 }
 
+/* 폭 1024px 미만에서는 문맥 막대를 상단에 고정하지 않으므로, 절 제목을 화면 위쪽 16px 아래에 표시한다. */
+@media (width < 1024px) {
+  .heading {
+    scroll-margin-top: 16px;
+  }
+}
+
 .text,
 .note,
 .emphasis {
@@ -296,6 +303,23 @@
   font-variant-numeric: tabular-nums;
 }
 
+/*
+ * 기간별 예산을 입력하면 기간별 비용 표가 8열이 되고, 원화 금액은 본문 폭(182mm)을 넘을 수 있다. 보고서 용지는 화면과
+ * 인쇄에서 폭이 같고 인쇄물은 표를 스크롤할 수 없으므로, 이 표는 글자와 셀 여백을 줄여 모든 열을 본문 폭 안에 넣는다.
+ */
+.table[data-dense='true'] {
+  font-size: 12px;
+}
+
+.table[data-dense='true'] thead th {
+  font-size: 11px;
+}
+
+.table[data-dense='true'] th,
+.table[data-dense='true'] td {
+  padding: 5px;
+}
+
 .cellNote {
   display: block;
   font-size: 12px;
@@ -369,5 +393,10 @@
   .evidence,
   .tools {
     display: none;
+  }
+
+  /* 인쇄물은 표를 스크롤할 수 없으므로 표 영역이 내용을 자르지 않게 한다. */
+  .scroll {
+    overflow: visible;
   }
 }

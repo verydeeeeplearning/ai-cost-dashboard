@@ -160,6 +160,24 @@ describe('reportKpis', () => {
     expect(budget?.value).toBe('-$4,480(예산 $40,000, 전망 $35,520)')
   })
 
+  it('차이를 산정하지 못하면 사유를 한 번만 표기하고, 예산 대비 차이에는 예산 금액만 덧붙인다', async () => {
+    // Arrange
+    const { report } = await reportFixture(
+      syntheticScenario({
+        selection: { chat: 'api-basic', analysis: 'gpu-instance', agent: 'api-flagship' },
+        budget: { mode: 'total', currency: 'USD', total: '40000' },
+      }),
+    )
+
+    // Act
+    const items = reportKpis(report)
+    const valueOf = (label: string) => items.find((item) => item.label === label)?.value
+
+    // Assert
+    expect(valueOf('기준안 대비 차이')).toBe('미산정(단가 없음: GPU 단가)')
+    expect(valueOf('예산 대비 차이')).toBe('미산정(단가 없음: GPU 단가), 예산 $40,000')
+  })
+
   it('값이 긴 기준안 대비 차이와 예산 대비 차이만 한 행 전체를 사용하는 지표로 표시한다', async () => {
     // Arrange
     const { report } = await reportFixture(
@@ -331,6 +349,22 @@ describe('reportAssumptionRows', () => {
       decision: first?.changesDecision ? '결론 변경' : '결론 유지',
     })
     expect(row?.base).toBe('$35,520')
+  })
+
+  it('선택 조합이나 기준안 금액을 산정하지 못해 우열을 판단할 수 없으면 결론 유지로 단정하지 않는다', async () => {
+    // Arrange
+    const { report } = await reportFixture(WITH_UNKNOWN_ANALYSIS)
+    expect(
+      report.summary.assumptions.every(
+        ({ base, changesDecision }) => base.preferred === 'undetermined' && !changesDecision,
+      ),
+    ).toBe(true)
+
+    // Act
+    const rows = reportAssumptionRows(report)
+
+    // Assert
+    expect(rows.map(({ decision }) => decision)).toEqual(rows.map(() => '판단할 수 없음'))
   })
 })
 

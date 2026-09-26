@@ -28,6 +28,27 @@ describe('AssumptionList', () => {
     ).toBeInTheDocument()
   })
 
+  it('선택 조합이나 기준안 금액을 산정하지 못해 우열을 판단할 수 없으면 결론 영향을 없음으로 단정하지 않는다', async () => {
+    // Arrange
+    const { summary } = await summaryFixture(
+      syntheticScenario({
+        selection: { chat: 'api-basic', analysis: 'gpu-instance', agent: 'api-flagship' },
+      }),
+    )
+
+    // Act
+    render(<AssumptionList assumptions={summary.assumptions} />)
+
+    // Assert
+    const rows = within(screen.getByRole('table', { name: '확인이 필요한 가정' }))
+      .getAllByRole('row')
+      .slice(1)
+    expect(rows.length).toBeGreaterThan(0)
+    for (const row of rows) {
+      expect(within(row).getAllByRole('cell').at(-1)).toHaveTextContent('판단할 수 없음')
+    }
+  })
+
   it('가정이 없으면 안내만 표시한다', () => {
     // Act
     render(<AssumptionList assumptions={[]} />)

@@ -103,6 +103,30 @@ test.describe('검토 보고서 화면', () => {
     await expect(reportArticle(page)).toBeVisible()
     await expect(reportArticle(page).getByRole('button')).toHaveCount(0)
     expect(await colors()).toEqual({ color: 'rgb(18, 21, 25)', background: 'rgb(255, 255, 255)' })
+    // 표 머리글의 배경색도 인쇄하도록 배경 인쇄를 요청한다. 인쇄 매체 에뮬레이션은 @page 여백을 적용하지 않으므로,
+    // 용지 여백(14mm)은 A4 본문 폭 검사로만 확인한다.
+    expect(
+      await reportArticle(page).evaluate((node) =>
+        getComputedStyle(node).getPropertyValue('print-color-adjust'),
+      ),
+    ).toBe('exact')
+  })
+
+  test('보고서가 아닌 화면을 인쇄하면 문맥 막대의 계산 기록을 인쇄하고, 작업 버튼과 이동 막대는 인쇄하지 않는다', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1, name: '의사결정 요약' })).toBeVisible()
+    const bar = page.getByRole('banner', { name: '시나리오 정보' })
+    await expect(barRunId(page)).toBeVisible()
+
+    await page.emulateMedia({ media: 'print' })
+
+    await expect(bar).toBeVisible()
+    await expect(barRunId(page)).toBeVisible()
+    await expect(bar).toContainText('가격 기준')
+    await expect(bar.getByRole('button', { name: '저장·불러오기' })).toBeHidden()
+    await expect(page.getByRole('navigation', { name: '화면' })).toBeHidden()
   })
 
   test('원화로 표시해 A4 인쇄 본문 폭(182mm)으로 인쇄해도 보고서와 표가 본문 폭을 넘지 않는다', async ({
@@ -141,6 +165,56 @@ test.describe('검토 보고서 화면', () => {
     for (const table of metrics.tables) {
       expect(table.scrollWidth, table.name).toBeLessThanOrEqual(table.clientWidth)
     }
+  })
+
+  test('원화 표시와 기간별 예산으로 기간별 비용 표가 8열이 되어도 인쇄 본문 폭(182mm) 안에 모든 금액을 인쇄한다', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1, name: '의사결정 요약' })).toBeVisible()
+    await page.getByRole('button', { name: '예산 입력' }).click()
+    const editor = page.getByRole('form', { name: '예산 입력' })
+    await editor.getByRole('radio', { name: '기간별' }).check()
+    // 원화로 바꾸면 예산 대비 차이가 10억 원 단위의 음수가 되어, 열이 가장 넓어지는 조합이다.
+    for (const [period, amount] of [
+      ['1년차', '3000000'],
+      ['2년차', '6000000'],
+      ['3년차', '9000000'],
+    ] as const) {
+      await editor.getByLabel(`${period} 예산(USD)`).fill(amount)
+    }
+    await editor.getByRole('button', { name: '적용' }).click()
+    await page
+      .getByRole('banner', { name: '시나리오 정보' })
+      .getByRole('combobox', { name: '표시 통화' })
+      .selectOption('KRW')
+    await page
+      .getByRole('navigation', { name: '화면' })
+      .getByRole('link', { name: '검토 보고서' })
+      .click()
+    await expect(page.getByRole('region', { name: '계산 기준' })).toContainText('KRW, 1 USD')
+    const periods = reportArticle(page).getByRole('table', { name: '기간별 비용' })
+    await expect(periods.getByRole('columnheader', { name: '예산 대비' })).toBeVisible()
+    // 화면의 보고서 용지도 인쇄와 같은 폭이므로, 표를 가로로 스크롤하지 않고 모든 열을 표시한다.
+    expect(
+      await periods.locator('xpath=..').evaluate((node) => node.scrollWidth - node.clientWidth),
+    ).toBeLessThanOrEqual(0)
+
+    await page.setViewportSize({ width: PRINT_WIDTH, height: 1000 })
+    await page.emulateMedia({ media: 'print' })
+
+    const metrics = await periods.evaluate((table) => {
+      const article = table.closest('article')
+      const wrapper = table.parentElement
+      return {
+        scrollWidth: wrapper?.scrollWidth ?? Number.NaN,
+        clientWidth: wrapper?.clientWidth ?? Number.NaN,
+        tableRight: table.getBoundingClientRect().right,
+        articleRight: article?.getBoundingClientRect().right ?? Number.NaN,
+      }
+    })
+    expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth)
+    expect(metrics.tableRight).toBeLessThanOrEqual(metrics.articleRight)
   })
 
   test('핵심 지표와 업무 행의 근거 보기에서 금액의 산식, 입력값, 원본 위치를 확인한다', async ({
@@ -184,6 +258,23 @@ test.describe('검토 보고서 화면', () => {
     expect(gap).toBeGreaterThanOrEqual(15)
     expect(gap).toBeLessThanOrEqual(17)
   })
+
+  test('390×844에서는 문맥 막대를 고정하지 않으므로, 목차 링크를 누르면 절 제목을 화면 위쪽 16px 아래에 표시한다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await openReport(page)
+
+    await reportActions(page)
+      .getByRole('navigation', { name: '보고서 목차' })
+      .getByRole('link', { name: '확인이 필요한 가정' })
+      .click()
+
+    await expect(page).toHaveURL(/#report-assumptions$/)
+    const heading = await boxOf(page, ['heading', { level: 2, name: '확인이 필요한 가정' }])
+    expect(heading.y).toBeGreaterThanOrEqual(15)
+    expect(heading.y).toBeLessThanOrEqual(17)
+  })
 })
 
 test.describe('검토 보고서 화면 배치', () => {
@@ -218,6 +309,34 @@ test.describe('검토 보고서 화면 배치', () => {
       expect(fixed.y + fixed.height).toBeLessThanOrEqual(viewport.height)
     })
   }
+
+  test('1440×560처럼 낮은 화면에서는 고정한 보고서 작업 영역을 화면 안에 두고, 영역 안에서 스크롤해 목차의 마지막 항목을 볼 수 있다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 560 })
+    await openReport(page)
+
+    await page.evaluate(() => window.scrollTo(0, 1200))
+
+    // 막대의 실제 높이를 고정 위치에 반영할 때까지 기다린다. 간격은 높이를 올림하므로 15~17px이다.
+    const stuck = async () => {
+      const bar = await boxOf(page, ['banner', { name: '시나리오 정보' }])
+      const actions = await boxOf(page, ['complementary', { name: '보고서 작업' }])
+      const gap = actions.y - (bar.y + bar.height)
+      return gap >= 15 && gap <= 17
+    }
+    await expect.poll(stuck).toBe(true)
+    const fixed = await boxOf(page, ['complementary', { name: '보고서 작업' }])
+    expect(fixed.y + fixed.height).toBeLessThanOrEqual(560)
+
+    const last = reportActions(page)
+      .getByRole('navigation', { name: '보고서 목차' })
+      .getByRole('link', { name: '확인 사항' })
+    await last.scrollIntoViewIfNeeded()
+
+    await expect(last).toBeInViewport()
+    expect(await stuck()).toBe(true)
+  })
 
   test('390×844에서 보고서 작업 영역을 보고서 위에 두고, 가로 넘침 없이 인쇄와 내보내기 버튼을 첫 화면에 표시한다', async ({
     page,

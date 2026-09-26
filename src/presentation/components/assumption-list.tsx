@@ -2,6 +2,7 @@ import { useId } from 'react'
 import type { CostValueDto } from '@/application/dtos/common'
 import type { AssumptionDto } from '@/application/dtos/decision-summary'
 import { COPY } from '@/presentation/copy'
+import { assumptionDecisionOf } from '@/presentation/view-models/assumption-decision'
 import { costStatusLabel, formatMoney } from '@/presentation/view-models/format'
 import styles from './assumption-list.module.css'
 import { ScrollRegion } from './scroll-region'
@@ -18,6 +19,11 @@ export function AssumptionList({
 }) {
   const headingId = useId()
   const copy = COPY.assumptions
+  const decisionText = {
+    changes: copy.changesDecision,
+    keeps: copy.noDecisionChange,
+    undetermined: copy.undeterminedDecision,
+  }
   return (
     <section aria-labelledby={headingId} className={summaryCard.card}>
       <h3 id={headingId} className={summaryCard.label}>
@@ -58,7 +64,7 @@ export function AssumptionList({
                     <td className={styles.number}>{costText(assumption.high.total)}</td>
                     <td className={styles.number}>{costText(assumption.swing)}</td>
                     <td data-changes={assumption.changesDecision} className={styles.decision}>
-                      {assumption.changesDecision ? copy.changesDecision : copy.noDecisionChange}
+                      {decisionText[assumptionDecisionOf(assumption)]}
                     </td>
                   </tr>
                 ))}

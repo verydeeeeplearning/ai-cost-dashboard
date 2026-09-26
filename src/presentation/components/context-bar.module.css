@@ -334,9 +334,21 @@
   color: var(--warn-ink);
 }
 
-/* 문맥 막대의 조작 요소는 인쇄하지 않는다. 보고서는 계산 기준 절에 같은 정보를 기록한다. */
+/*
+ * 보고서가 아닌 화면을 인쇄하면 계산 기록(기준정보, 가격 기준, 단가 조건, 표시 통화, 계산 실행 ID)이 남도록 문맥 막대를
+ * 첫 쪽 위에 인쇄하고, 작업 버튼은 인쇄하지 않는다. 반면 보고서는 제목 아래 줄과 계산 기준 절에 같은 정보를 기록하므로
+ * 문맥 막대를 인쇄하지 않는다.
+ */
 @media print {
   .bar {
+    position: static;
+  }
+
+  .actions {
+    display: none;
+  }
+
+  :global(html:has([data-print-document])) .bar {
     display: none;
   }
 }

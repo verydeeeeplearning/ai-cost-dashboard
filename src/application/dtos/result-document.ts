@@ -224,7 +224,10 @@ export interface ResultDocumentDto {
   readonly version: typeof RESULT_DOCUMENT_VERSION
   readonly record: ResultRecordDto
   readonly currency: ResultCurrencyRecordDto
-  /** 계산에 사용한 시나리오 입력이다. 같은 기준정보 릴리스와 엔진 버전으로 같은 결과를 다시 계산할 수 있다. */
+  /**
+   * 계산에 사용한 시나리오 입력이다. 입력 형식(`ScenarioInput`)을 그대로 따르므로, 결과 부분과 달리 입력하지 않은 선택
+   * 속성은 null로 채우지 않고 생략한다. 같은 입력을 같은 기준정보 릴리스와 엔진 버전으로 계산하면 같은 결과를 얻는다.
+   */
   readonly scenario: ScenarioInput
   readonly workloadSet: { readonly id: string; readonly name: string }
   readonly periods: readonly ResultPeriodDto[]

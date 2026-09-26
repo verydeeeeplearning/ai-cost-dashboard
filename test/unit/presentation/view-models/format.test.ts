@@ -45,6 +45,18 @@ describe('formatMoney', () => {
       expect(formatMoneyFull(usd(amount))).toBe(expected)
     },
   )
+
+  it.each<[string, string]>([
+    ['0.9995', '$1.00'],
+    ['-0.9995', '-$1.00'],
+    ['0.99995', '$1.00'],
+    ['0.9994', '$0.999'],
+  ])(
+    '유효숫자 3자리로 반올림하면 1이 되는 전체 금액 %s는 1 이상 금액과 같은 형식으로 표기한다',
+    (amount, expected) => {
+      expect(formatMoneyFull(usd(amount))).toBe(expected)
+    },
+  )
 })
 
 describe('formatDelta', () => {
@@ -173,6 +185,8 @@ describe('원화 금액 형식', () => {
     expect(formatMoneyFull(krw('30353120.525'))).toBe('₩30,353,121')
     expect(formatMoneyFull(krw('46176000'))).toBe('₩46,176,000')
     expect(formatMoneyFull(krw('1.62606'))).toBe('₩1.63')
+    // 유효숫자 3자리로 반올림하면 1원이 되는 금액도 1원 이상 금액과 같은 형식으로 표기한다.
+    expect(formatMoneyFull(krw('0.9995'))).toBe('₩1.00')
   })
 
   it.each<[string, string]>([

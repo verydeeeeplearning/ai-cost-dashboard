@@ -129,10 +129,13 @@
     grid-area: document;
   }
 
+  /* 작업 영역이 화면보다 길면 높이를 화면 높이로 제한하고 영역 안에서 스크롤해, 목차의 마지막 항목까지 볼 수 있게 한다. */
   .actions {
     grid-area: actions;
     position: sticky;
     top: calc(var(--bar-offset) + 16px);
+    max-height: calc(100vh - var(--bar-offset) - 32px);
+    overflow-y: auto;
   }
 
   .contents ol {

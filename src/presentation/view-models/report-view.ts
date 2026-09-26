@@ -1,6 +1,7 @@
-import type { CostValueDto } from '@/application/dtos/common'
+import type { CostValueDto, RatioDto } from '@/application/dtos/common'
 import type { ReportDto, ResultCurrencyDto } from '@/application/dtos/report'
 import { COPY, PRICING_CONDITION_LABELS } from '@/presentation/copy'
+import { assumptionDecisionOf } from './assumption-decision'
 import {
   changeRateText,
   costStatusLabel,
@@ -151,10 +152,7 @@ export function reportKpis(report: ReportDto): readonly ReportItem[] {
     },
     {
       label: copy.difference,
-      value: copy.differenceValue(
-        reportDeltaText(summary.savings.difference),
-        changeRateText(summary.savings.changeRate),
-      ),
+      value: differenceText(summary.savings.difference, summary.savings.changeRate),
       wide: true,
       evidence: { target: 'difference', label: totals.differenceButton },
     },
@@ -173,16 +171,30 @@ export function reportKpis(report: ReportDto): readonly ReportItem[] {
       : [
           {
             label: copy.budget,
-            value: copy.budgetValue(
-              reportDeltaText(variance.variance),
-              formatMoneyFull(variance.budget),
-              reportCostText(variance.forecast),
-            ),
+            // 차이를 산정하지 못하면 전망도 같은 사유로 산정하지 못했으므로, 사유를 반복하지 않고 예산 금액만 덧붙인다.
+            value:
+              variance.variance.status === 'calculated'
+                ? copy.budgetValue(
+                    reportDeltaText(variance.variance),
+                    formatMoneyFull(variance.budget),
+                    reportCostText(variance.forecast),
+                  )
+                : copy.budgetUnknownValue(
+                    reportDeltaText(variance.variance),
+                    formatMoneyFull(variance.budget),
+                  ),
             wide: true,
             evidence: { target: 'budget', label: COPY.kpi.budgetButton } as const,
           },
         ]),
   ]
+}
+
+/** 기준안 대비 차이와 증감률이다. 차이를 산정하지 못하면 증감률도 같은 사유이므로 차이의 상태와 사유만 표기한다. */
+function differenceText(difference: CostValueDto, changeRate: RatioDto): string {
+  return difference.status === 'calculated'
+    ? COPY.reportPage.kpis.differenceValue(reportDeltaText(difference), changeRateText(changeRate))
+    : reportDeltaText(difference)
 }
 
 /** 기간 하나의 비용이다. 예산과 예산 대비 차이는 기간별 예산을 입력했을 때만 있다. */
@@ -297,6 +309,6 @@ export function reportAssumptionRows(report: ReportDto): readonly ReportAssumpti
     base: reportCostText(assumption.base.total),
     high: reportCostText(assumption.high.total),
     swing: reportCostText(assumption.swing),
-    decision: assumption.changesDecision ? copy.changes : copy.keeps,
+    decision: copy.decisions[assumptionDecisionOf(assumption)],
   }))
 }

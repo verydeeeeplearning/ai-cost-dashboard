@@ -69,7 +69,7 @@ export function ReportView({ report, onShowEvidence }: ReportViewProps) {
       ? undefined
       : tippingPointText(summary.tippingPoint, optionName, periodLabel)
   return (
-    <article aria-labelledby={titleId} className={styles.sheet}>
+    <article aria-labelledby={titleId} className={styles.sheet} data-print-document="report">
       <header className={styles.header}>
         <h1 id={titleId} className={styles.title}>
           {copy.title}
@@ -299,7 +299,7 @@ function PeriodTable({ report }: { readonly report: ReportDto }) {
   const withBudget = rows.some((row) => row.budget !== undefined)
   return (
     <ScrollRegion label={COPY.scrollRegion.table(SECTIONS.periods)} className={styles.scroll}>
-      <table className={styles.table}>
+      <table className={styles.table} data-dense={withBudget ? 'true' : undefined}>
         <caption className={styles.srOnly}>{SECTIONS.periods}</caption>
         <thead>
           <tr>

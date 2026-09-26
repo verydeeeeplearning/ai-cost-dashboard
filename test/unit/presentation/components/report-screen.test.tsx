@@ -260,6 +260,42 @@ describe('ReportScreen', () => {
       second.report.record.runId,
     )
   })
+
+  it('시나리오가 바뀌면 새 보고서가 도착할 때까지 이전 보고서를 숨기고 만드는 중이라고 알린다', async () => {
+    // Arrange
+    const [first, second] = await Promise.all([
+      reportFixture(),
+      reportFixture(syntheticScenario({ displayCurrency: 'KRW' })),
+    ])
+    let resolveSecond: (value: Result<ReportDto>) => void = () => undefined
+    const buildReport = vi.fn((input: ScenarioInput) =>
+      input === first.scenario
+        ? Promise.resolve<Result<ReportDto>>({ ok: true, value: first.report })
+        : new Promise<Result<ReportDto>>((settle) => {
+            resolveSecond = settle
+          }),
+    )
+    const services: ReportServices = { buildReport, exportJson: vi.fn() }
+    const view = render(<ReportScreen scenario={first.scenario} services={services} />)
+    await screen.findByRole('heading', { level: 1, name: '비용 검토 보고서' })
+
+    // Act
+    view.rerender(<ReportScreen scenario={second.scenario} services={services} />)
+
+    // Assert
+    // 이전 보고서의 계산 실행 ID와 금액을 새 시나리오의 결과로 읽지 않도록, 보고서와 내보내기 버튼을 표시하지 않는다.
+    expect(screen.getByRole('status')).toHaveTextContent('보고서를 만드는 중이다.')
+    expect(screen.queryByRole('article')).not.toBeInTheDocument()
+    expect(screen.queryByText(first.report.record.runId)).not.toBeInTheDocument()
+
+    resolveSecond({ ok: true, value: second.report })
+
+    await waitFor(() =>
+      expect(screen.getByRole('region', { name: '계산 기준' })).toHaveTextContent(
+        second.report.record.runId,
+      ),
+    )
+  })
 })
 
 describe('ReportScreen 근거 보기', () => {

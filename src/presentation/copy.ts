@@ -831,6 +831,7 @@ export const COPY = {
     swingColumn: '변화 폭',
     decisionColumn: '결론 영향',
     noDecisionChange: '없음',
+    undeterminedDecision: '판단할 수 없음',
     formula:
       '변화 폭은 가정을 낮음, 기준, 높음 값으로 바꿔 다시 계산한 선택 조합 누적 금액 중 가장 큰 값과 가장 작은 값의 차이다.',
     source: (ref: string) => `원본 위치 ${ref}`,
@@ -1408,6 +1409,7 @@ export const COPY = {
       budget: '예산 대비 차이',
       budgetValue: (variance: string, budget: string, forecast: string) =>
         `${variance}(예산 ${budget}, 전망 ${forecast})`,
+      budgetUnknownValue: (variance: string, budget: string) => `${variance}, 예산 ${budget}`,
     },
     periodsTable: {
       period: '기간',
@@ -1432,8 +1434,7 @@ export const COPY = {
       high: '높음 값',
       swing: '변화 폭',
       decision: '결론',
-      changes: '결론 변경',
-      keeps: '결론 유지',
+      decisions: { changes: '결론 변경', keeps: '결론 유지', undetermined: '판단할 수 없음' },
       source: (ref: string) => `원본 위치 ${ref}`,
       formula:
         '변화 폭은 가정을 낮음, 기준, 높음 값으로 바꿔 다시 계산한 선택 조합 누적 비용 중 가장 큰 값과 가장 작은 값의 차이다.',
