@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef } from 'react'
+import { useId } from 'react'
 import type {
   CalculationRecordDto,
   CostValueDto,
@@ -23,6 +23,7 @@ import { ratioToPercent } from '@/presentation/view-models/percent'
 import { CostValueCell } from './cost-value-cell'
 import styles from './evidence-drawer.module.css'
 import { RecordLine } from './record-line'
+import { SideDrawer } from './side-drawer'
 
 /** 비율 단위의 입력값은 입력 패널과 같게 백분율로 표시한다. */
 const RATIO_UNIT = 'ratio'
@@ -42,47 +43,16 @@ interface EvidenceDrawerProps {
   readonly onClose: () => void
 }
 
-/**
- * 금액의 근거 보기다. 기간마다 금액을 계산한 산식, 입력값, 원본 위치, 계산 가정을 계산 순서대로 표시한다.
- * 열리면 닫기 버튼에 초점을 두고, 닫히면 열기 전에 초점이 있던 요소로 초점을 돌려준다.
- */
+/** 금액의 근거 보기다. 기간마다 금액을 계산한 산식, 입력값, 원본 위치, 계산 가정을 계산 순서대로 표시한다. */
 export function EvidenceDrawer({ title, note, sections, record, onClose }: EvidenceDrawerProps) {
-  const titleId = useId()
-  const closeRef = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    const previous = document.activeElement
-    closeRef.current?.focus()
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose()
-      }
-    }
-    document.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.removeEventListener('keydown', onKeyDown)
-      if (previous instanceof HTMLElement) {
-        previous.focus()
-      }
-    }
-  }, [onClose])
   return (
-    <div className={styles.backdrop}>
-      <div role="dialog" aria-modal="true" aria-labelledby={titleId} className={styles.drawer}>
-        <header className={styles.header}>
-          <h2 id={titleId} className={styles.title}>
-            {title}
-          </h2>
-          <button ref={closeRef} type="button" className={styles.close} onClick={onClose}>
-            {COPY.evidence.close}
-          </button>
-        </header>
-        {note === undefined ? null : <p className={styles.note}>{note}</p>}
-        {sections.map((section) => (
-          <Section key={section.heading} section={section} />
-        ))}
-        <RecordLine record={record} />
-      </div>
-    </div>
+    <SideDrawer title={title} onClose={onClose}>
+      {note === undefined ? null : <p className={styles.note}>{note}</p>}
+      {sections.map((section) => (
+        <Section key={section.heading} section={section} />
+      ))}
+      <RecordLine record={record} />
+    </SideDrawer>
   )
 }
 

@@ -31,6 +31,12 @@ const recurringCost = z.strictObject({
   note: text.optional(),
 })
 
+const readinessItem = z.strictObject({
+  value: decimalString.optional(),
+  sourceRef: text.optional(),
+  note: text.optional(),
+})
+
 const optionBase = {
   id: identifier,
   name: text,
@@ -40,6 +46,14 @@ const optionBase = {
   recurringCosts: z.array(recurringCost),
   // 연산 비용(compute)은 토큰 비용이나 GPU 비용으로 항상 산정하므로 가격 포함 요소가 될 수 없다.
   bundledComponents: z.array(recurringComponent),
+  // 필요 인력(FTE), 도입 기간(주), 약정 기간(개월)이다. 값이 없는 항목은 미확인으로 표시한다.
+  readiness: z
+    .strictObject({
+      staffFte: readinessItem.optional(),
+      leadTimeWeeks: readinessItem.optional(),
+      commitmentMonths: readinessItem.optional(),
+    })
+    .optional(),
 }
 
 const apiOption = z.strictObject({

@@ -25,6 +25,16 @@ export interface WorkloadDemandProfile {
   readonly workingDaysPerMonth: Decimal
 }
 
+/** 수요 가정의 항목이다. 화면과 입력 검증이 같은 목록을 사용한다. */
+export const DEMAND_PROFILE_FIELDS = Object.freeze([
+  'requestsPerUserPerDay',
+  'inputTokensPerRequest',
+  'outputTokensPerRequest',
+  'multiplier',
+  'workingDaysPerMonth',
+] as const satisfies readonly (keyof WorkloadDemandProfile)[])
+export type DemandProfileField = (typeof DEMAND_PROFILE_FIELDS)[number]
+
 export interface Workload {
   readonly id: string
   readonly name: string

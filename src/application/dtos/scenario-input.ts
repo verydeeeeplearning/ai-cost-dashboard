@@ -1,12 +1,18 @@
 import type { RentalPricingCondition, ThroughputSource } from '@/domain/entities/deployment-option'
-import type { DataRequirement } from '@/domain/entities/workload'
+import type { DataRequirement, DemandProfileField } from '@/domain/entities/workload'
 import type { QualityTier } from '@/domain/value-objects/quality-tier'
 
-export type { DataRequirement, QualityTier, RentalPricingCondition, ThroughputSource }
+export type {
+  DataRequirement,
+  DemandProfileField,
+  QualityTier,
+  RentalPricingCondition,
+  ThroughputSource,
+}
 
 // 화면이 선택지를 만들 때 사용하는 허용 값 목록이다. 화면은 Domain 계층을 직접 가져오지 않는다.
 export { RENTAL_PRICING_CONDITIONS, THROUGHPUT_SOURCES } from '@/domain/entities/deployment-option'
-export { DATA_REQUIREMENTS } from '@/domain/entities/workload'
+export { DATA_REQUIREMENTS, DEMAND_PROFILE_FIELDS } from '@/domain/entities/workload'
 export { QUALITY_TIERS } from '@/domain/value-objects/quality-tier'
 
 export const SCENARIO_SCHEMA_VERSION = 2
@@ -31,7 +37,12 @@ export interface ScenarioWorkloadInput {
   readonly dataRequirement: DataRequirement
   /** 기간 ID별 참여율이다. 0 이상 1 이하의 10진 문자열이다. */
   readonly participationRates: Readonly<Record<string, string>>
+  /** 수요 가정을 바꾼 값이다. 지정하지 않은 항목은 기준정보 값을 사용한다. */
+  readonly demand?: WorkloadDemandInput
 }
+
+/** 업무 수요 가정을 바꾸는 값이다. 값은 10진 문자열이다. */
+export type WorkloadDemandInput = Readonly<Partial<Record<DemandProfileField, string>>>
 
 /** 기준정보의 GPU 처리량 가정을 바꾸는 값이다. 측정값이면 출처와 측정일을 기록한다. */
 export interface ThroughputInput {

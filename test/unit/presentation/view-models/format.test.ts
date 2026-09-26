@@ -8,6 +8,7 @@ import {
   formatTokens,
   periodRangeLabel,
   reasonText,
+  requiredTierText,
   violationText,
 } from '@/presentation/view-models/format'
 
@@ -108,5 +109,15 @@ describe('상태와 사유 표기', () => {
       '1년차~3년차 누적',
     )
     expect(periodRangeLabel([{ label: '1년차' }])).toBe('1년차')
+  })
+})
+
+describe('requiredTierText', () => {
+  it('최상위 등급은 등급 이름만 표시하고, 나머지 등급은 이상을 붙여 표시한다', () => {
+    // Act
+    const texts = ['basic', 'balanced', 'flagship'].map(requiredTierText)
+
+    // Assert
+    expect(texts).toEqual(['Basic 이상', 'Balanced 이상', 'Flagship'])
   })
 })

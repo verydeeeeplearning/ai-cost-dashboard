@@ -1,0 +1,265 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { useState } from 'react'
+import { describe, expect, it, vi } from 'vitest'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { FieldIssue } from '@/application/errors'
+import { ConditionTable } from '@/presentation/components/condition-table'
+import { syntheticScenario, withWorkload } from '../../../support/application'
+import { mixFixture } from '../../../support/presentation'
+
+type Overview = Awaited<ReturnType<typeof mixFixture>>['overview']
+
+/** 부모 화면처럼 입력 상태를 보관하고 변경 내용을 기록한다. */
+function Harness({
+  initial,
+  overview,
+  issues = [],
+  onChange,
+}: {
+  readonly initial: ScenarioInput
+  readonly overview: Overview
+  readonly issues?: readonly FieldIssue[]
+  readonly onChange: (scenario: ScenarioInput) => void
+}) {
+  const [scenario, setScenario] = useState(initial)
+  return (
+    <ConditionTable
+      scenario={scenario}
+      overview={overview}
+      issues={issues}
+      onChange={(next) => {
+        setScenario(next)
+        onChange(next)
+      }}
+    />
+  )
+}
+
+async function renderTable(
+  issues: readonly FieldIssue[] = [],
+  scenario: ScenarioInput = syntheticScenario(),
+) {
+  const { overview } = await mixFixture(scenario)
+  const onChange = vi.fn<(scenario: ScenarioInput) => void>()
+  render(<Harness initial={scenario} overview={overview} issues={issues} onChange={onChange} />)
+  const last = () => onChange.mock.calls.at(-1)?.[0]
+  return { onChange, last }
+}
+
+describe('ConditionTable', () => {
+  it('업무를 행으로 두고 조건과 수요 가정을 한 표에 표시한다', async () => {
+    // Act
+    await renderTable()
+
+    // Assert
+    const table = screen.getByRole('table', { name: '업무 조건과 수요 가정' })
+    expect(table).toBeInTheDocument()
+    expect(screen.getAllByRole('rowheader').map((cell) => cell.textContent)).toEqual([
+      expect.stringContaining('업무 chat'),
+      expect.stringContaining('업무 analysis'),
+      expect.stringContaining('업무 agent'),
+    ])
+    expect(screen.getByLabelText('1년차 직원 수')).toHaveValue('1000')
+    expect(screen.getByLabelText('업무 chat 1년차 참여율(%)')).toHaveValue('50')
+    expect(screen.getByLabelText('업무 analysis 2년차 참여율(%)')).toHaveValue('20')
+    expect(screen.getByLabelText('업무 chat 1인당 일 요청 수')).toHaveValue('10')
+    expect(screen.getByLabelText('업무 analysis 요청당 입력 토큰')).toHaveValue('2000')
+    expect(screen.getByLabelText('업무 analysis 요청당 출력 토큰')).toHaveValue('500')
+    expect(screen.getByLabelText('업무 agent 배수')).toHaveValue('1')
+    expect(screen.getByLabelText('업무 agent 월 근무일')).toHaveValue('20')
+  })
+
+  it('직원 수를 바꾸면 바꾼 시나리오를 전달한다', async () => {
+    // Arrange
+    const { last } = await renderTable()
+    const input = screen.getByLabelText('2년차 직원 수')
+
+    // Act
+    await userEvent.clear(input)
+    await userEvent.type(input, '2500')
+
+    // Assert
+    expect(last()?.periods).toEqual([
+      { periodId: 'Y1', employees: '1000' },
+      { periodId: 'Y2', employees: '2500' },
+    ])
+  })
+
+  it('참여율 백분율을 비율로 바꿔 전달한다', async () => {
+    // Arrange
+    const { last } = await renderTable()
+    const input = screen.getByLabelText('업무 chat 1년차 참여율(%)')
+
+    // Act
+    await userEvent.clear(input)
+    await userEvent.type(input, '150')
+
+    // Assert
+    expect(last()?.workloads[0]?.participationRates).toEqual({ Y1: '1.5', Y2: '0.5' })
+  })
+
+  it('수요 가정을 바꾸면 그 업무의 바꾼 항목만 시나리오에 기록한다', async () => {
+    // Arrange
+    const { last } = await renderTable()
+    const input = screen.getByLabelText('업무 chat 1인당 일 요청 수')
+
+    // Act
+    await userEvent.clear(input)
+    await userEvent.type(input, '12')
+
+    // Assert
+    expect(last()?.workloads[0]?.demand).toEqual({ requestsPerUserPerDay: '12' })
+    expect(last()?.workloads[1]?.demand).toBeUndefined()
+  })
+
+  it('기준정보 값과 다른 수요 가정은 사용자 입력으로 표시하고 기준값을 함께 알린다', async () => {
+    // Act
+    await renderTable(
+      [],
+      withWorkload(syntheticScenario(), 'chat', {
+        demand: { requestsPerUserPerDay: '12', multiplier: '1.2' },
+      }),
+    )
+
+    // Assert
+    const input = screen.getByLabelText('업무 chat 1인당 일 요청 수')
+    expect(input).toHaveValue('12')
+    expect(input).toHaveAccessibleDescription('사용자 입력 · 기준값 10')
+    expect(input).toHaveAttribute('data-user-input', 'true')
+    expect(screen.getByLabelText('업무 chat 요청당 입력 토큰')).not.toHaveAccessibleDescription(
+      /사용자 입력/,
+    )
+    expect(
+      screen.queryByRole('button', { name: '업무 chat 요청당 입력 토큰 기준값으로 되돌리기' }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('되돌리기 버튼을 누르면 그 항목만 기준값으로 되돌린다', async () => {
+    // Arrange
+    const { last } = await renderTable(
+      [],
+      withWorkload(syntheticScenario(), 'chat', {
+        demand: { requestsPerUserPerDay: '12', multiplier: '1.2' },
+      }),
+    )
+
+    // Act
+    await userEvent.click(
+      screen.getByRole('button', { name: '업무 chat 1인당 일 요청 수 기준값으로 되돌리기' }),
+    )
+
+    // Assert
+    expect(last()?.workloads[0]?.demand).toEqual({ multiplier: '1.2' })
+    const input = screen.getByLabelText('업무 chat 1인당 일 요청 수')
+    expect(input).toHaveValue('10')
+    expect(input).not.toHaveAccessibleDescription(/사용자 입력/)
+    expect(screen.getByLabelText('업무 chat 배수')).toHaveAccessibleDescription(
+      '사용자 입력 · 기준값 1',
+    )
+  })
+
+  it('기준값과 같은 값을 입력하면 수요 가정 입력에서 뺀다', async () => {
+    // Arrange
+    const { last } = await renderTable(
+      [],
+      withWorkload(syntheticScenario(), 'chat', { demand: { requestsPerUserPerDay: '12' } }),
+    )
+    const input = screen.getByLabelText('업무 chat 1인당 일 요청 수')
+
+    // Act
+    await userEvent.clear(input)
+    await userEvent.type(input, '10')
+
+    // Assert
+    expect(last()?.workloads[0]).not.toHaveProperty('demand')
+  })
+
+  it('입력 오류는 해당 입력에 연결해 표시하고 입력을 오류 상태로 표시한다', async () => {
+    // Act
+    await renderTable([
+      { path: 'workloads.chat.participationRates.Y1', code: 'OUT_OF_RANGE', message: '범위' },
+      { path: 'periods.Y2.employees', code: 'INVALID_DECIMAL', message: '형식' },
+      { path: 'workloads.agent.demand.multiplier', code: 'OUT_OF_RANGE', message: '범위' },
+      {
+        path: 'workloads.agent.demand.workingDaysPerMonth',
+        code: 'OUT_OF_RANGE',
+        message: '범위',
+      },
+    ])
+
+    // Assert
+    const rate = screen.getByLabelText('업무 chat 1년차 참여율(%)')
+    expect(rate).toHaveAttribute('aria-invalid', 'true')
+    expect(rate).toHaveAccessibleDescription('0%~100% 사이로 입력한다')
+    expect(screen.getByLabelText('2년차 직원 수')).toHaveAccessibleDescription('숫자로 입력한다')
+    expect(screen.getByLabelText('1년차 직원 수')).toHaveAttribute('aria-invalid', 'false')
+    expect(screen.getByLabelText('업무 agent 배수')).toHaveAccessibleDescription(
+      '0보다 큰 숫자로 입력한다',
+    )
+    expect(screen.getByLabelText('업무 agent 월 근무일')).toHaveAccessibleDescription(
+      '0~31 사이로 입력한다',
+    )
+  })
+
+  it('입력 항목에 연결할 수 없는 오류는 표 위에 알린다', async () => {
+    // Act
+    await renderTable([{ path: 'selection.agent', code: 'INELIGIBLE_OPTION', message: '조건' }])
+
+    // Assert
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      '업무 agent: 업무 조건을 충족하지 않는 배포 방식을 선택했다',
+    )
+  })
+
+  it('요구 품질 등급을 미설정으로 바꾸면 요구 등급이 없는 시나리오를 전달한다', async () => {
+    // Arrange
+    const { last } = await renderTable()
+
+    // Act
+    await userEvent.selectOptions(
+      screen.getByLabelText('업무 chat 요구 품질 등급'),
+      '품질 조건 미설정(결론 표시 안 함)',
+    )
+
+    // Assert
+    expect(last()?.workloads[0]?.requiredTier).toBeNull()
+  })
+
+  it('데이터 처리 조건과 GPU 단가 조건을 바꾼다', async () => {
+    // Arrange
+    const { last } = await renderTable()
+
+    // Act
+    await userEvent.selectOptions(
+      screen.getByLabelText('업무 analysis 데이터 처리 조건'),
+      '자체 관리 환경 필요',
+    )
+    await userEvent.selectOptions(screen.getByLabelText('GPU 단가 조건'), '온디맨드')
+
+    // Assert
+    expect(last()?.workloads[1]?.dataRequirement).toBe('self_managed_only')
+    expect(last()?.pricingCondition).toBe('on_demand')
+  })
+
+  it('요구 품질 등급이 기준정보와 다르면 기준정보 기본값을 함께 표시한다', async () => {
+    // Act
+    await renderTable([], withWorkload(syntheticScenario(), 'agent', { requiredTier: 'balanced' }))
+
+    // Assert
+    expect(screen.getByLabelText('업무 agent 요구 품질 등급')).toHaveAccessibleDescription(
+      '기준정보 기본값: Flagship',
+    )
+    expect(screen.getByLabelText('업무 chat 요구 품질 등급')).not.toHaveAccessibleDescription(
+      /기준정보/,
+    )
+  })
+
+  it('업무의 월 토큰 수요를 기간별로 함께 보여준다', async () => {
+    // Act
+    await renderTable()
+
+    // Assert
+    expect(screen.getByRole('row', { name: /업무 chat/ })).toHaveTextContent('200M')
+  })
+})

@@ -46,7 +46,51 @@ describe('MixBuilder', () => {
 
     // Assert
     expect(total()).toHaveTextContent('$35.5K')
-    expect(screen.getByRole('form', { name: '시나리오 입력' })).toBeInTheDocument()
+    expect(screen.getByRole('table', { name: '업무 조건과 수요 가정' })).toBeInTheDocument()
+  })
+
+  it('계산 상태, 선택 조합 합계, 조합 표, 계산 조건 순서로 읽는다', async () => {
+    // Act
+    await renderBuilder()
+
+    // Assert
+    const follows = (first: Node, second: Node) =>
+      (first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
+    const status = screen.getByRole('status', { name: '계산 상태' })
+    const summary = screen.getByRole('heading', { name: '선택 조합 합계' })
+    const matrix = screen.getByRole('table', { name: '업무별 배포 방식 조합' })
+    const conditions = screen.getByRole('table', { name: '업무 조건과 수요 가정' })
+    expect(follows(status, summary)).toBe(true)
+    expect(follows(summary, matrix)).toBe(true)
+    expect(follows(matrix, conditions)).toBe(true)
+  })
+
+  it('수요 가정을 바꾸면 합계를 다시 계산한다', async () => {
+    // Arrange
+    await renderBuilder()
+    const input = screen.getByLabelText('업무 chat 1인당 일 요청 수')
+
+    // Act
+    await userEvent.clear(input)
+    await userEvent.type(input, '20')
+
+    // Assert
+    await waitFor(() => expect(total()).toHaveTextContent('$46.3K'))
+  })
+
+  it('열 머리글의 운영 준비 조건 버튼을 누르면 조건을 열고 닫는다', async () => {
+    // Arrange
+    await renderBuilder()
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: 'GPU 임대 운영 준비 조건 보기' }))
+    const dialog = screen.getByRole('dialog', { name: 'GPU 임대 운영 준비 조건' })
+    const text = dialog.textContent
+    await userEvent.click(within(dialog).getByRole('button', { name: '닫기' }))
+
+    // Assert
+    expect(text).toContain('12개월')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
   it('다른 칸을 선택하면 합계를 다시 계산하고 바뀐 시나리오를 알린다', async () => {

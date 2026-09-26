@@ -1,0 +1,191 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: 12px 24px;
+}
+
+.heading {
+  margin: 0;
+  font-size: 15px;
+}
+
+.globals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: start;
+}
+
+.employees {
+  width: 132px;
+}
+
+.field {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.label {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* 표의 열 너비가 입력의 최소 너비를 반영하도록 최소 너비를 0으로 줄이지 않는다. */
+.control {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.input {
+  font: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+}
+
+.input[data-user-input='true'] {
+  border-color: var(--accent);
+  background: var(--accent-weak);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--crit);
+}
+
+.reset {
+  flex: none;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.reset:hover {
+  background: var(--surface-2);
+}
+
+.note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--accent-ink);
+}
+
+.error {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--crit-ink);
+}
+
+.globals .note {
+  color: var(--muted);
+  max-width: 220px;
+}
+
+.alert {
+  border: 1px solid var(--crit);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--crit-ink);
+}
+
+.alert ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+/* 선택 상자는 선택지가 잘리지 않는 고정 너비를 쓰고, 숫자 입력은 최소 너비를 두고 열 너비를 채운다. */
+.table select.input {
+  width: 128px;
+  min-width: 128px;
+}
+
+.table .dataColumn select.input {
+  width: 156px;
+  min-width: 156px;
+}
+
+.table input.input {
+  min-width: 58px;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 5px;
+  border-bottom: 1px solid var(--line);
+}
+
+.table thead th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  vertical-align: bottom;
+}
+
+.table thead .group {
+  text-align: center;
+  color: var(--ink-2);
+  border-bottom-color: var(--line-strong);
+}
+
+.workload {
+  font-weight: 600;
+  white-space: nowrap;
+  padding-top: 10px;
+}
+
+.tokens,
+.table thead .tokensHeader {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tokens {
+  font-family: var(--font-mono);
+  padding-top: 10px;
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

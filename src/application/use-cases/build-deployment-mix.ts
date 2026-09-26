@@ -22,8 +22,10 @@ import type { DeploymentOption } from '@/domain/entities/deployment-option'
 import type { Workload } from '@/domain/entities/workload'
 import { evaluateEligibility } from '@/domain/policies/eligibility'
 import { compareWithBaseline } from '@/domain/services/baseline-comparison'
+import { judgeDominance } from '@/domain/services/dominance'
 import type { MixPeriodResult } from '@/domain/services/mix'
 import { COST_COMPONENTS } from '@/domain/value-objects/cost-boundary'
+import type { CostValue } from '@/domain/value-objects/cost-value'
 
 /**
  * 업무별 조합 화면의 데이터를 만든다. 선택 조합과 기준안의 기간별 합계, 누적 금액, 차이를 계산하고,
@@ -44,9 +46,7 @@ function buildMixView({ model, record }: PreparedScenario): MixViewDto {
   const comparison = compareWithBaseline(selected.cumulative, baseline.cumulative)
   return deepFreeze({
     record,
-    cells: model.workloads.flatMap((workload) =>
-      model.options.map((option) => mixCell(model, selected, workload, option)),
-    ),
+    cells: model.workloads.flatMap((workload) => workloadCells(model, selected, workload)),
     selected: toMixTotalsDto(selected),
     baseline: toMixTotalsDto(baseline),
     difference: toCostValueDto(comparison.difference),
@@ -57,12 +57,48 @@ function buildMixView({ model, record }: PreparedScenario): MixViewDto {
   })
 }
 
+/** 칸의 표시 데이터와 우위 판정에 사용할 선택 시 합계다. 조건을 충족하지 않는 칸은 합계가 없다. */
+interface CellDraft {
+  readonly cell: Omit<MixCellDto, 'dominatedBy' | 'shownWhenDominantOnly'>
+  readonly option: DeploymentOption
+  readonly totalIfSelected?: CostValue
+}
+
+/**
+ * 업무 하나의 칸을 만들고, 선택 시 합계와 품질 등급으로 우위를 판정한다. 선택 시 합계는 공유 GPU의 추가 비용을
+ * 반영하므로 업무 배분 금액보다 판정 기준에 적합하다. 선택 칸과 기준안 칸은 우위를 잃어도 표시한다.
+ */
+function workloadCells(
+  model: ScenarioModel,
+  selected: MixEvaluation,
+  workload: Workload,
+): MixCellDto[] {
+  const drafts = model.options.map((option) => mixCell(model, selected, workload, option))
+  const pinned = [model.input.selection[workload.id], model.input.baselineSelection[workload.id]]
+  const judgments = judgeDominance(
+    drafts.flatMap(({ option, totalIfSelected }) =>
+      totalIfSelected === undefined
+        ? []
+        : [{ optionId: option.id, qualityTier: option.qualityTier, cost: totalIfSelected }],
+    ),
+    new Set(pinned.filter((optionId) => optionId !== undefined)),
+  )
+  return drafts.map(({ cell }) => {
+    const judgment = judgments.find(({ optionId }) => optionId === cell.optionId)
+    return {
+      ...cell,
+      ...(judgment?.dominatedBy === undefined ? {} : { dominatedBy: judgment.dominatedBy }),
+      shownWhenDominantOnly: judgment?.shown ?? false,
+    }
+  })
+}
+
 function mixCell(
   model: ScenarioModel,
   selected: MixEvaluation,
   workload: Workload,
   option: DeploymentOption,
-): MixCellDto {
+): CellDraft {
   const eligibility = evaluateEligibility(workload, option)
   const isSelected = model.input.selection[workload.id] === option.id
   const cell = {
@@ -76,19 +112,25 @@ function mixCell(
     baseline: model.input.baselineSelection[workload.id] === option.id,
   }
   if (!eligibility.eligible) {
-    return cell
+    return { cell, option }
   }
   const candidate = isSelected
     ? selected
     : evaluateMix(model, { ...model.input.selection, [workload.id]: option.id })
   return {
-    ...cell,
-    periods: candidate.result.periods.flatMap((period) => cellPeriods(model, period, workload.id)),
-    cumulative: toCostValueDto(workloadCumulative(candidate.result, workload.id)),
-    totalIfSelected: toCostValueDto(candidate.cumulative),
-    deltaIfSelected: toCostValueDto(
-      compareWithBaseline(candidate.cumulative, selected.cumulative).difference,
-    ),
+    cell: {
+      ...cell,
+      periods: candidate.result.periods.flatMap((period) =>
+        cellPeriods(model, period, workload.id),
+      ),
+      cumulative: toCostValueDto(workloadCumulative(candidate.result, workload.id)),
+      totalIfSelected: toCostValueDto(candidate.cumulative),
+      deltaIfSelected: toCostValueDto(
+        compareWithBaseline(candidate.cumulative, selected.cumulative).difference,
+      ),
+    },
+    option,
+    totalIfSelected: candidate.cumulative,
   }
 }
 

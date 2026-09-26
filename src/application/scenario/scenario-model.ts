@@ -16,13 +16,16 @@ import type {
 import {
   createApiOption,
   createGpuOption,
+  READINESS_FIELDS,
   type DeploymentOption,
   type GpuPurchase,
   type GpuRental,
+  type OperationalReadiness,
   type RentalPricingCondition,
 } from '@/domain/entities/deployment-option'
 import {
   createWorkload,
+  type DemandProfileField,
   type Workload,
   type WorkloadDemandProfile,
 } from '@/domain/entities/workload'
@@ -118,7 +121,7 @@ export function buildScenarioModel(
       input.workloads.find(({ workloadId }) => workloadId === template.id),
       `workloads.${template.id}`,
     )
-    const profile = profileOf(template, adjustment)
+    const profile = profileOf(template, entry, adjustment)
     const workload = createWorkload({
       id: template.id,
       name: template.name,
@@ -175,24 +178,32 @@ export function buildScenarioModel(
   return Object.freeze(model)
 }
 
+/**
+ * 업무 수요 가정이다. 시나리오에서 바꾼 항목은 입력값을, 나머지는 기준정보 값을 사용한다.
+ * 민감도 분석의 토큰 가정은 입력값보다 우선한다.
+ */
 function profileOf(
   template: WorkloadTemplate,
+  entry: ScenarioWorkloadInput,
   adjustment: AssumptionAdjustment | undefined,
 ): WorkloadDemandProfile {
-  const profile = template.demandProfile
+  const valueOf = (field: DemandProfileField) => {
+    const entered = entry.demand?.[field]
+    return entered === undefined ? template.demandProfile[field].value : Decimal.parse(entered)
+  }
   const tokens =
     adjustment?.kind === 'workload_tokens' && adjustment.workloadId === template.id
       ? adjustment
       : {
-          inputTokensPerRequest: profile.inputTokensPerRequest.value,
-          outputTokensPerRequest: profile.outputTokensPerRequest.value,
+          inputTokensPerRequest: valueOf('inputTokensPerRequest'),
+          outputTokensPerRequest: valueOf('outputTokensPerRequest'),
         }
   return Object.freeze({
-    requestsPerUserPerDay: profile.requestsPerUserPerDay.value,
+    requestsPerUserPerDay: valueOf('requestsPerUserPerDay'),
     inputTokensPerRequest: tokens.inputTokensPerRequest,
     outputTokensPerRequest: tokens.outputTokensPerRequest,
-    multiplier: profile.multiplier.value,
-    workingDaysPerMonth: profile.workingDaysPerMonth.value,
+    multiplier: valueOf('multiplier'),
+    workingDaysPerMonth: valueOf('workingDaysPerMonth'),
   })
 }
 
@@ -305,6 +316,7 @@ function optionOf(
       sourceRef,
     })),
     bundledComponents: template.bundledComponents,
+    readiness: readinessOf(template),
   }
   if (template.kind === 'api') {
     const { inputPerMillion, outputPerMillion, sourceRef } = template.pricing
@@ -328,6 +340,26 @@ function optionOf(
     },
     acquisition: acquisitionOf(template, pricingCondition),
   })
+}
+
+/** 기준정보의 운영 준비 조건 중 값이 있는 항목만 계산용 대안에 넘긴다. 값이 없는 항목은 미확인이다. */
+function readinessOf(template: DeploymentOptionTemplate): OperationalReadiness {
+  return Object.fromEntries(
+    READINESS_FIELDS.flatMap((field) => {
+      const item = template.readiness?.[field]
+      return item?.value === undefined
+        ? []
+        : [
+            [
+              field,
+              {
+                value: item.value,
+                ...(item.sourceRef === undefined ? {} : { sourceRef: item.sourceRef }),
+              },
+            ],
+          ]
+    }),
+  )
 }
 
 /** 임대 대안은 시나리오의 단가 조건에 해당하는 단가만 사용한다. 단가가 없으면 단가를 비워 둔다. */

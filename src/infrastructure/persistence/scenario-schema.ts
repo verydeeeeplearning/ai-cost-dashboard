@@ -5,7 +5,7 @@ import {
   type ScenarioInput,
 } from '@/application/dtos/scenario-input'
 import { RENTAL_PRICING_CONDITIONS, THROUGHPUT_SOURCES } from '@/domain/entities/deployment-option'
-import { DATA_REQUIREMENTS } from '@/domain/entities/workload'
+import { DATA_REQUIREMENTS, type DemandProfileField } from '@/domain/entities/workload'
 import { QUALITY_TIERS } from '@/domain/value-objects/quality-tier'
 
 // 저장소와 공유 링크에서 읽은 시나리오 입력의 구조 스키마다. 수치 형식과 범위는 유스케이스가 필드 경로와 함께 검사한다.
@@ -19,6 +19,14 @@ const text = z.string().max(200)
 /** 10진 문자열이다. 형식과 범위는 유스케이스가 검사하고, 여기서는 길이만 제한한다. */
 const decimalText = z.string().max(MAX_DECIMAL_TEXT_LENGTH)
 const idMap = z.record(identifier, identifier)
+const demandText = decimalText.optional()
+const demandSchema = z.strictObject({
+  requestsPerUserPerDay: demandText,
+  inputTokensPerRequest: demandText,
+  outputTokensPerRequest: demandText,
+  multiplier: demandText,
+  workingDaysPerMonth: demandText,
+} satisfies Record<DemandProfileField, typeof demandText>)
 const currencyCode = z.string().regex(/^[A-Z]{3}$/, '통화 코드 형식이 아니다')
 
 const budgetSchema = z.discriminatedUnion('mode', [
@@ -42,6 +50,7 @@ const scenarioFields = {
         requiredTier: z.enum(QUALITY_TIERS).nullable(),
         dataRequirement: z.enum(DATA_REQUIREMENTS),
         participationRates: z.record(identifier, decimalText),
+        demand: demandSchema.optional(),
       }),
     )
     .max(100),

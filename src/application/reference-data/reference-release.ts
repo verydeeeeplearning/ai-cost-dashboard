@@ -3,6 +3,7 @@ import type {
   DataEnvironment,
   GpuBillingUnit,
   GpuHosting,
+  ReadinessField,
   RecurringCost,
   RentalPricingCondition,
   ThroughputSource,
@@ -49,6 +50,16 @@ export interface WorkloadTemplate {
   readonly participationRates: Readonly<Record<string, SourcedValue<Decimal>>>
 }
 
+/** 운영 준비 조건 값 하나다. 값이 없으면 미확인이며, note에 미확인 사유를 기록한다. */
+export interface ReadinessTemplateValue {
+  readonly value?: Decimal
+  readonly sourceRef?: string
+  readonly note?: string
+}
+
+/** 대안의 운영 준비 조건이다. 지정하지 않은 항목은 미확인이다. */
+export type ReadinessTemplate = Readonly<Partial<Record<ReadinessField, ReadinessTemplateValue>>>
+
 /** 반복 비용과 그 원본 위치다. note에는 워크북 값을 옮길 때 단순화한 내용을 기록한다. */
 export type RecurringCostTemplate = RecurringCost & { readonly note?: string }
 
@@ -61,6 +72,8 @@ interface OptionTemplateBase {
   readonly dataEnvironment: DataEnvironment
   readonly recurringCosts: readonly RecurringCostTemplate[]
   readonly bundledComponents: readonly CostComponent[]
+  /** 운영 준비 조건이다. GPU 임대 대안의 약정 기간은 단가 조건으로 정하므로 값을 두지 않는다. */
+  readonly readiness?: ReadinessTemplate
 }
 
 export interface ApiOptionTemplate extends OptionTemplateBase {

@@ -5,7 +5,7 @@ import {
   parseDecimal,
   validateScenarioFields,
 } from '@/application/scenario/scenario-validation'
-import { syntheticRelease, syntheticScenario } from '../../../support/application'
+import { syntheticRelease, syntheticScenario, withWorkload } from '../../../support/application'
 import { d } from '../../../support/values'
 
 /** 타입이 허용하지 않는 값을 넣은 입력이다. 저장소나 공유 링크에서 읽은 입력을 흉내 낸다. */
@@ -190,5 +190,46 @@ describe('decimalIssues', () => {
   it('형식이 잘못된 문자열은 값이 없다', () => {
     expect(parseDecimal('1,000')).toBeUndefined()
     expect(parseDecimal('1000')?.toString()).toBe('1000')
+  })
+})
+
+describe('validateScenarioFields 수요 가정', () => {
+  it.each<[string, Record<string, string>, [string, string][]]>([
+    [
+      '올바른 값',
+      {
+        requestsPerUserPerDay: '12',
+        inputTokensPerRequest: '0',
+        outputTokensPerRequest: '900',
+        multiplier: '1.2',
+        workingDaysPerMonth: '21',
+      },
+      [],
+    ],
+    [
+      '음수 요청 수',
+      { requestsPerUserPerDay: '-1' },
+      [['workloads.chat.demand.requestsPerUserPerDay', 'OUT_OF_RANGE']],
+    ],
+    ['0 배수', { multiplier: '0' }, [['workloads.chat.demand.multiplier', 'OUT_OF_RANGE']]],
+    [
+      '월 근무일 31일 초과',
+      { workingDaysPerMonth: '32' },
+      [['workloads.chat.demand.workingDaysPerMonth', 'OUT_OF_RANGE']],
+    ],
+    [
+      '형식이 잘못된 토큰 수',
+      { inputTokensPerRequest: '1천' },
+      [['workloads.chat.demand.inputTokensPerRequest', 'INVALID_DECIMAL']],
+    ],
+    ['정의되지 않은 항목', { tokens: '1' }, [['workloads.chat.demand.tokens', 'UNKNOWN_FIELD']]],
+  ])('%s', (_label, demand, expected) => {
+    // Arrange
+    const input = unchecked(
+      withWorkload(syntheticScenario(), 'chat', unchecked({ demand }) as never),
+    )
+
+    // Act & Assert
+    expect(issuesOf(input)).toEqual(expected)
   })
 })

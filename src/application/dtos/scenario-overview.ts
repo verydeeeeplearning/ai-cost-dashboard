@@ -6,10 +6,17 @@ import type {
 } from '@/application/dtos/common'
 import type {
   DataRequirement,
+  DemandProfileField,
   QualityTier,
   RentalPricingCondition,
   ThroughputSource,
 } from '@/application/dtos/scenario-input'
+import type { ReadinessField } from '@/domain/entities/deployment-option'
+
+export type { ReadinessField }
+
+// 화면이 운영 준비 조건 항목을 나열할 때 사용한다. 화면은 Domain 계층을 직접 가져오지 않는다.
+export { READINESS_FIELDS } from '@/domain/entities/deployment-option'
 
 export interface WorkloadDemandDto {
   readonly periodId: string
@@ -22,6 +29,16 @@ export interface WorkloadDemandDto {
   readonly evidence: EvidenceDto
 }
 
+/** 업무 수요 가정 하나다. value는 계산에 사용한 값이고, defaultValue는 기준정보 값이다. */
+export interface DemandAssumptionDto {
+  readonly value: string
+  readonly defaultValue: string
+  /** 기준정보 값의 원본 위치다. */
+  readonly sourceRef?: string
+  /** 기준정보 값과 다른 값을 입력했으면 true다. */
+  readonly userInput: boolean
+}
+
 export interface WorkloadOverviewDto {
   readonly workloadId: string
   readonly name: string
@@ -30,8 +47,23 @@ export interface WorkloadOverviewDto {
   readonly requiredTier: QualityTier | null
   readonly defaultRequiredTier: QualityTier
   readonly dataRequirement: DataRequirement
+  /** 1인당 요청 수, 요청당 토큰, 배수, 월 근무일 가정이다. */
+  readonly demandProfile: Readonly<Record<DemandProfileField, DemandAssumptionDto>>
   readonly demand: readonly WorkloadDemandDto[]
 }
+
+/**
+ * 운영 준비 조건 항목 하나다. 값이 없으면 미확인(unknown)이고, note에 미확인 사유나 값의 설명을 기록한다.
+ * 미확인 항목의 sourceRef는 값 대신 참고할 수 있는 관련 자료의 원본 위치다.
+ */
+export type ReadinessDto =
+  | {
+      readonly status: 'known'
+      readonly value: string
+      readonly sourceRef?: string
+      readonly note?: string
+    }
+  | { readonly status: 'unknown'; readonly sourceRef?: string; readonly note?: string }
 
 export interface OptionOverviewDto {
   readonly optionId: string
@@ -48,6 +80,8 @@ export interface OptionOverviewDto {
   /** 선택한 단가 조건의 단가가 있으면 true다. */
   readonly priced: boolean
   readonly boundary: Readonly<Record<string, 'calculated' | 'bundled' | 'excluded'>>
+  /** 필요 인력(FTE), 도입 기간(주), 약정 기간(개월)이다. */
+  readonly readiness: Readonly<Record<ReadinessField, ReadinessDto>>
 }
 
 export interface ThroughputDto {

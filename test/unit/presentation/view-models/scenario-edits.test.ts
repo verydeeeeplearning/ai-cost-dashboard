@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
-import { withScenarioField } from '@/presentation/view-models/scenario-edits'
-import { syntheticScenario } from '../../../support/application'
+import { withDemandValue, withScenarioField } from '@/presentation/view-models/scenario-edits'
+import { syntheticScenario, withWorkload } from '../../../support/application'
 
 describe('withScenarioField', () => {
   it('값을 지정하면 그 항목만 바꾼 새 시나리오를 만들고 원래 시나리오는 그대로 둔다', () => {
@@ -50,5 +50,35 @@ describe('withScenarioField', () => {
     // Assert
     expect(withValue.throughput).toEqual(throughput)
     expect(cleared).not.toHaveProperty('throughput')
+  })
+})
+
+describe('withDemandValue', () => {
+  it('업무 하나의 수요 가정 항목을 바꾸고 다른 업무와 원래 시나리오는 그대로 둔다', () => {
+    // Arrange
+    const scenario = syntheticScenario()
+
+    // Act
+    const next = withDemandValue(scenario, 'chat', 'requestsPerUserPerDay', '12')
+
+    // Assert
+    expect(next.workloads[0]?.demand).toEqual({ requestsPerUserPerDay: '12' })
+    expect(next.workloads[1]).toBe(scenario.workloads[1])
+    expect(scenario.workloads[0]).not.toHaveProperty('demand')
+  })
+
+  it('값을 비우면 그 항목만 빼고, 남은 항목이 없으면 수요 가정 입력을 뺀다', () => {
+    // Arrange
+    const scenario = withWorkload(syntheticScenario(), 'chat', {
+      demand: { requestsPerUserPerDay: '12', multiplier: '1.2' },
+    })
+
+    // Act
+    const partly = withDemandValue(scenario, 'chat', 'requestsPerUserPerDay', undefined)
+    const cleared = withDemandValue(partly, 'chat', 'multiplier', undefined)
+
+    // Assert
+    expect(partly.workloads[0]?.demand).toEqual({ multiplier: '1.2' })
+    expect(cleared.workloads[0]).not.toHaveProperty('demand')
   })
 })

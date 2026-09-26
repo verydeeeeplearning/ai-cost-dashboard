@@ -1,26 +1,34 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+import type { MixCellDto } from '@/application/dtos/mix-view'
 import { MixMatrix } from '@/presentation/components/mix-matrix'
 import { syntheticRelease, syntheticScenario, withWorkload } from '../../../support/application'
 import { mixFixture } from '../../../support/presentation'
 import { d } from '../../../support/values'
 
-async function renderMatrix(fixture?: Awaited<ReturnType<typeof mixFixture>>) {
+type Fixture = Awaited<ReturnType<typeof mixFixture>>
+
+async function renderMatrix(
+  fixture?: Fixture,
+  changeCell: (cell: MixCellDto) => MixCellDto = (cell) => cell,
+) {
   const { overview, view } = fixture ?? (await mixFixture())
   const onSelect = vi.fn()
   const onShowEvidence = vi.fn()
+  const onShowConditions = vi.fn()
   render(
     <MixMatrix
       workloads={overview.workloads}
       options={overview.options}
-      cells={view.cells}
+      cells={view.cells.map(changeCell)}
       comparability={view.comparability}
       onSelect={onSelect}
       onShowEvidence={onShowEvidence}
+      onShowConditions={onShowConditions}
     />,
   )
-  return { onSelect, onShowEvidence }
+  return { onSelect, onShowEvidence, onShowConditions }
 }
 
 /** 칸 선택 버튼이다. 이름은 '업무 · 배포 방식: 금액' 형식이다. */
@@ -29,15 +37,21 @@ const cellButton = (label: string) =>
     name: new RegExp(`^${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}:`),
   })
 
+const queryCellButton = (label: string) =>
+  screen.queryByRole('button', {
+    name: new RegExp(`^${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}:`),
+  })
+
+const table = () => screen.getByRole('table', { name: '업무별 배포 방식 조합' })
+
 describe('MixMatrix', () => {
   it('업무를 행으로, 배포 방식을 열로 배치한다', async () => {
     // Act
     await renderMatrix()
 
     // Assert
-    const table = screen.getByRole('table', { name: '업무별 배포 방식 조합' })
     expect(
-      within(table)
+      within(table())
         .getAllByRole('columnheader')
         .map((cell) => cell.textContent),
     ).toEqual([
@@ -48,10 +62,10 @@ describe('MixMatrix', () => {
       expect.stringContaining('GPU 임대'),
       expect.stringContaining('GPU 인스턴스'),
     ])
-    expect(within(table).getAllByRole('rowheader')).toHaveLength(3)
+    expect(within(table()).getAllByRole('rowheader')).toHaveLength(3)
   })
 
-  it('조건을 충족하지 않는 칸은 사유를 표시하고 선택할 수 없다', async () => {
+  it('조건을 충족하지 않는 칸은 사유 한 줄만 표시하고 선택할 수 없다', async () => {
     // Arrange
     const { onSelect } = await renderMatrix()
     const blocked = cellButton('업무 agent · GPU 임대')
@@ -61,8 +75,9 @@ describe('MixMatrix', () => {
 
     // Assert
     expect(blocked).toBeDisabled()
-    expect(blocked).toHaveTextContent('조건 불충족')
     expect(blocked).toHaveTextContent('모델 등급 부족(Balanced)')
+    expect(blocked).not.toHaveTextContent('조건 불충족')
+    expect(blocked).toHaveAccessibleName(/조건 불충족/)
     expect(onSelect).not.toHaveBeenCalled()
   })
 
@@ -96,15 +111,37 @@ describe('MixMatrix', () => {
     ])
   })
 
-  it('칸에는 누적 금액과 그 칸을 선택했을 때의 합계 변화를 표시한다', async () => {
+  it('칸에는 금액, 모델 한 줄, 그 칸을 선택했을 때의 합계 변화를 표시한다', async () => {
     // Act
     await renderMatrix()
 
     // Assert
     const cell = cellButton('업무 chat · GPU 임대')
     expect(cell).toHaveTextContent('$14K')
+    expect(cell).toHaveTextContent('배분값')
+    expect(cell).toHaveTextContent('open-balanced')
     expect(cell).toHaveTextContent('선택 시 -$10.8K')
-    expect(cell).toHaveTextContent('공유 비용 배분값')
+  })
+
+  it('모델이 여럿이면 첫 모델과 나머지 개수를 한 줄로 표시하고 전체 목록은 제목으로 제공한다', async () => {
+    // Arrange
+    const base = syntheticRelease()
+    const release = syntheticRelease({
+      options: base.options.map((option) =>
+        option.id === 'api-flagship'
+          ? { ...option, model: 'Llama 4 Maverick, Nemotron 3 Ultra, Mistral Medium 3.5' }
+          : option,
+      ),
+    })
+
+    // Act
+    await renderMatrix(await mixFixture(syntheticScenario(), release))
+
+    // Assert
+    const model = within(cellButton('업무 agent · API api-flagship')).getByText(
+      'Llama 4 Maverick 외 2개',
+    )
+    expect(model).toHaveAttribute('title', 'Llama 4 Maverick, Nemotron 3 Ultra, Mistral Medium 3.5')
   })
 
   it('단가가 없는 칸은 $0이 아니라 미산정으로 표시한다', async () => {
@@ -117,17 +154,88 @@ describe('MixMatrix', () => {
     expect(cell).not.toHaveTextContent('$0')
   })
 
-  it('근거 버튼은 칸의 업무와 배포 방식을 전달한다', async () => {
+  it('근거 버튼은 칸 안에 있고 칸의 업무와 배포 방식을 전달한다', async () => {
     // Arrange
     const { onShowEvidence } = await renderMatrix()
+    const slot = cellButton('업무 chat · API api-basic').closest('td')
 
     // Act
     await userEvent.click(
-      screen.getByRole('button', { name: '업무 chat · API api-basic 금액 근거 보기' }),
+      within(slot as HTMLElement).getByRole('button', {
+        name: '업무 chat · API api-basic 금액 근거 보기',
+      }),
     )
 
     // Assert
     expect(onShowEvidence).toHaveBeenCalledWith('chat', 'api-basic')
+  })
+
+  it('기본으로 우위 대안만 표시하고, 우위를 잃은 칸은 더 나은 대안만 알린다', async () => {
+    // Arrange
+    await renderMatrix()
+    const toggle = screen.getByRole('checkbox', { name: '우위 대안만 표시' })
+
+    // Act
+    const hiddenBefore = queryCellButton('업무 chat · API api-balanced')
+    await userEvent.click(toggle)
+
+    // Assert
+    expect(hiddenBefore).toBeNull()
+    expect(toggle).not.toBeChecked()
+    expect(cellButton('업무 chat · API api-balanced')).toBeEnabled()
+    await userEvent.click(toggle)
+    const slot = within(table())
+      .getAllByRole('row')
+      .find((row) => row.textContent?.includes('업무 chat'))
+    expect(slot).toHaveTextContent('우위 아님')
+    expect(slot).toHaveTextContent('더 나은 대안: GPU 임대')
+  })
+
+  it('모든 칸이 우위를 잃은 대안은 열을 숨기고 숨긴 개수를 알린다', async () => {
+    // Arrange
+    await renderMatrix(undefined, (cell) =>
+      cell.optionId === 'gpu-instance'
+        ? { ...cell, dominatedBy: 'gpu-rental', shownWhenDominantOnly: false }
+        : cell,
+    )
+
+    // Act
+    const headersBefore = within(table())
+      .getAllByRole('columnheader')
+      .map((cell) => cell.textContent)
+    await userEvent.click(screen.getByRole('checkbox', { name: '우위 대안만 표시' }))
+
+    // Assert
+    expect(headersBefore.some((text) => text?.includes('GPU 인스턴스'))).toBe(false)
+    expect(
+      within(table())
+        .getAllByRole('columnheader')
+        .some((cell) => cell.textContent?.includes('GPU 인스턴스')),
+    ).toBe(true)
+  })
+
+  it('숨긴 대안이 있으면 개수를 알린다', async () => {
+    // Act
+    await renderMatrix(undefined, (cell) =>
+      cell.optionId === 'gpu-instance'
+        ? { ...cell, dominatedBy: 'gpu-rental', shownWhenDominantOnly: false }
+        : cell,
+    )
+
+    // Assert
+    expect(screen.getByText('우위를 잃은 대안 1개를 숨겼다')).toBeInTheDocument()
+    expect(screen.getByText('(GPU 인스턴스)')).toBeInTheDocument()
+  })
+
+  it('열 머리글에서 대안의 운영 준비 조건을 연다', async () => {
+    // Arrange
+    const { onShowConditions } = await renderMatrix()
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: 'GPU 임대 운영 준비 조건 보기' }))
+
+    // Assert
+    expect(onShowConditions).toHaveBeenCalledWith('gpu-rental')
   })
 
   it('품질 조건을 설정하지 않은 업무는 조건 미설정으로 표시한다', async () => {

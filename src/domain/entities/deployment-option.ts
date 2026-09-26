@@ -86,6 +86,41 @@ export const RENTAL_PRICING_CONDITIONS = Object.freeze([
 export type RentalPricingCondition = (typeof RENTAL_PRICING_CONDITIONS)[number]
 
 export const GPU_BILLING_UNITS = Object.freeze(['gpu_hour', 'gpu_month'] as const)
+
+/** 임대 단가 조건별 최소 약정 기간(개월)이다. 온디맨드는 약정이 없다. */
+const COMMITMENT_MONTHS: Readonly<Record<RentalPricingCondition, number>> = Object.freeze({
+  on_demand: 0,
+  reserved_1_month: 1,
+  reserved_1_year: 12,
+  reserved_3_year: 36,
+})
+
+/** 임대 단가 조건이 요구하는 최소 약정 기간(개월)이다. */
+export function commitmentMonthsOf(condition: RentalPricingCondition): Decimal {
+  return Decimal.fromInteger(COMMITMENT_MONTHS[condition])
+}
+
+/** 운영 준비 조건의 항목이다. 필요 인력(FTE), 도입 기간(주), 약정 기간(개월)이다. */
+export const READINESS_FIELDS = Object.freeze([
+  'staffFte',
+  'leadTimeWeeks',
+  'commitmentMonths',
+] as const)
+export type ReadinessField = (typeof READINESS_FIELDS)[number]
+
+/** 운영 준비 조건 값 하나와 원본 위치다. */
+export interface ReadinessValue {
+  readonly value: Decimal
+  readonly sourceRef?: string
+}
+
+/** 도입과 운영에 필요한 조건이다. 확인하지 못한 항목은 비워 두고 미확인으로 표시한다. */
+export type OperationalReadiness = Readonly<Partial<Record<ReadinessField, ReadinessValue>>>
+
+/** 운영 준비 조건 항목의 상태다. 값이 없으면 미확인(unknown)이다. */
+export type ReadinessStatus =
+  | { readonly status: 'known'; readonly value: Decimal; readonly sourceRef?: string }
+  | { readonly status: 'unknown' }
 export type GpuBillingUnit = (typeof GPU_BILLING_UNITS)[number]
 
 /**
@@ -118,6 +153,8 @@ interface DeploymentOptionBase {
   readonly recurringCosts: readonly RecurringCost[]
   /** 다른 단가에 이미 포함되어 별도로 산정하지 않는 비용 요소다. */
   readonly bundledComponents: readonly CostComponent[]
+  /** 운영 준비 조건이다. 없으면 모든 항목이 미확인이다. */
+  readonly readiness?: OperationalReadiness
 }
 
 export interface ApiDeploymentOption extends DeploymentOptionBase {
@@ -155,6 +192,12 @@ export function createGpuOption(props: GpuOptionProps): GpuDeploymentOption {
   requireOneOf(props.hosting, GPU_HOSTINGS, 'hosting')
   validateGpuCapacity(props.capacity)
   validateAcquisition(props.acquisition)
+  if (props.acquisition.kind === 'rental' && props.readiness?.commitmentMonths !== undefined) {
+    throw new InvalidInputError(
+      'readiness.commitmentMonths',
+      '임대 대안의 약정 기간은 단가 조건으로 정한다.',
+    )
+  }
   const { throughput } = props.capacity
   const option: GpuDeploymentOption = {
     ...props,
@@ -167,6 +210,40 @@ export function createGpuOption(props: GpuOptionProps): GpuDeploymentOption {
     acquisition: Object.freeze({ ...props.acquisition }),
   }
   return Object.freeze(option)
+}
+
+/**
+ * 운영 준비 조건의 항목별 상태다. GPU 임대 대안의 약정 기간은 단가 조건으로 정하고 단가의 원본 위치를 기록한다.
+ * 값이 없는 항목은 미확인이다.
+ */
+export function readinessOf(
+  option: DeploymentOption,
+): Readonly<Record<ReadinessField, ReadinessStatus>> {
+  const readiness = option.readiness ?? {}
+  const { acquisition } = option.kind === 'gpu' ? option : { acquisition: undefined }
+  const commitment: ReadinessValue | undefined =
+    acquisition?.kind === 'rental'
+      ? {
+          value: commitmentMonthsOf(acquisition.pricingCondition),
+          ...(acquisition.sourceRef === undefined ? {} : { sourceRef: acquisition.sourceRef }),
+        }
+      : readiness.commitmentMonths
+  return Object.freeze({
+    staffFte: statusOf(readiness.staffFte),
+    leadTimeWeeks: statusOf(readiness.leadTimeWeeks),
+    commitmentMonths: statusOf(commitment),
+  })
+}
+
+function statusOf(value: ReadinessValue | undefined): ReadinessStatus {
+  if (value === undefined) {
+    return Object.freeze({ status: 'unknown' })
+  }
+  return Object.freeze({
+    status: 'known',
+    value: value.value,
+    ...(value.sourceRef === undefined ? {} : { sourceRef: value.sourceRef }),
+  })
 }
 
 /**
@@ -215,7 +292,10 @@ function validateAcquisition(acquisition: GpuRental | GpuPurchase): void {
   }
 }
 
-type FrozenBase = Pick<DeploymentOptionBase, 'qualityTier' | 'recurringCosts' | 'bundledComponents'>
+type FrozenBase = Pick<
+  DeploymentOptionBase,
+  'qualityTier' | 'recurringCosts' | 'bundledComponents' | 'readiness'
+>
 
 function validateBase(
   props: DeploymentOptionBase,
@@ -230,11 +310,36 @@ function validateBase(
   }
   validateRecurringCosts(props.recurringCosts, rules.allowsGpuBasis)
   validateBundledComponents(props.bundledComponents, props.recurringCosts)
+  const { readiness } = props
+  if (readiness !== undefined) {
+    validateReadiness(readiness)
+  }
   return {
     qualityTier,
     recurringCosts: Object.freeze(props.recurringCosts.map((item) => Object.freeze({ ...item }))),
     bundledComponents: Object.freeze([...props.bundledComponents]),
+    ...(readiness === undefined ? {} : { readiness: freezeReadiness(readiness) }),
   }
+}
+
+function validateReadiness(readiness: OperationalReadiness): void {
+  for (const field of READINESS_FIELDS) {
+    const item = readiness[field]
+    if (item !== undefined) {
+      requireNonNegative(item.value, `readiness.${field}`)
+    }
+  }
+}
+
+function freezeReadiness(readiness: OperationalReadiness): OperationalReadiness {
+  return Object.freeze(
+    Object.fromEntries(
+      READINESS_FIELDS.flatMap((field) => {
+        const item = readiness[field]
+        return item === undefined ? [] : [[field, Object.freeze({ ...item })]]
+      }),
+    ),
+  )
 }
 
 function validateRecurringCosts(items: readonly RecurringCost[], allowsGpuBasis: boolean): void {

@@ -1,3 +1,6 @@
+'use client'
+
+import { useId, useState } from 'react'
 import type { CostValueDto } from '@/application/dtos/common'
 import type { ComparabilityDto, MixCellDto } from '@/application/dtos/mix-view'
 import type { OptionOverviewDto, WorkloadOverviewDto } from '@/application/dtos/scenario-overview'
@@ -12,9 +15,10 @@ import {
   formatDelta,
   formatMoneyFull,
   reasonText,
-  tierLabel,
+  requiredTierText,
   violationText,
 } from '@/presentation/view-models/format'
+import { matrixColumns, modelSummary } from '@/presentation/view-models/mix-matrix'
 import { CostValueCell } from './cost-value-cell'
 import { EvidenceButton } from './evidence-button'
 import styles from './mix-matrix.module.css'
@@ -26,70 +30,129 @@ interface MixMatrixProps {
   readonly comparability: ComparabilityDto
   readonly onSelect: (workloadId: string, optionId: string) => void
   readonly onShowEvidence: (workloadId: string, optionId: string) => void
+  readonly onShowConditions: (optionId: string) => void
 }
 
-const TOP_TIER = 'flagship'
+/**
+ * 업무 열의 너비와 대안 열의 최소 너비다. 대안 열이 좁아져 금액이 줄바꿈되지 않도록 표의 최소 너비를 정하고,
+ * 좁은 화면에서는 표를 가로로 스크롤한다.
+ */
+const WORKLOAD_COLUMN_WIDTH = 136
+const MIN_OPTION_COLUMN_WIDTH = 118
 
 /**
- * 업무별 배포 방식 조합 표(시안 C)다. 업무마다 칸 하나를 선택하고, 조건을 충족하지 않는 칸은
- * 사유와 함께 비활성화한다. 칸 금액은 그 칸을 선택했을 때 업무에 배분되는 누적 금액이다.
+ * 업무별 배포 방식 조합 표(시안 C)다. 업무마다 칸 하나를 선택하고, 조건을 충족하지 않는 칸은 사유와 함께
+ * 비활성화한다. 칸 금액은 그 칸을 선택했을 때 업무에 배분되는 누적 금액이다. 기본으로 우위 대안만 표시하고,
+ * 우위를 잃은 칸은 금액 대신 더 나은 대안을 알린다.
  */
 export function MixMatrix(props: MixMatrixProps) {
   const { workloads, options, cells } = props
+  const toggleId = useId()
+  const [dominantOnly, setDominantOnly] = useState(true)
+  const columns = matrixColumns(options, cells, dominantOnly)
   const missingByOption = missingComponentsByOption(props.comparability)
+  const nameOf = (optionId: string) =>
+    options.find((option) => option.optionId === optionId)?.name ?? optionId
   return (
-    <div className={styles.wrap}>
-      <table className={styles.table}>
-        <caption className={styles.caption}>{COPY.matrix.caption}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{COPY.matrix.workloadHeader}</th>
-            {options.map((option) => (
-              <th scope="col" key={option.optionId}>
-                <span className={styles.optionName}>{option.name}</span>
-                {option.kind === 'gpu' ? (
-                  <span className={styles.optionMeta}>{gpuPricingText(option)}</span>
-                ) : null}
-              </th>
+    <div className={styles.matrix}>
+      <div className={styles.toolbar}>
+        <label htmlFor={toggleId} className={styles.toggle}>
+          <input
+            id={toggleId}
+            type="checkbox"
+            checked={dominantOnly}
+            aria-describedby={`${toggleId}-hint`}
+            onChange={(event) => setDominantOnly(event.target.checked)}
+          />
+          {COPY.matrix.dominantOnly}
+        </label>
+        <p id={`${toggleId}-hint`} className={styles.hint}>
+          {COPY.matrix.dominantHint}
+        </p>
+        {columns.hiddenDominated.length === 0 && columns.hiddenBlocked.length === 0 ? null : (
+          <p className={styles.hidden} role="status">
+            <HiddenOptions options={columns.hiddenDominated} text={COPY.matrix.hiddenDominated} />
+            <HiddenOptions options={columns.hiddenBlocked} text={COPY.matrix.hiddenBlocked} />
+          </p>
+        )}
+      </div>
+      <div className={styles.wrap}>
+        <table
+          className={styles.table}
+          style={{
+            minWidth: WORKLOAD_COLUMN_WIDTH + columns.visible.length * MIN_OPTION_COLUMN_WIDTH,
+          }}
+        >
+          <caption className={styles.srOnly}>{COPY.matrix.caption}</caption>
+          <colgroup>
+            <col style={{ width: WORKLOAD_COLUMN_WIDTH }} />
+            {columns.visible.map((option) => (
+              <col key={option.optionId} />
             ))}
-          </tr>
-        </thead>
-        <tbody>
-          {workloads.map((workload) => (
-            <tr key={workload.workloadId}>
-              <th scope="row" className={styles.workload}>
-                <span className={styles.workloadName}>{workload.name}</span>
-                <span className={styles.chips}>
-                  <span className={styles.chip}>{requirementLabel(workload)}</span>
-                  <span className={styles.chip}>
-                    {DATA_REQUIREMENT_LABELS[workload.dataRequirement] ?? workload.dataRequirement}
+          </colgroup>
+          <thead>
+            <tr>
+              <th scope="col">{COPY.matrix.workloadHeader}</th>
+              {columns.visible.map((option) => (
+                <th scope="col" key={option.optionId} className={styles.optionHeader}>
+                  <span className={styles.optionName} data-option-name>
+                    {option.name}
                   </span>
-                </span>
-              </th>
-              {options.map((option) => {
-                const cell = cells.find(
-                  (item) =>
-                    item.workloadId === workload.workloadId && item.optionId === option.optionId,
-                )
-                return (
-                  <td key={option.optionId} className={styles.cellSlot}>
-                    {cell === undefined ? null : (
-                      <MatrixCell
-                        cell={cell}
-                        workload={workload}
-                        option={option}
-                        missingComponents={missingByOption.get(option.optionId) ?? []}
-                        onSelect={props.onSelect}
-                        onShowEvidence={props.onShowEvidence}
-                      />
-                    )}
-                  </td>
-                )
-              })}
+                  <span className={styles.optionMeta}>{optionMetaText(option)}</span>
+                  <button
+                    type="button"
+                    className={styles.conditions}
+                    aria-label={COPY.matrix.conditionsLabel(option.name)}
+                    onClick={() => props.onShowConditions(option.optionId)}
+                  >
+                    {COPY.matrix.conditions}
+                  </button>
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {workloads.map((workload) => (
+              <tr key={workload.workloadId}>
+                <th scope="row" className={styles.workload}>
+                  <span className={styles.workloadName}>{workload.name}</span>
+                  <span className={styles.chips}>
+                    <span className={styles.chip}>{requirementLabel(workload)}</span>
+                    <span className={styles.chip}>
+                      {DATA_REQUIREMENT_LABELS[workload.dataRequirement] ??
+                        workload.dataRequirement}
+                    </span>
+                  </span>
+                </th>
+                {columns.visible.map((option) => {
+                  const cell = cells.find(
+                    (item) =>
+                      item.workloadId === workload.workloadId && item.optionId === option.optionId,
+                  )
+                  return (
+                    <td key={option.optionId} className={styles.cellSlot}>
+                      {cell === undefined ? null : (
+                        <MatrixCell
+                          cell={cell}
+                          workload={workload}
+                          option={option}
+                          dominantOnly={dominantOnly}
+                          betterOption={
+                            cell.dominatedBy === undefined ? undefined : nameOf(cell.dominatedBy)
+                          }
+                          missingComponents={missingByOption.get(option.optionId) ?? []}
+                          onSelect={props.onSelect}
+                          onShowEvidence={props.onShowEvidence}
+                        />
+                      )}
+                    </td>
+                  )
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </div>
   )
 }
@@ -98,33 +161,50 @@ interface MatrixCellProps {
   readonly cell: MixCellDto
   readonly workload: WorkloadOverviewDto
   readonly option: OptionOverviewDto
+  readonly dominantOnly: boolean
+  /** 이 칸보다 우위인 대안의 이름이다. */
+  readonly betterOption: string | undefined
   readonly missingComponents: readonly string[]
   readonly onSelect: MixMatrixProps['onSelect']
   readonly onShowEvidence: MixMatrixProps['onShowEvidence']
 }
 
-function MatrixCell({ cell, workload, option, missingComponents, ...handlers }: MatrixCellProps) {
+function MatrixCell({
+  cell,
+  workload,
+  option,
+  dominantOnly,
+  betterOption,
+  missingComponents,
+  ...handlers
+}: MatrixCellProps) {
   const label = COPY.matrix.cellLabel(workload.name, option.name)
   if (!cell.eligible || cell.cumulative === undefined) {
-    const reasons = cell.violations.map(violationText)
+    const reasons = cell.violations.map(violationText).join(', ')
     return (
       <button
         type="button"
         className={styles.cell}
         disabled
-        aria-label={`${label}: ${COPY.matrix.blocked}, ${reasons.join(', ')}`}
+        aria-label={`${label}: ${COPY.matrix.blocked}, ${reasons}`}
       >
-        <span className={styles.sub}>{COPY.matrix.blocked}</span>
-        {reasons.map((reason) => (
-          <span key={reason} className={styles.why}>
-            {reason}
-          </span>
-        ))}
+        <span className={styles.why}>{reasons}</span>
       </button>
+    )
+  }
+  if (dominantOnly && !cell.shownWhenDominantOnly) {
+    return (
+      <div className={styles.dominated}>
+        <span className={styles.dominatedTitle}>{COPY.matrix.notDominant}</span>
+        {betterOption === undefined ? null : (
+          <span className={styles.sub}>{COPY.matrix.betterOption(betterOption)}</span>
+        )}
+      </div>
     )
   }
   const delta = cell.deltaIfSelected
   const spoken = [costText(cell.cumulative), ...(cell.baseline ? [COPY.matrix.baseline] : [])]
+  const model = modelSummary(option.model)
   return (
     <div className={styles.cellGroup}>
       <button
@@ -134,22 +214,15 @@ function MatrixCell({ cell, workload, option, missingComponents, ...handlers }: 
         aria-label={`${label}: ${spoken.join(', ')}`}
         onClick={() => handlers.onSelect(cell.workloadId, cell.optionId)}
       >
-        <CostValueCell cost={cell.cumulative} />
-        {option.kind === 'gpu' ? (
-          <span className={styles.sub}>{COPY.matrix.sharedAllocation}</span>
-        ) : (
-          <span className={styles.model} title={option.model}>
-            {option.model}
-          </span>
+        <span className={styles.amount}>
+          <CostValueCell cost={cell.cumulative} />
+        </span>
+        <span className={styles.model} title={model.full} data-model-line>
+          {model.text}
+        </span>
+        {betterOption === undefined ? null : (
+          <span className={styles.better}>{COPY.matrix.betterOption(betterOption)}</span>
         )}
-        {cell.selected ? (
-          <span className={styles.sub}>{COPY.matrix.selected}</span>
-        ) : delta?.status === 'calculated' ? (
-          <span className={styles.sub}>
-            {COPY.matrix.deltaIfSelected(formatDelta(delta.value))}
-          </span>
-        ) : null}
-        {cell.baseline ? <span className={styles.tag}>{COPY.matrix.baseline}</span> : null}
         {missingComponents.length === 0 ? null : (
           <span className={styles.warning}>
             <span aria-hidden="true">▲ </span>
@@ -158,6 +231,19 @@ function MatrixCell({ cell, workload, option, missingComponents, ...handlers }: 
             )}
           </span>
         )}
+        <span className={styles.status}>
+          {cell.selected ? (
+            <span className={styles.selected}>{COPY.matrix.selected}</span>
+          ) : delta?.status === 'calculated' ? (
+            <span>{COPY.matrix.deltaIfSelected(formatDelta(delta.value))}</span>
+          ) : null}
+          {cell.baseline ? <span className={styles.tag}>{COPY.matrix.baseline}</span> : null}
+          {option.kind === 'gpu' && cell.cumulative.status === 'calculated' ? (
+            <span className={styles.allocation} title={COPY.matrix.sharedAllocationHint}>
+              {COPY.matrix.sharedAllocation}
+            </span>
+          ) : null}
+        </span>
       </button>
       <EvidenceButton
         label={COPY.matrix.evidenceLabel(workload.name, option.name)}
@@ -168,6 +254,24 @@ function MatrixCell({ cell, workload, option, missingComponents, ...handlers }: 
   )
 }
 
+/** 숨긴 대안의 개수와 이름이다. 숨긴 대안이 없으면 표시하지 않는다. */
+function HiddenOptions({
+  options,
+  text,
+}: {
+  readonly options: readonly OptionOverviewDto[]
+  readonly text: (count: number) => string
+}) {
+  return options.length === 0 ? null : (
+    <span className={styles.hiddenGroup}>
+      <span>{text(options.length)}</span>
+      <span className={styles.hiddenNames}>
+        {COPY.matrix.hiddenNames(options.map((option) => option.name).join(', '))}
+      </span>
+    </span>
+  )
+}
+
 /** 화면 낭독용 금액 문구다. 미산정과 적용 불가는 상태와 사유를 읽는다. */
 function costText(cost: CostValueDto): string {
   return cost.status === 'calculated'
@@ -175,8 +279,11 @@ function costText(cost: CostValueDto): string {
     : `${costStatusLabel(cost.status)}(${reasonText(cost)})`
 }
 
-/** GPU 대안에 적용한 단가 조건이다. 모든 GPU 임대 대안은 같은 단가 조건을 사용한다. */
-function gpuPricingText(option: OptionOverviewDto): string {
+/** 열 제목 아래에 표시하는 대안 유형이다. GPU 대안은 적용한 단가 조건을 함께 표시한다. */
+function optionMetaText(option: OptionOverviewDto): string {
+  if (option.kind === 'api') {
+    return COPY.matrix.optionKind.api
+  }
   const condition = option.pricingCondition
   const pricing =
     condition === undefined || condition === 'purchase'
@@ -190,7 +297,7 @@ function requirementLabel(workload: WorkloadOverviewDto): string {
   if (tier === null) {
     return COPY.matrix.tierUnset
   }
-  return tier === TOP_TIER ? tierLabel(tier) : COPY.matrix.tierAtLeast(tierLabel(tier))
+  return requiredTierText(tier)
 }
 
 function missingComponentsByOption(comparability: ComparabilityDto): Map<string, string[]> {

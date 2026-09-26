@@ -3,11 +3,13 @@ import type { ReferenceDataRepository } from '@/application/ports/reference-data
 import type {
   AssumptionAdjustment,
   DeploymentOptionTemplate,
+  ReadinessTemplate,
   RecurringCostTemplate,
   ReferenceRelease,
   ReleaseSummary,
   SourcedValue,
 } from '@/application/reference-data/reference-release'
+import { READINESS_FIELDS } from '@/domain/entities/deployment-option'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { meetsQualityTier } from '@/domain/value-objects/quality-tier'
 import { releaseDocumentSchema, type ReleaseDocument } from './schema'
@@ -166,7 +168,7 @@ function workloadIssues(
           issue(
             `${base}.demandProfile.workingDaysPerMonth.value`,
             'OUT_OF_RANGE',
-            '월 사용일은 31일 이하여야 한다',
+            '월 근무일은 31일 이하여야 한다',
           ),
         ]
       : []),
@@ -196,7 +198,26 @@ function gpuSizingIssues(document: Document): FieldIssue[] {
 
 function optionIssues(option: OptionDocument, index: number): FieldIssue[] {
   const base = `deploymentOptions.${index}`
-  return [...recurringCostIssues(option, base), ...priceRuleIssues(option, base)]
+  return [
+    ...recurringCostIssues(option, base),
+    ...priceRuleIssues(option, base),
+    ...readinessIssues(option, base),
+  ]
+}
+
+/** 임대 대안의 약정 기간은 시나리오의 단가 조건으로 정하므로 기준정보에 지정할 수 없다. */
+function readinessIssues(option: OptionDocument, base: string): FieldIssue[] {
+  return option.kind === 'gpu' &&
+    option.acquisition.kind === 'rental' &&
+    option.readiness?.commitmentMonths !== undefined
+    ? [
+        issue(
+          `${base}.readiness.commitmentMonths`,
+          'DERIVED_FIELD',
+          '임대 대안의 약정 기간은 단가 조건으로 정하므로 지정할 수 없다',
+        ),
+      ]
+    : []
 }
 
 /**
@@ -544,6 +565,7 @@ function toOptionTemplate(option: OptionDocument): DeploymentOptionTemplate {
     dataEnvironment: option.dataEnvironment,
     recurringCosts: freezeAll(option.recurringCosts.map(toRecurringCost)),
     bundledComponents: Object.freeze([...option.bundledComponents]),
+    readiness: toReadiness(option.readiness),
   }
   if (option.kind === 'api') {
     return {
@@ -579,6 +601,29 @@ function toOptionTemplate(option: OptionDocument): DeploymentOptionTemplate {
           })
         : Object.freeze({ kind: 'purchase', ...toPrice(acquisition) }),
   }
+}
+
+/** 지정한 운영 준비 조건 항목만 보관한다. 지정하지 않은 항목은 미확인이다. */
+function toReadiness(readiness: OptionDocument['readiness']): ReadinessTemplate {
+  return Object.freeze(
+    Object.fromEntries(
+      READINESS_FIELDS.flatMap((field) => {
+        const item = readiness?.[field]
+        return item === undefined
+          ? []
+          : [
+              [
+                field,
+                Object.freeze({
+                  ...optionalDecimal('value', item.value),
+                  ...optional('sourceRef', item.sourceRef),
+                  ...optional('note', item.note),
+                }),
+              ],
+            ]
+      }),
+    ),
+  )
 }
 
 function toPrice(price: PriceDocument & { readonly note?: string | undefined }) {

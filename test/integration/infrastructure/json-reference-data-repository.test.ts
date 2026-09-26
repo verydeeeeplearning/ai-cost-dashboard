@@ -391,3 +391,67 @@ describe('JsonReferenceDataRepository', () => {
     ).toThrow(ApplicationError)
   })
 })
+
+describe('parseReferenceRelease 운영 준비 조건', () => {
+  it('운영 준비 조건의 값과 워크북 셀 위치를 보관하고, 값이 없는 항목은 미확인 사유만 보관한다', () => {
+    // Act
+    const release = parseReferenceRelease(workbookRelease)
+
+    // Assert
+    const api = release.options.find((option) => option.id === 'open-api-basic')
+    expect(api?.readiness?.commitmentMonths?.value?.toString()).toBe('0')
+    expect(api?.readiness?.commitmentMonths?.sourceRef).toMatch(/^Infra TCO!/)
+    expect(api?.readiness?.staffFte?.value).toBeUndefined()
+    expect(api?.readiness?.staffFte?.note).toBeTruthy()
+    const gpu = release.options.find((option) => option.id === 'neocloud-a100')
+    expect(gpu?.readiness?.staffFte?.sourceRef).toBe('Infra TCO!U72:X72')
+    expect(gpu?.readiness?.commitmentMonths?.value).toBeUndefined()
+    expect(
+      release.options.every((option) => option.readiness?.leadTimeWeeks?.value === undefined),
+    ).toBe(true)
+  })
+
+  it('운영 준비 조건을 지정하지 않은 대안은 모든 항목이 미확인이다', () => {
+    // Act
+    const release = parseReferenceRelease(
+      releaseWith((document) =>
+        Reflect.deleteProperty(at(document, 'deploymentOptions', 0), 'readiness'),
+      ),
+    )
+
+    // Assert
+    expect(release.options[0]?.readiness).toEqual({})
+  })
+
+  it('운영 준비 조건 값은 0 이상의 10진 문자열이어야 한다', () => {
+    // Act
+    const issues = issuesOf(() =>
+      parseReferenceRelease(
+        releaseWith((document) => {
+          at(document, 'deploymentOptions', 0).readiness = { staffFte: { value: '-1' } }
+        }),
+      ),
+    )
+
+    // Assert
+    expect(issues.map((issue) => issue.path)).toEqual([
+      'deploymentOptions.0.readiness.staffFte.value',
+    ])
+  })
+
+  it('임대 대안의 약정 기간은 단가 조건으로 정하므로 값을 지정하면 오류다', () => {
+    // Act
+    const issues = issuesOf(() =>
+      parseReferenceRelease(
+        releaseWith((document) => {
+          at(document, 'deploymentOptions', 7).readiness = { commitmentMonths: { value: '12' } }
+        }),
+      ),
+    )
+
+    // Assert
+    expect(issues.map((issue) => issue.path)).toEqual([
+      'deploymentOptions.7.readiness.commitmentMonths',
+    ])
+  })
+})

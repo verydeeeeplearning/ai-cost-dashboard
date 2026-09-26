@@ -8,11 +8,13 @@ import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
 import { COPY } from '@/presentation/copy'
 import { periodRangeLabel } from '@/presentation/view-models/format'
 import { totalsEvidence, type TotalsTarget } from '@/presentation/view-models/totals-evidence'
+import { ConditionTable } from './condition-table'
+import { Panel } from './dashboard-grid'
 import { EvidenceDrawer } from './evidence-drawer'
 import styles from './mix-builder.module.css'
 import { MixMatrix } from './mix-matrix'
 import { MixSummary } from './mix-summary'
-import { ScenarioPanel } from './scenario-panel'
+import { OptionConditionsDrawer } from './option-conditions-drawer'
 
 /** 조합 화면이 사용하는 유스케이스다. 화면은 계산 엔진을 직접 호출하지 않는다. */
 export interface MixServices {
@@ -44,14 +46,16 @@ interface EvidenceTarget {
 }
 
 /**
- * 업무별 배포 방식 조합 화면(시안 C)이다. 입력이 바뀌면 유스케이스로 다시 계산하고, 계산이 끝나기 전이나
- * 입력 오류가 있을 때는 이전 결과를 이전 입력 기준이라고 표시한다. 이전 금액을 새 결과처럼 보여주지 않는다.
+ * 업무별 배포 방식 조합 화면(시안 C)이다. 넓은 화면에서는 조합 표와 계산 조건을 왼쪽에, 선택 조합 합계를 오른쪽에
+ * 고정해 표시한다. 입력이 바뀌면 유스케이스로 다시 계산하고, 계산이 끝나기 전이나 입력 오류가 있을 때는 이전 결과를
+ * 이전 입력 기준이라고 표시한다. 이전 금액을 새 결과처럼 보여주지 않는다.
  */
 export function MixBuilder({ initialScenario, services, onScenarioChange }: MixBuilderProps) {
   const [scenario, setScenario] = useState(initialScenario)
   const [calculated, setCalculated] = useState<Calculated>()
   const [outcome, setOutcome] = useState<Outcome>()
   const [evidenceTarget, setEvidenceTarget] = useState<EvidenceTarget | TotalsTarget>()
+  const [conditionsOptionId, setConditionsOptionId] = useState<string>()
 
   useEffect(() => {
     let cancelled = false
@@ -82,6 +86,7 @@ export function MixBuilder({ initialScenario, services, onScenarioChange }: MixB
   }, [scenario, onScenarioChange])
 
   const closeEvidence = useCallback(() => setEvidenceTarget(undefined), [])
+  const closeConditions = useCallback(() => setConditionsOptionId(undefined), [])
   const error = outcome?.scenario === scenario ? outcome.error : undefined
   const calculating = outcome?.scenario !== scenario
 
@@ -97,48 +102,66 @@ export function MixBuilder({ initialScenario, services, onScenarioChange }: MixB
   const stale = calculated.scenario !== scenario
   const statusText =
     error !== undefined ? COPY.mixPage.invalid : calculating ? COPY.mixPage.calculating : ''
+  const conditionsOption = overview.options.find((option) => option.optionId === conditionsOptionId)
   return (
-    <div className={styles.layout}>
-      <aside className={styles.panel}>
-        <ScenarioPanel
-          scenario={scenario}
-          overview={overview}
-          issues={error?.issues ?? []}
-          onChange={setScenario}
-        />
-      </aside>
-      <div
-        className={styles.results}
-        data-testid="mix-results"
-        data-stale={stale}
-        aria-busy={calculating}
+    <div className={styles.screen}>
+      <p
+        role="status"
+        aria-label={COPY.mixPage.status}
+        className={statusText === '' ? styles.statusIdle : styles.statusText}
       >
-        <p role="status" aria-label={COPY.mixPage.status} className={styles.status}>
-          {statusText}
+        {statusText}
+      </p>
+      {error !== undefined && error.code !== 'INVALID_SCENARIO' ? (
+        <p role="alert" className={styles.failure}>
+          {COPY.mixPage.failed(error.code, error.message)}
         </p>
-        {error !== undefined && error.code !== 'INVALID_SCENARIO' ? (
-          <p role="alert">{COPY.mixPage.failed(error.code, error.message)}</p>
-        ) : null}
-        <MixMatrix
-          workloads={overview.workloads}
-          options={overview.options}
-          cells={view.cells}
-          comparability={view.comparability}
-          onSelect={(workloadId, optionId) =>
-            setScenario({
-              ...scenario,
-              selection: { ...scenario.selection, [workloadId]: optionId },
-            })
-          }
-          onShowEvidence={(workloadId, optionId) => setEvidenceTarget({ workloadId, optionId })}
-        />
-        <MixSummary
-          view={view}
-          options={overview.options}
-          workloads={overview.workloads}
-          periods={overview.periods}
-          onShowEvidence={setEvidenceTarget}
-        />
+      ) : null}
+      <div className={styles.layout}>
+        <aside className={styles.summary} data-stale={stale} aria-busy={calculating}>
+          <div className={styles.sticky}>
+            <Panel>
+              <MixSummary
+                view={view}
+                options={overview.options}
+                workloads={overview.workloads}
+                periods={overview.periods}
+                onShowEvidence={setEvidenceTarget}
+              />
+            </Panel>
+          </div>
+        </aside>
+        <div
+          className={styles.results}
+          data-testid="mix-results"
+          data-stale={stale}
+          aria-busy={calculating}
+        >
+          <Panel>
+            <MixMatrix
+              workloads={overview.workloads}
+              options={overview.options}
+              cells={view.cells}
+              comparability={view.comparability}
+              onSelect={(workloadId, optionId) =>
+                setScenario({
+                  ...scenario,
+                  selection: { ...scenario.selection, [workloadId]: optionId },
+                })
+              }
+              onShowEvidence={(workloadId, optionId) => setEvidenceTarget({ workloadId, optionId })}
+              onShowConditions={setConditionsOptionId}
+            />
+          </Panel>
+        </div>
+        <div className={styles.conditions}>
+          <ConditionTable
+            scenario={scenario}
+            overview={overview}
+            issues={error?.issues ?? []}
+            onChange={setScenario}
+          />
+        </div>
       </div>
       {evidenceTarget === undefined ? null : (
         <EvidenceDrawer
@@ -146,6 +169,9 @@ export function MixBuilder({ initialScenario, services, onScenarioChange }: MixB
           record={view.record}
           onClose={closeEvidence}
         />
+      )}
+      {conditionsOption === undefined ? null : (
+        <OptionConditionsDrawer option={conditionsOption} onClose={closeConditions} />
       )}
     </div>
   )

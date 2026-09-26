@@ -128,6 +128,7 @@ function normalizeScenario(input: ScenarioInput) {
             normalizeDecimal(rate),
           ]),
         ),
+        ...normalizeDemand(workload.demand),
       }))
       .toSorted((left, right) => compareText(left.workloadId, right.workloadId)),
     selection: input.selection,
@@ -141,6 +142,14 @@ function normalizeScenario(input: ScenarioInput) {
           },
     budget: normalizeBudget(input.budget),
   }
+}
+
+/** 수요 가정을 바꾼 항목이 없으면 속성을 만들지 않는다. 기존 시나리오의 실행 ID를 유지하기 위해서다. */
+function normalizeDemand(demand: ScenarioInput['workloads'][number]['demand']) {
+  const entries = Object.entries(demand ?? {}).flatMap(([field, text]) =>
+    text === undefined ? [] : [[field, normalizeDecimal(text)] as const],
+  )
+  return entries.length === 0 ? {} : { demand: Object.fromEntries(entries) }
 }
 
 function normalizeBudget(budget: ScenarioInput['budget']) {

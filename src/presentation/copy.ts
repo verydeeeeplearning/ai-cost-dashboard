@@ -49,6 +49,19 @@ export const DATA_REQUIREMENT_LABELS: Readonly<Record<string, string>> = {
   self_managed_only: '자체 관리 환경 필요',
 }
 
+/** 대안이 데이터를 처리하는 환경이다. */
+export const DATA_ENVIRONMENT_LABELS: Readonly<Record<string, string>> = {
+  provider_managed: '공급업체 환경',
+  self_managed: '자체 관리 환경',
+}
+
+/** 비용 포함 범위의 요소별 상태다. */
+export const BOUNDARY_STATUS_LABELS: Readonly<Record<string, string>> = {
+  calculated: '산정',
+  bundled: '가격에 포함',
+  excluded: '미포함',
+}
+
 export const PRICING_CONDITION_LABELS: Readonly<Record<string, string>> = {
   on_demand: '온디맨드',
   reserved_1_month: '1개월 예약',
@@ -63,7 +76,7 @@ export const FORMULA_LABELS: Readonly<
   'demand.period_tokens': {
     title: '업무 토큰 수요',
     formula:
-      '월 토큰 = 직원 수 × 참여율 × 1인당 일 요청 수 × 배수 × 월 사용일 × 요청당 토큰. 기간 토큰은 월 토큰 × 개월 수다.',
+      '월 토큰 = 직원 수 × 참여율 × 1인당 일 요청 수 × 배수 × 월 근무일 × 요청당 토큰. 기간 토큰은 월 토큰 × 개월 수다.',
   },
   'api.token_cost': {
     title: 'API 토큰 비용',
@@ -106,7 +119,7 @@ export const FORMULA_LABELS: Readonly<
   'unit.cost_per_request': {
     title: '요청 1건당 비용',
     formula:
-      '요청 1건당 비용 = 비용 ÷ 요청 수. 요청 수는 업무마다 사용자 수 × 1인당 일 요청 수 × 배수 × 월 사용일 × 개월 수를 더한 값이다.',
+      '요청 1건당 비용 = 비용 ÷ 요청 수. 요청 수는 업무마다 사용자 수 × 1인당 일 요청 수 × 배수 × 월 근무일 × 개월 수를 더한 값이다.',
   },
   'budget.variance': {
     title: '예산 대비 차이',
@@ -127,7 +140,7 @@ export const EVIDENCE_INPUT_LABELS: Readonly<Record<string, string>> = {
   inputTokensPerRequest: '요청당 입력 토큰',
   outputTokensPerRequest: '요청당 출력 토큰',
   multiplier: '배수',
-  workingDaysPerMonth: '월 사용일',
+  workingDaysPerMonth: '월 근무일',
   months: '개월 수',
   inputTokens: '입력 토큰',
   outputTokens: '출력 토큰',
@@ -219,7 +232,8 @@ export const COPY = {
     caption: '업무별 배포 방식 조합',
     workloadHeader: '업무와 조건',
     blocked: '조건 불충족',
-    sharedAllocation: '공유 비용 배분값',
+    sharedAllocation: '배분값',
+    sharedAllocationHint: '공유 GPU 비용을 업무별 토큰 비중으로 배분한 값이다',
     selected: '선택함',
     baseline: '기준안',
     deltaIfSelected: (delta: string) => `선택 시 ${delta}`,
@@ -230,6 +244,17 @@ export const COPY = {
     missingComponents: (components: string) => `${components} 미포함`,
     optionKind: { api: 'API', gpu: '자체 운영' },
     purchase: '구매',
+    modelSummary: (first: string, rest: number) => `${first} 외 ${rest}개`,
+    dominantOnly: '우위 대안만 표시',
+    dominantHint:
+      '선택 시 합계가 같거나 낮고 품질 등급이 같거나 높은 대안이 있는 칸은 우위를 잃는다. 선택 칸과 기준안 칸은 항상 표시한다.',
+    notDominant: '우위 아님',
+    betterOption: (option: string) => `더 나은 대안: ${option}`,
+    hiddenDominated: (count: number) => `우위를 잃은 대안 ${count}개를 숨겼다`,
+    hiddenBlocked: (count: number) => `조건을 충족하는 업무가 없는 대안 ${count}개를 숨겼다`,
+    hiddenNames: (names: string) => `(${names})`,
+    conditions: '운영 준비 조건',
+    conditionsLabel: (option: string) => `${option} 운영 준비 조건 보기`,
   },
   summary: {
     heading: '선택 조합 합계',
@@ -248,28 +273,70 @@ export const COPY = {
     pricingCondition: 'GPU 단가 조건이 대안마다 다르다',
     demandBasis: '대안마다 수요 기준이 다르다',
   },
-  panel: {
-    label: '시나리오 입력',
-    pricingCondition: 'GPU 단가 조건',
-    pricingHint: '모든 GPU 임대 대안에 같은 단가 조건을 적용한다.',
-    employees: '직원 수',
-    employeesOf: (period: string) => `${period} 직원 수`,
-    workloads: '업무별 조건',
+  conditions: {
+    heading: '계산 조건',
+    caption: '업무 조건과 수요 가정',
+    workloadColumn: '업무',
     requiredTier: '요구 품질 등급',
     dataRequirement: '데이터 처리 조건',
+    participationGroup: '참여율(%)',
     participation: (period: string) => `${period} 참여율(%)`,
+    demandGroup: '수요 가정',
+    demandFields: {
+      requestsPerUserPerDay: '1인당 일 요청 수',
+      inputTokensPerRequest: '요청당 입력 토큰',
+      outputTokensPerRequest: '요청당 출력 토큰',
+      multiplier: '배수',
+      workingDaysPerMonth: '월 근무일',
+    },
+    monthlyTokensGroup: '월 토큰 수요',
+    employeesOf: (period: string) => `${period} 직원 수`,
+    pricingCondition: 'GPU 단가 조건',
+    pricingHint: '모든 GPU 임대 대안에 같은 단가 조건을 적용한다.',
     tierUnset: '품질 조건 미설정(결론 표시 안 함)',
     defaultTier: (tier: string) => `기준정보 기본값: ${tier}`,
+    userInput: '사용자 입력 ·',
+    defaultValue: (value: string) => `기준값 ${value}`,
+    reset: (label: string) => `${label} 기준값으로 되돌리기`,
+    hint: '수요 가정의 기준값은 워크북 값이다. 바꾼 값은 강조해 표시하고, 되돌리기 버튼으로 기준값을 다시 적용할 수 있다.',
     errors: {
       MISSING: '값을 입력한다',
       INVALID_DECIMAL: '숫자로 입력한다',
       TOO_LONG: '입력이 너무 길다',
       participationRange: '0%~100% 사이로 입력한다',
-      employeesRange: '0 이상으로 입력한다',
+      nonNegativeRange: '0 이상으로 입력한다',
+      positiveRange: '0보다 큰 숫자로 입력한다',
+      daysRange: '0~31 사이로 입력한다',
       INELIGIBLE_OPTION: '업무 조건을 충족하지 않는 배포 방식을 선택했다',
       UNKNOWN_OPTION: '기준정보에 없는 배포 방식이다',
     },
     baselinePrefix: '기준안',
+  },
+  readiness: {
+    title: (option: string) => `${option} 운영 준비 조건`,
+    caption: '운영 준비 조건과 비교 범위',
+    itemColumn: '항목',
+    valueColumn: '값',
+    sourceColumn: '원본 위치와 설명',
+    fields: {
+      staffFte: '필요 인력',
+      leadTimeWeeks: '도입 기간',
+      commitmentMonths: '약정 기간',
+    },
+    values: {
+      staffFte: (value: string) => `${value} FTE`,
+      leadTimeWeeks: (value: string) => `${value}주`,
+      commitmentMonths: (value: string) => `${value}개월`,
+    },
+    noCommitment: '약정 없음',
+    unknown: '미확인',
+    related: (sourceRef: string) => `관련 자료 ${sourceRef}`,
+    byPricing: (condition: string) => `단가 조건(${condition})에 따른 약정 기간이다`,
+    model: '모델',
+    environment: '처리 환경',
+    boundary: '비용 포함 범위',
+    boundaryGroup: (status: string, components: string) => `${status}: ${components}`,
+    note: '미확인 항목은 비용 비교에 반영하지 않는다. 도입을 결정하기 전에 공급업체나 운영 조직에 확인해야 한다.',
   },
   evidence: {
     close: '닫기',

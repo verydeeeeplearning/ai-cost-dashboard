@@ -80,6 +80,54 @@ describe('buildScenarioModel', () => {
     expect(demandOf(model, 'chat').result.monthly.input.toString()).toBe('100000000')
   })
 
+  it('업무 수요 가정을 바꾸면 수요에 반영하고 바꾼 항목만 근거에 사용자 입력으로 기록한다', () => {
+    // Act
+    const model = buildScenarioModel(
+      withWorkload(syntheticScenario(), 'chat', {
+        demand: { requestsPerUserPerDay: '20', multiplier: '1.5', workingDaysPerMonth: '20' },
+      }),
+      syntheticRelease(),
+    )
+
+    // Assert
+    const chat = demandOf(model, 'chat')
+    const sources = Object.fromEntries(
+      chat.result.evidence.inputs.map(({ name, sourceRef }) => [name, sourceRef]),
+    )
+    expect(chat.result.monthly.input.toString()).toBe('300000000')
+    expect(sources['requestsPerUserPerDay']).toBe('user-input')
+    expect(sources['multiplier']).toBe('user-input')
+    expect(sources['workingDaysPerMonth']).not.toBe('user-input')
+    expect(sources['inputTokensPerRequest']).not.toBe('user-input')
+    expect(demandOf(model, 'analysis').result.monthly.input.toString()).toBe(
+      demandOf(
+        buildScenarioModel(syntheticScenario(), syntheticRelease()),
+        'analysis',
+      ).result.monthly.input.toString(),
+    )
+  })
+
+  it('민감도 분석의 토큰 가정은 사용자가 바꾼 요청당 토큰보다 우선한다', () => {
+    // Act
+    const model = buildScenarioModel(
+      withWorkload(syntheticScenario(), 'agent', {
+        demand: { inputTokensPerRequest: '1', outputTokensPerRequest: '1' },
+      }),
+      syntheticRelease(),
+      {
+        adjustment: {
+          kind: 'workload_tokens',
+          workloadId: 'agent',
+          inputTokensPerRequest: d('20000'),
+          outputTokensPerRequest: d('5000'),
+        },
+      },
+    )
+
+    // Assert
+    expect(demandOf(model, 'agent').result.monthly.input.toString()).toBe('40000000')
+  })
+
   it('처리량 배수는 시나리오의 측정 처리량에 적용하고 출처를 유지한다', () => {
     // Arrange
     const scenario: ScenarioInput = syntheticScenario({

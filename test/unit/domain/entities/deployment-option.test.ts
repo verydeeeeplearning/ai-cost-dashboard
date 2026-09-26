@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
+  commitmentMonthsOf,
   createApiOption,
   createGpuOption,
+  readinessOf,
   type ApiOptionProps,
   type GpuOptionProps,
 } from '@/domain/entities/deployment-option'
@@ -180,5 +182,98 @@ describe('createGpuOption', () => {
     ],
   ])('%s 값이 규칙에 맞지 않으면 거부한다', (field, overrides) => {
     expectInvalidField(() => createGpuOption(gpuOptionProps(overrides)), field)
+  })
+})
+
+describe('readinessOf', () => {
+  it('운영 준비 조건을 값과 원본 위치로 보관하고, 값이 없는 항목은 미확인이다', () => {
+    // Arrange
+    const option = createApiOption(
+      apiOptionProps({
+        readiness: { commitmentMonths: { value: d('0'), sourceRef: 'Infra TCO!H38' } },
+      }),
+    )
+
+    // Act
+    const readiness = readinessOf(option)
+
+    // Assert
+    expect(readiness).toEqual({
+      staffFte: { status: 'unknown' },
+      leadTimeWeeks: { status: 'unknown' },
+      commitmentMonths: { status: 'known', value: d('0'), sourceRef: 'Infra TCO!H38' },
+    })
+    expect(Object.isFrozen(option.readiness)).toBe(true)
+  })
+
+  it.each(['staffFte', 'leadTimeWeeks', 'commitmentMonths'] as const)(
+    '%s 값이 0보다 작으면 거부한다',
+    (field) => {
+      expectInvalidField(
+        () => createApiOption(apiOptionProps({ readiness: { [field]: { value: d('-1') } } })),
+        `readiness.${field}`,
+      )
+    },
+  )
+
+  it('GPU 임대 대안의 약정 기간은 단가 조건으로 정하고 단가의 원본 위치를 기록한다', () => {
+    // Arrange
+    const option = createGpuOption(
+      gpuOptionProps({
+        acquisition: {
+          kind: 'rental',
+          pricingCondition: 'reserved_3_year',
+          pricePerGpu: d('10'),
+          billingUnit: 'gpu_month',
+          sourceRef: 'Infra TCO!AA36',
+        },
+        readiness: { staffFte: { value: d('2.5') } },
+      }),
+    )
+
+    // Act
+    const readiness = readinessOf(option)
+
+    // Assert
+    expect(readiness.commitmentMonths).toEqual({
+      status: 'known',
+      value: d('36'),
+      sourceRef: 'Infra TCO!AA36',
+    })
+    expect(readiness.staffFte).toEqual({ status: 'known', value: d('2.5') })
+  })
+
+  it.each([
+    ['on_demand', '0'],
+    ['reserved_1_month', '1'],
+    ['reserved_1_year', '12'],
+    ['reserved_3_year', '36'],
+  ] as const)('%s 단가 조건의 약정 기간은 %s개월이다', (pricingCondition, months) => {
+    // Act
+    const value = commitmentMonthsOf(pricingCondition)
+
+    // Assert
+    expect(value.toString()).toBe(months)
+  })
+
+  it('GPU 임대 대안에 약정 기간을 따로 지정하면 단가 조건과 어긋날 수 있으므로 거부한다', () => {
+    expectInvalidField(
+      () =>
+        createGpuOption(gpuOptionProps({ readiness: { commitmentMonths: { value: d('12') } } })),
+      'readiness.commitmentMonths',
+    )
+  })
+
+  it('구매 대안은 약정 기간을 지정하지 않으면 미확인이다', () => {
+    // Arrange
+    const option = createGpuOption(
+      gpuOptionProps({ acquisition: { kind: 'purchase', pricePerGpu: d('20000') } }),
+    )
+
+    // Act
+    const readiness = readinessOf(option)
+
+    // Assert
+    expect(readiness.commitmentMonths).toEqual({ status: 'unknown' })
   })
 })

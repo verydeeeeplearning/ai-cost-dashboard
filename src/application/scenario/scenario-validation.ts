@@ -3,14 +3,20 @@ import {
   MAX_DECIMAL_TEXT_LENGTH,
   SCENARIO_SCHEMA_VERSION,
   type ScenarioInput,
+  type WorkloadDemandInput,
 } from '@/application/dtos/scenario-input'
 import type { FieldIssue } from '@/application/errors'
 import type { ReferenceRelease } from '@/application/reference-data/reference-release'
 import { RENTAL_PRICING_CONDITIONS, THROUGHPUT_SOURCES } from '@/domain/entities/deployment-option'
-import { DATA_REQUIREMENTS } from '@/domain/entities/workload'
+import {
+  DATA_REQUIREMENTS,
+  DEMAND_PROFILE_FIELDS,
+  type DemandProfileField,
+} from '@/domain/entities/workload'
 import { evaluateEligibility } from '@/domain/policies/eligibility'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { QUALITY_TIERS } from '@/domain/value-objects/quality-tier'
+import { MAX_DAYS_PER_MONTH } from '@/domain/value-objects/units'
 import type { ScenarioModel } from './scenario-model'
 
 type SelectionKey = 'selection' | 'baselineSelection'
@@ -166,6 +172,7 @@ function workloadIssues(input: ScenarioInput, release: ReferenceRelease): FieldI
               '기준정보에 없는 기간이다',
             ),
           ),
+        ...demandIssues(entry.demand, base),
       ]
     }),
     ...input.workloads
@@ -174,6 +181,28 @@ function workloadIssues(input: ScenarioInput, release: ReferenceRelease): FieldI
         issue(`workloads.${workloadId}`, 'UNKNOWN_WORKLOAD', '기준정보에 없는 업무다'),
       ),
   ]
+}
+
+/** 수요 가정 항목별 허용 범위다. 배수는 0보다 커야 하고, 월 근무일은 31일을 넘을 수 없다. */
+const DEMAND_RANGES: Readonly<Record<DemandProfileField, Parameters<typeof decimalIssues>[2]>> = {
+  requestsPerUserPerDay: { min: Decimal.ZERO },
+  inputTokensPerRequest: { min: Decimal.ZERO },
+  outputTokensPerRequest: { min: Decimal.ZERO },
+  multiplier: { positive: true },
+  workingDaysPerMonth: { min: Decimal.ZERO, max: MAX_DAYS_PER_MONTH },
+}
+
+function demandIssues(demand: WorkloadDemandInput | undefined, base: string): FieldIssue[] {
+  if (demand === undefined) {
+    return []
+  }
+  return Object.entries(demand).flatMap(([field, text]) => {
+    const path = `${base}.demand.${field}`
+    if (!oneOf(field, DEMAND_PROFILE_FIELDS)) {
+      return [issue(path, 'UNKNOWN_FIELD', '정의되지 않은 수요 가정 항목이다')]
+    }
+    return text === undefined ? [] : decimalIssues(text, path, DEMAND_RANGES[field])
+  })
 }
 
 function throughputIssues(input: ScenarioInput): FieldIssue[] {

@@ -83,6 +83,14 @@ export function tierLabel(tier: string): string {
   return QUALITY_TIER_LABELS[tier] ?? tier
 }
 
+/** 최상위 품질 등급이다. 이 등급을 요구하면 같은 등급만 조건을 충족한다. */
+const TOP_TIER = 'flagship'
+
+/** 요구 품질 등급 문구다. 최상위 등급은 등급 이름만, 나머지 등급은 '이상'을 붙여 표시한다. */
+export function requiredTierText(tier: string): string {
+  return tier === TOP_TIER ? tierLabel(tier) : COPY.matrix.tierAtLeast(tierLabel(tier))
+}
+
 export function periodRangeLabel(periods: readonly { readonly label: string }[]): string {
   const first = periods[0]?.label ?? ''
   const last = periods.at(-1)?.label ?? ''

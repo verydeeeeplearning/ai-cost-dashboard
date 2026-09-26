@@ -64,6 +64,47 @@ test.describe('업무별 배포 방식 조합 화면', () => {
     await expect(dialog).toBeHidden()
   })
 
+  test('수요 가정을 바꾸면 합계를 다시 계산하고 기준값으로 되돌릴 수 있다', async ({ page }) => {
+    await openMix(page)
+    const before = (await page.getByTestId('selected-total').textContent()) ?? ''
+    const requests = page.getByLabel('리서치·의사결정 1인당 일 요청 수', { exact: true })
+
+    await requests.fill('8')
+
+    await expect(requests).toHaveAttribute('data-user-input', 'true')
+    await expect(page.getByTestId('selected-total')).not.toHaveText(before)
+    await page
+      .getByRole('button', { name: '리서치·의사결정 1인당 일 요청 수 기준값으로 되돌리기' })
+      .click()
+    await expect(requests).toHaveValue('4')
+    await expect(page.getByTestId('selected-total')).toHaveText(before)
+  })
+
+  test('열 머리글에서 대안의 운영 준비 조건과 원본 위치를 확인한다', async ({ page }) => {
+    await openMix(page)
+
+    await page.getByRole('button', { name: 'NeoCloud GPU · A100 운영 준비 조건 보기' }).click()
+
+    const dialog = page.getByRole('dialog', { name: 'NeoCloud GPU · A100 운영 준비 조건' })
+    const commitment = dialog.getByRole('row', { name: /^약정 기간/ })
+    await expect(commitment).toContainText('12개월')
+    await expect(commitment).toContainText('Infra TCO!AA51')
+    await expect(dialog.getByRole('row', { name: /^필요 인력/ })).toContainText('미확인')
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+  })
+
+  test('우위 대안만 표시를 끄면 숨긴 대안 열을 다시 표시한다', async ({ page }) => {
+    await openMix(page)
+    const onPremise = page.getByRole('columnheader', { name: /On-premise GPU/ })
+    await expect(page.getByText('우위를 잃은 대안 1개를 숨겼다')).toBeVisible()
+    await expect(onPremise).toHaveCount(0)
+
+    await page.getByRole('checkbox', { name: '우위 대안만 표시' }).uncheck()
+
+    await expect(onPremise).toHaveCount(1)
+  })
+
   test('참여율 입력 범위를 벗어나면 오류를 표시하고 이전 결과임을 알린다', async ({ page }) => {
     await openMix(page)
 

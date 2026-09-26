@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { ApplicationError } from '@/application/errors'
 import type { ShareState } from '@/application/ports/share-state-codec'
 import { UrlShareStateCodec } from '@/infrastructure/persistence/url-share-state-codec'
-import { syntheticScenario } from '../../support/application'
+import { syntheticScenario, withWorkload } from '../../support/application'
 import { captureError } from '../../support/capture-error'
 
 const codec = new UrlShareStateCodec()
@@ -72,6 +72,31 @@ describe('UrlShareStateCodec', () => {
 
     // Act & Assert
     expect(codec.decode(codec.encode(original))).toEqual(original)
+  })
+
+  it('업무별 수요 가정을 포함한 상태를 왕복 복원한다', () => {
+    // Arrange
+    const original = state({
+      scenario: withWorkload(syntheticScenario(), 'chat', {
+        demand: { requestsPerUserPerDay: '12', multiplier: '1.5' },
+      }),
+    })
+
+    // Act & Assert
+    expect(codec.decode(codec.encode(original))).toEqual(original)
+  })
+
+  it('정의되지 않은 수요 가정 항목은 SHARE_STATE_INVALID로 거부한다', () => {
+    // Arrange
+    const invalid = {
+      ...state(),
+      scenario: withWorkload(syntheticScenario(), 'chat', {
+        demand: JSON.parse('{"requestsPerHour":"3"}') as Record<string, string>,
+      }),
+    }
+
+    // Act & Assert
+    expect(errorCodeOf(encodeJson(invalid))).toBe('SHARE_STATE_INVALID')
   })
 
   it('시나리오 버전 1로 만든 공유 링크는 버전 2로 변환해 복원한다', () => {

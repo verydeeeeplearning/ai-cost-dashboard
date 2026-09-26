@@ -1,0 +1,72 @@
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 8px 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.table thead th {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.table tbody th {
+  width: 96px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.unknown {
+  color: var(--warn-ink);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.source {
+  display: grid;
+  gap: 2px;
+  color: var(--ink-2);
+  font-size: 12.5px;
+}
+
+.detail {
+  overflow-wrap: anywhere;
+}
+
+.boundary {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 2px;
+}
+
+.note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}

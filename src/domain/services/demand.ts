@@ -22,7 +22,7 @@ export type DemandField = Exclude<keyof DemandInput, 'sourceRefs'>
 
 export interface DemandResult {
   readonly users: Decimal
-  /** 월 요청 수 = 사용자 수 × 1인당 일 요청 수 × 배수 × 월 사용일이다. */
+  /** 월 요청 수 = 사용자 수 × 1인당 일 요청 수 × 배수 × 월 근무일이다. */
   readonly monthlyRequests: Decimal
   /** 기간 요청 수 = 월 요청 수 × 개월 수다. */
   readonly periodRequests: Decimal
@@ -32,7 +32,7 @@ export interface DemandResult {
 }
 
 /**
- * 월 토큰 = 직원 수 × 참여율 × 일 요청 수 × 배수 × 월 사용일 × 요청당 토큰이다.
+ * 월 토큰 = 직원 수 × 참여율 × 일 요청 수 × 배수 × 월 근무일 × 요청당 토큰이다.
  * 기간 토큰은 월 토큰에 개월 수를 곱한다.
  */
 export function calculateDemand(input: DemandInput): DemandResult {

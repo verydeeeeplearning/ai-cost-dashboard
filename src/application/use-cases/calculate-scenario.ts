@@ -1,6 +1,8 @@
 import type { RentalPricingCondition, ScenarioInput } from '@/application/dtos/scenario-input'
 import type {
+  DemandAssumptionDto,
   OptionOverviewDto,
+  ReadinessDto,
   ScenarioOverviewDto,
   WorkloadOverviewDto,
 } from '@/application/dtos/scenario-overview'
@@ -8,7 +10,10 @@ import type { Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
 import { toEvidenceDto } from '@/application/mappers/domain-dto'
 import { toThroughputDto } from '@/application/mappers/throughput-dto'
-import type { DeploymentOptionTemplate } from '@/application/reference-data/reference-release'
+import type {
+  DeploymentOptionTemplate,
+  WorkloadTemplate,
+} from '@/application/reference-data/reference-release'
 import {
   prepareScenario,
   runUseCase,
@@ -20,7 +25,13 @@ import {
   type ScenarioModel,
   type ScenarioWorkload,
 } from '@/application/scenario/scenario-model'
-import { costBoundaryOf, type DeploymentOption } from '@/domain/entities/deployment-option'
+import {
+  costBoundaryOf,
+  readinessOf,
+  type DeploymentOption,
+  type ReadinessField,
+} from '@/domain/entities/deployment-option'
+import type { DemandProfileField, Workload } from '@/domain/entities/workload'
 import { totalTokens } from '@/domain/value-objects/token-volume'
 
 /** 시나리오 입력을 검사하고 업무별 수요, 대안별 단가 조건, 처리량 가정을 반환한다. */
@@ -69,6 +80,13 @@ function workloadOverview(
     requiredTier,
     defaultRequiredTier: template.requiredTier.value,
     dataRequirement: workload.dataRequirement,
+    demandProfile: {
+      requestsPerUserPerDay: demandAssumption(template, workload, 'requestsPerUserPerDay'),
+      inputTokensPerRequest: demandAssumption(template, workload, 'inputTokensPerRequest'),
+      outputTokensPerRequest: demandAssumption(template, workload, 'outputTokensPerRequest'),
+      multiplier: demandAssumption(template, workload, 'multiplier'),
+      workingDaysPerMonth: demandAssumption(template, workload, 'workingDaysPerMonth'),
+    },
     demand: model.demands
       .filter(({ workloadId }) => workloadId === workload.id)
       .map((demand) => ({
@@ -81,6 +99,22 @@ function workloadOverview(
         monthlyTotalTokens: totalTokens(demand.result.monthly).toString(),
         evidence: toEvidenceDto(demand.result.evidence),
       })),
+  }
+}
+
+/** 계산에 사용한 수요 가정과 기준정보 값을 함께 반환한다. 두 값이 다르면 사용자 입력이다. */
+function demandAssumption(
+  template: WorkloadTemplate,
+  workload: Workload,
+  field: DemandProfileField,
+): DemandAssumptionDto {
+  const reference = template.demandProfile[field]
+  const value = workload.demandProfile[field]
+  return {
+    value: value.toString(),
+    defaultValue: reference.value.toString(),
+    ...(reference.sourceRef === undefined ? {} : { sourceRef: reference.sourceRef }),
+    userInput: !value.equals(reference.value),
   }
 }
 
@@ -98,6 +132,7 @@ function optionOverview(
     dataEnvironment: template.dataEnvironment,
     priced: isPriced(option),
     boundary: costBoundaryOf(option),
+    readiness: readinessOverview(template, option),
   }
   if (template.kind === 'api') {
     return { ...common, kind: 'api', channel: template.channel }
@@ -108,5 +143,36 @@ function optionOverview(
     hosting: template.hosting,
     hardware: template.hardware,
     pricingCondition: template.acquisition.kind === 'rental' ? pricingCondition : 'purchase',
+  }
+}
+
+/**
+ * 운영 준비 조건의 상태는 계산용 대안에서, 설명은 기준정보에서 가져온다. 미확인 항목은 기준정보에 기록한
+ * 관련 자료의 원본 위치를 함께 반환한다.
+ */
+function readinessOverview(
+  template: DeploymentOptionTemplate,
+  option: DeploymentOption,
+): Readonly<Record<ReadinessField, ReadinessDto>> {
+  const statuses = readinessOf(option)
+  const item = (field: ReadinessField): ReadinessDto => {
+    const status = statuses[field]
+    const reference = template.readiness?.[field]
+    const described = reference?.note === undefined ? {} : { note: reference.note }
+    if (status.status === 'unknown') {
+      const related = reference?.sourceRef === undefined ? {} : { sourceRef: reference.sourceRef }
+      return { status: 'unknown', ...related, ...described }
+    }
+    return {
+      status: 'known',
+      value: status.value.toString(),
+      ...(status.sourceRef === undefined ? {} : { sourceRef: status.sourceRef }),
+      ...described,
+    }
+  }
+  return {
+    staffFte: item('staffFte'),
+    leadTimeWeeks: item('leadTimeWeeks'),
+    commitmentMonths: item('commitmentMonths'),
   }
 }

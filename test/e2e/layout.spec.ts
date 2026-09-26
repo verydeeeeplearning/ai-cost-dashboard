@@ -154,3 +154,42 @@ test.describe('요약 화면 배치', () => {
     }
   })
 })
+
+test.describe('조합 화면 배치', () => {
+  test('1920×1080에서 열 제목은 2줄 이하이고, 모델 이름은 잘리지 않으며, 합계 패널이 첫 화면에 보인다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await page.goto('/mix')
+    await expect(page.getByRole('table', { name: '업무별 배포 방식 조합' })).toBeVisible()
+    await expect(page.getByTestId('selected-total')).toBeVisible()
+
+    const layout = await page.evaluate(() => {
+      const names = Array.from(document.querySelectorAll('[data-option-name]')).map((element) => {
+        const style = getComputedStyle(element)
+        return {
+          text: element.textContent,
+          lines: Math.round(element.getBoundingClientRect().height / parseFloat(style.lineHeight)),
+        }
+      })
+      const models = Array.from(document.querySelectorAll('[data-model-line]')).map((element) => ({
+        text: element.textContent,
+        clipped: element.scrollWidth > element.clientWidth,
+      }))
+      const total = document.querySelector('[data-testid="selected-total"]')
+      return {
+        names,
+        models,
+        totalBottom: total?.getBoundingClientRect().bottom ?? NaN,
+      }
+    })
+
+    expect(layout.names.length).toBeGreaterThan(0)
+    for (const name of layout.names) {
+      expect(name.lines, name.text ?? '').toBeLessThanOrEqual(2)
+    }
+    expect(layout.models.length).toBeGreaterThan(0)
+    expect(layout.models.filter((model) => model.clipped)).toEqual([])
+    expect(layout.totalBottom).toBeLessThanOrEqual(1080)
+  })
+})

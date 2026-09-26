@@ -282,7 +282,20 @@
         "note": "워크북 표기는 'OpenAI, Anthropic'이지만 비용은 Claude 단가로만 계산했다"
       },
       "recurringCosts": [],
-      "bundledComponents": ["facility", "maintenance"]
+      "bundledComponents": ["facility", "maintenance"],
+      "readiness": {
+        "staffFte": {
+          "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+        },
+        "leadTimeWeeks": {
+          "note": "워크북에 도입 기간 자료가 없다"
+        },
+        "commitmentMonths": {
+          "value": "0",
+          "sourceRef": "Infra TCO!D37:E37",
+          "note": "토큰 사용량 기준 단가이므로 약정이 없다"
+        }
+      }
     },
     {
       "kind": "api",
@@ -299,7 +312,20 @@
         "note": "워크북 표기는 'OpenAI, Anthropic'이지만 비용은 Claude 단가로만 계산했다"
       },
       "recurringCosts": [],
-      "bundledComponents": ["facility", "maintenance"]
+      "bundledComponents": ["facility", "maintenance"],
+      "readiness": {
+        "staffFte": {
+          "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+        },
+        "leadTimeWeeks": {
+          "note": "워크북에 도입 기간 자료가 없다"
+        },
+        "commitmentMonths": {
+          "value": "0",
+          "sourceRef": "Infra TCO!D38:E38",
+          "note": "토큰 사용량 기준 단가이므로 약정이 없다"
+        }
+      }
     },
     {
       "kind": "api",
@@ -316,7 +342,20 @@
         "note": "워크북 표기는 'OpenAI, Anthropic'이지만 비용은 Claude 단가로만 계산했다"
       },
       "recurringCosts": [],
-      "bundledComponents": ["facility", "maintenance"]
+      "bundledComponents": ["facility", "maintenance"],
+      "readiness": {
+        "staffFte": {
+          "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+        },
+        "leadTimeWeeks": {
+          "note": "워크북에 도입 기간 자료가 없다"
+        },
+        "commitmentMonths": {
+          "value": "0",
+          "sourceRef": "Infra TCO!D39:E39",
+          "note": "토큰 사용량 기준 단가이므로 약정이 없다"
+        }
+      }
     },
     {
       "kind": "api",
@@ -333,7 +372,20 @@
         "note": "Calculation - AI Tokenomics Sum 시트(L34:M34)는 0.07/0.2다"
       },
       "recurringCosts": [],
-      "bundledComponents": ["facility", "maintenance"]
+      "bundledComponents": ["facility", "maintenance"],
+      "readiness": {
+        "staffFte": {
+          "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+        },
+        "leadTimeWeeks": {
+          "note": "워크북에 도입 기간 자료가 없다"
+        },
+        "commitmentMonths": {
+          "value": "0",
+          "sourceRef": "Infra TCO!H37:I37",
+          "note": "토큰 사용량 기준 단가이므로 약정이 없다"
+        }
+      }
     },
     {
       "kind": "api",
@@ -350,7 +402,20 @@
         "note": "Calculation - AI Tokenomics Sum 시트(L35:M35)는 0.25/0.75다"
       },
       "recurringCosts": [],
-      "bundledComponents": ["facility", "maintenance"]
+      "bundledComponents": ["facility", "maintenance"],
+      "readiness": {
+        "staffFte": {
+          "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+        },
+        "leadTimeWeeks": {
+          "note": "워크북에 도입 기간 자료가 없다"
+        },
+        "commitmentMonths": {
+          "value": "0",
+          "sourceRef": "Infra TCO!H38:I38",
+          "note": "토큰 사용량 기준 단가이므로 약정이 없다"
+        }
+      }
     },
     {
       "kind": "api",
@@ -367,7 +432,20 @@
         "note": "Calculation - AI Tokenomics Sum 시트(L36:M36)는 2.25/4다"
       },
       "recurringCosts": [],
-      "bundledComponents": ["facility", "maintenance"]
+      "bundledComponents": ["facility", "maintenance"],
+      "readiness": {
+        "staffFte": {
+          "note": "워크북에 운영 인력 자료가 없다. API 대안은 공급업체가 모델을 운영한다"
+        },
+        "leadTimeWeeks": {
+          "note": "워크북에 도입 기간 자료가 없다"
+        },
+        "commitmentMonths": {
+          "value": "0",
+          "sourceRef": "Infra TCO!H39:I39",
+          "note": "토큰 사용량 기준 단가이므로 약정이 없다"
+        }
+      }
     },
     {
       "kind": "gpu",
@@ -395,7 +473,16 @@
         ]
       },
       "recurringCosts": [],
-      "bundledComponents": ["facility", "maintenance"]
+      "bundledComponents": ["facility", "maintenance"],
+      "readiness": {
+        "staffFte": {
+          "sourceRef": "Infra TCO!U72:X72",
+          "note": "워크북에 인원 수 자료가 없다. 관련 자료는 자체 구축 대안의 인력비다"
+        },
+        "leadTimeWeeks": {
+          "note": "워크북에 도입 기간 자료가 없다"
+        }
+      }
     },
     {
       "kind": "gpu",
@@ -432,7 +519,16 @@
         ]
       },
       "recurringCosts": [],
-      "bundledComponents": ["facility", "maintenance"]
+      "bundledComponents": ["facility", "maintenance"],
+      "readiness": {
+        "staffFte": {
+          "sourceRef": "Infra TCO!U72:X72",
+          "note": "워크북에 인원 수 자료가 없다. 관련 자료는 자체 구축 대안의 인력비다"
+        },
+        "leadTimeWeeks": {
+          "note": "워크북에 도입 기간 자료가 없다"
+        }
+      }
     },
     {
       "kind": "gpu",
@@ -482,7 +578,20 @@
           "note": "1년차는 없고 3년차는 20,000(X73)이다"
         }
       ],
-      "bundledComponents": []
+      "bundledComponents": [],
+      "readiness": {
+        "staffFte": {
+          "sourceRef": "Infra TCO!U72:X72",
+          "note": "워크북에 인원 수 자료가 없고 연간 인력비만 있다"
+        },
+        "leadTimeWeeks": {
+          "note": "워크북에 도입 기간 자료가 없다"
+        },
+        "commitmentMonths": {
+          "sourceRef": "Infra TCO!P76",
+          "note": "워크북은 3년 TCO로 비교하지만 최소 사용 기간 자료는 없다"
+        }
+      }
     }
   ],
   "defaults": {

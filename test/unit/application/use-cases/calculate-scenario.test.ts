@@ -1,13 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { ENGINE_VERSION } from '@/application/engine-version'
 import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
+import type { ReferenceRelease } from '@/application/reference-data/reference-release'
 import {
   FakeHasher,
   FakeReferenceDataRepository,
   releaseWithPurchaseOption,
+  syntheticRelease,
   syntheticScenario,
   withWorkload,
 } from '../../../support/application'
+import { d } from '../../../support/values'
 
 function createUseCase() {
   const referenceData = new FakeReferenceDataRepository()
@@ -17,6 +20,16 @@ function createUseCase() {
 
 async function overviewOf(scenario = syntheticScenario()) {
   const result = await createUseCase().calculate.execute(scenario)
+  if (!result.ok) throw new Error(result.error.message)
+  return result.value
+}
+
+async function overviewWith(release: ReferenceRelease, scenario = syntheticScenario()) {
+  const calculate = new CalculateScenario({
+    referenceData: new FakeReferenceDataRepository(release),
+    hasher: new FakeHasher(),
+  })
+  const result = await calculate.execute(scenario)
   if (!result.ok) throw new Error(result.error.message)
   return result.value
 }
@@ -133,6 +146,82 @@ describe('CalculateScenario', () => {
       software: 'excluded',
       facility: 'bundled',
       maintenance: 'bundled',
+    })
+  })
+
+  it('대안별 운영 준비 조건을 값, 원본 위치, 미확인 사유와 함께 반환한다', async () => {
+    // Arrange
+    const base = syntheticRelease()
+    const release = syntheticRelease({
+      options: base.options.map((option) =>
+        option.id === 'api-basic'
+          ? {
+              ...option,
+              readiness: {
+                staffFte: { value: d('0.5'), sourceRef: 'Ops!F1' },
+                leadTimeWeeks: { note: '도입 기간 자료가 없다' },
+              },
+            }
+          : option,
+      ),
+    })
+
+    // Act
+    const { options } = await overviewWith(release)
+
+    // Assert
+    const byId = Object.fromEntries(options.map((option) => [option.optionId, option]))
+    expect(byId['api-basic']?.readiness).toEqual({
+      staffFte: { status: 'known', value: '0.5', sourceRef: 'Ops!F1' },
+      leadTimeWeeks: { status: 'unknown', note: '도입 기간 자료가 없다' },
+      commitmentMonths: { status: 'unknown' },
+    })
+    expect(byId['gpu-rental']?.readiness.commitmentMonths).toEqual({
+      status: 'known',
+      value: '12',
+      sourceRef: 'Gpu!R1',
+    })
+  })
+
+  it('값이 없는 운영 준비 조건도 관련 자료의 원본 위치를 함께 반환한다', async () => {
+    // Arrange
+    const base = syntheticRelease()
+    const release = syntheticRelease({
+      options: base.options.map((option) =>
+        option.id === 'gpu-rental'
+          ? { ...option, readiness: { staffFte: { sourceRef: 'Ops!P1', note: '인원 수가 없다' } } }
+          : option,
+      ),
+    })
+
+    // Act
+    const { options } = await overviewWith(release)
+
+    // Assert
+    expect(options.find((option) => option.optionId === 'gpu-rental')?.readiness.staffFte).toEqual({
+      status: 'unknown',
+      sourceRef: 'Ops!P1',
+      note: '인원 수가 없다',
+    })
+  })
+
+  it('업무별 수요 가정의 현재 값, 기준값, 원본 위치, 사용자 입력 여부를 반환한다', async () => {
+    // Act
+    const { workloads } = await overviewOf(
+      withWorkload(syntheticScenario(), 'chat', { demand: { requestsPerUserPerDay: '12' } }),
+    )
+
+    // Assert
+    const chat = workloads.find((workload) => workload.workloadId === 'chat')
+    expect(chat?.demandProfile.requestsPerUserPerDay).toEqual({
+      value: '12',
+      defaultValue: '10',
+      userInput: true,
+    })
+    expect(chat?.demandProfile.inputTokensPerRequest).toEqual({
+      value: '1000',
+      defaultValue: '1000',
+      userInput: false,
     })
   })
 

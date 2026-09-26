@@ -31,7 +31,7 @@ describe('calculateDemand', () => {
     expect(result.monthly.output.toString()).toBe('1393920000')
   })
 
-  it('월 요청 수는 사용자 × 일 요청 수 × 배수 × 월 사용일이고, 기간 요청 수는 월 요청 수 × 개월 수다', () => {
+  it('월 요청 수는 사용자 × 일 요청 수 × 배수 × 월 근무일이고, 기간 요청 수는 월 요청 수 × 개월 수다', () => {
     // Act
     const result = calculateDemand({
       employees: d('6000'),

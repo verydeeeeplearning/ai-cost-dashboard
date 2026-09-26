@@ -71,6 +71,35 @@ describe('BuildDeploymentMix', () => {
     })
   })
 
+  it('같은 업무에서 선택 시 합계가 같거나 낮고 품질 등급이 같거나 높은 대안이 있으면 우위를 잃은 칸으로 표시한다', async () => {
+    // Act
+    const view = await mixOf()
+
+    // Assert
+    // chat 업무를 GPU 임대로 옮기면 분석 업무와 GPU를 공유하므로 GPU 비용이 늘지 않는다.
+    expect(cellOf(view, 'chat', 'api-basic')).toMatchObject({
+      dominatedBy: 'gpu-rental',
+      shownWhenDominantOnly: true,
+    })
+    expect(cellOf(view, 'chat', 'api-balanced')).toMatchObject({
+      dominatedBy: 'gpu-rental',
+      shownWhenDominantOnly: false,
+    })
+    expect(cellOf(view, 'chat', 'api-flagship')?.dominatedBy).toBeUndefined()
+    expect(cellOf(view, 'chat', 'gpu-rental')?.dominatedBy).toBeUndefined()
+    expect(cellOf(view, 'chat', 'gpu-instance')).toMatchObject({ shownWhenDominantOnly: true })
+    expect(cellOf(view, 'chat', 'gpu-instance')?.dominatedBy).toBeUndefined()
+    expect(cellOf(view, 'analysis', 'gpu-rental')).toMatchObject({
+      dominatedBy: 'api-balanced',
+      shownWhenDominantOnly: true,
+    })
+    expect(cellOf(view, 'agent', 'api-basic')).toMatchObject({
+      eligible: false,
+      shownWhenDominantOnly: false,
+    })
+    expect(cellOf(view, 'agent', 'api-basic')?.dominatedBy).toBeUndefined()
+  })
+
   it('조건을 충족하지 않는 칸은 금액 없이 차단 사유를 보여준다', async () => {
     // Act
     const cell = cellOf(await mixOf(), 'agent', 'gpu-rental')

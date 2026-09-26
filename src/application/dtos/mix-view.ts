@@ -33,6 +33,13 @@ export interface MixCellDto {
   /** 이 칸을 선택했을 때 조합 전체의 누적 금액과 현재 선택 대비 차이다. */
   readonly totalIfSelected?: CostValueDto
   readonly deltaIfSelected?: CostValueDto
+  /**
+   * 같은 업무에서 선택 시 합계가 같거나 낮고 품질 등급이 같거나 높은 대안이다. 이 칸이 우위를 잃지 않았거나,
+   * 조건을 충족하지 않거나, 금액을 산정하지 못했으면 값이 없다.
+   */
+  readonly dominatedBy?: string
+  /** 우위 대안만 표시할 때 이 칸을 표시하는지 여부다. 선택 칸과 기준안 칸은 항상 표시한다. */
+  readonly shownWhenDominantOnly: boolean
 }
 
 export interface ComponentCostDto {
