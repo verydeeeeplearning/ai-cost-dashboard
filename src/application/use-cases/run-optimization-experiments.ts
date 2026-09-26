@@ -1,5 +1,7 @@
 import type { EvidenceDto } from '@/application/dtos/common'
 import {
+  SOLE_SEAT_WORKLOAD_ALLOCATION,
+  SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA,
   SOLE_WORKLOAD_ALLOCATION,
   SOLE_WORKLOAD_ALLOCATION_FORMULA,
   type CombinedExperimentDto,
@@ -258,10 +260,12 @@ interface Attribution {
 }
 
 /**
- * 토큰이 없는 업무의 금액이다. 상위 모델 비중이 0이면 원래 업무의 토큰이 0이 되어, 계산 엔진은 원래 대안의 공유
- * 비용(고정비)을 토큰 비중으로 배분하지 않고 적용 불가로 둔다. 반면 그 비용은 대안 합계에 남으므로, 업무 금액에서
- * 빼면 업무별 차이의 합이 전체 차이와 달라진다. 따라서 그 업무가 대안을 선택한 유일한 업무이면 대안 비용 전체를
- * 업무 금액으로 사용하고, 여러 업무가 함께 선택했으면 배분할 기준이 없으므로 미산정으로 둔다.
+ * 배분 가중치가 없는 업무의 금액이다. 상위 모델 비중이 0이면 원래 업무의 토큰이 0이 되어, 계산 엔진은 원래 대안의 공유
+ * 비용(고정비)을 토큰 비중으로 배분하지 않고 적용 불가로 처리한다. 또한 좌석형 대안을 선택한 업무의 사용자 수가
+ * 0명이면 좌석형 대안의 비용을 사용자 수 비중으로 배분하지 않는다. 반면 배분하지 않은 비용은 대안 합계에 남으므로,
+ * 업무 금액에서 제외하면 업무별 차이의 합이 전체 차이와 달라진다. 따라서 배분 가중치가 없는 업무가 대안을 선택한
+ * 유일한 업무이면 대안 비용 전체를 업무 금액으로 사용하고, 여러 업무가 함께 선택했으면 배분할 기준이 없으므로 미산정으로
+ * 처리한다.
  */
 function attributionOf(period: MixPeriodResult, entry: MixWorkloadCost): Attribution {
   const option = period.options.find(({ optionId }) => optionId === entry.optionId)
@@ -278,19 +282,38 @@ function attributionOf(period: MixPeriodResult, entry: MixWorkloadCost): Attribu
 }
 
 /**
+ * 배분 산식별로 대안 비용 전체를 업무 금액으로 사용한 규칙의 산식 ID와 배분 기준이다. 토큰 비중 배분은 토큰이 없는
+ * 업무의 규칙을, 좌석형 대안의 사용자 수 비중 배분은 사용자가 없는 업무의 규칙을 기록한다.
+ */
+const SOLE_WORKLOAD_BASES: ReadonlyMap<
+  string,
+  { readonly formulaId: string; readonly basis: string }
+> = new Map([
+  [
+    FORMULA_IDS.sharedAllocation,
+    { formulaId: SOLE_WORKLOAD_ALLOCATION_FORMULA, basis: SOLE_WORKLOAD_ALLOCATION },
+  ],
+  [
+    FORMULA_IDS.sharedUserAllocation,
+    { formulaId: SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA, basis: SOLE_SEAT_WORKLOAD_ALLOCATION },
+  ],
+])
+
+/**
  * 대안 비용 전체를 업무 금액으로 사용했으면 공유 비용 배분 근거의 산식 ID와 배분 기준을 그 규칙으로 바꾼다. 배분
  * 기준이 아닌 가정과 다른 근거는 바꾸지 않는다.
  */
 function soleWorkloadBasis(evidence: EvidenceDto): EvidenceDto {
-  if (evidence.formulaId !== FORMULA_IDS.sharedAllocation) {
+  const rule = SOLE_WORKLOAD_BASES.get(evidence.formulaId)
+  if (rule === undefined) {
     return evidence
   }
   return {
     ...evidence,
-    formulaId: SOLE_WORKLOAD_ALLOCATION_FORMULA,
+    formulaId: rule.formulaId,
     assumptions: [
       ...evidence.assumptions.filter(({ code }) => code !== ASSUMPTION_CODES.allocationBasis),
-      { code: ASSUMPTION_CODES.allocationBasis, value: SOLE_WORKLOAD_ALLOCATION },
+      { code: ASSUMPTION_CODES.allocationBasis, value: rule.basis },
     ],
   }
 }

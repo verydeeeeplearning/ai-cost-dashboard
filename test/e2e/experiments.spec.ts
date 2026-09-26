@@ -223,7 +223,7 @@ test.describe('비용 절감 실험 화면', () => {
 
     // 값 열의 긴 숫자와 단위가 출처 열의 폭을 줄이면, 'TCO!AE3'과 '6'처럼 셀 위치가 중간에서 나뉜다. 시트 이름의
     // 공백('Infra TCO')에서 줄을 바꾸는 것은 허용하므로, 공백이 없는 '시트!셀' 부분만 검사한다. 또한 검사한 부분이
-    // 0개이면 열 제목이나 구조가 바뀌어 검사가 비게 된 것이므로 실패하게 한다.
+    // 0개이면 열 제목이나 구조가 바뀌어 검사 대상이 없어진 것이므로 실패하게 한다.
     const sources = await dialog.evaluate((node) => {
       const result: string[] = []
       let checked = 0
@@ -255,7 +255,7 @@ test.describe('비용 절감 실험 화면', () => {
     expect(sources.broken).toEqual([])
 
     // 값 열은 숫자와 단위 사이에서만 줄을 바꾸므로, 숫자 부분과 단위 부분은 각각 한 줄이다. 또한 검사한 부분이 0개이면
-    // 속성 이름이나 구조가 바뀌어 검사가 비게 된 것이므로 실패하게 한다.
+    // 속성 이름이나 구조가 바뀌어 검사 대상이 없어진 것이므로 실패하게 한다.
     const units = await dialog.evaluate((node) => {
       const parts = Array.from(node.querySelectorAll('td[data-wrap="unit"] > span'))
       return {

@@ -7,6 +7,8 @@ import {
 } from '@/domain/shared/reason-codes'
 import type { EvidenceDto } from '@/application/dtos/common'
 import {
+  SOLE_SEAT_WORKLOAD_ALLOCATION,
+  SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA,
   SOLE_WORKLOAD_ALLOCATION,
   SOLE_WORKLOAD_ALLOCATION_FORMULA,
 } from '@/application/dtos/experiments-view'
@@ -60,15 +62,24 @@ describe('화면 문구', () => {
     expect(copy.FORMULA_LABELS[SOLE_WORKLOAD_ALLOCATION_FORMULA]?.formula).toContain(
       '대안 비용 전체',
     )
+    // 좌석형 대안은 사용자 수 비중으로 배분하므로, 사용자가 없는 업무의 규칙을 별도 산식과 배분 기준으로 표시한다.
+    expect(copy.ASSUMPTION_VALUE_LABELS[SOLE_SEAT_WORKLOAD_ALLOCATION]).toBe(
+      '대안 비용 전체(대안을 선택한 유일한 업무이며 사용자가 없음)',
+    )
+    expect(copy.FORMULA_LABELS[SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA]?.title).toBe('좌석 비용 배분')
+    expect(copy.FORMULA_LABELS[SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA]?.formula).toContain(
+      '사용자 수 비중으로 나누지 않고 대안 비용 전체를 그 업무 금액으로 사용한다',
+    )
   })
 
   it('필요 GPU 수 산식은 근거 창의 처리량 행 이름으로 가동률 환산 관계를 설명한다', () => {
-    expect(copy.FORMULA_LABELS['capacity.gpu_count']?.formula).toContain(
-      'GPU당 월 처리량 = 환산 전 GPU당 월 처리량 × 목표 가동률 ÷ 기준 가동률',
-    )
+    // 근거 창의 행 이름으로 기대 문장을 구성하므로, 행 이름이 바뀌면 산식 설명도 함께 바꿔야 한다.
+    const label = copy.EVIDENCE_INPUT_LABELS
+    const scaling = `${label.throughputPerGpu} = ${label.baseThroughputPerGpu} × ${label.targetUtilization} ÷ ${label.baseUtilization}`
+    expect(copy.FORMULA_LABELS['capacity.gpu_count']?.formula).toContain(scaling)
     // 곡선 경로는 업무마다 환산 전 처리량 행과 환산한 처리량 행을 표시한다.
     expect(copy.FORMULA_LABELS['capacity.gpu_count_by_response_speed']?.formula).toContain(
-      '업무마다 GPU당 월 처리량 = 환산 전 GPU당 월 처리량 × 목표 가동률 ÷ 기준 가동률',
+      `업무마다 ${scaling}`,
     )
   })
 

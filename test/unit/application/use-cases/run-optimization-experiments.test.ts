@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { USER_INPUT_SOURCE } from '@/application/dtos/common'
 import {
+  SOLE_SEAT_WORKLOAD_ALLOCATION,
+  SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA,
   SOLE_WORKLOAD_ALLOCATION,
   SOLE_WORKLOAD_ALLOCATION_FORMULA,
   type ExperimentResultDto,
@@ -8,7 +10,10 @@ import {
   type ExperimentWorkloadPeriodDto,
 } from '@/application/dtos/experiments-view'
 import type { ExperimentSettingsInput, ScenarioInput } from '@/application/dtos/scenario-input'
-import type { ScopedRelease } from '@/application/reference-data/reference-release'
+import type {
+  ScopedRelease,
+  SeatOptionTemplate,
+} from '@/application/reference-data/reference-release'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
 import { RunOptimizationExperiments } from '@/application/use-cases/run-optimization-experiments'
 import type { ExperimentKind } from '@/domain/services/experiment'
@@ -20,6 +25,7 @@ import {
   releaseWithDiscounts,
   releaseWithSeatOption,
   RESPONSE_TARGET_50,
+  SEAT_OPTION,
   syntheticRelease,
   syntheticScenario,
   taskScenario,
@@ -376,35 +382,63 @@ describe('RunOptimizationExperiments', () => {
     })
   })
 
-  it('좌석형 대안을 단독으로 선택한 업무의 사용자 수가 0명이면, 좌석 비용 배분 근거의 산식과 배분 기준(사용자 수 비중)을 바꾸지 않는다', async () => {
-    // Arrange: draft만 좌석형 대안을 선택하고 사용자 수를 0명으로 입력한다. 좌석 수가 0석이므로 좌석 비용은 $0이고,
-    // 대안 비용 전체를 업무 금액으로 사용해도 $0이다. 또한 좌석 비용은 사용자 수로 배분하는 비용이므로, 토큰이 없는
-    // 업무의 규칙으로 배분 근거를 바꾸지 않는다.
-    const base = taskScenario()
-    const scenario = taskScenario({
-      selection: { ...base.selection, draft: 'seat-team' },
-      workloads: base.workloads.map((workload) =>
-        workload.workloadId === 'draft' ? { ...workload, users: { annual: '0' } } : workload,
-      ),
+  describe('좌석형 대안을 단독으로 선택한 업무의 사용자 수가 0명인 경우', () => {
+    // draft만 좌석형 대안을 선택하고 사용자 수를 0명으로 입력하면, 사용자 수 합계가 0명이므로 좌석형 대안의 비용을
+    // 사용자 수 비중으로 배분할 수 없다. 따라서 대안 비용 전체를 draft의 금액으로 사용하고, 배분 근거의 산식과 배분
+    // 기준에 사용자가 없는 업무의 규칙을 기록한다.
+    const basePeriodOf = async (seat: SeatOptionTemplate) => {
+      const base = taskScenario()
+      const scenario = taskScenario({
+        selection: { ...base.selection, draft: 'seat-team' },
+        workloads: base.workloads.map((workload) =>
+          workload.workloadId === 'draft' ? { ...workload, users: { annual: '0' } } : workload,
+        ),
+      })
+      const result = await new RunOptimizationExperiments(
+        dependencies(releaseWithSeatOption(taskSetRelease(), seat)),
+      ).execute(scenario)
+      if (!result.ok) throw new Error(JSON.stringify(result.error))
+      return result.value.workloads.find(({ workloadId }) => workloadId === 'draft')?.basePeriods[0]
+    }
+    const allocationOf = (period: ExperimentWorkloadPeriodDto | undefined) =>
+      period?.evidence.find(({ formulaId }) => formulaId === SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA)
+
+    it('좌석 수가 0석이고 반복 비용이 없으면 금액은 $0이고, 배분 근거에 사용자가 없는 업무의 규칙을 기록한다', async () => {
+      // Act
+      const period = await basePeriodOf(SEAT_OPTION)
+
+      // Assert: 최소 좌석 수(5석)는 사용자가 있을 때만 적용하므로 좌석 비용은 $0이다.
+      expect(period?.cost).toEqual(usd('0'))
+      const formulas = period?.evidence.map(({ formulaId }) => formulaId)
+      expect(formulas).toContain(SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA)
+      // 사용자 수 비중 산식(0 ÷ 0)과 토큰이 없는 업무의 규칙은 기록하지 않는다.
+      expect(formulas).not.toContain('shared.user_share_allocation')
+      expect(formulas).not.toContain(SOLE_WORKLOAD_ALLOCATION_FORMULA)
+      expect(
+        allocationOf(period)?.assumptions.filter(({ code }) => code === 'ALLOCATION_BASIS'),
+      ).toEqual([{ code: 'ALLOCATION_BASIS', value: SOLE_SEAT_WORKLOAD_ALLOCATION }])
     })
 
-    // Act
-    const result = await new RunOptimizationExperiments(
-      dependencies(releaseWithSeatOption(taskSetRelease())),
-    ).execute(scenario)
+    it('좌석형 대안에 반복 비용이 있으면 반복 비용 전체를 금액으로 사용하므로, 배분 근거의 배분 전 총액과 금액이 같다', async () => {
+      // Arrange: 월 $100의 소프트웨어 비용이므로 12개월 금액은 $1,200이다.
+      const seat: SeatOptionTemplate = {
+        ...SEAT_OPTION,
+        recurringCosts: [
+          { component: 'software', basis: 'per_month', amount: d('100'), sourceRef: 'Seat!R1' },
+        ],
+      }
 
-    // Assert
-    if (!result.ok) throw new Error(JSON.stringify(result.error))
-    const period = result.value.workloads.find(({ workloadId }) => workloadId === 'draft')
-      ?.basePeriods[0]
-    expect(period?.cost).toEqual(usd('0'))
-    expect(period?.evidence.map(({ formulaId }) => formulaId)).not.toContain(
-      SOLE_WORKLOAD_ALLOCATION_FORMULA,
-    )
-    expect(
-      period?.evidence.find(({ formulaId }) => formulaId === 'shared.user_share_allocation')
-        ?.assumptions,
-    ).toContainEqual({ code: 'ALLOCATION_BASIS', value: 'user_share' })
+      // Act
+      const period = await basePeriodOf(seat)
+
+      // Assert
+      expect(period?.cost).toEqual(usd('1200'))
+      const allocation = allocationOf(period)
+      expect(allocation?.inputs.find(({ name }) => name === 'total')?.value).toBe('1200')
+      expect(allocation?.assumptions.filter(({ code }) => code === 'ALLOCATION_BASIS')).toEqual([
+        { code: 'ALLOCATION_BASIS', value: SOLE_SEAT_WORKLOAD_ALLOCATION },
+      ])
+    })
   })
 
   it('모델 구성 실험을 계산할 수 있으면 나눈 요청에만 캐시 사용을 적용할 수 있는 업무를 표시한다', async () => {

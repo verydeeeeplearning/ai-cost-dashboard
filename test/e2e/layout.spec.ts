@@ -278,36 +278,78 @@ test.describe('조합 화면 배치', () => {
     })
   }
 
-  test('1440×900에서 조건 표가 최소 폭이어도 좁은 입력 칸은 32768처럼 5자인 값을 자르지 않는다', async ({
+  // 1366×768은 조건 표가 최소 폭(1,115px)으로 배치되어 좁은 입력 칸이 모두 최소 폭(44px)이다. 반면 1440×900은 표의 여유
+  // 폭 15px을 열에 배분하므로, 최소 폭인 좁은 입력 칸은 일부이고 나머지는 약 45px이다.
+  for (const viewport of [
+    { width: 1366, height: 768 },
+    { width: 1440, height: 900 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 좁은 입력 칸은 32768처럼 5자인 값을 자르지 않는다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/mix')
+      const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
+      await expect(table).toBeVisible()
+
+      // 좁은 입력 칸의 항목마다 입력 규칙이 허용하는 긴 5자 값을 입력한다. 예를 들어 응답 출력 토큰과 1인당 일 요청 수는
+      // 5자리 정수일 수 있다. 입력한 값에 따라 표의 남는 폭이 열마다 1px 안팎으로 달라지므로, 값을 1개 입력할 때마다
+      // 확인한다.
+      for (const [field, value] of [
+        ['응답 출력 토큰', '32768'],
+        ['1인당 일 요청 수', '12000'],
+        ['배수', '1.125'],
+        ['1년차 참여율(%)', '12.25'],
+        ['월 근무일', '22.75'],
+        ['응답 완료 시간(초)', '120.5'],
+      ] as const) {
+        await table.getByLabel(`생산성·운영 ${field}`, { exact: true }).fill(value)
+
+        const layout = await conditionLayout(table)
+
+        expect(layout.clipped, field).toEqual([])
+      }
+    })
+  }
+
+  test('1366×768에서 입력 칸이 값을 모두 표시하지 못하면 말줄임표로 잘린 사실을 표시한다', async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.setViewportSize({ width: 1366, height: 768 })
     await page.goto('/mix')
     const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
     await expect(table).toBeVisible()
 
-    // 좁은 입력 칸의 항목마다 현실적인 값 중 긴 5자 값을 입력한다. 예를 들어 응답 출력 토큰은 32768처럼 5자리일 수 있다.
-    // 입력한 값에 따라 표의 남는 폭이 열마다 1px 안팎으로 달라지므로, 값을 1개 입력할 때마다 확인한다.
-    for (const [field, value] of [
-      ['응답 출력 토큰', '32768'],
-      ['1인당 일 요청 수', '150.5'],
-      ['배수', '1.125'],
-      ['1년차 참여율(%)', '12.25'],
-      ['응답 완료 시간(초)', '120.5'],
-    ] as const) {
+    // 응답 출력 토큰의 최댓값 100000은 좁은 입력 칸(44px)보다 넓고, 요청당 입력 토큰 1234567은 기본 입력 칸보다 넓다.
+    // 말줄임표가 없으면 100000의 마지막 숫자가 가려져 10000처럼 보인다.
+    const values = [
+      ['응답 출력 토큰', '100000'],
+      ['응답 완료 시간(초)', '60'],
+      ['요청당 입력 토큰', '1234567'],
+    ] as const
+    for (const [field, value] of values) {
       await table.getByLabel(`생산성·운영 ${field}`, { exact: true }).fill(value)
+    }
+    await table.getByLabel('생산성·운영 요청당 입력 토큰', { exact: true }).blur()
 
-      const layout = await conditionLayout(table)
-
-      expect(layout.clipped, field).toEqual([])
+    for (const field of ['응답 출력 토큰', '요청당 입력 토큰']) {
+      const input = await table
+        .getByLabel(`생산성·운영 ${field}`, { exact: true })
+        .evaluate((node: HTMLInputElement) => ({
+          clipped: node.scrollWidth > node.clientWidth,
+          textOverflow: getComputedStyle(node).textOverflow,
+        }))
+      expect(input, field).toEqual({ clipped: true, textOverflow: 'ellipsis' })
     }
   })
 
+  // 2160×1215는 기준 폭이 640px이면 알림이 안내와 같은 줄에 배치되어 안내가 약 660px 폭 4줄로 좁아지는 창 폭이다.
   for (const viewport of [
     { width: 1920, height: 1080 },
+    { width: 2160, height: 1215 },
     { width: 2560, height: 1440 },
   ]) {
-    test(`${viewport.width}×${viewport.height}에서 조합 표 안내는 숨긴 대안 알림 때문에 좁아지지 않아, 640px 이상의 폭에서 3줄 이하로 표시한다`, async ({
+    test(`${viewport.width}×${viewport.height}에서 조합 표 안내는 숨긴 대안 알림 때문에 좁아지지 않아, 720px 이상의 폭에서 3줄 이하로 표시한다`, async ({
       page,
     }) => {
       await page.setViewportSize(viewport)
@@ -322,7 +364,7 @@ test.describe('조합 화면 배치', () => {
         }
       })
 
-      expect(hint.width).toBeGreaterThanOrEqual(640)
+      expect(hint.width).toBeGreaterThanOrEqual(720)
       expect(hint.lines).toBeLessThanOrEqual(3)
     })
   }
@@ -343,7 +385,7 @@ async function editDemandProfile(table: Locator) {
 }
 
 test.describe('카드 안 문단의 글자 규칙', () => {
-  test('1920×1080 조합 화면에서 조건 표의 오류, 기준값 설명, 표 안내와 조합 표의 안내는 카드 본문 규칙이 아니라 자기 글자 크기와 색으로 표시한다', async ({
+  test('1920×1080 조합 화면에서 조건 표의 오류, 기준값 설명, 표 안내, 단가 조건 설명과 조합 표의 안내, 숨긴 대안 알림은 카드 본문 규칙이 아니라 자기 글자 크기와 색으로 표시한다', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1920, height: 1080 })
@@ -1680,8 +1722,9 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
     await expect.poll(() => list.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0)
   })
 
-  // 1240×800은 마지막 입력 칸이 처음 보이는 폭의 경계에 걸쳐 있으므로, 입력 칸으로 초점을 옮기면 입력 칸이 보이는
-  // 만큼만 스크롤하고 오른쪽의 월 토큰 수요 열은 보이지 않는다. 반면 1366×768은 입력 칸이 모두 처음 보이는 폭 안에 있다.
+  // 1240×800은 마지막 입력 칸이 처음 보이는 폭의 경계를 넘어 일부만 보이므로, 입력 칸으로 초점을 옮기면 입력 칸이
+  // 보이는 만큼만 스크롤하고 오른쪽의 월 토큰 수요 열은 보이지 않는다. 반면 1366×768은 입력 칸이 모두 처음 보이는 폭
+  // 안에 있다.
   for (const viewport of [
     { width: 1240, height: 800 },
     { width: 1366, height: 768 },
@@ -1744,8 +1787,9 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
 })
 
 /**
- * 페이지의 세로 스크롤 위치가 100ms 동안 바뀌지 않을 때까지 기다린다. 영역에 초점을 옮기면 브라우저가 영역이 보이도록
- * 페이지를 스크롤하고, 이 스크롤이 끝나기 전에 누른 방향키는 늦게 반영되기 때문이다.
+ * 페이지의 세로 스크롤 위치가 100ms 동안 바뀌지 않을 때까지 기다린다. 영역에 초점을 옮긴 직후 누른 방향키가 늦게
+ * 반영되는 경우를 관찰했으므로(예를 들어 약 0.8초 뒤 한 번에 반영), 초점 이동에 따른 페이지 스크롤이 끝난 뒤 방향키를
+ * 누른다. 페이지가 스크롤하지 않으면 약 100ms 뒤에 끝난다.
  */
 async function waitForScrollEnd(page: Page) {
   let previous = Number.NaN
