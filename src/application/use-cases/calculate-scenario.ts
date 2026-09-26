@@ -229,22 +229,24 @@ function optionOverview(
       return {
         ...common,
         kind: 'seat',
-        subscription: subscriptionOverview(pair.template, pair.option),
+        subscription: subscriptionOverview(pair.template, pair.option, pricingCondition),
       }
   }
 }
 
 /**
- * 적용한 결제 방식은 계산용 대안에서, 결제 방식별 단가와 최소 좌석 수는 기준정보에서 가져온다. 기준정보 단가는
- * 입력값이므로 표시 통화와 관계없이 기준정보 통화로 반환한다.
+ * 적용한 결제 방식은 계산용 대안에서, 결제 방식별 단가와 최소 좌석 수는 기준정보에서 가져온다. 결제 방식을 정한
+ * 단가 조건도 함께 반환한다. 기준정보 단가는 입력값이므로 표시 통화와 관계없이 기준정보 통화로 반환한다.
  */
 function subscriptionOverview(
   template: SeatOptionTemplate,
   option: SeatDeploymentOption,
+  pricingCondition: RentalPricingCondition,
 ): SeatSubscriptionDto {
   const { minimumSeats } = template
   return {
     billing: option.subscription.billing,
+    pricingCondition,
     prices: template.prices.map((price) => ({
       billing: price.billing,
       pricePerSeatPerMonth: SOURCE_CURRENCY_DISPLAY.money(

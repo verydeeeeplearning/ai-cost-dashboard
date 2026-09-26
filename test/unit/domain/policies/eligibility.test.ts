@@ -115,12 +115,15 @@ describe('evaluateEligibility · 사용 방식 조건', () => {
     })
   })
 
-  it('사람이 직접 사용하는 업무에는 좌석형 대안을 선택할 수 있다', () => {
+  it('사람이 직접 사용하는 업무에는 좌석형 대안을 선택할 수 있고, 요금제 사용량 한도는 확인 필요 조건으로 반환한다', () => {
     // Arrange
     const workload = createWorkload(workloadProps({ usageMode: 'interactive' }))
 
-    // Act & Assert
-    expect(evaluateEligibility(workload, seat)).toEqual({ eligible: true })
+    // Act & Assert: 좌석 비용은 요금제 사용량 한도를 넘는 사용량을 포함하지 않으므로 한도 충족 여부를 확인할 수 없다.
+    expect(evaluateEligibility(workload, seat)).toEqual({
+      eligible: true,
+      unconfirmed: [{ code: 'SEAT_USAGE_LIMIT' }],
+    })
   })
 
   it('자동 실행 업무도 API 대안과 GPU 대안은 선택할 수 있다', () => {
@@ -223,6 +226,20 @@ describe('evaluateEligibility · 응답 속도 조건', () => {
     expect(evaluateEligibility(workload, createGpuOption(gpuOptionProps()))).toEqual({
       eligible: true,
       unconfirmed,
+    })
+  })
+
+  it('응답 속도 자료가 없는 좌석형 대안은 응답 속도와 사용량 한도를 모두 확인 필요 조건으로 반환한다', () => {
+    // Arrange
+    const workload = createWorkload(workloadProps({ responseTarget: target }))
+
+    // Act & Assert
+    expect(evaluateEligibility(workload, createSeatOption(seatOptionProps()))).toEqual({
+      eligible: true,
+      unconfirmed: [
+        { code: 'RESPONSE_SPEED_UNCONFIRMED', required: d('50') },
+        { code: 'SEAT_USAGE_LIMIT' },
+      ],
     })
   })
 

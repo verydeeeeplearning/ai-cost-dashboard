@@ -60,7 +60,7 @@ export function validateScenarioFields(input: ScenarioInput, release: ScopedRele
         ]),
     ...(oneOf(input.pricingCondition, RENTAL_PRICING_CONDITIONS)
       ? []
-      : [issue('pricingCondition', 'INVALID_VALUE', '정의되지 않은 GPU 단가 조건이다')]),
+      : [issue('pricingCondition', 'INVALID_VALUE', '정의되지 않은 단가 조건이다')]),
     ...periodIssues(input, release),
     ...workloadIssues(input, release),
     ...throughputIssues(input),
@@ -126,6 +126,9 @@ export function issue(path: string, code: string, message: string): FieldIssue {
   return { path, code, message }
 }
 
+/** 기간 직원 수의 허용 범위다. */
+const EMPLOYEES_RANGE = { min: Decimal.ZERO }
+
 function periodIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[] {
   const releaseIds = release.periods.map(({ periodId }) => periodId)
   return [
@@ -134,9 +137,7 @@ function periodIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[
       if (entries.length > 1) {
         return [issue(`periods.${periodId}`, 'DUPLICATE', '같은 기간을 두 번 입력했다')]
       }
-      return decimalIssues(entries[0]?.employees, `periods.${periodId}.employees`, {
-        min: Decimal.ZERO,
-      })
+      return decimalIssues(entries[0]?.employees, `periods.${periodId}.employees`, EMPLOYEES_RANGE)
     }),
     ...input.periods
       .filter(({ periodId }) => !releaseIds.includes(periodId))
@@ -149,6 +150,7 @@ function periodIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[
 function workloadIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[] {
   const releaseIds = release.workloads.map(({ id }) => id)
   const periodIds = release.periods.map(({ periodId }) => periodId)
+  const employees = validEmployees(input)
   return [
     ...release.workloads.flatMap((template) => {
       const { id } = template
@@ -176,6 +178,9 @@ function workloadIssues(input: ScenarioInput, release: ScopedRelease): FieldIssu
               ),
             ]),
         ...audienceIssues(entry, template, periodIds, base),
+        ...(userBasisOf(template) === 'users'
+          ? employeeLimitIssues(entry, periodIds, employees, base)
+          : []),
         ...demandIssues(entry.demand, base),
         ...responseTargetIssues(entry.responseTarget, base),
       ]
@@ -190,7 +195,7 @@ function workloadIssues(input: ScenarioInput, release: ScopedRelease): FieldIssu
 
 /**
  * 사용자 수 기준별 입력 항목이다. 참여율은 0 이상 1 이하, 업무별 사용자 수는 0 이상이며, 다른 기준의 입력 항목은
- * 받지 않는다.
+ * 받지 않는다. 업무별 사용자 수의 상한(기간 직원 수)은 employeeLimitIssues가 검사한다.
  */
 const AUDIENCE_FIELDS = {
   participation: {
@@ -241,6 +246,56 @@ function audienceIssues(
       ),
     ...(entry[other] === undefined ? [] : [issue(`${base}.${other}`, 'UNEXPECTED_FIELD', message)]),
   ]
+}
+
+/**
+ * 업무별 사용자 수는 기간 직원 수를 넘을 수 없다. 좌석 수는 사용자 수 합계를 직원 수로 제한하므로, 이 조건이 없으면
+ * 좌석형 대안과 토큰 기반 대안이 서로 다른 인원으로 계산된다. 형식이나 범위가 잘못된 값은 다른 검사가 오류를
+ * 반환하므로 비교하지 않는다.
+ */
+function employeeLimitIssues(
+  entry: ScenarioWorkloadInput,
+  periodIds: readonly string[],
+  employees: ReadonlyMap<string, Decimal>,
+  base: string,
+): FieldIssue[] {
+  const entered = entry.users ?? {}
+  return periodIds.flatMap((periodId) => {
+    const users = validDecimal(
+      Object.hasOwn(entered, periodId) ? entered[periodId] : undefined,
+      AUDIENCE_FIELDS.users.range,
+    )
+    const limit = employees.get(periodId)
+    return users === undefined || limit === undefined || users.compare(limit) <= 0
+      ? []
+      : [
+          issue(
+            `${base}.users.${periodId}`,
+            'EXCEEDS_EMPLOYEES',
+            '업무 사용자 수는 기간 직원 수를 넘을 수 없다',
+          ),
+        ]
+  })
+}
+
+/** 형식과 범위 검사를 통과한 기간별 직원 수다. 오류가 있는 기간은 기간 입력 검사가 오류를 반환하므로 제외한다. */
+function validEmployees(input: ScenarioInput): ReadonlyMap<string, Decimal> {
+  return new Map(
+    input.periods.flatMap(({ periodId, employees }): [string, Decimal][] => {
+      const value = validDecimal(employees, EMPLOYEES_RANGE)
+      return value === undefined ? [] : [[periodId, value]]
+    }),
+  )
+}
+
+/** 형식과 범위 검사를 통과한 10진 값이다. 오류가 있으면 값이 없다. */
+function validDecimal(
+  text: string | undefined,
+  range: Parameters<typeof decimalIssues>[2],
+): Decimal | undefined {
+  return text === undefined || decimalIssues(text, '', range).length > 0
+    ? undefined
+    : parseDecimal(text)
 }
 
 /** 수요 가정 항목별 허용 범위다. 배수는 0보다 커야 하고, 월 근무일은 31일을 넘을 수 없다. */

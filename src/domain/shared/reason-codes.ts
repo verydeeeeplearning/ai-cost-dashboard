@@ -37,9 +37,13 @@ export const ELIGIBILITY_VIOLATION_CODES = Object.freeze({
   usageModeUnsupported: 'USAGE_MODE_UNSUPPORTED',
 } as const)
 
-/** 근거가 없어 업무 조건의 충족 여부를 확인하지 못한 사유 코드다. 배포 방식을 차단하지 않는다. */
+/**
+ * 근거가 없어 업무 조건의 충족 여부를 확인하지 못한 사유 코드다. 배포 방식을 차단하지 않는다. 결론 표시 조건의 사유
+ * 코드와 같은 문자열을 사용한다.
+ */
 export const UNCONFIRMED_CONDITION_CODES = Object.freeze({
   responseSpeed: 'RESPONSE_SPEED_UNCONFIRMED',
+  seatUsageLimit: 'SEAT_USAGE_LIMIT',
 } as const)
 
 /** 배포 방식 간 비교 조건이 다른 사유 코드다. */

@@ -346,11 +346,19 @@ describe('MixMatrix 좌석형 대안', () => {
 
     // Assert
     const cell = cellButton('업무 chat · 팀 좌석 구독')
-    expect(cell).toHaveTextContent('사용량 한도 초과분 제외')
+    expect(within(cell).getAllByText('사용량 한도 초과분 제외')).toHaveLength(1)
     expect(cell).toHaveAccessibleName(expect.stringContaining('사용량 한도 초과분 제외'))
     expect(
       within(cell).getByTitle('좌석 비용을 업무별 사용자 수 비중으로 배분한 값이다'),
     ).toHaveTextContent('배분값')
+  })
+
+  it('사용량 한도 경고는 대안 종류가 아니라 칸의 확인 필요 조건으로 표시한다', async () => {
+    // Act
+    await renderMatrix(await seatFixture(), (cell) => ({ ...cell, unconfirmed: [] }))
+
+    // Assert
+    expect(cellButton('업무 chat · 팀 좌석 구독')).not.toHaveTextContent('사용량 한도 초과분 제외')
   })
 
   it('자동 실행 업무는 조건 칩으로 표시하고, 그 업무의 좌석형 칸은 사유와 함께 선택할 수 없다', async () => {

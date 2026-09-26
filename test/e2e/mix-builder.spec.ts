@@ -1,7 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
 
 const cell = (page: Page, label: string) =>
-  page.getByRole('button', { name: new RegExp(`^${label}:`) })
+  page.getByRole('button', {
+    name: new RegExp(`^${label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}:`),
+  })
 
 async function openMix(page: Page) {
   await page.goto('/mix')
@@ -40,6 +42,53 @@ test.describe('업무별 배포 방식 조합 화면', () => {
     await expect(page.getByTestId('baseline-delta')).toContainText('기준안보다 68.3% 낮음')
     await page.reload()
     await expect(method).toHaveValue('tasks')
+    await expect(page.getByTestId('selected-total')).toHaveText('$14.5M')
+  })
+
+  test('좌석형 대안을 선택해도 모든 조건을 확인한 다른 업무의 칸을 우위 아님으로 숨기지 않는다', async ({
+    page,
+  }) => {
+    await openMix(page)
+    await page
+      .getByRole('combobox', { name: '견적 방식' })
+      .selectOption({ label: '업무 단위 견적' })
+    await expect(page.getByTestId('selected-total')).toHaveText('$14.5M')
+
+    // 좌석형 칸은 Open API · Flagship보다 비싸 우위를 잃으므로, 숨긴 대안을 표시한 뒤 선택한다. 뉴스레터 초안의
+    // 사용자 20,000명이 직원 수와 같으므로, 다른 업무에 같은 좌석형 대안을 추가해도 좌석 비용은 늘지 않는다.
+    const dominantOnly = page.getByRole('checkbox', { name: '우위 대안만 표시' })
+    await dominantOnly.uncheck()
+    await cell(page, '뉴스레터 초안 · Claude Team Standard').click()
+    await dominantOnly.check()
+
+    await expect(cell(page, '뉴스레터 초안 · Claude Team Standard')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await expect(cell(page, '뉴스레터 초안 · Claude Team Standard')).toContainText(
+      '사용량 한도 초과분 제외',
+    )
+    await expect(cell(page, '이메일 초안(외부 발송) · Open API · Balanced')).toBeVisible()
+    await expect(page.getByText('더 나은 대안: Claude Team Standard')).toHaveCount(0)
+  })
+
+  test('업무 단위 견적에서 직원 수를 업무 사용자 수보다 작게 입력하면 사용자 수 입력에 오류를 표시한다', async ({
+    page,
+  }) => {
+    await openMix(page)
+    await page
+      .getByRole('combobox', { name: '견적 방식' })
+      .selectOption({ label: '업무 단위 견적' })
+    await expect(page.getByTestId('selected-total')).toHaveText('$14.5M')
+
+    await page.getByLabel('연간 직원 수').fill('10000')
+
+    const newsletter = page.getByLabel('뉴스레터 초안 연간 사용자 수', { exact: true })
+    await expect(newsletter).toHaveAttribute('aria-invalid', 'true')
+    await expect(newsletter).toHaveAccessibleDescription('직원 수 이하로 입력한다')
+    await expect(
+      page.getByLabel('에이전트 코딩(SWE-bench 수준) 연간 사용자 수', { exact: true }),
+    ).toHaveAttribute('aria-invalid', 'false')
     await expect(page.getByTestId('selected-total')).toHaveText('$14.5M')
   })
 

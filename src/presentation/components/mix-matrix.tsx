@@ -219,10 +219,7 @@ function MatrixCell({
     )
   }
   const delta = cell.deltaIfSelected
-  const warnings = [
-    ...cell.unconfirmed.map(unconfirmedText),
-    ...(option.kind === 'seat' ? [COPY.matrix.seatUsageLimit] : []),
-  ]
+  const warnings = cell.unconfirmed.map(unconfirmedText)
   const spoken = [
     costText(cell.cumulative),
     ...warnings,

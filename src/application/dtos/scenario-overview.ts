@@ -68,6 +68,8 @@ export interface SourcedTextDto<T extends string> {
 export interface SeatSubscriptionDto {
   /** 단가 조건으로 정한 결제 방식이다. 1년 이상 약정이면 연 결제, 그 밖에는 월 결제다. */
   readonly billing: SeatBillingDto
+  /** 결제 방식을 정한 시나리오의 단가 조건이다. */
+  readonly pricingCondition: RentalPricingCondition
   /** 결제 방식별 좌석당 월 단가다. 기준정보에 단가가 없는 결제 방식은 목록에 없다. */
   readonly prices: readonly {
     readonly billing: SeatBillingDto

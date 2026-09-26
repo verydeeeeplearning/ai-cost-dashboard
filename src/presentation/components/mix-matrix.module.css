@@ -116,6 +116,18 @@
   padding: 6px 6px 6px 0;
 }
 
+/*
+ * 대안 열이 많아 표를 가로로 스크롤해도 업무 열은 왼쪽에 고정한다. 칸 사이 간격으로 스크롤한 칸이 보이지 않도록
+ * 업무 열 오른쪽의 간격을 배경색으로 가린다.
+ */
+.table tr > th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+  box-shadow: 5px 0 0 var(--surface);
+}
+
 .workloadName {
   display: block;
   font-weight: 600;

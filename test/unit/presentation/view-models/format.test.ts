@@ -9,6 +9,7 @@ import {
   periodRangeLabel,
   reasonText,
   requiredTierText,
+  unconfirmedText,
   violationText,
 } from '@/presentation/view-models/format'
 
@@ -114,6 +115,13 @@ describe('상태와 사유 표기', () => {
     ],
   ])('조건 불충족 사유를 설명한다: %#', (violation, expected) => {
     expect(violationText(violation)).toBe(expected)
+  })
+
+  it.each([
+    [{ code: 'RESPONSE_SPEED_UNCONFIRMED', required: '50' }, '응답 속도 확인 필요'],
+    [{ code: 'SEAT_USAGE_LIMIT' }, '사용량 한도 초과분 제외'],
+  ])('확인하지 못한 조건을 설명한다: %#', (condition, expected) => {
+    expect(unconfirmedText(condition)).toBe(expected)
   })
 
   it('기간 범위는 첫 기간과 마지막 기간으로 표기한다', () => {

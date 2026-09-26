@@ -237,7 +237,7 @@ describe('ConditionTable', () => {
     expect(last()?.workloads[0]?.requiredTier).toBeNull()
   })
 
-  it('데이터 처리 조건과 GPU 단가 조건을 바꾼다', async () => {
+  it('데이터 처리 조건과 단가 조건을 바꾼다', async () => {
     // Arrange
     const { last } = await renderTable()
 
@@ -246,11 +246,21 @@ describe('ConditionTable', () => {
       screen.getByLabelText('업무 analysis 데이터 처리 조건'),
       '자체 관리 환경 필요',
     )
-    await userEvent.selectOptions(screen.getByLabelText('GPU 단가 조건'), '온디맨드')
+    await userEvent.selectOptions(screen.getByLabelText('단가 조건'), '온디맨드')
 
     // Assert
     expect(last()?.workloads[1]?.dataRequirement).toBe('self_managed_only')
     expect(last()?.pricingCondition).toBe('on_demand')
+  })
+
+  it('단가 조건의 설명은 GPU 임대 대안과 좌석형 구독의 결제 방식에 적용하는 규칙을 알린다', async () => {
+    // Act
+    await renderTable()
+
+    // Assert
+    expect(screen.getByLabelText('단가 조건')).toHaveAccessibleDescription(
+      '모든 GPU 임대 대안에 같은 단가 조건을 적용한다. 또한 좌석형 구독은 1년 예약과 3년 약정이면 연 결제 단가를, 온디맨드와 1개월 예약이면 월 결제 단가를 적용한다.',
+    )
   })
 
   it('요구 품질 등급이 기준정보와 다르면 기준정보 기본값을 함께 표시한다', async () => {
@@ -454,5 +464,20 @@ describe('ConditionTable 업무별 사용자 수', () => {
     // Assert
     expect(usersInput()).toHaveAttribute('aria-invalid', 'true')
     expect(usersInput()).toHaveAccessibleDescription('0 이상으로 입력한다')
+  })
+
+  it('사용자 수가 기간 직원 수를 넘는 오류를 사용자 수 입력에 연결한다', async () => {
+    // Act
+    await renderTaskTable([
+      {
+        path: 'workloads.draft.users.annual',
+        code: 'EXCEEDS_EMPLOYEES',
+        message: '업무 사용자 수는 기간 직원 수를 넘을 수 없다',
+      },
+    ])
+
+    // Assert
+    expect(usersInput()).toHaveAttribute('aria-invalid', 'true')
+    expect(usersInput()).toHaveAccessibleDescription('직원 수 이하로 입력한다')
   })
 })

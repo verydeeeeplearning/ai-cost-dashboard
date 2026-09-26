@@ -61,7 +61,7 @@ export function OptionConditionsDrawer({ option, onClose }: OptionConditionsDraw
             label={copy.responseSpeed}
             item={option.responseSpeed}
             format={(value) => copy.speedValue(formatSpeed(value))}
-            unknownNotes={option.kind === 'gpu' ? [copy.noCurve] : []}
+            unknownNotes={SPEED_UNKNOWN_NOTES[option.kind]}
           />
           {option.subscription === undefined ? null : (
             <SeatRows subscription={option.subscription} />
@@ -92,6 +92,13 @@ export function OptionConditionsDrawer({ option, onClose }: OptionConditionsDraw
       <p className={styles.note}>{copy.note}</p>
     </SideDrawer>
   )
+}
+
+/** 최대 응답 속도가 없을 때 대안 종류별로 표시하는 사유다. API 대안은 기준정보의 설명을 표시한다. */
+const SPEED_UNKNOWN_NOTES: Readonly<Record<OptionOverviewDto['kind'], readonly string[]>> = {
+  api: [],
+  gpu: [COPY.readiness.noCurve],
+  seat: [COPY.readiness.noSeatSpeed],
 }
 
 interface ConditionRowProps {
@@ -140,13 +147,19 @@ function readinessValue(field: ReadinessField, value: string): string {
 }
 
 /**
- * 임대 대안의 약정 기간은 시나리오의 단가 조건으로, 좌석형 대안의 약정 기간은 결제 방식으로 정하므로 그 조건을
- * 함께 표시한다.
+ * 임대 대안의 약정 기간은 시나리오의 단가 조건으로, 좌석형 대안의 약정 기간은 단가 조건으로 정한 결제 방식으로
+ * 정하므로 그 조건을 함께 표시한다.
  */
 function commitmentNote(option: OptionOverviewDto): string[] {
-  const billing = option.subscription?.billing
-  if (billing !== undefined) {
-    return [COPY.readiness.byBilling(SEAT_BILLING_LABELS[billing] ?? billing)]
+  const subscription = option.subscription
+  if (subscription !== undefined) {
+    const { billing, pricingCondition } = subscription
+    return [
+      COPY.readiness.byBilling(
+        PRICING_CONDITION_LABELS[pricingCondition] ?? pricingCondition,
+        SEAT_BILLING_LABELS[billing] ?? billing,
+      ),
+    ]
   }
   const condition = option.pricingCondition
   return condition === undefined || condition === 'purchase'

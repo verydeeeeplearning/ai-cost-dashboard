@@ -203,8 +203,8 @@ function workloadIssues(set: SetDocument, workload: WorkloadDocument, base: stri
 }
 
 /**
- * 사용자 수 기준 규칙이다. 업무는 기간별 참여율(1 이하)과 기간별 사용자 수 중 정확히 하나를 지정하고,
- * 업무 묶음의 모든 기간을 입력해야 한다.
+ * 사용자 수 기준 규칙이다. 업무는 기간별 참여율(1 이하)과 기간별 사용자 수(기간 직원 수 이하) 중 정확히 하나를
+ * 지정하고, 업무 묶음의 모든 기간을 입력해야 한다.
  */
 function audienceIssues(set: SetDocument, workload: WorkloadDocument, base: string): FieldIssue[] {
   const { participationRates, users } = workload
@@ -217,13 +217,21 @@ function audienceIssues(set: SetDocument, workload: WorkloadDocument, base: stri
       : (['users', users] as const)
   const periodIds = set.periods.map(({ periodId }) => periodId)
   return [
-    ...periodIds.flatMap((periodId) => {
+    ...set.periods.flatMap(({ periodId, employees }) => {
       const value = values[periodId]
       if (value === undefined) {
         return [issue(`${base}.${field}.${periodId}`, 'MISSING', '기간의 값이 없다')]
       }
-      return field === 'participationRates' && Decimal.parse(value.value).compare(Decimal.ONE) > 0
-        ? [issue(`${base}.${field}.${periodId}.value`, 'OUT_OF_RANGE', '참여율은 1 이하여야 한다')]
+      const limit =
+        field === 'participationRates'
+          ? { value: Decimal.ONE, code: 'OUT_OF_RANGE', message: '참여율은 1 이하여야 한다' }
+          : {
+              value: Decimal.parse(employees.value),
+              code: 'EXCEEDS_EMPLOYEES',
+              message: '업무 사용자 수는 기간 직원 수를 넘을 수 없다',
+            }
+      return Decimal.parse(value.value).compare(limit.value) > 0
+        ? [issue(`${base}.${field}.${periodId}.value`, limit.code, limit.message)]
         : []
     }),
     ...Object.keys(values)
@@ -526,7 +534,7 @@ function crossoverIssues(document: Document): FieldIssue[] {
 
 /**
  * 민감도 범위 규칙이다. 범위를 적용하는 업무 묶음은 릴리스에 있어야 하고, 요청당 토큰 범위의 업무는 적용하는
- * 모든 업무 묶음에 있어야 한다.
+ * 모든 업무 묶음에 있어야 한다. 또한 직원 수 배수는 참여율을 사용하는 업무 묶음에만 적용한다.
  */
 function assumptionIssues(document: Document): FieldIssue[] {
   const setIds = document.workloadSets.map(({ id }) => id)
@@ -570,6 +578,7 @@ function assumptionIssues(document: Document): FieldIssue[] {
       }),
       ...multiplierOrderIssues(range, index),
       ...ineffectiveRangeIssues(document, range, index),
+      ...employeesMultiplierIssues(document, range, index),
     ]),
   ]
 }
@@ -615,6 +624,33 @@ function ineffectiveRangeIssues(
           '높음 값의 배수를 적용해도 모든 업무가 상한에 걸려 값이 달라지지 않는다',
         ),
       ]
+}
+
+/**
+ * 업무별 사용자 수를 사용하는 업무의 토큰 수요는 직원 수와 관계가 없고, 직원 수는 좌석 수의 상한에만 사용한다.
+ * 따라서 이런 업무 묶음에 직원 수 배수를 적용하면 좌석형 대안과 토큰 기반 대안이 서로 다른 인원으로 계산되므로,
+ * 이런 범위는 기준정보 오류로 거부한다.
+ */
+function employeesMultiplierIssues(
+  document: Document,
+  range: Document['assumptionRanges'][number],
+  index: number,
+): FieldIssue[] {
+  if (range.low.kind !== 'employees_multiplier' && range.high.kind !== 'employees_multiplier') {
+    return []
+  }
+  return range.workloadSetIds.flatMap((setId, setIndex) => {
+    const set = document.workloadSets.find(({ id }) => id === setId)
+    return set?.workloads.some(({ users }) => users !== undefined) === true
+      ? [
+          issue(
+            `assumptionRanges.${index}.workloadSetIds.${setIndex}`,
+            'USER_BASIS_MISMATCH',
+            '직원 수 배수는 업무별 사용자 수를 사용하는 업무 묶음에 적용할 수 없다',
+          ),
+        ]
+      : []
+  })
 }
 
 /** 같은 종류의 배수이면 높음 값의 배수가 낮음 값의 배수 이상이어야 한다. */

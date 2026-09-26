@@ -515,6 +515,8 @@ function fieldErrorText(issue: FieldIssue): string {
       return errors.TOO_LONG
     case 'OUT_OF_RANGE':
       return rangeText(issue.path)
+    case 'EXCEEDS_EMPLOYEES':
+      return errors.EXCEEDS_EMPLOYEES
     case 'INELIGIBLE_OPTION':
       return errors.INELIGIBLE_OPTION
     case 'UNKNOWN_OPTION':

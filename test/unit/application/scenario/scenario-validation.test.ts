@@ -357,8 +357,29 @@ describe('validateScenarioFields 업무 묶음과 업무별 사용자 수', () =
       withWorkload(taskScenario(), 'draft', { participationRates: { annual: '0.5' } }),
       [['workloads.draft.participationRates', 'UNEXPECTED_FIELD']],
     ],
+    [
+      '기간 직원 수보다 많은 사용자 수',
+      withWorkload(taskScenario(), 'draft', { users: { annual: '501' } }),
+      [['workloads.draft.users.annual', 'EXCEEDS_EMPLOYEES']],
+    ],
+    [
+      '사용자 수보다 적은 기간 직원 수',
+      taskScenario({ periods: [{ periodId: 'annual', employees: '300' }] }),
+      [['workloads.draft.users.annual', 'EXCEEDS_EMPLOYEES']],
+    ],
+    [
+      '형식이 잘못된 기간 직원 수',
+      taskScenario({ periods: [{ periodId: 'annual', employees: '3,000' }] }),
+      [['periods.annual.employees', 'INVALID_DECIMAL']],
+    ],
   ])('업무별 사용자 수 입력이 규칙에 맞지 않으면 오류다: %s', (_label, input, expected) => {
     expect(taskIssuesOf(input)).toEqual(expected)
+  })
+
+  it('업무별 사용자 수가 기간 직원 수와 같으면 오류가 없다', () => {
+    expect(
+      taskIssuesOf(withWorkload(taskScenario(), 'draft', { users: { annual: '500' } })),
+    ).toEqual([])
   })
 
   it('참여율을 사용하는 업무에 업무별 사용자 수를 입력하면 오류다', () => {

@@ -13,10 +13,11 @@ export interface ViolationDto {
   readonly offered: string
 }
 
-/** 근거가 없어 충족 여부를 확인하지 못한 업무 조건이다. required는 목표 응답 속도다. */
+/** 근거가 없어 충족 여부를 확인하지 못한 업무 조건이다. */
 export interface UnconfirmedDto {
   readonly code: string
-  readonly required: string
+  /** 조건이 요구하는 값이다. 응답 속도는 목표 응답 속도이고, 좌석형 사용량 한도처럼 요구 값이 없으면 값이 없다. */
+  readonly required?: string
 }
 
 export interface CellPeriodCostDto {

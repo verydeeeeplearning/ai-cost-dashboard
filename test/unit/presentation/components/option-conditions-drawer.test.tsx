@@ -158,7 +158,23 @@ describe('OptionConditionsDrawer 좌석형 대안', () => {
     expect(rowOf(dialog, '최소 좌석 수')).toHaveTextContent('5석')
     expect(rowOf(dialog, '최소 좌석 수')).toHaveTextContent('Seat!MIN')
     expect(rowOf(dialog, '약정 기간')).toHaveTextContent('12개월')
-    expect(rowOf(dialog, '약정 기간')).toHaveTextContent('연 결제 기준')
+    expect(rowOf(dialog, '약정 기간')).toHaveTextContent(
+      '단가 조건(1년 예약)에 따른 연 결제 약정 기간이다',
+    )
+  })
+
+  it('좌석형 대안의 최대 응답 속도는 미확인이고, 기준정보에 응답 속도 항목이 없다는 사유를 표시한다', async () => {
+    // Arrange
+    const option = await optionOf('seat-team', releaseWithSeatOption())
+
+    // Act
+    const { dialog } = renderDrawer(option)
+
+    // Assert
+    expect(rowOf(dialog, '최대 응답 속도')).toHaveTextContent('미확인')
+    expect(rowOf(dialog, '최대 응답 속도')).toHaveTextContent(
+      '좌석형 구독은 기준정보에 응답 속도 항목이 없다',
+    )
   })
 
   it('비용 포함 범위에 사용량 한도 초과분을 제외한다고 표시한다', async () => {
@@ -184,7 +200,7 @@ describe('OptionConditionsDrawer 좌석형 대안', () => {
     const { dialog } = renderDrawer(option)
 
     // Assert
-    expect(rowOf(dialog, '최소 좌석 수')).toHaveTextContent('최소 좌석 수 없음')
+    expect(rowOf(dialog, '최소 좌석 수')).toHaveTextContent('기준정보에 없음(적용하지 않음)')
     expect(rowOf(dialog, '좌석당 월 단가')).toHaveTextContent('연 결제 미확인(적용)')
   })
 })

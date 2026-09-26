@@ -129,9 +129,14 @@ export function violationText(violation: ViolationDto): string {
 
 /** 근거가 없어 확인하지 못한 조건의 문구다. */
 export function unconfirmedText(condition: UnconfirmedDto): string {
-  return condition.code === 'RESPONSE_SPEED_UNCONFIRMED'
-    ? COPY.matrix.responseSpeedUnconfirmed
-    : condition.code
+  switch (condition.code) {
+    case 'RESPONSE_SPEED_UNCONFIRMED':
+      return COPY.matrix.responseSpeedUnconfirmed
+    case 'SEAT_USAGE_LIMIT':
+      return COPY.matrix.seatUsageLimit
+    default:
+      return condition.code
+  }
 }
 
 export function tierLabel(tier: string): string {

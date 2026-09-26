@@ -167,6 +167,7 @@ describe('CalculateScenario', () => {
       priced: true,
       subscription: {
         billing: 'annual',
+        pricingCondition: 'reserved_1_year',
         prices: [
           {
             billing: 'monthly',

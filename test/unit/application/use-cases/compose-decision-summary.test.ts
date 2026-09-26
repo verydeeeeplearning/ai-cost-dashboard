@@ -118,6 +118,10 @@ describe('ComposeDecisionSummary', () => {
       code: 'SEAT_USAGE_LIMIT',
       subjects: ['seat-team'],
     })
+    // 좌석형 대안의 사용량 한도 확인 필요 조건은 응답 속도 확인 필요 사유로 세지 않는다.
+    expect(
+      summary.statements.flatMap(({ reasons }) => reasons.map(({ code }) => code)),
+    ).not.toContain('RESPONSE_SPEED_UNCONFIRMED')
   })
 
   it('예산과 절감 질문에 필요한 기간별 금액과 기준안 대비 차이를 반환한다', async () => {

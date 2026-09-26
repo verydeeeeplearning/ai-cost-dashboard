@@ -265,6 +265,13 @@ describe('parseReferenceRelease', () => {
       'workloadSets.1.workloads.0.users.Y9',
     ],
     [
+      '기간 직원 수를 넘는 사용자 수',
+      (document) => {
+        at(document, 'workloadSets', 1, 'workloads', 0, 'users', 'annual').value = '20001'
+      },
+      'workloadSets.1.workloads.0.users.annual.value',
+    ],
+    [
       '참여율과 사용자 수를 함께 지정',
       (document) => {
         at(document, 'workloadSets', 1, 'workloads', 0).participationRates = {
@@ -279,6 +286,13 @@ describe('parseReferenceRelease', () => {
         Reflect.deleteProperty(at(document, 'workloadSets', 1, 'workloads', 0), 'users')
       },
       'workloadSets.1.workloads.0',
+    ],
+    [
+      '업무별 사용자 수를 사용하는 업무 묶음에 적용하는 직원 수 배수',
+      (document) => {
+        at(document, 'assumptionRanges', 2).workloadSetIds = ['enterprise', 'tasks']
+      },
+      'assumptionRanges.2.workloadSetIds.1',
     ],
     [
       '정의되지 않은 업무 묶음에 적용하는 민감도 범위',

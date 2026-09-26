@@ -194,6 +194,47 @@ test.describe('조합 화면 배치', () => {
   })
 })
 
+test.describe('조합 표 가로 스크롤', () => {
+  for (const viewport of [
+    { width: 1920, height: 1080 },
+    { width: 1440, height: 900 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 대안 열이 많아 표를 가로로 스크롤해도 업무 열은 왼쪽에 고정되어 보인다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/mix')
+      await page
+        .getByRole('combobox', { name: '견적 방식' })
+        .selectOption({ label: '업무 단위 견적' })
+      await page.getByRole('checkbox', { name: '우위 대안만 표시' }).uncheck()
+      const table = page.getByRole('table', { name: '업무별 배포 방식 조합' })
+      await expect(table.getByRole('columnheader', { name: /Grok Business/ })).toBeVisible()
+
+      const layout = await table.evaluate((element) => {
+        const wrap = element.parentElement
+        if (wrap === null) {
+          return undefined
+        }
+        const scrollable = wrap.scrollWidth > wrap.clientWidth
+        wrap.scrollLeft = wrap.scrollWidth
+        const wrapLeft = wrap.getBoundingClientRect().left
+        const headers = Array.from(element.querySelectorAll('tr > th:first-child')).map(
+          (cell) => cell.getBoundingClientRect().left - wrapLeft,
+        )
+        return { scrollable, scrolled: wrap.scrollLeft > 0, headers }
+      })
+
+      expect(layout?.scrollable).toBe(true)
+      expect(layout?.scrolled).toBe(true)
+      expect(layout?.headers.length).toBeGreaterThan(1)
+      for (const left of layout?.headers ?? []) {
+        expect(left).toBeGreaterThanOrEqual(0)
+      }
+    })
+  }
+})
+
 /** 전환 지점 화면의 분석 조건, 차트, 순위와 비교 결과 영역의 위치와 곡선 끝 이름표의 위쪽 위치다. */
 function crossoverAreas(page: Page) {
   return page.evaluate(() => {

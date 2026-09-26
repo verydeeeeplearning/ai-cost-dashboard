@@ -344,6 +344,28 @@ describe('BuildDeploymentMix 좌석형 대안', () => {
       cellOf(view, 'chat', 'seat-team')?.periods?.[0]?.evidence.map(({ formulaId }) => formulaId),
     ).toEqual(['demand.period_tokens', 'seat.subscription_cost', 'shared.user_share_allocation'])
   })
+
+  it('좌석형 칸은 사용량 한도를 확인 필요 조건으로 표시하고, 모든 조건을 확인한 칸보다 우위로 판정하지 않는다', async () => {
+    // Arrange: chat 사용자 수가 기간 직원 수와 같아 좌석 수가 직원 수 상한에 도달한다. 따라서 analysis에 좌석형
+    // 대안을 추가로 선택해도 좌석 비용이 늘지 않고, 좌석형 칸의 선택 시 합계가 analysis의 다른 칸보다 낮다.
+    const scenario = withParticipation(
+      syntheticScenario({
+        selection: { chat: 'seat-team', analysis: 'gpu-rental', agent: 'api-flagship' },
+      }),
+      { chat: { Y1: '1', Y2: '1' } },
+    )
+
+    // Act
+    const view = await mixOf(scenario, releaseWithSeatOption())
+
+    // Assert
+    expect(cellOf(view, 'analysis', 'seat-team')).toMatchObject({
+      eligible: true,
+      unconfirmed: [{ code: 'SEAT_USAGE_LIMIT' }],
+    })
+    expect(view.cells.filter(({ dominatedBy }) => dominatedBy === 'seat-team')).toEqual([])
+    expect(cellOf(view, 'analysis', 'api-flagship')?.shownWhenDominantOnly).toBe(true)
+  })
 })
 
 describe('BuildDeploymentMix 응답 속도 조건', () => {

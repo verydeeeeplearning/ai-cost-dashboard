@@ -96,7 +96,13 @@
 
 .globals .note {
   color: var(--muted);
-  max-width: 220px;
+  max-width: 400px;
+}
+
+/* 설명이 선택 칸보다 넓어도 선택 칸은 선택지 길이에 맞는 폭을 유지한다. */
+.globals select.input {
+  width: 220px;
+  max-width: 100%;
 }
 
 .alert {

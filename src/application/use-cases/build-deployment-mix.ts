@@ -1,5 +1,10 @@
 import type { EvidenceDto } from '@/application/dtos/common'
-import type { CellPeriodCostDto, MixCellDto, MixViewDto } from '@/application/dtos/mix-view'
+import type {
+  CellPeriodCostDto,
+  MixCellDto,
+  MixViewDto,
+  UnconfirmedDto,
+} from '@/application/dtos/mix-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
@@ -21,7 +26,7 @@ import {
 import type { ScenarioModel } from '@/application/scenario/scenario-model'
 import type { DeploymentOption } from '@/domain/entities/deployment-option'
 import type { Workload } from '@/domain/entities/workload'
-import { evaluateEligibility } from '@/domain/policies/eligibility'
+import { evaluateEligibility, type UnconfirmedCondition } from '@/domain/policies/eligibility'
 import { compareWithBaseline } from '@/domain/services/baseline-comparison'
 import { judgeDominance } from '@/domain/services/dominance'
 import type { MixPeriodResult } from '@/domain/services/mix'
@@ -102,6 +107,12 @@ function workloadCells(
   })
 }
 
+function toUnconfirmedDto(condition: UnconfirmedCondition): UnconfirmedDto {
+  return 'required' in condition
+    ? { code: condition.code, required: condition.required.toString() }
+    : { code: condition.code }
+}
+
 function mixCell(
   model: ScenarioModel,
   selected: MixEvaluation,
@@ -122,12 +133,7 @@ function mixCell(
           required: required.toString(),
           offered: offered.toString(),
         })),
-    unconfirmed: eligibility.eligible
-      ? (eligibility.unconfirmed ?? []).map(({ code, required }) => ({
-          code,
-          required: required.toString(),
-        }))
-      : [],
+    unconfirmed: eligibility.eligible ? (eligibility.unconfirmed ?? []).map(toUnconfirmedDto) : [],
     selected: isSelected,
     baseline: model.input.baselineSelection[workload.id] === option.id,
   }

@@ -58,6 +58,7 @@ import {
   type DecisionStatement,
 } from '@/domain/services/decision-statement'
 import { calculateCostPerRequest, calculateMonthlyCostPerUser } from '@/domain/services/unit-cost'
+import { UNCONFIRMED_CONDITION_CODES } from '@/domain/shared/reason-codes'
 import type { CostValue } from '@/domain/value-objects/cost-value'
 import { Decimal } from '@/domain/value-objects/decimal'
 import type { CostCalculation } from '@/domain/value-objects/evidence'
@@ -318,7 +319,12 @@ function responseSpeedUnconfirmedIn(
           return false
         }
         const eligibility = evaluateEligibility(workload, option)
-        return eligibility.eligible && (eligibility.unconfirmed ?? []).length > 0
+        return (
+          eligibility.eligible &&
+          (eligibility.unconfirmed ?? []).some(
+            ({ code }) => code === UNCONFIRMED_CONDITION_CODES.responseSpeed,
+          )
+        )
       }),
     )
     .map(({ id }) => id)
