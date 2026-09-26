@@ -61,6 +61,7 @@ function TippingPointBody({
           )}
         </p>
         <p>{current}</p>
+        {throughput.curve === undefined ? null : <p>{COPY.crossoverText.curveScaled}</p>}
       </>
     )
   }

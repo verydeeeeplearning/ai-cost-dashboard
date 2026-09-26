@@ -513,6 +513,44 @@ describe('사용량 구성과 응답 속도 목표', () => {
     expect(withTargets.value.compare(without.value)).toBe(1)
   })
 
+  it('처리량 임계값 탐색은 곡선의 모든 측정점에 같은 배수를 적용해 응답 속도 목표를 반영한다', () => {
+    // Arrange: 월 400B의 API 비용은 약 $171,403이다. 배수 f에서 GPU 수는 올림(chat 360 ÷ f + batch 60 ÷ f)이다.
+    const input = thresholdInput({
+      selfHost: neocloudWithCurve(),
+      usageMix,
+      monthlyTokens: billions('400'),
+    })
+
+    // Act
+    const result = findThroughputThreshold(input)
+
+    // Assert: 기본 처리량 5.3B(f = 2.65)에서 GPU 159개 × $934.4 + 고정비 $22,500 = $171,069.6이다.
+    // 곡선을 제거하면 월 400B × 1.2 ÷ 3.1B = GPU 155개로 계산해 3.1B를 반환한다.
+    expect(result.status).toBe('found')
+    if (result.status !== 'found') return
+    expect(result.tokensPerGpuPerMonth.toString()).toBe('5300000000')
+    expect(result.selfHostCost.toString()).toBe('171069.6 USD')
+  })
+
+  it('처리량 임계값 탐색이 반환한 처리량보다 현재 처리량이 낮으면 현재 자체 운영 비용이 API 비용보다 높다', () => {
+    // Arrange
+    const input = thresholdInput({
+      selfHost: neocloudWithCurve(),
+      usageMix,
+      monthlyTokens: billions('400'),
+    })
+
+    // Act
+    const threshold = findThroughputThreshold(input)
+    const current = monthlyCostsAt({ ...crossoverInput(), ...input }, billions('400'))
+
+    // Assert
+    expect(threshold.status === 'found' && current.selfHost.status === 'calculated').toBe(true)
+    if (threshold.status !== 'found' || current.selfHost.status !== 'calculated') return
+    expect(threshold.tokensPerGpuPerMonth.compare(billions('2'))).toBe(1)
+    expect(current.selfHost.value.compare(threshold.apiCost)).toBe(1)
+  })
+
   it.each<[string, UsageComponent[]]>([
     ['음수 비중', [{ key: 'chat', weight: d('-1') }]],
     ['비중 합계 0', [{ key: 'chat', weight: d('0') }]],

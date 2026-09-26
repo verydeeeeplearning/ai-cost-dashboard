@@ -65,8 +65,8 @@ interface CellDraft {
 }
 
 /**
- * 업무 하나의 칸을 만들고, 선택 시 합계와 품질 등급으로 우위를 판정한다. 선택 시 합계는 공유 GPU의 추가 비용을
- * 반영하므로 업무 배분 금액보다 판정 기준에 적합하다. 선택 칸과 기준안 칸은 우위를 잃어도 표시한다.
+ * 업무 하나의 칸을 만들고, 선택 시 합계, 품질 등급, 확인 필요 조건으로 우위를 판정한다. 선택 시 합계는 공유 GPU의
+ * 추가 비용을 반영하므로 업무 배분 금액보다 판정 기준에 적합하다. 선택 칸과 기준안 칸은 우위를 잃어도 표시한다.
  */
 function workloadCells(
   model: ScenarioModel,
@@ -76,10 +76,17 @@ function workloadCells(
   const drafts = model.options.map((option) => mixCell(model, selected, workload, option))
   const pinned = [model.input.selection[workload.id], model.input.baselineSelection[workload.id]]
   const judgments = judgeDominance(
-    drafts.flatMap(({ option, totalIfSelected }) =>
+    drafts.flatMap(({ cell, option, totalIfSelected }) =>
       totalIfSelected === undefined
         ? []
-        : [{ optionId: option.id, qualityTier: option.qualityTier, cost: totalIfSelected }],
+        : [
+            {
+              optionId: option.id,
+              qualityTier: option.qualityTier,
+              cost: totalIfSelected,
+              unconfirmed: cell.unconfirmed.length > 0,
+            },
+          ],
     ),
     new Set(pinned.filter((optionId) => optionId !== undefined)),
   )

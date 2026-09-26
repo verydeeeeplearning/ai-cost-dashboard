@@ -233,8 +233,8 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
   }
 
   /**
-   * 응답 속도 목표 입력이다. 완료 시간 입력에는 유스케이스가 계산한 응답 속도를 설명으로 붙인다. 목표 입력에 오류가
-   * 있으면 마지막으로 계산한 응답 속도가 입력과 다르므로 설명을 표시하지 않는다.
+   * 응답 속도 목표 입력이다. 완료 시간 입력에는 유스케이스가 계산한 응답 속도를 설명으로 붙인다. 입력에 오류가 있으면
+   * 화면은 마지막으로 계산한 개요를 계속 사용하므로, 개요의 목표와 현재 입력이 수치로 같을 때만 설명을 표시한다.
    */
   const responseTargetField = (
     workload: WorkloadOverviewDto,
@@ -243,12 +243,14 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
   ) => {
     const base = `workloads.${workload.workloadId}.responseTarget`
     const target = workload.responseTarget
-    const invalid = issues.some((item) => item.path.startsWith(`${base}.`))
-    const speed =
-      key === 'completionSeconds' &&
-      entry.responseTarget !== undefined &&
+    const entered = entry.responseTarget
+    const calculated =
       target !== undefined &&
-      !invalid
+      entered !== undefined &&
+      sameNumber(target.outputTokens, entered.outputTokens) &&
+      sameNumber(target.completionSeconds, entered.completionSeconds)
+    const speed =
+      key === 'completionSeconds' && calculated
         ? COPY.conditions.responseSpeed(formatSpeed(target.interactivity))
         : undefined
     return field(
@@ -458,6 +460,11 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
       <p className={styles.hint}>{COPY.conditions.hint}</p>
     </Panel>
   )
+}
+
+/** 두 10진 문자열이 같은 수치인지 확인한다. 빈 문자열은 입력하지 않은 값이므로 어떤 값과도 같지 않다. */
+function sameNumber(left: string, right: string): boolean {
+  return left.trim() !== '' && right.trim() !== '' && Number(left) === Number(right)
 }
 
 function fieldErrorText(issue: FieldIssue): string {

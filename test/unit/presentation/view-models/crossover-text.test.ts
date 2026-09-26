@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { CrossoverViewDto } from '@/application/dtos/crossover-view'
 import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import { crossoverStatement } from '@/presentation/view-models/crossover-text'
+import { measuredCurve, syntheticScenario } from '../../../support/application'
 import { crossoverFixture } from '../../../support/presentation'
 
 async function statementOf(settings = {}) {
@@ -54,6 +55,24 @@ describe('crossoverStatement', () => {
     // Assert
     expect(statement.threshold).toBe(
       '이 사용량에서 GPU 임대의 월 비용이 API api-balanced 이하가 되려면 GPU당 월 처리량이 1.3B 토큰 이상이어야 한다. 현재 가정은 GPU당 월 1B 토큰(추정값)이다.',
+    )
+  })
+
+  it('처리량 곡선을 적용했으면 임계값은 곡선의 모든 측정점을 같은 비율로 바꾼 값이라고 알린다', async () => {
+    // Arrange
+    const { overview, view } = await crossoverFixture(
+      { operatingCostPerMonth: '0', monthlyTokens: '5000000000' },
+      { ...syntheticScenario(), throughput: measuredCurve() },
+    )
+    const name = (optionId: string) =>
+      overview.options.find((option) => option.optionId === optionId)?.name ?? optionId
+
+    // Act
+    const statement = crossoverStatement(view, name)
+
+    // Assert
+    expect(statement.threshold).toBe(
+      '이 사용량에서 GPU 임대의 월 비용이 API api-balanced 이하가 되려면 GPU당 월 처리량이 1.3B 토큰 이상이어야 한다. 현재 가정은 GPU당 월 1B 토큰(측정값)이다. 처리량 곡선이 있으면 곡선의 모든 측정점이 같은 비율로 달라진다고 가정한다.',
     )
   })
 

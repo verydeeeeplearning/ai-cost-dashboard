@@ -95,9 +95,11 @@ function thresholdText(
   const threshold = formatTokens(result.tokensPerGpuPerMonth)
   const current = formatTokens(view.throughput.tokensPerGpuPerMonth)
   const source = ASSUMPTION_VALUE_LABELS[view.throughput.source] ?? view.throughput.source
-  return selfHostWithin(view, apiOptionId)
+  const text = selfHostWithin(view, apiOptionId)
     ? COPY.crossoverText.thresholdMet(current, source, selfHost, api, threshold)
     : COPY.crossoverText.thresholdNeeded(selfHost, api, threshold, current, source)
+  // 임계값 탐색은 곡선의 모든 측정점에 같은 배수를 적용하므로, 곡선이 있으면 그 가정을 함께 알린다.
+  return view.throughput.curve === undefined ? text : `${text} ${COPY.crossoverText.curveScaled}`
 }
 
 function notFoundText(

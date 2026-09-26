@@ -26,6 +26,7 @@ import { Decimal } from '@/domain/value-objects/decimal'
 import type { Evidence } from '@/domain/value-objects/evidence'
 import type { Money } from '@/domain/value-objects/money'
 import type { ResponseTarget } from '@/domain/value-objects/response-target'
+import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
 import { splitTokenVolume } from '@/domain/value-objects/token-volume'
 import { calculateApiOptionCost, type ApiOptionCost } from './api-cost'
 import type { GpuLoad, GpuSizing } from './gpu-sizing'
@@ -432,14 +433,37 @@ function componentEvidence(components: ComponentCosts): Evidence[] {
   })
 }
 
-/** 임계값 탐색에서 가정한 처리량은 측정값이 아니므로 추정값으로 표시한다. */
+/**
+ * 임계값 탐색에서 가정한 처리량은 측정값이 아니므로 추정값으로 표시한다. 처리량 곡선이 있으면 곡선의 모든
+ * 측정점에 같은 배수(탐색 처리량 ÷ 기본 처리량)를 적용한다. 따라서 응답 속도 목표가 있는 업무도 탐색 처리량에
+ * 비례한 처리량으로 계산하고, 임계값은 현재 기본 처리량과 비교할 수 있다.
+ */
 function withThroughput(
   option: GpuDeploymentOption,
   tokensPerGpuPerMonth: Decimal,
 ): GpuDeploymentOption {
+  const current = option.capacity.throughput
+  const curve =
+    current?.curve === undefined
+      ? undefined
+      : createThroughputCurve(
+          current.curve.points.map((point) => ({
+            interactivity: point.interactivity,
+            throughput: point.throughput
+              .times(tokensPerGpuPerMonth)
+              .dividedBy(current.tokensPerGpuPerMonth),
+          })),
+        )
   return createGpuOption({
     ...option,
-    capacity: { ...option.capacity, throughput: { tokensPerGpuPerMonth, source: 'estimated' } },
+    capacity: {
+      ...option.capacity,
+      throughput: {
+        tokensPerGpuPerMonth,
+        source: 'estimated',
+        ...(curve === undefined ? {} : { curve }),
+      },
+    },
   })
 }
 

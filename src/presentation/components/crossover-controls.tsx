@@ -15,6 +15,8 @@ interface CrossoverControlsProps {
   readonly optionName: (optionId: string) => string
   readonly workloadName: (workloadId: string) => string
   readonly selfHostOptionId: string
+  /** 시나리오에 처리량 곡선이 있으면 true다. 분석 조건의 처리량 값은 곡선을 대체한다. */
+  readonly scenarioHasCurve: boolean
   /** 선택한 월 사용량이다. 계산이 끝나기 전에도 막대가 바로 움직이도록 조작 값을 쓴다. */
   readonly monthlyTokens: string
   readonly throughputText: string
@@ -46,6 +48,7 @@ export function CrossoverControls(props: CrossoverControlsProps) {
   const throughputIssue = issueOf('tokensPerGpuPerMonth')
   const operatingIssue = issueOf('operatingCostPerMonth')
   const hasCurve = (view.throughput.curve?.length ?? 0) > 0
+  const curveState: CurveState = hasCurve ? 'applied' : props.scenarioHasCurve ? 'replaced' : 'none'
   return (
     <section aria-label={copy.controls} className={styles.controls}>
       <div className={styles.fields}>
@@ -98,7 +101,7 @@ export function CrossoverControls(props: CrossoverControlsProps) {
         <TextControl
           id={ids.throughput}
           label={copy.throughputLabel}
-          hint={hasCurve ? copy.throughputHintWithCurve : copy.throughputHint}
+          hint={props.scenarioHasCurve ? copy.throughputHintWithCurve : copy.throughputHint}
           value={props.throughputText}
           issue={throughputIssue}
           onChange={props.onThroughputChange}
@@ -109,7 +112,7 @@ export function CrossoverControls(props: CrossoverControlsProps) {
           </span>
           <ResponseTargets
             view={view}
-            hasCurve={hasCurve}
+            curveState={curveState}
             labelledBy={ids.targets}
             workloadName={props.workloadName}
           />
@@ -133,16 +136,23 @@ export function CrossoverControls(props: CrossoverControlsProps) {
 }
 
 /**
- * 응답 속도 목표 목록이다. 처리량 곡선이 없으면 목표 응답 속도를 GPU 수 산정에 반영하지 못했다고 알린다.
+ * 분석에 사용한 처리량 곡선의 상태다. applied는 곡선을 사용했고, replaced는 시나리오의 곡선을 분석 조건의 처리량
+ * 값이 대체했으며, none은 시나리오에 곡선이 없다.
+ */
+type CurveState = 'applied' | 'replaced' | 'none'
+
+/**
+ * 응답 속도 목표 목록이다. 처리량 곡선을 사용하지 않았으면 목표 응답 속도를 GPU 수 산정에 반영하지 못했다고 알리고,
+ * 곡선을 사용하지 않은 원인에 맞는 조치를 안내한다.
  */
 function ResponseTargets({
   view,
-  hasCurve,
+  curveState,
   labelledBy,
   workloadName,
 }: {
   readonly view: CrossoverViewDto
-  readonly hasCurve: boolean
+  readonly curveState: CurveState
   readonly labelledBy: string
   readonly workloadName: (workloadId: string) => string
 }) {
@@ -162,8 +172,12 @@ function ResponseTargets({
           </li>
         ))}
       </ul>
-      <span className={hasCurve ? styles.hint : styles.warning}>
-        {hasCurve ? copy.responseTargetsHint : copy.responseTargetsNoCurve}
+      <span className={curveState === 'applied' ? styles.hint : styles.warning}>
+        {curveState === 'applied'
+          ? copy.responseTargetsHint
+          : curveState === 'replaced'
+            ? copy.responseTargetsCurveReplaced
+            : copy.responseTargetsNoCurve}
       </span>
     </>
   )

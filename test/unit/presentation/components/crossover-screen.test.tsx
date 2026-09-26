@@ -310,6 +310,36 @@ describe('CrossoverScreen', () => {
     )
   })
 
+  it('처리량 값이 적용한 곡선을 대체하면 곡선을 다시 가져오라고 하지 않고 되돌리기를 안내한다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    const { analyzeCalls } = setup(
+      success(measured),
+      withWorkload(syntheticScenario({ throughput: measuredCurve('60') }), 'chat', {
+        responseTarget: RESPONSE_TARGET_50,
+      }),
+    )
+    const input = await screen.findByLabelText('GPU당 월 처리량(B 토큰)')
+
+    // Act
+    await user.clear(input)
+    await user.type(input, '2')
+    await waitFor(() =>
+      expect(lastSettings(analyzeCalls)).toEqual({ tokensPerGpuPerMonth: '2000000000' }),
+    )
+
+    // Assert
+    expect(
+      await screen.findByText(
+        '분석 조건의 처리량 값이 처리량 곡선을 대체해 목표 응답 속도를 반영하지 못했다. 되돌리기를 선택하면 곡선을 다시 사용한다.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/측정값을 가져와 곡선을 적용한다/)).toBeNull()
+    expect(input).toHaveAccessibleDescription(
+      '처리량 곡선을 적용한 상태에서 이 값은 응답 속도 목표가 없는 업무에 적용한다. 값을 바꾸면 곡선 대신 이 값을 모든 업무에 추정값으로 적용한다.',
+    )
+  })
+
   it('처리량 곡선이 없으면 응답 속도 목표를 반영하지 못했다고 알린다', async () => {
     // Act
     setup(
@@ -338,9 +368,26 @@ describe('CrossoverScreen', () => {
     // Assert
     const record = await screen.findByText(/^분석 조건을 반영한 계산 실행 run-/)
     expect(record.closest('[data-area="verdict"]')).not.toBeNull()
-    expect(
-      screen.getByRole('status', { name: '분석 상태' }).closest('[data-area="chart"]'),
-    ).not.toBeNull()
+    expect(document.querySelector('[data-area="chart"] [data-status-chip]')).not.toBeNull()
+  })
+
+  it('분석 상태 알림은 aria-busy 영역 밖에 두어 계산 중 알림을 보류하지 않게 하고, 차트 제목 줄의 같은 문구는 보조 기술에서 숨긴다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    setup()
+    const input = await screen.findByLabelText('GPU당 월 처리량(B 토큰)')
+
+    // Act
+    await user.clear(input)
+    await user.type(input, 'abc')
+
+    // Assert
+    const status = screen.getByRole('status', { name: '분석 상태' })
+    expect(status.closest('[aria-busy]')).toBeNull()
+    await waitFor(() => expect(status).toHaveTextContent(/이전 입력 기준/))
+    const chip = document.querySelector('[data-area="chart"] [data-status-chip]')
+    expect(chip).toHaveAttribute('aria-hidden', 'true')
+    expect(chip).toHaveTextContent(status.textContent ?? '')
   })
 
   it('분석 조건, 차트, 월 비용 순위, 비교 결과 순서로 읽는다', async () => {

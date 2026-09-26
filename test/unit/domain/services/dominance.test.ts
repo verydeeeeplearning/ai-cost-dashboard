@@ -19,6 +19,56 @@ const candidate = (
 const byId = (judgments: ReturnType<typeof judgeDominance>) =>
   Object.fromEntries(judgments.map((judgment) => [judgment.optionId, judgment]))
 
+const unconfirmed = (candidate: DominanceCandidate): DominanceCandidate => ({
+  ...candidate,
+  unconfirmed: true,
+})
+
+describe('judgeDominance 확인 필요 조건', () => {
+  it('확인 필요 조건이 있는 대안은 모든 조건을 확인한 대안보다 비용이 낮아도 우위로 판정하지 않는다', () => {
+    // Act
+    const result = byId(
+      judgeDominance(
+        [unconfirmed(candidate('api', 'balanced', '100')), candidate('gpu', 'balanced', '300')],
+        new Set(),
+      ),
+    )
+
+    // Assert
+    expect(result['gpu']?.dominatedBy).toBeUndefined()
+    expect(result['gpu']?.shown).toBe(true)
+  })
+
+  it('모든 조건을 확인한 대안은 확인 필요 조건이 있는 대안보다 우위일 수 있다', () => {
+    // Act
+    const result = byId(
+      judgeDominance(
+        [candidate('gpu', 'balanced', '100'), unconfirmed(candidate('api', 'balanced', '300'))],
+        new Set(),
+      ),
+    )
+
+    // Assert
+    expect(result['api']?.dominatedBy).toBe('gpu')
+  })
+
+  it('확인 필요 조건이 있는 대안끼리는 비용과 품질 등급으로 판정한다', () => {
+    // Act
+    const result = byId(
+      judgeDominance(
+        [
+          unconfirmed(candidate('cheap', 'balanced', '100')),
+          unconfirmed(candidate('costly', 'balanced', '300')),
+        ],
+        new Set(),
+      ),
+    )
+
+    // Assert
+    expect(result['costly']?.dominatedBy).toBe('cheap')
+  })
+})
+
 describe('judgeDominance', () => {
   it('비용이 같거나 낮고 품질 등급이 같거나 높은 다른 대안이 있으면 우위를 잃는다', () => {
     // Act

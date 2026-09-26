@@ -260,7 +260,7 @@ export const COPY = {
     modelSummary: (first: string, rest: number) => `${first} 외 ${rest}개`,
     dominantOnly: '우위 대안만 표시',
     dominantHint:
-      '선택 시 합계가 같거나 낮고 품질 등급이 같거나 높은 대안이 있는 칸은 우위를 잃는다. 선택 칸과 기준안 칸은 항상 표시한다.',
+      '선택 시 합계가 같거나 낮고 품질 등급이 같거나 높은 대안이 있는 칸은 우위를 잃는다. 반면 확인 필요 조건이 있는 대안은 모든 조건을 확인한 대안보다 우위로 판정하지 않는다. 선택 칸과 기준안 칸은 항상 표시한다.',
     notDominant: '우위 아님',
     betterOption: (option: string) => `더 나은 대안: ${option}`,
     hiddenDominated: (count: number) => `우위를 잃은 대안 ${count}개를 숨겼다`,
@@ -700,6 +700,8 @@ export const COPY = {
     responseTargetsHint: '처리량 곡선에서 목표 응답 속도의 처리량으로 GPU 수를 산정한다.',
     responseTargetsNoCurve:
       '처리량 곡선이 없어 목표 응답 속도를 반영하지 못했다. 측정값을 가져와 곡선을 적용한다.',
+    responseTargetsCurveReplaced:
+      '분석 조건의 처리량 값이 처리량 곡선을 대체해 목표 응답 속도를 반영하지 못했다. 되돌리기를 선택하면 곡선을 다시 사용한다.',
   },
   throughputBanner: {
     label: '처리량 출처',
@@ -832,6 +834,7 @@ export const COPY = {
     notFoundInRange: (selfHost: string, api: string) =>
       `탐색 범위 안에서 ${selfHost}의 월 비용이 ${api} 이하가 되는 처리량을 찾지 못했다.`,
     thresholdUnknown: (reason: string) => `처리량 임계값을 산정하지 못했다(${reason}).`,
+    curveScaled: '처리량 곡선이 있으면 곡선의 모든 측정점이 같은 비율로 달라진다고 가정한다.',
     note: '같은 품질 등급의 대안만 비교한다. 같은 등급이어도 모델이 다르면 품질 차이를 함께 검토한다.',
   },
 } as const

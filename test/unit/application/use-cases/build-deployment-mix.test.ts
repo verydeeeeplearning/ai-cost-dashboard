@@ -317,6 +317,26 @@ describe('BuildDeploymentMix 응답 속도 조건', () => {
     expect(cellOf(view, 'analysis', 'api-balanced')?.unconfirmed).toEqual([])
   })
 
+  it('응답 속도를 확인하지 못한 API 칸은 목표 충족을 확인한 GPU 칸보다 우위로 판정하지 않는다', async () => {
+    // Act: 목표는 출력 400토큰 ÷ 10초 = 사용자당 초당 40토큰이고, 곡선의 최대 응답 속도는 40이다.
+    const view = await mixOf(
+      withWorkload(syntheticScenario({ throughput: measuredCurve('40') }), 'chat', {
+        responseTarget: { outputTokens: '400', completionSeconds: '10' },
+      }),
+    )
+
+    // Assert
+    expect(cellOf(view, 'chat', 'gpu-rental')).toMatchObject({
+      eligible: true,
+      unconfirmed: [],
+      shownWhenDominantOnly: true,
+    })
+    expect(cellOf(view, 'chat', 'gpu-rental')?.dominatedBy).toBeUndefined()
+    expect(cellOf(view, 'chat', 'api-balanced')?.unconfirmed).toEqual([
+      { code: 'RESPONSE_SPEED_UNCONFIRMED', required: '40' },
+    ])
+  })
+
   it('응답 속도 목표가 있는 업무의 GPU 수는 목표 응답 속도의 처리량으로 산정한다', async () => {
     // Act: 목표 20은 10과 30의 중간이므로 처리량은 1.0B와 0.2B의 중간인 0.6B다.
     const view = await mixOf(

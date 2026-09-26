@@ -143,6 +143,10 @@ export function CrossoverScreen({
       {error !== undefined && error.code !== 'INVALID_SCENARIO' ? (
         <p role="alert">{copy.failed(error.code, error.message)}</p>
       ) : null}
+      {/* 보조 기술은 aria-busy 영역의 변경을 보류할 수 있으므로, 상태 알림은 결과 영역 밖에 둔다. */}
+      <p role="status" aria-label={copy.status} className={styles.srOnly}>
+        {statusText}
+      </p>
       <div
         className={styles.results}
         data-stale={calculated.request !== request}
@@ -156,6 +160,7 @@ export function CrossoverScreen({
               optionName={optionName}
               workloadName={workloadName}
               selfHostOptionId={settings.selfHostOptionId ?? view.selfHostOptionId}
+              scenarioHasCurve={(scenario.throughput?.curve?.length ?? 0) > 0}
               monthlyTokens={settings.monthlyTokens ?? view.monthlyTokens}
               throughputText={
                 drafts.throughput ?? tokensToBillions(view.throughput.tokensPerGpuPerMonth)
@@ -195,8 +200,8 @@ export function CrossoverScreen({
               optionName={optionName}
               status={
                 <span
-                  role="status"
-                  aria-label={copy.status}
+                  aria-hidden="true"
+                  data-status-chip=""
                   className={statusText === '' ? styles.statusIdle : styles.status}
                 >
                   {statusText}

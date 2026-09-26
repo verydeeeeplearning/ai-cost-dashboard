@@ -342,6 +342,41 @@ describe('ConditionTable 응답 속도 목표', () => {
     expect(seconds()).toHaveAccessibleDescription('0보다 크고 3,600 이하로 입력한다')
   })
 
+  it('다른 항목의 오류로 계산하지 못한 목표는 마지막으로 계산한 응답 속도를 표시하지 않는다', async () => {
+    // Act: 마지막 계산의 목표는 500토큰 ÷ 10초이고, 현재 입력은 500토큰 ÷ 5초다.
+    await renderTable(
+      [
+        {
+          path: 'periods.Y1.employees',
+          code: 'INVALID_DECIMAL',
+          message: '10진 숫자 형식이 아니다',
+        },
+      ],
+      withWorkload(syntheticScenario(), 'chat', {
+        responseTarget: { outputTokens: '500', completionSeconds: '5' },
+      }),
+      withWorkload(syntheticScenario(), 'chat', { responseTarget: RESPONSE_TARGET_50 }),
+    )
+
+    // Assert
+    expect(seconds()).not.toHaveAccessibleDescription('응답 속도 50 토큰/초')
+    expect(seconds()).toHaveAccessibleDescription('')
+  })
+
+  it('표기만 다른 같은 목표는 마지막으로 계산한 응답 속도를 표시한다', async () => {
+    // Act
+    await renderTable(
+      [],
+      withWorkload(syntheticScenario(), 'chat', {
+        responseTarget: { outputTokens: '500.0', completionSeconds: '10' },
+      }),
+      withWorkload(syntheticScenario(), 'chat', { responseTarget: RESPONSE_TARGET_50 }),
+    )
+
+    // Assert
+    expect(seconds()).toHaveAccessibleDescription('응답 속도 50 토큰/초')
+  })
+
   it('출력 토큰 수의 범위 오류는 출력 토큰 수의 허용 범위를 알린다', async () => {
     // Act
     await renderTable(
