@@ -481,4 +481,40 @@ describe('ExperimentsScreen', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('INVALID_SCENARIO')
     expect(onStartWithDefault).toHaveBeenCalledOnce()
   })
+
+  it('처음 계산에서 유스케이스가 예외를 던지면 계산 중 상태에 남지 않고 새로 고침을 안내한다', async () => {
+    // Act
+    setup(syntheticScenario(), { runExperiments: () => Promise.reject(new Error('결함')) })
+
+    // Assert
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent('UNEXPECTED_ERROR')
+    expect(alert).toHaveTextContent(
+      '예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
+    )
+    expect(screen.queryByText('비용 절감 실험을 계산하는 중이다.')).not.toBeInTheDocument()
+  })
+
+  it('다시 계산에서 유스케이스가 예외를 던지면 입력 오류가 아니라 이전 입력 기준 결과를 표시한다고 알린다', async () => {
+    // Arrange
+    const run = new RunOptimizationExperiments({
+      referenceData: new FakeReferenceDataRepository(releaseWithDiscounts()),
+      hasher: new FakeHasher(),
+    })
+    let broken = false
+    const { user } = setup(syntheticScenario(), {
+      runExperiments: (input) => (broken ? Promise.reject(new Error('결함')) : run.execute(input)),
+    })
+    const toggle = await screen.findByRole('checkbox', { name: '약정 조건 실험 켜기' })
+    broken = true
+
+    // Act
+    await user.click(toggle)
+
+    // Assert
+    expect(await screen.findByRole('alert')).toHaveTextContent('UNEXPECTED_ERROR')
+    expect(screen.getByRole('status', { name: '계산 상태' })).toHaveTextContent(
+      '다시 계산하지 못해 이전 입력 기준 결과를 표시한다.',
+    )
+  })
 })

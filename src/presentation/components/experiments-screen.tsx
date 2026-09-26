@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, useState } from 'react'
 import type { ExperimentResultDto, ExperimentsViewDto } from '@/application/dtos/experiments-view'
 import { EXPERIMENT_SETTING_KEYS, type ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
-import type { ApplicationErrorDto, Result } from '@/application/errors'
+import type { Result } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
 import {
   withExperimentEnabled,
@@ -14,6 +14,11 @@ import {
 import { impactText, selectable } from '@/presentation/view-models/experiment-text'
 import { periodSpanLabel } from '@/presentation/view-models/format'
 import { withDisplaySettings } from '@/presentation/view-models/scenario-edits'
+import {
+  recalculationStatus,
+  settle,
+  type ScreenErrorDto,
+} from '@/presentation/view-models/screen-result'
 import { ExperimentCard } from './experiment-card'
 import { ExperimentEffectChart } from './experiment-effect-chart'
 import { ExperimentTotals } from './experiment-totals'
@@ -44,7 +49,7 @@ interface Calculated {
 
 interface Outcome {
   readonly scenario: ScenarioInput
-  readonly error?: ApplicationErrorDto
+  readonly error?: ScreenErrorDto
 }
 
 /** 실험을 처음 켤 때 고르는 업무다. 원래 요청이나 모델 구성 실험으로 나눈 요청에 적용할 수 있는 업무다. */
@@ -79,9 +84,10 @@ export function ExperimentsScreen({
 
   useEffect(() => {
     let cancelled = false
+    // 유스케이스가 예외를 던져도 계산 중 상태에 남지 않도록 실패 결과로 바꾼다.
     void Promise.all([
-      services.calculateScenario(scenario),
-      services.runExperiments(scenario),
+      settle(services.calculateScenario(scenario)),
+      settle(services.runExperiments(scenario)),
     ]).then(([overview, view]) => {
       if (cancelled) {
         return
@@ -129,7 +135,7 @@ export function ExperimentsScreen({
   const workloadName = (workloadId: string) =>
     overview.workloads.find((workload) => workload.workloadId === workloadId)?.name ?? workloadId
   const workloadOrder = overview.workloads.map((workload) => workload.workloadId)
-  const statusText = error !== undefined ? copy.invalid : calculating ? copy.calculating : ''
+  const statusText = recalculationStatus(error, calculating, copy)
   const combinedImpacts =
     view.combined?.scopes.flatMap((scope) =>
       scope.impacts.map((impact) => ({ kind: scope.kind, impact })),

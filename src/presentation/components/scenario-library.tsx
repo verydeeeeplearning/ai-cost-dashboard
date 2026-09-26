@@ -21,6 +21,7 @@ import {
 import type { ApplicationErrorDto, Result } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
 import { formatLocalDateTime } from '@/presentation/view-models/format'
+import { settle, type ScreenResult } from '@/presentation/view-models/screen-result'
 import styles from './scenario-library.module.css'
 import { SideDrawer } from './side-drawer'
 
@@ -107,7 +108,8 @@ export function ScenarioLibrary({
 
   useEffect(() => {
     let cancelled = false
-    void services.listScenarios().then((result) => {
+    // 유스케이스가 예외를 던져도 불러오는 중 상태에 남지 않도록 실패 결과로 바꾼다.
+    void settle(services.listScenarios()).then((result) => {
       if (!cancelled) {
         setLibrary(libraryStateOf(result))
       }
@@ -120,7 +122,7 @@ export function ScenarioLibrary({
   // 목록을 다시 읽는다. 마지막으로 저장한 항목이 목록에 없거나(삭제한 경우) 저장 시각이 다르면(다른 탭이 바꿔
   // 저장한 경우) 기억을 지운다.
   const refresh = async () => {
-    const next = libraryStateOf(await services.listScenarios())
+    const next = libraryStateOf(await settle(services.listScenarios()))
     setLibrary(next)
     if (next.status === 'ready') {
       setLastSaved((current) =>
@@ -507,7 +509,7 @@ function SavedEntry({ entry, onLoad, onDelete }: SavedEntryProps) {
   )
 }
 
-function libraryStateOf(result: Result<ScenarioLibraryDto>): LibraryState {
+function libraryStateOf(result: ScreenResult<ScenarioLibraryDto>): LibraryState {
   return result.ok
     ? { status: 'ready', library: result.value }
     : { status: 'error', code: result.error.code }

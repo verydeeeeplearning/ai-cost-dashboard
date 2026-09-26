@@ -284,6 +284,13 @@ export const ASSUMPTION_VALUE_LABELS: Readonly<Record<string, string>> = {
 export const COPY = {
   appTitle: 'AI 비용 의사결정 대시보드',
   appDescription: '업무별 조건을 충족하는 AI 배포 방식을 비교하고, 비용 근거를 확인한다.',
+  unexpectedError: '예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
+  staleResult: '다시 계산하지 못해 이전 입력 기준 결과를 표시한다.',
+  /** 가로로 스크롤하는 영역의 이름이다. 영역을 감싼 절과 이름이 겹치지 않도록 표와 차트를 구분한다. */
+  scrollRegion: {
+    table: (name: string) => `${name} 표`,
+    chart: (name: string) => `${name} 차트`,
+  },
   violations: {
     tierInsufficient: (offered: string) => `모델 등급 부족(${offered})`,
     dataConstraint: '자체 관리 환경 필요',
@@ -732,9 +739,6 @@ export const COPY = {
     perRequestColumn: '요청 1건당 비용',
     budgetColumn: '예산',
     budgetVarianceColumn: '예산 대비',
-    baselineCard: '기준안 대비',
-    selectedLabel: '선택 조합',
-    baselineLabel: '기준안',
     loading: '의사결정 요약을 계산하는 중이다.',
     failed: (code: string, message: string) => `요약을 계산할 수 없다(${code}): ${message}`,
   },
@@ -1315,7 +1319,6 @@ export const COPY = {
       `계산 실행 ID ${runId} · 가격 기준 ${priceAsOf} · ${verification}`,
     loading: '보고서를 만드는 중이다.',
     failed: (code: string, message: string) => `보고서를 만들 수 없다(${code}): ${message}`,
-    unexpected: '보고서를 만들지 못했다. 페이지를 새로 고친 뒤 다시 시도한다.',
     actions: '보고서 작업',
     print: '인쇄',
     printHint:

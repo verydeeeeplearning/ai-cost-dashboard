@@ -1,13 +1,18 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import type { ApplicationErrorDto, Result } from '@/application/errors'
+import type { Result } from '@/application/errors'
 import type { MixViewDto } from '@/application/dtos/mix-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
 import { COPY } from '@/presentation/copy'
 import { periodRangeLabel } from '@/presentation/view-models/format'
 import { withDisplaySettings } from '@/presentation/view-models/scenario-edits'
+import {
+  recalculationStatus,
+  settle,
+  type ScreenErrorDto,
+} from '@/presentation/view-models/screen-result'
 import { totalsEvidence, type TotalsTarget } from '@/presentation/view-models/totals-evidence'
 import { ConditionTable } from './condition-table'
 import { Panel } from './dashboard-grid'
@@ -41,7 +46,7 @@ interface Calculated {
 
 interface Outcome {
   readonly scenario: ScenarioInput
-  readonly error?: ApplicationErrorDto
+  readonly error?: ScreenErrorDto
 }
 
 interface EvidenceTarget {
@@ -74,9 +79,10 @@ export function MixBuilder({
 
   useEffect(() => {
     let cancelled = false
+    // 유스케이스가 예외를 던져도 계산 중 상태에 남지 않도록 실패 결과로 바꾼다.
     void Promise.all([
-      services.calculateScenario(scenario),
-      services.buildDeploymentMix(scenario),
+      settle(services.calculateScenario(scenario)),
+      settle(services.buildDeploymentMix(scenario)),
     ]).then(([overview, view]) => {
       if (cancelled) {
         return
@@ -119,8 +125,7 @@ export function MixBuilder({
 
   const { overview, view } = calculated
   const stale = calculated.scenario !== scenario
-  const statusText =
-    error !== undefined ? COPY.mixPage.invalid : calculating ? COPY.mixPage.calculating : ''
+  const statusText = recalculationStatus(error, calculating, COPY.mixPage)
   const conditionsOption = overview.options.find((option) => option.optionId === conditionsOptionId)
   return (
     <div className={styles.screen}>

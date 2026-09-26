@@ -3,6 +3,7 @@ import { COPY } from '@/presentation/copy'
 import { CostValueCell } from './cost-value-cell'
 import styles from './experiment-workload-table.module.css'
 import { toneOf } from './kpi-strip'
+import { ScrollRegion } from './scroll-region'
 
 interface ExperimentWorkloadTableProps {
   readonly view: ExperimentsViewDto
@@ -25,7 +26,7 @@ export function ExperimentWorkloadTable({ view, workloadName }: ExperimentWorklo
   return (
     <div className={styles.wrap}>
       {/* 좁은 화면에서는 표만 가로로 스크롤하고, 설명 문장은 화면 폭 안에서 줄을 바꾼다. */}
-      <div className={styles.scroll}>
+      <ScrollRegion label={COPY.scrollRegion.table(copy.title)} className={styles.scroll}>
         <table className={styles.table} data-compact={!grouped}>
           <caption className={styles.caption}>{copy.title}</caption>
           <thead>
@@ -97,7 +98,7 @@ export function ExperimentWorkloadTable({ view, workloadName }: ExperimentWorklo
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
       <p className={styles.note}>{copy.note}</p>
     </div>
   )

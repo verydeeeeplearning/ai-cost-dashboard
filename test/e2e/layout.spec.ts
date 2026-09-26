@@ -1037,11 +1037,12 @@ test.describe('시나리오 저장·불러오기 배치', () => {
     expect(metrics.right).toBeLessThanOrEqual(metrics.clientWidth)
     expect(metrics.scrollWidth).toBe(metrics.clientWidth)
     // 좁은 화면의 막대는 고정하지 않지만 알림의 위치 기준이므로, 알림은 막대 아래 끝에서 약 8px 아래에 표시한다.
-    // 막대의 아래 테두리(1px) 때문에 측정한 간격은 7px이므로 허용 범위를 7~9px로 둔다.
+    // 막대의 아래 테두리(1px) 때문에 측정한 간격은 7px이다. 따라서 글꼴이나 배율에 따른 소수점 이하의 배치 반올림을
+    // 허용하도록 범위를 6.5~9px로 둔다.
     const [barBox, statusBox] = await Promise.all([bar.boundingBox(), status.boundingBox()])
     const gap =
       (statusBox?.y ?? Number.NaN) - ((barBox?.y ?? Number.NaN) + (barBox?.height ?? Number.NaN))
-    expect(gap).toBeGreaterThanOrEqual(7)
+    expect(gap).toBeGreaterThanOrEqual(6.5)
     expect(gap).toBeLessThanOrEqual(9)
   })
 
@@ -1157,3 +1158,43 @@ async function stickyEffectsGap(page: Page): Promise<number> {
   ])
   return (box?.y ?? Number.NaN) - ((bar?.y ?? Number.NaN) + (bar?.height ?? Number.NaN))
 }
+
+test.describe('가로 스크롤 영역의 키보드 초점', () => {
+  for (const target of [
+    { path: '/', ready: '의사결정 요약', region: '기간별 예상 비용 표', table: '기간별 예상 비용' },
+    { path: '/report', ready: '비용 검토 보고서', region: '기간별 비용 표', table: '기간별 비용' },
+  ]) {
+    test(`390×844 ${target.path}: 넘치는 표 영역은 초점을 받아 방향키로 스크롤하고, 1920×1080에서 넘치지 않으면 초점 순서에서 빠진다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.goto(target.path)
+      await expect(page.getByRole('heading', { level: 1, name: target.ready })).toBeVisible()
+      const region = page.getByRole('region', { name: target.region })
+      await expect(region).toHaveAttribute('tabindex', '0')
+
+      await region.focus()
+      await page.keyboard.press('ArrowRight')
+
+      await expect.poll(() => region.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0)
+
+      await page.setViewportSize({ width: 1920, height: 1080 })
+
+      await expect(page.getByRole('table', { name: target.table })).toBeVisible()
+      await expect(page.getByRole('region', { name: target.region })).toHaveCount(0)
+    })
+  }
+
+  test('1440×900 /catalog: 초점을 받을 요소가 없는 넘치는 표만 초점 순서에 추가하고, 버튼이 있는 모델 목록 표는 추가하지 않는다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/catalog')
+    await expect(page.getByRole('table', { name: '모델 목록' })).toBeVisible()
+
+    await expect(
+      page.getByRole('region', { name: '모델에 연결하지 않은 이름 표' }),
+    ).toHaveAttribute('tabindex', '0')
+    await expect(page.getByRole('region', { name: '모델 목록 표' })).toHaveCount(0)
+  })
+})

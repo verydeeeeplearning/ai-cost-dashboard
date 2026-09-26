@@ -116,17 +116,6 @@
   text-decoration: underline;
 }
 
-.alert {
-  border: 1px solid var(--crit);
-  border-radius: 10px;
-  padding: 14px 16px;
-  background: var(--surface);
-}
-
-.alert p {
-  margin: 0;
-}
-
 /* 보고서(210mm)와 작업 영역(288px)을 나란히 둘 폭이 있으면 작업 영역을 보고서 오른쪽의 문맥 막대 아래에 고정한다. */
 @container report-screen (min-width: 1110px) {
   .layout {

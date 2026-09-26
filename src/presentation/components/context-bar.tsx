@@ -15,6 +15,7 @@ import {
 import { compactDecimalText } from '@/presentation/view-models/decimal-text'
 import { groupDigits } from '@/presentation/view-models/format'
 import { withDisplayCurrency, withScenarioField } from '@/presentation/view-models/scenario-edits'
+import { settle, type ScreenResult } from '@/presentation/view-models/screen-result'
 import styles from './context-bar.module.css'
 import { downloadFile } from './download-file'
 import { ScenarioLibrary, type ScenarioLibraryConnection } from './scenario-library'
@@ -47,7 +48,7 @@ interface ContextBarProps {
 
 interface Calculated {
   readonly scenario: ScenarioInput
-  readonly result: Result<ScenarioOverviewDto>
+  readonly result: ScreenResult<ScenarioOverviewDto>
 }
 
 /**
@@ -75,7 +76,8 @@ export function ContextBar({
       return
     }
     let cancelled = false
-    void services.calculateScenario(scenario).then((result) => {
+    // 유스케이스가 예외를 던져도 계산하는 중 상태에 남지 않도록 실패 결과로 바꾼다.
+    void settle(services.calculateScenario(scenario)).then((result) => {
       if (cancelled) {
         return
       }
@@ -232,7 +234,7 @@ function WorkloadSetField({
   }
   const change = async (workloadSetId: string) => {
     setMessage('')
-    const result = await services.switchWorkloadSet(scenario, workloadSetId)
+    const result = await settle(services.switchWorkloadSet(scenario, workloadSetId))
     if (result.ok) {
       onScenarioChange?.(result.value)
     } else {
@@ -529,7 +531,7 @@ function BarActions({ ready, services, buildShareUrl, download, library }: BarAc
   }
 
   const exportCsv = async (scenario: ScenarioInput) => {
-    const result = await services.exportCsv(scenario)
+    const result = await settle(services.exportCsv(scenario))
     if (result.ok) {
       download(result.value)
     } else {

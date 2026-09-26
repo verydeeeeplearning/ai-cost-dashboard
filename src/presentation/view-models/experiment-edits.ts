@@ -15,14 +15,6 @@ type SettingsOf = {
 }
 type AnySettings = SettingsOf[ExperimentKind]
 
-/** 업무를 골라 적용하는 실험이다. */
-export const WORKLOAD_EXPERIMENT_KINDS: readonly ExperimentKind[] = [
-  'model_routing',
-  'context_reduction',
-  'prompt_caching',
-  'batch_processing',
-]
-
 /**
  * 실험을 켜거나 끈다. 처음 켜는 실험은 입력 칸을 비운 설정을 만들고, 업무를 고르는 실험은 적용할 수 있는 업무를 모두
  * 고른다. 끈 실험은 입력한 값과 업무 범위를 유지하므로 다시 켜면 같은 값으로 계산한다.

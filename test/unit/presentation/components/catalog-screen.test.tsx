@@ -316,6 +316,16 @@ describe('CatalogScreen 연결하지 않은 이름과 오류', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
+  it('목록 유스케이스가 예외를 던지면 불러오는 중 상태에 남지 않고 오류 코드와 함께 알린다', async () => {
+    // Act
+    setup(() => Promise.reject(new Error('결함')))
+
+    // Assert
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      '모델 목록을 불러올 수 없다(UNEXPECTED_ERROR).',
+    )
+  })
+
   it('그 밖의 오류는 오류 코드와 함께 알린다', async () => {
     // Act
     setup(() =>

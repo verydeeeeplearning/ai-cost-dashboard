@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
@@ -164,6 +164,58 @@ describe('DecisionSummaryScreen', () => {
 
     // Assert
     expect(await screen.findByRole('alert')).toHaveTextContent('INVALID_SCENARIO')
+  })
+
+  it('처음 계산에서 유스케이스가 예외를 던지면 계산 중 상태에 남지 않고 새로 고침을 안내한다', async () => {
+    // Arrange
+    const failing: SummaryServices = {
+      ...services(),
+      composeDecisionSummary: () => Promise.reject(new Error('결함')),
+    }
+
+    // Act
+    render(<DecisionSummaryScreen scenario={syntheticScenario()} services={failing} />)
+
+    // Assert
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      '요약을 계산할 수 없다(UNEXPECTED_ERROR): 예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
+    )
+    expect(screen.queryByText('의사결정 요약을 계산하는 중이다.')).not.toBeInTheDocument()
+  })
+
+  it('계산한 뒤 다시 계산하지 못하면 이전 결과와 함께 실패를 알리고, 다시 계산하면 알림을 지운다', async () => {
+    // Arrange
+    const working = services()
+    let broken = false
+    const flaky: SummaryServices = {
+      ...working,
+      composeDecisionSummary: (input) =>
+        broken ? Promise.reject(new Error('결함')) : working.composeDecisionSummary(input),
+    }
+    const view = render(<DecisionSummaryScreen scenario={syntheticScenario()} services={flaky} />)
+    await screen.findByRole('tablist', { name: '결정 질문' })
+    broken = true
+
+    // Act
+    view.rerender(
+      <DecisionSummaryScreen
+        scenario={syntheticScenario({ displayCurrency: 'KRW' })}
+        services={flaky}
+      />,
+    )
+
+    // Assert
+    const alert = await screen.findByRole('alert')
+    expect(alert).toHaveTextContent('요약을 계산할 수 없다(UNEXPECTED_ERROR)')
+    expect(alert).toHaveTextContent('다시 계산하지 못해 이전 입력 기준 결과를 표시한다.')
+    expect(screen.getByRole('tablist', { name: '결정 질문' })).toBeInTheDocument()
+
+    // Act
+    broken = false
+    view.rerender(<DecisionSummaryScreen scenario={syntheticScenario()} services={flaky} />)
+
+    // Assert
+    await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument())
   })
 
   it('확인할 가정, 전환 조건, 기간별 비용을 함께 보여준다', async () => {

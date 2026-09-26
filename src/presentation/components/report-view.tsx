@@ -16,6 +16,7 @@ import { statementContextOf } from '@/presentation/view-models/statement-text'
 import { tippingPointText } from '@/presentation/view-models/tipping-text'
 import { ComparabilityChecklist } from './comparability-checklist'
 import styles from './report-view.module.css'
+import { ScrollRegion } from './scroll-region'
 
 const SECTIONS = COPY.reportPage.sections
 
@@ -259,7 +260,7 @@ function PeriodTable({ report }: { readonly report: ReportDto }) {
   const rows = reportPeriodRows(report)
   const withBudget = rows.some((row) => row.budget !== undefined)
   return (
-    <div className={styles.scroll}>
+    <ScrollRegion label={COPY.scrollRegion.table(SECTIONS.periods)} className={styles.scroll}>
       <table className={styles.table}>
         <caption className={styles.srOnly}>{SECTIONS.periods}</caption>
         <thead>
@@ -311,14 +312,14 @@ function PeriodTable({ report }: { readonly report: ReportDto }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </ScrollRegion>
   )
 }
 
 function WorkloadTable({ report }: { readonly report: ReportDto }) {
   const copy = COPY.reportPage.workloadsTable
   return (
-    <div className={styles.scroll}>
+    <ScrollRegion label={COPY.scrollRegion.table(SECTIONS.workloads)} className={styles.scroll}>
       <table className={styles.table}>
         <caption className={styles.srOnly}>{SECTIONS.workloads}</caption>
         <thead>
@@ -355,7 +356,7 @@ function WorkloadTable({ report }: { readonly report: ReportDto }) {
           ))}
         </tbody>
       </table>
-    </div>
+    </ScrollRegion>
   )
 }
 
@@ -371,7 +372,7 @@ function AssumptionTable({ report }: { readonly report: ReportDto }) {
   return (
     <>
       <p className={styles.note}>{copy.formula}</p>
-      <div className={styles.scroll}>
+      <ScrollRegion label={COPY.scrollRegion.table(SECTIONS.assumptions)} className={styles.scroll}>
         <table className={styles.table}>
           <caption className={styles.srOnly}>{SECTIONS.assumptions}</caption>
           <thead>
@@ -414,7 +415,7 @@ function AssumptionTable({ report }: { readonly report: ReportDto }) {
             </tbody>
           ))}
         </table>
-      </div>
+      </ScrollRegion>
     </>
   )
 }

@@ -88,6 +88,28 @@ async function upload(
 }
 
 describe('ThroughputImport', () => {
+  it('가져오기 유스케이스가 예외를 던지면 읽는 중 상태에 남지 않고 새로 고침을 안내한다', async () => {
+    // Arrange
+    render(
+      <ThroughputImport
+        importMeasurements={() => Promise.reject(new Error('결함'))}
+        onApply={vi.fn()}
+        onClear={vi.fn()}
+      />,
+    )
+
+    // Act
+    await userEvent.upload(
+      screen.getByLabelText('측정값 CSV 파일'),
+      new File(['csv text'], 'bench.csv', { type: 'text/csv' }),
+    )
+
+    // Assert
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      '(UNEXPECTED_ERROR): 예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
+    )
+  })
+
   it('파일 선택 버튼과 선택한 파일 이름을 한국어로 표시한다', async () => {
     // Arrange
     render(

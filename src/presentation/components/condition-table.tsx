@@ -25,6 +25,7 @@ import { percentToRatio, ratioToPercent } from '@/presentation/view-models/perce
 import { withDemandValue, withResponseTarget } from '@/presentation/view-models/scenario-edits'
 import styles from './condition-table.module.css'
 import { Panel } from './dashboard-grid'
+import { ScrollRegion } from './scroll-region'
 
 interface ConditionTableProps {
   readonly scenario: ScenarioInput
@@ -453,7 +454,10 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
           </ul>
         </div>
       )}
-      <div className={styles.tableWrap}>
+      <ScrollRegion
+        label={COPY.scrollRegion.table(COPY.conditions.caption)}
+        className={styles.tableWrap}
+      >
         <table className={styles.table}>
           <caption className={styles.srOnly}>{COPY.conditions.caption}</caption>
           <thead>
@@ -493,7 +497,7 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
           </thead>
           <tbody>{rows}</tbody>
         </table>
-      </div>
+      </ScrollRegion>
       <p className={styles.hint}>{COPY.conditions.hint}</p>
     </Panel>
   )

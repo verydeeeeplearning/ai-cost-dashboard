@@ -48,7 +48,7 @@ export interface EffectRow {
   /** 막대의 시작 좌표와 너비다. 금액을 산정하지 못했으면 막대가 없다. */
   readonly bar?: { readonly x: number; readonly width: number }
   readonly tone: EffectTone
-  /** 참고용 행이다. 실험별 절감액의 합계는 실제로 계산한 시나리오가 아니다. */
+  /** 참고용 행이다. 실험별 차이 합계는 실제로 계산한 시나리오가 아니다. */
   readonly reference: boolean
 }
 
@@ -73,7 +73,7 @@ export interface EffectChartModel {
 }
 
 /**
- * 실험별 절감액 차트 모델이다. 계산한 실험마다 한 행을 두고, 두 개 이상이면 실험별 절감액의 합계(참고)와 결합 결과를
+ * 실험별 절감액 차트 모델이다. 계산한 실험마다 한 행을 두고, 두 개 이상이면 실험별 차이 합계(참고)와 결합 결과를
  * 더한다. 두 행의 차이가 실험 간 중복 효과다. 절감액은 0에서 오른쪽, 비용 증가는 왼쪽으로 그린다. 좁은 폭에서는 행
  * 이름과 금액을 막대 위 줄에 두어 막대 영역을 넓힌다.
  */

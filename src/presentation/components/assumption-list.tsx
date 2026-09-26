@@ -4,6 +4,7 @@ import type { AssumptionDto } from '@/application/dtos/decision-summary'
 import { COPY } from '@/presentation/copy'
 import { costStatusLabel, formatMoney } from '@/presentation/view-models/format'
 import styles from './assumption-list.module.css'
+import { ScrollRegion } from './scroll-region'
 import summaryCard from './summary-card.module.css'
 
 /**
@@ -27,7 +28,7 @@ export function AssumptionList({
       ) : (
         <>
           <p className={summaryCard.formula}>{copy.formula}</p>
-          <div className={styles.scroll}>
+          <ScrollRegion label={COPY.scrollRegion.table(copy.label)} className={styles.scroll}>
             <table className={styles.table}>
               <caption className={styles.srOnly}>{copy.label}</caption>
               <thead>
@@ -63,7 +64,7 @@ export function AssumptionList({
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         </>
       )}
     </section>

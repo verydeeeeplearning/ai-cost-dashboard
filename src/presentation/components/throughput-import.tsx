@@ -8,7 +8,7 @@ import type {
   ThroughputImportDto,
   ThroughputMeasurementDto,
 } from '@/application/dtos/throughput-import'
-import type { ApplicationErrorDto, FieldIssue, Result } from '@/application/errors'
+import type { FieldIssue, Result } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
 import {
   compactNumber,
@@ -17,13 +17,15 @@ import {
   formatTokens,
   groupDigits,
 } from '@/presentation/view-models/format'
+import { settle, type ScreenErrorDto } from '@/presentation/view-models/screen-result'
+import { ScrollRegion } from './scroll-region'
 import styles from './throughput-import.module.css'
 
 type ImportState =
   | { readonly status: 'idle' }
   | { readonly status: 'reading' }
   | { readonly status: 'done'; readonly result: ThroughputImportDto }
-  | { readonly status: 'failed'; readonly error: ApplicationErrorDto }
+  | { readonly status: 'failed'; readonly error: ScreenErrorDto }
 
 interface ThroughputImportProps {
   readonly importMeasurements: (text: string) => Promise<Result<ThroughputImportDto>>
@@ -54,7 +56,8 @@ export function ThroughputImport(props: ThroughputImportProps) {
     }
     setFileName(file.name)
     setState({ status: 'reading' })
-    const result = await importMeasurements(await file.text())
+    // 파일을 읽지 못하거나 유스케이스가 예외를 던져도 읽는 중 상태에 남지 않도록 실패 결과로 바꾼다.
+    const result = await settle(file.text().then((text) => importMeasurements(text)))
     setState(
       result.ok
         ? { status: 'done', result: result.value }
@@ -146,7 +149,10 @@ function ImportResult({
       {result.measurements.length === 0 ? (
         <p>{copy.empty}</p>
       ) : (
-        <div className={styles.tableWrap}>
+        <ScrollRegion
+          label={COPY.scrollRegion.table(copy.tableCaption)}
+          className={styles.tableWrap}
+        >
           <table className={styles.table}>
             <caption className={styles.caption}>{copy.tableCaption}</caption>
             <thead>
@@ -172,7 +178,7 @@ function ImportResult({
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
       )}
       {result.errors.length === 0 ? null : (
         <ul aria-label={copy.errorsLabel} className={styles.errors}>
@@ -314,7 +320,7 @@ function rowErrorText(error: MeasurementRowErrorDto): string {
     : copy.rowError(row, copy.fields[error.field] ?? error.field, error.message)
 }
 
-function failureText(error: ApplicationErrorDto): string {
+function failureText(error: ScreenErrorDto): string {
   const detail =
     error.issues.length === 0 ? error.message : error.issues.map(fileIssueText).join(', ')
   return COPY.throughputImport.failed(error.code, detail)

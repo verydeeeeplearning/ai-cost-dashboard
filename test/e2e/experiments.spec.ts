@@ -40,7 +40,7 @@ test.describe('비용 절감 실험 화면', () => {
     await expect(caching.getByText('GPU 대안 선택')).toHaveCount(1)
   })
 
-  test('고를 수 없는 업무의 확인란은 흐리게 표시하고, 키보드 초점이 있으면 초점 윤곽선이 보이도록 흐림을 해제한다', async ({
+  test('고를 수 없는 업무의 확인란은 흐리게 표시하고, 마우스로 누르면 흐림을 유지하며, 키보드 초점이 있으면 초점 윤곽선이 보이도록 흐림을 해제한다', async ({
     page,
   }) => {
     await openExperiments(page)
@@ -52,8 +52,14 @@ test.describe('비용 절감 실험 화면', () => {
     await expect(first).toHaveAttribute('aria-disabled', 'true')
     await expect(first).toHaveCSS('opacity', '0.45')
 
+    // 마우스로 누른 초점에는 :focus-visible이 적용되지 않으므로 흐림을 유지한다. Playwright는 aria-disabled 요소를
+    // 사용할 수 없는 요소로 판단하므로, 누름 동작의 사용 가능 검사를 건너뛰도록 force를 둔다.
+    await first.click({ force: true })
+    await expect(first).toBeFocused()
+    await expect(first).not.toBeChecked()
+    await expect(first).toHaveCSS('opacity', '0.45')
+
     // 키보드로 초점을 옮겨야 :focus-visible이 적용된다.
-    await first.focus()
     await page.keyboard.press('Shift+Tab')
     await page.keyboard.press('Tab')
 

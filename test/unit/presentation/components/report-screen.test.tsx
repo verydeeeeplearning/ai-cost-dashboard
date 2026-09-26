@@ -104,7 +104,7 @@ describe('ReportScreen', () => {
 
     // Assert
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      '보고서를 만들지 못했다. 페이지를 새로 고친 뒤 다시 시도한다.',
+      '보고서를 만들 수 없다(UNEXPECTED_ERROR): 예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
     )
   })
 

@@ -12,6 +12,7 @@ import { effectText, rateText, savingsOf } from '@/presentation/view-models/expe
 import { formatMoney } from '@/presentation/view-models/format'
 import { CostValueCell } from './cost-value-cell'
 import styles from './experiment-effect-chart.module.css'
+import { keyboardScrollProps, useKeyboardScroll } from './scroll-region'
 import { useElementWidth } from './use-element-width'
 
 /** 크기를 잴 수 없는 환경(서버 렌더링, 테스트)의 차트 너비다. */
@@ -34,6 +35,7 @@ export function ExperimentEffectChart({ view, rangeLabel, width }: ExperimentEff
   const [boxRef, measured] = useElementWidth()
   const model = experimentEffectChartModel(view, width ?? measured ?? DEFAULT_WIDTH)
   const copy = COPY.experiments.chart
+  const keyboardScroll = useKeyboardScroll(boxRef)
   return (
     <figure className={styles.figure}>
       <figcaption className={styles.caption}>
@@ -53,7 +55,11 @@ export function ExperimentEffectChart({ view, rangeLabel, width }: ExperimentEff
         </span>
       </figcaption>
       <p className={styles.description}>{copy.description(rangeLabel)}</p>
-      <div ref={boxRef} className={styles.box}>
+      <div
+        ref={boxRef}
+        className={styles.box}
+        {...keyboardScrollProps(keyboardScroll, COPY.scrollRegion.chart(copy.title))}
+      >
         {model.rows.length === 0 ? (
           <p className={styles.empty}>{copy.empty}</p>
         ) : mode === 'chart' ? (

@@ -13,7 +13,7 @@ import {
   type UnlinkedNameDto,
 } from '@/application/dtos/model-catalog'
 import { QUALITY_TIERS, type QualityTier } from '@/application/dtos/scenario-input'
-import type { ApplicationErrorDto, Result } from '@/application/errors'
+import type { Result } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
 import {
   agreementText,
@@ -25,7 +25,9 @@ import {
   workbookPriceCount,
 } from '@/presentation/view-models/catalog-view'
 import { tierLabel } from '@/presentation/view-models/format'
+import { settle, type ScreenErrorDto } from '@/presentation/view-models/screen-result'
 import styles from './catalog-screen.module.css'
+import { ScrollRegion } from './scroll-region'
 
 const copy = COPY.catalogPage
 
@@ -47,7 +49,7 @@ type Filters = Pick<ModelCatalogQuery, 'qualityTier' | 'channel' | 'weights'>
 type LoadState =
   | { readonly status: 'loading' }
   | { readonly status: 'ready'; readonly catalog: ModelCatalogDto }
-  | { readonly status: 'error'; readonly error: ApplicationErrorDto }
+  | { readonly status: 'error'; readonly error: ScreenErrorDto }
 
 /**
  * 모델·가격 목록 화면이다. 필터를 바꿀 때마다 유스케이스로 목록을 다시 조회하고, 늦게 도착한 이전 조회 결과는 버린다.
@@ -68,7 +70,8 @@ export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScr
       ...(releaseId === undefined ? {} : { releaseId }),
       ...filters,
     }
-    void services.listModelCatalog(query).then((result) => {
+    // 유스케이스가 예외를 던져도 불러오는 중 상태에 남지 않도록 실패 결과로 바꾼다.
+    void settle(services.listModelCatalog(query)).then((result) => {
       if (current) {
         setState(
           result.ok
@@ -254,7 +257,7 @@ interface ModelTableProps {
 
 function ModelTable({ models, shownId, onSelect }: ModelTableProps) {
   return (
-    <div className={styles.tableWrap}>
+    <ScrollRegion label={COPY.scrollRegion.table(copy.table.caption)} className={styles.tableWrap}>
       <table className={styles.table}>
         <caption className={styles.caption}>{copy.table.caption}</caption>
         <thead>
@@ -321,7 +324,7 @@ function ModelTable({ models, shownId, onSelect }: ModelTableProps) {
         </tbody>
       </table>
       <p className={styles.note}>{copy.table.note}</p>
-    </div>
+    </ScrollRegion>
   )
 }
 
@@ -386,7 +389,10 @@ function ModelDetail({ model, crossoverHref, panelRef, headingRef }: ModelDetail
         {rows.length === 0 ? (
           <p className={styles.empty}>{copy.detail.noPrices}</p>
         ) : (
-          <div className={styles.tableWrap}>
+          <ScrollRegion
+            label={COPY.scrollRegion.table(copy.detail.pricesTitle)}
+            className={styles.tableWrap}
+          >
             <table aria-labelledby={pricesId} className={styles.table}>
               <thead>
                 <tr>
@@ -417,7 +423,7 @@ function ModelDetail({ model, crossoverHref, panelRef, headingRef }: ModelDetail
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         )}
         <p className={styles.note}>
           {copy.detail.unitNote} <a href={crossoverHref}>{copy.detail.crossoverLink}</a>
@@ -431,7 +437,10 @@ function ModelDetail({ model, crossoverHref, panelRef, headingRef }: ModelDetail
         {model.metrics.length === 0 ? (
           <p className={styles.empty}>{copy.detail.noMetrics}</p>
         ) : (
-          <div className={styles.tableWrap}>
+          <ScrollRegion
+            label={COPY.scrollRegion.table(copy.detail.metricsTitle)}
+            className={styles.tableWrap}
+          >
             <table aria-labelledby={metricsId} className={styles.table}>
               <thead>
                 <tr>
@@ -452,7 +461,7 @@ function ModelDetail({ model, crossoverHref, panelRef, headingRef }: ModelDetail
                 ))}
               </tbody>
             </table>
-          </div>
+          </ScrollRegion>
         )}
         <p className={styles.note}>{copy.detail.metricsNote}</p>
       </div>
@@ -522,7 +531,10 @@ function UnlinkedNames({ names }: { readonly names: readonly UnlinkedNameDto[] }
         {copy.unlinked.title}
       </h2>
       <p className={styles.note}>{copy.unlinked.description}</p>
-      <div className={styles.tableWrap}>
+      <ScrollRegion
+        label={COPY.scrollRegion.table(copy.unlinked.title)}
+        className={styles.tableWrap}
+      >
         <table className={styles.table}>
           <thead>
             <tr>
@@ -560,7 +572,7 @@ function UnlinkedNames({ names }: { readonly names: readonly UnlinkedNameDto[] }
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
     </section>
   )
 }

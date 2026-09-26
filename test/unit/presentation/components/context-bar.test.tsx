@@ -171,6 +171,20 @@ describe('ContextBar', () => {
     await waitFor(() => expect(fact('계산 실행')).toBe('계산할 수 없음(INVALID_SCENARIO)'))
   })
 
+  it('계산 유스케이스가 예외를 던지면 계산하는 중 상태에 남지 않고 사유를 표시한다', async () => {
+    // Act
+    renderBar(ready(), {
+      services: {
+        calculateScenario: () => Promise.reject(new Error('결함')),
+        exportCsv: vi.fn(),
+        switchWorkloadSet: vi.fn(),
+      },
+    })
+
+    // Assert
+    await waitFor(() => expect(fact('계산 실행')).toBe('계산할 수 없음(UNEXPECTED_ERROR)'))
+  })
+
   it('공유 링크를 만들어 복사하고 링크를 표시한다', async () => {
     // Arrange
     const user = userEvent.setup()
@@ -372,6 +386,47 @@ describe('ContextBar', () => {
     expect(
       await screen.findByText('CSV 파일을 만들 수 없다(INVALID_SCENARIO).'),
     ).toBeInTheDocument()
+  })
+})
+
+describe('ContextBar 예상하지 못한 오류', () => {
+  it('CSV 내보내기 유스케이스가 예외를 던지면 사유를 알린다', async () => {
+    // Arrange
+    renderBar(ready(), {
+      services: { ...services(), exportCsv: () => Promise.reject(new Error('결함')) },
+    })
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: 'CSV 내보내기' }))
+
+    // Assert
+    expect(
+      await screen.findByText('CSV 파일을 만들 수 없다(UNEXPECTED_ERROR).'),
+    ).toBeInTheDocument()
+  })
+
+  it('견적 방식 전환 유스케이스가 예외를 던지면 사유를 알리고 시나리오를 바꾸지 않는다', async () => {
+    // Arrange
+    const onScenarioChange = vi.fn()
+    renderBar(ready(), {
+      services: {
+        ...services(twoSetRepository()),
+        switchWorkloadSet: () => Promise.reject(new Error('결함')),
+      },
+      onScenarioChange,
+    })
+
+    // Act
+    await userEvent.selectOptions(
+      await within(bar()).findByRole('combobox', { name: '견적 방식' }),
+      'synthetic-tasks',
+    )
+
+    // Assert
+    expect(
+      await within(bar()).findByText('견적 방식을 바꾸지 못했다(UNEXPECTED_ERROR).'),
+    ).toBeInTheDocument()
+    expect(onScenarioChange).not.toHaveBeenCalled()
   })
 })
 

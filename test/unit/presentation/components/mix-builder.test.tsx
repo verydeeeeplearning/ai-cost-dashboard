@@ -231,6 +231,51 @@ describe('MixBuilder', () => {
   })
 })
 
+describe('MixBuilder 예상하지 못한 오류', () => {
+  it('처음 계산에서 유스케이스가 예외를 던지면 계산 중 상태에 남지 않고 새로 고침을 안내한다', async () => {
+    // Arrange
+    const failing: MixServices = {
+      calculateScenario: () => Promise.reject(new Error('결함')),
+      buildDeploymentMix: () => Promise.reject(new Error('결함')),
+    }
+
+    // Act
+    render(<MixBuilder initialScenario={syntheticScenario()} services={failing} />)
+
+    // Assert
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      '계산할 수 없다(UNEXPECTED_ERROR): 예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
+    )
+    expect(screen.queryByText('기준정보를 불러와 계산하는 중이다.')).not.toBeInTheDocument()
+  })
+
+  it('다시 계산에서 유스케이스가 예외를 던지면 입력 오류가 아니라 이전 입력 기준 결과를 표시한다고 알린다', async () => {
+    // Arrange
+    const working = services()
+    let broken = false
+    const flaky: MixServices = {
+      calculateScenario: (input) =>
+        broken ? Promise.reject(new Error('결함')) : working.calculateScenario(input),
+      buildDeploymentMix: (input) =>
+        broken ? Promise.reject(new Error('결함')) : working.buildDeploymentMix(input),
+    }
+    render(<MixBuilder initialScenario={syntheticScenario()} services={flaky} />)
+    const input = await screen.findByLabelText('업무 chat 1년차 참여율(%)')
+    broken = true
+
+    // Act
+    await userEvent.clear(input)
+    await userEvent.type(input, '50')
+
+    // Assert
+    expect(await screen.findByRole('alert')).toHaveTextContent('UNEXPECTED_ERROR')
+    expect(screen.getByRole('status', { name: '계산 상태' })).toHaveTextContent(
+      '다시 계산하지 못해 이전 입력 기준 결과를 표시한다.',
+    )
+    expect(screen.getByTestId('mix-results')).toHaveAttribute('data-stale', 'true')
+  })
+})
+
 describe('MixBuilder 표시 통화', () => {
   it('문맥 막대에서 바꾼 표시 통화와 환율을 반영하고, 화면에서 바꾼 다른 입력은 유지한다', async () => {
     // Arrange: 화면에서 수요 가정을 바꾼다.

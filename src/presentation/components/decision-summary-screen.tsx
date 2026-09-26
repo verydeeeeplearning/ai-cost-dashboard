@@ -9,11 +9,12 @@ import type {
 import type { MixViewDto } from '@/application/dtos/mix-view'
 import type { BudgetInput, ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
-import type { ApplicationErrorDto, Result } from '@/application/errors'
+import type { Result } from '@/application/errors'
 import type { ViewMode } from '@/application/ports/share-state-codec'
 import { COPY } from '@/presentation/copy'
 import { periodRangeLabel, periodSpanLabel } from '@/presentation/view-models/format'
 import { withScenarioField } from '@/presentation/view-models/scenario-edits'
+import { settle, type ScreenErrorDto } from '@/presentation/view-models/screen-result'
 import { statementContextOf } from '@/presentation/view-models/statement-text'
 import {
   summaryEvidence,
@@ -32,6 +33,7 @@ import { KpiStrip } from './kpi-strip'
 import { PeriodCostChart } from './period-cost-chart'
 import { QuestionTabs } from './question-tabs'
 import { CalculationFailure } from './scenario-gate'
+import { ScrollRegion } from './scroll-region'
 import { SensitivityChart } from './sensitivity-chart'
 import summaryCard from './summary-card.module.css'
 import { TippingPointCard } from './tipping-point-card'
@@ -81,7 +83,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
   const { scenario, services, onStateChange, onScenarioChange, onStartWithDefault } = props
   const idPrefix = useId()
   const [loaded, setLoaded] = useState<Loaded>()
-  const [error, setError] = useState<ApplicationErrorDto>()
+  const [error, setError] = useState<ScreenErrorDto>()
   const [viewMode, setViewMode] = useState<ViewMode>(props.initialViewMode ?? 'review')
   const [question, setQuestion] = useState<DecisionQuestionTypeDto>(
     props.initialQuestion ?? 'deployment_mix',
@@ -92,16 +94,18 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
 
   useEffect(() => {
     let cancelled = false
+    // 유스케이스가 예외를 던져도 계산 중 상태에 남지 않도록 실패 결과로 바꾼다.
     void Promise.all([
-      services.calculateScenario(scenario),
-      services.composeDecisionSummary(scenario),
-      services.buildDeploymentMix(scenario),
+      settle(services.calculateScenario(scenario)),
+      settle(services.composeDecisionSummary(scenario)),
+      settle(services.buildDeploymentMix(scenario)),
     ]).then(([overview, summary, mix]) => {
       if (cancelled) {
         return
       }
       if (overview.ok && summary.ok && mix.ok) {
         setLoaded({ overview: overview.value, summary: summary.value, mix: mix.value })
+        setError(undefined)
         return
       }
       const failed = [overview, summary, mix].find((result) => !result.ok)
@@ -150,6 +154,12 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
 
   return (
     <div className={styles.screen} data-view-mode={viewMode}>
+      {/* 다시 계산하지 못하면 이전 입력 기준 결과를 그대로 두므로, 결과가 현재 입력 기준이 아니라는 사실을 알린다. */}
+      {error === undefined ? null : (
+        <p role="alert" className={styles.failure}>
+          {COPY.summaryPage.failed(error.code, error.message)} {COPY.staleResult}
+        </p>
+      )}
       <KpiStrip
         summary={summary}
         rangeLabel={span}
@@ -265,7 +275,7 @@ function PeriodTable({
         </h3>
         <EvidenceButton label={COPY.totalsEvidence.periodsButton} onClick={onShowEvidence} />
       </div>
-      <div className={styles.scroll}>
+      <ScrollRegion label={COPY.scrollRegion.table(copy.periodsTable)} className={styles.scroll}>
         <table className={styles.periods}>
           <caption className={styles.srOnly}>{copy.periodsTable}</caption>
           <thead>
@@ -313,7 +323,7 @@ function PeriodTable({
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
     </Panel>
   )
 }

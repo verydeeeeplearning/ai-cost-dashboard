@@ -7,6 +7,7 @@ import { chartModel, seriesColor } from '@/presentation/view-models/crossover-ch
 import { compactNumber, formatTokens } from '@/presentation/view-models/format'
 import styles from './crossover-chart.module.css'
 import { CostValueCell } from './cost-value-cell'
+import { keyboardScrollProps, useKeyboardScroll } from './scroll-region'
 import { useElementWidth } from './use-element-width'
 
 /** 크기를 잴 수 없는 환경(서버 렌더링, 테스트)의 차트 너비다. */
@@ -30,6 +31,7 @@ export function CrossoverChart({ view, optionName, width, status }: CrossoverCha
   const [boxRef, measured] = useElementWidth()
   const model = chartModel(view, width ?? measured ?? DEFAULT_WIDTH)
   const copy = COPY.chart
+  const keyboardScroll = useKeyboardScroll(boxRef)
   return (
     <figure className={styles.figure}>
       <figcaption className={styles.caption}>
@@ -61,7 +63,11 @@ export function CrossoverChart({ view, optionName, width, status }: CrossoverCha
           </li>
         ))}
       </ul>
-      <div ref={boxRef} className={styles.box}>
+      <div
+        ref={boxRef}
+        className={styles.box}
+        {...keyboardScrollProps(keyboardScroll, COPY.scrollRegion.chart(copy.title))}
+      >
         {mode === 'chart' ? (
           <svg
             role="img"

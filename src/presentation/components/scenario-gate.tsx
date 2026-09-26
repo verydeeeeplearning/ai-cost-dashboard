@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
-import type { ApplicationErrorDto } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
 import type { ReadyScenario, ScenarioLoadState } from '@/presentation/state/scenario-store'
+import type { ScreenErrorDto } from '@/presentation/view-models/screen-result'
 import styles from './scenario-gate.module.css'
 
 interface ScenarioGateProps {
@@ -39,7 +39,7 @@ export function ScenarioGate({ state, onStartWithDefault, children }: ScenarioGa
 interface CalculationFailureProps {
   /** 화면별 실패 문구다. */
   readonly text: string
-  readonly error: ApplicationErrorDto
+  readonly error: ScreenErrorDto
   /** 없으면 기본 시나리오로 시작하는 버튼을 표시하지 않는다. */
   readonly onStartWithDefault?: () => void
 }

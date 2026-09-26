@@ -6,11 +6,16 @@ import type { CrossoverSettings, CrossoverViewDto } from '@/application/dtos/cro
 import type { ScenarioInput, ThroughputInput } from '@/application/dtos/scenario-input'
 import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
 import type { ThroughputImportDto } from '@/application/dtos/throughput-import'
-import type { ApplicationErrorDto, Result } from '@/application/errors'
+import type { Result } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
 import { crossoverStatement } from '@/presentation/view-models/crossover-text'
 import { formatTokens } from '@/presentation/view-models/format'
 import { withDisplaySettings, withScenarioField } from '@/presentation/view-models/scenario-edits'
+import {
+  recalculationStatus,
+  settle,
+  type ScreenErrorDto,
+} from '@/presentation/view-models/screen-result'
 import { billionsToTokens, tokensToBillions } from '@/presentation/view-models/token-units'
 import { CrossoverChart } from './crossover-chart'
 import { CrossoverControls } from './crossover-controls'
@@ -56,7 +61,7 @@ interface Calculated {
 
 interface Outcome {
   readonly request: Request
-  readonly error?: ApplicationErrorDto
+  readonly error?: ScreenErrorDto
 }
 
 /** 입력 칸에 사용자가 입력한 문자열이다. 입력 전에는 계산 결과의 값을 보여준다. */
@@ -91,9 +96,10 @@ export function CrossoverScreen({
 
   useEffect(() => {
     let cancelled = false
+    // 유스케이스가 예외를 던져도 계산 중 상태에 남지 않도록 실패 결과로 바꾼다.
     void Promise.all([
-      services.calculateScenario(request.scenario),
-      services.analyzeCrossover(request.scenario, request.settings),
+      settle(services.calculateScenario(request.scenario)),
+      settle(services.analyzeCrossover(request.scenario, request.settings)),
     ]).then(([overview, view]) => {
       if (cancelled) {
         return
@@ -151,7 +157,7 @@ export function CrossoverScreen({
     }))
   }
   const evidenceTarget = view.costsAtUsage.find((item) => item.optionId === evidenceOptionId)
-  const statusText = error !== undefined ? copy.invalid : calculating ? copy.calculating : ''
+  const statusText = recalculationStatus(error, calculating, copy)
 
   return (
     <div className={styles.screen}>

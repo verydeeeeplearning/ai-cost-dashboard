@@ -522,3 +522,60 @@ describe('CrossoverScreen 문맥 막대의 표시 통화', () => {
     expect(screen.getByLabelText('운영 고정비(월, USD)')).toHaveValue('2000')
   })
 })
+
+describe('CrossoverScreen 예상하지 못한 오류', () => {
+  it('처음 계산에서 유스케이스가 예외를 던지면 계산 중 상태에 남지 않고 새로 고침을 안내한다', async () => {
+    // Act
+    render(
+      <CrossoverScreen
+        initialScenario={syntheticScenario()}
+        services={{
+          calculateScenario: () => Promise.reject(new Error('결함')),
+          analyzeCrossover: () => Promise.reject(new Error('결함')),
+          importMeasurements: async () => success(measured),
+        }}
+      />,
+    )
+
+    // Assert
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      '전환 지점을 계산할 수 없다(UNEXPECTED_ERROR): 예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
+    )
+    expect(screen.queryByText('전환 지점을 계산하는 중이다.')).not.toBeInTheDocument()
+  })
+
+  it('다시 계산에서 유스케이스가 예외를 던지면 입력 오류가 아니라 이전 입력 기준 결과를 표시한다고 알린다', async () => {
+    // Arrange
+    const dependencies = {
+      referenceData: new FakeReferenceDataRepository(crossoverRelease()),
+      hasher: new FakeHasher(),
+    }
+    const analyze = new AnalyzeCrossover(dependencies)
+    const calculate = new CalculateScenario(dependencies)
+    let broken = false
+    const user = userEvent.setup()
+    render(
+      <CrossoverScreen
+        initialScenario={syntheticScenario()}
+        services={{
+          calculateScenario: (input) => calculate.execute(input),
+          analyzeCrossover: (input, settings) =>
+            broken ? Promise.reject(new Error('결함')) : analyze.execute(input, settings),
+          importMeasurements: async () => success(measured),
+        }}
+      />,
+    )
+    const cost = await screen.findByLabelText('운영 고정비(월, USD)')
+    broken = true
+
+    // Act
+    await user.clear(cost)
+    await user.type(cost, '0')
+
+    // Assert
+    expect(await screen.findByRole('alert')).toHaveTextContent('UNEXPECTED_ERROR')
+    expect(screen.getByRole('status', { name: '분석 상태' })).toHaveTextContent(
+      '다시 계산하지 못해 이전 입력 기준 결과를 표시한다.',
+    )
+  })
+})

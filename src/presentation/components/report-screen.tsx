@@ -6,6 +6,7 @@ import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { Result } from '@/application/errors'
 import type { ExportedFile } from '@/application/ports/result-exporter'
 import { COPY } from '@/presentation/copy'
+import { settle, type ScreenResult } from '@/presentation/view-models/screen-result'
 import { downloadFile } from './download-file'
 import styles from './report-screen.module.css'
 import { REPORT_SECTIONS, ReportView } from './report-view'
@@ -26,10 +27,10 @@ interface ReportScreenProps {
   readonly onStartWithDefault?: () => void
 }
 
-/** 시나리오 하나로 만든 보고서다. 유스케이스가 예외를 던지면 결과 대신 'unexpected'를 기록한다. */
+/** 시나리오 하나로 만든 보고서다. 유스케이스가 예외를 던지면 UNEXPECTED_ERROR 실패로 기록한다. */
 interface Built {
   readonly scenario: ScenarioInput
-  readonly result: Result<ReportDto> | 'unexpected'
+  readonly result: ScreenResult<ReportDto>
 }
 
 /**
@@ -47,18 +48,11 @@ export function ReportScreen({
 
   useEffect(() => {
     let cancelled = false
-    void services.buildReport(scenario).then(
-      (result) => {
-        if (!cancelled) {
-          setBuilt({ scenario, result })
-        }
-      },
-      () => {
-        if (!cancelled) {
-          setBuilt({ scenario, result: 'unexpected' })
-        }
-      },
-    )
+    void settle(services.buildReport(scenario)).then((result) => {
+      if (!cancelled) {
+        setBuilt({ scenario, result })
+      }
+    })
     return () => {
       cancelled = true
     }
@@ -71,13 +65,6 @@ export function ReportScreen({
     return <p role="status">{copy.loading}</p>
   }
   const { result } = built
-  if (result === 'unexpected') {
-    return (
-      <div role="alert" className={styles.alert}>
-        <p>{copy.unexpected}</p>
-      </div>
-    )
-  }
   if (!result.ok) {
     return (
       <CalculationFailure

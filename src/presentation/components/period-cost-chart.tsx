@@ -14,6 +14,7 @@ import {
 import { CostValueCell, MoneyAmount } from './cost-value-cell'
 import { EvidenceButton } from './evidence-button'
 import styles from './period-cost-chart.module.css'
+import { keyboardScrollProps, useKeyboardScroll } from './scroll-region'
 import { useElementWidth } from './use-element-width'
 
 /** 크기를 잴 수 없는 환경(서버 렌더링, 테스트)의 차트 너비다. */
@@ -48,6 +49,7 @@ export function PeriodCostChart({
   const [boxRef, measured] = useElementWidth()
   const model = periodCostChartModel(view, periods, budgets, width ?? measured ?? DEFAULT_WIDTH)
   const copy = COPY.periodChart
+  const keyboardScroll = useKeyboardScroll(boxRef)
   const color = (optionId: string) =>
     `var(--series-${(Math.max(model.optionIds.indexOf(optionId), 0) % SERIES_COLORS) + 1})`
   return (
@@ -86,7 +88,11 @@ export function PeriodCostChart({
           </li>
         )}
       </ul>
-      <div ref={boxRef} className={styles.box}>
+      <div
+        ref={boxRef}
+        className={styles.box}
+        {...keyboardScrollProps(keyboardScroll, COPY.scrollRegion.chart(copy.title))}
+      >
         {mode === 'chart' ? (
           <ChartView
             model={model}

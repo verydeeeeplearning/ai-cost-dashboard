@@ -821,6 +821,18 @@ describe('ScenarioLibrary 실패 안내', () => {
     ).toBeVisible()
   })
 
+  it('목록 유스케이스가 예외를 던지면 불러오는 중 상태에 남지 않고 오류 코드와 함께 알린다', async () => {
+    // Act
+    renderLibrary({
+      services: { ...libraryServices(), listScenarios: () => Promise.reject(new Error('결함')) },
+    })
+
+    // Assert
+    expect(
+      await within(dialog()).findByText('저장한 시나리오를 표시하지 못했다(UNEXPECTED_ERROR).'),
+    ).toBeVisible()
+  })
+
   it('저장하지 못하면 오류 코드와 함께 알린다', async () => {
     // Arrange
     renderLibrary({
