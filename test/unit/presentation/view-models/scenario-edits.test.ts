@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
-import { withDemandValue, withScenarioField } from '@/presentation/view-models/scenario-edits'
+import {
+  withDemandValue,
+  withResponseTarget,
+  withScenarioField,
+} from '@/presentation/view-models/scenario-edits'
 import { syntheticScenario, withWorkload } from '../../../support/application'
 
 describe('withScenarioField', () => {
@@ -80,5 +84,33 @@ describe('withDemandValue', () => {
     // Assert
     expect(partly.workloads[0]?.demand).toEqual({ multiplier: '1.2' })
     expect(cleared.workloads[0]).not.toHaveProperty('demand')
+  })
+})
+
+describe('withResponseTarget', () => {
+  const chatOf = (scenario: ReturnType<typeof syntheticScenario>) =>
+    scenario.workloads.find(({ workloadId }) => workloadId === 'chat')
+
+  it('응답 속도 목표 항목 하나를 바꾸고, 입력하지 않은 항목은 빈 값으로 둔다', () => {
+    // Arrange
+    const scenario = syntheticScenario()
+
+    // Act
+    const next = withResponseTarget(scenario, 'chat', 'outputTokens', '500')
+
+    // Assert
+    expect(chatOf(next)?.responseTarget).toEqual({ outputTokens: '500', completionSeconds: '' })
+    expect(chatOf(scenario)).not.toHaveProperty('responseTarget')
+  })
+
+  it('두 항목이 모두 비면 응답 속도 목표를 뺀다', () => {
+    // Arrange
+    const scenario = withResponseTarget(syntheticScenario(), 'chat', 'outputTokens', '500')
+
+    // Act
+    const next = withResponseTarget(scenario, 'chat', 'outputTokens', '')
+
+    // Assert
+    expect(chatOf(next)).not.toHaveProperty('responseTarget')
   })
 })

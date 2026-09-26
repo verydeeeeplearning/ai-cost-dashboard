@@ -2,7 +2,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { CrossoverChart } from '@/presentation/components/crossover-chart'
-import { formatMoney } from '@/presentation/view-models/format'
+import { compactNumber, formatMoney } from '@/presentation/view-models/format'
 import { crossoverFixture } from '../../../support/presentation'
 
 async function renderChart(settings = {}) {
@@ -67,6 +67,18 @@ describe('CrossoverChart', () => {
     expect(
       [...container.querySelectorAll('[data-preset] text')].map((node) => node.textContent),
     ).toEqual(['1년차', '2년차'])
+  })
+
+  it('전환 지점 옆에 전환 사용량을 표시한다', async () => {
+    // Act
+    const { view, container } = await renderChart()
+
+    // Assert
+    const found = view.crossovers.find(({ apiOptionId }) => apiOptionId === 'api-premium')
+    const tokens = found?.result.status === 'found' ? found.result.monthlyTokens : ''
+    expect(container.querySelector('[data-crossover-label="api-premium"]')?.textContent).toBe(
+      `전환 ${compactNumber(tokens)}`,
+    )
   })
 
   it('표 보기는 차트와 같은 사용량과 금액을 표로 보여준다', async () => {

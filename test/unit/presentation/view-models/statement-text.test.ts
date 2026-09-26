@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest'
 import type { ReferenceRelease } from '@/application/reference-data/reference-release'
 import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import { statementText, statementContextOf } from '@/presentation/view-models/statement-text'
-import { syntheticRelease, syntheticScenario, withWorkload } from '../../../support/application'
+import {
+  RESPONSE_TARGET_50,
+  syntheticRelease,
+  syntheticScenario,
+  withWorkload,
+} from '../../../support/application'
 import { summaryFixture } from '../../../support/presentation'
 import { d } from '../../../support/values'
 
@@ -84,6 +89,19 @@ describe('statementText', () => {
     })
     expect(savings?.headline).toContain('비용이')
     expect(budget?.conditions).toEqual([])
+  })
+
+  it('응답 속도를 확인하지 못한 업무가 있으면 조건부 결론과 사유를 만든다', async () => {
+    // Act
+    const [budget] = await textsOf(
+      withWorkload(syntheticScenario(), 'chat', { responseTarget: RESPONSE_TARGET_50 }),
+    )
+
+    // Assert
+    expect(budget).toMatchObject({
+      status: '조건부 결론',
+      reasons: ['응답 속도를 확인하지 못한 업무: 업무 chat'],
+    })
   })
 
   it('결론 표시 조건을 충족하지 않으면 결론 대신 비교 결과와 사유를 만든다', async () => {

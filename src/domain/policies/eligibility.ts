@@ -1,6 +1,14 @@
-import type { DataEnvironment, DeploymentOption } from '@/domain/entities/deployment-option'
+import {
+  maxResponseSpeedOf,
+  type DataEnvironment,
+  type DeploymentOption,
+} from '@/domain/entities/deployment-option'
 import type { DataRequirement, Workload } from '@/domain/entities/workload'
-import { ELIGIBILITY_VIOLATION_CODES } from '@/domain/shared/reason-codes'
+import {
+  ELIGIBILITY_VIOLATION_CODES,
+  UNCONFIRMED_CONDITION_CODES,
+} from '@/domain/shared/reason-codes'
+import type { Decimal } from '@/domain/value-objects/decimal'
 import { meetsQualityTier, type QualityTier } from '@/domain/value-objects/quality-tier'
 
 export interface TierViolation {
@@ -15,10 +23,26 @@ export interface DataConstraintViolation {
   readonly offered: DataEnvironment
 }
 
-export type EligibilityViolation = TierViolation | DataConstraintViolation
+export interface ResponseSpeedViolation {
+  readonly code: typeof ELIGIBILITY_VIOLATION_CODES.responseSpeedInsufficient
+  /** 목표 응답 속도(사용자당 초당 토큰)다. */
+  readonly required: Decimal
+  /** 대안이 제공할 수 있는 최대 응답 속도다. */
+  readonly offered: Decimal
+}
 
+export type EligibilityViolation = TierViolation | DataConstraintViolation | ResponseSpeedViolation
+
+/** 근거가 없어 충족 여부를 확인하지 못한 업무 조건이다. 배포 방식을 차단하지 않고 확인 필요로 표시한다. */
+export interface UnconfirmedCondition {
+  readonly code: typeof UNCONFIRMED_CONDITION_CODES.responseSpeed
+  /** 목표 응답 속도(사용자당 초당 토큰)다. */
+  readonly required: Decimal
+}
+
+/** 조건을 충족하면 선택할 수 있다. 확인하지 못한 조건이 있으면 unconfirmed에 담는다. */
 export type Eligibility =
-  | { readonly eligible: true }
+  | { readonly eligible: true; readonly unconfirmed?: readonly UnconfirmedCondition[] }
   | { readonly eligible: false; readonly violations: readonly EligibilityViolation[] }
 
 /** 업무의 데이터 처리 조건이 요구하는 처리 환경이다. 조건이 없으면 값이 없다. */
@@ -27,7 +51,9 @@ const REQUIRED_ENVIRONMENT: Readonly<Record<DataRequirement, DataEnvironment | u
 
 /**
  * 배포 방식이 업무 조건을 충족하는지 판단한다. 요구 품질 등급 이상이어야 하고, 데이터 처리 조건이
- * 요구하는 처리 환경이어야 한다. 조건을 여러 개 위반하면 위반 사유를 모두 반환한다.
+ * 요구하는 처리 환경이어야 한다. 또한 응답 속도 목표가 있으면 대안의 최대 응답 속도가 목표 이상이어야 한다.
+ * 조건을 여러 개 위반하면 위반 사유를 모두 반환한다. 반면 대안의 응답 속도 근거가 없으면 차단하지 않고
+ * 확인 필요로 반환한다.
  */
 export function evaluateEligibility(workload: Workload, option: DeploymentOption): Eligibility {
   const violations: EligibilityViolation[] = []
@@ -46,8 +72,27 @@ export function evaluateEligibility(workload: Workload, option: DeploymentOption
       offered: option.dataEnvironment,
     })
   }
+  const target = workload.responseTarget
+  const offered = target === undefined ? undefined : maxResponseSpeedOf(option)
+  if (target !== undefined && offered !== undefined && offered.compare(target.interactivity) < 0) {
+    violations.push({
+      code: ELIGIBILITY_VIOLATION_CODES.responseSpeedInsufficient,
+      required: target.interactivity,
+      offered,
+    })
+  }
   if (violations.length === 0) {
-    return Object.freeze({ eligible: true })
+    return target !== undefined && offered === undefined
+      ? Object.freeze({
+          eligible: true,
+          unconfirmed: Object.freeze([
+            Object.freeze({
+              code: UNCONFIRMED_CONDITION_CODES.responseSpeed,
+              required: target.interactivity,
+            }),
+          ]),
+        })
+      : Object.freeze({ eligible: true })
   }
   return Object.freeze({
     eligible: false,

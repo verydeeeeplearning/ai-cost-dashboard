@@ -3,11 +3,18 @@
   gap: 16px;
 }
 
+/* 분석 상태는 차트 제목 줄에 표시한다. 상태 문구가 없으면 공간을 차지하지 않는다. */
+.statusIdle {
+  display: inline-block;
+}
+
 .status {
-  margin: 0;
-  min-height: 1.4em;
-  font-size: 13px;
+  display: inline-block;
+  font-size: 12.5px;
   color: var(--warn-ink);
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  border-radius: 999px;
+  padding: 2px 10px;
 }
 
 .analysisRecord {
@@ -18,29 +25,85 @@
   overflow-wrap: anywhere;
 }
 
+/*
+ * 분석 결과의 배치는 결과 영역의 너비로 정한다. 좁은 폭에서는 분석 조건, 차트, 순위와 비교 결과를 차례로 둔다.
+ * 중간 폭에서는 분석 조건을 위쪽 띠로 두고 차트와 순위·비교 결과를 한 행에 둔다. 넓은 폭에서는 세 영역을 한 행에
+ * 둔다. 문서 순서는 모든 폭에서 분석 조건, 차트, 순위, 비교 결과 순서다.
+ */
 .results {
   display: grid;
   gap: 18px;
   min-width: 0;
+  container: crossover-results / inline-size;
 }
 
 .results[data-stale='true'] {
   opacity: 0.6;
 }
 
-.lab {
+.board {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'controls'
+    'chart'
+    'verdict';
   gap: 24px;
   align-items: start;
 }
 
+.controls {
+  grid-area: controls;
+  min-width: 0;
+}
+
+.chart {
+  grid-area: chart;
+  min-width: 0;
+}
+
 .verdict {
+  grid-area: verdict;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-  gap: 22px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-content: start;
   border-top: 1px solid var(--line);
   padding-top: 16px;
+  min-width: 0;
+}
+
+@container crossover-results (min-width: 960px) {
+  .board {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-areas:
+      'controls controls'
+      'chart verdict';
+  }
+
+  .controls {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .verdict {
+    border-top: 0;
+    padding-top: 0;
+    border-left: 1px solid var(--line);
+    padding-left: 24px;
+  }
+}
+
+@container crossover-results (min-width: 1360px) {
+  .board {
+    grid-template-columns: 280px minmax(0, 1fr) 400px;
+    grid-template-areas: 'controls chart verdict';
+  }
+
+  .controls {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
 }
 
 .statement {
@@ -81,11 +144,4 @@
 .note {
   font-size: 13px;
   color: var(--muted);
-}
-
-@media (max-width: 860px) {
-  .lab,
-  .verdict {
-    grid-template-columns: 1fr;
-  }
 }

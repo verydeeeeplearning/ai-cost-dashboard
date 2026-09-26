@@ -8,6 +8,7 @@ import {
 } from '@/domain/shared/input-guards'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { parseQualityTier, type QualityTier } from '@/domain/value-objects/quality-tier'
+import { createResponseTarget, type ResponseTarget } from '@/domain/value-objects/response-target'
 import { MAX_DAYS_PER_MONTH } from '@/domain/value-objects/units'
 
 /** any는 모든 배포 방식을 허용하고, self_managed_only는 자체 관리 환경만 허용한다. */
@@ -41,6 +42,8 @@ export interface Workload {
   readonly requiredTier: QualityTier
   readonly dataRequirement: DataRequirement
   readonly demandProfile: WorkloadDemandProfile
+  /** 응답 속도 목표다. 없으면 응답 속도 조건을 확인하지 않는다. */
+  readonly responseTarget?: ResponseTarget
 }
 
 export function createWorkload(props: Workload): Workload {
@@ -49,10 +52,15 @@ export function createWorkload(props: Workload): Workload {
   const requiredTier = parseQualityTier(props.requiredTier)
   requireOneOf(props.dataRequirement, DATA_REQUIREMENTS, 'dataRequirement')
   validateDemandProfile(props.demandProfile)
+  const { responseTarget } = props
   const workload: Workload = {
     ...props,
     requiredTier,
     demandProfile: Object.freeze({ ...props.demandProfile }),
+    // 응답 속도는 출력 토큰 수와 완료 시간으로 다시 계산해 두 값과 어긋나지 않게 한다.
+    ...(responseTarget === undefined
+      ? {}
+      : { responseTarget: createResponseTarget(responseTarget) }),
   }
   return Object.freeze(workload)
 }

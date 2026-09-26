@@ -1,4 +1,24 @@
+/* 분석 조건 영역이 넓으면(중간 폭 화면의 위쪽 띠) 조건 항목을 가로로 나열한다. */
 .controls {
+  container: crossover-controls / inline-size;
+}
+
+.fields {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+
+@container crossover-controls (min-width: 640px) {
+  .fields {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    column-gap: 20px;
+    align-items: start;
+  }
+}
+
+/* 마지막 조건 항목과 되돌리기 버튼을 한 칸으로 묶어, 가로로 나열할 때 버튼이 한 줄을 따로 차지하지 않게 한다. */
+.group {
   display: grid;
   gap: 18px;
   align-content: start;
@@ -9,7 +29,8 @@
   gap: 6px;
 }
 
-.control label {
+.control label,
+.label {
   font-size: 13px;
   font-weight: 600;
 }
@@ -94,4 +115,27 @@
   background: var(--surface);
   color: var(--ink);
   cursor: pointer;
+}
+
+.targets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+}
+
+.targets li {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.warning {
+  font-size: 12.5px;
+  color: var(--warn-ink);
+  line-height: 1.5;
 }

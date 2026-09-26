@@ -39,6 +39,13 @@ export interface DemandAssumptionDto {
   readonly userInput: boolean
 }
 
+/** 응답 속도 목표다. 응답 속도(사용자당 초당 토큰)는 출력 토큰 수 ÷ 완료 시간(초)이다. */
+export interface ResponseTargetDto {
+  readonly outputTokens: string
+  readonly completionSeconds: string
+  readonly interactivity: string
+}
+
 export interface WorkloadOverviewDto {
   readonly workloadId: string
   readonly name: string
@@ -49,6 +56,8 @@ export interface WorkloadOverviewDto {
   readonly dataRequirement: DataRequirement
   /** 1인당 요청 수, 요청당 토큰, 배수, 월 근무일 가정이다. */
   readonly demandProfile: Readonly<Record<DemandProfileField, DemandAssumptionDto>>
+  /** 응답 속도 목표다. 없으면 응답 속도 조건을 확인하지 않는다. */
+  readonly responseTarget?: ResponseTargetDto
   readonly demand: readonly WorkloadDemandDto[]
 }
 
@@ -82,6 +91,11 @@ export interface OptionOverviewDto {
   readonly boundary: Readonly<Record<string, 'calculated' | 'bundled' | 'excluded'>>
   /** 필요 인력(FTE), 도입 기간(주), 약정 기간(개월)이다. */
   readonly readiness: Readonly<Record<ReadinessField, ReadinessDto>>
+  /**
+   * 대안이 제공할 수 있는 최대 응답 속도(사용자당 초당 토큰)다. API 대안은 기준정보 값이고, GPU 대안은
+   * 처리량 곡선의 최대 응답 속도다. 값이 없으면 응답 속도 목표가 있는 업무에서 확인 필요로 표시한다.
+   */
+  readonly responseSpeed: ReadinessDto
 }
 
 export interface ThroughputDto {
@@ -89,6 +103,11 @@ export interface ThroughputDto {
   readonly source: ThroughputSource
   readonly sourceRef?: string
   readonly measuredAt?: string
+  /** 응답 속도별 GPU당 월 처리량이다. 응답 속도가 낮은 순서다. */
+  readonly curve?: readonly {
+    readonly interactivity: string
+    readonly tokensPerGpuPerMonth: string
+  }[]
 }
 
 /** 시나리오 입력과 기준정보를 해석한 결과다. 모든 화면의 공통 머리글과 입력 패널에 사용한다. */

@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import type { GpuCapacity } from '@/domain/entities/deployment-option'
+import type { GpuCapacity, GpuThroughput } from '@/domain/entities/deployment-option'
 import { InvalidInputError } from '@/domain/errors/domain-error'
-import { sizeGpus } from '@/domain/services/gpu-sizing'
+import { sizeGpus, type GpuLoad } from '@/domain/services/gpu-sizing'
+import { createResponseTarget, type ResponseTarget } from '@/domain/value-objects/response-target'
+import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
 import { captureError } from '../../../support/capture-error'
 import { d } from '../../../support/values'
 
@@ -17,10 +19,38 @@ const tokensPerGpu = (value: string): GpuCapacity['throughput'] => ({
   source: 'estimated',
 })
 
+/** 응답 속도 목표가 없는 업무 하나의 부하다. */
+const single = (monthlyTokens: string): GpuLoad[] => [
+  { key: 'chat', monthlyTokens: d(monthlyTokens) },
+]
+
+const load = (key: string, monthlyTokens: string, responseTarget?: ResponseTarget): GpuLoad => ({
+  key,
+  monthlyTokens: d(monthlyTokens),
+  ...(responseTarget === undefined ? {} : { responseTarget }),
+})
+
+/** 출력 토큰 수를 10초 안에 완료하는 목표다. 응답 속도는 출력 토큰 수 ÷ 10이다. */
+const within10Seconds = (outputTokens: string): ResponseTarget =>
+  createResponseTarget({ outputTokens: d(outputTokens), completionSeconds: d('10') })
+
+/** 측정점(응답 속도, GPU당 월 처리량)으로 만든 처리량이다. 목표가 없는 업무는 flat 처리량을 사용한다. */
+const measured = (points: readonly (readonly [string, string])[], flat: string): GpuThroughput => ({
+  tokensPerGpuPerMonth: d(flat),
+  source: 'measured',
+  sourceRef: 'InferenceX',
+  curve: createThroughputCurve(
+    points.map(([interactivity, throughput]) => ({
+      interactivity: d(interactivity),
+      throughput: d(throughput),
+    })),
+  ),
+})
+
 describe('sizeGpus', () => {
   it('월 52.325B 토큰 × 여유율 1.2 ÷ GPU당 월 2.0B = 31.395이며, 올림해서 32개다', () => {
     // Act
-    const sizing = sizeGpus({ monthlyTokens: d('52325000000'), capacity: capacity() })
+    const sizing = sizeGpus({ loads: single('52325000000'), capacity: capacity() })
 
     // Assert
     expect(sizing.status).toBe('calculated')
@@ -34,7 +64,7 @@ describe('sizeGpus', () => {
   it('구매 단위가 16개이면 필요 GPU 7개를 16개 단위로 올림한다', () => {
     // Act
     const sizing = sizeGpus({
-      monthlyTokens: d('10148000000'),
+      loads: single('10148000000'),
       capacity: capacity({ gpusPerUnit: d('16') }),
     })
 
@@ -49,7 +79,7 @@ describe('sizeGpus', () => {
   it('반올림한 몫이 정수여도 처리량 합계가 수요보다 작으면 GPU를 1개 더한다', () => {
     // Act
     const sizing = sizeGpus({
-      monthlyTokens: d('15.000000000001'),
+      loads: single('15.000000000001'),
       capacity: capacity({ headroomFactor: d('1'), throughput: tokensPerGpu('3') }),
     })
 
@@ -60,7 +90,7 @@ describe('sizeGpus', () => {
   it('수요가 있으면 처리량이 매우 커도 GPU를 1개 이상 산정한다', () => {
     // Act
     const sizing = sizeGpus({
-      monthlyTokens: d('1'),
+      loads: single('1'),
       capacity: capacity({ throughput: tokensPerGpu('1000000000000000') }),
     })
 
@@ -68,9 +98,21 @@ describe('sizeGpus', () => {
     expect(sizing.status === 'calculated' && sizing.provisionedGpus.toString()).toBe('1')
   })
 
+  it('업무 여러 개의 토큰을 더해 GPU 수를 산정한다', () => {
+    // Act
+    const sizing = sizeGpus({
+      loads: [load('chat', '30000000000'), load('batch', '22325000000')],
+      capacity: capacity(),
+    })
+
+    // Assert
+    expect(sizing.status === 'calculated' && sizing.exactGpus.toString()).toBe('31.395')
+    expect(sizing.evidence.inputs[0]).toMatchObject({ name: 'monthlyTokens', value: '52325000000' })
+  })
+
   it('월 토큰 수요가 0이면 GPU가 필요하지 않다', () => {
     // Act
-    const sizing = sizeGpus({ monthlyTokens: d('0'), capacity: capacity() })
+    const sizing = sizeGpus({ loads: single('0'), capacity: capacity() })
 
     // Assert
     expect(sizing.status === 'calculated' && sizing.provisionedGpus.isZero()).toBe(true)
@@ -79,7 +121,7 @@ describe('sizeGpus', () => {
   it('월 토큰 수요가 0이면 처리량 근거가 없어도 GPU 수는 0이다', () => {
     // Act
     const sizing = sizeGpus({
-      monthlyTokens: d('0'),
+      loads: single('0'),
       capacity: capacity({ throughput: undefined }),
     })
 
@@ -93,7 +135,7 @@ describe('sizeGpus', () => {
   it('처리량 근거가 없으면 GPU 수를 확정하지 않고 미산정으로 반환한다', () => {
     // Act
     const sizing = sizeGpus({
-      monthlyTokens: d('1'),
+      loads: single('1'),
       capacity: capacity({ throughput: undefined }),
     })
 
@@ -111,10 +153,20 @@ describe('sizeGpus', () => {
     ['headroomFactor', { headroomFactor: d('0.99') }],
     ['gpusPerUnit', { gpusPerUnit: d('0') }],
     ['gpusPerUnit', { gpusPerUnit: d('1.5') }],
+    [
+      'throughputCurve',
+      {
+        throughput: {
+          tokensPerGpuPerMonth: d('1'),
+          source: 'measured',
+          curve: { points: [] },
+        },
+      },
+    ],
   ])('%s 값이 규칙에 맞지 않으면 오류다', (field, overrides) => {
     // Act
     const error = captureError(() =>
-      sizeGpus({ monthlyTokens: d('1'), capacity: capacity(overrides) }),
+      sizeGpus({ loads: single('1'), capacity: capacity(overrides) }),
     )
 
     // Assert
@@ -123,14 +175,28 @@ describe('sizeGpus', () => {
   })
 
   it('음수 토큰 수요를 거부한다', () => {
-    expect(() => sizeGpus({ monthlyTokens: d('-1'), capacity: capacity() })).toThrow(
-      InvalidInputError,
+    // Act
+    const error = captureError(() => sizeGpus({ loads: single('-1'), capacity: capacity() }))
+
+    // Assert
+    expect(error).toBeInstanceOf(InvalidInputError)
+    expect((error as InvalidInputError).field).toBe('monthlyTokens')
+  })
+
+  it('같은 키의 부하가 두 번 있으면 거부한다', () => {
+    // Act
+    const error = captureError(() =>
+      sizeGpus({ loads: [load('chat', '1'), load('chat', '2')], capacity: capacity() }),
     )
+
+    // Assert
+    expect(error).toBeInstanceOf(InvalidInputError)
+    expect((error as InvalidInputError).field).toBe('loads')
   })
 
   it('근거에 산식 ID, 여유율, 처리량과 처리량 출처를 기록한다', () => {
     // Act
-    const sizing = sizeGpus({ monthlyTokens: d('52325000000'), capacity: capacity() })
+    const sizing = sizeGpus({ loads: single('52325000000'), capacity: capacity() })
 
     // Assert
     expect(sizing.evidence.formulaId).toBe('capacity.gpu_count')
@@ -144,5 +210,193 @@ describe('sizeGpus', () => {
       code: 'THROUGHPUT_SOURCE',
       value: 'estimated',
     })
+  })
+})
+
+describe('sizeGpus · 응답 속도 목표', () => {
+  /** 응답 속도 10에서 GPU당 월 3.0B, 50에서 1.0B인 곡선이다. 목표가 없는 업무는 3.0B를 사용한다. */
+  const curveCapacity = () =>
+    capacity({
+      headroomFactor: d('1'),
+      throughput: measured(
+        [
+          ['10', '3000000000'],
+          ['50', '1000000000'],
+        ],
+        '3000000000',
+      ),
+    })
+
+  it('곡선이 있으면 목표 응답 속도의 처리량으로 GPU 수를 산정한다', () => {
+    // Act: 목표 30은 10과 50의 중간이므로 처리량은 3.0B와 1.0B의 중간인 2.0B다.
+    const sizing = sizeGpus({
+      loads: [load('chat', '10000000000', within10Seconds('300'))],
+      capacity: curveCapacity(),
+    })
+
+    // Assert
+    expect(sizing.status).toBe('calculated')
+    if (sizing.status !== 'calculated') return
+    expect(sizing.exactGpus.toString()).toBe('5')
+    expect(sizing.requiredGpus.toString()).toBe('5')
+  })
+
+  it('업무마다 목표 응답 속도의 처리량으로 나눈 GPU 수를 더한다', () => {
+    // Act: chat은 6B ÷ 1.0B = 6개, 목표가 없는 batch는 6B ÷ 3.0B = 2개다.
+    const sizing = sizeGpus({
+      loads: [load('chat', '6000000000', within10Seconds('500')), load('batch', '6000000000')],
+      capacity: curveCapacity(),
+    })
+
+    // Assert
+    expect(sizing.status === 'calculated' && sizing.requiredGpus.toString()).toBe('8')
+  })
+
+  it('업무별 GPU 수를 더한 뒤 올림하므로 업무들이 GPU를 함께 사용한다', () => {
+    // Act: chat은 1.5B ÷ 1.0B = 1.5개, batch는 1.5B ÷ 3.0B = 0.5개이며, 합계 2개다.
+    const sizing = sizeGpus({
+      loads: [load('chat', '1500000000', within10Seconds('500')), load('batch', '1500000000')],
+      capacity: curveCapacity(),
+    })
+
+    // Assert
+    expect(sizing.status).toBe('calculated')
+    if (sizing.status !== 'calculated') return
+    expect(sizing.exactGpus.toString()).toBe('2')
+    expect(sizing.requiredGpus.toString()).toBe('2')
+  })
+
+  it('곡선으로 산정하면 업무별 토큰, 목표 응답 속도, 처리량을 근거에 기록한다', () => {
+    // Act
+    const sizing = sizeGpus({
+      loads: [load('chat', '6000000000', within10Seconds('500')), load('batch', '6000000000')],
+      capacity: curveCapacity(),
+    })
+
+    // Assert
+    expect(sizing.evidence.formulaId).toBe('capacity.gpu_count_by_response_speed')
+    expect(sizing.evidence.inputs.map((input) => [input.name, input.value])).toEqual([
+      ['monthlyTokens:chat', '6000000000'],
+      ['responseSpeed:chat', '50'],
+      ['throughputPerGpu:chat', '1000000000'],
+      ['monthlyTokens:batch', '6000000000'],
+      ['throughputPerGpu:batch', '3000000000'],
+      ['headroomFactor', '1'],
+      ['gpusPerUnit', '1'],
+    ])
+    expect(
+      sizing.evidence.inputs.find(({ name }) => name === 'throughputPerGpu:chat')?.sourceRef,
+    ).toBe('InferenceX')
+    expect(sizing.evidence.assumptions).toContainEqual({
+      code: 'THROUGHPUT_SOURCE',
+      value: 'measured',
+    })
+  })
+
+  it('곡선이 있어도 응답 속도 목표가 없으면 기본 처리량으로 산정한다', () => {
+    // Act
+    const sizing = sizeGpus({ loads: single('6000000000'), capacity: curveCapacity() })
+
+    // Assert
+    expect(sizing.evidence.formulaId).toBe('capacity.gpu_count')
+    expect(sizing.status === 'calculated' && sizing.requiredGpus.toString()).toBe('2')
+  })
+
+  it('곡선이 없으면 기본 처리량으로 산정하고 응답 속도 미확인을 기록한다', () => {
+    // Act: 10B × 여유율 1.2 ÷ 2.0B = 6개다.
+    const sizing = sizeGpus({
+      loads: [load('chat', '10000000000', within10Seconds('500'))],
+      capacity: capacity(),
+    })
+
+    // Assert
+    expect(sizing.status === 'calculated' && sizing.requiredGpus.toString()).toBe('6')
+    expect(sizing.evidence.formulaId).toBe('capacity.gpu_count')
+    expect(sizing.evidence.assumptions).toContainEqual({
+      code: 'RESPONSE_SPEED',
+      value: 'unconfirmed',
+    })
+  })
+
+  it('목표 응답 속도가 측정한 최대 응답 속도보다 빠르면 GPU 수를 미산정으로 반환한다', () => {
+    // Act
+    const sizing = sizeGpus({
+      loads: [load('chat', '6000000000', within10Seconds('800'))],
+      capacity: curveCapacity(),
+    })
+
+    // Assert
+    expect(sizing).toMatchObject({
+      status: 'unknown',
+      reasonCode: 'RESPONSE_SPEED_UNSUPPORTED',
+      missingFields: ['throughputCurve'],
+    })
+  })
+
+  it('토큰 수요가 0인 업무는 목표 응답 속도가 측정 범위 밖이어도 GPU 수 산정에서 제외한다', () => {
+    // Act: chat은 수요가 없고, 목표가 없는 batch는 6B ÷ 3.0B = 2개다.
+    const sizing = sizeGpus({
+      loads: [load('chat', '0', within10Seconds('800')), load('batch', '6000000000')],
+      capacity: curveCapacity(),
+    })
+
+    // Assert
+    expect(sizing.status).toBe('calculated')
+    if (sizing.status !== 'calculated') return
+    expect(sizing.requiredGpus.toString()).toBe('2')
+  })
+
+  it('업무별 몫의 반올림으로 합이 정수가 되어도 실제 수요가 더 크면 GPU를 1개 더한다', () => {
+    // Act: 1 ÷ 3 + 0.666666666667 ÷ 1은 1보다 크지만, 반올림한 몫의 합은 1이다.
+    const sizing = sizeGpus({
+      loads: [
+        load('a', '1', within10Seconds('100')),
+        load('b', '0.666666666667', within10Seconds('200')),
+      ],
+      capacity: capacity({
+        headroomFactor: d('1'),
+        throughput: measured(
+          [
+            ['10', '3'],
+            ['20', '1'],
+          ],
+          '3',
+        ),
+      }),
+    })
+
+    // Assert
+    expect(sizing.status).toBe('calculated')
+    if (sizing.status !== 'calculated') return
+    expect(sizing.exactGpus.toString()).toBe('1')
+    expect(sizing.requiredGpus.toString()).toBe('2')
+  })
+
+  it('업무별 몫의 반올림으로 합이 정수를 넘어도 실제 수요가 그 정수 이하이면 GPU를 더하지 않는다', () => {
+    // Act: 6 ÷ 9 + 4 ÷ 6 + 2 ÷ 3 = 2이지만, 반올림한 몫의 합은 2.000000000001이다.
+    const sizing = sizeGpus({
+      loads: [
+        load('a', '6', within10Seconds('100')),
+        load('b', '4', within10Seconds('200')),
+        load('c', '2', within10Seconds('300')),
+      ],
+      capacity: capacity({
+        headroomFactor: d('1'),
+        throughput: measured(
+          [
+            ['10', '9'],
+            ['20', '6'],
+            ['30', '3'],
+          ],
+          '9',
+        ),
+      }),
+    })
+
+    // Assert
+    expect(sizing.status).toBe('calculated')
+    if (sizing.status !== 'calculated') return
+    expect(sizing.exactGpus.toString()).toBe('2.000000000001')
+    expect(sizing.requiredGpus.toString()).toBe('2')
   })
 })

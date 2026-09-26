@@ -1,4 +1,4 @@
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { ScenarioInput, ThroughputInput } from '@/application/dtos/scenario-input'
 import { ApplicationError } from '@/application/errors'
 import type { Hasher } from '@/application/ports/hasher'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
@@ -217,6 +217,26 @@ export class FakeHasher implements Hasher {
       hash = (hash * 0x100000001b3n) & 0xffffffffffffffffn
     }
     return hash.toString(16).padStart(16, '0').repeat(4)
+  }
+}
+
+/** 출력 500토큰을 10초 안에 완료하는 응답 속도 목표다. 사용자당 초당 50토큰이 필요하다. */
+export const RESPONSE_TARGET_50 = Object.freeze({ outputTokens: '500', completionSeconds: '10' })
+
+/**
+ * 측정한 처리량 곡선이다. 응답 속도 10에서 GPU당 월 1.0B, maxInteractivity에서 0.2B이며,
+ * 응답 속도 목표가 없는 업무는 1.0B를 사용한다.
+ */
+export function measuredCurve(maxInteractivity = '40'): ThroughputInput {
+  return {
+    tokensPerGpuPerMonth: '1000000000',
+    source: 'measured',
+    sourceRef: 'bench.csv',
+    measuredAt: '2026-09-01',
+    curve: [
+      { interactivity: '10', tokensPerGpuPerMonth: '1000000000' },
+      { interactivity: maxInteractivity, tokensPerGpuPerMonth: '200000000' },
+    ],
   }
 }
 

@@ -233,3 +233,79 @@ describe('validateScenarioFields 수요 가정', () => {
     expect(issuesOf(input)).toEqual(expected)
   })
 })
+
+describe('validateScenarioFields 응답 속도 목표', () => {
+  it.each<[string, Record<string, string>, [string, string][]]>([
+    ['올바른 값', { outputTokens: '500', completionSeconds: '10' }, []],
+    [
+      '0 출력 토큰',
+      { outputTokens: '0', completionSeconds: '10' },
+      [['workloads.chat.responseTarget.outputTokens', 'OUT_OF_RANGE']],
+    ],
+    [
+      '상한을 넘는 출력 토큰',
+      { outputTokens: '100001', completionSeconds: '10' },
+      [['workloads.chat.responseTarget.outputTokens', 'OUT_OF_RANGE']],
+    ],
+    [
+      '상한을 넘는 완료 시간',
+      { outputTokens: '500', completionSeconds: '3601' },
+      [['workloads.chat.responseTarget.completionSeconds', 'OUT_OF_RANGE']],
+    ],
+    [
+      '완료 시간 누락',
+      { outputTokens: '500', completionSeconds: '' },
+      [['workloads.chat.responseTarget.completionSeconds', 'MISSING']],
+    ],
+    [
+      '형식이 잘못된 출력 토큰',
+      { outputTokens: '5백', completionSeconds: '10' },
+      [['workloads.chat.responseTarget.outputTokens', 'INVALID_DECIMAL']],
+    ],
+  ])('%s', (_label, responseTarget, expected) => {
+    // Arrange
+    const input = unchecked(
+      withWorkload(syntheticScenario(), 'chat', unchecked({ responseTarget }) as never),
+    )
+
+    // Act & Assert
+    expect(issuesOf(input)).toEqual(expected)
+  })
+})
+
+describe('validateScenarioFields 처리량 곡선', () => {
+  const point = (interactivity: string, tokensPerGpuPerMonth: string) => ({
+    interactivity,
+    tokensPerGpuPerMonth,
+  })
+
+  it.each<[string, readonly ReturnType<typeof point>[], [string, string][]]>([
+    ['올바른 곡선', [point('50', '1000000000'), point('10', '3000000000')], []],
+    ['측정점 없음', [], [['throughput.curve', 'EMPTY']]],
+    ['형식이 잘못된 응답 속도', [point('빠름', '1000')], [['throughput.curve', 'INVALID_DECIMAL']]],
+    ['1토큰보다 작은 처리량', [point('10', '0.5')], [['throughput.curve', 'OUT_OF_RANGE']]],
+    [
+      '같은 응답 속도',
+      [point('10', '3000000000'), point('10', '2000000000')],
+      [['throughput.curve', 'DUPLICATE_INTERACTIVITY']],
+    ],
+    [
+      '응답 속도가 높을수록 처리량이 높음',
+      [point('10', '1000000000'), point('50', '2000000000')],
+      [['throughput.curve', 'NOT_DECREASING']],
+    ],
+    [
+      '측정점 65개',
+      Array.from({ length: 65 }, (_, index) => point(String(index + 1), '1000')),
+      [['throughput.curve', 'TOO_MANY_POINTS']],
+    ],
+  ])('%s', (_label, curve, expected) => {
+    // Arrange
+    const input = syntheticScenario({
+      throughput: { tokensPerGpuPerMonth: '3000000000', source: 'measured', curve },
+    })
+
+    // Act & Assert
+    expect(issuesOf(input)).toEqual(expected)
+  })
+})

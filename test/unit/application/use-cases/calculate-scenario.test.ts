@@ -5,7 +5,9 @@ import type { ReferenceRelease } from '@/application/reference-data/reference-re
 import {
   FakeHasher,
   FakeReferenceDataRepository,
+  measuredCurve,
   releaseWithPurchaseOption,
+  RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
   withWorkload,
@@ -203,6 +205,65 @@ describe('CalculateScenario', () => {
       sourceRef: 'Ops!P1',
       note: '인원 수가 없다',
     })
+  })
+
+  it('업무의 응답 속도 목표와 대안의 최대 응답 속도를 원본 위치, 미확인 사유와 함께 반환한다', async () => {
+    // Arrange
+    const base = syntheticRelease()
+    const release = syntheticRelease({
+      options: base.options.map((option) =>
+        option.id === 'api-basic'
+          ? { ...option, responseSpeed: { value: d('80'), sourceRef: 'Api!S1' } }
+          : option.id === 'api-balanced'
+            ? { ...option, responseSpeed: { note: '응답 속도 자료가 없다' } }
+            : option,
+      ),
+    })
+    const scenario = withWorkload(syntheticScenario({ throughput: measuredCurve('40') }), 'chat', {
+      responseTarget: RESPONSE_TARGET_50,
+    })
+
+    // Act
+    const overview = await overviewWith(release, scenario)
+
+    // Assert
+    const workload = (id: string) => overview.workloads.find(({ workloadId }) => workloadId === id)
+    expect(workload('chat')?.responseTarget).toEqual({
+      outputTokens: '500',
+      completionSeconds: '10',
+      interactivity: '50',
+    })
+    expect(workload('analysis')?.responseTarget).toBeUndefined()
+    const byId = Object.fromEntries(overview.options.map((option) => [option.optionId, option]))
+    expect(byId['api-basic']?.responseSpeed).toEqual({
+      status: 'known',
+      value: '80',
+      sourceRef: 'Api!S1',
+    })
+    expect(byId['api-balanced']?.responseSpeed).toEqual({
+      status: 'unknown',
+      note: '응답 속도 자료가 없다',
+    })
+    expect(byId['gpu-rental']?.responseSpeed).toEqual({
+      status: 'known',
+      value: '40',
+      sourceRef: 'bench.csv',
+    })
+    expect(overview.throughput.curve).toEqual([
+      { interactivity: '10', tokensPerGpuPerMonth: '1000000000' },
+      { interactivity: '40', tokensPerGpuPerMonth: '200000000' },
+    ])
+  })
+
+  it('처리량 곡선이 없으면 GPU 대안의 최대 응답 속도는 미확인이다', async () => {
+    // Act
+    const { options, throughput } = await overviewOf()
+
+    // Assert
+    expect(options.find(({ optionId }) => optionId === 'gpu-rental')?.responseSpeed).toEqual({
+      status: 'unknown',
+    })
+    expect(throughput.curve).toBeUndefined()
   })
 
   it('업무별 수요 가정의 현재 값, 기준값, 원본 위치, 사용자 입력 여부를 반환한다', async () => {

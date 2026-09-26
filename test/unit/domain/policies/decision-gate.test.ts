@@ -14,6 +14,7 @@ const gateInput = (overrides: Partial<DecisionGateInput> = {}): DecisionGateInpu
   comparability: comparable,
   workloadsWithoutQualityCondition: [],
   throughputSensitiveOptions: [],
+  responseSpeedUnconfirmed: [],
   ...overrides,
 })
 
@@ -108,6 +109,34 @@ describe('evaluateDecisionGate', () => {
       status: 'conditional',
       reasons: [{ code: 'ESTIMATED_THROUGHPUT', subjects: ['neocloud'] }],
     })
+  })
+
+  it('응답 속도 목표가 있는 업무의 선택 대안이 응답 속도를 확인하지 못했으면 conditional 상태다', () => {
+    // Act
+    const gate = evaluateDecisionGate(gateInput({ responseSpeedUnconfirmed: ['productivity'] }))
+
+    // Assert
+    expect(gate).toEqual({
+      status: 'conditional',
+      reasons: [{ code: 'RESPONSE_SPEED_UNCONFIRMED', subjects: ['productivity'] }],
+    })
+  })
+
+  it('추정 처리량 조건과 응답 속도 확인 필요 조건을 함께 반환한다', () => {
+    // Act
+    const gate = evaluateDecisionGate(
+      gateInput({
+        throughputSensitiveOptions: ['neocloud'],
+        responseSpeedUnconfirmed: ['productivity', 'research'],
+      }),
+    )
+
+    // Assert
+    expect(gate.status).toBe('conditional')
+    expect(gate.reasons).toEqual([
+      { code: 'ESTIMATED_THROUGHPUT', subjects: ['neocloud'] },
+      { code: 'RESPONSE_SPEED_UNCONFIRMED', subjects: ['productivity', 'research'] },
+    ])
   })
 
   it('결론 표시 조건을 충족하지 못하면 추정 처리량 조건보다 comparison_only를 우선한다', () => {

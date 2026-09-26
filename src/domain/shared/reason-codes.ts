@@ -18,6 +18,7 @@ export const REASON_CODES = Object.freeze({
   zeroAllocationWeight: 'ZERO_ALLOCATION_WEIGHT',
   zeroBaseline: 'ZERO_BASELINE',
   zeroBudget: 'ZERO_BUDGET',
+  responseSpeedUnsupported: 'RESPONSE_SPEED_UNSUPPORTED',
 } as const)
 
 /** 전환 지점이나 처리량 임계값을 찾지 못한 사유 코드다. */
@@ -32,6 +33,12 @@ export const SEARCH_REASON_CODES = Object.freeze({
 export const ELIGIBILITY_VIOLATION_CODES = Object.freeze({
   tierInsufficient: 'TIER_INSUFFICIENT',
   dataConstraint: 'DATA_CONSTRAINT',
+  responseSpeedInsufficient: 'RESPONSE_SPEED_INSUFFICIENT',
+} as const)
+
+/** 근거가 없어 업무 조건의 충족 여부를 확인하지 못한 사유 코드다. 배포 방식을 차단하지 않는다. */
+export const UNCONFIRMED_CONDITION_CODES = Object.freeze({
+  responseSpeed: 'RESPONSE_SPEED_UNCONFIRMED',
 } as const)
 
 /** 배포 방식 간 비교 조건이 다른 사유 코드다. */
@@ -47,6 +54,7 @@ export const DECISION_GATE_REASON_CODES = Object.freeze({
   notComparable: 'NOT_COMPARABLE',
   qualityConditionMissing: 'QUALITY_CONDITION_MISSING',
   estimatedThroughput: 'ESTIMATED_THROUGHPUT',
+  responseSpeedUnconfirmed: 'RESPONSE_SPEED_UNCONFIRMED',
 } as const)
 
 /**
@@ -68,6 +76,7 @@ export const SELECTION_ERROR_REASONS = Object.freeze({
 
 export type SearchReasonCode = CodeOf<typeof SEARCH_REASON_CODES>
 export type EligibilityViolationCode = CodeOf<typeof ELIGIBILITY_VIOLATION_CODES>
+export type UnconfirmedConditionCode = CodeOf<typeof UNCONFIRMED_CONDITION_CODES>
 export type ComparabilityIssueCode = CodeOf<typeof COMPARABILITY_ISSUE_CODES>
 export type DecisionGateReasonCode = CodeOf<typeof DECISION_GATE_REASON_CODES>
 export type SelectionErrorReason = CodeOf<typeof SELECTION_ERROR_REASONS>

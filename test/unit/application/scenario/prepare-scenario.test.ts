@@ -6,6 +6,7 @@ import {
   FakeHasher,
   FakeReferenceDataRepository,
   syntheticScenario,
+  withWorkload,
 } from '../../../support/application'
 
 describe('runUseCase', () => {
@@ -71,6 +72,36 @@ describe('prepareScenario', () => {
 
     // Assert
     expect(second.record.inputHash).toBe(first.record.inputHash)
+  })
+
+  it('응답 속도 목표와 처리량 곡선을 해시에 포함하고, 수치 표기 차이는 같은 해시로 정규화한다', async () => {
+    // Arrange
+    const withTarget = (outputTokens: string, interactivity: string) =>
+      withWorkload(
+        syntheticScenario({
+          throughput: {
+            tokensPerGpuPerMonth: '1000000000',
+            source: 'measured',
+            curve: [
+              { interactivity, tokensPerGpuPerMonth: '1000000000' },
+              { interactivity: '60', tokensPerGpuPerMonth: '200000000' },
+            ],
+          },
+        }),
+        'chat',
+        { responseTarget: { outputTokens, completionSeconds: '10' } },
+      )
+
+    // Act
+    const [plain, target, same] = await Promise.all([
+      prepareScenario(syntheticScenario(), dependencies()),
+      prepareScenario(withTarget('500', '10'), dependencies()),
+      prepareScenario(withTarget('500.0', '10.00'), dependencies()),
+    ])
+
+    // Assert
+    expect(target.record.inputHash).not.toBe(plain.record.inputHash)
+    expect(same.record.inputHash).toBe(target.record.inputHash)
   })
 
   it('예산을 해시에 포함하고, 같은 금액의 표기 차이는 같은 해시로 정규화한다', async () => {

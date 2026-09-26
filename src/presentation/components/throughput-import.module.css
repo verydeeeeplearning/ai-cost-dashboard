@@ -35,6 +35,102 @@
   font-weight: 600;
 }
 
+/* 파일 입력은 투명하게 버튼 위에 겹쳐 두어, 브라우저 언어와 관계없이 한국어 버튼을 보여준다. */
+.picker {
+  position: relative;
+  display: inline-flex;
+}
+
+.fileInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.fileButton {
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.fileInput:hover + .fileButton {
+  background: var(--surface-2);
+}
+
+.fileInput:focus-visible + .fileButton {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.fileName {
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.curves {
+  display: grid;
+  gap: 8px;
+}
+
+.subheading {
+  margin: 0;
+  font-size: 14px;
+}
+
+.curveList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 8px;
+}
+
+.curve {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'name action'
+    'details action';
+  gap: 4px 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.curve[data-applied='true'] {
+  border-color: var(--accent);
+  background: var(--accent-weak);
+}
+
+.curveName {
+  grid-area: name;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.curveDetails {
+  grid-area: details;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.curve .button {
+  grid-area: action;
+}
+
 .result {
   display: grid;
   gap: 10px;

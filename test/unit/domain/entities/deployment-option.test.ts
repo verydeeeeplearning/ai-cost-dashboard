@@ -3,11 +3,13 @@ import {
   commitmentMonthsOf,
   createApiOption,
   createGpuOption,
+  maxResponseSpeedOf,
   readinessOf,
   type ApiOptionProps,
   type GpuOptionProps,
 } from '@/domain/entities/deployment-option'
 import { InvalidInputError } from '@/domain/errors/domain-error'
+import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
 import { apiOptionProps, gpuOptionProps } from '../../../support/builders'
 import { captureError } from '../../../support/capture-error'
 import { d } from '../../../support/values'
@@ -182,6 +184,74 @@ describe('createGpuOption', () => {
     ],
   ])('%s 값이 규칙에 맞지 않으면 거부한다', (field, overrides) => {
     expectInvalidField(() => createGpuOption(gpuOptionProps(overrides)), field)
+  })
+})
+
+describe('maxResponseSpeedOf', () => {
+  it('API 대안은 기준정보의 응답 속도를, GPU 대안은 처리량 곡선의 최대 응답 속도를 반환한다', () => {
+    // Arrange
+    const api = createApiOption(
+      apiOptionProps({ responseSpeed: { interactivity: d('80'), sourceRef: 'provider-docs' } }),
+    )
+    const base = gpuOptionProps()
+    const gpu = createGpuOption({
+      ...base,
+      capacity: {
+        ...base.capacity,
+        throughput: {
+          tokensPerGpuPerMonth: d('3000000000'),
+          source: 'measured',
+          curve: createThroughputCurve([
+            { interactivity: d('10'), throughput: d('3000000000') },
+            { interactivity: d('60'), throughput: d('900000000') },
+          ]),
+        },
+      },
+    })
+
+    // Act & Assert
+    expect(maxResponseSpeedOf(api)?.toString()).toBe('80')
+    expect(maxResponseSpeedOf(gpu)?.toString()).toBe('60')
+    expect(Object.isFrozen(api.responseSpeed)).toBe(true)
+  })
+
+  it('응답 속도 근거가 없으면 값이 없다', () => {
+    expect(maxResponseSpeedOf(createApiOption(apiOptionProps()))).toBeUndefined()
+    expect(maxResponseSpeedOf(createGpuOption(gpuOptionProps()))).toBeUndefined()
+  })
+
+  it('0 이하의 API 응답 속도를 거부한다', () => {
+    expectInvalidField(
+      () => createApiOption(apiOptionProps({ responseSpeed: { interactivity: d('0') } })),
+      'responseSpeed',
+    )
+  })
+
+  it('규칙에 맞지 않는 GPU 처리량 곡선을 거부한다', () => {
+    // Arrange
+    const base = gpuOptionProps()
+
+    // Act & Assert
+    expectInvalidField(
+      () =>
+        createGpuOption({
+          ...base,
+          capacity: {
+            ...base.capacity,
+            throughput: {
+              tokensPerGpuPerMonth: d('1'),
+              source: 'measured',
+              curve: {
+                points: [
+                  { interactivity: d('10'), throughput: d('1') },
+                  { interactivity: d('10'), throughput: d('1') },
+                ],
+              },
+            },
+          },
+        }),
+      'throughputCurve',
+    )
   })
 })
 

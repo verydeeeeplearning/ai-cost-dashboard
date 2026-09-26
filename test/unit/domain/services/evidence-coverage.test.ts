@@ -16,6 +16,8 @@ import {
 } from '@/domain/services/unit-cost'
 import { calculatedCost } from '@/domain/value-objects/cost-value'
 import type { Evidence } from '@/domain/value-objects/evidence'
+import { createResponseTarget } from '@/domain/value-objects/response-target'
+import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
 import { tokenVolume } from '@/domain/value-objects/token-volume'
 import { capacityPeriod, gpuOptionProps } from '../../../support/builders'
 import { d, usd } from '../../../support/values'
@@ -42,7 +44,10 @@ function runAllCalculations() {
       recurringCosts: [{ component: 'personnel', basis: 'per_year', amount: d('240000') }],
     }),
   )
-  const sizing = sizeGpus({ monthlyTokens: d('2000000000'), capacity: option.capacity })
+  const sizing = sizeGpus({
+    loads: [{ key: 'usage', monthlyTokens: d('2000000000') }],
+    capacity: option.capacity,
+  })
   const selfHost = calculateSelfHostCost(option, [
     capacityPeriod('Y1', '12', '2000000000'),
     capacityPeriod('Y2', '12', '4000000000'),
@@ -73,6 +78,31 @@ function runAllCalculations() {
     tokensPerSecondPerGpu: d('1000'),
     utilization: d('0.75'),
   })
+  const sizingByResponseSpeed = sizeGpus({
+    loads: [
+      {
+        key: 'chat',
+        monthlyTokens: d('2000000000'),
+        responseTarget: createResponseTarget({
+          outputTokens: d('500'),
+          completionSeconds: d('10'),
+        }),
+      },
+      { key: 'batch', monthlyTokens: d('1000000000') },
+    ],
+    capacity: {
+      headroomFactor: d('1.2'),
+      gpusPerUnit: d('1'),
+      throughput: {
+        tokensPerGpuPerMonth: d('2000000000'),
+        source: 'measured',
+        curve: createThroughputCurve([
+          { interactivity: d('10'), throughput: d('2000000000') },
+          { interactivity: d('60'), throughput: d('800000000') },
+        ]),
+      },
+    },
+  })
 
   const evidences: Evidence[] = [
     demand.evidence,
@@ -91,6 +121,7 @@ function runAllCalculations() {
     perRequest.evidence,
     budget.evidence,
     throughput.evidence,
+    sizingByResponseSpeed.evidence,
   ]
   return {
     results: {
@@ -106,6 +137,7 @@ function runAllCalculations() {
       perRequest,
       budget,
       throughput,
+      sizingByResponseSpeed,
     },
     evidences,
   }

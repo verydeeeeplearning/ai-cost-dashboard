@@ -169,6 +169,101 @@ describe('chartModel', () => {
     expect(Math.abs((second?.y ?? 0) - (first?.y ?? 0))).toBeGreaterThanOrEqual(16)
   })
 
+  it('곡선 끝 이름표는 14px 이상 벌리고, 차트 아래쪽을 넘으면 위로 옮긴다', () => {
+    // Arrange: 세 곡선의 마지막 금액이 같고 금액 축의 가장 아래에 있다.
+    const tokens = ['1000000000', '100000000000'] as const
+    const series = ['a', 'b', 'c'].map((optionId) => ({
+      optionId,
+      kind: 'api' as const,
+      points: [
+        { monthlyTokens: tokens[0], cost: usd('100000') },
+        { monthlyTokens: tokens[1], cost: usd('100') },
+      ],
+    }))
+
+    // Act
+    const model = chartModel(input({ series, costsAtUsage: [], crossovers: [] }), 720)
+
+    // Assert
+    const positions = model.labels.map(({ y }) => y).toSorted((left, right) => left - right)
+    expect(positions).toHaveLength(3)
+    positions.slice(1).forEach((y, index) => {
+      expect(y - (positions[index] ?? 0)).toBeGreaterThanOrEqual(14)
+    })
+    expect(Math.max(...positions)).toBeLessThanOrEqual(model.plot.bottom)
+  })
+
+  describe('전환 지점 이름표', () => {
+    /** 월 사용량 monthlyTokens, 월 비용 amount에서 전환하는 입력이다. */
+    const crossoverAt = (monthlyTokens: string, amount: string) =>
+      input({
+        crossovers: [
+          {
+            apiOptionId: 'api',
+            result: {
+              status: 'found',
+              monthlyTokens,
+              selfHostCost: { amount, currency: 'USD' },
+              apiCost: { amount, currency: 'USD' },
+            },
+          },
+        ],
+      })
+
+    it('전환 사용량을 표시하고, 기본으로 점의 왼쪽 위에 둔다', () => {
+      // Arrange: 로그 척도에서 API 비용 선의 기울기는 GPU 비용 선의 기울기보다 같거나 크다. 따라서 전환 지점의
+      // 왼쪽 위와 오른쪽 아래에는 두 선이 지나가지 않는다.
+      const [crossover] = chartModel(input(), 720).crossovers
+
+      // Assert
+      expect(crossover).toMatchObject({ label: '전환 31.6B', labelAnchor: 'end' })
+      expect(crossover?.labelX).toBeLessThan(crossover?.x ?? 0)
+      expect(crossover?.labelY).toBeLessThan(crossover?.y ?? 0)
+    })
+
+    it('차트 왼쪽 끝에 가까우면 점의 오른쪽 아래에 둔다', () => {
+      // Act
+      const [crossover] = chartModel(crossoverAt('1200000000', '1000'), 720).crossovers
+
+      // Assert
+      expect(crossover).toMatchObject({ label: '전환 1.2B', labelAnchor: 'start' })
+      expect(crossover?.labelX).toBeGreaterThan(crossover?.x ?? 0)
+      expect(crossover?.labelY).toBeGreaterThan(crossover?.y ?? 0)
+    })
+
+    it('차트 위쪽 끝에 가까우면 점의 오른쪽 아래에 둔다', () => {
+      // Act: 금액 축의 가장 높은 금액($10K)에서 전환한다.
+      const [crossover] = chartModel(crossoverAt('31622776602', '10000'), 720).crossovers
+
+      // Assert
+      expect(crossover?.labelAnchor).toBe('start')
+      expect(crossover?.labelY).toBeGreaterThan(crossover?.y ?? 0)
+    })
+
+    it('차트 왼쪽 아래 끝에 가까우면 점의 오른쪽 위에 둔다', () => {
+      // Act: 사용량 범위의 가장 작은 사용량과 금액 축의 가장 낮은 금액($100)에서 전환한다.
+      const [crossover] = chartModel(crossoverAt('1000000000', '100'), 720).crossovers
+
+      // Assert
+      expect(crossover?.labelAnchor).toBe('start')
+      expect(crossover?.labelY).toBeLessThan(crossover?.y ?? 0)
+    })
+
+    it('차트 오른쪽 위 끝에 가까우면 점의 왼쪽 아래에 둔다', () => {
+      // Act: 사용량 범위의 가장 큰 사용량과 금액 축의 가장 높은 금액($10K)에서 전환한다.
+      const [crossover] = chartModel(crossoverAt('100000000000', '10000'), 720).crossovers
+
+      // Assert
+      expect(crossover?.labelAnchor).toBe('end')
+      expect(crossover?.labelY).toBeGreaterThan(crossover?.y ?? 0)
+    })
+  })
+
+  it('넓은 차트는 높이를 460px까지 늘린다', () => {
+    expect(chartModel(input(), 720).height).toBe(396)
+    expect(chartModel(input(), 1200).height).toBe(460)
+  })
+
   it('산정한 금액이 없으면 선 없이 기본 금액 축을 사용한다', () => {
     // Act
     const model = chartModel(

@@ -7,12 +7,13 @@ import {
   sliderToUsage,
   usageToSlider,
 } from '@/presentation/view-models/crossover-chart'
-import { compactNumber, formatTokens } from '@/presentation/view-models/format'
+import { compactNumber, formatSpeed, formatTokens } from '@/presentation/view-models/format'
 import styles from './crossover-controls.module.css'
 
 interface CrossoverControlsProps {
   readonly view: CrossoverViewDto
   readonly optionName: (optionId: string) => string
+  readonly workloadName: (workloadId: string) => string
   readonly selfHostOptionId: string
   /** 선택한 월 사용량이다. 계산이 끝나기 전에도 막대가 바로 움직이도록 조작 값을 쓴다. */
   readonly monthlyTokens: string
@@ -26,83 +27,145 @@ interface CrossoverControlsProps {
   readonly onReset: () => void
 }
 
-/** 전환 지점 분석 조건이다. 자체 운영 대안, 월 사용량, GPU당 월 처리량, 운영 고정비를 바꾼다. */
+/**
+ * 전환 지점 분석 조건이다. 자체 운영 대안, 월 사용량, GPU당 월 처리량, 운영 고정비를 바꾸고, 사용량에 포함한
+ * 업무의 응답 속도 목표를 보여준다.
+ */
 export function CrossoverControls(props: CrossoverControlsProps) {
   const { view, optionName, monthlyTokens, issues } = props
   const copy = COPY.crossoverPage
-  const ids = { select: useId(), slider: useId(), throughput: useId(), operating: useId() }
+  const ids = {
+    select: useId(),
+    slider: useId(),
+    throughput: useId(),
+    targets: useId(),
+    operating: useId(),
+  }
   const issueOf = (field: string) =>
     issues.find((issue) => issue.path === `crossover.${field}`)?.message
   const throughputIssue = issueOf('tokensPerGpuPerMonth')
   const operatingIssue = issueOf('operatingCostPerMonth')
+  const hasCurve = (view.throughput.curve?.length ?? 0) > 0
   return (
     <section aria-label={copy.controls} className={styles.controls}>
-      <div className={styles.control}>
-        <label htmlFor={ids.select}>{copy.selfHostLabel}</label>
-        <select
-          id={ids.select}
-          value={props.selfHostOptionId}
-          onChange={(event) => props.onSelfHostChange(event.target.value)}
-        >
-          {view.selfHostCandidates.map((optionId) => (
-            <option key={optionId} value={optionId}>
-              {optionName(optionId)}
-            </option>
-          ))}
-        </select>
-        <span className={styles.hint}>{copy.selfHostHint}</span>
-      </div>
-      <div className={styles.control}>
-        <div className={styles.row}>
-          <label htmlFor={ids.slider}>{copy.usageLabel}</label>
-          <span className={styles.readout}>{copy.usageReadout(formatTokens(monthlyTokens))}</span>
+      <div className={styles.fields}>
+        <div className={styles.control}>
+          <label htmlFor={ids.select}>{copy.selfHostLabel}</label>
+          <select
+            id={ids.select}
+            value={props.selfHostOptionId}
+            onChange={(event) => props.onSelfHostChange(event.target.value)}
+          >
+            {view.selfHostCandidates.map((optionId) => (
+              <option key={optionId} value={optionId}>
+                {optionName(optionId)}
+              </option>
+            ))}
+          </select>
+          <span className={styles.hint}>{copy.selfHostHint}</span>
         </div>
-        <input
-          id={ids.slider}
-          type="range"
-          min={0}
-          max={SLIDER_STEPS}
-          step={1}
-          value={usageToSlider(monthlyTokens, view.range)}
-          aria-valuetext={formatTokens(monthlyTokens)}
-          onChange={(event) =>
-            props.onUsageChange(sliderToUsage(Number(event.target.value), view.range))
-          }
+        <div className={styles.control}>
+          <div className={styles.row}>
+            <label htmlFor={ids.slider}>{copy.usageLabel}</label>
+            <span className={styles.readout}>{copy.usageReadout(formatTokens(monthlyTokens))}</span>
+          </div>
+          <input
+            id={ids.slider}
+            type="range"
+            min={0}
+            max={SLIDER_STEPS}
+            step={1}
+            value={usageToSlider(monthlyTokens, view.range)}
+            aria-valuetext={formatTokens(monthlyTokens)}
+            onChange={(event) =>
+              props.onUsageChange(sliderToUsage(Number(event.target.value), view.range))
+            }
+          />
+          <div role="group" aria-label={copy.usagePresets} className={styles.presets}>
+            {view.usagePresets.map((preset) => (
+              <button
+                key={preset.periodId}
+                type="button"
+                className={styles.preset}
+                aria-pressed={preset.monthlyTokens === monthlyTokens}
+                onClick={() => props.onUsageChange(preset.monthlyTokens)}
+              >
+                {copy.presetButton(preset.label, compactNumber(preset.monthlyTokens))}
+              </button>
+            ))}
+          </div>
+        </div>
+        <TextControl
+          id={ids.throughput}
+          label={copy.throughputLabel}
+          hint={hasCurve ? copy.throughputHintWithCurve : copy.throughputHint}
+          value={props.throughputText}
+          issue={throughputIssue}
+          onChange={props.onThroughputChange}
         />
-        <div role="group" aria-label={copy.usagePresets} className={styles.presets}>
-          {view.usagePresets.map((preset) => (
-            <button
-              key={preset.periodId}
-              type="button"
-              className={styles.preset}
-              aria-pressed={preset.monthlyTokens === monthlyTokens}
-              onClick={() => props.onUsageChange(preset.monthlyTokens)}
-            >
-              {copy.presetButton(preset.label, compactNumber(preset.monthlyTokens))}
-            </button>
-          ))}
+        <div className={styles.control}>
+          <span id={ids.targets} className={styles.label}>
+            {copy.responseTargets}
+          </span>
+          <ResponseTargets
+            view={view}
+            hasCurve={hasCurve}
+            labelledBy={ids.targets}
+            workloadName={props.workloadName}
+          />
+        </div>
+        <div className={styles.group}>
+          <TextControl
+            id={ids.operating}
+            label={copy.operatingCostLabel}
+            hint={copy.operatingCostHint}
+            value={props.operatingCostText}
+            issue={operatingIssue}
+            onChange={props.onOperatingCostChange}
+          />
+          <button type="button" className={styles.reset} onClick={props.onReset}>
+            {copy.reset}
+          </button>
         </div>
       </div>
-      <TextControl
-        id={ids.throughput}
-        label={copy.throughputLabel}
-        hint={copy.throughputHint}
-        value={props.throughputText}
-        issue={throughputIssue}
-        onChange={props.onThroughputChange}
-      />
-      <TextControl
-        id={ids.operating}
-        label={copy.operatingCostLabel}
-        hint={copy.operatingCostHint}
-        value={props.operatingCostText}
-        issue={operatingIssue}
-        onChange={props.onOperatingCostChange}
-      />
-      <button type="button" className={styles.reset} onClick={props.onReset}>
-        {copy.reset}
-      </button>
     </section>
+  )
+}
+
+/**
+ * 응답 속도 목표 목록이다. 처리량 곡선이 없으면 목표 응답 속도를 GPU 수 산정에 반영하지 못했다고 알린다.
+ */
+function ResponseTargets({
+  view,
+  hasCurve,
+  labelledBy,
+  workloadName,
+}: {
+  readonly view: CrossoverViewDto
+  readonly hasCurve: boolean
+  readonly labelledBy: string
+  readonly workloadName: (workloadId: string) => string
+}) {
+  const copy = COPY.crossoverPage
+  if (view.responseTargets.length === 0) {
+    return <span className={styles.hint}>{copy.responseTargetsNone}</span>
+  }
+  return (
+    <>
+      <ul aria-labelledby={labelledBy} className={styles.targets}>
+        {view.responseTargets.map((target) => (
+          <li key={target.workloadId}>
+            {copy.responseTargetItem(
+              workloadName(target.workloadId),
+              formatSpeed(target.interactivity),
+            )}
+          </li>
+        ))}
+      </ul>
+      <span className={hasCurve ? styles.hint : styles.warning}>
+        {hasCurve ? copy.responseTargetsHint : copy.responseTargetsNoCurve}
+      </span>
+    </>
   )
 }
 

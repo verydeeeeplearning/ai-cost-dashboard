@@ -66,5 +66,5 @@ export function capacityPeriod(
   months: string,
   monthlyTokens: string,
 ): CapacityPeriod {
-  return { periodId, months: d(months), monthlyTokens: d(monthlyTokens) }
+  return { periodId, months: d(months), loads: [{ key: 'usage', monthlyTokens: d(monthlyTokens) }] }
 }

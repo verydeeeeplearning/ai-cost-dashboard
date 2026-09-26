@@ -90,9 +90,10 @@ describe('createContainer', () => {
     // Act
     const imported = valueOf(await container.importThroughputMeasurements.execute(csv))
     const [measurement] = imported.measurements
-    if (measurement === undefined) throw new Error('측정값이 없다')
+    const [curve] = imported.curves
+    if (measurement === undefined || curve === undefined) throw new Error('측정값이 없다')
     const crossover = valueOf(
-      await container.analyzeCrossover.execute({ ...scenario, throughput: measurement.throughput }),
+      await container.analyzeCrossover.execute({ ...scenario, throughput: curve.throughput }),
     )
 
     // Assert: 2,500 × 3,600 × 730 × 0.75(Infra TCO!AD49)
@@ -104,8 +105,9 @@ describe('createContainer', () => {
     expect(crossover.throughput).toEqual({
       tokensPerGpuPerMonth: '4927500000',
       source: 'measured',
-      sourceRef: 'InferenceX · Llama 4 Scout · A100 · 50 tok/s/user',
+      sourceRef: 'InferenceX · Llama 4 Scout · A100',
       measuredAt: '2026-09-01',
+      curve: [{ interactivity: '50', tokensPerGpuPerMonth: '4927500000' }],
     })
   })
 

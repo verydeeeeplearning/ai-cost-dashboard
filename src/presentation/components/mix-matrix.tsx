@@ -16,6 +16,7 @@ import {
   formatMoneyFull,
   reasonText,
   requiredTierText,
+  unconfirmedText,
   violationText,
 } from '@/presentation/view-models/format'
 import { matrixColumns, modelSummary } from '@/presentation/view-models/mix-matrix'
@@ -203,7 +204,12 @@ function MatrixCell({
     )
   }
   const delta = cell.deltaIfSelected
-  const spoken = [costText(cell.cumulative), ...(cell.baseline ? [COPY.matrix.baseline] : [])]
+  const unconfirmed = cell.unconfirmed.map(unconfirmedText)
+  const spoken = [
+    costText(cell.cumulative),
+    ...unconfirmed,
+    ...(cell.baseline ? [COPY.matrix.baseline] : []),
+  ]
   const model = modelSummary(option.model)
   return (
     <div className={styles.cellGroup}>
@@ -231,6 +237,12 @@ function MatrixCell({
             )}
           </span>
         )}
+        {unconfirmed.map((text) => (
+          <span key={text} className={styles.warning}>
+            <span aria-hidden="true">▲ </span>
+            {text}
+          </span>
+        ))}
         <span className={styles.status}>
           {cell.selected ? (
             <span className={styles.selected}>{COPY.matrix.selected}</span>

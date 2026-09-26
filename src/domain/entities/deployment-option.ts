@@ -17,6 +17,12 @@ import { Decimal } from '@/domain/value-objects/decimal'
 import { isCurrencyCode } from '@/domain/value-objects/money'
 import type { PricingCondition } from '@/domain/value-objects/pricing-condition'
 import { parseQualityTier, type QualityTier } from '@/domain/value-objects/quality-tier'
+import {
+  createThroughputCurve,
+  maxInteractivityOf,
+  validateThroughputCurve,
+  type ThroughputCurve,
+} from '@/domain/value-objects/throughput-curve'
 
 /** provider_managed는 공급업체 환경에서 처리하고, self_managed는 자체 관리 GPU 환경에서 처리한다. */
 export const DATA_ENVIRONMENTS = Object.freeze(['provider_managed', 'self_managed'] as const)
@@ -62,10 +68,18 @@ export const THROUGHPUT_SOURCES = Object.freeze(['estimated', 'measured'] as con
 export type ThroughputSource = (typeof THROUGHPUT_SOURCES)[number]
 
 export interface GpuThroughput {
-  /** 가동률을 반영한 GPU당 월 처리 토큰 수다. 계산에서 가동률을 다시 차감하지 않는다. */
+  /**
+   * 가동률을 반영한 GPU당 월 처리 토큰 수다. 응답 속도 목표가 없는 업무에 사용한다.
+   * 계산에서 가동률을 다시 차감하지 않는다.
+   */
   readonly tokensPerGpuPerMonth: Decimal
   readonly source: ThroughputSource
   readonly sourceRef?: string
+  /**
+   * 응답 속도별 GPU당 월 처리 토큰 수의 곡선이다. 가동률을 반영한 값이다.
+   * 응답 속도 목표가 있는 업무는 목표 응답 속도의 처리량을 사용한다.
+   */
+  readonly curve?: ThroughputCurve
 }
 
 export interface GpuCapacity {
@@ -157,10 +171,18 @@ interface DeploymentOptionBase {
   readonly readiness?: OperationalReadiness
 }
 
+/** API 대안이 제공하는 응답 속도(사용자당 초당 토큰)와 원본 위치다. */
+export interface ResponseSpeed {
+  readonly interactivity: Decimal
+  readonly sourceRef?: string
+}
+
 export interface ApiDeploymentOption extends DeploymentOptionBase {
   readonly kind: 'api'
   readonly channel: ApiChannel
   readonly pricing: TokenPricing
+  /** 응답 속도다. 확인하지 못했으면 비워 두고, 응답 속도 목표가 있는 업무에서 확인 필요로 표시한다. */
+  readonly responseSpeed?: ResponseSpeed
 }
 
 export interface GpuDeploymentOption extends DeploymentOptionBase {
@@ -178,11 +200,16 @@ export function createApiOption(props: ApiOptionProps): ApiDeploymentOption {
   const base = validateBase(props, { allowsGpuBasis: false })
   requireOneOf(props.channel, API_CHANNELS, 'channel')
   validateTokenPricing(props.pricing)
+  const { responseSpeed } = props
+  if (responseSpeed !== undefined) {
+    requirePositive(responseSpeed.interactivity, 'responseSpeed')
+  }
   const option: ApiDeploymentOption = {
     ...props,
     ...base,
     kind: 'api',
     pricing: Object.freeze({ ...props.pricing }),
+    ...(responseSpeed === undefined ? {} : { responseSpeed: Object.freeze({ ...responseSpeed }) }),
   }
   return Object.freeze(option)
 }
@@ -205,11 +232,31 @@ export function createGpuOption(props: GpuOptionProps): GpuDeploymentOption {
     kind: 'gpu',
     capacity: Object.freeze({
       ...props.capacity,
-      ...(throughput === undefined ? {} : { throughput: Object.freeze({ ...throughput }) }),
+      ...(throughput === undefined ? {} : { throughput: freezeThroughput(throughput) }),
     }),
     acquisition: Object.freeze({ ...props.acquisition }),
   }
   return Object.freeze(option)
+}
+
+function freezeThroughput(throughput: GpuThroughput): GpuThroughput {
+  const { curve } = throughput
+  return Object.freeze({
+    ...throughput,
+    ...(curve === undefined ? {} : { curve: createThroughputCurve(curve.points) }),
+  })
+}
+
+/**
+ * 대안이 제공할 수 있는 최대 응답 속도(사용자당 초당 토큰)다. API 대안은 기준정보의 응답 속도이고,
+ * GPU 대안은 처리량 곡선에서 가장 빠른 측정점의 응답 속도다. 근거가 없으면 값이 없다.
+ */
+export function maxResponseSpeedOf(option: DeploymentOption): Decimal | undefined {
+  if (option.kind === 'api') {
+    return option.responseSpeed?.interactivity
+  }
+  const curve = option.capacity.throughput?.curve
+  return curve === undefined ? undefined : maxInteractivityOf(curve)
 }
 
 /**
@@ -272,6 +319,9 @@ export function validateGpuCapacity(capacity: GpuCapacity): void {
   if (capacity.throughput !== undefined) {
     requirePositive(capacity.throughput.tokensPerGpuPerMonth, 'throughputPerGpu')
     requireOneOf(capacity.throughput.source, THROUGHPUT_SOURCES, 'throughputSource')
+    if (capacity.throughput.curve !== undefined) {
+      validateThroughputCurve(capacity.throughput.curve)
+    }
   }
 }
 

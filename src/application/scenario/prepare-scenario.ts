@@ -129,6 +129,7 @@ function normalizeScenario(input: ScenarioInput) {
           ]),
         ),
         ...normalizeDemand(workload.demand),
+        ...normalizeResponseTarget(workload.responseTarget),
       }))
       .toSorted((left, right) => compareText(left.workloadId, right.workloadId)),
     selection: input.selection,
@@ -139,6 +140,7 @@ function normalizeScenario(input: ScenarioInput) {
         : {
             ...input.throughput,
             tokensPerGpuPerMonth: normalizeDecimal(input.throughput.tokensPerGpuPerMonth),
+            ...normalizeCurve(input.throughput.curve),
           },
     budget: normalizeBudget(input.budget),
   }
@@ -150,6 +152,34 @@ function normalizeDemand(demand: ScenarioInput['workloads'][number]['demand']) {
     text === undefined ? [] : [[field, normalizeDecimal(text)] as const],
   )
   return entries.length === 0 ? {} : { demand: Object.fromEntries(entries) }
+}
+
+/** 응답 속도 목표가 없으면 속성을 만들지 않는다. 기존 시나리오의 실행 ID를 유지하기 위해서다. */
+function normalizeResponseTarget(target: ScenarioInput['workloads'][number]['responseTarget']) {
+  return target === undefined
+    ? {}
+    : {
+        responseTarget: {
+          outputTokens: normalizeDecimal(target.outputTokens),
+          completionSeconds: normalizeDecimal(target.completionSeconds),
+        },
+      }
+}
+
+/** 처리량 곡선은 응답 속도가 낮은 순서로 정렬한다. 측정점의 순서는 계산에 영향을 주지 않기 때문이다. */
+function normalizeCurve(curve: NonNullable<ScenarioInput['throughput']>['curve']) {
+  if (curve === undefined) {
+    return {}
+  }
+  return {
+    curve: curve
+      .map((point) => ({
+        interactivity: Decimal.parse(point.interactivity),
+        tokensPerGpuPerMonth: normalizeDecimal(point.tokensPerGpuPerMonth),
+      }))
+      .toSorted((left, right) => left.interactivity.compare(right.interactivity))
+      .map((point) => ({ ...point, interactivity: point.interactivity.toString() })),
+  }
 }
 
 function normalizeBudget(budget: ScenarioInput['budget']) {

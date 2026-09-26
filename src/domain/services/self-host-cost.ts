@@ -24,7 +24,7 @@ import {
 import { Money } from '@/domain/value-objects/money'
 import { HOURS_PER_MONTH } from '@/domain/value-objects/units'
 import { ASSUMPTION_CODES, FORMULA_IDS } from './formula-ids'
-import { sizeGpus, type GpuSizing, type UnknownGpuSizing } from './gpu-sizing'
+import { sizeGpus, type GpuLoad, type GpuSizing, type UnknownGpuSizing } from './gpu-sizing'
 import {
   calculateRecurringComponents,
   type ActiveGpus,
@@ -39,8 +39,8 @@ const MISSING_GPU_PRICE: MissingReason = Object.freeze({
 export interface CapacityPeriod {
   readonly periodId: string
   readonly months: Decimal
-  /** 이 배포 방식을 선택한 업무의 월 평균 토큰 합계다. */
-  readonly monthlyTokens: Decimal
+  /** 이 배포 방식을 선택한 업무별 월 평균 토큰과 응답 속도 목표다. */
+  readonly loads: readonly GpuLoad[]
 }
 
 export interface SelfHostPeriodCost {
@@ -101,7 +101,7 @@ function calculatePeriod(
 ): SelfHostPeriodCost {
   requirePositive(period.months, 'months')
   const { acquisition, currency } = option
-  const sizing = sizeGpus({ monthlyTokens: period.monthlyTokens, capacity: option.capacity })
+  const sizing = sizeGpus({ loads: period.loads, capacity: option.capacity })
   const plan =
     acquisition.kind === 'rental'
       ? planRental(acquisition, sizing, period.months, currency)

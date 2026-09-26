@@ -7,5 +7,13 @@ export function toThroughputDto(throughput: ScenarioThroughput): ThroughputDto {
     source: throughput.source,
     ...(throughput.sourceRef === undefined ? {} : { sourceRef: throughput.sourceRef }),
     ...(throughput.measuredAt === undefined ? {} : { measuredAt: throughput.measuredAt }),
+    ...(throughput.curve === undefined
+      ? {}
+      : {
+          curve: throughput.curve.map(({ interactivity, throughput: tokensPerGpuPerMonth }) => ({
+            interactivity: interactivity.toString(),
+            tokensPerGpuPerMonth: tokensPerGpuPerMonth.toString(),
+          })),
+        }),
   }
 }

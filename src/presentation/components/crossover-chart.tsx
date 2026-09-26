@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { CrossoverViewDto } from '@/application/dtos/crossover-view'
 import { COPY } from '@/presentation/copy'
 import { chartModel, seriesColor } from '@/presentation/view-models/crossover-chart'
@@ -17,13 +17,15 @@ interface CrossoverChartProps {
   readonly optionName: (optionId: string) => string
   /** 지정하면 이 너비로 그린다. 지정하지 않으면 차트 영역의 너비를 잰다. */
   readonly width?: number
+  /** 차트 제목 줄의 보기 전환 버튼 앞에 표시하는 상태 문구다. 문구가 바뀌어도 차트의 크기와 위치는 그대로다. */
+  readonly status?: ReactNode
 }
 
 /**
  * 사용량별 월 비용 차트다. 가로축은 월 토큰 사용량, 세로축은 월 비용이며 둘 다 로그 척도다.
  * 미산정 구간은 선을 끊고, 같은 값을 표로도 볼 수 있다.
  */
-export function CrossoverChart({ view, optionName, width }: CrossoverChartProps) {
+export function CrossoverChart({ view, optionName, width, status }: CrossoverChartProps) {
   const [mode, setMode] = useState<'chart' | 'table'>('chart')
   const [boxRef, measured] = useElementWidth()
   const model = chartModel(view, width ?? measured ?? DEFAULT_WIDTH)
@@ -32,6 +34,7 @@ export function CrossoverChart({ view, optionName, width }: CrossoverChartProps)
     <figure className={styles.figure}>
       <figcaption className={styles.caption}>
         <span className={styles.title}>{copy.title}</span>
+        {status === undefined ? null : <span className={styles.status}>{status}</span>}
         <span role="group" aria-label={copy.viewToggle} className={styles.toggle}>
           {(['chart', 'table'] as const).map((item) => (
             <button
@@ -135,16 +138,26 @@ export function CrossoverChart({ view, optionName, width }: CrossoverChartProps)
               />
             ))}
             {model.crossovers.map((crossover) => (
-              <rect
-                key={crossover.apiOptionId}
-                data-crossover={crossover.apiOptionId}
-                x={crossover.x - 5}
-                y={crossover.y - 5}
-                width={10}
-                height={10}
-                transform={`rotate(45 ${crossover.x} ${crossover.y})`}
-                className={styles.crossover}
-              />
+              <g key={crossover.apiOptionId}>
+                <rect
+                  data-crossover={crossover.apiOptionId}
+                  x={crossover.x - 5}
+                  y={crossover.y - 5}
+                  width={10}
+                  height={10}
+                  transform={`rotate(45 ${crossover.x} ${crossover.y})`}
+                  className={styles.crossover}
+                />
+                <text
+                  data-crossover-label={crossover.apiOptionId}
+                  x={crossover.labelX}
+                  y={crossover.labelY}
+                  textAnchor={crossover.labelAnchor}
+                  className={styles.crossoverLabel}
+                >
+                  {crossover.label}
+                </text>
+              </g>
             ))}
             <g data-testid="usage-marker" data-monthly-tokens={model.usage.monthlyTokens}>
               <line
@@ -176,6 +189,7 @@ export function CrossoverChart({ view, optionName, width }: CrossoverChartProps)
             {model.labels.map((label) => (
               <text
                 key={label.optionId}
+                data-end-label={label.optionId}
                 x={model.plot.right + 8}
                 y={label.y + 4}
                 className={styles.endLabel}

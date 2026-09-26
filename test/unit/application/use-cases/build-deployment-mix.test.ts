@@ -4,10 +4,13 @@ import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix
 import {
   FakeHasher,
   FakeReferenceDataRepository,
+  measuredCurve,
   releaseWithPurchaseOption,
+  RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
   withParticipation,
+  withWorkload,
 } from '../../../support/application'
 import { d } from '../../../support/values'
 
@@ -289,5 +292,45 @@ describe('BuildDeploymentMix', () => {
       { optionId: 'api-flagship', workloadIds: ['agent'], cumulative: usd('7200') },
       { optionId: 'gpu-rental', workloadIds: ['analysis'], cumulative: usd('17520') },
     ])
+  })
+})
+
+describe('BuildDeploymentMix 응답 속도 조건', () => {
+  it('응답 속도 목표보다 느린 대안은 차단하고, 응답 속도를 확인하지 못한 대안은 확인 필요로 표시한다', async () => {
+    // Act
+    const view = await mixOf(
+      withWorkload(syntheticScenario({ throughput: measuredCurve('40') }), 'chat', {
+        responseTarget: RESPONSE_TARGET_50,
+      }),
+    )
+
+    // Assert
+    expect(cellOf(view, 'chat', 'gpu-rental')).toMatchObject({
+      eligible: false,
+      violations: [{ code: 'RESPONSE_SPEED_INSUFFICIENT', required: '50', offered: '40' }],
+      unconfirmed: [],
+    })
+    expect(cellOf(view, 'chat', 'api-basic')).toMatchObject({
+      eligible: true,
+      unconfirmed: [{ code: 'RESPONSE_SPEED_UNCONFIRMED', required: '50' }],
+    })
+    expect(cellOf(view, 'analysis', 'api-balanced')?.unconfirmed).toEqual([])
+  })
+
+  it('응답 속도 목표가 있는 업무의 GPU 수는 목표 응답 속도의 처리량으로 산정한다', async () => {
+    // Act: 목표 20은 10과 30의 중간이므로 처리량은 1.0B와 0.2B의 중간인 0.6B다.
+    const view = await mixOf(
+      withWorkload(syntheticScenario({ throughput: measuredCurve('30') }), 'analysis', {
+        responseTarget: { outputTokens: '200', completionSeconds: '10' },
+      }),
+    )
+
+    // Assert
+    const sizing = cellOf(view, 'analysis', 'gpu-rental')?.periods?.[0]?.evidence.find(
+      ({ formulaId }) => formulaId === 'capacity.gpu_count_by_response_speed',
+    )
+    expect(sizing?.inputs.find(({ name }) => name === 'throughputPerGpu:analysis')?.value).toBe(
+      '600000000',
+    )
   })
 })

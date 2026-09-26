@@ -4,12 +4,19 @@ import { useId, useState, type ChangeEvent } from 'react'
 import type { ThroughputInput } from '@/application/dtos/scenario-input'
 import type {
   MeasurementRowErrorDto,
+  ThroughputCurveImportDto,
   ThroughputImportDto,
   ThroughputMeasurementDto,
 } from '@/application/dtos/throughput-import'
 import type { ApplicationErrorDto, FieldIssue, Result } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
-import { formatPercent, formatTokens, groupDigits } from '@/presentation/view-models/format'
+import {
+  compactNumber,
+  formatPercent,
+  formatSpeed,
+  formatTokens,
+  groupDigits,
+} from '@/presentation/view-models/format'
 import styles from './throughput-import.module.css'
 
 type ImportState =
@@ -26,13 +33,17 @@ interface ThroughputImportProps {
   readonly onClear: () => void
 }
 
+/** 측정값 행이 처리량 곡선에 들어갔는지 여부다. 측정점이 너무 많아 곡선을 만들지 못한 행은 none이다. */
+type CurveUse = 'used' | 'excluded' | 'none'
+
 /**
- * 처리량 측정값(CSV)을 가져와 시나리오의 GPU 처리량으로 적용한다. 잘못된 행은 행 번호와 함께 보여주고
- * 나머지 행만 적용할 수 있다.
+ * 처리량 측정값(CSV)을 가져와 시나리오의 GPU 처리량으로 적용한다. 같은 모델, 하드웨어, 출처의 측정값을 응답
+ * 속도별 처리량 곡선 하나로 묶어 곡선 단위로 적용한다. 잘못된 행은 행 번호와 함께 보여주고 나머지 행만 사용한다.
  */
 export function ThroughputImport(props: ThroughputImportProps) {
   const { importMeasurements, applied } = props
   const [state, setState] = useState<ImportState>({ status: 'idle' })
+  const [fileName, setFileName] = useState<string>()
   const inputId = useId()
   const copy = COPY.throughputImport
 
@@ -41,6 +52,7 @@ export function ThroughputImport(props: ThroughputImportProps) {
     if (file === undefined) {
       return
     }
+    setFileName(file.name)
     setState({ status: 'reading' })
     const result = await importMeasurements(await file.text())
     setState(
@@ -60,12 +72,22 @@ export function ThroughputImport(props: ThroughputImportProps) {
         <label htmlFor={inputId} className={styles.fileLabel}>
           {copy.fileLabel}
         </label>
-        <input
-          id={inputId}
-          type="file"
-          accept=".csv,text/csv"
-          onChange={(event) => void onFile(event)}
-        />
+        <span className={styles.picker}>
+          <input
+            id={inputId}
+            type="file"
+            accept=".csv,text/csv"
+            className={styles.fileInput}
+            aria-describedby={`${inputId}-name`}
+            onChange={(event) => void onFile(event)}
+          />
+          <span className={styles.fileButton} aria-hidden="true">
+            {copy.chooseFile}
+          </span>
+        </span>
+        <span id={`${inputId}-name`} className={styles.fileName}>
+          {fileName ?? copy.noFile}
+        </span>
         {applied?.source === 'measured' ? (
           <button type="button" className={styles.button} onClick={props.onClear}>
             {copy.clear}
@@ -92,7 +114,9 @@ function ImportResult({
   readonly onApply: (throughput: ThroughputInput) => void
 }) {
   const copy = COPY.throughputImport
+  const curvesId = useId()
   const { utilization } = result
+  const rowCurveUse = curveUseOf(result.curves)
   return (
     <div className={styles.result}>
       <p className={styles.hint}>
@@ -101,6 +125,24 @@ function ImportResult({
           utilization.sourceRef === undefined ? '' : `(${utilization.sourceRef})`,
         )}
       </p>
+      {result.curves.length === 0 ? null : (
+        <div className={styles.curves}>
+          <h3 id={curvesId} className={styles.subheading}>
+            {copy.curvesLabel}
+          </h3>
+          <p className={styles.hint}>{copy.curvesHint}</p>
+          <ul aria-labelledby={curvesId} className={styles.curveList}>
+            {result.curves.map((curve) => (
+              <CurveItem
+                key={curve.throughput.sourceRef}
+                curve={curve}
+                applied={isApplied(curve.throughput, applied)}
+                onApply={onApply}
+              />
+            ))}
+          </ul>
+        </div>
+      )}
       {result.measurements.length === 0 ? (
         <p>{copy.empty}</p>
       ) : (
@@ -117,7 +159,7 @@ function ImportResult({
                 <th scope="col">{copy.columns.perMonth}</th>
                 <th scope="col">{copy.columns.source}</th>
                 <th scope="col">{copy.columns.measuredAt}</th>
-                <th scope="col">{copy.columns.action}</th>
+                <th scope="col">{copy.columns.curve}</th>
               </tr>
             </thead>
             <tbody>
@@ -125,8 +167,7 @@ function ImportResult({
                 <MeasurementRow
                   key={measurement.rowNumber}
                   measurement={measurement}
-                  applied={isApplied(measurement, applied)}
-                  onApply={onApply}
+                  curveUse={rowCurveUse(measurement.rowNumber)}
                 />
               ))}
             </tbody>
@@ -144,18 +185,77 @@ function ImportResult({
   )
 }
 
-function MeasurementRow({
-  measurement,
+/** 처리량 곡선 하나다. 측정점 수, 제외한 행, 응답 속도와 처리량의 범위를 보여주고 곡선 단위로 적용한다. */
+function CurveItem({
+  curve,
   applied,
   onApply,
 }: {
-  readonly measurement: ThroughputMeasurementDto
+  readonly curve: ThroughputCurveImportDto
   readonly applied: boolean
   readonly onApply: (throughput: ThroughputInput) => void
 }) {
   const copy = COPY.throughputImport
+  const name = copy.curveName(curve.model, curve.hardware, curve.source)
+  const points = curve.throughput.curve ?? []
+  const slowest = points[0]
+  const fastest = points.at(-1)
+  const details = [
+    copy.curvePoints(String(curve.rowNumbers.length)),
+    ...(curve.excludedRowNumbers.length === 0
+      ? []
+      : [
+          copy.curveExcluded(
+            String(curve.excludedRowNumbers.length),
+            curve.excludedRowNumbers.join(', '),
+          ),
+        ]),
+    ...(slowest === undefined || fastest === undefined
+      ? []
+      : [
+          points.length === 1
+            ? copy.curveSingle(formatSpeed(fastest.interactivity))
+            : copy.curveRange(
+                formatSpeed(slowest.interactivity),
+                formatSpeed(fastest.interactivity),
+              ),
+          copy.curveThroughput(
+            compactNumber(slowest.tokensPerGpuPerMonth),
+            compactNumber(fastest.tokensPerGpuPerMonth),
+          ),
+        ]),
+  ]
   return (
-    <tr>
+    <li className={styles.curve} data-applied={applied}>
+      <span className={styles.curveName}>{name}</span>
+      <span className={styles.curveDetails}>
+        {details.map((detail) => (
+          <span key={detail}>{detail}</span>
+        ))}
+      </span>
+      <button
+        type="button"
+        className={styles.button}
+        aria-pressed={applied}
+        aria-label={copy.applyLabel(name)}
+        onClick={() => onApply(curve.throughput)}
+      >
+        {applied ? copy.applied : copy.apply}
+      </button>
+    </li>
+  )
+}
+
+function MeasurementRow({
+  measurement,
+  curveUse,
+}: {
+  readonly measurement: ThroughputMeasurementDto
+  readonly curveUse: CurveUse
+}) {
+  const copy = COPY.throughputImport
+  return (
+    <tr data-curve-use={curveUse}>
       <th scope="row">{measurement.rowNumber}</th>
       <td>{measurement.model}</td>
       <td>{measurement.hardware}</td>
@@ -167,30 +267,42 @@ function MeasurementRow({
       <td>{measurement.source}</td>
       <td>{measurement.measuredAt}</td>
       <td>
-        <button
-          type="button"
-          className={styles.button}
-          aria-pressed={applied}
-          aria-label={copy.applyLabel(String(measurement.rowNumber))}
-          onClick={() => onApply(measurement.throughput)}
-        >
-          {applied ? copy.applied : copy.apply}
-        </button>
+        {curveUse === 'used'
+          ? copy.usedInCurve
+          : curveUse === 'excluded'
+            ? copy.excludedFromCurve
+            : copy.notInCurve}
       </td>
     </tr>
   )
 }
 
-function isApplied(
-  measurement: ThroughputMeasurementDto,
-  applied: ThroughputInput | undefined,
-): boolean {
-  const { throughput } = measurement
+function curveUseOf(curves: readonly ThroughputCurveImportDto[]): (rowNumber: number) => CurveUse {
+  const used = new Set(curves.flatMap(({ rowNumbers }) => rowNumbers))
+  const excluded = new Set(curves.flatMap(({ excludedRowNumbers }) => excludedRowNumbers))
+  return (rowNumber) =>
+    used.has(rowNumber) ? 'used' : excluded.has(rowNumber) ? 'excluded' : 'none'
+}
+
+/** 시나리오에 적용한 처리량이 이 곡선의 처리량과 같은지 확인한다. 곡선의 측정점까지 비교한다. */
+function isApplied(throughput: ThroughputInput, applied: ThroughputInput | undefined): boolean {
+  if (
+    applied?.source !== 'measured' ||
+    applied.tokensPerGpuPerMonth !== throughput.tokensPerGpuPerMonth ||
+    applied.sourceRef !== throughput.sourceRef ||
+    applied.measuredAt !== throughput.measuredAt
+  ) {
+    return false
+  }
+  const points = throughput.curve ?? []
+  const appliedPoints = applied.curve ?? []
   return (
-    applied?.source === 'measured' &&
-    applied.tokensPerGpuPerMonth === throughput.tokensPerGpuPerMonth &&
-    applied.sourceRef === throughput.sourceRef &&
-    applied.measuredAt === throughput.measuredAt
+    points.length === appliedPoints.length &&
+    points.every(
+      (point, index) =>
+        point.interactivity === appliedPoints[index]?.interactivity &&
+        point.tokensPerGpuPerMonth === appliedPoints[index]?.tokensPerGpuPerMonth,
+    )
   )
 }
 

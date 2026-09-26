@@ -7,6 +7,7 @@ import { InvalidArgumentError, InvalidInputError } from '@/domain/errors/domain-
 import {
   requireAtLeast,
   requireBetween,
+  requireIdentifier,
   requireNonNegative,
   requirePositive,
 } from '@/domain/shared/input-guards'
@@ -24,11 +25,21 @@ import {
 import { Decimal } from '@/domain/value-objects/decimal'
 import type { Evidence } from '@/domain/value-objects/evidence'
 import type { Money } from '@/domain/value-objects/money'
+import type { ResponseTarget } from '@/domain/value-objects/response-target'
 import { splitTokenVolume } from '@/domain/value-objects/token-volume'
 import { calculateApiOptionCost, type ApiOptionCost } from './api-cost'
-import type { GpuSizing } from './gpu-sizing'
+import type { GpuLoad, GpuSizing } from './gpu-sizing'
 import type { ComponentCosts } from './recurring-cost'
 import { calculateSelfHostCost, type SelfHostPeriodCost } from './self-host-cost'
+
+/** 월 사용량을 구성하는 업무 하나의 비중과 응답 속도 목표다. */
+export interface UsageComponent {
+  /** 업무를 구분하는 키다. GPU 수 산정 근거의 입력 이름에 붙인다. */
+  readonly key: string
+  /** 월 사용량을 나누는 비중이다. 예를 들어 기준 기간의 업무별 월 토큰이다. */
+  readonly weight: Decimal
+  readonly responseTarget?: ResponseTarget
+}
 
 /** 월 비용을 비교하는 API 대안과 자체 운영 대안이다. */
 export interface MonthlyCostModel {
@@ -37,6 +48,11 @@ export interface MonthlyCostModel {
   readonly selfHost: GpuDeploymentOption
   /** 전체 토큰 중 입력 토큰의 비중이다. 0 이상 1 이하다. */
   readonly inputShare: Decimal
+  /**
+   * 월 사용량의 업무 구성이다. 업무별 응답 속도 목표를 GPU 수 산정에 반영할 때 사용한다.
+   * 없으면 월 사용량 전체에 대안의 기본 처리량을 적용한다.
+   */
+  readonly usageMix?: readonly UsageComponent[]
 }
 
 export interface CrossoverInput extends MonthlyCostModel {
@@ -112,7 +128,7 @@ export function monthlyCostsAt(model: MonthlyCostModel, monthlyTokens: Decimal):
   requireNonNegative(monthlyTokens, 'monthlyTokens')
   const costs: MonthlyCosts = {
     api: apiMonthlyCost(model, monthlyTokens),
-    selfHost: selfHostMonthlyCost(model.selfHost, monthlyTokens),
+    selfHost: selfHostMonthlyCost(model.selfHost, monthlyTokens, model.usageMix),
   }
   return Object.freeze(costs)
 }
@@ -140,10 +156,12 @@ export function apiMonthlyCostDetailAt(
 export function selfHostMonthlyCostDetailAt(
   option: GpuDeploymentOption,
   monthlyTokens: Decimal,
+  usageMix?: readonly UsageComponent[],
 ): MonthlyCostDetail {
   requireRental(option)
   requireNonNegative(monthlyTokens, 'monthlyTokens')
-  const period = selfHostMonthlyPeriod(option, monthlyTokens)
+  validateUsageMix(usageMix)
+  const period = selfHostMonthlyPeriod(option, monthlyTokens, usageMix)
   const detail: MonthlyCostDetail = {
     cost: period.total,
     sizing: period.sizing,
@@ -186,7 +204,7 @@ export function findCrossover(input: CrossoverInput): CrossoverResult {
   }
   let tokens: Decimal | undefined = first
   while (tokens !== undefined) {
-    const selfHostCost = amountOf(selfHostMonthlyCost(input.selfHost, tokens))
+    const selfHostCost = amountOf(selfHostMonthlyCost(input.selfHost, tokens, input.usageMix))
     const apiCost = amountOf(apiMonthlyCost(input, tokens))
     if (selfHostCost.compare(apiCost) <= 0) {
       const found: CrossoverFound = {
@@ -219,7 +237,11 @@ export function findThroughputThreshold(
   requirePositive(input.step, 'step')
   requireAtLeast(input.maxThroughput, input.step, 'maxThroughput')
   const selfHostAt = (tokensPerGpuPerMonth: Decimal) =>
-    selfHostMonthlyCost(withThroughput(input.selfHost, tokensPerGpuPerMonth), input.monthlyTokens)
+    selfHostMonthlyCost(
+      withThroughput(input.selfHost, tokensPerGpuPerMonth),
+      input.monthlyTokens,
+      input.usageMix,
+    )
   // 탐색 중에는 처리량만 바뀌므로, 처리량 하나로 계산한 비용이 미산정이면 모든 처리량에서 미산정이다.
   const missing = missingReasonOf({
     api: apiMonthlyCost(input, input.monthlyTokens),
@@ -259,7 +281,7 @@ function thresholdNotFoundReason(
   apiCost: Money,
   selfHostCostAt: (tokensPerGpuPerMonth: Decimal) => Money,
 ): SearchReasonCode {
-  const fixedCost = amountOf(selfHostMonthlyCost(input.selfHost, Decimal.ZERO))
+  const fixedCost = amountOf(selfHostMonthlyCost(input.selfHost, Decimal.ZERO, input.usageMix))
   if (fixedCost.compare(apiCost) >= 0) {
     return SEARCH_REASON_CODES.fixedCostExceeds
   }
@@ -279,6 +301,7 @@ function stepCountWithin(maxThroughput: Decimal, step: Decimal): Decimal {
 
 function validateModel(model: MonthlyCostModel): void {
   requireBetween(model.inputShare, Decimal.ZERO, Decimal.ONE, 'inputShare')
+  validateUsageMix(model.usageMix)
   if (model.api.currency !== model.selfHost.currency) {
     throw new InvalidInputError(
       'currency',
@@ -286,6 +309,63 @@ function validateModel(model: MonthlyCostModel): void {
     )
   }
   requireRental(model.selfHost)
+}
+
+/** 사용량 구성의 비중은 0 이상이고 합계가 0보다 커야 하며, 키가 겹치지 않아야 한다. */
+function validateUsageMix(usageMix: readonly UsageComponent[] | undefined): void {
+  if (usageMix === undefined) {
+    return
+  }
+  const keys = new Set<string>()
+  for (const { key, weight } of usageMix) {
+    requireIdentifier(key, 'usageMix')
+    requireNonNegative(weight, 'usageMix')
+    if (keys.has(key)) {
+      throw new InvalidInputError('usageMix', `같은 키의 업무가 두 번 있다: '${key}'`)
+    }
+    keys.add(key)
+  }
+  requirePositive(totalWeightOf(usageMix), 'usageMix')
+}
+
+function totalWeightOf(usageMix: readonly UsageComponent[]): Decimal {
+  return usageMix.reduce((sum, { weight }) => sum.plus(weight), Decimal.ZERO)
+}
+
+/**
+ * 월 사용량을 사용량 구성의 비중으로 나눈 부하다. 응답 속도 목표가 없으면 나누어도 GPU 수가 같으므로 월 사용량
+ * 전체를 부하 하나로 둔다. 비중으로 나눈 값의 반올림 오차는 비중이 있는 마지막 업무에 더해, 부하의 합계가
+ * 월 사용량과 같게 한다.
+ */
+function loadsOf(
+  monthlyTokens: Decimal,
+  usageMix: readonly UsageComponent[] | undefined,
+): GpuLoad[] {
+  if (
+    usageMix === undefined ||
+    usageMix.every(({ responseTarget }) => responseTarget === undefined)
+  ) {
+    return [{ key: MONTHLY_USAGE_KEY, monthlyTokens }]
+  }
+  const totalWeight = totalWeightOf(usageMix)
+  const lastWeighted = usageMix.findLastIndex(({ weight }) => weight.isPositive())
+  let assigned = Decimal.ZERO
+  return usageMix.map(({ key, weight, responseTarget }, index) => {
+    const share =
+      index === lastWeighted
+        ? maxOf(monthlyTokens.minus(assigned), Decimal.ZERO)
+        : monthlyTokens.times(weight).dividedBy(totalWeight)
+    assigned = assigned.plus(share)
+    return {
+      key,
+      monthlyTokens: share,
+      ...(responseTarget === undefined ? {} : { responseTarget }),
+    }
+  })
+}
+
+function maxOf(left: Decimal, right: Decimal): Decimal {
+  return left.compare(right) >= 0 ? left : right
 }
 
 function requireRental(option: GpuDeploymentOption): void {
@@ -314,23 +394,30 @@ function apiMonthlyResult(
 export function selfHostMonthlyCostAt(
   option: GpuDeploymentOption,
   monthlyTokens: Decimal,
+  usageMix?: readonly UsageComponent[],
 ): CostValue {
   requireRental(option)
   requireNonNegative(monthlyTokens, 'monthlyTokens')
-  return selfHostMonthlyCost(option, monthlyTokens)
+  validateUsageMix(usageMix)
+  return selfHostMonthlyCost(option, monthlyTokens, usageMix)
 }
 
-function selfHostMonthlyCost(option: GpuDeploymentOption, monthlyTokens: Decimal): CostValue {
-  return selfHostMonthlyPeriod(option, monthlyTokens).total
+function selfHostMonthlyCost(
+  option: GpuDeploymentOption,
+  monthlyTokens: Decimal,
+  usageMix: readonly UsageComponent[] | undefined,
+): CostValue {
+  return selfHostMonthlyPeriod(option, monthlyTokens, usageMix).total
 }
 
 /** 계산 기간이 1개월 하나이므로 그 기간의 비용이 월 비용이다. */
 function selfHostMonthlyPeriod(
   option: GpuDeploymentOption,
   monthlyTokens: Decimal,
+  usageMix: readonly UsageComponent[] | undefined,
 ): SelfHostPeriodCost {
   const [period] = calculateSelfHostCost(option, [
-    { periodId: MONTHLY_PERIOD_ID, months: ONE_MONTH, monthlyTokens },
+    { periodId: MONTHLY_PERIOD_ID, months: ONE_MONTH, loads: loadsOf(monthlyTokens, usageMix) },
   ]).periods
   if (period === undefined) {
     throw new InvalidArgumentError('1개월 비용 계산 결과가 없다.')

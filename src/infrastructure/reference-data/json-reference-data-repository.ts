@@ -4,6 +4,7 @@ import type {
   AssumptionAdjustment,
   DeploymentOptionTemplate,
   ReadinessTemplate,
+  ReadinessTemplateValue,
   RecurringCostTemplate,
   ReferenceRelease,
   ReleaseSummary,
@@ -202,7 +203,16 @@ function optionIssues(option: OptionDocument, index: number): FieldIssue[] {
     ...recurringCostIssues(option, base),
     ...priceRuleIssues(option, base),
     ...readinessIssues(option, base),
+    ...responseSpeedIssues(option, base),
   ]
+}
+
+/** API 응답 속도는 0보다 커야 한다. 응답 속도가 0이면 응답을 완료할 수 없기 때문이다. */
+function responseSpeedIssues(option: OptionDocument, base: string): FieldIssue[] {
+  const value = option.kind === 'api' ? option.responseSpeed?.value : undefined
+  return value !== undefined && !Decimal.parse(value).isPositive()
+    ? [issue(`${base}.responseSpeed.value`, 'OUT_OF_RANGE', '응답 속도는 0보다 커야 한다')]
+    : []
 }
 
 /** 임대 대안의 약정 기간은 시나리오의 단가 조건으로 정하므로 기준정보에 지정할 수 없다. */
@@ -578,6 +588,9 @@ function toOptionTemplate(option: OptionDocument): DeploymentOptionTemplate {
         ...optional('sourceRef', option.pricing.sourceRef),
         ...optional('note', option.pricing.note),
       }),
+      ...(option.responseSpeed === undefined
+        ? {}
+        : { responseSpeed: toUncertainValue(option.responseSpeed) }),
     }
   }
   const { acquisition } = option
@@ -609,21 +622,23 @@ function toReadiness(readiness: OptionDocument['readiness']): ReadinessTemplate 
     Object.fromEntries(
       READINESS_FIELDS.flatMap((field) => {
         const item = readiness?.[field]
-        return item === undefined
-          ? []
-          : [
-              [
-                field,
-                Object.freeze({
-                  ...optionalDecimal('value', item.value),
-                  ...optional('sourceRef', item.sourceRef),
-                  ...optional('note', item.note),
-                }),
-              ],
-            ]
+        return item === undefined ? [] : [[field, toUncertainValue(item)]]
       }),
     ),
   )
+}
+
+/** 값이 없을 수 있는 기준정보 값이다. 값이 없으면 미확인이며, note에 사유를 기록한다. */
+function toUncertainValue(item: {
+  readonly value?: string | undefined
+  readonly sourceRef?: string | undefined
+  readonly note?: string | undefined
+}): ReadinessTemplateValue {
+  return Object.freeze({
+    ...optionalDecimal('value', item.value),
+    ...optional('sourceRef', item.sourceRef),
+    ...optional('note', item.note),
+  })
 }
 
 function toPrice(price: PriceDocument & { readonly note?: string | undefined }) {

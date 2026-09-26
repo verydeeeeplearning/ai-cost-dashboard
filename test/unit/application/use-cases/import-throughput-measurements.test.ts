@@ -54,7 +54,7 @@ async function importOf(records: readonly ThroughputMeasurementRecord[]) {
 }
 
 describe('ImportThroughputMeasurements', () => {
-  it('초당 처리량을 기준정보의 가동률로 GPU당 월 처리량으로 바꾸고 시나리오에 적용할 값을 만든다', async () => {
+  it('초당 처리량을 기준정보의 가동률로 GPU당 월 처리량으로 바꾸고 시나리오에 적용할 곡선을 만든다', async () => {
     // Act
     const imported = await importOf([record()])
 
@@ -82,13 +82,113 @@ describe('ImportThroughputMeasurements', () => {
             { code: 'HOURS_PER_MONTH', value: '730' },
           ],
         },
+      },
+    ])
+    expect(imported.curves).toEqual([
+      {
+        model: 'Llama 4 Scout',
+        hardware: 'H100',
+        source: 'InferenceX',
+        rowNumbers: [2],
+        excludedRowNumbers: [],
         throughput: {
           tokensPerGpuPerMonth: '1971000000',
           source: 'measured',
-          sourceRef: 'InferenceX · Llama 4 Scout · H100 · 50 tok/s/user',
+          sourceRef: 'InferenceX · Llama 4 Scout · H100',
           measuredAt: '2026-09-01',
+          curve: [{ interactivity: '50', tokensPerGpuPerMonth: '1971000000' }],
         },
       },
+    ])
+  })
+
+  it('같은 모델, 하드웨어, 출처의 측정값을 응답 속도가 낮은 순서의 곡선 하나로 만든다', async () => {
+    // Act
+    const imported = await importOf([
+      record({ rowNumber: 2, interactivity: '50', tokensPerSecondPerGpu: '1000' }),
+      record({ rowNumber: 3, interactivity: '10', tokensPerSecondPerGpu: '2000' }),
+      record({
+        rowNumber: 4,
+        hardware: 'B200',
+        interactivity: '50',
+        tokensPerSecondPerGpu: '3000',
+      }),
+      record({ rowNumber: 5, interactivity: '30', tokensPerSecondPerGpu: '1500' }),
+    ])
+
+    // Assert
+    expect(imported.curves.map(({ hardware, rowNumbers }) => [hardware, rowNumbers])).toEqual([
+      ['H100', [3, 5, 2]],
+      ['B200', [4]],
+    ])
+    expect(imported.curves[0]?.throughput).toMatchObject({
+      tokensPerGpuPerMonth: '3942000000',
+      curve: [
+        { interactivity: '10', tokensPerGpuPerMonth: '3942000000' },
+        { interactivity: '30', tokensPerGpuPerMonth: '2956500000' },
+        { interactivity: '50', tokensPerGpuPerMonth: '1971000000' },
+      ],
+    })
+  })
+
+  it('더 빠른 응답 속도에서 처리량이 같거나 높은 측정값이 있으면 곡선에서 제외한다', async () => {
+    // Act
+    const imported = await importOf([
+      record({ rowNumber: 2, interactivity: '50', tokensPerSecondPerGpu: '1000' }),
+      record({ rowNumber: 3, interactivity: '30', tokensPerSecondPerGpu: '800' }),
+      record({ rowNumber: 4, interactivity: '50', tokensPerSecondPerGpu: '900' }),
+      record({ rowNumber: 5, interactivity: '10', tokensPerSecondPerGpu: '2000' }),
+    ])
+
+    // Assert
+    expect(imported.curves).toHaveLength(1)
+    expect(imported.curves[0]?.rowNumbers).toEqual([5, 2])
+    expect(imported.curves[0]?.excludedRowNumbers).toEqual([3, 4])
+  })
+
+  it('곡선의 측정일은 곡선에 사용한 측정값 중 가장 최근 날짜다', async () => {
+    // Act
+    const imported = await importOf([
+      record({ rowNumber: 2, interactivity: '50', measuredAt: '2026-08-01' }),
+      record({
+        rowNumber: 3,
+        interactivity: '10',
+        tokensPerSecondPerGpu: '2000',
+        measuredAt: '2026-09-15',
+      }),
+    ])
+
+    // Assert
+    expect(imported.curves[0]?.throughput.measuredAt).toBe('2026-09-15')
+  })
+
+  it('출처가 다른 측정값은 다른 곡선으로 만든다', async () => {
+    // Act
+    const imported = await importOf([
+      record({ rowNumber: 2, source: 'InferenceX' }),
+      record({ rowNumber: 3, source: 'In-house' }),
+    ])
+
+    // Assert
+    expect(imported.curves.map(({ source }) => source)).toEqual(['InferenceX', 'In-house'])
+  })
+
+  it('곡선의 측정점이 64개를 넘으면 곡선을 만들지 않고 첫 행에 오류를 반환한다', async () => {
+    // Act
+    const imported = await importOf(
+      Array.from({ length: 65 }, (_, index) =>
+        record({
+          rowNumber: index + 2,
+          interactivity: String(index + 1),
+          tokensPerSecondPerGpu: String(10000 - index),
+        }),
+      ),
+    )
+
+    // Assert
+    expect(imported.curves).toEqual([])
+    expect(imported.errors.map(({ rowNumber, code }) => [rowNumber, code])).toEqual([
+      [2, 'TOO_MANY_POINTS'],
     ])
   })
 

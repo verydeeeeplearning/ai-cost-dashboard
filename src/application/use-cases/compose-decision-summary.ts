@@ -50,6 +50,7 @@ import {
 import { required } from '@/application/scenario/required'
 import type { ScenarioModel } from '@/application/scenario/scenario-model'
 import { evaluateDecisionGate, type SubjectCost } from '@/domain/policies/decision-gate'
+import { evaluateEligibility } from '@/domain/policies/eligibility'
 import { compareWithBaseline } from '@/domain/services/baseline-comparison'
 import { compareWithBudget } from '@/domain/services/budget-comparison'
 import { findThroughputThreshold } from '@/domain/services/crossover'
@@ -100,6 +101,10 @@ function composeSummary({ model, record }: PreparedScenario): DecisionSummaryDto
       throughputSensitiveOptions: comparesBaseline
         ? sensitivity.comparisonOptions
         : sensitivity.budgetOptions,
+      responseSpeedUnconfirmed: responseSpeedUnconfirmedIn(
+        model,
+        comparesBaseline ? [selection, baselineSelection] : [selection],
+      ),
     })
     return toStatementDto(
       composeDecisionStatement({
@@ -267,6 +272,25 @@ function throughputSensitivityOf(
   }
 }
 
+/** 응답 속도 목표가 있지만 선택한 대안의 응답 속도를 확인하지 못한 업무다. 업무 입력 순서를 따른다. */
+function responseSpeedUnconfirmedIn(
+  model: ScenarioModel,
+  selections: readonly Selection[],
+): string[] {
+  return model.workloads
+    .filter((workload) =>
+      selections.some((selection) => {
+        const option = model.options.find(({ id }) => id === selection[workload.id])
+        if (option === undefined) {
+          return false
+        }
+        const eligibility = evaluateEligibility(workload, option)
+        return eligibility.eligible && (eligibility.unconfirmed ?? []).length > 0
+      }),
+    )
+    .map(({ id }) => id)
+}
+
 function gpuOptionIds(model: ScenarioModel, selections: readonly Selection[]): string[] {
   const selectedIds = new Set(selections.flatMap((selection) => Object.values(selection)))
   return model.options
@@ -313,6 +337,7 @@ function tippingPointOf(model: ScenarioModel): TippingPointDto | undefined {
         api,
         selfHost: basis.selfHost,
         inputShare: basis.inputShare,
+        usageMix: basis.usageMix,
         monthlyTokens: usage.monthlyTokens,
         step: defaults.thresholdStep,
         maxThroughput: defaults.maxThroughput,

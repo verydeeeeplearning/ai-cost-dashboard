@@ -1,32 +1,119 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import type { ThroughputImportDto } from '@/application/dtos/throughput-import'
+import type { ThroughputInput } from '@/application/dtos/scenario-input'
+import type {
+  ThroughputImportDto,
+  ThroughputMeasurementDto,
+} from '@/application/dtos/throughput-import'
 import { ApplicationError, failure, success, type Result } from '@/application/errors'
 import { ThroughputImport } from '@/presentation/components/throughput-import'
 
-async function upload(result: Result<ThroughputImportDto>) {
+const empty: ThroughputImportDto = {
+  utilization: { value: '0.75' },
+  measurements: [],
+  curves: [],
+  errors: [],
+}
+
+function row(
+  rowNumber: number,
+  interactivity: string,
+  tokensPerGpuPerMonth: string,
+): ThroughputMeasurementDto {
+  return {
+    rowNumber,
+    model: 'Llama 4 Scout',
+    hardware: 'H100',
+    interactivity,
+    tokensPerSecondPerGpu: '1000',
+    tokensPerGpuPerMonth,
+    source: 'InferenceX',
+    measuredAt: '2026-09-01',
+    evidence: { formulaId: 'capacity.monthly_throughput', inputs: [], assumptions: [] },
+  }
+}
+
+const curveThroughput: ThroughputInput = {
+  tokensPerGpuPerMonth: '3942000000',
+  source: 'measured',
+  sourceRef: 'InferenceX · Llama 4 Scout · H100',
+  measuredAt: '2026-09-01',
+  curve: [
+    { interactivity: '10', tokensPerGpuPerMonth: '3942000000' },
+    { interactivity: '50', tokensPerGpuPerMonth: '1971000000' },
+  ],
+}
+
+/** 행 3은 더 빠른 응답 속도(행 2)의 처리량이 더 높아 곡선에서 제외한 결과다. */
+const withCurve: ThroughputImportDto = {
+  utilization: { value: '0.75' },
+  measurements: [
+    row(2, '50', '1971000000'),
+    row(3, '30', '1576800000'),
+    row(4, '10', '3942000000'),
+  ],
+  curves: [
+    {
+      model: 'Llama 4 Scout',
+      hardware: 'H100',
+      source: 'InferenceX',
+      rowNumbers: [4, 2],
+      excludedRowNumbers: [3],
+      throughput: curveThroughput,
+    },
+  ],
+  errors: [],
+}
+
+async function upload(
+  result: Result<ThroughputImportDto>,
+  props: { readonly applied?: ThroughputInput } = {},
+) {
   const importMeasurements = vi.fn(async () => result)
+  const onApply = vi.fn<(throughput: ThroughputInput) => void>()
   render(
     <ThroughputImport
       importMeasurements={importMeasurements}
-      onApply={vi.fn()}
+      onApply={onApply}
       onClear={vi.fn()}
+      {...props}
     />,
   )
   await userEvent.upload(
     screen.getByLabelText('측정값 CSV 파일'),
     new File(['csv text'], 'bench.csv', { type: 'text/csv' }),
   )
-  return importMeasurements
+  return { importMeasurements, onApply }
 }
 
 describe('ThroughputImport', () => {
+  it('파일 선택 버튼과 선택한 파일 이름을 한국어로 표시한다', async () => {
+    // Arrange
+    render(
+      <ThroughputImport
+        importMeasurements={vi.fn(async () => success(empty))}
+        onApply={vi.fn()}
+        onClear={vi.fn()}
+      />,
+    )
+    expect(screen.getByText('파일 선택')).toBeInTheDocument()
+    expect(screen.getByText('선택한 파일 없음')).toBeInTheDocument()
+
+    // Act
+    await userEvent.upload(
+      screen.getByLabelText('측정값 CSV 파일'),
+      new File(['csv text'], 'bench.csv', { type: 'text/csv' }),
+    )
+
+    // Assert
+    expect(await screen.findByText('bench.csv')).toBeInTheDocument()
+    expect(screen.queryByText('선택한 파일 없음')).not.toBeInTheDocument()
+  })
+
   it('파일 내용을 읽어 가져오기 유스케이스에 전달하고 가동률 적용 방법을 안내한다', async () => {
     // Act
-    const importMeasurements = await upload(
-      success({ utilization: { value: '0.75' }, measurements: [], errors: [] }),
-    )
+    const { importMeasurements } = await upload(success(empty))
 
     // Assert
     expect(importMeasurements).toHaveBeenCalledWith('csv text')
@@ -36,12 +123,56 @@ describe('ThroughputImport', () => {
     expect(screen.getByText('가져온 측정값이 없다.')).toBeInTheDocument()
   })
 
+  it('같은 모델, 하드웨어, 출처의 측정값을 곡선 하나로 보여주고 적용 버튼으로 시나리오에 적용한다', async () => {
+    // Arrange
+    const { onApply } = await upload(success(withCurve))
+    const curves = await screen.findByRole('list', { name: '처리량 곡선' })
+    const [item] = within(curves).getAllByRole('listitem')
+
+    // Act
+    await userEvent.click(
+      within(curves).getByRole('button', { name: 'Llama 4 Scout · H100 · InferenceX 곡선 적용' }),
+    )
+
+    // Assert
+    expect(item).toHaveTextContent('Llama 4 Scout · H100 · InferenceX')
+    expect(item).toHaveTextContent('측정점 2개')
+    expect(item).toHaveTextContent('제외 1개(3행)')
+    expect(item).toHaveTextContent('응답 속도 10~50 토큰/초')
+    expect(onApply).toHaveBeenCalledWith(curveThroughput)
+  })
+
+  it('적용한 곡선은 적용함으로 표시한다', async () => {
+    // Act
+    await upload(success(withCurve), { applied: curveThroughput })
+
+    // Assert
+    const button = await screen.findByRole('button', {
+      name: 'Llama 4 Scout · H100 · InferenceX 곡선 적용',
+    })
+    expect(button).toHaveAttribute('aria-pressed', 'true')
+    expect(button).toHaveTextContent('적용함')
+  })
+
+  it('가져온 측정값 표에 곡선 사용 여부를 표시한다', async () => {
+    // Act
+    await upload(success(withCurve))
+
+    // Assert
+    const table = await screen.findByRole('table', { name: '가져온 측정값' })
+    const rows = within(table).getAllByRole('row').slice(1)
+    expect(rows.map((item) => within(item).getAllByRole('cell').at(-1)?.textContent)).toEqual([
+      '사용',
+      '제외',
+      '사용',
+    ])
+  })
+
   it('열 개수 오류처럼 필드가 없는 행 오류는 행 번호와 사유만 보여준다', async () => {
     // Act
     await upload(
       success({
-        utilization: { value: '0.75' },
-        measurements: [],
+        ...empty,
         errors: [
           { rowNumber: 4, code: 'COLUMN_COUNT', message: '열 개수(5)가 머리글(6)과 다르다' },
         ],

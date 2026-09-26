@@ -90,3 +90,46 @@ describe('OptionConditionsDrawer', () => {
     expect(onClose).toHaveBeenCalledTimes(2)
   })
 })
+
+describe('OptionConditionsDrawer 최대 응답 속도', () => {
+  /** api-basic은 응답 속도 값이 있고, api-balanced는 자료가 없다는 사유만 있는 기준정보다. */
+  function releaseWithSpeeds() {
+    const base = syntheticRelease()
+    return syntheticRelease({
+      options: base.options.map((option) =>
+        option.id === 'api-basic'
+          ? { ...option, responseSpeed: { value: d('80'), sourceRef: 'Api!S1' } }
+          : option.id === 'api-balanced'
+            ? { ...option, responseSpeed: { note: '응답 속도 자료가 없다' } }
+            : option,
+      ),
+    })
+  }
+
+  it('최대 응답 속도를 값과 원본 위치로 보여준다', async () => {
+    // Act
+    const { dialog } = renderDrawer(await optionOf('api-basic', releaseWithSpeeds()))
+
+    // Assert
+    expect(rowOf(dialog, '최대 응답 속도')).toHaveTextContent('80 토큰/초')
+    expect(rowOf(dialog, '최대 응답 속도')).toHaveTextContent('Api!S1')
+  })
+
+  it('값이 없으면 미확인과 사유를 보여준다', async () => {
+    // Act
+    const { dialog } = renderDrawer(await optionOf('api-balanced', releaseWithSpeeds()))
+
+    // Assert
+    expect(rowOf(dialog, '최대 응답 속도')).toHaveTextContent('미확인')
+    expect(rowOf(dialog, '최대 응답 속도')).toHaveTextContent('응답 속도 자료가 없다')
+  })
+
+  it('처리량 곡선이 없는 GPU 대안은 곡선이 없다는 사유를 보여준다', async () => {
+    // Act
+    const { dialog } = renderDrawer(await optionOf('gpu-rental'))
+
+    // Assert
+    expect(rowOf(dialog, '최대 응답 속도')).toHaveTextContent('미확인')
+    expect(rowOf(dialog, '최대 응답 속도')).toHaveTextContent('처리량 측정값 곡선이 없다')
+  })
+})

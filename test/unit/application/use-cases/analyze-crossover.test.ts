@@ -6,6 +6,8 @@ import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix
 import {
   FakeHasher,
   FakeReferenceDataRepository,
+  measuredCurve,
+  RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
   withParticipation,
@@ -406,5 +408,27 @@ describe('AnalyzeCrossover', () => {
       '400000000',
     ])
     expect(view.inputShare).toBe('0.5')
+  })
+})
+
+describe('AnalyzeCrossover 응답 속도 조건', () => {
+  it('사용량에 포함한 업무의 응답 속도 목표를 자체 운영 비용에 반영한다', async () => {
+    // Arrange
+    const curve = syntheticScenario({ throughput: measuredCurve('60') })
+    const targeted = withWorkload(curve, 'chat', { responseTarget: RESPONSE_TARGET_50 })
+    const gpuCost = (view: CrossoverViewDto) =>
+      view.costsAtUsage.find(({ optionId }) => optionId === 'gpu-rental')
+
+    // Act
+    const [without, withTarget] = await Promise.all([
+      crossoverOf({}, curve),
+      crossoverOf({}, targeted),
+    ])
+
+    // Assert: 월 500M 중 chat 400M은 목표 50의 처리량 0.36B로, analysis 100M은 1.0B로 나눠 GPU 2개다.
+    expect(without.responseTargets).toEqual([])
+    expect(withTarget.responseTargets).toEqual([{ workloadId: 'chat', interactivity: '50' }])
+    expect(gpuCost(without)?.provisionedGpus).toBe('1')
+    expect(gpuCost(withTarget)?.provisionedGpus).toBe('2')
   })
 })

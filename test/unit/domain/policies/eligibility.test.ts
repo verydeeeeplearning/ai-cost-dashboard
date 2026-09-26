@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { createApiOption, createGpuOption } from '@/domain/entities/deployment-option'
 import { createWorkload } from '@/domain/entities/workload'
 import { evaluateEligibility } from '@/domain/policies/eligibility'
+import { createResponseTarget } from '@/domain/value-objects/response-target'
+import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
 import { apiOptionProps, gpuOptionProps, workloadProps } from '../../../support/builders'
+import { d } from '../../../support/values'
 
 describe('evaluateEligibility', () => {
   it('Flagship 업무에 Balanced 자체 운영 대안을 선택하면 TIER_INSUFFICIENT로 차단한다', () => {
@@ -81,5 +84,110 @@ describe('evaluateEligibility', () => {
 
     // Act & Assert
     expect(evaluateEligibility(workload, createGpuOption(gpuOptionProps())).eligible).toBe(true)
+  })
+})
+
+describe('evaluateEligibility · 응답 속도 조건', () => {
+  /** 출력 500토큰을 10초 안에 완료하는 목표다. 사용자당 초당 50토큰이 필요하다. */
+  const target = createResponseTarget({ outputTokens: d('500'), completionSeconds: d('10') })
+
+  /** 응답 속도가 최대 maxInteractivity인 처리량 곡선을 가진 GPU 대안이다. */
+  const gpuWithCurve = (maxInteractivity: string) => {
+    const base = gpuOptionProps()
+    return createGpuOption({
+      ...base,
+      capacity: {
+        ...base.capacity,
+        throughput: {
+          tokensPerGpuPerMonth: d('3000000000'),
+          source: 'measured',
+          curve: createThroughputCurve([
+            { interactivity: d('10'), throughput: d('3000000000') },
+            { interactivity: d(maxInteractivity), throughput: d('1000000000') },
+          ]),
+        },
+      },
+    })
+  }
+
+  it('GPU 대안의 최대 응답 속도가 목표보다 낮으면 RESPONSE_SPEED_INSUFFICIENT로 차단한다', () => {
+    // Arrange
+    const workload = createWorkload(workloadProps({ responseTarget: target }))
+
+    // Act
+    const eligibility = evaluateEligibility(workload, gpuWithCurve('40'))
+
+    // Assert
+    expect(eligibility).toEqual({
+      eligible: false,
+      violations: [{ code: 'RESPONSE_SPEED_INSUFFICIENT', required: d('50'), offered: d('40') }],
+    })
+  })
+
+  it('GPU 대안의 최대 응답 속도가 목표 이상이면 선택할 수 있다', () => {
+    // Arrange
+    const workload = createWorkload(workloadProps({ responseTarget: target }))
+
+    // Act & Assert
+    expect(evaluateEligibility(workload, gpuWithCurve('50'))).toEqual({ eligible: true })
+  })
+
+  it('API 대안의 응답 속도가 목표보다 낮으면 차단하고, 목표 이상이면 선택할 수 있다', () => {
+    // Arrange
+    const workload = createWorkload(workloadProps({ responseTarget: target }))
+    const slow = createApiOption(apiOptionProps({ responseSpeed: { interactivity: d('35') } }))
+    const fast = createApiOption(
+      apiOptionProps({ responseSpeed: { interactivity: d('80'), sourceRef: 'provider-docs' } }),
+    )
+
+    // Act & Assert
+    expect(evaluateEligibility(workload, slow)).toEqual({
+      eligible: false,
+      violations: [{ code: 'RESPONSE_SPEED_INSUFFICIENT', required: d('50'), offered: d('35') }],
+    })
+    expect(evaluateEligibility(workload, fast)).toEqual({ eligible: true })
+  })
+
+  it('응답 속도를 확인할 수 없으면 차단하지 않고 확인 필요 상태로 반환한다', () => {
+    // Arrange
+    const workload = createWorkload(workloadProps({ responseTarget: target }))
+    const unconfirmed = [{ code: 'RESPONSE_SPEED_UNCONFIRMED', required: d('50') }]
+
+    // Act & Assert
+    expect(evaluateEligibility(workload, createApiOption(apiOptionProps()))).toEqual({
+      eligible: true,
+      unconfirmed,
+    })
+    expect(evaluateEligibility(workload, createGpuOption(gpuOptionProps()))).toEqual({
+      eligible: true,
+      unconfirmed,
+    })
+  })
+
+  it('응답 속도 목표가 없으면 응답 속도를 확인하지 않는다', () => {
+    // Arrange
+    const workload = createWorkload(workloadProps())
+
+    // Act & Assert
+    expect(evaluateEligibility(workload, gpuWithCurve('40'))).toEqual({ eligible: true })
+    expect(evaluateEligibility(workload, createApiOption(apiOptionProps()))).toEqual({
+      eligible: true,
+    })
+  })
+
+  it('다른 조건을 위반하면 위반 사유만 반환하고 확인 필요 상태는 반환하지 않는다', () => {
+    // Arrange
+    const workload = createWorkload(
+      workloadProps({ requiredTier: 'flagship', responseTarget: target }),
+    )
+
+    // Act
+    const eligibility = evaluateEligibility(workload, createApiOption(apiOptionProps()))
+
+    // Assert
+    expect(eligibility).toEqual({
+      eligible: false,
+      violations: [{ code: 'TIER_INSUFFICIENT', required: 'flagship', offered: 'balanced' }],
+    })
   })
 })

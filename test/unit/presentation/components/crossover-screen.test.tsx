@@ -11,7 +11,10 @@ import { CrossoverScreen, type CrossoverServices } from '@/presentation/componen
 import {
   FakeHasher,
   FakeReferenceDataRepository,
+  measuredCurve,
+  RESPONSE_TARGET_50,
   syntheticScenario,
+  withWorkload,
 } from '../../../support/application'
 import { crossoverRelease } from '../../../support/presentation'
 
@@ -32,11 +35,21 @@ const measured: ThroughputImportDto = {
         inputs: [{ name: 'tokensPerSecondPerGpu', value: '5074', unit: 'tokens/s' }],
         assumptions: [],
       },
+    },
+  ],
+  curves: [
+    {
+      model: 'Llama 4 Scout',
+      hardware: 'A100',
+      source: 'Bench',
+      rowNumbers: [2],
+      excludedRowNumbers: [],
       throughput: {
         tokensPerGpuPerMonth: '10000854000',
         source: 'measured',
-        sourceRef: 'Bench · Llama 4 Scout · A100 · 50 tok/s/user',
+        sourceRef: 'Bench · Llama 4 Scout · A100',
         measuredAt: '2026-09-01',
+        curve: [{ interactivity: '50', tokensPerGpuPerMonth: '10000854000' }],
       },
     },
   ],
@@ -50,7 +63,10 @@ const measured: ThroughputImportDto = {
   ],
 }
 
-function setup(importResult: Result<ThroughputImportDto> = success(measured)) {
+function setup(
+  importResult: Result<ThroughputImportDto> = success(measured),
+  initialScenario: ScenarioInput = syntheticScenario(),
+) {
   const dependencies = {
     referenceData: new FakeReferenceDataRepository(crossoverRelease()),
     hasher: new FakeHasher(),
@@ -73,7 +89,7 @@ function setup(importResult: Result<ThroughputImportDto> = success(measured)) {
   const onScenarioChange = vi.fn()
   render(
     <CrossoverScreen
-      initialScenario={syntheticScenario()}
+      initialScenario={initialScenario}
       services={services}
       onScenarioChange={onScenarioChange}
     />,
@@ -217,7 +233,7 @@ describe('CrossoverScreen', () => {
     expect(screen.getByLabelText('운영 고정비(월, USD)')).toHaveValue('1000')
   })
 
-  it('측정값 파일을 가져와 적용하면 시나리오의 처리량을 측정값으로 바꾸고 출처를 표시한다', async () => {
+  it('측정값 파일을 가져와 곡선을 적용하면 시나리오의 처리량을 측정값으로 바꾸고 출처를 표시한다', async () => {
     // Arrange
     const user = userEvent.setup()
     const { importCalls, analyzeCalls, onScenarioChange } = setup()
@@ -235,7 +251,10 @@ describe('CrossoverScreen', () => {
     )
 
     // Act
-    await user.click(within(table).getByRole('button', { name: '2행 측정값 적용' }))
+    const curves = screen.getByRole('list', { name: '처리량 곡선' })
+    const apply = () =>
+      within(curves).getByRole('button', { name: 'Llama 4 Scout · A100 · Bench 곡선 적용' })
+    await user.click(apply())
 
     // Assert
     await waitFor(() =>
@@ -245,22 +264,99 @@ describe('CrossoverScreen', () => {
       ),
     )
     expect(screen.getByRole('note', { name: '처리량 출처' })).toHaveTextContent(
-      '출처 Bench · Llama 4 Scout · A100 · 50 tok/s/user · 측정일 2026-09-01',
+      '출처 Bench · Llama 4 Scout · A100 · 측정일 2026-09-01',
     )
-    expect(analyzeCalls.at(-1)?.scenario.throughput).toEqual(measured.measurements[0]?.throughput)
-    expect(onScenarioChange).toHaveBeenLastCalledWith(
-      expect.objectContaining({ throughput: measured.measurements[0]?.throughput }),
-    )
-    expect(within(table).getByRole('button', { name: '2행 측정값 적용' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    )
+    const throughput = measured.curves[0]?.throughput
+    expect(analyzeCalls.at(-1)?.scenario.throughput).toEqual(throughput)
+    expect(onScenarioChange).toHaveBeenLastCalledWith(expect.objectContaining({ throughput }))
+    expect(apply()).toHaveAttribute('aria-pressed', 'true')
 
     // Act
     await user.click(screen.getByRole('button', { name: '측정값 해제' }))
 
     // Assert
     await waitFor(() => expect(analyzeCalls.at(-1)?.scenario.throughput).toBeUndefined())
+  })
+
+  it('사용량에 포함한 업무의 응답 속도 목표를 조작판에 표시한다', async () => {
+    // Act
+    setup(
+      success(measured),
+      withWorkload(syntheticScenario({ throughput: measuredCurve('60') }), 'chat', {
+        responseTarget: RESPONSE_TARGET_50,
+      }),
+    )
+
+    // Assert
+    const targets = await screen.findByRole('list', { name: '응답 속도 목표' })
+    expect(targets).toHaveTextContent('업무 chat 50 토큰/초')
+    expect(screen.getByRole('note', { name: '처리량 출처' })).toHaveTextContent(
+      '응답 속도별 처리량 곡선(측정점 2개, 최대 응답 속도 60 토큰/초)을 적용했다.',
+    )
+  })
+
+  it('처리량 곡선을 적용하면 GPU당 월 처리량 입력값의 적용 범위를 안내한다', async () => {
+    // Act
+    setup(
+      success(measured),
+      withWorkload(syntheticScenario({ throughput: measuredCurve('60') }), 'chat', {
+        responseTarget: RESPONSE_TARGET_50,
+      }),
+    )
+
+    // Assert
+    expect(await screen.findByLabelText('GPU당 월 처리량(B 토큰)')).toHaveAccessibleDescription(
+      '처리량 곡선을 적용한 상태에서 이 값은 응답 속도 목표가 없는 업무에 적용한다. 값을 바꾸면 곡선 대신 이 값을 모든 업무에 추정값으로 적용한다.',
+    )
+  })
+
+  it('처리량 곡선이 없으면 응답 속도 목표를 반영하지 못했다고 알린다', async () => {
+    // Act
+    setup(
+      success(measured),
+      withWorkload(syntheticScenario(), 'chat', { responseTarget: RESPONSE_TARGET_50 }),
+    )
+
+    // Assert
+    expect(
+      await screen.findByText(
+        '처리량 곡선이 없어 목표 응답 속도를 반영하지 못했다. 측정값을 가져와 곡선을 적용한다.',
+      ),
+    ).toBeInTheDocument()
+  })
+
+  it('분석 상태는 차트 제목 줄에, 분석 계산 실행 ID는 비교 결과 아래에 두어 조작 중에 차트와 조작판의 위치를 바꾸지 않는다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    setup()
+    const input = await screen.findByLabelText('운영 고정비(월, USD)')
+
+    // Act
+    await user.clear(input)
+    await user.type(input, '2000')
+
+    // Assert
+    const record = await screen.findByText(/^분석 조건을 반영한 계산 실행 run-/)
+    expect(record.closest('[data-area="verdict"]')).not.toBeNull()
+    expect(
+      screen.getByRole('status', { name: '분석 상태' }).closest('[data-area="chart"]'),
+    ).not.toBeNull()
+  })
+
+  it('분석 조건, 차트, 월 비용 순위, 비교 결과 순서로 읽는다', async () => {
+    // Act
+    setup()
+
+    // Assert
+    const follows = (first: Node, second: Node) =>
+      (first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
+    const controls = await screen.findByRole('region', { name: '분석 조건' })
+    const chart = screen.getByRole('img', { name: /로그 척도/ })
+    const ranking = screen.getByRole('list', { name: '월 500M 토큰 · Balanced 등급의 월 비용' })
+    const verdict = screen.getByRole('region', { name: '비교 결과' })
+    expect(follows(controls, chart)).toBe(true)
+    expect(follows(chart, ranking)).toBe(true)
+    expect(follows(ranking, verdict)).toBe(true)
   })
 
   it('측정값 파일을 읽을 수 없으면 사유를 알린다', async () => {

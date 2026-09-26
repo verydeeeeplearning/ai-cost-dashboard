@@ -62,7 +62,9 @@ test.describe('사용량별 전환 지점 화면', () => {
     )
   })
 
-  test('처리량 측정값을 가져와 적용하면 출처를 표시하고 새로 고쳐도 유지한다', async ({ page }) => {
+  test('처리량 측정값을 가져와 곡선을 적용하면 출처를 표시하고 새로 고쳐도 유지한다', async ({
+    page,
+  }) => {
     await openCrossover(page)
     const csv = [
       '모델,하드웨어,응답 속도,GPU당 처리량,출처,측정일',
@@ -81,11 +83,14 @@ test.describe('사용량별 전환 지점 화면', () => {
       '3행 GPU당 처리량',
     )
 
-    await table.getByRole('button', { name: '2행 측정값 적용' }).click()
+    await page
+      .getByRole('list', { name: '처리량 곡선' })
+      .getByRole('button', { name: 'Llama 4 Scout · A100 · InferenceX 곡선 적용' })
+      .click()
 
     await expect(banner(page)).toHaveAttribute('data-tone', 'info')
     await expect(banner(page)).toContainText(
-      '출처 InferenceX · Llama 4 Scout · A100 · 50 tok/s/user · 측정일 2026-09-01',
+      '출처 InferenceX · Llama 4 Scout · A100 · 측정일 2026-09-01',
     )
     await expect(verdict(page)).toContainText(
       '월 143B 토큰에서는 NeoCloud GPU · A100의 월 비용이 가장 낮다.',

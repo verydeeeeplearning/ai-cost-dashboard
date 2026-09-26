@@ -24,6 +24,9 @@ export type BudgetMode = (typeof BUDGET_MODES)[number]
 /** 10진 문자열 입력의 최대 길이다. 저장소와 공유 링크도 같은 길이까지만 받는다. */
 export const MAX_DECIMAL_TEXT_LENGTH = 40
 
+/** 처리량 곡선의 최대 측정점 수다. 저장소와 공유 링크도 같은 개수까지만 받는다. */
+export const MAX_THROUGHPUT_CURVE_POINTS = 64
+
 export interface ScenarioPeriodInput {
   readonly periodId: string
   /** 10진 문자열이다. */
@@ -39,17 +42,36 @@ export interface ScenarioWorkloadInput {
   readonly participationRates: Readonly<Record<string, string>>
   /** 수요 가정을 바꾼 값이다. 지정하지 않은 항목은 기준정보 값을 사용한다. */
   readonly demand?: WorkloadDemandInput
+  /** 응답 속도 목표다. 없으면 응답 속도 조건을 확인하지 않는다. */
+  readonly responseTarget?: ResponseTargetInput
+}
+
+/** 응답 1건의 출력 토큰 수와 완료 시간(초)이다. 값은 10진 문자열이며, 빈 문자열은 입력하지 않은 값이다. */
+export interface ResponseTargetInput {
+  readonly outputTokens: string
+  readonly completionSeconds: string
 }
 
 /** 업무 수요 가정을 바꾸는 값이다. 값은 10진 문자열이다. */
 export type WorkloadDemandInput = Readonly<Partial<Record<DemandProfileField, string>>>
 
-/** 기준정보의 GPU 처리량 가정을 바꾸는 값이다. 측정값이면 출처와 측정일을 기록한다. */
+/**
+ * 기준정보의 GPU 처리량 가정을 바꾸는 값이다. 측정값이면 출처와 측정일을 기록한다.
+ * tokensPerGpuPerMonth는 응답 속도 목표가 없는 업무에 적용하고, 곡선은 응답 속도 목표가 있는 업무에 적용한다.
+ */
 export interface ThroughputInput {
   readonly tokensPerGpuPerMonth: string
   readonly source: ThroughputSource
   readonly sourceRef?: string
   readonly measuredAt?: string
+  /** 응답 속도별 GPU당 월 처리량이다. 순서는 계산에 영향을 주지 않는다. */
+  readonly curve?: readonly ThroughputCurvePointInput[]
+}
+
+/** 처리량 곡선의 측정점이다. 응답 속도는 사용자당 초당 토큰이고, 처리량은 가동률을 반영한 GPU당 월 토큰이다. */
+export interface ThroughputCurvePointInput {
+  readonly interactivity: string
+  readonly tokensPerGpuPerMonth: string
 }
 
 /**

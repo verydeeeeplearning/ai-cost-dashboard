@@ -19,6 +19,10 @@
   color: var(--ink-2);
 }
 
+.status {
+  margin-left: auto;
+}
+
 .toggle {
   display: inline-flex;
   border: 1px solid var(--line-strong);
@@ -117,6 +121,16 @@
   fill: var(--surface);
   stroke: var(--ink);
   stroke-width: 1.5;
+}
+
+.svg .crossoverLabel {
+  fill: var(--ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 
 .usage {

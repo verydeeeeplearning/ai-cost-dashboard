@@ -3,6 +3,7 @@ export const FORMULA_IDS = Object.freeze({
   periodDemand: 'demand.period_tokens',
   apiTokenCost: 'api.token_cost',
   gpuSizing: 'capacity.gpu_count',
+  gpuSizingByResponseSpeed: 'capacity.gpu_count_by_response_speed',
   monthlyThroughput: 'capacity.monthly_throughput',
   gpuRent: 'self_host.gpu_rent',
   gpuPurchase: 'self_host.gpu_purchase',
@@ -22,6 +23,7 @@ export const ASSUMPTION_CODES = Object.freeze({
   monthsPerYear: 'MONTHS_PER_YEAR',
   pricingCondition: 'PRICING_CONDITION',
   throughputSource: 'THROUGHPUT_SOURCE',
+  responseSpeed: 'RESPONSE_SPEED',
   costBasis: 'COST_BASIS',
   allocationBasis: 'ALLOCATION_BASIS',
 } as const)

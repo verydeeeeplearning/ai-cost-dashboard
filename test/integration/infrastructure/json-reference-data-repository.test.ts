@@ -455,3 +455,51 @@ describe('parseReferenceRelease 운영 준비 조건', () => {
     ])
   })
 })
+
+describe('parseReferenceRelease API 응답 속도', () => {
+  it('워크북에는 API 응답 속도 자료가 없으므로 모든 API 대안의 응답 속도는 미확인 사유만 보관한다', () => {
+    // Act
+    const release = parseReferenceRelease(workbookRelease)
+
+    // Assert
+    const apiOptions = release.options.filter((option) => option.kind === 'api')
+    expect(apiOptions.length).toBeGreaterThan(0)
+    for (const option of apiOptions) {
+      expect(option.kind === 'api' && option.responseSpeed?.value).toBeUndefined()
+      expect(option.kind === 'api' && option.responseSpeed?.note).toBeTruthy()
+    }
+  })
+
+  it('API 응답 속도 값과 원본 위치를 보관한다', () => {
+    // Act
+    const release = parseReferenceRelease(
+      releaseWith((document) => {
+        at(document, 'deploymentOptions', 0).responseSpeed = {
+          value: '85.5',
+          sourceRef: 'Provider docs',
+        }
+      }),
+    )
+
+    // Assert
+    const option = release.options[0]
+    expect(option?.kind === 'api' && option.responseSpeed?.value?.toString()).toBe('85.5')
+    expect(option?.kind === 'api' && option.responseSpeed?.sourceRef).toBe('Provider docs')
+  })
+
+  it('API 응답 속도는 0보다 커야 한다', () => {
+    // Act
+    const issues = issuesOf(() =>
+      parseReferenceRelease(
+        releaseWith((document) => {
+          at(document, 'deploymentOptions', 0).responseSpeed = { value: '0' }
+        }),
+      ),
+    )
+
+    // Assert
+    expect(issues.map((issue) => [issue.path, issue.code])).toEqual([
+      ['deploymentOptions.0.responseSpeed.value', 'OUT_OF_RANGE'],
+    ])
+  })
+})

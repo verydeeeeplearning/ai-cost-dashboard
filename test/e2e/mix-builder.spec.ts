@@ -40,6 +40,22 @@ test.describe('업무별 배포 방식 조합 화면', () => {
     )
   })
 
+  test('응답 속도 목표를 입력하면 응답 속도를 확인하지 못한 칸에 확인 필요를 표시한다', async ({
+    page,
+  }) => {
+    await openMix(page)
+
+    await page.getByLabel('생산성·운영 응답 출력 토큰', { exact: true }).fill('500')
+    await page.getByLabel('생산성·운영 응답 완료 시간(초)', { exact: true }).fill('10')
+
+    await expect(
+      page.getByLabel('생산성·운영 응답 완료 시간(초)', { exact: true }),
+    ).toHaveAccessibleDescription('응답 속도 50 토큰/초')
+    await expect(cell(page, '생산성·운영 · Open API · Basic')).toContainText('응답 속도 확인 필요')
+    await page.reload()
+    await expect(cell(page, '생산성·운영 · Open API · Basic')).toContainText('응답 속도 확인 필요')
+  })
+
   test('조건을 충족하지 않는 칸은 사유를 표시하고 선택할 수 없다', async ({ page }) => {
     await openMix(page)
 

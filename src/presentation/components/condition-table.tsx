@@ -9,14 +9,20 @@ import {
   QUALITY_TIERS,
   RENTAL_PRICING_CONDITIONS,
   type DemandProfileField,
+  type ResponseTargetInput,
   type ScenarioInput,
   type ScenarioWorkloadInput,
 } from '@/application/dtos/scenario-input'
 import type { ScenarioOverviewDto, WorkloadOverviewDto } from '@/application/dtos/scenario-overview'
 import { COPY, DATA_REQUIREMENT_LABELS, PRICING_CONDITION_LABELS } from '@/presentation/copy'
-import { compactNumber, groupDigits, requiredTierText } from '@/presentation/view-models/format'
+import {
+  compactNumber,
+  formatSpeed,
+  groupDigits,
+  requiredTierText,
+} from '@/presentation/view-models/format'
 import { percentToRatio, ratioToPercent } from '@/presentation/view-models/percent'
-import { withDemandValue } from '@/presentation/view-models/scenario-edits'
+import { withDemandValue, withResponseTarget } from '@/presentation/view-models/scenario-edits'
 import styles from './condition-table.module.css'
 import { Panel } from './dashboard-grid'
 
@@ -44,6 +50,9 @@ interface FieldOptions {
   readonly action?: ReactNode
 }
 
+/** 응답 속도 목표의 입력 항목이다. 출력 토큰 수, 완료 시간 순서로 표시한다. */
+const RESPONSE_TARGET_FIELDS = ['outputTokens', 'completionSeconds'] as const
+
 /** 선택 상자의 값을 허용 값 목록에서 찾는다. 선택 상자는 목록에 있는 값만 만든다. */
 function allowed<T extends string>(values: readonly T[], value: string): T | undefined {
   return values.find((item) => item === value)
@@ -51,8 +60,8 @@ function allowed<T extends string>(values: readonly T[], value: string): T | und
 
 /**
  * 업무 조건과 수요 가정 표다. 업무를 행으로 두고 요구 품질 등급, 데이터 처리 조건, 기간별 참여율, 수요 가정,
- * 월 토큰 수요를 한 행에 표시한다. 기준정보와 다른 수요 가정은 사용자 입력으로 강조하고 기준값으로 되돌릴 수 있다.
- * 모든 입력은 10진 문자열로 전달하고, 형식과 범위는 유스케이스가 필드 경로와 함께 검사한다.
+ * 응답 속도 목표, 월 토큰 수요를 한 행에 표시한다. 기준정보와 다른 수요 가정은 사용자 입력으로 강조하고 기준값으로
+ * 되돌릴 수 있다. 모든 입력은 10진 문자열로 전달하고, 형식과 범위는 유스케이스가 필드 경로와 함께 검사한다.
  */
 export function ConditionTable({ scenario, overview, issues, onChange }: ConditionTableProps) {
   const baseId = useId()
@@ -223,6 +232,44 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
     )
   }
 
+  /**
+   * 응답 속도 목표 입력이다. 완료 시간 입력에는 유스케이스가 계산한 응답 속도를 설명으로 붙인다. 목표 입력에 오류가
+   * 있으면 마지막으로 계산한 응답 속도가 입력과 다르므로 설명을 표시하지 않는다.
+   */
+  const responseTargetField = (
+    workload: WorkloadOverviewDto,
+    entry: ScenarioWorkloadInput,
+    key: keyof ResponseTargetInput,
+  ) => {
+    const base = `workloads.${workload.workloadId}.responseTarget`
+    const target = workload.responseTarget
+    const invalid = issues.some((item) => item.path.startsWith(`${base}.`))
+    const speed =
+      key === 'completionSeconds' &&
+      entry.responseTarget !== undefined &&
+      target !== undefined &&
+      !invalid
+        ? COPY.conditions.responseSpeed(formatSpeed(target.interactivity))
+        : undefined
+    return field(
+      `${base}.${key}`,
+      `${workload.name} ${COPY.conditions.responseTargetFields[key]}`,
+      (props) => (
+        <input
+          {...props}
+          className={styles.input}
+          inputMode="decimal"
+          maxLength={MAX_DECIMAL_TEXT_LENGTH}
+          value={entry.responseTarget?.[key] ?? ''}
+          onChange={(event) =>
+            onChange(withResponseTarget(scenario, workload.workloadId, key, event.target.value))
+          }
+        />
+      ),
+      speed === undefined ? {} : { note: speed },
+    )
+  }
+
   const rows = overview.workloads.map((workload) => {
     const entry = scenario.workloads.find((item) => item.workloadId === workload.workloadId)
     if (entry === undefined) {
@@ -323,6 +370,9 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
         {DEMAND_PROFILE_FIELDS.map((key) => (
           <td key={key}>{demandField(workload, entry, key)}</td>
         ))}
+        {RESPONSE_TARGET_FIELDS.map((key) => (
+          <td key={`target-${key}`}>{responseTargetField(workload, entry, key)}</td>
+        ))}
         {overview.periods.map((period) => {
           const demand = workload.demand.find((item) => item.periodId === period.periodId)
           return (
@@ -378,6 +428,9 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
               <th colSpan={DEMAND_PROFILE_FIELDS.length} className={styles.group}>
                 {COPY.conditions.demandGroup}
               </th>
+              <th colSpan={RESPONSE_TARGET_FIELDS.length} className={styles.group}>
+                {COPY.conditions.responseTargetGroup}
+              </th>
               <th colSpan={periodCount} className={styles.group}>
                 {COPY.conditions.monthlyTokensGroup}
               </th>
@@ -388,6 +441,9 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
               ))}
               {DEMAND_PROFILE_FIELDS.map((key) => (
                 <th key={key}>{COPY.conditions.demandFields[key]}</th>
+              ))}
+              {RESPONSE_TARGET_FIELDS.map((key) => (
+                <th key={`target-${key}`}>{COPY.conditions.responseTargetHeaders[key]}</th>
               ))}
               {overview.periods.map((period) => (
                 <th key={`tokens-${period.periodId}`} className={styles.tokensHeader}>
@@ -424,11 +480,17 @@ function fieldErrorText(issue: FieldIssue): string {
   }
 }
 
-/** 범위 오류 문구다. 참여율, 배수, 월 근무일은 허용 범위가 달라 문구를 구분한다. */
+/** 범위 오류 문구다. 참여율, 배수, 월 근무일, 응답 속도 목표는 허용 범위가 달라 문구를 구분한다. */
 function rangeText(path: string): string {
   const { errors } = COPY.conditions
   if (path.includes('.participationRates.')) {
     return errors.participationRange
+  }
+  if (path.endsWith('.responseTarget.outputTokens')) {
+    return errors.outputTokensRange
+  }
+  if (path.endsWith('.responseTarget.completionSeconds')) {
+    return errors.secondsRange
   }
   if (path.endsWith('.demand.multiplier')) {
     return errors.positiveRange

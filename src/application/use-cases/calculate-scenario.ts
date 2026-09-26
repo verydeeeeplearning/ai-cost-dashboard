@@ -27,6 +27,7 @@ import {
 } from '@/application/scenario/scenario-model'
 import {
   costBoundaryOf,
+  maxResponseSpeedOf,
   readinessOf,
   type DeploymentOption,
   type ReadinessField,
@@ -87,6 +88,15 @@ function workloadOverview(
       multiplier: demandAssumption(template, workload, 'multiplier'),
       workingDaysPerMonth: demandAssumption(template, workload, 'workingDaysPerMonth'),
     },
+    ...(workload.responseTarget === undefined
+      ? {}
+      : {
+          responseTarget: {
+            outputTokens: workload.responseTarget.outputTokens.toString(),
+            completionSeconds: workload.responseTarget.completionSeconds.toString(),
+            interactivity: workload.responseTarget.interactivity.toString(),
+          },
+        }),
     demand: model.demands
       .filter(({ workloadId }) => workloadId === workload.id)
       .map((demand) => ({
@@ -133,6 +143,7 @@ function optionOverview(
     priced: isPriced(option),
     boundary: costBoundaryOf(option),
     readiness: readinessOverview(template, option),
+    responseSpeed: responseSpeedOverview(template, option),
   }
   if (template.kind === 'api') {
     return { ...common, kind: 'api', channel: template.channel }
@@ -143,6 +154,31 @@ function optionOverview(
     hosting: template.hosting,
     hardware: template.hardware,
     pricingCondition: template.acquisition.kind === 'rental' ? pricingCondition : 'purchase',
+  }
+}
+
+/**
+ * 최대 응답 속도는 계산용 대안에서, 설명은 기준정보에서 가져온다. API 대안의 원본 위치는 기준정보 값의
+ * 위치이고, GPU 대안의 원본 위치는 처리량 측정값의 출처다.
+ */
+function responseSpeedOverview(
+  template: DeploymentOptionTemplate,
+  option: DeploymentOption,
+): ReadinessDto {
+  const reference = template.kind === 'api' ? template.responseSpeed : undefined
+  const described = reference?.note === undefined ? {} : { note: reference.note }
+  const speed = maxResponseSpeedOf(option)
+  if (speed === undefined) {
+    const related = reference?.sourceRef === undefined ? {} : { sourceRef: reference.sourceRef }
+    return { status: 'unknown', ...related, ...described }
+  }
+  const sourceRef =
+    option.kind === 'api' ? option.responseSpeed?.sourceRef : option.capacity.throughput?.sourceRef
+  return {
+    status: 'known',
+    value: speed.toString(),
+    ...(sourceRef === undefined ? {} : { sourceRef }),
+    ...described,
   }
 }
 

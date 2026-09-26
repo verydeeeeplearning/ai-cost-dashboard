@@ -1,5 +1,5 @@
 import type { CostValueDto, MoneyDto, RatioDto } from '@/application/dtos/common'
-import type { ViolationDto } from '@/application/dtos/mix-view'
+import type { UnconfirmedDto, ViolationDto } from '@/application/dtos/mix-view'
 import {
   COPY,
   COST_STATUS_LABELS,
@@ -47,6 +47,11 @@ export function compactNumber(value: string | number): string {
   )
 }
 
+/** 응답 속도(사용자당 초당 토큰)를 소수 첫째 자리까지 표기한다. 예를 들어 42.857은 '42.9'다. */
+export function formatSpeed(speed: string): string {
+  return new Intl.NumberFormat(LOCALE, { maximumFractionDigits: 1 }).format(Number(speed))
+}
+
 export function formatTokens(tokens: string): string {
   return COPY.tokens(compactNumber(tokens))
 }
@@ -73,10 +78,23 @@ export function reasonText(cost: NotCalculated): string {
 }
 
 export function violationText(violation: ViolationDto): string {
-  if (violation.code === 'TIER_INSUFFICIENT') {
-    return COPY.violations.tierInsufficient(tierLabel(violation.offered))
+  switch (violation.code) {
+    case 'TIER_INSUFFICIENT':
+      return COPY.violations.tierInsufficient(tierLabel(violation.offered))
+    case 'DATA_CONSTRAINT':
+      return COPY.violations.dataConstraint
+    case 'RESPONSE_SPEED_INSUFFICIENT':
+      return COPY.violations.responseSpeed(formatSpeed(violation.offered))
+    default:
+      return violation.code
   }
-  return violation.code === 'DATA_CONSTRAINT' ? COPY.violations.dataConstraint : violation.code
+}
+
+/** 근거가 없어 확인하지 못한 조건의 문구다. */
+export function unconfirmedText(condition: UnconfirmedDto): string {
+  return condition.code === 'RESPONSE_SPEED_UNCONFIRMED'
+    ? COPY.matrix.responseSpeedUnconfirmed
+    : condition.code
 }
 
 export function tierLabel(tier: string): string {

@@ -6,6 +6,7 @@ import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import {
   FakeHasher,
   FakeReferenceDataRepository,
+  RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
   withParticipation,
@@ -76,6 +77,23 @@ describe('ComposeDecisionSummary', () => {
       total: { amount: '35520', currency: 'USD' },
       baseline: { difference: { amount: '16440', currency: 'USD' }, changeRate: '0.861635220126' },
     })
+  })
+
+  it('응답 속도 목표가 있는 업무의 선택 대안이 응답 속도를 확인하지 못했으면 조건부 결론과 사유를 반환한다', async () => {
+    // Act
+    const summary = await summaryOf(
+      withWorkload(syntheticScenario(), 'chat', { responseTarget: RESPONSE_TARGET_50 }),
+    )
+
+    // Assert
+    expect(summary.statements.map((statement) => statement.status)).toEqual([
+      'conditional',
+      'conditional',
+      'conditional',
+    ])
+    expect(summary.statements[0]?.reasons).toEqual([
+      { code: 'RESPONSE_SPEED_UNCONFIRMED', subjects: ['chat'] },
+    ])
   })
 
   it('예산과 절감 질문에 필요한 기간별 금액과 기준안 대비 차이를 반환한다', async () => {

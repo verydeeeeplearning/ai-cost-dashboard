@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { FieldIssue } from '@/application/errors'
 import { ConditionTable } from '@/presentation/components/condition-table'
-import { syntheticScenario, withWorkload } from '../../../support/application'
+import { RESPONSE_TARGET_50, syntheticScenario, withWorkload } from '../../../support/application'
 import { mixFixture } from '../../../support/presentation'
 
 type Overview = Awaited<ReturnType<typeof mixFixture>>['overview']
@@ -36,11 +36,16 @@ function Harness({
   )
 }
 
+/**
+ * 표를 표시한다. 입력에 오류가 있으면 화면은 마지막으로 계산한 개요를 사용하므로, 개요를 계산한 시나리오를
+ * 따로 지정할 수 있다.
+ */
 async function renderTable(
   issues: readonly FieldIssue[] = [],
   scenario: ScenarioInput = syntheticScenario(),
+  calculatedScenario: ScenarioInput = scenario,
 ) {
-  const { overview } = await mixFixture(scenario)
+  const { overview } = await mixFixture(calculatedScenario)
   const onChange = vi.fn<(scenario: ScenarioInput) => void>()
   render(<Harness initial={scenario} overview={overview} issues={issues} onChange={onChange} />)
   const last = () => onChange.mock.calls.at(-1)?.[0]
@@ -261,5 +266,100 @@ describe('ConditionTable', () => {
 
     // Assert
     expect(screen.getByRole('row', { name: /업무 chat/ })).toHaveTextContent('200M')
+  })
+})
+
+describe('ConditionTable 응답 속도 목표', () => {
+  const outputTokens = () => screen.getByLabelText('업무 chat 응답 출력 토큰', { exact: true })
+  const seconds = () => screen.getByLabelText('업무 chat 응답 완료 시간(초)', { exact: true })
+  const chatOf = (scenario: ScenarioInput | undefined) =>
+    scenario?.workloads.find(({ workloadId }) => workloadId === 'chat')
+
+  it('출력 토큰 수와 완료 시간을 입력하면 응답 속도 목표로 기록한다', async () => {
+    // Arrange
+    const { last } = await renderTable()
+
+    // Act
+    await userEvent.type(outputTokens(), '500')
+
+    // Assert
+    expect(chatOf(last())?.responseTarget).toEqual({ outputTokens: '500', completionSeconds: '' })
+
+    // Act
+    await userEvent.type(seconds(), '10')
+
+    // Assert
+    expect(chatOf(last())?.responseTarget).toEqual({
+      outputTokens: '500',
+      completionSeconds: '10',
+    })
+  })
+
+  it('응답 속도 목표가 있으면 사용자당 초당 토큰으로 바꾼 응답 속도를 함께 표시한다', async () => {
+    // Act
+    await renderTable(
+      [],
+      withWorkload(syntheticScenario(), 'chat', { responseTarget: RESPONSE_TARGET_50 }),
+    )
+
+    // Assert
+    expect(seconds()).toHaveAccessibleDescription('응답 속도 50 토큰/초')
+  })
+
+  it('출력 토큰 수와 완료 시간을 모두 지우면 응답 속도 목표를 뺀다', async () => {
+    // Arrange
+    const { last } = await renderTable(
+      [],
+      withWorkload(syntheticScenario(), 'chat', { responseTarget: RESPONSE_TARGET_50 }),
+    )
+
+    // Act
+    await userEvent.clear(outputTokens())
+    await userEvent.clear(seconds())
+
+    // Assert
+    expect(chatOf(last())).not.toHaveProperty('responseTarget')
+  })
+
+  it('응답 속도 목표의 범위 오류를 입력에 연결하고, 이전 입력의 응답 속도는 표시하지 않는다', async () => {
+    // Act
+    await renderTable(
+      [
+        {
+          path: 'workloads.chat.responseTarget.completionSeconds',
+          code: 'OUT_OF_RANGE',
+          message: '허용 범위를 벗어났다',
+        },
+      ],
+      withWorkload(syntheticScenario(), 'chat', {
+        responseTarget: { outputTokens: '500', completionSeconds: '4000' },
+      }),
+      withWorkload(syntheticScenario(), 'chat', { responseTarget: RESPONSE_TARGET_50 }),
+    )
+
+    // Assert
+    expect(seconds()).toHaveAttribute('aria-invalid', 'true')
+    expect(seconds()).toHaveAccessibleDescription('0보다 크고 3,600 이하로 입력한다')
+  })
+
+  it('출력 토큰 수의 범위 오류는 출력 토큰 수의 허용 범위를 알린다', async () => {
+    // Act
+    await renderTable(
+      [
+        {
+          path: 'workloads.chat.responseTarget.outputTokens',
+          code: 'OUT_OF_RANGE',
+          message: '허용 범위를 벗어났다',
+        },
+      ],
+      withWorkload(syntheticScenario(), 'chat', {
+        responseTarget: { outputTokens: '200000', completionSeconds: '10' },
+      }),
+      syntheticScenario(),
+    )
+
+    // Assert
+    expect(outputTokens()).toHaveAttribute('aria-invalid', 'true')
+    expect(outputTokens()).toHaveAccessibleDescription('0보다 크고 100,000 이하로 입력한다')
   })
 })

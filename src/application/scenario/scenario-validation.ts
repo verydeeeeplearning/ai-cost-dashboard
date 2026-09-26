@@ -1,8 +1,11 @@
 import {
   BUDGET_MODES,
   MAX_DECIMAL_TEXT_LENGTH,
+  MAX_THROUGHPUT_CURVE_POINTS,
   SCENARIO_SCHEMA_VERSION,
+  type ResponseTargetInput,
   type ScenarioInput,
+  type ThroughputCurvePointInput,
   type WorkloadDemandInput,
 } from '@/application/dtos/scenario-input'
 import type { FieldIssue } from '@/application/errors'
@@ -16,6 +19,10 @@ import {
 import { evaluateEligibility } from '@/domain/policies/eligibility'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { QUALITY_TIERS } from '@/domain/value-objects/quality-tier'
+import {
+  MAX_COMPLETION_SECONDS,
+  MAX_RESPONSE_OUTPUT_TOKENS,
+} from '@/domain/value-objects/response-target'
 import { MAX_DAYS_PER_MONTH } from '@/domain/value-objects/units'
 import type { ScenarioModel } from './scenario-model'
 
@@ -173,6 +180,7 @@ function workloadIssues(input: ScenarioInput, release: ReferenceRelease): FieldI
             ),
           ),
         ...demandIssues(entry.demand, base),
+        ...responseTargetIssues(entry.responseTarget, base),
       ]
     }),
     ...input.workloads
@@ -205,6 +213,25 @@ function demandIssues(demand: WorkloadDemandInput | undefined, base: string): Fi
   })
 }
 
+/** 응답 속도 목표의 출력 토큰 수와 완료 시간은 0보다 크고 상한 이하여야 한다. 빈 문자열은 입력하지 않은 값이다. */
+function responseTargetIssues(target: ResponseTargetInput | undefined, base: string): FieldIssue[] {
+  if (target === undefined) {
+    return []
+  }
+  const entered = (text: string) => (text === '' ? undefined : text)
+  return [
+    ...decimalIssues(entered(target.outputTokens), `${base}.responseTarget.outputTokens`, {
+      positive: true,
+      max: MAX_RESPONSE_OUTPUT_TOKENS,
+    }),
+    ...decimalIssues(
+      entered(target.completionSeconds),
+      `${base}.responseTarget.completionSeconds`,
+      { positive: true, max: MAX_COMPLETION_SECONDS },
+    ),
+  ]
+}
+
 function throughputIssues(input: ScenarioInput): FieldIssue[] {
   const { throughput } = input
   if (throughput === undefined) {
@@ -217,6 +244,56 @@ function throughputIssues(input: ScenarioInput): FieldIssue[] {
     ...(oneOf(throughput.source, THROUGHPUT_SOURCES)
       ? []
       : [issue('throughput.source', 'INVALID_VALUE', '정의되지 않은 처리량 출처다')]),
+    ...(throughput.curve === undefined ? [] : curveIssues(throughput.curve)),
+  ]
+}
+
+const CURVE_PATH = 'throughput.curve'
+
+/**
+ * 처리량 곡선을 검사한다. 측정점은 1개 이상 64개 이하이고, 응답 속도는 0보다 크며 처리량은 1토큰 이상이어야 한다.
+ * 또한 응답 속도가 겹치지 않아야 하고, 응답 속도가 높을수록 처리량이 같거나 낮아야 한다. 측정점에는 ID가 없으므로
+ * 오류 경로는 곡선 전체이며, 같은 오류 코드는 한 번만 반환한다.
+ */
+function curveIssues(curve: readonly ThroughputCurvePointInput[]): FieldIssue[] {
+  if (curve.length === 0) {
+    return [issue(CURVE_PATH, 'EMPTY', '처리량 곡선에는 측정점이 1개 이상 필요하다')]
+  }
+  if (curve.length > MAX_THROUGHPUT_CURVE_POINTS) {
+    return [
+      issue(
+        CURVE_PATH,
+        'TOO_MANY_POINTS',
+        `처리량 곡선의 측정점은 ${MAX_THROUGHPUT_CURVE_POINTS}개까지 사용한다`,
+      ),
+    ]
+  }
+  const valueIssues = curve.flatMap((point) => [
+    ...decimalIssues(point.interactivity, CURVE_PATH, { positive: true }),
+    ...decimalIssues(point.tokensPerGpuPerMonth, CURVE_PATH, { min: MIN_THROUGHPUT }),
+  ])
+  if (valueIssues.length > 0) {
+    return valueIssues.filter(
+      (item, index) => valueIssues.findIndex(({ code }) => code === item.code) === index,
+    )
+  }
+  const points = curve
+    .map((point) => ({
+      interactivity: Decimal.parse(point.interactivity),
+      throughput: Decimal.parse(point.tokensPerGpuPerMonth),
+    }))
+    .toSorted((left, right) => left.interactivity.compare(right.interactivity))
+  const neighbors = points.slice(1).map((point, index) => ({ point, previous: points[index] }))
+  return [
+    ...(neighbors.some(({ point, previous }) => previous?.interactivity.equals(point.interactivity))
+      ? [issue(CURVE_PATH, 'DUPLICATE_INTERACTIVITY', '응답 속도가 같은 측정점이 두 번 있다')]
+      : []),
+    ...(neighbors.some(
+      ({ point, previous }) =>
+        previous !== undefined && point.throughput.compare(previous.throughput) > 0,
+    )
+      ? [issue(CURVE_PATH, 'NOT_DECREASING', '응답 속도가 높을수록 처리량이 같거나 낮아야 한다')]
+      : []),
   ]
 }
 

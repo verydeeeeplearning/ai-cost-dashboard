@@ -65,6 +65,14 @@ export interface CrossoverViewDto {
   readonly apiOptionIds: readonly string[]
   /** 자체 운영 대안과 같은 등급의 API 대안의 조건을 모두 충족하는 업무다. 사용량은 이 업무들의 토큰 합이다. */
   readonly workloadIds: readonly string[]
+  /**
+   * 사용량에 포함한 업무 중 응답 속도 목표가 있는 업무다. 처리량 곡선이 있으면 이 업무의 사용량은 목표 응답 속도의
+   * 처리량으로 GPU 수를 산정한다.
+   */
+  readonly responseTargets: readonly {
+    readonly workloadId: string
+    readonly interactivity: string
+  }[]
   readonly usagePresets: readonly UsagePresetDto[]
   readonly monthlyTokens: string
   readonly inputShare: string

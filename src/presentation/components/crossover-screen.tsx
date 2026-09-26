@@ -62,8 +62,10 @@ interface Drafts {
 }
 
 /**
- * 사용량별 전환 지점 화면(시안 B)이다. 조작 값이나 시나리오가 바뀌면 유스케이스로 다시 계산하고,
- * 계산이 끝나기 전이나 입력 오류가 있을 때는 이전 결과를 이전 입력 기준이라고 표시한다.
+ * 사용량별 전환 지점 화면(시안 B)이다. 넓은 화면에서는 분석 조건, 차트, 순위와 비교 결과를 한 행에 둔다. 중간 폭
+ * 화면에서는 분석 조건을 위쪽 띠로 두고 차트와 순위·비교 결과를 한 행에 두며, 좁은 화면에서는 차례로 둔다. 조작
+ * 값이나 시나리오가 바뀌면 유스케이스로 다시 계산하고, 계산이 끝나기 전이나 입력 오류가 있을 때는 이전 결과를
+ * 이전 입력 기준이라고 표시한다.
  */
 export function CrossoverScreen({
   initialScenario,
@@ -121,6 +123,8 @@ export function CrossoverScreen({
   const { overview, view } = calculated
   const optionName = (optionId: string) =>
     overview.options.find((option) => option.optionId === optionId)?.name ?? optionId
+  const workloadName = (workloadId: string) =>
+    overview.workloads.find((workload) => workload.workloadId === workloadId)?.name ?? workloadId
   const statement = crossoverStatement(view, optionName)
   const updateSettings = (key: keyof CrossoverSettings, value: string | undefined) =>
     setRequest((current) => ({ ...current, settings: withSetting(current.settings, key, value) }))
@@ -136,12 +140,6 @@ export function CrossoverScreen({
 
   return (
     <div className={styles.screen}>
-      {view.record.runId === overview.record.runId ? null : (
-        <p className={styles.analysisRecord}>{copy.analysisRecord(view.record.runId)}</p>
-      )}
-      <p role="status" aria-label={copy.status} className={styles.status}>
-        {statusText}
-      </p>
       {error !== undefined && error.code !== 'INVALID_SCENARIO' ? (
         <p role="alert">{copy.failed(error.code, error.message)}</p>
       ) : null}
@@ -151,60 +149,83 @@ export function CrossoverScreen({
         aria-busy={calculating}
       >
         <ThroughputSourceBanner throughput={view.throughput} />
-        <div className={styles.lab}>
-          <CrossoverControls
-            view={view}
-            optionName={optionName}
-            selfHostOptionId={settings.selfHostOptionId ?? view.selfHostOptionId}
-            monthlyTokens={settings.monthlyTokens ?? view.monthlyTokens}
-            throughputText={
-              drafts.throughput ?? tokensToBillions(view.throughput.tokensPerGpuPerMonth)
-            }
-            operatingCostText={
-              drafts.operatingCost ??
-              (view.operatingCostPerMonth.status === 'calculated'
-                ? view.operatingCostPerMonth.value.amount
-                : '')
-            }
-            issues={error?.issues ?? []}
-            onSelfHostChange={(optionId) => updateSettings('selfHostOptionId', optionId)}
-            onUsageChange={(tokens) => updateSettings('monthlyTokens', tokens)}
-            onThroughputChange={(text) => {
-              setDrafts((current) => ({ ...current, throughput: text }))
-              updateSettings(
-                'tokensPerGpuPerMonth',
-                text.trim() === '' ? undefined : billionsToTokens(text),
-              )
-            }}
-            onOperatingCostChange={(text) => {
-              setDrafts((current) => ({ ...current, operatingCost: text }))
-              updateSettings('operatingCostPerMonth', text.trim() === '' ? undefined : text.trim())
-            }}
-            onReset={() => {
-              setDrafts({})
-              setRequest((current) => ({ ...current, settings: {} }))
-            }}
-          />
-          <CrossoverChart view={view} optionName={optionName} />
-        </div>
-        <div className={styles.verdict}>
-          <CrossoverRanking
-            view={view}
-            heading={statement.heading}
-            optionName={optionName}
-            onShowEvidence={setEvidenceOptionId}
-          />
-          <section aria-label={copy.verdict} className={styles.statement}>
-            <span className={styles.statusLabel}>{copy.verdict}</span>
-            <p className={styles.headline}>{statement.headline}</p>
-            <ul className={styles.sentences}>
-              {statement.crossovers.map((text) => (
-                <li key={text}>{text}</li>
-              ))}
-            </ul>
-            <p>{statement.threshold}</p>
-            <p className={styles.note}>{statement.note}</p>
-          </section>
+        <div className={styles.board}>
+          <div className={styles.controls} data-area="controls">
+            <CrossoverControls
+              view={view}
+              optionName={optionName}
+              workloadName={workloadName}
+              selfHostOptionId={settings.selfHostOptionId ?? view.selfHostOptionId}
+              monthlyTokens={settings.monthlyTokens ?? view.monthlyTokens}
+              throughputText={
+                drafts.throughput ?? tokensToBillions(view.throughput.tokensPerGpuPerMonth)
+              }
+              operatingCostText={
+                drafts.operatingCost ??
+                (view.operatingCostPerMonth.status === 'calculated'
+                  ? view.operatingCostPerMonth.value.amount
+                  : '')
+              }
+              issues={error?.issues ?? []}
+              onSelfHostChange={(optionId) => updateSettings('selfHostOptionId', optionId)}
+              onUsageChange={(tokens) => updateSettings('monthlyTokens', tokens)}
+              onThroughputChange={(text) => {
+                setDrafts((current) => ({ ...current, throughput: text }))
+                updateSettings(
+                  'tokensPerGpuPerMonth',
+                  text.trim() === '' ? undefined : billionsToTokens(text),
+                )
+              }}
+              onOperatingCostChange={(text) => {
+                setDrafts((current) => ({ ...current, operatingCost: text }))
+                updateSettings(
+                  'operatingCostPerMonth',
+                  text.trim() === '' ? undefined : text.trim(),
+                )
+              }}
+              onReset={() => {
+                setDrafts({})
+                setRequest((current) => ({ ...current, settings: {} }))
+              }}
+            />
+          </div>
+          <div className={styles.chart} data-area="chart">
+            <CrossoverChart
+              view={view}
+              optionName={optionName}
+              status={
+                <span
+                  role="status"
+                  aria-label={copy.status}
+                  className={statusText === '' ? styles.statusIdle : styles.status}
+                >
+                  {statusText}
+                </span>
+              }
+            />
+          </div>
+          <div className={styles.verdict} data-area="verdict">
+            <CrossoverRanking
+              view={view}
+              heading={statement.heading}
+              optionName={optionName}
+              onShowEvidence={setEvidenceOptionId}
+            />
+            <section aria-label={copy.verdict} className={styles.statement}>
+              <span className={styles.statusLabel}>{copy.verdict}</span>
+              <p className={styles.headline}>{statement.headline}</p>
+              <ul className={styles.sentences}>
+                {statement.crossovers.map((text) => (
+                  <li key={text}>{text}</li>
+                ))}
+              </ul>
+              <p>{statement.threshold}</p>
+              <p className={styles.note}>{statement.note}</p>
+            </section>
+            {view.record.runId === overview.record.runId ? null : (
+              <p className={styles.analysisRecord}>{copy.analysisRecord(view.record.runId)}</p>
+            )}
+          </div>
         </div>
       </div>
       <ThroughputImport

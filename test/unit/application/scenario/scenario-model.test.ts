@@ -4,7 +4,9 @@ import { buildScenarioModel, isPriced } from '@/application/scenario/scenario-mo
 import { required } from '@/application/scenario/required'
 import type { DeploymentOption } from '@/domain/entities/deployment-option'
 import {
+  measuredCurve,
   releaseWithPurchaseOption,
+  RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
   withWorkload,
@@ -224,5 +226,90 @@ describe('buildScenarioModel', () => {
     expect(() => buildScenarioModel(input, syntheticRelease())).toThrow(
       '검사를 통과한 입력에 없는 값이다',
     )
+  })
+})
+
+describe('buildScenarioModel 응답 속도 조건', () => {
+  const curvePoints = (option: DeploymentOption) =>
+    option.kind === 'gpu'
+      ? option.capacity.throughput?.curve?.points.map(({ interactivity, throughput }) => [
+          interactivity.toString(),
+          throughput.toString(),
+        ])
+      : undefined
+
+  it('업무의 응답 속도 목표를 계산용 업무에 전달한다', () => {
+    // Act
+    const model = buildScenarioModel(
+      withWorkload(syntheticScenario(), 'chat', { responseTarget: RESPONSE_TARGET_50 }),
+      syntheticRelease(),
+    )
+
+    // Assert
+    const chat = model.workloads.find(({ id }) => id === 'chat')
+    expect(chat?.responseTarget?.interactivity.toString()).toBe('50')
+    expect(model.workloads.find(({ id }) => id === 'agent')?.responseTarget).toBeUndefined()
+  })
+
+  it('처리량 곡선을 모든 GPU 대안에 적용하고, 처리량 배수는 곡선의 처리량에도 적용한다', () => {
+    // Act
+    const model = buildScenarioModel(
+      syntheticScenario({ throughput: measuredCurve() }),
+      syntheticRelease(),
+      { adjustment: { kind: 'throughput_multiplier', factor: d('0.5') } },
+    )
+
+    // Assert
+    expect(curvePoints(optionOf(model, 'gpu-rental'))).toEqual([
+      ['10', '500000000'],
+      ['40', '100000000'],
+    ])
+    expect(curvePoints(optionOf(model, 'gpu-instance'))).toEqual([
+      ['10', '500000000'],
+      ['40', '100000000'],
+    ])
+    expect(model.throughput.curve?.map(({ throughput }) => throughput.toString())).toEqual([
+      '500000000',
+      '100000000',
+    ])
+  })
+
+  it('처리량을 직접 지정하면 처리량 곡선을 사용하지 않는다', () => {
+    // Act
+    const model = buildScenarioModel(
+      syntheticScenario({ throughput: measuredCurve() }),
+      syntheticRelease(),
+      { throughput: d('5000000000') },
+    )
+
+    // Assert
+    expect(curvePoints(optionOf(model, 'gpu-rental'))).toBeUndefined()
+    expect(model.throughput.curve).toBeUndefined()
+  })
+
+  it('API 대안의 응답 속도는 기준정보 값을 사용하고, 값이 없으면 비워 둔다', () => {
+    // Arrange
+    const base = syntheticRelease()
+    const release = syntheticRelease({
+      options: base.options.map((option) =>
+        option.id === 'api-basic'
+          ? { ...option, responseSpeed: { value: d('80'), sourceRef: 'Api!S1' } }
+          : option.id === 'api-balanced'
+            ? { ...option, responseSpeed: { note: '응답 속도 자료가 없다' } }
+            : option,
+      ),
+    })
+
+    // Act
+    const model = buildScenarioModel(syntheticScenario(), release)
+
+    // Assert
+    const basic = optionOf(model, 'api-basic')
+    const balanced = optionOf(model, 'api-balanced')
+    expect(basic.kind === 'api' && basic.responseSpeed).toEqual({
+      interactivity: d('80'),
+      sourceRef: 'Api!S1',
+    })
+    expect(balanced.kind === 'api' && balanced.responseSpeed).toBeUndefined()
   })
 })

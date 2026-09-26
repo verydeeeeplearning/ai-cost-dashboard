@@ -66,6 +66,8 @@ const apiOption = z.strictObject({
     sourceRef: text.optional(),
     note: text.optional(),
   }),
+  // 응답 속도(사용자당 초당 토큰)다. 값이 없으면 미확인으로 표시하고 note에 사유를 기록한다.
+  responseSpeed: readinessItem.optional(),
 })
 
 const unitPrices = {

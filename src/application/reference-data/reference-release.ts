@@ -80,6 +80,8 @@ export interface ApiOptionTemplate extends OptionTemplateBase {
   readonly kind: 'api'
   readonly channel: ApiChannel
   readonly pricing: TokenPricing & { readonly note?: string }
+  /** 응답 속도(사용자당 초당 토큰)다. 값이 없으면 미확인이며, note에 미확인 사유를 기록한다. */
+  readonly responseSpeed?: ReadinessTemplateValue
 }
 
 /** 단가 조건 하나의 GPU 단가다. pricePerGpu와 pricePerUnit 중 하나를 지정한다. */

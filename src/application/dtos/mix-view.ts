@@ -6,10 +6,17 @@ import type {
   RatioDto,
 } from '@/application/dtos/common'
 
+/** 업무 조건 위반이다. 응답 속도 위반의 required와 offered는 사용자당 초당 토큰이다. */
 export interface ViolationDto {
   readonly code: string
   readonly required: string
   readonly offered: string
+}
+
+/** 근거가 없어 충족 여부를 확인하지 못한 업무 조건이다. required는 목표 응답 속도다. */
+export interface UnconfirmedDto {
+  readonly code: string
+  readonly required: string
 }
 
 export interface CellPeriodCostDto {
@@ -25,6 +32,8 @@ export interface MixCellDto {
   readonly optionId: string
   readonly eligible: boolean
   readonly violations: readonly ViolationDto[]
+  /** 선택할 수 있지만 확인이 필요한 조건이다. 조건을 충족하지 않는 칸은 비어 있다. */
+  readonly unconfirmed: readonly UnconfirmedDto[]
   readonly selected: boolean
   readonly baseline: boolean
   /** 이 칸을 선택했을 때 이 업무에 배분되는 기간별 금액이다. */

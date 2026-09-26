@@ -86,6 +86,45 @@ describe('UrlShareStateCodec', () => {
     expect(codec.decode(codec.encode(original))).toEqual(original)
   })
 
+  it('응답 속도 목표와 처리량 곡선을 포함한 상태를 왕복 복원한다', () => {
+    // Arrange
+    const original = state({
+      scenario: withWorkload(
+        syntheticScenario({
+          throughput: {
+            tokensPerGpuPerMonth: '1000000000',
+            source: 'measured',
+            sourceRef: 'bench.csv',
+            curve: [
+              { interactivity: '10', tokensPerGpuPerMonth: '1000000000' },
+              { interactivity: '40', tokensPerGpuPerMonth: '200000000' },
+            ],
+          },
+        }),
+        'chat',
+        { responseTarget: { outputTokens: '500', completionSeconds: '10' } },
+      ),
+    })
+
+    // Act & Assert
+    expect(codec.decode(codec.encode(original))).toEqual(original)
+  })
+
+  it('처리량 곡선의 측정점에 정의되지 않은 항목이 있으면 SHARE_STATE_INVALID로 거부한다', () => {
+    // Arrange
+    const invalid = {
+      ...state(),
+      scenario: syntheticScenario({
+        throughput: JSON.parse(
+          '{"tokensPerGpuPerMonth":"1","source":"measured","curve":[{"interactivity":"10","tokensPerGpuPerMonth":"1","gpu":"H100"}]}',
+        ) as never,
+      }),
+    }
+
+    // Act & Assert
+    expect(errorCodeOf(encodeJson(invalid))).toBe('SHARE_STATE_INVALID')
+  })
+
   it('정의되지 않은 수요 가정 항목은 SHARE_STATE_INVALID로 거부한다', () => {
     // Arrange
     const invalid = {

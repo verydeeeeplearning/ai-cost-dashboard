@@ -130,9 +130,9 @@ function crossoverView(
     settings.monthlyTokens === undefined
       ? defaultUsage(basis, defaults.minMonthlyTokens)
       : Decimal.parse(settings.monthlyTokens)
-  const { selfHost, apiOptions, inputShare } = basis
+  const { selfHost, apiOptions, inputShare, usageMix } = basis
   const apiCostAt = (api: CrossoverBasis['apiOptions'][number], tokens: Decimal) =>
-    monthlyCostsAt({ api, selfHost, inputShare }, tokens).api
+    monthlyCostsAt({ api, selfHost, inputShare, usageMix }, tokens).api
   const chartTokens = logSpacedTokens(
     defaults.minMonthlyTokens,
     defaults.maxMonthlyTokens,
@@ -144,7 +144,10 @@ function crossoverView(
       optionId: api.id,
       detail: apiMonthlyCostDetailAt(api, inputShare, monthlyTokens),
     })),
-    { optionId: selfHost.id, detail: selfHostMonthlyCostDetailAt(selfHost, monthlyTokens) },
+    {
+      optionId: selfHost.id,
+      detail: selfHostMonthlyCostDetailAt(selfHost, monthlyTokens, usageMix),
+    },
   ]
   return deepFreeze({
     record,
@@ -155,6 +158,11 @@ function crossoverView(
       .map(({ id }) => id),
     apiOptionIds: apiOptions.map(({ id }) => id),
     workloadIds: [...basis.workloadIds],
+    responseTargets: usageMix.flatMap(({ key, responseTarget }) =>
+      responseTarget === undefined
+        ? []
+        : [{ workloadId: key, interactivity: responseTarget.interactivity.toString() }],
+    ),
     usagePresets: basis.usagePresets.map((preset) => ({
       periodId: preset.periodId,
       label: preset.label,
@@ -182,7 +190,7 @@ function crossoverView(
         kind: 'gpu' as const,
         points: chartTokens.map((tokens) => ({
           monthlyTokens: tokens.toString(),
-          cost: toCostValueDto(selfHostMonthlyCostAt(selfHost, tokens)),
+          cost: toCostValueDto(selfHostMonthlyCostAt(selfHost, tokens, usageMix)),
         })),
       },
     ],
@@ -206,6 +214,7 @@ function crossoverView(
           api,
           selfHost,
           inputShare,
+          usageMix,
           minMonthlyTokens: defaults.minMonthlyTokens,
           maxMonthlyTokens: defaults.maxMonthlyTokens,
         }),
@@ -218,6 +227,7 @@ function crossoverView(
           api: thresholdApi,
           selfHost,
           inputShare,
+          usageMix,
           monthlyTokens,
           step: defaults.thresholdStep,
           maxThroughput: defaults.maxThroughput,

@@ -107,7 +107,17 @@ function mixCell(
     eligible: eligibility.eligible,
     violations: eligibility.eligible
       ? []
-      : eligibility.violations.map(({ code, required, offered }) => ({ code, required, offered })),
+      : eligibility.violations.map(({ code, required, offered }) => ({
+          code,
+          required: required.toString(),
+          offered: offered.toString(),
+        })),
+    unconfirmed: eligibility.eligible
+      ? (eligibility.unconfirmed ?? []).map(({ code, required }) => ({
+          code,
+          required: required.toString(),
+        }))
+      : [],
     selected: isSelected,
     baseline: model.input.baselineSelection[workload.id] === option.id,
   }

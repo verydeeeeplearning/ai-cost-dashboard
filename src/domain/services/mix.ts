@@ -11,9 +11,9 @@ import { SELECTION_ERROR_REASONS } from '@/domain/shared/reason-codes'
 import { sumCosts, type CostValue } from '@/domain/value-objects/cost-value'
 import type { Decimal } from '@/domain/value-objects/decimal'
 import type { CostCalculation } from '@/domain/value-objects/evidence'
+import type { ResponseTarget } from '@/domain/value-objects/response-target'
 import {
   scaleTokenVolume,
-  sumTokenVolumes,
   totalTokens,
   type TokenVolume,
 } from '@/domain/value-objects/token-volume'
@@ -102,6 +102,8 @@ interface SelectedOption {
 
 type DemandLookup = (workloadId: string, periodId: string) => TokenVolume
 
+type ResponseTargetLookup = (workloadId: string) => ResponseTarget | undefined
+
 interface OptionPeriodEntry {
   readonly periodId: string
   readonly result: MixOptionPeriod
@@ -116,10 +118,12 @@ export function buildDeploymentMix(input: MixInput): MixResult {
   validatePeriods(input.periods)
   const selected = selectOptions(input)
   const demandOf = demandLookup(input)
+  const targetOf: ResponseTargetLookup = (workloadId) =>
+    input.workloads.find(({ id }) => id === workloadId)?.responseTarget
   const optionPeriods = selected.flatMap(({ option, workloadIds }) =>
     option.kind === 'api'
       ? apiOptionPeriods(option, workloadIds, input.periods, demandOf)
-      : gpuOptionPeriods(option, workloadIds, input.periods, demandOf),
+      : gpuOptionPeriods(option, workloadIds, input.periods, demandOf, targetOf),
   )
   const periods = input.periods.map(({ periodId }) =>
     periodResult(
@@ -279,21 +283,29 @@ function apiOptionPeriods(
   })
 }
 
-/** GPU 대안은 선택한 업무의 토큰 합으로 GPU 수를 계산하고, 기간 비용 전체를 공유 비용으로 배분한다. */
+/**
+ * GPU 대안은 선택한 업무의 토큰과 응답 속도 목표로 GPU 수를 계산하고, 기간 비용 전체를 공유 비용으로 배분한다.
+ */
 function gpuOptionPeriods(
   option: GpuDeploymentOption,
   workloadIds: readonly string[],
   periods: readonly MixPeriod[],
   demandOf: DemandLookup,
+  targetOf: ResponseTargetLookup,
 ): OptionPeriodEntry[] {
   const selfHost = calculateSelfHostCost(
     option,
     periods.map(({ periodId, months }) => ({
       periodId,
       months,
-      monthlyTokens: totalTokens(
-        sumTokenVolumes(workloadIds.map((workloadId) => demandOf(workloadId, periodId))),
-      ),
+      loads: workloadIds.map((workloadId) => {
+        const responseTarget = targetOf(workloadId)
+        return {
+          key: workloadId,
+          monthlyTokens: totalTokens(demandOf(workloadId, periodId)),
+          ...(responseTarget === undefined ? {} : { responseTarget }),
+        }
+      }),
     })),
   )
   return selfHost.periods.map((selfHostPeriod) => ({

@@ -10,9 +10,12 @@ import {
   selfHostMonthlyCostDetailAt,
   type CrossoverInput,
   type ThroughputThresholdInput,
+  type UsageComponent,
 } from '@/domain/services/crossover'
 import { FORMULA_IDS } from '@/domain/services/formula-ids'
 import { calculatedCost, unknownCost } from '@/domain/value-objects/cost-value'
+import { createResponseTarget } from '@/domain/value-objects/response-target'
+import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
 import { apiOptionProps, gpuOptionProps } from '../../../support/builders'
 import { captureError } from '../../../support/capture-error'
 import { d, usd } from '../../../support/values'
@@ -422,6 +425,113 @@ describe('selfHostMonthlyCostDetailAt', () => {
 
     // Assert
     expect(error).toBeInstanceOf(InvalidInputError)
+  })
+})
+
+describe('사용량 구성과 응답 속도 목표', () => {
+  /** 응답 속도 10에서 GPU당 월 2.0B, 50에서 1.0B인 곡선을 가진 NeoCloud 대안이다. */
+  function neocloudWithCurve() {
+    const base = neocloud('2')
+    return createGpuOption({
+      ...base,
+      capacity: {
+        ...base.capacity,
+        throughput: {
+          tokensPerGpuPerMonth: billions('2'),
+          source: 'measured',
+          curve: createThroughputCurve([
+            { interactivity: d('10'), throughput: billions('2') },
+            { interactivity: d('50'), throughput: billions('1') },
+          ]),
+        },
+      },
+    })
+  }
+
+  /** 출력 500토큰을 10초 안에 완료하는 목표다. 사용자당 초당 50토큰이 필요하다. */
+  const chatTarget = createResponseTarget({ outputTokens: d('500'), completionSeconds: d('10') })
+
+  /** chat(비중 3, 목표 사용자당 초당 50토큰)과 batch(비중 1, 목표 없음)의 사용량 구성이다. */
+  const usageMix: UsageComponent[] = [
+    { key: 'chat', weight: d('3'), responseTarget: chatTarget },
+    { key: 'batch', weight: d('1') },
+  ]
+
+  it('월 사용량을 업무 비중으로 나누고, 업무마다 목표 응답 속도의 처리량으로 GPU 수를 산정한다', () => {
+    // Act: chat 30B × 1.2 ÷ 1.0B = 36개, batch 10B × 1.2 ÷ 2.0B = 6개다.
+    const detail = selfHostMonthlyCostDetailAt(neocloudWithCurve(), billions('40'), usageMix)
+
+    // Assert
+    expect(detail.sizing?.status === 'calculated' && detail.sizing.requiredGpus.toString()).toBe(
+      '42',
+    )
+    expect(detail.sizing?.evidence.inputs.map(({ name, value }) => [name, value])).toContainEqual([
+      'monthlyTokens:chat',
+      '30000000000',
+    ])
+  })
+
+  it('응답 속도 목표가 없는 사용량 구성은 월 사용량 전체를 하나로 산정한다', () => {
+    // Act
+    const detail = selfHostMonthlyCostDetailAt(neocloudWithCurve(), billions('40'), [
+      { key: 'chat', weight: d('3') },
+      { key: 'batch', weight: d('1') },
+    ])
+
+    // Assert: 40B × 1.2 ÷ 2.0B = 24개다.
+    expect(detail.sizing?.status === 'calculated' && detail.sizing.requiredGpus.toString()).toBe(
+      '24',
+    )
+    expect(detail.sizing?.evidence.formulaId).toBe('capacity.gpu_count')
+  })
+
+  it('나누어떨어지지 않는 비중도 업무별 사용량의 합이 월 사용량과 같다', () => {
+    // Act
+    const detail = selfHostMonthlyCostDetailAt(neocloudWithCurve(), d('10'), [
+      { key: 'chat', weight: d('1'), responseTarget: chatTarget },
+      { key: 'batch', weight: d('2') },
+    ])
+
+    // Assert
+    const tokens = (detail.sizing?.evidence.inputs ?? [])
+      .filter(({ name }) => name.startsWith('monthlyTokens:'))
+      .reduce((sum, { value }) => sum.plus(d(value ?? '0')), d('0'))
+    expect(tokens.toString()).toBe('10')
+  })
+
+  it('전환 지점 탐색은 사용량 구성의 응답 속도 목표를 반영한다', () => {
+    // Arrange
+    const base = crossoverInput({ selfHost: neocloudWithCurve() })
+
+    // Act
+    const without = monthlyCostsAt(base, billions('40')).selfHost
+    const withTargets = monthlyCostsAt({ ...base, usageMix }, billions('40')).selfHost
+
+    // Assert: 목표를 반영하면 GPU가 24개에서 42개로 늘어 비용이 높다.
+    expect(without.status === 'calculated' && withTargets.status === 'calculated').toBe(true)
+    if (without.status !== 'calculated' || withTargets.status !== 'calculated') return
+    expect(withTargets.value.compare(without.value)).toBe(1)
+  })
+
+  it.each<[string, UsageComponent[]]>([
+    ['음수 비중', [{ key: 'chat', weight: d('-1') }]],
+    ['비중 합계 0', [{ key: 'chat', weight: d('0') }]],
+    [
+      '같은 키',
+      [
+        { key: 'chat', weight: d('1') },
+        { key: 'chat', weight: d('2') },
+      ],
+    ],
+  ])('사용량 구성이 규칙에 맞지 않으면 거부한다: %s', (_, mix) => {
+    // Act
+    const error = captureError(() =>
+      selfHostMonthlyCostDetailAt(neocloudWithCurve(), billions('40'), mix),
+    )
+
+    // Assert
+    expect(error).toBeInstanceOf(InvalidInputError)
+    expect((error as InvalidInputError).field).toBe('usageMix')
   })
 })
 

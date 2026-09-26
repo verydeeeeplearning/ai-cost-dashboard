@@ -11,7 +11,7 @@ import {
   type RecurringCost,
 } from '@/domain/entities/deployment-option'
 import { evaluateEligibility } from '@/domain/policies/eligibility'
-import { monthlyCostsAt } from '@/domain/services/crossover'
+import { monthlyCostsAt, type UsageComponent } from '@/domain/services/crossover'
 import { calculateRecurringComponents } from '@/domain/services/recurring-cost'
 import { rankByCost, sumCosts, type CostValue } from '@/domain/value-objects/cost-value'
 import { Decimal } from '@/domain/value-objects/decimal'
@@ -37,6 +37,11 @@ export interface CrossoverBasis {
   readonly usagePresets: readonly UsagePreset[]
   /** 입력 토큰 비중이다. 사용량이 있는 마지막 기간의 수요로 정한다. */
   readonly inputShare: Decimal
+  /**
+   * 사용량의 업무 구성이다. 비중은 입력 토큰 비중과 같은 기간의 업무별 월 토큰이다. 업무별 응답 속도 목표를
+   * GPU 수 산정에 반영하는 데 사용한다.
+   */
+  readonly usageMix: readonly UsageComponent[]
   /** 운영 고정비의 1개월 금액이다. 계산 엔진의 반복 비용 계산으로 구한다. */
   readonly operatingCostPerMonth: CostValue
 }
@@ -101,6 +106,18 @@ export function crossoverBasisOf(
   if (shareSource === undefined) {
     return undefined
   }
+  const usageMix = model.workloads
+    .filter(({ id }) => workloadIds.includes(id))
+    .map(({ id, responseTarget }) => {
+      const demand = model.demands.find(
+        ({ workloadId, periodId }) => workloadId === id && periodId === shareSource.period.periodId,
+      )
+      return Object.freeze({
+        key: id,
+        weight: demand === undefined ? Decimal.ZERO : totalTokens(demand.result.monthly),
+        ...(responseTarget === undefined ? {} : { responseTarget }),
+      })
+    })
   const basis: CrossoverBasis = {
     selfHost,
     apiOptions: Object.freeze(apiOptions),
@@ -115,6 +132,7 @@ export function crossoverBasisOf(
       ),
     ),
     inputShare: shareSource.volume.input.dividedBy(totalTokens(shareSource.volume)),
+    usageMix: Object.freeze(usageMix),
     operatingCostPerMonth: sumCosts(
       Object.values(
         calculateRecurringComponents(operatingCosts, Decimal.ONE, selfHost.currency),
@@ -172,7 +190,7 @@ export function cheapestApiAt(basis: CrossoverBasis, monthlyTokens: Decimal): Ap
     basis.apiOptions.map((api) => ({
       key: api,
       cost: monthlyCostsAt(
-        { api, selfHost: basis.selfHost, inputShare: basis.inputShare },
+        { api, selfHost: basis.selfHost, inputShare: basis.inputShare, usageMix: basis.usageMix },
         monthlyTokens,
       ).api,
     })),

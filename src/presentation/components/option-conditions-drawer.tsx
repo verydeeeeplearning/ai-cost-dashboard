@@ -13,7 +13,7 @@ import {
   DATA_ENVIRONMENT_LABELS,
   PRICING_CONDITION_LABELS,
 } from '@/presentation/copy'
-import { groupDigits } from '@/presentation/view-models/format'
+import { formatSpeed, groupDigits } from '@/presentation/view-models/format'
 import styles from './option-conditions-drawer.module.css'
 import { SideDrawer } from './side-drawer'
 
@@ -26,8 +26,8 @@ interface OptionConditionsDrawerProps {
 const BOUNDARY_ORDER = ['calculated', 'bundled', 'excluded'] as const
 
 /**
- * 대안의 운영 준비 조건이다. 필요 인력, 도입 기간, 약정 기간을 원본 위치와 함께 표시하고, 값이 없는 항목은
- * 미확인으로 표시한다. 비교에 필요한 모델 목록, 처리 환경, 비용 포함 범위도 함께 보여준다.
+ * 대안의 운영 준비 조건이다. 필요 인력, 도입 기간, 약정 기간, 최대 응답 속도를 원본 위치와 함께 표시하고, 값이
+ * 없는 항목은 미확인으로 표시한다. 비교에 필요한 모델 목록, 처리 환경, 비용 포함 범위도 함께 보여준다.
  */
 export function OptionConditionsDrawer({ option, onClose }: OptionConditionsDrawerProps) {
   const copy = COPY.readiness
@@ -44,13 +44,20 @@ export function OptionConditionsDrawer({ option, onClose }: OptionConditionsDraw
         </thead>
         <tbody>
           {READINESS_FIELDS.map((field) => (
-            <ReadinessRow
+            <ConditionRow
               key={field}
-              field={field}
+              label={copy.fields[field]}
               item={option.readiness[field]}
-              option={option}
+              format={(value) => readinessValue(field, value)}
+              notes={field === 'commitmentMonths' ? pricingNote(option) : []}
             />
           ))}
+          <ConditionRow
+            label={copy.responseSpeed}
+            item={option.responseSpeed}
+            format={(value) => copy.speedValue(formatSpeed(value))}
+            unknownNotes={option.kind === 'gpu' ? [copy.noCurve] : []}
+          />
           <tr>
             <th scope="row">{copy.model}</th>
             <td colSpan={2}>{option.model}</td>
@@ -78,15 +85,18 @@ export function OptionConditionsDrawer({ option, onClose }: OptionConditionsDraw
   )
 }
 
-function ReadinessRow({
-  field,
-  item,
-  option,
-}: {
-  readonly field: ReadinessField
+interface ConditionRowProps {
+  readonly label: string
   readonly item: ReadinessDto
-  readonly option: OptionOverviewDto
-}) {
+  readonly format: (value: string) => string
+  /** 값이 있을 때 원본 위치와 설명 다음에 표시하는 설명이다. */
+  readonly notes?: readonly string[]
+  /** 값이 없을 때 원본 위치와 설명 다음에 표시하는 설명이다. */
+  readonly unknownNotes?: readonly string[]
+}
+
+/** 조건 한 행이다. 값이 있으면 원본 위치를, 값이 없으면 미확인과 관련 자료의 위치를 표시한다. */
+function ConditionRow({ label, item, format, notes = [], unknownNotes = [] }: ConditionRowProps) {
   const copy = COPY.readiness
   const known = item.status === 'known'
   const details = [
@@ -94,13 +104,13 @@ function ReadinessRow({
       ? []
       : [known ? item.sourceRef : copy.related(item.sourceRef)]),
     ...(item.note === undefined ? [] : [item.note]),
-    ...(known && field === 'commitmentMonths' ? pricingNote(option) : []),
+    ...(known ? notes : unknownNotes),
   ]
   return (
     <tr>
-      <th scope="row">{copy.fields[field]}</th>
+      <th scope="row">{label}</th>
       <td className={known ? styles.value : styles.unknown}>
-        {known ? readinessValue(field, item.value) : copy.unknown}
+        {known ? format(item.value) : copy.unknown}
       </td>
       <td className={styles.source}>
         {details.map((detail) => (

@@ -3,7 +3,13 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type { MixCellDto } from '@/application/dtos/mix-view'
 import { MixMatrix } from '@/presentation/components/mix-matrix'
-import { syntheticRelease, syntheticScenario, withWorkload } from '../../../support/application'
+import {
+  measuredCurve,
+  RESPONSE_TARGET_50,
+  syntheticRelease,
+  syntheticScenario,
+  withWorkload,
+} from '../../../support/application'
 import { mixFixture } from '../../../support/presentation'
 import { d } from '../../../support/values'
 
@@ -270,5 +276,40 @@ describe('MixMatrix', () => {
     // Assert
     expect(cellButton('업무 chat · API api-basic')).toHaveTextContent('인력비 미포함')
     expect(cellButton('업무 chat · GPU 임대')).not.toHaveTextContent('미포함')
+  })
+})
+
+describe('MixMatrix 응답 속도 조건', () => {
+  it('응답 속도를 확인하지 못한 칸은 확인 필요를 표시한다', async () => {
+    // Arrange
+    const fixture = await mixFixture(
+      withWorkload(syntheticScenario(), 'chat', { responseTarget: RESPONSE_TARGET_50 }),
+    )
+
+    // Act
+    await renderMatrix(fixture)
+
+    // Assert
+    const button = cellButton('업무 chat · API api-basic')
+    expect(button).toHaveTextContent('응답 속도 확인 필요')
+    expect(button).toHaveAccessibleName(/응답 속도 확인 필요/)
+    expect(cellButton('업무 analysis · API api-balanced')).not.toHaveTextContent('응답 속도')
+  })
+
+  it('최대 응답 속도가 목표보다 낮은 칸은 조건 불충족 사유를 표시한다', async () => {
+    // Arrange
+    const fixture = await mixFixture(
+      withWorkload(syntheticScenario({ throughput: measuredCurve('40') }), 'chat', {
+        responseTarget: RESPONSE_TARGET_50,
+      }),
+    )
+
+    // Act
+    await renderMatrix(fixture)
+
+    // Assert
+    expect(
+      screen.getByRole('button', { name: /^업무 chat · GPU 임대: 조건 불충족/ }),
+    ).toHaveTextContent('응답 속도 부족(최대 40 토큰/초)')
   })
 })

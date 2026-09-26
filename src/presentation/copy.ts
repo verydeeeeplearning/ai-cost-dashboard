@@ -24,6 +24,7 @@ export const REASON_LABELS: Readonly<Record<string, string>> = {
   NO_COMPONENTS: '산정할 비용 요소 없음',
   ALL_COMPONENTS_NOT_APPLICABLE: '적용할 비용 요소 없음',
   INCOMPLETE_COMPONENTS: '일부 비용 미산정',
+  RESPONSE_SPEED_UNSUPPORTED: '목표 응답 속도가 측정 범위 밖',
 }
 
 /** 누락 입력 필드의 이름이다. */
@@ -33,6 +34,7 @@ export const FIELD_LABELS: Readonly<Record<string, string>> = {
   inputPrice: '입력 토큰 단가',
   outputPrice: '출력 토큰 단가',
   throughputPerGpu: 'GPU당 월 처리량',
+  throughputCurve: '처리량 곡선',
 }
 
 /** 비용 요소의 이름이다. */
@@ -86,6 +88,11 @@ export const FORMULA_LABELS: Readonly<
     title: '필요 GPU 수',
     formula:
       'GPU 수 = 올림(월 토큰 × 여유율 ÷ GPU당 월 처리량)을 임대·구매 단위의 배수로 다시 올림한 값',
+  },
+  'capacity.gpu_count_by_response_speed': {
+    title: '응답 속도별 필요 GPU 수',
+    formula:
+      'GPU 수 = 올림(Σ 업무별 월 토큰 × 여유율 ÷ 업무에 적용하는 GPU당 월 처리량)을 임대·구매 단위의 배수로 다시 올림한 값. 응답 속도 목표가 있는 업무는 처리량 곡선에서 목표 응답 속도의 처리량을 사용하고, 목표가 없는 업무는 기본 처리량을 사용한다. 측정점 사이는 선형 보간하고, 가장 느린 측정점보다 느린 목표는 그 측정점의 처리량을 사용한다.',
   },
   'self_host.gpu_rent': {
     title: 'GPU 임대 비용',
@@ -150,6 +157,7 @@ export const EVIDENCE_INPUT_LABELS: Readonly<Record<string, string>> = {
   headroomFactor: '여유율',
   throughputPerGpu: 'GPU당 월 처리량',
   gpusPerUnit: '단위당 GPU 수',
+  responseSpeed: '목표 응답 속도',
   provisionedGpus: 'GPU 수',
   rentalUnits: '임대 단위 수',
   pricePerGpu: 'GPU 단가',
@@ -195,6 +203,7 @@ export const UNIT_LABELS: Readonly<Record<string, string>> = {
   GPUs: '개',
   units: '단위',
   'tokens/s': '토큰/초',
+  'tokens/s/user': '토큰/초(사용자당)',
 }
 
 export const ASSUMPTION_LABELS: Readonly<Record<string, string>> = {
@@ -203,6 +212,7 @@ export const ASSUMPTION_LABELS: Readonly<Record<string, string>> = {
   MONTHS_PER_YEAR: '연 개월 수',
   PRICING_CONDITION: '단가 조건',
   THROUGHPUT_SOURCE: '처리량 출처',
+  RESPONSE_SPEED: '응답 속도',
   COST_BASIS: '금액 기준',
   ALLOCATION_BASIS: '배분 기준',
 }
@@ -215,6 +225,7 @@ export const ASSUMPTION_VALUE_LABELS: Readonly<Record<string, string>> = {
   per_year: '연 금액',
   per_gpu_month: 'GPU당 월 금액',
   purchase: '구매',
+  unconfirmed: '반영하지 못함(처리량 곡선 없음)',
 }
 
 export const COPY = {
@@ -223,6 +234,7 @@ export const COPY = {
   violations: {
     tierInsufficient: (offered: string) => `모델 등급 부족(${offered})`,
     dataConstraint: '자체 관리 환경 필요',
+    responseSpeed: (offered: string) => `응답 속도 부족(최대 ${offered} 토큰/초)`,
   },
   periodRange: (first: string, last: string) => `${first}~${last} 누적`,
   periodSpan: (first: string, last: string) => `${first}~${last}`,
@@ -242,6 +254,7 @@ export const COPY = {
     tierAtLeast: (tier: string) => `${tier} 이상`,
     tierUnset: '품질 조건 미설정',
     missingComponents: (components: string) => `${components} 미포함`,
+    responseSpeedUnconfirmed: '응답 속도 확인 필요',
     optionKind: { api: 'API', gpu: '자체 운영' },
     purchase: '구매',
     modelSummary: (first: string, rest: number) => `${first} 외 ${rest}개`,
@@ -290,6 +303,16 @@ export const COPY = {
       workingDaysPerMonth: '월 근무일',
     },
     monthlyTokensGroup: '월 토큰 수요',
+    responseTargetGroup: '응답 속도 목표',
+    responseTargetFields: {
+      outputTokens: '응답 출력 토큰',
+      completionSeconds: '응답 완료 시간(초)',
+    },
+    responseTargetHeaders: {
+      outputTokens: '출력 토큰',
+      completionSeconds: '완료 시간(초)',
+    },
+    responseSpeed: (speed: string) => `응답 속도 ${speed} 토큰/초`,
     employeesOf: (period: string) => `${period} 직원 수`,
     pricingCondition: 'GPU 단가 조건',
     pricingHint: '모든 GPU 임대 대안에 같은 단가 조건을 적용한다.',
@@ -298,7 +321,7 @@ export const COPY = {
     userInput: '사용자 입력 ·',
     defaultValue: (value: string) => `기준값 ${value}`,
     reset: (label: string) => `${label} 기준값으로 되돌리기`,
-    hint: '수요 가정의 기준값은 워크북 값이다. 바꾼 값은 강조해 표시하고, 되돌리기 버튼으로 기준값을 다시 적용할 수 있다.',
+    hint: '수요 가정의 기준값은 워크북 값이다. 바꾼 값은 강조해 표시하고, 되돌리기 버튼으로 기준값을 다시 적용할 수 있다. 응답 속도 목표는 응답 1건의 출력 토큰 수와 완료 시간으로 정하며, 두 값을 비우면 응답 속도 조건을 확인하지 않는다.',
     errors: {
       MISSING: '값을 입력한다',
       INVALID_DECIMAL: '숫자로 입력한다',
@@ -307,6 +330,8 @@ export const COPY = {
       nonNegativeRange: '0 이상으로 입력한다',
       positiveRange: '0보다 큰 숫자로 입력한다',
       daysRange: '0~31 사이로 입력한다',
+      outputTokensRange: '0보다 크고 100,000 이하로 입력한다',
+      secondsRange: '0보다 크고 3,600 이하로 입력한다',
       INELIGIBLE_OPTION: '업무 조건을 충족하지 않는 배포 방식을 선택했다',
       UNKNOWN_OPTION: '기준정보에 없는 배포 방식이다',
     },
@@ -329,6 +354,9 @@ export const COPY = {
       commitmentMonths: (value: string) => `${value}개월`,
     },
     noCommitment: '약정 없음',
+    responseSpeed: '최대 응답 속도',
+    speedValue: (value: string) => `${value} 토큰/초`,
+    noCurve: '처리량 측정값 곡선이 없다',
     unknown: '미확인',
     related: (sourceRef: string) => `관련 자료 ${sourceRef}`,
     byPricing: (condition: string) => `단가 조건(${condition})에 따른 약정 기간이다`,
@@ -519,6 +547,8 @@ export const COPY = {
       QUALITY_CONDITION_MISSING: (subjects: string) =>
         `품질 조건을 설정하지 않은 업무: ${subjects}`,
       ESTIMATED_THROUGHPUT: (subjects: string) => `GPU 처리량이 추정값인 대안: ${subjects}`,
+      RESPONSE_SPEED_UNCONFIRMED: (subjects: string) =>
+        `응답 속도를 확인하지 못한 업무: ${subjects}`,
     },
     comparabilityIssues: {
       COST_BOUNDARY: '비용 포함 범위',
@@ -649,6 +679,8 @@ export const COPY = {
     presetButton: (label: string, tokens: string) => `${label} ${tokens}`,
     throughputLabel: 'GPU당 월 처리량(B 토큰)',
     throughputHint: '값을 바꾸면 추정값으로 계산한다. 측정값은 아래 측정값 가져오기에서 적용한다.',
+    throughputHintWithCurve:
+      '처리량 곡선을 적용한 상태에서 이 값은 응답 속도 목표가 없는 업무에 적용한다. 값을 바꾸면 곡선 대신 이 값을 모든 업무에 추정값으로 적용한다.',
     operatingCostLabel: '운영 고정비(월, USD)',
     operatingCostHint:
       '자체 운영에 더하는 인력비와 소프트웨어비의 월 합계다. 기본값은 기준정보의 운영비다.',
@@ -661,6 +693,13 @@ export const COPY = {
     evidenceSection: (tokens: string) => `월 ${tokens} 사용량의 월 비용`,
     excluded: '순위에서 제외',
     analysisRecord: (runId: string) => `분석 조건을 반영한 계산 실행 ${runId}`,
+    responseTargets: '응답 속도 목표',
+    responseTargetItem: (name: string, speed: string) => `${name} ${speed} 토큰/초`,
+    responseTargetsNone:
+      '응답 속도 목표가 있는 업무가 없다. 업무별 조합 화면의 계산 조건에서 정할 수 있다.',
+    responseTargetsHint: '처리량 곡선에서 목표 응답 속도의 처리량으로 GPU 수를 산정한다.',
+    responseTargetsNoCurve:
+      '처리량 곡선이 없어 목표 응답 속도를 반영하지 못했다. 측정값을 가져와 곡선을 적용한다.',
   },
   throughputBanner: {
     label: '처리량 출처',
@@ -670,6 +709,8 @@ export const COPY = {
     sourceRef: (ref: string) => `기준정보 위치 ${ref}`,
     measured: (tokens: string) => `GPU당 월 처리량 ${tokens}은 측정값이다.`,
     measuredSource: (source: string, measuredAt: string) => `출처 ${source} · 측정일 ${measuredAt}`,
+    measuredCurve: (count: string, speed: string) =>
+      `응답 속도별 처리량 곡선(측정점 ${count}개, 최대 응답 속도 ${speed} 토큰/초)을 적용했다.`,
     notRecorded: '기록 없음',
   },
   chart: {
@@ -683,6 +724,7 @@ export const COPY = {
     yAxis: '월 비용(로그 척도)',
     xAxis: '월 토큰 사용량(로그 척도)',
     usageMarker: (tokens: string) => `선택 ${tokens}`,
+    crossoverMarker: (tokens: string) => `전환 ${tokens}`,
     tableCaption: '사용량별 월 비용',
     tokensColumn: '월 토큰 사용량',
   },
@@ -691,6 +733,8 @@ export const COPY = {
     description:
       'GPU 처리량 측정 결과(CSV)를 가져와 처리량 가정 대신 적용한다. 적용한 측정값은 모든 화면의 계산에 쓴다.',
     fileLabel: '측정값 CSV 파일',
+    chooseFile: '파일 선택',
+    noFile: '선택한 파일 없음',
     columnsHint:
       '열: 모델, 하드웨어, 응답 속도(사용자당 초당 토큰), GPU당 처리량(GPU 1개의 초당 토큰), 출처, 측정일(YYYY-MM-DD). 영문 머리글 model, hardware, interactivity, tokens_per_second_per_gpu, source, measured_at도 읽는다.',
     conversionHint: (utilization: string, sourceRef: string) =>
@@ -706,11 +750,25 @@ export const COPY = {
       perMonth: 'GPU당 월 처리량',
       source: '출처',
       measuredAt: '측정일',
-      action: '적용',
+      curve: '곡선',
     },
-    apply: '적용',
+    usedInCurve: '사용',
+    excludedFromCurve: '제외',
+    notInCurve: '곡선 없음',
+    curvesLabel: '처리량 곡선',
+    curvesHint:
+      '같은 모델, 하드웨어, 출처의 측정값을 곡선 하나로 묶는다. 응답 속도가 같거나 더 빠른 측정값의 처리량이 같거나 높으면, 그 측정값으로 같은 목표를 처리할 수 있으므로 곡선에서 제외한다.',
+    curveName: (model: string, hardware: string, source: string) =>
+      `${model} · ${hardware} · ${source}`,
+    curvePoints: (count: string) => `측정점 ${count}개`,
+    curveExcluded: (count: string, rows: string) => `제외 ${count}개(${rows}행)`,
+    curveRange: (low: string, high: string) => `응답 속도 ${low}~${high} 토큰/초`,
+    curveSingle: (speed: string) => `응답 속도 ${speed} 토큰/초 이하`,
+    curveThroughput: (slowest: string, fastest: string) =>
+      `GPU당 월 처리량 ${slowest}~${fastest} 토큰`,
+    apply: '곡선 적용',
     applied: '적용함',
-    applyLabel: (row: string) => `${row}행 측정값 적용`,
+    applyLabel: (name: string) => `${name} 곡선 적용`,
     clear: '측정값 해제',
     errorsLabel: '가져오지 못한 행',
     rowError: (row: string, field: string, message: string) => `${row}행 ${field}: ${message}`,

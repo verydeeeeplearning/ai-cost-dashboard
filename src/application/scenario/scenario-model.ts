@@ -5,6 +5,7 @@ import type {
   ThroughputSource,
 } from '@/application/dtos/scenario-input'
 import type {
+  ApiOptionTemplate,
   AssumptionAdjustment,
   DeploymentOptionTemplate,
   GpuOptionTemplate,
@@ -22,6 +23,7 @@ import {
   type GpuRental,
   type OperationalReadiness,
   type RentalPricingCondition,
+  type ResponseSpeed,
 } from '@/domain/entities/deployment-option'
 import {
   createWorkload,
@@ -32,6 +34,11 @@ import {
 import { calculateDemand, type DemandField, type DemandResult } from '@/domain/services/demand'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { QUALITY_TIERS, type QualityTier } from '@/domain/value-objects/quality-tier'
+import { createResponseTarget } from '@/domain/value-objects/response-target'
+import {
+  createThroughputCurve,
+  type ThroughputPoint,
+} from '@/domain/value-objects/throughput-curve'
 import { required } from './required'
 
 export interface ScenarioPeriod {
@@ -50,10 +57,13 @@ export interface ScenarioDemand {
 }
 
 export interface ScenarioThroughput {
+  /** 응답 속도 목표가 없는 업무에 적용하는 GPU당 월 처리량이다. */
   readonly tokensPerGpuPerMonth: Decimal
   readonly source: ThroughputSource
   readonly sourceRef?: string
   readonly measuredAt?: string
+  /** 응답 속도별 GPU당 월 처리량이다. 응답 속도가 낮은 순서다. 없으면 응답 속도를 확인할 수 없다. */
+  readonly curve?: readonly ThroughputPoint[]
 }
 
 /** 업무 하나의 기준정보, 계산용 엔터티, 시나리오의 요구 등급이다. */
@@ -122,12 +132,21 @@ export function buildScenarioModel(
       `workloads.${template.id}`,
     )
     const profile = profileOf(template, entry, adjustment)
+    const { responseTarget } = entry
     const workload = createWorkload({
       id: template.id,
       name: template.name,
       requiredTier: entry.requiredTier ?? LOWEST_TIER,
       dataRequirement: entry.dataRequirement,
       demandProfile: profile,
+      ...(responseTarget === undefined
+        ? {}
+        : {
+            responseTarget: createResponseTarget({
+              outputTokens: Decimal.parse(responseTarget.outputTokens),
+              completionSeconds: Decimal.parse(responseTarget.completionSeconds),
+            }),
+          }),
     })
     return { template, entry, profile, workload }
   })
@@ -269,11 +288,20 @@ function throughputOf(
 ): ScenarioThroughput {
   const base = baseThroughputOf(input, release, options.throughput)
   const { adjustment } = options
-  return Object.freeze(
-    adjustment?.kind === 'throughput_multiplier'
-      ? { ...base, tokensPerGpuPerMonth: base.tokensPerGpuPerMonth.times(adjustment.factor) }
-      : base,
-  )
+  if (adjustment?.kind !== 'throughput_multiplier') {
+    return Object.freeze(base)
+  }
+  // 처리량 배수는 기본 처리량과 곡선의 처리량에 모두 적용한다.
+  const scale = (value: Decimal) => value.times(adjustment.factor)
+  return Object.freeze({
+    ...base,
+    tokensPerGpuPerMonth: scale(base.tokensPerGpuPerMonth),
+    ...(base.curve === undefined
+      ? {}
+      : {
+          curve: base.curve.map((point) => ({ ...point, throughput: scale(point.throughput) })),
+        }),
+  })
 }
 
 function baseThroughputOf(
@@ -285,12 +313,22 @@ function baseThroughputOf(
     return { tokensPerGpuPerMonth: override, source: 'estimated' }
   }
   if (input.throughput !== undefined) {
-    const { tokensPerGpuPerMonth, source, sourceRef, measuredAt } = input.throughput
+    const { tokensPerGpuPerMonth, source, sourceRef, measuredAt, curve } = input.throughput
     return {
       tokensPerGpuPerMonth: Decimal.parse(tokensPerGpuPerMonth),
       source,
       ...(sourceRef === undefined ? {} : { sourceRef }),
       ...(measuredAt === undefined ? {} : { measuredAt }),
+      ...(curve === undefined
+        ? {}
+        : {
+            curve: createThroughputCurve(
+              curve.map((point) => ({
+                interactivity: Decimal.parse(point.interactivity),
+                throughput: Decimal.parse(point.tokensPerGpuPerMonth),
+              })),
+            ).points,
+          }),
     }
   }
   const { value, source, sourceRef } = release.gpuSizing.throughput
@@ -320,12 +358,15 @@ function optionOf(
   }
   if (template.kind === 'api') {
     const { inputPerMillion, outputPerMillion, sourceRef } = template.pricing
+    const responseSpeed = responseSpeedOf(template.responseSpeed)
     return createApiOption({
       ...base,
       channel: template.channel,
       pricing: { inputPerMillion, outputPerMillion, sourceRef },
+      ...(responseSpeed === undefined ? {} : { responseSpeed }),
     })
   }
+  const { curve } = throughput
   return createGpuOption({
     ...base,
     hosting: template.hosting,
@@ -336,10 +377,22 @@ function optionOf(
         tokensPerGpuPerMonth: throughput.tokensPerGpuPerMonth,
         source: throughput.source,
         sourceRef: throughput.sourceRef,
+        ...(curve === undefined ? {} : { curve: createThroughputCurve(curve) }),
       },
     },
     acquisition: acquisitionOf(template, pricingCondition),
   })
+}
+
+/** 기준정보의 API 응답 속도다. 값이 없으면 응답 속도를 확인할 수 없으므로 비워 둔다. */
+function responseSpeedOf(reference: ApiOptionTemplate['responseSpeed']): ResponseSpeed | undefined {
+  if (reference?.value === undefined) {
+    return undefined
+  }
+  return {
+    interactivity: reference.value,
+    ...(reference.sourceRef === undefined ? {} : { sourceRef: reference.sourceRef }),
+  }
 }
 
 /** 기준정보의 운영 준비 조건 중 값이 있는 항목만 계산용 대안에 넘긴다. 값이 없는 항목은 미확인이다. */

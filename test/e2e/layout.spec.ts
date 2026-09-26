@@ -193,3 +193,82 @@ test.describe('조합 화면 배치', () => {
     expect(layout.totalBottom).toBeLessThanOrEqual(1080)
   })
 })
+
+/** 전환 지점 화면의 분석 조건, 차트, 순위와 비교 결과 영역의 위치와 곡선 끝 이름표의 위쪽 위치다. */
+function crossoverAreas(page: Page) {
+  return page.evaluate(() => {
+    const box = (selector: string) => {
+      const rect = document.querySelector(selector)?.getBoundingClientRect()
+      return {
+        left: rect?.left ?? Number.NaN,
+        right: rect?.right ?? Number.NaN,
+        top: rect?.top ?? Number.NaN,
+        bottom: rect?.bottom ?? Number.NaN,
+        width: rect?.width ?? Number.NaN,
+      }
+    }
+    const main = document.querySelector('main')
+    const style = main === null ? undefined : getComputedStyle(main)
+    const padding =
+      style === undefined
+        ? Number.NaN
+        : parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)
+    return {
+      contentWidth: (main?.clientWidth ?? Number.NaN) - padding,
+      header: box('main header'),
+      banner: box('[role="note"][aria-label="처리량 출처"]'),
+      controls: box('[data-area="controls"]'),
+      chart: box('[data-area="chart"]'),
+      verdict: box('[data-area="verdict"]'),
+      labels: Array.from(document.querySelectorAll('[data-end-label]')).map(
+        (label) => label.getBoundingClientRect().top,
+      ),
+    }
+  })
+}
+
+test.describe('전환 지점 화면 배치', () => {
+  test('1920×1080에서 분석 조건, 차트, 순위와 비교 결과가 한 행에 있고 차트 폭은 본문 폭의 50% 이상이다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await page.goto('/crossover')
+    await expect(page.getByRole('region', { name: '비교 결과' })).toBeVisible()
+
+    const layout = await crossoverAreas(page)
+
+    // 제목과 처리량 출처 안내 사이에 빈 줄을 두지 않는다.
+    expect(layout.banner.top - layout.header.bottom).toBeLessThanOrEqual(24)
+    expect(Math.abs(layout.chart.top - layout.controls.top)).toBeLessThanOrEqual(1)
+    expect(Math.abs(layout.verdict.top - layout.controls.top)).toBeLessThanOrEqual(1)
+    expect(layout.controls.right).toBeLessThanOrEqual(layout.chart.left)
+    expect(layout.chart.right).toBeLessThanOrEqual(layout.verdict.left)
+    expect(layout.chart.width / layout.contentWidth).toBeGreaterThanOrEqual(0.5)
+    expect(layout.verdict.bottom).toBeLessThanOrEqual(1080)
+    const tops = layout.labels.toSorted((left, right) => left - right)
+    expect(tops.length).toBeGreaterThan(1)
+    for (const [index, top] of tops.slice(1).entries()) {
+      expect(top - (tops[index] ?? top)).toBeGreaterThanOrEqual(14)
+    }
+  })
+
+  test('1440×900에서 분석 조건을 위에 두고 차트와 순위·비교 결과를 한 행에 두어, 비교 결과 문장이 첫 화면에 보인다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/crossover')
+    const verdict = page.getByRole('region', { name: '비교 결과' })
+    await expect(verdict).toBeVisible()
+
+    const layout = await crossoverAreas(page)
+    const headline = await verdict.locator('p').first().boundingBox()
+
+    expect(layout.controls.bottom).toBeLessThanOrEqual(layout.chart.top)
+    expect(Math.abs(layout.verdict.top - layout.chart.top)).toBeLessThanOrEqual(1)
+    expect(layout.chart.right).toBeLessThanOrEqual(layout.verdict.left)
+    expect(headline).not.toBeNull()
+    expect((headline?.y ?? Number.POSITIVE_INFINITY) + (headline?.height ?? 0)).toBeLessThanOrEqual(
+      900,
+    )
+  })
+})

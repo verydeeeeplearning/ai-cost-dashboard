@@ -1,5 +1,7 @@
+import { MAX_THROUGHPUT_CURVE_POINTS } from '@/application/dtos/scenario-input'
 import type {
   MeasurementRowErrorDto,
+  ThroughputCurveImportDto,
   ThroughputImportDto,
   ThroughputMeasurementDto,
 } from '@/application/dtos/throughput-import'
@@ -15,6 +17,7 @@ import {
 } from '@/application/ports/throughput-measurement-parser'
 import type { SourcedValue } from '@/application/reference-data/reference-release'
 import { runUseCase } from '@/application/scenario/prepare-scenario'
+import { required } from '@/application/scenario/required'
 import { decimalIssues, MIN_THROUGHPUT } from '@/application/scenario/scenario-validation'
 import { monthlyThroughputOf } from '@/domain/services/throughput'
 import { Decimal } from '@/domain/value-objects/decimal'
@@ -36,8 +39,8 @@ const DATE_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/
 
 /**
  * 처리량 측정값 파일(모델, 하드웨어, 응답 속도, GPU당 초당 처리량, 출처, 측정일)을 읽는다.
- * 초당 처리량은 기준정보의 가동률로 GPU당 월 처리량으로 바꾸고, 시나리오에 적용할 처리량 입력을 함께 만든다.
- * 값이 잘못된 행은 행 번호와 함께 오류로 반환하고 나머지 행은 가져온다.
+ * 초당 처리량은 기준정보의 가동률로 GPU당 월 처리량으로 바꾸고, 같은 모델, 하드웨어, 출처의 측정값을
+ * 시나리오에 적용할 처리량 곡선 하나로 만든다. 값이 잘못된 행은 행 번호와 함께 오류로 반환하고 나머지 행은 가져온다.
  */
 export class ImportThroughputMeasurements {
   constructor(
@@ -65,12 +68,22 @@ export class ImportThroughputMeasurements {
           errors.push(...result.errors)
         }
       }
+      const curves: ThroughputCurveImportDto[] = []
+      for (const rows of groupByCurve(measurements)) {
+        const result = curveOf(rows)
+        if (result.ok) {
+          curves.push(result.curve)
+        } else {
+          errors.push(result.error)
+        }
+      }
       return deepFreeze({
         utilization: {
           value: utilization.value.toString(),
           ...(utilization.sourceRef === undefined ? {} : { sourceRef: utilization.sourceRef }),
         },
         measurements,
+        curves,
         errors: errors.toSorted((left, right) => left.rowNumber - right.rowNumber),
       })
     })
@@ -107,7 +120,6 @@ function measurementOf(
       ],
     }
   }
-  const tokensPerGpuPerMonth = converted.tokensPerGpuPerMonth.toString()
   const { rowNumber, model, hardware, interactivity, source, measuredAt } = record
   return {
     ok: true,
@@ -117,15 +129,90 @@ function measurementOf(
       hardware,
       interactivity,
       tokensPerSecondPerGpu: record.tokensPerSecondPerGpu,
-      tokensPerGpuPerMonth,
+      tokensPerGpuPerMonth: converted.tokensPerGpuPerMonth.toString(),
       source,
       measuredAt,
       evidence: toEvidenceDto(converted.evidence),
+    },
+  }
+}
+
+/** 측정값을 모델, 하드웨어, 출처별로 나눈다. 조합이 파일에 처음 나온 순서를 유지한다. */
+function groupByCurve(
+  measurements: readonly ThroughputMeasurementDto[],
+): ThroughputMeasurementDto[][] {
+  const groups = new Map<string, ThroughputMeasurementDto[]>()
+  for (const measurement of measurements) {
+    const key = JSON.stringify([measurement.model, measurement.hardware, measurement.source])
+    groups.set(key, [...(groups.get(key) ?? []), measurement])
+  }
+  return [...groups.values()]
+}
+
+type CurveResult =
+  | { readonly ok: true; readonly curve: ThroughputCurveImportDto }
+  | { readonly ok: false; readonly error: MeasurementRowErrorDto }
+
+/**
+ * 측정값으로 처리량 곡선을 만든다. 응답 속도가 같거나 더 빠른 측정값의 처리량이 같거나 높으면, 그 측정값으로
+ * 같은 목표를 더 적은 GPU로 처리할 수 있으므로 곡선에서 제외한다. 따라서 곡선은 응답 속도가 높을수록 처리량이
+ * 낮다. 곡선의 측정일은 곡선에 사용한 측정값 중 가장 최근 날짜다.
+ */
+function curveOf(rows: readonly ThroughputMeasurementDto[]): CurveResult {
+  const first = required(rows[0], 'curve.rows')
+  const points = rows
+    .map((row) => ({
+      row,
+      interactivity: Decimal.parse(row.interactivity),
+      throughput: Decimal.parse(row.tokensPerGpuPerMonth),
+    }))
+    .toSorted(
+      (left, right) =>
+        right.interactivity.compare(left.interactivity) ||
+        right.throughput.compare(left.throughput),
+    )
+  const kept: typeof points = []
+  const excluded: number[] = []
+  for (const point of points) {
+    const fastest = kept.at(-1)
+    if (fastest !== undefined && point.throughput.compare(fastest.throughput) <= 0) {
+      excluded.push(point.row.rowNumber)
+    } else {
+      kept.push(point)
+    }
+  }
+  const frontier = kept.toReversed()
+  if (frontier.length > MAX_THROUGHPUT_CURVE_POINTS) {
+    return {
+      ok: false,
+      error: {
+        rowNumber: first.rowNumber,
+        code: 'TOO_MANY_POINTS',
+        message: `곡선 측정점은 ${MAX_THROUGHPUT_CURVE_POINTS}개까지 사용한다`,
+      },
+    }
+  }
+  const slowest = required(frontier[0], 'curve.frontier')
+  const { model, hardware, source } = first
+  return {
+    ok: true,
+    curve: {
+      model,
+      hardware,
+      source,
+      rowNumbers: frontier.map(({ row }) => row.rowNumber),
+      excludedRowNumbers: excluded.toSorted((left, right) => left - right),
       throughput: {
-        tokensPerGpuPerMonth,
+        tokensPerGpuPerMonth: slowest.row.tokensPerGpuPerMonth,
         source: 'measured',
-        sourceRef: [source, model, hardware, `${interactivity} tok/s/user`].join(' · '),
-        measuredAt,
+        sourceRef: [source, model, hardware].join(' · '),
+        measuredAt: frontier
+          .map(({ row }) => row.measuredAt)
+          .reduce((latest, date) => (date > latest ? date : latest)),
+        curve: frontier.map(({ row, interactivity }) => ({
+          interactivity: interactivity.toString(),
+          tokensPerGpuPerMonth: row.tokensPerGpuPerMonth,
+        })),
       },
     },
   }

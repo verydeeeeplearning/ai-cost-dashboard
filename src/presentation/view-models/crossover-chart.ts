@@ -1,5 +1,6 @@
 import type { CostValueDto } from '@/application/dtos/common'
 import type { CrossoverViewDto } from '@/application/dtos/crossover-view'
+import { COPY } from '@/presentation/copy'
 import { compactNumber, formatMoney } from './format'
 
 // 전환 지점 차트의 척도와 도형 위치를 계산한다. 금액과 사용량은 유스케이스가 계산한 값을 그대로 쓰고,
@@ -48,6 +49,12 @@ export interface ChartModel {
     readonly monthlyTokens: string
     readonly x: number
     readonly y: number
+    /** 전환 사용량 표시 글자다. 예를 들어 '전환 31.6B'다. */
+    readonly label: string
+    /** 표시 글자의 기준 위치와 정렬이다. 글자는 labelX에서 labelAnchor 방향으로 쓰고, labelY는 글자의 기준선이다. */
+    readonly labelX: number
+    readonly labelY: number
+    readonly labelAnchor: 'start' | 'end'
   }[]
   /** 사용량 범위 안에 있는 연차 사용량이다. */
   readonly presets: readonly {
@@ -55,7 +62,7 @@ export interface ChartModel {
     readonly label: string
     readonly x: number
   }[]
-  /** 곡선 끝의 이름표 위치다. 넓은 화면에서만 만든다. */
+  /** 곡선 끝의 이름표 위치다. 넓은 화면에서만 만들고, 이름표끼리 겹치지 않게 차트 위아래 안에 둔다. */
   readonly labels: readonly { readonly optionId: string; readonly y: number }[]
 }
 
@@ -71,7 +78,27 @@ const WIDE_WIDTH = 560
 const LABEL_MARGIN = 184
 /** 선택 사용량 표시 글자('선택 143B')가 들어가는 너비다. */
 const USAGE_LABEL_WIDTH = 72
+/** 전환 사용량 표시 글자('전환 31.6B')의 너비와 높이, 점과 글자 사이의 간격이다. */
+const CROSSOVER_LABEL_WIDTH = 64
+const CROSSOVER_LABEL_HEIGHT = 12
+const CROSSOVER_LABEL_OFFSET = 9
+/**
+ * 전환 사용량 표시 글자를 둘 위치의 우선순위다. 로그 척도에서 API 비용 선의 기울기는 GPU 비용 선의 기울기보다
+ * 같거나 크므로, 전환 지점의 왼쪽 위와 오른쪽 아래에는 두 선이 지나가지 않는다. 따라서 두 위치를 먼저 사용하고,
+ * 두 위치가 차트 밖으로 나가면 오른쪽 위, 왼쪽 아래 순서로 사용한다.
+ */
+const CROSSOVER_LABEL_PLACEMENTS = [
+  { anchor: 'end', side: -1, below: false },
+  { anchor: 'start', side: 1, below: true },
+  { anchor: 'start', side: 1, below: false },
+  { anchor: 'end', side: -1, below: true },
+] as const
+/** 곡선 끝 이름표 사이의 최소 간격이다. 이름표 글자 크기(12px)보다 크다. */
 const LABEL_GAP = 16
+/** 차트 높이는 너비에 비례하되, 이 범위 안에서 정한다. */
+const HEIGHT_RATIO = 0.55
+const MIN_HEIGHT = 260
+const MAX_HEIGHT = 460
 const TICK_MULTIPLIERS = [1, 3] as const
 const EPSILON = 1e-9
 const DEFAULT_MONEY_DOMAIN = [1, 10] as const
@@ -133,7 +160,7 @@ export function sliderToUsage(position: number, range: SliderRange): string {
 
 export function chartModel(input: ChartInput, width: number): ChartModel {
   const wide = width >= WIDE_WIDTH
-  const height = Math.round(Math.min(Math.max(width * 0.55, 260), 400))
+  const height = Math.round(Math.min(Math.max(width * HEIGHT_RATIO, MIN_HEIGHT), MAX_HEIGHT))
   const plot = { left: 60, right: width - (wide ? LABEL_MARGIN : 16), top: 28, bottom: height - 40 }
   const [minTokens, maxTokens] = bounds(input.range)
   const x = logScale([minTokens, maxTokens], [plot.left, plot.right])
@@ -179,24 +206,54 @@ export function chartModel(input: ChartInput, width: number): ChartModel {
         return amount === undefined ? [] : [{ optionId, y: y(amount) }]
       }),
     },
-    crossovers: input.crossovers.flatMap(({ apiOptionId, result }) =>
-      result.status === 'found' && inRange(Number(result.monthlyTokens))
-        ? [
-            {
-              apiOptionId,
-              monthlyTokens: result.monthlyTokens,
-              x: x(Number(result.monthlyTokens)),
-              y: y(Number(result.selfHostCost.amount)),
-            },
-          ]
-        : [],
-    ),
+    crossovers: input.crossovers.flatMap(({ apiOptionId, result }) => {
+      if (result.status !== 'found' || !inRange(Number(result.monthlyTokens))) {
+        return []
+      }
+      const point = { x: x(Number(result.monthlyTokens)), y: y(Number(result.selfHostCost.amount)) }
+      return [
+        {
+          apiOptionId,
+          monthlyTokens: result.monthlyTokens,
+          ...point,
+          label: COPY.chart.crossoverMarker(compactNumber(result.monthlyTokens)),
+          ...crossoverLabelPosition(point, plot),
+        },
+      ]
+    }),
     presets: input.usagePresets.flatMap(({ periodId, label, monthlyTokens }) => {
       const tokens = Number(monthlyTokens)
       return tokens > 0 && inRange(tokens) ? [{ periodId, label, x: x(tokens) }] : []
     }),
-    labels: wide ? endLabels(input, y) : [],
+    labels: wide ? endLabels(input, y, plot) : [],
   }
+}
+
+/** 전환 사용량 표시 글자의 위치다. 우선순위에 따라 차트 안에 들어가는 첫 위치를 사용한다. */
+function crossoverLabelPosition(
+  point: { readonly x: number; readonly y: number },
+  plot: ChartModel['plot'],
+): { labelX: number; labelY: number; labelAnchor: 'start' | 'end' } {
+  const positionOf = ({ anchor, side, below }: (typeof CROSSOVER_LABEL_PLACEMENTS)[number]) => ({
+    labelX: point.x + side * CROSSOVER_LABEL_OFFSET,
+    labelY: below
+      ? point.y + CROSSOVER_LABEL_OFFSET + CROSSOVER_LABEL_HEIGHT
+      : point.y - CROSSOVER_LABEL_OFFSET,
+    labelAnchor: anchor,
+  })
+  const fits = ({ labelX, labelY, labelAnchor }: ReturnType<typeof positionOf>) => {
+    const left = labelAnchor === 'end' ? labelX - CROSSOVER_LABEL_WIDTH : labelX
+    return (
+      left >= plot.left &&
+      left + CROSSOVER_LABEL_WIDTH <= plot.right &&
+      labelY - CROSSOVER_LABEL_HEIGHT >= plot.top &&
+      labelY <= plot.bottom
+    )
+  }
+  return (
+    CROSSOVER_LABEL_PLACEMENTS.map(positionOf).find(fits) ??
+    positionOf(CROSSOVER_LABEL_PLACEMENTS[0])
+  )
 }
 
 function bounds(range: SliderRange): [number, number] {
@@ -260,8 +317,15 @@ function pathOf(
   return commands.join(' ')
 }
 
-/** 곡선의 마지막 산정 점 옆에 이름표를 둔다. 이름표가 겹치지 않도록 아래로 벌린다. */
-function endLabels(input: ChartInput, y: (amount: number) => number): ChartModel['labels'] {
+/**
+ * 곡선의 마지막 산정 점 옆에 이름표를 둔다. 먼저 이름표가 겹치지 않도록 아래로 벌리고, 다음으로 차트 아래쪽을
+ * 넘은 이름표를 간격을 유지한 채 위로 옮긴다.
+ */
+function endLabels(
+  input: ChartInput,
+  y: (amount: number) => number,
+  plot: ChartModel['plot'],
+): ChartModel['labels'] {
   const labels = input.series
     .flatMap(({ optionId, points }) => {
       const last = points.findLast((point) => amountOf(point.cost) !== undefined)
@@ -269,16 +333,22 @@ function endLabels(input: ChartInput, y: (amount: number) => number): ChartModel
       return amount === undefined ? [] : [{ optionId, y: y(amount) }]
     })
     .toSorted((left, right) => left.y - right.y)
-  const placed: { optionId: string; y: number }[] = []
+  const spread: { optionId: string; y: number }[] = []
   for (const label of labels) {
-    const previous = placed.at(-1)
-    placed.push(
+    const previous = spread.at(-1)
+    spread.push(
       previous !== undefined && label.y - previous.y < LABEL_GAP
         ? { ...label, y: previous.y + LABEL_GAP }
         : label,
     )
   }
-  return placed
+  const placed: { optionId: string; y: number }[] = []
+  for (const label of spread.toReversed()) {
+    const below = placed.at(-1)
+    const limit = below === undefined ? plot.bottom : below.y - LABEL_GAP
+    placed.push({ ...label, y: Math.min(label.y, limit) })
+  }
+  return placed.toReversed()
 }
 
 /** 곡선 순서대로 계열 색을 정한다. 차트, 범례, 순위 목록이 같은 색을 쓴다. */

@@ -100,6 +100,10 @@ describe('상태와 사유 표기', () => {
       { code: 'DATA_CONSTRAINT', required: 'self_managed', offered: 'provider_managed' },
       '자체 관리 환경 필요',
     ],
+    [
+      { code: 'RESPONSE_SPEED_INSUFFICIENT', required: '50', offered: '42.857142857143' },
+      '응답 속도 부족(최대 42.9 토큰/초)',
+    ],
   ])('조건 불충족 사유를 설명한다: %#', (violation, expected) => {
     expect(violationText(violation)).toBe(expected)
   })

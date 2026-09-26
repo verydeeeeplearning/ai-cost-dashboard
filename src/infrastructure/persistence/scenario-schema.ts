@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import {
   MAX_DECIMAL_TEXT_LENGTH,
+  MAX_THROUGHPUT_CURVE_POINTS,
   SCENARIO_SCHEMA_VERSION,
   type ScenarioInput,
 } from '@/application/dtos/scenario-input'
@@ -27,6 +28,14 @@ const demandSchema = z.strictObject({
   multiplier: demandText,
   workingDaysPerMonth: demandText,
 } satisfies Record<DemandProfileField, typeof demandText>)
+const responseTargetSchema = z.strictObject({
+  outputTokens: decimalText,
+  completionSeconds: decimalText,
+})
+const curvePointSchema = z.strictObject({
+  interactivity: decimalText,
+  tokensPerGpuPerMonth: decimalText,
+})
 const currencyCode = z.string().regex(/^[A-Z]{3}$/, '통화 코드 형식이 아니다')
 
 const budgetSchema = z.discriminatedUnion('mode', [
@@ -51,6 +60,7 @@ const scenarioFields = {
         dataRequirement: z.enum(DATA_REQUIREMENTS),
         participationRates: z.record(identifier, decimalText),
         demand: demandSchema.optional(),
+        responseTarget: responseTargetSchema.optional(),
       }),
     )
     .max(100),
@@ -62,6 +72,7 @@ const scenarioFields = {
       source: z.enum(THROUGHPUT_SOURCES),
       sourceRef: text.optional(),
       measuredAt: text.optional(),
+      curve: z.array(curvePointSchema).max(MAX_THROUGHPUT_CURVE_POINTS).optional(),
     })
     .optional(),
 }
