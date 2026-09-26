@@ -90,6 +90,17 @@ function fact(label: string): string | null | undefined {
   return term.nextElementSibling?.textContent
 }
 
+/** 환율 입력 칸 옆 표시의 현재 문구와 겹쳐 둔 모든 문구다. 현재 문구가 아닌 문구는 CSS로 숨긴다. */
+function rateTag(): { readonly current: string | undefined; readonly labels: string[] } {
+  const labels = Array.from(bar().querySelectorAll('[data-rate-label]'))
+  return {
+    current:
+      labels.find((label) => label.getAttribute('data-current') === 'true')?.textContent ??
+      undefined,
+    labels: labels.map((label) => label.textContent ?? ''),
+  }
+}
+
 describe('ContextBar', () => {
   it('기준정보 버전, 가격 기준, 검증 상태, 단가 조건, 통화, 계산 실행 ID를 표시한다', async () => {
     // Arrange
@@ -418,9 +429,33 @@ describe('ContextBar 표시 통화', () => {
     // Assert
     expect(input).toHaveAttribute('aria-invalid', 'true')
     expect(within(bar()).getByRole('alert')).toHaveTextContent('환율은 0보다 큰 숫자로 입력한다.')
-    expect(within(bar()).getByText('적용하지 않음')).toBeInTheDocument()
-    expect(within(bar()).queryByText('2026-09-25 기준')).toBeNull()
+    expect(rateTag()).toEqual({
+      current: '적용하지 않음',
+      labels: ['2026-09-25 기준', '사용자 입력', '적용하지 않음'],
+    })
     expect(onScenarioChange).not.toHaveBeenCalled()
+  })
+
+  it('입력 칸 옆 표시는 세 문구를 한 칸에 겹쳐 두고 현재 문구만 보여, 상태가 바뀌어도 표시 폭이 바뀌지 않는다', async () => {
+    // Arrange
+    renderBar(ready(syntheticScenario({ displayCurrency: 'KRW' })), { onScenarioChange: vi.fn() })
+    const input = await rateInput()
+    expect(rateTag().current).toBe('2026-09-25 기준')
+
+    // Act
+    await userEvent.type(input, 'abc{Enter}')
+
+    // Assert
+    expect(rateTag()).toEqual({
+      current: '적용하지 않음',
+      labels: ['2026-09-25 기준', '사용자 입력', '적용하지 않음'],
+    })
+
+    // Act
+    await userEvent.type(input, '{Backspace}')
+
+    // Assert
+    expect(rateTag().current).toBe('2026-09-25 기준')
   })
 
   it('자릿수 구분 쉼표와 공백을 넣은 환율은 쉼표와 공백을 지운 값으로 적용한다', async () => {

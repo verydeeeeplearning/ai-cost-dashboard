@@ -216,6 +216,55 @@ test.describe('문맥 막대 배치', () => {
 })
 
 test.describe('환율 입력 오류의 배치', () => {
+  // 입력 칸 옆 표시의 문구 폭이 상태마다 다르면, 문맥 막대 항목이 줄 경계에 가까운 폭에서 막대의 줄 수가 바뀐다.
+  // 1024px 이상의 폭은 2A-5단계 3차 검토에서 거부 전후의 막대 높이가 바뀐 폭이다. 1024px 미만에서는 오류 문구를 흐름
+  // 안에 표시하므로 막대 높이는 늘어나지만, 362px처럼 줄 경계에 가까운 폭에서도 입력 칸은 다른 줄로 옮겨지지 않아야 한다.
+  for (const { width, userRate } of [
+    { width: 1060, userRate: false },
+    { width: 1190, userRate: false },
+    { width: 1640, userRate: false },
+    { width: 1860, userRate: false },
+    { width: 1045, userRate: true },
+    { width: 1180, userRate: true },
+    { width: 1625, userRate: true },
+    { width: 1845, userRate: true },
+    { width: 362, userRate: false },
+    { width: 362, userRate: true },
+  ]) {
+    const fixedBar = width >= 1024
+    test(`${width}×900에서 ${userRate ? '사용자 입력' : '기준정보'} 환율 상태의 입력을 거부해도 ${fixedBar ? '문맥 막대 높이와 ' : ''}입력 칸 위치가 바뀌지 않는다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/')
+      const bar = page.getByRole('banner', { name: '시나리오 정보' })
+      await bar.getByRole('combobox', { name: '표시 통화' }).selectOption('KRW')
+      const rate = bar.getByRole('textbox', { name: '환율 (KRW/USD)' })
+      if (userRate) {
+        await rate.fill('1400')
+        await rate.press('Enter')
+        await expect(bar.getByText('사용자 입력', { exact: true })).toBeVisible()
+      }
+      const measure = () =>
+        Promise.all([
+          bar.evaluate((node) => node.getBoundingClientRect().height),
+          rate.boundingBox(),
+        ])
+      const [heightBefore, boxBefore] = await measure()
+
+      await rate.fill('abc')
+      await rate.press('Enter')
+      await expect(rate).toHaveAttribute('aria-invalid', 'true')
+
+      const [heightAfter, boxAfter] = await measure()
+      if (fixedBar) {
+        expect(heightAfter).toBe(heightBefore)
+      }
+      expect(boxAfter?.x).toBe(boxBefore?.x)
+      expect(boxAfter?.y).toBe(boxBefore?.y)
+    })
+  }
+
   for (const viewport of [
     { width: 390, height: 844 },
     { width: 768, height: 1024 },

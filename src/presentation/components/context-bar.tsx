@@ -326,6 +326,7 @@ function ExchangeRateField({ scenario, rate, source, onScenarioChange }: Exchang
   const unit = `${rate.currency}/${source}`
   const reference = `${groupDigits(rate.rate)}${UNIT_LABELS[unit] ?? ` ${unit}`}`
   const userRate = scenario.exchangeRate !== undefined
+  const tagState = rejected ? 'rejected' : userRate ? 'user' : 'reference'
   const hint = userRate
     ? copy.userRate(reference, rate.asOf)
     : copy.referenceRate(reference, rate.asOf)
@@ -374,12 +375,27 @@ function ExchangeRateField({ scenario, rate, source, onScenarioChange }: Exchang
           }
         }}
       />
-      <span className={styles.rateTag} data-rejected={rejected} aria-hidden="true">
-        {rejected
-          ? copy.rejectedRateTag
-          : userRate
-            ? copy.userRateTag
-            : copy.referenceRateTag(rate.asOf)}
+      {/*
+        표시 문구 3개를 한 칸에 겹쳐 두고 현재 문구만 보인다. 표시 폭은 항상 가장 긴 문구의 폭이므로, 상태가 바뀌어도
+        문맥 막대의 항목이 다른 줄로 옮겨지지 않는다.
+      */}
+      <span className={styles.rateTag} aria-hidden="true">
+        {(
+          [
+            ['reference', copy.referenceRateTag(rate.asOf)],
+            ['user', copy.userRateTag],
+            ['rejected', copy.rejectedRateTag],
+          ] as const
+        ).map(([state, text]) => (
+          <span
+            key={state}
+            className={styles.rateTagText}
+            data-rate-label={state}
+            data-current={state === tagState}
+          >
+            {text}
+          </span>
+        ))}
       </span>
       <span id={`${id}-rate-hint`} className={styles.srOnly}>
         {hint}

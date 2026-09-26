@@ -196,12 +196,21 @@
   gap: 4px 10px;
 }
 
+/*
+ * 환율 묶음의 항목 사이 간격은 열 간격(column-gap) 대신 항목의 왼쪽 여백으로 둔다. 열 간격은 1024px 미만에서 오류 문구가
+ * 추가될 때 묶음의 폭을 6px 늘려, 줄 경계에 가까운 폭에서 입력 칸을 다음 줄로 옮긴다.
+ */
 .rate {
   position: relative;
   display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 4px 6px;
+  gap: 4px 0;
+}
+
+.rateInput,
+.rateTag {
+  margin-inline-start: 6px;
 }
 
 /*
@@ -270,14 +279,27 @@
   border-color: var(--warn-ink);
 }
 
+/*
+ * 입력 칸 옆 표시는 문구 3개를 한 격자 칸에 겹쳐 두고, 현재 문구가 아닌 문구는 visibility로 숨긴다. 숨긴 문구도 폭을
+ * 차지하므로 표시 폭은 상태와 관계없이 가장 긴 문구의 폭이다.
+ */
 .rateTag {
+  display: inline-grid;
   font-size: 12px;
   font-weight: 500;
   color: var(--muted);
   white-space: nowrap;
 }
 
-.rateTag[data-rejected='true'] {
+.rateTagText {
+  grid-area: 1 / 1;
+}
+
+.rateTagText[data-current='false'] {
+  visibility: hidden;
+}
+
+.rateTagText[data-rate-label='rejected'] {
   font-weight: 600;
   color: var(--warn-ink);
 }
