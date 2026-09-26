@@ -75,7 +75,7 @@ describe('ExperimentsScreen', () => {
     expect(within(card).getByRole('checkbox', { name: '업무 chat' })).toBeChecked()
     expect(within(card).getByRole('checkbox', { name: '업무 agent' })).toBeChecked()
     const gpu = within(card).getByRole('checkbox', { name: '업무 analysis' })
-    expect(gpu).toBeDisabled()
+    expect(gpu).toHaveAttribute('aria-disabled', 'true')
     expect(gpu).toHaveAccessibleDescription('GPU 대안 선택')
     expect(within(card).getByText('입력할 값: 캐시 읽기 비중(%), 캐시 쓰기 비중(%)')).toBeVisible()
     expect(lastScenario(onScenarioChange).experiments?.promptCaching).toEqual({
@@ -248,6 +248,64 @@ describe('ExperimentsScreen', () => {
     expect(
       within(effects).getByRole('list', { name: '모든 실험을 함께 적용할 때 확인할 영향' }),
     ).toHaveTextContent(`모델 구성${impact}`)
+  })
+
+  it('적용할 수 없는 업무를 키보드로 해제해도 확인란에 초점이 남고, 다시 고를 수 없다', async () => {
+    // Arrange: chat은 하위 대안(api-balanced)이 현재 대안보다 낮은 등급이 아니어서 적용할 수 없지만 선택되어 있다.
+    const { user } = setup({
+      ...syntheticScenario(),
+      experiments: {
+        modelRouting: {
+          enabled: true,
+          workloadIds: ['chat', 'analysis', 'agent'],
+          topShare: '0.3',
+          routedOptionId: 'api-balanced',
+        },
+      },
+    })
+    const card = await screen.findByRole('region', { name: '모델 구성' })
+    const chat = await within(card).findByRole('checkbox', { name: '업무 chat' })
+    chat.focus()
+
+    // Act
+    await user.keyboard(' ')
+
+    // Assert
+    await waitFor(() => expect(chat).not.toBeChecked())
+    expect(chat).toHaveFocus()
+    expect(chat).toHaveAttribute('aria-disabled', 'true')
+    await user.keyboard(' ')
+    expect(chat).not.toBeChecked()
+  })
+
+  it('모델 구성 실험으로 나눈 요청에만 캐시를 적용할 수 있는 업무는 고를 수 있고, 나눈 요청에만 적용한다고 안내한다', async () => {
+    // Arrange: analysis는 캐시 단가가 없는 api-balanced를 선택하고, 요청의 70%를 캐시 단가가 있는 api-basic으로 나눈다.
+    const { user } = setup({
+      ...syntheticScenario({
+        selection: { chat: 'api-basic', analysis: 'api-balanced', agent: 'api-flagship' },
+      }),
+      experiments: {
+        modelRouting: {
+          enabled: true,
+          workloadIds: ['analysis'],
+          topShare: '0.3',
+          routedOptionId: 'api-basic',
+        },
+        promptCaching: { enabled: true, workloadIds: ['chat'], readShare: '', writeShare: '' },
+      },
+    })
+    const card = await screen.findByRole('region', { name: '캐시 사용' })
+    const analysis = await within(card).findByRole('checkbox', { name: '업무 analysis' })
+    await waitFor(() =>
+      expect(analysis).toHaveAccessibleDescription('나눈 요청에만 적용(원래 요청: 캐시 단가 없음)'),
+    )
+    expect(analysis).not.toHaveAttribute('aria-disabled')
+
+    // Act
+    await user.click(analysis)
+
+    // Assert
+    expect(analysis).toBeChecked()
   })
 
   it('GPU 운영 조건은 기준정보의 가동률과 여유율을 안내하고, 둘 중 하나 이상을 입력하게 한다', async () => {

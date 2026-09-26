@@ -132,7 +132,10 @@ export interface SkippedWorkload extends SkipDetail {
 /** 업무 하나에 실험을 적용할 수 있는지다. 적용할 수 없으면 사유가 있다. */
 export interface WorkloadApplicability {
   readonly workloadId: string
+  /** 원래 요청에 적용할 수 없는 사유다. */
   readonly skip?: SkipDetail
+  /** 원래 요청에는 적용할 수 없지만 모델 구성 실험으로 나눈 요청에는 적용할 수 있으면 true다. */
+  readonly routedOnly?: true
 }
 
 /** 실험이 비용 외에 영향을 주는 조건이다. 실험 결과와 함께 확인해야 한다. */
@@ -233,17 +236,46 @@ export function applyExperiments(
 
 /**
  * 실험 범위와 관계없이 업무마다 실험을 적용할 수 있는지 판단한다. 업무 입력 순서를 따른다. 화면이 적용할 수 없는
- * 업무와 사유를 실험 설정 전에 표시하는 데 사용한다.
+ * 업무와 사유를 실험 설정 전에 표시하는 데 사용한다. 모델 구성 실험은 다른 실험보다 먼저 적용하고, 나눈 요청에도 다른
+ * 실험을 적용한다. 따라서 routing을 지정하면 나눈 요청에만 적용할 수 있는 업무를 routedOnly로 표시한다.
  */
 export function experimentApplicability(
   input: MixInput,
   target: ApplicabilityTarget,
+  routing?: ModelRoutingExperiment,
 ): readonly WorkloadApplicability[] {
   const skipOf = skipRuleOf(input, target)
+  const routedOnly =
+    routing === undefined || target.kind === 'model_routing'
+      ? new Set<string>()
+      : routedApplicableOrigins(input, target, routing)
   return Object.freeze(
     input.workloads.map((workload) => {
       const skip = skipOf(workload, selectedOptionOf(input, workload.id))
-      return Object.freeze({ workloadId: workload.id, ...(skip === undefined ? {} : { skip }) })
+      return Object.freeze({
+        workloadId: workload.id,
+        ...(skip === undefined ? {} : { skip }),
+        ...(skip !== undefined && routedOnly.has(workload.id) ? { routedOnly: true as const } : {}),
+      })
+    }),
+  )
+}
+
+/** 모델 구성 실험으로 나눈 요청에 대상 실험을 적용할 수 있는 원래 업무다. */
+function routedApplicableOrigins(
+  input: MixInput,
+  target: ApplicabilityTarget,
+  routing: ModelRoutingExperiment,
+): ReadonlySet<string> {
+  const { state } = applyModelRouting({ input, origins: {} }, routing)
+  const skipOf = skipRuleOf(state.input, target)
+  return new Set(
+    Object.entries(state.origins).flatMap(([routedId, origin]) => {
+      const workload = state.input.workloads.find(({ id }) => id === routedId)
+      return workload !== undefined &&
+        skipOf(workload, selectedOptionOf(state.input, routedId)) === undefined
+        ? [origin]
+        : []
     }),
   )
 }
@@ -642,8 +674,11 @@ function applyGpuOperations(
   )
   const next: MixInput = { ...state.input, options: Object.freeze(options) }
   const { applied, skipped } = partition(state, undefined, skipRuleOf(next, experiment))
+  // 영향은 GPU 대안을 선택한 업무가 있을 때만 기록한다. 적용한 업무가 없으면 바뀌는 대기 시간도 없다.
   const impacts: ExperimentImpact[] = [
-    ...(utilization !== undefined && utilization.target.compare(utilization.base) > 0
+    ...(applied.length > 0 &&
+    utilization !== undefined &&
+    utilization.target.compare(utilization.base) > 0
       ? [
           {
             code: EXPERIMENT_IMPACT_CODES.utilizationIncreased,

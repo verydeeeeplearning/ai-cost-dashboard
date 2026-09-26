@@ -1,5 +1,9 @@
 import type { CostValueDto, MoneyDto, RatioDto } from '@/application/dtos/common'
-import type { ExperimentImpactDto, ExperimentSkipDto } from '@/application/dtos/experiments-view'
+import type {
+  ExperimentApplicabilityDto,
+  ExperimentImpactDto,
+  ExperimentSkipDto,
+} from '@/application/dtos/experiments-view'
 import type { FieldIssue } from '@/application/errors'
 import { COPY, QUALITY_TIER_LABELS } from '@/presentation/copy'
 import { costStatusLabel, directionText, formatMoney, formatPercent } from './format'
@@ -27,6 +31,14 @@ export function experimentIssueText(issue: FieldIssue): string {
 }
 
 /** 실험을 적용하지 않은 사유다. 하위 대안이 충족하지 않는 조건이 있으면 함께 표시한다. */
+/**
+ * 업무를 실험 범위로 고를 수 있는지다. 원래 요청에 적용할 수 있거나, 모델 구성 실험으로 나눈 요청에 적용할 수 있으면
+ * 고를 수 있다.
+ */
+export function selectable(item: ExperimentApplicabilityDto): boolean {
+  return item.skip === undefined || item.routedOnly === true
+}
+
 export function skipReasonText(skip: ExperimentSkipDto): string {
   const reason = copy.skipReasons[skip.reason] ?? skip.reason
   if (skip.violations.length === 0) {

@@ -724,6 +724,23 @@ describe('GPU 운영 조건 실험', () => {
     ])
   })
 
+  it('GPU 대안을 선택한 업무가 없으면 가동률을 높여도 영향을 기록하지 않는다', () => {
+    // Arrange: GPU 대안을 선택한 유일한 업무(secure)도 API 대안을 선택한다.
+    const input = baseInput({
+      selection: { ...baseInput().selection, secure: 'open-balanced' },
+    })
+
+    // Act
+    const scope = scopeOf(input, {
+      kind: 'gpu_operations',
+      utilization: { target: d('0.9'), base: d('0.75') },
+    })
+
+    // Assert
+    expect(scope?.applied).toEqual([])
+    expect(scope?.impacts).toEqual([])
+  })
+
   it.each<[string, Experiment]>([
     ['utilization', { kind: 'gpu_operations', utilization: { target: d('0'), base: d('0.75') } }],
     ['utilization', { kind: 'gpu_operations', utilization: { target: d('1.1'), base: d('0.75') } }],
@@ -781,6 +798,33 @@ describe('experimentApplicability', () => {
       { workloadId: 'chat', skip: { reason: 'INTERACTIVE_WORKLOAD' } },
       { workloadId: 'secure', skip: { reason: 'GPU_OPTION' } },
     ])
+  })
+
+  it('모델 구성 실험을 함께 지정하면 원래 요청에는 적용할 수 없고 나눈 요청에만 적용할 수 있는 업무를 표시한다', () => {
+    // Arrange: agent는 캐시 단가가 없는 open-balanced를 선택하고, 요청의 70%를 캐시 단가가 있는 closed-basic으로 나눈다.
+    const routing = {
+      kind: 'model_routing' as const,
+      workloadIds: ['agent', 'secure'],
+      topShare: d('0.3'),
+      routedOptionId: 'closed-basic',
+    }
+
+    // Act
+    const caching = experimentApplicability(baseInput(), { kind: 'prompt_caching' }, routing)
+    const batch = experimentApplicability(baseInput(), { kind: 'batch_processing' }, routing)
+
+    // Assert: secure는 데이터 조건 때문에 나누지 않는다. agent의 나눈 요청은 응답 속도 목표가 있어 배치 처리를 적용하지 않는다.
+    expect(caching).toEqual([
+      { workloadId: 'coding' },
+      { workloadId: 'reports' },
+      { workloadId: 'agent', skip: { reason: 'NO_CACHE_PRICING' }, routedOnly: true },
+      { workloadId: 'chat', skip: { reason: 'SEAT_OPTION' } },
+      { workloadId: 'secure', skip: { reason: 'GPU_OPTION' } },
+    ])
+    expect(batch.find(({ workloadId }) => workloadId === 'agent')).toEqual({
+      workloadId: 'agent',
+      skip: { reason: 'RESPONSE_TARGET' },
+    })
   })
 
   it('모델 구성 실험은 하위 대안을 기준으로 적용 가능 여부를 판단하고, 하위 대안이 규칙에 맞지 않으면 거부한다', () => {

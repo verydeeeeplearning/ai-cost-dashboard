@@ -11,7 +11,7 @@ import {
   withExperimentValue,
   withExperimentWorkload,
 } from '@/presentation/view-models/experiment-edits'
-import { impactText } from '@/presentation/view-models/experiment-text'
+import { impactText, selectable } from '@/presentation/view-models/experiment-text'
 import { periodSpanLabel } from '@/presentation/view-models/format'
 import { withDisplaySettings } from '@/presentation/view-models/scenario-edits'
 import { ExperimentCard } from './experiment-card'
@@ -47,11 +47,9 @@ interface Outcome {
   readonly error?: ApplicationErrorDto
 }
 
-/** 실험을 처음 켤 때 고르는 업무다. 적용할 수 없는 사유가 없는 업무다. */
+/** 실험을 처음 켤 때 고르는 업무다. 원래 요청이나 모델 구성 실험으로 나눈 요청에 적용할 수 있는 업무다. */
 function applicableWorkloadIds(result: ExperimentResultDto): string[] {
-  return result.applicability
-    .filter(({ skip }) => skip === undefined)
-    .map((item) => item.workloadId)
+  return result.applicability.filter(selectable).map((item) => item.workloadId)
 }
 
 /**

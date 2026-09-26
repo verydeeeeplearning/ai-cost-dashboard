@@ -81,7 +81,13 @@ export interface ExperimentOutcomeDto extends ExperimentTotalsDto {
 /** 업무 하나에 실험을 적용할 수 있는지다. 실험 범위와 입력 값과 관계없이 판단한다. */
 export interface ExperimentApplicabilityDto {
   readonly workloadId: string
+  /** 원래 요청에 적용할 수 없는 사유다. */
   readonly skip?: ExperimentSkipDto
+  /**
+   * 원래 요청에는 적용할 수 없지만 모델 구성 실험으로 나눈 요청에는 적용할 수 있으면 true다. 화면은 이 업무를 고를 수
+   * 있게 하고, 결합 결과에서 나눈 요청에만 적용한다.
+   */
+  readonly routedOnly?: true
 }
 
 export interface ExperimentResultDto {

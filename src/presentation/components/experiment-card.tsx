@@ -21,6 +21,7 @@ import {
   impactText,
   missingText,
   rateText,
+  selectable,
   skipReasonText,
 } from '@/presentation/view-models/experiment-text'
 import {
@@ -146,7 +147,7 @@ function CardBody({
   const fieldPaths = new Set(fields.map(({ field }) => `${settingsPath}.${field}`))
   const scoped = settings !== undefined && 'workloadIds' in settings
   const cardIssues = result.issues.filter((issue) => !fieldPaths.has(issue.path))
-  const applicable = result.applicability.filter(({ skip }) => skip === undefined)
+  const applicable = result.applicability.filter(selectable)
   const sourceRef = (ref: string | undefined) => (ref === undefined ? '' : copy.sourceRef(ref))
 
   const noteOf = (field: string): string | undefined => {
@@ -290,24 +291,37 @@ function CardBody({
         <fieldset className={styles.scope}>
           <legend className={styles.legend}>{copy.fields.workloadIds}</legend>
           <ul className={styles.workloads}>
-            {result.applicability.map(({ workloadId, skip }) => {
+            {result.applicability.map((item) => {
+              const { workloadId, skip } = item
               const checked = settings.workloadIds.includes(workloadId)
               const reasonId = `${baseId}-${workloadId}-reason`
+              // 적용할 수 없는 업무는 고를 수 없게 한다. disabled 대신 aria-disabled를 사용하므로, 이미 고른 업무를
+              // 해제해도 초점이 확인란에 남는다.
+              const blocked = !selectable(item) && !checked
               return (
                 <li key={workloadId} className={styles.workload}>
-                  <label className={styles.check} data-skipped={skip !== undefined}>
+                  <label
+                    className={styles.check}
+                    data-skipped={skip !== undefined && item.routedOnly !== true}
+                  >
                     <input
                       type="checkbox"
                       checked={checked}
-                      disabled={skip !== undefined && !checked}
+                      aria-disabled={blocked ? true : undefined}
                       aria-describedby={skip === undefined ? undefined : reasonId}
-                      onChange={(event) => onWorkloadChange(workloadId, event.target.checked)}
+                      onChange={(event) => {
+                        if (!blocked) {
+                          onWorkloadChange(workloadId, event.target.checked)
+                        }
+                      }}
                     />
                     <span>{workloadName(workloadId)}</span>
                   </label>
                   {skip === undefined ? null : (
                     <span id={reasonId} className={styles.reason}>
-                      {skipReasonText(skip)}
+                      {item.routedOnly === true
+                        ? copy.routedOnly(skipReasonText(skip))
+                        : skipReasonText(skip)}
                     </span>
                   )}
                 </li>

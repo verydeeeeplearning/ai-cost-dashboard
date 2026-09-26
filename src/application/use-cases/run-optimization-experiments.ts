@@ -24,7 +24,6 @@ import {
 import {
   evaluateMixInput,
   mixInputOf,
-  workloadCumulative,
   type MixEvaluation,
 } from '@/application/scenario/mix-evaluation'
 import {
@@ -42,11 +41,12 @@ import {
   type ExperimentImpact,
   type ExperimentKind,
   type ExperimentScope,
+  type ModelRoutingExperiment,
   type SkipDetail,
 } from '@/domain/services/experiment'
-import type { MixInput } from '@/domain/services/mix'
-import { EXPERIMENT_IMPACT_CODES } from '@/domain/shared/reason-codes'
-import { sumCosts, type CostValue } from '@/domain/value-objects/cost-value'
+import type { MixInput, MixPeriodResult, MixResult, MixWorkloadCost } from '@/domain/services/mix'
+import { EXPERIMENT_IMPACT_CODES, REASON_CODES } from '@/domain/shared/reason-codes'
+import { sumCosts, unknownCost, type CostValue } from '@/domain/value-objects/cost-value'
 import type { Decimal } from '@/domain/value-objects/decimal'
 
 /**
@@ -86,11 +86,15 @@ function buildExperimentsView(
     ready.map((experiment) => [experiment.kind, trialOf(baseInput, [experiment])]),
   )
   const combined = ready.length === 0 ? undefined : trialOf(baseInput, ready)
+  // 결합 결과는 모델 구성 실험으로 나눈 요청에도 다른 실험을 적용하므로, 적용 가능 여부도 나눈 요청을 함께 판단한다.
+  const routing = ready.find(
+    (experiment): experiment is ModelRoutingExperiment => experiment.kind === 'model_routing',
+  )
   return deepFreeze({
     record,
     base: totalsOf(base, display),
     experiments: assessments.map((assessment) =>
-      resultOf(assessment, baseInput, base, trials.get(assessment.kind), display),
+      resultOf(assessment, baseInput, base, trials.get(assessment.kind), display, routing),
     ),
     ...(combined === undefined
       ? {}
@@ -114,16 +118,18 @@ function resultOf(
   base: MixEvaluation,
   trial: Trial | undefined,
   display: MoneyDisplay,
+  routing: ModelRoutingExperiment | undefined,
 ): ExperimentResultDto {
   return {
     kind: assessment.kind,
     status: assessment.status,
     missing: assessment.missing,
     issues: assessment.issues,
-    applicability: experimentApplicability(baseInput, assessment.target).map(
-      ({ workloadId, skip }) => ({
+    applicability: experimentApplicability(baseInput, assessment.target, routing).map(
+      ({ workloadId, skip, routedOnly }) => ({
         workloadId,
         ...(skip === undefined ? {} : { skip: skipDto(skip) }),
+        ...(routedOnly === undefined ? {} : { routedOnly }),
       }),
     ),
     ...(trial === undefined ? {} : { outcome: outcomeOf(trial, base, display) }),
@@ -180,9 +186,12 @@ function workloadOf(
   combined: Trial | undefined,
   display: MoneyDisplay,
 ): ExperimentWorkloadDto {
-  const baseCost = workloadCumulative(base.result, workloadId)
+  const baseCost = workloadTotal(base.result, [workloadId])
   const costOf = (trial: Trial) => {
-    const cumulative = workloadTotal(trial, workloadId)
+    const routedIds = Object.entries(trial.application.origins)
+      .filter(([, origin]) => origin === workloadId)
+      .map(([routedId]) => routedId)
+    const cumulative = workloadTotal(trial.evaluation.result, [workloadId, ...routedIds])
     return {
       cumulative: display.cost(cumulative),
       difference: display.cost(compareWithBaseline(cumulative, baseCost).difference),
@@ -196,14 +205,38 @@ function workloadOf(
   }
 }
 
-/** 업무 하나에 배분된 누적 금액이다. 모델 구성 실험으로 나눈 요청의 금액을 원래 업무에 합산한다. */
-function workloadTotal(trial: Trial, workloadId: string): CostValue {
-  const routedIds = Object.entries(trial.application.origins)
-    .filter(([, origin]) => origin === workloadId)
-    .map(([routedId]) => routedId)
+/**
+ * 업무 하나의 누적 금액이다. 모델 구성 실험으로 나눈 요청의 금액은 원래 업무에 합산하므로 workloadIds에 원래 업무와
+ * 나눈 요청을 함께 전달한다. 기준 열과 실험 열에 같은 규칙을 적용해야 차이가 맞는다.
+ */
+function workloadTotal(result: MixResult, workloadIds: readonly string[]): CostValue {
   return sumCosts(
-    [workloadId, ...routedIds].map((id) => workloadCumulative(trial.evaluation.result, id)),
+    result.periods.flatMap((period) =>
+      period.workloads
+        .filter((entry) => workloadIds.includes(entry.workloadId))
+        .map((entry) => attributedCost(period, entry)),
+    ),
   )
+}
+
+/**
+ * 토큰이 없는 업무의 금액이다. 상위 모델 비중이 0이면 원래 업무의 토큰이 0이 되어, 계산 엔진은 원래 대안의 공유
+ * 비용(고정비)을 토큰 비중으로 배분하지 않고 적용 불가로 둔다. 반면 그 비용은 대안 합계에 남으므로, 업무 금액에서
+ * 빼면 업무별 차이의 합이 전체 차이와 달라진다. 따라서 그 업무가 대안을 선택한 유일한 업무이면 대안 비용 전체를
+ * 업무 금액으로 사용하고, 여러 업무가 함께 선택했으면 배분할 기준이 없으므로 미산정으로 둔다.
+ */
+function attributedCost(period: MixPeriodResult, entry: MixWorkloadCost): CostValue {
+  const option = period.options.find(({ optionId }) => optionId === entry.optionId)
+  if (
+    option === undefined ||
+    entry.cost.status !== 'not_applicable' ||
+    option.sharedCost.status === 'not_applicable'
+  ) {
+    return entry.cost
+  }
+  return option.workloadIds.length === 1
+    ? option.cost
+    : unknownCost(REASON_CODES.zeroAllocationWeight, [])
 }
 
 function scopeDto(

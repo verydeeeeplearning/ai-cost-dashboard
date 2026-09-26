@@ -207,6 +207,115 @@ describe('RunOptimizationExperiments', () => {
     })
   })
 
+  describe('상위 모델 비중이 0인 모델 구성 실험', () => {
+    // gpu-rental에 월 $1,000의 인력비를 둔다. 요청을 모두 나누면 원래 업무의 토큰이 0이 되어 고정비를 토큰 비중으로
+    // 배분할 수 없다.
+    const release = (): ScopedRelease => {
+      const base = syntheticRelease()
+      return {
+        ...base,
+        options: base.options.map((option) =>
+          option.id === 'gpu-rental'
+            ? {
+                ...option,
+                recurringCosts: [
+                  {
+                    component: 'personnel' as const,
+                    basis: 'per_month' as const,
+                    amount: d('1000'),
+                    sourceRef: 'Ops!P2',
+                  },
+                ],
+              }
+            : option,
+        ),
+      }
+    }
+    const routeAll = (workloadIds: readonly string[]): ExperimentSettingsInput => ({
+      modelRouting: { enabled: true, workloadIds, topShare: '0', routedOptionId: 'api-basic' },
+    })
+    const run = async (scenario: ScenarioInput) => {
+      const result = await new RunOptimizationExperiments(dependencies(release())).execute(scenario)
+      if (!result.ok) throw new Error(JSON.stringify(result.error))
+      return result.value
+    }
+
+    it('원래 대안을 선택한 유일한 업무이면 원래 대안의 고정비를 원래 업무의 금액에 합산한다', async () => {
+      // Act
+      const view = await run({ ...syntheticScenario(), experiments: routeAll(['analysis']) })
+
+      // Assert
+      // analysis의 요청은 모두 api-basic으로 처리한다. 1년차 월 $60 × 12, 2년차 월 $120 × 12로 $2,160이고,
+      // GPU를 쓰지 않아도 gpu-rental의 인력비 $1,000 × 24개월 = $24,000이 남는다.
+      const analysis = view.workloads.find(({ workloadId }) => workloadId === 'analysis')
+      expect(analysis?.base).toEqual(usd('41520'))
+      expect(analysis?.experiments).toEqual([
+        { kind: 'model_routing', cumulative: usd('26160'), difference: usd('-15360') },
+      ])
+      expect(experimentOf(view, 'model_routing').outcome?.difference).toEqual(usd('-15360'))
+    })
+
+    it('원래 대안을 선택한 업무가 모두 요청을 나눠 고정비를 배분할 수 없으면 업무 금액을 미산정으로 둔다', async () => {
+      // Arrange: chat도 gpu-rental을 선택한다.
+      const scenario = {
+        ...syntheticScenario(),
+        selection: { ...syntheticScenario().selection, chat: 'gpu-rental' },
+        experiments: routeAll(['chat', 'analysis']),
+      }
+
+      // Act
+      const view = await run(scenario)
+
+      // Assert
+      for (const workloadId of ['chat', 'analysis']) {
+        const row = view.workloads.find((item) => item.workloadId === workloadId)
+        expect(row?.experiments[0]?.cumulative).toMatchObject({
+          status: 'unknown',
+          reasonCode: 'ZERO_ALLOCATION_WEIGHT',
+        })
+        expect(row?.experiments[0]?.difference).toMatchObject({ status: 'unknown' })
+      }
+    })
+  })
+
+  it('모델 구성 실험을 계산할 수 있으면 나눈 요청에만 캐시 사용을 적용할 수 있는 업무를 표시한다', async () => {
+    // Arrange: analysis는 캐시 단가가 없는 api-balanced를 선택하고, 요청의 70%를 캐시 단가가 있는 api-basic으로
+    // 나눈다.
+    const scenario = {
+      ...syntheticScenario(),
+      selection: { ...syntheticScenario().selection, analysis: 'api-balanced' },
+    }
+    const routing: ExperimentSettingsInput = {
+      modelRouting: {
+        enabled: true,
+        workloadIds: ['analysis'],
+        topShare: '0.3',
+        routedOptionId: 'api-basic',
+      },
+    }
+
+    // Act
+    const [routed, direct] = await Promise.all([
+      viewOf(routing, scenario),
+      viewOf(undefined, scenario),
+    ])
+
+    // Assert
+    const analysisOf = (view: ExperimentsViewDto) =>
+      experimentOf(view, 'prompt_caching').applicability.find(
+        ({ workloadId }) => workloadId === 'analysis',
+      )
+    expect(analysisOf(routed)).toEqual({
+      workloadId: 'analysis',
+      skip: { reason: 'NO_CACHE_PRICING', violations: [] },
+      routedOnly: true,
+    })
+    expect(analysisOf(direct)).toEqual({
+      workloadId: 'analysis',
+      skip: { reason: 'NO_CACHE_PRICING', violations: [] },
+    })
+  })
+
   it('결합 결과에서는 모델 구성 실험으로 나눈 요청에도 다음 실험을 적용하고, 나눈 요청을 표시한다', async () => {
     // Act
     const view = await viewOf({

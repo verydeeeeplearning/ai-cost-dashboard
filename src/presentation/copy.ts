@@ -1041,6 +1041,7 @@ export const COPY = {
     missing: (labels: string) => `입력할 값: ${labels}`,
     outcome: (difference: string, rate: string) => `기준 대비 ${difference}(${rate})`,
     scope: (applied: string, skipped: string) => `적용 업무 ${applied}개 · 제외 업무 ${skipped}개`,
+    routedOnly: (reason: string) => `나눈 요청에만 적용(원래 요청: ${reason})`,
     skipReasons: {
       SEAT_OPTION: '좌석형 대안 선택',
       GPU_OPTION: 'GPU 대안 선택',

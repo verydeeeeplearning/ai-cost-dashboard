@@ -188,8 +188,14 @@
   color: var(--muted);
 }
 
-.check:has(input:disabled) {
-  cursor: default;
+/* 고를 수 없는 업무다. 초점을 유지하도록 disabled 대신 aria-disabled를 사용하므로 모양을 따로 정한다. */
+.check:has(input[aria-disabled='true']) {
+  cursor: not-allowed;
+}
+
+.check input[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .reason {
