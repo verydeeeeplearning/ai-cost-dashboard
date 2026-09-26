@@ -1,0 +1,435 @@
+# Implementation Plan: 2차 개발 2A 넓은 화면 대시보드 개편과 계산 기능 확장
+
+**Status**: In Progress
+**Started**: 2026-09-26
+**Last Updated**: 2026-09-26
+
+**CRITICAL INSTRUCTIONS**: 각 단계를 마친 뒤 아래 순서를 지킨다.
+1. 완료한 작업의 체크박스를 표시한다.
+2. 품질 기준 검증 명령을 모두 실행한다.
+3. 모든 품질 기준 항목의 통과를 확인한다.
+4. 화면을 변경한 단계는 3개 해상도의 캡처를 검토하고 결과를 기록한다.
+5. 'Last Updated' 날짜를 갱신한다.
+6. Notes & Learnings 절에 확인한 사항을 기록한다.
+7. 위 항목을 모두 마친 뒤 다음 단계로 진행한다.
+
+품질 기준을 생략하거나, 실패한 검사가 남은 상태로 다음 단계를 진행하지 않는다.
+
+## Overview
+
+### Feature Description
+
+1차 버전의 화면 3개를 넓은 화면(1920×1080) 기준의 대시보드 구도로 재구성하고, 외부 서비스 없이 구현할 수 있는 초기 기획 기능을 모두 추가한다. 1차 버전은 모든 화면을 폭 1,280px 안에 고정해서, 1920px 화면에서는 좌우 640px, 2560px 화면에서는 절반 가까이가 빈 여백이었다. 또한 요약 화면의 카드 높이 차이로 약 500px의 빈 공간이 생겼고, 조합 화면은 대안 9개 열을 약 950px에 배치해 열 제목과 모델 이름이 잘렸다. 따라서 2A는 공통 틀, 요약, 조합, 전환 지점 화면을 먼저 재구성하고, 이어서 계산 기능과 새 화면을 추가한다. 전체 로드맵은 [PLAN_phase2-roadmap.md](PLAN_phase2-roadmap.md)에 있다.
+
+### Success Criteria
+
+- [ ] 1920×1080, 2560×1440, 1440×900에서 가로 넘침이 0px이고, 본문 폭이 '화면 폭 − 이동 막대 폭 − 좌우 여백'과 같다.
+- [ ] 요약 화면은 1920×1080 첫 화면에서 스크롤 없이 핵심 지표와 결론 문장을 보여준다.
+- [ ] 요약 화면의 같은 행 카드는 높이가 같고, 행 사이에 200px 이상의 빈 영역이 없다.
+- [ ] 조합 화면은 1920×1080에서 열 제목이 2줄 이하이고, 칸의 모델 이름이 생략 부호 없이 표시되며, 합계 패널이 첫 화면에 보인다.
+- [ ] 업무별 응답 속도 목표를 설정하면, 목표를 충족하지 못하는 대안은 사유와 함께 비교에서 제외되고, 확인할 수 없는 대안은 '확인 필요'로 표시된다.
+- [ ] 원화 금액의 근거에는 환율 값, 환율 기준일, 원본 위치가 표시된다.
+- [ ] 최적화 실험을 결합하면 전체를 다시 계산하고, 개별 절감액의 합과 결합 결과가 다르면 차이를 표시한다.
+- [ ] 시나리오를 이름을 붙여 저장하고, 새로 고친 뒤 목록에서 불러올 수 있다.
+- [ ] 인쇄용 보고서와 JSON 내보내기의 금액은 화면과 같은 계산 실행 ID를 가진다.
+- [ ] 1차 성공 기준 8개(미산정 0 표시 금지, 선택 조합만 합산, 같은 비교 조건, 결론 표시 조건, 금액 근거, 공유 링크 복원, 추정 처리량 경고, 키보드 조작)가 계속 충족된다.
+
+### Scope
+
+**포함**: 대시보드 공통 틀(상단 문맥 막대, 왼쪽 이동 막대, 12열 격자), 화면 캡처 점검 도구, 요약·조합·전환 지점 화면 재구성, 사용자 1인당 월 비용과 요청 1건당 비용, 예산 입력과 예산 대비 차이, 우위 대안만 표시, 운영 준비 조건, 수요 가정의 공개와 수정, 업무별 응답 속도 조건과 처리량 곡선, 업무 단위 견적(세부 업무 8개), 좌석형 구독 대안, 원화 환산(수동 환율 기록), 최적화 실험(캐시, 배치, 컨텍스트 길이, 상위 모델 비중, GPU 가동률과 약정), 시나리오 저장(브라우저 저장소), 모델·가격 목록과 공급 채널별 단가 비교, 인쇄용 보고서, JSON 내보내기.
+
+**다른 계획에서 구현**: DB 저장, 로그인과 조직 권한, 감사 기록, 서버 저장 시나리오와 개정 이력, 예산 기준안 승인은 계획 2B에서 구현한다. 가격 검토와 발행, 가격 자동 수집, InferenceX API 연동, 환율 자동 수집, 실제 청구 데이터 연동은 계획 2C에서 구현한다.
+
+**제외**: 2차 개발에서 제외하는 항목은 없다.
+
+**화면 기준**: 1920×1080을 기준으로 설계하고 2560×1440과 1440×900에서 확인한다. 모바일은 가로 넘침이 없는 수준만 유지한다.
+
+## Architecture Decisions (Clean Architecture)
+
+### Layer Mapping for This Feature
+
+| Layer | Components | Responsibility |
+|-------|-----------|---------------|
+| Domain | 단위 비용(`unit-cost`), 예산 비교(`budget-comparison`), 우위 판정(`dominance`), 응답 속도 목표(`response-target`), 처리량 곡선(`throughput-curve`), 좌석형 구독 비용(`seat-cost`), 통화 환산(`currency-conversion`), 최적화 실험(`experiment`) 서비스와 값 객체. 배포 방식 엔터티의 운영 준비 조건, 좌석형 종류, 캐시·배치 단가 | 순수 계산과 정책. 외부 패키지, 입출력, 현재 시각에 의존하지 않는다 |
+| Application | `ComposeDecisionSummary`, `BuildDeploymentMix`, `AnalyzeCrossover` 확장, `RunOptimizationExperiments`, `SaveScenario`, `ListScenarios`, `LoadScenario`, `DeleteScenario`, `ListModelCatalog`, `BuildReport`, `ExportResultJson` 유스케이스. 시나리오 입력 버전 이전. 경계 DTO | 흐름 조정과 경계 데이터 변환. 포트 인터페이스에만 의존한다 |
+| Infrastructure | 기준정보 JSON 스키마 확장(업무 묶음, 좌석형 대안, 환율 기록, 운영 준비 조건, 캐시·배치 단가, 모델 목록, 별칭 사전), 공유 링크와 브라우저 저장소 스키마 버전 이전, JSON 내보내기 어댑터 | 외부 형식과 저장 방식을 처리한다 |
+| Presentation | 앱 공통 틀(`app-shell`, `context-bar`, `nav-rail`), 시나리오 공유 저장소(`scenario-store`), 화면 컴포넌트(요약, 조합, 전환 지점, 최적화 실험, 모델·가격 목록, 보고서), SVG 차트(기간별 비용, 가정별 영향, 실험 효과), 뷰 모델 | 입력 수집과 출력 형식 변환만 담당한다 |
+
+### Key Decisions
+
+| Decision | Rationale | Trade-offs |
+|----------|-----------|------------|
+| 앱 공통 틀(상단 문맥 막대, 왼쪽 이동 막대, 12열 격자)을 루트 레이아웃에 두고, 본문 최대 폭 제한(1,320px)을 없앤다 | 넓은 화면의 빈 여백을 없애고, 시나리오, 가격 버전, 단가 조건, 통화를 한 위치에서 보여준다 | 긴 문장은 컴포넌트에서 읽기 폭을 따로 제한해야 한다 |
+| 시나리오 상태를 레이아웃 수준의 공유 저장소(React context)로 옮기고 주소와 동기화한다 | 화면을 옮겨도 입력과 계산 결과를 유지하고, 문맥 막대가 현재 시나리오를 표시할 수 있다 | 저장소는 서비스 함수를 속성으로 받아 Presentation 계층의 단위 테스트를 유지한다 |
+| 화면 점검은 캡처 스크립트(`pnpm screens`)와 배치 규칙 E2E 테스트로 수행한다 | 빈 공간, 겹침, 잘림 같은 구도 문제를 단계마다 확인한다 | 캡처 검토는 사람이 판단하므로 검토 결과를 Notes에 기록한다 |
+| 차트는 계속 SVG로 직접 구현한다 | 1차 결정을 유지하고, 미산정 표기와 접근성을 직접 통제한다 | 차트 라이브러리보다 구현량이 많다 |
+| 공유 링크와 저장 시나리오의 스키마 버전을 올리고, 이전 버전은 변환 함수로 읽는다 | 이미 공유한 링크가 계속 동작해야 한다 | 버전 변환 함수와 고정 테스트 데이터를 유지해야 한다 |
+| 응답 속도 조건은 업무 표현(응답 1건의 출력 토큰 수, 완료 시간)으로 입력받고, 근거 보기에서 사용자당 초당 토큰으로 함께 표시한다 | 개선안 보고서의 결정 사항(업무 조건 표현과 기술 단위 병기)을 따른다 | 변환 규칙을 화면에 설명해야 한다 |
+| GPU 처리량은 측정점 곡선(응답 속도 → GPU당 처리량)으로 저장하고, 측정 범위 밖은 산정하지 않는다 | 외삽으로 만든 값을 측정값처럼 사용하지 않는다 | 곡선이 없는 대안은 '확인 필요'로 남는다. 2C에서 InferenceX 곡선을 연동한다 |
+| 좌석형 구독은 새 배포 방식 종류(`seat`)로 추가하고 좌석 비용만 산정한다 | 토큰 과금과 좌석 과금을 섞지 않는다 | 사용량 한도를 넘는 추가 비용은 산정하지 않고, 포함 범위와 경고로 표시한다 |
+| 금액은 기준정보 통화(USD)로 계산하고, 표시 통화 환산은 마지막 단계에서 환율 기록과 함께 근거에 남긴다 | 반올림 오차 누적을 막고 환율 근거를 추적한다 | 환율 기록이 바뀌면 원화 금액도 달라진다 |
+| 최적화 실험은 기준 시나리오의 복사본을 계산 엔진으로 다시 계산하고, 개별 절감액을 더하지 않는다 | DESIGN.md와 모듈 설계서의 실험 규칙을 따른다 | 실험 수만큼 계산 시간이 늘어난다 |
+| 시나리오 저장은 기존 `ScenarioRepository` 포트와 브라우저 저장소 어댑터를 사용한다 | 계획 2B에서 Postgres 어댑터로 교체할 때 유스케이스를 바꾸지 않는다 | 2B 전에는 다른 기기와 공유되지 않는다 |
+| 모델 이름은 명시한 별칭 사전으로만 연결하고, 비슷한 이름을 자동으로 병합하지 않는다 | 웹 구성안의 주의사항(Qwen3.6, Sarvam-105B 불일치)을 따른다 | 별칭 사전을 관리해야 한다 |
+
+## Dependencies
+
+### Required Before Starting
+
+- [x] 2차 범위, 순서, 공개 범위, InferenceX 이용 방식 승인 (2026-09-26)
+- [x] 1차 버전 main 반영과 Vercel 배포 (커밋 0679dd2)
+- [x] 작업 브랜치 `feat/phase2a-wide-dashboard` 생성
+
+### External Dependencies
+
+새 런타임 의존성은 추가하지 않는다. 캡처 스크립트는 설치된 `@playwright/test` 1.63.0을 사용한다. 새 의존성이 필요하면 추가 전에 사유를 Notes에 기록한다.
+
+## Test Strategy
+
+**TDD Principle**: 테스트를 먼저 작성하고 실패를 확인한 뒤 구현한다.
+
+| Test Type | Coverage Target | Purpose |
+|-----------|-----------------|---------|
+| Unit (Domain) | 90% 이상 | 새 계산 서비스, 값 객체, 정책 |
+| Unit (Application) | 90% 이상 | 유스케이스 흐름, 입력 검증, 스키마 버전 이전. 포트는 모의 객체로 대체한다 |
+| Integration (Infrastructure) | 80% 이상 | 기준정보 스키마 확장, 저장소와 공유 링크 버전 이전, JSON 내보내기 |
+| Component (Presentation) | 70% 이상 | 공통 틀, 핵심 지표, 차트, 조합 표, 실험 화면, 목록 화면 |
+| E2E | 핵심 흐름과 배치 규칙 | 1차 흐름 14개 유지, 3개 해상도 배치 규칙, 새 화면 흐름 |
+
+**배치 규칙 테스트**: `test/e2e/layout.spec.ts`는 3개 해상도에서 가로 넘침, 본문 폭, 같은 행 카드의 높이 차이, 조합 표 열 제목 줄 수, 모델 이름 생략 여부를 측정한다. 측정은 `getBoundingClientRect`와 `scrollWidth`로 수행하며 픽셀 비교 스크린숏 테스트는 사용하지 않는다.
+
+**캡처 검토**: `pnpm screens`는 실행 중인 서버의 화면을 3개 해상도로 캡처해 `test-results/screens/`에 저장한다. 화면을 변경한 단계는 캡처를 직접 검토하고 결과를 Notes에 기록한다.
+
+### Quality Gate Commands
+
+```bash
+pnpm typecheck        # tsc --noEmit
+pnpm lint             # eslint
+pnpm format:check     # prettier --check
+pnpm lint:arch        # dependency-cruiser 계층 규칙
+pnpm test:coverage    # vitest + v8 커버리지
+pnpm build            # next build
+pnpm test:e2e         # playwright (배치 규칙 포함)
+pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
+```
+
+## Implementation Phases
+
+### Phase 1: 대시보드 공통 틀과 화면 캡처 점검 도구
+
+**Goal**: 전체 폭을 사용하는 앱 틀과 시나리오 공유 저장소, 캡처 점검 도구를 구성한다. 기존 화면 3개는 새 틀 안에서 그대로 동작한다.
+**Status**: Pending
+
+#### RED: Write Failing Tests First
+- [ ] Test 1.1: 시나리오 공유 저장소
+  - File(s): `test/unit/presentation/state/scenario-store.test.tsx`
+  - Scenarios: 주소의 시나리오를 한 번 복원한다. 입력을 바꾸면 주소에 기록한다. 화면을 옮겨도 같은 시나리오를 유지한다. 손상된 주소 상태는 기본값으로 바꾸지 않고 오류 상태로 알린다.
+- [ ] Test 1.2: 상단 문맥 막대
+  - File(s): `test/unit/presentation/components/context-bar.test.tsx`
+  - Scenarios: 기준정보 버전, 가격 기준, 단가 조건, 통화, 계산 실행 ID를 표시한다. 공유와 내보내기 동작을 호출한다. 시나리오를 불러오는 중이면 자리 표시만 보여준다.
+- [ ] Test 1.3: 왼쪽 이동 막대
+  - File(s): `test/unit/presentation/components/nav-rail.test.tsx`
+  - Scenarios: 현재 화면을 `aria-current`로 표시하고, 이동 링크에 시나리오 상태를 붙인다.
+- [ ] Test 1.4: 넓은 화면 배치 규칙
+  - File(s): `test/e2e/layout.spec.ts`
+  - Scenarios: 1920×1080, 2560×1440, 1440×900에서 화면 3개의 가로 넘침이 0px이고, 본문 폭이 '화면 폭 − 이동 막대 폭 − 좌우 여백'과 같으며, 문맥 막대와 이동 막대가 보인다.
+  - Expected: 현재 본문은 최대 1,320px이므로 실패한다.
+
+#### GREEN: Implement to Make Tests Pass
+- [ ] Task 1.5: 공통 틀 컴포넌트와 격자 토큰
+  - File(s): `src/presentation/components/app-shell.tsx`, `context-bar.tsx`, `nav-rail.tsx`, `src/presentation/styles/tokens.css`(격자 간격, 이동 막대 폭, 경계 해상도), `src/app/layout.tsx`, `src/app/layout.module.css`
+- [ ] Task 1.6: 시나리오 공유 저장소와 연결
+  - File(s): `src/presentation/state/scenario-store.tsx`, `src/app/scenario-store-client.tsx`, 기존 `use-initial-scenario.ts` 대체, 화면 3개의 시나리오 조회 경로 변경
+- [ ] Task 1.7: 화면 제목 막대
+  - File(s): `src/presentation/components/page-header.tsx`: 제목 한 줄과 도움말 버튼으로 바꾸고, 설명은 도움말에서 연다.
+- [ ] Task 1.8: 캡처 스크립트
+  - File(s): `scripts/capture-screens.mjs`, `package.json`의 `screens` 스크립트
+
+#### REFACTOR: Clean Up Code
+- [ ] Task 1.9: 화면별 중복 상단 요소(기록 줄, 공유·내보내기 버튼)를 문맥 막대로 옮기고 중복 코드를 제거한다.
+
+#### Quality Gate
+- [ ] TDD compliance verified
+- [ ] Build passes
+- [ ] All tests pass (E2E 포함)
+- [ ] Linting and formatting clean
+- [ ] Clean Architecture: dependency rule respected (`pnpm lint:arch`)
+- [ ] 3개 해상도 캡처 검토: 빈 여백, 겹침, 잘림 없음
+- [ ] 1차 성공 기준 유지
+
+### Phase 2: 요약 화면 재구성, 단위 비용, 예산
+
+**Goal**: 요약 화면을 핵심 지표 → 결론과 비교 조건 → 차트 순서로 재구성하고, 사용자 1인당 월 비용, 요청 1건당 비용, 예산 대비 차이를 추가한다.
+**Status**: Pending
+
+#### RED: Write Failing Tests First
+- [ ] Test 2.1: 단위 비용
+  - File(s): `test/unit/domain/services/unit-cost.test.ts`
+  - Scenarios: 사용자 1인당 월 비용(기간 비용 ÷ 사용자 수 ÷ 개월 수), 요청 1건당 비용(기간 비용 ÷ 요청 수). 사용자 0명과 요청 0건은 적용 불가다. 총비용이 미산정이면 단위 비용도 미산정이다.
+- [ ] Test 2.2: 예산 비교
+  - File(s): `test/unit/domain/services/budget-comparison.test.ts`
+  - Scenarios: 예산 대비 차이와 비율, 예산 0이면 비율 적용 불가, 전망이 미산정이면 차이도 미산정, 통화가 다르면 거부한다.
+- [ ] Test 2.3: 예산 입력과 요약 유스케이스
+  - File(s): `test/unit/application/scenario/scenario-validation.test.ts`, `test/unit/application/use-cases/compose-decision-summary.test.ts`, `test/integration/infrastructure/url-share-state-codec.test.ts`
+  - Scenarios: 예산 입력(총액 또는 기간별) 검증, 핵심 지표 5개(필요 예산, 기준안 대비 절감액, 1인당 월 비용, 요청 1건당 비용, 예산 대비 차이), 예산이 없으면 예산 지표를 생략한다. 스키마 버전 1 공유 링크를 버전 2로 변환해 복원한다.
+- [ ] Test 2.4: 요약 화면 컴포넌트
+  - File(s): `test/unit/presentation/components/kpi-strip.test.tsx`, `period-cost-chart.test.tsx`, `sensitivity-chart.test.tsx`, `decision-summary-screen.test.tsx`
+  - Scenarios: 미산정 지표를 0으로 표시하지 않는다. 기간별 비용 막대는 선택 대안별로 쌓고 표 보기와 같은 값을 쓴다. 가정별 영향 차트는 변화 폭이 큰 순서로 정렬한다. 지표와 막대마다 근거 보기를 연다.
+- [ ] Test 2.5: 요약 화면 배치
+  - File(s): `test/e2e/layout.spec.ts`
+  - Scenarios: 1920×1080 첫 화면에 핵심 지표와 결론 문장이 보인다. 같은 행 카드의 높이 차이가 0px이다.
+
+#### GREEN: Implement to Make Tests Pass
+- [ ] Task 2.6: 단위 비용과 예산 비교 서비스
+  - File(s): `src/domain/services/unit-cost.ts`, `src/domain/services/budget-comparison.ts`, `src/domain/services/formula-ids.ts`
+- [ ] Task 2.7: 시나리오 입력의 예산 필드와 스키마 버전 2 이전
+  - File(s): `src/application/dtos/scenario-input.ts`, `scenario-validation.ts`, `src/infrastructure/persistence/url-share-state-codec.ts`, `scenario-schema.ts`
+- [ ] Task 2.8: 요약 유스케이스의 핵심 지표와 기간별 대안 구성
+  - File(s): `src/application/use-cases/compose-decision-summary.ts`, `src/application/dtos/decision-summary.ts`
+- [ ] Task 2.9: 요약 화면 재구성
+  - File(s): `src/presentation/components/kpi-strip.tsx`, `period-cost-chart.tsx`, `sensitivity-chart.tsx`, `decision-summary-screen.tsx`, 예산 입력은 시나리오 입력판
+
+#### REFACTOR: Clean Up Code
+- [ ] Task 2.10: 카드 공통 스타일을 격자 컴포넌트로 정리하고, 근거 버튼 표기를 하나의 컴포넌트로 통일한다.
+
+#### Quality Gate
+- [ ] Phase 1과 같은 항목
+
+### Phase 3: 조합 화면 재구성, 우위 대안, 운영 준비 조건, 수요 가정
+
+**Goal**: 조합 화면을 '업무 조건 표 | 조합 표 | 합계 패널'의 3단 구성으로 바꾸고, 우위 대안만 표시, 운영 준비 조건, 수요 가정의 공개와 수정을 추가한다.
+**Status**: Pending
+
+#### RED: Write Failing Tests First
+- [ ] Test 3.1: 우위 판정
+  - File(s): `test/unit/domain/services/dominance.test.ts`
+  - Scenarios: 같은 업무에서 비용이 같거나 낮고 품질 등급이 같거나 높은 다른 대안이 있으면 우위를 잃는다. 미산정 대안은 판정에서 제외하고 표시는 유지한다. 선택 대안과 기준안 대안은 항상 표시한다.
+- [ ] Test 3.2: 운영 준비 조건
+  - File(s): `test/unit/domain/entities/deployment-option.test.ts`
+  - Scenarios: 필요 인력(FTE), 도입 기간(주), 약정 기간(개월)은 0 이상이다. 값이 없으면 '미확인'이다.
+- [ ] Test 3.3: 수요 가정 수정
+  - File(s): `test/unit/application/scenario/scenario-model.test.ts`, `scenario-validation.test.ts`
+  - Scenarios: 업무별 1인당 일 요청 수, 요청당 입력·출력 토큰, 배수, 월 근무일을 수정하면 수요와 비용에 반영하고 근거에 '사용자 입력'으로 기록한다.
+- [ ] Test 3.4: 기준정보 스키마
+  - File(s): `test/integration/infrastructure/json-reference-data-repository.test.ts`
+  - Scenarios: 운영 준비 조건의 형식 검증, 워크북 셀 위치 기록, 누락 값의 '미확인' 처리
+- [ ] Test 3.5: 조합 화면 컴포넌트
+  - File(s): `test/unit/presentation/components/mix-matrix.test.tsx`, `condition-table.test.tsx`, `mix-summary.test.tsx`
+  - Scenarios: 칸 하나는 금액과 모델 한 줄로 표시하고 근거는 칸 안의 버튼으로 연다. 우위 대안만 표시가 기본값이며 전환할 수 있다. 조건 불충족 칸은 사유 한 줄만 표시한다. 열 머리글에서 운영 준비 조건을 연다.
+- [ ] Test 3.6: 조합 화면 배치
+  - File(s): `test/e2e/layout.spec.ts`
+  - Scenarios: 1920×1080에서 열 제목이 2줄 이하이고, 모델 이름의 `scrollWidth`가 `clientWidth` 이하이며, 합계 패널이 첫 화면에 보인다.
+
+#### GREEN: Implement to Make Tests Pass
+- [ ] Task 3.7: 우위 판정 서비스와 운영 준비 조건
+  - File(s): `src/domain/services/dominance.ts`, `src/domain/entities/deployment-option.ts`
+- [ ] Task 3.8: 기준정보 확장과 수요 가정 입력
+  - File(s): `src/infrastructure/reference-data/schema.ts`, `json-reference-data-repository.ts`, `releases/2026-06-workbook.json`, `src/application/dtos/scenario-input.ts`, `scenario-model.ts`
+- [ ] Task 3.9: 조합 유스케이스와 화면 재구성
+  - File(s): `src/application/use-cases/build-deployment-mix.ts`, `src/application/dtos/mix-view.ts`, `src/presentation/components/condition-table.tsx`, `mix-matrix.tsx`, `mix-summary.tsx`, `mix-builder.tsx`
+
+#### REFACTOR: Clean Up Code
+- [ ] Task 3.10: 조합 표 칸 뷰 모델을 분리하고 중복 문구를 `copy.ts`로 모은다.
+
+#### Quality Gate
+- [ ] Phase 1과 같은 항목
+
+### Phase 4: 전환 지점 화면 재구성과 업무별 응답 속도 조건
+
+**Goal**: 업무별 응답 속도 목표를 조건으로 추가하고, GPU 처리량을 측정점 곡선으로 산정한다. 전환 지점 화면은 '조작판 | 큰 차트 | 순위와 비교 결과'로 재구성한다.
+**Status**: Pending
+
+#### RED: Write Failing Tests First
+- [ ] Test 4.1: 응답 속도 목표
+  - File(s): `test/unit/domain/value-objects/response-target.test.ts`
+  - Scenarios: 응답 1건의 출력 토큰 수와 완료 시간(초)을 사용자당 초당 토큰으로 변환한다. 0 이하와 범위 밖 값은 거부한다.
+- [ ] Test 4.2: 처리량 곡선
+  - File(s): `test/unit/domain/value-objects/throughput-curve.test.ts`
+  - Scenarios: 측정점 사이는 선형 보간하고, 측정 범위 밖은 산정하지 않는다. 응답 속도가 같은 점이 중복되면 거부한다. 응답 속도가 높을수록 처리량이 같거나 낮아야 한다.
+- [ ] Test 4.3: 조건 충족 정책
+  - File(s): `test/unit/domain/policies/eligibility.test.ts`
+  - Scenarios: 대안의 최대 응답 속도가 목표보다 낮으면 위반이다. 응답 속도를 확인할 수 없으면 위반이 아니라 '확인 필요' 상태다.
+- [ ] Test 4.4: GPU 수 산정
+  - File(s): `test/unit/domain/services/gpu-sizing.test.ts`
+  - Scenarios: 곡선이 있으면 목표 응답 속도의 처리량으로 GPU 수를 산정한다. 곡선이 없으면 기존 단일 처리량 가정을 쓰고 '응답 속도 미확인'을 기록한다.
+- [ ] Test 4.5: 측정값 가져오기와 결론 표시 조건
+  - File(s): `test/unit/application/use-cases/import-throughput-measurements.test.ts`, `test/unit/domain/policies/decision-gate.test.ts`
+  - Scenarios: 같은 모델과 하드웨어의 여러 행을 곡선 하나로 적용한다. 응답 속도 목표가 있는데 '확인 필요' 대안이 선택 조합에 있으면 결론을 조건부로 표시한다.
+- [ ] Test 4.6: 전환 지점 화면
+  - File(s): `test/unit/presentation/view-models/crossover-chart.test.ts`, `test/unit/presentation/components/crossover-screen.test.tsx`, `throughput-import.test.tsx`
+  - Scenarios: 곡선 끝 이름표 사이 간격을 14px 이상으로 조정한다. 전환 지점에 사용량 값을 표시한다. 파일 선택 버튼을 한국어로 표시한다.
+- [ ] Test 4.7: 전환 지점 화면 배치
+  - File(s): `test/e2e/layout.spec.ts`
+  - Scenarios: 1920×1080에서 조작판, 차트, 순위가 한 행에 배치되고 차트 폭이 본문 폭의 50% 이상이다.
+
+#### GREEN: Implement to Make Tests Pass
+- [ ] Task 4.8: 응답 속도 목표, 처리량 곡선, 조건 충족 정책, GPU 수 산정
+  - File(s): `src/domain/value-objects/response-target.ts`, `throughput-curve.ts`, `src/domain/policies/eligibility.ts`, `src/domain/services/gpu-sizing.ts`, `throughput.ts`, `src/domain/shared/reason-codes.ts`
+- [ ] Task 4.9: 시나리오 입력의 응답 속도 목표, API 대안의 응답 속도 기준정보(값이 없으면 '확인 필요'), 측정값 곡선 적용
+  - File(s): `src/application/dtos/scenario-input.ts`, `scenario-model.ts`, `import-throughput-measurements.ts`, `schema.ts`, `2026-06-workbook.json`
+- [ ] Task 4.10: 전환 지점 화면 재구성
+  - File(s): `src/presentation/components/crossover-screen.tsx`, `crossover-chart.tsx`, `throughput-import.tsx`, `src/presentation/view-models/crossover-chart.ts`
+
+#### REFACTOR: Clean Up Code
+- [ ] Task 4.11: 처리량 관련 사유 코드와 문구를 정리하고, 단일 처리량 경로와 곡선 경로의 중복을 제거한다.
+
+#### Quality Gate
+- [ ] Phase 1과 같은 항목
+
+### Phase 5: 업무 단위 견적, 좌석형 구독, 원화 환산
+
+**Goal**: 세부 업무 8개의 업무 단위 견적 모드, 좌석형 구독 대안, USD→KRW 환산을 추가한다.
+**Status**: Pending
+
+#### RED: Write Failing Tests First
+- [ ] Test 5.1: 좌석형 구독 비용
+  - File(s): `test/unit/domain/services/seat-cost.test.ts`
+  - Scenarios: 좌석 수 × 좌석 단가 × 개월 수, 최소 좌석 수 적용, 좌석 단가가 없으면 미산정, 사용량 한도가 있으면 포함 범위에 '사용량 한도 초과분 제외'를 기록한다.
+- [ ] Test 5.2: 고정 사용자 수 업무
+  - File(s): `test/unit/domain/services/demand.test.ts`
+  - Scenarios: 업무 단위 견적은 참여율 대신 업무별 사용자 수로 수요를 계산한다.
+- [ ] Test 5.3: 통화 환산
+  - File(s): `test/unit/domain/services/currency-conversion.test.ts`
+  - Scenarios: USD 금액에 환율을 곱해 KRW로 환산하고 근거에 환율, 기준일, 원본 위치를 기록한다. 환율이 없으면 미산정이다. 미산정과 적용 불가 상태는 그대로 유지한다.
+- [ ] Test 5.4: 기준정보 확장
+  - File(s): `test/integration/infrastructure/json-reference-data-repository.test.ts`
+  - Scenarios: 업무 묶음 2개(전사 도입 계획 4개, 업무 단위 견적 8개), 좌석형 대안, 환율 기록의 형식 검증과 워크북 셀 위치 기록(Cost Analysis F5:F12, AI Models Competitive Research N7:N9)
+- [ ] Test 5.5: 입력과 결과의 모드·통화 처리
+  - File(s): `test/unit/application/scenario/scenario-validation.test.ts`, `test/unit/application/use-cases/build-deployment-mix.test.ts`, `test/integration/infrastructure/url-share-state-codec.test.ts`
+  - Scenarios: `workloadSetId`, `displayCurrency` 입력 검증, 스키마 버전 2→3 이전, 결과 금액의 표시 통화 환산
+- [ ] Test 5.6: 화면
+  - File(s): `test/unit/presentation/components/context-bar.test.tsx`, `mix-matrix.test.tsx`
+  - Scenarios: 문맥 막대에서 견적 모드와 표시 통화를 바꾼다. 조합 표에 좌석형 열을 표시한다.
+
+#### GREEN: Implement to Make Tests Pass
+- [ ] Task 5.7: 좌석형 대안 종류와 비용 서비스, 고정 사용자 수, 통화 환산 서비스
+  - File(s): `src/domain/entities/deployment-option.ts`, `src/domain/services/seat-cost.ts`, `demand.ts`, `currency-conversion.ts`
+- [ ] Task 5.8: 기준정보 확장(워크북 값은 '검증 전'으로 기록)
+  - File(s): `schema.ts`, `json-reference-data-repository.ts`, `2026-06-workbook.json`
+- [ ] Task 5.9: 시나리오 입력, 유스케이스, 화면 반영
+  - File(s): `scenario-input.ts`, `scenario-model.ts`, 결과 DTO 매퍼, `context-bar.tsx`, `mix-matrix.tsx`
+
+#### REFACTOR: Clean Up Code
+- [ ] Task 5.10: 금액 표시 경로를 표시 통화 매퍼 하나로 통일한다.
+
+#### Quality Gate
+- [ ] Phase 1과 같은 항목
+
+### Phase 6: 최적화 실험과 시나리오 저장
+
+**Goal**: 기준 시나리오의 복사본으로 비용 절감 실험을 수행하는 화면과, 시나리오 저장·불러오기 기능을 추가한다.
+**Status**: Pending
+
+#### RED: Write Failing Tests First
+- [ ] Test 6.1: 캐시와 배치 단가
+  - File(s): `test/unit/domain/services/api-cost.test.ts`
+  - Scenarios: 캐시 적중 비중만큼 입력 토큰에 캐시 읽기 단가를 적용하고, 배치 비중만큼 배치 할인율을 적용한다. 캐시·배치 단가가 없으면 해당 실험 결과는 미산정이다.
+- [ ] Test 6.2: 실험 적용과 결합
+  - File(s): `test/unit/domain/services/experiment.test.ts`
+  - Scenarios: 실험 5종(캐시, 배치, 컨텍스트 길이 축소, 상위 모델 비중, GPU 가동률과 약정)을 시나리오 복사본에 적용한다. 결합 결과는 다시 계산하고, 개별 절감액의 합과의 차이를 기록한다. 기준 시나리오는 바뀌지 않는다.
+- [ ] Test 6.3: 유스케이스
+  - File(s): `test/unit/application/use-cases/run-optimization-experiments.test.ts`, `save-scenario.test.ts`, `list-scenarios.test.ts`, `load-scenario.test.ts`, `delete-scenario.test.ts`
+  - Scenarios: 실험별 결과와 결합 결과, 제약 영향(품질 등급, 응답 속도) 표시. 저장, 목록, 불러오기, 삭제, 이름 중복 처리, 손상된 저장 항목 제외
+- [ ] Test 6.4: 화면
+  - File(s): `test/unit/presentation/components/experiments-screen.test.tsx`, `experiment-effect-chart.test.tsx`, `scenario-library.test.tsx`
+- [ ] Test 6.5: 흐름
+  - File(s): `test/e2e/experiments.spec.ts`, `test/e2e/scenario-library.spec.ts`
+  - Scenarios: 실험 두 개를 켜면 결합 결과가 표시된다. 시나리오를 저장하고 새로 고친 뒤 불러온다.
+
+#### GREEN: Implement to Make Tests Pass
+- [ ] Task 6.6: 캐시·배치 단가 기준정보와 API 비용 확장, 실험 서비스
+  - File(s): `api-cost.ts`, `src/domain/services/experiment.ts`, `schema.ts`, `2026-06-workbook.json`
+- [ ] Task 6.7: 실험과 저장 유스케이스
+  - File(s): `src/application/use-cases/run-optimization-experiments.ts`, `save-scenario.ts`, `list-scenarios.ts`, `load-scenario.ts`, `delete-scenario.ts`
+- [ ] Task 6.8: `/experiments` 화면과 문맥 막대의 저장·불러오기
+  - File(s): `src/app/experiments/`, `src/presentation/components/experiments-screen.tsx`, `experiment-effect-chart.tsx`, `scenario-library.tsx`
+
+#### REFACTOR: Clean Up Code
+- [ ] Task 6.9: 시나리오 복사와 비교 코드를 요약 화면의 기준안 비교와 공유한다.
+
+#### Quality Gate
+- [ ] Phase 1과 같은 항목
+
+### Phase 7: 모델·가격 목록, 인쇄용 보고서, JSON 내보내기
+
+**Goal**: 모델과 공급 채널별 단가를 비교하는 목록 화면, 인쇄용 보고서, JSON 내보내기를 추가하고 2A 성공 기준을 점검한다.
+**Status**: Pending
+
+#### RED: Write Failing Tests First
+- [ ] Test 7.1: 모델 목록 기준정보
+  - File(s): `test/integration/infrastructure/json-reference-data-repository.test.ts`
+  - Scenarios: 워크북 모델 단가 기록('AI Source Model Cost Data Colle' 시트)과 모델 조사 기록('AI Models Competitive Research' 시트)의 형식 검증, 별칭 사전으로만 모델을 연결하고 연결하지 못한 이름은 '연결 안 됨'으로 표시한다.
+- [ ] Test 7.2: 모델 목록 유스케이스
+  - File(s): `test/unit/application/use-cases/list-model-catalog.test.ts`
+  - Scenarios: 품질 등급, 공급 채널, 공개 여부 필터, 같은 모델의 채널별 단가 비교, 공통 지표 표(측정 항목, 값, 출처, 측정일)
+- [ ] Test 7.3: 보고서와 JSON 내보내기
+  - File(s): `test/unit/application/use-cases/build-report.test.ts`, `export-result-json.test.ts`
+  - Scenarios: 화면과 같은 계산 실행 ID, 미산정 값은 `null`과 사유, 가격 버전과 환율 기록 포함
+- [ ] Test 7.4: 화면
+  - File(s): `test/unit/presentation/components/catalog-screen.test.tsx`, `report-view.test.tsx`
+- [ ] Test 7.5: 흐름과 최종 배치
+  - File(s): `test/e2e/catalog.spec.ts`, `test/e2e/report.spec.ts`, `test/e2e/layout.spec.ts`
+  - Scenarios: 인쇄 매체에서 보고서가 A4 폭에 맞게 배치된다. 모든 화면이 3개 해상도 배치 규칙을 통과한다.
+
+#### GREEN: Implement to Make Tests Pass
+- [ ] Task 7.6: 모델 목록 기준정보와 별칭 사전
+  - File(s): `schema.ts`, `json-reference-data-repository.ts`, `2026-06-workbook.json`
+- [ ] Task 7.7: 목록, 보고서, JSON 유스케이스와 어댑터
+  - File(s): `src/application/use-cases/list-model-catalog.ts`, `build-report.ts`, `export-result-json.ts`, `src/infrastructure/export/json-result-exporter.ts`
+- [ ] Task 7.8: `/catalog`, `/report` 화면
+  - File(s): `src/app/catalog/`, `src/app/report/`, `src/presentation/components/catalog-screen.tsx`, `report-view.tsx`
+
+#### REFACTOR: Clean Up Code
+- [ ] Task 7.9: 성공 기준 전체 점검, 사용하지 않는 컴포넌트와 문구 제거
+
+#### Quality Gate
+- [ ] Phase 1과 같은 항목
+- [ ] 2A 성공 기준 10개 점검 결과를 Notes에 기록
+
+## Risk Assessment
+
+| Risk | Probability | Impact | Mitigation |
+|------|-------------|--------|------------|
+| 화면 구조 변경으로 1차 E2E 14개가 실패한다 | High | Medium | 단계마다 E2E를 갱신하고, 선택자는 역할과 접근성 이름 기준을 유지한다 |
+| 시나리오 스키마 변경으로 이미 공유한 링크를 복원하지 못한다 | Medium | High | 버전 변환 함수와 버전 1 링크 고정 테스트를 유지한다 |
+| A100 처리량 곡선이 없어 응답 속도 조건을 판정하지 못한다 | High | Medium | '확인 필요' 상태로 표시하고 결론을 조건부로 표시한다. 2C에서 InferenceX 곡선을 연동한다 |
+| 워크북의 구독 요금이 서술형 문장이라 값을 잘못 해석한다 | Medium | Medium | 원문 셀 위치와 원문 문장을 근거에 기록하고 '검증 전'으로 표시한다 |
+| 우위 판정과 실험 결합으로 계산량이 늘어 화면이 느려진다 | Medium | Medium | 조합 화면 계산 시간을 측정해 200ms를 넘으면 계산 결과 재사용을 적용한다 |
+| 넓은 화면 전용 배치 때문에 1440px 이하에서 배치가 깨진다 | Medium | Medium | 1440×900을 배치 규칙 테스트에 포함하고, 1280px 미만에서는 1열 배치로 전환한다 |
+| 공통 틀 변경이 화면 3개에 동시에 영향을 준다 | Medium | High | 1단계에서 기존 화면을 그대로 옮긴 뒤 화면별 재구성을 다음 단계로 분리한다 |
+
+## Rollback Strategy
+
+### If Phase 1 Fails
+- `src/app/layout.tsx`, `layout.module.css`, 새 공통 틀 컴포넌트를 되돌리고, `use-initial-scenario.ts` 경로를 복원한다.
+
+### If Phase 2~4 Fails
+- 해당 화면 컴포넌트와 유스케이스 변경을 되돌린다. 스키마 버전을 올린 경우 변환 함수는 유지해 이미 발급한 링크를 읽을 수 있게 한다.
+
+### If Phase 5~7 Fails
+- 새 기준정보 필드는 선택 항목으로 추가하므로, 해당 단계의 화면과 유스케이스만 되돌려도 기존 계산은 유지된다.
+
+각 단계는 커밋과 `phase2a-N` 태그로 구분하고, 실패하면 해당 커밋을 되돌린 뒤 main을 직전 태그 상태로 유지한다.
+
+## Progress Tracking
+
+- Phase 1: 0%
+- Phase 2: 0%
+- Phase 3: 0%
+- Phase 4: 0%
+- Phase 5: 0%
+- Phase 6: 0%
+- Phase 7: 0%
+
+Overall: 0%
+
+## Notes & Learnings
+
+### 착수 전 점검 (2026-09-26)
+
+- 배포된 1차 화면을 1920×1080, 2560×1440, 1440×900, 390×844로 캡처해 점검했다. 모든 화면의 본문은 최대 1,320px(여백 제외 약 1,280px)이며, 가로 넘침은 없었다.
+- 요약 화면은 '확인이 필요한 가정' 카드 높이가 약 700px이고 같은 행의 다른 카드 2개는 약 150~180px이다. 따라서 두 카드 아래에 약 500px의 빈 공간이 생긴다. 기간별 비용 표는 폭의 절반만 사용하고, 요약 화면에는 차트가 없다.
+- 조합 화면은 대안 9개 열을 약 950px에 배치해 열 제목이 3~5줄로 줄바꿈되고 모델 이름이 생략 부호로 줄어든다. 칸 아래의 '근거' 링크 36개는 칸 높이에 따라 정렬이 맞지 않는다. 입력 목록은 왼쪽 열에서 약 1,000px 높이를 차지하고, 합계는 표 아래에 있다.
+- 전환 지점 화면은 차트 폭이 약 800px이고, 곡선 끝 이름표 'NeoCloud GPU · A100'과 'Open API · Balanced'가 겹친다. 측정값 파일 입력은 브라우저 기본 버튼('Choose File')을 사용한다.
+- 화면마다 제목과 2~3줄 설명이 있어 결과 영역이 약 250px 아래에서 시작한다.
+- InferenceX 공개 API(`https://inferencex.semianalysis.com/api/v1`)는 인증 없이 사용할 수 있고, `views/inference`, `views/calculator`, `views/gpu-specs` 등을 제공한다. 웹사이트는 '© 2026 semianalysis.com. All rights reserved.'로 표기하며 데이터 이용 조건을 명시하지 않는다. 사용자는 출처를 표기하고 연동하기로 결정했다(2C).
