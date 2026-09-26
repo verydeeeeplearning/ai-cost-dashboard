@@ -117,7 +117,7 @@ export function ScenarioStoreProvider({
 
   const setScenario = useCallback((scenario: ScenarioInput) => {
     setStore((current) =>
-      current.load.status !== 'ready' || current.load.scenario === scenario
+      current.load.status !== 'ready' || sameContent(current.load.scenario, scenario)
         ? current
         : { load: { ...current.load, scenario }, changes: current.changes + 1 },
     )
@@ -143,6 +143,39 @@ export function ScenarioStoreProvider({
     [store.load, setScenario, setView, startWithDefault],
   )
   return <ScenarioStoreContext.Provider value={value}>{children}</ScenarioStoreContext.Provider>
+}
+
+/**
+ * 두 JSON 값의 내용이 같은지 비교한다. 객체 속성의 순서와 값이 undefined인 속성은 비교하지 않는다. 화면이 같은
+ * 내용의 시나리오를 새 객체로 다시 전달해도 주소 기록과 계산을 반복하지 않기 위해 사용한다.
+ */
+function sameContent(left: unknown, right: unknown): boolean {
+  if (left === right) {
+    return true
+  }
+  if (typeof left !== 'object' || typeof right !== 'object' || left === null || right === null) {
+    return false
+  }
+  if (Array.isArray(left) || Array.isArray(right)) {
+    return (
+      Array.isArray(left) &&
+      Array.isArray(right) &&
+      left.length === right.length &&
+      left.every((item, index) => sameContent(item, right[index]))
+    )
+  }
+  const leftEntries = definedEntries(left)
+  const rightRecord = Object.fromEntries(definedEntries(right))
+  return (
+    leftEntries.length === Object.keys(rightRecord).length &&
+    leftEntries.every(
+      ([key, value]) => Object.hasOwn(rightRecord, key) && sameContent(value, rightRecord[key]),
+    )
+  )
+}
+
+function definedEntries(value: object): [string, unknown][] {
+  return Object.entries(value).filter(([, item]) => item !== undefined)
 }
 
 /** 시나리오 저장소를 가져온다. ScenarioStoreProvider 밖에서 사용하면 오류를 던진다. */

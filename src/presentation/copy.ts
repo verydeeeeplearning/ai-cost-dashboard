@@ -549,7 +549,6 @@ export const COPY = {
     release: '기준정보',
     priceAsOf: '가격 기준',
     pricingCondition: '단가 조건',
-    currency: '통화',
     runId: '계산 실행',
     loading: '시나리오를 불러오는 중이다.',
     unavailable: '시나리오를 준비하지 못했다.',

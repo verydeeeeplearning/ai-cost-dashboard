@@ -972,6 +972,13 @@ describe('parseReferenceRelease 환율', () => {
       },
       'exchangeRates.0.asOf',
     ],
+    [
+      '없는 날짜의 기준일',
+      (document) => {
+        at(document, 'exchangeRates', 0).asOf = '2026-13-45'
+      },
+      'exchangeRates.0.asOf',
+    ],
   ])('환율 규칙을 위반하면 경로와 함께 거부한다: %s', (_label, change, path) => {
     expect(issuesOf(() => parseReferenceRelease(releaseWith(change))).map((i) => i.path)).toEqual([
       path,

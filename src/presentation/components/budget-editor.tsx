@@ -4,6 +4,7 @@ import { useId, useState, type FormEvent } from 'react'
 import type { PeriodDto } from '@/application/dtos/common'
 import type { BudgetInput, BudgetMode } from '@/application/dtos/scenario-input'
 import { COPY } from '@/presentation/copy'
+import { compactDecimalText } from '@/presentation/view-models/decimal-text'
 import styles from './budget-editor.module.css'
 
 interface BudgetEditorProps {
@@ -150,6 +151,6 @@ function AmountField({
 
 /** 자릿수 구분 쉼표와 공백을 지운 10진 문자열이다. 0 이상의 숫자가 아니면 값이 없다. */
 function normalize(text: string): string | undefined {
-  const compact = text.replace(/[,\s]/g, '')
+  const compact = compactDecimalText(text)
   return AMOUNT_PATTERN.test(compact) ? compact : undefined
 }

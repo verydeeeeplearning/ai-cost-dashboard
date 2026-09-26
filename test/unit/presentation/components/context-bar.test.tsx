@@ -1,5 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
@@ -57,6 +58,31 @@ function renderBar(
 }
 
 const bar = () => screen.getByRole('banner', { name: '시나리오 정보' })
+
+const sharedServices = services()
+
+/** 앱의 시나리오 저장소처럼 바뀐 시나리오를 다시 문맥 막대에 전달하는 부모다. */
+function StatefulBar({
+  initial,
+  onChange,
+}: {
+  readonly initial: ScenarioInput
+  readonly onChange: (scenario: ScenarioInput) => void
+}) {
+  const [scenario, setScenario] = useState(initial)
+  return (
+    <ContextBar
+      state={ready(scenario)}
+      services={sharedServices}
+      buildShareUrl={() => 'https://example.test/?s=shared'}
+      download={() => undefined}
+      onScenarioChange={(next) => {
+        setScenario(next)
+        onChange(next)
+      }}
+    />
+  )
+}
 
 /** 문맥 막대의 항목 이름에 대응하는 값을 읽는다. */
 function fact(label: string): string | null | undefined {
@@ -377,6 +403,71 @@ describe('ContextBar 표시 통화', () => {
 
     // Assert
     expect(onScenarioChange).toHaveBeenLastCalledWith(syntheticScenario({ displayCurrency: 'KRW' }))
+  })
+
+  it('자릿수 구분 쉼표와 공백을 넣은 환율은 쉼표와 공백을 지운 값으로 적용한다', async () => {
+    // Arrange
+    const onScenarioChange = vi.fn()
+    renderBar(ready(syntheticScenario({ displayCurrency: 'KRW' })), { onScenarioChange })
+
+    // Act: 자리 표시는 '1,300'처럼 쉼표를 넣어 기준정보 환율을 보여준다.
+    await userEvent.type(await rateInput(), '1,400 {Enter}')
+
+    // Assert
+    expect(onScenarioChange).toHaveBeenLastCalledWith(
+      syntheticScenario({ displayCurrency: 'KRW', exchangeRate: '1400' }),
+    )
+    expect(within(bar()).queryByRole('alert')).toBeNull()
+  })
+
+  it('Enter로 환율을 적용해 시나리오가 바뀌어도 입력 칸을 다시 만들지 않고 키보드 초점을 유지한다', async () => {
+    // Arrange
+    const onChange = vi.fn()
+    render(
+      <StatefulBar initial={syntheticScenario({ displayCurrency: 'KRW' })} onChange={onChange} />,
+    )
+    const input = await rateInput()
+
+    // Act
+    await userEvent.type(input, '1400{Enter}')
+
+    // Assert
+    expect(onChange).toHaveBeenLastCalledWith(
+      syntheticScenario({ displayCurrency: 'KRW', exchangeRate: '1400' }),
+    )
+    expect(input.isConnected).toBe(true)
+    expect(input).toHaveFocus()
+    expect(input).toHaveValue('1400')
+  })
+
+  it('적용하지 않은 입력이 있어도 시나리오의 환율이 다른 경로로 바뀌면 바뀐 환율을 표시한다', async () => {
+    // Arrange
+    const props = {
+      services: services(),
+      buildShareUrl: vi.fn(() => 'https://example.test/?s=shared'),
+      download: vi.fn(),
+      onScenarioChange: vi.fn(),
+    }
+    const { rerender } = render(
+      <ContextBar
+        state={ready(syntheticScenario({ displayCurrency: 'KRW', exchangeRate: '1400' }))}
+        {...props}
+      />,
+    )
+    const input = await rateInput()
+    await userEvent.clear(input)
+    await userEvent.type(input, '1450')
+
+    // Act
+    rerender(
+      <ContextBar
+        state={ready(syntheticScenario({ displayCurrency: 'KRW', exchangeRate: '1500' }))}
+        {...props}
+      />,
+    )
+
+    // Assert
+    expect(await rateInput()).toHaveValue('1500')
   })
 
   it('기준정보 통화로 표시하면 환율 입력 칸이 없다', async () => {

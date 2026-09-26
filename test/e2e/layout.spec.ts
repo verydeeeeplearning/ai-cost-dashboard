@@ -194,6 +194,27 @@ test.describe('조합 화면 배치', () => {
   })
 })
 
+test.describe('문맥 막대 배치', () => {
+  test('1920×1080에서 환율 입력 오류를 표시해도 문맥 막대 높이가 바뀌지 않는다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await page.goto('/')
+    const bar = page.getByRole('banner', { name: '시나리오 정보' })
+    await bar.getByRole('combobox', { name: '표시 통화' }).selectOption('KRW')
+    const rate = bar.getByRole('textbox', { name: '환율 (KRW/USD)' })
+    await expect(rate).toBeVisible()
+    const heightOf = () => bar.evaluate((node) => node.getBoundingClientRect().height)
+    const before = await heightOf()
+
+    await rate.fill('0')
+    await rate.press('Enter')
+
+    await expect(bar.getByText('환율은 0보다 큰 숫자로 입력한다.')).toBeVisible()
+    expect(await heightOf()).toBe(before)
+  })
+})
+
 test.describe('조합 표 가로 스크롤', () => {
   for (const viewport of [
     { width: 1920, height: 1080 },

@@ -50,6 +50,17 @@ function Screen({ name }: { readonly name: string }) {
       </button>
       <button
         type="button"
+        onClick={() =>
+          state.status === 'ready' &&
+          store.setScenario(
+            Object.fromEntries(Object.entries(state.scenario).reverse()) as ScenarioInput,
+          )
+        }
+      >
+        내용이 같은 새 시나리오 설정
+      </button>
+      <button
+        type="button"
         onClick={() => store.setView({ viewMode: 'presentation', questionType: 'savings' })}
       >
         보기 변경
@@ -144,6 +155,19 @@ describe('ScenarioStoreProvider', () => {
 
     // Assert
     expect(services.writeToUrl).toHaveBeenCalledOnce()
+  })
+
+  it('내용이 같은 새 시나리오 객체를 설정하면 주소를 다시 기록하지 않는다', async () => {
+    // Arrange: 화면이 문맥 막대의 변경을 받아 같은 내용의 시나리오를 다시 만드는 경우다.
+    const services = fakeServices()
+    render(provider(services, '/', <Screen name="요약" />))
+    await screen.findByText(/^요약: 직원 1000/)
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: '내용이 같은 새 시나리오 설정' }))
+
+    // Assert
+    expect(services.writeToUrl).not.toHaveBeenCalled()
   })
 
   it('화면 위치가 바뀌면 현재 시나리오와 보기 상태를 주소에 다시 기록한다', async () => {

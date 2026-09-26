@@ -197,10 +197,28 @@
 }
 
 .rate {
+  position: relative;
   display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 4px 6px;
+}
+
+/* 환율 입력 오류는 막대 높이를 바꾸지 않도록 입력 칸 아래에 겹쳐 표시한다. */
+.rateError {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 1;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--page-gutter));
+  padding: 4px 8px;
+  border: 1px solid var(--warn-ink);
+  border-radius: 6px;
+  background: var(--surface);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--warn-ink);
 }
 
 .rateLabel {

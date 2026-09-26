@@ -7,6 +7,22 @@ const decimalString = z.string().regex(/^\d+(\.\d{1,12})?$/, DECIMAL_MESSAGE)
 const text = z.string().trim().min(1, '비어 있을 수 없다')
 const identifier = z.string().regex(/^[a-z][a-z0-9-]*$/, '영문 소문자로 시작하는 식별자여야 한다')
 
+/**
+ * 'YYYY-MM-DD' 형식이고 달력에 있는 날짜인지 확인한다. 예를 들어 '2026/09/25'는 형식이 다르고, '2026-13-45'는 없는
+ * 날짜다. 형식과 날짜를 한 번에 확인해 오류를 하나만 반환한다.
+ */
+function isCalendarDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return false
+  }
+  const date = new Date(`${value}T00:00:00Z`)
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+}
+
+const calendarDate = z
+  .string()
+  .refine(isCalendarDate, 'YYYY-MM-DD 형식의 달력에 있는 날짜여야 한다')
+
 const sourced = <T extends z.ZodType>(value: T) =>
   z.strictObject({
     value,
@@ -215,7 +231,7 @@ export const releaseDocumentSchema = z.strictObject({
     z.strictObject({
       currency: z.string().regex(/^[A-Z]{3}$/, 'ISO 4217 통화 코드여야 한다'),
       rate: decimalString,
-      asOf: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD 형식이어야 한다'),
+      asOf: calendarDate,
       sourceRef: text,
       note: text.optional(),
     }),

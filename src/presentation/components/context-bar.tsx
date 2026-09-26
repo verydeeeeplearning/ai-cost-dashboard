@@ -11,6 +11,7 @@ import {
   type ScenarioLoadState,
   type ScenarioView,
 } from '@/presentation/state/scenario-store'
+import { compactDecimalText } from '@/presentation/view-models/decimal-text'
 import { groupDigits } from '@/presentation/view-models/format'
 import { withDisplayCurrency, withScenarioField } from '@/presentation/view-models/scenario-edits'
 import styles from './context-bar.module.css'
@@ -279,7 +280,6 @@ function CurrencyField({ scenario, overview, onScenarioChange }: CurrencyFieldPr
         </span>
         {rate === undefined ? null : (
           <ExchangeRateField
-            key={scenario.exchangeRate ?? ''}
             scenario={scenario}
             rate={rate}
             source={source}
@@ -299,14 +299,26 @@ interface ExchangeRateFieldProps {
 }
 
 /**
+ * 적용하지 않은 환율 입력이다. base는 입력을 시작할 때 시나리오의 환율이다. 시나리오의 환율이 다른 경로로 바뀌면
+ * base가 달라지므로 이 입력을 버린다.
+ */
+interface RateDraft {
+  readonly base: string | undefined
+  readonly text: string
+  readonly rejected: boolean
+}
+
+/**
  * 사용자 입력 환율이다. 비워 두면 기준정보 환율을 적용하고, 값을 입력하면 입력한 환율을 적용한다. 입력은 Enter 키를
- * 누르거나 칸을 벗어날 때 적용하며, 0보다 큰 숫자가 아니면 적용하지 않고 사유를 알린다.
+ * 누르거나 칸을 벗어날 때 적용하며, 자릿수 구분 쉼표와 공백은 지운다. 0보다 큰 숫자가 아니면 적용하지 않고 사유를
+ * 알린다. 적용한 뒤에도 입력 칸을 다시 만들지 않으므로 키보드 초점을 유지한다.
  */
 function ExchangeRateField({ scenario, rate, source, onScenarioChange }: ExchangeRateFieldProps) {
   const copy = COPY.contextBar
   const id = useId()
-  const [draft, setDraft] = useState<string>()
-  const [rejected, setRejected] = useState(false)
+  const [stored, setDraft] = useState<RateDraft>()
+  const draft = stored?.base === scenario.exchangeRate ? stored : undefined
+  const rejected = draft?.rejected ?? false
   const unit = `${rate.currency}/${source}`
   const reference = `${groupDigits(rate.rate)}${UNIT_LABELS[unit] ?? ` ${unit}`}`
   const userRate = scenario.exchangeRate !== undefined
@@ -316,11 +328,12 @@ function ExchangeRateField({ scenario, rate, source, onScenarioChange }: Exchang
 
   const commit = () => {
     if (draft === undefined) {
+      setDraft(undefined)
       return
     }
-    const value = draft.trim()
+    const value = compactDecimalText(draft.text)
     if (value !== '' && !isExchangeRate(value)) {
-      setRejected(true)
+      setDraft({ ...draft, rejected: true })
       return
     }
     setDraft(undefined)
@@ -341,16 +354,15 @@ function ExchangeRateField({ scenario, rate, source, onScenarioChange }: Exchang
         aria-label={copy.exchangeRateName(rate.currency, source)}
         className={styles.rateInput}
         inputMode="decimal"
-        value={draft ?? scenario.exchangeRate ?? ''}
+        value={draft?.text ?? scenario.exchangeRate ?? ''}
         placeholder={groupDigits(rate.rate)}
         title={hint}
         aria-invalid={rejected}
         aria-describedby={rejected ? `${id}-rate-hint ${id}-rate-error` : `${id}-rate-hint`}
         disabled={onScenarioChange === undefined}
-        onChange={(event) => {
-          setDraft(event.target.value)
-          setRejected(false)
-        }}
+        onChange={(event) =>
+          setDraft({ base: scenario.exchangeRate, text: event.target.value, rejected: false })
+        }
         onBlur={commit}
         onKeyDown={(event) => {
           if (event.key === 'Enter') {
@@ -365,7 +377,7 @@ function ExchangeRateField({ scenario, rate, source, onScenarioChange }: Exchang
         {hint}
       </span>
       {rejected ? (
-        <span id={`${id}-rate-error`} role="alert" className={styles.warning}>
+        <span id={`${id}-rate-error`} role="alert" className={styles.rateError}>
           {copy.invalidRate}
         </span>
       ) : null}

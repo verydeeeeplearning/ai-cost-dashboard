@@ -142,8 +142,10 @@ test.describe('의사결정 요약 화면', () => {
     await page.keyboard.press('Escape')
 
     const rate = bar.getByRole('textbox', { name: '환율 (KRW/USD)' })
-    await rate.fill('1400')
+    await rate.fill('1,400')
     await rate.press('Enter')
     await expect(headline(page)).toHaveText('선택 조합의 1년차~3년차 누적 예상 비용은 ₩24.4억이다.')
+    await expect(rate).toBeFocused()
+    await expect(rate).toHaveValue('1400')
   })
 })
