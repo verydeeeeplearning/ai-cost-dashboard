@@ -213,26 +213,126 @@ test.describe('조합 화면 배치', () => {
       const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
       await expect(table).toBeVisible()
 
-      const layout = await table.evaluate((node) => {
-        const wrap = node.parentElement as HTMLElement
-        const inputs = Array.from(node.querySelectorAll('input')).filter(
-          (input) => input.value !== '',
-        )
-        return {
-          overflow: wrap.scrollWidth - wrap.clientWidth,
-          clipped: inputs
-            .filter((input) => input.scrollWidth > input.clientWidth)
-            .map((input) => input.getAttribute('aria-label') ?? input.id),
-          inputs: inputs.length,
-        }
-      })
+      const layout = await conditionLayout(table)
 
       expect(layout.overflow).toBeLessThanOrEqual(1)
       expect(layout.inputs).toBeGreaterThan(0)
       expect(layout.clipped).toEqual([])
     })
   }
+
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 1920, height: 1080 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 한 업무의 수요 가정 5개를 모두 바꿔 되돌리기 버튼과 기준값 설명을 표시해도 조건 표는 넘치지 않고, 되돌리기 버튼은 입력 칸 아래에 표시한다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/mix')
+      const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
+      await expect(table).toBeVisible()
+
+      for (const [field, value] of [
+        ['1인당 일 요청 수', '12'],
+        ['요청당 입력 토큰', '900'],
+        ['요청당 출력 토큰', '1300'],
+        ['배수', '1.3'],
+        ['월 근무일', '21'],
+      ] as const) {
+        await table.getByLabel(`생산성·운영 ${field}`, { exact: true }).fill(value)
+      }
+      await expect(table.getByRole('button', { name: /기준값으로 되돌리기$/ })).toHaveCount(5)
+
+      const input = table.getByLabel('생산성·운영 월 근무일', { exact: true })
+      const reset = table.getByRole('button', { name: '생산성·운영 월 근무일 기준값으로 되돌리기' })
+      const [layout, inputBox, resetBox] = await Promise.all([
+        conditionLayout(table),
+        input.boundingBox(),
+        reset.boundingBox(),
+      ])
+
+      expect(layout.overflow).toBeLessThanOrEqual(1)
+      expect(layout.clipped).toEqual([])
+      expect(resetBox?.y ?? Number.NaN).toBeGreaterThanOrEqual(
+        (inputBox?.y ?? Number.NaN) + (inputBox?.height ?? Number.NaN),
+      )
+    })
+  }
 })
+
+test.describe('카드 안 문단의 글자 규칙', () => {
+  test('1920×1080 조합 화면에서 조건 표의 오류, 기준값 설명, 표 안내와 조합 표의 안내는 카드 본문 규칙이 아니라 자기 글자 크기와 색으로 표시한다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await page.goto('/mix')
+    const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
+    await table.getByLabel('생산성·운영 배수', { exact: true }).fill('1.3')
+    await table.getByLabel('데이터 분석 배수', { exact: true }).fill('-1')
+
+    const error = table.getByText('0보다 큰 숫자로 입력한다')
+    await expect(error).toBeVisible()
+    expect(await textStyle(error, '--crit-ink')).toEqual(expectedStyle('11.5px'))
+    // 두 업무의 배수 기준값이 모두 1.1이므로, 오류가 없는 생산성·운영 행의 설명을 확인한다.
+    const productivity = table.getByRole('row').filter({ hasText: '생산성·운영' })
+    expect(await textStyle(productivity.getByText('기준값 1.1'), '--accent-ink')).toEqual(
+      expectedStyle('11.5px'),
+    )
+    expect(
+      await textStyle(page.getByText(/^수요 가정의 기준값은 워크북 값이다/), '--muted'),
+    ).toEqual(expectedStyle('12px'))
+    expect(await textStyle(page.getByText(/^선택 시 합계가 같거나 낮고/), '--muted')).toEqual(
+      expectedStyle('12px'),
+    )
+  })
+
+  test('1920×1080 요약 화면의 민감도 차트 설명은 카드 본문 규칙이 아니라 자기 글자 크기와 색으로 표시한다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await page.goto('/')
+    const note = page.getByText(/^가정을 낮음 값과 높음 값으로 바꿔/)
+    await expect(note).toBeVisible()
+
+    expect(await textStyle(note, '--muted')).toEqual(expectedStyle('12.5px'))
+  })
+})
+
+/**
+ * 요소의 글자 크기와 색을 읽고, 색은 CSS 변수의 계산 값과 같은지 함께 돌려준다. 카드의 기본 문단 규칙이 요소의 규칙보다
+ * 우선하면 글자 크기가 카드 본문 크기(13.5px)가 되고 색이 본문 색이 된다.
+ */
+function textStyle(locator: Locator, colorVariable: string) {
+  return locator.evaluate((node, variable) => {
+    const probe = document.createElement('span')
+    probe.style.color = `var(${variable})`
+    node.appendChild(probe)
+    const expected = getComputedStyle(probe).color
+    probe.remove()
+    const style = getComputedStyle(node)
+    return { fontSize: style.fontSize, colorMatches: style.color === expected }
+  }, colorVariable)
+}
+
+function expectedStyle(fontSize: string) {
+  return { fontSize, colorMatches: true }
+}
+
+/** 조건 표 영역의 가로 넘침(px)과, 값이 있는 입력 칸 중 값이 잘린 칸의 이름을 측정한다. */
+function conditionLayout(table: Locator) {
+  return table.evaluate((node) => {
+    const wrap = node.parentElement as HTMLElement
+    const inputs = Array.from(node.querySelectorAll('input')).filter((input) => input.value !== '')
+    return {
+      overflow: wrap.scrollWidth - wrap.clientWidth,
+      clipped: inputs
+        .filter((input) => input.scrollWidth > input.clientWidth)
+        .map((input) => input.getAttribute('aria-label') ?? input.id),
+      inputs: inputs.length,
+    }
+  })
+}
 
 test.describe('문맥 막대 배치', () => {
   test('1920×1080에서 환율 입력 오류를 표시해도 문맥 막대 높이가 바뀌지 않는다', async ({

@@ -146,6 +146,24 @@ describe('ConditionTable', () => {
     ).not.toBeInTheDocument()
   })
 
+  it('되돌리기 버튼은 입력 칸 옆이 아니라 기준값 설명과 같은 줄에 두어, 값을 바꿔도 열 폭이 늘어나지 않게 한다', async () => {
+    // Act
+    await renderTable(
+      [],
+      withWorkload(syntheticScenario(), 'chat', { demand: { requestsPerUserPerDay: '12' } }),
+    )
+
+    // Assert: 입력 칸을 감싼 요소에는 버튼이 없고, 버튼과 기준값 설명은 입력 칸 다음의 같은 요소 안에 있다.
+    const input = screen.getByLabelText('업무 chat 1인당 일 요청 수')
+    const button = screen.getByRole('button', {
+      name: '업무 chat 1인당 일 요청 수 기준값으로 되돌리기',
+    })
+    const note = screen.getByText('기준값 10', { exact: false })
+    expect(input.parentElement).not.toContainElement(button)
+    expect(button.parentElement).toContainElement(note)
+    expect(input.compareDocumentPosition(button) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
   it('되돌리기 버튼을 누르면 그 항목만 기준값으로 되돌린다', async () => {
     // Arrange
     const { last } = await renderTable(

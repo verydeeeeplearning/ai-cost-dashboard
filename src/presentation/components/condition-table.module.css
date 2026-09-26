@@ -80,6 +80,18 @@
   background: var(--surface-2);
 }
 
+/*
+ * 되돌리기 버튼과 기준값 설명을 입력 아래의 한 줄에 둔다. 줄을 바꿀 수 있으므로 이 줄의 최소 폭은 버튼과 설명의 가장
+ * 긴 단어 중 넓은 쪽이고, 입력의 최소 폭보다 좁아 표의 열 폭을 늘리지 않는다. 반면 최소 폭을 0으로 줄이지 않으므로,
+ * 입력보다 긴 단어는 옆 칸으로 넘치지 않고 열 폭을 늘린다.
+ */
+.noteRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+}
+
 .note {
   margin: 0;
   font-size: 11.5px;

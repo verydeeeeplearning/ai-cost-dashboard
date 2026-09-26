@@ -47,7 +47,10 @@ interface FieldOptions {
   readonly visibleLabel?: boolean
   /** 입력의 설명이다. 오류 문구 다음에 읽는다. */
   readonly note?: ReactNode
-  /** 입력 옆에 두는 버튼이다. */
+  /**
+   * 입력 아래의 설명 앞에 두는 버튼이다. 입력 옆에 두면 표의 열 폭이 버튼 폭만큼 늘어나 1440px 화면에서 조건 표가
+   * 넘치므로, 설명과 같은 줄에 둔다.
+   */
   readonly action?: ReactNode
 }
 
@@ -124,17 +127,21 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
             'aria-invalid': issue !== undefined,
             'aria-describedby': describedBy === '' ? undefined : describedBy,
           })}
-          {action}
         </div>
         {issue === undefined ? null : (
           <p id={errorId} className={styles.error}>
             {fieldErrorText(issue)}
           </p>
         )}
-        {note === undefined ? null : (
-          <p id={noteId} className={styles.note}>
-            {note}
-          </p>
+        {note === undefined && action === undefined ? null : (
+          <div className={styles.noteRow}>
+            {action}
+            {note === undefined ? null : (
+              <p id={noteId} className={styles.note}>
+                {note}
+              </p>
+            )}
+          </div>
         )}
       </div>
     )
