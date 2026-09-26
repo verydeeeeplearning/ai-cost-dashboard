@@ -9,11 +9,19 @@ import { AnalyzeCrossover } from '@/application/use-cases/analyze-crossover'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
 import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
 import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision-summary'
+import { DeleteScenario } from '@/application/use-cases/delete-scenario'
+import { ListScenarios } from '@/application/use-cases/list-scenarios'
+import { LoadScenario } from '@/application/use-cases/load-scenario'
 import { RunOptimizationExperiments } from '@/application/use-cases/run-optimization-experiments'
+import { SaveScenario } from '@/application/use-cases/save-scenario'
 import type { ExperimentSettingsInput } from '@/application/dtos/scenario-input'
+import type { ScenarioLibraryServices } from '@/presentation/components/scenario-library'
 import {
   FakeHasher,
   FakeReferenceDataRepository,
+  FakeScenarioRepository,
+  FixedClock,
+  SequenceIdGenerator,
   releaseWithDiscounts,
   syntheticRelease,
   syntheticScenario,
@@ -118,4 +126,42 @@ export async function experimentsFixture(
 export const OVERLAPPING_EXPERIMENTS: ExperimentSettingsInput = {
   promptCaching: { enabled: true, workloadIds: ['agent'], readShare: '0.5', writeShare: '0.1' },
   batchProcessing: { enabled: true, workloadIds: ['agent'], share: '0.5' },
+}
+
+/**
+ * 메모리 저장소와 합성 기준정보로 만든 시나리오 저장 유스케이스다. 저장 시각은 2026-09-26T09:00:00.000Z이고, 새 ID는
+ * 'scenario-1'부터 차례로 만든다.
+ */
+export function libraryServices(
+  scenarios: FakeScenarioRepository = new FakeScenarioRepository(),
+): ScenarioLibraryServices {
+  const dependencies = {
+    referenceData: new FakeReferenceDataRepository(),
+    hasher: new FakeHasher(),
+  }
+  const save = new SaveScenario({
+    ...dependencies,
+    scenarios,
+    clock: new FixedClock(),
+    ids: new SequenceIdGenerator(),
+  })
+  const list = new ListScenarios({ scenarios })
+  const load = new LoadScenario({ ...dependencies, scenarios })
+  const remove = new DeleteScenario({ scenarios })
+  return {
+    saveScenario: (request) => save.execute(request),
+    listScenarios: () => list.execute(),
+    loadScenario: (id) => load.execute(id),
+    deleteScenario: (id) => remove.execute(id),
+  }
+}
+
+/** 저장소에 넣을 저장 항목이다. */
+export function savedEntry(
+  id: string,
+  name: string,
+  savedAt: string,
+  scenario: ScenarioInput = syntheticScenario(),
+) {
+  return { id, name, savedAt, scenario }
 }

@@ -86,6 +86,19 @@ function Setter({ transform }: { readonly transform: (scenario: ScenarioInput) =
   )
 }
 
+/** 저장한 시나리오를 불러오는 버튼과 불러온 횟수다. */
+function Loader({ scenario }: { readonly scenario: ScenarioInput }) {
+  const store = useScenarioStore()
+  return (
+    <>
+      <p>{`불러온 횟수 ${store.revision}`}</p>
+      <button type="button" onClick={() => store.replaceScenario(scenario)}>
+        불러오기
+      </button>
+    </>
+  )
+}
+
 const reversedEntries = <T extends object>(value: T): T =>
   Object.fromEntries(Object.entries(value).reverse()) as T
 
@@ -300,6 +313,61 @@ describe('ScenarioStoreProvider', () => {
     ).toBeInTheDocument()
     expect(services.clearUrl).toHaveBeenCalledOnce()
     expect(services.loadDefault).toHaveBeenCalledOnce()
+  })
+
+  it('저장한 시나리오를 불러오면 현재 시나리오를 바꾸고 주소에 기록하며, 화면이 입력 상태를 새로 시작하도록 불러온 횟수를 올린다', async () => {
+    // Arrange
+    const services = fakeServices()
+    const loaded = syntheticScenario({ pricingCondition: 'reserved_1_month' })
+    render(
+      provider(
+        services,
+        '/',
+        <>
+          <Screen name="요약" />
+          <Loader scenario={loaded} />
+        </>,
+      ),
+    )
+    await screen.findByText('요약: 직원 1000, 단가 reserved_1_year, 보기 없음')
+    expect(screen.getByText('불러온 횟수 0')).toBeInTheDocument()
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: '불러오기' }))
+
+    // Assert
+    expect(
+      await screen.findByText('요약: 직원 1000, 단가 reserved_1_month, 보기 없음'),
+    ).toBeInTheDocument()
+    expect(screen.getByText('불러온 횟수 1')).toBeInTheDocument()
+    expect(services.writeToUrl).toHaveBeenLastCalledWith(loaded, {})
+  })
+
+  it('주소 상태가 손상된 오류 상태에서도 저장한 시나리오를 불러와 계산을 시작할 수 있다', async () => {
+    // Arrange
+    const services = fakeServices({
+      status: 'error',
+      error: { code: 'SHARE_STATE_INVALID', message: '손상되었다', issues: [] },
+    })
+    render(
+      provider(
+        services,
+        '/',
+        <>
+          <Screen name="요약" />
+          <Loader scenario={syntheticScenario()} />
+        </>,
+      ),
+    )
+    await screen.findByText('요약: error')
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: '불러오기' }))
+
+    // Assert
+    expect(
+      await screen.findByText('요약: 직원 1000, 단가 reserved_1_year, 보기 없음'),
+    ).toBeInTheDocument()
   })
 
   it('저장소 밖에서 사용하면 오류를 알린다', () => {

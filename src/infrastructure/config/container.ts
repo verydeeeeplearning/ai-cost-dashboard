@@ -5,9 +5,13 @@ import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix
 import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
 import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision-summary'
 import { CreateDefaultScenario } from '@/application/use-cases/create-default-scenario'
+import { DeleteScenario } from '@/application/use-cases/delete-scenario'
 import { ExportResultCsv } from '@/application/use-cases/export-result-csv'
 import { ImportThroughputMeasurements } from '@/application/use-cases/import-throughput-measurements'
+import { ListScenarios } from '@/application/use-cases/list-scenarios'
+import { LoadScenario } from '@/application/use-cases/load-scenario'
 import { RunOptimizationExperiments } from '@/application/use-cases/run-optimization-experiments'
+import { SaveScenario } from '@/application/use-cases/save-scenario'
 import { SwitchWorkloadSet } from '@/application/use-cases/switch-workload-set'
 import { CsvResultExporter } from '@/infrastructure/export/csv-result-exporter'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
@@ -17,6 +21,7 @@ import {
   type ScenarioStorage,
 } from '@/infrastructure/persistence/local-storage-scenario-repository'
 import { UrlShareStateCodec } from '@/infrastructure/persistence/url-share-state-codec'
+import { CryptoIdGenerator, SystemClock } from '@/infrastructure/system/system-services'
 import { JsonReferenceDataRepository } from '@/infrastructure/reference-data/json-reference-data-repository'
 import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
 
@@ -29,6 +34,10 @@ export interface Container {
   readonly composeDecisionSummary: ComposeDecisionSummary
   readonly analyzeCrossover: AnalyzeCrossover
   readonly runOptimizationExperiments: RunOptimizationExperiments
+  readonly saveScenario: SaveScenario
+  readonly listScenarios: ListScenarios
+  readonly loadScenario: LoadScenario
+  readonly deleteScenario: DeleteScenario
   readonly exportResultCsv: ExportResultCsv
   readonly importThroughputMeasurements: ImportThroughputMeasurements
   readonly shareStateCodec: ShareStateCodec
@@ -50,6 +59,9 @@ export function createContainer(options: ContainerOptions = {}): Container {
     workbookRelease.releaseId,
   )
   const dependencies = { referenceData, hasher: new Sha256Hasher() }
+  const scenarios = new LocalStorageScenarioRepository(
+    options.storage ?? (() => globalThis.localStorage),
+  )
   return Object.freeze({
     createDefaultScenario: new CreateDefaultScenario({ referenceData }),
     switchWorkloadSet: new SwitchWorkloadSet({ referenceData }),
@@ -58,14 +70,21 @@ export function createContainer(options: ContainerOptions = {}): Container {
     composeDecisionSummary: new ComposeDecisionSummary(dependencies),
     analyzeCrossover: new AnalyzeCrossover(dependencies),
     runOptimizationExperiments: new RunOptimizationExperiments(dependencies),
+    saveScenario: new SaveScenario({
+      ...dependencies,
+      scenarios,
+      clock: new SystemClock(),
+      ids: new CryptoIdGenerator(),
+    }),
+    listScenarios: new ListScenarios({ scenarios }),
+    loadScenario: new LoadScenario({ ...dependencies, scenarios }),
+    deleteScenario: new DeleteScenario({ scenarios }),
     exportResultCsv: new ExportResultCsv({ ...dependencies, exporter: new CsvResultExporter() }),
     importThroughputMeasurements: new ImportThroughputMeasurements({
       referenceData,
       parser: new ThroughputCsvParser(),
     }),
     shareStateCodec: new UrlShareStateCodec(),
-    scenarioRepository: new LocalStorageScenarioRepository(
-      options.storage ?? (() => globalThis.localStorage),
-    ),
+    scenarioRepository: scenarios,
   })
 }

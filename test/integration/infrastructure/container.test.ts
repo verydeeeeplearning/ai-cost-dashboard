@@ -189,6 +189,40 @@ describe('createContainer', () => {
     expect(difference?.status === 'calculated' && Number(difference.value.amount) > 0).toBe(true)
   })
 
+  it('실제 기준정보의 기본 시나리오를 이름을 붙여 저장하고, 목록에서 불러온 뒤 삭제한다', async () => {
+    // Arrange
+    const items = new Map<string, string>()
+    const storage = {
+      get length() {
+        return items.size
+      },
+      key: (index: number) => [...items.keys()][index] ?? null,
+      getItem: (key: string) => items.get(key) ?? null,
+      setItem: (key: string, value: string) => {
+        items.set(key, value)
+      },
+      removeItem: (key: string) => {
+        items.delete(key)
+      },
+    }
+    const container = createContainer({ storage: () => storage })
+    const scenario = await defaultScenario()
+
+    // Act
+    const saved = valueOf(await container.saveScenario.execute({ name: ' 기본안 ', scenario }))
+    const library = valueOf(await container.listScenarios.execute())
+    const loaded = valueOf(await container.loadScenario.execute(saved.id))
+    const deleted = valueOf(await container.deleteScenario.execute(saved.id))
+
+    // Assert
+    expect(saved.id).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)
+    expect(Number.isNaN(Date.parse(saved.savedAt))).toBe(false)
+    expect(library).toEqual({ entries: [saved], corruptCount: 0 })
+    expect(loaded).toEqual({ ...saved, name: '기본안', scenario })
+    expect(deleted).toEqual({ id: saved.id })
+    expect(items.size).toBe(0)
+  })
+
   describe('기본 저장소', () => {
     afterEach(() => {
       vi.unstubAllGlobals()

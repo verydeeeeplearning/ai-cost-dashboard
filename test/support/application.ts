@@ -1,7 +1,15 @@
 import type { ScenarioInput, ThroughputInput } from '@/application/dtos/scenario-input'
-import { ApplicationError } from '@/application/errors'
+import { ApplicationError, failure, success, type Result } from '@/application/errors'
+import type { Clock } from '@/application/ports/clock'
 import type { Hasher } from '@/application/ports/hasher'
+import type { IdGenerator } from '@/application/ports/id-generator'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
+import type {
+  SavedScenario,
+  SavedScenarioList,
+  SavedScenarioSummary,
+  ScenarioRepository,
+} from '@/application/ports/scenario-repository'
 import type {
   ReferenceRelease,
   ReleaseAssumptionRange,
@@ -373,6 +381,90 @@ export class FakeHasher implements Hasher {
       hash = (hash * 0x100000001b3n) & 0xffffffffffffffffn
     }
     return hash.toString(16).padStart(16, '0').repeat(4)
+  }
+}
+
+/**
+ * 메모리에 저장하는 시나리오 저장소 모의 객체다. 손상된 저장 항목 수와 저장소를 사용할 수 없는 상태를 흉내 낼 수
+ * 있다. 목록은 최근에 저장한 순서다.
+ */
+export class FakeScenarioRepository implements ScenarioRepository {
+  readonly entries = new Map<string, SavedScenario>()
+  corruptCount = 0
+  unavailable = false
+
+  async save(entry: SavedScenario): Promise<Result<SavedScenarioSummary>> {
+    return this.run(() => {
+      this.entries.set(entry.id, entry)
+      return { id: entry.id, name: entry.name, savedAt: entry.savedAt }
+    })
+  }
+
+  async get(id: string): Promise<Result<SavedScenario>> {
+    return this.run(() => {
+      const entry = this.entries.get(id)
+      if (entry === undefined) {
+        throw new ApplicationError('SCENARIO_NOT_FOUND', `저장한 시나리오가 없다: ${id}`)
+      }
+      return entry
+    })
+  }
+
+  async list(): Promise<Result<SavedScenarioList>> {
+    return this.run(() => ({
+      entries: [...this.entries.values()]
+        .map(({ id, name, savedAt }) => ({ id, name, savedAt }))
+        .toSorted((left, right) => (left.savedAt < right.savedAt ? 1 : -1)),
+      corruptCount: this.corruptCount,
+    }))
+  }
+
+  async delete(id: string): Promise<Result<{ readonly id: string }>> {
+    return this.run(() => {
+      if (!this.entries.delete(id)) {
+        throw new ApplicationError('SCENARIO_NOT_FOUND', `저장한 시나리오가 없다: ${id}`)
+      }
+      return { id }
+    })
+  }
+
+  private run<T>(action: () => T): Result<T> {
+    if (this.unavailable) {
+      return failure(
+        new ApplicationError('STORAGE_UNAVAILABLE', '브라우저 저장소를 사용할 수 없다.'),
+      )
+    }
+    try {
+      return success(action())
+    } catch (error) {
+      if (error instanceof ApplicationError) {
+        return failure(error)
+      }
+      throw error
+    }
+  }
+}
+
+/** 정해 둔 시각을 차례로 반환하는 시계 모의 객체다. 마지막 시각 뒤에는 마지막 시각을 반복한다. */
+export class FixedClock implements Clock {
+  private index = 0
+
+  constructor(private readonly times: readonly string[] = ['2026-09-26T09:00:00.000Z']) {}
+
+  now(): string {
+    const time = this.times[Math.min(this.index, this.times.length - 1)] ?? ''
+    this.index += 1
+    return time
+  }
+}
+
+/** 'scenario-1', 'scenario-2'처럼 차례로 ID를 만드는 모의 객체다. */
+export class SequenceIdGenerator implements IdGenerator {
+  private count = 0
+
+  next(): string {
+    this.count += 1
+    return `scenario-${this.count}`
   }
 }
 

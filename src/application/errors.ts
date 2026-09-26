@@ -9,6 +9,7 @@ export type ApplicationErrorCode =
   | 'STORAGE_UNAVAILABLE'
   | 'SCENARIO_NOT_FOUND'
   | 'STORED_SCENARIO_INVALID'
+  | 'SCENARIO_NAME_TAKEN'
   | 'INVALID_MEASUREMENT_FILE'
 
 /** 입력 항목 하나의 오류다. path는 입력 구조의 위치이며, 예를 들어 'workloads.agentic.participationRates.Y1'이다. */
@@ -50,4 +51,15 @@ export function failure<T>(error: ApplicationError): Result<T> {
     ok: false,
     error: Object.freeze({ code: error.code, message: error.message, issues: error.issues }),
   })
+}
+
+/**
+ * 결과의 값을 반환한다. 실패한 결과이면 같은 오류 코드와 항목의 ApplicationError를 던진다. 다른 포트의 결과를 받아
+ * 유스케이스의 실패로 그대로 전달할 때 사용한다.
+ */
+export function valueOrThrow<T>(result: Result<T>): T {
+  if (result.ok) {
+    return result.value
+  }
+  throw new ApplicationError(result.error.code, result.error.message, result.error.issues)
 }

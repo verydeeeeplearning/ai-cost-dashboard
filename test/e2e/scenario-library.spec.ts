@@ -1,0 +1,122 @@
+import { expect, test, type Page } from '@playwright/test'
+
+const bar = (page: Page) => page.getByRole('banner', { name: '시나리오 정보' })
+const library = (page: Page) => page.getByRole('dialog', { name: '시나리오 저장·불러오기' })
+
+async function openLibrary(page: Page) {
+  await bar(page).getByRole('button', { name: '저장·불러오기' }).click()
+  await expect(library(page)).toBeVisible()
+}
+
+async function saveAs(page: Page, name: string) {
+  await openLibrary(page)
+  await library(page).getByRole('textbox', { name: '시나리오 이름' }).fill(name)
+  await library(page).getByRole('button', { name: '저장', exact: true }).click()
+  await expect(library(page).getByText(`'${name}' 시나리오를 저장했다.`)).toBeVisible()
+}
+
+test.describe('시나리오 저장·불러오기', () => {
+  test('직원 수를 바꾼 시나리오를 저장하고, 다른 값으로 바꿔 새로 고친 뒤 불러오면 저장한 값으로 다시 계산한다', async ({
+    page,
+  }) => {
+    await page.goto('/mix')
+    const total = page.getByTestId('selected-total')
+    await expect(total).toHaveText('$1.74M')
+    const employees = page.getByLabel('1년차 직원 수', { exact: true })
+    // 1년차 직원 수가 3,000명이면 선택 조합 합계는 $1.71M, 9,000명이면 $1.79M이다.
+    await employees.fill('3000')
+    await expect(total).toHaveText('$1.71M')
+
+    await saveAs(page, '1년차 3천 명')
+    await library(page).getByRole('button', { name: '닫기' }).click()
+    await employees.fill('9000')
+    await expect(total).toHaveText('$1.79M')
+    await page.reload()
+    await expect(employees).toHaveValue('9000')
+
+    await openLibrary(page)
+    await library(page)
+      .getByRole('listitem')
+      .filter({ hasText: '1년차 3천 명' })
+      .getByRole('button', { name: '불러오기' })
+      .click()
+
+    await expect(library(page)).toBeHidden()
+    await expect(bar(page).getByRole('status', { name: '작업 상태' })).toHaveText(
+      "'1년차 3천 명' 시나리오를 불러왔다.",
+    )
+    await expect(employees).toHaveValue('3000')
+    await expect(total).toHaveText('$1.71M')
+    // 불러온 시나리오를 주소에 기록하므로 새로 고쳐도 유지한다.
+    await page.reload()
+    await expect(employees).toHaveValue('3000')
+    await expect(total).toHaveText('$1.71M')
+  })
+
+  test('같은 이름으로 저장하면 바꿀지 묻고, 삭제한 시나리오는 새로 고친 뒤에도 목록에 없다', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    await expect(bar(page).getByRole('button', { name: 'CSV 내보내기' })).toBeVisible()
+    await saveAs(page, '검토안')
+
+    await library(page).getByRole('button', { name: '저장', exact: true }).click()
+    await expect(library(page).getByRole('alert')).toHaveText(
+      "'검토안' 이름의 시나리오가 이미 있다. 저장한 시나리오를 현재 시나리오로 바꿀 수 있다.",
+    )
+    await library(page).getByRole('button', { name: '바꿔 저장' }).click()
+    await expect(
+      library(page).getByText("'검토안' 시나리오를 현재 시나리오로 바꿨다."),
+    ).toBeVisible()
+    await expect(library(page).getByRole('listitem')).toHaveCount(1)
+
+    const item = library(page).getByRole('listitem').filter({ hasText: '검토안' })
+    await item.getByRole('button', { name: '삭제', exact: true }).click()
+    await item.getByRole('button', { name: '삭제 확인' }).click()
+    await expect(library(page).getByText('저장한 시나리오가 없다.')).toBeVisible()
+
+    await page.reload()
+    await openLibrary(page)
+    await expect(library(page).getByText('저장한 시나리오가 없다.')).toBeVisible()
+  })
+
+  test('브라우저 저장소의 읽을 수 없는 항목은 목록에서 제외하고 개수를 알린다', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    await expect(bar(page).getByRole('button', { name: 'CSV 내보내기' })).toBeVisible()
+    await page.evaluate(() => localStorage.setItem('ai-cost-dashboard:scenario:broken', '{'))
+
+    await openLibrary(page)
+
+    await expect(
+      library(page).getByText('읽을 수 없는 저장 항목 1개는 목록에서 제외했다.'),
+    ).toBeVisible()
+    await expect(library(page).getByText('저장한 시나리오가 없다.')).toBeVisible()
+  })
+
+  test('공유 링크를 복원할 수 없는 오류 상태에서도 저장한 시나리오를 불러와 계산을 시작한다', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    await expect(bar(page).getByRole('button', { name: 'CSV 내보내기' })).toBeVisible()
+    await saveAs(page, '복구용')
+    await library(page).getByRole('button', { name: '닫기' }).click()
+
+    await page.goto('/?s=broken$$')
+    await expect(bar(page)).toContainText('시나리오를 준비하지 못했다.')
+    await openLibrary(page)
+    await expect(library(page).getByRole('textbox', { name: '시나리오 이름' })).toHaveCount(0)
+    await library(page)
+      .getByRole('listitem')
+      .filter({ hasText: '복구용' })
+      .getByRole('button', { name: '불러오기' })
+      .click()
+
+    await expect(bar(page).getByRole('status', { name: '작업 상태' })).toHaveText(
+      "'복구용' 시나리오를 불러왔다.",
+    )
+    await expect(page.getByRole('tablist', { name: '결정 질문' })).toBeVisible()
+    await expect(bar(page).getByRole('button', { name: 'CSV 내보내기' })).toBeVisible()
+  })
+})

@@ -52,12 +52,20 @@ export interface ScenarioStore {
   readonly setView: (view: Required<ScenarioView>) => void
   /** 주소의 시나리오를 지우고 기본 시나리오를 불러온다. */
   readonly startWithDefault: () => void
+  /**
+   * 저장한 시나리오를 불러와 현재 시나리오를 바꾸고 주소에 기록한다. 보기 상태는 유지한다. 주소 상태가 손상된 오류
+   * 상태에서도 불러올 수 있다.
+   */
+  readonly replaceScenario: (scenario: ScenarioInput) => void
+  /** 불러오기로 시나리오를 바꾼 횟수다. 입력 상태를 가진 화면은 이 값을 key에 넣어 입력 상태를 새로 시작한다. */
+  readonly revision: number
 }
 
 interface StoreState {
   readonly load: ScenarioLoadState
   /** 사용자가 바꾼 횟수다. 값이 바뀌면 현재 상태를 주소에 기록한다. */
   readonly changes: number
+  readonly revision: number
 }
 
 const ScenarioStoreContext = createContext<ScenarioStore | undefined>(undefined)
@@ -86,13 +94,17 @@ export function ScenarioStoreProvider({
   locationKey,
   children,
 }: ScenarioStoreProviderProps) {
-  const [store, setStore] = useState<StoreState>({ load: { status: 'loading' }, changes: 0 })
+  const [store, setStore] = useState<StoreState>({
+    load: { status: 'loading' },
+    changes: 0,
+    revision: 0,
+  })
 
   useEffect(() => {
     let cancelled = false
     void services.loadInitial().then((load) => {
       if (!cancelled) {
-        setStore({ load, changes: 0 })
+        setStore((current) => ({ ...current, load, changes: 0 }))
       }
     })
     return () => {
@@ -122,7 +134,7 @@ export function ScenarioStoreProvider({
     setStore((current) =>
       current.load.status !== 'ready' || sameContent(current.load.scenario, scenario)
         ? current
-        : { load: { ...current.load, scenario }, changes: current.changes + 1 },
+        : { ...current, load: { ...current.load, scenario }, changes: current.changes + 1 },
     )
   }, [])
 
@@ -131,19 +143,40 @@ export function ScenarioStoreProvider({
       current.load.status !== 'ready' ||
       (current.load.viewMode === view.viewMode && current.load.questionType === view.questionType)
         ? current
-        : { load: { ...current.load, ...view }, changes: current.changes + 1 },
+        : { ...current, load: { ...current.load, ...view }, changes: current.changes + 1 },
     )
   }, [])
 
   const startWithDefault = useCallback(() => {
     services.clearUrl()
-    setStore({ load: { status: 'loading' }, changes: 0 })
-    void services.loadDefault().then((load) => setStore({ load, changes: 0 }))
+    setStore((current) => ({ ...current, load: { status: 'loading' }, changes: 0 }))
+    void services
+      .loadDefault()
+      .then((load) => setStore((current) => ({ ...current, load, changes: 0 })))
   }, [services])
 
+  const replaceScenario = useCallback((scenario: ScenarioInput) => {
+    setStore((current) => ({
+      load: {
+        status: 'ready',
+        scenario,
+        ...(current.load.status === 'ready' ? viewOf(current.load) : {}),
+      },
+      changes: current.changes + 1,
+      revision: current.revision + 1,
+    }))
+  }, [])
+
   const value = useMemo<ScenarioStore>(
-    () => ({ state: store.load, setScenario, setView, startWithDefault }),
-    [store.load, setScenario, setView, startWithDefault],
+    () => ({
+      state: store.load,
+      setScenario,
+      setView,
+      startWithDefault,
+      replaceScenario,
+      revision: store.revision,
+    }),
+    [store.load, store.revision, setScenario, setView, startWithDefault, replaceScenario],
   )
   return <ScenarioStoreContext.Provider value={value}>{children}</ScenarioStoreContext.Provider>
 }

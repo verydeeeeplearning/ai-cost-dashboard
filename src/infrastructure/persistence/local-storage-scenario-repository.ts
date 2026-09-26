@@ -2,13 +2,14 @@ import { z } from 'zod'
 import { ApplicationError, failure, success, type Result } from '@/application/errors'
 import type {
   SavedScenario,
+  SavedScenarioList,
   SavedScenarioSummary,
   ScenarioRepository,
 } from '@/application/ports/scenario-repository'
 import { issuesOf, parseJsonStrict, scenarioInputSchema } from './scenario-schema'
 
 /** 브라우저 저장소(localStorage)에서 사용하는 기능이다. */
-export type ScenarioStorage = Pick<Storage, 'getItem' | 'setItem' | 'key' | 'length'>
+export type ScenarioStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem' | 'key' | 'length'>
 
 const KEY_PREFIX = 'ai-cost-dashboard:scenario:'
 
@@ -59,19 +60,37 @@ export class LocalStorageScenarioRepository implements ScenarioRepository {
     })
   }
 
-  async list(): Promise<Result<readonly SavedScenarioSummary[]>> {
+  /** 이 앱의 저장 항목만 읽는다. 읽을 수 없는 항목은 목록에서 빼고 개수만 알린다. */
+  async list(): Promise<Result<SavedScenarioList>> {
     return this.withStorage((storage) => {
       const summaries: SavedScenarioSummary[] = []
+      let corruptCount = 0
       for (let index = 0; index < storage.length; index += 1) {
         const key = storage.key(index)
-        const saved = key?.startsWith(KEY_PREFIX)
-          ? parseEntry(storage.getItem(key) ?? '')
-          : undefined
-        if (saved !== undefined) {
+        if (!key?.startsWith(KEY_PREFIX)) {
+          continue
+        }
+        const saved = parseEntry(storage.getItem(key) ?? '')
+        if (saved === undefined) {
+          corruptCount += 1
+        } else {
           summaries.push(summaryOf(saved))
         }
       }
-      return summaries.toSorted((left, right) => (left.savedAt < right.savedAt ? 1 : -1))
+      return {
+        entries: summaries.toSorted((left, right) => (left.savedAt < right.savedAt ? 1 : -1)),
+        corruptCount,
+      }
+    })
+  }
+
+  async delete(id: string): Promise<Result<{ readonly id: string }>> {
+    return this.withStorage((storage) => {
+      if (storage.getItem(KEY_PREFIX + id) === null) {
+        throw new ApplicationError('SCENARIO_NOT_FOUND', `저장한 시나리오가 없다: ${id}`)
+      }
+      storage.removeItem(KEY_PREFIX + id)
+      return { id }
     })
   }
 

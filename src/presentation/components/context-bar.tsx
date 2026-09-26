@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
 import { MAX_DECIMAL_TEXT_LENGTH, type ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ExchangeRateDto, ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
 import type { Result } from '@/application/errors'
@@ -8,6 +8,7 @@ import type { ExportedFile } from '@/application/ports/result-exporter'
 import { COPY, PRICING_CONDITION_LABELS, UNIT_LABELS } from '@/presentation/copy'
 import {
   viewOf,
+  type ReadyScenario,
   type ScenarioLoadState,
   type ScenarioView,
 } from '@/presentation/state/scenario-store'
@@ -16,6 +17,7 @@ import { groupDigits } from '@/presentation/view-models/format'
 import { withDisplayCurrency, withScenarioField } from '@/presentation/view-models/scenario-edits'
 import styles from './context-bar.module.css'
 import { downloadFile } from './download-file'
+import { ScenarioLibrary, type ScenarioLibraryConnection } from './scenario-library'
 
 /** 환율 입력 형식이다. 0보다 큰 10진 숫자이고, 소수점 이하는 12자리까지다. */
 const RATE_PATTERN = /^\d+(\.\d{1,12})?$/
@@ -38,6 +40,8 @@ interface ContextBarProps {
   /** 시나리오와 보기 상태를 복원하는 공유 링크를 만든다. 만들 수 없으면 예외를 던진다. */
   readonly buildShareUrl: (scenario: ScenarioInput, view: ScenarioView) => string
   readonly download?: (file: ExportedFile) => void
+  /** 저장한 시나리오를 다루는 기능이다. 없으면 시나리오 저장·불러오기 버튼을 표시하지 않는다. */
+  readonly library?: ScenarioLibraryConnection
 }
 
 interface Calculated {
@@ -47,8 +51,9 @@ interface Calculated {
 
 /**
  * 모든 화면의 위에 두는 문맥 막대다. 현재 시나리오의 기준정보 버전, 견적 방식, 가격 기준, 단가 조건, 표시 통화,
- * 계산 실행 ID를 표시하고, 견적 방식과 표시 통화 전환, 환율 입력, 공유 링크, CSV 내보내기를 제공한다. 계산 실행 ID는 현재 시나리오를
- * 계산한 결과이며, 계산이 끝나기 전에는 이전 ID를 표시하지 않는다.
+ * 계산 실행 ID를 표시하고, 견적 방식과 표시 통화 전환, 환율 입력, 시나리오 저장·불러오기, 공유 링크, CSV 내보내기를
+ * 제공한다. 계산 실행 ID는 현재 시나리오를 계산한 결과이며, 계산이 끝나기 전에는 이전 ID를 표시하지 않는다. 시나리오를
+ * 준비하지 못한 오류 상태에서도 저장한 시나리오는 불러올 수 있다.
  */
 export function ContextBar({
   state,
@@ -56,6 +61,7 @@ export function ContextBar({
   onScenarioChange,
   buildShareUrl,
   download,
+  library,
 }: ContextBarProps) {
   const scenario = state.status === 'ready' ? state.scenario : undefined
   const [calculated, setCalculated] = useState<Calculated>()
@@ -81,16 +87,55 @@ export function ContextBar({
   }, [scenario, services])
 
   const copy = COPY.contextBar
-  if (state.status !== 'ready') {
-    return (
-      <header aria-label={copy.label} className={styles.bar}>
+  const ready = state.status === 'ready' ? state : undefined
+  const showActions = ready !== undefined || (state.status === 'error' && library !== undefined)
+  return (
+    <header aria-label={copy.label} className={styles.bar}>
+      {ready === undefined ? (
         <p className={styles.placeholder}>
           {state.status === 'loading' ? copy.loading : copy.unavailable}
         </p>
-      </header>
-    )
-  }
+      ) : (
+        <ScenarioFacts
+          state={ready}
+          calculated={calculated}
+          lastOverview={lastOverview}
+          services={services}
+          {...(onScenarioChange === undefined ? {} : { onScenarioChange })}
+        />
+      )}
+      {showActions ? (
+        // 오류 상태에서 저장한 시나리오를 불러와도 같은 버튼 영역을 유지해, 불러온 결과 알림과 이름을 이어서 표시한다.
+        <BarActions
+          key="actions"
+          ready={ready}
+          services={services}
+          buildShareUrl={buildShareUrl}
+          download={download ?? downloadFile}
+          library={library}
+        />
+      ) : null}
+    </header>
+  )
+}
 
+interface ScenarioFactsProps {
+  readonly state: ReadyScenario
+  readonly calculated: Calculated | undefined
+  /** 마지막으로 계산에 성공한 결과다. 기준정보 릴리스가 같으면 계산하는 동안에도 기준정보와 통화를 표시한다. */
+  readonly lastOverview: ScenarioOverviewDto | undefined
+  readonly services: ContextBarServices
+  readonly onScenarioChange?: (scenario: ScenarioInput) => void
+}
+
+function ScenarioFacts({
+  state,
+  calculated,
+  lastOverview,
+  services,
+  onScenarioChange,
+}: ScenarioFactsProps) {
+  const copy = COPY.contextBar
   const current = calculated?.scenario === state.scenario ? calculated.result : undefined
   const runText =
     current === undefined
@@ -110,41 +155,32 @@ export function ContextBar({
         : COPY.record.unverified
 
   return (
-    <header aria-label={copy.label} className={styles.bar}>
-      <dl className={styles.facts}>
-        <Fact label={copy.release} value={record?.releaseTitle ?? copy.pending} />
-        <WorkloadSetField
-          scenario={state.scenario}
-          overview={overview}
-          services={services}
-          {...(onScenarioChange === undefined ? {} : { onScenarioChange })}
-        />
-        <Fact
-          label={copy.priceAsOf}
-          value={record === undefined ? copy.pending : `${record.priceAsOf} · ${verification}`}
-        />
-        <Fact
-          label={copy.pricingCondition}
-          value={
-            PRICING_CONDITION_LABELS[state.scenario.pricingCondition] ??
-            state.scenario.pricingCondition
-          }
-        />
-        <CurrencyField
-          scenario={state.scenario}
-          overview={overview}
-          {...(onScenarioChange === undefined ? {} : { onScenarioChange })}
-        />
-        <Fact label={copy.runId} value={runText} mono={current?.ok === true} />
-      </dl>
-      <BarActions
+    <dl className={styles.facts}>
+      <Fact label={copy.release} value={record?.releaseTitle ?? copy.pending} />
+      <WorkloadSetField
         scenario={state.scenario}
-        view={viewOf(state)}
+        overview={overview}
         services={services}
-        buildShareUrl={buildShareUrl}
-        download={download ?? downloadFile}
+        {...(onScenarioChange === undefined ? {} : { onScenarioChange })}
       />
-    </header>
+      <Fact
+        label={copy.priceAsOf}
+        value={record === undefined ? copy.pending : `${record.priceAsOf} · ${verification}`}
+      />
+      <Fact
+        label={copy.pricingCondition}
+        value={
+          PRICING_CONDITION_LABELS[state.scenario.pricingCondition] ??
+          state.scenario.pricingCondition
+        }
+      />
+      <CurrencyField
+        scenario={state.scenario}
+        overview={overview}
+        {...(onScenarioChange === undefined ? {} : { onScenarioChange })}
+      />
+      <Fact label={copy.runId} value={runText} mono={current?.ok === true} />
+    </dl>
   )
 }
 
@@ -414,20 +450,28 @@ function isExchangeRate(text: string): boolean {
 }
 
 interface BarActionsProps {
-  readonly scenario: ScenarioInput
-  readonly view: ScenarioView
+  /** 현재 시나리오다. 없으면 공유 링크와 CSV 내보내기를 표시하지 않는다. */
+  readonly ready: ReadyScenario | undefined
   readonly services: ContextBarServices
   readonly buildShareUrl: (scenario: ScenarioInput, view: ScenarioView) => string
   readonly download: (file: ExportedFile) => void
+  readonly library: ScenarioLibraryConnection | undefined
 }
 
-function BarActions({ scenario, view, services, buildShareUrl, download }: BarActionsProps) {
+/**
+ * 문맥 막대의 버튼 영역이다. 작업 결과는 한 알림 영역에 표시한다. 시나리오 저장 창의 이름 칸에는 마지막으로 저장하거나
+ * 불러온 이름을 채운다.
+ */
+function BarActions({ ready, services, buildShareUrl, download, library }: BarActionsProps) {
   const copy = COPY.contextBar
   const [shareUrl, setShareUrl] = useState<string>()
   const [message, setMessage] = useState('')
+  const [libraryOpen, setLibraryOpen] = useState(false)
+  const [libraryName, setLibraryName] = useState('')
   const shareButton = useRef<HTMLButtonElement>(null)
+  const closeLibrary = useCallback(() => setLibraryOpen(false), [])
 
-  const share = async () => {
+  const share = async (scenario: ScenarioInput, view: ScenarioView) => {
     let url: string
     try {
       url = buildShareUrl(scenario, view)
@@ -457,7 +501,7 @@ function BarActions({ scenario, view, services, buildShareUrl, download }: BarAc
     }
   }
 
-  const exportCsv = async () => {
+  const exportCsv = async (scenario: ScenarioInput) => {
     const result = await services.exportCsv(scenario)
     if (result.ok) {
       download(result.value)
@@ -466,23 +510,62 @@ function BarActions({ scenario, view, services, buildShareUrl, download }: BarAc
     }
   }
 
+  const openLibrary = () => {
+    setShareUrl(undefined)
+    setLibraryOpen(true)
+  }
+
   return (
     <div className={styles.actions} onKeyDown={onKeyDown}>
-      <p role="status" aria-label={copy.shareStatus} className={styles.message}>
+      <p role="status" aria-label={copy.actionStatus} className={styles.message}>
         {message}
       </p>
-      <button
-        ref={shareButton}
-        type="button"
-        className={styles.button}
-        aria-expanded={shareUrl !== undefined}
-        onClick={() => void share()}
-      >
-        {copy.shareButton}
-      </button>
-      <button type="button" className={styles.button} onClick={() => void exportCsv()}>
-        {copy.exportButton}
-      </button>
+      {library === undefined ? null : (
+        <button
+          type="button"
+          className={styles.button}
+          aria-haspopup="dialog"
+          aria-expanded={libraryOpen}
+          onClick={openLibrary}
+        >
+          {copy.libraryButton}
+        </button>
+      )}
+      {ready === undefined ? null : (
+        <>
+          <button
+            ref={shareButton}
+            type="button"
+            className={styles.button}
+            aria-expanded={shareUrl !== undefined}
+            onClick={() => void share(ready.scenario, viewOf(ready))}
+          >
+            {copy.shareButton}
+          </button>
+          <button
+            type="button"
+            className={styles.button}
+            onClick={() => void exportCsv(ready.scenario)}
+          >
+            {copy.exportButton}
+          </button>
+        </>
+      )}
+      {library === undefined || !libraryOpen ? null : (
+        <ScenarioLibrary
+          scenario={ready?.scenario}
+          services={library.services}
+          initialName={libraryName}
+          onSaved={(summary) => setLibraryName(summary.name)}
+          onLoaded={(loaded) => {
+            library.onLoad(loaded.scenario)
+            setLibraryName(loaded.name)
+            setMessage(COPY.scenarioLibrary.loaded(loaded.name))
+            setLibraryOpen(false)
+          }}
+          onClose={closeLibrary}
+        />
+      )}
       {shareUrl === undefined ? null : (
         <div className={styles.sharePanel}>
           <label className={styles.shareLabel}>

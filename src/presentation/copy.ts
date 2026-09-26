@@ -577,7 +577,9 @@ export const COPY = {
     failed: (code: string) => `계산할 수 없음(${code})`,
     shareButton: '공유 링크 만들기',
     shareLabel: '공유 링크',
-    shareStatus: '공유 상태',
+    /** 공유 링크, CSV 내보내기, 시나리오 불러오기의 결과를 알리는 영역의 이름이다. */
+    actionStatus: '작업 상태',
+    libraryButton: '저장·불러오기',
     closeShare: '공유 링크 닫기',
     close: '닫기',
     copied: '공유 링크를 복사했다.',
@@ -603,6 +605,51 @@ export const COPY = {
     userRateTag: '사용자 입력',
     rejectedRateTag: '적용하지 않음',
     invalidRate: '환율은 0보다 큰 숫자로 입력한다.',
+  },
+  scenarioLibrary: {
+    title: '시나리오 저장·불러오기',
+    storageNotice:
+      '저장한 시나리오는 이 브라우저에만 보관한다. 다른 브라우저나 기기에서는 볼 수 없고, 브라우저 데이터를 삭제하면 함께 삭제된다.',
+    saveTitle: '현재 시나리오 저장',
+    nameLabel: '시나리오 이름',
+    save: '저장',
+    noScenario: '현재 시나리오를 준비하지 못해 저장할 수 없다. 저장한 시나리오는 불러올 수 있다.',
+    nameRequired: '시나리오 이름을 입력한다.',
+    nameTooLong: (max: number) => `시나리오 이름은 ${max}자 이하로 입력한다.`,
+    nameTaken: (name: string) =>
+      `'${name}' 이름의 시나리오가 이미 있다. 저장한 시나리오를 현재 시나리오로 바꿀 수 있다.`,
+    overwrite: '바꿔 저장',
+    cancel: '취소',
+    saved: (name: string) => `'${name}' 시나리오를 저장했다.`,
+    overwritten: (name: string) => `'${name}' 시나리오를 현재 시나리오로 바꿨다.`,
+    invalidScenario:
+      '현재 시나리오에 계산할 수 없는 입력이 있어 저장하지 않았다. 입력 오류를 고친 뒤 저장한다.',
+    saveUnavailable:
+      '브라우저 저장소를 사용할 수 없어 저장하지 않았다. 개인 정보 보호 모드이거나 저장 공간이 부족할 수 있다.',
+    saveFailed: (code: string) => `시나리오를 저장하지 못했다(${code}).`,
+    listTitle: '저장한 시나리오',
+    loadNotice: '불러오면 현재 시나리오를 바꾼다. 현재 시나리오를 보관하려면 먼저 저장한다.',
+    listLoading: '저장한 시나리오를 확인하는 중이다.',
+    empty: '저장한 시나리오가 없다.',
+    corrupt: (count: number) => `읽을 수 없는 저장 항목 ${count}개는 목록에서 제외했다.`,
+    listUnavailable:
+      '브라우저 저장소를 사용할 수 없어 저장한 시나리오를 표시할 수 없다. 개인 정보 보호 모드이거나 브라우저가 저장소 접근을 차단했을 수 있다.',
+    listFailed: (code: string) => `저장한 시나리오를 표시하지 못했다(${code}).`,
+    savedAt: (time: string) => `${time} 저장`,
+    load: '불러오기',
+    delete: '삭제',
+    deleteConfirm: (name: string) => `'${name}' 시나리오를 삭제한다. 삭제하면 되돌릴 수 없다.`,
+    confirmDelete: '삭제 확인',
+    deleted: (name: string) => `'${name}' 시나리오를 삭제했다.`,
+    deleteUnavailable: '브라우저 저장소를 사용할 수 없어 삭제하지 않았다.',
+    deleteFailed: (code: string) => `시나리오를 삭제하지 못했다(${code}).`,
+    notFound:
+      '저장한 시나리오를 찾을 수 없다. 다른 곳에서 삭제했을 수 있으므로 목록을 다시 표시했다.',
+    loadCorrupt: '저장한 시나리오가 손상되어 불러올 수 없다.',
+    loadUnavailable: '브라우저 저장소를 사용할 수 없어 불러오지 않았다.',
+    loadInvalid: (code: string) =>
+      `지금의 기준정보나 계산 규칙으로 계산할 수 없는 시나리오라 불러오지 않았다(${code}).`,
+    loaded: (name: string) => `'${name}' 시나리오를 불러왔다.`,
   },
   statement: {
     status: {

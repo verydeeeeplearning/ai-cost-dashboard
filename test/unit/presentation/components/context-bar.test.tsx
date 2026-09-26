@@ -13,11 +13,12 @@ import type { ScenarioLoadState } from '@/presentation/state/scenario-store'
 import {
   FakeHasher,
   FakeReferenceDataRepository,
+  FakeScenarioRepository,
   syntheticScenario,
   taskScenario,
   twoSetRepository,
 } from '../../../support/application'
-import { mixFixture } from '../../../support/presentation'
+import { libraryServices, mixFixture, savedEntry } from '../../../support/presentation'
 
 function services(
   referenceData: FakeReferenceDataRepository = new FakeReferenceDataRepository(),
@@ -223,7 +224,7 @@ describe('ContextBar', () => {
     await userEvent.click(screen.getByRole('button', { name: '공유 링크 만들기' }))
 
     // Assert
-    expect(screen.getByRole('status', { name: '공유 상태' })).toHaveTextContent(
+    expect(screen.getByRole('status', { name: '작업 상태' })).toHaveTextContent(
       '공유 링크를 만들 수 없다. 입력 값의 길이를 확인한다.',
     )
     expect(screen.queryByRole('textbox', { name: '공유 링크' })).not.toBeInTheDocument()
@@ -557,5 +558,134 @@ describe('ContextBar 표시 통화', () => {
     // Assert
     await currencySelect()
     expect(within(bar()).queryByRole('textbox', { name: /환율/ })).toBeNull()
+  })
+})
+
+describe('ContextBar 시나리오 저장·불러오기', () => {
+  const SAVED = syntheticScenario({ pricingCondition: 'on_demand' })
+  const RESTORE_ERROR: ScenarioLoadState = {
+    status: 'error',
+    error: { code: 'SHARE_STATE_INVALID', message: '해석할 수 없다', issues: [] },
+  }
+
+  function libraryWith(repository: FakeScenarioRepository = new FakeScenarioRepository()) {
+    return { services: libraryServices(repository), onLoad: vi.fn() }
+  }
+
+  function savedRepository() {
+    const repository = new FakeScenarioRepository()
+    repository.entries.set(
+      'plan-a',
+      savedEntry('plan-a', '예산 검토안', '2026-09-20T09:00:00.000Z', SAVED),
+    )
+    return repository
+  }
+
+  const openButton = () => within(bar()).getByRole('button', { name: '저장·불러오기' })
+  const libraryDialog = () => screen.findByRole('dialog', { name: '시나리오 저장·불러오기' })
+
+  it('저장·불러오기 창에서 불러온 시나리오를 저장소에 전달하고, 창을 닫은 뒤 불러왔음을 알린다', async () => {
+    // Arrange
+    const library = libraryWith(savedRepository())
+    renderBar(ready(), { library })
+    const user = userEvent.setup()
+    await user.click(openButton())
+
+    // Act
+    await user.click(await within(await libraryDialog()).findByRole('button', { name: '불러오기' }))
+
+    // Assert
+    await waitFor(() => expect(library.onLoad).toHaveBeenCalledWith(SAVED))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(screen.getByRole('status', { name: '작업 상태' })).toHaveTextContent(
+      "'예산 검토안' 시나리오를 불러왔다.",
+    )
+    expect(openButton()).toHaveFocus()
+  })
+
+  it('저장하거나 불러온 이름을 다음에 창을 열 때 이름 칸에 채운다', async () => {
+    // Arrange
+    renderBar(ready(), { library: libraryWith() })
+    const user = userEvent.setup()
+    await user.click(openButton())
+    const dialog = await libraryDialog()
+    await user.type(within(dialog).getByRole('textbox', { name: '시나리오 이름' }), '예산 검토안')
+    await user.click(within(dialog).getByRole('button', { name: '저장' }))
+    await within(dialog).findByText("'예산 검토안' 시나리오를 저장했다.")
+    await user.click(within(dialog).getByRole('button', { name: '닫기' }))
+
+    // Act
+    await user.click(openButton())
+
+    // Assert
+    expect(
+      within(await libraryDialog()).getByRole('textbox', { name: '시나리오 이름' }),
+    ).toHaveValue('예산 검토안')
+  })
+
+  it('저장·불러오기 창을 열면 열려 있던 공유 링크 창을 닫는다', async () => {
+    // Arrange
+    renderBar(ready(), { library: libraryWith() })
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: '공유 링크 만들기' }))
+
+    // Act
+    await user.click(openButton())
+
+    // Assert
+    await libraryDialog()
+    expect(screen.queryByRole('textbox', { name: '공유 링크' })).toBeNull()
+  })
+
+  it('시나리오를 준비하지 못한 오류 상태에서는 저장·불러오기 버튼만 표시한다', () => {
+    // Act
+    renderBar(RESTORE_ERROR, {
+      services: { calculateScenario: vi.fn(), exportCsv: vi.fn(), switchWorkloadSet: vi.fn() },
+      library: libraryWith(),
+    })
+
+    // Assert
+    expect(bar()).toHaveTextContent('시나리오를 준비하지 못했다.')
+    expect(
+      within(bar())
+        .getAllByRole('button')
+        .map((button) => button.textContent),
+    ).toEqual(['저장·불러오기'])
+  })
+
+  it('오류 상태에서 저장한 시나리오를 불러오면 시나리오 정보를 표시하고, 불러왔음을 계속 알린다', async () => {
+    // Arrange
+    const repository = savedRepository()
+    function RestoringBar() {
+      const [state, setState] = useState<ScenarioLoadState>(RESTORE_ERROR)
+      return (
+        <ContextBar
+          state={state}
+          services={sharedServices}
+          buildShareUrl={() => 'https://example.test/?s=shared'}
+          download={() => undefined}
+          library={{
+            services: libraryServices(repository),
+            onLoad: (scenario) => setState(ready(scenario)),
+          }}
+        />
+      )
+    }
+    render(<RestoringBar />)
+    const user = userEvent.setup()
+    await user.click(openButton())
+    const dialog = await libraryDialog()
+    expect(within(dialog).queryByRole('textbox', { name: '시나리오 이름' })).toBeNull()
+
+    // Act
+    await user.click(await within(dialog).findByRole('button', { name: '불러오기' }))
+
+    // Assert
+    await waitFor(() => expect(fact('단가 조건')).toBe('온디맨드'))
+    expect(screen.getByRole('status', { name: '작업 상태' })).toHaveTextContent(
+      "'예산 검토안' 시나리오를 불러왔다.",
+    )
+    expect(openButton()).toHaveFocus()
+    expect(within(bar()).getByRole('button', { name: '공유 링크 만들기' })).toBeVisible()
   })
 })

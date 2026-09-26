@@ -22,7 +22,9 @@ export function SummaryPage() {
   return (
     <ScenarioGate state={store.state} onStartWithDefault={store.startWithDefault}>
       {(state) => (
+        // 저장한 시나리오를 불러오면 예산 입력처럼 화면이 가진 입력 상태를 새로 시작한다.
         <SummaryContent
+          key={store.revision}
           state={state}
           onStateChange={store.setView}
           onScenarioChange={store.setScenario}

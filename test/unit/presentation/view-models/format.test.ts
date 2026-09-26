@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   costStatusLabel,
   formatDelta,
+  formatLocalDateTime,
   formatMoney,
   formatMoneyFull,
   formatPercent,
@@ -171,5 +172,19 @@ describe('원화 금액 형식', () => {
 
   it('원화 차이 금액에 증감 부호를 붙인다', () => {
     expect(formatDelta(krw('21372000'))).toBe('+₩2140만')
+  })
+})
+
+describe('formatLocalDateTime', () => {
+  it('ISO 시각을 사용자 시간대의 연월일과 시분으로 표기한다', () => {
+    // Arrange: 사용자 시간대의 2026-09-05 08:05를 ISO 문자열로 만든다.
+    const iso = new Date(2026, 8, 5, 8, 5).toISOString()
+
+    // Act & Assert
+    expect(formatLocalDateTime(iso)).toBe('2026-09-05 08:05')
+  })
+
+  it('해석할 수 없는 시각은 받은 문자열을 그대로 표시한다', () => {
+    expect(formatLocalDateTime('저장 시각 없음')).toBe('저장 시각 없음')
   })
 })

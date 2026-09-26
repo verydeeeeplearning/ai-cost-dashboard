@@ -661,3 +661,61 @@ test.describe('비용 절감 실험 화면 배치', () => {
     expect(layout.settings.width).toBeCloseTo(layout.contentWidth, 0)
   })
 })
+
+test.describe('시나리오 저장·불러오기 배치', () => {
+  test('1920×1080에서 저장·불러오기 버튼을 추가해도 문맥 막대는 한 줄이다', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await page.goto('/')
+    const bar = page.getByRole('banner', { name: '시나리오 정보' })
+    await expect(bar.getByRole('button', { name: '저장·불러오기' })).toBeVisible()
+    await expect(bar).not.toContainText('계산하는 중')
+    await expect(bar).not.toContainText('확인하는 중')
+
+    const height = await bar.evaluate((node) => node.getBoundingClientRect().height)
+
+    // 막대의 최소 높이는 56px이고, 아래 테두리 1px을 허용한다.
+    expect(height).toBeLessThanOrEqual(57)
+  })
+
+  for (const viewport of [
+    { width: 1920, height: 1080 },
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 저장·불러오기 창을 화면 오른쪽에 열고, 가로 넘침 없이 이름 칸과 목록 제목을 첫 화면에 표시한다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/')
+      const bar = page.getByRole('banner', { name: '시나리오 정보' })
+      await bar.getByRole('button', { name: '저장·불러오기' }).click()
+      const dialog = page.getByRole('dialog', { name: '시나리오 저장·불러오기' })
+      await expect(dialog.getByText('저장한 시나리오가 없다.')).toBeVisible()
+
+      const metrics = await dialog.evaluate((node) => {
+        const box = node.getBoundingClientRect()
+        const root = document.documentElement
+        return {
+          right: box.right,
+          width: box.width,
+          top: box.top,
+          height: box.height,
+          clientWidth: root.clientWidth,
+          clientHeight: root.clientHeight,
+          scrollWidth: root.scrollWidth,
+          drawerScrollWidth: node.scrollWidth,
+          drawerClientWidth: node.clientWidth,
+        }
+      })
+
+      expect(metrics.right).toBeCloseTo(metrics.clientWidth, 0)
+      expect(metrics.width).toBeCloseTo(Math.min(560, metrics.clientWidth), 0)
+      expect(metrics.top).toBe(0)
+      expect(metrics.height).toBeCloseTo(metrics.clientHeight, 0)
+      expect(metrics.scrollWidth).toBe(metrics.clientWidth)
+      expect(metrics.drawerScrollWidth).toBe(metrics.drawerClientWidth)
+      await expect(dialog.getByRole('textbox', { name: '시나리오 이름' })).toBeInViewport()
+      await expect(dialog.getByRole('heading', { name: '저장한 시나리오' })).toBeInViewport()
+    })
+  }
+})

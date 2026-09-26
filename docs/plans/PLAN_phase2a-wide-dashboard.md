@@ -346,7 +346,7 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 ### Phase 6: 최적화 실험과 시나리오 저장
 
 **Goal**: 현재 시나리오의 복사본에 비용 절감 실험 6종을 적용해 다시 계산하는 화면과, 시나리오에 이름을 붙여 저장·불러오기·삭제하는 기능을 추가한다.
-**Status**: In Progress (6-1, 6-2, 6-3 완료)
+**Status**: In Progress (6-1, 6-2, 6-3, 6-4 완료, 검토와 main 반영 남음)
 
 #### 설계 결정 (2026-09-26)
 
@@ -382,17 +382,17 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 - [x] Test 6.3a: 실험 유스케이스
   - File(s): `test/unit/application/use-cases/run-optimization-experiments.test.ts`, `test/unit/application/scenario/experiment-settings.test.ts`, `test/integration/infrastructure/url-share-state-codec.test.ts`, `test/unit/application/use-cases/switch-workload-set.test.ts`
   - Scenarios: 실험별 결과와 결합 결과, 실험 간 중복 효과, 업무별 금액(나눈 요청 합산), 입력 필요와 입력 오류 상태, 표시 통화 환산, 실험 설정 입력 검사, 기준 실행 ID가 실험 설정과 무관한지 확인, 공유 링크의 실험 설정 왕복 복원, 업무 묶음 전환 시 실험 범위 제한
-- [ ] Test 6.3b: 저장 유스케이스
+- [x] Test 6.3b: 저장 유스케이스
   - File(s): `save-scenario.test.ts`, `list-scenarios.test.ts`, `load-scenario.test.ts`, `delete-scenario.test.ts`
   - Scenarios: 저장, 목록, 불러오기, 삭제, 이름 중복과 덮어쓰기, 손상된 저장 항목 제외
 - [x] Test 6.4a: 실험 화면
   - File(s): `test/unit/presentation/components/experiments-screen.test.tsx`, `experiment-effect-chart.test.tsx`, `experiment-totals.test.tsx`, `test/unit/presentation/view-models/experiment-edits.test.ts`, `experiment-effect-chart.test.ts`, `experiment-text.test.ts`
-- [ ] Test 6.4b: 저장 화면
-  - File(s): `scenario-library.test.tsx`
+- [x] Test 6.4b: 저장 화면
+  - File(s): `scenario-library.test.tsx`, `context-bar.test.tsx`, `scenario-store.test.tsx`, `side-drawer.test.tsx`
 - [x] Test 6.5a: 실험 화면 흐름
   - File(s): `test/e2e/experiments.spec.ts`, `test/e2e/layout.spec.ts`
   - Scenarios: 실험을 켜고 값을 입력하면 계산 결과를 표시하고 새로 고쳐도 실험 설정을 유지한다. 실험 화면이 1920×1080, 2560×1440, 1440×900, 390×844 배치 규칙을 통과하고, 실험 설정을 내려 보는 동안 실험 효과를 문맥 막대 아래에 고정한다.
-- [ ] Test 6.5b: 저장 흐름
+- [x] Test 6.5b: 저장 흐름
   - File(s): `test/e2e/scenario-library.spec.ts`
   - Scenarios: 시나리오를 저장하고 새로 고친 뒤 목록에서 불러온다.
 
@@ -401,15 +401,15 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
   - File(s): `deployment-option.ts`, `api-cost.ts`, `mix.ts`, `src/domain/services/experiment.ts`, `reason-codes.ts`, `schema.ts`, `json-reference-data-repository.ts`, `scenario-model.ts`, `2026-06-workbook.json`
 - [x] Task 6.7a: 실험 유스케이스
   - File(s): `src/application/use-cases/run-optimization-experiments.ts`, `src/application/scenario/experiment-settings.ts`, `src/application/dtos/experiments-view.ts`, `scenario-input.ts`, `mix-evaluation.ts`, `switch-workload-set.ts`, `scenario-schema.ts`, `experiment.ts`
-- [ ] Task 6.7b: 저장 유스케이스
-  - File(s): `save-scenario.ts`, `list-scenarios.ts`, `load-scenario.ts`, `delete-scenario.ts`, `local-storage-scenario-repository.ts`
+- [x] Task 6.7b: 저장 유스케이스
+  - File(s): `save-scenario.ts`, `list-scenarios.ts`, `load-scenario.ts`, `delete-scenario.ts`, `local-storage-scenario-repository.ts`, `clock.ts`, `id-generator.ts`, `system-services.ts`
 - [x] Task 6.8a: `/experiments` 화면
   - File(s): `src/app/experiments/`, `src/presentation/components/experiments-screen.tsx`, `experiment-card.tsx`, `experiment-effect-chart.tsx`, `experiment-totals.tsx`, `experiment-workload-table.tsx`, `src/presentation/view-models/experiment-*.ts`, `nav-rail.tsx`, `container.ts`
-- [ ] Task 6.8b: 문맥 막대의 저장·불러오기
-  - File(s): `scenario-library.tsx`
+- [x] Task 6.8b: 문맥 막대의 저장·불러오기
+  - File(s): `scenario-library.tsx`, `context-bar.tsx`, `scenario-store.tsx`, `shell-client.tsx`, 화면 4개의 `*-page.tsx`
 
 #### REFACTOR: Clean Up Code
-- [ ] Task 6.9: 시나리오 복사와 비교 코드를 요약 화면의 기준안 비교와 공유한다.
+- [x] Task 6.9: 시나리오 복사와 비교 코드를 요약 화면의 기준안 비교와 공유한다.
 
 #### Quality Gate
 - [ ] Phase 1과 같은 항목
@@ -482,7 +482,7 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 - Phase 3: 100%
 - Phase 4: 100%
 - Phase 5: 99% (5-1, 5-2, 5-3과 검토 결함 수정 4회 완료, main 반영 남음)
-- Phase 6: 70% (6-1 캐시·배치 단가와 실험 계산 서비스, 6-2 실험 설정과 실험 유스케이스, 6-3 실험 화면 완료)
+- Phase 6: 95% (6-1 캐시·배치 단가와 실험 계산 서비스, 6-2 실험 설정과 실험 유스케이스, 6-3 실험 화면, 6-4 시나리오 저장 완료, 검토와 main 반영 남음)
 - Phase 7: 0%
 
 Overall: 57% (7단계 중 4단계 완료)
@@ -653,3 +653,12 @@ Overall: 57% (7단계 중 4단계 완료)
 - 캡처 검토에서 함께 고친 항목: 첫째, 업무별 표의 열 제목을 '실험별 차이'와 '모든 실험 적용' 묶음의 2단 제목으로 바꿔 1440px에서 열 제목이 3줄로 줄바꿈되지 않게 했다. 둘째, 지표 '결합 절감액 -$388K'처럼 절감액에 음수가 붙는 혼동을 없애기 위해 '결합 차이'로 이름을 바꿨다. 셋째, 결합 절감액이 실험별 절감액 합계보다 크면 지표 이름을 '실험 간 상승 효과'로 바꾸고 금액을 양수로 표시한다. 넷째, 변화율이 0이면 '0% 높음' 대신 '변화 없음'으로 표시한다.
 - 실제 기준정보 확인: 기본 조합의 Open API 대안에는 캐시 단가와 배치 할인율이 없으므로(알려진 문제 'open-api-cache-batch-missing'), 기본 조합에서 캐시 사용과 배치 처리 실험은 적용할 업무가 없다고 표시한다. 약정 조건을 온디맨드로 바꾸면 NeoCloud A100의 단가($2.21/GPU시간)가 1년 예약 단가($1.28)보다 높아 비용 증가로 표시된다.
 - 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(모듈 210개, 위반 0건), 단위·통합 테스트 1,573개 통과(구문 커버리지 98.7%, 분기 커버리지 91.6%), `pnpm build`, E2E 79개 통과(실험 화면 흐름 3개와 배치 규칙 13개 추가). 캡처는 `captures/p6-3c`에 있으며, 1920×1080, 2560×1440, 1440×900, 1536×864, 390×844에서 가로 넘침이 없다.
+
+### Phase 6-4 구현 (2026-09-26)
+
+- 시나리오 저장소 포트(`ScenarioRepository`)에 목록의 손상 항목 수와 삭제를 추가하고, 저장, 목록, 불러오기, 삭제 유스케이스 4개를 구현했다. 저장과 불러오기는 계산과 같은 규칙(`prepareScenario`)으로 시나리오를 검사한다. 따라서 계산할 수 없는 시나리오는 저장하지 않고, 저장한 뒤 기준정보나 계산 규칙이 바뀌어 계산할 수 없게 된 시나리오는 불러오지 않는다. 이름은 앞뒤 공백을 지운 뒤 1~100자이며, 같은 이름이 있으면 SCENARIO_NAME_TAKEN 결과를 반환하고, 덮어쓰기를 고르면 같은 ID로 바꾼다. 또한 저장 시각과 ID는 포트(`Clock`, `IdGenerator`)로 받으므로, 유스케이스 테스트는 고정 값을 사용한다.
+- 화면: 문맥 막대에 '저장·불러오기' 버튼을 추가하고, 오른쪽 창에서 현재 시나리오 저장, 목록, 불러오기, 삭제를 제공한다. 창에는 저장한 시나리오를 이 브라우저에만 보관한다는 안내와, 불러오면 현재 시나리오를 바꾼다는 안내를 둔다. 같은 이름으로 저장하면 바꿔 저장할지 묻고, 삭제는 확인을 받은 뒤 실행하며, 읽을 수 없는 저장 항목은 개수를 알린다. 또한 저장소 작업은 하나씩 실행하므로 작업이 끝나기 전에 누른 버튼은 무시하고, 공유 링크를 복원할 수 없는 오류 상태에서도 버튼을 표시해 저장한 시나리오로 계산을 시작할 수 있게 했다.
+- 불러오기와 화면 입력 상태: 조합, 전환 지점, 실험 화면은 시나리오를 입력 상태로 복사한다. 따라서 저장소에 불러온 횟수(`revision`)를 추가하고 화면의 key에 포함해, 같은 견적 방식의 시나리오를 불러와도 화면이 입력 상태를 새로 시작하게 했다. key가 없으면 화면이 이전 입력 상태로 불러온 시나리오를 다시 덮어쓴다. 요약 화면도 예산 입력 상태를 새로 시작하도록 같은 key를 사용한다.
+- 캡처 검토에서 바꾼 항목: 처음 버튼 문구('시나리오 저장·불러오기')는 문맥 막대가 한 줄이 되는 최소 폭을 1,660px에서 1,832px로 넓혔고, 1,172~1,316px에서 막대를 3줄로 만들었다. 따라서 버튼 문구를 '저장·불러오기'로 줄이고 창 제목은 '시나리오 저장·불러오기'로 유지했다. 그 결과 한 줄이 되는 최소 폭은 1,776px, 3줄 구간은 1,116~1,263px이다. 1920px과 2560px은 한 줄(56px), 1440px과 1280px은 두 줄(71px)로 변경 전과 같다. 반면 1,660~1,775px은 한 줄에서 두 줄이 되고, 1536px은 66px에서 71px이 된다.
+- 리팩터링(Task 6.9): 실험 유스케이스는 6-2에서 조합 계산 입력의 복사(`mixInputOf`, `evaluateMixInput`)와 기준안 비교(`compareWithBaseline`)를 요약·조합 유스케이스와 같은 함수로 사용하도록 구현했으므로, 추가로 옮길 코드는 없었다. 대신 오른쪽 창(`SideDrawer`)이 닫기 함수가 바뀔 때마다 초점을 닫기 버튼으로 옮기던 구조를 고쳐, 창을 열고 닫을 때만 초점을 옮기게 했다. 예를 들어 입력할 때마다 부모가 다시 렌더링되며 새 닫기 함수를 전달해도, 창 안의 입력 칸이 초점을 유지한다. 또한 문맥 막대의 시나리오 정보 영역을 별도 컴포넌트(`ScenarioFacts`)로 나누고, 작업 결과 알림 영역의 이름을 '공유 상태'에서 '작업 상태'로 바꿨다.
+- 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(모듈 220개, 위반 0건), 단위·통합 테스트 1,629개 통과(구문 커버리지 98.8%, 분기 커버리지 91.9%, 저장 유스케이스 4개 100%, 저장 창 구문 100%와 분기 98.3%), `pnpm build`, E2E 87개 통과(저장 흐름 4개와 배치 규칙 4개 추가). 새 E2E 중 저장 흐름 4개는 6-3 빌드에서 실패했다. 캡처는 `captures/p6-4b`에 있으며, 1920×1080, 2560×1440, 1440×900, 1536×864, 390×844에서 화면과 창의 가로 넘침이 없다.

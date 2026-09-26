@@ -193,3 +193,14 @@ export function groupDigits(text: string): string {
   const grouped = integer.replace(/\B(?=(\d{3})+(?!\d))/g, ',')
   return fraction === undefined ? grouped : `${grouped}.${fraction}`
 }
+
+/** ISO 8601 시각을 사용자 시간대의 'YYYY-MM-DD HH:mm'으로 표기한다. 해석할 수 없는 시각은 받은 문자열을 그대로 반환한다. */
+export function formatLocalDateTime(iso: string): string {
+  const time = new Date(iso)
+  if (Number.isNaN(time.getTime())) {
+    return iso
+  }
+  const pad = (value: number) => String(value).padStart(2, '0')
+  const date = `${time.getFullYear()}-${pad(time.getMonth() + 1)}-${pad(time.getDate())}`
+  return `${date} ${pad(time.getHours())}:${pad(time.getMinutes())}`
+}

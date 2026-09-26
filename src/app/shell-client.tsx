@@ -5,6 +5,7 @@ import { useCallback, useMemo } from 'react'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { ContextBar, type ContextBarServices } from '@/presentation/components/context-bar'
 import { NavRail } from '@/presentation/components/nav-rail'
+import type { ScenarioLibraryServices } from '@/presentation/components/scenario-library'
 import { useScenarioStore, viewOf } from '@/presentation/state/scenario-store'
 import { buildShareUrl, container, scenarioQuery } from './app-services'
 
@@ -13,6 +14,13 @@ const barServices: ContextBarServices = {
   exportCsv: (input: ScenarioInput) => container.exportResultCsv.execute(input),
   switchWorkloadSet: (input: ScenarioInput, workloadSetId: string) =>
     container.switchWorkloadSet.execute(input, workloadSetId),
+}
+
+const libraryServices: ScenarioLibraryServices = {
+  saveScenario: (request) => container.saveScenario.execute(request),
+  listScenarios: () => container.listScenarios.execute(),
+  loadScenario: (id) => container.loadScenario.execute(id),
+  deleteScenario: (id) => container.deleteScenario.execute(id),
 }
 
 /** 이동 막대의 링크에 현재 시나리오와 보기 상태를 붙인다. */
@@ -27,15 +35,20 @@ export function NavRailClient() {
   return <NavRail currentPath={pathname} hrefFor={hrefFor} />
 }
 
-/** 문맥 막대에 현재 시나리오, 시나리오 변경, 유스케이스를 연결한다. */
+/** 문맥 막대에 현재 시나리오, 시나리오 변경, 시나리오 불러오기, 유스케이스를 연결한다. */
 export function ContextBarClient() {
-  const { state, setScenario } = useScenarioStore()
+  const { state, setScenario, replaceScenario } = useScenarioStore()
+  const library = useMemo(
+    () => ({ services: libraryServices, onLoad: replaceScenario }),
+    [replaceScenario],
+  )
   return (
     <ContextBar
       state={state}
       services={barServices}
       onScenarioChange={setScenario}
       buildShareUrl={buildShareUrl}
+      library={library}
     />
   )
 }

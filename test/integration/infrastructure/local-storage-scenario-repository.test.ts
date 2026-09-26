@@ -25,6 +25,10 @@ class MemoryStorage implements ScenarioStorage {
   setItem(key: string, value: string): void {
     this.items.set(key, value)
   }
+
+  removeItem(key: string): void {
+    this.items.delete(key)
+  }
 }
 
 const entry = (id: string, savedAt: string, name = `시나리오 ${id}`): SavedScenario => ({
@@ -65,10 +69,13 @@ describe('LocalStorageScenarioRepository', () => {
     await repository.save(entry('plan-a', '2026-09-25T11:00:00.000Z', '수정'))
 
     // Assert
-    expect(await repository.list()).toMatchObject({ ok: true, value: [{ name: '수정' }] })
+    expect(await repository.list()).toMatchObject({
+      ok: true,
+      value: { entries: [{ name: '수정' }], corruptCount: 0 },
+    })
   })
 
-  it('목록은 최근에 저장한 순서이고 다른 앱의 항목과 손상된 항목은 제외한다', async () => {
+  it('목록은 최근에 저장한 순서이고, 다른 앱의 항목은 제외하며, 손상된 항목은 제외하고 개수만 알린다', async () => {
     // Arrange
     const { storage, repository } = repositoryWith()
     await repository.save(entry('old', '2026-09-24T10:00:00.000Z'))
@@ -80,7 +87,29 @@ describe('LocalStorageScenarioRepository', () => {
     const result = await repository.list()
 
     // Assert
-    expect(result.ok && result.value.map(({ id }) => id)).toEqual(['new', 'old'])
+    expect(result.ok && result.value.entries.map(({ id }) => id)).toEqual(['new', 'old'])
+    expect(result.ok && result.value.corruptCount).toBe(1)
+  })
+
+  it('삭제한 시나리오는 목록과 조회에서 사라지고, 없는 시나리오를 삭제하면 SCENARIO_NOT_FOUND 결과를 반환한다', async () => {
+    // Arrange
+    const storage = new MemoryStorage()
+    const { repository } = repositoryWith(storage)
+    await repository.save(entry('plan-a', '2026-09-25T10:00:00.000Z'))
+    await repository.save(entry('plan-b', '2026-09-25T11:00:00.000Z'))
+
+    // Act
+    const deleted = await repository.delete('plan-a')
+    const missing = await repository.delete('plan-a')
+
+    // Assert
+    expect(deleted).toEqual({ ok: true, value: { id: 'plan-a' } })
+    expect(missing).toMatchObject({ ok: false, error: { code: 'SCENARIO_NOT_FOUND' } })
+    expect(await repository.get('plan-a')).toMatchObject({
+      ok: false,
+      error: { code: 'SCENARIO_NOT_FOUND' },
+    })
+    expect([...storage.items.keys()]).toEqual(['ai-cost-dashboard:scenario:plan-b'])
   })
 
   it('시나리오 버전 1로 저장한 항목은 전사 도입 계획 업무 묶음의 버전 3으로 변환해 읽는다', async () => {
@@ -138,6 +167,7 @@ describe('LocalStorageScenarioRepository', () => {
       repository.save(entry('plan-a', '2026-09-25T10:00:00.000Z')),
       repository.get('plan-a'),
       repository.list(),
+      repository.delete('plan-a'),
     ])
 
     // Assert
