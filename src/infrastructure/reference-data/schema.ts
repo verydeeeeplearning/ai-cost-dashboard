@@ -100,6 +100,7 @@ const assumptionAdjustment = z.discriminatedUnion('kind', [
   multiplierAdjustment('throughput_multiplier'),
   multiplierAdjustment('employees_multiplier'),
   multiplierAdjustment('participation_multiplier'),
+  multiplierAdjustment('users_multiplier'),
   z.strictObject({
     kind: z.literal('workload_tokens'),
     workloadId: identifier,
@@ -108,43 +109,51 @@ const assumptionAdjustment = z.discriminatedUnion('kind', [
   }),
 ])
 
+const period = z.strictObject({
+  periodId: z.string().regex(/^[A-Za-z0-9-]+$/, '기간 ID 형식이 아니다'),
+  label: text,
+  months: sourced(decimalString),
+  employees: sourced(decimalString),
+})
+
+// 업무는 기간별 참여율과 기간별 사용자 수 중 하나만 지정한다. 교차 항목 규칙에서 검사한다.
+const workload = z.strictObject({
+  id: identifier,
+  name: text,
+  description: text,
+  requiredTier: sourced(qualityTier),
+  dataRequirement: sourced(z.enum(['any', 'self_managed_only'])),
+  demandProfile: z.strictObject({
+    requestsPerUserPerDay: sourced(decimalString),
+    inputTokensPerRequest: sourced(decimalString),
+    outputTokensPerRequest: sourced(decimalString),
+    multiplier: sourced(decimalString),
+    workingDaysPerMonth: sourced(decimalString),
+  }),
+  participationRates: z.record(z.string(), sourced(decimalString)).optional(),
+  users: z.record(z.string(), sourced(decimalString)).optional(),
+})
+
+// 업무 묶음은 견적 방식 하나다. 기간, 업무, 기본 선택 조합, 기준안이 묶음마다 다르다.
+const workloadSet = z.strictObject({
+  id: identifier,
+  name: text,
+  description: text,
+  periods: z.array(period).min(1),
+  workloads: z.array(workload).min(1),
+  selection: z.record(z.string(), z.string()),
+  baselineSelection: z.record(z.string(), z.string()),
+})
+
 export const releaseDocumentSchema = z.strictObject({
-  schemaVersion: z.literal(1),
+  schemaVersion: z.literal(2),
   releaseId: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, '릴리스 ID 형식이 아니다'),
   title: text,
   currency: z.string().regex(/^[A-Z]{3}$/, 'ISO 4217 통화 코드여야 한다'),
   priceAsOf: text,
   verification: z.enum(['unverified', 'verified']),
   sourceNote: text,
-  periods: z
-    .array(
-      z.strictObject({
-        periodId: z.string().regex(/^[A-Za-z0-9-]+$/, '기간 ID 형식이 아니다'),
-        label: text,
-        months: sourced(decimalString),
-        employees: sourced(decimalString),
-      }),
-    )
-    .min(1),
-  workloads: z
-    .array(
-      z.strictObject({
-        id: identifier,
-        name: text,
-        description: text,
-        requiredTier: sourced(qualityTier),
-        dataRequirement: sourced(z.enum(['any', 'self_managed_only'])),
-        demandProfile: z.strictObject({
-          requestsPerUserPerDay: sourced(decimalString),
-          inputTokensPerRequest: sourced(decimalString),
-          outputTokensPerRequest: sourced(decimalString),
-          multiplier: sourced(decimalString),
-          workingDaysPerMonth: sourced(decimalString),
-        }),
-        participationRates: z.record(z.string(), sourced(decimalString)),
-      }),
-    )
-    .min(1),
+  workloadSets: z.array(workloadSet).min(1),
   gpuSizing: z.strictObject({
     headroomFactor: sourced(decimalString),
     throughput: z.strictObject({
@@ -158,8 +167,6 @@ export const releaseDocumentSchema = z.strictObject({
   deploymentOptions: z.array(z.discriminatedUnion('kind', [apiOption, gpuOption])).min(1),
   defaults: z.strictObject({
     pricingCondition: rentalPricingCondition,
-    selection: z.record(z.string(), z.string()),
-    baselineSelection: z.record(z.string(), z.string()),
     crossover: z.strictObject({
       selfHostOptionId: identifier,
       minMonthlyTokens: decimalString,
@@ -178,6 +185,8 @@ export const releaseDocumentSchema = z.strictObject({
       sourceRef: text.optional(),
       low: assumptionAdjustment,
       high: assumptionAdjustment,
+      // 범위를 적용하는 업무 묶음이다.
+      workloadSetIds: z.array(identifier).min(1),
     }),
   ),
   knownIssues: z.array(

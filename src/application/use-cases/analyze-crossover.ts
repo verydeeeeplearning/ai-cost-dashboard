@@ -9,7 +9,7 @@ import {
   toUsageRankingDto,
 } from '@/application/mappers/search-dto'
 import { toThroughputDto } from '@/application/mappers/throughput-dto'
-import type { ReferenceRelease } from '@/application/reference-data/reference-release'
+import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import {
   cheapestApiAt,
   CROSSOVER_OPTION_PATH,
@@ -61,7 +61,7 @@ export class AnalyzeCrossover {
   }
 }
 
-function settingsIssues(settings: CrossoverSettings, release: ReferenceRelease): FieldIssue[] {
+function settingsIssues(settings: CrossoverSettings, release: ScopedRelease): FieldIssue[] {
   const decimal = (
     text: string | undefined,
     field: keyof CrossoverSettings,
@@ -82,7 +82,7 @@ function settingsIssues(settings: CrossoverSettings, release: ReferenceRelease):
  * 입력 해시에 넣을 조작 값이다. 값을 비웠거나 기본 대안을 지정한 조작 값은 계산을 바꾸지 않으므로 제외한다.
  * 조작 값이 모두 기본값이면 null이므로 다른 화면과 같은 계산 실행 ID를 사용한다.
  */
-function normalizedSettings(settings: CrossoverSettings, release: ReferenceRelease) {
+function normalizedSettings(settings: CrossoverSettings, release: ScopedRelease) {
   const decimal = (text: string | undefined) => (text === undefined ? null : normalizeDecimal(text))
   const { selfHostOptionId } = settings
   const normalized = {

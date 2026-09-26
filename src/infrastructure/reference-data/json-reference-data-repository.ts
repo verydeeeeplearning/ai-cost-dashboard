@@ -9,6 +9,8 @@ import type {
   ReferenceRelease,
   ReleaseSummary,
   SourcedValue,
+  WorkloadSet,
+  WorkloadTemplate,
 } from '@/application/reference-data/reference-release'
 import { READINESS_FIELDS } from '@/domain/entities/deployment-option'
 import { Decimal } from '@/domain/value-objects/decimal'
@@ -16,6 +18,8 @@ import { meetsQualityTier } from '@/domain/value-objects/quality-tier'
 import { releaseDocumentSchema, type ReleaseDocument } from './schema'
 
 type Document = ReleaseDocument
+type SetDocument = Document['workloadSets'][number]
+type WorkloadDocument = SetDocument['workloads'][number]
 type OptionDocument = Document['deploymentOptions'][number]
 type PriceDocument = {
   readonly pricePerGpu?: string | undefined
@@ -106,61 +110,57 @@ function issue(path: string, code: string, message: string): FieldIssue {
 function ruleIssues(document: Document): FieldIssue[] {
   return [
     ...duplicateIssues(
-      document.periods.map(({ periodId }) => periodId),
-      (index) => `periods.${index}.periodId`,
+      document.workloadSets.map(({ id }) => id),
+      (index) => `workloadSets.${index}.id`,
     ),
-    ...document.periods.flatMap(({ months }, index) =>
-      isZero(months.value)
-        ? [issue(`periods.${index}.months.value`, 'OUT_OF_RANGE', '개월 수는 0보다 커야 한다')]
-        : [],
+    ...document.workloadSets.flatMap((set, index) =>
+      workloadSetIssues(document, set, `workloadSets.${index}`),
     ),
-    ...duplicateIssues(
-      document.workloads.map(({ id }) => id),
-      (index) => `workloads.${index}.id`,
-    ),
-    ...document.workloads.flatMap((workload, index) => workloadIssues(document, workload, index)),
     ...gpuSizingIssues(document),
     ...duplicateIssues(
       document.deploymentOptions.map(({ id }) => id),
       (index) => `deploymentOptions.${index}.id`,
     ),
     ...document.deploymentOptions.flatMap((option, index) => optionIssues(option, index)),
-    ...selectionIssues(document, 'selection'),
-    ...selectionIssues(document, 'baselineSelection'),
     ...crossoverIssues(document),
     ...assumptionIssues(document),
   ]
 }
 
-function workloadIssues(
-  document: Document,
-  workload: Document['workloads'][number],
-  index: number,
-): FieldIssue[] {
-  const base = `workloads.${index}`
-  const periodIds = document.periods.map(({ periodId }) => periodId)
-  const { multiplier, workingDaysPerMonth } = workload.demandProfile
+/** 업무 묶음 하나의 기간, 업무, 기본 선택 조합, 기준안 규칙이다. */
+function workloadSetIssues(document: Document, set: SetDocument, base: string): FieldIssue[] {
   return [
-    ...periodIds.flatMap((periodId) => {
-      const rate = workload.participationRates[periodId]
-      if (rate === undefined) {
-        return [issue(`${base}.participationRates.${periodId}`, 'MISSING', '기간의 참여율이 없다')]
-      }
-      return Decimal.parse(rate.value).compare(Decimal.ONE) > 0
+    ...duplicateIssues(
+      set.periods.map(({ periodId }) => periodId),
+      (index) => `${base}.periods.${index}.periodId`,
+    ),
+    ...set.periods.flatMap(({ months }, index) =>
+      isZero(months.value)
         ? [
             issue(
-              `${base}.participationRates.${periodId}.value`,
+              `${base}.periods.${index}.months.value`,
               'OUT_OF_RANGE',
-              '참여율은 1 이하여야 한다',
+              '개월 수는 0보다 커야 한다',
             ),
           ]
-        : []
-    }),
-    ...Object.keys(workload.participationRates)
-      .filter((periodId) => !periodIds.includes(periodId))
-      .map((periodId) =>
-        issue(`${base}.participationRates.${periodId}`, 'UNKNOWN_PERIOD', '정의되지 않은 기간이다'),
-      ),
+        : [],
+    ),
+    ...duplicateIssues(
+      set.workloads.map(({ id }) => id),
+      (index) => `${base}.workloads.${index}.id`,
+    ),
+    ...set.workloads.flatMap((workload, index) =>
+      workloadIssues(set, workload, `${base}.workloads.${index}`),
+    ),
+    ...selectionIssues(document, set, base, 'selection'),
+    ...selectionIssues(document, set, base, 'baselineSelection'),
+  ]
+}
+
+function workloadIssues(set: SetDocument, workload: WorkloadDocument, base: string): FieldIssue[] {
+  const { multiplier, workingDaysPerMonth } = workload.demandProfile
+  return [
+    ...audienceIssues(set, workload, base),
     ...(isZero(multiplier.value)
       ? [issue(`${base}.demandProfile.multiplier.value`, 'OUT_OF_RANGE', '배수는 0보다 커야 한다')]
       : []),
@@ -173,6 +173,38 @@ function workloadIssues(
           ),
         ]
       : []),
+  ]
+}
+
+/**
+ * 사용자 수 기준 규칙이다. 업무는 기간별 참여율(1 이하)과 기간별 사용자 수 중 정확히 하나를 지정하고,
+ * 업무 묶음의 모든 기간을 입력해야 한다.
+ */
+function audienceIssues(set: SetDocument, workload: WorkloadDocument, base: string): FieldIssue[] {
+  const { participationRates, users } = workload
+  if ((participationRates === undefined) === (users === undefined)) {
+    return [issue(base, 'USER_BASIS', '참여율과 업무별 사용자 수 중 정확히 하나를 지정해야 한다')]
+  }
+  const [field, values] =
+    users === undefined
+      ? (['participationRates', participationRates ?? {}] as const)
+      : (['users', users] as const)
+  const periodIds = set.periods.map(({ periodId }) => periodId)
+  return [
+    ...periodIds.flatMap((periodId) => {
+      const value = values[periodId]
+      if (value === undefined) {
+        return [issue(`${base}.${field}.${periodId}`, 'MISSING', '기간의 값이 없다')]
+      }
+      return field === 'participationRates' && Decimal.parse(value.value).compare(Decimal.ONE) > 0
+        ? [issue(`${base}.${field}.${periodId}.value`, 'OUT_OF_RANGE', '참여율은 1 이하여야 한다')]
+        : []
+    }),
+    ...Object.keys(values)
+      .filter((periodId) => !periodIds.includes(periodId))
+      .map((periodId) =>
+        issue(`${base}.${field}.${periodId}`, 'UNKNOWN_PERIOD', '정의되지 않은 기간이다'),
+      ),
   ]
 }
 
@@ -310,12 +342,17 @@ function zeroPriceIssue(path: string): FieldIssue {
   return issue(path, 'ZERO_PRICE_WITHOUT_SOURCE', '0원 단가에는 근거(sourceRef)가 있어야 한다')
 }
 
-function selectionIssues(document: Document, key: 'selection' | 'baselineSelection') {
-  const selection = document.defaults[key]
-  const workloadIds = document.workloads.map(({ id }) => id)
+function selectionIssues(
+  document: Document,
+  set: SetDocument,
+  base: string,
+  key: 'selection' | 'baselineSelection',
+) {
+  const selection = set[key]
+  const workloadIds = set.workloads.map(({ id }) => id)
   return [
-    ...document.workloads.flatMap((workload) => {
-      const path = `defaults.${key}.${workload.id}`
+    ...set.workloads.flatMap((workload) => {
+      const path = `${base}.${key}.${workload.id}`
       const optionId = selection[workload.id]
       if (optionId === undefined) {
         return [issue(path, 'MISSING', '업무의 기본 선택이 없다')]
@@ -331,16 +368,13 @@ function selectionIssues(document: Document, key: 'selection' | 'baselineSelecti
     ...Object.keys(selection)
       .filter((workloadId) => !workloadIds.includes(workloadId))
       .map((workloadId) =>
-        issue(`defaults.${key}.${workloadId}`, 'UNKNOWN_WORKLOAD', '정의되지 않은 업무다'),
+        issue(`${base}.${key}.${workloadId}`, 'UNKNOWN_WORKLOAD', '업무 묶음에 없는 업무다'),
       ),
   ]
 }
 
 /** 대안이 업무의 요구 품질 등급과 데이터 처리 조건을 충족하는지 확인한다. */
-function meetsWorkloadConditions(
-  workload: Document['workloads'][number],
-  option: OptionDocument,
-): boolean {
+function meetsWorkloadConditions(workload: WorkloadDocument, option: OptionDocument): boolean {
   const tierMet = meetsQualityTier(option.qualityTier, workload.requiredTier.value)
   const dataMet =
     workload.dataRequirement.value !== 'self_managed_only' ||
@@ -424,21 +458,45 @@ function crossoverIssues(document: Document): FieldIssue[] {
   ]
 }
 
+/**
+ * 민감도 범위 규칙이다. 범위를 적용하는 업무 묶음은 릴리스에 있어야 하고, 요청당 토큰 범위의 업무는 적용하는
+ * 모든 업무 묶음에 있어야 한다.
+ */
 function assumptionIssues(document: Document): FieldIssue[] {
-  const workloadIds = document.workloads.map(({ id }) => id)
+  const setIds = document.workloadSets.map(({ id }) => id)
   return [
     ...duplicateIssues(
       document.assumptionRanges.map(({ assumptionId }) => assumptionId),
       (index) => `assumptionRanges.${index}.assumptionId`,
     ),
     ...document.assumptionRanges.flatMap((range, index) => [
+      ...range.workloadSetIds.flatMap((setId, setIndex) =>
+        setIds.includes(setId)
+          ? []
+          : [
+              issue(
+                `assumptionRanges.${index}.workloadSetIds.${setIndex}`,
+                'UNKNOWN_WORKLOAD_SET',
+                '정의되지 않은 업무 묶음이다',
+              ),
+            ],
+      ),
       ...(['low', 'high'] as const).flatMap((side) => {
         const adjustment = range[side]
         const path = `assumptionRanges.${index}.${side}`
         if (adjustment.kind === 'workload_tokens') {
-          return workloadIds.includes(adjustment.workloadId)
+          const sets = document.workloadSets.filter(({ id }) => range.workloadSetIds.includes(id))
+          return sets.every(({ workloads }) =>
+            workloads.some(({ id }) => id === adjustment.workloadId),
+          )
             ? []
-            : [issue(`${path}.workloadId`, 'UNKNOWN_WORKLOAD', '정의되지 않은 업무다')]
+            : [
+                issue(
+                  `${path}.workloadId`,
+                  'UNKNOWN_WORKLOAD',
+                  '범위를 적용하는 업무 묶음에 없는 업무다',
+                ),
+              ]
         }
         return isZero(adjustment.factor)
           ? [issue(`${path}.factor`, 'OUT_OF_RANGE', '배수는 0보다 커야 한다')]
@@ -491,38 +549,7 @@ function toReferenceRelease(document: Document): ReferenceRelease {
     priceAsOf: document.priceAsOf,
     verification: document.verification,
     sourceNote: document.sourceNote,
-    periods: freezeAll(
-      document.periods.map((period) => ({
-        periodId: period.periodId,
-        label: period.label,
-        months: sourcedDecimal(period.months),
-        employees: sourcedDecimal(period.employees),
-      })),
-    ),
-    workloads: freezeAll(
-      document.workloads.map((workload) => ({
-        id: workload.id,
-        name: workload.name,
-        description: workload.description,
-        requiredTier: sourcedValue(workload.requiredTier),
-        dataRequirement: sourcedValue(workload.dataRequirement),
-        demandProfile: Object.freeze({
-          requestsPerUserPerDay: sourcedDecimal(workload.demandProfile.requestsPerUserPerDay),
-          inputTokensPerRequest: sourcedDecimal(workload.demandProfile.inputTokensPerRequest),
-          outputTokensPerRequest: sourcedDecimal(workload.demandProfile.outputTokensPerRequest),
-          multiplier: sourcedDecimal(workload.demandProfile.multiplier),
-          workingDaysPerMonth: sourcedDecimal(workload.demandProfile.workingDaysPerMonth),
-        }),
-        participationRates: Object.freeze(
-          Object.fromEntries(
-            Object.entries(workload.participationRates).map(([periodId, rate]) => [
-              periodId,
-              sourcedDecimal(rate),
-            ]),
-          ),
-        ),
-      })),
-    ),
+    workloadSets: freezeAll(document.workloadSets.map(toWorkloadSet)),
     gpuSizing: Object.freeze({
       headroomFactor: sourcedDecimal(document.gpuSizing.headroomFactor),
       throughput: Object.freeze({
@@ -534,8 +561,6 @@ function toReferenceRelease(document: Document): ReferenceRelease {
     options: freezeAll(document.deploymentOptions.map(toOptionTemplate)),
     defaults: Object.freeze({
       pricingCondition: document.defaults.pricingCondition,
-      selection: Object.freeze({ ...document.defaults.selection }),
-      baselineSelection: Object.freeze({ ...document.defaults.baselineSelection }),
       crossover: Object.freeze({
         selfHostOptionId: document.defaults.crossover.selfHostOptionId,
         minMonthlyTokens: Decimal.parse(document.defaults.crossover.minMonthlyTokens),
@@ -554,6 +579,7 @@ function toReferenceRelease(document: Document): ReferenceRelease {
         ...optional('sourceRef', range.sourceRef),
         low: toAdjustment(range.low),
         high: toAdjustment(range.high),
+        workloadSetIds: Object.freeze([...range.workloadSetIds]),
       })),
     ),
     knownIssues: freezeAll(
@@ -564,6 +590,56 @@ function toReferenceRelease(document: Document): ReferenceRelease {
     ),
   }
   return Object.freeze(release)
+}
+
+function toWorkloadSet(set: SetDocument): WorkloadSet {
+  return {
+    id: set.id,
+    name: set.name,
+    description: set.description,
+    periods: freezeAll(
+      set.periods.map((period) => ({
+        periodId: period.periodId,
+        label: period.label,
+        months: sourcedDecimal(period.months),
+        employees: sourcedDecimal(period.employees),
+      })),
+    ),
+    workloads: freezeAll(set.workloads.map(toWorkloadTemplate)),
+    selection: Object.freeze({ ...set.selection }),
+    baselineSelection: Object.freeze({ ...set.baselineSelection }),
+  }
+}
+
+/** 업무별 사용자 수가 있으면 사용자 수 업무로, 없으면 참여율 업무로 변환한다. 규칙 검사로 둘 중 하나만 있다. */
+function toWorkloadTemplate(workload: WorkloadDocument): WorkloadTemplate {
+  const base = {
+    id: workload.id,
+    name: workload.name,
+    description: workload.description,
+    requiredTier: sourcedValue(workload.requiredTier),
+    dataRequirement: sourcedValue(workload.dataRequirement),
+    demandProfile: Object.freeze({
+      requestsPerUserPerDay: sourcedDecimal(workload.demandProfile.requestsPerUserPerDay),
+      inputTokensPerRequest: sourcedDecimal(workload.demandProfile.inputTokensPerRequest),
+      outputTokensPerRequest: sourcedDecimal(workload.demandProfile.outputTokensPerRequest),
+      multiplier: sourcedDecimal(workload.demandProfile.multiplier),
+      workingDaysPerMonth: sourcedDecimal(workload.demandProfile.workingDaysPerMonth),
+    }),
+  }
+  return workload.users === undefined
+    ? { ...base, participationRates: periodValues(workload.participationRates ?? {}) }
+    : { ...base, users: periodValues(workload.users) }
+}
+
+function periodValues(
+  values: Readonly<Record<string, Parameters<typeof sourcedDecimal>[0]>>,
+): Readonly<Record<string, SourcedValue<Decimal>>> {
+  return Object.freeze(
+    Object.fromEntries(
+      Object.entries(values).map(([periodId, value]) => [periodId, sourcedDecimal(value)]),
+    ),
+  )
 }
 
 function toOptionTemplate(option: OptionDocument): DeploymentOptionTemplate {

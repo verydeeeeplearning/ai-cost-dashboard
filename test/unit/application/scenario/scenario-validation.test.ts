@@ -5,7 +5,13 @@ import {
   parseDecimal,
   validateScenarioFields,
 } from '@/application/scenario/scenario-validation'
-import { syntheticRelease, syntheticScenario, withWorkload } from '../../../support/application'
+import {
+  syntheticRelease,
+  syntheticScenario,
+  taskScenario,
+  taskSetRelease,
+  withWorkload,
+} from '../../../support/application'
 import { d } from '../../../support/values'
 
 /** 타입이 허용하지 않는 값을 넣은 입력이다. 저장소나 공유 링크에서 읽은 입력을 흉내 낸다. */
@@ -22,7 +28,7 @@ describe('validateScenarioFields', () => {
   it.each<[string, ScenarioInput, [string, string][]]>([
     [
       '지원하지 않는 버전',
-      unchecked({ ...syntheticScenario(), schemaVersion: 3 }),
+      unchecked({ ...syntheticScenario(), schemaVersion: 4 }),
       [['schemaVersion', 'UNSUPPORTED_VERSION']],
     ],
     [
@@ -307,5 +313,66 @@ describe('validateScenarioFields 처리량 곡선', () => {
 
     // Act & Assert
     expect(issuesOf(input)).toEqual(expected)
+  })
+})
+
+describe('validateScenarioFields 업무 묶음과 업무별 사용자 수', () => {
+  const taskIssuesOf = (input: ScenarioInput) =>
+    validateScenarioFields(input, taskSetRelease()).map(({ path, code }) => [path, code])
+
+  it('업무 단위 견적의 기본 시나리오는 오류가 없다', () => {
+    expect(taskIssuesOf(taskScenario())).toEqual([])
+  })
+
+  it('기준정보에 적용한 업무 묶음과 시나리오의 업무 묶음이 다르면 오류다', () => {
+    expect(taskIssuesOf(taskScenario({ workloadSetId: 'synthetic-set' }))).toContainEqual([
+      'workloadSetId',
+      'WORKLOAD_SET_MISMATCH',
+    ])
+  })
+
+  it.each<[string, ScenarioInput, [string, string][]]>([
+    [
+      '사용자 수 누락',
+      withWorkload(taskScenario(), 'draft', { users: {} }),
+      [['workloads.draft.users.annual', 'MISSING']],
+    ],
+    [
+      '음수 사용자 수',
+      withWorkload(taskScenario(), 'draft', { users: { annual: '-1' } }),
+      [['workloads.draft.users.annual', 'OUT_OF_RANGE']],
+    ],
+    [
+      '형식이 잘못된 사용자 수',
+      withWorkload(taskScenario(), 'draft', { users: { annual: '1,000' } }),
+      [['workloads.draft.users.annual', 'INVALID_DECIMAL']],
+    ],
+    [
+      '기준정보에 없는 기간의 사용자 수',
+      withWorkload(taskScenario(), 'draft', { users: { annual: '400', Y9: '1' } }),
+      [['workloads.draft.users.Y9', 'UNKNOWN_PERIOD']],
+    ],
+    [
+      '업무별 사용자 수를 사용하는 업무의 참여율',
+      withWorkload(taskScenario(), 'draft', { participationRates: { annual: '0.5' } }),
+      [['workloads.draft.participationRates', 'UNEXPECTED_FIELD']],
+    ],
+  ])('업무별 사용자 수 입력이 규칙에 맞지 않으면 오류다: %s', (_label, input, expected) => {
+    expect(taskIssuesOf(input)).toEqual(expected)
+  })
+
+  it('참여율을 사용하는 업무에 업무별 사용자 수를 입력하면 오류다', () => {
+    expect(
+      issuesOf(withWorkload(syntheticScenario(), 'chat', { users: { Y1: '10', Y2: '10' } })),
+    ).toEqual([['workloads.chat.users', 'UNEXPECTED_FIELD']])
+  })
+
+  it('참여율을 사용하는 업무에 참여율이 없으면 기간마다 MISSING 오류다', () => {
+    expect(
+      issuesOf(withWorkload(syntheticScenario(), 'chat', { participationRates: undefined })),
+    ).toEqual([
+      ['workloads.chat.participationRates.Y1', 'MISSING'],
+      ['workloads.chat.participationRates.Y2', 'MISSING'],
+    ])
   })
 })

@@ -5,11 +5,17 @@ import {
   SCENARIO_SCHEMA_VERSION,
   type ResponseTargetInput,
   type ScenarioInput,
+  type ScenarioWorkloadInput,
   type ThroughputCurvePointInput,
   type WorkloadDemandInput,
 } from '@/application/dtos/scenario-input'
 import type { FieldIssue } from '@/application/errors'
-import type { ReferenceRelease } from '@/application/reference-data/reference-release'
+import {
+  userBasisOf,
+  type ScopedRelease,
+  type UserBasis,
+  type WorkloadTemplate,
+} from '@/application/reference-data/reference-release'
 import { RENTAL_PRICING_CONDITIONS, THROUGHPUT_SOURCES } from '@/domain/entities/deployment-option'
 import {
   DATA_REQUIREMENTS,
@@ -38,14 +44,20 @@ export const MIN_THROUGHPUT = Decimal.ONE
  * 시나리오 입력의 형식과 범위를 검사한다. 오류 경로는 배열 순서가 아니라 ID로 표시한다.
  * 예를 들어 'workloads.chat.participationRates.Y1'이다.
  */
-export function validateScenarioFields(
-  input: ScenarioInput,
-  release: ReferenceRelease,
-): FieldIssue[] {
+export function validateScenarioFields(input: ScenarioInput, release: ScopedRelease): FieldIssue[] {
   return [
     ...(input.schemaVersion === SCENARIO_SCHEMA_VERSION
       ? []
       : [issue('schemaVersion', 'UNSUPPORTED_VERSION', '지원하지 않는 시나리오 버전이다')]),
+    ...(input.workloadSetId === release.workloadSet.id
+      ? []
+      : [
+          issue(
+            'workloadSetId',
+            'WORKLOAD_SET_MISMATCH',
+            '기준정보에 적용한 업무 묶음과 다른 업무 묶음이다',
+          ),
+        ]),
     ...(oneOf(input.pricingCondition, RENTAL_PRICING_CONDITIONS)
       ? []
       : [issue('pricingCondition', 'INVALID_VALUE', '정의되지 않은 GPU 단가 조건이다')]),
@@ -113,7 +125,7 @@ export function issue(path: string, code: string, message: string): FieldIssue {
   return { path, code, message }
 }
 
-function periodIssues(input: ScenarioInput, release: ReferenceRelease): FieldIssue[] {
+function periodIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[] {
   const releaseIds = release.periods.map(({ periodId }) => periodId)
   return [
     ...release.periods.flatMap(({ periodId }) => {
@@ -133,11 +145,12 @@ function periodIssues(input: ScenarioInput, release: ReferenceRelease): FieldIss
   ]
 }
 
-function workloadIssues(input: ScenarioInput, release: ReferenceRelease): FieldIssue[] {
+function workloadIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[] {
   const releaseIds = release.workloads.map(({ id }) => id)
   const periodIds = release.periods.map(({ periodId }) => periodId)
   return [
-    ...release.workloads.flatMap(({ id }) => {
+    ...release.workloads.flatMap((template) => {
+      const { id } = template
       const entries = input.workloads.filter(({ workloadId }) => workloadId === id)
       const [entry] = entries
       if (entry === undefined || entries.length > 1) {
@@ -161,24 +174,7 @@ function workloadIssues(input: ScenarioInput, release: ReferenceRelease): FieldI
                 '정의되지 않은 데이터 처리 조건이다',
               ),
             ]),
-        ...periodIds.flatMap((periodId) =>
-          decimalIssues(
-            Object.hasOwn(entry.participationRates, periodId)
-              ? entry.participationRates[periodId]
-              : undefined,
-            `${base}.participationRates.${periodId}`,
-            { min: Decimal.ZERO, max: Decimal.ONE },
-          ),
-        ),
-        ...Object.keys(entry.participationRates)
-          .filter((periodId) => !periodIds.includes(periodId))
-          .map((periodId) =>
-            issue(
-              `${base}.participationRates.${periodId}`,
-              'UNKNOWN_PERIOD',
-              '기준정보에 없는 기간이다',
-            ),
-          ),
+        ...audienceIssues(entry, template, periodIds, base),
         ...demandIssues(entry.demand, base),
         ...responseTargetIssues(entry.responseTarget, base),
       ]
@@ -188,6 +184,61 @@ function workloadIssues(input: ScenarioInput, release: ReferenceRelease): FieldI
       .map(({ workloadId }) =>
         issue(`workloads.${workloadId}`, 'UNKNOWN_WORKLOAD', '기준정보에 없는 업무다'),
       ),
+  ]
+}
+
+/**
+ * 사용자 수 기준별 입력 항목이다. 참여율은 0 이상 1 이하, 업무별 사용자 수는 0 이상이며, 다른 기준의 입력 항목은
+ * 받지 않는다.
+ */
+const AUDIENCE_FIELDS = {
+  participation: {
+    field: 'participationRates',
+    range: { min: Decimal.ZERO, max: Decimal.ONE },
+    other: 'users',
+    message: '참여율을 사용하는 업무에는 업무별 사용자 수를 입력하지 않는다',
+  },
+  users: {
+    field: 'users',
+    range: { min: Decimal.ZERO },
+    other: 'participationRates',
+    message: '업무별 사용자 수를 사용하는 업무에는 참여율을 입력하지 않는다',
+  },
+} as const satisfies Record<
+  UserBasis,
+  {
+    readonly field: AudienceField
+    readonly range: Parameters<typeof decimalIssues>[2]
+    readonly other: AudienceField
+    readonly message: string
+  }
+>
+
+type AudienceField = 'participationRates' | 'users'
+
+/** 사용자 수 입력을 검사한다. 업무의 사용자 수 기준에 맞는 항목에 기간마다 값을 입력해야 한다. */
+function audienceIssues(
+  entry: ScenarioWorkloadInput,
+  template: WorkloadTemplate,
+  periodIds: readonly string[],
+  base: string,
+): FieldIssue[] {
+  const { field, range, other, message } = AUDIENCE_FIELDS[userBasisOf(template)]
+  const entered = entry[field] ?? {}
+  return [
+    ...periodIds.flatMap((periodId) =>
+      decimalIssues(
+        Object.hasOwn(entered, periodId) ? entered[periodId] : undefined,
+        `${base}.${field}.${periodId}`,
+        range,
+      ),
+    ),
+    ...Object.keys(entered)
+      .filter((periodId) => !periodIds.includes(periodId))
+      .map((periodId) =>
+        issue(`${base}.${field}.${periodId}`, 'UNKNOWN_PERIOD', '기준정보에 없는 기간이다'),
+      ),
+    ...(entry[other] === undefined ? [] : [issue(`${base}.${other}`, 'UNEXPECTED_FIELD', message)]),
   ]
 }
 
@@ -298,7 +349,7 @@ function curveIssues(curve: readonly ThroughputCurvePointInput[]): FieldIssue[] 
 }
 
 /** 예산의 통화, 입력 방식, 금액을 검사한다. 기간별 예산은 기준정보의 모든 기간을 입력해야 한다. */
-function budgetIssues(input: ScenarioInput, release: ReferenceRelease): FieldIssue[] {
+function budgetIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[] {
   const { budget } = input
   if (budget === undefined) {
     return []
@@ -337,7 +388,7 @@ function budgetIssues(input: ScenarioInput, release: ReferenceRelease): FieldIss
 
 function selectionShapeIssues(
   input: ScenarioInput,
-  release: ReferenceRelease,
+  release: ScopedRelease,
   key: SelectionKey,
 ): FieldIssue[] {
   const selection = input[key]

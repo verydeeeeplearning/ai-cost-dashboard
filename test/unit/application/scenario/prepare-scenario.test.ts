@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { ApplicationError } from '@/application/errors'
 import { canonicalJson, prepareScenario, runUseCase } from '@/application/scenario/prepare-scenario'
 import { DomainError, InvalidInputError, InvalidSelectionError } from '@/domain/errors/domain-error'
@@ -6,6 +7,8 @@ import {
   FakeHasher,
   FakeReferenceDataRepository,
   syntheticScenario,
+  taskScenario,
+  twoSetRepository,
   withWorkload,
 } from '../../../support/application'
 
@@ -143,6 +146,58 @@ describe('prepareScenario', () => {
     expect((error as ApplicationError).issues.map(({ path }) => path)).toEqual([
       'crossover.monthlyTokens',
     ])
+  })
+})
+
+describe('prepareScenario 업무 묶음', () => {
+  it('기준정보에 없는 업무 묶음은 INVALID_SCENARIO와 workloadSetId 경로로 거부한다', async () => {
+    // Act
+    const error = await prepareScenario(syntheticScenario({ workloadSetId: 'missing' }), {
+      referenceData: new FakeReferenceDataRepository(),
+      hasher: new FakeHasher(),
+    }).catch((caught: unknown) => caught)
+
+    // Assert
+    expect(error).toBeInstanceOf(ApplicationError)
+    expect((error as ApplicationError).code).toBe('INVALID_SCENARIO')
+    expect((error as ApplicationError).issues).toEqual([
+      {
+        path: 'workloadSetId',
+        code: 'UNKNOWN_WORKLOAD_SET',
+        message: '기준정보에 없는 업무 묶음이다',
+      },
+    ])
+  })
+
+  it('시나리오의 업무 묶음을 적용한 기준정보로 계산 모델을 만든다', async () => {
+    // Act
+    const prepared = await prepareScenario(taskScenario(), {
+      referenceData: twoSetRepository(),
+      hasher: new FakeHasher(),
+    })
+
+    // Assert
+    expect(prepared.release.workloadSet.id).toBe('synthetic-tasks')
+    expect(prepared.model.workloads.map(({ id }) => id)).toEqual(['draft', 'coding'])
+  })
+
+  it('업무별 사용자 수를 해시에 포함하고, 수치 표기 차이는 같은 해시로 정규화한다', async () => {
+    // Arrange
+    const withUsers = (users: string) =>
+      withWorkload(taskScenario(), 'draft', { users: { annual: users } })
+    const prepare = (input: ScenarioInput) =>
+      prepareScenario(input, { referenceData: twoSetRepository(), hasher: new FakeHasher() })
+
+    // Act
+    const [first, same, other] = await Promise.all([
+      prepare(withUsers('400')),
+      prepare(withUsers('400.0')),
+      prepare(withUsers('401')),
+    ])
+
+    // Assert
+    expect(same.record.inputHash).toBe(first.record.inputHash)
+    expect(other.record.inputHash).not.toBe(first.record.inputHash)
   })
 })
 

@@ -21,7 +21,8 @@ export { READINESS_FIELDS } from '@/domain/entities/deployment-option'
 export interface WorkloadDemandDto {
   readonly periodId: string
   readonly employees: string
-  readonly participationRate: string
+  /** 참여율이다. 업무별 사용자 수를 정한 업무에는 없다. */
+  readonly participationRate?: string
   readonly users: string
   readonly monthlyInputTokens: string
   readonly monthlyOutputTokens: string
@@ -46,10 +47,21 @@ export interface ResponseTargetDto {
   readonly interactivity: string
 }
 
+/** 사용자 수 산정 기준이다. participation은 직원 수 × 참여율, users는 업무별 사용자 수다. */
+export type UserBasisDto = 'participation' | 'users'
+
+/** 업무 묶음(견적 방식)의 이름과 설명이다. */
+export interface WorkloadSetDto {
+  readonly id: string
+  readonly name: string
+  readonly description: string
+}
+
 export interface WorkloadOverviewDto {
   readonly workloadId: string
   readonly name: string
   readonly description: string
+  readonly userBasis: UserBasisDto
   /** 시나리오의 요구 품질 등급이다. null이면 품질 조건을 설정하지 않았다. */
   readonly requiredTier: QualityTier | null
   readonly defaultRequiredTier: QualityTier
@@ -115,6 +127,10 @@ export interface ScenarioOverviewDto {
   readonly record: CalculationRecordDto
   readonly currency: string
   readonly sourceNote: string
+  /** 시나리오에 적용한 업무 묶음이다. */
+  readonly workloadSet: WorkloadSetDto
+  /** 릴리스의 모든 업무 묶음이다. 화면이 견적 방식을 바꿀 때 사용한다. */
+  readonly workloadSets: readonly WorkloadSetDto[]
   readonly pricingCondition: RentalPricingCondition
   readonly periods: readonly (PeriodDto & { readonly employees: string })[]
   readonly workloads: readonly WorkloadOverviewDto[]

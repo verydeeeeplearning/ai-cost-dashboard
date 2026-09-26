@@ -10,9 +10,10 @@ import type { Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
 import { toEvidenceDto } from '@/application/mappers/domain-dto'
 import { toThroughputDto } from '@/application/mappers/throughput-dto'
-import type {
-  DeploymentOptionTemplate,
-  WorkloadTemplate,
+import {
+  userBasisOf,
+  type DeploymentOptionTemplate,
+  type WorkloadTemplate,
 } from '@/application/reference-data/reference-release'
 import {
   prepareScenario,
@@ -52,6 +53,8 @@ function toScenarioOverview({ release, model, record }: PreparedScenario): Scena
     record,
     currency: release.currency,
     sourceNote: release.sourceNote,
+    workloadSet: release.workloadSet,
+    workloadSets: release.workloadSets,
     pricingCondition,
     periods: model.periods.map((period) => ({
       periodId: period.periodId,
@@ -78,6 +81,7 @@ function workloadOverview(
     workloadId: workload.id,
     name: template.name,
     description: template.description,
+    userBasis: userBasisOf(template),
     requiredTier,
     defaultRequiredTier: template.requiredTier.value,
     dataRequirement: workload.dataRequirement,
@@ -102,7 +106,9 @@ function workloadOverview(
       .map((demand) => ({
         periodId: demand.periodId,
         employees: demand.employees.toString(),
-        participationRate: demand.participationRate.toString(),
+        ...(demand.participationRate === undefined
+          ? {}
+          : { participationRate: demand.participationRate.toString() }),
         users: demand.result.users.toString(),
         monthlyInputTokens: demand.result.monthly.input.toString(),
         monthlyOutputTokens: demand.result.monthly.output.toString(),

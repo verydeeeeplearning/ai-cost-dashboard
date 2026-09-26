@@ -1,15 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import { ENGINE_VERSION } from '@/application/engine-version'
 import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
-import type { ReferenceRelease } from '@/application/reference-data/reference-release'
+import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import {
   FakeHasher,
   FakeReferenceDataRepository,
   measuredCurve,
   releaseWithPurchaseOption,
   RESPONSE_TARGET_50,
+  SYNTHETIC_SET,
   syntheticRelease,
   syntheticScenario,
+  TASK_SET,
+  taskScenario,
+  twoSetRepository,
   withWorkload,
 } from '../../../support/application'
 import { d } from '../../../support/values'
@@ -26,7 +30,7 @@ async function overviewOf(scenario = syntheticScenario()) {
   return result.value
 }
 
-async function overviewWith(release: ReferenceRelease, scenario = syntheticScenario()) {
+async function overviewWith(release: ScopedRelease, scenario = syntheticScenario()) {
   const calculate = new CalculateScenario({
     referenceData: new FakeReferenceDataRepository(release),
     hasher: new FakeHasher(),
@@ -427,5 +431,42 @@ describe('CalculateScenario', () => {
     // Assert
     expect(Object.isFrozen(overview)).toBe(true)
     expect(Object.isFrozen(overview.workloads[0]?.demand[0]?.evidence.inputs)).toBe(true)
+  })
+})
+
+describe('CalculateScenario 업무 묶음', () => {
+  async function taskOverview() {
+    const result = await new CalculateScenario({
+      referenceData: twoSetRepository(),
+      hasher: new FakeHasher(),
+    }).execute(taskScenario())
+    if (!result.ok) throw new Error(result.error.message)
+    return result.value
+  }
+
+  it('적용한 업무 묶음과 릴리스의 모든 업무 묶음을 반환한다', async () => {
+    // Act
+    const overview = await taskOverview()
+
+    // Assert
+    expect(overview.workloadSet).toEqual(TASK_SET)
+    expect(overview.workloadSets).toEqual([SYNTHETIC_SET, TASK_SET])
+    expect(overview.periods.map(({ periodId, employees }) => [periodId, employees])).toEqual([
+      ['annual', '500'],
+    ])
+  })
+
+  it('업무마다 사용자 수 산정 기준을 반환하고, 업무별 사용자 수 업무의 수요에는 참여율이 없다', async () => {
+    // Act
+    const overview = await taskOverview()
+
+    // Assert
+    const draft = overview.workloads.find(({ workloadId }) => workloadId === 'draft')
+    expect(draft?.userBasis).toBe('users')
+    expect(draft?.demand[0]).toMatchObject({ periodId: 'annual', employees: '500', users: '400' })
+    expect(draft?.demand[0]).not.toHaveProperty('participationRate')
+    const chat = (await overviewOf()).workloads.find(({ workloadId }) => workloadId === 'chat')
+    expect(chat?.userBasis).toBe('participation')
+    expect(chat?.demand[0]?.participationRate).toBe('0.5')
   })
 })

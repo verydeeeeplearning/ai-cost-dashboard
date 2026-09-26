@@ -5,7 +5,7 @@ import type {
   ThroughputMeasurementParser,
   ThroughputMeasurementRecord,
 } from '@/application/ports/throughput-measurement-parser'
-import type { ReferenceRelease } from '@/application/reference-data/reference-release'
+import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import { ImportThroughputMeasurements } from '@/application/use-cases/import-throughput-measurements'
 import { FakeReferenceDataRepository, syntheticRelease } from '../../../support/application'
 import { d } from '../../../support/values'
@@ -39,7 +39,7 @@ function record(overrides: Partial<ThroughputMeasurementRecord> = {}): Throughpu
 
 function createUseCase(
   parsed: ParsedThroughputMeasurements | ApplicationError,
-  release: ReferenceRelease = syntheticRelease(),
+  release: ScopedRelease = syntheticRelease(),
 ) {
   const parser = new FakeParser(parsed)
   const referenceData = new FakeReferenceDataRepository(release)

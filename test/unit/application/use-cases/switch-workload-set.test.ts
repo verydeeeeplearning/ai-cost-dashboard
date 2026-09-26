@@ -1,0 +1,57 @@
+import { describe, expect, it } from 'vitest'
+import { SwitchWorkloadSet } from '@/application/use-cases/switch-workload-set'
+import {
+  measuredCurve,
+  syntheticScenario,
+  taskScenario,
+  twoSetRepository,
+} from '../../../support/application'
+
+const switcher = () => new SwitchWorkloadSet({ referenceData: twoSetRepository() })
+
+describe('SwitchWorkloadSet', () => {
+  it('업무 조건, 기간별 직원 수, 선택 조합, 기준안을 새 묶음의 기본값으로 바꾸고 단가 조건과 처리량은 유지한다', async () => {
+    // Arrange
+    const current = syntheticScenario({
+      pricingCondition: 'on_demand',
+      throughput: measuredCurve(),
+      budget: { mode: 'total', currency: 'USD', total: '1000000' },
+    })
+
+    // Act
+    const result = await switcher().execute(current, 'synthetic-tasks')
+
+    // Assert: 예산은 기간 구성이 다른 묶음에 적용할 수 없으므로 뺀다.
+    expect(result).toEqual({
+      ok: true,
+      value: taskScenario({ pricingCondition: 'on_demand', throughput: measuredCurve() }),
+    })
+  })
+
+  it('원래 묶음으로 돌아가면 그 묶음의 기본값을 사용한다', async () => {
+    // Act
+    const result = await switcher().execute(
+      taskScenario({ pricingCondition: 'on_demand' }),
+      'synthetic-set',
+    )
+
+    // Assert
+    expect(result).toEqual({
+      ok: true,
+      value: syntheticScenario({ pricingCondition: 'on_demand' }),
+    })
+  })
+
+  it('없는 업무 묶음이면 WORKLOAD_SET_NOT_FOUND 결과를 반환한다', async () => {
+    expect(await switcher().execute(syntheticScenario(), 'missing')).toMatchObject({
+      ok: false,
+      error: { code: 'WORKLOAD_SET_NOT_FOUND' },
+    })
+  })
+
+  it('없는 릴리스이면 RELEASE_NOT_FOUND 결과를 반환한다', async () => {
+    expect(
+      await switcher().execute(syntheticScenario({ releaseId: 'missing' }), 'synthetic-tasks'),
+    ).toMatchObject({ ok: false, error: { code: 'RELEASE_NOT_FOUND' } })
+  })
+})

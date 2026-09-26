@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { ApplicationError } from '@/application/errors'
 import type { ShareState } from '@/application/ports/share-state-codec'
 import { UrlShareStateCodec } from '@/infrastructure/persistence/url-share-state-codec'
-import { syntheticScenario, withWorkload } from '../../support/application'
+import {
+  syntheticScenario,
+  taskScenario,
+  withoutWorkloadSet,
+  withWorkload,
+} from '../../support/application'
 import { captureError } from '../../support/capture-error'
 
 const codec = new UrlShareStateCodec()
@@ -138,15 +143,42 @@ describe('UrlShareStateCodec', () => {
     expect(errorCodeOf(encodeJson(invalid))).toBe('SHARE_STATE_INVALID')
   })
 
-  it('시나리오 버전 1로 만든 공유 링크는 버전 2로 변환해 복원한다', () => {
+  it.each([1, 2])(
+    '시나리오 버전 %i로 만든 공유 링크는 전사 도입 계획 업무 묶음의 버전 3으로 변환해 복원한다',
+    (schemaVersion) => {
+      // Arrange: 버전 1과 2에는 업무 묶음이 없다.
+      const legacy = {
+        ...state(),
+        scenario: { ...withoutWorkloadSet(syntheticScenario()), schemaVersion },
+      }
+
+      // Act
+      const decoded = codec.decode(encodeJson(legacy))
+
+      // Assert
+      expect(decoded).toEqual(
+        state({ scenario: syntheticScenario({ workloadSetId: 'enterprise' }) }),
+      )
+    },
+  )
+
+  it('업무별 사용자 수를 입력한 시나리오를 복원한다', () => {
     // Arrange
-    const legacy = { ...state(), scenario: { ...syntheticScenario(), schemaVersion: 1 } }
+    const original = state({ scenario: taskScenario() })
 
     // Act
-    const decoded = codec.decode(encodeJson(legacy))
+    const decoded = codec.decode(codec.encode(original))
 
     // Assert
-    expect(decoded).toEqual(state({ scenario: { ...syntheticScenario(), schemaVersion: 2 } }))
+    expect(decoded).toEqual(original)
+  })
+
+  it('업무 묶음이 없는 버전 3 시나리오는 SHARE_STATE_INVALID로 거부한다', () => {
+    // Arrange
+    const scenario = withoutWorkloadSet(syntheticScenario())
+
+    // Act & Assert
+    expect(errorCodeOf(encodeJson({ ...state(), scenario }))).toBe('SHARE_STATE_INVALID')
   })
 
   it('정의되지 않은 예산 입력 방식은 SHARE_STATE_INVALID로 거부한다', () => {
@@ -162,7 +194,7 @@ describe('UrlShareStateCodec', () => {
 
   it.each<[string, unknown]>([
     ['공유 상태 버전', { ...state(), version: 2 }],
-    ['시나리오 버전', { ...state(), scenario: { ...syntheticScenario(), schemaVersion: 3 } }],
+    ['시나리오 버전', { ...state(), scenario: { ...syntheticScenario(), schemaVersion: 4 } }],
   ])('버전이 다르면 SHARE_STATE_VERSION_MISMATCH로 거부한다: %s', (_label, value) => {
     expect(errorCodeOf(encodeJson(value))).toBe('SHARE_STATE_VERSION_MISMATCH')
   })

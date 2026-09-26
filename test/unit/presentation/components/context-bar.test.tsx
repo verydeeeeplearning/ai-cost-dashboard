@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
-import { failure, ApplicationError, type Result } from '@/application/errors'
+import { failure, ApplicationError, success, type Result } from '@/application/errors'
 import type { ExportTable, ExportedFile } from '@/application/ports/result-exporter'
 import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
 import { ExportResultCsv } from '@/application/use-cases/export-result-csv'
@@ -13,14 +13,15 @@ import {
   FakeHasher,
   FakeReferenceDataRepository,
   syntheticScenario,
+  taskScenario,
+  twoSetRepository,
 } from '../../../support/application'
 import { mixFixture } from '../../../support/presentation'
 
-function services(): ContextBarServices {
-  const dependencies = {
-    referenceData: new FakeReferenceDataRepository(),
-    hasher: new FakeHasher(),
-  }
+function services(
+  referenceData: FakeReferenceDataRepository = new FakeReferenceDataRepository(),
+): ContextBarServices {
+  const dependencies = { referenceData, hasher: new FakeHasher() }
   const calculate = new CalculateScenario(dependencies)
   const exportCsv = new ExportResultCsv({
     ...dependencies,
@@ -35,6 +36,7 @@ function services(): ContextBarServices {
   return {
     calculateScenario: (input) => calculate.execute(input),
     exportCsv: (input) => exportCsv.execute(input),
+    switchWorkloadSet: async () => success(syntheticScenario()),
   }
 }
 
@@ -92,7 +94,7 @@ describe('ContextBar', () => {
   ])('시나리오가 준비되지 않으면(%s) 자리 표시만 보여준다', (_name, state, text) => {
     // Act
     const { services: used } = renderBar(state, {
-      services: { calculateScenario: vi.fn(), exportCsv: vi.fn() },
+      services: { calculateScenario: vi.fn(), exportCsv: vi.fn(), switchWorkloadSet: vi.fn() },
     })
 
     // Assert
@@ -107,6 +109,7 @@ describe('ContextBar', () => {
       services: {
         calculateScenario: () => new Promise<Result<ScenarioOverviewDto>>(() => {}),
         exportCsv: vi.fn(),
+        switchWorkloadSet: vi.fn(),
       },
     })
 
@@ -122,6 +125,7 @@ describe('ContextBar', () => {
         calculateScenario: async () =>
           failure(new ApplicationError('INVALID_SCENARIO', '입력 오류가 있다')),
         exportCsv: vi.fn(),
+        switchWorkloadSet: vi.fn(),
       },
     })
 
@@ -218,5 +222,65 @@ describe('ContextBar', () => {
     expect(
       await screen.findByText('CSV 파일을 만들 수 없다(INVALID_SCENARIO).'),
     ).toBeInTheDocument()
+  })
+})
+
+describe('ContextBar 견적 방식', () => {
+  const selector = () => within(bar()).findByRole('combobox', { name: '견적 방식' })
+
+  it('릴리스의 업무 묶음을 견적 방식으로 표시하고 현재 묶음을 선택한다', async () => {
+    // Act
+    renderBar(ready(), { services: services(twoSetRepository()) })
+
+    // Assert
+    const select = await selector()
+    expect(select).toHaveValue('synthetic-set')
+    expect(
+      within(select)
+        .getAllByRole('option')
+        .map((option) => option.textContent),
+    ).toEqual(['합성 전사 계획', '합성 업무 단위 견적'])
+    expect(select).toHaveAccessibleDescription(
+      '견적 방식을 바꾸면 업무 조건, 직원 수, 선택 조합, 기준안을 그 방식의 기준값으로 바꾼다.',
+    )
+  })
+
+  it('견적 방식을 바꾸면 새 업무 묶음의 시나리오로 바꾼다', async () => {
+    // Arrange
+    const onScenarioChange = vi.fn()
+    const switchWorkloadSet = vi.fn(async (): Promise<Result<ScenarioInput>> =>
+      success(taskScenario()),
+    )
+    renderBar(ready(), {
+      services: { ...services(twoSetRepository()), switchWorkloadSet },
+      onScenarioChange,
+    })
+
+    // Act
+    await userEvent.selectOptions(await selector(), 'synthetic-tasks')
+
+    // Assert
+    expect(switchWorkloadSet).toHaveBeenCalledWith(syntheticScenario(), 'synthetic-tasks')
+    await waitFor(() => expect(onScenarioChange).toHaveBeenCalledWith(taskScenario()))
+  })
+
+  it('견적 방식을 바꾸지 못하면 사유를 알리고 시나리오를 바꾸지 않는다', async () => {
+    // Arrange
+    const onScenarioChange = vi.fn()
+    const switchWorkloadSet = async (): Promise<Result<ScenarioInput>> =>
+      failure(new ApplicationError('WORKLOAD_SET_NOT_FOUND', '업무 묶음이 없다.'))
+    renderBar(ready(), {
+      services: { ...services(twoSetRepository()), switchWorkloadSet },
+      onScenarioChange,
+    })
+
+    // Act
+    await userEvent.selectOptions(await selector(), 'synthetic-tasks')
+
+    // Assert
+    expect(
+      await within(bar()).findByText('견적 방식을 바꾸지 못했다(WORKLOAD_SET_NOT_FOUND).'),
+    ).toBeInTheDocument()
+    expect(onScenarioChange).not.toHaveBeenCalled()
   })
 })

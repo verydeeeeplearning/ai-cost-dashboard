@@ -1,7 +1,7 @@
 import type { FieldIssue } from '@/application/errors'
 import type {
   RecurringCostTemplate,
-  ReferenceRelease,
+  ScopedRelease,
 } from '@/application/reference-data/reference-release'
 import {
   createGpuOption,
@@ -49,7 +49,7 @@ export interface CrossoverBasis {
 export const CROSSOVER_OPTION_PATH = 'crossover.selfHostOptionId'
 
 /** 전환 지점을 분석할 수 있는 대안인지 검사한다. GPU 임대 대안이고 같은 등급의 API 대안이 있어야 한다. */
-export function crossoverOptionIssues(release: ReferenceRelease, optionId: string): FieldIssue[] {
+export function crossoverOptionIssues(release: ScopedRelease, optionId: string): FieldIssue[] {
   const template = release.options.find(({ id }) => id === optionId)
   if (template?.kind !== 'gpu' || template.acquisition.kind !== 'rental') {
     return [issue(CROSSOVER_OPTION_PATH, 'UNSUPPORTED_OPTION', 'GPU 임대 대안만 분석할 수 있다')]

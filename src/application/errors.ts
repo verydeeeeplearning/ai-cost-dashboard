@@ -1,6 +1,7 @@
 /** Application 계층이 반환하는 오류 코드다. 화면 문구는 이 코드로 연결한다. */
 export type ApplicationErrorCode =
   | 'RELEASE_NOT_FOUND'
+  | 'WORKLOAD_SET_NOT_FOUND'
   | 'REFERENCE_DATA_INVALID'
   | 'INVALID_SCENARIO'
   | 'SHARE_STATE_INVALID'

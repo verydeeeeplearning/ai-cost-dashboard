@@ -20,6 +20,29 @@ test.describe('업무별 배포 방식 조합 화면', () => {
     )
   })
 
+  test('견적 방식을 업무 단위 견적으로 바꾸면 세부 업무 8개를 업무별 사용자 수로 1년 동안 계산한다', async ({
+    page,
+  }) => {
+    await openMix(page)
+    const method = page.getByRole('combobox', { name: '견적 방식' })
+
+    await method.selectOption({ label: '업무 단위 견적' })
+
+    await expect(page.getByRole('columnheader', { name: '사용자 수(명)' })).toBeVisible()
+    await expect(page.getByLabel('뉴스레터 초안 연간 사용자 수', { exact: true })).toHaveValue(
+      '20000',
+    )
+    await expect(page.getByLabel('에이전트 코딩(SWE-bench 수준) 연간 사용자 수')).toHaveValue(
+      '5000',
+    )
+    // Open API 연간 합계 $14,545,027.2, Closed API 기준안 $45,953,952(워크북 Cost Analysis 시트)
+    await expect(page.getByTestId('selected-total')).toHaveText('$14.5M')
+    await expect(page.getByTestId('baseline-delta')).toContainText('기준안보다 68.3% 낮음')
+    await page.reload()
+    await expect(method).toHaveValue('tasks')
+    await expect(page.getByTestId('selected-total')).toHaveText('$14.5M')
+  })
+
   test('업무의 배포 방식을 바꾸면 합계를 다시 계산하고 새로 고쳐도 선택을 유지한다', async ({
     page,
   }) => {

@@ -9,8 +9,8 @@ import type {
   AssumptionAdjustment,
   DeploymentOptionTemplate,
   GpuOptionTemplate,
-  ReferenceRelease,
   ReleasePeriod,
+  ScopedRelease,
   SourcedValue,
   WorkloadTemplate,
 } from '@/application/reference-data/reference-release'
@@ -52,7 +52,8 @@ export interface ScenarioDemand {
   readonly workloadId: string
   readonly periodId: string
   readonly employees: Decimal
-  readonly participationRate: Decimal
+  /** 참여율이다. 업무별 사용자 수를 정한 업무에는 없다. */
+  readonly participationRate?: Decimal
   readonly result: DemandResult
 }
 
@@ -86,7 +87,7 @@ export interface ModelOptions {
  * 업무, 기간, 배포 방식의 순서는 기준정보 릴리스의 순서를 따른다.
  */
 export interface ScenarioModel {
-  readonly release: ReferenceRelease
+  readonly release: ScopedRelease
   readonly input: ScenarioInput
   readonly periods: readonly ScenarioPeriod[]
   readonly workloadEntries: readonly ScenarioWorkload[]
@@ -106,7 +107,7 @@ const LOWEST_TIER = QUALITY_TIERS[0]
  */
 export function buildScenarioModel(
   input: ScenarioInput,
-  release: ReferenceRelease,
+  release: ScopedRelease,
   options: ModelOptions = {},
 ): ScenarioModel {
   const { adjustment } = options
@@ -169,18 +170,19 @@ export function buildScenarioModel(
     demands: Object.freeze(
       workloads.flatMap(({ template, entry, profile }) =>
         periods.map(({ reference, period }) => {
-          const participationRate = participationOf(entry, period.periodId, adjustment)
+          const audience = audienceOf(template, entry, period, adjustment)
           const demand: ScenarioDemand = {
             workloadId: template.id,
             periodId: period.periodId,
             employees: period.employees,
-            participationRate,
+            ...('participationRate' in audience
+              ? { participationRate: audience.participationRate }
+              : {}),
             result: calculateDemand({
               ...profile,
-              employees: period.employees,
-              participationRate,
+              ...audience,
               months: period.months,
-              sourceRefs: demandSources(template, profile, reference, period, participationRate),
+              sourceRefs: demandSources(template, profile, reference, period, audience),
             }),
           }
           return Object.freeze(demand)
@@ -226,20 +228,38 @@ function profileOf(
   })
 }
 
-/** 참여율 배수를 적용해도 참여율은 1을 넘지 않는다. */
-function participationOf(
+/** 기간 하나의 사용자 수 입력이다. 직원 수 × 참여율이거나 업무별 사용자 수다. */
+type Audience =
+  { readonly employees: Decimal; readonly participationRate: Decimal } | { readonly users: Decimal }
+
+/**
+ * 기간 하나의 사용자 수 입력을 정한다. 참여율 배수를 적용해도 참여율은 1을 넘지 않고, 사용자 수 배수를 적용해도
+ * 사용자 수는 기간 직원 수를 넘지 않는다. 배수는 해당 기준의 업무에만 적용한다.
+ */
+function audienceOf(
+  template: WorkloadTemplate,
   entry: ScenarioWorkloadInput,
-  periodId: string,
+  period: ScenarioPeriod,
   adjustment: AssumptionAdjustment | undefined,
-): Decimal {
-  const entered = Decimal.parse(
-    required(entry.participationRates[periodId], `${entry.workloadId}.${periodId}`),
-  )
-  if (adjustment?.kind !== 'participation_multiplier') {
-    return entered
+): Audience {
+  const path = `${entry.workloadId}.${period.periodId}`
+  if ('users' in template) {
+    const users = Decimal.parse(required(entry.users?.[period.periodId], path))
+    if (adjustment?.kind !== 'users_multiplier') {
+      return { users }
+    }
+    return { users: capped(users.times(adjustment.factor), period.employees) }
   }
-  const scaled = entered.times(adjustment.factor)
-  return scaled.compare(Decimal.ONE) > 0 ? Decimal.ONE : scaled
+  const rate = Decimal.parse(required(entry.participationRates?.[period.periodId], path))
+  const participationRate =
+    adjustment?.kind === 'participation_multiplier'
+      ? capped(rate.times(adjustment.factor), Decimal.ONE)
+      : rate
+  return { employees: period.employees, participationRate }
+}
+
+function capped(value: Decimal, limit: Decimal): Decimal {
+  return value.compare(limit) > 0 ? limit : value
 }
 
 /** 근거에 기록할 원본 위치다. 기준정보 값과 다른 값은 사용자 입력으로 표시한다. */
@@ -248,16 +268,11 @@ function demandSources(
   profile: WorkloadDemandProfile,
   reference: ReleasePeriod,
   period: ScenarioPeriod,
-  participationRate: Decimal,
+  audience: Audience,
 ): Partial<Record<DemandField, string>> {
   const defaults = template.demandProfile
-  const participation = required(
-    template.participationRates[period.periodId],
-    `${template.id}.participationRates.${period.periodId}`,
-  )
   const entries: [DemandField, string | undefined][] = [
-    ['employees', sourceOf(period.employees, reference.employees)],
-    ['participationRate', sourceOf(participationRate, participation)],
+    ...audienceSources(template, reference, period, audience),
     [
       'requestsPerUserPerDay',
       sourceOf(profile.requestsPerUserPerDay, defaults.requestsPerUserPerDay),
@@ -277,13 +292,35 @@ function demandSources(
   return Object.fromEntries(entries.filter(([, sourceRef]) => sourceRef !== undefined))
 }
 
+function audienceSources(
+  template: WorkloadTemplate,
+  reference: ReleasePeriod,
+  period: ScenarioPeriod,
+  audience: Audience,
+): [DemandField, string | undefined][] {
+  const path = `${template.id}.${period.periodId}`
+  if ('users' in audience) {
+    const users = 'users' in template ? template.users[period.periodId] : undefined
+    return [['users', sourceOf(audience.users, required(users, `${path}.users`))]]
+  }
+  const rate =
+    'participationRates' in template ? template.participationRates[period.periodId] : undefined
+  return [
+    ['employees', sourceOf(period.employees, reference.employees)],
+    [
+      'participationRate',
+      sourceOf(audience.participationRate, required(rate, `${path}.participationRates`)),
+    ],
+  ]
+}
+
 function sourceOf(value: Decimal, reference: SourcedValue<Decimal>): string | undefined {
   return value.equals(reference.value) ? reference.sourceRef : USER_INPUT_SOURCE
 }
 
 function throughputOf(
   input: ScenarioInput,
-  release: ReferenceRelease,
+  release: ScopedRelease,
   options: ModelOptions,
 ): ScenarioThroughput {
   const base = baseThroughputOf(input, release, options.throughput)
@@ -306,7 +343,7 @@ function throughputOf(
 
 function baseThroughputOf(
   input: ScenarioInput,
-  release: ReferenceRelease,
+  release: ScopedRelease,
   override: Decimal | undefined,
 ): ScenarioThroughput {
   if (override !== undefined) {
@@ -337,7 +374,7 @@ function baseThroughputOf(
 
 function optionOf(
   template: DeploymentOptionTemplate,
-  release: ReferenceRelease,
+  release: ScopedRelease,
   pricingCondition: RentalPricingCondition,
   throughput: ScenarioThroughput,
 ): DeploymentOption {

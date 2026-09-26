@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ReferenceRelease } from '@/application/reference-data/reference-release'
+import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import { statementText, statementContextOf } from '@/presentation/view-models/statement-text'
 import {
@@ -13,7 +13,7 @@ import { d } from '../../../support/values'
 
 async function textsOf(
   scenario = syntheticScenario(),
-  release: ReferenceRelease = syntheticRelease(),
+  release: ScopedRelease = syntheticRelease(),
 ) {
   const { overview, summary } = await summaryFixture(scenario, release)
   const context = statementContextOf(summary, overview)
@@ -21,7 +21,7 @@ async function textsOf(
 }
 
 /** 처리량 가정에 따라 선택 조합과 기준안의 우열이 바뀌는 기준정보다. */
-function throughputSensitiveRelease(): ReferenceRelease {
+function throughputSensitiveRelease(): ScopedRelease {
   const base = syntheticRelease()
   return syntheticRelease({
     gpuSizing: {

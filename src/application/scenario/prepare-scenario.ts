@@ -10,7 +10,11 @@ import {
 } from '@/application/errors'
 import type { Hasher } from '@/application/ports/hasher'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
-import type { ReferenceRelease } from '@/application/reference-data/reference-release'
+import type {
+  ReferenceRelease,
+  ScopedRelease,
+} from '@/application/reference-data/reference-release'
+import { scopeRelease } from '@/application/reference-data/scope-release'
 import { DomainError, InvalidInputError, InvalidSelectionError } from '@/domain/errors/domain-error'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { buildScenarioModel, type ScenarioModel } from './scenario-model'
@@ -22,31 +26,35 @@ export interface ScenarioDependencies {
 }
 
 export interface PreparedScenario {
-  readonly release: ReferenceRelease
+  readonly release: ScopedRelease
   readonly model: ScenarioModel
   readonly record: CalculationRecordDto
 }
 
 export interface PrepareOptions {
   /** 유스케이스별 추가 입력의 검사다. 시나리오 입력과 같은 기준정보 릴리스로 검사한다. */
-  readonly validate?: (release: ReferenceRelease) => readonly FieldIssue[]
+  readonly validate?: (release: ScopedRelease) => readonly FieldIssue[]
   /**
    * 유스케이스별 추가 입력의 정규 형태다. 검사를 통과한 뒤 호출하며, 결과를 입력 해시에 포함한다.
    * 추가 입력이 계산을 바꾸지 않으면 null을 반환해 다른 화면과 같은 계산 실행 ID를 사용하게 한다.
    */
-  readonly extraInput?: (release: ReferenceRelease) => unknown
+  readonly extraInput?: (release: ScopedRelease) => unknown
 }
 
 /**
- * 기준정보 릴리스를 한 번 조회해 고정하고, 시나리오 입력을 검사한 뒤 계산 모델과 계산 기록을 만든다.
- * 계산 중에는 기준정보를 다시 조회하지 않는다. 입력 오류는 필드 경로와 함께 INVALID_SCENARIO로 거부한다.
+ * 기준정보 릴리스를 한 번 조회해 고정하고, 시나리오의 업무 묶음을 적용한다. 다음으로 시나리오 입력을 검사한 뒤
+ * 계산 모델과 계산 기록을 만든다. 계산 중에는 기준정보를 다시 조회하지 않는다. 입력 오류는 필드 경로와 함께
+ * INVALID_SCENARIO로 거부한다.
  */
 export async function prepareScenario(
   input: ScenarioInput,
   dependencies: ScenarioDependencies,
   options: PrepareOptions = {},
 ): Promise<PreparedScenario> {
-  const release = await dependencies.referenceData.getRelease(input.releaseId)
+  const release = scopeOf(
+    await dependencies.referenceData.getRelease(input.releaseId),
+    input.workloadSetId,
+  )
   rejectIssues([...validateScenarioFields(input, release), ...(options.validate?.(release) ?? [])])
   const model = buildScenarioModel(input, release)
   rejectIssues(validateSelections(model))
@@ -68,6 +76,21 @@ export async function prepareScenario(
     inputHash,
   }
   return Object.freeze({ release, model, record: Object.freeze(record) })
+}
+
+/** 시나리오의 업무 묶음을 적용한다. 릴리스에 없는 업무 묶음은 INVALID_SCENARIO로 거부한다. */
+function scopeOf(release: ReferenceRelease, workloadSetId: string): ScopedRelease {
+  const scoped = scopeRelease(release, workloadSetId)
+  if (scoped === undefined) {
+    throw new ApplicationError('INVALID_SCENARIO', '시나리오 입력이 규칙을 벗어났다.', [
+      {
+        path: 'workloadSetId',
+        code: 'UNKNOWN_WORKLOAD_SET',
+        message: '기준정보에 없는 업무 묶음이다',
+      },
+    ])
+  }
+  return scoped
 }
 
 /**
@@ -110,6 +133,7 @@ function normalizeScenario(input: ScenarioInput) {
   return {
     schemaVersion: input.schemaVersion,
     releaseId: input.releaseId,
+    workloadSetId: input.workloadSetId,
     pricingCondition: input.pricingCondition,
     periods: input.periods
       .map((period) => ({
@@ -122,12 +146,8 @@ function normalizeScenario(input: ScenarioInput) {
         workloadId: workload.workloadId,
         requiredTier: workload.requiredTier,
         dataRequirement: workload.dataRequirement,
-        participationRates: Object.fromEntries(
-          Object.entries(workload.participationRates).map(([periodId, rate]) => [
-            periodId,
-            normalizeDecimal(rate),
-          ]),
-        ),
+        ...normalizePeriodValues('participationRates', workload.participationRates),
+        ...normalizePeriodValues('users', workload.users),
         ...normalizeDemand(workload.demand),
         ...normalizeResponseTarget(workload.responseTarget),
       }))
@@ -144,6 +164,20 @@ function normalizeScenario(input: ScenarioInput) {
           },
     budget: normalizeBudget(input.budget),
   }
+}
+
+/** 기간별 값을 정규 문자열로 바꾼다. 입력하지 않은 기준의 값은 속성을 만들지 않는다. */
+function normalizePeriodValues(
+  key: 'participationRates' | 'users',
+  values: Readonly<Record<string, string>> | undefined,
+) {
+  return values === undefined
+    ? {}
+    : {
+        [key]: Object.fromEntries(
+          Object.entries(values).map(([periodId, value]) => [periodId, normalizeDecimal(value)]),
+        ),
+      }
 }
 
 /** 수요 가정을 바꾼 항목이 없으면 속성을 만들지 않는다. 기존 시나리오의 실행 ID를 유지하기 위해서다. */

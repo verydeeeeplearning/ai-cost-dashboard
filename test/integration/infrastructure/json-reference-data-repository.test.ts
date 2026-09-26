@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { ApplicationError } from '@/application/errors'
-import type { GpuOptionTemplate } from '@/application/reference-data/reference-release'
+import type {
+  GpuOptionTemplate,
+  ReferenceRelease,
+  WorkloadSet,
+} from '@/application/reference-data/reference-release'
 import {
   JsonReferenceDataRepository,
   parseReferenceRelease,
@@ -24,6 +28,12 @@ function at(document: JsonObject, ...path: (string | number)[]): JsonObject {
   ) as JsonObject
 }
 
+function setOf(release: ReferenceRelease, id: string): WorkloadSet {
+  const set = release.workloadSets.find((item) => item.id === id)
+  if (set === undefined) throw new Error(`업무 묶음이 없다: ${id}`)
+  return set
+}
+
 function issuesOf(action: () => unknown) {
   const error = captureError(action)
   expect(error).toBeInstanceOf(ApplicationError)
@@ -39,16 +49,25 @@ describe('parseReferenceRelease', () => {
     // Assert
     expect(release.releaseId).toBe('2026-06-workbook')
     expect(release.verification).toBe('unverified')
-    expect(release.periods.map((period) => period.periodId)).toEqual(['Y1', 'Y2', 'Y3'])
-    expect(release.periods[2]?.employees.value.toString()).toBe('90000')
-    expect(release.periods[2]?.employees.sourceRef).toBe('Tokenomics Summary!C8')
-    expect(release.workloads.map((workload) => workload.requiredTier.value)).toEqual([
+    expect(release.workloadSets.map(({ id }) => id)).toEqual(['enterprise', 'tasks'])
+    const enterprise = setOf(release, 'enterprise')
+    expect(enterprise.name).toBe('전사 도입 계획')
+    expect(enterprise.periods.map((period) => period.periodId)).toEqual(['Y1', 'Y2', 'Y3'])
+    expect(enterprise.periods[2]?.employees.value.toString()).toBe('90000')
+    expect(enterprise.periods[2]?.employees.sourceRef).toBe('Tokenomics Summary!C8')
+    expect(enterprise.workloads.map((workload) => workload.requiredTier.value)).toEqual([
       'basic',
       'balanced',
       'balanced',
       'flagship',
     ])
-    expect(release.workloads[3]?.participationRates.Y2?.value.toString()).toBe('0.03')
+    const agentic = enterprise.workloads[3]
+    expect(
+      agentic !== undefined &&
+        'participationRates' in agentic &&
+        agentic.participationRates.Y2?.value.toString(),
+    ).toBe('0.03')
+    expect(enterprise.selection.research).toBe('neocloud-a100')
     expect(release.options).toHaveLength(9)
     const openBalanced = release.options.find((option) => option.id === 'open-api-balanced')
     expect(openBalanced?.kind === 'api' && openBalanced.pricing.inputPerMillion?.toString()).toBe(
@@ -93,13 +112,13 @@ describe('parseReferenceRelease', () => {
     const issues = issuesOf(() =>
       parseReferenceRelease(
         releaseWith((document) => {
-          at(document, 'periods', 0, 'employees').value = '6,000'
+          at(document, 'workloadSets', 0, 'periods', 0, 'employees').value = '6,000'
         }),
       ),
     )
 
     // Assert
-    expect(issues.map((issue) => issue.path)).toEqual(['periods.0.employees.value'])
+    expect(issues.map((issue) => issue.path)).toEqual(['workloadSets.0.periods.0.employees.value'])
   })
 
   it('같은 대안에 같은 단가 조건의 단가가 두 번 있으면 오류다', () => {
@@ -180,9 +199,16 @@ describe('parseReferenceRelease', () => {
     [
       '업무 ID 중복',
       (document) => {
-        at(document, 'workloads', 2).id = 'productivity'
+        at(document, 'workloadSets', 0, 'workloads', 2).id = 'productivity'
       },
-      'workloads.2.id',
+      'workloadSets.0.workloads.2.id',
+    ],
+    [
+      '업무 묶음 ID 중복',
+      (document) => {
+        at(document, 'workloadSets', 1).id = 'enterprise'
+      },
+      'workloadSets.1.id',
     ],
   ])('ID가 중복되면 중복 위치를 경로로 반환한다: %s', (_label, change, path) => {
     // 중복된 ID를 가리키던 기본 선택도 함께 오류가 되므로 중복 위치가 포함되었는지 확인한다.
@@ -195,23 +221,70 @@ describe('parseReferenceRelease', () => {
     [
       '정의되지 않은 대안을 가리키는 기본 선택',
       (document) => {
-        at(document, 'defaults', 'selection').productivity = 'ghost-option'
+        at(document, 'workloadSets', 0, 'selection').productivity = 'ghost-option'
       },
-      'defaults.selection.productivity',
+      'workloadSets.0.selection.productivity',
+    ],
+    [
+      '업무 묶음에 없는 업무의 기본 선택',
+      (document) => {
+        at(document, 'workloadSets', 1, 'selection').productivity = 'open-api-basic'
+      },
+      'workloadSets.1.selection.productivity',
     ],
     [
       '기간별 참여율 누락',
       (document) => {
-        Reflect.deleteProperty(at(document, 'workloads', 0, 'participationRates'), 'Y3')
+        Reflect.deleteProperty(
+          at(document, 'workloadSets', 0, 'workloads', 0, 'participationRates'),
+          'Y3',
+        )
       },
-      'workloads.0.participationRates.Y3',
+      'workloadSets.0.workloads.0.participationRates.Y3',
     ],
     [
       '1을 넘는 참여율',
       (document) => {
-        at(document, 'workloads', 0, 'participationRates', 'Y1').value = '1.5'
+        at(document, 'workloadSets', 0, 'workloads', 0, 'participationRates', 'Y1').value = '1.5'
       },
-      'workloads.0.participationRates.Y1.value',
+      'workloadSets.0.workloads.0.participationRates.Y1.value',
+    ],
+    [
+      '기간별 사용자 수 누락',
+      (document) => {
+        Reflect.deleteProperty(at(document, 'workloadSets', 1, 'workloads', 0, 'users'), 'annual')
+      },
+      'workloadSets.1.workloads.0.users.annual',
+    ],
+    [
+      '정의되지 않은 기간의 사용자 수',
+      (document) => {
+        at(document, 'workloadSets', 1, 'workloads', 0, 'users').Y9 = { value: '1' }
+      },
+      'workloadSets.1.workloads.0.users.Y9',
+    ],
+    [
+      '참여율과 사용자 수를 함께 지정',
+      (document) => {
+        at(document, 'workloadSets', 1, 'workloads', 0).participationRates = {
+          annual: { value: '0.5' },
+        }
+      },
+      'workloadSets.1.workloads.0',
+    ],
+    [
+      '참여율과 사용자 수가 모두 없음',
+      (document) => {
+        Reflect.deleteProperty(at(document, 'workloadSets', 1, 'workloads', 0), 'users')
+      },
+      'workloadSets.1.workloads.0',
+    ],
+    [
+      '정의되지 않은 업무 묶음에 적용하는 민감도 범위',
+      (document) => {
+        at(document, 'assumptionRanges', 0).workloadSetIds = ['enterprise', 'ghost']
+      },
+      'assumptionRanges.0.workloadSetIds.1',
     ],
     [
       'GPU 단가와 단위 단가 동시 지정',
@@ -249,8 +322,16 @@ describe('parseReferenceRelease', () => {
         at(document, 'deploymentOptions', 2).qualityTier = 'balanced'
         at(document, 'deploymentOptions', 5).qualityTier = 'balanced'
         at(document, 'deploymentOptions', 7).qualityTier = 'flagship'
-        at(document, 'defaults', 'selection').agentic = 'neocloud-a100'
-        at(document, 'defaults', 'baselineSelection').agentic = 'neocloud-a100'
+        for (const set of [0, 1]) {
+          const selection = at(document, 'workloadSets', set, 'selection')
+          const baseline = at(document, 'workloadSets', set, 'baselineSelection')
+          for (const workloadId of ['agentic', 'codebase-qa', 'agentic-coding']) {
+            if (workloadId in selection) {
+              selection[workloadId] = 'neocloud-a100'
+              baseline[workloadId] = 'neocloud-a100'
+            }
+          }
+        }
       },
       'defaults.crossover.selfHostOptionId',
     ],
@@ -336,17 +417,18 @@ describe('parseReferenceRelease', () => {
     [
       '업무 조건을 충족하지 않는 기본 선택',
       (document) => {
-        at(document, 'defaults', 'selection').agentic = 'open-api-basic'
+        at(document, 'workloadSets', 0, 'selection').agentic = 'open-api-basic'
       },
-      'defaults.selection.agentic',
+      'workloadSets.0.selection.agentic',
     ],
     [
       '데이터 처리 조건을 충족하지 않는 기준안',
       (document) => {
-        at(document, 'workloads', 2, 'dataRequirement').value = 'self_managed_only'
-        at(document, 'defaults', 'selection').research = 'neocloud-a100'
+        at(document, 'workloadSets', 0, 'workloads', 2, 'dataRequirement').value =
+          'self_managed_only'
+        at(document, 'workloadSets', 0, 'selection').research = 'neocloud-a100'
       },
-      'defaults.baselineSelection.research',
+      'workloadSets.0.baselineSelection.research',
     ],
   ])('규칙을 위반하면 경로와 함께 거부한다: %s', (_label, change, path) => {
     expect(issuesOf(() => parseReferenceRelease(releaseWith(change))).map((i) => i.path)).toEqual([
@@ -500,6 +582,126 @@ describe('parseReferenceRelease API 응답 속도', () => {
     // Assert
     expect(issues.map((issue) => [issue.path, issue.code])).toEqual([
       ['deploymentOptions.0.responseSpeed.value', 'OUT_OF_RANGE'],
+    ])
+  })
+})
+
+describe('parseReferenceRelease 업무 묶음', () => {
+  it('업무 단위 견적은 Cost Analysis 시트의 세부 업무 8개를 업무별 사용자 수로 1년 동안 산정한다', () => {
+    // Act
+    const tasks = setOf(parseReferenceRelease(workbookRelease), 'tasks')
+
+    // Assert
+    expect(tasks.name).toBe('업무 단위 견적')
+    expect(tasks.periods).toHaveLength(1)
+    expect(tasks.periods[0]?.periodId).toBe('annual')
+    expect(tasks.periods[0]?.months.value.toString()).toBe('12')
+    expect(tasks.periods[0]?.employees.value.toString()).toBe('20000')
+    expect(tasks.periods[0]?.employees.sourceRef).toBe('Cost Analysis!F2')
+    expect(tasks.workloads.map(({ id }) => id)).toEqual([
+      'newsletter-draft',
+      'internal-helpdesk',
+      'email-draft',
+      'social-post',
+      'data-summary',
+      'screenshot-analysis',
+      'codebase-qa',
+      'agentic-coding',
+    ])
+    expect(tasks.workloads.map(({ requiredTier }) => requiredTier.value)).toEqual([
+      'basic',
+      'basic',
+      'basic',
+      'basic',
+      'balanced',
+      'balanced',
+      'flagship',
+      'flagship',
+    ])
+    expect(
+      tasks.workloads.map((workload) =>
+        'users' in workload
+          ? [workload.users.annual?.value.toString(), workload.users.annual?.sourceRef]
+          : undefined,
+      ),
+    ).toEqual([
+      ['20000', 'Cost Analysis!H5'],
+      ['20000', 'Cost Analysis!H6'],
+      ['20000', 'Cost Analysis!H7'],
+      ['20000', 'Cost Analysis!H8'],
+      ['20000', 'Cost Analysis!H9'],
+      ['20000', 'Cost Analysis!H10'],
+      ['20000', 'Cost Analysis!H11'],
+      ['5000', 'Cost Analysis!H12'],
+    ])
+  })
+
+  it('업무 단위 견적의 요청 수, 요청당 토큰, 배수, 월 근무일은 워크북 셀 값과 같다', () => {
+    // Act
+    const tasks = setOf(parseReferenceRelease(workbookRelease), 'tasks')
+
+    // Assert
+    const profileOf = (index: number) => {
+      const profile = tasks.workloads[index]?.demandProfile
+      return [
+        profile?.requestsPerUserPerDay.value.toString(),
+        profile?.inputTokensPerRequest.value.toString(),
+        profile?.outputTokensPerRequest.value.toString(),
+        profile?.multiplier.value.toString(),
+        profile?.workingDaysPerMonth.value.toString(),
+      ]
+    }
+    expect(tasks.workloads.map((_, index) => profileOf(index))).toEqual([
+      ['5', '500', '1000', '1', '22'],
+      ['5', '1400', '500', '1', '22'],
+      ['10', '500', '800', '1', '22'],
+      ['10', '300', '500', '1', '22'],
+      ['5', '5000', '800', '1', '22'],
+      ['4', '1200', '400', '1', '22'],
+      ['7', '20000', '1200', '1', '22'],
+      ['3', '750000', '250000', '1', '22'],
+    ])
+    const newsletter = tasks.workloads[0]?.demandProfile
+    expect(newsletter?.requestsPerUserPerDay.sourceRef).toBe('Cost Analysis!G5')
+    expect(newsletter?.inputTokensPerRequest.sourceRef).toBe('Calculation - AI Source Model!D6')
+    expect(newsletter?.multiplier.sourceRef).toBe('Cost Analysis!B18')
+    expect(newsletter?.workingDaysPerMonth.sourceRef).toBe('Calculation - AI Source Model!C26')
+  })
+
+  it('민감도 범위마다 적용하는 업무 묶음을 기록한다', () => {
+    // Act
+    const release = parseReferenceRelease(workbookRelease)
+
+    // Assert
+    expect(
+      release.assumptionRanges.map(({ assumptionId, workloadSetIds }) => [
+        assumptionId,
+        workloadSetIds,
+      ]),
+    ).toEqual([
+      ['gpu-throughput', ['enterprise', 'tasks']],
+      ['agentic-tokens', ['enterprise']],
+      ['employee-growth', ['enterprise']],
+      ['participation', ['enterprise']],
+      ['task-users', ['tasks']],
+      ['agentic-coding-tokens', ['tasks']],
+    ])
+  })
+
+  it('요청당 토큰 범위의 업무가 적용 묶음에 없으면 오류다', () => {
+    // Act
+    const issues = issuesOf(() =>
+      parseReferenceRelease(
+        releaseWith((document) => {
+          at(document, 'assumptionRanges', 1).workloadSetIds = ['tasks']
+        }),
+      ),
+    )
+
+    // Assert
+    expect(issues.map((issue) => issue.path)).toEqual([
+      'assumptionRanges.1.low.workloadId',
+      'assumptionRanges.1.high.workloadId',
     ])
   })
 })

@@ -34,6 +34,15 @@ function runAllCalculations() {
     workingDaysPerMonth: d('22'),
     months: d('12'),
   })
+  const demandByUsers = calculateDemand({
+    users: d('20000'),
+    requestsPerUserPerDay: d('5'),
+    inputTokensPerRequest: d('500'),
+    outputTokensPerRequest: d('1000'),
+    multiplier: d('1'),
+    workingDaysPerMonth: d('22'),
+    months: d('12'),
+  })
   const apiCost = calculateApiCost(
     tokenVolume(d('2000000'), d('500000')),
     { inputPerMillion: d('1'), outputPerMillion: d('4') },
@@ -106,6 +115,7 @@ function runAllCalculations() {
 
   const evidences: Evidence[] = [
     demand.evidence,
+    demandByUsers.evidence,
     apiCost.evidence,
     sizing.evidence,
     ...[...selfHost.periods, ...purchase.periods].flatMap((period) => [
@@ -126,6 +136,7 @@ function runAllCalculations() {
   return {
     results: {
       demand,
+      demandByUsers,
       apiCost,
       sizing,
       selfHost,

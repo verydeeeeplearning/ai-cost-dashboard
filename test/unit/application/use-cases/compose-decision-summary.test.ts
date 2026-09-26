@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { DecisionSummaryDto } from '@/application/dtos/decision-summary'
-import type { ReferenceRelease } from '@/application/reference-data/reference-release'
+import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision-summary'
 import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import {
@@ -18,7 +18,7 @@ const usd = (amount: string) => ({ status: 'calculated', value: { amount, curren
 
 async function summaryOf(
   scenario = syntheticScenario(),
-  release: ReferenceRelease = syntheticRelease(),
+  release: ScopedRelease = syntheticRelease(),
 ): Promise<DecisionSummaryDto> {
   const useCase = new ComposeDecisionSummary({
     referenceData: new FakeReferenceDataRepository(release),
@@ -30,7 +30,7 @@ async function summaryOf(
 }
 
 /** GPU가 싸고 처리량이 낮아 처리량 가정에 따라 선택 조합과 기준안의 우열이 바뀌는 기준정보다. */
-function throughputSensitiveRelease(): ReferenceRelease {
+function throughputSensitiveRelease(): ScopedRelease {
   const base = syntheticRelease()
   return syntheticRelease({
     gpuSizing: {

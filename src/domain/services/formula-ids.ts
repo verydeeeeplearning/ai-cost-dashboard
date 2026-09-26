@@ -1,6 +1,7 @@
 /** 계산 근거에 기록하는 산식 ID다. 화면은 이 ID로 산식 설명을 연결한다. */
 export const FORMULA_IDS = Object.freeze({
   periodDemand: 'demand.period_tokens',
+  periodDemandByUsers: 'demand.period_tokens_by_users',
   apiTokenCost: 'api.token_cost',
   gpuSizing: 'capacity.gpu_count',
   gpuSizingByResponseSpeed: 'capacity.gpu_count_by_response_speed',

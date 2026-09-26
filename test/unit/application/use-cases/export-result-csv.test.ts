@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ExportTable, ExportedFile, ResultExporter } from '@/application/ports/result-exporter'
 import { ExportResultCsv, EXPORT_COLUMNS } from '@/application/use-cases/export-result-csv'
-import type { ReferenceRelease } from '@/application/reference-data/reference-release'
+import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import {
   FakeHasher,
   FakeReferenceDataRepository,
@@ -21,7 +21,7 @@ class CapturingExporter implements ResultExporter {
 
 async function exportOf(
   scenario = syntheticScenario(),
-  release: ReferenceRelease = syntheticRelease(),
+  release: ScopedRelease = syntheticRelease(),
 ) {
   const exporter = new CapturingExporter()
   const useCase = new ExportResultCsv({
@@ -111,15 +111,16 @@ describe('ExportResultCsv', () => {
 
   it('기간이 하나이면 누적 합계의 기간은 그 기간 이름이다', async () => {
     // Arrange
-    const firstPeriodOnly = <T>(rates: Readonly<Record<string, T>>) =>
+    const firstPeriodOnly = <T>(rates: Readonly<Record<string, T>> = {}) =>
       Object.fromEntries(Object.entries(rates).filter(([periodId]) => periodId === 'Y1'))
     const base = syntheticRelease()
     const release = syntheticRelease({
       periods: base.periods.slice(0, 1),
-      workloads: base.workloads.map((workload) => ({
-        ...workload,
-        participationRates: firstPeriodOnly(workload.participationRates),
-      })),
+      workloads: base.workloads.map((workload) =>
+        'participationRates' in workload
+          ? { ...workload, participationRates: firstPeriodOnly(workload.participationRates) }
+          : workload,
+      ),
     })
     const scenario = syntheticScenario({
       periods: [{ periodId: 'Y1', employees: '1000' }],

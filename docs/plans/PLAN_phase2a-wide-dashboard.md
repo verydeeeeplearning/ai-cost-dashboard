@@ -279,38 +279,66 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 ### Phase 5: 업무 단위 견적, 좌석형 구독, 원화 환산
 
 **Goal**: 세부 업무 8개의 업무 단위 견적 모드, 좌석형 구독 대안, USD→KRW 환산을 추가한다.
-**Status**: Pending
+**Status**: In Progress
 
-#### RED: Write Failing Tests First
-- [ ] Test 5.1: 좌석형 구독 비용
-  - File(s): `test/unit/domain/services/seat-cost.test.ts`
-  - Scenarios: 좌석 수 × 좌석 단가 × 개월 수, 최소 좌석 수 적용, 좌석 단가가 없으면 미산정, 사용량 한도가 있으면 포함 범위에 '사용량 한도 초과분 제외'를 기록한다.
-- [ ] Test 5.2: 고정 사용자 수 업무
+세 기능은 수요 계산, 대안 종류, 결과 표시 통화를 각각 바꾸므로 세부 단계 3개(5-1, 5-2, 5-3)로 나눠 진행한다. 세부 단계마다 RED, GREEN, REFACTOR와 품질 기준을 적용하고 로컬 커밋으로 구분하며, 5-3을 마친 뒤 `phase2a-5` 태그와 함께 main에 반영한다.
+
+#### 5-1 업무 단위 견적(업무 묶음)
+
+- 기준정보에 업무 묶음 2개를 추가한다. '전사 도입 계획'은 기존 업무 4개이고, '업무 단위 견적'은 Cost Analysis F5:F12의 세부 업무 8개다. 세부 업무의 요청당 입력·출력 토큰은 Calculation - AI Source Model D6:E13, 1인당 일 요청 수는 Cost Analysis G5:G12, 월 근무일은 Calculation - AI Source Model C26:C33(22일), 요구 품질 등급은 B6:B13('All'은 Basic, 'Balance and Agentic'은 Balanced, 'Agentic'은 Flagship)에서 가져온다.
+- 세부 업무는 참여율 대신 업무별 사용자 수(Cost Analysis H5:H12)로 수요를 계산한다. 기간 직원 수는 20,000명(Cost Analysis F2)이다. 따라서 수요 계산의 사용자 수는 '직원 수 × 참여율' 또는 '업무별 사용자 수' 중 하나로 정한다.
+- 시나리오에 `workloadSetId`를 추가하고 스키마 버전을 3으로 올린다. 버전 2 링크와 저장값은 '전사 도입 계획'으로 변환한다. 견적 방식을 바꾸면 업무 조건, 기간별 직원 수, 선택 조합, 기준안을 해당 묶음의 기준값으로 바꾸고, 단가 조건과 처리량은 유지한다.
+- 민감도 범위는 적용할 업무 묶음을 기록한다. '업무 단위 견적'에는 업무별 사용자 수와 에이전트 코딩의 요청당 토큰 범위를 추가한다.
+
+- [x] Test 5.1: 고정 사용자 수 수요
   - File(s): `test/unit/domain/services/demand.test.ts`
-  - Scenarios: 업무 단위 견적은 참여율 대신 업무별 사용자 수로 수요를 계산한다.
-- [ ] Test 5.3: 통화 환산
-  - File(s): `test/unit/domain/services/currency-conversion.test.ts`
-  - Scenarios: USD 금액에 환율을 곱해 KRW로 환산하고 근거에 환율, 기준일, 원본 위치를 기록한다. 환율이 없으면 미산정이다. 미산정과 적용 불가 상태는 그대로 유지한다.
-- [ ] Test 5.4: 기준정보 확장
+  - Scenarios: 업무별 사용자 수로 월 토큰과 요청 수를 계산하고, 근거에는 직원 수와 참여율 대신 사용자 수를 기록한다. 음수 사용자 수는 거부한다.
+- [x] Test 5.2: 업무 묶음 기준정보
   - File(s): `test/integration/infrastructure/json-reference-data-repository.test.ts`
-  - Scenarios: 업무 묶음 2개(전사 도입 계획 4개, 업무 단위 견적 8개), 좌석형 대안, 환율 기록의 형식 검증과 워크북 셀 위치 기록(Cost Analysis F5:F12, AI Models Competitive Research N7:N9)
-- [ ] Test 5.5: 입력과 결과의 모드·통화 처리
-  - File(s): `test/unit/application/scenario/scenario-validation.test.ts`, `test/unit/application/use-cases/build-deployment-mix.test.ts`, `test/integration/infrastructure/url-share-state-codec.test.ts`
-  - Scenarios: `workloadSetId`, `displayCurrency` 입력 검증, 스키마 버전 2→3 이전, 결과 금액의 표시 통화 환산
-- [ ] Test 5.6: 화면
-  - File(s): `test/unit/presentation/components/context-bar.test.tsx`, `mix-matrix.test.tsx`
-  - Scenarios: 문맥 막대에서 견적 모드와 표시 통화를 바꾼다. 조합 표에 좌석형 열을 표시한다.
+  - Scenarios: 묶음의 업무 ID, 기간별 직원 수, 기본 선택의 형식 검증. 묶음에 없는 업무를 선택하거나, 한 업무의 수요 기준(참여율, 사용자 수)이 빠지면 오류다. 워크북 셀 위치를 기록한다.
+- [x] Test 5.3: 시나리오 입력과 모델
+  - File(s): `test/unit/application/scenario/scenario-validation.test.ts`, `scenario-model.test.ts`, `prepare-scenario.test.ts`, `test/integration/infrastructure/url-share-state-codec.test.ts`
+  - Scenarios: `workloadSetId` 검증, 묶음의 업무만 계산, 사용자 수 입력 검증, 스키마 버전 2→3 변환, 기본 시나리오 생성
+- [x] Test 5.4: 화면
+  - File(s): `test/unit/presentation/components/context-bar.test.tsx`, `condition-table.test.tsx`
+  - Scenarios: 문맥 막대에서 견적 방식을 바꾸면 해당 묶음의 기본 시나리오로 바꾼다. 조건 표는 '업무 단위 견적'에서 참여율 대신 사용자 수를 입력받는다.
 
-#### GREEN: Implement to Make Tests Pass
-- [ ] Task 5.7: 좌석형 대안 종류와 비용 서비스, 고정 사용자 수, 통화 환산 서비스
-  - File(s): `src/domain/entities/deployment-option.ts`, `src/domain/services/seat-cost.ts`, `demand.ts`, `currency-conversion.ts`
-- [ ] Task 5.8: 기준정보 확장(워크북 값은 '검증 전'으로 기록)
-  - File(s): `schema.ts`, `json-reference-data-repository.ts`, `2026-06-workbook.json`
-- [ ] Task 5.9: 시나리오 입력, 유스케이스, 화면 반영
-  - File(s): `scenario-input.ts`, `scenario-model.ts`, 결과 DTO 매퍼, `context-bar.tsx`, `mix-matrix.tsx`
+#### 5-2 좌석형 구독
+
+- 좌석형 대안(`seat`)을 추가한다. 비용 = 좌석 수 × 좌석당 월 단가 × 개월 수다. 좌석 수는 이 대안을 선택한 업무의 사용자 수 합계를 올림한 값이다. 같은 직원이 여러 업무를 사용할 수 있으므로 기간 직원 수를 상한으로 두고, 최소 좌석 수를 적용한다.
+- 좌석 단가는 월 결제와 연 결제 단가를 기록하고, 단가 조건이 1년 이상 약정이면 연 결제 단가를, 그 밖에는 월 결제 단가를 사용한다. 사용하는 결제 방식의 단가가 없으면 미산정이다. 약정 기간은 연 결제 12개월, 월 결제 0개월이다.
+- 좌석형 요금은 사용량 한도 안의 비용이므로, 대안 조건 창의 비용 포함 범위에 '사용량 한도 초과분 제외'를 기록한다. 또한 선택 조합에 좌석형 대안이 있으면 결론을 조건부로 표시한다.
+- 좌석형 구독은 사람이 직접 사용하는 업무에만 적용한다. 따라서 업무에 사용 방식(사람 사용, 자동 실행)을 기록하고, 자동 실행 업무의 좌석형 칸은 조건 불충족으로 표시한다. 워크북에는 사용 방식 구분이 없으므로 업무 설명으로 분류하고 사유를 기록한다.
+- 기준정보: Claude Team Standard(월 $25, 연 $20, 최소 5석), Claude Team Premium(월 $125, 연 $100, 최소 5석), ChatGPT Business(월 $25, 연 $20, 최소 2석), Grok Business(월 $30, 연 결제 단가 없음). 원본은 AI Models Competitive Research N7, N9, N12의 서술형 문장이며 '검증 전'으로 기록한다. 좌석형 대안은 전환 지점 분석에서 제외한다. 좌석형 비용은 토큰 사용량이 아니라 사용자 수로 정해지기 때문이다.
+
+- [ ] Test 5.5: 좌석형 구독 비용
+  - File(s): `test/unit/domain/services/seat-cost.test.ts`
+  - Scenarios: 좌석 수 × 좌석 단가 × 개월 수, 사용자 수 올림, 직원 수 상한, 최소 좌석 수, 사용자 0명이면 0원, 결제 방식별 단가 선택, 단가가 없으면 미산정
+- [ ] Test 5.6: 좌석형 대안과 조건 충족 정책
+  - File(s): `test/unit/domain/entities/deployment-option.test.ts`, `test/unit/domain/policies/eligibility.test.ts`, `decision-gate.test.ts`, `test/unit/domain/services/mix.test.ts`
+  - Scenarios: 좌석형 대안 검증, 자동 실행 업무 불충족, 조합의 좌석 비용과 사용자 수 비중 배분, 좌석형 선택 시 조건부 결론
+- [ ] Test 5.7: 기준정보와 화면
+  - File(s): `test/integration/infrastructure/json-reference-data-repository.test.ts`, `test/unit/presentation/components/mix-matrix.test.tsx`, `option-conditions-drawer.test.tsx`
+  - Scenarios: 좌석형 대안 형식 검증, 조합 표의 좌석형 열과 경고, 대안 조건 창의 좌석 단가와 포함 범위
+
+#### 5-3 원화 환산
+
+- 기준정보에 환율 기록(1달러당 원화, 기준일, 출처)을 추가한다. 워크북에는 환율이 없으므로 유럽중앙은행 기준 환율(api.frankfurter.dev, 2026-09-25, 1,355.05원)을 기록하고, 2C에서 환율 자동 수집으로 바꾼다.
+- 시나리오에 표시 통화(`displayCurrency`, USD 또는 KRW)와 사용자 입력 환율(`exchangeRate`)을 추가한다. 금액은 USD로 계산하고, 결과 DTO를 만들 때 표시 통화로 환산한다. 반면 예산, 운영 고정비처럼 입력값을 다시 보여주는 값은 입력 통화(USD)를 유지한다.
+- 환산 근거(환율, 기준일, 출처, 사용자 입력 여부)는 계산 기록에 한 번 기록하고, 근거 창의 마지막 단계로 표시한다. 원화 금액은 `ko-KR` 형식(예를 들어 ₩1.23억)으로 표시한다.
+
+- [ ] Test 5.8: 통화 환산
+  - File(s): `test/unit/domain/services/currency-conversion.test.ts`
+  - Scenarios: USD 금액에 환율을 곱해 KRW로 환산한다. 미산정과 적용 불가 상태는 유지하고, 미산정의 산정 부분 금액도 환산한다. 환율은 0보다 커야 한다.
+- [ ] Test 5.9: 결과 DTO의 표시 통화
+  - File(s): `test/unit/application/use-cases/*.test.ts`, `test/integration/infrastructure/url-share-state-codec.test.ts`
+  - Scenarios: 표시 통화 입력 검증, 결과 금액 환산, 입력값 통화 유지, 계산 기록의 환산 근거, 계산 실행 ID에 표시 통화와 환율 반영
+- [ ] Test 5.10: 화면
+  - File(s): `test/unit/presentation/view-models/format.test.ts`, `test/unit/presentation/components/context-bar.test.tsx`, `evidence-drawer.test.tsx`
+  - Scenarios: 원화 금액 형식, 문맥 막대의 표시 통화와 환율 입력, 근거 창의 환산 단계
 
 #### REFACTOR: Clean Up Code
-- [ ] Task 5.10: 금액 표시 경로를 표시 통화 매퍼 하나로 통일한다.
+- [ ] Task 5.11: 금액 표시 경로를 표시 통화 매퍼 하나로 통일하고, 대안 종류별 분기를 한곳으로 모은다.
 
 #### Quality Gate
 - [ ] Phase 1과 같은 항목
@@ -482,3 +510,9 @@ Overall: 57% (7단계 중 4단계 완료)
 - REFACTOR: GPU 수 산정의 곡선 경로는 처리량을 정하지 못한 부하를 먼저 걸러낸 뒤 처리량별로 묶도록 타입을 나눠, 실행되지 않는 분기를 제거했다. 두 경로는 GPU 수 계산(몫의 합, 올림, 정수 비교)을 함께 사용하고 근거 형식만 다르다. 기본 경로는 1차 근거 형식을 유지하고, 곡선 경로는 업무별 월 토큰, 목표 응답 속도, 적용 처리량을 기록하는 산식 capacity.gpu_count_by_response_speed를 사용한다. 또한 대안 조건 창의 행 컴포넌트는 운영 준비 조건과 최대 응답 속도가 함께 사용하도록 합쳤고, 시나리오 편집 함수의 업무 항목 교체와 속성 삭제는 공통 함수로 분리했다.
 - 남은 한계: 워크북에 API 응답 속도 자료가 없으므로, 응답 속도 목표를 입력하면 API 칸은 모두 확인 필요로 표시되고 결론은 조건부가 된다. API 응답 속도와 GPU 곡선은 2C에서 InferenceX 공개 API로 연동한다.
 - 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(183개 모듈, 위반 0건), 단위·통합 테스트 1,145개 통과(구문 커버리지 98.8%, 분기 커버리지 91.5%), `pnpm build`, E2E 35개 통과(전환 지점 배치 규칙 2개와 응답 속도 목표 입력 흐름 1개 추가, 곡선 가져오기 흐름 갱신), `pnpm screens` 가로 넘침 0px와 콘솔 오류 0건.
+
+### Phase 4 검토 반영 (2026-09-26, 커밋 96501cf)
+
+- 커밋 뒤에 실행한 코드 검토에서 결함 5건을 확인했다. 먼저 처리량 임계값 탐색이 처리량 곡선을 제거해, 곡선과 응답 속도 목표가 함께 있으면 현재 비용과 모순되는 임계값(예를 들어 현재 2B에서 자체 운영이 더 비싼데 임계값 1.4B)을 반환했다. 따라서 탐색 처리량 ÷ 기본 처리량 배수를 곡선의 모든 측정점에 적용하고, 임계값 문장에 이 가정을 표시한다.
+- 다음으로 우위 판정이 확인 필요 상태를 반영하지 않아, 응답 속도를 확인하지 못한 API 칸이 목표 충족을 확인한 GPU 칸을 기본 화면에서 숨겼다. 따라서 확인 필요 조건이 있는 대안은 모든 조건을 확인한 대안보다 우위로 판정하지 않는다.
+- 또한 조건 표의 이전 응답 속도 설명, 처리량 값이 곡선을 대체한 경우의 잘못된 경고, aria-busy 영역 안의 상태 알림을 고쳤다. 품질 기준 결과는 단위·통합 테스트 1,158개와 E2E 35개 통과이고, 기본 시나리오의 계산 실행 ID는 run-2a3facdb42068143으로 같다.

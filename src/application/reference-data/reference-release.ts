@@ -39,15 +39,34 @@ export interface DemandProfileTemplate {
   readonly workingDaysPerMonth: SourcedValue<Decimal>
 }
 
-export interface WorkloadTemplate {
+interface WorkloadTemplateBase {
   readonly id: string
   readonly name: string
   readonly description: string
   readonly requiredTier: SourcedValue<QualityTier>
   readonly dataRequirement: SourcedValue<DataRequirement>
   readonly demandProfile: DemandProfileTemplate
+}
+
+/** 사용자 수를 직원 수 × 참여율로 계산하는 업무다. */
+export interface ParticipationWorkloadTemplate extends WorkloadTemplateBase {
   /** 기간 ID별 참여율이다. */
   readonly participationRates: Readonly<Record<string, SourcedValue<Decimal>>>
+}
+
+/** 업무별 사용자 수를 정한 업무다. */
+export interface UserCountWorkloadTemplate extends WorkloadTemplateBase {
+  /** 기간 ID별 사용자 수다. */
+  readonly users: Readonly<Record<string, SourcedValue<Decimal>>>
+}
+
+export type WorkloadTemplate = ParticipationWorkloadTemplate | UserCountWorkloadTemplate
+
+/** 사용자 수 산정 기준이다. participation은 직원 수 × 참여율, users는 업무별 사용자 수다. */
+export type UserBasis = 'participation' | 'users'
+
+export function userBasisOf(template: WorkloadTemplate): UserBasis {
+  return 'users' in template ? 'users' : 'participation'
 }
 
 /** 운영 준비 조건 값 하나다. 값이 없으면 미확인이며, note에 미확인 사유를 기록한다. */
@@ -137,11 +156,16 @@ export interface CrossoverDefaults {
   readonly operatingCosts: readonly RecurringCostTemplate[]
 }
 
+/** 업무 묶음과 관계없이 릴리스에 하나인 기본값이다. */
 export interface ReleaseDefaults {
   readonly pricingCondition: RentalPricingCondition
+  readonly crossover: CrossoverDefaults
+}
+
+/** 업무 묶음 하나를 적용한 기본값이다. 선택 조합과 기준안은 업무 묶음마다 다르다. */
+export interface ScopedDefaults extends ReleaseDefaults {
   readonly selection: Readonly<Record<string, string>>
   readonly baselineSelection: Readonly<Record<string, string>>
-  readonly crossover: CrossoverDefaults
 }
 
 /** 민감도 분석에서 가정 하나를 바꾸는 방법이다. */
@@ -149,6 +173,7 @@ export type AssumptionAdjustment =
   | { readonly kind: 'throughput_multiplier'; readonly factor: Decimal }
   | { readonly kind: 'employees_multiplier'; readonly factor: Decimal }
   | { readonly kind: 'participation_multiplier'; readonly factor: Decimal }
+  | { readonly kind: 'users_multiplier'; readonly factor: Decimal }
   | {
       readonly kind: 'workload_tokens'
       readonly workloadId: string
@@ -165,6 +190,11 @@ export interface AssumptionRange {
   readonly high: AssumptionAdjustment
 }
 
+/** 릴리스에 기록한 민감도 범위다. 범위를 적용하는 업무 묶음을 함께 기록한다. */
+export interface ReleaseAssumptionRange extends AssumptionRange {
+  readonly workloadSetIds: readonly string[]
+}
+
 export interface KnownIssue {
   readonly id: string
   readonly title: string
@@ -172,8 +202,25 @@ export interface KnownIssue {
   readonly refs: readonly string[]
 }
 
-/** 기준정보 릴리스 하나다. 계산은 릴리스 하나를 고정해 사용한다. */
-export interface ReferenceRelease {
+/** 업무 묶음의 이름과 설명이다. 화면이 견적 방식을 고를 때 사용한다. */
+export interface WorkloadSetSummary {
+  readonly id: string
+  readonly name: string
+  readonly description: string
+}
+
+/**
+ * 업무 묶음이다. 견적 방식 하나에 해당하며, 기간, 업무, 기본 선택 조합, 기준안이 묶음마다 다르다.
+ * 예를 들어 전사 도입 계획은 3년 동안의 업무 4개를, 업무 단위 견적은 1년 동안의 세부 업무 8개를 산정한다.
+ */
+export interface WorkloadSet extends WorkloadSetSummary {
+  readonly periods: readonly ReleasePeriod[]
+  readonly workloads: readonly WorkloadTemplate[]
+  readonly selection: Readonly<Record<string, string>>
+  readonly baselineSelection: Readonly<Record<string, string>>
+}
+
+interface ReleaseCommon {
   readonly releaseId: string
   readonly title: string
   readonly currency: string
@@ -181,13 +228,31 @@ export interface ReferenceRelease {
   readonly priceAsOf: string
   readonly verification: VerificationStatus
   readonly sourceNote: string
-  readonly periods: readonly ReleasePeriod[]
-  readonly workloads: readonly WorkloadTemplate[]
   readonly gpuSizing: GpuSizingRule
   readonly options: readonly DeploymentOptionTemplate[]
-  readonly defaults: ReleaseDefaults
-  readonly assumptionRanges: readonly AssumptionRange[]
   readonly knownIssues: readonly KnownIssue[]
+}
+
+/** 기준정보 릴리스 하나다. 계산은 릴리스 하나를 고정하고, 업무 묶음 하나를 적용해 사용한다. */
+export interface ReferenceRelease extends ReleaseCommon {
+  /** 업무 묶음이다. 첫 번째 묶음이 기본 묶음이다. */
+  readonly workloadSets: readonly WorkloadSet[]
+  readonly defaults: ReleaseDefaults
+  readonly assumptionRanges: readonly ReleaseAssumptionRange[]
+}
+
+/**
+ * 업무 묶음 하나를 적용한 기준정보 릴리스다. 시나리오 계산은 이 형식을 사용한다. 기간, 업무, 기본 선택 조합,
+ * 민감도 범위는 적용한 묶음의 값이고, 대안과 GPU 산정 규칙은 릴리스 공통 값이다.
+ */
+export interface ScopedRelease extends ReleaseCommon {
+  readonly workloadSet: WorkloadSetSummary
+  /** 릴리스의 모든 업무 묶음이다. 순서는 릴리스의 순서를 따른다. */
+  readonly workloadSets: readonly WorkloadSetSummary[]
+  readonly periods: readonly ReleasePeriod[]
+  readonly workloads: readonly WorkloadTemplate[]
+  readonly defaults: ScopedDefaults
+  readonly assumptionRanges: readonly AssumptionRange[]
 }
 
 export interface ReleaseSummary {

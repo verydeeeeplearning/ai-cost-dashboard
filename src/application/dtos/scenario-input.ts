@@ -15,7 +15,7 @@ export { RENTAL_PRICING_CONDITIONS, THROUGHPUT_SOURCES } from '@/domain/entities
 export { DATA_REQUIREMENTS, DEMAND_PROFILE_FIELDS } from '@/domain/entities/workload'
 export { QUALITY_TIERS } from '@/domain/value-objects/quality-tier'
 
-export const SCENARIO_SCHEMA_VERSION = 2
+export const SCENARIO_SCHEMA_VERSION = 3
 
 /** 예산 입력 방식이다. total은 전체 기간의 누적 예산, periods는 기간별 예산이다. */
 export const BUDGET_MODES = ['total', 'periods'] as const
@@ -38,8 +38,13 @@ export interface ScenarioWorkloadInput {
   /** 요구 품질 등급이다. null이면 품질 조건을 설정하지 않은 상태이며, 결론을 표시하지 않는다. */
   readonly requiredTier: QualityTier | null
   readonly dataRequirement: DataRequirement
-  /** 기간 ID별 참여율이다. 0 이상 1 이하의 10진 문자열이다. */
-  readonly participationRates: Readonly<Record<string, string>>
+  /**
+   * 기간 ID별 참여율이다. 0 이상 1 이하의 10진 문자열이다. 사용자 수를 직원 수 × 참여율로 계산하는 업무에만
+   * 입력한다.
+   */
+  readonly participationRates?: Readonly<Record<string, string>>
+  /** 기간 ID별 사용자 수다. 0 이상의 10진 문자열이다. 업무별 사용자 수를 정한 업무에만 입력한다. */
+  readonly users?: Readonly<Record<string, string>>
   /** 수요 가정을 바꾼 값이다. 지정하지 않은 항목은 기준정보 값을 사용한다. */
   readonly demand?: WorkloadDemandInput
   /** 응답 속도 목표다. 없으면 응답 속도 조건을 확인하지 않는다. */
@@ -93,6 +98,8 @@ export type BudgetInput =
 export interface ScenarioInput {
   readonly schemaVersion: typeof SCENARIO_SCHEMA_VERSION
   readonly releaseId: string
+  /** 업무 묶음(견적 방식) ID다. 기간과 업무는 이 묶음의 값을 사용한다. */
+  readonly workloadSetId: string
   /** 모든 GPU 임대 대안에 같게 적용하는 단가 조건이다. */
   readonly pricingCondition: RentalPricingCondition
   readonly periods: readonly ScenarioPeriodInput[]

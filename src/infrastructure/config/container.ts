@@ -7,6 +7,7 @@ import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision
 import { CreateDefaultScenario } from '@/application/use-cases/create-default-scenario'
 import { ExportResultCsv } from '@/application/use-cases/export-result-csv'
 import { ImportThroughputMeasurements } from '@/application/use-cases/import-throughput-measurements'
+import { SwitchWorkloadSet } from '@/application/use-cases/switch-workload-set'
 import { CsvResultExporter } from '@/infrastructure/export/csv-result-exporter'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { ThroughputCsvParser } from '@/infrastructure/import/throughput-csv-parser'
@@ -21,6 +22,7 @@ import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-wo
 /** 화면이 사용하는 유스케이스와 어댑터다. */
 export interface Container {
   readonly createDefaultScenario: CreateDefaultScenario
+  readonly switchWorkloadSet: SwitchWorkloadSet
   readonly calculateScenario: CalculateScenario
   readonly buildDeploymentMix: BuildDeploymentMix
   readonly composeDecisionSummary: ComposeDecisionSummary
@@ -48,6 +50,7 @@ export function createContainer(options: ContainerOptions = {}): Container {
   const dependencies = { referenceData, hasher: new Sha256Hasher() }
   return Object.freeze({
     createDefaultScenario: new CreateDefaultScenario({ referenceData }),
+    switchWorkloadSet: new SwitchWorkloadSet({ referenceData }),
     calculateScenario: new CalculateScenario(dependencies),
     buildDeploymentMix: new BuildDeploymentMix(dependencies),
     composeDecisionSummary: new ComposeDecisionSummary(dependencies),

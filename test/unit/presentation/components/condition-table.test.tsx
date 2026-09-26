@@ -5,7 +5,13 @@ import { describe, expect, it, vi } from 'vitest'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { FieldIssue } from '@/application/errors'
 import { ConditionTable } from '@/presentation/components/condition-table'
-import { RESPONSE_TARGET_50, syntheticScenario, withWorkload } from '../../../support/application'
+import {
+  RESPONSE_TARGET_50,
+  syntheticScenario,
+  taskScenario,
+  taskSetRelease,
+  withWorkload,
+} from '../../../support/application'
 import { mixFixture } from '../../../support/presentation'
 
 type Overview = Awaited<ReturnType<typeof mixFixture>>['overview']
@@ -396,5 +402,57 @@ describe('ConditionTable 응답 속도 목표', () => {
     // Assert
     expect(outputTokens()).toHaveAttribute('aria-invalid', 'true')
     expect(outputTokens()).toHaveAccessibleDescription('0보다 크고 100,000 이하로 입력한다')
+  })
+})
+
+describe('ConditionTable 업무별 사용자 수', () => {
+  async function renderTaskTable(issues: readonly FieldIssue[] = []) {
+    const scenario = taskScenario()
+    const { overview } = await mixFixture(scenario, taskSetRelease())
+    const onChange = vi.fn<(scenario: ScenarioInput) => void>()
+    render(<Harness initial={scenario} overview={overview} issues={issues} onChange={onChange} />)
+    return { last: () => onChange.mock.calls.at(-1)?.[0] }
+  }
+  const usersInput = () => screen.getByLabelText('업무 draft 연간 사용자 수', { exact: true })
+
+  it('업무별 사용자 수를 사용하는 업무는 기간별 참여율 대신 기간별 사용자 수를 입력받는다', async () => {
+    // Act
+    await renderTaskTable()
+
+    // Assert
+    expect(screen.getByRole('columnheader', { name: '사용자 수(명)' })).toBeInTheDocument()
+    expect(screen.queryByRole('columnheader', { name: '참여율(%)' })).toBeNull()
+    expect(usersInput()).toHaveValue('400')
+    expect(screen.queryByLabelText(/참여율/)).toBeNull()
+    expect(screen.getByLabelText('연간 직원 수')).toHaveValue('500')
+  })
+
+  it('사용자 수를 바꾸면 업무별 사용자 수로 기록한다', async () => {
+    // Arrange
+    const { last } = await renderTaskTable()
+
+    // Act
+    await userEvent.clear(usersInput())
+    await userEvent.type(usersInput(), '450')
+
+    // Assert
+    const draft = last()?.workloads.find(({ workloadId }) => workloadId === 'draft')
+    expect(draft?.users).toEqual({ annual: '450' })
+    expect(draft).not.toHaveProperty('participationRates')
+  })
+
+  it('사용자 수의 범위 오류를 입력에 연결한다', async () => {
+    // Act
+    await renderTaskTable([
+      {
+        path: 'workloads.draft.users.annual',
+        code: 'OUT_OF_RANGE',
+        message: '허용 범위를 벗어났다',
+      },
+    ])
+
+    // Assert
+    expect(usersInput()).toHaveAttribute('aria-invalid', 'true')
+    expect(usersInput()).toHaveAccessibleDescription('0 이상으로 입력한다')
   })
 })

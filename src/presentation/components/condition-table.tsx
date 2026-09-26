@@ -59,7 +59,21 @@ function allowed<T extends string>(values: readonly T[], value: string): T | und
 }
 
 /**
- * 업무 조건과 수요 가정 표다. 업무를 행으로 두고 요구 품질 등급, 데이터 처리 조건, 기간별 참여율, 수요 가정,
+ * 기간별 사용자 수 입력 열의 제목이다. 모든 업무가 같은 기준이면 그 기준의 이름을, 기준이 섞여 있으면 두 기준을
+ * 함께 표시한다.
+ */
+function audienceGroupOf(workloads: readonly WorkloadOverviewDto[]): string {
+  const { participationGroup, usersGroup, audienceGroup } = COPY.conditions
+  if (workloads.every(({ userBasis }) => userBasis === 'users')) {
+    return usersGroup
+  }
+  return workloads.some(({ userBasis }) => userBasis === 'users')
+    ? audienceGroup
+    : participationGroup
+}
+
+/**
+ * 업무 조건과 수요 가정 표다. 업무를 행으로 두고 요구 품질 등급, 데이터 처리 조건, 기간별 참여율 또는 사용자 수, 수요 가정,
  * 응답 속도 목표, 월 토큰 수요를 한 행에 표시한다. 기준정보와 다른 수요 가정은 사용자 입력으로 강조하고 기준값으로
  * 되돌릴 수 있다. 모든 입력은 10진 문자열로 전달하고, 형식과 범위는 유스케이스가 필드 경로와 함께 검사한다.
  */
@@ -338,37 +352,60 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
             ),
           )}
         </td>
-        {overview.periods.map((period) => {
-          const path = `${base}.participationRates.${period.periodId}`
-          const ratio = entry.participationRates[period.periodId] ?? ''
-          return (
-            <td key={path}>
+        {overview.periods.map((period) =>
+          workload.userBasis === 'users' ? (
+            <td key={`users-${period.periodId}`}>
               {field(
-                path,
-                `${workload.name} ${COPY.conditions.participation(period.label)}`,
+                `${base}.users.${period.periodId}`,
+                `${workload.name} ${COPY.conditions.users(period.label)}`,
                 (props) => (
                   <input
                     {...props}
                     className={styles.input}
                     inputMode="decimal"
                     maxLength={MAX_DECIMAL_TEXT_LENGTH}
-                    value={percentDrafts[path] ?? ratioToPercent(ratio)}
-                    onChange={(event) => {
-                      const text = event.target.value
-                      setPercentDrafts((drafts) => ({ ...drafts, [path]: text }))
+                    value={entry.users?.[period.periodId] ?? ''}
+                    onChange={(event) =>
                       updateWorkload(workload.workloadId, {
-                        participationRates: {
-                          ...entry.participationRates,
-                          [period.periodId]: percentToRatio(text),
-                        },
+                        users: { ...entry.users, [period.periodId]: event.target.value },
                       })
-                    }}
+                    }
                   />
                 ),
               )}
             </td>
-          )
-        })}
+          ) : (
+            <td key={`rate-${period.periodId}`}>
+              {field(
+                `${base}.participationRates.${period.periodId}`,
+                `${workload.name} ${COPY.conditions.participation(period.label)}`,
+                (props) => {
+                  const path = `${base}.participationRates.${period.periodId}`
+                  const ratio = entry.participationRates?.[period.periodId] ?? ''
+                  return (
+                    <input
+                      {...props}
+                      className={styles.input}
+                      inputMode="decimal"
+                      maxLength={MAX_DECIMAL_TEXT_LENGTH}
+                      value={percentDrafts[path] ?? ratioToPercent(ratio)}
+                      onChange={(event) => {
+                        const text = event.target.value
+                        setPercentDrafts((drafts) => ({ ...drafts, [path]: text }))
+                        updateWorkload(workload.workloadId, {
+                          participationRates: {
+                            ...entry.participationRates,
+                            [period.periodId]: percentToRatio(text),
+                          },
+                        })
+                      }}
+                    />
+                  )
+                },
+              )}
+            </td>
+          ),
+        )}
         {DEMAND_PROFILE_FIELDS.map((key) => (
           <td key={key}>{demandField(workload, entry, key)}</td>
         ))}
@@ -425,7 +462,7 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
               <th rowSpan={2}>{COPY.conditions.requiredTier}</th>
               <th rowSpan={2}>{COPY.conditions.dataRequirement}</th>
               <th colSpan={periodCount} className={styles.group}>
-                {COPY.conditions.participationGroup}
+                {audienceGroupOf(overview.workloads)}
               </th>
               <th colSpan={DEMAND_PROFILE_FIELDS.length} className={styles.group}>
                 {COPY.conditions.demandGroup}

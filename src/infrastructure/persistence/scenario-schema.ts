@@ -47,23 +47,34 @@ const budgetSchema = z.discriminatedUnion('mode', [
   }),
 ])
 
+const periodValues = z.record(identifier, decimalText)
+
+const workloadFields = {
+  workloadId: identifier,
+  requiredTier: z.enum(QUALITY_TIERS).nullable(),
+  dataRequirement: z.enum(DATA_REQUIREMENTS),
+  demand: demandSchema.optional(),
+  responseTarget: responseTargetSchema.optional(),
+}
+
+/** 버전 1과 2의 업무 입력이다. 모든 업무가 참여율을 사용한다. */
+const legacyWorkloadSchema = z.strictObject({
+  ...workloadFields,
+  participationRates: periodValues,
+})
+
+/** 버전 3의 업무 입력이다. 참여율과 업무별 사용자 수 중 업무 묶음이 정한 값을 입력한다. */
+const workloadSchema = z.strictObject({
+  ...workloadFields,
+  participationRates: periodValues.optional(),
+  users: periodValues.optional(),
+})
+
 /** 버전마다 같은 시나리오 필드다. */
 const scenarioFields = {
   releaseId: identifier,
   pricingCondition: z.enum(RENTAL_PRICING_CONDITIONS),
   periods: z.array(z.strictObject({ periodId: identifier, employees: decimalText })).max(50),
-  workloads: z
-    .array(
-      z.strictObject({
-        workloadId: identifier,
-        requiredTier: z.enum(QUALITY_TIERS).nullable(),
-        dataRequirement: z.enum(DATA_REQUIREMENTS),
-        participationRates: z.record(identifier, decimalText),
-        demand: demandSchema.optional(),
-        responseTarget: responseTargetSchema.optional(),
-      }),
-    )
-    .max(100),
   selection: idMap,
   baselineSelection: idMap,
   throughput: z
@@ -77,26 +88,51 @@ const scenarioFields = {
     .optional(),
 }
 
-const scenarioV1Schema = z.strictObject({ schemaVersion: z.literal(1), ...scenarioFields })
+const legacyWorkloads = z.array(legacyWorkloadSchema).max(100)
+
+const scenarioV1Schema = z.strictObject({
+  schemaVersion: z.literal(1),
+  ...scenarioFields,
+  workloads: legacyWorkloads,
+})
 const scenarioV2Schema = z.strictObject({
+  schemaVersion: z.literal(2),
+  ...scenarioFields,
+  workloads: legacyWorkloads,
+  budget: budgetSchema.optional(),
+})
+const scenarioV3Schema = z.strictObject({
   schemaVersion: z.literal(SCENARIO_SCHEMA_VERSION),
   ...scenarioFields,
+  workloadSetId: identifier,
+  workloads: z.array(workloadSchema).max(100),
   budget: budgetSchema.optional(),
 })
 
+/**
+ * 버전 1과 2의 시나리오가 사용하는 업무 묶음이다. 두 버전은 업무 묶음이 하나인 릴리스에서 만들었고, 그 묶음은
+ * 업무 묶음을 추가한 뒤 '전사 도입 계획'(enterprise)이 되었다.
+ */
+export const LEGACY_WORKLOAD_SET_ID = 'enterprise'
+
 /** 읽을 수 있는 시나리오 입력 버전이다. 이전 버전은 현재 버전으로 변환해 읽는다. */
-export const SUPPORTED_SCENARIO_VERSIONS: readonly number[] = [1, SCENARIO_SCHEMA_VERSION]
+export const SUPPORTED_SCENARIO_VERSIONS: readonly number[] = [1, 2, SCENARIO_SCHEMA_VERSION]
 
 /**
- * 저장소와 공유 링크의 시나리오 입력이다. 버전 1은 예산이 없는 버전 2와 같으므로 버전 번호만 바꾼다.
- * 버전을 올릴 때는 이전 버전의 스키마와 변환 함수를 남겨 이미 공유한 링크를 계속 읽는다.
+ * 저장소와 공유 링크의 시나리오 입력이다. 버전 1은 예산이 없는 버전 2와 같고, 버전 2는 업무 묶음이 없는
+ * 버전 3과 같으므로 버전 번호를 바꾸고 업무 묶음을 기록한다. 버전을 올릴 때는 이전 버전의 스키마와 변환 함수를
+ * 남겨 이미 공유한 링크를 계속 읽는다.
  */
 export const scenarioInputSchema = z
-  .discriminatedUnion('schemaVersion', [scenarioV1Schema, scenarioV2Schema])
+  .discriminatedUnion('schemaVersion', [scenarioV1Schema, scenarioV2Schema, scenarioV3Schema])
   .transform((scenario): ScenarioInput =>
-    scenario.schemaVersion === 1
-      ? { ...scenario, schemaVersion: SCENARIO_SCHEMA_VERSION }
-      : scenario,
+    scenario.schemaVersion === SCENARIO_SCHEMA_VERSION
+      ? scenario
+      : {
+          ...scenario,
+          schemaVersion: SCENARIO_SCHEMA_VERSION,
+          workloadSetId: LEGACY_WORKLOAD_SET_ID,
+        },
   )
 
 export function issuesOf(error: z.ZodError) {

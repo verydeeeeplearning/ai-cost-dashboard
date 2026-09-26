@@ -4,7 +4,10 @@ import type { Hasher } from '@/application/ports/hasher'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
 import type {
   ReferenceRelease,
+  ReleaseAssumptionRange,
+  ScopedRelease,
   SourcedValue,
+  WorkloadSetSummary,
   WorkloadTemplate,
 } from '@/application/reference-data/reference-release'
 import { Decimal } from '@/domain/value-objects/decimal'
@@ -43,11 +46,25 @@ function workload(
   }
 }
 
+/** 참여율로 수요를 계산하는 합성 업무 묶음이다. */
+export const SYNTHETIC_SET: WorkloadSetSummary = Object.freeze({
+  id: 'synthetic-set',
+  name: '합성 전사 계획',
+  description: '직원 수와 참여율로 수요를 계산하는 합성 업무 묶음이다.',
+})
+
+/** 업무별 사용자 수로 수요를 계산하는 합성 업무 묶음이다. */
+export const TASK_SET: WorkloadSetSummary = Object.freeze({
+  id: 'synthetic-tasks',
+  name: '합성 업무 단위 견적',
+  description: '업무별 사용자 수로 수요를 계산하는 합성 업무 묶음이다.',
+})
+
 /**
  * 계산하기 쉬운 합성 기준정보다. 월 수요는 chat 입력·출력 100M, analysis 입력 40M·출력 10M,
  * agent 입력 20M·출력 10M이며, 2년차는 직원 수가 두 배라 수요도 두 배다.
  */
-export function syntheticRelease(overrides: Partial<ReferenceRelease> = {}): ReferenceRelease {
+export function syntheticRelease(overrides: Partial<ScopedRelease> = {}): ScopedRelease {
   const api = (
     id: string,
     tier: 'basic' | 'balanced' | 'flagship',
@@ -72,6 +89,8 @@ export function syntheticRelease(overrides: Partial<ReferenceRelease> = {}): Ref
     priceAsOf: '2026-06',
     verification: 'unverified',
     sourceNote: '테스트용 합성 값이다.',
+    workloadSet: SYNTHETIC_SET,
+    workloadSets: [SYNTHETIC_SET],
     periods: [
       {
         periodId: 'Y1',
@@ -178,13 +197,133 @@ export function syntheticRelease(overrides: Partial<ReferenceRelease> = {}): Ref
   }
 }
 
+function userWorkload(
+  id: string,
+  tier: 'basic' | 'balanced' | 'flagship',
+  requests: string,
+  input: string,
+  output: string,
+  users: string,
+): WorkloadTemplate {
+  return {
+    id,
+    name: `업무 ${id}`,
+    description: `${id} 설명`,
+    requiredTier: { value: tier, sourceRef: `Tasks!${id}` },
+    dataRequirement: { value: 'any' },
+    demandProfile: {
+      requestsPerUserPerDay: sourced(requests),
+      inputTokensPerRequest: sourced(input),
+      outputTokensPerRequest: sourced(output),
+      multiplier: sourced('1'),
+      workingDaysPerMonth: sourced('22'),
+    },
+    users: { annual: sourced(users, `Tasks!${id}-users`) },
+  }
+}
+
+/**
+ * 업무별 사용자 수로 수요를 계산하는 합성 업무 묶음을 적용한 기준정보다. 기간은 연간 1개(12개월, 직원 500명)다.
+ * draft는 사용자 400명 × 일 5회 × 22일 = 월 44,000회이고 요청당 입력 500·출력 1,000 토큰이다.
+ * coding은 사용자 100명 × 일 2회 × 22일 = 월 4,400회이고 요청당 입력 7,500·출력 2,500 토큰이다.
+ */
+export function taskSetRelease(overrides: Partial<ScopedRelease> = {}): ScopedRelease {
+  const base = syntheticRelease()
+  return syntheticRelease({
+    workloadSet: TASK_SET,
+    workloadSets: [SYNTHETIC_SET, TASK_SET],
+    periods: [
+      {
+        periodId: 'annual',
+        label: '연간',
+        months: sourced('12', 'Tasks!M1'),
+        employees: sourced('500', 'Tasks!E1'),
+      },
+    ],
+    workloads: [
+      userWorkload('draft', 'basic', '5', '500', '1000', '400'),
+      userWorkload('coding', 'flagship', '2', '7500', '2500', '100'),
+    ],
+    defaults: {
+      ...base.defaults,
+      selection: { draft: 'api-basic', coding: 'api-flagship' },
+      baselineSelection: { draft: 'api-flagship', coding: 'api-flagship' },
+    },
+    assumptionRanges: [
+      ...base.assumptionRanges.filter(({ assumptionId }) => assumptionId === 'gpu-throughput'),
+      {
+        assumptionId: 'task-users',
+        label: '업무별 사용자 수',
+        note: '사용자 수 가정',
+        low: { kind: 'users_multiplier', factor: d('0.5') },
+        high: { kind: 'users_multiplier', factor: d('1.5') },
+      },
+    ],
+    ...overrides,
+  })
+}
+
+/** 합성 전사 계획과 합성 업무 단위 견적을 함께 제공하는 기준정보 저장소다. */
+export function twoSetRepository(): FakeReferenceDataRepository {
+  return new FakeReferenceDataRepository(
+    syntheticRelease({ workloadSets: [SYNTHETIC_SET, TASK_SET] }),
+    taskSetRelease(),
+  )
+}
+
+/**
+ * 업무 묶음을 적용한 기준정보를 릴리스로 되돌린다. 같은 릴리스 ID의 업무 묶음은 전달한 순서로 두고,
+ * 민감도 범위는 그 범위를 포함한 업무 묶음에 적용한다. 릴리스 공통 값은 첫 번째 값을 사용한다.
+ */
+export function toReferenceReleases(scoped: readonly ScopedRelease[]): ReferenceRelease[] {
+  const releaseIds = [...new Set(scoped.map(({ releaseId }) => releaseId))]
+  return releaseIds.map((releaseId) => {
+    const members = scoped.filter((item) => item.releaseId === releaseId)
+    const first = members[0] ?? syntheticRelease()
+    const ranges = new Map<string, ReleaseAssumptionRange>()
+    for (const member of members) {
+      for (const range of member.assumptionRanges) {
+        const known = ranges.get(range.assumptionId)
+        ranges.set(range.assumptionId, {
+          ...(known ?? range),
+          workloadSetIds: [...(known?.workloadSetIds ?? []), member.workloadSet.id],
+        })
+      }
+    }
+    return {
+      releaseId,
+      title: first.title,
+      currency: first.currency,
+      priceAsOf: first.priceAsOf,
+      verification: first.verification,
+      sourceNote: first.sourceNote,
+      workloadSets: members.map((member) => ({
+        ...member.workloadSet,
+        periods: member.periods,
+        workloads: member.workloads,
+        selection: member.defaults.selection,
+        baselineSelection: member.defaults.baselineSelection,
+      })),
+      gpuSizing: first.gpuSizing,
+      options: first.options,
+      defaults: {
+        pricingCondition: first.defaults.pricingCondition,
+        crossover: first.defaults.crossover,
+      },
+      assumptionRanges: [...ranges.values()],
+      knownIssues: first.knownIssues,
+    }
+  })
+}
+
 /** 기준정보 저장소 모의 객체다. 조회 횟수를 기록한다. */
 export class FakeReferenceDataRepository implements ReferenceDataRepository {
   readonly requestedReleaseIds: string[] = []
   private readonly releases: readonly ReferenceRelease[]
 
-  constructor(...releases: readonly ReferenceRelease[]) {
-    this.releases = releases.length === 0 ? [syntheticRelease()] : releases
+  /** 업무 묶음을 적용한 기준정보를 받아 릴리스로 되돌려 저장한다. 없으면 합성 기준정보를 사용한다. */
+  constructor(...scoped: readonly ScopedRelease[]) {
+    this.releases = toReferenceReleases(scoped.length === 0 ? [syntheticRelease()] : scoped)
   }
 
   async getRelease(releaseId: string): Promise<ReferenceRelease> {
@@ -243,8 +382,9 @@ export function measuredCurve(maxInteractivity = '40'): ThroughputInput {
 /** 합성 기준정보의 기본값으로 채운 시나리오다. */
 export function syntheticScenario(overrides: Partial<ScenarioInput> = {}): ScenarioInput {
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     releaseId: 'synthetic-release',
+    workloadSetId: 'synthetic-set',
     pricingCondition: 'reserved_1_year',
     periods: [
       { periodId: 'Y1', employees: '1000' },
@@ -276,6 +416,39 @@ export function syntheticScenario(overrides: Partial<ScenarioInput> = {}): Scena
   }
 }
 
+/** 합성 업무 단위 견적의 기본값으로 채운 시나리오다. */
+export function taskScenario(overrides: Partial<ScenarioInput> = {}): ScenarioInput {
+  return {
+    schemaVersion: 3,
+    releaseId: 'synthetic-release',
+    workloadSetId: 'synthetic-tasks',
+    pricingCondition: 'reserved_1_year',
+    periods: [{ periodId: 'annual', employees: '500' }],
+    workloads: [
+      {
+        workloadId: 'draft',
+        requiredTier: 'basic',
+        dataRequirement: 'any',
+        users: { annual: '400' },
+      },
+      {
+        workloadId: 'coding',
+        requiredTier: 'flagship',
+        dataRequirement: 'any',
+        users: { annual: '100' },
+      },
+    ],
+    selection: { draft: 'api-basic', coding: 'api-flagship' },
+    baselineSelection: { draft: 'api-flagship', coding: 'api-flagship' },
+    ...overrides,
+  }
+}
+
+/** 업무 묶음 ID를 뺀 시나리오 객체다. 업무 묶음이 없는 이전 버전의 저장값을 흉내 낸다. */
+export function withoutWorkloadSet(scenario: ScenarioInput): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(scenario).filter(([key]) => key !== 'workloadSetId'))
+}
+
 export function withWorkload(
   scenario: ScenarioInput,
   workloadId: string,
@@ -292,7 +465,7 @@ export function withWorkload(
 export const decimalOf = (text: string): Decimal => Decimal.parse(text)
 
 /** GPU 8개 단위로 구매하는 대안을 추가한 기준정보다. 단위 가격은 $100,000이다. */
-export function releaseWithPurchaseOption(): ReferenceRelease {
+export function releaseWithPurchaseOption(): ScopedRelease {
   const base = syntheticRelease()
   return syntheticRelease({
     options: [

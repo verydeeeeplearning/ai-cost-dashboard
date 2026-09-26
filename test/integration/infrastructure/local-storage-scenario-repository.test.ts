@@ -4,7 +4,7 @@ import {
   LocalStorageScenarioRepository,
   type ScenarioStorage,
 } from '@/infrastructure/persistence/local-storage-scenario-repository'
-import { syntheticScenario } from '../../support/application'
+import { syntheticScenario, withoutWorkloadSet } from '../../support/application'
 
 /** 브라우저 저장소를 흉내 내는 메모리 저장소다. */
 class MemoryStorage implements ScenarioStorage {
@@ -83,13 +83,16 @@ describe('LocalStorageScenarioRepository', () => {
     expect(result.ok && result.value.map(({ id }) => id)).toEqual(['new', 'old'])
   })
 
-  it('시나리오 버전 1로 저장한 항목은 버전 2로 변환해 읽는다', async () => {
-    // Arrange
+  it('시나리오 버전 1로 저장한 항목은 전사 도입 계획 업무 묶음의 버전 3으로 변환해 읽는다', async () => {
+    // Arrange: 버전 1에는 업무 묶음이 없다.
     const { storage, repository } = repositoryWith()
     const legacy = { ...entry('old', '2026-09-01T00:00:00.000Z') }
     storage.setItem(
       'ai-cost-dashboard:scenario:old',
-      JSON.stringify({ ...legacy, scenario: { ...legacy.scenario, schemaVersion: 1 } }),
+      JSON.stringify({
+        ...legacy,
+        scenario: { ...withoutWorkloadSet(legacy.scenario), schemaVersion: 1 },
+      }),
     )
 
     // Act
@@ -98,7 +101,7 @@ describe('LocalStorageScenarioRepository', () => {
     // Assert
     expect(result).toEqual({
       ok: true,
-      value: { ...legacy, scenario: { ...legacy.scenario, schemaVersion: 2 } },
+      value: { ...legacy, scenario: { ...legacy.scenario, workloadSetId: 'enterprise' } },
     })
   })
 

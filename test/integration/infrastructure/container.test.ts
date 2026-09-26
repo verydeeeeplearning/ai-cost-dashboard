@@ -178,3 +178,62 @@ describe('createContainer', () => {
     })
   })
 })
+
+describe('createContainer 업무 단위 견적', () => {
+  it('업무 단위 견적의 기준안(Closed API) 연간 비용은 워크북 Cost Analysis 시트의 Claude 모델 비용과 같다', async () => {
+    // Arrange
+    const container = createContainer()
+    const scenario = valueOf(await container.createDefaultScenario.execute(undefined, 'tasks'))
+
+    // Act
+    const mix = valueOf(await container.buildDeploymentMix.execute(scenario))
+
+    // Assert: Cost Analysis I21(Haiku), I56, I90, I124, I158(Sonnet), I185, I204(Opus), I219
+    const baselineCost = (workloadId: string) => {
+      const optionId = scenario.baselineSelection[workloadId] ?? ''
+      const cell = mix.cells.find(
+        (item) => item.workloadId === workloadId && item.optionId === optionId,
+      )
+      const cost = cell?.periods?.[0]?.cost
+      return cost?.status === 'calculated' ? cost.value.amount : cost?.status
+    }
+    expect(
+      [
+        'newsletter-draft',
+        'internal-helpdesk',
+        'email-draft',
+        'social-post',
+        'data-summary',
+        'screenshot-analysis',
+        'codebase-qa',
+        'agentic-coding',
+      ].map(baselineCost),
+    ).toEqual(['145200', '102960', '237600', '147840', '712800', '202752', '4804800', '39600000'])
+  })
+
+  it('견적 방식을 바꾸면 업무 단위 견적의 기본 시나리오로 계산한다', async () => {
+    // Arrange
+    const container = createContainer()
+    const scenario = await defaultScenario()
+
+    // Act
+    const switched = valueOf(await container.switchWorkloadSet.execute(scenario, 'tasks'))
+    const overview = valueOf(await container.calculateScenario.execute(switched))
+
+    // Assert
+    expect(overview.workloadSet.name).toBe('업무 단위 견적')
+    expect(overview.workloadSets.map(({ id }) => id)).toEqual(['enterprise', 'tasks'])
+    expect(overview.periods.map(({ label, employees }) => [label, employees])).toEqual([
+      ['연간', '20000'],
+    ])
+    // 뉴스레터 초안: 20,000명 × 일 5회 × 22일 × 12개월 × 요청당 입력 500·출력 1,000 = 입력 13,200M, 출력 26,400M
+    const newsletter = overview.workloads.find(
+      ({ workloadId }) => workloadId === 'newsletter-draft',
+    )
+    expect(newsletter?.demand[0]).toMatchObject({
+      users: '20000',
+      monthlyInputTokens: '1100000000',
+      monthlyOutputTokens: '2200000000',
+    })
+  })
+})

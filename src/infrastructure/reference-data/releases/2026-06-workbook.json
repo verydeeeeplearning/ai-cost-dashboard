@@ -1,250 +1,657 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "releaseId": "2026-06-workbook",
   "title": "워크북 가격 기준 2026년 6월",
   "currency": "USD",
   "priceAsOf": "2026-06",
   "verification": "unverified",
   "sourceNote": "원본 워크북 'AI Tokenomics and AI Source Model Cost Analysis Research.xlsx'의 추출본(source-cells.json)에서 값을 옮겼다. 가격의 최신성과 워크북 계산식은 검증하지 않았으므로 모든 값은 '검증 전' 상태다.",
-  "periods": [
+  "workloadSets": [
     {
-      "periodId": "Y1",
-      "label": "1년차",
-      "months": {
-        "value": "12",
-        "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+      "id": "enterprise",
+      "name": "전사 도입 계획",
+      "description": "직원 수와 업무별 참여율로 3년 동안의 도입 비용을 산정한다. 워크북 Tokenomics Summary 시트의 조건이다.",
+      "periods": [
+        {
+          "periodId": "Y1",
+          "label": "1년차",
+          "months": {
+            "value": "12",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+          },
+          "employees": {
+            "value": "6000",
+            "sourceRef": "Tokenomics Summary!C6"
+          }
+        },
+        {
+          "periodId": "Y2",
+          "label": "2년차",
+          "months": {
+            "value": "12",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+          },
+          "employees": {
+            "value": "30000",
+            "sourceRef": "Tokenomics Summary!C7"
+          }
+        },
+        {
+          "periodId": "Y3",
+          "label": "3년차",
+          "months": {
+            "value": "12",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C31"
+          },
+          "employees": {
+            "value": "90000",
+            "sourceRef": "Tokenomics Summary!C8"
+          }
+        }
+      ],
+      "workloads": [
+        {
+          "id": "productivity",
+          "name": "생산성·운영",
+          "description": "이메일, 문서, 뉴스레터, 소셜 미디어 글 요약과 사내 헬프데스크 지원",
+          "requiredTier": {
+            "value": "basic",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C6",
+            "note": "워크북 표기 'All'"
+          },
+          "dataRequirement": {
+            "value": "any",
+            "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "demandProfile": {
+            "requestsPerUserPerDay": {
+              "value": "10",
+              "sourceRef": "Calculation - AI Tokenomics Sum!C12"
+            },
+            "inputTokensPerRequest": {
+              "value": "800",
+              "sourceRef": "Calculation - AI Tokenomics Sum!D6"
+            },
+            "outputTokensPerRequest": {
+              "value": "1200",
+              "sourceRef": "Calculation - AI Tokenomics Sum!E6"
+            },
+            "multiplier": {
+              "value": "1.1",
+              "sourceRef": "Calculation - AI Tokenomics Sum!C18"
+            },
+            "workingDaysPerMonth": {
+              "value": "22",
+              "sourceRef": "Calculation - AI Tokenomics Sum!C25"
+            }
+          },
+          "participationRates": {
+            "Y1": {
+              "value": "0.8",
+              "sourceRef": "Calculation - AI Tokenomics Sum!H47"
+            },
+            "Y2": {
+              "value": "0.8",
+              "sourceRef": "Calculation - AI Tokenomics Sum!H55"
+            },
+            "Y3": {
+              "value": "0.8",
+              "sourceRef": "Calculation - AI Tokenomics Sum!H63"
+            }
+          }
+        },
+        {
+          "id": "data-analysis",
+          "name": "데이터 분석",
+          "description": "데이터 요약, 표 분석, 문서 추출·스캔, 이미지 분석",
+          "requiredTier": {
+            "value": "balanced",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C7",
+            "note": "워크북 표기 'Balance and Agentic'"
+          },
+          "dataRequirement": {
+            "value": "any",
+            "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "demandProfile": {
+            "requestsPerUserPerDay": {
+              "value": "7",
+              "sourceRef": "Calculation - AI Tokenomics Sum!C13"
+            },
+            "inputTokensPerRequest": {
+              "value": "4000",
+              "sourceRef": "Calculation - AI Tokenomics Sum!D7"
+            },
+            "outputTokensPerRequest": {
+              "value": "800",
+              "sourceRef": "Calculation - AI Tokenomics Sum!E7"
+            },
+            "multiplier": {
+              "value": "1.1",
+              "sourceRef": "Calculation - AI Tokenomics Sum!C19"
+            },
+            "workingDaysPerMonth": {
+              "value": "22",
+              "sourceRef": "Calculation - AI Tokenomics Sum!C26"
+            }
+          },
+          "participationRates": {
+            "Y1": {
+              "value": "0.5",
+              "sourceRef": "Calculation - AI Tokenomics Sum!H48"
+            },
+            "Y2": {
+              "value": "0.5",
+              "sourceRef": "Calculation - AI Tokenomics Sum!H56"
+            },
+            "Y3": {
+              "value": "0.5",
+              "sourceRef": "Calculation - AI Tokenomics Sum!H64"
+            }
+          }
+        },
+        {
+          "id": "research",
+          "name": "리서치·의사결정",
+          "description": "보고서 작성, 시장 조사, 브레인스토밍, 긴 추론, 여러 출처 종합",
+          "requiredTier": {
+            "value": "balanced",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C8",
+            "note": "워크북 표기 'Balance and Agentic'"
+          },
+          "dataRequirement": {
+            "value": "any",
+            "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "demandProfile": {
+            "requestsPerUserPerDay": {
+              "value": "4",
+              "sourceRef": "Calculation - AI Tokenomics Sum!C14"
+            },
+            "inputTokensPerRequest": {
+              "value": "20000",
+              "sourceRef": "Calculation - AI Tokenomics Sum!D8"
+            },
+            "outputTokensPerRequest": {
+              "value": "5000",
+              "sourceRef": "Calculation - AI Tokenomics Sum!E8"
+            },
+            "multiplier": {
+              "value": "1.2",
+              "sourceRef": "Calculation - AI Tokenomics Sum!C20"
+            },
+            "workingDaysPerMonth": {
+              "value": "22",
+              "sourceRef": "Calculation - AI Tokenomics Sum!C27"
+            }
+          },
+          "participationRates": {
+            "Y1": {
+              "value": "0.3",
+              "sourceRef": "Calculation - AI Tokenomics Sum!H49"
+            },
+            "Y2": {
+              "value": "0.3",
+              "sourceRef": "Calculation - AI Tokenomics Sum!H57"
+            },
+            "Y3": {
+              "value": "0.3",
+              "sourceRef": "Calculation - AI Tokenomics Sum!H65"
+            }
+          }
+        },
+        {
+          "id": "agentic",
+          "name": "에이전트 자동화",
+          "description": "코드 생성·리뷰, 디버깅, 테스트 작성, 자율 워크플로, 다단계 에이전트 실행",
+          "requiredTier": {
+            "value": "flagship",
+            "sourceRef": "Calculation - AI Tokenomics Sum!C9",
+            "note": "워크북 표기 'Agentic'"
+          },
+          "dataRequirement": {
+            "value": "any",
+            "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "demandProfile": {
+            "requestsPerUserPerDay": {
+              "value": "2",
+              "sourceRef": "Calculation - AI Tokenomics Sum!C15"
+            },
+            "inputTokensPerRequest": {
+              "value": "75000",
+              "sourceRef": "Calculation - AI Tokenomics Sum!D9",
+              "note": "요청당 전체 토큰 100,000의 75%"
+            },
+            "outputTokensPerRequest": {
+              "value": "25000",
+              "sourceRef": "Calculation - AI Tokenomics Sum!E9",
+              "note": "요청당 전체 토큰 100,000의 25%"
+            },
+            "multiplier": {
+              "value": "1.2",
+              "sourceRef": "Calculation - AI Tokenomics Sum!C21"
+            },
+            "workingDaysPerMonth": {
+              "value": "22",
+              "sourceRef": "Calculation - AI Tokenomics Sum!C28"
+            }
+          },
+          "participationRates": {
+            "Y1": {
+              "value": "0.02",
+              "sourceRef": "Calculation - AI Tokenomics Sum!H50"
+            },
+            "Y2": {
+              "value": "0.03",
+              "sourceRef": "Calculation - AI Tokenomics Sum!H58"
+            },
+            "Y3": {
+              "value": "0.03",
+              "sourceRef": "Calculation - AI Tokenomics Sum!H66"
+            }
+          }
+        }
+      ],
+      "selection": {
+        "productivity": "open-api-basic",
+        "data-analysis": "open-api-balanced",
+        "research": "neocloud-a100",
+        "agentic": "open-api-flagship"
       },
-      "employees": {
-        "value": "6000",
-        "sourceRef": "Tokenomics Summary!C6"
+      "baselineSelection": {
+        "productivity": "closed-api-basic",
+        "data-analysis": "closed-api-balanced",
+        "research": "closed-api-balanced",
+        "agentic": "closed-api-flagship"
       }
     },
     {
-      "periodId": "Y2",
-      "label": "2년차",
-      "months": {
-        "value": "12",
-        "sourceRef": "Calculation - AI Tokenomics Sum!C31"
-      },
-      "employees": {
-        "value": "30000",
-        "sourceRef": "Tokenomics Summary!C7"
-      }
-    },
-    {
-      "periodId": "Y3",
-      "label": "3년차",
-      "months": {
-        "value": "12",
-        "sourceRef": "Calculation - AI Tokenomics Sum!C31"
-      },
-      "employees": {
-        "value": "90000",
-        "sourceRef": "Tokenomics Summary!C8"
-      }
-    }
-  ],
-  "workloads": [
-    {
-      "id": "productivity",
-      "name": "생산성·운영",
-      "description": "이메일, 문서, 뉴스레터, 소셜 미디어 글 요약과 사내 헬프데스크 지원",
-      "requiredTier": {
-        "value": "basic",
-        "sourceRef": "Calculation - AI Tokenomics Sum!C6",
-        "note": "워크북 표기 'All'"
-      },
-      "dataRequirement": {
-        "value": "any",
-        "note": "워크북에 데이터 처리 조건이 없다"
-      },
-      "demandProfile": {
-        "requestsPerUserPerDay": {
-          "value": "10",
-          "sourceRef": "Calculation - AI Tokenomics Sum!C12"
-        },
-        "inputTokensPerRequest": {
-          "value": "800",
-          "sourceRef": "Calculation - AI Tokenomics Sum!D6"
-        },
-        "outputTokensPerRequest": {
-          "value": "1200",
-          "sourceRef": "Calculation - AI Tokenomics Sum!E6"
-        },
-        "multiplier": {
-          "value": "1.1",
-          "sourceRef": "Calculation - AI Tokenomics Sum!C18"
-        },
-        "workingDaysPerMonth": {
-          "value": "22",
-          "sourceRef": "Calculation - AI Tokenomics Sum!C25"
+      "id": "tasks",
+      "name": "업무 단위 견적",
+      "description": "세부 업무 8개의 연간 비용을 업무별 사용자 수로 산정한다. 워크북 Cost Analysis 시트의 조건이다.",
+      "periods": [
+        {
+          "periodId": "annual",
+          "label": "연간",
+          "months": {
+            "value": "12",
+            "sourceRef": "Calculation - AI Source Model!C46:C53"
+          },
+          "employees": {
+            "value": "20000",
+            "sourceRef": "Cost Analysis!F2",
+            "note": "워크북 표기 'Employee/User Strength: 20,000'"
+          }
         }
-      },
-      "participationRates": {
-        "Y1": {
-          "value": "0.8",
-          "sourceRef": "Calculation - AI Tokenomics Sum!H47"
+      ],
+      "workloads": [
+        {
+          "id": "newsletter-draft",
+          "name": "뉴스레터 초안",
+          "description": "사내외 뉴스레터 초안 작성",
+          "requiredTier": {
+            "value": "basic",
+            "sourceRef": "Calculation - AI Source Model!B6",
+            "note": "워크북 표기 'All'"
+          },
+          "dataRequirement": {
+            "value": "any",
+            "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "demandProfile": {
+            "requestsPerUserPerDay": {
+              "value": "5",
+              "sourceRef": "Cost Analysis!G5"
+            },
+            "inputTokensPerRequest": {
+              "value": "500",
+              "sourceRef": "Calculation - AI Source Model!D6"
+            },
+            "outputTokensPerRequest": {
+              "value": "1000",
+              "sourceRef": "Calculation - AI Source Model!E6"
+            },
+            "multiplier": {
+              "value": "1",
+              "sourceRef": "Cost Analysis!B18",
+              "note": "워크북 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다"
+            },
+            "workingDaysPerMonth": {
+              "value": "22",
+              "sourceRef": "Calculation - AI Source Model!C26"
+            }
+          },
+          "users": {
+            "annual": {
+              "value": "20000",
+              "sourceRef": "Cost Analysis!H5"
+            }
+          }
         },
-        "Y2": {
-          "value": "0.8",
-          "sourceRef": "Calculation - AI Tokenomics Sum!H55"
+        {
+          "id": "internal-helpdesk",
+          "name": "사내 헬프데스크",
+          "description": "사내 문의 응답",
+          "requiredTier": {
+            "value": "basic",
+            "sourceRef": "Calculation - AI Source Model!B7",
+            "note": "워크북 표기 'All'"
+          },
+          "dataRequirement": {
+            "value": "any",
+            "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "demandProfile": {
+            "requestsPerUserPerDay": {
+              "value": "5",
+              "sourceRef": "Cost Analysis!G6"
+            },
+            "inputTokensPerRequest": {
+              "value": "1400",
+              "sourceRef": "Calculation - AI Source Model!D7"
+            },
+            "outputTokensPerRequest": {
+              "value": "500",
+              "sourceRef": "Calculation - AI Source Model!E7"
+            },
+            "multiplier": {
+              "value": "1",
+              "sourceRef": "Cost Analysis!B18",
+              "note": "워크북 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다"
+            },
+            "workingDaysPerMonth": {
+              "value": "22",
+              "sourceRef": "Calculation - AI Source Model!C27"
+            }
+          },
+          "users": {
+            "annual": {
+              "value": "20000",
+              "sourceRef": "Cost Analysis!H6"
+            }
+          }
         },
-        "Y3": {
-          "value": "0.8",
-          "sourceRef": "Calculation - AI Tokenomics Sum!H63"
+        {
+          "id": "email-draft",
+          "name": "이메일 초안(외부 발송)",
+          "description": "외부 발송 이메일 초안 작성",
+          "requiredTier": {
+            "value": "basic",
+            "sourceRef": "Calculation - AI Source Model!B8",
+            "note": "워크북 표기 'All'"
+          },
+          "dataRequirement": {
+            "value": "any",
+            "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "demandProfile": {
+            "requestsPerUserPerDay": {
+              "value": "10",
+              "sourceRef": "Cost Analysis!G7"
+            },
+            "inputTokensPerRequest": {
+              "value": "500",
+              "sourceRef": "Calculation - AI Source Model!D8"
+            },
+            "outputTokensPerRequest": {
+              "value": "800",
+              "sourceRef": "Calculation - AI Source Model!E8"
+            },
+            "multiplier": {
+              "value": "1",
+              "sourceRef": "Cost Analysis!B18",
+              "note": "워크북 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다"
+            },
+            "workingDaysPerMonth": {
+              "value": "22",
+              "sourceRef": "Calculation - AI Source Model!C28"
+            }
+          },
+          "users": {
+            "annual": {
+              "value": "20000",
+              "sourceRef": "Cost Analysis!H7"
+            }
+          }
+        },
+        {
+          "id": "social-post",
+          "name": "소셜 미디어 게시물(LinkedIn)",
+          "description": "LinkedIn 게시물 작성",
+          "requiredTier": {
+            "value": "basic",
+            "sourceRef": "Calculation - AI Source Model!B9",
+            "note": "워크북 표기 'All'"
+          },
+          "dataRequirement": {
+            "value": "any",
+            "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "demandProfile": {
+            "requestsPerUserPerDay": {
+              "value": "10",
+              "sourceRef": "Cost Analysis!G8"
+            },
+            "inputTokensPerRequest": {
+              "value": "300",
+              "sourceRef": "Calculation - AI Source Model!D9"
+            },
+            "outputTokensPerRequest": {
+              "value": "500",
+              "sourceRef": "Calculation - AI Source Model!E9"
+            },
+            "multiplier": {
+              "value": "1",
+              "sourceRef": "Cost Analysis!B18",
+              "note": "워크북 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다"
+            },
+            "workingDaysPerMonth": {
+              "value": "22",
+              "sourceRef": "Calculation - AI Source Model!C29"
+            }
+          },
+          "users": {
+            "annual": {
+              "value": "20000",
+              "sourceRef": "Cost Analysis!H8"
+            }
+          }
+        },
+        {
+          "id": "data-summary",
+          "name": "데이터 요약(표)",
+          "description": "표 데이터 요약",
+          "requiredTier": {
+            "value": "balanced",
+            "sourceRef": "Calculation - AI Source Model!B10",
+            "note": "워크북 표기 'Balance and Agentic'"
+          },
+          "dataRequirement": {
+            "value": "any",
+            "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "demandProfile": {
+            "requestsPerUserPerDay": {
+              "value": "5",
+              "sourceRef": "Cost Analysis!G9"
+            },
+            "inputTokensPerRequest": {
+              "value": "5000",
+              "sourceRef": "Calculation - AI Source Model!D10"
+            },
+            "outputTokensPerRequest": {
+              "value": "800",
+              "sourceRef": "Calculation - AI Source Model!E10"
+            },
+            "multiplier": {
+              "value": "1",
+              "sourceRef": "Cost Analysis!B18",
+              "note": "워크북 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다"
+            },
+            "workingDaysPerMonth": {
+              "value": "22",
+              "sourceRef": "Calculation - AI Source Model!C30"
+            }
+          },
+          "users": {
+            "annual": {
+              "value": "20000",
+              "sourceRef": "Cost Analysis!H9"
+            }
+          }
+        },
+        {
+          "id": "screenshot-analysis",
+          "name": "화면 캡처 분석(비전)",
+          "description": "화면 캡처 이미지 분석",
+          "requiredTier": {
+            "value": "balanced",
+            "sourceRef": "Calculation - AI Source Model!B11",
+            "note": "워크북 표기 'Balance and Agentic'"
+          },
+          "dataRequirement": {
+            "value": "any",
+            "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "demandProfile": {
+            "requestsPerUserPerDay": {
+              "value": "4",
+              "sourceRef": "Cost Analysis!G10"
+            },
+            "inputTokensPerRequest": {
+              "value": "1200",
+              "sourceRef": "Calculation - AI Source Model!D11"
+            },
+            "outputTokensPerRequest": {
+              "value": "400",
+              "sourceRef": "Calculation - AI Source Model!E11"
+            },
+            "multiplier": {
+              "value": "1",
+              "sourceRef": "Cost Analysis!B18",
+              "note": "워크북 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다"
+            },
+            "workingDaysPerMonth": {
+              "value": "22",
+              "sourceRef": "Calculation - AI Source Model!C31"
+            }
+          },
+          "users": {
+            "annual": {
+              "value": "20000",
+              "sourceRef": "Cost Analysis!H10"
+            }
+          }
+        },
+        {
+          "id": "codebase-qa",
+          "name": "코드베이스 질의응답(긴 문맥)",
+          "description": "긴 문맥의 코드베이스 질의응답",
+          "requiredTier": {
+            "value": "flagship",
+            "sourceRef": "Calculation - AI Source Model!B12",
+            "note": "워크북 표기 'Agentic'"
+          },
+          "dataRequirement": {
+            "value": "any",
+            "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "demandProfile": {
+            "requestsPerUserPerDay": {
+              "value": "7",
+              "sourceRef": "Cost Analysis!G11"
+            },
+            "inputTokensPerRequest": {
+              "value": "20000",
+              "sourceRef": "Calculation - AI Source Model!D12"
+            },
+            "outputTokensPerRequest": {
+              "value": "1200",
+              "sourceRef": "Calculation - AI Source Model!E12"
+            },
+            "multiplier": {
+              "value": "1",
+              "sourceRef": "Cost Analysis!B18",
+              "note": "워크북 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다"
+            },
+            "workingDaysPerMonth": {
+              "value": "22",
+              "sourceRef": "Calculation - AI Source Model!C32"
+            }
+          },
+          "users": {
+            "annual": {
+              "value": "20000",
+              "sourceRef": "Cost Analysis!H11"
+            }
+          }
+        },
+        {
+          "id": "agentic-coding",
+          "name": "에이전트 코딩(SWE-bench 수준)",
+          "description": "SWE-bench 수준의 코드 작성·수정 에이전트 실행",
+          "requiredTier": {
+            "value": "flagship",
+            "sourceRef": "Calculation - AI Source Model!B13",
+            "note": "워크북 표기 'Agentic'"
+          },
+          "dataRequirement": {
+            "value": "any",
+            "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "demandProfile": {
+            "requestsPerUserPerDay": {
+              "value": "3",
+              "sourceRef": "Cost Analysis!G12"
+            },
+            "inputTokensPerRequest": {
+              "value": "750000",
+              "sourceRef": "Calculation - AI Source Model!D13",
+              "note": "요청당 전체 토큰 1,000,000(F13)의 75%"
+            },
+            "outputTokensPerRequest": {
+              "value": "250000",
+              "sourceRef": "Calculation - AI Source Model!E13",
+              "note": "요청당 전체 토큰 1,000,000(F13)의 25%"
+            },
+            "multiplier": {
+              "value": "1",
+              "sourceRef": "Cost Analysis!B18",
+              "note": "워크북 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다"
+            },
+            "workingDaysPerMonth": {
+              "value": "22",
+              "sourceRef": "Calculation - AI Source Model!C33"
+            }
+          },
+          "users": {
+            "annual": {
+              "value": "5000",
+              "sourceRef": "Cost Analysis!H12"
+            }
+          }
         }
-      }
-    },
-    {
-      "id": "data-analysis",
-      "name": "데이터 분석",
-      "description": "데이터 요약, 표 분석, 문서 추출·스캔, 이미지 분석",
-      "requiredTier": {
-        "value": "balanced",
-        "sourceRef": "Calculation - AI Tokenomics Sum!C7",
-        "note": "워크북 표기 'Balance and Agentic'"
+      ],
+      "selection": {
+        "newsletter-draft": "open-api-basic",
+        "internal-helpdesk": "open-api-basic",
+        "email-draft": "open-api-basic",
+        "social-post": "open-api-basic",
+        "data-summary": "open-api-balanced",
+        "screenshot-analysis": "open-api-balanced",
+        "codebase-qa": "open-api-flagship",
+        "agentic-coding": "open-api-flagship"
       },
-      "dataRequirement": {
-        "value": "any",
-        "note": "워크북에 데이터 처리 조건이 없다"
-      },
-      "demandProfile": {
-        "requestsPerUserPerDay": {
-          "value": "7",
-          "sourceRef": "Calculation - AI Tokenomics Sum!C13"
-        },
-        "inputTokensPerRequest": {
-          "value": "4000",
-          "sourceRef": "Calculation - AI Tokenomics Sum!D7"
-        },
-        "outputTokensPerRequest": {
-          "value": "800",
-          "sourceRef": "Calculation - AI Tokenomics Sum!E7"
-        },
-        "multiplier": {
-          "value": "1.1",
-          "sourceRef": "Calculation - AI Tokenomics Sum!C19"
-        },
-        "workingDaysPerMonth": {
-          "value": "22",
-          "sourceRef": "Calculation - AI Tokenomics Sum!C26"
-        }
-      },
-      "participationRates": {
-        "Y1": {
-          "value": "0.5",
-          "sourceRef": "Calculation - AI Tokenomics Sum!H48"
-        },
-        "Y2": {
-          "value": "0.5",
-          "sourceRef": "Calculation - AI Tokenomics Sum!H56"
-        },
-        "Y3": {
-          "value": "0.5",
-          "sourceRef": "Calculation - AI Tokenomics Sum!H64"
-        }
-      }
-    },
-    {
-      "id": "research",
-      "name": "리서치·의사결정",
-      "description": "보고서 작성, 시장 조사, 브레인스토밍, 긴 추론, 여러 출처 종합",
-      "requiredTier": {
-        "value": "balanced",
-        "sourceRef": "Calculation - AI Tokenomics Sum!C8",
-        "note": "워크북 표기 'Balance and Agentic'"
-      },
-      "dataRequirement": {
-        "value": "any",
-        "note": "워크북에 데이터 처리 조건이 없다"
-      },
-      "demandProfile": {
-        "requestsPerUserPerDay": {
-          "value": "4",
-          "sourceRef": "Calculation - AI Tokenomics Sum!C14"
-        },
-        "inputTokensPerRequest": {
-          "value": "20000",
-          "sourceRef": "Calculation - AI Tokenomics Sum!D8"
-        },
-        "outputTokensPerRequest": {
-          "value": "5000",
-          "sourceRef": "Calculation - AI Tokenomics Sum!E8"
-        },
-        "multiplier": {
-          "value": "1.2",
-          "sourceRef": "Calculation - AI Tokenomics Sum!C20"
-        },
-        "workingDaysPerMonth": {
-          "value": "22",
-          "sourceRef": "Calculation - AI Tokenomics Sum!C27"
-        }
-      },
-      "participationRates": {
-        "Y1": {
-          "value": "0.3",
-          "sourceRef": "Calculation - AI Tokenomics Sum!H49"
-        },
-        "Y2": {
-          "value": "0.3",
-          "sourceRef": "Calculation - AI Tokenomics Sum!H57"
-        },
-        "Y3": {
-          "value": "0.3",
-          "sourceRef": "Calculation - AI Tokenomics Sum!H65"
-        }
-      }
-    },
-    {
-      "id": "agentic",
-      "name": "에이전트 자동화",
-      "description": "코드 생성·리뷰, 디버깅, 테스트 작성, 자율 워크플로, 다단계 에이전트 실행",
-      "requiredTier": {
-        "value": "flagship",
-        "sourceRef": "Calculation - AI Tokenomics Sum!C9",
-        "note": "워크북 표기 'Agentic'"
-      },
-      "dataRequirement": {
-        "value": "any",
-        "note": "워크북에 데이터 처리 조건이 없다"
-      },
-      "demandProfile": {
-        "requestsPerUserPerDay": {
-          "value": "2",
-          "sourceRef": "Calculation - AI Tokenomics Sum!C15"
-        },
-        "inputTokensPerRequest": {
-          "value": "75000",
-          "sourceRef": "Calculation - AI Tokenomics Sum!D9",
-          "note": "요청당 전체 토큰 100,000의 75%"
-        },
-        "outputTokensPerRequest": {
-          "value": "25000",
-          "sourceRef": "Calculation - AI Tokenomics Sum!E9",
-          "note": "요청당 전체 토큰 100,000의 25%"
-        },
-        "multiplier": {
-          "value": "1.2",
-          "sourceRef": "Calculation - AI Tokenomics Sum!C21"
-        },
-        "workingDaysPerMonth": {
-          "value": "22",
-          "sourceRef": "Calculation - AI Tokenomics Sum!C28"
-        }
-      },
-      "participationRates": {
-        "Y1": {
-          "value": "0.02",
-          "sourceRef": "Calculation - AI Tokenomics Sum!H50"
-        },
-        "Y2": {
-          "value": "0.03",
-          "sourceRef": "Calculation - AI Tokenomics Sum!H58"
-        },
-        "Y3": {
-          "value": "0.03",
-          "sourceRef": "Calculation - AI Tokenomics Sum!H66"
-        }
+      "baselineSelection": {
+        "newsletter-draft": "closed-api-basic",
+        "internal-helpdesk": "closed-api-basic",
+        "email-draft": "closed-api-basic",
+        "social-post": "closed-api-basic",
+        "data-summary": "closed-api-balanced",
+        "screenshot-analysis": "closed-api-balanced",
+        "codebase-qa": "closed-api-flagship",
+        "agentic-coding": "closed-api-flagship"
       }
     }
   ],
@@ -614,18 +1021,6 @@
   ],
   "defaults": {
     "pricingCondition": "reserved_1_year",
-    "selection": {
-      "productivity": "open-api-basic",
-      "data-analysis": "open-api-balanced",
-      "research": "neocloud-a100",
-      "agentic": "open-api-flagship"
-    },
-    "baselineSelection": {
-      "productivity": "closed-api-basic",
-      "data-analysis": "closed-api-balanced",
-      "research": "closed-api-balanced",
-      "agentic": "closed-api-flagship"
-    },
     "crossover": {
       "selfHostOptionId": "neocloud-a100",
       "minMonthlyTokens": "1000000000",
@@ -664,7 +1059,8 @@
       "high": {
         "kind": "throughput_multiplier",
         "factor": "2"
-      }
+      },
+      "workloadSetIds": ["enterprise", "tasks"]
     },
     {
       "assumptionId": "agentic-tokens",
@@ -682,7 +1078,8 @@
         "workloadId": "agentic",
         "inputTokensPerRequest": "750000",
         "outputTokensPerRequest": "250000"
-      }
+      },
+      "workloadSetIds": ["enterprise"]
     },
     {
       "assumptionId": "employee-growth",
@@ -696,7 +1093,8 @@
       "high": {
         "kind": "employees_multiplier",
         "factor": "1.5"
-      }
+      },
+      "workloadSetIds": ["enterprise"]
     },
     {
       "assumptionId": "participation",
@@ -710,7 +1108,42 @@
       "high": {
         "kind": "participation_multiplier",
         "factor": "1.2"
-      }
+      },
+      "workloadSetIds": ["enterprise"]
+    },
+    {
+      "assumptionId": "task-users",
+      "label": "업무별 사용자 수",
+      "note": "업무별 사용자 수는 근거가 없는 워크북 가정이다. 절반과 1.5배를 확인하며, 사용자 수는 직원 수를 넘지 않는다.",
+      "sourceRef": "Cost Analysis!H5:H12",
+      "low": {
+        "kind": "users_multiplier",
+        "factor": "0.5"
+      },
+      "high": {
+        "kind": "users_multiplier",
+        "factor": "1.5"
+      },
+      "workloadSetIds": ["tasks"]
+    },
+    {
+      "assumptionId": "agentic-coding-tokens",
+      "label": "에이전트 코딩의 요청당 토큰",
+      "note": "요청당 토큰이 Calculation - AI Source Model 시트(F13)는 1,000,000이고 Calculation - AI Tokenomics Sum 시트(F9)는 100,000으로 10배 다르다.",
+      "sourceRef": "Calculation - AI Tokenomics Sum!D9:E9",
+      "low": {
+        "kind": "workload_tokens",
+        "workloadId": "agentic-coding",
+        "inputTokensPerRequest": "75000",
+        "outputTokensPerRequest": "25000"
+      },
+      "high": {
+        "kind": "workload_tokens",
+        "workloadId": "agentic-coding",
+        "inputTokensPerRequest": "750000",
+        "outputTokensPerRequest": "250000"
+      },
+      "workloadSetIds": ["tasks"]
     }
   ],
   "knownIssues": [
@@ -723,7 +1156,7 @@
     {
       "id": "agentic-tokens-conflict",
       "title": "에이전트 업무의 요청당 토큰이 시트마다 다르다",
-      "detail": "Calculation - AI Tokenomics Sum 시트는 100,000 토큰, Calculation - AI Source Model 시트는 1,000,000 토큰을 사용한다. 이 릴리스는 100,000을 기본값으로 사용하고 민감도 분석에서 1,000,000을 확인한다.",
+      "detail": "Calculation - AI Tokenomics Sum 시트는 100,000 토큰, Calculation - AI Source Model 시트는 1,000,000 토큰을 사용한다. 전사 도입 계획은 100,000을, 업무 단위 견적은 워크북 Cost Analysis 시트와 같은 1,000,000을 기본값으로 사용하고, 각각 민감도 분석에서 다른 값을 확인한다.",
       "refs": ["Calculation - AI Tokenomics Sum!F9", "Calculation - AI Source Model!F13"]
     },
     {
@@ -748,7 +1181,13 @@
       "id": "workload-tier-mapping",
       "title": "업무별 필요 등급 표기를 품질 등급으로 옮겼다",
       "detail": "워크북 표기 'All'은 Basic, 'Balance and Agentic'은 Balanced, 'Agentic'은 Flagship으로 옮겼다.",
-      "refs": ["Calculation - AI Tokenomics Sum!C6:C9"]
+      "refs": ["Calculation - AI Tokenomics Sum!C6:C9", "Calculation - AI Source Model!B6:B13"]
+    },
+    {
+      "id": "task-multiplier-excluded",
+      "title": "업무 단위 견적은 배수를 반영하지 않는다",
+      "detail": "워크북 Cost Analysis 시트의 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다. 업무 단위 견적의 배수는 1이며, 조합 화면의 계산 조건에서 바꿀 수 있다.",
+      "refs": ["Cost Analysis!B18"]
     }
   ]
 }

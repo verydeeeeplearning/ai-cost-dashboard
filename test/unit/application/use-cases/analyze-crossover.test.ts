@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { CrossoverSettings, CrossoverViewDto } from '@/application/dtos/crossover-view'
-import type { ReferenceRelease } from '@/application/reference-data/reference-release'
+import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import { AnalyzeCrossover } from '@/application/use-cases/analyze-crossover'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
 import {
@@ -16,7 +16,7 @@ import {
 
 const usd = (amount: string) => ({ status: 'calculated', value: { amount, currency: 'USD' } })
 
-function createUseCase(release: ReferenceRelease = syntheticRelease()) {
+function createUseCase(release: ScopedRelease = syntheticRelease()) {
   return new AnalyzeCrossover({
     referenceData: new FakeReferenceDataRepository(release),
     hasher: new FakeHasher(),
@@ -26,7 +26,7 @@ function createUseCase(release: ReferenceRelease = syntheticRelease()) {
 async function crossoverOf(
   settings: CrossoverSettings = {},
   scenario = syntheticScenario(),
-  release: ReferenceRelease = syntheticRelease(),
+  release: ScopedRelease = syntheticRelease(),
 ): Promise<CrossoverViewDto> {
   const result = await createUseCase(release).execute(scenario, settings)
   if (!result.ok) throw new Error(JSON.stringify(result.error))

@@ -3,7 +3,7 @@ import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { Result } from '@/application/errors'
 import type {
   ApiOptionTemplate,
-  ReferenceRelease,
+  ScopedRelease,
 } from '@/application/reference-data/reference-release'
 import { AnalyzeCrossover } from '@/application/use-cases/analyze-crossover'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
@@ -25,7 +25,7 @@ function valueOf<T>(result: Result<T>): T {
 /** 합성 기준정보로 계산한 화면 DTO다. 화면 컴포넌트 테스트에 사용한다. */
 export async function mixFixture(
   scenario: ScenarioInput = syntheticScenario(),
-  release: ReferenceRelease = syntheticRelease(),
+  release: ScopedRelease = syntheticRelease(),
 ) {
   const dependencies = {
     referenceData: new FakeReferenceDataRepository(release),
@@ -41,7 +41,7 @@ export async function mixFixture(
 /** 합성 기준정보로 계산한 의사결정 요약 DTO다. */
 export async function summaryFixture(
   scenario: ScenarioInput = syntheticScenario(),
-  release: ReferenceRelease = syntheticRelease(),
+  release: ScopedRelease = syntheticRelease(),
 ) {
   const dependencies = {
     referenceData: new FakeReferenceDataRepository(release),
@@ -69,7 +69,7 @@ const premiumApi: ApiOptionTemplate = {
 }
 
 /** 전환 지점 화면용 합성 기준정보다. Balanced 등급에 API 대안 2개와 GPU 임대 대안이 있어 곡선이 3개다. */
-export function crossoverRelease(): ReferenceRelease {
+export function crossoverRelease(): ScopedRelease {
   const base = syntheticRelease()
   return syntheticRelease({ options: [...base.options, premiumApi] })
 }
@@ -78,7 +78,7 @@ export function crossoverRelease(): ReferenceRelease {
 export async function crossoverFixture(
   settings: CrossoverSettings = {},
   scenario: ScenarioInput = syntheticScenario(),
-  release: ReferenceRelease = crossoverRelease(),
+  release: ScopedRelease = crossoverRelease(),
 ) {
   const dependencies = {
     referenceData: new FakeReferenceDataRepository(release),

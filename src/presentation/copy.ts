@@ -80,6 +80,11 @@ export const FORMULA_LABELS: Readonly<
     formula:
       '월 토큰 = 직원 수 × 참여율 × 1인당 일 요청 수 × 배수 × 월 근무일 × 요청당 토큰. 기간 토큰은 월 토큰 × 개월 수다.',
   },
+  'demand.period_tokens_by_users': {
+    title: '업무 토큰 수요(업무별 사용자 수)',
+    formula:
+      '월 토큰 = 업무별 사용자 수 × 1인당 일 요청 수 × 배수 × 월 근무일 × 요청당 토큰. 기간 토큰은 월 토큰 × 개월 수다.',
+  },
   'api.token_cost': {
     title: 'API 토큰 비용',
     formula: '비용 = 입력 토큰 ÷ 100만 × 입력 단가 + 출력 토큰 ÷ 100만 × 출력 단가',
@@ -294,6 +299,9 @@ export const COPY = {
     dataRequirement: '데이터 처리 조건',
     participationGroup: '참여율(%)',
     participation: (period: string) => `${period} 참여율(%)`,
+    usersGroup: '사용자 수(명)',
+    audienceGroup: '참여율(%) 또는 사용자 수(명)',
+    users: (period: string) => `${period} 사용자 수`,
     demandGroup: '수요 가정',
     demandFields: {
       requestsPerUserPerDay: '1인당 일 요청 수',
@@ -504,6 +512,10 @@ export const COPY = {
     shareFailed: '공유 링크를 만들 수 없다. 입력 값의 길이를 확인한다.',
     exportButton: 'CSV 내보내기',
     exportFailed: (code: string) => `CSV 파일을 만들 수 없다(${code}).`,
+    workloadSet: '견적 방식',
+    workloadSetHint:
+      '견적 방식을 바꾸면 업무 조건, 직원 수, 선택 조합, 기준안을 그 방식의 기준값으로 바꾼다.',
+    switchFailed: (code: string) => `견적 방식을 바꾸지 못했다(${code}).`,
   },
   statement: {
     status: {

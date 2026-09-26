@@ -9,6 +9,8 @@ import {
   RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
+  taskScenario,
+  taskSetRelease,
   withWorkload,
 } from '../../../support/application'
 import { d } from '../../../support/values'
@@ -58,8 +60,8 @@ describe('buildScenarioModel', () => {
     })
 
     // Assert
-    expect(demandOf(model, 'chat', 'Y1').participationRate.toString()).toBe('1')
-    expect(demandOf(model, 'chat', 'Y2').participationRate.toString()).toBe('0.75')
+    expect(demandOf(model, 'chat', 'Y1').participationRate?.toString()).toBe('1')
+    expect(demandOf(model, 'chat', 'Y2').participationRate?.toString()).toBe('0.75')
   })
 
   it('업무 토큰 가정은 대상 업무의 요청당 토큰만 바꾸고 근거에 사용자 입력으로 기록한다', () => {
@@ -311,5 +313,72 @@ describe('buildScenarioModel 응답 속도 조건', () => {
       sourceRef: 'Api!S1',
     })
     expect(balanced.kind === 'api' && balanced.responseSpeed).toBeUndefined()
+  })
+})
+
+describe('buildScenarioModel 업무별 사용자 수', () => {
+  it('업무별 사용자 수로 수요를 계산하고 근거에 사용자 수의 원본 위치를 기록한다', () => {
+    // Act
+    const model = buildScenarioModel(taskScenario(), taskSetRelease())
+
+    // Assert: 사용자 400명 × 일 5회 × 22일 = 월 44,000회, 요청당 입력 500·출력 1,000 토큰
+    const demand = demandOf(model, 'draft', 'annual')
+    expect(demand.employees.toString()).toBe('500')
+    expect(demand.participationRate).toBeUndefined()
+    expect(demand.result.users.toString()).toBe('400')
+    expect(demand.result.monthly.input.toString()).toBe('22000000')
+    expect(demand.result.monthly.output.toString()).toBe('44000000')
+    expect(demand.result.evidence.formulaId).toBe('demand.period_tokens_by_users')
+    expect(demand.result.evidence.inputs[0]).toMatchObject({
+      name: 'users',
+      value: '400',
+      sourceRef: 'Tasks!draft-users',
+    })
+  })
+
+  it('기준정보와 다른 사용자 수는 사용자 입력으로 기록한다', () => {
+    // Act
+    const model = buildScenarioModel(
+      withWorkload(taskScenario(), 'draft', { users: { annual: '450' } }),
+      taskSetRelease(),
+    )
+
+    // Assert
+    expect(demandOf(model, 'draft', 'annual').result.evidence.inputs[0]).toMatchObject({
+      name: 'users',
+      value: '450',
+      sourceRef: 'user-input',
+    })
+  })
+
+  it('사용자 수 배수를 적용해도 사용자 수는 기간 직원 수를 넘지 않는다', () => {
+    // Act
+    const model = buildScenarioModel(taskScenario(), taskSetRelease(), {
+      adjustment: { kind: 'users_multiplier', factor: d('1.5') },
+    })
+
+    // Assert: draft 400 × 1.5 = 600은 직원 500명으로 제한하고, coding 100 × 1.5 = 150이다.
+    expect(demandOf(model, 'draft', 'annual').result.users.toString()).toBe('500')
+    expect(demandOf(model, 'coding', 'annual').result.users.toString()).toBe('150')
+  })
+
+  it('참여율 배수는 업무별 사용자 수를 사용하는 업무에 적용하지 않는다', () => {
+    // Act
+    const model = buildScenarioModel(taskScenario(), taskSetRelease(), {
+      adjustment: { kind: 'participation_multiplier', factor: d('0.5') },
+    })
+
+    // Assert
+    expect(demandOf(model, 'draft', 'annual').result.users.toString()).toBe('400')
+  })
+
+  it('사용자 수 배수는 참여율을 사용하는 업무에 적용하지 않는다', () => {
+    // Act
+    const model = buildScenarioModel(syntheticScenario(), syntheticRelease(), {
+      adjustment: { kind: 'users_multiplier', factor: d('0.5') },
+    })
+
+    // Assert: 직원 1,000명 × 참여율 0.5
+    expect(demandOf(model, 'chat').result.users.toString()).toBe('500')
   })
 })

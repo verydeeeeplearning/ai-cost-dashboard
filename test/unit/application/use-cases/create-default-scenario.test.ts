@@ -4,6 +4,8 @@ import {
   FakeReferenceDataRepository,
   syntheticRelease,
   syntheticScenario,
+  taskScenario,
+  twoSetRepository,
 } from '../../../support/application'
 
 describe('CreateDefaultScenario', () => {
@@ -45,5 +47,37 @@ describe('CreateDefaultScenario', () => {
 
     // Assert
     expect(result).toMatchObject({ ok: false, error: { code: 'RELEASE_NOT_FOUND' } })
+  })
+})
+
+describe('CreateDefaultScenario 업무 묶음', () => {
+  it('업무 묶음을 지정하지 않으면 릴리스의 첫 번째 업무 묶음을 사용한다', async () => {
+    // Act
+    const result = await new CreateDefaultScenario({ referenceData: twoSetRepository() }).execute()
+
+    // Assert
+    expect(result).toEqual({ ok: true, value: syntheticScenario() })
+  })
+
+  it('업무 묶음을 지정하면 그 묶음의 기간, 업무별 사용자 수, 기본 선택 조합을 사용한다', async () => {
+    // Act
+    const result = await new CreateDefaultScenario({ referenceData: twoSetRepository() }).execute(
+      undefined,
+      'synthetic-tasks',
+    )
+
+    // Assert
+    expect(result).toEqual({ ok: true, value: taskScenario() })
+  })
+
+  it('없는 업무 묶음을 지정하면 WORKLOAD_SET_NOT_FOUND 결과를 반환한다', async () => {
+    // Act
+    const result = await new CreateDefaultScenario({ referenceData: twoSetRepository() }).execute(
+      undefined,
+      'missing',
+    )
+
+    // Assert
+    expect(result).toMatchObject({ ok: false, error: { code: 'WORKLOAD_SET_NOT_FOUND' } })
   })
 })
