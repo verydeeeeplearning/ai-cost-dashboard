@@ -10,6 +10,9 @@ export const FORMULA_IDS = Object.freeze({
   cumulativeTco: 'tco.cumulative',
   sharedAllocation: 'shared.token_share_allocation',
   costPerUser: 'unit.cost_per_user',
+  monthlyCostPerUser: 'unit.monthly_cost_per_user',
+  costPerRequest: 'unit.cost_per_request',
+  budgetVariance: 'budget.variance',
 } as const)
 
 /** 계산 근거에 기록하는 가정 코드다. */

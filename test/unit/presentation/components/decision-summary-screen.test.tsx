@@ -92,14 +92,14 @@ describe('DecisionSummaryScreen', () => {
 
     // Assert
     expect(screen.queryByRole('list', { name: '결론 표시 조건 점검' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('list', { name: '확인이 필요한 가정' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('table', { name: '확인이 필요한 가정' })).not.toBeInTheDocument()
     expect(onStateChange).toHaveBeenLastCalledWith({
       viewMode: 'presentation',
       questionType: 'deployment_mix',
     })
     await userEvent.click(screen.getByRole('button', { name: '검토 보기' }))
     expect(screen.getByRole('list', { name: '결론 표시 조건 점검' })).toBeInTheDocument()
-    expect(screen.getByRole('list', { name: '확인이 필요한 가정' })).toBeInTheDocument()
+    expect(screen.getByRole('table', { name: '확인이 필요한 가정' })).toBeInTheDocument()
   })
 
   it('가정 변경 링크로 업무별 조합 화면을 연다', async () => {
@@ -137,6 +137,11 @@ describe('DecisionSummaryScreen', () => {
     )
     const periods = screen.getByRole('table', { name: '기간별 예상 비용' })
     expect(within(periods).getAllByRole('row')).toHaveLength(3)
+    expect(within(periods).getByRole('columnheader', { name: '1인당 월 비용' })).toBeInTheDocument()
+    expect(
+      within(periods).getByRole('columnheader', { name: '요청 1건당 비용' }),
+    ).toBeInTheDocument()
+    expect(within(periods).getAllByRole('row')[1]).toHaveTextContent('$1.23')
   })
 
   it('기준안 대비 카드와 기간별 비용 표에서 합계의 근거 보기를 연다', async () => {
@@ -173,5 +178,91 @@ describe('DecisionSummaryScreen', () => {
 
     // Assert
     expect(screen.queryByRole('button', { name: /근거 보기$/ })).not.toBeInTheDocument()
+  })
+
+  it('핵심 지표를 결정 질문과 결론보다 먼저 표시한다', async () => {
+    // Act
+    await renderScreen()
+
+    // Assert
+    const kpis = screen.getByRole('region', { name: '핵심 지표' })
+    const tabs = screen.getByRole('tablist', { name: '결정 질문' })
+    expect(kpis.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+  })
+
+  it('예산을 입력하면 예산을 포함한 시나리오로 바꾼다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    const onScenarioChange = vi.fn()
+    await renderScreen({ onScenarioChange })
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '예산 입력' }))
+    await user.type(screen.getByLabelText('누적 예산(USD)'), '40000')
+    await user.click(screen.getByRole('button', { name: '적용' }))
+
+    // Assert
+    expect(onScenarioChange).toHaveBeenCalledWith({
+      ...syntheticScenario(),
+      budget: { mode: 'total', currency: 'USD', total: '40000' },
+    })
+    expect(screen.queryByLabelText('누적 예산(USD)')).not.toBeInTheDocument()
+  })
+
+  it('기간별 예산이 있으면 표에 예산 열을 두고, 예산 변경에서 예산을 지우면 예산 없는 시나리오로 바꾼다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    const onScenarioChange = vi.fn()
+    const budget = {
+      mode: 'periods',
+      currency: 'USD',
+      periods: { Y1: '15000', Y2: '20000' },
+    } as const
+    await renderScreen({ scenario: syntheticScenario({ budget }), onScenarioChange })
+    const table = screen.getByRole('table', { name: '기간별 예상 비용' })
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '예산 변경' }))
+    const field = screen.getByLabelText('1년차 예산(USD)')
+    await user.click(screen.getByRole('button', { name: '예산 삭제' }))
+
+    // Assert
+    expect(within(table).getByRole('columnheader', { name: '예산' })).toBeInTheDocument()
+    expect(within(table).getByRole('columnheader', { name: '예산 대비' })).toBeInTheDocument()
+    expect(within(table).getAllByRole('row')[1]).toHaveTextContent('$15K')
+    expect(within(table).getByTitle('$20,000')).toHaveTextContent('$20K')
+    expect(within(table).getAllByRole('row')[2]).toHaveTextContent('+$760')
+    expect(field).toHaveValue('15000')
+    expect(onScenarioChange).toHaveBeenCalledWith(syntheticScenario())
+    expect(onScenarioChange.mock.calls[0]?.[0]).not.toHaveProperty('budget')
+  })
+
+  it('사용자 1인당 월 비용의 근거 보기에서 산식과 기간별 단위 비용을 확인한다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    await renderScreen()
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '사용자 1인당 월 비용 근거 보기' }))
+
+    // Assert
+    const dialog = screen.getByRole('dialog', { name: '사용자 1인당 월 비용 근거' })
+    expect(dialog).toHaveTextContent('1인당 월 비용 = 비용 ÷ 사용자·월')
+    expect(within(dialog).getByText('1년차')).toBeInTheDocument()
+    expect(within(dialog).getByText('2년차')).toBeInTheDocument()
+  })
+
+  it('기간별 비용 차트의 막대에서 그 기간의 근거를 연다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    await renderScreen()
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '1년차 선택 조합 비용 근거 보기' }))
+
+    // Assert
+    const dialog = screen.getByRole('dialog', { name: '1년차 선택 조합 비용 근거' })
+    expect(within(dialog).getByText('1년차 · GPU 임대')).toBeInTheDocument()
+    expect(within(dialog).queryByText(/^2년차/)).not.toBeInTheDocument()
   })
 })

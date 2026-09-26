@@ -5,6 +5,7 @@ import { COMPONENT_LABELS, COPY } from '@/presentation/copy'
 import { changeRateText, formatDelta, periodRangeLabel } from '@/presentation/view-models/format'
 import type { TotalsTarget } from '@/presentation/view-models/totals-evidence'
 import { CostValueCell } from './cost-value-cell'
+import { EvidenceButton } from './evidence-button'
 import styles from './mix-summary.module.css'
 
 interface MixSummaryProps {
@@ -36,7 +37,7 @@ export function MixSummary({ view, options, workloads, periods, onShowEvidence }
           <span className={styles.total} data-testid="selected-total">
             <CostValueCell cost={view.selected.cumulative} />
           </span>
-          <EvidenceButton target="selected" onShowEvidence={onShowEvidence} />
+          <TotalsEvidenceButton target="selected" onShowEvidence={onShowEvidence} />
         </div>
         <div>
           <span className={styles.label}>{COPY.summary.baselineDelta}</span>
@@ -50,14 +51,14 @@ export function MixSummary({ view, options, workloads, periods, onShowEvidence }
               <CostValueCell cost={difference} />
             )}
           </span>
-          <EvidenceButton target="difference" onShowEvidence={onShowEvidence} />
+          <TotalsEvidenceButton target="difference" onShowEvidence={onShowEvidence} />
         </div>
         <div>
           <span className={styles.label}>{COPY.summary.baselineTotal}</span>
           <span data-testid="baseline-total">
             <CostValueCell cost={view.baseline.cumulative} />
           </span>
-          <EvidenceButton target="baseline" onShowEvidence={onShowEvidence} />
+          <TotalsEvidenceButton target="baseline" onShowEvidence={onShowEvidence} />
         </div>
       </div>
       <table className={styles.periods}>
@@ -129,7 +130,7 @@ const EVIDENCE_BUTTON_LABELS: Readonly<Record<TotalsTarget, string>> = {
   difference: COPY.totalsEvidence.differenceButton,
 }
 
-function EvidenceButton({
+function TotalsEvidenceButton({
   target,
   onShowEvidence,
 }: {
@@ -137,14 +138,11 @@ function EvidenceButton({
   readonly onShowEvidence: ((target: TotalsTarget) => void) | undefined
 }) {
   return onShowEvidence === undefined ? null : (
-    <button
-      type="button"
-      className={styles.evidence}
-      aria-label={EVIDENCE_BUTTON_LABELS[target]}
+    <EvidenceButton
+      label={EVIDENCE_BUTTON_LABELS[target]}
       onClick={() => onShowEvidence(target)}
-    >
-      {COPY.totalsEvidence.button}
-    </button>
+      className={styles.evidenceSlot}
+    />
   )
 }
 

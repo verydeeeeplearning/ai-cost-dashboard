@@ -31,6 +31,24 @@ describe('calculateDemand', () => {
     expect(result.monthly.output.toString()).toBe('1393920000')
   })
 
+  it('월 요청 수는 사용자 × 일 요청 수 × 배수 × 월 사용일이고, 기간 요청 수는 월 요청 수 × 개월 수다', () => {
+    // Act
+    const result = calculateDemand({
+      employees: d('6000'),
+      participationRate: d('0.8'),
+      requestsPerUserPerDay: d('10'),
+      inputTokensPerRequest: d('800'),
+      outputTokensPerRequest: d('1200'),
+      multiplier: d('1.1'),
+      workingDaysPerMonth: d('22'),
+      months: d('12'),
+    })
+
+    // Assert
+    expect(result.monthlyRequests.toString()).toBe('1161600')
+    expect(result.periodRequests.toString()).toBe('13939200')
+  })
+
   it('참여율이 0이면 사용자와 토큰 수요가 0이다', () => {
     // Act
     const result = calculateDemand(demandInput({ participationRate: d('0') }))

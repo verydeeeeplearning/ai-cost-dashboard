@@ -13,6 +13,7 @@ import {
   ASSUMPTION_VALUE_LABELS,
   COPY,
   EVIDENCE_INPUT_LABELS,
+  FORMULA_INPUT_LABELS,
   FORMULA_LABELS,
   PRICING_CONDITION_LABELS,
   UNIT_LABELS,
@@ -118,7 +119,7 @@ function Evidence({ evidence }: { readonly evidence: EvidenceDto }) {
         <tbody>
           {evidence.inputs.map((input) => (
             <tr key={input.name}>
-              <th scope="row">{inputLabel(input.name)}</th>
+              <th scope="row">{inputLabel(evidence.formulaId, input.name)}</th>
               <td className={styles.value}>{inputValue(input)}</td>
               <td className={styles.source}>{sourceText(input.sourceRef)}</td>
             </tr>
@@ -140,9 +141,9 @@ function Evidence({ evidence }: { readonly evidence: EvidenceDto }) {
 }
 
 /** 'tokens:chat'처럼 대상 ID가 붙은 입력값은 이름과 대상 ID를 함께 표시한다. */
-function inputLabel(name: string): string {
+function inputLabel(formulaId: string, name: string): string {
   const [base = name, subject] = name.split(':')
-  const label = EVIDENCE_INPUT_LABELS[base] ?? base
+  const label = FORMULA_INPUT_LABELS[formulaId]?.[base] ?? EVIDENCE_INPUT_LABELS[base] ?? base
   return subject === undefined ? label : `${label} (${subject})`
 }
 

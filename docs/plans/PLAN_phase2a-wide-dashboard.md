@@ -160,40 +160,40 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 ### Phase 2: 요약 화면 재구성, 단위 비용, 예산
 
 **Goal**: 요약 화면을 핵심 지표 → 결론과 비교 조건 → 차트 순서로 재구성하고, 사용자 1인당 월 비용, 요청 1건당 비용, 예산 대비 차이를 추가한다.
-**Status**: Pending
+**Status**: Complete (2026-09-26)
 
 #### RED: Write Failing Tests First
-- [ ] Test 2.1: 단위 비용
+- [x] Test 2.1: 단위 비용
   - File(s): `test/unit/domain/services/unit-cost.test.ts`
   - Scenarios: 사용자 1인당 월 비용(기간 비용 ÷ 사용자 수 ÷ 개월 수), 요청 1건당 비용(기간 비용 ÷ 요청 수). 사용자 0명과 요청 0건은 적용 불가다. 총비용이 미산정이면 단위 비용도 미산정이다.
-- [ ] Test 2.2: 예산 비교
+- [x] Test 2.2: 예산 비교
   - File(s): `test/unit/domain/services/budget-comparison.test.ts`
   - Scenarios: 예산 대비 차이와 비율, 예산 0이면 비율 적용 불가, 전망이 미산정이면 차이도 미산정, 통화가 다르면 거부한다.
-- [ ] Test 2.3: 예산 입력과 요약 유스케이스
+- [x] Test 2.3: 예산 입력과 요약 유스케이스
   - File(s): `test/unit/application/scenario/scenario-validation.test.ts`, `test/unit/application/use-cases/compose-decision-summary.test.ts`, `test/integration/infrastructure/url-share-state-codec.test.ts`
   - Scenarios: 예산 입력(총액 또는 기간별) 검증, 핵심 지표 5개(필요 예산, 기준안 대비 절감액, 1인당 월 비용, 요청 1건당 비용, 예산 대비 차이), 예산이 없으면 예산 지표를 생략한다. 스키마 버전 1 공유 링크를 버전 2로 변환해 복원한다.
-- [ ] Test 2.4: 요약 화면 컴포넌트
+- [x] Test 2.4: 요약 화면 컴포넌트
   - File(s): `test/unit/presentation/components/kpi-strip.test.tsx`, `period-cost-chart.test.tsx`, `sensitivity-chart.test.tsx`, `decision-summary-screen.test.tsx`
   - Scenarios: 미산정 지표를 0으로 표시하지 않는다. 기간별 비용 막대는 선택 대안별로 쌓고 표 보기와 같은 값을 쓴다. 가정별 영향 차트는 변화 폭이 큰 순서로 정렬한다. 지표와 막대마다 근거 보기를 연다.
-- [ ] Test 2.5: 요약 화면 배치
+- [x] Test 2.5: 요약 화면 배치
   - File(s): `test/e2e/layout.spec.ts`
   - Scenarios: 1920×1080 첫 화면에 핵심 지표와 결론 문장이 보인다. 같은 행 카드의 높이 차이가 0px이다.
 
 #### GREEN: Implement to Make Tests Pass
-- [ ] Task 2.6: 단위 비용과 예산 비교 서비스
+- [x] Task 2.6: 단위 비용과 예산 비교 서비스
   - File(s): `src/domain/services/unit-cost.ts`, `src/domain/services/budget-comparison.ts`, `src/domain/services/formula-ids.ts`
-- [ ] Task 2.7: 시나리오 입력의 예산 필드와 스키마 버전 2 이전
+- [x] Task 2.7: 시나리오 입력의 예산 필드와 스키마 버전 2 이전
   - File(s): `src/application/dtos/scenario-input.ts`, `scenario-validation.ts`, `src/infrastructure/persistence/url-share-state-codec.ts`, `scenario-schema.ts`
-- [ ] Task 2.8: 요약 유스케이스의 핵심 지표와 기간별 대안 구성
+- [x] Task 2.8: 요약 유스케이스의 핵심 지표와 기간별 대안 구성
   - File(s): `src/application/use-cases/compose-decision-summary.ts`, `src/application/dtos/decision-summary.ts`
-- [ ] Task 2.9: 요약 화면 재구성
+- [x] Task 2.9: 요약 화면 재구성
   - File(s): `src/presentation/components/kpi-strip.tsx`, `period-cost-chart.tsx`, `sensitivity-chart.tsx`, `decision-summary-screen.tsx`, 예산 입력은 시나리오 입력판
 
 #### REFACTOR: Clean Up Code
-- [ ] Task 2.10: 카드 공통 스타일을 격자 컴포넌트로 정리하고, 근거 버튼 표기를 하나의 컴포넌트로 통일한다.
+- [x] Task 2.10: 카드 공통 스타일을 격자 컴포넌트로 정리하고, 근거 버튼 표기를 하나의 컴포넌트로 통일한다.
 
 #### Quality Gate
-- [ ] Phase 1과 같은 항목
+- [x] Phase 1과 같은 항목
 
 ### Phase 3: 조합 화면 재구성, 우위 대안, 운영 준비 조건, 수요 가정
 
@@ -414,14 +414,14 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 ## Progress Tracking
 
 - Phase 1: 100%
-- Phase 2: 0%
+- Phase 2: 100%
 - Phase 3: 0%
 - Phase 4: 0%
 - Phase 5: 0%
 - Phase 6: 0%
 - Phase 7: 0%
 
-Overall: 14% (7단계 중 1단계 완료)
+Overall: 29% (7단계 중 2단계 완료)
 
 ## Notes & Learnings
 
@@ -442,3 +442,15 @@ Overall: 14% (7단계 중 1단계 완료)
 - 캡처 검토(1920×1080, 2560×1440, 1440×900, 390×844): 공통 틀은 기준을 충족했다. 가로 넘침은 0px이고, 이동 막대는 화면 높이 전체를 차지하며, 문맥 막대는 넓은 화면에서 한 줄로 표시되고, 본문은 이동 막대 오른쪽의 전체 폭을 사용한다. 좁은 화면에서는 문맥 막대가 3줄이 되어 본문을 가리므로 1024px 미만에서는 상단에 고정하지 않도록 바꿨다.
 - 화면 내부의 구도 문제는 다음 단계로 넘긴다. 요약 화면은 2560×1440에서 가정 카드 옆에 약 350px 높이의 빈 공간이 남고, 기간별 비용 표는 폭 약 440px만 사용한다(Phase 2). 조합 화면은 1440×900에서 이동 막대가 208px를 차지해 1차 버전보다 표 폭이 좁아졌고, 표 안의 가로 스크롤 영역에서 On-premise 열이 잘려 보인다. 또한 1920×1080에서도 모델 이름이 생략 부호로 줄어든다(Phase 3). 전환 지점 화면은 제목과 경고 배너 사이에 빈 상태 문장 줄이 약 40px 남는다(Phase 4).
 - 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(157개 모듈, 위반 0건), 단위 테스트 855개 통과(줄 커버리지 98.3%, 문맥 막대 94.5%), `pnpm build`, E2E 27개 통과(1차 흐름 15개, 배치 규칙 12개), `pnpm screens` 가로 넘침 0px.
+
+### Phase 2 결과 (2026-09-26)
+
+- RED 확인: 단위 비용, 예산 비교, 예산 입력 검증, 요약 유스케이스, 스키마 버전 2 이전, 요약 화면 컴포넌트 테스트를 먼저 작성하고 모듈 없음과 기대값 불일치로 실패하는 것을 확인했다. 또한 구현 전에 테스트의 기대값 3건을 바로잡았다. 예를 들어 기간별 막대의 대안 순서는 기준정보의 대안 순서를 따르고, 1년차 기준안 합계는 $6.36K이며, 가정별 영향 차트의 막대 위치는 33.333%와 66.667%다.
+- 단위 비용의 정의: 사용자 1인당 월 비용은 비용 ÷ Σ(기간 직원 수 × 기간 개월 수)이고, 요청 1건당 비용은 비용 ÷ Σ(기간 요청 수)다. 사용자·월이나 요청 수가 0이면 적용 불가(ZERO_REQUESTS)로 표시한다. 예산 대비 차이는 전망 − 예산이고, 비율은 차이 ÷ 예산이다. 예산이 0이면 비율은 적용 불가(ZERO_BUDGET)다.
+- 시나리오 스키마를 버전 2로 올리고 예산 항목을 추가했다. 버전 1 공유 링크와 저장값은 읽을 때 버전 2로 변환하므로 기존 링크를 그대로 열 수 있다.
+- 계획과 다르게 구현한 사항: 첫째, 예산 입력은 계획의 '시나리오 입력판' 대신 요약 화면의 '예산 대비' 지표에 두었다. 예산은 핵심 지표와 기간별 표에서 바로 비교하는 값이므로, 결과 옆에서 입력하고 즉시 확인하는 흐름이 더 짧기 때문이다. 조합 화면의 입력판은 Phase 3에서 재구성하므로, 그때 예산 입력을 함께 둘지 다시 판단한다. 둘째, 가정별 영향 차트는 SVG 대신 HTML 목록과 CSS 막대로 구현했다. 따라서 가정 이름과 금액 설명의 줄바꿈을 브라우저가 처리하고, 화면 낭독기가 목록으로 읽을 수 있다. 셋째, 1차 버전의 '기준안 대비' 카드는 삭제하고 같은 금액과 근거 보기를 핵심 지표의 '기준안 대비' 칸으로 옮겼다.
+- REFACTOR: 근거 버튼을 `EvidenceButton` 하나로 통일했다(요약, 조합, 전환 지점 화면의 6개 컴포넌트). 카드의 여백과 모서리 값은 토큰(`--card-radius`, `--card-padding`)으로 모으고, 같은 높이 행은 `DashboardRow`, 카드는 `Panel`로 정리했다. 또한 처리량과 예산을 비우는 코드를 `withScenarioField` 하나로 합쳤다.
+- 캡처 검토에서 찾아 고친 문제: 첫째, 차트 너비를 `useEffect`에서 측정해 첫 화면이 기본 너비 720px로 그려졌다가 다시 그려졌다. 첫 화면 캡처에서 차트가 카드 폭보다 약 200px 좁았으므로, `useLayoutEffect`에서 그리기 전에 처음 너비를 측정하도록 바꿨다. 이 변경은 전환 지점 차트에도 적용된다. 둘째, 전체 페이지 캡처에서 이동 막대 배경이 화면 높이(1080px)에서 끊겼다. 따라서 이동 막대 열이 문서 끝까지 배경을 채우고 막대만 위쪽에 고정하도록 바꿨다. 셋째, '기준안 대비' 지표의 근거 버튼 2개가 같은 '근거' 표기여서 구분할 수 없었다. 보이는 표기를 '차이 근거', '기준안 합계 근거'로 바꾸고, 보이는 표기가 버튼 이름에 포함되는지 테스트한다. 넷째, 기간별 표의 예산 대비 금액에 + 부호가 없어 핵심 지표(+$245K)와 표기가 달랐고, 예산 열은 다른 금액과 글꼴이 달랐다. 따라서 차이 금액 표시(`signed`)와 금액 표시 컴포넌트(`MoneyAmount`)를 추가했다.
+- 캡처 결과: 1920×1080에서는 핵심 지표 5개, 결론, 결론 표시 조건 점검, 결론이 달라지는 조건, 기간별 비용 차트, 가정별 영향 차트가 첫 화면에 보이고, 같은 행 카드의 높이가 같다. 2560×1440에서는 기간별 표까지 첫 화면에 보인다. 반면 1440×900에서는 핵심 지표와 결론까지 첫 화면에 보이고, 차트는 스크롤해야 보인다. 예산 입력 흐름(누적 예산, 기간별 예산, 예산 삭제)과 기간 막대의 근거 보기도 1920×1080에서 캡처로 확인했고, 콘솔 오류는 없었다.
+- Phase 3 전달 사항: 조합 표의 칸마다 있는 근거 버튼이 통일한 테두리 모양으로 바뀌어 표가 이전보다 무거워 보인다. 따라서 조합 표를 재구성할 때 근거 보기를 칸 선택 후 상세 영역으로 옮기는 방안을 검토한다.
+- 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(175개 모듈, 위반 0건), 단위 테스트 960개 통과(구문 커버리지 98.6%, 분기 커버리지 91.1%), `pnpm build`, E2E 28개 통과(요약 화면 배치 규칙 1개 추가), `pnpm screens` 가로 넘침 0px와 콘솔 오류 0건.

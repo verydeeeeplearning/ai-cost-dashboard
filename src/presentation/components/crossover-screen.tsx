@@ -9,6 +9,7 @@ import type { ApplicationErrorDto, Result } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
 import { crossoverStatement } from '@/presentation/view-models/crossover-text'
 import { formatTokens } from '@/presentation/view-models/format'
+import { withScenarioField } from '@/presentation/view-models/scenario-edits'
 import { billionsToTokens, tokensToBillions } from '@/presentation/view-models/token-units'
 import { CrossoverChart } from './crossover-chart'
 import { CrossoverControls } from './crossover-controls'
@@ -126,7 +127,7 @@ export function CrossoverScreen({
   const changeThroughput = (throughput: ThroughputInput | undefined) => {
     setDrafts((current) => ({ ...current, throughput: undefined }))
     setRequest((current) => ({
-      scenario: withThroughput(current.scenario, throughput),
+      scenario: withScenarioField(current.scenario, 'throughput', throughput),
       settings: withSetting(current.settings, 'tokensPerGpuPerMonth', undefined),
     }))
   }
@@ -238,15 +239,4 @@ function withSetting(
 ): CrossoverSettings {
   const rest = Object.entries(settings).filter(([name]) => name !== key)
   return Object.fromEntries(value === undefined ? rest : [...rest, [key, value]])
-}
-
-/** 시나리오의 처리량을 바꾼다. 값이 없으면 기준정보의 처리량으로 계산한다. */
-function withThroughput(
-  scenario: ScenarioInput,
-  throughput: ThroughputInput | undefined,
-): ScenarioInput {
-  const rest = Object.fromEntries(
-    Object.entries(scenario).filter(([name]) => name !== 'throughput'),
-  ) as Omit<ScenarioInput, 'throughput'>
-  return throughput === undefined ? rest : { ...rest, throughput }
 }

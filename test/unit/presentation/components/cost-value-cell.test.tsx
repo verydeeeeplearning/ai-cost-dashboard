@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import type { CostValueDto } from '@/application/dtos/common'
-import { CostValueCell } from '@/presentation/components/cost-value-cell'
+import { CostValueCell, MoneyAmount } from '@/presentation/components/cost-value-cell'
 
 const usd = (amount: string) => ({ amount, currency: 'USD' })
 
@@ -87,5 +87,27 @@ describe('CostValueCell', () => {
     // Assert
     expect(screen.getByText('미산정')).toHaveAttribute('title', '단가 없음: GPU 단가')
     expect(screen.queryByText('단가 없음: GPU 단가')).not.toBeInTheDocument()
+  })
+
+  it.each([
+    ['23600', '+$23.6K'],
+    ['-27200', '-$27.2K'],
+    ['0', '$0'],
+  ])('차이 금액으로 표시하면 증가에 + 부호를 붙인다: %s', (amount, text) => {
+    // Act
+    render(<CostValueCell signed cost={{ status: 'calculated', value: usd(amount) }} />)
+
+    // Assert
+    expect(screen.getByText(text)).toBeInTheDocument()
+  })
+})
+
+describe('MoneyAmount', () => {
+  it('금액을 산정 값과 같은 모양으로 표시하고 전체 금액을 제목으로 제공한다', () => {
+    // Act
+    render(<MoneyAmount money={usd('400000')} />)
+
+    // Assert
+    expect(screen.getByText('$400K')).toHaveAttribute('title', '$400,000')
   })
 })

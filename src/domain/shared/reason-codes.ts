@@ -14,8 +14,10 @@ export const REASON_CODES = Object.freeze({
   missingPrice: 'MISSING_PRICE',
   missingThroughput: 'MISSING_THROUGHPUT',
   zeroUsers: 'ZERO_USERS',
+  zeroRequests: 'ZERO_REQUESTS',
   zeroAllocationWeight: 'ZERO_ALLOCATION_WEIGHT',
   zeroBaseline: 'ZERO_BASELINE',
+  zeroBudget: 'ZERO_BUDGET',
 } as const)
 
 /** 전환 지점이나 처리량 임계값을 찾지 못한 사유 코드다. */

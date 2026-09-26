@@ -1,5 +1,9 @@
 import { z } from 'zod'
-import { MAX_DECIMAL_TEXT_LENGTH } from '@/application/dtos/scenario-input'
+import {
+  MAX_DECIMAL_TEXT_LENGTH,
+  SCENARIO_SCHEMA_VERSION,
+  type ScenarioInput,
+} from '@/application/dtos/scenario-input'
 import { RENTAL_PRICING_CONDITIONS, THROUGHPUT_SOURCES } from '@/domain/entities/deployment-option'
 import { DATA_REQUIREMENTS } from '@/domain/entities/workload'
 import { QUALITY_TIERS } from '@/domain/value-objects/quality-tier'
@@ -15,9 +19,19 @@ const text = z.string().max(200)
 /** 10진 문자열이다. 형식과 범위는 유스케이스가 검사하고, 여기서는 길이만 제한한다. */
 const decimalText = z.string().max(MAX_DECIMAL_TEXT_LENGTH)
 const idMap = z.record(identifier, identifier)
+const currencyCode = z.string().regex(/^[A-Z]{3}$/, '통화 코드 형식이 아니다')
 
-export const scenarioInputSchema = z.strictObject({
-  schemaVersion: z.literal(1),
+const budgetSchema = z.discriminatedUnion('mode', [
+  z.strictObject({ mode: z.literal('total'), currency: currencyCode, total: decimalText }),
+  z.strictObject({
+    mode: z.literal('periods'),
+    currency: currencyCode,
+    periods: z.record(identifier, decimalText),
+  }),
+])
+
+/** 버전마다 같은 시나리오 필드다. */
+const scenarioFields = {
   releaseId: identifier,
   pricingCondition: z.enum(RENTAL_PRICING_CONDITIONS),
   periods: z.array(z.strictObject({ periodId: identifier, employees: decimalText })).max(50),
@@ -41,7 +55,29 @@ export const scenarioInputSchema = z.strictObject({
       measuredAt: text.optional(),
     })
     .optional(),
+}
+
+const scenarioV1Schema = z.strictObject({ schemaVersion: z.literal(1), ...scenarioFields })
+const scenarioV2Schema = z.strictObject({
+  schemaVersion: z.literal(SCENARIO_SCHEMA_VERSION),
+  ...scenarioFields,
+  budget: budgetSchema.optional(),
 })
+
+/** 읽을 수 있는 시나리오 입력 버전이다. 이전 버전은 현재 버전으로 변환해 읽는다. */
+export const SUPPORTED_SCENARIO_VERSIONS: readonly number[] = [1, SCENARIO_SCHEMA_VERSION]
+
+/**
+ * 저장소와 공유 링크의 시나리오 입력이다. 버전 1은 예산이 없는 버전 2와 같으므로 버전 번호만 바꾼다.
+ * 버전을 올릴 때는 이전 버전의 스키마와 변환 함수를 남겨 이미 공유한 링크를 계속 읽는다.
+ */
+export const scenarioInputSchema = z
+  .discriminatedUnion('schemaVersion', [scenarioV1Schema, scenarioV2Schema])
+  .transform((scenario): ScenarioInput =>
+    scenario.schemaVersion === 1
+      ? { ...scenario, schemaVersion: SCENARIO_SCHEMA_VERSION }
+      : scenario,
+  )
 
 export function issuesOf(error: z.ZodError) {
   return error.issues.map((issue) => ({

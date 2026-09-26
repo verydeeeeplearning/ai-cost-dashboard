@@ -70,6 +70,24 @@ export function totalsEvidence(
   }
 }
 
+/** 기간 하나의 선택 조합 금액 근거다. 그 기간에 선택한 대안마다 금액과 계산 근거를 나열한다. */
+export function periodEvidence(
+  view: MixViewDto,
+  periodId: string,
+  labels: TotalsLabels,
+): TotalsEvidenceView {
+  const period = view.selected.periods.find((item) => item.periodId === periodId)
+  const label = labels.period(periodId)
+  return {
+    title: COPY.periodChart.evidenceTitle(label),
+    sections: (period?.options ?? []).map((option) => ({
+      heading: COPY.totalsEvidence.optionPeriod(label, labels.option(option.optionId)),
+      cost: option.cost,
+      evidence: optionEvidence(option),
+    })),
+  }
+}
+
 /** 대안 하나의 기간 금액을 계산한 순서다. GPU 수, 업무별 토큰 비용, 비용 요소 순서다. */
 function optionEvidence(option: OptionPeriodDto): EvidenceDto[] {
   return [

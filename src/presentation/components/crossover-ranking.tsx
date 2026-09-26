@@ -2,6 +2,7 @@ import type { CrossoverViewDto } from '@/application/dtos/crossover-view'
 import { COPY } from '@/presentation/copy'
 import { seriesColor } from '@/presentation/view-models/crossover-chart'
 import { CostValueCell } from './cost-value-cell'
+import { EvidenceButton } from './evidence-button'
 import styles from './crossover-ranking.module.css'
 
 interface CrossoverRankingProps {
@@ -51,14 +52,10 @@ export function CrossoverRanking({
               <span className={styles.cost}>
                 {atUsage === undefined ? null : <CostValueCell cost={atUsage.cost} />}
               </span>
-              <button
-                type="button"
-                className={styles.evidence}
-                aria-label={copy.evidenceButton(name)}
+              <EvidenceButton
+                label={copy.evidenceButton(name)}
                 onClick={() => onShowEvidence(optionId)}
-              >
-                {COPY.matrix.evidenceButton}
-              </button>
+              />
             </li>
           )
         })}

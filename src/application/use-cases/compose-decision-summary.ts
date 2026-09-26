@@ -1,13 +1,22 @@
 import type {
   AssumptionDto,
+  BudgetVarianceDto,
   DecisionStatementDto,
   DecisionSummaryDto,
+  SummaryKpisDto,
+  SummaryPeriodDto,
   TippingPointDto,
+  UnitCostDto,
 } from '@/application/dtos/decision-summary'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { BudgetInput, ScenarioInput } from '@/application/dtos/scenario-input'
 import type { Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
-import { toCostValueDto, toMoneyDto, toRatioDto } from '@/application/mappers/domain-dto'
+import {
+  toCostValueDto,
+  toEvidenceDto,
+  toMoneyDto,
+  toRatioDto,
+} from '@/application/mappers/domain-dto'
 import { toComparabilityDto } from '@/application/mappers/mix-dto'
 import { toThresholdResultDto } from '@/application/mappers/search-dto'
 import { toThroughputDto } from '@/application/mappers/throughput-dto'
@@ -42,6 +51,7 @@ import { required } from '@/application/scenario/required'
 import type { ScenarioModel } from '@/application/scenario/scenario-model'
 import { evaluateDecisionGate, type SubjectCost } from '@/domain/policies/decision-gate'
 import { compareWithBaseline } from '@/domain/services/baseline-comparison'
+import { compareWithBudget } from '@/domain/services/budget-comparison'
 import { findThroughputThreshold } from '@/domain/services/crossover'
 import {
   composeDecisionStatement,
@@ -49,7 +59,11 @@ import {
   type DecisionCondition,
   type DecisionStatement,
 } from '@/domain/services/decision-statement'
+import { calculateCostPerRequest, calculateMonthlyCostPerUser } from '@/domain/services/unit-cost'
 import type { CostValue } from '@/domain/value-objects/cost-value'
+import { Decimal } from '@/domain/value-objects/decimal'
+import type { CostCalculation } from '@/domain/value-objects/evidence'
+import { Money } from '@/domain/value-objects/money'
 
 /**
  * 의사결정 요약 화면의 데이터를 만든다. 결정 질문(필요 예산, 배포 방식 선택, 비용 절감 기회)마다
@@ -108,13 +122,10 @@ function composeSummary({ model, record }: PreparedScenario): DecisionSummaryDto
     comparability: toComparabilityDto(comparability),
     workloadsWithoutQualityCondition: [...model.workloadsWithoutQualityCondition],
     budget: {
-      periods: selected.result.tco.map((period) => ({
-        periodId: period.periodId,
-        total: toCostValueDto(period.annual),
-        cumulative: toCostValueDto(period.cumulative),
-      })),
+      periods: summaryPeriods(model, selected),
       cumulative: toCostValueDto(selected.cumulative),
     },
+    kpis: summaryKpis(model, selected),
     savings: {
       baselineCumulative: toCostValueDto(baseline.cumulative),
       difference: toCostValueDto(comparison.difference),
@@ -123,6 +134,96 @@ function composeSummary({ model, record }: PreparedScenario): DecisionSummaryDto
     ...(tippingPoint === undefined ? {} : { tippingPoint }),
     assumptions: assessments.map(toAssumptionDto),
   })
+}
+
+/** 기간마다 선택 조합의 금액, 단위 비용, 기간별 예산 대비 차이를 정리한다. */
+function summaryPeriods(model: ScenarioModel, selected: MixEvaluation): SummaryPeriodDto[] {
+  const { budget } = model.input
+  return selected.result.tco.map((period) => {
+    const { employees, months } = required(
+      model.periods.find(({ periodId }) => periodId === period.periodId),
+      `periods.${period.periodId}`,
+    )
+    const budgetAmount = budget?.mode === 'periods' ? budget.periods[period.periodId] : undefined
+    return {
+      periodId: period.periodId,
+      total: toCostValueDto(period.annual),
+      cumulative: toCostValueDto(period.cumulative),
+      costPerUserPerMonth: toUnitCostDto(
+        calculateMonthlyCostPerUser(period.annual, [{ users: employees, months }]),
+      ),
+      costPerRequest: toUnitCostDto(
+        calculateCostPerRequest(period.annual, requestsIn(model, [period.periodId])),
+      ),
+      ...(budgetAmount === undefined
+        ? {}
+        : { budgetVariance: toBudgetVarianceDto(period.annual, moneyOf(model, budgetAmount)) }),
+    }
+  })
+}
+
+/** 전체 기간의 단위 비용과 누적 예산 대비 차이다. 사용자 수는 기간별 직원 수(사용자 규모)다. */
+function summaryKpis(model: ScenarioModel, selected: MixEvaluation): SummaryKpisDto {
+  const { budget } = model.input
+  const periodIds = model.periods.map(({ periodId }) => periodId)
+  return {
+    costPerUserPerMonth: toUnitCostDto(
+      calculateMonthlyCostPerUser(
+        selected.cumulative,
+        model.periods.map(({ employees, months }) => ({ users: employees, months })),
+      ),
+    ),
+    costPerRequest: toUnitCostDto(
+      calculateCostPerRequest(selected.cumulative, requestsIn(model, periodIds)),
+    ),
+    ...(budget === undefined
+      ? {}
+      : {
+          budgetVariance: {
+            mode: budget.mode,
+            ...toBudgetVarianceDto(
+              selected.cumulative,
+              Money.of(totalBudget(budget), model.release.currency),
+            ),
+          },
+        }),
+  }
+}
+
+/** 기간들의 요청 수 합계다. 업무마다 기간 요청 수를 더한다. */
+function requestsIn(model: ScenarioModel, periodIds: readonly string[]): Decimal {
+  return model.demands
+    .filter(({ periodId }) => periodIds.includes(periodId))
+    .reduce((sum, { result }) => sum.plus(result.periodRequests), Decimal.ZERO)
+}
+
+/** 누적 예산이다. 기간별 예산이면 모든 기간의 합계다. */
+function totalBudget(budget: BudgetInput): Decimal {
+  return budget.mode === 'total'
+    ? Decimal.parse(budget.total)
+    : Object.values(budget.periods).reduce(
+        (sum, amount) => sum.plus(Decimal.parse(amount)),
+        Decimal.ZERO,
+      )
+}
+
+function moneyOf(model: ScenarioModel, amount: string): Money {
+  return Money.of(Decimal.parse(amount), model.release.currency)
+}
+
+function toUnitCostDto({ cost, evidence }: CostCalculation): UnitCostDto {
+  return { cost: toCostValueDto(cost), evidence: toEvidenceDto(evidence) }
+}
+
+function toBudgetVarianceDto(forecast: CostValue, budget: Money): BudgetVarianceDto {
+  const comparison = compareWithBudget(forecast, budget)
+  return {
+    budget: toMoneyDto(budget),
+    forecast: toCostValueDto(forecast),
+    variance: toCostValueDto(comparison.variance),
+    varianceRate: toRatioDto(comparison.varianceRate),
+    evidence: toEvidenceDto(comparison.evidence),
+  }
 }
 
 function workloadCosts(model: ScenarioModel, evaluation: MixEvaluation): SubjectCost[] {

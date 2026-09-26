@@ -73,6 +73,23 @@ describe('prepareScenario', () => {
     expect(second.record.inputHash).toBe(first.record.inputHash)
   })
 
+  it('예산을 해시에 포함하고, 같은 금액의 표기 차이는 같은 해시로 정규화한다', async () => {
+    // Arrange
+    const withBudget = (total: string) =>
+      syntheticScenario({ budget: { mode: 'total', currency: 'USD', total } })
+
+    // Act
+    const [plain, budget, same] = await Promise.all([
+      prepareScenario(syntheticScenario(), dependencies()),
+      prepareScenario(withBudget('40000'), dependencies()),
+      prepareScenario(withBudget('40000.00'), dependencies()),
+    ])
+
+    // Assert
+    expect(budget.record.inputHash).not.toBe(plain.record.inputHash)
+    expect(same.record.inputHash).toBe(budget.record.inputHash)
+  })
+
   it('유스케이스별 추가 입력을 해시에 포함한다', async () => {
     // Act
     const [plain, extended] = await Promise.all([

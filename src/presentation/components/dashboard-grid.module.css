@@ -1,0 +1,11 @@
+.row {
+  display: grid;
+  grid-template-columns: var(--row-columns, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+@media (max-width: 1279px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

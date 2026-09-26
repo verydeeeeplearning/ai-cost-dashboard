@@ -89,6 +89,23 @@ export function periodRangeLabel(periods: readonly { readonly label: string }[])
   return periods.length > 1 ? COPY.periodRange(first, last) : first
 }
 
+/** 누적 표기가 없는 기간 범위다. 예를 들어 '1년차~3년차'다. */
+export function periodSpanLabel(periods: readonly { readonly label: string }[]): string {
+  const first = periods[0]?.label ?? ''
+  const last = periods.at(-1)?.label ?? ''
+  return periods.length > 1 ? COPY.periodSpan(first, last) : first
+}
+
+/** 비율의 증감 문구다. 예를 들어 '11.2% 낮음'이다. 비율이 없으면 사유를 표시한다. */
+export function directionText(ratio: RatioDto): string {
+  if (ratio.status !== 'calculated') {
+    return REASON_LABELS[ratio.reasonCode] ?? ratio.reasonCode
+  }
+  return ratio.value.startsWith('-')
+    ? COPY.kpi.lower(formatPercent(ratio.value.slice(1)))
+    : COPY.kpi.higher(formatPercent(ratio.value))
+}
+
 /** 기준안 대비 증감률 문구다. 증감률이 없으면 사유를 표시한다. */
 export function changeRateText(ratio: RatioDto): string {
   if (ratio.status !== 'calculated') {

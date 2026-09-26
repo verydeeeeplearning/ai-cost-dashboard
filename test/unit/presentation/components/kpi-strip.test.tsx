@@ -1,0 +1,118 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
+import type { DecisionSummaryDto } from '@/application/dtos/decision-summary'
+import { KpiStrip } from '@/presentation/components/kpi-strip'
+import { syntheticScenario } from '../../../support/application'
+import { summaryFixture } from '../../../support/presentation'
+
+async function renderStrip(
+  summary?: DecisionSummaryDto,
+  props: Partial<Parameters<typeof KpiStrip>[0]> = {},
+) {
+  const resolved = summary ?? (await summaryFixture()).summary
+  const onShowEvidence = vi.fn()
+  const onEditBudget = vi.fn()
+  render(
+    <KpiStrip
+      summary={resolved}
+      rangeLabel="1년차~2년차"
+      onShowEvidence={onShowEvidence}
+      onEditBudget={onEditBudget}
+      {...props}
+    />,
+  )
+  return { onShowEvidence, onEditBudget }
+}
+
+const strip = () => screen.getByRole('region', { name: '핵심 지표' })
+const tile = (name: string) => within(strip()).getByRole('group', { name })
+
+describe('KpiStrip', () => {
+  it('필요 예산, 기준안 대비, 사용자 1인당 월 비용, 요청 1건당 비용, 예산 대비 지표를 표시한다', async () => {
+    // Arrange
+    const { summary } = await summaryFixture(
+      syntheticScenario({ budget: { mode: 'total', currency: 'USD', total: '40000' } }),
+    )
+
+    // Act
+    await renderStrip(summary)
+
+    // Assert
+    expect(within(strip()).getAllByRole('group')).toHaveLength(5)
+    expect(tile('필요 예산')).toHaveTextContent('$35.5K')
+    expect(tile('필요 예산')).toHaveTextContent('1년차~2년차 누적')
+    expect(tile('사용자 1인당 월 비용')).toHaveTextContent('$0.987')
+    expect(tile('요청 1건당 비용')).toHaveTextContent('$0.00809')
+    expect(tile('예산 대비')).toHaveTextContent('-$4.48K')
+    expect(tile('예산 대비')).toHaveTextContent('예산 $40K보다 11.2% 낮음')
+  })
+
+  it('미산정 지표를 0으로 표시하지 않는다', async () => {
+    // Arrange
+    const { summary } = await summaryFixture(
+      syntheticScenario({
+        selection: { chat: 'api-basic', analysis: 'gpu-instance', agent: 'api-flagship' },
+      }),
+    )
+
+    // Act
+    await renderStrip(summary)
+
+    // Assert
+    for (const name of ['필요 예산', '사용자 1인당 월 비용', '요청 1건당 비용']) {
+      expect(tile(name)).toHaveTextContent('미산정')
+      expect(tile(name)).not.toHaveTextContent('$0')
+    }
+  })
+
+  it('예산이 없으면 예산 입력 버튼을 표시하고, 누르면 예산 입력을 연다', async () => {
+    // Arrange
+    const { onEditBudget } = await renderStrip()
+
+    // Act
+    await userEvent.click(within(tile('예산 대비')).getByRole('button', { name: '예산 입력' }))
+
+    // Assert
+    expect(tile('예산 대비')).toHaveTextContent('예산 미입력')
+    expect(onEditBudget).toHaveBeenCalledOnce()
+  })
+
+  it.each<[string, string]>([
+    ['선택 조합 합계 근거 보기', 'selected'],
+    ['기준안 대비 차이 근거 보기', 'difference'],
+    ['기준안 합계 근거 보기', 'baseline'],
+    ['사용자 1인당 월 비용 근거 보기', 'perUser'],
+    ['요청 1건당 비용 근거 보기', 'perRequest'],
+  ])('지표의 근거 버튼을 누르면 해당 근거를 연다: %s', async (name, target) => {
+    // Arrange
+    const { onShowEvidence } = await renderStrip()
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name }))
+
+    // Assert
+    expect(onShowEvidence).toHaveBeenCalledWith(target)
+  })
+
+  it('근거 보기를 지정하지 않으면 근거 버튼을 두지 않는다', async () => {
+    // Act
+    await renderStrip(undefined, { onShowEvidence: undefined })
+
+    // Assert
+    expect(within(strip()).queryAllByRole('button', { name: /근거 보기$/ })).toHaveLength(0)
+  })
+
+  it('한 지표에 근거 버튼이 둘이면 보이는 표기로 구분하고, 표기는 버튼 이름에 포함한다', async () => {
+    // Act
+    await renderStrip()
+
+    // Assert
+    const buttons = within(tile('기준안 대비')).getAllByRole('button')
+    const texts = buttons.map((button) => button.textContent ?? '')
+    expect(new Set(texts).size).toBe(buttons.length)
+    for (const button of buttons) {
+      expect(button.getAttribute('aria-label')).toContain(button.textContent)
+    }
+  })
+})

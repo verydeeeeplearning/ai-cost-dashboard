@@ -6,7 +6,12 @@ import {
   type ShareStateCodec,
 } from '@/application/ports/share-state-codec'
 import { DECISION_QUESTION_TYPES } from '@/domain/services/decision-statement'
-import { issuesOf, parseJsonStrict, scenarioInputSchema } from './scenario-schema'
+import {
+  issuesOf,
+  parseJsonStrict,
+  scenarioInputSchema,
+  SUPPORTED_SCENARIO_VERSIONS,
+} from './scenario-schema'
 
 /** 공유 문자열의 최대 길이다. 주소 표시줄과 서버가 처리할 수 있는 길이 안에서 정한다. */
 const MAX_ENCODED_LENGTH = 20_000
@@ -60,7 +65,7 @@ function parseJson(text: string): unknown {
   }
 }
 
-/** 공유 상태나 시나리오 입력에 숫자 버전이 있고 현재 버전과 다르면 true다. */
+/** 공유 상태나 시나리오 입력에 숫자 버전이 있고 읽을 수 있는 버전이 아니면 true다. */
 function versionMismatch(json: unknown): boolean {
   const versions = z
     .looseObject({
@@ -72,7 +77,10 @@ function versionMismatch(json: unknown): boolean {
     return false
   }
   const { version, scenario } = versions.data
-  return version !== SHARE_STATE_VERSION || (scenario !== undefined && scenario.schemaVersion !== 1)
+  return (
+    version !== SHARE_STATE_VERSION ||
+    (scenario !== undefined && !SUPPORTED_SCENARIO_VERSIONS.includes(scenario.schemaVersion))
+  )
 }
 
 function invalid(issues: readonly FieldIssue[] = []): ApplicationError {

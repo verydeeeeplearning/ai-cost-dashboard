@@ -378,3 +378,102 @@ describe('ComposeDecisionSummary', () => {
     ])
   })
 })
+
+/**
+ * 합성 기준정보의 선택 조합 비용은 1년차 $14,760, 2년차 $20,760, 누적 $35,520이다.
+ * 사용자·월은 1,000명 × 12개월과 2,000명 × 12개월이고, 월 요청 수는 1년차 122,000건, 2년차 244,000건이다.
+ */
+describe('ComposeDecisionSummary 핵심 지표', () => {
+  const quotient = (dividend: string, divisor: string) =>
+    d(dividend).dividedBy(d(divisor)).toString()
+
+  it('기간마다 사용자 1인당 월 비용과 요청 1건당 비용을 계산한다', async () => {
+    // Act
+    const summary = await summaryOf()
+
+    // Assert
+    const [first, second] = summary.budget.periods
+    expect(first?.costPerUserPerMonth.cost).toEqual(usd('1.23'))
+    expect(second?.costPerUserPerMonth.cost).toEqual(usd('0.865'))
+    expect(first?.costPerRequest.cost).toEqual(usd(quotient('14760', '1464000')))
+    expect(first?.costPerRequest.evidence.inputs).toEqual([
+      { name: 'total', value: '14760', unit: 'USD' },
+      { name: 'requests', value: '1464000', unit: 'requests' },
+    ])
+  })
+
+  it('핵심 지표의 단위 비용은 누적 비용을 사용자·월과 요청 수의 전체 합계로 나눈다', async () => {
+    // Act
+    const summary = await summaryOf()
+
+    // Assert
+    expect(summary.kpis.costPerUserPerMonth.cost).toEqual(usd(quotient('35520', '36000')))
+    expect(summary.kpis.costPerRequest.cost).toEqual(usd(quotient('35520', '4392000')))
+    expect(summary.kpis.costPerUserPerMonth.evidence).toMatchObject({
+      formulaId: 'unit.monthly_cost_per_user',
+      inputs: [
+        { name: 'total', value: '35520', unit: 'USD' },
+        { name: 'userMonths', value: '36000', unit: 'user-months' },
+      ],
+    })
+  })
+
+  it('예산이 없으면 예산 대비 차이를 생략한다', async () => {
+    // Act
+    const summary = await summaryOf()
+
+    // Assert
+    expect(summary.kpis.budgetVariance).toBeUndefined()
+    expect(summary.budget.periods.map((period) => period.budgetVariance)).toEqual([
+      undefined,
+      undefined,
+    ])
+  })
+
+  it('총액 예산을 입력하면 누적 전망과 예산의 차이와 비율을 계산한다', async () => {
+    // Act
+    const summary = await summaryOf(
+      syntheticScenario({ budget: { mode: 'total', currency: 'USD', total: '40000' } }),
+    )
+
+    // Assert
+    expect(summary.kpis.budgetVariance).toMatchObject({
+      mode: 'total',
+      budget: { amount: '40000', currency: 'USD' },
+      forecast: usd('35520'),
+      variance: usd('-4480'),
+      varianceRate: { status: 'calculated', value: '-0.112' },
+      evidence: { formulaId: 'budget.variance' },
+    })
+    expect(summary.budget.periods.map((period) => period.budgetVariance)).toEqual([
+      undefined,
+      undefined,
+    ])
+  })
+
+  it('기간별 예산을 입력하면 기간마다 차이를 계산하고, 누적 전망은 예산 합계와 비교한다', async () => {
+    // Act
+    const summary = await summaryOf(
+      syntheticScenario({
+        budget: { mode: 'periods', currency: 'USD', periods: { Y1: '15000', Y2: '20000' } },
+      }),
+    )
+
+    // Assert
+    const [first, second] = summary.budget.periods
+    expect(first?.budgetVariance).toMatchObject({
+      budget: { amount: '15000', currency: 'USD' },
+      variance: usd('-240'),
+      varianceRate: { status: 'calculated', value: '-0.016' },
+    })
+    expect(second?.budgetVariance).toMatchObject({
+      variance: usd('760'),
+      varianceRate: { status: 'calculated', value: '0.038' },
+    })
+    expect(summary.kpis.budgetVariance).toMatchObject({
+      mode: 'periods',
+      budget: { amount: '35000', currency: 'USD' },
+      variance: usd('520'),
+    })
+  })
+})

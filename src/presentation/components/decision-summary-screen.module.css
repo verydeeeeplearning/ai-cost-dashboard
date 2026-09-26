@@ -1,91 +1,95 @@
 .screen {
   display: grid;
-  gap: 18px;
+  gap: var(--grid-gap);
 }
 
-.toolbar {
+.questionBar {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.questionBar [role='tablist'] {
+  border-bottom: 0;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  gap: 8px;
+  padding-bottom: 6px;
 }
 
 .link {
   font: inherit;
-  font-size: 13.5px;
-  padding: 6px 14px;
+  font-size: 13px;
+  padding: 5px 12px;
   border-radius: 8px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink);
-  cursor: pointer;
   text-decoration: none;
 }
 
+/* 결론 칸 안에서 결론 카드와 결론 표시 조건 점검을 나란히 둔다. 발표 보기는 결론만 보여준다. */
 .answer {
   display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: 18px;
-  padding-top: 6px;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: var(--grid-gap);
+  min-width: 0;
 }
 
 .screen[data-view-mode='presentation'] .answer {
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  align-items: start;
+.tableHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.scroll {
+  min-width: 0;
+  overflow-x: auto;
 }
 
 .periods {
-  border-collapse: collapse;
   width: 100%;
-  max-width: 560px;
+  border-collapse: collapse;
   font-size: 13.5px;
 }
 
 .periods th,
 .periods td {
-  text-align: left;
-  padding: 6px 10px;
+  padding: 7px 10px;
   border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
 }
 
-.caption {
-  text-align: left;
-  font-size: 12.5px;
+.periods thead th {
+  font-size: 12px;
+  font-weight: 600;
   color: var(--muted);
-  padding-bottom: 4px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (max-width: 860px) {
-  .answer,
-  .cards {
-    grid-template-columns: 1fr;
+  .answer {
+    grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.evidence {
-  margin-left: 8px;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 400;
-  padding: 1px 8px;
-  border-radius: 6px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--ink-2);
-  cursor: pointer;
-  vertical-align: middle;
-}
-
-.periodsBlock {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 8px;
 }

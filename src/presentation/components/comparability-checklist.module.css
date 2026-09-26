@@ -1,9 +1,9 @@
 .list {
   list-style: none;
   margin: 0;
-  padding: 14px 16px;
+  padding: var(--card-padding);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--card-radius);
   display: grid;
   gap: 9px;
   background: var(--surface-2);

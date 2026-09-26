@@ -139,7 +139,25 @@ function normalizeScenario(input: ScenarioInput) {
             ...input.throughput,
             tokensPerGpuPerMonth: normalizeDecimal(input.throughput.tokensPerGpuPerMonth),
           },
+    budget: normalizeBudget(input.budget),
   }
+}
+
+function normalizeBudget(budget: ScenarioInput['budget']) {
+  if (budget === undefined) {
+    return null
+  }
+  return budget.mode === 'total'
+    ? { ...budget, total: normalizeDecimal(budget.total) }
+    : {
+        ...budget,
+        periods: Object.fromEntries(
+          Object.entries(budget.periods).map(([periodId, amount]) => [
+            periodId,
+            normalizeDecimal(amount),
+          ]),
+        ),
+      }
 }
 
 /** 10진 문자열을 정규 문자열로 바꾼다. 예를 들어 '0.50'은 '0.5'가 된다. */

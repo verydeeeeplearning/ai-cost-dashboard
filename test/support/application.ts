@@ -223,7 +223,7 @@ export class FakeHasher implements Hasher {
 /** 합성 기준정보의 기본값으로 채운 시나리오다. */
 export function syntheticScenario(overrides: Partial<ScenarioInput> = {}): ScenarioInput {
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     releaseId: 'synthetic-release',
     pricingCondition: 'reserved_1_year',
     periods: [

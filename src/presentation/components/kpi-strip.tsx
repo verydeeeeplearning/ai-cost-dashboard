@@ -1,0 +1,160 @@
+import { useId, type ReactNode } from 'react'
+import type { CostValueDto, MoneyDto, RatioDto } from '@/application/dtos/common'
+import type { DecisionSummaryDto } from '@/application/dtos/decision-summary'
+import { COPY } from '@/presentation/copy'
+import {
+  changeRateText,
+  costStatusLabel,
+  directionText,
+  formatDelta,
+  formatMoney,
+} from '@/presentation/view-models/format'
+import type { KpiEvidenceTarget } from '@/presentation/view-models/summary-evidence'
+import { CostValueCell } from './cost-value-cell'
+import { EvidenceButton } from './evidence-button'
+import styles from './kpi-strip.module.css'
+
+interface KpiStripProps {
+  readonly summary: DecisionSummaryDto
+  /** 누적 표기가 없는 기간 범위다. 예를 들어 '1년차~3년차'다. */
+  readonly rangeLabel: string
+  /** 검토 보기에서만 지정한다. 지정하면 지표마다 근거 보기 버튼을 둔다. */
+  readonly onShowEvidence?: ((target: KpiEvidenceTarget) => void) | undefined
+  /** 지정하면 예산 지표에 예산 입력 버튼을 둔다. */
+  readonly onEditBudget?: (() => void) | undefined
+}
+
+/**
+ * 요약 화면 맨 위의 핵심 지표 5개다. 필요 예산, 기준안 대비 차이, 사용자 1인당 월 비용, 요청 1건당 비용,
+ * 예산 대비 차이를 같은 높이의 칸으로 보여준다. 미산정 지표는 0이 아니라 미산정으로 표시한다.
+ */
+export function KpiStrip({ summary, rangeLabel, onShowEvidence, onEditBudget }: KpiStripProps) {
+  const copy = COPY.kpi
+  const evidence = (target: KpiEvidenceTarget, label: string, text?: string) =>
+    onShowEvidence === undefined ? null : (
+      <EvidenceButton
+        key={target}
+        label={label}
+        text={text}
+        onClick={() => onShowEvidence(target)}
+      />
+    )
+  const { savings, kpis } = summary
+  const variance = kpis.budgetVariance
+  return (
+    <section aria-label={copy.label} className={styles.strip} data-layout-row>
+      <Tile
+        label={copy.requiredBudget}
+        value={<CostValueCell cost={summary.budget.cumulative} compact />}
+        note={copy.requiredBudgetNote(rangeLabel)}
+        actions={[evidence('selected', COPY.totalsEvidence.selectedButton)]}
+      />
+      <Tile
+        label={copy.savings}
+        value={<DeltaValue cost={savings.difference} />}
+        tone={toneOf(savings.difference)}
+        note={`${changeRateText(savings.changeRate)} · ${copy.baselineAmount(
+          costText(savings.baselineCumulative),
+        )}`}
+        actions={[
+          evidence('difference', COPY.totalsEvidence.differenceButton, copy.differenceEvidence),
+          evidence('baseline', COPY.totalsEvidence.baselineButton, copy.baselineEvidence),
+        ]}
+      />
+      <Tile
+        label={copy.perUser}
+        value={<CostValueCell cost={kpis.costPerUserPerMonth.cost} compact />}
+        note={copy.perUserNote(rangeLabel)}
+        actions={[evidence('perUser', copy.perUserButton)]}
+      />
+      <Tile
+        label={copy.perRequest}
+        value={<CostValueCell cost={kpis.costPerRequest.cost} compact />}
+        note={copy.perRequestNote(rangeLabel)}
+        actions={[evidence('perRequest', copy.perRequestButton)]}
+      />
+      {variance === undefined ? (
+        <Tile
+          label={copy.budget}
+          value={<span className={styles.missing}>{copy.budgetMissing}</span>}
+          note={copy.budgetMissingNote}
+          actions={[
+            onEditBudget === undefined ? null : (
+              <button key="edit" type="button" className={styles.action} onClick={onEditBudget}>
+                {copy.enterBudget}
+              </button>
+            ),
+          ]}
+        />
+      ) : (
+        <Tile
+          label={copy.budget}
+          value={<DeltaValue cost={variance.variance} />}
+          tone={toneOf(variance.variance)}
+          note={budgetNote(variance.budget, variance.varianceRate)}
+          actions={[
+            evidence('budget', copy.budgetButton),
+            onEditBudget === undefined ? null : (
+              <button key="edit" type="button" className={styles.action} onClick={onEditBudget}>
+                {copy.editBudget}
+              </button>
+            ),
+          ]}
+        />
+      )}
+    </section>
+  )
+}
+
+type Tone = 'lower' | 'higher' | 'neutral'
+
+interface TileProps {
+  readonly label: string
+  readonly value: ReactNode
+  readonly note: string
+  readonly actions: readonly ReactNode[]
+  readonly tone?: Tone
+}
+
+function Tile({ label, value, note, actions, tone = 'neutral' }: TileProps) {
+  const labelId = useId()
+  const visibleActions = actions.filter((action) => action !== null)
+  return (
+    <div role="group" aria-labelledby={labelId} className={styles.tile} data-tone={tone}>
+      <p id={labelId} className={styles.label}>
+        {label}
+      </p>
+      <div className={styles.value}>{value}</div>
+      <p className={styles.note}>{note}</p>
+      {visibleActions.length === 0 ? null : <div className={styles.actions}>{visibleActions}</div>}
+    </div>
+  )
+}
+
+/** 차이 금액이다. 증가는 + 부호를 붙이고, 미산정은 사유와 함께 상태를 표시한다. */
+function DeltaValue({ cost }: { readonly cost: CostValueDto }) {
+  return cost.status === 'calculated' ? (
+    <span className={styles.amount}>{formatDelta(cost.value)}</span>
+  ) : (
+    <CostValueCell cost={cost} compact />
+  )
+}
+
+function toneOf(cost: CostValueDto): Tone {
+  if (cost.status !== 'calculated' || Number(cost.value.amount) === 0) {
+    return 'neutral'
+  }
+  return cost.value.amount.startsWith('-') ? 'lower' : 'higher'
+}
+
+function budgetNote(budget: MoneyDto, rate: RatioDto): string {
+  const amount = formatMoney(budget)
+  if (rate.status === 'calculated' && Number(rate.value) === 0) {
+    return COPY.kpi.budgetSame(amount)
+  }
+  return COPY.kpi.budgetNote(amount, directionText(rate))
+}
+
+function costText(cost: CostValueDto): string {
+  return cost.status === 'calculated' ? formatMoney(cost.value) : costStatusLabel(cost.status)
+}

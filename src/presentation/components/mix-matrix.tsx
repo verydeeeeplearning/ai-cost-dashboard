@@ -16,6 +16,7 @@ import {
   violationText,
 } from '@/presentation/view-models/format'
 import { CostValueCell } from './cost-value-cell'
+import { EvidenceButton } from './evidence-button'
 import styles from './mix-matrix.module.css'
 
 interface MixMatrixProps {
@@ -158,14 +159,11 @@ function MatrixCell({ cell, workload, option, missingComponents, ...handlers }: 
           </span>
         )}
       </button>
-      <button
-        type="button"
-        className={styles.evidence}
-        aria-label={COPY.matrix.evidenceLabel(workload.name, option.name)}
+      <EvidenceButton
+        label={COPY.matrix.evidenceLabel(workload.name, option.name)}
         onClick={() => handlers.onShowEvidence(cell.workloadId, cell.optionId)}
-      >
-        {COPY.matrix.evidenceButton}
-      </button>
+        className={styles.evidenceSlot}
+      />
     </div>
   )
 }

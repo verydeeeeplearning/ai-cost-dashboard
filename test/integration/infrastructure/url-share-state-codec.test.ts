@@ -62,6 +62,40 @@ describe('UrlShareStateCodec', () => {
     expect(codec.decode(codec.encode(original))).toEqual(original)
   })
 
+  it('예산을 포함한 상태를 왕복 복원한다', () => {
+    // Arrange
+    const original = state({
+      scenario: syntheticScenario({
+        budget: { mode: 'periods', currency: 'USD', periods: { Y1: '15000', Y2: '20000' } },
+      }),
+    })
+
+    // Act & Assert
+    expect(codec.decode(codec.encode(original))).toEqual(original)
+  })
+
+  it('시나리오 버전 1로 만든 공유 링크는 버전 2로 변환해 복원한다', () => {
+    // Arrange
+    const legacy = { ...state(), scenario: { ...syntheticScenario(), schemaVersion: 1 } }
+
+    // Act
+    const decoded = codec.decode(encodeJson(legacy))
+
+    // Assert
+    expect(decoded).toEqual(state({ scenario: { ...syntheticScenario(), schemaVersion: 2 } }))
+  })
+
+  it('정의되지 않은 예산 입력 방식은 SHARE_STATE_INVALID로 거부한다', () => {
+    // Arrange
+    const invalid = {
+      ...state(),
+      scenario: { ...syntheticScenario(), budget: { mode: 'weekly', currency: 'USD' } },
+    }
+
+    // Act & Assert
+    expect(errorCodeOf(encodeJson(invalid))).toBe('SHARE_STATE_INVALID')
+  })
+
   it.each<[string, unknown]>([
     ['공유 상태 버전', { ...state(), version: 2 }],
     ['시나리오 버전', { ...state(), scenario: { ...syntheticScenario(), schemaVersion: 3 } }],

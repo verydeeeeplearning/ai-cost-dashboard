@@ -1,10 +1,12 @@
 import type {
   CalculationRecordDto,
   CostValueDto,
+  EvidenceDto,
   MoneyDto,
   RatioDto,
 } from '@/application/dtos/common'
 import type { ComparabilityDto } from '@/application/dtos/mix-view'
+import type { BudgetMode } from '@/application/dtos/scenario-input'
 import type { ThroughputDto } from '@/application/dtos/scenario-overview'
 
 export type DecisionQuestionTypeDto = 'budget' | 'deployment_mix' | 'savings'
@@ -81,6 +83,44 @@ export interface TippingPointDto {
   }>
 }
 
+/** 단위 비용과 그 근거다. */
+export interface UnitCostDto {
+  readonly cost: CostValueDto
+  readonly evidence: EvidenceDto
+}
+
+/** 예산 대비 차이다. 차이는 전망 − 예산이며, 양수이면 전망이 예산을 넘는다. */
+export interface BudgetVarianceDto {
+  readonly budget: MoneyDto
+  readonly forecast: CostValueDto
+  readonly variance: CostValueDto
+  readonly varianceRate: RatioDto
+  readonly evidence: EvidenceDto
+}
+
+/** 선택 조합의 기간 금액과 단위 비용이다. */
+export interface SummaryPeriodDto {
+  readonly periodId: string
+  readonly total: CostValueDto
+  readonly cumulative: CostValueDto
+  /** 기간 비용 ÷ (사용자 수 × 개월 수)다. */
+  readonly costPerUserPerMonth: UnitCostDto
+  /** 기간 비용 ÷ 기간 요청 수다. */
+  readonly costPerRequest: UnitCostDto
+  /** 기간별 예산을 입력했을 때만 있다. */
+  readonly budgetVariance?: BudgetVarianceDto
+}
+
+/** 핵심 지표 중 단위 비용과 예산 대비 차이다. 필요 예산과 기준안 대비 차이는 budget과 savings에 있다. */
+export interface SummaryKpisDto {
+  /** 전체 기간의 누적 비용 ÷ 사용자·월 합계다. */
+  readonly costPerUserPerMonth: UnitCostDto
+  /** 전체 기간의 누적 비용 ÷ 요청 수 합계다. */
+  readonly costPerRequest: UnitCostDto
+  /** 예산을 입력했을 때만 있다. 누적 전망을 누적 예산(기간별 예산이면 합계)과 비교한다. */
+  readonly budgetVariance?: BudgetVarianceDto & { readonly mode: BudgetMode }
+}
+
 /** 의사결정 요약 화면(시안 A)의 표시 데이터다. */
 export interface DecisionSummaryDto {
   readonly record: CalculationRecordDto
@@ -88,13 +128,10 @@ export interface DecisionSummaryDto {
   readonly comparability: ComparabilityDto
   readonly workloadsWithoutQualityCondition: readonly string[]
   readonly budget: {
-    readonly periods: readonly {
-      readonly periodId: string
-      readonly total: CostValueDto
-      readonly cumulative: CostValueDto
-    }[]
+    readonly periods: readonly SummaryPeriodDto[]
     readonly cumulative: CostValueDto
   }
+  readonly kpis: SummaryKpisDto
   readonly savings: {
     readonly baselineCumulative: CostValueDto
     readonly difference: CostValueDto

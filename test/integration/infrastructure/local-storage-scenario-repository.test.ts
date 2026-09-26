@@ -83,6 +83,25 @@ describe('LocalStorageScenarioRepository', () => {
     expect(result.ok && result.value.map(({ id }) => id)).toEqual(['new', 'old'])
   })
 
+  it('시나리오 버전 1로 저장한 항목은 버전 2로 변환해 읽는다', async () => {
+    // Arrange
+    const { storage, repository } = repositoryWith()
+    const legacy = { ...entry('old', '2026-09-01T00:00:00.000Z') }
+    storage.setItem(
+      'ai-cost-dashboard:scenario:old',
+      JSON.stringify({ ...legacy, scenario: { ...legacy.scenario, schemaVersion: 1 } }),
+    )
+
+    // Act
+    const result = await repository.get('old')
+
+    // Assert
+    expect(result).toEqual({
+      ok: true,
+      value: { ...legacy, scenario: { ...legacy.scenario, schemaVersion: 2 } },
+    })
+  })
+
   it('없는 시나리오는 SCENARIO_NOT_FOUND 결과를 반환한다', async () => {
     expect(await repositoryWith().repository.get('ghost')).toMatchObject({
       ok: false,

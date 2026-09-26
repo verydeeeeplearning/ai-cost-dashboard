@@ -22,6 +22,10 @@ export type DemandField = Exclude<keyof DemandInput, 'sourceRefs'>
 
 export interface DemandResult {
   readonly users: Decimal
+  /** 월 요청 수 = 사용자 수 × 1인당 일 요청 수 × 배수 × 월 사용일이다. */
+  readonly monthlyRequests: Decimal
+  /** 기간 요청 수 = 월 요청 수 × 개월 수다. */
+  readonly periodRequests: Decimal
   readonly monthly: TokenVolume
   readonly period: TokenVolume
   readonly evidence: Evidence
@@ -50,6 +54,8 @@ export function calculateDemand(input: DemandInput): DemandResult {
   )
   const result: DemandResult = {
     users,
+    monthlyRequests: requestsPerMonth,
+    periodRequests: requestsPerMonth.times(input.months),
     monthly,
     period: scaleTokenVolume(monthly, input.months),
     evidence: createEvidence(FORMULA_IDS.periodDemand, [

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createGpuOption } from '@/domain/entities/deployment-option'
 import { calculateApiCost } from '@/domain/services/api-cost'
+import { compareWithBudget } from '@/domain/services/budget-comparison'
 import { calculateDemand } from '@/domain/services/demand'
 import { FORMULA_IDS } from '@/domain/services/formula-ids'
 import { sizeGpus } from '@/domain/services/gpu-sizing'
@@ -8,7 +9,11 @@ import { calculateSelfHostCost } from '@/domain/services/self-host-cost'
 import { allocateSharedCost } from '@/domain/services/shared-infrastructure'
 import { monthlyThroughputOf } from '@/domain/services/throughput'
 import { accumulateTco } from '@/domain/services/tco'
-import { calculateCostPerUser } from '@/domain/services/unit-cost'
+import {
+  calculateCostPerRequest,
+  calculateCostPerUser,
+  calculateMonthlyCostPerUser,
+} from '@/domain/services/unit-cost'
 import { calculatedCost } from '@/domain/value-objects/cost-value'
 import type { Evidence } from '@/domain/value-objects/evidence'
 import { tokenVolume } from '@/domain/value-objects/token-volume'
@@ -59,6 +64,11 @@ function runAllCalculations() {
     { key: 'b', tokens: d('3') },
   ])
   const perUser = calculateCostPerUser(calculatedCost(usd('1000')), d('4'))
+  const monthlyPerUser = calculateMonthlyCostPerUser(calculatedCost(usd('1200')), [
+    { users: d('10'), months: d('12') },
+  ])
+  const perRequest = calculateCostPerRequest(calculatedCost(usd('1000')), d('20000'))
+  const budget = compareWithBudget(calculatedCost(usd('1200')), usd('1000'))
   const throughput = monthlyThroughputOf({
     tokensPerSecondPerGpu: d('1000'),
     utilization: d('0.75'),
@@ -77,10 +87,26 @@ function runAllCalculations() {
     ...tco.map((period) => period.evidence),
     allocation.evidence,
     perUser.evidence,
+    monthlyPerUser.evidence,
+    perRequest.evidence,
+    budget.evidence,
     throughput.evidence,
   ]
   return {
-    results: { demand, apiCost, sizing, selfHost, purchase, tco, allocation, perUser, throughput },
+    results: {
+      demand,
+      apiCost,
+      sizing,
+      selfHost,
+      purchase,
+      tco,
+      allocation,
+      perUser,
+      monthlyPerUser,
+      perRequest,
+      budget,
+      throughput,
+    },
     evidences,
   }
 }

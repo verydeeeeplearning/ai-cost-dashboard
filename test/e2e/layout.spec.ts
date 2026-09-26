@@ -115,3 +115,42 @@ test.describe('좁은 화면', () => {
     })
   }
 })
+
+test.describe('요약 화면 배치', () => {
+  test('1920×1080 첫 화면에 핵심 지표와 결론 문장이 보이고, 같은 행의 카드 높이가 같다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await page.goto('/')
+    await expect(page.getByRole('region', { name: '핵심 지표' })).toBeVisible()
+    await expect(page.getByRole('tabpanel').locator('h3')).toBeVisible()
+
+    const layout = await page.evaluate(() => {
+      const bottom = (element: Element | null) => element?.getBoundingClientRect().bottom ?? NaN
+      const rows = Array.from(document.querySelectorAll('[data-layout-row]')).map((row) => {
+        const box = row.getBoundingClientRect()
+        return {
+          top: box.top,
+          bottom: box.bottom,
+          heights: Array.from(row.children).map((child) => child.getBoundingClientRect().height),
+        }
+      })
+      return {
+        kpiBottom: bottom(document.querySelector('[aria-label="핵심 지표"]')),
+        headlineBottom: bottom(document.querySelector('[role="tabpanel"] h3')),
+        rows,
+      }
+    })
+
+    expect(layout.kpiBottom).toBeLessThanOrEqual(1080)
+    expect(layout.headlineBottom).toBeLessThanOrEqual(1080)
+    expect(layout.rows.length).toBeGreaterThanOrEqual(3)
+    for (const row of layout.rows) {
+      expect(Math.max(...row.heights) - Math.min(...row.heights)).toBeLessThanOrEqual(1)
+    }
+    for (const [index, row] of layout.rows.slice(1).entries()) {
+      const previous = layout.rows[index]
+      expect(row.top - (previous?.bottom ?? row.top)).toBeLessThan(200)
+    }
+  })
+})

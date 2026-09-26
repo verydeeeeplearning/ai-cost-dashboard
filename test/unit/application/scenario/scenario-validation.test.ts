@@ -22,7 +22,7 @@ describe('validateScenarioFields', () => {
   it.each<[string, ScenarioInput, [string, string][]]>([
     [
       '지원하지 않는 버전',
-      unchecked({ ...syntheticScenario(), schemaVersion: 2 }),
+      unchecked({ ...syntheticScenario(), schemaVersion: 3 }),
       [['schemaVersion', 'UNSUPPORTED_VERSION']],
     ],
     [
@@ -128,6 +128,49 @@ describe('validateScenarioFields', () => {
 
     // Act & Assert
     expect(issuesOf(input)).toEqual([['selection.agent', 'MISSING']])
+  })
+})
+
+describe('validateScenarioFields 예산', () => {
+  it.each<[string, unknown, [string, string][]]>([
+    ['총액 예산', { mode: 'total', currency: 'USD', total: '40000' }, []],
+    ['기간별 예산', { mode: 'periods', currency: 'USD', periods: { Y1: '15000', Y2: '0' } }, []],
+    [
+      '기준정보와 다른 통화',
+      { mode: 'total', currency: 'KRW', total: '40000' },
+      [['budget.currency', 'CURRENCY_MISMATCH']],
+    ],
+    [
+      '음수 총액',
+      { mode: 'total', currency: 'USD', total: '-1' },
+      [['budget.total', 'OUT_OF_RANGE']],
+    ],
+    [
+      '형식이 잘못된 총액',
+      { mode: 'total', currency: 'USD', total: '4만' },
+      [['budget.total', 'INVALID_DECIMAL']],
+    ],
+    [
+      '기간 누락',
+      { mode: 'periods', currency: 'USD', periods: { Y1: '15000' } },
+      [['budget.periods.Y2', 'MISSING']],
+    ],
+    [
+      '기준정보에 없는 기간',
+      { mode: 'periods', currency: 'USD', periods: { Y1: '1', Y2: '2', Y9: '3' } },
+      [['budget.periods.Y9', 'UNKNOWN_PERIOD']],
+    ],
+    [
+      '정의되지 않은 입력 방식',
+      { mode: 'monthly', currency: 'USD', total: '1' },
+      [['budget.mode', 'INVALID_VALUE']],
+    ],
+  ])('예산 입력을 검사한다: %s', (_label, budget, expected) => {
+    // Arrange
+    const input = unchecked({ ...syntheticScenario(), budget })
+
+    // Act & Assert
+    expect(issuesOf(input)).toEqual(expected)
   })
 })
 

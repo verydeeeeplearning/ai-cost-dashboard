@@ -3,48 +3,67 @@ import type { CostValueDto } from '@/application/dtos/common'
 import type { AssumptionDto } from '@/application/dtos/decision-summary'
 import { COPY } from '@/presentation/copy'
 import { costStatusLabel, formatMoney } from '@/presentation/view-models/format'
-import styles from './summary-card.module.css'
+import styles from './assumption-list.module.css'
+import summaryCard from './summary-card.module.css'
 
-/** 확인이 필요한 가정이다. 가정마다 낮음·높음 값의 누적 금액과 변화 폭, 결론 영향 여부를 표시한다. */
+/**
+ * 확인이 필요한 가정의 표다. 가정마다 설명, 원본 위치, 낮음 값과 높음 값의 누적 금액, 변화 폭,
+ * 결론 영향 여부를 한 행에 표시한다. 행 순서는 유스케이스가 정한 변화 폭 순서를 따른다.
+ */
 export function AssumptionList({
   assumptions,
 }: {
   readonly assumptions: readonly AssumptionDto[]
 }) {
   const headingId = useId()
+  const copy = COPY.assumptions
   return (
-    <section aria-labelledby={headingId} className={styles.card}>
-      <h3 id={headingId} className={styles.label}>
-        {COPY.assumptions.label}
+    <section aria-labelledby={headingId} className={summaryCard.card}>
+      <h3 id={headingId} className={summaryCard.label}>
+        {copy.label}
       </h3>
       {assumptions.length === 0 ? (
-        <p>{COPY.assumptions.empty}</p>
+        <p>{copy.empty}</p>
       ) : (
         <>
-          <p className={styles.formula}>{COPY.assumptions.formula}</p>
-          <ul className={styles.list} aria-label={COPY.assumptions.label}>
-            {assumptions.map((assumption) => (
-              <li key={assumption.assumptionId}>
-                <strong>{assumption.label}</strong>
-                <span>{assumption.note}</span>
-                {assumption.sourceRef === undefined ? null : (
-                  <span className={styles.source}>
-                    {COPY.assumptions.source(assumption.sourceRef)}
-                  </span>
-                )}
-                <span>{COPY.assumptions.swing(costText(assumption.swing))}</span>
-                <span>
-                  {COPY.assumptions.range(
-                    costText(assumption.low.total),
-                    costText(assumption.high.total),
-                  )}
-                </span>
-                {assumption.changesDecision ? (
-                  <span className={styles.flag}>{COPY.assumptions.changesDecision}</span>
-                ) : null}
-              </li>
-            ))}
-          </ul>
+          <p className={summaryCard.formula}>{copy.formula}</p>
+          <div className={styles.scroll}>
+            <table className={styles.table}>
+              <caption className={styles.srOnly}>{copy.label}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{copy.assumptionColumn}</th>
+                  <th scope="col">{copy.noteColumn}</th>
+                  <th scope="col">{copy.sourceColumn}</th>
+                  <th scope="col" className={styles.number}>
+                    {copy.lowColumn}
+                  </th>
+                  <th scope="col" className={styles.number}>
+                    {copy.highColumn}
+                  </th>
+                  <th scope="col" className={styles.number}>
+                    {copy.swingColumn}
+                  </th>
+                  <th scope="col">{copy.decisionColumn}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {assumptions.map((assumption) => (
+                  <tr key={assumption.assumptionId}>
+                    <th scope="row">{assumption.label}</th>
+                    <td className={styles.note}>{assumption.note}</td>
+                    <td className={styles.source}>{assumption.sourceRef ?? ''}</td>
+                    <td className={styles.number}>{costText(assumption.low.total)}</td>
+                    <td className={styles.number}>{costText(assumption.high.total)}</td>
+                    <td className={styles.number}>{costText(assumption.swing)}</td>
+                    <td data-changes={assumption.changesDecision} className={styles.decision}>
+                      {assumption.changesDecision ? copy.changesDecision : copy.noDecisionChange}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </>
       )}
     </section>

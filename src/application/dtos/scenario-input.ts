@@ -9,7 +9,11 @@ export { RENTAL_PRICING_CONDITIONS, THROUGHPUT_SOURCES } from '@/domain/entities
 export { DATA_REQUIREMENTS } from '@/domain/entities/workload'
 export { QUALITY_TIERS } from '@/domain/value-objects/quality-tier'
 
-export const SCENARIO_SCHEMA_VERSION = 1
+export const SCENARIO_SCHEMA_VERSION = 2
+
+/** 예산 입력 방식이다. total은 전체 기간의 누적 예산, periods는 기간별 예산이다. */
+export const BUDGET_MODES = ['total', 'periods'] as const
+export type BudgetMode = (typeof BUDGET_MODES)[number]
 
 /** 10진 문자열 입력의 최대 길이다. 저장소와 공유 링크도 같은 길이까지만 받는다. */
 export const MAX_DECIMAL_TEXT_LENGTH = 40
@@ -38,6 +42,18 @@ export interface ThroughputInput {
 }
 
 /**
+ * 비용 전망과 비교할 예산이다. 금액은 10진 문자열이며 통화는 기준정보 릴리스의 통화와 같아야 한다.
+ * 기간별 예산은 기준정보의 모든 기간을 입력한다.
+ */
+export type BudgetInput =
+  | { readonly mode: 'total'; readonly currency: string; readonly total: string }
+  | {
+      readonly mode: 'periods'
+      readonly currency: string
+      readonly periods: Readonly<Record<string, string>>
+    }
+
+/**
  * 사용자가 편집하는 시나리오 입력이다. JSON으로 저장하고 공유하므로 수치는 10진 문자열로 보관한다.
  * 기준정보 릴리스의 기본값으로 모든 항목을 채운 뒤 사용자가 바꾼다.
  */
@@ -53,4 +69,6 @@ export interface ScenarioInput {
   /** 비교 기준으로 삼는 조합이다. */
   readonly baselineSelection: Readonly<Record<string, string>>
   readonly throughput?: ThroughputInput
+  /** 예산이다. 없으면 예산 대비 차이를 계산하지 않는다. */
+  readonly budget?: BudgetInput
 }

@@ -1,4 +1,9 @@
-import { MAX_DECIMAL_TEXT_LENGTH, type ScenarioInput } from '@/application/dtos/scenario-input'
+import {
+  BUDGET_MODES,
+  MAX_DECIMAL_TEXT_LENGTH,
+  SCENARIO_SCHEMA_VERSION,
+  type ScenarioInput,
+} from '@/application/dtos/scenario-input'
 import type { FieldIssue } from '@/application/errors'
 import type { ReferenceRelease } from '@/application/reference-data/reference-release'
 import { RENTAL_PRICING_CONDITIONS, THROUGHPUT_SOURCES } from '@/domain/entities/deployment-option'
@@ -25,7 +30,7 @@ export function validateScenarioFields(
   release: ReferenceRelease,
 ): FieldIssue[] {
   return [
-    ...(input.schemaVersion === 1
+    ...(input.schemaVersion === SCENARIO_SCHEMA_VERSION
       ? []
       : [issue('schemaVersion', 'UNSUPPORTED_VERSION', '지원하지 않는 시나리오 버전이다')]),
     ...(oneOf(input.pricingCondition, RENTAL_PRICING_CONDITIONS)
@@ -34,6 +39,7 @@ export function validateScenarioFields(
     ...periodIssues(input, release),
     ...workloadIssues(input, release),
     ...throughputIssues(input),
+    ...budgetIssues(input, release),
     ...selectionShapeIssues(input, release, 'selection'),
     ...selectionShapeIssues(input, release, 'baselineSelection'),
   ]
@@ -183,6 +189,44 @@ function throughputIssues(input: ScenarioInput): FieldIssue[] {
       ? []
       : [issue('throughput.source', 'INVALID_VALUE', '정의되지 않은 처리량 출처다')]),
   ]
+}
+
+/** 예산의 통화, 입력 방식, 금액을 검사한다. 기간별 예산은 기준정보의 모든 기간을 입력해야 한다. */
+function budgetIssues(input: ScenarioInput, release: ReferenceRelease): FieldIssue[] {
+  const { budget } = input
+  if (budget === undefined) {
+    return []
+  }
+  const currency =
+    budget.currency === release.currency
+      ? []
+      : [issue('budget.currency', 'CURRENCY_MISMATCH', '기준정보 통화와 다른 예산 통화다')]
+  switch (budget.mode) {
+    case 'total':
+      return [...currency, ...decimalIssues(budget.total, 'budget.total', { min: Decimal.ZERO })]
+    case 'periods': {
+      const periodIds = release.periods.map(({ periodId }) => periodId)
+      return [
+        ...currency,
+        ...periodIds.flatMap((periodId) =>
+          decimalIssues(
+            Object.hasOwn(budget.periods, periodId) ? budget.periods[periodId] : undefined,
+            `budget.periods.${periodId}`,
+            { min: Decimal.ZERO },
+          ),
+        ),
+        ...Object.keys(budget.periods)
+          .filter((periodId) => !periodIds.includes(periodId))
+          .map((periodId) =>
+            issue(`budget.periods.${periodId}`, 'UNKNOWN_PERIOD', '기준정보에 없는 기간이다'),
+          ),
+      ]
+    }
+    default:
+      return oneOf((budget as { readonly mode: string }).mode, BUDGET_MODES)
+        ? currency
+        : [issue('budget.mode', 'INVALID_VALUE', '정의되지 않은 예산 입력 방식이다')]
+  }
 }
 
 function selectionShapeIssues(

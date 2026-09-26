@@ -16,7 +16,9 @@ interface AppShellProps {
 export function AppShell({ nav, bar, children }: AppShellProps) {
   return (
     <div className={styles.shell}>
-      <div className={styles.nav}>{nav}</div>
+      <div className={styles.navColumn}>
+        <div className={styles.nav}>{nav}</div>
+      </div>
       <div className={styles.column}>
         {bar}
         <main className={styles.main}>{children}</main>

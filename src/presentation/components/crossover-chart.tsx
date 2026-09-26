@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import type { CrossoverViewDto } from '@/application/dtos/crossover-view'
 import { COPY } from '@/presentation/copy'
 import { chartModel, seriesColor } from '@/presentation/view-models/crossover-chart'
 import { compactNumber, formatTokens } from '@/presentation/view-models/format'
 import styles from './crossover-chart.module.css'
 import { CostValueCell } from './cost-value-cell'
+import { useElementWidth } from './use-element-width'
 
 /** 크기를 잴 수 없는 환경(서버 렌더링, 테스트)의 차트 너비다. */
 const DEFAULT_WIDTH = 720
@@ -227,22 +228,3 @@ function ChartTable({ view, optionName }: Omit<CrossoverChartProps, 'width'>) {
 }
 
 /** 요소의 너비를 잰다. ResizeObserver가 없으면 너비를 모르는 것으로 둔다. */
-function useElementWidth() {
-  const ref = useRef<HTMLDivElement>(null)
-  const [width, setWidth] = useState<number>()
-  useEffect(() => {
-    const element = ref.current
-    if (element === null || typeof ResizeObserver === 'undefined') {
-      return undefined
-    }
-    const observer = new ResizeObserver((entries) => {
-      const measured = Math.floor(entries[0]?.contentRect.width ?? 0)
-      if (measured > 0) {
-        setWidth(measured)
-      }
-    })
-    observer.observe(element)
-    return () => observer.disconnect()
-  }, [])
-  return [ref, width] as const
-}
