@@ -715,6 +715,78 @@ test.describe('비용 절감 실험 화면 배치', () => {
     expect(layout.effects.top).toBeGreaterThanOrEqual(layout.settings.bottom)
     expect(layout.settings.width).toBeCloseTo(layout.contentWidth, 0)
   })
+
+  test('1920×1080에서 실험을 계산하지 않으면 업무별 실험 효과 표를 실험 효과 영역 폭만큼 늘리지 않는다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await page.goto('/experiments')
+    const table = page.getByRole('table', { name: '업무별 실험 효과' })
+    await expect(table).toHaveAttribute('data-compact', 'true')
+
+    const [box, chart] = await Promise.all([
+      table.boundingBox(),
+      page.locator('[data-area="effects"] figure').boundingBox(),
+    ])
+
+    // 열이 2개인 표의 최소 폭은 480px이다. 금액 글자 폭을 고려해 560px까지 허용하고, 표는 차트와 같은 왼쪽 끝에 둔다.
+    expect(box?.width ?? Number.NaN).toBeLessThanOrEqual(560)
+    expect(box?.width ?? Number.NaN).toBeLessThan((chart?.width ?? 0) * 0.6)
+    expect(box?.x ?? Number.NaN).toBeCloseTo(chart?.x ?? Number.NaN, 0)
+  })
+
+  test('390×844에서 실험 4개를 계산해도 효과 차트의 눈금 글자가 겹치지 않고, 차트와 업무별 표 설명이 화면 폭을 넘지 않는다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/experiments')
+    const settings = page.getByRole('region', { name: '실험 설정' })
+    const card = (name: string) => settings.getByRole('region', { name })
+    for (const name of ['모델 구성', '컨텍스트 조정', '약정 조건', 'GPU 운영 조건']) {
+      await settings.getByRole('checkbox', { name: `${name} 실험 켜기` }).check()
+    }
+    await card('모델 구성').getByLabel('하위 대안').selectOption({ index: 1 })
+    await card('모델 구성').getByLabel('상위 모델 비중(%)').fill('30')
+    await card('컨텍스트 조정').getByLabel('입력 토큰 감소율(%)').fill('20')
+    await card('약정 조건').getByLabel('새 단가 조건').selectOption('on_demand')
+    await card('GPU 운영 조건').getByLabel('목표 가동률(%)').fill('90')
+    await expect(settings.getByText('계산함', { exact: true })).toHaveCount(4)
+    const chart = page.getByRole('group', { name: /누적 기준으로/ })
+    await expect(chart.locator('[data-row]')).toHaveCount(6)
+
+    const metrics = await chart.evaluate((svg) => {
+      const labels = [...svg.querySelectorAll('[data-axis="x"] text')].map((text) => {
+        const box = text.getBoundingClientRect()
+        return { left: box.left, right: box.right }
+      })
+      const box = svg.getBoundingClientRect()
+      const root = document.documentElement
+      return {
+        labels: labels.sort((a, b) => a.left - b.left),
+        svgLeft: box.left,
+        svgRight: box.right,
+        clientWidth: root.clientWidth,
+        scrollWidth: root.scrollWidth,
+      }
+    })
+
+    expect(metrics.labels.length).toBeGreaterThanOrEqual(2)
+    for (let index = 1; index < metrics.labels.length; index += 1) {
+      expect(metrics.labels[index]?.left ?? Number.NaN).toBeGreaterThan(
+        metrics.labels[index - 1]?.right ?? Number.NaN,
+      )
+    }
+    expect(metrics.labels[0]?.left ?? Number.NaN).toBeGreaterThanOrEqual(metrics.svgLeft)
+    expect(metrics.labels.at(-1)?.right ?? Number.NaN).toBeLessThanOrEqual(metrics.svgRight)
+    expect(metrics.svgRight).toBeLessThanOrEqual(metrics.clientWidth)
+    expect(metrics.scrollWidth).toBe(metrics.clientWidth)
+    // 업무별 표는 가로로 스크롤할 수 있지만, 표 아래 설명 문장은 화면 폭 안에서 줄을 바꿔 전부 보여야 한다.
+    const note = page.getByText(/^금액은 기간 누적이다\./)
+    const noteBox = await note.boundingBox()
+    expect((noteBox?.x ?? Number.NaN) + (noteBox?.width ?? Number.NaN)).toBeLessThanOrEqual(
+      metrics.clientWidth,
+    )
+  })
 })
 
 test.describe('시나리오 저장·불러오기 배치', () => {

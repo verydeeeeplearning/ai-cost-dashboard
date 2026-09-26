@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { percentToRatio, ratioToPercent } from '@/presentation/view-models/percent'
+import {
+  MAX_PERCENT_TEXT_LENGTH,
+  percentPrecisionExceeded,
+  percentToRatio,
+  ratioToPercent,
+} from '@/presentation/view-models/percent'
 
 describe('percentToRatio', () => {
   it.each<[string, string]>([
@@ -11,6 +16,24 @@ describe('percentToRatio', () => {
     ['007', '0.07'],
   ])('백분율 %s을 비율로 바꾼다', (percent, ratio) => {
     expect(percentToRatio(percent)).toBe(ratio)
+  })
+
+  it('입력 칸의 최대 길이인 38자의 백분율은 비율로 바꿔도 40자를 넘지 않는다', () => {
+    // Act & Assert
+    for (const percent of ['1.' + '2'.repeat(36), '0.' + '2'.repeat(36), '9'.repeat(38)]) {
+      expect(percent).toHaveLength(MAX_PERCENT_TEXT_LENGTH)
+      expect(percentToRatio(percent).length).toBeLessThanOrEqual(40)
+    }
+  })
+
+  it.each<[string, boolean]>([
+    ['33.3333333333', false],
+    ['33.33333333333', true],
+    ['80', false],
+    ['abc', false],
+  ])('백분율 %s의 소수 자릿수가 10자리를 넘는지 판단한다', (percent, exceeded) => {
+    // Act & Assert
+    expect(percentPrecisionExceeded(percent)).toBe(exceeded)
   })
 
   it.each(['', 'abc', '1e2', '-5', '5.', ' 5'])(

@@ -965,7 +965,7 @@ export const COPY = {
     overlap: '실험 간 중복 효과',
     synergy: '실험 간 상승 효과',
     overlapNote: (sum: string, combined: string) =>
-      `실험별 절감액 합계는 ${sum}이고, 결합 절감액은 ${combined}이다. 실험별 절감액을 더해 결합 결과로 쓰지 않는다.`,
+      `실험별 차이의 합계는 ${sum}이고, 결합 차이는 ${combined}이다. 실험별 차이를 더해 결합 결과로 쓰지 않는다.`,
     overlapNone: '실험이 두 개 이상이면 계산한다.',
     record: (runId: string) => `실험 설정을 반영한 계산 실행 ${runId}`,
   },
@@ -1061,6 +1061,7 @@ export const COPY = {
       USAGE_MODE_UNSUPPORTED: '자동 실행 업무에 적용 불가',
       TIER_INSUFFICIENT: '모델 등급 부족',
     } as Readonly<Record<string, string>>,
+    percentPrecision: '백분율은 소수 10자리까지 입력한다.',
     errors: {
       INVALID_DECIMAL: '숫자로 입력한다.',
       TOO_LONG: '40자 이하로 입력한다.',
@@ -1104,11 +1105,11 @@ export const COPY = {
       lower: (amount: string) => `${amount} 절감`,
       higher: (amount: string) => `${amount} 증가`,
       same: '변화 없음',
-      overlapLower: (amount: string) =>
-        `실험 간 중복 효과 ${amount}: 같은 업무에 여러 실험을 적용하면 실험별 절감액을 더한 값보다 결합 절감액이 작아진다. 따라서 결합 결과는 모든 실험을 함께 적용해 다시 계산했다.`,
-      overlapHigher: (amount: string) =>
-        `실험 간 상승 효과 ${amount}: 결합 절감액이 실험별 절감액의 합계보다 크다. 결합 결과는 모든 실험을 함께 적용해 다시 계산했다.`,
-      overlapZero: '실험별 절감액 합계와 결합 절감액이 같다. 실험을 적용한 업무가 겹치지 않는다.',
+      overlapMore: (amount: string) =>
+        `모든 실험을 함께 적용한 비용이 실험별 차이를 더해 예상한 비용보다 ${amount} 많다(실험 간 중복 효과). 같은 업무에 여러 실험을 적용하면 효과가 겹칠 수 있으므로, 결합 결과는 모든 실험을 함께 적용해 다시 계산했다.`,
+      overlapLess: (amount: string) =>
+        `모든 실험을 함께 적용한 비용이 실험별 차이를 더해 예상한 비용보다 ${amount} 적다(실험 간 상승 효과). 결합 결과는 모든 실험을 함께 적용해 다시 계산했다.`,
+      overlapZero: '모든 실험을 함께 적용한 비용이 실험별 차이를 더해 예상한 비용과 같다.',
       empty: '계산한 실험이 없다. 실험을 켜고 값을 입력하면 절감액을 표시한다.',
       tableCaption: '실험별 기준 대비 차이',
       experimentColumn: '실험',

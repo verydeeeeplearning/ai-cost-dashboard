@@ -1,7 +1,7 @@
 import type { ExperimentsViewDto } from '@/application/dtos/experiments-view'
 import { COPY } from '@/presentation/copy'
 import type { CostValueDto } from '@/application/dtos/common'
-import { rateText, savingsOf, savingsText } from '@/presentation/view-models/experiment-text'
+import { effectText, rateText, savingsOf } from '@/presentation/view-models/experiment-text'
 import { CostValueCell } from './cost-value-cell'
 import styles from './experiment-totals.module.css'
 import { DeltaValue, KpiTile, toneOf } from './kpi-strip'
@@ -67,8 +67,8 @@ export function ExperimentTotals({ view, rangeLabel }: ExperimentTotalsProps) {
           combined === undefined || combined.kinds.length < 2
             ? copy.overlapNone
             : copy.overlapNote(
-                savingsText(combined.sumOfIndividual),
-                savingsText(combined.difference),
+                effectText(combined.sumOfIndividual),
+                effectText(combined.difference),
               )
         }
         actions={[]}

@@ -37,7 +37,7 @@ describe('ExperimentTotals', () => {
     expect(within(overlap).getByText('$383')).toBeInTheDocument()
     expect(
       within(overlap).getByText(
-        '실험별 절감액 합계는 $3.33K이고, 결합 절감액은 $2.95K이다. 실험별 절감액을 더해 결합 결과로 쓰지 않는다.',
+        '실험별 차이의 합계는 $3.33K 절감이고, 결합 차이는 $2.95K 절감이다. 실험별 차이를 더해 결합 결과로 쓰지 않는다.',
       ),
     ).toBeInTheDocument()
   })
@@ -61,5 +61,35 @@ describe('ExperimentTotals', () => {
     // Assert
     expect(screen.queryByRole('group', { name: '실험 간 중복 효과' })).not.toBeInTheDocument()
     expect(within(tile('실험 간 상승 효과')).getByText('$89.1K')).toBeInTheDocument()
+  })
+
+  it('비용이 늘어나는 실험이 있으면 지표 설명에서 절감과 증가를 구분해 표시한다', async () => {
+    // Arrange
+    const { view } = await experimentsFixture(OVERLAPPING_EXPERIMENTS)
+    const combined = view.combined
+    if (combined === undefined) throw new Error('결합 결과가 없다')
+    const usd = (amount: string) => ({
+      status: 'calculated' as const,
+      value: { amount, currency: 'USD' },
+    })
+    const increased: ExperimentsViewDto = {
+      ...view,
+      combined: {
+        ...combined,
+        sumOfIndividual: usd('945000'),
+        difference: usd('1271000'),
+        overlap: usd('326000'),
+      },
+    }
+
+    // Act
+    render(<ExperimentTotals view={increased} rangeLabel="1년차~2년차" />)
+
+    // Assert
+    expect(
+      within(tile('실험 간 중복 효과')).getByText(
+        '실험별 차이의 합계는 $945K 증가이고, 결합 차이는 $1.27M 증가이다. 실험별 차이를 더해 결합 결과로 쓰지 않는다.',
+      ),
+    ).toBeInTheDocument()
   })
 })

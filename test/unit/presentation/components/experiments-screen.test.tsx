@@ -176,7 +176,11 @@ describe('ExperimentsScreen', () => {
     await waitFor(() => expect(within(totals).getByText('$32.6K')).toBeInTheDocument())
     expect(within(totals).getByText('-$2.95K')).toBeInTheDocument()
     expect(within(totals).getByText('$383')).toBeInTheDocument()
-    expect(screen.getByText(/^실험 간 중복 효과 \$383:/)).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        /^모든 실험을 함께 적용한 비용이 실험별 차이를 더해 예상한 비용보다 \$383 많다\(실험 간 중복 효과\)\./,
+      ),
+    ).toBeInTheDocument()
   })
 
   it('업무별로 기준 금액, 실험별 차이, 결합 결과를 표로 표시한다', async () => {
@@ -342,6 +346,25 @@ describe('ExperimentsScreen', () => {
     expect(
       within(card).getByText('GPU 가동률을 75%에서 90%로 높이면 요청 대기 시간이 늘 수 있다.'),
     ).toBeInTheDocument()
+  })
+
+  it('백분율 입력 칸은 비율로 바꿔도 공유 링크 길이 제한을 넘지 않는 길이까지만 받고, 소수 10자리까지 입력하게 한다', async () => {
+    // Arrange
+    const { user } = setup(
+      syntheticScenario({ throughput: { tokensPerGpuPerMonth: '30000000', source: 'estimated' } }),
+    )
+    await user.click(await screen.findByRole('checkbox', { name: 'GPU 운영 조건 실험 켜기' }))
+    const card = screen.getByRole('region', { name: 'GPU 운영 조건' })
+    const utilization = within(card).getByLabelText('목표 가동률(%)')
+
+    // Act
+    await user.type(utilization, '33.33333333333')
+
+    // Assert
+    expect(utilization).toHaveAttribute('maxLength', '38')
+    await waitFor(() =>
+      expect(utilization).toHaveAccessibleDescription(/^백분율은 소수 10자리까지 입력한다\./),
+    )
   })
 
   it('비용이 바뀌지 않은 실험은 변화 없음으로 표시한다', async () => {

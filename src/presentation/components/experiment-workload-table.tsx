@@ -24,77 +24,80 @@ export function ExperimentWorkloadTable({ view, workloadName }: ExperimentWorklo
   const rowSpan = grouped ? 2 : undefined
   return (
     <div className={styles.wrap}>
-      <table className={styles.table} data-compact={!grouped}>
-        <caption className={styles.caption}>{copy.title}</caption>
-        <thead>
-          <tr>
-            <th scope="col" rowSpan={rowSpan}>
-              {copy.workloadColumn}
-            </th>
-            <th scope="col" rowSpan={rowSpan}>
-              {copy.baseColumn}
-            </th>
-            {kinds.length === 0 ? null : (
-              <th scope="colgroup" colSpan={kinds.length} className={styles.group}>
-                {copy.experimentsGroup}
-              </th>
-            )}
-            {hasCombined ? (
-              <th scope="colgroup" colSpan={2} className={styles.group}>
-                {copy.combinedGroup}
-              </th>
-            ) : null}
-          </tr>
-          {grouped ? (
+      {/* 좁은 화면에서는 표만 가로로 스크롤하고, 설명 문장은 화면 폭 안에서 줄을 바꾼다. */}
+      <div className={styles.scroll}>
+        <table className={styles.table} data-compact={!grouped}>
+          <caption className={styles.caption}>{copy.title}</caption>
+          <thead>
             <tr>
-              {kinds.map((kind) => (
-                <th key={kind} scope="col">
-                  {COPY.experiments.names[kind] ?? kind}
+              <th scope="col" rowSpan={rowSpan}>
+                {copy.workloadColumn}
+              </th>
+              <th scope="col" rowSpan={rowSpan}>
+                {copy.baseColumn}
+              </th>
+              {kinds.length === 0 ? null : (
+                <th scope="colgroup" colSpan={kinds.length} className={styles.group}>
+                  {copy.experimentsGroup}
                 </th>
-              ))}
+              )}
               {hasCombined ? (
-                <>
-                  <th scope="col">{copy.cumulativeColumn}</th>
-                  <th scope="col">{copy.differenceColumn}</th>
-                </>
+                <th scope="colgroup" colSpan={2} className={styles.group}>
+                  {copy.combinedGroup}
+                </th>
               ) : null}
             </tr>
-          ) : null}
-        </thead>
-        <tbody>
-          {view.workloads.map((workload) => (
-            <tr key={workload.workloadId}>
-              <th scope="row">{workloadName(workload.workloadId)}</th>
-              <td>
-                <CostValueCell cost={workload.base} compact />
-              </td>
-              {kinds.map((kind) => {
-                const cost = workload.experiments.find((item) => item.kind === kind)
-                return (
-                  <td
-                    key={kind}
-                    data-tone={cost === undefined ? 'neutral' : toneOf(cost.difference)}
-                  >
-                    {cost === undefined ? null : (
-                      <CostValueCell cost={cost.difference} compact signed />
-                    )}
-                  </td>
-                )
-              })}
-              {workload.combined === undefined ? null : (
-                <>
-                  <td>
-                    <CostValueCell cost={workload.combined.cumulative} compact />
-                  </td>
-                  <td data-tone={toneOf(workload.combined.difference)}>
-                    <CostValueCell cost={workload.combined.difference} compact signed />
-                  </td>
-                </>
-              )}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+            {grouped ? (
+              <tr>
+                {kinds.map((kind) => (
+                  <th key={kind} scope="col">
+                    {COPY.experiments.names[kind] ?? kind}
+                  </th>
+                ))}
+                {hasCombined ? (
+                  <>
+                    <th scope="col">{copy.cumulativeColumn}</th>
+                    <th scope="col">{copy.differenceColumn}</th>
+                  </>
+                ) : null}
+              </tr>
+            ) : null}
+          </thead>
+          <tbody>
+            {view.workloads.map((workload) => (
+              <tr key={workload.workloadId}>
+                <th scope="row">{workloadName(workload.workloadId)}</th>
+                <td>
+                  <CostValueCell cost={workload.base} compact />
+                </td>
+                {kinds.map((kind) => {
+                  const cost = workload.experiments.find((item) => item.kind === kind)
+                  return (
+                    <td
+                      key={kind}
+                      data-tone={cost === undefined ? 'neutral' : toneOf(cost.difference)}
+                    >
+                      {cost === undefined ? null : (
+                        <CostValueCell cost={cost.difference} compact signed />
+                      )}
+                    </td>
+                  )
+                })}
+                {workload.combined === undefined ? null : (
+                  <>
+                    <td>
+                      <CostValueCell cost={workload.combined.cumulative} compact />
+                    </td>
+                    <td data-tone={toneOf(workload.combined.difference)}>
+                      <CostValueCell cost={workload.combined.difference} compact signed />
+                    </td>
+                  </>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <p className={styles.note}>{copy.note}</p>
     </div>
   )

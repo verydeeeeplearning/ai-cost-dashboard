@@ -43,7 +43,48 @@ describe('ExperimentEffectChart', () => {
       '$2.95K 절감',
     ])
     expect(chart.querySelector('[data-row="sum"]')).toHaveAttribute('data-reference', 'true')
-    expect(screen.getByText(/^실험 간 중복 효과 \$383:/)).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        /^모든 실험을 함께 적용한 비용이 실험별 차이를 더해 예상한 비용보다 \$383 많다\(실험 간 중복 효과\)\./,
+      ),
+    ).toBeInTheDocument()
+  })
+
+  it.each<[string, string, RegExp]>([
+    [
+      '결합 결과의 비용이 합계보다 적으면 상승 효과',
+      '-89100',
+      /^모든 실험을 함께 적용한 비용이 실험별 차이를 더해 예상한 비용보다 \$89\.1K 적다\(실험 간 상승 효과\)\./,
+    ],
+    [
+      '차이가 없으면 같다는 사실만',
+      '0',
+      /^모든 실험을 함께 적용한 비용이 실험별 차이를 더해 예상한 비용과 같다\.$/,
+    ],
+  ])('실험 간 중복 효과 문장: %s', async (_case, amount, expected) => {
+    // Arrange
+    const { view } = await experimentsFixture(OVERLAPPING_EXPERIMENTS)
+    const combined = view.combined
+    if (combined === undefined) throw new Error('결합 결과가 없다')
+
+    // Act
+    render(
+      <ExperimentEffectChart
+        view={{
+          ...view,
+          combined: {
+            ...combined,
+            overlap: { status: 'calculated', value: { amount, currency: 'USD' } },
+          },
+        }}
+        rangeLabel="1년차~3년차"
+        width={720}
+      />,
+    )
+
+    // Assert: 차이가 0이어도 실험을 적용한 업무가 겹치지 않는다고 단정하지 않는다.
+    expect(screen.getByText(expected)).toBeInTheDocument()
+    expect(screen.queryByText(/겹치지 않는다/)).not.toBeInTheDocument()
   })
 
   it('표 보기로 바꾸면 실험별 차이, 변화율, 적용 업무 수를 표로 표시한다', async () => {

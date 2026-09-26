@@ -146,6 +146,53 @@ describe('experimentEffectChartModel', () => {
     )
   })
 
+  it('넓은 폭에서는 행 이름을 막대 영역 왼쪽에, 금액을 오른쪽에 둔다', async () => {
+    // Arrange
+    const { view } = await experimentsFixture(OVERLAPPING_EXPERIMENTS)
+
+    // Act
+    const [caching] = experimentEffectChartModel(view, WIDTH).rows
+
+    // Assert
+    expect(caching?.label).toEqual({ x: 156, y: 32, anchor: 'end' })
+    expect(caching?.value).toEqual({ x: 692, y: 32, anchor: 'start' })
+  })
+
+  it('560px보다 좁으면 행 이름과 금액을 막대 위 줄에 두고, 막대 영역을 차트 폭 전체로 넓힌다', async () => {
+    // Arrange
+    const { view } = await experimentsFixture(OVERLAPPING_EXPERIMENTS)
+
+    // Act
+    const model = experimentEffectChartModel(view, 358)
+
+    // Assert
+    // 막대 영역은 양쪽 끝의 눈금 문구가 차트 밖으로 나가지 않도록 24px씩 띄운다.
+    expect(model.plot).toMatchObject({ left: 24, right: 334 })
+    const [caching, batch] = model.rows
+    expect(caching?.label).toEqual({ x: 24, y: 24, anchor: 'start' })
+    expect(caching?.value).toEqual({ x: 334, y: 24, anchor: 'end' })
+    expect(caching?.y).toBe(42)
+    expect((batch?.y ?? 0) - (caching?.y ?? 0)).toBe(52)
+    expect(model.height).toBe(model.plot.bottom + 28)
+    expect(model.ticks.map(({ value }) => value)).toEqual([0, 1000, 2000, 3000, 4000])
+  })
+
+  it('눈금 문구 사이가 64px보다 좁으면 0을 포함하는 눈금만 일정한 간격으로 남긴다', async () => {
+    // Arrange: 척도는 -$20,000~$5,000이고 눈금 6개다. 358px에서 눈금 사이는 62px이다.
+    const { view } = await experimentsFixture({
+      promptCaching: { enabled: true, workloadIds: ['chat'], readShare: '0.5', writeShare: '0.1' },
+      commitment: { enabled: true, pricingCondition: 'on_demand' },
+    })
+
+    // Act
+    const model = experimentEffectChartModel(view, 358)
+
+    // Assert
+    expect(model.ticks.map(({ value }) => value)).toEqual([-20000, -10000, 0])
+    const positions = model.ticks.map(({ position }) => position)
+    expect(Math.min(...positions.slice(1).map((x, index) => x - (positions[index] ?? 0)))).toBe(124)
+  })
+
   it('행의 세로 위치는 순서대로 같은 간격이고, 높이는 행 수에 맞춘다', async () => {
     // Arrange
     const { view } = await experimentsFixture(OVERLAPPING_EXPERIMENTS)

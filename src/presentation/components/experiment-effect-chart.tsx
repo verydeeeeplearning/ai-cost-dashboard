@@ -1,7 +1,6 @@
 'use client'
 
 import { useState } from 'react'
-import type { CostValueDto } from '@/application/dtos/common'
 import type { ExperimentsViewDto } from '@/application/dtos/experiments-view'
 import { COPY } from '@/presentation/copy'
 import {
@@ -9,8 +8,8 @@ import {
   type EffectChartModel,
   type EffectRow,
 } from '@/presentation/view-models/experiment-effect-chart'
-import { rateText, savingsOf, savingsText } from '@/presentation/view-models/experiment-text'
-import { costStatusLabel, formatMoney } from '@/presentation/view-models/format'
+import { effectText, rateText, savingsOf } from '@/presentation/view-models/experiment-text'
+import { formatMoney } from '@/presentation/view-models/format'
 import { CostValueCell } from './cost-value-cell'
 import styles from './experiment-effect-chart.module.css'
 import { useElementWidth } from './use-element-width'
@@ -76,21 +75,6 @@ function rowLabel(row: EffectRow): string {
   return row.key === 'combined' ? copy.chart.combinedRow : (copy.names[row.key] ?? row.key)
 }
 
-/** 막대 옆 금액이다. 절감은 '절감', 증가는 '증가'를 붙인다. */
-function valueText(difference: CostValueDto): string {
-  const copy = COPY.experiments.chart
-  if (difference.status !== 'calculated') {
-    return costStatusLabel(difference.status)
-  }
-  const amount = Number(difference.value.amount)
-  if (amount === 0) {
-    return copy.same
-  }
-  return amount < 0
-    ? copy.lower(formatMoney(savingsOf(difference.value)))
-    : copy.higher(formatMoney(difference.value))
-}
-
 function ChartView({
   model,
   rangeLabel,
@@ -132,7 +116,12 @@ function ChartView({
           data-reference={row.reference}
           className={styles.row}
         >
-          <text x={plot.left - 12} y={row.y + 4} textAnchor="end" className={styles.rowLabel}>
+          <text
+            x={row.label.x}
+            y={row.label.y}
+            textAnchor={row.label.anchor}
+            className={styles.rowLabel}
+          >
             {rowLabel(row)}
           </text>
           {row.bar === undefined ? null : (
@@ -144,11 +133,16 @@ function ChartView({
               rx={3}
               className={styles.bar}
             >
-              <title>{`${rowLabel(row)}: ${valueText(row.difference)}`}</title>
+              <title>{`${rowLabel(row)}: ${effectText(row.difference)}`}</title>
             </rect>
           )}
-          <text x={plot.right + 12} y={row.y + 4} className={styles.value}>
-            {valueText(row.difference)}
+          <text
+            x={row.value.x}
+            y={row.value.y}
+            textAnchor={row.value.anchor}
+            className={styles.value}
+          >
+            {effectText(row.difference)}
           </text>
         </g>
       ))}
@@ -229,8 +223,8 @@ function OverlapNote({ view }: { readonly view: ExperimentsViewDto }) {
     amount === 0
       ? copy.overlapZero
       : amount > 0
-        ? copy.overlapLower(formatMoney(overlap.value))
-        : copy.overlapHigher(savingsText(overlap))
+        ? copy.overlapMore(formatMoney(overlap.value))
+        : copy.overlapLess(formatMoney(savingsOf(overlap.value)))
   return (
     <p className={styles.overlap} data-tone={amount > 0 ? 'overlap' : 'neutral'}>
       {text}

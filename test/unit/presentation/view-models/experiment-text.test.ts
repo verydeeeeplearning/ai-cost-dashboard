@@ -6,7 +6,7 @@ import {
   missingText,
   rateText,
   savingsOf,
-  savingsText,
+  effectText,
   skipReasonText,
 } from '@/presentation/view-models/experiment-text'
 
@@ -109,9 +109,19 @@ describe('experiment-text', () => {
       }),
     ).toEqual({ amount: '1530', currency: 'KRW', original: { amount: '1.53', currency: 'USD' } })
     expect(savingsOf({ amount: '0', currency: 'USD' })).toEqual({ amount: '0', currency: 'USD' })
-    expect(savingsText({ status: 'calculated', value: { amount: '382.5', currency: 'USD' } })).toBe(
-      '-$383',
-    )
-    expect(savingsText({ status: 'unknown', reasonCode: 'X', missingFields: [] })).toBe('미산정')
+  })
+
+  it.each<[string, string]>([
+    ['-1530', '$1.53K 절감'],
+    ['945000', '$945K 증가'],
+    ['0', '변화 없음'],
+  ])('기준 대비 차이 %s는 음수 절감액 대신 %s로 표기한다', (amount, expected) => {
+    // Act & Assert
+    expect(effectText({ status: 'calculated', value: { amount, currency: 'USD' } })).toBe(expected)
+  })
+
+  it('산정하지 못한 차이는 상태를 표기한다', () => {
+    // Act & Assert
+    expect(effectText({ status: 'unknown', reasonCode: 'X', missingFields: [] })).toBe('미산정')
   })
 })

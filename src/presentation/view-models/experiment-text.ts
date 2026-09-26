@@ -30,7 +30,6 @@ export function experimentIssueText(issue: FieldIssue): string {
   return copy.errors[issue.code] ?? issue.message
 }
 
-/** 실험을 적용하지 않은 사유다. 하위 대안이 충족하지 않는 조건이 있으면 함께 표시한다. */
 /**
  * 업무를 실험 범위로 고를 수 있는지다. 원래 요청에 적용할 수 있거나, 모델 구성 실험으로 나눈 요청에 적용할 수 있으면
  * 고를 수 있다.
@@ -39,6 +38,7 @@ export function selectable(item: ExperimentApplicabilityDto): boolean {
   return item.skip === undefined || item.routedOnly === true
 }
 
+/** 실험을 적용하지 않은 사유다. 하위 대안이 충족하지 않는 조건이 있으면 함께 표시한다. */
 export function skipReasonText(skip: ExperimentSkipDto): string {
   const reason = copy.skipReasons[skip.reason] ?? skip.reason
   if (skip.violations.length === 0) {
@@ -94,9 +94,20 @@ export function savingsOf(money: MoneyDto): MoneyDto {
   }
 }
 
-/** 차이의 절감액 표기다. 산정하지 못했으면 상태를 표시한다. */
-export function savingsText(difference: CostValueDto): string {
-  return difference.status === 'calculated'
-    ? formatMoney(savingsOf(difference.value))
-    : costStatusLabel(difference.status)
+/**
+ * 기준 대비 차이의 효과 문구다. 절감은 '$1.53K 절감', 증가는 '$945K 증가'로 표기하고, 음수 절감액으로 표기하지 않는다.
+ * 산정하지 못했으면 상태를 표시한다.
+ */
+export function effectText(difference: CostValueDto): string {
+  const copy = COPY.experiments.chart
+  if (difference.status !== 'calculated') {
+    return costStatusLabel(difference.status)
+  }
+  const amount = Number(difference.value.amount)
+  if (amount === 0) {
+    return copy.same
+  }
+  return amount < 0
+    ? copy.lower(formatMoney(savingsOf(difference.value)))
+    : copy.higher(formatMoney(difference.value))
 }

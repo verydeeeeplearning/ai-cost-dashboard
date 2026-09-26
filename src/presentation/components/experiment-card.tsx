@@ -15,6 +15,7 @@ import {
   type RentalPricingCondition,
 } from '@/application/dtos/scenario-input'
 import type { OptionOverviewDto } from '@/application/dtos/scenario-overview'
+import type { FieldIssue } from '@/application/errors'
 import { COPY, PRICING_CONDITION_LABELS } from '@/presentation/copy'
 import {
   experimentIssueText,
@@ -30,7 +31,12 @@ import {
   formatPercent,
   tierLabel,
 } from '@/presentation/view-models/format'
-import { percentToRatio, ratioToPercent } from '@/presentation/view-models/percent'
+import {
+  MAX_PERCENT_TEXT_LENGTH,
+  percentPrecisionExceeded,
+  percentToRatio,
+  ratioToPercent,
+} from '@/presentation/view-models/percent'
 import styles from './experiment-card.module.css'
 import { toneOf } from './kpi-strip'
 
@@ -173,6 +179,16 @@ function CardBody({
     }
   }
 
+  // 백분율은 비율로 바꿔 검사하므로, 소수 자릿수 초과는 비율의 형식 오류로 돌아온다. 이때는 백분율 기준으로 안내한다.
+  const issueTextOf = (spec: FieldSpec, issue: FieldIssue): string => {
+    const text = drafts[spec.field] ?? ratioToPercent(valueOf(settings, spec.field))
+    return spec.type === 'percent' &&
+      issue.code === 'INVALID_DECIMAL' &&
+      percentPrecisionExceeded(text)
+      ? copy.percentPrecision
+      : experimentIssueText(issue)
+  }
+
   const control = (spec: FieldSpec, props: ControlProps): ReactNode => {
     const value = valueOf(settings, spec.field)
     switch (spec.type) {
@@ -182,7 +198,7 @@ function CardBody({
             {...props}
             className={styles.input}
             inputMode="decimal"
-            maxLength={MAX_DECIMAL_TEXT_LENGTH}
+            maxLength={MAX_PERCENT_TEXT_LENGTH}
             placeholder={copy.examples[spec.field]}
             value={drafts[spec.field] ?? ratioToPercent(value)}
             onChange={(event) => {
@@ -275,7 +291,7 @@ function CardBody({
               })}
               {issue === undefined ? null : (
                 <p id={errorId} className={styles.error}>
-                  {experimentIssueText(issue)}
+                  {issueTextOf(spec, issue)}
                 </p>
               )}
               {note === undefined ? null : (
