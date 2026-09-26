@@ -25,7 +25,7 @@ interface KpiStripProps {
 }
 
 /**
- * 요약 화면 맨 위의 핵심 지표 5개다. 필요 예산, 기준안 대비 차이, 사용자 1인당 월 비용, 요청 1건당 비용,
+ * 요약 화면 맨 위의 핵심 지표 5개다. 필요 예산, 기준안 대비 차이, 직원 1인당 월 비용, 요청 1건당 비용,
  * 예산 대비 차이를 같은 높이의 칸으로 보여준다. 미산정 지표는 0이 아니라 미산정으로 표시한다.
  */
 export function KpiStrip({ summary, rangeLabel, onShowEvidence, onEditBudget }: KpiStripProps) {

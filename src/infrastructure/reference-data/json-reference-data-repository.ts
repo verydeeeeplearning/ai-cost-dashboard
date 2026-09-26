@@ -544,8 +544,52 @@ function assumptionIssues(document: Document): FieldIssue[] {
           : []
       }),
       ...multiplierOrderIssues(range, index),
+      ...ineffectiveRangeIssues(document, range, index),
     ]),
   ]
+}
+
+/**
+ * 사용자 수 배수와 참여율 배수는 상한(기간 직원 수, 참여율 1)을 넘지 않는다. 따라서 높음 값의 배수를 적용해도
+ * 적용 묶음의 모든 업무가 이미 상한이면 높음 값이 기준 가정과 같아지므로, 이런 범위는 기준정보 오류로 거부한다.
+ */
+function ineffectiveRangeIssues(
+  document: Document,
+  range: Document['assumptionRanges'][number],
+  index: number,
+): FieldIssue[] {
+  const { high } = range
+  if (high.kind !== 'users_multiplier' && high.kind !== 'participation_multiplier') {
+    return []
+  }
+  if (Decimal.parse(high.factor).compare(Decimal.ONE) <= 0) {
+    return []
+  }
+  const sets = document.workloadSets.filter(({ id }) => range.workloadSetIds.includes(id))
+  const belowCap = sets.some((set) =>
+    set.workloads.some((workload) =>
+      set.periods.some(({ periodId, employees }) => {
+        if (high.kind === 'users_multiplier') {
+          const users = workload.users?.[periodId]
+          return (
+            users !== undefined &&
+            Decimal.parse(users.value).compare(Decimal.parse(employees.value)) < 0
+          )
+        }
+        const rate = workload.participationRates?.[periodId]
+        return rate !== undefined && Decimal.parse(rate.value).compare(Decimal.ONE) < 0
+      }),
+    ),
+  )
+  return belowCap
+    ? []
+    : [
+        issue(
+          `assumptionRanges.${index}.high.factor`,
+          'INEFFECTIVE_RANGE',
+          '높음 값의 배수를 적용해도 모든 업무가 상한에 걸려 값이 달라지지 않는다',
+        ),
+      ]
 }
 
 /** 같은 종류의 배수이면 높음 값의 배수가 낮음 값의 배수 이상이어야 한다. */

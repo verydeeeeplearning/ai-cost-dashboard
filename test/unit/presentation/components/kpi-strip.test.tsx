@@ -29,7 +29,7 @@ const strip = () => screen.getByRole('region', { name: '핵심 지표' })
 const tile = (name: string) => within(strip()).getByRole('group', { name })
 
 describe('KpiStrip', () => {
-  it('필요 예산, 기준안 대비, 사용자 1인당 월 비용, 요청 1건당 비용, 예산 대비 지표를 표시한다', async () => {
+  it('필요 예산, 기준안 대비, 직원 1인당 월 비용, 요청 1건당 비용, 예산 대비 지표를 표시한다', async () => {
     // Arrange
     const { summary } = await summaryFixture(
       syntheticScenario({ budget: { mode: 'total', currency: 'USD', total: '40000' } }),
@@ -42,7 +42,8 @@ describe('KpiStrip', () => {
     expect(within(strip()).getAllByRole('group')).toHaveLength(5)
     expect(tile('필요 예산')).toHaveTextContent('$35.5K')
     expect(tile('필요 예산')).toHaveTextContent('1년차~2년차 누적')
-    expect(tile('사용자 1인당 월 비용')).toHaveTextContent('$0.987')
+    expect(tile('직원 1인당 월 비용')).toHaveTextContent('$0.987')
+    expect(tile('직원 1인당 월 비용')).toHaveTextContent('1년차~2년차 평균, 기간 직원 수 기준')
     expect(tile('요청 1건당 비용')).toHaveTextContent('$0.00809')
     expect(tile('예산 대비')).toHaveTextContent('-$4.48K')
     expect(tile('예산 대비')).toHaveTextContent('예산 $40K보다 11.2% 낮음')
@@ -60,7 +61,7 @@ describe('KpiStrip', () => {
     await renderStrip(summary)
 
     // Assert
-    for (const name of ['필요 예산', '사용자 1인당 월 비용', '요청 1건당 비용']) {
+    for (const name of ['필요 예산', '직원 1인당 월 비용', '요청 1건당 비용']) {
       expect(tile(name)).toHaveTextContent('미산정')
       expect(tile(name)).not.toHaveTextContent('$0')
     }
@@ -82,7 +83,7 @@ describe('KpiStrip', () => {
     ['선택 조합 합계 근거 보기', 'selected'],
     ['기준안 대비 차이 근거 보기', 'difference'],
     ['기준안 합계 근거 보기', 'baseline'],
-    ['사용자 1인당 월 비용 근거 보기', 'perUser'],
+    ['직원 1인당 월 비용 근거 보기', 'perUser'],
     ['요청 1건당 비용 근거 보기', 'perRequest'],
   ])('지표의 근거 버튼을 누르면 해당 근거를 연다: %s', async (name, target) => {
     // Arrange

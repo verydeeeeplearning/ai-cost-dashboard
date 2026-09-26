@@ -173,7 +173,10 @@ function summaryPeriods(model: ScenarioModel, selected: MixEvaluation): SummaryP
   })
 }
 
-/** 전체 기간의 단위 비용과 누적 예산 대비 차이다. 사용자 수는 기간별 직원 수(사용자 규모)다. */
+/**
+ * 전체 기간의 단위 비용과 누적 예산 대비 차이다. 1인당 월 비용은 기간별 직원 수를 기준으로 한다. 같은 직원이
+ * 여러 업무를 사용할 수 있으므로 업무별 사용자 수를 더하면 사용자를 중복해서 세기 때문이다.
+ */
 function summaryKpis(model: ScenarioModel, selected: MixEvaluation): SummaryKpisDto {
   const { budget } = model.input
   const periodIds = model.periods.map(({ periodId }) => periodId)

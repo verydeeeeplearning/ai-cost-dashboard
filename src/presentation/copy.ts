@@ -141,9 +141,9 @@ export const FORMULA_LABELS: Readonly<
   },
   'unit.cost_per_user': { title: '인당 비용', formula: '비용 ÷ 사용자 수' },
   'unit.monthly_cost_per_user': {
-    title: '사용자 1인당 월 비용',
+    title: '직원 1인당 월 비용',
     formula:
-      '1인당 월 비용 = 비용 ÷ 사용자·월. 사용자·월은 기간마다 사용자 수(직원 수) × 개월 수를 더한 값이다.',
+      '직원 1인당 월 비용 = 비용 ÷ 직원·월. 직원·월은 기간마다 직원 수 × 개월 수를 더한 값이다. 같은 직원이 여러 업무를 사용할 수 있으므로 업무별 사용자 수의 합계 대신 직원 수를 기준으로 한다.',
   },
   'unit.cost_per_request': {
     title: '요청 1건당 비용',
@@ -207,7 +207,7 @@ export const EVIDENCE_INPUT_LABELS: Readonly<Record<string, string>> = {
 /** 산식마다 이름이 다른 근거 입력값이다. 없으면 EVIDENCE_INPUT_LABELS를 사용한다. */
 export const FORMULA_INPUT_LABELS: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   'unit.cost_per_user': { total: '비용' },
-  'unit.monthly_cost_per_user': { total: '비용' },
+  'unit.monthly_cost_per_user': { total: '비용', userMonths: '직원·월' },
   'unit.cost_per_request': { total: '비용' },
 }
 
@@ -221,7 +221,7 @@ export const UNIT_LABELS: Readonly<Record<string, string>> = {
   months: '개월',
   tokens: '토큰',
   'tokens/month': '토큰/월',
-  'user-months': '사용자·월',
+  'user-months': '인·월',
   requests: '건',
   'tokens/GPU-month': '토큰/GPU·월',
   'GPUs/unit': 'GPU/단위',
@@ -459,8 +459,8 @@ export const COPY = {
     requiredBudgetNote: (range: string) => `${range} 누적 전망`,
     savings: '기준안 대비',
     baselineAmount: (amount: string) => `기준안 ${amount}`,
-    perUser: '사용자 1인당 월 비용',
-    perUserNote: (range: string) => `${range} 평균, 직원 1인 기준`,
+    perUser: '직원 1인당 월 비용',
+    perUserNote: (range: string) => `${range} 평균, 기간 직원 수 기준`,
     perRequest: '요청 1건당 비용',
     perRequestNote: (range: string) => `${range} 평균`,
     budget: '예산 대비',
@@ -474,10 +474,10 @@ export const COPY = {
     differenceEvidence: '차이 근거',
     baselineEvidence: '기준안 합계 근거',
     editBudget: '예산 변경',
-    perUserButton: '사용자 1인당 월 비용 근거 보기',
+    perUserButton: '직원 1인당 월 비용 근거 보기',
     perRequestButton: '요청 1건당 비용 근거 보기',
     budgetButton: '예산 대비 차이 근거 보기',
-    perUserTitle: '사용자 1인당 월 비용 근거',
+    perUserTitle: '직원 1인당 월 비용 근거',
     perRequestTitle: '요청 1건당 비용 근거',
     budgetTitle: '예산 대비 차이 근거',
     average: (range: string) => `${range} 평균`,
@@ -628,7 +628,7 @@ export const COPY = {
     periodColumn: '기간',
     periodCostColumn: '기간 비용',
     cumulativeColumn: '누적 비용',
-    perUserColumn: '1인당 월 비용',
+    perUserColumn: '직원 1인당 월 비용',
     perRequestColumn: '요청 1건당 비용',
     budgetColumn: '예산',
     budgetVarianceColumn: '예산 대비',

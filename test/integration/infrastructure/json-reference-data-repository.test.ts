@@ -689,6 +689,37 @@ describe('parseReferenceRelease 업무 묶음', () => {
     ])
   })
 
+  it('높음 배수를 적용해도 모든 업무가 상한에 걸려 값이 달라지지 않는 민감도 범위는 오류다', () => {
+    // Act: 에이전트 코딩의 사용자 수를 직원 수와 같게 바꾸면 업무 단위 견적의 모든 업무가 직원 수 상한에 걸린다.
+    const usersIssues = issuesOf(() =>
+      parseReferenceRelease(
+        releaseWith((document) => {
+          at(document, 'workloadSets', 1, 'workloads', 7, 'users', 'annual').value = '20000'
+        }),
+      ),
+    )
+    // Act: 전사 도입 계획의 모든 참여율을 1로 바꾸면 참여율 배수의 높음 값이 참여율을 바꾸지 못한다.
+    const participationIssues = issuesOf(() =>
+      parseReferenceRelease(
+        releaseWith((document) => {
+          for (const workload of at(document, 'workloadSets', 0).workloads as JsonObject[]) {
+            for (const rate of Object.values(workload.participationRates as JsonObject)) {
+              ;(rate as JsonObject).value = '1'
+            }
+          }
+        }),
+      ),
+    )
+
+    // Assert
+    expect(usersIssues.map(({ path, code }) => [path, code])).toEqual([
+      ['assumptionRanges.4.high.factor', 'INEFFECTIVE_RANGE'],
+    ])
+    expect(participationIssues.map(({ path, code }) => [path, code])).toEqual([
+      ['assumptionRanges.3.high.factor', 'INEFFECTIVE_RANGE'],
+    ])
+  })
+
   it('요청당 토큰 범위의 업무가 적용 묶음에 없으면 오류다', () => {
     // Act
     const issues = issuesOf(() =>

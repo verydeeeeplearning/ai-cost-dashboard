@@ -137,7 +137,9 @@ describe('DecisionSummaryScreen', () => {
     )
     const periods = screen.getByRole('table', { name: '기간별 예상 비용' })
     expect(within(periods).getAllByRole('row')).toHaveLength(3)
-    expect(within(periods).getByRole('columnheader', { name: '1인당 월 비용' })).toBeInTheDocument()
+    expect(
+      within(periods).getByRole('columnheader', { name: '직원 1인당 월 비용' }),
+    ).toBeInTheDocument()
     expect(
       within(periods).getByRole('columnheader', { name: '요청 1건당 비용' }),
     ).toBeInTheDocument()
@@ -237,17 +239,18 @@ describe('DecisionSummaryScreen', () => {
     expect(onScenarioChange.mock.calls[0]?.[0]).not.toHaveProperty('budget')
   })
 
-  it('사용자 1인당 월 비용의 근거 보기에서 산식과 기간별 단위 비용을 확인한다', async () => {
+  it('직원 1인당 월 비용의 근거 보기에서 산식과 기간별 단위 비용을 확인한다', async () => {
     // Arrange
     const user = userEvent.setup()
     await renderScreen()
 
     // Act
-    await user.click(screen.getByRole('button', { name: '사용자 1인당 월 비용 근거 보기' }))
+    await user.click(screen.getByRole('button', { name: '직원 1인당 월 비용 근거 보기' }))
 
     // Assert
-    const dialog = screen.getByRole('dialog', { name: '사용자 1인당 월 비용 근거' })
-    expect(dialog).toHaveTextContent('1인당 월 비용 = 비용 ÷ 사용자·월')
+    const dialog = screen.getByRole('dialog', { name: '직원 1인당 월 비용 근거' })
+    expect(dialog).toHaveTextContent('직원 1인당 월 비용 = 비용 ÷ 직원·월')
+    expect(dialog).toHaveTextContent('직원·월')
     expect(within(dialog).getByText('1년차')).toBeInTheDocument()
     expect(within(dialog).getByText('2년차')).toBeInTheDocument()
   })
