@@ -27,6 +27,7 @@ describe('JsonModelCatalogRepository 워크북 모델 목록', () => {
     // 경로별 단가가 없다고 적지 않는다.
     expect(catalog.sourceNote).toContain('워크북은 측정일을 기록하지 않는다.')
     expect(catalog.sourceNote).toContain('NeoCloud API 단가')
+    expect(catalog.sourceNote).toContain('다른 공개 가중치 모델은 개발사 API 단가')
     expect(catalog.sourceNote).toContain('Cost Analysis!B18')
     expect(catalog.sourceNote).not.toContain('제공 경로별 단가를 기록하지 않는다')
     expect(catalog.models).toHaveLength(34)

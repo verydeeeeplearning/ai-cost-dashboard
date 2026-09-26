@@ -128,6 +128,12 @@ export interface CombinedExperimentDto extends ExperimentOutcomeDto {
 export const SOLE_WORKLOAD_ALLOCATION = 'sole_workload'
 
 /**
+ * 대안 비용 전체를 업무 금액으로 사용한 배분 근거의 산식 ID다. 토큰 비중 배분의 산식으로 계산하면 0 ÷ 0이 되므로,
+ * 배분 근거의 산식 ID를 이 값으로 바꿔 규칙을 산식 설명에서도 확인할 수 있게 한다.
+ */
+export const SOLE_WORKLOAD_ALLOCATION_FORMULA = 'shared.sole_workload_allocation'
+
+/**
  * 업무 하나가 한 기간에 대안 하나에서 사용한 금액과 계산 근거다. 근거는 업무별 직접 비용(API 토큰 비용), GPU 수, 공유
  * 비용의 요소별 금액, 공유 비용의 업무별 배분 순서다. 실험은 수요를 바꿀 수 있으므로 기준 시나리오의 수요 근거는 넣지
  * 않고, 토큰 수는 토큰 비용과 GPU 수의 근거에서 확인한다.

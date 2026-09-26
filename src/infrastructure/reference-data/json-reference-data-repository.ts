@@ -203,13 +203,19 @@ function workloadIssues(set: SetDocument, workload: WorkloadDocument, base: stri
 }
 
 /**
- * 사용자 수 기준 규칙이다. 업무는 기간별 참여율(1 이하)과 기간별 사용자 수(기간 직원 수 이하) 중 정확히 하나를
+ * 사용자 수 기준 규칙이다. 업무는 기간별 참여율(1 이하)과 기간별 사용자 수(기간 직원 수 이하) 중 하나만
  * 지정하고, 업무 묶음의 모든 기간을 입력해야 한다.
  */
 function audienceIssues(set: SetDocument, workload: WorkloadDocument, base: string): FieldIssue[] {
   const { participationRates, users } = workload
   if ((participationRates === undefined) === (users === undefined)) {
-    return [issue(base, 'USER_BASIS', '참여율과 업무별 사용자 수 중 정확히 하나를 지정해야 한다')]
+    return [
+      issue(
+        base,
+        'USER_BASIS',
+        '참여율과 업무별 사용자 수 중 하나를 지정해야 하고, 둘을 함께 지정할 수 없다',
+      ),
+    ]
   }
   const [field, values] =
     users === undefined
@@ -415,13 +421,19 @@ function seatPriceIssues(option: SeatOptionDocument, base: string): FieldIssue[]
   ]
 }
 
-/** 단가는 GPU 단가와 단위 단가 중 정확히 하나로 지정하고, 0원 단가에는 근거가 있어야 한다. */
+/** 단가는 GPU 단가와 단위 단가 중 하나만 지정하고, 0원 단가에는 근거가 있어야 한다. */
 function priceIssues(price: PriceDocument, path: string): FieldIssue[] {
   const values = [price.pricePerGpu, price.pricePerUnit].filter(
     (value): value is string => value !== undefined,
   )
   if (values.length !== 1) {
-    return [issue(path, 'PRICE_BASIS', 'GPU 단가와 단위 단가 중 정확히 하나를 지정해야 한다')]
+    return [
+      issue(
+        path,
+        'PRICE_BASIS',
+        'GPU 단가와 단위 단가 중 하나를 지정해야 하고, 둘을 함께 지정할 수 없다',
+      ),
+    ]
   }
   return values.some(isZero) && price.sourceRef === undefined ? [zeroPriceIssue(path)] : []
 }

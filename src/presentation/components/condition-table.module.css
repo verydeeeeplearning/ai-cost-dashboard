@@ -143,6 +143,12 @@
   min-width: 58px;
 }
 
+/* 짧은 값을 입력하는 칸은 최소 너비와 좌우 여백을 줄여, 1440px 화면에서도 월 토큰 수요 열까지 표시한다. */
+.table input.input[data-size='compact'] {
+  min-width: 44px;
+  padding-inline: 4px;
+}
+
 .table th,
 .table td {
   text-align: left;

@@ -105,6 +105,34 @@ describe('parseReferenceRelease', () => {
     }
   })
 
+  it('사용자 수 기준이나 GPU 단가 기준이 없으면 거부하고, 오류 문구에 금지 표현을 쓰지 않는다', () => {
+    // Arrange: 기준정보 검사 문구는 계산하지 못한 화면의 항목 목록에 표시된다.
+    const withoutAudience = releaseWith((document) =>
+      Reflect.deleteProperty(at(document, 'workloadSets', 0, 'workloads', 0), 'participationRates'),
+    )
+    const withoutGpuPrice = releaseWith((document) => {
+      const options = at(document, 'deploymentOptions') as unknown as JsonObject[]
+      const index = options.findIndex(({ id }) => id === 'neocloud-a100')
+      Reflect.deleteProperty(
+        at(document, 'deploymentOptions', index, 'acquisition', 'prices', 0),
+        'pricePerGpu',
+      )
+    })
+
+    // Act
+    const issues = [
+      ...issuesOf(() => parseReferenceRelease(withoutAudience)),
+      ...issuesOf(() => parseReferenceRelease(withoutGpuPrice)),
+    ]
+
+    // Assert
+    const basisIssues = issues.filter(({ code }) => code === 'USER_BASIS' || code === 'PRICE_BASIS')
+    expect(basisIssues.map(({ code }) => code)).toEqual(['USER_BASIS', 'PRICE_BASIS'])
+    for (const expression of FORBIDDEN_EXPRESSIONS) {
+      expect(basisIssues.map(({ message }) => message).join(' ')).not.toContain(expression)
+    }
+  })
+
   it('필수 필드가 없으면 필드 경로를 포함한 오류다', () => {
     // Act
     const issues = issuesOf(() =>

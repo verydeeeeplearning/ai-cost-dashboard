@@ -232,6 +232,28 @@ describe('ReportView', () => {
     expect(first).toHaveTextContent('-$240')
   })
 
+  it('부호가 있는 금액은 부호(-, +)와 통화 기호, 숫자를 한 요소로 묶어, 부호 뒤에서 줄을 바꾸지 않게 한다', async () => {
+    // Act: 예산 대비 차이는 비용에서 예산을 뺀 값이다. 1년차는 비용이 예산보다 작고(음수), 2년차는 크다(양수).
+    await renderReport(
+      syntheticScenario({
+        budget: { mode: 'periods', currency: 'USD', periods: { Y1: '15000', Y2: '1' } },
+      }),
+    )
+
+    // Assert: 예산 대비 차이는 행의 마지막 칸이다.
+    const periods = screen.getByRole('table', { name: '기간별 비용' })
+    const variances = within(periods)
+      .getAllByRole('row')
+      .slice(1)
+      .map((row) => row.lastElementChild)
+    expect(variances.map((cell) => cell?.textContent?.charAt(0))).toEqual(['-', '+'])
+    for (const cell of variances) {
+      expect(cell?.children).toHaveLength(1)
+      expect(cell?.firstElementChild?.tagName).toBe('SPAN')
+      expect(cell?.firstElementChild?.textContent).toBe(cell?.textContent)
+    }
+  })
+
   it('결론을 표시하지 않는 질문은 결론을 표시하지 않는 사유를 이름을 표시한 목록으로 표시한다', async () => {
     // Act
     await renderReport(

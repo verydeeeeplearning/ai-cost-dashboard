@@ -119,6 +119,59 @@ describe('createGpuOption', () => {
     expect(Object.isFrozen(option.bundledComponents)).toBe(true)
   })
 
+  it('처리량 환산 기록의 환산 전 곡선도 변경할 수 없게 하고, 곡선 규칙을 확인한다', () => {
+    // Arrange
+    const withBaseCurve = (points: readonly (readonly [string, string])[]) =>
+      gpuOptionProps({
+        capacity: {
+          headroomFactor: d('1'),
+          gpusPerUnit: d('1'),
+          throughput: {
+            tokensPerGpuPerMonth: d('1200000000'),
+            source: 'estimated',
+            scaling: {
+              baseTokensPerGpuPerMonth: d('1000000000'),
+              baseCurve: {
+                points: points.map(([interactivity, throughput]) => ({
+                  interactivity: d(interactivity),
+                  throughput: d(throughput),
+                })),
+              },
+              baseUtilization: d('0.75'),
+              targetUtilization: d('0.9'),
+            },
+          },
+        },
+      })
+
+    // Act
+    const option = createGpuOption(
+      withBaseCurve([
+        ['60', '400000000'],
+        ['20', '1000000000'],
+      ]),
+    )
+
+    // Assert: 측정점은 응답 속도가 낮은 순서로 정렬한다.
+    const baseCurve = option.capacity.throughput?.scaling?.baseCurve
+    expect(baseCurve?.points.map(({ interactivity }) => interactivity.toString())).toEqual([
+      '20',
+      '60',
+    ])
+    expect(Object.isFrozen(option.capacity.throughput?.scaling)).toBe(true)
+    expect(Object.isFrozen(baseCurve?.points)).toBe(true)
+    expectInvalidField(
+      () =>
+        createGpuOption(
+          withBaseCurve([
+            ['20', '1000000000'],
+            ['20', '400000000'],
+          ]),
+        ),
+      'throughputCurve',
+    )
+  })
+
   it('처리량 근거가 없는 대안을 허용한다', () => {
     // Arrange
     const capacity = { headroomFactor: d('1.2'), gpusPerUnit: d('8') }

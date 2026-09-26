@@ -283,6 +283,29 @@ describe('ConditionTable', () => {
     // Assert
     expect(screen.getByRole('row', { name: /업무 chat/ })).toHaveTextContent('200M')
   })
+
+  it('짧은 값을 입력하는 칸만 좁은 입력 칸으로 표시하고, 토큰 수 입력 칸은 기본 폭을 유지한다', async () => {
+    // Act
+    await renderTable()
+
+    // Assert
+    const sizeOf = (label: string) =>
+      screen.getByLabelText(label, { exact: true }).getAttribute('data-size')
+    expect(
+      [
+        '업무 chat 1년차 참여율(%)',
+        '업무 chat 2년차 참여율(%)',
+        '업무 chat 1인당 일 요청 수',
+        '업무 chat 배수',
+        '업무 chat 월 근무일',
+        '업무 chat 응답 출력 토큰',
+        '업무 chat 응답 완료 시간(초)',
+      ].map(sizeOf),
+    ).toEqual(Array(7).fill('compact'))
+    expect(
+      ['업무 chat 요청당 입력 토큰', '업무 chat 요청당 출력 토큰', '1년차 직원 수'].map(sizeOf),
+    ).toEqual([null, null, null])
+  })
 })
 
 describe('ConditionTable 응답 속도 목표', () => {
@@ -433,6 +456,7 @@ describe('ConditionTable 업무별 사용자 수', () => {
     expect(screen.getByRole('columnheader', { name: '사용자 수(명)' })).toBeInTheDocument()
     expect(screen.queryByRole('columnheader', { name: '참여율(%)' })).toBeNull()
     expect(usersInput()).toHaveValue('400')
+    expect(usersInput()).not.toHaveAttribute('data-size')
     expect(screen.queryByLabelText(/참여율/)).toBeNull()
     expect(screen.getByLabelText('연간 직원 수')).toHaveValue('500')
   })

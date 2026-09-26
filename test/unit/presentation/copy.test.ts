@@ -6,7 +6,10 @@ import {
   ELIGIBILITY_VIOLATION_CODES,
 } from '@/domain/shared/reason-codes'
 import type { EvidenceDto } from '@/application/dtos/common'
-import { SOLE_WORKLOAD_ALLOCATION } from '@/application/dtos/experiments-view'
+import {
+  SOLE_WORKLOAD_ALLOCATION,
+  SOLE_WORKLOAD_ALLOCATION_FORMULA,
+} from '@/application/dtos/experiments-view'
 import * as copy from '@/presentation/copy'
 import { violationText } from '@/presentation/view-models/format'
 import { releaseWithSeatOption, syntheticScenario } from '../../support/application'
@@ -51,8 +54,12 @@ describe('화면 문구', () => {
     }
   })
 
-  it('비용 절감 실험이 근거에 기록하는 배분 기준 값에 화면 이름이 있다', () => {
+  it('비용 절감 실험이 근거에 기록하는 배분 기준 값과 산식에 화면 이름이 있다', () => {
     expect(copy.ASSUMPTION_VALUE_LABELS[SOLE_WORKLOAD_ALLOCATION]).toBeTruthy()
+    expect(copy.FORMULA_LABELS[SOLE_WORKLOAD_ALLOCATION_FORMULA]?.title).toBe('공유 비용 배분')
+    expect(copy.FORMULA_LABELS[SOLE_WORKLOAD_ALLOCATION_FORMULA]?.formula).toContain(
+      '대안 비용 전체',
+    )
   })
 
   it('결론 사유 코드와 조건 위반 코드에 모두 화면 문구가 있다', () => {

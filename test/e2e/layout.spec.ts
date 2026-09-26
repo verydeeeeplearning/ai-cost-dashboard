@@ -198,6 +198,40 @@ test.describe('조합 화면 배치', () => {
     expect(layout.models.filter((model) => model.clipped)).toEqual([])
     expect(layout.totalBottom).toBeLessThanOrEqual(1080)
   })
+
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 1536, height: 864 },
+    { width: 1920, height: 1080 },
+    { width: 2560, height: 1440 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 조건 표는 가로로 넘치지 않아 월 토큰 수요 열이 모두 보이고, 입력 칸의 값은 잘리지 않는다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/mix')
+      const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
+      await expect(table).toBeVisible()
+
+      const layout = await table.evaluate((node) => {
+        const wrap = node.parentElement as HTMLElement
+        const inputs = Array.from(node.querySelectorAll('input')).filter(
+          (input) => input.value !== '',
+        )
+        return {
+          overflow: wrap.scrollWidth - wrap.clientWidth,
+          clipped: inputs
+            .filter((input) => input.scrollWidth > input.clientWidth)
+            .map((input) => input.getAttribute('aria-label') ?? input.id),
+          inputs: inputs.length,
+        }
+      })
+
+      expect(layout.overflow).toBeLessThanOrEqual(1)
+      expect(layout.inputs).toBeGreaterThan(0)
+      expect(layout.clipped).toEqual([])
+    })
+  }
 })
 
 test.describe('문맥 막대 배치', () => {
@@ -974,6 +1008,47 @@ test.describe('모델·가격 목록 화면 배치', () => {
     expect(pricesBox?.width ?? Number.NaN).toBeLessThanOrEqual((detailBox?.width ?? 0) / 2)
   })
 
+  for (const viewport of [
+    { width: 2880, height: 1620 },
+    { width: 3840, height: 2160 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서도 모델 상세는 두 열로만 나누어, 채널별 단가와 공통 지표가 상세의 안쪽 폭을 절반씩 사용한다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/catalog')
+      await page
+        .getByRole('table', { name: '모델 목록' })
+        .getByRole('button', { name: 'Nemotron 3 Ultra' })
+        .click()
+      const detail = page.getByRole('region', { name: 'Nemotron 3 Ultra' })
+      await expect(detail).toHaveCSS('position', 'sticky')
+
+      const [inner, pricesBox, metricsBox] = await Promise.all([
+        detail.evaluate((node) => {
+          const style = getComputedStyle(node)
+          const paddingLeft = Number.parseFloat(style.paddingLeft)
+          return {
+            tracks: style.gridTemplateColumns.split(' ').length,
+            left: node.getBoundingClientRect().left + node.clientLeft + paddingLeft,
+            width: node.clientWidth - paddingLeft - Number.parseFloat(style.paddingRight),
+          }
+        }),
+        detail.getByRole('table', { name: '채널별 단가 비교' }).boundingBox(),
+        detail.getByRole('table', { name: '공통 지표' }).boundingBox(),
+      ])
+
+      // 열이 2개이므로 채널별 단가 표는 안쪽 폭의 절반(열 간격 24px 제외)을 사용하고, 두 번째 열인 공통 지표 표는
+      // 안쪽의 오른쪽 끝까지 사용한다.
+      expect(inner.tracks).toBe(2)
+      expect(Math.abs((pricesBox?.x ?? Number.NaN) - inner.left)).toBeLessThanOrEqual(1)
+      expect(pricesBox?.width ?? Number.NaN).toBeGreaterThanOrEqual((inner.width - 24) / 2 - 1)
+      expect(
+        (metricsBox?.x ?? Number.NaN) + (metricsBox?.width ?? Number.NaN),
+      ).toBeGreaterThanOrEqual(inner.left + inner.width - 1)
+    })
+  }
+
   test('390×844에서 모델 목록, 모델 상세, 연결하지 않은 이름의 순서로 두고, 목록 표는 표 영역 안에서만 가로로 스크롤한다', async ({
     page,
   }) => {
@@ -1393,6 +1468,26 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
     await list.focus()
     await page.keyboard.press('ArrowRight')
     await expect.poll(() => list.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0)
+  })
+
+  test('1366×768 /mix: 입력 칸 오른쪽에 계산 열이 있는 조건 표는 입력 칸으로 초점을 옮겨도 계산 열이 보이지 않으므로, 초점을 받아 방향키로 끝까지 스크롤한다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1366, height: 768 })
+    await page.goto('/mix')
+    const region = page.getByRole('region', { name: '업무 조건과 수요 가정 표' })
+    await expect(region).toHaveAttribute('tabindex', '0')
+
+    await region.focus()
+    // 방향키 1번에 약 40px 스크롤하므로, 넘치는 폭(약 155px)을 모두 지나도록 여러 번 누른다.
+    for (let press = 0; press < 6; press += 1) {
+      await page.keyboard.press('ArrowRight')
+    }
+
+    // 오른쪽 끝의 월 토큰 수요 열까지 보이도록 최대 위치까지 스크롤한다.
+    await expect
+      .poll(() => region.evaluate((node) => node.scrollWidth - node.clientWidth - node.scrollLeft))
+      .toBeLessThanOrEqual(1)
   })
 
   test('390×844 /report, /experiments: 행마다 첫 열에만 근거 보기 버튼이 있는 표는 넘치면 초점을 받아 방향키로 스크롤한다', async ({

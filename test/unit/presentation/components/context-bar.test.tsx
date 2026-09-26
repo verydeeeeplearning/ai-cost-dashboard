@@ -521,6 +521,39 @@ describe('ContextBar 견적 방식', () => {
     await waitFor(() => expect(onScenarioChange).toHaveBeenCalledWith(taskScenario()))
     expect(status()).toBeEmptyDOMElement()
   })
+
+  it('전환 실패 뒤 다른 작업의 알림을 표시했으면, 다시 전환해도 그 알림은 지우지 않는다', async () => {
+    // Arrange: 전환에 실패한 뒤 CSV 내보내기에도 실패해, 작업 알림이 CSV 실패 알림으로 바뀐다.
+    const onScenarioChange = vi.fn()
+    const switchWorkloadSet = vi
+      .fn<() => Promise<Result<ScenarioInput>>>()
+      .mockResolvedValueOnce(
+        failure(new ApplicationError('WORKLOAD_SET_NOT_FOUND', '업무 묶음이 없다.')),
+      )
+      .mockResolvedValueOnce(success(taskScenario()))
+    renderBar(ready(), {
+      services: {
+        ...services(twoSetRepository()),
+        switchWorkloadSet,
+        exportCsv: async () => failure(new ApplicationError('INVALID_SCENARIO', '입력 오류')),
+      },
+      onScenarioChange,
+    })
+    const status = () => screen.getByRole('status', { name: '작업 상태' })
+    await userEvent.selectOptions(await selector(), 'synthetic-tasks')
+    await waitFor(() => expect(status()).toHaveTextContent('견적 방식을 바꾸지 못했다'))
+    await userEvent.click(screen.getByRole('button', { name: 'CSV 내보내기' }))
+    await waitFor(() =>
+      expect(status()).toHaveTextContent('CSV 파일을 만들 수 없다(INVALID_SCENARIO).'),
+    )
+
+    // Act
+    await userEvent.selectOptions(await selector(), 'synthetic-tasks')
+
+    // Assert: 다시 전환하면서 지우는 알림은 이전 전환 실패 알림뿐이다.
+    await waitFor(() => expect(onScenarioChange).toHaveBeenCalledWith(taskScenario()))
+    expect(status()).toHaveTextContent('CSV 파일을 만들 수 없다(INVALID_SCENARIO).')
+  })
 })
 
 describe('ContextBar 표시 통화', () => {

@@ -767,12 +767,19 @@ describe('GPU 운영 조건 실험', () => {
     })
     const unsourcedHeadroom = capacityAfter({ kind: 'gpu_operations', headroomFactor: d('1.5') })
 
-    // Assert: 환산한 처리량 1,200,000,000은 원본 값이 아니므로 원본 위치가 없다.
+    // Assert: 환산한 처리량 1,200,000,000은 원본 값이 아니므로 원본 위치가 없다. 응답 속도 목표가 있는 업무의
+    // 환산 전 처리량을 근거에 기록할 수 있도록 환산 전 곡선도 기록한다.
     expect(scaled?.throughput?.tokensPerGpuPerMonth).toEqual(d('1200000000'))
     expect(scaled?.throughput?.sourceRef).toBeUndefined()
     expect(scaled?.throughput?.scaling).toEqual({
       baseTokensPerGpuPerMonth: d('1000000000'),
       baseSourceRef: 'Sheet!T1',
+      baseCurve: {
+        points: [
+          { interactivity: d('20'), throughput: d('1000000000') },
+          { interactivity: d('60'), throughput: d('400000000') },
+        ],
+      },
       baseUtilization: d('0.75'),
       baseUtilizationSourceRef: 'Sheet!U1',
       targetUtilization: d('0.9'),

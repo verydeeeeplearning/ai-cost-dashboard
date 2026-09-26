@@ -735,8 +735,8 @@ function operatedCapacity(capacity: GpuCapacity, experiment: GpuOperationsExperi
 
 /**
  * 처리량을 목표 가동률 ÷ 기준 가동률의 비율로 바꾼다. 가정으로 바꾼 처리량이므로 측정값이어도 추정값으로 표시한다.
- * 환산한 처리량은 원본 값이 아니므로 원본 위치를 지우고, 환산 전 처리량과 두 가동률을 원본 위치와 함께 기록한다.
- * 목표 가동률이 기준 가동률과 같으면 처리량을 바꾸지 않는다.
+ * 환산한 처리량은 원본 값이 아니므로 원본 위치를 지우고, 환산 전 처리량과 곡선, 두 가동률을 원본 위치와 함께
+ * 기록한다. 목표 가동률이 기준 가동률과 같으면 처리량을 바꾸지 않는다.
  */
 function scaledThroughput(
   throughput: GpuThroughput,
@@ -754,6 +754,7 @@ function scaledThroughput(
     scaling: {
       baseTokensPerGpuPerMonth: throughput.tokensPerGpuPerMonth,
       ...(sourceRef === undefined ? {} : { baseSourceRef: sourceRef }),
+      ...(curve === undefined ? {} : { baseCurve: curve }),
       baseUtilization: utilization.base,
       ...(utilization.baseSourceRef === undefined
         ? {}

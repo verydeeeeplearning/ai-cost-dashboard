@@ -34,17 +34,21 @@ const load = (key: string, monthlyTokens: string, responseTarget?: ResponseTarge
 const within10Seconds = (outputTokens: string): ResponseTarget =>
   createResponseTarget({ outputTokens: d(outputTokens), completionSeconds: d('10') })
 
+/** 측정점(응답 속도, GPU당 월 처리량)으로 만든 곡선이다. */
+const curveOf = (points: readonly (readonly [string, string])[]) =>
+  createThroughputCurve(
+    points.map(([interactivity, throughput]) => ({
+      interactivity: d(interactivity),
+      throughput: d(throughput),
+    })),
+  )
+
 /** 측정점(응답 속도, GPU당 월 처리량)으로 만든 처리량이다. 목표가 없는 업무는 flat 처리량을 사용한다. */
 const measured = (points: readonly (readonly [string, string])[], flat: string): GpuThroughput => ({
   tokensPerGpuPerMonth: d(flat),
   source: 'measured',
   sourceRef: 'InferenceX',
-  curve: createThroughputCurve(
-    points.map(([interactivity, throughput]) => ({
-      interactivity: d(interactivity),
-      throughput: d(throughput),
-    })),
-  ),
+  curve: curveOf(points),
 })
 
 describe('sizeGpus', () => {
@@ -349,33 +353,105 @@ describe('sizeGpus · 응답 속도 목표', () => {
     })
   })
 
-  it('곡선으로 산정해도 가동률로 환산한 처리량은 원본 위치 없이 기록하고 환산 과정을 근거에 기록한다', () => {
-    // Arrange
-    const curve = curveCapacity().throughput?.curve
-    const throughput: GpuThroughput = {
-      tokensPerGpuPerMonth: d('3600000000'),
-      source: 'estimated',
-      ...(curve === undefined ? {} : { curve }),
-      scaling: SCALING,
-    }
+  /**
+   * 기준 가동률 75%에서 잰 곡선(응답 속도 10에서 2.5B, 50에서 0.75B, 기본 처리량 2.5B)을 목표 가동률 90%로 환산한
+   * 처리량이다. 환산한 곡선은 10에서 3.0B, 50에서 0.9B이고, 환산한 기본 처리량은 3.0B다.
+   */
+  const scaledCurve = (): GpuThroughput => ({
+    tokensPerGpuPerMonth: d('3000000000'),
+    source: 'estimated',
+    curve: curveOf([
+      ['10', '3000000000'],
+      ['50', '900000000'],
+    ]),
+    scaling: {
+      ...SCALING,
+      baseTokensPerGpuPerMonth: d('2500000000'),
+      baseSourceRef: 'InferenceX',
+      baseCurve: curveOf([
+        ['10', '2500000000'],
+        ['50', '750000000'],
+      ]),
+    },
+  })
 
-    // Act
+  it('가동률로 환산한 곡선으로 산정하면 업무마다 적용한 처리량의 환산 전 값을 원본 위치와 함께 기록한다', () => {
+    // Act: chat의 목표 30은 10과 50의 중간이므로 환산 전 처리량은 2.5B와 0.75B의 중간인 1.625B이고,
+    // 환산한 처리량은 1.625B × 90% ÷ 75% = 1.95B다. 목표가 없는 batch는 환산 전 2.5B, 환산한 3.0B다.
     const sizing = sizeGpus({
-      loads: [load('chat', '10000000000', within10Seconds('300'))],
+      loads: [load('chat', '3900000000', within10Seconds('300')), load('batch', '6000000000')],
       capacity: capacity({
         headroomFactor: d('1'),
         gpusPerUnitSourceRef: 'Infra TCO!X51',
-        throughput,
+        throughput: scaledCurve(),
       }),
     })
 
+    // Assert: chat은 3.9B ÷ 1.95B = 2개, batch는 6B ÷ 3.0B = 2개다.
+    expect(sizing.status === 'calculated' && sizing.requiredGpus.toString()).toBe('4')
+    expect(
+      sizing.evidence.inputs.map(({ name, value, sourceRef }) => [name, value, sourceRef]),
+    ).toEqual([
+      ['monthlyTokens:chat', '3900000000', undefined],
+      ['responseSpeed:chat', '30', undefined],
+      ['throughputPerGpu:chat', '1950000000', undefined],
+      ['baseThroughputPerGpu:chat', '1625000000', 'InferenceX'],
+      ['monthlyTokens:batch', '6000000000', undefined],
+      ['throughputPerGpu:batch', '3000000000', undefined],
+      ['baseThroughputPerGpu:batch', '2500000000', 'InferenceX'],
+      ['baseUtilization', '0.75', 'Infra TCO!AD49'],
+      ['targetUtilization', '0.9', 'user-input'],
+      ['headroomFactor', '1', undefined],
+      ['gpusPerUnit', '1', 'Infra TCO!X51'],
+    ])
+  })
+
+  it('가동률로 환산한 곡선의 근거는 업무마다 환산 전 처리량 × 목표 가동률 ÷ 기준 가동률이 적용한 처리량과 같다', () => {
+    // Act
+    const sizing = sizeGpus({
+      loads: [
+        load('slow', '1000000000', within10Seconds('100')),
+        load('mid', '1000000000', within10Seconds('420')),
+        load('fast', '1000000000', within10Seconds('500')),
+        load('batch', '1000000000'),
+      ],
+      capacity: capacity({ headroomFactor: d('1'), throughput: scaledCurve() }),
+    })
+
     // Assert
-    const inputs = sizing.evidence.inputs.map(({ name, sourceRef }) => [name, sourceRef])
-    expect(inputs).toContainEqual(['throughputPerGpu:chat', undefined])
-    expect(inputs).toContainEqual(['gpusPerUnit', 'Infra TCO!X51'])
-    expect(inputs).toContainEqual(['baseThroughputPerGpu', 'Infra TCO!AD49'])
-    expect(inputs).toContainEqual(['baseUtilization', 'Infra TCO!AD49'])
-    expect(inputs).toContainEqual(['targetUtilization', 'user-input'])
+    const valueOf = (name: string) =>
+      sizing.evidence.inputs.find((input) => input.name === name)?.value
+    for (const key of ['slow', 'mid', 'fast', 'batch']) {
+      const base = valueOf(`baseThroughputPerGpu:${key}`)
+      expect(base, key).toBeTypeOf('string')
+      expect(d(String(base)).times(d('0.9')).dividedBy(d('0.75')).toString(), key).toBe(
+        valueOf(`throughputPerGpu:${key}`),
+      )
+    }
+  })
+
+  it('목표 응답 속도가 측정 범위 밖이거나 환산 전 곡선이 없으면 환산 전 처리량을 값 없이 기록한다', () => {
+    // Arrange: 환산 전 곡선이 없는 환산 기록이다. 환산 전 기본 처리량은 기록되어 있다.
+    const withoutBaseCurve: GpuThroughput = { ...scaledCurve(), scaling: SCALING }
+
+    // Act
+    const outOfRange = sizeGpus({
+      loads: [load('chat', '1000000000', within10Seconds('600'))],
+      capacity: capacity({ throughput: scaledCurve() }),
+    })
+    const unrecorded = sizeGpus({
+      loads: [load('chat', '1000000000', within10Seconds('300')), load('batch', '1000000000')],
+      capacity: capacity({ throughput: withoutBaseCurve }),
+    })
+
+    // Assert
+    const valueOf = (sizing: ReturnType<typeof sizeGpus>, name: string) =>
+      sizing.evidence.inputs.find((input) => input.name === name)?.value
+    expect(outOfRange.status).toBe('unknown')
+    expect(valueOf(outOfRange, 'throughputPerGpu:chat')).toBeNull()
+    expect(valueOf(outOfRange, 'baseThroughputPerGpu:chat')).toBeNull()
+    expect(valueOf(unrecorded, 'baseThroughputPerGpu:chat')).toBeNull()
+    expect(valueOf(unrecorded, 'baseThroughputPerGpu:batch')).toBe('2000000000')
   })
 
   it('곡선이 있어도 응답 속도 목표가 없으면 기본 처리량으로 산정한다', () => {

@@ -133,6 +133,11 @@ export const FORMULA_LABELS: Readonly<
     formula:
       '대안의 공유 비용을 업무별 월 토큰 비중으로 나눈 값이다. 배분 합계는 배분 전 총액과 같다.',
   },
+  'shared.sole_workload_allocation': {
+    title: '공유 비용 배분',
+    formula:
+      '토큰이 없는 업무가 대안을 선택한 유일한 업무이므로, 토큰 비중으로 나누지 않고 대안 비용 전체를 그 업무 금액으로 사용한다.',
+  },
   'shared.user_share_allocation': {
     title: '좌석 비용 배분',
     formula:

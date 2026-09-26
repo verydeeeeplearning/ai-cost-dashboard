@@ -1,6 +1,7 @@
 import type { EvidenceDto } from '@/application/dtos/common'
 import {
   SOLE_WORKLOAD_ALLOCATION,
+  SOLE_WORKLOAD_ALLOCATION_FORMULA,
   type CombinedExperimentDto,
   type ExperimentImpactDto,
   type ExperimentOutcomeDto,
@@ -49,7 +50,7 @@ import {
   type SkipDetail,
 } from '@/domain/services/experiment'
 import type { MixInput, MixPeriodResult, MixResult, MixWorkloadCost } from '@/domain/services/mix'
-import { ASSUMPTION_CODES } from '@/domain/services/formula-ids'
+import { ASSUMPTION_CODES, FORMULA_IDS } from '@/domain/services/formula-ids'
 import { EXPERIMENT_IMPACT_CODES, REASON_CODES } from '@/domain/shared/reason-codes'
 import { sumCosts, unknownCost, type CostValue } from '@/domain/value-objects/cost-value'
 import type { Decimal } from '@/domain/value-objects/decimal'
@@ -223,7 +224,7 @@ function workloadTotal(result: MixResult, workloadIds: readonly string[]): CostV
 
 /**
  * 업무 하나의 기간별 금액과 근거다. 원래 요청(workloadId)과 모델 구성 실험으로 나눈 요청(routedIds)의 금액을 기간
- * 순서대로 나열하며, 금액은 업무 누적 금액과 같은 배분 규칙(attributedCost)을 사용한다.
+ * 순서대로 나열하며, 금액은 업무 누적 금액과 같은 배분 규칙(attributionOf)을 사용한다.
  */
 function workloadPeriods(
   result: MixResult,
@@ -276,15 +277,21 @@ function attributionOf(period: MixPeriodResult, entry: MixWorkloadCost): Attribu
     : { cost: unknownCost(REASON_CODES.zeroAllocationWeight, []), wholeOption: false }
 }
 
-/** 대안 비용 전체를 업무 금액으로 사용했으면 배분 근거의 배분 기준을 그 규칙으로 바꾼다. */
+/**
+ * 대안 비용 전체를 업무 금액으로 사용했으면 공유 비용 배분 근거의 산식 ID와 배분 기준을 그 규칙으로 바꾼다. 배분
+ * 기준이 아닌 가정과 다른 근거는 바꾸지 않는다.
+ */
 function soleWorkloadBasis(evidence: EvidenceDto): EvidenceDto {
+  if (evidence.formulaId !== FORMULA_IDS.sharedAllocation) {
+    return evidence
+  }
   return {
     ...evidence,
-    assumptions: evidence.assumptions.map((assumption) =>
-      assumption.code === ASSUMPTION_CODES.allocationBasis
-        ? { ...assumption, value: SOLE_WORKLOAD_ALLOCATION }
-        : assumption,
-    ),
+    formulaId: SOLE_WORKLOAD_ALLOCATION_FORMULA,
+    assumptions: [
+      ...evidence.assumptions.filter(({ code }) => code !== ASSUMPTION_CODES.allocationBasis),
+      { code: ASSUMPTION_CODES.allocationBasis, value: SOLE_WORKLOAD_ALLOCATION },
+    ],
   }
 }
 

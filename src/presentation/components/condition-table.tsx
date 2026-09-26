@@ -54,6 +54,18 @@ interface FieldOptions {
 /** 응답 속도 목표의 입력 항목이다. 출력 토큰 수, 완료 시간 순서로 표시한다. */
 const RESPONSE_TARGET_FIELDS = ['outputTokens', 'completionSeconds'] as const
 
+/**
+ * 짧은 값을 입력하는 수요 가정 항목이다. 이 항목과 참여율, 응답 속도 목표의 입력 칸은 좁은 입력 칸(`data-size`가
+ * 'compact')으로 표시해, 1440px 화면에서도 조건 표가 가로로 넘치지 않고 월 토큰 수요 열까지 보이게 한다. 반면 토큰 수와
+ * 사용자 수는 자릿수가 많으므로 기본 폭을 유지한다.
+ */
+const COMPACT_DEMAND_FIELDS: ReadonlySet<DemandProfileField> = new Set([
+  'requestsPerUserPerDay',
+  'multiplier',
+  'workingDaysPerMonth',
+])
+const COMPACT = 'compact'
+
 /** 선택 상자의 값을 허용 값 목록에서 찾는다. 선택 상자는 목록에 있는 값만 만든다. */
 function allowed<T extends string>(values: readonly T[], value: string): T | undefined {
   return values.find((item) => item === value)
@@ -213,6 +225,7 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
         <input
           {...props}
           className={styles.input}
+          data-size={COMPACT_DEMAND_FIELDS.has(key) ? COMPACT : undefined}
           data-user-input={userInput}
           inputMode="decimal"
           maxLength={MAX_DECIMAL_TEXT_LENGTH}
@@ -275,6 +288,7 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
         <input
           {...props}
           className={styles.input}
+          data-size={COMPACT}
           inputMode="decimal"
           maxLength={MAX_DECIMAL_TEXT_LENGTH}
           value={entry.responseTarget?.[key] ?? ''}
@@ -387,6 +401,7 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
                     <input
                       {...props}
                       className={styles.input}
+                      data-size={COMPACT}
                       inputMode="decimal"
                       maxLength={MAX_DECIMAL_TEXT_LENGTH}
                       value={percentDrafts[path] ?? ratioToPercent(ratio)}

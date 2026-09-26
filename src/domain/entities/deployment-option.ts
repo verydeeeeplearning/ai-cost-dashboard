@@ -92,6 +92,8 @@ export type ThroughputSource = (typeof THROUGHPUT_SOURCES)[number]
 export interface ThroughputScaling {
   readonly baseTokensPerGpuPerMonth: Decimal
   readonly baseSourceRef?: string
+  /** 환산 전 처리량 곡선이다. 응답 속도 목표가 있는 업무의 환산 전 처리량을 근거에 기록할 때 사용한다. */
+  readonly baseCurve?: ThroughputCurve
   readonly baseUtilization: Decimal
   readonly baseUtilizationSourceRef?: string
   readonly targetUtilization: Decimal
@@ -352,7 +354,15 @@ function freezeThroughput(throughput: GpuThroughput): GpuThroughput {
   return Object.freeze({
     ...throughput,
     ...(curve === undefined ? {} : { curve: createThroughputCurve(curve.points) }),
-    ...(scaling === undefined ? {} : { scaling: Object.freeze({ ...scaling }) }),
+    ...(scaling === undefined ? {} : { scaling: freezeScaling(scaling) }),
+  })
+}
+
+function freezeScaling(scaling: ThroughputScaling): ThroughputScaling {
+  const { baseCurve } = scaling
+  return Object.freeze({
+    ...scaling,
+    ...(baseCurve === undefined ? {} : { baseCurve: createThroughputCurve(baseCurve.points) }),
   })
 }
 

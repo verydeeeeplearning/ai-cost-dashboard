@@ -133,7 +133,8 @@ function sizeByFlatThroughput(input: GpuSizingInput, hasTargets: boolean): GpuSi
 
 /**
  * 응답 속도 목표가 있는 부하에는 곡선에서 목표 응답 속도의 처리량을 적용하고, 목표가 없는 부하에는 기본 처리량을
- * 적용한다. 근거에는 업무별 월 토큰, 목표 응답 속도, 적용한 처리량을 기록한다.
+ * 적용한다. 근거에는 업무별 월 토큰, 목표 응답 속도, 적용한 처리량을 기록한다. 처리량을 가동률로 환산했으면
+ * 업무마다 적용한 처리량의 환산 전 값을 함께 기록하므로, 근거 값으로 업무별 환산을 다시 계산할 수 있다.
  */
 function sizeByResponseSpeed(
   input: GpuSizingInput,
@@ -141,12 +142,10 @@ function sizeByResponseSpeed(
   curve: ThroughputCurve,
 ): GpuSizing {
   const { headroomFactor, gpusPerUnit } = input.capacity
+  const { scaling } = throughput
   const resolved: ResolvedLoad[] = input.loads.map((load) => ({
     load,
-    throughput:
-      load.responseTarget === undefined
-        ? throughput.tokensPerGpuPerMonth
-        : throughputAt(curve, load.responseTarget.interactivity),
+    throughput: throughputFor(load, throughput.tokensPerGpuPerMonth, curve),
   }))
   const evidence = createEvidence(
     FORMULA_IDS.gpuSizingByResponseSpeed,
@@ -168,8 +167,18 @@ function sizeByResponseSpeed(
           'tokens/GPU-month',
           throughput.sourceRef,
         ),
+        ...(scaling === undefined
+          ? []
+          : [
+              evidenceInput(
+                `baseThroughputPerGpu:${load.key}`,
+                throughputFor(load, scaling.baseTokensPerGpuPerMonth, scaling.baseCurve) ?? null,
+                'tokens/GPU-month',
+                scaling.baseSourceRef,
+              ),
+            ]),
       ]),
-      ...scalingInputs(throughput.scaling),
+      ...utilizationInputs(scaling),
       headroomInput(input.capacity),
       unitInput(input.capacity),
     ],
@@ -206,6 +215,21 @@ function unitInput(capacity: GpuCapacity) {
   )
 }
 
+/**
+ * 부하에 적용하는 처리량이다. 응답 속도 목표가 없으면 기본 처리량이고, 목표가 있으면 곡선에서 목표 응답 속도의
+ * 처리량이다. 곡선이 없거나 목표 응답 속도가 측정 범위 밖이면 값이 없다.
+ */
+function throughputFor(
+  load: GpuLoad,
+  flat: Decimal,
+  curve: ThroughputCurve | undefined,
+): Decimal | undefined {
+  if (load.responseTarget === undefined) {
+    return flat
+  }
+  return curve === undefined ? undefined : throughputAt(curve, load.responseTarget.interactivity)
+}
+
 /** 처리량을 다른 가동률로 환산했으면 환산 전 처리량과 두 가동률을 원본 위치와 함께 기록한다. */
 function scalingInputs(scaling: ThroughputScaling | undefined) {
   if (scaling === undefined) {
@@ -218,6 +242,16 @@ function scalingInputs(scaling: ThroughputScaling | undefined) {
       'tokens/GPU-month',
       scaling.baseSourceRef,
     ),
+    ...utilizationInputs(scaling),
+  ]
+}
+
+/** 처리량을 다른 가동률로 환산했으면 기준 가동률과 목표 가동률을 원본 위치와 함께 기록한다. */
+function utilizationInputs(scaling: ThroughputScaling | undefined) {
+  if (scaling === undefined) {
+    return []
+  }
+  return [
     evidenceInput(
       'baseUtilization',
       scaling.baseUtilization,
