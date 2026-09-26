@@ -121,6 +121,8 @@ export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScr
     setReveal((count) => count + 1)
   }
   const changeFilter = <K extends keyof Filters>(key: K, value: Filters[K] | undefined) => {
+    // 다시 불러오는 중에 필터를 바꾸면 사용자가 다른 조작을 시작한 것이므로, 결과가 와도 초점을 표로 옮기지 않는다.
+    retried.current = false
     // 조건을 풀면 항목을 지우고, 고르면 바꾼다. 빈 항목(undefined)을 남기지 않아야 조건이 없는 조회와 같다.
     setFilters((current) => {
       const rest = Object.fromEntries(

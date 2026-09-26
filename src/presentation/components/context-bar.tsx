@@ -72,6 +72,7 @@ export function ContextBar({
   const scenario = state.status === 'ready' ? state.scenario : undefined
   const [calculated, setCalculated] = useState<Calculated>()
   const [lastOverview, setLastOverview] = useState<ScenarioOverviewDto>()
+  const notices = useNotices()
   const barRef = useRef<HTMLElement>(null)
   useBarOffset(barRef)
 
@@ -110,6 +111,7 @@ export function ContextBar({
           calculated={calculated}
           lastOverview={lastOverview}
           services={services}
+          notices={notices}
           {...(onScenarioChange === undefined ? {} : { onScenarioChange })}
         />
       )}
@@ -122,6 +124,7 @@ export function ContextBar({
           buildShareUrl={buildShareUrl}
           download={download ?? downloadFile}
           library={library}
+          notices={notices}
         />
       ) : null}
     </header>
@@ -134,6 +137,7 @@ interface ScenarioFactsProps {
   /** 마지막으로 계산에 성공한 결과다. 기준정보 릴리스가 같으면 계산하는 동안에도 기준정보와 통화를 표시한다. */
   readonly lastOverview: ScenarioOverviewDto | undefined
   readonly services: ContextBarServices
+  readonly notices: Notices
   readonly onScenarioChange?: (scenario: ScenarioInput) => void
 }
 
@@ -142,6 +146,7 @@ function ScenarioFacts({
   calculated,
   lastOverview,
   services,
+  notices,
   onScenarioChange,
 }: ScenarioFactsProps) {
   const copy = COPY.contextBar
@@ -170,6 +175,7 @@ function ScenarioFacts({
         scenario={state.scenario}
         overview={overview}
         services={services}
+        notices={notices}
         {...(onScenarioChange === undefined ? {} : { onScenarioChange })}
       />
       <Fact
@@ -216,33 +222,41 @@ interface WorkloadSetFieldProps {
   readonly scenario: ScenarioInput
   readonly overview: ScenarioOverviewDto | undefined
   readonly services: ContextBarServices
+  readonly notices: Notices
   readonly onScenarioChange?: (scenario: ScenarioInput) => void
 }
 
 /**
  * 견적 방식(업무 묶음) 선택이다. 목록은 직전 계산 결과의 업무 묶음을 사용하고, 바꾸면 유스케이스가 만든 새 묶음의
- * 시나리오로 바꾼다. 바꾸지 못하면 사유를 알리고 시나리오는 그대로 둔다.
+ * 시나리오로 바꾼다. 바꾸지 못하면 사유를 막대 아래 작업 알림으로 알리고 시나리오는 그대로 둔다. 막대 안에 알리면
+ * 고정한 막대의 높이가 바뀌기 때문이다. 또한 다시 전환하면 이전 실패 알림을 지운다.
  */
 function WorkloadSetField({
   scenario,
   overview,
   services,
+  notices,
   onScenarioChange,
 }: WorkloadSetFieldProps) {
   const copy = COPY.contextBar
   const id = useId()
-  const [message, setMessage] = useState('')
+  const failure = useRef<number>(undefined)
   const sets = overview?.workloadSets ?? []
   if (sets.length === 0) {
     return <Fact label={copy.workloadSet} value={copy.pending} />
   }
   const change = async (workloadSetId: string) => {
-    setMessage('')
+    if (failure.current !== undefined) {
+      notices.dismiss(failure.current)
+      failure.current = undefined
+    }
     const result = await settle(services.switchWorkloadSet(scenario, workloadSetId))
     if (result.ok) {
       onScenarioChange?.(result.value)
     } else {
-      setMessage(withUnexpectedGuidance(copy.switchFailed(result.error.code), result.error.code))
+      failure.current = notices.post(
+        withUnexpectedGuidance(copy.switchFailed(result.error.code), result.error.code),
+      )
     }
   }
   return (
@@ -268,9 +282,6 @@ function WorkloadSetField({
         </select>
         <span id={`${id}-hint`} className={styles.srOnly}>
           {copy.workloadSetHint}
-        </span>
-        <span role="status" className={styles.warning}>
-          {message}
         </span>
       </dd>
     </div>
@@ -467,6 +478,41 @@ interface Notice {
   readonly id: number
 }
 
+/** 문맥 막대의 작업 알림이다. 막대의 버튼 영역과 견적 방식 칸이 한 알림 영역을 함께 사용한다. */
+interface Notices {
+  readonly current: Notice | undefined
+  /** 알림을 표시하고 알림 번호를 돌려준다. */
+  readonly post: (text: string) => number
+  /** 번호의 알림이 아직 표시 중이면 지운다. 그 뒤에 표시한 다른 작업의 알림은 그대로 둔다. */
+  readonly dismiss: (id: number) => void
+}
+
+/**
+ * 작업 알림 상태다. 알림을 계속 두면 막대 아래 화면을 가리고, 예를 들어 불러온 뒤 시나리오를 고쳐도 불러왔다는 알림이
+ * 남는다. 따라서 알림은 8초 뒤 지운다.
+ */
+function useNotices(): Notices {
+  const [current, setCurrent] = useState<Notice>()
+  const count = useRef(0)
+  const post = useCallback((text: string) => {
+    count.current += 1
+    const id = count.current
+    setCurrent({ text, id })
+    return id
+  }, [])
+  const dismiss = useCallback((id: number) => {
+    setCurrent((notice) => (notice?.id === id ? undefined : notice))
+  }, [])
+  useEffect(() => {
+    if (current === undefined) {
+      return undefined
+    }
+    const timer = window.setTimeout(() => setCurrent(undefined), NOTICE_DURATION_MS)
+    return () => window.clearTimeout(timer)
+  }, [current])
+  return { current, post, dismiss }
+}
+
 interface BarActionsProps {
   /** 현재 시나리오다. 없으면 공유 링크와 CSV 내보내기를 표시하지 않는다. */
   readonly ready: ReadyScenario | undefined
@@ -474,35 +520,32 @@ interface BarActionsProps {
   readonly buildShareUrl: (scenario: ScenarioInput, view: ScenarioView) => string
   readonly download: (file: ExportedFile) => void
   readonly library: ScenarioLibraryConnection | undefined
+  /** 작업 알림이다. 견적 방식 칸의 전환 실패 알림도 같은 영역에 표시한다. */
+  readonly notices: Notices
 }
 
 /**
  * 문맥 막대의 버튼 영역이다. 작업 결과는 한 알림 영역에 표시하고, 8초 뒤 지운다. 알림과 공유 링크 창은 막대 아래에 겹쳐
  * 표시하므로 막대 높이를 바꾸지 않는다. 시나리오 저장 창의 이름 칸에는 마지막으로 저장하거나 불러온 이름을 채운다.
  */
-function BarActions({ ready, services, buildShareUrl, download, library }: BarActionsProps) {
+function BarActions({
+  ready,
+  services,
+  buildShareUrl,
+  download,
+  library,
+  notices,
+}: BarActionsProps) {
   const copy = COPY.contextBar
   const [shareUrl, setShareUrl] = useState<string>()
-  const [notice, setNotice] = useState<Notice>()
-  const noticeCount = useRef(0)
   const [libraryOpen, setLibraryOpen] = useState(false)
   const [libraryName, setLibraryName] = useState('')
   const shareButton = useRef<HTMLButtonElement>(null)
   const closeLibrary = useCallback(() => setLibraryOpen(false), [])
-
+  const notice = notices.current
   const setMessage = (text: string) => {
-    noticeCount.current += 1
-    setNotice({ text, id: noticeCount.current })
+    notices.post(text)
   }
-
-  // 알림을 계속 두면 막대 아래 화면을 가리고, 예를 들어 불러온 뒤 시나리오를 고쳐도 불러왔다는 알림이 남는다.
-  useEffect(() => {
-    if (notice === undefined) {
-      return undefined
-    }
-    const timer = window.setTimeout(() => setNotice(undefined), NOTICE_DURATION_MS)
-    return () => window.clearTimeout(timer)
-  }, [notice])
 
   const share = async (scenario: ScenarioInput, view: ScenarioView) => {
     let url: string

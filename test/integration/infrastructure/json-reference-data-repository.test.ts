@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ApplicationError } from '@/application/errors'
+import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import type {
   GpuOptionTemplate,
   ReferenceRelease,
@@ -92,6 +93,16 @@ describe('parseReferenceRelease', () => {
       'software',
     ])
     expect(release.assumptionRanges.map((range) => range.assumptionId)).toContain('gpu-throughput')
+  })
+
+  it('화면과 보고서에 표시하는 기준정보 문구에 금지 표현이 없다', () => {
+    // Arrange: 확인 사항, 가정, 근거의 설명은 요약 화면, 보고서, JSON 문서에 원문 그대로 표시한다.
+    const text = JSON.stringify(workbookRelease)
+
+    // Assert
+    for (const expression of FORBIDDEN_EXPRESSIONS) {
+      expect(text).not.toContain(expression)
+    }
   })
 
   it('필수 필드가 없으면 필드 경로를 포함한 오류다', () => {

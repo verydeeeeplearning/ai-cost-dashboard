@@ -14,6 +14,7 @@ import {
   EXPERIMENT_KINDS,
   experimentApplicability,
   type Experiment,
+  type GpuOperationsExperiment,
 } from '@/domain/services/experiment'
 import { buildDeploymentMix, type MixInput } from '@/domain/services/mix'
 import { createResponseTarget } from '@/domain/value-objects/response-target'
@@ -721,6 +722,71 @@ describe('GPU 운영 조건 실험', () => {
     // Act & Assert
     expect(sourceAfter('0.9')).toBe('estimated')
     expect(sourceAfter('0.75')).toBe('measured')
+  })
+
+  it('가동률로 환산한 처리량은 원본 위치를 지우고 환산 과정을 기록하며, 바꾼 여유율에는 실험의 출처를 기록한다', () => {
+    // Arrange: 처리량과 여유율에 원본 위치가 있는 GPU 대안이다.
+    const sourced = baseInput({
+      options: OPTIONS.map((option) =>
+        option.kind === 'gpu' && option.capacity.throughput !== undefined
+          ? createGpuOption({
+              ...option,
+              capacity: {
+                ...option.capacity,
+                headroomFactorSourceRef: 'Sheet!H1',
+                throughput: { ...option.capacity.throughput, sourceRef: 'Sheet!T1' },
+              },
+            })
+          : option,
+      ),
+    })
+    const capacityAfter = (experiment: GpuOperationsExperiment) => {
+      const result = applyExperiments(sourced, [experiment])
+      const option = result.input.options.find(({ id }) => id === 'gpu-rental')
+      return option?.kind === 'gpu' ? option.capacity : undefined
+    }
+
+    // Act
+    const scaled = capacityAfter({
+      kind: 'gpu_operations',
+      utilization: {
+        target: d('0.9'),
+        base: d('0.75'),
+        targetSourceRef: 'user-input',
+        baseSourceRef: 'Sheet!U1',
+      },
+    })
+    const unchanged = capacityAfter({
+      kind: 'gpu_operations',
+      utilization: { target: d('0.75'), base: d('0.75') },
+    })
+    const headroom = capacityAfter({
+      kind: 'gpu_operations',
+      headroomFactor: d('1.5'),
+      headroomFactorSourceRef: 'user-input',
+    })
+    const unsourcedHeadroom = capacityAfter({ kind: 'gpu_operations', headroomFactor: d('1.5') })
+
+    // Assert: 환산한 처리량 1,200,000,000은 원본 값이 아니므로 원본 위치가 없다.
+    expect(scaled?.throughput?.tokensPerGpuPerMonth).toEqual(d('1200000000'))
+    expect(scaled?.throughput?.sourceRef).toBeUndefined()
+    expect(scaled?.throughput?.scaling).toEqual({
+      baseTokensPerGpuPerMonth: d('1000000000'),
+      baseSourceRef: 'Sheet!T1',
+      baseUtilization: d('0.75'),
+      baseUtilizationSourceRef: 'Sheet!U1',
+      targetUtilization: d('0.9'),
+      targetSourceRef: 'user-input',
+    })
+    expect(scaled?.headroomFactorSourceRef).toBe('Sheet!H1')
+    // 목표 가동률이 기준 가동률과 같으면 처리량을 환산하지 않으므로 원본 위치를 유지한다.
+    expect(unchanged?.throughput?.sourceRef).toBe('Sheet!T1')
+    expect(unchanged?.throughput?.scaling).toBeUndefined()
+    // 여유율을 바꾸면 기준정보의 원본 위치를 바꾼 값에 남기지 않는다.
+    expect(headroom?.headroomFactor).toEqual(d('1.5'))
+    expect(headroom?.headroomFactorSourceRef).toBe('user-input')
+    expect(unsourcedHeadroom?.headroomFactorSourceRef).toBeUndefined()
+    expect(headroom?.throughput?.sourceRef).toBe('Sheet!T1')
   })
 
   it('가동률을 높이거나 여유율을 낮추면 응답 지연과 수요 증가 대응의 영향으로 기록한다', () => {

@@ -13,7 +13,52 @@ async function openCatalog(page: Page) {
   await expect(table(page)).toBeVisible()
 }
 
+/** 모델 목록 데이터 파일에만 있는 문자열이다. 다른 화면의 스크립트에는 없다. */
+const CATALOG_MARKER = 'AI Source Model Cost Data Colle!B10:G10'
+
 test.describe('모델·가격 목록 화면', () => {
+  test('목록 파일을 불러오지 못한 뒤 키보드로 다시 불러오면 모델 목록 표로 초점을 옮기고, 표의 위쪽 끝을 문맥 막대 아래에 둔다', async ({
+    page,
+  }) => {
+    // Arrange: 목록 데이터 파일 요청을 막는다. 스크립트 파일을 불러오지 못하면 브라우저가 자동으로 다시 요청하므로,
+    // 다시 불러오기를 누를 때까지 모두 막는다.
+    await page.setViewportSize({ width: 1440, height: 900 })
+    let blocking = true
+    await page.route(
+      (url) => url.pathname.startsWith('/_next/static/chunks/') && url.pathname.endsWith('.js'),
+      async (route) => {
+        const response = await route.fetch()
+        const body = await response.text()
+        if (blocking && body.includes(CATALOG_MARKER)) {
+          await route.abort()
+          return
+        }
+        await route.fulfill({ response, body })
+      },
+    )
+    await page.goto('/catalog')
+    const retry = page.getByRole('button', { name: '다시 불러오기' })
+    await expect(retry).toBeVisible()
+
+    // Act
+    blocking = false
+    await retry.focus()
+    await page.keyboard.press('Enter')
+
+    // Assert: 표는 화면보다 길므로 브라우저가 표를 화면 위쪽으로 스크롤한다. 표 이름과 열 제목이 고정된 문맥 막대에
+    // 가려지지 않아야 한다.
+    await expect(table(page)).toBeFocused()
+    const bar = page.getByRole('banner', { name: '시나리오 정보' })
+    await expect
+      .poll(async () => {
+        const [barBox, tableBox] = await Promise.all([bar.boundingBox(), table(page).boundingBox()])
+        return (tableBox?.y ?? Number.NaN) - ((barBox?.y ?? 0) + (barBox?.height ?? Number.NaN))
+      })
+      .toBeGreaterThanOrEqual(0)
+    // 테스트가 끝난 뒤 처리 중인 요청 가로채기가 실패로 기록되지 않도록 해제한다.
+    await page.unrouteAll({ behavior: 'ignoreErrors' })
+  })
+
   test('모델 단가표의 모델 34개를 표시하고, 공급 채널 필터로 좁혔다가 전체로 되돌린다', async ({
     page,
   }) => {

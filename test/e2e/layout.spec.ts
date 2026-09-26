@@ -675,7 +675,7 @@ test.describe('비용 절감 실험 화면 배치', () => {
     }) => {
       await page.setViewportSize(viewport)
       await page.goto('/experiments')
-      await expect(page.getByRole('region', { name: '실험 효과' })).toBeVisible()
+      await expect(page.getByRole('region', { name: '실험 효과', exact: true })).toBeVisible()
 
       const layout = await experimentsAreas(page)
 
@@ -724,7 +724,7 @@ test.describe('비용 절감 실험 화면 배치', () => {
   test('390×844에서 실험 설정 다음에 실험 효과를 둔다', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/experiments')
-    await expect(page.getByRole('region', { name: '실험 효과' })).toBeAttached()
+    await expect(page.getByRole('region', { name: '실험 효과', exact: true })).toBeAttached()
 
     const layout = await experimentsAreas(page)
 
@@ -887,6 +887,32 @@ test.describe('모델·가격 목록 화면 배치', () => {
         (listBox?.y ?? Number.NaN) + (listBox?.height ?? Number.NaN),
       )
       expect(overflow).toBeLessThanOrEqual(1)
+
+      // 원본 위치 열은 공백에서만 줄을 바꾸므로, 셀 범위('Analysis!G53:H53' 등)가 두 줄로 나뉘지 않는다.
+      const brokenRefs = await names.evaluate((table) => {
+        const headers = Array.from(table.querySelectorAll('thead th'))
+        const column = headers.findIndex((header) => header.textContent === '원본 위치')
+        const broken: string[] = []
+        for (const row of Array.from(table.querySelectorAll('tbody tr'))) {
+          const cell = row.children[column]
+          if (cell === undefined) continue
+          const walker = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT)
+          for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+            for (const token of (node.textContent ?? '').matchAll(/\S+/g)) {
+              const range = document.createRange()
+              range.setStart(node, token.index)
+              range.setEnd(node, token.index + token[0].length)
+              const lines = new Set(
+                Array.from(range.getClientRects(), (rect) => Math.round(rect.top)),
+              )
+              if (lines.size > 1) broken.push(token[0])
+            }
+          }
+        }
+        return { column, broken }
+      })
+      expect(brokenRefs.column).toBeGreaterThanOrEqual(0)
+      expect(brokenRefs.broken).toEqual([])
     })
   }
 
@@ -919,6 +945,33 @@ test.describe('모델·가격 목록 화면 배치', () => {
     expect(
       (detailBox?.y ?? 0) + (detailBox?.height ?? Number.POSITIVE_INFINITY),
     ).toBeLessThanOrEqual(1440)
+  })
+
+  test('1280×800에서 모델 상세가 모델 목록 아래의 전체 폭을 사용하면 채널별 단가와 공통 지표를 두 열로 나란히 표시한다', async ({
+    page,
+  }) => {
+    // 결과 영역이 1,080px보다 좁아 모델 상세는 목록 아래에 오고 폭이 약 1,000px이다. 두 열 배치는 결과 영역이 아니라
+    // 모델 상세 자신의 폭으로 정하므로, 한 열의 표에서 기록과 단가 사이가 지나치게 벌어지지 않는다.
+    await page.setViewportSize({ width: 1280, height: 800 })
+    await page.goto('/catalog')
+    const list = page.getByRole('table', { name: '모델 목록' })
+    await list.getByRole('button', { name: 'Nemotron 3 Ultra' }).click()
+    const detail = page.getByRole('region', { name: 'Nemotron 3 Ultra' })
+
+    const [listBox, detailBox, pricesBox, metricsBox] = await Promise.all([
+      list.boundingBox(),
+      detail.boundingBox(),
+      detail.getByRole('table', { name: '채널별 단가 비교' }).boundingBox(),
+      detail.getByRole('table', { name: '공통 지표' }).boundingBox(),
+    ])
+
+    expect(detailBox?.y ?? Number.NaN).toBeGreaterThan(
+      (listBox?.y ?? Number.NaN) + (listBox?.height ?? Number.NaN),
+    )
+    expect(metricsBox?.x ?? Number.NaN).toBeGreaterThanOrEqual(
+      (pricesBox?.x ?? Number.NaN) + (pricesBox?.width ?? Number.NaN),
+    )
+    expect(pricesBox?.width ?? Number.NaN).toBeLessThanOrEqual((detailBox?.width ?? 0) / 2)
   })
 
   test('390×844에서 모델 목록, 모델 상세, 연결하지 않은 이름의 순서로 두고, 목록 표는 표 영역 안에서만 가로로 스크롤한다', async ({
@@ -1270,6 +1323,24 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
     })
   }
 
+  test('390×844에서 넘치던 표 영역에 초점이 없으면, 1920×1080으로 넓히자마자 영역 폭의 변화로 초점 순서에서 뺀다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1, name: '의사결정 요약' })).toBeVisible()
+    await expect(page.getByRole('region', { name: '기간별 예상 비용 표' })).toHaveAttribute(
+      'tabindex',
+      '0',
+    )
+
+    await page.setViewportSize({ width: 1920, height: 1080 })
+
+    // 초점을 옮기지 않으므로, 영역 폭의 변화를 감지해 다시 확인해야 영역에서 빠진다.
+    await expect(page.getByRole('table', { name: '기간별 예상 비용' })).toBeVisible()
+    await expect(page.getByRole('region', { name: '기간별 예상 비용 표' })).toHaveCount(0)
+  })
+
   test('390×844 /: 요약 화면의 확인이 필요한 가정 표도 넘치면 초점을 받아 방향키로 스크롤한다', async ({
     page,
   }) => {
@@ -1306,22 +1377,53 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
     await expect.poll(() => region.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0)
   })
 
-  test('390×844 /catalog: 초점을 받을 요소가 없는 넘치는 표만 초점 순서에 추가하고, 넘치더라도 버튼이 있는 모델 목록 표는 추가하지 않는다', async ({
+  test('390×844 /catalog: 넘치는 부분에 초점을 받을 요소가 없는 표를 초점 순서에 추가하므로, 첫 열에만 모델 버튼이 있는 모델 목록 표도 추가한다', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/catalog')
-    const list = page.getByRole('table', { name: '모델 목록' })
-    await expect(list).toBeVisible()
-
-    // 모델 목록 표도 넘치므로, 영역에서 빠지는 이유는 안쪽의 모델 버튼이다.
-    const overflow = await list
-      .locator('xpath=..')
-      .evaluate((node) => node.scrollWidth - node.clientWidth)
-    expect(overflow).toBeGreaterThan(1)
+    await expect(page.getByRole('table', { name: '모델 목록' })).toBeVisible()
     await expect(
       page.getByRole('region', { name: '모델에 연결하지 않은 이름 표' }),
     ).toHaveAttribute('tabindex', '0')
-    await expect(page.getByRole('region', { name: '모델 목록 표' })).toHaveCount(0)
+
+    // 모델 버튼은 첫 열에만 있으므로, 버튼으로 초점을 옮겨도 오른쪽 열이 보이지 않는다.
+    const list = page.getByRole('region', { name: '모델 목록 표' })
+    await expect(list).toHaveAttribute('tabindex', '0')
+    await list.focus()
+    await page.keyboard.press('ArrowRight')
+    await expect.poll(() => list.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0)
+  })
+
+  test('390×844 /report, /experiments: 행마다 첫 열에만 근거 보기 버튼이 있는 표는 넘치면 초점을 받아 방향키로 스크롤한다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    const scrolls = async (name: string) => {
+      const region = page.getByRole('region', { name, exact: true })
+      await expect(region).toHaveAttribute('tabindex', '0')
+      await region.focus()
+      await page.keyboard.press('ArrowRight')
+      await expect.poll(() => region.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0)
+    }
+
+    await page.goto('/report')
+    await expect(page.getByRole('heading', { level: 1, name: '비용 검토 보고서' })).toBeVisible()
+    await scrolls('업무별 선택 표')
+
+    await page.goto('/experiments')
+    await expect(page.getByRole('heading', { level: 1, name: '비용 절감 실험' })).toBeVisible()
+    const settings = page.getByRole('region', { name: '실험 설정' })
+    await settings.getByRole('checkbox', { name: '약정 조건 실험 켜기' }).check()
+    const commitment = settings.getByRole('region', { name: '약정 조건' })
+    await commitment.getByLabel('새 단가 조건').selectOption('on_demand')
+    await expect(commitment.getByText('계산함')).toBeVisible()
+    await scrolls('업무별 실험 효과 표')
+
+    await page
+      .getByRole('region', { name: '실험 효과', exact: true })
+      .getByRole('button', { name: '표', exact: true })
+      .click()
+    await scrolls('실험별 비용 절감액 표')
   })
 })

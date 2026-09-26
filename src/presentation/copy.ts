@@ -107,12 +107,12 @@ export const FORMULA_LABELS: Readonly<
   'capacity.gpu_count': {
     title: '필요 GPU 수',
     formula:
-      'GPU 수 = 올림(월 토큰 × 여유율 ÷ GPU당 월 처리량)을 임대·구매 단위의 배수로 다시 올림한 값',
+      'GPU 수 = 올림(월 토큰 × 여유율 ÷ GPU당 월 처리량)을 임대·구매 단위의 배수로 다시 올림한 값. 가동률을 바꾼 비용 절감 실험에서는 GPU당 월 처리량 = 환산 전 GPU당 월 처리량 × 목표 가동률 ÷ 기준 가동률이다.',
   },
   'capacity.gpu_count_by_response_speed': {
     title: '응답 속도별 필요 GPU 수',
     formula:
-      'GPU 수 = 올림(Σ 업무별 월 토큰 × 여유율 ÷ 업무에 적용하는 GPU당 월 처리량)을 임대·구매 단위의 배수로 다시 올림한 값. 응답 속도 목표가 있는 업무는 처리량 곡선에서 목표 응답 속도의 처리량을 사용하고, 목표가 없는 업무는 기본 처리량을 사용한다. 측정점 사이는 선형 보간하고, 가장 느린 측정점보다 느린 목표는 그 측정점의 처리량을 사용한다.',
+      'GPU 수 = 올림(Σ 업무별 월 토큰 × 여유율 ÷ 업무에 적용하는 GPU당 월 처리량)을 임대·구매 단위의 배수로 다시 올림한 값. 응답 속도 목표가 있는 업무는 처리량 곡선에서 목표 응답 속도의 처리량을 사용하고, 목표가 없는 업무는 기본 처리량을 사용한다. 측정점 사이는 선형 보간하고, 가장 느린 측정점보다 느린 목표는 그 측정점의 처리량을 사용한다. 가동률을 바꾼 비용 절감 실험에서는 곡선을 포함한 처리량을 목표 가동률 ÷ 기준 가동률의 비율로 환산한다.',
   },
   'self_host.gpu_rent': {
     title: 'GPU 임대 비용',
@@ -197,6 +197,9 @@ export const EVIDENCE_INPUT_LABELS: Readonly<Record<string, string>> = {
   monthlyTokens: '월 토큰',
   headroomFactor: '여유율',
   throughputPerGpu: 'GPU당 월 처리량',
+  baseThroughputPerGpu: '환산 전 GPU당 월 처리량',
+  baseUtilization: '기준 가동률',
+  targetUtilization: '목표 가동률',
   gpusPerUnit: '단위당 GPU 수',
   responseSpeed: '목표 응답 속도',
   provisionedGpus: 'GPU 수',
@@ -279,6 +282,7 @@ export const ASSUMPTION_VALUE_LABELS: Readonly<Record<string, string>> = {
   per_gpu_month: 'GPU당 월 금액',
   purchase: '구매',
   unconfirmed: '반영하지 못함(처리량 곡선 없음)',
+  sole_workload: '대안 비용 전체(대안을 선택한 유일한 업무이며 토큰이 없음)',
 }
 
 export const COPY = {
@@ -461,6 +465,8 @@ export const COPY = {
     conversionAmounts: '항목별 환산 전 금액과 표시 금액',
     originalColumn: '환산 전 금액',
     shownColumn: '표시 금액',
+    roundingNote:
+      '표시 금액은 금액마다 반올림하므로, 표시 금액을 더한 값이 합계와 최소 단위만큼 다를 수 있다.',
   },
   mixPage: {
     title: '업무별 배포 방식 조합',
@@ -513,6 +519,7 @@ export const COPY = {
     budgetMissing: '예산 미입력',
     budgetMissingNote: '예산을 입력하면 비용 전망과 비교한다.',
     budgetNote: (budget: string, rate: string) => `예산 ${budget}보다 ${rate}`,
+    budgetUnknown: (budget: string, reason: string) => `예산 ${budget} · ${reason}`,
     budgetSame: (budget: string) => `예산 ${budget}과 같음`,
     higher: (percent: string) => `${percent} 높음`,
     lower: (percent: string) => `${percent} 낮음`,
@@ -785,7 +792,7 @@ export const COPY = {
     selectedButton: '선택 조합 합계 근거 보기',
     baselineButton: '기준안 합계 근거 보기',
     differenceButton: '기준안 대비 차이 근거 보기',
-    periodsButton: '기간별 비용 근거 보기',
+    periodsButton: '선택 조합 기간별 비용 근거 보기',
   },
   experimentEvidence: {
     baseTitle: '기준 시나리오 합계 근거',

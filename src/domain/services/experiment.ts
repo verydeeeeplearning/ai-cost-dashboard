@@ -3,6 +3,7 @@ import {
   createSeatOption,
   readinessOf,
   type DeploymentOption,
+  type GpuCapacity,
   type GpuThroughput,
   type RentalPricingCondition,
 } from '@/domain/entities/deployment-option'
@@ -95,11 +96,18 @@ export interface GpuOperationsExperiment {
   readonly kind: 'gpu_operations'
   /**
    * 목표 가동률과 기준 가동률이다. GPU당 처리량은 가동률을 반영한 값이므로 목표 가동률 ÷ 기준 가동률의 비율로
-   * 처리량 곡선을 포함한 처리량을 바꾼다.
+   * 처리량 곡선을 포함한 처리량을 바꾼다. 원본 위치는 GPU 수의 근거에 환산 과정과 함께 기록한다.
    */
-  readonly utilization?: { readonly target: Decimal; readonly base: Decimal }
+  readonly utilization?: {
+    readonly target: Decimal
+    readonly base: Decimal
+    readonly targetSourceRef?: string
+    readonly baseSourceRef?: string
+  }
   /** 여유율이다. 1 이상이다. */
   readonly headroomFactor?: Decimal
+  /** 여유율의 원본 위치다. 바꾼 여유율에 기록한다. */
+  readonly headroomFactorSourceRef?: string
 }
 
 export type Experiment =
@@ -660,16 +668,7 @@ function applyGpuOperations(
   }
   const options = state.input.options.map((option) =>
     option.kind === 'gpu'
-      ? createGpuOption({
-          ...option,
-          capacity: {
-            ...option.capacity,
-            headroomFactor: headroomFactor ?? option.capacity.headroomFactor,
-            ...(option.capacity.throughput === undefined || utilization === undefined
-              ? {}
-              : { throughput: scaledThroughput(option.capacity.throughput, utilization) }),
-          },
-        })
+      ? createGpuOption({ ...option, capacity: operatedCapacity(option.capacity, experiment) })
       : option,
   )
   const next: MixInput = { ...state.input, options: Object.freeze(options) }
@@ -713,18 +712,57 @@ function requireUtilization(value: Decimal): void {
 }
 
 /**
+ * GPU 운영 조건을 적용한 용량이다. 여유율을 바꾸면 기준정보의 원본 위치 대신 실험의 출처를 기록하고, 가동률을 바꾸면
+ * 처리량을 환산한다.
+ */
+function operatedCapacity(capacity: GpuCapacity, experiment: GpuOperationsExperiment): GpuCapacity {
+  const { utilization, headroomFactor } = experiment
+  const { throughput, headroomFactorSourceRef, ...fixed } = capacity
+  const sourceRef =
+    headroomFactor === undefined ? headroomFactorSourceRef : experiment.headroomFactorSourceRef
+  return {
+    ...fixed,
+    headroomFactor: headroomFactor ?? capacity.headroomFactor,
+    ...(sourceRef === undefined ? {} : { headroomFactorSourceRef: sourceRef }),
+    ...(throughput === undefined
+      ? {}
+      : {
+          throughput:
+            utilization === undefined ? throughput : scaledThroughput(throughput, utilization),
+        }),
+  }
+}
+
+/**
  * 처리량을 목표 가동률 ÷ 기준 가동률의 비율로 바꾼다. 가정으로 바꾼 처리량이므로 측정값이어도 추정값으로 표시한다.
+ * 환산한 처리량은 원본 값이 아니므로 원본 위치를 지우고, 환산 전 처리량과 두 가동률을 원본 위치와 함께 기록한다.
+ * 목표 가동률이 기준 가동률과 같으면 처리량을 바꾸지 않는다.
  */
 function scaledThroughput(
   throughput: GpuThroughput,
   utilization: NonNullable<GpuOperationsExperiment['utilization']>,
 ): GpuThroughput {
+  if (utilization.target.equals(utilization.base)) {
+    return throughput
+  }
   const scale = (value: Decimal) => value.times(utilization.target).dividedBy(utilization.base)
-  const { curve } = throughput
+  const { sourceRef, curve, ...rest } = throughput
   return {
-    ...throughput,
+    ...rest,
     tokensPerGpuPerMonth: scale(throughput.tokensPerGpuPerMonth),
-    source: utilization.target.equals(utilization.base) ? throughput.source : 'estimated',
+    source: 'estimated',
+    scaling: {
+      baseTokensPerGpuPerMonth: throughput.tokensPerGpuPerMonth,
+      ...(sourceRef === undefined ? {} : { baseSourceRef: sourceRef }),
+      baseUtilization: utilization.base,
+      ...(utilization.baseSourceRef === undefined
+        ? {}
+        : { baseUtilizationSourceRef: utilization.baseSourceRef }),
+      targetUtilization: utilization.target,
+      ...(utilization.targetSourceRef === undefined
+        ? {}
+        : { targetSourceRef: utilization.targetSourceRef }),
+    },
     ...(curve === undefined
       ? {}
       : {

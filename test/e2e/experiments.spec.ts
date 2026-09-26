@@ -84,7 +84,9 @@ test.describe('비용 절감 실험 화면', () => {
       totals(page).getByText('계산한 실험 1개를 함께 적용해 다시 계산했다.'),
     ).toBeVisible()
     await expect(
-      page.getByRole('region', { name: '실험 효과' }).getByRole('group', { name: /누적 기준으로/ }),
+      page
+        .getByRole('region', { name: '실험 효과', exact: true })
+        .getByRole('group', { name: /누적 기준으로/ }),
     ).toBeVisible()
 
     await page.reload()
@@ -115,7 +117,7 @@ test.describe('비용 절감 실험 화면', () => {
     ).toBeVisible()
     // 두 실험이 모두 GPU 수를 줄이므로 실험별 절감액을 더하면 결합 절감액보다 크다.
     await expect(overlap.getByText(/^\$[1-9][\d.]*[KM]?$/)).toBeVisible()
-    const chart = page.getByRole('region', { name: '실험 효과' })
+    const chart = page.getByRole('region', { name: '실험 효과', exact: true })
     await chart.getByRole('button', { name: '표' }).click()
     await expect(chart.getByRole('rowheader', { name: /^실험별 차이 합계\(참고\)/ })).toBeVisible()
     await expect(chart.getByRole('rowheader', { name: /^모든 실험 적용/ })).toBeVisible()
@@ -137,6 +139,8 @@ test.describe('비용 절감 실험 화면', () => {
     await expect(experiment).toContainText('차이 = 실험 적용 누적 금액 − 기준 시나리오 누적 금액')
     await expect(experiment.getByRole('heading', { name: 'GPU 임대 비용' }).first()).toBeVisible()
     await expect(experiment).toContainText('약정 조건 실험 적용 1년차~3년차 누적')
+    // 약정 조건 실험은 온디맨드 단가(Infra TCO!Y51)로 다시 계산한다.
+    await expect(experiment).toContainText('Infra TCO!Y51')
     await page.keyboard.press('Escape')
     await expect(experiment).toBeHidden()
 
@@ -156,6 +160,92 @@ test.describe('비용 절감 실험 화면', () => {
     const workload = page.getByRole('dialog', { name: '에이전트 자동화 실험별 금액 근거' })
     await expect(workload).toContainText('기준 시나리오 · 1년차')
     await expect(workload).toContainText('약정 조건 · 1년차')
+    await page.keyboard.press('Escape')
+
+    // GPU 대안을 선택한 업무는 리서치·의사결정이다. 기준 시나리오는 1년 예약 단가(Infra TCO!AA51)를, 약정 조건 실험은
+    // 온디맨드 단가(Infra TCO!Y51)를 사용한다.
+    await page
+      .getByRole('table', { name: '업무별 실험 효과' })
+      .getByRole('button', { name: '리서치·의사결정 실험별 금액 근거 보기' })
+      .click()
+    const research = page.getByRole('dialog', { name: '리서치·의사결정 실험별 금액 근거' })
+    const priceRow = (section: string) =>
+      research
+        .getByRole('region', { name: new RegExp(`^${section} · 1년차`) })
+        .getByRole('row', { name: /^GPU 단가/ })
+    await expect(priceRow('기준 시나리오')).toContainText('Infra TCO!AA51')
+    await expect(priceRow('약정 조건')).toContainText('Infra TCO!Y51')
+  })
+
+  test('가동률을 바꾼 GPU 운영 조건 실험의 근거는 환산한 처리량을 계산값으로 표시하고, 환산 전 처리량과 두 가동률의 원본 위치를 표시한다', async ({
+    page,
+  }) => {
+    await openExperiments(page)
+    await settings(page).getByRole('checkbox', { name: 'GPU 운영 조건 실험 켜기' }).check()
+    const gpu = card(page, 'GPU 운영 조건')
+    await gpu.getByLabel('목표 가동률(%)').fill('90')
+    await expect(gpu.getByText('계산함')).toBeVisible()
+
+    await page
+      .getByRole('table', { name: '업무별 실험 효과' })
+      .getByRole('button', { name: '리서치·의사결정 실험별 금액 근거 보기' })
+      .click()
+
+    // 워크북 처리량 2,000,000,000(Infra TCO!AD49, 가동률 75%)을 목표 가동률 90%로 환산하면 2,400,000,000이다.
+    const section = page
+      .getByRole('dialog', { name: '리서치·의사결정 실험별 금액 근거' })
+      .getByRole('region', { name: /^GPU 운영 조건 · 1년차/ })
+    const row = (name: RegExp) => section.getByRole('row', { name })
+    await expect(row(/^GPU당 월 처리량/)).toContainText('2,400,000,000')
+    await expect(row(/^GPU당 월 처리량/)).toContainText('계산값')
+    await expect(row(/^환산 전 GPU당 월 처리량/)).toContainText('2,000,000,000')
+    await expect(row(/^환산 전 GPU당 월 처리량/)).toContainText('Infra TCO!AD49')
+    await expect(row(/^기준 가동률/)).toContainText('Infra TCO!AD49')
+    await expect(row(/^목표 가동률/)).toContainText('사용자 입력')
+    await expect(row(/^여유율/)).toContainText('Infra TCO!AE36')
+  })
+
+  test('390×844의 근거 창에서도 워크북 셀 위치는 두 줄로 나뉘지 않는다', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await openExperiments(page)
+    await settings(page).getByRole('checkbox', { name: 'GPU 운영 조건 실험 켜기' }).check()
+    const gpu = card(page, 'GPU 운영 조건')
+    await gpu.getByLabel('목표 가동률(%)').fill('90')
+    await expect(gpu.getByText('계산함')).toBeVisible()
+    await page
+      .getByRole('table', { name: '업무별 실험 효과' })
+      .getByRole('button', { name: '리서치·의사결정 실험별 금액 근거 보기' })
+      .click()
+    const dialog = page.getByRole('dialog', { name: '리서치·의사결정 실험별 금액 근거' })
+    await expect(dialog).toBeVisible()
+
+    // 값 칸의 긴 숫자와 단위가 출처 칸의 폭을 줄이면, 'Infra TCO!AE36'처럼 셀 위치가 중간에서 나뉜다.
+    const broken = await dialog.evaluate((node) => {
+      const result: string[] = []
+      for (const table of Array.from(node.querySelectorAll('table'))) {
+        const headers = Array.from(table.querySelectorAll('thead th'))
+        const column = headers.findIndex((header) => header.textContent === '출처')
+        if (column < 0) continue
+        for (const row of Array.from(table.querySelectorAll('tbody tr'))) {
+          const cell = row.children[column]
+          const text = cell?.firstChild
+          if (text === null || text === undefined || text.nodeType !== Node.TEXT_NODE) continue
+          for (const token of (text.textContent ?? '').matchAll(
+            /[^\s!]+![A-Z]+\d+(:[A-Z]+\d+)?/g,
+          )) {
+            const range = document.createRange()
+            range.setStart(text, token.index)
+            range.setEnd(text, token.index + token[0].length)
+            const lines = new Set(
+              Array.from(range.getClientRects(), (rect) => Math.round(rect.top)),
+            )
+            if (lines.size > 1) result.push(token[0])
+          }
+        }
+      }
+      return result
+    })
+    expect(broken).toEqual([])
   })
 
   test('범위를 벗어난 가동률은 입력 칸 아래에 허용 범위를 표시한다', async ({ page }) => {

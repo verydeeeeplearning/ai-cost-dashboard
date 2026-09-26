@@ -1,3 +1,4 @@
+import { USER_INPUT_SOURCE } from '@/application/dtos/common'
 import type { ExperimentStatus } from '@/application/dtos/experiments-view'
 import {
   EXPERIMENT_SETTING_KEYS,
@@ -21,7 +22,7 @@ import {
 } from '@/domain/services/experiment'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { required } from './required'
-import { buildScenarioModel } from './scenario-model'
+import { buildScenarioModel, sourceOf } from './scenario-model'
 import { decimalIssues, issue } from './scenario-validation'
 
 export interface ExperimentAssessment {
@@ -258,18 +259,30 @@ function assessGpuOperations(
       ? undefined
       : ratioField(settings.headroomFactor, headroomPath, HEADROOM)
   const fields = [utilization, headroom].filter((field) => field !== undefined)
-  return assessed(target, fields, [], () => ({
-    kind: 'gpu_operations',
-    ...(utilization === undefined
-      ? {}
-      : {
-          utilization: {
-            target: required(utilization.value, utilizationPath),
-            base: context.release.gpuSizing.utilization.value,
-          },
-        }),
-    ...(headroom === undefined ? {} : { headroomFactor: required(headroom.value, headroomPath) }),
-  }))
+  const reference = context.release.gpuSizing
+  return assessed(target, fields, [], () => {
+    const headroomFactor =
+      headroom === undefined ? undefined : required(headroom.value, headroomPath)
+    const headroomSource =
+      headroomFactor === undefined ? undefined : sourceOf(headroomFactor, reference.headroomFactor)
+    return {
+      kind: 'gpu_operations',
+      ...(utilization === undefined
+        ? {}
+        : {
+            utilization: {
+              target: required(utilization.value, utilizationPath),
+              base: reference.utilization.value,
+              targetSourceRef: USER_INPUT_SOURCE,
+              ...(reference.utilization.sourceRef === undefined
+                ? {}
+                : { baseSourceRef: reference.utilization.sourceRef }),
+            },
+          }),
+      ...(headroomFactor === undefined ? {} : { headroomFactor }),
+      ...(headroomSource === undefined ? {} : { headroomFactorSourceRef: headroomSource }),
+    }
+  })
 }
 
 function pathOf(kind: ExperimentKind): string {

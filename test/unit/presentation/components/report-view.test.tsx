@@ -302,7 +302,7 @@ describe('ReportView 근거 보기', () => {
 
     // Act
     await user.click(screen.getByRole('button', { name: '기준안 대비 차이 근거 보기' }))
-    await user.click(screen.getByRole('button', { name: '기간별 비용 근거 보기' }))
+    await user.click(screen.getByRole('button', { name: '선택 조합 기간별 비용 근거 보기' }))
     await user.click(
       screen.getByRole('button', { name: '업무 analysis · GPU 임대 금액 근거 보기' }),
     )

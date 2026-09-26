@@ -9,13 +9,14 @@ import {
   ExperimentsScreen,
   type ExperimentsServices,
 } from '@/presentation/components/experiments-screen'
+import { formatMoneyFull } from '@/presentation/view-models/format'
 import {
   FakeHasher,
   FakeReferenceDataRepository,
   releaseWithDiscounts,
   syntheticScenario,
 } from '../../../support/application'
-import { OVERLAPPING_EXPERIMENTS } from '../../../support/presentation'
+import { experimentsFixture, OVERLAPPING_EXPERIMENTS } from '../../../support/presentation'
 
 function setup(
   initialScenario: ScenarioInput = syntheticScenario(),
@@ -553,6 +554,31 @@ describe('ExperimentsScreen 근거 보기', () => {
     expect(within(overlap).getByText('배치 처리 실험 적용 1년차~2년차 누적')).toBeInTheDocument()
   })
 
+  it('모든 실험 적용 지표의 근거 보기는 결합 결과의 누적 금액 근거를 열고, 근거 창에 실험 계산의 계산 실행 ID를 표시한다', async () => {
+    // Arrange: 결합 결과와 기준 시나리오의 누적 금액, 개요와 실험의 계산 실행 ID가 서로 달라야 근거를 구분할 수 있다.
+    const { view, overview } = await experimentsFixture(OVERLAPPING_EXPERIMENTS)
+    const combined = view.combined?.cumulative
+    if (combined?.status !== 'calculated' || view.base.cumulative.status !== 'calculated') {
+      throw new Error('결합 결과와 기준 시나리오의 누적 금액이 있어야 한다')
+    }
+    expect(combined.value.amount).not.toBe(view.base.cumulative.value.amount)
+    expect(overview.record.runId).not.toBe(view.record.runId)
+    const { user } = setup({ ...syntheticScenario(), experiments: OVERLAPPING_EXPERIMENTS })
+    const totals = await screen.findByRole('region', { name: '실험 결과 요약' })
+
+    // Act
+    await user.click(within(totals).getByRole('button', { name: '모든 실험 적용 합계 근거 보기' }))
+
+    // Assert
+    const dialog = screen.getByRole('dialog', { name: '모든 실험 적용 합계 근거' })
+    const cumulative = within(dialog).getByRole('region', {
+      name: /^모든 실험 적용 1년차~2년차 누적/,
+    })
+    expect(within(cumulative).getByTitle(formatMoneyFull(combined.value))).toBeInTheDocument()
+    expect(dialog).toHaveTextContent(view.record.runId)
+    expect(dialog).not.toHaveTextContent(overview.record.runId)
+  })
+
   it('실험 카드의 결과와 업무별 표의 행에서 근거 보기를 열고, 닫으면 연 버튼으로 초점을 돌려준다', async () => {
     // Arrange
     const { user } = setup({ ...syntheticScenario(), experiments: OVERLAPPING_EXPERIMENTS })
@@ -581,6 +607,29 @@ describe('ExperimentsScreen 근거 보기', () => {
     expect(
       within(workload).getByText('모든 실험 적용 · 2년차 · API api-flagship'),
     ).toBeInTheDocument()
+  })
+
+  it('가동률을 바꾼 GPU 운영 조건 실험의 업무별 근거는 환산한 처리량을 계산값으로 표시하고, 환산 전 처리량과 두 가동률을 출처와 함께 표시한다', async () => {
+    // Arrange
+    const { user } = setup({
+      ...syntheticScenario(),
+      experiments: { gpuOperations: { enabled: true, utilization: '0.9', headroomFactor: '' } },
+    })
+
+    // Act
+    await user.click(
+      await screen.findByRole('button', { name: '업무 analysis 실험별 금액 근거 보기' }),
+    )
+
+    // Assert: 기준정보 처리량 1,000,000,000(Sheet!T1, 가동률 75%)을 목표 가동률 90%로 환산했다.
+    const dialog = screen.getByRole('dialog', { name: '업무 analysis 실험별 금액 근거' })
+    const section = within(dialog).getByRole('region', { name: /^GPU 운영 조건 · 1년차/ })
+    const row = (name: RegExp) => within(section).getByRole('row', { name })
+    expect(row(/^GPU당 월 처리량/)).toHaveTextContent(/1,200,000,000.*계산값/)
+    expect(row(/^환산 전 GPU당 월 처리량/)).toHaveTextContent(/1,000,000,000.*Sheet!T1/)
+    expect(row(/^기준 가동률/)).toHaveTextContent(/75%.*Sheet!U1/)
+    expect(row(/^목표 가동률/)).toHaveTextContent(/90%.*사용자 입력/)
+    expect(row(/^여유율/)).toHaveTextContent(/1배.*Sheet!H1/)
   })
 
   it('효과 차트의 표 보기에서 실험별 차이 합계와 결합 결과의 근거 보기를 연다', async () => {

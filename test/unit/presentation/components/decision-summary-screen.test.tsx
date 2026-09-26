@@ -251,7 +251,7 @@ describe('DecisionSummaryScreen', () => {
     await user.click(within(difference).getByRole('button', { name: '닫기' }))
 
     // Act
-    await user.click(screen.getByRole('button', { name: '기간별 비용 근거 보기' }))
+    await user.click(screen.getByRole('button', { name: '선택 조합 기간별 비용 근거 보기' }))
 
     // Assert
     expect(

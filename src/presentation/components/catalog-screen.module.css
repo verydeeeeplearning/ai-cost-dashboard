@@ -158,24 +158,24 @@
 }
 
 /*
- * 모델 상세의 폭이 약 960px 이상이면 한 열의 표는 기록과 단가 사이가 지나치게 벌어진다. 따라서 머리와 적합한 용도,
- * 주요 기능은 전체 폭에 두고, 그 아래를 채널별 단가 열과 공통 지표, 대시보드 대안, 모델 조사 기록 열로 나눈다.
+ * 모델 상세의 안쪽 폭이 약 900px 이상이면 한 열의 표는 기록과 단가 사이가 지나치게 벌어진다. 따라서 머리와 적합한
+ * 용도, 주요 기능은 전체 폭에 두고, 그 아래를 채널별 단가 열과 공통 지표, 대시보드 대안, 모델 조사 기록 열로 나눈다.
+ * 열 수는 결과 영역이 아니라 모델 상세 자신의 폭으로 정하므로, 모델 상세가 목록 오른쪽에 있을 때(2560×1440)와 목록
+ * 아래의 전체 폭을 사용할 때(1280×800)에 같은 규칙을 적용한다. 열이 2개뿐이므로 더 넓어도 빈 열은 폭이 0이다.
  */
-@container catalog-results (min-width: 2100px) {
-  .detail {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 24px;
-  }
+.detail {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  column-gap: 24px;
+}
 
-  .detailHead,
-  .detail > .facts {
-    grid-column: 1 / -1;
-  }
+.detailHead,
+.detail > .facts {
+  grid-column: 1 / -1;
+}
 
-  .detail > .facts {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 24px;
-  }
+.detail > .facts {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  column-gap: 24px;
 }
 
 .detailColumn {
@@ -235,6 +235,26 @@
   text-align: right;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+
+/*
+ * 코드로 초점을 옮기는 요소다(다시 불러온 모델 목록 표, 빈 목록 안내, 모델 상세 제목). 폭 1024px 이상에서는 문맥
+ * 막대가 화면 위에 고정되므로, 브라우저가 초점 요소를 화면 안으로 스크롤할 때 막대 아래 16px에 두어 요소의 위쪽
+ * 끝이 막대에 가려지지 않게 한다.
+ */
+.table,
+.empty,
+.detailTitle {
+  scroll-margin-top: calc(var(--bar-offset) + 16px);
+}
+
+/* 폭 1024px 미만에서는 문맥 막대를 고정하지 않으므로, 초점 요소를 화면 위쪽 16px 아래에 둔다. */
+@media (width < 1024px) {
+  .table,
+  .empty,
+  .detailTitle {
+    scroll-margin-top: 16px;
+  }
 }
 
 .modelButton {

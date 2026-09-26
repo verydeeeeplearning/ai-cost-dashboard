@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { USER_INPUT_SOURCE } from '@/application/dtos/common'
 import type { ExperimentSettingsInput, ScenarioInput } from '@/application/dtos/scenario-input'
 import {
   assessExperiments,
@@ -327,7 +328,7 @@ describe('assessExperiments', () => {
     ])
   })
 
-  it('GPU 운영 조건은 입력한 값만 바꾸고, 가동률은 기준정보의 가동률을 기준으로 적용한다', () => {
+  it('GPU 운영 조건은 입력한 값만 바꾸고, 가동률은 기준정보의 가동률을 기준으로 적용하며, 값마다 출처를 기록한다', () => {
     // Act
     const utilization = assessmentOf(
       { gpuOperations: { enabled: true, utilization: '0.9', headroomFactor: '' } },
@@ -341,9 +342,18 @@ describe('assessExperiments', () => {
     // Assert
     expect(utilization.experiment).toEqual({
       kind: 'gpu_operations',
-      utilization: { target: d('0.9'), base: d('0.75') },
+      utilization: {
+        target: d('0.9'),
+        base: d('0.75'),
+        targetSourceRef: USER_INPUT_SOURCE,
+        baseSourceRef: 'Sheet!U1',
+      },
     })
-    expect(headroom.experiment).toEqual({ kind: 'gpu_operations', headroomFactor: d('1.2') })
+    expect(headroom.experiment).toEqual({
+      kind: 'gpu_operations',
+      headroomFactor: d('1.2'),
+      headroomFactorSourceRef: USER_INPUT_SOURCE,
+    })
   })
 
   it('약정 조건은 새 단가 조건의 기준정보 단가로 만든 대안을 함께 전달한다', () => {

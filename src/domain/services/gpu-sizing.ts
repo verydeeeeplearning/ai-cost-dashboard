@@ -2,6 +2,7 @@ import {
   validateGpuCapacity,
   type GpuCapacity,
   type GpuThroughput,
+  type ThroughputScaling,
 } from '@/domain/entities/deployment-option'
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import { requireIdentifier, requireNonNegative } from '@/domain/shared/input-guards'
@@ -105,14 +106,15 @@ function sizeByFlatThroughput(input: GpuSizingInput, hasTargets: boolean): GpuSi
     FORMULA_IDS.gpuSizing,
     [
       evidenceInput('monthlyTokens', monthlyTokens, 'tokens/month'),
-      evidenceInput('headroomFactor', headroomFactor, 'factor'),
+      headroomInput(input.capacity),
       evidenceInput(
         'throughputPerGpu',
         throughput?.tokensPerGpuPerMonth ?? null,
         'tokens/GPU-month',
         throughput?.sourceRef,
       ),
-      evidenceInput('gpusPerUnit', gpusPerUnit, 'GPUs/unit'),
+      ...scalingInputs(throughput?.scaling),
+      unitInput(input.capacity),
     ],
     assumptions,
   )
@@ -167,8 +169,9 @@ function sizeByResponseSpeed(
           throughput.sourceRef,
         ),
       ]),
-      evidenceInput('headroomFactor', headroomFactor, 'factor'),
-      evidenceInput('gpusPerUnit', gpusPerUnit, 'GPUs/unit'),
+      ...scalingInputs(throughput.scaling),
+      headroomInput(input.capacity),
+      unitInput(input.capacity),
     ],
     [{ code: ASSUMPTION_CODES.throughputSource, value: throughput.source }],
   )
@@ -183,6 +186,46 @@ function sizeByResponseSpeed(
     return unknownSizing(REASON_CODES.responseSpeedUnsupported, ['throughputCurve'], evidence)
   }
   return sizeGroups(groupByThroughput(supported, headroomFactor), gpusPerUnit, evidence)
+}
+
+function headroomInput(capacity: GpuCapacity) {
+  return evidenceInput(
+    'headroomFactor',
+    capacity.headroomFactor,
+    'factor',
+    capacity.headroomFactorSourceRef,
+  )
+}
+
+function unitInput(capacity: GpuCapacity) {
+  return evidenceInput(
+    'gpusPerUnit',
+    capacity.gpusPerUnit,
+    'GPUs/unit',
+    capacity.gpusPerUnitSourceRef,
+  )
+}
+
+/** 처리량을 다른 가동률로 환산했으면 환산 전 처리량과 두 가동률을 원본 위치와 함께 기록한다. */
+function scalingInputs(scaling: ThroughputScaling | undefined) {
+  if (scaling === undefined) {
+    return []
+  }
+  return [
+    evidenceInput(
+      'baseThroughputPerGpu',
+      scaling.baseTokensPerGpuPerMonth,
+      'tokens/GPU-month',
+      scaling.baseSourceRef,
+    ),
+    evidenceInput(
+      'baseUtilization',
+      scaling.baseUtilization,
+      'ratio',
+      scaling.baseUtilizationSourceRef,
+    ),
+    evidenceInput('targetUtilization', scaling.targetUtilization, 'ratio', scaling.targetSourceRef),
+  ]
 }
 
 /** 처리량이 같은 부하를 합친다. 같은 처리량으로 나누는 부하는 합친 뒤 한 번 나눠 반올림 횟수를 줄인다. */

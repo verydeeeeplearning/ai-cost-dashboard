@@ -133,6 +133,65 @@ describe('ThroughputImport', () => {
     expect(importMeasurements).not.toHaveBeenCalled()
   })
 
+  it('파일을 읽지 못한 뒤 안내대로 같은 파일을 다시 고르면 파일을 다시 읽어 결과를 표시한다', async () => {
+    // Arrange: 브라우저는 파일 선택이 바뀌지 않으면 change 이벤트를 보내지 않으므로, 읽은 뒤 파일 선택을 비워야 한다.
+    const importMeasurements = vi.fn(async () => success(empty))
+    render(
+      <ThroughputImport
+        importMeasurements={importMeasurements}
+        onApply={vi.fn()}
+        onClear={vi.fn()}
+      />,
+    )
+    const input = screen.getByLabelText('측정값 CSV 파일')
+    const file = new File(['csv text'], 'bench.csv', { type: 'text/csv' })
+    vi.spyOn(file, 'text').mockRejectedValueOnce(new Error('읽기 실패'))
+    await userEvent.upload(input, file)
+    expect(await screen.findByRole('alert')).toHaveTextContent('파일을 읽지 못했다.')
+
+    // Act
+    await userEvent.upload(input, file)
+
+    // Assert
+    await waitFor(() => expect(importMeasurements).toHaveBeenCalledWith('csv text'))
+    await waitFor(() => expect(screen.queryByRole('alert')).not.toBeInTheDocument())
+    expect(screen.getByText('bench.csv')).toBeInTheDocument()
+  })
+
+  it('먼저 고른 파일을 늦게 읽지 못해도 나중에 고른 파일의 결과를 읽기 실패로 덮지 않는다', async () => {
+    // Arrange
+    const importMeasurements = vi.fn(async () => success(empty))
+    render(
+      <ThroughputImport
+        importMeasurements={importMeasurements}
+        onApply={vi.fn()}
+        onClear={vi.fn()}
+      />,
+    )
+    const first = new File(['first'], 'first.csv', { type: 'text/csv' })
+    let rejectFirst: (reason: Error) => void = () => undefined
+    vi.spyOn(first, 'text').mockReturnValue(
+      new Promise<string>((_, reject) => {
+        rejectFirst = reject
+      }),
+    )
+    const input = screen.getByLabelText('측정값 CSV 파일')
+    await userEvent.upload(input, first)
+    await userEvent.upload(input, new File(['second'], 'second.csv', { type: 'text/csv' }))
+    await waitFor(() => expect(importMeasurements).toHaveBeenCalledWith('second'))
+    await waitFor(() => expect(screen.queryByRole('status')).not.toBeInTheDocument())
+
+    // Act
+    await act(async () => {
+      rejectFirst(new Error('읽기 실패'))
+      await Promise.resolve()
+    })
+
+    // Assert
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    expect(importMeasurements).toHaveBeenCalledTimes(1)
+  })
+
   it('파일을 연달아 고르면 먼저 고른 파일의 늦게 도착한 결과를 표시하지 않는다', async () => {
     // Arrange
     let resolveFirst: (value: Result<ThroughputImportDto>) => void = () => undefined

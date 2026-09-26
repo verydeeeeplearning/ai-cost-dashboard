@@ -91,6 +91,11 @@ describe('createContainer', () => {
 
     // Assert
     expect(report.summary).toEqual(summary)
+    // 보고서는 기준정보의 확인 사항을 원문 그대로 표시하므로, 확인 사항까지 금지 표현이 없는지 확인한다.
+    const serialized = JSON.stringify(report)
+    for (const expression of FORBIDDEN_EXPRESSIONS) {
+      expect(serialized).not.toContain(expression)
+    }
     expect(file.fileName).toBe(`ai-cost-${summary.record.runId}.json`)
     expect(file.mimeType).toBe('application/json;charset=utf-8')
     const document = JSON.parse(file.content) as {

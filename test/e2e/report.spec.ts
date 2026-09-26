@@ -19,6 +19,38 @@ async function openReport(page: Page, path = '/report') {
   await expect(page.getByRole('heading', { level: 1, name: '비용 검토 보고서' })).toBeVisible()
 }
 
+/**
+ * 기간별 예산(300만·600만·900만 USD)을 입력하고 원화로 표시한 뒤 보고서로 이동한다. 예산 대비 차이가 10억 원 단위의
+ * 음수가 되어, 기간별 비용 표가 8열이 되고 열이 가장 넓어지는 조합이다.
+ */
+async function openReportWithPeriodBudgetsInKrw(page: Page) {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1, name: '의사결정 요약' })).toBeVisible()
+  await page.getByRole('button', { name: '예산 입력' }).click()
+  const editor = page.getByRole('form', { name: '예산 입력' })
+  await editor.getByRole('radio', { name: '기간별' }).check()
+  for (const [period, amount] of [
+    ['1년차', '3000000'],
+    ['2년차', '6000000'],
+    ['3년차', '9000000'],
+  ] as const) {
+    await editor.getByLabel(`${period} 예산(USD)`).fill(amount)
+  }
+  await editor.getByRole('button', { name: '적용' }).click()
+  await page
+    .getByRole('banner', { name: '시나리오 정보' })
+    .getByRole('combobox', { name: '표시 통화' })
+    .selectOption('KRW')
+  await page
+    .getByRole('navigation', { name: '화면' })
+    .getByRole('link', { name: '검토 보고서' })
+    .click()
+  await expect(page.getByRole('region', { name: '계산 기준' })).toContainText('KRW, 1 USD')
+  const periods = reportArticle(page).getByRole('table', { name: '기간별 비용' })
+  await expect(periods.getByRole('columnheader', { name: '예산 대비' })).toBeVisible()
+  return periods
+}
+
 async function boxOf(page: Page, selector: Parameters<Page['getByRole']>) {
   const box = await page.getByRole(...selector).boundingBox()
   if (box === null) {
@@ -112,6 +144,29 @@ test.describe('검토 보고서 화면', () => {
     ).toBe('exact')
   })
 
+  test('근거 창을 연 채 브라우저 인쇄 명령을 실행해도 근거 창과 배경을 인쇄하지 않고 보고서만 인쇄한다', async ({
+    page,
+  }) => {
+    await openReport(page)
+    await reportArticle(page).getByRole('button', { name: '선택 조합 합계 근거 보기' }).click()
+    const drawer = page.getByRole('dialog', { name: '선택 조합 합계 근거' })
+    await expect(drawer).toBeVisible()
+
+    await page.emulateMedia({ media: 'print' })
+
+    // 근거 창은 배경 요소 안에 있으므로, 배경을 인쇄하지 않으면 근거 창도 인쇄하지 않는다.
+    await expect(drawer).toBeHidden()
+    const hidden = page.getByRole('dialog', { name: '선택 조합 합계 근거', includeHidden: true })
+    expect(
+      await hidden.evaluate((node) => getComputedStyle(node.parentElement ?? node).display),
+    ).toBe('none')
+    await expect(reportArticle(page)).toBeVisible()
+
+    // 인쇄 규칙은 창을 닫지 않으므로, 화면으로 돌아오면 근거 창을 계속 볼 수 있다.
+    await page.emulateMedia({ media: 'screen' })
+    await expect(drawer).toBeVisible()
+  })
+
   test('보고서가 아닌 화면을 인쇄하면 문맥 막대의 계산 기록을 인쇄하고, 작업 버튼과 이동 막대는 인쇄하지 않는다', async ({
     page,
   }) => {
@@ -148,10 +203,10 @@ test.describe('검토 보고서 화면', () => {
         scrollWidth: document.documentElement.scrollWidth,
         clientWidth: document.documentElement.clientWidth,
         article: article?.getBoundingClientRect().width ?? Number.NaN,
+        articleRight: article?.getBoundingClientRect().right ?? Number.NaN,
         tables: Array.from(article?.querySelectorAll('table') ?? []).map((table) => ({
           name: table.caption?.textContent ?? '',
-          scrollWidth: table.parentElement?.scrollWidth ?? Number.NaN,
-          clientWidth: table.parentElement?.clientWidth ?? Number.NaN,
+          right: table.getBoundingClientRect().right,
         })),
       }
     })
@@ -162,39 +217,16 @@ test.describe('검토 보고서 화면', () => {
       '업무별 선택',
       '확인이 필요한 가정',
     ])
+    // 인쇄에서는 표 영역이 넘친 부분을 자르지 않으므로, 표 영역의 스크롤 폭이 아니라 표의 오른쪽 끝을 확인한다.
     for (const table of metrics.tables) {
-      expect(table.scrollWidth, table.name).toBeLessThanOrEqual(table.clientWidth)
+      expect(table.right, table.name).toBeLessThanOrEqual(metrics.articleRight)
     }
   })
 
   test('원화 표시와 기간별 예산으로 기간별 비용 표가 8열이 되어도 인쇄 본문 폭(182mm) 안에 모든 금액을 인쇄한다', async ({
     page,
   }) => {
-    await page.goto('/')
-    await expect(page.getByRole('heading', { level: 1, name: '의사결정 요약' })).toBeVisible()
-    await page.getByRole('button', { name: '예산 입력' }).click()
-    const editor = page.getByRole('form', { name: '예산 입력' })
-    await editor.getByRole('radio', { name: '기간별' }).check()
-    // 원화로 바꾸면 예산 대비 차이가 10억 원 단위의 음수가 되어, 열이 가장 넓어지는 조합이다.
-    for (const [period, amount] of [
-      ['1년차', '3000000'],
-      ['2년차', '6000000'],
-      ['3년차', '9000000'],
-    ] as const) {
-      await editor.getByLabel(`${period} 예산(USD)`).fill(amount)
-    }
-    await editor.getByRole('button', { name: '적용' }).click()
-    await page
-      .getByRole('banner', { name: '시나리오 정보' })
-      .getByRole('combobox', { name: '표시 통화' })
-      .selectOption('KRW')
-    await page
-      .getByRole('navigation', { name: '화면' })
-      .getByRole('link', { name: '검토 보고서' })
-      .click()
-    await expect(page.getByRole('region', { name: '계산 기준' })).toContainText('KRW, 1 USD')
-    const periods = reportArticle(page).getByRole('table', { name: '기간별 비용' })
-    await expect(periods.getByRole('columnheader', { name: '예산 대비' })).toBeVisible()
+    const periods = await openReportWithPeriodBudgetsInKrw(page)
     // 화면의 보고서 용지도 인쇄와 같은 폭이므로, 표를 가로로 스크롤하지 않고 모든 열을 표시한다.
     expect(
       await periods.locator('xpath=..').evaluate((node) => node.scrollWidth - node.clientWidth),
@@ -203,18 +235,33 @@ test.describe('검토 보고서 화면', () => {
     await page.setViewportSize({ width: PRINT_WIDTH, height: 1000 })
     await page.emulateMedia({ media: 'print' })
 
-    const metrics = await periods.evaluate((table) => {
-      const article = table.closest('article')
-      const wrapper = table.parentElement
-      return {
-        scrollWidth: wrapper?.scrollWidth ?? Number.NaN,
-        clientWidth: wrapper?.clientWidth ?? Number.NaN,
-        tableRight: table.getBoundingClientRect().right,
-        articleRight: article?.getBoundingClientRect().right ?? Number.NaN,
-      }
-    })
-    expect(metrics.scrollWidth).toBeLessThanOrEqual(metrics.clientWidth)
+    // 인쇄에서는 표 영역이 넘친 부분을 자르지 않으므로, 표의 오른쪽 끝이 보고서 본문 안에 있는지 확인한다.
+    const metrics = await periods.evaluate((table) => ({
+      tableRight: table.getBoundingClientRect().right,
+      articleRight: table.closest('article')?.getBoundingClientRect().right ?? Number.NaN,
+    }))
     expect(metrics.tableRight).toBeLessThanOrEqual(metrics.articleRight)
+  })
+
+  test('390×844에서 기간별 비용 표의 음수 금액은 부호와 숫자를 같은 줄에 표시한다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    const periods = await openReportWithPeriodBudgetsInKrw(page)
+
+    // 부호가 앞 줄에 남으면 금액을 양수로 읽을 수 있으므로, 부호가 있는 금액은 모두 한 줄이어야 한다.
+    const signed = await periods.evaluate((table) =>
+      Array.from(table.querySelectorAll('tbody td'))
+        .filter((cell) => /^[-+]/.test(cell.textContent ?? ''))
+        .map((cell) => {
+          const range = document.createRange()
+          range.selectNodeContents(cell)
+          const lines = new Set(Array.from(range.getClientRects(), (rect) => Math.round(rect.top)))
+          return { text: cell.textContent ?? '', lines: lines.size }
+        }),
+    )
+    expect(signed.length).toBeGreaterThanOrEqual(3)
+    expect(signed.filter(({ lines }) => lines > 1)).toEqual([])
   })
 
   test('핵심 지표와 업무 행의 근거 보기에서 금액의 산식, 입력값, 원본 위치를 확인한다', async ({
@@ -334,7 +381,14 @@ test.describe('검토 보고서 화면 배치', () => {
       .getByRole('link', { name: '확인 사항' })
     await last.scrollIntoViewIfNeeded()
 
-    await expect(last).toBeInViewport()
+    await expect(last).toBeInViewport({ ratio: 1 })
+    const [area, link] = await Promise.all([
+      boxOf(page, ['complementary', { name: '보고서 작업' }]),
+      last.boundingBox(),
+    ])
+    expect((link?.y ?? 0) + (link?.height ?? Number.POSITIVE_INFINITY)).toBeLessThanOrEqual(
+      area.y + area.height,
+    )
     expect(await stuck()).toBe(true)
   })
 

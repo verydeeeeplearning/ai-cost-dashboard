@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import { JsonModelCatalogRepository } from '@/infrastructure/reference-data/json-model-catalog-repository'
 import workbookCatalog from '@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json'
 import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
@@ -22,8 +23,12 @@ describe('JsonModelCatalogRepository 워크북 모델 목록', () => {
 
     // Assert
     expect(catalog.releaseId).toBe(workbookRelease.releaseId)
-    // 워크북은 제공 경로를 일부 기록하지만(모델 단가표 M10, 모델 조사표 K7), 제공 경로별 단가는 기록하지 않는다.
-    expect(catalog.sourceNote).toContain('워크북은 측정일과 제공 경로별 단가를 기록하지 않는다.')
+    // 워크북은 측정일을 기록하지 않는다. 반면 비용 분석표 B18은 공개 가중치 모델 단가의 제공 경로를 설명하므로, 제공
+    // 경로별 단가가 없다고 적지 않는다.
+    expect(catalog.sourceNote).toContain('워크북은 측정일을 기록하지 않는다.')
+    expect(catalog.sourceNote).toContain('NeoCloud API 단가')
+    expect(catalog.sourceNote).toContain('Cost Analysis!B18')
+    expect(catalog.sourceNote).not.toContain('제공 경로별 단가를 기록하지 않는다')
     expect(catalog.models).toHaveLength(34)
     expect(catalog.models[0]).toMatchObject({
       id: 'claude-haiku-4-5',
@@ -69,6 +74,35 @@ describe('JsonModelCatalogRepository 워크북 모델 목록', () => {
       ['cost_analysis', '0.6', '3.6', 'Cost Analysis!G37:H37'],
       ['research', '0.5', '2.5', 'AI Models Competitive Research!L13:M13'],
     ])
+  })
+
+  it('비용 분석표가 NeoCloud API 단가라고 설명한 모델 3개의 비용 분석표 단가 기록에만 그 근거를 적는다', async () => {
+    // Act
+    const catalog = await repository().getCatalog(RELEASE_ID)
+
+    // Assert: 비용 분석표 B18은 DeepSeek-V4-Pro(32행), Nemotron 3 Ultra(37행), Llama 4 Maverick(42행)의 단가가
+    // NeoCloud API 단가이고, 다른 공개 가중치 모델은 개발사 API 단가라고 적는다.
+    const neoCloud = catalog.priceRecords.filter(
+      ({ note }) => note?.includes('NeoCloud API 단가') === true,
+    )
+    expect(neoCloud.map(({ source, sourceRef }) => [source, sourceRef])).toEqual([
+      ['cost_analysis', 'Cost Analysis!G32:H32'],
+      ['cost_analysis', 'Cost Analysis!G37:H37'],
+      ['cost_analysis', 'Cost Analysis!G42:H42'],
+    ])
+    for (const record of neoCloud) {
+      expect(record.note).toContain('Cost Analysis!B18')
+    }
+  })
+
+  it('화면에 표시하는 모델 목록 문구에 금지 표현이 없다', () => {
+    // Arrange
+    const text = JSON.stringify(workbookCatalog)
+
+    // Assert
+    for (const expression of FORBIDDEN_EXPRESSIONS) {
+      expect(text).not.toContain(expression)
+    }
   })
 
   it('별칭 사전은 모델 조사표의 이름 2개를 연결하고, 연결하지 않은 이름 4개의 사유를 함께 읽는다', async () => {

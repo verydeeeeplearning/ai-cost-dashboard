@@ -85,6 +85,19 @@ export interface TokenPricing {
 export const THROUGHPUT_SOURCES = Object.freeze(['estimated', 'measured'] as const)
 export type ThroughputSource = (typeof THROUGHPUT_SOURCES)[number]
 
+/**
+ * 처리량을 다른 가동률로 환산한 과정이다. 환산한 처리량 = 환산 전 처리량 × 목표 가동률 ÷ 기준 가동률이다. 환산한
+ * 처리량은 원본 값이 아니므로, 원본 위치는 환산 전 처리량과 두 가동률에 기록한다.
+ */
+export interface ThroughputScaling {
+  readonly baseTokensPerGpuPerMonth: Decimal
+  readonly baseSourceRef?: string
+  readonly baseUtilization: Decimal
+  readonly baseUtilizationSourceRef?: string
+  readonly targetUtilization: Decimal
+  readonly targetSourceRef?: string
+}
+
 export interface GpuThroughput {
   /**
    * 가동률을 반영한 GPU당 월 처리 토큰 수다. 응답 속도 목표가 없는 업무에 사용한다.
@@ -98,13 +111,19 @@ export interface GpuThroughput {
    * 응답 속도 목표가 있는 업무는 목표 응답 속도의 처리량을 사용한다.
    */
   readonly curve?: ThroughputCurve
+  /** 처리량을 다른 가동률로 환산했으면 환산 과정이다. GPU 수의 근거에 기록한다. */
+  readonly scaling?: ThroughputScaling
 }
 
 export interface GpuCapacity {
   /** 수요 대비 여유 용량 배수다. 1 이상이어야 한다. */
   readonly headroomFactor: Decimal
+  /** 여유율의 원본 위치다. GPU 수의 근거에 기록한다. */
+  readonly headroomFactorSourceRef?: string
   /** 한 번에 임대하거나 구매하는 GPU 수다. 예를 들어 8-GPU 인스턴스는 8이다. */
   readonly gpusPerUnit: Decimal
+  /** 단위당 GPU 수의 원본 위치다. GPU 수의 근거에 기록한다. */
+  readonly gpusPerUnitSourceRef?: string
   /** 처리량 근거가 없으면 비워 두고, GPU 수를 미산정으로 처리한다. */
   readonly throughput?: GpuThroughput
 }
@@ -329,10 +348,11 @@ function validateSeatSubscription(subscription: SeatSubscription): void {
 }
 
 function freezeThroughput(throughput: GpuThroughput): GpuThroughput {
-  const { curve } = throughput
+  const { curve, scaling } = throughput
   return Object.freeze({
     ...throughput,
     ...(curve === undefined ? {} : { curve: createThroughputCurve(curve.points) }),
+    ...(scaling === undefined ? {} : { scaling: Object.freeze({ ...scaling }) }),
   })
 }
 

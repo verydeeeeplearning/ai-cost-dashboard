@@ -57,6 +57,9 @@ export function ThroughputImport(props: ThroughputImportProps) {
     if (file === undefined) {
       return
     }
+    // 브라우저는 파일 선택이 바뀌지 않으면 change 이벤트를 보내지 않는다. 따라서 파일 선택을 비워, 읽기에 실패하거나
+    // 파일을 고친 뒤 같은 파일을 다시 골라도 다시 읽는다. 고른 파일 이름은 fileName으로 계속 표시한다.
+    event.target.value = ''
     latest.current += 1
     const request = latest.current
     setFileName(file.name)

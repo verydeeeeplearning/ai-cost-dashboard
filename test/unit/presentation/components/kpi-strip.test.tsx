@@ -67,6 +67,23 @@ describe('KpiStrip', () => {
     }
   })
 
+  it('예산 대비 차이율을 산정하지 못하면 예산과 사유를 나란히 표시하고 문장으로 잇지 않는다', async () => {
+    // Arrange: GPU 단가가 없는 대안을 골라 필요 예산을 산정하지 못한다.
+    const { summary } = await summaryFixture(
+      syntheticScenario({
+        selection: { chat: 'api-basic', analysis: 'gpu-instance', agent: 'api-flagship' },
+        budget: { mode: 'total', currency: 'USD', total: '40000' },
+      }),
+    )
+
+    // Act
+    await renderStrip(summary)
+
+    // Assert
+    expect(tile('예산 대비')).toHaveTextContent(/예산 \$40K · \S/)
+    expect(tile('예산 대비')).not.toHaveTextContent('보다')
+  })
+
   it('예산이 없으면 예산 입력 버튼을 표시하고, 누르면 예산 입력을 연다', async () => {
     // Arrange
     const { onEditBudget } = await renderStrip()

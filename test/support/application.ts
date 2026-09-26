@@ -142,7 +142,7 @@ export function syntheticRelease(overrides: Partial<ScopedRelease> = {}): Scoped
         hardware: 'A100',
         qualityTier: 'balanced',
         dataEnvironment: 'self_managed',
-        gpusPerUnit: sourced('1'),
+        gpusPerUnit: sourced('1', 'Gpu!U1'),
         acquisition: {
           kind: 'rental',
           billingUnit: 'gpu_hour',

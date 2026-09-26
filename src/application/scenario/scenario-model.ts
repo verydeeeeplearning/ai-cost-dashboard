@@ -319,7 +319,8 @@ function audienceSources(
   ]
 }
 
-function sourceOf(value: Decimal, reference: SourcedValue<Decimal>): string | undefined {
+/** 입력한 값이 기준정보 값과 같으면 기준정보의 원본 위치이고, 다르면 사용자 입력 표시다. */
+export function sourceOf(value: Decimal, reference: SourcedValue<Decimal>): string | undefined {
   return value.equals(reference.value) ? reference.sourceRef : USER_INPUT_SOURCE
 }
 
@@ -438,7 +439,13 @@ function optionOf(
     hosting: template.hosting,
     capacity: {
       headroomFactor: release.gpuSizing.headroomFactor.value,
+      ...(release.gpuSizing.headroomFactor.sourceRef === undefined
+        ? {}
+        : { headroomFactorSourceRef: release.gpuSizing.headroomFactor.sourceRef }),
       gpusPerUnit: template.gpusPerUnit.value,
+      ...(template.gpusPerUnit.sourceRef === undefined
+        ? {}
+        : { gpusPerUnitSourceRef: template.gpusPerUnit.sourceRef }),
       throughput: {
         tokensPerGpuPerMonth: throughput.tokensPerGpuPerMonth,
         source: throughput.source,

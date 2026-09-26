@@ -407,7 +407,7 @@ describe('ContextBar 예상하지 못한 오류', () => {
     ).toBeInTheDocument()
   })
 
-  it('견적 방식 전환 유스케이스가 예외를 던지면 사유와 새로 고침 안내를 알리고 시나리오를 바꾸지 않는다', async () => {
+  it('견적 방식 전환 유스케이스가 예외를 던지면 사유와 새로 고침 안내를 막대 아래 작업 알림으로 알리고 시나리오를 바꾸지 않는다', async () => {
     // Arrange
     const onScenarioChange = vi.fn()
     renderBar(ready(), {
@@ -424,12 +424,13 @@ describe('ContextBar 예상하지 못한 오류', () => {
       'synthetic-tasks',
     )
 
-    // Assert
-    expect(
-      await within(bar()).findByText(
-        '견적 방식을 바꾸지 못했다(UNEXPECTED_ERROR). 예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
-      ),
-    ).toBeInTheDocument()
+    // Assert: 알림을 막대 안에 두면 고정한 막대의 높이가 바뀌므로, 막대 아래에 겹쳐 표시하는 작업 알림에만 둔다.
+    const text =
+      '견적 방식을 바꾸지 못했다(UNEXPECTED_ERROR). 예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.'
+    await waitFor(() =>
+      expect(screen.getByRole('status', { name: '작업 상태' })).toHaveTextContent(text),
+    )
+    expect(within(bar()).getAllByText(/견적 방식을 바꾸지 못했다/)).toHaveLength(1)
     expect(onScenarioChange).not.toHaveBeenCalled()
   })
 })
@@ -473,7 +474,7 @@ describe('ContextBar 견적 방식', () => {
     await waitFor(() => expect(onScenarioChange).toHaveBeenCalledWith(taskScenario()))
   })
 
-  it('견적 방식을 바꾸지 못하면 사유를 알리고 시나리오를 바꾸지 않는다', async () => {
+  it('견적 방식을 바꾸지 못하면 사유를 막대 아래 작업 알림으로 알리고 시나리오를 바꾸지 않는다', async () => {
     // Arrange
     const onScenarioChange = vi.fn()
     const switchWorkloadSet = async (): Promise<Result<ScenarioInput>> =>
@@ -487,10 +488,38 @@ describe('ContextBar 견적 방식', () => {
     await userEvent.selectOptions(await selector(), 'synthetic-tasks')
 
     // Assert
-    expect(
-      await within(bar()).findByText('견적 방식을 바꾸지 못했다(WORKLOAD_SET_NOT_FOUND).'),
-    ).toBeInTheDocument()
+    await waitFor(() =>
+      expect(screen.getByRole('status', { name: '작업 상태' })).toHaveTextContent(
+        '견적 방식을 바꾸지 못했다(WORKLOAD_SET_NOT_FOUND).',
+      ),
+    )
+    expect(within(bar()).getAllByText(/견적 방식을 바꾸지 못했다/)).toHaveLength(1)
     expect(onScenarioChange).not.toHaveBeenCalled()
+  })
+
+  it('전환에 실패한 뒤 다시 전환하면 이전 실패 알림을 지운다', async () => {
+    // Arrange
+    const onScenarioChange = vi.fn()
+    const switchWorkloadSet = vi
+      .fn<() => Promise<Result<ScenarioInput>>>()
+      .mockResolvedValueOnce(
+        failure(new ApplicationError('WORKLOAD_SET_NOT_FOUND', '업무 묶음이 없다.')),
+      )
+      .mockResolvedValueOnce(success(taskScenario()))
+    renderBar(ready(), {
+      services: { ...services(twoSetRepository()), switchWorkloadSet },
+      onScenarioChange,
+    })
+    const status = () => screen.getByRole('status', { name: '작업 상태' })
+    await userEvent.selectOptions(await selector(), 'synthetic-tasks')
+    await waitFor(() => expect(status()).toHaveTextContent('견적 방식을 바꾸지 못했다'))
+
+    // Act
+    await userEvent.selectOptions(await selector(), 'synthetic-tasks')
+
+    // Assert
+    await waitFor(() => expect(onScenarioChange).toHaveBeenCalledWith(taskScenario()))
+    expect(status()).toBeEmptyDOMElement()
   })
 })
 

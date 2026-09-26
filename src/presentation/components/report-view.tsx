@@ -335,15 +335,15 @@ function PeriodTable({ report }: { readonly report: ReportDto }) {
           {rows.map((row) => (
             <tr key={row.periodId}>
               <th scope="row">{row.label}</th>
-              <td className={styles.number}>{row.total}</td>
-              <td className={styles.number}>{row.cumulative}</td>
-              <td className={styles.number}>{row.baseline}</td>
-              <td className={styles.number}>{row.perUser}</td>
-              <td className={styles.number}>{row.perRequest}</td>
+              <NumberCell text={row.total} />
+              <NumberCell text={row.cumulative} />
+              <NumberCell text={row.baseline} />
+              <NumberCell text={row.perUser} />
+              <NumberCell text={row.perRequest} />
               {withBudget ? (
                 <>
-                  <td className={styles.number}>{row.budget ?? ''}</td>
-                  <td className={styles.number}>{row.variance ?? ''}</td>
+                  <NumberCell text={row.budget ?? ''} />
+                  <NumberCell text={row.variance ?? ''} />
                 </>
               ) : null}
             </tr>
@@ -397,14 +397,9 @@ function WorkloadTable({
               <td>{row.option}</td>
               <td>{row.baselineOption}</td>
               {row.periods.map((cost, index) => (
-                <td
-                  key={report.overview.periods[index]?.periodId ?? index}
-                  className={styles.number}
-                >
-                  {cost}
-                </td>
+                <NumberCell key={report.overview.periods[index]?.periodId ?? index} text={cost} />
               ))}
-              <td className={styles.number}>{row.cumulative}</td>
+              <NumberCell text={row.cumulative} />
             </tr>
           ))}
         </tbody>
@@ -451,10 +446,10 @@ function AssumptionTable({ report }: { readonly report: ReportDto }) {
             <tbody key={row.assumptionId} className={styles.group}>
               <tr>
                 <th scope="row">{row.label}</th>
-                <td className={styles.number}>{row.low}</td>
-                <td className={styles.number}>{row.base}</td>
-                <td className={styles.number}>{row.high}</td>
-                <td className={styles.number}>{row.swing}</td>
+                <NumberCell text={row.low} />
+                <NumberCell text={row.base} />
+                <NumberCell text={row.high} />
+                <NumberCell text={row.swing} />
                 <td>{row.decision}</td>
               </tr>
               <tr className={styles.noteRow}>
@@ -470,5 +465,17 @@ function AssumptionTable({ report }: { readonly report: ReportDto }) {
         </table>
       </ScrollRegion>
     </>
+  )
+}
+
+/**
+ * 금액과 비율을 표시하는 표 칸이다. 부호와 통화 기호 사이에서 줄을 바꾸면 음수를 양수로 읽을 수 있으므로, 부호가 있는
+ * 값은 한 줄로 표시한다. 금액의 숫자 부분은 원래 줄을 바꾸지 않으므로, 칸의 최소 폭은 부호의 폭만큼만 늘어난다.
+ */
+function NumberCell({ text }: { readonly text: string }) {
+  return (
+    <td className={styles.number}>
+      {/^[-+]/.test(text) ? <span className={styles.signed}>{text}</span> : text}
+    </td>
   )
 }

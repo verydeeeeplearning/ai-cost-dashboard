@@ -32,6 +32,17 @@ async function modelNames(): Promise<string[]> {
     .map((button) => button.textContent ?? '')
 }
 
+/** 모델 목록 파일을 불러오지 못한 결과다. */
+function unavailable(): Promise<Result<ModelCatalogDto>> {
+  return Promise.resolve(
+    failure(new ApplicationError('REFERENCE_DATA_UNAVAILABLE', '불러오지 못했다')),
+  )
+}
+
+function filterButton(group: string, name: string) {
+  return within(screen.getByRole('group', { name: group })).getByRole('button', { name })
+}
+
 /** 결과를 직접 정하는 조회 함수다. resolve를 호출할 때까지 조회가 끝나지 않는다. */
 function deferred() {
   let resolve: (value: Result<ModelCatalogDto>) => void = () => undefined
@@ -341,6 +352,72 @@ describe('CatalogScreen 연결하지 않은 이름과 오류', () => {
 
     // Assert
     await waitFor(() => expect(screen.getByRole('button', { name: '다시 불러오기' })).toHaveFocus())
+  })
+
+  it('다시 불러오기에 성공한 뒤 필터를 바꾸면 초점을 누른 필터 버튼에 둔다', async () => {
+    // Arrange
+    const lister = catalogLister()
+    let calls = 0
+    const { user } = setup((query) => {
+      calls += 1
+      return calls === 1 ? unavailable() : lister.execute(query)
+    })
+    await screen.findByRole('alert')
+    await user.click(screen.getByRole('button', { name: '다시 불러오기' }))
+    await waitFor(() => expect(screen.getByRole('table', { name: '모델 목록' })).toHaveFocus())
+    const gpu = filterButton('공급 채널', 'GPU')
+
+    // Act
+    await user.click(gpu)
+
+    // Assert
+    await waitFor(async () => expect(await modelNames()).toEqual(['Alpha']))
+    expect(gpu).toHaveFocus()
+  })
+
+  it('다시 불러온 결과에 모델이 없으면 빈 목록 안내로 초점을 옮긴다', async () => {
+    // Arrange: 두 번째 조회부터 조건에 맞는 모델이 없는 결과를 돌려준다.
+    const lister = catalogLister()
+    let calls = 0
+    const { user } = setup((query) => {
+      calls += 1
+      return calls === 1
+        ? unavailable()
+        : lister.execute({ ...query, qualityTier: 'flagship', channel: 'gpu' })
+    })
+    await screen.findByRole('alert')
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '다시 불러오기' }))
+
+    // Assert
+    await waitFor(() =>
+      expect(screen.getByText('조건에 맞는 모델이 없다. 필터를 바꾼다.')).toHaveFocus(),
+    )
+  })
+
+  it('다시 불러오는 중에 필터를 바꾸면 결과가 도착해도 초점을 누른 필터 버튼에 둔다', async () => {
+    // Arrange: 다시 불러오기의 조회는 끝나지 않고, 필터를 바꾼 조회는 바로 끝난다.
+    const lister = catalogLister()
+    const pending = deferred()
+    let calls = 0
+    const { user } = setup((query) => {
+      calls += 1
+      if (calls === 1) {
+        return unavailable()
+      }
+      return calls === 2 ? pending.promise : lister.execute(query)
+    })
+    await screen.findByRole('alert')
+    await user.click(screen.getByRole('button', { name: '다시 불러오기' }))
+    const gpu = filterButton('공급 채널', 'GPU')
+
+    // Act
+    await user.click(gpu)
+
+    // Assert
+    await waitFor(async () => expect(await modelNames()).toEqual(['Alpha']))
+    expect(gpu).toHaveFocus()
   })
 
   it('목록 유스케이스가 예외를 던지면 불러오는 중 상태에 남지 않고 오류 코드와 새로 고침 안내를 함께 알린다', async () => {

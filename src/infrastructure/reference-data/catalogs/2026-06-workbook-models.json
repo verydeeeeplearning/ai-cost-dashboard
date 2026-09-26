@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "releaseId": "2026-06-workbook",
-  "sourceNote": "원본 워크북 'AI Tokenomics and AI Source Model Cost Analysis Research.xlsx'의 모델 단가표(AI Source Model Cost Data Colle), 비용 분석표(Cost Analysis), 모델 조사표(AI Models Competitive Research)에서 옮겼다. 문자열 값은 원문 표기이며, 워크북은 측정일과 제공 경로별 단가를 기록하지 않는다.",
+  "sourceNote": "원본 워크북 'AI Tokenomics and AI Source Model Cost Analysis Research.xlsx'의 모델 단가표(AI Source Model Cost Data Colle), 비용 분석표(Cost Analysis), 모델 조사표(AI Models Competitive Research)에서 옮겼다. 문자열 값은 원문 표기이며, 워크북은 측정일을 기록하지 않는다. 또한 비용 분석표는 Nemotron 3 Ultra, DeepSeek‑V4‑Pro, Llama 4 Maverick의 단가가 NeoCloud API 단가이고, 다른 공개 가중치 모델은 개발사 API 단가라고 기록한다(Cost Analysis!B18).",
   "models": [
     {
       "id": "claude-haiku-4-5",
@@ -690,7 +690,7 @@
       "inputPerMillion": "2.1",
       "outputPerMillion": "4.4",
       "sourceRef": "Cost Analysis!G32:H32",
-      "note": "업무 블록 8개(행 32, 67, 101, 135, 167, 193, 208, 223)에 같은 단가로 기록되어 있다."
+      "note": "업무 블록 8개(행 32, 67, 101, 135, 167, 193, 208, 223)에 같은 단가로 기록되어 있다. 또한 비용 분석표의 설명(Cost Analysis!B18)은 이 모델의 단가가 NeoCloud API 단가라고 기록한다."
     },
     {
       "modelName": "Grok Build 0.1",
@@ -730,7 +730,7 @@
       "inputPerMillion": "0.6",
       "outputPerMillion": "3.6",
       "sourceRef": "Cost Analysis!G37:H37",
-      "note": "업무 블록 7개(행 37, 72, 106, 140, 171, 211, 226)에 같은 단가로 기록되어 있다."
+      "note": "업무 블록 7개(행 37, 72, 106, 140, 171, 211, 226)에 같은 단가로 기록되어 있다. 또한 비용 분석표의 설명(Cost Analysis!B18)은 이 모델의 단가가 NeoCloud API 단가라고 기록한다."
     },
     {
       "modelName": "Command R7B",
@@ -770,7 +770,7 @@
       "inputPerMillion": "0.27",
       "outputPerMillion": "0.85",
       "sourceRef": "Cost Analysis!G42:H42",
-      "note": "업무 블록 8개(행 42, 77, 111, 145, 174, 198, 213, 228)에 같은 단가로 기록되어 있다."
+      "note": "업무 블록 8개(행 42, 77, 111, 145, 174, 198, 213, 228)에 같은 단가로 기록되어 있다. 또한 비용 분석표의 설명(Cost Analysis!B18)은 이 모델의 단가가 NeoCloud API 단가라고 기록한다."
     },
     {
       "modelName": "Mistral Small 4",

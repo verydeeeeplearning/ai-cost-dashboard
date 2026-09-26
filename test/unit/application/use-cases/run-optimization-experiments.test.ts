@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import type {
-  ExperimentResultDto,
-  ExperimentsViewDto,
-  ExperimentWorkloadPeriodDto,
+import { USER_INPUT_SOURCE } from '@/application/dtos/common'
+import {
+  SOLE_WORKLOAD_ALLOCATION,
+  type ExperimentResultDto,
+  type ExperimentsViewDto,
+  type ExperimentWorkloadPeriodDto,
 } from '@/application/dtos/experiments-view'
 import type { ExperimentSettingsInput, ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ScopedRelease } from '@/application/reference-data/reference-release'
@@ -293,6 +295,30 @@ describe('RunOptimizationExperiments', () => {
       expect(experimentOf(view, 'model_routing').outcome?.difference).toEqual(usd('-15360'))
     })
 
+    it('토큰이 없는 원래 요청에 대안 비용 전체를 배분하면 기간 금액을 대안 비용으로 표시하고, 배분 근거의 배분 기준에 그 규칙을 기록한다', async () => {
+      // Act
+      const view = await run({ ...syntheticScenario(), experiments: routeAll(['analysis']) })
+
+      // Assert
+      // 원래 요청(gpu-rental)은 GPU가 필요 없으므로 기간 금액은 인력비 $1,000 × 12개월 = $12,000이다.
+      const analysis = view.workloads.find(({ workloadId }) => workloadId === 'analysis')
+      const original = (analysis?.experiments[0]?.periods ?? []).filter(({ routed }) => !routed)
+      expect(original.map(({ periodId, cost }) => [periodId, cost])).toEqual([
+        ['Y1', usd('12000')],
+        ['Y2', usd('12000')],
+      ])
+      const basisOf = (period: ExperimentWorkloadPeriodDto | undefined) =>
+        period?.evidence.find(({ formulaId }) => formulaId === 'shared.token_share_allocation')
+          ?.assumptions
+      expect(basisOf(original[0])).toEqual([
+        { code: 'ALLOCATION_BASIS', value: SOLE_WORKLOAD_ALLOCATION },
+      ])
+      // 기준 시나리오는 토큰 비중으로 배분하므로 배분 기준을 바꾸지 않는다.
+      expect(basisOf(analysis?.basePeriods[0])).toEqual([
+        { code: 'ALLOCATION_BASIS', value: 'token_share' },
+      ])
+    })
+
     it('기준 시나리오에서 토큰이 없는 업무가 고정비가 있는 대안을 단독으로 선택하면, 기준 열에도 대안 비용 전체를 업무 금액으로 표시한다', async () => {
       // Arrange: analysis의 참여율이 0이면 기준 시나리오에서도 토큰이 0이므로, 계산 엔진은 업무 금액을 적용 불가로 둔다.
       const none = { Y1: '0', Y2: '0' }
@@ -448,6 +474,54 @@ describe('RunOptimizationExperiments', () => {
         },
       ],
     })
+  })
+
+  it('GPU 운영 조건 실험의 GPU 수 근거는 환산한 처리량을 계산값으로 두고, 환산 전 처리량과 두 가동률을 출처와 함께 기록한다', async () => {
+    // Act: 기준정보 처리량 1,000,000,000(Sheet!T1, 가동률 75%)을 목표 가동률 90%로 환산하면 1,200,000,000이다.
+    const view = await viewOf({
+      gpuOperations: { enabled: true, utilization: '0.9', headroomFactor: '' },
+    })
+
+    // Assert
+    const analysis = view.workloads.find(({ workloadId }) => workloadId === 'analysis')
+    const sizingOf = (periods: readonly ExperimentWorkloadPeriodDto[] | undefined) =>
+      periods
+        ?.flatMap(({ evidence }) => evidence)
+        .find(({ formulaId }) => formulaId === 'capacity.gpu_count')
+        ?.inputs.map(({ name, value, sourceRef }) => [name, value, sourceRef])
+    const experiment = sizingOf(
+      analysis?.experiments.find(({ kind }) => kind === 'gpu_operations')?.periods,
+    )
+    expect(experiment).toContainEqual(['headroomFactor', '1', 'Sheet!H1'])
+    expect(experiment).toContainEqual(['throughputPerGpu', '1200000000', undefined])
+    expect(experiment).toContainEqual(['baseThroughputPerGpu', '1000000000', 'Sheet!T1'])
+    expect(experiment).toContainEqual(['baseUtilization', '0.75', 'Sheet!U1'])
+    expect(experiment).toContainEqual(['targetUtilization', '0.9', USER_INPUT_SOURCE])
+    // 기준 시나리오는 워크북 처리량을 그대로 사용하므로 원본 위치를 유지하고 환산 과정이 없다.
+    const base = sizingOf(analysis?.basePeriods)
+    expect(base).toContainEqual(['throughputPerGpu', '1000000000', 'Sheet!T1'])
+    expect(base).toContainEqual(['headroomFactor', '1', 'Sheet!H1'])
+    expect(base).toContainEqual(['gpusPerUnit', '1', 'Gpu!U1'])
+    expect(base?.map(([name]) => name)).not.toContain('baseUtilization')
+  })
+
+  it('여유율을 바꾼 GPU 운영 조건 실험의 GPU 수 근거는 여유율을 사용자 입력으로 기록하고, 기준정보와 같은 값이면 원본 위치를 기록한다', async () => {
+    // Arrange
+    const headroomOf = async (headroomFactor: string) => {
+      const view = await viewOf({
+        gpuOperations: { enabled: true, utilization: '', headroomFactor },
+      })
+      const analysis = view.workloads.find(({ workloadId }) => workloadId === 'analysis')
+      return analysis?.experiments
+        .find(({ kind }) => kind === 'gpu_operations')
+        ?.periods.flatMap(({ evidence }) => evidence)
+        .find(({ formulaId }) => formulaId === 'capacity.gpu_count')
+        ?.inputs.find(({ name }) => name === 'headroomFactor')
+    }
+
+    // Act & Assert: 기준정보의 여유율은 1배(Sheet!H1)다.
+    expect(await headroomOf('1.5')).toMatchObject({ value: '1.5', sourceRef: USER_INPUT_SOURCE })
+    expect(await headroomOf('1')).toMatchObject({ value: '1', sourceRef: 'Sheet!H1' })
   })
 
   it('여유율을 기준정보보다 낮추면 선택한 GPU 대안별로 여유율 영향을 표시한다', async () => {

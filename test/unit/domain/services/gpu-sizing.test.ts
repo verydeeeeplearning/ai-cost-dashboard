@@ -211,7 +211,63 @@ describe('sizeGpus', () => {
       value: 'estimated',
     })
   })
+
+  it('여유율과 단위당 GPU 수의 원본 위치를 근거에 기록한다', () => {
+    // Act
+    const sizing = sizeGpus({
+      loads: single('52325000000'),
+      capacity: capacity({
+        headroomFactorSourceRef: 'Infra TCO!AE36',
+        gpusPerUnitSourceRef: 'Infra TCO!X51',
+      }),
+    })
+
+    // Assert
+    const sourceOf = (name: string) =>
+      sizing.evidence.inputs.find((input) => input.name === name)?.sourceRef
+    expect(sourceOf('headroomFactor')).toBe('Infra TCO!AE36')
+    expect(sourceOf('gpusPerUnit')).toBe('Infra TCO!X51')
+  })
+
+  it('가동률로 환산한 처리량은 원본 위치 없이 기록하고, 환산 전 처리량과 기준·목표 가동률을 출처와 함께 기록한다', () => {
+    // Act: 1년차 4,752,000,000 × 1.2 ÷ 2,400,000,000 = 2.376이므로 GPU 3개다.
+    const sizing = sizeGpus({
+      loads: single('4752000000'),
+      capacity: capacity({ throughput: scaledTo('2400000000') }),
+    })
+
+    // Assert
+    expect(sizing.status).toBe('calculated')
+    if (sizing.status !== 'calculated') return
+    expect(sizing.requiredGpus.toString()).toBe('3')
+    expect(
+      sizing.evidence.inputs.map(({ name, value, sourceRef }) => [name, value, sourceRef]),
+    ).toEqual([
+      ['monthlyTokens', '4752000000', undefined],
+      ['headroomFactor', '1.2', undefined],
+      ['throughputPerGpu', '2400000000', undefined],
+      ['baseThroughputPerGpu', '2000000000', 'Infra TCO!AD49'],
+      ['baseUtilization', '0.75', 'Infra TCO!AD49'],
+      ['targetUtilization', '0.9', 'user-input'],
+      ['gpusPerUnit', '1', undefined],
+    ])
+  })
 })
+
+/** 기준 가동률 75%의 처리량 2,000,000,000을 목표 가동률 90%로 환산한 기록이다. */
+const SCALING: NonNullable<GpuThroughput['scaling']> = {
+  baseTokensPerGpuPerMonth: d('2000000000'),
+  baseSourceRef: 'Infra TCO!AD49',
+  baseUtilization: d('0.75'),
+  baseUtilizationSourceRef: 'Infra TCO!AD49',
+  targetUtilization: d('0.9'),
+  targetSourceRef: 'user-input',
+}
+
+/** 가동률로 환산한 처리량이다. 환산한 값은 워크북 원본 값이 아니므로 원본 위치가 없다. */
+function scaledTo(tokensPerGpuPerMonth: string): GpuThroughput {
+  return { tokensPerGpuPerMonth: d(tokensPerGpuPerMonth), source: 'estimated', scaling: SCALING }
+}
 
 describe('sizeGpus · 응답 속도 목표', () => {
   /** 응답 속도 10에서 GPU당 월 3.0B, 50에서 1.0B인 곡선이다. 목표가 없는 업무는 3.0B를 사용한다. */
@@ -291,6 +347,35 @@ describe('sizeGpus · 응답 속도 목표', () => {
       code: 'THROUGHPUT_SOURCE',
       value: 'measured',
     })
+  })
+
+  it('곡선으로 산정해도 가동률로 환산한 처리량은 원본 위치 없이 기록하고 환산 과정을 근거에 기록한다', () => {
+    // Arrange
+    const curve = curveCapacity().throughput?.curve
+    const throughput: GpuThroughput = {
+      tokensPerGpuPerMonth: d('3600000000'),
+      source: 'estimated',
+      ...(curve === undefined ? {} : { curve }),
+      scaling: SCALING,
+    }
+
+    // Act
+    const sizing = sizeGpus({
+      loads: [load('chat', '10000000000', within10Seconds('300'))],
+      capacity: capacity({
+        headroomFactor: d('1'),
+        gpusPerUnitSourceRef: 'Infra TCO!X51',
+        throughput,
+      }),
+    })
+
+    // Assert
+    const inputs = sizing.evidence.inputs.map(({ name, sourceRef }) => [name, sourceRef])
+    expect(inputs).toContainEqual(['throughputPerGpu:chat', undefined])
+    expect(inputs).toContainEqual(['gpusPerUnit', 'Infra TCO!X51'])
+    expect(inputs).toContainEqual(['baseThroughputPerGpu', 'Infra TCO!AD49'])
+    expect(inputs).toContainEqual(['baseUtilization', 'Infra TCO!AD49'])
+    expect(inputs).toContainEqual(['targetUtilization', 'user-input'])
   })
 
   it('곡선이 있어도 응답 속도 목표가 없으면 기본 처리량으로 산정한다', () => {

@@ -1,3 +1,4 @@
+import { writeFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 
 const verdict = (page: Page) => page.getByRole('region', { name: '비교 결과' })
@@ -99,6 +100,34 @@ test.describe('사용량별 전환 지점 화면', () => {
     await page.reload()
 
     await expect(banner(page)).toContainText('GPU당 월 처리량 4.93B 토큰은 측정값이다.')
+  })
+
+  test('잘못된 측정값 파일을 고친 뒤 같은 경로의 파일을 다시 고르면 파일을 다시 읽어 결과를 표시한다', async ({
+    page,
+  }, testInfo) => {
+    await openCrossover(page)
+    const panel = page.getByRole('region', { name: '처리량 측정값 가져오기' })
+    const input = panel.getByLabel('측정값 CSV 파일')
+    const path = testInfo.outputPath('bench.csv')
+    await writeFile(path, ['모델,하드웨어', 'Llama 4 Scout,A100'].join('\n'))
+
+    await input.setInputFiles(path)
+    await expect(panel.getByRole('alert')).toContainText(
+      '측정값 파일을 읽을 수 없다(INVALID_MEASUREMENT_FILE)',
+    )
+
+    // 브라우저는 같은 경로의 파일을 다시 고르면 선택이 바뀌지 않은 것으로 보고 change 이벤트를 보내지 않을 수 있다.
+    await writeFile(
+      path,
+      [
+        '모델,하드웨어,응답 속도,GPU당 처리량,출처,측정일',
+        'Llama 4 Scout,A100,50,2500,InferenceX,2026-09-01',
+      ].join('\n'),
+    )
+    await input.setInputFiles(path)
+
+    await expect(panel.getByRole('table', { name: '가져온 측정값' })).toContainText('4.93B 토큰')
+    await expect(panel.getByRole('alert')).toHaveCount(0)
   })
 
   test('월 비용의 근거 보기에서 GPU 수 산식과 원본 위치를 확인한다', async ({ page }) => {

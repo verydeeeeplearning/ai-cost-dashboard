@@ -149,7 +149,11 @@ export function toneOf(cost: CostValueDto): Tone {
 
 function budgetNote(budget: MoneyDto, rate: RatioDto): string {
   const amount = formatMoney(budget)
-  if (rate.status === 'calculated' && Number(rate.value) === 0) {
+  if (rate.status !== 'calculated') {
+    // 차이율을 산정하지 못하면 사유를 '보다'로 이으면 문장이 성립하지 않으므로, 예산과 사유를 나란히 표시한다.
+    return COPY.kpi.budgetUnknown(amount, directionText(rate))
+  }
+  if (Number(rate.value) === 0) {
     return COPY.kpi.budgetSame(amount)
   }
   return COPY.kpi.budgetNote(amount, directionText(rate))

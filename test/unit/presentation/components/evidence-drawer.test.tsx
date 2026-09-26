@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { EvidenceDrawer } from '@/presentation/components/evidence-drawer'
@@ -81,6 +81,78 @@ describe('EvidenceDrawer', () => {
     const dialog = screen.getByRole('dialog')
     expect(dialog).toHaveTextContent('단가 조건: 1년 예약')
     expect(dialog).toHaveTextContent(`계산 실행 ${view.record.runId}`)
+  })
+
+  it('금액이 여러 개이면 금액마다 반올림해 표시한다고 안내하고, 금액이 하나이면 안내하지 않는다', async () => {
+    // Arrange
+    const note =
+      '표시 금액은 금액마다 반올림하므로, 표시 금액을 더한 값이 합계와 최소 단위만큼 다를 수 있다.'
+    const { view } = await renderDrawer()
+
+    // Assert: 기간 2개의 금액을 표시한다.
+    expect(screen.getByRole('dialog')).toHaveTextContent(note)
+
+    // Arrange: 첫 기간의 금액만 표시한다.
+    const cell = view.cells.find(
+      (item) => item.workloadId === 'analysis' && item.optionId === 'gpu-rental',
+    )
+    const [first] = cell?.periods ?? []
+    if (first === undefined) throw new Error('기간 금액이 없다')
+    cleanup()
+
+    // Act
+    render(
+      <EvidenceDrawer
+        title="1년차 금액 근거"
+        sections={[{ heading: '1년차', cost: first.cost, evidence: first.evidence }]}
+        record={view.record}
+        onClose={vi.fn()}
+      />,
+    )
+
+    // Assert
+    expect(screen.getByRole('dialog')).not.toHaveTextContent(note)
+  })
+
+  it('값이 없는 입력값은 값 없음으로, 단위가 없는 입력값은 숫자만 표시하고, 단위가 있으면 숫자와 단위 사이에서만 줄을 바꾼다', async () => {
+    // Arrange
+    const { view } = await mixFixture()
+
+    // Act
+    render(
+      <EvidenceDrawer
+        title="GPU 수 근거"
+        sections={[
+          {
+            heading: '1년차',
+            cost: { status: 'calculated', value: { amount: '1', currency: 'USD' } },
+            evidence: [
+              {
+                formulaId: 'capacity.gpu_count',
+                inputs: [
+                  { name: 'monthlyTokens', value: '4752000000', unit: 'tokens/month' },
+                  { name: 'throughputPerGpu', value: null, unit: 'tokens/GPU-month' },
+                  { name: 'gpusPerUnit', value: '8' },
+                ],
+                assumptions: [],
+              },
+            ],
+          },
+        ]}
+        record={view.record}
+        onClose={vi.fn()}
+      />,
+    )
+
+    // Assert: 좁은 창에서 값 칸이 넓어지지 않도록 숫자와 단위 사이에만 줄바꿈 위치를 둔다.
+    const valueOf = (name: RegExp) =>
+      screen.getByRole('row', { name }).querySelector('td') as HTMLElement
+    expect(valueOf(/^월 토큰/)).toHaveTextContent('4,752,000,000토큰/월')
+    expect(valueOf(/^월 토큰/).querySelectorAll('wbr')).toHaveLength(1)
+    expect(valueOf(/^GPU당 월 처리량/)).toHaveTextContent('값 없음')
+    expect(valueOf(/^GPU당 월 처리량/).querySelector('wbr')).toBeNull()
+    expect(valueOf(/^단위당 GPU 수/)).toHaveTextContent(/^8$/)
+    expect(valueOf(/^단위당 GPU 수/).querySelector('wbr')).toBeNull()
   })
 
   it('열리면 닫기 버튼에 초점을 두고 Esc 키나 닫기 버튼으로 닫는다', async () => {

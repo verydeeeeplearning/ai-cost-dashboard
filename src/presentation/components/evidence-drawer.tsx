@@ -1,6 +1,6 @@
 'use client'
 
-import { useId } from 'react'
+import { useId, type ReactNode } from 'react'
 import type {
   CalculationRecordDto,
   CostValueDto,
@@ -46,7 +46,8 @@ interface EvidenceDrawerProps {
 
 /**
  * 금액의 근거 보기다. 기간마다 금액을 계산한 산식, 입력값, 원본 위치, 계산 가정을 계산 순서대로 표시한다. 금액을
- * 표시 통화로 환산했으면 마지막 단계로 적용 환율과 항목별 환산 전 금액을 표시한다.
+ * 표시 통화로 환산했으면 마지막 단계로 적용 환율과 항목별 환산 전 금액을 표시한다. 금액이 여러 개이면 금액마다
+ * 반올림하므로, 표시 금액의 합이 합계와 최소 단위만큼 다를 수 있다고 안내한다.
  */
 export function EvidenceDrawer({ title, note, sections, record, onClose }: EvidenceDrawerProps) {
   return (
@@ -58,6 +59,7 @@ export function EvidenceDrawer({ title, note, sections, record, onClose }: Evide
       {record.conversion === undefined ? null : (
         <ConversionStep conversion={record.conversion} sections={sections} />
       )}
+      {sections.length > 1 ? <p className={styles.rounding}>{COPY.evidence.roundingNote}</p> : null}
       <RecordLine record={record} />
     </SideDrawer>
   )
@@ -153,7 +155,9 @@ function Evidence({ evidence }: { readonly evidence: EvidenceDto }) {
           {evidence.inputs.map((input) => (
             <tr key={input.name}>
               <th scope="row">{inputLabel(evidence.formulaId, input.name)}</th>
-              <td className={styles.value}>{inputValue(input)}</td>
+              <td className={styles.value} data-wrap="unit">
+                {inputValue(input)}
+              </td>
               <td className={styles.source}>{sourceText(input.sourceRef)}</td>
             </tr>
           ))}
@@ -180,15 +184,29 @@ function inputLabel(formulaId: string, name: string): string {
   return subject === undefined ? label : `${label} (${subject})`
 }
 
-function inputValue(input: EvidenceInputDto): string {
+/**
+ * 입력값과 단위다. 좁은 창에서는 숫자와 단위 사이에서만 줄을 바꾼다. 숫자와 단위를 한 줄로 고정하면 값 칸이 넓어져
+ * 출처 칸의 셀 위치('Infra TCO!AE36' 등)가 중간에서 나뉘기 때문이다.
+ */
+function inputValue(input: EvidenceInputDto): ReactNode {
+  const nowrap = (text: string) => <span className={styles.nowrap}>{text}</span>
   if (input.value === null) {
-    return COPY.evidence.missingValue
+    return nowrap(COPY.evidence.missingValue)
   }
   if (input.unit === RATIO_UNIT) {
-    return `${ratioToPercent(input.value)}%`
+    return nowrap(`${ratioToPercent(input.value)}%`)
   }
-  const unit = input.unit === undefined ? '' : (UNIT_LABELS[input.unit] ?? ` ${input.unit}`)
-  return `${groupDigits(input.value)}${unit}`
+  const digits = groupDigits(input.value)
+  if (input.unit === undefined) {
+    return nowrap(digits)
+  }
+  return (
+    <>
+      {nowrap(digits)}
+      <wbr />
+      {nowrap(UNIT_LABELS[input.unit] ?? ` ${input.unit}`)}
+    </>
+  )
 }
 
 function sourceText(sourceRef: string | undefined): string {
