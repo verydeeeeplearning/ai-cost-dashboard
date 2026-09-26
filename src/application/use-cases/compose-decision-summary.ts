@@ -77,7 +77,8 @@ export class ComposeDecisionSummary {
   }
 }
 
-function composeSummary({ model, record, display }: PreparedScenario): DecisionSummaryDto {
+/** 준비한 시나리오의 의사결정 요약을 만든다. 보고서도 이 함수로 요약을 만든다. */
+export function composeSummary({ model, record, display }: PreparedScenario): DecisionSummaryDto {
   const { selection, baselineSelection } = model.input
   const selected = evaluateMix(model, selection)
   const baseline = evaluateMix(model, baselineSelection)

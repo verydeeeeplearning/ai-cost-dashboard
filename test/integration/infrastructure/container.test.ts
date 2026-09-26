@@ -77,6 +77,37 @@ describe('createContainer', () => {
     }
   })
 
+  it('보고서와 JSON 내보내기를 실제 기준정보로 만들고, 요약 화면과 같은 계산 실행 ID와 누적 금액을 사용한다', async () => {
+    // Arrange
+    const container = createContainer()
+    const scenario = await defaultScenario()
+
+    // Act
+    const [summary, report, file] = await Promise.all([
+      container.composeDecisionSummary.execute(scenario).then(valueOf),
+      container.buildReport.execute(scenario).then(valueOf),
+      container.exportResultJson.execute(scenario).then(valueOf),
+    ])
+
+    // Assert
+    expect(report.summary).toEqual(summary)
+    expect(file.fileName).toBe(`ai-cost-${summary.record.runId}.json`)
+    expect(file.mimeType).toBe('application/json;charset=utf-8')
+    const document = JSON.parse(file.content) as {
+      readonly record: { readonly runId: string; readonly releaseId: string }
+      readonly selected: { readonly cumulative: { readonly amount: string | null } }
+    }
+    expect(document.record).toMatchObject({
+      runId: summary.record.runId,
+      releaseId: '2026-06-workbook',
+    })
+    expect(document.selected.cumulative.amount).toBe(
+      summary.budget.cumulative.status === 'calculated'
+        ? summary.budget.cumulative.value.amount
+        : null,
+    )
+  })
+
   it('처리량 측정값 파일을 읽어 기준정보의 가동률로 월 처리량을 구하고 시나리오에 적용한다', async () => {
     // Arrange
     const container = createContainer()

@@ -417,7 +417,7 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 ### Phase 7: 모델·가격 목록, 인쇄용 보고서, JSON 내보내기
 
 **Goal**: 모델과 공급 채널별 단가를 비교하는 목록 화면, 인쇄용 보고서, JSON 내보내기를 추가하고 2A 성공 기준을 점검한다.
-**Status**: In Progress (7-1, 7-2, 7-3 완료)
+**Status**: In Progress (7-1, 7-2, 7-3, 7-4 완료)
 
 #### 설계 결정 (2026-09-26)
 
@@ -445,8 +445,8 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 - [x] Test 7.2: 모델 목록 유스케이스
   - File(s): `test/unit/application/use-cases/list-model-catalog.test.ts`
   - Scenarios: 품질 등급, 공급 채널, 공개 여부 필터, 같은 모델의 채널별 단가 비교, 공통 지표 표(측정 항목, 값, 출처, 측정일)
-- [ ] Test 7.3: 보고서와 JSON 내보내기
-  - File(s): `test/unit/application/use-cases/build-report.test.ts`, `export-result-json.test.ts`
+- [x] Test 7.3: 보고서와 JSON 내보내기
+  - File(s): `test/unit/application/use-cases/build-report.test.ts`, `export-result-json.test.ts`, `test/unit/application/mappers/result-document.test.ts`, `test/integration/infrastructure/json-result-exporter.test.ts`, `container.test.ts`
   - Scenarios: 화면과 같은 계산 실행 ID, 미산정 값은 `null`과 사유, 가격 버전과 환율 기록 포함
 - [ ] Test 7.4: 화면 (모델 목록 완료, 보고서 남음)
   - File(s): `test/unit/presentation/components/catalog-screen.test.tsx`, `test/unit/presentation/view-models/catalog-view.test.ts`, `report-view.test.tsx`
@@ -457,8 +457,8 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 #### GREEN: Implement to Make Tests Pass
 - [x] Task 7.6: 모델 목록 기준정보와 별칭 사전
   - File(s): `catalogs/2026-06-workbook-models.json`, `catalog-schema.ts`, `json-model-catalog-repository.ts`, `src/domain/services/model-catalog.ts`, `src/application/reference-data/model-catalog.ts`, `model-catalog-repository.ts`
-- [ ] Task 7.7: 목록, 보고서, JSON 유스케이스와 어댑터 (목록 완료)
-  - File(s): `src/application/use-cases/list-model-catalog.ts`, `build-report.ts`, `export-result-json.ts`, `src/infrastructure/export/json-result-exporter.ts`
+- [x] Task 7.7: 목록, 보고서, JSON 유스케이스와 어댑터
+  - File(s): `src/application/use-cases/list-model-catalog.ts`, `build-report.ts`, `export-result-json.ts`, `src/application/dtos/report.ts`, `result-document.ts`, `src/application/mappers/result-document.ts`, `src/infrastructure/export/json-result-exporter.ts`, `file-name.ts`
 - [ ] Task 7.8: `/catalog`, `/report` 화면 (`/catalog` 완료)
   - File(s): `src/app/catalog/`, `src/app/report/`, `src/presentation/components/catalog-screen.tsx`, `report-view.tsx`
 
@@ -502,7 +502,7 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 - Phase 4: 100%
 - Phase 5: 100%
 - Phase 6: 98% (6-1 캐시·배치 단가와 실험 계산 서비스, 6-2 실험 설정과 실험 유스케이스, 6-3 실험 화면, 6-4 시나리오 저장, 검토 결함 수정 완료, 수정 검토와 main 반영 남음)
-- Phase 7: 45% (7-1 모델 목록 기준정보, 7-2 모델 목록 유스케이스, 7-3 모델 목록 화면 완료)
+- Phase 7: 60% (7-1 모델 목록 기준정보, 7-2 모델 목록 유스케이스, 7-3 모델 목록 화면, 7-4 보고서와 JSON 내보내기 유스케이스 완료)
 
 Overall: 71% (7단계 중 5단계 완료)
 
@@ -724,3 +724,11 @@ Overall: 71% (7단계 중 5단계 완료)
 - 모델 목록 화면(7-3): `/catalog`(이동 막대의 '모델·가격 목록')에 필터 막대, 모델 목록 표, 모델 상세, 연결하지 않은 이름 표를 두었다. 결과 영역의 폭이 1080px 이상이면 모델 목록과 모델 상세를 한 행에 두고, 목록을 내려 보는 동안 모델 상세를 문맥 막대 아래에 고정한다. 고정 위치는 6단계 수정과 같이 막대의 실제 높이(`--bar-offset`)를 사용한다. 모델 상세는 채널별 단가를 채널, 기록, 단가와 단위의 3열 표로 보여주고, 단위가 다른 단가는 환산하지 않으며 전환 지점 화면으로 안내한다. 또한 좁은 화면에서 키보드로 모델을 고르면 화면 아래의 모델 상세 제목으로 초점을 옮긴다.
 - 7-1~7-3은 6단계 검토 동안 별도 브랜치에 보관했고, 6단계 수정(9e84ad0) 위로 옮긴 뒤 린트 경고 1건(사용하지 않는 변수)과 모델 상세의 고정 위치 변수를 고쳤다.
 - 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(모듈 235개, 위반 0건), 단위·통합 테스트 1,772개 통과(구문 커버리지 98.8%, 분기 커버리지 91.9%, 모델 목록 유스케이스 구문 98.1%), `pnpm build`, E2E 111개 통과(모델 목록 흐름 4개, 공통 틀 배치 4개, 모델 목록 배치 4개 추가). 캡처는 1920×1080, 2560×1440, 1440×900, 1536×864, 390×844에서 가로 넘침이 없다.
+
+### Phase 7-4 구현 (2026-09-26)
+
+- 보고서 읽기 모델: `BuildReport`는 시나리오를 한 번 준비(`prepareScenario`)하고, 시나리오 개요(`toScenarioOverview`), 의사결정 요약(`composeSummary`), 업무별 조합(`buildMixView`)의 계산 함수를 같은 준비 결과에 적용한다. 따라서 보고서의 계산 실행 ID와 금액은 세 화면의 유스케이스 결과와 같고, 테스트는 세 유스케이스의 결과와 보고서를 직접 비교한다. 또한 보고서는 결과 통화(계산 통화, 표시 통화, 적용 환율)를 기록하며, 사용자가 환율을 입력해도 기준정보 환율의 값, 기준일, 원본 위치를 함께 기록한다. 준비 결과에는 표시 통화 환산(`conversion`)을 추가했고, 입력 해시와 계산 실행 ID는 바뀌지 않는다.
+- JSON 결과 문서: `ExportResultJson`은 보고서 읽기 모델을 형식 이름 `ai-cost-dashboard/result`, 형식 버전 1의 문서로 옮기고, `DocumentExporter` 포트의 어댑터(`JsonResultExporter`)가 들여쓰기 2칸의 JSON 파일(`ai-cost-<계산 실행 ID>.json`)로 만든다. 문서는 계산 실행 기록(기준정보 버전, 가격 기준 시점, 검증 상태, 엔진 버전, 입력 해시), 결과 통화와 환율, 시나리오 입력, 업무별 선택 대안과 배분 금액, 선택 조합과 기준안의 합계, 비교 조건 문제, 결론, 단위 비용, 예산 대비 차이, 가정별 변화 폭, 자체 운영 전환 기준, 확인 사항을 기록한다. 반면 계산 근거는 문서 크기를 줄이기 위해 포함하지 않고, 문서의 시나리오 입력을 대시보드에서 불러와 확인하게 한다.
+- 6단계 검토 확인 항목 C4(JSON의 부분합 표기)를 반영했다. 산정하지 못한 금액과 적용할 수 없는 금액은 0으로 채우지 않고 `amount`, `currency`, `original`을 `null`로 두며 사유 코드와 누락 항목을 기록한다. 또한 미산정 합계 중 확인된 구성 요소의 합계는 합계 전체가 아니므로 `amount`가 아니라 `knownPartial`에 따로 기록한다. 이 규칙은 부분합을 `amount`에 넣는 변형 코드로 테스트 2개가 실패하는 것을 확인했다. 그리고 선택하지 않은 속성도 생략하지 않고 `null`이나 빈 배열로 기록하므로, 문서를 JSON으로 직렬화해도 값이 바뀌지 않는다.
+- 파일 이름 규칙(운영체제에서 사용할 수 없는 문자를 하이픈으로 바꾸는 규칙)은 CSV 어댑터와 JSON 어댑터가 함께 사용하도록 `src/infrastructure/export/file-name.ts`로 옮겼다.
+- 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(모듈 242개, 위반 0건), 단위·통합 테스트 1,814개 통과(구문 커버리지 98.7%, 분기 커버리지 92.0%, 새 유스케이스와 어댑터 구문 100%, 문서 매퍼 구문 97.8%·분기 100%).

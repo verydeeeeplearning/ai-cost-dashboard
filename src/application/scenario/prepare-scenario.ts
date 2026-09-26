@@ -35,6 +35,8 @@ export interface PreparedScenario {
   readonly record: CalculationRecordDto
   /** 결과 금액을 시나리오의 표시 통화로 바꾸는 매퍼다. 결과 DTO의 금액은 모두 이 매퍼로 만든다. */
   readonly display: MoneyDisplay
+  /** 표시 통화 환산이다. 표시 통화가 기준정보 통화와 같으면 없다. */
+  readonly conversion?: CurrencyConversion
 }
 
 export interface PrepareOptions {
@@ -88,6 +90,7 @@ export async function prepareScenario(
     model,
     record: Object.freeze(record),
     display: moneyDisplayOf(conversion?.rate),
+    ...(conversion === undefined ? {} : { conversion }),
   })
 }
 

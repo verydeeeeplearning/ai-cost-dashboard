@@ -1,0 +1,242 @@
+import type { KnownIssueDto } from '@/application/dtos/common'
+import type {
+  DecisionConditionDto,
+  DecisionQuestionTypeDto,
+  DecisionReasonDto,
+  DecisionStatusDto,
+} from '@/application/dtos/decision-summary'
+import type { AppliedExchangeRateDto } from '@/application/dtos/report'
+import type { BudgetMode, ScenarioInput, ThroughputSource } from '@/application/dtos/scenario-input'
+
+/** JSON 결과 문서의 형식 이름이다. 문서를 읽는 프로그램은 형식 이름과 버전으로 문서 구조를 확인한다. */
+export const RESULT_DOCUMENT_FORMAT = 'ai-cost-dashboard/result'
+
+/** JSON 결과 문서의 형식 버전이다. 기존 속성의 의미를 바꾸거나 속성을 삭제하면 버전을 올린다. */
+export const RESULT_DOCUMENT_VERSION = 1
+
+/** 금액과 통화다. 금액은 자릿수를 잃지 않도록 10진 문자열로 기록한다. */
+export interface ResultAmountDto {
+  readonly amount: string
+  readonly currency: string
+}
+
+/** 금액이다. 표시 통화로 환산했으면 환산 전 금액을 original에 기록하고, 환산하지 않았으면 original은 null이다. */
+export interface ResultMoneyDto extends ResultAmountDto {
+  readonly original: ResultAmountDto | null
+}
+
+/**
+ * 비용 값이다. 산정하지 못했거나(unknown) 적용할 수 없는(not_applicable) 금액은 0으로 채우지 않고 amount, currency,
+ * original을 null로 두며 사유 코드를 기록한다. 미산정 합계 중 확인된 구성 요소의 합계는 합계 전체가 아니므로, amount가
+ * 아니라 knownPartial에 따로 기록한다.
+ */
+export interface ResultCostDto {
+  readonly status: 'calculated' | 'unknown' | 'not_applicable'
+  readonly amount: string | null
+  readonly currency: string | null
+  readonly original: ResultAmountDto | null
+  readonly reasonCode: string | null
+  /** 미산정 금액을 계산하는 데 필요하지만 기준정보나 입력에 없는 항목이다. */
+  readonly missingFields: readonly string[]
+  readonly knownPartial: ResultMoneyDto | null
+}
+
+/** 비율이다. 산정하지 못했거나 적용할 수 없으면 value가 null이고 사유 코드를 기록한다. */
+export interface ResultRatioDto {
+  readonly status: 'calculated' | 'unknown' | 'not_applicable'
+  readonly value: string | null
+  readonly reasonCode: string | null
+}
+
+/** 계산 실행 기록이다. 같은 입력, 기준정보 릴리스, 엔진 버전은 같은 inputHash와 runId를 만든다. */
+export interface ResultRecordDto {
+  readonly runId: string
+  readonly inputHash: string
+  readonly engineVersion: string
+  readonly releaseId: string
+  readonly releaseTitle: string
+  /** 기준정보 단가의 기준 시점이다. */
+  readonly priceAsOf: string
+  /** 기준정보 값의 검증 상태다. */
+  readonly verification: 'unverified' | 'verified'
+}
+
+/** 결과 금액의 계산 통화, 표시 통화, 적용 환율이다. */
+export interface ResultCurrencyRecordDto {
+  readonly calculation: string
+  readonly display: string
+  /** 적용 환율이다. 표시 통화가 계산 통화와 같으면 null이다. */
+  readonly exchangeRate: AppliedExchangeRateDto | null
+}
+
+export interface ResultPeriodDto {
+  readonly periodId: string
+  readonly label: string
+  readonly months: string
+  readonly employees: string
+}
+
+/** 업무 하나의 선택 대안과 기준안 대안, 선택 대안에서 이 업무에 배분한 기간별 금액과 누적 금액이다. */
+export interface ResultWorkloadDto {
+  readonly workloadId: string
+  readonly name: string
+  readonly optionId: string
+  readonly optionName: string
+  readonly baselineOptionId: string
+  readonly baselineOptionName: string
+  readonly periods: readonly { readonly periodId: string; readonly cost: ResultCostDto }[]
+  readonly cumulative: ResultCostDto
+}
+
+/** 조합 하나의 기간 합계, 대안별 누적 금액, 누적 합계다. */
+export interface ResultMixTotalsDto {
+  readonly periods: readonly {
+    readonly periodId: string
+    readonly total: ResultCostDto
+    readonly cumulative: ResultCostDto
+  }[]
+  /** 조합이 사용하는 대안별 누적 금액이다. 기준정보의 대안 순서를 따른다. */
+  readonly options: readonly {
+    readonly optionId: string
+    readonly name: string
+    readonly workloadIds: readonly string[]
+    readonly cumulative: ResultCostDto
+  }[]
+  readonly cumulative: ResultCostDto
+}
+
+/**
+ * 선택 조합과 기준안을 같은 조건으로 비교할 수 없는 이유다. 비용 포함 범위 문제는 optionId와 missingComponents를,
+ * 조건 값 문제는 대안별 값(entries)을 기록한다.
+ */
+export interface ResultComparabilityIssueDto {
+  readonly code: string
+  readonly optionId: string | null
+  readonly missingComponents: readonly string[]
+  readonly entries: readonly { readonly optionId: string; readonly value: string }[]
+}
+
+/** 선택 조합과 기준안의 비교다. 차이는 선택 조합의 누적 금액 − 기준안의 누적 금액이다. */
+export interface ResultComparisonDto {
+  readonly difference: ResultCostDto
+  readonly changeRate: ResultRatioDto
+  readonly comparable: boolean
+  readonly issues: readonly ResultComparabilityIssueDto[]
+}
+
+/** 결정 질문 하나의 결론이다. 문장이 아니라 상태, 권장 조합, 조건, 사유 코드로 기록한다. */
+export interface ResultDecisionDto {
+  readonly questionType: DecisionQuestionTypeDto
+  readonly status: DecisionStatusDto
+  /** 권장 조합이다. 결론 표시 조건을 충족하지 않아 권장 조합을 구성하지 않았으면 null이다. */
+  readonly recommendation: {
+    readonly selection: readonly { readonly workloadId: string; readonly optionId: string }[]
+    readonly total: ResultMoneyDto
+    /** 기준안 대비 차이다. 필요 예산 질문처럼 기준안과 비교하지 않으면 null이다. */
+    readonly baseline: {
+      readonly difference: ResultMoneyDto
+      /** 증감률이다. 기준안의 누적 금액이 0이면 null이다. */
+      readonly changeRate: string | null
+    } | null
+  } | null
+  readonly conditions: readonly DecisionConditionDto[]
+  readonly reasons: readonly DecisionReasonDto[]
+}
+
+/** 선택 조합의 단위 비용이다. */
+export interface ResultUnitCostsDto {
+  /** 전체 기간의 누적 비용 ÷ 사용자·월 합계다. */
+  readonly costPerUserPerMonth: ResultCostDto
+  /** 전체 기간의 누적 비용 ÷ 요청 수 합계다. */
+  readonly costPerRequest: ResultCostDto
+  readonly periods: readonly {
+    readonly periodId: string
+    readonly costPerUserPerMonth: ResultCostDto
+    readonly costPerRequest: ResultCostDto
+  }[]
+}
+
+/** 예산 대비 차이다. 차이는 전망 − 예산이며, 양수이면 전망이 예산을 넘는다. */
+export interface ResultBudgetVarianceDto {
+  readonly budget: ResultMoneyDto
+  readonly forecast: ResultCostDto
+  readonly variance: ResultCostDto
+  readonly varianceRate: ResultRatioDto
+}
+
+/** 누적 예산 대비 차이와 기간별 예산 대비 차이다. */
+export interface ResultBudgetDto extends ResultBudgetVarianceDto {
+  readonly mode: BudgetMode
+  /** 기간별 예산을 입력했을 때만 기간별 차이를 기록하고, 총액 예산이면 비어 있다. */
+  readonly periods: readonly (ResultBudgetVarianceDto & { readonly periodId: string })[]
+}
+
+export interface ResultAssumptionOutcomeDto {
+  readonly total: ResultCostDto
+  readonly preferred: 'selection' | 'baseline' | 'undetermined'
+}
+
+/** 확인이 필요한 가정의 낮은 값, 기준값, 높은 값별 선택 조합 누적 금액과 변화 폭이다. */
+export interface ResultAssumptionDto {
+  readonly assumptionId: string
+  readonly label: string
+  readonly note: string
+  readonly sourceRef: string | null
+  readonly low: ResultAssumptionOutcomeDto
+  readonly base: ResultAssumptionOutcomeDto
+  readonly high: ResultAssumptionOutcomeDto
+  readonly swing: ResultCostDto
+  readonly changesDecision: boolean
+}
+
+/** 자체 운영 전환의 기준이 되는 GPU 처리량이다. */
+export interface ResultTippingPointDto {
+  readonly selfHostOptionId: string
+  readonly apiOptionId: string
+  readonly periodId: string
+  readonly monthlyTokens: string
+  /** 계산에 사용한 GPU당 월 처리량 가정이다. */
+  readonly throughput: {
+    readonly tokensPerGpuPerMonth: string
+    readonly source: ThroughputSource
+    readonly sourceRef: string | null
+    readonly measuredAt: string | null
+  }
+  readonly operatingCostPerMonth: ResultCostDto
+  readonly result: {
+    readonly status: 'found' | 'not_found' | 'unknown'
+    /** 전환 기준 처리량이다. 찾지 못했으면 null이다. */
+    readonly tokensPerGpuPerMonth: string | null
+    readonly selfHostCost: ResultMoneyDto | null
+    readonly apiCost: ResultMoneyDto | null
+    readonly reasonCode: string | null
+    readonly missingFields: readonly string[]
+  }
+}
+
+/**
+ * JSON 내보내기 문서(형식 버전 1)다. 보고서 읽기 모델의 결과를 옮기며, 선택하지 않은 속성도 생략하지 않고 null이나
+ * 빈 배열로 기록한다. 계산 근거는 포함하지 않으므로, 근거는 문서의 시나리오 입력을 대시보드에서 불러와 확인한다.
+ */
+export interface ResultDocumentDto {
+  readonly format: typeof RESULT_DOCUMENT_FORMAT
+  readonly version: typeof RESULT_DOCUMENT_VERSION
+  readonly record: ResultRecordDto
+  readonly currency: ResultCurrencyRecordDto
+  /** 계산에 사용한 시나리오 입력이다. 같은 기준정보 릴리스와 엔진 버전으로 같은 결과를 다시 계산할 수 있다. */
+  readonly scenario: ScenarioInput
+  readonly workloadSet: { readonly id: string; readonly name: string }
+  readonly periods: readonly ResultPeriodDto[]
+  readonly workloads: readonly ResultWorkloadDto[]
+  readonly selected: ResultMixTotalsDto
+  readonly baseline: ResultMixTotalsDto
+  readonly comparison: ResultComparisonDto
+  readonly decisions: readonly ResultDecisionDto[]
+  readonly unitCosts: ResultUnitCostsDto
+  /** 예산 대비 차이다. 예산을 입력하지 않았으면 null이다. */
+  readonly budget: ResultBudgetDto | null
+  readonly assumptions: readonly ResultAssumptionDto[]
+  /** 자체 운영 전환 기준이다. 전환 기준을 계산할 GPU 대안과 같은 등급의 API 대안이 없으면 null이다. */
+  readonly tippingPoint: ResultTippingPointDto | null
+  readonly knownIssues: readonly KnownIssueDto[]
+}

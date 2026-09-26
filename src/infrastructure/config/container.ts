@@ -2,11 +2,13 @@ import type { ScenarioRepository } from '@/application/ports/scenario-repository
 import type { ShareStateCodec } from '@/application/ports/share-state-codec'
 import { AnalyzeCrossover } from '@/application/use-cases/analyze-crossover'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
+import { BuildReport } from '@/application/use-cases/build-report'
 import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
 import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision-summary'
 import { CreateDefaultScenario } from '@/application/use-cases/create-default-scenario'
 import { DeleteScenario } from '@/application/use-cases/delete-scenario'
 import { ExportResultCsv } from '@/application/use-cases/export-result-csv'
+import { ExportResultJson } from '@/application/use-cases/export-result-json'
 import { ImportThroughputMeasurements } from '@/application/use-cases/import-throughput-measurements'
 import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import { ListScenarios } from '@/application/use-cases/list-scenarios'
@@ -15,6 +17,7 @@ import { RunOptimizationExperiments } from '@/application/use-cases/run-optimiza
 import { SaveScenario } from '@/application/use-cases/save-scenario'
 import { SwitchWorkloadSet } from '@/application/use-cases/switch-workload-set'
 import { CsvResultExporter } from '@/infrastructure/export/csv-result-exporter'
+import { JsonResultExporter } from '@/infrastructure/export/json-result-exporter'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { ThroughputCsvParser } from '@/infrastructure/import/throughput-csv-parser'
 import {
@@ -41,6 +44,8 @@ export interface Container {
   readonly loadScenario: LoadScenario
   readonly deleteScenario: DeleteScenario
   readonly exportResultCsv: ExportResultCsv
+  readonly buildReport: BuildReport
+  readonly exportResultJson: ExportResultJson
   readonly importThroughputMeasurements: ImportThroughputMeasurements
   readonly listModelCatalog: ListModelCatalog
   readonly shareStateCodec: ShareStateCodec
@@ -90,6 +95,11 @@ export function createContainer(options: ContainerOptions = {}): Container {
     loadScenario: new LoadScenario({ ...dependencies, scenarios }),
     deleteScenario: new DeleteScenario({ scenarios }),
     exportResultCsv: new ExportResultCsv({ ...dependencies, exporter: new CsvResultExporter() }),
+    buildReport: new BuildReport(dependencies),
+    exportResultJson: new ExportResultJson({
+      ...dependencies,
+      exporter: new JsonResultExporter(),
+    }),
     importThroughputMeasurements: new ImportThroughputMeasurements({
       referenceData,
       parser: new ThroughputCsvParser(),

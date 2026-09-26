@@ -1,4 +1,5 @@
 import type { ExportTable, ExportedFile, ResultExporter } from '@/application/ports/result-exporter'
+import { exportFileName } from './file-name'
 
 const BOM = '﻿'
 const LINE_BREAK = '\r\n'
@@ -14,7 +15,7 @@ export class CsvResultExporter implements ResultExporter {
   exportTable(table: ExportTable, baseName: string): ExportedFile {
     const lines = [table.columns, ...table.rows].map((row) => row.map(csvField).join(','))
     return {
-      fileName: `${baseName.replace(/[^A-Za-z0-9._-]+/g, '-')}.csv`,
+      fileName: exportFileName(baseName, 'csv'),
       mimeType: 'text/csv;charset=utf-8',
       content: BOM + lines.map((line) => line + LINE_BREAK).join(''),
     }

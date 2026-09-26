@@ -45,7 +45,8 @@ export class BuildDeploymentMix {
   }
 }
 
-function buildMixView({ model, record, display }: PreparedScenario): MixViewDto {
+/** 준비한 시나리오의 업무별 조합을 만든다. 보고서도 이 함수로 조합을 만든다. */
+export function buildMixView({ model, record, display }: PreparedScenario): MixViewDto {
   const { selection, baselineSelection } = model.input
   const selected = evaluateMix(model, selection)
   const baseline = evaluateMix(model, baselineSelection)

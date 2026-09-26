@@ -1,0 +1,66 @@
+import type { ReportDto, ResultCurrencyDto } from '@/application/dtos/report'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { Result } from '@/application/errors'
+import { deepFreeze } from '@/application/mappers/deep-freeze'
+import {
+  prepareScenario,
+  runUseCase,
+  type PreparedScenario,
+  type ScenarioDependencies,
+} from '@/application/scenario/prepare-scenario'
+import { required } from '@/application/scenario/required'
+import { buildMixView } from './build-deployment-mix'
+import { toScenarioOverview } from './calculate-scenario'
+import { composeSummary } from './compose-decision-summary'
+
+/**
+ * 인쇄용 보고서의 데이터를 만든다. 시나리오를 한 번 준비하고, 시나리오 개요, 의사결정 요약, 업무별 조합 화면의 계산
+ * 함수를 같은 준비 결과에 적용한다. 따라서 보고서의 계산 실행 ID와 금액은 각 화면과 같다.
+ */
+export class BuildReport {
+  constructor(private readonly dependencies: ScenarioDependencies) {}
+
+  execute(input: ScenarioInput): Promise<Result<ReportDto>> {
+    return runUseCase(async () => reportOf(await prepareScenario(input, this.dependencies)))
+  }
+}
+
+/** 준비한 시나리오로 보고서 읽기 모델을 만든다. JSON 내보내기도 같은 읽기 모델을 사용한다. */
+export function reportOf(prepared: PreparedScenario): ReportDto {
+  return deepFreeze({
+    record: prepared.record,
+    currency: currencyOf(prepared),
+    overview: toScenarioOverview(prepared),
+    summary: composeSummary(prepared),
+    mix: buildMixView(prepared),
+  })
+}
+
+/**
+ * 결과 금액의 통화와 적용 환율이다. 사용자가 환율을 입력해도 기준정보 환율의 값, 기준일, 원본 위치를 함께 기록해
+ * 두 환율을 비교할 수 있게 한다.
+ */
+function currencyOf({ release, model, conversion }: PreparedScenario): ResultCurrencyDto {
+  if (conversion === undefined) {
+    return { calculation: release.currency, display: release.currency }
+  }
+  const { rate } = conversion
+  const reference = required(
+    release.exchangeRates.find(({ currency }) => currency === rate.to),
+    `exchangeRates.${rate.to}`,
+  )
+  return {
+    calculation: release.currency,
+    display: rate.to,
+    exchangeRate: {
+      value: rate.value.toString(),
+      unit: rate.unit,
+      userInput: model.input.exchangeRate !== undefined,
+      reference: {
+        value: reference.rate.toString(),
+        asOf: reference.asOf,
+        sourceRef: reference.sourceRef,
+      },
+    },
+  }
+}

@@ -57,7 +57,12 @@ export class CalculateScenario {
   }
 }
 
-function toScenarioOverview({ release, model, record }: PreparedScenario): ScenarioOverviewDto {
+/** 준비한 시나리오의 개요를 만든다. 보고서도 이 함수로 개요를 만든다. */
+export function toScenarioOverview({
+  release,
+  model,
+  record,
+}: PreparedScenario): ScenarioOverviewDto {
   const { pricingCondition } = model.input
   return deepFreeze({
     record,
