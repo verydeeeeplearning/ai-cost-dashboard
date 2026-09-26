@@ -449,6 +449,48 @@ describe('CrossoverScreen', () => {
   })
 })
 
+describe('CrossoverScreen 입력 오류 복구', () => {
+  it('처음 계산에서 입력 오류가 있으면 오류 항목을 알리고, 기본 시나리오로 다시 시작할 수 있게 한다', async () => {
+    // Arrange
+    const invalid = {
+      ok: false,
+      error: {
+        code: 'INVALID_SCENARIO',
+        message: '시나리오 입력이 규칙을 벗어났다.',
+        issues: [
+          {
+            path: 'workloads.chat.users.Y1',
+            code: 'EXCEEDS_EMPLOYEES',
+            message: '업무 사용자 수는 기간 직원 수를 넘을 수 없다',
+          },
+        ],
+      },
+    } as const
+    const onStartWithDefault = vi.fn()
+    render(
+      <CrossoverScreen
+        initialScenario={syntheticScenario()}
+        services={{
+          calculateScenario: async () => invalid,
+          analyzeCrossover: async () => invalid,
+          importMeasurements: async () => success(measured),
+        }}
+        onStartWithDefault={onStartWithDefault}
+      />,
+    )
+    const alert = await screen.findByRole('alert')
+
+    // Act
+    await userEvent.click(within(alert).getByRole('button', { name: '기본 시나리오로 시작' }))
+
+    // Assert
+    expect(within(alert).getByRole('listitem')).toHaveTextContent(
+      '업무 사용자 수는 기간 직원 수를 넘을 수 없다',
+    )
+    expect(onStartWithDefault).toHaveBeenCalledOnce()
+  })
+})
+
 describe('CrossoverScreen 표시 통화', () => {
   it('원화로 표시해도 운영 고정비 입력 칸은 기준정보 통화(USD)의 금액을 보여준다', async () => {
     // Act

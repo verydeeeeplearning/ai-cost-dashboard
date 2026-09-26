@@ -215,6 +215,72 @@ test.describe('문맥 막대 배치', () => {
   })
 })
 
+test.describe('환율 입력 오류의 배치', () => {
+  for (const viewport of [
+    { width: 390, height: 844 },
+    { width: 768, height: 1024 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 환율 입력 오류를 흐름 안에 표시해 문맥 막대의 다른 항목을 가리지 않는다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/')
+      const bar = page.getByRole('banner', { name: '시나리오 정보' })
+      await bar.getByRole('combobox', { name: '표시 통화' }).selectOption('KRW')
+      const rate = bar.getByRole('textbox', { name: '환율 (KRW/USD)' })
+      await rate.fill('abc')
+      await rate.press('Enter')
+      const error = bar.getByText('환율은 0보다 큰 숫자로 입력한다.')
+      await expect(error).toBeVisible()
+
+      const overlaps = await error.evaluate((node) => {
+        const box = node.getBoundingClientRect()
+        const barNode = node.closest('header')
+        const others = Array.from(barNode?.querySelectorAll('button, dd, select, a') ?? []).filter(
+          (other) => !other.contains(node) && !node.contains(other),
+        )
+        return others
+          .map((other) => ({ text: other.textContent, rect: other.getBoundingClientRect() }))
+          .filter(
+            ({ rect }) =>
+              rect.width > 0 &&
+              rect.left < box.right &&
+              box.left < rect.right &&
+              rect.top < box.bottom &&
+              box.top < rect.bottom,
+          )
+          .map(({ text }) => text)
+      })
+      expect(overlaps).toEqual([])
+    })
+  }
+
+  for (const viewport of [
+    { width: 1024, height: 768 },
+    { width: 1440, height: 900 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 환율 입력 오류는 입력 칸에 초점이 있을 때만 겹쳐 표시하고, 초점을 옮기면 입력 칸의 오류 표시만 남긴다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/')
+      const bar = page.getByRole('banner', { name: '시나리오 정보' })
+      await bar.getByRole('combobox', { name: '표시 통화' }).selectOption('KRW')
+      const rate = bar.getByRole('textbox', { name: '환율 (KRW/USD)' })
+      await rate.fill('abc')
+      await rate.press('Enter')
+      const error = bar.getByText('환율은 0보다 큰 숫자로 입력한다.')
+      await expect(error).toBeVisible()
+
+      await rate.press('Tab')
+
+      await expect(error).toBeHidden()
+      await expect(rate).toHaveAttribute('aria-invalid', 'true')
+      await expect(rate).toHaveValue('abc')
+    })
+  }
+})
+
 test.describe('조합 표 가로 스크롤', () => {
   for (const viewport of [
     { width: 1920, height: 1080 },
@@ -251,6 +317,47 @@ test.describe('조합 표 가로 스크롤', () => {
       expect(layout?.headers.length).toBeGreaterThan(1)
       for (const left of layout?.headers ?? []) {
         expect(left).toBeGreaterThanOrEqual(0)
+      }
+    })
+  }
+
+  for (const viewport of [
+    { width: 1920, height: 1080 },
+    { width: 1440, height: 900 },
+    { width: 390, height: 844 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 가로로 스크롤한 표에서 Shift+Tab으로 초점을 옮겨도 초점 요소가 업무 열에 가려지지 않는다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/mix')
+      await page
+        .getByRole('combobox', { name: '견적 방식' })
+        .selectOption({ label: '업무 단위 견적' })
+      await page.getByRole('checkbox', { name: '우위 대안만 표시' }).uncheck()
+      const table = page.getByRole('table', { name: '업무별 배포 방식 조합' })
+      const row = table
+        .getByRole('row')
+        .filter({ has: page.getByRole('rowheader', { name: /이메일 초안\(외부 발송\)/ }) })
+      const buttons = row.locator('td button')
+      const count = await buttons.count()
+      expect(count).toBeGreaterThan(2)
+
+      // 행의 마지막 버튼에서 Shift+Tab으로 첫 버튼까지 돌아오며, 초점을 받은 버튼이 업무 열과 오른쪽 간격 아래에
+      // 들어가지 않았는지 확인한다.
+      await buttons.last().focus()
+      for (let step = 1; step < count; step += 1) {
+        await page.keyboard.press('Shift+Tab')
+        const overlap = await page.evaluate(() => {
+          const focused = document.activeElement
+          const sticky = focused?.closest('tr')?.querySelector('th')
+          if (focused === null || sticky === null || sticky === undefined) {
+            return Number.NaN
+          }
+          const covered = sticky.getBoundingClientRect().right + 5
+          return Math.max(0, covered - focused.getBoundingClientRect().left)
+        })
+        expect(overlap).toBeLessThanOrEqual(1)
       }
     })
   }

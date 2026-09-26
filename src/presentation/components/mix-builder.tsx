@@ -11,6 +11,7 @@ import { withDisplaySettings } from '@/presentation/view-models/scenario-edits'
 import { totalsEvidence, type TotalsTarget } from '@/presentation/view-models/totals-evidence'
 import { ConditionTable } from './condition-table'
 import { Panel } from './dashboard-grid'
+import { CalculationFailure } from './scenario-gate'
 import { EvidenceDrawer } from './evidence-drawer'
 import styles from './mix-builder.module.css'
 import { MixMatrix } from './mix-matrix'
@@ -28,6 +29,8 @@ interface MixBuilderProps {
   readonly services: MixServices
   /** 시나리오가 바뀔 때마다 호출한다. 공유 링크와 주소를 갱신하는 데 사용한다. */
   readonly onScenarioChange?: (scenario: ScenarioInput) => void
+  /** 처음 계산이 실패했을 때 기본 시나리오로 다시 시작한다. */
+  readonly onStartWithDefault?: () => void
 }
 
 interface Calculated {
@@ -51,7 +54,12 @@ interface EvidenceTarget {
  * 고정해 표시한다. 입력이 바뀌면 유스케이스로 다시 계산하고, 계산이 끝나기 전이나 입력 오류가 있을 때는 이전 결과를
  * 이전 입력 기준이라고 표시한다. 이전 금액을 새 결과처럼 보여주지 않는다.
  */
-export function MixBuilder({ initialScenario, services, onScenarioChange }: MixBuilderProps) {
+export function MixBuilder({
+  initialScenario,
+  services,
+  onScenarioChange,
+  onStartWithDefault,
+}: MixBuilderProps) {
   const [edited, setScenario] = useState(initialScenario)
   // 표시 통화와 환율은 문맥 막대가 바꾸므로 저장소의 값을 사용하고, 다른 입력은 화면에서 바꾼 값을 사용한다.
   const { displayCurrency, exchangeRate } = initialScenario
@@ -101,7 +109,11 @@ export function MixBuilder({ initialScenario, services, onScenarioChange }: MixB
     return error === undefined ? (
       <p role="status">{COPY.mixPage.loading}</p>
     ) : (
-      <p role="alert">{COPY.mixPage.failed(error.code, error.message)}</p>
+      <CalculationFailure
+        text={COPY.mixPage.failed(error.code, error.message)}
+        error={error}
+        {...(onStartWithDefault === undefined ? {} : { onStartWithDefault })}
+      />
     )
   }
 

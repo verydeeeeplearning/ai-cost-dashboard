@@ -366,6 +366,35 @@ describe('BuildDeploymentMix 좌석형 대안', () => {
     expect(view.cells.filter(({ dominatedBy }) => dominatedBy === 'seat-team')).toEqual([])
     expect(cellOf(view, 'analysis', 'api-flagship')?.shownWhenDominantOnly).toBe(true)
   })
+
+  it('응답 속도 목표가 있는 업무에서도 좌석형 칸은 응답 속도만 확인하지 못한 칸보다 우위로 판정하지 않는다', async () => {
+    // Arrange: analysis에 응답 속도 목표를 입력하면 API 칸은 응답 속도를, 좌석형 칸은 응답 속도와 사용량 한도를
+    // 확인하지 못한다.
+    const scenario = withWorkload(
+      withParticipation(
+        syntheticScenario({
+          selection: { chat: 'seat-team', analysis: 'gpu-rental', agent: 'api-flagship' },
+        }),
+        { chat: { Y1: '1', Y2: '1' } },
+      ),
+      'analysis',
+      { responseTarget: RESPONSE_TARGET_50 },
+    )
+
+    // Act
+    const view = await mixOf(scenario, releaseWithSeatOption())
+
+    // Assert
+    expect(cellOf(view, 'analysis', 'seat-team')?.unconfirmed.map(({ code }) => code)).toEqual([
+      'RESPONSE_SPEED_UNCONFIRMED',
+      'SEAT_USAGE_LIMIT',
+    ])
+    expect(cellOf(view, 'analysis', 'api-flagship')?.unconfirmed.map(({ code }) => code)).toEqual([
+      'RESPONSE_SPEED_UNCONFIRMED',
+    ])
+    expect(view.cells.filter(({ dominatedBy }) => dominatedBy === 'seat-team')).toEqual([])
+    expect(cellOf(view, 'analysis', 'api-flagship')?.shownWhenDominantOnly).toBe(true)
+  })
 })
 
 describe('BuildDeploymentMix 응답 속도 조건', () => {

@@ -26,6 +26,7 @@ export function SummaryPage() {
           state={state}
           onStateChange={store.setView}
           onScenarioChange={store.setScenario}
+          onStartWithDefault={store.startWithDefault}
         />
       )}
     </ScenarioGate>
@@ -36,10 +37,12 @@ function SummaryContent({
   state,
   onStateChange,
   onScenarioChange,
+  onStartWithDefault,
 }: {
   readonly state: ReadyScenario
   readonly onStateChange: (view: SummaryViewState) => void
   readonly onScenarioChange: (scenario: ScenarioInput) => void
+  readonly onStartWithDefault: () => void
 }) {
   const editHref = useMemo(() => scenarioHref('/mix', state.scenario, viewOf(state)), [state])
   return (
@@ -50,6 +53,7 @@ function SummaryContent({
       {...(state.questionType === undefined ? {} : { initialQuestion: state.questionType })}
       onStateChange={onStateChange}
       onScenarioChange={onScenarioChange}
+      onStartWithDefault={onStartWithDefault}
       editHref={editHref}
     />
   )

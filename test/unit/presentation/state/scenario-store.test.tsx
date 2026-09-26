@@ -72,6 +72,23 @@ function Screen({ name }: { readonly name: string }) {
   )
 }
 
+/** 현재 시나리오를 transform으로 바꿔 설정하는 버튼이다. */
+function Setter({ transform }: { readonly transform: (scenario: ScenarioInput) => ScenarioInput }) {
+  const store = useScenarioStore()
+  const { state } = store
+  return (
+    <button
+      type="button"
+      onClick={() => state.status === 'ready' && store.setScenario(transform(state.scenario))}
+    >
+      변형 설정
+    </button>
+  )
+}
+
+const reversedEntries = <T extends object>(value: T): T =>
+  Object.fromEntries(Object.entries(value).reverse()) as T
+
 function provider(services: ScenarioStoreServices, locationKey: string, children: ReactNode) {
   return (
     <ScenarioStoreProvider services={services} locationKey={locationKey}>
@@ -168,6 +185,50 @@ describe('ScenarioStoreProvider', () => {
 
     // Assert
     expect(services.writeToUrl).not.toHaveBeenCalled()
+  })
+
+  it.each<[string, (scenario: ScenarioInput) => ScenarioInput, number]>([
+    ['값이 undefined인 속성 추가', (scenario) => ({ ...scenario, budget: undefined }), 0],
+    [
+      '중첩 객체의 속성 순서 변경',
+      (scenario) => ({ ...scenario, selection: reversedEntries(scenario.selection) }),
+      0,
+    ],
+    [
+      '요구 품질 등급을 설정하지 않음(null)으로 변경',
+      (scenario) => ({
+        ...scenario,
+        workloads: scenario.workloads.map((workload, index) =>
+          index === 0 ? { ...workload, requiredTier: null } : workload,
+        ),
+      }),
+      1,
+    ],
+    [
+      '업무 배열 순서 변경',
+      (scenario) => ({ ...scenario, workloads: scenario.workloads.toReversed() }),
+      1,
+    ],
+  ])('시나리오의 내용이 같을 때만 주소 기록을 건너뛴다: %s', async (_label, transform, writes) => {
+    // Arrange
+    const services = fakeServices()
+    render(
+      provider(
+        services,
+        '/',
+        <>
+          <Screen name="요약" />
+          <Setter transform={transform} />
+        </>,
+      ),
+    )
+    await screen.findByText(/^요약: 직원 1000/)
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: '변형 설정' }))
+
+    // Assert
+    expect(services.writeToUrl).toHaveBeenCalledTimes(writes)
   })
 
   it('화면 위치가 바뀌면 현재 시나리오와 보기 상태를 주소에 다시 기록한다', async () => {

@@ -303,7 +303,7 @@ export const COPY = {
     modelSummary: (first: string, rest: number) => `${first} 외 ${rest}개`,
     dominantOnly: '우위 대안만 표시',
     dominantHint:
-      '선택 시 합계가 같거나 낮고 품질 등급이 같거나 높은 대안이 있는 칸은 우위를 잃는다. 반면 확인 필요 조건(응답 속도 자료 없음, 좌석형 사용량 한도)이 있는 대안은 모든 조건을 확인한 대안보다 우위로 판정하지 않는다. 선택 칸과 기준안 칸은 항상 표시한다.',
+      '선택 시 합계가 같거나 낮고 품질 등급이 같거나 높은 대안이 있는 칸은 우위를 잃는다. 반면 확인 필요 조건(응답 속도 자료 없음, 좌석형 사용량 한도)이 있는 대안은 같은 확인 필요 조건을 모두 가진 대안에 대해서만 우위일 수 있다. 예를 들어 좌석형 칸은 사용량 한도를 확인하지 못했으므로 API 칸과 GPU 칸보다 우위로 판정하지 않는다. 선택 칸과 기준안 칸은 항상 표시한다.',
     notDominant: '우위 아님',
     betterOption: (option: string) => `더 나은 대안: ${option}`,
     hiddenDominated: (count: number) => `우위를 잃은 대안 ${count}개를 숨겼다`,
@@ -460,6 +460,9 @@ export const COPY = {
       '다른 버전의 앱에서 만든 공유 링크다. 링크를 만든 사람에게 다시 요청한다.',
     other: (code: string, message: string) => `시나리오를 준비할 수 없다(${code}): ${message}`,
     startWithDefault: '기본 시나리오로 시작',
+    startWithDefaultHint:
+      '입력 오류를 고치려면 기본 시나리오로 다시 시작한다. 이 시나리오에서 바꾼 입력은 적용되지 않는다.',
+    issue: (message: string, path: string) => `${message} (${path})`,
   },
   nav: {
     label: '화면',

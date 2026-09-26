@@ -92,6 +92,32 @@ test.describe('업무별 배포 방식 조합 화면', () => {
     await expect(page.getByTestId('selected-total')).toHaveText('$14.5M')
   })
 
+  test('입력 오류가 있는 시나리오를 새로 고치면 오류 항목을 알리고, 기본 시나리오로 다시 시작할 수 있다', async ({
+    page,
+  }) => {
+    await openMix(page)
+    await page
+      .getByRole('combobox', { name: '견적 방식' })
+      .selectOption({ label: '업무 단위 견적' })
+    await expect(page.getByTestId('selected-total')).toHaveText('$14.5M')
+    await page.getByLabel('연간 직원 수').fill('10000')
+    await expect(page.getByLabel('뉴스레터 초안 연간 사용자 수', { exact: true })).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    )
+
+    await page.reload()
+
+    const alert = page.getByRole('alert').filter({ hasText: 'INVALID_SCENARIO' })
+    await expect(alert.getByRole('listitem').first()).toContainText(
+      '업무 사용자 수는 기간 직원 수를 넘을 수 없다',
+    )
+    await alert.getByRole('button', { name: '기본 시나리오로 시작' }).click()
+
+    await expect(page.getByRole('table', { name: '업무별 배포 방식 조합' })).toBeVisible()
+    await expect(page.getByRole('alert').filter({ hasText: 'INVALID_SCENARIO' })).toHaveCount(0)
+  })
+
   test('업무의 배포 방식을 바꾸면 합계를 다시 계산하고 새로 고쳐도 선택을 유지한다', async ({
     page,
   }) => {

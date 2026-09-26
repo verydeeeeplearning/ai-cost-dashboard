@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { ApplicationErrorDto } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
 import type { ReadyScenario, ScenarioLoadState } from '@/presentation/state/scenario-store'
 import styles from './scenario-gate.module.css'
@@ -31,6 +32,43 @@ export function ScenarioGate({ state, onStartWithDefault, children }: ScenarioGa
       <button type="button" className={styles.button} onClick={onStartWithDefault}>
         {COPY.gate.startWithDefault}
       </button>
+    </div>
+  )
+}
+
+interface CalculationFailureProps {
+  /** 화면별 실패 문구다. */
+  readonly text: string
+  readonly error: ApplicationErrorDto
+  /** 없으면 기본 시나리오로 시작하는 버튼을 표시하지 않는다. */
+  readonly onStartWithDefault?: () => void
+}
+
+/**
+ * 화면의 처음 계산이 실패했을 때의 알림이다. 이전 결과가 없어 계산 조건 표를 그릴 수 없으므로, 입력 오류 항목을
+ * 나열하고 기본 시나리오로 다시 시작할 수 있게 한다. 예를 들어 입력 오류가 있는 시나리오를 새로 고친 경우다.
+ */
+export function CalculationFailure({ text, error, onStartWithDefault }: CalculationFailureProps) {
+  return (
+    <div role="alert" className={styles.alert}>
+      <p>{text}</p>
+      {error.issues.length === 0 ? null : (
+        <ul className={styles.issues}>
+          {error.issues.map((issue) => (
+            <li key={`${issue.path}:${issue.code}`}>
+              {COPY.gate.issue(issue.message, issue.path)}
+            </li>
+          ))}
+        </ul>
+      )}
+      {onStartWithDefault === undefined ? null : (
+        <>
+          <p className={styles.hint}>{COPY.gate.startWithDefaultHint}</p>
+          <button type="button" className={styles.button} onClick={onStartWithDefault}>
+            {COPY.gate.startWithDefault}
+          </button>
+        </>
+      )}
     </div>
   )
 }

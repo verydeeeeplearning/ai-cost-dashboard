@@ -300,7 +300,7 @@ interface ExchangeRateFieldProps {
 
 /**
  * 적용하지 않은 환율 입력이다. base는 입력을 시작할 때 시나리오의 환율이다. 시나리오의 환율이 다른 경로로 바뀌면
- * base가 달라지므로 이 입력을 버린다.
+ * base가 달라지므로 이 입력을 지운다. 따라서 환율이 이전 값으로 돌아와도 버린 입력을 다시 표시하지 않는다.
  */
 interface RateDraft {
   readonly base: string | undefined
@@ -317,6 +317,10 @@ function ExchangeRateField({ scenario, rate, source, onScenarioChange }: Exchang
   const copy = COPY.contextBar
   const id = useId()
   const [stored, setDraft] = useState<RateDraft>()
+  if (stored !== undefined && stored.base !== scenario.exchangeRate) {
+    // 렌더링 중에 버린 입력을 지우면 React가 결과를 그리기 전에 다시 렌더링한다.
+    setDraft(undefined)
+  }
   const draft = stored?.base === scenario.exchangeRate ? stored : undefined
   const rejected = draft?.rejected ?? false
   const unit = `${rate.currency}/${source}`

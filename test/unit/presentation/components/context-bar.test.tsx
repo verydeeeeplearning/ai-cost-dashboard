@@ -470,6 +470,33 @@ describe('ContextBar 표시 통화', () => {
     expect(await rateInput()).toHaveValue('1500')
   })
 
+  it('버린 입력은 시나리오의 환율이 다른 값으로 바뀌었다가 이전 값으로 돌아와도 다시 표시하지 않는다', async () => {
+    // Arrange
+    const props = {
+      services: services(),
+      buildShareUrl: vi.fn(() => 'https://example.test/?s=shared'),
+      download: vi.fn(),
+      onScenarioChange: vi.fn(),
+    }
+    const barWith = (exchangeRate: string) => (
+      <ContextBar
+        state={ready(syntheticScenario({ displayCurrency: 'KRW', exchangeRate }))}
+        {...props}
+      />
+    )
+    const { rerender } = render(barWith('1400'))
+    const input = await rateInput()
+    await userEvent.clear(input)
+    await userEvent.type(input, '1450')
+
+    // Act
+    rerender(barWith('1500'))
+    rerender(barWith('1400'))
+
+    // Assert
+    expect(await rateInput()).toHaveValue('1400')
+  })
+
   it('기준정보 통화로 표시하면 환율 입력 칸이 없다', async () => {
     // Act
     renderBar(ready(), { onScenarioChange: vi.fn() })

@@ -91,7 +91,7 @@ function workloadCells(
               optionId: option.id,
               qualityTier: option.qualityTier,
               cost: totalIfSelected,
-              unconfirmed: cell.unconfirmed.length > 0,
+              unconfirmed: cell.unconfirmed.map(({ code }) => code),
             },
           ],
     ),

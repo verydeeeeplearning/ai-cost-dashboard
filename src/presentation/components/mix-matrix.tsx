@@ -1,6 +1,6 @@
 'use client'
 
-import { Fragment, useId, useState } from 'react'
+import { Fragment, useId, useState, type FocusEvent } from 'react'
 import type { CostValueDto } from '@/application/dtos/common'
 import type { ComparabilityDto, MixCellDto } from '@/application/dtos/mix-view'
 import type { OptionOverviewDto, WorkloadOverviewDto } from '@/application/dtos/scenario-overview'
@@ -41,6 +41,38 @@ interface MixMatrixProps {
  */
 const WORKLOAD_COLUMN_WIDTH = 136
 const MIN_OPTION_COLUMN_WIDTH = 118
+/** 칸 사이 간격(px)이다. mix-matrix.module.css의 border-spacing과 같은 값이다. */
+const CELL_SPACING = 5
+/** 고정한 업무 열과 양쪽 간격이 가리는 가로 스크롤 영역의 왼쪽 폭이다. */
+const STICKY_SCROLL_PADDING = WORKLOAD_COLUMN_WIDTH + 2 * CELL_SPACING
+
+/**
+ * 가로 스크롤 영역 안에서 키보드 초점을 받은 요소가 고정한 업무 열에 가려지거나 오른쪽 끝을 벗어나면 보이도록
+ * 스크롤한다. 브라우저는 스크롤 영역 안에 일부라도 보이는 요소에 초점을 줄 때 스크롤하지 않으므로, 업무 열 아래에
+ * 일부가 들어간 칸을 직접 드러낸다. 마우스로 누른 칸은 이미 보이는 칸이므로 표를 스크롤하지 않는다.
+ */
+function revealFocused(event: FocusEvent<HTMLDivElement>) {
+  const wrap = event.currentTarget
+  const target = event.target
+  if (
+    target === wrap ||
+    !target.matches(':focus-visible') ||
+    target.closest('tr > th:first-child') !== null
+  ) {
+    return
+  }
+  const area = wrap.getBoundingClientRect()
+  const box = target.getBoundingClientRect()
+  const hiddenLeft = area.left + STICKY_SCROLL_PADDING - box.left
+  if (hiddenLeft > 0) {
+    wrap.scrollLeft -= hiddenLeft
+    return
+  }
+  const hiddenRight = box.right - (area.left + wrap.clientWidth)
+  if (hiddenRight > 0) {
+    wrap.scrollLeft += hiddenRight
+  }
+}
 
 /**
  * 업무별 배포 방식 조합 표(시안 C)다. 업무마다 칸 하나를 선택하고, 조건을 충족하지 않는 칸은 사유와 함께
@@ -78,7 +110,11 @@ export function MixMatrix(props: MixMatrixProps) {
           </p>
         )}
       </div>
-      <div className={styles.wrap}>
+      <div
+        className={styles.wrap}
+        style={{ scrollPaddingLeft: STICKY_SCROLL_PADDING }}
+        onFocus={revealFocused}
+      >
         <table
           className={styles.table}
           style={{

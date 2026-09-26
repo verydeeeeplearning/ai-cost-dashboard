@@ -100,7 +100,10 @@ export interface ScenarioInput {
   readonly releaseId: string
   /** 업무 묶음(견적 방식) ID다. 기간과 업무는 이 묶음의 값을 사용한다. */
   readonly workloadSetId: string
-  /** 모든 GPU 임대 대안에 같게 적용하는 단가 조건이다. */
+  /**
+   * 모든 GPU 임대 대안에 같게 적용하는 단가 조건이다. 좌석형 구독의 결제 방식도 정한다. 1년 예약과 3년 약정이면
+   * 연 결제, 온디맨드와 1개월 예약이면 월 결제다.
+   */
   readonly pricingCondition: RentalPricingCondition
   readonly periods: readonly ScenarioPeriodInput[]
   readonly workloads: readonly ScenarioWorkloadInput[]

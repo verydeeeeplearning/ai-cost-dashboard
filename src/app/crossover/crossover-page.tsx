@@ -26,6 +26,7 @@ export function CrossoverPage() {
           initialScenario={scenario}
           services={services}
           onScenarioChange={store.setScenario}
+          onStartWithDefault={store.startWithDefault}
         />
       )}
     </ScenarioGate>

@@ -17,6 +17,7 @@ import { CrossoverControls } from './crossover-controls'
 import { CrossoverRanking } from './crossover-ranking'
 import styles from './crossover-screen.module.css'
 import { EvidenceDrawer } from './evidence-drawer'
+import { CalculationFailure } from './scenario-gate'
 import { ThroughputImport } from './throughput-import'
 import { ThroughputSourceBanner } from './throughput-source-banner'
 
@@ -38,6 +39,8 @@ interface CrossoverScreenProps {
   readonly services: CrossoverServices
   /** 시나리오가 바뀔 때마다 호출한다. 측정값을 적용하면 시나리오의 처리량이 바뀐다. */
   readonly onScenarioChange?: (scenario: ScenarioInput) => void
+  /** 처음 계산이 실패했을 때 기본 시나리오로 다시 시작한다. */
+  readonly onStartWithDefault?: () => void
 }
 
 interface Request {
@@ -72,6 +75,7 @@ export function CrossoverScreen({
   initialScenario,
   services,
   onScenarioChange,
+  onStartWithDefault,
 }: CrossoverScreenProps) {
   const [edited, setRequest] = useState<Request>({ scenario: initialScenario, settings: {} })
   // 표시 통화와 환율은 문맥 막대가 바꾸므로 저장소의 값을 사용한다. 분석 조작 값과 다른 입력은 화면의 값을 유지한다.
@@ -123,7 +127,11 @@ export function CrossoverScreen({
     return error === undefined ? (
       <p role="status">{copy.loading}</p>
     ) : (
-      <p role="alert">{copy.failed(error.code, error.message)}</p>
+      <CalculationFailure
+        text={copy.failed(error.code, error.message)}
+        error={error}
+        {...(onStartWithDefault === undefined ? {} : { onStartWithDefault })}
+      />
     )
   }
 

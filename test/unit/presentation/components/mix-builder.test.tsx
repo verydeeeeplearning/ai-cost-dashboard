@@ -39,6 +39,22 @@ async function renderBuilder() {
 
 const total = () => screen.getByTestId('selected-total')
 
+/** 처음 계산에서 받은 입력 오류다. 업무 사용자 수가 기간 직원 수를 넘는다. */
+const INVALID = {
+  ok: false,
+  error: {
+    code: 'INVALID_SCENARIO',
+    message: '시나리오 입력이 규칙을 벗어났다.',
+    issues: [
+      {
+        path: 'workloads.chat.users.Y1',
+        code: 'EXCEEDS_EMPLOYEES',
+        message: '업무 사용자 수는 기간 직원 수를 넘을 수 없다',
+      },
+    ],
+  },
+} as const
+
 describe('MixBuilder', () => {
   it('기본 시나리오의 조합 표와 선택 조합 합계를 표시한다', async () => {
     // Act
@@ -166,6 +182,32 @@ describe('MixBuilder', () => {
 
     // Assert
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('처음 계산에서 입력 오류가 있으면 오류 항목을 알리고, 기본 시나리오로 다시 시작할 수 있게 한다', async () => {
+    // Arrange: 입력 오류가 있는 시나리오를 새로 고치면 이전 결과가 없으므로 계산 조건 표를 그릴 수 없다.
+    const onStartWithDefault = vi.fn()
+    const failing: MixServices = {
+      calculateScenario: async () => INVALID,
+      buildDeploymentMix: async () => INVALID,
+    }
+    render(
+      <MixBuilder
+        initialScenario={syntheticScenario()}
+        services={failing}
+        onStartWithDefault={onStartWithDefault}
+      />,
+    )
+    const alert = await screen.findByRole('alert')
+
+    // Act
+    await userEvent.click(within(alert).getByRole('button', { name: '기본 시나리오로 시작' }))
+
+    // Assert
+    expect(within(alert).getByRole('listitem')).toHaveTextContent(
+      '업무 사용자 수는 기간 직원 수를 넘을 수 없다',
+    )
+    expect(onStartWithDefault).toHaveBeenCalledOnce()
   })
 
   it('계산할 수 없으면 오류 코드와 함께 알린다', async () => {

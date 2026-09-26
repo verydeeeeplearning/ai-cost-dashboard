@@ -19,10 +19,13 @@ const candidate = (
 const byId = (judgments: ReturnType<typeof judgeDominance>) =>
   Object.fromEntries(judgments.map((judgment) => [judgment.optionId, judgment]))
 
-const unconfirmed = (candidate: DominanceCandidate): DominanceCandidate => ({
-  ...candidate,
-  unconfirmed: true,
-})
+const RESPONSE_SPEED = 'RESPONSE_SPEED_UNCONFIRMED'
+const SEAT_USAGE_LIMIT = 'SEAT_USAGE_LIMIT'
+
+const unconfirmed = (
+  candidate: DominanceCandidate,
+  codes: readonly string[] = [RESPONSE_SPEED],
+): DominanceCandidate => ({ ...candidate, unconfirmed: codes })
 
 describe('judgeDominance 확인 필요 조건', () => {
   it('확인 필요 조건이 있는 대안은 모든 조건을 확인한 대안보다 비용이 낮아도 우위로 판정하지 않는다', () => {
@@ -52,7 +55,7 @@ describe('judgeDominance 확인 필요 조건', () => {
     expect(result['api']?.dominatedBy).toBe('gpu')
   })
 
-  it('확인 필요 조건이 있는 대안끼리는 비용과 품질 등급으로 판정한다', () => {
+  it('확인 필요 조건이 같은 대안끼리는 비용과 품질 등급으로 판정한다', () => {
     // Act
     const result = byId(
       judgeDominance(
@@ -66,6 +69,41 @@ describe('judgeDominance 확인 필요 조건', () => {
 
     // Assert
     expect(result['costly']?.dominatedBy).toBe('cheap')
+  })
+
+  it('상대의 확인 필요 조건이 자신의 확인 필요 조건에 모두 포함될 때만 상대가 우위일 수 있다', () => {
+    // Arrange: 좌석형 칸은 응답 속도와 사용량 한도를, API 칸은 응답 속도만 확인하지 못했다.
+    const seat = unconfirmed(candidate('seat', 'flagship', '100'), [
+      RESPONSE_SPEED,
+      SEAT_USAGE_LIMIT,
+    ])
+    const api = unconfirmed(candidate('api', 'balanced', '300'), [RESPONSE_SPEED])
+    const cheapApi = unconfirmed(candidate('cheap-api', 'flagship', '50'), [RESPONSE_SPEED])
+
+    // Act
+    const seatCheaper = byId(judgeDominance([seat, api], new Set()))
+    const apiCheaper = byId(judgeDominance([seat, cheapApi], new Set()))
+
+    // Assert
+    expect(seatCheaper['api']?.dominatedBy).toBeUndefined()
+    expect(apiCheaper['seat']?.dominatedBy).toBe('cheap-api')
+  })
+
+  it('확인 필요 조건의 종류가 서로 다르면 서로 우위로 판정하지 않는다', () => {
+    // Act
+    const result = byId(
+      judgeDominance(
+        [
+          unconfirmed(candidate('seat', 'flagship', '100'), [SEAT_USAGE_LIMIT]),
+          unconfirmed(candidate('api', 'balanced', '300'), [RESPONSE_SPEED]),
+        ],
+        new Set(),
+      ),
+    )
+
+    // Assert
+    expect(result['api']?.dominatedBy).toBeUndefined()
+    expect(result['seat']?.dominatedBy).toBeUndefined()
   })
 })
 

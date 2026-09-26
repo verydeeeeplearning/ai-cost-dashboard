@@ -31,6 +31,7 @@ import { EvidenceDrawer } from './evidence-drawer'
 import { KpiStrip } from './kpi-strip'
 import { PeriodCostChart } from './period-cost-chart'
 import { QuestionTabs } from './question-tabs'
+import { CalculationFailure } from './scenario-gate'
 import { SensitivityChart } from './sensitivity-chart'
 import summaryCard from './summary-card.module.css'
 import { TippingPointCard } from './tipping-point-card'
@@ -61,6 +62,8 @@ interface DecisionSummaryScreenProps {
   readonly onScenarioChange?: (scenario: ScenarioInput) => void
   /** 가정을 바꾸는 화면(업무별 조합)의 주소다. */
   readonly editHref?: string
+  /** 처음 계산이 실패했을 때 기본 시나리오로 다시 시작한다. */
+  readonly onStartWithDefault?: () => void
 }
 
 interface Loaded {
@@ -75,7 +78,7 @@ interface Loaded {
  * 가정 표, 근거 보기까지 보여준다. 두 보기는 같은 계산 결과를 사용한다.
  */
 export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
-  const { scenario, services, onStateChange, onScenarioChange } = props
+  const { scenario, services, onStateChange, onScenarioChange, onStartWithDefault } = props
   const idPrefix = useId()
   const [loaded, setLoaded] = useState<Loaded>()
   const [error, setError] = useState<ApplicationErrorDto>()
@@ -117,7 +120,11 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
     return error === undefined ? (
       <p role="status">{COPY.summaryPage.loading}</p>
     ) : (
-      <p role="alert">{COPY.summaryPage.failed(error.code, error.message)}</p>
+      <CalculationFailure
+        text={COPY.summaryPage.failed(error.code, error.message)}
+        error={error}
+        {...(onStartWithDefault === undefined ? {} : { onStartWithDefault })}
+      />
     )
   }
 

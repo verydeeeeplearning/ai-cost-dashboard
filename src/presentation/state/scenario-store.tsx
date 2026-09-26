@@ -43,7 +43,10 @@ export interface ScenarioStoreServices {
 
 export interface ScenarioStore {
   readonly state: ScenarioLoadState
-  /** 시나리오를 바꾸고 주소에 기록한다. 같은 시나리오 객체이면 아무것도 하지 않는다. */
+  /**
+   * 시나리오를 바꾸고 주소에 기록한다. 내용이 같은 시나리오이면 아무것도 하지 않는다. 객체 속성의 순서와 값이
+   * undefined인 속성은 내용으로 비교하지 않는다.
+   */
   readonly setScenario: (scenario: ScenarioInput) => void
   /** 보기 방식과 결정 질문을 바꾸고 주소에 기록한다. 값이 같으면 아무것도 하지 않는다. */
   readonly setView: (view: Required<ScenarioView>) => void
