@@ -22,6 +22,8 @@ describe('JsonModelCatalogRepository 워크북 모델 목록', () => {
 
     // Assert
     expect(catalog.releaseId).toBe(workbookRelease.releaseId)
+    // 워크북은 제공 경로를 일부 기록하지만(모델 단가표 M10, 모델 조사표 K7), 제공 경로별 단가는 기록하지 않는다.
+    expect(catalog.sourceNote).toContain('워크북은 측정일과 제공 경로별 단가를 기록하지 않는다.')
     expect(catalog.models).toHaveLength(34)
     expect(catalog.models[0]).toMatchObject({
       id: 'claude-haiku-4-5',
@@ -29,8 +31,15 @@ describe('JsonModelCatalogRepository 워크북 모델 목록', () => {
       company: 'Anthropic',
       weights: 'closed',
       qualityTier: 'basic',
-      sourceRef: 'AI Source Model Cost Data Colle!B10:E10',
+      sourceRef: 'AI Source Model Cost Data Colle!B10:G10',
     })
+    // 원본 위치는 상세에 표시하는 회사, 모델, 공개 여부, 등급, 적합한 용도, 주요 기능의 셀(B~G열)을 모두 포함한다.
+    expect(catalog.models.map(({ sourceRef }) => sourceRef)).toEqual(
+      Array.from(
+        { length: 34 },
+        (_, index) => `AI Source Model Cost Data Colle!B${index + 10}:G${index + 10}`,
+      ),
+    )
     expect(catalog.models.filter(({ weights }) => weights === 'open')).toHaveLength(19)
     expect(
       ['basic', 'balanced', 'flagship'].map(

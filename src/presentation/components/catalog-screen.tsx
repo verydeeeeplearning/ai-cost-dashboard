@@ -60,9 +60,14 @@ export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScr
   const [attempt, setAttempt] = useState(0)
   const [state, setState] = useState<LoadState>({ status: 'loading' })
   const [selectedId, setSelectedId] = useState<string>()
+  // 모델을 고른 횟수다. 이미 고른 모델을 다시 골라도 상세로 초점을 옮기도록 고른 모델 대신 횟수로 효과를 실행한다.
+  const [reveal, setReveal] = useState(0)
   const detailRef = useRef<HTMLElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
-  const revealDetail = useRef(false)
+  const tableRef = useRef<HTMLTableElement>(null)
+  const emptyRef = useRef<HTMLParagraphElement>(null)
+  const retryRef = useRef<HTMLButtonElement>(null)
+  const retried = useRef(false)
 
   useEffect(() => {
     let current = true
@@ -90,20 +95,30 @@ export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScr
 
   // 고른 모델의 상세가 화면 밖에 있으면(좁은 화면에서 표 아래에 있을 때) 상세 제목으로 초점을 옮긴다.
   useEffect(() => {
-    if (!revealDetail.current) {
+    if (reveal === 0) {
       return
     }
-    revealDetail.current = false
     detailRef.current?.scrollTo?.({ top: 0 })
     const heading = headingRef.current
     if (heading !== null && !inViewport(heading)) {
       heading.focus()
     }
-  }, [selectedId])
+  }, [reveal])
+
+  // 다시 불러오기 버튼은 오류 영역과 함께 사라지므로, 결과가 오면 다시 표시한 목록이나 새 버튼으로 초점을 옮긴다.
+  useEffect(() => {
+    if (!retried.current || state.status === 'loading') {
+      return
+    }
+    retried.current = false
+    const target =
+      state.status === 'ready' ? (tableRef.current ?? emptyRef.current) : retryRef.current
+    target?.focus()
+  }, [state])
 
   const select = (id: string) => {
-    revealDetail.current = true
     setSelectedId(id)
+    setReveal((count) => count + 1)
   }
   const changeFilter = <K extends keyof Filters>(key: K, value: Filters[K] | undefined) => {
     // 조건을 풀면 항목을 지우고, 고르면 바꾼다. 빈 항목(undefined)을 남기지 않아야 조건이 없는 조회와 같다.
@@ -115,6 +130,7 @@ export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScr
     })
   }
   const retry = () => {
+    retried.current = true
     setState({ status: 'loading' })
     setAttempt((count) => count + 1)
   }
@@ -156,9 +172,9 @@ export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScr
           <p>
             {state.error.code === 'REFERENCE_DATA_UNAVAILABLE'
               ? copy.unavailable
-              : copy.failed(state.error.code)}
+              : copy.failed(state.error.code, state.error.message)}
           </p>
-          <button type="button" className={styles.retry} onClick={retry}>
+          <button ref={retryRef} type="button" className={styles.retry} onClick={retry}>
             {copy.retry}
           </button>
         </div>
@@ -166,17 +182,20 @@ export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScr
       {catalog === undefined ? null : (
         <div className={styles.results}>
           <div className={styles.board}>
-            <div className={styles.list}>
-              <section className={styles.card}>
-                {catalog.models.length === 0 ? (
-                  <p className={styles.empty}>{copy.empty}</p>
-                ) : (
-                  <ModelTable models={catalog.models} shownId={shown?.id} onSelect={select} />
-                )}
-              </section>
-              <UnlinkedNames names={catalog.unlinkedNames} />
-              <p className={styles.sourceNote}>{catalog.sourceNote}</p>
-            </div>
+            <section className={styles.card}>
+              {catalog.models.length === 0 ? (
+                <p ref={emptyRef} tabIndex={-1} className={styles.empty}>
+                  {copy.empty}
+                </p>
+              ) : (
+                <ModelTable
+                  models={catalog.models}
+                  shownId={shown?.id}
+                  onSelect={select}
+                  tableRef={tableRef}
+                />
+              )}
+            </section>
             {shown === undefined ? null : (
               <ModelDetail
                 key={shown.id}
@@ -187,6 +206,8 @@ export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScr
               />
             )}
           </div>
+          <UnlinkedNames names={catalog.unlinkedNames} />
+          <p className={styles.sourceNote}>{catalog.sourceNote}</p>
         </div>
       )}
     </div>
@@ -253,12 +274,14 @@ interface ModelTableProps {
   readonly models: readonly CatalogModelDto[]
   readonly shownId: string | undefined
   readonly onSelect: (id: string) => void
+  /** 다시 불러온 뒤 초점을 옮길 표다. 표는 초점 순서에 넣지 않고 코드로만 초점을 받는다. */
+  readonly tableRef: RefObject<HTMLTableElement | null>
 }
 
-function ModelTable({ models, shownId, onSelect }: ModelTableProps) {
+function ModelTable({ models, shownId, onSelect, tableRef }: ModelTableProps) {
   return (
     <ScrollRegion label={COPY.scrollRegion.table(copy.table.caption)} className={styles.tableWrap}>
-      <table className={styles.table}>
+      <table ref={tableRef} tabIndex={-1} className={styles.table}>
         <caption className={styles.caption}>{copy.table.caption}</caption>
         <thead>
           <tr>
@@ -377,119 +400,123 @@ function ModelDetail({ model, crossoverHref, panelRef, headingRef }: ModelDetail
           )}
         </dl>
       )}
-      <div className={styles.block}>
-        <h3 id={pricesId} className={styles.blockTitle}>
-          {copy.detail.pricesTitle}
-        </h3>
-        {model.priceAgreement === 'inconsistent' ? (
-          <p role="note" className={styles.warning}>
-            {copy.detail.inconsistent(workbookPriceCount(model))}
-          </p>
-        ) : null}
-        {rows.length === 0 ? (
-          <p className={styles.empty}>{copy.detail.noPrices}</p>
-        ) : (
-          <ScrollRegion
-            label={COPY.scrollRegion.table(copy.detail.pricesTitle)}
-            className={styles.tableWrap}
-          >
-            <table aria-labelledby={pricesId} className={styles.table}>
-              <thead>
-                <tr>
-                  <th scope="col">{copy.detail.channelColumn}</th>
-                  <th scope="col">{copy.detail.recordColumn}</th>
-                  <th scope="col" className={styles.number}>
-                    {copy.detail.priceColumn}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map((row) => (
-                  <tr key={row.key}>
-                    <td>{row.channel}</td>
-                    <th scope="row" className={styles.record}>
-                      <span>{row.record}</span>
-                      {row.details.map((detail) => (
-                        <span key={detail} className={styles.sub}>
-                          {detail}
-                        </span>
-                      ))}
+      <div className={styles.detailColumn}>
+        <div className={styles.block}>
+          <h3 id={pricesId} className={styles.blockTitle}>
+            {copy.detail.pricesTitle}
+          </h3>
+          {model.priceAgreement === 'inconsistent' ? (
+            <p role="note" className={styles.warning}>
+              {copy.detail.inconsistent(workbookPriceCount(model))}
+            </p>
+          ) : null}
+          {rows.length === 0 ? (
+            <p className={styles.empty}>{copy.detail.noPrices}</p>
+          ) : (
+            <ScrollRegion
+              label={COPY.scrollRegion.table(copy.detail.pricesTitle)}
+              className={styles.tableWrap}
+            >
+              <table aria-labelledby={pricesId} className={styles.table}>
+                <thead>
+                  <tr>
+                    <th scope="col">{copy.detail.channelColumn}</th>
+                    <th scope="col">{copy.detail.recordColumn}</th>
+                    <th scope="col" className={styles.number}>
+                      {copy.detail.priceColumn}
                     </th>
-                    <td className={styles.price}>
-                      <span>{row.price}</span>
-                      <span className={styles.sub}>{row.unit}</span>
-                    </td>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </ScrollRegion>
-        )}
-        <p className={styles.note}>
-          {copy.detail.unitNote} <a href={crossoverHref}>{copy.detail.crossoverLink}</a>
-          {copy.detail.unitNoteEnd}
-        </p>
+                </thead>
+                <tbody>
+                  {rows.map((row) => (
+                    <tr key={row.key}>
+                      <td>{row.channel}</td>
+                      <th scope="row" className={styles.record}>
+                        <span>{row.record}</span>
+                        {row.details.map((detail) => (
+                          <span key={detail} className={styles.sub}>
+                            {detail}
+                          </span>
+                        ))}
+                      </th>
+                      <td className={styles.price}>
+                        <span>{row.price}</span>
+                        <span className={styles.sub}>{row.unit}</span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </ScrollRegion>
+          )}
+          <p className={styles.note}>
+            {copy.detail.unitNote} <a href={crossoverHref}>{copy.detail.crossoverLink}</a>
+            {copy.detail.unitNoteEnd}
+          </p>
+        </div>
       </div>
-      <div className={styles.block}>
-        <h3 id={metricsId} className={styles.blockTitle}>
-          {copy.detail.metricsTitle}
-        </h3>
-        {model.metrics.length === 0 ? (
-          <p className={styles.empty}>{copy.detail.noMetrics}</p>
-        ) : (
-          <ScrollRegion
-            label={COPY.scrollRegion.table(copy.detail.metricsTitle)}
-            className={styles.tableWrap}
-          >
-            <table aria-labelledby={metricsId} className={styles.table}>
-              <thead>
-                <tr>
-                  <th scope="col">{copy.detail.metricColumn}</th>
-                  <th scope="col">{copy.detail.valueColumn}</th>
-                  <th scope="col">{copy.detail.sourceColumn}</th>
-                  <th scope="col">{copy.detail.measuredAtColumn}</th>
-                </tr>
-              </thead>
-              <tbody>
-                {model.metrics.map((metric, index) => (
-                  <tr key={`${metric.kind}-${index}`}>
-                    <th scope="row">{metricLabel(metric)}</th>
-                    <td className={styles.value}>{metric.value}</td>
-                    <td className={styles.ref}>{metric.sourceRef}</td>
-                    <td>{metric.measuredAt ?? copy.detail.notRecorded}</td>
+      <div className={styles.detailColumn}>
+        <div className={styles.block}>
+          <h3 id={metricsId} className={styles.blockTitle}>
+            {copy.detail.metricsTitle}
+          </h3>
+          {model.metrics.length === 0 ? (
+            <p className={styles.empty}>{copy.detail.noMetrics}</p>
+          ) : (
+            <ScrollRegion
+              label={COPY.scrollRegion.table(copy.detail.metricsTitle)}
+              className={styles.tableWrap}
+            >
+              <table aria-labelledby={metricsId} className={styles.table}>
+                <thead>
+                  <tr>
+                    <th scope="col">{copy.detail.metricColumn}</th>
+                    <th scope="col">{copy.detail.valueColumn}</th>
+                    <th scope="col">{copy.detail.sourceColumn}</th>
+                    <th scope="col">{copy.detail.measuredAtColumn}</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </ScrollRegion>
-        )}
-        <p className={styles.note}>{copy.detail.metricsNote}</p>
-      </div>
-      <div className={styles.block}>
-        <h3 id={optionsId} className={styles.blockTitle}>
-          {copy.detail.optionsTitle}
-        </h3>
-        {model.options.length === 0 ? (
-          <p className={styles.empty}>{copy.detail.noOptions}</p>
-        ) : (
-          <ul aria-labelledby={optionsId} className={styles.options}>
-            {model.options.map((option) => (
-              <li key={option.id}>
-                {copy.detail.option(option.name, channelLabel(option.channel))}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-      <div className={styles.block}>
-        <h3 className={styles.blockTitle}>{copy.detail.profileTitle}</h3>
-        {model.profiles.length === 0 ? (
-          <p className={styles.empty}>{copy.detail.noProfile}</p>
-        ) : (
-          model.profiles.map((profile) => (
-            <ProfileRecord key={profile.sourceRef} profile={profile} />
-          ))
-        )}
+                </thead>
+                <tbody>
+                  {model.metrics.map((metric, index) => (
+                    <tr key={`${metric.kind}-${index}`}>
+                      <th scope="row">{metricLabel(metric)}</th>
+                      <td className={styles.value}>{metric.value}</td>
+                      <td className={styles.ref}>{metric.sourceRef}</td>
+                      <td>{metric.measuredAt ?? copy.detail.notRecorded}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </ScrollRegion>
+          )}
+          <p className={styles.note}>{copy.detail.metricsNote}</p>
+        </div>
+        <div className={styles.block}>
+          <h3 id={optionsId} className={styles.blockTitle}>
+            {copy.detail.optionsTitle}
+          </h3>
+          {model.options.length === 0 ? (
+            <p className={styles.empty}>{copy.detail.noOptions}</p>
+          ) : (
+            <ul aria-labelledby={optionsId} className={styles.options}>
+              {model.options.map((option) => (
+                <li key={option.id}>
+                  {copy.detail.option(option.name, channelLabel(option.channel))}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div className={styles.block}>
+          <h3 className={styles.blockTitle}>{copy.detail.profileTitle}</h3>
+          {model.profiles.length === 0 ? (
+            <p className={styles.empty}>{copy.detail.noProfile}</p>
+          ) : (
+            model.profiles.map((profile) => (
+              <ProfileRecord key={profile.sourceRef} profile={profile} />
+            ))
+          )}
+        </div>
       </div>
     </section>
   )
@@ -535,7 +562,7 @@ function UnlinkedNames({ names }: { readonly names: readonly UnlinkedNameDto[] }
         label={COPY.scrollRegion.table(copy.unlinked.title)}
         className={styles.tableWrap}
       >
-        <table className={styles.table}>
+        <table aria-labelledby={titleId} className={styles.table}>
           <thead>
             <tr>
               <th scope="col">{copy.unlinked.nameColumn}</th>

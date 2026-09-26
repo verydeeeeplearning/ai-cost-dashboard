@@ -433,12 +433,15 @@ describe('createContainer 모델 목록', () => {
     const container = createContainer()
 
     // Act
-    const [gpu, seat] = await Promise.all([
+    const [api, gpu, seat] = await Promise.all([
+      container.listModelCatalog.execute({ channel: 'api' }),
       container.listModelCatalog.execute({ channel: 'gpu' }),
       container.listModelCatalog.execute({ channel: 'seat' }),
     ])
 
     // Assert
+    // 모든 모델에 워크북 단가 기록이 있으므로, API 대안이 사용하지 않는 모델도 API 채널에 남는다.
+    expect(valueOf(api).models).toHaveLength(34)
     expect(valueOf(gpu).models.map(({ id }) => id)).toEqual(['nemotron-3-super', 'llama-4-scout'])
     expect(valueOf(seat).models.map(({ id }) => id)).toEqual([
       'claude-opus-4-8',

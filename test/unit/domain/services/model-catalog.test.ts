@@ -88,5 +88,6 @@ describe('priceAgreementOf', () => {
       'inconsistent',
     )
     expect(priceAgreementOf([price('0.08', '0.45'), price('0.09', '0.45')])).toBe('inconsistent')
+    expect(priceAgreementOf([price('1', '5'), price('1', '6')])).toBe('inconsistent')
   })
 })

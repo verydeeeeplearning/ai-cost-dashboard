@@ -97,10 +97,13 @@
 }
 
 /*
- * 모델 표와 모델 상세의 배치는 결과 영역의 너비로 정한다. 좁은 폭에서는 모델 표, 연결하지 않은 이름, 모델 상세 순서로
- * 둔다. 넓은 폭에서는 모델 상세를 오른쪽 열에 두고, 모델 표를 내려 보는 동안 문맥 막대 아래에 고정한다.
+ * 모델 표와 모델 상세의 배치는 결과 영역의 너비로 정한다. 좁은 폭에서는 모델 표, 모델 상세 순서로 둔다. 넓은 폭에서는
+ * 모델 상세를 오른쪽 열에 두고, 모델 표를 내려 보는 동안 문맥 막대 아래에 고정한다. 연결하지 않은 이름은 열이 5개이고
+ * 사유 문장이 길므로, 폭과 관계없이 두 영역 아래의 전체 폭에 둔다.
  */
 .results {
+  display: grid;
+  gap: 16px;
   min-width: 0;
   container: catalog-results / inline-size;
 }
@@ -110,13 +113,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   align-items: start;
-}
-
-.list {
-  display: grid;
-  gap: 16px;
-  align-content: start;
-  min-width: 0;
 }
 
 .card,
@@ -159,6 +155,34 @@
   .board {
     grid-template-columns: minmax(0, 1120px) minmax(0, 1fr);
   }
+}
+
+/*
+ * 모델 상세의 폭이 약 960px 이상이면 한 열의 표는 기록과 단가 사이가 지나치게 벌어진다. 따라서 머리와 적합한 용도,
+ * 주요 기능은 전체 폭에 두고, 그 아래를 채널별 단가 열과 공통 지표, 대시보드 대안, 모델 조사 기록 열로 나눈다.
+ */
+@container catalog-results (min-width: 2100px) {
+  .detail {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 24px;
+  }
+
+  .detailHead,
+  .detail > .facts {
+    grid-column: 1 / -1;
+  }
+
+  .detail > .facts {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 24px;
+  }
+}
+
+.detailColumn {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  min-width: 0;
 }
 
 .tableWrap {
@@ -325,6 +349,14 @@
   font-size: 12px;
   color: var(--muted);
   overflow-wrap: anywhere;
+}
+
+/*
+ * 표 안의 원본 위치는 공백에서만 줄을 바꾼다. 어느 위치에서나 줄을 바꾸면 표가 열을 최소 폭까지 줄이므로
+ * 'Cost Analysis!G53:H53'이 'G53:H'와 '53'으로 나뉜다.
+ */
+.table td.ref {
+  overflow-wrap: normal;
 }
 
 .facts {

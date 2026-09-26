@@ -61,6 +61,10 @@ describe('CatalogScreen 모델 목록', () => {
       '모델 4개 중 4개 표시 · 단가 기록 불일치 1개',
     )
     expect(screen.getByText('테스트용 합성 모델 목록이다.')).toBeInTheDocument()
+    // 목록 단가는 문맥 막대의 표시 통화와 관계없이 기준정보 통화로 표시한다는 사실을 알린다.
+    expect(screen.getByText(/^입력 단가와 출력 단가는/)).toHaveTextContent(
+      '목록의 단가는 기준정보 통화(USD)로 표시하며, 표시 통화를 원화로 바꿔도 환산하지 않는다.',
+    )
   })
 
   it('처음에는 첫 모델의 상세를 표시하고, 모델을 고르면 그 모델의 상세로 바꾼다', async () => {
@@ -280,7 +284,9 @@ describe('CatalogScreen 연결하지 않은 이름과 오류', () => {
 
     // Assert
     const section = screen.getByRole('region', { name: '모델에 연결하지 않은 이름' })
-    const rows = within(within(section).getByRole('table')).getAllByRole('row').slice(1)
+    const rows = within(within(section).getByRole('table', { name: '모델에 연결하지 않은 이름' }))
+      .getAllByRole('row')
+      .slice(1)
     expect(rows).toHaveLength(2)
     expect(rows[0]).toHaveTextContent('Omega 7B')
     expect(rows[0]).toHaveTextContent('비용 분석표 입력 $0.02 · 출력 $0.04')
@@ -289,6 +295,9 @@ describe('CatalogScreen 연결하지 않은 이름과 오류', () => {
     expect(rows[0]).toHaveTextContent('Cost!G3:H3')
     expect(rows[1]).toHaveTextContent('Alpha and Beta')
     expect(rows[1]).toHaveTextContent('Research!C3:O3')
+    // 연결하지 않은 이름은 모델 목록과 모델 상세 다음에 두어, 넓은 화면에서 두 영역 아래의 전체 폭을 사용한다.
+    const detail = screen.getByRole('region', { name: 'Alpha' })
+    expect(detail.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).not.toBe(0)
   })
 
   it('모델 목록 파일을 불러오지 못하면 사유를 알리고, 다시 불러오면 목록을 표시한다', async () => {
@@ -314,19 +323,37 @@ describe('CatalogScreen 연결하지 않은 이름과 오류', () => {
     )
     expect(await modelNames()).toEqual(['Alpha', 'Beta', 'Gamma', 'Delta'])
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+    // 누른 버튼이 오류 영역과 함께 사라지므로, 초점을 문서 처음이 아니라 다시 표시한 모델 목록 표로 옮긴다.
+    await waitFor(() => expect(screen.getByRole('table', { name: '모델 목록' })).toHaveFocus())
   })
 
-  it('목록 유스케이스가 예외를 던지면 불러오는 중 상태에 남지 않고 오류 코드와 함께 알린다', async () => {
+  it('다시 불러와도 실패하면 초점을 다시 표시한 다시 불러오기 버튼으로 옮긴다', async () => {
+    // Arrange
+    const { user } = setup(() =>
+      Promise.resolve(
+        failure(new ApplicationError('REFERENCE_DATA_UNAVAILABLE', '불러오지 못했다')),
+      ),
+    )
+    await screen.findByRole('alert')
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '다시 불러오기' }))
+
+    // Assert
+    await waitFor(() => expect(screen.getByRole('button', { name: '다시 불러오기' })).toHaveFocus())
+  })
+
+  it('목록 유스케이스가 예외를 던지면 불러오는 중 상태에 남지 않고 오류 코드와 새로 고침 안내를 함께 알린다', async () => {
     // Act
     setup(() => Promise.reject(new Error('결함')))
 
     // Assert
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      '모델 목록을 불러올 수 없다(UNEXPECTED_ERROR).',
+      '모델 목록을 불러올 수 없다(UNEXPECTED_ERROR): 예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
     )
   })
 
-  it('그 밖의 오류는 오류 코드와 함께 알린다', async () => {
+  it('그 밖의 오류는 오류 코드와 사유를 함께 알린다', async () => {
     // Act
     setup(() =>
       Promise.resolve(failure(new ApplicationError('RELEASE_NOT_FOUND', '모델 목록이 없다'))),
@@ -334,7 +361,60 @@ describe('CatalogScreen 연결하지 않은 이름과 오류', () => {
 
     // Assert
     expect(await screen.findByRole('alert')).toHaveTextContent(
-      '모델 목록을 불러올 수 없다(RELEASE_NOT_FOUND).',
+      '모델 목록을 불러올 수 없다(RELEASE_NOT_FOUND): 모델 목록이 없다',
     )
+  })
+})
+
+describe('CatalogScreen 상세 제목으로 초점 이동', () => {
+  /** 모든 요소가 화면 아래(위쪽 2,000px)에 있다고 응답해, 상세가 목록 아래에 있는 좁은 화면을 흉내 낸다. */
+  function placeBelowViewport() {
+    return vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
+      x: 0,
+      y: 2000,
+      top: 2000,
+      bottom: 2030,
+      left: 0,
+      right: 300,
+      width: 300,
+      height: 30,
+      toJSON: () => ({}),
+    })
+  }
+
+  it('고른 모델의 상세 제목이 화면 밖에 있으면 제목으로 초점을 옮기고, 같은 모델을 다시 골라도 옮긴다', async () => {
+    // Arrange
+    const rect = placeBelowViewport()
+    const { user } = setup()
+    const beta = within(await modelTable()).getByRole('button', { name: 'Beta' })
+
+    try {
+      // Act
+      await user.click(beta)
+
+      // Assert
+      expect(screen.getByRole('heading', { level: 2, name: 'Beta' })).toHaveFocus()
+
+      // Act: 목록으로 돌아가 이미 고른 모델을 키보드로 다시 고른다.
+      beta.focus()
+      await user.keyboard('{Enter}')
+
+      // Assert
+      expect(screen.getByRole('heading', { level: 2, name: 'Beta' })).toHaveFocus()
+    } finally {
+      rect.mockRestore()
+    }
+  })
+
+  it('상세 제목이 화면 안에 있으면 초점을 고른 모델 버튼에 둔다', async () => {
+    // Arrange
+    const { user } = setup()
+    const beta = within(await modelTable()).getByRole('button', { name: 'Beta' })
+
+    // Act
+    await user.click(beta)
+
+    // Assert
+    expect(beta).toHaveFocus()
   })
 })

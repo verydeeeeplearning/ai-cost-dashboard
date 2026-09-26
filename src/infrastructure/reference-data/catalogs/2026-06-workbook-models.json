@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "releaseId": "2026-06-workbook",
-  "sourceNote": "원본 워크북 'AI Tokenomics and AI Source Model Cost Analysis Research.xlsx'의 모델 단가표(AI Source Model Cost Data Colle), 비용 분석표(Cost Analysis), 모델 조사표(AI Models Competitive Research)에서 옮겼다. 문자열 값은 원문 표기이며, 워크북은 측정일과 API 제공 경로를 기록하지 않는다.",
+  "sourceNote": "원본 워크북 'AI Tokenomics and AI Source Model Cost Analysis Research.xlsx'의 모델 단가표(AI Source Model Cost Data Colle), 비용 분석표(Cost Analysis), 모델 조사표(AI Models Competitive Research)에서 옮겼다. 문자열 값은 원문 표기이며, 워크북은 측정일과 제공 경로별 단가를 기록하지 않는다.",
   "models": [
     {
       "id": "claude-haiku-4-5",
@@ -9,7 +9,7 @@
       "company": "Anthropic",
       "weights": "closed",
       "qualityTier": "basic",
-      "sourceRef": "AI Source Model Cost Data Colle!B10:E10",
+      "sourceRef": "AI Source Model Cost Data Colle!B10:G10",
       "useCase": "Quick answers, summaries, and simple extraction",
       "capabilities": "Fastest inference among Claude models\nDesigned for efficiency and scalability"
     },
@@ -19,7 +19,7 @@
       "company": "Anthropic",
       "weights": "closed",
       "qualityTier": "balanced",
-      "sourceRef": "AI Source Model Cost Data Colle!B11:E11",
+      "sourceRef": "AI Source Model Cost Data Colle!B11:G11",
       "useCase": "Coding, writing, analysis, and multi-step workflows",
       "capabilities": "Brings strong reasoning for every day work, which includes coding, writing, analysis, research, and complex problem-solving"
     },
@@ -29,7 +29,7 @@
       "company": "Anthropic",
       "weights": "closed",
       "qualityTier": "flagship",
-      "sourceRef": "AI Source Model Cost Data Colle!B12:E12",
+      "sourceRef": "AI Source Model Cost Data Colle!B12:G12",
       "useCase": "Deep research and complex reasoning that genuinely needs sustained thinking",
       "capabilities": "Exceptional for specialized complex tasks requiring advanced reasoning. It's built for problems that genuinely need deep thinking over time"
     },
@@ -39,7 +39,7 @@
       "company": "Anthropic",
       "weights": "closed",
       "qualityTier": "flagship",
-      "sourceRef": "AI Source Model Cost Data Colle!B13:E13",
+      "sourceRef": "AI Source Model Cost Data Colle!B13:G13",
       "useCase": "Built for your most ambitious, long-running projects"
     },
     {
@@ -48,7 +48,7 @@
       "company": "OpenAI",
       "weights": "closed",
       "qualityTier": "basic",
-      "sourceRef": "AI Source Model Cost Data Colle!B14:E14",
+      "sourceRef": "AI Source Model Cost Data Colle!B14:G14",
       "useCase": "Lightweight coding, chatbots, small-scale automation, cost-sensitive workloads",
       "capabilities": "Faster, more efficient model designed for high-volume workloads"
     },
@@ -58,7 +58,7 @@
       "company": "OpenAI",
       "weights": "closed",
       "qualityTier": "balanced",
-      "sourceRef": "AI Source Model Cost Data Colle!B15:E15",
+      "sourceRef": "AI Source Model Cost Data Colle!B15:G15",
       "useCase": "Professional workflows, coding, structured business use cases",
       "capabilities": "For complex professional work. Reasoning effort supports: none (default), low, medium, high and xhigh."
     },
@@ -68,7 +68,7 @@
       "company": "OpenAI",
       "weights": "closed",
       "qualityTier": "flagship",
-      "sourceRef": "AI Source Model Cost Data Colle!B16:E16",
+      "sourceRef": "AI Source Model Cost Data Colle!B16:G16",
       "useCase": "Advanced reasoning, coding, research, document generation, enterprise workflows",
       "capabilities": "Advanced reasoning and problem-solving\nAgentic workflows and computer use\nStrong performance across coding and research tasks"
     },
@@ -78,7 +78,7 @@
       "company": "Google",
       "weights": "closed",
       "qualityTier": "balanced",
-      "sourceRef": "AI Source Model Cost Data Colle!B17:E17",
+      "sourceRef": "AI Source Model Cost Data Colle!B17:G17",
       "useCase": "A low-latency, cost-effective multimodal model optimized for high-frequency, lightweight tasks",
       "capabilities": "Low-latency, cost-effective multimodal model"
     },
@@ -88,7 +88,7 @@
       "company": "Google",
       "weights": "closed",
       "qualityTier": "balanced",
-      "sourceRef": "AI Source Model Cost Data Colle!B18:E18",
+      "sourceRef": "AI Source Model Cost Data Colle!B18:G18",
       "useCase": "Provides sustained frontier-level intelligence optimized for real-world tasks at a higher speed and lower cost",
       "capabilities": "Google positions it as its most intelligent speed model, with frontier-level intelligence at Flash-tier speed/cost"
     },
@@ -98,7 +98,7 @@
       "company": "Google",
       "weights": "closed",
       "qualityTier": "flagship",
-      "sourceRef": "AI Source Model Cost Data Colle!B19:E19",
+      "sourceRef": "AI Source Model Cost Data Colle!B19:G19",
       "useCase": "Provides better thinking, improved token efficiency, and a more grounded, factually consistent experience",
       "capabilities": "Google offer it as the most advanced reasoning model in the currently surfaced Gemini 3.x docs"
     },
@@ -108,7 +108,7 @@
       "company": "DeepSeek",
       "weights": "open",
       "qualityTier": "balanced",
-      "sourceRef": "AI Source Model Cost Data Colle!B20:E20",
+      "sourceRef": "AI Source Model Cost Data Colle!B20:G20",
       "useCase": "High-volume tasks (chatbots, summarization, classification) with low latency",
       "capabilities": "Strong reasoning close to Pro on simpler tasks\nFast response times"
     },
@@ -118,7 +118,7 @@
       "company": "DeepSeek",
       "weights": "open",
       "qualityTier": "flagship",
-      "sourceRef": "AI Source Model Cost Data Colle!B21:E21",
+      "sourceRef": "AI Source Model Cost Data Colle!B21:G21",
       "useCase": "Advanced reasoning and coding\nAgentic workflows (multi-step execution, automation)",
       "capabilities": "Strongest model in DeepSeek lineup\nHigh capability in math, coding, reasoning, and agentic tasks"
     },
@@ -128,7 +128,7 @@
       "company": "xAI",
       "weights": "closed",
       "qualityTier": "flagship",
-      "sourceRef": "AI Source Model Cost Data Colle!B22:E22",
+      "sourceRef": "AI Source Model Cost Data Colle!B22:G22",
       "useCase": "Fast coding workflows\nAgentic coding loops",
       "capabilities": "Built specifically for agentic coding rather than general chat"
     },
@@ -138,7 +138,7 @@
       "company": "xAI",
       "weights": "closed",
       "qualityTier": "flagship",
-      "sourceRef": "AI Source Model Cost Data Colle!B23:E23",
+      "sourceRef": "AI Source Model Cost Data Colle!B23:G23",
       "useCase": "Advanced reasoning\nSuited for agentic workflows\nInstruction following",
       "capabilities": "High factual accuracy with configurable reasoning effort (none/low/medium/high)"
     },
@@ -148,7 +148,7 @@
       "company": "NVIDIA",
       "weights": "open",
       "qualityTier": "basic",
-      "sourceRef": "AI Source Model Cost Data Colle!B24:E24",
+      "sourceRef": "AI Source Model Cost Data Colle!B24:G24",
       "useCase": "A general purpose reasoning and chat model intended to be used in English and coding languages",
       "capabilities": "High efficiency with smaller compute footprint\nOptimized for high-throughput and scalable workflows\nSupports long-context reasoning at lower cost"
     },
@@ -158,7 +158,7 @@
       "company": "NVIDIA",
       "weights": "open",
       "qualityTier": "balanced",
-      "sourceRef": "AI Source Model Cost Data Colle!B25:E25",
+      "sourceRef": "AI Source Model Cost Data Colle!B25:G25",
       "useCase": "This model is optimized for collaborative agents and high-volume workloads",
       "capabilities": "Balanced capability vs cost\nDesigned for multi-agent collaboration\nStrong throughput with higher reasoning than Nano"
     },
@@ -168,7 +168,7 @@
       "company": "NVIDIA",
       "weights": "open",
       "qualityTier": "flagship",
-      "sourceRef": "AI Source Model Cost Data Colle!B26:E26",
+      "sourceRef": "AI Source Model Cost Data Colle!B26:G26",
       "useCase": "This model is optimized for complex agentic workflows, long-context reasoning, and high-stakes analytical workloads",
       "capabilities": "Strongest reasoning model in Nemotron family\nDesigned for multi-step agents and long-horizon reasoning\nHigh accuracy across complex tasks"
     },
@@ -178,7 +178,7 @@
       "company": "Cohere",
       "weights": "open",
       "qualityTier": "basic",
-      "sourceRef": "AI Source Model Cost Data Colle!B27:E27",
+      "sourceRef": "AI Source Model Cost Data Colle!B27:G27",
       "useCase": "Described as the smallest and fastest model in the R family",
       "capabilities": "Multilingual\nSafety Modes\nCitations\nTool Use\nStructured Outputs"
     },
@@ -188,7 +188,7 @@
       "company": "Cohere",
       "weights": "open",
       "qualityTier": "flagship",
-      "sourceRef": "AI Source Model Cost Data Colle!B28:E28",
+      "sourceRef": "AI Source Model Cost Data Colle!B28:G28",
       "useCase": "Described as the latest model in the Command A family and Cohere’s first Mixture of Experts model",
       "capabilities": "Reasoning\nMultilingual\nImage Inputs\nSafety Modes\nCitations\nTool Use\nStructured Outputs"
     },
@@ -198,7 +198,7 @@
       "company": "Meta",
       "weights": "open",
       "qualityTier": "basic",
-      "sourceRef": "AI Source Model Cost Data Colle!B29:E29",
+      "sourceRef": "AI Source Model Cost Data Colle!B29:G29",
       "useCase": "Everyday chat and summarization",
       "capabilities": "Light-weight, ultra-fast model"
     },
@@ -208,7 +208,7 @@
       "company": "Meta",
       "weights": "open",
       "qualityTier": "balanced",
-      "sourceRef": "AI Source Model Cost Data Colle!B30:E30",
+      "sourceRef": "AI Source Model Cost Data Colle!B30:G30",
       "useCase": "Massive document analysis and long-context retrieval",
       "capabilities": "Class-leading natively multimodal model that offers superior text and visual intelligence"
     },
@@ -218,7 +218,7 @@
       "company": "Meta",
       "weights": "open",
       "qualityTier": "flagship",
-      "sourceRef": "AI Source Model Cost Data Colle!B31:E31",
+      "sourceRef": "AI Source Model Cost Data Colle!B31:G31",
       "useCase": "Higher-capability reasoning, coding, and multimodal tasks. Maverick is the stronger generalist/workhorse model in the Llama 4 pair",
       "capabilities": "Industry-leading natively multimodal model for image and text understanding with groundbreaking intelligence and fast responses at a low cost"
     },
@@ -228,7 +228,7 @@
       "company": "Mistral AI",
       "weights": "open",
       "qualityTier": "basic",
-      "sourceRef": "AI Source Model Cost Data Colle!B32:E32",
+      "sourceRef": "AI Source Model Cost Data Colle!B32:G32",
       "useCase": "Everyday production work\nGeneral reasoning, coding, and instruction-following",
       "capabilities": "Combines instruct, reasoning, and coding in one efficient model"
     },
@@ -238,7 +238,7 @@
       "company": "Mistral AI",
       "weights": "open",
       "qualityTier": "balanced",
-      "sourceRef": "AI Source Model Cost Data Colle!B33:E33",
+      "sourceRef": "AI Source Model Cost Data Colle!B33:G33",
       "useCase": "Stronger general-purpose multimodal work\nHigher-capability reasoning and assistant tasks",
       "capabilities": "General-purpose multimodal model"
     },
@@ -248,7 +248,7 @@
       "company": "Mistral AI",
       "weights": "open",
       "qualityTier": "flagship",
-      "sourceRef": "AI Source Model Cost Data Colle!B34:E34",
+      "sourceRef": "AI Source Model Cost Data Colle!B34:G34",
       "useCase": "Agentic workflows\nCoding-heavy use cases\nAdvanced multimodal tasks",
       "capabilities": "Frontier-class multimodal capability\nOptimized for agentic and coding use cases"
     },
@@ -258,7 +258,7 @@
       "company": "Alibaba Cloud",
       "weights": "closed",
       "qualityTier": "basic",
-      "sourceRef": "AI Source Model Cost Data Colle!B35:E35",
+      "sourceRef": "AI Source Model Cost Data Colle!B35:G35",
       "useCase": "Ideal for chatbots, content generation, summarization, and document processing",
       "capabilities": "Fast and cost efficient model that blends reasoning with multimodal understanding"
     },
@@ -268,7 +268,7 @@
       "company": "Alibaba Cloud",
       "weights": "closed",
       "qualityTier": "balanced",
-      "sourceRef": "AI Source Model Cost Data Colle!B36:E36",
+      "sourceRef": "AI Source Model Cost Data Colle!B36:G36",
       "useCase": "Multimodal agent workflows",
       "capabilities": "Multimodal agent foundation that combines vision + language"
     },
@@ -278,7 +278,7 @@
       "company": "Alibaba Cloud",
       "weights": "closed",
       "qualityTier": "flagship",
-      "sourceRef": "AI Source Model Cost Data Colle!B37:E37",
+      "sourceRef": "AI Source Model Cost Data Colle!B37:G37",
       "useCase": "Advanced agentic workflows",
       "capabilities": "Proprietary flagship designed as a versatile agent foundation"
     },
@@ -288,7 +288,7 @@
       "company": "Zhipu",
       "weights": "open",
       "qualityTier": "balanced",
-      "sourceRef": "AI Source Model Cost Data Colle!B38:E38",
+      "sourceRef": "AI Source Model Cost Data Colle!B38:G38",
       "useCase": "General reasoning",
       "capabilities": "General knowledge retention, cheaper token bills"
     },
@@ -298,7 +298,7 @@
       "company": "Zhipu",
       "weights": "open",
       "qualityTier": "flagship",
-      "sourceRef": "AI Source Model Cost Data Colle!B39:E39",
+      "sourceRef": "AI Source Model Cost Data Colle!B39:G39",
       "useCase": "Advanced agentic workflows",
       "capabilities": "Advanced mathematics, coding, and multi-step agentic workflows"
     },
@@ -308,7 +308,7 @@
       "company": "MiniMax",
       "weights": "open",
       "qualityTier": "balanced",
-      "sourceRef": "AI Source Model Cost Data Colle!B40:E40",
+      "sourceRef": "AI Source Model Cost Data Colle!B40:G40",
       "useCase": "Excellent performance in real-world software engineering, including end-to-end project delivery, log analysis for bug hunting, code security, and machine learning tasks.",
       "capabilities": "Autonomous code generation, multi-agent collaboration"
     },
@@ -318,7 +318,7 @@
       "company": "MiniMax",
       "weights": "open",
       "qualityTier": "flagship",
-      "sourceRef": "AI Source Model Cost Data Colle!B41:E41",
+      "sourceRef": "AI Source Model Cost Data Colle!B41:G41",
       "useCase": "Deep research, complex reasoning, and Agentic Workflows",
       "capabilities": "Agentic capability, Multimodal model, multi-step reasoning capabilities — providing a reliable foundation for AI coding assistants and automated workflows"
     },
@@ -328,7 +328,7 @@
       "company": "Moonshot",
       "weights": "open",
       "qualityTier": "balanced",
-      "sourceRef": "AI Source Model Cost Data Colle!B42:E42",
+      "sourceRef": "AI Source Model Cost Data Colle!B42:G42",
       "useCase": "Reasoning tasks",
       "capabilities": "Supports text, image, and video input, thinking and non-thinking modes, and dialogue and agent tasks."
     },
@@ -338,7 +338,7 @@
       "company": "Moonshot",
       "weights": "open",
       "qualityTier": "flagship",
-      "sourceRef": "AI Source Model Cost Data Colle!B43:E43",
+      "sourceRef": "AI Source Model Cost Data Colle!B43:G43",
       "useCase": "More reliably in long contexts, completes coding tasks with higher success rates.",
       "capabilities": "Strong reasoning capabilities, supporting multi-step tool invocation and reasoning, excelling at solving complex problems"
     }

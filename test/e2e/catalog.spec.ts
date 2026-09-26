@@ -68,7 +68,7 @@ test.describe('모델·가격 목록 화면', () => {
   }) => {
     await openCatalog(page)
 
-    const unlinked = page.getByRole('region', { name: '모델에 연결하지 않은 이름' })
+    const unlinked = page.getByRole('region', { name: '모델에 연결하지 않은 이름', exact: true })
 
     await expect(unlinked.getByRole('rowheader')).toHaveText([
       'Sarvam-105B',
@@ -78,7 +78,7 @@ test.describe('모델·가격 목록 화면', () => {
     ])
   })
 
-  test('390×844에서 키보드로 모델을 고르면 화면 아래의 모델 상세 제목으로 초점을 옮긴다', async ({
+  test('390×844에서 키보드로 모델을 고르면 화면 아래의 모델 상세 제목으로 초점을 옮기고, 목록으로 돌아가 같은 모델을 다시 골라도 옮긴다', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
@@ -91,5 +91,41 @@ test.describe('모델·가격 목록 화면', () => {
     const heading = page.getByRole('heading', { level: 2, name: 'Llama 4 Scout' })
     await expect(heading).toBeFocused()
     await expect(heading).toBeInViewport()
+
+    await button.focus()
+    await expect(heading).not.toBeInViewport()
+    await page.keyboard.press('Enter')
+
+    await expect(heading).toBeFocused()
+    await expect(heading).toBeInViewport()
+  })
+
+  test('모델 목록 데이터는 모델·가격 목록 화면으로 이동할 때만 받고, 요약 화면의 스크립트에는 포함하지 않는다', async ({
+    page,
+  }) => {
+    // 모델 목록 JSON에만 있는 원문 문장(Claude Haiku 4.5의 적합한 용도)이다.
+    const catalogText = 'Quick answers, summaries, and simple extraction'
+    const scripts: Promise<string>[] = []
+    page.on('response', (response) => {
+      if (response.request().resourceType() === 'script') {
+        scripts.push(response.text().catch(() => ''))
+      }
+    })
+    const catalogLoaded = async () =>
+      (await Promise.all(scripts)).some((body) => body.includes(catalogText))
+
+    await page.goto('/')
+    await expect(page.getByRole('heading', { level: 1, name: '의사결정 요약' })).toBeVisible()
+    await page.waitForLoadState('networkidle')
+
+    expect(await catalogLoaded()).toBe(false)
+
+    await page
+      .getByRole('navigation', { name: '화면' })
+      .getByRole('link', { name: '모델·가격 목록' })
+      .click()
+    await expect(table(page)).toBeVisible()
+
+    expect(await catalogLoaded()).toBe(true)
   })
 })

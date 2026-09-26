@@ -829,6 +829,15 @@ test.describe('모델·가격 목록 화면 배치', () => {
       expect(detailBox?.width ?? Number.NaN).toBeGreaterThanOrEqual(459)
       expect(detailBox?.width ?? Number.NaN).toBeLessThanOrEqual(listBox?.width ?? Number.NaN)
 
+      // 상세 폭이 좁으므로 공통 지표는 채널별 단가 표 아래에 둔다.
+      const [pricesBox, metricsBox] = await Promise.all([
+        detail.getByRole('table', { name: '채널별 단가 비교' }).boundingBox(),
+        detail.getByRole('table', { name: '공통 지표' }).boundingBox(),
+      ])
+      expect(metricsBox?.y ?? Number.NaN).toBeGreaterThanOrEqual(
+        (pricesBox?.y ?? Number.NaN) + (pricesBox?.height ?? Number.NaN),
+      )
+
       await page.evaluate(() => window.scrollTo(0, 800))
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
       const [bar, stuck] = await Promise.all([
@@ -846,7 +855,73 @@ test.describe('모델·가격 목록 화면 배치', () => {
     })
   }
 
-  test('390×844에서 모델 목록 다음에 모델 상세를 두고, 목록 표는 표 영역 안에서만 가로로 스크롤한다', async ({
+  for (const viewport of [
+    { width: 1920, height: 1080 },
+    { width: 1440, height: 900 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 모델에 연결하지 않은 이름은 모델 목록과 모델 상세 아래의 전체 폭에 두어, 표의 모든 열을 가로 스크롤 없이 표시한다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/catalog')
+      const list = page.getByRole('table', { name: '모델 목록' })
+      await expect(list).toBeVisible()
+      const detail = page.getByRole('region', { name: 'Claude Haiku 4.5' })
+      const section = page.getByRole('region', { name: '모델에 연결하지 않은 이름', exact: true })
+      const names = section.getByRole('table', { name: '모델에 연결하지 않은 이름', exact: true })
+
+      const [listBox, detailBox, sectionBox] = await Promise.all([
+        list.boundingBox(),
+        detail.boundingBox(),
+        section.boundingBox(),
+      ])
+      const overflow = await names
+        .locator('xpath=..')
+        .evaluate((node) => node.scrollWidth - node.clientWidth)
+
+      expect(sectionBox?.x ?? Number.NaN).toBeLessThanOrEqual(listBox?.x ?? Number.NaN)
+      expect(
+        (sectionBox?.x ?? Number.NaN) + (sectionBox?.width ?? Number.NaN),
+      ).toBeGreaterThanOrEqual((detailBox?.x ?? Number.NaN) + (detailBox?.width ?? Number.NaN) - 1)
+      expect(sectionBox?.y ?? Number.NaN).toBeGreaterThan(
+        (listBox?.y ?? Number.NaN) + (listBox?.height ?? Number.NaN),
+      )
+      expect(overflow).toBeLessThanOrEqual(1)
+    })
+  }
+
+  test('2560×1440에서 모델 상세가 넓으면 채널별 단가와 공통 지표를 두 열로 나란히 표시하고, 상세 전체를 화면 안에 둔다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 2560, height: 1440 })
+    await page.goto('/catalog')
+    await page
+      .getByRole('table', { name: '모델 목록' })
+      .getByRole('button', { name: 'Nemotron 3 Ultra' })
+      .click()
+    const detail = page.getByRole('region', { name: 'Nemotron 3 Ultra' })
+    await expect(detail).toHaveCSS('position', 'sticky')
+
+    const [detailBox, pricesBox, metricsBox] = await Promise.all([
+      detail.boundingBox(),
+      detail.getByRole('table', { name: '채널별 단가 비교' }).boundingBox(),
+      detail.getByRole('table', { name: '공통 지표' }).boundingBox(),
+    ])
+
+    // 공통 지표는 채널별 단가 표의 오른쪽 열에 있으므로, 단가 표는 상세 폭의 절반 이하다.
+    expect(metricsBox?.x ?? Number.NaN).toBeGreaterThanOrEqual(
+      (pricesBox?.x ?? Number.NaN) + (pricesBox?.width ?? Number.NaN),
+    )
+    expect(metricsBox?.y ?? Number.NaN).toBeLessThan(
+      (pricesBox?.y ?? Number.NaN) + (pricesBox?.height ?? Number.NaN),
+    )
+    expect(pricesBox?.width ?? Number.NaN).toBeLessThanOrEqual((detailBox?.width ?? 0) / 2)
+    expect(
+      (detailBox?.y ?? 0) + (detailBox?.height ?? Number.POSITIVE_INFINITY),
+    ).toBeLessThanOrEqual(1440)
+  })
+
+  test('390×844에서 모델 목록, 모델 상세, 연결하지 않은 이름의 순서로 두고, 목록 표는 표 영역 안에서만 가로로 스크롤한다', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
@@ -860,10 +935,15 @@ test.describe('모델·가격 목록 화면 배치', () => {
       const root = document.documentElement
       return { scrollWidth: root.scrollWidth, clientWidth: root.clientWidth }
     })
-    const [listBox, detailBox] = await Promise.all([list.boundingBox(), detail.boundingBox()])
+    const [listBox, detailBox, sectionBox] = await Promise.all([
+      list.boundingBox(),
+      detail.boundingBox(),
+      page.getByRole('region', { name: '모델에 연결하지 않은 이름', exact: true }).boundingBox(),
+    ])
 
     expect(metrics.scrollWidth).toBe(metrics.clientWidth)
     expect(detailBox?.y ?? Number.NaN).toBeGreaterThan(listBox?.y ?? Number.NaN)
+    expect(sectionBox?.y ?? Number.NaN).toBeGreaterThan(detailBox?.y ?? Number.NaN)
     await expect(detail).not.toHaveCSS('position', 'sticky')
   })
 })
@@ -1185,13 +1265,19 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
     })
   }
 
-  test('1440×900 /catalog: 초점을 받을 요소가 없는 넘치는 표만 초점 순서에 추가하고, 버튼이 있는 모델 목록 표는 추가하지 않는다', async ({
+  test('390×844 /catalog: 초점을 받을 요소가 없는 넘치는 표만 초점 순서에 추가하고, 넘치더라도 버튼이 있는 모델 목록 표는 추가하지 않는다', async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/catalog')
-    await expect(page.getByRole('table', { name: '모델 목록' })).toBeVisible()
+    const list = page.getByRole('table', { name: '모델 목록' })
+    await expect(list).toBeVisible()
 
+    // 모델 목록 표도 넘치므로, 영역에서 빠지는 이유는 안쪽의 모델 버튼이다.
+    const overflow = await list
+      .locator('xpath=..')
+      .evaluate((node) => node.scrollWidth - node.clientWidth)
+    expect(overflow).toBeGreaterThan(1)
     await expect(
       page.getByRole('region', { name: '모델에 연결하지 않은 이름 표' }),
     ).toHaveAttribute('tabindex', '0')

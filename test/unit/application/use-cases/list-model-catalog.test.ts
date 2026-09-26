@@ -257,6 +257,8 @@ describe('ListModelCatalog 모델 목록', () => {
     // Assert
     expect(gamma.tokenPrices.map(({ source }) => source)).toEqual(['model_price_sheet'])
     expect(gamma.options).toEqual([{ id: 'api-basic', name: 'API api-basic', channel: 'api' }])
+    // 워크북 단가 기록만 있어도 API 채널로 표시한다.
+    expect(gamma.channels).toEqual(['api'])
   })
 
   it('공통 지표는 원문 값, 출처, 측정일을 반환하고, 측정일이 없으면 측정일을 두지 않는다', async () => {
