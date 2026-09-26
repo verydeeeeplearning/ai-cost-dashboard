@@ -149,6 +149,26 @@ test.describe('시나리오 저장·불러오기', () => {
     await expect(employees).toHaveValue('3000')
   })
 
+  test('마지막 항목을 삭제해 초점이 목록 제목에 있을 때 Tab을 누르면 초점이 창 밖으로 나가지 않고 창의 처음 요소로 이동한다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/mix')
+    await saveAs(page, 'A안')
+    const entry = library(page).getByRole('listitem').filter({ hasText: 'A안' })
+    await entry.getByRole('button', { name: '삭제' }).click()
+    await entry.getByRole('button', { name: '삭제 확인' }).click()
+    await expect(library(page).getByText('저장한 시나리오가 없다.')).toBeVisible()
+    await expect(library(page).getByRole('heading', { name: '저장한 시나리오' })).toBeFocused()
+
+    await page.keyboard.press('Tab')
+
+    await expect(library(page).getByRole('button', { name: '닫기' })).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(library(page)).toBeHidden()
+    await expect(page).toHaveURL(/\/mix/)
+  })
+
   test('브라우저 저장소의 읽을 수 없는 항목은 목록에서 제외하고 개수를 알린다', async ({
     page,
   }) => {

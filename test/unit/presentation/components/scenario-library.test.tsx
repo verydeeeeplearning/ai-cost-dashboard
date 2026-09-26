@@ -358,6 +358,71 @@ describe('ScenarioLibrary 저장', () => {
     expect(repository.entries.size).toBe(1)
   })
 
+  it('저장한 뒤 빈 이름 오류를 거쳐 같은 이름으로 다시 저장하면 저장소를 다시 호출하지 않고 저장했다는 알림을 다시 표시한다', async () => {
+    // Arrange
+    const repository = new FakeScenarioRepository()
+    const services = libraryServices(repository)
+    const saveScenario = vi.fn(services.saveScenario)
+    renderLibrary({ services: { ...services, saveScenario } })
+    const user = userEvent.setup()
+    await user.type(nameInput(), 'A안')
+    await user.click(saveButton())
+    await within(dialog()).findByText("'A안' 시나리오를 저장했다.")
+    await user.clear(nameInput())
+    await user.click(saveButton())
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(
+      '시나리오 이름을 입력한다.',
+    )
+    expect(within(dialog()).queryByText("'A안' 시나리오를 저장했다.")).toBeNull()
+
+    // Act
+    await user.type(nameInput(), 'A안')
+    await user.click(saveButton())
+
+    // Assert
+    expect(within(dialog()).getByText("'A안' 시나리오를 저장했다.")).toBeVisible()
+    expect(within(dialog()).queryByRole('alert')).toBeNull()
+    expect(saveScenario).toHaveBeenCalledTimes(2)
+    expect(repository.entries.size).toBe(1)
+  })
+
+  it('다른 탭이 방금 저장한 항목을 다른 시나리오로 바꿔 저장하면, 같은 이름으로 다시 저장할 때 바꿀지 묻는다', async () => {
+    // Arrange
+    const repository = new FakeScenarioRepository()
+    const services = libraryServices(repository)
+    const saveScenario = vi.fn(services.saveScenario)
+    renderLibrary({ services: { ...services, saveScenario } })
+    const user = userEvent.setup()
+    await user.type(nameInput(), '공동 검토안')
+    await user.click(saveButton())
+    await within(dialog()).findByText("'공동 검토안' 시나리오를 저장했다.")
+    const [id] = [...repository.entries.keys()]
+    if (id === undefined) throw new Error('저장한 항목이 없다')
+    // 다른 탭이 같은 항목을 원화 표시 시나리오로 바꿔 저장한다.
+    repository.entries.set(
+      id,
+      savedEntry(
+        id,
+        '공동 검토안',
+        new Date(2026, 8, 27, 10, 0).toISOString(),
+        syntheticScenario({ displayCurrency: 'KRW' }),
+      ),
+    )
+    window.dispatchEvent(new StorageEvent('storage', { key: `ai-cost-dashboard:scenario:${id}` }))
+    await waitFor(async () =>
+      expect(await entry('공동 검토안')).toHaveTextContent('2026-09-27 10:00'),
+    )
+
+    // Act
+    await user.click(saveButton())
+
+    // Assert
+    expect(await within(dialog()).findByRole('alert')).toHaveTextContent(
+      "'공동 검토안' 이름의 시나리오가 이미 있다.",
+    )
+    expect(saveScenario).toHaveBeenCalledTimes(2)
+  })
+
   it('저장한 항목을 삭제하거나 이름을 고치면 같은 시나리오도 다시 저장한다', async () => {
     // Arrange
     const repository = new FakeScenarioRepository()
@@ -439,6 +504,41 @@ describe('ScenarioLibrary 불러오기와 삭제', () => {
     // Assert
     await waitFor(async () => expect(await entries()).toHaveLength(3))
     expect(await entry('C안')).toBeVisible()
+  })
+
+  it('다른 탭이 초점을 가진 항목을 삭제하면 목록을 다시 읽고 목록 제목으로 초점을 옮긴다', async () => {
+    // Arrange
+    const repository = twoEntries()
+    renderLibrary({ repository })
+    const load = within(await entry('A안')).getByRole('button', { name: '불러오기' })
+    load.focus()
+    repository.entries.delete('plan-a')
+
+    // Act
+    window.dispatchEvent(new StorageEvent('storage', { key: 'ai-cost-dashboard:scenario:plan-a' }))
+
+    // Assert
+    await waitFor(async () => expect(await entries()).toHaveLength(1))
+    await waitFor(() =>
+      expect(screen.getByRole('heading', { name: '저장한 시나리오' })).toHaveFocus(),
+    )
+  })
+
+  it('다른 탭이 초점이 없는 항목을 삭제하면 초점을 그대로 둔다', async () => {
+    // Arrange
+    const repository = twoEntries()
+    renderLibrary({ repository })
+    within(await entry('B안'))
+      .getByRole('button', { name: '불러오기' })
+      .focus()
+    repository.entries.delete('plan-a')
+
+    // Act
+    window.dispatchEvent(new StorageEvent('storage', { key: 'ai-cost-dashboard:scenario:plan-a' }))
+
+    // Assert
+    await waitFor(async () => expect(await entries()).toHaveLength(1))
+    expect(within(await entry('B안')).getByRole('button', { name: '불러오기' })).toHaveFocus()
   })
 
   it('불러오기와 삭제 버튼은 항목의 이름으로 설명한다', async () => {

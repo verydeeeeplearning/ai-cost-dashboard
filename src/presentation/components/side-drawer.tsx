@@ -16,6 +16,27 @@ const FOCUSABLE = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(', ')
 
+/**
+ * 열린 창의 수와 첫 창을 열기 전의 배경 스크롤 값이다. 창 여러 개가 겹쳐 열리면 모든 창을 닫을 때 한 번만 되돌리므로,
+ * 닫는 순서와 관계없이 이전 값을 복원한다.
+ */
+const scrollLock = { count: 0, overflow: '' }
+
+function lockScroll(): void {
+  if (scrollLock.count === 0) {
+    scrollLock.overflow = document.body.style.overflow
+  }
+  scrollLock.count += 1
+  document.body.style.overflow = 'hidden'
+}
+
+function unlockScroll(): void {
+  scrollLock.count -= 1
+  if (scrollLock.count === 0) {
+    document.body.style.overflow = scrollLock.overflow
+  }
+}
+
 interface SideDrawerProps {
   readonly title: string
   readonly onClose: () => void
@@ -37,8 +58,7 @@ export function SideDrawer({ title, onClose, children }: SideDrawerProps) {
   const closeByKey = useEffectEvent(() => onClose())
   useEffect(() => {
     const previous = document.activeElement
-    const { overflow } = document.body.style
-    document.body.style.overflow = 'hidden'
+    lockScroll()
     closeRef.current?.focus()
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -50,7 +70,7 @@ export function SideDrawer({ title, onClose, children }: SideDrawerProps) {
     document.addEventListener('keydown', onKeyDown)
     return () => {
       document.removeEventListener('keydown', onKeyDown)
-      document.body.style.overflow = overflow
+      unlockScroll()
       if (previous instanceof HTMLElement) {
         previous.focus()
       }
@@ -87,7 +107,8 @@ export function SideDrawer({ title, onClose, children }: SideDrawerProps) {
 
 /**
  * Tab 이동이 창의 처음이나 끝을 넘으면 반대쪽 끝으로 초점을 옮긴다. 초점이 창 밖에 있으면 창의 처음으로 옮긴다.
- * 화면에 그리지 않는 요소(예를 들어 접힌 영역의 입력 칸)는 초점을 받을 수 없으므로 처음과 끝에서 뺀다.
+ * 초점이 마지막 초점 요소 뒤나 처음 초점 요소 앞의 요소(예를 들어 tabIndex가 -1인 목록 제목)에 있어도 같다. 화면에
+ * 그리지 않는 요소(예를 들어 접힌 영역의 입력 칸)는 초점을 받을 수 없으므로 처음과 끝에서 뺀다.
  */
 function keepFocusInside(event: KeyboardEvent, drawer: HTMLElement | null) {
   if (drawer === null) {
@@ -102,14 +123,19 @@ function keepFocusInside(event: KeyboardEvent, drawer: HTMLElement | null) {
     return
   }
   const active = document.activeElement
-  if (!drawer.contains(active)) {
+  if (active === null || !drawer.contains(active)) {
     event.preventDefault()
     first.focus()
-  } else if (event.shiftKey && active === first) {
+  } else if (event.shiftKey && (active === first || precedes(active, first))) {
     event.preventDefault()
     last.focus()
-  } else if (!event.shiftKey && active === last) {
+  } else if (!event.shiftKey && (active === last || precedes(last, active))) {
     event.preventDefault()
     first.focus()
   }
+}
+
+/** 문서 순서에서 앞 요소가 뒤 요소보다 앞에 있는지다. 뒤 요소가 앞 요소의 자손이어도 앞에 있다고 본다. */
+function precedes(before: Element, after: Element): boolean {
+  return (before.compareDocumentPosition(after) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
 }

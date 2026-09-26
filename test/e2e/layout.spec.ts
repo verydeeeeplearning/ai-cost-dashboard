@@ -968,7 +968,89 @@ test.describe('시나리오 저장·불러오기 배치', () => {
     }))
     expect(metrics.right).toBeLessThanOrEqual(metrics.clientWidth)
     expect(metrics.scrollWidth).toBe(metrics.clientWidth)
+    // 좁은 화면의 막대는 고정하지 않지만 알림의 위치 기준이므로, 알림은 막대 바로 아래(8px)에 표시한다.
+    const [barBox, statusBox] = await Promise.all([bar.boundingBox(), status.boundingBox()])
+    const gap =
+      (statusBox?.y ?? Number.NaN) - ((barBox?.y ?? Number.NaN) + (barBox?.height ?? Number.NaN))
+    expect(gap).toBeGreaterThanOrEqual(7)
+    expect(gap).toBeLessThanOrEqual(9)
   })
+
+  test('1024×768에서 작업 알림을 표시한 동안에도 알림 묶음의 빈 영역 아래에 있는 버튼을 누를 수 있다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1024, height: 768 })
+    await page.goto('/')
+    const bar = page.getByRole('banner', { name: '시나리오 정보' })
+    await expect(bar).not.toContainText('계산하는 중')
+    await bar.getByRole('button', { name: '공유 링크 만들기' }).click()
+    await page.keyboard.press('Escape')
+    const status = bar.getByRole('status', { name: '작업 상태' })
+    await expect(status).not.toBeEmpty()
+    const help = page.getByRole('button', { name: '화면 설명' })
+    const [overlay, helpBox] = await Promise.all([
+      status.evaluate((node) => {
+        const rect = node.parentElement?.getBoundingClientRect()
+        return {
+          left: rect?.left ?? Number.NaN,
+          right: rect?.right ?? Number.NaN,
+          top: rect?.top ?? Number.NaN,
+          bottom: rect?.bottom ?? Number.NaN,
+        }
+      }),
+      help.boundingBox(),
+    ])
+    const button = helpBox ?? { x: Number.NaN, y: Number.NaN, width: 0, height: 0 }
+    const left = Math.max(button.x, overlay.left)
+    const right = Math.min(button.x + button.width, overlay.right)
+    const top = Math.max(button.y, overlay.top)
+    const bottom = Math.min(button.y + button.height, overlay.bottom)
+    // 버튼의 일부가 알림 묶음 안, 오른쪽에 붙은 짧은 알림의 왼쪽 빈 영역 아래에 있다.
+    expect(right - left).toBeGreaterThan(4)
+    expect(bottom - top).toBeGreaterThan(4)
+
+    // 알림은 8초 뒤 지워지며 묶음이 줄어드므로, 알림이 있는 동안 누를 수 있는지 확인하도록 누름 대기 시간을 줄인다.
+    await help.click({
+      position: { x: (left + right) / 2 - button.x, y: (top + bottom) / 2 - button.y },
+      timeout: 2000,
+    })
+
+    await expect(help).toHaveAttribute('aria-expanded', 'true')
+    await expect(status).not.toBeEmpty()
+  })
+})
+
+test.describe('조합 화면 합계 패널 고정', () => {
+  // 합계 패널은 1780px 이상에서 고정한다. 2560×1440은 조합 화면 전체가 한 화면에 들어가 내려 볼 수 없으므로 제외한다.
+  for (const viewport of [
+    { width: 1920, height: 1080 },
+    { width: 1800, height: 1000 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 조합 표를 내려 보는 동안 선택 조합 합계를 문맥 막대 아래에 고정한다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/mix')
+      await expect(page.getByTestId('selected-total')).toBeVisible()
+      const summary = page.locator('[data-area="mix-summary"]')
+      await expect(summary).toHaveCSS('position', 'sticky')
+
+      await page.evaluate(() => window.scrollTo(0, 800))
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
+      const [bar, box] = await Promise.all([
+        page.getByRole('banner', { name: '시나리오 정보' }).boundingBox(),
+        summary.boundingBox(),
+      ])
+      const gap = (box?.y ?? Number.NaN) - ((bar?.y ?? Number.NaN) + (bar?.height ?? Number.NaN))
+
+      // 고정 위치는 문맥 막대의 실제 높이(--bar-offset) + 16px이다. 높이를 올림하므로 15~17px이다.
+      expect(gap).toBeGreaterThanOrEqual(15)
+      expect(gap).toBeLessThanOrEqual(17)
+      expect((box?.y ?? 0) + (box?.height ?? Number.POSITIVE_INFINITY)).toBeLessThanOrEqual(
+        viewport.height,
+      )
+    })
+  }
 })
 
 /** 저장·불러오기 창에서 현재 시나리오를 이름을 붙여 저장한 뒤 같은 항목을 불러온다. */

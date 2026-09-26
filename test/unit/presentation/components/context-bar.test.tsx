@@ -262,6 +262,45 @@ describe('ContextBar', () => {
     }
   })
 
+  it('같은 작업 알림을 다시 표시하면 8초를 새로 세고, 화면 낭독기가 다시 읽도록 알림 요소를 새로 만든다', () => {
+    vi.useFakeTimers()
+    try {
+      // Arrange
+      renderBar(ready(), {
+        buildShareUrl: () => {
+          throw new Error('too long')
+        },
+      })
+      const status = screen.getByRole('status', { name: '작업 상태' })
+      const share = screen.getByRole('button', { name: '공유 링크 만들기' })
+      fireEvent.click(share)
+      const first = status.firstElementChild
+      act(() => {
+        vi.advanceTimersByTime(6000)
+      })
+
+      // Act
+      fireEvent.click(share)
+      act(() => {
+        vi.advanceTimersByTime(7999)
+      })
+
+      // Assert
+      expect(status).toHaveTextContent('공유 링크를 만들 수 없다. 입력 값의 길이를 확인한다.')
+      expect(status.firstElementChild).not.toBe(first)
+
+      // Act
+      act(() => {
+        vi.advanceTimersByTime(1)
+      })
+
+      // Assert
+      expect(status).toBeEmptyDOMElement()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
   it('문맥 막대의 실제 높이를 문서의 --bar-offset 변수로 기록하고, 높이가 바뀌면 다시 기록한다', () => {
     // Arrange: 막대는 화면 폭과 표시 항목에 따라 여러 줄이 되므로, 막대 아래에 고정하는 영역은 실제 높이를 사용한다.
     const notify: (() => void)[] = []

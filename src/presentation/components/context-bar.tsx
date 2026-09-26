@@ -455,6 +455,12 @@ function isExchangeRate(text: string): boolean {
 /** 작업 알림을 화면에 표시하는 시간이다. 알림은 막대 아래 화면을 가리므로 이 시간이 지나면 지운다. */
 const NOTICE_DURATION_MS = 8000
 
+/** 작업 알림이다. 같은 문구를 다시 표시해도 번호가 달라지므로 표시 시간을 새로 세고 알림 요소를 새로 만든다. */
+interface Notice {
+  readonly text: string
+  readonly id: number
+}
+
 interface BarActionsProps {
   /** 현재 시나리오다. 없으면 공유 링크와 CSV 내보내기를 표시하지 않는다. */
   readonly ready: ReadyScenario | undefined
@@ -471,20 +477,26 @@ interface BarActionsProps {
 function BarActions({ ready, services, buildShareUrl, download, library }: BarActionsProps) {
   const copy = COPY.contextBar
   const [shareUrl, setShareUrl] = useState<string>()
-  const [message, setMessage] = useState('')
+  const [notice, setNotice] = useState<Notice>()
+  const noticeCount = useRef(0)
   const [libraryOpen, setLibraryOpen] = useState(false)
   const [libraryName, setLibraryName] = useState('')
   const shareButton = useRef<HTMLButtonElement>(null)
   const closeLibrary = useCallback(() => setLibraryOpen(false), [])
 
+  const setMessage = (text: string) => {
+    noticeCount.current += 1
+    setNotice({ text, id: noticeCount.current })
+  }
+
   // 알림을 계속 두면 막대 아래 화면을 가리고, 예를 들어 불러온 뒤 시나리오를 고쳐도 불러왔다는 알림이 남는다.
   useEffect(() => {
-    if (message === '') {
+    if (notice === undefined) {
       return undefined
     }
-    const timer = window.setTimeout(() => setMessage(''), NOTICE_DURATION_MS)
+    const timer = window.setTimeout(() => setNotice(undefined), NOTICE_DURATION_MS)
     return () => window.clearTimeout(timer)
-  }, [message])
+  }, [notice])
 
   const share = async (scenario: ScenarioInput, view: ScenarioView) => {
     let url: string
@@ -580,7 +592,8 @@ function BarActions({ ready, services, buildShareUrl, download, library }: BarAc
       )}
       <div className={styles.overlay}>
         <p role="status" aria-label={copy.actionStatus} className={styles.message}>
-          {message}
+          {/* 번호를 key로 사용해 같은 문구도 새 요소로 추가하므로, 화면 낭독기가 다시 읽는다. */}
+          {notice === undefined ? null : <span key={notice.id}>{notice.text}</span>}
         </p>
         {shareUrl === undefined ? null : (
           <div className={styles.sharePanel}>

@@ -156,8 +156,10 @@ describe('LocalStorageScenarioRepository', () => {
   it.each<[string, string]>([
     ['빈 이름', ''],
     ['101자 이름', '가'.repeat(101)],
+    ['공백만 있는 이름', '   '],
+    ['앞뒤에 공백이 있는 이름', ' A안 '],
   ])(
-    '저장 유스케이스의 이름 규칙(1~100자)을 벗어난 항목은 손상 항목으로 센다: %s',
+    '저장 유스케이스의 이름 규칙(앞뒤 공백을 지운 1~100자)을 벗어난 항목은 손상 항목으로 센다: %s',
     async (_label, name) => {
       // Arrange
       const { storage, repository } = repositoryWith()

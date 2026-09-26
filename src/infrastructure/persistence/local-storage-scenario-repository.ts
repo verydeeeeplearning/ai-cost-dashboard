@@ -18,7 +18,11 @@ const KEY_PREFIX = 'ai-cost-dashboard:scenario:'
 // 저장할 때 거부되는 일이 없게 한다.
 const savedScenarioSchema = z.strictObject({
   id: z.string().min(1).max(100),
-  name: z.string().min(1).max(MAX_SCENARIO_NAME_LENGTH),
+  name: z
+    .string()
+    .min(1)
+    .max(MAX_SCENARIO_NAME_LENGTH)
+    .refine((name) => name.trim() === name),
   savedAt: z.string().max(40),
   scenario: scenarioInputSchema,
 })

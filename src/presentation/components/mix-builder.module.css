@@ -65,6 +65,6 @@
 
   .sticky {
     position: sticky;
-    top: 16px;
+    top: calc(var(--bar-offset) + 16px);
   }
 }

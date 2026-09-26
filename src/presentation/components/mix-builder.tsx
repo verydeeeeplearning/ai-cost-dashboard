@@ -138,7 +138,7 @@ export function MixBuilder({
       ) : null}
       <div className={styles.layout}>
         <aside className={styles.summary} data-stale={stale} aria-busy={calculating}>
-          <div className={styles.sticky}>
+          <div className={styles.sticky} data-area="mix-summary">
             <Panel>
               <MixSummary
                 view={view}

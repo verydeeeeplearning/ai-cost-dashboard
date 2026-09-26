@@ -1,6 +1,14 @@
 'use client'
 
-import { useCallback, useEffect, useEffectEvent, useId, useRef, useState } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import {
   MAX_SCENARIO_NAME_LENGTH,
@@ -41,10 +49,14 @@ type LibraryState =
  */
 type Run = (action: () => Promise<void>, fail: (text: string) => void) => Promise<void>
 
-/** 마지막으로 저장에 성공한 항목의 ID, 이름, 저장한 시나리오다. */
+/**
+ * 마지막으로 저장에 성공한 항목의 ID, 이름, 저장 시각, 저장한 시나리오다. 저장 시각으로 다른 탭이 같은 항목을 바꿔
+ * 저장했는지 구분한다.
+ */
 interface LastSaved {
   readonly id: string
   readonly name: string
+  readonly savedAt: string
   readonly scenario: ScenarioInput
 }
 
@@ -76,6 +88,9 @@ export function ScenarioLibrary({
   const copy = COPY.scenarioLibrary
   const listTitleId = useId()
   const listHeading = useRef<HTMLHeadingElement>(null)
+  const listSection = useRef<HTMLElement>(null)
+  // 다른 탭의 변경으로 목록을 다시 읽을 때, 목록 안에 초점이 있었는지 기록한다.
+  const listHadFocus = useRef(false)
   const busy = useRef(false)
   // 창을 닫은 뒤 끝난 불러오기는 현재 시나리오를 바꾸지 않는다.
   const open = useRef(true)
@@ -102,13 +117,17 @@ export function ScenarioLibrary({
     }
   }, [services])
 
-  // 목록을 다시 읽고, 마지막으로 저장한 항목이 목록에 없으면(삭제한 경우) 기억을 지운다.
+  // 목록을 다시 읽는다. 마지막으로 저장한 항목이 목록에 없거나(삭제한 경우) 저장 시각이 다르면(다른 탭이 바꿔
+  // 저장한 경우) 기억을 지운다.
   const refresh = async () => {
     const next = libraryStateOf(await services.listScenarios())
     setLibrary(next)
     if (next.status === 'ready') {
       setLastSaved((current) =>
-        current !== undefined && next.library.entries.some(({ id }) => id === current.id)
+        current !== undefined &&
+        next.library.entries.some(
+          ({ id, savedAt }) => id === current.id && savedAt === current.savedAt,
+        )
           ? current
           : undefined,
       )
@@ -117,8 +136,20 @@ export function ScenarioLibrary({
 
   // 다른 탭에서 저장하거나 삭제한 시나리오를 목록에 반영한다.
   const onStorageChange = useEffectEvent(() => {
+    listHadFocus.current = listSection.current?.contains(document.activeElement) ?? false
     void refresh()
   })
+
+  // 다른 탭이 초점을 가진 항목을 삭제해 버튼이 사라지면, 초점이 창 밖으로 나가지 않도록 목록 제목으로 옮긴다.
+  useLayoutEffect(() => {
+    if (!listHadFocus.current) {
+      return
+    }
+    listHadFocus.current = false
+    if (!listSection.current?.contains(document.activeElement)) {
+      listHeading.current?.focus()
+    }
+  }, [library])
   useEffect(() => {
     const listener = () => onStorageChange()
     window.addEventListener('storage', listener)
@@ -141,7 +172,12 @@ export function ScenarioLibrary({
   }, [])
 
   const saved = async (summary: SavedScenarioSummaryDto, savedScenario: ScenarioInput) => {
-    setLastSaved({ id: summary.id, name: summary.name, scenario: savedScenario })
+    setLastSaved({
+      id: summary.id,
+      name: summary.name,
+      savedAt: summary.savedAt,
+      scenario: savedScenario,
+    })
     onSaved(summary)
     await refresh()
   }
@@ -193,7 +229,7 @@ export function ScenarioLibrary({
           onSaved={saved}
         />
       )}
-      <section aria-labelledby={listTitleId} className={styles.section}>
+      <section ref={listSection} aria-labelledby={listTitleId} className={styles.section}>
         <h3 id={listTitleId} ref={listHeading} tabIndex={-1} className={styles.heading}>
           {copy.listTitle}
         </h3>
@@ -244,8 +280,11 @@ function SaveSection({
 
   const save = (overwrite: boolean) =>
     run(async () => {
-      // 방금 저장한 이름과 시나리오를 다시 저장하면 같은 이름 안내 대신 저장했다는 알림을 유지한다.
+      // 방금 저장한 이름과 시나리오를 다시 저장하면 저장소를 호출하지 않고 저장했다는 알림을 다시 표시한다. 예를 들어
+      // 빈 이름 오류나 같은 이름 안내를 거친 뒤 원래 이름으로 저장하면 이전 알림이 지워져 있다.
       if (!overwrite && lastSaved?.name === name.trim() && lastSaved.scenario === scenario) {
+        setTakenName(undefined)
+        setMessage(copy.saved(lastSaved.name))
         return
       }
       setMessage('')
