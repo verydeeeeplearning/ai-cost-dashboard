@@ -9,12 +9,14 @@ import {
   reportPeriodRows,
   reportStatements,
   reportWorkloadRows,
+  type ReportEvidenceTarget,
   type ReportItem,
   type ReportStatement,
 } from '@/presentation/view-models/report-view'
 import { statementContextOf } from '@/presentation/view-models/statement-text'
 import { tippingPointText } from '@/presentation/view-models/tipping-text'
 import { ComparabilityChecklist } from './comparability-checklist'
+import { EvidenceButton } from './evidence-button'
 import styles from './report-view.module.css'
 import { ScrollRegion } from './scroll-region'
 
@@ -38,12 +40,21 @@ export const REPORT_SECTIONS = [
 
 type SectionId = (typeof REPORT_SECTIONS)[number]['id']
 
+/** 금액의 근거 보기를 연다. 지정하지 않으면 보고서에 조작 요소를 두지 않는다. */
+type ShowEvidence = ((target: ReportEvidenceTarget) => void) | undefined
+
+interface ReportViewProps {
+  readonly report: ReportDto
+  /** 지정하면 화면에서 금액 옆에 근거 보기 버튼을 둔다. 버튼은 인쇄하지 않는다. */
+  readonly onShowEvidence?: ShowEvidence
+}
+
 /**
  * 인쇄용 보고서 문서다. 결론, 핵심 지표, 기간별 비용, 업무별 선택, 결론이 달라지는 조건, 가정, 비교 조건, 계산 기준,
  * 확인 사항을 차례로 보여준다. 지표와 표의 금액은 줄이지 않은 전체 금액으로 표기하고, 결론 문장은 요약 화면과 같은
- * 문장을 사용한다. 조작 요소는 두지 않는다.
+ * 문장을 사용한다. 화면에서는 금액 옆에 근거 보기 버튼을 둘 수 있으며, 인쇄물에는 조작 요소를 인쇄하지 않는다.
  */
-export function ReportView({ report }: { readonly report: ReportDto }) {
+export function ReportView({ report, onShowEvidence }: ReportViewProps) {
   const titleId = useId()
   const copy = COPY.reportPage
   const { overview, summary, record } = report
@@ -85,15 +96,27 @@ export function ReportView({ report }: { readonly report: ReportDto }) {
       </ReportSection>
 
       <ReportSection id="report-kpis">
-        <ItemList items={reportKpis(report)} className={styles.kpis} />
+        <ItemList
+          items={reportKpis(report)}
+          className={styles.kpis}
+          onShowEvidence={onShowEvidence}
+        />
       </ReportSection>
 
       <ReportSection id="report-periods">
+        {onShowEvidence === undefined ? null : (
+          <p className={styles.tools}>
+            <EvidenceButton
+              label={COPY.totalsEvidence.periodsButton}
+              onClick={() => onShowEvidence('selected')}
+            />
+          </p>
+        )}
         <PeriodTable report={report} />
       </ReportSection>
 
       <ReportSection id="report-workloads">
-        <WorkloadTable report={report} />
+        <WorkloadTable report={report} onShowEvidence={onShowEvidence} />
       </ReportSection>
 
       <ReportSection id="report-conditions">
@@ -128,7 +151,7 @@ export function ReportView({ report }: { readonly report: ReportDto }) {
       </ReportSection>
 
       <ReportSection id="report-basis">
-        <ItemList items={reportBasis(report)} className={styles.basis} />
+        <ItemList items={reportBasis(report)} className={styles.basis} onShowEvidence={undefined} />
       </ReportSection>
 
       <ReportSection id="report-issues">
@@ -172,9 +195,11 @@ function ReportSection({ id, children }: { readonly id: SectionId; readonly chil
 function ItemList({
   items,
   className,
+  onShowEvidence,
 }: {
   readonly items: readonly ReportItem[]
   readonly className: string | undefined
+  readonly onShowEvidence: ShowEvidence
 }) {
   return (
     <dl className={className}>
@@ -185,7 +210,20 @@ function ItemList({
           data-wide={item.wide === true ? 'true' : undefined}
         >
           <dt>{item.label}</dt>
-          <dd>{item.value}</dd>
+          <dd>
+            {item.value}
+            {onShowEvidence === undefined || item.evidence === undefined ? null : (
+              <EvidenceButton
+                label={item.evidence.label}
+                className={styles.evidence}
+                onClick={() => {
+                  if (item.evidence !== undefined) {
+                    onShowEvidence(item.evidence.target)
+                  }
+                }}
+              />
+            )}
+          </dd>
         </div>
       ))}
     </dl>
@@ -316,7 +354,13 @@ function PeriodTable({ report }: { readonly report: ReportDto }) {
   )
 }
 
-function WorkloadTable({ report }: { readonly report: ReportDto }) {
+function WorkloadTable({
+  report,
+  onShowEvidence,
+}: {
+  readonly report: ReportDto
+  readonly onShowEvidence: ShowEvidence
+}) {
   const copy = COPY.reportPage.workloadsTable
   return (
     <ScrollRegion label={COPY.scrollRegion.table(SECTIONS.workloads)} className={styles.scroll}>
@@ -340,7 +384,16 @@ function WorkloadTable({ report }: { readonly report: ReportDto }) {
         <tbody>
           {reportWorkloadRows(report).map((row) => (
             <tr key={row.workloadId}>
-              <th scope="row">{row.name}</th>
+              <th scope="row">
+                {row.name}
+                {onShowEvidence === undefined ? null : (
+                  <EvidenceButton
+                    label={row.evidenceLabel}
+                    className={styles.evidence}
+                    onClick={() => onShowEvidence({ workloadId: row.workloadId })}
+                  />
+                )}
+              </th>
               <td>{row.option}</td>
               <td>{row.baselineOption}</td>
               {row.periods.map((cost, index) => (

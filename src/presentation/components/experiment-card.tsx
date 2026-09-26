@@ -38,6 +38,7 @@ import {
   percentToRatio,
   ratioToPercent,
 } from '@/presentation/view-models/percent'
+import { EvidenceButton } from './evidence-button'
 import styles from './experiment-card.module.css'
 import { toneOf } from './kpi-strip'
 
@@ -94,6 +95,8 @@ interface ExperimentCardProps {
   readonly onToggle: (enabled: boolean) => void
   readonly onValueChange: (field: string, value: string) => void
   readonly onWorkloadChange: (workloadId: string, checked: boolean) => void
+  /** 지정하면 계산 결과 옆에 금액의 근거 보기 버튼을 둔다. */
+  readonly onShowEvidence?: (() => void) | undefined
 }
 
 /**
@@ -164,6 +167,7 @@ function CardBody({
   optionName,
   onValueChange,
   onWorkloadChange,
+  onShowEvidence,
   baseId,
 }: ExperimentCardProps & { readonly baseId: string }) {
   const copy = COPY.experiments
@@ -416,6 +420,7 @@ function CardBody({
           outcome={result.outcome}
           workloadName={workloadName}
           optionName={optionName}
+          onShowEvidence={onShowEvidence}
         />
       )}
     </div>
@@ -437,11 +442,13 @@ function OutcomeBlock({
   outcome,
   workloadName,
   optionName,
+  onShowEvidence,
 }: {
   readonly kind: ExperimentKind
   readonly outcome: ExperimentOutcomeDto
   readonly workloadName: (workloadId: string) => string
   readonly optionName: (optionId: string) => string
+  readonly onShowEvidence: (() => void) | undefined
 }) {
   const copy = COPY.experiments
   const scope = outcome.scopes.find((item) => item.kind === kind)
@@ -451,9 +458,17 @@ function OutcomeBlock({
       : costStatusLabel(outcome.difference.status)
   return (
     <div className={styles.outcome}>
-      <p className={styles.outcomeLine} data-tone={toneOf(outcome.difference)}>
-        {copy.outcome(difference, rateText(outcome.changeRate))}
-      </p>
+      <div className={styles.outcomeHead}>
+        <p className={styles.outcomeLine} data-tone={toneOf(outcome.difference)}>
+          {copy.outcome(difference, rateText(outcome.changeRate))}
+        </p>
+        {onShowEvidence === undefined ? null : (
+          <EvidenceButton
+            label={COPY.experimentEvidence.experimentButton(copy.names[kind] ?? kind)}
+            onClick={onShowEvidence}
+          />
+        )}
+      </div>
       {scope === undefined ? null : (
         <>
           <p className={styles.scopeLine}>

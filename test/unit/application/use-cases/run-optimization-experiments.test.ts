@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import type { ExperimentResultDto, ExperimentsViewDto } from '@/application/dtos/experiments-view'
+import type {
+  ExperimentResultDto,
+  ExperimentsViewDto,
+  ExperimentWorkloadPeriodDto,
+} from '@/application/dtos/experiments-view'
 import type { ExperimentSettingsInput, ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
@@ -41,6 +45,39 @@ function experimentOf(view: ExperimentsViewDto, kind: ExperimentKind): Experimen
   return experiment
 }
 
+/** 업무별 행의 금액만 모은다. 금액의 근거는 근거 테스트에서 따로 확인한다. */
+function amountsOf(workloads: ExperimentsViewDto['workloads']) {
+  return workloads.map(({ workloadId, base, experiments, combined }) => ({
+    workloadId,
+    base,
+    experiments: experiments.map(({ kind, cumulative, difference }) => ({
+      kind,
+      cumulative,
+      difference,
+    })),
+    ...(combined === undefined
+      ? {}
+      : { combined: { cumulative: combined.cumulative, difference: combined.difference } }),
+  }))
+}
+
+/** 업무 금액 근거 항목의 대안, 나눈 요청 여부, 금액, 산식 ID다. */
+function periodsOf(periods: readonly ExperimentWorkloadPeriodDto[]) {
+  return periods.map(({ periodId, optionId, routed, cost, evidence }) => ({
+    periodId,
+    optionId,
+    routed,
+    cost,
+    formulas: evidence.map(({ formulaId }) => formulaId),
+  }))
+}
+
+function workloadOf(view: ExperimentsViewDto, workloadId: string) {
+  const workload = view.workloads.find((item) => item.workloadId === workloadId)
+  if (workload === undefined) throw new Error(`업무 행이 없다: ${workloadId}`)
+  return workload
+}
+
 // 합성 기준정보의 선택 조합: chat은 api-basic, analysis는 gpu-rental, agent는 api-flagship이다.
 // 기간별 합계는 1년차 $14,760, 2년차 $20,760이고 누적 $35,520이다.
 // 업무별 누적 금액은 chat $10,800, analysis $17,520, agent $7,200이다.
@@ -65,13 +102,13 @@ describe('RunOptimizationExperiments', () => {
       ['commitment', 'disabled'],
       ['gpu_operations', 'disabled'],
     ])
-    expect(view.base.periods).toEqual([
+    expect(view.base.periods.map(({ periodId, total }) => ({ periodId, total }))).toEqual([
       { periodId: 'Y1', total: usd('14760') },
       { periodId: 'Y2', total: usd('20760') },
     ])
     expect(view.base.cumulative).toEqual(usd('35520'))
     expect(view.combined).toBeUndefined()
-    expect(view.workloads).toEqual([
+    expect(amountsOf(view.workloads)).toEqual([
       { workloadId: 'chat', base: usd('10800'), experiments: [] },
       { workloadId: 'analysis', base: usd('17520'), experiments: [] },
       { workloadId: 'agent', base: usd('7200'), experiments: [] },
@@ -137,7 +174,7 @@ describe('RunOptimizationExperiments', () => {
     const view = await viewOf({ ...CACHE_CHAT, ...BATCH_AGENT })
 
     // Assert
-    expect(view.workloads).toEqual([
+    expect(amountsOf(view.workloads)).toEqual([
       {
         workloadId: 'chat',
         base: usd('10800'),
@@ -202,7 +239,7 @@ describe('RunOptimizationExperiments', () => {
         ],
       },
     ])
-    expect(view.workloads.find(({ workloadId }) => workloadId === 'agent')?.combined).toEqual({
+    expect(workloadOf(view, 'agent').combined).toMatchObject({
       cumulative: usd('2664'),
       difference: usd('-4536'),
     })
@@ -250,7 +287,7 @@ describe('RunOptimizationExperiments', () => {
       // GPU를 쓰지 않아도 gpu-rental의 인력비 $1,000 × 24개월 = $24,000이 남는다.
       const analysis = view.workloads.find(({ workloadId }) => workloadId === 'analysis')
       expect(analysis?.base).toEqual(usd('41520'))
-      expect(analysis?.experiments).toEqual([
+      expect(analysis?.experiments).toMatchObject([
         { kind: 'model_routing', cumulative: usd('26160'), difference: usd('-15360') },
       ])
       expect(experimentOf(view, 'model_routing').outcome?.difference).toEqual(usd('-15360'))
@@ -268,7 +305,7 @@ describe('RunOptimizationExperiments', () => {
       // gpu-rental은 GPU를 쓰지 않아도 인력비 $1,000 × 24개월 = $24,000이 남으므로, 기준 열과 실험 열이 같은 금액이다.
       const analysis = view.workloads.find(({ workloadId }) => workloadId === 'analysis')
       expect(analysis?.base).toEqual(usd('24000'))
-      expect(analysis?.experiments).toEqual([
+      expect(analysis?.experiments).toMatchObject([
         { kind: 'model_routing', cumulative: usd('24000'), difference: usd('0') },
       ])
     })
@@ -548,6 +585,153 @@ describe('RunOptimizationExperiments', () => {
     // Assert
     if (!plain.ok || !withExperiments.ok) throw new Error('조합 계산 실패')
     expect(withExperiments.value.record.runId).toBe(plain.value.record.runId)
+  })
+
+  describe('금액의 근거', () => {
+    it('기준 시나리오 합계는 조합 화면의 선택 조합 합계와 같고, 대안별 기간 금액과 근거를 포함한다', async () => {
+      // Act
+      const [view, mix] = await Promise.all([
+        viewOf({ ...CACHE_CHAT, ...BATCH_AGENT }),
+        new BuildDeploymentMix(dependencies()).execute(syntheticScenario()),
+      ])
+
+      // Assert
+      if (!mix.ok) throw new Error('조합 계산 실패')
+      expect(view.base).toEqual(mix.value.selected)
+    })
+
+    it('실험 결과와 결합 결과의 합계는 실험을 적용한 복사본의 대안별 기간 금액과 근거, 누적 근거를 포함한다', async () => {
+      // Act
+      const view = await viewOf({ ...CACHE_CHAT, ...BATCH_AGENT })
+
+      // Assert
+      const caching = experimentOf(view, 'prompt_caching').outcome
+      const chatCost = caching?.periods[0]?.options
+        .find(({ optionId }) => optionId === 'api-basic')
+        ?.directCosts.find(({ workloadId }) => workloadId === 'chat')
+      // 캐시 사용 실험을 적용한 chat의 토큰 비용은 할인 산식으로 계산한다. 1년차 월 $257.5 × 12개월이다.
+      expect(chatCost?.cost).toEqual(usd('3090'))
+      expect(chatCost?.evidence.formulaId).toBe('api.token_cost_discounted')
+      expect(
+        caching?.periods.map(({ cumulativeEvidence }) => cumulativeEvidence.formulaId),
+      ).toEqual(['tco.cumulative', 'tco.cumulative'])
+      const combined = view.combined
+      expect(combined?.periods.map(({ periodId, total }) => ({ periodId, total }))).toEqual([
+        { periodId: 'Y1', total: usd('13650') },
+        { periodId: 'Y2', total: usd('18540') },
+      ])
+      expect(combined?.options.map(({ optionId }) => optionId)).toEqual([
+        'api-basic',
+        'api-flagship',
+        'gpu-rental',
+      ])
+    })
+
+    it('업무별 행은 기준 시나리오, 실험별, 결합 결과마다 업무가 사용한 대안의 기간별 금액과 산식을 포함한다', async () => {
+      // Act
+      const view = await viewOf({ ...CACHE_CHAT, ...BATCH_AGENT })
+
+      // Assert
+      const chat = workloadOf(view, 'chat')
+      expect(periodsOf(chat.basePeriods)).toEqual([
+        {
+          periodId: 'Y1',
+          optionId: 'api-basic',
+          routed: false,
+          cost: usd('3600'),
+          formulas: ['api.token_cost'],
+        },
+        {
+          periodId: 'Y2',
+          optionId: 'api-basic',
+          routed: false,
+          cost: usd('7200'),
+          formulas: ['api.token_cost'],
+        },
+      ])
+      const caching = chat.experiments.find(({ kind }) => kind === 'prompt_caching')
+      expect(periodsOf(caching?.periods ?? [])).toEqual([
+        {
+          periodId: 'Y1',
+          optionId: 'api-basic',
+          routed: false,
+          cost: usd('3090'),
+          formulas: ['api.token_cost_discounted'],
+        },
+        {
+          periodId: 'Y2',
+          optionId: 'api-basic',
+          routed: false,
+          cost: usd('6180'),
+          formulas: ['api.token_cost_discounted'],
+        },
+      ])
+      expect(periodsOf(chat.combined?.periods ?? []).map(({ cost }) => cost)).toEqual([
+        usd('3090'),
+        usd('6180'),
+      ])
+      // GPU 대안을 선택한 업무는 GPU 수, 요소별 비용, 공유 비용 배분 순서의 근거를 가진다.
+      const analysis = workloadOf(view, 'analysis')
+      expect(periodsOf(analysis.basePeriods)[0]).toMatchObject({
+        periodId: 'Y1',
+        optionId: 'gpu-rental',
+        routed: false,
+      })
+      expect(periodsOf(analysis.basePeriods)[0]?.formulas).toEqual([
+        'capacity.gpu_count',
+        'self_host.gpu_rent',
+        'shared.token_share_allocation',
+      ])
+    })
+
+    it('모델 구성 실험으로 나눈 요청은 원래 업무 행에 나눈 요청 표시와 함께 기간별 금액과 산식을 둔다', async () => {
+      // Act
+      const view = await viewOf({
+        modelRouting: {
+          enabled: true,
+          workloadIds: ['agent'],
+          topShare: '0.3',
+          routedOptionId: 'api-balanced',
+        },
+      })
+
+      // Assert
+      // 1년차 agent 월 $200 중 30%는 api-flagship으로 월 $60, 나머지 70%는 api-balanced로 월 $14다. 2년차는 사용자가
+      // 2배이므로 금액도 2배다.
+      const routing = workloadOf(view, 'agent').experiments.find(
+        ({ kind }) => kind === 'model_routing',
+      )
+      expect(periodsOf(routing?.periods ?? [])).toEqual([
+        {
+          periodId: 'Y1',
+          optionId: 'api-flagship',
+          routed: false,
+          cost: usd('720'),
+          formulas: ['api.token_cost'],
+        },
+        {
+          periodId: 'Y1',
+          optionId: 'api-balanced',
+          routed: true,
+          cost: usd('168'),
+          formulas: ['api.token_cost'],
+        },
+        {
+          periodId: 'Y2',
+          optionId: 'api-flagship',
+          routed: false,
+          cost: usd('1440'),
+          formulas: ['api.token_cost'],
+        },
+        {
+          periodId: 'Y2',
+          optionId: 'api-balanced',
+          routed: true,
+          cost: usd('336'),
+          formulas: ['api.token_cost'],
+        },
+      ])
+    })
   })
 
   it('결과 금액을 표시 통화로 환산한다', async () => {

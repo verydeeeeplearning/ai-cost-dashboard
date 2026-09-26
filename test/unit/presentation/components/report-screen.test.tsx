@@ -261,3 +261,37 @@ describe('ReportScreen', () => {
     )
   })
 })
+
+describe('ReportScreen 근거 보기', () => {
+  it('핵심 지표의 근거 보기를 누르면 근거 창을 열고, 닫으면 누른 버튼으로 초점을 돌려준다', async () => {
+    // Arrange
+    const { user } = await setup()
+    const opener = await screen.findByRole('button', { name: '선택 조합 합계 근거 보기' })
+
+    // Act
+    await user.click(opener)
+
+    // Assert
+    const dialog = screen.getByRole('dialog', { name: '선택 조합 합계 근거' })
+    expect(within(dialog).getByText('1년차 · GPU 임대')).toBeInTheDocument()
+    expect(within(dialog).getByText('선택 조합 1년차~2년차 누적')).toBeInTheDocument()
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(opener).toHaveFocus()
+  })
+
+  it('업무 행의 근거 보기를 누르면 그 업무에 배분한 기간별 금액의 근거를 연다', async () => {
+    // Arrange
+    const { user } = await setup()
+
+    // Act
+    await user.click(
+      await screen.findByRole('button', { name: '업무 chat · API api-basic 금액 근거 보기' }),
+    )
+
+    // Assert
+    const dialog = screen.getByRole('dialog', { name: '업무 chat · API api-basic 금액 근거' })
+    expect(within(dialog).getByText('1년차')).toBeInTheDocument()
+    expect(within(dialog).getByText('2년차')).toBeInTheDocument()
+  })
+})

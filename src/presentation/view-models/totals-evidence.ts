@@ -54,20 +54,32 @@ export function totalsEvidence(
       : copy.baselineCumulative(labels.range)
   return {
     title: target === 'selected' ? copy.selectedTitle : copy.baselineTitle,
-    sections: [
-      ...totals.periods.flatMap((period) =>
-        period.options.map((option) => ({
-          heading: copy.optionPeriod(
-            labels.period(period.periodId),
-            labels.option(option.optionId),
-          ),
-          cost: option.cost,
-          evidence: optionEvidence(option),
-        })),
-      ),
-      cumulativeSection(totals, cumulativeHeading),
-    ],
+    sections: totalsSections(totals, labels, cumulativeHeading),
   }
+}
+
+/**
+ * 합계 하나의 근거 절이다. 기간마다 선택한 대안의 금액과 그 근거를 나열하고 마지막에 누적 산식을 둔다. 조합 화면의
+ * 선택 조합 합계와 실험 화면의 합계가 함께 사용한다.
+ */
+export function totalsSections(
+  totals: MixTotalsDto,
+  labels: TotalsLabels,
+  cumulativeHeading: string,
+): EvidenceSectionView[] {
+  return [
+    ...totals.periods.flatMap((period) =>
+      period.options.map((option) => ({
+        heading: COPY.totalsEvidence.optionPeriod(
+          labels.period(period.periodId),
+          labels.option(option.optionId),
+        ),
+        cost: option.cost,
+        evidence: optionEvidence(option),
+      })),
+    ),
+    cumulativeSection(totals, cumulativeHeading),
+  ]
 }
 
 /** 기간 하나의 선택 조합 금액 근거다. 그 기간에 선택한 대안마다 금액과 계산 근거를 나열한다. */
@@ -88,6 +100,35 @@ export function periodEvidence(
   }
 }
 
+export interface CellLabels {
+  readonly period: (periodId: string) => string
+  readonly option: (optionId: string) => string
+  readonly workload: (workloadId: string) => string
+}
+
+/**
+ * 업무 하나와 대안 하나의 칸 금액 근거다. 기간마다 이 칸을 선택했을 때 업무에 배분한 금액과 계산 근거를 나열한다.
+ * 조합 표의 칸과 보고서의 업무 행이 함께 사용한다.
+ */
+export function cellEvidence(
+  view: MixViewDto,
+  workloadId: string,
+  optionId: string,
+  labels: CellLabels,
+): TotalsEvidenceView {
+  const cell = view.cells.find(
+    (item) => item.workloadId === workloadId && item.optionId === optionId,
+  )
+  return {
+    title: COPY.mixPage.evidenceTitle(labels.workload(workloadId), labels.option(optionId)),
+    sections: (cell?.periods ?? []).map((period) => ({
+      heading: labels.period(period.periodId),
+      cost: period.cost,
+      evidence: period.evidence,
+    })),
+  }
+}
+
 /** 대안 하나의 기간 금액을 계산한 순서다. GPU 수, 업무별 토큰 비용, 비용 요소 순서다. */
 function optionEvidence(option: OptionPeriodDto): EvidenceDto[] {
   return [
@@ -97,7 +138,8 @@ function optionEvidence(option: OptionPeriodDto): EvidenceDto[] {
   ]
 }
 
-function cumulativeSection(totals: MixTotalsDto, heading: string): EvidenceSectionView {
+/** 누적 금액의 근거 절이다. 마지막 기간의 누적 산식을 근거로 둔다. */
+export function cumulativeSection(totals: MixTotalsDto, heading: string): EvidenceSectionView {
   const last = totals.periods.at(-1)
   return {
     heading,

@@ -89,8 +89,11 @@ test.describe('검토 보고서 화면', () => {
         const style = article === null ? undefined : getComputedStyle(article)
         return { color: style?.color, background: style?.backgroundColor }
       })
-    // 화면에서는 어두운 색을 사용한다.
+    // 화면에서는 어두운 색을 사용하고, 금액 옆에 근거 보기 버튼을 둔다.
     expect(await colors()).toEqual({ color: 'rgb(238, 240, 243)', background: 'rgb(22, 25, 30)' })
+    await expect(
+      reportArticle(page).getByRole('button', { name: '선택 조합 합계 근거 보기' }),
+    ).toBeVisible()
 
     await page.emulateMedia({ media: 'print', colorScheme: 'dark' })
 
@@ -98,6 +101,7 @@ test.describe('검토 보고서 화면', () => {
     await expect(page.getByRole('banner', { name: '시나리오 정보' })).toBeHidden()
     await expect(reportActions(page)).toBeHidden()
     await expect(reportArticle(page)).toBeVisible()
+    await expect(reportArticle(page).getByRole('button')).toHaveCount(0)
     expect(await colors()).toEqual({ color: 'rgb(18, 21, 25)', background: 'rgb(255, 255, 255)' })
   })
 
@@ -137,6 +141,31 @@ test.describe('검토 보고서 화면', () => {
     for (const table of metrics.tables) {
       expect(table.scrollWidth, table.name).toBeLessThanOrEqual(table.clientWidth)
     }
+  })
+
+  test('핵심 지표와 업무 행의 근거 보기에서 금액의 산식, 입력값, 원본 위치를 확인한다', async ({
+    page,
+  }) => {
+    await openReport(page)
+    const record = await barRunId(page).textContent()
+
+    await reportArticle(page).getByRole('button', { name: '기준안 대비 차이 근거 보기' }).click()
+
+    const difference = page.getByRole('dialog', { name: '기준안 대비 차이 근거' })
+    await expect(difference).toContainText('차이 = 선택 조합 누적 금액 − 기준안 누적 금액')
+    await expect(difference).toContainText('선택 조합 1년차~3년차 누적')
+    await expect(difference).toContainText(record ?? '')
+    await page.keyboard.press('Escape')
+    await expect(difference).toBeHidden()
+
+    await reportArticle(page)
+      .getByRole('button', { name: '생산성·운영 · Open API · Basic 금액 근거 보기' })
+      .click()
+
+    const workload = page.getByRole('dialog', { name: '생산성·운영 · Open API · Basic 금액 근거' })
+    await expect(workload.getByRole('heading', { name: '업무 토큰 수요' }).first()).toBeVisible()
+    await expect(workload.getByRole('heading', { name: 'API 토큰 비용' }).first()).toBeVisible()
+    await expect(workload).toContainText('Tokenomics Summary!C6')
   })
 
   test('목차 링크를 누르면 해당 절 제목을 문맥 막대 아래에 표시한다', async ({ page }) => {

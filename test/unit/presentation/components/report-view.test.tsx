@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
 import type { ReportDto } from '@/application/dtos/report'
 import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import { REPORT_SECTIONS, ReportView } from '@/presentation/components/report-view'
@@ -273,5 +274,40 @@ describe('ReportView', () => {
     for (const expression of FORBIDDEN_EXPRESSIONS) {
       expect(text).not.toContain(expression)
     }
+  })
+})
+
+describe('ReportView 근거 보기', () => {
+  it('근거 보기를 연결하지 않으면 조작 요소 없이 문서만 표시한다', async () => {
+    // Arrange
+    const { report } = await reportFixture()
+
+    // Act
+    render(<ReportView report={report} />)
+
+    // Assert
+    expect(screen.queryAllByRole('button')).toHaveLength(0)
+  })
+
+  it('근거 보기를 연결하면 핵심 지표, 기간별 비용, 업무 행에 근거 보기 버튼을 두고 대상을 전달한다', async () => {
+    // Arrange
+    const { report } = await reportFixture()
+    const onShowEvidence = vi.fn()
+    const user = userEvent.setup()
+    render(<ReportView report={report} onShowEvidence={onShowEvidence} />)
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '기준안 대비 차이 근거 보기' }))
+    await user.click(screen.getByRole('button', { name: '기간별 비용 근거 보기' }))
+    await user.click(
+      screen.getByRole('button', { name: '업무 analysis · GPU 임대 금액 근거 보기' }),
+    )
+
+    // Assert
+    expect(onShowEvidence.mock.calls).toEqual([
+      ['difference'],
+      ['selected'],
+      [{ workloadId: 'analysis' }],
+    ])
   })
 })

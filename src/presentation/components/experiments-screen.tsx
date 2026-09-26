@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useMemo, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useState } from 'react'
 import type { ExperimentResultDto, ExperimentsViewDto } from '@/application/dtos/experiments-view'
 import { EXPERIMENT_SETTING_KEYS, type ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
@@ -11,14 +11,19 @@ import {
   withExperimentValue,
   withExperimentWorkload,
 } from '@/presentation/view-models/experiment-edits'
+import {
+  experimentEvidence,
+  type ExperimentEvidenceTarget,
+} from '@/presentation/view-models/experiment-evidence'
 import { impactText, selectable } from '@/presentation/view-models/experiment-text'
-import { periodSpanLabel } from '@/presentation/view-models/format'
+import { periodRangeLabel, periodSpanLabel } from '@/presentation/view-models/format'
 import { withDisplaySettings } from '@/presentation/view-models/scenario-edits'
 import {
   recalculationStatus,
   settle,
   type ScreenErrorDto,
 } from '@/presentation/view-models/screen-result'
+import { EvidenceDrawer } from './evidence-drawer'
 import { ExperimentCard } from './experiment-card'
 import { ExperimentEffectChart } from './experiment-effect-chart'
 import { ExperimentTotals } from './experiment-totals'
@@ -78,6 +83,8 @@ export function ExperimentsScreen({
   )
   const [calculated, setCalculated] = useState<Calculated>()
   const [outcome, setOutcome] = useState<Outcome>()
+  const [evidenceTarget, setEvidenceTarget] = useState<ExperimentEvidenceTarget>()
+  const closeEvidence = useCallback(() => setEvidenceTarget(undefined), [])
   const settingsId = useId()
   const effectsId = useId()
   const impactsId = useId()
@@ -152,7 +159,7 @@ export function ExperimentsScreen({
         {statusText}
       </p>
       <div className={styles.totals} data-stale={stale}>
-        <ExperimentTotals view={view} rangeLabel={rangeLabel} />
+        <ExperimentTotals view={view} rangeLabel={rangeLabel} onShowEvidence={setEvidenceTarget} />
       </div>
       <div className={styles.results}>
         <div className={styles.board}>
@@ -175,6 +182,7 @@ export function ExperimentsScreen({
                   stale={stale}
                   workloadName={workloadName}
                   optionName={optionName}
+                  onShowEvidence={() => setEvidenceTarget({ kind: result.kind })}
                   onToggle={(enabled) =>
                     setEdited((current) =>
                       withExperimentEnabled(
@@ -222,8 +230,16 @@ export function ExperimentsScreen({
                 {statusText}
               </span>
             </div>
-            <ExperimentEffectChart view={view} rangeLabel={rangeLabel} />
-            <ExperimentWorkloadTable view={view} workloadName={workloadName} />
+            <ExperimentEffectChart
+              view={view}
+              rangeLabel={rangeLabel}
+              onShowEvidence={setEvidenceTarget}
+            />
+            <ExperimentWorkloadTable
+              view={view}
+              workloadName={workloadName}
+              onShowEvidence={(workloadId) => setEvidenceTarget({ workloadId })}
+            />
             {view.combined === undefined ? null : (
               <div className={styles.impacts}>
                 <h3 id={impactsId} className={styles.subheading}>
@@ -251,6 +267,19 @@ export function ExperimentsScreen({
           </section>
         </div>
       </div>
+      {evidenceTarget === undefined ? null : (
+        <EvidenceDrawer
+          {...experimentEvidence(view, evidenceTarget, {
+            period: (periodId) =>
+              overview.periods.find((item) => item.periodId === periodId)?.label ?? periodId,
+            option: optionName,
+            range: periodRangeLabel(overview.periods),
+            workload: workloadName,
+          })}
+          record={view.record}
+          onClose={closeEvidence}
+        />
+      )}
     </div>
   )
 }

@@ -10,6 +10,13 @@ import {
   reasonText,
 } from './format'
 import { statementContextOf, statementText, type StatementText } from './statement-text'
+import {
+  summaryEvidence,
+  type KpiEvidenceTarget,
+  type SummaryEvidenceTarget,
+  type SummaryLabels,
+} from './summary-evidence'
+import { cellEvidence, type TotalsEvidenceView } from './totals-evidence'
 
 // 인쇄용 보고서의 표시 데이터다. 보고서는 문서로 읽으므로 금액을 줄이지 않고 전체 금액으로 표기한다.
 
@@ -19,6 +26,33 @@ export interface ReportItem {
   readonly value: string
   /** 값이 긴 항목이다. 핵심 지표 목록에서 한 행 전체를 사용한다. */
   readonly wide?: boolean
+  /** 금액의 근거 보기 대상과 버튼 이름이다. 화면에서만 사용하고 인쇄하지 않는다. */
+  readonly evidence?: { readonly target: KpiEvidenceTarget; readonly label: string }
+}
+
+/** 보고서 화면의 근거 보기 대상이다. 요약 화면의 대상과 업무 행이다. */
+export type ReportEvidenceTarget = SummaryEvidenceTarget | { readonly workloadId: string }
+
+export interface ReportEvidenceLabels extends SummaryLabels {
+  readonly workload: (workloadId: string) => string
+}
+
+/**
+ * 보고서 금액의 근거다. 지표와 기간별 비용은 같은 계산 결과로 만든 요약 화면의 근거와 같고, 업무 행은 선택한 대안에서
+ * 그 업무에 배분한 기간별 금액의 근거다.
+ */
+export function reportEvidence(
+  report: ReportDto,
+  target: ReportEvidenceTarget,
+  labels: ReportEvidenceLabels,
+): TotalsEvidenceView {
+  if (typeof target === 'object' && 'workloadId' in target) {
+    const selected = report.mix.cells.find(
+      (cell) => cell.workloadId === target.workloadId && cell.selected,
+    )
+    return cellEvidence(report.mix, target.workloadId, selected?.optionId ?? '', labels)
+  }
+  return summaryEvidence(report.summary, report.mix, target, labels)
 }
 
 /**
@@ -103,9 +137,18 @@ export function reportKpis(report: ReportDto): readonly ReportItem[] {
   const copy = COPY.reportPage.kpis
   const span = periodSpanLabel(overview.periods)
   const variance = summary.kpis.budgetVariance
+  const totals = COPY.totalsEvidence
   return [
-    { label: copy.selected(span), value: reportCostText(summary.budget.cumulative) },
-    { label: copy.baseline(span), value: reportCostText(summary.savings.baselineCumulative) },
+    {
+      label: copy.selected(span),
+      value: reportCostText(summary.budget.cumulative),
+      evidence: { target: 'selected', label: totals.selectedButton },
+    },
+    {
+      label: copy.baseline(span),
+      value: reportCostText(summary.savings.baselineCumulative),
+      evidence: { target: 'baseline', label: totals.baselineButton },
+    },
     {
       label: copy.difference,
       value: copy.differenceValue(
@@ -113,9 +156,18 @@ export function reportKpis(report: ReportDto): readonly ReportItem[] {
         changeRateText(summary.savings.changeRate),
       ),
       wide: true,
+      evidence: { target: 'difference', label: totals.differenceButton },
     },
-    { label: copy.perUser, value: reportCostText(summary.kpis.costPerUserPerMonth.cost) },
-    { label: copy.perRequest, value: reportCostText(summary.kpis.costPerRequest.cost) },
+    {
+      label: copy.perUser,
+      value: reportCostText(summary.kpis.costPerUserPerMonth.cost),
+      evidence: { target: 'perUser', label: COPY.kpi.perUserButton },
+    },
+    {
+      label: copy.perRequest,
+      value: reportCostText(summary.kpis.costPerRequest.cost),
+      evidence: { target: 'perRequest', label: COPY.kpi.perRequestButton },
+    },
     ...(variance === undefined
       ? []
       : [
@@ -127,6 +179,7 @@ export function reportKpis(report: ReportDto): readonly ReportItem[] {
               reportCostText(variance.forecast),
             ),
             wide: true,
+            evidence: { target: 'budget', label: COPY.kpi.budgetButton } as const,
           },
         ]),
   ]
@@ -175,6 +228,8 @@ export interface ReportWorkloadRow {
   /** 보고서 기간 순서의 금액이다. */
   readonly periods: readonly string[]
   readonly cumulative: string
+  /** 업무 금액의 근거 보기 버튼 이름이다. 조합 표의 칸과 같은 이름이다. */
+  readonly evidenceLabel: string
 }
 
 export function reportWorkloadRows(report: ReportDto): readonly ReportWorkloadRow[] {
@@ -195,6 +250,7 @@ export function reportWorkloadRows(report: ReportDto): readonly ReportWorkloadRo
         return cost === undefined ? '' : reportCostText(cost)
       }),
       cumulative: selected?.cumulative === undefined ? '' : reportCostText(selected.cumulative),
+      evidenceLabel: COPY.matrix.evidenceLabel(workload.name, optionName(selected?.optionId)),
     }
   })
 }

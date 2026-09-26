@@ -154,6 +154,42 @@ test.describe('업무별 배포 방식 조합 화면', () => {
     await expect(cell(page, '생산성·운영 · Open API · Basic')).toContainText('응답 속도 확인 필요')
   })
 
+  test('처리량 곡선의 최대 응답 속도가 목표보다 느린 GPU 칸은 사유를 표시하고 선택할 수 없으며, 응답 속도 자료가 없는 API 칸은 확인 필요로 표시한다', async ({
+    page,
+  }) => {
+    // 전환 지점 화면에서 NeoCloud GPU · A100에 최대 응답 속도 50 토큰/초의 처리량 곡선을 적용한다.
+    await page.goto('/crossover')
+    await expect(page.getByRole('region', { name: '비교 결과' })).toBeVisible()
+    const csv = [
+      '모델,하드웨어,응답 속도,GPU당 처리량,출처,측정일',
+      'Llama 4 Scout,A100,20,4000,InferenceX,2026-09-01',
+      'Llama 4 Scout,A100,50,2500,InferenceX,2026-09-01',
+    ].join('\n')
+    await page.getByLabel('측정값 CSV 파일').setInputFiles({
+      name: 'bench.csv',
+      mimeType: 'text/csv',
+      buffer: Buffer.from(csv),
+    })
+    await page
+      .getByRole('list', { name: '처리량 곡선' })
+      .getByRole('button', { name: 'Llama 4 Scout · A100 · InferenceX 곡선 적용' })
+      .click()
+    await page
+      .getByRole('navigation', { name: '화면' })
+      .getByRole('link', { name: '업무별 조합' })
+      .click()
+    await expect(page.getByRole('table', { name: '업무별 배포 방식 조합' })).toBeVisible()
+
+    // 응답 1건에 출력 1,000토큰을 10초 안에 완료하려면 사용자당 초당 100토큰이 필요하다.
+    await page.getByLabel('생산성·운영 응답 출력 토큰', { exact: true }).fill('1000')
+    await page.getByLabel('생산성·운영 응답 완료 시간(초)', { exact: true }).fill('10')
+
+    const gpu = cell(page, '생산성·운영 · NeoCloud GPU · A100')
+    await expect(gpu).toBeDisabled()
+    await expect(gpu).toContainText('응답 속도 부족(최대 50 토큰/초)')
+    await expect(cell(page, '생산성·운영 · Open API · Basic')).toContainText('응답 속도 확인 필요')
+  })
+
   test('조건을 충족하지 않는 칸은 사유를 표시하고 선택할 수 없다', async ({ page }) => {
     await openMix(page)
 

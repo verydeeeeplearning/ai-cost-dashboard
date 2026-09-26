@@ -1,4 +1,3 @@
-import type { EvidenceDto } from '@/application/dtos/common'
 import type {
   CellPeriodCostDto,
   MixCellDto,
@@ -9,7 +8,11 @@ import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
 import { toEvidenceDto, toRatioDto } from '@/application/mappers/domain-dto'
-import { toComparabilityDto, toMixTotalsDto } from '@/application/mappers/mix-dto'
+import {
+  toComparabilityDto,
+  toMixTotalsDto,
+  workloadOptionEvidence,
+} from '@/application/mappers/mix-dto'
 import type { MoneyDisplay } from '@/application/mappers/money-display'
 import {
   comparabilityOf,
@@ -30,7 +33,6 @@ import { evaluateEligibility, type UnconfirmedCondition } from '@/domain/policie
 import { compareWithBaseline } from '@/domain/services/baseline-comparison'
 import { judgeDominance } from '@/domain/services/dominance'
 import type { MixPeriodResult } from '@/domain/services/mix'
-import { COST_COMPONENTS } from '@/domain/value-objects/cost-boundary'
 import type { CostValue } from '@/domain/value-objects/cost-value'
 
 /**
@@ -180,33 +182,7 @@ function cellPeriods(
           .map((demand) => toEvidenceDto(demand.result.evidence)),
         ...period.options
           .filter((option) => option.optionId === item.optionId)
-          .flatMap((option) => optionEvidence(option, workloadId)),
+          .flatMap((option) => workloadOptionEvidence(option, workloadId)),
       ],
     }))
-}
-
-/**
- * 업무 배분 금액의 근거를 계산 순서대로 나열한다. 업무별 직접 비용(API 토큰 비용), GPU 수, 공유 비용의
- * 요소별 금액, 공유 비용의 업무별 배분 순서다. 공유 비용이 없는 대안은 배분 근거가 없다.
- */
-function optionEvidence(
-  option: MixPeriodResult['options'][number],
-  workloadId: string,
-): EvidenceDto[] {
-  const direct = option.directCosts
-    .filter((cost) => cost.workloadId === workloadId)
-    .map(({ calculation }) => toEvidenceDto(calculation.evidence))
-  if (option.sharedCost.status === 'not_applicable') {
-    return direct
-  }
-  const { selfHostPeriod } = option
-  return [
-    ...direct,
-    ...(selfHostPeriod === undefined ? [] : [toEvidenceDto(selfHostPeriod.sizing.evidence)]),
-    ...COST_COMPONENTS.flatMap((component) => {
-      const calculation = option.sharedComponents[component]
-      return calculation === undefined ? [] : [toEvidenceDto(calculation.evidence)]
-    }),
-    toEvidenceDto(option.allocation.evidence),
-  ]
 }

@@ -1,3 +1,4 @@
+import type { EvidenceDto } from '@/application/dtos/common'
 import type {
   ComparabilityDto,
   ComponentCostDto,
@@ -97,6 +98,29 @@ export function toOptionPeriodDto(option: MixOptionPeriod, display: MoneyDisplay
     ...(seatSubscription === undefined ? {} : { seats: seatSubscription.seats.toString() }),
   }
   return Object.freeze(dto)
+}
+
+/**
+ * 업무 배분 금액의 근거를 계산 순서대로 나열한다. 업무별 직접 비용(API 토큰 비용), GPU 수, 공유 비용의
+ * 요소별 금액, 공유 비용의 업무별 배분 순서다. 공유 비용이 없는 대안은 배분 근거가 없다.
+ */
+export function workloadOptionEvidence(option: MixOptionPeriod, workloadId: string): EvidenceDto[] {
+  const direct = option.directCosts
+    .filter((cost) => cost.workloadId === workloadId)
+    .map(({ calculation }) => toEvidenceDto(calculation.evidence))
+  if (option.sharedCost.status === 'not_applicable') {
+    return direct
+  }
+  const { selfHostPeriod } = option
+  return [
+    ...direct,
+    ...(selfHostPeriod === undefined ? [] : [toEvidenceDto(selfHostPeriod.sizing.evidence)]),
+    ...COST_COMPONENTS.flatMap((component) => {
+      const calculation = option.sharedComponents[component]
+      return calculation === undefined ? [] : [toEvidenceDto(calculation.evidence)]
+    }),
+    toEvidenceDto(option.allocation.evidence),
+  ]
 }
 
 /** 공유 비용의 요소별 금액이다. 비용 요소 순서를 따른다. */

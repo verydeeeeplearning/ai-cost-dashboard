@@ -518,3 +518,112 @@ describe('ExperimentsScreen', () => {
     )
   })
 })
+
+describe('ExperimentsScreen 근거 보기', () => {
+  it('지표의 기준 시나리오, 결합 차이, 실험 간 중복 효과에서 금액의 근거 보기를 연다', async () => {
+    // Arrange
+    const { user } = setup({ ...syntheticScenario(), experiments: OVERLAPPING_EXPERIMENTS })
+    const totals = await screen.findByRole('region', { name: '실험 결과 요약' })
+
+    // Act
+    await user.click(within(totals).getByRole('button', { name: '기준 시나리오 합계 근거 보기' }))
+
+    // Assert
+    const base = screen.getByRole('dialog', { name: '기준 시나리오 합계 근거' })
+    expect(within(base).getByText('1년차 · GPU 임대')).toBeInTheDocument()
+    expect(within(base).getByText('기준 시나리오 1년차~2년차 누적')).toBeInTheDocument()
+    await user.click(within(base).getByRole('button', { name: '닫기' }))
+
+    // Act
+    await user.click(within(totals).getByRole('button', { name: '결합 차이 근거 보기' }))
+
+    // Assert
+    const difference = screen.getByRole('dialog', { name: '결합 차이 근거' })
+    expect(difference).toHaveTextContent(
+      '결합 차이 = 모든 실험 적용 누적 금액 − 기준 시나리오 누적 금액',
+    )
+    await user.click(within(difference).getByRole('button', { name: '닫기' }))
+
+    // Act
+    await user.click(within(totals).getByRole('button', { name: '실험 간 중복 효과 근거 보기' }))
+
+    // Assert
+    const overlap = screen.getByRole('dialog', { name: '실험 간 중복 효과 근거' })
+    expect(within(overlap).getByText('캐시 사용 실험 적용 1년차~2년차 누적')).toBeInTheDocument()
+    expect(within(overlap).getByText('배치 처리 실험 적용 1년차~2년차 누적')).toBeInTheDocument()
+  })
+
+  it('실험 카드의 결과와 업무별 표의 행에서 근거 보기를 열고, 닫으면 연 버튼으로 초점을 돌려준다', async () => {
+    // Arrange
+    const { user } = setup({ ...syntheticScenario(), experiments: OVERLAPPING_EXPERIMENTS })
+    const opener = await screen.findByRole('button', { name: '캐시 사용 실험 결과 근거 보기' })
+
+    // Act
+    await user.click(opener)
+
+    // Assert
+    const experiment = screen.getByRole('dialog', { name: '캐시 사용 실험 결과 근거' })
+    expect(experiment).toHaveTextContent('차이 = 실험 적용 누적 금액 − 기준 시나리오 누적 금액')
+    expect(within(experiment).getByText('1년차 · API api-flagship')).toBeInTheDocument()
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(opener).toHaveFocus()
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '업무 agent 실험별 금액 근거 보기' }))
+
+    // Assert
+    const workload = screen.getByRole('dialog', { name: '업무 agent 실험별 금액 근거' })
+    expect(
+      within(workload).getByText('기준 시나리오 · 1년차 · API api-flagship'),
+    ).toBeInTheDocument()
+    expect(within(workload).getByText('캐시 사용 · 1년차 · API api-flagship')).toBeInTheDocument()
+    expect(
+      within(workload).getByText('모든 실험 적용 · 2년차 · API api-flagship'),
+    ).toBeInTheDocument()
+  })
+
+  it('효과 차트의 표 보기에서 실험별 차이 합계와 결합 결과의 근거 보기를 연다', async () => {
+    // Arrange
+    const { user } = setup({ ...syntheticScenario(), experiments: OVERLAPPING_EXPERIMENTS })
+    const effects = await screen.findByRole('region', { name: '실험 효과' })
+    await user.click(within(effects).getByRole('button', { name: '표' }))
+
+    // Act
+    await user.click(within(effects).getByRole('button', { name: '실험별 차이 합계 근거 보기' }))
+
+    // Assert
+    const sum = screen.getByRole('dialog', { name: '실험별 차이 합계 근거' })
+    expect(sum).toHaveTextContent('실제로 계산한 시나리오가 아니다.')
+    await user.click(within(sum).getByRole('button', { name: '닫기' }))
+
+    // Act
+    await user.click(within(effects).getByRole('button', { name: '결합 차이 근거 보기' }))
+
+    // Assert
+    expect(screen.getByRole('dialog', { name: '결합 차이 근거' })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: '닫기' }))
+
+    // Act
+    await user.click(within(effects).getByRole('button', { name: '배치 처리 실험 결과 근거 보기' }))
+
+    // Assert
+    expect(screen.getByRole('dialog', { name: '배치 처리 실험 결과 근거' })).toBeInTheDocument()
+  })
+
+  it('계산한 실험이 없으면 기준 시나리오 합계와 업무별 금액의 근거만 연다', async () => {
+    // Act
+    setup()
+
+    // Assert
+    const totals = await screen.findByRole('region', { name: '실험 결과 요약' })
+    expect(
+      within(totals).getByRole('button', { name: '기준 시나리오 합계 근거 보기' }),
+    ).toBeInTheDocument()
+    expect(within(totals).getAllByRole('button')).toHaveLength(1)
+    expect(
+      screen.getByRole('button', { name: '업무 chat 실험별 금액 근거 보기' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /실험 결과 근거 보기$/ })).not.toBeInTheDocument()
+  })
+})

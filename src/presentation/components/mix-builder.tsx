@@ -13,7 +13,11 @@ import {
   settle,
   type ScreenErrorDto,
 } from '@/presentation/view-models/screen-result'
-import { totalsEvidence, type TotalsTarget } from '@/presentation/view-models/totals-evidence'
+import {
+  cellEvidence,
+  totalsEvidence,
+  type TotalsTarget,
+} from '@/presentation/view-models/totals-evidence'
 import { ConditionTable } from './condition-table'
 import { Panel } from './dashboard-grid'
 import { CalculationFailure } from './scenario-gate'
@@ -211,22 +215,12 @@ function evidenceProps({ overview, view }: Calculated, target: EvidenceTarget | 
       range: periodRangeLabel(overview.periods),
     })
   }
-  const workload = overview.workloads.find((item) => item.workloadId === target.workloadId)
-  const option = overview.options.find((item) => item.optionId === target.optionId)
-  const cell = view.cells.find(
-    (item) => item.workloadId === target.workloadId && item.optionId === target.optionId,
-  )
-  return {
-    title: COPY.mixPage.evidenceTitle(
-      workload?.name ?? target.workloadId,
-      option?.name ?? target.optionId,
-    ),
-    sections: (cell?.periods ?? []).map((period) => ({
-      heading:
-        overview.periods.find((item) => item.periodId === period.periodId)?.label ??
-        period.periodId,
-      cost: period.cost,
-      evidence: period.evidence,
-    })),
-  }
+  return cellEvidence(view, target.workloadId, target.optionId, {
+    period: (periodId) =>
+      overview.periods.find((item) => item.periodId === periodId)?.label ?? periodId,
+    option: (optionId) =>
+      overview.options.find((item) => item.optionId === optionId)?.name ?? optionId,
+    workload: (workloadId) =>
+      overview.workloads.find((item) => item.workloadId === workloadId)?.name ?? workloadId,
+  })
 }

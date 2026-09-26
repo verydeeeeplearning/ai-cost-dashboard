@@ -1,13 +1,16 @@
 'use client'
 
-import { useEffect, useId, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import type { ReportDto } from '@/application/dtos/report'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { Result } from '@/application/errors'
 import type { ExportedFile } from '@/application/ports/result-exporter'
 import { COPY } from '@/presentation/copy'
+import { periodRangeLabel, periodSpanLabel } from '@/presentation/view-models/format'
+import { reportEvidence, type ReportEvidenceTarget } from '@/presentation/view-models/report-view'
 import { settle, type ScreenResult } from '@/presentation/view-models/screen-result'
 import { downloadFile } from './download-file'
+import { EvidenceDrawer } from './evidence-drawer'
 import styles from './report-screen.module.css'
 import { REPORT_SECTIONS, ReportView } from './report-view'
 import { CalculationFailure } from './scenario-gate'
@@ -45,6 +48,8 @@ export function ReportScreen({
   onStartWithDefault,
 }: ReportScreenProps) {
   const [built, setBuilt] = useState<Built>()
+  const [evidenceTarget, setEvidenceTarget] = useState<ReportEvidenceTarget>()
+  const closeEvidence = useCallback(() => setEvidenceTarget(undefined), [])
 
   useEffect(() => {
     let cancelled = false
@@ -74,17 +79,39 @@ export function ReportScreen({
       />
     )
   }
+  const report = result.value
   return (
     <div className={styles.screen}>
       <div className={styles.layout}>
         {/* 작업 영역을 보고서보다 먼저 두어, 키보드 사용자가 긴 보고서를 지나지 않고 인쇄와 내보내기에 도달한다. */}
         <ReportActions scenario={scenario} services={services} print={print} download={download} />
         <div className={styles.document}>
-          <ReportView report={result.value} />
+          <ReportView report={report} onShowEvidence={setEvidenceTarget} />
         </div>
       </div>
+      {evidenceTarget === undefined ? null : (
+        <EvidenceDrawer
+          {...reportEvidence(report, evidenceTarget, evidenceLabels(report))}
+          record={report.record}
+          onClose={closeEvidence}
+        />
+      )}
     </div>
   )
+}
+
+/** 근거 보기의 기간, 대안, 업무 이름과 기간 범위 표기다. */
+function evidenceLabels({ overview }: ReportDto) {
+  return {
+    period: (periodId: string) =>
+      overview.periods.find((item) => item.periodId === periodId)?.label ?? periodId,
+    option: (optionId: string) =>
+      overview.options.find((item) => item.optionId === optionId)?.name ?? optionId,
+    workload: (workloadId: string) =>
+      overview.workloads.find((item) => item.workloadId === workloadId)?.name ?? workloadId,
+    range: periodRangeLabel(overview.periods),
+    span: periodSpanLabel(overview.periods),
+  }
 }
 
 function openPrintDialog() {

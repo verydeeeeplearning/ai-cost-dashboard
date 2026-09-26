@@ -1,6 +1,7 @@
 import type { ExperimentsViewDto } from '@/application/dtos/experiments-view'
 import { COPY } from '@/presentation/copy'
 import { CostValueCell } from './cost-value-cell'
+import { EvidenceButton } from './evidence-button'
 import styles from './experiment-workload-table.module.css'
 import { toneOf } from './kpi-strip'
 import { ScrollRegion } from './scroll-region'
@@ -8,6 +9,8 @@ import { ScrollRegion } from './scroll-region'
 interface ExperimentWorkloadTableProps {
   readonly view: ExperimentsViewDto
   readonly workloadName: (workloadId: string) => string
+  /** 지정하면 업무 이름 옆에 그 업무 금액의 근거 보기 버튼을 둔다. */
+  readonly onShowEvidence?: ((workloadId: string) => void) | undefined
 }
 
 /**
@@ -15,7 +18,11 @@ interface ExperimentWorkloadTableProps {
  * 차이를 한 행에 표시한다. 열 제목은 2단이며, 위 행은 실험별 차이와 모든 실험 적용 묶음이고 아래 행은 실험 이름과
  * 결합 결과 항목이다. 모델 구성 실험으로 나눈 요청의 금액은 유스케이스가 원래 업무에 합산한다.
  */
-export function ExperimentWorkloadTable({ view, workloadName }: ExperimentWorkloadTableProps) {
+export function ExperimentWorkloadTable({
+  view,
+  workloadName,
+  onShowEvidence,
+}: ExperimentWorkloadTableProps) {
   const copy = COPY.experiments.workloadTable
   const kinds = view.experiments.flatMap(({ kind, outcome }) =>
     outcome === undefined ? [] : [kind],
@@ -67,7 +74,19 @@ export function ExperimentWorkloadTable({ view, workloadName }: ExperimentWorklo
           <tbody>
             {view.workloads.map((workload) => (
               <tr key={workload.workloadId}>
-                <th scope="row">{workloadName(workload.workloadId)}</th>
+                <th scope="row">
+                  <span className={styles.rowHead}>
+                    {workloadName(workload.workloadId)}
+                    {onShowEvidence === undefined ? null : (
+                      <EvidenceButton
+                        label={COPY.experimentEvidence.workloadButton(
+                          workloadName(workload.workloadId),
+                        )}
+                        onClick={() => onShowEvidence(workload.workloadId)}
+                      />
+                    )}
+                  </span>
+                </th>
                 <td>
                   <CostValueCell cost={workload.base} compact />
                 </td>

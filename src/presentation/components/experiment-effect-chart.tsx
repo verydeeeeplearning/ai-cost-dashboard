@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import type { ExperimentsViewDto } from '@/application/dtos/experiments-view'
 import { COPY } from '@/presentation/copy'
+import type { ExperimentEvidenceTarget } from '@/presentation/view-models/experiment-evidence'
 import {
   experimentEffectChartModel,
   type EffectChartModel,
@@ -11,6 +12,7 @@ import {
 import { effectText, rateText, savingsOf } from '@/presentation/view-models/experiment-text'
 import { formatMoney } from '@/presentation/view-models/format'
 import { CostValueCell } from './cost-value-cell'
+import { EvidenceButton } from './evidence-button'
 import styles from './experiment-effect-chart.module.css'
 import { keyboardScrollProps, useKeyboardScroll } from './scroll-region'
 import { useElementWidth } from './use-element-width'
@@ -24,13 +26,20 @@ interface ExperimentEffectChartProps {
   readonly rangeLabel: string
   /** 지정하면 이 너비로 그린다. 지정하지 않으면 차트 영역의 너비를 잰다. */
   readonly width?: number
+  /** 지정하면 표 보기의 행마다 금액의 근거 보기 버튼을 둔다. 차트 보기의 막대는 같은 금액이다. */
+  readonly onShowEvidence?: ((target: ExperimentEvidenceTarget) => void) | undefined
 }
 
 /**
  * 실험별 비용 절감액 차트다. 계산한 실험마다 절감액 막대를 그리고, 두 개 이상이면 실험별 차이 합계(참고)와 모든 실험을
  * 함께 적용한 결합 결과를 나란히 그려 실험 간 중복 효과를 보여준다. 같은 값을 표로도 볼 수 있다.
  */
-export function ExperimentEffectChart({ view, rangeLabel, width }: ExperimentEffectChartProps) {
+export function ExperimentEffectChart({
+  view,
+  rangeLabel,
+  width,
+  onShowEvidence,
+}: ExperimentEffectChartProps) {
   const [mode, setMode] = useState<'chart' | 'table'>('chart')
   const [boxRef, measured] = useElementWidth()
   const model = experimentEffectChartModel(view, width ?? measured ?? DEFAULT_WIDTH)
@@ -65,7 +74,7 @@ export function ExperimentEffectChart({ view, rangeLabel, width }: ExperimentEff
         ) : mode === 'chart' ? (
           <ChartView model={model} rangeLabel={rangeLabel} />
         ) : (
-          <TableView view={view} />
+          <TableView view={view} onShowEvidence={onShowEvidence} />
         )}
       </div>
       <OverlapNote view={view} />
@@ -156,12 +165,27 @@ function ChartView({
   )
 }
 
-function TableView({ view }: { readonly view: ExperimentsViewDto }) {
+function TableView({
+  view,
+  onShowEvidence,
+}: {
+  readonly view: ExperimentsViewDto
+  readonly onShowEvidence: ((target: ExperimentEvidenceTarget) => void) | undefined
+}) {
   const copy = COPY.experiments
+  const evidenceCopy = COPY.experimentEvidence
   const rows = view.experiments.flatMap(({ kind, outcome }) =>
     outcome === undefined ? [] : [{ key: kind, outcome }],
   )
   const { combined } = view
+  const rowHead = (name: string, target: ExperimentEvidenceTarget, label: string) => (
+    <span className={styles.rowHead}>
+      {name}
+      {onShowEvidence === undefined ? null : (
+        <EvidenceButton label={label} onClick={() => onShowEvidence(target)} />
+      )}
+    </span>
+  )
   return (
     <table className={styles.table}>
       <caption className={styles.srOnly}>{copy.chart.tableCaption}</caption>
@@ -179,7 +203,13 @@ function TableView({ view }: { readonly view: ExperimentsViewDto }) {
           const scope = outcome.scopes[0]
           return (
             <tr key={key}>
-              <th scope="row">{copy.names[key] ?? key}</th>
+              <th scope="row">
+                {rowHead(
+                  copy.names[key] ?? key,
+                  { kind: key },
+                  evidenceCopy.experimentButton(copy.names[key] ?? key),
+                )}
+              </th>
               <td>
                 <CostValueCell cost={outcome.difference} compact signed />
               </td>
@@ -192,14 +222,16 @@ function TableView({ view }: { readonly view: ExperimentsViewDto }) {
         {combined === undefined || rows.length < 2 ? null : (
           <>
             <tr data-reference="true">
-              <th scope="row">{copy.chart.sumRow}</th>
+              <th scope="row">{rowHead(copy.chart.sumRow, 'sum', evidenceCopy.sumButton)}</th>
               <td>
                 <CostValueCell cost={combined.sumOfIndividual} compact signed />
               </td>
               <td colSpan={3}>{copy.chart.referenceRow}</td>
             </tr>
             <tr>
-              <th scope="row">{copy.chart.combinedRow}</th>
+              <th scope="row">
+                {rowHead(copy.chart.combinedRow, 'difference', evidenceCopy.differenceButton)}
+              </th>
               <td>
                 <CostValueCell cost={combined.difference} compact signed />
               </td>

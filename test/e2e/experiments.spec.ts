@@ -93,6 +93,71 @@ test.describe('비용 절감 실험 화면', () => {
     await expect(card(page, '약정 조건').getByText('계산함')).toBeVisible()
   })
 
+  test('컨텍스트 조정과 GPU 운영 조건을 함께 적용하면 전체를 다시 계산하고, 실험별 차이 합계와 결합 차이가 다르면 실험 간 중복 효과를 표시한다', async ({
+    page,
+  }) => {
+    await openExperiments(page)
+    await settings(page).getByRole('checkbox', { name: '컨텍스트 조정 실험 켜기' }).check()
+    await card(page, '컨텍스트 조정')
+      .getByLabel(/감소율/)
+      .fill('30')
+    await settings(page).getByRole('checkbox', { name: 'GPU 운영 조건 실험 켜기' }).check()
+    await card(page, 'GPU 운영 조건').getByLabel('목표 가동률(%)').fill('90')
+
+    await expect(
+      totals(page).getByText('계산한 실험 2개를 함께 적용해 다시 계산했다.'),
+    ).toBeVisible()
+    const overlap = totals(page).getByRole('group', { name: '실험 간 중복 효과' })
+    await expect(
+      overlap.getByText(
+        /^실험별 차이의 합계는 \$[\d.]+[KM]? 절감이고, 결합 차이는 \$[\d.]+[KM]? 절감이다\./,
+      ),
+    ).toBeVisible()
+    // 두 실험이 모두 GPU 수를 줄이므로 실험별 절감액을 더하면 결합 절감액보다 크다.
+    await expect(overlap.getByText(/^\$[1-9][\d.]*[KM]?$/)).toBeVisible()
+    const chart = page.getByRole('region', { name: '실험 효과' })
+    await chart.getByRole('button', { name: '표' }).click()
+    await expect(chart.getByRole('rowheader', { name: /^실험별 차이 합계\(참고\)/ })).toBeVisible()
+    await expect(chart.getByRole('rowheader', { name: /^모든 실험 적용/ })).toBeVisible()
+  })
+
+  test('지표, 실험 카드, 업무별 표의 근거 보기에서 금액의 산식과 원본 위치를 확인한다', async ({
+    page,
+  }) => {
+    await openExperiments(page)
+    await settings(page).getByRole('checkbox', { name: '약정 조건 실험 켜기' }).check()
+    await card(page, '약정 조건').getByLabel('새 단가 조건').selectOption('on_demand')
+    await expect(card(page, '약정 조건').getByText('계산함')).toBeVisible()
+
+    await card(page, '약정 조건')
+      .getByRole('button', { name: '약정 조건 실험 결과 근거 보기' })
+      .click()
+
+    const experiment = page.getByRole('dialog', { name: '약정 조건 실험 결과 근거' })
+    await expect(experiment).toContainText('차이 = 실험 적용 누적 금액 − 기준 시나리오 누적 금액')
+    await expect(experiment.getByRole('heading', { name: 'GPU 임대 비용' }).first()).toBeVisible()
+    await expect(experiment).toContainText('약정 조건 실험 적용 1년차~3년차 누적')
+    await page.keyboard.press('Escape')
+    await expect(experiment).toBeHidden()
+
+    await totals(page).getByRole('button', { name: '결합 차이 근거 보기' }).click()
+
+    const difference = page.getByRole('dialog', { name: '결합 차이 근거' })
+    await expect(difference).toContainText(
+      '결합 차이 = 모든 실험 적용 누적 금액 − 기준 시나리오 누적 금액',
+    )
+    await page.keyboard.press('Escape')
+
+    await page
+      .getByRole('table', { name: '업무별 실험 효과' })
+      .getByRole('button', { name: '에이전트 자동화 실험별 금액 근거 보기' })
+      .click()
+
+    const workload = page.getByRole('dialog', { name: '에이전트 자동화 실험별 금액 근거' })
+    await expect(workload).toContainText('기준 시나리오 · 1년차')
+    await expect(workload).toContainText('약정 조건 · 1년차')
+  })
+
   test('범위를 벗어난 가동률은 입력 칸 아래에 허용 범위를 표시한다', async ({ page }) => {
     await openExperiments(page)
     await settings(page).getByRole('checkbox', { name: 'GPU 운영 조건 실험 켜기' }).check()

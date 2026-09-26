@@ -230,6 +230,15 @@
   margin: 0;
 }
 
+/* 계산 결과 줄과 근거 보기 버튼이다. 카드가 좁으면 버튼을 다음 줄로 보낸다. */
+.outcomeHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
 .outcomeLine {
   font-size: 14px;
   font-weight: 600;

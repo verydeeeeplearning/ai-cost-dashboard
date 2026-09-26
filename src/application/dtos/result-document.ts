@@ -216,7 +216,8 @@ export interface ResultTippingPointDto {
 
 /**
  * JSON 내보내기 문서(형식 버전 1)다. 보고서 읽기 모델의 결과를 옮기며, 선택하지 않은 속성도 생략하지 않고 null이나
- * 빈 배열로 기록한다. 계산 근거는 포함하지 않으므로, 근거는 문서의 시나리오 입력을 대시보드에서 불러와 확인한다.
+ * 빈 배열로 기록한다. 계산 근거는 문서 크기를 줄이기 위해 포함하지 않는다. 대신 시나리오 입력, 기준정보 릴리스, 엔진
+ * 버전을 기록하므로, 같은 입력을 같은 릴리스와 엔진 버전으로 다시 계산하면 같은 계산 실행 ID와 근거를 얻는다.
  */
 export interface ResultDocumentDto {
   readonly format: typeof RESULT_DOCUMENT_FORMAT

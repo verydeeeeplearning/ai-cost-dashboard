@@ -1,4 +1,10 @@
-import type { CalculationRecordDto, CostValueDto, RatioDto } from '@/application/dtos/common'
+import type {
+  CalculationRecordDto,
+  CostValueDto,
+  EvidenceDto,
+  RatioDto,
+} from '@/application/dtos/common'
+import type { MixTotalsDto } from '@/application/dtos/mix-view'
 import type { ExperimentKind, QualityTier } from '@/application/dtos/scenario-input'
 import type { FieldIssue } from '@/application/errors'
 import type { EXPERIMENT_IMPACT_CODES } from '@/domain/shared/reason-codes'
@@ -9,11 +15,11 @@ import type { EXPERIMENT_IMPACT_CODES } from '@/domain/shared/reason-codes'
  */
 export type ExperimentStatus = 'disabled' | 'needs_input' | 'invalid' | 'ready'
 
-/** 기간별 합계와 누적 금액이다. */
-export interface ExperimentTotalsDto {
-  readonly periods: readonly { readonly periodId: string; readonly total: CostValueDto }[]
-  readonly cumulative: CostValueDto
-}
+/**
+ * 기간별 합계와 누적 금액이다. 조합 화면의 선택 조합 합계와 같은 형식이므로, 기간마다 선택한 대안의 금액과 계산 근거,
+ * 누적 금액의 근거를 함께 가진다. 화면은 이 근거로 금액의 근거 보기를 만든다.
+ */
+export type ExperimentTotalsDto = MixTotalsDto
 
 /** 실험을 적용하거나 적용하지 않은 업무다. */
 export interface ExperimentWorkloadRefDto {
@@ -114,18 +120,36 @@ export interface CombinedExperimentDto extends ExperimentOutcomeDto {
   readonly overlap: CostValueDto
 }
 
+/**
+ * 업무 하나가 한 기간에 대안 하나에서 사용한 금액과 계산 근거다. 근거는 업무별 직접 비용(API 토큰 비용), GPU 수, 공유
+ * 비용의 요소별 금액, 공유 비용의 업무별 배분 순서다. 실험은 수요를 바꿀 수 있으므로 기준 시나리오의 수요 근거는 넣지
+ * 않고, 토큰 수는 토큰 비용과 GPU 수의 근거에서 확인한다.
+ */
+export interface ExperimentWorkloadPeriodDto {
+  readonly periodId: string
+  readonly optionId: string
+  /** 모델 구성 실험으로 나눠 하위 대안으로 처리한 요청의 금액이면 true다. */
+  readonly routed: boolean
+  readonly cost: CostValueDto
+  readonly evidence: readonly EvidenceDto[]
+}
+
 export interface ExperimentWorkloadCostDto {
   readonly kind: ExperimentKind
   /** 이 업무에 배분된 누적 금액이다. 모델 구성 실험으로 나눈 요청의 금액을 포함한다. */
   readonly cumulative: CostValueDto
   /** 실험 결과 − 기준 시나리오다. */
   readonly difference: CostValueDto
+  /** 누적 금액을 구성하는 기간별 금액과 근거다. 기간 순서를 따르고, 기간 안에서는 원래 요청, 나눈 요청 순서다. */
+  readonly periods: readonly ExperimentWorkloadPeriodDto[]
 }
 
 /** 업무 하나의 기준 금액과 실험별 금액이다. */
 export interface ExperimentWorkloadDto {
   readonly workloadId: string
   readonly base: CostValueDto
+  /** 기준 금액을 구성하는 기간별 금액과 근거다. */
+  readonly basePeriods: readonly ExperimentWorkloadPeriodDto[]
   /** 계산한 실험별 금액이다. 실험 순서를 따른다. */
   readonly experiments: readonly ExperimentWorkloadCostDto[]
   /** 결합 결과의 금액이다. 계산한 실험이 없으면 없다. */

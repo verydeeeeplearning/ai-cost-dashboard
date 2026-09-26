@@ -8,12 +8,14 @@ import type {
   ExperimentsViewDto,
   ExperimentTotalsDto,
   ExperimentWorkloadDto,
+  ExperimentWorkloadPeriodDto,
   ExperimentWorkloadRefDto,
 } from '@/application/dtos/experiments-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
 import { toRatioDto } from '@/application/mappers/domain-dto'
+import { toMixTotalsDto, workloadOptionEvidence } from '@/application/mappers/mix-dto'
 import type { MoneyDisplay } from '@/application/mappers/money-display'
 import type { SourcedValue } from '@/application/reference-data/reference-release'
 import {
@@ -136,14 +138,9 @@ function resultOf(
   }
 }
 
+/** 기간별 합계와 누적 금액이다. 조합 화면과 같은 매퍼로 대안별 기간 금액과 근거를 함께 만든다. */
 function totalsOf(evaluation: MixEvaluation, display: MoneyDisplay): ExperimentTotalsDto {
-  return {
-    periods: evaluation.result.periods.map(({ periodId, total }) => ({
-      periodId,
-      total: display.cost(total),
-    })),
-    cumulative: display.cost(evaluation.cumulative),
-  }
+  return toMixTotalsDto(evaluation, display)
 }
 
 function outcomeOf(trial: Trial, base: MixEvaluation, display: MoneyDisplay): ExperimentOutcomeDto {
@@ -195,11 +192,13 @@ function workloadOf(
     return {
       cumulative: display.cost(cumulative),
       difference: display.cost(compareWithBaseline(cumulative, baseCost).difference),
+      periods: workloadPeriods(trial.evaluation.result, workloadId, routedIds, display),
     }
   }
   return {
     workloadId,
     base: display.cost(baseCost),
+    basePeriods: workloadPeriods(base.result, workloadId, [], display),
     experiments: [...trials].map(([kind, trial]) => ({ kind, ...costOf(trial) })),
     ...(combined === undefined ? {} : { combined: costOf(combined) }),
   }
@@ -216,6 +215,32 @@ function workloadTotal(result: MixResult, workloadIds: readonly string[]): CostV
         .filter((entry) => workloadIds.includes(entry.workloadId))
         .map((entry) => attributedCost(period, entry)),
     ),
+  )
+}
+
+/**
+ * 업무 하나의 기간별 금액과 근거다. 원래 요청(workloadId)과 모델 구성 실험으로 나눈 요청(routedIds)의 금액을 기간
+ * 순서대로 나열하며, 금액은 업무 누적 금액과 같은 배분 규칙(attributedCost)을 사용한다.
+ */
+function workloadPeriods(
+  result: MixResult,
+  workloadId: string,
+  routedIds: readonly string[],
+  display: MoneyDisplay,
+): ExperimentWorkloadPeriodDto[] {
+  return result.periods.flatMap((period) =>
+    period.workloads
+      .filter((entry) => entry.workloadId === workloadId || routedIds.includes(entry.workloadId))
+      .map((entry) => {
+        const option = period.options.find(({ optionId }) => optionId === entry.optionId)
+        return {
+          periodId: period.periodId,
+          optionId: entry.optionId,
+          routed: entry.workloadId !== workloadId,
+          cost: display.cost(attributedCost(period, entry)),
+          evidence: option === undefined ? [] : workloadOptionEvidence(option, entry.workloadId),
+        }
+      }),
   )
 }
 

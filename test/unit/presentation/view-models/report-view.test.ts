@@ -1,16 +1,23 @@
 import { describe, expect, it } from 'vitest'
 import type { CostValueDto } from '@/application/dtos/common'
-import { formatMoneyFull } from '@/presentation/view-models/format'
+import type { ReportDto } from '@/application/dtos/report'
+import {
+  formatMoneyFull,
+  periodRangeLabel,
+  periodSpanLabel,
+} from '@/presentation/view-models/format'
 import {
   reportAssumptionRows,
   reportBasis,
   reportCostText,
   reportDeltaText,
+  reportEvidence,
   reportKpis,
   reportPeriodRows,
   reportStatements,
   reportWorkloadRows,
 } from '@/presentation/view-models/report-view'
+import { summaryEvidence } from '@/presentation/view-models/summary-evidence'
 import { syntheticScenario } from '../../../support/application'
 import { reportFixture } from '../../../support/presentation'
 
@@ -227,7 +234,17 @@ describe('reportWorkloadRows', () => {
     const rows = reportWorkloadRows(report)
 
     // Assert
-    expect(rows).toEqual([
+    // 근거 보기 버튼 이름은 '보고서의 금액 근거' 테스트에서 확인한다.
+    expect(
+      rows.map(({ workloadId, name, option, baselineOption, periods, cumulative }) => ({
+        workloadId,
+        name,
+        option,
+        baselineOption,
+        periods,
+        cumulative,
+      })),
+    ).toEqual([
       {
         workloadId: 'chat',
         name: '업무 chat',
@@ -314,5 +331,101 @@ describe('reportAssumptionRows', () => {
       decision: first?.changesDecision ? '결론 변경' : '결론 유지',
     })
     expect(row?.base).toBe('$35,520')
+  })
+})
+
+function labelsOf(report: ReportDto) {
+  const { overview } = report
+  return {
+    period: (periodId: string) =>
+      overview.periods.find((item) => item.periodId === periodId)?.label ?? periodId,
+    option: (optionId: string) =>
+      overview.options.find((item) => item.optionId === optionId)?.name ?? optionId,
+    range: periodRangeLabel(overview.periods),
+    span: periodSpanLabel(overview.periods),
+    workload: (workloadId: string) =>
+      overview.workloads.find((item) => item.workloadId === workloadId)?.name ?? workloadId,
+  }
+}
+
+describe('보고서의 금액 근거', () => {
+  it('핵심 지표마다 요약 화면과 같은 근거 보기 대상과 버튼 이름을 둔다', async () => {
+    // Arrange
+    const { report } = await reportFixture(
+      syntheticScenario({ budget: { mode: 'total', currency: 'USD', total: '40000' } }),
+    )
+
+    // Act
+    const items = reportKpis(report)
+
+    // Assert
+    expect(items.map(({ label, evidence }) => [label, evidence])).toEqual([
+      [
+        '선택 조합 누적 비용(1년차~2년차)',
+        { target: 'selected', label: '선택 조합 합계 근거 보기' },
+      ],
+      ['기준안 누적 비용(1년차~2년차)', { target: 'baseline', label: '기준안 합계 근거 보기' }],
+      ['기준안 대비 차이', { target: 'difference', label: '기준안 대비 차이 근거 보기' }],
+      ['직원 1인당 월 비용', { target: 'perUser', label: '직원 1인당 월 비용 근거 보기' }],
+      ['요청 1건당 비용', { target: 'perRequest', label: '요청 1건당 비용 근거 보기' }],
+      ['예산 대비 차이', { target: 'budget', label: '예산 대비 차이 근거 보기' }],
+    ])
+  })
+
+  it('지표와 기간별 비용의 근거는 같은 계산 결과로 만든 요약 화면의 근거와 같다', async () => {
+    // Arrange
+    const { report } = await reportFixture()
+    const labels = labelsOf(report)
+
+    // Act & Assert
+    for (const target of [
+      'selected',
+      'baseline',
+      'difference',
+      'perUser',
+      'perRequest',
+      { periodId: 'Y1' },
+    ] as const) {
+      expect(reportEvidence(report, target, labels)).toEqual(
+        summaryEvidence(report.summary, report.mix, target, labels),
+      )
+    }
+  })
+
+  it('업무 행의 근거는 선택한 대안에서 그 업무에 배분한 기간별 금액과 계산 근거다', async () => {
+    // Arrange
+    const { report } = await reportFixture()
+    const cell = report.mix.cells.find(
+      ({ workloadId, selected }) => workloadId === 'analysis' && selected,
+    )
+
+    // Act
+    const evidence = reportEvidence(report, { workloadId: 'analysis' }, labelsOf(report))
+
+    // Assert
+    expect(evidence.title).toBe('업무 analysis · GPU 임대 금액 근거')
+    expect(evidence.sections).toEqual(
+      (cell?.periods ?? []).map((period) => ({
+        heading: period.periodId === 'Y1' ? '1년차' : '2년차',
+        cost: period.cost,
+        evidence: period.evidence,
+      })),
+    )
+    expect(evidence.sections).toHaveLength(2)
+  })
+
+  it('업무 행마다 근거 보기 버튼 이름을 조합 표의 칸과 같게 둔다', async () => {
+    // Arrange
+    const { report } = await reportFixture()
+
+    // Act
+    const rows = reportWorkloadRows(report)
+
+    // Assert
+    expect(rows.map(({ evidenceLabel }) => evidenceLabel)).toEqual([
+      '업무 chat · API api-basic 금액 근거 보기',
+      '업무 analysis · GPU 임대 금액 근거 보기',
+      '업무 agent · API api-flagship 금액 근거 보기',
+    ])
   })
 })
