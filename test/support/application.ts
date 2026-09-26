@@ -6,6 +6,7 @@ import type {
   ReferenceRelease,
   ReleaseAssumptionRange,
   ScopedRelease,
+  SeatOptionTemplate,
   SourcedValue,
   WorkloadSetSummary,
   WorkloadTemplate,
@@ -25,6 +26,7 @@ function workload(
   input: string,
   output: string,
   rates: readonly [string, string],
+  usageMode: 'interactive' | 'automated' = 'interactive',
 ): WorkloadTemplate {
   return {
     id,
@@ -32,6 +34,7 @@ function workload(
     description: `${id} 설명`,
     requiredTier: { value: tier, sourceRef: `Sheet!${id}` },
     dataRequirement: { value: 'any' },
+    usageMode: { value: usageMode, note: `${id} 사용 방식` },
     demandProfile: {
       requestsPerUserPerDay: sourced(requests),
       inputTokensPerRequest: sourced(input),
@@ -62,7 +65,7 @@ export const TASK_SET: WorkloadSetSummary = Object.freeze({
 
 /**
  * 계산하기 쉬운 합성 기준정보다. 월 수요는 chat 입력·출력 100M, analysis 입력 40M·출력 10M,
- * agent 입력 20M·출력 10M이며, 2년차는 직원 수가 두 배라 수요도 두 배다.
+ * agent 입력 20M·출력 10M이며, 2년차는 직원 수가 두 배라 수요도 두 배다. agent는 자동 실행 업무다.
  */
 export function syntheticRelease(overrides: Partial<ScopedRelease> = {}): ScopedRelease {
   const api = (
@@ -108,7 +111,7 @@ export function syntheticRelease(overrides: Partial<ScopedRelease> = {}): Scoped
     workloads: [
       workload('chat', 'basic', '10', '1000', '1000', ['0.5', '0.5']),
       workload('analysis', 'balanced', '5', '2000', '500', ['0.2', '0.2']),
-      workload('agent', 'flagship', '1', '10000', '5000', ['0.1', '0.1']),
+      workload('agent', 'flagship', '1', '10000', '5000', ['0.1', '0.1'], 'automated'),
     ],
     gpuSizing: {
       headroomFactor: sourced('1', 'Sheet!H1'),
@@ -204,6 +207,7 @@ function userWorkload(
   input: string,
   output: string,
   users: string,
+  usageMode: 'interactive' | 'automated' = 'interactive',
 ): WorkloadTemplate {
   return {
     id,
@@ -211,6 +215,7 @@ function userWorkload(
     description: `${id} 설명`,
     requiredTier: { value: tier, sourceRef: `Tasks!${id}` },
     dataRequirement: { value: 'any' },
+    usageMode: { value: usageMode },
     demandProfile: {
       requestsPerUserPerDay: sourced(requests),
       inputTokensPerRequest: sourced(input),
@@ -242,7 +247,7 @@ export function taskSetRelease(overrides: Partial<ScopedRelease> = {}): ScopedRe
     ],
     workloads: [
       userWorkload('draft', 'basic', '5', '500', '1000', '400'),
-      userWorkload('coding', 'flagship', '2', '7500', '2500', '100'),
+      userWorkload('coding', 'flagship', '2', '7500', '2500', '100', 'automated'),
     ],
     defaults: {
       ...base.defaults,
@@ -486,6 +491,36 @@ export function releaseWithPurchaseOption(): ScopedRelease {
       },
     ],
   })
+}
+
+/** 최소 좌석 수가 없는 좌석형 대안이다. 좌석당 월 단가는 월 결제 $30, 연 결제 $25다. */
+export const SEAT_OPTION_WITHOUT_MINIMUM: SeatOptionTemplate = {
+  kind: 'seat',
+  id: 'seat-team',
+  name: '팀 좌석 구독',
+  model: 'model-seat',
+  qualityTier: 'flagship',
+  dataEnvironment: 'provider_managed',
+  prices: [
+    { billing: 'monthly', pricePerSeatPerMonth: d('30'), sourceRef: 'Seat!M' },
+    { billing: 'annual', pricePerSeatPerMonth: d('25'), sourceRef: 'Seat!A' },
+  ],
+  recurringCosts: [],
+  bundledComponents: ['facility', 'maintenance'],
+}
+
+/** 좌석형 대안이다. 좌석당 월 단가는 월 결제 $30, 연 결제 $25이고 최소 5석이다. */
+export const SEAT_OPTION: SeatOptionTemplate = {
+  ...SEAT_OPTION_WITHOUT_MINIMUM,
+  minimumSeats: { value: d('5'), sourceRef: 'Seat!MIN' },
+}
+
+/** 좌석형 대안을 추가한 기준정보다. */
+export function releaseWithSeatOption(
+  base: ScopedRelease = syntheticRelease(),
+  seat: SeatOptionTemplate = SEAT_OPTION,
+): ScopedRelease {
+  return { ...base, options: [...base.options, seat] }
 }
 
 /** 모든 업무의 기간별 참여율을 같은 값으로 바꾼 시나리오다. */

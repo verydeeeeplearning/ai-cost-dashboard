@@ -21,6 +21,7 @@ type Document = ReleaseDocument
 type SetDocument = Document['workloadSets'][number]
 type WorkloadDocument = SetDocument['workloads'][number]
 type OptionDocument = Document['deploymentOptions'][number]
+type SeatOptionDocument = Extract<OptionDocument, { readonly kind: 'seat' }>
 type PriceDocument = {
   readonly pricePerGpu?: string | undefined
   readonly pricePerUnit?: string | undefined
@@ -247,36 +248,46 @@ function responseSpeedIssues(option: OptionDocument, base: string): FieldIssue[]
     : []
 }
 
-/** 임대 대안의 약정 기간은 시나리오의 단가 조건으로 정하므로 기준정보에 지정할 수 없다. */
+/**
+ * 임대 대안의 약정 기간은 시나리오의 단가 조건으로, 좌석형 대안의 약정 기간은 단가 조건으로 정한 결제 방식으로
+ * 정하므로 기준정보에 지정할 수 없다.
+ */
 function readinessIssues(option: OptionDocument, base: string): FieldIssue[] {
-  return option.kind === 'gpu' &&
-    option.acquisition.kind === 'rental' &&
-    option.readiness?.commitmentMonths !== undefined
+  if (option.readiness?.commitmentMonths === undefined) {
+    return []
+  }
+  const path = `${base}.readiness.commitmentMonths`
+  if (option.kind === 'gpu' && option.acquisition.kind === 'rental') {
+    return [
+      issue(path, 'DERIVED_FIELD', '임대 대안의 약정 기간은 단가 조건으로 정하므로 지정할 수 없다'),
+    ]
+  }
+  return option.kind === 'seat'
     ? [
         issue(
-          `${base}.readiness.commitmentMonths`,
+          path,
           'DERIVED_FIELD',
-          '임대 대안의 약정 기간은 단가 조건으로 정하므로 지정할 수 없다',
+          '좌석형 대안의 약정 기간은 결제 방식으로 정하므로 지정할 수 없다',
         ),
       ]
     : []
 }
 
 /**
- * 반복 비용 규칙이다. 같은 비용 요소를 두 번 지정할 수 없고, API 대안은 GPU 수 기준 금액을 사용할 수 없으며,
- * 반복 비용으로 산정하는 요소를 가격 포함 요소로 함께 지정할 수 없다.
+ * 반복 비용 규칙이다. 같은 비용 요소를 두 번 지정할 수 없고, GPU 대안이 아니면 GPU 수 기준 금액을 사용할 수
+ * 없으며, 반복 비용으로 산정하는 요소를 가격 포함 요소로 함께 지정할 수 없다.
  */
 function recurringCostIssues(option: OptionDocument, base: string): FieldIssue[] {
   const components = option.recurringCosts.map(({ component }) => component)
   return [
     ...duplicateIssues(components, (index) => `${base}.recurringCosts.${index}.component`),
     ...option.recurringCosts.flatMap(({ basis }, index) =>
-      option.kind === 'api' && basis === 'per_gpu_month'
+      option.kind !== 'gpu' && basis === 'per_gpu_month'
         ? [
             issue(
               `${base}.recurringCosts.${index}.basis`,
               'UNSUPPORTED_BASIS',
-              'API 대안은 GPU 수 기준 반복 비용을 사용할 수 없다',
+              'GPU 대안이 아니면 GPU 수 기준 반복 비용을 사용할 수 없다',
             ),
           ]
         : [],
@@ -296,6 +307,9 @@ function recurringCostIssues(option: OptionDocument, base: string): FieldIssue[]
 }
 
 function priceRuleIssues(option: OptionDocument, base: string): FieldIssue[] {
+  if (option.kind === 'seat') {
+    return seatPriceIssues(option, base)
+  }
   if (option.kind === 'api') {
     const { inputPerMillion, outputPerMillion, sourceRef } = option.pricing
     return [inputPerMillion, outputPerMillion].some(
@@ -323,6 +337,29 @@ function priceRuleIssues(option: OptionDocument, base: string): FieldIssue[] {
       return duplicate
         ? [issue(path, 'DUPLICATE_PRICING_CONDITION', '같은 단가 조건의 단가가 이미 있다')]
         : priceIssues(price, path)
+    }),
+  ]
+}
+
+/**
+ * 좌석형 대안의 단가 규칙이다. 결제 방식마다 단가를 한 번만 지정하고, 0원 단가에는 근거가 있어야 하며, 최소 좌석
+ * 수는 양의 정수여야 한다.
+ */
+function seatPriceIssues(option: SeatOptionDocument, base: string): FieldIssue[] {
+  const minimumSeats =
+    option.minimumSeats === undefined ? undefined : Decimal.parse(option.minimumSeats.value)
+  return [
+    ...(minimumSeats !== undefined && (minimumSeats.isZero() || !minimumSeats.isInteger())
+      ? [issue(`${base}.minimumSeats.value`, 'OUT_OF_RANGE', '최소 좌석 수는 양의 정수여야 한다')]
+      : []),
+    ...option.prices.flatMap((price, index) => {
+      const path = `${base}.prices.${index}`
+      if (option.prices.slice(0, index).some((earlier) => earlier.billing === price.billing)) {
+        return [issue(path, 'DUPLICATE_BILLING', '같은 결제 방식의 단가가 이미 있다')]
+      }
+      return isZero(price.pricePerSeatPerMonth) && price.sourceRef === undefined
+        ? [zeroPriceIssue(path)]
+        : []
     }),
   ]
 }
@@ -373,13 +410,17 @@ function selectionIssues(
   ]
 }
 
-/** 대안이 업무의 요구 품질 등급과 데이터 처리 조건을 충족하는지 확인한다. */
+/**
+ * 대안이 업무의 요구 품질 등급, 데이터 처리 조건, 사용 방식을 충족하는지 확인한다. 좌석형 대안은 사람이 직접
+ * 사용하는 업무에만 적용한다.
+ */
 function meetsWorkloadConditions(workload: WorkloadDocument, option: OptionDocument): boolean {
   const tierMet = meetsQualityTier(option.qualityTier, workload.requiredTier.value)
   const dataMet =
     workload.dataRequirement.value !== 'self_managed_only' ||
     option.dataEnvironment === 'self_managed'
-  return tierMet && dataMet
+  const usageMet = option.kind !== 'seat' || workload.usageMode.value === 'interactive'
+  return tierMet && dataMet && usageMet
 }
 
 function crossoverIssues(document: Document): FieldIssue[] {
@@ -619,6 +660,7 @@ function toWorkloadTemplate(workload: WorkloadDocument): WorkloadTemplate {
     description: workload.description,
     requiredTier: sourcedValue(workload.requiredTier),
     dataRequirement: sourcedValue(workload.dataRequirement),
+    usageMode: sourcedValue(workload.usageMode),
     demandProfile: Object.freeze({
       requestsPerUserPerDay: sourcedDecimal(workload.demandProfile.requestsPerUserPerDay),
       inputTokensPerRequest: sourcedDecimal(workload.demandProfile.inputTokensPerRequest),
@@ -667,6 +709,23 @@ function toOptionTemplate(option: OptionDocument): DeploymentOptionTemplate {
       ...(option.responseSpeed === undefined
         ? {}
         : { responseSpeed: toUncertainValue(option.responseSpeed) }),
+    }
+  }
+  if (option.kind === 'seat') {
+    return {
+      ...base,
+      kind: 'seat',
+      ...(option.minimumSeats === undefined
+        ? {}
+        : { minimumSeats: sourcedDecimal(option.minimumSeats) }),
+      prices: freezeAll(
+        option.prices.map((price) => ({
+          billing: price.billing,
+          pricePerSeatPerMonth: Decimal.parse(price.pricePerSeatPerMonth),
+          ...optional('sourceRef', price.sourceRef),
+          ...optional('note', price.note),
+        })),
+      ),
     }
   }
   const { acquisition } = option

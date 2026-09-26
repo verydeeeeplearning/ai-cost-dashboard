@@ -4,6 +4,7 @@ import type {
   OptionOverviewDto,
   ReadinessDto,
   ScenarioOverviewDto,
+  SeatSubscriptionDto,
   WorkloadOverviewDto,
 } from '@/application/dtos/scenario-overview'
 import type { Result } from '@/application/errors'
@@ -13,6 +14,8 @@ import { toThroughputDto } from '@/application/mappers/throughput-dto'
 import {
   userBasisOf,
   type DeploymentOptionTemplate,
+  type SeatOptionTemplate,
+  type SourcedValue,
   type WorkloadTemplate,
 } from '@/application/reference-data/reference-release'
 import {
@@ -32,6 +35,7 @@ import {
   readinessOf,
   type DeploymentOption,
   type ReadinessField,
+  type SeatDeploymentOption,
 } from '@/domain/entities/deployment-option'
 import type { DemandProfileField, Workload } from '@/domain/entities/workload'
 import { totalTokens } from '@/domain/value-objects/token-volume'
@@ -85,6 +89,7 @@ function workloadOverview(
     requiredTier,
     defaultRequiredTier: template.requiredTier.value,
     dataRequirement: workload.dataRequirement,
+    usageMode: sourcedText(template.usageMode),
     demandProfile: {
       requestsPerUserPerDay: demandAssumption(template, workload, 'requestsPerUserPerDay'),
       inputTokensPerRequest: demandAssumption(template, workload, 'inputTokensPerRequest'),
@@ -115,6 +120,17 @@ function workloadOverview(
         monthlyTotalTokens: totalTokens(demand.result.monthly).toString(),
         evidence: toEvidenceDto(demand.result.evidence),
       })),
+  }
+}
+
+/** 기준정보 값을 값, 원본 위치, 설명으로 반환한다. */
+function sourcedText<T extends string>(
+  sourced: SourcedValue<T>,
+): { readonly value: T; readonly sourceRef?: string; readonly note?: string } {
+  return {
+    value: sourced.value,
+    ...(sourced.sourceRef === undefined ? {} : { sourceRef: sourced.sourceRef }),
+    ...(sourced.note === undefined ? {} : { note: sourced.note }),
   }
 }
 
@@ -154,12 +170,47 @@ function optionOverview(
   if (template.kind === 'api') {
     return { ...common, kind: 'api', channel: template.channel }
   }
+  if (template.kind === 'seat' && option.kind === 'seat') {
+    return { ...common, kind: 'seat', subscription: subscriptionOverview(template, option) }
+  }
+  if (template.kind === 'seat') {
+    throw new Error(`기준정보와 계산용 대안의 종류가 다르다: '${template.id}'`)
+  }
   return {
     ...common,
     kind: 'gpu',
     hosting: template.hosting,
     hardware: template.hardware,
     pricingCondition: template.acquisition.kind === 'rental' ? pricingCondition : 'purchase',
+  }
+}
+
+/** 적용한 결제 방식은 계산용 대안에서, 결제 방식별 단가와 최소 좌석 수는 기준정보에서 가져온다. */
+function subscriptionOverview(
+  template: SeatOptionTemplate,
+  option: SeatDeploymentOption,
+): SeatSubscriptionDto {
+  const { minimumSeats } = template
+  return {
+    billing: option.subscription.billing,
+    prices: template.prices.map((price) => ({
+      billing: price.billing,
+      pricePerSeatPerMonth: {
+        amount: price.pricePerSeatPerMonth.toString(),
+        currency: option.currency,
+      },
+      ...(price.sourceRef === undefined ? {} : { sourceRef: price.sourceRef }),
+      ...(price.note === undefined ? {} : { note: price.note }),
+    })),
+    ...(minimumSeats === undefined
+      ? {}
+      : {
+          minimumSeats: sourcedText({
+            value: minimumSeats.value.toString(),
+            sourceRef: minimumSeats.sourceRef,
+            note: minimumSeats.note,
+          }),
+        }),
   }
 }
 
@@ -179,7 +230,11 @@ function responseSpeedOverview(
     return { status: 'unknown', ...related, ...described }
   }
   const sourceRef =
-    option.kind === 'api' ? option.responseSpeed?.sourceRef : option.capacity.throughput?.sourceRef
+    option.kind === 'api'
+      ? option.responseSpeed?.sourceRef
+      : option.kind === 'gpu'
+        ? option.capacity.throughput?.sourceRef
+        : undefined
   return {
     status: 'known',
     value: speed.toString(),

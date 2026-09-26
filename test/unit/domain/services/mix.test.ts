@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   createApiOption,
   createGpuOption,
+  createSeatOption,
   type DeploymentOption,
 } from '@/domain/entities/deployment-option'
 import { createWorkload } from '@/domain/entities/workload'
@@ -9,11 +10,17 @@ import { InvalidInputError, InvalidSelectionError } from '@/domain/errors/domain
 import {
   buildDeploymentMix,
   type MixInput,
+  type MixPeriod,
   type WorkloadMonthlyDemand,
 } from '@/domain/services/mix'
 import { calculatedCost, notApplicableCost, sumCosts } from '@/domain/value-objects/cost-value'
 import { tokenVolume } from '@/domain/value-objects/token-volume'
-import { apiOptionProps, gpuOptionProps, workloadProps } from '../../../support/builders'
+import {
+  apiOptionProps,
+  gpuOptionProps,
+  seatOptionProps,
+  workloadProps,
+} from '../../../support/builders'
 import { captureError } from '../../../support/capture-error'
 import { d, usd } from '../../../support/values'
 
@@ -24,11 +31,28 @@ const workloads = [
   ),
 ]
 
-// 월 수요: productivity 입력 0.4B·출력 0.1B, research 입력 0.2B·출력 0.2B
+// 월 수요: productivity 입력 0.4B·출력 0.1B·사용자 1,000명, research 입력 0.2B·출력 0.2B·사용자 500명
 const monthlyDemand = (periodId: string): WorkloadMonthlyDemand[] => [
-  { workloadId: 'productivity', periodId, monthly: tokenVolume(d('400000000'), d('100000000')) },
-  { workloadId: 'research', periodId, monthly: tokenVolume(d('200000000'), d('200000000')) },
+  {
+    workloadId: 'productivity',
+    periodId,
+    monthly: tokenVolume(d('400000000'), d('100000000')),
+    users: d('1000'),
+  },
+  {
+    workloadId: 'research',
+    periodId,
+    monthly: tokenVolume(d('200000000'), d('200000000')),
+    users: d('500'),
+  },
 ]
+
+/** 직원 20,000명의 기간이다. */
+const period = (periodId: string, months = '12', employees = '20000'): MixPeriod => ({
+  periodId,
+  months: d(months),
+  employees: d(employees),
+})
 
 const openBasic = createApiOption(
   apiOptionProps({
@@ -59,7 +83,7 @@ function mixInput(
   return {
     workloads,
     options,
-    periods: [{ periodId: 'Y1', months: d('12') }],
+    periods: [period('Y1')],
     demands: monthlyDemand('Y1'),
     selection,
     ...overrides,
@@ -101,10 +125,7 @@ describe('buildDeploymentMix', () => {
         mixInput(
           { productivity: 'open-api-basic', research: 'open-api-balanced' },
           {
-            periods: [
-              { periodId: 'Y1', months: d('12') },
-              { periodId: 'Y2', months: d('12') },
-            ],
+            periods: [period('Y1'), period('Y2')],
             demands: [...monthlyDemand('Y1'), ...monthlyDemand('Y2')],
           },
         ),
@@ -203,10 +224,7 @@ describe('buildDeploymentMix', () => {
           { productivity: 'on-premise-a100', research: 'on-premise-a100' },
           {
             options: [onPremise],
-            periods: [
-              { periodId: 'Y1', months: d('12') },
-              { periodId: 'Y2', months: d('12') },
-            ],
+            periods: [period('Y1'), period('Y2')],
             demands: [...monthlyDemand('Y1'), ...monthlyDemand('Y2')],
           },
         ),
@@ -258,6 +276,97 @@ describe('buildDeploymentMix', () => {
       expect(option?.directCosts[0]?.workloadId).toBe('productivity')
       expect(option?.directCosts[0]?.calculation.evidence.formulaId).toBe('api.token_cost')
       expect(option?.sharedCost.status).toBe('not_applicable')
+    })
+  })
+
+  describe('좌석형 구독', () => {
+    // 좌석당 월 $25, 최소 5석
+    const seat = createSeatOption(seatOptionProps())
+
+    it('좌석 비용은 대안을 선택한 업무의 사용자 수 합계로 한 번 계산하고, 사용자 수 비중으로 배분한다', () => {
+      // Act
+      const result = buildDeploymentMix(
+        mixInput(
+          { productivity: 'claude-team-standard', research: 'claude-team-standard' },
+          { options: [seat] },
+        ),
+      )
+
+      // Assert: 1,000명 + 500명 = 1,500석 × $25 × 12개월
+      const [mixPeriod] = result.periods
+      const [option] = mixPeriod?.options ?? []
+      expect(option?.seatSubscription?.seats).toEqual(d('1500'))
+      expect(option?.sharedComponents.compute?.evidence.formulaId).toBe('seat.subscription_cost')
+      expect(option?.directCosts).toEqual([])
+      expect(option?.cost).toEqual(calculatedCost(usd('450000')))
+      expect(option?.allocation.evidence.formulaId).toBe('shared.user_share_allocation')
+      expect(mixPeriod?.workloads.map(({ workloadId, cost }) => [workloadId, cost])).toEqual([
+        ['productivity', calculatedCost(usd('300000'))],
+        ['research', calculatedCost(usd('150000'))],
+      ])
+    })
+
+    it('같은 직원이 여러 업무를 사용할 수 있으므로 좌석 수는 기간 직원 수를 넘지 않는다', () => {
+      // Arrange
+      const demands = monthlyDemand('Y1').map((demand) => ({ ...demand, users: d('15000') }))
+
+      // Act
+      const result = buildDeploymentMix(
+        mixInput(
+          { productivity: 'claude-team-standard', research: 'claude-team-standard' },
+          { options: [seat], demands },
+        ),
+      )
+
+      // Assert
+      expect(result.periods[0]?.options[0]?.seatSubscription?.seats).toEqual(d('20000'))
+      expect(result.periods[0]?.total).toEqual(calculatedCost(usd('6000000')))
+    })
+
+    it('좌석형 대안과 토큰 단가 대안을 함께 선택하면 합계는 두 대안의 비용을 더한다', () => {
+      // Act
+      const result = buildDeploymentMix(
+        mixInput(
+          { productivity: 'claude-team-standard', research: 'open-api-balanced' },
+          { options: [openBalanced, seat] },
+        ),
+      )
+
+      // Assert: 좌석 1,000석 × $25 × 12개월 + research 토큰 비용 $2,520
+      expect(result.periods[0]?.total).toEqual(calculatedCost(usd('302520')))
+    })
+
+    it('자동 실행 업무에 좌석형 대안을 선택하면 차단 사유와 함께 거부한다', () => {
+      // Arrange
+      const batch = createWorkload(workloadProps({ id: 'batch', usageMode: 'automated' }))
+
+      // Act
+      const error = captureError(() =>
+        buildDeploymentMix(
+          mixInput(
+            { batch: 'claude-team-standard' },
+            {
+              workloads: [batch],
+              options: [seat],
+              demands: [
+                {
+                  workloadId: 'batch',
+                  periodId: 'Y1',
+                  monthly: tokenVolume(d('1'), d('1')),
+                  users: d('10'),
+                },
+              ],
+            },
+          ),
+        ),
+      )
+
+      // Assert
+      expect(error).toBeInstanceOf(InvalidSelectionError)
+      expect((error as InvalidSelectionError).reason).toBe('INELIGIBLE_OPTION')
+      expect((error as InvalidSelectionError).violations).toEqual([
+        { code: 'USAGE_MODE_UNSUPPORTED', required: 'automated', offered: 'interactive' },
+      ])
     })
   })
 
@@ -346,7 +455,12 @@ describe('buildDeploymentMix', () => {
             {
               workloads: [constructorWorkload],
               demands: [
-                { workloadId: 'constructor', periodId: 'Y1', monthly: tokenVolume(d('1'), d('1')) },
+                {
+                  workloadId: 'constructor',
+                  periodId: 'Y1',
+                  monthly: tokenVolume(d('1'), d('1')),
+                  users: d('1'),
+                },
               ],
             },
           ),
@@ -364,15 +478,14 @@ describe('buildDeploymentMix', () => {
       [
         'periods',
         {
-          periods: [
-            { periodId: 'Y1', months: d('12') },
-            { periodId: 'Y1', months: d('12') },
-          ],
+          periods: [period('Y1'), period('Y1')],
         },
       ],
-      ['months', { periods: [{ periodId: 'Y1', months: d('0') }] }],
+      ['months', { periods: [period('Y1', '0')] }],
+      ['employees', { periods: [period('Y1', '12', '-1')] }],
       ['demands', { demands: [...monthlyDemand('Y1'), ...monthlyDemand('Y1')] }],
       ['demands', { demands: [...monthlyDemand('Y1'), ...monthlyDemand('Y9')] }],
+      ['users', { demands: monthlyDemand('Y1').map((demand) => ({ ...demand, users: d('-1') })) }],
     ])('%s 입력이 규칙에 맞지 않으면 거부한다', (field, overrides) => {
       // Act
       const error = captureError(() =>

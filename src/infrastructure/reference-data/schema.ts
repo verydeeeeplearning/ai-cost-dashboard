@@ -93,6 +93,23 @@ const gpuOption = z.strictObject({
   ]),
 })
 
+// 좌석형 구독 대안이다. 결제 방식별 좌석당 월 단가를 1개 이상 지정한다.
+const seatOption = z.strictObject({
+  ...optionBase,
+  kind: z.literal('seat'),
+  minimumSeats: sourced(decimalString).optional(),
+  prices: z
+    .array(
+      z.strictObject({
+        billing: z.enum(['monthly', 'annual']),
+        pricePerSeatPerMonth: decimalString,
+        sourceRef: text.optional(),
+        note: text.optional(),
+      }),
+    )
+    .min(1, '결제 방식별 좌석 단가가 1개 이상 필요하다'),
+})
+
 const multiplierAdjustment = <K extends string>(kind: K) =>
   z.strictObject({ kind: z.literal(kind), factor: decimalString })
 
@@ -123,6 +140,8 @@ const workload = z.strictObject({
   description: text,
   requiredTier: sourced(qualityTier),
   dataRequirement: sourced(z.enum(['any', 'self_managed_only'])),
+  // 사람이 직접 사용하는 업무(interactive)와 시스템이 실행하는 업무(automated)를 구분한다.
+  usageMode: sourced(z.enum(['interactive', 'automated'])),
   demandProfile: z.strictObject({
     requestsPerUserPerDay: sourced(decimalString),
     inputTokensPerRequest: sourced(decimalString),
@@ -164,7 +183,9 @@ export const releaseDocumentSchema = z.strictObject({
     }),
     utilization: sourced(decimalString),
   }),
-  deploymentOptions: z.array(z.discriminatedUnion('kind', [apiOption, gpuOption])).min(1),
+  deploymentOptions: z
+    .array(z.discriminatedUnion('kind', [apiOption, gpuOption, seatOption]))
+    .min(1),
   defaults: z.strictObject({
     pricingCondition: rentalPricingCondition,
     crossover: z.strictObject({

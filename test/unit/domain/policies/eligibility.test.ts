@@ -1,10 +1,19 @@
 import { describe, expect, it } from 'vitest'
-import { createApiOption, createGpuOption } from '@/domain/entities/deployment-option'
+import {
+  createApiOption,
+  createGpuOption,
+  createSeatOption,
+} from '@/domain/entities/deployment-option'
 import { createWorkload } from '@/domain/entities/workload'
 import { evaluateEligibility } from '@/domain/policies/eligibility'
 import { createResponseTarget } from '@/domain/value-objects/response-target'
 import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
-import { apiOptionProps, gpuOptionProps, workloadProps } from '../../../support/builders'
+import {
+  apiOptionProps,
+  gpuOptionProps,
+  seatOptionProps,
+  workloadProps,
+} from '../../../support/builders'
 import { d } from '../../../support/values'
 
 describe('evaluateEligibility', () => {
@@ -84,6 +93,59 @@ describe('evaluateEligibility', () => {
 
     // Act & Assert
     expect(evaluateEligibility(workload, createGpuOption(gpuOptionProps())).eligible).toBe(true)
+  })
+})
+
+describe('evaluateEligibility · 사용 방식 조건', () => {
+  const seat = createSeatOption(seatOptionProps())
+
+  it('자동 실행 업무에 좌석형 대안을 선택하면 USAGE_MODE_UNSUPPORTED로 차단한다', () => {
+    // Arrange
+    const workload = createWorkload(workloadProps({ usageMode: 'automated' }))
+
+    // Act
+    const eligibility = evaluateEligibility(workload, seat)
+
+    // Assert
+    expect(eligibility).toEqual({
+      eligible: false,
+      violations: [
+        { code: 'USAGE_MODE_UNSUPPORTED', required: 'automated', offered: 'interactive' },
+      ],
+    })
+  })
+
+  it('사람이 직접 사용하는 업무에는 좌석형 대안을 선택할 수 있다', () => {
+    // Arrange
+    const workload = createWorkload(workloadProps({ usageMode: 'interactive' }))
+
+    // Act & Assert
+    expect(evaluateEligibility(workload, seat)).toEqual({ eligible: true })
+  })
+
+  it('자동 실행 업무도 API 대안과 GPU 대안은 선택할 수 있다', () => {
+    // Arrange
+    const workload = createWorkload(workloadProps({ usageMode: 'automated' }))
+
+    // Act & Assert
+    expect(evaluateEligibility(workload, createApiOption(apiOptionProps())).eligible).toBe(true)
+    expect(evaluateEligibility(workload, createGpuOption(gpuOptionProps())).eligible).toBe(true)
+  })
+
+  it('자체 관리 환경이 필요한 업무에는 공급업체 환경의 좌석형 대안을 선택할 수 없다', () => {
+    // Arrange
+    const workload = createWorkload(workloadProps({ dataRequirement: 'self_managed_only' }))
+
+    // Act
+    const eligibility = evaluateEligibility(workload, seat)
+
+    // Assert
+    expect(eligibility).toEqual({
+      eligible: false,
+      violations: [
+        { code: 'DATA_CONSTRAINT', required: 'self_managed', offered: 'provider_managed' },
+      ],
+    })
   })
 })
 

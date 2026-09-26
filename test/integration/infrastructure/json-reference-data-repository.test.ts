@@ -3,6 +3,7 @@ import { ApplicationError } from '@/application/errors'
 import type {
   GpuOptionTemplate,
   ReferenceRelease,
+  SeatOptionTemplate,
   WorkloadSet,
 } from '@/application/reference-data/reference-release'
 import {
@@ -68,7 +69,7 @@ describe('parseReferenceRelease', () => {
         agentic.participationRates.Y2?.value.toString(),
     ).toBe('0.03')
     expect(enterprise.selection.research).toBe('neocloud-a100')
-    expect(release.options).toHaveLength(9)
+    expect(release.options).toHaveLength(13)
     const openBalanced = release.options.find((option) => option.id === 'open-api-balanced')
     expect(openBalanced?.kind === 'api' && openBalanced.pricing.inputPerMillion?.toString()).toBe(
       '0.3',
@@ -702,6 +703,181 @@ describe('parseReferenceRelease 업무 묶음', () => {
     expect(issues.map((issue) => issue.path)).toEqual([
       'assumptionRanges.1.low.workloadId',
       'assumptionRanges.1.high.workloadId',
+    ])
+  })
+})
+
+describe('parseReferenceRelease 좌석형 대안', () => {
+  const SEAT_INDEX = 9
+  const N7 = 'AI Models Competitive Research!N7'
+  const N9 = 'AI Models Competitive Research!N9'
+  const N12 = 'AI Models Competitive Research!N12'
+
+  it('좌석형 대안 4개의 결제 방식별 좌석당 월 단가, 최소 좌석 수, 워크북 셀 위치를 보관한다', () => {
+    // Act
+    const release = parseReferenceRelease(workbookRelease)
+
+    // Assert
+    const seats = release.options.filter(
+      (option): option is SeatOptionTemplate => option.kind === 'seat',
+    )
+    expect(seats.map(({ id }) => id)).toEqual([
+      'claude-team-standard',
+      'claude-team-premium',
+      'chatgpt-business',
+      'grok-business',
+    ])
+    expect(
+      seats.map(({ prices, minimumSeats }) => [
+        prices.map(({ billing, pricePerSeatPerMonth }) => `${billing}:${pricePerSeatPerMonth}`),
+        minimumSeats?.value.toString(),
+      ]),
+    ).toEqual([
+      [['monthly:25', 'annual:20'], '5'],
+      [['monthly:125', 'annual:100'], '5'],
+      [['monthly:25', 'annual:20'], '2'],
+      [['monthly:30'], undefined],
+    ])
+    expect(seats.map(({ prices }) => prices.map(({ sourceRef }) => sourceRef))).toEqual([
+      [N7, N7],
+      [N7, N7],
+      [N9, N9],
+      [N12],
+    ])
+    expect(seats.map(({ minimumSeats }) => minimumSeats?.sourceRef)).toEqual([
+      N7,
+      N7,
+      N9,
+      undefined,
+    ])
+    expect(
+      new Set(seats.map(({ qualityTier, dataEnvironment }) => `${qualityTier}/${dataEnvironment}`)),
+    ).toEqual(new Set(['flagship/provider_managed']))
+    expect(seats.every(({ prices }) => prices.every(({ note }) => note !== undefined))).toBe(true)
+  })
+
+  it.each<[string, (document: JsonObject) => void, string]>([
+    [
+      '같은 결제 방식의 단가 중복',
+      (document) => {
+        const prices = at(document, 'deploymentOptions', SEAT_INDEX).prices as JsonObject[]
+        prices.push({ ...prices[0], pricePerSeatPerMonth: '24' })
+      },
+      `deploymentOptions.${SEAT_INDEX}.prices.2`,
+    ],
+    [
+      '정수가 아닌 최소 좌석 수',
+      (document) => {
+        at(document, 'deploymentOptions', SEAT_INDEX, 'minimumSeats').value = '1.5'
+      },
+      `deploymentOptions.${SEAT_INDEX}.minimumSeats.value`,
+    ],
+    [
+      '0인 최소 좌석 수',
+      (document) => {
+        at(document, 'deploymentOptions', SEAT_INDEX, 'minimumSeats').value = '0'
+      },
+      `deploymentOptions.${SEAT_INDEX}.minimumSeats.value`,
+    ],
+    [
+      '근거 없는 0원 좌석 단가',
+      (document) => {
+        const price = at(document, 'deploymentOptions', SEAT_INDEX, 'prices', 0)
+        price.pricePerSeatPerMonth = '0'
+        Reflect.deleteProperty(price, 'sourceRef')
+      },
+      `deploymentOptions.${SEAT_INDEX}.prices.0`,
+    ],
+    [
+      '좌석형 대안의 GPU 수 기준 반복 비용',
+      (document) => {
+        at(document, 'deploymentOptions', SEAT_INDEX).recurringCosts = [
+          { component: 'personnel', basis: 'per_gpu_month', amount: '1', sourceRef: 'X!A1' },
+        ]
+      },
+      `deploymentOptions.${SEAT_INDEX}.recurringCosts.0.basis`,
+    ],
+    [
+      '좌석형 대안의 약정 기간 지정',
+      (document) => {
+        at(document, 'deploymentOptions', SEAT_INDEX).readiness = {
+          commitmentMonths: { value: '12' },
+        }
+      },
+      `deploymentOptions.${SEAT_INDEX}.readiness.commitmentMonths`,
+    ],
+    [
+      '단가가 없는 좌석형 대안',
+      (document) => {
+        at(document, 'deploymentOptions', SEAT_INDEX).prices = []
+      },
+      `deploymentOptions.${SEAT_INDEX}.prices`,
+    ],
+  ])('좌석형 대안 규칙을 위반하면 경로와 함께 거부한다: %s', (_label, change, path) => {
+    expect(issuesOf(() => parseReferenceRelease(releaseWith(change))).map((i) => i.path)).toEqual([
+      path,
+    ])
+  })
+})
+
+describe('parseReferenceRelease 사용 방식', () => {
+  it('모든 업무의 사용 방식과 분류 사유를 기록한다', () => {
+    // Act
+    const release = parseReferenceRelease(workbookRelease)
+
+    // Assert
+    const modesOf = (setId: string) =>
+      setOf(release, setId).workloads.map(({ id, usageMode }) => [id, usageMode.value])
+    expect(modesOf('enterprise')).toEqual([
+      ['productivity', 'interactive'],
+      ['data-analysis', 'interactive'],
+      ['research', 'interactive'],
+      ['agentic', 'automated'],
+    ])
+    expect(modesOf('tasks')).toEqual([
+      ['newsletter-draft', 'interactive'],
+      ['internal-helpdesk', 'automated'],
+      ['email-draft', 'interactive'],
+      ['social-post', 'interactive'],
+      ['data-summary', 'interactive'],
+      ['screenshot-analysis', 'interactive'],
+      ['codebase-qa', 'interactive'],
+      ['agentic-coding', 'automated'],
+    ])
+    expect(
+      release.workloadSets
+        .flatMap(({ workloads }) => workloads)
+        .every(({ usageMode }) => usageMode.note !== undefined),
+    ).toBe(true)
+  })
+
+  it('사용 방식이 없는 업무는 형식 오류다', () => {
+    // Act
+    const issues = issuesOf(() =>
+      parseReferenceRelease(
+        releaseWith((document) =>
+          Reflect.deleteProperty(at(document, 'workloadSets', 0, 'workloads', 0), 'usageMode'),
+        ),
+      ),
+    )
+
+    // Assert
+    expect(issues.map((issue) => issue.path)).toEqual(['workloadSets.0.workloads.0.usageMode'])
+  })
+
+  it('자동 실행 업무의 기본 선택이 좌석형 대안이면 오류다', () => {
+    // Act
+    const issues = issuesOf(() =>
+      parseReferenceRelease(
+        releaseWith((document) => {
+          at(document, 'workloadSets', 1, 'selection')['agentic-coding'] = 'claude-team-premium'
+        }),
+      ),
+    )
+
+    // Assert
+    expect(issues.map(({ path, code }) => [path, code])).toEqual([
+      ['workloadSets.1.selection.agentic-coding', 'INELIGIBLE_OPTION'],
     ])
   })
 })

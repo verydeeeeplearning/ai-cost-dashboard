@@ -1,16 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import {
   commitmentMonthsOf,
+  costBoundaryOf,
   createApiOption,
   createGpuOption,
+  createSeatOption,
   maxResponseSpeedOf,
   readinessOf,
   type ApiOptionProps,
   type GpuOptionProps,
+  type SeatOptionProps,
 } from '@/domain/entities/deployment-option'
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
-import { apiOptionProps, gpuOptionProps } from '../../../support/builders'
+import { apiOptionProps, gpuOptionProps, seatOptionProps } from '../../../support/builders'
 import { captureError } from '../../../support/capture-error'
 import { d } from '../../../support/values'
 
@@ -187,6 +190,57 @@ describe('createGpuOption', () => {
   })
 })
 
+describe('createSeatOption', () => {
+  it('유효한 좌석형 대안을 생성하고, 생성한 대안은 변경할 수 없다', () => {
+    // Act
+    const option = createSeatOption(seatOptionProps())
+
+    // Assert
+    expect(option.kind).toBe('seat')
+    expect(option.subscription).toEqual({
+      billing: 'monthly',
+      pricePerSeatPerMonth: d('25'),
+      minimumSeats: d('5'),
+    })
+    expect(Object.isFrozen(option)).toBe(true)
+    expect(Object.isFrozen(option.subscription)).toBe(true)
+  })
+
+  it('좌석 단가와 최소 좌석 수의 누락을 허용한다', () => {
+    // Act
+    const option = createSeatOption(seatOptionProps({ subscription: { billing: 'annual' } }))
+
+    // Assert
+    expect(option.subscription.pricePerSeatPerMonth).toBeUndefined()
+    expect(option.subscription.minimumSeats).toBeUndefined()
+  })
+
+  it('좌석 요금에 포함된 계산 자원을 산정 요소로 표시한다', () => {
+    expect(costBoundaryOf(createSeatOption(seatOptionProps())).compute).toBe('calculated')
+  })
+
+  it.each<[string, Partial<SeatOptionProps>]>([
+    ['billing', { subscription: { billing: 'weekly' as never } }],
+    ['pricePerSeat', { subscription: { billing: 'monthly', pricePerSeatPerMonth: d('-1') } }],
+    [
+      'recurringCosts',
+      { recurringCosts: [{ component: 'personnel', basis: 'per_gpu_month', amount: d('1') }] },
+    ],
+  ])('%s 값이 규칙에 맞지 않으면 거부한다', (field, overrides) => {
+    expectInvalidField(() => createSeatOption(seatOptionProps(overrides)), field)
+  })
+
+  it.each(['0', '1.5', '-1'])('최소 좌석 수는 1 이상의 정수여야 한다: %s', (value) => {
+    expectInvalidField(
+      () =>
+        createSeatOption(
+          seatOptionProps({ subscription: { billing: 'monthly', minimumSeats: d(value) } }),
+        ),
+      'minimumSeats',
+    )
+  })
+})
+
 describe('maxResponseSpeedOf', () => {
   it('API 대안은 기준정보의 응답 속도를, GPU 대안은 처리량 곡선의 최대 응답 속도를 반환한다', () => {
     // Arrange
@@ -218,6 +272,7 @@ describe('maxResponseSpeedOf', () => {
   it('응답 속도 근거가 없으면 값이 없다', () => {
     expect(maxResponseSpeedOf(createApiOption(apiOptionProps()))).toBeUndefined()
     expect(maxResponseSpeedOf(createGpuOption(gpuOptionProps()))).toBeUndefined()
+    expect(maxResponseSpeedOf(createSeatOption(seatOptionProps()))).toBeUndefined()
   })
 
   it('0 이하의 API 응답 속도를 거부한다', () => {
@@ -330,6 +385,43 @@ describe('readinessOf', () => {
     expectInvalidField(
       () =>
         createGpuOption(gpuOptionProps({ readiness: { commitmentMonths: { value: d('12') } } })),
+      'readiness.commitmentMonths',
+    )
+  })
+
+  it.each([
+    ['monthly', '0'],
+    ['annual', '12'],
+  ] as const)(
+    '좌석형 대안의 약정 기간은 결제 방식으로 정한다: %s 결제는 %s개월',
+    (billing, months) => {
+      // Arrange
+      const option = createSeatOption(
+        seatOptionProps({
+          subscription: {
+            billing,
+            pricePerSeatPerMonth: d('20'),
+            sourceRef: 'AI Models Competitive Research!N7',
+          },
+        }),
+      )
+
+      // Act
+      const readiness = readinessOf(option)
+
+      // Assert
+      expect(readiness.commitmentMonths).toEqual({
+        status: 'known',
+        value: d(months),
+        sourceRef: 'AI Models Competitive Research!N7',
+      })
+    },
+  )
+
+  it('좌석형 대안에 약정 기간을 따로 지정하면 결제 방식과 어긋날 수 있으므로 거부한다', () => {
+    expectInvalidField(
+      () =>
+        createSeatOption(seatOptionProps({ readiness: { commitmentMonths: { value: d('12') } } })),
       'readiness.commitmentMonths',
     )
   })

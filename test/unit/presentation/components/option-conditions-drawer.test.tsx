@@ -3,7 +3,12 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type { OptionOverviewDto } from '@/application/dtos/scenario-overview'
 import { OptionConditionsDrawer } from '@/presentation/components/option-conditions-drawer'
-import { syntheticRelease, syntheticScenario } from '../../../support/application'
+import {
+  releaseWithSeatOption,
+  SEAT_OPTION_WITHOUT_MINIMUM,
+  syntheticRelease,
+  syntheticScenario,
+} from '../../../support/application'
 import { mixFixture } from '../../../support/presentation'
 import { d } from '../../../support/values'
 
@@ -131,5 +136,55 @@ describe('OptionConditionsDrawer 최대 응답 속도', () => {
     // Assert
     expect(rowOf(dialog, '최대 응답 속도')).toHaveTextContent('미확인')
     expect(rowOf(dialog, '최대 응답 속도')).toHaveTextContent('처리량 측정값 곡선이 없다')
+  })
+})
+
+describe('OptionConditionsDrawer 좌석형 대안', () => {
+  it('결제 방식별 좌석당 월 단가, 적용한 결제 방식, 최소 좌석 수를 원본 위치와 함께 보여준다', async () => {
+    // Arrange
+    const option = await optionOf('seat-team', releaseWithSeatOption())
+
+    // Act
+    const { dialog } = renderDrawer(option)
+
+    // Assert
+    const price = rowOf(dialog, '좌석당 월 단가')
+    expect(
+      within(price)
+        .getAllByRole('listitem')
+        .map((item) => item.textContent),
+    ).toEqual(['월 결제 $30', '연 결제 $25(적용)'])
+    expect(price).toHaveTextContent('Seat!A')
+    expect(rowOf(dialog, '최소 좌석 수')).toHaveTextContent('5석')
+    expect(rowOf(dialog, '최소 좌석 수')).toHaveTextContent('Seat!MIN')
+    expect(rowOf(dialog, '약정 기간')).toHaveTextContent('12개월')
+    expect(rowOf(dialog, '약정 기간')).toHaveTextContent('연 결제 기준')
+  })
+
+  it('비용 포함 범위에 사용량 한도 초과분을 제외한다고 표시한다', async () => {
+    // Arrange
+    const option = await optionOf('seat-team', releaseWithSeatOption())
+
+    // Act
+    const { dialog } = renderDrawer(option)
+
+    // Assert
+    expect(rowOf(dialog, '비용 포함 범위')).toHaveTextContent('사용량 한도 초과분 제외')
+  })
+
+  it('최소 좌석 수가 없으면 적용하지 않는다고 표시하고, 단가가 없는 결제 방식은 미확인으로 표시한다', async () => {
+    // Arrange
+    const release = releaseWithSeatOption(syntheticRelease(), {
+      ...SEAT_OPTION_WITHOUT_MINIMUM,
+      prices: SEAT_OPTION_WITHOUT_MINIMUM.prices.filter(({ billing }) => billing === 'monthly'),
+    })
+    const option = await optionOf('seat-team', release)
+
+    // Act
+    const { dialog } = renderDrawer(option)
+
+    // Assert
+    expect(rowOf(dialog, '최소 좌석 수')).toHaveTextContent('최소 좌석 수 없음')
+    expect(rowOf(dialog, '좌석당 월 단가')).toHaveTextContent('연 결제 미확인(적용)')
   })
 })

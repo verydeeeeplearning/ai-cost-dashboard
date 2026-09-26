@@ -34,6 +34,7 @@ export const ELIGIBILITY_VIOLATION_CODES = Object.freeze({
   tierInsufficient: 'TIER_INSUFFICIENT',
   dataConstraint: 'DATA_CONSTRAINT',
   responseSpeedInsufficient: 'RESPONSE_SPEED_INSUFFICIENT',
+  usageModeUnsupported: 'USAGE_MODE_UNSUPPORTED',
 } as const)
 
 /** 근거가 없어 업무 조건의 충족 여부를 확인하지 못한 사유 코드다. 배포 방식을 차단하지 않는다. */
@@ -55,6 +56,7 @@ export const DECISION_GATE_REASON_CODES = Object.freeze({
   qualityConditionMissing: 'QUALITY_CONDITION_MISSING',
   estimatedThroughput: 'ESTIMATED_THROUGHPUT',
   responseSpeedUnconfirmed: 'RESPONSE_SPEED_UNCONFIRMED',
+  seatUsageLimit: 'SEAT_USAGE_LIMIT',
 } as const)
 
 /**

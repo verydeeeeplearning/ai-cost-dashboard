@@ -20,6 +20,8 @@ export interface DecisionGateInput {
   readonly throughputSensitiveOptions: readonly string[]
   /** 응답 속도 목표가 있지만 선택한 대안의 응답 속도를 확인하지 못한 업무의 ID다. */
   readonly responseSpeedUnconfirmed: readonly string[]
+  /** 선택한 좌석형 대안의 ID다. 좌석형 요금은 요금제의 사용량 한도를 넘는 사용량을 포함하지 않는다. */
+  readonly seatSubscriptionOptions: readonly string[]
 }
 
 /**
@@ -45,7 +47,7 @@ export interface DecisionGate {
  * 결론 표시 조건을 점검한다. 선택 값이 모두 산정되고, 비교 조건이 일치하고, 업무별 품질 조건이
  * 설정되어야 결론을 표시한다. 하나라도 충족하지 않으면 comparison_only이며, 실패한 조건을 모두 반환한다.
  * 결론 표시 조건을 충족해도 추정 처리량이 결론에 영향을 주거나, 선택한 대안의 응답 속도를 확인하지 못한
- * 업무가 있으면 conditional이다.
+ * 업무가 있거나, 좌석형 대안을 선택했으면 conditional이다.
  */
 export function evaluateDecisionGate(input: DecisionGateInput): DecisionGate {
   const blockingReasons = [
@@ -80,6 +82,7 @@ export function evaluateDecisionGate(input: DecisionGateInput): DecisionGate {
       DECISION_GATE_REASON_CODES.responseSpeedUnconfirmed,
       input.responseSpeedUnconfirmed,
     ),
+    ...reasonIfAny(DECISION_GATE_REASON_CODES.seatUsageLimit, input.seatSubscriptionOptions),
   ]
   return conditions.length > 0 ? gate('conditional', conditions) : gate('recommend', [])
 }

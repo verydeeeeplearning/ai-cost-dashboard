@@ -1,10 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { createGpuOption } from '@/domain/entities/deployment-option'
+import { createGpuOption, createSeatOption } from '@/domain/entities/deployment-option'
 import { calculateApiCost } from '@/domain/services/api-cost'
 import { compareWithBudget } from '@/domain/services/budget-comparison'
 import { calculateDemand } from '@/domain/services/demand'
 import { FORMULA_IDS } from '@/domain/services/formula-ids'
 import { sizeGpus } from '@/domain/services/gpu-sizing'
+import { calculateSeatCost } from '@/domain/services/seat-cost'
 import { calculateSelfHostCost } from '@/domain/services/self-host-cost'
 import { allocateSharedCost } from '@/domain/services/shared-infrastructure'
 import { monthlyThroughputOf } from '@/domain/services/throughput'
@@ -19,7 +20,7 @@ import type { Evidence } from '@/domain/value-objects/evidence'
 import { createResponseTarget } from '@/domain/value-objects/response-target'
 import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
 import { tokenVolume } from '@/domain/value-objects/token-volume'
-import { capacityPeriod, gpuOptionProps } from '../../../support/builders'
+import { capacityPeriod, gpuOptionProps, seatOptionProps } from '../../../support/builders'
 import { d, usd } from '../../../support/values'
 
 // 각 계산 서비스를 같은 입력으로 두 번 실행해 결정성을 확인하고, 모든 근거를 수집한다.
@@ -74,9 +75,23 @@ function runAllCalculations() {
     selfHost.periods.map((period) => ({ periodId: period.periodId, cost: period.total })),
   )
   const allocation = allocateSharedCost(calculatedCost(usd('1000')), [
-    { key: 'a', tokens: d('1') },
-    { key: 'b', tokens: d('3') },
+    { key: 'a', weight: d('1') },
+    { key: 'b', weight: d('3') },
   ])
+  const userAllocation = allocateSharedCost(
+    calculatedCost(usd('900')),
+    [
+      { key: 'a', weight: d('1000') },
+      { key: 'b', weight: d('500') },
+    ],
+    'user_share',
+  )
+  const seatCost = calculateSeatCost(
+    createSeatOption(seatOptionProps()),
+    [{ key: 'a', users: d('1500') }],
+    d('20000'),
+    d('12'),
+  )
   const perUser = calculateCostPerUser(calculatedCost(usd('1000')), d('4'))
   const monthlyPerUser = calculateMonthlyCostPerUser(calculatedCost(usd('1200')), [
     { users: d('10'), months: d('12') },
@@ -126,6 +141,8 @@ function runAllCalculations() {
     ]),
     ...tco.map((period) => period.evidence),
     allocation.evidence,
+    userAllocation.evidence,
+    seatCost.calculation.evidence,
     perUser.evidence,
     monthlyPerUser.evidence,
     perRequest.evidence,
@@ -143,6 +160,8 @@ function runAllCalculations() {
       purchase,
       tco,
       allocation,
+      userAllocation,
+      seatCost,
       perUser,
       monthlyPerUser,
       perRequest,

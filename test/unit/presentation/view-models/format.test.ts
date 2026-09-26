@@ -78,6 +78,10 @@ describe('상태와 사유 표기', () => {
       '단가 없음: GPU 단가',
     ],
     [
+      { status: 'unknown', reasonCode: 'MISSING_PRICE', missingFields: ['pricePerSeat'] },
+      '단가 없음: 좌석당 월 단가',
+    ],
+    [
       {
         status: 'unknown',
         reasonCode: 'INCOMPLETE_COMPONENTS',
@@ -103,6 +107,10 @@ describe('상태와 사유 표기', () => {
     [
       { code: 'RESPONSE_SPEED_INSUFFICIENT', required: '50', offered: '42.857142857143' },
       '응답 속도 부족(최대 42.9 토큰/초)',
+    ],
+    [
+      { code: 'USAGE_MODE_UNSUPPORTED', required: 'automated', offered: 'interactive' },
+      '자동 실행 업무에 적용 불가',
     ],
   ])('조건 불충족 사유를 설명한다: %#', (violation, expected) => {
     expect(violationText(violation)).toBe(expected)

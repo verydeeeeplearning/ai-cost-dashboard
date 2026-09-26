@@ -114,6 +114,24 @@ export function commitmentMonthsOf(condition: RentalPricingCondition): Decimal {
   return Decimal.fromInteger(COMMITMENT_MONTHS[condition])
 }
 
+/** 좌석형 구독의 결제 방식이다. monthly는 월 결제, annual은 연 결제다. */
+export const SEAT_BILLINGS = Object.freeze(['monthly', 'annual'] as const)
+export type SeatBilling = (typeof SEAT_BILLINGS)[number]
+
+/** 결제 방식별 약정 기간(개월)이다. 연 결제는 12개월을 약정하고, 월 결제는 약정이 없다. */
+const SEAT_COMMITMENT_MONTHS: Readonly<Record<SeatBilling, number>> = Object.freeze({
+  monthly: 0,
+  annual: 12,
+})
+
+/** 연 결제 단가를 적용하는 최소 약정 기간(개월)이다. */
+const ANNUAL_BILLING_MIN_MONTHS = 12
+
+/** 좌석형 구독에 적용하는 결제 방식이다. 단가 조건이 1년 이상 약정이면 연 결제, 그 밖에는 월 결제다. */
+export function seatBillingOf(condition: RentalPricingCondition): SeatBilling {
+  return COMMITMENT_MONTHS[condition] >= ANNUAL_BILLING_MIN_MONTHS ? 'annual' : 'monthly'
+}
+
 /** 운영 준비 조건의 항목이다. 필요 인력(FTE), 도입 기간(주), 약정 기간(개월)이다. */
 export const READINESS_FIELDS = Object.freeze([
   'staffFte',
@@ -192,9 +210,29 @@ export interface GpuDeploymentOption extends DeploymentOptionBase {
   readonly acquisition: GpuRental | GpuPurchase
 }
 
-export type DeploymentOption = ApiDeploymentOption | GpuDeploymentOption
+/** 좌석형 구독 조건이다. 단가는 결제 방식의 좌석당 월 단가다. */
+export interface SeatSubscription {
+  readonly billing: SeatBilling
+  /** 좌석당 월 단가다. 확인하지 못했으면 비워 두고, 좌석 비용을 미산정으로 처리한다. */
+  readonly pricePerSeatPerMonth?: Decimal
+  /** 최소 좌석 수다. 없으면 최소 좌석 수를 적용하지 않는다. */
+  readonly minimumSeats?: Decimal
+  readonly sourceRef?: string
+}
+
+/**
+ * 좌석형 구독 대안이다. 사용자 수에 따라 비용이 정해지며, 요금제의 사용량 한도를 넘는 사용량은 비용에 포함하지
+ * 않는다.
+ */
+export interface SeatDeploymentOption extends DeploymentOptionBase {
+  readonly kind: 'seat'
+  readonly subscription: SeatSubscription
+}
+
+export type DeploymentOption = ApiDeploymentOption | GpuDeploymentOption | SeatDeploymentOption
 export type ApiOptionProps = Omit<ApiDeploymentOption, 'kind'>
 export type GpuOptionProps = Omit<GpuDeploymentOption, 'kind'>
+export type SeatOptionProps = Omit<SeatDeploymentOption, 'kind'>
 
 export function createApiOption(props: ApiOptionProps): ApiDeploymentOption {
   const base = validateBase(props, { allowsGpuBasis: false })
@@ -239,6 +277,34 @@ export function createGpuOption(props: GpuOptionProps): GpuDeploymentOption {
   return Object.freeze(option)
 }
 
+export function createSeatOption(props: SeatOptionProps): SeatDeploymentOption {
+  const base = validateBase(props, { allowsGpuBasis: false })
+  validateSeatSubscription(props.subscription)
+  if (props.readiness?.commitmentMonths !== undefined) {
+    throw new InvalidInputError(
+      'readiness.commitmentMonths',
+      '좌석형 대안의 약정 기간은 결제 방식으로 정한다.',
+    )
+  }
+  const option: SeatDeploymentOption = {
+    ...props,
+    ...base,
+    kind: 'seat',
+    subscription: Object.freeze({ ...props.subscription }),
+  }
+  return Object.freeze(option)
+}
+
+function validateSeatSubscription(subscription: SeatSubscription): void {
+  requireOneOf(subscription.billing, SEAT_BILLINGS, 'billing')
+  if (subscription.pricePerSeatPerMonth !== undefined) {
+    requireNonNegative(subscription.pricePerSeatPerMonth, 'pricePerSeat')
+  }
+  if (subscription.minimumSeats !== undefined) {
+    requirePositiveInteger(subscription.minimumSeats, 'minimumSeats')
+  }
+}
+
 function freezeThroughput(throughput: GpuThroughput): GpuThroughput {
   const { curve } = throughput
   return Object.freeze({
@@ -249,37 +315,51 @@ function freezeThroughput(throughput: GpuThroughput): GpuThroughput {
 
 /**
  * 대안이 제공할 수 있는 최대 응답 속도(사용자당 초당 토큰)다. API 대안은 기준정보의 응답 속도이고,
- * GPU 대안은 처리량 곡선에서 가장 빠른 측정점의 응답 속도다. 근거가 없으면 값이 없다.
+ * GPU 대안은 처리량 곡선에서 가장 빠른 측정점의 응답 속도다. 좌석형 대안과 근거가 없는 대안은 값이 없다.
  */
 export function maxResponseSpeedOf(option: DeploymentOption): Decimal | undefined {
-  if (option.kind === 'api') {
-    return option.responseSpeed?.interactivity
+  switch (option.kind) {
+    case 'api':
+      return option.responseSpeed?.interactivity
+    case 'gpu': {
+      const curve = option.capacity.throughput?.curve
+      return curve === undefined ? undefined : maxInteractivityOf(curve)
+    }
+    case 'seat':
+      return undefined
   }
-  const curve = option.capacity.throughput?.curve
-  return curve === undefined ? undefined : maxInteractivityOf(curve)
 }
 
 /**
- * 운영 준비 조건의 항목별 상태다. GPU 임대 대안의 약정 기간은 단가 조건으로 정하고 단가의 원본 위치를 기록한다.
- * 값이 없는 항목은 미확인이다.
+ * 운영 준비 조건의 항목별 상태다. GPU 임대 대안의 약정 기간은 단가 조건으로, 좌석형 대안의 약정 기간은 결제
+ * 방식으로 정하고 단가의 원본 위치를 기록한다. 값이 없는 항목은 미확인이다.
  */
 export function readinessOf(
   option: DeploymentOption,
 ): Readonly<Record<ReadinessField, ReadinessStatus>> {
   const readiness = option.readiness ?? {}
-  const { acquisition } = option.kind === 'gpu' ? option : { acquisition: undefined }
-  const commitment: ReadinessValue | undefined =
-    acquisition?.kind === 'rental'
-      ? {
-          value: commitmentMonthsOf(acquisition.pricingCondition),
-          ...(acquisition.sourceRef === undefined ? {} : { sourceRef: acquisition.sourceRef }),
-        }
-      : readiness.commitmentMonths
   return Object.freeze({
     staffFte: statusOf(readiness.staffFte),
     leadTimeWeeks: statusOf(readiness.leadTimeWeeks),
-    commitmentMonths: statusOf(commitment),
+    commitmentMonths: statusOf(pricedCommitmentOf(option) ?? readiness.commitmentMonths),
   })
+}
+
+/** 단가 조건이나 결제 방식으로 정하는 약정 기간이다. 해당하지 않는 대안은 값이 없다. */
+function pricedCommitmentOf(option: DeploymentOption): ReadinessValue | undefined {
+  const priced = (value: Decimal, sourceRef: string | undefined): ReadinessValue => ({
+    value,
+    ...(sourceRef === undefined ? {} : { sourceRef }),
+  })
+  if (option.kind === 'seat') {
+    const { billing, sourceRef } = option.subscription
+    return priced(Decimal.fromInteger(SEAT_COMMITMENT_MONTHS[billing]), sourceRef)
+  }
+  if (option.kind === 'gpu' && option.acquisition.kind === 'rental') {
+    const { pricingCondition, sourceRef } = option.acquisition
+    return priced(commitmentMonthsOf(pricingCondition), sourceRef)
+  }
+  return undefined
 }
 
 function statusOf(value: ReadinessValue | undefined): ReadinessStatus {
@@ -294,7 +374,7 @@ function statusOf(value: ReadinessValue | undefined): ReadinessStatus {
 }
 
 /**
- * 배포 방식의 비용 포함 범위다. compute(토큰 비용 또는 GPU 비용)와 반복 비용 요소는 산정 요소이고,
+ * 배포 방식의 비용 포함 범위다. compute(토큰 비용, GPU 비용 또는 좌석 비용)와 반복 비용 요소는 산정 요소이고,
  * 가격 포함 요소는 bundled이며, 나머지 요소는 범위 밖이다.
  */
 export function costBoundaryOf(option: DeploymentOption): CostBoundary {

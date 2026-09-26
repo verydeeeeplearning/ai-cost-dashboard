@@ -9,8 +9,8 @@ import {
 } from '@/domain/value-objects/cost-value'
 import { d, usd } from '../../../support/values'
 
-const weights = (...tokens: string[]) =>
-  tokens.map((value, index) => ({ key: `workload-${index + 1}`, tokens: d(value) }))
+const weights = (...values: string[]) =>
+  values.map((value, index) => ({ key: `workload-${index + 1}`, weight: d(value) }))
 
 describe('allocateSharedCost', () => {
   it('공유 클러스터 1,000을 업무 4개가 사용해도 전체 비용은 1,000이며, 배분 합계도 1,000이다', () => {
@@ -120,5 +120,30 @@ describe('allocateSharedCost', () => {
       ['tokens:workload-1', '1'],
       ['tokens:workload-2', '3'],
     ])
+    expect(allocation.allocations.map((item) => item.weight.toString())).toEqual(['1', '3'])
+  })
+
+  it('사용자 수 비중으로 배분하면 근거에 업무별 사용자 수와 배분 기준을 기록한다', () => {
+    // Act
+    const allocation = allocateSharedCost(
+      calculatedCost(usd('900')),
+      weights('1000', '500'),
+      'user_share',
+    )
+
+    // Assert
+    expect(allocation.allocations.map((item) => item.cost)).toEqual([
+      calculatedCost(usd('600')),
+      calculatedCost(usd('300')),
+    ])
+    expect(allocation.evidence).toEqual({
+      formulaId: 'shared.user_share_allocation',
+      inputs: [
+        { name: 'total', value: '900', unit: 'USD' },
+        { name: 'users:workload-1', value: '1000', unit: 'persons' },
+        { name: 'users:workload-2', value: '500', unit: 'persons' },
+      ],
+      assumptions: [{ code: 'ALLOCATION_BASIS', value: 'user_share' }],
+    })
   })
 })

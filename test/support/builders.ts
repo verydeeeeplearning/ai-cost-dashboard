@@ -1,4 +1,8 @@
-import type { ApiOptionProps, GpuOptionProps } from '@/domain/entities/deployment-option'
+import type {
+  ApiOptionProps,
+  GpuOptionProps,
+  SeatOptionProps,
+} from '@/domain/entities/deployment-option'
 import type { Workload } from '@/domain/entities/workload'
 import type { CapacityPeriod } from '@/domain/services/self-host-cost'
 import { d } from './values'
@@ -9,6 +13,7 @@ export function workloadProps(overrides: Partial<Workload> = {}): Workload {
     name: 'Productivity & Operations',
     requiredTier: 'basic',
     dataRequirement: 'any',
+    usageMode: 'interactive',
     demandProfile: {
       requestsPerUserPerDay: d('10'),
       inputTokensPerRequest: d('800'),
@@ -55,6 +60,21 @@ export function gpuOptionProps(overrides: Partial<GpuOptionProps> = {}): GpuOpti
       pricePerGpu: d('10'),
       billingUnit: 'gpu_month',
     },
+    recurringCosts: [],
+    bundledComponents: [],
+    ...overrides,
+  }
+}
+
+/** 기본값: 좌석당 월 $25(월 결제), 최소 5석, Flagship 등급. */
+export function seatOptionProps(overrides: Partial<SeatOptionProps> = {}): SeatOptionProps {
+  return {
+    id: 'claude-team-standard',
+    name: 'Claude Team Standard',
+    qualityTier: 'flagship',
+    dataEnvironment: 'provider_managed',
+    currency: 'USD',
+    subscription: { billing: 'monthly', pricePerSeatPerMonth: d('25'), minimumSeats: d('5') },
     recurringCosts: [],
     bundledComponents: [],
     ...overrides,

@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { Fragment, useId, useState } from 'react'
 import type { CostValueDto } from '@/application/dtos/common'
 import type { ComparabilityDto, MixCellDto } from '@/application/dtos/mix-view'
 import type { OptionOverviewDto, WorkloadOverviewDto } from '@/application/dtos/scenario-overview'
@@ -9,6 +9,7 @@ import {
   COPY,
   DATA_REQUIREMENT_LABELS,
   PRICING_CONDITION_LABELS,
+  SEAT_BILLING_LABELS,
 } from '@/presentation/copy'
 import {
   costStatusLabel,
@@ -99,7 +100,16 @@ export function MixMatrix(props: MixMatrixProps) {
                   <span className={styles.optionName} data-option-name>
                     {option.name}
                   </span>
-                  <span className={styles.optionMeta}>{optionMetaText(option)}</span>
+                  <span className={styles.optionMeta}>
+                    {optionMetaParts(option).map((part, index) => (
+                      <Fragment key={part}>
+                        {index === 0 ? null : ' · '}
+                        <span className={styles.metaPart} data-meta-part>
+                          {part}
+                        </span>
+                      </Fragment>
+                    ))}
+                  </span>
                   <button
                     type="button"
                     className={styles.conditions}
@@ -123,6 +133,11 @@ export function MixMatrix(props: MixMatrixProps) {
                       {DATA_REQUIREMENT_LABELS[workload.dataRequirement] ??
                         workload.dataRequirement}
                     </span>
+                    {workload.usageMode.value === 'automated' ? (
+                      <span className={styles.chip} title={workload.usageMode.note}>
+                        {COPY.matrix.automated}
+                      </span>
+                    ) : null}
                   </span>
                 </th>
                 {columns.visible.map((option) => {
@@ -204,12 +219,16 @@ function MatrixCell({
     )
   }
   const delta = cell.deltaIfSelected
-  const unconfirmed = cell.unconfirmed.map(unconfirmedText)
+  const warnings = [
+    ...cell.unconfirmed.map(unconfirmedText),
+    ...(option.kind === 'seat' ? [COPY.matrix.seatUsageLimit] : []),
+  ]
   const spoken = [
     costText(cell.cumulative),
-    ...unconfirmed,
+    ...warnings,
     ...(cell.baseline ? [COPY.matrix.baseline] : []),
   ]
+  const allocationHint = allocationHintOf(option)
   const model = modelSummary(option.model)
   return (
     <div className={styles.cellGroup}>
@@ -237,7 +256,7 @@ function MatrixCell({
             )}
           </span>
         )}
-        {unconfirmed.map((text) => (
+        {warnings.map((text) => (
           <span key={text} className={styles.warning}>
             <span aria-hidden="true">▲ </span>
             {text}
@@ -250,8 +269,8 @@ function MatrixCell({
             <span>{COPY.matrix.deltaIfSelected(formatDelta(delta.value))}</span>
           ) : null}
           {cell.baseline ? <span className={styles.tag}>{COPY.matrix.baseline}</span> : null}
-          {option.kind === 'gpu' && cell.cumulative.status === 'calculated' ? (
-            <span className={styles.allocation} title={COPY.matrix.sharedAllocationHint}>
+          {allocationHint !== undefined && cell.cumulative.status === 'calculated' ? (
+            <span className={styles.allocation} title={allocationHint}>
               {COPY.matrix.sharedAllocation}
             </span>
           ) : null}
@@ -291,17 +310,38 @@ function costText(cost: CostValueDto): string {
     : `${costStatusLabel(cost.status)}(${reasonText(cost)})`
 }
 
-/** 열 제목 아래에 표시하는 대안 유형이다. GPU 대안은 적용한 단가 조건을 함께 표시한다. */
-function optionMetaText(option: OptionOverviewDto): string {
+/** 대안 비용을 업무별로 배분한 값의 설명이다. 업무별로 직접 산정하는 API 대안은 배분하지 않는다. */
+function allocationHintOf(option: OptionOverviewDto): string | undefined {
+  switch (option.kind) {
+    case 'gpu':
+      return COPY.matrix.sharedAllocationHint
+    case 'seat':
+      return COPY.matrix.seatAllocationHint
+    case 'api':
+      return undefined
+  }
+}
+
+/**
+ * 열 제목 아래에 표시하는 대안 유형이다. GPU 대안은 적용한 단가 조건을, 좌석형 대안은 적용한 결제 방식을 함께
+ * 표시한다. 화면은 항목마다 줄바꿈하지 않으므로 좁은 열에서는 항목 사이에서만 줄을 바꾼다.
+ */
+function optionMetaParts(option: OptionOverviewDto): string[] {
   if (option.kind === 'api') {
-    return COPY.matrix.optionKind.api
+    return [COPY.matrix.optionKind.api]
+  }
+  if (option.kind === 'seat') {
+    const billing = option.subscription?.billing
+    return billing === undefined
+      ? [COPY.matrix.optionKind.seat]
+      : [COPY.matrix.optionKind.seat, SEAT_BILLING_LABELS[billing] ?? billing]
   }
   const condition = option.pricingCondition
   const pricing =
     condition === undefined || condition === 'purchase'
       ? COPY.matrix.purchase
       : (PRICING_CONDITION_LABELS[condition] ?? condition)
-  return `${COPY.matrix.optionKind.gpu} · ${pricing}`
+  return [COPY.matrix.optionKind.gpu, pricing]
 }
 
 function requirementLabel(workload: WorkloadOverviewDto): string {

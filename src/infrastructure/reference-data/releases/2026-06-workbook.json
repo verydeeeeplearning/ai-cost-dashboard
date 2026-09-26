@@ -63,6 +63,10 @@
             "value": "any",
             "note": "워크북에 데이터 처리 조건이 없다"
           },
+          "usageMode": {
+            "value": "interactive",
+            "note": "이메일, 문서, 뉴스레터 작성은 사람이 채팅 화면에서 직접 요청한다. 사내 헬프데스크 지원이 포함되지만 업무 대부분이 사람의 직접 사용이므로 사람 사용으로 분류했다."
+          },
           "demandProfile": {
             "requestsPerUserPerDay": {
               "value": "10",
@@ -112,6 +116,10 @@
           "dataRequirement": {
             "value": "any",
             "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "usageMode": {
+            "value": "interactive",
+            "note": "데이터 요약과 표 분석은 사람이 직접 요청한다. 문서 추출·스캔을 일괄 처리하는 경우는 자동 실행에 가깝지만 업무 대부분이 사람의 직접 사용이므로 사람 사용으로 분류했다."
           },
           "demandProfile": {
             "requestsPerUserPerDay": {
@@ -163,6 +171,10 @@
             "value": "any",
             "note": "워크북에 데이터 처리 조건이 없다"
           },
+          "usageMode": {
+            "value": "interactive",
+            "note": "보고서 작성, 시장 조사, 브레인스토밍은 사람이 채팅 화면에서 직접 수행한다."
+          },
           "demandProfile": {
             "requestsPerUserPerDay": {
               "value": "4",
@@ -212,6 +224,10 @@
           "dataRequirement": {
             "value": "any",
             "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "usageMode": {
+            "value": "automated",
+            "note": "자율 워크플로와 다단계 에이전트 실행은 시스템이 API로 반복 실행하므로 자동 실행으로 분류했다."
           },
           "demandProfile": {
             "requestsPerUserPerDay": {
@@ -299,6 +315,10 @@
             "value": "any",
             "note": "워크북에 데이터 처리 조건이 없다"
           },
+          "usageMode": {
+            "value": "interactive",
+            "note": "뉴스레터 초안은 사람이 채팅 화면에서 직접 요청한다."
+          },
           "demandProfile": {
             "requestsPerUserPerDay": {
               "value": "5",
@@ -341,6 +361,10 @@
           "dataRequirement": {
             "value": "any",
             "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "usageMode": {
+            "value": "automated",
+            "note": "사내 문의 응답은 헬프데스크 서비스가 직원의 문의를 받아 API로 응답하므로 자동 실행으로 분류했다."
           },
           "demandProfile": {
             "requestsPerUserPerDay": {
@@ -385,6 +409,10 @@
             "value": "any",
             "note": "워크북에 데이터 처리 조건이 없다"
           },
+          "usageMode": {
+            "value": "interactive",
+            "note": "이메일 초안은 사람이 채팅 화면에서 직접 요청한다."
+          },
           "demandProfile": {
             "requestsPerUserPerDay": {
               "value": "10",
@@ -427,6 +455,10 @@
           "dataRequirement": {
             "value": "any",
             "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "usageMode": {
+            "value": "interactive",
+            "note": "소셜 미디어 게시물은 사람이 채팅 화면에서 직접 요청한다."
           },
           "demandProfile": {
             "requestsPerUserPerDay": {
@@ -471,6 +503,10 @@
             "value": "any",
             "note": "워크북에 데이터 처리 조건이 없다"
           },
+          "usageMode": {
+            "value": "interactive",
+            "note": "표 데이터 요약은 사람이 채팅 화면에서 직접 요청한다."
+          },
           "demandProfile": {
             "requestsPerUserPerDay": {
               "value": "5",
@@ -513,6 +549,10 @@
           "dataRequirement": {
             "value": "any",
             "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "usageMode": {
+            "value": "interactive",
+            "note": "화면 캡처 분석은 사람이 이미지를 올려 직접 요청한다."
           },
           "demandProfile": {
             "requestsPerUserPerDay": {
@@ -557,6 +597,10 @@
             "value": "any",
             "note": "워크북에 데이터 처리 조건이 없다"
           },
+          "usageMode": {
+            "value": "interactive",
+            "note": "코드베이스 질의응답은 개발자가 직접 질의한다."
+          },
           "demandProfile": {
             "requestsPerUserPerDay": {
               "value": "7",
@@ -599,6 +643,10 @@
           "dataRequirement": {
             "value": "any",
             "note": "워크북에 데이터 처리 조건이 없다"
+          },
+          "usageMode": {
+            "value": "automated",
+            "note": "에이전트가 코드 작성, 수정, 테스트를 반복 실행하므로 자동 실행으로 분류했다."
           },
           "demandProfile": {
             "requestsPerUserPerDay": {
@@ -1017,6 +1065,143 @@
           "note": "워크북은 3년 TCO로 비교하지만 최소 사용 기간 자료는 없다"
         }
       }
+    },
+    {
+      "kind": "seat",
+      "id": "claude-team-standard",
+      "name": "Claude Team Standard",
+      "model": "Claude Opus 4.8",
+      "qualityTier": "flagship",
+      "dataEnvironment": "provider_managed",
+      "minimumSeats": {
+        "value": "5",
+        "sourceRef": "AI Models Competitive Research!N7",
+        "note": "워크북 표기 'Min. 5 seats'"
+      },
+      "prices": [
+        {
+          "billing": "monthly",
+          "pricePerSeatPerMonth": "25",
+          "sourceRef": "AI Models Competitive Research!N7",
+          "note": "워크북 표기 'Team Standard, $25/seat/mo'"
+        },
+        {
+          "billing": "annual",
+          "pricePerSeatPerMonth": "20",
+          "sourceRef": "AI Models Competitive Research!N7",
+          "note": "워크북 표기 '($20 annual)'. 연 결제의 좌석당 월 단가로 해석했다"
+        }
+      ],
+      "recurringCosts": [],
+      "bundledComponents": ["facility", "maintenance"],
+      "readiness": {
+        "staffFte": {
+          "note": "워크북에 운영 인력 자료가 없다. 좌석형 구독은 공급업체가 모델을 운영한다"
+        },
+        "leadTimeWeeks": {
+          "note": "워크북에 도입 기간 자료가 없다"
+        }
+      }
+    },
+    {
+      "kind": "seat",
+      "id": "claude-team-premium",
+      "name": "Claude Team Premium",
+      "model": "Claude Opus 4.8",
+      "qualityTier": "flagship",
+      "dataEnvironment": "provider_managed",
+      "minimumSeats": {
+        "value": "5",
+        "sourceRef": "AI Models Competitive Research!N7",
+        "note": "워크북 표기 'Min. 5 seats'"
+      },
+      "prices": [
+        {
+          "billing": "monthly",
+          "pricePerSeatPerMonth": "125",
+          "sourceRef": "AI Models Competitive Research!N7",
+          "note": "워크북 표기 'Team Premium, $125/seat/mo'. Claude Code를 포함한다"
+        },
+        {
+          "billing": "annual",
+          "pricePerSeatPerMonth": "100",
+          "sourceRef": "AI Models Competitive Research!N7",
+          "note": "워크북 표기 '($100 annual)'. 연 결제의 좌석당 월 단가로 해석했다"
+        }
+      ],
+      "recurringCosts": [],
+      "bundledComponents": ["facility", "maintenance"],
+      "readiness": {
+        "staffFte": {
+          "note": "워크북에 운영 인력 자료가 없다. 좌석형 구독은 공급업체가 모델을 운영한다"
+        },
+        "leadTimeWeeks": {
+          "note": "워크북에 도입 기간 자료가 없다"
+        }
+      }
+    },
+    {
+      "kind": "seat",
+      "id": "chatgpt-business",
+      "name": "ChatGPT Business",
+      "model": "GPT-5.5",
+      "qualityTier": "flagship",
+      "dataEnvironment": "provider_managed",
+      "minimumSeats": {
+        "value": "2",
+        "sourceRef": "AI Models Competitive Research!N9",
+        "note": "워크북 표기 'requires a 2-seat minimum'"
+      },
+      "prices": [
+        {
+          "billing": "monthly",
+          "pricePerSeatPerMonth": "25",
+          "sourceRef": "AI Models Competitive Research!N9",
+          "note": "워크북 표기 'Business at $20–$25 per seat'. 월 결제 단가는 범위의 상한으로 기록했다"
+        },
+        {
+          "billing": "annual",
+          "pricePerSeatPerMonth": "20",
+          "sourceRef": "AI Models Competitive Research!N9",
+          "note": "워크북 표기 'starts at $20/seat on annual billing'"
+        }
+      ],
+      "recurringCosts": [],
+      "bundledComponents": ["facility", "maintenance"],
+      "readiness": {
+        "staffFte": {
+          "note": "워크북에 운영 인력 자료가 없다. 좌석형 구독은 공급업체가 모델을 운영한다"
+        },
+        "leadTimeWeeks": {
+          "note": "워크북에 도입 기간 자료가 없다"
+        }
+      }
+    },
+    {
+      "kind": "seat",
+      "id": "grok-business",
+      "name": "Grok Business",
+      "model": "Grok 4.3",
+      "qualityTier": "flagship",
+      "dataEnvironment": "provider_managed",
+      "prices": [
+        {
+          "billing": "monthly",
+          "pricePerSeatPerMonth": "30",
+          "sourceRef": "AI Models Competitive Research!N12",
+          "note": "워크북 표기 'B business Plan – $30/seat per month'. 워크북에 연 결제 단가와 최소 좌석 수가 없다"
+        }
+      ],
+      "recurringCosts": [],
+      "bundledComponents": ["facility", "maintenance"],
+      "readiness": {
+        "staffFte": {
+          "note": "워크북에 운영 인력 자료가 없다. 좌석형 구독은 공급업체가 모델을 운영한다"
+        },
+        "leadTimeWeeks": {
+          "note": "워크북에 도입 기간 자료가 없다"
+        }
+      }
     }
   ],
   "defaults": {
@@ -1188,6 +1373,16 @@
       "title": "업무 단위 견적은 배수를 반영하지 않는다",
       "detail": "워크북 Cost Analysis 시트의 연간 비용은 사용량 변동과 증가 여유 배수를 반영하지 않는다. 업무 단위 견적의 배수는 1이며, 조합 화면의 계산 조건에서 바꿀 수 있다.",
       "refs": ["Cost Analysis!B18"]
+    },
+    {
+      "id": "seat-subscription-scope",
+      "title": "좌석형 구독 단가는 서술형 요금제 설명에서 옮겼다",
+      "detail": "AI Models Competitive Research 시트 N열의 요금제 설명에서 좌석당 월 단가와 최소 좌석 수를 옮겼다. ChatGPT Business의 월 결제 단가는 '$20–$25 per seat' 범위의 상한이고, Grok Business는 연 결제 단가와 최소 좌석 수가 없다. 좌석형 요금은 요금제의 사용량 한도 안에서만 사용할 수 있으므로, 한도를 넘는 사용량의 추가 비용은 산정하지 않는다. 또한 워크북에는 업무의 사용 방식 구분이 없으므로 업무 설명으로 사람 사용과 자동 실행을 분류했고, 좌석형 대안은 사람 사용 업무에만 적용한다.",
+      "refs": [
+        "AI Models Competitive Research!N7",
+        "AI Models Competitive Research!N9",
+        "AI Models Competitive Research!N12"
+      ]
     }
   ]
 }

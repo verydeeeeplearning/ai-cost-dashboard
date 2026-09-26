@@ -16,6 +16,14 @@ export const DATA_REQUIREMENTS = Object.freeze(['any', 'self_managed_only'] as c
 
 export type DataRequirement = (typeof DATA_REQUIREMENTS)[number]
 
+/**
+ * 업무의 사용 방식이다. interactive는 사람이 채팅 화면에서 직접 사용하는 업무이고, automated는 시스템이 API로
+ * 실행하는 업무다. 좌석형 구독은 사람이 직접 사용하는 업무에만 적용한다.
+ */
+export const USAGE_MODES = Object.freeze(['interactive', 'automated'] as const)
+
+export type UsageMode = (typeof USAGE_MODES)[number]
+
 /** 사용자 1명 기준의 업무 사용량 가정이다. */
 export interface WorkloadDemandProfile {
   readonly requestsPerUserPerDay: Decimal
@@ -41,6 +49,7 @@ export interface Workload {
   readonly name: string
   readonly requiredTier: QualityTier
   readonly dataRequirement: DataRequirement
+  readonly usageMode: UsageMode
   readonly demandProfile: WorkloadDemandProfile
   /** 응답 속도 목표다. 없으면 응답 속도 조건을 확인하지 않는다. */
   readonly responseTarget?: ResponseTarget
@@ -51,6 +60,7 @@ export function createWorkload(props: Workload): Workload {
   requireText(props.name, 'name')
   const requiredTier = parseQualityTier(props.requiredTier)
   requireOneOf(props.dataRequirement, DATA_REQUIREMENTS, 'dataRequirement')
+  requireOneOf(props.usageMode, USAGE_MODES, 'usageMode')
   validateDemandProfile(props.demandProfile)
   const { responseTarget } = props
   const workload: Workload = {

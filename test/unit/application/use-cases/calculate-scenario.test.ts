@@ -7,6 +7,7 @@ import {
   FakeReferenceDataRepository,
   measuredCurve,
   releaseWithPurchaseOption,
+  releaseWithSeatOption,
   RESPONSE_TARGET_50,
   SYNTHETIC_SET,
   syntheticRelease,
@@ -153,6 +154,52 @@ describe('CalculateScenario', () => {
       facility: 'bundled',
       maintenance: 'bundled',
     })
+  })
+
+  it('좌석형 대안은 적용한 결제 방식, 결제 방식별 좌석 단가, 최소 좌석 수를 반환한다', async () => {
+    // Act
+    const { options } = await overviewWith(releaseWithSeatOption())
+
+    // Assert
+    const seat = options.find(({ optionId }) => optionId === 'seat-team')
+    expect(seat).toMatchObject({
+      kind: 'seat',
+      priced: true,
+      subscription: {
+        billing: 'annual',
+        prices: [
+          {
+            billing: 'monthly',
+            pricePerSeatPerMonth: { amount: '30', currency: 'USD' },
+            sourceRef: 'Seat!M',
+          },
+          {
+            billing: 'annual',
+            pricePerSeatPerMonth: { amount: '25', currency: 'USD' },
+            sourceRef: 'Seat!A',
+          },
+        ],
+        minimumSeats: { value: '5', sourceRef: 'Seat!MIN' },
+      },
+    })
+    expect(seat?.readiness.commitmentMonths).toEqual({
+      status: 'known',
+      value: '12',
+      sourceRef: 'Seat!A',
+    })
+    expect(seat?.responseSpeed).toEqual({ status: 'unknown' })
+  })
+
+  it('업무마다 사용 방식과 분류 사유를 반환한다', async () => {
+    // Act
+    const { workloads } = await overviewOf()
+
+    // Assert
+    expect(workloads.map(({ workloadId, usageMode }) => [workloadId, usageMode])).toEqual([
+      ['chat', { value: 'interactive', note: 'chat 사용 방식' }],
+      ['analysis', { value: 'interactive', note: 'analysis 사용 방식' }],
+      ['agent', { value: 'automated', note: 'agent 사용 방식' }],
+    ])
   })
 
   it('대안별 운영 준비 조건을 값, 원본 위치, 미확인 사유와 함께 반환한다', async () => {

@@ -2,6 +2,7 @@ import type {
   CalculationRecordDto,
   EvidenceDto,
   KnownIssueDto,
+  MoneyDto,
   PeriodDto,
 } from '@/application/dtos/common'
 import type {
@@ -50,6 +51,34 @@ export interface ResponseTargetDto {
 /** 사용자 수 산정 기준이다. participation은 직원 수 × 참여율, users는 업무별 사용자 수다. */
 export type UserBasisDto = 'participation' | 'users'
 
+/** 업무의 사용 방식이다. interactive는 사람이 직접 사용하는 업무, automated는 시스템이 실행하는 업무다. */
+export type UsageModeDto = 'interactive' | 'automated'
+
+/** 좌석형 구독의 결제 방식이다. */
+export type SeatBillingDto = 'monthly' | 'annual'
+
+/** 기준정보 값과 그 설명이다. */
+export interface SourcedTextDto<T extends string> {
+  readonly value: T
+  readonly sourceRef?: string
+  readonly note?: string
+}
+
+/** 좌석형 구독 조건이다. */
+export interface SeatSubscriptionDto {
+  /** 단가 조건으로 정한 결제 방식이다. 1년 이상 약정이면 연 결제, 그 밖에는 월 결제다. */
+  readonly billing: SeatBillingDto
+  /** 결제 방식별 좌석당 월 단가다. 기준정보에 단가가 없는 결제 방식은 목록에 없다. */
+  readonly prices: readonly {
+    readonly billing: SeatBillingDto
+    readonly pricePerSeatPerMonth: MoneyDto
+    readonly sourceRef?: string
+    readonly note?: string
+  }[]
+  /** 최소 좌석 수다. 없으면 최소 좌석 수를 적용하지 않는다. */
+  readonly minimumSeats?: SourcedTextDto<string>
+}
+
 /** 업무 묶음(견적 방식)의 이름과 설명이다. */
 export interface WorkloadSetDto {
   readonly id: string
@@ -66,6 +95,8 @@ export interface WorkloadOverviewDto {
   readonly requiredTier: QualityTier | null
   readonly defaultRequiredTier: QualityTier
   readonly dataRequirement: DataRequirement
+  /** 사용 방식과 분류 사유다. 좌석형 대안은 사람이 직접 사용하는 업무에만 적용한다. */
+  readonly usageMode: SourcedTextDto<UsageModeDto>
   /** 1인당 요청 수, 요청당 토큰, 배수, 월 근무일 가정이다. */
   readonly demandProfile: Readonly<Record<DemandProfileField, DemandAssumptionDto>>
   /** 응답 속도 목표다. 없으면 응답 속도 조건을 확인하지 않는다. */
@@ -90,7 +121,7 @@ export interface OptionOverviewDto {
   readonly optionId: string
   readonly name: string
   readonly model: string
-  readonly kind: 'api' | 'gpu'
+  readonly kind: 'api' | 'gpu' | 'seat'
   readonly channel?: 'closed' | 'open'
   readonly hosting?: 'hyperscaler' | 'neocloud' | 'on_premise'
   readonly hardware?: string
@@ -98,6 +129,8 @@ export interface OptionOverviewDto {
   readonly dataEnvironment: 'provider_managed' | 'self_managed'
   /** GPU 대안의 단가 조건이다. 구매 대안은 purchase다. */
   readonly pricingCondition?: RentalPricingCondition | 'purchase'
+  /** 좌석형 대안의 구독 조건이다. */
+  readonly subscription?: SeatSubscriptionDto
   /** 선택한 단가 조건의 단가가 있으면 true다. */
   readonly priced: boolean
   readonly boundary: Readonly<Record<string, 'calculated' | 'bundled' | 'excluded'>>
@@ -105,7 +138,8 @@ export interface OptionOverviewDto {
   readonly readiness: Readonly<Record<ReadinessField, ReadinessDto>>
   /**
    * 대안이 제공할 수 있는 최대 응답 속도(사용자당 초당 토큰)다. API 대안은 기준정보 값이고, GPU 대안은
-   * 처리량 곡선의 최대 응답 속도다. 값이 없으면 응답 속도 목표가 있는 업무에서 확인 필요로 표시한다.
+   * 처리량 곡선의 최대 응답 속도다. 좌석형 대안은 값이 없다. 값이 없으면 응답 속도 목표가 있는 업무에서 확인
+   * 필요로 표시한다.
    */
   readonly responseSpeed: ReadinessDto
 }

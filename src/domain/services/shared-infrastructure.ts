@@ -15,18 +15,30 @@ import {
 } from '@/domain/value-objects/evidence'
 import { ASSUMPTION_CODES, FORMULA_IDS } from './formula-ids'
 
+/** 공유 비용의 배분 기준이다. token_share는 월 토큰 비중, user_share는 사용자 수 비중이다. */
+export type AllocationBasis = 'token_share' | 'user_share'
+
 export interface AllocationWeight {
   readonly key: string
-  readonly tokens: Decimal
+  /** 배분 기준 값이다. 토큰 비중이면 월 토큰이고, 사용자 수 비중이면 사용자 수다. */
+  readonly weight: Decimal
 }
 
 export interface CostAllocation {
   readonly key: string
-  readonly tokens: Decimal
-  /** 전체 토큰 대비 비중이다. 전체 토큰이 0이면 값이 없다. */
+  readonly weight: Decimal
+  /** 전체 배분 기준 값 대비 비중이다. 전체 값이 0이면 값이 없다. */
   readonly share?: Decimal
   readonly cost: CostValue
 }
+
+/** 배분 기준별 산식 ID와 근거 입력값의 이름, 단위다. */
+const BASIS_EVIDENCE: Readonly<
+  Record<AllocationBasis, { formulaId: string; name: string; unit: string }>
+> = Object.freeze({
+  token_share: { formulaId: FORMULA_IDS.sharedAllocation, name: 'tokens', unit: 'tokens' },
+  user_share: { formulaId: FORMULA_IDS.sharedUserAllocation, name: 'users', unit: 'persons' },
+})
 
 export interface SharedCostAllocation {
   /** 배분 전 총액이다. 업무 수와 관계없이 한 번만 계산한다. */
@@ -36,23 +48,25 @@ export interface SharedCostAllocation {
 }
 
 /**
- * 공유 인프라 비용을 화면 표시용으로 업무별 토큰 비중에 따라 배분한다.
- * 배분 합계는 배분 전 총액과 같다. 따라서 반올림 차이는 토큰 비중이 가장 큰 업무에 더한다.
+ * 공유 인프라 비용을 화면 표시용으로 업무별 비중에 따라 배분한다. 기본 배분 기준은 월 토큰 비중이다.
+ * 배분 합계는 배분 전 총액과 같다. 따라서 반올림 차이는 비중이 가장 큰 업무에 더한다.
  */
 export function allocateSharedCost(
   total: CostValue,
   weights: readonly AllocationWeight[],
+  basis: AllocationBasis = 'token_share',
 ): SharedCostAllocation {
+  const { formulaId, name, unit } = BASIS_EVIDENCE[basis]
   for (const weight of weights) {
-    requireNonNegative(weight.tokens, 'tokens')
+    requireNonNegative(weight.weight, name)
   }
-  const totalTokens = weights.reduce((sum, weight) => sum.plus(weight.tokens), Decimal.ZERO)
-  const costFor = costAllocator(total, weights, totalTokens)
+  const totalWeight = weights.reduce((sum, weight) => sum.plus(weight.weight), Decimal.ZERO)
+  const costFor = costAllocator(total, weights, totalWeight)
   const allocations = weights.map((weight, index) => {
     const allocation: CostAllocation = {
       key: weight.key,
-      tokens: weight.tokens,
-      ...(totalTokens.isZero() ? {} : { share: weight.tokens.dividedBy(totalTokens) }),
+      weight: weight.weight,
+      ...(totalWeight.isZero() ? {} : { share: weight.weight.dividedBy(totalWeight) }),
       cost: costFor(weight, index),
     }
     return Object.freeze(allocation)
@@ -61,12 +75,12 @@ export function allocateSharedCost(
     total,
     allocations: Object.freeze(allocations),
     evidence: createEvidence(
-      FORMULA_IDS.sharedAllocation,
+      formulaId,
       [
         costEvidenceInput('total', total),
-        ...weights.map((weight) => evidenceInput(`tokens:${weight.key}`, weight.tokens, 'tokens')),
+        ...weights.map((weight) => evidenceInput(`${name}:${weight.key}`, weight.weight, unit)),
       ],
-      [{ code: ASSUMPTION_CODES.allocationBasis, value: 'token_share' }],
+      [{ code: ASSUMPTION_CODES.allocationBasis, value: basis }],
     ),
   }
   return Object.freeze(result)
@@ -75,9 +89,9 @@ export function allocateSharedCost(
 function costAllocator(
   total: CostValue,
   weights: readonly AllocationWeight[],
-  totalTokens: Decimal,
+  totalWeight: Decimal,
 ): (weight: AllocationWeight, index: number) => CostValue {
-  if (totalTokens.isZero()) {
+  if (totalWeight.isZero()) {
     return () => notApplicableCost(REASON_CODES.zeroAllocationWeight)
   }
   switch (total.status) {
@@ -87,7 +101,7 @@ function costAllocator(
       return () => total
     case 'calculated': {
       const amountOf = (weight: AllocationWeight) =>
-        total.value.times(weight.tokens).dividedBy(totalTokens)
+        total.value.times(weight.weight).dividedBy(totalWeight)
       const residual = weights.reduce(
         (remaining, weight) => remaining.minus(amountOf(weight)),
         total.value,
@@ -101,11 +115,11 @@ function costAllocator(
 
 function indexOfLargestWeight(weights: readonly AllocationWeight[]): number {
   let largestIndex = 0
-  let largestTokens = Decimal.ZERO
+  let largestWeight = Decimal.ZERO
   weights.forEach((weight, index) => {
-    if (weight.tokens.compare(largestTokens) > 0) {
+    if (weight.weight.compare(largestWeight) > 0) {
       largestIndex = index
-      largestTokens = weight.tokens
+      largestWeight = weight.weight
     }
   })
   return largestIndex

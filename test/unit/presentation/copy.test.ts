@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import { ASSUMPTION_CODES, FORMULA_IDS } from '@/domain/services/formula-ids'
+import {
+  DECISION_GATE_REASON_CODES,
+  ELIGIBILITY_VIOLATION_CODES,
+} from '@/domain/shared/reason-codes'
 import type { EvidenceDto } from '@/application/dtos/common'
 import * as copy from '@/presentation/copy'
+import { violationText } from '@/presentation/view-models/format'
+import { releaseWithSeatOption, syntheticScenario } from '../../support/application'
 import { crossoverFixture, mixFixture } from '../../support/presentation'
 
 /** 문구 객체의 모든 문자열을 모은다. 문구 함수는 자리표시자 인자로 호출해 만든 문장을 검사한다. */
@@ -39,23 +45,44 @@ describe('화면 문구', () => {
     }
   })
 
+  it('결론 사유 코드와 조건 위반 코드에 모두 화면 문구가 있다', () => {
+    for (const code of Object.values(DECISION_GATE_REASON_CODES)) {
+      expect(copy.COPY.statement.reasons[code]).toBeTruthy()
+    }
+    for (const code of Object.values(ELIGIBILITY_VIOLATION_CODES)) {
+      expect(violationText({ code, required: 'X', offered: 'Y' })).not.toBe(code)
+    }
+    expect(copy.COPY.statement.reasons.SEAT_USAGE_LIMIT('팀 좌석 구독')).toContain('팀 좌석 구독')
+  })
+
   it('계산 엔진이 근거에 기록하는 입력값 이름에 모두 화면 이름이 있다', async () => {
-    // Arrange: 조합 화면과 전환 지점 화면이 표시하는 모든 근거를 모은다.
-    const { view: mix } = await mixFixture()
+    // Arrange: 조합 화면과 전환 지점 화면이 표시하는 모든 근거를 모은다. 좌석형 대안을 선택한 조합도 포함한다.
+    const { view: plain } = await mixFixture()
+    const { view: seat } = await mixFixture(
+      syntheticScenario({
+        selection: { chat: 'seat-team', analysis: 'seat-team', agent: 'api-flagship' },
+      }),
+      releaseWithSeatOption(),
+    )
     const { view: crossover } = await crossoverFixture()
+    const mixes = [plain, seat]
     const evidences: EvidenceDto[] = [
-      ...mix.cells.flatMap((cell) => (cell.periods ?? []).flatMap((period) => period.evidence)),
-      ...[mix.selected, mix.baseline].flatMap((totals) =>
-        totals.periods.flatMap((period) => [
-          period.cumulativeEvidence,
-          ...period.options.flatMap((option) => [
-            option.allocationEvidence,
-            ...(option.sizingEvidence === undefined ? [] : [option.sizingEvidence]),
-            ...option.directCosts.map(({ evidence }) => evidence),
-            ...option.components.map(({ evidence }) => evidence),
-          ]),
-        ]),
+      ...mixes.flatMap((mix) =>
+        mix.cells.flatMap((cell) => (cell.periods ?? []).flatMap((period) => period.evidence)),
       ),
+      ...mixes
+        .flatMap((mix) => [mix.selected, mix.baseline])
+        .flatMap((totals) =>
+          totals.periods.flatMap((period) => [
+            period.cumulativeEvidence,
+            ...period.options.flatMap((option) => [
+              option.allocationEvidence,
+              ...(option.sizingEvidence === undefined ? [] : [option.sizingEvidence]),
+              ...option.directCosts.map(({ evidence }) => evidence),
+              ...option.components.map(({ evidence }) => evidence),
+            ]),
+          ]),
+        ),
       ...crossover.costsAtUsage.flatMap(({ evidence }) => evidence),
     ]
 

@@ -59,7 +59,7 @@ export interface ComponentCostDto {
 
 export interface AllocationDto {
   readonly workloadId: string
-  /** 토큰 비중이다. 전체 토큰이 0이면 값이 없다. */
+  /** 배분 비중이다. 좌석형 대안은 사용자 수 비중, 그 밖의 대안은 토큰 비중이다. 전체 값이 0이면 없다. */
   readonly share?: string
   readonly cost: CostValueDto
 }
@@ -78,15 +78,20 @@ export interface OptionPeriodDto {
   /** 대안 비용 = 업무별 직접 비용 합계 + 공유 비용이다. */
   readonly cost: CostValueDto
   readonly sharedCost: CostValueDto
-  /** GPU 대안은 비어 있다. */
+  /** GPU 대안과 좌석형 대안은 비어 있다. */
   readonly directCosts: readonly DirectCostDto[]
-  /** 공유 비용의 요소별 금액이다. GPU 대안의 GPU 비용과 반복 비용, API 대안의 고정비다. */
+  /**
+   * 공유 비용의 요소별 금액이다. GPU 대안의 GPU 비용과 반복 비용, 좌석형 대안의 좌석 비용과 반복 비용, API
+   * 대안의 고정비다.
+   */
   readonly components: readonly ComponentCostDto[]
   readonly allocations: readonly AllocationDto[]
   readonly allocationEvidence: EvidenceDto
   readonly sizingEvidence?: EvidenceDto
   readonly activeGpus?: string
   readonly purchasedGpus?: string
+  /** 좌석형 대안의 구독 좌석 수다. */
+  readonly seats?: string
 }
 
 export interface MixPeriodTotalDto {

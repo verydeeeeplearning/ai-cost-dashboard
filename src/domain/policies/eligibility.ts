@@ -3,7 +3,7 @@ import {
   type DataEnvironment,
   type DeploymentOption,
 } from '@/domain/entities/deployment-option'
-import type { DataRequirement, Workload } from '@/domain/entities/workload'
+import type { DataRequirement, UsageMode, Workload } from '@/domain/entities/workload'
 import {
   ELIGIBILITY_VIOLATION_CODES,
   UNCONFIRMED_CONDITION_CODES,
@@ -31,7 +31,17 @@ export interface ResponseSpeedViolation {
   readonly offered: Decimal
 }
 
-export type EligibilityViolation = TierViolation | DataConstraintViolation | ResponseSpeedViolation
+/** 좌석형 대안은 사람이 직접 사용하는 업무에만 적용한다. */
+export interface UsageModeViolation {
+  readonly code: typeof ELIGIBILITY_VIOLATION_CODES.usageModeUnsupported
+  /** 업무의 사용 방식이다. */
+  readonly required: UsageMode
+  /** 대안이 지원하는 사용 방식이다. */
+  readonly offered: UsageMode
+}
+
+export type EligibilityViolation =
+  TierViolation | DataConstraintViolation | ResponseSpeedViolation | UsageModeViolation
 
 /** 근거가 없어 충족 여부를 확인하지 못한 업무 조건이다. 배포 방식을 차단하지 않고 확인 필요로 표시한다. */
 export interface UnconfirmedCondition {
@@ -49,9 +59,13 @@ export type Eligibility =
 const REQUIRED_ENVIRONMENT: Readonly<Record<DataRequirement, DataEnvironment | undefined>> =
   Object.freeze({ any: undefined, self_managed_only: 'self_managed' })
 
+/** 좌석형 대안이 지원하는 사용 방식이다. */
+const SEAT_USAGE_MODE: UsageMode = 'interactive'
+
 /**
  * 배포 방식이 업무 조건을 충족하는지 판단한다. 요구 품질 등급 이상이어야 하고, 데이터 처리 조건이
- * 요구하는 처리 환경이어야 한다. 또한 응답 속도 목표가 있으면 대안의 최대 응답 속도가 목표 이상이어야 한다.
+ * 요구하는 처리 환경이어야 한다. 또한 응답 속도 목표가 있으면 대안의 최대 응답 속도가 목표 이상이어야 하고,
+ * 좌석형 대안은 사람이 직접 사용하는 업무에만 적용한다.
  * 조건을 여러 개 위반하면 위반 사유를 모두 반환한다. 반면 대안의 응답 속도 근거가 없으면 차단하지 않고
  * 확인 필요로 반환한다.
  */
@@ -79,6 +93,13 @@ export function evaluateEligibility(workload: Workload, option: DeploymentOption
       code: ELIGIBILITY_VIOLATION_CODES.responseSpeedInsufficient,
       required: target.interactivity,
       offered,
+    })
+  }
+  if (option.kind === 'seat' && workload.usageMode !== SEAT_USAGE_MODE) {
+    violations.push({
+      code: ELIGIBILITY_VIOLATION_CODES.usageModeUnsupported,
+      required: workload.usageMode,
+      offered: SEAT_USAGE_MODE,
     })
   }
   if (violations.length === 0) {

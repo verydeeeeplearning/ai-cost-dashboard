@@ -15,6 +15,7 @@ const gateInput = (overrides: Partial<DecisionGateInput> = {}): DecisionGateInpu
   workloadsWithoutQualityCondition: [],
   throughputSensitiveOptions: [],
   responseSpeedUnconfirmed: [],
+  seatSubscriptionOptions: [],
   ...overrides,
 })
 
@@ -136,6 +137,39 @@ describe('evaluateDecisionGate', () => {
     expect(gate.reasons).toEqual([
       { code: 'ESTIMATED_THROUGHPUT', subjects: ['neocloud'] },
       { code: 'RESPONSE_SPEED_UNCONFIRMED', subjects: ['productivity', 'research'] },
+    ])
+  })
+
+  it('선택 조합에 좌석형 대안이 있으면 사용량 한도 조건을 붙여 conditional 상태다', () => {
+    // Act
+    const gate = evaluateDecisionGate(
+      gateInput({ seatSubscriptionOptions: ['claude-team-standard', 'chatgpt-business'] }),
+    )
+
+    // Assert
+    expect(gate).toEqual({
+      status: 'conditional',
+      reasons: [
+        { code: 'SEAT_USAGE_LIMIT', subjects: ['claude-team-standard', 'chatgpt-business'] },
+      ],
+    })
+  })
+
+  it('조건부 사유는 추정 처리량, 응답 속도 확인 필요, 좌석 사용량 한도 순서로 반환한다', () => {
+    // Act
+    const gate = evaluateDecisionGate(
+      gateInput({
+        throughputSensitiveOptions: ['neocloud'],
+        responseSpeedUnconfirmed: ['productivity'],
+        seatSubscriptionOptions: ['claude-team-standard'],
+      }),
+    )
+
+    // Assert
+    expect(gate.reasons.map(({ code }) => code)).toEqual([
+      'ESTIMATED_THROUGHPUT',
+      'RESPONSE_SPEED_UNCONFIRMED',
+      'SEAT_USAGE_LIMIT',
     ])
   })
 

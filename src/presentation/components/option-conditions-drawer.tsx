@@ -12,8 +12,9 @@ import {
   COPY,
   DATA_ENVIRONMENT_LABELS,
   PRICING_CONDITION_LABELS,
+  SEAT_BILLING_LABELS,
 } from '@/presentation/copy'
-import { formatSpeed, groupDigits } from '@/presentation/view-models/format'
+import { formatMoneyFull, formatSpeed, groupDigits } from '@/presentation/view-models/format'
 import styles from './option-conditions-drawer.module.css'
 import { SideDrawer } from './side-drawer'
 
@@ -25,9 +26,13 @@ interface OptionConditionsDrawerProps {
 /** 비용 포함 범위를 표시하는 순서다. 산정 요소, 가격 포함 요소, 미포함 요소 순서로 나열한다. */
 const BOUNDARY_ORDER = ['calculated', 'bundled', 'excluded'] as const
 
+/** 좌석형 대안이 결제 방식별 단가를 표시하는 순서다. */
+const SEAT_BILLING_ORDER = ['monthly', 'annual'] as const
+
 /**
  * 대안의 운영 준비 조건이다. 필요 인력, 도입 기간, 약정 기간, 최대 응답 속도를 원본 위치와 함께 표시하고, 값이
- * 없는 항목은 미확인으로 표시한다. 비교에 필요한 모델 목록, 처리 환경, 비용 포함 범위도 함께 보여준다.
+ * 없는 항목은 미확인으로 표시한다. 비교에 필요한 모델 목록, 처리 환경, 비용 포함 범위도 함께 보여준다. 좌석형
+ * 대안은 결제 방식별 좌석당 월 단가와 최소 좌석 수를 함께 보여준다.
  */
 export function OptionConditionsDrawer({ option, onClose }: OptionConditionsDrawerProps) {
   const copy = COPY.readiness
@@ -49,7 +54,7 @@ export function OptionConditionsDrawer({ option, onClose }: OptionConditionsDraw
               label={copy.fields[field]}
               item={option.readiness[field]}
               format={(value) => readinessValue(field, value)}
-              notes={field === 'commitmentMonths' ? pricingNote(option) : []}
+              notes={field === 'commitmentMonths' ? commitmentNote(option) : []}
             />
           ))}
           <ConditionRow
@@ -58,6 +63,9 @@ export function OptionConditionsDrawer({ option, onClose }: OptionConditionsDraw
             format={(value) => copy.speedValue(formatSpeed(value))}
             unknownNotes={option.kind === 'gpu' ? [copy.noCurve] : []}
           />
+          {option.subscription === undefined ? null : (
+            <SeatRows subscription={option.subscription} />
+          )}
           <tr>
             <th scope="row">{copy.model}</th>
             <td colSpan={2}>{option.model}</td>
@@ -75,6 +83,7 @@ export function OptionConditionsDrawer({ option, onClose }: OptionConditionsDraw
                 {boundaryGroups(option).map((group) => (
                   <li key={group}>{group}</li>
                 ))}
+                {option.kind === 'seat' ? <li>{copy.usageLimitExcluded}</li> : null}
               </ul>
             </td>
           </tr>
@@ -130,12 +139,84 @@ function readinessValue(field: ReadinessField, value: string): string {
   return COPY.readiness.values[field](groupDigits(value))
 }
 
-/** 임대 대안의 약정 기간은 시나리오의 단가 조건으로 정하므로 단가 조건을 함께 표시한다. */
-function pricingNote(option: OptionOverviewDto): string[] {
+/**
+ * 임대 대안의 약정 기간은 시나리오의 단가 조건으로, 좌석형 대안의 약정 기간은 결제 방식으로 정하므로 그 조건을
+ * 함께 표시한다.
+ */
+function commitmentNote(option: OptionOverviewDto): string[] {
+  const billing = option.subscription?.billing
+  if (billing !== undefined) {
+    return [COPY.readiness.byBilling(SEAT_BILLING_LABELS[billing] ?? billing)]
+  }
   const condition = option.pricingCondition
   return condition === undefined || condition === 'purchase'
     ? []
     : [COPY.readiness.byPricing(PRICING_CONDITION_LABELS[condition] ?? condition)]
+}
+
+type Subscription = NonNullable<OptionOverviewDto['subscription']>
+
+/**
+ * 좌석형 대안의 결제 방식별 좌석당 월 단가와 최소 좌석 수다. 단가가 없는 결제 방식은 미확인으로 표시하고, 단가
+ * 조건으로 정한 결제 방식에는 적용 표시를 붙인다.
+ */
+function SeatRows({ subscription }: { readonly subscription: Subscription }) {
+  const copy = COPY.readiness
+  const prices = SEAT_BILLING_ORDER.map((billing) => {
+    const price = subscription.prices.find((item) => item.billing === billing)
+    const label = SEAT_BILLING_LABELS[billing] ?? billing
+    const value = price === undefined ? copy.unknown : formatMoneyFull(price.pricePerSeatPerMonth)
+    const applied = billing === subscription.billing ? copy.applied : ''
+    return { billing, text: `${copy.seatPriceItem(label, value)}${applied}`, price }
+  })
+  const details = prices.flatMap(({ price }) => [
+    ...(price?.sourceRef === undefined ? [] : [price.sourceRef]),
+    ...(price?.note === undefined ? [] : [price.note]),
+  ])
+  const { minimumSeats } = subscription
+  const minimumDetails =
+    minimumSeats === undefined
+      ? []
+      : [
+          ...(minimumSeats.sourceRef === undefined ? [] : [minimumSeats.sourceRef]),
+          ...(minimumSeats.note === undefined ? [] : [minimumSeats.note]),
+        ]
+  return (
+    <>
+      <tr>
+        <th scope="row">{copy.seatPrice}</th>
+        <td className={styles.value}>
+          <ul className={styles.lines}>
+            {prices.map(({ billing, text }) => (
+              <li key={billing}>{text}</li>
+            ))}
+          </ul>
+        </td>
+        <td className={styles.source}>
+          {[...new Set(details)].map((detail) => (
+            <span key={detail} className={styles.detail}>
+              {detail}
+            </span>
+          ))}
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{copy.minimumSeats}</th>
+        <td className={minimumSeats === undefined ? styles.unknown : styles.value}>
+          {minimumSeats === undefined
+            ? copy.noMinimumSeats
+            : copy.minimumSeatsValue(groupDigits(minimumSeats.value))}
+        </td>
+        <td className={styles.source}>
+          {minimumDetails.map((detail) => (
+            <span key={detail} className={styles.detail}>
+              {detail}
+            </span>
+          ))}
+        </td>
+      </tr>
+    </>
+  )
 }
 
 function boundaryGroups(option: OptionOverviewDto): string[] {

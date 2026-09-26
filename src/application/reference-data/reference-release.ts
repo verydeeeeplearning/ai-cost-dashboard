@@ -6,10 +6,11 @@ import type {
   ReadinessField,
   RecurringCost,
   RentalPricingCondition,
+  SeatBilling,
   ThroughputSource,
   TokenPricing,
 } from '@/domain/entities/deployment-option'
-import type { DataRequirement } from '@/domain/entities/workload'
+import type { DataRequirement, UsageMode } from '@/domain/entities/workload'
 import type { CostComponent } from '@/domain/value-objects/cost-boundary'
 import type { Decimal } from '@/domain/value-objects/decimal'
 import type { QualityTier } from '@/domain/value-objects/quality-tier'
@@ -45,6 +46,8 @@ interface WorkloadTemplateBase {
   readonly description: string
   readonly requiredTier: SourcedValue<QualityTier>
   readonly dataRequirement: SourcedValue<DataRequirement>
+  /** 사용 방식이다. 워크북에는 구분이 없으므로 업무 설명으로 분류하고, note에 분류 사유를 기록한다. */
+  readonly usageMode: SourcedValue<UsageMode>
   readonly demandProfile: DemandProfileTemplate
 }
 
@@ -135,7 +138,24 @@ export interface GpuOptionTemplate extends OptionTemplateBase {
   readonly acquisition: RentalTemplate | PurchaseTemplate
 }
 
-export type DeploymentOptionTemplate = ApiOptionTemplate | GpuOptionTemplate
+/** 결제 방식 하나의 좌석당 월 단가다. */
+export interface SeatPriceTemplate {
+  readonly billing: SeatBilling
+  readonly pricePerSeatPerMonth: Decimal
+  readonly sourceRef?: string
+  readonly note?: string
+}
+
+/** 좌석형 구독 대안이다. 좌석 수는 사용자 수로 정하고, 요금제의 사용량 한도를 넘는 사용량은 산정하지 않는다. */
+export interface SeatOptionTemplate extends OptionTemplateBase {
+  readonly kind: 'seat'
+  /** 최소 좌석 수다. 없으면 최소 좌석 수를 적용하지 않는다. */
+  readonly minimumSeats?: SourcedValue<Decimal>
+  /** 결제 방식별 좌석당 월 단가다. 목록에 없는 결제 방식의 단가는 미산정이다. */
+  readonly prices: readonly SeatPriceTemplate[]
+}
+
+export type DeploymentOptionTemplate = ApiOptionTemplate | GpuOptionTemplate | SeatOptionTemplate
 
 /** 모든 GPU 대안에 같게 적용하는 GPU 산정 규칙이다. */
 export interface GpuSizingRule {

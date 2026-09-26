@@ -11,6 +11,8 @@ export const FORMULA_IDS = Object.freeze({
   recurringCost: 'recurring.component_cost',
   cumulativeTco: 'tco.cumulative',
   sharedAllocation: 'shared.token_share_allocation',
+  sharedUserAllocation: 'shared.user_share_allocation',
+  seatSubscription: 'seat.subscription_cost',
   costPerUser: 'unit.cost_per_user',
   monthlyCostPerUser: 'unit.monthly_cost_per_user',
   costPerRequest: 'unit.cost_per_request',
@@ -27,4 +29,5 @@ export const ASSUMPTION_CODES = Object.freeze({
   responseSpeed: 'RESPONSE_SPEED',
   costBasis: 'COST_BASIS',
   allocationBasis: 'ALLOCATION_BASIS',
+  seatBilling: 'SEAT_BILLING',
 } as const)

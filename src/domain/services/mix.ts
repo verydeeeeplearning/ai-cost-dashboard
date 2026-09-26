@@ -2,11 +2,12 @@ import type {
   ApiDeploymentOption,
   DeploymentOption,
   GpuDeploymentOption,
+  SeatDeploymentOption,
 } from '@/domain/entities/deployment-option'
 import type { Workload } from '@/domain/entities/workload'
 import { InvalidInputError, InvalidSelectionError } from '@/domain/errors/domain-error'
 import { evaluateEligibility } from '@/domain/policies/eligibility'
-import { requirePositive } from '@/domain/shared/input-guards'
+import { requireNonNegative, requirePositive } from '@/domain/shared/input-guards'
 import { SELECTION_ERROR_REASONS } from '@/domain/shared/reason-codes'
 import { sumCosts, type CostValue } from '@/domain/value-objects/cost-value'
 import type { Decimal } from '@/domain/value-objects/decimal'
@@ -18,10 +19,12 @@ import {
   type TokenVolume,
 } from '@/domain/value-objects/token-volume'
 import { calculateApiOptionCost } from './api-cost'
-import type { ComponentCosts } from './recurring-cost'
+import { calculateRecurringComponents, type ComponentCosts } from './recurring-cost'
+import { calculateSeatCost, type SeatCost } from './seat-cost'
 import { calculateSelfHostCost, type SelfHostPeriodCost } from './self-host-cost'
 import {
   allocateSharedCost,
+  type AllocationBasis,
   type AllocationWeight,
   type SharedCostAllocation,
 } from './shared-infrastructure'
@@ -30,13 +33,17 @@ import { accumulateTco, type TcoPeriod } from './tco'
 export interface MixPeriod {
   readonly periodId: string
   readonly months: Decimal
+  /** 기간 직원 수다. 좌석형 대안의 좌석 수 상한이다. */
+  readonly employees: Decimal
 }
 
-/** 업무의 기간별 월 평균 토큰 수요다. */
+/** 업무의 기간별 월 평균 토큰 수요와 사용자 수다. */
 export interface WorkloadMonthlyDemand {
   readonly workloadId: string
   readonly periodId: string
   readonly monthly: TokenVolume
+  /** 업무 사용자 수다. 좌석형 대안의 좌석 수와 좌석 비용 배분에 사용한다. */
+  readonly users: Decimal
 }
 
 export interface MixInput {
@@ -59,7 +66,7 @@ export interface MixOptionPeriod {
   readonly optionId: string
   /** 이 배포 방식을 선택한 업무다. 업무 입력 순서를 따른다. */
   readonly workloadIds: readonly string[]
-  /** 업무별로 산정하는 비용이다. API 대안의 토큰 비용이며, GPU 대안은 비어 있다. */
+  /** 업무별로 산정하는 비용이다. API 대안의 토큰 비용이며, GPU 대안과 좌석형 대안은 비어 있다. */
   readonly directCosts: readonly WorkloadDirectCost[]
   /** 대안 단위로 한 번 계산하는 공유 비용의 요소별 계산이다. */
   readonly sharedComponents: ComponentCosts
@@ -67,7 +74,12 @@ export interface MixOptionPeriod {
   readonly sharedCost: CostValue
   /** GPU 대안의 기간 계산 결과다. GPU 수는 이 대안을 선택한 업무의 토큰 합으로 계산한다. */
   readonly selfHostPeriod?: SelfHostPeriodCost
-  /** 공유 비용을 업무별 월 토큰 비중으로 배분한 결과다. 표시용이며 합계 계산에 사용하지 않는다. */
+  /** 좌석형 대안의 기간 계산 결과다. 좌석 수는 이 대안을 선택한 업무의 사용자 수 합으로 계산한다. */
+  readonly seatSubscription?: SeatCost
+  /**
+   * 공유 비용을 업무별로 배분한 결과다. 좌석형 대안은 사용자 수 비중으로, 그 밖의 대안은 월 토큰 비중으로
+   * 배분한다. 표시용이며 합계 계산에 사용하지 않는다.
+   */
   readonly allocation: SharedCostAllocation
   /** 대안 비용 = 업무별 직접 비용 합계 + 공유 비용이다. */
   readonly cost: CostValue
@@ -100,7 +112,7 @@ interface SelectedOption {
   readonly workloadIds: readonly string[]
 }
 
-type DemandLookup = (workloadId: string, periodId: string) => TokenVolume
+type DemandLookup = (workloadId: string, periodId: string) => WorkloadMonthlyDemand
 
 type ResponseTargetLookup = (workloadId: string) => ResponseTarget | undefined
 
@@ -111,8 +123,9 @@ interface OptionPeriodEntry {
 
 /**
  * 업무별로 선택한 배포 방식의 조합 비용을 계산한다. 합계는 선택한 조합만 더한다.
- * 공유 비용(자체 운영 비용, API 고정비)은 배포 방식마다 한 번 계산하고, 업무별 금액은 토큰 비중으로 배분한다.
- * 자체 운영 GPU 수는 해당 배포 방식을 선택한 업무의 토큰 합으로 계산한다.
+ * 공유 비용(자체 운영 비용, API 고정비, 좌석 비용)은 배포 방식마다 한 번 계산하고, 업무별 금액은 토큰 비중이나
+ * 사용자 수 비중으로 배분한다. 자체 운영 GPU 수는 해당 배포 방식을 선택한 업무의 토큰 합으로, 좌석 수는 사용자 수
+ * 합으로 계산한다.
  */
 export function buildDeploymentMix(input: MixInput): MixResult {
   validatePeriods(input.periods)
@@ -120,11 +133,16 @@ export function buildDeploymentMix(input: MixInput): MixResult {
   const demandOf = demandLookup(input)
   const targetOf: ResponseTargetLookup = (workloadId) =>
     input.workloads.find(({ id }) => id === workloadId)?.responseTarget
-  const optionPeriods = selected.flatMap(({ option, workloadIds }) =>
-    option.kind === 'api'
-      ? apiOptionPeriods(option, workloadIds, input.periods, demandOf)
-      : gpuOptionPeriods(option, workloadIds, input.periods, demandOf, targetOf),
-  )
+  const optionPeriods = selected.flatMap(({ option, workloadIds }) => {
+    switch (option.kind) {
+      case 'api':
+        return apiOptionPeriods(option, workloadIds, input.periods, demandOf)
+      case 'gpu':
+        return gpuOptionPeriods(option, workloadIds, input.periods, demandOf, targetOf)
+      case 'seat':
+        return seatOptionPeriods(option, workloadIds, input.periods, demandOf)
+    }
+  })
   const periods = input.periods.map(({ periodId }) =>
     periodResult(
       periodId,
@@ -146,6 +164,7 @@ function validatePeriods(periods: readonly MixPeriod[]): void {
   )
   for (const period of periods) {
     requirePositive(period.months, 'months')
+    requireNonNegative(period.employees, 'employees')
   }
 }
 
@@ -215,8 +234,9 @@ function demandLookup(input: MixInput): DemandLookup {
   const keyOf = (workloadId: string, periodId: string) => JSON.stringify([workloadId, periodId])
   const workloadIds = new Set(input.workloads.map(({ id }) => id))
   const periodIds = new Set(input.periods.map(({ periodId }) => periodId))
-  const volumes = new Map<string, TokenVolume>()
-  for (const { workloadId, periodId, monthly } of input.demands) {
+  const volumes = new Map<string, WorkloadMonthlyDemand>()
+  for (const demand of input.demands) {
+    const { workloadId, periodId } = demand
     if (!workloadIds.has(workloadId) || !periodIds.has(periodId)) {
       throw new InvalidInputError(
         'demands',
@@ -230,7 +250,8 @@ function demandLookup(input: MixInput): DemandLookup {
         `같은 업무와 기간의 수요를 두 번 지정할 수 없다: '${workloadId}', '${periodId}'`,
       )
     }
-    volumes.set(key, monthly)
+    requireNonNegative(demand.users, 'users')
+    volumes.set(key, demand)
   }
   const demandOf: DemandLookup = (workloadId, periodId) => {
     const volume = volumes.get(keyOf(workloadId, periodId))
@@ -262,7 +283,7 @@ function apiOptionPeriods(
       option,
       workloadIds.map((workloadId) => ({
         key: workloadId,
-        volume: scaleTokenVolume(demandOf(workloadId, periodId), months),
+        volume: scaleTokenVolume(demandOf(workloadId, periodId).monthly, months),
       })),
       months,
     )
@@ -302,7 +323,7 @@ function gpuOptionPeriods(
         const responseTarget = targetOf(workloadId)
         return {
           key: workloadId,
-          monthlyTokens: totalTokens(demandOf(workloadId, periodId)),
+          monthlyTokens: totalTokens(demandOf(workloadId, periodId).monthly),
           ...(responseTarget === undefined ? {} : { responseTarget }),
         }
       }),
@@ -323,6 +344,48 @@ function gpuOptionPeriods(
   }))
 }
 
+/**
+ * 좌석형 대안은 선택한 업무의 사용자 수 합으로 좌석 수를 계산하고, 좌석 비용과 반복 비용을 공유 비용으로 한 번
+ * 계산한다. 업무별 금액은 사용자 수 비중으로 배분한다.
+ */
+function seatOptionPeriods(
+  option: SeatDeploymentOption,
+  workloadIds: readonly string[],
+  periods: readonly MixPeriod[],
+  demandOf: DemandLookup,
+): OptionPeriodEntry[] {
+  return periods.map(({ periodId, months, employees }) => {
+    const weights = userWeights(workloadIds, periodId, demandOf)
+    const seatSubscription = calculateSeatCost(
+      option,
+      weights.map(({ key, weight }) => ({ key, users: weight })),
+      employees,
+      months,
+    )
+    const sharedComponents: ComponentCosts = {
+      compute: seatSubscription.calculation,
+      ...calculateRecurringComponents(option.recurringCosts, months, option.currency),
+    }
+    const sharedCost = sumCosts(
+      Object.values(sharedComponents).map((calculation) => calculation.cost),
+    )
+    return {
+      periodId,
+      result: optionPeriod({
+        optionId: option.id,
+        workloadIds,
+        directCosts: [],
+        sharedComponents,
+        sharedCost,
+        cost: sharedCost,
+        seatSubscription,
+        weights,
+        basis: 'user_share',
+      }),
+    }
+  })
+}
+
 function allocationWeights(
   workloadIds: readonly string[],
   periodId: string,
@@ -330,7 +393,18 @@ function allocationWeights(
 ): AllocationWeight[] {
   return workloadIds.map((workloadId) => ({
     key: workloadId,
-    tokens: totalTokens(demandOf(workloadId, periodId)),
+    weight: totalTokens(demandOf(workloadId, periodId).monthly),
+  }))
+}
+
+function userWeights(
+  workloadIds: readonly string[],
+  periodId: string,
+  demandOf: DemandLookup,
+): AllocationWeight[] {
+  return workloadIds.map((workloadId) => ({
+    key: workloadId,
+    weight: demandOf(workloadId, periodId).users,
   }))
 }
 
@@ -343,12 +417,15 @@ interface OptionPeriodParts {
   /** 계산 엔진이 산정한 대안 비용이다. */
   readonly cost: CostValue
   readonly selfHostPeriod?: SelfHostPeriodCost
-  /** 업무별 월 토큰이다. 공유 비용의 배분 비중으로 사용한다. */
+  readonly seatSubscription?: SeatCost
+  /** 업무별 배분 기준 값이다. 공유 비용의 배분 비중으로 사용한다. */
   readonly weights: readonly AllocationWeight[]
+  /** 배분 기준이다. 지정하지 않으면 월 토큰 비중이다. */
+  readonly basis?: AllocationBasis
 }
 
 function optionPeriod(parts: OptionPeriodParts): MixOptionPeriod {
-  const { selfHostPeriod } = parts
+  const { selfHostPeriod, seatSubscription } = parts
   const result: MixOptionPeriod = {
     optionId: parts.optionId,
     workloadIds: parts.workloadIds,
@@ -356,7 +433,8 @@ function optionPeriod(parts: OptionPeriodParts): MixOptionPeriod {
     sharedComponents: Object.freeze({ ...parts.sharedComponents }),
     sharedCost: parts.sharedCost,
     ...(selfHostPeriod === undefined ? {} : { selfHostPeriod }),
-    allocation: allocateSharedCost(parts.sharedCost, parts.weights),
+    ...(seatSubscription === undefined ? {} : { seatSubscription }),
+    allocation: allocateSharedCost(parts.sharedCost, parts.weights, parts.basis),
     cost: parts.cost,
   }
   return Object.freeze(result)

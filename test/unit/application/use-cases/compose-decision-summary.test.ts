@@ -6,6 +6,7 @@ import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import {
   FakeHasher,
   FakeReferenceDataRepository,
+  releaseWithSeatOption,
   RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
@@ -94,6 +95,27 @@ describe('ComposeDecisionSummary', () => {
     expect(summary.statements[0]?.reasons).toEqual([
       { code: 'RESPONSE_SPEED_UNCONFIRMED', subjects: ['chat'] },
     ])
+  })
+
+  it('좌석형 대안을 선택하면 사용량 한도 조건을 붙인 조건부 결론과 사유를 반환한다', async () => {
+    // Act
+    const summary = await summaryOf(
+      syntheticScenario({
+        selection: { chat: 'seat-team', analysis: 'gpu-rental', agent: 'api-flagship' },
+      }),
+      releaseWithSeatOption(),
+    )
+
+    // Assert
+    expect(summary.statements.map((statement) => statement.status)).toEqual([
+      'conditional',
+      'conditional',
+      'conditional',
+    ])
+    expect(summary.statements[0]?.reasons).toContainEqual({
+      code: 'SEAT_USAGE_LIMIT',
+      subjects: ['seat-team'],
+    })
   })
 
   it('예산과 절감 질문에 필요한 기간별 금액과 기준안 대비 차이를 반환한다', async () => {

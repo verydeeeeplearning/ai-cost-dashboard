@@ -11,19 +11,23 @@ import type {
   GpuOptionTemplate,
   ReleasePeriod,
   ScopedRelease,
+  SeatOptionTemplate,
   SourcedValue,
   WorkloadTemplate,
 } from '@/application/reference-data/reference-release'
 import {
   createApiOption,
   createGpuOption,
+  createSeatOption,
   READINESS_FIELDS,
+  seatBillingOf,
   type DeploymentOption,
   type GpuPurchase,
   type GpuRental,
   type OperationalReadiness,
   type RentalPricingCondition,
   type ResponseSpeed,
+  type SeatSubscription,
 } from '@/domain/entities/deployment-option'
 import {
   createWorkload,
@@ -139,6 +143,7 @@ export function buildScenarioModel(
       name: template.name,
       requiredTier: entry.requiredTier ?? LOWEST_TIER,
       dataRequirement: entry.dataRequirement,
+      usageMode: template.usageMode.value,
       demandProfile: profile,
       ...(responseTarget === undefined
         ? {}
@@ -403,6 +408,9 @@ function optionOf(
       ...(responseSpeed === undefined ? {} : { responseSpeed }),
     })
   }
+  if (template.kind === 'seat') {
+    return createSeatOption({ ...base, subscription: subscriptionOf(template, pricingCondition) })
+  }
   const { curve } = throughput
   return createGpuOption({
     ...base,
@@ -473,14 +481,39 @@ function acquisitionOf(
   }
 }
 
+/**
+ * 좌석형 대안은 단가 조건으로 정한 결제 방식의 단가만 사용한다. 단가가 없으면 단가를 비워 두고, 원본 위치는
+ * 최소 좌석 수의 원본 위치를 사용한다.
+ */
+function subscriptionOf(
+  template: SeatOptionTemplate,
+  pricingCondition: RentalPricingCondition,
+): SeatSubscription {
+  const billing = seatBillingOf(pricingCondition)
+  const price = template.prices.find((item) => item.billing === billing)
+  const sourceRef = price?.sourceRef ?? template.minimumSeats?.sourceRef
+  return {
+    billing,
+    ...(price === undefined ? {} : { pricePerSeatPerMonth: price.pricePerSeatPerMonth }),
+    ...(template.minimumSeats === undefined ? {} : { minimumSeats: template.minimumSeats.value }),
+    ...(sourceRef === undefined ? {} : { sourceRef }),
+  }
+}
+
 /** 계산에 필요한 단가가 있는지 확인한다. API 대안은 입력·출력 단가가 모두 있어야 한다. */
 export function isPriced(option: DeploymentOption): boolean {
-  if (option.kind === 'api') {
-    return (
-      option.pricing.inputPerMillion !== undefined && option.pricing.outputPerMillion !== undefined
-    )
+  switch (option.kind) {
+    case 'api':
+      return (
+        option.pricing.inputPerMillion !== undefined &&
+        option.pricing.outputPerMillion !== undefined
+      )
+    case 'gpu':
+      return (
+        option.acquisition.pricePerGpu !== undefined ||
+        option.acquisition.pricePerUnit !== undefined
+      )
+    case 'seat':
+      return option.subscription.pricePerSeatPerMonth !== undefined
   }
-  return (
-    option.acquisition.pricePerGpu !== undefined || option.acquisition.pricePerUnit !== undefined
-  )
 }

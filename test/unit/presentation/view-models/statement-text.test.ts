@@ -3,6 +3,7 @@ import type { ScopedRelease } from '@/application/reference-data/reference-relea
 import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import { statementText, statementContextOf } from '@/presentation/view-models/statement-text'
 import {
+  releaseWithSeatOption,
   RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
@@ -102,6 +103,22 @@ describe('statementText', () => {
       status: '조건부 결론',
       reasons: ['응답 속도를 확인하지 못한 업무: 업무 chat'],
     })
+  })
+
+  it('좌석형 대안을 선택하면 사용량 한도 조건을 대안 이름으로 설명한다', async () => {
+    // Act
+    const [budget] = await textsOf(
+      syntheticScenario({
+        selection: { chat: 'seat-team', analysis: 'gpu-rental', agent: 'api-flagship' },
+      }),
+      releaseWithSeatOption(),
+    )
+
+    // Assert
+    expect(budget?.status).toBe('조건부 결론')
+    expect(budget?.reasons).toContain(
+      '사용량 한도 안의 비용만 산정한 좌석형 대안: 팀 좌석 구독. 한도를 넘는 사용량은 추가 비용이 생길 수 있다.',
+    )
   })
 
   it('결론 표시 조건을 충족하지 않으면 결론 대신 비교 결과와 사유를 만든다', async () => {

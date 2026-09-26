@@ -31,6 +31,7 @@ export const REASON_LABELS: Readonly<Record<string, string>> = {
 export const FIELD_LABELS: Readonly<Record<string, string>> = {
   pricePerGpu: 'GPU 단가',
   pricePerUnit: '단위 단가',
+  pricePerSeat: '좌석당 월 단가',
   inputPrice: '입력 토큰 단가',
   outputPrice: '출력 토큰 단가',
   throughputPerGpu: 'GPU당 월 처리량',
@@ -62,6 +63,12 @@ export const BOUNDARY_STATUS_LABELS: Readonly<Record<string, string>> = {
   calculated: '산정',
   bundled: '가격에 포함',
   excluded: '미포함',
+}
+
+/** 좌석형 구독의 결제 방식이다. */
+export const SEAT_BILLING_LABELS: Readonly<Record<string, string>> = {
+  monthly: '월 결제',
+  annual: '연 결제',
 }
 
 export const PRICING_CONDITION_LABELS: Readonly<Record<string, string>> = {
@@ -117,6 +124,16 @@ export const FORMULA_LABELS: Readonly<
     title: '공유 비용 배분',
     formula:
       '대안의 공유 비용을 업무별 월 토큰 비중으로 나눈 값이다. 배분 합계는 배분 전 총액과 같다.',
+  },
+  'shared.user_share_allocation': {
+    title: '좌석 비용 배분',
+    formula:
+      '좌석형 대안의 비용을 업무별 사용자 수 비중으로 나눈 값이다. 배분 합계는 배분 전 총액과 같다.',
+  },
+  'seat.subscription_cost': {
+    title: '좌석형 구독 비용',
+    formula:
+      '비용 = 좌석 수 × 좌석당 월 단가 × 개월 수. 좌석 수는 업무별 사용자 수 합계와 기간 직원 수 중 작은 값을 올림한 값이고, 사용자가 있으면 최소 좌석 수 이상이다. 요금제의 사용량 한도를 넘는 사용량의 추가 비용은 포함하지 않는다.',
   },
   'tco.cumulative': {
     title: '누적 비용',
@@ -182,6 +199,9 @@ export const EVIDENCE_INPUT_LABELS: Readonly<Record<string, string>> = {
   requests: '요청 수',
   forecast: '비용 전망',
   budget: '예산',
+  minimumSeats: '최소 좌석 수',
+  seats: '좌석 수',
+  pricePerSeat: '좌석당 월 단가',
 }
 
 /** 산식마다 이름이 다른 근거 입력값이다. 없으면 EVIDENCE_INPUT_LABELS를 사용한다. */
@@ -209,6 +229,7 @@ export const UNIT_LABELS: Readonly<Record<string, string>> = {
   units: '단위',
   'tokens/s': '토큰/초',
   'tokens/s/user': '토큰/초(사용자당)',
+  seats: '석',
 }
 
 export const ASSUMPTION_LABELS: Readonly<Record<string, string>> = {
@@ -220,12 +241,16 @@ export const ASSUMPTION_LABELS: Readonly<Record<string, string>> = {
   RESPONSE_SPEED: '응답 속도',
   COST_BASIS: '금액 기준',
   ALLOCATION_BASIS: '배분 기준',
+  SEAT_BILLING: '결제 방식',
 }
 
 export const ASSUMPTION_VALUE_LABELS: Readonly<Record<string, string>> = {
   estimated: '추정값',
   measured: '측정값',
   token_share: '토큰 비중',
+  user_share: '사용자 수 비중',
+  monthly: '월 결제',
+  annual: '연 결제',
   per_month: '월 금액',
   per_year: '연 금액',
   per_gpu_month: 'GPU당 월 금액',
@@ -240,6 +265,7 @@ export const COPY = {
     tierInsufficient: (offered: string) => `모델 등급 부족(${offered})`,
     dataConstraint: '자체 관리 환경 필요',
     responseSpeed: (offered: string) => `응답 속도 부족(최대 ${offered} 토큰/초)`,
+    usageMode: '자동 실행 업무에 적용 불가',
   },
   periodRange: (first: string, last: string) => `${first}~${last} 누적`,
   periodSpan: (first: string, last: string) => `${first}~${last}`,
@@ -251,6 +277,9 @@ export const COPY = {
     blocked: '조건 불충족',
     sharedAllocation: '배분값',
     sharedAllocationHint: '공유 GPU 비용을 업무별 토큰 비중으로 배분한 값이다',
+    seatAllocationHint: '좌석 비용을 업무별 사용자 수 비중으로 배분한 값이다',
+    seatUsageLimit: '사용량 한도 초과분 제외',
+    automated: '자동 실행',
     selected: '선택함',
     baseline: '기준안',
     deltaIfSelected: (delta: string) => `선택 시 ${delta}`,
@@ -260,7 +289,7 @@ export const COPY = {
     tierUnset: '품질 조건 미설정',
     missingComponents: (components: string) => `${components} 미포함`,
     responseSpeedUnconfirmed: '응답 속도 확인 필요',
-    optionKind: { api: 'API', gpu: '자체 운영' },
+    optionKind: { api: 'API', gpu: '자체 운영', seat: '좌석형 구독' },
     purchase: '구매',
     modelSummary: (first: string, rest: number) => `${first} 외 ${rest}개`,
     dominantOnly: '우위 대안만 표시',
@@ -368,6 +397,14 @@ export const COPY = {
     unknown: '미확인',
     related: (sourceRef: string) => `관련 자료 ${sourceRef}`,
     byPricing: (condition: string) => `단가 조건(${condition})에 따른 약정 기간이다`,
+    byBilling: (billing: string) => `${billing} 기준의 약정 기간이다`,
+    seatPrice: '좌석당 월 단가',
+    seatPriceItem: (billing: string, price: string) => `${billing} ${price}`,
+    applied: '(적용)',
+    minimumSeats: '최소 좌석 수',
+    minimumSeatsValue: (value: string) => `${value}석`,
+    noMinimumSeats: '최소 좌석 수 없음',
+    usageLimitExcluded: '사용량 한도 초과분 제외',
     model: '모델',
     environment: '처리 환경',
     boundary: '비용 포함 범위',
@@ -561,6 +598,8 @@ export const COPY = {
       ESTIMATED_THROUGHPUT: (subjects: string) => `GPU 처리량이 추정값인 대안: ${subjects}`,
       RESPONSE_SPEED_UNCONFIRMED: (subjects: string) =>
         `응답 속도를 확인하지 못한 업무: ${subjects}`,
+      SEAT_USAGE_LIMIT: (subjects: string) =>
+        `사용량 한도 안의 비용만 산정한 좌석형 대안: ${subjects}. 한도를 넘는 사용량은 추가 비용이 생길 수 있다.`,
     },
     comparabilityIssues: {
       COST_BOUNDARY: '비용 포함 범위',

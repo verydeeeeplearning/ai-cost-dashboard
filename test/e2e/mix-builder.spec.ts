@@ -136,12 +136,29 @@ test.describe('업무별 배포 방식 조합 화면', () => {
   test('우위 대안만 표시를 끄면 숨긴 대안 열을 다시 표시한다', async ({ page }) => {
     await openMix(page)
     const onPremise = page.getByRole('columnheader', { name: /On-premise GPU/ })
-    await expect(page.getByText('우위를 잃은 대안 1개를 숨겼다')).toBeVisible()
+    const teamStandard = page.getByRole('columnheader', { name: /Claude Team Standard/ })
+    await expect(page.getByText('우위를 잃은 대안 4개를 숨겼다')).toBeVisible()
     await expect(onPremise).toHaveCount(0)
+    await expect(teamStandard).toHaveCount(0)
 
     await page.getByRole('checkbox', { name: '우위 대안만 표시' }).uncheck()
 
     await expect(onPremise).toHaveCount(1)
+    await expect(teamStandard).toContainText('좌석형 구독 · 연 결제')
+  })
+
+  test('좌석형 대안은 자동 실행 업무에 선택할 수 없고, 연 결제 단가가 없으면 미산정으로 표시한다', async ({
+    page,
+  }) => {
+    await openMix(page)
+    await page.getByRole('checkbox', { name: '우위 대안만 표시' }).uncheck()
+
+    await expect(
+      page.getByRole('button', { name: /^에이전트 자동화 · Claude Team Standard:/ }),
+    ).toBeDisabled()
+    await expect(page.getByRole('button', { name: /^생산성·운영 · Grok Business:/ })).toContainText(
+      '단가 없음: 좌석당 월 단가',
+    )
   })
 
   test('참여율 입력 범위를 벗어나면 오류를 표시하고 이전 결과임을 알린다', async ({ page }) => {

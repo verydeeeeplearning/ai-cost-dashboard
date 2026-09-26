@@ -5,6 +5,7 @@ import type { MixCellDto } from '@/application/dtos/mix-view'
 import { MixMatrix } from '@/presentation/components/mix-matrix'
 import {
   measuredCurve,
+  releaseWithSeatOption,
   RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
@@ -311,5 +312,56 @@ describe('MixMatrix 응답 속도 조건', () => {
     expect(
       screen.getByRole('button', { name: /^업무 chat · GPU 임대: 조건 불충족/ }),
     ).toHaveTextContent('응답 속도 부족(최대 40 토큰/초)')
+  })
+})
+
+describe('MixMatrix 좌석형 대안', () => {
+  /** chat 업무에 좌석형 대안을 선택한 조합이다. 선택한 칸은 우위를 잃어도 표시한다. */
+  const seatFixture = () =>
+    mixFixture(
+      syntheticScenario({
+        selection: { chat: 'seat-team', analysis: 'gpu-rental', agent: 'api-flagship' },
+      }),
+      releaseWithSeatOption(),
+    )
+
+  it('좌석형 대안의 열 머리글에 대안 유형과 적용한 결제 방식을 표시한다', async () => {
+    // Act
+    await renderMatrix(await seatFixture())
+
+    // Assert
+    const header = within(table())
+      .getAllByRole('columnheader')
+      .find((cell) => cell.textContent?.includes('팀 좌석 구독'))
+    expect(header).toHaveTextContent('좌석형 구독 · 연 결제')
+    // 대안 유형과 결제 방식은 각각 줄바꿈하지 않는 단위로 표시한다.
+    expect(
+      [...(header?.querySelectorAll('[data-meta-part]') ?? [])].map((part) => part.textContent),
+    ).toEqual(['좌석형 구독', '연 결제'])
+  })
+
+  it('좌석형 칸은 사용량 한도 초과분을 제외한 금액임을 경고하고, 사용자 수 비중의 배분값임을 알린다', async () => {
+    // Act
+    await renderMatrix(await seatFixture())
+
+    // Assert
+    const cell = cellButton('업무 chat · 팀 좌석 구독')
+    expect(cell).toHaveTextContent('사용량 한도 초과분 제외')
+    expect(cell).toHaveAccessibleName(expect.stringContaining('사용량 한도 초과분 제외'))
+    expect(
+      within(cell).getByTitle('좌석 비용을 업무별 사용자 수 비중으로 배분한 값이다'),
+    ).toHaveTextContent('배분값')
+  })
+
+  it('자동 실행 업무는 조건 칩으로 표시하고, 그 업무의 좌석형 칸은 사유와 함께 선택할 수 없다', async () => {
+    // Act
+    await renderMatrix(await seatFixture())
+
+    // Assert
+    const rows = within(table()).getAllByRole('rowheader')
+    expect(rows.map((row) => row.textContent?.includes('자동 실행'))).toEqual([false, false, true])
+    const blocked = cellButton('업무 agent · 팀 좌석 구독')
+    expect(blocked).toBeDisabled()
+    expect(blocked).toHaveTextContent('자동 실행 업무에 적용 불가')
   })
 })

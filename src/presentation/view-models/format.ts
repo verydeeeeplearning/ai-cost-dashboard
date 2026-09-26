@@ -85,6 +85,8 @@ export function violationText(violation: ViolationDto): string {
       return COPY.violations.dataConstraint
     case 'RESPONSE_SPEED_INSUFFICIENT':
       return COPY.violations.responseSpeed(formatSpeed(violation.offered))
+    case 'USAGE_MODE_UNSUPPORTED':
+      return COPY.violations.usageMode
     default:
       return violation.code
   }

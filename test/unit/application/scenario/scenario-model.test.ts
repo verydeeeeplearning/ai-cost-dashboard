@@ -6,7 +6,9 @@ import type { DeploymentOption } from '@/domain/entities/deployment-option'
 import {
   measuredCurve,
   releaseWithPurchaseOption,
+  releaseWithSeatOption,
   RESPONSE_TARGET_50,
+  SEAT_OPTION,
   syntheticRelease,
   syntheticScenario,
   taskScenario,
@@ -228,6 +230,63 @@ describe('buildScenarioModel', () => {
     expect(() => buildScenarioModel(input, syntheticRelease())).toThrow(
       '검사를 통과한 입력에 없는 값이다',
     )
+  })
+})
+
+describe('buildScenarioModel 좌석형 대안', () => {
+  it.each([
+    ['reserved_1_year', 'annual', '25', 'Seat!A'],
+    ['reserved_3_year', 'annual', '25', 'Seat!A'],
+    ['on_demand', 'monthly', '30', 'Seat!M'],
+    ['reserved_1_month', 'monthly', '30', 'Seat!M'],
+  ] as const)(
+    '단가 조건 %s에는 %s 결제의 좌석 단가를 적용한다',
+    (pricingCondition, billing, price, sourceRef) => {
+      // Act
+      const model = buildScenarioModel(
+        syntheticScenario({ pricingCondition }),
+        releaseWithSeatOption(),
+      )
+
+      // Assert
+      const seat = optionOf(model, 'seat-team')
+      expect(seat.kind === 'seat' && seat.subscription).toEqual({
+        billing,
+        pricePerSeatPerMonth: d(price),
+        minimumSeats: d('5'),
+        sourceRef,
+      })
+      expect(isPriced(seat)).toBe(true)
+    },
+  )
+
+  it('결제 방식의 단가가 없으면 단가를 비워 두어 미산정으로 처리한다', () => {
+    // Arrange
+    const monthlyOnly = releaseWithSeatOption(syntheticRelease(), {
+      ...SEAT_OPTION,
+      prices: SEAT_OPTION.prices.filter(({ billing }) => billing === 'monthly'),
+    })
+
+    // Act
+    const model = buildScenarioModel(syntheticScenario(), monthlyOnly)
+
+    // Assert
+    const seat = optionOf(model, 'seat-team')
+    expect(seat.kind === 'seat' && seat.subscription.billing).toBe('annual')
+    expect(seat.kind === 'seat' && seat.subscription.pricePerSeatPerMonth).toBeUndefined()
+    expect(isPriced(seat)).toBe(false)
+  })
+
+  it('업무의 사용 방식을 계산용 업무에 전달한다', () => {
+    // Act
+    const model = buildScenarioModel(syntheticScenario(), syntheticRelease())
+
+    // Assert
+    expect(model.workloads.map(({ id, usageMode }) => [id, usageMode])).toEqual([
+      ['chat', 'interactive'],
+      ['analysis', 'interactive'],
+      ['agent', 'automated'],
+    ])
   })
 })
 

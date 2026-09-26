@@ -49,6 +49,7 @@ import {
 } from '@/application/scenario/prepare-scenario'
 import { required } from '@/application/scenario/required'
 import type { ScenarioModel } from '@/application/scenario/scenario-model'
+import type { DeploymentOption } from '@/domain/entities/deployment-option'
 import { evaluateDecisionGate, type SubjectCost } from '@/domain/policies/decision-gate'
 import { evaluateEligibility } from '@/domain/policies/eligibility'
 import { compareWithBaseline } from '@/domain/services/baseline-comparison'
@@ -104,6 +105,11 @@ function composeSummary({ model, record }: PreparedScenario): DecisionSummaryDto
       responseSpeedUnconfirmed: responseSpeedUnconfirmedIn(
         model,
         comparesBaseline ? [selection, baselineSelection] : [selection],
+      ),
+      seatSubscriptionOptions: optionIdsOfKind(
+        model,
+        comparesBaseline ? [selection, baselineSelection] : [selection],
+        'seat',
       ),
     })
     return toStatementDto(
@@ -292,9 +298,18 @@ function responseSpeedUnconfirmedIn(
 }
 
 function gpuOptionIds(model: ScenarioModel, selections: readonly Selection[]): string[] {
+  return optionIdsOfKind(model, selections, 'gpu')
+}
+
+/** 선택 조합에 포함된 대안 중 해당 종류의 대안 ID다. 기준정보의 대안 순서를 따른다. */
+function optionIdsOfKind(
+  model: ScenarioModel,
+  selections: readonly Selection[],
+  kind: DeploymentOption['kind'],
+): string[] {
   const selectedIds = new Set(selections.flatMap((selection) => Object.values(selection)))
   return model.options
-    .filter((option) => option.kind === 'gpu' && selectedIds.has(option.id))
+    .filter((option) => option.kind === kind && selectedIds.has(option.id))
     .map(({ id }) => id)
 }
 

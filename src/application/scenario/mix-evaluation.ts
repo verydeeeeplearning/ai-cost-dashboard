@@ -21,11 +21,16 @@ export function evaluateMix(model: ScenarioModel, selection: Selection): MixEval
   const result = buildDeploymentMix({
     workloads: model.workloads,
     options: model.options,
-    periods: model.periods.map(({ periodId, months }) => ({ periodId, months })),
+    periods: model.periods.map(({ periodId, months, employees }) => ({
+      periodId,
+      months,
+      employees,
+    })),
     demands: model.demands.map(({ workloadId, periodId, result: demand }) => ({
       workloadId,
       periodId,
       monthly: demand.monthly,
+      users: demand.users,
     })),
     selection,
   })

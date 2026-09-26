@@ -6,6 +6,7 @@ import {
   FakeReferenceDataRepository,
   measuredCurve,
   releaseWithPurchaseOption,
+  releaseWithSeatOption,
   RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
@@ -292,6 +293,54 @@ describe('BuildDeploymentMix', () => {
       { optionId: 'api-flagship', workloadIds: ['agent'], cumulative: usd('7200') },
       { optionId: 'gpu-rental', workloadIds: ['analysis'], cumulative: usd('17520') },
     ])
+  })
+})
+
+describe('BuildDeploymentMix 좌석형 대안', () => {
+  it('좌석형 칸은 업무 사용자 수로 산정한 좌석 비용을 보여주고, 자동 실행 업무의 칸은 차단한다', async () => {
+    // Act
+    const view = await mixOf(syntheticScenario(), releaseWithSeatOption())
+
+    // Assert: chat 사용자는 1년차 500명, 2년차 1,000명이고 연 결제 좌석 단가는 $25다.
+    expect(cellOf(view, 'chat', 'seat-team')).toMatchObject({
+      eligible: true,
+      periods: [
+        { periodId: 'Y1', cost: usd('150000') },
+        { periodId: 'Y2', cost: usd('300000') },
+      ],
+      cumulative: usd('450000'),
+    })
+    expect(cellOf(view, 'agent', 'seat-team')).toMatchObject({
+      eligible: false,
+      violations: [
+        { code: 'USAGE_MODE_UNSUPPORTED', required: 'automated', offered: 'interactive' },
+      ],
+    })
+  })
+
+  it('좌석형 대안을 선택하면 좌석 수와 좌석 비용 근거를 보여주고, 사용자 수 비중으로 배분한다', async () => {
+    // Arrange
+    const scenario = syntheticScenario({
+      selection: { chat: 'seat-team', analysis: 'seat-team', agent: 'api-flagship' },
+    })
+
+    // Act
+    const view = await mixOf(scenario, releaseWithSeatOption())
+
+    // Assert: 1년차 좌석은 chat 500명 + analysis 200명 = 700석이다.
+    const seat = view.selected.periods[0]?.options.find(({ optionId }) => optionId === 'seat-team')
+    expect(seat).toMatchObject({
+      seats: '700',
+      cost: usd('210000'),
+      allocations: [
+        { workloadId: 'chat', cost: usd('150000') },
+        { workloadId: 'analysis', cost: usd('60000') },
+      ],
+    })
+    expect(seat?.allocationEvidence.formulaId).toBe('shared.user_share_allocation')
+    expect(
+      cellOf(view, 'chat', 'seat-team')?.periods?.[0]?.evidence.map(({ formulaId }) => formulaId),
+    ).toEqual(['demand.period_tokens', 'seat.subscription_cost', 'shared.user_share_allocation'])
   })
 })
 

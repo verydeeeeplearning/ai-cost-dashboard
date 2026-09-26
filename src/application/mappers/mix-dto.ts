@@ -54,7 +54,7 @@ function selectedOptionTotals(result: MixResult): MixOptionTotalDto[] {
 }
 
 export function toOptionPeriodDto(option: MixOptionPeriod): OptionPeriodDto {
-  const { selfHostPeriod } = option
+  const { selfHostPeriod, seatSubscription } = option
   const dto: OptionPeriodDto = {
     optionId: option.optionId,
     workloadIds: Object.freeze([...option.workloadIds]),
@@ -91,6 +91,7 @@ export function toOptionPeriodDto(option: MixOptionPeriod): OptionPeriodDto {
             ? {}
             : { purchasedGpus: selfHostPeriod.purchasedGpus.toString() }),
         }),
+    ...(seatSubscription === undefined ? {} : { seats: seatSubscription.seats.toString() }),
   }
   return Object.freeze(dto)
 }

@@ -157,6 +157,8 @@ function reasonText(reason: DecisionReasonDto, context: StatementContext): strin
       return reasons.ESTIMATED_THROUGHPUT(join(reason.subjects.map(context.optionName)))
     case 'RESPONSE_SPEED_UNCONFIRMED':
       return reasons.RESPONSE_SPEED_UNCONFIRMED(join(reason.subjects.map(context.workloadName)))
+    case 'SEAT_USAGE_LIMIT':
+      return reasons.SEAT_USAGE_LIMIT(join(reason.subjects.map(context.optionName)))
     case 'NOT_COMPARABLE':
       return reasons.NOT_COMPARABLE(
         join(reason.subjects.map((code) => comparabilityIssues[code] ?? code)),

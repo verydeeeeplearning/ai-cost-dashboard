@@ -15,6 +15,7 @@ describe('createWorkload', () => {
     expect(workload.id).toBe('productivity')
     expect(workload.requiredTier).toBe('basic')
     expect(workload.demandProfile.multiplier.toString()).toBe('1.1')
+    expect(workload.usageMode).toBe('interactive')
     expect(Object.isFrozen(workload)).toBe(true)
     expect(Object.isFrozen(workload.demandProfile)).toBe(true)
   })
@@ -24,6 +25,7 @@ describe('createWorkload', () => {
     ['id', { id: '' }],
     ['name', { name: '   ' }],
     ['dataRequirement', { dataRequirement: 'cloud' as never }],
+    ['usageMode', { usageMode: 'batch' as never }],
   ])('%s 값이 형식에 맞지 않으면 거부한다', (field, overrides) => {
     // Act
     const error = captureError(() => createWorkload(workloadProps(overrides)))
