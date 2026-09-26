@@ -10,7 +10,7 @@ const DEFAULTS = {
   base: 'http://127.0.0.1:3100',
   // Playwright는 테스트를 실행할 때 test-results를 비우므로 캡처는 별도 폴더에 저장한다.
   out: 'captures',
-  routes: 'summary:/,mix:/mix,crossover:/crossover',
+  routes: 'summary:/,mix:/mix,crossover:/crossover,experiments:/experiments',
   viewports: 'w1920:1920x1080,w2560:2560x1440,w1440:1440x900',
   scheme: 'light',
 }

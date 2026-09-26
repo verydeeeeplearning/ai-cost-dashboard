@@ -7,6 +7,7 @@ import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision
 import { CreateDefaultScenario } from '@/application/use-cases/create-default-scenario'
 import { ExportResultCsv } from '@/application/use-cases/export-result-csv'
 import { ImportThroughputMeasurements } from '@/application/use-cases/import-throughput-measurements'
+import { RunOptimizationExperiments } from '@/application/use-cases/run-optimization-experiments'
 import { SwitchWorkloadSet } from '@/application/use-cases/switch-workload-set'
 import { CsvResultExporter } from '@/infrastructure/export/csv-result-exporter'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
@@ -27,6 +28,7 @@ export interface Container {
   readonly buildDeploymentMix: BuildDeploymentMix
   readonly composeDecisionSummary: ComposeDecisionSummary
   readonly analyzeCrossover: AnalyzeCrossover
+  readonly runOptimizationExperiments: RunOptimizationExperiments
   readonly exportResultCsv: ExportResultCsv
   readonly importThroughputMeasurements: ImportThroughputMeasurements
   readonly shareStateCodec: ShareStateCodec
@@ -55,6 +57,7 @@ export function createContainer(options: ContainerOptions = {}): Container {
     buildDeploymentMix: new BuildDeploymentMix(dependencies),
     composeDecisionSummary: new ComposeDecisionSummary(dependencies),
     analyzeCrossover: new AnalyzeCrossover(dependencies),
+    runOptimizationExperiments: new RunOptimizationExperiments(dependencies),
     exportResultCsv: new ExportResultCsv({ ...dependencies, exporter: new CsvResultExporter() }),
     importThroughputMeasurements: new ImportThroughputMeasurements({
       referenceData,

@@ -9,9 +9,12 @@ import { AnalyzeCrossover } from '@/application/use-cases/analyze-crossover'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
 import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
 import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision-summary'
+import { RunOptimizationExperiments } from '@/application/use-cases/run-optimization-experiments'
+import type { ExperimentSettingsInput } from '@/application/dtos/scenario-input'
 import {
   FakeHasher,
   FakeReferenceDataRepository,
+  releaseWithDiscounts,
   syntheticRelease,
   syntheticScenario,
 } from './application'
@@ -89,4 +92,30 @@ export async function crossoverFixture(
     new AnalyzeCrossover(dependencies).execute(scenario, settings).then(valueOf),
   ])
   return { scenario, overview, view }
+}
+
+/**
+ * 캐시·배치 단가가 있는 합성 기준정보로 계산한 최적화 실험 DTO다. 선택 조합의 누적 금액은 $35,520이다.
+ */
+export async function experimentsFixture(
+  experiments: ExperimentSettingsInput = {},
+  scenario: ScenarioInput = syntheticScenario(),
+  release: ScopedRelease = releaseWithDiscounts(),
+) {
+  const dependencies = {
+    referenceData: new FakeReferenceDataRepository(release),
+    hasher: new FakeHasher(),
+  }
+  const input: ScenarioInput = { ...scenario, experiments }
+  const [overview, view] = await Promise.all([
+    new CalculateScenario(dependencies).execute(input).then(valueOf),
+    new RunOptimizationExperiments(dependencies).execute(input).then(valueOf),
+  ])
+  return { scenario: input, overview, view }
+}
+
+/** 같은 업무(agent)에 캐시 사용과 배치 처리를 적용한 설정이다. 실험 간 중복 효과는 $382.5다. */
+export const OVERLAPPING_EXPERIMENTS: ExperimentSettingsInput = {
+  promptCaching: { enabled: true, workloadIds: ['agent'], readShare: '0.5', writeShare: '0.1' },
+  batchProcessing: { enabled: true, workloadIds: ['agent'], share: '0.5' },
 }

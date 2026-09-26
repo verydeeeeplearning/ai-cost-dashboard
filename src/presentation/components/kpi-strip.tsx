@@ -43,13 +43,13 @@ export function KpiStrip({ summary, rangeLabel, onShowEvidence, onEditBudget }: 
   const variance = kpis.budgetVariance
   return (
     <section aria-label={copy.label} className={styles.strip} data-layout-row>
-      <Tile
+      <KpiTile
         label={copy.requiredBudget}
         value={<CostValueCell cost={summary.budget.cumulative} compact />}
         note={copy.requiredBudgetNote(rangeLabel)}
         actions={[evidence('selected', COPY.totalsEvidence.selectedButton)]}
       />
-      <Tile
+      <KpiTile
         label={copy.savings}
         value={<DeltaValue cost={savings.difference} />}
         tone={toneOf(savings.difference)}
@@ -61,20 +61,20 @@ export function KpiStrip({ summary, rangeLabel, onShowEvidence, onEditBudget }: 
           evidence('baseline', COPY.totalsEvidence.baselineButton, copy.baselineEvidence),
         ]}
       />
-      <Tile
+      <KpiTile
         label={copy.perUser}
         value={<CostValueCell cost={kpis.costPerUserPerMonth.cost} compact />}
         note={copy.perUserNote(rangeLabel)}
         actions={[evidence('perUser', copy.perUserButton)]}
       />
-      <Tile
+      <KpiTile
         label={copy.perRequest}
         value={<CostValueCell cost={kpis.costPerRequest.cost} compact />}
         note={copy.perRequestNote(rangeLabel)}
         actions={[evidence('perRequest', copy.perRequestButton)]}
       />
       {variance === undefined ? (
-        <Tile
+        <KpiTile
           label={copy.budget}
           value={<span className={styles.missing}>{copy.budgetMissing}</span>}
           note={copy.budgetMissingNote}
@@ -87,7 +87,7 @@ export function KpiStrip({ summary, rangeLabel, onShowEvidence, onEditBudget }: 
           ]}
         />
       ) : (
-        <Tile
+        <KpiTile
           label={copy.budget}
           value={<DeltaValue cost={variance.variance} />}
           tone={toneOf(variance.variance)}
@@ -106,9 +106,9 @@ export function KpiStrip({ summary, rangeLabel, onShowEvidence, onEditBudget }: 
   )
 }
 
-type Tone = 'lower' | 'higher' | 'neutral'
+export type Tone = 'lower' | 'higher' | 'neutral'
 
-interface TileProps {
+export interface KpiTileProps {
   readonly label: string
   readonly value: ReactNode
   readonly note: string
@@ -116,7 +116,7 @@ interface TileProps {
   readonly tone?: Tone
 }
 
-function Tile({ label, value, note, actions, tone = 'neutral' }: TileProps) {
+export function KpiTile({ label, value, note, actions, tone = 'neutral' }: KpiTileProps) {
   const labelId = useId()
   const visibleActions = actions.filter((action) => action !== null)
   return (
@@ -132,7 +132,7 @@ function Tile({ label, value, note, actions, tone = 'neutral' }: TileProps) {
 }
 
 /** 차이 금액이다. 증가는 + 부호를 붙이고, 미산정은 사유와 함께 상태를 표시한다. */
-function DeltaValue({ cost }: { readonly cost: CostValueDto }) {
+export function DeltaValue({ cost }: { readonly cost: CostValueDto }) {
   return cost.status === 'calculated' ? (
     <span className={styles.amount}>{formatDelta(cost.value)}</span>
   ) : (
@@ -140,7 +140,7 @@ function DeltaValue({ cost }: { readonly cost: CostValueDto }) {
   )
 }
 
-function toneOf(cost: CostValueDto): Tone {
+export function toneOf(cost: CostValueDto): Tone {
   if (cost.status !== 'calculated' || Number(cost.value.amount) === 0) {
     return 'neutral'
   }

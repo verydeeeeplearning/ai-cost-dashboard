@@ -1,0 +1,259 @@
+.card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+}
+
+.card[data-enabled='true'] {
+  border-color: var(--line-strong);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.toggle {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.name {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.status {
+  flex: none;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.status[data-status='ready'] {
+  background: color-mix(in srgb, var(--good) 14%, var(--surface));
+  color: var(--good-ink);
+}
+
+.status[data-status='needs_input'] {
+  background: var(--accent-weak);
+  color: var(--accent-ink);
+}
+
+.status[data-status='invalid'] {
+  background: color-mix(in srgb, var(--crit) 12%, var(--surface));
+  color: var(--crit-ink);
+}
+
+.description {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.body {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding-top: 4px;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px 16px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  min-width: 0;
+}
+
+.label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.input,
+.select {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.input {
+  font-variant-numeric: tabular-nums;
+}
+
+.input::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.input[aria-invalid='true'],
+.select[aria-invalid='true'] {
+  border-color: var(--crit);
+}
+
+.note {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.error {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--crit-ink);
+}
+
+.scope {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 6px;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* 업무는 한 줄에 하나씩 두고, 적용할 수 없는 사유는 업무 이름 바로 뒤에 둔다. */
+.workloads {
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 13px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.check input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.check[data-skipped='true'] {
+  color: var(--muted);
+}
+
+.check:has(input:disabled) {
+  cursor: default;
+}
+
+.reason {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.missing {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--accent-ink);
+}
+
+.outcome {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.outcome p {
+  margin: 0;
+}
+
+.outcomeLine {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.outcomeLine[data-tone='lower'] {
+  color: var(--good-ink);
+}
+
+.outcomeLine[data-tone='higher'] {
+  color: var(--crit-ink);
+}
+
+.group {
+  display: grid;
+  gap: 2px;
+}
+
+.subTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+}
+
+/* 계산 결과가 편집 중인 설정보다 이전 입력 기준이면 상태와 결과를 흐리게 표시한다. 입력 칸은 흐리게 하지 않는다. */
+.card[data-stale='true'] .status,
+.card[data-stale='true'] .outcome {
+  opacity: 0.6;
+}

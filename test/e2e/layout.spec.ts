@@ -10,6 +10,7 @@ const ROUTES: readonly { readonly path: string; readonly ready: (page: Page) => 
   { path: '/', ready: (page) => page.getByRole('tablist', { name: '결정 질문' }) },
   { path: '/mix', ready: (page) => page.getByTestId('mix-results') },
   { path: '/crossover', ready: (page) => page.getByRole('group', { name: '연차 사용량' }) },
+  { path: '/experiments', ready: (page) => page.getByRole('region', { name: '실험 설정' }) },
 ]
 
 interface Box {
@@ -562,5 +563,101 @@ test.describe('전환 지점 화면 배치', () => {
     expect((headline?.y ?? Number.POSITIVE_INFINITY) + (headline?.height ?? 0)).toBeLessThanOrEqual(
       900,
     )
+  })
+})
+
+/** 비용 절감 실험 화면의 지표, 실험 설정, 실험 효과 영역과 효과 차트의 위치다. */
+function experimentsAreas(page: Page) {
+  return page.evaluate(() => {
+    const box = (element: Element | null) => {
+      const rect = element?.getBoundingClientRect()
+      return {
+        left: rect?.left ?? Number.NaN,
+        right: rect?.right ?? Number.NaN,
+        top: rect?.top ?? Number.NaN,
+        bottom: rect?.bottom ?? Number.NaN,
+        width: rect?.width ?? Number.NaN,
+      }
+    }
+    const main = document.querySelector('main')
+    const style = main === null ? undefined : getComputedStyle(main)
+    const padding =
+      style === undefined
+        ? Number.NaN
+        : parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)
+    return {
+      contentWidth: (main?.clientWidth ?? Number.NaN) - padding,
+      totals: box(document.querySelector('[aria-label="실험 결과 요약"]')),
+      settings: box(document.querySelector('[data-area="settings"]')),
+      effects: box(document.querySelector('[data-area="effects"]')),
+      chart: box(document.querySelector('[data-area="effects"] figure')),
+    }
+  })
+}
+
+test.describe('비용 절감 실험 화면 배치', () => {
+  for (const viewport of [
+    { width: 1920, height: 1080 },
+    { width: 1440, height: 900 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 실험 설정과 실험 효과를 한 행에 두고, 지표와 효과 차트가 첫 화면에 보인다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/experiments')
+      await expect(page.getByRole('region', { name: '실험 효과' })).toBeVisible()
+
+      const layout = await experimentsAreas(page)
+
+      expect(layout.totals.bottom).toBeLessThanOrEqual(layout.settings.top)
+      expect(Math.abs(layout.effects.top - layout.settings.top)).toBeLessThanOrEqual(1)
+      expect(layout.settings.right).toBeLessThanOrEqual(layout.effects.left)
+      expect(layout.effects.width / layout.contentWidth).toBeGreaterThanOrEqual(0.5)
+      expect(layout.chart.top).toBeLessThan(viewport.height)
+    })
+  }
+
+  for (const viewport of [
+    { width: 1920, height: 1080 },
+    { width: 1440, height: 900 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 실험 설정을 내려 보는 동안 실험 효과를 문맥 막대 아래에 고정하고 화면 안에 둔다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/experiments')
+      const settings = page.getByRole('region', { name: '실험 설정' })
+      for (const name of ['모델 구성', '컨텍스트 조정', '캐시 사용', '배치 처리', '약정 조건']) {
+        await settings.getByRole('checkbox', { name: `${name} 실험 켜기` }).check()
+      }
+      const effects = page.locator('[data-area="effects"]')
+      await expect(effects).toHaveCSS('position', 'sticky')
+
+      await page.evaluate(() => window.scrollTo(0, 900))
+      await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(900)
+
+      const [bar, box] = await Promise.all([
+        page.getByRole('banner', { name: '시나리오 정보' }).boundingBox(),
+        effects.boundingBox(),
+      ])
+      const gap = (box?.y ?? Number.NaN) - ((bar?.y ?? Number.NaN) + (bar?.height ?? Number.NaN))
+      // 고정 위치는 문맥 막대 높이(56px) + 24px이다. 막대가 2줄인 폭과 막대 테두리를 고려해 0~32px 사이를 허용한다.
+      expect(gap).toBeGreaterThanOrEqual(0)
+      expect(gap).toBeLessThanOrEqual(32)
+      expect((box?.y ?? 0) + (box?.height ?? Number.POSITIVE_INFINITY)).toBeLessThanOrEqual(
+        viewport.height,
+      )
+    })
+  }
+
+  test('390×844에서 실험 설정 다음에 실험 효과를 둔다', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/experiments')
+    await expect(page.getByRole('region', { name: '실험 효과' })).toBeAttached()
+
+    const layout = await experimentsAreas(page)
+
+    expect(layout.effects.top).toBeGreaterThanOrEqual(layout.settings.bottom)
+    expect(layout.settings.width).toBeCloseTo(layout.contentWidth, 0)
   })
 })

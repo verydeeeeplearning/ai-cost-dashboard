@@ -346,7 +346,7 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 ### Phase 6: 최적화 실험과 시나리오 저장
 
 **Goal**: 현재 시나리오의 복사본에 비용 절감 실험 6종을 적용해 다시 계산하는 화면과, 시나리오에 이름을 붙여 저장·불러오기·삭제하는 기능을 추가한다.
-**Status**: In Progress (6-1, 6-2 완료)
+**Status**: In Progress (6-1, 6-2, 6-3 완료)
 
 #### 설계 결정 (2026-09-26)
 
@@ -385,11 +385,16 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 - [ ] Test 6.3b: 저장 유스케이스
   - File(s): `save-scenario.test.ts`, `list-scenarios.test.ts`, `load-scenario.test.ts`, `delete-scenario.test.ts`
   - Scenarios: 저장, 목록, 불러오기, 삭제, 이름 중복과 덮어쓰기, 손상된 저장 항목 제외
-- [ ] Test 6.4: 화면
-  - File(s): `test/unit/presentation/components/experiments-screen.test.tsx`, `experiment-effect-chart.test.tsx`, `scenario-library.test.tsx`
-- [ ] Test 6.5: 흐름
-  - File(s): `test/e2e/experiments.spec.ts`, `test/e2e/scenario-library.spec.ts`, `test/e2e/layout.spec.ts`
-  - Scenarios: 실험 두 개를 켜면 결합 결과와 실험 간 중복 효과가 표시된다. 시나리오를 저장하고 새로 고친 뒤 목록에서 불러온다. 실험 화면이 3개 해상도 배치 규칙을 통과한다.
+- [x] Test 6.4a: 실험 화면
+  - File(s): `test/unit/presentation/components/experiments-screen.test.tsx`, `experiment-effect-chart.test.tsx`, `experiment-totals.test.tsx`, `test/unit/presentation/view-models/experiment-edits.test.ts`, `experiment-effect-chart.test.ts`, `experiment-text.test.ts`
+- [ ] Test 6.4b: 저장 화면
+  - File(s): `scenario-library.test.tsx`
+- [x] Test 6.5a: 실험 화면 흐름
+  - File(s): `test/e2e/experiments.spec.ts`, `test/e2e/layout.spec.ts`
+  - Scenarios: 실험을 켜고 값을 입력하면 계산 결과를 표시하고 새로 고쳐도 실험 설정을 유지한다. 실험 화면이 1920×1080, 2560×1440, 1440×900, 390×844 배치 규칙을 통과하고, 실험 설정을 내려 보는 동안 실험 효과를 문맥 막대 아래에 고정한다.
+- [ ] Test 6.5b: 저장 흐름
+  - File(s): `test/e2e/scenario-library.spec.ts`
+  - Scenarios: 시나리오를 저장하고 새로 고친 뒤 목록에서 불러온다.
 
 #### GREEN: Implement to Make Tests Pass
 - [x] Task 6.6: 캐시·배치 단가 기준정보와 API 비용 확장, 실험 서비스
@@ -398,8 +403,10 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
   - File(s): `src/application/use-cases/run-optimization-experiments.ts`, `src/application/scenario/experiment-settings.ts`, `src/application/dtos/experiments-view.ts`, `scenario-input.ts`, `mix-evaluation.ts`, `switch-workload-set.ts`, `scenario-schema.ts`, `experiment.ts`
 - [ ] Task 6.7b: 저장 유스케이스
   - File(s): `save-scenario.ts`, `list-scenarios.ts`, `load-scenario.ts`, `delete-scenario.ts`, `local-storage-scenario-repository.ts`
-- [ ] Task 6.8: `/experiments` 화면과 문맥 막대의 저장·불러오기
-  - File(s): `src/app/experiments/`, `src/presentation/components/experiments-screen.tsx`, `experiment-effect-chart.tsx`, `scenario-library.tsx`
+- [x] Task 6.8a: `/experiments` 화면
+  - File(s): `src/app/experiments/`, `src/presentation/components/experiments-screen.tsx`, `experiment-card.tsx`, `experiment-effect-chart.tsx`, `experiment-totals.tsx`, `experiment-workload-table.tsx`, `src/presentation/view-models/experiment-*.ts`, `nav-rail.tsx`, `container.ts`
+- [ ] Task 6.8b: 문맥 막대의 저장·불러오기
+  - File(s): `scenario-library.tsx`
 
 #### REFACTOR: Clean Up Code
 - [ ] Task 6.9: 시나리오 복사와 비교 코드를 요약 화면의 기준안 비교와 공유한다.
@@ -475,7 +482,7 @@ pnpm screens          # 3개 해상도 캡처 (화면 변경 단계)
 - Phase 3: 100%
 - Phase 4: 100%
 - Phase 5: 99% (5-1, 5-2, 5-3과 검토 결함 수정 4회 완료, main 반영 남음)
-- Phase 6: 45% (6-1 캐시·배치 단가와 실험 계산 서비스, 6-2 실험 설정과 실험 유스케이스 완료)
+- Phase 6: 70% (6-1 캐시·배치 단가와 실험 계산 서비스, 6-2 실험 설정과 실험 유스케이스, 6-3 실험 화면 완료)
 - Phase 7: 0%
 
 Overall: 57% (7단계 중 4단계 완료)
@@ -637,3 +644,12 @@ Overall: 57% (7단계 중 4단계 완료)
 - 계산 실행 ID: 계산할 수 있는 실험이 없으면 실험 화면은 다른 화면과 같은 실행 ID를 사용한다. 계산한 실험이 있으면 정규화한 실험 설정을 실행 ID에 포함하며, 다른 화면의 실행 ID는 실험 설정과 관계없이 같다.
 - 도메인 보완: 적용 가능 여부 함수가 실험 값 없이 종류만으로 판단하도록 입력 형식(`ApplicabilityTarget`)을 바꿨다. 따라서 화면은 실험 값을 입력하기 전에도 적용할 수 없는 업무와 사유를 표시할 수 있다. 또한 나눈 업무의 원래 ID를 찾을 때 `Object.hasOwn`을 사용해, 업무 ID가 'constructor' 같은 기본 속성 이름이어도 실험 범위를 올바르게 판단한다.
 - 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(모듈 195개, 위반 0건), 단위·통합 테스트 1,523개 통과(전체 구문 커버리지 98.9%, 분기 커버리지 92.4%, 실험 설정 검사와 실험 유스케이스 구문 커버리지 100%). 화면 변경이 없으므로 E2E와 캡처는 6-3에서 실행한다.
+
+### Phase 6-3 구현 (2026-09-26)
+
+- `/experiments` 화면(이동 막대의 '비용 절감 실험')을 추가했다. 화면 이름은 금지 표현('최적')을 피해 '비용 절감 실험'으로 정했다. 맨 위에는 기준 시나리오, 모든 실험 적용, 결합 차이, 실험 간 중복 효과의 지표 4개를 두고, 아래에는 실험 설정과 실험 효과를 둔다. 실험 효과는 실험별 비용 절감액 차트(실험별 절감액 합계는 점선 참고 막대), 업무별 실험 효과 표, 모든 실험을 함께 적용할 때 확인할 영향으로 구성한다.
+- 실험 카드: 머리글의 확인란으로 실험을 켜고, 상태(꺼짐, 입력 필요, 입력 오류, 계산함)를 표시한다. 처음 켜는 실험은 적용할 수 있는 업무를 모두 고르고 입력 칸은 비워 둔다. 비율은 백분율로 입력해 비율로 기록하고, 약정 조건은 현재 단가 조건을 고를 수 없게 했다. 적용할 수 없는 업무는 사유를 업무 옆에 표시하고 고를 수 없게 하되, 이미 고른 업무는 뺄 수 있도록 선택을 유지한다. 따라서 계산 결과에서 '적용하지 않은 업무' 목록은 반복하지 않는다.
+- 넓은 화면 배치: 결과 영역의 폭이 1080px 이상이면 실험 설정(480~540px)과 실험 효과를 한 행에 두고, 실험 설정을 내려 보는 동안 실험 효과를 문맥 막대 아래에 고정한다. 실험 효과가 화면보다 길면(1440×900, 1536×864) 영역의 높이를 화면 높이로 제한하고 영역 안에서 스크롤한다. 또한 결과 영역의 폭이 2100px 이상(2560×1440)이면 실험 카드를 2열로 두어 실험 설정 열이 실험 효과 열보다 지나치게 길어지지 않게 했다. 캡처 검토에서 처음 배치(실험 설정 1열, 고정 없음)는 1920×1080에서 실험 설정 열이 1,964px, 실험 효과 열이 864px이라 오른쪽이 비는 문제가 있어 이 배치로 바꿨다.
+- 캡처 검토에서 함께 고친 항목: 첫째, 업무별 표의 열 제목을 '실험별 차이'와 '모든 실험 적용' 묶음의 2단 제목으로 바꿔 1440px에서 열 제목이 3줄로 줄바꿈되지 않게 했다. 둘째, 지표 '결합 절감액 -$388K'처럼 절감액에 음수가 붙는 혼동을 없애기 위해 '결합 차이'로 이름을 바꿨다. 셋째, 결합 절감액이 실험별 절감액 합계보다 크면 지표 이름을 '실험 간 상승 효과'로 바꾸고 금액을 양수로 표시한다. 넷째, 변화율이 0이면 '0% 높음' 대신 '변화 없음'으로 표시한다.
+- 실제 기준정보 확인: 기본 조합의 Open API 대안에는 캐시 단가와 배치 할인율이 없으므로(알려진 문제 'open-api-cache-batch-missing'), 기본 조합에서 캐시 사용과 배치 처리 실험은 적용할 업무가 없다고 표시한다. 약정 조건을 온디맨드로 바꾸면 NeoCloud A100의 단가($2.21/GPU시간)가 1년 예약 단가($1.28)보다 높아 비용 증가로 표시된다.
+- 품질 기준 결과: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm lint:arch`(모듈 210개, 위반 0건), 단위·통합 테스트 1,573개 통과(구문 커버리지 98.7%, 분기 커버리지 91.6%), `pnpm build`, E2E 79개 통과(실험 화면 흐름 3개와 배치 규칙 13개 추가). 캡처는 `captures/p6-3c`에 있으며, 1920×1080, 2560×1440, 1440×900, 1536×864, 390×844에서 가로 넘침이 없다.

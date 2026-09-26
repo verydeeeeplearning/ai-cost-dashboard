@@ -1,0 +1,336 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi, type Mock } from 'vitest'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { ApplicationError, failure } from '@/application/errors'
+import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
+import { RunOptimizationExperiments } from '@/application/use-cases/run-optimization-experiments'
+import {
+  ExperimentsScreen,
+  type ExperimentsServices,
+} from '@/presentation/components/experiments-screen'
+import {
+  FakeHasher,
+  FakeReferenceDataRepository,
+  releaseWithDiscounts,
+  syntheticScenario,
+} from '../../../support/application'
+import { OVERLAPPING_EXPERIMENTS } from '../../../support/presentation'
+
+function setup(
+  initialScenario: ScenarioInput = syntheticScenario(),
+  overrides: Partial<ExperimentsServices> = {},
+) {
+  const dependencies = {
+    referenceData: new FakeReferenceDataRepository(releaseWithDiscounts()),
+    hasher: new FakeHasher(),
+  }
+  const calculate = new CalculateScenario(dependencies)
+  const run = new RunOptimizationExperiments(dependencies)
+  const services: ExperimentsServices = {
+    calculateScenario: (input) => calculate.execute(input),
+    runExperiments: (input) => run.execute(input),
+    ...overrides,
+  }
+  const onScenarioChange = vi.fn()
+  const onStartWithDefault = vi.fn()
+  render(
+    <ExperimentsScreen
+      initialScenario={initialScenario}
+      services={services}
+      onScenarioChange={onScenarioChange}
+      onStartWithDefault={onStartWithDefault}
+    />,
+  )
+  return { onScenarioChange, onStartWithDefault, user: userEvent.setup() }
+}
+
+const lastScenario = (mock: Mock) => mock.mock.calls.at(-1)?.[0] as ScenarioInput
+
+describe('ExperimentsScreen', () => {
+  it('실험 6종을 꺼진 상태로 표시하고, 기준 시나리오의 누적 비용을 표시한다', async () => {
+    // Act
+    setup()
+
+    // Assert
+    const settings = await screen.findByRole('region', { name: '실험 설정' })
+    expect(within(settings).getAllByRole('checkbox', { name: /실험 켜기$/ })).toHaveLength(6)
+    expect(within(settings).getAllByText('꺼짐')).toHaveLength(6)
+    const totals = screen.getByRole('region', { name: '실험 결과 요약' })
+    expect(within(totals).getByText('$35.5K')).toBeInTheDocument()
+    expect(within(totals).getByText('계산한 실험 없음')).toBeInTheDocument()
+    expect(screen.getByText(/계산한 실험이 없다/)).toBeInTheDocument()
+  })
+
+  it('실험을 처음 켜면 적용할 수 있는 업무를 모두 고르고, 값을 입력하기 전에는 입력 필요로 표시한다', async () => {
+    // Arrange
+    const { onScenarioChange, user } = setup()
+
+    // Act
+    await user.click(await screen.findByRole('checkbox', { name: '캐시 사용 실험 켜기' }))
+
+    // Assert
+    const card = screen.getByRole('region', { name: '캐시 사용' })
+    await waitFor(() => expect(within(card).getByText('입력 필요')).toBeInTheDocument())
+    expect(within(card).getByRole('checkbox', { name: '업무 chat' })).toBeChecked()
+    expect(within(card).getByRole('checkbox', { name: '업무 agent' })).toBeChecked()
+    const gpu = within(card).getByRole('checkbox', { name: '업무 analysis' })
+    expect(gpu).toBeDisabled()
+    expect(gpu).toHaveAccessibleDescription('GPU 대안 선택')
+    expect(within(card).getByText('입력할 값: 캐시 읽기 비중(%), 캐시 쓰기 비중(%)')).toBeVisible()
+    expect(lastScenario(onScenarioChange).experiments?.promptCaching).toEqual({
+      enabled: true,
+      workloadIds: ['chat', 'agent'],
+      readShare: '',
+      writeShare: '',
+    })
+  })
+
+  it('백분율로 입력한 값을 비율로 기록하고, 계산한 실험의 기준 대비 차이를 표시한다', async () => {
+    // Arrange
+    const { onScenarioChange, user } = setup()
+    await user.click(await screen.findByRole('checkbox', { name: '캐시 사용 실험 켜기' }))
+    const card = screen.getByRole('region', { name: '캐시 사용' })
+    await user.click(within(card).getByRole('checkbox', { name: '업무 agent' }))
+
+    // Act
+    await user.type(within(card).getByLabelText('캐시 읽기 비중(%)'), '50')
+    await user.type(within(card).getByLabelText('캐시 쓰기 비중(%)'), '10')
+
+    // Assert
+    await waitFor(() => expect(within(card).getByText('계산함')).toBeInTheDocument())
+    expect(lastScenario(onScenarioChange).experiments?.promptCaching).toEqual({
+      enabled: true,
+      workloadIds: ['chat'],
+      readShare: '0.5',
+      writeShare: '0.1',
+    })
+    expect(within(card).getByText('기준 대비 -$1.53K(4.31% 낮음)')).toBeInTheDocument()
+    expect(within(card).getByText('적용 업무 1개 · 제외 업무 0개')).toBeInTheDocument()
+  })
+
+  it('범위를 벗어난 값은 입력 칸 아래에 오류를 표시하고 입력 오류로 표시한다', async () => {
+    // Arrange
+    const { user } = setup()
+    await user.click(await screen.findByRole('checkbox', { name: '배치 처리 실험 켜기' }))
+    const card = screen.getByRole('region', { name: '배치 처리' })
+
+    // Act
+    await user.type(within(card).getByLabelText('배치 처리 비중(%)'), '150')
+
+    // Assert
+    await waitFor(() => expect(within(card).getByText('입력 오류')).toBeInTheDocument())
+    const input = within(card).getByLabelText('배치 처리 비중(%)')
+    expect(input).toHaveAttribute('aria-invalid', 'true')
+    expect(input).toHaveAccessibleDescription(/0%보다 크고 100% 이하로 입력한다\./)
+  })
+
+  it('입력 칸 하나에 속하지 않는 오류는 실험 카드에 표시한다', async () => {
+    // Arrange
+    const { user } = setup()
+    await user.click(await screen.findByRole('checkbox', { name: '캐시 사용 실험 켜기' }))
+    const card = screen.getByRole('region', { name: '캐시 사용' })
+
+    // Act
+    await user.type(within(card).getByLabelText('캐시 읽기 비중(%)'), '70')
+    await user.type(within(card).getByLabelText('캐시 쓰기 비중(%)'), '40')
+
+    // Assert
+    await waitFor(() => expect(within(card).getByText('입력 오류')).toBeInTheDocument())
+    expect(
+      within(card).getByText('캐시 읽기 비중과 쓰기 비중의 합은 100% 이하여야 한다.'),
+    ).toBeVisible()
+  })
+
+  it('하위 대안과 여유율은 고르거나 입력한 값을 그대로 기록하고, 실험을 끄면 입력 칸을 숨긴다', async () => {
+    // Arrange
+    const { onScenarioChange, user } = setup()
+    await user.click(await screen.findByRole('checkbox', { name: '모델 구성 실험 켜기' }))
+    await user.click(screen.getByRole('checkbox', { name: 'GPU 운영 조건 실험 켜기' }))
+    const routing = screen.getByRole('region', { name: '모델 구성' })
+    const gpu = screen.getByRole('region', { name: 'GPU 운영 조건' })
+
+    // Act
+    await user.selectOptions(within(routing).getByLabelText('하위 대안'), 'api-balanced')
+    await user.type(within(gpu).getByLabelText('여유율(배)'), '1.2')
+    await user.click(screen.getByRole('checkbox', { name: 'GPU 운영 조건 실험 켜기' }))
+
+    // Assert
+    const experiments = lastScenario(onScenarioChange).experiments
+    expect(experiments?.modelRouting?.routedOptionId).toBe('api-balanced')
+    expect(experiments?.gpuOperations).toEqual({
+      enabled: false,
+      utilization: '',
+      headroomFactor: '1.2',
+    })
+    expect(within(gpu).queryByLabelText('여유율(배)')).not.toBeInTheDocument()
+    await waitFor(() => expect(within(gpu).getByText('꺼짐')).toBeInTheDocument())
+  })
+
+  it('실험 두 개를 함께 적용하면 결합 결과와 실험 간 중복 효과를 표시한다', async () => {
+    // Act
+    setup({ ...syntheticScenario(), experiments: OVERLAPPING_EXPERIMENTS })
+
+    // Assert
+    const totals = await screen.findByRole('region', { name: '실험 결과 요약' })
+    await waitFor(() => expect(within(totals).getByText('$32.6K')).toBeInTheDocument())
+    expect(within(totals).getByText('-$2.95K')).toBeInTheDocument()
+    expect(within(totals).getByText('$383')).toBeInTheDocument()
+    expect(screen.getByText(/^실험 간 중복 효과 \$383:/)).toBeInTheDocument()
+  })
+
+  it('업무별로 기준 금액, 실험별 차이, 결합 결과를 표로 표시한다', async () => {
+    // Act
+    setup({ ...syntheticScenario(), experiments: OVERLAPPING_EXPERIMENTS })
+
+    // Assert
+    const table = await screen.findByRole('table', { name: '업무별 실험 효과' })
+    await waitFor(() =>
+      expect(within(table).getByRole('columnheader', { name: '캐시 사용' })).toBeVisible(),
+    )
+    // 열 제목은 2단이다. 위 행은 실험별 차이와 모든 실험 적용 묶음이고, 아래 행은 실험 이름과 결합 결과 항목이다.
+    const [groups, columns] = within(table).getAllByRole('row')
+    expect(
+      within(groups ?? table)
+        .getAllByRole('columnheader')
+        .map((header) => [header.textContent, header.getAttribute('colspan')]),
+    ).toEqual([
+      ['업무', null],
+      ['기준 시나리오', null],
+      ['실험별 차이', '2'],
+      ['모든 실험 적용', '2'],
+    ])
+    expect(
+      within(columns ?? table)
+        .getAllByRole('columnheader')
+        .map((header) => header.textContent),
+    ).toEqual(['캐시 사용', '배치 처리', '누적 비용', '기준 대비 차이'])
+    const agent = within(table).getByRole('row', { name: /업무 agent/ })
+    expect(
+      within(agent)
+        .getAllByRole('cell')
+        .map((cell) => cell.textContent),
+    ).toEqual(['$7.2K', '-$1.53K', '-$1.8K', '$4.25K', '-$2.95K'])
+  })
+
+  it('모델 구성 실험은 적용하지 않은 업무의 사유와 품질 영향을 표시한다', async () => {
+    // Act
+    setup({
+      ...syntheticScenario(),
+      experiments: {
+        modelRouting: {
+          enabled: true,
+          workloadIds: ['chat', 'analysis', 'agent'],
+          topShare: '0.3',
+          routedOptionId: 'api-balanced',
+        },
+      },
+    })
+
+    // Assert
+    const card = await screen.findByRole('region', { name: '모델 구성' })
+    await waitFor(() => expect(within(card).getByText('계산함')).toBeInTheDocument())
+    expect(within(card).getByLabelText('하위 대안')).toHaveValue('api-balanced')
+    expect(within(card).getByLabelText('상위 모델 비중(%)')).toHaveValue('30')
+    // agent 월 $200 중 70%를 api-balanced로 처리하면 월 $74다. 2년 누적 차이는 -$4,536이다.
+    expect(within(card).getByText('기준 대비 -$4.54K(12.8% 낮음)')).toBeInTheDocument()
+    expect(within(card).getByText('적용 업무 1개 · 제외 업무 2개')).toBeInTheDocument()
+    // 이미 고른 업무는 적용할 수 없는 사유가 생겨도 뺄 수 있도록 선택을 유지하고, 사유는 업무 옆에 한 번만 표시한다.
+    const chat = within(card).getByRole('checkbox', { name: '업무 chat' })
+    expect(chat).toBeChecked()
+    expect(chat).toBeEnabled()
+    expect(chat).toHaveAccessibleDescription('하위 대안의 품질 등급이 낮지 않음')
+    expect(within(card).getAllByText('하위 대안의 품질 등급이 낮지 않음')).toHaveLength(2)
+    const impact =
+      '업무 agent: 요청의 70%를 요구 품질 등급(Flagship)보다 낮은 Balanced 등급 대안으로 처리한다.'
+    expect(within(card).getByText(impact)).toBeInTheDocument()
+    const effects = screen.getByRole('region', { name: '실험 효과' })
+    expect(
+      within(effects).getByRole('list', { name: '모든 실험을 함께 적용할 때 확인할 영향' }),
+    ).toHaveTextContent(`모델 구성${impact}`)
+  })
+
+  it('GPU 운영 조건은 기준정보의 가동률과 여유율을 안내하고, 둘 중 하나 이상을 입력하게 한다', async () => {
+    // Arrange
+    const { user } = setup(
+      syntheticScenario({ throughput: { tokensPerGpuPerMonth: '30000000', source: 'estimated' } }),
+    )
+
+    // Act
+    await user.click(await screen.findByRole('checkbox', { name: 'GPU 운영 조건 실험 켜기' }))
+
+    // Assert
+    const card = screen.getByRole('region', { name: 'GPU 운영 조건' })
+    await waitFor(() =>
+      expect(within(card).getByText('가동률과 여유율 중 하나 이상을 입력한다.')).toBeVisible(),
+    )
+    expect(within(card).getByLabelText('목표 가동률(%)')).toHaveAccessibleDescription(
+      /^기준 가동률 75%\(Sheet!U1\)\./,
+    )
+    expect(within(card).getByLabelText('여유율(배)')).toHaveAccessibleDescription(
+      /^기준 여유율 1배\(Sheet!H1\)\./,
+    )
+    expect(within(card).getByText('적용할 수 있는 업무: 업무 analysis')).toBeInTheDocument()
+
+    // Act
+    await user.type(within(card).getByLabelText('목표 가동률(%)'), '90')
+
+    // Assert
+    await waitFor(() => expect(within(card).getByText('계산함')).toBeInTheDocument())
+    // analysis 월 토큰은 1년차 5천만, 2년차 1억이다. GPU당 월 처리량 3천만에서는 GPU 2개, 4개가 필요하고,
+    // 가동률 90%(처리량 3,600만)에서는 2개, 3개가 필요하다. 2년차 GPU 1개 × $1 × 730시간 × 12개월 = $8,760이다.
+    // 기준 시나리오는 API 업무 $18,000 + GPU (2 + 4)개 × $8,760 = $70,560이므로 변화율은 12.4%다.
+    expect(within(card).getByText('기준 대비 -$8.76K(12.4% 낮음)')).toBeInTheDocument()
+    expect(
+      within(card).getByText('GPU 가동률을 75%에서 90%로 높이면 요청 대기 시간이 늘 수 있다.'),
+    ).toBeInTheDocument()
+  })
+
+  it('비용이 바뀌지 않은 실험은 변화 없음으로 표시한다', async () => {
+    // Act
+    setup({
+      ...syntheticScenario(),
+      experiments: { gpuOperations: { enabled: true, utilization: '0.9', headroomFactor: '' } },
+    })
+
+    // Assert
+    // 기본 처리량(GPU당 월 10억 토큰)에서는 가동률을 높여도 analysis 업무에 필요한 GPU 수가 1개로 같다.
+    const card = await screen.findByRole('region', { name: 'GPU 운영 조건' })
+    await waitFor(() =>
+      expect(within(card).getByText('기준 대비 $0(변화 없음)')).toBeInTheDocument(),
+    )
+    const totals = screen.getByRole('region', { name: '실험 결과 요약' })
+    expect(within(totals).getByText('기준 시나리오 대비 변화 없음')).toBeInTheDocument()
+  })
+
+  it('약정 조건은 현재 단가 조건을 고를 수 없다', async () => {
+    // Arrange
+    const { user } = setup()
+
+    // Act
+    await user.click(await screen.findByRole('checkbox', { name: '약정 조건 실험 켜기' }))
+
+    // Assert
+    const card = screen.getByRole('region', { name: '약정 조건' })
+    const select = within(card).getByLabelText('새 단가 조건')
+    expect(within(select).getByRole('option', { name: '1년 예약(현재)' })).toBeDisabled()
+    expect(within(select).getByRole('option', { name: '온디맨드' })).toBeEnabled()
+  })
+
+  it('처음 계산이 실패하면 오류와 기본 시나리오로 시작 버튼을 표시한다', async () => {
+    // Arrange
+    const error = new ApplicationError('INVALID_SCENARIO', '시나리오 입력이 규칙을 벗어났다.', [
+      { path: 'periods.Y1.employees', code: 'OUT_OF_RANGE', message: '허용 범위를 벗어났다' },
+    ])
+    const { onStartWithDefault, user } = setup(syntheticScenario(), {
+      runExperiments: async () => failure(error),
+    })
+
+    // Act
+    await user.click(await screen.findByRole('button', { name: '기본 시나리오로 시작' }))
+
+    // Assert
+    expect(screen.getByRole('alert')).toHaveTextContent('INVALID_SCENARIO')
+    expect(onStartWithDefault).toHaveBeenCalledOnce()
+  })
+})

@@ -146,6 +146,49 @@ describe('createContainer', () => {
     expect(overview.ok).toBe(true)
   })
 
+  it('비용 절감 실험을 실제 기준정보로 계산하고, 실험을 켜지 않으면 다른 화면과 같은 계산 실행 ID를 사용한다', async () => {
+    // Arrange
+    const container = createContainer()
+    const scenario = await defaultScenario()
+    const mix = valueOf(await container.buildDeploymentMix.execute(scenario))
+
+    // Act
+    const off = valueOf(await container.runOptimizationExperiments.execute(scenario))
+    const on = valueOf(
+      await container.runOptimizationExperiments.execute({
+        ...scenario,
+        experiments: { commitment: { enabled: true, pricingCondition: 'on_demand' } },
+      }),
+    )
+
+    // Assert
+    expect(off.record.runId).toBe(mix.record.runId)
+    expect(off.experiments.map(({ status }) => status)).toEqual([
+      'disabled',
+      'disabled',
+      'disabled',
+      'disabled',
+      'disabled',
+      'disabled',
+    ])
+    expect(off.combined).toBeUndefined()
+    // 기본 조합의 Open API 대안에는 캐시 단가가 없고, research 업무는 GPU 대안(neocloud-a100)을 선택했다.
+    const caching = off.experiments.find(({ kind }) => kind === 'prompt_caching')
+    expect(caching?.applicability.map(({ skip }) => skip?.reason)).toEqual([
+      'NO_CACHE_PRICING',
+      'NO_CACHE_PRICING',
+      'GPU_OPTION',
+      'NO_CACHE_PRICING',
+    ])
+    expect(on.record.runId).not.toBe(mix.record.runId)
+    expect(on.base).toEqual(off.base)
+    // NeoCloud A100의 온디맨드 단가($2.21/GPU시간)는 1년 예약 단가($1.28)보다 높으므로 비용이 늘어난다.
+    expect(on.combined?.kinds).toEqual(['commitment'])
+    const difference = on.combined?.difference
+    expect(difference?.status).toBe('calculated')
+    expect(difference?.status === 'calculated' && Number(difference.value.amount) > 0).toBe(true)
+  })
+
   describe('기본 저장소', () => {
     afterEach(() => {
       vi.unstubAllGlobals()

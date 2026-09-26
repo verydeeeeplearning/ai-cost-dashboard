@@ -1,0 +1,190 @@
+.figure {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.description {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.toggle {
+  display: inline-flex;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+}
+
+.toggleButton {
+  font: inherit;
+  font-size: 12.5px;
+  padding: 3px 12px;
+  border: 0;
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.toggleButton + .toggleButton {
+  border-left: 1px solid var(--line);
+}
+
+.toggleButton[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.box {
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.empty {
+  margin: 0;
+  padding: 24px 16px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: var(--font-sans);
+}
+
+.svg text {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.zero {
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+}
+
+.svg .rowLabel {
+  fill: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.svg .value {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bar {
+  fill: var(--muted);
+}
+
+.row[data-tone='lower'] .bar {
+  fill: var(--good);
+}
+
+.row[data-tone='higher'] .bar {
+  fill: var(--crit);
+}
+
+.row[data-tone='higher'] .value {
+  fill: var(--crit-ink);
+}
+
+/* 실험별 절감액 합계는 계산한 시나리오가 아니므로 테두리만 그린다. */
+.row[data-reference='true'] .bar {
+  fill: var(--surface);
+  stroke: var(--ink-2);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.row[data-reference='true'] .rowLabel,
+.row[data-reference='true'] .value {
+  fill: var(--ink-2);
+  font-weight: 500;
+}
+
+.row[data-row='combined'] .bar {
+  fill: var(--accent);
+}
+
+.overlap {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.overlap[data-tone='overlap'] {
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  color: var(--ink);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table th,
+.table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table th:first-child {
+  text-align: left;
+}
+
+.table thead th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.table tr[data-reference='true'] {
+  color: var(--ink-2);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

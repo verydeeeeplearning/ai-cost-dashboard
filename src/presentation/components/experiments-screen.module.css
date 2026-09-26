@@ -1,0 +1,175 @@
+.screen {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.totals {
+  min-width: 0;
+}
+
+.totals[data-stale='true'],
+.effects[data-stale='true'] {
+  opacity: 0.6;
+}
+
+/*
+ * 실험 설정과 실험 효과의 배치는 결과 영역의 너비로 정한다. 좁은 폭에서는 실험 설정, 실험 효과 순서로 둔다. 넓은 폭에서는
+ * 실험 설정을 왼쪽 열에, 실험 효과를 오른쪽 열에 둔다. 문서 순서는 모든 폭에서 실험 설정, 실험 효과 순서다.
+ */
+.results {
+  min-width: 0;
+  container: experiments-results / inline-size;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+@container experiments-results (min-width: 1080px) {
+  .board {
+    grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  }
+
+  /*
+   * 실험 설정을 내려 보는 동안 실험 효과를 문맥 막대 아래에 고정한다. 실험 효과가 화면보다 길면 영역의 높이를 화면
+   * 높이로 제한하고 영역 안에서 스크롤하게 해, 차트와 표가 화면 밖으로 밀려나지 않게 한다.
+   */
+  .effects {
+    position: sticky;
+    top: calc(var(--bar-height) + 24px);
+    max-height: calc(100vh - var(--bar-height) - 40px);
+    overflow-y: auto;
+    border-left: 1px solid var(--line);
+    padding-left: 28px;
+  }
+}
+
+@container experiments-results (min-width: 1500px) {
+  .board {
+    grid-template-columns: 540px minmax(0, 1fr);
+  }
+}
+
+/* 매우 넓은 화면에서는 실험 카드를 2열로 두어 실험 설정 열이 실험 효과 열보다 지나치게 길어지지 않게 한다. */
+@container experiments-results (min-width: 2100px) {
+  .board {
+    grid-template-columns: minmax(0, 1100px) minmax(0, 1fr);
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.settings,
+.effects {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 26px;
+}
+
+.heading {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hint {
+  margin: -6px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.cards {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* 계산 상태는 실험 효과 제목 줄에 표시한다. 상태 문구가 없으면 공간을 차지하지 않는다. */
+.statusIdle {
+  display: inline-block;
+}
+
+.status {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--warn) 12%, var(--surface));
+  font-size: 12.5px;
+  color: var(--warn-ink);
+}
+
+.impacts {
+  display: grid;
+  gap: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.subheading {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.impactList {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.impactKind {
+  margin-right: 6px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.record {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

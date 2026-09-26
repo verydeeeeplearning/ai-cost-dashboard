@@ -1,0 +1,407 @@
+'use client'
+
+import { useId, useState, type ReactNode } from 'react'
+import type {
+  ExperimentOutcomeDto,
+  ExperimentResultDto,
+  GpuOperationsBaseDto,
+} from '@/application/dtos/experiments-view'
+import {
+  EXPERIMENT_SETTING_KEYS,
+  MAX_DECIMAL_TEXT_LENGTH,
+  RENTAL_PRICING_CONDITIONS,
+  type ExperimentKind,
+  type ExperimentSettingsInput,
+  type RentalPricingCondition,
+} from '@/application/dtos/scenario-input'
+import type { OptionOverviewDto } from '@/application/dtos/scenario-overview'
+import { COPY, PRICING_CONDITION_LABELS } from '@/presentation/copy'
+import {
+  experimentIssueText,
+  impactText,
+  missingText,
+  rateText,
+  skipReasonText,
+} from '@/presentation/view-models/experiment-text'
+import {
+  costStatusLabel,
+  formatDelta,
+  formatPercent,
+  tierLabel,
+} from '@/presentation/view-models/format'
+import { percentToRatio, ratioToPercent } from '@/presentation/view-models/percent'
+import styles from './experiment-card.module.css'
+import { toneOf } from './kpi-strip'
+
+/** 실험 하나의 설정이다. 실험 종류마다 설정 항목이 다르다. */
+export type ExperimentSettings = ExperimentSettingsInput[keyof ExperimentSettingsInput]
+
+/**
+ * 실험 설정의 입력 칸이다. percent는 백분율로 입력해 비율로 기록하고, decimal은 입력한 값을 그대로 기록한다. option은
+ * 하위 대안, pricing은 단가 조건을 고른다.
+ */
+interface FieldSpec {
+  readonly field: string
+  readonly type: 'percent' | 'decimal' | 'option' | 'pricing'
+}
+
+const FIELDS: Readonly<Record<ExperimentKind, readonly FieldSpec[]>> = {
+  model_routing: [
+    { field: 'routedOptionId', type: 'option' },
+    { field: 'topShare', type: 'percent' },
+  ],
+  context_reduction: [{ field: 'reduction', type: 'percent' }],
+  prompt_caching: [
+    { field: 'readShare', type: 'percent' },
+    { field: 'writeShare', type: 'percent' },
+  ],
+  batch_processing: [{ field: 'share', type: 'percent' }],
+  commitment: [{ field: 'pricingCondition', type: 'pricing' }],
+  gpu_operations: [
+    { field: 'utilization', type: 'percent' },
+    { field: 'headroomFactor', type: 'decimal' },
+  ],
+}
+
+interface ExperimentCardProps {
+  readonly result: ExperimentResultDto
+  /** 화면에서 편집 중인 설정이다. 계산 결과보다 먼저 바뀌므로 입력 칸과 켜기 상태는 이 값을 표시한다. */
+  readonly settings: ExperimentSettings
+  /** 시나리오의 단가 조건이다. 약정 조건 실험은 이 조건을 고를 수 없다. */
+  readonly pricingCondition: RentalPricingCondition
+  readonly options: readonly OptionOverviewDto[]
+  readonly gpuBase: GpuOperationsBaseDto
+  /** 계산 결과가 편집 중인 설정보다 이전 입력 기준이면 true다. */
+  readonly stale: boolean
+  readonly workloadName: (workloadId: string) => string
+  readonly optionName: (optionId: string) => string
+  readonly onToggle: (enabled: boolean) => void
+  readonly onValueChange: (field: string, value: string) => void
+  readonly onWorkloadChange: (workloadId: string, checked: boolean) => void
+}
+
+/** 설정 항목의 문자열 값이다. 설정이 없거나 항목이 없으면 빈 문자열이다. */
+function valueOf(settings: ExperimentSettings, field: string): string {
+  const value = (settings as Readonly<Record<string, unknown>> | undefined)?.[field]
+  return typeof value === 'string' ? value : ''
+}
+
+/**
+ * 비용 절감 실험 하나의 설정 카드다. 머리글에서 실험을 켜고 끄며, 켠 실험은 입력 칸, 적용 업무, 입력할 값, 계산 결과를
+ * 표시한다. 적용할 수 없는 업무는 사유를 표시하고 고를 수 없게 한다. 이미 고른 업무는 사유가 생겨도 뺄 수 있도록
+ * 선택을 유지한다.
+ */
+export function ExperimentCard(props: ExperimentCardProps) {
+  const { result, settings, stale, onToggle } = props
+  const baseId = useId()
+  const nameId = `${baseId}-name`
+  const copy = COPY.experiments
+  const name = copy.names[result.kind] ?? result.kind
+  const enabled = settings?.enabled === true
+  return (
+    <section
+      aria-labelledby={nameId}
+      className={styles.card}
+      data-kind={result.kind}
+      data-enabled={enabled}
+      data-stale={stale}
+    >
+      <div className={styles.header}>
+        <input
+          type="checkbox"
+          className={styles.toggle}
+          checked={enabled}
+          aria-label={copy.toggle(name)}
+          onChange={(event) => onToggle(event.target.checked)}
+        />
+        <h3 id={nameId} className={styles.name}>
+          {name}
+        </h3>
+        <span className={styles.status} data-status={result.status}>
+          {copy.statuses[result.status] ?? result.status}
+        </span>
+      </div>
+      <p className={styles.description}>{copy.descriptions[result.kind]}</p>
+      {enabled ? <CardBody {...props} baseId={baseId} /> : null}
+    </section>
+  )
+}
+
+function CardBody({
+  result,
+  settings,
+  pricingCondition,
+  options,
+  gpuBase,
+  workloadName,
+  optionName,
+  onValueChange,
+  onWorkloadChange,
+  baseId,
+}: ExperimentCardProps & { readonly baseId: string }) {
+  const copy = COPY.experiments
+  const [drafts, setDrafts] = useState<Readonly<Record<string, string>>>({})
+  const settingsPath = `experiments.${EXPERIMENT_SETTING_KEYS[result.kind]}`
+  const fields = FIELDS[result.kind]
+  const fieldPaths = new Set(fields.map(({ field }) => `${settingsPath}.${field}`))
+  const scoped = settings !== undefined && 'workloadIds' in settings
+  const cardIssues = result.issues.filter((issue) => !fieldPaths.has(issue.path))
+  const applicable = result.applicability.filter(({ skip }) => skip === undefined)
+  const sourceRef = (ref: string | undefined) => (ref === undefined ? '' : copy.sourceRef(ref))
+
+  const noteOf = (field: string): string | undefined => {
+    switch (field) {
+      case 'routedOptionId':
+        return copy.routedHint
+      case 'topShare':
+        return copy.topShareHint
+      case 'pricingCondition':
+        return copy.commitmentHint
+      case 'utilization':
+        return copy.utilizationHint(
+          formatPercent(gpuBase.utilization.value),
+          sourceRef(gpuBase.utilization.sourceRef),
+        )
+      case 'headroomFactor':
+        return copy.headroomHint(
+          gpuBase.headroomFactor.value,
+          sourceRef(gpuBase.headroomFactor.sourceRef),
+        )
+      default:
+        return undefined
+    }
+  }
+
+  const control = (spec: FieldSpec, props: ControlProps): ReactNode => {
+    const value = valueOf(settings, spec.field)
+    switch (spec.type) {
+      case 'percent':
+        return (
+          <input
+            {...props}
+            className={styles.input}
+            inputMode="decimal"
+            maxLength={MAX_DECIMAL_TEXT_LENGTH}
+            placeholder={copy.examples[spec.field]}
+            value={drafts[spec.field] ?? ratioToPercent(value)}
+            onChange={(event) => {
+              const text = event.target.value
+              setDrafts((current) => ({ ...current, [spec.field]: text }))
+              onValueChange(spec.field, text.trim() === '' ? '' : percentToRatio(text.trim()))
+            }}
+          />
+        )
+      case 'decimal':
+        return (
+          <input
+            {...props}
+            className={styles.input}
+            inputMode="decimal"
+            maxLength={MAX_DECIMAL_TEXT_LENGTH}
+            placeholder={copy.examples[spec.field]}
+            value={drafts[spec.field] ?? value}
+            onChange={(event) => {
+              const text = event.target.value
+              setDrafts((current) => ({ ...current, [spec.field]: text }))
+              onValueChange(spec.field, text.trim())
+            }}
+          />
+        )
+      case 'option':
+        return (
+          <select
+            {...props}
+            className={styles.select}
+            value={value}
+            onChange={(event) => onValueChange(spec.field, event.target.value)}
+          >
+            <option value="">{copy.routedPlaceholder}</option>
+            {options
+              .filter((option) => option.kind !== 'seat')
+              .map((option) => (
+                <option key={option.optionId} value={option.optionId}>
+                  {copy.routedOption(option.name, tierLabel(option.qualityTier))}
+                </option>
+              ))}
+          </select>
+        )
+      case 'pricing':
+        return (
+          <select
+            {...props}
+            className={styles.select}
+            value={value}
+            onChange={(event) => onValueChange(spec.field, event.target.value)}
+          >
+            <option value="">{copy.pricingPlaceholder}</option>
+            {RENTAL_PRICING_CONDITIONS.map((condition) => {
+              const label = PRICING_CONDITION_LABELS[condition] ?? condition
+              const current = condition === pricingCondition
+              return (
+                <option key={condition} value={condition} disabled={current}>
+                  {current ? copy.currentPricing(label) : label}
+                </option>
+              )
+            })}
+          </select>
+        )
+    }
+  }
+
+  return (
+    <div className={styles.body}>
+      <div className={styles.fields}>
+        {fields.map((spec) => {
+          const path = `${settingsPath}.${spec.field}`
+          const issue = result.issues.find((item) => item.path === path)
+          const note = noteOf(spec.field)
+          const id = `${baseId}-${spec.field}`
+          const errorId = `${id}-error`
+          const noteId = `${id}-note`
+          const describedBy = [
+            ...(issue === undefined ? [] : [errorId]),
+            ...(note === undefined ? [] : [noteId]),
+          ].join(' ')
+          return (
+            <div key={spec.field} className={styles.field}>
+              <label htmlFor={id} className={styles.label}>
+                {copy.fields[spec.field] ?? spec.field}
+              </label>
+              {control(spec, {
+                id,
+                'aria-invalid': issue !== undefined,
+                'aria-describedby': describedBy === '' ? undefined : describedBy,
+              })}
+              {issue === undefined ? null : (
+                <p id={errorId} className={styles.error}>
+                  {experimentIssueText(issue)}
+                </p>
+              )}
+              {note === undefined ? null : (
+                <p id={noteId} className={styles.note}>
+                  {note}
+                </p>
+              )}
+            </div>
+          )
+        })}
+      </div>
+      {scoped ? (
+        <fieldset className={styles.scope}>
+          <legend className={styles.legend}>{copy.fields.workloadIds}</legend>
+          <ul className={styles.workloads}>
+            {result.applicability.map(({ workloadId, skip }) => {
+              const checked = settings.workloadIds.includes(workloadId)
+              const reasonId = `${baseId}-${workloadId}-reason`
+              return (
+                <li key={workloadId} className={styles.workload}>
+                  <label className={styles.check} data-skipped={skip !== undefined}>
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      disabled={skip !== undefined && !checked}
+                      aria-describedby={skip === undefined ? undefined : reasonId}
+                      onChange={(event) => onWorkloadChange(workloadId, event.target.checked)}
+                    />
+                    <span>{workloadName(workloadId)}</span>
+                  </label>
+                  {skip === undefined ? null : (
+                    <span id={reasonId} className={styles.reason}>
+                      {skipReasonText(skip)}
+                    </span>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+          <p className={styles.note}>
+            {applicable.length === 0 ? copy.noApplicable : copy.workloadsHint}
+          </p>
+        </fieldset>
+      ) : (
+        <p className={styles.note}>
+          {applicable.length === 0
+            ? copy.noApplicable
+            : copy.applicableTo(
+                applicable.map(({ workloadId }) => workloadName(workloadId)).join(', '),
+              )}
+        </p>
+      )}
+      {result.status === 'needs_input' && result.missing.length > 0 ? (
+        <p className={styles.missing}>
+          {result.kind === 'gpu_operations' && result.missing.length > 1
+            ? copy.gpuHint
+            : missingText(result.missing)}
+        </p>
+      ) : null}
+      {cardIssues.map((issue, index) => (
+        <p key={`${index}:${issue.path}:${issue.code}`} className={styles.error}>
+          {experimentIssueText(issue)}
+        </p>
+      ))}
+      {result.outcome === undefined ? null : (
+        <OutcomeBlock
+          kind={result.kind}
+          outcome={result.outcome}
+          workloadName={workloadName}
+          optionName={optionName}
+        />
+      )}
+    </div>
+  )
+}
+
+interface ControlProps {
+  readonly id: string
+  readonly 'aria-invalid': boolean
+  readonly 'aria-describedby': string | undefined
+}
+
+/**
+ * 계산한 실험의 기준 대비 차이, 적용 범위, 비용 외에 확인할 영향이다. 적용하지 않은 업무의 사유는 적용 업무 목록이
+ * 표시하므로 반복하지 않는다.
+ */
+function OutcomeBlock({
+  kind,
+  outcome,
+  workloadName,
+  optionName,
+}: {
+  readonly kind: ExperimentKind
+  readonly outcome: ExperimentOutcomeDto
+  readonly workloadName: (workloadId: string) => string
+  readonly optionName: (optionId: string) => string
+}) {
+  const copy = COPY.experiments
+  const scope = outcome.scopes.find((item) => item.kind === kind)
+  const difference =
+    outcome.difference.status === 'calculated'
+      ? formatDelta(outcome.difference.value)
+      : costStatusLabel(outcome.difference.status)
+  return (
+    <div className={styles.outcome}>
+      <p className={styles.outcomeLine} data-tone={toneOf(outcome.difference)}>
+        {copy.outcome(difference, rateText(outcome.changeRate))}
+      </p>
+      {scope === undefined ? null : (
+        <>
+          <p className={styles.scopeLine}>
+            {copy.scope(String(scope.applied.length), String(scope.skipped.length))}
+          </p>
+          {scope.impacts.length === 0 ? null : (
+            <div className={styles.group}>
+              <p className={styles.subTitle}>{copy.impactsTitle}</p>
+              <ul className={styles.list}>
+                {scope.impacts.map((impact, index) => (
+                  <li key={`${index}:${impact.code}`}>
+                    {impactText(impact, workloadName, optionName)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </>
+      )}
+    </div>
+  )
+}

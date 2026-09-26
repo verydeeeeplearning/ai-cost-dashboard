@@ -1,0 +1,78 @@
+.wrap {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+/* 실험을 계산하지 않아 열이 2개뿐이면 표를 본문 폭만큼 늘리지 않는다. */
+.table[data-compact='true'] {
+  width: auto;
+  min-width: min(100%, 480px);
+}
+
+.caption {
+  caption-side: top;
+  padding-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.table tbody th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.table thead th {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--muted);
+  white-space: normal;
+  vertical-align: bottom;
+}
+
+/* 업무 열 제목만 왼쪽 정렬이다. 둘째 행의 첫 열 제목은 실험 이름이므로 금액 열과 같이 오른쪽 정렬이다. */
+.table thead tr:first-child th:first-child {
+  text-align: left;
+}
+
+/* 위 행의 묶음 제목은 아래 행의 열 제목 위에 가운데 정렬로 두고, 아래쪽 선으로 묶음 범위를 표시한다. */
+.table thead .group {
+  padding-bottom: 4px;
+  border-bottom-color: var(--line-strong);
+  color: var(--ink-2);
+  text-align: center;
+}
+
+.table td[data-tone='lower'] {
+  color: var(--good-ink);
+}
+
+.table td[data-tone='higher'] {
+  color: var(--crit-ink);
+}
+
+.note {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--muted);
+}
