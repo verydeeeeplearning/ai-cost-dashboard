@@ -18,6 +18,16 @@
   color: var(--muted);
 }
 
+.accountArea {
+  display: flex;
+  flex: 0 0 96px;
+  align-items: center;
+  justify-content: flex-end;
+  width: 96px;
+  min-height: 32px;
+  margin-left: auto;
+}
+
 /*
  * 항목 영역의 기본 폭을 480px로 두어, 항목이 한 줄을 넘어도 넓은 화면에서는 버튼이 오른쪽에 남게 한다. 폭이 좁아
  * 480px과 버튼을 한 줄에 둘 수 없으면 버튼은 다음 줄로 내려간다.

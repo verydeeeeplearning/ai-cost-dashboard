@@ -103,6 +103,11 @@ function rateTag(): { readonly current: string | undefined; readonly labels: str
 }
 
 describe('ContextBar', () => {
+  it('계정 영역을 전달받으면, 시나리오 준비 상태와 관계없이 표시한다', () => {
+    renderBar({ status: 'loading' }, { accountArea: <button type="button">로그인</button> })
+    expect(within(bar()).getByRole('button', { name: '로그인' })).toBeInTheDocument()
+  })
+
   it('기준정보 버전, 가격 기준, 검증 상태, 단가 조건, 통화, 계산 실행 ID를 표시한다', async () => {
     // Arrange
     const { overview } = await mixFixture()

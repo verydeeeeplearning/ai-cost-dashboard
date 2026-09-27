@@ -11,6 +11,7 @@ const executablePath =
 
 export default defineConfig({
   testDir: 'test/e2e',
+  testIgnore: ['platform/**'],
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
@@ -41,5 +42,10 @@ export default defineConfig({
     url: `http://127.0.0.1:${PORT}/mix`,
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,
+    env: {
+      NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: '',
+      CLERK_SECRET_KEY: '',
+      DATABASE_URL: '',
+    },
   },
 })

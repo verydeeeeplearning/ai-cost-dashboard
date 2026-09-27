@@ -1,6 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
+import dynamic from 'next/dynamic'
 import { useCallback, useMemo } from 'react'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { ContextBar, type ContextBarServices } from '@/presentation/components/context-bar'
@@ -23,6 +24,10 @@ const libraryServices: ScenarioLibraryServices = {
   deleteScenario: (id) => container.deleteScenario.execute(id),
 }
 
+const AuthArea = dynamic(() => import('./auth-area').then((module) => module.AuthArea), {
+  ssr: false,
+})
+
 /** 이동 막대의 링크에 현재 시나리오와 보기 상태를 붙인다. */
 export function NavRailClient() {
   const pathname = usePathname()
@@ -36,7 +41,7 @@ export function NavRailClient() {
 }
 
 /** 문맥 막대에 현재 시나리오, 시나리오 변경, 시나리오 불러오기, 유스케이스를 연결한다. */
-export function ContextBarClient() {
+export function ContextBarClient({ authEnabled = false }: { readonly authEnabled?: boolean }) {
   const { state, setScenario, replaceScenario } = useScenarioStore()
   const library = useMemo(
     () => ({ services: libraryServices, onLoad: replaceScenario }),
@@ -49,6 +54,7 @@ export function ContextBarClient() {
       onScenarioChange={setScenario}
       buildShareUrl={buildShareUrl}
       library={library}
+      {...(authEnabled ? { accountArea: <AuthArea /> } : {})}
     />
   )
 }

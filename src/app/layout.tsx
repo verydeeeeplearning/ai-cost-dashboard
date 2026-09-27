@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import { ClerkProvider } from '@clerk/nextjs'
+import { koKR } from '@clerk/localizations'
 import { AppShell } from '@/presentation/components/app-shell'
 import { COPY } from '@/presentation/copy'
 import '@/presentation/styles/tokens.css'
@@ -12,14 +14,20 @@ export const metadata: Metadata = {
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  const authEnabled = Boolean(
+    process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY,
+  )
+  const shell = (
+    <ScenarioStoreClient>
+      <AppShell nav={<NavRailClient />} bar={<ContextBarClient authEnabled={authEnabled} />}>
+        {children}
+      </AppShell>
+    </ScenarioStoreClient>
+  )
   return (
     <html lang="ko">
       <body>
-        <ScenarioStoreClient>
-          <AppShell nav={<NavRailClient />} bar={<ContextBarClient />}>
-            {children}
-          </AppShell>
-        </ScenarioStoreClient>
+        {authEnabled ? <ClerkProvider localization={koKR}>{shell}</ClerkProvider> : shell}
       </body>
     </html>
   )

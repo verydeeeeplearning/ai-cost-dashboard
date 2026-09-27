@@ -63,6 +63,9 @@ jobs:
       - name: 빌드
         run: pnpm build
 
+      - name: 정적 경로와 클라이언트 비밀 변수 확인
+        run: pnpm check:static
+
       - name: Playwright 브라우저 설치
         run: pnpm exec playwright install --with-deps chromium
 

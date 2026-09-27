@@ -21,9 +21,11 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
+    "test:e2e:platform": "playwright test --config playwright.platform.config.ts",
     "screens": "node scripts/capture-screens.mjs",
     "db:generate": "drizzle-kit generate",
     "db:check": "drizzle-kit check && tsx scripts/db-drift-check.ts",
+    "check:static": "node scripts/check-static-routes.mjs && node scripts/check-client-bundle.mjs",
     "db:deploy": "tsx scripts/db-deploy.ts",
     "db:local": "tsx scripts/db-local.ts"
   },

@@ -1,6 +1,14 @@
 'use client'
 
-import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react'
 import { MAX_DECIMAL_TEXT_LENGTH, type ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ExchangeRateDto, ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
 import type { Result } from '@/application/errors'
@@ -48,6 +56,8 @@ interface ContextBarProps {
   readonly download?: (file: ExportedFile) => void
   /** 저장한 시나리오를 다루는 기능이다. 없으면 시나리오 저장·불러오기 버튼을 표시하지 않는다. */
   readonly library?: ScenarioLibraryConnection
+  /** 인증 서비스의 계정 영역이다. Presentation 계층은 Clerk에 의존하지 않는다. */
+  readonly accountArea?: ReactNode
 }
 
 interface Calculated {
@@ -68,6 +78,7 @@ export function ContextBar({
   buildShareUrl,
   download,
   library,
+  accountArea,
 }: ContextBarProps) {
   const scenario = state.status === 'ready' ? state.scenario : undefined
   const [calculated, setCalculated] = useState<Calculated>()
@@ -127,6 +138,11 @@ export function ContextBar({
           notices={notices}
         />
       ) : null}
+      {accountArea === undefined ? null : (
+        <div className={styles.accountArea} data-testid="account-area">
+          {accountArea}
+        </div>
+      )}
     </header>
   )
 }

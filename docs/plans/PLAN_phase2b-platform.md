@@ -2953,22 +2953,22 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 4-2 `proxy.ts`, `ClerkProvider`, 정적 렌더링 유지
 
 **RED**
-- [ ] Test 4.9: `test/unit/infrastructure/auth/authorized-parties.test.ts`
+- [x] Test 4.9: `test/unit/infrastructure/auth/authorized-parties.test.ts`
   - '허용 출처는 https://가 붙은 VERCEL_PROJECT_PRODUCTION_URL, VERCEL_URL, VERCEL_BRANCH_URL이며, 중복을 제거한다'
   - '로컬 주소(3000, 3100, 3200 포트)는 VERCEL_ENV가 없을 때만 포함한다'
 - [ ] Test 4.9의 추가 파일: `test/unit/app/proxy-matcher.test.ts`(`src/proxy.ts`의 `config.matcher`를 가져와 정규식으로 변환한다. `@clerk/nextjs/server`는 테스트 대역으로 대체한다)
   - '인증이 필요한 경로(B, C1, C2, D, E, F, G1~G4, H 묶음)는 matcher에 포함되고, 익명 경로(A1~A4, G5, G6)와 웹훅(C3)은 제외된다'
-- [ ] Test 4.10: `scripts/check-static-routes.mjs`(빌드 결과에서 조회 화면 6개가 정적인지 확인)와 품질 명령 연결. 첫 실행에서 Clerk 추가 전 빌드로 통과를 확인하고, 동적 렌더링을 만드는 변이(`auth()` 호출을 레이아웃에 추가)로 실패를 확인한다. 또한 `scripts/check-client-bundle.mjs`(빌드 결과의 클라이언트 번들 `.next/static/**`에 서버 비밀 변수 이름 `CLERK_SECRET_KEY`, `CLERK_WEBHOOK_SIGNING_SECRET`, `DATABASE_URL`, `BACKUP_`이 없는지 확인)를 추가하고, 변이(Client Component에서 `process.env.CLERK_SECRET_KEY` 참조)로 실패를 확인한다(보안 S10)
-- [ ] Test 4.11: 공개 E2E `test/e2e/platform-off.spec.ts`
+- [x] Test 4.10: `scripts/check-static-routes.mjs`(빌드 결과에서 조회 화면 6개가 정적인지 확인)와 품질 명령 연결. 첫 실행에서 Clerk 추가 전 빌드로 통과를 확인하고, 동적 렌더링을 만드는 변이(`auth()` 호출을 레이아웃에 추가)로 실패를 확인한다. 또한 `scripts/check-client-bundle.mjs`(빌드 결과의 클라이언트 번들 `.next/static/**`에 서버 비밀 변수 이름 `CLERK_SECRET_KEY`, `CLERK_WEBHOOK_SIGNING_SECRET`, `DATABASE_URL`, `BACKUP_`이 없는지 확인)를 추가하고, 변이(Client Component에서 `process.env.CLERK_SECRET_KEY` 참조)로 실패를 확인한다(보안 S10). Clerk SDK 자체의 변수 이름 1건은 값이 아니므로, 정확한 SDK 참조만 예외로 두고, 앱 소스의 참조와 실제 비밀 값 포함은 거부한다(Notes의 4-2 기록)
+- [x] Test 4.11: 공개 E2E `test/e2e/platform-off.spec.ts`
   - '플랫폼 설정이 없으면, 계정 영역을 표시하지 않고, 플랫폼 API는 503이다'. 프로젝트에 저장 버튼의 확인은 단계 5의 Test 5.37에서 추가한다
 - [ ] Test 4.12: 플랫폼 E2E 실행 환경과 `test/e2e/platform/public-pages.spec.ts`. 실행 환경은 `playwright.platform.config.ts`(Test Strategy의 플랫폼 E2E 절), `clerk-setup` 프로젝트(`test/e2e/platform/clerk.setup.ts`), `package.json`의 `test:e2e:platform`, 공개 설정의 `testIgnore: ['platform/**']`와 webServer의 빈 플랫폼 변수(`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `DATABASE_URL`), `next.config.ts`의 `distDir`(`NEXT_DIST_DIR`)를 포함한다
   - '로그인하지 않은 방문자의 조회 화면 요청에 /api/ 요청이 없다'
   - '계정 영역은 clerk-js를 불러오기 전과 후에 같은 크기다(배치 이동 없음)'
 
 **GREEN**
-- [ ] Task 4.13: `src/proxy.ts`(설정이 있으면, `clerkMiddleware({ authorizedParties })`, 없으면, 통과 함수, matcher `/api/((?!health|catalog|shared-revision|webhooks).*)`는 Next.js가 빌드 시점에 정적으로 분석하므로, `config`에 문자열 상수로 직접 작성)
-- [ ] Task 4.14: `src/app/layout.tsx`에 설정이 있을 때만 `ClerkProvider`(`dynamic` 없음, `<body>` 안, `koKR` 문구)를 추가한다
-- [ ] Task 4.15: `src/app/auth-area.tsx`(Client Component: 로그인 버튼, 사용자 메뉴), Presentation `ContextBar`에 계정 영역 속성(slot) 추가
+- [x] Task 4.13: `src/proxy.ts`(설정이 있으면, `clerkMiddleware({ authorizedParties })`, 없으면, 통과 함수, matcher `/api/((?!health|catalog|shared-revision|webhooks).*)`는 Next.js가 빌드 시점에 정적으로 분석하므로, `config`에 문자열 상수로 직접 작성)
+- [x] Task 4.14: `src/app/layout.tsx`에 설정이 있을 때만 `ClerkProvider`(`dynamic` 없음, `<body>` 안, `koKR` 문구)를 추가한다
+- [x] Task 4.15: `src/app/auth-area.tsx`(Client Component: 로그인 버튼, 사용자 메뉴), Presentation `ContextBar`에 계정 영역 속성(slot) 추가
 
 **REFACTOR**
 - [ ] Task 4.16: 공개 E2E를 플랫폼 키 없이 실행해 2A E2E 184개가 통과하는지 확인한다(조사 확인 항목 C10). 또한 방문자에게 설정되는 쿠키와 외부 요청을 측정해 Notes에 기록한다(조사 확인 항목 C6)
@@ -3083,8 +3083,8 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### Quality Gate
 
 - [ ] 공통 품질 기준을 모두 충족했다
-- [ ] 정적 렌더링과 클라이언트 번들 확인 명령(`pnpm check:static`)을 품질 명령과 CI에 추가했다
-- [ ] Clean Architecture: Clerk 서버 패키지는 `src/infrastructure/auth/`에서만, Clerk 화면 패키지는 `src/app/`에서만 가져온다
+- [x] 정적 렌더링과 클라이언트 번들 확인 명령(`pnpm check:static`)을 품질 명령과 CI에 추가했다
+- [x] Clean Architecture: Clerk 서버 패키지는 `src/infrastructure/auth/`에서만, Clerk 화면 패키지는 `src/app/`에서만 가져온다
 - [ ] 변이 확인(제거된 자격 포함, 웹훅 중복 확인 제거, 출처 확인 제거, 이동 주소 확인 제거)을 검출했다
 - [ ] 캡처 검토에서 계정 영역의 배치 이동이 없다
 - [ ] 방문자 쿠키와 요청의 측정 결과가 개인정보 처리 안내와 일치한다
@@ -3811,3 +3811,9 @@ Overall: 31%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - RED 기록(4-1): Clerk 행위자와 신원 공급자 테스트 파일 2개가 어댑터 모듈 누락으로 실패했다. 서버 구성 루트의 설정별 선택 테스트 2개는 `identity` 함수 누락으로 실패했다.
 - GREEN과 REFACTOR 기록(4-1): Clerk 세션 ID로 사용자 행을 조회하고, 활성 구성원 자격과 플랫폼 역할만 행위자에 포함한다. 사용자 행이 없으면, 등록 전 행위자이고, 삭제 처리한 사용자나 세션이 없으면, 익명 행위자다. 신원 공급자는 Backend API에서 기본 이메일의 확인 상태를 다시 조회하고, 오류는 `IDENTITY_PROVIDER_UNAVAILABLE`로 바꾼다. 서버 구성 루트는 Clerk 설정의 유무에 따라 실제 어댑터와 미설정 어댑터를 선택한다. PGlite·구성 루트 테스트 11개가 통과했다. 임시 위반 파일의 Clerk 서버 API, Clerk 화면 구성 요소, 플랫폼 API 클라이언트 가져오기를 `lint:arch`의 새 규칙 3개가 각각 검출했고, 파일을 제거한 뒤 위반 0건이다.
 - 품질 명령(4-1 로컬 작업, 2026-09-28): 현재 정의된 `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 모두 통과했다. 전체 테스트 2,441개와 공개 E2E 184개가 통과했고, 전체 문장 커버리지는 97.50%, 분기 커버리지는 91.34%다. 공개 조회 화면 6개는 정적 경로다. 단계 4부터 필요한 `test:e2e:platform`과 `check:static`은 4-2에서 추가하므로, 단계 4 공통 Quality Gate는 완료 표시하지 않았다.
+- RED 기록(4-2): 허용 출처와 Proxy matcher 테스트 파일 2개는 모듈 누락으로 실패했고, 정적 경로와 클라이언트 번들 확인 명령 2개는 스크립트 누락으로 실패했다. 문맥 막대의 계정 영역 테스트 1개는 버튼이 없어 실패했다. 공개 설정의 플랫폼 미설정 E2E는 구현 뒤 추가했으므로, RED 순서와 다르게 수행했다.
+- GREEN과 REFACTOR 기록(4-2): `src/proxy.ts`는 보호 API에만 적용하고, 설정이 없으면, 통과시킨다. 허용 출처는 Vercel 주소를 HTTPS로 정규화하고, 로컬에서는 3000, 3100, 3200 포트의 localhost와 127.0.0.1을 허용한다. ClerkProvider는 설정이 있을 때 `<body>` 안에 두고, 계정 영역은 동적 클라이언트 구성 요소와 96px 고정 폭의 Presentation slot으로 연결했다. 설정이 없는 공개 E2E 1개는 계정 영역이 없고 POST /api/me가 503임을 확인했다. 공식 [Next.js Proxy 문서](https://nextjs.org/docs/app/api-reference/file-conventions/proxy)의 빌드 시점 matcher 상수 규칙을 적용했다.
+- 정적·보안 변이 확인(4-2): 레이아웃에 `auth()`를 추가한 빌드에서는 조회 화면 6개가 모두 동적 경로가 되었고, `check:static`이 실패했다. Client Component에 `process.env.CLERK_SECRET_KEY`를 추가한 빌드에서는 클라이언트 번들과 소스 검사 모두 실패했다. 합성 비밀 값을 번들 파일에 넣은 경우에도 값 자체를 출력하지 않고, 검사에서 실패했다. 각 변이를 제거한 뒤 빌드와 검사가 통과했다.
+- 계획과 다른 점(4-2): `@clerk/nextjs` 7.9.7을 추가한 클라이언트 번들에는 SDK 자체의 `*.default.env.CLERK_SECRET_KEY` 식별자 이름 1건이 포함된다. 값은 포함되지 않는다. 따라서 번들 검사에서는 정확한 SDK 내부 참조만 예외로 두고, 앱 Client Component의 서버 환경 변수 참조와 실제 비밀 값의 번들 포함은 별도로 거부한다. 패키지 자체의 이름만으로 품질 기준이 실패하는 것을 피하면서, 비밀 값 노출 방지는 유지한다.
+- 플랫폼 E2E 준비(4-2): 별도 `playwright.platform.config.ts`, Clerk 시험 토큰 준비 프로젝트, 공개 화면 테스트 2개, 메모리 PGlite 소켓 서버와 별도 빌드 디렉터리 구성을 추가했다. [Clerk Playwright 문서](https://clerk.com/docs/guides/development/testing/playwright/overview)의 프로젝트 기반 `clerkSetup()`을 사용한다. 현재 `.env.platform.local`과 고정 사용자 이메일 5개가 없으므로, `pnpm test:e2e:platform`은 누락된 변수 이름을 출력하고, 실행 전 중단된다. 따라서 Test 4.12, Task 4.16~4.17과 단계 4 공통 Quality Gate는 완료 표시하지 않았다.
+- 품질 명령(4-2 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 전체 테스트 2,447개와 공개 E2E 185개가 통과했고, 전체 문장 커버리지는 97.50%, 분기 커버리지는 91.29%다. 조회 화면 6개는 정적 경로다. `test:e2e:platform`은 앞서 기록한 사용자 설정 누락으로 실행하지 못했다.

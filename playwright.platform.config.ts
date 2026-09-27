@@ -1,0 +1,66 @@
+import { existsSync } from 'node:fs'
+import { defineConfig, devices } from '@playwright/test'
+
+const ENV_FILE = '.env.platform.local'
+if (existsSync(ENV_FILE)) process.loadEnvFile(ENV_FILE)
+
+const required = [
+  'NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY',
+  'CLERK_SECRET_KEY',
+  'PLATFORM_TEST_ADMIN_EMAIL',
+  'PLATFORM_TEST_EDITOR_EMAIL',
+  'PLATFORM_TEST_APPROVER_EMAIL',
+  'PLATFORM_TEST_VIEWER_EMAIL',
+  'PLATFORM_TEST_OTHER_EDITOR_EMAIL',
+] as const
+const missing = required.filter((name) => !process.env[name]?.trim())
+if (missing.length > 0) {
+  throw new Error(`플랫폼 E2E 환경 변수 이름이 누락됐다: ${missing.join(', ')}`)
+}
+process.env.CLERK_PUBLISHABLE_KEY = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
+
+const PORT = 3200
+const DB_PORT = 5434
+const localDatabaseUrl = `postgresql://postgres@127.0.0.1:${DB_PORT}/postgres?sslmode=disable`
+
+export default defineConfig({
+  testDir: 'test/e2e/platform',
+  fullyParallel: true,
+  forbidOnly: true,
+  retries: 0,
+  reporter: 'list',
+  use: { baseURL: `http://localhost:${PORT}`, locale: 'ko-KR' },
+  projects: [
+    { name: 'clerk-setup', testMatch: /clerk\.setup\.ts/ },
+    {
+      name: 'public-pages',
+      testMatch: /public-pages\.spec\.ts/,
+      dependencies: ['clerk-setup'],
+      use: { ...devices['Desktop Chrome'] },
+    },
+  ],
+  webServer: [
+    {
+      command: `pnpm db:local --memory --port ${DB_PORT} --max-connections 2`,
+      port: DB_PORT,
+      reuseExistingServer: false,
+      timeout: 120_000,
+    },
+    {
+      command: `pnpm build && pnpm start --port ${PORT}`,
+      url: `http://localhost:${PORT}/mix`,
+      reuseExistingServer: false,
+      timeout: 240_000,
+      env: {
+        NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY!,
+        CLERK_SECRET_KEY: process.env.CLERK_SECRET_KEY!,
+        CLERK_PUBLISHABLE_KEY: process.env.CLERK_PUBLISHABLE_KEY!,
+        DATABASE_URL: localDatabaseUrl,
+        DATABASE_URL_UNPOOLED: localDatabaseUrl,
+        DATABASE_POOL_MAX: '1',
+        PLATFORM_REQUIRED: 'database,auth',
+        NEXT_DIST_DIR: '.next-platform',
+      },
+    },
+  ],
+})
