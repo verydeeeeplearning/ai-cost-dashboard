@@ -2,6 +2,13 @@ import 'server-only'
 import { GetCatalogRelease } from '@/application/platform/catalog/get-catalog-release'
 import { GetCurrentCatalog } from '@/application/platform/catalog/get-current-catalog'
 import { GetPlatformHealth } from '@/application/platform/use-cases/health/get-platform-health'
+import { PlatformError } from '@/application/platform/platform-errors'
+import type { CurrentActorPort } from '@/application/platform/ports/current-actor'
+import type { IdentityProvider } from '@/application/platform/ports/identity-provider'
+import type {
+  IdentityTransactionalPorts,
+  UnitOfWork,
+} from '@/application/platform/ports/unit-of-work'
 import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import {
   parsePlatformConfig,
@@ -9,12 +16,15 @@ import {
   type PlatformConfig,
 } from '@/infrastructure/config/platform-config'
 import { getDatabase } from '@/infrastructure/db/client'
+import { ClerkCurrentActor } from '@/infrastructure/auth/clerk-current-actor'
+import { ClerkIdentityProvider } from '@/infrastructure/auth/clerk-identity-provider'
 import { DrizzleDatabaseHealth, type SqlExecutor } from '@/infrastructure/db/database-health'
 import {
   selectCatalogRepositories,
   type CatalogRepositories,
 } from '@/infrastructure/db/repositories/catalog-repositories'
 import type { RouteDependencies } from '@/infrastructure/http/route'
+import { UnconfiguredCurrentActor } from '@/infrastructure/http/unconfigured-current-actor'
 import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
 
 /** 서버의 유스케이스와 Route Handler 공통 처리 함수의 의존성이다. */
@@ -23,6 +33,12 @@ export interface ServerContainer {
   readonly routes: RouteDependencies
   readonly getPlatformHealth: GetPlatformHealth
   readonly catalog: ServerCatalog | null
+  readonly identity: (unitOfWork: UnitOfWork<IdentityTransactionalPorts>) => ServerIdentity
+}
+
+export interface ServerIdentity {
+  readonly currentActor: CurrentActorPort
+  readonly identityProvider: IdentityProvider
 }
 
 export interface ServerCatalog extends CatalogRepositories {
@@ -84,6 +100,20 @@ export function createServerContainer(
   return Object.freeze({
     config,
     catalog,
+    identity: (unitOfWork: UnitOfWork<IdentityTransactionalPorts>): ServerIdentity =>
+      config.auth === null
+        ? {
+            currentActor: new UnconfiguredCurrentActor(),
+            identityProvider: {
+              verifiedProfile: async () => {
+                throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+              },
+            },
+          }
+        : {
+            currentActor: new ClerkCurrentActor(unitOfWork),
+            identityProvider: new ClerkIdentityProvider(),
+          },
     routes: Object.freeze({
       config,
       requestId: () => ids.next(),

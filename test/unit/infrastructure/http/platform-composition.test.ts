@@ -12,6 +12,12 @@ const config: PlatformConfig = {
 vi.mock('@/infrastructure/config/server-container', () => ({
   getServerContainer: () => ({
     config,
+    identity: () => ({
+      currentActor: { current: async () => ({ kind: 'anonymous' }) },
+      identityProvider: {
+        verifiedProfile: async () => ({ verifiedEmail: null, displayName: null }),
+      },
+    }),
     routes: {
       config,
       requestId: () => 'request-1',

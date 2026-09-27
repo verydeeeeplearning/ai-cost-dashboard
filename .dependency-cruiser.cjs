@@ -50,6 +50,37 @@ module.exports = {
       },
     },
     {
+      name: 'clerk-server-in-auth-adapter-only',
+      comment: 'Clerk 서버 API는 인증 어댑터와 proxy.ts에서만 가져온다.',
+      severity: 'error',
+      from: { path: '^src/', pathNot: ['^src/infrastructure/auth/', '^src/proxy\\.ts$'] },
+      to: {
+        path: [
+          'node_modules/@clerk/nextjs/dist/(types|esm|cjs)/(server/|webhooks\\.)',
+          'node_modules/@clerk/backend/',
+        ],
+      },
+    },
+    {
+      name: 'clerk-ui-in-app-only',
+      comment: 'Clerk 화면 구성 요소와 번역은 App 계층에서만 가져온다.',
+      severity: 'error',
+      from: { path: '^src/', pathNot: '^src/app/' },
+      to: {
+        path: [
+          'node_modules/@clerk/nextjs/dist/(types/index\\.d\\.ts|esm/index\\.js|cjs/index\\.js)',
+          'node_modules/@clerk/localizations/',
+        ],
+      },
+    },
+    {
+      name: 'api-client-in-app-only',
+      comment: '플랫폼 API 클라이언트는 App 계층에서만 조립한다.',
+      severity: 'error',
+      from: { path: '^src/', pathNot: ['^src/app/', '^src/infrastructure/api-client/'] },
+      to: { path: '^src/infrastructure/api-client/' },
+    },
+    {
       name: 'server-container-not-in-client',
       comment:
         '서버 구성 루트와 DB 모듈은 브라우저 번들에 포함될 수 있는 파일(Presentation, *-client.tsx, 브라우저 구성)에서 가져오지 않는다. dependency-cruiser는 파일 경로로만 규칙을 적용하므로, use client 지시문이 있는 나머지 파일은 server-only 패키지가 빌드 단계에서 확인한다.',

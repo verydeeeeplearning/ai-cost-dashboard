@@ -2919,7 +2919,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 ### Phase 4: Clerk 로그인, 계정과 조직 관리 화면
 
 **Goal**: Clerk를 설치하고, 세션으로 행위자를 만드는 어댑터, `proxy.ts`, 로그인 화면, 첫 로그인의 사용자 등록, 웹훅, 내 계정, 조직 설정, 감사 기록, 개인정보 처리 안내(1차)를 구현한다. 조회 화면 6개는 정적 렌더링을 유지한다.
-**Status**: Pending
+**Status**: In Progress (2026-09-28, 4-0 사용자 작업 대기 중 4-1 로컬 작업 선행)
 **예상 시간**: 16~22시간
 **선행 조건**: 단계 3 완료, 4-0의 사용자 작업 완료
 
@@ -2932,23 +2932,23 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 4-1 Clerk 어댑터
 
 **RED**
-- [ ] Test 4.4: `test/integration/auth/clerk-current-actor.test.ts`(`vi.mock('@clerk/nextjs/server')`, PGlite)
+- [x] Test 4.4: `test/integration/auth/clerk-current-actor.test.ts`(`vi.mock('@clerk/nextjs/server')`, PGlite)
   - '세션이 없으면, 익명 행위자다'
   - '세션이 있고, 사용자 행이 있으면, 활성 구성원 자격과 플랫폼 역할을 포함한 행위자다'
   - '제거된 구성원 자격은 행위자에 포함하지 않는다'
   - '삭제 처리한 사용자는 익명 행위자다'
   - '세션이 있고, 사용자 행이 없으면, 등록 전 행위자다(ACCOUNT_NOT_READY 판단용)'
-- [ ] Test 4.5: `test/integration/auth/clerk-identity-provider.test.ts`
+- [x] Test 4.5: `test/integration/auth/clerk-identity-provider.test.ts`
   - '확인된 기본 이메일을 소문자로 반환한다'
   - '기본 이메일이 확인되지 않았으면, null이다'
   - 'Backend API 오류는 IDENTITY_PROVIDER_UNAVAILABLE이다'
 
 **GREEN**
-- [ ] Task 4.6: 의존성 추가(`@clerk/nextjs`, `@clerk/localizations`, `@clerk/testing`, `standardwebhooks`), `src/infrastructure/auth/clerk-current-actor.ts`, `clerk-identity-provider.ts`
-- [ ] Task 4.7: `.dependency-cruiser.cjs`에 규칙 `clerk-server-in-auth-adapter-only`, `clerk-ui-in-app-only`, `api-client-in-app-only` 추가
+- [x] Task 4.6: 의존성 추가(`@clerk/nextjs`, `@clerk/localizations`, `@clerk/testing`, `standardwebhooks`), `src/infrastructure/auth/clerk-current-actor.ts`, `clerk-identity-provider.ts`
+- [x] Task 4.7: `.dependency-cruiser.cjs`에 규칙 `clerk-server-in-auth-adapter-only`, `clerk-ui-in-app-only`, `api-client-in-app-only` 추가
 
 **REFACTOR**
-- [ ] Task 4.8: 서버 구성 루트가 설정 상태에 따라 Clerk 어댑터나 미설정 어댑터를 선택하는 부분을 정리한다
+- [x] Task 4.8: 서버 구성 루트가 설정 상태에 따라 Clerk 어댑터나 미설정 어댑터를 선택하는 부분을 정리한다
 
 #### 4-2 `proxy.ts`, `ClerkProvider`, 정적 렌더링 유지
 
@@ -3685,7 +3685,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 | 1 | In Progress | 88% | 2026-09-27 | | `phase2b-1`(main 반영) |
 | 2 | In Progress | 80% | 2026-09-28 | | |
 | 3 | In Progress | 86% | 2026-09-28 | | |
-| 4 | Pending | 0% | | | |
+| 4 | In Progress | 0% | 2026-09-28 | | |
 | 5 | Pending | 0% | | | |
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
@@ -3803,3 +3803,11 @@ Overall: 31%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - 품질 명령(3-5 보완 뒤, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 모두 통과했다. 전체 테스트 2,431개와 공개 E2E 184개가 통과했고, 전체 문장 커버리지는 97.50%, 분기 커버리지는 91.24%다. 공개 조회 화면 6개는 정적 경로로 유지된다. GitHub CI는 Billing & plans 오류로 실행 작업이 시작되지 않았다.
 - 보완(3-7, 2026-09-28): B12의 `action=calculation`은 단계 5 전까지 빈 목록을 반환하지만, 기존 경로는 커서와 기간 등 나머지 조회 조건을 해석하기 전에 반환해 잘못된 조건에도 200을 보냈다. 잘못된 커서, 시작 날짜, 역전된 기간을 추가한 HTTP 통합 테스트 1개가 실패했다. 조건을 먼저 해석하고 U21의 기간·권한 검증을 거친 뒤 빈 목록을 반환하도록 순서를 바꾸자, 통합 테스트 11개가 통과했다.
 - 품질 명령(3-7 보완 뒤, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 모두 통과했다. 전체 테스트 2,431개와 공개 E2E 184개가 통과했고, 전체 문장 커버리지는 97.51%, 분기 커버리지는 91.30%다. 공개 조회 화면 6개는 정적 경로로 유지된다.
+
+#### 단계 4 기록(진행 중)
+
+- 시작(2026-09-28): 단계 1의 GitHub CI는 Billing & plans 오류로 시작되지 않았고, 단계 2와 3의 운영 반영도 기다린다. Clerk 변수 이름과 `.env.platform.local`이 아직 없으므로, 4-0의 사용자 작업은 완료 표시하지 않았다. 사용자의 2B 전체 구현 요청에 따라 계정 키 없이 검증할 수 있는 4-1 로컬 코드를 선행한다. 단계 4의 진행률은 4-0과 추가 품질 명령(`test:e2e:platform`, `check:static`)이 끝날 때까지 0%다.
+- 공식 자료 확인(4-1, 2026-09-28): [Clerk `auth()` 문서](https://clerk.com/docs/reference/nextjs/app-router/auth)에서 Next.js App Router의 비동기 세션 조회를, [Clerk Backend Client 문서](https://clerk.com/docs/reference/backend/overview)에서 비동기 `clerkClient()`와 `users.getUser()`를 확인했다. [Backend User](https://clerk.com/docs/reference/backend/types/backend-user)는 기본 이메일과 전체 이름을 제공하고, [Verification](https://clerk.com/docs/reference/backend/types/backend-verification)의 상태가 `verified`일 때만 확인된 이메일로 사용한다. npm의 현재 버전은 계획의 `@clerk/nextjs` 7.9.7, `@clerk/testing` 2.2.39, `standardwebhooks` 1.1.1과 같고, `@clerk/localizations`는 4.20.0이다.
+- RED 기록(4-1): Clerk 행위자와 신원 공급자 테스트 파일 2개가 어댑터 모듈 누락으로 실패했다. 서버 구성 루트의 설정별 선택 테스트 2개는 `identity` 함수 누락으로 실패했다.
+- GREEN과 REFACTOR 기록(4-1): Clerk 세션 ID로 사용자 행을 조회하고, 활성 구성원 자격과 플랫폼 역할만 행위자에 포함한다. 사용자 행이 없으면, 등록 전 행위자이고, 삭제 처리한 사용자나 세션이 없으면, 익명 행위자다. 신원 공급자는 Backend API에서 기본 이메일의 확인 상태를 다시 조회하고, 오류는 `IDENTITY_PROVIDER_UNAVAILABLE`로 바꾼다. 서버 구성 루트는 Clerk 설정의 유무에 따라 실제 어댑터와 미설정 어댑터를 선택한다. PGlite·구성 루트 테스트 11개가 통과했다. 임시 위반 파일의 Clerk 서버 API, Clerk 화면 구성 요소, 플랫폼 API 클라이언트 가져오기를 `lint:arch`의 새 규칙 3개가 각각 검출했고, 파일을 제거한 뒤 위반 0건이다.
+- 품질 명령(4-1 로컬 작업, 2026-09-28): 현재 정의된 `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 모두 통과했다. 전체 테스트 2,441개와 공개 E2E 184개가 통과했고, 전체 문장 커버리지는 97.50%, 분기 커버리지는 91.34%다. 공개 조회 화면 6개는 정적 경로다. 단계 4부터 필요한 `test:e2e:platform`과 `check:static`은 4-2에서 추가하므로, 단계 4 공통 Quality Gate는 완료 표시하지 않았다.

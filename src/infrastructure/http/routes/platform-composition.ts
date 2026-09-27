@@ -9,7 +9,6 @@ import { getDatabase } from '@/infrastructure/db/client'
 import { DrizzleIdempotencyStore } from '@/infrastructure/db/repositories/idempotency-store'
 import { DrizzleUnitOfWork } from '@/infrastructure/db/unit-of-work'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
-import { UnconfiguredCurrentActor } from '@/infrastructure/http/unconfigured-current-actor'
 import type { RouteHandler } from '@/infrastructure/http/route'
 import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
 import { createOrganizationApiRoutes, type OrganizationApiRouteId } from './organization-api'
@@ -34,15 +33,11 @@ function buildRoutes(): ReturnType<typeof createOrganizationApiRoutes> {
           throw new PlatformError('PLATFORM_NOT_CONFIGURED')
         },
       }
+  const identity = container.identity(unitOfWork)
   return createOrganizationApiRoutes({
     ...container.routes,
     requestNow: () => new Date(),
-    currentActor: new UnconfiguredCurrentActor(),
-    identityProvider: {
-      verifiedProfile: async () => {
-        throw new PlatformError('PLATFORM_NOT_CONFIGURED')
-      },
-    },
+    ...identity,
     ids: new CryptoIdGenerator(),
     platformAdminEmails: container.config.platformAdminEmails,
     unitOfWork,
