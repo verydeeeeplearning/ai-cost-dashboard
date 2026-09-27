@@ -376,15 +376,16 @@ test.describe('조합 화면 배치', () => {
   })
 
   // 조건 표는 표 영역의 폭을 채우므로, 표 영역이 조건 표의 최소 폭보다 넓으면, 브라우저가 남는 폭을 열마다 한 줄 폭에
-  // 따라 배분한다. 따라서 셀의 오류 문구와 설명 줄이 열의 한 줄 폭에 반영되면, 문구를 표시할 때 열 폭이 달라지고, 같은
-  // 행의 입력 칸이 이동한다. 예를 들어 응답 속도 목표의 오류 문구(한 줄 폭 약 177~190px)와 기준 등급 설명(약 144px)은
-  // 열의 다른 내용보다 한 줄 폭이 길다.
+  // 따라 배분한다. 따라서 셀의 오류 문구와 설명 줄이 열의 한 줄 폭에 반영되면, 문구를 표시할 때 열 폭이 달라지고, 열을
+  // 공유하는 모든 행의 입력 칸이 좌우로 이동한다. 예를 들어 응답 속도 목표의 오류 문구(한 줄 폭 약 177~190px)와 기준
+  // 등급 설명(약 144px)은 열의 다른 내용보다 한 줄 폭이 길다. 또한 문구를 최소 폭으로 표시하면, 줄 수가 크게 늘어나므로,
+  // 문구가 셀의 폭을 채우는지도 확인한다.
   for (const viewport of [
     { width: 1440, height: 900 },
     { width: 1920, height: 1080 },
     { width: 2560, height: 1440 },
   ]) {
-    test(`${viewport.width}×${viewport.height}에서 응답 속도 목표의 오류 문구와 기준 등급 설명을 표시해도, 조건 표의 열 폭이 바뀌지 않아 입력 칸이 이동하지 않는다`, async ({
+    test(`${viewport.width}×${viewport.height}에서 응답 속도 목표의 오류 문구와 기준 등급 설명을 표시해도, 조건 표의 열 폭이 바뀌지 않아, 입력 칸이 이동하지 않고, 문구는 셀의 폭을 채운다`, async ({
       page,
     }) => {
       await page.setViewportSize(viewport)
@@ -410,8 +411,60 @@ test.describe('조합 화면 배치', () => {
       expect(after).toHaveLength(before.length)
       const shifts = after.map((left, index) => Math.abs(left - (before[index] ?? Number.NaN)))
       expect(Math.max(...shifts)).toBeLessThan(0.5)
+
+      // 설명 문단은 설명 줄 안에 있으므로, 입력 항목(셀의 첫 요소)에 직접 속한 오류 문구와 설명 줄의 폭을 비교한다.
+      const texts = await table
+        .getByRole('row')
+        .filter({ hasText: '생산성·운영' })
+        .locator('[aria-describedby]')
+        .evaluateAll((controls) =>
+          controls.flatMap((control) => {
+            const field = control.closest('td')?.firstElementChild ?? null
+            const fieldWidth = field?.getBoundingClientRect().width ?? Number.NaN
+            return (control.getAttribute('aria-describedby') ?? '').split(' ').map((id) => {
+              let block = document.getElementById(id)
+              while (block !== null && block.parentElement !== field) {
+                block = block.parentElement
+              }
+              return { id, width: block?.getBoundingClientRect().width ?? 0, fieldWidth }
+            })
+          }),
+        )
+      expect(texts).toHaveLength(3)
+      for (const text of texts) {
+        expect(text.width, text.id).toBeGreaterThanOrEqual(text.fieldWidth - 0.5)
+      }
     })
   }
+
+  // 반면 긴 숫자는 줄을 바꿀 수 없으므로, 응답 속도 설명의 최소 폭이 좁은 입력 칸보다 넓을 수 있다. 예를 들어 출력
+  // 토큰 100,000개를 0.0001초에 완료하는 목표의 설명은 '응답 속도 1,000,000,000 토큰/초'이다. 따라서 설명 줄의 최소
+  // 폭이 열 폭 계산에 반영되어, 설명이 셀 밖으로 넘치지 않는지 확인한다.
+  test('1920×1080에서 응답 속도 설명의 숫자가 좁은 입력 칸보다 넓으면, 열이 넓어져 설명을 셀 안에 표시한다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await page.goto('/mix')
+    const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
+    await table.getByLabel('생산성·운영 응답 출력 토큰', { exact: true }).fill('100000')
+    await table.getByLabel('생산성·운영 응답 완료 시간(초)', { exact: true }).fill('0.0001')
+    const note = table.getByText('응답 속도 1,000,000,000 토큰/초')
+    await expect(note).toBeVisible()
+
+    const overflow = await note.evaluate((node) => {
+      const cell = node.closest('td')
+      if (cell === null) {
+        return Number.NaN
+      }
+      const style = getComputedStyle(cell)
+      const contentRight =
+        cell.getBoundingClientRect().right -
+        parseFloat(style.paddingRight) -
+        parseFloat(style.borderRightWidth)
+      return node.getBoundingClientRect().right - contentRight
+    })
+    expect(overflow).toBeLessThanOrEqual(0.5)
+  })
 
   // 2160×1215는 기준 폭이 640px이면 알림이 안내와 같은 줄에 배치되어 안내가 약 660px 폭 4줄로 좁아지는 창 폭이다.
   for (const viewport of [
@@ -471,7 +524,7 @@ test.describe('스크롤 막대가 본문 폭을 차지하는 환경의 조건 �
     return table
   }
 
-  test('1440×900에서 17px 세로 스크롤 막대가 본문 폭을 줄여도, 조건 표는 가로로 넘치지 않고, 수요 가정 5개를 바꾸거나 참여율 오류 3개를 표시해도 넘치지 않는다', async ({
+  test('1440×900에서 17px 세로 스크롤 막대가 본문 폭을 줄여도, 조건 표는 가로로 넘치지 않고, 수요 가정 5개를 바꾸거나 참여율 오류 3개를 표시해도, 넘치지 않는다', async ({
     page,
   }) => {
     const table = await conditionTableWithScrollbar(page)
@@ -501,7 +554,7 @@ test.describe('스크롤 막대가 본문 폭을 차지하는 환경의 조건 �
 
     // 월 토큰 수요는 세 자리 유효숫자로 줄여 표시하므로, 약 1경 미만은 '7420T'처럼 5자 이하다. 반면 약 1경 이상은
     // '15,800T'처럼 7자 이상이므로, 월 토큰 수요 열이 넓어져, 조건 표는 표 영역 안에서 가로로 스크롤할 수 있다. 또한
-    // 기본 상태에서도 월 토큰 수요 열마다 5자 값(예를 들어 '34.8B')이 있다. 따라서 큰 수요 가정의 확인은 네 자리 T의
+    // 기본 상태에서도 월 토큰 수요 열마다 5자 값(예를 들어 '34.8B')이 있다. 따라서 큰 수요 가정 테스트는 네 자리 T의
     // 표기('7420T')가 5자로 유지되어, 월 토큰 수요 열을 넓히지 않는지 확인한다.
     await table.getByLabel('리서치·의사결정 1인당 일 요청 수', { exact: true }).fill('99999')
     await table.getByLabel('리서치·의사결정 배수', { exact: true }).fill('5')

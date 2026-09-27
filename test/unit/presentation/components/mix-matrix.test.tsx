@@ -3,6 +3,10 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type { CostValueDto } from '@/application/dtos/common'
 import type { MixCellDto } from '@/application/dtos/mix-view'
+import type {
+  RecurringCostTemplate,
+  ScopedRelease,
+} from '@/application/reference-data/reference-release'
 import { MixMatrix } from '@/presentation/components/mix-matrix'
 import {
   measuredCurve,
@@ -487,6 +491,10 @@ describe('MixMatrix 배분값 표시와 설명', () => {
     })
   }
 
+  /** 조합 표의 모든 대안을 표시한다. 우위를 잃어 기본 상태에서 숨긴 셀도 확인하기 위해 사용한다. */
+  const showAllOptions = () =>
+    userEvent.click(screen.getByRole('checkbox', { name: '우위 대안만 표시' }))
+
   it.each([
     {
       name: '선택하지 않은 셀의 토큰 비중 배분',
@@ -505,7 +513,14 @@ describe('MixMatrix 배분값 표시와 설명', () => {
       formulaId: 'shared.token_share_allocation',
     },
     {
-      name: '토큰이 없는 단독 업무의 대안 비용 전체',
+      name: '선택하지 않은 셀의 단독 업무 규칙',
+      scenario: withParticipation(syntheticScenario(), { analysis: { Y1: '0', Y2: '0' } }),
+      workloadId: 'analysis',
+      selected: false,
+      formulaId: 'shared.sole_workload_allocation',
+    },
+    {
+      name: '선택한 셀의 단독 업무 규칙',
       scenario: withParticipation(
         syntheticScenario({
           selection: { chat: 'api-balanced', analysis: 'gpu-rental', agent: 'api-flagship' },
@@ -517,7 +532,19 @@ describe('MixMatrix 배분값 표시와 설명', () => {
       formulaId: 'shared.sole_workload_allocation',
     },
     {
-      name: '토큰이 없는 업무 여럿의 균등 배분',
+      name: '선택하지 않은 셀의 균등 배분 규칙',
+      scenario: withParticipation(
+        syntheticScenario({
+          selection: { chat: 'api-balanced', analysis: 'gpu-rental', agent: 'api-flagship' },
+        }),
+        { chat: { Y1: '0', Y2: '0' }, analysis: { Y1: '0', Y2: '0' } },
+      ),
+      workloadId: 'analysis',
+      selected: false,
+      formulaId: 'shared.equal_workload_allocation',
+    },
+    {
+      name: '선택한 셀의 균등 배분 규칙',
       scenario: withParticipation(
         syntheticScenario({
           selection: { chat: 'api-balanced', analysis: 'api-balanced', agent: 'api-flagship' },
@@ -534,8 +561,9 @@ describe('MixMatrix 배분값 표시와 설명', () => {
       // Arrange
       const fixture = await mixFixture(scenario, releaseWithApiFixedCost())
 
-      // Act
+      // Act: 우위를 잃은 셀도 확인하도록, 모든 대안을 표시한다.
       await renderMatrix(fixture)
+      await showAllOptions()
 
       // Assert
       expect(formulaIdsOf(fixture, workloadId, 'api-balanced')).toContain(formulaId)
@@ -545,19 +573,41 @@ describe('MixMatrix 배분값 표시와 설명', () => {
     },
   )
 
-  /** 셀의 누적 금액을 미산정으로 바꾼다. 확인된 부분 금액이 있으면, 부분 금액을 함께 기록한다. */
-  const unknownCumulative = (
-    reasonCode: string,
-    missingField: string,
-    knownPartial: string | undefined,
-  ): CostValueDto => ({
-    status: 'unknown',
-    reasonCode,
-    missingFields: [missingField],
-    ...(knownPartial === undefined
-      ? {}
-      : { knownPartial: { amount: knownPartial, currency: 'USD' } }),
-  })
+  /** 미산정 금액의 확인된 부분 금액이다. 산정 금액이거나 확인된 부분 금액이 없으면, undefined를 반환한다. */
+  const knownPartialOf = (cost: CostValueDto | undefined) =>
+    cost?.status === 'unknown' ? cost.knownPartial?.amount : undefined
+
+  /**
+   * 대안의 단가를 없앤 기준정보다. gpu-rental은 1년 예약 단가를, seat-team은 연 결제 단가를 없애므로, 계산 엔진은
+   * 시나리오의 단가 조건(1년 예약)에서 대안의 셀을 단가 없음으로 미산정 처리한다. 월 반복 비용을 지정하면, 대안에
+   * 반복 비용도 추가한다.
+   */
+  const releaseWithoutPrice = (optionId: string, monthlyFee: string | undefined): ScopedRelease => {
+    const release = releaseWithSeatOption()
+    const recurringCosts: readonly RecurringCostTemplate[] =
+      monthlyFee === undefined
+        ? []
+        : [{ component: 'software', basis: 'per_month', amount: d(monthlyFee) }]
+    return {
+      ...release,
+      options: release.options.map((option) => {
+        if (option.id !== optionId) {
+          return option
+        }
+        if (option.kind === 'seat') {
+          const prices = option.prices.filter(({ billing }) => billing !== 'annual')
+          return { ...option, prices, recurringCosts }
+        }
+        if (option.kind === 'gpu' && option.acquisition.kind === 'rental') {
+          const prices = option.acquisition.prices.filter(
+            ({ pricingCondition }) => pricingCondition !== 'reserved_1_year',
+          )
+          return { ...option, acquisition: { ...option.acquisition, prices }, recurringCosts }
+        }
+        return option
+      }),
+    }
+  }
 
   it.each([
     {
@@ -565,9 +615,21 @@ describe('MixMatrix 배분값 표시와 설명', () => {
       state: '확인된 금액이 없는 미산정',
       optionId: 'gpu-rental',
       optionName: 'GPU 임대',
-      reasonCode: 'MISSING_THROUGHPUT',
-      missingField: 'throughputPerGpu',
+      workloadId: 'analysis',
+      idleFirstYear: false,
+      monthlyFee: undefined,
       knownPartial: undefined,
+      control: '업무 chat · 팀 좌석 구독',
+    },
+    {
+      kind: 'GPU',
+      state: '확인된 부분 금액이 $0인 미산정',
+      optionId: 'gpu-rental',
+      optionName: 'GPU 임대',
+      workloadId: 'analysis',
+      idleFirstYear: true,
+      monthlyFee: undefined,
+      knownPartial: '0',
       control: '업무 chat · 팀 좌석 구독',
     },
     {
@@ -575,9 +637,10 @@ describe('MixMatrix 배분값 표시와 설명', () => {
       state: '부분 금액만 확인된 미산정',
       optionId: 'gpu-rental',
       optionName: 'GPU 임대',
-      reasonCode: 'MISSING_THROUGHPUT',
-      missingField: 'throughputPerGpu',
-      knownPartial: '2400',
+      workloadId: 'analysis',
+      idleFirstYear: true,
+      monthlyFee: '100',
+      knownPartial: '1200',
       control: '업무 chat · 팀 좌석 구독',
     },
     {
@@ -585,9 +648,21 @@ describe('MixMatrix 배분값 표시와 설명', () => {
       state: '확인된 금액이 없는 미산정',
       optionId: 'seat-team',
       optionName: '팀 좌석 구독',
-      reasonCode: 'MISSING_PRICE',
-      missingField: 'pricePerSeat',
+      workloadId: 'chat',
+      idleFirstYear: false,
+      monthlyFee: undefined,
       knownPartial: undefined,
+      control: '업무 analysis · GPU 임대',
+    },
+    {
+      kind: '좌석형',
+      state: '확인된 부분 금액이 $0인 미산정',
+      optionId: 'seat-team',
+      optionName: '팀 좌석 구독',
+      workloadId: 'chat',
+      idleFirstYear: true,
+      monthlyFee: undefined,
+      knownPartial: '0',
       control: '업무 analysis · GPU 임대',
     },
     {
@@ -595,41 +670,61 @@ describe('MixMatrix 배분값 표시와 설명', () => {
       state: '부분 금액만 확인된 미산정',
       optionId: 'seat-team',
       optionName: '팀 좌석 구독',
-      reasonCode: 'MISSING_PRICE',
-      missingField: 'pricePerSeat',
+      workloadId: 'chat',
+      idleFirstYear: true,
+      monthlyFee: '100',
       knownPartial: '1200',
       control: '업무 analysis · GPU 임대',
     },
   ])(
     '$kind 대안의 셀은 누적 금액을 산정하지 못하면, 배분값을 표시하지 않는다($state)',
-    async ({ optionId, optionName, reasonCode, missingField, knownPartial, control }) => {
-      // Arrange: chat은 좌석형 대안을, analysis는 GPU 대안을 선택한다. 처리량이나 좌석 단가가 없는 대안의 셀은 모두
-      // 미산정이므로, 대안의 산정 가능한 셀을 모두 미산정으로 바꾼다. 부분 금액은 반복 비용처럼 확인된 구성 요소의
-      // 합계를 나타낸다.
+    async ({
+      optionId,
+      optionName,
+      workloadId,
+      idleFirstYear,
+      monthlyFee,
+      knownPartial,
+      control,
+    }) => {
+      // Arrange: chat은 좌석형 대안을, analysis는 GPU 대안을 선택하고, 한 대안의 단가를 없앤다. 대안을 선택한 업무의
+      // 1년차 참여율이 0%이면, 1년차는 좌석 0석이나 GPU 0개로 산정되므로(반복 비용이 있으면, 반복 비용만 산정),
+      // 셀의 확인된 부분 금액은 금액을 산정한 1년차의 금액이다.
+      const scenario = syntheticScenario({
+        selection: { chat: 'seat-team', analysis: 'gpu-rental', agent: 'api-flagship' },
+      })
+      const rates = scenario.workloads.find(
+        (item) => item.workloadId === workloadId,
+      )?.participationRates
       const fixture = await mixFixture(
-        syntheticScenario({
-          selection: { chat: 'seat-team', analysis: 'gpu-rental', agent: 'api-flagship' },
-        }),
-        releaseWithSeatOption(),
+        idleFirstYear
+          ? withParticipation(scenario, { [workloadId]: { ...rates, Y1: '0' } })
+          : scenario,
+        releaseWithoutPrice(optionId, monthlyFee),
       )
-      const unknown = unknownCumulative(reasonCode, missingField, knownPartial)
+      const cells = fixture.view.cells.filter((cell) => cell.optionId === optionId && cell.eligible)
+      const selected = cells.find((cell) => cell.selected)
+      expect(cells.length).toBeGreaterThan(1)
+      expect(cells.every((cell) => cell.cumulative?.status === 'unknown')).toBe(true)
+      expect(selected?.cumulative).toMatchObject({ status: 'unknown', reasonCode: 'MISSING_PRICE' })
+      expect(knownPartialOf(selected?.cumulative)).toBe(knownPartial)
 
       // Act
-      await renderMatrix(fixture, (cell) =>
-        cell.optionId === optionId && cell.eligible ? { ...cell, cumulative: unknown } : cell,
-      )
+      await renderMatrix(fixture)
 
-      // Assert: 우위 대안만 표시하는 기본 상태에서 보이는 셀을 모두 확인하고, 다른 대안의 산정 셀과 비교한다.
-      const shown = fixture.view.cells.filter(
-        (cell) => cell.optionId === optionId && cell.eligible && cell.shownWhenDominantOnly,
-      )
-      expect(shown.some((cell) => cell.selected)).toBe(true)
-      for (const { workloadId } of shown) {
-        const cell = cellButton(`업무 ${workloadId} · ${optionName}`)
-        expect(cell).toHaveTextContent('미산정')
-        expect(within(cell).queryByText('배분값')).toBeNull()
+      // Assert: 미산정 셀은 우위를 잃지 않으므로, 기본 상태와 모든 대안 표시 상태에서 대안의 셀을 모두 확인하고, 다른
+      // 대안의 산정 셀과 비교한다.
+      for (const showAll of [false, true]) {
+        if (showAll) {
+          await showAllOptions()
+        }
+        for (const cell of cells) {
+          const button = cellButton(`업무 ${cell.workloadId} · ${optionName}`)
+          expect(button).toHaveTextContent('미산정')
+          expect(within(button).queryByText('배분값')).toBeNull()
+        }
+        expect(within(cellButton(control)).getByText('배분값')).toBeVisible()
       }
-      expect(within(cellButton(control)).getByText('배분값')).toBeVisible()
     },
   )
 })
