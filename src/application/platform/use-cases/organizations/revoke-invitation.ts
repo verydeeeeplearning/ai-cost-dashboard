@@ -8,6 +8,7 @@ import type {
 import type { RequestContext } from '@/application/platform/request-context'
 import { invitationView } from './invitation-view'
 import { requireOrganization } from './require-organization'
+import { withIdentityTransaction } from './with-identity-transaction'
 
 /** U17: 대기 중인 초대만 취소하고, 상태 변경과 감사 기록을 함께 저장한다. */
 export class RevokeInvitation {
@@ -17,8 +18,9 @@ export class RevokeInvitation {
     context: RequestContext,
     organizationId: string,
     invitationId: string,
+    transaction?: IdentityTransactionalPorts | null,
   ): Promise<InvitationDto> {
-    return this.unitOfWork.run(async (tx) => {
+    return withIdentityTransaction(this.unitOfWork, transaction, async (tx) => {
       await requireOrganization(tx, context, organizationId, 'invitation.revoke')
       const invitation = await tx.invitations.findInOrganizations(invitationId, [organizationId])
       if (invitation === null) throw new PlatformError('NOT_FOUND')

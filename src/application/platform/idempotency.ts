@@ -7,9 +7,9 @@ import type { TransactionalPorts, UnitOfWork } from './ports/unit-of-work'
 const RETENTION_MS = 24 * 60 * 60 * 1000
 const STALE_MS = 6 * 60 * 1000
 
-export interface IdempotentRequest {
+export interface IdempotentRequest<TPorts extends TransactionalPorts = TransactionalPorts> {
   readonly store: IdempotencyStore
-  readonly unitOfWork: UnitOfWork
+  readonly unitOfWork: UnitOfWork<TPorts>
   readonly hasher: Hasher
   readonly actorUserId: string
   readonly key: string
@@ -46,9 +46,9 @@ class RejectedResponse extends Error {
 }
 
 /** 성공 응답은 업무 트랜잭션 안에 기록하고, 4xx 응답은 업무 롤백 뒤 별도로 기록한다. */
-export async function executeIdempotently(
-  request: IdempotentRequest,
-  work: (tx: TransactionalPorts) => Promise<CommandResponse>,
+export async function executeIdempotently<TPorts extends TransactionalPorts>(
+  request: IdempotentRequest<TPorts>,
+  work: (tx: TPorts) => Promise<CommandResponse>,
 ): Promise<IdempotentResponse> {
   const requestHash = await hashIdempotentRequest(request, request.hasher)
   const record: IdempotencyRecord = {

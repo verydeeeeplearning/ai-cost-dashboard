@@ -145,16 +145,22 @@ export function defineRoute(
   }
 }
 
-export interface MutationContext<TBody> extends RouteContext {
+export interface MutationContext<
+  TBody,
+  TPorts extends TransactionalPorts = TransactionalPorts,
+> extends RouteContext {
   readonly actor: Actor
   readonly body: TBody
   readonly idempotencyKey: string | null
   readonly now: Date
   /** 일반 변경 요청은 업무와 멱등 완료를 이 포트의 같은 트랜잭션에서 실행한다. */
-  readonly transaction: TransactionalPorts | null
+  readonly transaction: TPorts | null
 }
 
-export interface MutationRouteDefinition<TBody> {
+export interface MutationRouteDefinition<
+  TBody,
+  TPorts extends TransactionalPorts = TransactionalPorts,
+> {
   readonly method: 'POST' | 'PATCH' | 'DELETE'
   readonly route: string
   readonly requires?: readonly PlatformComponent[]
@@ -162,16 +168,18 @@ export interface MutationRouteDefinition<TBody> {
   readonly maxBodyBytes?: number
   readonly idempotencyExempt?: boolean
   readonly allowRegistration?: boolean
-  readonly handle: (context: MutationContext<TBody>) => Promise<RouteResult>
+  readonly handle: (context: MutationContext<TBody, TPorts>) => Promise<RouteResult>
 }
 
-export interface MutationRouteDependencies extends RouteDependencies {
+export interface MutationRouteDependencies<
+  TPorts extends TransactionalPorts = TransactionalPorts,
+> extends RouteDependencies {
   readonly currentActor: CurrentActorPort
   /** 처리 시간 측정 시계와 구분하는 요청 시작의 실제 UTC 시각이다. */
   readonly requestNow?: () => Date
   readonly idempotency?: {
     readonly store: IdempotencyStore
-    readonly unitOfWork: UnitOfWork
+    readonly unitOfWork: UnitOfWork<TPorts>
     readonly hasher: Hasher
   }
 }
@@ -180,9 +188,9 @@ const IDEMPOTENCY_KEY = /^[A-Za-z0-9_-]{8,200}$/
 const BEARER = /^Bearer\s+\S+$/i
 
 /** 쓰기 요청의 설정, 출처, 본문, 멱등 키, 행위자, 업무 순서를 공통으로 적용한다. */
-export function defineMutationRoute<TBody>(
-  definition: MutationRouteDefinition<TBody>,
-  dependencies: MutationRouteDependencies,
+export function defineMutationRoute<TBody, TPorts extends TransactionalPorts = TransactionalPorts>(
+  definition: MutationRouteDefinition<TBody, TPorts>,
+  dependencies: MutationRouteDependencies<TPorts>,
 ): RouteHandler {
   return defineRoute(
     {
@@ -197,9 +205,7 @@ export function defineMutationRoute<TBody>(
           definition,
         )
         const now = dependencies.requestNow?.() ?? new Date()
-        const handleValidated = async (
-          transaction: TransactionalPorts | null,
-        ): Promise<RouteResult> => {
+        const handleValidated = async (transaction: TPorts | null): Promise<RouteResult> => {
           const body = validateMutationBody(definition.schema, rawBody)
           return definition.handle({
             ...routeContext,
@@ -256,9 +262,9 @@ export function defineMutationRoute<TBody>(
   )
 }
 
-async function prepareMutationRequest<TBody>(
+async function prepareMutationRequest<TBody, TPorts extends TransactionalPorts>(
   request: Request,
-  definition: MutationRouteDefinition<TBody>,
+  definition: MutationRouteDefinition<TBody, TPorts>,
 ): Promise<{ readonly rawBody: unknown; readonly key: string | null }> {
   requireSameOrigin(request)
   const rawBody = await readMutationBody(request, definition.maxBodyBytes)
@@ -272,10 +278,10 @@ async function prepareMutationRequest<TBody>(
   return { rawBody, key }
 }
 
-async function authenticatedMutationActor<TBody>(
+async function authenticatedMutationActor<TBody, TPorts extends TransactionalPorts>(
   currentActor: CurrentActorPort,
   context: RouteContext,
-  definition: MutationRouteDefinition<TBody>,
+  definition: MutationRouteDefinition<TBody, TPorts>,
 ): Promise<Actor> {
   const actor = await currentActor.current()
   if (actor.kind === 'anonymous' || actor.kind === 'system') {

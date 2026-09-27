@@ -10,6 +10,7 @@ import type { RequestContext } from '@/application/platform/request-context'
 import { acceptInvitation } from '@/domain/platform/organizations/invitation'
 import { listOrganizationSummaries } from './list-organization-summaries'
 import { verifiedInvitationEmail } from './verified-invitation-email'
+import { withIdentityTransaction } from './with-identity-transaction'
 
 /** U19: 현재 확인된 이메일을 비교하고, 제거된 자격은 초대 역할로 다시 활성화한다. */
 export class AcceptInvitation {
@@ -24,6 +25,7 @@ export class AcceptInvitation {
     context: RequestContext,
     invitationId: string,
     clerkUserId: string,
+    transaction?: IdentityTransactionalPorts | null,
   ): Promise<{ readonly organization: OrganizationSummary }> {
     if (context.actor.kind !== 'user') throw new PlatformError('UNAUTHENTICATED')
     const email = await verifiedInvitationEmail(
@@ -31,9 +33,10 @@ export class AcceptInvitation {
       this.dependencies.unitOfWork,
       context,
       clerkUserId,
+      transaction,
     )
     const userId = context.actor.userId
-    return this.dependencies.unitOfWork.run(async (tx) => {
+    return withIdentityTransaction(this.dependencies.unitOfWork, transaction, async (tx) => {
       const account = await tx.users.findByClerkUserId(clerkUserId)
       if (account === null || account.deletedAt !== null || account.id !== userId) {
         throw new PlatformError('UNAUTHENTICATED')

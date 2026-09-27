@@ -9,6 +9,7 @@ import type { OrganizationRole } from '@/domain/platform/access/roles'
 import { changeMembershipRoles } from '@/domain/platform/organizations/membership'
 import type { MemberDto } from './list-members'
 import { requireOrganization } from './require-organization'
+import { withIdentityTransaction } from './with-identity-transaction'
 
 /** U13: 조직 행 잠금 아래에서 마지막 관리자 규칙과 역할 정규화를 적용한다. */
 export class ChangeMemberRoles {
@@ -19,8 +20,9 @@ export class ChangeMemberRoles {
     organizationId: string,
     userId: string,
     roles: readonly OrganizationRole[],
+    transaction?: IdentityTransactionalPorts | null,
   ): Promise<MemberDto> {
-    return this.unitOfWork.run(async (tx) => {
+    return withIdentityTransaction(this.unitOfWork, transaction, async (tx) => {
       await requireOrganization(tx, context, organizationId, 'membership.change_roles', true)
       const members = await tx.memberships.listByOrganization(organizationId)
       const before = members.find(

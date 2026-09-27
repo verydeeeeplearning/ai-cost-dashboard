@@ -10,6 +10,7 @@ import type { RequestContext } from '@/application/platform/request-context'
 import { declineInvitation } from '@/domain/platform/organizations/invitation'
 import { invitationView } from './invitation-view'
 import { verifiedInvitationEmail } from './verified-invitation-email'
+import { withIdentityTransaction } from './with-identity-transaction'
 
 /** U20: 현재 확인된 이메일과 일치하는 대기 초대만 거절한다. */
 export class DeclineInvitation {
@@ -24,6 +25,7 @@ export class DeclineInvitation {
     context: RequestContext,
     invitationId: string,
     clerkUserId: string,
+    transaction?: IdentityTransactionalPorts | null,
   ): Promise<InvitationDto> {
     if (context.actor.kind !== 'user') throw new PlatformError('UNAUTHENTICATED')
     const email = await verifiedInvitationEmail(
@@ -31,9 +33,10 @@ export class DeclineInvitation {
       this.dependencies.unitOfWork,
       context,
       clerkUserId,
+      transaction,
     )
     const userId = context.actor.userId
-    return this.dependencies.unitOfWork.run(async (tx) => {
+    return withIdentityTransaction(this.dependencies.unitOfWork, transaction, async (tx) => {
       const account = await tx.users.findByClerkUserId(clerkUserId)
       if (account === null || account.deletedAt !== null || account.id !== userId) {
         throw new PlatformError('UNAUTHENTICATED')

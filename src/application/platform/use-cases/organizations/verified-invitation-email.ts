@@ -12,9 +12,13 @@ export async function verifiedInvitationEmail(
   unitOfWork: UnitOfWork<IdentityTransactionalPorts>,
   context: RequestContext,
   clerkUserId: string,
+  transaction?: IdentityTransactionalPorts | null,
 ): Promise<string> {
   if (context.actor.kind !== 'user') throw new PlatformError('UNAUTHENTICATED')
-  const user = await unitOfWork.run((tx) => tx.users.findByClerkUserId(clerkUserId))
+  const user =
+    transaction === null || transaction === undefined
+      ? await unitOfWork.run((tx) => tx.users.findByClerkUserId(clerkUserId))
+      : await transaction.users.findByClerkUserId(clerkUserId)
   if (user === null || user.deletedAt !== null || user.id !== context.actor.userId) {
     throw new PlatformError('UNAUTHENTICATED')
   }

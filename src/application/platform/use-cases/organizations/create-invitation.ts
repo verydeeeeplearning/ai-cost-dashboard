@@ -14,6 +14,7 @@ import {
 } from '@/domain/platform/organizations/invitation'
 import { invitationView } from './invitation-view'
 import { requireOrganization } from './require-organization'
+import { withIdentityTransaction } from './with-identity-transaction'
 
 /** U16: 중복과 한도를 확인한 뒤, 필요하면 개인 조직을 팀으로 바꾸고 초대를 추가한다. */
 export class CreateInvitation {
@@ -29,10 +30,11 @@ export class CreateInvitation {
     organizationId: string,
     email: string,
     roles: readonly OrganizationRole[],
+    transaction?: IdentityTransactionalPorts | null,
   ): Promise<InvitationDto> {
     if (context.actor.kind !== 'user') throw new PlatformError('UNAUTHENTICATED')
     const actorUserId = context.actor.userId
-    return this.dependencies.unitOfWork.run(async (tx) => {
+    return withIdentityTransaction(this.dependencies.unitOfWork, transaction, async (tx) => {
       const organization = await requireOrganization(
         tx,
         context,

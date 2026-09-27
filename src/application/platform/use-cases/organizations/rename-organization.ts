@@ -9,6 +9,7 @@ import type { RequestContext } from '@/application/platform/request-context'
 import { renameOrganization } from '@/domain/platform/organizations/organization'
 import { listOrganizationSummaries } from './list-organization-summaries'
 import { requireOrganization } from './require-organization'
+import { withIdentityTransaction } from './with-identity-transaction'
 
 /** U11: 조직 행을 잠그고, 검증한 이름과 감사 기록을 함께 저장한다. */
 export class RenameOrganization {
@@ -18,8 +19,9 @@ export class RenameOrganization {
     context: RequestContext,
     organizationId: string,
     name: string,
+    transaction?: IdentityTransactionalPorts | null,
   ): Promise<OrganizationSummary> {
-    return this.unitOfWork.run(async (tx) => {
+    return withIdentityTransaction(this.unitOfWork, transaction, async (tx) => {
       const organization = await requireOrganization(
         tx,
         context,

@@ -2892,25 +2892,25 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 3-7 조직 API
 
 **RED**
-- [ ] Test 3.33: `test/integration/http/organizations.test.ts`(PGlite, 가짜 행위자, 조립 함수)
+- [x] Test 3.33: `test/integration/http/organizations.test.ts`(PGlite, 가짜 행위자, 조립 함수)
   - B1~B12, C1, C2의 성공 상태와 응답 구조
   - 다른 조직의 ID는 404, 같은 조직의 권한 부족은 403
   - 오류 본문이 `{ code, message, retryable, requestId }`를 포함하고, `requestId`가 응답 머리글과 같다
   - 감사 기록의 `request_id`가 응답 머리글의 요청 ID와 같다
 
 **GREEN**
-- [ ] Task 3.34: `src/app/api/organizations/**/route.ts`, `src/app/api/invitations/**/route.ts`, `src/app/api/me/route.ts`, `src/app/api/me/invitations/route.ts`와 조립 함수
+- [x] Task 3.34: `src/app/api/organizations/**/route.ts`, `src/app/api/invitations/**/route.ts`, `src/app/api/me/route.ts`, `src/app/api/me/invitations/route.ts`와 조립 함수
 
 **REFACTOR**
-- [ ] Task 3.35: 경로 파일마다 반복되는 조립 코드를 조립 함수 하나로 정리한다
+- [x] Task 3.35: 경로 파일마다 반복되는 조립 코드를 조립 함수 하나로 정리한다
 - [ ] Task 3.36: 사용자 확인을 받아 단계 3을 main에 반영하고, `phase2b-3` 태그를 추가한다. 프로덕션에서 `POST /api/me`가 503 `PLATFORM_NOT_CONFIGURED`(인증 미설정)를 반환하고, 마이그레이션 0002가 적용되었는지 확인한다
 
 #### Quality Gate
 
-- [ ] 공통 품질 기준을 모두 충족했다(`test:e2e:platform`과 캡처 검토 제외)
+- [x] 공통 품질 기준을 모두 충족했다(`test:e2e:platform`과 캡처 검토 제외)
 - [ ] 변이 확인(조직 확인 제거, 관리자에게 catalog 권한 추가, 마지막 관리자 확인 제거, 트랜잭션 밖 감사 기록, 감사 트리거 제거, 요청 해시 비교 제거, 초대 이메일 비교 제거)을 모두 검출했다
 - [ ] 마이그레이션 0002의 적용 결과를 기록했다
-- [ ] Clean Architecture: 유스케이스는 포트에만 의존하고, Route Handler에는 업무 규칙이 없다
+- [x] Clean Architecture: 유스케이스는 포트에만 의존하고, Route Handler에는 업무 규칙이 없다
 
 **완료 조건**: 가짜 행위자로 조직 API 14개(B1~B12, C1, C2)의 통합 테스트가 통과하고, 권한 규칙이 모듈 설계서의 권한 표와 동작별 필요 권한 표를 따른다.
 
@@ -3794,3 +3794,6 @@ Overall: 31%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - 다음 연결(3-7): `MutationContext.transaction`에는 멱등 명령이 연 트랜잭션 포트가 있다. 조직 변경 유스케이스의 현재 `execute`는 자체 `UnitOfWork.run()`을 호출하므로, 3-7의 API 조립에서 전달받은 포트를 사용하도록 연결해야 업무 변경과 멱등 완료가 같은 트랜잭션에 속한다. 이 연결을 확인하는 HTTP 통합 테스트를 추가한다.
 - 품질 명령(3-6, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 전체 테스트 2,413개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 97.65%, 분기 커버리지는 91.31%이고, 새 HTTP 파일의 문장 커버리지는 `origin.ts` 100%, `request-body.ts` 96.55%, `route.ts` 96.93%다. 공개 조회 화면 6개는 정적 경로로 유지된다.
 - 시각 수정(3-6): 공통 경로의 `RouteDependencies.now()`는 `performance.now()`로 처리 시간을 측정하므로, 업무 기록의 `Date`로 변환하면, 1970년 기준 값이 된다. 변경 요청은 별도 `requestNow()`를 한 번 호출하고, 없으면, `new Date()`를 사용한다. 해당 시각 전달 테스트와 타입 검사가 통과했다.
+- RED 기록(3-7): B1~B12, C1, C2의 HTTP 통합 테스트 파일 1개가 경로 조립 모듈 누락으로 실패했다. 첫 GREEN 실행에서는 B8이 멱등 명령의 트랜잭션 안에서 별도 작업 단위를 열어 30초에 시간 초과됐고, 초대 조회에 전달받은 트랜잭션 포트를 사용한 뒤 통과했다.
+- GREEN과 REFACTOR 기록(3-7): Next.js 경로 파일은 B1~B12와 C1~C2를 `createOrganizationApiRoutes` 한 함수로 조립한다. 변경 요청은 `MutationContext.transaction`을 조직·초대 유스케이스에 전달하므로, 업무 변경, 감사 기록, 멱등 완료가 같은 트랜잭션에 속한다. B3, B6, B12는 고정 정렬 키와 불투명 커서로 페이지를 반환하고, B12의 `calculation` 묶음은 감사 조회 권한을 확인한 뒤 단계 5 전까지 빈 목록을 반환한다. PGlite HTTP 테스트는 14개 API의 성공 상태, 다른 조직 404, 같은 조직의 권한 부족 403, 오류 본문과 머리글의 요청 ID 일치, 재전송의 무변경을 확인했다. 감사 기록 INSERT를 시험 트리거로 거부하면, 조직 이름과 멱등 키가 남지 않았고, 트리거 제거 뒤 같은 키의 재시도가 성공했다. Clerk가 아직 없으므로, 미설정 행위자 어댑터를 연결한 POST /api/me는 로컬에서 503을 반환한다.
+- 품질 명령(3-7 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 전체 테스트 2,426개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 97.51%, 분기 커버리지는 91.25%다. 빌드에서 새 보호 API는 동적 경로이고, 공개 조회 화면 6개는 정적 경로다. GitHub CI 결제 문제와 push 동의가 남아 있어, Task 3.36과 운영 DB 적용 확인은 완료 표시하지 않았다.
