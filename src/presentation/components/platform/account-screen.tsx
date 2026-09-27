@@ -142,7 +142,7 @@ export function AccountScreen(props: AccountScreenProps) {
                 </thead>
                 <tbody>
                   {props.invitations.map((invitation) => (
-                    <tr key={invitation.id}>
+                    <tr key={invitation.id} data-invitation-id={invitation.id}>
                       <th scope="row">{invitation.organization.name}</th>
                       <td>{roleNames(invitation.roles)}</td>
                       <td>{invitation.invitedBy.displayName ?? '삭제된 사용자'}</td>

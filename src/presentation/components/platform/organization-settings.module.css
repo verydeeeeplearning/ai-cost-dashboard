@@ -1,0 +1,164 @@
+.page {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+  padding: 28px var(--page-gutter) 48px;
+}
+
+.header h1,
+.panel h2 {
+  margin: 0;
+}
+
+.header h1 {
+  font-size: 28px;
+}
+
+.header p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
+
+.tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+}
+
+.tabs button {
+  padding: 10px 16px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--ink-2);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tabs button[aria-selected='true'] {
+  border-bottom-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.panel {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.panel h2 {
+  font-size: 18px;
+}
+
+.panel p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.panel button,
+.drawerContent button {
+  margin: 0 6px 4px 0;
+  padding: 7px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.panel button:disabled,
+.drawerContent button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.panel small {
+  display: block;
+  color: var(--muted);
+}
+
+.noAccess {
+  margin: 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.form {
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+}
+
+.form > input {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.form > button {
+  justify-self: start;
+}
+
+.roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.roles legend {
+  padding: 0 4px;
+  font-weight: 600;
+}
+
+.roles label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+
+.details dt {
+  color: var(--muted);
+}
+
+.details dd {
+  margin: 0;
+}
+
+.drawerContent {
+  display: grid;
+  gap: 18px;
+  padding: 16px 0;
+}
+
+.drawerContent p {
+  margin: 0;
+}
+
+.drawerContent button {
+  justify-self: start;
+}

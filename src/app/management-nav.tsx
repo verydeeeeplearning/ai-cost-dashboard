@@ -8,6 +8,7 @@ import { usePlatformApiClient } from './platform-services'
 
 const CURRENT_ORGANIZATION = 'ai-cost-dashboard:current-organization'
 const ORGANIZATION_CHANGED = 'ai-cost-dashboard:organization-changed'
+const ORGANIZATION_UPDATED = 'ai-cost-dashboard:organization-updated'
 
 /** 로그인한 화면의 조직 선택과 권한별 관리 링크를 API 응답에 연결한다. */
 export function ManagementNavRail({
@@ -45,11 +46,16 @@ export function ManagementNavRail({
         setCurrentOrganizationId(null)
       })
     const refresh = () => void load().catch(() => setMe(null))
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === CURRENT_ORGANIZATION) refresh()
+    }
     window.addEventListener(ORGANIZATION_CHANGED, refresh)
-    window.addEventListener('storage', refresh)
+    window.addEventListener(ORGANIZATION_UPDATED, refresh)
+    window.addEventListener('storage', onStorage)
     return () => {
       window.removeEventListener(ORGANIZATION_CHANGED, refresh)
-      window.removeEventListener('storage', refresh)
+      window.removeEventListener(ORGANIZATION_UPDATED, refresh)
+      window.removeEventListener('storage', onStorage)
     }
   }, [isLoaded, isSignedIn, load])
 

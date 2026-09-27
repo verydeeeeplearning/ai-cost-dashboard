@@ -9,6 +9,7 @@ import type { MemberDto } from '@/application/platform/use-cases/organizations/l
 import { AccountScreen } from '@/presentation/components/platform/account-screen'
 import { platformScreenError } from '@/presentation/platform/platform-error'
 import { usePlatformApiClient } from '@/app/platform-services'
+import { listAllPages } from '@/app/platform-pages'
 
 const CURRENT_ORGANIZATION = 'ai-cost-dashboard:current-organization'
 
@@ -16,11 +17,6 @@ interface AccountData {
   readonly me: MeDto
   readonly invitations: readonly InvitationDto[]
   readonly lastAdminOrganizationIds: readonly string[]
-}
-
-interface Page<T> {
-  readonly items: readonly T[]
-  readonly nextCursor: string | null
 }
 
 /** Clerk 세션이 준비되면, 계정과 초대 목록을 조회해 순수 화면 구성 요소에 전달한다. */
@@ -46,7 +42,10 @@ export function AccountClient() {
         .map(async (organization) => {
           if (organization.memberCount === 1) return organization.id
           try {
-            const members = await listAllMembers(api, organization.id)
+            const members = await listAllPages<MemberDto>(
+              api,
+              `/api/organizations/${organization.id}/members`,
+            )
             return members.filter((member) => member.roles.includes('admin')).length < 2
               ? organization.id
               : null
@@ -129,24 +128,4 @@ export function AccountClient() {
       onSignOut={() => void clerk.signOut({ redirectUrl: '/' })}
     />
   )
-}
-
-async function listAllMembers(
-  api: ReturnType<typeof usePlatformApiClient>,
-  organizationId: string,
-): Promise<readonly MemberDto[]> {
-  const members: MemberDto[] = []
-  const seen = new Set<string>()
-  let cursor: string | null = null
-  do {
-    const path = `/api/organizations/${organizationId}/members?limit=100${cursor === null ? '' : `&cursor=${encodeURIComponent(cursor)}`}`
-    const page: Page<MemberDto> = await api.request<Page<MemberDto>>(path)
-    members.push(...page.items)
-    cursor = page.nextCursor
-    if (cursor !== null) {
-      if (seen.has(cursor)) throw new Error('구성원 목록의 커서를 다시 받았다.')
-      seen.add(cursor)
-    }
-  } while (cursor !== null)
-  return members
 }

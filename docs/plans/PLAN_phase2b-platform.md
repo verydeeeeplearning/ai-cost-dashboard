@@ -3031,7 +3031,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 4-6 조직 설정 화면
 
 **RED**
-- [ ] Test 4.30: `test/unit/presentation/platform/organization-settings.test.tsx`
+- [x] Test 4.30: `test/unit/presentation/platform/organization-settings.test.tsx`
   - '탭('구성원', '초대', '조직 정보')을 화살표 키로 이동한다'. 단계 4는 탭 3개를 표시하고, '계산 실패' 탭은 단계 5에서, '공개 링크' 탭은 단계 7에서 추가한다. 또한 구현하지 않은 탭은 '준비 중' 문구로 표시하지 않고, 탭 목록에서 제외한다
   - '역할 변경 창은 역할별 권한 설명을 표시하고, 마지막 관리자 위반을 저장 전에 경고한다'
   - '초대 양식은 이메일 형식과 역할 선택을 확인한다'
@@ -3042,10 +3042,10 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
   - '관리자가 다른 관리자의 관리자 역할을 제거하면, 역할을 잃은 사용자의 다음 구성원 목록 요청은 403이다'(보안 S14)
 
 **GREEN**
-- [ ] Task 4.32: `src/app/settings/organization/page.tsx`, `src/presentation/components/platform/organization-settings.tsx`, `ConfirmDialog` 구성 요소
+- [x] Task 4.32: `src/app/settings/organization/page.tsx`, `src/presentation/components/platform/organization-settings.tsx`, `ConfirmDialog` 구성 요소
 
 **REFACTOR**
-- [ ] Task 4.33: 역할 이름과 설명 문구를 `copy.ts`의 한 곳에서 정의한다
+- [x] Task 4.33: 역할 이름과 설명 문구를 `copy.ts`의 한 곳에서 정의한다
 
 #### 4-7 감사 기록 화면
 
@@ -3833,3 +3833,6 @@ Overall: 31%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - GREEN과 REFACTOR 기록(4-5): `/account`는 조직·역할·가입 시각, 초대, 계정 정보와 탈퇴·수락 동작을 표시한다. 마지막 관리자인지 구성원 목록의 모든 쪽에서 확인하고, 조회에 실패하면, 탈퇴를 비활성화한다. 이동 막대는 현재 조직의 `membership.manage` 권한으로 조직 설정과 감사 기록 링크를 표시하고, 조직을 바꾸면, 저장한 조직 ID와 화면 상태를 갱신한다. 개인정보 처리 안내 링크는 방문자에게도 표시한다. 계정 화면은 공유 `PlatformTable`을 사용하며, 조직 설정과 감사 화면에도 같은 구성 요소를 적용할 수 있다. 계정 화면은 검색 색인을 막는다. [Clerk Playwright 시험 도우미 문서](https://clerk.com/docs/guides/development/testing/playwright/test-helpers)의 이메일 기반 로그인을 초대 E2E에 사용했다. 화면·클라이언트·이동 막대의 대상 테스트 13개가 통과했다.
 - 공개 E2E 보완(4-5): 모델 목록 지연 로딩 테스트가 `networkidle` 대기에서 두 번 제한 시간을 넘겼다. 화면 링크에 시나리오 상태가 반영됐는지 기다리도록 바꾼 뒤 대상 테스트와 전체 공개 E2E 185개가 통과했다.
 - 품질 명령(4-5 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 단위·통합 테스트 2,488개와 공개 E2E 185개가 통과했고, 전체 문장 커버리지는 97.12%, 분기 커버리지는 90.97%다. 조회 화면 6개는 정적 경로다. `test:e2e:platform`은 키 2개와 고정 사용자 이메일 5개의 설정 검사에서 중단됐으므로, Test 4.27과 단계 4 Quality Gate는 완료 표시하지 않았다.
+- RED 기록(4-6): 조직 설정 화면의 필수 테스트 4개와 클라이언트 연결 테스트 2개는 각 모듈이 없어 실패했다. 제거 확인 시험은 구현 뒤 추가해, 확인 전에는 API 콜백을 호출하지 않음을 검증했다. 플랫폼 E2E 3개는 작성했지만, Clerk 키와 고정 시험 사용자가 없어 실행과 실패 확인을 하지 못했다.
+- GREEN과 REFACTOR 기록(4-6): 조직 설정은 구성원, 초대, 조직 정보의 탭 3개만 표시하며, 화살표·Home·End 키로 이동한다. 역할 변경 옆 창은 네 역할의 권한 설명과 마지막 관리자 경고를 표시하고, 구성원 제거는 확인 창 뒤에 실행한다. 초대 양식은 이메일과 역할을 검사하고, 서비스 주소 복사와 초대 메일을 발송하지 않는다는 안내를 제공한다. 현재 조직의 관리 권한이 없으면, 구성원과 초대 API를 요청하지 않고, 역할 안내를 표시한다. 구성원·초대 목록은 불투명 커서의 모든 쪽을 읽는다. 역할 이름, 순서, 설명은 `copy.ts`에 모았고, 화면에서는 도메인 모듈을 직접 가져오지 않는다. 화면·클라이언트 대상 테스트 7개가 통과했다.
+- 품질 명령(4-6 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 단위·통합 테스트 2,495개와 공개 E2E 185개가 통과했고, 전체 문장 커버리지는 96.52%, 분기 커버리지는 90.25%다. 조회 화면 6개는 정적 경로다. `test:e2e:platform`의 설정 누락이 이어져 Test 4.31과 단계 4 Quality Gate는 완료 표시하지 않았다.

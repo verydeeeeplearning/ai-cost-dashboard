@@ -44,6 +44,12 @@ export default defineConfig({
       dependencies: ['clerk-setup'],
       use: { ...devices['Desktop Chrome'] },
     },
+    {
+      name: 'organization-settings',
+      testMatch: /organization-settings\.spec\.ts/,
+      dependencies: ['clerk-setup'],
+      use: { ...devices['Desktop Chrome'] },
+    },
   ],
   webServer: [
     {

@@ -12,11 +12,20 @@ export const COST_STATUS_LABELS: Readonly<Record<string, string>> = {
   not_applicable: '적용 불가',
 }
 
+export const ORGANIZATION_ROLE_ORDER = ['viewer', 'editor', 'budget_approver', 'admin'] as const
+
 export const ORGANIZATION_ROLE_LABELS = {
   viewer: '조회자',
   editor: '편집자',
   budget_approver: '예산 승인자',
   admin: '관리자',
+} as const
+
+export const ORGANIZATION_ROLE_DESCRIPTIONS = {
+  viewer: '프로젝트를 조회한다.',
+  editor: '프로젝트를 조회하고, 시나리오를 저장한다.',
+  budget_approver: '프로젝트를 조회하고, 승인 예산을 결정한다.',
+  admin: '조직의 모든 권한을 가진다.',
 } as const
 
 /** 미산정·적용 불가 사유 코드의 설명이다. */
@@ -550,6 +559,19 @@ export const COPY = {
     lastAdminHint: '다른 구성원에게 관리자 역할을 먼저 부여한다.',
     deletionNotice:
       '계정을 삭제하면, 이름과 이메일을 삭제한다. 조직에 저장한 프로젝트, 개정본, 계산 기록, 감사 기록은 조직의 기록으로 보존한다. 계정 삭제는 Clerk 계정 관리 창에서 수행한다.',
+  },
+  organizationSettings: {
+    title: '조직 설정',
+    members: '구성원',
+    invitations: '초대',
+    information: '조직 정보',
+    noAccess: (roles: string) =>
+      `조직 설정은 관리자 역할이 있는 구성원만 사용할 수 있다. 현재 역할: ${roles}`,
+    lastAdminHint: '다른 구성원에게 관리자 역할을 먼저 부여한다.',
+    invalidEmail: '이메일 형식을 확인한다.',
+    missingRole: '역할을 하나 이상 선택한다.',
+    invitationHint:
+      '앱은 초대 메일을 보내지 않는다. 초대받은 사람에게 서비스 주소를 알리고, 초대받은 이메일로 로그인한 뒤 내 계정 화면에서 수락하도록 안내한다.',
   },
   pageHeader: {
     help: '화면 설명',
