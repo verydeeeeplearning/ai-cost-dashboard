@@ -34,21 +34,22 @@
 
 로컬 개발은 Neon에 연결하지 않고, PGlite 소켓 서버를 사용한다. Neon 통합의 Development 변수가 운영 데이터 브랜치를 가리킬 수 있기 때문이다. 또한 Next.js는 `.env.local`을 모든 빌드에 사용하므로, 플랫폼 변수는 `.env.platform.local`에만 기록한다.
 
-1. 먼저 `pnpm db:local`로 로컬 DB 서버를 시작한다. 로컬 DB 서버의 기본값은 포트 5433과 파일 저장(`.pglite/dev`)이다. 또한 로컬 DB 서버는 시작할 때 마이그레이션을 적용한다. 예를 들어 `pnpm db:local --memory --port 5434 --max-connections 2`는 메모리 DB를 시작한다.
+1. 먼저 `pnpm db:local`로 로컬 DB 서버를 시작한다. 로컬 DB 서버의 기본값은 포트 5433과 파일 저장(`.pglite/dev`)이다. 또한 로컬 DB 서버는 시작할 때 마이그레이션을 적용하고, 번들 기준정보를 적재한다. 예를 들어 `pnpm db:local --memory --port 5434 --max-connections 2`는 메모리 DB를 시작한다.
 2. 다음으로 `.env.platform.local`에 `DATABASE_URL=postgresql://postgres@127.0.0.1:5433/postgres?sslmode=disable`과 `DATABASE_POOL_MAX=1`을 기록한다. PGlite 소켓 서버는 기본으로 연결 1개만 허용하므로, 앱의 연결 풀도 연결 1개를 사용해야 한다.
 3. 마지막으로 `pnpm dev:platform`으로 개발 서버를 시작한다. `pnpm dev:platform`만 `.env.platform.local`을 읽어 들이므로, `pnpm dev`는 플랫폼 미설정 모드로 실행된다.
 
-로컬 DB에 마이그레이션을 다시 적용하려면, `DATABASE_URL`을 지정하고, `pnpm db:deploy --local`을 실행한다. 배포 절차는 원격 DB에 마이그레이션을 실수로 적용하지 않도록, `VERCEL_ENV`가 없는 환경에서 `--local` 인자가 없는 실행을 거부한다. 또한 로컬 DB 서버는 종료 신호를 받으면, 소켓 서버의 종료가 실패해도 DB를 닫으므로, 파일 저장 DB를 정상 종료한다.
+로컬 DB에 마이그레이션과 기준정보 적재를 다시 실행하려면, `DATABASE_URL`을 지정하고, `pnpm db:deploy --local`을 실행한다. 배포 절차는 원격 DB에 마이그레이션을 실수로 적용하지 않도록, `VERCEL_ENV`가 없는 환경에서 `--local` 인자가 없는 실행을 거부한다. 또한 로컬 DB 서버는 종료 신호를 받으면, 소켓 서버의 종료가 실패해도 DB를 닫으므로, 파일 저장 DB를 정상 종료한다.
 
 ## 배포 절차
 
-`vercel.json`의 빌드 명령은 `pnpm db:deploy && pnpm build`이고, 함수 지역은 `sin1`이다. 따라서 배포 절차가 실패하면, `next build`는 실행되지 않고, 이전 배포가 계속 서비스된다. 배포 절차는 3단계로 실행한다.
+`vercel.json`의 빌드 명령은 `pnpm db:deploy && pnpm build`이고, 함수 지역은 `sin1`이다. 따라서 배포 절차가 실패하면, `next build`는 실행되지 않고, 이전 배포가 계속 서비스된다. 배포 절차는 4단계로 실행한다.
 
 1. 먼저 플랫폼 설정을 해석하고, `PLATFORM_REQUIRED`에 지정한 구성 요소의 변수를 확인한다. DB 설정이 없고, database가 필수 구성 요소가 아니면, 마이그레이션을 건너뛴다.
 2. 다음으로 실행 환경(`VERCEL_ENV`)과 대상 호스트 이름을 출력하고, 직접 연결 주소(`DATABASE_URL_UNPOOLED`)로 접속해 Postgres 주 버전을 출력한다. 출력은 사용자 이름과 비밀번호를 포함하지 않는다. 또한 Vercel 빌드 로그는 환경 변수 값과 같은 문자열을 `[REDACTED]`로 표시하므로, 호스트 이름은 로그에서 확인할 수 없다.
-3. 마지막으로 잠금 대기 제한 시간(5초)을 지정한 뒤 마이그레이션을 적용하고, 새로 적용한 마이그레이션 파일을 출력한다. 이어서 적용 기록을 마이그레이션 파일과 대조하고, 차이가 있으면, 배포를 중단한다. 번들 기준정보 적재는 2B 단계 2에서 추가한다.
+3. 다음으로 잠금 대기 제한 시간(5초)을 지정한 뒤 마이그레이션을 적용하고, 새로 적용한 마이그레이션 파일을 출력한다. 이어서 적용 기록을 마이그레이션 파일과 대조하고, 차이가 있으면, 배포를 중단한다.
+4. 마지막으로 번들 릴리스와 모델 목록을 2A 스키마로 검증하고, 내용 해시를 대조한 뒤 1개 트랜잭션에서 적재한다. 같은 릴리스 ID의 내용이 바뀌었으면, `REFERENCE_DATA_CONFLICT`로 배포를 중단한다. 새 릴리스를 추가했을 때만 배포 로그에 `reference_release.loaded` 동작을 기록한다.
 
-배포 절차가 실패하면, 오류 클래스 이름, 오류 코드, 제약 이름, 테이블 이름만 출력한다. 예를 들어 연결 실패는 `code=ECONNREFUSED`, 중복 객체는 `code=42P07`, 잠금 대기 시간 초과는 `code=55P03`으로 출력한다. 오류 메시지는 연결 주소, 사용자 이름, SQL을 포함할 수 있으므로, 출력하지 않는다.
+배포 절차가 실패하면, 오류 클래스 이름, 오류 코드, 제약 이름, 테이블 이름만 출력한다. 예를 들어 연결 실패는 `code=ECONNREFUSED`, 중복 객체는 `code=42P07`, 잠금 대기 시간 초과는 `code=55P03`, 기준정보 충돌은 `code=REFERENCE_DATA_CONFLICT`로 출력한다. 오류 메시지는 연결 주소, 사용자 이름, SQL을 포함할 수 있으므로, 출력하지 않는다.
 
 ## 배포 확인
 

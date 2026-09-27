@@ -2716,22 +2716,22 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 2-5 배포 적재와 확인
 
 **RED**
-- [ ] Test 2.18: `test/integration/db/deploy-run.test.ts`
+- [x] Test 2.18: `test/integration/db/deploy-run.test.ts`
   - '빈 DB에 배포 절차를 실행하면, 마이그레이션과 기준정보 적재를 완료한다'
   - '배포 절차를 두 번 실행하면, 두 번째는 변경이 없다'
   - '같은 릴리스 ID에 다른 내용이 있으면, 배포 절차가 실패 종료 코드를 반환한다'
 
 **GREEN**
-- [ ] Task 2.19: `scripts/db-deploy.ts`와 `scripts/db-local.ts`에 적재 단계를 추가한다
+- [x] Task 2.19: `scripts/db-deploy.ts`와 `scripts/db-local.ts`에 적재 단계를 추가한다
 - [ ] Task 2.20: 사용자 확인을 받아 단계 2를 main에 반영하고, `phase2b-2` 태그를 추가한다. 프로덕션의 A2 응답의 내용 해시가 고정값과 같은지 확인한다
 
 #### Quality Gate
 
 - [ ] 공통 품질 기준을 모두 충족했다(`test:e2e:platform`과 캡처 검토 제외)
-- [ ] JSON 저장소와 DB 저장소의 계산 동일성 테스트가 통과했다
+- [x] JSON 저장소와 DB 저장소의 계산 동일성 테스트가 통과했다
 - [ ] 마이그레이션 0001을 기존 데이터가 있는 PGlite DB와 프로덕션 DB에 적용하고, 결과를 기록했다
-- [ ] 변이 확인(적재 덮어쓰기, 캐시 키, 캐시 머리글)을 기록했다
-- [ ] 조회 화면 6개가 번들 JSON을 계속 사용한다(빌드 결과와 E2E)
+- [x] 변이 확인(적재 덮어쓰기, 캐시 키, 캐시 머리글)을 기록했다
+- [x] 조회 화면 6개가 번들 JSON을 계속 사용한다(빌드 결과와 E2E)
 
 **완료 조건**: 프로덕션 DB에 `2026-06-workbook`이 고정한 내용 해시로 적재되고, A2~A4가 동작한다.
 
@@ -3761,3 +3761,8 @@ Overall: 20%(2026-09-28, 단계 1의 하위 단계 8개 중 7개와 단계 2의 
 - RED 기록(2-4): `test/integration/http/catalog.test.ts`는 API 경로 팩터리가 없어 파일 1개가 실패했다. 경로와 유스케이스를 추가한 뒤 A2~A4의 기본 응답, 404, 공개 캐시, 설정 누락을 확인하는 테스트 4개가 통과했다.
 - GREEN과 REFACTOR 기록(2-4): A2는 기본 릴리스의 내용 해시와 적재 시각을 반환하고, A3은 공개 릴리스의 견적 방식, 배포 방식 수, 환율, 알려진 문제를 DTO 매퍼로 요약한다. A4는 기존 2A `ListModelCatalog`를 DB 저장소에 연결하며, 결과 구조가 2A와 같다. 공개 응답은 A2에 60초/300초, A3에 3,600초/86,400초의 브라우저/CDN 캐시를 지정하고, Authorization 머리글이 있으면, 캐시를 사용하지 않는다. 또한 조직 범위 릴리스는 익명 A2~A4 응답에서 제외한다.
 - 품질 명령(2-4, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. HTTP 통합 테스트 7개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 98.48%, 분기 커버리지는 91.84%이고, Application 플랫폼 폴더 96.55%, DB 어댑터 폴더 92.31%, HTTP 어댑터 폴더 97.14%다. 빌드에서 A2~A4는 동적 경로이고, 기존 공개 조회 화면 6개는 정적 경로다.
+- RED 기록(2-5): `test/integration/db/deploy-run.test.ts`는 공통 배포 실행 모듈이 없어 파일 1개가 실패했다. 다음으로 빈 DB 적용, 재실행의 무변경, 같은 릴리스 ID의 해시 충돌에 따른 실제 CLI 실패를 검증했다.
+- GREEN 기록(2-5): `runDatabaseSetup`이 마이그레이션과 적용 기록 확인 뒤 번들 릴리스와 모델 목록을 적재하도록 `db:deploy`, `db:local`에 연결했다. PGlite 소켓 DB를 대상으로 실제 `db:deploy --local` 명령이 빈 DB에서 종료 코드 0과 `added`를 반환하고, 해시 충돌에서는 종료 코드 1과 `REFERENCE_DATA_CONFLICT`를 반환한다. 또한 `db:local --memory --port 5434 --max-connections 2`가 시작할 때 `added`를 출력했고, 같은 DB의 `db:deploy --local`은 `unchanged`를 출력했다. 두 명령에서 연결 주소는 로컬 주소로만 지정했다.
+- 기존 데이터 확인(2-5 Quality Gate의 로컬 부분): 마이그레이션 `0000`만 적용한 PGlite DB에 테스트 행 1개를 먼저 추가했다. 다음으로 전체 마이그레이션과 기준정보 적재를 실행했고, 적용 기록은 2개가 되었으며, 기존 행의 ID 7이 유지되었다. 운영 DB의 `0001` 적용은 main push에 대한 사용자 확인과 GitHub CI 통과 뒤 확인해야 한다.
+- 변이 확인(단계 2): 같은 ID의 내용 충돌 거부를 제거한 변이는 U6 단위 테스트, DB 적재 통합 테스트, 실제 CLI 종료 코드 테스트의 3개가 검출했다. DB 릴리스 및 모델 목록 캐시의 키를 내용 해시에서 릴리스 ID로 바꾼 변이는 해시 변경 뒤 새 원문을 읽는 테스트 2개가 검출했다. A2와 기본 A4의 공개 캐시 머리글을 제거한 변이는 HTTP 통합 테스트 2개가 검출했다. 각 변이를 되돌린 뒤 관련 테스트 32개가 통과했다.
+- 품질 명령(2-5 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 배포 통합 테스트 5개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 98.48%, 분기 커버리지는 91.82%다. 운영 DB 적용과 단계 2의 사용자 확인이 남았으므로, 단계 2 Quality Gate와 Status는 완료로 표시하지 않았다.

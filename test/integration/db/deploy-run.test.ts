@@ -1,0 +1,205 @@
+import { spawn } from 'node:child_process'
+import {
+  copyFileSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
+import { createServer } from 'node:net'
+import { join, sep } from 'node:path'
+import { PGlite } from '@electric-sql/pglite'
+import { PGLiteSocketServer } from '@electric-sql/pglite-socket'
+import { drizzle } from 'drizzle-orm/pglite'
+import { afterEach, describe, expect, it } from 'vitest'
+import { runDatabaseSetup } from '@/infrastructure/db/deploy-run'
+import { migratePglite } from '@/infrastructure/db/migrate'
+
+async function freePort(): Promise<number> {
+  const server = createServer()
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve))
+  const address = server.address()
+  if (address === null || typeof address === 'string') {
+    throw new Error('테스트 포트를 확인하지 못했다.')
+  }
+  await new Promise<void>((resolve, reject) =>
+    server.close((error) => (error === undefined ? resolve() : reject(error))),
+  )
+  return address.port
+}
+
+async function deployExit(
+  port: number,
+): Promise<{ code: number | null; stdout: string; stderr: string }> {
+  const localUrl = `postgresql://postgres@127.0.0.1:${port}/postgres?sslmode=disable`
+  const child = spawn(
+    process.execPath,
+    ['node_modules/tsx/dist/cli.mjs', 'scripts/db-deploy.ts', '--local'],
+    {
+      cwd: process.cwd(),
+      env: {
+        ...process.env,
+        DATABASE_URL: localUrl,
+        DATABASE_URL_UNPOOLED: localUrl,
+        DATABASE_POOL_MAX: '1',
+        PLATFORM_REQUIRED: 'database',
+        VERCEL_ENV: '',
+      },
+      windowsHide: true,
+    },
+  )
+  let stdout = ''
+  let stderr = ''
+  child.stdout.on('data', (chunk: Buffer) => {
+    stdout += chunk.toString('utf8')
+  })
+  child.stderr.on('data', (chunk: Buffer) => {
+    stderr += chunk.toString('utf8')
+  })
+  const code = await new Promise<number | null>((resolve, reject) => {
+    child.on('error', reject)
+    child.on('close', resolve)
+  })
+  return { code, stdout, stderr }
+}
+
+describe('마이그레이션과 기준정보 적재 절차', () => {
+  const clients: PGlite[] = []
+  const servers: PGLiteSocketServer[] = []
+  const migrationFolders: string[] = []
+
+  afterEach(async () => {
+    await Promise.all(servers.splice(0).map((server) => server.stop()))
+    await Promise.all(clients.splice(0).map((client) => client.close()))
+    mkdirSync(join(process.cwd(), 'node_modules', '.cache'), { recursive: true })
+    const cacheRoot = realpathSync(join(process.cwd(), 'node_modules', '.cache'))
+    for (const folder of migrationFolders.splice(0)) {
+      const target = realpathSync(folder)
+      if (!target.startsWith(`${cacheRoot}${sep}`)) {
+        throw new Error('마이그레이션 테스트 폴더가 작업 공간 밖에 있다.')
+      }
+      rmSync(target, { recursive: true, force: true })
+    }
+  })
+
+  async function emptyDatabase() {
+    const client = new PGlite()
+    clients.push(client)
+    await client.waitReady
+    return { client, db: drizzle({ client }) }
+  }
+
+  it('빈 DB에 배포 절차를 실행하면, 마이그레이션과 기준정보 적재를 완료한다', async () => {
+    const { client, db } = await emptyDatabase()
+
+    const result = await runDatabaseSetup(db, () => migratePglite(db))
+
+    expect(result).toMatchObject({ status: 'added', auditAction: 'reference_release.loaded' })
+    const migrations = await client.query<{ count: number }>(
+      'select count(*)::int as count from drizzle.__drizzle_migrations',
+    )
+    const releases = await client.query<{ count: number }>(
+      'select count(*)::int as count from reference_releases',
+    )
+    const catalogs = await client.query<{ count: number }>(
+      'select count(*)::int as count from model_catalogs',
+    )
+    expect(migrations.rows[0]?.count).toBe(2)
+    expect(releases.rows[0]?.count).toBe(1)
+    expect(catalogs.rows[0]?.count).toBe(1)
+  })
+
+  it('배포 절차를 두 번 실행하면, 두 번째는 변경이 없다', async () => {
+    const { client, db } = await emptyDatabase()
+    await runDatabaseSetup(db, () => migratePglite(db))
+    const before = await client.query<{ content_hash: string; loaded_at: Date }>(
+      'select content_hash, loaded_at from reference_releases',
+    )
+
+    const result = await runDatabaseSetup(db, () => migratePglite(db))
+
+    expect(result).toMatchObject({ status: 'unchanged', auditAction: null })
+    const after = await client.query<{ content_hash: string; loaded_at: Date }>(
+      'select content_hash, loaded_at from reference_releases',
+    )
+    expect(after.rows).toEqual(before.rows)
+  })
+
+  it('기존 데이터가 있는 PGlite DB에 0001을 적용해도, 기존 행을 유지한다', async () => {
+    const { client, db } = await emptyDatabase()
+    const drizzleFolder = join(process.cwd(), 'drizzle')
+    const cacheRoot = join(process.cwd(), 'node_modules', '.cache')
+    mkdirSync(cacheRoot, { recursive: true })
+    const foundationFolder = mkdtempSync(join(cacheRoot, 'foundation-migration-'))
+    migrationFolders.push(foundationFolder)
+    mkdirSync(join(foundationFolder, 'meta'))
+    copyFileSync(
+      join(drizzleFolder, '0000_foundation.sql'),
+      join(foundationFolder, '0000_foundation.sql'),
+    )
+    const journal = JSON.parse(
+      readFileSync(join(drizzleFolder, 'meta', '_journal.json'), 'utf8'),
+    ) as {
+      entries: readonly unknown[]
+    }
+    writeFileSync(
+      join(foundationFolder, 'meta', '_journal.json'),
+      JSON.stringify({ ...journal, entries: journal.entries.slice(0, 1) }),
+    )
+    await migratePglite(db, foundationFolder)
+    await client.exec(
+      'create table existing_rows (id integer primary key); insert into existing_rows values (7);',
+    )
+
+    const result = await runDatabaseSetup(db, () => migratePglite(db))
+
+    expect(result.status).toBe('added')
+    const existing = await client.query<{ id: number }>('select id from existing_rows')
+    const migrations = await client.query<{ count: number }>(
+      'select count(*)::int as count from drizzle.__drizzle_migrations',
+    )
+    expect(existing.rows).toEqual([{ id: 7 }])
+    expect(migrations.rows[0]?.count).toBe(2)
+  })
+
+  it('db:deploy --local 명령은 빈 PGlite 소켓 DB에 마이그레이션과 기준정보를 적용한다', async () => {
+    const { client } = await emptyDatabase()
+    const port = await freePort()
+    const server = new PGLiteSocketServer({ db: client, port, host: '127.0.0.1' })
+    servers.push(server)
+    await server.start()
+
+    const result = await deployExit(port)
+
+    expect(result.code).toBe(0)
+    expect(result.stdout).toContain(
+      '새로 적용한 마이그레이션: 0000_foundation, 0001_reference_data',
+    )
+    expect(result.stdout).toContain('기준정보 적재: added')
+    const rows = await client.query<{ count: number }>(
+      'select count(*)::int as count from reference_releases',
+    )
+    expect(rows.rows[0]?.count).toBe(1)
+  })
+
+  it('같은 릴리스 ID에 다른 내용이 있으면, 배포 절차가 실패 종료 코드를 반환한다', async () => {
+    const { client, db } = await emptyDatabase()
+    await runDatabaseSetup(db, () => migratePglite(db))
+    await client.query("update reference_releases set content_hash = repeat('f', 64)")
+    const port = await freePort()
+    const server = new PGLiteSocketServer({ db: client, port, host: '127.0.0.1' })
+    servers.push(server)
+    await server.start()
+
+    const result = await deployExit(port)
+
+    expect(result.code).toBe(1)
+    expect(result.stderr).toContain('REFERENCE_DATA_CONFLICT')
+    const rows = await client.query<{ content_hash: string }>(
+      'select content_hash from reference_releases',
+    )
+    expect(rows.rows[0]?.content_hash).toBe('f'.repeat(64))
+  })
+})

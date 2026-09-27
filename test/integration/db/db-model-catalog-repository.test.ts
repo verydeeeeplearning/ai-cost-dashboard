@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { valueOrThrow } from '@/application/errors'
+import { contentHash } from '@/application/platform/catalog/content-hash'
 import { LoadReferenceRelease } from '@/application/platform/catalog/load-reference-release'
 import { DbModelCatalogRepository } from '@/infrastructure/db/repositories/db-model-catalog-repository'
 import { DrizzleReferenceReleaseStore } from '@/infrastructure/db/repositories/reference-release-store'
@@ -51,5 +52,20 @@ describe('DB 모델 목록 저장소', () => {
     const second = await repository.getCatalog(RELEASE_ID)
 
     expect(second).toBe(first)
+  })
+
+  it('DB 내용 해시가 바뀌면, 이전 모델 목록을 재사용하지 않는다', async () => {
+    const first = await repository.getCatalog(RELEASE_ID)
+    const revised = { ...workbookCatalog, sourceNote: '변경한 모델 목록 설명' }
+    const hash = await contentHash(revised, new Sha256Hasher())
+    await database.client.query(
+      'update model_catalogs set content = $1::jsonb, content_hash = $2 where release_id = $3',
+      [JSON.stringify(revised), hash, RELEASE_ID],
+    )
+
+    const second = await repository.getCatalog(RELEASE_ID)
+
+    expect(second).not.toBe(first)
+    expect(second.sourceNote).toBe('변경한 모델 목록 설명')
   })
 })

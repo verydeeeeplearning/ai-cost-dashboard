@@ -1,7 +1,7 @@
 /**
  * 로컬 개발과 플랫폼 E2E의 DB 서버(pnpm db:local)다. PGlite(WASM Postgres)를 Postgres 프로토콜을 지원하는 소켓 서버로
  * 실행하므로, 앱은 운영 환경과 같은 pg 연결 풀로 접속한다. 또한 DB 서버는 시작할 때 운영 환경과 같은 마이그레이션 파일을
- * 적용한다. 기준정보 적재는 2B 단계 2에서 추가한다.
+ * 적용하고, 번들 기준정보를 적재한다.
  *
  * 명령줄 인자는 `--memory`, `--port`, `--max-connections`의 3개다.
  * - `--memory`: 메모리 DB를 사용한다. `--memory` 인자가 없으면, DB를 `.pglite/dev` 폴더에 저장한다.
@@ -12,6 +12,7 @@
 import { PGlite } from '@electric-sql/pglite'
 import { PGLiteSocketServer } from '@electric-sql/pglite-socket'
 import { drizzle } from 'drizzle-orm/pglite'
+import { runDatabaseSetup } from '@/infrastructure/db/deploy-run'
 import { migratePglite } from '@/infrastructure/db/migrate'
 
 const DEFAULT_PORT = 5433
@@ -40,7 +41,9 @@ async function main(): Promise<void> {
   const maxConnections = integerOption('--max-connections', 1)
   const db = memory ? new PGlite() : new PGlite(DATA_DIR)
   await db.waitReady
-  await migratePglite(drizzle({ client: db }))
+  const database = drizzle({ client: db })
+  const seed = await runDatabaseSetup(database, () => migratePglite(database))
+  console.log(`[db:local] 기준정보 적재: ${seed.status}`)
   const server = new PGLiteSocketServer({ db, port, host: '127.0.0.1', maxConnections })
   await server.start()
   console.log(

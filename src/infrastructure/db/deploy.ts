@@ -1,3 +1,4 @@
+import { ApplicationError } from '@/application/errors'
 import type {
   EnvironmentVariables,
   PlatformConfigResult,
@@ -79,8 +80,9 @@ export function planDeploy(
 export function describeDeployFailure(error: unknown): string {
   const fields = databaseErrorLogFields(error)
   const name = error instanceof Error ? error.constructor.name : typeof error
+  const code = error instanceof ApplicationError ? error.code : (fields.code ?? 'none')
   return (
-    `마이그레이션 적용에 실패했다(error=${name}, code=${fields.code ?? 'none'}, ` +
+    `마이그레이션 또는 기준정보 적재에 실패했다(error=${name}, code=${code}, ` +
     `constraint=${fields.constraint ?? 'none'}, table=${fields.table ?? 'none'}).`
   )
 }
