@@ -2825,27 +2825,27 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 3-4 스키마(마이그레이션 0002)와 저장소 어댑터
 
 **RED**
-- [ ] Test 3.19: `test/integration/db/identity-schema.test.ts`
+- [x] Test 3.19: `test/integration/db/identity-schema.test.ts`
   - '역할 배열은 4개 역할의 부분 집합이고, 1개 이상이다'
   - '같은 조직과 이메일의 대기 중인 초대는 1개만 허용한다'
   - '삭제된 사용자는 이메일과 이름이 없어야 한다'
   - '감사 기록의 UPDATE, DELETE, TRUNCATE는 P0001로 실패한다'
   - '감사 기록의 행위자 종류와 행위자 열의 조합을 확인한다'
   - '조직 사용량 행의 개정본 수와 저장 용량은 0 이상이다'
-- [ ] Test 3.20: `test/integration/db/repositories/*.test.ts`(사용자, 조직, 구성원 자격, 초대, 플랫폼 역할, 감사 기록, 멱등 키, 조직 사용량)
+- [x] Test 3.20: `test/integration/db/repositories/*.test.ts`(사용자, 조직, 구성원 자격, 초대, 플랫폼 역할, 감사 기록, 멱등 키, 조직 사용량)
   - 조직 범위 조회는 다른 조직의 행을 반환하지 않는다
   - 감사 기록 목록은 기간, 동작 묶음, 행위자 조건과 커서를 적용한다
   - 멱등 키 기록은 기본키 충돌을 처리 중 상태로 반환한다
-- [ ] Test 3.21: `test/integration/db/unit-of-work.test.ts`
+- [x] Test 3.21: `test/integration/db/unit-of-work.test.ts`
   - '트랜잭션 안의 예외는 업무 변경과 감사 기록을 함께 취소한다'
   - '잠금 조회 함수를 트랜잭션 밖에서 호출하면, 오류다'
 
 **GREEN**
-- [ ] Task 3.22: `src/infrastructure/db/schema/identity.ts`, `audit.ts`, `idempotency.ts`, `usage.ts`, `drizzle/0002_identity_and_audit.sql`(트리거 연결 추가, `organization_usage` 포함)
-- [ ] Task 3.23: `src/infrastructure/db/repositories/*.ts`, `unit-of-work.ts`
+- [x] Task 3.22: `src/infrastructure/db/schema/identity.ts`, `audit.ts`, `idempotency.ts`, `usage.ts`, `drizzle/0002_identity_and_audit.sql`(트리거 연결 추가, `organization_usage` 포함)
+- [x] Task 3.23: `src/infrastructure/db/repositories/*.ts`, `unit-of-work.ts`
 
 **REFACTOR**
-- [ ] Task 3.24: 저장소의 행과 도메인 객체의 변환(매퍼)을 저장소마다 한 함수로 정리한다
+- [x] Task 3.24: 저장소의 행과 도메인 객체의 변환(매퍼)을 저장소마다 한 함수로 정리한다
 
 #### 3-5 계정과 조직 유스케이스
 
@@ -3684,13 +3684,13 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 |:---:|------|:---:|------|------|------|
 | 1 | In Progress | 88% | 2026-09-27 | | `phase2b-1`(main 반영) |
 | 2 | In Progress | 80% | 2026-09-28 | | |
-| 3 | In Progress | 43% | 2026-09-28 | | |
+| 3 | In Progress | 57% | 2026-09-28 | | |
 | 4 | Pending | 0% | | | |
 | 5 | Pending | 0% | | | |
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
-Overall: 25%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 하위 단계 5개 중 4개, 단계 3의 하위 단계 7개 중 3개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
+Overall: 27%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 하위 단계 5개 중 4개, 단계 3의 하위 단계 7개 중 4개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
 
 ## Notes & Learnings
 
@@ -3780,3 +3780,7 @@ Overall: 25%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - GREEN과 REFACTOR 기록(3-3): API 명세의 플랫폼 오류 코드 38개를 `platform-errors.ts`와 HTTP 어댑터의 `ERROR_RESPONSES`에 정의했다. 기존 2A 오류 코드 4개는 같은 이름으로 응답에 사용하고, 입력 오류 항목을 `fieldErrors`로 복사한다. 조직 대상 접근 확인은 활성 구성원의 조직 ID로 범위를 제한해 조회하고, 익명 401, 다른 조직 또는 없는 대상 404, 같은 조직의 권한 부족 403으로 구분한다. 멱등 명령은 요청의 경로 인자와 정규화한 본문을 해시하고, 성공 응답은 업무 트랜잭션 안에, 4xx 응답은 업무 롤백 뒤 별도로 기록하며, 5xx와 예외에서는 처리 중 기록을 삭제한다. 만료 24시간과 처리 중 인수 6분을 적용하고, 확보 시각을 조건으로 완료·삭제해 늦게 종료한 이전 요청이 새 기록을 변경하지 못하게 한다. 감사 기록은 동작별 허용 details 항목과 이메일 형식 값을 확인한 뒤 행위자, 요청 ID, 시각을 채운다. 가짜 작업 단위는 감사 기록과 멱등 완료를 함께 확정하거나, 업무 실패 시 둘 다 남기지 않는다.
 - 포트 범위(3-3): `UnitOfWork`, `AuditLog`, `IdempotencyStore`, `CurrentActorPort`, `IdentityProvider`, `TokenGenerator`, 조직 범위 조회 계약을 정의했다. 14개 업무 저장소의 구체적인 조회·변경 메서드는 각 도메인과 유스케이스를 구현하는 3-4 이후에 추가한다. 2A와 겹치는 오류 코드 관계는 `platform-errors.ts`의 주석에 기록했다.
 - 품질 명령(3-3, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 전체 테스트 2,318개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 98.44%, 분기 커버리지는 91.92%이고, 애플리케이션 플랫폼 폴더의 문장 커버리지는 97.36%다. 공개 조회 화면 6개는 정적 경로로 유지된다. 이후 가짜 작업 단위의 롤백 테스트 1개와 조직 범위 조회 가짜 저장소를 추가해, 관련 테스트 53개, 타입 검사, 린트, 형식 검사, 계층 검사를 다시 통과했다.
+- RED 기록(3-4): 신원 스키마 테스트 6개가 `users` 테이블 누락으로 실패했다. 다음으로 사용자, 조직, 구성원, 초대, 플랫폼 역할, 사용량, 감사, 멱등 키 저장소와 작업 단위의 테스트 파일 4개가 모듈 누락으로 실패했다.
+- GREEN 기록(3-4): Drizzle 스키마에 사용자, 조직, 구성원, 플랫폼 역할, 초대, 웹훅 이벤트, 감사 기록, 멱등 키, 조직 사용량의 9개 테이블을 정의하고, `0002_identity_and_audit.sql`을 생성했다. 감사 기록에는 0000의 공통 거부 함수를 연결해 수정, 삭제, 전체 삭제를 P0001로 거부한다. PGlite 스키마 테스트 6개가 역할 배열, 중복 대기 초대, 삭제 계정의 개인정보 삭제, 감사 행위자 조합, 사용량의 음수 차단을 확인했다. 저장소 8개와 작업 단위는 허용한 조직만 조회하고, 조직 변경과 감사 기록을 같은 트랜잭션에 포함한다.
+- REFACTOR 기록(3-4): 저장소별 행 변환 함수 1개가 raw SQL의 `timestamptz` 문자열을 `Date`로 변환한다. 초대와 구성원 상태 변경은 변경한 행이 있는지 반환해 경합을 판별하고, 만료 멱등 키는 요청한 키를 우선해 최대 100행만 삭제한다. 기존 배포 테스트의 마이그레이션 수 2개 고정 기대값은 실제 마이그레이션 파일 수와 비교하도록 바꿨다. 작업 단위는 단계 3의 사용자, 조직, 구성원, 초대, 플랫폼 역할, 사용량 저장소를 트랜잭션 안에 제공한다. 저장소와 작업 단위의 PGlite 통합 테스트 18개가 통과했다.
+- 품질 명령(3-4 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 전체 테스트 2,337개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 98.01%, 분기 커버리지는 91.76%이고, DB 저장소 폴더의 문장 커버리지는 94.96%다. 조회 화면 6개는 정적 경로로 유지된다. 마이그레이션 0002는 로컬 PGlite에서만 적용했고, 운영 DB에는 적용하지 않았다.

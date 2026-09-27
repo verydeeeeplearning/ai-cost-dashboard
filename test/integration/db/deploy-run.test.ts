@@ -15,7 +15,7 @@ import { PGLiteSocketServer } from '@electric-sql/pglite-socket'
 import { drizzle } from 'drizzle-orm/pglite'
 import { afterEach, describe, expect, it } from 'vitest'
 import { runDatabaseSetup } from '@/infrastructure/db/deploy-run'
-import { migratePglite } from '@/infrastructure/db/migrate'
+import { expectedMigrations, migratePglite } from '@/infrastructure/db/migrate'
 
 async function freePort(): Promise<number> {
   const server = createServer()
@@ -106,7 +106,7 @@ describe('마이그레이션과 기준정보 적재 절차', () => {
     const catalogs = await client.query<{ count: number }>(
       'select count(*)::int as count from model_catalogs',
     )
-    expect(migrations.rows[0]?.count).toBe(2)
+    expect(migrations.rows[0]?.count).toBe(expectedMigrations().length)
     expect(releases.rows[0]?.count).toBe(1)
     expect(catalogs.rows[0]?.count).toBe(1)
   })
@@ -127,7 +127,7 @@ describe('마이그레이션과 기준정보 적재 절차', () => {
     expect(after.rows).toEqual(before.rows)
   })
 
-  it('기존 데이터가 있는 PGlite DB에 0001을 적용해도, 기존 행을 유지한다', async () => {
+  it('기존 데이터가 있는 PGlite DB에 나머지 마이그레이션을 적용해도, 기존 행을 유지한다', async () => {
     const { client, db } = await emptyDatabase()
     const drizzleFolder = join(process.cwd(), 'drizzle')
     const cacheRoot = join(process.cwd(), 'node_modules', '.cache')
@@ -161,7 +161,7 @@ describe('마이그레이션과 기준정보 적재 절차', () => {
       'select count(*)::int as count from drizzle.__drizzle_migrations',
     )
     expect(existing.rows).toEqual([{ id: 7 }])
-    expect(migrations.rows[0]?.count).toBe(2)
+    expect(migrations.rows[0]?.count).toBe(expectedMigrations().length)
   })
 
   it('db:deploy --local 명령은 빈 PGlite 소켓 DB에 마이그레이션과 기준정보를 적용한다', async () => {
