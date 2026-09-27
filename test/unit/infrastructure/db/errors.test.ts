@@ -1,6 +1,10 @@
 import { DrizzleQueryError } from 'drizzle-orm/errors'
 import { describe, expect, it } from 'vitest'
-import { classifyDatabaseError, databaseErrorLogFields } from '@/infrastructure/db/errors'
+import {
+  classifyDatabaseError,
+  databaseErrorLogFields,
+  DatabaseOperationError,
+} from '@/infrastructure/db/errors'
 
 interface PgErrorFields {
   readonly code: string
@@ -10,9 +14,14 @@ interface PgErrorFields {
   readonly detail?: string
 }
 
-/** pg 드라이버의 DatabaseError와 같은 속성을 가진 오류를 만든다. */
+/** pg 드라이버와 PGlite의 DatabaseError와 같은 속성(severity, SQLSTATE 코드)을 가진 오류를 만든다. */
 function pgError(fields: PgErrorFields): Error {
-  return Object.assign(new Error(fields.message ?? 'database error'), fields)
+  return Object.assign(new Error(fields.message ?? 'database error'), { severity: 'ERROR' }, fields)
+}
+
+/** 네트워크 연결 실패처럼 severity 없이 Node.js 오류 코드만 가진 오류를 만든다. */
+function systemError(code: string, message = `connect ${code} 10.0.0.1:5432`): Error {
+  return Object.assign(new Error(message), { code })
 }
 
 /** Drizzle 0.45.x는 드라이버 오류를 DrizzleQueryError의 cause로 감싼다. */
@@ -53,7 +62,7 @@ describe('classifyDatabaseError', () => {
     expect(classification).toEqual({ kind: 'retryable_conflict', code })
   })
 
-  it('P0001의 IMMUTABLE_ROW:<테이블> 메시지는 무결성 위반과 테이블 이름이다', () => {
+  it('P0001의 IMMUTABLE_ROW:<테이블> 메시지를 무결성 위반으로 분류하고, 메시지에서 테이블 이름을 추출한다', () => {
     // Act
     const classification = classifyDatabaseError(
       wrapped(pgError({ code: 'P0001', message: 'IMMUTABLE_ROW:audit_events' })),
@@ -88,35 +97,61 @@ describe('classifyDatabaseError', () => {
     '53100',
     '53300',
   ])('%s는 저장소 사용 불가다', (code) => {
+    // Arrange: Drizzle은 질의 중 연결 실패도 DrizzleQueryError로 감싼다.
+    const cause = code.startsWith('E') ? systemError(code) : pgError({ code })
+
     // Act
-    const classification = classifyDatabaseError(wrapped(pgError({ code })))
+    const classification = classifyDatabaseError(wrapped(cause))
 
     // Assert
     expect(classification).toEqual({ kind: 'unavailable', code })
   })
 
   it('여러 주소의 연결 실패를 모은 AggregateError는 저장소 사용 불가다', () => {
-    // Arrange: Node.js는 localhost의 IPv4와 IPv6 연결이 모두 실패하면, AggregateError를 던진다.
+    // Arrange: Node.js는 localhost의 IPv4와 IPv6 연결이 모두 실패하면, AggregateError를 발생시킨다.
     const error = Object.assign(
-      new AggregateError([pgError({ code: 'ECONNREFUSED' }), pgError({ code: 'ECONNREFUSED' })]),
+      new AggregateError([systemError('ECONNREFUSED'), systemError('ECONNREFUSED')]),
       { code: 'ECONNREFUSED' },
     )
 
     // Act
-    const classification = classifyDatabaseError(error)
+    const classification = classifyDatabaseError(wrapped(error))
 
     // Assert
     expect(classification).toEqual({ kind: 'unavailable', code: 'ECONNREFUSED' })
   })
 
-  it('연결 풀의 연결 제한 시간 초과와 연결 종료는 코드가 없어도 저장소 사용 불가다', () => {
+  it('DB 어댑터가 DatabaseOperationError로 감싼 연결 제한 시간 초과와 연결 종료는 코드가 없어도 저장소 사용 불가다', () => {
+    // Arrange: 트랜잭션의 연결 획득처럼 Drizzle이 감싸지 않는 연결 풀 오류는 DB 어댑터가 감싼다.
+    const timeout = new DatabaseOperationError(new Error('timeout exceeded when trying to connect'))
+    const terminated = new DatabaseOperationError(new Error('Connection terminated unexpectedly'))
+
     // Act
-    const timeout = classifyDatabaseError(new Error('timeout exceeded when trying to connect'))
-    const terminated = classifyDatabaseError(new Error('Connection terminated unexpectedly'))
+    const classifications = [classifyDatabaseError(timeout), classifyDatabaseError(terminated)]
 
     // Assert
-    expect(timeout).toEqual({ kind: 'unavailable', code: null })
-    expect(terminated).toEqual({ kind: 'unavailable', code: null })
+    expect(classifications).toEqual([
+      { kind: 'unavailable', code: null },
+      { kind: 'unavailable', code: null },
+    ])
+  })
+
+  it.each([
+    [
+      '외부 API 호출의 연결 실패(fetch failed와 ECONNREFUSED)',
+      new TypeError('fetch failed', { cause: systemError('ECONNREFUSED') }),
+    ],
+    [
+      '애플리케이션 오류 코드를 가진 오류',
+      Object.assign(new Error('invalid'), { code: 'INVALID_SCENARIO' }),
+    ],
+    ['DB 어댑터가 감싸지 않은 연결 종료 문구', new Error('Connection terminated unexpectedly')],
+  ])('DB에서 발생하지 않은 오류(%s)는 알 수 없는 오류이고, 코드를 반환하지 않는다', (_, error) => {
+    // Act
+    const classification = classifyDatabaseError(error)
+
+    // Assert
+    expect(classification).toEqual({ kind: 'unknown', code: null })
   })
 
   it.each([
@@ -182,7 +217,7 @@ describe('databaseErrorLogFields', () => {
     expect(JSON.stringify(fields)).not.toContain('value-secret')
   })
 
-  it('IMMUTABLE_ROW 트리거 오류는 메시지에서 테이블 이름만 읽는다', () => {
+  it('IMMUTABLE_ROW 트리거 오류의 로그용 값은 메시지 전체가 아니라 메시지에서 추출한 테이블 이름만 포함한다', () => {
     // Act
     const fields = databaseErrorLogFields(
       pgError({ code: 'P0001', message: 'IMMUTABLE_ROW:audit_events' }),

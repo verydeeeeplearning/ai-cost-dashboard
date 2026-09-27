@@ -26,7 +26,7 @@ export const ERROR_RESPONSES: Readonly<
   INTEGRITY_VIOLATION: {
     status: 500,
     retryable: false,
-    message: '저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.',
+    message: '변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.',
   },
 })
 

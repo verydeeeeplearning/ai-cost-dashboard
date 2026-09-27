@@ -3,18 +3,22 @@ import type { PlatformComponent, PlatformConfig } from '@/infrastructure/config/
 import {
   classifyDatabaseError,
   databaseErrorLogFields,
+  databaseLogEntries,
   type DatabaseErrorLogFields,
 } from '@/infrastructure/db/errors'
 import { ERROR_RESPONSES, errorBody, jsonResponse } from '@/infrastructure/http/responses'
 
 export type HttpMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE'
 
-/** Next.js 16은 동적 경로의 인자를 Promise로 전달한다. */
+/**
+ * Next.js 16은 동적 경로의 인자를 Promise로 전달한다. 반면 동적 인자가 없는 정적 경로에는 params를 전달하지 않으므로,
+ * 공통 처리 함수는 빈 인자 객체를 사용한다.
+ */
 export type RouteParams = Readonly<Record<string, string | string[]>>
 
 export type RouteHandler = (
   request: Request,
-  context: { readonly params: Promise<RouteParams> },
+  context: { readonly params?: Promise<RouteParams> },
 ) => Promise<Response>
 
 /** 처리 함수가 서버 로그에 추가하는 값이다. 로그 정책이 허용한 UUID와 판단 사유만 기록한다. */
@@ -42,7 +46,7 @@ export interface RouteDefinition {
   readonly method: HttpMethod
   /** 서버 로그에 기록하는 경로 형식이다. 예를 들어 '/api/scenarios/:id/revisions'다. */
   readonly route: string
-  /** 설정이 있어야 하는 구성 요소다. 설정이 없으면, 처리 함수를 실행하지 않고 503을 반환한다. */
+  /** 설정이 있어야 하는 구성 요소다. 설정이 없으면, 처리 함수를 실행하지 않고, 503을 반환한다. */
   readonly requires?: readonly PlatformComponent[]
   readonly handle: (context: RouteContext) => Promise<RouteResult>
 }
@@ -59,6 +63,7 @@ export interface RouteDependencies {
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 const REASON = /^[a-z][a-z_]{0,39}$/
 const VERCEL_ID = /^[\w:.-]{1,120}$/
+const ERROR_NAME = /^[A-Za-z][A-Za-z0-9_]{0,59}$/
 
 /**
  * Route Handler의 공통 처리를 만든다. 요청 ID를 만들고, 필요한 설정을 확인하며, 처리 결과를 JSON 응답으로 바꾼다. 또한
@@ -75,6 +80,7 @@ export function defineRoute(
     const annotations: { actorId?: string; organizationId?: string; reason?: string } = {}
     let response: Response
     let errorCode: PlatformErrorCode | null = null
+    let errorName: string | null = null
     let dbFields: DatabaseErrorLogFields | null = null
     try {
       const missing = (definition.requires ?? []).filter(
@@ -83,7 +89,7 @@ export function defineRoute(
       if (missing.length > 0) {
         throw new PlatformError('PLATFORM_NOT_CONFIGURED')
       }
-      const params = await segment.params
+      const params = (await segment.params) ?? {}
       const result = await definition.handle({
         request,
         requestId,
@@ -94,6 +100,7 @@ export function defineRoute(
     } catch (error) {
       const failure = toFailure(error)
       errorCode = failure.code
+      errorName = failure.errorName
       dbFields = failure.db
       response = jsonResponse(
         ERROR_RESPONSES[failure.code].status,
@@ -110,10 +117,11 @@ export function defineRoute(
         status: response.status,
         durationMs: Math.round(dependencies.now() - started),
         ...(errorCode === null ? {} : { errorCode }),
+        ...optional('errorName', errorName, ERROR_NAME),
         ...optional('actorId', annotations.actorId, UUID),
         ...optional('organizationId', annotations.organizationId, UUID),
         ...optional('reason', annotations.reason, REASON),
-        ...(dbFields === null ? {} : dbLogFields(dbFields)),
+        ...(dbFields === null ? {} : databaseLogEntries(dbFields)),
       }),
     )
     return response
@@ -123,10 +131,15 @@ export function defineRoute(
 interface Failure {
   readonly code: PlatformErrorCode
   readonly options: Parameters<typeof errorBody>[2]
+  /** 처리하지 않은 예외의 오류 클래스 이름이다. 메시지와 스택 추적 없이 원인의 종류만 로그에 기록한다. */
+  readonly errorName: string | null
   readonly db: DatabaseErrorLogFields | null
 }
 
-/** 예외를 오류 코드로 바꾼다. 저장소 어댑터가 바꾸지 않은 DB 오류는 분류로 코드를 정한다. */
+/**
+ * 예외를 오류 코드로 바꾼다. 저장소 어댑터가 바꾸지 않은 DB 오류의 경우, 오류 분류 결과로 코드를 정한다. 또한 DB에서
+ * 발생하지 않은 예외는 코드가 있어도 INTERNAL_ERROR로 처리하고, 로그에 DB 오류 값을 기록하지 않는다.
+ */
 function toFailure(error: unknown): Failure {
   if (error instanceof PlatformError) {
     return {
@@ -136,6 +149,7 @@ function toFailure(error: unknown): Failure {
         fieldErrors: error.fieldErrors,
         details: error.details,
       },
+      errorName: null,
       db: null,
     }
   }
@@ -147,22 +161,18 @@ function toFailure(error: unknown): Failure {
   switch (classification.kind) {
     case 'unavailable':
     case 'retryable_conflict':
-      return { code: 'STORAGE_UNAVAILABLE', options: {}, db }
+      return { code: 'STORAGE_UNAVAILABLE', options: {}, errorName: null, db }
     case 'integrity_violation':
-      return { code: 'INTEGRITY_VIOLATION', options: {}, db }
+      return { code: 'INTEGRITY_VIOLATION', options: {}, errorName: null, db }
     default:
-      return { code: 'INTERNAL_ERROR', options: {}, db }
+      return { code: 'INTERNAL_ERROR', options: {}, errorName: errorClassName(error), db }
   }
+}
+
+function errorClassName(error: unknown): string {
+  return error instanceof Error ? error.constructor.name : typeof error
 }
 
 function optional(name: string, value: string | null | undefined, pattern: RegExp) {
   return value !== null && value !== undefined && pattern.test(value) ? { [name]: value } : {}
-}
-
-function dbLogFields(fields: DatabaseErrorLogFields) {
-  return {
-    ...(fields.code === null ? {} : { dbCode: fields.code }),
-    ...(fields.constraint === null ? {} : { dbConstraint: fields.constraint }),
-    ...(fields.table === null ? {} : { dbTable: fields.table }),
-  }
 }

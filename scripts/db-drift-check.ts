@@ -1,6 +1,6 @@
 /**
  * 스키마 변경 누락 확인(pnpm db:check의 두 번째 단계)이다. drizzle-kit check는 마이그레이션 기록의 충돌만 확인하므로,
- * 스키마를 바꾸고 pnpm db:generate를 실행하지 않은 경우를 찾지 못한다. 따라서 마이그레이션 폴더를 복사한 작업 폴더에
+ * 스키마를 바꾸고, pnpm db:generate를 실행하지 않은 경우를 검출하지 못한다. 따라서 마이그레이션 폴더를 복사한 작업 폴더에
  * drizzle-kit generate를 실행하고, 새 SQL 파일이 생기면, 실패한다.
  */
 import { execFileSync } from 'node:child_process'
@@ -36,7 +36,7 @@ try {
   const added = sqlFiles(OUT).filter((name) => !before.includes(name))
   if (added.length > 0) {
     console.error(
-      `스키마 변경이 마이그레이션에 없다(${added.join(', ')}). pnpm db:generate로 마이그레이션을 추가한다.`,
+      `스키마 변경을 반영한 마이그레이션이 없다(새로 생성된 파일: ${added.join(', ')}). pnpm db:generate로 마이그레이션을 추가해야 한다.`,
     )
     process.exitCode = 1
   } else {

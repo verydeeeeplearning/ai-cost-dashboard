@@ -10,7 +10,7 @@ import { DrizzleDatabaseHealth, type SqlExecutor } from '@/infrastructure/db/dat
 import type { RouteDependencies } from '@/infrastructure/http/route'
 import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
 
-/** 서버의 유스케이스와 Route Handler 공통 처리의 의존성이다. */
+/** 서버의 유스케이스와 Route Handler 공통 처리 함수의 의존성이다. */
 export interface ServerContainer {
   readonly config: PlatformConfig
   readonly routes: RouteDependencies
@@ -18,9 +18,9 @@ export interface ServerContainer {
 }
 
 export interface ServerContainerOptions {
-  /** DB 인스턴스다. 테스트는 PGlite 인스턴스를 주입하고, 없으면, 설정의 연결 풀을 사용한다. */
+  /** DB 인스턴스다. 테스트는 PGlite 인스턴스를 주입한다. 반면 database를 지정하지 않으면, 설정의 연결 풀을 사용한다. */
   readonly database?: SqlExecutor
-  /** 상태 확인의 제한 시간이다. 테스트만 바꾼다. */
+  /** 상태 확인의 제한 시간이다. 테스트에서만 제한 시간을 변경한다. */
   readonly healthTimeoutMs?: number
   readonly log?: (line: string) => void
 }

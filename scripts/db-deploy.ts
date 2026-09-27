@@ -1,39 +1,38 @@
 /**
- * 배포 절차(pnpm db:deploy)다. Vercel 빌드 명령이 next build 전에 실행한다. 순서는 다음과 같다. 먼저 플랫폼 설정을
- * 해석하고, PLATFORM_REQUIRED를 확인한다. 다음으로 실행 환경과 대상 호스트 이름을 출력하고, 직접 연결 주소로
- * 마이그레이션을 적용한다. 마지막으로 Postgres 주 버전과 새로 적용한 마이그레이션 파일을 출력한다. 번들 기준정보의
- * 적재는 2B 단계 2에서 추가한다. 이 스크립트는 server-only를 가져오지 않는 모듈만 사용한다.
+ * 배포 절차(pnpm db:deploy)다. Vercel 빌드 명령이 next build 전에 배포 절차를 실행한다. 먼저 플랫폼 설정을 해석하고,
+ * PLATFORM_REQUIRED를 확인한다. 다음으로 실행 환경과 대상 호스트 이름을 출력하고, 직접 연결 주소로 접속해 Postgres 주
+ * 버전을 출력한다. 마지막으로 마이그레이션을 적용하고, 적용 기록을 마이그레이션 파일과 대조한 뒤, 새로 적용한 마이그레이션
+ * 파일을 출력한다. 번들 기준정보의 적재는 2B 단계 2에서 추가한다. 배포 스크립트는 Next.js 밖에서 tsx로 실행되므로,
+ * server-only를 가져오지 않는 모듈만 사용해야 한다.
  */
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import type { Pool } from 'pg'
 import { parsePlatformConfig } from '@/infrastructure/config/platform-config'
-import { planDeploy } from '@/infrastructure/db/deploy'
-import { defaultMigrationsFolder, migrateNodePostgres } from '@/infrastructure/db/migrate'
-import { createDatabase, createPool } from '@/infrastructure/db/pool'
+import {
+  checkAppliedMigrations,
+  describeDeployFailure,
+  MIGRATION_LOCK_TIMEOUT,
+  newlyAppliedTags,
+  planDeploy,
+} from '@/infrastructure/db/deploy'
+import {
+  APPLIED_MIGRATIONS_QUERY,
+  expectedMigrations,
+  migrateNodePostgres,
+  toAppliedMigrations,
+  type AppliedMigration,
+  type AppliedMigrationRow,
+} from '@/infrastructure/db/migrate'
+import { createDatabase, createPool, logPoolErrors } from '@/infrastructure/db/pool'
 
-interface JournalEntry {
-  readonly tag: string
-}
-
-async function appliedCount(pool: Pool): Promise<number> {
+async function appliedMigrations(pool: Pool): Promise<AppliedMigration[]> {
   const exists = await pool.query<{ name: string | null }>(
     "select to_regclass('drizzle.__drizzle_migrations')::text as name",
   )
   if (exists.rows[0]?.name === null) {
-    return 0
+    return []
   }
-  const result = await pool.query<{ count: number }>(
-    'select count(*)::int as count from drizzle.__drizzle_migrations',
-  )
-  return result.rows[0]?.count ?? 0
-}
-
-function journalTags(): string[] {
-  const journal = JSON.parse(
-    readFileSync(join(defaultMigrationsFolder(), 'meta', '_journal.json'), 'utf8'),
-  ) as { entries: JournalEntry[] }
-  return journal.entries.map((entry) => entry.tag)
+  const result = await pool.query<AppliedMigrationRow>(APPLIED_MIGRATIONS_QUERY)
+  return toAppliedMigrations(result.rows)
 }
 
 async function main(): Promise<void> {
@@ -47,31 +46,38 @@ async function main(): Promise<void> {
     return
   }
   const pool = createPool({ url: plan.target.url, poolMax: 1 })
+  logPoolErrors(pool, (line) => console.error(`[db:deploy] ${line}`))
   try {
     const version = await pool.query<{ version: string }>('select current_setting($1) as version', [
       'server_version_num',
     ])
     const versionNumber = Number(version.rows[0]?.version ?? '0')
     console.log(`[db:deploy] Postgres 주 버전: ${Math.floor(versionNumber / 10_000)}`)
-    const before = await appliedCount(pool)
+    const expected = expectedMigrations()
+    const before = await appliedMigrations(pool)
+    // 연결 풀의 연결은 1개이므로, 세션에 지정한 잠금 대기 제한 시간이 마이그레이션 트랜잭션에도 적용된다.
+    await pool.query(`set lock_timeout = '${MIGRATION_LOCK_TIMEOUT}'`)
     await migrateNodePostgres(createDatabase(pool))
-    const after = await appliedCount(pool)
-    const applied = journalTags().slice(before, after)
+    const after = await appliedMigrations(pool)
+    const applied = newlyAppliedTags(expected, before, after)
     console.log(
       applied.length === 0
         ? '[db:deploy] 새로 적용한 마이그레이션이 없다.'
         : `[db:deploy] 새로 적용한 마이그레이션: ${applied.join(', ')}`,
     )
+    const problems = checkAppliedMigrations(expected, after)
+    for (const problem of problems) {
+      console.error(`[db:deploy] 적용 기록 대조 실패: ${problem}`)
+    }
+    if (problems.length > 0) {
+      process.exitCode = 1
+    }
   } finally {
     await pool.end()
   }
 }
 
 main().catch((error: unknown) => {
-  // 오류 메시지는 연결 주소를 포함할 수 있으므로, 오류 이름과 코드만 출력한다.
-  const record = error as { name?: unknown; code?: unknown }
-  console.error(
-    `[db:deploy] 마이그레이션 적용에 실패했다(name=${String(record.name)}, code=${String(record.code)}).`,
-  )
+  console.error(`[db:deploy] ${describeDeployFailure(error)}`)
   process.exitCode = 1
 })

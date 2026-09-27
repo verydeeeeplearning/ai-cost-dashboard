@@ -7,7 +7,7 @@ export interface SqlExecutor {
 }
 
 /**
- * DB에 SELECT 1을 실행해 응답을 확인한다. 제한 시간을 넘으면, 질의가 끝나기를 기다리지 않고 unavailable을 반환한다.
+ * DB에 SELECT 1을 실행해 응답을 확인한다. 제한 시간을 넘으면, 질의가 끝나기를 기다리지 않고, unavailable을 반환한다.
  * 오류 내용은 상태 확인 응답에 포함하지 않는다.
  */
 export class DrizzleDatabaseHealth implements DatabaseHealth {

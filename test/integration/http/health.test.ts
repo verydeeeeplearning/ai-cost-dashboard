@@ -58,7 +58,7 @@ describe('GET /api/health', () => {
     expect(response.body).toMatchObject({ status: 'ok', database: 'not_configured' })
   })
 
-  it('DB 연결이 실패하면, 200과 status degraded, database unavailable을 반환한다', async () => {
+  it('DB 연결이 실패하면, 200, status degraded, database unavailable을 반환한다', async () => {
     // Arrange: 닫은 PGlite는 질의를 거부한다.
     const database = await open()
     await database.close()
@@ -88,7 +88,7 @@ describe('GET /api/health', () => {
     expect(response.body).toMatchObject({ status: 'degraded', database: 'unavailable' })
   })
 
-  it('commit은 VERCEL_GIT_COMMIT_SHA의 앞 7자이고, 없으면, null이다', async () => {
+  it('commit은 VERCEL_GIT_COMMIT_SHA의 앞 7자이고, VERCEL_GIT_COMMIT_SHA가 없으면, null이다', async () => {
     // Arrange
     const withCommit = createServerContainer(
       { VERCEL_GIT_COMMIT_SHA: '759a7ae0f1e2d3c4b5a6' },

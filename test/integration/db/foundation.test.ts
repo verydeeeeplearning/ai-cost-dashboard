@@ -33,7 +33,7 @@ describe('기반 트리거 함수(마이그레이션 0000)', () => {
     await database.close()
   })
 
-  it('reject_modification()을 연결한 시험 테이블은 INSERT를 허용한다', async () => {
+  it('reject_modification()을 연결한 테스트 테이블은 INSERT를 허용한다', async () => {
     // Act
     await database.client.query("insert into trigger_probe values (2, 'second')")
 
@@ -48,7 +48,7 @@ describe('기반 트리거 함수(마이그레이션 0000)', () => {
     ['UPDATE', "update trigger_probe set label = 'changed' where id = 1"],
     ['DELETE', 'delete from trigger_probe where id = 1'],
   ])(
-    'reject_modification()을 연결한 시험 테이블의 %s는 P0001 IMMUTABLE_ROW:<테이블>로 실패한다',
+    'reject_modification()을 연결한 테스트 테이블의 %s는 P0001 IMMUTABLE_ROW:<테이블>로 실패한다',
     async (_, statement) => {
       // Act
       const error = await errorOf(() => database.client.query(statement))
@@ -58,7 +58,7 @@ describe('기반 트리거 함수(마이그레이션 0000)', () => {
     },
   )
 
-  it('reject_truncate()를 연결한 시험 테이블의 TRUNCATE는 실패한다', async () => {
+  it('reject_truncate()를 연결한 테스트 테이블의 TRUNCATE는 실패한다', async () => {
     // Act
     const error = await errorOf(() => database.client.query('truncate trigger_probe'))
 

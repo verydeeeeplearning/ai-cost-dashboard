@@ -5,23 +5,26 @@ import type { PlatformConfig } from '@/infrastructure/config/platform-config'
 import {
   createDatabase,
   createPool,
+  logPoolErrors,
   type Database,
   type PoolFactory,
 } from '@/infrastructure/db/pool'
 
-/** DB 인스턴스 요청 결과다. DB 설정이 없으면, 연결을 만들지 않고 PLATFORM_NOT_CONFIGURED를 반환한다. */
+/** DB 인스턴스 요청 결과다. DB 설정이 없으면, 연결을 만들지 않고, PLATFORM_NOT_CONFIGURED를 반환한다. */
 export type DatabaseResult =
   | { readonly ok: true; readonly db: Database }
   | { readonly ok: false; readonly code: 'PLATFORM_NOT_CONFIGURED' }
 
 export interface DatabaseClientDependencies {
-  /** 연결 풀 생성 함수다. 없으면, pg의 Pool을 사용한다. */
+  /** 연결 풀 생성 함수다. createPool을 지정하지 않으면, pg의 Pool을 사용한다. */
   readonly createPool?: PoolFactory
   /**
-   * 연결 풀을 Vercel 함수의 종료 처리에 연결하는 함수다. 없으면, @vercel/functions의 attachDatabasePool을 사용해,
-   * 함수 인스턴스가 멈추기 전에 유휴 연결을 닫는다.
+   * 연결 풀을 Vercel 함수의 종료 처리에 연결하는 함수다. attach를 지정하지 않으면, @vercel/functions의
+   * attachDatabasePool을 사용해, 함수 인스턴스가 일시 중단되기 전에 유휴 연결을 닫는다.
    */
   readonly attach?: (pool: Pool) => void
+  /** 연결 풀 오류의 로그 한 줄을 기록하는 함수다. log를 지정하지 않으면, 표준 오류 출력에 기록한다. */
+  readonly log?: (line: string) => void
 }
 
 export interface DatabaseClient {
@@ -39,6 +42,7 @@ export function createDatabaseClient(
   dependencies: DatabaseClientDependencies = {},
 ): DatabaseClient {
   const attach = dependencies.attach ?? attachDatabasePool
+  const log = dependencies.log ?? ((line: string) => console.error(line))
   let current: { readonly pool: Pool; readonly db: Database } | null = null
   return {
     getDatabase(config) {
@@ -47,6 +51,7 @@ export function createDatabaseClient(
       }
       if (current === null) {
         const pool = createPool(config.database, dependencies.createPool)
+        logPoolErrors(pool, log)
         attach(pool)
         current = { pool, db: createDatabase(pool) }
       }

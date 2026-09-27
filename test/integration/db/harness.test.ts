@@ -20,7 +20,7 @@ describe('PGlite 테스트 DB 도구', () => {
     return database
   }
 
-  it('PGlite 템플릿에 마이그레이션을 적용하고, 복제한 두 DB는 서로의 변경을 보지 않는다', async () => {
+  it('PGlite 템플릿에 마이그레이션을 적용하고, 복제한 두 DB의 변경은 서로에게 반영되지 않는다', async () => {
     // Arrange
     const first = await open()
     const second = await open()
@@ -45,7 +45,7 @@ describe('PGlite 테스트 DB 도구', () => {
     expect(own.rows[0]?.count).toBe(1)
   })
 
-  it('Drizzle 인스턴스와 원본 클라이언트는 같은 DB를 사용한다', async () => {
+  it('Drizzle 인스턴스와 PGlite 클라이언트는 같은 DB를 사용한다', async () => {
     // Arrange
     const database = await open()
     await database.client.exec('create table harness_value (value integer not null)')

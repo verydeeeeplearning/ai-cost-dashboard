@@ -19,7 +19,7 @@ export interface DatabaseSettings {
 export interface AuthSettings {
   readonly publishableKey: string
   readonly secretKey: string
-  /** 웹훅 서명 확인 비밀 값이다. 웹훅을 받지 않는 환경에서는 없다. */
+  /** 웹훅 서명 확인 비밀 값이다. 웹훅을 수신하지 않는 환경에서는 값이 null이다. */
   readonly webhookSigningSecret: string | null
 }
 
@@ -50,7 +50,7 @@ const MAX_POOL_MAX = 20
 
 /**
  * pg 8.x는 sslmode의 prefer, require, verify-ca를 verify-full과 같이 처리하고, 보안 경고를 출력한다. 따라서 같은 동작을
- * 유지하면서, 경고를 없애도록 verify-full로 바꾼다. disable 같은 다른 값은 유지한다.
+ * 유지하면서, 보안 경고가 출력되지 않도록, 세 값을 verify-full로 변경한다. disable 같은 다른 값은 유지한다.
  */
 const SSL_MODES_AS_VERIFY_FULL = new Set(['prefer', 'require', 'verify-ca'])
 
@@ -65,12 +65,18 @@ export function parsePlatformConfig(env: EnvironmentVariables): PlatformConfigRe
   const auth = parseAuth(env, issues)
   const platformAdminEmails = parseAdminEmails(env, issues)
 
-  if (required.includes('database') && database === null && !hasIssue(issues, 'DATABASE_URL')) {
+  // 필수 구성 요소의 누락은 실제로 없는 변수만 보고한다. 값이 있지만 잘못된 변수는 해석 함수가 이미 보고했으므로, 예를
+  // 들어 DATABASE_POOL_MAX만 잘못된 설정을 'DATABASE_URL 값이 없다'로 보고하지 않는다.
+  if (
+    required.includes('database') &&
+    read(env, 'DATABASE_URL') === null &&
+    !hasIssue(issues, 'DATABASE_URL')
+  ) {
     issues.push(missing('DATABASE_URL', 'database'))
   }
-  if (required.includes('auth') && auth === null) {
+  if (required.includes('auth')) {
     for (const variable of ['NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY', 'CLERK_SECRET_KEY']) {
-      if (!hasIssue(issues, variable)) {
+      if (read(env, variable) === null && !hasIssue(issues, variable)) {
         issues.push(missing(variable, 'auth'))
       }
     }
@@ -83,7 +89,7 @@ export function parsePlatformConfig(env: EnvironmentVariables): PlatformConfigRe
 }
 
 /**
- * 로그와 배포 출력에 사용하는 설정 설명이다. DB는 호스트 이름과 최대 연결 수만, 인증은 설정 여부만 포함한다. 예를 들어
+ * 로그와 배포 출력에 사용하는 설정 설명이다. DB 항목은 호스트 이름과 최대 연결 수만 포함하고, 인증 항목은 설정 여부만 포함한다. 예를 들어
  * 'database=ep-x-pooler.example.com(pool 5) auth=configured required=database,auth'를 반환한다.
  */
 export function describePlatformConfig(config: PlatformConfig): string {
@@ -232,7 +238,7 @@ function parseAdminEmails(env: EnvironmentVariables, issues: PlatformConfigIssue
   return [...new Set(emails)]
 }
 
-/** 환경 변수 값을 읽는다. 없거나, 빈 문자열이거나, 공백만 있으면, null이다. */
+/** 환경 변수 값을 읽는다. 값이 없거나, 빈 문자열이거나, 공백만 있으면, null을 반환한다. */
 function read(env: EnvironmentVariables, name: string): string | null {
   const value = env[name]?.trim()
   return value === undefined || value === '' ? null : value

@@ -663,8 +663,8 @@ function expectedStyle(fontSize: string) {
  * 조건 표 영역의 가로 넘침(px)과, 값이 잘린 입력 칸의 이름을 측정한다. 입력 칸의 scrollWidth와 clientWidth는
  * 정수이므로, 1px 미만의 넘침을 구분하지 못하지만, 브라우저는 1px 미만의 넘침에도 말줄임표를 표시한다. 따라서 입력
  * 칸과 같은 글꼴로 값의 글자 폭을 측정해, 입력 칸의 내용 폭과 비교한다. 또한 표 영역의 내용 폭(available)과 조건 표의
- * 최소 폭(minWidth)을 함께 측정한다. 최소 폭은 조건 표의 너비를 min-content로 바꿔 측정하고, 같은 동기 실행 안에서
- * 되돌리므로, 화면의 배치에는 반영되지 않는다.
+ * 최소 폭(minWidth)을 함께 측정한다. 최소 폭은 조건 표의 너비를 min-content로 바꿔 측정하고, 같은 동기 실행
+ * 안에서 너비를 원래 값으로 되돌린다. 따라서 너비 변경은 화면의 배치에 반영되지 않는다.
  */
 function conditionLayout(table: Locator) {
   return table.evaluate((node) => {
@@ -714,8 +714,9 @@ function conditionLayout(table: Locator) {
 }
 
 /**
- * 조건 표 영역의 여유(표 영역의 내용 폭에서 조건 표의 최소 폭을 차감한 값)를 테스트 주석과 표준 출력에 기록한다. 글꼴
- * 폭은 운영체제마다 다르므로, 원격 실행 환경(Linux)의 여유를 Windows 검토 환경의 측정값과 비교하는 데 사용한다.
+ * 조건 표 영역의 여유 폭(표 영역의 내용 폭에서 조건 표의 최소 폭을 차감한 값)을 Playwright 테스트 annotation과 표준
+ * 출력에 기록한다. 글꼴 폭은 운영체제마다 다르므로, 기록한 여유 폭으로 원격 실행 환경(Linux)의 값과 Windows 검토
+ * 환경의 측정값을 비교할 수 있다.
  */
 function recordConditionSlack(
   state: string,

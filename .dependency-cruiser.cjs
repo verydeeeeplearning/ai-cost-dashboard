@@ -41,12 +41,12 @@ module.exports = {
     {
       name: 'db-packages-in-db-adapter-only',
       comment:
-        'DB 패키지(drizzle-orm, pg, PGlite)는 DB 어댑터 폴더(src/infrastructure/db/)에서만 가져온다. 다른 계층과 어댑터는 포트와 DB 어댑터를 거친다.',
+        'DB 패키지(drizzle-orm, pg, PGlite)와 연결 풀 수명 관리 패키지(@vercel/functions)는 DB 어댑터 폴더(src/infrastructure/db/)에서만 가져온다. 따라서 다른 계층과 어댑터는 포트와 DB 어댑터를 통해 DB에 접근한다.',
       severity: 'error',
       from: { path: '^src/', pathNot: '^src/infrastructure/db/' },
       to: {
-        // pnpm의 실제 경로(node_modules/.pnpm/<패키지@버전>/node_modules/<패키지>/)도 뒷부분이 같으므로, 같은 식으로 확인한다.
-        path: 'node_modules/(drizzle-orm|pg|@types/pg|@electric-sql/pglite|@electric-sql/pglite-socket)/',
+        // pnpm의 실제 경로(node_modules/.pnpm/<패키지@버전>/node_modules/<패키지>/)도 node_modules/<패키지>/로 끝나므로, 같은 정규식으로 확인할 수 있다.
+        path: 'node_modules/(drizzle-orm|pg|@types/pg|@electric-sql/pglite|@electric-sql/pglite-socket|@vercel/functions)/',
       },
     },
     {

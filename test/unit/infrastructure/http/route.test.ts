@@ -23,6 +23,7 @@ const ALLOWED_LOG_KEYS = new Set([
   'dbCode',
   'dbConstraint',
   'dbTable',
+  'errorName',
 ])
 
 function configOf(env: Record<string, string>): PlatformConfig {
@@ -53,8 +54,9 @@ function setup(definition: Partial<RouteDefinition> = {}, env: Record<string, st
   return { handler, lines }
 }
 
+/** pg 드라이버의 DatabaseError와 같은 속성(severity, SQLSTATE 코드)을 가진 오류를 만든다. */
 function pgError(fields: Record<string, string>): Error {
-  return Object.assign(new Error(fields.message ?? 'database error'), fields)
+  return Object.assign(new Error(fields.message ?? 'database error'), { severity: 'ERROR' }, fields)
 }
 
 const request = (init?: RequestInit, url = 'http://localhost:3000/api/probe/1') =>
@@ -138,10 +140,14 @@ describe('defineRoute', () => {
   })
 
   it('DB 연결 실패는 503 STORAGE_UNAVAILABLE이고, 재시도할 수 있다', async () => {
-    // Arrange
+    // Arrange: Drizzle은 질의 중 연결 실패를 DrizzleQueryError로 감싼다.
     const { handler } = setup({
       handle: async () => {
-        throw pgError({ code: 'ECONNREFUSED' })
+        throw new DrizzleQueryError(
+          'select 1',
+          [],
+          Object.assign(new Error('connect ECONNREFUSED 10.0.0.1:5432'), { code: 'ECONNREFUSED' }),
+        )
       },
     })
 
@@ -151,6 +157,58 @@ describe('defineRoute', () => {
     // Assert
     expect(response.status).toBe(503)
     expect(response.body).toMatchObject({ code: 'STORAGE_UNAVAILABLE', retryable: true })
+  })
+
+  it.each([
+    [
+      '외부 API 호출의 연결 실패',
+      new TypeError('fetch failed', {
+        cause: Object.assign(new Error('connect ECONNREFUSED 10.0.0.1:443'), {
+          code: 'ECONNREFUSED',
+        }),
+      }),
+      'TypeError',
+    ],
+    [
+      '애플리케이션 오류 코드를 가진 오류',
+      Object.assign(new Error('invalid'), { code: 'INVALID_SCENARIO' }),
+      'Error',
+    ],
+  ])(
+    'DB에서 발생하지 않은 예외(%s)는 코드가 있어도 500 INTERNAL_ERROR이고, 로그에 DB 오류 코드 대신 오류 클래스 이름만 기록한다',
+    async (_, error, errorName) => {
+      // Arrange
+      const { handler, lines } = setup({
+        handle: async () => {
+          throw error
+        },
+      })
+
+      // Act
+      const response = await callRoute(handler, request(), { id: '1' })
+
+      // Assert
+      expect(response.status).toBe(500)
+      expect(response.body).toMatchObject({ code: 'INTERNAL_ERROR' })
+      const line = JSON.parse(lines[0] ?? '{}') as Record<string, unknown>
+      expect(line).toMatchObject({ errorCode: 'INTERNAL_ERROR', errorName })
+      expect(line).not.toHaveProperty('dbCode')
+    },
+  )
+
+  it('정적 경로처럼 Next.js가 params를 전달하지 않으면, 처리 함수는 빈 인자 객체를 받는다', async () => {
+    // Arrange: Next.js 16은 동적 인자가 없는 경로의 처리 함수에 params: undefined를 전달한다.
+    const handle = vi.fn(async () => ({ status: 200, body: null }))
+    const { handler } = setup({ handle })
+
+    // Act
+    const response = await handler(request(), {
+      params: undefined as unknown as Promise<Record<string, string>>,
+    })
+
+    // Assert
+    expect(response.status).toBe(200)
+    expect(handle).toHaveBeenCalledWith(expect.objectContaining({ params: {} }))
   })
 
   it('무결성 트리거 오류는 500 INTEGRITY_VIOLATION이고, 로그에 테이블 이름만 기록한다', async () => {
@@ -174,7 +232,7 @@ describe('defineRoute', () => {
     })
   })
 
-  it('PlatformError는 코드의 상태, 재시도 여부, 입력 항목 오류, 상세 값으로 바꾼다', async () => {
+  it('PlatformError를 코드의 상태, 재시도 여부, 입력 항목 오류, 상세 값으로 변환한다', async () => {
     // Arrange
     const { handler } = setup({
       handle: async () => {

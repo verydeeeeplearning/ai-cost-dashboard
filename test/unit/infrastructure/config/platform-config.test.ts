@@ -22,7 +22,7 @@ function configOf(result: PlatformConfigResult): PlatformConfig {
 
 function issuesOf(result: PlatformConfigResult) {
   if (result.ok) {
-    throw new Error('설정 해석이 성공했다')
+    throw new Error('설정 해석이 실패해야 하지만, 성공했다')
   }
   return result.issues
 }
@@ -54,7 +54,7 @@ describe('parsePlatformConfig', () => {
     expect(config.auth).toBeNull()
   })
 
-  it('DATABASE_URL_UNPOOLED가 있으면, 같은 규칙으로 정규화해 보관한다', () => {
+  it('DATABASE_URL_UNPOOLED가 있으면, DATABASE_URL과 같은 규칙으로 정규화해 보관한다', () => {
     // Act
     const config = configOf(
       parsePlatformConfig({ DATABASE_URL: POOLED_URL, DATABASE_URL_UNPOOLED: UNPOOLED_URL }),
@@ -88,7 +88,31 @@ describe('parsePlatformConfig', () => {
     ])
   })
 
-  it('PLATFORM_REQUIRED는 공백과 대소문자, 중복을 정리한 목록이다', () => {
+  it('PLATFORM_REQUIRED에 database가 있고, DATABASE_URL은 있지만, 다른 DB 변수가 잘못되었으면, 잘못된 변수만 오류로 반환한다', () => {
+    // Act
+    const issues = issuesOf(
+      parsePlatformConfig({
+        PLATFORM_REQUIRED: 'database',
+        DATABASE_URL: POOLED_URL,
+        DATABASE_POOL_MAX: 'abc',
+      }),
+    )
+
+    // Assert
+    expect(issues.map((issue) => issue.variable)).toEqual(['DATABASE_POOL_MAX'])
+  })
+
+  it('PLATFORM_REQUIRED에 auth가 있고, Clerk 변수 2개 중 1개만 있으면, 없는 변수만 오류로 반환한다', () => {
+    // Act
+    const issues = issuesOf(
+      parsePlatformConfig({ PLATFORM_REQUIRED: 'auth', CLERK_SECRET_KEY: 'sk_test_def' }),
+    )
+
+    // Assert
+    expect(issues.map((issue) => issue.variable)).toEqual(['NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY'])
+  })
+
+  it('PLATFORM_REQUIRED는 공백, 대소문자, 중복을 정리한 목록이다', () => {
     // Act
     const config = configOf(
       parsePlatformConfig({
@@ -245,6 +269,28 @@ describe('parsePlatformConfig', () => {
 
     // Assert
     expect(new URL(config.database?.url ?? '').searchParams.get('sslmode')).toBe(expected)
+  })
+
+  it('DATABASE_URL을 정규화한 뒤 다른 DB 변수에 오류가 있어도, 오류에는 두 주소의 값, 사용자 이름, 비밀번호를 포함하지 않는다', () => {
+    // Act
+    const issues = issuesOf(
+      parsePlatformConfig({
+        DATABASE_URL: POOLED_URL,
+        DATABASE_URL_UNPOOLED:
+          'mysql://app_user:pw-secret-1@ep-cool.ap-southeast-1.aws.neon.tech/neondb',
+        DATABASE_POOL_MAX: 'abc',
+      }),
+    )
+
+    // Assert
+    expect(issues.map((issue) => issue.variable)).toEqual([
+      'DATABASE_POOL_MAX',
+      'DATABASE_URL_UNPOOLED',
+    ])
+    const text = JSON.stringify(issues)
+    for (const secret of ['pw-secret-1', 'app_user', 'ep-cool', 'neondb', 'sslmode']) {
+      expect(text).not.toContain(secret)
+    }
   })
 
   it('정규화한 주소는 채널 바인딩 같은 다른 인자를 유지한다', () => {
