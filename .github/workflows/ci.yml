@@ -1,0 +1,88 @@
+# 품질 명령을 Linux 실행 환경에서 실행한다(2B 결정 D12). main에 반영할 때와 수동으로 실행할 때만 실행하고, 비밀 값을
+# 사용하지 않는다. 외부 작업(action)은 태그 대신 커밋 SHA로 고정하고, 태그 이름을 주석으로 적는다.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  quality:
+    name: 품질 명령
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: 저장소 가져오기
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Node.js 설정
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+
+      # pnpm 버전은 package.json의 packageManager 값을 사용한다.
+      - name: pnpm 설정
+        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+        with:
+          cache: true
+
+      - name: 의존성 설치
+        run: pnpm install --frozen-lockfile
+
+      - name: 타입 검사
+        run: pnpm typecheck
+
+      - name: 린트
+        run: pnpm lint
+
+      - name: 형식 검사
+        run: pnpm format:check
+
+      - name: 계층 규칙
+        run: pnpm lint:arch
+
+      - name: 마이그레이션 기록과 스키마 변경 누락 확인
+        run: pnpm db:check
+
+      - name: 단위·통합 테스트와 커버리지
+        run: pnpm test:coverage
+
+      - name: 빌드
+        run: pnpm build
+
+      - name: Playwright 브라우저 설치
+        run: pnpm exec playwright install --with-deps chromium
+
+      # 조건 표의 여유는 글꼴 폭에 따라 달라지므로, 글꼴 목록의 이름이 실행 환경에서 연결되는 글꼴을 기록한다.
+      - name: 글꼴 확인
+        run: |
+          command -v fc-match > /dev/null || sudo apt-get install -y --no-install-recommends fontconfig
+          for family in Pretendard 'Malgun Gothic' 'Noto Sans KR' 'sans-serif:lang=ko' Consolas monospace; do
+            printf '%s -> ' "$family"
+            fc-match "$family"
+          done
+
+      - name: 공개 E2E
+        run: pnpm test:e2e --project=chromium --project=chromium-scrollbar
+
+      - name: E2E 실패 기록 업로드
+        if: failure()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: playwright-test-results
+          path: test-results/
+          retention-days: 7
+          if-no-files-found: ignore

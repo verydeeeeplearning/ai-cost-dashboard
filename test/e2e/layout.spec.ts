@@ -529,11 +529,14 @@ test.describe('스크롤 막대가 본문 폭을 차지하는 환경의 조건 �
   }) => {
     const table = await conditionTableWithScrollbar(page)
 
-    expect((await conditionLayout(table)).overflow).toBe(0)
+    const initial = await conditionLayout(table)
+    recordConditionSlack('기본 상태', initial)
+    expect(initial.overflow).toBe(0)
 
     await editDemandProfile(table)
 
     const layout = await conditionLayout(table)
+    recordConditionSlack('수요 가정 5개 변경', layout)
     expect(layout.overflow).toBe(0)
     expect(layout.clipped).toEqual([])
 
@@ -544,7 +547,9 @@ test.describe('스크롤 막대가 본문 폭을 차지하는 환경의 조건 �
     }
     await expect(table.getByText(/100% 사이로 입력한다$/)).toHaveCount(3)
 
-    expect((await conditionLayout(table)).overflow).toBe(0)
+    const withErrors = await conditionLayout(table)
+    recordConditionSlack('참여율 오류 3개', withErrors)
+    expect(withErrors.overflow).toBe(0)
   })
 
   test('1440×900에서 17px 세로 스크롤 막대가 있어도, 월 토큰 수요가 네 자리 T로 표시되는 큰 수요 가정의 조건 표는 가로로 넘치지 않는다', async ({
@@ -561,7 +566,9 @@ test.describe('스크롤 막대가 본문 폭을 차지하는 환경의 조건 �
     const research = table.getByRole('row').filter({ hasText: '리서치·의사결정' })
     await expect(research.getByRole('cell').last()).toHaveText('7420T')
 
-    expect((await conditionLayout(table)).overflow).toBe(0)
+    const layout = await conditionLayout(table)
+    recordConditionSlack('네 자리 T 수요', layout)
+    expect(layout.overflow).toBe(0)
   })
 })
 
@@ -655,11 +662,22 @@ function expectedStyle(fontSize: string) {
 /**
  * 조건 표 영역의 가로 넘침(px)과, 값이 잘린 입력 칸의 이름을 측정한다. 입력 칸의 scrollWidth와 clientWidth는
  * 정수이므로, 1px 미만의 넘침을 구분하지 못하지만, 브라우저는 1px 미만의 넘침에도 말줄임표를 표시한다. 따라서 입력
- * 칸과 같은 글꼴로 값의 글자 폭을 측정해, 입력 칸의 내용 폭과 비교한다.
+ * 칸과 같은 글꼴로 값의 글자 폭을 측정해, 입력 칸의 내용 폭과 비교한다. 또한 표 영역의 내용 폭(available)과 조건 표의
+ * 최소 폭(minWidth)을 함께 측정한다. 최소 폭은 조건 표의 너비를 min-content로 바꿔 측정하고, 같은 동기 실행 안에서
+ * 되돌리므로, 화면의 배치에는 반영되지 않는다.
  */
 function conditionLayout(table: Locator) {
   return table.evaluate((node) => {
     const wrap = node.parentElement as HTMLElement
+    const width = node.style.width
+    node.style.width = 'min-content'
+    const minWidth = node.getBoundingClientRect().width
+    node.style.width = width
+    const wrapStyle = getComputedStyle(wrap)
+    const available =
+      wrap.clientWidth -
+      Number.parseFloat(wrapStyle.paddingLeft) -
+      Number.parseFloat(wrapStyle.paddingRight)
     const inputs = Array.from(node.querySelectorAll('input')).filter((input) => input.value !== '')
     const clipped = (input: HTMLInputElement) => {
       const style = getComputedStyle(input)
@@ -689,8 +707,25 @@ function conditionLayout(table: Locator) {
       overflow: wrap.scrollWidth - wrap.clientWidth,
       clipped: inputs.filter(clipped).map((input) => input.getAttribute('aria-label') ?? input.id),
       inputs: inputs.length,
+      available,
+      minWidth,
     }
   })
+}
+
+/**
+ * 조건 표 영역의 여유(표 영역의 내용 폭에서 조건 표의 최소 폭을 차감한 값)를 테스트 주석과 표준 출력에 기록한다. 글꼴
+ * 폭은 운영체제마다 다르므로, 원격 실행 환경(Linux)의 여유를 Windows 검토 환경의 측정값과 비교하는 데 사용한다.
+ */
+function recordConditionSlack(
+  state: string,
+  layout: { readonly available: number; readonly minWidth: number },
+) {
+  const description =
+    `${state}: 여유 ${(layout.available - layout.minWidth).toFixed(1)}px, ` +
+    `표 영역 ${layout.available.toFixed(1)}px, 최소 폭 ${layout.minWidth.toFixed(1)}px`
+  test.info().annotations.push({ type: '조건 표 여유', description })
+  console.log(`[조건 표 여유] ${description}`)
 }
 
 test.describe('문맥 막대 배치', () => {
