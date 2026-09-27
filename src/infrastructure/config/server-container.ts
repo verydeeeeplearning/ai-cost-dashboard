@@ -1,0 +1,86 @@
+import 'server-only'
+import { GetPlatformHealth } from '@/application/platform/use-cases/health/get-platform-health'
+import {
+  parsePlatformConfig,
+  type EnvironmentVariables,
+  type PlatformConfig,
+} from '@/infrastructure/config/platform-config'
+import { getDatabase } from '@/infrastructure/db/client'
+import { DrizzleDatabaseHealth, type SqlExecutor } from '@/infrastructure/db/database-health'
+import type { RouteDependencies } from '@/infrastructure/http/route'
+import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
+
+/** 서버의 유스케이스와 Route Handler 공통 처리의 의존성이다. */
+export interface ServerContainer {
+  readonly config: PlatformConfig
+  readonly routes: RouteDependencies
+  readonly getPlatformHealth: GetPlatformHealth
+}
+
+export interface ServerContainerOptions {
+  /** DB 인스턴스다. 테스트는 PGlite 인스턴스를 주입하고, 없으면, 설정의 연결 풀을 사용한다. */
+  readonly database?: SqlExecutor
+  /** 상태 확인의 제한 시간이다. 테스트만 바꾼다. */
+  readonly healthTimeoutMs?: number
+  readonly log?: (line: string) => void
+}
+
+const UNCONFIGURED: PlatformConfig = Object.freeze({
+  database: null,
+  auth: null,
+  required: [],
+  platformAdminEmails: [],
+})
+
+/**
+ * 서버 구성 루트다. 환경 변수로 설정을 해석하고, 포트 구현을 유스케이스에 연결한다. 설정 해석이 실패하면, 문제의 변수
+ * 이름만 로그에 기록하고, 모든 구성 요소를 미설정으로 처리한다. 설정 누락은 배포 절차(db:deploy)가 빌드 단계에서
+ * 먼저 확인하므로, 실행 중에는 미설정 모드로 조회 기능을 유지한다.
+ */
+export function createServerContainer(
+  env: EnvironmentVariables,
+  options: ServerContainerOptions = {},
+): ServerContainer {
+  const log = options.log ?? ((line: string) => console.log(line))
+  const parsed = parsePlatformConfig(env)
+  if (!parsed.ok) {
+    log(
+      JSON.stringify({
+        event: 'platform_config_invalid',
+        variables: parsed.issues.map((issue) => issue.variable),
+      }),
+    )
+  }
+  const config = parsed.ok ? parsed.config : UNCONFIGURED
+  const executor = config.database === null ? null : (options.database ?? connect(config))
+  const ids = new CryptoIdGenerator()
+  return Object.freeze({
+    config,
+    routes: Object.freeze({
+      config,
+      requestId: () => ids.next(),
+      now: () => performance.now(),
+      log,
+    }),
+    getPlatformHealth: new GetPlatformHealth({
+      database: executor === null ? null : new DrizzleDatabaseHealth(executor),
+      authConfigured: config.auth !== null,
+      region: env.VERCEL_REGION ?? null,
+      commitSha: env.VERCEL_GIT_COMMIT_SHA ?? null,
+      ...(options.healthTimeoutMs === undefined ? {} : { timeoutMs: options.healthTimeoutMs }),
+    }),
+  })
+}
+
+function connect(config: PlatformConfig): SqlExecutor | null {
+  const result = getDatabase(config)
+  return result.ok ? result.db : null
+}
+
+let serverContainer: ServerContainer | null = null
+
+/** Route Handler가 사용하는 서버 구성이다. 첫 요청에서 process.env로 만든다. */
+export function getServerContainer(): ServerContainer {
+  serverContainer ??= createServerContainer(process.env)
+  return serverContainer
+}
