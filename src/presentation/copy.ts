@@ -334,9 +334,9 @@ export const COPY = {
     blocked: '조건 불충족',
     sharedAllocation: '배분값',
     sharedAllocationHint:
-      '공유 GPU 비용을 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다.',
+      'GPU 대안의 비용 전체를 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다.',
     seatAllocationHint:
-      '좌석 비용을 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다.',
+      '좌석형 대안의 비용 전체를 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다.',
     seatUsageLimit: '사용량 한도 초과분 제외',
     automated: '자동 실행',
     selected: '선택함',

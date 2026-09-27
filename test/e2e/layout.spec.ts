@@ -419,9 +419,8 @@ async function editDemandProfile(table: Locator) {
 // 스크롤 막대 환경의 조건 표 묶음은 스크롤 막대를 숨기지 않는 프로젝트(chromium-scrollbar)에서만 실행한다. 예를 들어
 // Windows의 기본 설정처럼 페이지의 세로 스크롤 막대가 본문 폭을 차지하면, 조건 표 영역은 스크롤 막대 폭만큼 좁아진다.
 test.describe('스크롤 막대가 본문 폭을 차지하는 환경의 조건 표', { tag: '@scrollbar' }, () => {
-  test('1440×900에서 17px 세로 스크롤 막대가 본문 폭을 줄여도 조건 표는 가로로 넘치지 않고, 수요 가정 5개를 바꾸거나 참여율 오류 3개를 표시해도 넘치지 않는다', async ({
-    page,
-  }) => {
+  /** 1440×900 조합 화면에 17px 세로 스크롤 막대를 적용하고, 조건 표를 반환한다. */
+  async function conditionTableWithScrollbar(page: Page) {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/mix')
     const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
@@ -431,6 +430,13 @@ test.describe('스크롤 막대가 본문 폭을 차지하는 환경의 조건 �
     await expect
       .poll(() => page.evaluate(() => window.innerWidth - document.documentElement.clientWidth))
       .toBe(17)
+    return table
+  }
+
+  test('1440×900에서 17px 세로 스크롤 막대가 본문 폭을 줄여도 조건 표는 가로로 넘치지 않고, 수요 가정 5개를 바꾸거나 참여율 오류 3개를 표시해도 넘치지 않는다', async ({
+    page,
+  }) => {
+    const table = await conditionTableWithScrollbar(page)
 
     expect((await conditionLayout(table)).overflow).toBe(0)
 
@@ -446,6 +452,21 @@ test.describe('스크롤 막대가 본문 폭을 차지하는 환경의 조건 �
       await table.getByLabel(`데이터 분석 ${year} 참여율(%)`, { exact: true }).fill('120')
     }
     await expect(table.getByText(/100% 사이로 입력한다$/)).toHaveCount(3)
+
+    expect((await conditionLayout(table)).overflow).toBe(0)
+  })
+
+  test('1440×900에서 17px 세로 스크롤 막대가 있어도, 월 토큰 수요가 네 자리 T로 표시되는 큰 수요 가정의 조건 표는 가로로 넘치지 않는다', async ({
+    page,
+  }) => {
+    const table = await conditionTableWithScrollbar(page)
+
+    // 월 토큰 수요는 세 자리 유효숫자로 줄여 표시하므로, 약 1경 미만은 '7420T'처럼 5자 이하다. 반면 약 1경 이상은
+    // '15,800T'처럼 7자 이상이므로, 월 토큰 수요 열이 넓어져, 조건 표는 표 영역 안에서 가로로 스크롤한다.
+    await table.getByLabel('리서치·의사결정 1인당 일 요청 수', { exact: true }).fill('99999')
+    await table.getByLabel('리서치·의사결정 배수', { exact: true }).fill('5')
+    const research = table.getByRole('row').filter({ hasText: '리서치·의사결정' })
+    await expect(research.getByRole('cell').last()).toHaveText(/^\d{4}T$/)
 
     expect((await conditionLayout(table)).overflow).toBe(0)
   })

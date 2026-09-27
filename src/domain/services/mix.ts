@@ -91,7 +91,7 @@ export interface MixOptionPeriod {
   readonly cost: CostValue
 }
 
-/** 업무별 표시 금액이다. 직접 비용과 공유 비용 배분액의 합이다. */
+/** 업무별 금액이다. 직접 비용과 공유 비용 배분액의 합이다. */
 export interface MixWorkloadCost {
   readonly workloadId: string
   readonly optionId: string

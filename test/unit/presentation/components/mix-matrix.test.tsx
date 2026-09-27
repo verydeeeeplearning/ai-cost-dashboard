@@ -20,9 +20,9 @@ type Fixture = Awaited<ReturnType<typeof mixFixture>>
 
 /** 배분값 표시의 설명이다. 배분 방법은 셀마다 다를 수 있으므로, 금액 근거로 안내한다. */
 const GPU_ALLOCATION_HINT =
-  '공유 GPU 비용을 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다.'
+  'GPU 대안의 비용 전체를 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다.'
 const SEAT_ALLOCATION_HINT =
-  '좌석 비용을 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다.'
+  '좌석형 대안의 비용 전체를 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다.'
 
 async function renderMatrix(
   fixture?: Fixture,
@@ -348,7 +348,7 @@ describe('MixMatrix 좌석형 대안', () => {
     ).toEqual(['좌석형 구독', '연 결제'])
   })
 
-  it('좌석형 셀은 사용량 한도 초과분을 제외한 금액임을 경고하고, 좌석 비용의 배분값임을 알린다', async () => {
+  it('좌석형 셀은 사용량 한도 초과분을 제외한 금액임을 경고하고, 좌석형 대안 비용의 배분값임을 알린다', async () => {
     // Act
     await renderMatrix(await seatFixture())
 
@@ -381,17 +381,18 @@ describe('MixMatrix 좌석형 대안', () => {
 })
 
 /**
- * 배분값 설명은 배분 방법을 적지 않고, 금액 근거를 안내한다. 계산 엔진은 배분 기준 값(토큰이나 사용자 수)의 합계가
- * 0이면 비중 대신 단독 업무 규칙이나 균등 배분 규칙을 적용하고, 셀의 기간마다 규칙이 다를 수 있기 때문이다.
+ * 배분값은 GPU 대안과 좌석형 대안의 셀 중 누적 금액을 산정한 셀에만 표시한다. 또한 배분값 설명은 배분 방법을 적지
+ * 않고, 금액 근거를 안내한다. 계산 엔진은 배분 기준 값(토큰이나 사용자 수)의 합계가 0이면, 비중 대신 단독 업무 규칙이나
+ * 균등 배분 규칙을 적용하고, 셀의 기간마다 규칙이 다를 수 있기 때문이다.
  */
-describe('MixMatrix 배분값 설명', () => {
+describe('MixMatrix 배분값 표시와 설명', () => {
   /** 셀의 기간별 근거에 기록된 산식 ID다. */
   const formulaIdsOf = (fixture: Fixture, workloadId: string, optionId: string) =>
     fixture.view.cells
       .find((cell) => cell.workloadId === workloadId && cell.optionId === optionId)
       ?.periods?.flatMap(({ evidence }) => evidence.map(({ formulaId }) => formulaId))
 
-  it('토큰이 있는 업무의 GPU 셀은 공유 GPU 비용의 배분값임을 알리고, 배분 방법은 금액 근거로 안내한다', async () => {
+  it('토큰이 있는 업무의 GPU 셀은 GPU 대안 비용의 배분값임을 알리고, 배분 방법은 금액 근거로 안내한다', async () => {
     // Arrange
     const fixture = await mixFixture()
 
@@ -460,7 +461,7 @@ describe('MixMatrix 배분값 설명', () => {
     }
   })
 
-  it('API 대안의 셀은 업무별 토큰 비용을 직접 산정하므로, 배분값을 표시하지 않는다', async () => {
+  it('고정비가 없는 API 대안의 셀은 배분값을 표시하지 않는다', async () => {
     // Act
     await renderMatrix()
 
@@ -468,6 +469,64 @@ describe('MixMatrix 배분값 설명', () => {
     const cell = cellButton('업무 analysis · API api-balanced')
     expect(cell).toHaveTextContent('기준안')
     expect(within(cell).queryByText('배분값')).toBeNull()
+  })
+
+  it('고정비가 있는 API 대안의 셀은 셀 금액에 고정비 배분액이 포함되어도, 배분값을 표시하지 않는다', async () => {
+    // Arrange: api-balanced에 월 $500의 소프트웨어 비용을 추가한다. 계산 엔진은 고정비를 토큰 비중으로 배분한다.
+    const base = syntheticRelease()
+    const fixture = await mixFixture(
+      syntheticScenario(),
+      syntheticRelease({
+        options: base.options.map((option) =>
+          option.id === 'api-balanced'
+            ? {
+                ...option,
+                recurringCosts: [{ component: 'software', basis: 'per_month', amount: d('500') }],
+              }
+            : option,
+        ),
+      }),
+    )
+
+    // Act
+    await renderMatrix(fixture)
+
+    // Assert
+    expect(formulaIdsOf(fixture, 'analysis', 'api-balanced')).toContain(
+      'shared.token_share_allocation',
+    )
+    expect(within(cellButton('업무 analysis · API api-balanced')).queryByText('배분값')).toBeNull()
+  })
+
+  it('확인된 부분 금액이 있어도 누적 금액을 산정하지 못한 좌석형 셀은 배분값을 표시하지 않는다', async () => {
+    // Arrange: chat과 analysis가 좌석형 대안을 선택한다.
+    const fixture = await mixFixture(
+      syntheticScenario({
+        selection: { chat: 'seat-team', analysis: 'seat-team', agent: 'api-flagship' },
+      }),
+      releaseWithSeatOption(),
+    )
+
+    // Act: chat의 좌석형 셀의 누적 금액을 확인된 부분 금액이 있는 미산정으로 바꾼다.
+    await renderMatrix(fixture, (cell) =>
+      cell.workloadId === 'chat' && cell.optionId === 'seat-team'
+        ? {
+            ...cell,
+            cumulative: {
+              status: 'unknown',
+              reasonCode: 'MISSING_PRICE',
+              missingFields: ['pricePerSeat'],
+              knownPartial: { amount: '1200', currency: 'USD' },
+            },
+          }
+        : cell,
+    )
+
+    // Assert
+    const cell = cellButton('업무 chat · 팀 좌석 구독')
+    expect(cell).toHaveTextContent('미산정')
+    expect(within(cell).queryByText('배분값')).toBeNull()
+    expect(within(cellButton('업무 analysis · 팀 좌석 구독')).getByText('배분값')).toBeVisible()
   })
 
   it('누적 금액을 산정하지 못한 GPU 셀은 배분값을 표시하지 않는다', async () => {

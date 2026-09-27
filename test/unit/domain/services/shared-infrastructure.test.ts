@@ -257,20 +257,39 @@ describe('allocateSharedCost', () => {
       },
     )
 
-    it('총액이 미산정이면, 배분 기준 값이 0인 업무도 같은 사유의 미산정이고, 산정한 부분 금액은 나누지 않는다', () => {
-      // Act
-      const allocation = allocateSharedCost(
-        unknownCost('MISSING_THROUGHPUT', ['throughputPerGpu'], usd('500')),
-        weights('0', '3'),
-      )
+    it.each([
+      [
+        '토큰 비중',
+        'token_share',
+        'shared.token_share_allocation',
+        'MISSING_THROUGHPUT',
+        'throughputPerGpu',
+      ],
+      [
+        '사용자 수 비중',
+        'user_share',
+        'shared.user_share_allocation',
+        'MISSING_PRICE',
+        'pricePerSeat',
+      ],
+    ] as const)(
+      '총액이 미산정이면, %s 배분에서 배분 기준 값이 0인 업무도 같은 사유의 미산정이고, 산정한 부분 금액은 나누지 않는다',
+      (_label, basis, formulaId, reasonCode, missingField) => {
+        // Act
+        const allocation = allocateSharedCost(
+          unknownCost(reasonCode, [missingField], usd('500')),
+          weights('0', '3'),
+          basis,
+        )
 
-      // Assert
-      expect(allocation.allocations.map((item) => [item.share?.toString(), item.cost])).toEqual([
-        ['0', unknownCost('MISSING_THROUGHPUT', ['throughputPerGpu'])],
-        ['1', unknownCost('MISSING_THROUGHPUT', ['throughputPerGpu'])],
-      ])
-      expect(allocation.evidence.formulaId).toBe('shared.token_share_allocation')
-    })
+        // Assert
+        expect(allocation.allocations.map((item) => [item.share?.toString(), item.cost])).toEqual([
+          ['0', unknownCost(reasonCode, [missingField])],
+          ['1', unknownCost(reasonCode, [missingField])],
+        ])
+        expect(allocation.evidence.formulaId).toBe(formulaId)
+      },
+    )
 
     it('사용자 수 비중 배분은 사용자가 없는 업무에 $0을 배분하고, 근거에 사용자 수 비중 배분 규칙을 기록한다', () => {
       // Act
