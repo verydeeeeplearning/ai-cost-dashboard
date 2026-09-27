@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'vitest'
+import { AUDIT_ACTION_SPECS } from '@/domain/platform/audit/audit-action'
+
+const expected: Readonly<Record<string, { target: string; details: readonly string[] }>> = {
+  'organization.created': { target: 'organization', details: ['kind'] },
+  'organization.renamed': { target: 'organization', details: [] },
+  'invitation.created': { target: 'invitation', details: ['roles'] },
+  'invitation.revoked': { target: 'invitation', details: [] },
+  'invitation.accepted': { target: 'invitation', details: ['userId', 'roles'] },
+  'invitation.declined': { target: 'invitation', details: [] },
+  'membership.roles_changed': {
+    target: 'membership',
+    details: ['userId', 'rolesBefore', 'rolesAfter', 'cause'],
+  },
+  'membership.removed': { target: 'membership', details: ['userId', 'selfRemoval'] },
+  'platform_role.granted': { target: 'user', details: ['role', 'source'] },
+  'platform_role.revoked': { target: 'user', details: ['role', 'source'] },
+  'user.deleted': { target: 'user', details: ['source'] },
+  'reference_release.loaded': { target: 'reference_release', details: ['contentHash', 'source'] },
+  'project.created': { target: 'project', details: [] },
+  'project.updated': { target: 'project', details: ['fields'] },
+  'project.archived': { target: 'project', details: [] },
+  'project.restored': { target: 'project', details: [] },
+  'scenario.created': { target: 'scenario', details: ['source'] },
+  'scenario.renamed': { target: 'scenario', details: [] },
+  'scenario.forked': { target: 'scenario', details: ['sourceScenarioId', 'purpose'] },
+  'scenario.archived': { target: 'scenario', details: [] },
+  'scenario.restored': { target: 'scenario', details: [] },
+  'scenarios.imported': { target: 'project', details: ['created', 'duplicates', 'invalid'] },
+  'budget_baseline.approved': {
+    target: 'budget_baseline',
+    details: ['runId', 'calculationKey', 'resultHash', 'previousBaselineId'],
+  },
+  'budget_baseline.superseded': { target: 'budget_baseline', details: ['supersededBy'] },
+  'budget_baseline.withdrawn': { target: 'budget_baseline', details: [] },
+  'public_link.issued': { target: 'public_link', details: [] },
+  'public_link.revoked': { target: 'public_link', details: ['byAdmin'] },
+}
+
+const revisions: Readonly<Record<string, readonly [boolean, boolean]>> = {
+  'scenario.created': [false, true],
+  'scenario.forked': [true, true],
+  'scenario.archived': [true, false],
+  'scenario.restored': [true, false],
+  'budget_baseline.approved': [true, true],
+  'budget_baseline.superseded': [true, true],
+  'budget_baseline.withdrawn': [true, false],
+  'public_link.issued': [false, true],
+  'public_link.revoked': [true, false],
+}
+
+describe('감사 동작 표', () => {
+  it('계획의 모든 동작에 대상 종류와 details 항목이 정의되어 있다', () => {
+    expect(Object.keys(AUDIT_ACTION_SPECS).sort()).toEqual(Object.keys(expected).sort())
+    for (const [action, specification] of Object.entries(expected)) {
+      expect(AUDIT_ACTION_SPECS[action as keyof typeof AUDIT_ACTION_SPECS]).toMatchObject(
+        specification,
+      )
+    }
+  })
+
+  it('개정 ID가 필요한 동작을 계획의 표와 같이 표시한다', () => {
+    for (const [action, specification] of Object.entries(AUDIT_ACTION_SPECS)) {
+      const [beforeRevision, afterRevision] = revisions[action] ?? [false, false]
+      expect(specification).toMatchObject({ beforeRevision, afterRevision })
+    }
+  })
+})

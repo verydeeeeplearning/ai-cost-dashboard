@@ -2768,31 +2768,31 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 3-2 조직, 구성원, 초대 도메인
 
 **RED**
-- [ ] Test 3.6: `test/unit/domain/platform/organizations/membership.test.ts`
+- [x] Test 3.6: `test/unit/domain/platform/organizations/membership.test.ts`
   - '조회자와 다른 역할을 함께 지정하면, 조회자를 제외한다'
   - '관리자와 다른 역할을 함께 지정하면, 관리자만 남긴다'
   - '역할을 표의 순서로 정렬하고, 중복을 제거한다'
   - '빈 역할 목록은 거부한다'
-- [ ] Test 3.7: `test/unit/domain/platform/organizations/last-admin.test.ts`
+- [x] Test 3.7: `test/unit/domain/platform/organizations/last-admin.test.ts`
   - '유일한 관리자의 관리자 역할 제거, 제거, 탈퇴를 거부한다'
   - '관리자가 2명이면, 1명의 변경을 허용한다'
   - 속성 테스트: '허용된 변경을 어떤 순서로 적용해도 활성 관리자가 1명 이상 남는다'
   - '삭제된 계정으로 관리자가 없어지면, 가입 시각이 가장 이른 활성 구성원을 선택한다'
-- [ ] Test 3.8: `test/unit/domain/platform/organizations/invitation.test.ts`
+- [x] Test 3.8: `test/unit/domain/platform/organizations/invitation.test.ts`
   - '생성 시각 + 7일이 지나면, 만료다'
   - '이메일은 앞뒤 공백 제거와 소문자로 비교한다'
   - '+ 뒤의 하위 주소는 제거하지 않는다(a+clerk_test@example.com과 a@example.com은 다른 이메일이다)'
   - '대기 중인 초대만 수락, 거절, 취소할 수 있다'
-- [ ] Test 3.9: `test/unit/domain/platform/organizations/organization.test.ts`, `test/unit/domain/platform/audit/audit-action.test.ts`
+- [x] Test 3.9: `test/unit/domain/platform/organizations/organization.test.ts`, `test/unit/domain/platform/audit/audit-action.test.ts`
   - '이름은 앞뒤 공백을 제거한 1~80자다'
   - '개인 조직에 초대를 만들면, 팀 조직으로 바뀐다'
   - '감사 동작 목록은 도메인 모델의 감사 동작 표와 같고, 동작마다 대상 종류와 details 항목이 정의되어 있다'
 
 **GREEN**
-- [ ] Task 3.10: `src/domain/platform/organizations/*.ts`, `src/domain/platform/audit/audit-action.ts`, `audit-event.ts`
+- [x] Task 3.10: `src/domain/platform/organizations/*.ts`, `src/domain/platform/audit/audit-action.ts`, `audit-event.ts`
 
 **REFACTOR**
-- [ ] Task 3.11: 도메인 오류 이름을 `platform-error.ts`의 코드 목록과 맞춘다
+- [x] Task 3.11: 도메인 오류 이름을 `platform-error.ts`의 코드 목록과 맞춘다
 
 #### 3-3 애플리케이션 공통(오류, 접근 확인, 멱등 처리, 감사 기록)
 
@@ -3684,13 +3684,13 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 |:---:|------|:---:|------|------|------|
 | 1 | In Progress | 88% | 2026-09-27 | | `phase2b-1`(main 반영) |
 | 2 | In Progress | 80% | 2026-09-28 | | |
-| 3 | In Progress | 14% | 2026-09-28 | | |
+| 3 | In Progress | 29% | 2026-09-28 | | |
 | 4 | Pending | 0% | | | |
 | 5 | Pending | 0% | | | |
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
-Overall: 22%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 하위 단계 5개 중 4개, 단계 3의 하위 단계 7개 중 1개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
+Overall: 24%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 하위 단계 5개 중 4개, 단계 3의 하위 단계 7개 중 2개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
 
 ## Notes & Learnings
 
@@ -3773,3 +3773,6 @@ Overall: 22%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - RED 기록(3-1): 권한 판단, 속성 검사, 동작별 필요 권한의 테스트 파일 3개가 도메인 모듈 누락으로 실패했다.
 - GREEN과 REFACTOR 기록(3-1): 조직 역할 4개와 플랫폼 역할 2개를 6개 권한에 연결한 표를 `ROLE_PERMISSIONS` 상수 하나에 정의했다. 조직 권한은 대상 조직의 활성 구성원 자격에서만, 공개 기준정보 권한은 플랫폼 역할에서만 판단한다. 동작별 요구 조건은 권한 1개, 권한 모두 또는 하나, 활성 자격, 확인된 이메일, 공개 조회, 유효한 토큰으로 구분해 표의 모든 동작에 정의했다. 테스트의 기대 역할과 권한은 구현 상수를 사용하지 않고, 계획의 표에서 따로 기록했다.
 - 품질 명령(3-1, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 표 기반 테스트 72개를 포함한 권한 도메인 테스트 82개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 98.45%, 분기 커버리지는 91.84%다. 권한 도메인 폴더의 문장 커버리지는 91.30%를 확인한 뒤, 역할 목록 검사 1개를 추가했다. 도메인에서 외부 패키지를 가져오지 않는다.
+- RED 기록(3-2): 조직 역할, 마지막 관리자, 초대, 조직 이름, 감사 동작의 테스트 파일 5개가 도메인 모듈 누락으로 실패했다.
+- GREEN과 REFACTOR 기록(3-2): 조직 역할은 중복을 제거하고, 관리자 포함 시 관리자만 남기며, 조회자와 다른 역할이 함께 있으면, 조회자를 제외한다. 역할 변경, 구성원 제거, 본인 탈퇴는 변경 후 같은 조직에 활성 관리자가 1명 이상 남는지 확인한다. 계정 삭제 뒤 관리자가 없으면, 가입 시각이 가장 이른 활성 구성원을 승격하고, 구성원이 없으면, 조직을 그대로 둔다. 초대는 생성 시각에서 7일 뒤 만료하고, 확인된 이메일을 공백 제거와 소문자 변환만 적용해 비교하므로, `+` 하위 주소는 보존한다. 감사 동작 27개는 대상 종류, details 항목, 변경 전후 개정 ID 사용 여부를 하나의 표에 정의했다. 도메인 오류 코드는 `platform-error.ts`에 계획의 API 코드와 같은 이름으로 정의했다.
+- 품질 명령(3-2, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 새 도메인 테스트 19개, 전체 테스트 2,292개, 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 98.45%, 분기 커버리지는 91.85%이고, 조직 도메인 폴더의 문장 커버리지는 95.65%다. 공개 조회 화면 6개는 정적 경로로 유지된다.

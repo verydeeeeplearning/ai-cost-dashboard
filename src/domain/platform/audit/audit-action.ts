@@ -1,0 +1,54 @@
+export interface AuditActionSpecification {
+  readonly target: string
+  readonly details: readonly string[]
+  readonly beforeRevision: boolean
+  readonly afterRevision: boolean
+}
+
+const spec = (
+  target: string,
+  details: readonly string[] = [],
+  beforeRevision = false,
+  afterRevision = false,
+): AuditActionSpecification => ({ target, details, beforeRevision, afterRevision })
+
+/** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
+export const AUDIT_ACTION_SPECS = {
+  'organization.created': spec('organization', ['kind']),
+  'organization.renamed': spec('organization'),
+  'invitation.created': spec('invitation', ['roles']),
+  'invitation.revoked': spec('invitation'),
+  'invitation.accepted': spec('invitation', ['userId', 'roles']),
+  'invitation.declined': spec('invitation'),
+  'membership.roles_changed': spec('membership', ['userId', 'rolesBefore', 'rolesAfter', 'cause']),
+  'membership.removed': spec('membership', ['userId', 'selfRemoval']),
+  'platform_role.granted': spec('user', ['role', 'source']),
+  'platform_role.revoked': spec('user', ['role', 'source']),
+  'user.deleted': spec('user', ['source']),
+  'reference_release.loaded': spec('reference_release', ['contentHash', 'source']),
+  'project.created': spec('project'),
+  'project.updated': spec('project', ['fields']),
+  'project.archived': spec('project'),
+  'project.restored': spec('project'),
+  'scenario.created': spec('scenario', ['source'], false, true),
+  'scenario.renamed': spec('scenario'),
+  'scenario.forked': spec('scenario', ['sourceScenarioId', 'purpose'], true, true),
+  'scenario.archived': spec('scenario', [], true),
+  'scenario.restored': spec('scenario', [], true),
+  'scenarios.imported': spec('project', ['created', 'duplicates', 'invalid']),
+  'budget_baseline.approved': spec(
+    'budget_baseline',
+    ['runId', 'calculationKey', 'resultHash', 'previousBaselineId'],
+    true,
+    true,
+  ),
+  'budget_baseline.superseded': spec('budget_baseline', ['supersededBy'], true, true),
+  'budget_baseline.withdrawn': spec('budget_baseline', [], true),
+  'public_link.issued': spec('public_link', [], false, true),
+  'public_link.revoked': spec('public_link', ['byAdmin'], true),
+} as const satisfies Readonly<Record<string, AuditActionSpecification>>
+
+export type AuditAction = keyof typeof AUDIT_ACTION_SPECS
+export const AUDIT_ACTIONS: readonly AuditAction[] = Object.freeze(
+  Object.keys(AUDIT_ACTION_SPECS) as AuditAction[],
+)
