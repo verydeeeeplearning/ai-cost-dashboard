@@ -139,4 +139,84 @@ describe('조직 역할 변경의 트랜잭션', () => {
       (await database.client.query<{ action: string }>('select action from audit_events')).rows,
     ).toEqual([{ action: 'invitation.created' }])
   })
+
+  it('만료된 같은 이메일 초대를 대체하면, 부분 고유 인덱스를 지키고 이전 초대를 기록한다', async () => {
+    const oldId = '00000000-0000-4000-8000-000000000304'
+    const newId = '00000000-0000-4000-8000-000000000305'
+    await database.client.query(
+      `insert into invitations
+         (id, organization_id, email, roles, status, invited_by, created_at, expires_at)
+       values ($1, $2, 'expired@example.com', array['viewer']::text[], 'pending', $3,
+               '2026-09-01T00:00:00.000Z', '2026-09-08T00:00:00.000Z')`,
+      [oldId, ORG_ID, USER_ID],
+    )
+    const context = {
+      actor: {
+        kind: 'user' as const,
+        userId: USER_ID,
+        verifiedEmail: 'owner@example.com',
+        memberships: [{ organizationId: ORG_ID, roles: ['admin' as const] }],
+        platformRoles: [],
+      },
+      requestId: 'request-reinvite',
+      now: new Date('2026-09-08T00:00:00.000Z'),
+    }
+    const result = await new CreateInvitation({
+      unitOfWork: new DrizzleUnitOfWork(database.db),
+      ids: { next: () => newId },
+    }).execute(context, ORG_ID, 'expired@example.com', ['editor'])
+    expect(result.id).toBe(newId)
+    const invitations = await database.client.query<{ id: string; status: string }>(
+      'select id, status from invitations where organization_id = $1 and email = $2 order by id',
+      [ORG_ID, 'expired@example.com'],
+    )
+    expect(invitations.rows).toEqual([
+      { id: oldId, status: 'revoked' },
+      { id: newId, status: 'pending' },
+    ])
+    expect(
+      (
+        await database.client.query<{ action: string }>(
+          'select action from audit_events order by id',
+        )
+      ).rows,
+    ).toEqual([{ action: 'invitation.revoked' }, { action: 'invitation.created' }])
+  })
+
+  it('새 초대 저장이 실패하면, 이전 만료 초대의 취소도 되돌린다', async () => {
+    const oldId = '00000000-0000-4000-8000-000000000306'
+    await database.client.query(
+      `insert into invitations
+         (id, organization_id, email, roles, status, invited_by, created_at, expires_at)
+       values ($1, $2, 'expired@example.com', array['viewer']::text[], 'pending', $3,
+               '2026-09-01T00:00:00.000Z', '2026-09-08T00:00:00.000Z')`,
+      [oldId, ORG_ID, USER_ID],
+    )
+    const context = {
+      actor: {
+        kind: 'user' as const,
+        userId: USER_ID,
+        verifiedEmail: 'owner@example.com',
+        memberships: [{ organizationId: ORG_ID, roles: ['admin' as const] }],
+        platformRoles: [],
+      },
+      requestId: 'request-reinvite-failure',
+      now: new Date('2026-09-08T00:00:00.000Z'),
+    }
+    await expect(
+      new CreateInvitation({
+        unitOfWork: new DrizzleUnitOfWork(database.db),
+        ids: { next: () => oldId },
+      }).execute(context, ORG_ID, 'expired@example.com', ['editor']),
+    ).rejects.toThrow()
+    expect(
+      (
+        await database.client.query<{ status: string }>(
+          'select status from invitations where id = $1',
+          [oldId],
+        )
+      ).rows[0]?.status,
+    ).toBe('pending')
+    expect((await database.client.query('select id from audit_events')).rows).toEqual([])
+  })
 })

@@ -53,11 +53,26 @@ export class CreateInvitation {
       ) {
         throw new PlatformError('ALREADY_MEMBER')
       }
-      if ((await tx.invitations.findPending(organizationId, normalizedEmail)) !== null) {
-        throw new PlatformError('INVITATION_EXISTS')
+      const existing = await tx.invitations.findPending(organizationId, normalizedEmail)
+      if (existing !== null) {
+        if (existing.expiresAt > context.now) throw new PlatformError('INVITATION_EXISTS')
+        if (!(await tx.invitations.setStatus(existing.id, 'revoked', actorUserId, context.now))) {
+          throw new PlatformError('INVITATION_EXISTS')
+        }
+        await recordAuditEvent(
+          context,
+          {
+            organizationId,
+            action: 'invitation.revoked',
+            targetId: existing.id,
+            reason: 'expired_replaced',
+            details: {},
+          },
+          tx.audit,
+        )
       }
       const pending = (await tx.invitations.listByOrganization(organizationId)).filter(
-        (invitation) => invitation.status === 'pending',
+        (invitation) => invitation.status === 'pending' && invitation.expiresAt > context.now,
       )
       if (pending.length >= 50)
         throw new PlatformError('QUOTA_EXCEEDED', undefined, {

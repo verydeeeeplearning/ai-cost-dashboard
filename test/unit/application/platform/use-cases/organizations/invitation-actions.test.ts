@@ -213,6 +213,41 @@ describe('초대와 감사 유스케이스', () => {
     ).rejects.toMatchObject({ code: 'QUOTA_EXCEEDED' })
   })
 
+  it('U16은 같은 이메일의 만료 초대를 취소하고, 새 초대를 발급한다', async () => {
+    const fakes = setup()
+    addInvitation(fakes)
+    const at = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000)
+    const result = await new CreateInvitation({
+      unitOfWork: fakes.unitOfWork,
+      ids: fakes.ids,
+    }).execute(adminContext(at), ORG_ID, 'guest@example.com', ['editor'])
+    expect(result).toMatchObject({
+      email: 'guest@example.com',
+      roles: ['editor'],
+      status: 'pending',
+    })
+    expect(result.id).not.toBe(INVITE_ID)
+    expect(fakes.state.invitations.find((item) => item.id === INVITE_ID)?.status).toBe('revoked')
+    expect(fakes.state.auditEvents).toMatchObject([
+      { action: 'invitation.revoked', reason: 'expired_replaced' },
+      { action: 'invitation.created' },
+    ])
+  })
+
+  it('U16은 만료 초대 50개를 새 초대의 대기 한도에서 제외한다', async () => {
+    const fakes = setup()
+    for (let index = 0; index < 50; index++) {
+      addInvitation(fakes, { id: `invite-${index}`, email: `expired${index}@example.com` })
+    }
+    const at = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000)
+    const result = await new CreateInvitation({
+      unitOfWork: fakes.unitOfWork,
+      ids: fakes.ids,
+    }).execute(adminContext(at), ORG_ID, 'new@example.com', ['viewer'])
+    expect(result.status).toBe('pending')
+    expect(fakes.state.invitations.filter((item) => item.status === 'pending')).toHaveLength(51)
+  })
+
   it('U16은 같은 이메일의 여러 계정 중 조직 구성원이 있으면, 초대를 거부한다', async () => {
     const fakes = setup()
     fakes.state.users.unshift({
