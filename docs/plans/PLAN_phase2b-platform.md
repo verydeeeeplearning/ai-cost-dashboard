@@ -2197,7 +2197,7 @@ DB 기준정보 저장소(`DbReferenceDataRepository`, `DbModelCatalogRepository
 | S9 | 감사 기록을 수정하거나 삭제한다 | 트리거가 UPDATE, DELETE, TRUNCATE를 거부한다. 단계 7에서 앱 전용 DB 역할(감사 테이블 INSERT, SELECT만 허용)의 적용을 판단한다 | 통합 테스트: 3가지 변경이 `P0001`로 실패 |
 | S10 | 비밀 값(DB 연결 문자열, Clerk 비밀 키, 웹훅 비밀 값)이 유출된다 | 비밀 값은 `NEXT_PUBLIC_` 접두사를 사용하지 않고, 로그와 오류 응답에 포함하지 않는다. `.env*` 파일은 커밋하지 않으며, Vercel의 Production과 Preview 변수는 Sensitive로 설정한다. Claude는 비밀 값을 출력하지 않는다 | 빌드 결과물의 클라이언트 번들에서 비밀 값 변수 이름의 참조가 없는지 확인하는 스크립트, 환경 설정 해석 단위 테스트(오류 메시지에 값이 없음) |
 | S11 | 의존성 공급망 공격 | 모든 패키지를 특정 버전으로 고정하고, 잠금 파일을 커밋한다. 새 패키지는 추가 사유를 Notes에 기록한다 | `pnpm install --frozen-lockfile`로 빌드 |
-| S12 | 미리보기 배포의 DB 브랜치(프로덕션 데이터 복사본)가 노출된다 | Vercel 배포 보호(Standard Protection)를 미리보기에 유지한다. 미리보기 배포는 사용자가 작업 브랜치의 원격 반영을 승인할 때만 만든다 | 미리보기 주소를 로그인하지 않은 브라우저로 열어 보호 화면을 확인 |
+| S12 | 미리보기 배포의 DB 브랜치(프로덕션 데이터 복사본)가 노출된다 | 사용자는 2026-09-27에 미리보기 공개 유지를 선택했다. 따라서 작업 브랜치의 원격 반영은 별도 승인을 받아야 하고, 실제 사용자 데이터를 저장하기 전에 공개 미리보기의 데이터 접근 경로를 검토한다 | 미리보기 배포를 만들 때 로그인하지 않은 브라우저에서 공개 경로와 데이터 접근을 확인 |
 | S13 | 로그인 뒤 외부 주소로 이동시킨다(open redirect) | 로그인 뒤 이동 주소는 `/`로 시작하고, `//`로 시작하지 않는 상대 경로만 허용한다 | 단위 테스트: `https://`, `//`, `javascript:` 주소 거부 |
 | S14 | 제거된 구성원이나 삭제된 계정이 계속 접근한다 | 모든 권한 확인이 요청마다 DB의 활성 구성원 자격을 조회한다. 삭제된 계정의 세션 토큰은 유효 시간(60초)이 지나면 사용할 수 없고, 웹훅 처리 뒤에는 구성원 자격이 없다 | E2E: 역할을 제거한 뒤 다음 요청이 403 또는 404 |
 | S15 | 조직 내부 개정본의 입력이 주소에 기록되어 공유되거나 로그에 남는다 | 저장한 개정본의 작업 주소는 개정 ID만 포함하고, 편집 중 입력은 `sessionStorage`에 보관한다(K22) | E2E: `?rev=` 화면에서 이동 막대의 링크와 주소에 `s=`가 없음 |
@@ -2480,7 +2480,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 ### Phase 1: DB 기반과 배포 구성
 
 **Goal**: 환경 설정 해석, DB 연결 모듈, 마이그레이션 도구와 적용 절차, PGlite 통합 테스트 도구, 상태 확인 API, 계층 규칙, 빌드 구성(`sin1`, `db:deploy`)을 구성하고, 프로덕션 배포에서 DB 연결과 함수 지역을 확인한다.
-**Status**: In Progress (2026-09-27 main 반영과 운영 확인 완료, Task 1.35 잔여 확인과 CI 첫 실행 대기)
+**Status**: In Progress (2026-09-27 main 반영과 운영 확인 완료, CI 첫 실행 대기)
 **예상 시간**: 10~14시간
 **선행 조건**: 계획 승인, 결정 D12(CI) 확정. Neon 설치는 1-6 전에 사용자가 수행한다.
 
@@ -2613,7 +2613,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 1-6 Neon 설치와 프로덕션 확인
 
 - [x] Task 1.34(사용자): Neon 설치와 Vercel CLI 설치, 로그인('사용자가 직접 수행하는 작업' 표). 2026-09-27에 완료했다(첫 설치의 지역과 인증 기능 문제로 DB를 다시 생성, 단계 1 기록 참고)
-- [ ] Task 1.35: `vercel env ls`로 변수 이름만 확인한다. `DATABASE_URL`, `DATABASE_URL_UNPOOLED`가 Production과 Preview에만 있고, Development에 없어야 한다(조사 확인 항목 N2). 값은 출력하지 않는다. 또한 설치 화면의 요금제 문구(N1), 미리보기 브랜치의 복사 방식(N8), 미리보기 배포의 Vercel 배포 보호 상태(S12)를 Notes에 기록하고, 배포 보호가 꺼져 있으면, 사용자에게 적용 여부를 묻는다. 2026-09-27에 N1, N2, N4, N5, N11과 S12의 상태를 기록했다. 반면 N8과 코드 검토 확인 9(미리보기 DB 설정)는 사용자의 화면 확인을 기다리고, S12의 적용 여부는 사용자 결정을 기다린다
+- [x] Task 1.35: `vercel env ls`로 변수 이름만 확인한다. `DATABASE_URL`, `DATABASE_URL_UNPOOLED`가 Production과 Preview에만 있고, Development에 없어야 한다(조사 확인 항목 N2). 값은 출력하지 않는다. 또한 설치 화면의 요금제 문구(N1), 미리보기 브랜치의 복사 방식(N8), 미리보기 배포의 Vercel 배포 보호 상태(S12)를 Notes에 기록하고, 배포 보호가 꺼져 있으면, 사용자에게 적용 여부를 묻는다. 2026-09-27에 사용자의 설정 화면으로 Preview 브랜치 생성과 배포 전 리소스 확인을 확인했다. 사용자는 미리보기 공개 유지와 Production 브랜치 생성 설정 유지를 선택했다. 실제 미리보기 배포의 DB 호스트 분리는 작업 브랜치 push 승인을 받은 뒤 확인한다
 - [x] Task 1.36(사용자): Vercel 환경 변수 `PLATFORM_REQUIRED=database`를 Production과 Preview에 추가한다. 2026-09-27에 사용자 허락을 받아 Claude가 CLI로 추가했다
 - [x] Task 1.37: 사용자 확인을 받아 단계 1을 main에 반영하고, `phase2b-1` 태그를 추가한다. 빌드 로그에서 마이그레이션 적용, Postgres 주 버전(18 목표, 조사 확인 항목 N4), 연결 풀 호스트의 `-pooler` 포함(조사 확인 항목 N5)을 확인한다. 2026-09-27에 완료했다(c59c7c5, 태그 `phase2b-1`, N4는 18, N5는 `-pooler` 포함)
 - [x] Task 1.38: 프로덕션에서 `/api/health`가 `database: ok`를 반환하고, 응답 머리글 `x-vercel-id`의 함수 지역이 `sin1`인지 확인한다. 조회 화면 6개가 이전과 같은 정적 응답인지 확인한다. 2026-09-27에 완료했다
@@ -3682,7 +3682,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 
 | 단계 | 상태 | 진행률 | 시작일 | 완료일 | 태그 |
 |:---:|------|:---:|------|------|------|
-| 1 | In Progress | 75% | 2026-09-27 | | `phase2b-1`(main 반영) |
+| 1 | In Progress | 88% | 2026-09-27 | | `phase2b-1`(main 반영) |
 | 2 | Pending | 0% | | | |
 | 3 | Pending | 0% | | | |
 | 4 | Pending | 0% | | | |
@@ -3690,7 +3690,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
-Overall: 11%(2026-09-27, 단계 1의 하위 단계 8개 중 6개 완료. 1-6은 Task 1.35의 잔여 확인, 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
+Overall: 13%(2026-09-27, 단계 1의 하위 단계 8개 중 7개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
 
 ## Notes & Learnings
 
@@ -3726,11 +3726,14 @@ Overall: 11%(2026-09-27, 단계 1의 하위 단계 8개 중 6개 완료. 1-6은 
 - 재검토(2026-09-27): main 반영 전에 증거, 코드, 문체의 3개 관점으로 단계 1을 다시 검토했다. 먼저 증거 검토는 완료 표시와 Notes 기록을 코드와 대조해, 결함 3건과 확인 항목 9건을 보고했다. 다음으로 코드 검토는 동작 오류와 보안 관점에서 결함 4건과 확인 항목 9건을 보고했고, 결함 1건(`@vercel/functions` 계층 규칙)은 증거 검토의 결함과 같다. 마지막으로 문체 검토는 전역 문체 규칙의 위반 88건과 판단이 필요한 항목 14건을 보고했고, 위반 88건을 코드 주석, 테스트 이름, 운영 문서, 계획 문서에 반영했다.
 - 재검토 결함의 수정: 먼저 연결 풀에 'error' 수신기가 없어, 유휴 연결이 끊기면 프로세스가 종료될 수 있었으므로, `logPoolErrors`가 DB 오류 코드만 로그 한 줄(`db_pool_error`)로 기록하도록 수정했다. 다음으로 마이그레이션 실패 출력은 오류 클래스 이름, DB 오류 코드, 제약 이름, 테이블 이름을 출력하도록 수정했고(`describeDeployFailure`), 필수 구성 요소의 누락 보고는 실제로 없는 변수만 보고하도록 수정했다. 또한 증거 검토의 결함에 따라 `@vercel/functions` 계층 규칙, 환경 변수 절의 zod 문장, 실행 확인 기록을 수정했다.
 - RED 기록(재검토): 먼저 설정 해석의 누락 보고 테스트 2개가 실패했고, 수정 뒤 `platform-config` 테스트 35개가 통과했다. 다음으로 오류 분류 4개, 공통 처리 함수 3개, 연결 풀 1개, 배포 절차 6개, 적용 기록 대조 1개의 테스트 15개가 파일 5개에서 실패했다. 마지막으로 구현 뒤 Infrastructure, Application 플랫폼, 통합 테스트의 파일 22개에서 테스트 323개가 통과했다.
-- 코드 검토 확인 항목의 처리: 먼저 오류 분류는 DB에서 발생한 오류(`DrizzleQueryError`, 새 `DatabaseOperationError`, severity와 SQLSTATE 코드를 가진 드라이버 오류)만 DB 오류로 분류하고(확인 2), 처리하지 않은 예외는 로그에 오류 클래스 이름(`errorName`)을 기록한다(확인 8). 다음으로 공통 처리 함수는 정적 경로의 `params: undefined`를 빈 객체로 처리하고(확인 3), 배포 절차는 마이그레이션 전에 잠금 대기 제한 시간 5초를 설정하며(확인 6), 적용 뒤 적용 기록을 파일의 해시, 시각과 대조한다(확인 4). 또한 PGlite 소켓 서버에 연결 2개로 확장 질의를 번갈아 300회 실행하는 확인을 3회 반복했고, 결과 불일치와 오류는 0건이었다(확인 5). 반면 익명 상태 확인 요청의 compute 사용량(확인 1)은 운영 문서의 주 1회 점검과 위협 S8로 관리하고, Neon 연결 프록시의 오류 코드(확인 7)와 빌드 단계의 DB 비밀 값 노출 범위(확인 9: 외부 fork의 미리보기 빌드 보호, 미리보기와 프로덕션의 DB 호스트 분리)는 Task 1.35~1.38에서 확인해 기록한다.
+- 코드 검토 확인 항목의 처리: 먼저 오류 분류는 DB에서 발생한 오류(`DrizzleQueryError`, 새 `DatabaseOperationError`, severity와 SQLSTATE 코드를 가진 드라이버 오류)만 DB 오류로 분류하고(확인 2), 처리하지 않은 예외는 로그에 오류 클래스 이름(`errorName`)을 기록한다(확인 8). 다음으로 공통 처리 함수는 정적 경로의 `params: undefined`를 빈 객체로 처리하고(확인 3), 배포 절차는 마이그레이션 전에 잠금 대기 제한 시간 5초를 설정하며(확인 6), 적용 뒤 적용 기록을 파일의 해시, 시각과 대조한다(확인 4). 또한 PGlite 소켓 서버에 연결 2개로 확장 질의를 번갈아 300회 실행하는 확인을 3회 반복했고, 결과 불일치와 오류는 0건이었다(확인 5). 반면 익명 상태 확인 요청의 compute 사용량(확인 1)은 운영 문서의 주 1회 점검과 위협 S8로 관리한다. Neon 오류 코드(확인 7)와 미리보기 DB 설정(확인 9)은 아래 기록으로 확인했지만, 실제 미리보기 배포의 DB 호스트 분리는 작업 브랜치 push 승인을 받은 뒤 확인한다.
 - 증거 검토 확인 항목의 처리: 먼저 Task 1.11, 1.19의 구현 시점(확인 1), Task 1.26의 표 위치(확인 2), U1 테스트 파일(확인 6), 커버리지 폴더 범위(확인 7), 의존성 추가 사유(확인 8)는 단계 1 기록에 반영했다. 다음으로 Test 1.1의 '바꾼 주소를 오류에 포함하지 않는다'(확인 3)는 유효한 `DATABASE_URL`과 잘못된 다른 DB 변수를 함께 지정한 테스트를 추가해 확인했다. 또한 Dependencies 항목(확인 4)은 완료로 표시했고, Task 1.39(확인 5)는 첫 실행 확인 전까지 미완료 상태를 유지하는 사유를 항목에 기록했다. 마지막으로 운영 문서는 Postgres 주 버전을 적용 전에 출력하는 실제 순서로 고쳤다(확인 9).
 - Neon 설치(Task 1.34): 먼저 사용자가 대시보드에서 설치한 첫 DB(`neon-erin-pillow`)는 설치 화면의 기본값인 지역 Washington, D.C.(`iad1`)와 Neon Auth 켬으로 생성되었다. 다음으로 Neon은 생성 뒤 지역을 변경할 수 없으므로, 사용자가 첫 DB를 삭제했고, CLI 명령(`vercel integration add neon -m region=sin1 -m auth=false --plan free_v3 -e production -e preview --no-env-pull`)을 직접 실행해 `neon-erin-house`를 만들었다. 또한 CLI는 Neon의 AI 에이전트용 스킬 2개를 저장소에 설치했고(`.agents/skills/`, `skills-lock.json`, `.claude/skills/`의 연결 폴더), 사용자 결정에 따라 삭제했다. 마지막으로 Vercel CLI 60.1.3의 설치와 로그인(사용자의 기기 코드 승인)을 완료했다.
 - 설정 확인(Task 1.35): 먼저 `neon-erin-house`의 변수 16개(Config 형식)와 `PLATFORM_REQUIRED`는 Production과 Preview에만 있고, Development에는 없다(N2). 다음으로 `vercel env run -e production`으로 실행한 확인 명령이 값 대신 사실만 출력했다. `DATABASE_URL`은 연결 풀 호스트(`-pooler` 포함), `DATABASE_URL_UNPOOLED`는 같은 엔드포인트의 직접 연결 호스트이고, 두 주소의 지역은 `ap-southeast-1`, `sslmode`는 `require`다(N5). 따라서 `vercel env run -e production`으로 Config 형식 변수를 읽을 수 있다(N11). 또한 요금제 화면은 'Free: Neon's generous free tier, no credit card required'와 저장 용량 0.5GB, 최대 프로젝트 100개, 크기 최대 2 CU(8GB RAM), 계산 시간 월 100 CU-hour를 표시했고, 한도를 초과할 때의 처리 방식은 표시하지 않았다(N1).
 - 설정 확인(Task 1.35의 잔여 항목): 먼저 대시보드와 CLI 모두 Postgres 주 버전의 선택 항목이 없었고, 운영 DB의 주 버전은 18이다(N4). 다음으로 프로젝트의 Vercel 배포 보호는 꺼져 있고(`ssoProtection: null`), Git fork 보호는 켜져 있다(S12, 코드 검토 확인 9의 일부). 반면 Deployments Configuration(미리보기 브랜치, 'Resource must be active before deployment')과 미리보기 브랜치의 복사 방식(N8)은 사용자의 화면 확인을 기다리고, 배포 보호의 적용 여부는 사용자에게 물어야 한다.
 - main 반영과 운영 확인(Task 1.37, 1.38): 먼저 2026-09-27 23:07에 c59c7c5를 main에 fast-forward로 반영했고, 운영 배포와 상태 확인을 마친 뒤 태그 `phase2b-1`을 추가했다. 다음으로 빌드 로그는 `[db:deploy] 마이그레이션을 적용한다(environment=production, host=[REDACTED])`, Postgres 주 버전 18, '새로 적용한 마이그레이션: 0000_foundation'을 출력했다. Vercel은 환경 변수 값과 같은 문자열을 `[REDACTED]`로 표시하므로, 호스트 이름은 로그에서 확인할 수 없다. 또한 운영 주소의 `/api/health`는 `status: ok`, `database: ok`, `auth: not_configured`, `region: sin1`, `commit: c59c7c5`와 머리글 `x-vercel-id: icn1::sin1::...`, `Cache-Control: no-store`를 반환했다. 마지막으로 조회 화면 6개는 모두 200, `X-Nextjs-Prerender: 1`, `X-Vercel-Cache: PRERENDER`를 반환했고, 상태 확인의 응답 시간은 첫 요청 0.81초, 이후 요청 0.12초 안팎이다.
 - CI 첫 실행(Task 1.39): main 반영으로 시작된 첫 실행(run 36324775879)은 2초 만에 실패했다. GitHub는 작업을 시작하지 않았고, 'recent account payments have failed or your spending limit needs to be increased' 메시지를 표시했다. 따라서 코드와 워크플로의 문제가 아니고, 사용자가 GitHub의 Billing & plans에서 결제 상태나 지출 한도를 확인해야 한다. 결제 문제를 해결한 뒤 실행을 다시 시작하면, Task 1.39와 1.40을 확인할 수 있다.
+- 미리보기 설정(Task 1.35, N8, 코드 검토 확인 9): 사용자가 제공한 Vercel Storage 설정 화면에서 `ai-cost-dashboard`는 Production과 Preview에 연결되어 있고, 'Require Active Resource Before Deploy'가 켜져 있다. 또한 'Create Database Branch For Deployment'의 Preview와 Production이 모두 선택되어 있다. [Neon의 Vercel 연동 안내](https://neon.com/blog/neon-vercel-native-integration)는 Preview 선택을 권장하지만, 사용자는 현재 Production 선택을 유지하기로 결정했다. 미리보기 배포의 실제 브랜치와 DB 호스트는 배포를 만들기 전까지 확인할 수 없으므로, 작업 브랜치는 push하지 않았다.
+- 미리보기 데이터와 배포 보호(Task 1.35, N8, S12): [Neon의 미리보기 연동 설명](https://neon.com/blog/auth-that-just-works-in-vercel-previews)에 따르면, 자동 생성한 미리보기 브랜치는 운영 DB의 스키마와 데이터를 함께 복사한다. [Neon의 브랜치 안내](https://neon.com/docs/get-started-with-neon/workflow-primer)는 스키마만 복사하는 방식을 설명하고, [데이터 익명화 안내](https://neon.com/blog/branching-environments-anonymized-pii)는 익명화 기능을 설명하지만, 현재 Vercel 연결 설정 화면에는 복사 방식의 선택 항목이 없다. Vercel 배포 보호는 꺼져 있고, 사용자는 운영에 이어 미리보기도 공개 상태로 유지하기로 결정했다. 따라서 실제 사용자 데이터가 저장되기 전에 공개 미리보기의 데이터 접근 경로를 검토해야 한다.
+- Neon 오류 코드(코드 검토 확인 7): [Neon compute 안내](https://neon.com/docs/manage/endpoints/)는 compute 재시작 시 기존 연결이 끊어지고, 저장 공간 부족에 `53100`이 발생할 수 있음을 설명한다. [Neon의 연결 제한 안내](https://neon.com/blog/postgres-support-case-recap)는 `53300`을 기록한다. [PostgreSQL 18 오류 코드 표](https://www.postgresql.org/docs/current/errcodes-appendix.html)의 연결 예외 `08` 계열, 자원 부족 `53` 계열, 종료와 재시작 관련 `57P01`~`57P03`은 모두 현재 `errors.ts`의 저장소 사용 불가 분류에 포함된다. 확인한 공식 자료에서 이 범위 밖의 Neon 연결 프록시 또는 compute 재시작 코드는 찾지 못해, 분류 코드는 변경하지 않았다.
 - 인수인계(2026-09-27): 사용자가 남은 작업을 다른 에이전트가 이어받는다고 알렸다. 따라서 `docs/HANDOVER.md`(현재 상태, 남은 작업, 작업 규칙, 환경 정보, 주의 사항), 저장소 루트의 `AGENTS.md`(작업 규칙 요약), `CLAUDE.md`(`AGENTS.md` 가져오기)를 추가했다. 또한 계획 문서는 지금부터 저장소의 파일을 직접 수정하고, 세션 임시 폴더의 조각 파일 방식은 사용하지 않는다.
