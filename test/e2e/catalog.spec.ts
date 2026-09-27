@@ -161,14 +161,14 @@ test.describe('모델·가격 목록 화면', () => {
 
     await page.goto('/')
     await expect(page.getByRole('heading', { level: 1, name: '의사결정 요약' })).toBeVisible()
-    await page.waitForLoadState('networkidle')
+    const catalogLink = page
+      .getByRole('navigation', { name: '화면' })
+      .getByRole('link', { name: '모델·가격 목록' })
+    await expect(catalogLink).toHaveAttribute('href', /\?s=/)
 
     expect(await catalogLoaded()).toBe(false)
 
-    await page
-      .getByRole('navigation', { name: '화면' })
-      .getByRole('link', { name: '모델·가격 목록' })
-      .click()
+    await catalogLink.click()
     await expect(table(page)).toBeVisible()
 
     expect(await catalogLoaded()).toBe(true)

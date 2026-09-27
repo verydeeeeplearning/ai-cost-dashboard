@@ -19,7 +19,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   )
   const shell = (
     <ScenarioStoreClient>
-      <AppShell nav={<NavRailClient />} bar={<ContextBarClient authEnabled={authEnabled} />}>
+      <AppShell
+        nav={<NavRailClient authEnabled={authEnabled} />}
+        bar={<ContextBarClient authEnabled={authEnabled} />}
+      >
         {children}
       </AppShell>
     </ScenarioStoreClient>

@@ -38,6 +38,12 @@ export default defineConfig({
       dependencies: ['clerk-setup'],
       use: { ...devices['Desktop Chrome'] },
     },
+    {
+      name: 'invitations',
+      testMatch: /invitations\.spec\.ts/,
+      dependencies: ['clerk-setup'],
+      use: { ...devices['Desktop Chrome'] },
+    },
   ],
   webServer: [
     {

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import type { OrganizationSummary } from '@/application/platform/dtos/me'
 import { COPY } from '@/presentation/copy'
 import styles from './nav-rail.module.css'
 
@@ -22,13 +23,50 @@ interface NavRailProps {
   readonly currentPath: string
   /** 화면 경로에 현재 시나리오 상태를 붙인 주소를 만든다. */
   readonly hrefFor: (path: string) => string
+  readonly management?: {
+    readonly isSignedIn: boolean
+    readonly organizations: readonly Pick<OrganizationSummary, 'id' | 'name' | 'permissions'>[]
+    readonly currentOrganizationId: string | null
+    readonly onSelectOrganization: (organizationId: string) => void
+  }
 }
 
 /** 왼쪽 이동 막대다. 현재 화면은 aria-current로 표시하고, 이동 링크는 현재 시나리오를 유지한다. */
-export function NavRail({ currentPath, hrefFor }: NavRailProps) {
+export function NavRail({ currentPath, hrefFor, management }: NavRailProps) {
+  const selectedOrganization = management?.organizations.find(
+    (organization) => organization.id === management.currentOrganizationId,
+  )
+  const canManage =
+    management?.isSignedIn &&
+    (selectedOrganization?.permissions.includes('membership.manage') ?? false)
   return (
     <nav aria-label={COPY.nav.label} className={styles.rail}>
       <span className={styles.brand}>{COPY.appTitle}</span>
+      {management?.isSignedIn && management.organizations.length > 0 ? (
+        <div className={styles.organization}>
+          {management.organizations.length > 1 ? (
+            <>
+              <label htmlFor="nav-current-organization">{COPY.nav.currentOrganization}</label>
+              <select
+                id="nav-current-organization"
+                value={management.currentOrganizationId ?? ''}
+                onChange={(event) => management.onSelectOrganization(event.target.value)}
+              >
+                {management.organizations.map((organization) => (
+                  <option value={organization.id} key={organization.id}>
+                    {organization.name}
+                  </option>
+                ))}
+              </select>
+            </>
+          ) : (
+            <>
+              <span>{COPY.nav.currentOrganization}</span>
+              <strong>{management.organizations[0]?.name}</strong>
+            </>
+          )}
+        </div>
+      ) : null}
       <ul className={styles.list}>
         {NAV_ROUTES.map((route) => (
           <li key={route.path}>
@@ -43,7 +81,60 @@ export function NavRail({ currentPath, hrefFor }: NavRailProps) {
           </li>
         ))}
       </ul>
+      {management !== undefined ? (
+        <div role="group" aria-label={COPY.nav.management} className={styles.management}>
+          <span className={styles.groupTitle}>{COPY.nav.management}</span>
+          <ul className={styles.list}>
+            {canManage ? (
+              <>
+                <li>
+                  <ManagementLink path="/settings/organization" currentPath={currentPath}>
+                    {COPY.nav.organizationSettings}
+                  </ManagementLink>
+                </li>
+                <li>
+                  <ManagementLink path="/settings/audit" currentPath={currentPath}>
+                    {COPY.nav.audit}
+                  </ManagementLink>
+                </li>
+              </>
+            ) : null}
+            {management.isSignedIn ? (
+              <li>
+                <ManagementLink path="/account" currentPath={currentPath}>
+                  {COPY.nav.account}
+                </ManagementLink>
+              </li>
+            ) : null}
+            <li>
+              <ManagementLink path="/privacy" currentPath={currentPath}>
+                {COPY.nav.privacy}
+              </ManagementLink>
+            </li>
+          </ul>
+        </div>
+      ) : null}
     </nav>
+  )
+}
+
+function ManagementLink({
+  path,
+  currentPath,
+  children,
+}: {
+  readonly path: string
+  readonly currentPath: string
+  readonly children: React.ReactNode
+}) {
+  return (
+    <Link
+      href={path}
+      className={styles.link}
+      aria-current={path === currentPath ? 'page' : undefined}
+    >
+      {children}
+    </Link>
   )
 }
 

@@ -3013,7 +3013,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 4-5 내 계정 화면
 
 **RED**
-- [ ] Test 4.26: `test/unit/presentation/platform/account-screen.test.tsx`
+- [x] Test 4.26: `test/unit/presentation/platform/account-screen.test.tsx`
   - '소속 조직 표에 조직, 종류, 역할, 가입 시각, 현재 조직 선택을 표시한다'
   - '받은 초대가 없으면, 안내 문구를 표시한다'
   - '마지막 관리자의 탈퇴 버튼은 비활성화하고, 이유를 표시한다'
@@ -3023,10 +3023,10 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
   - '다른 이메일로 로그인한 사용자에게는 초대가 표시되지 않고, 초대 ID로 수락하면, 403이다'
 
 **GREEN**
-- [ ] Task 4.28: `src/app/account/page.tsx`, `src/presentation/components/platform/account-screen.tsx`, 이동 막대의 '관리' 묶음과 현재 조직 선택 상자
+- [x] Task 4.28: `src/app/account/page.tsx`, `src/presentation/components/platform/account-screen.tsx`, 이동 막대의 '관리' 묶음과 현재 조직 선택 상자
 
 **REFACTOR**
-- [ ] Task 4.29: 표 구성 요소를 조직 설정, 감사 기록과 공유할 수 있게 정리한다
+- [x] Task 4.29: 표 구성 요소를 조직 설정, 감사 기록과 공유할 수 있게 정리한다
 
 #### 4-6 조직 설정 화면
 
@@ -3829,3 +3829,7 @@ Overall: 31%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - 변이 확인(4-4): U5의 `svix-id` 중복 처리 결과를 무시한 변이는 PGlite 유스케이스 테스트 1개와 HTTP 통합 테스트 1개가 검출했다. 변이를 복구한 뒤 관련 테스트 14개가 다시 통과했다.
 - 웹훅 운영 조사(4-4): [Clerk 웹훅 안내](https://clerk.com/docs/guides/development/webhooks/overview)는 실패 전달의 재시도 일정과 수동 Replay를 Svix 문서에 연결한다. [Svix 재시도 일정](https://docs.svix.com/retries)은 즉시, 5초, 5분, 30분, 2시간, 5시간, 10시간, 추가 10시간의 시도를 안내한다(2026-09-28 확인). 운영 문서에 실패 메시지 확인과 Replay 절차를 기록했다. 실제 Clerk 엔드포인트 등록과 마이그레이션 0003의 운영 DB 적용은 사용자 설정과 main 반영 뒤 확인한다.
 - 품질 명령(4-4 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 전체 테스트 2,477개와 공개 E2E 185개가 통과했고, 전체 문장 커버리지는 97.34%, 분기 커버리지는 90.98%다. 빌드의 `/api/webhooks/clerk`는 동적 경로이고, 조회 화면 6개는 정적 경로다. `test:e2e:platform`과 실제 Clerk 시험 웹훅, 운영 DB의 0003 적용은 사용자 설정을 기다린다.
+- RED 기록(4-5): 내 계정 화면 테스트 파일 1개는 화면 모듈 누락으로 실패했다. 관리 묶음과 조직 선택 테스트 3개는 링크와 선택 상자가 없어 실패했다. 플랫폼 초대 E2E 2개를 작성했으나, Clerk 키와 고정 시험 사용자가 없으므로, 실행과 실패 확인은 아직 하지 못했다.
+- GREEN과 REFACTOR 기록(4-5): `/account`는 조직·역할·가입 시각, 초대, 계정 정보와 탈퇴·수락 동작을 표시한다. 마지막 관리자인지 구성원 목록의 모든 쪽에서 확인하고, 조회에 실패하면, 탈퇴를 비활성화한다. 이동 막대는 현재 조직의 `membership.manage` 권한으로 조직 설정과 감사 기록 링크를 표시하고, 조직을 바꾸면, 저장한 조직 ID와 화면 상태를 갱신한다. 개인정보 처리 안내 링크는 방문자에게도 표시한다. 계정 화면은 공유 `PlatformTable`을 사용하며, 조직 설정과 감사 화면에도 같은 구성 요소를 적용할 수 있다. 계정 화면은 검색 색인을 막는다. [Clerk Playwright 시험 도우미 문서](https://clerk.com/docs/guides/development/testing/playwright/test-helpers)의 이메일 기반 로그인을 초대 E2E에 사용했다. 화면·클라이언트·이동 막대의 대상 테스트 13개가 통과했다.
+- 공개 E2E 보완(4-5): 모델 목록 지연 로딩 테스트가 `networkidle` 대기에서 두 번 제한 시간을 넘겼다. 화면 링크에 시나리오 상태가 반영됐는지 기다리도록 바꾼 뒤 대상 테스트와 전체 공개 E2E 185개가 통과했다.
+- 품질 명령(4-5 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 단위·통합 테스트 2,488개와 공개 E2E 185개가 통과했고, 전체 문장 커버리지는 97.12%, 분기 커버리지는 90.97%다. 조회 화면 6개는 정적 경로다. `test:e2e:platform`은 키 2개와 고정 사용자 이메일 5개의 설정 검사에서 중단됐으므로, Test 4.27과 단계 4 Quality Gate는 완료 표시하지 않았다.

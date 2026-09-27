@@ -1,5 +1,5 @@
-import { render, screen, within } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { fireEvent, render, screen, within } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
 import { NavRail } from '@/presentation/components/nav-rail'
 
 describe('NavRail', () => {
@@ -50,5 +50,79 @@ describe('NavRail', () => {
       'aria-current',
       'page',
     )
+  })
+
+  it('로그인한 사용자에게 관리 묶음과 현재 조직 선택을 표시한다', () => {
+    const onSelectOrganization = vi.fn()
+    render(
+      <NavRail
+        currentPath="/account"
+        hrefFor={(path) => `${path}?s=abc`}
+        management={{
+          isSignedIn: true,
+          organizations: [
+            { id: 'first', name: '첫 조직', permissions: ['membership.manage'] },
+            { id: 'second', name: '둘째 조직', permissions: ['project.read'] },
+          ],
+          currentOrganizationId: 'first',
+          onSelectOrganization,
+        }}
+      />,
+    )
+    expect(screen.getByRole('group', { name: '관리' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '조직 설정' })).toHaveAttribute(
+      'href',
+      '/settings/organization',
+    )
+    expect(screen.getByRole('link', { name: '감사 기록' })).toHaveAttribute(
+      'href',
+      '/settings/audit',
+    )
+    expect(screen.getByRole('link', { name: '내 계정' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByRole('link', { name: '개인정보 처리 안내' })).toHaveAttribute(
+      'href',
+      '/privacy',
+    )
+    fireEvent.change(screen.getByRole('combobox', { name: '현재 조직' }), {
+      target: { value: 'second' },
+    })
+    expect(onSelectOrganization).toHaveBeenCalledWith('second')
+  })
+
+  it('관리 권한이 없으면 설정 링크를 숨기고, 조직 하나는 이름만 표시한다', () => {
+    render(
+      <NavRail
+        currentPath="/"
+        hrefFor={(path) => path}
+        management={{
+          isSignedIn: true,
+          organizations: [{ id: 'only', name: '개인 조직', permissions: ['project.read'] }],
+          currentOrganizationId: 'only',
+          onSelectOrganization: vi.fn(),
+        }}
+      />,
+    )
+    expect(screen.getByText('개인 조직')).toBeInTheDocument()
+    expect(screen.queryByRole('combobox', { name: '현재 조직' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: '조직 설정' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: '감사 기록' })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '내 계정' })).toBeInTheDocument()
+  })
+
+  it('로그인하지 않은 방문자에게 개인정보 처리 안내만 관리 링크로 표시한다', () => {
+    render(
+      <NavRail
+        currentPath="/"
+        hrefFor={(path) => path}
+        management={{
+          isSignedIn: false,
+          organizations: [],
+          currentOrganizationId: null,
+          onSelectOrganization: vi.fn(),
+        }}
+      />,
+    )
+    expect(screen.getByRole('link', { name: '개인정보 처리 안내' })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: '내 계정' })).not.toBeInTheDocument()
   })
 })

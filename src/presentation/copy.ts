@@ -12,6 +12,13 @@ export const COST_STATUS_LABELS: Readonly<Record<string, string>> = {
   not_applicable: '적용 불가',
 }
 
+export const ORGANIZATION_ROLE_LABELS = {
+  viewer: '조회자',
+  editor: '편집자',
+  budget_approver: '예산 승인자',
+  admin: '관리자',
+} as const
+
 /** 미산정·적용 불가 사유 코드의 설명이다. */
 export const REASON_LABELS: Readonly<Record<string, string>> = {
   MISSING_PRICE: '단가 없음',
@@ -520,12 +527,29 @@ export const COPY = {
   },
   nav: {
     label: '화면',
+    management: '관리',
+    currentOrganization: '현재 조직',
+    organizationSettings: '조직 설정',
+    audit: '감사 기록',
+    account: '내 계정',
+    privacy: '개인정보 처리 안내',
     summary: '의사결정 요약',
     mix: '업무별 조합',
     crossover: '전환 지점',
     experiments: '비용 절감 실험',
     catalog: '모델·가격 목록',
     report: '검토 보고서',
+  },
+  account: {
+    title: '내 계정',
+    organizations: '소속 조직',
+    invitations: '받은 초대',
+    profile: '계정 정보',
+    noInvitations: '받은 초대가 없다.',
+    invitationEmailHint: '초대받은 이메일로 로그인해야 초대가 표시된다.',
+    lastAdminHint: '다른 구성원에게 관리자 역할을 먼저 부여한다.',
+    deletionNotice:
+      '계정을 삭제하면, 이름과 이메일을 삭제한다. 조직에 저장한 프로젝트, 개정본, 계산 기록, 감사 기록은 조직의 기록으로 보존한다. 계정 삭제는 Clerk 계정 관리 창에서 수행한다.',
   },
   pageHeader: {
     help: '화면 설명',

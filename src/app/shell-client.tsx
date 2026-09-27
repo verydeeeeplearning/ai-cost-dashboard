@@ -27,9 +27,13 @@ const libraryServices: ScenarioLibraryServices = {
 const AuthArea = dynamic(() => import('./auth-area').then((module) => module.AuthArea), {
   ssr: false,
 })
+const ManagementNavRail = dynamic(
+  () => import('./management-nav').then((module) => module.ManagementNavRail),
+  { ssr: false },
+)
 
 /** 이동 막대의 링크에 현재 시나리오와 보기 상태를 붙인다. */
-export function NavRailClient() {
+export function NavRailClient({ authEnabled = false }: { readonly authEnabled?: boolean }) {
   const pathname = usePathname()
   const { state } = useScenarioStore()
   const query = useMemo(
@@ -37,7 +41,20 @@ export function NavRailClient() {
     [state],
   )
   const hrefFor = useCallback((path: string) => `${path}${query}`, [query])
-  return <NavRail currentPath={pathname} hrefFor={hrefFor} />
+  return authEnabled ? (
+    <ManagementNavRail currentPath={pathname} hrefFor={hrefFor} />
+  ) : (
+    <NavRail
+      currentPath={pathname}
+      hrefFor={hrefFor}
+      management={{
+        isSignedIn: false,
+        organizations: [],
+        currentOrganizationId: null,
+        onSelectOrganization: () => undefined,
+      }}
+    />
+  )
 }
 
 /** 문맥 막대에 현재 시나리오, 시나리오 변경, 시나리오 불러오기, 유스케이스를 연결한다. */

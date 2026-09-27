@@ -15,6 +15,48 @@
   line-height: 1.4;
 }
 
+.organization {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 0 10px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+
+.organization strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.organization select {
+  width: 100%;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.management {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.groupTitle {
+  display: block;
+  padding: 0 10px 6px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .list {
   display: grid;
   gap: 2px;
@@ -72,6 +114,16 @@
 
   .brand {
     padding: 0;
+  }
+
+  .organization {
+    padding: 0;
+  }
+
+  .management {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
   }
 
   .list {
