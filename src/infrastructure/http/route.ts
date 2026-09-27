@@ -167,6 +167,8 @@ export interface MutationRouteDefinition<TBody> {
 
 export interface MutationRouteDependencies extends RouteDependencies {
   readonly currentActor: CurrentActorPort
+  /** 처리 시간 측정 시계와 구분하는 요청 시작의 실제 UTC 시각이다. */
+  readonly requestNow?: () => Date
   readonly idempotency?: {
     readonly store: IdempotencyStore
     readonly unitOfWork: UnitOfWork
@@ -194,7 +196,7 @@ export function defineMutationRoute<TBody>(
           routeContext,
           definition,
         )
-        const now = new Date(dependencies.now())
+        const now = dependencies.requestNow?.() ?? new Date()
         const handleValidated = async (
           transaction: TransactionalPorts | null,
         ): Promise<RouteResult> => {

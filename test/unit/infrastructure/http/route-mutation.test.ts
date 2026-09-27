@@ -55,6 +55,7 @@ function setup(
       config: config(options.auth ?? true),
       requestId: () => `request-${++requestNumber}`,
       now: () => 1000,
+      requestNow: () => new Date('2026-09-28T00:00:00.000Z'),
       log: () => undefined,
       currentActor: { current },
       idempotency: {
@@ -251,6 +252,16 @@ describe('변경 요청의 공통 처리', () => {
     expect(
       await callRoute(handler, request({ headers: { 'Idempotency-Key': null } })),
     ).toMatchObject({ status: 201, body: { name: '첫 요청' } })
+  })
+
+  it('업무 시각은 처리 시간 측정 시계와 별도로 요청마다 한 번 정한다', async () => {
+    const { handler, handle } = setup()
+    await callRoute(handler, request())
+    expect(handle).toHaveBeenCalledWith(
+      expect.objectContaining({
+        now: new Date('2026-09-28T00:00:00.000Z'),
+      }),
+    )
   })
 
   it('본문이 없는 DELETE 요청은 Content-Type 없이 빈 객체를 전달한다', async () => {
