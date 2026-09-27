@@ -3149,7 +3149,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 5-3 서버 계산 서비스
 
 **RED**
-- [ ] Test 5.12: `test/unit/application/platform/calculation/calculate-revision.test.ts`
+- [x] Test 5.12: `test/unit/application/platform/calculation/calculate-revision.test.ts`
   - '결과 문서, 결과 해시, 결과 요약, 비교 기준, manifest를 만든다'
   - '결과 해시는 결과 문서에서 scenario 속성을 제외한 부분으로 계산한다'
   - '미산정 합계가 있으면, completeness는 incomplete다'
@@ -3158,13 +3158,13 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
   - '비교 기준은 가정 해시(엔진 버전과 기준정보 릴리스 ID를 제외한 계산 입력의 해시)를 포함하고, 엔진 버전만 다른 두 계산의 가정 해시는 같다'
   - 'manifest의 엔진 산출물은 설정의 커밋 SHA이고, 없으면, development다'
   - 'manifest의 참조 목록은 release:<릴리스 ID>@<내용 해시>다'
-- [ ] Test 5.13: `test/integration/db/calculation-golden.test.ts`
+- [x] Test 5.13: `test/integration/db/calculation-golden.test.ts`
   - '기본 시나리오 2개의 계산 키는 run-963ec1fc0fe0b51f와 run-6e7d3adef896d0c2다'
   - '합성 시나리오 5개의 결과 해시는 고정값과 같다'
   - '서버 계산의 결과 문서는 같은 입력의 브라우저 JSON 내보내기 문서와 같다'
 
 **GREEN**
-- [ ] Task 5.14: `src/application/platform/calculation/calculate-revision.ts`, `result-hash.ts`, `result-summary.ts`, `comparison-basis.ts`
+- [x] Task 5.14: `src/application/platform/calculation/calculate-revision.ts`, `result-hash.ts`, `result-summary.ts`, `comparison-basis.ts`
 
 **REFACTOR**
 - [ ] Task 5.15: 계산 시간을 `duration_ms`와 `Server-Timing` 머리글(`calc;dur=`)로 기록한다
@@ -3849,3 +3849,6 @@ Overall: 31%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - RED 기록(5-2): 스키마 테스트 6개는 `projects` 테이블이 없어 실패했고, 프로젝트·시나리오·개정본·실행·사용량 저장소 테스트 5개 파일은 모듈이나 행 잠금 메서드가 없어 실패했다. 구현 뒤 마이크로초 차이의 수정 시각을 커서에 밀리초까지만 기록하면, 다음 프로젝트가 누락되는 테스트 1개가 실패했고, DB 시각 문자열을 그대로 커서에 담아 통과했다. 커서의 열 형식이 틀리면, SQL 입력 오류가 발생하는 테스트 2개도 공통 커서 검증을 추가한 뒤 통과했다. 저장소의 `insert` 메서드 4개와 최신 개정 조건부 갱신 메서드 1개는 별도 실패 테스트를 먼저 추가했다.
 - GREEN과 REFACTOR 기록(5-2): 마이그레이션 0004는 프로젝트, 시나리오, 불변 개정본, 계산 실행의 4개 테이블을 추가한다. 조직 범위 복합 외래키, 활성 시나리오 이름과 실패하지 않은 실행의 부분 고유 인덱스, 실행 상태별 CHECK는 스키마에 선언했다. 시나리오의 최신 개정 외래키는 `DEFERRABLE INITIALLY DEFERRED`로, 개정본의 UPDATE·DELETE 거부와 실행의 상태 전이는 SQL 트리거로 추가했다. 생성 SQL은 복합 외래키가 참조할 고유 인덱스보다 먼저 나왔으므로, 적용 순서를 수동으로 바꾼 뒤 PGlite에서 확인했다. 저장소 포트와 어댑터는 조직 범위 조회·추가·커서 목록·잠금 조회·개수와 최근 24시간 저장 수 조회를 제공한다. `DrizzleUnitOfWork`가 새 저장소와 사용량 행 잠금을 같은 트랜잭션에 연결하고, 실패 시 사용량 증가를 되돌리는 테스트가 통과했다. 공통 커서는 수정 시각의 마이크로초와 UUID를 보존하며, 잘못된 형식은 DB에 보내기 전에 `VALIDATION_FAILED`로 거부한다.
 - 품질 명령(5-2 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 단위·통합 테스트 2,552개와 공개 E2E 186개가 통과했고, 전체 문장 커버리지는 96.23%, 분기 커버리지는 90.01%다. 마이그레이션 0004는 로컬 PGlite에만 적용했고, 운영 DB 적용은 단계 5의 main 반영 승인 뒤 확인한다. Clerk 설정이 없어 플랫폼 E2E는 대기한다.
+- RED 기록(5-3): 서버 계산 단위 테스트와 DB 고정값 테스트 파일은 `CalculateRevision` 모듈이 없어 실패했다. 구현 뒤 비교 기준의 가정 해시에 기준정보 릴리스 ID가 남아, 릴리스 ID만 바꾸면 해시가 달라지는 테스트 1개가 실패했다. 정규화한 계산 입력에서 릴리스 ID를 제외한 뒤 통과했다.
+- GREEN과 REFACTOR 기록(5-3): `CalculateRevision`은 DB 기준정보와 내용 해시로 2A의 `prepareScenario → reportOf → toResultDocument` 경로를 다시 실행한다. 결과 문서에서 `scenario`를 제외한 결과 해시, 기간·누적 합계 요약, 가정 해시와 비용 포함 범위의 비교 기준, 릴리스 내용 해시·엔진 버전·커밋 SHA·환율 참조를 담은 manifest를 만든다. 입력 준비 실패는 계산 키·입력 해시가 없는 `PREPARE_ERROR`, 계산 중 실패는 계산 키가 있는 `CALCULATION_ERROR` 실행으로 반환한다. 단조 증가 시계로 계산한 `durationMs`도 실행에 기록한다. 기본 시나리오 2개의 계산 키와 변형 시나리오 5개의 결과 해시는 고정값 테스트로 확인했고, 같은 입력의 브라우저 JSON 내보내기 문서와 서버 결과 문서가 같았다. `Server-Timing: calc;dur=` 머리글은 계산 API 경로가 생기는 5-7에서 연결하고, Task 5.15는 그때 완료 표시한다.
+- 품질 명령(5-3 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 단위·통합 테스트 2,567개와 공개 E2E 186개가 통과했고, 전체 문장 커버리지는 96.25%, 분기 커버리지는 90.01%다. Clerk 설정이 없어 플랫폼 E2E는 대기한다.

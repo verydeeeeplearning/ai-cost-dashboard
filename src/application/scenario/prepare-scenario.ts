@@ -71,12 +71,16 @@ export async function prepareScenario(
   const model = buildScenarioModel(input, release)
   rejectIssues(validateSelections(model))
   const conversion = currencyConversionFor(input, release)
+  const assumptions = calculationHashAssumptions(
+    input,
+    conversion,
+    options.extraInput?.(release) ?? null,
+  )
   const inputHash = await dependencies.hasher.sha256Hex(
     canonicalJson({
       engineVersion: ENGINE_VERSION,
       releaseId: release.releaseId,
-      scenario: normalizeScenario(input, conversion),
-      extraInput: options.extraInput?.(release) ?? null,
+      ...assumptions,
     }),
   )
   const record: CalculationRecordDto = {
@@ -151,6 +155,15 @@ export function rejectIssues(issues: readonly FieldIssue[]): void {
 /** 2A 계산 키는 실험 설정을 제외한 공유 정규 입력과 적용 환율을 사용한다. */
 function normalizeScenario(input: ScenarioInput, conversion: CurrencyConversion | undefined) {
   return { ...normalizeScenarioBase(input), ...normalizeDisplay(input, conversion) }
+}
+
+/** 계산 키에서 엔진 버전과 릴리스 ID를 제외한 가정 해시의 입력이다. */
+export function calculationHashAssumptions(
+  input: ScenarioInput,
+  conversion: CurrencyConversion | undefined,
+  extraInput: unknown = null,
+) {
+  return { scenario: normalizeScenario(input, conversion), extraInput }
 }
 
 /**
