@@ -5,6 +5,10 @@ import { ListMembers } from '@/application/platform/use-cases/organizations/list
 import { ChangeMemberRoles } from '@/application/platform/use-cases/organizations/change-member-roles'
 import { RemoveMember } from '@/application/platform/use-cases/organizations/remove-member'
 import type { RequestContext } from '@/application/platform/request-context'
+import type {
+  IdentityTransactionalPorts,
+  UnitOfWork,
+} from '@/application/platform/ports/unit-of-work'
 import type { OrganizationRole } from '@/domain/platform/access/roles'
 import { createIdentityFakes } from '../../../../../support/platform-identity-fakes'
 
@@ -100,6 +104,30 @@ describe('조직과 구성원 유스케이스', () => {
     await expect(
       new RenameOrganization(fakes.unitOfWork).execute(context(), ORG_ID, '   '),
     ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+  })
+
+  it('U11은 감사 기록이 실패하면 조직 이름 변경을 되돌린다', async () => {
+    const fakes = setup()
+    const unitOfWork: UnitOfWork<IdentityTransactionalPorts> = {
+      run: (work) =>
+        fakes.unitOfWork.run((tx) =>
+          work({
+            ...tx,
+            audit: {
+              ...tx.audit,
+              append: async () => {
+                throw new Error('감사 기록 실패')
+              },
+            },
+          }),
+        ),
+    }
+
+    await expect(
+      new RenameOrganization(unitOfWork).execute(context(), ORG_ID, '변경'),
+    ).rejects.toThrow('감사 기록 실패')
+    expect(fakes.state.organizations[0]?.name).toBe('첫 조직')
+    expect(fakes.state.auditEvents).toEqual([])
   })
 
   it('U11과 U12는 다른 조직은 404, 같은 조직의 권한 부족은 403, 익명은 401이다', async () => {
