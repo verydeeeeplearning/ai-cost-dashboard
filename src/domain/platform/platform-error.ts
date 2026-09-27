@@ -7,6 +7,10 @@ export type PlatformDomainErrorCode =
   | 'INVITATION_NOT_PENDING'
   | 'INVITATION_EXISTS'
   | 'ALREADY_MEMBER'
+  | 'PROJECT_ARCHIVED'
+  | 'SCENARIO_ARCHIVED'
+  | 'SCENARIO_NAME_TAKEN'
+  | 'REVISION_CONFLICT'
   | 'NOT_FOUND'
 
 export class PlatformDomainError extends Error {

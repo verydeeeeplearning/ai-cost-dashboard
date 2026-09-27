@@ -1,0 +1,168 @@
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { compareText } from '@/application/mappers/canonical-json'
+import { Decimal } from '@/domain/value-objects/decimal'
+
+/** 2A 계산 키와 개정본 입력 해시가 공유하는 시나리오 입력의 정규 형태다. */
+export function normalizeScenarioBase(input: ScenarioInput) {
+  return {
+    schemaVersion: input.schemaVersion,
+    releaseId: input.releaseId,
+    workloadSetId: input.workloadSetId,
+    pricingCondition: input.pricingCondition,
+    periods: input.periods
+      .map((period) => ({
+        periodId: period.periodId,
+        employees: normalizeDecimal(period.employees),
+      }))
+      .toSorted((left, right) => compareText(left.periodId, right.periodId)),
+    workloads: input.workloads
+      .map((workload) => ({
+        workloadId: workload.workloadId,
+        requiredTier: workload.requiredTier,
+        dataRequirement: workload.dataRequirement,
+        ...normalizePeriodValues('participationRates', workload.participationRates),
+        ...normalizePeriodValues('users', workload.users),
+        ...normalizeDemand(workload.demand),
+        ...normalizeResponseTarget(workload.responseTarget),
+      }))
+      .toSorted((left, right) => compareText(left.workloadId, right.workloadId)),
+    selection: input.selection,
+    baselineSelection: input.baselineSelection,
+    throughput:
+      input.throughput === undefined
+        ? null
+        : {
+            ...input.throughput,
+            tokensPerGpuPerMonth: normalizeDecimal(input.throughput.tokensPerGpuPerMonth),
+            ...normalizeCurve(input.throughput.curve),
+          },
+    budget: normalizeBudget(input.budget),
+  }
+}
+
+/** 개정본의 화면 입력은 실험 설정과 표시 통화도 해시에 포함한다. */
+export function normalizeRevisionInput(input: ScenarioInput) {
+  return {
+    ...normalizeScenarioBase(input),
+    displayCurrency: input.displayCurrency ?? null,
+    exchangeRate: input.exchangeRate === undefined ? null : normalizeDecimal(input.exchangeRate),
+    experiments: normalizeExperiments(input.experiments),
+  }
+}
+
+function normalizeExperiments(experiments: ScenarioInput['experiments']) {
+  if (experiments === undefined) return null
+  return {
+    ...(experiments.modelRouting === undefined
+      ? {}
+      : {
+          modelRouting: {
+            ...experiments.modelRouting,
+            topShare: normalizeOptionalDecimal(experiments.modelRouting.topShare),
+          },
+        }),
+    ...(experiments.contextReduction === undefined
+      ? {}
+      : {
+          contextReduction: {
+            ...experiments.contextReduction,
+            reduction: normalizeOptionalDecimal(experiments.contextReduction.reduction),
+          },
+        }),
+    ...(experiments.promptCaching === undefined
+      ? {}
+      : {
+          promptCaching: {
+            ...experiments.promptCaching,
+            readShare: normalizeOptionalDecimal(experiments.promptCaching.readShare),
+            writeShare: normalizeOptionalDecimal(experiments.promptCaching.writeShare),
+          },
+        }),
+    ...(experiments.batchProcessing === undefined
+      ? {}
+      : {
+          batchProcessing: {
+            ...experiments.batchProcessing,
+            share: normalizeOptionalDecimal(experiments.batchProcessing.share),
+          },
+        }),
+    ...(experiments.commitment === undefined ? {} : { commitment: experiments.commitment }),
+    ...(experiments.gpuOperations === undefined
+      ? {}
+      : {
+          gpuOperations: {
+            ...experiments.gpuOperations,
+            utilization: normalizeOptionalDecimal(experiments.gpuOperations.utilization),
+            headroomFactor: normalizeOptionalDecimal(experiments.gpuOperations.headroomFactor),
+          },
+        }),
+  }
+}
+
+function normalizeOptionalDecimal(text: string): string {
+  return text === '' ? text : normalizeDecimal(text)
+}
+
+function normalizePeriodValues(
+  key: 'participationRates' | 'users',
+  values: Readonly<Record<string, string>> | undefined,
+) {
+  return values === undefined
+    ? {}
+    : {
+        [key]: Object.fromEntries(
+          Object.entries(values).map(([periodId, value]) => [periodId, normalizeDecimal(value)]),
+        ),
+      }
+}
+
+function normalizeDemand(demand: ScenarioInput['workloads'][number]['demand']) {
+  const entries = Object.entries(demand ?? {}).flatMap(([field, text]) =>
+    text === undefined ? [] : [[field, normalizeDecimal(text)] as const],
+  )
+  return entries.length === 0 ? {} : { demand: Object.fromEntries(entries) }
+}
+
+function normalizeResponseTarget(target: ScenarioInput['workloads'][number]['responseTarget']) {
+  return target === undefined
+    ? {}
+    : {
+        responseTarget: {
+          outputTokens: normalizeDecimal(target.outputTokens),
+          completionSeconds: normalizeDecimal(target.completionSeconds),
+        },
+      }
+}
+
+function normalizeCurve(curve: NonNullable<ScenarioInput['throughput']>['curve']) {
+  if (curve === undefined) return {}
+  return {
+    curve: curve
+      .map((point) => ({
+        interactivity: Decimal.parse(point.interactivity),
+        tokensPerGpuPerMonth: normalizeDecimal(point.tokensPerGpuPerMonth),
+      }))
+      .toSorted((left, right) => left.interactivity.compare(right.interactivity))
+      .map((point) => ({ ...point, interactivity: point.interactivity.toString() })),
+  }
+}
+
+function normalizeBudget(budget: ScenarioInput['budget']) {
+  if (budget === undefined) return null
+  return budget.mode === 'total'
+    ? { ...budget, total: normalizeDecimal(budget.total) }
+    : {
+        ...budget,
+        periods: Object.fromEntries(
+          Object.entries(budget.periods).map(([periodId, amount]) => [
+            periodId,
+            normalizeDecimal(amount),
+          ]),
+        ),
+      }
+}
+
+/** 10진 문자열을 정규 문자열로 바꾼다. 예를 들어 '0.50'은 '0.5'가 된다. */
+export function normalizeDecimal(text: string): string {
+  return Decimal.parse(text).toString()
+}

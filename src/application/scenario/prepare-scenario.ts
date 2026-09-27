@@ -9,7 +9,7 @@ import {
   type Result,
 } from '@/application/errors'
 import { toEvidenceDto } from '@/application/mappers/domain-dto'
-import { canonicalJson, compareText } from '@/application/mappers/canonical-json'
+import { canonicalJson } from '@/application/mappers/canonical-json'
 import { moneyDisplayOf, type MoneyDisplay } from '@/application/mappers/money-display'
 import type { Hasher } from '@/application/ports/hasher'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
@@ -20,12 +20,13 @@ import type {
 import { scopeRelease } from '@/application/reference-data/scope-release'
 import { DomainError, InvalidInputError, InvalidSelectionError } from '@/domain/errors/domain-error'
 import type { CurrencyConversion } from '@/domain/services/currency-conversion'
-import { Decimal } from '@/domain/value-objects/decimal'
 import { currencyConversionFor } from './display-currency'
 import { buildScenarioModel, type ScenarioModel } from './scenario-model'
+import { normalizeScenarioBase } from './normalize-scenario-input'
 import { validateScenarioFields, validateSelections } from './scenario-validation'
 
 export { canonicalJson } from '@/application/mappers/canonical-json'
+export { normalizeDecimal } from './normalize-scenario-input'
 
 export interface ScenarioDependencies {
   readonly referenceData: ReferenceDataRepository
@@ -147,43 +148,9 @@ export function rejectIssues(issues: readonly FieldIssue[]): void {
   }
 }
 
-/** 같은 의미의 입력이 같은 문자열이 되도록 배열은 ID 순으로 정렬하고 수치는 정규 문자열로 바꾼다. */
+/** 2A 계산 키는 실험 설정을 제외한 공유 정규 입력과 적용 환율을 사용한다. */
 function normalizeScenario(input: ScenarioInput, conversion: CurrencyConversion | undefined) {
-  return {
-    schemaVersion: input.schemaVersion,
-    releaseId: input.releaseId,
-    workloadSetId: input.workloadSetId,
-    pricingCondition: input.pricingCondition,
-    periods: input.periods
-      .map((period) => ({
-        periodId: period.periodId,
-        employees: normalizeDecimal(period.employees),
-      }))
-      .toSorted((left, right) => compareText(left.periodId, right.periodId)),
-    workloads: input.workloads
-      .map((workload) => ({
-        workloadId: workload.workloadId,
-        requiredTier: workload.requiredTier,
-        dataRequirement: workload.dataRequirement,
-        ...normalizePeriodValues('participationRates', workload.participationRates),
-        ...normalizePeriodValues('users', workload.users),
-        ...normalizeDemand(workload.demand),
-        ...normalizeResponseTarget(workload.responseTarget),
-      }))
-      .toSorted((left, right) => compareText(left.workloadId, right.workloadId)),
-    selection: input.selection,
-    baselineSelection: input.baselineSelection,
-    throughput:
-      input.throughput === undefined
-        ? null
-        : {
-            ...input.throughput,
-            tokensPerGpuPerMonth: normalizeDecimal(input.throughput.tokensPerGpuPerMonth),
-            ...normalizeCurve(input.throughput.curve),
-          },
-    budget: normalizeBudget(input.budget),
-    ...normalizeDisplay(input, conversion),
-  }
+  return { ...normalizeScenarioBase(input), ...normalizeDisplay(input, conversion) }
 }
 
 /**
@@ -200,76 +167,4 @@ function normalizeDisplay(input: ScenarioInput, conversion: CurrencyConversion |
           userInput: input.exchangeRate !== undefined,
         },
       }
-}
-
-/** 기간별 값을 정규 문자열로 바꾼다. 입력하지 않은 기준의 값은 속성을 만들지 않는다. */
-function normalizePeriodValues(
-  key: 'participationRates' | 'users',
-  values: Readonly<Record<string, string>> | undefined,
-) {
-  return values === undefined
-    ? {}
-    : {
-        [key]: Object.fromEntries(
-          Object.entries(values).map(([periodId, value]) => [periodId, normalizeDecimal(value)]),
-        ),
-      }
-}
-
-/** 수요 가정을 바꾼 항목이 없으면 속성을 만들지 않는다. 기존 시나리오의 실행 ID를 유지하기 위해서다. */
-function normalizeDemand(demand: ScenarioInput['workloads'][number]['demand']) {
-  const entries = Object.entries(demand ?? {}).flatMap(([field, text]) =>
-    text === undefined ? [] : [[field, normalizeDecimal(text)] as const],
-  )
-  return entries.length === 0 ? {} : { demand: Object.fromEntries(entries) }
-}
-
-/** 응답 속도 목표가 없으면 속성을 만들지 않는다. 기존 시나리오의 실행 ID를 유지하기 위해서다. */
-function normalizeResponseTarget(target: ScenarioInput['workloads'][number]['responseTarget']) {
-  return target === undefined
-    ? {}
-    : {
-        responseTarget: {
-          outputTokens: normalizeDecimal(target.outputTokens),
-          completionSeconds: normalizeDecimal(target.completionSeconds),
-        },
-      }
-}
-
-/** 처리량 곡선은 응답 속도가 낮은 순서로 정렬한다. 측정점의 순서는 계산에 영향을 주지 않기 때문이다. */
-function normalizeCurve(curve: NonNullable<ScenarioInput['throughput']>['curve']) {
-  if (curve === undefined) {
-    return {}
-  }
-  return {
-    curve: curve
-      .map((point) => ({
-        interactivity: Decimal.parse(point.interactivity),
-        tokensPerGpuPerMonth: normalizeDecimal(point.tokensPerGpuPerMonth),
-      }))
-      .toSorted((left, right) => left.interactivity.compare(right.interactivity))
-      .map((point) => ({ ...point, interactivity: point.interactivity.toString() })),
-  }
-}
-
-function normalizeBudget(budget: ScenarioInput['budget']) {
-  if (budget === undefined) {
-    return null
-  }
-  return budget.mode === 'total'
-    ? { ...budget, total: normalizeDecimal(budget.total) }
-    : {
-        ...budget,
-        periods: Object.fromEntries(
-          Object.entries(budget.periods).map(([periodId, amount]) => [
-            periodId,
-            normalizeDecimal(amount),
-          ]),
-        ),
-      }
-}
-
-/** 10진 문자열을 정규 문자열로 바꾼다. 예를 들어 '0.50'은 '0.5'가 된다. */
-export function normalizeDecimal(text: string): string {
-  return Decimal.parse(text).toString()
 }

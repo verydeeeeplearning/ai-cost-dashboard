@@ -3103,29 +3103,29 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 5-1 도메인과 개정본 입력 해시
 
 **RED**
-- [ ] Test 5.1: `test/unit/domain/platform/projects/*.test.ts`
+- [x] Test 5.1: `test/unit/domain/platform/projects/*.test.ts`
   - 프로젝트 이름, 목적, 고객 길이와 보관 규칙
   - 시나리오 이름 규칙, 보관 상태의 저장 거부, 복제 목적 규칙(`price_refresh`는 다른 릴리스 필요)
   - 예상 개정 ID 규칙과 충돌 정보
-- [ ] Test 5.2: `test/unit/domain/platform/projects/scenario-input-diff.test.ts`
+- [x] Test 5.2: `test/unit/domain/platform/projects/scenario-input-diff.test.ts`
   - '같은 입력은 변경 항목이 없다'
   - '기간 직원 수, 업무 참여율, 선택 조합, 예산, 표시 통화, 실험 설정의 변경을 경로와 이전 값, 새 값으로 반환한다'
   - '배열 순서가 의미를 가지는 항목의 순서 변경을 변경으로 반환한다'
-- [ ] Test 5.3: `test/unit/domain/platform/calculations/completeness.test.ts`
+- [x] Test 5.3: `test/unit/domain/platform/calculations/completeness.test.ts`
   - '선택 조합의 기간별 합계나 누적 합계 중 하나라도 미산정이면, incomplete다'
   - '적용 불가는 미산정으로 보지 않는다'
-- [ ] Test 5.4: `test/unit/domain/platform/quotas.test.ts`(한도 표의 모든 항목)
-- [ ] Test 5.5: `test/unit/application/platform/revision-input-hash.test.ts`
+- [x] Test 5.4: `test/unit/domain/platform/quotas.test.ts`(한도 표의 모든 항목)
+- [x] Test 5.5: `test/unit/application/platform/revision-input-hash.test.ts`
   - '키 순서와 10진 표기(0.50과 0.5)만 다른 입력은 같은 해시다'
   - '실험 설정이나 기준정보 릴리스 ID가 다르면, 다른 해시다'
   - '스키마 버전 1, 2의 입력은 변환한 버전 3 입력과 같은 해시다'
   - '브라우저 구성과 서버 구성에서 같은 해시를 만든다'
 
 **GREEN**
-- [ ] Task 5.6: `src/domain/platform/projects/*.ts`, `calculations/*.ts`, `quotas.ts`, `src/application/platform/revision-input-hash.ts`
+- [x] Task 5.6: `src/domain/platform/projects/*.ts`, `calculations/*.ts`, `quotas.ts`, `src/application/platform/revision-input-hash.ts`
 
 **REFACTOR**
-- [ ] Task 5.7: 2A의 `normalizeScenario`와 개정본 입력 정규화의 공통 부분을 함수로 추출하되, 2A 계산 키가 바뀌지 않는지 고정값 테스트로 확인한다
+- [x] Task 5.7: 2A의 `normalizeScenario`와 개정본 입력 정규화의 공통 부분을 함수로 추출하되, 2A 계산 키가 바뀌지 않는지 고정값 테스트로 확인한다
 
 #### 5-2 스키마(마이그레이션 0004)와 저장소 어댑터
 
@@ -3843,3 +3843,6 @@ Overall: 31%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - 공개 화면 측정(4-8, 2026-09-28): 로컬 프로덕션 빌드(`localhost:3100`)와 운영 주소(`ai-cost-dashboard-six.vercel.app`)의 방문자 화면에서 쿠키 이름은 모두 0개였고, 브라우저 리소스 요청의 출처는 각 서비스 주소뿐이었다. Playwright CLI의 쿠키 이름·도메인과 리소스 출처만 읽었으며, 값은 출력하지 않았다. 로컬 공개 E2E도 같은 결과를 확인했다. 두 환경 모두 아직 Clerk가 연결되지 않았으므로, 연결 뒤 방문자와 로그인 사용자의 쿠키·외부 요청을 다시 측정해야 한다. 따라서 C6과 단계 4 Quality Gate의 방문자 측정 항목은 완료 표시하지 않았다.
 - GREEN과 REFACTOR 기록(4-8): `/privacy`는 로그인 없이 읽는 정적 화면이며, 처리 정보·목적, Clerk·Neon·Vercel의 위치와 목적, 계정 삭제 뒤 남는 조직 기록, 브라우저 저장 정보, 측정한 쿠키 상태를 표시한다. [Clerk 쿠키 문서](https://clerk.com/docs/guides/how-clerk-works/cookies)의 `__session`과 `__client_uat`는 연결 뒤 확인할 이름으로만 적었다. [Vercel 지역 문서](https://vercel.com/docs/regions)는 `sin1`이 싱가포르임을 확인한다. [Clerk DPA](https://clerk.com/legal/dpa)의 계약 종료 뒤 90일 이내 삭제 조항은 개인 계정 삭제 기한과 다르므로, 화면에서 두 기한을 동일하게 설명하지 않았다. 법 제28조의8과 개인정보보호위원회 설명을 확인했지만, 화면은 법적 요건의 충족을 주장하지 않는다. 운영자 문의처는 사용자 확인을 기다리고, 실제 국외 이전 세부 사항과 거부 절차는 외부 안내 전에 법률 검토가 필요하다.
 - 품질 명령(4-8 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 단위·통합 테스트 2,502개와 공개 E2E 186개가 통과했고, 전체 문장 커버리지는 96.39%, 분기 커버리지는 90.05%다. 조회 화면 6개와 `/privacy`는 정적 경로다. `test:e2e:platform`은 Clerk 키와 고정 시험 사용자 설정이 없어 실행하지 못했다.
+- RED 기록(5-1): 프로젝트, 시나리오, 입력 차이, 완전성, 한도, 개정본 입력 해시의 테스트 파일 6개가 모듈 누락으로 실패했다. 구현 뒤 이전 스키마 해시 테스트의 합성 입력 업무 묶음이 실제 변환 규칙의 `enterprise`와 달라 실패했고, 시험 데이터를 바로잡은 뒤 통과했다.
+- GREEN과 REFACTOR 기록(5-1): 프로젝트와 시나리오의 이름·보관·복제 목적·예상 개정 ID 규칙, 충돌 때 최신 개정 정보, 개정본 입력의 경로별 차이, 선택 조합 합계의 미산정 판정, 결정 D6의 한도 8개를 도메인에 추가했다. 개정본, 계산 manifest와 실행의 자료형도 도메인에 정의했다. 개정본 입력 해시는 실험 설정과 릴리스 ID까지 정규화해 `canonicalJson`과 SHA-256으로 계산한다. 2A의 계산 입력과 공유하는 정규화 부분을 `normalize-scenario-input.ts`로 추출했고, 전사 기본과 업무 단위 기본의 계산 키가 각각 `run-963ec1fc0fe0b51f`, `run-6e7d3adef896d0c2`인 고정값 테스트 2개가 통과했다. 화면 입력의 해시와 2A 계산 입력 해시는 포함 범위가 달라 별도 함수로 유지한다.
+- 품질 명령(5-1 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 단위·통합 테스트 2,527개와 공개 E2E 186개가 통과했고, 전체 문장 커버리지는 96.42%, 분기 커버리지는 90.01%다. 새 DB 마이그레이션은 5-2에서 추가한다. Clerk 설정이 없어 단계 4의 플랫폼 E2E와 배포 확인은 계속 대기한다.
