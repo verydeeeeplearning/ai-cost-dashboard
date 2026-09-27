@@ -1,8 +1,9 @@
 # Implementation Plan: 2차 개발 2B 플랫폼(DB, 로그인과 권한, 프로젝트·시나리오 관리, 승인 예산)
 
-**Status**: In Progress (2026-09-27 계획 승인, 단계 1 진행)
+**Status**: In Progress (2026-09-27 계획 승인, 단계 1 main 반영, 단계 1 잔여 확인 대기)
 **Started**: 2026-09-27
 **Last Updated**: 2026-09-27
+**인수인계**: 다음 담당자는 [인수인계 문서](../HANDOVER.md)를 먼저 읽는다(2026-09-27 작성).
 
 **CRITICAL INSTRUCTIONS**: 각 단계를 마친 뒤 다음 순서를 지킨다.
 1. 완료한 작업의 체크박스를 표시한다.
@@ -166,8 +167,8 @@
 |------|------|--------------------|
 | 계획 승인(완료) | 2026-09-27에 결정 D1~D12를 확정하고, 서비스가 비상업적 내부 용도임을 알렸다 | 계획 문서의 결정 표를 갱신했다 |
 | 단계 1-6 전 | Vercel CLI 설치와 로그인. 설치(`npm i -g vercel`)는 사용자 확인 뒤 Claude가 실행할 수 있고, 로그인(`vercel login`)과 저장소 폴더의 프로젝트 연결(`vercel link`) 확인은 사용자가 수행한다 | `vercel whoami`로 계정 이름만 확인한다 |
-| 단계 1-6 | Vercel 대시보드의 Marketplace에서 Neon을 설치한다. 먼저 'Create New Neon Account'를 선택하고, 약관에 동의한 뒤, 요금제 Free, 지역 Singapore(`sin1`), 인증 기능(Auth) 끔을 선택한다. 다음으로 Storage 화면의 'Connect Project'에서 프로젝트 `ai-cost-dashboard`를 연결하고, 환경은 Production과 Preview만 선택한다(Development 제외). 마지막으로 Advanced Options의 Deployments Configuration에서 Preview를 켜고 'Resource must be active before deployment'를 켠다. Postgres 주 버전을 선택할 수 있으면, 18을 선택한다 | `vercel env ls`로 변수 이름과 환경만 확인한다(Task 1.35) |
-| 단계 1-6 | Vercel 환경 변수 `PLATFORM_REQUIRED=database`를 Production과 Preview에 추가한다 | 다음 배포의 빌드 로그 |
+| 단계 1-6 | Vercel 대시보드의 Marketplace에서 Neon을 설치한다. 먼저 'Create New Neon Account'를 선택하고, 약관에 동의한 뒤, 요금제 Free, 지역 Singapore(`sin1`), 인증 기능(Auth) 끔을 선택한다. 다음으로 Storage 화면의 'Connect Project'에서 프로젝트 `ai-cost-dashboard`를 연결하고, 환경은 Production과 Preview만 선택한다(Development 제외). 마지막으로 Advanced Options의 Deployments Configuration에서 Preview를 켜고 'Resource must be active before deployment'를 켠다. Postgres 주 버전을 선택할 수 있으면, 18을 선택한다. 설치 화면의 기본값은 지역 Washington, D.C.(`iad1`)와 인증 기능 켬이므로, 두 값을 반드시 변경해야 한다(2026-09-27 기록). 또는 운영 문서의 'Neon 연동' 절의 CLI 명령으로 설치한다 | `vercel env ls`로 변수 이름과 환경만 확인한다(Task 1.35) |
+| 단계 1-6 | Vercel 환경 변수 `PLATFORM_REQUIRED=database`를 Production과 Preview에 추가한다(2026-09-27 사용자 허락을 받아 Claude가 CLI로 추가) | 다음 배포의 빌드 로그 |
 | 단계 4-0 | Vercel 대시보드의 Marketplace에서 Clerk를 설치한다. 'Create New Clerk Account'와 요금제 Hobby를 선택하고, 환경은 Development와 Preview를 연결한다. 설치 화면이 Production 연결을 요구하면, 연결한 뒤 결정 D10의 행에 따라 Production 값을 바꾼다(조사 확인 항목 C15). 다음으로 'Open in Clerk'로 Clerk 대시보드를 열어, 로그인 방식은 이메일 인증 코드만 켜고(비밀번호와 소셜 로그인 끔), Organizations 기능은 끈다. 또한 `NEXT_PUBLIC_CLERK_TELEMETRY_DISABLED=1`을 3개 환경에 추가한다 | `vercel env ls` |
 | 단계 4-0 | `vercel env pull .env.platform.local`로 개발 환경 변수를 받는다. Next.js는 `.env.local`을 모든 빌드에 사용하므로, 플랫폼 값은 `.env.platform.local`에만 보관한다. 파일은 커밋하지 않는다 | 키 접두사(`pk_test_`, `sk_test_`)와 `DATABASE_URL`의 부재만 확인한다(Task 4.2) |
 | 단계 4-0 | Clerk 개발 인스턴스의 Users 화면에서 E2E 고정 사용자 5명(`+clerk_test`가 포함된 이메일)을 만들고, 이메일을 `.env.platform.local`의 `E2E_CLERK_USER_ADMIN`, `E2E_CLERK_USER_EDITOR`, `E2E_CLERK_USER_APPROVER`, `E2E_CLERK_USER_VIEWER`, `E2E_CLERK_USER_OTHER`에 기록한다. `vercel env pull`은 파일을 다시 만들므로, 이메일은 환경 변수를 받은 뒤 기록한다 | 플랫폼 E2E 설정 파일이 변수 이름으로 확인한다 |
@@ -2479,7 +2480,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 ### Phase 1: DB 기반과 배포 구성
 
 **Goal**: 환경 설정 해석, DB 연결 모듈, 마이그레이션 도구와 적용 절차, PGlite 통합 테스트 도구, 상태 확인 API, 계층 규칙, 빌드 구성(`sin1`, `db:deploy`)을 구성하고, 프로덕션 배포에서 DB 연결과 함수 지역을 확인한다.
-**Status**: In Progress
+**Status**: In Progress (2026-09-27 main 반영과 운영 확인 완료, Task 1.35 잔여 확인과 CI 첫 실행 대기)
 **예상 시간**: 10~14시간
 **선행 조건**: 계획 승인, 결정 D12(CI) 확정. Neon 설치는 1-6 전에 사용자가 수행한다.
 
@@ -2611,26 +2612,26 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 
 #### 1-6 Neon 설치와 프로덕션 확인
 
-- [ ] Task 1.34(사용자): Neon 설치와 Vercel CLI 설치, 로그인('사용자가 직접 수행하는 작업' 표)
-- [ ] Task 1.35: `vercel env ls`로 변수 이름만 확인한다. `DATABASE_URL`, `DATABASE_URL_UNPOOLED`가 Production과 Preview에만 있고, Development에 없어야 한다(조사 확인 항목 N2). 값은 출력하지 않는다. 또한 설치 화면의 요금제 문구(N1), 미리보기 브랜치의 복사 방식(N8), 미리보기 배포의 Vercel 배포 보호 상태(S12)를 Notes에 기록하고, 배포 보호가 꺼져 있으면, 사용자에게 적용 여부를 묻는다
-- [ ] Task 1.36(사용자): Vercel 환경 변수 `PLATFORM_REQUIRED=database`를 Production과 Preview에 추가한다
-- [ ] Task 1.37: 사용자 확인을 받아 단계 1을 main에 반영하고, `phase2b-1` 태그를 추가한다. 빌드 로그에서 마이그레이션 적용, Postgres 주 버전(18 목표, 조사 확인 항목 N4), 연결 풀 호스트의 `-pooler` 포함(조사 확인 항목 N5)을 확인한다
-- [ ] Task 1.38: 프로덕션에서 `/api/health`가 `database: ok`를 반환하고, 응답 머리글 `x-vercel-id`의 함수 지역이 `sin1`인지 확인한다. 조회 화면 6개가 이전과 같은 정적 응답인지 확인한다
+- [x] Task 1.34(사용자): Neon 설치와 Vercel CLI 설치, 로그인('사용자가 직접 수행하는 작업' 표). 2026-09-27에 완료했다(첫 설치의 지역과 인증 기능 문제로 DB를 다시 생성, 단계 1 기록 참고)
+- [ ] Task 1.35: `vercel env ls`로 변수 이름만 확인한다. `DATABASE_URL`, `DATABASE_URL_UNPOOLED`가 Production과 Preview에만 있고, Development에 없어야 한다(조사 확인 항목 N2). 값은 출력하지 않는다. 또한 설치 화면의 요금제 문구(N1), 미리보기 브랜치의 복사 방식(N8), 미리보기 배포의 Vercel 배포 보호 상태(S12)를 Notes에 기록하고, 배포 보호가 꺼져 있으면, 사용자에게 적용 여부를 묻는다. 2026-09-27에 N1, N2, N4, N5, N11과 S12의 상태를 기록했다. 반면 N8과 코드 검토 확인 9(미리보기 DB 설정)는 사용자의 화면 확인을 기다리고, S12의 적용 여부는 사용자 결정을 기다린다
+- [x] Task 1.36(사용자): Vercel 환경 변수 `PLATFORM_REQUIRED=database`를 Production과 Preview에 추가한다. 2026-09-27에 사용자 허락을 받아 Claude가 CLI로 추가했다
+- [x] Task 1.37: 사용자 확인을 받아 단계 1을 main에 반영하고, `phase2b-1` 태그를 추가한다. 빌드 로그에서 마이그레이션 적용, Postgres 주 버전(18 목표, 조사 확인 항목 N4), 연결 풀 호스트의 `-pooler` 포함(조사 확인 항목 N5)을 확인한다. 2026-09-27에 완료했다(c59c7c5, 태그 `phase2b-1`, N4는 18, N5는 `-pooler` 포함)
+- [x] Task 1.38: 프로덕션에서 `/api/health`가 `database: ok`를 반환하고, 응답 머리글 `x-vercel-id`의 함수 지역이 `sin1`인지 확인한다. 조회 화면 6개가 이전과 같은 정적 응답인지 확인한다. 2026-09-27에 완료했다
 
 #### 1-7 CI 구성과 2A 넘김 항목(화면 rev8 C3)
 
 결정 D12를 승인한 경우에만 수행하고, 승인하지 않으면, 화면 rev8 C3를 Notes에 '원격 실행 환경 없음'으로 기록한다.
 
-- [ ] Task 1.39: `.github/workflows/ci.yml`(main 반영과 수동 실행 시: `pnpm install --frozen-lockfile`, 타입 검사, 린트, 형식 검사, 계층 규칙, 단위·통합 테스트와 커버리지, 빌드, 공개 E2E의 `chromium`과 `chromium-scrollbar` 프로젝트). 비밀 값을 사용하지 않는다. 파일은 커밋 38470cd에서 작성했고, 첫 실행의 통과를 main 반영 뒤 확인하면, 완료로 표시한다
-- [ ] Task 1.40: Linux 실행 환경에서 스크롤 막대 E2E를 실행하고, 조건 표 영역의 여유(Windows 글꼴 측정값 기준)를 확인한다(화면 rev8 C3). 실패하면, 원인(글꼴 폭 차이)을 측정해 기준을 조정하고, 조정 근거를 Notes에 기록한다
+- [ ] Task 1.39: `.github/workflows/ci.yml`(main 반영과 수동 실행 시: `pnpm install --frozen-lockfile`, 타입 검사, 린트, 형식 검사, 계층 규칙, 단위·통합 테스트와 커버리지, 빌드, 공개 E2E의 `chromium`과 `chromium-scrollbar` 프로젝트). 비밀 값을 사용하지 않는다. 파일은 커밋 38470cd에서 작성했고, 첫 실행의 통과를 main 반영 뒤 확인하면, 완료로 표시한다. 첫 실행(run 36324775879)은 GitHub 계정의 결제 문제로 작업이 시작되지 않았다(사용자 조치 대기)
+- [ ] Task 1.40: Linux 실행 환경에서 스크롤 막대 E2E를 실행하고, 조건 표 영역의 여유(Windows 글꼴 측정값 기준)를 확인한다(화면 rev8 C3). 실패하면, 원인(글꼴 폭 차이)을 측정해 기준을 조정하고, 조정 근거를 Notes에 기록한다. CI 실행 차단으로 대기한다
 
 #### Quality Gate
 
 - [ ] 공통 품질 기준을 모두 충족했다(단계 1은 `test:e2e:platform`과 캡처 검토를 제외한다)
 - [ ] 품질 명령에 `db:check`를 추가했다. 또한 결정 D12를 도입으로 확정했으면, CI가 같은 명령을 실행하고, 통과한다
 - [x] Clean Architecture: DB 패키지는 `src/infrastructure/db/`에서만 가져온다
-- [ ] 마이그레이션 0000을 PGlite와 프로덕션 DB에 적용하고, 결과를 기록했다
-- [ ] 프로덕션 상태 확인과 함수 지역(`sin1`)을 확인했다
+- [x] 마이그레이션 0000을 PGlite와 프로덕션 DB에 적용하고, 결과를 기록했다
+- [x] 프로덕션 상태 확인과 함수 지역(`sin1`)을 확인했다
 
 **완료 조건**: 프로덕션의 `/api/health`가 `database: ok`이고, 공개 화면이 2A와 같으며, `pnpm test:coverage`가 PGlite 통합 테스트를 포함해 통과한다.
 
@@ -3681,7 +3682,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 
 | 단계 | 상태 | 진행률 | 시작일 | 완료일 | 태그 |
 |:---:|------|:---:|------|------|------|
-| 1 | In Progress | 75% | 2026-09-27 | | |
+| 1 | In Progress | 75% | 2026-09-27 | | `phase2b-1`(main 반영) |
 | 2 | Pending | 0% | | | |
 | 3 | Pending | 0% | | | |
 | 4 | Pending | 0% | | | |
@@ -3689,7 +3690,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
-Overall: 11%(2026-09-27, 단계 1의 하위 단계 8개 중 6개 완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
+Overall: 11%(2026-09-27, 단계 1의 하위 단계 8개 중 6개 완료. 1-6은 Task 1.35의 잔여 확인, 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
 
 ## Notes & Learnings
 
@@ -3727,3 +3728,9 @@ Overall: 11%(2026-09-27, 단계 1의 하위 단계 8개 중 6개 완료). 진행
 - RED 기록(재검토): 먼저 설정 해석의 누락 보고 테스트 2개가 실패했고, 수정 뒤 `platform-config` 테스트 35개가 통과했다. 다음으로 오류 분류 4개, 공통 처리 함수 3개, 연결 풀 1개, 배포 절차 6개, 적용 기록 대조 1개의 테스트 15개가 파일 5개에서 실패했다. 마지막으로 구현 뒤 Infrastructure, Application 플랫폼, 통합 테스트의 파일 22개에서 테스트 323개가 통과했다.
 - 코드 검토 확인 항목의 처리: 먼저 오류 분류는 DB에서 발생한 오류(`DrizzleQueryError`, 새 `DatabaseOperationError`, severity와 SQLSTATE 코드를 가진 드라이버 오류)만 DB 오류로 분류하고(확인 2), 처리하지 않은 예외는 로그에 오류 클래스 이름(`errorName`)을 기록한다(확인 8). 다음으로 공통 처리 함수는 정적 경로의 `params: undefined`를 빈 객체로 처리하고(확인 3), 배포 절차는 마이그레이션 전에 잠금 대기 제한 시간 5초를 설정하며(확인 6), 적용 뒤 적용 기록을 파일의 해시, 시각과 대조한다(확인 4). 또한 PGlite 소켓 서버에 연결 2개로 확장 질의를 번갈아 300회 실행하는 확인을 3회 반복했고, 결과 불일치와 오류는 0건이었다(확인 5). 반면 익명 상태 확인 요청의 compute 사용량(확인 1)은 운영 문서의 주 1회 점검과 위협 S8로 관리하고, Neon 연결 프록시의 오류 코드(확인 7)와 빌드 단계의 DB 비밀 값 노출 범위(확인 9: 외부 fork의 미리보기 빌드 보호, 미리보기와 프로덕션의 DB 호스트 분리)는 Task 1.35~1.38에서 확인해 기록한다.
 - 증거 검토 확인 항목의 처리: 먼저 Task 1.11, 1.19의 구현 시점(확인 1), Task 1.26의 표 위치(확인 2), U1 테스트 파일(확인 6), 커버리지 폴더 범위(확인 7), 의존성 추가 사유(확인 8)는 단계 1 기록에 반영했다. 다음으로 Test 1.1의 '바꾼 주소를 오류에 포함하지 않는다'(확인 3)는 유효한 `DATABASE_URL`과 잘못된 다른 DB 변수를 함께 지정한 테스트를 추가해 확인했다. 또한 Dependencies 항목(확인 4)은 완료로 표시했고, Task 1.39(확인 5)는 첫 실행 확인 전까지 미완료 상태를 유지하는 사유를 항목에 기록했다. 마지막으로 운영 문서는 Postgres 주 버전을 적용 전에 출력하는 실제 순서로 고쳤다(확인 9).
+- Neon 설치(Task 1.34): 먼저 사용자가 대시보드에서 설치한 첫 DB(`neon-erin-pillow`)는 설치 화면의 기본값인 지역 Washington, D.C.(`iad1`)와 Neon Auth 켬으로 생성되었다. 다음으로 Neon은 생성 뒤 지역을 변경할 수 없으므로, 사용자가 첫 DB를 삭제했고, CLI 명령(`vercel integration add neon -m region=sin1 -m auth=false --plan free_v3 -e production -e preview --no-env-pull`)을 직접 실행해 `neon-erin-house`를 만들었다. 또한 CLI는 Neon의 AI 에이전트용 스킬 2개를 저장소에 설치했고(`.agents/skills/`, `skills-lock.json`, `.claude/skills/`의 연결 폴더), 사용자 결정에 따라 삭제했다. 마지막으로 Vercel CLI 60.1.3의 설치와 로그인(사용자의 기기 코드 승인)을 완료했다.
+- 설정 확인(Task 1.35): 먼저 `neon-erin-house`의 변수 16개(Config 형식)와 `PLATFORM_REQUIRED`는 Production과 Preview에만 있고, Development에는 없다(N2). 다음으로 `vercel env run -e production`으로 실행한 확인 명령이 값 대신 사실만 출력했다. `DATABASE_URL`은 연결 풀 호스트(`-pooler` 포함), `DATABASE_URL_UNPOOLED`는 같은 엔드포인트의 직접 연결 호스트이고, 두 주소의 지역은 `ap-southeast-1`, `sslmode`는 `require`다(N5). 따라서 `vercel env run -e production`으로 Config 형식 변수를 읽을 수 있다(N11). 또한 요금제 화면은 'Free: Neon's generous free tier, no credit card required'와 저장 용량 0.5GB, 최대 프로젝트 100개, 크기 최대 2 CU(8GB RAM), 계산 시간 월 100 CU-hour를 표시했고, 한도를 초과할 때의 처리 방식은 표시하지 않았다(N1).
+- 설정 확인(Task 1.35의 잔여 항목): 먼저 대시보드와 CLI 모두 Postgres 주 버전의 선택 항목이 없었고, 운영 DB의 주 버전은 18이다(N4). 다음으로 프로젝트의 Vercel 배포 보호는 꺼져 있고(`ssoProtection: null`), Git fork 보호는 켜져 있다(S12, 코드 검토 확인 9의 일부). 반면 Deployments Configuration(미리보기 브랜치, 'Resource must be active before deployment')과 미리보기 브랜치의 복사 방식(N8)은 사용자의 화면 확인을 기다리고, 배포 보호의 적용 여부는 사용자에게 물어야 한다.
+- main 반영과 운영 확인(Task 1.37, 1.38): 먼저 2026-09-27 23:07에 c59c7c5를 main에 fast-forward로 반영했고, 운영 배포와 상태 확인을 마친 뒤 태그 `phase2b-1`을 추가했다. 다음으로 빌드 로그는 `[db:deploy] 마이그레이션을 적용한다(environment=production, host=[REDACTED])`, Postgres 주 버전 18, '새로 적용한 마이그레이션: 0000_foundation'을 출력했다. Vercel은 환경 변수 값과 같은 문자열을 `[REDACTED]`로 표시하므로, 호스트 이름은 로그에서 확인할 수 없다. 또한 운영 주소의 `/api/health`는 `status: ok`, `database: ok`, `auth: not_configured`, `region: sin1`, `commit: c59c7c5`와 머리글 `x-vercel-id: icn1::sin1::...`, `Cache-Control: no-store`를 반환했다. 마지막으로 조회 화면 6개는 모두 200, `X-Nextjs-Prerender: 1`, `X-Vercel-Cache: PRERENDER`를 반환했고, 상태 확인의 응답 시간은 첫 요청 0.81초, 이후 요청 0.12초 안팎이다.
+- CI 첫 실행(Task 1.39): main 반영으로 시작된 첫 실행(run 36324775879)은 2초 만에 실패했다. GitHub는 작업을 시작하지 않았고, 'recent account payments have failed or your spending limit needs to be increased' 메시지를 표시했다. 따라서 코드와 워크플로의 문제가 아니고, 사용자가 GitHub의 Billing & plans에서 결제 상태나 지출 한도를 확인해야 한다. 결제 문제를 해결한 뒤 실행을 다시 시작하면, Task 1.39와 1.40을 확인할 수 있다.
+- 인수인계(2026-09-27): 사용자가 남은 작업을 다른 에이전트가 이어받는다고 알렸다. 따라서 `docs/HANDOVER.md`(현재 상태, 남은 작업, 작업 규칙, 환경 정보, 주의 사항), 저장소 루트의 `AGENTS.md`(작업 규칙 요약), `CLAUDE.md`(`AGENTS.md` 가져오기)를 추가했다. 또한 계획 문서는 지금부터 저장소의 파일을 직접 수정하고, 세션 임시 폴더의 조각 파일 방식은 사용하지 않는다.

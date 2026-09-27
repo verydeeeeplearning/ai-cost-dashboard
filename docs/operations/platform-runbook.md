@@ -41,7 +41,7 @@
 `vercel.json`의 빌드 명령은 `pnpm db:deploy && pnpm build`이고, 함수 지역은 `sin1`이다. 따라서 배포 절차가 실패하면, `next build`는 실행되지 않고, 이전 배포가 계속 서비스된다. 배포 절차는 3단계로 실행한다.
 
 1. 먼저 플랫폼 설정을 해석하고, `PLATFORM_REQUIRED`에 지정한 구성 요소의 변수를 확인한다. DB 설정이 없고, database가 필수 구성 요소가 아니면, 마이그레이션을 건너뛴다.
-2. 다음으로 실행 환경(`VERCEL_ENV`)과 대상 호스트 이름을 출력하고, 직접 연결 주소(`DATABASE_URL_UNPOOLED`)로 접속해 Postgres 주 버전을 출력한다. 출력은 사용자 이름과 비밀번호를 포함하지 않는다.
+2. 다음으로 실행 환경(`VERCEL_ENV`)과 대상 호스트 이름을 출력하고, 직접 연결 주소(`DATABASE_URL_UNPOOLED`)로 접속해 Postgres 주 버전을 출력한다. 출력은 사용자 이름과 비밀번호를 포함하지 않는다. 또한 Vercel 빌드 로그는 환경 변수 값과 같은 문자열을 `[REDACTED]`로 표시하므로, 호스트 이름은 로그에서 확인할 수 없다.
 3. 마지막으로 잠금 대기 제한 시간(5초)을 지정한 뒤 마이그레이션을 적용하고, 새로 적용한 마이그레이션 파일을 출력한다. 이어서 적용 기록을 마이그레이션 파일과 대조하고, 차이가 있으면, 배포를 중단한다. 번들 기준정보 적재는 2B 단계 2에서 추가한다.
 
 배포 절차가 실패하면, 오류 클래스 이름, 오류 코드, 제약 이름, 테이블 이름만 출력한다. 예를 들어 연결 실패는 `code=ECONNREFUSED`, 중복 객체는 `code=42P07`, 잠금 대기 시간 초과는 `code=55P03`으로 출력한다. 오류 메시지는 연결 주소, 사용자 이름, SQL을 포함할 수 있으므로, 출력하지 않는다.
@@ -49,6 +49,37 @@
 ## 배포 확인
 
 배포 뒤에는 `/api/health`의 `database`, `region`, `commit`을 확인한다. 예를 들어 단계의 작업 브랜치를 main에 병합한 뒤, `commit`은 병합 커밋의 앞 7자와 같아야 하고, `database`는 `ok`여야 한다. 또한 연결 풀의 유휴 연결이 끊기면, 서버 로그에는 `{"event":"db_pool_error","dbCode":"57P01"}`처럼 DB 오류 코드만 기록되고, 다음 요청은 새 연결을 사용한다.
+
+배포 확인 명령은 4개이고, 모두 읽기 전용이다. 먼저 `vercel ls`로 새 배포의 주소를 확인하고, `vercel inspect`로 배포 완료를 기다린 뒤 빌드 로그를 확인한다. 다음으로 운영 주소의 `/api/health`를 호출한다.
+
+```bash
+vercel ls ai-cost-dashboard
+vercel inspect <배포 주소> --wait --timeout 5m
+vercel inspect <배포 주소> --logs
+curl -s -D - https://ai-cost-dashboard-six.vercel.app/api/health
+```
+
+`x-vercel-id` 머리글은 `icn1::sin1::...`처럼 요청을 받은 지역과 함수 지역을 순서대로 표시한다. 또한 조회 화면 6개는 `X-Nextjs-Prerender: 1`과 `X-Vercel-Cache: PRERENDER`를 반환해야 한다. 운영 주소는 https://ai-cost-dashboard-six.vercel.app 과 https://ai-cost-dashboard-verydeeeeplearnings-projects.vercel.app 이고, https://ai-cost-dashboard.vercel.app 은 다른 회사의 제품이다.
+
+## Neon 연동
+
+운영 DB는 Vercel Marketplace의 Neon 리소스 `neon-erin-house`(지역 `sin1`, Free 요금제, Neon Auth 끔, Postgres 18)이고, Production과 Preview 환경에 연결되어 있다. 리소스를 다시 만들어야 하면, 대시보드 대신 CLI 명령을 사용한다. 대시보드 설치 화면의 기본값은 지역 Washington, D.C.(`iad1`)와 Neon Auth 켬이고, Neon은 생성 뒤 지역을 변경할 수 없기 때문이다.
+
+```bash
+vercel integration add neon -m region=sin1 -m auth=false --plan free_v3 -e production -e preview --no-env-pull
+```
+
+명령의 인자는 지역, 인증 기능, 요금제, 연결 환경을 지정하고, `--no-env-pull`은 로컬에 연결 정보 파일을 만들지 않는다. 반면 미리보기 브랜치(Deployments Configuration의 Preview)와 'Resource must be active before deployment'는 CLI 옵션이 없으므로, Vercel Storage에서 리소스의 Projects 화면으로 설정한다. 또한 명령은 공급업체의 AI 에이전트용 스킬을 `.agents/skills/`, `skills-lock.json`, `.claude/skills/`에 설치하므로, 설치 뒤 `git status`로 확인하고, 사용자 결정에 따라 처리한다. 마지막으로 계정 생성과 약관 동의가 필요한 첫 설치와 리소스 삭제는 사용자가 직접 수행한다.
+
+## 운영 환경 변수 확인
+
+환경 변수는 `vercel env ls`로 이름, 형식, 환경만 확인하고, 값 열의 문자열은 인용하지 않는다. 연결 주소의 형식은 `vercel env run`으로 확인 명령을 실행하고, 값 대신 사실만 출력한다. 예를 들어 연결 풀 호스트 여부와 지역 이름은 명령 1개로 확인할 수 있다.
+
+```bash
+vercel env run -e production -- node -e "for (const name of ['DATABASE_URL', 'DATABASE_URL_UNPOOLED']) { const h = new URL(process.env[name]).hostname; const region = (h.match(/([a-z]{2}-[a-z]+-[0-9])[.]aws[.]/) || [0, 'unknown'])[1]; console.log(name, 'pooler=' + h.includes('-pooler'), 'region=' + region) }"
+```
+
+`DATABASE_URL`은 `pooler=true`, `DATABASE_URL_UNPOOLED`는 `pooler=false`이고, 두 주소의 지역은 `ap-southeast-1`이어야 한다. 반면 운영 변수로 배포 절차를 로컬에서 실행하면(예를 들어 `vercel env run -e production -- pnpm db:deploy`), 운영 DB에 마이그레이션이 적용될 수 있다. 따라서 운영 마이그레이션은 main 배포의 빌드 명령으로만 실행해야 한다.
 
 ## 상태 확인 API의 사용량
 

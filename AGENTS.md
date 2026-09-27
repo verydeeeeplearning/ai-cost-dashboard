@@ -1,0 +1,42 @@
+# AI Cost Dashboard 에이전트 작업 규칙
+
+AI Cost Dashboard는 AI 도입 비용을 계산하고, 비교하는 Next.js 16 웹 서비스다. 현재 작업은 2차 개발 2B(플랫폼: Neon Postgres, Clerk 로그인, 조직과 권한, 프로젝트와 시나리오 저장, 승인 예산)이고, 7단계 중 단계 1을 main에 반영했다. 따라서 작업을 시작하기 전에 [인수인계 문서](docs/HANDOVER.md)와 [2B 계획](docs/plans/PLAN_phase2b-platform.md)을 읽어야 한다.
+
+## 작업 방식
+
+- 계획 문서가 원본이다. 하위 단계마다 RED(실패하는 테스트 작성과 실패 확인), GREEN(최소 구현), REFACTOR를 순서대로 수행하고, 계획 문서의 체크박스와 Notes & Learnings를 갱신한다.
+- 하위 단계를 마칠 때마다 작업 브랜치 `feat/phase2b-platform`에 커밋한다. 커밋 메시지 형식은 `<유형>: <한국어 설명>(2B-<단계>단계 <하위 단계>)`다.
+- 단계를 마치면, 공통 품질 기준과 단계별 Quality Gate를 확인하고, 사용자 확인을 받아 main에 반영한다. 운영 배포를 확인한 뒤에는 `phase2b-<단계>` 태그를 추가한다.
+
+## 품질 명령
+
+```bash
+pnpm typecheck
+pnpm lint
+pnpm format:check
+pnpm lint:arch
+pnpm db:check
+pnpm test:coverage
+pnpm test:e2e
+pnpm build
+pnpm audit --prod
+```
+
+모든 명령이 통과해야 작업 완료로 판단한다. 또한 단계 4부터는 계획의 `test:e2e:platform`과 `check:static`도 실행해야 한다.
+
+## 설계 규칙
+
+- 의존 방향은 바깥 계층에서 안쪽 계층(도메인)으로만 향한다. 도메인(`src/domain`)은 외부 패키지를 가져오지 않고, 애플리케이션(`src/application`)은 포트에만 의존하며, 어댑터와 구성 루트는 `src/infrastructure`에 있다.
+- DB 패키지(`drizzle-orm`, `pg`, PGlite, `@vercel/functions`)는 `src/infrastructure/db/`에서만 가져오고, `pnpm lint:arch`가 계층 규칙을 검사한다.
+- 서버 전용 모듈은 `server-only`를 가져오고, 서버 구성 루트는 `src/infrastructure/config/server-container.ts`다.
+
+## 금지 작업과 사용자 확인
+
+- 비밀 값(`.env*.local`, DB 연결 주소, Clerk 키, `VERCEL_OIDC_TOKEN`)을 출력하거나 커밋하지 않는다.
+- main push, 태그 push, 작업 브랜치 push, Vercel 환경 변수와 연동 설정의 변경은 사용자의 명시적인 동의를 받은 뒤 실행한다. main push는 운영 배포와 운영 DB 마이그레이션을 실행하고, 작업 브랜치 push는 미리보기 배포를 실행한다.
+- 공급업체 계정 생성, 약관 동의, 결제, DB 삭제 같은 영구 삭제는 사용자가 직접 수행한다.
+- 저장소는 비공개로 유지하고, InferenceX 앱 코드(GPL-3.0)를 복사하지 않는다.
+
+## 한국어 문체
+
+문서, 주석, 커밋 메시지, 테스트 이름은 사용자의 한국어 문체 규칙(`C:\Users\aquap\.claude\CLAUDE.md`)을 따른다. 인수인계 문서의 4.5절이 핵심 규칙 8가지를 요약한다.
