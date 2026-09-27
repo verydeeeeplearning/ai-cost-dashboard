@@ -2681,22 +2681,22 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 2-3 DB 기준정보 저장소와 계산 동일성
 
 **RED**
-- [ ] Test 2.9: `test/integration/db/db-reference-data-repository.test.ts`
+- [x] Test 2.9: `test/integration/db/db-reference-data-repository.test.ts`
   - 'DB 저장소의 getRelease 결과는 JSON 저장소의 결과와 깊은 비교로 같다'
   - 'listReleases와 getDefaultReleaseId가 JSON 저장소와 같다'
   - '없는 릴리스는 RELEASE_NOT_FOUND 오류다'
   - '같은 내용 해시의 두 번째 조회는 원문을 다시 변환하지 않는다'
-- [ ] Test 2.10: `test/integration/db/calculation-parity.test.ts`
+- [x] Test 2.10: `test/integration/db/calculation-parity.test.ts`
   - '기본 시나리오 2개와 합성 시나리오 5개를 JSON 저장소와 DB 저장소로 계산하면, 계산 키, JSON 내보내기 문서, 결과 해시가 같다'
-- [ ] Test 2.11: `test/integration/db/db-model-catalog-repository.test.ts`
+- [x] Test 2.11: `test/integration/db/db-model-catalog-repository.test.ts`
   - 'DB 모델 목록은 JSON 모델 목록과 깊은 비교로 같다'
 
 **GREEN**
-- [ ] Task 2.12: `src/infrastructure/db/repositories/db-reference-data-repository.ts`, `db-model-catalog-repository.ts`(내용 해시별 메모리 보관)
-- [ ] Task 2.13: `test/support/scenarios.ts`에 합성 시나리오 5개(원화 표시와 기간별 예산, 미산정 포함, 좌석형 선택, GPU 공유 비용 배분, 실험 설정 포함)를 추가한다
+- [x] Task 2.12: `src/infrastructure/db/repositories/db-reference-data-repository.ts`, `db-model-catalog-repository.ts`(내용 해시별 메모리 보관)
+- [x] Task 2.13: `test/support/scenarios.ts`에 합성 시나리오 5개(원화 표시와 기간별 예산, 미산정 포함, 좌석형 선택, GPU 공유 비용 배분, 실험 설정 포함)를 추가한다
 
 **REFACTOR**
-- [ ] Task 2.14: 서버 구성 루트에서 기준정보 저장소를 선택하는 부분을 함수 하나로 정리한다
+- [x] Task 2.14: 서버 구성 루트에서 기준정보 저장소를 선택하는 부분을 함수 하나로 정리한다
 
 #### 2-4 기준정보 조회 API
 
@@ -3683,14 +3683,14 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 | 단계 | 상태 | 진행률 | 시작일 | 완료일 | 태그 |
 |:---:|------|:---:|------|------|------|
 | 1 | In Progress | 88% | 2026-09-27 | | `phase2b-1`(main 반영) |
-| 2 | In Progress | 40% | 2026-09-28 | | |
+| 2 | In Progress | 60% | 2026-09-28 | | |
 | 3 | Pending | 0% | | | |
 | 4 | Pending | 0% | | | |
 | 5 | Pending | 0% | | | |
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
-Overall: 16%(2026-09-28, 단계 1의 하위 단계 8개 중 7개와 단계 2의 하위 단계 5개 중 2개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
+Overall: 18%(2026-09-28, 단계 1의 하위 단계 8개 중 7개와 단계 2의 하위 단계 5개 중 3개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
 
 ## Notes & Learnings
 
@@ -3754,3 +3754,7 @@ Overall: 16%(2026-09-28, 단계 1의 하위 단계 8개 중 7개와 단계 2의 
 - 고정 해시(2-2): `2026-06-workbook` 릴리스의 내용 해시는 `160fe2268ada95add0d961b9fcf052e9c2567d617e1a8b9ccc684dc7fcea32cc`이고, 모델 목록의 내용 해시는 `1e89851ec44e7c4095982aa7f68718e4b2589590245f7d97c9575d5214ab750d`다. 같은 릴리스 ID의 원문을 수정하지 않는 규칙은 운영 문서와 고정 해시 테스트의 주석에 기록했다.
 - REFACTOR 기록(2-2): 2A의 `canonicalJson`을 공통 Application 매퍼로 옮기고, 기존 공개 경로를 다시 내보내 2A 호출 코드를 유지했다. 비교 함수까지 함께 옮기지 않은 첫 수정은 기존 시나리오 테스트 10개를 실패시켰고, 비교 함수를 공통 모듈로 옮긴 뒤 기존 테스트와 새 테스트 29개가 통과했다. U6는 새 릴리스를 추가할 때만 `reference_release.loaded` 동작을 반환한다. 배포 로그 연결은 2-5에서, `audit_events` 테이블에 기록하는 어댑터는 단계 3에서 추가한다.
 - 품질 명령(2-2, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. PGlite 적재 통합 테스트 5개와 U6 단위 테스트 6개가 통과하고, 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 98.55%, 분기 커버리지는 91.86%이며, DB 어댑터 폴더의 문장 커버리지는 92.40%다. 공개 조회 화면 6개는 정적 경로로 유지된다.
+- RED 기록(2-3): DB 기준정보 저장소, DB 모델 목록 저장소, 계산 동일성의 테스트 파일 3개가 저장소 모듈 누락으로 실패했다. 다음으로 서버 구성 루트가 DB 저장소를 선택하는 테스트 1개가 `catalog` 누락으로 실패했다.
+- GREEN 기록(2-3): 기준정보 릴리스와 모델 목록의 DB 저장소가 2A 조회 포트를 구현하고, 내용 해시별로 검증 및 변환한 객체를 보관한다. DB와 JSON 저장소의 릴리스 및 모델 목록은 깊은 비교로 같고, 기본 릴리스 ID와 릴리스 목록도 같다. 또한 기본 시나리오 2개와 변형 시나리오 5개(원화 표시와 기간별 예산, 미산정 단가, 좌석형 선택, GPU 공유 비용 배분, 실험 설정)의 계산 키, JSON 내보내기 문서, 결과 해시가 같았다.
+- REFACTOR 기록(2-3): 서버 구성 루트는 `selectCatalogRepositories` 한 함수로 DB 저장소 2개를 선택한다. DB가 없거나 상태 확인 전용 모의 실행기만 있으면, 저장소를 만들지 않는다. 공개 화면의 브라우저 구성 루트는 계속 번들 JSON 저장소를 사용한다.
+- 품질 명령(2-3, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 관련 통합 테스트 21개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 98.48%, 분기 커버리지는 91.83%이며, DB 어댑터 폴더의 문장 커버리지는 91.63%다. 공개 조회 화면 6개는 정적 경로로 유지된다.

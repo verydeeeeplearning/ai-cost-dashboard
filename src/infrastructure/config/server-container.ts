@@ -7,6 +7,10 @@ import {
 } from '@/infrastructure/config/platform-config'
 import { getDatabase } from '@/infrastructure/db/client'
 import { DrizzleDatabaseHealth, type SqlExecutor } from '@/infrastructure/db/database-health'
+import {
+  selectCatalogRepositories,
+  type CatalogRepositories,
+} from '@/infrastructure/db/repositories/catalog-repositories'
 import type { RouteDependencies } from '@/infrastructure/http/route'
 import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
 
@@ -15,6 +19,7 @@ export interface ServerContainer {
   readonly config: PlatformConfig
   readonly routes: RouteDependencies
   readonly getPlatformHealth: GetPlatformHealth
+  readonly catalog: CatalogRepositories | null
 }
 
 export interface ServerContainerOptions {
@@ -53,9 +58,11 @@ export function createServerContainer(
   }
   const config = parsed.ok ? parsed.config : UNCONFIGURED
   const executor = config.database === null ? null : (options.database ?? connect(config))
+  const catalog = selectCatalogRepositories(executor)
   const ids = new CryptoIdGenerator()
   return Object.freeze({
     config,
+    catalog,
     routes: Object.freeze({
       config,
       requestId: () => ids.next(),
