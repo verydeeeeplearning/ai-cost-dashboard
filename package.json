@@ -9,6 +9,7 @@
   "packageManager": "pnpm@10.29.2",
   "scripts": {
     "dev": "next dev",
+    "dev:platform": "node --env-file=.env.platform.local node_modules/next/dist/bin/next dev",
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
@@ -20,7 +21,9 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
-    "screens": "node scripts/capture-screens.mjs"
+    "screens": "node scripts/capture-screens.mjs",
+    "db:generate": "drizzle-kit generate",
+    "db:check": "drizzle-kit check && tsx scripts/db-drift-check.ts"
   },
   "dependencies": {
     "@vercel/functions": "3.9.9",

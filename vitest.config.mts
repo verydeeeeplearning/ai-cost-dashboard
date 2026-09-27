@@ -1,10 +1,16 @@
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vitest/config'
+import { configDefaults, defineConfig } from 'vitest/config'
 
 const srcDir = fileURLToPath(new URL('./src', import.meta.url))
 // server-only는 Next.js 서버 번들에서만 빈 모듈이고, Vitest에서는 가져오는 즉시 예외를 던진다.
 const serverOnlyStub = fileURLToPath(new URL('./test/support/server-only.ts', import.meta.url))
+// PGlite(WASM Postgres)를 사용하는 통합 테스트 폴더다. 프로젝트 node에서 제외하고, 프로젝트 db에서 실행한다.
+const databaseTests = [
+  'test/integration/db/**/*.test.ts',
+  'test/integration/http/**/*.test.ts',
+  'test/integration/auth/**/*.test.ts',
+]
 
 export default defineConfig({
   plugins: [react()],
@@ -19,6 +25,21 @@ export default defineConfig({
           name: 'node',
           environment: 'node',
           include: ['test/unit/**/*.test.ts', 'test/integration/**/*.test.ts'],
+          exclude: [...configDefaults.exclude, ...databaseTests],
+        },
+      },
+      {
+        // PGlite 인스턴스는 메모리를 많이 사용하고, 시작에 수 초가 필요하므로, 동시 실행 파일 수와 준비 시간을 따로 정한다.
+        extends: true,
+        test: {
+          name: 'db',
+          environment: 'node',
+          include: databaseTests,
+          hookTimeout: 60_000,
+          testTimeout: 30_000,
+          maxWorkers: 2,
+          // 동시 실행 수가 다른 프로젝트는 실행 순서 묶음을 나눠야 한다. 단위 테스트 뒤에 실행한다.
+          sequence: { groupOrder: 1 },
         },
       },
       {
