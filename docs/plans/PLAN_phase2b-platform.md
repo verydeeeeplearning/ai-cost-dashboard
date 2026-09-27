@@ -2662,21 +2662,21 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 2-2 내용 해시와 적재 유스케이스
 
 **RED**
-- [ ] Test 2.4: `test/unit/application/platform/catalog/load-reference-release.test.ts`(U6, 가짜 저장소)
+- [x] Test 2.4: `test/unit/application/platform/catalog/load-reference-release.test.ts`(U6, 가짜 저장소)
   - '없는 릴리스를 추가하고, added를 반환한다'
   - '같은 내용 해시이면, unchanged를 반환하고, 쓰지 않는다'
   - '다른 내용 해시이면, REFERENCE_DATA_CONFLICT로 중단하고, 아무것도 바꾸지 않는다'
   - '2A 스키마 검증에 실패하면, REFERENCE_DATA_INVALID를 반환한다'
   - '기본 릴리스 표시를 지정한 릴리스 1개로 옮긴다'
-- [ ] Test 2.5: `test/unit/infrastructure/reference-data/release-content-hash.test.ts`
+- [x] Test 2.5: `test/unit/infrastructure/reference-data/release-content-hash.test.ts`
   - '번들 릴리스 2026-06-workbook과 모델 목록의 내용 해시는 고정값과 같다'(고정값은 첫 실행 결과를 기록하고, 이후 변경을 차단한다)
 
 **GREEN**
-- [ ] Task 2.6: `src/application/platform/catalog/content-hash.ts`(`canonicalJson`과 `Hasher` 사용), `ReferenceReleaseStore` 포트, `ReferenceReleaseParser` 포트와 인프라 어댑터(`src/infrastructure/parsers/reference-release-parser.ts`, 2A 기준정보 스키마 사용), U6
-- [ ] Task 2.7: `src/infrastructure/db/repositories/reference-release-store.ts`
+- [x] Task 2.6: `src/application/platform/catalog/content-hash.ts`(`canonicalJson`과 `Hasher` 사용), `ReferenceReleaseStore` 포트, `ReferenceReleaseParser` 포트와 인프라 어댑터(`src/infrastructure/parsers/reference-release-parser.ts`, 2A 기준정보 스키마 사용), U6
+- [x] Task 2.7: `src/infrastructure/db/repositories/reference-release-store.ts`
 
 **REFACTOR**
-- [ ] Task 2.8: 번들 JSON 수정 시 새 릴리스 ID를 부여하는 규칙을 운영 문서와 고정값 테스트의 주석에 기록한다
+- [x] Task 2.8: 번들 JSON 수정 시 새 릴리스 ID를 부여하는 규칙을 운영 문서와 고정값 테스트의 주석에 기록한다
 
 #### 2-3 DB 기준정보 저장소와 계산 동일성
 
@@ -3683,14 +3683,14 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 | 단계 | 상태 | 진행률 | 시작일 | 완료일 | 태그 |
 |:---:|------|:---:|------|------|------|
 | 1 | In Progress | 88% | 2026-09-27 | | `phase2b-1`(main 반영) |
-| 2 | In Progress | 20% | 2026-09-28 | | |
+| 2 | In Progress | 40% | 2026-09-28 | | |
 | 3 | Pending | 0% | | | |
 | 4 | Pending | 0% | | | |
 | 5 | Pending | 0% | | | |
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
-Overall: 14%(2026-09-28, 단계 1의 하위 단계 8개 중 7개와 단계 2의 하위 단계 5개 중 1개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
+Overall: 16%(2026-09-28, 단계 1의 하위 단계 8개 중 7개와 단계 2의 하위 단계 5개 중 2개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
 
 ## Notes & Learnings
 
@@ -3749,3 +3749,8 @@ Overall: 14%(2026-09-28, 단계 1의 하위 단계 8개 중 7개와 단계 2의 
 - GREEN 기록(2-1): Drizzle 스키마에서 기준정보 릴리스 13열과 모델 목록 4열을 선언하고, `pnpm db:generate --name=reference_data`로 `0001_reference_data.sql`을 생성했다. 기본 릴리스의 부분 고유 인덱스, scope와 organization_id의 일치 제약, 양쪽 내용 해시의 형식 제약, 모델 목록의 외래키를 스키마에서 생성했다. 마이그레이션 적용 뒤 Test 2.1의 4개, 마이그레이션 순서와 적용 기록 테스트 5개, `pnpm db:check`가 통과했다.
 - REFACTOR 기록(2-1): 열 주석을 데이터 모델 절의 17열과 대조했다. 데이터 모델의 공통 문자열 길이 규칙에 따라 title은 1~200자, price_as_of는 1~64자, loaded_by_source는 1~100자로 정했고, 릴리스 ID, 통화 코드, 검증 상태, 2B의 published 상태도 CHECK 제약으로 확인한다. `organization_id`는 조직 테이블을 만드는 단계 3 전이므로, scope와 값의 유무만 확인하고, 조직 외래키는 추가하지 않았다.
 - 품질 명령(2-1, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 모두 통과했다. 공개 E2E 184개가 통과했고, 빌드의 공개 조회 화면 6개는 정적 경로다. 전체 문장 커버리지는 98.60%, 분기 커버리지는 91.95%다. 단계 2 Quality Gate의 운영 DB 적용과 GitHub CI 확인은 아직 수행하지 않았다.
+- RED 기록(2-2): 먼저 U6와 고정 해시 테스트 파일 2개가 모듈 누락으로 실패했고, DB 적재 통합 테스트 파일 1개가 저장소 어댑터 누락으로 실패했다. 다음으로 해시 함수를 구현한 첫 실행에서는 고정값 기록 전의 기대값 때문에 테스트 1개가 실패했고, 실제 해시를 기록한 뒤 통과했다. 마지막으로 추가한 감사 동작 검사 2개가 실패한 뒤 U6의 결과에 동작을 포함해 통과했다.
+- GREEN 기록(2-2): U6는 2A의 릴리스와 모델 목록 검증을 끝낸 뒤, 원문의 속성 순서를 정규화한 SHA-256 해시를 계산한다. 같은 릴리스 ID의 원문과 모델 목록 해시가 같으면, 원문을 다시 쓰지 않고, 어느 한쪽이라도 다르면, `REFERENCE_DATA_CONFLICT`로 거부한다. DB 어댑터는 릴리스와 모델 목록의 추가, 기본 릴리스 표시 변경을 1개 트랜잭션에 포함한다. 적재 통합 테스트 5개와 U6 단위 테스트 6개가 통과했다.
+- 고정 해시(2-2): `2026-06-workbook` 릴리스의 내용 해시는 `160fe2268ada95add0d961b9fcf052e9c2567d617e1a8b9ccc684dc7fcea32cc`이고, 모델 목록의 내용 해시는 `1e89851ec44e7c4095982aa7f68718e4b2589590245f7d97c9575d5214ab750d`다. 같은 릴리스 ID의 원문을 수정하지 않는 규칙은 운영 문서와 고정 해시 테스트의 주석에 기록했다.
+- REFACTOR 기록(2-2): 2A의 `canonicalJson`을 공통 Application 매퍼로 옮기고, 기존 공개 경로를 다시 내보내 2A 호출 코드를 유지했다. 비교 함수까지 함께 옮기지 않은 첫 수정은 기존 시나리오 테스트 10개를 실패시켰고, 비교 함수를 공통 모듈로 옮긴 뒤 기존 테스트와 새 테스트 29개가 통과했다. U6는 새 릴리스를 추가할 때만 `reference_release.loaded` 동작을 반환한다. 배포 로그 연결은 2-5에서, `audit_events` 테이블에 기록하는 어댑터는 단계 3에서 추가한다.
+- 품질 명령(2-2, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. PGlite 적재 통합 테스트 5개와 U6 단위 테스트 6개가 통과하고, 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 98.55%, 분기 커버리지는 91.86%이며, DB 어댑터 폴더의 문장 커버리지는 92.40%다. 공개 조회 화면 6개는 정적 경로로 유지된다.

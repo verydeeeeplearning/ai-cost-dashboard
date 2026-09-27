@@ -9,6 +9,7 @@ import {
   type Result,
 } from '@/application/errors'
 import { toEvidenceDto } from '@/application/mappers/domain-dto'
+import { canonicalJson, compareText } from '@/application/mappers/canonical-json'
 import { moneyDisplayOf, type MoneyDisplay } from '@/application/mappers/money-display'
 import type { Hasher } from '@/application/ports/hasher'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
@@ -23,6 +24,8 @@ import { Decimal } from '@/domain/value-objects/decimal'
 import { currencyConversionFor } from './display-currency'
 import { buildScenarioModel, type ScenarioModel } from './scenario-model'
 import { validateScenarioFields, validateSelections } from './scenario-validation'
+
+export { canonicalJson } from '@/application/mappers/canonical-json'
 
 export interface ScenarioDependencies {
   readonly referenceData: ReferenceDataRepository
@@ -269,20 +272,4 @@ function normalizeBudget(budget: ScenarioInput['budget']) {
 /** 10진 문자열을 정규 문자열로 바꾼다. 예를 들어 '0.50'은 '0.5'가 된다. */
 export function normalizeDecimal(text: string): string {
   return Decimal.parse(text).toString()
-}
-
-/** 객체의 속성을 이름 순으로 정렬해 직렬화한다. */
-export function canonicalJson(value: unknown): string {
-  return JSON.stringify(value, (_key, item: unknown) =>
-    item !== null && typeof item === 'object' && !Array.isArray(item)
-      ? Object.fromEntries(
-          Object.entries(item).toSorted(([left], [right]) => compareText(left, right)),
-        )
-      : item,
-  )
-}
-
-/** 코드 단위 순서로 비교한다. 실행 환경의 언어 설정과 관계없이 같은 순서를 만든다. 비교 대상은 서로 다르다. */
-function compareText(left: string, right: string): number {
-  return left < right ? -1 : 1
 }
