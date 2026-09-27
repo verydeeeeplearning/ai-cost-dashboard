@@ -7,3 +7,4 @@ export { users, organizations, memberships, platformRoles, invitations } from '.
 export { auditEvents } from './audit'
 export { idempotencyKeys } from './idempotency'
 export { organizationUsage } from './usage'
+export { webhookEvents } from './webhooks'

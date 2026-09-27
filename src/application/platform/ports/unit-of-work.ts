@@ -1,5 +1,6 @@
 import type { AuditLog, AuditReader } from './audit-log'
 import type { IdempotencyStore } from './idempotency-store'
+import type { WebhookEventStore } from './webhook-event-store'
 import type {
   InvitationRepository,
   MembershipRepository,
@@ -16,6 +17,7 @@ export interface TransactionalPorts {
 }
 
 export interface IdentityTransactionalPorts extends TransactionalPorts {
+  readonly webhookEvents: WebhookEventStore
   readonly audit: AuditLog & AuditReader
   readonly users: UserRepository
   readonly organizations: OrganizationRepository

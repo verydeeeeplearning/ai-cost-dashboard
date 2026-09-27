@@ -33,6 +33,7 @@ export interface UserRepository {
     displayName: string | null,
     syncedAt: Date,
   ): Promise<void>
+  deleteProfile(id: string, deletedAt: Date): Promise<boolean>
 }
 
 export interface OrganizationRepository {
@@ -89,6 +90,7 @@ export interface InvitationRepository extends OrganizationScopedRepository<Store
     respondedBy: string,
     respondedAt: Date,
   ): Promise<boolean>
+  revokeForDeletedAccount(id: string): Promise<boolean>
 }
 
 export interface StoredPlatformRole {

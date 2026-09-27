@@ -21,6 +21,7 @@ export interface IdentityFakeState {
   platformRoles: StoredPlatformRole[]
   usage: StoredOrganizationUsage[]
   auditEvents: NewAuditEvent[]
+  webhookEvents: { svixId: string; eventType: string; receivedAt: Date }[]
 }
 
 function clone(state: IdentityFakeState): IdentityFakeState {
@@ -32,11 +33,22 @@ function clone(state: IdentityFakeState): IdentityFakeState {
     platformRoles: state.platformRoles.map((row) => ({ ...row })),
     usage: state.usage.map((row) => ({ ...row })),
     auditEvents: [...state.auditEvents],
+    webhookEvents: state.webhookEvents.map((row) => ({ ...row })),
   }
 }
 
 function ports(state: IdentityFakeState): IdentityTransactionalPorts {
   return {
+    webhookEvents: {
+      claim: async (svixId, eventType, receivedAt) => {
+        if (state.webhookEvents.some((row) => row.svixId === svixId)) return false
+        state.webhookEvents = state.webhookEvents.filter(
+          (row) => row.receivedAt.getTime() >= receivedAt.getTime() - 30 * 24 * 60 * 60 * 1000,
+        )
+        state.webhookEvents.push({ svixId, eventType, receivedAt })
+        return true
+      },
+    },
     users: {
       findById: async (id) => state.users.find((row) => row.id === id) ?? null,
       findByEmail: async (email) =>
@@ -61,6 +73,13 @@ function ports(state: IdentityFakeState): IdentityTransactionalPorts {
         state.users = state.users.map((row) =>
           row.id === id ? { ...row, email, displayName, profileSyncedAt: syncedAt } : row,
         )
+      },
+      deleteProfile: async (id, deletedAt) => {
+        if (!state.users.some((row) => row.id === id && row.deletedAt === null)) return false
+        state.users = state.users.map((row) =>
+          row.id === id ? { ...row, email: null, displayName: null, deletedAt } : row,
+        )
+        return true
       },
     },
     organizations: {
@@ -177,6 +196,14 @@ function ports(state: IdentityFakeState): IdentityTransactionalPorts {
         )
         return true
       },
+      revokeForDeletedAccount: async (id) => {
+        const row = state.invitations.find((item) => item.id === id && item.status === 'pending')
+        if (row === undefined) return false
+        state.invitations = state.invitations.map((item) =>
+          item === row ? { ...item, status: 'revoked', email: null } : item,
+        )
+        return true
+      },
     },
     platformRoles: {
       listByUser: async (userId) => state.platformRoles.filter((row) => row.userId === userId),
@@ -261,6 +288,7 @@ export function createIdentityFakes(): {
     platformRoles: [],
     usage: [],
     auditEvents: [],
+    webhookEvents: [],
   }
   let sequence = 1
   return {

@@ -91,3 +91,9 @@ vercel env run -e production -- node -e "for (const name of ['DATABASE_URL', 'DA
 ## 상태 확인 API의 사용량
 
 `/api/health`는 인증 없이 요청마다 DB에 `SELECT 1`을 실행한다. 따라서 외부 요청이 5분보다 짧은 간격으로 계속되면, Neon compute가 자동으로 중지되지 않고, Free 요금제의 월 compute 사용 시간(100 CU-hour)을 모두 사용할 수 있다. 예를 들어 0.25 CU의 compute가 한 달 동안 계속 실행되면, 약 180 CU-hour를 사용한다. 따라서 주 1회 점검에서 compute 사용 시간과 `/api/health` 요청 수를 확인하고, 사용 시간이 한도의 70%를 넘으면, 상태 확인의 DB 질의를 제한하는 방식(계획의 위협 S8)을 적용한다.
+
+## Clerk 웹훅 재전송
+
+Clerk는 실패한 웹훅을 Svix로 다시 보낸다. [Clerk 웹훅 안내](https://clerk.com/docs/guides/development/webhooks/overview)는 재시도 일정의 원본을 Svix에 연결한다. [Svix 재시도 일정](https://docs.svix.com/retries)은 즉시, 5초, 5분, 30분, 2시간, 5시간, 10시간, 추가 10시간 뒤에 전송을 시도한다고 설명한다(2026-09-28 확인). 2xx만 성공으로 처리하므로, 서명 오류 또는 DB 오류의 응답은 실패 기록에 남는다.
+
+Clerk 대시보드의 Webhooks에서 엔드포인트를 선택하고, Message Attempts의 실패 이벤트를 확인한다. 장애를 해결한 뒤 Replay 메뉴에서 해당 메시지 또는 실패·누락 메시지를 재전송한다. 앱은 서명 확인 뒤 `svix-id`를 업무 변경과 같은 DB 트랜잭션에 기록하므로, 같은 메시지의 재전송은 200을 반환하고, 사용자 정보를 다시 변경하지 않는다. 로그에는 이벤트 종류와 `svix-id`만 기록하며, 본문, 이메일, 이름, 서명 값은 기록하지 않는다.

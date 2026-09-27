@@ -2995,7 +2995,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 4-4 Clerk 웹훅(마이그레이션 0003)
 
 **RED**
-- [ ] Test 4.23: `test/integration/http/clerk-webhook.test.ts`(`standardwebhooks`로 서명한 요청)
+- [x] Test 4.23: `test/integration/http/clerk-webhook.test.ts`(`standardwebhooks`로 서명한 요청)
   - 'user.deleted는 이름과 이메일을 삭제하고, 구성원 자격을 제거하며, 감사 기록을 추가한다'
   - '마지막 관리자가 삭제되면, 가입 시각이 가장 이른 활성 구성원에게 관리자 역할을 추가한다'
   - '삭제된 사용자의 이메일로 보낸 대기 중인 초대는 이메일을 삭제하고, 취소한다'
@@ -3005,10 +3005,10 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
   - '처리하지 않는 이벤트는 200을 반환하고, 기록하지 않는다'
 
 **GREEN**
-- [ ] Task 4.24: `src/infrastructure/db/schema/webhooks.ts`, `drizzle/0003_clerk_webhooks.sql`, `src/infrastructure/auth/clerk-webhook.ts`, U4, U5, `src/app/api/webhooks/clerk/route.ts`. 또한 Clerk 웹훅의 재시도 일정을 Clerk 문서에서 확인해 운영 문서 초안에 기록한다(조사 확인 항목 C13)
+- [x] Task 4.24: `src/infrastructure/db/schema/webhooks.ts`, `drizzle/0003_clerk_webhooks.sql`, `src/infrastructure/auth/clerk-webhook.ts`, U4, U5, `src/app/api/webhooks/clerk/route.ts`. 또한 Clerk 웹훅의 재시도 일정을 Clerk 문서에서 확인해 운영 문서 초안에 기록한다(조사 확인 항목 C13)
 
 **REFACTOR**
-- [ ] Task 4.25: 웹훅 처리의 로그에 이벤트 종류와 `svix-id`만 기록하는지 확인한다
+- [x] Task 4.25: 웹훅 처리의 로그에 이벤트 종류와 `svix-id`만 기록하는지 확인한다
 
 #### 4-5 내 계정 화면
 
@@ -3824,3 +3824,8 @@ Overall: 31%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - 품질 명령(4-3 로컬 API 클라이언트, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 전체 테스트 2,458개와 공개 E2E 185개가 통과했고, 전체 문장 커버리지는 97.46%, 분기 커버리지는 91.14%다. 조회 화면 6개는 정적 경로다. Clerk 키가 없어 `test:e2e:platform`은 실행하지 못했으므로, 단계 4의 공통 Quality Gate는 완료 표시하지 않았다.
 - RED와 GREEN 기록(4-3 오류 문구): 플랫폼 화면 오류 변환의 테스트 파일 1개가 모듈 누락으로 실패했다. API 오류를 2A의 코드·문구·입력 항목 형식으로 옮기고, 예상하지 못한 오류는 `COPY.unexpectedError`로 바꾸는 테스트 2개가 통과했다. 계정 준비 실패의 공개 오류 문구를 알리는 DOM 테스트 1개는 알림이 없어 실패했고, 계정 영역에 배치 이동을 만들지 않는 겹침 알림을 추가한 뒤 통과했다. 실제 Clerk 로그인 E2E(Test 4.19)는 사용자 설정을 기다린다.
 - 품질 명령(4-3 오류 문구 정리, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 전체 테스트 2,461개와 공개 E2E 185개가 통과했고, 전체 문장 커버리지는 97.46%, 분기 커버리지는 91.13%다. 조회 화면 6개는 정적 경로다. `test:e2e:platform`은 사용자 설정을 기다린다.
+- RED 기록(4-4): 웹훅 수신 기록 PGlite 테스트 파일 1개는 저장소 모듈 누락으로 실패했고, 사용자 변경 PGlite 테스트 파일 1개는 U4·U5 모듈 누락으로 실패했다. 서명된 HTTP 통합 테스트 파일 1개는 웹훅 어댑터 모듈 누락으로 실패했다.
+- GREEN과 REFACTOR 기록(4-4): 마이그레이션 0003은 `webhook_events`의 메시지 ID 기본키와 수신 시각 인덱스를 추가했다. 수신 ID는 사용자 변경·감사 기록과 같은 트랜잭션에 저장하고, 새 이벤트 때 30일 지난 기록을 삭제한다. U4는 계정 프로필과 활성 자격을 삭제 처리하고, 조직 ID 순서로 잠근 뒤 마지막 관리자 승계와 대기 초대의 이메일 삭제·취소를 수행한다. U5는 확인된 기본 이메일과 이름을 갱신한다. HTTP 경로는 Clerk의 서명 검증을 사용하고, Origin·멱등 키 대신 서명 시각과 `svix-id`를 확인한다. 지원하지 않는 이벤트는 저장하지 않고, 로그에는 이벤트 종류와 `svix-id`만 기록한다. PGlite 수신 기록 테스트 2개, 사용자 변경 테스트 5개, 서명된 HTTP 통합 테스트 9개가 통과했다. 감사 기록 추가 실패 시 계정 삭제와 수신 ID가 함께 롤백되는 것도 확인했다.
+- 변이 확인(4-4): U5의 `svix-id` 중복 처리 결과를 무시한 변이는 PGlite 유스케이스 테스트 1개와 HTTP 통합 테스트 1개가 검출했다. 변이를 복구한 뒤 관련 테스트 14개가 다시 통과했다.
+- 웹훅 운영 조사(4-4): [Clerk 웹훅 안내](https://clerk.com/docs/guides/development/webhooks/overview)는 실패 전달의 재시도 일정과 수동 Replay를 Svix 문서에 연결한다. [Svix 재시도 일정](https://docs.svix.com/retries)은 즉시, 5초, 5분, 30분, 2시간, 5시간, 10시간, 추가 10시간의 시도를 안내한다(2026-09-28 확인). 운영 문서에 실패 메시지 확인과 Replay 절차를 기록했다. 실제 Clerk 엔드포인트 등록과 마이그레이션 0003의 운영 DB 적용은 사용자 설정과 main 반영 뒤 확인한다.
+- 품질 명령(4-4 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 전체 테스트 2,477개와 공개 E2E 185개가 통과했고, 전체 문장 커버리지는 97.34%, 분기 커버리지는 90.98%다. 빌드의 `/api/webhooks/clerk`는 동적 경로이고, 조회 화면 6개는 정적 경로다. `test:e2e:platform`과 실제 Clerk 시험 웹훅, 운영 DB의 0003 적용은 사용자 설정을 기다린다.

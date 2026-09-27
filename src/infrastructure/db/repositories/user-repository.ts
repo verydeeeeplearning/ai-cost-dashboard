@@ -85,4 +85,14 @@ export class DrizzleUserRepository implements UserRepository {
        where id = ${id} and deleted_at is null
     `)
   }
+
+  async deleteProfile(id: string, deletedAt: Date): Promise<boolean> {
+    const result = await this.database.execute(sql`
+      update users set email = null, display_name = null, deleted_at = ${deletedAt},
+             updated_at = ${deletedAt}
+       where id = ${id} and deleted_at is null
+      returning id
+    `)
+    return result.rows.length === 1
+  }
 }

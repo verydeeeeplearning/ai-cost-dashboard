@@ -118,4 +118,13 @@ export class DrizzleInvitationRepository implements InvitationRepository {
     `)
     return result.rows.length === 1
   }
+
+  async revokeForDeletedAccount(id: string): Promise<boolean> {
+    const result = await this.database.execute(sql`
+      update invitations set status = 'revoked', email = null
+       where id = ${id} and status = 'pending'
+      returning id
+    `)
+    return result.rows.length === 1
+  }
 }
