@@ -3050,17 +3050,17 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 4-7 감사 기록 화면
 
 **RED**
-- [ ] Test 4.34: `test/unit/presentation/platform/audit-log.test.tsx`
+- [x] Test 4.34: `test/unit/presentation/platform/audit-log.test.tsx`
   - '감사 동작 목록의 모든 동작에 한국어 문구가 있다'
   - '조건을 적용하면, 첫 페이지부터 다시 불러온다'
   - '다음 50개 보기는 커서로 이어서 불러온다'
   - '삭제된 사용자는 삭제된 사용자로 표시한다'
 
 **GREEN**
-- [ ] Task 4.35: `src/app/settings/audit/page.tsx`, `src/presentation/components/platform/audit-log.tsx`
+- [x] Task 4.35: `src/app/settings/audit/page.tsx`, `src/presentation/components/platform/audit-log.tsx`
 
 **REFACTOR**
-- [ ] Task 4.36: 시각 표시를 2A의 `formatLocalDateTime`과 같은 함수로 통일한다
+- [x] Task 4.36: 시각 표시를 2A의 `formatLocalDateTime`과 같은 함수로 통일한다
 
 #### 4-8 개인정보 처리 안내(1차)
 
@@ -3836,3 +3836,6 @@ Overall: 31%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - RED 기록(4-6): 조직 설정 화면의 필수 테스트 4개와 클라이언트 연결 테스트 2개는 각 모듈이 없어 실패했다. 제거 확인 시험은 구현 뒤 추가해, 확인 전에는 API 콜백을 호출하지 않음을 검증했다. 플랫폼 E2E 3개는 작성했지만, Clerk 키와 고정 시험 사용자가 없어 실행과 실패 확인을 하지 못했다.
 - GREEN과 REFACTOR 기록(4-6): 조직 설정은 구성원, 초대, 조직 정보의 탭 3개만 표시하며, 화살표·Home·End 키로 이동한다. 역할 변경 옆 창은 네 역할의 권한 설명과 마지막 관리자 경고를 표시하고, 구성원 제거는 확인 창 뒤에 실행한다. 초대 양식은 이메일과 역할을 검사하고, 서비스 주소 복사와 초대 메일을 발송하지 않는다는 안내를 제공한다. 현재 조직의 관리 권한이 없으면, 구성원과 초대 API를 요청하지 않고, 역할 안내를 표시한다. 구성원·초대 목록은 불투명 커서의 모든 쪽을 읽는다. 역할 이름, 순서, 설명은 `copy.ts`에 모았고, 화면에서는 도메인 모듈을 직접 가져오지 않는다. 화면·클라이언트 대상 테스트 7개가 통과했다.
 - 품질 명령(4-6 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 단위·통합 테스트 2,495개와 공개 E2E 185개가 통과했고, 전체 문장 커버리지는 96.52%, 분기 커버리지는 90.25%다. 조회 화면 6개는 정적 경로다. `test:e2e:platform`의 설정 누락이 이어져 Test 4.31과 단계 4 Quality Gate는 완료 표시하지 않았다.
+- RED 기록(4-7): 감사 기록 테스트 파일은 화면과 클라이언트 모듈이 없어 실패했다. 다음 쪽 조회 실패 뒤 기존 기록을 유지하는 테스트 1개는 화면이 오류 문구만 남기고 표를 지워 실패했고, 오류를 표 안에 표시하도록 수정한 뒤 통과했다.
+- GREEN과 REFACTOR 기록(4-7): 27개 감사 동작의 한국어 문구를 `copy.ts`에 정의하고, 모든 도메인 동작과 일치하는지 테스트한다. 현재 조직의 감사 기록은 50개씩 조회하며, 필터 적용 뒤 첫 페이지로 돌아가고, 다음 쪽은 불투명 커서로 이어서 조회한다. 관리 권한이 없는 구성원은 감사 API를 호출하지 않는다. 삭제된 행위자, 긴 사유의 전체 보기, 요청 ID 복사를 표시한다. 시각 표기는 2A의 `formatLocalDateTime`을 재사용한다. 단계 3의 U21이 반환하는 감사 기록만 표시하며, 개정본과 계산 실행 기록의 병합은 계획대로 단계 5에 남긴다. 대상 테스트 5개가 통과했다.
+- 품질 명령(4-7 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 단위·통합 테스트 2,500개와 공개 E2E 185개가 통과했고, 전체 문장 커버리지는 96.39%, 분기 커버리지는 90.05%다. 조회 화면 6개는 정적 경로다. Clerk 키와 고정 시험 사용자 설정이 없어 플랫폼 E2E는 아직 실행하지 못했다.

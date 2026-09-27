@@ -28,6 +28,36 @@ export const ORGANIZATION_ROLE_DESCRIPTIONS = {
   admin: '조직의 모든 권한을 가진다.',
 } as const
 
+export const AUDIT_ACTION_LABELS = {
+  'organization.created': '조직 생성',
+  'organization.renamed': '조직 이름 변경',
+  'invitation.created': '초대 생성',
+  'invitation.revoked': '초대 취소',
+  'invitation.accepted': '초대 수락',
+  'invitation.declined': '초대 거절',
+  'membership.roles_changed': '역할 변경',
+  'membership.removed': '구성원 제거',
+  'platform_role.granted': '플랫폼 역할 부여',
+  'platform_role.revoked': '플랫폼 역할 회수',
+  'user.deleted': '계정 삭제',
+  'reference_release.loaded': '기준정보 적재',
+  'project.created': '프로젝트 생성',
+  'project.updated': '프로젝트 변경',
+  'project.archived': '프로젝트 보관',
+  'project.restored': '프로젝트 보관 해제',
+  'scenario.created': '시나리오 생성',
+  'scenario.renamed': '시나리오 이름 변경',
+  'scenario.forked': '시나리오 복제',
+  'scenario.archived': '시나리오 보관',
+  'scenario.restored': '시나리오 보관 해제',
+  'scenarios.imported': '시나리오 가져오기',
+  'budget_baseline.approved': '승인 예산 승인',
+  'budget_baseline.superseded': '승인 예산 대체',
+  'budget_baseline.withdrawn': '승인 예산 철회',
+  'public_link.issued': '공개 링크 발급',
+  'public_link.revoked': '공개 링크 폐기',
+} as const
+
 /** 미산정·적용 불가 사유 코드의 설명이다. */
 export const REASON_LABELS: Readonly<Record<string, string>> = {
   MISSING_PRICE: '단가 없음',
