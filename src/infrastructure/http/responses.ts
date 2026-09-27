@@ -8,6 +8,142 @@ export const ERROR_RESPONSES: Readonly<
     { readonly status: number; readonly retryable: boolean; readonly message: string }
   >
 > = Object.freeze({
+  MALFORMED_REQUEST: {
+    status: 400,
+    retryable: false,
+    message: '요청 형식이 올바르지 않다. 페이지를 새로 고친 뒤 다시 시도한다.',
+  },
+  IDEMPOTENCY_KEY_REQUIRED: {
+    status: 400,
+    retryable: false,
+    message: '요청을 처리하지 못했다. 페이지를 새로 고친 뒤 다시 시도한다.',
+  },
+  WEBHOOK_SIGNATURE_INVALID: {
+    status: 400,
+    retryable: false,
+    message: '웹훅 서명이 올바르지 않다.',
+  },
+  UNAUTHENTICATED: { status: 401, retryable: false, message: '로그인한 뒤 다시 시도한다.' },
+  FORBIDDEN: {
+    status: 403,
+    retryable: false,
+    message: '요청한 작업에 필요한 권한이 없다. 조직 관리자에게 역할을 요청한다.',
+  },
+  ORIGIN_MISMATCH: {
+    status: 403,
+    retryable: false,
+    message: '다른 사이트에서 보낸 요청이라 처리하지 않았다.',
+  },
+  INVITATION_EMAIL_MISMATCH: {
+    status: 403,
+    retryable: false,
+    message: '초대받은 이메일 주소로 로그인한 뒤 수락한다.',
+  },
+  NOT_FOUND: {
+    status: 404,
+    retryable: false,
+    message: '대상을 찾을 수 없다. 삭제되었거나 접근 권한이 없는 대상일 수 있다.',
+  },
+  PUBLIC_LINK_NOT_FOUND: {
+    status: 404,
+    retryable: false,
+    message: '링크를 열 수 없다. 링크가 폐기되었거나 주소가 잘못되었다.',
+  },
+  ACCOUNT_NOT_READY: {
+    status: 409,
+    retryable: true,
+    message: '계정을 준비하는 중이다. 잠시 뒤 다시 시도한다.',
+  },
+  REVISION_CONFLICT: {
+    status: 409,
+    retryable: false,
+    message: '다른 사용자가 먼저 개정본을 저장했다.',
+  },
+  BASELINE_CONFLICT: {
+    status: 409,
+    retryable: false,
+    message: '다른 사용자가 승인 예산을 먼저 변경했다.',
+  },
+  INVALID_BASELINE_TRANSITION: {
+    status: 409,
+    retryable: false,
+    message: '이미 대체되었거나 철회한 승인 예산이다.',
+  },
+  PROJECT_ARCHIVED: {
+    status: 409,
+    retryable: false,
+    message: '보관한 프로젝트다. 보관을 해제한 뒤 저장한다.',
+  },
+  SCENARIO_ARCHIVED: {
+    status: 409,
+    retryable: false,
+    message: '보관한 시나리오다. 보관을 해제하거나 새 시나리오로 저장한다.',
+  },
+  SCENARIO_NAME_TAKEN: {
+    status: 409,
+    retryable: false,
+    message: '같은 이름의 시나리오가 프로젝트에 있다.',
+  },
+  LAST_ADMIN_REQUIRED: {
+    status: 409,
+    retryable: false,
+    message: '조직에는 관리자가 1명 이상 있어야 한다.',
+  },
+  ALREADY_MEMBER: { status: 409, retryable: false, message: '이미 조직의 구성원이다.' },
+  INVITATION_EXISTS: {
+    status: 409,
+    retryable: false,
+    message: '같은 이메일로 보낸 대기 중인 초대가 있다.',
+  },
+  INVITATION_EXPIRED: {
+    status: 409,
+    retryable: false,
+    message: '만료된 초대다. 조직 관리자에게 다시 초대를 요청한다.',
+  },
+  INVITATION_NOT_PENDING: { status: 409, retryable: false, message: '이미 처리한 초대다.' },
+  IDEMPOTENCY_KEY_REUSED: {
+    status: 409,
+    retryable: false,
+    message: '요청을 처리하지 못했다. 페이지를 새로 고친 뒤 다시 시도한다.',
+  },
+  IDEMPOTENCY_KEY_IN_PROGRESS: {
+    status: 409,
+    retryable: true,
+    message: '이전 요청을 처리하는 중이다.',
+  },
+  PAYLOAD_TOO_LARGE: { status: 413, retryable: false, message: '요청이 너무 크다.' },
+  UNSUPPORTED_MEDIA_TYPE: {
+    status: 415,
+    retryable: false,
+    message: '요청 형식이 올바르지 않다.',
+  },
+  VALIDATION_FAILED: {
+    status: 422,
+    retryable: false,
+    message: '입력 항목을 확인한다.',
+  },
+  INVALID_SCENARIO: {
+    status: 422,
+    retryable: false,
+    message: '계산할 수 없는 입력이 있다. 입력 오류를 고친 뒤 저장한다.',
+  },
+  UNSUPPORTED_SCHEMA_VERSION: {
+    status: 422,
+    retryable: false,
+    message: '지원하지 않는 시나리오 형식이다.',
+  },
+  RUN_INCOMPLETE: {
+    status: 422,
+    retryable: false,
+    message: '미산정 비용이 있는 결과는 승인할 수 없다.',
+  },
+  RUN_FAILED: { status: 422, retryable: false, message: '계산에 실패한 기록이다.' },
+  ENGINE_VERSION_UNAVAILABLE: {
+    status: 422,
+    retryable: false,
+    message: '요청한 계산 엔진 버전으로 계산할 수 없다.',
+  },
+  QUOTA_EXCEEDED: { status: 429, retryable: false, message: '저장 한도를 넘었다.' },
   INTERNAL_ERROR: {
     status: 500,
     retryable: false,
@@ -32,6 +168,11 @@ export const ERROR_RESPONSES: Readonly<
     status: 404,
     retryable: false,
     message: '기준정보 릴리스를 찾을 수 없다.',
+  },
+  IDENTITY_PROVIDER_UNAVAILABLE: {
+    status: 503,
+    retryable: true,
+    message: '로그인 서비스에 연결하지 못했다. 잠시 뒤 다시 시도한다.',
   },
 })
 

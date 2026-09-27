@@ -2797,13 +2797,13 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 3-3 애플리케이션 공통(오류, 접근 확인, 멱등 처리, 감사 기록)
 
 **RED**
-- [ ] Test 3.12: `test/unit/application/platform/platform-errors.test.ts`
+- [x] Test 3.12: `test/unit/application/platform/platform-errors.test.ts`
   - '오류 코드 표의 모든 코드가 HTTP 상태와 재시도 가능 여부를 가진다'(API 명세의 표와 같은 기대값)
   - '2A의 FieldIssue 목록을 fieldErrors로 변환한다'
-- [ ] Test 3.13: `test/unit/application/platform/access-guard.test.ts`
+- [x] Test 3.13: `test/unit/application/platform/access-guard.test.ts`
   - '대상이 없거나 다른 조직이면, NOT_FOUND, 같은 조직에서 권한이 없으면, FORBIDDEN, 익명이면, UNAUTHENTICATED'
   - '판단 사유를 로그용 값으로 반환한다'
-- [ ] Test 3.14: `test/unit/application/platform/idempotency.test.ts`
+- [x] Test 3.14: `test/unit/application/platform/idempotency.test.ts`
   - '같은 키와 같은 요청은 저장한 응답을 반환하고, 유스케이스를 다시 실행하지 않는다'
   - '같은 키와 다른 요청은 IDEMPOTENCY_KEY_REUSED다'
   - '처리 중인 키는 IDEMPOTENCY_KEY_IN_PROGRESS다'
@@ -2811,16 +2811,16 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
   - '24시간이 지난 키는 새 요청으로 처리한다'
   - '6분 넘게 남은 처리 중 기록은 같은 키의 재시도가 이어받고, 6분 이내의 처리 중 기록은 IDEMPOTENCY_KEY_IN_PROGRESS다'
   - '요청 해시는 본문의 키 순서와 무관하다'
-- [ ] Test 3.15: `test/unit/application/platform/audit-recorder.test.ts`
+- [x] Test 3.15: `test/unit/application/platform/audit-recorder.test.ts`
   - '감사 기록에 행위자, 요청 ID, 시각을 채운다'
   - 'details에 이메일 형식의 값이 있으면, 오류다'(개인정보 복사 방지)
 
 **GREEN**
-- [ ] Task 3.16: `src/application/platform/ports/*.ts`(포트 정의), `platform-errors.ts`, `access-guard.ts`, `idempotency.ts`, `audit-recorder.ts`, `request-context.ts`
-- [ ] Task 3.17: `test/support/platform-fakes.ts`(가짜 `UnitOfWork`와 저장소)
+- [x] Task 3.16: `src/application/platform/ports/*.ts`(포트 정의), `platform-errors.ts`, `access-guard.ts`, `idempotency.ts`, `audit-recorder.ts`, `request-context.ts`
+- [x] Task 3.17: `test/support/platform-fakes.ts`(가짜 `UnitOfWork`와 저장소)
 
 **REFACTOR**
-- [ ] Task 3.18: 2A `ApplicationErrorCode`와 플랫폼 오류 코드의 관계(재사용하는 코드 `INVALID_SCENARIO`, `SCENARIO_NAME_TAKEN`, `STORAGE_UNAVAILABLE`, `RELEASE_NOT_FOUND`)를 주석으로 기록한다
+- [x] Task 3.18: 2A `ApplicationErrorCode`와 플랫폼 오류 코드의 관계(재사용하는 코드 `INVALID_SCENARIO`, `SCENARIO_NAME_TAKEN`, `STORAGE_UNAVAILABLE`, `RELEASE_NOT_FOUND`)를 주석으로 기록한다
 
 #### 3-4 스키마(마이그레이션 0002)와 저장소 어댑터
 
@@ -3684,13 +3684,13 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 |:---:|------|:---:|------|------|------|
 | 1 | In Progress | 88% | 2026-09-27 | | `phase2b-1`(main 반영) |
 | 2 | In Progress | 80% | 2026-09-28 | | |
-| 3 | In Progress | 29% | 2026-09-28 | | |
+| 3 | In Progress | 43% | 2026-09-28 | | |
 | 4 | Pending | 0% | | | |
 | 5 | Pending | 0% | | | |
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
-Overall: 24%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 하위 단계 5개 중 4개, 단계 3의 하위 단계 7개 중 2개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
+Overall: 25%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 하위 단계 5개 중 4개, 단계 3의 하위 단계 7개 중 3개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
 
 ## Notes & Learnings
 
@@ -3776,3 +3776,7 @@ Overall: 24%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - RED 기록(3-2): 조직 역할, 마지막 관리자, 초대, 조직 이름, 감사 동작의 테스트 파일 5개가 도메인 모듈 누락으로 실패했다.
 - GREEN과 REFACTOR 기록(3-2): 조직 역할은 중복을 제거하고, 관리자 포함 시 관리자만 남기며, 조회자와 다른 역할이 함께 있으면, 조회자를 제외한다. 역할 변경, 구성원 제거, 본인 탈퇴는 변경 후 같은 조직에 활성 관리자가 1명 이상 남는지 확인한다. 계정 삭제 뒤 관리자가 없으면, 가입 시각이 가장 이른 활성 구성원을 승격하고, 구성원이 없으면, 조직을 그대로 둔다. 초대는 생성 시각에서 7일 뒤 만료하고, 확인된 이메일을 공백 제거와 소문자 변환만 적용해 비교하므로, `+` 하위 주소는 보존한다. 감사 동작 27개는 대상 종류, details 항목, 변경 전후 개정 ID 사용 여부를 하나의 표에 정의했다. 도메인 오류 코드는 `platform-error.ts`에 계획의 API 코드와 같은 이름으로 정의했다.
 - 품질 명령(3-2, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 새 도메인 테스트 19개, 전체 테스트 2,292개, 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 98.45%, 분기 커버리지는 91.85%이고, 조직 도메인 폴더의 문장 커버리지는 95.65%다. 공개 조회 화면 6개는 정적 경로로 유지된다.
+- RED 기록(3-3): 접근 확인, 멱등 처리, 감사 기록의 테스트 파일 3개가 모듈 누락으로 실패했다. 플랫폼 오류 코드 테스트 파일은 기존 표에 API 명세의 코드가 없어 테스트 3개가 실패했다.
+- GREEN과 REFACTOR 기록(3-3): API 명세의 플랫폼 오류 코드 38개를 `platform-errors.ts`와 HTTP 어댑터의 `ERROR_RESPONSES`에 정의했다. 기존 2A 오류 코드 4개는 같은 이름으로 응답에 사용하고, 입력 오류 항목을 `fieldErrors`로 복사한다. 조직 대상 접근 확인은 활성 구성원의 조직 ID로 범위를 제한해 조회하고, 익명 401, 다른 조직 또는 없는 대상 404, 같은 조직의 권한 부족 403으로 구분한다. 멱등 명령은 요청의 경로 인자와 정규화한 본문을 해시하고, 성공 응답은 업무 트랜잭션 안에, 4xx 응답은 업무 롤백 뒤 별도로 기록하며, 5xx와 예외에서는 처리 중 기록을 삭제한다. 만료 24시간과 처리 중 인수 6분을 적용하고, 확보 시각을 조건으로 완료·삭제해 늦게 종료한 이전 요청이 새 기록을 변경하지 못하게 한다. 감사 기록은 동작별 허용 details 항목과 이메일 형식 값을 확인한 뒤 행위자, 요청 ID, 시각을 채운다. 가짜 작업 단위는 감사 기록과 멱등 완료를 함께 확정하거나, 업무 실패 시 둘 다 남기지 않는다.
+- 포트 범위(3-3): `UnitOfWork`, `AuditLog`, `IdempotencyStore`, `CurrentActorPort`, `IdentityProvider`, `TokenGenerator`, 조직 범위 조회 계약을 정의했다. 14개 업무 저장소의 구체적인 조회·변경 메서드는 각 도메인과 유스케이스를 구현하는 3-4 이후에 추가한다. 2A와 겹치는 오류 코드 관계는 `platform-errors.ts`의 주석에 기록했다.
+- 품질 명령(3-3, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 전체 테스트 2,318개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 98.44%, 분기 커버리지는 91.92%이고, 애플리케이션 플랫폼 폴더의 문장 커버리지는 97.36%다. 공개 조회 화면 6개는 정적 경로로 유지된다. 이후 가짜 작업 단위의 롤백 테스트 1개와 조직 범위 조회 가짜 저장소를 추가해, 관련 테스트 53개, 타입 검사, 린트, 형식 검사, 계층 검사를 다시 통과했다.

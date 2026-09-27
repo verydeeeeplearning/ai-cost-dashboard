@@ -1,5 +1,10 @@
 import { ApplicationError } from '@/application/errors'
-import { PlatformError, type PlatformErrorCode } from '@/application/platform/platform-errors'
+import {
+  fieldErrorsFromIssues,
+  PlatformError,
+  type PlatformErrorCode,
+} from '@/application/platform/platform-errors'
+import { PlatformDomainError } from '@/domain/platform/platform-error'
 import type { PlatformComponent, PlatformConfig } from '@/infrastructure/config/platform-config'
 import {
   classifyDatabaseError,
@@ -104,7 +109,7 @@ export function defineRoute(
       errorName = failure.errorName
       dbFields = failure.db
       response = jsonResponse(
-        ERROR_RESPONSES[failure.code].status,
+        failure.status ?? ERROR_RESPONSES[failure.code].status,
         errorBody(failure.code, requestId, failure.options),
         requestId,
       )
@@ -131,6 +136,7 @@ export function defineRoute(
 
 interface Failure {
   readonly code: PlatformErrorCode
+  readonly status: number | null
   readonly options: Parameters<typeof errorBody>[2]
   /** 처리하지 않은 예외의 오류 클래스 이름이다. 메시지와 스택 추적 없이 원인의 종류만 로그에 기록한다. */
   readonly errorName: string | null
@@ -145,6 +151,7 @@ function toFailure(error: unknown): Failure {
   if (error instanceof PlatformError) {
     return {
       code: error.code,
+      status: error.status,
       options: {
         message: error.publicMessage,
         fieldErrors: error.fieldErrors,
@@ -154,8 +161,23 @@ function toFailure(error: unknown): Failure {
       db: null,
     }
   }
-  if (error instanceof ApplicationError && error.code === 'RELEASE_NOT_FOUND') {
-    return { code: 'RELEASE_NOT_FOUND', options: {}, errorName: null, db: null }
+  if (error instanceof PlatformDomainError) {
+    return { code: error.code, status: null, options: {}, errorName: null, db: null }
+  }
+  if (error instanceof ApplicationError) {
+    switch (error.code) {
+      case 'RELEASE_NOT_FOUND':
+      case 'INVALID_SCENARIO':
+      case 'SCENARIO_NAME_TAKEN':
+      case 'STORAGE_UNAVAILABLE':
+        return {
+          code: error.code,
+          status: null,
+          options: { fieldErrors: fieldErrorsFromIssues(error.issues) },
+          errorName: null,
+          db: null,
+        }
+    }
   }
   const classification = classifyDatabaseError(error)
   const db =
@@ -165,11 +187,17 @@ function toFailure(error: unknown): Failure {
   switch (classification.kind) {
     case 'unavailable':
     case 'retryable_conflict':
-      return { code: 'STORAGE_UNAVAILABLE', options: {}, errorName: null, db }
+      return { code: 'STORAGE_UNAVAILABLE', status: null, options: {}, errorName: null, db }
     case 'integrity_violation':
-      return { code: 'INTEGRITY_VIOLATION', options: {}, errorName: null, db }
+      return { code: 'INTEGRITY_VIOLATION', status: null, options: {}, errorName: null, db }
     default:
-      return { code: 'INTERNAL_ERROR', options: {}, errorName: errorClassName(error), db }
+      return {
+        code: 'INTERNAL_ERROR',
+        status: null,
+        options: {},
+        errorName: errorClassName(error),
+        db,
+      }
   }
 }
 

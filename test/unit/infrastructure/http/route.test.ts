@@ -1,6 +1,8 @@
 import { DrizzleQueryError } from 'drizzle-orm/errors'
 import { describe, expect, it, vi } from 'vitest'
+import { ApplicationError } from '@/application/errors'
 import { PlatformError } from '@/application/platform/platform-errors'
+import { PlatformDomainError } from '@/domain/platform/platform-error'
 import { parsePlatformConfig, type PlatformConfig } from '@/infrastructure/config/platform-config'
 import { defineRoute, type RouteDefinition } from '@/infrastructure/http/route'
 import { callRoute } from '../../../support/http'
@@ -256,6 +258,44 @@ describe('defineRoute', () => {
       fieldErrors: [{ path: 'name', code: 'TOO_LONG', message: '이름은 200자 이하다.' }],
       details: { retryAfterSeconds: 1 },
     })
+  })
+
+  it('2A 입력 오류의 FieldIssue를 422 응답의 fieldErrors로 변환한다', async () => {
+    const { handler } = setup({
+      handle: async () => {
+        throw new ApplicationError('INVALID_SCENARIO', '입력이 올바르지 않다.', [
+          { path: 'input.name', code: 'REQUIRED', message: '이름을 입력해야 한다.' },
+        ])
+      },
+    })
+    const response = await callRoute(handler, request(), { id: '1' })
+    expect(response.status).toBe(422)
+    expect(response.body).toMatchObject({
+      code: 'INVALID_SCENARIO',
+      fieldErrors: [{ path: 'input.name', code: 'REQUIRED', message: '이름을 입력해야 한다.' }],
+    })
+  })
+
+  it('플랫폼 도메인 오류를 공개 오류 코드로 변환한다', async () => {
+    const { handler } = setup({
+      handle: async () => {
+        throw new PlatformDomainError('LAST_ADMIN_REQUIRED', '관리자가 1명 이상 있어야 한다.')
+      },
+    })
+    const response = await callRoute(handler, request(), { id: '1' })
+    expect(response.status).toBe(409)
+    expect(response.body).toMatchObject({ code: 'LAST_ADMIN_REQUIRED' })
+  })
+
+  it('실패한 실행의 보고서 요청은 409 상태를 사용한다', async () => {
+    const { handler } = setup({
+      handle: async () => {
+        throw new PlatformError('RUN_FAILED', undefined, { status: 409 })
+      },
+    })
+    const response = await callRoute(handler, request(), { id: '1' })
+    expect(response.status).toBe(409)
+    expect(response.body).toMatchObject({ code: 'RUN_FAILED' })
   })
 
   it('플랫폼 설정이 필요한 경로는 설정이 없으면, 503 PLATFORM_NOT_CONFIGURED다', async () => {
