@@ -2,6 +2,12 @@ import type { AuditLog, AuditReader } from './audit-log'
 import type { IdempotencyStore } from './idempotency-store'
 import type { WebhookEventStore } from './webhook-event-store'
 import type {
+  ProjectRepository,
+  RevisionRepository,
+  RunRepository,
+  ScenarioRepository,
+} from './project-repositories'
+import type {
   InvitationRepository,
   MembershipRepository,
   OrganizationRepository,
@@ -25,6 +31,14 @@ export interface IdentityTransactionalPorts extends TransactionalPorts {
   readonly invitations: InvitationRepository
   readonly platformRoles: PlatformRoleRepository
   readonly usage: OrganizationUsageRepository
+}
+
+/** 단계 5의 조직 자료는 신원·감사·멱등 기록과 같은 트랜잭션에서 바꾼다. */
+export interface ProjectTransactionalPorts extends IdentityTransactionalPorts {
+  readonly projects: ProjectRepository
+  readonly scenarios: ScenarioRepository
+  readonly revisions: RevisionRepository
+  readonly runs: RunRepository
 }
 
 export interface UnitOfWork<TPorts extends TransactionalPorts = TransactionalPorts> {

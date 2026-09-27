@@ -123,5 +123,6 @@ export interface StoredOrganizationUsage {
 export interface OrganizationUsageRepository {
   insert(organizationId: string, now: Date): Promise<void>
   find(organizationId: string): Promise<StoredOrganizationUsage | null>
+  lockForUpdate(organizationId: string): Promise<StoredOrganizationUsage | null>
   add(organizationId: string, revisions: number, bytes: number): Promise<void>
 }

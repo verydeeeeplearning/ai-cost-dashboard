@@ -224,6 +224,8 @@ function ports(state: IdentityFakeState): IdentityTransactionalPorts {
       },
       find: async (organizationId) =>
         state.usage.find((row) => row.organizationId === organizationId) ?? null,
+      lockForUpdate: async (organizationId) =>
+        state.usage.find((row) => row.organizationId === organizationId) ?? null,
       add: async (organizationId, revisions, bytes) => {
         state.usage = state.usage.map((row) =>
           row.organizationId === organizationId

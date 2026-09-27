@@ -22,7 +22,10 @@ function toUsage(row: UsageRow): StoredOrganizationUsage {
 }
 
 export class DrizzleOrganizationUsageRepository implements OrganizationUsageRepository {
-  constructor(private readonly database: PlatformDatabase) {}
+  constructor(
+    private readonly database: PlatformDatabase,
+    private readonly inTransaction = false,
+  ) {}
 
   async insert(organizationId: string, now: Date): Promise<void> {
     await this.database.execute(sql`
@@ -35,6 +38,16 @@ export class DrizzleOrganizationUsageRepository implements OrganizationUsageRepo
     const result = await this.database.execute(sql`
       select organization_id, revision_count, stored_bytes, updated_at
         from organization_usage where organization_id = ${organizationId}
+    `)
+    const row = result.rows[0] as UsageRow | undefined
+    return row === undefined ? null : toUsage(row)
+  }
+
+  async lockForUpdate(organizationId: string): Promise<StoredOrganizationUsage | null> {
+    if (!this.inTransaction) throw new Error('사용량 행 잠금은 트랜잭션 안에서만 사용할 수 있다.')
+    const result = await this.database.execute(sql`
+      select organization_id, revision_count, stored_bytes, updated_at
+        from organization_usage where organization_id = ${organizationId} for update
     `)
     const row = result.rows[0] as UsageRow | undefined
     return row === undefined ? null : toUsage(row)

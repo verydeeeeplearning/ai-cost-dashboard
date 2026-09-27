@@ -3130,21 +3130,21 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 5-2 스키마(마이그레이션 0004)와 저장소 어댑터
 
 **RED**
-- [ ] Test 5.8: `test/integration/db/projects-schema.test.ts`
+- [x] Test 5.8: `test/integration/db/projects-schema.test.ts`
   - '다른 조직의 프로젝트를 참조하는 시나리오, 다른 조직의 시나리오를 참조하는 개정본, 다른 조직의 개정본을 참조하는 실행은 DB가 거부한다'
   - '시나리오의 최신 개정 외래키는 트랜잭션 끝에서 확인한다(첫 개정본과 같은 트랜잭션에서 생성 가능)'
   - '개정본의 UPDATE와 DELETE는 P0001로 실패한다'
   - '실행의 상태별 CHECK 제약과 전이 트리거를 확인한다'
   - '같은 프로젝트의 활성 시나리오 이름은 고유하고, 보관한 시나리오와는 같은 이름을 허용한다'
   - '같은 개정본과 계산 키의 실행은 실패 실행을 제외하고, 1개만 허용하고, 실패 실행은 계산 키가 없을 수 있다'
-- [ ] Test 5.9: `test/integration/db/repositories/{projects,scenarios,revisions,runs,usage}.test.ts`
+- [x] Test 5.9: `test/integration/db/repositories/{projects,scenarios,revisions,runs,usage}.test.ts`
   - 조직 범위 조회, 커서 목록, 잠금 조회, 사용량 증가(단계 3의 조직 사용량 저장소 확장), 하루 저장 수 조회
 
 **GREEN**
-- [ ] Task 5.10: `src/infrastructure/db/schema/projects.ts`, `drizzle/0004_projects_and_revisions.sql`(트리거와 지연 확인 외래키는 직접 작성, 부분 인덱스와 CHECK는 스키마에 선언), 저장소 어댑터
+- [x] Task 5.10: `src/infrastructure/db/schema/projects.ts`, `drizzle/0004_projects_and_revisions.sql`(트리거와 지연 확인 외래키는 직접 작성, 부분 인덱스와 CHECK는 스키마에 선언), 저장소 어댑터
 
 **REFACTOR**
-- [ ] Task 5.11: 저장소의 커서 인코딩을 공통 함수로 정리한다
+- [x] Task 5.11: 저장소의 커서 인코딩을 공통 함수로 정리한다
 
 #### 5-3 서버 계산 서비스
 
@@ -3846,3 +3846,6 @@ Overall: 31%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - RED 기록(5-1): 프로젝트, 시나리오, 입력 차이, 완전성, 한도, 개정본 입력 해시의 테스트 파일 6개가 모듈 누락으로 실패했다. 구현 뒤 이전 스키마 해시 테스트의 합성 입력 업무 묶음이 실제 변환 규칙의 `enterprise`와 달라 실패했고, 시험 데이터를 바로잡은 뒤 통과했다.
 - GREEN과 REFACTOR 기록(5-1): 프로젝트와 시나리오의 이름·보관·복제 목적·예상 개정 ID 규칙, 충돌 때 최신 개정 정보, 개정본 입력의 경로별 차이, 선택 조합 합계의 미산정 판정, 결정 D6의 한도 8개를 도메인에 추가했다. 개정본, 계산 manifest와 실행의 자료형도 도메인에 정의했다. 개정본 입력 해시는 실험 설정과 릴리스 ID까지 정규화해 `canonicalJson`과 SHA-256으로 계산한다. 2A의 계산 입력과 공유하는 정규화 부분을 `normalize-scenario-input.ts`로 추출했고, 전사 기본과 업무 단위 기본의 계산 키가 각각 `run-963ec1fc0fe0b51f`, `run-6e7d3adef896d0c2`인 고정값 테스트 2개가 통과했다. 화면 입력의 해시와 2A 계산 입력 해시는 포함 범위가 달라 별도 함수로 유지한다.
 - 품질 명령(5-1 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 단위·통합 테스트 2,527개와 공개 E2E 186개가 통과했고, 전체 문장 커버리지는 96.42%, 분기 커버리지는 90.01%다. 새 DB 마이그레이션은 5-2에서 추가한다. Clerk 설정이 없어 단계 4의 플랫폼 E2E와 배포 확인은 계속 대기한다.
+- RED 기록(5-2): 스키마 테스트 6개는 `projects` 테이블이 없어 실패했고, 프로젝트·시나리오·개정본·실행·사용량 저장소 테스트 5개 파일은 모듈이나 행 잠금 메서드가 없어 실패했다. 구현 뒤 마이크로초 차이의 수정 시각을 커서에 밀리초까지만 기록하면, 다음 프로젝트가 누락되는 테스트 1개가 실패했고, DB 시각 문자열을 그대로 커서에 담아 통과했다. 커서의 열 형식이 틀리면, SQL 입력 오류가 발생하는 테스트 2개도 공통 커서 검증을 추가한 뒤 통과했다. 저장소의 `insert` 메서드 4개와 최신 개정 조건부 갱신 메서드 1개는 별도 실패 테스트를 먼저 추가했다.
+- GREEN과 REFACTOR 기록(5-2): 마이그레이션 0004는 프로젝트, 시나리오, 불변 개정본, 계산 실행의 4개 테이블을 추가한다. 조직 범위 복합 외래키, 활성 시나리오 이름과 실패하지 않은 실행의 부분 고유 인덱스, 실행 상태별 CHECK는 스키마에 선언했다. 시나리오의 최신 개정 외래키는 `DEFERRABLE INITIALLY DEFERRED`로, 개정본의 UPDATE·DELETE 거부와 실행의 상태 전이는 SQL 트리거로 추가했다. 생성 SQL은 복합 외래키가 참조할 고유 인덱스보다 먼저 나왔으므로, 적용 순서를 수동으로 바꾼 뒤 PGlite에서 확인했다. 저장소 포트와 어댑터는 조직 범위 조회·추가·커서 목록·잠금 조회·개수와 최근 24시간 저장 수 조회를 제공한다. `DrizzleUnitOfWork`가 새 저장소와 사용량 행 잠금을 같은 트랜잭션에 연결하고, 실패 시 사용량 증가를 되돌리는 테스트가 통과했다. 공통 커서는 수정 시각의 마이크로초와 UUID를 보존하며, 잘못된 형식은 DB에 보내기 전에 `VALIDATION_FAILED`로 거부한다.
+- 품질 명령(5-2 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 단위·통합 테스트 2,552개와 공개 E2E 186개가 통과했고, 전체 문장 커버리지는 96.23%, 분기 커버리지는 90.01%다. 마이그레이션 0004는 로컬 PGlite에만 적용했고, 운영 DB 적용은 단계 5의 main 반영 승인 뒤 확인한다. Clerk 설정이 없어 플랫폼 E2E는 대기한다.

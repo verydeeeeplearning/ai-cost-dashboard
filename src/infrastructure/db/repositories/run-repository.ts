@@ -1,0 +1,87 @@
+import { sql } from 'drizzle-orm'
+import type {
+  RunInsert,
+  RunRepository,
+  StoredRun,
+} from '@/application/platform/ports/project-repositories'
+import type { PlatformDatabase } from './platform-database'
+
+interface RunRow {
+  id: string
+  organization_id: string
+  revision_id: string
+  calculation_key: string | null
+  status: StoredRun['status']
+  completeness: StoredRun['completeness']
+  result_document: unknown | null
+  created_at: Date | string
+}
+
+function toRun(row: RunRow): StoredRun {
+  return {
+    id: row.id,
+    organizationId: row.organization_id,
+    revisionId: row.revision_id,
+    calculationKey: row.calculation_key,
+    status: row.status,
+    completeness: row.completeness,
+    resultDocument: row.result_document,
+    createdAt: new Date(row.created_at),
+  }
+}
+
+export class DrizzleRunRepository implements RunRepository {
+  constructor(private readonly database: PlatformDatabase) {}
+
+  async insert(run: RunInsert): Promise<void> {
+    await this.database.execute(sql`
+      insert into calculation_runs
+        (id, organization_id, revision_id, calculation_key, calculation_kind, status, completeness,
+         manifest, engine_version, engine_artifact_hash, catalog_release_id, input_hash,
+         result_document, result_schema_version, result_hash, result_summary, comparison_basis,
+         result_size_bytes, failure_code, duration_ms, requested_by, created_at, request_id)
+      values (${run.id}, ${run.organizationId}, ${run.revisionId}, ${run.calculationKey}, 'report',
+              ${run.status}, ${run.completeness}, ${JSON.stringify(run.manifest)}::jsonb,
+              ${run.engineVersion}, ${run.engineArtifactHash}, ${run.catalogReleaseId}, ${run.inputHash},
+              ${run.resultDocument === null ? null : JSON.stringify(run.resultDocument)}::jsonb,
+              ${run.resultSchemaVersion}, ${run.resultHash},
+              ${run.resultSummary === null ? null : JSON.stringify(run.resultSummary)}::jsonb,
+              ${run.comparisonBasis === null ? null : JSON.stringify(run.comparisonBasis)}::jsonb,
+              ${run.resultSizeBytes}, ${run.failureCode}, ${run.durationMs}, ${run.requestedBy},
+              ${run.createdAt}, ${run.requestId})
+    `)
+  }
+
+  async findInOrganizations(
+    id: string,
+    organizationIds: readonly string[],
+  ): Promise<StoredRun | null> {
+    if (organizationIds.length === 0) return null
+    const result = await this.database.execute(sql`
+      select id, organization_id, revision_id, calculation_key, status, completeness,
+             result_document, created_at from calculation_runs where id = ${id}
+        and organization_id in ${sql`(${sql.join(
+          organizationIds.map((value) => sql`${value}`),
+          sql`, `,
+        )})`}
+    `)
+    const row = result.rows[0] as RunRow | undefined
+    return row === undefined ? null : toRun(row)
+  }
+
+  async findCompletedByKey(
+    organizationId: string,
+    revisionId: string,
+    calculationKey: string,
+  ): Promise<StoredRun | null> {
+    const result = await this.database.execute(sql`
+      select id, organization_id, revision_id, calculation_key, status, completeness,
+             result_document, created_at from calculation_runs
+       where organization_id = ${organizationId} and revision_id = ${revisionId}
+         and calculation_key = ${calculationKey} and status = 'completed'
+       order by created_at desc, id desc limit 1
+    `)
+    const row = result.rows[0] as RunRow | undefined
+    return row === undefined ? null : toRun(row)
+  }
+}
