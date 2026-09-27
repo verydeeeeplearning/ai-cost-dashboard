@@ -1,6 +1,6 @@
 # Implementation Plan: 2차 개발 2B 플랫폼(DB, 로그인과 권한, 프로젝트·시나리오 관리, 승인 예산)
 
-**Status**: In Progress (2026-09-27 계획 승인, 단계 1 main 반영, 2026-09-28 단계 2 로컬 작업 시작)
+**Status**: In Progress (2026-09-27 계획 승인, 단계 1 main 반영, 2026-09-28 단계 2와 3 로컬 작업 진행)
 **Started**: 2026-09-27
 **Last Updated**: 2026-09-28
 **인수인계**: 다음 담당자는 [인수인계 문서](../HANDOVER.md)를 먼저 읽는다(2026-09-27 작성).
@@ -2740,30 +2740,30 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 ### Phase 3: 권한 모델, 조직과 초대, 감사 기록, API 공통 처리
 
 **Goal**: 역할과 권한의 도메인 규칙, 조직·구성원·초대 유스케이스, 추가만 가능한 감사 기록, 멱등 처리, 변경 요청의 공통 처리를 구현하고, 가짜 행위자로 조직 API를 통합 시험한다. Clerk 연결은 단계 4에서 수행하므로, 프로덕션의 인증 API는 단계 3 동안 503을 반환한다.
-**Status**: Pending
+**Status**: In Progress (2026-09-28, 단계 1 CI와 단계 2 운영 적용 대기 중 로컬 작업 선행)
 **예상 시간**: 14~18시간
 **선행 조건**: 단계 2 완료
 
 #### 3-1 권한 도메인
 
 **RED**
-- [ ] Test 3.1: `test/unit/domain/platform/access/authorize.test.ts`
+- [x] Test 3.1: `test/unit/domain/platform/access/authorize.test.ts`
   - 역할 6개 × 권한 6개 × 범위 2종의 표 기반 테스트(도메인 모델의 역할과 권한 표와 같은 기대값)
   - '익명 행위자는 unauthenticated다'
   - '다른 조직의 구성원 자격은 not_member다'
   - '제거된 구성원 자격은 권한을 주지 않는다'(행위자에 활성 자격만 포함되는지 확인)
-- [ ] Test 3.2: `test/unit/domain/platform/access/authorize.property.test.ts`(fast-check)
+- [x] Test 3.2: `test/unit/domain/platform/access/authorize.property.test.ts`(fast-check)
   - '조직 역할의 어떤 조합도 catalog.edit와 catalog.publish를 주지 않는다'
   - '플랫폼 역할의 어떤 조합도 조직 권한을 주지 않는다'
   - '권한 판단은 구성원 자격의 순서와 무관하다'
-- [ ] Test 3.3: `test/unit/domain/platform/access/required-permission.test.ts`
+- [x] Test 3.3: `test/unit/domain/platform/access/required-permission.test.ts`
   - '동작별 필요 권한 표의 모든 동작에 권한이 정의되어 있고, 표와 같다'
 
 **GREEN**
-- [ ] Task 3.4: `src/domain/platform/access/roles.ts`, `permissions.ts`, `authorize.ts`, `required-permission.ts`
+- [x] Task 3.4: `src/domain/platform/access/roles.ts`, `permissions.ts`, `authorize.ts`, `required-permission.ts`
 
 **REFACTOR**
-- [ ] Task 3.5: 역할과 권한 표를 상수 하나에서 만들고, 표 기반 테스트가 같은 상수를 사용하지 않도록(기대값을 테스트에 직접 기록) 분리한다
+- [x] Task 3.5: 역할과 권한 표를 상수 하나에서 만들고, 표 기반 테스트가 같은 상수를 사용하지 않도록(기대값을 테스트에 직접 기록) 분리한다
 
 #### 3-2 조직, 구성원, 초대 도메인
 
@@ -3684,13 +3684,13 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 |:---:|------|:---:|------|------|------|
 | 1 | In Progress | 88% | 2026-09-27 | | `phase2b-1`(main 반영) |
 | 2 | In Progress | 80% | 2026-09-28 | | |
-| 3 | Pending | 0% | | | |
+| 3 | In Progress | 14% | 2026-09-28 | | |
 | 4 | Pending | 0% | | | |
 | 5 | Pending | 0% | | | |
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
-Overall: 20%(2026-09-28, 단계 1의 하위 단계 8개 중 7개와 단계 2의 하위 단계 5개 중 4개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
+Overall: 22%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 하위 단계 5개 중 4개, 단계 3의 하위 단계 7개 중 1개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
 
 ## Notes & Learnings
 
@@ -3766,3 +3766,10 @@ Overall: 20%(2026-09-28, 단계 1의 하위 단계 8개 중 7개와 단계 2의 
 - 기존 데이터 확인(2-5 Quality Gate의 로컬 부분): 마이그레이션 `0000`만 적용한 PGlite DB에 테스트 행 1개를 먼저 추가했다. 다음으로 전체 마이그레이션과 기준정보 적재를 실행했고, 적용 기록은 2개가 되었으며, 기존 행의 ID 7이 유지되었다. 운영 DB의 `0001` 적용은 main push에 대한 사용자 확인과 GitHub CI 통과 뒤 확인해야 한다.
 - 변이 확인(단계 2): 같은 ID의 내용 충돌 거부를 제거한 변이는 U6 단위 테스트, DB 적재 통합 테스트, 실제 CLI 종료 코드 테스트의 3개가 검출했다. DB 릴리스 및 모델 목록 캐시의 키를 내용 해시에서 릴리스 ID로 바꾼 변이는 해시 변경 뒤 새 원문을 읽는 테스트 2개가 검출했다. A2와 기본 A4의 공개 캐시 머리글을 제거한 변이는 HTTP 통합 테스트 2개가 검출했다. 각 변이를 되돌린 뒤 관련 테스트 32개가 통과했다.
 - 품질 명령(2-5 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 배포 통합 테스트 5개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 98.48%, 분기 커버리지는 91.82%다. 운영 DB 적용과 단계 2의 사용자 확인이 남았으므로, 단계 2 Quality Gate와 Status는 완료로 표시하지 않았다.
+
+#### 단계 3 기록(진행 중)
+
+- 시작(2026-09-28): 단계 1의 GitHub CI와 단계 2의 운영 DB 적용은 사용자 조치를 기다린다. 사용자가 2B 계획 전체의 구현 완료를 요청했으므로, 원격 상태를 변경하지 않는 단계 3의 로컬 작업을 선행한다. 단계 2를 main에 반영하기 전에는 단계 3을 main에 반영하지 않는다.
+- RED 기록(3-1): 권한 판단, 속성 검사, 동작별 필요 권한의 테스트 파일 3개가 도메인 모듈 누락으로 실패했다.
+- GREEN과 REFACTOR 기록(3-1): 조직 역할 4개와 플랫폼 역할 2개를 6개 권한에 연결한 표를 `ROLE_PERMISSIONS` 상수 하나에 정의했다. 조직 권한은 대상 조직의 활성 구성원 자격에서만, 공개 기준정보 권한은 플랫폼 역할에서만 판단한다. 동작별 요구 조건은 권한 1개, 권한 모두 또는 하나, 활성 자격, 확인된 이메일, 공개 조회, 유효한 토큰으로 구분해 표의 모든 동작에 정의했다. 테스트의 기대 역할과 권한은 구현 상수를 사용하지 않고, 계획의 표에서 따로 기록했다.
+- 품질 명령(3-1, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 표 기반 테스트 72개를 포함한 권한 도메인 테스트 82개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 98.45%, 분기 커버리지는 91.84%다. 권한 도메인 폴더의 문장 커버리지는 91.30%를 확인한 뒤, 역할 목록 검사 1개를 추가했다. 도메인에서 외부 패키지를 가져오지 않는다.

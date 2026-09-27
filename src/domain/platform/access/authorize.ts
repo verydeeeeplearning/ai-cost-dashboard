@@ -1,0 +1,51 @@
+import { ROLE_PERMISSIONS, type Permission, type PermissionScope } from './permissions'
+import type { OrganizationRole, PlatformRole } from './roles'
+
+export interface ActiveMembership {
+  readonly organizationId: string
+  readonly roles: readonly OrganizationRole[]
+}
+
+export type Actor =
+  | { readonly kind: 'anonymous' }
+  | {
+      readonly kind: 'user'
+      readonly userId: string
+      readonly verifiedEmail: string | null
+      /** 제거된 자격은 포함하지 않는다. */
+      readonly memberships: readonly ActiveMembership[]
+      readonly platformRoles: readonly PlatformRole[]
+    }
+  | { readonly kind: 'system'; readonly source: 'clerk_webhook' | 'reference_seed' }
+
+export type AuthorizationResult =
+  | { readonly allowed: true }
+  | {
+      readonly allowed: false
+      readonly reason: 'unauthenticated' | 'not_member' | 'missing_permission'
+    }
+
+/** 조직 권한은 대상 조직의 활성 자격에서, 공개 기준정보 권한은 플랫폼 역할에서만 확인한다. */
+export function authorize(
+  actor: Actor,
+  permission: Permission,
+  scope: PermissionScope,
+): AuthorizationResult {
+  if (actor.kind !== 'user') {
+    return { allowed: false, reason: 'unauthenticated' }
+  }
+  if (scope.kind === 'organization') {
+    const membership = actor.memberships.find(
+      ({ organizationId }) => organizationId === scope.organizationId,
+    )
+    if (membership === undefined) {
+      return { allowed: false, reason: 'not_member' }
+    }
+    return membership.roles.some((role) => ROLE_PERMISSIONS[role].includes(permission))
+      ? { allowed: true }
+      : { allowed: false, reason: 'missing_permission' }
+  }
+  return actor.platformRoles.some((role) => ROLE_PERMISSIONS[role].includes(permission))
+    ? { allowed: true }
+    : { allowed: false, reason: 'missing_permission' }
+}
