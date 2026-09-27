@@ -3,11 +3,13 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
 const srcDir = fileURLToPath(new URL('./src', import.meta.url))
+// server-only는 Next.js 서버 번들에서만 빈 모듈이고, Vitest에서는 가져오는 즉시 예외를 던진다.
+const serverOnlyStub = fileURLToPath(new URL('./test/support/server-only.ts', import.meta.url))
 
 export default defineConfig({
   plugins: [react()],
   resolve: {
-    alias: { '@': srcDir },
+    alias: { '@': srcDir, 'server-only': serverOnlyStub },
   },
   test: {
     projects: [
