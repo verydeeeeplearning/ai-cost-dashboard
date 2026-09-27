@@ -1,8 +1,8 @@
 # Implementation Plan: 2차 개발 2B 플랫폼(DB, 로그인과 권한, 프로젝트·시나리오 관리, 승인 예산)
 
-**Status**: In Progress (2026-09-27 계획 승인, 단계 1 main 반영, 단계 1 잔여 확인 대기)
+**Status**: In Progress (2026-09-27 계획 승인, 단계 1 main 반영, 2026-09-28 단계 2 로컬 작업 시작)
 **Started**: 2026-09-27
-**Last Updated**: 2026-09-27
+**Last Updated**: 2026-09-28
 **인수인계**: 다음 담당자는 [인수인계 문서](../HANDOVER.md)를 먼저 읽는다(2026-09-27 작성).
 
 **CRITICAL INSTRUCTIONS**: 각 단계를 마친 뒤 다음 순서를 지킨다.
@@ -2640,24 +2640,24 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 ### Phase 2: 기준정보 DB 저장소와 조회 API
 
 **Goal**: 번들 기준정보를 DB에 적재하고, 2A 포트를 구현한 DB 기준정보 저장소가 JSON 저장소와 같은 결과를 반환함을 테스트로 확인한다. 또한 모듈 설계서 M01의 기준정보 조회 API 3개를 제공한다.
-**Status**: Pending
+**Status**: In Progress (2026-09-28, 단계 1의 GitHub CI 차단 중 로컬 작업 선행)
 **예상 시간**: 6~9시간
 **선행 조건**: 단계 1 완료
 
 #### 2-1 기준정보 스키마(마이그레이션 0001)
 
 **RED**
-- [ ] Test 2.1: `test/integration/db/reference-schema.test.ts`
+- [x] Test 2.1: `test/integration/db/reference-schema.test.ts`
   - '기본 릴리스 표시는 1개 행에만 허용한다'
   - 'scope가 organization이면 organization_id가 필요하고, public이면 organization_id가 없어야 한다'
   - '내용 해시는 16진수 64자 형식만 허용한다'
   - '모델 목록은 존재하는 릴리스만 참조한다'
 
 **GREEN**
-- [ ] Task 2.2: `src/infrastructure/db/schema/reference.ts`, `drizzle/0001_reference_data.sql`(생성, 부분 인덱스는 스키마에 선언)
+- [x] Task 2.2: `src/infrastructure/db/schema/reference.ts`, `drizzle/0001_reference_data.sql`(생성, 부분 인덱스는 스키마에 선언)
 
 **REFACTOR**
-- [ ] Task 2.3: 스키마 파일의 열 주석을 데이터 모델 절과 대조한다
+- [x] Task 2.3: 스키마 파일의 열 주석을 데이터 모델 절과 대조한다
 
 #### 2-2 내용 해시와 적재 유스케이스
 
@@ -3683,14 +3683,14 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 | 단계 | 상태 | 진행률 | 시작일 | 완료일 | 태그 |
 |:---:|------|:---:|------|------|------|
 | 1 | In Progress | 88% | 2026-09-27 | | `phase2b-1`(main 반영) |
-| 2 | Pending | 0% | | | |
+| 2 | In Progress | 20% | 2026-09-28 | | |
 | 3 | Pending | 0% | | | |
 | 4 | Pending | 0% | | | |
 | 5 | Pending | 0% | | | |
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
-Overall: 13%(2026-09-27, 단계 1의 하위 단계 8개 중 7개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
+Overall: 14%(2026-09-28, 단계 1의 하위 단계 8개 중 7개와 단계 2의 하위 단계 5개 중 1개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
 
 ## Notes & Learnings
 
@@ -3741,3 +3741,11 @@ Overall: 13%(2026-09-27, 단계 1의 하위 단계 8개 중 7개 완료. 1-7은 
 - Linux 글꼴(Task 1.40): Ubuntu 24.04에서 `fc-match`는 Pretendard, Malgun Gothic, Noto Sans KR에 DejaVu Sans를, `sans-serif:lang=ko`에 WenQuanYi Zen Hei를, Consolas와 monospace에 DejaVu Sans Mono를 선택했다. GitHub Actions의 `ubuntu-24.04` 실행 환경은 결제 문제로 아직 확인하지 못했다.
 - 추가 품질 명령(2026-09-27): Windows에서 `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 모두 통과했다. 커버리지 테스트는 기존과 같은 테스트 2,146개가 통과했고, 문장 커버리지는 98.68%, 분기 커버리지는 91.95%다. 빌드의 공개 조회 화면 6개는 정적 경로로 유지된다. 반면 GitHub CI는 계정 결제 문제로 작업을 시작하지 못해, 단계 1 Quality Gate는 완료로 표시하지 않았다.
 - 인수인계(2026-09-27): 사용자가 남은 작업을 다른 에이전트가 이어받는다고 알렸다. 따라서 `docs/HANDOVER.md`(현재 상태, 남은 작업, 작업 규칙, 환경 정보, 주의 사항), 저장소 루트의 `AGENTS.md`(작업 규칙 요약), `CLAUDE.md`(`AGENTS.md` 가져오기)를 추가했다. 또한 계획 문서는 지금부터 저장소의 파일을 직접 수정하고, 세션 임시 폴더의 조각 파일 방식은 사용하지 않는다.
+
+#### 단계 2 기록(진행 중)
+
+- 시작(2026-09-28): 단계 1의 GitHub CI는 계정 결제 문제로 차단되어 있다. 사용자가 2B 계획 전체의 구현 완료를 요청했으므로, 인수인계 문서 3.2절에 따라 단계 2의 로컬 작업을 선행한다. 단계 1 Quality Gate가 통과하기 전에는 단계 2를 main에 반영하거나 작업 브랜치를 push하지 않는다.
+- RED 기록(2-1): `test/integration/db/reference-schema.test.ts`에 기본 릴리스의 단일 표시, scope와 organization_id의 일치, 릴리스와 모델 목록의 해시 형식, 모델 목록의 릴리스 참조를 확인하는 테스트 4개를 먼저 작성했다. 마이그레이션 0001을 만들기 전에는 4개 모두 `reference_releases` 테이블이 없어서 실패했다.
+- GREEN 기록(2-1): Drizzle 스키마에서 기준정보 릴리스 13열과 모델 목록 4열을 선언하고, `pnpm db:generate --name=reference_data`로 `0001_reference_data.sql`을 생성했다. 기본 릴리스의 부분 고유 인덱스, scope와 organization_id의 일치 제약, 양쪽 내용 해시의 형식 제약, 모델 목록의 외래키를 스키마에서 생성했다. 마이그레이션 적용 뒤 Test 2.1의 4개, 마이그레이션 순서와 적용 기록 테스트 5개, `pnpm db:check`가 통과했다.
+- REFACTOR 기록(2-1): 열 주석을 데이터 모델 절의 17열과 대조했다. 데이터 모델의 공통 문자열 길이 규칙에 따라 title은 1~200자, price_as_of는 1~64자, loaded_by_source는 1~100자로 정했고, 릴리스 ID, 통화 코드, 검증 상태, 2B의 published 상태도 CHECK 제약으로 확인한다. `organization_id`는 조직 테이블을 만드는 단계 3 전이므로, scope와 값의 유무만 확인하고, 조직 외래키는 추가하지 않았다.
+- 품질 명령(2-1, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 모두 통과했다. 공개 E2E 184개가 통과했고, 빌드의 공개 조회 화면 6개는 정적 경로다. 전체 문장 커버리지는 98.60%, 분기 커버리지는 91.95%다. 단계 2 Quality Gate의 운영 DB 적용과 GitHub CI 확인은 아직 수행하지 않았다.

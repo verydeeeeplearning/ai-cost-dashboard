@@ -1,0 +1,228 @@
+{
+  "id": "2ba0aeff-f80f-4157-98ed-909dadb56b27",
+  "prevId": "2192d80a-f615-4597-98f7-0f1063c06211",
+  "version": "7",
+  "dialect": "postgresql",
+  "tables": {
+    "public.model_catalogs": {
+      "name": "model_catalogs",
+      "schema": "",
+      "columns": {
+        "release_id": {
+          "name": "release_id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "content": {
+          "name": "content",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "content_hash": {
+          "name": "content_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "loaded_at": {
+          "name": "loaded_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        }
+      },
+      "indexes": {},
+      "foreignKeys": {
+        "model_catalogs_release_id_reference_releases_id_fk": {
+          "name": "model_catalogs_release_id_reference_releases_id_fk",
+          "tableFrom": "model_catalogs",
+          "tableTo": "reference_releases",
+          "columnsFrom": [
+            "release_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "restrict",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "ck_model_catalogs_content_hash": {
+          "name": "ck_model_catalogs_content_hash",
+          "value": "\"model_catalogs\".\"content_hash\" ~ '^[0-9a-f]{64}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
+    "public.reference_releases": {
+      "name": "reference_releases",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "text",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "scope": {
+          "name": "scope",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "organization_id": {
+          "name": "organization_id",
+          "type": "uuid",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "title": {
+          "name": "title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "currency": {
+          "name": "currency",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "price_as_of": {
+          "name": "price_as_of",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "verification": {
+          "name": "verification",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'published'"
+        },
+        "is_default": {
+          "name": "is_default",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
+        "content": {
+          "name": "content",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "content_hash": {
+          "name": "content_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "loaded_at": {
+          "name": "loaded_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "loaded_by_source": {
+          "name": "loaded_by_source",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        }
+      },
+      "indexes": {
+        "ux_reference_releases_default": {
+          "name": "ux_reference_releases_default",
+          "columns": [
+            {
+              "expression": "is_default",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": true,
+          "where": "\"reference_releases\".\"is_default\"",
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "ck_reference_releases_id": {
+          "name": "ck_reference_releases_id",
+          "value": "\"reference_releases\".\"id\" ~ '^[a-z0-9][a-z0-9-]*$'"
+        },
+        "ck_reference_releases_scope": {
+          "name": "ck_reference_releases_scope",
+          "value": "\"reference_releases\".\"scope\" in ('public', 'organization')"
+        },
+        "ck_reference_releases_organization_scope": {
+          "name": "ck_reference_releases_organization_scope",
+          "value": "(\"reference_releases\".\"scope\" = 'organization') = (\"reference_releases\".\"organization_id\" is not null)"
+        },
+        "ck_reference_releases_title": {
+          "name": "ck_reference_releases_title",
+          "value": "char_length(\"reference_releases\".\"title\") between 1 and 200"
+        },
+        "ck_reference_releases_currency": {
+          "name": "ck_reference_releases_currency",
+          "value": "\"reference_releases\".\"currency\" ~ '^[A-Z]{3}$'"
+        },
+        "ck_reference_releases_price_as_of": {
+          "name": "ck_reference_releases_price_as_of",
+          "value": "char_length(\"reference_releases\".\"price_as_of\") between 1 and 64"
+        },
+        "ck_reference_releases_verification": {
+          "name": "ck_reference_releases_verification",
+          "value": "\"reference_releases\".\"verification\" in ('unverified', 'verified')"
+        },
+        "ck_reference_releases_status": {
+          "name": "ck_reference_releases_status",
+          "value": "\"reference_releases\".\"status\" = 'published'"
+        },
+        "ck_reference_releases_content_hash": {
+          "name": "ck_reference_releases_content_hash",
+          "value": "\"reference_releases\".\"content_hash\" ~ '^[0-9a-f]{64}$'"
+        },
+        "ck_reference_releases_loaded_by_source": {
+          "name": "ck_reference_releases_loaded_by_source",
+          "value": "char_length(\"reference_releases\".\"loaded_by_source\") between 1 and 100"
+        }
+      },
+      "isRLSEnabled": false
+    }
+  },
+  "enums": {},
+  "schemas": {},
+  "sequences": {},
+  "roles": {},
+  "policies": {},
+  "views": {},
+  "_meta": {
+    "columns": {},
+    "schemas": {},
+    "tables": {}
+  }
+}
