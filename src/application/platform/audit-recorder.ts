@@ -21,7 +21,7 @@ export async function recordAuditEvent(
   input: AuditRecordInput,
   log: AuditLog,
 ): Promise<void> {
-  if (context.actor.kind === 'anonymous') {
+  if (context.actor.kind !== 'user' && context.actor.kind !== 'system') {
     throw new PlatformError('UNAUTHENTICATED')
   }
   const specification = AUDIT_ACTION_SPECS[input.action]

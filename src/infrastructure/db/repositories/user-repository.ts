@@ -25,6 +25,32 @@ function toUser(row: UserRow): StoredUser {
 export class DrizzleUserRepository implements UserRepository {
   constructor(private readonly database: PlatformDatabase) {}
 
+  async findById(id: string): Promise<StoredUser | null> {
+    const result = await this.database.execute(sql`
+      select id, clerk_user_id, email, display_name, profile_synced_at, deleted_at
+        from users where id = ${id}
+    `)
+    const row = result.rows[0] as UserRow | undefined
+    return row === undefined ? null : toUser(row)
+  }
+
+  async findByEmail(email: string): Promise<StoredUser | null> {
+    const result = await this.database.execute(sql`
+      select id, clerk_user_id, email, display_name, profile_synced_at, deleted_at
+        from users where email = ${email} and deleted_at is null limit 1
+    `)
+    const row = result.rows[0] as UserRow | undefined
+    return row === undefined ? null : toUser(row)
+  }
+
+  async listByEmail(email: string): Promise<readonly StoredUser[]> {
+    const result = await this.database.execute(sql`
+      select id, clerk_user_id, email, display_name, profile_synced_at, deleted_at
+        from users where email = ${email} and deleted_at is null order by id
+    `)
+    return (result.rows as unknown as UserRow[]).map(toUser)
+  }
+
   async findByClerkUserId(clerkUserId: string): Promise<StoredUser | null> {
     const result = await this.database.execute(sql`
       select id, clerk_user_id, email, display_name, profile_synced_at, deleted_at
@@ -35,13 +61,28 @@ export class DrizzleUserRepository implements UserRepository {
   }
 
   async insertIfAbsent(
-    user: Pick<StoredUser, 'id' | 'clerkUserId' | 'email' | 'displayName'>,
+    user: Pick<StoredUser, 'id' | 'clerkUserId' | 'email' | 'displayName'> & {
+      readonly profileSyncedAt?: Date
+    },
   ): Promise<boolean> {
     const result = await this.database.execute(sql`
-      insert into users (id, clerk_user_id, email, display_name)
-      values (${user.id}, ${user.clerkUserId}, ${user.email}, ${user.displayName})
+      insert into users (id, clerk_user_id, email, display_name, profile_synced_at)
+      values (${user.id}, ${user.clerkUserId}, ${user.email}, ${user.displayName}, ${user.profileSyncedAt ?? null})
       on conflict (clerk_user_id) do nothing returning id
     `)
     return result.rows.length === 1
+  }
+
+  async updateProfile(
+    id: string,
+    email: string | null,
+    displayName: string | null,
+    syncedAt: Date,
+  ): Promise<void> {
+    await this.database.execute(sql`
+      update users set email = ${email}, display_name = ${displayName},
+             profile_synced_at = ${syncedAt}, updated_at = ${syncedAt}
+       where id = ${id} and deleted_at is null
+    `)
   }
 }

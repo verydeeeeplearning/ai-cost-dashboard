@@ -1362,7 +1362,7 @@ type Member = {
 type Invitation = {
   id: string
   organization: { id: string; name: string }
-  email: string
+  email: string | null // 계정 삭제로 폐기한 초대에서는 null이다
   roles: OrganizationRole[]
   status: 'pending' | 'expired' | 'accepted' | 'declined' | 'revoked' // expired는 만료 시각이 지난 pending을 응답에서 표시하는 값이다
   invitedBy: UserRef
@@ -2850,25 +2850,25 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 3-5 계정과 조직 유스케이스
 
 **RED**
-- [ ] Test 3.25: `test/unit/application/platform/use-cases/identity/*.test.ts`(U2, U3, 가짜 신원 공급자)
+- [x] Test 3.25: `test/unit/application/platform/use-cases/identity/*.test.ts`(U2, U3, 가짜 신원 공급자)
   - '첫 요청은 사용자, 개인 조직, 관리자 역할, 조직 사용량 행, organization.created 감사 기록을 만든다'
   - '동시에 생성하다 고유 제약이 충돌하면, 기존 사용자를 반환한다'
   - '프로필은 24시간이 지난 경우에만 갱신한다'
   - 'PLATFORM_ADMIN_EMAILS의 이메일이면, 플랫폼 관리자 역할을 부여하고, 목록에서 제외되면, environment 출처의 역할을 회수한다'
   - '확인된 이메일이 없으면, 플랫폼 관리자 역할을 부여하지 않는다'
-- [ ] Test 3.26: `test/unit/application/platform/use-cases/organizations/*.test.ts`(U10~U21)
+- [x] Test 3.26: `test/unit/application/platform/use-cases/organizations/*.test.ts`(U10~U21)
   - 유스케이스마다 권한별 결과(허용, NOT_FOUND, FORBIDDEN, UNAUTHENTICATED), 규칙 위반 코드, 감사 동작과 details
   - '초대 수락은 신원 공급자에서 다시 조회한 이메일로 비교한다'
   - '제거된 구성원 자격이 있는 사용자의 초대 수락은 자격을 다시 활성화한다'
   - 'U21은 감사 기록(`origin: 'audit'`)만 반환한다'. 개정본 기록과 계산 실행 기록의 병합은 단계 5에서 추가한다(Test 5.17)
-- [ ] Test 3.27: `test/integration/db/organizations-flow.test.ts`(PGlite)
+- [x] Test 3.27: `test/integration/db/organizations-flow.test.ts`(PGlite)
   - '역할 변경과 감사 기록이 같은 트랜잭션에 저장되고, 마지막 관리자 위반은 둘 다 저장하지 않는다'
 
 **GREEN**
-- [ ] Task 3.28: `src/application/platform/use-cases/identity/*.ts`, `organizations/*.ts`, DTO
+- [x] Task 3.28: `src/application/platform/use-cases/identity/*.ts`, `organizations/*.ts`, DTO
 
 **REFACTOR**
-- [ ] Task 3.29: 조직 유스케이스의 공통 흐름(대상 조회, 권한 확인, 잠금)을 `AccessGuard`와 저장소 함수로 정리한다
+- [x] Task 3.29: 조직 유스케이스의 공통 흐름(대상 조회, 권한 확인, 잠금)을 `AccessGuard`와 저장소 함수로 정리한다
 
 #### 3-6 변경 요청의 공통 처리
 
@@ -3684,13 +3684,13 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 |:---:|------|:---:|------|------|------|
 | 1 | In Progress | 88% | 2026-09-27 | | `phase2b-1`(main 반영) |
 | 2 | In Progress | 80% | 2026-09-28 | | |
-| 3 | In Progress | 57% | 2026-09-28 | | |
+| 3 | In Progress | 71% | 2026-09-28 | | |
 | 4 | Pending | 0% | | | |
 | 5 | Pending | 0% | | | |
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
-Overall: 27%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 하위 단계 5개 중 4개, 단계 3의 하위 단계 7개 중 4개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
+Overall: 29%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 하위 단계 5개 중 4개, 단계 3의 하위 단계 7개 중 5개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
 
 ## Notes & Learnings
 
@@ -3785,3 +3785,7 @@ Overall: 27%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - REFACTOR 기록(3-4): 저장소별 행 변환 함수 1개가 raw SQL의 `timestamptz` 문자열을 `Date`로 변환한다. 초대와 구성원 상태 변경은 변경한 행이 있는지 반환해 경합을 판별하고, 만료 멱등 키는 요청한 키를 우선해 최대 100행만 삭제한다. 기존 배포 테스트의 마이그레이션 수 2개 고정 기대값은 실제 마이그레이션 파일 수와 비교하도록 바꿨다. 작업 단위는 단계 3의 사용자, 조직, 구성원, 초대, 플랫폼 역할, 사용량 저장소를 트랜잭션 안에 제공한다. 저장소와 작업 단위의 PGlite 통합 테스트 18개가 통과했다.
 - 품질 명령(3-4 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 전체 테스트 2,337개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 98.01%, 분기 커버리지는 91.76%이고, DB 저장소 폴더의 문장 커버리지는 94.96%다. 조회 화면 6개는 정적 경로로 유지된다. 마이그레이션 0002는 로컬 PGlite에서만 적용했고, 운영 DB에는 적용하지 않았다.
 - 배정 수정(3-4): 처음 생성한 0002에 웹훅 이벤트 테이블을 포함했으나, 계획의 마이그레이션 표는 웹훅 이벤트 테이블을 단계 4의 0003에 배정한다. 0002는 운영에 적용되지 않았으므로, 0002를 다시 생성해 웹훅 이벤트 테이블을 제외했다. 단계 4에서 웹훅 이벤트 테이블을 추가한다. 수정 뒤 관련 통합 테스트 26개, 전체 테스트 2,337개, `db:check`, 타입 검사, 린트, 형식 검사, 계층 검사, 빌드, 의존성 감사가 통과했고, 전체 문장 커버리지는 98.02%다. 공개 E2E는 수정 전에 184개가 통과했으며, 공개 화면 코드는 변경하지 않았다.
+- RED 기록(3-5): U2·U3 단위 테스트 파일 2개와 조직·초대 유스케이스 단위 테스트 파일 2개가 모듈 누락으로 실패했다. 같은 이메일의 여러 계정 중 활성 구성원을 찾지 못하는 테스트 1개, 삭제 계정의 재등록과 다른 Clerk ID로 초대를 처리하는 테스트 2개가 구현 뒤 실패했고, 해당 조회와 계정 확인을 수정한 뒤 통과했다. Test 3.27의 PGlite 통합 테스트는 계획의 RED 순서와 달리 GREEN 뒤에 추가했다. 따라서 다음 재검토에서 마지막 관리자 확인과 감사 기록 추가의 변이를 주입해, 해당 통합 테스트의 검출력을 확인한다.
+- GREEN과 REFACTOR 기록(3-5): U2는 확인된 프로필을 첫 로그인과 24시간 경과 뒤에 조회하고, 사용자, 개인 조직, 관리자 자격, 사용량 행, 감사 기록을 한 트랜잭션에 추가한다. 같은 Clerk ID의 동시 요청 2개는 PGlite에서 사용자와 조직 1개만 만들었다. U3와 U10은 활성 구성원의 조직을 가입 순서와 권한으로 반환한다. U11~U14는 조직 범위 조회, 현재 역할 재조회, 조직 행 잠금, 마지막 관리자 규칙, 감사 기록을 공유한다. U15~U20은 초대 만료 표시, 중복·한도 확인, 개인 조직의 팀 전환, 현재 확인된 이메일 비교, 제거된 자격 재활성화와 상태 전이를 구현했다. U21은 감사 기록만 `origin: 'audit'`로 반환하고, 구성원·사용자·조직·초대의 현재 표시 이름을 조회한다. 개정본과 계산 실행 기록 병합은 계획대로 단계 5에 추가한다.
+- 응답 형식(3-5): 계정 삭제로 폐기한 초대의 DB 이메일은 null이므로, B6의 전체 초대 목록이 개인정보를 다시 표시하지 않도록 Invitation 응답의 email을 `string | null`로 정했다. B3, B6, B12의 limit과 cursor 해석, Page 포장은 API 경로를 만드는 3-7에서 연결한다. U4와 U5는 계획의 Task 4.24에서 Clerk 웹훅과 함께 구현한다.
+- 품질 명령(3-5 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 전체 테스트 2,391개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 97.68%, 분기 커버리지는 91.32%이고, 새 신원·조직 유스케이스 폴더의 문장 커버리지는 각각 92.75%, 90.17%다. 공개 조회 화면 6개는 정적 경로로 유지된다.

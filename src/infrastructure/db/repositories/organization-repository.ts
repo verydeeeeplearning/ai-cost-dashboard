@@ -27,6 +27,14 @@ export class DrizzleOrganizationRepository implements OrganizationRepository {
     private readonly inTransaction = false,
   ) {}
 
+  async insert(organization: Organization): Promise<void> {
+    await this.database.execute(sql`
+      insert into organizations (id, name, kind, created_by, created_at, updated_at)
+      values (${organization.id}, ${organization.name}, ${organization.kind},
+              ${organization.createdBy}, ${organization.createdAt}, ${organization.createdAt})
+    `)
+  }
+
   async findInOrganizations(
     id: string,
     organizationIds: readonly string[],
@@ -46,6 +54,12 @@ export class DrizzleOrganizationRepository implements OrganizationRepository {
   async rename(id: string, name: string): Promise<void> {
     await this.database.execute(sql`
       update organizations set name = ${name}, updated_at = now() where id = ${id}
+    `)
+  }
+
+  async setKind(id: string, kind: Organization['kind']): Promise<void> {
+    await this.database.execute(sql`
+      update organizations set kind = ${kind}, updated_at = now() where id = ${id}
     `)
   }
 

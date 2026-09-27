@@ -24,6 +24,13 @@ function toUsage(row: UsageRow): StoredOrganizationUsage {
 export class DrizzleOrganizationUsageRepository implements OrganizationUsageRepository {
   constructor(private readonly database: PlatformDatabase) {}
 
+  async insert(organizationId: string, now: Date): Promise<void> {
+    await this.database.execute(sql`
+      insert into organization_usage (organization_id, revision_count, stored_bytes, updated_at)
+      values (${organizationId}, 0, 0, ${now})
+    `)
+  }
+
   async find(organizationId: string): Promise<StoredOrganizationUsage | null> {
     const result = await this.database.execute(sql`
       select organization_id, revision_count, stored_bytes, updated_at

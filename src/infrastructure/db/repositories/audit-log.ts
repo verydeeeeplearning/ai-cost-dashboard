@@ -1,5 +1,10 @@
 import { sql, type SQL } from 'drizzle-orm'
-import type { AuditLog, NewAuditEvent } from '@/application/platform/ports/audit-log'
+import type {
+  AuditListQuery,
+  AuditLog,
+  AuditReader,
+  NewAuditEvent,
+} from '@/application/platform/ports/audit-log'
 import type { AuditAction } from '@/domain/platform/audit/audit-action'
 import type { AuditEvent } from '@/domain/platform/audit/audit-event'
 import type { PlatformDatabase } from './platform-database'
@@ -40,16 +45,7 @@ function toAuditEvent(row: AuditRow): AuditEvent {
   }
 }
 
-export interface AuditListQuery {
-  readonly limit: number
-  readonly from?: Date
-  readonly to?: Date
-  readonly actions?: readonly AuditAction[]
-  readonly actorUserId?: string
-  readonly cursor?: { readonly id: number; readonly occurredAt: Date }
-}
-
-export class DrizzleAuditLog implements AuditLog {
+export class DrizzleAuditLog implements AuditLog, AuditReader {
   constructor(private readonly database: PlatformDatabase) {}
 
   async append(event: NewAuditEvent): Promise<void> {

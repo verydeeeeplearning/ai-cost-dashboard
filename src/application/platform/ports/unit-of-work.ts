@@ -1,4 +1,4 @@
-import type { AuditLog } from './audit-log'
+import type { AuditLog, AuditReader } from './audit-log'
 import type { IdempotencyStore } from './idempotency-store'
 import type {
   InvitationRepository,
@@ -16,6 +16,7 @@ export interface TransactionalPorts {
 }
 
 export interface IdentityTransactionalPorts extends TransactionalPorts {
+  readonly audit: AuditLog & AuditReader
   readonly users: UserRepository
   readonly organizations: OrganizationRepository
   readonly memberships: MembershipRepository

@@ -8,6 +8,7 @@ export interface ActiveMembership {
 
 export type Actor =
   | { readonly kind: 'anonymous' }
+  | { readonly kind: 'registration_required'; readonly clerkUserId: string }
   | {
       readonly kind: 'user'
       readonly userId: string

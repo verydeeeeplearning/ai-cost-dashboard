@@ -25,6 +25,27 @@ function toMembership(row: MembershipRow): Membership {
 export class DrizzleMembershipRepository implements MembershipRepository {
   constructor(private readonly database: PlatformDatabase) {}
 
+  async insert(membership: Membership): Promise<void> {
+    await this.database.execute(sql`
+      insert into memberships
+        (organization_id, user_id, roles, status, joined_at, created_at, updated_at)
+      values (${membership.organizationId}, ${membership.userId},
+              array[${sql.join(
+                membership.roles.map((role) => sql`${role}`),
+                sql`, `,
+              )}]::text[],
+              ${membership.status}, ${membership.joinedAt}, ${membership.joinedAt}, ${membership.joinedAt})
+    `)
+  }
+
+  async listByUser(userId: string): Promise<readonly Membership[]> {
+    const result = await this.database.execute(sql`
+      select organization_id, user_id, roles, status, joined_at from memberships
+       where user_id = ${userId} and status = 'active' order by joined_at, organization_id
+    `)
+    return (result.rows as unknown as MembershipRow[]).map(toMembership)
+  }
+
   async listByOrganization(organizationId: string): Promise<readonly Membership[]> {
     const result = await this.database.execute(sql`
       select organization_id, user_id, roles, status, joined_at from memberships
@@ -40,6 +61,52 @@ export class DrizzleMembershipRepository implements MembershipRepository {
     `)
     const row = result.rows[0] as MembershipRow | undefined
     return row === undefined ? null : toMembership(row)
+  }
+
+  async findAny(organizationId: string, userId: string): Promise<Membership | null> {
+    const result = await this.database.execute(sql`
+      select organization_id, user_id, roles, status, joined_at from memberships
+       where organization_id = ${organizationId} and user_id = ${userId}
+    `)
+    const row = result.rows[0] as MembershipRow | undefined
+    return row === undefined ? null : toMembership(row)
+  }
+
+  async reactivate(
+    organizationId: string,
+    userId: string,
+    roles: readonly OrganizationRole[],
+    joinedAt: Date,
+  ): Promise<boolean> {
+    const result = await this.database.execute(sql`
+      update memberships
+         set status = 'active', roles = array[${sql.join(
+           roles.map((role) => sql`${role}`),
+           sql`, `,
+         )}]::text[],
+             joined_at = ${joinedAt}, removed_at = null, updated_at = ${joinedAt}
+       where organization_id = ${organizationId} and user_id = ${userId} and status = 'removed'
+      returning user_id
+    `)
+    return result.rows.length === 1
+  }
+
+  async updateRoles(
+    organizationId: string,
+    userId: string,
+    roles: readonly OrganizationRole[],
+  ): Promise<boolean> {
+    const result = await this.database.execute(sql`
+      update memberships
+         set roles = array[${sql.join(
+           roles.map((role) => sql`${role}`),
+           sql`, `,
+         )}]::text[],
+             updated_at = now()
+       where organization_id = ${organizationId} and user_id = ${userId} and status = 'active'
+      returning user_id
+    `)
+    return result.rows.length === 1
   }
 
   async remove(organizationId: string, userId: string, removedAt: Date): Promise<boolean> {

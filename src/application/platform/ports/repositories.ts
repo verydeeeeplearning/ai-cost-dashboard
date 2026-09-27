@@ -18,29 +18,61 @@ export interface StoredUser {
 }
 
 export interface UserRepository {
+  findById(id: string): Promise<StoredUser | null>
+  findByEmail(email: string): Promise<StoredUser | null>
+  listByEmail(email: string): Promise<readonly StoredUser[]>
   findByClerkUserId(clerkUserId: string): Promise<StoredUser | null>
   insertIfAbsent(
-    user: Pick<StoredUser, 'id' | 'clerkUserId' | 'email' | 'displayName'>,
+    user: Pick<StoredUser, 'id' | 'clerkUserId' | 'email' | 'displayName'> & {
+      readonly profileSyncedAt?: Date
+    },
   ): Promise<boolean>
+  updateProfile(
+    id: string,
+    email: string | null,
+    displayName: string | null,
+    syncedAt: Date,
+  ): Promise<void>
 }
 
 export interface OrganizationRepository {
+  insert(organization: Organization): Promise<void>
   findInOrganizations(id: string, organizationIds: readonly string[]): Promise<Organization | null>
   rename(id: string, name: string): Promise<void>
+  setKind(id: string, kind: Organization['kind']): Promise<void>
   lockForUpdate(id: string): Promise<Organization | null>
 }
 
 export interface MembershipRepository {
+  insert(membership: Membership): Promise<void>
+  listByUser(userId: string): Promise<readonly Membership[]>
   listByOrganization(organizationId: string): Promise<readonly Membership[]>
   findActive(organizationId: string, userId: string): Promise<Membership | null>
+  findAny(organizationId: string, userId: string): Promise<Membership | null>
+  reactivate(
+    organizationId: string,
+    userId: string,
+    roles: readonly OrganizationRole[],
+    joinedAt: Date,
+  ): Promise<boolean>
+  updateRoles(
+    organizationId: string,
+    userId: string,
+    roles: readonly OrganizationRole[],
+  ): Promise<boolean>
   remove(organizationId: string, userId: string, removedAt: Date): Promise<boolean>
 }
 
 export interface StoredInvitation extends Omit<Invitation, 'email'> {
   readonly email: string | null
+  readonly invitedBy: string
+  readonly createdAt: Date
 }
 
 export interface InvitationRepository extends OrganizationScopedRepository<StoredInvitation> {
+  findById(id: string): Promise<StoredInvitation | null>
+  listByOrganization(organizationId: string): Promise<readonly StoredInvitation[]>
+  listPendingByEmail(email: string): Promise<readonly StoredInvitation[]>
   findPending(organizationId: string, email: string): Promise<StoredInvitation | null>
   insert(input: {
     readonly id: string
@@ -87,6 +119,7 @@ export interface StoredOrganizationUsage {
 }
 
 export interface OrganizationUsageRepository {
+  insert(organizationId: string, now: Date): Promise<void>
   find(organizationId: string): Promise<StoredOrganizationUsage | null>
   add(organizationId: string, revisions: number, bytes: number): Promise<void>
 }
