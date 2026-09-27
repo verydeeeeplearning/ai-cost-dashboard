@@ -483,6 +483,12 @@ describe('조직 API B1~B12와 계정 API C1~C2', () => {
       ['B6', `/api/organizations/${ORG_ID}/invitations?status=unknown`],
       ['B12', `/api/organizations/${ORG_ID}/audit-events?cursor=invalid`],
       ['B12', `/api/organizations/${ORG_ID}/audit-events?actorUserId=invalid`],
+      ['B12', `/api/organizations/${ORG_ID}/audit-events?action=calculation&cursor=invalid`],
+      ['B12', `/api/organizations/${ORG_ID}/audit-events?action=calculation&from=invalid`],
+      [
+        'B12',
+        `/api/organizations/${ORG_ID}/audit-events?action=calculation&from=2026-09-02T00%3A00%3A00.000Z&to=2026-09-01T00%3A00%3A00.000Z`,
+      ],
     ] as const) {
       const response = await callRoute(handlers[id], request(path), { organizationId: ORG_ID })
       expect(response).toMatchObject({ status: 422, body: { code: 'VALIDATION_FAILED' } })

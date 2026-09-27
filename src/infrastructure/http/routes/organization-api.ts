@@ -258,10 +258,6 @@ export function createOrganizationApiRoutes(
       const limit = readLimit(search)
       const group = search.get('action')
       const actions = auditGroup(group)
-      if (group === 'calculation') {
-        await listAudit.execute(context, organizationId, { limit: 1 })
-        return { status: 200, body: { items: [], nextCursor: null } }
-      }
       const cursor = decodeAuditCursor(search.get('cursor'))
       const from = readDate(search.get('from'))
       const to = readDate(search.get('to'))
@@ -276,6 +272,10 @@ export function createOrganizationApiRoutes(
         ...(from === null ? {} : { from }),
         ...(to === null ? {} : { to }),
         ...(actorUserId === undefined ? {} : { actorUserId }),
+      }
+      if (group === 'calculation') {
+        await listAudit.execute(context, organizationId, { ...query, limit: 1 })
+        return { status: 200, body: { items: [], nextCursor: null } }
       }
       const items = await listAudit.execute(context, organizationId, query)
       const last = items.at(-1)
