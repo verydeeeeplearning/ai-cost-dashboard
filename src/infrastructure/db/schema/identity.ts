@@ -163,9 +163,3 @@ export const invitations = pgTable(
     ),
   ],
 )
-
-export const webhookEvents = pgTable('webhook_events', {
-  svixId: text('svix_id').primaryKey(),
-  eventType: text('event_type').notNull(),
-  receivedAt: timestamp('received_at', { withTimezone: true }).notNull().defaultNow(),
-})

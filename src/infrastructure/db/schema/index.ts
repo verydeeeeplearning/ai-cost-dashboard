@@ -3,14 +3,7 @@
  * reference.ts에 선언하고, 이후 테이블은 영역별 파일(identity, audit 등)에 추가한다.
  */
 export { modelCatalogs, referenceReleases } from './reference'
-export {
-  users,
-  organizations,
-  memberships,
-  platformRoles,
-  invitations,
-  webhookEvents,
-} from './identity'
+export { users, organizations, memberships, platformRoles, invitations } from './identity'
 export { auditEvents } from './audit'
 export { idempotencyKeys } from './idempotency'
 export { organizationUsage } from './usage'

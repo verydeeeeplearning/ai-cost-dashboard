@@ -13,7 +13,7 @@
 | 부분 인덱스, CHECK 제약 | Drizzle 스키마에 선언한다(`drizzle-kit generate`가 SQL을 만든다) |
 | 트리거, 트리거 함수, 지연 확인 외래키(`DEFERRABLE INITIALLY DEFERRED`) | Drizzle 스키마로 표현할 수 없으므로, 생성한 SQL 파일에 직접 작성한다. 스키마 변경 없이 직접 작성하는 SQL만 필요하면, `pnpm exec drizzle-kit generate --custom --name=<이름>`으로 빈 파일을 만든다 |
 
-`0002_identity_and_audit.sql`은 신원과 조직 관련 테이블 9개를 추가하고, `audit_events`의 수정, 삭제, 전체 삭제를 거부하는 트리거 2개를 연결한다. 현재 0002는 로컬 PGlite에서만 적용해 검증했으며, 운영 DB에는 적용하지 않았다.
+`0002_identity_and_audit.sql`은 신원과 조직 관련 테이블 8개를 추가하고, `audit_events`의 수정, 삭제, 전체 삭제를 거부하는 트리거 2개를 연결한다. 웹훅 이벤트 테이블은 계획에 따라 단계 4의 마이그레이션 0003에 추가한다. 현재 0002는 로컬 PGlite에서만 적용해 검증했으며, 운영 DB에는 적용하지 않았다.
 
 직접 작성한 부분은 파일마다 `-- [직접 작성]` 주석으로 시작하고, 생성한 부분과 구분한다. 또한 직접 작성한 SQL 문 사이에는 `--> statement-breakpoint`를 추가해야 한다. PGlite의 적용 함수는 구분 표시 단위로 SQL 문을 1개씩 실행하기 때문이다. 따라서 구분하지 않은 여러 SQL 문은 테스트 DB에서 실패한다. 예를 들어 `drizzle/0000_foundation.sql`은 트리거 함수 2개를 `--> statement-breakpoint`로 구분한다.
 

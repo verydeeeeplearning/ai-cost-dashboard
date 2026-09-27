@@ -1,5 +1,5 @@
 {
-  "id": "ebe48e92-0205-4238-807d-79df539e36db",
+  "id": "b1a5094e-47c5-43e2-8b0e-00741e3a74fc",
   "prevId": "2ba0aeff-f80f-4157-98ed-909dadb56b27",
   "version": "7",
   "dialect": "postgresql",
@@ -1159,38 +1159,6 @@
           "value": "\"users\".\"email\" is null or \"users\".\"email\" = lower(\"users\".\"email\")"
         }
       },
-      "isRLSEnabled": false
-    },
-    "public.webhook_events": {
-      "name": "webhook_events",
-      "schema": "",
-      "columns": {
-        "svix_id": {
-          "name": "svix_id",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true
-        },
-        "event_type": {
-          "name": "event_type",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "received_at": {
-          "name": "received_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        }
-      },
-      "indexes": {},
-      "foreignKeys": {},
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {},
       "isRLSEnabled": false
     }
   },
