@@ -28,6 +28,11 @@ export const ERROR_RESPONSES: Readonly<
     retryable: false,
     message: '변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.',
   },
+  RELEASE_NOT_FOUND: {
+    status: 404,
+    retryable: false,
+    message: '기준정보 릴리스를 찾을 수 없다.',
+  },
 })
 
 /** 오류 응답 본문이다. fieldErrors와 details는 값이 있을 때만 포함한다. */

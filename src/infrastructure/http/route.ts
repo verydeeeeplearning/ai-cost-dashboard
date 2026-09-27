@@ -1,3 +1,4 @@
+import { ApplicationError } from '@/application/errors'
 import { PlatformError, type PlatformErrorCode } from '@/application/platform/platform-errors'
 import type { PlatformComponent, PlatformConfig } from '@/infrastructure/config/platform-config'
 import {
@@ -152,6 +153,9 @@ function toFailure(error: unknown): Failure {
       errorName: null,
       db: null,
     }
+  }
+  if (error instanceof ApplicationError && error.code === 'RELEASE_NOT_FOUND') {
+    return { code: 'RELEASE_NOT_FOUND', options: {}, errorName: null, db: null }
   }
   const classification = classifyDatabaseError(error)
   const db =

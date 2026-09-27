@@ -1,0 +1,220 @@
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { valueOrThrow } from '@/application/errors'
+import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
+import { LoadReferenceRelease } from '@/application/platform/catalog/load-reference-release'
+import {
+  createServerContainer,
+  type ServerContainer,
+} from '@/infrastructure/config/server-container'
+import { DrizzleReferenceReleaseStore } from '@/infrastructure/db/repositories/reference-release-store'
+import {
+  createCatalogModelsRoute,
+  createCatalogReleaseRoute,
+  createCurrentCatalogRoute,
+} from '@/infrastructure/http/routes/catalog'
+import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
+import { BundledReferenceReleaseParser } from '@/infrastructure/parsers/reference-release-parser'
+import { JsonModelCatalogRepository } from '@/infrastructure/reference-data/json-model-catalog-repository'
+import { JsonReferenceDataRepository } from '@/infrastructure/reference-data/json-reference-data-repository'
+import workbookCatalog from '@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json'
+import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
+import { createTestDatabase, type TestDatabase } from '../../support/db'
+import { callRoute } from '../../support/http'
+
+const RELEASE_ID = workbookRelease.releaseId
+const DB_ENV = { DATABASE_URL: 'postgresql://postgres@localhost:5433/postgres?sslmode=disable' }
+
+describe('공개 기준정보 API(A2~A4)', () => {
+  let database: TestDatabase
+  let container: ServerContainer
+
+  beforeEach(async () => {
+    database = await createTestDatabase()
+    valueOrThrow(
+      await new LoadReferenceRelease({
+        store: new DrizzleReferenceReleaseStore(database.db),
+        parser: new BundledReferenceReleaseParser(),
+        hasher: new Sha256Hasher(),
+      }).execute({
+        releaseDocument: workbookRelease,
+        catalogDocument: workbookCatalog,
+        isDefault: true,
+      }),
+    )
+    container = createServerContainer(DB_ENV, { database: database.db, log: () => {} })
+  })
+
+  afterEach(async () => {
+    await database.close()
+  })
+
+  it('A2는 기본 릴리스의 요약과 내용 해시를 반환하고, 공개 캐시 머리글을 설정한다', async () => {
+    const response = await callRoute(
+      createCurrentCatalogRoute(container),
+      new Request('http://localhost:3000/api/catalog/current'),
+    )
+
+    expect(response.status).toBe(200)
+    expect(response.headers.get('cache-control')).toBe('public, max-age=60, s-maxage=300')
+    expect(response.body).toMatchObject({
+      releaseId: RELEASE_ID,
+      title: workbookRelease.title,
+      priceAsOf: workbookRelease.priceAsOf,
+      verification: workbookRelease.verification,
+      contentHash: '160fe2268ada95add0d961b9fcf052e9c2567d617e1a8b9ccc684dc7fcea32cc',
+    })
+    expect((response.body as { loadedAt: string }).loadedAt).toMatch(
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/,
+    )
+  })
+
+  it('A3은 릴리스 요약을 반환하고, 없는 릴리스는 404 RELEASE_NOT_FOUND다', async () => {
+    const route = createCatalogReleaseRoute(container)
+    const request = (id: string) => new Request(`http://localhost:3000/api/catalog/releases/${id}`)
+
+    const found = await callRoute(route, request(RELEASE_ID), { releaseId: RELEASE_ID })
+    const missing = await callRoute(route, request('missing-release'), {
+      releaseId: 'missing-release',
+    })
+
+    expect(found.status).toBe(200)
+    expect(found.headers.get('cache-control')).toBe('public, max-age=3600, s-maxage=86400')
+    expect(found.body).toMatchObject({
+      releaseId: RELEASE_ID,
+      scope: 'public',
+      currency: 'USD',
+      status: 'published',
+      contentHash: '160fe2268ada95add0d961b9fcf052e9c2567d617e1a8b9ccc684dc7fcea32cc',
+      workloadSets: [{ id: 'enterprise' }, { id: 'tasks' }],
+      deploymentOptionCount: 13,
+      exchangeRates: [{ currency: 'KRW' }],
+    })
+    expect(missing.status).toBe(404)
+    expect(missing.body).toMatchObject({ code: 'RELEASE_NOT_FOUND' })
+    expect(missing.headers.get('cache-control')).toBe('no-store')
+  })
+
+  it('A4는 2A 모델 목록 DTO와 같은 구조를 반환한다', async () => {
+    const jsonReferenceData = new JsonReferenceDataRepository([workbookRelease], RELEASE_ID)
+    const jsonCatalogs = new JsonModelCatalogRepository({
+      [RELEASE_ID]: async () => workbookCatalog,
+    })
+    const expected = valueOrThrow(
+      await new ListModelCatalog({
+        referenceData: jsonReferenceData,
+        catalogs: jsonCatalogs,
+      }).execute(),
+    )
+
+    const response = await callRoute(
+      createCatalogModelsRoute(container),
+      new Request('http://localhost:3000/api/catalog/models'),
+    )
+
+    expect(response.status).toBe(200)
+    expect(response.body).toEqual(expected)
+    expect(response.headers.get('cache-control')).toContain('public')
+  })
+
+  it('플랫폼 설정이 없으면, A2~A4는 503 PLATFORM_NOT_CONFIGURED다', async () => {
+    const unconfigured = createServerContainer({}, { log: () => {} })
+    const routes = [
+      [createCurrentCatalogRoute(unconfigured), '/api/catalog/current', {}],
+      [
+        createCatalogReleaseRoute(unconfigured),
+        `/api/catalog/releases/${RELEASE_ID}`,
+        { releaseId: RELEASE_ID },
+      ],
+      [createCatalogModelsRoute(unconfigured), '/api/catalog/models', {}],
+    ] as const
+
+    for (const [route, path, params] of routes) {
+      const response = await callRoute(route, new Request(`http://localhost:3000${path}`), params)
+      expect(response.status).toBe(503)
+      expect(response.body).toMatchObject({ code: 'PLATFORM_NOT_CONFIGURED' })
+    }
+  })
+
+  it('기본 릴리스 표시가 없으면, A2는 503 STORAGE_UNAVAILABLE이다', async () => {
+    await database.client.query('update reference_releases set is_default = false')
+
+    const response = await callRoute(
+      createCurrentCatalogRoute(container),
+      new Request('http://localhost:3000/api/catalog/current'),
+    )
+
+    expect(response.status).toBe(503)
+    expect(response.body).toMatchObject({ code: 'STORAGE_UNAVAILABLE' })
+  })
+
+  it('조직 범위 릴리스는 익명 릴리스 요약과 모델 목록 API에서 반환하지 않는다', async () => {
+    const organizationReleaseId = 'organization-release'
+    await database.client.query('update reference_releases set is_default = false')
+    await database.client.query(
+      `insert into reference_releases
+         (id, scope, organization_id, title, currency, price_as_of, verification, status,
+          is_default, content, content_hash, loaded_by_source)
+       values ($1, 'organization', $2, '조직 기준정보', 'USD', '2026-06', 'unverified',
+               'published', true, $3::jsonb, $4, 'bundle')`,
+      [
+        organizationReleaseId,
+        '00000000-0000-4000-8000-000000000001',
+        JSON.stringify({ ...workbookRelease, releaseId: organizationReleaseId }),
+        'a'.repeat(64),
+      ],
+    )
+    await database.client.query(
+      `insert into model_catalogs (release_id, content, content_hash)
+       values ($1, $2::jsonb, $3)`,
+      [
+        organizationReleaseId,
+        JSON.stringify({ ...workbookCatalog, releaseId: organizationReleaseId }),
+        'b'.repeat(64),
+      ],
+    )
+
+    const release = await callRoute(
+      createCatalogReleaseRoute(container),
+      new Request(`http://localhost:3000/api/catalog/releases/${organizationReleaseId}`),
+      { releaseId: organizationReleaseId },
+    )
+    const models = await callRoute(
+      createCatalogModelsRoute(container),
+      new Request(`http://localhost:3000/api/catalog/models?releaseId=${organizationReleaseId}`),
+    )
+    const current = await callRoute(
+      createCurrentCatalogRoute(container),
+      new Request('http://localhost:3000/api/catalog/current'),
+    )
+
+    expect(current.status).toBe(503)
+    expect(current.body).toMatchObject({ code: 'STORAGE_UNAVAILABLE' })
+    expect(release.status).toBe(404)
+    expect(release.body).toMatchObject({ code: 'RELEASE_NOT_FOUND' })
+    expect(models.status).toBe(404)
+    expect(models.body).toMatchObject({ code: 'RELEASE_NOT_FOUND' })
+  })
+
+  it('Authorization 머리글이 있는 기준정보 응답은 공개 캐시를 허용하지 않는다', async () => {
+    const request = (path: string) =>
+      new Request(`http://localhost:3000${path}`, {
+        headers: { Authorization: 'Bearer test-token' },
+      })
+    const responses = await Promise.all([
+      callRoute(createCurrentCatalogRoute(container), request('/api/catalog/current')),
+      callRoute(
+        createCatalogReleaseRoute(container),
+        request(`/api/catalog/releases/${RELEASE_ID}`),
+        { releaseId: RELEASE_ID },
+      ),
+      callRoute(createCatalogModelsRoute(container), request('/api/catalog/models')),
+    ])
+
+    expect(responses.map(({ status }) => status)).toEqual([200, 200, 200])
+    expect(responses.map(({ headers }) => headers.get('cache-control'))).toEqual([
+      'no-store',
+      'no-store',
+      'no-store',
+    ])
+  })
+})

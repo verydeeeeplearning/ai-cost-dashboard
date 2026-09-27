@@ -1,5 +1,8 @@
 import 'server-only'
+import { GetCatalogRelease } from '@/application/platform/catalog/get-catalog-release'
+import { GetCurrentCatalog } from '@/application/platform/catalog/get-current-catalog'
 import { GetPlatformHealth } from '@/application/platform/use-cases/health/get-platform-health'
+import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import {
   parsePlatformConfig,
   type EnvironmentVariables,
@@ -19,7 +22,13 @@ export interface ServerContainer {
   readonly config: PlatformConfig
   readonly routes: RouteDependencies
   readonly getPlatformHealth: GetPlatformHealth
-  readonly catalog: CatalogRepositories | null
+  readonly catalog: ServerCatalog | null
+}
+
+export interface ServerCatalog extends CatalogRepositories {
+  readonly getCurrentCatalog: GetCurrentCatalog
+  readonly getCatalogRelease: GetCatalogRelease
+  readonly listModelCatalog: ListModelCatalog
 }
 
 export interface ServerContainerOptions {
@@ -58,7 +67,19 @@ export function createServerContainer(
   }
   const config = parsed.ok ? parsed.config : UNCONFIGURED
   const executor = config.database === null ? null : (options.database ?? connect(config))
-  const catalog = selectCatalogRepositories(executor)
+  const repositories = selectCatalogRepositories(executor)
+  const catalog: ServerCatalog | null =
+    repositories === null
+      ? null
+      : Object.freeze({
+          ...repositories,
+          getCurrentCatalog: new GetCurrentCatalog(repositories),
+          getCatalogRelease: new GetCatalogRelease(repositories),
+          listModelCatalog: new ListModelCatalog({
+            referenceData: repositories.referenceData,
+            catalogs: repositories.modelCatalogs,
+          }),
+        })
   const ids = new CryptoIdGenerator()
   return Object.freeze({
     config,

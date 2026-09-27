@@ -2701,17 +2701,17 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 2-4 기준정보 조회 API
 
 **RED**
-- [ ] Test 2.15: `test/integration/http/catalog.test.ts`
+- [x] Test 2.15: `test/integration/http/catalog.test.ts`
   - 'A2는 기본 릴리스의 요약과 내용 해시를 반환하고, 공개 캐시 머리글을 설정한다'
   - 'A3은 릴리스 요약을 반환하고, 없는 릴리스는 404 RELEASE_NOT_FOUND다'
   - 'A4는 2A 모델 목록 DTO와 같은 구조를 반환한다'
   - '플랫폼 설정이 없으면, 503 PLATFORM_NOT_CONFIGURED다'
 
 **GREEN**
-- [ ] Task 2.16: U7, U8, U9의 서버 구성과 경로 `src/app/api/catalog/current/route.ts`, `src/app/api/catalog/releases/[releaseId]/route.ts`, `src/app/api/catalog/models/route.ts`
+- [x] Task 2.16: U7, U8, U9의 서버 구성과 경로 `src/app/api/catalog/current/route.ts`, `src/app/api/catalog/releases/[releaseId]/route.ts`, `src/app/api/catalog/models/route.ts`
 
 **REFACTOR**
-- [ ] Task 2.17: 기준정보 DTO 매퍼를 `src/application/platform/dtos/catalog.ts`로 정리한다
+- [x] Task 2.17: 기준정보 DTO 매퍼를 `src/application/platform/dtos/catalog.ts`로 정리한다
 
 #### 2-5 배포 적재와 확인
 
@@ -3683,14 +3683,14 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 | 단계 | 상태 | 진행률 | 시작일 | 완료일 | 태그 |
 |:---:|------|:---:|------|------|------|
 | 1 | In Progress | 88% | 2026-09-27 | | `phase2b-1`(main 반영) |
-| 2 | In Progress | 60% | 2026-09-28 | | |
+| 2 | In Progress | 80% | 2026-09-28 | | |
 | 3 | Pending | 0% | | | |
 | 4 | Pending | 0% | | | |
 | 5 | Pending | 0% | | | |
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
-Overall: 18%(2026-09-28, 단계 1의 하위 단계 8개 중 7개와 단계 2의 하위 단계 5개 중 3개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
+Overall: 20%(2026-09-28, 단계 1의 하위 단계 8개 중 7개와 단계 2의 하위 단계 5개 중 4개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
 
 ## Notes & Learnings
 
@@ -3758,3 +3758,6 @@ Overall: 18%(2026-09-28, 단계 1의 하위 단계 8개 중 7개와 단계 2의 
 - GREEN 기록(2-3): 기준정보 릴리스와 모델 목록의 DB 저장소가 2A 조회 포트를 구현하고, 내용 해시별로 검증 및 변환한 객체를 보관한다. DB와 JSON 저장소의 릴리스 및 모델 목록은 깊은 비교로 같고, 기본 릴리스 ID와 릴리스 목록도 같다. 또한 기본 시나리오 2개와 변형 시나리오 5개(원화 표시와 기간별 예산, 미산정 단가, 좌석형 선택, GPU 공유 비용 배분, 실험 설정)의 계산 키, JSON 내보내기 문서, 결과 해시가 같았다.
 - REFACTOR 기록(2-3): 서버 구성 루트는 `selectCatalogRepositories` 한 함수로 DB 저장소 2개를 선택한다. DB가 없거나 상태 확인 전용 모의 실행기만 있으면, 저장소를 만들지 않는다. 공개 화면의 브라우저 구성 루트는 계속 번들 JSON 저장소를 사용한다.
 - 품질 명령(2-3, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 관련 통합 테스트 21개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 98.48%, 분기 커버리지는 91.83%이며, DB 어댑터 폴더의 문장 커버리지는 91.63%다. 공개 조회 화면 6개는 정적 경로로 유지된다.
+- RED 기록(2-4): `test/integration/http/catalog.test.ts`는 API 경로 팩터리가 없어 파일 1개가 실패했다. 경로와 유스케이스를 추가한 뒤 A2~A4의 기본 응답, 404, 공개 캐시, 설정 누락을 확인하는 테스트 4개가 통과했다.
+- GREEN과 REFACTOR 기록(2-4): A2는 기본 릴리스의 내용 해시와 적재 시각을 반환하고, A3은 공개 릴리스의 견적 방식, 배포 방식 수, 환율, 알려진 문제를 DTO 매퍼로 요약한다. A4는 기존 2A `ListModelCatalog`를 DB 저장소에 연결하며, 결과 구조가 2A와 같다. 공개 응답은 A2에 60초/300초, A3에 3,600초/86,400초의 브라우저/CDN 캐시를 지정하고, Authorization 머리글이 있으면, 캐시를 사용하지 않는다. 또한 조직 범위 릴리스는 익명 A2~A4 응답에서 제외한다.
+- 품질 명령(2-4, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. HTTP 통합 테스트 7개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 98.48%, 분기 커버리지는 91.84%이고, Application 플랫폼 폴더 96.55%, DB 어댑터 폴더 92.31%, HTTP 어댑터 폴더 97.14%다. 빌드에서 A2~A4는 동적 경로이고, 기존 공개 조회 화면 6개는 정적 경로다.

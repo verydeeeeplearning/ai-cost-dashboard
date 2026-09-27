@@ -5,7 +5,11 @@ import type { FieldIssue } from '@/application/errors'
  * 표 전체로 확장한다.
  */
 export type PlatformErrorCode =
-  'INTERNAL_ERROR' | 'PLATFORM_NOT_CONFIGURED' | 'STORAGE_UNAVAILABLE' | 'INTEGRITY_VIOLATION'
+  | 'INTERNAL_ERROR'
+  | 'PLATFORM_NOT_CONFIGURED'
+  | 'STORAGE_UNAVAILABLE'
+  | 'INTEGRITY_VIOLATION'
+  | 'RELEASE_NOT_FOUND'
 
 export interface PlatformErrorOptions {
   /** 입력 항목별 오류다. 응답 본문의 fieldErrors가 된다. */
