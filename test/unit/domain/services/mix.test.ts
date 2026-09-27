@@ -13,7 +13,7 @@ import {
   type MixPeriod,
   type WorkloadMonthlyDemand,
 } from '@/domain/services/mix'
-import { calculatedCost, notApplicableCost, sumCosts } from '@/domain/value-objects/cost-value'
+import { calculatedCost, sumCosts } from '@/domain/value-objects/cost-value'
 import { tokenVolume } from '@/domain/value-objects/token-volume'
 import {
   apiOptionProps,
@@ -437,8 +437,33 @@ describe('buildDeploymentMix', () => {
     })
   })
 
-  describe('배분할 수 없는 공유 비용', () => {
-    it('대안을 선택한 업무의 수요가 모두 0이면 업무별 금액은 $0이 아니라 적용 불가다', () => {
+  describe('배분 기준 값의 합계가 0인 공유 비용', () => {
+    it('대안을 선택한 업무가 하나이고 수요가 0이면 공유 비용 전체를 그 업무 금액으로 배분해, 업무 금액의 합이 기간 합계와 같다', () => {
+      // Arrange: research만 neocloud-a100을 선택하고 수요가 0이다. neocloud-a100에는 월 $1,000의 인건비가 있다.
+      const zeroResearch = monthlyDemand('Y1').map((demand) =>
+        demand.workloadId === 'research'
+          ? { ...demand, monthly: tokenVolume(d('0'), d('0')) }
+          : demand,
+      )
+
+      // Act
+      const result = buildDeploymentMix(
+        mixInput(
+          { productivity: 'open-api-basic', research: 'neocloud-a100' },
+          { demands: zeroResearch },
+        ),
+      )
+
+      // Assert
+      const [period] = result.periods
+      const research = period?.workloads.find(({ workloadId }) => workloadId === 'research')
+      const gpu = period?.options.find(({ optionId }) => optionId === 'neocloud-a100')
+      expect(research?.cost).toEqual(calculatedCost(usd('12000')))
+      expect(gpu?.allocation.evidence.formulaId).toBe('shared.sole_workload_allocation')
+      expect(sumCosts(period?.workloads.map(({ cost }) => cost) ?? [])).toEqual(period?.total)
+    })
+
+    it('대안을 선택한 업무가 여럿이고 수요가 모두 0이면 공유 비용을 업무 수로 똑같이 나눠, 업무 금액의 합이 기간 합계와 같다', () => {
       // Arrange
       const withFee = createApiOption(
         apiOptionProps({
@@ -458,13 +483,16 @@ describe('buildDeploymentMix', () => {
         ),
       )
 
-      // Assert
+      // Assert: 토큰 비용은 $0이고, 월 $100 × 12개월 = $1,200의 고정비를 두 업무가 $600씩 부담한다.
       const [period] = result.periods
+      const api = period?.options.find(({ optionId }) => optionId === 'open-api-balanced')
       expect(period?.total).toEqual(calculatedCost(usd('1200')))
       expect(period?.workloads.map((workload) => workload.cost)).toEqual([
-        notApplicableCost('ZERO_ALLOCATION_WEIGHT'),
-        notApplicableCost('ZERO_ALLOCATION_WEIGHT'),
+        calculatedCost(usd('600')),
+        calculatedCost(usd('600')),
       ])
+      expect(api?.allocation.evidence.formulaId).toBe('shared.equal_workload_allocation')
+      expect(sumCosts(period?.workloads.map(({ cost }) => cost) ?? [])).toEqual(period?.total)
     })
   })
 

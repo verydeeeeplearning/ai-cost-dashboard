@@ -7,6 +7,7 @@ import {
   FakeReferenceDataRepository,
   measuredCurve,
   releaseWithPurchaseOption,
+  releaseWithRentalSoftwareFee,
   releaseWithSeatOption,
   RESPONSE_TARGET_50,
   syntheticRelease,
@@ -255,7 +256,7 @@ describe('BuildDeploymentMix', () => {
     ])
   })
 
-  it('사용량이 없는 업무에는 공유 비용을 배분하지 않고 적용 불가로 표시한다', async () => {
+  it('사용량이 없는 업무가 대안을 선택한 유일한 업무이면 공유 비용 전체를 그 업무에 배분한다', async () => {
     // Arrange
     const scenario = withParticipation(syntheticScenario(), { analysis: { Y1: '0', Y2: '0' } })
 
@@ -265,12 +266,49 @@ describe('BuildDeploymentMix', () => {
     // Assert
     const gpu = period?.options.find((option) => option.optionId === 'gpu-rental')
     expect(gpu?.sharedCost).toEqual(usd('0'))
+    expect(gpu?.allocations).toEqual([{ workloadId: 'analysis', cost: usd('0') }])
+    expect(gpu?.allocationEvidence.formulaId).toBe('shared.sole_workload_allocation')
+  })
+
+  it('사용량이 없는 업무 여럿이 같은 대안을 선택하면 공유 비용을 업무 수로 똑같이 나눠, 업무별 셀 누적 금액의 합이 대안의 누적 금액과 같다', async () => {
+    // Arrange: chat과 analysis가 gpu-rental을 선택하고 두 업무의 참여율이 0%다. gpu-rental에는 월 $100의 소프트웨어
+    // 비용이 있다.
+    const scenario = withParticipation(
+      syntheticScenario({
+        selection: { chat: 'gpu-rental', analysis: 'gpu-rental', agent: 'api-flagship' },
+      }),
+      { chat: { Y1: '0', Y2: '0' }, analysis: { Y1: '0', Y2: '0' } },
+    )
+
+    // Act
+    const view = await mixOf(scenario, releaseWithRentalSoftwareFee())
+
+    // Assert: 1년차 소프트웨어 비용 $1,200을 두 업무가 $600씩 부담한다.
+    const [period] = view.selected.periods
+    const gpu = period?.options.find((option) => option.optionId === 'gpu-rental')
     expect(gpu?.allocations).toEqual([
-      {
-        workloadId: 'analysis',
-        cost: { status: 'not_applicable', reasonCode: 'ZERO_ALLOCATION_WEIGHT' },
-      },
+      { workloadId: 'chat', cost: usd('600') },
+      { workloadId: 'analysis', cost: usd('600') },
     ])
+    expect(gpu?.allocationEvidence.formulaId).toBe('shared.equal_workload_allocation')
+    const rental = view.selected.options.find(({ optionId }) => optionId === 'gpu-rental')
+    const cells = ['chat', 'analysis'].map((workloadId) => cellOf(view, workloadId, 'gpu-rental'))
+    expect(cells.map((cell) => cell?.cumulative)).toEqual([usd('1200'), usd('1200')])
+    expect(rental?.cumulative).toEqual(usd('2400'))
+  })
+
+  it('사용량이 없는 기간의 고정비도 그 대안을 단독으로 선택한 업무의 금액에 포함하므로, 셀 누적 금액이 대안의 누적 금액과 같다', async () => {
+    // Arrange: analysis만 gpu-rental을 선택하고 1년차 참여율이 0%다. gpu-rental에는 월 $100의 소프트웨어 비용이 있다.
+    const scenario = withParticipation(syntheticScenario(), { analysis: { Y1: '0', Y2: '0.2' } })
+
+    // Act
+    const view = await mixOf(scenario, releaseWithRentalSoftwareFee())
+
+    // Assert: 1년차 금액은 소프트웨어 비용 12개월분이다.
+    const cell = cellOf(view, 'analysis', 'gpu-rental')
+    const rental = view.selected.options.find(({ optionId }) => optionId === 'gpu-rental')
+    expect(cell?.periods?.map(({ cost }) => cost)[0]).toEqual(usd('1200'))
+    expect(cell?.cumulative).toEqual(rental?.cumulative)
   })
 
   it('API 대안은 업무별 토큰 비용을 직접 비용으로 보여준다', async () => {

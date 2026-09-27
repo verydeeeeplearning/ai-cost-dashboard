@@ -474,23 +474,20 @@ function periodResult(
   workloads: readonly Workload[],
 ): MixPeriodResult {
   const workloadCosts = options.flatMap((option) =>
-    option.allocation.allocations.map((allocated) => {
-      // 공유 비용이 있는데 배분할 수 없으면 업무별 금액을 $0으로 표시하지 않고 적용 불가로 둔다.
-      const unallocated =
-        allocated.cost.status === 'not_applicable' && option.sharedCost.status !== 'not_applicable'
-      return Object.freeze({
+    // 업무 금액은 업무별 직접 비용과 공유 비용 배분액의 합이다. 공유 비용이 없는 대안(고정비가 없는 API 대안)의
+    // 배분액은 적용 불가이므로 합계에서 제외된다.
+    option.allocation.allocations.map((allocated) =>
+      Object.freeze({
         workloadId: allocated.key,
         optionId: option.optionId,
-        cost: unallocated
-          ? allocated.cost
-          : sumCosts([
-              ...option.directCosts
-                .filter(({ workloadId }) => workloadId === allocated.key)
-                .map(({ calculation }) => calculation.cost),
-              allocated.cost,
-            ]),
-      })
-    }),
+        cost: sumCosts([
+          ...option.directCosts
+            .filter(({ workloadId }) => workloadId === allocated.key)
+            .map(({ calculation }) => calculation.cost),
+          allocated.cost,
+        ]),
+      }),
+    ),
   )
   const result: MixPeriodResult = {
     periodId,

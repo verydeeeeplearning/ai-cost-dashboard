@@ -64,16 +64,149 @@ describe('allocateSharedCost', () => {
     )
   })
 
-  it('모든 업무의 토큰이 0이면 배분을 적용하지 않고 총액만 유지한다', () => {
-    // Act
-    const allocation = allocateSharedCost(calculatedCost(usd('1000')), weights('0', '0'))
+  describe('대안을 선택한 업무가 여럿이고 배분 기준 값의 합계가 0인 경우', () => {
+    it('토큰 비중 배분은 총액을 업무 수로 똑같이 나누고, 근거에 균등 배분 규칙을 기록한다', () => {
+      // Act
+      const allocation = allocateSharedCost(calculatedCost(usd('1000')), weights('0', '0'))
 
-    // Assert
-    expect(allocation.total).toEqual(calculatedCost(usd('1000')))
-    expect(allocation.allocations.map((item) => [item.share, item.cost])).toEqual([
-      [undefined, notApplicableCost('ZERO_ALLOCATION_WEIGHT')],
-      [undefined, notApplicableCost('ZERO_ALLOCATION_WEIGHT')],
-    ])
+      // Assert
+      expect(allocation.total).toEqual(calculatedCost(usd('1000')))
+      expect(allocation.allocations.map((item) => [item.share, item.cost])).toEqual([
+        [undefined, calculatedCost(usd('500'))],
+        [undefined, calculatedCost(usd('500'))],
+      ])
+      expect(allocation.evidence).toEqual({
+        formulaId: 'shared.equal_workload_allocation',
+        inputs: [
+          { name: 'total', value: '1000', unit: 'USD' },
+          { name: 'tokens:workload-1', value: '0', unit: 'tokens' },
+          { name: 'tokens:workload-2', value: '0', unit: 'tokens' },
+        ],
+        assumptions: [{ code: 'ALLOCATION_BASIS', value: 'equal_workloads' }],
+      })
+    })
+
+    it('나누어떨어지지 않으면 반올림 차이를 첫 업무에 더해 배분 전 총액을 보존한다', () => {
+      // Act
+      const allocation = allocateSharedCost(calculatedCost(usd('1000')), weights('0', '0', '0'))
+
+      // Assert
+      expect(allocation.allocations.map((item) => item.cost)).toEqual([
+        calculatedCost(usd('333.333333333334')),
+        calculatedCost(usd('333.333333333333')),
+        calculatedCost(usd('333.333333333333')),
+      ])
+      expect(sumCosts(allocation.allocations.map((item) => item.cost))).toEqual(
+        calculatedCost(usd('1000')),
+      )
+    })
+
+    it('사용자 수 비중 배분은 총액을 업무 수로 똑같이 나누고, 근거에 사용자가 없는 업무의 균등 배분 규칙을 기록한다', () => {
+      // Act
+      const allocation = allocateSharedCost(
+        calculatedCost(usd('1200')),
+        weights('0', '0'),
+        'user_share',
+      )
+
+      // Assert
+      expect(allocation.allocations.map((item) => item.cost)).toEqual([
+        calculatedCost(usd('600')),
+        calculatedCost(usd('600')),
+      ])
+      expect(allocation.evidence.formulaId).toBe('shared.equal_workload_seat_allocation')
+      expect(allocation.evidence.assumptions).toEqual([
+        { code: 'ALLOCATION_BASIS', value: 'equal_workloads_without_users' },
+      ])
+    })
+
+    it('총액이 미산정이면 업무마다 같은 사유의 미산정이고, 근거에 균등 배분 규칙을 기록한다', () => {
+      // Act
+      const allocation = allocateSharedCost(
+        unknownCost('MISSING_THROUGHPUT', ['throughputPerGpu'], usd('500')),
+        weights('0', '0'),
+      )
+
+      // Assert
+      expect(allocation.allocations.map((item) => item.cost)).toEqual([
+        unknownCost('MISSING_THROUGHPUT', ['throughputPerGpu']),
+        unknownCost('MISSING_THROUGHPUT', ['throughputPerGpu']),
+      ])
+      expect(allocation.evidence.formulaId).toBe('shared.equal_workload_allocation')
+    })
+
+    it('총액이 적용 불가이면 배분할 비용이 없으므로 규칙을 적용하지 않는다', () => {
+      // Act
+      const allocation = allocateSharedCost(notApplicableCost('NOT_SELECTED'), weights('0', '0'))
+
+      // Assert
+      expect(allocation.allocations.map((item) => item.cost)).toEqual([
+        notApplicableCost('ZERO_ALLOCATION_WEIGHT'),
+        notApplicableCost('ZERO_ALLOCATION_WEIGHT'),
+      ])
+      expect(allocation.evidence.formulaId).toBe('shared.token_share_allocation')
+      expect(allocation.evidence.assumptions).toEqual([
+        { code: 'ALLOCATION_BASIS', value: 'token_share' },
+      ])
+    })
+  })
+
+  describe('대안을 선택한 업무가 하나이고 배분 기준 값이 0인 경우', () => {
+    it('토큰 비중 배분은 총액 전체를 그 업무에 배분하고, 근거에 토큰이 없는 업무의 규칙을 기록한다', () => {
+      // Act
+      const allocation = allocateSharedCost(calculatedCost(usd('1000')), weights('0'))
+
+      // Assert
+      expect(allocation.allocations.map((item) => [item.share, item.cost])).toEqual([
+        [undefined, calculatedCost(usd('1000'))],
+      ])
+      expect(allocation.evidence).toEqual({
+        formulaId: 'shared.sole_workload_allocation',
+        inputs: [
+          { name: 'total', value: '1000', unit: 'USD' },
+          { name: 'tokens:workload-1', value: '0', unit: 'tokens' },
+        ],
+        assumptions: [{ code: 'ALLOCATION_BASIS', value: 'sole_workload' }],
+      })
+    })
+
+    it('사용자 수 비중 배분은 총액 전체를 그 업무에 배분하고, 근거에 사용자가 없는 업무의 규칙을 기록한다', () => {
+      // Act
+      const allocation = allocateSharedCost(calculatedCost(usd('1200')), weights('0'), 'user_share')
+
+      // Assert
+      expect(allocation.allocations.map((item) => item.cost)).toEqual([calculatedCost(usd('1200'))])
+      expect(allocation.evidence.formulaId).toBe('shared.sole_workload_seat_allocation')
+      expect(allocation.evidence.assumptions).toEqual([
+        { code: 'ALLOCATION_BASIS', value: 'sole_workload_without_users' },
+      ])
+    })
+
+    it('총액이 미산정이면 산정한 부분 금액을 포함한 총액을 그대로 배분한다', () => {
+      // Arrange
+      const total = unknownCost('MISSING_THROUGHPUT', ['throughputPerGpu'], usd('500'))
+
+      // Act
+      const allocation = allocateSharedCost(total, weights('0'))
+
+      // Assert
+      expect(allocation.allocations.map((item) => item.cost)).toEqual([total])
+      expect(allocation.evidence.formulaId).toBe('shared.sole_workload_allocation')
+    })
+
+    it('총액이 적용 불가이면 배분할 비용이 없으므로 규칙을 적용하지 않는다', () => {
+      // Act
+      const allocation = allocateSharedCost(notApplicableCost('NOT_SELECTED'), weights('0'))
+
+      // Assert
+      expect(allocation.allocations.map((item) => item.cost)).toEqual([
+        notApplicableCost('ZERO_ALLOCATION_WEIGHT'),
+      ])
+      expect(allocation.evidence.formulaId).toBe('shared.token_share_allocation')
+      expect(allocation.evidence.assumptions).toEqual([
+        { code: 'ALLOCATION_BASIS', value: 'token_share' },
+      ])
+    })
   })
 
   it('총액이 미산정이면 배분 결과도 같은 사유의 미산정이다', () => {

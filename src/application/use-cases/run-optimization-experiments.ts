@@ -1,20 +1,15 @@
-import type { EvidenceDto } from '@/application/dtos/common'
-import {
-  SOLE_SEAT_WORKLOAD_ALLOCATION,
-  SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA,
-  SOLE_WORKLOAD_ALLOCATION,
-  SOLE_WORKLOAD_ALLOCATION_FORMULA,
-  type CombinedExperimentDto,
-  type ExperimentImpactDto,
-  type ExperimentOutcomeDto,
-  type ExperimentResultDto,
-  type ExperimentScopeDto,
-  type ExperimentSkipDto,
-  type ExperimentsViewDto,
-  type ExperimentTotalsDto,
-  type ExperimentWorkloadDto,
-  type ExperimentWorkloadPeriodDto,
-  type ExperimentWorkloadRefDto,
+import type {
+  CombinedExperimentDto,
+  ExperimentImpactDto,
+  ExperimentOutcomeDto,
+  ExperimentResultDto,
+  ExperimentScopeDto,
+  ExperimentSkipDto,
+  ExperimentsViewDto,
+  ExperimentTotalsDto,
+  ExperimentWorkloadDto,
+  ExperimentWorkloadPeriodDto,
+  ExperimentWorkloadRefDto,
 } from '@/application/dtos/experiments-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { Result } from '@/application/errors'
@@ -51,10 +46,9 @@ import {
   type ModelRoutingExperiment,
   type SkipDetail,
 } from '@/domain/services/experiment'
-import type { MixInput, MixPeriodResult, MixResult, MixWorkloadCost } from '@/domain/services/mix'
-import { ASSUMPTION_CODES, FORMULA_IDS } from '@/domain/services/formula-ids'
-import { EXPERIMENT_IMPACT_CODES, REASON_CODES } from '@/domain/shared/reason-codes'
-import { sumCosts, unknownCost, type CostValue } from '@/domain/value-objects/cost-value'
+import type { MixInput, MixResult } from '@/domain/services/mix'
+import { EXPERIMENT_IMPACT_CODES } from '@/domain/shared/reason-codes'
+import { sumCosts, type CostValue } from '@/domain/value-objects/cost-value'
 import type { Decimal } from '@/domain/value-objects/decimal'
 
 /**
@@ -219,14 +213,14 @@ function workloadTotal(result: MixResult, workloadIds: readonly string[]): CostV
     result.periods.flatMap((period) =>
       period.workloads
         .filter((entry) => workloadIds.includes(entry.workloadId))
-        .map((entry) => attributionOf(period, entry).cost),
+        .map(({ cost }) => cost),
     ),
   )
 }
 
 /**
  * 업무 하나의 기간별 금액과 근거다. 원래 요청(workloadId)과 모델 구성 실험으로 나눈 요청(routedIds)의 금액을 기간
- * 순서대로 나열하며, 금액은 업무 누적 금액과 같은 배분 규칙(attributionOf)을 사용한다.
+ * 순서대로 나열하며, 금액은 계산 엔진이 업무에 배분한 금액이므로 업무 누적 금액의 구성과 같다.
  */
 function workloadPeriods(
   result: MixResult,
@@ -239,83 +233,15 @@ function workloadPeriods(
       .filter((entry) => entry.workloadId === workloadId || routedIds.includes(entry.workloadId))
       .map((entry) => {
         const option = period.options.find(({ optionId }) => optionId === entry.optionId)
-        const { cost, wholeOption } = attributionOf(period, entry)
-        const evidence =
-          option === undefined ? [] : workloadOptionEvidence(option, entry.workloadId)
         return {
           periodId: period.periodId,
           optionId: entry.optionId,
           routed: entry.workloadId !== workloadId,
-          cost: display.cost(cost),
-          evidence: wholeOption ? evidence.map(soleWorkloadBasis) : evidence,
+          cost: display.cost(entry.cost),
+          evidence: option === undefined ? [] : workloadOptionEvidence(option, entry.workloadId),
         }
       }),
   )
-}
-
-/** 업무 하나의 기간 금액이다. wholeOption은 토큰이 없는 업무에 대안 비용 전체를 사용했는지 여부다. */
-interface Attribution {
-  readonly cost: CostValue
-  readonly wholeOption: boolean
-}
-
-/**
- * 배분 가중치가 없는 업무의 금액이다. 상위 모델 비중이 0이면 원래 업무의 토큰이 0이 되어, 계산 엔진은 원래 대안의 공유
- * 비용(고정비)을 토큰 비중으로 배분하지 않고 적용 불가로 처리한다. 또한 좌석형 대안을 선택한 업무의 사용자 수가
- * 0명이면 좌석형 대안의 비용을 사용자 수 비중으로 배분하지 않는다. 반면 배분하지 않은 비용은 대안 합계에 남으므로,
- * 업무 금액에서 제외하면 업무별 차이의 합이 전체 차이와 달라진다. 따라서 배분 가중치가 없는 업무가 대안을 선택한
- * 유일한 업무이면 대안 비용 전체를 업무 금액으로 사용하고, 여러 업무가 함께 선택했으면 배분할 기준이 없으므로 미산정으로
- * 처리한다.
- */
-function attributionOf(period: MixPeriodResult, entry: MixWorkloadCost): Attribution {
-  const option = period.options.find(({ optionId }) => optionId === entry.optionId)
-  if (
-    option === undefined ||
-    entry.cost.status !== 'not_applicable' ||
-    option.sharedCost.status === 'not_applicable'
-  ) {
-    return { cost: entry.cost, wholeOption: false }
-  }
-  return option.workloadIds.length === 1
-    ? { cost: option.cost, wholeOption: true }
-    : { cost: unknownCost(REASON_CODES.zeroAllocationWeight, []), wholeOption: false }
-}
-
-/**
- * 배분 산식별로 대안 비용 전체를 업무 금액으로 사용한 규칙의 산식 ID와 배분 기준이다. 토큰 비중 배분은 토큰이 없는
- * 업무의 규칙을, 좌석형 대안의 사용자 수 비중 배분은 사용자가 없는 업무의 규칙을 기록한다.
- */
-const SOLE_WORKLOAD_BASES: ReadonlyMap<
-  string,
-  { readonly formulaId: string; readonly basis: string }
-> = new Map([
-  [
-    FORMULA_IDS.sharedAllocation,
-    { formulaId: SOLE_WORKLOAD_ALLOCATION_FORMULA, basis: SOLE_WORKLOAD_ALLOCATION },
-  ],
-  [
-    FORMULA_IDS.sharedUserAllocation,
-    { formulaId: SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA, basis: SOLE_SEAT_WORKLOAD_ALLOCATION },
-  ],
-])
-
-/**
- * 대안 비용 전체를 업무 금액으로 사용했으면 공유 비용 배분 근거의 산식 ID와 배분 기준을 그 규칙으로 바꾼다. 배분
- * 기준이 아닌 가정과 다른 근거는 바꾸지 않는다.
- */
-function soleWorkloadBasis(evidence: EvidenceDto): EvidenceDto {
-  const rule = SOLE_WORKLOAD_BASES.get(evidence.formulaId)
-  if (rule === undefined) {
-    return evidence
-  }
-  return {
-    ...evidence,
-    formulaId: rule.formulaId,
-    assumptions: [
-      ...evidence.assumptions.filter(({ code }) => code !== ASSUMPTION_CODES.allocationBasis),
-      { code: ASSUMPTION_CODES.allocationBasis, value: rule.basis },
-    ],
-  }
 }
 
 function scopeDto(

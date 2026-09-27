@@ -1,13 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { USER_INPUT_SOURCE } from '@/application/dtos/common'
-import {
-  SOLE_SEAT_WORKLOAD_ALLOCATION,
-  SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA,
-  SOLE_WORKLOAD_ALLOCATION,
-  SOLE_WORKLOAD_ALLOCATION_FORMULA,
-  type ExperimentResultDto,
-  type ExperimentsViewDto,
-  type ExperimentWorkloadPeriodDto,
+import type {
+  ExperimentResultDto,
+  ExperimentsViewDto,
+  ExperimentWorkloadPeriodDto,
 } from '@/application/dtos/experiments-view'
 import type { ExperimentSettingsInput, ScenarioInput } from '@/application/dtos/scenario-input'
 import type {
@@ -17,6 +13,10 @@ import type {
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
 import { RunOptimizationExperiments } from '@/application/use-cases/run-optimization-experiments'
 import type { ExperimentKind } from '@/domain/services/experiment'
+import {
+  EQUAL_WORKLOAD_ALLOCATION,
+  SOLE_WORKLOAD_ALLOCATION,
+} from '@/domain/services/shared-infrastructure'
 import {
   convertedToKrw,
   FakeHasher,
@@ -37,6 +37,13 @@ import {
 import { d } from '../../../support/values'
 
 const usd = (amount: string) => ({ status: 'calculated', value: { amount, currency: 'USD' } })
+
+/** 계산 엔진이 대안을 선택한 유일한 업무의 배분 기준 값이 0일 때 기록하는 규칙이다. */
+const TOKEN_RULE = SOLE_WORKLOAD_ALLOCATION.token_share
+const SEAT_RULE = SOLE_WORKLOAD_ALLOCATION.user_share
+/** 계산 엔진이 대안을 선택한 업무가 여럿이고 배분 기준 값의 합계가 0일 때 기록하는 규칙이다. */
+const EQUAL_TOKEN_RULE = EQUAL_WORKLOAD_ALLOCATION.token_share
+const EQUAL_SEAT_RULE = EQUAL_WORKLOAD_ALLOCATION.user_share
 
 function dependencies(release: ScopedRelease = releaseWithDiscounts()) {
   return { referenceData: new FakeReferenceDataRepository(release), hasher: new FakeHasher() }
@@ -259,8 +266,8 @@ describe('RunOptimizationExperiments', () => {
   })
 
   describe('상위 모델 비중이 0인 모델 구성 실험', () => {
-    // gpu-rental에 월 $1,000의 인력비를 둔다. 요청을 모두 나누면 원래 업무의 토큰이 0이 되어 고정비를 토큰 비중으로
-    // 배분할 수 없다.
+    // gpu-rental에 월 $1,000의 인력비를 추가한다. 요청을 모두 나누면 원래 업무의 토큰이 0이 되므로, 계산 엔진은
+    // 고정비를 토큰 비중으로 나누지 않고 원래 대안을 선택한 업무 수로 똑같이 나눈다.
     const release = (): ScopedRelease => {
       const base = syntheticRelease()
       return {
@@ -321,8 +328,8 @@ describe('RunOptimizationExperiments', () => {
       const basisOf = (period: ExperimentWorkloadPeriodDto | undefined, formula: string) =>
         period?.evidence.find(({ formulaId }) => formulaId === formula)?.assumptions
       // 토큰 비중 배분의 산식으로는 0 ÷ 0이 되므로, 대안 비용 전체를 사용한 규칙의 산식 ID로 기록한다.
-      expect(basisOf(original[0], SOLE_WORKLOAD_ALLOCATION_FORMULA)).toEqual([
-        { code: 'ALLOCATION_BASIS', value: SOLE_WORKLOAD_ALLOCATION },
+      expect(basisOf(original[0], TOKEN_RULE.formulaId)).toEqual([
+        { code: 'ALLOCATION_BASIS', value: TOKEN_RULE.basis },
       ])
       expect(basisOf(original[0], 'shared.token_share_allocation')).toBeUndefined()
       // 기준 시나리오는 토큰 비중으로 배분하므로 산식과 배분 기준을 바꾸지 않는다.
@@ -332,18 +339,19 @@ describe('RunOptimizationExperiments', () => {
       // 배분 근거가 아닌 근거의 가정(예를 들어 GPU 수 근거의 처리량 출처)은 바꾸지 않는다.
       const otherAssumptionsOf = (period: ExperimentWorkloadPeriodDto | undefined) =>
         period?.evidence
-          .filter(({ formulaId }) => formulaId !== SOLE_WORKLOAD_ALLOCATION_FORMULA)
+          .filter(({ formulaId }) => formulaId !== TOKEN_RULE.formulaId)
           .map(({ formulaId, assumptions }) => [formulaId, assumptions])
       const others = otherAssumptionsOf(original[0])
       expect(others).toContainEqual([
         'capacity.gpu_count',
         expect.arrayContaining([{ code: 'THROUGHPUT_SOURCE', value: 'estimated' }]),
       ])
-      expect(JSON.stringify(others)).not.toContain(SOLE_WORKLOAD_ALLOCATION)
+      expect(JSON.stringify(others)).not.toContain(TOKEN_RULE.basis)
     })
 
     it('기준 시나리오에서 토큰이 없는 업무가 고정비가 있는 대안을 단독으로 선택하면, 기준 열에도 대안 비용 전체를 업무 금액으로 표시한다', async () => {
-      // Arrange: analysis의 참여율이 0이면 기준 시나리오에서도 토큰이 0이므로, 계산 엔진은 업무 금액을 적용 불가로 둔다.
+      // Arrange: analysis의 참여율이 0이면 기준 시나리오에서도 토큰이 0이므로, 계산 엔진은 gpu-rental의 비용 전체를
+      // analysis에 배분한다.
       const none = { Y1: '0', Y2: '0' }
       const scenario = withParticipation(syntheticScenario(), { analysis: none })
 
@@ -359,7 +367,7 @@ describe('RunOptimizationExperiments', () => {
       ])
     })
 
-    it('원래 대안을 선택한 업무가 모두 요청을 나눠 고정비를 배분할 수 없으면 업무 금액을 미산정으로 둔다', async () => {
+    it('원래 대안을 선택한 업무가 모두 요청을 나누면 원래 대안의 고정비를 업무 수로 똑같이 나눠, 업무별 차이의 합이 전체 차이와 같다', async () => {
       // Arrange: chat도 gpu-rental을 선택한다.
       const scenario = {
         ...syntheticScenario(),
@@ -370,28 +378,49 @@ describe('RunOptimizationExperiments', () => {
       // Act
       const view = await run(scenario)
 
-      // Assert
+      // Assert: 원래 요청(gpu-rental)의 기간 금액은 인력비 $1,000 × 12개월 = $12,000을 두 업무가 나눈 $6,000이다.
       for (const workloadId of ['chat', 'analysis']) {
         const row = view.workloads.find((item) => item.workloadId === workloadId)
-        expect(row?.experiments[0]?.cumulative).toMatchObject({
-          status: 'unknown',
-          reasonCode: 'ZERO_ALLOCATION_WEIGHT',
-        })
-        expect(row?.experiments[0]?.difference).toMatchObject({ status: 'unknown' })
+        const original = (row?.experiments[0]?.periods ?? []).filter(({ routed }) => !routed)
+        expect(original.map(({ periodId, cost }) => [periodId, cost])).toEqual([
+          ['Y1', usd('6000')],
+          ['Y2', usd('6000')],
+        ])
+        const allocation = original[0]?.evidence.find(
+          ({ formulaId }) => formulaId === EQUAL_TOKEN_RULE.formulaId,
+        )
+        expect(allocation?.assumptions).toEqual([
+          { code: 'ALLOCATION_BASIS', value: EQUAL_TOKEN_RULE.basis },
+        ])
+        expect(row?.experiments[0]?.difference.status).toBe('calculated')
       }
+      const amounts = view.workloads.map(({ experiments }) => {
+        const difference = experiments[0]?.difference
+        return difference?.status === 'calculated' ? difference.value.amount : undefined
+      })
+      expect(amounts).not.toContain(undefined)
+      const sum = amounts.reduce((total, amount) => total.plus(d(amount ?? '0')), d('0'))
+      const outcome = experimentOf(view, 'model_routing').outcome?.difference
+      expect(outcome?.status).toBe('calculated')
+      expect(usd(sum.toString())).toEqual(outcome)
     })
   })
 
-  describe('좌석형 대안을 단독으로 선택한 업무의 사용자 수가 0명인 경우', () => {
-    // draft만 좌석형 대안을 선택하고 사용자 수를 0명으로 입력하면, 사용자 수 합계가 0명이므로 좌석형 대안의 비용을
-    // 사용자 수 비중으로 배분할 수 없다. 따라서 대안 비용 전체를 draft의 금액으로 사용하고, 배분 근거의 산식과 배분
-    // 기준에 사용자가 없는 업무의 규칙을 기록한다.
-    const basePeriodOf = async (seat: SeatOptionTemplate) => {
+  describe('좌석형 대안의 배분 근거', () => {
+    /** 월 $100의 소프트웨어 비용이 있는 좌석형 대안이다. 12개월 금액은 $1,200이다. */
+    const SEAT_WITH_FEE: SeatOptionTemplate = {
+      ...SEAT_OPTION,
+      recurringCosts: [
+        { component: 'software', basis: 'per_month', amount: d('100'), sourceRef: 'Seat!R1' },
+      ],
+    }
+    /** draft만 좌석형 대안을 선택하고 draft의 사용자 수를 users명으로 입력한 기준 시나리오의 1년차 금액이다. */
+    const basePeriodOf = async (seat: SeatOptionTemplate, users = '0') => {
       const base = taskScenario()
       const scenario = taskScenario({
         selection: { ...base.selection, draft: 'seat-team' },
         workloads: base.workloads.map((workload) =>
-          workload.workloadId === 'draft' ? { ...workload, users: { annual: '0' } } : workload,
+          workload.workloadId === 'draft' ? { ...workload, users: { annual: users } } : workload,
         ),
       })
       const result = await new RunOptimizationExperiments(
@@ -400,44 +429,82 @@ describe('RunOptimizationExperiments', () => {
       if (!result.ok) throw new Error(JSON.stringify(result.error))
       return result.value.workloads.find(({ workloadId }) => workloadId === 'draft')?.basePeriods[0]
     }
-    const allocationOf = (period: ExperimentWorkloadPeriodDto | undefined) =>
-      period?.evidence.find(({ formulaId }) => formulaId === SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA)
+    const allocationOf = (period: ExperimentWorkloadPeriodDto | undefined, formula: string) =>
+      period?.evidence.find(({ formulaId }) => formulaId === formula)
+    const basisOf = (period: ExperimentWorkloadPeriodDto | undefined, formula: string) =>
+      allocationOf(period, formula)?.assumptions.filter(({ code }) => code === 'ALLOCATION_BASIS')
 
-    it('좌석 수가 0석이고 반복 비용이 없으면 금액은 $0이고, 배분 근거에 사용자가 없는 업무의 규칙을 기록한다', async () => {
+    // draft만 좌석형 대안을 선택하고 사용자 수를 0명으로 입력하면, 사용자 수 합계가 0명이므로 좌석형 대안의 비용을
+    // 사용자 수 비중으로 배분할 수 없다. 따라서 대안 비용 전체를 draft의 금액으로 사용하고, 배분 근거의 산식과 배분
+    // 기준에 사용자가 없는 업무의 규칙을 기록한다.
+    it('사용자가 없는 업무가 단독으로 선택하고 반복 비용이 없으면 금액은 $0이고, 배분 근거에 사용자가 없는 업무의 규칙을 기록한다', async () => {
       // Act
       const period = await basePeriodOf(SEAT_OPTION)
 
       // Assert: 최소 좌석 수(5석)는 사용자가 있을 때만 적용하므로 좌석 비용은 $0이다.
       expect(period?.cost).toEqual(usd('0'))
       const formulas = period?.evidence.map(({ formulaId }) => formulaId)
-      expect(formulas).toContain(SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA)
+      expect(formulas).toContain(SEAT_RULE.formulaId)
       // 사용자 수 비중 산식(0 ÷ 0)과 토큰이 없는 업무의 규칙은 기록하지 않는다.
       expect(formulas).not.toContain('shared.user_share_allocation')
-      expect(formulas).not.toContain(SOLE_WORKLOAD_ALLOCATION_FORMULA)
-      expect(
-        allocationOf(period)?.assumptions.filter(({ code }) => code === 'ALLOCATION_BASIS'),
-      ).toEqual([{ code: 'ALLOCATION_BASIS', value: SOLE_SEAT_WORKLOAD_ALLOCATION }])
+      expect(formulas).not.toContain(TOKEN_RULE.formulaId)
+      expect(basisOf(period, SEAT_RULE.formulaId)).toEqual([
+        { code: 'ALLOCATION_BASIS', value: SEAT_RULE.basis },
+      ])
     })
 
-    it('좌석형 대안에 반복 비용이 있으면 반복 비용 전체를 금액으로 사용하므로, 배분 근거의 배분 전 총액과 금액이 같다', async () => {
-      // Arrange: 월 $100의 소프트웨어 비용이므로 12개월 금액은 $1,200이다.
-      const seat: SeatOptionTemplate = {
-        ...SEAT_OPTION,
-        recurringCosts: [
-          { component: 'software', basis: 'per_month', amount: d('100'), sourceRef: 'Seat!R1' },
-        ],
-      }
-
+    it('사용자가 없는 업무가 단독으로 선택하고 반복 비용이 있으면 반복 비용 전체를 금액으로 사용하므로, 배분 근거의 배분 전 총액과 금액이 같다', async () => {
       // Act
-      const period = await basePeriodOf(seat)
+      const period = await basePeriodOf(SEAT_WITH_FEE)
 
       // Assert
       expect(period?.cost).toEqual(usd('1200'))
-      const allocation = allocationOf(period)
+      const allocation = allocationOf(period, SEAT_RULE.formulaId)
       expect(allocation?.inputs.find(({ name }) => name === 'total')?.value).toBe('1200')
-      expect(allocation?.assumptions.filter(({ code }) => code === 'ALLOCATION_BASIS')).toEqual([
-        { code: 'ALLOCATION_BASIS', value: SOLE_SEAT_WORKLOAD_ALLOCATION },
+      expect(basisOf(period, SEAT_RULE.formulaId)).toEqual([
+        { code: 'ALLOCATION_BASIS', value: SEAT_RULE.basis },
       ])
+    })
+
+    it('사용자가 있는 업무가 단독으로 선택하면 사용자 수 비중 배분의 산식과 배분 기준을 유지한다', async () => {
+      // Act: 사용자 3명이어도 최소 5석을 구독하므로 좌석 비용은 5석 × $25 × 12개월 = $1,500이다.
+      const period = await basePeriodOf(SEAT_WITH_FEE, '3')
+
+      // Assert
+      expect(period?.cost).toEqual(usd('2700'))
+      expect(period?.evidence.map(({ formulaId }) => formulaId)).not.toContain(SEAT_RULE.formulaId)
+      expect(basisOf(period, 'shared.user_share_allocation')).toEqual([
+        { code: 'ALLOCATION_BASIS', value: 'user_share' },
+      ])
+    })
+
+    it('사용자가 없는 업무 여럿이 함께 선택하면 좌석형 대안의 비용을 업무 수로 똑같이 나누고, 배분 근거에 사용자가 없는 업무의 균등 배분 규칙을 기록한다', async () => {
+      // Arrange: chat과 analysis가 좌석형 대안을 선택하고, 두 업무의 참여율이 0%이므로 사용자 수가 0명이다.
+      const scenario = withParticipation(
+        syntheticScenario({
+          selection: { chat: 'seat-team', analysis: 'seat-team', agent: 'api-flagship' },
+        }),
+        { chat: { Y1: '0', Y2: '0' }, analysis: { Y1: '0', Y2: '0' } },
+      )
+
+      // Act
+      const result = await new RunOptimizationExperiments(
+        dependencies(releaseWithSeatOption(syntheticRelease(), SEAT_WITH_FEE)),
+      ).execute(scenario)
+
+      // Assert: 반복 비용 $1,200을 두 업무가 $600씩 부담한다.
+      if (!result.ok) throw new Error(JSON.stringify(result.error))
+      for (const workloadId of ['chat', 'analysis']) {
+        const row = result.value.workloads.find((item) => item.workloadId === workloadId)
+        const period = row?.basePeriods[0]
+        expect(period?.cost).toEqual(usd('600'))
+        expect(basisOf(period, EQUAL_SEAT_RULE.formulaId)).toEqual([
+          { code: 'ALLOCATION_BASIS', value: EQUAL_SEAT_RULE.basis },
+        ])
+        expect(period?.evidence.map(({ formulaId }) => formulaId)).not.toContain(
+          'shared.user_share_allocation',
+        )
+      }
     })
   })
 

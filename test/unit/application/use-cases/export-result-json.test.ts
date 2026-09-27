@@ -14,6 +14,7 @@ import { ExportResultJson } from '@/application/use-cases/export-result-json'
 import {
   FakeHasher,
   FakeReferenceDataRepository,
+  releaseWithRentalSoftwareFee,
   SYNTHETIC_SET,
   syntheticRelease,
   syntheticScenario,
@@ -266,19 +267,64 @@ describe('ExportResultJson 금액', () => {
     expect(document.selected.cumulative).toEqual(unknown('18000'))
   })
 
-  it('적용 불가 금액은 amount를 null로 두고 사유 코드를 기록한다', async () => {
+  it('사용량이 없는 기간이 있는 업무가 고정비가 있는 대안을 단독으로 선택해도 업무별 누적 금액의 합은 선택 조합의 누적 금액과 같다', async () => {
+    // Arrange: analysis만 gpu-rental을 선택하고 1년차 참여율이 0%다. gpu-rental에는 월 $100의 소프트웨어 비용이 있다.
+    const scenario = withParticipation(syntheticScenario(), { analysis: { Y1: '0', Y2: '0.2' } })
+
     // Act
+    const { document } = await exportOf(scenario, releaseWithRentalSoftwareFee())
+
+    // Assert
+    const cumulatives = document.workloads.map(({ cumulative }) => cumulative)
+    expect(cumulatives.map(({ status }) => status)).toEqual([
+      'calculated',
+      'calculated',
+      'calculated',
+    ])
+    const sum = cumulatives.reduce((total, { amount }) => total.plus(d(amount ?? '0')), d('0'))
+    expect(sum.toString()).toBe(document.selected.cumulative.amount)
+    expect(document.workloads[1]?.periods[0]?.cost.amount).toBe('1200')
+  })
+
+  it('사용량이 없는 업무 여럿이 고정비가 있는 대안을 함께 선택하면 고정비를 업무 수로 똑같이 나눠, 업무별 누적 금액의 합은 선택 조합의 누적 금액과 같다', async () => {
+    // Arrange: chat과 analysis가 gpu-rental을 선택하고 두 업무의 참여율이 0%다.
+    const scenario = withParticipation(
+      syntheticScenario({
+        selection: { chat: 'gpu-rental', analysis: 'gpu-rental', agent: 'api-flagship' },
+      }),
+      { chat: { Y1: '0', Y2: '0' }, analysis: { Y1: '0', Y2: '0' } },
+    )
+
+    // Act
+    const { document } = await exportOf(scenario, releaseWithRentalSoftwareFee())
+
+    // Assert: 기간마다 소프트웨어 비용 $1,200을 두 업무가 $600씩 부담한다.
+    expect(document.workloads[0]?.periods[0]?.cost.amount).toBe('600')
+    expect(document.workloads[1]?.periods[0]?.cost.amount).toBe('600')
+    const cumulatives = document.workloads.map(({ cumulative }) => cumulative)
+    expect(cumulatives.map(({ status }) => status)).toEqual([
+      'calculated',
+      'calculated',
+      'calculated',
+    ])
+    const sum = cumulatives.reduce((total, { amount }) => total.plus(d(amount ?? '0')), d('0'))
+    expect(sum.toString()).toBe(document.selected.cumulative.amount)
+  })
+
+  it('적용 불가 금액은 amount를 null로 설정하고 사유 코드를 기록한다', async () => {
+    // Act: 모든 업무의 참여율이 0%이면 요청이 0건이므로 요청 1건당 비용은 적용 불가다.
+    const none = { Y1: '0', Y2: '0' }
     const { document } = await exportOf(
-      withParticipation(syntheticScenario(), { analysis: { Y1: '0', Y2: '0' } }),
+      withParticipation(syntheticScenario(), { chat: none, analysis: none, agent: none }),
     )
 
     // Assert
-    expect(document.workloads[1]?.periods[0]?.cost).toEqual({
+    expect(document.unitCosts.costPerRequest).toEqual({
       status: 'not_applicable',
       amount: null,
       currency: null,
       original: null,
-      reasonCode: 'ZERO_ALLOCATION_WEIGHT',
+      reasonCode: 'ZERO_REQUESTS',
       missingFields: [],
       knownPartial: null,
     })

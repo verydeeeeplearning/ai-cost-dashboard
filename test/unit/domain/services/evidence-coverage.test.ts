@@ -99,6 +99,28 @@ function runAllCalculations() {
     ],
     'user_share',
   )
+  // 대안을 선택한 업무가 하나이고 배분 기준 값이 0이면 대안 비용 전체를 그 업무에 배분한다.
+  const soleAllocation = allocateSharedCost(calculatedCost(usd('1000')), [
+    { key: 'a', weight: d('0') },
+  ])
+  const soleUserAllocation = allocateSharedCost(
+    calculatedCost(usd('1200')),
+    [{ key: 'a', weight: d('0') }],
+    'user_share',
+  )
+  // 대안을 선택한 업무가 여럿이고 배분 기준 값의 합계가 0이면 대안 비용을 업무 수로 똑같이 나눈다.
+  const equalAllocation = allocateSharedCost(calculatedCost(usd('1000')), [
+    { key: 'a', weight: d('0') },
+    { key: 'b', weight: d('0') },
+  ])
+  const equalUserAllocation = allocateSharedCost(
+    calculatedCost(usd('1200')),
+    [
+      { key: 'a', weight: d('0') },
+      { key: 'b', weight: d('0') },
+    ],
+    'user_share',
+  )
   const seatCost = calculateSeatCost(
     createSeatOption(seatOptionProps()),
     [{ key: 'a', users: d('1500') }],
@@ -162,6 +184,10 @@ function runAllCalculations() {
     ...tco.map((period) => period.evidence),
     allocation.evidence,
     userAllocation.evidence,
+    soleAllocation.evidence,
+    soleUserAllocation.evidence,
+    equalAllocation.evidence,
+    equalUserAllocation.evidence,
     seatCost.calculation.evidence,
     perUser.evidence,
     monthlyPerUser.evidence,
@@ -183,6 +209,10 @@ function runAllCalculations() {
       tco,
       allocation,
       userAllocation,
+      soleAllocation,
+      soleUserAllocation,
+      equalAllocation,
+      equalUserAllocation,
       seatCost,
       perUser,
       monthlyPerUser,

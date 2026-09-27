@@ -5,10 +5,12 @@ import type { ScopedRelease } from '@/application/reference-data/reference-relea
 import {
   FakeHasher,
   FakeReferenceDataRepository,
+  releaseWithRentalSoftwareFee,
   syntheticRelease,
   syntheticScenario,
   withParticipation,
 } from '../../../support/application'
+import { d } from '../../../support/values'
 
 class CapturingExporter implements ResultExporter {
   table: ExportTable | undefined
@@ -98,15 +100,32 @@ describe('ExportResultCsv', () => {
     expect(file.fileName).toBe(`ai-cost-${table?.rows[0]?.[8]}.csv`)
   })
 
-  it('적용 불가 금액은 빈 칸으로 내보내고 사유 코드를 기록한다', async () => {
-    // Act
-    const { table } = await exportOf(
-      withParticipation(syntheticScenario(), { analysis: { Y1: '0', Y2: '0' } }),
+  it('사용량이 없는 업무 여럿이 고정비가 있는 대안을 함께 선택하면 고정비를 업무 수로 똑같이 나눠, 업무 행의 합이 기간 합계 행과 같다', async () => {
+    // Arrange: chat과 analysis가 gpu-rental을 선택하고 두 업무의 참여율이 0%다.
+    const scenario = withParticipation(
+      syntheticScenario({
+        selection: { chat: 'gpu-rental', analysis: 'gpu-rental', agent: 'api-flagship' },
+      }),
+      { chat: { Y1: '0', Y2: '0' }, analysis: { Y1: '0', Y2: '0' } },
     )
 
-    // Assert
-    const analysis = table?.rows.find((row) => row[0] === '업무 analysis')
-    expect(analysis?.slice(3, 7)).toEqual(['not_applicable', '', '', 'ZERO_ALLOCATION_WEIGHT'])
+    // Act
+    const { table } = await exportOf(scenario, releaseWithRentalSoftwareFee())
+
+    // Assert: 첫 기간의 소프트웨어 비용 $1,200을 두 업무가 $600씩 부담한다.
+    const period = table?.rows[0]?.[2]
+    const rows = table?.rows.filter((row) => row[2] === period) ?? []
+    for (const name of ['업무 chat', '업무 analysis']) {
+      expect(rows.find((row) => row[0] === name)?.slice(3, 7)).toEqual([
+        'calculated',
+        '600',
+        'USD',
+        '',
+      ])
+    }
+    const workloadRows = rows.filter((row) => row[0]?.startsWith('업무 '))
+    const sum = workloadRows.reduce((total, row) => total.plus(d(row[4] ?? '0')), d('0'))
+    expect(sum.toString()).toBe(rows.find((row) => row[0] === '선택 조합 합계')?.[4])
   })
 
   it('기간이 하나이면 누적 합계의 기간은 그 기간 이름이다', async () => {

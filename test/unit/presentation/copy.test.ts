@@ -2,16 +2,14 @@ import { describe, expect, it } from 'vitest'
 import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import { ASSUMPTION_CODES, FORMULA_IDS } from '@/domain/services/formula-ids'
 import {
+  EQUAL_WORKLOAD_ALLOCATION,
+  SOLE_WORKLOAD_ALLOCATION,
+} from '@/domain/services/shared-infrastructure'
+import {
   DECISION_GATE_REASON_CODES,
   ELIGIBILITY_VIOLATION_CODES,
 } from '@/domain/shared/reason-codes'
 import type { EvidenceDto } from '@/application/dtos/common'
-import {
-  SOLE_SEAT_WORKLOAD_ALLOCATION,
-  SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA,
-  SOLE_WORKLOAD_ALLOCATION,
-  SOLE_WORKLOAD_ALLOCATION_FORMULA,
-} from '@/application/dtos/experiments-view'
 import * as copy from '@/presentation/copy'
 import { violationText } from '@/presentation/view-models/format'
 import { releaseWithSeatOption, syntheticScenario } from '../../support/application'
@@ -56,20 +54,45 @@ describe('화면 문구', () => {
     }
   })
 
-  it('비용 절감 실험이 근거에 기록하는 배분 기준 값과 산식에 화면 이름이 있다', () => {
-    expect(copy.ASSUMPTION_VALUE_LABELS[SOLE_WORKLOAD_ALLOCATION]).toBeTruthy()
-    expect(copy.FORMULA_LABELS[SOLE_WORKLOAD_ALLOCATION_FORMULA]?.title).toBe('공유 비용 배분')
-    expect(copy.FORMULA_LABELS[SOLE_WORKLOAD_ALLOCATION_FORMULA]?.formula).toContain(
-      '대안 비용 전체',
+  it('계산 엔진이 대안을 선택한 유일한 업무에 기록하는 배분 기준 값과 산식에 화면 이름이 있다', () => {
+    const { token_share: token, user_share: seat } = SOLE_WORKLOAD_ALLOCATION
+    expect(copy.ASSUMPTION_VALUE_LABELS[token.basis]).toBe(
+      '대안 비용 전체(대안을 선택한 유일한 업무이며 토큰이 없음)',
     )
+    expect(copy.FORMULA_LABELS[token.formulaId]).toEqual({
+      title: '공유 비용 배분',
+      formula:
+        '토큰이 없는 업무가 대안을 선택한 유일한 업무이므로, 토큰 비중으로 나누지 않고 대안 비용 전체를 그 업무 금액으로 사용한다.',
+    })
     // 좌석형 대안은 사용자 수 비중으로 배분하므로, 사용자가 없는 업무의 규칙을 별도 산식과 배분 기준으로 표시한다.
-    expect(copy.ASSUMPTION_VALUE_LABELS[SOLE_SEAT_WORKLOAD_ALLOCATION]).toBe(
+    expect(copy.ASSUMPTION_VALUE_LABELS[seat.basis]).toBe(
       '대안 비용 전체(대안을 선택한 유일한 업무이며 사용자가 없음)',
     )
-    expect(copy.FORMULA_LABELS[SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA]?.title).toBe('좌석 비용 배분')
-    expect(copy.FORMULA_LABELS[SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA]?.formula).toContain(
-      '사용자 수 비중으로 나누지 않고 대안 비용 전체를 그 업무 금액으로 사용한다',
+    expect(copy.FORMULA_LABELS[seat.formulaId]).toEqual({
+      title: '좌석 비용 배분',
+      formula:
+        '사용자가 없는 업무가 좌석형 대안을 선택한 유일한 업무이므로, 사용자 수 비중으로 나누지 않고 대안 비용 전체를 그 업무 금액으로 사용한다.',
+    })
+  })
+
+  it('계산 엔진이 배분 기준 값이 없는 여러 업무에 기록하는 균등 배분의 배분 기준 값과 산식에 화면 이름이 있다', () => {
+    const { token_share: token, user_share: seat } = EQUAL_WORKLOAD_ALLOCATION
+    expect(copy.ASSUMPTION_VALUE_LABELS[token.basis]).toBe(
+      '업무 수로 균등 배분(대안을 선택한 모든 업무에 토큰이 없음)',
     )
+    expect(copy.FORMULA_LABELS[token.formulaId]).toEqual({
+      title: '공유 비용 배분',
+      formula:
+        '대안을 선택한 모든 업무에 토큰이 없으므로, 토큰 비중으로 나누지 않고 대안 비용을 업무 수로 똑같이 나눈 값이다. 배분 합계는 배분 전 총액과 같다.',
+    })
+    expect(copy.ASSUMPTION_VALUE_LABELS[seat.basis]).toBe(
+      '업무 수로 균등 배분(대안을 선택한 모든 업무에 사용자가 없음)',
+    )
+    expect(copy.FORMULA_LABELS[seat.formulaId]).toEqual({
+      title: '좌석 비용 배분',
+      formula:
+        '좌석형 대안을 선택한 모든 업무에 사용자가 없으므로, 사용자 수 비중으로 나누지 않고 대안 비용을 업무 수로 똑같이 나눈 값이다. 배분 합계는 배분 전 총액과 같다.',
+    })
   })
 
   it('필요 GPU 수 산식은 근거 창의 처리량 행 이름으로 가동률 환산 관계를 설명한다', () => {

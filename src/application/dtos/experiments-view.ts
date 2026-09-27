@@ -121,31 +121,6 @@ export interface CombinedExperimentDto extends ExperimentOutcomeDto {
 }
 
 /**
- * 업무별 금액 근거의 배분 기준 값이다. 모델 구성 실험으로 요청을 모두 나눠 토큰이 없는 업무가 대안을 선택한 유일한
- * 업무이면, 토큰 비중으로 배분할 수 없으므로 대안 비용 전체를 그 업무의 금액으로 사용한다. 이때 배분 근거의 배분
- * 기준(ALLOCATION_BASIS)을 이 값으로 기록한다.
- */
-export const SOLE_WORKLOAD_ALLOCATION = 'sole_workload'
-
-/**
- * 대안 비용 전체를 업무 금액으로 사용한 배분 근거의 산식 ID다. 토큰 비중 배분의 산식으로 계산하면 0 ÷ 0이 되므로,
- * 배분 근거의 산식 ID를 이 값으로 바꿔 규칙을 산식 설명에서도 확인할 수 있게 한다.
- */
-export const SOLE_WORKLOAD_ALLOCATION_FORMULA = 'shared.sole_workload_allocation'
-
-/**
- * 좌석형 대안의 배분 근거에 기록하는 배분 기준 값이다. 사용자 수가 0명인 업무가 좌석형 대안을 선택한 유일한 업무이면,
- * 사용자 수 비중으로 배분할 수 없으므로 대안 비용 전체(예를 들어 반복 비용)를 그 업무의 금액으로 사용한다.
- */
-export const SOLE_SEAT_WORKLOAD_ALLOCATION = 'sole_workload_without_users'
-
-/**
- * 좌석형 대안에서 대안 비용 전체를 업무 금액으로 사용한 배분 근거의 산식 ID다. 사용자 수 비중 배분의 산식으로 계산하면
- * 0 ÷ 0이 되므로, 토큰 비중 배분의 규칙(SOLE_WORKLOAD_ALLOCATION_FORMULA)과 구분해 기록한다.
- */
-export const SOLE_SEAT_WORKLOAD_ALLOCATION_FORMULA = 'shared.sole_workload_seat_allocation'
-
-/**
  * 업무 하나가 한 기간에 대안 하나에서 사용한 금액과 계산 근거다. 근거는 업무별 직접 비용(API 토큰 비용), GPU 수, 공유
  * 비용의 요소별 금액, 공유 비용의 업무별 배분 순서다. 실험은 수요를 바꿀 수 있으므로 기준 시나리오의 수요 근거는 넣지
  * 않고, 토큰 수는 토큰 비용과 GPU 수의 근거에서 확인한다.

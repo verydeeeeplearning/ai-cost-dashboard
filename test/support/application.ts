@@ -654,6 +654,26 @@ export function releaseWithSeatOption(
 }
 
 /**
+ * gpu-rental에 월 $100의 소프트웨어 비용을 추가한 기준정보다. 사용량이 없어도 12개월 금액은 $1,200이므로, 사용량이
+ * 없는 업무의 공유 비용 배분을 확인할 때 사용한다.
+ */
+export function releaseWithRentalSoftwareFee(
+  base: ScopedRelease = syntheticRelease(),
+): ScopedRelease {
+  return {
+    ...base,
+    options: base.options.map((option) =>
+      option.id === 'gpu-rental'
+        ? {
+            ...option,
+            recurringCosts: [{ component: 'software', basis: 'per_month', amount: d('100') }],
+          }
+        : option,
+    ),
+  }
+}
+
+/**
  * api-basic과 api-flagship에 캐시 단가와 배치 할인율을 추가한 기준정보다. 캐시 단가는 입력 단가의 0.1배(읽기),
  * 1.25배(쓰기)이고 배치 할인율은 50%다. api-balanced에는 캐시 단가와 배치 할인율이 없다.
  */

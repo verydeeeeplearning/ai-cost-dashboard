@@ -278,8 +278,8 @@ test.describe('조합 화면 배치', () => {
     })
   }
 
-  // 1366×768은 조건 표가 최소 폭(1,115px)으로 배치되어 좁은 입력 칸이 모두 최소 폭(44px)이다. 반면 1440×900은 표의 여유
-  // 폭 15px을 열에 배분하므로, 최소 폭인 좁은 입력 칸은 일부이고 나머지는 약 45px이다.
+  // 1366×768은 조건 표가 최소 폭(약 1,123px)으로 배치되어 좁은 입력 칸이 대부분 최소 폭(45px)이다. 반면 1440×900은 표의
+  // 여유 폭 약 7px을 모든 열에 배분하므로, 좁은 입력 칸이 최소 폭보다 조금 넓다(약 45.6~46.6px).
   for (const viewport of [
     { width: 1366, height: 768 },
     { width: 1440, height: 900 },
@@ -312,6 +312,36 @@ test.describe('조합 화면 배치', () => {
     })
   }
 
+  test('1366×768에서 좁은 입력 칸의 내용 폭은 37px 이상이므로, 숫자 폭이 맑은 고딕보다 조금 넓은 글꼴에서도 5자리 값을 자르지 않는다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1366, height: 768 })
+    await page.goto('/mix')
+    const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
+    await expect(table).toBeVisible()
+
+    // 13px 5자리 값(예를 들어 32768)의 글자 폭은 맑은 고딕 35.81px, Noto Sans KR 36.08px, Arial 36.16px이다. 따라서
+    // 내용 폭이 36px이면 맑은 고딕이 아닌 글꼴에서 값이 잘려 말줄임표로 표시되므로, 내용 폭을 37px 이상으로 유지한다.
+    const widths = await table.locator('input[data-size="compact"]').evaluateAll((nodes) =>
+      nodes.map((node) => {
+        const style = getComputedStyle(node)
+        const edges = [
+          'borderLeftWidth',
+          'borderRightWidth',
+          'paddingLeft',
+          'paddingRight',
+        ] as const
+        return edges.reduce(
+          (width, edge) => width - Number.parseFloat(style[edge]),
+          node.getBoundingClientRect().width,
+        )
+      }),
+    )
+
+    expect(widths.length).toBeGreaterThan(0)
+    expect(Math.min(...widths)).toBeGreaterThanOrEqual(37)
+  })
+
   test('1366×768에서 입력 칸이 값을 모두 표시하지 못하면 말줄임표로 잘린 사실을 표시한다', async ({
     page,
   }) => {
@@ -320,8 +350,9 @@ test.describe('조합 화면 배치', () => {
     const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
     await expect(table).toBeVisible()
 
-    // 응답 출력 토큰의 최댓값 100000은 좁은 입력 칸(44px)보다 넓고, 요청당 입력 토큰 1234567은 기본 입력 칸보다 넓다.
-    // 말줄임표가 없으면 100000의 마지막 숫자가 가려져 10000처럼 보인다.
+    // 응답 출력 토큰의 최댓값 100000(글자 폭 42.97px)은 좁은 입력 칸의 내용 폭(37px)보다 넓고, 요청당 입력 토큰
+    // 1234567(50.13px)은 기본 입력 칸의 내용 폭(최소 44px)보다 넓다. 말줄임표가 없으면 100000의 마지막 숫자가 대부분
+    // 가려져 10000처럼 보인다.
     const values = [
       ['응답 출력 토큰', '100000'],
       ['응답 완료 시간(초)', '60'],
