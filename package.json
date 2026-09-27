@@ -23,7 +23,9 @@
     "test:e2e": "playwright test",
     "screens": "node scripts/capture-screens.mjs",
     "db:generate": "drizzle-kit generate",
-    "db:check": "drizzle-kit check && tsx scripts/db-drift-check.ts"
+    "db:check": "drizzle-kit check && tsx scripts/db-drift-check.ts",
+    "db:deploy": "tsx scripts/db-deploy.ts",
+    "db:local": "tsx scripts/db-local.ts"
   },
   "dependencies": {
     "@vercel/functions": "3.9.9",

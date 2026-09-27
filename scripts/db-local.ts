@@ -1,0 +1,63 @@
+/**
+ * 로컬 개발과 플랫폼 E2E의 DB 서버(pnpm db:local)다. PGlite(WASM Postgres)를 Postgres 통신 규약의 소켓 서버로 실행하므로,
+ * 앱은 운영과 같은 pg 연결 풀로 접속한다. 시작할 때 운영과 같은 마이그레이션 파일을 적용한다.
+ *
+ * 인자는 다음과 같다. 예를 들어 플랫폼 E2E는 `--memory --port 5434 --max-connections 2`로 실행한다.
+ * - `--memory`: 메모리 DB를 사용한다. 없으면, `.pglite/dev` 폴더에 저장한다.
+ * - `--port <번호>`: 소켓 서버 포트다. 기본값은 5433이다.
+ * - `--max-connections <수>`: 동시에 받을 연결 수다. 기본값은 1이다.
+ * 기준정보 적재는 2B 단계 2에서 추가한다.
+ */
+import { PGlite } from '@electric-sql/pglite'
+import { PGLiteSocketServer } from '@electric-sql/pglite-socket'
+import { drizzle } from 'drizzle-orm/pglite'
+import { migratePglite } from '@/infrastructure/db/migrate'
+
+const DEFAULT_PORT = 5433
+const DATA_DIR = '.pglite/dev'
+
+function option(name: string): string | null {
+  const index = process.argv.indexOf(name)
+  return index === -1 ? null : (process.argv[index + 1] ?? null)
+}
+
+function integerOption(name: string, fallback: number): number {
+  const value = option(name)
+  if (value === null) {
+    return fallback
+  }
+  const parsed = Number(value)
+  if (!Number.isInteger(parsed) || parsed < 1) {
+    throw new Error(`${name} 값은 1 이상의 정수여야 한다.`)
+  }
+  return parsed
+}
+
+async function main(): Promise<void> {
+  const memory = process.argv.includes('--memory')
+  const port = integerOption('--port', DEFAULT_PORT)
+  const maxConnections = integerOption('--max-connections', 1)
+  const db = memory ? new PGlite() : new PGlite(DATA_DIR)
+  await db.waitReady
+  await migratePglite(drizzle({ client: db }))
+  const server = new PGLiteSocketServer({ db, port, host: '127.0.0.1', maxConnections })
+  await server.start()
+  console.log(
+    `[db:local] PGlite 소켓 서버를 시작했다(${memory ? '메모리 DB' : DATA_DIR}). ` +
+      `연결 주소: postgresql://postgres@127.0.0.1:${port}/postgres?sslmode=disable`,
+  )
+  const stop = async () => {
+    await server.stop()
+    await db.close()
+    process.exit(0)
+  }
+  process.on('SIGINT', () => void stop())
+  process.on('SIGTERM', () => void stop())
+}
+
+main().catch((error: unknown) => {
+  console.error(
+    `[db:local] 시작하지 못했다: ${error instanceof Error ? error.message : String(error)}`,
+  )
+  process.exitCode = 1
+})

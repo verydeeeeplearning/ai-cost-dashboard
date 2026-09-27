@@ -5,6 +5,12 @@ import nextTs from 'eslint-config-next/typescript'
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    // 사용자 입력을 HTML로 삽입하지 않는다(2B 보안 S4). 문구는 React의 텍스트 출력으로만 표시한다.
+    // react 플러그인은 eslint-config-next가 files의 파일 형식에만 정의하므로, 같은 파일 형식에 적용한다.
+    files: ['**/*.{js,jsx,mjs,ts,tsx,mts,cts}'],
+    rules: { 'react/no-danger': 'error' },
+  },
   globalIgnores([
     '.next/**',
     'out/**',

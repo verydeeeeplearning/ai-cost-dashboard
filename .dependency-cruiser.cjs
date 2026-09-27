@@ -39,6 +39,33 @@ module.exports = {
       to: { path: '^src/(domain|infrastructure|app)/' },
     },
     {
+      name: 'db-packages-in-db-adapter-only',
+      comment:
+        'DB 패키지(drizzle-orm, pg, PGlite)는 DB 어댑터 폴더(src/infrastructure/db/)에서만 가져온다. 다른 계층과 어댑터는 포트와 DB 어댑터를 거친다.',
+      severity: 'error',
+      from: { path: '^src/', pathNot: '^src/infrastructure/db/' },
+      to: {
+        // pnpm의 실제 경로(node_modules/.pnpm/<패키지@버전>/node_modules/<패키지>/)도 뒷부분이 같으므로, 같은 식으로 확인한다.
+        path: 'node_modules/(drizzle-orm|pg|@types/pg|@electric-sql/pglite|@electric-sql/pglite-socket)/',
+      },
+    },
+    {
+      name: 'server-container-not-in-client',
+      comment:
+        '서버 구성 루트와 DB 모듈은 브라우저 번들에 포함될 수 있는 파일(Presentation, *-client.tsx, 브라우저 구성)에서 가져오지 않는다. dependency-cruiser는 파일 경로로만 규칙을 적용하므로, use client 지시문이 있는 나머지 파일은 server-only 패키지가 빌드 단계에서 확인한다.',
+      severity: 'error',
+      from: {
+        path: [
+          '^src/presentation/',
+          '^src/app/.*-client\\.tsx$',
+          '^src/app/(?:app|platform)-services\\.ts$',
+        ],
+      },
+      to: {
+        path: ['^src/infrastructure/config/server-container\\.ts$', '^src/infrastructure/db/'],
+      },
+    },
+    {
       name: 'not-to-unresolvable',
       comment: '해석할 수 없는 모듈을 가져오지 않는다.',
       severity: 'error',
