@@ -2873,7 +2873,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 3-6 변경 요청의 공통 처리
 
 **RED**
-- [ ] Test 3.30: `test/unit/infrastructure/http/route-mutation.test.ts`
+- [x] Test 3.30: `test/unit/infrastructure/http/route-mutation.test.ts`
   - 'Origin이 없거나 서비스 주소와 다르면, 403 ORIGIN_MISMATCH'
   - 'Content-Type이 JSON이 아니면, 415'
   - '본문이 512KB를 넘으면, 413'
@@ -2884,10 +2884,10 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
   - '멱등 키 재전송은 저장한 상태와 본문을 반환하고, X-Request-Id는 새 요청의 값이다'
 
 **GREEN**
-- [ ] Task 3.31: `src/infrastructure/http/origin.ts`, `request-body.ts`, `route.ts` 확장(인증 방식 `user`, 변경 요청 처리), `CurrentActorPort`의 미설정 구현(단계 4 전까지 인증 설정 없음으로 503)
+- [x] Task 3.31: `src/infrastructure/http/origin.ts`, `request-body.ts`, `route.ts` 확장(인증 방식 `user`, 변경 요청 처리), `CurrentActorPort`의 미설정 구현(단계 4 전까지 인증 설정 없음으로 503)
 
 **REFACTOR**
-- [ ] Task 3.32: 공통 처리의 단계 순서를 요청 처리 흐름 표와 대조하고, 단계별 함수로 분리한다
+- [x] Task 3.32: 공통 처리의 단계 순서를 요청 처리 흐름 표와 대조하고, 단계별 함수로 분리한다
 
 #### 3-7 조직 API
 
@@ -3684,13 +3684,13 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 |:---:|------|:---:|------|------|------|
 | 1 | In Progress | 88% | 2026-09-27 | | `phase2b-1`(main 반영) |
 | 2 | In Progress | 80% | 2026-09-28 | | |
-| 3 | In Progress | 71% | 2026-09-28 | | |
+| 3 | In Progress | 86% | 2026-09-28 | | |
 | 4 | Pending | 0% | | | |
 | 5 | Pending | 0% | | | |
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
-Overall: 29%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 하위 단계 5개 중 4개, 단계 3의 하위 단계 7개 중 5개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
+Overall: 31%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 하위 단계 5개 중 4개, 단계 3의 하위 단계 7개 중 6개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
 
 ## Notes & Learnings
 
@@ -3789,3 +3789,7 @@ Overall: 29%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - GREEN과 REFACTOR 기록(3-5): U2는 확인된 프로필을 첫 로그인과 24시간 경과 뒤에 조회하고, 사용자, 개인 조직, 관리자 자격, 사용량 행, 감사 기록을 한 트랜잭션에 추가한다. 같은 Clerk ID의 동시 요청 2개는 PGlite에서 사용자와 조직 1개만 만들었다. U3와 U10은 활성 구성원의 조직을 가입 순서와 권한으로 반환한다. U11~U14는 조직 범위 조회, 현재 역할 재조회, 조직 행 잠금, 마지막 관리자 규칙, 감사 기록을 공유한다. U15~U20은 초대 만료 표시, 중복·한도 확인, 개인 조직의 팀 전환, 현재 확인된 이메일 비교, 제거된 자격 재활성화와 상태 전이를 구현했다. U21은 감사 기록만 `origin: 'audit'`로 반환하고, 구성원·사용자·조직·초대의 현재 표시 이름을 조회한다. 개정본과 계산 실행 기록 병합은 계획대로 단계 5에 추가한다.
 - 응답 형식(3-5): 계정 삭제로 폐기한 초대의 DB 이메일은 null이므로, B6의 전체 초대 목록이 개인정보를 다시 표시하지 않도록 Invitation 응답의 email을 `string | null`로 정했다. B3, B6, B12의 limit과 cursor 해석, Page 포장은 API 경로를 만드는 3-7에서 연결한다. U4와 U5는 계획의 Task 4.24에서 Clerk 웹훅과 함께 구현한다.
 - 품질 명령(3-5 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 전체 테스트 2,391개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 97.68%, 분기 커버리지는 91.32%이고, 새 신원·조직 유스케이스 폴더의 문장 커버리지는 각각 92.75%, 90.17%다. 공개 조회 화면 6개는 정적 경로로 유지된다.
+- RED 기록(3-6): 변경 요청 공통 처리의 테스트 파일 1개가 미설정 행위자 어댑터 모듈 누락으로 실패했다.
+- GREEN과 REFACTOR 기록(3-6): `defineMutationRoute`는 DB·인증 설정 뒤 Origin, JSON 매체, 스트리밍 본문 크기, JSON 구문, 멱등 키, Bearer 인증과 행위자를 확인한다. `z.strictObject`의 알 수 없는 속성은 400, 입력 규칙 위반은 422로 구분한다. POST /api/me는 등록 전 행위자를 허용하고, 멱등 키 검사에서 제외한다. 일반 변경 요청은 4xx 응답을 멱등 기록에 저장하고, 5xx 뒤에는 처리 중 기록을 해제한다. 재전송한 오류 응답의 본문과 머리글에는 새 요청 ID를 넣는다. 본문 없는 DELETE 요청은 Content-Type 없이 빈 객체로 처리한다. 설정, 출처, 본문, 멱등 키, 인증, 스키마 확인을 순서별 함수로 나누고, 오류가 생기면 이후 단계를 실행하지 않는 테스트를 추가했다.
+- 다음 연결(3-7): `MutationContext.transaction`에는 멱등 명령이 연 트랜잭션 포트가 있다. 조직 변경 유스케이스의 현재 `execute`는 자체 `UnitOfWork.run()`을 호출하므로, 3-7의 API 조립에서 전달받은 포트를 사용하도록 연결해야 업무 변경과 멱등 완료가 같은 트랜잭션에 속한다. 이 연결을 확인하는 HTTP 통합 테스트를 추가한다.
+- 품질 명령(3-6, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 통과했다. 전체 테스트 2,413개와 공개 E2E 184개가 통과했다. 전체 문장 커버리지는 97.65%, 분기 커버리지는 91.31%이고, 새 HTTP 파일의 문장 커버리지는 `origin.ts` 100%, `request-body.ts` 96.55%, `route.ts` 96.93%다. 공개 조회 화면 6개는 정적 경로로 유지된다.

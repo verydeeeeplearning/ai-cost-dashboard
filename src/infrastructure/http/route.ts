@@ -1,10 +1,16 @@
 import { ApplicationError } from '@/application/errors'
+import type { Hasher } from '@/application/ports/hasher'
+import { executeIdempotently } from '@/application/platform/idempotency'
+import type { CurrentActorPort } from '@/application/platform/ports/current-actor'
+import type { IdempotencyStore } from '@/application/platform/ports/idempotency-store'
+import type { TransactionalPorts, UnitOfWork } from '@/application/platform/ports/unit-of-work'
 import {
   fieldErrorsFromIssues,
   PlatformError,
   type PlatformErrorCode,
 } from '@/application/platform/platform-errors'
 import { PlatformDomainError } from '@/domain/platform/platform-error'
+import type { Actor } from '@/domain/platform/access/authorize'
 import type { PlatformComponent, PlatformConfig } from '@/infrastructure/config/platform-config'
 import {
   classifyDatabaseError,
@@ -13,6 +19,9 @@ import {
   type DatabaseErrorLogFields,
 } from '@/infrastructure/db/errors'
 import { ERROR_RESPONSES, errorBody, jsonResponse } from '@/infrastructure/http/responses'
+import { requireSameOrigin } from '@/infrastructure/http/origin'
+import { readMutationBody } from '@/infrastructure/http/request-body'
+import { z } from 'zod'
 
 export type HttpMethod = 'GET' | 'POST' | 'PATCH' | 'DELETE'
 
@@ -46,6 +55,7 @@ export interface RouteResult {
   readonly status: number
   readonly body: unknown
   readonly headers?: Readonly<Record<string, string>>
+  readonly errorCode?: PlatformErrorCode
 }
 
 export interface RouteDefinition {
@@ -102,6 +112,7 @@ export function defineRoute(
         params,
         annotate: (fields) => Object.assign(annotations, fields),
       })
+      errorCode = result.errorCode ?? null
       response = jsonResponse(result.status, result.body, requestId, result.headers)
     } catch (error) {
       const failure = toFailure(error)
@@ -132,6 +143,176 @@ export function defineRoute(
     )
     return response
   }
+}
+
+export interface MutationContext<TBody> extends RouteContext {
+  readonly actor: Actor
+  readonly body: TBody
+  readonly idempotencyKey: string | null
+  readonly now: Date
+  /** 일반 변경 요청은 업무와 멱등 완료를 이 포트의 같은 트랜잭션에서 실행한다. */
+  readonly transaction: TransactionalPorts | null
+}
+
+export interface MutationRouteDefinition<TBody> {
+  readonly method: 'POST' | 'PATCH' | 'DELETE'
+  readonly route: string
+  readonly requires?: readonly PlatformComponent[]
+  readonly schema: z.ZodType<TBody>
+  readonly maxBodyBytes?: number
+  readonly idempotencyExempt?: boolean
+  readonly allowRegistration?: boolean
+  readonly handle: (context: MutationContext<TBody>) => Promise<RouteResult>
+}
+
+export interface MutationRouteDependencies extends RouteDependencies {
+  readonly currentActor: CurrentActorPort
+  readonly idempotency?: {
+    readonly store: IdempotencyStore
+    readonly unitOfWork: UnitOfWork
+    readonly hasher: Hasher
+  }
+}
+
+const IDEMPOTENCY_KEY = /^[A-Za-z0-9_-]{8,200}$/
+const BEARER = /^Bearer\s+\S+$/i
+
+/** 쓰기 요청의 설정, 출처, 본문, 멱등 키, 행위자, 업무 순서를 공통으로 적용한다. */
+export function defineMutationRoute<TBody>(
+  definition: MutationRouteDefinition<TBody>,
+  dependencies: MutationRouteDependencies,
+): RouteHandler {
+  return defineRoute(
+    {
+      method: definition.method,
+      route: definition.route,
+      requires: ['database', 'auth', ...(definition.requires ?? [])],
+      handle: async (routeContext) => {
+        const { rawBody, key } = await prepareMutationRequest(routeContext.request, definition)
+        const actor = await authenticatedMutationActor(
+          dependencies.currentActor,
+          routeContext,
+          definition,
+        )
+        const now = new Date(dependencies.now())
+        const handleValidated = async (
+          transaction: TransactionalPorts | null,
+        ): Promise<RouteResult> => {
+          const body = validateMutationBody(definition.schema, rawBody)
+          return definition.handle({
+            ...routeContext,
+            actor,
+            body,
+            idempotencyKey: key,
+            now,
+            transaction,
+          })
+        }
+        if (definition.idempotencyExempt) return handleValidated(null)
+        if (actor.kind !== 'user') throw new PlatformError('ACCOUNT_NOT_READY')
+        if (dependencies.idempotency === undefined)
+          throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+        const result = await executeIdempotently(
+          {
+            ...dependencies.idempotency,
+            actorUserId: actor.userId,
+            key: key!,
+            route: `${definition.method} ${definition.route}`,
+            params: Object.fromEntries(
+              Object.entries(routeContext.params).map(([name, value]) => [
+                name,
+                Array.isArray(value) ? value.join('/') : value,
+              ]),
+            ),
+            body: rawBody,
+            now,
+          },
+          async (tx) => {
+            try {
+              return await handleValidated(tx)
+            } catch (error) {
+              const failure = toFailure(error)
+              const status = failure.status ?? ERROR_RESPONSES[failure.code].status
+              if (status >= 500) throw error
+              return {
+                status,
+                body: errorBody(failure.code, routeContext.requestId, failure.options),
+                errorCode: failure.code,
+              }
+            }
+          },
+        )
+        const code = result.status >= 400 ? responseErrorCode(result.body) : null
+        const body =
+          result.replayed && code !== null && isErrorBody(result.body)
+            ? { ...result.body, requestId: routeContext.requestId }
+            : result.body
+        return { status: result.status, body, ...(code === null ? {} : { errorCode: code }) }
+      },
+    },
+    dependencies,
+  )
+}
+
+async function prepareMutationRequest<TBody>(
+  request: Request,
+  definition: MutationRouteDefinition<TBody>,
+): Promise<{ readonly rawBody: unknown; readonly key: string | null }> {
+  requireSameOrigin(request)
+  const rawBody = await readMutationBody(request, definition.maxBodyBytes)
+  const key = request.headers.get('idempotency-key')
+  if (!definition.idempotencyExempt && (key === null || !IDEMPOTENCY_KEY.test(key))) {
+    throw new PlatformError('IDEMPOTENCY_KEY_REQUIRED')
+  }
+  if (!BEARER.test(request.headers.get('authorization') ?? '')) {
+    throw new PlatformError('UNAUTHENTICATED')
+  }
+  return { rawBody, key }
+}
+
+async function authenticatedMutationActor<TBody>(
+  currentActor: CurrentActorPort,
+  context: RouteContext,
+  definition: MutationRouteDefinition<TBody>,
+): Promise<Actor> {
+  const actor = await currentActor.current()
+  if (actor.kind === 'anonymous' || actor.kind === 'system') {
+    throw new PlatformError('UNAUTHENTICATED')
+  }
+  if (actor.kind === 'registration_required' && !definition.allowRegistration) {
+    throw new PlatformError('ACCOUNT_NOT_READY')
+  }
+  if (actor.kind === 'user') context.annotate({ actorId: actor.userId })
+  return actor
+}
+
+function validateMutationBody<TBody>(schema: z.ZodType<TBody>, rawBody: unknown): TBody {
+  const parsed = schema.safeParse(rawBody)
+  if (!parsed.success) {
+    const malformed = parsed.error.issues.some((issue) => issue.code === 'unrecognized_keys')
+    throw new PlatformError(malformed ? 'MALFORMED_REQUEST' : 'VALIDATION_FAILED', undefined, {
+      fieldErrors: parsed.error.issues.map((issue) => ({
+        path: issue.path.join('.'),
+        code: issue.code,
+        message: issue.message,
+      })),
+    })
+  }
+  return parsed.data
+}
+
+function responseErrorCode(body: unknown): PlatformErrorCode | null {
+  if (body === null || typeof body !== 'object' || !('code' in body)) return null
+  const code = body.code
+  return typeof code === 'string' && Object.hasOwn(ERROR_RESPONSES, code)
+    ? (code as PlatformErrorCode)
+    : null
+}
+
+function isErrorBody(
+  body: unknown,
+): body is { readonly requestId: string; readonly [key: string]: unknown } {
+  return body !== null && typeof body === 'object' && 'requestId' in body
 }
 
 interface Failure {
