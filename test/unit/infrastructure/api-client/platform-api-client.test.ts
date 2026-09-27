@@ -1,0 +1,131 @@
+import { describe, expect, it, vi } from 'vitest'
+import { PlatformApiClient } from '@/infrastructure/api-client/platform-api-client'
+
+const ok = (body: unknown) => Response.json(body)
+const failure = (code: string, status: number) =>
+  Response.json(
+    { code, message: `${code} 오류다.`, retryable: false, requestId: 'request-1' },
+    { status },
+  )
+
+describe('플랫폼 API 클라이언트', () => {
+  it('공개 기준정보 API에는 세션 토큰을 요청하거나 보내지 않는다', async () => {
+    const getToken = vi.fn()
+    const fetcher = vi.fn().mockResolvedValue(ok({ items: [] }))
+    const client = new PlatformApiClient({ getToken, fetcher })
+    expect(await client.request('/api/catalog/models?releaseId=latest')).toEqual({ items: [] })
+    expect(getToken).not.toHaveBeenCalled()
+    const options = fetcher.mock.calls[0]?.[1] as RequestInit
+    expect(options.headers).not.toHaveProperty('Authorization')
+  })
+
+  it('보호 API에 Bearer 토큰을 보내고, 401이면 새 토큰으로 한 번 재시도한다', async () => {
+    const getToken = vi.fn().mockResolvedValueOnce('old-token').mockResolvedValueOnce('new-token')
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce(failure('UNAUTHENTICATED', 401))
+      .mockResolvedValueOnce(ok({ items: [] }))
+    const client = new PlatformApiClient({ getToken, fetcher })
+    expect(await client.request('/api/organizations')).toEqual({ items: [] })
+    expect(getToken).toHaveBeenNthCalledWith(2, { skipCache: true })
+    expect((fetcher.mock.calls[0]?.[1] as RequestInit).headers).toMatchObject({
+      Authorization: 'Bearer old-token',
+    })
+    expect((fetcher.mock.calls[1]?.[1] as RequestInit).headers).toMatchObject({
+      Authorization: 'Bearer new-token',
+    })
+    expect(fetcher).toHaveBeenCalledTimes(2)
+  })
+
+  it('등록 전 오류이면, POST /api/me로 계정을 준비하고 같은 멱등 키로 다시 요청한다', async () => {
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce(failure('ACCOUNT_NOT_READY', 409))
+      .mockResolvedValueOnce(ok({ created: true, organizations: [] }))
+      .mockResolvedValueOnce(ok({ id: 'new-invitation' }))
+    const client = new PlatformApiClient({
+      getToken: vi.fn().mockResolvedValue('session-token'),
+      fetcher,
+      createKey: () => 'key_12345678',
+    })
+    expect(
+      await client.request('/api/organizations/one/invitations', {
+        method: 'POST',
+        body: { email: 'guest@example.com', roles: ['viewer'] },
+      }),
+    ).toEqual({ id: 'new-invitation' })
+    expect(fetcher.mock.calls.map(([path]) => path)).toEqual([
+      '/api/organizations/one/invitations',
+      '/api/me',
+      '/api/organizations/one/invitations',
+    ])
+    const first = fetcher.mock.calls[0]?.[1] as RequestInit
+    const bootstrap = fetcher.mock.calls[1]?.[1] as RequestInit
+    const retried = fetcher.mock.calls[2]?.[1] as RequestInit
+    expect(first.headers).toMatchObject({ 'Idempotency-Key': 'key_12345678' })
+    expect(retried.headers).toMatchObject({ 'Idempotency-Key': 'key_12345678' })
+    expect(bootstrap.headers).not.toHaveProperty('Idempotency-Key')
+  })
+
+  it('서로 다른 변경 동작은 다른 멱등 키를 만들고, POST /api/me는 키를 보내지 않는다', async () => {
+    const createKey = vi
+      .fn()
+      .mockReturnValueOnce('key_12345678')
+      .mockReturnValueOnce('key_87654321')
+    const fetcher = vi.fn().mockResolvedValue(ok({ ok: true }))
+    const client = new PlatformApiClient({
+      getToken: vi.fn().mockResolvedValue('session-token'),
+      fetcher,
+      createKey,
+    })
+    await client.request('/api/organizations/one', { method: 'PATCH', body: { name: '새 조직' } })
+    await client.request('/api/organizations/two', { method: 'PATCH', body: { name: '다른 조직' } })
+    await client.request('/api/me', { method: 'POST', body: {} })
+    expect(createKey).toHaveBeenCalledTimes(2)
+    expect((fetcher.mock.calls[0]?.[1] as RequestInit).headers).toMatchObject({
+      'Idempotency-Key': 'key_12345678',
+    })
+    expect((fetcher.mock.calls[1]?.[1] as RequestInit).headers).toMatchObject({
+      'Idempotency-Key': 'key_87654321',
+    })
+    expect((fetcher.mock.calls[2]?.[1] as RequestInit).headers).not.toHaveProperty(
+      'Idempotency-Key',
+    )
+  })
+
+  it('오류 응답의 코드, 문구, 요청 ID를 화면에 전달한다', async () => {
+    const client = new PlatformApiClient({
+      getToken: vi.fn().mockResolvedValue('session-token'),
+      fetcher: vi.fn().mockResolvedValue(failure('FORBIDDEN', 403)),
+    })
+    await expect(client.request('/api/organizations')).rejects.toMatchObject({
+      code: 'FORBIDDEN',
+      status: 403,
+      message: 'FORBIDDEN 오류다.',
+      requestId: 'request-1',
+    })
+  })
+
+  it('외부 주소를 거부해 세션 토큰을 보내지 않는다', async () => {
+    const getToken = vi.fn()
+    const fetcher = vi.fn()
+    const client = new PlatformApiClient({ getToken, fetcher })
+    await expect(client.request('https://other.example/api/organizations')).rejects.toThrow(
+      '같은 사이트의 /api/ 경로',
+    )
+    expect(getToken).not.toHaveBeenCalled()
+    expect(fetcher).not.toHaveBeenCalled()
+  })
+
+  it('401이 다시 발생하면, 두 번째 재시도 없이 오류를 반환한다', async () => {
+    const getToken = vi.fn().mockResolvedValueOnce('old-token').mockResolvedValueOnce('new-token')
+    const fetcher = vi.fn().mockImplementation(async () => failure('UNAUTHENTICATED', 401))
+    const client = new PlatformApiClient({ getToken, fetcher })
+    await expect(client.request('/api/organizations')).rejects.toMatchObject({
+      code: 'UNAUTHENTICATED',
+      status: 401,
+    })
+    expect(fetcher).toHaveBeenCalledTimes(2)
+    expect(getToken).toHaveBeenCalledTimes(2)
+  })
+})
