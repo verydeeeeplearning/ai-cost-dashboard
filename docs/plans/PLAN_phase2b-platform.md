@@ -2483,12 +2483,12 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 
 #### 1-0 계획 문서 갱신
 
-- [ ] Task 1.0: 로드맵(`PLAN_phase2-roadmap.md`)의 2B 절에 결정 K21, K25, K27, K29를, 2C 절에 저장형 비교 기록(K28)과 조직 계약 단가를 반영한다. 또한 2A 계획의 넘김 항목 표에 2B 단계 번호를 기록하고, 문서 변경만 포함한 커밋을 만든다
+- [x] Task 1.0: 로드맵(`PLAN_phase2-roadmap.md`)의 2B 절에 결정 K21, K25, K27, K29를, 2C 절에 저장형 비교 기록(K28)과 조직 계약 단가를 반영한다. 또한 2A 계획의 넘김 항목 표에 2B 단계 번호를 기록하고, 문서 변경만 포함한 커밋을 만든다
 
 #### 1-1 환경 설정 해석과 미설정 모드
 
 **RED**
-- [ ] Test 1.1: `test/unit/infrastructure/config/platform-config.test.ts`
+- [x] Test 1.1: `test/unit/infrastructure/config/platform-config.test.ts`
   - '환경 변수가 없으면, DB 설정과 인증 설정을 모두 없음으로 해석한다'
   - 'DATABASE_URL만 있으면, DB 설정만 있음으로 해석하고, DATABASE_URL_UNPOOLED는 배포 절차에서만 필수로 확인한다'
   - 'PLATFORM_REQUIRED에 database가 있고, DB 변수가 없으면, 누락된 변수 이름만 포함한 오류를 반환한다'
@@ -2501,19 +2501,19 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
   - Expected: 모듈이 없으므로, 모두 실패한다
 
 **GREEN**
-- [ ] Task 1.2: `src/infrastructure/config/platform-config.ts`에 `parsePlatformConfig(env)`를 구현한다. 인자로 받은 환경 변수 객체만 읽고, `process.env`는 서버 구성 루트에서 전달한다
-- [ ] Task 1.3: `.env.example`에 변수 이름과 설명을 추가한다(값 없음)
+- [x] Task 1.2: `src/infrastructure/config/platform-config.ts`에 `parsePlatformConfig(env)`를 구현한다. 인자로 받은 환경 변수 객체만 읽고, `process.env`는 서버 구성 루트에서 전달한다
+- [x] Task 1.3: `.env.example`에 변수 이름과 설명을 추가한다(값 없음)
 
 **REFACTOR**
-- [ ] Task 1.4: 오류 메시지와 주석을 문체 규칙으로 점검하고, 설정 타입을 `PlatformConfig`로 내보낸다
+- [x] Task 1.4: 오류 메시지와 주석을 문체 규칙으로 점검하고, 설정 타입을 `PlatformConfig`로 내보낸다
 
 #### 1-2 DB 연결, 오류 변환, PGlite 테스트 도구
 
 **RED**
-- [ ] Test 1.5: `test/unit/infrastructure/db/client.test.ts`
+- [x] Test 1.5: `test/unit/infrastructure/db/client.test.ts`
   - '연결 풀을 유휴 시간 5초, 연결 제한 시간 10초, 설정의 최대 연결 수로 만든다'(풀 생성 함수를 주입해 설정 값을 확인한다)
   - 'DB 설정이 없으면, 연결을 만들지 않고, PLATFORM_NOT_CONFIGURED 오류를 반환한다'
-- [ ] Test 1.6: `test/unit/infrastructure/db/errors.test.ts`
+- [x] Test 1.6: `test/unit/infrastructure/db/errors.test.ts`
   - 'DrizzleQueryError의 cause에서 Postgres 오류 코드를 읽는다'
   - '23505는 제약 이름을 포함한 고유 제약 위반이다'
   - '40P01과 40001은 재시도할 수 있는 충돌이다'
@@ -2521,80 +2521,80 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
   - 'ECONNREFUSED, 57P01, 08006, 53100(저장 용량 초과)은 저장소 사용 불가다'
   - '23503(외래키, 커밋 시점 포함)과 23514(CHECK)는 무결성 위반이다'
   - '로그용 값은 오류 코드, 제약 이름, 테이블 이름만 포함하고, 오류 메시지와 detail을 포함하지 않는다'
-- [ ] Test 1.7: `test/integration/db/harness.test.ts`
+- [x] Test 1.7: `test/integration/db/harness.test.ts`
   - 'PGlite 템플릿에 마이그레이션을 적용하고, 복제한 두 DB는 서로의 변경을 보지 않는다'
 
 **GREEN**
-- [ ] Task 1.8: 의존성 추가(`drizzle-orm`, `pg`, `@vercel/functions`, `server-only`, `drizzle-kit`, `@electric-sql/pglite`, `@electric-sql/pglite-socket`, `@types/pg`, `tsx`)와 특정 버전 고정. 추가 사유와 버전을 Notes에 기록한다
-- [ ] Task 1.9: `src/infrastructure/db/pool.ts`(`server-only` 없는 연결 풀과 Drizzle 인스턴스 생성 함수, 스크립트와 테스트가 사용), `src/infrastructure/db/client.ts`(`import 'server-only'`, `attachDatabasePool`, 지연 생성 함수 `getDatabase()`)
-- [ ] Task 1.10: `src/infrastructure/db/errors.ts`(오류 분류 함수)
-- [ ] Task 1.11: `test/support/db.ts`(`createTestDatabase()`), `vitest.config.mts`에 프로젝트 `db` 추가(환경 `node`, 준비 시간 제한 60초, 동시 실행 파일 수 제한, 대상 `test/integration/db/**`, `test/integration/http/**`, `test/integration/auth/**`). 또한 기존 프로젝트 `node`의 대상에서 `db` 프로젝트의 폴더 3개를 제외해, 같은 테스트를 두 번 실행하지 않고, 두 프로젝트에 `server-only`를 빈 모듈로 대체하는 별칭을 추가한다
+- [x] Task 1.8: 의존성 추가(`drizzle-orm`, `pg`, `@vercel/functions`, `server-only`, `drizzle-kit`, `@electric-sql/pglite`, `@electric-sql/pglite-socket`, `@types/pg`, `tsx`)와 특정 버전 고정. 추가 사유와 버전을 Notes에 기록한다
+- [x] Task 1.9: `src/infrastructure/db/pool.ts`(`server-only` 없는 연결 풀과 Drizzle 인스턴스 생성 함수, 스크립트와 테스트가 사용), `src/infrastructure/db/client.ts`(`import 'server-only'`, `attachDatabasePool`, 지연 생성 함수 `getDatabase()`)
+- [x] Task 1.10: `src/infrastructure/db/errors.ts`(오류 분류 함수)
+- [x] Task 1.11: `test/support/db.ts`(`createTestDatabase()`), `vitest.config.mts`에 프로젝트 `db` 추가(환경 `node`, 준비 시간 제한 60초, 동시 실행 파일 수 제한, 대상 `test/integration/db/**`, `test/integration/http/**`, `test/integration/auth/**`). 또한 기존 프로젝트 `node`의 대상에서 `db` 프로젝트의 폴더 3개를 제외해, 같은 테스트를 두 번 실행하지 않고, 두 프로젝트에 `server-only`를 빈 모듈로 대체하는 별칭을 추가한다
 
 **REFACTOR**
-- [ ] Task 1.12: Proxy 객체로 DB 인스턴스를 감싸지 않고, 일반 함수(`getDatabase()`)로 지연 생성하는지 확인한다
+- [x] Task 1.12: Proxy 객체로 DB 인스턴스를 감싸지 않고, 일반 함수(`getDatabase()`)로 지연 생성하는지 확인한다
 
 #### 1-3 마이그레이션 도구와 순서 확인
 
 **RED**
-- [ ] Test 1.13: `test/integration/db/migrations.test.ts`
+- [x] Test 1.13: `test/integration/db/migrations.test.ts`
   - '모든 마이그레이션을 빈 DB에 적용하고, 적용 기록 수가 파일 수와 같다'
   - '적용을 다시 실행해도 변경이 없다'
-- [ ] Test 1.14: `test/unit/infrastructure/db/migration-order.test.ts`
+- [x] Test 1.14: `test/unit/infrastructure/db/migration-order.test.ts`
   - '파일 이름은 NNNN_snake_case.sql 형식이고, 번호가 0부터 1씩 증가한다'
   - 'journal의 항목 순서와 시각이 파일 번호 순으로 증가한다'
-- [ ] Test 1.15: `test/integration/db/foundation.test.ts`
+- [x] Test 1.15: `test/integration/db/foundation.test.ts`
   - 'reject_modification()을 연결한 시험 테이블의 UPDATE와 DELETE는 P0001 IMMUTABLE_ROW:<테이블>로 실패한다'
   - 'reject_truncate()를 연결한 시험 테이블의 TRUNCATE는 실패한다'
 
 **GREEN**
-- [ ] Task 1.16: `drizzle.config.ts`(스키마 경로, 출력 폴더 `drizzle/`, 직접 연결 주소)
-- [ ] Task 1.17: `drizzle/0000_foundation.sql`(`drizzle-kit generate --custom`으로 만든 파일에 트리거 함수 2개 작성)
-- [ ] Task 1.18: `src/infrastructure/db/migrate.ts`(`drizzle-orm/node-postgres/migrator`와 `drizzle-orm/pglite/migrator`를 같은 폴더로 실행하는 함수)
-- [ ] Task 1.19: `package.json` 스크립트 `db:generate`, `db:check`(`drizzle-kit check`와 `scripts/db-drift-check.ts`: 임시 폴더에서 `drizzle-kit generate`를 실행해 새 마이그레이션이 생기면 실패), `db:deploy`, `db:local`, `dev:platform`(`node --env-file=.env.platform.local`로 Next.js 개발 서버 실행). 또한 `tsconfig.json`의 `include`에 `scripts/**/*.ts`를 추가해 `pnpm typecheck`가 스크립트를 확인한다
+- [x] Task 1.16: `drizzle.config.ts`(스키마 경로, 출력 폴더 `drizzle/`, 직접 연결 주소)
+- [x] Task 1.17: `drizzle/0000_foundation.sql`(`drizzle-kit generate --custom`으로 만든 파일에 트리거 함수 2개 작성)
+- [x] Task 1.18: `src/infrastructure/db/migrate.ts`(`drizzle-orm/node-postgres/migrator`와 `drizzle-orm/pglite/migrator`를 같은 폴더로 실행하는 함수)
+- [x] Task 1.19: `package.json` 스크립트 `db:generate`, `db:check`(`drizzle-kit check`와 `scripts/db-drift-check.ts`: 임시 폴더에서 `drizzle-kit generate`를 실행해 새 마이그레이션이 생기면 실패), `db:deploy`, `db:local`, `dev:platform`(`node --env-file=.env.platform.local`로 Next.js 개발 서버 실행). 또한 `tsconfig.json`의 `include`에 `scripts/**/*.ts`를 추가해 `pnpm typecheck`가 스크립트를 확인한다
 
 **REFACTOR**
-- [ ] Task 1.20: 직접 작성한 SQL과 생성한 SQL의 구분 주석 형식을 정하고, 운영 문서 초안(`docs/operations/platform-runbook.md`)에 마이그레이션 규칙(부분 인덱스와 CHECK는 스키마에 선언, 트리거와 지연 확인 외래키만 직접 작성, 직접 작성한 문장 사이의 `--> statement-breakpoint`)을 기록한다
+- [x] Task 1.20: 직접 작성한 SQL과 생성한 SQL의 구분 주석 형식을 정하고, 운영 문서 초안(`docs/operations/platform-runbook.md`)에 마이그레이션 규칙(부분 인덱스와 CHECK는 스키마에 선언, 트리거와 지연 확인 외래키만 직접 작성, 직접 작성한 문장 사이의 `--> statement-breakpoint`)을 기록한다
 
 #### 1-4 Route Handler 공통 처리와 상태 확인 API
 
 **RED**
-- [ ] Test 1.21: `test/unit/infrastructure/http/route.test.ts`
+- [x] Test 1.21: `test/unit/infrastructure/http/route.test.ts`
   - '응답에 X-Request-Id와 Cache-Control: no-store를 설정한다'
   - '처리하지 않은 예외는 500 INTERNAL_ERROR이고, 본문에 스택 추적과 SQL을 포함하지 않는다'
   - '플랫폼 설정이 필요한 경로는 설정이 없으면, 503 PLATFORM_NOT_CONFIGURED다'
   - '로그 한 줄은 로그 정책의 허용 항목(메서드, 경로 형식, 상태, 처리 시간, 요청 ID, `x-vercel-id`, 오류 코드, 행위자와 조직의 UUID, 판단 사유)만 포함하고, 금지 항목(본문, 머리글, 토큰, 이메일, 시나리오 입력)을 포함하지 않는다'
-- [ ] Test 1.22: `test/integration/http/health.test.ts`
+- [x] Test 1.22: `test/integration/http/health.test.ts`
   - 'DB가 응답하면, status ok와 database ok를 반환한다'
   - 'DB 설정이 없으면, database not_configured를 반환한다'
   - 'DB 연결이 실패하면, 200과 status degraded, database unavailable을 반환한다'
   - 'commit은 VERCEL_GIT_COMMIT_SHA의 앞 7자이고, 없으면, null이다'
 
 **GREEN**
-- [ ] Task 1.23: `src/infrastructure/http/route.ts`(`defineRoute` 공통 처리: 요청 ID, 설정 확인, 오류 본문, 머리글, 로그, Next.js 16의 Promise 형식 `params`), `responses.ts`
-- [ ] Task 1.24: `src/application/platform/ports/database-health.ts`, `src/application/platform/use-cases/health/get-platform-health.ts`(U1), DB 어댑터
-- [ ] Task 1.25: `src/infrastructure/config/server-container.ts`(첫 버전, `import 'server-only'`), `src/app/api/health/route.ts`
+- [x] Task 1.23: `src/infrastructure/http/route.ts`(`defineRoute` 공통 처리: 요청 ID, 설정 확인, 오류 본문, 머리글, 로그, Next.js 16의 Promise 형식 `params`), `responses.ts`
+- [x] Task 1.24: `src/application/platform/ports/database-health.ts`, `src/application/platform/use-cases/health/get-platform-health.ts`(U1), DB 어댑터
+- [x] Task 1.25: `src/infrastructure/config/server-container.ts`(첫 버전, `import 'server-only'`), `src/app/api/health/route.ts`
 
 **REFACTOR**
-- [ ] Task 1.26: 오류 본문 생성과 상태 코드 대응을 표 하나(`platform-errors.ts`)로 통합할 준비를 한다(단계 3에서 확장)
+- [x] Task 1.26: 오류 본문 생성과 상태 코드 대응을 표 하나(`platform-errors.ts`)로 통합할 준비를 한다(단계 3에서 확장)
 
 #### 1-5 계층 규칙과 빌드 구성
 
 **RED**
-- [ ] Test 1.27: `test/unit/infrastructure/db/deploy.test.ts`(배포 절차의 판단 함수 `planDeploy(config, env)`)
+- [x] Test 1.27: `test/unit/infrastructure/db/deploy.test.ts`(배포 절차의 판단 함수 `planDeploy(config, env)`)
   - 'DB 설정이 없고, 필수가 아니면, 건너뛰기를 반환한다'
   - 'database가 필수이고, DB 설정이 없으면, 실패를 반환한다'
   - 'VERCEL_ENV가 없고 --local 인자가 없으면, 실행을 거부한다'
   - '출력 문구는 대상 호스트 이름만 포함하고, 사용자 이름과 비밀번호를 포함하지 않는다'
-- [ ] Test 1.28: 계층 규칙 변이 확인(작업 트리의 복사본): Application 파일이 `drizzle-orm`을 가져오거나, Presentation 파일이 `@/infrastructure/db/client`를 가져오면, `pnpm lint:arch`가 실패하는지 확인하고, 결과를 Notes에 기록한다
+- [x] Test 1.28: 계층 규칙 변이 확인(작업 트리의 복사본): Application 파일이 `drizzle-orm`을 가져오거나, Presentation 파일이 `@/infrastructure/db/client`를 가져오면, `pnpm lint:arch`가 실패하는지 확인하고, 결과를 Notes에 기록한다
 
 **GREEN**
-- [ ] Task 1.29: `.dependency-cruiser.cjs`에 규칙 `db-packages-in-db-adapter-only`, `server-container-not-in-client`(경로 기준: `src/presentation/`, `src/app/**/*-client.tsx`, `src/app/platform-services.ts`) 추가(Clerk 규칙은 단계 4, API 클라이언트 규칙은 단계 4). 또한 ESLint 설정에 `react/no-danger`(`dangerouslySetInnerHTML` 금지) 규칙을 오류 수준으로 추가하고, 기존 코드에서 위반이 0건인지 확인한다(보안 S4)
-- [ ] Task 1.30: `src/infrastructure/db/deploy.ts`(판단 함수), `scripts/db-deploy.ts`(실행 스크립트, 서버 주 버전 출력 포함)
-- [ ] Task 1.31: `vercel.json`(`buildCommand`, `regions: ["sin1"]`), `.gitignore`에 `.pglite/`, `playwright/.clerk/` 추가
-- [ ] Task 1.32: `scripts/db-local.ts`(PGlite 소켓 서버, 기본 포트 5433과 `--port` 옵션, `--memory` 또는 `.pglite/dev` 파일 저장, 시작 시 마이그레이션 적용). 기준정보 적재 단계는 단계 2의 Task 2.19에서 추가한다
+- [x] Task 1.29: `.dependency-cruiser.cjs`에 규칙 `db-packages-in-db-adapter-only`, `server-container-not-in-client`(경로 기준: `src/presentation/`, `src/app/**/*-client.tsx`, `src/app/platform-services.ts`) 추가(Clerk 규칙은 단계 4, API 클라이언트 규칙은 단계 4). 또한 ESLint 설정에 `react/no-danger`(`dangerouslySetInnerHTML` 금지) 규칙을 오류 수준으로 추가하고, 기존 코드에서 위반이 0건인지 확인한다(보안 S4)
+- [x] Task 1.30: `src/infrastructure/db/deploy.ts`(판단 함수), `scripts/db-deploy.ts`(실행 스크립트, 서버 주 버전 출력 포함)
+- [x] Task 1.31: `vercel.json`(`buildCommand`, `regions: ["sin1"]`), `.gitignore`에 `.pglite/`, `playwright/.clerk/` 추가
+- [x] Task 1.32: `scripts/db-local.ts`(PGlite 소켓 서버, 기본 포트 5433과 `--port` 옵션, `--memory` 또는 `.pglite/dev` 파일 저장, 시작 시 마이그레이션 적용). 기준정보 적재 단계는 단계 2의 Task 2.19에서 추가한다
 
 **REFACTOR**
-- [ ] Task 1.33: 로컬 개발 절차(`pnpm db:local`, `pnpm dev:platform`)를 운영 문서에 기록하고, `pnpm db:deploy --local`이 `server-only` 없이 실행되는지 확인한다
+- [x] Task 1.33: 로컬 개발 절차(`pnpm db:local`, `pnpm dev:platform`)를 운영 문서에 기록하고, `pnpm db:deploy --local`이 `server-only` 없이 실행되는지 확인한다
 
 #### 1-6 Neon 설치와 프로덕션 확인
 
@@ -2615,7 +2615,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 
 - [ ] 공통 품질 기준을 모두 충족했다(단계 1은 `test:e2e:platform`과 캡처 검토를 제외한다)
 - [ ] 품질 명령에 `db:check`를 추가했다. 또한 결정 D12를 도입으로 확정했으면, CI가 같은 명령을 실행하고, 통과한다
-- [ ] Clean Architecture: DB 패키지는 `src/infrastructure/db/`에서만 가져온다
+- [x] Clean Architecture: DB 패키지는 `src/infrastructure/db/`에서만 가져온다
 - [ ] 마이그레이션 0000을 PGlite와 프로덕션 DB에 적용하고, 결과를 기록했다
 - [ ] 프로덕션 상태 확인과 함수 지역(`sin1`)을 확인했다
 
@@ -3668,7 +3668,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 
 | 단계 | 상태 | 진행률 | 시작일 | 완료일 | 태그 |
 |:---:|------|:---:|------|------|------|
-| 1 | Pending | 0% | | | |
+| 1 | In Progress | 75% | 2026-09-27 | | |
 | 2 | Pending | 0% | | | |
 | 3 | Pending | 0% | | | |
 | 4 | Pending | 0% | | | |
@@ -3676,7 +3676,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
-Overall: 0%. 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
+Overall: 11%(2026-09-27, 단계 1의 하위 단계 8개 중 6개 완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
 
 ## Notes & Learnings
 
@@ -3692,3 +3692,18 @@ Overall: 0%. 진행률은 단계의 하위 단계 중 품질 기준까지 마친
 ### 단계별 기록
 
 단계를 진행하면서, RED 실패 수, 변이 확인 결과, 조사 확인 항목의 결과, 측정값(저장 시간, 행 크기, 번들 증가량, 함수 호출 수), 캡처 검토 결과, 계획과 다르게 구현한 사항을 단계별 절로 추가한다.
+
+#### 단계 1 기록(진행 중)
+
+- 진행 상황(2026-09-27): 하위 단계 1-0~1-5를 작업 브랜치 `feat/phase2b-platform`에 커밋했다(759a7ae, 7653640, 9bf740a, 917f2cd, 920599f, 4a02afb, e7f8d1b). 또한 1-7의 CI 작업 흐름(`.github/workflows/ci.yml`)을 작성했다. 반면 1-6은 사용자의 Neon 설치(Task 1.34)가 필요하고, CI의 첫 실행과 Linux 스크롤 막대 E2E(Task 1.40)는 main 반영 뒤에 수행한다.
+- RED 기록: 먼저 1-1은 Test 1.1 파일 1개가 모듈이 없어 실패했고, 구현 뒤 32개가 통과했다. 다음으로 1-2는 Test 1.5와 1.6 파일 2개가 실패했고, 구현 뒤 31개가 통과했다. 또한 1-3은 Test 1.7, 1.13, 1.15 파일 3개가 모듈이 없어 실패하고, Test 1.14의 2개가 마이그레이션 폴더가 없어 실패했으며, 구현 뒤 10개가 통과했다. 마지막으로 1-4는 파일 3개가 실패한 뒤 24개가 통과했고, 1-5는 Test 1.27 파일 1개가 실패한 뒤 7개가 통과했다.
+- 의존성(Task 1.8): 계획의 버전과 같은 버전으로 고정했다. 운영 의존성은 `drizzle-orm` 0.45.3, `pg` 8.23.0, `@vercel/functions` 3.9.9, `server-only` 0.0.1이고, 개발 의존성은 `drizzle-kit` 0.31.11, `@electric-sql/pglite` 0.5.8(Postgres 18), `@electric-sql/pglite-socket` 0.2.11, `@types/pg` 8.23.1, `tsx` 4.23.15다. 또한 pnpm 10은 `esbuild`의 설치 스크립트를 실행하지 않지만, `tsx`와 `drizzle-kit`은 정상 동작한다.
+- 계획과 다르게 구현한 사항: 먼저 Test 1.7(PGlite 테스트 도구)은 마이그레이션 폴더가 필요하므로, 1-2에서 1-3으로 옮겼다. 다음으로 Vitest 5는 `maxWorkers`가 다른 프로젝트에 서로 다른 `sequence.groupOrder`를 요구하므로, `db` 프로젝트의 `groupOrder`를 1로 지정했다. 또한 `db` 프로젝트의 동시 실행 파일 수는 CPU 코어 수의 절반 대신 2개로 지정했고, 테스트 시간 제한은 PGlite 인스턴스 생성 시간(1.8~4.9초)이 부하 상황에서 늘어날 수 있으므로, 20초 대신 30초로 지정했다.
+- 도구 제약: 먼저 drizzle-kit 0.31.11은 Windows에서 절대 경로의 `--out`을 작업 폴더 경로와 결합하므로, `scripts/db-drift-check.ts`는 저장소 안의 상대 경로(`node_modules/.cache/drizzle-drift`)를 사용한다. 다음으로 dependency-cruiser가 중첩한 선택 그룹의 정규식을 안전하지 않은 식으로 거부하므로, DB 패키지 규칙은 pnpm 실제 경로의 뒷부분(`node_modules/<패키지>/`)만 비교한다. 또한 ESLint의 `react/no-danger` 규칙은 Next.js 설정과 같은 파일 범위(`files`)를 지정해야 React 플러그인을 찾으므로, 범위를 함께 지정했다. 마지막으로 `drizzle/meta/`는 drizzle-kit이 생성하는 파일이므로, `.prettierignore`에 추가했다.
+- 변이 확인(설정과 마이그레이션): 작업 트리 복사본에 변이를 하나씩 적용했다. 먼저 설정 해석의 오류 메시지에 주소 값을 포함한 변이는 `platform-config` 테스트 3개가 검출했고, `PLATFORM_REQUIRED` 확인을 제거한 변이는 `platform-config` 테스트 2개와 `deploy` 테스트 1개가 검출했다. 다음으로 마이그레이션 번호 누락(0002)과 journal 시각 역전(0001)은 순서 테스트가 1개씩 검출했다. 시각 역전은 적용 테스트(`migrations.test.ts`)가 검출하지 못하므로, 순서 테스트가 유일한 확인 수단이다. 마지막으로 스키마에 테이블을 추가하고, 마이그레이션을 생성하지 않으면, `pnpm db:check`가 실패했다.
+- 변이 확인(계층 규칙과 린트): 먼저 계층 규칙 탐침(Test 1.28)은 Application 파일의 `drizzle-orm`, Presentation 파일의 `@/infrastructure/db/client`, HTTP 어댑터의 `pg` 가져오기에서 위반 5건을 검출했다. 다음으로 DB 패키지 규칙을 제거한 변이에서는 HTTP 어댑터의 `pg` 가져오기가 위반 없이 통과했다. 따라서 HTTP 어댑터와 같은 Infrastructure 파일의 DB 패키지 가져오기는 DB 패키지 규칙만 검출하고, 탐침 절차가 규칙 제거를 검출한다. 또한 `react/no-danger` 규칙의 기존 위반은 0건이고, `dangerouslySetInnerHTML` 변이는 ESLint 오류로 검출했다.
+- 품질 명령(2026-09-27, Windows): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`가 통과했다. 또한 `test:coverage`는 테스트 파일 147개, 테스트 2,129개가 통과했고, 전체 커버리지는 문장 98.69%, 분기 91.96%, 함수 99.31%, 줄 98.67%다. 그리고 공개 E2E 184개가 플랫폼 설정 없이 통과했고(41.4초), `pnpm audit --prod`의 취약점은 0개다. 빌드에서 조회 화면 6개는 정적 렌더링(○)이고, `/api/health`만 동적 경로(ƒ)다.
+- 커버리지: 새 폴더의 문장 커버리지는 `application/platform` 100%, `infrastructure/http` 100%, `infrastructure/db` 95.15%, `infrastructure/config` 94.87%다. 반면 구성 루트의 모듈 단일 인스턴스(`getServerContainer`, `getDatabase`)와 `migrateNodePostgres`는 실제 환경 변수와 연결을 사용하므로, 단위 테스트 대신 실행 확인으로 검증했다. 예를 들어 운영 빌드 서버의 `/api/health` 응답과 PGlite 소켓 서버에 대한 `pnpm db:deploy --local` 실행을 확인했다.
+- 실행 확인: 운영 빌드 서버의 `/api/health`는 `status: ok`, `database: not_configured`, `auth: not_configured`, `region: null`, `commit: null`과 `Cache-Control: no-store`, `X-Request-Id`를 반환했고, 로그 한 줄은 허용 항목만 포함했다. 또한 `pnpm db:local --memory`와 `pnpm db:deploy --local`은 Postgres 주 버전 18을 출력했고, 새 DB에 `0000_foundation`을 적용했다. 그리고 `--local` 없는 로컬 실행은 거부했고, DB 설정이 없는 미리보기 환경은 건너뛰었다.
+- 조건 표 여유(Task 1.40의 Windows 기준값): 스크롤 막대 E2E가 표 영역의 내용 폭과 조건 표의 최소 폭을 측정해 출력하도록 바꿨다. Windows(본문 맑은 고딕, 월 토큰 수요 Consolas)의 여유는 6.2px(표 영역 1,113.0px, 최소 폭 1,106.8px)이고, 기본 상태, 수요 가정 5개 변경, 참여율 오류 3개, 네 자리 T 수요의 4개 상태에서 같다. 따라서 Linux 실행 환경의 글꼴이 조건 표의 최소 폭을 6.2px보다 많이 늘리면, 스크롤 막대 E2E가 실패한다. 또한 CI는 글꼴 목록의 이름이 연결되는 글꼴을 `fc-match`로 기록한다.
+- CI 작업 흐름(Task 1.39): main 반영과 수동 실행 때만 실행하고, 권한은 `contents: read`이며, 비밀 값을 사용하지 않는다. 외부 작업은 커밋 SHA로 고정했다(`actions/checkout` v7.0.1, `actions/setup-node` v7.0.0, `pnpm/action-setup` v6.1.0, `actions/upload-artifact` v7.0.1). 또한 `pnpm/setup`은 pnpm 11 이상만 지원하므로, pnpm 10.29.2에는 `pnpm/action-setup`을 사용한다. 마지막으로 Node.js는 로컬 개발 환경과 같은 주 버전 22를 사용한다.
