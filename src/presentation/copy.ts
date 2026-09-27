@@ -334,9 +334,9 @@ export const COPY = {
     blocked: '조건 불충족',
     sharedAllocation: '배분값',
     sharedAllocationHint:
-      '공유 GPU 비용을 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다',
+      '공유 GPU 비용을 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다.',
     seatAllocationHint:
-      '좌석 비용을 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다',
+      '좌석 비용을 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다.',
     seatUsageLimit: '사용량 한도 초과분 제외',
     automated: '자동 실행',
     selected: '선택함',
@@ -423,7 +423,7 @@ export const COPY = {
       MISSING: '값을 입력한다',
       INVALID_DECIMAL: '숫자로 입력한다',
       TOO_LONG: '입력이 너무 길다',
-      participationRange: '0%~100% 사이로 입력한다',
+      participationRange: '0~100% 사이로 입력한다',
       nonNegativeRange: '0 이상으로 입력한다',
       positiveRange: '0보다 큰 숫자로 입력한다',
       daysRange: '0~31 사이로 입력한다',
@@ -1204,7 +1204,7 @@ export const COPY = {
     },
     workloadTable: {
       title: '업무별 실험 효과',
-      note: '금액은 기간 누적이다. 모델 구성 실험으로 나눈 요청의 금액은 원래 업무에 합산한다. 또한 여러 업무가 함께 쓰는 대안의 공유 비용(GPU 비용, API 고정비)은 업무별 토큰 비중으로 나누고, 대안을 선택한 업무에 토큰이 모두 없으면 업무 수로 똑같이 나눈다. 따라서 실험을 적용하지 않은 업무의 금액도 바뀔 수 있다.',
+      note: '금액은 기간 누적이다. 모델 구성 실험으로 나눈 요청의 금액은 원래 업무에 합산한다. 또한 여러 업무가 함께 사용하는 대안의 공유 비용(GPU 대안의 비용 전체, API 대안의 고정비)은 업무별 토큰 비중으로 나누고, 대안을 선택한 업무에 토큰이 모두 없으면, 업무 수로 똑같이 나눈다. 따라서 실험을 적용하지 않은 업무의 금액도 바뀔 수 있다.',
       workloadColumn: '업무',
       baseColumn: '기준 시나리오',
       experimentsGroup: '실험별 차이',

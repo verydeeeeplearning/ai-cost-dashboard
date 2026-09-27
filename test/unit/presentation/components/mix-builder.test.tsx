@@ -137,7 +137,7 @@ describe('MixBuilder', () => {
     await userEvent.type(input, '150')
 
     // Assert
-    expect(await screen.findByText('0%~100% 사이로 입력한다')).toBeInTheDocument()
+    expect(await screen.findByText('0~100% 사이로 입력한다')).toBeInTheDocument()
     expect(screen.getByRole('status', { name: '계산 상태' })).toHaveTextContent(
       '입력 오류를 고치면 다시 계산한다. 아래 결과는 이전 입력 기준이다.',
     )

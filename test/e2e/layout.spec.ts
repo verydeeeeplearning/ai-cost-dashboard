@@ -416,10 +416,10 @@ async function editDemandProfile(table: Locator) {
   await expect(table.getByRole('button', { name: /기준값으로 되돌리기$/ })).toHaveCount(5)
 }
 
-// 이 묶음은 스크롤 막대를 숨기지 않는 프로젝트(chromium-scrollbar)에서만 실행한다. 예를 들어 Windows의 기본 설정처럼
-// 페이지의 세로 스크롤 막대가 본문 폭을 차지하면, 조건 표 영역은 스크롤 막대 폭만큼 좁아진다.
+// 스크롤 막대 환경의 조건 표 묶음은 스크롤 막대를 숨기지 않는 프로젝트(chromium-scrollbar)에서만 실행한다. 예를 들어
+// Windows의 기본 설정처럼 페이지의 세로 스크롤 막대가 본문 폭을 차지하면, 조건 표 영역은 스크롤 막대 폭만큼 좁아진다.
 test.describe('스크롤 막대가 본문 폭을 차지하는 환경의 조건 표', { tag: '@scrollbar' }, () => {
-  test('1440×900에서 17px 세로 스크롤 막대가 본문 폭을 줄여도 조건 표는 가로로 넘치지 않고, 수요 가정 5개를 바꿔도 넘치지 않는다', async ({
+  test('1440×900에서 17px 세로 스크롤 막대가 본문 폭을 줄여도 조건 표는 가로로 넘치지 않고, 수요 가정 5개를 바꾸거나 참여율 오류 3개를 표시해도 넘치지 않는다', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
@@ -439,6 +439,15 @@ test.describe('스크롤 막대가 본문 폭을 차지하는 환경의 조건 �
     const layout = await conditionLayout(table)
     expect(layout.overflow).toBe(0)
     expect(layout.clipped).toEqual([])
+
+    // 참여율 오류 문구는 입력 칸 아래에 표시된다. 따라서 오류 문구의 끊을 수 없는 부분이 좁은 입력 칸보다 넓으면,
+    // 오류가 있는 참여율 열마다 조건 표가 넓어진다.
+    for (const year of ['1년차', '2년차', '3년차']) {
+      await table.getByLabel(`데이터 분석 ${year} 참여율(%)`, { exact: true }).fill('120')
+    }
+    await expect(table.getByText(/100% 사이로 입력한다$/)).toHaveCount(3)
+
+    expect((await conditionLayout(table)).overflow).toBe(0)
   })
 })
 
@@ -529,11 +538,10 @@ function expectedStyle(fontSize: string) {
   return { fontSize, colorMatches: true }
 }
 
-/** 조건 표 영역의 가로 넘침(px)과, 값이 있는 입력 칸 중 값이 잘린 칸의 이름을 측정한다. */
 /**
- * 조건 표 영역의 넘침과 값이 잘린 입력 칸을 측정한다. 입력 칸의 scrollWidth와 clientWidth는 정수이므로 1px 미만의
- * 넘침을 구분하지 못하지만, 브라우저는 그 넘침에도 말줄임표를 표시한다. 따라서 입력 칸과 같은 글꼴로 값의 글자 폭을
- * 측정해 입력 칸의 내용 폭과 비교한다.
+ * 조건 표 영역의 가로 넘침(px)과, 값이 잘린 입력 칸의 이름을 측정한다. 입력 칸의 scrollWidth와 clientWidth는
+ * 정수이므로, 1px 미만의 넘침을 구분하지 못하지만, 브라우저는 1px 미만의 넘침에도 말줄임표를 표시한다. 따라서 입력
+ * 칸과 같은 글꼴로 값의 글자 폭을 측정해, 입력 칸의 내용 폭과 비교한다.
  */
 function conditionLayout(table: Locator) {
   return table.evaluate((node) => {

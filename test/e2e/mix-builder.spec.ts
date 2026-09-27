@@ -277,7 +277,7 @@ test.describe('업무별 배포 방식 조합 화면', () => {
 
     await page.getByLabel('생산성·운영 1년차 참여율(%)').fill('150')
 
-    await expect(page.getByText('0%~100% 사이로 입력한다')).toBeVisible()
+    await expect(page.getByText('0~100% 사이로 입력한다')).toBeVisible()
     await expect(page.getByRole('status', { name: '계산 상태' })).toContainText(
       '아래 결과는 이전 입력 기준이다',
     )

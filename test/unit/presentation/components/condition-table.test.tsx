@@ -222,7 +222,7 @@ describe('ConditionTable', () => {
     // Assert
     const rate = screen.getByLabelText('업무 chat 1년차 참여율(%)')
     expect(rate).toHaveAttribute('aria-invalid', 'true')
-    expect(rate).toHaveAccessibleDescription('0%~100% 사이로 입력한다')
+    expect(rate).toHaveAccessibleDescription('0~100% 사이로 입력한다')
     expect(screen.getByLabelText('2년차 직원 수')).toHaveAccessibleDescription('숫자로 입력한다')
     expect(screen.getByLabelText('1년차 직원 수')).toHaveAttribute('aria-invalid', 'false')
     expect(screen.getByLabelText('업무 agent 배수')).toHaveAccessibleDescription(

@@ -225,6 +225,53 @@ describe('allocateSharedCost', () => {
       ])
     })
 
+    it.each([
+      ['토큰 비중', 'token_share', 'shared.token_share_allocation', 'tokens', 'tokens'],
+      ['사용자 수 비중', 'user_share', 'shared.user_share_allocation', 'users', 'persons'],
+    ] as const)(
+      '%s 배분은 배분 기준 값이 0인 업무가 2개여도 비중으로 배분하고, 근거에 0인 업무의 배분 기준 값도 기록한다',
+      (_label, basis, formulaId, name, unit) => {
+        // Act
+        const allocation = allocateSharedCost(
+          calculatedCost(usd('900')),
+          weights('0', '0', '3'),
+          basis,
+        )
+
+        // Assert
+        expect(allocation.allocations.map((item) => [item.share?.toString(), item.cost])).toEqual([
+          ['0', calculatedCost(usd('0'))],
+          ['0', calculatedCost(usd('0'))],
+          ['1', calculatedCost(usd('900'))],
+        ])
+        expect(allocation.evidence).toEqual({
+          formulaId,
+          inputs: [
+            { name: 'total', value: '900', unit: 'USD' },
+            { name: `${name}:workload-1`, value: '0', unit },
+            { name: `${name}:workload-2`, value: '0', unit },
+            { name: `${name}:workload-3`, value: '3', unit },
+          ],
+          assumptions: [{ code: 'ALLOCATION_BASIS', value: basis }],
+        })
+      },
+    )
+
+    it('총액이 미산정이면, 배분 기준 값이 0인 업무도 같은 사유의 미산정이고, 산정한 부분 금액은 나누지 않는다', () => {
+      // Act
+      const allocation = allocateSharedCost(
+        unknownCost('MISSING_THROUGHPUT', ['throughputPerGpu'], usd('500')),
+        weights('0', '3'),
+      )
+
+      // Assert
+      expect(allocation.allocations.map((item) => [item.share?.toString(), item.cost])).toEqual([
+        ['0', unknownCost('MISSING_THROUGHPUT', ['throughputPerGpu'])],
+        ['1', unknownCost('MISSING_THROUGHPUT', ['throughputPerGpu'])],
+      ])
+      expect(allocation.evidence.formulaId).toBe('shared.token_share_allocation')
+    })
+
     it('사용자 수 비중 배분은 사용자가 없는 업무에 $0을 배분하고, 근거에 사용자 수 비중 배분 규칙을 기록한다', () => {
       // Act
       const allocation = allocateSharedCost(

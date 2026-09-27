@@ -18,11 +18,11 @@ import { d } from '../../../support/values'
 
 type Fixture = Awaited<ReturnType<typeof mixFixture>>
 
-/** 배분값 표시의 설명이다. 배분 방법은 셀마다 다를 수 있으므로 금액 근거로 안내한다. */
+/** 배분값 표시의 설명이다. 배분 방법은 셀마다 다를 수 있으므로, 금액 근거로 안내한다. */
 const GPU_ALLOCATION_HINT =
-  '공유 GPU 비용을 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다'
+  '공유 GPU 비용을 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다.'
 const SEAT_ALLOCATION_HINT =
-  '좌석 비용을 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다'
+  '좌석 비용을 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다.'
 
 async function renderMatrix(
   fixture?: Fixture,
@@ -381,7 +381,7 @@ describe('MixMatrix 좌석형 대안', () => {
 })
 
 /**
- * 배분값 설명은 배분 방법을 적지 않고 금액 근거를 안내한다. 계산 엔진은 배분 기준 값(토큰이나 사용자 수)의 합계가
+ * 배분값 설명은 배분 방법을 적지 않고, 금액 근거를 안내한다. 계산 엔진은 배분 기준 값(토큰이나 사용자 수)의 합계가
  * 0이면 비중 대신 단독 업무 규칙이나 균등 배분 규칙을 적용하고, 셀의 기간마다 규칙이 다를 수 있기 때문이다.
  */
 describe('MixMatrix 배분값 설명', () => {
@@ -391,7 +391,7 @@ describe('MixMatrix 배분값 설명', () => {
       .find((cell) => cell.workloadId === workloadId && cell.optionId === optionId)
       ?.periods?.flatMap(({ evidence }) => evidence.map(({ formulaId }) => formulaId))
 
-  it('토큰이 있는 업무의 GPU 셀은 공유 GPU 비용의 배분값임을 알리고 배분 방법은 금액 근거로 안내한다', async () => {
+  it('토큰이 있는 업무의 GPU 셀은 공유 GPU 비용의 배분값임을 알리고, 배분 방법은 금액 근거로 안내한다', async () => {
     // Arrange
     const fixture = await mixFixture()
 
@@ -408,7 +408,7 @@ describe('MixMatrix 배분값 설명', () => {
   })
 
   it('토큰이 없는 업무 여럿이 함께 선택한 GPU 대안의 셀은 균등 배분 금액이므로, 설명에 토큰 비중을 적지 않는다', async () => {
-    // Arrange: chat과 analysis가 gpu-rental을 선택하고, 두 업무의 참여율이 0%이므로 토큰이 없다. gpu-rental에는
+    // Arrange: chat과 analysis가 gpu-rental을 선택하고, 두 업무의 참여율이 0%이므로, 토큰이 없다. gpu-rental에는
     // 월 $100의 소프트웨어 비용이 있다.
     const fixture = await mixFixture(
       withParticipation(
@@ -435,7 +435,7 @@ describe('MixMatrix 배분값 설명', () => {
   })
 
   it('사용자가 없는 업무 여럿이 함께 선택한 좌석형 대안의 셀은 균등 배분 금액이므로, 설명에 사용자 수 비중을 적지 않는다', async () => {
-    // Arrange: chat과 analysis가 좌석형 대안을 선택하고, 두 업무의 참여율이 0%이므로 사용자 수가 0명이다.
+    // Arrange: chat과 analysis가 좌석형 대안을 선택하고, 두 업무의 참여율이 0%이므로, 사용자 수가 0명이다.
     const fixture = await mixFixture(
       withParticipation(
         syntheticScenario({
@@ -458,5 +458,37 @@ describe('MixMatrix 배분값 설명', () => {
       expect(badge).toHaveAttribute('title', SEAT_ALLOCATION_HINT)
       expect(badge.getAttribute('title')).not.toContain('사용자 수 비중')
     }
+  })
+
+  it('API 대안의 셀은 업무별 토큰 비용을 직접 산정하므로, 배분값을 표시하지 않는다', async () => {
+    // Act
+    await renderMatrix()
+
+    // Assert
+    const cell = cellButton('업무 analysis · API api-balanced')
+    expect(cell).toHaveTextContent('기준안')
+    expect(within(cell).queryByText('배분값')).toBeNull()
+  })
+
+  it('누적 금액을 산정하지 못한 GPU 셀은 배분값을 표시하지 않는다', async () => {
+    // Act: 선택한 GPU 셀의 누적 금액을 미산정으로 바꾼다.
+    await renderMatrix(undefined, (cell) =>
+      cell.workloadId === 'analysis' && cell.optionId === 'gpu-rental'
+        ? {
+            ...cell,
+            cumulative: {
+              status: 'unknown',
+              reasonCode: 'MISSING_THROUGHPUT',
+              missingFields: ['throughputPerGpu'],
+            },
+          }
+        : cell,
+    )
+
+    // Assert
+    const cell = cellButton('업무 analysis · GPU 임대')
+    expect(cell).toHaveTextContent('미산정')
+    expect(within(cell).queryByText('배분값')).toBeNull()
+    expect(within(cellButton('업무 chat · GPU 임대')).getByText('배분값')).toBeVisible()
   })
 })

@@ -437,7 +437,7 @@ describe('buildDeploymentMix', () => {
     })
   })
 
-  describe('배분 기준 값의 합계가 0인 공유 비용', () => {
+  describe('배분 기준 값이 0인 업무가 있는 공유 비용', () => {
     it('대안을 선택한 업무가 하나이고 수요가 0이면 공유 비용 전체를 그 업무 금액으로 배분해, 업무 금액의 합이 기간 합계와 같다', () => {
       // Arrange: research만 neocloud-a100을 선택하고 수요가 0이다. neocloud-a100에는 월 $1,000의 인력비가 있다.
       const zeroResearch = monthlyDemand('Y1').map((demand) =>
@@ -495,7 +495,7 @@ describe('buildDeploymentMix', () => {
       expect(sumCosts(period?.workloads.map(({ cost }) => cost) ?? [])).toEqual(period?.total)
     })
 
-    it('대안을 선택한 업무 중 일부만 수요가 0이면 토큰 비중으로 배분하므로, 수요가 0인 업무 금액은 $0이고 업무 금액의 합이 기간 합계와 같다', () => {
+    it('대안을 선택한 업무 중 일부만 수요가 0이면, 수요가 0인 업무 금액은 토큰 비중 배분으로 $0이고, 업무 금액의 합은 기간 합계와 같다', () => {
       // Arrange: productivity와 research가 월 $100의 소프트웨어 비용이 있는 open-api-balanced를 선택하고,
       // productivity만 수요가 0이다.
       const withFee = createApiOption(
@@ -530,6 +530,59 @@ describe('buildDeploymentMix', () => {
         ['research', calculatedCost(usd('1200'))],
       ])
       expect(sumCosts(period?.workloads.map(({ cost }) => cost) ?? [])).toEqual(period?.total)
+    })
+
+    it('GPU 대안을 선택한 업무 중 일부만 수요가 0이면, 수요가 0인 업무도 산정한 금액 $0으로 업무 금액에 포함한다', () => {
+      // Arrange: productivity와 research가 neocloud-a100을 선택하고, research만 수요가 0이다.
+      const zeroResearch = monthlyDemand('Y1').map((demand) =>
+        demand.workloadId === 'research'
+          ? { ...demand, monthly: tokenVolume(d('0'), d('0')) }
+          : demand,
+      )
+
+      // Act
+      const result = buildDeploymentMix(
+        mixInput(
+          { productivity: 'neocloud-a100', research: 'neocloud-a100' },
+          { demands: zeroResearch },
+        ),
+      )
+
+      // Assert: GPU 대안의 비용 전체를 productivity가 부담한다.
+      const [period] = result.periods
+      const gpu = period?.options.find(({ optionId }) => optionId === 'neocloud-a100')
+      expect(gpu?.allocation.evidence.formulaId).toBe('shared.token_share_allocation')
+      expect(period?.workloads.map(({ workloadId, cost }) => [workloadId, cost])).toEqual([
+        ['productivity', gpu?.cost],
+        ['research', calculatedCost(usd('0'))],
+      ])
+      expect(sumCosts(period?.workloads.map(({ cost }) => cost) ?? [])).toEqual(period?.total)
+    })
+
+    it('좌석형 대안을 선택한 업무 중 일부만 사용자가 0명이면, 사용자가 없는 업무도 산정한 금액 $0으로 업무 금액에 포함한다', () => {
+      // Arrange: productivity와 research가 좌석형 대안(좌석당 월 $25, 최소 5석)을 선택하고, research만 사용자가
+      // 0명이다.
+      const seat = createSeatOption(seatOptionProps())
+      const noResearchUsers = monthlyDemand('Y1').map((demand) =>
+        demand.workloadId === 'research' ? { ...demand, users: d('0') } : demand,
+      )
+
+      // Act
+      const result = buildDeploymentMix(
+        mixInput(
+          { productivity: 'claude-team-standard', research: 'claude-team-standard' },
+          { options: [seat], demands: noResearchUsers },
+        ),
+      )
+
+      // Assert: 1,000석 × $25 × 12개월 = $300,000을 productivity가 부담한다.
+      const [period] = result.periods
+      const [option] = period?.options ?? []
+      expect(option?.allocation.evidence.formulaId).toBe('shared.user_share_allocation')
+      expect(period?.workloads.map(({ workloadId, cost }) => [workloadId, cost])).toEqual([
+        ['productivity', calculatedCost(usd('300000'))],
+        ['research', calculatedCost(usd('0'))],
+      ])
     })
   })
 
