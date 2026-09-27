@@ -1,0 +1,15 @@
+.page {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  min-height: calc(100vh - var(--bar-height));
+  padding: 48px var(--page-gutter);
+}
+
+.title {
+  width: min(100%, 420px);
+  margin: 0;
+  color: var(--ink);
+  font-size: 26px;
+  line-height: 1.25;
+}

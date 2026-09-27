@@ -2977,7 +2977,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 4-3 로그인 화면과 첫 로그인
 
 **RED**
-- [ ] Test 4.18: `test/unit/presentation/platform/redirect.test.ts`
+- [x] Test 4.18: `test/unit/presentation/platform/redirect.test.ts`
   - '/로 시작하고 //로 시작하지 않는 경로만 허용한다'
   - 'https://, //, javascript: 주소는 /projects로 바꾼다'
 - [ ] Test 4.19: 플랫폼 E2E `test/e2e/platform/sign-in.spec.ts`(FL2). 첫 번째 항목은 `first-login` 프로젝트(`first-login.spec.ts`)로 분리해 새 DB에서 실행하고, 준비 프로젝트 `setup`(`test/e2e/platform/auth.setup.ts`: 조직과 구성원 자격 생성, 역할별 저장 상태)을 함께 추가한다
@@ -3817,3 +3817,5 @@ Overall: 31%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - 계획과 다른 점(4-2): `@clerk/nextjs` 7.9.7을 추가한 클라이언트 번들에는 SDK 자체의 `*.default.env.CLERK_SECRET_KEY` 식별자 이름 1건이 포함된다. 값은 포함되지 않는다. 따라서 번들 검사에서는 정확한 SDK 내부 참조만 예외로 두고, 앱 Client Component의 서버 환경 변수 참조와 실제 비밀 값의 번들 포함은 별도로 거부한다. 패키지 자체의 이름만으로 품질 기준이 실패하는 것을 피하면서, 비밀 값 노출 방지는 유지한다.
 - 플랫폼 E2E 준비(4-2): 별도 `playwright.platform.config.ts`, Clerk 시험 토큰 준비 프로젝트, 공개 화면 테스트 2개, 메모리 PGlite 소켓 서버와 별도 빌드 디렉터리 구성을 추가했다. [Clerk Playwright 문서](https://clerk.com/docs/guides/development/testing/playwright/overview)의 프로젝트 기반 `clerkSetup()`을 사용한다. 현재 `.env.platform.local`과 고정 사용자 이메일 5개가 없으므로, `pnpm test:e2e:platform`은 누락된 변수 이름을 출력하고, 실행 전 중단된다. 따라서 Test 4.12, Task 4.16~4.17과 단계 4 공통 Quality Gate는 완료 표시하지 않았다.
 - 품질 명령(4-2 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 전체 테스트 2,447개와 공개 E2E 185개가 통과했고, 전체 문장 커버리지는 97.50%, 분기 커버리지는 91.29%다. 조회 화면 6개는 정적 경로다. `test:e2e:platform`은 앞서 기록한 사용자 설정 누락으로 실행하지 못했다.
+- RED와 GREEN 기록(4-3, 진행 중): 이동 주소 검증 테스트 파일 1개가 모듈 누락으로 실패했다. `/`로 시작하는 내부 경로만 허용하고, 외부 주소, `//`, 역슬래시, 제어 문자는 `/projects`로 바꾸는 함수와 테스트 2개가 통과했다. `src/app/sign-in/page.tsx`는 인증 설정이 없으면, 404로 처리하고, 설정이 있으면, `<SignIn routing="hash">`의 강제 이동 주소로 검증한 내부 경로를 전달한다. [Clerk SignIn 문서](https://clerk.com/docs/nextjs/reference/components/authentication/sign-in)는 hash 라우팅과 forceRedirectUrl을, [환경 변수 문서](https://clerk.com/docs/guides/development/clerk-environment-variables)는 `NEXT_PUBLIC_CLERK_SIGN_IN_URL`과 `NEXT_PUBLIC_CLERK_SIGN_UP_URL`을 지원한다. [웹훅 동기화 문서](https://clerk.com/docs/guides/development/webhooks/syncing)는 계정 삭제 시 `user.deleted`가 발생함을 설명한다. API 클라이언트, 첫 로그인 호출과 플랫폼 E2E는 아직 구현·검증하지 않아 Task 4.20~4.22와 Test 4.19는 완료 표시하지 않았다.
+- 품질 명령(4-3 이동 주소와 로그인 화면, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 전체 테스트 2,449개와 공개 E2E 185개가 통과했고, 전체 문장 커버리지는 97.48%, 분기 커버리지는 91.28%다. 조회 화면 6개는 정적 경로다. Clerk 계정 설정이 없어 플랫폼 E2E와 실제 로그인 화면은 검증하지 못했다.
