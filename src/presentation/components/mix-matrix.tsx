@@ -343,7 +343,11 @@ function costText(cost: CostValueDto): string {
     : `${costStatusLabel(cost.status)}(${reasonText(cost)})`
 }
 
-/** 대안 비용을 업무별로 배분한 값의 설명이다. 업무별로 직접 산정하는 API 대안은 배분하지 않는다. */
+/**
+ * 대안 비용을 업무별로 배분한 값의 설명이다. 업무별로 직접 산정하는 API 대안은 배분하지 않는다. 배분 방법(배분 기준
+ * 값의 비중, 단독 업무 규칙, 균등 배분 규칙)은 셀의 기간마다 다를 수 있으므로, 설명은 배분 방법을 적지 않고 금액
+ * 근거를 안내한다.
+ */
 function allocationHintOf(option: OptionOverviewDto): string | undefined {
   switch (option.kind) {
     case 'gpu':

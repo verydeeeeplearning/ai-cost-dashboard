@@ -108,7 +108,7 @@ function tabbable(item: HTMLElement): boolean {
   )
 }
 
-/** 키보드로 스크롤하는 영역의 속성이다. 필요할 때만 초점 순서에 추가하고, 화면 낭독기가 읽을 영역 이름을 둔다. */
+/** 키보드로 스크롤하는 영역의 속성이다. 필요할 때만 초점 순서에 추가하고, 화면 낭독기가 읽을 영역 이름을 설정한다. */
 export function keyboardScrollProps(needed: boolean, label: string) {
   return needed ? { tabIndex: 0, role: 'region', 'aria-label': label } : {}
 }

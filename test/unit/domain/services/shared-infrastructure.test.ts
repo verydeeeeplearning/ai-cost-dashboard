@@ -209,6 +209,42 @@ describe('allocateSharedCost', () => {
     })
   })
 
+  describe('배분 기준 값이 0인 업무와 0보다 큰 업무가 함께 대안을 선택한 경우', () => {
+    it('토큰 비중 배분은 토큰이 없는 업무에 $0을 배분하고, 근거에 토큰 비중 배분 규칙을 기록한다', () => {
+      // Act
+      const allocation = allocateSharedCost(calculatedCost(usd('1000')), weights('0', '3'))
+
+      // Assert
+      expect(allocation.allocations.map((item) => [item.share?.toString(), item.cost])).toEqual([
+        ['0', calculatedCost(usd('0'))],
+        ['1', calculatedCost(usd('1000'))],
+      ])
+      expect(allocation.evidence.formulaId).toBe('shared.token_share_allocation')
+      expect(allocation.evidence.assumptions).toEqual([
+        { code: 'ALLOCATION_BASIS', value: 'token_share' },
+      ])
+    })
+
+    it('사용자 수 비중 배분은 사용자가 없는 업무에 $0을 배분하고, 근거에 사용자 수 비중 배분 규칙을 기록한다', () => {
+      // Act
+      const allocation = allocateSharedCost(
+        calculatedCost(usd('1200')),
+        weights('0', '3'),
+        'user_share',
+      )
+
+      // Assert
+      expect(allocation.allocations.map((item) => [item.share?.toString(), item.cost])).toEqual([
+        ['0', calculatedCost(usd('0'))],
+        ['1', calculatedCost(usd('1200'))],
+      ])
+      expect(allocation.evidence.formulaId).toBe('shared.user_share_allocation')
+      expect(allocation.evidence.assumptions).toEqual([
+        { code: 'ALLOCATION_BASIS', value: 'user_share' },
+      ])
+    })
+  })
+
   it('총액이 미산정이면 배분 결과도 같은 사유의 미산정이다', () => {
     // Act
     const allocation = allocateSharedCost(

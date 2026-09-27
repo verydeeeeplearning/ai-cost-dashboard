@@ -439,7 +439,7 @@ describe('buildDeploymentMix', () => {
 
   describe('배분 기준 값의 합계가 0인 공유 비용', () => {
     it('대안을 선택한 업무가 하나이고 수요가 0이면 공유 비용 전체를 그 업무 금액으로 배분해, 업무 금액의 합이 기간 합계와 같다', () => {
-      // Arrange: research만 neocloud-a100을 선택하고 수요가 0이다. neocloud-a100에는 월 $1,000의 인건비가 있다.
+      // Arrange: research만 neocloud-a100을 선택하고 수요가 0이다. neocloud-a100에는 월 $1,000의 인력비가 있다.
       const zeroResearch = monthlyDemand('Y1').map((demand) =>
         demand.workloadId === 'research'
           ? { ...demand, monthly: tokenVolume(d('0'), d('0')) }
@@ -492,6 +492,43 @@ describe('buildDeploymentMix', () => {
         calculatedCost(usd('600')),
       ])
       expect(api?.allocation.evidence.formulaId).toBe('shared.equal_workload_allocation')
+      expect(sumCosts(period?.workloads.map(({ cost }) => cost) ?? [])).toEqual(period?.total)
+    })
+
+    it('대안을 선택한 업무 중 일부만 수요가 0이면 토큰 비중으로 배분하므로, 수요가 0인 업무 금액은 $0이고 업무 금액의 합이 기간 합계와 같다', () => {
+      // Arrange: productivity와 research가 월 $100의 소프트웨어 비용이 있는 open-api-balanced를 선택하고,
+      // productivity만 수요가 0이다.
+      const withFee = createApiOption(
+        apiOptionProps({
+          recurringCosts: [{ component: 'software', basis: 'per_month', amount: d('100') }],
+        }),
+      )
+      const zeroProductivity = monthlyDemand('Y1').map((demand) =>
+        demand.workloadId === 'productivity'
+          ? { ...demand, monthly: tokenVolume(d('0'), d('0')) }
+          : demand,
+      )
+
+      // Act
+      const result = buildDeploymentMix(
+        mixInput(
+          { productivity: 'open-api-balanced', research: 'open-api-balanced' },
+          { options: [withFee], demands: zeroProductivity },
+        ),
+      )
+
+      // Assert: 고정비 $1,200은 모두 research가 부담한다.
+      const [period] = result.periods
+      const costOf = (workloadId: string) =>
+        period?.workloads.find((workload) => workload.workloadId === workloadId)?.cost
+      const api = period?.options.find(({ optionId }) => optionId === 'open-api-balanced')
+      expect(costOf('productivity')).toEqual(calculatedCost(usd('0')))
+      expect(costOf('research')).toEqual(period?.total)
+      expect(api?.allocation.evidence.formulaId).toBe('shared.token_share_allocation')
+      expect(api?.allocation.allocations.map(({ key, cost }) => [key, cost])).toEqual([
+        ['productivity', calculatedCost(usd('0'))],
+        ['research', calculatedCost(usd('1200'))],
+      ])
       expect(sumCosts(period?.workloads.map(({ cost }) => cost) ?? [])).toEqual(period?.total)
     })
   })

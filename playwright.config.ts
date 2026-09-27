@@ -21,7 +21,21 @@ export default defineConfig({
     trace: 'retain-on-failure',
     ...(executablePath === undefined ? {} : { launchOptions: { executablePath } }),
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  projects: [
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] }, grepInvert: /@scrollbar/ },
+    {
+      // 스크롤 막대가 본문 폭을 차지하는 환경의 배치는 Playwright가 기본으로 적용하는 스크롤 막대 숨김 없이 확인한다.
+      name: 'chromium-scrollbar',
+      grep: /@scrollbar/,
+      use: {
+        ...devices['Desktop Chrome'],
+        launchOptions: {
+          ...(executablePath === undefined ? {} : { executablePath }),
+          ignoreDefaultArgs: ['--hide-scrollbars'],
+        },
+      },
+    },
+  ],
   webServer: {
     command: `pnpm build && pnpm start --port ${PORT}`,
     url: `http://127.0.0.1:${PORT}/mix`,

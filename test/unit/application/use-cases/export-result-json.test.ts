@@ -312,7 +312,7 @@ describe('ExportResultJson 금액', () => {
   })
 
   it('적용 불가 금액은 amount를 null로 설정하고 사유 코드를 기록한다', async () => {
-    // Act: 모든 업무의 참여율이 0%이면 요청이 0건이므로 요청 1건당 비용은 적용 불가다.
+    // Act: 모든 업무의 참여율이 0%이면 요청이 0건이므로, 요청 1건당 비용은 적용 불가다.
     const none = { Y1: '0', Y2: '0' }
     const { document } = await exportOf(
       withParticipation(syntheticScenario(), { chat: none, analysis: none, agent: none }),

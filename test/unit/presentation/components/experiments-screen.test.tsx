@@ -204,9 +204,12 @@ describe('ExperimentsScreen', () => {
     expect(
       within(screen.getByRole('region', { name: '배치 처리' })).getByLabelText('배치 처리 비중(%)'),
     ).toHaveAccessibleDescription(/업무의 처리 기한을 확인해야 한다\./)
-    // 여러 업무가 함께 쓰는 GPU 대안의 비용은 토큰 비중으로 나누므로, 적용하지 않은 업무의 금액도 바뀔 수 있다.
+    // 여러 업무가 함께 쓰는 대안의 공유 비용은 토큰 비중으로 나누고, 토큰이 모두 없으면 업무 수로 똑같이 나눈다.
+    // 따라서 실험을 적용하지 않은 업무의 금액도 바뀔 수 있다.
     expect(
-      screen.getByText(/여러 업무가 함께 쓰는 GPU 대안의 비용은 업무별 토큰 비중으로 나누므로/),
+      screen.getByText(
+        /여러 업무가 함께 쓰는 대안의 공유 비용\(GPU 비용, API 고정비\)은 업무별 토큰 비중으로 나누고, 대안을 선택한 업무에 토큰이 모두 없으면 업무 수로 똑같이 나눈다\. 따라서 실험을 적용하지 않은 업무의 금액도 바뀔 수 있다\.$/,
+      ),
     ).toBeVisible()
   })
 

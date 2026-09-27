@@ -267,7 +267,8 @@ describe('RunOptimizationExperiments', () => {
 
   describe('상위 모델 비중이 0인 모델 구성 실험', () => {
     // gpu-rental에 월 $1,000의 인력비를 추가한다. 요청을 모두 나누면 원래 업무의 토큰이 0이 되므로, 계산 엔진은
-    // 고정비를 토큰 비중으로 나누지 않고 원래 대안을 선택한 업무 수로 똑같이 나눈다.
+    // 고정비를 토큰 비중으로 나누지 않는다. 원래 대안을 선택한 업무가 하나이면 고정비 전체를 해당 업무에 배분하고
+    // (단독 업무 규칙), 여럿이면 업무 수로 똑같이 나눈다(균등 배분 규칙).
     const release = (): ScopedRelease => {
       const base = syntheticRelease()
       return {
@@ -467,7 +468,7 @@ describe('RunOptimizationExperiments', () => {
     })
 
     it('사용자가 있는 업무가 단독으로 선택하면 사용자 수 비중 배분의 산식과 배분 기준을 유지한다', async () => {
-      // Act: 사용자 3명이어도 최소 5석을 구독하므로 좌석 비용은 5석 × $25 × 12개월 = $1,500이다.
+      // Act: 사용자 3명이어도 최소 5석을 구독하므로, 좌석 비용은 5석 × $25 × 12개월 = $1,500이다.
       const period = await basePeriodOf(SEAT_WITH_FEE, '3')
 
       // Assert
@@ -479,7 +480,7 @@ describe('RunOptimizationExperiments', () => {
     })
 
     it('사용자가 없는 업무 여럿이 함께 선택하면 좌석형 대안의 비용을 업무 수로 똑같이 나누고, 배분 근거에 사용자가 없는 업무의 균등 배분 규칙을 기록한다', async () => {
-      // Arrange: chat과 analysis가 좌석형 대안을 선택하고, 두 업무의 참여율이 0%이므로 사용자 수가 0명이다.
+      // Arrange: chat과 analysis가 좌석형 대안을 선택하고, 두 업무의 참여율이 0%이므로, 사용자 수가 0명이다.
       const scenario = withParticipation(
         syntheticScenario({
           selection: { chat: 'seat-team', analysis: 'seat-team', agent: 'api-flagship' },

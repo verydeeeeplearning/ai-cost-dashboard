@@ -5,16 +5,24 @@ import type { MixCellDto } from '@/application/dtos/mix-view'
 import { MixMatrix } from '@/presentation/components/mix-matrix'
 import {
   measuredCurve,
+  releaseWithRentalSoftwareFee,
   releaseWithSeatOption,
   RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
+  withParticipation,
   withWorkload,
 } from '../../../support/application'
 import { mixFixture } from '../../../support/presentation'
 import { d } from '../../../support/values'
 
 type Fixture = Awaited<ReturnType<typeof mixFixture>>
+
+/** 배분값 표시의 설명이다. 배분 방법은 셀마다 다를 수 있으므로 금액 근거로 안내한다. */
+const GPU_ALLOCATION_HINT =
+  '공유 GPU 비용을 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다'
+const SEAT_ALLOCATION_HINT =
+  '좌석 비용을 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다'
 
 async function renderMatrix(
   fixture?: Fixture,
@@ -340,7 +348,7 @@ describe('MixMatrix 좌석형 대안', () => {
     ).toEqual(['좌석형 구독', '연 결제'])
   })
 
-  it('좌석형 칸은 사용량 한도 초과분을 제외한 금액임을 경고하고, 사용자 수 비중의 배분값임을 알린다', async () => {
+  it('좌석형 셀은 사용량 한도 초과분을 제외한 금액임을 경고하고, 좌석 비용의 배분값임을 알린다', async () => {
     // Act
     await renderMatrix(await seatFixture())
 
@@ -348,9 +356,7 @@ describe('MixMatrix 좌석형 대안', () => {
     const cell = cellButton('업무 chat · 팀 좌석 구독')
     expect(within(cell).getAllByText('사용량 한도 초과분 제외')).toHaveLength(1)
     expect(cell).toHaveAccessibleName(expect.stringContaining('사용량 한도 초과분 제외'))
-    expect(
-      within(cell).getByTitle('좌석 비용을 업무별 사용자 수 비중으로 배분한 값이다'),
-    ).toHaveTextContent('배분값')
+    expect(within(cell).getByTitle(SEAT_ALLOCATION_HINT)).toHaveTextContent('배분값')
   })
 
   it('사용량 한도 경고는 대안 종류가 아니라 칸의 확인 필요 조건으로 표시한다', async () => {
@@ -371,5 +377,86 @@ describe('MixMatrix 좌석형 대안', () => {
     const blocked = cellButton('업무 agent · 팀 좌석 구독')
     expect(blocked).toBeDisabled()
     expect(blocked).toHaveTextContent('자동 실행 업무에 적용 불가')
+  })
+})
+
+/**
+ * 배분값 설명은 배분 방법을 적지 않고 금액 근거를 안내한다. 계산 엔진은 배분 기준 값(토큰이나 사용자 수)의 합계가
+ * 0이면 비중 대신 단독 업무 규칙이나 균등 배분 규칙을 적용하고, 셀의 기간마다 규칙이 다를 수 있기 때문이다.
+ */
+describe('MixMatrix 배분값 설명', () => {
+  /** 셀의 기간별 근거에 기록된 산식 ID다. */
+  const formulaIdsOf = (fixture: Fixture, workloadId: string, optionId: string) =>
+    fixture.view.cells
+      .find((cell) => cell.workloadId === workloadId && cell.optionId === optionId)
+      ?.periods?.flatMap(({ evidence }) => evidence.map(({ formulaId }) => formulaId))
+
+  it('토큰이 있는 업무의 GPU 셀은 공유 GPU 비용의 배분값임을 알리고 배분 방법은 금액 근거로 안내한다', async () => {
+    // Arrange
+    const fixture = await mixFixture()
+
+    // Act
+    await renderMatrix(fixture)
+
+    // Assert
+    expect(formulaIdsOf(fixture, 'analysis', 'gpu-rental')).toContain(
+      'shared.token_share_allocation',
+    )
+    expect(
+      within(cellButton('업무 analysis · GPU 임대')).getByTitle(GPU_ALLOCATION_HINT),
+    ).toHaveTextContent('배분값')
+  })
+
+  it('토큰이 없는 업무 여럿이 함께 선택한 GPU 대안의 셀은 균등 배분 금액이므로, 설명에 토큰 비중을 적지 않는다', async () => {
+    // Arrange: chat과 analysis가 gpu-rental을 선택하고, 두 업무의 참여율이 0%이므로 토큰이 없다. gpu-rental에는
+    // 월 $100의 소프트웨어 비용이 있다.
+    const fixture = await mixFixture(
+      withParticipation(
+        syntheticScenario({
+          selection: { chat: 'gpu-rental', analysis: 'gpu-rental', agent: 'api-flagship' },
+        }),
+        { chat: { Y1: '0', Y2: '0' }, analysis: { Y1: '0', Y2: '0' } },
+      ),
+      releaseWithRentalSoftwareFee(),
+    )
+
+    // Act
+    await renderMatrix(fixture)
+
+    // Assert
+    for (const workloadId of ['chat', 'analysis']) {
+      expect(formulaIdsOf(fixture, workloadId, 'gpu-rental')).toContain(
+        'shared.equal_workload_allocation',
+      )
+      const badge = within(cellButton(`업무 ${workloadId} · GPU 임대`)).getByText('배분값')
+      expect(badge).toHaveAttribute('title', GPU_ALLOCATION_HINT)
+      expect(badge.getAttribute('title')).not.toContain('토큰 비중')
+    }
+  })
+
+  it('사용자가 없는 업무 여럿이 함께 선택한 좌석형 대안의 셀은 균등 배분 금액이므로, 설명에 사용자 수 비중을 적지 않는다', async () => {
+    // Arrange: chat과 analysis가 좌석형 대안을 선택하고, 두 업무의 참여율이 0%이므로 사용자 수가 0명이다.
+    const fixture = await mixFixture(
+      withParticipation(
+        syntheticScenario({
+          selection: { chat: 'seat-team', analysis: 'seat-team', agent: 'api-flagship' },
+        }),
+        { chat: { Y1: '0', Y2: '0' }, analysis: { Y1: '0', Y2: '0' } },
+      ),
+      releaseWithSeatOption(),
+    )
+
+    // Act
+    await renderMatrix(fixture)
+
+    // Assert
+    for (const workloadId of ['chat', 'analysis']) {
+      expect(formulaIdsOf(fixture, workloadId, 'seat-team')).toContain(
+        'shared.equal_workload_seat_allocation',
+      )
+      const badge = within(cellButton(`업무 ${workloadId} · 팀 좌석 구독`)).getByText('배분값')
+      expect(badge).toHaveAttribute('title', SEAT_ALLOCATION_HINT)
+      expect(badge.getAttribute('title')).not.toContain('사용자 수 비중')
+    }
   })
 })

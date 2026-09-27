@@ -220,7 +220,8 @@ function workloadTotal(result: MixResult, workloadIds: readonly string[]): CostV
 
 /**
  * 업무 하나의 기간별 금액과 근거다. 원래 요청(workloadId)과 모델 구성 실험으로 나눈 요청(routedIds)의 금액을 기간
- * 순서대로 나열하며, 금액은 계산 엔진이 업무에 배분한 금액이므로 업무 누적 금액의 구성과 같다.
+ * 순서대로 나열한다. 금액은 계산 엔진이 산정한 업무 금액(직접 비용과 공유 비용 배분액의 합)이므로, 업무 누적
+ * 금액의 구성과 같다.
  */
 function workloadPeriods(
   result: MixResult,

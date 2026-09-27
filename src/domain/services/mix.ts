@@ -83,7 +83,8 @@ export interface MixOptionPeriod {
   readonly seatSubscription?: SeatCost
   /**
    * 공유 비용을 업무별로 배분한 결과다. 좌석형 대안은 사용자 수 비중으로, 그 밖의 대안은 월 토큰 비중으로
-   * 배분한다. 표시용이며 합계 계산에 사용하지 않는다.
+   * 배분한다. 다만 배분 기준 값의 합계가 0이면, 대안을 선택한 업무가 하나일 때는 총액 전체를, 여럿일 때는 업무 수로
+   * 똑같이 나눈 금액을 배분한다. 배분액은 업무 금액을 계산할 때 사용하고, 대안 합계 계산에는 사용하지 않는다.
    */
   readonly allocation: SharedCostAllocation
   /** 대안 비용 = 업무별 직접 비용 합계 + 공유 비용이다. */
@@ -131,7 +132,8 @@ interface OptionPeriodEntry {
 /**
  * 업무별로 선택한 배포 방식의 조합 비용을 계산한다. 합계는 선택한 조합만 더한다.
  * 공유 비용(자체 운영 비용, API 고정비, 좌석 비용)은 배포 방식마다 한 번 계산하고, 업무별 금액은 토큰 비중이나
- * 사용자 수 비중으로 배분한다. 자체 운영 GPU 수는 해당 배포 방식을 선택한 업무의 토큰 합으로, 좌석 수는 사용자 수
+ * 사용자 수 비중으로 배분한다. 배분 기준 값의 합계가 0이면 단독 업무 규칙이나 균등 배분 규칙으로 배분한다
+ * (allocateSharedCost). 자체 운영 GPU 수는 해당 배포 방식을 선택한 업무의 토큰 합으로, 좌석 수는 사용자 수
  * 합으로 계산한다.
  */
 export function buildDeploymentMix(input: MixInput): MixResult {
@@ -374,7 +376,8 @@ function gpuOptionPeriods(
 
 /**
  * 좌석형 대안은 선택한 업무의 사용자 수 합으로 좌석 수를 계산하고, 좌석 비용과 반복 비용을 공유 비용으로 한 번
- * 계산한다. 업무별 금액은 사용자 수 비중으로 배분한다.
+ * 계산한다. 업무별 금액은 사용자 수 비중으로 배분하고, 사용자 수의 합계가 0이면 단독 업무 규칙이나 균등 배분
+ * 규칙으로 배분한다.
  */
 function seatOptionPeriods(
   option: SeatDeploymentOption,
@@ -475,7 +478,7 @@ function periodResult(
 ): MixPeriodResult {
   const workloadCosts = options.flatMap((option) =>
     // 업무 금액은 업무별 직접 비용과 공유 비용 배분액의 합이다. 공유 비용이 없는 대안(고정비가 없는 API 대안)의
-    // 배분액은 적용 불가이므로 합계에서 제외된다.
+    // 배분액은 적용 불가이므로, 합계에서 제외된다.
     option.allocation.allocations.map((allocated) =>
       Object.freeze({
         workloadId: allocated.key,

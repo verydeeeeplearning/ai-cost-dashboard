@@ -278,8 +278,8 @@ test.describe('조합 화면 배치', () => {
     })
   }
 
-  // 1366×768은 조건 표가 최소 폭(약 1,123px)으로 배치되어 좁은 입력 칸이 대부분 최소 폭(45px)이다. 반면 1440×900은 표의
-  // 여유 폭 약 7px을 모든 열에 배분하므로, 좁은 입력 칸이 최소 폭보다 조금 넓다(약 45.6~46.6px).
+  // 1366×768은 조건 표가 최소 폭(약 1,107px)으로 배치되어 좁은 입력 칸이 모두 최소 폭(47px)이다. 반면 1440×900은 표의
+  // 여유 폭 약 23px을 모든 열에 배분하므로, 좁은 입력 칸이 최소 폭보다 넓다(약 49.3px).
   for (const viewport of [
     { width: 1366, height: 768 },
     { width: 1440, height: 900 },
@@ -312,7 +312,7 @@ test.describe('조합 화면 배치', () => {
     })
   }
 
-  test('1366×768에서 좁은 입력 칸의 내용 폭은 37px 이상이므로, 숫자 폭이 맑은 고딕보다 조금 넓은 글꼴에서도 5자리 값을 자르지 않는다', async ({
+  test('1366×768에서 좁은 입력 칸의 내용 폭은 40px 이상이므로, 숫자 폭이 넓은 Pretendard에서도 5자리 값을 자르지 않는다', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1366, height: 768 })
@@ -320,8 +320,9 @@ test.describe('조합 화면 배치', () => {
     const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
     await expect(table).toBeVisible()
 
-    // 13px 5자리 값(예를 들어 32768)의 글자 폭은 맑은 고딕 35.81px, Noto Sans KR 36.08px, Arial 36.16px이다. 따라서
-    // 내용 폭이 36px이면 맑은 고딕이 아닌 글꼴에서 값이 잘려 말줄임표로 표시되므로, 내용 폭을 37px 이상으로 유지한다.
+    // 13px 5자리 값(예를 들어 32768)의 글자 폭은 맑은 고딕 35.81px, Noto Sans KR 36.08px, Arial 36.16px이고, 글꼴 목록의
+    // 첫 번째 글꼴인 Pretendard는 39.94px이다. 따라서 Pretendard가 설치된 환경에서도 5자리 값을 말줄임표로 표시하지
+    // 않도록, 내용 폭을 40px 이상으로 유지한다.
     const widths = await table.locator('input[data-size="compact"]').evaluateAll((nodes) =>
       nodes.map((node) => {
         const style = getComputedStyle(node)
@@ -339,7 +340,7 @@ test.describe('조합 화면 배치', () => {
     )
 
     expect(widths.length).toBeGreaterThan(0)
-    expect(Math.min(...widths)).toBeGreaterThanOrEqual(37)
+    expect(Math.min(...widths)).toBeGreaterThanOrEqual(40)
   })
 
   test('1366×768에서 입력 칸이 값을 모두 표시하지 못하면 말줄임표로 잘린 사실을 표시한다', async ({
@@ -350,9 +351,9 @@ test.describe('조합 화면 배치', () => {
     const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
     await expect(table).toBeVisible()
 
-    // 응답 출력 토큰의 최댓값 100000(글자 폭 42.97px)은 좁은 입력 칸의 내용 폭(37px)보다 넓고, 요청당 입력 토큰
-    // 1234567(50.13px)은 기본 입력 칸의 내용 폭(최소 44px)보다 넓다. 말줄임표가 없으면 100000의 마지막 숫자가 대부분
-    // 가려져 10000처럼 보인다.
+    // 응답 출력 토큰의 최댓값 100000(글자 폭 42.97px)은 좁은 입력 칸의 내용 폭(41px)보다 넓고, 요청당 입력 토큰
+    // 1234567(50.13px)은 기본 입력 칸의 내용 폭(최소 44px)보다 넓다. 말줄임표가 없으면 100000의 마지막 숫자가 일부
+    // 가려진다.
     const values = [
       ['응답 출력 토큰', '100000'],
       ['응답 완료 시간(초)', '60'],
@@ -414,6 +415,32 @@ async function editDemandProfile(table: Locator) {
   }
   await expect(table.getByRole('button', { name: /기준값으로 되돌리기$/ })).toHaveCount(5)
 }
+
+// 이 묶음은 스크롤 막대를 숨기지 않는 프로젝트(chromium-scrollbar)에서만 실행한다. 예를 들어 Windows의 기본 설정처럼
+// 페이지의 세로 스크롤 막대가 본문 폭을 차지하면, 조건 표 영역은 스크롤 막대 폭만큼 좁아진다.
+test.describe('스크롤 막대가 본문 폭을 차지하는 환경의 조건 표', { tag: '@scrollbar' }, () => {
+  test('1440×900에서 17px 세로 스크롤 막대가 본문 폭을 줄여도 조건 표는 가로로 넘치지 않고, 수요 가정 5개를 바꿔도 넘치지 않는다', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/mix')
+    const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
+    await expect(table).toBeVisible()
+    // 운영체제와 관계없이 넓은 스크롤 막대(17px)를 적용한다.
+    await page.addStyleTag({ content: '::-webkit-scrollbar { width: 17px; height: 17px; }' })
+    await expect
+      .poll(() => page.evaluate(() => window.innerWidth - document.documentElement.clientWidth))
+      .toBe(17)
+
+    expect((await conditionLayout(table)).overflow).toBe(0)
+
+    await editDemandProfile(table)
+
+    const layout = await conditionLayout(table)
+    expect(layout.overflow).toBe(0)
+    expect(layout.clipped).toEqual([])
+  })
+})
 
 test.describe('카드 안 문단의 글자 규칙', () => {
   test('1920×1080 조합 화면에서 조건 표의 오류, 기준값 설명, 표 안내, 단가 조건 설명과 조합 표의 안내, 숨긴 대안 알림은 카드 본문 규칙이 아니라 자기 글자 크기와 색으로 표시한다', async ({
@@ -503,15 +530,42 @@ function expectedStyle(fontSize: string) {
 }
 
 /** 조건 표 영역의 가로 넘침(px)과, 값이 있는 입력 칸 중 값이 잘린 칸의 이름을 측정한다. */
+/**
+ * 조건 표 영역의 넘침과 값이 잘린 입력 칸을 측정한다. 입력 칸의 scrollWidth와 clientWidth는 정수이므로 1px 미만의
+ * 넘침을 구분하지 못하지만, 브라우저는 그 넘침에도 말줄임표를 표시한다. 따라서 입력 칸과 같은 글꼴로 값의 글자 폭을
+ * 측정해 입력 칸의 내용 폭과 비교한다.
+ */
 function conditionLayout(table: Locator) {
   return table.evaluate((node) => {
     const wrap = node.parentElement as HTMLElement
     const inputs = Array.from(node.querySelectorAll('input')).filter((input) => input.value !== '')
+    const clipped = (input: HTMLInputElement) => {
+      const style = getComputedStyle(input)
+      const probe = document.createElement('span')
+      probe.textContent = input.value
+      probe.style.cssText = [
+        'position: absolute',
+        'visibility: hidden',
+        'white-space: pre',
+        `font-family: ${style.fontFamily}`,
+        `font-size: ${style.fontSize}`,
+        `font-weight: ${style.fontWeight}`,
+        `font-variant-numeric: ${style.fontVariantNumeric}`,
+        `letter-spacing: ${style.letterSpacing}`,
+      ].join(';')
+      document.body.append(probe)
+      const textWidth = probe.getBoundingClientRect().width
+      probe.remove()
+      const edges = ['borderLeftWidth', 'borderRightWidth', 'paddingLeft', 'paddingRight'] as const
+      const contentWidth = edges.reduce(
+        (width, edge) => width - Number.parseFloat(style[edge]),
+        input.getBoundingClientRect().width,
+      )
+      return textWidth > contentWidth
+    }
     return {
       overflow: wrap.scrollWidth - wrap.clientWidth,
-      clipped: inputs
-        .filter((input) => input.scrollWidth > input.clientWidth)
-        .map((input) => input.getAttribute('aria-label') ?? input.id),
+      clipped: inputs.filter(clipped).map((input) => input.getAttribute('aria-label') ?? input.id),
       inputs: inputs.length,
     }
   })
