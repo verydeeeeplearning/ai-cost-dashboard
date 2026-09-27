@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+import type { CostValueDto } from '@/application/dtos/common'
 import type { MixCellDto } from '@/application/dtos/mix-view'
 import { MixMatrix } from '@/presentation/components/mix-matrix'
 import {
@@ -471,83 +472,164 @@ describe('MixMatrix 배분값 표시와 설명', () => {
     expect(within(cell).queryByText('배분값')).toBeNull()
   })
 
-  it('고정비가 있는 API 대안의 셀은 셀 금액에 고정비 배분액이 포함되어도, 배분값을 표시하지 않는다', async () => {
-    // Arrange: api-balanced에 월 $500의 소프트웨어 비용을 추가한다. 계산 엔진은 고정비를 토큰 비중으로 배분한다.
+  /** api-balanced에 월 $500의 소프트웨어 비용을 추가한 기준정보다. 계산 엔진은 고정비를 공유 비용으로 배분한다. */
+  const releaseWithApiFixedCost = () => {
     const base = syntheticRelease()
-    const fixture = await mixFixture(
-      syntheticScenario(),
-      syntheticRelease({
-        options: base.options.map((option) =>
-          option.id === 'api-balanced'
-            ? {
-                ...option,
-                recurringCosts: [{ component: 'software', basis: 'per_month', amount: d('500') }],
-              }
-            : option,
-        ),
+    return syntheticRelease({
+      options: base.options.map((option) =>
+        option.id === 'api-balanced'
+          ? {
+              ...option,
+              recurringCosts: [{ component: 'software', basis: 'per_month', amount: d('500') }],
+            }
+          : option,
+      ),
+    })
+  }
+
+  it.each([
+    {
+      name: '선택하지 않은 셀의 토큰 비중 배분',
+      scenario: syntheticScenario(),
+      workloadId: 'analysis',
+      selected: false,
+      formulaId: 'shared.token_share_allocation',
+    },
+    {
+      name: '선택한 셀의 토큰 비중 배분',
+      scenario: syntheticScenario({
+        selection: { chat: 'api-balanced', analysis: 'gpu-rental', agent: 'api-flagship' },
       }),
-    )
+      workloadId: 'chat',
+      selected: true,
+      formulaId: 'shared.token_share_allocation',
+    },
+    {
+      name: '토큰이 없는 단독 업무의 대안 비용 전체',
+      scenario: withParticipation(
+        syntheticScenario({
+          selection: { chat: 'api-balanced', analysis: 'gpu-rental', agent: 'api-flagship' },
+        }),
+        { chat: { Y1: '0', Y2: '0' } },
+      ),
+      workloadId: 'chat',
+      selected: true,
+      formulaId: 'shared.sole_workload_allocation',
+    },
+    {
+      name: '토큰이 없는 업무 여럿의 균등 배분',
+      scenario: withParticipation(
+        syntheticScenario({
+          selection: { chat: 'api-balanced', analysis: 'api-balanced', agent: 'api-flagship' },
+        }),
+        { chat: { Y1: '0', Y2: '0' }, analysis: { Y1: '0', Y2: '0' } },
+      ),
+      workloadId: 'chat',
+      selected: true,
+      formulaId: 'shared.equal_workload_allocation',
+    },
+  ])(
+    '고정비가 있는 API 대안의 셀은 셀 금액에 고정비 배분액이 포함되어도, 배분값을 표시하지 않는다($name)',
+    async ({ scenario, workloadId, selected, formulaId }) => {
+      // Arrange
+      const fixture = await mixFixture(scenario, releaseWithApiFixedCost())
 
-    // Act
-    await renderMatrix(fixture)
+      // Act
+      await renderMatrix(fixture)
 
-    // Assert
-    expect(formulaIdsOf(fixture, 'analysis', 'api-balanced')).toContain(
-      'shared.token_share_allocation',
-    )
-    expect(within(cellButton('업무 analysis · API api-balanced')).queryByText('배분값')).toBeNull()
+      // Assert
+      expect(formulaIdsOf(fixture, workloadId, 'api-balanced')).toContain(formulaId)
+      const cell = cellButton(`업무 ${workloadId} · API api-balanced`)
+      expect(cell).toHaveAttribute('aria-pressed', String(selected))
+      expect(within(cell).queryByText('배분값')).toBeNull()
+    },
+  )
+
+  /** 셀의 누적 금액을 미산정으로 바꾼다. 확인된 부분 금액이 있으면, 부분 금액을 함께 기록한다. */
+  const unknownCumulative = (
+    reasonCode: string,
+    missingField: string,
+    knownPartial: string | undefined,
+  ): CostValueDto => ({
+    status: 'unknown',
+    reasonCode,
+    missingFields: [missingField],
+    ...(knownPartial === undefined
+      ? {}
+      : { knownPartial: { amount: knownPartial, currency: 'USD' } }),
   })
 
-  it('확인된 부분 금액이 있어도 누적 금액을 산정하지 못한 좌석형 셀은 배분값을 표시하지 않는다', async () => {
-    // Arrange: chat과 analysis가 좌석형 대안을 선택한다.
-    const fixture = await mixFixture(
-      syntheticScenario({
-        selection: { chat: 'seat-team', analysis: 'seat-team', agent: 'api-flagship' },
-      }),
-      releaseWithSeatOption(),
-    )
+  it.each([
+    {
+      kind: 'GPU',
+      state: '확인된 금액이 없는 미산정',
+      optionId: 'gpu-rental',
+      optionName: 'GPU 임대',
+      reasonCode: 'MISSING_THROUGHPUT',
+      missingField: 'throughputPerGpu',
+      knownPartial: undefined,
+      control: '업무 chat · 팀 좌석 구독',
+    },
+    {
+      kind: 'GPU',
+      state: '부분 금액만 확인된 미산정',
+      optionId: 'gpu-rental',
+      optionName: 'GPU 임대',
+      reasonCode: 'MISSING_THROUGHPUT',
+      missingField: 'throughputPerGpu',
+      knownPartial: '2400',
+      control: '업무 chat · 팀 좌석 구독',
+    },
+    {
+      kind: '좌석형',
+      state: '확인된 금액이 없는 미산정',
+      optionId: 'seat-team',
+      optionName: '팀 좌석 구독',
+      reasonCode: 'MISSING_PRICE',
+      missingField: 'pricePerSeat',
+      knownPartial: undefined,
+      control: '업무 analysis · GPU 임대',
+    },
+    {
+      kind: '좌석형',
+      state: '부분 금액만 확인된 미산정',
+      optionId: 'seat-team',
+      optionName: '팀 좌석 구독',
+      reasonCode: 'MISSING_PRICE',
+      missingField: 'pricePerSeat',
+      knownPartial: '1200',
+      control: '업무 analysis · GPU 임대',
+    },
+  ])(
+    '$kind 대안의 셀은 누적 금액을 산정하지 못하면, 배분값을 표시하지 않는다($state)',
+    async ({ optionId, optionName, reasonCode, missingField, knownPartial, control }) => {
+      // Arrange: chat은 좌석형 대안을, analysis는 GPU 대안을 선택한다. 처리량이나 좌석 단가가 없는 대안의 셀은 모두
+      // 미산정이므로, 대안의 산정 가능한 셀을 모두 미산정으로 바꾼다. 부분 금액은 반복 비용처럼 확인된 구성 요소의
+      // 합계를 나타낸다.
+      const fixture = await mixFixture(
+        syntheticScenario({
+          selection: { chat: 'seat-team', analysis: 'gpu-rental', agent: 'api-flagship' },
+        }),
+        releaseWithSeatOption(),
+      )
+      const unknown = unknownCumulative(reasonCode, missingField, knownPartial)
 
-    // Act: chat의 좌석형 셀의 누적 금액을 확인된 부분 금액이 있는 미산정으로 바꾼다.
-    await renderMatrix(fixture, (cell) =>
-      cell.workloadId === 'chat' && cell.optionId === 'seat-team'
-        ? {
-            ...cell,
-            cumulative: {
-              status: 'unknown',
-              reasonCode: 'MISSING_PRICE',
-              missingFields: ['pricePerSeat'],
-              knownPartial: { amount: '1200', currency: 'USD' },
-            },
-          }
-        : cell,
-    )
+      // Act
+      await renderMatrix(fixture, (cell) =>
+        cell.optionId === optionId && cell.eligible ? { ...cell, cumulative: unknown } : cell,
+      )
 
-    // Assert
-    const cell = cellButton('업무 chat · 팀 좌석 구독')
-    expect(cell).toHaveTextContent('미산정')
-    expect(within(cell).queryByText('배분값')).toBeNull()
-    expect(within(cellButton('업무 analysis · 팀 좌석 구독')).getByText('배분값')).toBeVisible()
-  })
-
-  it('누적 금액을 산정하지 못한 GPU 셀은 배분값을 표시하지 않는다', async () => {
-    // Act: 선택한 GPU 셀의 누적 금액을 미산정으로 바꾼다.
-    await renderMatrix(undefined, (cell) =>
-      cell.workloadId === 'analysis' && cell.optionId === 'gpu-rental'
-        ? {
-            ...cell,
-            cumulative: {
-              status: 'unknown',
-              reasonCode: 'MISSING_THROUGHPUT',
-              missingFields: ['throughputPerGpu'],
-            },
-          }
-        : cell,
-    )
-
-    // Assert
-    const cell = cellButton('업무 analysis · GPU 임대')
-    expect(cell).toHaveTextContent('미산정')
-    expect(within(cell).queryByText('배분값')).toBeNull()
-    expect(within(cellButton('업무 chat · GPU 임대')).getByText('배분값')).toBeVisible()
-  })
+      // Assert: 우위 대안만 표시하는 기본 상태에서 보이는 셀을 모두 확인하고, 다른 대안의 산정 셀과 비교한다.
+      const shown = fixture.view.cells.filter(
+        (cell) => cell.optionId === optionId && cell.eligible && cell.shownWhenDominantOnly,
+      )
+      expect(shown.some((cell) => cell.selected)).toBe(true)
+      for (const { workloadId } of shown) {
+        const cell = cellButton(`업무 ${workloadId} · ${optionName}`)
+        expect(cell).toHaveTextContent('미산정')
+        expect(within(cell).queryByText('배분값')).toBeNull()
+      }
+      expect(within(cellButton(control)).getByText('배분값')).toBeVisible()
+    },
+  )
 })

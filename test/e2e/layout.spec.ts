@@ -375,6 +375,44 @@ test.describe('조합 화면 배치', () => {
     }
   })
 
+  // 조건 표는 표 영역의 폭을 채우므로, 표 영역이 조건 표의 최소 폭보다 넓으면, 브라우저가 남는 폭을 열마다 한 줄 폭에
+  // 따라 배분한다. 따라서 셀의 오류 문구와 설명 줄이 열의 한 줄 폭에 반영되면, 문구를 표시할 때 열 폭이 달라지고, 같은
+  // 행의 입력 칸이 이동한다. 예를 들어 응답 속도 목표의 오류 문구(한 줄 폭 약 177~190px)와 기준 등급 설명(약 144px)은
+  // 열의 다른 내용보다 한 줄 폭이 길다.
+  for (const viewport of [
+    { width: 1440, height: 900 },
+    { width: 1920, height: 1080 },
+    { width: 2560, height: 1440 },
+  ]) {
+    test(`${viewport.width}×${viewport.height}에서 응답 속도 목표의 오류 문구와 기준 등급 설명을 표시해도, 조건 표의 열 폭이 바뀌지 않아 입력 칸이 이동하지 않는다`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(viewport)
+      await page.goto('/mix')
+      const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
+      await expect(table).toBeVisible()
+      const controlLefts = () =>
+        table
+          .getByRole('row')
+          .filter({ hasText: '생산성·운영' })
+          .locator('input, select')
+          .evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().left))
+      const before = await controlLefts()
+
+      await table.getByLabel('생산성·운영 응답 출력 토큰', { exact: true }).fill('0')
+      await table.getByLabel('생산성·운영 응답 완료 시간(초)', { exact: true }).fill('0')
+      await table.getByLabel('생산성·운영 요구 품질 등급', { exact: true }).selectOption('')
+      await expect(table.getByText('0보다 크고 100,000 이하로 입력한다')).toBeVisible()
+      await expect(table.getByText('0보다 크고 3,600 이하로 입력한다')).toBeVisible()
+      await expect(table.getByText(/^기준정보 기본값: /)).toBeVisible()
+
+      const after = await controlLefts()
+      expect(after).toHaveLength(before.length)
+      const shifts = after.map((left, index) => Math.abs(left - (before[index] ?? Number.NaN)))
+      expect(Math.max(...shifts)).toBeLessThan(0.5)
+    })
+  }
+
   // 2160×1215는 기준 폭이 640px이면 알림이 안내와 같은 줄에 배치되어 안내가 약 660px 폭 4줄로 좁아지는 창 폭이다.
   for (const viewport of [
     { width: 1920, height: 1080 },
@@ -433,7 +471,7 @@ test.describe('스크롤 막대가 본문 폭을 차지하는 환경의 조건 �
     return table
   }
 
-  test('1440×900에서 17px 세로 스크롤 막대가 본문 폭을 줄여도 조건 표는 가로로 넘치지 않고, 수요 가정 5개를 바꾸거나 참여율 오류 3개를 표시해도 넘치지 않는다', async ({
+  test('1440×900에서 17px 세로 스크롤 막대가 본문 폭을 줄여도, 조건 표는 가로로 넘치지 않고, 수요 가정 5개를 바꾸거나 참여율 오류 3개를 표시해도 넘치지 않는다', async ({
     page,
   }) => {
     const table = await conditionTableWithScrollbar(page)
@@ -462,11 +500,13 @@ test.describe('스크롤 막대가 본문 폭을 차지하는 환경의 조건 �
     const table = await conditionTableWithScrollbar(page)
 
     // 월 토큰 수요는 세 자리 유효숫자로 줄여 표시하므로, 약 1경 미만은 '7420T'처럼 5자 이하다. 반면 약 1경 이상은
-    // '15,800T'처럼 7자 이상이므로, 월 토큰 수요 열이 넓어져, 조건 표는 표 영역 안에서 가로로 스크롤한다.
+    // '15,800T'처럼 7자 이상이므로, 월 토큰 수요 열이 넓어져, 조건 표는 표 영역 안에서 가로로 스크롤할 수 있다. 또한
+    // 기본 상태에서도 월 토큰 수요 열마다 5자 값(예를 들어 '34.8B')이 있다. 따라서 큰 수요 가정의 확인은 네 자리 T의
+    // 표기('7420T')가 5자로 유지되어, 월 토큰 수요 열을 넓히지 않는지 확인한다.
     await table.getByLabel('리서치·의사결정 1인당 일 요청 수', { exact: true }).fill('99999')
     await table.getByLabel('리서치·의사결정 배수', { exact: true }).fill('5')
     const research = table.getByRole('row').filter({ hasText: '리서치·의사결정' })
-    await expect(research.getByRole('cell').last()).toHaveText(/^\d{4}T$/)
+    await expect(research.getByRole('cell').last()).toHaveText('7420T')
 
     expect((await conditionLayout(table)).overflow).toBe(0)
   })

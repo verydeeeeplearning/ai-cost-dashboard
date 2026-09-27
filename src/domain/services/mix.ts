@@ -42,7 +42,7 @@ export interface WorkloadMonthlyDemand {
   readonly workloadId: string
   readonly periodId: string
   readonly monthly: TokenVolume
-  /** 업무 사용자 수다. 좌석형 대안의 좌석 수와 좌석 비용 배분에 사용한다. */
+  /** 업무 사용자 수다. 좌석형 대안의 좌석 수와 비용 배분에 사용한다. */
   readonly users: Decimal
 }
 

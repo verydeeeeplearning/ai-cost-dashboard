@@ -69,7 +69,7 @@ describe('화면 문구', () => {
       '대안 비용 전체(대안을 선택한 유일한 업무이며 사용자가 없음)',
     )
     expect(copy.FORMULA_LABELS[seat.formulaId]).toEqual({
-      title: '좌석 비용 배분',
+      title: '좌석형 대안 비용 배분',
       formula:
         '사용자가 없는 업무가 좌석형 대안을 선택한 유일한 업무이므로, 사용자 수 비중으로 나누지 않고 대안 비용 전체를 그 업무 금액으로 사용한다.',
     })
@@ -89,10 +89,20 @@ describe('화면 문구', () => {
       '업무 수로 균등 배분(대안을 선택한 모든 업무에 사용자가 없음)',
     )
     expect(copy.FORMULA_LABELS[seat.formulaId]).toEqual({
-      title: '좌석 비용 배분',
+      title: '좌석형 대안 비용 배분',
       formula:
         '좌석형 대안을 선택한 모든 업무에 사용자가 없으므로, 사용자 수 비중으로 나누지 않고 대안 비용을 업무 수로 똑같이 나눈 값이다. 배분 합계는 배분 전 총액과 같다.',
     })
+  })
+
+  it('좌석형 대안의 배분 근거 3가지는 좌석 비용과 반복 비용을 함께 배분하므로, 제목에 좌석형 대안 비용을 적는다', () => {
+    for (const formulaId of [
+      'shared.user_share_allocation',
+      'shared.sole_workload_seat_allocation',
+      'shared.equal_workload_seat_allocation',
+    ]) {
+      expect(copy.FORMULA_LABELS[formulaId]?.title, formulaId).toBe('좌석형 대안 비용 배분')
+    }
   })
 
   it('필요 GPU 수 산식은 근거 창의 처리량 행 이름으로 가동률 환산 관계를 설명한다', () => {

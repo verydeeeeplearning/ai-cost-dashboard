@@ -139,7 +139,7 @@ export const FORMULA_LABELS: Readonly<
       '토큰이 없는 업무가 대안을 선택한 유일한 업무이므로, 토큰 비중으로 나누지 않고 대안 비용 전체를 그 업무 금액으로 사용한다.',
   },
   'shared.sole_workload_seat_allocation': {
-    title: '좌석 비용 배분',
+    title: '좌석형 대안 비용 배분',
     formula:
       '사용자가 없는 업무가 좌석형 대안을 선택한 유일한 업무이므로, 사용자 수 비중으로 나누지 않고 대안 비용 전체를 그 업무 금액으로 사용한다.',
   },
@@ -149,12 +149,12 @@ export const FORMULA_LABELS: Readonly<
       '대안을 선택한 모든 업무에 토큰이 없으므로, 토큰 비중으로 나누지 않고 대안 비용을 업무 수로 똑같이 나눈 값이다. 배분 합계는 배분 전 총액과 같다.',
   },
   'shared.equal_workload_seat_allocation': {
-    title: '좌석 비용 배분',
+    title: '좌석형 대안 비용 배분',
     formula:
       '좌석형 대안을 선택한 모든 업무에 사용자가 없으므로, 사용자 수 비중으로 나누지 않고 대안 비용을 업무 수로 똑같이 나눈 값이다. 배분 합계는 배분 전 총액과 같다.',
   },
   'shared.user_share_allocation': {
-    title: '좌석 비용 배분',
+    title: '좌석형 대안 비용 배분',
     formula:
       '좌석형 대안의 비용을 업무별 사용자 수 비중으로 나눈 값이다. 배분 합계는 배분 전 총액과 같다.',
   },
