@@ -16,3 +16,19 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
+
+.bootstrapError {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  width: min(320px, calc(100vw - 24px));
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
+  font-size: 13px;
+}

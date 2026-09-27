@@ -2990,7 +2990,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 - [x] Task 4.21: 로그인 직후 `POST /api/me` 호출(탭당 1회), 현재 조직 보관(`localStorage`)
 
 **REFACTOR**
-- [ ] Task 4.22: API 클라이언트의 오류 변환을 2A 오류 문구 연결 방식과 같게 정리한다
+- [x] Task 4.22: API 클라이언트의 오류 변환을 2A 오류 문구 연결 방식과 같게 정리한다
 
 #### 4-4 Clerk 웹훅(마이그레이션 0003)
 
@@ -3822,3 +3822,5 @@ Overall: 31%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - RED 기록(4-3 API 클라이언트): 클라이언트의 토큰, 401 재시도, 등록 전 계정 준비, 멱등 키, 오류 응답 테스트 파일 1개가 모듈 누락으로 실패했다. 첫 로그인 호출의 중복 방지 테스트는 구현 뒤에 추가했다. 401 응답을 두 번 돌려주는 시험 대역이 같은 Response 객체를 재사용해 본문이 소진된 실패 1개는, 각 요청에 새 Response를 생성하도록 고친 뒤 통과했다.
 - GREEN과 REFACTOR 기록(4-3 API 클라이언트): 기준정보 API는 토큰을 요청하지 않고, 보호 API는 Bearer 토큰을 보낸다. 401이면, Clerk의 `getToken({ skipCache: true })`로 한 번만 재시도하고, 409 `ACCOUNT_NOT_READY`이면, `POST /api/me`로 계정을 만든 뒤 원래 멱등 키를 유지해 요청을 다시 보낸다. 외부 주소에는 토큰을 보내지 않는다. `AuthArea`는 같은 탭의 같은 세션에서 `POST /api/me`를 한 번 요청하고, 유효한 현재 조직을 `ai-cost-dashboard:current-organization`에 유지하며, 선택이 없거나 제거됐으면, 첫 조직을 선택한다. API 클라이언트 단위 테스트 7개와 계정 영역 DOM 테스트 2개가 통과했다. [Clerk 세션 문서](https://clerk.com/docs/react/reference/objects/session)의 `getToken`은 `skipCache`를 지원한다. Task 4.22의 화면 오류 문구 정리와 Test 4.19의 실제 로그인 E2E는 아직 남아 있다.
 - 품질 명령(4-3 로컬 API 클라이언트, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 전체 테스트 2,458개와 공개 E2E 185개가 통과했고, 전체 문장 커버리지는 97.46%, 분기 커버리지는 91.14%다. 조회 화면 6개는 정적 경로다. Clerk 키가 없어 `test:e2e:platform`은 실행하지 못했으므로, 단계 4의 공통 Quality Gate는 완료 표시하지 않았다.
+- RED와 GREEN 기록(4-3 오류 문구): 플랫폼 화면 오류 변환의 테스트 파일 1개가 모듈 누락으로 실패했다. API 오류를 2A의 코드·문구·입력 항목 형식으로 옮기고, 예상하지 못한 오류는 `COPY.unexpectedError`로 바꾸는 테스트 2개가 통과했다. 계정 준비 실패의 공개 오류 문구를 알리는 DOM 테스트 1개는 알림이 없어 실패했고, 계정 영역에 배치 이동을 만들지 않는 겹침 알림을 추가한 뒤 통과했다. 실제 Clerk 로그인 E2E(Test 4.19)는 사용자 설정을 기다린다.
+- 품질 명령(4-3 오류 문구 정리, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 전체 테스트 2,461개와 공개 E2E 185개가 통과했고, 전체 문장 커버리지는 97.46%, 분기 커버리지는 91.13%다. 조회 화면 6개는 정적 경로다. `test:e2e:platform`은 사용자 설정을 기다린다.

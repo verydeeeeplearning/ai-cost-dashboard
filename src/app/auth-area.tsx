@@ -1,8 +1,9 @@
 'use client'
 
 import { SignedIn, SignedOut, SignInButton, UserButton, useAuth } from '@clerk/nextjs'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import type { MeDto } from '@/application/platform/dtos/me'
+import { platformScreenError } from '@/presentation/platform/platform-error'
 import styles from './auth-area.module.css'
 import { usePlatformApiClient } from './platform-services'
 
@@ -14,9 +15,14 @@ const CURRENT_ORGANIZATION = 'ai-cost-dashboard:current-organization'
 export function AuthArea() {
   const { isLoaded, isSignedIn, sessionId } = useAuth()
   const api = usePlatformApiClient()
+  const [bootstrapError, setBootstrapError] = useState<{
+    readonly sessionId: string
+    readonly message: string
+  } | null>(null)
 
   useEffect(() => {
     if (!isLoaded || !isSignedIn || sessionId === null) return
+    let mounted = true
     const flag = `ai-cost-dashboard:provisioned:${sessionId}`
     if (sessionStorage.getItem(flag) === 'done') return
     let pending = inFlight.get(sessionId)
@@ -37,9 +43,14 @@ export function AuthArea() {
           if (first !== undefined) localStorage.setItem(CURRENT_ORGANIZATION, first)
         }
       })
-      .catch(() => {
-        // 다음 요청은 API 클라이언트의 ACCOUNT_NOT_READY 처리로 등록을 다시 시도한다.
+      .catch((error: unknown) => {
+        if (mounted) {
+          setBootstrapError({ sessionId, message: platformScreenError(error).message })
+        }
       })
+    return () => {
+      mounted = false
+    }
   }, [api, isLoaded, isSignedIn, sessionId])
 
   return (
@@ -54,6 +65,11 @@ export function AuthArea() {
       <SignedIn>
         <UserButton />
       </SignedIn>
+      {bootstrapError !== null && bootstrapError.sessionId === sessionId ? (
+        <p className={styles.bootstrapError} role="alert">
+          {bootstrapError.message}
+        </p>
+      ) : null}
     </>
   )
 }

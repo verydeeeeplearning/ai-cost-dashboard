@@ -1,7 +1,8 @@
-import { render, waitFor } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import type { ReactNode } from 'react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AuthArea } from '@/app/auth-area'
+import { PlatformApiError } from '@/infrastructure/api-client/platform-api-client'
 
 const mock = vi.hoisted(() => ({ request: vi.fn(), auth: vi.fn() }))
 vi.mock('@clerk/nextjs', () => ({
@@ -53,5 +54,20 @@ describe('첫 로그인 계정 준비', () => {
       expect(sessionStorage.getItem('ai-cost-dashboard:provisioned:session-choice')).toBe('done'),
     )
     expect(localStorage.getItem('ai-cost-dashboard:current-organization')).toBe('organization-two')
+  })
+
+  it('계정 준비 요청이 실패하면, 서버의 공개 오류 문구를 알린다', async () => {
+    mock.auth.mockReturnValue({ isLoaded: true, isSignedIn: true, sessionId: 'session-failure' })
+    mock.request.mockRejectedValue(
+      new PlatformApiError(503, {
+        code: 'IDENTITY_PROVIDER_UNAVAILABLE',
+        message: '로그인 정보를 확인하지 못했다. 잠시 뒤 다시 시도한다.',
+        requestId: 'request-1',
+      }),
+    )
+    render(<AuthArea />)
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      '로그인 정보를 확인하지 못했다. 잠시 뒤 다시 시도한다.',
+    )
   })
 })
