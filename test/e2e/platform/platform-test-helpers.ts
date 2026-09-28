@@ -32,7 +32,7 @@ export async function firstOrganizationId(page: Page): Promise<string> {
 
 export async function platformRequest(
   page: Page,
-  method: 'GET' | 'POST',
+  method: 'GET' | 'POST' | 'PATCH' | 'DELETE',
   path: string,
   body?: object,
 ): Promise<{ readonly status: number; readonly body: unknown }> {

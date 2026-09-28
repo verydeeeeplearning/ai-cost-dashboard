@@ -13,6 +13,8 @@ test('모든 화면과 API 응답이 보안 머리글을 포함한다', async ({
     '/sign-in',
     '/sign-up',
     '/me',
+    '/account',
+    '/calculations/00000000-0000-4000-8000-000000000001/report',
     '/projects',
     '/settings/organization',
     '/api/health',
@@ -34,7 +36,7 @@ test('모든 화면과 API 응답이 보안 머리글을 포함한다', async ({
         ? 'no-referrer'
         : 'strict-origin-when-cross-origin',
     )
-    if (/^\/(api\/|shared|sign-in|sign-up|me|projects|settings)/.test(path))
+    if (/^\/(api\/|shared|sign-in|sign-up|me|account|calculations|projects|settings)/.test(path))
       expect(headers['x-robots-tag'], path).toBe('noindex, nofollow')
   }
 })

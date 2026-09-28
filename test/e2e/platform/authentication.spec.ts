@@ -20,6 +20,16 @@ test('실제 Clerk 세션으로 계정을 준비하고, 로그아웃 뒤 보호 
   expect(record(me.body).organizations).toEqual(
     expect.arrayContaining([expect.objectContaining({ roles: ['admin'] })]),
   )
+  expect(
+    await page.evaluate(
+      async () =>
+        (
+          await fetch('/api/me', {
+            headers: { Authorization: 'Bearer invalid-session-token' },
+          })
+        ).status,
+    ),
+  ).toBe(401)
   await signOut(page)
   const status = await page.evaluate(async () => (await fetch('/api/me')).status)
   expect(status).toBe(401)

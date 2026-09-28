@@ -145,4 +145,58 @@ describe('공개 링크 유스케이스 U48~U53', () => {
     for (const token of ['bad', 'Z'.repeat(43)])
       await expect(f.view.execute(token)).rejects.toMatchObject({ code: 'PUBLIC_LINK_NOT_FOUND' })
   })
+  it('실패 실행이나 실행 기록이 없으면, 입력은 읽을 수 있지만 파일을 내보내지 않는다', async () => {
+    const f = await setup()
+    const issued = await f.issue.execute(
+      f.context,
+      f.saved.revision.id,
+      true,
+      'https://example.test',
+    )
+    f.state.runs[0] = {
+      ...f.state.runs[0]!,
+      status: 'failed',
+      resultDocument: null,
+      resultSummary: null,
+      resultHash: null,
+      completeness: null,
+      calculationKey: null,
+    }
+    expect((await f.view.execute(issued.token!)).run).toMatchObject({
+      status: 'failed',
+      resultDocument: null,
+      calculationKey: null,
+    })
+    const exporter = new ExportSharedRevision({ ...f, view: f.view })
+    await expect(exporter.execute(issued.token!, 'json')).rejects.toMatchObject({
+      code: 'RUN_FAILED',
+      status: 409,
+    })
+    f.state.runs.length = 0
+    expect((await f.view.execute(issued.token!)).run).toBeNull()
+    await expect(exporter.execute(issued.token!, 'csv')).rejects.toMatchObject({
+      code: 'RUN_FAILED',
+      status: 409,
+    })
+  })
+  it('조직 전용 기준정보는 공개 링크로 발급하지 않는다', async () => {
+    const f = await setup()
+    await f.unitOfWork.run(async (tx) => {
+      await expect(
+        f.issue.execute(f.context, f.saved.revision.id, true, 'https://example.test', {
+          ...tx,
+          catalogMetadata: {
+            get: async (releaseId) => ({
+              releaseId,
+              scope: 'organization',
+              status: 'published',
+              contentHash: 'a'.repeat(64),
+              loadedAt: f.context.now.toISOString(),
+            }),
+          },
+        }),
+      ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    })
+    expect(f.state.publicLinks).toHaveLength(0)
+  })
 })

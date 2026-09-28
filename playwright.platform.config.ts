@@ -96,6 +96,18 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
     {
+      name: 'verification-captures',
+      testMatch: /verification-captures\.spec\.ts/,
+      dependencies: ['clerk-setup'],
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
+      name: 'cross-organization',
+      testMatch: /cross-organization\.spec\.ts/,
+      dependencies: ['clerk-setup'],
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
       name: 'share-link-save',
       testMatch: /share-link-save\.spec\.ts/,
       dependencies: ['clerk-setup'],

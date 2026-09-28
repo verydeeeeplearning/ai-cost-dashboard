@@ -18,7 +18,14 @@ export default async function SignInPage({
   return (
     <main className={styles.page}>
       <h1 className={styles.title}>로그인</h1>
-      <SignIn routing="hash" forceRedirectUrl={destination} signUpForceRedirectUrl={destination} />
+      <SignIn
+        routing="hash"
+        forceRedirectUrl={destination}
+        signUpForceRedirectUrl={destination}
+        appearance={{
+          elements: { rootBox: { width: '100%', maxWidth: '420px' }, cardBox: { width: '100%' } },
+        }}
+      />
     </main>
   )
 }

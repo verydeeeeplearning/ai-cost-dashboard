@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { ImportBrowserScenarios } from '@/application/platform/use-cases/imports/import-browser-scenarios'
 import { createProjectFakes } from '../../../../../support/platform-project-fakes'
 import { CreateScenario } from '@/application/platform/use-cases/scenarios/create-scenario'
@@ -116,5 +116,30 @@ describe('브라우저 시나리오 가져오기 U54', () => {
         })),
       }),
     ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+  })
+  it('같은 클라이언트 항목 ID는 저장 전에 거부한다', async () => {
+    const f = createProjectFakes(),
+      project = f.seedProject()
+    await expect(
+      new ImportBrowserScenarios(f).execute(f.context, project.id, {
+        items: [
+          { clientId: 'same', name: '첫 항목', scenario: f.input() },
+          { clientId: 'same', name: '다른 항목', scenario: f.input() },
+        ],
+      }),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+    expect(f.state.revisions).toHaveLength(0)
+  })
+  it('준비 중 저장소 장애는 항목 오류로 바꾸지 않고, 전체 실패로 전달한다', async () => {
+    const f = createProjectFakes(),
+      project = f.seedProject()
+    vi.spyOn(f.writer, 'prepare').mockRejectedValue(new Error('저장소 시험 장애'))
+    await expect(
+      new ImportBrowserScenarios(f).execute(f.context, project.id, {
+        items: [{ clientId: 'valid', name: '항목', scenario: f.input() }],
+      }),
+    ).rejects.toThrow('저장소 시험 장애')
+    expect(f.state.revisions).toHaveLength(0)
+    expect(f.identity.usage[0]!.revisionCount).toBe(0)
   })
 })
