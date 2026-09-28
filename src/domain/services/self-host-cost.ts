@@ -46,7 +46,7 @@ export interface CapacityPeriod {
 export interface SelfHostPeriodCost {
   readonly periodId: string
   readonly sizing: GpuSizing
-  /** 비용을 부담하는 GPU 수다. 임대는 임대 GPU 수이고, 구매는 누적 보유 GPU 수다. */
+  /** 비용을 부담하는 GPU 수다. 약정 임대는 기간 평균이고, 구매는 누적 보유 수다. */
   readonly activeGpus?: Decimal
   /** 구매 대안에서 이번 기간에 새로 구매한 GPU 수다. */
   readonly purchasedGpus?: Decimal
@@ -67,6 +67,16 @@ interface GpuPlan {
   readonly compute: CostCalculation
 }
 
+interface RentalLease {
+  readonly units: Decimal
+  readonly expiresAfterMonths: Decimal
+}
+interface RentalState {
+  elapsedMonths: Decimal
+  leases: RentalLease[]
+  uncertain: boolean
+}
+
 /**
  * GPU 기반 배포 방식의 기간별 비용을 비용 요소별로 계산한다.
  * 임대는 기간마다 필요한 GPU를 임대하고, 구매는 보유 GPU보다 부족한 수량만 새로 구매한다.
@@ -79,8 +89,9 @@ export function calculateSelfHostCost(
   const results: SelfHostPeriodCost[] = []
   // 구매 대안은 이전 기간까지 보유한 GPU 수를 다음 기간으로 넘긴다.
   let ownedGpus = Decimal.ZERO
+  const rentalState: RentalState = { elapsedMonths: Decimal.ZERO, leases: [], uncertain: false }
   for (const period of periods) {
-    const periodCost = calculatePeriod(option, period, ownedGpus)
+    const periodCost = calculatePeriod(option, period, ownedGpus, rentalState)
     if (option.acquisition.kind === 'purchase' && periodCost.activeGpus !== undefined) {
       ownedGpus = periodCost.activeGpus
     }
@@ -98,13 +109,23 @@ function calculatePeriod(
   option: GpuDeploymentOption,
   period: CapacityPeriod,
   ownedGpus: Decimal,
+  rentalState: RentalState,
 ): SelfHostPeriodCost {
   requirePositive(period.months, 'months')
   const { acquisition, currency } = option
   const sizing = sizeGpus({ loads: period.loads, capacity: option.capacity })
   const plan =
     acquisition.kind === 'rental'
-      ? planRental(acquisition, sizing, period.months, currency)
+      ? acquisition.commitmentMonths === undefined
+        ? planRental(acquisition, sizing, period.months, currency)
+        : planCommittedRental(
+            acquisition,
+            sizing,
+            option.capacity.gpusPerUnit,
+            period.months,
+            currency,
+            rentalState,
+          )
       : planPurchase(acquisition, sizing, option.capacity.gpusPerUnit, ownedGpus, currency)
   const recurring = calculateRecurringComponents(
     option.recurringCosts,
@@ -123,6 +144,129 @@ function calculatePeriod(
   return Object.freeze(periodCost)
 }
 
+/** 약정 선납액은 시작·갱신 시 현금으로 계상하고, 만료 전에는 필요한 구성을 임의 반환하지 않는다. */
+function planCommittedRental(
+  rental: GpuRental,
+  sizing: GpuSizing,
+  gpusPerUnit: Decimal,
+  months: Decimal,
+  currency: string,
+  state: RentalState,
+): GpuPlan {
+  const term = rental.commitmentMonths!
+  const price = unitPriceOf(rental)
+  const start = state.elapsedMonths
+  const end = start.plus(months)
+  state.elapsedMonths = end
+  let unitMonths: Decimal | null = null
+  let newUnits: Decimal | null = null
+  if (sizing.status === 'unknown') state.uncertain = true
+  if (!state.uncertain && sizing.status === 'calculated') {
+    const previous = state.leases
+      .filter(({ expiresAfterMonths }) => expiresAfterMonths.compare(start) > 0)
+      .sort((a, b) => a.expiresAfterMonths.compare(b.expiresAfterMonths))
+    let activeUnits = previous.reduce((sum, { units }) => sum.plus(units), Decimal.ZERO)
+    unitMonths = previous.reduce((sum, lease) => {
+      const until = lease.expiresAfterMonths.compare(end) < 0 ? lease.expiresAfterMonths : end
+      return sum.plus(lease.units.times(until.minus(start)))
+    }, Decimal.ZERO)
+    newUnits = Decimal.ZERO
+    const renewed: RentalLease[] = []
+    const renew = (at: Decimal) => {
+      const shortage = sizing.units.minus(activeUnits)
+      if (!shortage.isPositive()) return
+      const duration = end.minus(at)
+      let cycles = duration.dividedBy(term).ceil()
+      if (cycles.times(term).compare(duration) < 0) cycles = cycles.plus(Decimal.ONE)
+      newUnits = newUnits!.plus(shortage.times(cycles))
+      unitMonths = unitMonths!.plus(shortage.times(duration))
+      activeUnits = activeUnits.plus(shortage)
+      renewed.push({ units: shortage, expiresAfterMonths: at.plus(term.times(cycles)) })
+    }
+    renew(start)
+    for (const lease of previous) {
+      if (lease.expiresAfterMonths.compare(end) >= 0) break
+      activeUnits = activeUnits.minus(lease.units)
+      renew(lease.expiresAfterMonths)
+    }
+    state.leases = [
+      ...previous.filter(({ expiresAfterMonths }) => expiresAfterMonths.compare(end) >= 0),
+      ...renewed,
+    ]
+  }
+  const billedUnitHours =
+    unitMonths === null || rental.billedHoursPerMonth === undefined
+      ? null
+      : unitMonths.times(rental.billedHoursPerMonth)
+  const evidence = createEvidence(
+    FORMULA_IDS.gpuRentCommitment,
+    [
+      evidenceInput('provisionedGpus', provisionedOrNull(sizing), 'GPUs'),
+      evidenceInput('newRentalUnits', newUnits, 'units'),
+      evidenceInput('rentalUnitMonths', unitMonths, 'unit-months'),
+      ...(rental.billingUnit === 'gpu_hour'
+        ? [evidenceInput('billedUnitHours', billedUnitHours, 'unit-hours')]
+        : []),
+      evidenceInput('commitmentMonths', term, 'months', rental.sourceRef),
+      evidenceInput(
+        'upfrontPerUnit',
+        rental.upfrontPerUnit ?? null,
+        `${currency}/unit`,
+        rental.sourceRef,
+      ),
+      priceEvidenceInput(
+        rental,
+        price,
+        currency,
+        rental.billingUnit === 'gpu_hour' ? '-hour' : '-month',
+      ),
+      evidenceInput('months', months, 'months'),
+    ],
+    [
+      { code: ASSUMPTION_CODES.pricingCondition, value: rental.pricingCondition },
+      { code: ASSUMPTION_CODES.rentalRenewal, value: 'same_terms' },
+    ],
+  )
+  if (unitMonths === null || newUnits === null) {
+    const missing = mergeMissingReasons([
+      ...(sizing.status === 'unknown' ? [sizing] : []),
+      {
+        reasonCode: REASON_CODES.missingCommitmentHistory,
+        missingFields: ['rentalCommitmentHistory'],
+      },
+    ])
+    return {
+      activeGpus: { status: 'unknown', ...missing },
+      compute: { cost: unknownCost(missing.reasonCode, missing.missingFields), evidence },
+    }
+  }
+  const upfront = newUnits.isZero()
+    ? calculatedCost(Money.zero(currency))
+    : rental.upfrontPerUnit === undefined
+      ? unknownCost(REASON_CODES.missingPrice, ['upfrontPerUnit'])
+      : calculatedCost(Money.of(newUnits.times(rental.upfrontPerUnit), currency))
+  const quantity = price?.per === 'gpu' ? unitMonths.times(gpusPerUnit) : unitMonths
+  const timeQuantity =
+    rental.billingUnit === 'gpu_month'
+      ? quantity
+      : rental.billedHoursPerMonth === undefined
+        ? null
+        : quantity.times(rental.billedHoursPerMonth)
+  const running =
+    quantity.isZero() || price?.amount.isZero()
+      ? calculatedCost(Money.zero(currency))
+      : price === undefined
+        ? unknownCost(REASON_CODES.missingPrice, MISSING_GPU_PRICE.missingFields)
+        : timeQuantity === null
+          ? unknownCost(REASON_CODES.missingPrice, ['billedHoursPerMonth'])
+          : calculatedCost(Money.of(price.amount.times(timeQuantity), currency))
+  const gpuMonths = unitMonths.times(gpusPerUnit)
+  return {
+    activeGpus: { status: 'calculated', count: gpuMonths.dividedBy(months), gpuMonths },
+    compute: { cost: sumCosts([upfront, running]), evidence },
+  }
+}
+
 function planRental(
   rental: GpuRental,
   sizing: GpuSizing,
@@ -131,6 +275,7 @@ function planRental(
 ): GpuPlan {
   const price = unitPriceOf(rental)
   const timeUnit = rental.billingUnit === 'gpu_hour' ? 'hour' : 'month'
+  const hours = rental.billedHoursPerMonth ?? HOURS_PER_MONTH
   const evidence = createEvidence(
     FORMULA_IDS.gpuRent,
     [
@@ -146,9 +291,12 @@ function planRental(
         : []),
       priceEvidenceInput(rental, price, currency, `-${timeUnit}`),
       evidenceInput('months', months, 'months'),
+      ...(timeUnit === 'hour' && rental.billedHoursPerMonth !== undefined
+        ? [evidenceInput('billedHoursPerMonth', hours, 'hours/month', rental.sourceRef)]
+        : []),
     ],
     [
-      ...(timeUnit === 'hour'
+      ...(timeUnit === 'hour' && rental.billedHoursPerMonth === undefined
         ? [{ code: ASSUMPTION_CODES.hoursPerMonth, value: HOURS_PER_MONTH.toString() }]
         : []),
       { code: ASSUMPTION_CODES.pricingCondition, value: rental.pricingCondition },
@@ -162,7 +310,7 @@ function planRental(
     activeGpus: { status: 'calculated', count: sizing.provisionedGpus },
     compute: {
       cost: pricedCost(count, price, currency, (amount) =>
-        (timeUnit === 'hour' ? amount.times(HOURS_PER_MONTH) : amount).times(months),
+        (timeUnit === 'hour' ? amount.times(hours) : amount).times(months),
       ),
       evidence,
     },

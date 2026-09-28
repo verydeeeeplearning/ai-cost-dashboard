@@ -65,6 +65,7 @@ export const AUDIT_ACTION_LABELS = {
 export const REASON_LABELS: Readonly<Record<string, string>> = {
   MISSING_PRICE: '단가 없음',
   MISSING_THROUGHPUT: 'GPU 처리량 없음',
+  MISSING_COMMITMENT_HISTORY: '이전 약정 구성 이력 미확인',
   ZERO_USERS: '사용자 없음',
   ZERO_REQUESTS: '요청 없음',
   ZERO_BUDGET: '예산이 0',
@@ -86,6 +87,13 @@ export const FIELD_LABELS: Readonly<Record<string, string>> = {
   cacheReadPrice: '캐시 읽기 단가',
   cacheWritePrice: '캐시 쓰기 단가',
   batchDiscountRate: '배치 할인율',
+  batchInputPrice: '배치 입력 단가',
+  batchOutputPrice: '배치 출력 단가',
+  batchCacheReadPrice: '배치 캐시 읽기 단가',
+  batchCacheWritePrice: '배치 캐시 쓰기 단가',
+  upfrontPerUnit: '구성 단위 선납액',
+  billedHoursPerMonth: '월 과금 시간',
+  rentalCommitmentHistory: '이전 약정 구성 이력',
   throughputPerGpu: 'GPU당 월 처리량',
   throughputCurve: '처리량 곡선',
 }
@@ -170,12 +178,18 @@ export const FORMULA_LABELS: Readonly<
   },
   'self_host.gpu_rent': {
     title: 'GPU 임대 비용',
-    formula: '비용 = GPU 수(단위 단가이면 단위 수) × 시간당 단가 × 730시간 × 개월 수',
+    formula:
+      '비용 = GPU 수(단위 단가이면 단위 수) × 시간당 단가 × 월 과금 시간 × 개월 수. 월 단가는 개월 수만 적용한다. 구형 시간 단가의 기본값은 월 730시간이다.',
   },
   'self_host.gpu_purchase': {
     title: 'GPU 구매 비용',
     formula:
       '비용 = 새로 구매한 GPU 수(단위 단가이면 단위 수) × 구매 단가. 이미 보유한 GPU는 다시 구매하지 않는다.',
+  },
+  'self_host.gpu_rent_commitment': {
+    title: 'GPU 약정 임대 현금 지출',
+    formula:
+      '비용 = 신규·갱신한 구성 단위 수 × 약정 선납액 + 약정 중인 구성의 과금 수량 × 반복 단가. 선납액은 약정 시작 시 계상하고, 약정이 끝나기 전의 수요 감소로 반환하지 않는다. 시간 단가이면 고정한 과금 시간만 적용하고, 월 단가에 시간 수를 곱하지 않는다.',
   },
   'recurring.component_cost': {
     title: '반복 비용',
@@ -268,6 +282,10 @@ export const EVIDENCE_INPUT_LABELS: Readonly<Record<string, string>> = {
   cacheWritePrice: '캐시 쓰기 단가',
   batchShare: '배치 처리 비중',
   batchDiscountRate: '배치 할인율',
+  batchInputPrice: '배치 입력 단가',
+  batchOutputPrice: '배치 출력 단가',
+  batchCacheReadPrice: '배치 캐시 읽기 단가',
+  batchCacheWritePrice: '배치 캐시 쓰기 단가',
   monthlyTokens: '월 토큰',
   headroomFactor: '여유율',
   throughputPerGpu: 'GPU당 월 처리량',
@@ -278,6 +296,12 @@ export const EVIDENCE_INPUT_LABELS: Readonly<Record<string, string>> = {
   responseSpeed: '목표 응답 속도',
   provisionedGpus: 'GPU 수',
   rentalUnits: '임대 단위 수',
+  newRentalUnits: '신규·갱신 구성 단위 수',
+  rentalUnitMonths: '과금 구성 단위·개월',
+  billedUnitHours: '과금 구성 단위·시간',
+  billedHoursPerMonth: '월 과금 시간',
+  commitmentMonths: '실제 약정 개월',
+  upfrontPerUnit: '구성 단위 선납액',
   pricePerGpu: 'GPU 단가',
   pricePerUnit: '단위 단가',
   previouslyOwnedGpus: '보유 GPU 수',
@@ -285,6 +309,7 @@ export const EVIDENCE_INPUT_LABELS: Readonly<Record<string, string>> = {
   purchasedUnits: '구매 단위 수',
   amount: '금액',
   activeGpus: 'GPU 수',
+  activeGpuMonths: '과금 GPU·개월',
   total: '배분 전 총액',
   tokensPerSecondPerGpu: 'GPU 1개의 초당 토큰',
   utilization: '가동률',
@@ -325,6 +350,10 @@ export const UNIT_LABELS: Readonly<Record<string, string>> = {
   'GPUs/unit': 'GPU/단위',
   GPUs: '개',
   units: '단위',
+  'unit-months': '구성 단위·개월',
+  'unit-hours': '구성 단위·시간',
+  'GPU-months': 'GPU·개월',
+  'hours/month': '시간/월',
   'tokens/s': '토큰/초',
   'tokens/s/user': '토큰/초(사용자당)',
   seats: '석',
@@ -332,6 +361,7 @@ export const UNIT_LABELS: Readonly<Record<string, string>> = {
 }
 
 export const ASSUMPTION_LABELS: Readonly<Record<string, string>> = {
+  RENTAL_RENEWAL_POLICY: '약정 갱신 가정',
   HOURS_PER_MONTH: '월 시간',
   SECONDS_PER_HOUR: '시간당 초',
   MONTHS_PER_YEAR: '연 개월 수',
@@ -345,6 +375,7 @@ export const ASSUMPTION_LABELS: Readonly<Record<string, string>> = {
 }
 
 export const ASSUMPTION_VALUE_LABELS: Readonly<Record<string, string>> = {
+  same_terms: '견적 기간에 같은 조건으로 갱신',
   estimated: '추정값',
   measured: '측정값',
   token_share: '토큰 비중',

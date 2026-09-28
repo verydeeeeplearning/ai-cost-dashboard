@@ -85,6 +85,21 @@ function runAllCalculations() {
     capacityPeriod('Y1', '12', '2000000000'),
     capacityPeriod('Y2', '12', '4000000000'),
   ])
+  const committedRental = calculateSelfHostCost(
+    createGpuOption(
+      gpuOptionProps({
+        acquisition: {
+          kind: 'rental',
+          pricingCondition: 'reserved_1_year',
+          billingUnit: 'gpu_month',
+          pricePerUnit: d('10'),
+          commitmentMonths: d('12'),
+          upfrontPerUnit: d('120'),
+        },
+      }),
+    ),
+    [capacityPeriod('Y1', '12', '2000000000'), capacityPeriod('Y2', '12', '1000000000')],
+  )
   const purchase = calculateSelfHostCost(
     createGpuOption(
       gpuOptionProps({
@@ -186,7 +201,7 @@ function runAllCalculations() {
     discountedApiCost.evidence,
     batchApiCost.evidence,
     sizing.evidence,
-    ...[...selfHost.periods, ...purchase.periods].flatMap((period) => [
+    ...[...selfHost.periods, ...purchase.periods, ...committedRental.periods].flatMap((period) => [
       period.sizing.evidence,
       ...Object.values(period.components).flatMap((component) =>
         component === undefined ? [] : [component.evidence],
@@ -217,6 +232,7 @@ function runAllCalculations() {
       batchApiCost,
       sizing,
       selfHost,
+      committedRental,
       purchase,
       tco,
       allocation,

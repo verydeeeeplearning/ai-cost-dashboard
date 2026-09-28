@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { ApplicationError } from '@/application/errors'
 import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import { calculateApiCost } from '@/domain/services/api-cost'
+import { calculateSelfHostCost } from '@/domain/services/self-host-cost'
+import { buildScenarioModel } from '@/application/scenario/scenario-model'
+import { createDefaultScenario } from '@/application/scenario/default-scenario'
+import { scopeRelease } from '@/application/reference-data/scope-release'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { tokenVolume } from '@/domain/value-objects/token-volume'
 import type {
@@ -16,6 +20,7 @@ import {
 } from '@/infrastructure/reference-data/json-reference-data-repository'
 import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
 import { captureError } from '../../support/capture-error'
+import { capacityPeriod } from '../../support/builders'
 
 type JsonObject = Record<string, unknown>
 
@@ -47,6 +52,56 @@ function issuesOf(action: () => unknown) {
 }
 
 describe('parseReferenceRelease', () => {
+  it.each([
+    { commitmentMonths: '0', upfrontPerUnit: '120' },
+    { commitmentMonths: '0.5', upfrontPerUnit: '120' },
+    { upfrontPerUnit: '120' },
+    { commitmentMonths: '6', billedHoursPerMonth: '745' },
+  ])('잘못된 GPU 약정 조건 %j 값을 domain과 같은 규칙으로 거부한다', (terms) => {
+    const document = releaseWith((raw) => {
+      const gpu = (raw.deploymentOptions as JsonObject[]).find(({ id }) => id === 'neocloud-a100')!
+      Object.assign((at(gpu, 'acquisition').prices as JsonObject[])[0]!, terms)
+    })
+    expect(issuesOf(() => parseReferenceRelease(document))).toContainEqual(
+      expect.objectContaining({ code: 'INVALID_RENTAL_TERMS' }),
+    )
+  })
+
+  it('GPU 약정·선납·과금 시간의 원문을 시나리오 모델과 현금 지출까지 보존한다', () => {
+    const document = releaseWith((raw) => {
+      const gpu = (raw.deploymentOptions as JsonObject[]).find(({ id }) => id === 'neocloud-a100')!
+      const price = (at(gpu, 'acquisition').prices as JsonObject[]).find(
+        ({ pricingCondition }) => pricingCondition === 'reserved_1_year',
+      )!
+      delete price.pricePerGpu
+      Object.assign(price, {
+        pricePerUnit: '10',
+        commitmentMonths: '6',
+        upfrontPerUnit: '120',
+        billedHoursPerMonth: '720',
+      })
+    })
+    const release = parseReferenceRelease(document)
+    const scoped = scopeRelease(release, 'enterprise')!
+    const model = buildScenarioModel(createDefaultScenario(scoped), scoped)
+    const gpu = model.options.find(({ id }) => id === 'neocloud-a100')!
+    expect(gpu.kind).toBe('gpu')
+    if (gpu.kind !== 'gpu') return
+    expect(gpu.acquisition).toMatchObject({
+      commitmentMonths: Decimal.parse('6'),
+      upfrontPerUnit: Decimal.parse('120'),
+      billedHoursPerMonth: Decimal.parse('720'),
+    })
+    const result = calculateSelfHostCost(gpu, [
+      capacityPeriod('Y1', '12', '1'),
+      capacityPeriod('Y2', '12', '1'),
+    ])
+    for (const { total } of result.periods) {
+      expect(total.status).toBe('calculated')
+      if (total.status === 'calculated') expect(total.value.amount.toString()).toBe('86640')
+    }
+  })
+
   it.each([
     { inputPerMillion: '0', outputPerMillion: '0' },
     { cache: { readPerMillion: '0', writePerMillion: '0' } },

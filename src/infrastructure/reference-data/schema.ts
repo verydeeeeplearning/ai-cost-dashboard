@@ -1,9 +1,13 @@
 import { z } from 'zod'
+import { MAX_DECIMAL_TEXT_LENGTH } from '@/domain/value-objects/decimal'
 
 // 기준정보 릴리스 JSON의 구조 스키마다. 교차 항목 규칙은 json-reference-data-repository.ts에서 검사한다.
 
 const DECIMAL_MESSAGE = '0 이상의 10진 문자열이어야 한다(소수점 이하 최대 12자리)'
-export const decimalString = z.string().regex(/^\d+(\.\d{1,12})?$/, DECIMAL_MESSAGE)
+export const decimalString = z
+  .string()
+  .max(MAX_DECIMAL_TEXT_LENGTH)
+  .regex(/^\d+(\.\d{1,12})?$/, DECIMAL_MESSAGE)
 export const text = z.string().trim().min(1, '비어 있을 수 없다')
 export const identifier = z
   .string()
@@ -133,7 +137,15 @@ const gpuOption = z.strictObject({
     z.strictObject({
       kind: z.literal('rental'),
       billingUnit: z.enum(['gpu_hour', 'gpu_month']),
-      prices: z.array(z.strictObject({ pricingCondition: rentalPricingCondition, ...unitPrices })),
+      prices: z.array(
+        z.strictObject({
+          pricingCondition: rentalPricingCondition,
+          ...unitPrices,
+          commitmentMonths: decimalString.optional(),
+          upfrontPerUnit: decimalString.optional(),
+          billedHoursPerMonth: decimalString.optional(),
+        }),
+      ),
     }),
     z.strictObject({ kind: z.literal('purchase'), ...unitPrices }),
   ]),

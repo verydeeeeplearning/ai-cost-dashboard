@@ -502,6 +502,11 @@ function acquisitionOf(
     billingUnit: acquisition.billingUnit,
     pricePerGpu: price?.pricePerGpu,
     pricePerUnit: price?.pricePerUnit,
+    ...(price?.commitmentMonths === undefined ? {} : { commitmentMonths: price.commitmentMonths }),
+    ...(price?.upfrontPerUnit === undefined ? {} : { upfrontPerUnit: price.upfrontPerUnit }),
+    ...(price?.billedHoursPerMonth === undefined
+      ? {}
+      : { billedHoursPerMonth: price.billedHoursPerMonth }),
     sourceRef: price?.sourceRef,
   }
 }

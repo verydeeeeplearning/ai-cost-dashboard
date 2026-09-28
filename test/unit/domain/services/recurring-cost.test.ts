@@ -9,6 +9,16 @@ import { captureError } from '../../../support/capture-error'
 import { d, usd } from '../../../support/values'
 
 describe('calculateRecurringCost', () => {
+  it('구형 GPU 수 입력은 기존 half-even 곱셈 순서의 결과를 유지한다', () => {
+    const result = calculateRecurringCost(
+      { component: 'maintenance', basis: 'per_gpu_month', amount: d('0.000000000001') },
+      d('3'),
+      'USD',
+      { status: 'calculated', count: d('0.5') },
+    )
+    expect(result.cost).toEqual(calculatedCost(usd('0')))
+  })
+
   it('GPU 수 기준 비용은 GPU 수 × 월 금액 × 개월 수이며, 근거에 GPU 수를 기록한다', () => {
     // Act
     const result = calculateRecurringCost(

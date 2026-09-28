@@ -12,7 +12,8 @@ import type {
   WorkloadSet,
   WorkloadTemplate,
 } from '@/application/reference-data/reference-release'
-import { READINESS_FIELDS } from '@/domain/entities/deployment-option'
+import { READINESS_FIELDS, validateRentalTerms } from '@/domain/entities/deployment-option'
+import { InvalidInputError } from '@/domain/errors/domain-error'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { meetsQualityTier } from '@/domain/value-objects/quality-tier'
 import { releaseDocumentSchema, type ReleaseDocument } from './schema'
@@ -22,6 +23,10 @@ type SetDocument = Document['workloadSets'][number]
 type WorkloadDocument = SetDocument['workloads'][number]
 type OptionDocument = Document['deploymentOptions'][number]
 type SeatOptionDocument = Extract<OptionDocument, { readonly kind: 'seat' }>
+type RentalPriceDocument = Extract<
+  Extract<OptionDocument, { readonly kind: 'gpu' }>['acquisition'],
+  { readonly kind: 'rental' }
+>['prices'][number]
 type PriceDocument = {
   readonly pricePerGpu?: string | undefined
   readonly pricePerUnit?: string | undefined
@@ -408,9 +413,28 @@ function priceRuleIssues(option: OptionDocument, base: string): FieldIssue[] {
         .some((earlier) => earlier.pricingCondition === price.pricingCondition)
       return duplicate
         ? [issue(path, 'DUPLICATE_PRICING_CONDITION', '같은 단가 조건의 단가가 이미 있다')]
-        : priceIssues(price, path)
+        : [...priceIssues(price, path), ...rentalTermIssues(price, path)]
     }),
   ]
+}
+
+function rentalTermIssues(price: RentalPriceDocument, path: string): FieldIssue[] {
+  try {
+    validateRentalTerms({
+      ...optionalDecimal('commitmentMonths', price.commitmentMonths),
+      ...optionalDecimal('upfrontPerUnit', price.upfrontPerUnit),
+      ...optionalDecimal('billedHoursPerMonth', price.billedHoursPerMonth),
+    })
+  } catch (error) {
+    if (error instanceof InvalidInputError)
+      return [issue(`${path}.${error.field}`, 'INVALID_RENTAL_TERMS', error.message)]
+    throw error
+  }
+  return price.upfrontPerUnit !== undefined &&
+    isZero(price.upfrontPerUnit) &&
+    price.sourceRef === undefined
+    ? [zeroPriceIssue(`${path}.upfrontPerUnit`)]
+    : []
 }
 
 /**
@@ -944,6 +968,9 @@ function toOptionTemplate(option: OptionDocument): DeploymentOptionTemplate {
               acquisition.prices.map((price) => ({
                 pricingCondition: price.pricingCondition,
                 ...toPrice(price),
+                ...optionalDecimal('commitmentMonths', price.commitmentMonths),
+                ...optionalDecimal('upfrontPerUnit', price.upfrontPerUnit),
+                ...optionalDecimal('billedHoursPerMonth', price.billedHoursPerMonth),
               })),
             ),
           })

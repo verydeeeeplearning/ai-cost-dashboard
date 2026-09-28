@@ -115,6 +115,9 @@ export interface RentalPriceTemplate {
   readonly pricingCondition: RentalPricingCondition
   readonly pricePerGpu?: Decimal
   readonly pricePerUnit?: Decimal
+  readonly commitmentMonths?: Decimal
+  readonly upfrontPerUnit?: Decimal
+  readonly billedHoursPerMonth?: Decimal
   readonly sourceRef?: string
   readonly note?: string
 }

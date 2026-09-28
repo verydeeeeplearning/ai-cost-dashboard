@@ -13,6 +13,7 @@ export const COST_AGGREGATE_REASON = Object.freeze({
 export const REASON_CODES = Object.freeze({
   missingPrice: 'MISSING_PRICE',
   missingThroughput: 'MISSING_THROUGHPUT',
+  missingCommitmentHistory: 'MISSING_COMMITMENT_HISTORY',
   zeroUsers: 'ZERO_USERS',
   zeroRequests: 'ZERO_REQUESTS',
   zeroAllocationWeight: 'ZERO_ALLOCATION_WEIGHT',

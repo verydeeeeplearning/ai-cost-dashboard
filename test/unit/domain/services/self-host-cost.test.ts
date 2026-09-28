@@ -1,11 +1,312 @@
 import { describe, expect, it } from 'vitest'
-import { createGpuOption } from '@/domain/entities/deployment-option'
+import fc from 'fast-check'
+import { createGpuOption, readinessOf, type GpuRental } from '@/domain/entities/deployment-option'
+import { InvalidInputError } from '@/domain/errors/domain-error'
 import { calculateSelfHostCost } from '@/domain/services/self-host-cost'
 import { calculatedCost, unknownCost } from '@/domain/value-objects/cost-value'
+import { createResponseTarget } from '@/domain/value-objects/response-target'
+import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
 import { capacityPeriod, gpuOptionProps } from '../../../support/builders'
 import { d, usd } from '../../../support/values'
 
 const ONE_BILLION = '1000000000'
+
+describe('실제 약정 조건의 GPU 현금 지출', () => {
+  it('기간별 수요와 약정의 현금 지출은 독립적인 월별 계산과 일치한다', () => {
+    fc.assert(
+      fc.property(
+        fc.integer({ min: 1, max: 5 }),
+        fc.array(
+          fc.record({
+            months: fc.integer({ min: 1, max: 8 }),
+            units: fc.integer({ min: 0, max: 4 }),
+          }),
+          { minLength: 1, maxLength: 6 },
+        ),
+        (term, samples) => {
+          let month = 0
+          let expiries: number[] = []
+          const expected = samples.map((sample) => {
+            let cash = 0
+            for (let i = 0; i < sample.months; i++, month++) {
+              expiries = expiries.filter((expiry) => expiry > month)
+              while (expiries.length < sample.units) {
+                expiries.push(month + term)
+                cash += 10
+              }
+              cash += expiries.length * 2
+            }
+            return calculatedCost(usd(String(cash)))
+          })
+          const actual = calculateSelfHostCost(
+            createGpuOption(
+              gpuOptionProps({
+                acquisition: {
+                  kind: 'rental',
+                  pricingCondition: 'reserved_1_year',
+                  billingUnit: 'gpu_month',
+                  pricePerUnit: d('2'),
+                  commitmentMonths: d(String(term)),
+                  upfrontPerUnit: d('10'),
+                },
+              }),
+            ),
+            samples.map((sample, i) =>
+              capacityPeriod(`P${i}`, String(sample.months), String(sample.units * 1000000000)),
+            ),
+          )
+          expect(actual.periods.map(({ total }) => total)).toEqual(expected)
+        },
+      ),
+      { seed: 20260929, numRuns: 100 },
+    )
+  })
+
+  const option = (overrides: Partial<GpuRental> = {}) =>
+    createGpuOption(
+      gpuOptionProps({
+        capacity: {
+          headroomFactor: d('1'),
+          gpusPerUnit: d('8'),
+          throughput: { tokensPerGpuPerMonth: d(ONE_BILLION), source: 'estimated' },
+        },
+        acquisition: {
+          kind: 'rental',
+          pricingCondition: 'reserved_3_year',
+          billingUnit: 'gpu_hour',
+          pricePerUnit: d('0.1'),
+          commitmentMonths: d('36'),
+          upfrontPerUnit: d('1200'),
+          billedHoursPerMonth: d('720'),
+          sourceRef: 'gpu-reservation-price',
+          ...overrides,
+        },
+      }),
+    )
+
+  it('8-GPU 구성 1개의 선납액을 최초 약정에 1번 계상하고, 실제 시간 비용을 별도로 합산한다', () => {
+    const periods = [
+      capacityPeriod('Y1', '12', '8000000000'),
+      capacityPeriod('Y2', '12', '8000000000'),
+      capacityPeriod('Y3', '12', '8000000000'),
+    ]
+    const result = calculateSelfHostCost(option(), periods)
+    expect(result.periods.map(({ total }) => total)).toEqual([
+      calculatedCost(usd('2064')),
+      calculatedCost(usd('864')),
+      calculatedCost(usd('864')),
+    ])
+    const evidence = result.periods[0]!.components.compute!.evidence
+    expect(evidence.formulaId).toBe('self_host.gpu_rent_commitment')
+    expect(evidence.inputs).toContainEqual({
+      name: 'upfrontPerUnit',
+      value: '1200',
+      unit: 'USD/unit',
+      sourceRef: 'gpu-reservation-price',
+    })
+    expect(evidence.inputs).toContainEqual({ name: 'newRentalUnits', value: '1', unit: 'units' })
+    expect(evidence.inputs).toContainEqual({
+      name: 'billedUnitHours',
+      value: '8640',
+      unit: 'unit-hours',
+    })
+    expect(evidence.inputs).toContainEqual({
+      name: 'commitmentMonths',
+      value: '36',
+      unit: 'months',
+      sourceRef: 'gpu-reservation-price',
+    })
+    expect(evidence.assumptions.some(({ code }) => code === 'HOURS_PER_MONTH')).toBe(false)
+  })
+
+  it('실제 약정이 6개월이면 24개월의 갱신 4회를 계상하고, 종료 경계에서 5번째 선납액을 추가하지 않는다', () => {
+    const custom = option({
+      billingUnit: 'gpu_month',
+      pricePerUnit: d('10'),
+      commitmentMonths: d('6'),
+      upfrontPerUnit: d('120'),
+    })
+    const combined = calculateSelfHostCost(custom, [capacityPeriod('all', '24', '8000000000')])
+    const separated = calculateSelfHostCost(
+      custom,
+      Array.from({ length: 4 }, (_, i) => capacityPeriod(`P${i}`, '6', '8000000000')),
+    )
+    expect(combined.periods[0]!.total).toEqual(calculatedCost(usd('720')))
+    expect(separated.periods.map(({ total }) => total)).toEqual(
+      Array.from({ length: 4 }, () => calculatedCost(usd('180'))),
+    )
+    expect(readinessOf(custom).commitmentMonths).toMatchObject({ status: 'known', value: d('6') })
+    const renewed = calculateSelfHostCost(custom, [
+      capacityPeriod('first', '24', '8000000000'),
+      capacityPeriod('next', '1', '8000000000'),
+    ])
+    expect(renewed.periods[1]!.total).toEqual(calculatedCost(usd('130')))
+  })
+
+  it('약정 중 수요가 감소해도 과금 구성을 유지하고, 약정 종료 뒤 필요한 구성만 갱신한다', () => {
+    const result = calculateSelfHostCost(
+      option({ billingUnit: 'gpu_month', pricePerUnit: d('10') }),
+      [
+        capacityPeriod('Y1', '12', '8000000000'),
+        capacityPeriod('Y2', '12', '16000000000'),
+        capacityPeriod('Y3', '12', '8000000000'),
+        capacityPeriod('Y4', '12', '8000000000'),
+        capacityPeriod('Y5', '12', '8000000000'),
+      ],
+    )
+    expect(result.periods.map(({ total }) => total)).toEqual(
+      ['1320', '1440', '240', '120', '1320'].map((amount) => calculatedCost(usd(amount))),
+    )
+    expect(result.periods.map(({ activeGpus }) => activeGpus?.toString())).toEqual([
+      '8',
+      '16',
+      '16',
+      '8',
+      '8',
+    ])
+  })
+
+  it('수요가 0이어도 약정이 남은 구성의 시간 비용을 계상하며, 선납액을 반환하지 않는다', () => {
+    const result = calculateSelfHostCost(option(), [
+      capacityPeriod('used', '12', '8000000000'),
+      capacityPeriod('idle', '12', '0'),
+    ])
+    expect(result.periods[1]!.total).toEqual(calculatedCost(usd('864')))
+    expect(result.periods[1]!.activeGpus?.toString()).toBe('8')
+  })
+
+  it('선납액이 확인되지 않으면 0으로 가정하지 않고, 확인한 시간 비용만 부분합으로 보존한다', () => {
+    const result = calculateSelfHostCost(option({ upfrontPerUnit: undefined }), [
+      capacityPeriod('Y1', '12', '8000000000'),
+    ])
+    expect(result.periods[0]!.total).toEqual(
+      unknownCost('MISSING_PRICE', ['upfrontPerUnit'], usd('864')),
+    )
+  })
+
+  it('과금 시간이 없으면 730시간을 가정하지 않고, 확인한 선납액만 부분합으로 보존한다', () => {
+    const result = calculateSelfHostCost(option({ billedHoursPerMonth: undefined }), [
+      capacityPeriod('Y1', '12', '8000000000'),
+    ])
+    expect(result.periods[0]!.total).toEqual(
+      unknownCost('MISSING_PRICE', ['billedHoursPerMonth'], usd('1200')),
+    )
+  })
+
+  it('반복 시간 단가가 확인된 0이면 시간 가정 없이 전액 선납 비용을 계산한다', () => {
+    const result = calculateSelfHostCost(
+      option({ pricePerUnit: d('0'), billedHoursPerMonth: undefined }),
+      [capacityPeriod('Y1', '12', '8000000000')],
+    )
+    expect(result.periods[0]!.total).toEqual(calculatedCost(usd('1200')))
+  })
+
+  it('약정 없는 시간 임대도 명시한 과금 시간을 사용하고, 730시간으로 덮어쓰지 않는다', () => {
+    const result = calculateSelfHostCost(
+      option({
+        pricingCondition: 'on_demand',
+        commitmentMonths: undefined,
+        upfrontPerUnit: undefined,
+        billedHoursPerMonth: d('720'),
+      }),
+      [capacityPeriod('Y1', '12', '8000000000')],
+    )
+    expect(result.periods[0]!.total).toEqual(calculatedCost(usd('864')))
+    const evidence = result.periods[0]!.components.compute!.evidence
+    expect(evidence.inputs).toContainEqual({
+      name: 'billedHoursPerMonth',
+      value: '720',
+      unit: 'hours/month',
+      sourceRef: 'gpu-reservation-price',
+    })
+    expect(evidence.assumptions.some(({ code }) => code === 'HOURS_PER_MONTH')).toBe(false)
+  })
+
+  it('한 기간 안의 약정 종료는 정확한 GPU·개월로 반복 비용을 계산한다', () => {
+    const custom = option({
+      billingUnit: 'gpu_month',
+      pricePerUnit: d('0'),
+      commitmentMonths: d('6'),
+      upfrontPerUnit: d('600'),
+    })
+    const withMaintenance = createGpuOption({
+      ...custom,
+      capacity: { ...custom.capacity, gpusPerUnit: d('1') },
+      recurringCosts: [{ component: 'maintenance', basis: 'per_gpu_month', amount: d('1') }],
+    })
+    const result = calculateSelfHostCost(withMaintenance, [
+      capacityPeriod('used', '3', ONE_BILLION),
+      capacityPeriod('idle', '9', '0'),
+    ])
+    expect(result.periods[1]!.components.maintenance!.cost).toEqual(calculatedCost(usd('3')))
+    expect(result.periods[1]!.total).toEqual(calculatedCost(usd('3')))
+  })
+
+  it('아주 짧은 양의 사용 기간도 약정 1회이며, 매우 긴 기간의 갱신은 반복 실행 없이 계산한다', () => {
+    const custom = option({ pricePerUnit: d('0'), commitmentMonths: d('36') })
+    expect(
+      calculateSelfHostCost(custom, [capacityPeriod('tiny', '0.000000000001', '8000000000')])
+        .periods[0]!.total,
+    ).toEqual(calculatedCost(usd('1200')))
+    const long = option({
+      billingUnit: 'gpu_month',
+      pricePerUnit: d('0'),
+      commitmentMonths: d('1'),
+    })
+    expect(
+      calculateSelfHostCost(long, [capacityPeriod('long', '1000000000', '8000000000')]).periods[0]!
+        .total,
+    ).toEqual(calculatedCost(usd('1200000000000')))
+  })
+
+  it('앞 기간의 구성 수가 미확인이면 뒤 기간의 선납 이력을 임의 초기화하지 않는다', () => {
+    const first = capacityPeriod('unknown', '12', '8000000000')
+    const base = option()
+    const withCurve = createGpuOption({
+      ...base,
+      capacity: {
+        ...base.capacity,
+        throughput: {
+          ...base.capacity.throughput!,
+          curve: createThroughputCurve([
+            { interactivity: d('1'), throughput: d(ONE_BILLION) },
+            { interactivity: d('10'), throughput: d('500000000') },
+          ]),
+        },
+      },
+    })
+    const result = calculateSelfHostCost(withCurve, [
+      {
+        ...first,
+        loads: [
+          {
+            ...first.loads[0]!,
+            responseTarget: createResponseTarget({
+              outputTokens: d('500'),
+              completionSeconds: d('10'),
+            }),
+          },
+        ],
+      },
+      capacityPeriod('known', '12', '8000000000'),
+    ])
+    expect(result.periods[0]!.total.status).toBe('unknown')
+    expect(result.periods[1]!.total.status).toBe('unknown')
+    if (result.periods[1]!.total.status === 'unknown')
+      expect(result.periods[1]!.total.missingFields).toContain('rentalCommitmentHistory')
+  })
+
+  it.each([
+    { commitmentMonths: d('0') },
+    { commitmentMonths: d('0.5') },
+    { commitmentMonths: undefined },
+    { upfrontPerUnit: d('-1') },
+    { billedHoursPerMonth: d('-1') },
+    { billedHoursPerMonth: d('745') },
+  ])('유효하지 않은 약정·선납·과금 시간 %j 값을 거부한다', (overrides) => {
+    expect(() => option(overrides)).toThrow(InvalidInputError)
+  })
+})
 
 describe('calculateSelfHostCost', () => {
   describe('GPU 임대', () => {

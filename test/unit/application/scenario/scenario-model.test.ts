@@ -37,6 +37,34 @@ const optionOf = (
   )
 
 describe('buildScenarioModel', () => {
+  it('실제 약정 기간·선납액·과금 시간을 GPU 대안에 고정한다', () => {
+    const base = syntheticRelease()
+    const release = syntheticRelease({
+      options: base.options.map((option) =>
+        option.kind === 'gpu' && option.acquisition.kind === 'rental'
+          ? {
+              ...option,
+              acquisition: {
+                ...option.acquisition,
+                prices: option.acquisition.prices.map((price) => ({
+                  ...price,
+                  commitmentMonths: d('6'),
+                  upfrontPerUnit: d('120'),
+                  billedHoursPerMonth: d('720'),
+                })),
+              },
+            }
+          : option,
+      ),
+    })
+    const gpu = optionOf(buildScenarioModel(syntheticScenario(), release), 'gpu-rental')
+    expect(gpu.kind === 'gpu' && gpu.acquisition).toMatchObject({
+      commitmentMonths: d('6'),
+      upfrontPerUnit: d('120'),
+      billedHoursPerMonth: d('720'),
+    })
+  })
+
   it('배치 항목별 단가와 캐시 조합을 계산용 대안으로 보존한다', () => {
     const original = syntheticRelease()
     const batch = {

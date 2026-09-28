@@ -215,6 +215,12 @@ export interface GpuRental extends GpuPrice {
   readonly kind: 'rental'
   readonly pricingCondition: RentalPricingCondition
   readonly billingUnit: GpuBillingUnit
+  /** 공급업체 가격에서 확인한 실제 약정 개월이다. 없으면 기존 임대 계산을 유지한다. */
+  readonly commitmentMonths?: Decimal
+  /** 구성 단위 1개의 약정 전체 선납액이다. 미확인은 0으로 처리하지 않는다. */
+  readonly upfrontPerUnit?: Decimal
+  /** 고정 월 시간 또는 실제 달력에서 정한 과금 시간이다. 가동률을 곱하지 않는다. */
+  readonly billedHoursPerMonth?: Decimal
 }
 
 export interface GpuPurchase extends GpuPrice {
@@ -424,8 +430,8 @@ function pricedCommitmentOf(option: DeploymentOption): ReadinessValue | undefine
     return priced(Decimal.fromInteger(SEAT_COMMITMENT_MONTHS[billing]), sourceRef)
   }
   if (option.kind === 'gpu' && option.acquisition.kind === 'rental') {
-    const { pricingCondition, sourceRef } = option.acquisition
-    return priced(commitmentMonthsOf(pricingCondition), sourceRef)
+    const { pricingCondition, sourceRef, commitmentMonths } = option.acquisition
+    return priced(commitmentMonths ?? commitmentMonthsOf(pricingCondition), sourceRef)
   }
   return undefined
 }
@@ -503,7 +509,28 @@ function validateAcquisition(acquisition: GpuRental | GpuPurchase): void {
   if (acquisition.kind === 'rental') {
     requireOneOf(acquisition.pricingCondition, RENTAL_PRICING_CONDITIONS, 'pricingCondition')
     requireOneOf(acquisition.billingUnit, GPU_BILLING_UNITS, 'billingUnit')
+    validateRentalTerms(acquisition)
   }
+}
+
+/** 릴리스 입력과 계산용 대안이 같은 약정·선납·과금 시간 규칙을 사용한다. */
+export function validateRentalTerms(
+  terms: Pick<GpuRental, 'commitmentMonths' | 'upfrontPerUnit' | 'billedHoursPerMonth'>,
+): void {
+  if (terms.commitmentMonths !== undefined)
+    requirePositiveInteger(terms.commitmentMonths, 'commitmentMonths')
+  if (terms.upfrontPerUnit !== undefined) {
+    requireNonNegative(terms.upfrontPerUnit, 'upfrontPerUnit')
+    if (terms.commitmentMonths === undefined)
+      throw new InvalidInputError('commitmentMonths', '선납액은 실제 약정 기간이 필요하다.')
+  }
+  if (terms.billedHoursPerMonth !== undefined)
+    requireBetween(
+      terms.billedHoursPerMonth,
+      Decimal.ZERO,
+      Decimal.fromInteger(744),
+      'billedHoursPerMonth',
+    )
 }
 
 type FrozenBase = Pick<

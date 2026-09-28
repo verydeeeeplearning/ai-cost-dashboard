@@ -14,7 +14,12 @@ import { ASSUMPTION_CODES, FORMULA_IDS } from './formula-ids'
 
 /** GPU 수 기준 반복 비용에 적용하는 GPU 수다. GPU 수를 확정하지 못하면 미산정 사유를 전달한다. */
 export type ActiveGpus =
-  | { readonly status: 'calculated'; readonly count: Decimal }
+  | {
+      readonly status: 'calculated'
+      readonly count: Decimal
+      /** 약정이 기간 안에 종료되면 정확한 GPU·개월로 산정하고, 평균 GPU 수로 다시 곱하지 않는다. */
+      readonly gpuMonths?: Decimal
+    }
   | {
       readonly status: 'unknown'
       readonly reasonCode: string
@@ -65,6 +70,9 @@ export function calculateRecurringCost(
             activeGpus?.status === 'calculated' ? activeGpus.count : null,
             'GPUs',
           ),
+          ...(activeGpus?.status === 'calculated' && activeGpus.gpuMonths !== undefined
+            ? [evidenceInput('activeGpuMonths', activeGpus.gpuMonths, 'GPU-months')]
+            : []),
         ]
       : []),
   ]
@@ -102,7 +110,14 @@ function periodCost(
         )
       }
       return activeGpus.status === 'calculated'
-        ? calculatedCost(Money.of(item.amount.times(activeGpus.count).times(months), currency))
+        ? calculatedCost(
+            Money.of(
+              activeGpus.gpuMonths === undefined
+                ? item.amount.times(activeGpus.count).times(months)
+                : item.amount.times(activeGpus.gpuMonths),
+              currency,
+            ),
+          )
         : unknownCost(activeGpus.reasonCode, activeGpus.missingFields)
   }
 }
