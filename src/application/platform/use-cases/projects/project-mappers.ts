@@ -25,7 +25,12 @@ export async function projectUserRef(
   tx: ProjectTransactionalPorts,
   id: string,
 ): Promise<ProjectUserRef> {
-  return { id, displayName: (await tx.users.findById(id))?.displayName ?? null }
+  const user = await tx.users.findById(id)
+  return {
+    id,
+    displayName: user?.displayName ?? null,
+    isDeleted: user === null || user.deletedAt !== null,
+  }
 }
 
 export function runSummary(run: StoredRun): RunSummaryDto {

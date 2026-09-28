@@ -33,7 +33,7 @@ const me: MeDto = {
 const event: AuditEventView = {
   id: '1',
   action: 'membership.roles_changed',
-  actor: { kind: 'user', user: { id: 'deleted', displayName: null } },
+  actor: { kind: 'user', user: { id: 'deleted', displayName: null, isDeleted: true } },
   target: { type: 'membership', id: 'organization-one:member', label: '편집자' },
   beforeRevisionId: null,
   afterRevisionId: null,

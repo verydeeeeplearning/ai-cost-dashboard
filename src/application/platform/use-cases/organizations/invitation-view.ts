@@ -22,7 +22,11 @@ export async function invitationView(
       invitation.status === 'pending' && invitation.expiresAt <= now
         ? 'expired'
         : invitation.status,
-    invitedBy: { id: inviter.id, displayName: inviter.displayName },
+    invitedBy: {
+      id: inviter.id,
+      displayName: inviter.displayName,
+      isDeleted: inviter.deletedAt !== null,
+    },
     createdAt: invitation.createdAt.toISOString(),
     expiresAt: invitation.expiresAt.toISOString(),
   }

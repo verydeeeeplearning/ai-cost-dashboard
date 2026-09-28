@@ -64,7 +64,8 @@ test('다른 이메일로 로그인한 사용자에게 초대가 보이지 않�
   await signOut(page)
   await signIn(page, process.env.PLATFORM_TEST_VIEWER_EMAIL!)
   await page.goto('/account')
-  await expect(page.getByText('받은 초대가 없다.')).toBeVisible()
+  await expect(page.getByRole('table', { name: '소속 조직' })).toBeVisible()
+  await expect(page.locator(`tr[data-invitation-id="${invitationId}"]`)).toHaveCount(0)
   const response = await platformRequest(
     page,
     'POST',

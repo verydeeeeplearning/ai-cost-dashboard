@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import type { OrganizationSummary } from '@/application/platform/dtos/me'
 import type { MemberDto } from '@/application/platform/use-cases/organizations/list-members'
 import { OrganizationSettings } from '@/presentation/components/platform/organization-settings'
+import { platformProjectViews } from '../../../support/platform-project-views'
 
 const organization: OrganizationSummary = {
   id: 'organization-one',
@@ -44,17 +45,42 @@ function props() {
 }
 
 describe('OrganizationSettings', () => {
-  it('화살표 키로 구현된 세 탭을 이동하고, 이후 단계의 탭은 표시하지 않는다', () => {
+  it('화살표 키로 탭 4개를 이동하고, 공개 링크 탭은 아직 표시하지 않는다', () => {
     render(<OrganizationSettings {...props()} />)
     const tabs = screen.getByRole('tablist', { name: '조직 설정' })
-    expect(within(tabs).getAllByRole('tab')).toHaveLength(3)
-    expect(within(tabs).queryByRole('tab', { name: '계산 실패' })).not.toBeInTheDocument()
+    expect(within(tabs).getAllByRole('tab')).toHaveLength(4)
+    expect(within(tabs).getByRole('tab', { name: '계산 실패' })).toBeInTheDocument()
     expect(within(tabs).queryByRole('tab', { name: '공개 링크' })).not.toBeInTheDocument()
     fireEvent.keyDown(within(tabs).getByRole('tab', { name: '구성원' }), { key: 'ArrowRight' })
     expect(within(tabs).getByRole('tab', { name: '초대' })).toHaveAttribute('aria-selected', 'true')
     expect(screen.getByRole('tabpanel', { name: '초대' })).toBeVisible()
     fireEvent.keyDown(within(tabs).getByRole('tab', { name: '초대' }), { key: 'ArrowRight' })
+    expect(within(tabs).getByRole('tab', { name: '계산 실패' })).toHaveFocus()
+    fireEvent.keyDown(within(tabs).getByRole('tab', { name: '계산 실패' }), { key: 'ArrowRight' })
     expect(within(tabs).getByRole('tab', { name: '조직 정보' })).toHaveFocus()
+  })
+
+  it('계산 실패 탭은 코드의 한국어 설명과 개정 이력 링크를 표시한다', async () => {
+    const f = await platformProjectViews()
+    render(
+      <OrganizationSettings
+        {...props()}
+        calculationFailures={[
+          {
+            run: { ...f.run, status: 'failed', failureCode: 'PREPARE_ERROR' },
+            project: f.project,
+            scenario: f.scenario,
+            revision: f.revision,
+          },
+        ]}
+      />,
+    )
+    fireEvent.click(screen.getByRole('tab', { name: '계산 실패' }))
+    expect(screen.getByText('계산 입력과 기준정보를 준비하지 못했다.')).toBeVisible()
+    expect(screen.getByRole('link', { name: '시나리오 열기' })).toHaveAttribute(
+      'href',
+      `/projects/${f.project.id}/scenarios/${f.scenario.id}?revision=${f.revision.id}`,
+    )
   })
 
   it('역할 변경 창에 권한 설명을 표시하고, 마지막 관리자 역할 제거를 막는다', () => {

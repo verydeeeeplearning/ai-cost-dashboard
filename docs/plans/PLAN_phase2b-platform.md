@@ -1302,7 +1302,7 @@ type ErrorResponse = {
 }
 
 type Page<T> = { items: T[]; nextCursor: string | null }
-type UserRef = { id: string; displayName: string | null }
+type UserRef = { id: string; displayName: string | null; isDeleted?: boolean } // 빈 이름과 계정 삭제를 구분한다
 type ChangedField = { path: string; before: string | null; after: string | null } // 값은 JSON 문자열
 
 type ResultCost = ResultCostDto // 2A 결과 문서의 금액 형식(status, amount, currency, original, reasonCode, missingFields, knownPartial)
@@ -3236,7 +3236,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 5-7 플랫폼 화면(프로젝트, 프로젝트 상세, 시나리오와 개정 이력, 저장한 보고서)
 
 **RED**
-- [ ] Test 5.28: `test/unit/presentation/platform/project-list.test.tsx`, `project-detail.test.tsx`, `scenario-page.test.tsx`, `stored-report.test.tsx`
+- [x] Test 5.28: `test/unit/presentation/platform/project-list.test.tsx`, `project-detail.test.tsx`, `scenario-page.test.tsx`, `stored-report.test.tsx`
   - 로딩, 빈 상태, 오류, 보관, 권한 없음 상태의 문구
   - 승인 예산이 없는 셀에 0을 표시하지 않는다
   - 결과 상태를 문구와 기호로 함께 표시한다
@@ -3245,18 +3245,18 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
   - 저장한 보고서는 결과 문서의 금액을 표시하고, 근거 버튼을 표시하지 않는다
   - 조직 설정의 '계산 실패' 탭은 실패 코드마다 한국어 설명을 표시하고, '시나리오 열기'로 시나리오와 개정 이력 화면으로 이동한다
   - 감사 기록 화면은 개정본 저장 기록을 '개정본 저장', 계산 실행 기록을 '계산 실행'으로 표시한다
-- [ ] Test 5.29: 플랫폼 E2E `test/e2e/platform/projects.spec.ts`
+- [x] Test 5.29: 플랫폼 E2E `test/e2e/platform/projects.spec.ts`
   - '편집자가 새 프로젝트를 만들고, 새 시나리오를 기본 시나리오로 만든 뒤, 개정 이력과 저장한 보고서를 연다'
   - '조회자는 새 프로젝트 버튼 대신 권한 안내를 본다'
   - '편집자가 시나리오를 복제하면, 원본의 개정 이력은 바뀌지 않고, 복제 시나리오의 1번 개정본이 생긴다'(FL6 1~2단계)
   - '프로젝트 이름, 시나리오 이름, 메모에 `<script>` 문자열을 저장해도 화면에 문자열로 표시되고, 실행되지 않는다'(보안 S4)
 
 **GREEN**
-- [ ] Task 5.30: `src/app/projects/page.tsx`, `src/app/projects/[projectId]/page.tsx`, `src/app/projects/[projectId]/scenarios/[scenarioId]/page.tsx`, `src/app/calculations/[runId]/report/page.tsx`, Presentation 구성 요소와 보기 모델(`storedReportView`)
-- [ ] Task 5.31: 이동 막대의 '저장과 승인' 묶음, 조직 설정의 '계산 실패' 탭(E5)
+- [x] Task 5.30: `src/app/projects/page.tsx`, `src/app/projects/[projectId]/page.tsx`, `src/app/projects/[projectId]/scenarios/[scenarioId]/page.tsx`, `src/app/calculations/[runId]/report/page.tsx`, Presentation 구성 요소와 보기 모델(`storedReportView`)
+- [x] Task 5.31: 이동 막대의 '저장과 승인' 묶음, 조직 설정의 '계산 실패' 탭(E5)
 
 **REFACTOR**
-- [ ] Task 5.32: 2A 보고서 구성 요소와 저장한 보고서가 공유하는 부분을 구성 요소로 분리한다
+- [x] Task 5.32: 2A 보고서 구성 요소와 저장한 보고서가 공유하는 부분을 구성 요소로 분리한다
 
 #### 5-8 문맥 막대와 저장 흐름
 
@@ -3686,7 +3686,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 | 2 | In Progress | 80% | 2026-09-28 | | |
 | 3 | In Progress | 86% | 2026-09-28 | | |
 | 4 | In Progress | 0% | 2026-09-28 | | |
-| 5 | In Progress | 53% | 2026-09-28 | | 5-6까지 로컬 구현과 품질 검사 완료, 운영 반영 대기 |
+| 5 | In Progress | 63% | 2026-09-28 | | 5-7까지 로컬 구현과 품질 검사 완료, 운영 반영 대기 |
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
@@ -3876,3 +3876,11 @@ Overall: 33%(2026-09-28, 단계 1의 하위 단계 8개, 단계 2의 하위 단�
 - GREEN과 REFACTOR 기록(5-6): D1~D17와 E1~E5를 서버 구성에 연결하고, 요청 스키마를 인프라의 project-schemas.ts에 모았다. 본문의 input은 unknown으로 받아 파서 포트로 검증하고, 업무 변경과 멱등 성공 기록은 전달받은 트랜잭션을 공유한다. HTTP 테스트 14개는 22개 API의 성공 구조, 멱등 재전송, 조직 범위와 권한, 최신 개정 충돌 정보, 한도 상세, 실패 재시도, JSON·CSV 원문과 파일 머리글을 확인했다.
 - 처리 머리글과 파일 응답(5-6): 공통 응답은 파일 문자열을 JSON으로 다시 직렬화하지 않고, 다운로드 형식·no-store·요청 ID를 유지한다. 변경 요청의 첫 응답은 유스케이스가 반환한 Server-Timing: calc;dur= 머리글을 전달하며, 계산 시간은 실행 기록의 duration_ms와 같다. 멱등 재전송은 저장한 상태와 본문을 반환하고, 계산을 다시 실행하지 않는다. Task 5.15도 이 단계에서 완료 표시했다.
 - 품질 명령(5-6 로컬 작업, 2026-09-28): 공통 명령 9개와 test:e2e:platform, check:static이 통과했다. 단위·통합 테스트는 230개 파일의 2,663개이고, 공개 E2E 186개와 실제 Clerk 세션 플랫폼 E2E 10개가 통과했다. 전체 문장 커버리지는 96.05%, 분기 커버리지는 89.62%이며, 계층별 기준을 충족했다. 공개 조회 화면 6개는 정적 경로다.
+
+- RED 기록(5-7): 프로젝트 목록·상세, 개정 이력, 저장 보고서의 단위 테스트 파일 4개는 구성 요소 누락으로 실패했다. 새 이동 묶음과 계산 실패 탭의 테스트 3개도 실패했고, 탭과 내용 영역의 연결 검사 1개를 추가해 실패를 확인했다. 플랫폼 E2E의 첫 RED 실행은 없는 구성 요소를 가져오는 타입 검사에서 중단됐으며, 화면 구현 뒤 실제 Clerk 세션으로 실행했다.
+- GREEN과 REFACTOR 기록(5-7): 보호 화면 4개를 Clerk 세션과 D·E API에 연결했다. 프로젝트는 승인 예산 없음·보관·권한·빈 목록을 구분하고, 개정 이력은 위아래 화살표와 Enter로 선택해 revision 주소 인자를 갱신한다. 조직 설정의 계산 실패 탭은 한국어 사유와 선택 개정의 링크를 표시하며, 감사 기록은 계산 실행 완료·실패를 구분한다. 공통 표의 caption·scope·키보드 스크롤과 탭의 내용 영역 연결을 보완했다.
+- 저장 보고서(5-7): storedReportView는 결과 문서만 사용해 표시 데이터를 만들고, 2A의 ReportSection·Decision·ItemList와 결론 문구 규칙을 재사용한다. 저장한 금액과 9개 절을 표시하며, 근거 버튼은 표시하지 않는다. JSON·CSV 다운로드는 보호 API로 연결하고, 보고서 작업과 대시보드의 개정 주소를 제공한다. 승인 동작은 계획대로 단계 6에서 연결한다.
+- 사용자 이름 보완(5-7): 캡처에서 표시 이름이 없는 활성 계정이 삭제된 사용자로 표시되는 것을 확인했다. 실패 테스트 2개를 추가하고, 사용자 참조 DTO에 선택 속성 isDeleted를 추가해 DB의 삭제 시각으로 판단하도록 수정했다. 계정·초대·구성원·감사·프로젝트·개정의 이름 표시는 공통 함수로 처리하며, 활성 계정의 빈 이름은 이름 없음이다. 따라서 표시 이름의 null만으로 계정 삭제를 판단하지 않는다.
+- E2E 보완(5-7): 병렬 시험에서 조회자에게 다른 조직의 정상 초대가 생겨, 초대 목록 전체가 빈 상태라는 검사가 실패했다. 거부 대상 초대 ID가 보이지 않는지 확인하고, 페이지 이동 뒤 조직 표와 세션이 준비된 다음 API를 호출하도록 수정했다. 403의 이메일 확인 검사는 유지한다.
+- 캡처 검토(5-7): 새 화면 4개를 2560×1440, 1920×1080, 1536×864, 1440×900, 390×844로 캡처해 20개 이미지를 검토했다(captures/phase2b-5-7). 모든 해상도에서 문서 가로 넘침은 0px이며, 넓은 화면의 3개 요약 카드·7:5 개정 이력·보고서 작업 영역과 좁은 화면의 세로 배치를 확인했다. Task 5.44의 문맥 막대 3개 상태 검토는 5-8 뒤에 수행하므로, 아직 완료 표시하지 않았다.
+- 품질 명령(5-7 로컬 작업, 2026-09-28): 공통 명령 9개와 `test:e2e:platform`, `check:static`이 통과했다. 단위·통합 테스트는 236개 파일의 2,674개이고, 공개 E2E 186개와 실제 Clerk 세션 플랫폼 E2E 15개가 통과했다. 전체 문장 커버리지는 95.04%, 분기 커버리지는 88.02%이며, 도메인·애플리케이션 등의 계층별 기준을 충족했다. 조회 화면 6개는 정적 경로이고, 프로젝트 상세·개정 이력·저장 보고서의 틀은 요청 때 렌더링한다.

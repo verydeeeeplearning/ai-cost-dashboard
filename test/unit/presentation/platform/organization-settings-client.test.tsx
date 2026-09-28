@@ -47,12 +47,17 @@ describe('OrganizationSettingsClient', () => {
         return { items: [member], nextCursor: null }
       if (path.startsWith('/api/organizations/organization-one/invitations?'))
         return { items: [], nextCursor: null }
+      if (path.startsWith('/api/organizations/organization-one/calculation-failures?'))
+        return { items: [], nextCursor: null }
       if (path === '/api/organizations/organization-one/invitations' && options?.method === 'POST')
         return { id: 'invitation-one' }
       throw new Error(`예상하지 못한 경로: ${path}`)
     })
     render(<OrganizationSettingsClient />)
     expect(await screen.findByRole('table', { name: '구성원' })).toBeInTheDocument()
+    expect(mocks.request).toHaveBeenCalledWith(
+      '/api/organizations/organization-one/calculation-failures?limit=100',
+    )
     fireEvent.click(screen.getByRole('tab', { name: '초대' }))
     const panel = screen.getByRole('tabpanel', { name: '초대' })
     fireEvent.change(within(panel).getByRole('textbox', { name: '이메일' }), {

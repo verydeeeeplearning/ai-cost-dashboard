@@ -12,6 +12,7 @@ export interface MemberDto {
     readonly id: string
     readonly displayName: string | null
     readonly email: string | null
+    readonly isDeleted?: boolean
   }
   readonly roles: readonly OrganizationRole[]
   readonly joinedAt: string
@@ -37,7 +38,12 @@ export class ListMembers {
           const user = await tx.users.findById(member.userId)
           if (user === null) throw new PlatformError('INTEGRITY_VIOLATION')
           return {
-            user: { id: user.id, displayName: user.displayName, email: user.email },
+            user: {
+              id: user.id,
+              displayName: user.displayName,
+              email: user.email,
+              isDeleted: user.deletedAt !== null,
+            },
             roles: member.roles,
             joinedAt: member.joinedAt.toISOString(),
             isSelf: context.actor.kind === 'user' && context.actor.userId === member.userId,

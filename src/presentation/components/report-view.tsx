@@ -180,7 +180,13 @@ export function ReportView({ report, onShowEvidence }: ReportViewProps) {
 }
 
 /** 보고서의 절이다. 절 제목의 ID는 목차 링크의 대상이다. */
-function ReportSection({ id, children }: { readonly id: SectionId; readonly children: ReactNode }) {
+export function ReportSection({
+  id,
+  children,
+}: {
+  readonly id: SectionId
+  readonly children: ReactNode
+}) {
   const label = REPORT_SECTIONS.find((section) => section.id === id)?.label ?? id
   return (
     <section aria-labelledby={id} className={styles.section}>
@@ -192,7 +198,7 @@ function ReportSection({ id, children }: { readonly id: SectionId; readonly chil
   )
 }
 
-function ItemList({
+export function ItemList({
   items,
   className,
   onShowEvidence,
@@ -234,7 +240,7 @@ function ItemList({
  * 결정 질문 하나의 결론이다. 결론 문장은 요약 화면과 같은 규칙 템플릿으로 만든다. 세 질문의 결론은 같은 선택 조합을
  * 사용하므로 업무별 선택은 질문마다 반복하지 않고 업무별 선택 표에만 표시한다.
  */
-function Decision({ statement }: { readonly statement: ReportStatement }) {
+export function Decision({ statement }: { readonly statement: ReportStatement }) {
   const headingId = useId()
   const { text } = statement
   const reasonsLabel =

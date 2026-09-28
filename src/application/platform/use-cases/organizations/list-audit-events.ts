@@ -45,13 +45,16 @@ export class ListAuditEvents {
           : await tx.activities.list(organizationId, query)
       return Promise.all(
         events.map(async (event): Promise<AuditEventView> => {
+          const user =
+            event.actor.kind === 'user' ? await tx.users.findById(event.actor.userId) : null
           const actor: AuditEventView['actor'] =
             event.actor.kind === 'user'
               ? {
                   kind: 'user',
                   user: {
                     id: event.actor.userId,
-                    displayName: (await tx.users.findById(event.actor.userId))?.displayName ?? null,
+                    displayName: user?.displayName ?? null,
+                    isDeleted: user === null || user.deletedAt !== null,
                   },
                 }
               : { kind: 'system', source: event.actor.source }

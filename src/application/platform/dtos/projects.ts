@@ -8,6 +8,7 @@ import type { ResultSummary } from '@/application/platform/calculation/result-su
 export interface ProjectUserRef {
   readonly id: string
   readonly displayName: string | null
+  readonly isDeleted?: boolean
 }
 
 export interface RunSummaryDto {

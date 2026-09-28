@@ -81,6 +81,18 @@ export function NavRail({ currentPath, hrefFor, management }: NavRailProps) {
           </li>
         ))}
       </ul>
+      {management?.isSignedIn ? (
+        <div role="group" aria-label="저장과 승인" className={styles.management}>
+          <span className={styles.groupTitle}>저장과 승인</span>
+          <ul className={styles.list}>
+            <li>
+              <ManagementLink path="/projects" currentPath={currentPath}>
+                프로젝트
+              </ManagementLink>
+            </li>
+          </ul>
+        </div>
+      ) : null}
       {management !== undefined ? (
         <div role="group" aria-label={COPY.nav.management} className={styles.management}>
           <span className={styles.groupTitle}>{COPY.nav.management}</span>

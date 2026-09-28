@@ -7,6 +7,7 @@ import { COPY, ORGANIZATION_ROLE_LABELS } from '@/presentation/copy'
 import { platformScreenError } from '@/presentation/platform/platform-error'
 import { formatLocalDateTime } from '@/presentation/view-models/format'
 import { PlatformTable } from './platform-table'
+import { userDisplayName } from '@/presentation/view-models/user-label'
 import styles from './account-screen.module.css'
 
 export interface AccountScreenProps {
@@ -145,7 +146,7 @@ export function AccountScreen(props: AccountScreenProps) {
                     <tr key={invitation.id} data-invitation-id={invitation.id}>
                       <th scope="row">{invitation.organization.name}</th>
                       <td>{roleNames(invitation.roles)}</td>
-                      <td>{invitation.invitedBy.displayName ?? '삭제된 사용자'}</td>
+                      <td>{userDisplayName(invitation.invitedBy)}</td>
                       <td>{formatLocalDateTime(invitation.expiresAt)}</td>
                       <td>
                         <button

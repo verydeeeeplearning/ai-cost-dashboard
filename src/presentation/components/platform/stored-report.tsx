@@ -1,0 +1,280 @@
+'use client'
+import Link from 'next/link'
+import type { ResultCostDto } from '@/application/dtos/result-document'
+import type { StoredReportDto } from '@/application/platform/dtos/calculations'
+import {
+  storedReportView,
+  storedStatements,
+  storedCostOf,
+  storedCostText,
+} from '@/presentation/view-models/stored-report-view'
+import { formatLocalDateTime, formatTokens } from '@/presentation/view-models/format'
+import { CostValueCell } from '../cost-value-cell'
+import { Decision, ItemList, ReportSection } from '../report-view'
+import { PlatformTable } from './platform-table'
+import reportStyles from '../report-view.module.css'
+import styles from './platform-projects.module.css'
+
+export function StoredReport({
+  report,
+  onPrint = () => window.print(),
+}: {
+  readonly report: StoredReportDto
+  readonly onPrint?: () => void
+}) {
+  const document = report.resultDocument
+  const view = storedReportView(document)
+  const statements = storedStatements(document)
+  const tipping = document.tippingPoint
+  return (
+    <div className={styles.page}>
+      <header className={styles.header}>
+        <Link
+          href={`/projects/${report.project.id}/scenarios/${report.scenario.id}?revision=${report.revision.id}`}
+        >
+          {report.project.name} · {report.scenario.name} · 개정 {report.revision.number}
+        </Link>
+      </header>
+      <div className={styles.report}>
+        <article
+          className={reportStyles.sheet}
+          data-print-document="report"
+          aria-label="저장한 계산 보고서"
+        >
+          <header className={reportStyles.header}>
+            <h1 className={reportStyles.title}>저장한 계산 보고서</h1>
+            <p className={reportStyles.subtitle}>
+              {document.workloadSet.name} ·{' '}
+              {document.periods.map((period) => period.label).join('~')}
+            </p>
+            <p className={reportStyles.meta}>
+              계산 실행 {report.run.calculationKey} · 가격 기준 {document.record.priceAsOf} · 엔진{' '}
+              {report.run.engineVersion} · {formatLocalDateTime(report.run.createdAt)} · 결과 해시{' '}
+              {report.run.resultHash?.slice(0, 12) ?? '없음'}
+            </p>
+            <p className={reportStyles.note}>
+              저장한 결과로 만든 보고서다. 계산 근거는 대시보드에서 같은 개정본을 다시 계산해
+              확인한다.
+            </p>
+          </header>
+          <ReportSection id="report-decisions">
+            <div className={reportStyles.decisions}>
+              {statements.map((statement) => (
+                <Decision key={statement.questionType} statement={statement} />
+              ))}
+            </div>
+          </ReportSection>
+          <ReportSection id="report-kpis">
+            <ItemList items={view.kpis} className={reportStyles.kpis} onShowEvidence={undefined} />
+            {document.budget ? (
+              <p>입력 예산 대비 차이: {storedCostText(document.budget.variance)}</p>
+            ) : null}
+          </ReportSection>
+          <ReportSection id="report-periods">
+            <PlatformTable label="기간별 비용">
+              <thead>
+                <tr>
+                  <th scope="col">기간</th>
+                  <th scope="col">선택 조합</th>
+                  <th scope="col">누적 비용</th>
+                  <th scope="col">기준안</th>
+                </tr>
+              </thead>
+              <tbody>
+                {document.selected.periods.map((period) => (
+                  <tr key={period.periodId}>
+                    <th scope="row">
+                      {document.periods.find((item) => item.periodId === period.periodId)?.label ??
+                        period.periodId}
+                    </th>
+                    <td>
+                      <StoredCost cost={period.total} />
+                    </td>
+                    <td>
+                      <StoredCost cost={period.cumulative} />
+                    </td>
+                    <td>
+                      {document.baseline.periods.find((item) => item.periodId === period.periodId)
+                        ?.total ? (
+                        <StoredCost
+                          cost={
+                            document.baseline.periods.find(
+                              (item) => item.periodId === period.periodId,
+                            )!.total
+                          }
+                        />
+                      ) : (
+                        '없음'
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </PlatformTable>
+          </ReportSection>
+          <ReportSection id="report-workloads">
+            <PlatformTable label="업무별 선택">
+              <thead>
+                <tr>
+                  <th scope="col">업무</th>
+                  <th scope="col">선택 대안</th>
+                  <th scope="col">기준안 대안</th>
+                  <th scope="col">누적 비용</th>
+                </tr>
+              </thead>
+              <tbody>
+                {document.workloads.map((workload) => (
+                  <tr key={workload.workloadId}>
+                    <th scope="row">{workload.name}</th>
+                    <td>{workload.optionName}</td>
+                    <td>{workload.baselineOptionName}</td>
+                    <td>
+                      <StoredCost cost={workload.cumulative} />
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </PlatformTable>
+          </ReportSection>
+          <ReportSection id="report-conditions">
+            {tipping === null ? (
+              <p>저장한 전환 기준이 없다.</p>
+            ) : (
+              <>
+                <p>
+                  기준 처리량: GPU당 월 {formatTokens(tipping.throughput.tokensPerGpuPerMonth)} · 월
+                  수요 {formatTokens(tipping.monthlyTokens)}
+                </p>
+                {tipping.result.status === 'found' &&
+                tipping.result.tokensPerGpuPerMonth !== null ? (
+                  <p>
+                    자체 운영 전환 기준: GPU당 월{' '}
+                    {formatTokens(tipping.result.tokensPerGpuPerMonth)}
+                  </p>
+                ) : (
+                  <p>
+                    {tipping.result.status === 'unknown'
+                      ? '미산정 비용이 있어 전환 기준을 확인할 수 없다.'
+                      : '입력한 범위에서 전환 기준을 찾지 못했다.'}
+                  </p>
+                )}
+                <p>월 운영 비용: {storedCostText(tipping.operatingCostPerMonth)}</p>
+              </>
+            )}
+          </ReportSection>
+          <ReportSection id="report-assumptions">
+            {document.assumptions.length === 0 ? (
+              <p>저장한 가정이 없다.</p>
+            ) : (
+              <PlatformTable label="확인이 필요한 가정">
+                <thead>
+                  <tr>
+                    {[
+                      '가정',
+                      '낮은 값의 비용',
+                      '기준값의 비용',
+                      '높은 값의 비용',
+                      '변화 폭',
+                      '결론 변경',
+                    ].map((label) => (
+                      <th scope="col" key={label}>
+                        {label}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {document.assumptions.map((assumption) => (
+                    <tr key={assumption.assumptionId}>
+                      <th scope="row">
+                        {assumption.label}
+                        <p>{assumption.note}</p>
+                      </th>
+                      <td>
+                        <StoredCost cost={assumption.low.total} />
+                      </td>
+                      <td>
+                        <StoredCost cost={assumption.base.total} />
+                      </td>
+                      <td>
+                        <StoredCost cost={assumption.high.total} />
+                      </td>
+                      <td>
+                        <StoredCost cost={assumption.swing} />
+                      </td>
+                      <td>{assumption.changesDecision ? '있음' : '없음'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </PlatformTable>
+            )}
+          </ReportSection>
+          <ReportSection id="report-comparability">
+            <p>
+              {document.comparison.comparable
+                ? '✓ 비용 비교 조건이 같다.'
+                : '× 비용 비교 조건이 다르다.'}
+            </p>
+            {document.comparison.issues.length ? (
+              <ul>
+                {document.comparison.issues.map((issue, index) => (
+                  <li key={index}>
+                    {COMPARISON_ISSUES[issue.code] ?? '비교 조건을 확인해야 한다.'}
+                    {issue.optionId
+                      ? ` (${document.workloads.find((workload) => workload.optionId === issue.optionId)?.optionName ?? issue.optionId})`
+                      : ''}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </ReportSection>
+          <ReportSection id="report-basis">
+            <ItemList
+              items={view.basis}
+              className={reportStyles.basis}
+              onShowEvidence={undefined}
+            />
+          </ReportSection>
+          <ReportSection id="report-issues">
+            {document.knownIssues.length === 0 ? (
+              <p>저장한 확인 사항이 없다.</p>
+            ) : (
+              <ul>
+                {document.knownIssues.map((issue) => (
+                  <li key={issue.id}>
+                    <strong>{issue.title}</strong>
+                    <p>{issue.detail}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </ReportSection>
+        </article>
+        <aside className={`${styles.panel} ${styles.reportTools}`} aria-label="보고서 작업">
+          <h2>보고서 작업</h2>
+          <button type="button" onClick={onPrint}>
+            인쇄
+          </button>
+          <Link href={`/api/calculations/${report.run.id}/export?format=json`}>JSON 내려받기</Link>
+          <Link href={`/api/calculations/${report.run.id}/export?format=csv`}>CSV 내려받기</Link>
+          <Link href={`/?rev=${report.revision.id}`}>대시보드에서 열기</Link>
+          <p>
+            {report.project.name} · {report.scenario.name} · 개정 {report.revision.number}
+          </p>
+        </aside>
+      </div>
+    </div>
+  )
+}
+function StoredCost({ cost }: { readonly cost: ResultCostDto }) {
+  return cost.status === 'calculated' ? (
+    <span>{storedCostText(cost)}</span>
+  ) : (
+    <CostValueCell cost={storedCostOf(cost)} />
+  )
+}
+const COMPARISON_ISSUES: Readonly<Record<string, string>> = {
+  DEMAND_BASIS: '업무 수요 기준이 다르다.',
+  PRICING_CONDITION: '단가 조건이 다르다.',
+  COST_BOUNDARY: '비용 포함 범위가 다르다.',
+}

@@ -6,6 +6,7 @@ import type { MemberDto } from '@/application/platform/use-cases/organizations/l
 import { AUDIT_ACTION_LABELS } from '@/presentation/copy'
 import { formatLocalDateTime } from '@/presentation/view-models/format'
 import { PlatformTable } from './platform-table'
+import { userDisplayName } from '@/presentation/view-models/user-label'
 import styles from './audit-log.module.css'
 
 export interface AuditFilters {
@@ -92,7 +93,7 @@ export function AuditLog({
             <option value="">전체</option>
             {members.map((member) => (
               <option value={member.user.id} key={member.user.id}>
-                {member.user.displayName ?? '삭제된 사용자'}
+                {userDisplayName(member.user)}
               </option>
             ))}
           </select>
@@ -127,7 +128,7 @@ export function AuditLog({
                   <td>{formatLocalDateTime(item.occurredAt)}</td>
                   <td>
                     {item.actor.kind === 'user'
-                      ? (item.actor.user.displayName ?? '삭제된 사용자')
+                      ? userDisplayName(item.actor.user)
                       : `시스템(${item.actor.source})`}
                   </td>
                   <td>{AUDIT_ACTION_LABELS[item.action]}</td>

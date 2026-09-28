@@ -3,6 +3,22 @@ import { describe, expect, it, vi } from 'vitest'
 import { NavRail } from '@/presentation/components/nav-rail'
 
 describe('NavRail', () => {
+  it('로그인한 사용자에게 저장과 승인 묶음의 프로젝트 링크를 표시한다', () => {
+    render(
+      <NavRail
+        currentPath="/projects"
+        hrefFor={(path) => `${path}?s=abc`}
+        management={{
+          isSignedIn: true,
+          organizations: [],
+          currentOrganizationId: null,
+          onSelectOrganization: vi.fn(),
+        }}
+      />,
+    )
+    expect(screen.getByRole('group', { name: '저장과 승인' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '프로젝트' })).toHaveAttribute('href', '/projects')
+  })
   it('화면 이동 링크에 시나리오 상태를 붙이고 현재 화면을 aria-current로 표시한다', () => {
     // Act
     render(<NavRail currentPath="/mix" hrefFor={(path) => `${path}?s=abc`} />)

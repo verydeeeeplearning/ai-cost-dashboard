@@ -16,7 +16,11 @@ export interface AuditEventView {
   readonly actor:
     | {
         readonly kind: 'user'
-        readonly user: { readonly id: string; readonly displayName: string | null }
+        readonly user: {
+          readonly id: string
+          readonly displayName: string | null
+          readonly isDeleted?: boolean
+        }
       }
     | { readonly kind: 'system'; readonly source: string }
   readonly target: { readonly type: string; readonly id: string; readonly label: string | null }

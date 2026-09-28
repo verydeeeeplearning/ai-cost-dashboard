@@ -3,6 +3,8 @@
 import { useRef, useState } from 'react'
 import type { OrganizationSummary } from '@/application/platform/dtos/me'
 import type { InvitationDto } from '@/application/platform/dtos/organizations'
+import type { CalculationFailureDto } from '@/application/platform/dtos/calculations'
+import { CalculationFailures } from './calculation-failures'
 import type { MemberDto } from '@/application/platform/use-cases/organizations/list-members'
 import { SideDrawer } from '@/presentation/components/side-drawer'
 import {
@@ -13,15 +15,17 @@ import {
 } from '@/presentation/copy'
 import { platformScreenError } from '@/presentation/platform/platform-error'
 import { formatLocalDateTime } from '@/presentation/view-models/format'
+import { userDisplayName } from '@/presentation/view-models/user-label'
 import { ConfirmDialog } from './confirm-dialog'
 import { PlatformTable } from './platform-table'
 import styles from './organization-settings.module.css'
 
-type Tab = 'members' | 'invitations' | 'information'
+type Tab = 'members' | 'invitations' | 'failures' | 'information'
 type OrganizationRole = OrganizationSummary['roles'][number]
 const TABS: readonly { readonly id: Tab; readonly label: string }[] = [
   { id: 'members', label: COPY.organizationSettings.members },
   { id: 'invitations', label: COPY.organizationSettings.invitations },
+  { id: 'failures', label: '계산 실패' },
   { id: 'information', label: COPY.organizationSettings.information },
 ]
 
@@ -29,6 +33,7 @@ export interface OrganizationSettingsProps {
   readonly organization: OrganizationSummary
   readonly members: readonly MemberDto[]
   readonly invitations: readonly InvitationDto[]
+  readonly calculationFailures?: readonly CalculationFailureDto[]
   readonly onChangeRoles: (userId: string, roles: readonly OrganizationRole[]) => Promise<void>
   readonly onRemoveMember: (userId: string) => Promise<void>
   readonly onInvite: (email: string, roles: readonly OrganizationRole[]) => Promise<void>
@@ -201,8 +206,7 @@ export function OrganizationSettings(props: OrganizationSettingsProps) {
                     {props.members.map((member) => (
                       <tr key={member.user.id}>
                         <th scope="row">
-                          {member.user.displayName ?? '삭제된 사용자'}{' '}
-                          {member.isSelf ? '(나)' : null}
+                          {userDisplayName(member.user)} {member.isSelf ? '(나)' : null}
                         </th>
                         <td>{member.user.email ?? '이메일 없음'}</td>
                         <td>{roleNames(member.roles)}</td>
@@ -287,7 +291,7 @@ export function OrganizationSettings(props: OrganizationSettingsProps) {
                         <tr key={invitation.id}>
                           <th scope="row">{invitation.email ?? '삭제된 이메일'}</th>
                           <td>{roleNames(invitation.roles)}</td>
-                          <td>{invitation.invitedBy.displayName ?? '삭제된 사용자'}</td>
+                          <td>{userDisplayName(invitation.invitedBy)}</td>
                           <td>{formatLocalDateTime(invitation.expiresAt)}</td>
                           <td>{invitation.status === 'expired' ? '만료' : '대기 중'}</td>
                           <td>
@@ -313,6 +317,11 @@ export function OrganizationSettings(props: OrganizationSettingsProps) {
                     </tbody>
                   </PlatformTable>
                 )}
+              </>
+            ) : tab === 'failures' ? (
+              <>
+                <h2>계산 실패</h2>
+                <CalculationFailures items={props.calculationFailures ?? []} />
               </>
             ) : (
               <>
@@ -346,7 +355,7 @@ export function OrganizationSettings(props: OrganizationSettingsProps) {
           {editing !== null ? (
             <SideDrawer title="역할 변경" onClose={() => setEditing(null)}>
               <div className={styles.drawerContent}>
-                <p>{editing.user.displayName ?? '삭제된 사용자'}의 역할을 선택한다.</p>
+                <p>{userDisplayName(editing.user)}의 역할을 선택한다.</p>
                 <RoleChoices selected={roles} onChange={setRoles} />
                 <PlatformTable label="역할별 권한 설명">
                   <thead>
@@ -385,7 +394,7 @@ export function OrganizationSettings(props: OrganizationSettingsProps) {
           {removing !== null ? (
             <ConfirmDialog
               title="구성원 제거"
-              message={`${removing.user.displayName ?? '삭제된 사용자'}을 조직에서 제거할까요?`}
+              message={`${userDisplayName(removing.user)}을 조직에서 제거할까요?`}
               confirmLabel="제거 확인"
               pending={pending}
               onCancel={() => setRemoving(null)}

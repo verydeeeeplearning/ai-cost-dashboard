@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useCallback, useEffect, useState } from 'react'
 import type { MeDto, OrganizationSummary } from '@/application/platform/dtos/me'
 import type { InvitationDto } from '@/application/platform/dtos/organizations'
+import type { CalculationFailureDto } from '@/application/platform/dtos/calculations'
 import type { MemberDto } from '@/application/platform/use-cases/organizations/list-members'
 import type { OrganizationRole } from '@/domain/platform/access/roles'
 import { listAllPages } from '@/app/platform-pages'
@@ -19,6 +20,7 @@ interface SettingsData {
   readonly organization: OrganizationSummary | null
   readonly members: readonly MemberDto[]
   readonly invitations: readonly InvitationDto[]
+  readonly failures: readonly CalculationFailureDto[]
 }
 
 /** 조직 선택에 맞춰 B3·B6을 조회하고, 변경 후 목록을 다시 불러온다. */
@@ -38,18 +40,22 @@ export function OrganizationSettingsClient() {
       me.organizations.find((item) => item.id === saved) ?? me.organizations[0] ?? null
     if (organization !== null) localStorage.setItem(CURRENT_ORGANIZATION, organization.id)
     if (organization === null || !organization.permissions.includes('membership.manage')) {
-      setData({ organization, members: [], invitations: [] })
+      setData({ organization, members: [], invitations: [], failures: [] })
       setError(null)
       return
     }
-    const [members, invitations] = await Promise.all([
+    const [members, invitations, failures] = await Promise.all([
       listAllPages<MemberDto>(api, `/api/organizations/${organization.id}/members`),
       listAllPages<InvitationDto>(
         api,
         `/api/organizations/${organization.id}/invitations?status=pending`,
       ),
+      listAllPages<CalculationFailureDto>(
+        api,
+        `/api/organizations/${organization.id}/calculation-failures`,
+      ),
     ])
-    setData({ organization, members, invitations })
+    setData({ organization, members, invitations, failures })
     setError(null)
   }, [api])
 
@@ -99,6 +105,7 @@ export function OrganizationSettingsClient() {
       organization={data.organization}
       members={data.members}
       invitations={data.invitations}
+      calculationFailures={data.failures}
       onChangeRoles={async (userId: string, roles: readonly OrganizationRole[]) => {
         await api.request(`/api/organizations/${organizationId}/members/${userId}`, {
           method: 'PATCH',
