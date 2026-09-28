@@ -4,6 +4,7 @@ import {
   type GpuPurchase,
   type GpuRental,
 } from '@/domain/entities/deployment-option'
+import { priceEvidenceInputs } from '@/domain/platform/catalog/price-evidence'
 import { requirePositive } from '@/domain/shared/input-guards'
 import { mergeMissingReasons, type MissingReason } from '@/domain/shared/missing-reasons'
 import { REASON_CODES } from '@/domain/shared/reason-codes'
@@ -133,13 +134,31 @@ function calculatePeriod(
     currency,
     plan.activeGpus,
   )
+  let compute = plan.compute
+  if (option.priceSelection !== undefined) {
+    const resolution = acquisition.priceResolution
+    compute = {
+      ...plan.compute,
+      evidence: createEvidence(
+        plan.compute.evidence.formulaId,
+        [
+          ...plan.compute.evidence.inputs,
+          evidenceInput('valuationDate', option.priceSelection.query.valuationDate),
+          ...(resolution?.status === 'resolved'
+            ? priceEvidenceInputs(resolution, option.priceSelection.query)
+            : []),
+        ],
+        plan.compute.evidence.assumptions,
+      ),
+    }
+  }
   const periodCost: SelfHostPeriodCost = {
     periodId: period.periodId,
     sizing,
     ...(plan.activeGpus.status === 'calculated' ? { activeGpus: plan.activeGpus.count } : {}),
     ...(plan.purchasedGpus === undefined ? {} : { purchasedGpus: plan.purchasedGpus }),
-    components: Object.freeze({ compute: plan.compute, ...recurring }),
-    total: sumCosts([plan.compute, ...Object.values(recurring)].map(({ cost }) => cost)),
+    components: Object.freeze({ compute, ...recurring }),
+    total: sumCosts([compute, ...Object.values(recurring)].map(({ cost }) => cost)),
   }
   return Object.freeze(periodCost)
 }
@@ -224,7 +243,7 @@ function planCommittedRental(
               'billedHoursPerMonth',
               rental.billedHoursPerMonth ?? null,
               'hours/month',
-              rental.sourceRef,
+              rental.billedHoursSourceRef ?? rental.sourceRef,
             ),
           ]
         : []),
@@ -309,7 +328,7 @@ function committedRunningCost(
   return quantity.isZero() || price?.amount.isZero()
     ? calculatedCost(Money.zero(currency))
     : price === undefined
-      ? unknownCost(REASON_CODES.missingPrice, MISSING_GPU_PRICE.missingFields)
+      ? unknownCost(missingGpuPrice(rental).reasonCode, missingGpuPrice(rental).missingFields)
       : timeQuantity === null
         ? unknownCost(REASON_CODES.missingPrice, ['billedHoursPerMonth'])
         : calculatedCost(Money.of(price.amount.times(timeQuantity), currency))
@@ -340,26 +359,47 @@ function planRental(
       priceEvidenceInput(rental, price, currency, `-${timeUnit}`),
       evidenceInput('months', months, 'months'),
       ...(timeUnit === 'hour' && rental.billedHoursPerMonth !== undefined
-        ? [evidenceInput('billedHoursPerMonth', hours, 'hours/month', rental.sourceRef)]
+        ? [
+            evidenceInput(
+              'billedHoursPerMonth',
+              hours,
+              'hours/month',
+              rental.billedHoursSourceRef ?? rental.sourceRef,
+            ),
+          ]
         : []),
     ],
     [
-      ...(timeUnit === 'hour' && rental.billedHoursPerMonth === undefined
+      ...(timeUnit === 'hour' &&
+      rental.billedHoursPerMonth === undefined &&
+      rental.priceResolution === undefined
         ? [{ code: ASSUMPTION_CODES.hoursPerMonth, value: HOURS_PER_MONTH.toString() }]
         : []),
       { code: ASSUMPTION_CODES.pricingCondition, value: rental.pricingCondition },
     ],
   )
   if (sizing.status === 'unknown') {
-    return unknownPlan(sizing, evidence, price === undefined ? [MISSING_GPU_PRICE] : [])
+    return unknownPlan(sizing, evidence, price === undefined ? [missingGpuPrice(rental)] : [])
   }
   const count = price?.per === 'unit' ? sizing.units : sizing.provisionedGpus
   return {
     activeGpus: { status: 'calculated', count: sizing.provisionedGpus },
     compute: {
-      cost: pricedCost(count, price, currency, (amount) =>
-        (timeUnit === 'hour' ? amount.times(hours) : amount).times(months),
-      ),
+      cost:
+        price !== undefined &&
+        timeUnit === 'hour' &&
+        rental.priceResolution !== undefined &&
+        rental.billedHoursPerMonth === undefined &&
+        !price.amount.isZero() &&
+        !count.isZero()
+          ? unknownCost(REASON_CODES.missingPrice, ['billedHoursPerMonth'])
+          : pricedCost(
+              count,
+              price,
+              currency,
+              (amount) => (timeUnit === 'hour' ? amount.times(hours) : amount).times(months),
+              missingGpuPrice(rental),
+            ),
       evidence,
     },
   }
@@ -377,7 +417,7 @@ function planPurchase(
     return unknownPlan(
       sizing,
       purchaseEvidence(purchase, price, sizing, ownedGpus, null, null, currency),
-      price === undefined ? [MISSING_GPU_PRICE] : [],
+      price === undefined ? [missingGpuPrice(purchase)] : [],
     )
   }
   const shortfall = sizing.provisionedGpus.minus(ownedGpus)
@@ -392,6 +432,7 @@ function planPurchase(
         price,
         currency,
         (amount) => amount,
+        missingGpuPrice(purchase),
       ),
       evidence: purchaseEvidence(
         purchase,
@@ -412,13 +453,20 @@ function pricedCost(
   price: UnitPrice | undefined,
   currency: string,
   periodPrice: (amount: Decimal) => Decimal,
+  missing: MissingReason = MISSING_GPU_PRICE,
 ): CostValue {
   if (price === undefined) {
     return count.isZero()
       ? calculatedCost(Money.zero(currency))
-      : unknownCost(MISSING_GPU_PRICE.reasonCode, MISSING_GPU_PRICE.missingFields)
+      : unknownCost(missing.reasonCode, missing.missingFields)
   }
   return calculatedCost(Money.of(count.times(periodPrice(price.amount)), currency))
+}
+
+function missingGpuPrice(acquisition: GpuRental | GpuPurchase): MissingReason {
+  return acquisition.priceResolution?.status === 'incomplete'
+    ? { reasonCode: acquisition.priceResolution.code, missingFields: ['priceRevisionId'] }
+    : MISSING_GPU_PRICE
 }
 
 function purchaseEvidence(

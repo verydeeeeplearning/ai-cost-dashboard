@@ -167,6 +167,7 @@ describe('평가 조건별 가격 선택', () => {
       modelId: null,
       dimension: 'gpu_month' as const,
       commitmentMonths: 12,
+      gpusPerUnit: 8,
     }
     const result = resolvePrice(gpuQuery, [gpu])
     expect(result).toMatchObject({
@@ -210,7 +211,7 @@ describe('평가 조건별 가격 선택', () => {
       }),
     )
     const result = resolvePrice(
-      { ...query, modelId: null, dimension: 'gpu_hour', commitmentMonths: 12 },
+      { ...query, modelId: null, dimension: 'gpu_hour', commitmentMonths: 12, gpusPerUnit: 8 },
       [gpu],
     )
     expect(result.status).toBe('resolved')

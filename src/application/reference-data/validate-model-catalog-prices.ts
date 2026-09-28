@@ -37,7 +37,7 @@ export function validateModelCatalogPrices(release: ReferenceRelease, catalog: M
     identities.set(id, identity)
   }
   for (const option of release.options) {
-    if (option.kind !== 'api') continue
+    if (option.kind !== 'api' && option.kind !== 'gpu') continue
     if (option.priceSelection !== undefined) {
       const selection = option.priceSelection
       try {
@@ -56,7 +56,10 @@ export function validateModelCatalogPrices(release: ReferenceRelease, catalog: M
           )
         rawIdentities.set(price.id, raw)
       }
-      if (!option.model.split(', ').some((name) => index.resolve(name) === selection.query.modelId))
+      if (
+        (option.kind === 'api' || selection.query.modelId !== null) &&
+        !option.model.split(', ').some((name) => index.resolve(name) === selection.query.modelId)
+      )
         throw new ApplicationError(
           'REFERENCE_DATA_INVALID',
           '조건별 계산 가격의 모델이 대안의 모델과 다르다.',
@@ -68,7 +71,7 @@ export function validateModelCatalogPrices(release: ReferenceRelease, catalog: M
       }
       continue
     }
-    if (option.priceReferences === undefined) continue
+    if (option.kind !== 'api' || option.priceReferences === undefined) continue
     const refs = option.priceReferences
     if (!option.model.split(', ').some((name) => index.resolve(name) === refs.modelId))
       throw new ApplicationError(

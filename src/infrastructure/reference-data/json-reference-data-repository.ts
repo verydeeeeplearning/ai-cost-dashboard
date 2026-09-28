@@ -361,7 +361,7 @@ function priceRuleIssues(option: OptionDocument, base: string): FieldIssue[] {
     const discountRate =
       batch === undefined || batch.kind === 'prices' ? undefined : Decimal.parse(batch.discountRate)
     return [
-      ...apiSelectionIssues(option, base),
+      ...priceSelectionIssues(option, base),
       ...([inputPerMillion, outputPerMillion].some(
         (price) => price !== undefined && isZero(price),
       ) && sourceRef === undefined
@@ -403,9 +403,13 @@ function priceRuleIssues(option: OptionDocument, base: string): FieldIssue[] {
     gpusPerUnit.isZero() || !gpusPerUnit.isInteger()
       ? [issue(`${base}.gpusPerUnit.value`, 'OUT_OF_RANGE', '단위 GPU 수는 양의 정수여야 한다')]
       : []
+  unitIssues.push(...priceSelectionIssues(option, base))
   const { acquisition } = option
   if (acquisition.kind === 'purchase') {
-    return [...unitIssues, ...priceIssues(acquisition, `${base}.acquisition`)]
+    return [
+      ...unitIssues,
+      ...priceIssues(acquisition, `${base}.acquisition`, option.priceSelection !== undefined),
+    ]
   }
   return [
     ...unitIssues,
@@ -416,13 +420,16 @@ function priceRuleIssues(option: OptionDocument, base: string): FieldIssue[] {
         .some((earlier) => earlier.pricingCondition === price.pricingCondition)
       return duplicate
         ? [issue(path, 'DUPLICATE_PRICING_CONDITION', '같은 단가 조건의 단가가 이미 있다')]
-        : [...priceIssues(price, path), ...rentalTermIssues(price, path)]
+        : [
+            ...priceIssues(price, path, option.priceSelection !== undefined),
+            ...rentalTermIssues(price, path),
+          ]
     }),
   ]
 }
 
-function apiSelectionIssues(
-  option: Extract<OptionDocument, { kind: 'api' }>,
+function priceSelectionIssues(
+  option: Extract<OptionDocument, { kind: 'api' | 'gpu' }>,
   path: string,
 ): FieldIssue[] {
   if (option.priceSelection === undefined) return []
@@ -478,10 +485,11 @@ function seatPriceIssues(option: SeatOptionDocument, base: string): FieldIssue[]
 }
 
 /** 단가는 GPU 단가와 단위 단가 중 하나만 지정하고, 0원 단가에는 근거가 있어야 한다. */
-function priceIssues(price: PriceDocument, path: string): FieldIssue[] {
+function priceIssues(price: PriceDocument, path: string, allowMissing = false): FieldIssue[] {
   const values = [price.pricePerGpu, price.pricePerUnit].filter(
     (value): value is string => value !== undefined,
   )
+  if (allowMissing && values.length === 0) return []
   if (values.length !== 1) {
     return [
       issue(
@@ -977,6 +985,7 @@ function toOptionTemplate(option: OptionDocument): DeploymentOptionTemplate {
   return {
     ...base,
     kind: 'gpu',
+    ...optional('priceSelection', option.priceSelection),
     hosting: option.hosting,
     hardware: option.hardware,
     gpusPerUnit: sourcedDecimal(option.gpusPerUnit),

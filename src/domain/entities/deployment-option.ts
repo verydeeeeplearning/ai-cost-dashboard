@@ -1,4 +1,5 @@
 import { InvalidInputError } from '@/domain/errors/domain-error'
+import { resolveGpuAcquisition } from '@/domain/platform/catalog/resolve-gpu-price'
 import {
   priceSelectionOf,
   validatePriceSelectionOwner,
@@ -20,6 +21,8 @@ import {
   type CostComponent,
 } from '@/domain/value-objects/cost-boundary'
 import { Decimal } from '@/domain/value-objects/decimal'
+import type { GpuRental, GpuPurchase } from '@/domain/value-objects/gpu-acquisition'
+export type { GpuBillingUnit, GpuRental, GpuPurchase } from '@/domain/value-objects/gpu-acquisition'
 import { isCurrencyCode } from '@/domain/value-objects/money'
 import type { PricingCondition } from '@/domain/value-objects/pricing-condition'
 import { parseQualityTier, type QualityTier } from '@/domain/value-objects/quality-tier'
@@ -203,35 +206,6 @@ export type OperationalReadiness = Readonly<Partial<Record<ReadinessField, Readi
 export type ReadinessStatus =
   | { readonly status: 'known'; readonly value: Decimal; readonly sourceRef?: string }
   | { readonly status: 'unknown' }
-export type GpuBillingUnit = (typeof GPU_BILLING_UNITS)[number]
-
-/**
- * GPU 단가는 GPU 1개의 단가(pricePerGpu)나 임대·구매 단위 1개의 단가(pricePerUnit) 중 하나로 지정한다.
- * 예를 들어 8-GPU 인스턴스의 시간당 단가는 pricePerUnit이다. 단가를 확인하지 못했으면 둘 다 비워 두고,
- * GPU 비용을 미산정으로 처리한다.
- */
-interface GpuPrice {
-  readonly pricePerGpu?: Decimal
-  readonly pricePerUnit?: Decimal
-  readonly sourceRef?: string
-}
-
-export interface GpuRental extends GpuPrice {
-  readonly kind: 'rental'
-  readonly pricingCondition: RentalPricingCondition
-  readonly billingUnit: GpuBillingUnit
-  /** 공급업체 가격에서 확인한 실제 약정 개월이다. 없으면 기존 임대 계산을 유지한다. */
-  readonly commitmentMonths?: Decimal
-  /** 구성 단위 1개의 약정 전체 선납액이다. 미확인은 0으로 처리하지 않는다. */
-  readonly upfrontPerUnit?: Decimal
-  /** 고정 월 시간 또는 실제 달력에서 정한 과금 시간이다. 가동률을 곱하지 않는다. */
-  readonly billedHoursPerMonth?: Decimal
-}
-
-export interface GpuPurchase extends GpuPrice {
-  readonly kind: 'purchase'
-}
-
 interface DeploymentOptionBase {
   readonly id: string
   readonly name: string
@@ -263,6 +237,7 @@ export interface ApiDeploymentOption extends DeploymentOptionBase {
 
 export interface GpuDeploymentOption extends DeploymentOptionBase {
   readonly kind: 'gpu'
+  readonly priceSelection?: PriceSelection
   readonly hosting: GpuHosting
   readonly capacity: GpuCapacity
   readonly acquisition: GpuRental | GpuPurchase
@@ -336,6 +311,23 @@ export function createGpuOption(props: GpuOptionProps): GpuDeploymentOption {
   requireOneOf(props.hosting, GPU_HOSTINGS, 'hosting')
   validateGpuCapacity(props.capacity)
   validateAcquisition(props.acquisition)
+  let acquisition = props.acquisition
+  const priceSelection =
+    props.priceSelection === undefined ? undefined : priceSelectionOf(props.priceSelection)
+  if (priceSelection !== undefined) {
+    validatePriceSelectionOwner(priceSelection, props.id)
+    if (props.currency !== 'USD')
+      throw new InvalidInputError('currency', '가격 개정의 계산 통화는 USD여야 한다.')
+    acquisition = resolveGpuAcquisition(
+      acquisition,
+      props.capacity.gpusPerUnit,
+      priceSelection,
+      acquisition.kind === 'purchase'
+        ? Decimal.ZERO
+        : (acquisition.commitmentMonths ?? commitmentMonthsOf(acquisition.pricingCondition)),
+    )
+    validateAcquisition(acquisition)
+  }
   if (props.acquisition.kind === 'rental' && props.readiness?.commitmentMonths !== undefined) {
     throw new InvalidInputError(
       'readiness.commitmentMonths',
@@ -347,11 +339,12 @@ export function createGpuOption(props: GpuOptionProps): GpuDeploymentOption {
     ...props,
     ...base,
     kind: 'gpu',
+    ...(priceSelection === undefined ? {} : { priceSelection }),
     capacity: Object.freeze({
       ...props.capacity,
       ...(throughput === undefined ? {} : { throughput: freezeThroughput(throughput) }),
     }),
-    acquisition: Object.freeze({ ...props.acquisition }),
+    acquisition: Object.freeze({ ...acquisition }),
   }
   return Object.freeze(option)
 }

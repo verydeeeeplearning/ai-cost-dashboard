@@ -75,6 +75,7 @@ export const priceSelectionSchema = z
       valuationDate: calendarDate,
       contractPolicy: z.enum(['contract_required', 'contract_then_public']).optional(),
       commitmentMonths: integer.min(1).optional(),
+      gpusPerUnit: integer.min(1).optional(),
       billingPeriod: billingPeriod.optional(),
       conversionRates: z
         .array(

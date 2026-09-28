@@ -118,7 +118,10 @@ export interface ApiOptionTemplate extends OptionTemplateBase {
   readonly responseSpeed?: ReadinessTemplateValue
 }
 
-/** 단가 조건 하나의 GPU 단가다. pricePerGpu와 pricePerUnit 중 하나를 지정한다. */
+/**
+ * GPU 가격 선택의 조건과 월 과금 시간이다. priceSelection이 있으면 단가는 개정에서 읽는다.
+ * 정적 단가를 사용하는 구형 대안만 pricePerGpu와 pricePerUnit 중 하나를 지정한다.
+ */
 export interface RentalPriceTemplate {
   readonly pricingCondition: RentalPricingCondition
   readonly pricePerGpu?: Decimal
@@ -147,6 +150,7 @@ export interface PurchaseTemplate {
 
 export interface GpuOptionTemplate extends OptionTemplateBase {
   readonly kind: 'gpu'
+  readonly priceSelection?: PriceSelection
   readonly hosting: GpuHosting
   readonly hardware: string
   readonly gpusPerUnit: SourcedValue<Decimal>

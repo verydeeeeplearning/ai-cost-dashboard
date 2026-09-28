@@ -117,6 +117,7 @@ const unitPrices = {
 const gpuOption = z.strictObject({
   ...optionBase,
   kind: z.literal('gpu'),
+  priceSelection: priceSelectionSchema.optional(),
   hosting: z.enum(['hyperscaler', 'neocloud', 'on_premise']),
   hardware: text,
   gpusPerUnit: sourced(decimalString),

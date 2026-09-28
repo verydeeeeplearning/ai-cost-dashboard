@@ -25,6 +25,7 @@ export interface PriceQuery {
   readonly cacheTtlSeconds?: number
   readonly batch?: boolean
   readonly commitmentMonths?: number
+  readonly gpusPerUnit?: number
   readonly billingPeriod?: PriceConditions['billingPeriod']
   readonly conversionRates?: readonly {
     readonly revisionId: string
@@ -159,6 +160,7 @@ function validateQuery(query: PriceQuery): void {
     [query.contextTokens, 0],
     [query.cacheTtlSeconds, 1],
     [query.commitmentMonths, 1],
+    [query.gpusPerUnit, 1],
   ] as const)
     if (value !== undefined && (!Number.isSafeInteger(value) || value < minimum))
       throw new PlatformDomainError('VALIDATION_FAILED', '평가 조건의 수량은 유효한 정수여야 한다.')
@@ -177,7 +179,12 @@ function conditionMatch(
 ): 'matches' | 'excluded' | 'unsupported' {
   if ((conditions.batch ?? false) !== (query.batch ?? false)) return 'excluded'
   let unsupported = conditions.utcWindows !== undefined
-  for (const key of ['cacheTtlSeconds', 'commitmentMonths', 'billingPeriod'] as const) {
+  for (const key of [
+    'cacheTtlSeconds',
+    'commitmentMonths',
+    'billingPeriod',
+    'gpusPerUnit',
+  ] as const) {
     if (conditions[key] === undefined) continue
     if (query[key] === undefined) unsupported = true
     else if (query[key] !== conditions[key]) return 'excluded'

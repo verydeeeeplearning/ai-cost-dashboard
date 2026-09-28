@@ -36,8 +36,10 @@ import type {
 import { runUseCase } from '@/application/scenario/prepare-scenario'
 import { validateModelCatalogPrices } from '@/application/reference-data/validate-model-catalog-prices'
 import { ModelNameIndex, priceAgreementOf } from '@/domain/services/model-catalog'
-import type { Decimal } from '@/domain/value-objects/decimal'
+import { Decimal } from '@/domain/value-objects/decimal'
 import { resolvePrice } from '@/domain/platform/catalog/resolve-price'
+import { resolveGpuAcquisition } from '@/domain/platform/catalog/resolve-gpu-price'
+import { commitmentMonthsOf, RENTAL_PRICING_CONDITIONS } from '@/domain/entities/deployment-option'
 
 /** 대안의 모델 표기에서 모델 이름을 구분하는 문자열이다. 예를 들어 'Llama 4 Scout, Nemotron 3 Super'다. */
 const MODEL_NAME_SEPARATOR = ', '
@@ -445,12 +447,40 @@ function gpuOptionPrices(
   }
   const { acquisition } = option
   if (acquisition.kind === 'purchase') {
-    const unitPrice = unitPriceOf(acquisition, money)
+    const purchase =
+      option.priceSelection === undefined
+        ? acquisition
+        : resolveGpuAcquisition(
+            acquisition,
+            option.gpusPerUnit.value,
+            option.priceSelection,
+            Decimal.ZERO,
+          )
+    const unitPrice = unitPriceOf(purchase, money)
     return unitPrice === undefined
       ? []
-      : [{ ...base, acquisition: 'purchase', ...unitPrice, ...sourceOf(acquisition) }]
+      : [{ ...base, acquisition: 'purchase', ...unitPrice, ...sourceOf(purchase) }]
   }
-  return acquisition.prices.flatMap((entry) => {
+  const prices =
+    option.priceSelection === undefined
+      ? acquisition.prices
+      : RENTAL_PRICING_CONDITIONS.map(
+          (pricingCondition) =>
+            acquisition.prices.find((entry) => entry.pricingCondition === pricingCondition) ?? {
+              pricingCondition,
+            },
+        )
+  return prices.flatMap((original) => {
+    const resolved =
+      option.priceSelection === undefined
+        ? undefined
+        : resolveGpuAcquisition(
+            { kind: 'rental', billingUnit: acquisition.billingUnit, ...original },
+            option.gpusPerUnit.value,
+            option.priceSelection,
+            original.commitmentMonths ?? commitmentMonthsOf(original.pricingCondition),
+          )
+    const entry = resolved?.kind === 'rental' ? resolved : original
     const unitPrice = unitPriceOf(entry, money)
     return unitPrice === undefined
       ? []

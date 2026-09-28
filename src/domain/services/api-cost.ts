@@ -4,11 +4,8 @@ import {
   type TokenPricing,
 } from '@/domain/entities/deployment-option'
 import { InvalidInputError } from '@/domain/errors/domain-error'
-import {
-  resolvePrice,
-  type PriceSelection,
-  type PriceResolution,
-} from '@/domain/platform/catalog/resolve-price'
+import { priceEvidenceInputs } from '@/domain/platform/catalog/price-evidence'
+import { resolvePrice, type PriceSelection } from '@/domain/platform/catalog/resolve-price'
 import type { PriceDimension, PriceRevision } from '@/domain/platform/catalog/price-revision'
 import { requireBetween, requireNonNegative, requirePositive } from '@/domain/shared/input-guards'
 import { REASON_CODES } from '@/domain/shared/reason-codes'
@@ -399,7 +396,7 @@ function calculateRevisionApiCost(usage: ApiUsage, selection: PriceSelection): C
         evidenceInput(field + 'Tokens', tokens, 'tokens'),
         evidenceInput(field, price?.rateUsd ?? null, 'USD/1M tokens', price?.price.id),
       )
-      if (price !== undefined) appendPriceEvidence(inputs, price, selection)
+      if (price !== undefined) inputs.push(...priceEvidenceInputs(price, selection.query))
     }
     if (requestPriceExists && factor.isPositive()) {
       const field = batch ? 'batchRequestPrice' : 'requestPrice'
@@ -427,7 +424,8 @@ function calculateRevisionApiCost(usage: ApiUsage, selection: PriceSelection): C
           resolved.status === 'resolved' ? resolved.price.id : undefined,
         ),
       )
-      if (resolved.status === 'resolved') appendPriceEvidence(inputs, resolved, selection)
+      if (resolved.status === 'resolved')
+        inputs.push(...priceEvidenceInputs(resolved, selection.query))
     }
   }
   return Object.freeze({
@@ -443,43 +441,6 @@ export function hasUnsupportedApiConditions(price: PriceRevision): boolean {
     price.conditions.minimumSeats !== undefined ||
     price.conditions.gpusPerUnit !== undefined
   )
-}
-
-function appendPriceEvidence(
-  inputs: EvidenceInput[],
-  resolved: Extract<PriceResolution, { readonly status: 'resolved' }>,
-  selection: PriceSelection,
-): void {
-  const { price } = resolved
-  inputs.push(
-    evidenceInput('priceRevisionId', price.id, undefined, price.id),
-    evidenceInput('nativeRate', price.rate, price.currency, price.id),
-    evidenceInput(
-      'nativeUnitQuantity',
-      price.unitQuantity,
-      price.dimension === 'request' ? 'requests' : 'tokens',
-      price.id,
-    ),
-  )
-  if (price.conversionFxRevisionId !== null) {
-    inputs.push(
-      evidenceInput('conversionFxRevisionId', price.conversionFxRevisionId, undefined, price.id),
-    )
-    const rate = selection.query.conversionRates?.find(
-      (item) =>
-        item.revisionId === price.conversionFxRevisionId && item.currency === price.currency,
-    )
-    inputs.push(
-      evidenceInput(
-        'nativeCurrencyPerUsd',
-        rate?.perUsd ?? null,
-        price.currency + '/USD',
-        price.conversionFxRevisionId,
-      ),
-    )
-  }
-  if (resolved.usedPublicFallback)
-    inputs.push(evidenceInput('publicFallback', price.id, undefined, price.id))
 }
 
 function tokenLineCost(

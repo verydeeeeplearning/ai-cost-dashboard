@@ -437,6 +437,7 @@ function optionOf(
   return createGpuOption({
     ...base,
     hosting: template.hosting,
+    ...(template.priceSelection === undefined ? {} : { priceSelection: template.priceSelection }),
     capacity: {
       headroomFactor: release.gpuSizing.headroomFactor.value,
       ...(release.gpuSizing.headroomFactor.sourceRef === undefined

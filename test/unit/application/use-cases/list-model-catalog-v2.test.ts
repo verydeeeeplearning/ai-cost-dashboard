@@ -74,6 +74,73 @@ function list(catalog = modernCatalog(), release = modernRelease()) {
 }
 
 describe('형식 2 모델 목록의 실제 계산 가격', () => {
+  it('GPU 목록도 실제 구성 가격·약정·선납·과금 시간 개정을 사용한다', async () => {
+    const base = modernRelease()
+    const release = {
+      ...base,
+      options: base.options.map((option) =>
+        option.id !== 'gpu-instance'
+          ? option
+          : {
+              ...option,
+              acquisition: {
+                kind: 'rental' as const,
+                billingUnit: 'gpu_hour' as const,
+                prices: [
+                  {
+                    pricingCondition: 'reserved_1_year' as const,
+                    pricePerUnit: d('99'),
+                    billedHoursPerMonth: d('720'),
+                    sourceRef: 'calendar-hours',
+                  },
+                ],
+              },
+              priceSelection: {
+                query: {
+                  scope: { kind: 'public' as const },
+                  modelId: 'alpha',
+                  optionId: option.id,
+                  provider: 'GPU provider',
+                  channel: 'gpu_rental',
+                  region: null,
+                  valuationDate: '2026-09-28',
+                },
+                revisions: [
+                  priceRevisionInput({
+                    id: 'gpu-published',
+                    modelId: 'alpha',
+                    optionId: option.id,
+                    provider: 'GPU provider',
+                    channel: 'gpu_rental',
+                    dimension: 'gpu_hour',
+                    rate: '0.5',
+                    unitQuantity: '1',
+                    conditions: {
+                      commitmentMonths: 12,
+                      upfrontAmount: '120',
+                      billingPeriod: 'hour',
+                      gpusPerUnit: 8,
+                    },
+                  }),
+                ],
+              },
+            },
+      ),
+    }
+    const result = valueOrThrow(await list(undefined, release))
+    const price = result.models
+      .find((model) => model.id === 'alpha')!
+      .gpuPrices.find((entry) => entry.option.id === 'gpu-instance')!
+    expect(price).toMatchObject({
+      per: 'unit',
+      price: { amount: '0.5', currency: 'USD' },
+      commitmentMonths: '12',
+      upfrontPerUnit: { amount: '120', currency: 'USD' },
+      billedHoursPerMonth: '720',
+      sourceRef: 'gpu-published',
+    })
+  })
+
   it('실제 가격 개정 ID가 다른 소유 대안·원문 내용으로 재사용되면 같은 금액이어도 거부한다', async () => {
     const release = modernRelease()
     const api = release.options.find((option) => option.id === 'api-balanced')!
