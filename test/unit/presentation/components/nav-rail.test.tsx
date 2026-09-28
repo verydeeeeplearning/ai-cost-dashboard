@@ -3,6 +3,45 @@ import { describe, expect, it, vi } from 'vitest'
 import { NavRail } from '@/presentation/components/nav-rail'
 
 describe('NavRail', () => {
+  it('플랫폼 관리자에게 조직 권한과 별도로 플랫폼 역할 관리 링크를 표시한다', () => {
+    render(
+      <NavRail
+        currentPath="/settings/platform"
+        hrefFor={(path) => path}
+        management={{
+          isSignedIn: true,
+          organizations: [],
+          currentOrganizationId: null,
+          onSelectOrganization: vi.fn(),
+          platformRoles: ['platform_admin'],
+        }}
+      />,
+    )
+    expect(screen.getByRole('link', { name: '플랫폼 역할 관리' })).toHaveAttribute(
+      'href',
+      '/settings/platform',
+    )
+    expect(screen.getByRole('link', { name: '플랫폼 역할 관리' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+  })
+  it('가격 발행자에게 관리자 역할 설정 링크를 제공하지 않는다', () => {
+    render(
+      <NavRail
+        currentPath="/catalog"
+        hrefFor={(path) => path}
+        management={{
+          isSignedIn: true,
+          organizations: [],
+          currentOrganizationId: null,
+          onSelectOrganization: vi.fn(),
+          platformRoles: ['price_publisher'],
+        }}
+      />,
+    )
+    expect(screen.queryByRole('link', { name: '플랫폼 역할 관리' })).not.toBeInTheDocument()
+  })
   it('로그인한 사용자에게 저장과 승인 묶음의 프로젝트 링크를 표시한다', () => {
     render(
       <NavRail

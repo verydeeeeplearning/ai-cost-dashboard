@@ -59,7 +59,7 @@ const invitation: InvitationDto = {
 beforeEach(() => {
   vi.clearAllMocks()
   localStorage.clear()
-  mocks.useAuth.mockReturnValue({ isLoaded: true, isSignedIn: true })
+  mocks.useAuth.mockReturnValue({ isLoaded: true, isSignedIn: true, userId: 'clerk-one' })
 })
 
 describe('AccountClient', () => {
@@ -112,6 +112,16 @@ describe('AccountClient', () => {
 })
 
 describe('ManagementNavRail', () => {
+  it('계정 전환 중에는 이전 관리자의 역할 링크와 조직 이름을 표시하지 않는다', async () => {
+    mocks.request.mockResolvedValue({ ...me, platformRoles: ['platform_admin'] })
+    const view = render(<ManagementNavRail currentPath="/account" hrefFor={(path) => path} />)
+    await screen.findByRole('link', { name: '플랫폼 역할 관리' })
+    mocks.request.mockImplementation(() => new Promise(() => {}))
+    mocks.useAuth.mockReturnValue({ isLoaded: true, isSignedIn: true, userId: 'clerk-two' })
+    view.rerender(<ManagementNavRail currentPath="/account" hrefFor={(path) => path} />)
+    expect(screen.queryByRole('link', { name: '플랫폼 역할 관리' })).not.toBeInTheDocument()
+    expect(screen.queryByText(first.name)).not.toBeInTheDocument()
+  })
   it('현재 조직을 바꾸면 선택을 저장하고, 그 조직의 관리 권한을 적용한다', async () => {
     mocks.request.mockResolvedValue({ ...me, organizations: [first, second] })
     render(<ManagementNavRail currentPath="/account" hrefFor={(path) => path} />)

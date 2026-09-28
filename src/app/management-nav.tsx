@@ -1,7 +1,7 @@
 'use client'
 
 import { useAuth } from '@clerk/nextjs'
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { MeDto } from '@/application/platform/dtos/me'
 import { NavRail } from '@/presentation/components/nav-rail'
 import { usePlatformApiClient } from './platform-services'
@@ -18,34 +18,39 @@ export function ManagementNavRail({
   readonly currentPath: string
   readonly hrefFor: (path: string) => string
 }) {
-  const { isLoaded, isSignedIn } = useAuth()
+  const { isLoaded, isSignedIn, userId } = useAuth()
   const api = usePlatformApiClient()
-  const [me, setMe] = useState<MeDto | null>(null)
+  const [session, setSession] = useState<{ subject: string; me: MeDto } | null>(null)
+  const me = isLoaded && isSignedIn && session?.subject === userId ? session.me : null
   const [currentOrganizationId, setCurrentOrganizationId] = useState<string | null>(null)
 
-  const load = useCallback(async () => {
-    const current = await api.request<MeDto>('/api/me')
-    const account = current.provisioned
-      ? current
-      : await api.request<MeDto>('/api/me', { method: 'POST', body: {} })
-    const saved = localStorage.getItem(CURRENT_ORGANIZATION)
-    const selected = account.organizations.some((organization) => organization.id === saved)
-      ? saved
-      : (account.organizations[0]?.id ?? null)
-    if (selected !== null) localStorage.setItem(CURRENT_ORGANIZATION, selected)
-    setMe(account)
-    setCurrentOrganizationId(selected)
-  }, [api])
-
   useEffect(() => {
-    if (!isLoaded || !isSignedIn) return
-    void Promise.resolve()
-      .then(load)
-      .catch(() => {
-        setMe(null)
-        setCurrentOrganizationId(null)
-      })
-    const refresh = () => void load().catch(() => setMe(null))
+    if (!isLoaded || !isSignedIn || !userId) return
+    let active = true
+    const load = async () => {
+      const current = await api.request<MeDto>('/api/me')
+      const account = current.provisioned
+        ? current
+        : await api.request<MeDto>('/api/me', { method: 'POST', body: {} })
+      if (!active) return
+      const saved = localStorage.getItem(CURRENT_ORGANIZATION)
+      const selected = account.organizations.some((organization) => organization.id === saved)
+        ? saved
+        : (account.organizations[0]?.id ?? null)
+      if (selected !== null) localStorage.setItem(CURRENT_ORGANIZATION, selected)
+      setSession({ subject: userId, me: account })
+      setCurrentOrganizationId(selected)
+    }
+    const refresh = () =>
+      void Promise.resolve()
+        .then(load)
+        .catch(() => {
+          if (active) {
+            setSession(null)
+            setCurrentOrganizationId(null)
+          }
+        })
+    refresh()
     const onStorage = (event: StorageEvent) => {
       if (event.key === CURRENT_ORGANIZATION) refresh()
     }
@@ -53,11 +58,12 @@ export function ManagementNavRail({
     window.addEventListener(ORGANIZATION_UPDATED, refresh)
     window.addEventListener('storage', onStorage)
     return () => {
+      active = false
       window.removeEventListener(ORGANIZATION_CHANGED, refresh)
       window.removeEventListener(ORGANIZATION_UPDATED, refresh)
       window.removeEventListener('storage', onStorage)
     }
-  }, [isLoaded, isSignedIn, load])
+  }, [isLoaded, isSignedIn, userId, api])
 
   return (
     <NavRail
@@ -65,8 +71,9 @@ export function ManagementNavRail({
       hrefFor={hrefFor}
       management={{
         isSignedIn: isSignedIn === true,
+        platformRoles: me?.platformRoles ?? [],
         organizations: me?.organizations ?? [],
-        currentOrganizationId,
+        currentOrganizationId: me === null ? null : currentOrganizationId,
         onSelectOrganization: (organizationId) => {
           localStorage.setItem(CURRENT_ORGANIZATION, organizationId)
           setCurrentOrganizationId(organizationId)

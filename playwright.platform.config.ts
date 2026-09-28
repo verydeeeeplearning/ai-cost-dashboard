@@ -72,6 +72,12 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
     {
+      name: 'platform-roles',
+      testMatch: /platform-roles\.spec\.ts/,
+      dependencies: ['clerk-setup'],
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
       name: 'budgets',
       testMatch: /budget\.spec\.ts/,
       dependencies: ['clerk-setup'],
@@ -133,6 +139,7 @@ export default defineConfig({
         DATABASE_URL: localDatabaseUrl,
         DATABASE_URL_UNPOOLED: localDatabaseUrl,
         DATABASE_POOL_MAX: '1',
+        PLATFORM_ADMIN_EMAILS: process.env.PLATFORM_TEST_ADMIN_EMAIL!,
         PLATFORM_REQUIRED: 'database,auth',
         NEXT_DIST_DIR: '.next-platform',
       },

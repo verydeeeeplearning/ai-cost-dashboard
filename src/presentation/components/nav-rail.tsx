@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { OrganizationSummary } from '@/application/platform/dtos/me'
+import type { MeDto, OrganizationSummary } from '@/application/platform/dtos/me'
 import { COPY } from '@/presentation/copy'
 import styles from './nav-rail.module.css'
 
@@ -25,6 +25,7 @@ interface NavRailProps {
   readonly hrefFor: (path: string) => string
   readonly management?: {
     readonly isSignedIn: boolean
+    readonly platformRoles?: MeDto['platformRoles']
     readonly organizations: readonly Pick<OrganizationSummary, 'id' | 'name' | 'permissions'>[]
     readonly currentOrganizationId: string | null
     readonly onSelectOrganization: (organizationId: string) => void
@@ -115,6 +116,13 @@ export function NavRail({ currentPath, hrefFor, management }: NavRailProps) {
               <li>
                 <ManagementLink path="/account" currentPath={currentPath}>
                   {COPY.nav.account}
+                </ManagementLink>
+              </li>
+            ) : null}
+            {management.isSignedIn && management.platformRoles?.includes('platform_admin') ? (
+              <li>
+                <ManagementLink path="/settings/platform" currentPath={currentPath}>
+                  플랫폼 역할 관리
                 </ManagementLink>
               </li>
             ) : null}
