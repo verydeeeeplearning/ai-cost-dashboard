@@ -91,6 +91,8 @@ GPU 가격 개정의 계산·JSON·시나리오·목록 연결도 완료했다. 
 
 단계 2의 사용자 준비에는 [Private Blob 설치 안내](operations/private-blob-setup.md)를 사용한다. 현재 공식 문서는 Vercel 배포의 OIDC·BLOB_STORE_ID 인증을 안내하므로, 설치 뒤 실제 변수 이름과 후보 SDK 지원을 확인하고 계획의 장기 토큰 방식과 대조해야 한다. 공개 조사만 수행했으며, Private Blob 리소스·연동·환경 변수는 변경하지 않았다.
 
+2026-09-29의 읽기 전용 운영 조회에서도 main과 최신 READY 배포는 ca28ac4다. 운영 /api/health는 DB 정상·sin1·ca28ac4를 반환하며, 2B·2C 작업 브랜치는 원격에 없다. Clerk 키의 변수 이름은 Development·Preview에만 있고, Production 인증·웹훅·플랫폼 관리자·발행자·Blob 변수의 이름은 현재 목록에 없다. Preview의 실제 역할 검증에는 기존 시험 관리자 이메일의 환경 설정 승인이 추가로 필요하며, 모든 운영 gate는 미완료로 유지한다.
+
 ## 4. 작업 규칙
 
 ### 4.1 계획 문서와 진행 기록

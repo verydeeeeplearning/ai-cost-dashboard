@@ -54,6 +54,26 @@
 
 상세 로그·해시·성능·번들 측정은 로컬 `.omc/reviews/phase2c-1-*`에 있고, 캡처는 `captures/phase2c-1/`에 있다. 원문 입력을 공개하지 않고, 수치·실패 이름·복구 여부를 이 문서와 [계획의 Notes](../plans/PLAN_phase2c-data-integration.md#notes--learnings)에 보존한다.
 
+## 읽기 전용 운영 사전 확인
+
+2026-09-29에 Vercel 배포 목록·프로젝트 API·환경 변수 이름·프로젝트에 연결한 Blob 저장소 목록·공개 상태 확인 API와 원격 브랜치를 조회했다. 조회 과정에서 배포·환경 변수·연동·DB를 변경하지 않았다. 환경 변수는 이름·형식·대상 환경만 기록했으며, 값은 출력하지 않았다.
+
+| 항목        | 현재 확인한 상태                                                                                                                                            |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 원격 브랜치 | main은 ca28ac4이며, 조회한 feat/phase2b-platform과 codex/phase2c-data-integration은 원격에 없다                                                             |
+| 운영 배포   | 최신 READY 배포는 main의 ca28ac4다. /api/health는 status=ok, database=ok, region=sin1, commit=ca28ac4를 반환한다                                            |
+| 빌드·지역   | 저장소 vercel.json의 빌드는 pnpm db:deploy && pnpm build이며, 지역은 sin1이다. 프로젝트 기본 지역 iad1과 실제 API 응답의 지역을 구분했다                    |
+| Node.js     | 프로젝트 설정은 24.x이고, 로컬 CLI는 Node.js 22.20.0에서 실행됐다. 후보 Blob SDK 2.8.0의 Node.js 20 이상 조건을 충족한다                                    |
+| 공개 설정   | 프로젝트의 SSO·비밀번호 보호는 비활성 상태이며, 운영 상태 확인 API의 익명 요청이 성공했다                                                                   |
+| DB 변수     | DATABASE_URL·DATABASE_URL_UNPOOLED·PLATFORM_REQUIRED의 이름은 Production·Preview에 등록되어 있다. 값과 운영 마이그레이션 번호는 이 조회에서 확인하지 않았다 |
+| Clerk 변수  | NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY와 CLERK_SECRET_KEY는 Development·Preview에만 등록되어 있다                                                                |
+| 미등록 변수 | CLERK_WEBHOOK_SECRET·PLATFORM_ADMIN_EMAILS·PLATFORM_PRICE_PUBLISHER_EMAILS·BLOB_STORE_ID·BLOB_READ_WRITE_TOKEN의 이름은 현재 목록에 없다                    |
+| Blob 연결   | 연결한 프로젝트에서 vercel blob list-stores --json을 실행한 결과는 stores=[]다. 프로젝트에 연결한 Blob 저장소는 0개다                                       |
+
+미리보기 역할 관리 검증에는 사용자가 이미 생성한 admin+clerk_test@example.com을 PLATFORM_ADMIN_EMAILS로 Preview에 등록하는 승인이 필요하다. Production 관리자 이메일과 가격 발행자 담당자는 기존 사용자 확인을 기다린다. 프로젝트의 Blob 연결 0개를 확인했으며, 팀 전체 Blob 저장소 목록을 조회한 결과로 해석하지 않는다.
+
+연결 앱의 get_project는 입력 오류가 발생해 Vercel CLI의 GET 조회로 확인했다. 배포 목록 도구는 정상 동작했다. 운영 DB 마이그레이션·자료 유지·새 코드의 역할 검증과 모든 push 승인은 여전히 미완료다.
+
 ## 운영 승인과 확인 순서
 
 `AGENTS.md`는 작업 브랜치·main·태그 push와 Vercel 환경 변수·연동 변경 전에 명시적 사용자 승인을 요구한다. 따라서 로컬 완료를 운영 완료로 표시하지 않는다. [2B 운영 반영 검토](phase2b-release-review.md)의 승인·사용자 작업도 선행 조건으로 유지한다.
