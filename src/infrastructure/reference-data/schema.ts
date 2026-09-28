@@ -1,33 +1,9 @@
 import { z } from 'zod'
-import { MAX_DECIMAL_TEXT_LENGTH } from '@/domain/value-objects/decimal'
+import { calendarDate, decimalString, identifier, qualityTier, text } from './value-schema'
+import { priceSelectionSchema } from './price-selection-schema'
+export { calendarDate, decimalString, identifier, qualityTier, text } from './value-schema'
 
 // 기준정보 릴리스 JSON의 구조 스키마다. 교차 항목 규칙은 json-reference-data-repository.ts에서 검사한다.
-
-const DECIMAL_MESSAGE = '0 이상의 10진 문자열이어야 한다(소수점 이하 최대 12자리)'
-export const decimalString = z
-  .string()
-  .max(MAX_DECIMAL_TEXT_LENGTH)
-  .regex(/^\d+(\.\d{1,12})?$/, DECIMAL_MESSAGE)
-export const text = z.string().trim().min(1, '비어 있을 수 없다')
-export const identifier = z
-  .string()
-  .regex(/^[a-z][a-z0-9-]*$/, '영문 소문자로 시작하는 식별자여야 한다')
-
-/**
- * 'YYYY-MM-DD' 형식이고 달력에 있는 날짜인지 확인한다. 예를 들어 '2026/09/25'는 형식이 다르고, '2026-13-45'는 없는
- * 날짜다. 형식과 날짜를 한 번에 확인해 오류를 하나만 반환한다.
- */
-function isCalendarDate(value: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    return false
-  }
-  const date = new Date(`${value}T00:00:00Z`)
-  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
-}
-
-export const calendarDate = z
-  .string()
-  .refine(isCalendarDate, 'YYYY-MM-DD 형식의 달력에 있는 날짜여야 한다')
 
 const sourced = <T extends z.ZodType>(value: T) =>
   z.strictObject({
@@ -36,7 +12,6 @@ const sourced = <T extends z.ZodType>(value: T) =>
     note: text.optional(),
   })
 
-export const qualityTier = z.enum(['basic', 'balanced', 'flagship'])
 const recurringComponent = z.enum(['personnel', 'software', 'facility', 'maintenance'])
 const rentalPricingCondition = z.enum([
   'on_demand',
@@ -89,6 +64,7 @@ const apiOption = z.strictObject({
   ...optionBase,
   kind: z.literal('api'),
   channel: z.enum(['closed', 'open']),
+  priceSelection: priceSelectionSchema.optional(),
   priceReferences: z
     .strictObject({
       modelId: identifier,

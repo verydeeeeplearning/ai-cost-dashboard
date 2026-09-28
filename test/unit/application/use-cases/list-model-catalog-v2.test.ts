@@ -9,6 +9,7 @@ import {
   syntheticCatalog,
 } from '../../../support/catalog'
 import { d } from '../../../support/values'
+import { priceRevisionInput } from '../../../support/price-revision'
 
 const references = {
   modelId: 'alpha',
@@ -73,6 +74,275 @@ function list(catalog = modernCatalog(), release = modernRelease()) {
 }
 
 describe('형식 2 모델 목록의 실제 계산 가격', () => {
+  it('실제 가격 개정 ID가 다른 소유 대안·원문 내용으로 재사용되면 같은 금액이어도 거부한다', async () => {
+    const release = modernRelease()
+    const api = release.options.find((option) => option.id === 'api-balanced')!
+    if (api.kind !== 'api') throw new Error('API 대안이 필요하다.')
+    const selection = (optionId: string) => ({
+      query: {
+        scope: { kind: 'public' as const },
+        modelId: 'alpha',
+        optionId,
+        provider: 'OpenAI',
+        channel: 'native_api',
+        region: null,
+        valuationDate: '2026-09-28',
+      },
+      revisions: [
+        priceRevisionInput({
+          id: 'alpha-input',
+          optionId,
+          modelId: 'alpha',
+          rate: '0.5',
+          unitQuantity: '1000000',
+        }),
+        priceRevisionInput({
+          id: 'alpha-output',
+          optionId,
+          modelId: 'alpha',
+          dimension: 'output_token',
+          rate: '1',
+          unitQuantity: '1000000',
+        }),
+      ],
+    })
+    expect(
+      await list(modernCatalog(), {
+        ...release,
+        options: [
+          ...release.options.filter((option) => option.id !== api.id),
+          { ...api, priceSelection: selection(api.id) },
+          { ...api, id: 'api-second', priceSelection: selection('api-second') },
+        ],
+      }),
+    ).toMatchObject({ ok: false, error: { code: 'REFERENCE_DATA_INVALID' } })
+  })
+
+  it('대안 A에 대안 B의 가격 선택을 붙인 목록도 거부한다', async () => {
+    const release = modernRelease()
+    const query = {
+      scope: { kind: 'public' as const },
+      modelId: 'alpha',
+      optionId: 'other-api',
+      provider: 'OpenAI',
+      channel: 'native_api',
+      region: null,
+      valuationDate: '2026-09-28',
+    }
+    const revisions = [
+      priceRevisionInput({
+        id: 'alpha-input',
+        optionId: query.optionId,
+        modelId: 'alpha',
+        rate: '0.5',
+        unitQuantity: '1000000',
+      }),
+      priceRevisionInput({
+        id: 'alpha-output',
+        optionId: query.optionId,
+        modelId: 'alpha',
+        dimension: 'output_token',
+        rate: '1',
+        unitQuantity: '1000000',
+      }),
+    ]
+    expect(
+      await list(modernCatalog(), {
+        ...release,
+        options: release.options.map((option) =>
+          option.kind === 'api' && option.id === 'api-balanced'
+            ? { ...option, priceSelection: { query, revisions } }
+            : option,
+        ),
+      }),
+    ).toMatchObject({ ok: false, error: { code: 'REFERENCE_DATA_INVALID' } })
+  })
+
+  it.each([
+    {
+      inputConditions: { contextTokens: { from: 0, until: 200000 } },
+      outputConditions: { contextTokens: { from: 200000, until: null } },
+      effectiveFrom: '2026-09-28',
+    },
+    { inputConditions: {}, outputConditions: {}, effectiveFrom: '2026-10-01' },
+    {
+      inputConditions: { batch: true },
+      outputConditions: { batch: false },
+      effectiveFrom: '2026-09-28',
+    },
+    {
+      inputConditions: { cacheTtlSeconds: 300 },
+      outputConditions: { cacheTtlSeconds: 3600 },
+      effectiveFrom: '2026-09-28',
+    },
+  ])(
+    '하나의 조건과 평가일에서 선택할 수 없는 계산 가격 쌍 %j를 거부한다',
+    async ({ inputConditions, outputConditions, effectiveFrom }) => {
+      const release = modernRelease()
+      const query = {
+        scope: { kind: 'public' as const },
+        modelId: 'alpha',
+        optionId: 'api-balanced',
+        provider: 'OpenAI',
+        channel: 'native_api',
+        region: null,
+        valuationDate: '2026-09-28',
+      }
+      const revisions = [
+        priceRevisionInput({
+          id: 'alpha-input',
+          modelId: query.modelId,
+          optionId: query.optionId,
+          rate: '0.5',
+          unitQuantity: '1000000',
+          conditions: inputConditions,
+          effectiveFrom,
+        }),
+        priceRevisionInput({
+          id: 'alpha-output',
+          modelId: query.modelId,
+          optionId: query.optionId,
+          dimension: 'output_token',
+          rate: '1',
+          unitQuantity: '1000000',
+          conditions: outputConditions,
+          effectiveFrom,
+        }),
+      ]
+      expect(
+        await list(modernCatalog(), {
+          ...release,
+          options: release.options.map((option) =>
+            option.kind === 'api' && option.id === 'api-balanced'
+              ? { ...option, priceSelection: { query, revisions } }
+              : option,
+          ),
+        }),
+      ).toMatchObject({ ok: false, error: { code: 'REFERENCE_DATA_INVALID' } })
+    },
+  )
+
+  it('조건별 개정이 연결된 대안의 대표 가격은 남아 있는 정적 가격 대신 실제 개정에서 읽는다', async () => {
+    const release = modernRelease()
+    const query = {
+      scope: { kind: 'public' as const },
+      modelId: 'alpha',
+      optionId: 'api-balanced',
+      provider: 'OpenAI',
+      channel: 'native_api',
+      region: null,
+      valuationDate: '2026-09-28',
+    }
+    const revisions = [
+      priceRevisionInput({ ...query, id: 'alpha-input', rate: '0.5', unitQuantity: '1000000' }),
+      priceRevisionInput({
+        ...query,
+        id: 'alpha-output',
+        dimension: 'output_token',
+        rate: '1',
+        unitQuantity: '1000000',
+      }),
+    ]
+    const result = valueOrThrow(
+      await list(modernCatalog(), {
+        ...release,
+        options: release.options.map((option) =>
+          option.kind === 'api' && option.id === 'api-balanced'
+            ? {
+                ...option,
+                pricing: { ...option.pricing, inputPerMillion: d('9'), outputPerMillion: d('9') },
+                priceSelection: { query, revisions },
+              }
+            : option,
+        ),
+      }),
+    )
+    expect(result.models.find(({ id }) => id === 'alpha')!.listPrice).toMatchObject({
+      inputPerMillion: { amount: '0.5', currency: 'USD' },
+      outputPerMillion: { amount: '1', currency: 'USD' },
+      priceRevisionId: 'alpha-input',
+    })
+  })
+
+  it('같은 대안의 여러 컨텍스트 개정은 각 행을 보존하고 컨텍스트 선택을 요구한다', async () => {
+    const release = modernRelease()
+    const query = {
+      scope: { kind: 'public' as const },
+      modelId: 'alpha',
+      optionId: 'api-balanced',
+      provider: 'OpenAI',
+      channel: 'native_api',
+      region: null,
+      valuationDate: '2026-09-28',
+    }
+    const short = { contextTokens: { from: 0, until: 200000 } }
+    const long = { contextTokens: { from: 200000, until: null } }
+    const revisions = [
+      priceRevisionInput({
+        ...query,
+        id: 'alpha-input',
+        rate: '0.5',
+        unitQuantity: '1000000',
+        conditions: short,
+      }),
+      priceRevisionInput({
+        ...query,
+        id: 'alpha-output',
+        dimension: 'output_token',
+        rate: '1',
+        unitQuantity: '1000000',
+        conditions: short,
+      }),
+      priceRevisionInput({
+        ...query,
+        id: 'long-input',
+        rate: '0.8',
+        unitQuantity: '1000000',
+        conditions: long,
+      }),
+      priceRevisionInput({
+        ...query,
+        id: 'long-output',
+        dimension: 'output_token',
+        rate: '1.2',
+        unitQuantity: '1000000',
+        conditions: long,
+      }),
+    ]
+    const catalog = modernCatalog()
+    const result = valueOrThrow(
+      await list(
+        {
+          ...catalog,
+          priceRecords: [
+            ...catalog.priceRecords,
+            {
+              ...calculation,
+              priceRevisionId: 'long-input',
+              outputPriceRevisionId: 'long-output',
+              inputPerMillion: d('0.8'),
+              outputPerMillion: d('1.2'),
+            },
+          ],
+        },
+        {
+          ...release,
+          options: release.options.map((option) =>
+            option.kind === 'api' && option.id === 'api-balanced'
+              ? { ...option, priceSelection: { query, revisions } }
+              : option,
+          ),
+        },
+      ),
+    )
+    const alpha = result.models.find(({ id }) => id === 'alpha')!
+    expect(alpha.listPrice).toBeUndefined()
+    expect(alpha.priceSelectionRequired).toBe(true)
+    expect(
+      alpha.tokenPrices.filter(({ recordPurpose }) => recordPurpose === 'calculation'),
+    ).toHaveLength(2)
+  })
+
   it('GPU 계산 가격의 실제 약정·선납·과금 시간을 목록에도 보존한다', async () => {
     const release = modernRelease()
     const result = valueOrThrow(

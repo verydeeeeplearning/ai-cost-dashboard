@@ -4,7 +4,13 @@ import {
   type TokenPricing,
 } from '@/domain/entities/deployment-option'
 import { InvalidInputError } from '@/domain/errors/domain-error'
-import { requireBetween, requirePositive } from '@/domain/shared/input-guards'
+import {
+  resolvePrice,
+  type PriceSelection,
+  type PriceResolution,
+} from '@/domain/platform/catalog/resolve-price'
+import type { PriceDimension, PriceRevision } from '@/domain/platform/catalog/price-revision'
+import { requireBetween, requireNonNegative, requirePositive } from '@/domain/shared/input-guards'
 import { REASON_CODES } from '@/domain/shared/reason-codes'
 import {
   calculatedCost,
@@ -17,6 +23,7 @@ import {
   createEvidence,
   evidenceInput,
   type CostCalculation,
+  type EvidenceInput,
 } from '@/domain/value-objects/evidence'
 import { Money } from '@/domain/value-objects/money'
 import type { TokenVolume } from '@/domain/value-objects/token-volume'
@@ -40,6 +47,9 @@ export interface ApiUsage {
   readonly volume: TokenVolume
   /** 과금 구성이다. 없으면 모든 요청을 캐시와 배치 할인 없이 처리한다. */
   readonly billing?: ApiBillingMix
+  readonly inputTokensPerRequest?: Decimal
+  readonly cacheTtlSeconds?: number
+  readonly requests?: Decimal
 }
 
 export interface ApiUsageCost {
@@ -258,10 +268,13 @@ export function calculateApiOptionCost(
   months: Decimal,
 ): ApiOptionCost {
   requirePositive(months, 'months')
-  const usageCosts = usages.map(({ key, volume, billing }) =>
+  const usageCosts = usages.map((usage) =>
     Object.freeze({
-      key,
-      calculation: calculateApiCost(volume, option.pricing, option.currency, billing),
+      key: usage.key,
+      calculation:
+        option.priceSelection === undefined
+          ? calculateApiCost(usage.volume, option.pricing, option.currency, usage.billing)
+          : calculateRevisionApiCost(usage, option.priceSelection),
     }),
   )
   const fixedComponents = calculateRecurringComponents(
@@ -277,6 +290,196 @@ export function calculateApiOptionCost(
     total: sumCosts([...usageCosts.map(({ calculation }) => calculation.cost), fixedCost]),
   }
   return Object.freeze(result)
+}
+
+/** 항목별 개정을 선택한 뒤 같은 토큰 비용 산식으로 계산한다. 누락·미지원 조건은 항목별로 보존한다. */
+function calculateRevisionApiCost(usage: ApiUsage, selection: PriceSelection): CostCalculation {
+  const billing = usage.billing ?? {
+    cacheReadShare: Decimal.ZERO,
+    cacheWriteShare: Decimal.ZERO,
+    batchShare: Decimal.ZERO,
+  }
+  validateBillingMix(billing)
+  const { volume, inputTokensPerRequest, cacheTtlSeconds } = usage
+  if (inputTokensPerRequest !== undefined)
+    requireNonNegative(inputTokensPerRequest, 'contextTokens')
+  if (usage.requests !== undefined) requireNonNegative(usage.requests, 'requests')
+  if (
+    cacheTtlSeconds !== undefined &&
+    (!Number.isSafeInteger(cacheTtlSeconds) || cacheTtlSeconds <= 0)
+  )
+    throw new InvalidInputError('cacheTtlSeconds', '캐시 TTL은 0보다 큰 정수여야 한다.')
+  const rawContext =
+    inputTokensPerRequest === undefined || !inputTokensPerRequest.isInteger()
+      ? undefined
+      : Number(inputTokensPerRequest.toString())
+  const contextTokens =
+    rawContext !== undefined && Number.isSafeInteger(rawContext) ? rawContext : undefined
+  const inputs: EvidenceInput[] = [
+    evidenceInput('inputTokens', volume.input, 'tokens'),
+    evidenceInput('outputTokens', volume.output, 'tokens'),
+    evidenceInput('requestContextTokens', inputTokensPerRequest ?? null, 'tokens/request'),
+    evidenceInput('cacheTtlSeconds', cacheTtlSeconds?.toString() ?? null, 'seconds'),
+    evidenceInput('cacheReadShare', billing.cacheReadShare, 'ratio'),
+    evidenceInput('cacheWriteShare', billing.cacheWriteShare, 'ratio'),
+    evidenceInput('batchShare', billing.batchShare, 'ratio'),
+    evidenceInput('valuationDate', selection.query.valuationDate),
+  ]
+  const costs: CostValue[] = []
+  const candidates = selection.revisions.filter(
+    (price) =>
+      price.modelId === selection.query.modelId &&
+      price.optionId === selection.query.optionId &&
+      price.provider === selection.query.provider &&
+      price.channel === selection.query.channel &&
+      price.region === selection.query.region &&
+      (price.scope.kind === 'public' ||
+        (selection.query.scope.kind === 'organization' &&
+          price.scope.organizationId === selection.query.scope.organizationId)) &&
+      (price.effectiveFrom === null || price.effectiveFrom <= selection.query.valuationDate) &&
+      (price.effectiveUntil === null || selection.query.valuationDate < price.effectiveUntil),
+  )
+  const requestPriceExists = candidates.some((price) => price.dimension === 'request')
+  for (const batch of [false, true]) {
+    const factor = batch ? billing.batchShare : Decimal.ONE.minus(billing.batchShare)
+    const query = {
+      ...selection.query,
+      batch,
+      ...(contextTokens === undefined ? {} : { contextTokens }),
+      ...(cacheTtlSeconds === undefined ? {} : { cacheTtlSeconds }),
+    }
+    const lines: readonly [PriceDimension, string, Decimal][] = [
+      [
+        'input_token',
+        batch ? 'batchInputPrice' : 'inputPrice',
+        volume.input
+          .times(Decimal.ONE.minus(billing.cacheReadShare).minus(billing.cacheWriteShare))
+          .times(factor),
+      ],
+      [
+        'cache_read',
+        batch ? 'batchCacheReadPrice' : 'cacheReadPrice',
+        volume.input.times(billing.cacheReadShare).times(factor),
+      ],
+      [
+        'cache_write',
+        batch ? 'batchCacheWritePrice' : 'cacheWritePrice',
+        volume.input.times(billing.cacheWriteShare).times(factor),
+      ],
+      ['output_token', batch ? 'batchOutputPrice' : 'outputPrice', volume.output.times(factor)],
+    ]
+    for (const [dimension, field, tokens] of lines) {
+      const unsupportedCandidate =
+        factor.isPositive() &&
+        candidates.some(
+          (price) =>
+            price.dimension === dimension &&
+            (price.conditions.batch ?? false) === batch &&
+            hasUnsupportedApiConditions(price),
+        )
+      const resolved =
+        tokens.isZero() && !unsupportedCandidate
+          ? undefined
+          : resolvePrice(
+              {
+                ...query,
+                dimension,
+              },
+              selection.revisions,
+            )
+      const price = resolved?.status === 'resolved' ? resolved : undefined
+      costs.push(
+        price !== undefined && hasUnsupportedApiConditions(price.price)
+          ? unknownCost('PRICE_CONDITION_UNSUPPORTED', [field])
+          : resolved?.status === 'incomplete'
+            ? unknownCost(resolved.code, [field])
+            : tokenLineCost(field, tokens, price?.rateUsd, 'USD'),
+      )
+      inputs.push(
+        evidenceInput(field + 'Tokens', tokens, 'tokens'),
+        evidenceInput(field, price?.rateUsd ?? null, 'USD/1M tokens', price?.price.id),
+      )
+      if (price !== undefined) appendPriceEvidence(inputs, price, selection)
+    }
+    if (requestPriceExists && factor.isPositive()) {
+      const field = batch ? 'batchRequestPrice' : 'requestPrice'
+      const count = usage.requests?.times(factor)
+      const resolved = resolvePrice({ ...query, dimension: 'request' }, selection.revisions)
+      costs.push(
+        resolved.status === 'resolved' && hasUnsupportedApiConditions(resolved.price)
+          ? unknownCost('PRICE_CONDITION_UNSUPPORTED', [field])
+          : count?.isZero()
+            ? calculatedCost(Money.zero('USD'))
+            : resolved.status === 'incomplete'
+              ? unknownCost(resolved.code, [field])
+              : resolved.rateUsd.isZero()
+                ? calculatedCost(Money.zero('USD'))
+                : count === undefined
+                  ? unknownCost(REASON_CODES.missingRequestCount, ['requests'])
+                  : calculatedCost(Money.of(count.times(resolved.rateUsd), 'USD')),
+      )
+      inputs.push(
+        evidenceInput(batch ? 'batchRequests' : 'requests', count ?? null, 'requests'),
+        evidenceInput(
+          field,
+          resolved.status === 'resolved' ? resolved.rateUsd : null,
+          'USD/request',
+          resolved.status === 'resolved' ? resolved.price.id : undefined,
+        ),
+      )
+      if (resolved.status === 'resolved') appendPriceEvidence(inputs, resolved, selection)
+    }
+  }
+  return Object.freeze({
+    cost: sumCosts(costs),
+    evidence: createEvidence(FORMULA_IDS.apiPriceRevisionCost, inputs),
+  })
+}
+
+export function hasUnsupportedApiConditions(price: PriceRevision): boolean {
+  return (
+    (price.conditions.upfrontAmount !== undefined &&
+      Decimal.parse(price.conditions.upfrontAmount).isPositive()) ||
+    price.conditions.minimumSeats !== undefined ||
+    price.conditions.gpusPerUnit !== undefined
+  )
+}
+
+function appendPriceEvidence(
+  inputs: EvidenceInput[],
+  resolved: Extract<PriceResolution, { readonly status: 'resolved' }>,
+  selection: PriceSelection,
+): void {
+  const { price } = resolved
+  inputs.push(
+    evidenceInput('priceRevisionId', price.id, undefined, price.id),
+    evidenceInput('nativeRate', price.rate, price.currency, price.id),
+    evidenceInput(
+      'nativeUnitQuantity',
+      price.unitQuantity,
+      price.dimension === 'request' ? 'requests' : 'tokens',
+      price.id,
+    ),
+  )
+  if (price.conversionFxRevisionId !== null) {
+    inputs.push(
+      evidenceInput('conversionFxRevisionId', price.conversionFxRevisionId, undefined, price.id),
+    )
+    const rate = selection.query.conversionRates?.find(
+      (item) =>
+        item.revisionId === price.conversionFxRevisionId && item.currency === price.currency,
+    )
+    inputs.push(
+      evidenceInput(
+        'nativeCurrencyPerUsd',
+        rate?.perUsd ?? null,
+        price.currency + '/USD',
+        price.conversionFxRevisionId,
+      ),
+    )
+  }
+  if (resolved.usedPublicFallback)
+    inputs.push(evidenceInput('publicFallback', price.id, undefined, price.id))
 }
 
 function tokenLineCost(

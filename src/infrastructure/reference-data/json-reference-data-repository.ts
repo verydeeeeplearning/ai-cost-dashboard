@@ -14,6 +14,8 @@ import type {
 } from '@/application/reference-data/reference-release'
 import { READINESS_FIELDS, validateRentalTerms } from '@/domain/entities/deployment-option'
 import { InvalidInputError } from '@/domain/errors/domain-error'
+import { PlatformDomainError } from '@/domain/platform/platform-error'
+import { validatePriceSelectionOwner } from '@/domain/platform/catalog/resolve-price'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { meetsQualityTier } from '@/domain/value-objects/quality-tier'
 import { releaseDocumentSchema, type ReleaseDocument } from './schema'
@@ -359,6 +361,7 @@ function priceRuleIssues(option: OptionDocument, base: string): FieldIssue[] {
     const discountRate =
       batch === undefined || batch.kind === 'prices' ? undefined : Decimal.parse(batch.discountRate)
     return [
+      ...apiSelectionIssues(option, base),
       ...([inputPerMillion, outputPerMillion].some(
         (price) => price !== undefined && isZero(price),
       ) && sourceRef === undefined
@@ -416,6 +419,20 @@ function priceRuleIssues(option: OptionDocument, base: string): FieldIssue[] {
         : [...priceIssues(price, path), ...rentalTermIssues(price, path)]
     }),
   ]
+}
+
+function apiSelectionIssues(
+  option: Extract<OptionDocument, { kind: 'api' }>,
+  path: string,
+): FieldIssue[] {
+  if (option.priceSelection === undefined) return []
+  try {
+    validatePriceSelectionOwner(option.priceSelection, option.id)
+    return []
+  } catch (error) {
+    if (!(error instanceof PlatformDomainError)) throw error
+    return [issue(path + '.priceSelection', 'INVALID_PRICE_SELECTION', error.message)]
+  }
 }
 
 function rentalTermIssues(price: RentalPriceDocument, path: string): FieldIssue[] {
@@ -922,6 +939,7 @@ function toOptionTemplate(option: OptionDocument): DeploymentOptionTemplate {
       ...base,
       kind: 'api',
       channel: option.channel,
+      ...optional('priceSelection', option.priceSelection),
       ...(option.priceReferences === undefined
         ? {}
         : { priceReferences: Object.freeze({ ...option.priceReferences }) }),

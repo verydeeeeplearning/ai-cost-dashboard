@@ -1,5 +1,10 @@
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import {
+  priceSelectionOf,
+  validatePriceSelectionOwner,
+  type PriceSelection,
+} from '@/domain/platform/catalog/resolve-price'
+import {
   requireAtLeast,
   requireBetween,
   requireIdentifier,
@@ -248,6 +253,8 @@ export interface ResponseSpeed {
 
 export interface ApiDeploymentOption extends DeploymentOptionBase {
   readonly kind: 'api'
+  /** 조건별 개정이 있으면 기존 정적 단가 대신 그 개정만 계산에 사용한다. */
+  readonly priceSelection?: PriceSelection
   readonly channel: ApiChannel
   readonly pricing: TokenPricing
   /** 응답 속도다. 확인하지 못했으면 비워 두고, 응답 속도 목표가 있는 업무에서 확인 필요로 표시한다. */
@@ -289,6 +296,10 @@ export function createApiOption(props: ApiOptionProps): ApiDeploymentOption {
   const base = validateBase(props, { allowsGpuBasis: false })
   requireOneOf(props.channel, API_CHANNELS, 'channel')
   validateTokenPricing(props.pricing)
+  if (props.priceSelection !== undefined)
+    validatePriceSelectionOwner(props.priceSelection, props.id)
+  if (props.priceSelection !== undefined && props.currency !== 'USD')
+    throw new InvalidInputError('currency', '가격 개정의 계산 통화는 USD여야 한다.')
   const { responseSpeed } = props
   if (responseSpeed !== undefined) {
     requirePositive(responseSpeed.interactivity, 'responseSpeed')
@@ -298,6 +309,9 @@ export function createApiOption(props: ApiOptionProps): ApiDeploymentOption {
     ...props,
     ...base,
     kind: 'api',
+    ...(props.priceSelection === undefined
+      ? {}
+      : { priceSelection: priceSelectionOf(props.priceSelection) }),
     pricing: Object.freeze({
       ...props.pricing,
       ...(cache === undefined ? {} : { cache: Object.freeze({ ...cache }) }),

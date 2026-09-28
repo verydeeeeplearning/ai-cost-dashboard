@@ -12,6 +12,7 @@ export const COST_AGGREGATE_REASON = Object.freeze({
 /** 값을 산정하지 못했거나 적용할 수 없는 사유 코드다. */
 export const REASON_CODES = Object.freeze({
   missingPrice: 'MISSING_PRICE',
+  missingRequestCount: 'MISSING_REQUEST_COUNT',
   missingThroughput: 'MISSING_THROUGHPUT',
   missingCommitmentHistory: 'MISSING_COMMITMENT_HISTORY',
   zeroUsers: 'ZERO_USERS',

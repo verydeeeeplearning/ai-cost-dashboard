@@ -5,6 +5,7 @@ export const FORMULA_IDS = Object.freeze({
   apiTokenCost: 'api.token_cost',
   apiTokenCostDiscounted: 'api.token_cost_discounted',
   apiTokenCostBatchPrices: 'api.token_cost_batch_prices',
+  apiPriceRevisionCost: 'api.price_revision_cost',
   gpuSizing: 'capacity.gpu_count',
   gpuSizingByResponseSpeed: 'capacity.gpu_count_by_response_speed',
   monthlyThroughput: 'capacity.monthly_throughput',

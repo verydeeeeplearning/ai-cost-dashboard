@@ -18,6 +18,7 @@ import {
   withWorkload,
 } from '../../../support/application'
 import { d } from '../../../support/values'
+import { priceRevisionInput } from '../../../support/price-revision'
 
 function createUseCase() {
   const referenceData = new FakeReferenceDataRepository()
@@ -42,6 +43,46 @@ async function overviewWith(release: ScopedRelease, scenario = syntheticScenario
 }
 
 describe('CalculateScenario', () => {
+  it('선택한 업무의 가격이 미확인일 때 다른 업무의 확인 가격으로 대안을 확인 상태로 표시하지 않는다', async () => {
+    const base = syntheticRelease()
+    const query = {
+      scope: { kind: 'public' as const },
+      modelId: 'gpt-4-1',
+      optionId: 'api-basic',
+      provider: 'OpenAI',
+      channel: 'native_api',
+      region: null,
+      valuationDate: '2026-09-28',
+    }
+    const conditions = { contextTokens: { from: 0, until: 200000 } }
+    const release = syntheticRelease({
+      options: base.options.map((option) =>
+        option.kind === 'api' && option.id === query.optionId
+          ? {
+              ...option,
+              priceSelection: {
+                query,
+                revisions: [
+                  priceRevisionInput({ optionId: query.optionId, conditions }),
+                  priceRevisionInput({
+                    id: 'output-revision',
+                    optionId: query.optionId,
+                    dimension: 'output_token',
+                    conditions,
+                  }),
+                ],
+              },
+            }
+          : option,
+      ),
+    })
+    const scenario = withWorkload(syntheticScenario(), 'chat', {
+      demand: { inputTokensPerRequest: '200000' },
+    })
+    const overview = await overviewWith(release, scenario)
+    expect(overview.options.find(({ optionId }) => optionId === query.optionId)?.priced).toBe(false)
+  })
+
   it('계산할 때 기준정보 릴리스를 한 번만 조회한다', async () => {
     // Arrange
     const { referenceData, calculate } = createUseCase()

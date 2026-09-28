@@ -4,6 +4,7 @@ import { Decimal } from '@/domain/value-objects/decimal'
 import {
   isCatalogDate,
   pricePerQuantity,
+  priceRevisionOf,
   type PriceConditions,
   type PriceDimension,
   type PriceRevision,
@@ -51,6 +52,51 @@ export type PriceResolution =
       readonly code: PriceResolutionCode
       readonly candidateIds: readonly string[]
     }
+
+/** 발행한 후보와 평가 조건을 고정한다. 요청당 컨텍스트·캐시·배치는 실제 사용량마다 적용한다. */
+export interface PriceSelection {
+  readonly query: Omit<PriceQuery, 'dimension' | 'contextTokens' | 'cacheTtlSeconds' | 'batch'>
+  readonly revisions: readonly PriceRevision[]
+}
+
+export function priceSelectionOf(selection: PriceSelection): PriceSelection {
+  validateQuery({ ...selection.query, dimension: 'input_token' })
+  if (new Set(selection.revisions.map(({ id }) => id)).size !== selection.revisions.length)
+    throw new PlatformDomainError(
+      'VALIDATION_FAILED',
+      '고정 가격 선택에 같은 개정 ID를 두 번 포함할 수 없다.',
+    )
+  const { conversionRates } = selection.query
+  return Object.freeze({
+    query: Object.freeze({
+      ...selection.query,
+      scope: Object.freeze({ ...selection.query.scope }),
+      ...(conversionRates === undefined
+        ? {}
+        : {
+            conversionRates: Object.freeze(
+              conversionRates.map((rate) => {
+                requirePositive(rate.perUsd, 'conversionRate')
+                return Object.freeze({ ...rate })
+              }),
+            ),
+          }),
+    }),
+    revisions: Object.freeze(selection.revisions.map(priceRevisionOf)),
+  })
+}
+
+/** 한 대안의 고정 선택에 다른 대안의 조회나 후보를 섞을 수 없다. */
+export function validatePriceSelectionOwner(selection: PriceSelection, optionId: string): void {
+  if (
+    selection.query.optionId !== optionId ||
+    selection.revisions.some((price) => price.optionId !== optionId)
+  )
+    throw new PlatformDomainError(
+      'VALIDATION_FAILED',
+      '가격 선택의 대안 ID와 계산 대안 ID가 다르다.',
+    )
+}
 
 function incomplete(
   code: PriceResolutionCode,
@@ -166,9 +212,20 @@ function selectPrice(
     return incomplete('PRICE_CONDITION_UNSUPPORTED', eligible)
   if (eligible.length !== 1) return incomplete('PRICE_AMBIGUOUS', eligible)
   const price = eligible[0]!
+  const normalized = normalizePriceRevision(price, query.conversionRates)
+  return normalized.status === 'resolved'
+    ? Object.freeze({ ...normalized, usedPublicFallback })
+    : normalized
+}
+
+/** 가격 ID를 이미 고정한 목록 검사와 조건 선택이 같은 단위·고정 환율 환산을 사용한다. */
+export function normalizePriceRevision(
+  price: PriceRevision,
+  conversionRates?: PriceQuery['conversionRates'],
+): PriceResolution {
   let currencyPerUsd = Decimal.ONE
   if (price.currency !== 'USD') {
-    const rates = query.conversionRates?.filter(
+    const rates = conversionRates?.filter(
       (rate) =>
         rate.revisionId === price.conversionFxRevisionId && rate.currency === price.currency,
     )
@@ -182,17 +239,25 @@ function selectPrice(
     ? '1000000'
     : '1'
   try {
+    const nativeRate = pricePerQuantity(price, unitQuantity)
+    const rateUsd = nativeRate.dividedBy(currencyPerUsd)
+    const nativeUpfront =
+      price.conditions.upfrontAmount === undefined
+        ? undefined
+        : Decimal.parse(price.conditions.upfrontAmount)
+    const upfrontUsd = nativeUpfront?.dividedBy(currencyPerUsd)
+    if (
+      (nativeRate.isPositive() && rateUsd.isZero()) ||
+      (nativeUpfront?.isPositive() && upfrontUsd?.isZero())
+    )
+      return incomplete('PRICE_CONDITION_UNSUPPORTED', [price])
     return Object.freeze({
       status: 'resolved',
       price,
       unitQuantity,
-      rateUsd: pricePerQuantity(price, unitQuantity).dividedBy(currencyPerUsd),
-      ...(price.conditions.upfrontAmount === undefined
-        ? {}
-        : {
-            upfrontUsd: Decimal.parse(price.conditions.upfrontAmount).dividedBy(currencyPerUsd),
-          }),
-      usedPublicFallback,
+      rateUsd,
+      ...(upfrontUsd === undefined ? {} : { upfrontUsd }),
+      usedPublicFallback: false,
     })
   } catch (error) {
     if (error instanceof PlatformDomainError && error.code === 'VALIDATION_FAILED')

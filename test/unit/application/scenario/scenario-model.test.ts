@@ -16,6 +16,7 @@ import {
   withWorkload,
 } from '../../../support/application'
 import { d } from '../../../support/values'
+import { priceRevisionInput } from '../../../support/price-revision'
 
 const demandOf = (
   model: ReturnType<typeof buildScenarioModel>,
@@ -37,6 +38,43 @@ const optionOf = (
   )
 
 describe('buildScenarioModel', () => {
+  it('정적 단가를 비운 API 대안도 실제 가격 개정을 해석할 수 있으면 단가 확인 상태다', () => {
+    const base = syntheticRelease()
+    const query = {
+      scope: { kind: 'public' as const },
+      modelId: 'gpt-4-1',
+      optionId: 'api-basic',
+      provider: 'OpenAI',
+      channel: 'native_api',
+      region: null,
+      valuationDate: '2026-09-28',
+    }
+    const release = syntheticRelease({
+      options: base.options.map((option) =>
+        option.kind === 'api' && option.id === query.optionId
+          ? {
+              ...option,
+              pricing: {},
+              priceSelection: {
+                query,
+                revisions: [
+                  priceRevisionInput({ optionId: query.optionId }),
+                  priceRevisionInput({
+                    id: 'output-revision',
+                    optionId: query.optionId,
+                    dimension: 'output_token',
+                  }),
+                ],
+              },
+            }
+          : option,
+      ),
+    })
+    expect(
+      isPriced(optionOf(buildScenarioModel(syntheticScenario(), release), query.optionId)),
+    ).toBe(true)
+  })
+
   it('실제 약정 기간·선납액·과금 시간을 GPU 대안에 고정한다', () => {
     const base = syntheticRelease()
     const release = syntheticRelease({

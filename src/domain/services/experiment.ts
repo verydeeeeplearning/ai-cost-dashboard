@@ -432,16 +432,23 @@ function applyModelRouting(
     demands: Object.freeze(
       input.demands.flatMap((demand) => {
         const routedId = splits.get(demand.workloadId)
-        return routedId === undefined
-          ? [demand]
-          : [
-              { ...demand, monthly: scaleTokenVolume(demand.monthly, topShare) },
-              {
-                ...demand,
-                workloadId: routedId,
-                monthly: scaleTokenVolume(demand.monthly, routedShare),
-              },
-            ]
+        if (routedId === undefined) return [demand]
+        const topRequests = demand.monthlyRequests?.times(topShare)
+        return [
+          {
+            ...demand,
+            monthly: scaleTokenVolume(demand.monthly, topShare),
+            ...(topRequests === undefined ? {} : { monthlyRequests: topRequests }),
+          },
+          {
+            ...demand,
+            workloadId: routedId,
+            monthly: scaleTokenVolume(demand.monthly, routedShare),
+            ...(topRequests === undefined
+              ? {}
+              : { monthlyRequests: demand.monthlyRequests!.minus(topRequests) }),
+          },
+        ]
       }),
     ),
     selection: Object.freeze({
@@ -521,6 +528,19 @@ function applyContextReduction(
   const kept = Decimal.ONE.minus(reduction)
   const input: MixInput = {
     ...state.input,
+    workloads: Object.freeze(
+      state.input.workloads.map((workload) =>
+        appliedIds.has(workload.id)
+          ? createWorkload({
+              ...workload,
+              demandProfile: {
+                ...workload.demandProfile,
+                inputTokensPerRequest: workload.demandProfile.inputTokensPerRequest.times(kept),
+              },
+            })
+          : workload,
+      ),
+    ),
     demands: Object.freeze(
       state.input.demands.map((demand) =>
         appliedIds.has(demand.workloadId)

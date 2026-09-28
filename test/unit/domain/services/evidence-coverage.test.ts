@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { createGpuOption, createSeatOption } from '@/domain/entities/deployment-option'
-import { calculateApiCost } from '@/domain/services/api-cost'
+import {
+  createApiOption,
+  createGpuOption,
+  createSeatOption,
+} from '@/domain/entities/deployment-option'
+import { calculateApiCost, calculateApiOptionCost } from '@/domain/services/api-cost'
 import { compareWithBudget } from '@/domain/services/budget-comparison'
 import { currencyConversionOf } from '@/domain/services/currency-conversion'
 import { calculateDemand } from '@/domain/services/demand'
@@ -22,7 +26,13 @@ import { ExchangeRate } from '@/domain/value-objects/exchange-rate'
 import { createResponseTarget } from '@/domain/value-objects/response-target'
 import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
 import { tokenVolume } from '@/domain/value-objects/token-volume'
-import { capacityPeriod, gpuOptionProps, seatOptionProps } from '../../../support/builders'
+import {
+  apiOptionProps,
+  capacityPeriod,
+  gpuOptionProps,
+  seatOptionProps,
+} from '../../../support/builders'
+import { priceRevisionInput } from '../../../support/price-revision'
 import { d, usd } from '../../../support/values'
 
 // 각 계산 서비스를 같은 입력으로 두 번 실행해 결정성을 확인하고, 모든 근거를 수집한다.
@@ -50,6 +60,30 @@ function runAllCalculations() {
     tokenVolume(d('2000000'), d('500000')),
     { inputPerMillion: d('1'), outputPerMillion: d('4') },
     'USD',
+  )
+  const revisionApiCost = calculateApiOptionCost(
+    createApiOption(
+      apiOptionProps({
+        id: 'api-gpt-4-1',
+        priceSelection: {
+          query: {
+            scope: { kind: 'public' },
+            modelId: 'gpt-4-1',
+            optionId: 'api-gpt-4-1',
+            provider: 'OpenAI',
+            channel: 'native_api',
+            region: null,
+            valuationDate: '2026-09-28',
+          },
+          revisions: [
+            priceRevisionInput(),
+            priceRevisionInput({ id: 'price-output', dimension: 'output_token' }),
+          ],
+        },
+      }),
+    ),
+    [{ key: 'usage', volume: tokenVolume(d('2000000'), d('500000')) }],
+    d('1'),
   )
   const discountedApiCost = calculateApiCost(
     tokenVolume(d('2000000'), d('500000')),
@@ -200,6 +234,7 @@ function runAllCalculations() {
     apiCost.evidence,
     discountedApiCost.evidence,
     batchApiCost.evidence,
+    ...revisionApiCost.usageCosts.map(({ calculation }) => calculation.evidence),
     sizing.evidence,
     ...[...selfHost.periods, ...purchase.periods, ...committedRental.periods].flatMap((period) => [
       period.sizing.evidence,
@@ -230,6 +265,7 @@ function runAllCalculations() {
       apiCost,
       discountedApiCost,
       batchApiCost,
+      revisionApiCost,
       sizing,
       selfHost,
       committedRental,

@@ -81,7 +81,16 @@ export function toScenarioOverview({
     options: release.options.flatMap((template) =>
       model.options
         .filter(({ id }) => id === template.id)
-        .map((option) => optionOverview(template, option, pricingCondition)),
+        .map((option) => {
+          const selected = model.workloads.filter(
+            ({ id }) => model.input.selection[id] === option.id,
+          )
+          const priced =
+            selected.length === 0
+              ? isPriced(option, model.workloads)
+              : selected.every((workload) => isPriced(option, [workload]))
+          return optionOverview(template, option, pricingCondition, priced)
+        }),
     ),
     throughput: toThroughputDto(model.throughput),
     exchangeRates: release.exchangeRates.map((rate) => ({
@@ -205,6 +214,7 @@ function optionOverview(
   template: DeploymentOptionTemplate,
   option: DeploymentOption,
   pricingCondition: RentalPricingCondition,
+  priced: boolean,
 ): OptionOverviewDto {
   const pair = pairOf(template, option)
   const common = {
@@ -213,7 +223,7 @@ function optionOverview(
     model: template.model,
     qualityTier: template.qualityTier,
     dataEnvironment: template.dataEnvironment,
-    priced: isPriced(option),
+    priced,
     boundary: costBoundaryOf(option),
     readiness: readinessOverview(template, option),
     responseSpeed: responseSpeedOverview(pair),

@@ -44,6 +44,7 @@ export interface WorkloadMonthlyDemand {
   readonly monthly: TokenVolume
   /** 업무 사용자 수다. 좌석형 대안의 좌석 수와 비용 배분에 사용한다. */
   readonly users: Decimal
+  readonly monthlyRequests?: Decimal
 }
 
 export interface MixInput {
@@ -146,7 +147,14 @@ export function buildDeploymentMix(input: MixInput): MixResult {
   const optionPeriods = selected.flatMap(({ option, workloadIds }) => {
     switch (option.kind) {
       case 'api':
-        return apiOptionPeriods(option, workloadIds, input.periods, demandOf, billingOf)
+        return apiOptionPeriods(
+          option,
+          workloadIds,
+          input.periods,
+          demandOf,
+          billingOf,
+          input.workloads,
+        )
       case 'gpu':
         return gpuOptionPeriods(option, workloadIds, input.periods, demandOf, targetOf)
       case 'seat':
@@ -303,6 +311,7 @@ function apiOptionPeriods(
   periods: readonly MixPeriod[],
   demandOf: DemandLookup,
   billingOf: BillingLookup,
+  workloads: readonly Workload[],
 ): OptionPeriodEntry[] {
   return periods.map(({ periodId, months }) => {
     const optionCost = calculateApiOptionCost(
@@ -312,6 +321,15 @@ function apiOptionPeriods(
         return {
           key: workloadId,
           volume: scaleTokenVolume(demandOf(workloadId, periodId).monthly, months),
+          ...(option.priceSelection === undefined
+            ? {}
+            : {
+                inputTokensPerRequest: workloads.find(({ id }) => id === workloadId)!.demandProfile
+                  .inputTokensPerRequest,
+                ...(demandOf(workloadId, periodId).monthlyRequests === undefined
+                  ? {}
+                  : { requests: demandOf(workloadId, periodId).monthlyRequests!.times(months) }),
+              }),
           ...(billing === undefined ? {} : { billing }),
         }
       }),

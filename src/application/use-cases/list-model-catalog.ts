@@ -37,6 +37,7 @@ import { runUseCase } from '@/application/scenario/prepare-scenario'
 import { validateModelCatalogPrices } from '@/application/reference-data/validate-model-catalog-prices'
 import { ModelNameIndex, priceAgreementOf } from '@/domain/services/model-catalog'
 import type { Decimal } from '@/domain/value-objects/decimal'
+import { resolvePrice } from '@/domain/platform/catalog/resolve-price'
 
 /** 대안의 모델 표기에서 모델 이름을 구분하는 문자열이다. 예를 들어 'Llama 4 Scout, Nemotron 3 Super'다. */
 const MODEL_NAME_SEPARATOR = ', '
@@ -248,8 +249,13 @@ function modelDto(
     modern ? records.workbookPrices : sortedBySource(records.workbookPrices)
   ).map((record) => workbookPriceDto(record, money))
   const current = records.optionTokenPrices.filter((price) => price.recordPurpose === 'calculation')
+  const recordedCalculations = workbookPrices.filter(
+    (price) => price.recordPurpose === 'calculation',
+  )
   const choices = new Set(
-    current.map((price) => JSON.stringify([price.priceRevisionId, price.outputPriceRevisionId])),
+    (current.length === 0 ? recordedCalculations : current).map((price) =>
+      JSON.stringify([price.priceRevisionId, price.outputPriceRevisionId]),
+    ),
   )
   const listPrice = modern
     ? choices.size === 1
@@ -276,7 +282,12 @@ function modelDto(
       .map((alias) => ({ name: alias.name, ...sourceOf(alias) })),
     channels: SUPPLY_CHANNELS.filter((channel) => rows[channel] > 0),
     ...(listPrice === undefined ? {} : { listPrice }),
-    ...(modern ? { priceSelectionRequired: choices.size > 1 } : {}),
+    ...(modern
+      ? {
+          priceSelectionRequired:
+            choices.size > 1 || (current.length === 0 && recordedCalculations.length > 0),
+        }
+      : {}),
     priceAgreement: modern
       ? calculationPriceAgreement(tokenPrices)
       : priceAgreementOf(records.workbookPrices),
@@ -348,6 +359,30 @@ function apiOptionPrice(
   modern: boolean,
   modelId: string | undefined,
 ): TokenPriceDto | undefined {
+  if (modern && option.priceSelection !== undefined) {
+    if (option.priceSelection.query.modelId !== modelId) return undefined
+    const input = resolvePrice(
+      { ...option.priceSelection.query, dimension: 'input_token' },
+      option.priceSelection.revisions,
+    )
+    const output = resolvePrice(
+      { ...option.priceSelection.query, dimension: 'output_token' },
+      option.priceSelection.revisions,
+    )
+    if (input.status !== 'resolved' || output.status !== 'resolved') return undefined
+    return {
+      source: 'deployment_option',
+      recordedName: option.model,
+      recordPurpose: 'calculation',
+      modelId,
+      inputPerMillion: money(input.rateUsd),
+      outputPerMillion: money(output.rateUsd),
+      priceRevisionId: input.price.id,
+      outputPriceRevisionId: output.price.id,
+      sourceRef: input.price.id,
+      option: ref,
+    }
+  }
   const { inputPerMillion, outputPerMillion } = option.pricing
   if (inputPerMillion === undefined || outputPerMillion === undefined) {
     return undefined

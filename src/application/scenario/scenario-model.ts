@@ -44,6 +44,8 @@ import {
   type ThroughputPoint,
 } from '@/domain/value-objects/throughput-curve'
 import { required } from './required'
+import { resolvePrice } from '@/domain/platform/catalog/resolve-price'
+import { hasUnsupportedApiConditions } from '@/domain/services/api-cost'
 
 export interface ScenarioPeriod {
   readonly periodId: string
@@ -405,6 +407,7 @@ function optionOf(
     return createApiOption({
       ...base,
       channel: template.channel,
+      ...(template.priceSelection === undefined ? {} : { priceSelection: template.priceSelection }),
       pricing: {
         inputPerMillion,
         outputPerMillion,
@@ -531,9 +534,31 @@ function subscriptionOf(
 }
 
 /** 계산에 필요한 단가가 있는지 확인한다. API 대안은 입력·출력 단가가 모두 있어야 한다. */
-export function isPriced(option: DeploymentOption): boolean {
+export function isPriced(option: DeploymentOption, workloads: readonly Workload[] = []): boolean {
   switch (option.kind) {
     case 'api':
+      if (option.priceSelection !== undefined) {
+        const contexts =
+          workloads.length === 0
+            ? [undefined]
+            : workloads.map(({ demandProfile }) => demandProfile.inputTokensPerRequest)
+        return contexts.some((context) =>
+          (['input_token', 'output_token'] as const).every((dimension) => {
+            const tokens = context?.isInteger() ? Number(context.toString()) : undefined
+            const price = resolvePrice(
+              {
+                ...option.priceSelection!.query,
+                dimension,
+                ...(tokens === undefined || !Number.isSafeInteger(tokens)
+                  ? {}
+                  : { contextTokens: tokens }),
+              },
+              option.priceSelection!.revisions,
+            )
+            return price.status === 'resolved' && !hasUnsupportedApiConditions(price.price)
+          }),
+        )
+      }
       return (
         option.pricing.inputPerMillion !== undefined &&
         option.pricing.outputPerMillion !== undefined

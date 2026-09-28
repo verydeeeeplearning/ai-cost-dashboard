@@ -108,13 +108,17 @@ export function crossoverBasisOf(
   }
   const usageMix = model.workloads
     .filter(({ id }) => workloadIds.includes(id))
-    .map(({ id, responseTarget }) => {
+    .map(({ id, responseTarget, demandProfile }) => {
       const demand = model.demands.find(
         ({ workloadId, periodId }) => workloadId === id && periodId === shareSource.period.periodId,
       )
       return Object.freeze({
         key: id,
         weight: demand === undefined ? Decimal.ZERO : totalTokens(demand.result.monthly),
+        demandProfile: Object.freeze({
+          inputTokensPerRequest: demandProfile.inputTokensPerRequest,
+          outputTokensPerRequest: demandProfile.outputTokensPerRequest,
+        }),
         ...(responseTarget === undefined ? {} : { responseTarget }),
       })
     })

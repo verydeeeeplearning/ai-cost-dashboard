@@ -4,6 +4,7 @@ import {
   type GpuDeploymentOption,
 } from '@/domain/entities/deployment-option'
 import { InvalidArgumentError, InvalidInputError } from '@/domain/errors/domain-error'
+import type { WorkloadDemandProfile } from '@/domain/entities/workload'
 import {
   requireAtLeast,
   requireBetween,
@@ -40,6 +41,11 @@ export interface UsageComponent {
   /** 월 사용량을 나누는 비중이다. 예를 들어 기준 기간의 업무별 월 토큰이다. */
   readonly weight: Decimal
   readonly responseTarget?: ResponseTarget
+  /** API 가격 조건과 입력·출력 비중은 해당 업무의 요청당 토큰으로 판단한다. */
+  readonly demandProfile?: Pick<
+    WorkloadDemandProfile,
+    'inputTokensPerRequest' | 'outputTokensPerRequest'
+  >
 }
 
 /** 월 비용을 비교하는 API 대안과 자체 운영 대안이다. */
@@ -139,10 +145,12 @@ export function apiMonthlyCostDetailAt(
   api: ApiDeploymentOption,
   inputShare: Decimal,
   monthlyTokens: Decimal,
+  usageMix?: readonly UsageComponent[],
 ): MonthlyCostDetail {
   requireBetween(inputShare, Decimal.ZERO, Decimal.ONE, 'inputShare')
   requireNonNegative(monthlyTokens, 'monthlyTokens')
-  const result = apiMonthlyResult(api, inputShare, monthlyTokens)
+  validateUsageMix(usageMix)
+  const result = apiMonthlyResult(api, inputShare, monthlyTokens, usageMix)
   const detail: MonthlyCostDetail = {
     cost: result.total,
     evidence: Object.freeze([
@@ -318,9 +326,13 @@ function validateUsageMix(usageMix: readonly UsageComponent[] | undefined): void
     return
   }
   const keys = new Set<string>()
-  for (const { key, weight } of usageMix) {
+  for (const { key, weight, demandProfile } of usageMix) {
     requireIdentifier(key, 'usageMix')
     requireNonNegative(weight, 'usageMix')
+    if (demandProfile !== undefined) {
+      requireNonNegative(demandProfile.inputTokensPerRequest, 'inputTokensPerRequest')
+      requireNonNegative(demandProfile.outputTokensPerRequest, 'outputTokensPerRequest')
+    }
     if (keys.has(key)) {
       throw new InvalidInputError('usageMix', `같은 키의 업무가 두 번 있다: '${key}'`)
     }
@@ -341,10 +353,11 @@ function totalWeightOf(usageMix: readonly UsageComponent[]): Decimal {
 function loadsOf(
   monthlyTokens: Decimal,
   usageMix: readonly UsageComponent[] | undefined,
+  forceSplit = false,
 ): GpuLoad[] {
   if (
     usageMix === undefined ||
-    usageMix.every(({ responseTarget }) => responseTarget === undefined)
+    (!forceSplit && usageMix.every(({ responseTarget }) => responseTarget === undefined))
   ) {
     return [{ key: MONTHLY_USAGE_KEY, monthlyTokens }]
   }
@@ -379,14 +392,33 @@ function requireRental(option: GpuDeploymentOption): void {
 }
 
 function apiMonthlyCost(model: MonthlyCostModel, monthlyTokens: Decimal): CostValue {
-  return apiMonthlyResult(model.api, model.inputShare, monthlyTokens).total
+  return apiMonthlyResult(model.api, model.inputShare, monthlyTokens, model.usageMix).total
 }
 
 function apiMonthlyResult(
   api: ApiDeploymentOption,
   inputShare: Decimal,
   monthlyTokens: Decimal,
+  usageMix?: readonly UsageComponent[],
 ): ApiOptionCost {
+  if (api.priceSelection !== undefined && usageMix !== undefined) {
+    const usages = loadsOf(monthlyTokens, usageMix, true).map((load, index) => {
+      const profile = usageMix[index]!.demandProfile
+      const tokensPerRequest = profile?.inputTokensPerRequest.plus(profile.outputTokensPerRequest)
+      const share = tokensPerRequest?.isPositive()
+        ? profile!.inputTokensPerRequest.dividedBy(tokensPerRequest)
+        : inputShare
+      return {
+        key: load.key,
+        volume: splitTokenVolume(load.monthlyTokens, share),
+        ...(profile === undefined ? {} : { inputTokensPerRequest: profile.inputTokensPerRequest }),
+        ...(tokensPerRequest?.isPositive()
+          ? { requests: load.monthlyTokens.dividedBy(tokensPerRequest) }
+          : {}),
+      }
+    })
+    return calculateApiOptionCost(api, usages, ONE_MONTH)
+  }
   const usage = { key: MONTHLY_USAGE_KEY, volume: splitTokenVolume(monthlyTokens, inputShare) }
   return calculateApiOptionCost(api, [usage], ONE_MONTH)
 }

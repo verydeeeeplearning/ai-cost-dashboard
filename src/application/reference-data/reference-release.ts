@@ -14,6 +14,7 @@ import type { DataRequirement, UsageMode } from '@/domain/entities/workload'
 import type { CostComponent } from '@/domain/value-objects/cost-boundary'
 import type { Decimal } from '@/domain/value-objects/decimal'
 import type { QualityTier } from '@/domain/value-objects/quality-tier'
+import type { PriceSelection } from '@/domain/platform/catalog/resolve-price'
 
 /** 기준정보 값과 그 원본 위치다. 워크북 값은 셀 주소를 sourceRef에 기록한다. */
 export interface SourcedValue<T> {
@@ -101,6 +102,7 @@ interface OptionTemplateBase {
 export interface ApiOptionTemplate extends OptionTemplateBase {
   readonly kind: 'api'
   readonly channel: ApiChannel
+  readonly priceSelection?: PriceSelection
   /** 입력과 출력은 별도 가격 개정이며, 실제 계산에 사용한 개정을 가리킨다. */
   readonly priceReferences?: {
     readonly modelId: string

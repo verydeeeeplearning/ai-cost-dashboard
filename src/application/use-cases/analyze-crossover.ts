@@ -142,7 +142,7 @@ function crossoverView(
   const atUsage: { readonly optionId: string; readonly detail: MonthlyCostDetail }[] = [
     ...apiOptions.map((api) => ({
       optionId: api.id,
-      detail: apiMonthlyCostDetailAt(api, inputShare, monthlyTokens),
+      detail: apiMonthlyCostDetailAt(api, inputShare, monthlyTokens, usageMix),
     })),
     {
       optionId: selfHost.id,

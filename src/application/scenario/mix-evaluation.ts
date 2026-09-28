@@ -36,6 +36,7 @@ export function mixInputOf(model: ScenarioModel, selection: Selection): MixInput
       periodId,
       monthly: demand.monthly,
       users: demand.users,
+      monthlyRequests: demand.monthlyRequests,
     })),
     selection,
   }
