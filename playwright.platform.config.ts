@@ -95,6 +95,12 @@ export default defineConfig({
       dependencies: ['clerk-setup'],
       use: { ...devices['Desktop Chrome'] },
     },
+    {
+      name: 'share-link-save',
+      testMatch: /share-link-save\.spec\.ts/,
+      dependencies: ['clerk-setup'],
+      use: { ...devices['Desktop Chrome'] },
+    },
   ],
   webServer: [
     {
