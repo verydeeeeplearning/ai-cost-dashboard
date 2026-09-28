@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import type { OrganizationSummary } from '@/application/platform/dtos/me'
 import type { InvitationDto } from '@/application/platform/dtos/organizations'
 import type { CalculationFailureDto } from '@/application/platform/dtos/calculations'
@@ -20,11 +20,12 @@ import { ConfirmDialog } from './confirm-dialog'
 import { PlatformTable } from './platform-table'
 import styles from './organization-settings.module.css'
 
-type Tab = 'members' | 'invitations' | 'failures' | 'information'
+type Tab = 'members' | 'invitations' | 'links' | 'failures' | 'information'
 type OrganizationRole = OrganizationSummary['roles'][number]
 const TABS: readonly { readonly id: Tab; readonly label: string }[] = [
   { id: 'members', label: COPY.organizationSettings.members },
   { id: 'invitations', label: COPY.organizationSettings.invitations },
+  { id: 'links', label: '공개 링크' },
   { id: 'failures', label: '계산 실패' },
   { id: 'information', label: COPY.organizationSettings.information },
 ]
@@ -34,6 +35,7 @@ export interface OrganizationSettingsProps {
   readonly members: readonly MemberDto[]
   readonly invitations: readonly InvitationDto[]
   readonly calculationFailures?: readonly CalculationFailureDto[]
+  readonly publicLinks?: ReactNode
   readonly onChangeRoles: (userId: string, roles: readonly OrganizationRole[]) => Promise<void>
   readonly onRemoveMember: (userId: string) => Promise<void>
   readonly onInvite: (email: string, roles: readonly OrganizationRole[]) => Promise<void>
@@ -318,6 +320,8 @@ export function OrganizationSettings(props: OrganizationSettingsProps) {
                   </PlatformTable>
                 )}
               </>
+            ) : tab === 'links' ? (
+              (props.publicLinks ?? <p>공개 링크가 없다.</p>)
             ) : tab === 'failures' ? (
               <>
                 <h2>계산 실패</h2>

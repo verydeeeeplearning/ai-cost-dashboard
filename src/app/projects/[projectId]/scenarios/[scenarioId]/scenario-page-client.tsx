@@ -10,6 +10,7 @@ import type {
 } from '@/application/platform/dtos/projects'
 import type { CalculationRunDto } from '@/application/platform/dtos/calculations'
 import { ScenarioPage } from '@/presentation/components/platform/scenario-page'
+import { RevisionPublicLinks } from '@/app/public-links-clients'
 import { BaselineReasonDialog } from '@/presentation/components/platform/baseline-reason-dialog'
 import { platformScreenError } from '@/presentation/platform/platform-error'
 import { listAllPages } from '@/app/platform-pages'
@@ -109,6 +110,18 @@ export function ScenarioPageClient({
           targetProjects={data.targets}
           canWrite={organization?.permissions.includes('scenario.write') ?? false}
           canApprove={organization?.permissions.includes('budget.approve') ?? false}
+          publicLinks={
+            <RevisionPublicLinks
+              key={`${ownerId}:${data.revision.id}`}
+              api={context.api}
+              revisionId={data.revision.id}
+              canIssue={organization?.permissions.includes('scenario.write') ?? false}
+              canRevoke={Boolean(
+                organization?.permissions.includes('scenario.write') ||
+                organization?.permissions.includes('membership.manage'),
+              )}
+            />
+          }
           onApprove={setApprovalRunId}
           onSelectRevision={(id) => router.replace(`${path}?revision=${id}`, { scroll: false })}
           onRename={async (name) => {

@@ -45,16 +45,18 @@ function props() {
 }
 
 describe('OrganizationSettings', () => {
-  it('화살표 키로 탭 4개를 이동하고, 공개 링크 탭은 아직 표시하지 않는다', () => {
+  it('화살표 키로 공개 링크를 포함한 탭 5개를 이동한다', () => {
     render(<OrganizationSettings {...props()} />)
     const tabs = screen.getByRole('tablist', { name: '조직 설정' })
-    expect(within(tabs).getAllByRole('tab')).toHaveLength(4)
+    expect(within(tabs).getAllByRole('tab')).toHaveLength(5)
     expect(within(tabs).getByRole('tab', { name: '계산 실패' })).toBeInTheDocument()
-    expect(within(tabs).queryByRole('tab', { name: '공개 링크' })).not.toBeInTheDocument()
+    expect(within(tabs).getByRole('tab', { name: '공개 링크' })).toBeInTheDocument()
     fireEvent.keyDown(within(tabs).getByRole('tab', { name: '구성원' }), { key: 'ArrowRight' })
     expect(within(tabs).getByRole('tab', { name: '초대' })).toHaveAttribute('aria-selected', 'true')
     expect(screen.getByRole('tabpanel', { name: '초대' })).toBeVisible()
     fireEvent.keyDown(within(tabs).getByRole('tab', { name: '초대' }), { key: 'ArrowRight' })
+    expect(within(tabs).getByRole('tab', { name: '공개 링크' })).toHaveFocus()
+    fireEvent.keyDown(within(tabs).getByRole('tab', { name: '공개 링크' }), { key: 'ArrowRight' })
     expect(within(tabs).getByRole('tab', { name: '계산 실패' })).toHaveFocus()
     fireEvent.keyDown(within(tabs).getByRole('tab', { name: '계산 실패' }), { key: 'ArrowRight' })
     expect(within(tabs).getByRole('tab', { name: '조직 정보' })).toHaveFocus()

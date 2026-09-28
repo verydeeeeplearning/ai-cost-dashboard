@@ -11,6 +11,7 @@ import type { OrganizationRole } from '@/domain/platform/access/roles'
 import { listAllPages } from '@/app/platform-pages'
 import { usePlatformApiClient } from '@/app/platform-services'
 import { OrganizationSettings } from '@/presentation/components/platform/organization-settings'
+import { OrganizationPublicLinks } from '@/app/public-links-clients'
 import { platformScreenError } from '@/presentation/platform/platform-error'
 
 const CURRENT_ORGANIZATION = 'ai-cost-dashboard:current-organization'
@@ -103,6 +104,9 @@ export function OrganizationSettingsClient() {
     <OrganizationSettings
       key={organizationId}
       organization={data.organization}
+      publicLinks={
+        <OrganizationPublicLinks key={organizationId} api={api} organizationId={organizationId} />
+      }
       members={data.members}
       invitations={data.invitations}
       calculationFailures={data.failures}

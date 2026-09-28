@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import type {
   ProjectDto,
   ScenarioDto,
@@ -20,11 +20,12 @@ import { ForkDialog, type ForkFields } from './fork-dialog'
 import { RunStatus } from './run-status'
 import styles from './platform-projects.module.css'
 
-type DetailTab = 'changes' | 'assumptions' | 'calculation'
+type DetailTab = 'changes' | 'assumptions' | 'calculation' | 'links'
 const TABS = [
   { id: 'changes', label: '입력 변경' },
   { id: 'assumptions', label: '가정' },
   { id: 'calculation', label: '계산 기록' },
+  { id: 'links', label: '공개 링크' },
 ] as const
 export interface ScenarioPageProps {
   readonly project: ProjectDto
@@ -35,6 +36,7 @@ export interface ScenarioPageProps {
   readonly targetProjects?: readonly ProjectDto[]
   readonly canWrite: boolean
   readonly canApprove: boolean
+  readonly publicLinks?: ReactNode
   readonly onSelectRevision: (id: string) => void
   readonly onRename: (name: string) => Promise<void>
   readonly onFork: (fields: ForkFields) => Promise<void>
@@ -360,6 +362,7 @@ export function ScenarioPage(props: ScenarioPageProps) {
                 </>
               )
             ) : null}
+            {tab === 'links' ? (props.publicLinks ?? <p>공개 링크가 없다.</p>) : null}
           </div>
         </section>
       </div>
