@@ -17,6 +17,14 @@ async function renderReport(scenario = syntheticScenario()) {
 const section = (name: string) => screen.getByRole('region', { name })
 
 describe('ReportView', () => {
+  it('근거 버튼이 있는 행 머리글의 이름에는 업무 이름만 포함한다', async () => {
+    const { report } = await reportFixture()
+    render(<ReportView report={report} onShowEvidence={vi.fn()} />)
+    const name = report.overview.workloads[0]!.name
+    const row = within(section('업무별 선택')).getByRole('rowheader', { name })
+    expect(row).toHaveAccessibleName(name)
+    expect(within(row).getByRole('button')).toHaveAccessibleName(/근거 보기$/)
+  })
   it('보고서 제목, 업무 묶음과 기간, 계산 실행 기록, 계산 기준을 표시한다', async () => {
     // Act
     const { report } = await renderReport()

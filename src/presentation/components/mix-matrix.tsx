@@ -110,6 +110,7 @@ export function MixMatrix(props: MixMatrixProps) {
           </p>
         )}
       </div>
+      <p className={styles.hint}>{COPY.matrix.allocationDescription}</p>
       <div
         className={styles.wrap}
         style={{ scrollPaddingLeft: STICKY_SCROLL_PADDING }}
@@ -230,6 +231,7 @@ function MatrixCell({
   missingComponents,
   ...handlers
 }: MatrixCellProps) {
+  const allocationId = useId()
   const label = COPY.matrix.cellLabel(workload.name, option.name)
   if (!cell.eligible || cell.cumulative === undefined) {
     const reasons = cell.violations.map(violationText).join(', ')
@@ -262,6 +264,8 @@ function MatrixCell({
     ...(cell.baseline ? [COPY.matrix.baseline] : []),
   ]
   const allocationHint = allocationHintOf(option)
+  const showAllocation = allocationHint !== undefined && cell.cumulative.status === 'calculated'
+  if (showAllocation) spoken.push(COPY.matrix.sharedAllocation)
   const model = modelSummary(option.model)
   return (
     <div className={styles.cellGroup}>
@@ -270,6 +274,7 @@ function MatrixCell({
         className={styles.cell}
         aria-pressed={cell.selected}
         aria-label={`${label}: ${spoken.join(', ')}`}
+        aria-describedby={showAllocation ? allocationId : undefined}
         onClick={() => handlers.onSelect(cell.workloadId, cell.optionId)}
       >
         <span className={styles.amount}>
@@ -302,13 +307,16 @@ function MatrixCell({
             <span>{COPY.matrix.deltaIfSelected(formatDelta(delta.value))}</span>
           ) : null}
           {cell.baseline ? <span className={styles.tag}>{COPY.matrix.baseline}</span> : null}
-          {allocationHint !== undefined && cell.cumulative.status === 'calculated' ? (
-            <span className={styles.allocation} title={allocationHint}>
-              {COPY.matrix.sharedAllocation}
-            </span>
+          {showAllocation ? (
+            <span className={styles.allocation}>{COPY.matrix.sharedAllocation}</span>
           ) : null}
         </span>
       </button>
+      {showAllocation ? (
+        <span id={allocationId} className={styles.srOnly}>
+          {allocationHint}
+        </span>
+      ) : null}
       <EvidenceButton
         label={COPY.matrix.evidenceLabel(workload.name, option.name)}
         onClick={() => handlers.onShowEvidence(cell.workloadId, cell.optionId)}

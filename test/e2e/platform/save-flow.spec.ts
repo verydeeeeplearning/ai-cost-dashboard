@@ -197,7 +197,11 @@ test('문맥 막대 상태 3개의 캡처와 높이에 따른 실험 효과 고�
       if (kind !== 'visitor')
         await expect(target.getByRole('link', { name: '내 계정', exact: true })).toBeVisible()
       expect(
-        await target.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
+        await target.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.getBoundingClientRect().width,
+        ),
       ).toBe(0)
       await target.screenshot({ path: resolve(directory, `${kind}-${width}x${height}.png`) })
       if (width! >= 1024 && width! < 2560) {

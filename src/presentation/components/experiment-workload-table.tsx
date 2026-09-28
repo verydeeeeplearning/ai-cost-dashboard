@@ -1,4 +1,5 @@
 import type { ExperimentsViewDto } from '@/application/dtos/experiments-view'
+import { useId } from 'react'
 import { COPY } from '@/presentation/copy'
 import { CostValueCell } from './cost-value-cell'
 import { EvidenceButton } from './evidence-button'
@@ -23,6 +24,7 @@ export function ExperimentWorkloadTable({
   workloadName,
   onShowEvidence,
 }: ExperimentWorkloadTableProps) {
+  const labelId = useId()
   const copy = COPY.experiments.workloadTable
   const kinds = view.experiments.flatMap(({ kind, outcome }) =>
     outcome === undefined ? [] : [kind],
@@ -74,9 +76,11 @@ export function ExperimentWorkloadTable({
           <tbody>
             {view.workloads.map((workload) => (
               <tr key={workload.workloadId}>
-                <th scope="row">
+                <th scope="row" aria-labelledby={`${labelId}-${workload.workloadId}`}>
                   <span className={styles.rowHead}>
-                    {workloadName(workload.workloadId)}
+                    <span id={`${labelId}-${workload.workloadId}`}>
+                      {workloadName(workload.workloadId)}
+                    </span>
                     {onShowEvidence === undefined ? null : (
                       <EvidenceButton
                         label={COPY.experimentEvidence.workloadButton(

@@ -1,4 +1,15 @@
 /* 디자인 토큰이다. 색은 중립색 중심이고 선택 상태에만 강조색을 쓴다. 상태는 색과 함께 기호와 문구로 구분한다. */
+/* 입력 오류로 세로 스크롤 막대가 나타나도 입력 칸의 가로 위치를 유지한다. */
+html {
+  scrollbar-gutter: stable;
+}
+
+@media print {
+  html {
+    scrollbar-gutter: auto;
+  }
+}
+
 :root {
   color-scheme: light;
   --bg: #f3f4f6;

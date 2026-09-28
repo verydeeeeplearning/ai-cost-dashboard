@@ -283,6 +283,7 @@ function SaveSection({
   const [nameError, setNameError] = useState<string>()
   const [takenName, setTakenName] = useState<string>()
   const [message, setMessage] = useState('')
+  const [savedMessage, setSavedMessage] = useState<{ id: string; savedAt: string }>()
 
   const save = (overwrite: boolean) =>
     run(async () => {
@@ -291,9 +292,11 @@ function SaveSection({
       if (!overwrite && lastSaved?.name === name.trim() && lastSaved.scenario === scenario) {
         setTakenName(undefined)
         setMessage(copy.saved(lastSaved.name))
+        setSavedMessage({ id: lastSaved.id, savedAt: lastSaved.savedAt })
         return
       }
       setMessage('')
+      setSavedMessage(undefined)
       const result = await services.saveScenario({ name, scenario, overwrite })
       if (result.ok) {
         setTakenName(undefined)
@@ -303,6 +306,7 @@ function SaveSection({
             ? copy.overwritten(result.value.name)
             : copy.saved(result.value.name),
         )
+        setSavedMessage({ id: result.value.id, savedAt: result.value.savedAt })
         if (overwrite) {
           // 초점을 가진 '바꿔 저장' 버튼이 사라지므로 이름 칸으로 초점을 옮긴다.
           input.current?.focus()
@@ -391,7 +395,10 @@ function SaveSection({
         </div>
       )}
       <p role="status" className={styles.message}>
-        {message}
+        {savedMessage !== undefined &&
+        (savedMessage.id !== lastSaved?.id || savedMessage.savedAt !== lastSaved?.savedAt)
+          ? ''
+          : message}
       </p>
     </section>
   )

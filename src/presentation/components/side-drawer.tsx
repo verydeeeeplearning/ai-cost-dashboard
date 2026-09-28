@@ -106,7 +106,7 @@ export function SideDrawer({ title, onClose, children }: SideDrawerProps) {
 }
 
 /**
- * Tab 이동이 창의 처음이나 끝을 넘으면 반대쪽 끝으로 초점을 옮긴다. 초점이 창 밖에 있으면 창의 처음으로 옮긴다.
+ * Tab 이동이 창의 처음이나 끝을 넘으면 반대쪽 끝으로 초점을 옮긴다. 초점이 창 밖에 있으면 이동 방향에 맞춰 처음이나 끝으로 옮긴다.
  * 초점이 마지막 초점 요소 뒤나 처음 초점 요소 앞의 요소(예를 들어 tabIndex가 -1인 목록 제목)에 있어도 같다. 화면에
  * 그리지 않는 요소(예를 들어 접힌 영역의 입력 칸)는 초점을 받을 수 없으므로 처음과 끝에서 뺀다.
  */
@@ -125,7 +125,8 @@ function keepFocusInside(event: KeyboardEvent, drawer: HTMLElement | null) {
   const active = document.activeElement
   if (active === null || !drawer.contains(active)) {
     event.preventDefault()
-    first.focus()
+    if (event.shiftKey) last.focus()
+    else first.focus()
   } else if (event.shiftKey && (active === first || precedes(active, first))) {
     event.preventDefault()
     last.focus()

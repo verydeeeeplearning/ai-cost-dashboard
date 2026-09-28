@@ -164,7 +164,9 @@ test('새 화면 4개는 해상도 5개에서 문서 가로 넘침 없이 표시
       await page.goto(route.path)
       await expect(page.getByRole('table', { name: route.ready, exact: true })).toBeVisible()
       const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - window.innerWidth,
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.getBoundingClientRect().width,
       )
       expect(overflow).toBeLessThanOrEqual(0)
       await page.screenshot({ path: resolve(directory, `${route.name}-${width}x${height}.png`) })

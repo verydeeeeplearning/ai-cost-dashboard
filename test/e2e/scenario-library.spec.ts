@@ -16,6 +16,17 @@ async function saveAs(page: Page, name: string) {
 }
 
 test.describe('시나리오 저장·불러오기', () => {
+  test('창 밖 초점에서 Shift+Tab을 누르면, 창의 마지막 요소로 초점이 이동한다', async ({
+    page,
+  }) => {
+    await page.goto('/mix')
+    await saveAs(page, '초점 순환안')
+    await bar(page)
+      .getByRole('button', { name: '브라우저 저장·불러오기' })
+      .evaluate((button) => (button as HTMLElement).focus())
+    await page.keyboard.press('Shift+Tab')
+    await expect(library(page).getByRole('button', { name: '삭제', exact: true })).toBeFocused()
+  })
   test('직원 수를 바꾼 시나리오를 저장하고, 다른 값으로 바꿔 새로 고친 뒤 불러오면 저장한 값으로 다시 계산한다', async ({
     page,
   }) => {

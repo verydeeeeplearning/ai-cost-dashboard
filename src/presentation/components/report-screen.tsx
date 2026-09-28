@@ -137,6 +137,8 @@ function ReportActions({ scenario, services, print, download }: ReportActionsPro
   const [exporting, setExporting] = useState(false)
   // 상태 갱신이 반영되기 전에 버튼을 다시 눌러도 파일을 두 번 만들지 않도록, 진행 여부를 즉시 기록한다.
   const exportingRef = useRef(false)
+  const cooldown = useRef<ReturnType<typeof setTimeout>>(undefined)
+  useEffect(() => () => clearTimeout(cooldown.current), [])
   const [notice, setNotice] = useState<Notice>()
   const noticeCount = useRef(0)
 
@@ -152,10 +154,12 @@ function ReportActions({ scenario, services, print, download }: ReportActionsPro
     exportingRef.current = true
     setExporting(true)
     setMessage(copy.exporting)
+    let downloaded = false
     try {
       const result = await services.exportJson(scenario)
       if (result.ok) {
         download(result.value)
+        downloaded = true
         setMessage(copy.exported(result.value.fileName))
       } else {
         setMessage(copy.exportFailed(result.error.code))
@@ -163,8 +167,12 @@ function ReportActions({ scenario, services, print, download }: ReportActionsPro
     } catch {
       setMessage(copy.exportUnexpected)
     } finally {
-      exportingRef.current = false
-      setExporting(false)
+      const finish = () => {
+        exportingRef.current = false
+        setExporting(false)
+      }
+      if (downloaded) cooldown.current = setTimeout(finish, 1000)
+      else finish()
     }
   }
 

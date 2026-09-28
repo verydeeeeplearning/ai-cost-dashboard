@@ -273,6 +273,12 @@ describe('MixBuilder 예상하지 못한 오류', () => {
       '다시 계산하지 못해 이전 입력 기준 결과를 표시한다.',
     )
     expect(screen.getByTestId('mix-results')).toHaveAttribute('data-stale', 'true')
+    for (const value of ['51', '52']) {
+      await userEvent.clear(input)
+      await userEvent.type(input, value)
+      await screen.findByRole('alert')
+      expect(screen.getAllByRole('alert')).toHaveLength(1)
+    }
   })
 })
 

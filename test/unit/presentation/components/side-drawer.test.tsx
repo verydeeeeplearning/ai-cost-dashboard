@@ -18,6 +18,19 @@ function TypingParent({ onClose }: { readonly onClose: (text: string) => void })
 }
 
 describe('SideDrawer', () => {
+  it('창 밖 초점에서 Shift+Tab을 누르면, 창의 마지막 요소로 초점을 옮긴다', async () => {
+    render(
+      <>
+        <button type="button">배경</button>
+        <SideDrawer title="창" onClose={vi.fn()}>
+          <button type="button">마지막</button>
+        </SideDrawer>
+      </>,
+    )
+    screen.getByRole('button', { name: '배경' }).focus()
+    await userEvent.tab({ shift: true })
+    expect(screen.getByRole('button', { name: '마지막' })).toHaveFocus()
+  })
   it('열리면 닫기 버튼에 초점을 두고, 닫히면 열기 전에 초점이 있던 요소로 초점을 돌려준다', async () => {
     // Arrange
     function Opener() {

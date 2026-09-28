@@ -368,6 +368,7 @@ function WorkloadTable({
   readonly onShowEvidence: ShowEvidence
 }) {
   const copy = COPY.reportPage.workloadsTable
+  const labelId = useId()
   return (
     <ScrollRegion label={COPY.scrollRegion.table(SECTIONS.workloads)} className={styles.scroll}>
       <table className={styles.table}>
@@ -390,8 +391,8 @@ function WorkloadTable({
         <tbody>
           {reportWorkloadRows(report).map((row) => (
             <tr key={row.workloadId}>
-              <th scope="row">
-                {row.name}
+              <th scope="row" aria-labelledby={`${labelId}-${row.workloadId}`}>
+                <span id={`${labelId}-${row.workloadId}`}>{row.name}</span>
                 {onShowEvidence === undefined ? null : (
                   <EvidenceButton
                     label={row.evidenceLabel}

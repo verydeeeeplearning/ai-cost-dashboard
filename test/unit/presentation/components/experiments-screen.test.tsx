@@ -49,6 +49,13 @@ function setup(
 const lastScenario = (mock: Mock) => mock.mock.calls.at(-1)?.[0] as ScenarioInput
 
 describe('ExperimentsScreen', () => {
+  it('근거 버튼이 있는 업무 행 머리글은 업무 이름만 읽는다', async () => {
+    setup()
+    const table = await screen.findByRole('table', { name: '업무별 실험 효과' })
+    const row = within(table).getByRole('rowheader', { name: '업무 chat' })
+    expect(row).toHaveAccessibleName('업무 chat')
+    expect(within(row).getByRole('button')).toHaveAccessibleName(/근거 보기$/)
+  })
   it('실험 6종을 꺼진 상태로 표시하고, 기준 시나리오의 누적 비용을 표시한다', async () => {
     // Act
     setup()
@@ -526,6 +533,11 @@ describe('ExperimentsScreen', () => {
     expect(screen.getByRole('status', { name: '계산 상태' })).toHaveTextContent(
       '다시 계산하지 못해 이전 입력 기준 결과를 표시한다.',
     )
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      await user.click(toggle)
+      await screen.findByRole('alert')
+      expect(screen.getAllByRole('alert')).toHaveLength(1)
+    }
   })
 })
 

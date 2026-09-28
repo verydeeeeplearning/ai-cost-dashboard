@@ -149,6 +149,18 @@ describe('ScenarioLibrary 목록', () => {
 })
 
 describe('ScenarioLibrary 저장', () => {
+  it('다른 탭이 방금 저장한 항목을 삭제하면, 저장 성공 알림을 지운다', async () => {
+    const repository = new FakeScenarioRepository()
+    renderLibrary({ repository })
+    const user = userEvent.setup()
+    await user.type(nameInput(), '삭제 대상')
+    await user.click(saveButton())
+    await within(dialog()).findByText("'삭제 대상' 시나리오를 저장했다.")
+    repository.entries.clear()
+    window.dispatchEvent(new StorageEvent('storage', { key: 'ai-cost-dashboard:scenario:deleted' }))
+    await within(dialog()).findByText('저장한 시나리오가 없다.')
+    expect(within(dialog()).queryByText("'삭제 대상' 시나리오를 저장했다.")).toBeNull()
+  })
   it('이름을 붙여 현재 시나리오를 저장하면 목록에 추가하고 저장했음을 알린다', async () => {
     // Arrange
     const scenario = syntheticScenario({ pricingCondition: 'on_demand' })
@@ -309,6 +321,7 @@ describe('ScenarioLibrary 저장', () => {
 
   it('저장이 끝나기 전에는 다시 저장하지 않는다', async () => {
     // Arrange
+    const repository = new FakeScenarioRepository()
     let finish: (result: Result<SavedScenarioResultDto>) => void = () => undefined
     const saveScenario = vi.fn(
       () =>
@@ -316,13 +329,17 @@ describe('ScenarioLibrary 저장', () => {
           finish = resolve
         }),
     )
-    renderLibrary({ services: { ...libraryServices(), saveScenario } })
+    renderLibrary({ services: { ...libraryServices(repository), saveScenario } })
     const user = userEvent.setup()
     await user.type(nameInput(), '예산 검토안')
 
     // Act
     await user.click(saveButton())
     await user.click(saveButton())
+    repository.entries.set(
+      'scenario-1',
+      savedEntry('scenario-1', '예산 검토안', '2026-09-26T09:00:00.000Z'),
+    )
     finish(
       success({
         id: 'scenario-1',
@@ -412,6 +429,7 @@ describe('ScenarioLibrary 저장', () => {
     await waitFor(async () =>
       expect(await entry('공동 검토안')).toHaveTextContent('2026-09-27 10:00'),
     )
+    expect(within(dialog()).queryByText("'공동 검토안' 시나리오를 저장했다.")).toBeNull()
 
     // Act
     await user.click(saveButton())

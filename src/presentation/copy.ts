@@ -382,6 +382,8 @@ export const COPY = {
     workloadHeader: '업무와 조건',
     blocked: '조건 불충족',
     sharedAllocation: '배분값',
+    allocationDescription:
+      '배분값은 GPU 또는 좌석형 대안의 전체 비용을 업무별로 나눈 금액이다. 배분 방법은 금액 근거에서 확인한다.',
     sharedAllocationHint:
       'GPU 대안의 비용 전체를 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다.',
     seatAllocationHint:

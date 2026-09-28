@@ -59,7 +59,7 @@ async function measure(page: Page): Promise<LayoutMetrics> {
         : parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)
     return {
       scrollWidth: document.documentElement.scrollWidth,
-      clientWidth: document.documentElement.clientWidth,
+      clientWidth: document.documentElement.getBoundingClientRect().width,
       nav: box(document.querySelector('nav[aria-label="화면"]')),
       bar: box(document.querySelector('header[aria-label="시나리오 정보"]')),
       main: box(main),
@@ -269,7 +269,9 @@ test.describe('조합 화면 배치', () => {
       const [layout, pageOverflow] = await Promise.all([
         conditionLayout(table),
         page.evaluate(
-          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.getBoundingClientRect().width,
         ),
       ])
 
@@ -1310,7 +1312,7 @@ test.describe('비용 절감 실험 화면 배치', () => {
         labels: labels.sort((a, b) => a.left - b.left),
         svgLeft: box.left,
         svgRight: box.right,
-        clientWidth: root.clientWidth,
+        clientWidth: root.getBoundingClientRect().width,
         scrollWidth: root.scrollWidth,
       }
     })
@@ -1556,7 +1558,7 @@ test.describe('모델·가격 목록 화면 배치', () => {
 
     const metrics = await page.evaluate(() => {
       const root = document.documentElement
-      return { scrollWidth: root.scrollWidth, clientWidth: root.clientWidth }
+      return { scrollWidth: root.scrollWidth, clientWidth: root.getBoundingClientRect().width }
     })
     const [listBox, detailBox, sectionBox] = await Promise.all([
       list.boundingBox(),
@@ -1609,7 +1611,7 @@ test.describe('시나리오 저장·불러오기 배치', () => {
           width: box.width,
           top: box.top,
           height: box.height,
-          clientWidth: root.clientWidth,
+          clientWidth: root.getBoundingClientRect().width,
           clientHeight: root.clientHeight,
           scrollWidth: root.scrollWidth,
           drawerScrollWidth: node.scrollWidth,
@@ -1706,7 +1708,9 @@ test.describe('시나리오 저장·불러오기 배치', () => {
     const overflow = () =>
       dialog.evaluate((node) => ({
         drawer: node.scrollWidth - node.clientWidth,
-        page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        page:
+          document.documentElement.scrollWidth -
+          document.documentElement.getBoundingClientRect().width,
       }))
     await bar.getByRole('button', { name: '브라우저 저장·불러오기' }).click()
     await dialog.getByRole('textbox', { name: '시나리오 이름' }).fill(name)
@@ -1734,7 +1738,7 @@ test.describe('시나리오 저장·불러오기 배치', () => {
     await expect(status).toHaveText(`'${name}' 시나리오를 불러왔다.`)
     const metrics = await status.evaluate((node) => ({
       right: node.getBoundingClientRect().right,
-      clientWidth: document.documentElement.clientWidth,
+      clientWidth: document.documentElement.getBoundingClientRect().width,
       scrollWidth: document.documentElement.scrollWidth,
     }))
     expect(metrics.right).toBeLessThanOrEqual(metrics.clientWidth)

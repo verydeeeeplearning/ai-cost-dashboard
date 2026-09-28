@@ -49,6 +49,17 @@ async function setup(overrides: Partial<ReportServices> = {}) {
 const actions = () => screen.getByRole('complementary', { name: '보고서 작업' })
 
 describe('ReportScreen', () => {
+  it('JSON 파일을 내려받은 직후 다시 눌러도 1회만 생성하며, 1초 뒤에는 다시 내려받을 수 있다', async () => {
+    const { download, user } = await setup()
+    const button = await screen.findByRole('button', { name: 'JSON 내보내기' })
+    await user.click(button)
+    await new Promise((done) => setTimeout(done, 16))
+    await user.click(button)
+    expect(download).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(button).toHaveAttribute('aria-disabled', 'false'), { timeout: 1500 })
+    await user.click(button)
+    expect(download).toHaveBeenCalledTimes(2)
+  })
   it('보고서를 만드는 동안 진행 상태를 알리고, 만든 뒤 보고서와 보고서 작업 영역을 표시한다', async () => {
     // Arrange
     let resolve: (value: Result<ReportDto>) => void = () => undefined
@@ -159,7 +170,7 @@ describe('ReportScreen', () => {
     resolve({ ok: true, value: FILE })
 
     // Assert
-    await waitFor(() => expect(button).toHaveAttribute('aria-disabled', 'false'))
+    await waitFor(() => expect(button).toHaveAttribute('aria-disabled', 'false'), { timeout: 1500 })
     expect(exportJson).toHaveBeenCalledTimes(1)
     expect(download).toHaveBeenCalledTimes(1)
   })

@@ -60,6 +60,18 @@ async function boxOf(page: Page, selector: Parameters<Page['getByRole']>) {
 }
 
 test.describe('검토 보고서 화면', () => {
+  test('JSON 내보내기를 16ms 간격으로 두 번 눌러도 파일은 1개만 내려받는다', async ({ page }) => {
+    await openReport(page)
+    const downloads: string[] = []
+    page.on('download', (download) => downloads.push(download.suggestedFilename()))
+    const button = reportActions(page).getByRole('button', { name: 'JSON 내보내기' })
+    await button.click()
+    await expect(button).toHaveAttribute('aria-disabled', 'true')
+    await page.waitForTimeout(16)
+    await button.click({ force: true })
+    await expect(button).toHaveAttribute('aria-disabled', 'false')
+    expect(downloads).toHaveLength(1)
+  })
   test('이동 막대에서 보고서로 이동하면 요약 화면과 같은 계산 실행 ID와 결론 문장을 표시한다', async ({
     page,
   }) => {
@@ -201,7 +213,7 @@ test.describe('검토 보고서 화면', () => {
       const article = document.querySelector('article')
       return {
         scrollWidth: document.documentElement.scrollWidth,
-        clientWidth: document.documentElement.clientWidth,
+        clientWidth: document.documentElement.getBoundingClientRect().width,
         article: article?.getBoundingClientRect().width ?? Number.NaN,
         articleRight: article?.getBoundingClientRect().right ?? Number.NaN,
         tables: Array.from(article?.querySelectorAll('table') ?? []).map((table) => ({
@@ -405,7 +417,9 @@ test.describe('검토 보고서 화면 배치', () => {
       reportActions(page).getByRole('button', { name: 'JSON 내보내기' }),
     ).toBeInViewport()
     const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.getBoundingClientRect().width,
     )
     expect(overflow).toBe(0)
   })

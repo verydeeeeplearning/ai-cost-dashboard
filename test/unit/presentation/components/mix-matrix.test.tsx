@@ -361,7 +361,7 @@ describe('MixMatrix 좌석형 대안', () => {
     const cell = cellButton('업무 chat · 팀 좌석 구독')
     expect(within(cell).getAllByText('사용량 한도 초과분 제외')).toHaveLength(1)
     expect(cell).toHaveAccessibleName(expect.stringContaining('사용량 한도 초과분 제외'))
-    expect(within(cell).getByTitle(SEAT_ALLOCATION_HINT)).toHaveTextContent('배분값')
+    expect(cell).toHaveAccessibleDescription(SEAT_ALLOCATION_HINT)
   })
 
   it('사용량 한도 경고는 대안 종류가 아니라 칸의 확인 필요 조건으로 표시한다', async () => {
@@ -391,6 +391,19 @@ describe('MixMatrix 좌석형 대안', () => {
  * 균등 배분 규칙을 적용하고, 셀의 기간마다 규칙이 다를 수 있기 때문이다.
  */
 describe('MixMatrix 배분값 표시와 설명', () => {
+  it('GPU 셀의 배분값은 키보드와 낭독기 설명에 포함되고, 화면에도 설명한다', async () => {
+    await renderMatrix()
+    const button = cellButton('업무 chat · GPU 임대')
+    expect(button).toHaveAccessibleName(/배분값/)
+    expect(button).toHaveAccessibleDescription(GPU_ALLOCATION_HINT)
+    expect(
+      screen.getByText(
+        '배분값은 GPU 또는 좌석형 대안의 전체 비용을 업무별로 나눈 금액이다. 배분 방법은 금액 근거에서 확인한다.',
+      ),
+    ).toBeVisible()
+    button.focus()
+    expect(button).toHaveFocus()
+  })
   /** 셀의 기간별 근거에 기록된 산식 ID다. */
   const formulaIdsOf = (fixture: Fixture, workloadId: string, optionId: string) =>
     fixture.view.cells
@@ -408,9 +421,7 @@ describe('MixMatrix 배분값 표시와 설명', () => {
     expect(formulaIdsOf(fixture, 'analysis', 'gpu-rental')).toContain(
       'shared.token_share_allocation',
     )
-    expect(
-      within(cellButton('업무 analysis · GPU 임대')).getByTitle(GPU_ALLOCATION_HINT),
-    ).toHaveTextContent('배분값')
+    expect(cellButton('업무 analysis · GPU 임대')).toHaveAccessibleDescription(GPU_ALLOCATION_HINT)
   })
 
   it('토큰이 없는 업무 여럿이 함께 선택한 GPU 대안의 셀은 균등 배분 금액이므로, 설명에 토큰 비중을 적지 않는다', async () => {
@@ -434,9 +445,9 @@ describe('MixMatrix 배분값 표시와 설명', () => {
       expect(formulaIdsOf(fixture, workloadId, 'gpu-rental')).toContain(
         'shared.equal_workload_allocation',
       )
-      const badge = within(cellButton(`업무 ${workloadId} · GPU 임대`)).getByText('배분값')
-      expect(badge).toHaveAttribute('title', GPU_ALLOCATION_HINT)
-      expect(badge.getAttribute('title')).not.toContain('토큰 비중')
+      const button = cellButton(`업무 ${workloadId} · GPU 임대`)
+      expect(button).toHaveAccessibleDescription(GPU_ALLOCATION_HINT)
+      expect(GPU_ALLOCATION_HINT).not.toContain('토큰 비중')
     }
   })
 
@@ -460,9 +471,9 @@ describe('MixMatrix 배분값 표시와 설명', () => {
       expect(formulaIdsOf(fixture, workloadId, 'seat-team')).toContain(
         'shared.equal_workload_seat_allocation',
       )
-      const badge = within(cellButton(`업무 ${workloadId} · 팀 좌석 구독`)).getByText('배분값')
-      expect(badge).toHaveAttribute('title', SEAT_ALLOCATION_HINT)
-      expect(badge.getAttribute('title')).not.toContain('사용자 수 비중')
+      const button = cellButton(`업무 ${workloadId} · 팀 좌석 구독`)
+      expect(button).toHaveAccessibleDescription(SEAT_ALLOCATION_HINT)
+      expect(SEAT_ALLOCATION_HINT).not.toContain('사용자 수 비중')
     }
   })
 

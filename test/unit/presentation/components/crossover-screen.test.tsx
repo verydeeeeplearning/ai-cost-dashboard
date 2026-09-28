@@ -577,5 +577,11 @@ describe('CrossoverScreen 예상하지 못한 오류', () => {
     expect(screen.getByRole('status', { name: '분석 상태' })).toHaveTextContent(
       '다시 계산하지 못해 이전 입력 기준 결과를 표시한다.',
     )
+    for (const value of ['1', '2']) {
+      await user.clear(cost)
+      await user.type(cost, value)
+      await screen.findByRole('alert')
+      expect(screen.getAllByRole('alert')).toHaveLength(1)
+    }
   })
 })
