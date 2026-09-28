@@ -19,6 +19,7 @@ import type { PlatformDatabase } from './repositories/platform-database'
 import { DbReferenceDataRepository } from './repositories/db-reference-data-repository'
 import { DbCatalogMetadata } from './repositories/db-catalog-metadata'
 import { DrizzleActivityReader } from './repositories/activity-reader'
+import { DrizzleBudgetBaselineRepository } from './repositories/budget-baseline-repository'
 
 /** 한 업무의 조직 변경, 감사 기록, 멱등 완료를 같은 DB 트랜잭션에 묶는다. */
 export class DrizzleUnitOfWork implements UnitOfWork<ProjectTransactionalPorts> {
@@ -41,6 +42,7 @@ export class DrizzleUnitOfWork implements UnitOfWork<ProjectTransactionalPorts> 
         scenarios: new DrizzleScenarioRepository(db, true),
         revisions: new DrizzleRevisionRepository(db),
         runs: new DrizzleRunRepository(db),
+        baselines: new DrizzleBudgetBaselineRepository(db),
         audit: new DrizzleAuditLog(db),
         activities: new DrizzleActivityReader(db),
         idempotency: new DrizzleIdempotencyStore(db),

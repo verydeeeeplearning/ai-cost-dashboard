@@ -4,6 +4,7 @@ import type { WebhookEventStore } from './webhook-event-store'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
 import type { CatalogMetadataReader } from './catalog-metadata'
 import type { ActivityReader } from './activity-reader'
+import type { BudgetBaselineRepository } from './budget-baselines'
 import type {
   ProjectRepository,
   RevisionRepository,
@@ -45,6 +46,7 @@ export interface ProjectTransactionalPorts extends IdentityTransactionalPorts {
   readonly scenarios: ScenarioRepository
   readonly revisions: RevisionRepository
   readonly runs: RunRepository
+  readonly baselines: BudgetBaselineRepository
 }
 
 export interface UnitOfWork<TPorts extends TransactionalPorts = TransactionalPorts> {

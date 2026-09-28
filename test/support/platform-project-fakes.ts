@@ -20,6 +20,10 @@ import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-input-parser'
 import { FakeReferenceDataRepository, syntheticScenario } from './application'
 import { createIdentityFakes } from './platform-identity-fakes'
+import type {
+  BudgetBaselineRepository,
+  StoredBudgetBaseline,
+} from '@/application/platform/ports/budget-baselines'
 
 export const PROJECT_USER = '00000000-0000-4000-8000-000000000101'
 export const PROJECT_ORG = '00000000-0000-4000-8000-000000000201'
@@ -31,6 +35,7 @@ interface ProjectFakeState {
   scenarios: StoredScenario[]
   revisions: StoredRevision[]
   runs: RunInsert[]
+  baselines: StoredBudgetBaseline[]
 }
 
 function page<T extends { readonly id: string; readonly updatedAt: Date }>(
@@ -91,8 +96,14 @@ export function createProjectFakes(roles: readonly OrganizationRole[] = ['admin'
     storedBytes: 0,
     updatedAt: PROJECT_NOW,
   })
-  const state: ProjectFakeState = { projects: [], scenarios: [], revisions: [], runs: [] }
-  const switches = { failRunInsert: false, failLatestUpdate: false }
+  const state: ProjectFakeState = {
+    projects: [],
+    scenarios: [],
+    revisions: [],
+    runs: [],
+    baselines: [],
+  }
+  const switches = { failRunInsert: false, failLatestUpdate: false, failBaselineInsert: false }
   let sequence = 1000
   const ids = { next: () => `00000000-0000-4000-8000-${String(sequence++).padStart(12, '0')}` }
   const referenceData = new FakeReferenceDataRepository()
@@ -274,12 +285,48 @@ export function createProjectFakes(roles: readonly OrganizationRole[] = ['admin'
                 (a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id),
               ),
         }
+        const baselines: BudgetBaselineRepository = {
+          insert: async (row) => {
+            if (switches.failBaselineInsert) throw new Error('승인 예산 저장 실패')
+            draft.baselines.push(row)
+          },
+          updateTransition: async (row) => {
+            const index = draft.baselines.findIndex(
+              (item) =>
+                item.id === row.id &&
+                item.organizationId === row.organizationId &&
+                item.status === 'approved',
+            )
+            if (index < 0) return false
+            draft.baselines[index] = row
+            return true
+          },
+          findInOrganizations: async (id, orgs) =>
+            draft.baselines.find((row) => row.id === id && orgs.includes(row.organizationId)) ??
+            null,
+          findCurrent: async (org, project) =>
+            draft.baselines.find(
+              (row) =>
+                row.organizationId === org &&
+                row.projectId === project &&
+                row.status === 'approved',
+            ) ?? null,
+          listByProject: async (org, project, limit = 200) =>
+            draft.baselines
+              .filter((row) => row.organizationId === org && row.projectId === project)
+              .sort(
+                (a, b) =>
+                  b.approvedAt.getTime() - a.approvedAt.getTime() || b.id.localeCompare(a.id),
+              )
+              .slice(0, limit),
+        }
         const tx = {
           ...identityTx,
           projects,
           scenarios,
           revisions,
           runs,
+          baselines,
           referenceData,
           catalogMetadata: {
             get: async (releaseId: string) => ({
