@@ -9,12 +9,16 @@ export const RUN_ID = '00000000-0000-4000-8000-000000000701'
 /** 5-2 스키마와 저장소 통합 테스트의 조직, 릴리스, 프로젝트, 시나리오를 만든다. */
 export async function seedProjectFoundation(database: TestDatabase): Promise<void> {
   await seedPlatformIdentity(database)
-  await database.client.query(
-    `insert into reference_releases
+  await database.client.transaction(async (tx) => {
+    await tx.query(
+      `insert into reference_releases
       (id, scope, title, currency, price_as_of, verification, content, content_hash, loaded_by_source)
      values ('release-one', 'public', '시험 릴리스', 'USD', '2026-06', 'verified', '{}'::jsonb,
-             repeat('a', 64), 'test')`,
-  )
+             repeat('a', 64), 'bundle')`,
+    )
+    await tx.query(`insert into model_catalogs (release_id,content,content_hash)
+      values ('release-one','{"schemaVersion":1}'::jsonb,repeat('e',64))`)
+  })
   await database.client.query(
     `insert into projects
       (id, organization_id, name, purpose, client, default_currency, status, created_by)

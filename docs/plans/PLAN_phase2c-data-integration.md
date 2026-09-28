@@ -1456,16 +1456,16 @@ pnpm audit --prod
 
 **RED**
 
-- [ ] Test 1.11: `test/integration/db/catalog-foundation.test.ts`. 불변 원문·같은 조직 FK·공개 포인터 1개·조직 기본값 분리·항목 manifest·철회 참조가 없어 실패한다.
-- [ ] Test 1.12: `test/integration/db/catalog-upgrade.test.ts`. 0000~0006의 기존 결과·개정·링크·감사 데이터에 0007을 적용해도 해시가 유지되는지 확인한다.
+- [x] Test 1.11: `test/integration/db/catalog-foundation.test.ts`. 불변 원문·같은 조직 FK·공개 포인터 1개·조직 기본값 분리·항목 manifest·철회 참조가 없어 실패한다.
+- [x] Test 1.12: `test/integration/db/catalog-upgrade.test.ts`. 0000~0006의 기존 결과·개정·링크·감사 데이터에 0007을 적용해도 해시가 유지되는지 확인한다.
 
 **GREEN**
 
-- [ ] Task 1.13: `src/infrastructure/db/schema/publication.ts`와 0007을 추가한다. bootstrap manifest·항목·포인터를 준비하고, 향후 승인·근거 FK는 0008에서 추가한다(UC47).
+- [x] Task 1.13: `src/infrastructure/db/schema/publication.ts`와 0007을 추가한다. bootstrap manifest·항목·포인터를 준비하고, 향후 승인·근거 FK는 0008에서 추가한다(UC47).
 
 **REFACTOR**
 
-- [ ] Task 1.14: schema·SQL·도메인 규칙을 대조하고, journal 순서·db:check·불변 트리거의 허용 열을 확인한다.
+- [x] Task 1.14: schema·SQL·도메인 규칙을 대조하고, journal 순서·db:check·불변 트리거의 허용 열을 확인한다.
 
 #### 1-5 범위별 저장소와 릴리스 읽기
 
@@ -2346,7 +2346,7 @@ D3이 AWS·Azure 우선이면, 7-6·7-7의 공급업체·endpoint·자격·과�
 
 | 단계 | 상태        | 구현 진행률 | 시작일     | 완료일 | 태그 |
 | :--: | ----------- | :---------: | ---------- | ------ | ---- |
-|  1   | In Progress |     39%     | 2026-09-29 |        |      |
+|  1   | In Progress |     52%     | 2026-09-29 |        |      |
 |  2   | Pending     |     0%      |            |        |      |
 |  3   | Pending     |     0%      |            |        |      |
 |  4   | Pending     |     0%      |            |        |      |
@@ -2354,7 +2354,7 @@ D3이 AWS·Azure 우선이면, 7-6·7-7의 공급업체·endpoint·자격·과�
 |  6   | Pending     |     0%      |            |        |      |
 |  7   | Pending     |     0%      |            |        |      |
 
-Overall: 6%(12/210). 계획 작성과 외부 공개 문서 조사는 구현 체크박스에 포함하지 않는다. 진행률은 단계 안의 완료 체크박스 비율이며, Success Criteria·Dependencies·공통 QG는 별도 추적한다. 사용자 승인·실제 계정·운영 배포·태그 항목은 확인 전까지 미완료다.
+Overall: 8%(16/210). 계획 작성과 외부 공개 문서 조사는 구현 체크박스에 포함하지 않는다. 진행률은 단계 안의 완료 체크박스 비율이며, Success Criteria·Dependencies·공통 QG는 별도 추적한다. 사용자 승인·실제 계정·운영 배포·태그 항목은 확인 전까지 미완료다.
 
 ## Notes & Learnings
 
@@ -2464,6 +2464,16 @@ Overall: 6%(12/210). 계획 작성과 외부 공개 문서 조사는 구현 체�
 - REFACTOR: 조직·역할 API의 신원 의존 조립을 공유하고, 기존 사용자·플랫폼 역할·감사 저장소와 platform_role.granted/revoked 동작을 재사용했다. 기존 Me DTO·화면의 권한 목록은 같은 ROLE_PERMISSIONS를 사용한다. 목록은 정확한 등록 이메일이나 사용자 ID를 조회하고, 검색어를 로그에 기록하지 않으며 Clerk ID·조직 자료를 반환하지 않는다. Clerk 계정 생성·조회와 관리자 환경 변경은 수행하지 않았다.
 - 검증: 역할·단위·HTTP 테스트 22개, UUID 보완 뒤 역할·조직·재전송 테스트 38개, 전체 테스트 파일 275개·테스트 3,078개가 통과했다. typecheck·lint·format:check·lint:arch와 최종 독립 검토 code-reviewer APPROVE·architect CLEAR를 확인했다. 알 수 없는 본문 필드는 기존 공통 HTTP 규칙의 400이며, 역할·사유의 업무 검증은 422다.
 - 역할 관리 화면과 실제 Clerk E2E는 1-7에서 수행한다. 단계 전체 품질 기준과 운영 적용은 미완료이며, 다음 작업은 1-4의 발행 DB 기반과 기존 자료 업그레이드다.
+
+### 단계 1-4: 발행 DB 기반과 기존 자료 업그레이드(2026-09-29)
+
+- 역할 관리는 커밋 4b76be7로 보존했다. RED: 기존 원문 변경 허용·발행 테이블 부재·조직 FK 부재·포인터와 철회 규칙에서 DB 테스트 11개가 실패했고, 기존 자료 업그레이드 1개는 0007 부재로 실패했다. 이후 JSON null 가격·조직 출처의 공개 모델 상속 2개, 공개 출처의 조직 모델 거부 1개, 도메인에서 허용한 원문 수량·수치 0의 DB 보존 3개를 먼저 실패로 확인했다.
+- GREEN: reference_revisions·manifest·항목·현재 포인터·철회·출처·모델 대응의 7개 테이블과 0007을 추가했다. 공개 기본값은 공개 현재 포인터와 동기화하며, 조직 포인터는 각각 독립적이다. manifest·원문 해시·항목 ID를 지연 검사하고, 공개 항목 또는 같은 조직 항목만 연결한다. 원문·manifest·항목·철회·대응은 수정·삭제·전체 삭제를 거부한다.
+- 기존 번들은 원문 전체를 호환 infrastructure 항목 1개로 연결하고, 원문·모델 목록 해시와 unverified 상태를 유지한다. bootstrap은 bundle의 형식 1·2에 한정하며, 신규 형식 3 발행은 승인 경로를 사용한다. 승인·근거 FK는 실제 테이블을 만드는 0008에서 연결한다. 배포 포인터 보존과 신규 문서 읽기는 1-6·1-5의 작업으로 유지한다.
+- REFACTOR: 생성 SQL의 복합 FK 앞에 필요한 고유 인덱스를 배치하고 기존 불변 트리거 함수를 재사용했다. 계산한 scope_key는 BEFORE UPDATE에서 아직 계산되지 않으므로, 불변 비교에서 이 열만 제외하고 원래 범위 열은 계속 보호한다. 스키마·SQL·snapshot을 함께 갱신했다. 가격은 JSON 문자열 통화와 근거를 요구하며, 수량의 양의 정수 값과 소수부 0, 수치 0의 원문 표기를 도메인과 같은 의미로 보존한다.
+- 모델 대응의 범위는 출처를 기준으로 public→public, organization→public 또는 같은 organization이다. 출처의 정체성은 불변이며, enabled·필터·파서·갱신 정책·자격 참조 등 허용한 설정 열만 변경할 수 있다.
+- 전체 회귀에서 구형 테스트의 원문 단독 삽입과 직접 수정이 새 불변·쌍 검사에 걸렸다. 자료 준비를 같은 트랜잭션의 원문·목록 삽입으로 변경하고, 캐시는 새 개정을 읽으면서 원래 객체를 유지하는 방식으로 확인했다. 공개 API의 조직 제외 시험은 실제 조직 FK와 공개 기본값 유지로 변경했다. 배포 충돌 시험도 같은 ID의 다른 내용을 최초 적재한 뒤 원본 배포가 실패하는 방식으로 보존했다.
+- 검증: 관련 DB·적재·업그레이드 20개, 기존 회귀 보완 46개, 전체 테스트 파일 277개·테스트 3,094개가 통과했다. 공개 대응 보완 뒤 마이그레이션·백업 복원·기존 저장소 등 26개, 수치 보완 뒤 도메인·DB 77개도 통과했다. typecheck·lint·format:check·lint:arch·db:check와 최종 독립 검토 code-reviewer APPROVE·architect CLEAR를 확인했다. 1-4의 로컬 체크박스를 완료하며, 단계 전체 품질 기준과 운영 적용은 미완료로 유지한다.
 
 ## 공식 조사 자료
 

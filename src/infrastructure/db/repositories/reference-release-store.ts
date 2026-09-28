@@ -68,11 +68,15 @@ export class DrizzleReferenceReleaseStore implements ReferenceReleaseStore {
           return true
         },
         async setDefault(releaseId): Promise<void> {
-          await tx.execute(sql`update reference_releases set is_default = false where is_default`)
           const result = await tx.execute(sql`
-            update reference_releases set is_default = true
-             where id = ${releaseId}
-            returning id
+            insert into catalog_release_heads (scope_key,current_release_id,generation)
+            select 'public',id,1 from reference_releases where id=${releaseId} and scope='public'
+            on conflict (scope_key) do update
+              set current_release_id=excluded.current_release_id,
+                  generation=catalog_release_heads.generation +
+                    case when catalog_release_heads.current_release_id <> excluded.current_release_id then 1 else 0 end,
+                  updated_at=now()
+            returning current_release_id
           `)
           if (result.rows.length !== 1) {
             throw new Error('기본 릴리스로 지정할 행이 없다.')

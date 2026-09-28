@@ -20,6 +20,7 @@ import workbookCatalog from '@/infrastructure/reference-data/catalogs/2026-06-wo
 import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
 import { createTestDatabase, type TestDatabase } from '../../support/db'
 import { callRoute } from '../../support/http'
+import { seedPlatformIdentity, ORG_ID } from '../../support/platform-db'
 
 const RELEASE_ID = workbookRelease.releaseId
 const DB_ENV = { DATABASE_URL: 'postgresql://postgres@localhost:5433/postgres?sslmode=disable' }
@@ -136,7 +137,9 @@ describe('공개 기준정보 API(A2~A4)', () => {
   })
 
   it('기본 릴리스 표시가 없으면, A2는 503 STORAGE_UNAVAILABLE이다', async () => {
-    await database.client.query('update reference_releases set is_default = false')
+    await database.close()
+    database = await createTestDatabase()
+    container = createServerContainer(DB_ENV, { database: database.db, log: () => {} })
 
     const response = await callRoute(
       createCurrentCatalogRoute(container),
@@ -149,29 +152,31 @@ describe('공개 기준정보 API(A2~A4)', () => {
 
   it('조직 범위 릴리스는 익명 릴리스 요약과 모델 목록 API에서 반환하지 않는다', async () => {
     const organizationReleaseId = 'organization-release'
-    await database.client.query('update reference_releases set is_default = false')
-    await database.client.query(
-      `insert into reference_releases
+    await seedPlatformIdentity(database)
+    await database.client.transaction(async (tx) => {
+      await tx.query(
+        `insert into reference_releases
          (id, scope, organization_id, title, currency, price_as_of, verification, status,
           is_default, content, content_hash, loaded_by_source)
        values ($1, 'organization', $2, '조직 기준정보', 'USD', '2026-06', 'unverified',
-               'published', true, $3::jsonb, $4, 'bundle')`,
-      [
-        organizationReleaseId,
-        '00000000-0000-4000-8000-000000000001',
-        JSON.stringify({ ...workbookRelease, releaseId: organizationReleaseId }),
-        'a'.repeat(64),
-      ],
-    )
-    await database.client.query(
-      `insert into model_catalogs (release_id, content, content_hash)
+               'published', false, $3::jsonb, $4, 'bundle')`,
+        [
+          organizationReleaseId,
+          ORG_ID,
+          JSON.stringify({ ...workbookRelease, releaseId: organizationReleaseId }),
+          'a'.repeat(64),
+        ],
+      )
+      await tx.query(
+        `insert into model_catalogs (release_id, content, content_hash)
        values ($1, $2::jsonb, $3)`,
-      [
-        organizationReleaseId,
-        JSON.stringify({ ...workbookCatalog, releaseId: organizationReleaseId }),
-        'b'.repeat(64),
-      ],
-    )
+        [
+          organizationReleaseId,
+          JSON.stringify({ ...workbookCatalog, releaseId: organizationReleaseId }),
+          'b'.repeat(64),
+        ],
+      )
+    })
 
     const release = await callRoute(
       createCatalogReleaseRoute(container),
@@ -187,8 +192,8 @@ describe('공개 기준정보 API(A2~A4)', () => {
       new Request('http://localhost:3000/api/catalog/current'),
     )
 
-    expect(current.status).toBe(503)
-    expect(current.body).toMatchObject({ code: 'STORAGE_UNAVAILABLE' })
+    expect(current.status).toBe(200)
+    expect(current.body).toMatchObject({ releaseId: RELEASE_ID })
     expect(release.status).toBe(404)
     expect(release.body).toMatchObject({ code: 'RELEASE_NOT_FOUND' })
     expect(models.status).toBe(404)

@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { valueOrThrow } from '@/application/errors'
-import { contentHash } from '@/application/platform/catalog/content-hash'
 import { LoadReferenceRelease } from '@/application/platform/catalog/load-reference-release'
 import { DrizzleReferenceReleaseStore } from '@/infrastructure/db/repositories/reference-release-store'
 import { createServerContainer } from '@/infrastructure/config/server-container'
@@ -73,19 +72,30 @@ describe('DB 기준정보 저장소', () => {
     expect(conversions).toBe(1)
   })
 
-  it('DB 내용 해시가 바뀌면, 이전 해시의 변환 결과를 재사용하지 않는다', async () => {
+  it('새 개정의 내용 해시가 다르면 이전 결과를 재사용하지 않고 원래 릴리스는 유지한다', async () => {
     const first = await repository.getRelease(RELEASE_ID)
-    const revised = { ...workbookRelease, title: '변경한 기준정보 이름' }
-    const hash = await contentHash(revised, new Sha256Hasher())
-    await database.client.query(
-      'update reference_releases set content = $1::jsonb, content_hash = $2 where id = $3',
-      [JSON.stringify(revised), hash, RELEASE_ID],
+    const revised = {
+      ...workbookRelease,
+      releaseId: 'revised-release',
+      title: '변경한 기준정보 이름',
+    }
+    valueOrThrow(
+      await new LoadReferenceRelease({
+        store: new DrizzleReferenceReleaseStore(database.db),
+        parser: new BundledReferenceReleaseParser(),
+        hasher: new Sha256Hasher(),
+      }).execute({
+        releaseDocument: revised,
+        catalogDocument: { ...workbookCatalog, releaseId: revised.releaseId },
+        isDefault: false,
+      }),
     )
 
-    const second = await repository.getRelease(RELEASE_ID)
+    const second = await repository.getRelease(revised.releaseId)
 
     expect(second).not.toBe(first)
     expect(second.title).toBe('변경한 기준정보 이름')
+    expect(await repository.getRelease(RELEASE_ID)).toBe(first)
   })
 
   it('서버 구성 루트는 DB가 있으면 DB 저장소를 선택하고, 없으면 선택하지 않는다', async () => {

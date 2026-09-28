@@ -16,6 +16,14 @@ import { drizzle } from 'drizzle-orm/pglite'
 import { afterEach, describe, expect, it } from 'vitest'
 import { runDatabaseSetup } from '@/infrastructure/db/deploy-run'
 import { expectedMigrations, migratePglite } from '@/infrastructure/db/migrate'
+import { valueOrThrow } from '@/application/errors'
+import { contentHash } from '@/application/platform/catalog/content-hash'
+import { LoadReferenceRelease } from '@/application/platform/catalog/load-reference-release'
+import { DrizzleReferenceReleaseStore } from '@/infrastructure/db/repositories/reference-release-store'
+import { BundledReferenceReleaseParser } from '@/infrastructure/parsers/reference-release-parser'
+import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
+import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
+import workbookCatalog from '@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json'
 
 async function freePort(): Promise<number> {
   const server = createServer()
@@ -186,8 +194,20 @@ describe('마이그레이션과 기준정보 적재 절차', () => {
 
   it('같은 릴리스 ID에 다른 내용이 있으면, 배포 절차가 실패 종료 코드를 반환한다', async () => {
     const { client, db } = await emptyDatabase()
-    await runDatabaseSetup(db, () => migratePglite(db))
-    await client.query("update reference_releases set content_hash = repeat('f', 64)")
+    await migratePglite(db)
+    const conflicting = { ...workbookRelease, title: '이미 저장한 다른 기준정보' }
+    const conflictingHash = await contentHash(conflicting, new Sha256Hasher())
+    valueOrThrow(
+      await new LoadReferenceRelease({
+        store: new DrizzleReferenceReleaseStore(db),
+        parser: new BundledReferenceReleaseParser(),
+        hasher: new Sha256Hasher(),
+      }).execute({
+        releaseDocument: conflicting,
+        catalogDocument: workbookCatalog,
+        isDefault: true,
+      }),
+    )
     const port = await freePort()
     const server = new PGLiteSocketServer({ db: client, port, host: '127.0.0.1' })
     servers.push(server)
@@ -200,6 +220,6 @@ describe('마이그레이션과 기준정보 적재 절차', () => {
     const rows = await client.query<{ content_hash: string }>(
       'select content_hash from reference_releases',
     )
-    expect(rows.rows[0]?.content_hash).toBe('f'.repeat(64))
+    expect(rows.rows[0]?.content_hash).toBe(conflictingHash)
   })
 })

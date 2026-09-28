@@ -9,6 +9,7 @@ import {
   uniqueIndex,
   uuid,
 } from 'drizzle-orm/pg-core'
+import { organizations } from './identity'
 
 /** 검증한 기준정보 원문이다. 같은 릴리스 ID의 내용은 적재 유스케이스가 변경하지 않는다. */
 export const referenceReleases = pgTable(
@@ -19,7 +20,12 @@ export const referenceReleases = pgTable(
     /** 2B는 public만 적재하고, organization은 2C의 조직 계약 단가를 위해 둔다. */
     scope: text('scope').notNull(),
     /** scope가 organization일 때만 지정한다. */
-    organizationId: uuid('organization_id'),
+    organizationId: uuid('organization_id').references(() => organizations.id, {
+      onDelete: 'restrict',
+    }),
+    scopeKey: text('scope_key').generatedAlwaysAs(
+      sql`case when "scope" = 'public' then 'public' else 'org:' || "organization_id"::text end`,
+    ),
     /** 조회 API에 표시하는 릴리스 이름이다. */
     title: text('title').notNull(),
     /** 기준 단가의 ISO 4217 통화 코드다. */
@@ -45,6 +51,10 @@ export const referenceReleases = pgTable(
     check('ck_reference_releases_id', sql`${table.id} ~ '^[a-z0-9][a-z0-9-]*$'`),
     check('ck_reference_releases_scope', sql`${table.scope} in ('public', 'organization')`),
     check(
+      'ck_reference_releases_public_default',
+      sql`not ${table.isDefault} or ${table.scope} = 'public'`,
+    ),
+    check(
       'ck_reference_releases_organization_scope',
       sql`(${table.scope} = 'organization') = (${table.organizationId} is not null)`,
     ),
@@ -67,6 +77,7 @@ export const referenceReleases = pgTable(
     uniqueIndex('ux_reference_releases_default')
       .on(table.isDefault)
       .where(sql`${table.isDefault}`),
+    uniqueIndex('ux_reference_releases_scope_id').on(table.scopeKey, table.id),
   ],
 )
 

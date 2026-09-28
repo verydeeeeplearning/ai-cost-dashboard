@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { createTestDatabase, type TestDatabase } from '../../support/db'
+import { seedPlatformIdentity, ORG_ID } from '../../support/platform-db'
 
 const CONTENT_HASH = 'a'.repeat(64)
-const ORGANIZATION_ID = '00000000-0000-4000-8000-000000000001'
+const ORGANIZATION_ID = ORG_ID
 
 interface ReleaseRow {
   readonly id: string
@@ -13,20 +14,26 @@ interface ReleaseRow {
 }
 
 async function insertRelease(database: TestDatabase, row: ReleaseRow): Promise<void> {
-  await database.client.query(
-    `insert into reference_releases
+  await database.client.transaction(async (tx) => {
+    await tx.query(
+      `insert into reference_releases
        (id, scope, organization_id, title, currency, price_as_of, verification, status,
         is_default, content, content_hash, loaded_by_source)
      values ($1, $2, $3, '테스트 릴리스', 'USD', '2026-06', 'unverified', 'published',
              $4, '{"schemaVersion":2}'::jsonb, $5, 'bundle')`,
-    [
-      row.id,
-      row.scope ?? 'public',
-      row.organizationId ?? null,
-      row.isDefault ?? false,
-      row.contentHash ?? CONTENT_HASH,
-    ],
-  )
+      [
+        row.id,
+        row.scope ?? 'public',
+        row.organizationId ?? null,
+        row.isDefault ?? false,
+        row.contentHash ?? CONTENT_HASH,
+      ],
+    )
+    await tx.query(
+      'insert into model_catalogs (release_id,content,content_hash) values ($1,\'{"schemaVersion":1}\'::jsonb,$2)',
+      [row.id, CONTENT_HASH],
+    )
+  })
 }
 
 describe('기준정보 스키마(마이그레이션 0001)', () => {
@@ -34,6 +41,7 @@ describe('기준정보 스키마(마이그레이션 0001)', () => {
 
   beforeEach(async () => {
     database = await createTestDatabase()
+    await seedPlatformIdentity(database)
   })
 
   afterEach(async () => {
@@ -50,7 +58,7 @@ describe('기준정보 스키마(마이그레이션 0001)', () => {
   })
 
   it('scope가 organization이면 organization_id가 필요하고, public이면 organization_id가 없어야 한다', async () => {
-    await insertRelease(database, { id: 'public-release' })
+    await insertRelease(database, { id: 'public-release', isDefault: true })
     await insertRelease(database, {
       id: 'organization-release',
       scope: 'organization',
@@ -93,10 +101,12 @@ describe('기준정보 스키마(마이그레이션 0001)', () => {
         ['missing-release', CONTENT_HASH],
       ),
     ).rejects.toMatchObject({ code: '23503' })
-    await database.client.query(
-      `insert into model_catalogs (release_id, content, content_hash)
-       values ($1, '{"schemaVersion":1}'::jsonb, $2)`,
-      ['valid-release', CONTENT_HASH],
-    )
+    expect(
+      (
+        await database.client.query('select release_id from model_catalogs where release_id=$1', [
+          'valid-release',
+        ])
+      ).rows,
+    ).toEqual([{ release_id: 'valid-release' }])
   })
 })

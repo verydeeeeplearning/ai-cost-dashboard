@@ -11,3 +11,12 @@ export { webhookEvents } from './webhooks'
 export { projects, scenarios, scenarioRevisions, calculationRuns } from './projects'
 export { budgetBaselines } from './budgets'
 export { publicLinks } from './sharing'
+export {
+  referenceRevisions,
+  catalogReleaseManifests,
+  catalogReleaseItems,
+  catalogReleaseHeads,
+  catalogReleaseWithdrawals,
+  catalogSources,
+  modelAliases,
+} from './publication'
