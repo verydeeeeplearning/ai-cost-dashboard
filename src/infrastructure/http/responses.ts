@@ -232,3 +232,19 @@ export function jsonResponse(
   merged.set('X-Request-Id', requestId)
   return new Response(JSON.stringify(body), { status, headers: merged })
 }
+
+/** 다운로드 파일도 공개 캐시를 사용하지 않으며, 요청 ID를 응답에 포함한다. */
+export function fileResponse(
+  status: number,
+  content: string,
+  requestId: string,
+  headers: Readonly<Record<string, string>> = {},
+): Response {
+  const merged = new Headers({
+    'Content-Type': 'application/octet-stream',
+    'Cache-Control': 'no-store',
+    ...headers,
+  })
+  merged.set('X-Request-Id', requestId)
+  return new Response(content, { status, headers: merged })
+}

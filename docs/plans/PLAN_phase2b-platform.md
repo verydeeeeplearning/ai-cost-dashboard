@@ -3167,7 +3167,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 - [x] Task 5.14: `src/application/platform/calculation/calculate-revision.ts`, `result-hash.ts`, `result-summary.ts`, `comparison-basis.ts`
 
 **REFACTOR**
-- [ ] Task 5.15: 계산 시간을 `duration_ms`와 `Server-Timing` 머리글(`calc;dur=`)로 기록한다
+- [x] Task 5.15: 계산 시간을 `duration_ms`와 `Server-Timing` 머리글(`calc;dur=`)로 기록한다
 
 #### 5-4 저장 절차와 프로젝트·시나리오 유스케이스
 
@@ -3218,7 +3218,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 5-6 프로젝트, 시나리오, 계산 API
 
 **RED**
-- [ ] Test 5.25: `test/integration/http/projects.test.ts`, `scenarios.test.ts`, `calculations.test.ts`
+- [x] Test 5.25: `test/integration/http/projects.test.ts`, `scenarios.test.ts`, `calculations.test.ts`
   - D1~D17, E1~E5의 성공 상태와 응답 구조
   - 멱등 키 재전송은 시나리오를 한 번만 만든다
   - 다른 조직의 ID는 404, 같은 조직의 조회자 저장은 403
@@ -3228,10 +3228,10 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
   - E4의 파일 이름과 `Content-Disposition`
 
 **GREEN**
-- [ ] Task 5.26: `src/app/api/projects/**`, `src/app/api/scenarios/**`, `src/app/api/scenario-revisions/**`, `src/app/api/calculations/**`, `src/app/api/organizations/[organizationId]/calculation-failures/route.ts`
+- [x] Task 5.26: `src/app/api/projects/**`, `src/app/api/scenarios/**`, `src/app/api/scenario-revisions/**`, `src/app/api/calculations/**`, `src/app/api/organizations/[organizationId]/calculation-failures/route.ts`
 
 **REFACTOR**
-- [ ] Task 5.27: 요청 본문 스키마를 `src/infrastructure/http/schemas/`에 모은다. 시나리오 입력(`input`, `scenario`)은 `unknown`으로 받고, 2A 스키마 검증과 버전 1, 2의 변환은 `RevisionWriter`가 `ScenarioInputParser` 포트로 수행한다. 따라서 Application 계층은 zod를 가져오지 않는다
+- [x] Task 5.27: 요청 본문 스키마를 `src/infrastructure/http/schemas/`에 모은다. 시나리오 입력(`input`, `scenario`)은 `unknown`으로 받고, 2A 스키마 검증과 버전 1, 2의 변환은 `RevisionWriter`가 `ScenarioInputParser` 포트로 수행한다. 따라서 Application 계층은 zod를 가져오지 않는다
 
 #### 5-7 플랫폼 화면(프로젝트, 프로젝트 상세, 시나리오와 개정 이력, 저장한 보고서)
 
@@ -3686,7 +3686,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 | 2 | In Progress | 80% | 2026-09-28 | | |
 | 3 | In Progress | 86% | 2026-09-28 | | |
 | 4 | In Progress | 0% | 2026-09-28 | | |
-| 5 | In Progress | 45% | 2026-09-28 | | 5-5까지 로컬 구현과 품질 검사 완료, 운영 반영 대기 |
+| 5 | In Progress | 53% | 2026-09-28 | | 5-6까지 로컬 구현과 품질 검사 완료, 운영 반영 대기 |
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
@@ -3871,3 +3871,8 @@ Overall: 33%(2026-09-28, 단계 1의 하위 단계 8개, 단계 2의 하위 단�
 - GREEN과 REFACTOR 기록(5-5): U38은 조직 사용량 행을 잠그고, 현재 계산 키의 완료 실행을 재사용하거나 새 실행과 결과 저장량을 함께 기록한다. U39~U41은 저장 결과만 읽으며, 실패 실행의 보고서와 파일은 409 RUN_FAILED다. U42의 실패 목록은 조직 관리 권한을 확인하고, 마이크로초를 보존한 커서로 대상 이름과 개정 번호를 조회한다. CSV 열 정의는 공통 매퍼로 분리했으며, 변형 시나리오 7개의 저장 CSV가 2A CSV와 모든 셀에서 같았다.
 - 시험 실행 보완(5-5): 공개 E2E와 플랫폼 E2E를 병렬 실행했을 때 기본 test-results 폴더가 서로 삭제되어 추적 파일 오류가 발생했다. 플랫폼 결과를 별도 test-results-platform 폴더에 저장하도록 수정했으며, 공개 E2E 186개를 재실행해 통과했다. 전체 단위·통합 테스트는 227개 파일의 2,649개이고, 문장 커버리지는 96.14%, 분기 커버리지는 89.68%다.
 - 품질 명령(5-5 로컬 작업, 2026-09-28): 공통 명령 9개와 `test:e2e:platform`, `check:static`이 통과했다. 플랫폼 E2E 10개를 결과 폴더 분리 뒤 재실행해 모두 통과했다. 공개 조회 화면 6개는 정적 경로이고, 저장 데이터와 환경 설정의 운영 변경은 수행하지 않았다.
+
+- RED 기록(5-6): 프로젝트·시나리오·계산 API의 통합 테스트 파일 3개는 경로 조립 모듈 누락으로 실패했다. 구현 뒤 테스트 2개가 파일 원문 대신 JSON null을 반환하거나 Server-Timing 머리글을 잃어 실패했고, 공통 응답 처리 보완 뒤 통과했다.
+- GREEN과 REFACTOR 기록(5-6): D1~D17와 E1~E5를 서버 구성에 연결하고, 요청 스키마를 인프라의 project-schemas.ts에 모았다. 본문의 input은 unknown으로 받아 파서 포트로 검증하고, 업무 변경과 멱등 성공 기록은 전달받은 트랜잭션을 공유한다. HTTP 테스트 14개는 22개 API의 성공 구조, 멱등 재전송, 조직 범위와 권한, 최신 개정 충돌 정보, 한도 상세, 실패 재시도, JSON·CSV 원문과 파일 머리글을 확인했다.
+- 처리 머리글과 파일 응답(5-6): 공통 응답은 파일 문자열을 JSON으로 다시 직렬화하지 않고, 다운로드 형식·no-store·요청 ID를 유지한다. 변경 요청의 첫 응답은 유스케이스가 반환한 Server-Timing: calc;dur= 머리글을 전달하며, 계산 시간은 실행 기록의 duration_ms와 같다. 멱등 재전송은 저장한 상태와 본문을 반환하고, 계산을 다시 실행하지 않는다. Task 5.15도 이 단계에서 완료 표시했다.
+- 품질 명령(5-6 로컬 작업, 2026-09-28): 공통 명령 9개와 test:e2e:platform, check:static이 통과했다. 단위·통합 테스트는 230개 파일의 2,663개이고, 공개 E2E 186개와 실제 Clerk 세션 플랫폼 E2E 10개가 통과했다. 전체 문장 커버리지는 96.05%, 분기 커버리지는 89.62%이며, 계층별 기준을 충족했다. 공개 조회 화면 6개는 정적 경로다.

@@ -1,6 +1,7 @@
 import 'server-only'
 import type {
   IdentityTransactionalPorts,
+  ProjectTransactionalPorts,
   UnitOfWork,
 } from '@/application/platform/ports/unit-of-work'
 import { PlatformError } from '@/application/platform/platform-errors'
@@ -11,9 +12,50 @@ import { DrizzleUnitOfWork } from '@/infrastructure/db/unit-of-work'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import type { RouteHandler } from '@/infrastructure/http/route'
 import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
+import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-input-parser'
+import { CsvResultExporter } from '@/infrastructure/export/csv-result-exporter'
+import { JsonResultExporter } from '@/infrastructure/export/json-result-exporter'
+import { createProjectApiRoutes, type ProjectApiRouteId } from './project-api'
 import { createOrganizationApiRoutes, type OrganizationApiRouteId } from './organization-api'
 
 let routes: ReturnType<typeof createOrganizationApiRoutes> | null = null
+let projectRoutes: ReturnType<typeof createProjectApiRoutes> | null = null
+
+export function projectRoute(id: ProjectApiRouteId): RouteHandler {
+  return (request, context) => {
+    projectRoutes ??= buildProjectRoutes()
+    return projectRoutes[id](request, context)
+  }
+}
+
+function buildProjectRoutes(): ReturnType<typeof createProjectApiRoutes> {
+  const container = getServerContainer()
+  const database = getDatabase(container.config)
+  const unitOfWork: UnitOfWork<ProjectTransactionalPorts> = database.ok
+    ? new DrizzleUnitOfWork(database.db)
+    : {
+        run: async () => {
+          throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+        },
+      }
+  const hasher = new Sha256Hasher()
+  return createProjectApiRoutes({
+    ...container.routes,
+    ...container.identity(unitOfWork),
+    unitOfWork,
+    requestNow: () => new Date(),
+    ids: new CryptoIdGenerator(),
+    hasher,
+    parser: new ScenarioInputParserAdapter(),
+    timer: { nowMs: () => performance.now() },
+    commitSha: process.env.VERCEL_GIT_COMMIT_SHA ?? null,
+    csv: new CsvResultExporter(),
+    json: new JsonResultExporter(),
+    ...(database.ok
+      ? { idempotency: { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher } }
+      : {}),
+  })
+}
 
 /** Next.js 경로 파일은 요청 때 서버 구성을 조립하고, 이후 같은 함수 인스턴스에서 재사용한다. */
 export function platformRoute(id: OrganizationApiRouteId): RouteHandler {

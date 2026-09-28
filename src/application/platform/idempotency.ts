@@ -23,6 +23,8 @@ export interface IdempotentRequest<TPorts extends TransactionalPorts = Transacti
 export interface CommandResponse {
   readonly status: number
   readonly body: unknown
+  /** 첫 요청의 처리 머리글이며, 재전송은 저장한 상태와 본문을 반환한다. */
+  readonly headers?: Readonly<Record<string, string>>
 }
 
 export type IdempotentResponse = CommandResponse & { readonly replayed: boolean }

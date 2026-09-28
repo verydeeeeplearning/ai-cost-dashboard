@@ -18,7 +18,12 @@ import {
   databaseLogEntries,
   type DatabaseErrorLogFields,
 } from '@/infrastructure/db/errors'
-import { ERROR_RESPONSES, errorBody, jsonResponse } from '@/infrastructure/http/responses'
+import {
+  ERROR_RESPONSES,
+  errorBody,
+  jsonResponse,
+  fileResponse,
+} from '@/infrastructure/http/responses'
 import { requireSameOrigin } from '@/infrastructure/http/origin'
 import { readMutationBody } from '@/infrastructure/http/request-body'
 import { z } from 'zod'
@@ -54,6 +59,8 @@ export interface RouteContext {
 export interface RouteResult {
   readonly status: number
   readonly body: unknown
+  /** 파일 응답의 원문이다. 지정하면 JSON 직렬화를 수행하지 않는다. */
+  readonly content?: string
   readonly headers?: Readonly<Record<string, string>>
   readonly errorCode?: PlatformErrorCode
 }
@@ -113,7 +120,10 @@ export function defineRoute(
         annotate: (fields) => Object.assign(annotations, fields),
       })
       errorCode = result.errorCode ?? null
-      response = jsonResponse(result.status, result.body, requestId, result.headers)
+      response =
+        result.content === undefined
+          ? jsonResponse(result.status, result.body, requestId, result.headers)
+          : fileResponse(result.status, result.content, requestId, result.headers)
     } catch (error) {
       const failure = toFailure(error)
       errorCode = failure.code
@@ -255,7 +265,12 @@ export function defineMutationRoute<TBody, TPorts extends TransactionalPorts = T
           result.replayed && code !== null && isErrorBody(result.body)
             ? { ...result.body, requestId: routeContext.requestId }
             : result.body
-        return { status: result.status, body, ...(code === null ? {} : { errorCode: code }) }
+        return {
+          status: result.status,
+          body,
+          headers: result.headers,
+          ...(code === null ? {} : { errorCode: code }),
+        }
       },
     },
     dependencies,
