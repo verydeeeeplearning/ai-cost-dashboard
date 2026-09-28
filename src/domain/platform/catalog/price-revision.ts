@@ -31,6 +31,7 @@ export interface UtcPriceWindow {
 }
 export interface PriceConditions {
   readonly commitmentMonths?: number
+  /** 구성 단위 1개의 약정 전체 선납액이다. 시간·월 단위 수량으로 나누지 않는다. */
   readonly upfrontAmount?: string
   readonly billingPeriod?: 'hour' | 'month' | 'year' | 'one_time'
   readonly contextTokens?: { readonly from: number; readonly until: number | null }
@@ -81,7 +82,7 @@ function quantity(value: string): Decimal {
   requirePositiveInteger(result, 'unitQuantity')
   return result
 }
-function validDate(value: string): boolean {
+export function isCatalogDate(value: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
   const parsed = new Date(`${value}T00:00:00.000Z`)
   return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value
@@ -207,7 +208,7 @@ export function priceRevisionOf(input: PriceRevision): PriceRevision {
     invalid('가격 개정은 중복 없는 원문 근거를 1개 이상 가져야 한다.')
   for (const id of input.evidenceIds) boundedText(id, 'evidenceId')
   for (const value of [input.effectiveFrom, input.effectiveUntil])
-    if (value !== null && !validDate(value))
+    if (value !== null && !isCatalogDate(value))
       invalid('가격 적용일은 유효한 YYYY-MM-DD 날짜여야 한다.')
   if (
     (input.effectiveDateStatus === 'confirmed' && input.effectiveFrom === null) ||
