@@ -12,6 +12,9 @@ export type PlatformDomainErrorCode =
   | 'SCENARIO_NAME_TAKEN'
   | 'REVISION_CONFLICT'
   | 'NOT_FOUND'
+  | 'RUN_FAILED'
+  | 'RUN_INCOMPLETE'
+  | 'INVALID_BASELINE_TRANSITION'
 
 export class PlatformDomainError extends Error {
   readonly code: PlatformDomainErrorCode
