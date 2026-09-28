@@ -1576,7 +1576,7 @@ test.describe('시나리오 저장·불러오기 배치', () => {
     await page.setViewportSize({ width: 1920, height: 1080 })
     await page.goto('/')
     const bar = page.getByRole('banner', { name: '시나리오 정보' })
-    await expect(bar.getByRole('button', { name: '저장·불러오기' })).toBeVisible()
+    await expect(bar.getByRole('button', { name: '브라우저 저장·불러오기' })).toBeVisible()
     await expect(bar).not.toContainText('계산하는 중')
     await expect(bar).not.toContainText('확인하는 중')
 
@@ -1597,7 +1597,7 @@ test.describe('시나리오 저장·불러오기 배치', () => {
       await page.setViewportSize(viewport)
       await page.goto('/')
       const bar = page.getByRole('banner', { name: '시나리오 정보' })
-      await bar.getByRole('button', { name: '저장·불러오기' }).click()
+      await bar.getByRole('button', { name: '브라우저 저장·불러오기' }).click()
       const dialog = page.getByRole('dialog', { name: '시나리오 저장·불러오기' })
       await expect(dialog.getByText('저장한 시나리오가 없다.')).toBeVisible()
 
@@ -1708,7 +1708,7 @@ test.describe('시나리오 저장·불러오기 배치', () => {
         drawer: node.scrollWidth - node.clientWidth,
         page: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       }))
-    await bar.getByRole('button', { name: '저장·불러오기' }).click()
+    await bar.getByRole('button', { name: '브라우저 저장·불러오기' }).click()
     await dialog.getByRole('textbox', { name: '시나리오 이름' }).fill(name)
     await dialog.getByRole('button', { name: '저장', exact: true }).click()
     await expect(dialog.getByText(`'${name}' 시나리오를 저장했다.`)).toBeVisible()
@@ -1716,7 +1716,7 @@ test.describe('시나리오 저장·불러오기 배치', () => {
 
     // 창을 다시 열면 이름 칸에 마지막으로 저장한 이름을 채우므로, 저장하면 같은 이름 안내를 표시한다.
     await dialog.getByRole('button', { name: '닫기' }).click()
-    await bar.getByRole('button', { name: '저장·불러오기' }).click()
+    await bar.getByRole('button', { name: '브라우저 저장·불러오기' }).click()
     await dialog.getByRole('button', { name: '저장', exact: true }).click()
     await expect(dialog.getByRole('alert')).toContainText('이름의 시나리오가 이미 있다.')
     expect(await overflow()).toEqual({ drawer: 0, page: 0 })
@@ -1830,7 +1830,7 @@ test.describe('조합 화면 합계 패널 고정', () => {
 async function saveAndLoad(page: Page, name: string) {
   const bar = page.getByRole('banner', { name: '시나리오 정보' })
   const dialog = page.getByRole('dialog', { name: '시나리오 저장·불러오기' })
-  await bar.getByRole('button', { name: '저장·불러오기' }).click()
+  await bar.getByRole('button', { name: '브라우저 저장·불러오기' }).click()
   await dialog.getByRole('textbox', { name: '시나리오 이름' }).fill(name)
   await dialog.getByRole('button', { name: '저장', exact: true }).click()
   await expect(dialog.getByText(`'${name}' 시나리오를 저장했다.`)).toBeVisible()

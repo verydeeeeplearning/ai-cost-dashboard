@@ -699,7 +699,7 @@ export const COPY = {
     shareLabel: '공유 링크',
     /** 공유 링크, CSV 내보내기, 시나리오 불러오기의 결과를 알리는 영역의 이름이다. */
     actionStatus: '작업 상태',
-    libraryButton: '저장·불러오기',
+    libraryButton: '브라우저 저장·불러오기',
     closeShare: '공유 링크 닫기',
     close: '닫기',
     copied: '공유 링크를 복사했다.',

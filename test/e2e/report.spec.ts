@@ -180,7 +180,7 @@ test.describe('검토 보고서 화면', () => {
     await expect(bar).toBeVisible()
     await expect(barRunId(page)).toBeVisible()
     await expect(bar).toContainText('가격 기준')
-    await expect(bar.getByRole('button', { name: '저장·불러오기' })).toBeHidden()
+    await expect(bar.getByRole('button', { name: '브라우저 저장·불러오기' })).toBeHidden()
     await expect(page.getByRole('navigation', { name: '화면' })).toBeHidden()
   })
 

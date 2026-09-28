@@ -9,6 +9,8 @@ import type { ExportTable, ExportedFile } from '@/application/ports/result-expor
 import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
 import { ExportResultCsv } from '@/application/use-cases/export-result-csv'
 import { ContextBar, type ContextBarServices } from '@/presentation/components/context-bar'
+import { ScenarioContext } from '@/presentation/components/platform/scenario-context'
+import { platformProjectViews } from '../../../support/platform-project-views'
 import type { ScenarioLoadState } from '@/presentation/state/scenario-store'
 import {
   FakeHasher,
@@ -103,6 +105,37 @@ function rateTag(): { readonly current: string | undefined; readonly labels: str
 }
 
 describe('ContextBar', () => {
+  it.each(['방문자', '로그인 사용자', '저장한 개정본'] as const)(
+    '%s의 서버 저장 작업을 브라우저 저장 작업과 함께 표시한다',
+    async (kind) => {
+      const f = await platformProjectViews()
+      renderBar(ready(), {
+        library: { services: libraryServices(new FakeScenarioRepository()), onLoad: vi.fn() },
+        platform: {
+          render: (record) =>
+            kind === '저장한 개정본' ? (
+              <ScenarioContext
+                revision={f.revision}
+                dirty={false}
+                canWrite
+                saving={false}
+                failed={false}
+                clientKey={record?.calculationKey}
+                clientEngine={record?.engineVersion}
+                onSave={vi.fn()}
+              />
+            ) : (
+              <button type="button">프로젝트에 저장</button>
+            ),
+        },
+      })
+      expect(within(bar()).getByRole('button', { name: '브라우저 저장·불러오기' })).toBeVisible()
+      if (kind === '저장한 개정본') {
+        expect(within(bar()).getByText('저장됨', { exact: true })).toBeVisible()
+        expect(within(bar()).getByRole('button', { name: '새 개정본 저장' })).toBeDisabled()
+      } else expect(within(bar()).getByRole('button', { name: '프로젝트에 저장' })).toBeVisible()
+    },
+  )
   it('계정 영역을 전달받으면, 시나리오 준비 상태와 관계없이 표시한다', () => {
     renderBar({ status: 'loading' }, { accountArea: <button type="button">로그인</button> })
     expect(within(bar()).getByRole('button', { name: '로그인' })).toBeInTheDocument()
@@ -819,7 +852,7 @@ describe('ContextBar 시나리오 저장·불러오기', () => {
     return repository
   }
 
-  const openButton = () => within(bar()).getByRole('button', { name: '저장·불러오기' })
+  const openButton = () => within(bar()).getByRole('button', { name: '브라우저 저장·불러오기' })
   const libraryDialog = () => screen.findByRole('dialog', { name: '시나리오 저장·불러오기' })
 
   it('저장·불러오기 창에서 불러온 시나리오를 저장소에 전달하고, 창을 닫은 뒤 불러왔음을 알린다', async () => {
@@ -888,7 +921,7 @@ describe('ContextBar 시나리오 저장·불러오기', () => {
       within(bar())
         .getAllByRole('button')
         .map((button) => button.textContent),
-    ).toEqual(['저장·불러오기'])
+    ).toEqual(['브라우저 저장·불러오기'])
   })
 
   it('오류 상태에서 저장한 시나리오를 불러오면 시나리오 정보를 표시하고, 불러왔음을 계속 알린다', async () => {

@@ -7,11 +7,13 @@ import {
   useEffect,
   useEffectEvent,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from 'react'
 import type { DecisionQuestionTypeDto } from '@/application/dtos/decision-summary'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { RevisionDetailDto } from '@/application/platform/dtos/projects'
 import type { ViewMode } from '@/application/ports/share-state-codec'
 import { COPY } from '@/presentation/copy'
 import { UNEXPECTED_ERROR, type ScreenErrorDto } from '@/presentation/view-models/screen-result'
@@ -26,6 +28,9 @@ export interface ScenarioView {
 export interface ReadyScenario extends ScenarioView {
   readonly status: 'ready'
   readonly scenario: ScenarioInput
+  readonly savedRevision?: RevisionDetailDto
+  readonly draftRestored?: boolean
+  readonly source?: 'editor' | 'share_link'
 }
 
 export type ScenarioLoadState =
@@ -51,6 +56,13 @@ export interface ScenarioStoreServices {
   readonly loadDefault: () => Promise<ScenarioLoadState>
   readonly writeToUrl: (scenario: ScenarioInput, view: ScenarioView) => void
   readonly clearUrl: () => void
+  readonly writeRevisionToUrl?: (id: string, view: ScenarioView) => void
+  readonly inputHash?: (input: ScenarioInput) => Promise<string>
+  readonly readDraft?: (id: string) => ScenarioInput | null
+  readonly saveDraft?: (id: string, input: ScenarioInput) => void
+  readonly clearDraft?: (id: string) => void
+  readonly readRevisionId?: () => string | null
+  readonly loadRevision?: (id: string) => Promise<RevisionDetailDto>
 }
 
 export interface ScenarioStore {
@@ -69,15 +81,20 @@ export interface ScenarioStore {
    * 상태에서도 불러올 수 있다.
    */
   readonly replaceScenario: (scenario: ScenarioInput) => void
+  /** 현재 개정본 문맥을 유지하고, 보관한 입력을 화면의 입력 칸에도 다시 불러온다. */
+  readonly restoreDraft: (scenario: ScenarioInput) => void
   /** 불러오기로 시나리오를 바꾼 횟수다. 입력 상태를 가진 화면은 이 값을 key에 넣어 입력 상태를 새로 시작한다. */
-  readonly revision: number
+  readonly resetKey: number
+  readonly dirty: boolean
+  readonly adoptRevision: (revision: RevisionDetailDto) => void
+  readonly openRevision: (id: string) => Promise<void>
 }
 
 interface StoreState {
   readonly load: ScenarioLoadState
   /** 사용자가 바꾼 횟수다. 값이 바뀌면 현재 상태를 주소에 기록한다. */
   readonly changes: number
-  readonly revision: number
+  readonly resetKey: number
 }
 
 const ScenarioStoreContext = createContext<ScenarioStore | undefined>(undefined)
@@ -109,14 +126,28 @@ export function ScenarioStoreProvider({
   const [store, setStore] = useState<StoreState>({
     load: { status: 'loading' },
     changes: 0,
-    revision: 0,
+    resetKey: 0,
   })
+  const [dirty, setDirty] = useState(false)
+  const loadSequence = useRef(0)
 
   useEffect(() => {
     let cancelled = false
+    const sequence = ++loadSequence.current
     void settleLoad(services.loadInitial()).then((load) => {
-      if (!cancelled) {
-        setStore((current) => ({ ...current, load, changes: 0 }))
+      if (!cancelled && sequence === loadSequence.current) {
+        const saved = load.status === 'ready' ? load.savedRevision : undefined
+        const draft = saved === undefined ? null : services.readDraft?.(saved.id)
+        const restored =
+          draft && load.status === 'ready'
+            ? { ...load, scenario: draft, draftRestored: true }
+            : load
+        setStore((current) => ({
+          ...current,
+          load: restored,
+          changes: 0,
+          resetKey: saved === undefined ? current.resetKey : current.resetKey + 1,
+        }))
       }
     })
     return () => {
@@ -127,8 +158,54 @@ export function ScenarioStoreProvider({
   const writeCurrent = useEffectEvent(() => {
     const { load } = store
     if (load.status === 'ready') {
-      services.writeToUrl(load.scenario, viewOf(load))
+      if (load.savedRevision && services.writeRevisionToUrl)
+        services.writeRevisionToUrl(load.savedRevision.id, viewOf(load))
+      else services.writeToUrl(load.scenario, viewOf(load))
     }
+  })
+
+  const openRevision = useCallback(
+    async (id: string) => {
+      if (!services.loadRevision) return
+      const sequence = ++loadSequence.current
+      setStore((current) => ({ ...current, load: { status: 'loading' }, changes: 0 }))
+      try {
+        const revision = await services.loadRevision(id)
+        if (sequence !== loadSequence.current) return
+        const draft = services.readDraft?.(id)
+        setStore((current) => ({
+          load: {
+            status: 'ready',
+            scenario: draft ?? revision.input,
+            savedRevision: revision,
+            ...(draft ? { draftRestored: true } : {}),
+          },
+          changes: 1,
+          resetKey: current.resetKey + 1,
+        }))
+      } catch {
+        if (sequence === loadSequence.current)
+          setStore((current) => ({
+            ...current,
+            load: {
+              status: 'error',
+              error: {
+                code: UNEXPECTED_ERROR,
+                message: '저장한 개정본을 불러오지 못했다. 로그인 상태와 접근 권한을 확인한다.',
+                issues: [],
+              },
+            },
+          }))
+      }
+    },
+    [services],
+  )
+  const syncLocation = useEffectEvent(() => {
+    if (store.load.status === 'loading') return
+    const id = services.readRevisionId?.()
+    const current = store.load.status === 'ready' ? store.load.savedRevision?.id : undefined
+    if (id && id !== current && services.loadRevision) void openRevision(id)
+    else writeCurrent()
   })
 
   useEffect(() => {
@@ -139,8 +216,43 @@ export function ScenarioStoreProvider({
 
   // 뒤로 가기처럼 이전 주소로 옮긴 경우에도 주소가 현재 시나리오를 가리키도록 다시 기록한다.
   useEffect(() => {
-    writeCurrent()
+    let active = true
+    void Promise.resolve().then(() => {
+      if (active) syncLocation()
+    })
+    return () => {
+      active = false
+    }
   }, [locationKey])
+
+  useEffect(() => {
+    let cancelled = false
+    const load = store.load
+    const saved = load.status === 'ready' ? load.savedRevision : undefined
+    if (load.status !== 'ready' || saved === undefined) {
+      void Promise.resolve().then(() => {
+        if (!cancelled) setDirty(false)
+      })
+      return () => {
+        cancelled = true
+      }
+    }
+    const pending = services.inputHash
+      ? services.inputHash(load.scenario).then(
+          (hash) => hash !== saved.inputHash,
+          () => true,
+        )
+      : Promise.resolve(!sameContent(load.scenario, saved.input))
+    void pending.then((changed) => {
+      if (cancelled) return
+      setDirty(changed)
+      if (changed) services.saveDraft?.(saved.id, load.scenario)
+      else services.clearDraft?.(saved.id)
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [store.load, services])
 
   const setScenario = useCallback((scenario: ScenarioInput) => {
     setStore((current) =>
@@ -160,14 +272,17 @@ export function ScenarioStoreProvider({
   }, [])
 
   const startWithDefault = useCallback(() => {
+    const sequence = ++loadSequence.current
     services.clearUrl()
     setStore((current) => ({ ...current, load: { status: 'loading' }, changes: 0 }))
-    void settleLoad(services.loadDefault()).then((load) =>
-      setStore((current) => ({ ...current, load, changes: 0 })),
-    )
+    void settleLoad(services.loadDefault()).then((load) => {
+      if (sequence === loadSequence.current)
+        setStore((current) => ({ ...current, load, changes: 0, resetKey: current.resetKey + 1 }))
+    })
   }, [services])
 
   const replaceScenario = useCallback((scenario: ScenarioInput) => {
+    loadSequence.current += 1
     setStore((current) => ({
       load: {
         status: 'ready',
@@ -175,8 +290,42 @@ export function ScenarioStoreProvider({
         ...(current.load.status === 'ready' ? viewOf(current.load) : {}),
       },
       changes: current.changes + 1,
-      revision: current.revision + 1,
+      resetKey: current.resetKey + 1,
     }))
+  }, [])
+
+  const adoptRevision = useCallback(
+    (revision: RevisionDetailDto) => {
+      loadSequence.current += 1
+      setStore((current) => {
+        if (current.load.status === 'ready' && current.load.savedRevision)
+          services.clearDraft?.(current.load.savedRevision.id)
+        return {
+          load: {
+            status: 'ready',
+            scenario: revision.input,
+            savedRevision: revision,
+            ...(current.load.status === 'ready' ? viewOf(current.load) : {}),
+          },
+          changes: current.changes + 1,
+          resetKey: current.resetKey + 1,
+        }
+      })
+      setDirty(false)
+    },
+    [services],
+  )
+  const restoreDraft = useCallback((scenario: ScenarioInput) => {
+    setStore((current) =>
+      current.load.status !== 'ready'
+        ? current
+        : {
+            ...current,
+            load: { ...current.load, scenario, draftRestored: true },
+            changes: current.changes + 1,
+            resetKey: current.resetKey + 1,
+          },
+    )
   }, [])
 
   const value = useMemo<ScenarioStore>(
@@ -186,9 +335,24 @@ export function ScenarioStoreProvider({
       setView,
       startWithDefault,
       replaceScenario,
-      revision: store.revision,
+      restoreDraft,
+      resetKey: store.resetKey,
+      dirty,
+      adoptRevision,
+      openRevision,
     }),
-    [store.load, store.revision, setScenario, setView, startWithDefault, replaceScenario],
+    [
+      store.load,
+      store.resetKey,
+      dirty,
+      adoptRevision,
+      openRevision,
+      setScenario,
+      setView,
+      startWithDefault,
+      replaceScenario,
+      restoreDraft,
+    ],
   )
   return <ScenarioStoreContext.Provider value={value}>{children}</ScenarioStoreContext.Provider>
 }

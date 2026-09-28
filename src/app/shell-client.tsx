@@ -27,6 +27,17 @@ const libraryServices: ScenarioLibraryServices = {
 const AuthArea = dynamic(() => import('./auth-area').then((module) => module.AuthArea), {
   ssr: false,
 })
+const PlatformScenarioControls = dynamic(
+  () => import('./platform-scenario-controls').then((module) => module.PlatformScenarioControls),
+  {
+    ssr: false,
+    loading: () => (
+      <button type="button" disabled>
+        프로젝트에 저장
+      </button>
+    ),
+  },
+)
 const ManagementNavRail = dynamic(
   () => import('./management-nav').then((module) => module.ManagementNavRail),
   { ssr: false },
@@ -37,7 +48,12 @@ export function NavRailClient({ authEnabled = false }: { readonly authEnabled?: 
   const pathname = usePathname()
   const { state } = useScenarioStore()
   const query = useMemo(
-    () => (state.status === 'ready' ? scenarioQuery(state.scenario, viewOf(state)) : ''),
+    () =>
+      state.status === 'ready'
+        ? state.savedRevision
+          ? `?${new URLSearchParams({ rev: state.savedRevision.id, ...viewOf(state) })}`
+          : scenarioQuery(state.scenario, viewOf(state))
+        : '',
     [state],
   )
   const hrefFor = useCallback((path: string) => `${path}${query}`, [query])
@@ -72,6 +88,9 @@ export function ContextBarClient({ authEnabled = false }: { readonly authEnabled
       buildShareUrl={buildShareUrl}
       library={library}
       {...(authEnabled ? { accountArea: <AuthArea /> } : {})}
+      {...(authEnabled
+        ? { platform: { render: (record) => <PlatformScenarioControls client={record} /> } }
+        : {})}
     />
   )
 }

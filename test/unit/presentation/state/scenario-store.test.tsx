@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import type { ReactNode } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -97,7 +97,7 @@ function Loader({ scenario }: { readonly scenario: ScenarioInput }) {
   const store = useScenarioStore()
   return (
     <>
-      <p>{`불러온 횟수 ${store.revision}`}</p>
+      <p>{`불러온 횟수 ${store.resetKey}`}</p>
       <button type="button" onClick={() => store.replaceScenario(scenario)}>
         불러오기
       </button>
@@ -261,7 +261,7 @@ describe('ScenarioStoreProvider', () => {
     rerender(provider(services, '/crossover', <Screen name="요약" />))
 
     // Assert
-    expect(services.writeToUrl).toHaveBeenCalledTimes(2)
+    await waitFor(() => expect(services.writeToUrl).toHaveBeenCalledTimes(2))
     expect(services.writeToUrl).toHaveBeenLastCalledWith(syntheticScenario(), {
       viewMode: 'presentation',
       questionType: 'savings',

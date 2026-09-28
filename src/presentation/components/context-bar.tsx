@@ -46,6 +46,10 @@ export interface ContextBarServices {
   ) => Promise<Result<ScenarioInput>>
 }
 
+export interface ContextBarClientRecord {
+  readonly calculationKey: string
+  readonly engineVersion: string
+}
 interface ContextBarProps {
   readonly state: ScenarioLoadState
   readonly services: ContextBarServices
@@ -58,6 +62,7 @@ interface ContextBarProps {
   readonly library?: ScenarioLibraryConnection
   /** 인증 서비스의 계정 영역이다. Presentation 계층은 Clerk에 의존하지 않는다. */
   readonly accountArea?: ReactNode
+  readonly platform?: { readonly render: (record: ContextBarClientRecord | undefined) => ReactNode }
 }
 
 interface Calculated {
@@ -79,6 +84,7 @@ export function ContextBar({
   download,
   library,
   accountArea,
+  platform,
 }: ContextBarProps) {
   const scenario = state.status === 'ready' ? state.scenario : undefined
   const [calculated, setCalculated] = useState<Calculated>()
@@ -142,6 +148,14 @@ export function ContextBar({
         <div className={styles.accountArea} data-testid="account-area">
           {accountArea}
         </div>
+      )}
+      {platform?.render(
+        calculated !== undefined && calculated.scenario === scenario && calculated.result.ok
+          ? {
+              calculationKey: calculated.result.value.record.runId,
+              engineVersion: calculated.result.value.record.engineVersion,
+            }
+          : undefined,
       )}
     </header>
   )

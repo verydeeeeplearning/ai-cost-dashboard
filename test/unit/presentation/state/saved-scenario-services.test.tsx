@@ -1,0 +1,85 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import {
+  createScenarioStoreServices,
+  rememberPendingSave,
+  rememberConflictBackup,
+  readConflictBackup,
+  clearConflictBackup,
+} from '@/app/saved-scenario-services'
+import { buildShareUrl } from '@/app/app-services'
+import { platformProjectViews } from '../../../support/platform-project-views'
+beforeEach(() => {
+  sessionStorage.clear()
+  window.history.replaceState(null, '', '/')
+  Object.defineProperty(window, 'Clerk', {
+    value: { loaded: true, user: { id: 'first-user' } },
+    configurable: true,
+  })
+})
+describe('개정본의 브라우저 주소와 탭 보관', () => {
+  it('rev를 조회하고, 이동 주소에 입력 전체를 기록하지 않으며, 공유 주소는 s만 포함한다', async () => {
+    const f = await platformProjectViews(),
+      request = vi.fn(async () => f.revision)
+    window.history.replaceState(
+      null,
+      '',
+      `/?rev=${f.revision.id}&viewMode=presentation&questionType=savings`,
+    )
+    const services = createScenarioStoreServices(true, { request } as Parameters<
+      typeof createScenarioStoreServices
+    >[1])
+    expect(await services.loadInitial()).toMatchObject({
+      savedRevision: { id: f.revision.id },
+      scenario: f.revision.input,
+      viewMode: 'presentation',
+      questionType: 'savings',
+    })
+    expect(request).toHaveBeenCalledWith(`/api/scenario-revisions/${f.revision.id}`)
+    services.writeRevisionToUrl?.(f.revision.id, { viewMode: 'review' })
+    expect(new URLSearchParams(window.location.search).has('s')).toBe(false)
+    const share = new URL(buildShareUrl(f.revision.input))
+    expect(share.searchParams.has('s')).toBe(true)
+    expect(share.searchParams.has('rev')).toBe(false)
+  })
+  it('프로젝트 화면 주소에는 시나리오 입력과 개정 인자를 추가하지 않는다', async () => {
+    const f = await platformProjectViews()
+    window.history.replaceState(null, '', '/projects')
+    const services = createScenarioStoreServices(false)
+    services.writeToUrl(f.revision.input, {})
+    services.writeRevisionToUrl?.(f.revision.id, {})
+    expect(window.location.search).toBe('')
+  })
+  it('다른 계정은 같은 탭에 보관한 입력을 복원하지 않는다', async () => {
+    const f = await platformProjectViews(),
+      services = createScenarioStoreServices(true)
+    services.saveDraft?.(f.revision.id, f.revision.input)
+    expect(services.readDraft?.(f.revision.id)).toEqual(f.revision.input)
+    Object.defineProperty(window, 'Clerk', {
+      value: { loaded: true, user: { id: 'second-user' } },
+      configurable: true,
+    })
+    expect(services.readDraft?.(f.revision.id)).toBeNull()
+  })
+  it('로그인 전에 보관한 입력은 처음 연 공유 링크의 출처를 유지한다', async () => {
+    const f = await platformProjectViews()
+    rememberPendingSave(f.revision.input, 'share_link')
+    window.history.replaceState(null, '', '/mix?save=1')
+    expect(await createScenarioStoreServices(true).loadInitial()).toMatchObject({
+      scenario: f.revision.input,
+      source: 'share_link',
+    })
+  })
+  it('충돌 뒤 보관한 입력은 같은 계정과 최신 개정에서만 다시 열 수 있다', async () => {
+    const f = await platformProjectViews()
+    rememberConflictBackup(f.revision.id, f.revision.input)
+    expect(readConflictBackup(f.revision.id)).toEqual(f.revision.input)
+    expect(readConflictBackup('다른 개정')).toBeNull()
+    Object.defineProperty(window, 'Clerk', {
+      value: { loaded: true, user: { id: 'second-user' } },
+      configurable: true,
+    })
+    expect(readConflictBackup(f.revision.id)).toBeNull()
+    clearConflictBackup(f.revision.id)
+    expect(sessionStorage.length).toBe(0)
+  })
+})

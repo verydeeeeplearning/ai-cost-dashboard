@@ -4,7 +4,7 @@ const bar = (page: Page) => page.getByRole('banner', { name: '시나리오 정�
 const library = (page: Page) => page.getByRole('dialog', { name: '시나리오 저장·불러오기' })
 
 async function openLibrary(page: Page) {
-  await bar(page).getByRole('button', { name: '저장·불러오기' }).click()
+  await bar(page).getByRole('button', { name: '브라우저 저장·불러오기' }).click()
   await expect(library(page)).toBeVisible()
 }
 

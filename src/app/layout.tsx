@@ -18,7 +18,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY,
   )
   const shell = (
-    <ScenarioStoreClient>
+    <ScenarioStoreClient authEnabled={authEnabled}>
       <AppShell
         nav={<NavRailClient authEnabled={authEnabled} />}
         bar={<ContextBarClient authEnabled={authEnabled} />}
