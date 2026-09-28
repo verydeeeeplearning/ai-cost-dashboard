@@ -365,7 +365,7 @@ function allocationHintOf(option: OptionOverviewDto): string | undefined {
     case 'seat':
       return COPY.matrix.seatAllocationHint
     case 'api':
-      return undefined
+      return option.fixedCostAllocation ? COPY.matrix.apiAllocationHint : undefined
   }
 }
 

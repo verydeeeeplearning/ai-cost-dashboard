@@ -136,6 +136,8 @@ export interface OptionOverviewDto {
   /** 선택한 단가 조건의 단가가 있으면 true다. */
   readonly priced: boolean
   readonly boundary: Readonly<Record<string, 'calculated' | 'bundled' | 'excluded'>>
+  /** API의 업무별 셀 금액에 대안 고정비 배분액이 포함되는지다. */
+  readonly fixedCostAllocation?: boolean
   /** 필요 인력(FTE), 도입 기간(주), 약정 기간(개월)이다. */
   readonly readiness: Readonly<Record<ReadinessField, ReadinessDto>>
   /**

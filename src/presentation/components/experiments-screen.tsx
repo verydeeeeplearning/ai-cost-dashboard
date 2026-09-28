@@ -24,6 +24,7 @@ import {
   type ScreenErrorDto,
 } from '@/presentation/view-models/screen-result'
 import { EvidenceDrawer } from './evidence-drawer'
+import { evidenceSubjectNames } from '@/presentation/view-models/evidence-subject-names'
 import { ExperimentCard } from './experiment-card'
 import { ExperimentEffectChart } from './experiment-effect-chart'
 import { ExperimentTotals } from './experiment-totals'
@@ -277,6 +278,7 @@ export function ExperimentsScreen({
             workload: workloadName,
           })}
           record={view.record}
+          names={evidenceSubjectNames(overview)}
           onClose={closeEvidence}
         />
       )}

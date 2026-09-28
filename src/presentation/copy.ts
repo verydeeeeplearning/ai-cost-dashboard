@@ -383,11 +383,13 @@ export const COPY = {
     blocked: '조건 불충족',
     sharedAllocation: '배분값',
     allocationDescription:
-      '배분값은 GPU 또는 좌석형 대안의 전체 비용을 업무별로 나눈 금액이다. 배분 방법은 금액 근거에서 확인한다.',
+      '배분값은 GPU·좌석형 대안의 전체 비용이나 API 대안의 고정비를 업무별로 나눈 금액을 포함한다. 배분 방법은 금액 근거에서 확인한다.',
     sharedAllocationHint:
       'GPU 대안의 비용 전체를 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다.',
     seatAllocationHint:
       '좌석형 대안의 비용 전체를 업무별로 배분한 값이다. 배분 방법은 금액 근거에서 확인할 수 있다.',
+    apiAllocationHint:
+      'API 토큰 비용에 고정비 배분액이 포함된 값이다. 고정비 배분 방법은 금액 근거에서 확인할 수 있다.',
     seatUsageLimit: '사용량 한도 초과분 제외',
     automated: '자동 실행',
     selected: '선택함',

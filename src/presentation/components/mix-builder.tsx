@@ -22,6 +22,7 @@ import { ConditionTable } from './condition-table'
 import { Panel } from './dashboard-grid'
 import { CalculationFailure } from './scenario-gate'
 import { EvidenceDrawer } from './evidence-drawer'
+import { evidenceSubjectNames } from '@/presentation/view-models/evidence-subject-names'
 import styles from './mix-builder.module.css'
 import { MixMatrix } from './mix-matrix'
 import { MixSummary } from './mix-summary'
@@ -195,6 +196,7 @@ export function MixBuilder({
         <EvidenceDrawer
           {...evidenceProps(calculated, evidenceTarget)}
           record={view.record}
+          names={evidenceSubjectNames(overview)}
           onClose={closeEvidence}
         />
       )}

@@ -29,6 +29,7 @@ import { DecisionCard } from './decision-card'
 import styles from './decision-summary-screen.module.css'
 import { EvidenceButton } from './evidence-button'
 import { EvidenceDrawer } from './evidence-drawer'
+import { evidenceSubjectNames } from '@/presentation/view-models/evidence-subject-names'
 import { KpiStrip } from './kpi-strip'
 import { PeriodCostChart } from './period-cost-chart'
 import { QuestionTabs } from './question-tabs'
@@ -247,6 +248,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
             span,
           })}
           record={mix.record}
+          names={evidenceSubjectNames(overview)}
           onClose={closeEvidence}
         />
       )}

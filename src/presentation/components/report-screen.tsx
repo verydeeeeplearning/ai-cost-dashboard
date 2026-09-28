@@ -11,6 +11,7 @@ import { reportEvidence, type ReportEvidenceTarget } from '@/presentation/view-m
 import { settle, type ScreenResult } from '@/presentation/view-models/screen-result'
 import { downloadFile } from './download-file'
 import { EvidenceDrawer } from './evidence-drawer'
+import { evidenceSubjectNames } from '@/presentation/view-models/evidence-subject-names'
 import styles from './report-screen.module.css'
 import { REPORT_SECTIONS, ReportView } from './report-view'
 import { CalculationFailure } from './scenario-gate'
@@ -93,6 +94,7 @@ export function ReportScreen({
         <EvidenceDrawer
           {...reportEvidence(report, evidenceTarget, evidenceLabels(report))}
           record={report.record}
+          names={evidenceSubjectNames(report.overview)}
           onClose={closeEvidence}
         />
       )}

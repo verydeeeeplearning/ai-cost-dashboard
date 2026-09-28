@@ -398,7 +398,7 @@ describe('MixMatrix 배분값 표시와 설명', () => {
     expect(button).toHaveAccessibleDescription(GPU_ALLOCATION_HINT)
     expect(
       screen.getByText(
-        '배분값은 GPU 또는 좌석형 대안의 전체 비용을 업무별로 나눈 금액이다. 배분 방법은 금액 근거에서 확인한다.',
+        '배분값은 GPU·좌석형 대안의 전체 비용이나 API 대안의 고정비를 업무별로 나눈 금액을 포함한다. 배분 방법은 금액 근거에서 확인한다.',
       ),
     ).toBeVisible()
     button.focus()
@@ -567,7 +567,7 @@ describe('MixMatrix 배분값 표시와 설명', () => {
       formulaId: 'shared.equal_workload_allocation',
     },
   ])(
-    '고정비가 있는 API 대안의 셀은 셀 금액에 고정비 배분액이 포함되어도, 배분값을 표시하지 않는다($name)',
+    '고정비가 있는 API 대안의 셀은 고정비 배분액을 배분값으로 표시한다($name)',
     async ({ scenario, workloadId, selected, formulaId }) => {
       // Arrange
       const fixture = await mixFixture(scenario, releaseWithApiFixedCost())
@@ -580,7 +580,10 @@ describe('MixMatrix 배분값 표시와 설명', () => {
       expect(formulaIdsOf(fixture, workloadId, 'api-balanced')).toContain(formulaId)
       const cell = cellButton(`업무 ${workloadId} · API api-balanced`)
       expect(cell).toHaveAttribute('aria-pressed', String(selected))
-      expect(within(cell).queryByText('배분값')).toBeNull()
+      expect(within(cell).getByText('배분값')).toBeInTheDocument()
+      expect(cell).toHaveAccessibleDescription(
+        'API 토큰 비용에 고정비 배분액이 포함된 값이다. 고정비 배분 방법은 금액 근거에서 확인할 수 있다.',
+      )
     },
   )
 

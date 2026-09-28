@@ -220,7 +220,12 @@ function optionOverview(
   }
   switch (pair.kind) {
     case 'api':
-      return { ...common, kind: 'api', channel: pair.template.channel }
+      return {
+        ...common,
+        kind: 'api',
+        channel: pair.template.channel,
+        fixedCostAllocation: pair.option.recurringCosts.some((cost) => !cost.amount.isZero()),
+      }
     case 'gpu':
       return {
         ...common,

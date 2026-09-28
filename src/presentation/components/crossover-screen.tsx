@@ -22,6 +22,7 @@ import { CrossoverControls } from './crossover-controls'
 import { CrossoverRanking } from './crossover-ranking'
 import styles from './crossover-screen.module.css'
 import { EvidenceDrawer } from './evidence-drawer'
+import { evidenceSubjectNames } from '@/presentation/view-models/evidence-subject-names'
 import { CalculationFailure } from './scenario-gate'
 import { ThroughputImport } from './throughput-import'
 import { ThroughputSourceBanner } from './throughput-source-banner'
@@ -271,6 +272,7 @@ export function CrossoverScreen({
             },
           ]}
           record={view.record}
+          names={evidenceSubjectNames(overview)}
           onClose={closeEvidence}
         />
       )}

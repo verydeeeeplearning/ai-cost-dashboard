@@ -21,6 +21,10 @@ import {
 } from '@/presentation/copy'
 import { formatMoneyFull, groupDigits } from '@/presentation/view-models/format'
 import { ratioToPercent } from '@/presentation/view-models/percent'
+import {
+  evidenceSubjectName,
+  type EvidenceSubjectNames,
+} from '@/presentation/view-models/evidence-subject-names'
 import { CostValueCell } from './cost-value-cell'
 import styles from './evidence-drawer.module.css'
 import { RecordLine } from './record-line'
@@ -36,6 +40,7 @@ export interface EvidenceSection {
 }
 
 interface EvidenceDrawerProps {
+  readonly names?: EvidenceSubjectNames
   readonly title: string
   /** 제목 아래에 표시하는 산식이다. 예를 들어 합계 차이의 계산식이다. */
   readonly note?: string
@@ -49,15 +54,22 @@ interface EvidenceDrawerProps {
  * 표시 통화로 환산했으면 마지막 단계로 적용 환율과 항목별 환산 전 금액을 표시한다. 금액이 여러 개이면 금액마다
  * 반올림하므로, 표시 금액의 합이 합계와 최소 단위만큼 다를 수 있다고 안내한다.
  */
-export function EvidenceDrawer({ title, note, sections, record, onClose }: EvidenceDrawerProps) {
+export function EvidenceDrawer({
+  title,
+  note,
+  sections,
+  record,
+  onClose,
+  names,
+}: EvidenceDrawerProps) {
   return (
     <SideDrawer title={title} onClose={onClose}>
       {note === undefined ? null : <p className={styles.note}>{note}</p>}
       {sections.map((section) => (
-        <Section key={section.heading} section={section} />
+        <Section key={section.heading} section={section} names={names} />
       ))}
       {record.conversion === undefined ? null : (
-        <ConversionStep conversion={record.conversion} sections={sections} />
+        <ConversionStep conversion={record.conversion} sections={sections} names={names} />
       )}
       {sections.length > 1 ? <p className={styles.rounding}>{COPY.evidence.roundingNote}</p> : null}
       <RecordLine record={record} />
@@ -65,7 +77,13 @@ export function EvidenceDrawer({ title, note, sections, record, onClose }: Evide
   )
 }
 
-function Section({ section }: { readonly section: EvidenceSection }) {
+function Section({
+  section,
+  names,
+}: {
+  readonly section: EvidenceSection
+  readonly names?: EvidenceSubjectNames
+}) {
   const headingId = useId()
   return (
     <section aria-labelledby={headingId} className={styles.section}>
@@ -74,7 +92,7 @@ function Section({ section }: { readonly section: EvidenceSection }) {
         <CostValueCell cost={section.cost} />
       </h3>
       {section.evidence.map((evidence, index) => (
-        <Evidence key={`${evidence.formulaId}-${index}`} evidence={evidence} />
+        <Evidence key={`${evidence.formulaId}-${index}`} evidence={evidence} names={names} />
       ))}
     </section>
   )
@@ -87,9 +105,11 @@ function Section({ section }: { readonly section: EvidenceSection }) {
 function ConversionStep({
   conversion,
   sections,
+  names,
 }: {
   readonly conversion: EvidenceDto
   readonly sections: readonly EvidenceSection[]
+  readonly names?: EvidenceSubjectNames
 }) {
   const headingId = useId()
   const copy = COPY.evidence
@@ -102,7 +122,7 @@ function ConversionStep({
       <h3 id={headingId} className={styles.sectionHeading}>
         <span>{copy.conversionHeading}</span>
       </h3>
-      <Evidence evidence={conversion} />
+      <Evidence evidence={conversion} names={names} />
       {rows.length === 0 ? null : (
         <table className={styles.inputs}>
           <caption className={styles.srOnly}>{copy.conversionAmounts}</caption>
@@ -136,7 +156,13 @@ function shownMoneyOf(cost: CostValueDto): MoneyDto | undefined {
   return cost.status === 'unknown' ? cost.knownPartial : undefined
 }
 
-function Evidence({ evidence }: { readonly evidence: EvidenceDto }) {
+function Evidence({
+  evidence,
+  names,
+}: {
+  readonly evidence: EvidenceDto
+  readonly names?: EvidenceSubjectNames
+}) {
   const formula = FORMULA_LABELS[evidence.formulaId]
   return (
     <article className={styles.evidence}>
@@ -154,7 +180,7 @@ function Evidence({ evidence }: { readonly evidence: EvidenceDto }) {
         <tbody>
           {evidence.inputs.map((input) => (
             <tr key={input.name}>
-              <th scope="row">{inputLabel(evidence.formulaId, input.name)}</th>
+              <th scope="row">{inputLabel(evidence.formulaId, input.name, names)}</th>
               <td className={styles.value} data-wrap="unit">
                 {inputValue(input)}
               </td>
@@ -177,11 +203,13 @@ function Evidence({ evidence }: { readonly evidence: EvidenceDto }) {
   )
 }
 
-/** 'tokens:chat'처럼 대상 ID가 붙은 입력값은 이름과 대상 ID를 함께 표시한다. */
-function inputLabel(formulaId: string, name: string): string {
+/** 대상이 있는 입력값은 산식 항목 이름과 기준정보의 대상 이름을 함께 표시한다. */
+function inputLabel(formulaId: string, name: string, names?: EvidenceSubjectNames): string {
   const [base = name, subject] = name.split(':')
   const label = FORMULA_INPUT_LABELS[formulaId]?.[base] ?? EVIDENCE_INPUT_LABELS[base] ?? base
-  return subject === undefined ? label : `${label} (${subject})`
+  return subject === undefined
+    ? label
+    : `${label} (${names ? evidenceSubjectName(names, subject) : subject})`
 }
 
 /**
