@@ -165,6 +165,7 @@ export interface MutationContext<
   readonly now: Date
   /** 일반 변경 요청은 업무와 멱등 완료를 이 포트의 같은 트랜잭션에서 실행한다. */
   readonly transaction: TPorts | null
+  readonly prepared?: unknown
 }
 
 export interface MutationRouteDefinition<
@@ -179,6 +180,7 @@ export interface MutationRouteDefinition<
   readonly idempotencyExempt?: boolean
   readonly allowRegistration?: boolean
   readonly persistBody?: (body: unknown) => unknown
+  readonly prepare?: (context: MutationContext<TBody, TPorts>) => Promise<unknown>
   readonly handle: (context: MutationContext<TBody, TPorts>) => Promise<RouteResult>
 }
 
@@ -216,6 +218,16 @@ export function defineMutationRoute<TBody, TPorts extends TransactionalPorts = T
           definition,
         )
         const now = dependencies.requestNow?.() ?? new Date()
+        const prepared = definition.prepare
+          ? await definition.prepare({
+              ...routeContext,
+              actor,
+              body: validateMutationBody(definition.schema, rawBody),
+              idempotencyKey: key,
+              now,
+              transaction: null,
+            })
+          : undefined
         const handleValidated = async (transaction: TPorts | null): Promise<RouteResult> => {
           const body = validateMutationBody(definition.schema, rawBody)
           return definition.handle({
@@ -225,6 +237,7 @@ export function defineMutationRoute<TBody, TPorts extends TransactionalPorts = T
             idempotencyKey: key,
             now,
             transaction,
+            prepared,
           })
         }
         if (definition.idempotencyExempt) return handleValidated(null)

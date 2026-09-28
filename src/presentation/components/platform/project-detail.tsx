@@ -25,6 +25,7 @@ export interface ProjectDetailProps {
   readonly onRestore: () => Promise<void>
   readonly onFork: (scenario: ScenarioDto, fields: ForkFields) => Promise<void>
   readonly onArchiveScenario: (id: string) => Promise<void>
+  readonly onImport?: () => void
 }
 /** 프로젝트의 저장 상태와 실제 시나리오·실행 요약을 표시한다. */
 export function ProjectDetail(props: ProjectDetailProps) {
@@ -67,6 +68,11 @@ export function ProjectDetail(props: ProjectDetailProps) {
             <button type="button" disabled={!writable || pending} onClick={() => setCreating(true)}>
               새 시나리오
             </button>
+            {props.onImport ? (
+              <button type="button" disabled={!writable || pending} onClick={props.onImport}>
+                브라우저 시나리오 가져오기
+              </button>
+            ) : null}
             <button type="button" disabled={!writable || pending} onClick={() => setEditing(true)}>
               정보 변경
             </button>

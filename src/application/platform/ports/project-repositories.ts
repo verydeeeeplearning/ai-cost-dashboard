@@ -115,6 +115,11 @@ export interface StoredRevision {
 }
 
 export interface RevisionRepository {
+  findInProjectByInputHash(
+    organizationId: string,
+    projectId: string,
+    inputHash: string,
+  ): Promise<{ readonly scenarioId: string; readonly revisionId: string } | null>
   insert(revision: StoredRevision): Promise<void>
   findInOrganizations(
     id: string,

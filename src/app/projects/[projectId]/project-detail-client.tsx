@@ -8,6 +8,7 @@ import { platformScreenError } from '@/presentation/platform/platform-error'
 import { container } from '@/app/app-services'
 import { listAllPages } from '@/app/platform-pages'
 import { PlatformPageGate } from '@/app/platform-page-gate'
+import { BrowserImportDialog } from '@/app/browser-import-dialog'
 import {
   usePlatformOrganization,
   selectPlatformOrganization,
@@ -26,6 +27,7 @@ export function ProjectDetailClient({ projectId }: { readonly projectId: string 
   const [data, setData] = useState<ProjectData | null>(null),
     [error, setError] = useState<string | null>(null),
     [refresh, setRefresh] = useState(0)
+  const [importOpen, setImportOpen] = useState(false)
   const reload = () => {
     setRefresh((value) => value + 1)
     context.reload()
@@ -75,6 +77,7 @@ export function ProjectDetailClient({ projectId }: { readonly projectId: string 
           scenarios={data.scenarios}
           targetProjects={data.targets}
           canWrite={organization?.permissions.includes('scenario.write') ?? false}
+          onImport={() => setImportOpen(true)}
           onCreateScenario={async (name, mode) => {
             const input = valueOrThrow(
               await container.createDefaultScenario.execute(
@@ -123,6 +126,14 @@ export function ProjectDetailClient({ projectId }: { readonly projectId: string 
             await context.api.request(`/api/scenarios/${id}/archive`, { method: 'POST', body: {} })
             reload()
           }}
+        />
+      ) : null}
+      {importOpen && organization?.permissions.includes('scenario.write') ? (
+        <BrowserImportDialog
+          api={context.api}
+          projectId={projectId}
+          onClose={() => setImportOpen(false)}
+          onSaved={reload}
         />
       ) : null}
     </PlatformPageGate>

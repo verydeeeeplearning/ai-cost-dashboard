@@ -228,6 +228,17 @@ export function createProjectFakes(
           },
         }
         const revisions: RevisionRepository = {
+          findInProjectByInputHash: async (org, project, hash) => {
+            const revision = draft.revisions.find(
+              (row) =>
+                row.organizationId === org &&
+                row.inputHash === hash &&
+                draft.scenarios.some(
+                  (scene) => scene.id === row.scenarioId && scene.projectId === project,
+                ),
+            )
+            return revision ? { scenarioId: revision.scenarioId, revisionId: revision.id } : null
+          },
           insert: async (row) => {
             draft.revisions.push(row)
           },

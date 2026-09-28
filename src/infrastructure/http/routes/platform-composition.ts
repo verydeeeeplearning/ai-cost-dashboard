@@ -23,12 +23,20 @@ import {
 import { createBudgetApiRoutes, type BudgetApiRouteId } from './budget-api'
 import { createPublicLinkApiRoutes, type PublicLinkRouteId } from './public-link-api'
 import { CryptoTokenGenerator } from '@/infrastructure/system/crypto-token-generator'
+import { createImportApiRoute } from './import-api'
 import { createOrganizationApiRoutes, type OrganizationApiRouteId } from './organization-api'
 
 let routes: ReturnType<typeof createOrganizationApiRoutes> | null = null
 let projectRoutes: ReturnType<typeof createProjectApiRoutes> | null = null
 let budgetRoutes: ReturnType<typeof createBudgetApiRoutes> | null = null
 let publicLinkRoutes: ReturnType<typeof createPublicLinkApiRoutes> | null = null
+let imports: RouteHandler | null = null
+export function importRoute(): RouteHandler {
+  return (request, context) => {
+    imports ??= createImportApiRoute(projectDependencies())
+    return imports(request, context)
+  }
+}
 export function publicLinkRoute(id: PublicLinkRouteId): RouteHandler {
   return (request, context) => {
     publicLinkRoutes ??= createPublicLinkApiRoutes({

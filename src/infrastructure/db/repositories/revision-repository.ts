@@ -48,6 +48,13 @@ function toRevision(row: RevisionRow): StoredRevision {
 }
 
 export class DrizzleRevisionRepository implements RevisionRepository {
+  async findInProjectByInputHash(organizationId: string, projectId: string, inputHash: string) {
+    const result = await this.database
+      .execute(sql`select r.scenario_id,r.id from scenario_revisions r join scenarios s on s.id=r.scenario_id and s.organization_id=r.organization_id
+      where r.organization_id=${organizationId} and s.project_id=${projectId} and r.input_hash=${inputHash} order by r.created_at desc,r.id desc limit 1`)
+    const row = result.rows[0]
+    return row ? { scenarioId: String(row.scenario_id), revisionId: String(row.id) } : null
+  }
   constructor(private readonly database: PlatformDatabase) {}
 
   async insert(revision: StoredRevision): Promise<void> {
