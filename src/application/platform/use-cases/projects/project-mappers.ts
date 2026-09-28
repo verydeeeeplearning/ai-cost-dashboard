@@ -51,6 +51,7 @@ export async function projectDto(
   tx: ProjectTransactionalPorts,
   project: StoredProject,
 ): Promise<ProjectDto> {
+  const baseline = await tx.baselines.findCurrent(project.organizationId, project.id)
   return {
     id: project.id,
     organizationId: project.organizationId,
@@ -67,7 +68,15 @@ export async function projectDto(
       active: await tx.scenarios.countByProject(project.organizationId, project.id, 'active'),
       archived: await tx.scenarios.countByProject(project.organizationId, project.id, 'archived'),
     },
-    currentBaseline: null,
+    currentBaseline: baseline
+      ? {
+          id: baseline.id,
+          scenarioId: baseline.scenarioId,
+          cumulative: baseline.snapshot.cumulative,
+          currency: baseline.snapshot.calculationCurrency,
+          approvedAt: baseline.approvedAt.toISOString(),
+        }
+      : null,
   }
 }
 
@@ -114,7 +123,9 @@ export async function scenarioDto(
         ? null
         : { scenarioId: source.scenarioId, revisionId: source.id, purpose: scenario.forkPurpose },
     latestRevision: await revisionSummary(tx, revision),
-    isBaselineScenario: false,
+    isBaselineScenario:
+      (await tx.baselines.findCurrent(scenario.organizationId, scenario.projectId))?.scenarioId ===
+      scenario.id,
     createdAt: scenario.createdAt.toISOString(),
     archivedAt: scenario.archivedAt?.toISOString() ?? null,
   }

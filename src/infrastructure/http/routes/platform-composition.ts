@@ -15,11 +15,24 @@ import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
 import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-input-parser'
 import { CsvResultExporter } from '@/infrastructure/export/csv-result-exporter'
 import { JsonResultExporter } from '@/infrastructure/export/json-result-exporter'
-import { createProjectApiRoutes, type ProjectApiRouteId } from './project-api'
+import {
+  createProjectApiRoutes,
+  type ProjectApiRouteId,
+  type ProjectApiDependencies,
+} from './project-api'
+import { createBudgetApiRoutes, type BudgetApiRouteId } from './budget-api'
 import { createOrganizationApiRoutes, type OrganizationApiRouteId } from './organization-api'
 
 let routes: ReturnType<typeof createOrganizationApiRoutes> | null = null
 let projectRoutes: ReturnType<typeof createProjectApiRoutes> | null = null
+let budgetRoutes: ReturnType<typeof createBudgetApiRoutes> | null = null
+
+export function budgetRoute(id: BudgetApiRouteId): RouteHandler {
+  return (request, context) => {
+    budgetRoutes ??= createBudgetApiRoutes(projectDependencies())
+    return budgetRoutes[id](request, context)
+  }
+}
 
 export function projectRoute(id: ProjectApiRouteId): RouteHandler {
   return (request, context) => {
@@ -29,6 +42,10 @@ export function projectRoute(id: ProjectApiRouteId): RouteHandler {
 }
 
 function buildProjectRoutes(): ReturnType<typeof createProjectApiRoutes> {
+  return createProjectApiRoutes(projectDependencies())
+}
+
+function projectDependencies(): ProjectApiDependencies {
   const container = getServerContainer()
   const database = getDatabase(container.config)
   const unitOfWork: UnitOfWork<ProjectTransactionalPorts> = database.ok
@@ -39,7 +56,7 @@ function buildProjectRoutes(): ReturnType<typeof createProjectApiRoutes> {
         },
       }
   const hasher = new Sha256Hasher()
-  return createProjectApiRoutes({
+  return {
     ...container.routes,
     ...container.identity(unitOfWork),
     unitOfWork,
@@ -54,7 +71,7 @@ function buildProjectRoutes(): ReturnType<typeof createProjectApiRoutes> {
     ...(database.ok
       ? { idempotency: { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher } }
       : {}),
-  })
+  }
 }
 
 /** Next.js 경로 파일은 요청 때 서버 구성을 조립하고, 이후 같은 함수 인스턴스에서 재사용한다. */

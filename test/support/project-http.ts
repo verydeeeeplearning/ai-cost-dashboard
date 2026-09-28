@@ -111,16 +111,17 @@ export async function createProjectHttpFixture() {
     if (r.status !== 201) throw new Error(`시나리오 생성 실패 ${JSON.stringify(r.body)}`)
     return r.body as SaveResultDto
   }
-  async function role(roles: 'viewer' | 'editor' | 'admin') {
+  async function role(roles: 'viewer' | 'editor' | 'approver' | 'admin') {
+    const organizationRole = roles === 'approver' ? 'budget_approver' : roles
     await database.client.query(
       'update memberships set roles = $1 where organization_id = $2 and user_id = $3',
-      [[roles], ORG_ID, SECOND_USER_ID],
+      [[organizationRole], ORG_ID, SECOND_USER_ID],
     )
     actor = {
       kind: 'user',
       userId: SECOND_USER_ID,
       verifiedEmail: 'member@example.com',
-      memberships: [{ organizationId: ORG_ID, roles: [roles] }],
+      memberships: [{ organizationId: ORG_ID, roles: [organizationRole] }],
       platformRoles: [],
     }
   }

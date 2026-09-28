@@ -3373,7 +3373,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 6-3 유스케이스와 API
 
 **RED**
-- [ ] Test 6.9: `test/unit/application/platform/use-cases/budgets/*.test.ts`(U43~U47)
+- [x] Test 6.9: `test/unit/application/platform/use-cases/budgets/*.test.ts`(U43~U47)
   - 'U44는 현재 승인 예산을 대체하고, 감사 기록 2개를 같은 트랜잭션에 추가한다'
   - 'U44는 새 승인 예산 ID를 먼저 만들고, 이전 승인 예산의 대체를 새 승인 예산의 추가보다 먼저 저장소에 요청한다'
   - 'U44는 예상 이전 승인 예산이 다르면, BASELINE_CONFLICT와 현재 승인 예산 ID를 반환한다'
@@ -3382,12 +3382,12 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
   - 'U47은 원래 시나리오와 승인 예산을 바꾸지 않고, 준비되지 않은 실험을 pendingInputs로 반환한다'
   - 'U47은 같은 프로젝트에 같은 이름의 활성 시나리오가 있으면, SCENARIO_NAME_TAKEN이다'
   - 'U22, U24, U28 확장: 현재 승인 예산 요약과 승인 예산 시나리오 여부를 반환한다'
-- [ ] Test 6.10: `test/integration/http/budgets.test.ts`
+- [x] Test 6.10: `test/integration/http/budgets.test.ts`
   - F1~F5의 성공 상태와 응답 구조, 권한별 결과, 같은 멱등 키의 승인 재전송은 승인 예산 1개
   - D1, D3, D7 응답의 `currentBaseline`, `isBaselineScenario`가 승인과 철회를 반영한다
 
 **GREEN**
-- [ ] Task 6.11: U43~U47, U22·U24·U28 확장, `src/app/api/projects/[projectId]/budget-baselines/route.ts`, `src/app/api/budget-baselines/[baselineId]/**`, `src/app/api/optimization-experiments/route.ts`
+- [x] Task 6.11: U43~U47, U22·U24·U28 확장, `src/app/api/projects/[projectId]/budget-baselines/route.ts`, `src/app/api/budget-baselines/[baselineId]/**`, `src/app/api/optimization-experiments/route.ts`
 
 #### 6-4 승인 예산 화면과 연결
 
@@ -3683,14 +3683,14 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 | 단계 | 상태 | 진행률 | 시작일 | 완료일 | 태그 |
 |:---:|------|:---:|------|------|------|
 | 1 | Complete | 100% | 2026-09-27 | 2026-09-28 | `phase2b-1`(main 반영) |
-| 2 | In Progress | 80% | 2026-09-28 | | |
-| 3 | In Progress | 86% | 2026-09-28 | | |
-| 4 | In Progress | 0% | 2026-09-28 | | |
+| 2 | In Progress | 88% | 2026-09-28 | | |
+| 3 | In Progress | 95% | 2026-09-28 | | |
+| 4 | In Progress | 70% | 2026-09-28 | | |
 | 5 | In Progress | 84% | 2026-09-28 | | 로컬 저장 흐름·변이 확인 완료, 내레이터 확인과 운영 확인 대기 |
-| 6 | In Progress | 21% | 2026-09-28 | | 6-1 도메인과 관련 테스트 완료, 스키마 진행 |
+| 6 | In Progress | 46% | 2026-09-28 | | 6-1~6-3 도메인·저장소·API 완료 |
 | 7 | Pending | 0% | | | |
 
-Overall: 33%(2026-09-28, 단계 1의 하위 단계 8개, 단계 2의 하위 단계 5개 중 4개, 단계 3의 하위 단계 7개 중 6개 완료, 전체 55개 중 18개). GitHub CI는 적용 대상에서 제외했고, 단계 1은 운영 확인과 로컬 품질 기록으로 완료했다. 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
+Overall: 71%(2026-09-28, 계획 체크박스 273개 중 194개 완료). 진행률은 완료한 체크박스의 비율이다. 운영 반영과 사용자 검증 항목은 미완료로 유지한다. GitHub CI는 적용 대상에서 제외한다.
 
 ## Notes & Learnings
 
@@ -3913,3 +3913,5 @@ Overall: 33%(2026-09-28, 단계 1의 하위 단계 8개, 단계 2의 하위 단�
 - RED 기록(6-2): 마이그레이션 0005의 스키마 테스트 14개가 테이블 누락으로 실패했고, 저장소 테스트 파일 1개가 어댑터 누락으로 실패했다. 프로젝트·시나리오·개정본·실행의 복합 외래키, 현재 승인 1개, 불변 금액과 삭제·TRUNCATE 거부, 대체·철회 열 조합, 지연 외래키를 확인했다.
 - GREEN과 REFACTOR 기록(6-2): budget_baselines의 스키마·저장소·트랜잭션 포트를 추가하고, 마이그레이션 0005에서 상태 전이 트리거와 지연 확인 대체 외래키를 선언했다. 이전 승인 참조와 대체 참조는 같은 프로젝트의 예산을 참조한다. 대체·철회 열은 해당 상태에서 모두 설정하고, 다른 상태에서는 모두 null이어야 하므로, 일부 열만 설정하는 조합도 CHECK로 거부한다. Drizzle이 만든 SQL은 자기 참조 외래키보다 복합 고유 인덱스를 먼저 생성하도록 순서를 조정했다.
 - 검증(6-2): 새 스키마·저장소 테스트 16개, 기존 DB와 프로젝트 저장 흐름을 포함한 33개 파일의 163개 테스트가 통과했다. typecheck, lint, lint:arch와 db:check도 통과했으며, Drizzle 스키마와 스냅숏·마이그레이션이 일치한다. 모든 DB 변경은 로컬 PGlite 테스트에서 수행했고, 운영 마이그레이션은 실행하지 않았다.
+
+- 6-3: U43~U47과 F1~F5, 프로젝트·시나리오 응답의 승인 정보를 연결했다. RED는 유스케이스와 API 파일 2개가 모듈 누락으로 실패했고, GREEN은 유스케이스 13개와 HTTP 10개, 도메인 27개가 통과했다. 승인 대체는 이전 행 UPDATE 뒤 새 행 INSERT, 감사 기록 2개를 같은 트랜잭션에 저장한다. 새 행 저장 실패 때 이전 상태와 감사 기록을 복구하는 테스트가 통과했다. 이력의 최대 200개와 별도로 현재 승인을 조회하고, 비교 금액은 승인 스냅숏을 사용한다. 실험 복제는 기존 시나리오와 승인 예산을 유지한다. 타입·린트·계층 검사를 확인했고, 전체 품질 명령은 단계 6 완료 때 실행한다.

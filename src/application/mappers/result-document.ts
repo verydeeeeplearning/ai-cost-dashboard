@@ -269,7 +269,7 @@ function tippingPointOf(point: TippingPointDto): ResultTippingPointDto {
  * 비용 값을 문서 형식으로 옮긴다. 산정하지 못한 금액은 0으로 채우지 않고 null로 두며, 확인된 부분합은 합계 전체가
  * 아니므로 amount가 아니라 knownPartial에 기록한다.
  */
-function costOf(cost: CostValueDto): ResultCostDto {
+export function costOf(cost: CostValueDto): ResultCostDto {
   switch (cost.status) {
     case 'calculated':
       return {
