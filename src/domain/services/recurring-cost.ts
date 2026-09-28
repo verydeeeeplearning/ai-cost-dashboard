@@ -24,6 +24,8 @@ export type ActiveGpus =
       readonly status: 'unknown'
       readonly reasonCode: string
       readonly missingFields: readonly string[]
+      /** 필요한 추가 수량이 미확인이어도 이미 시작한 약정의 GPU·개월은 확인할 수 있다. */
+      readonly knownGpuMonths?: Decimal
     }
 
 /** 비용 요소별 계산 결과다. 포함 범위에서 산정하는 요소만 포함한다. */
@@ -73,6 +75,9 @@ export function calculateRecurringCost(
           ...(activeGpus?.status === 'calculated' && activeGpus.gpuMonths !== undefined
             ? [evidenceInput('activeGpuMonths', activeGpus.gpuMonths, 'GPU-months')]
             : []),
+          ...(activeGpus?.status === 'unknown' && activeGpus.knownGpuMonths !== undefined
+            ? [evidenceInput('confirmedGpuMonths', activeGpus.knownGpuMonths, 'GPU-months')]
+            : []),
         ]
       : []),
   ]
@@ -118,7 +123,13 @@ function periodCost(
               currency,
             ),
           )
-        : unknownCost(activeGpus.reasonCode, activeGpus.missingFields)
+        : unknownCost(
+            activeGpus.reasonCode,
+            activeGpus.missingFields,
+            activeGpus.knownGpuMonths === undefined
+              ? undefined
+              : Money.of(item.amount.times(activeGpus.knownGpuMonths), currency),
+          )
   }
 }
 

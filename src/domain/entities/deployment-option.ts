@@ -524,13 +524,15 @@ export function validateRentalTerms(
     if (terms.commitmentMonths === undefined)
       throw new InvalidInputError('commitmentMonths', '선납액은 실제 약정 기간이 필요하다.')
   }
-  if (terms.billedHoursPerMonth !== undefined)
+  if (terms.billedHoursPerMonth !== undefined) {
+    requirePositive(terms.billedHoursPerMonth, 'billedHoursPerMonth')
     requireBetween(
       terms.billedHoursPerMonth,
       Decimal.ZERO,
       Decimal.fromInteger(744),
       'billedHoursPerMonth',
     )
+  }
 }
 
 type FrozenBase = Pick<

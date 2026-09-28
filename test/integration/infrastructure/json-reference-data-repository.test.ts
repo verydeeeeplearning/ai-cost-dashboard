@@ -57,6 +57,7 @@ describe('parseReferenceRelease', () => {
     { commitmentMonths: '0.5', upfrontPerUnit: '120' },
     { upfrontPerUnit: '120' },
     { commitmentMonths: '6', billedHoursPerMonth: '745' },
+    { commitmentMonths: '6', billedHoursPerMonth: '0' },
   ])('잘못된 GPU 약정 조건 %j 값을 domain과 같은 규칙으로 거부한다', (terms) => {
     const document = releaseWith((raw) => {
       const gpu = (raw.deploymentOptions as JsonObject[]).find(({ id }) => id === 'neocloud-a100')!

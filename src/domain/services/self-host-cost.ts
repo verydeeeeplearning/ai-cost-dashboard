@@ -158,18 +158,19 @@ function planCommittedRental(
   const start = state.elapsedMonths
   const end = start.plus(months)
   state.elapsedMonths = end
+  const previous = state.leases
+    .filter(({ expiresAfterMonths }) => expiresAfterMonths.compare(start) > 0)
+    .sort((a, b) => a.expiresAfterMonths.compare(b.expiresAfterMonths))
+  const confirmedUnitMonths = previous.reduce((sum, lease) => {
+    const until = lease.expiresAfterMonths.compare(end) < 0 ? lease.expiresAfterMonths : end
+    return sum.plus(lease.units.times(until.minus(start)))
+  }, Decimal.ZERO)
   let unitMonths: Decimal | null = null
   let newUnits: Decimal | null = null
   if (sizing.status === 'unknown') state.uncertain = true
   if (!state.uncertain && sizing.status === 'calculated') {
-    const previous = state.leases
-      .filter(({ expiresAfterMonths }) => expiresAfterMonths.compare(start) > 0)
-      .sort((a, b) => a.expiresAfterMonths.compare(b.expiresAfterMonths))
     let activeUnits = previous.reduce((sum, { units }) => sum.plus(units), Decimal.ZERO)
-    unitMonths = previous.reduce((sum, lease) => {
-      const until = lease.expiresAfterMonths.compare(end) < 0 ? lease.expiresAfterMonths : end
-      return sum.plus(lease.units.times(until.minus(start)))
-    }, Decimal.ZERO)
+    unitMonths = confirmedUnitMonths
     newUnits = Decimal.ZERO
     const renewed: RentalLease[] = []
     const renew = (at: Decimal) => {
@@ -193,19 +194,39 @@ function planCommittedRental(
       ...previous.filter(({ expiresAfterMonths }) => expiresAfterMonths.compare(end) >= 0),
       ...renewed,
     ]
+  } else {
+    state.leases = previous.filter(({ expiresAfterMonths }) => expiresAfterMonths.compare(end) >= 0)
   }
-  const billedUnitHours =
+  const billedHours =
     unitMonths === null || rental.billedHoursPerMonth === undefined
       ? null
-      : unitMonths.times(rental.billedHoursPerMonth)
+      : (price?.per === 'gpu' ? unitMonths.times(gpusPerUnit) : unitMonths).times(
+          rental.billedHoursPerMonth,
+        )
   const evidence = createEvidence(
     FORMULA_IDS.gpuRentCommitment,
     [
       evidenceInput('provisionedGpus', provisionedOrNull(sizing), 'GPUs'),
       evidenceInput('newRentalUnits', newUnits, 'units'),
       evidenceInput('rentalUnitMonths', unitMonths, 'unit-months'),
+      ...(unitMonths === null && confirmedUnitMonths.isPositive()
+        ? [evidenceInput('confirmedRentalUnitMonths', confirmedUnitMonths, 'unit-months')]
+        : []),
+      evidenceInput('gpusPerUnit', gpusPerUnit, 'GPUs/unit'),
       ...(rental.billingUnit === 'gpu_hour'
-        ? [evidenceInput('billedUnitHours', billedUnitHours, 'unit-hours')]
+        ? [
+            evidenceInput(
+              price?.per === 'gpu' ? 'billedGpuHours' : 'billedUnitHours',
+              billedHours,
+              price?.per === 'gpu' ? 'GPU-hours' : 'unit-hours',
+            ),
+            evidenceInput(
+              'billedHoursPerMonth',
+              rental.billedHoursPerMonth ?? null,
+              'hours/month',
+              rental.sourceRef,
+            ),
+          ]
         : []),
       evidenceInput('commitmentMonths', term, 'months', rental.sourceRef),
       evidenceInput(
@@ -235,9 +256,22 @@ function planCommittedRental(
         missingFields: ['rentalCommitmentHistory'],
       },
     ])
+    const hasConfirmedLease = confirmedUnitMonths.isPositive()
     return {
-      activeGpus: { status: 'unknown', ...missing },
-      compute: { cost: unknownCost(missing.reasonCode, missing.missingFields), evidence },
+      activeGpus: {
+        status: 'unknown',
+        ...missing,
+        ...(hasConfirmedLease ? { knownGpuMonths: confirmedUnitMonths.times(gpusPerUnit) } : {}),
+      },
+      compute: {
+        cost: hasConfirmedLease
+          ? sumCosts([
+              committedRunningCost(rental, price, confirmedUnitMonths, gpusPerUnit, currency),
+              unknownCost(missing.reasonCode, missing.missingFields),
+            ])
+          : unknownCost(missing.reasonCode, missing.missingFields),
+        evidence,
+      },
     }
   }
   const upfront = newUnits.isZero()
@@ -245,6 +279,26 @@ function planCommittedRental(
     : rental.upfrontPerUnit === undefined
       ? unknownCost(REASON_CODES.missingPrice, ['upfrontPerUnit'])
       : calculatedCost(Money.of(newUnits.times(rental.upfrontPerUnit), currency))
+  const gpuMonths = unitMonths.times(gpusPerUnit)
+  return {
+    activeGpus: { status: 'calculated', count: gpuMonths.dividedBy(months), gpuMonths },
+    compute: {
+      cost: sumCosts([
+        upfront,
+        committedRunningCost(rental, price, unitMonths, gpusPerUnit, currency),
+      ]),
+      evidence,
+    },
+  }
+}
+
+function committedRunningCost(
+  rental: GpuRental,
+  price: UnitPrice | undefined,
+  unitMonths: Decimal,
+  gpusPerUnit: Decimal,
+  currency: string,
+): CostValue {
   const quantity = price?.per === 'gpu' ? unitMonths.times(gpusPerUnit) : unitMonths
   const timeQuantity =
     rental.billingUnit === 'gpu_month'
@@ -252,19 +306,13 @@ function planCommittedRental(
       : rental.billedHoursPerMonth === undefined
         ? null
         : quantity.times(rental.billedHoursPerMonth)
-  const running =
-    quantity.isZero() || price?.amount.isZero()
-      ? calculatedCost(Money.zero(currency))
-      : price === undefined
-        ? unknownCost(REASON_CODES.missingPrice, MISSING_GPU_PRICE.missingFields)
-        : timeQuantity === null
-          ? unknownCost(REASON_CODES.missingPrice, ['billedHoursPerMonth'])
-          : calculatedCost(Money.of(price.amount.times(timeQuantity), currency))
-  const gpuMonths = unitMonths.times(gpusPerUnit)
-  return {
-    activeGpus: { status: 'calculated', count: gpuMonths.dividedBy(months), gpuMonths },
-    compute: { cost: sumCosts([upfront, running]), evidence },
-  }
+  return quantity.isZero() || price?.amount.isZero()
+    ? calculatedCost(Money.zero(currency))
+    : price === undefined
+      ? unknownCost(REASON_CODES.missingPrice, MISSING_GPU_PRICE.missingFields)
+      : timeQuantity === null
+        ? unknownCost(REASON_CODES.missingPrice, ['billedHoursPerMonth'])
+        : calculatedCost(Money.of(price.amount.times(timeQuantity), currency))
 }
 
 function planRental(
