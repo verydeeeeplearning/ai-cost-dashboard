@@ -180,6 +180,7 @@ export interface MutationRouteDefinition<
   readonly idempotencyExempt?: boolean
   readonly allowRegistration?: boolean
   readonly persistBody?: (body: unknown) => unknown
+  readonly authorizeReplay: (context: MutationContext<TBody, TPorts>) => Promise<unknown>
   readonly prepare?: (context: MutationContext<TBody, TPorts>) => Promise<unknown>
   readonly handle: (context: MutationContext<TBody, TPorts>) => Promise<RouteResult>
 }
@@ -259,6 +260,16 @@ export function defineMutationRoute<TBody, TPorts extends TransactionalPorts = T
             body: rawBody,
             now,
             persistBody: definition.persistBody,
+            beforeReplay: (transaction) =>
+              definition.authorizeReplay({
+                ...routeContext,
+                actor,
+                body: validateMutationBody(definition.schema, rawBody),
+                idempotencyKey: key,
+                now,
+                transaction,
+                prepared,
+              }),
           },
           async (tx) => {
             try {

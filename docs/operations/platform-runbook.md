@@ -90,7 +90,36 @@ vercel env run -e production -- node -e "for (const name of ['DATABASE_URL', 'DA
 
 `DATABASE_URL`은 `pooler=true`, `DATABASE_URL_UNPOOLED`는 `pooler=false`이고, 두 주소의 지역은 `ap-southeast-1`이어야 한다. 반면 운영 변수로 배포 절차를 로컬에서 실행하면(예를 들어 `vercel env run -e production -- pnpm db:deploy`), 운영 DB에 마이그레이션이 적용될 수 있다. 따라서 운영 마이그레이션은 main 배포의 빌드 명령으로만 실행해야 한다.
 
-## 상태 확인 API의 사용량
+## 익명 조회 요청 수 제한
+
+2026-09-28의 [Vercel WAF 공식 안내](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting)는 Hobby 프로젝트에 요청 수 제한 규칙 1개와 고정 시간 창을 제공한다. 따라서 2B는 Vercel WAF를 사용한다. 함수 인스턴스마다 별도 집계하는 메모리 제한과 추가 DB 테이블은 구현하지 않는다. 현재 외부 규칙은 게시하지 않았으므로, 아래 설정과 운영 확인을 마쳐야 요청 제한이 적용된다.
+
+| 설정 | 적용 값 |
+|------|---------|
+| 규칙 이름 | `anonymous-read-rate-limit` |
+| 요청 메서드 | `GET` |
+| 경로 | `/api/health`, `/api/catalog/current`, `/api/catalog/models`, `/api/catalog/releases/`로 시작하는 경로, `/api/shared-revision`, `/api/shared-revision/export`의 OR 조건 |
+| 집계 키 | IP |
+| 집계 방식 | Fixed Window, 60초, 60회 |
+| 처음 확인할 동작 | Log |
+| 확인 뒤 적용할 동작 | 기본 응답 429 |
+
+경로는 OR 조건으로 설정해야 한다. 서로 다른 경로를 AND로 연결하면, 규칙이 어떤 요청에도 적용되지 않는다. 또한 공개 API는 인증 머리글 유무와 관계없이 공개 데이터를 반환하므로, 임의의 Authorization 머리글로 제한을 회피할 수 있게 예외를 추가하지 않는다.
+
+1. 사용자 승인을 받은 뒤 `ai-cost-dashboard`의 Firewall → Configure → New Rule에서 위 규칙을 작성한다. 처음 나타나는 요금 안내의 동의와 규칙 Publish는 사용자가 직접 수행한다.
+2. Log 상태의 트래픽에서 정상 조회와 공유 보고서의 다운로드가 한도 안에 있는지 확인한다. 집계는 지역별이고, 같은 IP의 사용자가 한도를 공유하므로, 사무실 네트워크의 요청 수를 함께 확인한다.
+3. 미리보기에서 60초 창 안의 요청 61개를 보내 61번째 429와 정상 사용의 복구를 확인한다. `/api/shared-revision`의 없는 토큰으로 시험하고, 토큰 값을 명령이나 로그에 출력하지 않는다. WAF가 거부한 요청에는 앱의 JSON 오류 형식이 보장되지 않는다.
+4. 사용자가 확인한 뒤 동작을 429로 변경하고, Publish한다. 운영 주소의 같은 확인을 수행하고, 날짜·규칙 ID·확인 결과를 점검 기록에 남긴다.
+
+## 앱 전용 DB 역할의 판단
+
+[Neon 역할 안내](https://neon.com/docs/manage/roles)는 SQL로 만든 역할도 부모 브랜치에서 자식 브랜치로 복사한다고 설명한다. SQL로 만든 역할은 `neon_superuser` 권한을 자동으로 받지 않으므로, 앱 전용 역할을 만들 때 사용할 수 있다. 반면 Vercel 연동은 배포별 연결 주소를 주입하고, 현재 사용자는 Production과 Preview 모두의 브랜치 생성을 유지하기로 결정했다. 따라서 브랜치마다 앱 역할의 연결 주소 주입을 먼저 확인해야 한다.
+
+2B에서는 앱 전용 역할을 적용하지 않는다. 현재 연결 역할은 마이그레이션과 앱이 공유하므로, 운영·미리보기의 비밀 값과 배포 절차를 변경해야 하고, SQL 역할의 비밀번호를 포함한 자동 주입은 아직 검증하지 않았다. 현재 감사·개정본·실행 기록의 수정·삭제·전체 삭제는 DB 트리거로 차단한다. 다만 DB 소유자 권한으로 트리거를 해제하는 DDL까지 차단하는 구성은 아니다.
+
+역할을 분리할 때는 마이그레이션의 직접 연결은 소유자 역할로 유지하고, 앱의 연결 풀 주소는 SQL로 만든 제한 역할로 변경한다. 감사 테이블은 SELECT·INSERT와 해당 ID 시퀀스의 USAGE만 부여하고, 다른 테이블은 실제 저장소가 사용하는 작업만 허용한다. 변경을 승인한 뒤 미리보기에서 배포별 역할·자격 증명 주입, 전체 API, 감사 UPDATE·DELETE·TRUNCATE 거부를 확인하고, 운영에 적용한다.
+
+## 상태 확인 API의 사용량과 점검 기준
 
 `/api/health`는 인증 없이 요청마다 DB에 `SELECT 1`을 실행한다. 따라서 외부 요청이 5분보다 짧은 간격으로 계속되면, Neon compute가 자동으로 중지되지 않고, Free 요금제의 월 compute 사용 시간(100 CU-hour)을 모두 사용할 수 있다. 예를 들어 0.25 CU의 compute가 한 달 동안 계속 실행되면, 약 180 CU-hour를 사용한다. 따라서 주 1회 점검에서 compute 사용 시간과 `/api/health` 요청 수를 확인하고, 사용 시간이 한도의 70%를 넘으면, 상태 확인의 DB 질의를 제한하는 방식(계획의 위협 S8)을 적용한다.
 

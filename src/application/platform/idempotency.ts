@@ -20,6 +20,8 @@ export interface IdempotentRequest<TPorts extends TransactionalPorts = Transacti
   readonly now: Date
   /** 한 번만 반환하는 비밀 값은 저장 응답에서 제외한다. */
   readonly persistBody?: (body: unknown) => unknown
+  /** 저장 응답을 반환하기 전에 현재 자격과 대상 범위를 다시 확인한다. */
+  readonly beforeReplay?: (tx: TPorts) => Promise<unknown>
 }
 
 export interface CommandResponse {
@@ -72,6 +74,7 @@ export async function executeIdempotently<TPorts extends TransactionalPorts>(
       throw new PlatformError('IDEMPOTENCY_KEY_REUSED')
     }
     if (existing.status === 'completed') {
+      if (request.beforeReplay) await request.unitOfWork.run(request.beforeReplay)
       return {
         status: existing.responseStatus!,
         body: existing.responseBody,

@@ -9,6 +9,13 @@ import type {
   UnitOfWork,
 } from '@/application/platform/ports/unit-of-work'
 import { PlatformError } from '@/application/platform/platform-errors'
+import { requireOrganization } from '@/application/platform/use-cases/organizations/require-organization'
+import {
+  requireProject,
+  withProjectTransaction,
+} from '@/application/platform/use-cases/projects/project-context'
+import { requireScenario } from '@/application/platform/use-cases/scenarios/scenario-context'
+import { requireRevision } from '@/application/platform/use-cases/calculations/calculation-context'
 import type { RequestContext } from '@/application/platform/request-context'
 import { RevisionWriter } from '@/application/platform/revision-writer'
 import type { CalculateRevisionDependencies } from '@/application/platform/calculation/calculate-revision'
@@ -83,6 +90,25 @@ export interface ProjectApiDependencies extends MutationRouteDependencies<Projec
 }
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
+/** 저장 응답의 재전송도 사용자 삭제와 현재 대상 권한을 확인한다. */
+export function defineProjectMutationRoute<T>(
+  definition: MutationRouteDefinition<T, ProjectTransactionalPorts>,
+  dependencies: MutationRouteDependencies<ProjectTransactionalPorts> & {
+    readonly unitOfWork: UnitOfWork<ProjectTransactionalPorts>
+  },
+): RouteHandler {
+  return defineMutationRoute(
+    {
+      ...definition,
+      authorizeReplay: (ctx) =>
+        withProjectTransaction(dependencies.unitOfWork, ctx.transaction, ctx, true, () =>
+          definition.authorizeReplay(ctx),
+        ),
+    },
+    dependencies,
+  )
+}
+
 /** D1~D17와 E1~E5의 경로를 유스케이스에 연결한다. */
 export function createProjectApiRoutes(
   dependencies: ProjectApiDependencies,
@@ -138,7 +164,7 @@ export function createProjectApiRoutes(
       dependencies,
     )
   const mutate = <T>(definition: MutationRouteDefinition<T, ProjectTransactionalPorts>) =>
-    defineMutationRoute(definition, dependencies)
+    defineProjectMutationRoute(definition, dependencies)
   const saveResponse = async (
     ctx: MutationContext<unknown, ProjectTransactionalPorts>,
     saved: SaveResultDto,
@@ -162,6 +188,8 @@ export function createProjectApiRoutes(
       method: 'POST',
       route: '/api/projects',
       schema: schemas.createProject,
+      authorizeReplay: (ctx) =>
+        requireOrganization(txOf(ctx), ctx, ctx.body.organizationId, 'project.create'),
       handle: async (ctx) => ({
         status: 201,
         body: await createProject.execute(requestContext(ctx), ctx.body, txOf(ctx)),
@@ -175,6 +203,8 @@ export function createProjectApiRoutes(
       method: 'PATCH',
       route: '/api/projects/:projectId',
       schema: schemas.updateProject,
+      authorizeReplay: (ctx) =>
+        requireProject(txOf(ctx), ctx, param(ctx, 'projectId'), 'project.update'),
       handle: async (ctx) => ({
         status: 200,
         body: await updateProject.execute(
@@ -189,6 +219,8 @@ export function createProjectApiRoutes(
       method: 'POST',
       route: '/api/projects/:projectId/archive',
       schema: schemas.archive,
+      authorizeReplay: (ctx) =>
+        requireProject(txOf(ctx), ctx, param(ctx, 'projectId'), 'project.archive'),
       handle: async (ctx) => ({
         status: 200,
         body: await archiveProject.execute(
@@ -203,6 +235,8 @@ export function createProjectApiRoutes(
       method: 'POST',
       route: '/api/projects/:projectId/restore',
       schema: schemas.empty,
+      authorizeReplay: (ctx) =>
+        requireProject(txOf(ctx), ctx, param(ctx, 'projectId'), 'project.unarchive'),
       handle: async (ctx) => ({
         status: 200,
         body: await restoreProject.execute(requestContext(ctx), param(ctx, 'projectId'), txOf(ctx)),
@@ -220,6 +254,8 @@ export function createProjectApiRoutes(
       method: 'POST',
       route: '/api/projects/:projectId/scenarios',
       schema: schemas.createScenario,
+      authorizeReplay: (ctx) =>
+        requireProject(txOf(ctx), ctx, param(ctx, 'projectId'), 'scenario.create'),
       handle: async (ctx) =>
         saveResponse(
           ctx,
@@ -239,6 +275,8 @@ export function createProjectApiRoutes(
       method: 'PATCH',
       route: '/api/scenarios/:scenarioId',
       schema: schemas.renameScenario,
+      authorizeReplay: (ctx) =>
+        requireScenario(txOf(ctx), ctx, param(ctx, 'scenarioId'), 'scenario.rename'),
       handle: async (ctx) => ({
         status: 200,
         body: await renameScenario.execute(
@@ -253,6 +291,8 @@ export function createProjectApiRoutes(
       method: 'POST',
       route: '/api/scenarios/:scenarioId/revisions',
       schema: schemas.saveRevision,
+      authorizeReplay: (ctx) =>
+        requireScenario(txOf(ctx), ctx, param(ctx, 'scenarioId'), 'scenario.revise'),
       handle: async (ctx) =>
         saveResponse(
           ctx,
@@ -286,6 +326,21 @@ export function createProjectApiRoutes(
       method: 'POST',
       route: '/api/scenarios/:scenarioId/fork',
       schema: schemas.fork,
+      authorizeReplay: async (ctx) => {
+        const source = await requireRevision(
+          txOf(ctx),
+          ctx,
+          ctx.body.sourceRevisionId,
+          'revision.read',
+        )
+        if (source.scenario.id !== param(ctx, 'scenarioId')) throw new PlatformError('NOT_FOUND')
+        const targetId = ctx.body.targetProjectId ?? source.project.id
+        if (
+          !(await txOf(ctx).projects.findInOrganizations(targetId, [source.project.organizationId]))
+        )
+          throw new PlatformError('NOT_FOUND')
+        await requireProject(txOf(ctx), ctx, targetId, 'scenario.clone')
+      },
       handle: async (ctx) => {
         const id = param(ctx, 'scenarioId')
         const orgIds =
@@ -302,6 +357,8 @@ export function createProjectApiRoutes(
       method: 'POST',
       route: '/api/scenarios/:scenarioId/archive',
       schema: schemas.archive,
+      authorizeReplay: (ctx) =>
+        requireScenario(txOf(ctx), ctx, param(ctx, 'scenarioId'), 'scenario.archive'),
       handle: async (ctx) => ({
         status: 200,
         body: await archiveScenario.execute(
@@ -316,6 +373,8 @@ export function createProjectApiRoutes(
       method: 'POST',
       route: '/api/scenarios/:scenarioId/restore',
       schema: schemas.empty,
+      authorizeReplay: (ctx) =>
+        requireScenario(txOf(ctx), ctx, param(ctx, 'scenarioId'), 'scenario.unarchive'),
       handle: async (ctx) => ({
         status: 200,
         body: await restoreScenario.execute(
@@ -329,6 +388,8 @@ export function createProjectApiRoutes(
       method: 'POST',
       route: '/api/calculations',
       schema: schemas.calculate,
+      authorizeReplay: (ctx) =>
+        requireRevision(txOf(ctx), ctx, ctx.body.scenarioRevisionId, 'calculation.run'),
       handle: async (ctx) => {
         const result = await calculate.execute(requestContext(ctx), ctx.body, txOf(ctx))
         return {

@@ -49,6 +49,7 @@ function setup(
       idempotencyExempt: options.exempt ?? false,
       allowRegistration: options.exempt ?? false,
       maxBodyBytes: options.maxBodyBytes,
+      authorizeReplay: async () => undefined,
       handle,
     },
     {
@@ -272,6 +273,7 @@ describe('변경 요청의 공통 처리', () => {
         method: 'DELETE',
         route: '/api/probe/:id',
         schema: z.strictObject({}),
+        authorizeReplay: async () => undefined,
         handle,
       },
       {

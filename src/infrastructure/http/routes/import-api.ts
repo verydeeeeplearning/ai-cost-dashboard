@@ -5,12 +5,9 @@ import {
 } from '@/application/platform/use-cases/imports/import-browser-scenarios'
 import { RevisionWriter } from '@/application/platform/revision-writer'
 import { PlatformError } from '@/application/platform/platform-errors'
-import {
-  defineMutationRoute,
-  type MutationContext,
-  type RouteHandler,
-} from '@/infrastructure/http/route'
-import type { ProjectApiDependencies } from './project-api'
+import { type MutationContext, type RouteHandler } from '@/infrastructure/http/route'
+import { defineProjectMutationRoute, type ProjectApiDependencies } from './project-api'
+import { requireProject } from '@/application/platform/use-cases/projects/project-context'
 import type { ProjectTransactionalPorts } from '@/application/platform/ports/unit-of-work'
 
 export function createImportApiRoute(d: ProjectApiDependencies): RouteHandler {
@@ -37,12 +34,16 @@ export function createImportApiRoute(d: ProjectApiDependencies): RouteHandler {
       throw new PlatformError('MALFORMED_REQUEST')
     return id
   }
-  return defineMutationRoute(
+  return defineProjectMutationRoute(
     {
       method: 'POST',
       route: '/api/projects/:projectId/imports',
       schema,
       maxBodyBytes: 2 * 1024 * 1024,
+      authorizeReplay: (ctx) => {
+        if (!ctx.transaction) throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+        return requireProject(ctx.transaction, ctx, projectId(ctx), 'scenario.import')
+      },
       prepare: (ctx) =>
         useCase.prepare(
           { actor: ctx.actor, now: ctx.now, requestId: ctx.requestId },

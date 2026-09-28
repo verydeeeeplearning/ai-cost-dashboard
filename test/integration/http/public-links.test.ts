@@ -4,7 +4,7 @@ import { createPublicLinkApiRoutes } from '@/infrastructure/http/routes/public-l
 import { createProjectHttpFixture } from '../../support/project-http'
 import { callRoute } from '../../support/http'
 import type { IssuedPublicLinkDto } from '@/application/platform/dtos/sharing'
-import { ORG_ID } from '../../support/platform-db'
+import { ORG_ID, SECOND_USER_ID } from '../../support/platform-db'
 
 describe('공개 링크 API G1~G6', () => {
   let f: Awaited<ReturnType<typeof createProjectHttpFixture>>
@@ -129,4 +129,43 @@ describe('공개 링크 API G1~G6', () => {
       ).status,
     ).toBe(403)
   })
+  it.each(['role', 'membership', 'account'] as const)(
+    '%s를 잃은 뒤 같은 발급 요청을 재전송하면, 이전 성공 응답을 반환하지 않는다',
+    async (change) => {
+      const s = await setup()
+      await f.role('editor')
+      const key = randomUUID()
+      const routes = createPublicLinkApiRoutes({
+        ...f.deps,
+        tokens: { randomToken: async () => 'D'.repeat(43) },
+      })
+      const replay = () =>
+        callRoute(routes.G2, f.request(s.path, 'POST', { acknowledged: true }, key), {
+          revisionId: s.saved.revision.id,
+        })
+      expect((await replay()).status).toBe(201)
+      // 행위자 스냅숏은 그대로 두고, DB의 현재 자격을 바꾼다.
+      if (change === 'role')
+        await f.database.client.query(
+          "update memberships set roles = array['viewer'] where user_id=$1",
+          [SECOND_USER_ID],
+        )
+      else if (change === 'membership')
+        await f.database.client.query(
+          "update memberships set status='removed', removed_at=now() where user_id=$1",
+          [SECOND_USER_ID],
+        )
+      else
+        await f.database.client.query(
+          'update users set deleted_at=now(), email=null, display_name=null where id=$1',
+          [SECOND_USER_ID],
+        )
+      const denied = await replay()
+      expect(denied.status).toBe(change === 'role' ? 403 : change === 'membership' ? 404 : 401)
+      expect(denied.body).not.toHaveProperty('link')
+      expect(
+        (await f.database.client.query('select count(*)::int as count from public_links')).rows,
+      ).toEqual([{ count: 2 }])
+    },
+  )
 })

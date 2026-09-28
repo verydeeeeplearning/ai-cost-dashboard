@@ -23,12 +23,16 @@ import { ListOrganizationInvitations } from '@/application/platform/use-cases/or
 import { RemoveMember } from '@/application/platform/use-cases/organizations/remove-member'
 import { RenameOrganization } from '@/application/platform/use-cases/organizations/rename-organization'
 import { RevokeInvitation } from '@/application/platform/use-cases/organizations/revoke-invitation'
+import { requireOrganization } from '@/application/platform/use-cases/organizations/require-organization'
+import { verifiedInvitationEmail } from '@/application/platform/use-cases/organizations/verified-invitation-email'
+import { normalizeInvitationEmail } from '@/domain/platform/organizations/invitation'
 import { AUDIT_ACTIONS } from '@/domain/platform/audit/audit-action'
 import type { Actor } from '@/domain/platform/access/authorize'
 import {
   defineMutationRoute,
   defineRoute,
   type MutationRouteDefinition,
+  type MutationContext,
   type MutationRouteDependencies,
   type RouteContext,
   type RouteHandler,
@@ -108,7 +112,38 @@ export function createOrganizationApiRoutes(
     )
 
   const mutate = <TBody>(definition: MutationRouteDefinition<TBody, IdentityTransactionalPorts>) =>
-    defineMutationRoute<TBody, IdentityTransactionalPorts>(definition, dependencies)
+    defineMutationRoute<TBody, IdentityTransactionalPorts>(
+      {
+        ...definition,
+        authorizeReplay: async (ctx) => {
+          await clerkUserId(unitOfWork, ctx.actor, ctx.transaction)
+          return definition.authorizeReplay(ctx)
+        },
+      },
+      dependencies,
+    )
+
+  const invitationReplay = async (
+    ctx: MutationContext<unknown, IdentityTransactionalPorts>,
+    accepted: boolean,
+  ) => {
+    const stored = await requiredInvitation(
+      unitOfWork,
+      requiredParam(ctx.params, 'invitationId'),
+      ctx.transaction,
+    )
+    const email = await verifiedInvitationEmail(
+      dependencies.identityProvider,
+      unitOfWork,
+      ctx,
+      await clerkUserId(unitOfWork, ctx.actor, ctx.transaction),
+      ctx.transaction,
+    )
+    if (!email || stored.email !== normalizeInvitationEmail(email))
+      throw new PlatformError('INVITATION_EMAIL_MISMATCH')
+    if (accepted && stored.status === 'accepted')
+      await requireOrganization(txOf(ctx), ctx, stored.organizationId, 'membership.leave')
+  }
 
   const routes: Record<OrganizationApiRouteId, RouteHandler> = {
     B1: get('/api/organizations', async (context) => ({
@@ -119,6 +154,13 @@ export function createOrganizationApiRoutes(
       method: 'PATCH',
       route: '/api/organizations/:organizationId',
       schema: z.strictObject({ name: z.string() }),
+      authorizeReplay: (ctx) =>
+        requireOrganization(
+          txOf(ctx),
+          ctx,
+          requiredParam(ctx.params, 'organizationId'),
+          'organization.rename',
+        ),
       handle: async (ctx) => ({
         status: 200,
         body: await renameOrganization.execute(
@@ -146,6 +188,13 @@ export function createOrganizationApiRoutes(
       method: 'PATCH',
       route: '/api/organizations/:organizationId/members/:userId',
       schema: z.strictObject({ roles: z.array(organizationRole).min(1) }),
+      authorizeReplay: (ctx) =>
+        requireOrganization(
+          txOf(ctx),
+          ctx,
+          requiredParam(ctx.params, 'organizationId'),
+          'membership.change_roles',
+        ),
       handle: async (ctx) => ({
         status: 200,
         body: await changeRoles.execute(
@@ -161,6 +210,13 @@ export function createOrganizationApiRoutes(
       method: 'DELETE',
       route: '/api/organizations/:organizationId/members/:userId',
       schema: empty,
+      authorizeReplay: (ctx) =>
+        requireOrganization(
+          txOf(ctx),
+          ctx,
+          requiredParam(ctx.params, 'organizationId'),
+          'membership.remove',
+        ),
       handle: async (ctx) => ({
         status: 200,
         body: await removeMember.execute(
@@ -193,6 +249,13 @@ export function createOrganizationApiRoutes(
         email: z.string().trim().email(),
         roles: z.array(organizationRole).min(1),
       }),
+      authorizeReplay: (ctx) =>
+        requireOrganization(
+          txOf(ctx),
+          ctx,
+          requiredParam(ctx.params, 'organizationId'),
+          'invitation.create',
+        ),
       handle: async (ctx) => ({
         status: 201,
         body: await createInvitation.execute(
@@ -208,6 +271,14 @@ export function createOrganizationApiRoutes(
       method: 'POST',
       route: '/api/invitations/:invitationId/revoke',
       schema: empty,
+      authorizeReplay: async (ctx) => {
+        const stored = await requiredInvitation(
+          unitOfWork,
+          requiredParam(ctx.params, 'invitationId'),
+          ctx.transaction,
+        )
+        await requireOrganization(txOf(ctx), ctx, stored.organizationId, 'invitation.revoke')
+      },
       handle: async (ctx) => {
         const invitationId = requiredParam(ctx.params, 'invitationId')
         const invitation = await requiredInvitation(unitOfWork, invitationId, ctx.transaction)
@@ -230,6 +301,7 @@ export function createOrganizationApiRoutes(
       method: 'POST',
       route: '/api/invitations/:invitationId/accept',
       schema: empty,
+      authorizeReplay: (ctx) => invitationReplay(ctx, true),
       handle: async (ctx) => ({
         status: 200,
         body: await acceptInvitation.execute(
@@ -244,6 +316,7 @@ export function createOrganizationApiRoutes(
       method: 'POST',
       route: '/api/invitations/:invitationId/decline',
       schema: empty,
+      authorizeReplay: (ctx) => invitationReplay(ctx, false),
       handle: async (ctx) => ({
         status: 200,
         body: await declineInvitation.execute(
@@ -313,6 +386,7 @@ export function createOrganizationApiRoutes(
       schema: empty,
       idempotencyExempt: true,
       allowRegistration: true,
+      authorizeReplay: async () => undefined,
       handle: async (ctx) => {
         const result = await ensureMe.execute(
           requestContext(ctx),
@@ -323,6 +397,13 @@ export function createOrganizationApiRoutes(
     }),
   }
   return Object.freeze(routes)
+}
+
+function txOf(
+  ctx: MutationContext<unknown, IdentityTransactionalPorts>,
+): IdentityTransactionalPorts {
+  if (!ctx.transaction) throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+  return ctx.transaction
 }
 
 function requestContext(context: {

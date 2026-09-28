@@ -14,13 +14,13 @@ import {
 } from '@/application/platform/use-cases/sharing/public-links'
 import {
   defineRoute,
-  defineMutationRoute,
   type RouteContext,
   type RouteHandler,
   type RouteResult,
   type MutationContext,
 } from '@/infrastructure/http/route'
-import type { ProjectApiDependencies } from './project-api'
+import { defineProjectMutationRoute, type ProjectApiDependencies } from './project-api'
+import { requireRevision } from '@/application/platform/use-cases/calculations/calculation-context'
 
 export type PublicLinkRouteId = 'G1' | 'G2' | 'G3' | 'G4' | 'G5' | 'G6'
 export interface PublicLinkApiDependencies extends ProjectApiDependencies {
@@ -76,12 +76,14 @@ export function createPublicLinkApiRoutes(
       status: 200,
       body: await list.execute(context, param(ctx, 'revisionId')),
     })),
-    G2: defineMutationRoute(
+    G2: defineProjectMutationRoute(
       {
         method: 'POST',
         route: '/api/scenario-revisions/:revisionId/public-links',
         schema: z.strictObject({ acknowledged: z.literal(true) }),
         persistBody: (body) => ({ ...(body as IssuedPublicLinkDto), token: null, url: null }),
+        authorizeReplay: (ctx) =>
+          requireRevision(txOf(ctx), ctx, param(ctx, 'revisionId'), 'public_link.issue'),
         handle: async (ctx) => ({
           status: 201,
           body: await issue.execute(
@@ -95,11 +97,18 @@ export function createPublicLinkApiRoutes(
       },
       d,
     ),
-    G3: defineMutationRoute(
+    G3: defineProjectMutationRoute(
       {
         method: 'POST',
         route: '/api/public-links/:linkId/revoke',
         schema: z.strictObject({}),
+        authorizeReplay: async (ctx) => {
+          const orgs =
+            ctx.actor.kind === 'user' ? ctx.actor.memberships.map((m) => m.organizationId) : []
+          const link = await txOf(ctx).publicLinks.findInOrganizations(param(ctx, 'linkId'), orgs)
+          if (!link) throw new PlatformError('NOT_FOUND')
+          await requireRevision(txOf(ctx), ctx, link.revisionId, 'public_link.revoke')
+        },
         handle: async (ctx) => ({
           status: 200,
           body: await revoke.execute(contextOf(ctx), param(ctx, 'linkId'), txOf(ctx)),

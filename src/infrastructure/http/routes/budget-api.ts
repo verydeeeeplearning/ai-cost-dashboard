@@ -5,18 +5,20 @@ import { ListBudgetBaselines } from '@/application/platform/use-cases/budgets/li
 import { ApproveBudgetBaseline } from '@/application/platform/use-cases/budgets/approve-budget-baseline'
 import { WithdrawBudgetBaseline } from '@/application/platform/use-cases/budgets/withdraw-budget-baseline'
 import { CompareForecast } from '@/application/platform/use-cases/budgets/compare-forecast'
+import { requireProject } from '@/application/platform/use-cases/projects/project-context'
+import { requireBaseline } from '@/application/platform/use-cases/budgets/budget-context'
+import { requireRevision } from '@/application/platform/use-cases/calculations/calculation-context'
 import { CreateOptimizationExperiment } from '@/application/platform/use-cases/budgets/create-optimization-experiment'
 import type { ProjectTransactionalPorts } from '@/application/platform/ports/unit-of-work'
 import {
   defineRoute,
-  defineMutationRoute,
   type RouteContext,
   type RouteHandler,
   type RouteResult,
   type MutationContext,
 } from '@/infrastructure/http/route'
 import { budgetSchemas as schemas } from '@/infrastructure/http/schemas/budget-schemas'
-import type { ProjectApiDependencies } from './project-api'
+import { defineProjectMutationRoute, type ProjectApiDependencies } from './project-api'
 
 export type BudgetApiRouteId = 'F1' | 'F2' | 'F3' | 'F4' | 'F5'
 export type BudgetApiDependencies = Omit<ProjectApiDependencies, 'csv' | 'json'>
@@ -60,11 +62,13 @@ export function createBudgetApiRoutes(
       status: 200,
       body: await list.execute(context, param(ctx, 'projectId')),
     })),
-    F2: defineMutationRoute(
+    F2: defineProjectMutationRoute(
       {
         method: 'POST',
         route: '/api/projects/:projectId/budget-baselines',
         schema: schemas.approve,
+        authorizeReplay: (ctx) =>
+          requireProject(txOf(ctx), ctx, param(ctx, 'projectId'), 'budget.approve'),
         handle: async (ctx) => ({
           status: 201,
           body: await approve.execute(
@@ -77,11 +81,13 @@ export function createBudgetApiRoutes(
       },
       dependencies,
     ),
-    F3: defineMutationRoute(
+    F3: defineProjectMutationRoute(
       {
         method: 'POST',
         route: '/api/budget-baselines/:baselineId/withdraw',
         schema: schemas.withdraw,
+        authorizeReplay: (ctx) =>
+          requireBaseline(txOf(ctx), ctx, param(ctx, 'baselineId'), 'budget.withdraw'),
         handle: async (ctx) => ({
           status: 200,
           body: await withdraw.execute(
@@ -104,11 +110,13 @@ export function createBudgetApiRoutes(
         body: await compare.execute(context, param(ctx, 'baselineId'), query.data.runId),
       }
     }),
-    F5: defineMutationRoute(
+    F5: defineProjectMutationRoute(
       {
         method: 'POST',
         route: '/api/optimization-experiments',
         schema: schemas.experiment,
+        authorizeReplay: (ctx) =>
+          requireRevision(txOf(ctx), ctx, ctx.body.baseRevisionId, 'scenario.clone'),
         handle: async (ctx) => ({
           status: 201,
           body: await experiment.execute(requestContext(ctx), ctx.body, txOf(ctx)),
