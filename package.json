@@ -27,7 +27,9 @@
     "db:check": "drizzle-kit check && tsx scripts/db-drift-check.ts",
     "check:static": "node scripts/check-static-routes.mjs && node scripts/check-client-bundle.mjs",
     "db:deploy": "tsx scripts/db-deploy.ts",
-    "db:local": "tsx scripts/db-local.ts"
+    "db:local": "tsx scripts/db-local.ts",
+    "db:backup": "node --conditions=react-server --import tsx scripts/db-backup.ts",
+    "db:restore-check": "node --conditions=react-server --import tsx scripts/db-restore-check.ts"
   },
   "dependencies": {
     "@clerk/localizations": "4.20.0",
@@ -45,6 +47,7 @@
     "@clerk/testing": "2.2.39",
     "@electric-sql/pglite": "0.5.8",
     "@electric-sql/pglite-socket": "0.2.11",
+    "@electric-sql/pglite-tools": "0.4.8",
     "@playwright/test": "1.63.0",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "16.3.3",

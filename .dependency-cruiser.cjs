@@ -46,7 +46,7 @@ module.exports = {
       from: { path: '^src/', pathNot: '^src/infrastructure/db/' },
       to: {
         // pnpm의 실제 경로(node_modules/.pnpm/<패키지@버전>/node_modules/<패키지>/)도 node_modules/<패키지>/로 끝나므로, 같은 정규식으로 확인할 수 있다.
-        path: 'node_modules/(drizzle-orm|pg|@types/pg|@electric-sql/pglite|@electric-sql/pglite-socket|@vercel/functions)/',
+        path: 'node_modules/(drizzle-orm|pg|@types/pg|@electric-sql/pglite|@electric-sql/pglite-tools|@electric-sql/pglite-socket|@vercel/functions)/',
       },
     },
     {
@@ -104,10 +104,18 @@ module.exports = {
       to: { couldNotResolve: true },
     },
     {
-      name: 'not-to-dev-dep',
-      comment: '실행 코드는 개발 의존성을 가져오지 않는다. 타입 전용 가져오기는 허용한다.',
+      name: 'backup-tools-in-cli-only',
+      comment: '백업·격리 복원 도구는 운영 CLI와 시험에서만 가져온다.',
       severity: 'error',
-      from: { path: '^src/' },
+      from: { path: '^src/', pathNot: '^src/infrastructure/db/backup\\.ts$' },
+      to: { path: '^src/infrastructure/db/backup\\.ts$' },
+    },
+    {
+      name: 'not-to-dev-dep',
+      comment:
+        '앱 실행 코드는 개발 의존성을 가져오지 않는다. 타입 전용과 CLI 전용 백업 도구는 허용한다.',
+      severity: 'error',
+      from: { path: '^src/', pathNot: '^src/infrastructure/db/backup\\.ts$' },
       to: {
         dependencyTypes: ['npm-dev'],
         dependencyTypesNot: ['type-only'],
