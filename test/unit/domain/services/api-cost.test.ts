@@ -21,6 +21,119 @@ const pricing = (overrides: Partial<TokenPricing> = {}): TokenPricing => ({
 
 const volume = tokenVolume(d('2000000'), d('500000'))
 
+describe('배치 항목별 단가의 실제 비용', () => {
+  const explicit = pricing({
+    batch: {
+      kind: 'prices',
+      inputPerMillion: d('0.25'),
+      outputPerMillion: d('2'),
+      sourceRef: 'batch-price-revision',
+    },
+  })
+  const billing = (batchShare: string): ApiBillingMix => ({
+    cacheReadShare: Decimal.ZERO,
+    cacheWriteShare: Decimal.ZERO,
+    batchShare: d(batchShare),
+  })
+
+  it.each([
+    ['1', '1.5'],
+    ['0.5', '2.75'],
+    ['0', '4'],
+  ])('배치 비중 %s 값에서 항목별 단가로 %s USD를 계산한다', (share, expected) => {
+    expect(calculateApiCost(volume, explicit, 'USD', billing(share)).cost).toEqual(
+      calculatedCost(usd(expected)),
+    )
+  })
+
+  it('배치 출력 가격 누락을 일반 출력 가격으로 대체하지 않고, 부분합을 보존한다', () => {
+    const result = calculateApiCost(
+      volume,
+      pricing({ batch: { kind: 'prices', inputPerMillion: d('0.25') } }),
+      'USD',
+      billing('0.5'),
+    )
+    expect(result.cost.status).toBe('unknown')
+    if (result.cost.status === 'unknown') {
+      expect(result.cost.missingFields).toEqual(['batchOutputPrice'])
+      expect(result.cost.knownPartial?.toString()).toBe('2.25 USD')
+    }
+  })
+
+  it('배치 캐시 조합의 별도 가격을 사용하고, 일반 캐시 단가를 묵시적으로 적용하지 않는다', () => {
+    const mix = { ...billing('1'), cacheReadShare: d('0.5'), cacheWriteShare: d('0.1') }
+    const withCache = pricing({
+      batch: {
+        kind: 'prices',
+        inputPerMillion: d('0.25'),
+        outputPerMillion: d('2'),
+        cache: { readPerMillion: d('0.05'), writePerMillion: d('0.75') },
+      },
+    })
+    expect(calculateApiCost(volume, withCache, 'USD', mix).cost).toEqual(calculatedCost(usd('1.4')))
+    const withoutBatchCache = pricing({
+      cache: { readPerMillion: d('0.1'), writePerMillion: d('1.25') },
+      batch: explicit.batch,
+    })
+    expect(calculateApiCost(volume, withoutBatchCache, 'USD', mix).cost).toMatchObject({
+      status: 'unknown',
+      missingFields: ['batchCacheReadPrice', 'batchCacheWritePrice'],
+    })
+  })
+
+  it('배치의 실제 입력·출력 가격과 출처를 산정 근거에 기록한다', () => {
+    const result = calculateApiCost(volume, explicit, 'USD', billing('1'))
+    expect(result.evidence.formulaId).toBe('api.token_cost_batch_prices')
+    expect(result.evidence.inputs).toContainEqual({
+      name: 'batchInputPrice',
+      value: '0.25',
+      unit: 'USD/1M tokens',
+      sourceRef: 'batch-price-revision',
+    })
+    expect(result.evidence.inputs).toContainEqual({
+      name: 'batchOutputPrice',
+      value: '2',
+      unit: 'USD/1M tokens',
+      sourceRef: 'batch-price-revision',
+    })
+    expect(result.evidence.inputs.some(({ name }) => name === 'batchDiscountRate')).toBe(false)
+  })
+
+  it('배치 무료 가격을 0으로 계산하고, 음수 가격은 거부한다', () => {
+    expect(
+      calculateApiCost(
+        volume,
+        pricing({
+          batch: { kind: 'prices', inputPerMillion: Decimal.ZERO, outputPerMillion: Decimal.ZERO },
+        }),
+        'USD',
+        billing('1'),
+      ).cost,
+    ).toEqual(calculatedCost(usd('0')))
+    expect(() =>
+      calculateApiCost(
+        volume,
+        pricing({ batch: { kind: 'prices', inputPerMillion: d('-1') } }),
+        'USD',
+        billing('1'),
+      ),
+    ).toThrow(InvalidInputError)
+  })
+
+  it('배치 캐시 가격을 불변으로 복사하며, 입력 객체를 동결하지 않는다', () => {
+    const cache = { readPerMillion: d('0.05'), writePerMillion: d('0.75') }
+    const option = createApiOption(
+      apiOptionProps({ pricing: pricing({ batch: { kind: 'prices', cache } }) }),
+    )
+    expect(option.pricing.batch?.kind).toBe('prices')
+    if (option.pricing.batch?.kind === 'prices') {
+      expect(Object.isFrozen(option.pricing.batch.cache)).toBe(true)
+      expect(option.pricing.batch.cache).not.toBe(cache)
+    }
+    expect(Object.isFrozen(cache)).toBe(false)
+  })
+})
+
 describe('calculateApiCost', () => {
   it('입력 2,000,000 토큰 × 백만당 $1 + 출력 500,000 토큰 × 백만당 $4 = $4', () => {
     // Act

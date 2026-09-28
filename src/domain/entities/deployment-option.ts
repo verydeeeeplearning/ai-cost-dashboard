@@ -65,11 +65,17 @@ export interface PromptCachePricing {
   readonly sourceRef?: string
 }
 
-/** 배치 처리 요청에 적용하는 할인율이다. 0 이상 1 이하이며, 예를 들어 0.5는 토큰 단가의 50% 할인이다. */
-export interface BatchPricing {
-  readonly discountRate: Decimal
-  readonly sourceRef?: string
-}
+/** 배치 가격은 기존 공통 할인율 또는 확인한 입력·출력·캐시 항목별 단가다. */
+export type BatchPricing =
+  | { readonly kind?: 'discount'; readonly discountRate: Decimal; readonly sourceRef?: string }
+  | {
+      readonly kind: 'prices'
+      readonly discountRate?: never
+      readonly inputPerMillion?: Decimal
+      readonly outputPerMillion?: Decimal
+      readonly cache?: PromptCachePricing
+      readonly sourceRef?: string
+    }
 
 /** 백만 토큰당 단가다. 확인하지 못한 단가는 비워 둔다. */
 export interface TokenPricing {
@@ -289,7 +295,16 @@ export function createApiOption(props: ApiOptionProps): ApiDeploymentOption {
     pricing: Object.freeze({
       ...props.pricing,
       ...(cache === undefined ? {} : { cache: Object.freeze({ ...cache }) }),
-      ...(batch === undefined ? {} : { batch: Object.freeze({ ...batch }) }),
+      ...(batch === undefined
+        ? {}
+        : {
+            batch: Object.freeze({
+              ...batch,
+              ...(batch.kind !== 'prices' || batch.cache === undefined
+                ? {}
+                : { cache: Object.freeze({ ...batch.cache }) }),
+            }),
+          }),
     }),
     ...(responseSpeed === undefined ? {} : { responseSpeed: Object.freeze({ ...responseSpeed }) }),
   }
@@ -449,7 +464,16 @@ export function validateTokenPricing(pricing: TokenPricing): void {
     requireNonNegative(pricing.cache.writePerMillion, 'cacheWritePrice')
   }
   if (pricing.batch !== undefined) {
-    requireBetween(pricing.batch.discountRate, Decimal.ZERO, Decimal.ONE, 'batchDiscountRate')
+    if (pricing.batch.kind === 'prices') {
+      const { inputPerMillion, outputPerMillion, cache } = pricing.batch
+      if (inputPerMillion !== undefined) requireNonNegative(inputPerMillion, 'batchInputPrice')
+      if (outputPerMillion !== undefined) requireNonNegative(outputPerMillion, 'batchOutputPrice')
+      if (cache !== undefined) {
+        requireNonNegative(cache.readPerMillion, 'batchCacheReadPrice')
+        requireNonNegative(cache.writePerMillion, 'batchCacheWritePrice')
+      }
+    } else
+      requireBetween(pricing.batch.discountRate, Decimal.ZERO, Decimal.ONE, 'batchDiscountRate')
   }
 }
 

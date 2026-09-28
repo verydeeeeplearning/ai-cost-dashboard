@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { ApplicationError } from '@/application/errors'
 import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
+import { calculateApiCost } from '@/domain/services/api-cost'
+import { Decimal } from '@/domain/value-objects/decimal'
+import { tokenVolume } from '@/domain/value-objects/token-volume'
 import type {
   GpuOptionTemplate,
   ReferenceRelease,
@@ -44,6 +47,81 @@ function issuesOf(action: () => unknown) {
 }
 
 describe('parseReferenceRelease', () => {
+  it.each([
+    { inputPerMillion: '0', outputPerMillion: '0' },
+    { cache: { readPerMillion: '0', writePerMillion: '0' } },
+  ])('무료 배치 항목 %j 값은 배치 근거가 있어야 릴리스로 수용한다', (free) => {
+    const document = (withEvidence: boolean) =>
+      releaseWith((raw) => {
+        const api = (raw.deploymentOptions as JsonObject[]).find(({ kind }) => kind === 'api')!
+        at(api, 'pricing').batch = {
+          kind: 'prices',
+          inputPerMillion: '1',
+          outputPerMillion: '2',
+          ...free,
+          ...(withEvidence ? { sourceRef: 'free-batch-evidence' } : {}),
+        }
+      })
+    expect(issuesOf(() => parseReferenceRelease(document(false)))).toContainEqual(
+      expect.objectContaining({ code: 'ZERO_PRICE_WITHOUT_SOURCE' }),
+    )
+    expect(() => parseReferenceRelease(document(true))).not.toThrow()
+  })
+
+  it('배치 항목별 단가와 공통 할인율을 같은 가격으로 수용하지 않는다', () => {
+    const document = releaseWith((raw) => {
+      const api = (raw.deploymentOptions as JsonObject[]).find(({ kind }) => kind === 'api')!
+      at(api, 'pricing').batch = {
+        kind: 'prices',
+        inputPerMillion: '1',
+        outputPerMillion: '2',
+        discountRate: '0.5',
+      }
+    })
+    expect(() => parseReferenceRelease(document)).toThrow(
+      expect.objectContaining({ code: 'REFERENCE_DATA_INVALID' }),
+    )
+  })
+
+  it('불변 릴리스 JSON의 배치 항목별 단가를 실제 산정까지 보존한다', () => {
+    const document = releaseWith((raw) => {
+      const api = (raw.deploymentOptions as JsonObject[]).find(({ kind }) => kind === 'api')!
+      at(api, 'pricing').batch = {
+        kind: 'prices',
+        inputPerMillion: '0.25',
+        outputPerMillion: '2',
+        cache: {
+          readPerMillion: '0.05',
+          writePerMillion: '0.75',
+          sourceRef: 'batch-cache-price',
+        },
+        sourceRef: 'batch-price-revision',
+      }
+    })
+    const release = parseReferenceRelease(document)
+    const api = release.options.find(({ kind }) => kind === 'api')!
+    expect(api.kind).toBe('api')
+    if (api.kind !== 'api') return
+    const cost = calculateApiCost(
+      tokenVolume(Decimal.parse('2000000'), Decimal.parse('500000')),
+      api.pricing,
+      'USD',
+      {
+        cacheReadShare: Decimal.parse('0.5'),
+        cacheWriteShare: Decimal.parse('0.1'),
+        batchShare: Decimal.ONE,
+      },
+    )
+    expect(cost.cost.status).toBe('calculated')
+    if (cost.cost.status === 'calculated') expect(cost.cost.value.amount.toString()).toBe('1.4')
+    expect(cost.evidence.inputs).toContainEqual({
+      name: 'batchOutputPrice',
+      value: '2',
+      unit: 'USD/1M tokens',
+      sourceRef: 'batch-price-revision',
+    })
+  })
+
   it('실제 릴리스 파일을 읽고 모든 값에 원본 위치를 유지한다', () => {
     // Act
     const release = parseReferenceRelease(workbookRelease)
@@ -158,7 +236,9 @@ describe('parseReferenceRelease', () => {
         option.id,
         option.pricing.cache?.readPerMillion.toString(),
         option.pricing.cache?.writePerMillion.toString(),
-        option.pricing.batch?.discountRate.toString(),
+        option.pricing.batch?.kind !== 'prices'
+          ? option.pricing.batch?.discountRate.toString()
+          : undefined,
       ]),
     ).toEqual([
       ['closed-api-basic', '0.1', '1.25', '0.5'],

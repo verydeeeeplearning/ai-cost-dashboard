@@ -61,7 +61,7 @@ export interface ApiOptionCost {
 /**
  * API 비용 = 입력 토큰 ÷ 100만 × 입력 단가 + 출력 토큰 ÷ 100만 × 출력 단가다.
  * 단가가 없으면 해당 항목은 미산정이며 0원으로 대체하지 않는다. 다만 사용량이 0인 항목은 단가와 관계없이 0이다.
- * 과금 구성에 0보다 큰 비중이 있으면 캐시와 배치 할인을 적용하는 산식(calculateDiscountedApiCost)을 사용한다.
+ * 과금 구성에 0보다 큰 비중이 있으면 캐시와 배치 조건을 적용하는 산식(calculateConditionedApiCost)을 사용한다.
  */
 export function calculateApiCost(
   volume: TokenVolume,
@@ -73,7 +73,7 @@ export function calculateApiCost(
   if (billing !== undefined) {
     validateBillingMix(billing)
     if (!isPlainBilling(billing)) {
-      return calculateDiscountedApiCost(volume, pricing, currency, billing)
+      return calculateConditionedApiCost(volume, pricing, currency, billing)
     }
   }
   const priceUnit = `${currency}/1M tokens`
@@ -93,12 +93,13 @@ export function calculateApiCost(
 }
 
 /**
- * 캐시와 배치 할인을 적용한 API 비용이다. 공급업체 가격 문서에 따라 캐시 단가와 배치 할인을 함께 적용한다.
+ * 캐시와 배치 조건을 적용한 API 비용이다. 공통 할인율 또는 항목별 배치 단가를 구분한다.
  * API 비용 = (입력 토큰 × {(1 − 읽기 비중 − 쓰기 비중) × 입력 단가 + 읽기 비중 × 캐시 읽기 단가
  * + 쓰기 비중 × 캐시 쓰기 단가} + 출력 토큰 × 출력 단가) ÷ 100만 × (1 − 배치 비중 × 배치 할인율)이다.
  * 캐시 단가나 배치 할인율이 없으면 해당 부분은 미산정이며, 확인된 부분은 부분합으로 보존한다.
+ * 항목별 배치 가격이면 일반 요청 비용 × (1 − 배치 비중) + 배치 요청 비용 × 배치 비중이다.
  */
-function calculateDiscountedApiCost(
+function calculateConditionedApiCost(
   volume: TokenVolume,
   pricing: TokenPricing,
   currency: string,
@@ -106,21 +107,71 @@ function calculateDiscountedApiCost(
 ): CostCalculation {
   const { cacheReadShare, cacheWriteShare, batchShare } = billing
   const { cache, batch } = pricing
+  const explicit = batch?.kind === 'prices' ? batch : undefined
   const priceUnit = `${currency}/1M tokens`
   const result: CostCalculation = {
     cost: discountedTokenCost(volume, pricing, currency, billing),
-    evidence: createEvidence(FORMULA_IDS.apiTokenCostDiscounted, [
-      evidenceInput('inputTokens', volume.input, 'tokens'),
-      evidenceInput('outputTokens', volume.output, 'tokens'),
-      evidenceInput('inputPrice', pricing.inputPerMillion ?? null, priceUnit, pricing.sourceRef),
-      evidenceInput('outputPrice', pricing.outputPerMillion ?? null, priceUnit, pricing.sourceRef),
-      evidenceInput('cacheReadShare', cacheReadShare, 'ratio'),
-      evidenceInput('cacheWriteShare', cacheWriteShare, 'ratio'),
-      evidenceInput('cacheReadPrice', cache?.readPerMillion ?? null, priceUnit, cache?.sourceRef),
-      evidenceInput('cacheWritePrice', cache?.writePerMillion ?? null, priceUnit, cache?.sourceRef),
-      evidenceInput('batchShare', batchShare, 'ratio'),
-      evidenceInput('batchDiscountRate', batch?.discountRate ?? null, 'ratio', batch?.sourceRef),
-    ]),
+    evidence: createEvidence(
+      explicit === undefined
+        ? FORMULA_IDS.apiTokenCostDiscounted
+        : FORMULA_IDS.apiTokenCostBatchPrices,
+      [
+        evidenceInput('inputTokens', volume.input, 'tokens'),
+        evidenceInput('outputTokens', volume.output, 'tokens'),
+        evidenceInput('inputPrice', pricing.inputPerMillion ?? null, priceUnit, pricing.sourceRef),
+        evidenceInput(
+          'outputPrice',
+          pricing.outputPerMillion ?? null,
+          priceUnit,
+          pricing.sourceRef,
+        ),
+        evidenceInput('cacheReadShare', cacheReadShare, 'ratio'),
+        evidenceInput('cacheWriteShare', cacheWriteShare, 'ratio'),
+        evidenceInput('cacheReadPrice', cache?.readPerMillion ?? null, priceUnit, cache?.sourceRef),
+        evidenceInput(
+          'cacheWritePrice',
+          cache?.writePerMillion ?? null,
+          priceUnit,
+          cache?.sourceRef,
+        ),
+        evidenceInput('batchShare', batchShare, 'ratio'),
+        ...(explicit === undefined
+          ? [
+              evidenceInput(
+                'batchDiscountRate',
+                batch?.discountRate ?? null,
+                'ratio',
+                batch?.sourceRef,
+              ),
+            ]
+          : [
+              evidenceInput(
+                'batchInputPrice',
+                explicit.inputPerMillion ?? null,
+                priceUnit,
+                explicit.sourceRef,
+              ),
+              evidenceInput(
+                'batchOutputPrice',
+                explicit.outputPerMillion ?? null,
+                priceUnit,
+                explicit.sourceRef,
+              ),
+              evidenceInput(
+                'batchCacheReadPrice',
+                explicit.cache?.readPerMillion ?? null,
+                priceUnit,
+                explicit.cache?.sourceRef ?? explicit.sourceRef,
+              ),
+              evidenceInput(
+                'batchCacheWritePrice',
+                explicit.cache?.writePerMillion ?? null,
+                priceUnit,
+                explicit.cache?.sourceRef ?? explicit.sourceRef,
+              ),
+            ]),
+      ],
+    ),
   }
   return Object.freeze(result)
 }
@@ -132,27 +183,31 @@ function discountedTokenCost(
   billing: ApiBillingMix,
 ): CostValue {
   const { cacheReadShare, cacheWriteShare, batchShare } = billing
-  // 배치 할인은 요청 비중에 적용하므로 모든 토큰 항목에 같은 배수(factor)를 곱한다.
-  const lines = (factor: Decimal) => [
+  const lines = (factor: Decimal, selected: TokenPricing = pricing, batchPrices = false) => [
     tokenLineCost(
-      'inputPrice',
+      batchPrices ? 'batchInputPrice' : 'inputPrice',
       volume.input.times(Decimal.ONE.minus(cacheReadShare).minus(cacheWriteShare)).times(factor),
-      pricing.inputPerMillion,
+      selected.inputPerMillion,
       currency,
     ),
     tokenLineCost(
-      'cacheReadPrice',
+      batchPrices ? 'batchCacheReadPrice' : 'cacheReadPrice',
       volume.input.times(cacheReadShare).times(factor),
-      pricing.cache?.readPerMillion,
+      selected.cache?.readPerMillion,
       currency,
     ),
     tokenLineCost(
-      'cacheWritePrice',
+      batchPrices ? 'batchCacheWritePrice' : 'cacheWritePrice',
       volume.input.times(cacheWriteShare).times(factor),
-      pricing.cache?.writePerMillion,
+      selected.cache?.writePerMillion,
       currency,
     ),
-    tokenLineCost('outputPrice', volume.output.times(factor), pricing.outputPerMillion, currency),
+    tokenLineCost(
+      batchPrices ? 'batchOutputPrice' : 'outputPrice',
+      volume.output.times(factor),
+      selected.outputPerMillion,
+      currency,
+    ),
   ]
   if (batchShare.isZero()) {
     return sumCosts(lines(Decimal.ONE))
@@ -164,6 +219,11 @@ function discountedTokenCost(
       unknownCost(REASON_CODES.missingPrice, ['batchDiscountRate']),
     ])
   }
+  if (pricing.batch.kind === 'prices')
+    return sumCosts([
+      ...lines(Decimal.ONE.minus(batchShare)),
+      ...lines(batchShare, pricing.batch, true),
+    ])
   return sumCosts(lines(Decimal.ONE.minus(batchShare.times(pricing.batch.discountRate))))
 }
 

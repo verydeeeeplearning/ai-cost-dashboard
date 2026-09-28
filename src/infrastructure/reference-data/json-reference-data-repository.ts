@@ -351,7 +351,8 @@ function priceRuleIssues(option: OptionDocument, base: string): FieldIssue[] {
   }
   if (option.kind === 'api') {
     const { inputPerMillion, outputPerMillion, sourceRef, cache, batch } = option.pricing
-    const discountRate = batch === undefined ? undefined : Decimal.parse(batch.discountRate)
+    const discountRate =
+      batch === undefined || batch.kind === 'prices' ? undefined : Decimal.parse(batch.discountRate)
     return [
       ...([inputPerMillion, outputPerMillion].some(
         (price) => price !== undefined && isZero(price),
@@ -362,6 +363,20 @@ function priceRuleIssues(option: OptionDocument, base: string): FieldIssue[] {
       [cache.readPerMillion, cache.writePerMillion].some(isZero) &&
       cache.sourceRef === undefined
         ? [zeroPriceIssue(`${base}.pricing.cache`)]
+        : []),
+      ...(batch?.kind === 'prices' &&
+      [batch.inputPerMillion, batch.outputPerMillion].some(
+        (price) => price !== undefined && isZero(price),
+      ) &&
+      batch.sourceRef === undefined
+        ? [zeroPriceIssue(`${base}.pricing.batch`)]
+        : []),
+      ...(batch?.kind === 'prices' &&
+      batch.cache !== undefined &&
+      [batch.cache.readPerMillion, batch.cache.writePerMillion].some(isZero) &&
+      batch.cache.sourceRef === undefined &&
+      batch.sourceRef === undefined
+        ? [zeroPriceIssue(`${base}.pricing.batch.cache`)]
         : []),
       ...(discountRate !== undefined &&
       (discountRate.isZero() || discountRate.compare(Decimal.ONE) >= 0)
@@ -844,10 +859,22 @@ function toCachePricing(cache: ApiPricingDocument['cache']) {
 }
 
 function toBatchPricing(batch: ApiPricingDocument['batch']) {
+  if (batch?.kind === 'prices')
+    return {
+      batch: Object.freeze({
+        kind: 'prices' as const,
+        ...optionalDecimal('inputPerMillion', batch.inputPerMillion),
+        ...optionalDecimal('outputPerMillion', batch.outputPerMillion),
+        ...toCachePricing(batch.cache),
+        ...optional('sourceRef', batch.sourceRef),
+        ...optional('note', batch.note),
+      }),
+    }
   return batch === undefined
     ? {}
     : {
         batch: Object.freeze({
+          ...optional('kind', batch.kind),
           discountRate: Decimal.parse(batch.discountRate),
           ...optional('sourceRef', batch.sourceRef),
           ...optional('note', batch.note),

@@ -37,6 +37,26 @@ const optionOf = (
   )
 
 describe('buildScenarioModel', () => {
+  it('배치 항목별 단가와 캐시 조합을 계산용 대안으로 보존한다', () => {
+    const original = syntheticRelease()
+    const batch = {
+      kind: 'prices' as const,
+      inputPerMillion: d('0.25'),
+      outputPerMillion: d('2'),
+      cache: { readPerMillion: d('0.05'), writePerMillion: d('0.75') },
+      sourceRef: 'batch-price-revision',
+    }
+    const release = syntheticRelease({
+      options: original.options.map((option) =>
+        option.kind === 'api' && option.id === 'api-basic'
+          ? { ...option, pricing: { ...option.pricing, batch } }
+          : option,
+      ),
+    })
+    const option = optionOf(buildScenarioModel(syntheticScenario(), release), 'api-basic')
+    expect(option.kind === 'api' && option.pricing.batch).toEqual(batch)
+  })
+
   it('품질 조건을 설정하지 않은 업무는 가장 낮은 등급으로 모든 대안을 비교한다', () => {
     // Act
     const model = buildScenarioModel(

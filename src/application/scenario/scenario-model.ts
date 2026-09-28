@@ -421,10 +421,7 @@ function optionOf(
         ...(batch === undefined
           ? {}
           : {
-              batch: {
-                discountRate: batch.discountRate,
-                ...(batch.sourceRef === undefined ? {} : { sourceRef: batch.sourceRef }),
-              },
+              batch: { ...batch },
             }),
       },
       ...(responseSpeed === undefined ? {} : { responseSpeed }),

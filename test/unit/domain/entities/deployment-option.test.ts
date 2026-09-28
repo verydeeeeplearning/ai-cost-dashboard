@@ -59,7 +59,11 @@ describe('createApiOption', () => {
 
     // Assert
     expect(option.pricing.cache?.readPerMillion.toString()).toBe('0.1')
-    expect(option.pricing.batch?.discountRate.toString()).toBe('0.5')
+    expect(
+      option.pricing.batch?.kind !== 'prices'
+        ? option.pricing.batch?.discountRate.toString()
+        : undefined,
+    ).toBe('0.5')
     expect(Object.isFrozen(option.pricing.cache)).toBe(true)
     expect(Object.isFrozen(option.pricing.batch)).toBe(true)
   })
