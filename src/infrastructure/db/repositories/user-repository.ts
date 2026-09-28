@@ -92,12 +92,54 @@ export class DrizzleUserRepository implements UserRepository {
   }
 
   async deleteProfile(id: string, deletedAt: Date): Promise<boolean> {
+    const user = await this.findById(id, true)
+    if (user === null || user.deletedAt !== null) return false
     const result = await this.database.execute(sql`
       update users set email = null, display_name = null, deleted_at = ${deletedAt},
              updated_at = ${deletedAt}
        where id = ${id} and deleted_at is null
       returning id
     `)
-    return result.rows.length === 1
+    if (result.rows.length !== 1) return false
+    // 명령의 키와 해시는 유지해야 같은 요청이 새 업무로 실행되지 않는다.
+    // ponytail: 계정 삭제 때 응답 JSON을 검색한다. 기록이 커지면, 만료 정리와 사용자 참조 인덱스를 추가한다.
+    const cached = await this.database.execute(sql`
+      select actor_user_id, key, response_body from idempotency_keys
+       where response_body is not null and jsonb_path_exists(
+         response_body, '$.** ? (@.id == $id || (@.email.type() == "string" && @.email == $email))',
+         jsonb_build_object('id', ${id}::text, 'email', ${user.email}::text)
+       )
+       order by actor_user_id, key for update
+    `)
+    for (const row of cached.rows as {
+      actor_user_id: string
+      key: string
+      response_body: unknown
+    }[]) {
+      const body = redactProfile(row.response_body, user)
+      if (JSON.stringify(body) === JSON.stringify(row.response_body)) continue
+      await this.database.execute(sql`
+        update idempotency_keys set response_body = ${JSON.stringify(body)}::jsonb
+         where actor_user_id = ${row.actor_user_id} and key = ${row.key}
+      `)
+    }
+    return true
   }
+}
+
+/** 사용자 프로필과 초대 수신자만 정리하고, 조직이 작성한 입력과 메모는 유지한다. */
+function redactProfile(value: unknown, user: StoredUser): unknown {
+  if (Array.isArray(value)) return value.map((item) => redactProfile(item, user))
+  if (value === null || typeof value !== 'object') return value
+  const result: Record<string, unknown> = Object.fromEntries(
+    Object.entries(value).map(([key, child]) => [key, redactProfile(child, user)]),
+  )
+  if (result.id === user.id) {
+    if ('displayName' in result) result.displayName = null
+    if ('email' in result) result.email = null
+    if ('isDeleted' in result) result.isDeleted = true
+  }
+  if (user.email !== null && result.email === user.email && 'invitedBy' in result)
+    result.email = null
+  return result
 }

@@ -106,6 +106,47 @@ describe('Clerk 웹훅 C3', () => {
     expect(member.rows[0]?.roles).toEqual(['admin'])
   })
 
+  it('계정 삭제는 멱등 응답의 프로필과 초대 이메일을 제거하고, 명령 기록은 유지한다', async () => {
+    const body = {
+      createdBy: { id: USER_ID, displayName: '관리자', isDeleted: false },
+      user: { id: USER_ID, email: 'owner@example.com', displayName: '관리자' },
+      invitation: {
+        id: 'invitation-id',
+        email: 'owner@example.com',
+        roles: ['viewer'],
+        invitedBy: { id: SECOND_USER_ID, displayName: '구성원', isDeleted: false },
+      },
+      memo: 'owner@example.com',
+    }
+    await database.client.query(
+      "insert into idempotency_keys (actor_user_id,key,route,request_hash,status,response_status,response_body,expires_at) values ($1,'privacy-test-key','PATCH /api/organizations/:id/members/:userId',$2,'completed',200,$3,now()+interval '24 hours')",
+      [SECOND_USER_ID, 'a'.repeat(64), JSON.stringify(body)],
+    )
+    await callRoute(
+      route(),
+      signedRequest('user.deleted', { id: 'clerk-user-1' }, 'msg_deleted_cache'),
+    )
+    const row = (
+      await database.client.query<{
+        response_body: typeof body
+        status: string
+        request_hash: string
+      }>(
+        "select response_body,status,request_hash from idempotency_keys where key='privacy-test-key'",
+      )
+    ).rows[0]!
+    expect(row).toMatchObject({
+      status: 'completed',
+      request_hash: 'a'.repeat(64),
+      response_body: {
+        createdBy: { id: USER_ID, displayName: null, isDeleted: true },
+        user: { id: USER_ID, email: null, displayName: null },
+        invitation: { email: null, invitedBy: body.invitation.invitedBy },
+        memo: body.memo,
+      },
+    })
+  })
+
   it('삭제한 사용자의 이메일로 보낸 대기 초대는 이메일을 삭제하고 취소한다', async () => {
     const invitationId = '00000000-0000-4000-8000-000000000311'
     await database.client.query(
