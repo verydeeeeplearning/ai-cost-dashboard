@@ -3,8 +3,10 @@ import type {
   RunInsert,
   RunRepository,
   StoredRun,
+  CursorPage,
 } from '@/application/platform/ports/project-repositories'
 import type { PlatformDatabase } from './platform-database'
+import { decodeTimestampIdCursor, encodePageCursor } from './page-cursor'
 
 interface RunRow {
   id: string
@@ -116,5 +118,28 @@ export class DrizzleRunRepository implements RunRepository {
       sql`select * from calculation_runs where organization_id = ${organizationId} and revision_id = ${revisionId} order by created_at desc, id desc`,
     )
     return (result.rows as unknown as RunRow[]).map(toRun)
+  }
+
+  async listFailures(
+    organizationId: string,
+    limit: number,
+    cursor: string | null = null,
+  ): Promise<CursorPage<StoredRun>> {
+    const [time, id] = cursor === null ? [null, null] : decodeTimestampIdCursor(cursor)
+    const result = await this.database.execute(sql`
+      select *, created_at::text as cursor_time from calculation_runs
+      where organization_id = ${organizationId} and status = 'failed'
+      ${time === null ? sql`` : sql`and (created_at, id) < (${time}::timestamptz, ${id}::uuid)`}
+      order by created_at desc, id desc limit ${limit + 1}
+    `)
+    const rows = result.rows as unknown as (RunRow & { cursor_time: string })[]
+    const last = rows[Math.min(limit, rows.length) - 1]
+    return {
+      items: rows.slice(0, limit).map(toRun),
+      nextCursor:
+        rows.length > limit && last !== undefined
+          ? encodePageCursor([last.cursor_time, last.id])
+          : null,
+    }
   }
 }

@@ -25,6 +25,7 @@ const localDatabaseUrl = `postgresql://postgres@127.0.0.1:${DB_PORT}/postgres?ss
 
 export default defineConfig({
   testDir: 'test/e2e/platform',
+  outputDir: 'test-results-platform',
   fullyParallel: true,
   forbidOnly: true,
   retries: 0,

@@ -244,6 +244,14 @@ export function createProjectFakes(roles: readonly OrganizationRole[] = ['admin'
           },
         }
         const runs: RunRepository = {
+          listFailures: async (org, limit, cursor) =>
+            page(
+              draft.runs
+                .filter((run) => run.organizationId === org && run.status === 'failed')
+                .map((run) => ({ ...run, updatedAt: run.createdAt })),
+              limit,
+              cursor,
+            ),
           insert: async (row) => {
             if (switches.failRunInsert) throw new Error('실행 저장 실패')
             draft.runs.push(row)

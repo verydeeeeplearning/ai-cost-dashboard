@@ -22,6 +22,7 @@ const eslintConfig = defineConfig([
     'coverage/**',
     'playwright-report/**',
     'test-results/**',
+    'test-results-platform/**',
     'sources/**',
   ]),
 ])

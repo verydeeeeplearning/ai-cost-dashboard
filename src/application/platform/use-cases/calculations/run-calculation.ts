@@ -1,0 +1,106 @@
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { ENGINE_VERSION } from '@/application/engine-version'
+import type { Hasher } from '@/application/ports/hasher'
+import type { IdGenerator } from '@/application/ports/id-generator'
+import {
+  CalculateRevision,
+  type CalculateRevisionDependencies,
+} from '@/application/platform/calculation/calculate-revision'
+import { PlatformError } from '@/application/platform/platform-errors'
+import type {
+  ProjectTransactionalPorts,
+  UnitOfWork,
+} from '@/application/platform/ports/unit-of-work'
+import type { RequestContext } from '@/application/platform/request-context'
+import { assertQuota } from '@/application/platform/revision-writer'
+import { prepareScenario } from '@/application/scenario/prepare-scenario'
+import { withProjectTransaction } from '../projects/project-context'
+import { calculationRunDto, requireRevision } from './calculation-context'
+
+export interface RunCalculationRequest {
+  readonly scenarioRevisionId: string
+  readonly releaseId?: string
+  readonly engineVersion?: string
+}
+export interface RunCalculationDependencies {
+  readonly unitOfWork: UnitOfWork<ProjectTransactionalPorts>
+  readonly ids: IdGenerator
+  readonly hasher: Hasher
+  readonly timer: CalculateRevisionDependencies['timer']
+  readonly commitSha?: string | null
+  readonly reportBuilder?: CalculateRevisionDependencies['reportBuilder']
+}
+
+/** U38: 완료 실행을 재사용하며, 실패 실행의 재시도는 새 이력으로 기록한다. */
+export class RunCalculation {
+  constructor(private readonly dependencies: RunCalculationDependencies) {}
+  execute(
+    context: RequestContext,
+    request: RunCalculationRequest,
+    transaction?: ProjectTransactionalPorts,
+  ) {
+    return withProjectTransaction(
+      this.dependencies.unitOfWork,
+      transaction,
+      context,
+      true,
+      async (tx) => {
+        const { revision } = await requireRevision(
+          tx,
+          context,
+          request.scenarioRevisionId,
+          'calculation.run',
+          true,
+        )
+        if (request.engineVersion !== undefined && request.engineVersion !== ENGINE_VERSION)
+          throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+        if (request.releaseId !== undefined && request.releaseId !== revision.referenceReleaseId)
+          throw new PlatformError(
+            'VALIDATION_FAILED',
+            '기준정보를 변경하려면, 가격 갱신 목적으로 시나리오를 복제한다.',
+            { details: { purpose: 'price_refresh' } },
+          )
+        const usage = await tx.usage.lockForUpdate(revision.organizationId)
+        if (usage === null) throw new PlatformError('INTEGRITY_VIOLATION')
+        const input = revision.input as ScenarioInput
+        let key: string | null = null
+        try {
+          key = (
+            await prepareScenario(input, {
+              referenceData: tx.referenceData,
+              hasher: this.dependencies.hasher,
+            })
+          ).record.runId
+        } catch {
+          /* 입력 준비 실패도 계산 실행 이력으로 남긴다. */
+        }
+        if (key !== null) {
+          const existing = await tx.runs.findCompletedByKey(
+            revision.organizationId,
+            revision.id,
+            key,
+          )
+          if (existing !== null) return { run: await calculationRunDto(tx, existing), reused: true }
+        }
+        if (context.actor.kind !== 'user') throw new PlatformError('UNAUTHENTICATED')
+        const run = await new CalculateRevision({
+          ...this.dependencies,
+          referenceData: tx.referenceData,
+          catalogMetadata: tx.catalogMetadata,
+        }).execute({
+          id: this.dependencies.ids.next(),
+          organizationId: revision.organizationId,
+          revisionId: revision.id,
+          input,
+          requestedBy: context.actor.userId,
+          requestId: context.requestId,
+          createdAt: context.now,
+        })
+        assertQuota('storageBytesPerOrganization', usage.storedBytes, run.resultSizeBytes ?? 0)
+        await tx.runs.insert(run)
+        await tx.usage.add(revision.organizationId, 0, run.resultSizeBytes ?? 0)
+        return { run: await calculationRunDto(tx, run), reused: false }
+      },
+    )
+  }
+}

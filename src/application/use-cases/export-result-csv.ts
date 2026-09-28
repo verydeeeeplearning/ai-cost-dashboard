@@ -12,18 +12,8 @@ import {
 import { required } from '@/application/scenario/required'
 import type { ScenarioModel } from '@/application/scenario/scenario-model'
 import type { CostValue } from '@/domain/value-objects/cost-value'
-
-export const EXPORT_COLUMNS = Object.freeze([
-  '업무',
-  '배포 방식',
-  '기간',
-  '상태',
-  '금액',
-  '통화',
-  '사유',
-  '기준정보 버전',
-  '계산 실행 ID',
-] as const)
+import { EXPORT_COLUMNS } from '@/application/mappers/export-columns'
+export { EXPORT_COLUMNS } from '@/application/mappers/export-columns'
 
 const PERIOD_TOTAL_LABEL = '선택 조합 합계'
 const CUMULATIVE_TOTAL_LABEL = '선택 조합 누적 합계'

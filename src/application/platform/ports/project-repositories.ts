@@ -166,4 +166,9 @@ export interface RunRepository {
     calculationKey: string,
   ): Promise<StoredRun | null>
   listByRevision(organizationId: string, revisionId: string): Promise<readonly StoredRun[]>
+  listFailures(
+    organizationId: string,
+    limit: number,
+    cursor?: string | null,
+  ): Promise<CursorPage<StoredRun>>
 }

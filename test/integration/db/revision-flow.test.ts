@@ -9,6 +9,8 @@ import { SaveRevision } from '@/application/platform/use-cases/scenarios/save-re
 import { GetRevision } from '@/application/platform/use-cases/scenarios/get-revision'
 import { ArchiveScenario } from '@/application/platform/use-cases/scenarios/archive-scenario'
 import { ForkScenario } from '@/application/platform/use-cases/scenarios/fork-scenario'
+import { RunCalculation } from '@/application/platform/use-cases/calculations/run-calculation'
+import { ListCalculationFailures } from '@/application/platform/use-cases/calculations/list-calculation-failures'
 import type { RequestContext } from '@/application/platform/request-context'
 import { DrizzleUnitOfWork } from '@/infrastructure/db/unit-of-work'
 import { DrizzleReferenceReleaseStore } from '@/infrastructure/db/repositories/reference-release-store'
@@ -103,6 +105,42 @@ describe('개정본 저장의 실제 DB 흐름', () => {
       'select count(*)::integer as count from scenario_revisions',
     )
     expect(count.rows[0]!.count).toBe(2)
+  })
+
+  it('실패 실행의 DB 커서는 마이크로초를 보존하고, 완료 실행은 다시 사용한다', async () => {
+    const f = await setup()
+    const failedId = ids.next()
+    const failed = await new CreateScenario({
+      unitOfWork: f.unitOfWork,
+      ids,
+      writer: new RevisionWriter({
+        parser: new ScenarioInputParserAdapter(),
+        hasher,
+        ids,
+        timer: { nowMs: () => 0 },
+        reportBuilder: () => {
+          throw new Error('계산 실패')
+        },
+      }),
+    }).execute(context, f.project.id, { name: '실패 검토안', input })
+    expect(failed.run.status).toBe('failed')
+    await database.client.query(
+      'insert into calculation_runs select $1::uuid, organization_id, revision_id, calculation_key, calculation_kind, status, completeness, manifest, engine_version, engine_artifact_hash, catalog_release_id, input_hash, result_document, result_schema_version, result_hash, result_summary, comparison_basis, result_size_bytes, failure_code, duration_ms, requested_by, $2::timestamptz, request_id from calculation_runs where id = $3',
+      [failedId, '2026-09-28T00:00:00.000001Z', failed.run.id],
+    )
+    const list = new ListCalculationFailures(f.unitOfWork)
+    const first = await list.execute(context, ORG_ID, { limit: 1 })
+    const next = await list.execute(context, ORG_ID, { limit: 1, cursor: first.nextCursor })
+    expect(first.items[0]?.run.id).toBe(failedId)
+    expect(next.items[0]?.run.id).toBe(failed.run.id)
+    expect(next.nextCursor).toBeNull()
+    const reused = await new RunCalculation({
+      unitOfWork: f.unitOfWork,
+      hasher,
+      ids,
+      timer: { nowMs: () => 0 },
+    }).execute(context, { scenarioRevisionId: f.first.revision.id })
+    expect(reused).toMatchObject({ reused: true, run: { id: f.first.run.id } })
   })
 
   it('복제한 시나리오를 수정해도 원본 입력과 결과 해시는 같다', async () => {
