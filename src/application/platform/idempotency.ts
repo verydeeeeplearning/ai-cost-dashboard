@@ -18,6 +18,8 @@ export interface IdempotentRequest<TPorts extends TransactionalPorts = Transacti
   readonly params: Readonly<Record<string, string>>
   readonly body: unknown
   readonly now: Date
+  /** 한 번만 반환하는 비밀 값은 저장 응답에서 제외한다. */
+  readonly persistBody?: (body: unknown) => unknown
 }
 
 export interface CommandResponse {
@@ -90,7 +92,7 @@ export async function executeIdempotently<TPorts extends TransactionalPorts>(
         request.key,
         request.now,
         result.status,
-        result.body,
+        request.persistBody ? request.persistBody(result.body) : result.body,
       )
       if (!completed) throw new PlatformError('IDEMPOTENCY_KEY_IN_PROGRESS')
       return result

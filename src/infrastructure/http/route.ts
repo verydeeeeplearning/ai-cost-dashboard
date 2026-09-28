@@ -178,6 +178,7 @@ export interface MutationRouteDefinition<
   readonly maxBodyBytes?: number
   readonly idempotencyExempt?: boolean
   readonly allowRegistration?: boolean
+  readonly persistBody?: (body: unknown) => unknown
   readonly handle: (context: MutationContext<TBody, TPorts>) => Promise<RouteResult>
 }
 
@@ -244,6 +245,7 @@ export function defineMutationRoute<TBody, TPorts extends TransactionalPorts = T
             ),
             body: rawBody,
             now,
+            persistBody: definition.persistBody,
           },
           async (tx) => {
             try {

@@ -1618,7 +1618,7 @@ type SharedRevision = {
 | 번호 | 요청 | 응답 | 오류 |
 |------|------|------|------|
 | G1 | 없음 | `{ items: PublicLink[] }`(발급 시각의 최신 순) | 404 |
-| G2 | `{ acknowledged: true }`(발급 전 안내를 확인했다는 값, 없으면, 422) | `{ link: PublicLink, token: string, url: string }`. 토큰과 주소는 발급 응답에서만 반환한다 | 404, 403, 422, 429 |
+| G2 | `{ acknowledged: true }`(발급 전 안내를 확인했다는 값, 없으면, 422) | `{ link: PublicLink, token: string, url: string }`. 토큰과 주소는 최초 발급 응답에서만 반환한다. 같은 멱등 키의 재전송은 link를 유지하고, token과 url은 null이다 | 404, 403, 422, 429 |
 | G3 | `{}` | `PublicLink`. 이미 폐기한 링크는 같은 결과를 반환한다 | 404, 403 |
 | G4 | `status`(`active` 기본, `revoked`, `all`), `limit`, `cursor` | `Page<PublicLink & { project: { id, name }, scenario: { id, name }, revisionNumber: number }>` | 404, 403 |
 | G5 | 머리글 `X-Share-Token` | `SharedRevision` | 404 `PUBLIC_LINK_NOT_FOUND`(없는 토큰, 폐기한 링크, 형식이 잘못된 토큰 모두 같은 본문) |
@@ -3459,19 +3459,19 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 7-2 공개 링크 유스케이스와 API
 
 **RED**
-- [ ] Test 7.5: `test/unit/application/platform/use-cases/sharing/*.test.ts`(U48~U53)
+- [x] Test 7.5: `test/unit/application/platform/use-cases/sharing/*.test.ts`(U48~U53)
   - '발급 응답에만 토큰과 주소가 있고, 저장소에는 해시만 저장한다'
   - '안내 확인 값이 없으면, VALIDATION_FAILED다'
   - '관리자가 링크를 폐기하면, 감사 기록의 byAdmin이 true이고, 편집자가 폐기하면, false다'
   - '공개 조회 응답의 키 목록은 명세와 같고, 조직, 프로젝트, 작성자 정보가 없다'
-- [ ] Test 7.6: `test/integration/http/public-links.test.ts`
+- [x] Test 7.6: `test/integration/http/public-links.test.ts`
   - G1~G6의 성공 상태와 응답 구조
   - '없는 토큰, 폐기한 링크, 형식이 잘못된 토큰의 응답 상태와 본문이 같다(requestId 제외)'
   - 'G5, G6 응답은 no-store, noindex, no-referrer 머리글을 포함한다'
   - '공개 조회는 DB에 쓰지 않는다'(쿼리 기록으로 확인)
 
 **GREEN**
-- [ ] Task 7.7: U48~U53, `src/app/api/scenario-revisions/[revisionId]/public-links/route.ts`, `src/app/api/public-links/[linkId]/revoke/route.ts`, `src/app/api/organizations/[organizationId]/public-links/route.ts`, `src/app/api/shared-revision/**`
+- [x] Task 7.7: U48~U53, `src/app/api/scenario-revisions/[revisionId]/public-links/route.ts`, `src/app/api/public-links/[linkId]/revoke/route.ts`, `src/app/api/organizations/[organizationId]/public-links/route.ts`, `src/app/api/shared-revision/**`
 
 #### 7-3 공개 링크 화면과 관리
 
@@ -3688,9 +3688,9 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 | 4 | In Progress | 70% | 2026-09-28 | | |
 | 5 | In Progress | 84% | 2026-09-28 | | 로컬 저장 흐름·변이 확인 완료, 내레이터 확인과 운영 확인 대기 |
 | 6 | In Progress | 83% | 2026-09-28 | | 로컬 구현·변이·품질 명령 완료, 운영 확인 대기 |
-| 7 | In Progress | 11% | 2026-09-28 | | 공개 링크 도메인·스키마·저장소 완료 |
+| 7 | In Progress | 18% | 2026-09-28 | | 공개 링크 도메인·저장소·API 완료 |
 
-Overall: 76%(2026-09-28, 계획 체크박스 273개 중 207개 완료). 진행률은 완료한 체크박스의 비율이다. 운영 반영과 사용자 검증 항목은 미완료로 유지한다. GitHub CI는 적용 대상에서 제외한다.
+Overall: 77%(2026-09-28, 계획 체크박스 273개 중 210개 완료). 진행률은 완료한 체크박스의 비율이다. 운영 반영과 사용자 검증 항목은 미완료로 유지한다. GitHub CI는 적용 대상에서 제외한다.
 
 ## Notes & Learnings
 
@@ -3928,3 +3928,6 @@ Overall: 76%(2026-09-28, 계획 체크박스 273개 중 207개 완료). 진행�
 ### 단계 7: 공개 링크와 가져오기
 
 - 7-1: 도메인·난수 토큰·DB 스키마 테스트 파일 3개가 모듈 누락으로 실패했다. 토큰은 서버 난수 32바이트의 base64url 43자이며, 1,000개의 고유성을 확인했다. 마이그레이션 0006은 토큰 해시의 고유·형식 제약, 조직·개정본 복합 외래키, 첫 폐기만 허용하는 트리거와 삭제·TRUNCATE 거부를 추가했다. 토큰 원문은 저장소 포트에 없으며, 조회는 해시로 수행한다. 새 테스트 9개와 기존 승인 예산 16개, 타입·계층·스키마 검사가 통과했다. TRUNCATE는 기존 reject_truncate 함수의 P0001 오류를 사용한다. 사용자 전체 구현 요청에 따라 단계 6의 운영 확인을 기다리는 동안 단계 7 로컬 작업을 이어간다.
+
+- 7-2: 유스케이스와 API 테스트 파일 2개가 모듈 누락으로 실패한 뒤, 공개 링크 유스케이스 8개·HTTP 3개와 공통 멱등·HTTP 테스트를 포함한 36개가 통과했다. U48~U53과 G1~G6을 연결하고, 목록의 이름·폐기자의 표시, 관리자 폐기 감사, 링크 한도 20개와 최신 완료 실행 우선 조회를 확인했다. 공개 DTO는 조직·프로젝트·작성자·개정 ID를 포함하지 않으며, manifest의 scenarioRevisionId도 제외한다. 익명 조회의 실제 SQL 기록에 INSERT·UPDATE·DELETE가 없고, 익명 성공·오류 응답에 no-store·noindex·no-referrer를 적용했다.
+- 토큰과 멱등 기록의 보완(7-2): 기존 공통 멱등 처리가 성공 응답을 그대로 저장하므로, G2에 그대로 사용하면 토큰 원문이 idempotency_keys에 남는다. 결정 K20의 해시 저장·1회 표시를 지키기 위해 저장 응답 변환을 추가했다. G2의 첫 응답은 토큰과 주소를 반환하고, 재전송은 같은 링크와 null인 token·url을 반환한다. 링크를 다시 만들지 않으며, 주소를 분실하면, 사용자가 새 링크를 발급한다. HTTP 테스트가 멱등 기록에도 원문이 없음을 확인한다. 타입·린트·계층 검사가 통과했다.

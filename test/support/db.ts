@@ -26,11 +26,11 @@ function migratedTemplate(): Promise<PGlite> {
 }
 
 /** 템플릿을 복제한 새 DB를 만든다. 복제한 DB의 변경은 다른 복제 DB에 반영되지 않는다. */
-export async function createTestDatabase(): Promise<TestDatabase> {
+export async function createTestDatabase(onQuery?: (query: string) => void): Promise<TestDatabase> {
   const client = (await (await migratedTemplate()).clone()) as PGlite
   return {
     client,
-    db: drizzle({ client }),
+    db: drizzle({ client, logger: onQuery ? { logQuery: (query) => onQuery(query) } : false }),
     close: () => client.close(),
   }
 }

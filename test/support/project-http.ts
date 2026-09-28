@@ -26,8 +26,8 @@ import { PARITY_SCENARIOS } from './scenarios'
 export const HTTP_INPUT = PARITY_SCENARIOS[0]![1]
 export const HTTP_NOW = new Date('2026-09-28T00:00:00.000Z')
 
-export async function createProjectHttpFixture() {
-  const database = await createTestDatabase()
+export async function createProjectHttpFixture(onQuery?: (query: string) => void) {
+  const database = await createTestDatabase(onQuery)
   await seedPlatformIdentity(database)
   const hasher = new Sha256Hasher()
   valueOrThrow(
