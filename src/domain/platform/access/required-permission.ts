@@ -1,5 +1,6 @@
 import { InvalidArgumentError } from '@/domain/errors/domain-error'
 import type { Permission } from './permissions'
+import type { PlatformRole } from './roles'
 
 export type PermissionRequirement =
   | { readonly kind: 'permission'; readonly permission: Permission }
@@ -9,6 +10,7 @@ export type PermissionRequirement =
   | { readonly kind: 'verified_email' }
   | { readonly kind: 'public' }
   | { readonly kind: 'valid_token' }
+  | { readonly kind: 'platform_role'; readonly role: PlatformRole }
 
 const permission = (value: Permission): PermissionRequirement => ({
   kind: 'permission',
@@ -61,6 +63,13 @@ const REQUIREMENTS = {
   'catalog.read': { kind: 'public' },
   'catalog.edit': permission('catalog.edit'),
   'catalog.publish': permission('catalog.publish'),
+  'contract.read': { kind: 'active_membership' },
+  'contract.manage': permission('contract.manage'),
+  'billing.read': permission('billing.read'),
+  'billing.manage': permission('billing.manage'),
+  'platform_role.list': { kind: 'platform_role', role: 'platform_admin' },
+  'platform_role.grant': { kind: 'platform_role', role: 'platform_admin' },
+  'platform_role.revoke': { kind: 'platform_role', role: 'platform_admin' },
 } as const satisfies Readonly<Record<string, PermissionRequirement>>
 
 export type PlatformAction = keyof typeof REQUIREMENTS

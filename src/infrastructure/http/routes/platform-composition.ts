@@ -25,8 +25,16 @@ import { createPublicLinkApiRoutes, type PublicLinkRouteId } from './public-link
 import { CryptoTokenGenerator } from '@/infrastructure/system/crypto-token-generator'
 import { createImportApiRoute } from './import-api'
 import { createOrganizationApiRoutes, type OrganizationApiRouteId } from './organization-api'
+import { createPlatformRoleApiRoutes, type PlatformRoleRouteId } from './platform-role-api'
 
 let routes: ReturnType<typeof createOrganizationApiRoutes> | null = null
+let roleRoutes: ReturnType<typeof createPlatformRoleApiRoutes> | null = null
+export function platformRoleRoute(id: PlatformRoleRouteId): RouteHandler {
+  return (request, context) => {
+    roleRoutes ??= createPlatformRoleApiRoutes(identityDependencies())
+    return roleRoutes[id](request, context)
+  }
+}
 let projectRoutes: ReturnType<typeof createProjectApiRoutes> | null = null
 let budgetRoutes: ReturnType<typeof createBudgetApiRoutes> | null = null
 let publicLinkRoutes: ReturnType<typeof createPublicLinkApiRoutes> | null = null
@@ -103,6 +111,10 @@ export function platformRoute(id: OrganizationApiRouteId): RouteHandler {
 }
 
 function buildRoutes(): ReturnType<typeof createOrganizationApiRoutes> {
+  return createOrganizationApiRoutes(identityDependencies())
+}
+
+function identityDependencies() {
   const container = getServerContainer()
   const database = getDatabase(container.config)
   const unitOfWork: UnitOfWork<IdentityTransactionalPorts> = database.ok
@@ -113,7 +125,7 @@ function buildRoutes(): ReturnType<typeof createOrganizationApiRoutes> {
         },
       }
   const identity = container.identity(unitOfWork)
-  return createOrganizationApiRoutes({
+  return {
     ...container.routes,
     requestNow: () => new Date(),
     ...identity,
@@ -129,5 +141,5 @@ function buildRoutes(): ReturnType<typeof createOrganizationApiRoutes> {
           },
         }
       : {}),
-  })
+  }
 }

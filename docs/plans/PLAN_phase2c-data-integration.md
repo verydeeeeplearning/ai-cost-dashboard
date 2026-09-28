@@ -1441,16 +1441,16 @@ pnpm audit --prod
 
 **RED**
 
-- [ ] Test 1.7: `test/unit/domain/platform/catalog/catalog-permissions.test.ts`, `test/unit/application/platform/use-cases/platform-roles/roles.test.ts`. 조직 관리자와 platform_admin의 공개 발행 거부, price_publisher의 고객 자료 거부, D8 역할별 실적 권한이 실패한다.
-- [ ] Test 1.8: `test/integration/http/platform-roles.test.ts`. 부여·회수·삭제 사용자·권한 회수 뒤 재전송·감사 1개 조건이 아직 구현되지 않아 실패한다.
+- [x] Test 1.7: `test/unit/domain/platform/catalog/catalog-permissions.test.ts`, `test/unit/application/platform/use-cases/platform-roles/roles.test.ts`. 조직 관리자와 platform_admin의 공개 발행 거부, price_publisher의 고객 자료 거부, D8 역할별 실적 권한이 실패한다.
+- [x] Test 1.8: `test/integration/http/platform-roles.test.ts`. 부여·회수·삭제 사용자·권한 회수 뒤 재전송·감사 1개 조건이 아직 구현되지 않아 실패한다.
 
 **GREEN**
 
-- [ ] Task 1.9: 기존 permissions·required-permission·audit-action을 확장하고, R1~R3·UC42~UC44를 서버 구성에 연결한다. 공통 authorizeReplay를 적용한다.
+- [x] Task 1.9: 기존 permissions·required-permission·audit-action을 확장하고, R1~R3·UC42~UC44를 서버 구성에 연결한다. 공통 authorizeReplay를 적용한다.
 
 **REFACTOR**
 
-- [ ] Task 1.10: 역할과 요구 동작의 표를 화면과 서버에서 재사용하고, 기존 4개 조직 역할·2개 플랫폼 역할의 의미를 유지한다.
+- [x] Task 1.10: 역할과 요구 동작의 표를 화면과 서버에서 재사용하고, 기존 4개 조직 역할·2개 플랫폼 역할의 의미를 유지한다.
 
 #### 1-4 DB 발행 기반과 bootstrap
 
@@ -2346,7 +2346,7 @@ D3이 AWS·Azure 우선이면, 7-6·7-7의 공급업체·endpoint·자격·과�
 
 | 단계 | 상태        | 구현 진행률 | 시작일     | 완료일 | 태그 |
 | :--: | ----------- | :---------: | ---------- | ------ | ---- |
-|  1   | In Progress |     26%     | 2026-09-29 |        |      |
+|  1   | In Progress |     39%     | 2026-09-29 |        |      |
 |  2   | Pending     |     0%      |            |        |      |
 |  3   | Pending     |     0%      |            |        |      |
 |  4   | Pending     |     0%      |            |        |      |
@@ -2354,7 +2354,7 @@ D3이 AWS·Azure 우선이면, 7-6·7-7의 공급업체·endpoint·자격·과�
 |  6   | Pending     |     0%      |            |        |      |
 |  7   | Pending     |     0%      |            |        |      |
 
-Overall: 4%(8/210). 계획 작성과 외부 공개 문서 조사는 구현 체크박스에 포함하지 않는다. 진행률은 단계 안의 완료 체크박스 비율이며, Success Criteria·Dependencies·공통 QG는 별도 추적한다. 사용자 승인·실제 계정·운영 배포·태그 항목은 확인 전까지 미완료다.
+Overall: 6%(12/210). 계획 작성과 외부 공개 문서 조사는 구현 체크박스에 포함하지 않는다. 진행률은 단계 안의 완료 체크박스 비율이며, Success Criteria·Dependencies·공통 QG는 별도 추적한다. 사용자 승인·실제 계정·운영 배포·태그 항목은 확인 전까지 미완료다.
 
 ## Notes & Learnings
 
@@ -2455,6 +2455,15 @@ Overall: 4%(8/210). 계획 작성과 외부 공개 문서 조사는 구현 체�
 - GPU 구성 수도 정확한 가격 조회 조건이다. 4개와 8개의 후보가 함께 있으면 실제 구성과 일치하는 가격만 선택한다. 지원하는 구성 조건이 일치하지 않으면 PRICE_MISSING이며, 조회 구성 수를 확인하지 못하면 조건 미지원으로 남는다. 구형 GPU 단위 환산 테스트 2개에는 실제 조회 구성 수 8을 명시했고 원 단위·선납 의미는 유지했다.
 - 검증: 관련 계산·시나리오·목록 테스트 318개, 구형 DB·JSON·적재 등 39개, 독립 검토 보완의 관련 테스트 87개가 통과했다. typecheck·변경 파일 lint·format:check·lint:arch가 통과했고, 최종 독립 검토는 code-reviewer APPROVE·architect CLEAR다. 엔진 1.2.0과 구형 계산·목록의 고정값을 유지했다.
 - Task 1.5b·1.6b의 로컬 구현을 완료했다. 신규 릴리스 형식 3·발행 참조는 1-5에서 연결하며, 1단계의 전체 품질 명령과 운영 적용은 미완료다. 다음 하위 단계는 1-3의 권한과 발행자 역할 관리다.
+
+### 단계 1-3: 조직 계약·실적 권한과 가격 발행자 관리(2026-09-29)
+
+- GPU 연결은 커밋 e14cef7로 보존했다. RED: 조직 계약·실적 권한과 플랫폼 전용 동작의 테스트 5개, 역할 관리 유스케이스·HTTP 모듈의 수집 2개가 실패했다. 추가로 UUID 대소문자가 같은 사용자 조회와 잠금 순서를 변경하는 테스트 1개를 먼저 실패로 확인했다.
+- GREEN: 조직 관리자에게 contract.manage·billing.read·billing.manage를, 예산 승인자에게 billing.read를 추가했다. 공개 발행자는 catalog 권한만 가지며, 플랫폼 관리자는 별도 역할 관리 동작만 실행한다. R1~R3와 UC42~UC44를 서버 구성과 Next 경로에 연결했고, price_publisher만 부여·회수한다.
+- 현재 DB의 관리자 역할과 행위자·대상의 활성 상태를 다시 확인한다. 사용자 UUID를 정규화해 ID 순서로 잠그며, 동일 역할 상태는 역할과 감사를 중복 생성하지 않는다. 수동 역할만 회수하고 환경 설정의 역할은 유지한다. 공통 멱등 처리와 authorizeReplay를 재사용하며, 관리자 역할 회수 뒤에는 과거 성공 응답을 반환하지 않는다.
+- REFACTOR: 조직·역할 API의 신원 의존 조립을 공유하고, 기존 사용자·플랫폼 역할·감사 저장소와 platform_role.granted/revoked 동작을 재사용했다. 기존 Me DTO·화면의 권한 목록은 같은 ROLE_PERMISSIONS를 사용한다. 목록은 정확한 등록 이메일이나 사용자 ID를 조회하고, 검색어를 로그에 기록하지 않으며 Clerk ID·조직 자료를 반환하지 않는다. Clerk 계정 생성·조회와 관리자 환경 변경은 수행하지 않았다.
+- 검증: 역할·단위·HTTP 테스트 22개, UUID 보완 뒤 역할·조직·재전송 테스트 38개, 전체 테스트 파일 275개·테스트 3,078개가 통과했다. typecheck·lint·format:check·lint:arch와 최종 독립 검토 code-reviewer APPROVE·architect CLEAR를 확인했다. 알 수 없는 본문 필드는 기존 공통 HTTP 규칙의 400이며, 역할·사유의 업무 검증은 422다.
+- 역할 관리 화면과 실제 Clerk E2E는 1-7에서 수행한다. 단계 전체 품질 기준과 운영 적용은 미완료이며, 다음 작업은 1-4의 발행 DB 기반과 기존 자료 업그레이드다.
 
 ## 공식 조사 자료
 

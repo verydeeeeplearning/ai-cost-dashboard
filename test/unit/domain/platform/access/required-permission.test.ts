@@ -57,6 +57,13 @@ const EXPECTED = {
   'catalog.read': { kind: 'public' },
   'catalog.edit': permission('catalog.edit'),
   'catalog.publish': permission('catalog.publish'),
+  'contract.read': { kind: 'active_membership' },
+  'contract.manage': permission('contract.manage'),
+  'billing.read': permission('billing.read'),
+  'billing.manage': permission('billing.manage'),
+  'platform_role.list': { kind: 'platform_role', role: 'platform_admin' },
+  'platform_role.grant': { kind: 'platform_role', role: 'platform_admin' },
+  'platform_role.revoke': { kind: 'platform_role', role: 'platform_admin' },
 } as const
 
 describe('requiredPermission', () => {

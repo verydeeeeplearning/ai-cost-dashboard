@@ -68,6 +68,7 @@ function meetsRequirement(
       return actor.verifiedEmail !== null
     case 'public':
     case 'valid_token':
+    case 'platform_role':
       return false
   }
 }

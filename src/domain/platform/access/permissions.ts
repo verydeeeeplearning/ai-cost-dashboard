@@ -7,6 +7,9 @@ export const PERMISSIONS = [
   'membership.manage',
   'catalog.edit',
   'catalog.publish',
+  'contract.manage',
+  'billing.read',
+  'billing.manage',
 ] as const
 export type Permission = (typeof PERMISSIONS)[number]
 
@@ -19,8 +22,16 @@ export const ROLE_PERMISSIONS: Readonly<
 > = Object.freeze({
   viewer: ['project.read'],
   editor: ['project.read', 'scenario.write'],
-  budget_approver: ['project.read', 'budget.approve'],
-  admin: ['project.read', 'scenario.write', 'budget.approve', 'membership.manage'],
+  budget_approver: ['project.read', 'budget.approve', 'billing.read'],
+  admin: [
+    'project.read',
+    'scenario.write',
+    'budget.approve',
+    'membership.manage',
+    'contract.manage',
+    'billing.read',
+    'billing.manage',
+  ],
   price_publisher: ['catalog.edit', 'catalog.publish'],
   platform_admin: [],
 })
