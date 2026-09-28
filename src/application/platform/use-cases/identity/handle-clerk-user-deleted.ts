@@ -19,12 +19,13 @@ export class HandleClerkUserDeleted {
 
   execute(input: ClerkUserDeletedInput): Promise<{ readonly processed: boolean }> {
     return this.unitOfWork.run(async (tx) => {
-      const user = await tx.users.findByClerkUserId(input.clerkUserId)
-      if (user === null) return { processed: false }
+      const existing = await tx.users.findByClerkUserId(input.clerkUserId)
+      if (existing === null) return { processed: false }
       if (!(await tx.webhookEvents.claim(input.svixId, 'user.deleted', input.now))) {
         return { processed: false }
       }
-      if (user.deletedAt !== null) return { processed: false }
+      const user = await tx.users.findById(existing.id, true)
+      if (user === null || user.deletedAt !== null) return { processed: false }
 
       const memberships = await tx.memberships.listByUser(user.id)
       const invitations =

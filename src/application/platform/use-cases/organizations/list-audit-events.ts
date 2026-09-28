@@ -5,30 +5,15 @@ import type {
   UnitOfWork,
 } from '@/application/platform/ports/unit-of-work'
 import type { RequestContext } from '@/application/platform/request-context'
-import type { AuditAction } from '@/domain/platform/audit/audit-action'
 import type { AuditEvent } from '@/domain/platform/audit/audit-event'
+import type { ActivityRecord } from '@/application/platform/ports/activity-reader'
+import type { AuditEventView } from '@/application/platform/dtos/activity'
+import type { ProjectTransactionalPorts } from '@/application/platform/ports/unit-of-work'
 import { requireOrganization } from './require-organization'
 
-export interface AuditEventView {
-  readonly id: string
-  readonly action: AuditAction
-  readonly actor:
-    | {
-        readonly kind: 'user'
-        readonly user: { readonly id: string; readonly displayName: string | null }
-      }
-    | { readonly kind: 'system'; readonly source: string }
-  readonly target: { readonly type: string; readonly id: string; readonly label: string | null }
-  readonly beforeRevisionId: string | null
-  readonly afterRevisionId: string | null
-  readonly reason: string | null
-  readonly details: Readonly<Record<string, unknown>>
-  readonly requestId: string
-  readonly occurredAt: string
-  readonly origin: 'audit'
-}
+export type { AuditEventView } from '@/application/platform/dtos/activity'
 
-/** U21: 3단계에서는 감사 기록만 반환한다. 개정본과 계산 실행 기록은 5단계에 합친다. */
+/** U21: 감사·개정·계산의 합친 목록에 현재 대상 이름과 행위자 표시 이름을 채운다. */
 export class ListAuditEvents {
   constructor(private readonly unitOfWork: UnitOfWork<IdentityTransactionalPorts>) {}
 
@@ -47,7 +32,17 @@ export class ListAuditEvents {
     }
     return this.unitOfWork.run(async (tx) => {
       await requireOrganization(tx, context, organizationId, 'audit.read')
-      const events = await tx.audit.list(organizationId, query)
+      const events: readonly ActivityRecord[] =
+        tx.activities === undefined
+          ? (query.group === 'calculation' ? [] : await tx.audit.list(organizationId, query)).map(
+              (event) => ({
+                ...event,
+                id: String(event.id),
+                occurredAt: event.occurredAt.toISOString(),
+                origin: 'audit' as const,
+              }),
+            )
+          : await tx.activities.list(organizationId, query)
       return Promise.all(
         events.map(async (event): Promise<AuditEventView> => {
           const actor: AuditEventView['actor'] =
@@ -70,8 +65,8 @@ export class ListAuditEvents {
             reason: event.reason,
             details: event.details,
             requestId: event.requestId,
-            occurredAt: event.occurredAt.toISOString(),
-            origin: 'audit',
+            occurredAt: event.occurredAt,
+            origin: event.origin,
           }
         }),
       )
@@ -82,7 +77,7 @@ export class ListAuditEvents {
 async function targetLabel(
   tx: IdentityTransactionalPorts,
   organizationId: string,
-  event: AuditEvent,
+  event: Pick<AuditEvent, 'target'>,
 ): Promise<string | null> {
   switch (event.target.type) {
     case 'organization':
@@ -100,7 +95,20 @@ async function targetLabel(
     }
     case 'user':
       return (await tx.users.findById(event.target.id))?.displayName ?? null
+    case 'project':
+      return hasProjectRepositories(tx)
+        ? ((await tx.projects.findInOrganizations(event.target.id, [organizationId]))?.name ?? null)
+        : null
+    case 'scenario':
+      return hasProjectRepositories(tx)
+        ? ((await tx.scenarios.findInOrganizations(event.target.id, [organizationId]))?.name ??
+            null)
+        : null
     default:
       return null
   }
+}
+
+function hasProjectRepositories(tx: IdentityTransactionalPorts): tx is ProjectTransactionalPorts {
+  return 'projects' in tx && 'scenarios' in tx
 }

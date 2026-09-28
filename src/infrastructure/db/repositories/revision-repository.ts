@@ -110,4 +110,11 @@ export class DrizzleRevisionRepository implements RevisionRepository {
     `)
     return (result.rows[0] as { count: number }).count
   }
+
+  async countByScenario(organizationId: string, scenarioId: string): Promise<number> {
+    const result = await this.database.execute(
+      sql`select count(*)::integer as count from scenario_revisions where organization_id = ${organizationId} and scenario_id = ${scenarioId}`,
+    )
+    return (result.rows[0] as { count: number }).count
+  }
 }

@@ -50,6 +50,20 @@ export function normalizeRevisionInput(input: ScenarioInput) {
   }
 }
 
+/** 저장할 입력은 해시용 null 자리를 제외하고, 현재 입력 구조를 유지한다. */
+export function normalizeStoredScenarioInput(input: ScenarioInput): ScenarioInput {
+  const { throughput, budget, displayCurrency, exchangeRate, experiments, ...base } =
+    normalizeRevisionInput(input)
+  return {
+    ...base,
+    ...(throughput === null ? {} : { throughput }),
+    ...(budget === null ? {} : { budget }),
+    ...(displayCurrency === null ? {} : { displayCurrency }),
+    ...(exchangeRate === null ? {} : { exchangeRate }),
+    ...(experiments === null ? {} : { experiments }),
+  }
+}
+
 function normalizeExperiments(experiments: ScenarioInput['experiments']) {
   if (experiments === undefined) return null
   return {

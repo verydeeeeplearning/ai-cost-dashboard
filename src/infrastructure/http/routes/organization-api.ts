@@ -7,6 +7,8 @@ import type {
   UnitOfWork,
 } from '@/application/platform/ports/unit-of-work'
 import type { RequestContext } from '@/application/platform/request-context'
+import type { AuditListQuery, ActivityGroup } from '@/application/platform/ports/audit-log'
+import type { AuditEventView } from '@/application/platform/dtos/activity'
 import { EnsureCurrentUser } from '@/application/platform/use-cases/identity/ensure-current-user'
 import { GetCurrentUser } from '@/application/platform/use-cases/identity/get-current-user'
 import { AcceptInvitation } from '@/application/platform/use-cases/organizations/accept-invitation'
@@ -267,15 +269,12 @@ export function createOrganizationApiRoutes(
       }
       const query = {
         limit,
+        ...(group === null ? {} : { group: group as ActivityGroup }),
         ...(actions === undefined ? {} : { actions }),
         ...(cursor === null ? {} : { cursor }),
         ...(from === null ? {} : { from }),
         ...(to === null ? {} : { to }),
         ...(actorUserId === undefined ? {} : { actorUserId }),
-      }
-      if (group === 'calculation') {
-        await listAudit.execute(context, organizationId, { ...query, limit: 1 })
-        return { status: 200, body: { items: [], nextCursor: null } }
       }
       const items = await listAudit.execute(context, organizationId, query)
       const last = items.at(-1)
@@ -286,7 +285,7 @@ export function createOrganizationApiRoutes(
           await listAudit.execute(context, organizationId, {
             ...query,
             limit: 1,
-            cursor: { id: Number(last.id), occurredAt: new Date(last.occurredAt) },
+            cursor: activityCursor(last),
           })
         ).length > 0
       return {
@@ -294,7 +293,9 @@ export function createOrganizationApiRoutes(
         body: {
           items,
           nextCursor:
-            hasMore && last !== undefined ? encodeCursor([last.occurredAt, last.id]) : null,
+            hasMore && last !== undefined
+              ? encodeCursor([last.occurredAt, `${last.origin}:${last.id}`])
+              : null,
         },
       }
     }),
@@ -446,16 +447,37 @@ function ascendingPage<T>(
   }
 }
 
-function decodeAuditCursor(
-  value: string | null,
-): { readonly occurredAt: Date; readonly id: number } | null {
+function decodeAuditCursor(value: string | null): NonNullable<AuditListQuery['cursor']> | null {
   const parts = decodeCursor(value)
   if (parts === null) return null
-  const occurredAt = readDate(parts[0])
-  const id = Number(parts[1])
-  if (occurredAt === null || !Number.isInteger(id) || id < 1)
+  const matched = /^(audit|revision|calculation):(.+)$/.exec(parts[1])
+  const origin = matched?.[1] ?? 'audit'
+  const resourceId = matched?.[2] ?? parts[1]
+  const occurredAt = new Date(parts[0])
+  const normalizedTime = parts[0].replace(/\.(\d{3})\d{3}Z$/, '.$1Z')
+  if (
+    Number.isNaN(occurredAt.getTime()) ||
+    occurredAt.toISOString() !== normalizedTime ||
+    (origin === 'audit' ? !/^[1-9]\d{0,18}$/.test(resourceId) : !UUID.test(resourceId))
+  )
     throw new PlatformError('VALIDATION_FAILED')
-  return { occurredAt, id }
+  return {
+    occurredAt,
+    id: origin === 'audit' ? Number(resourceId) : 0,
+    origin: origin as AuditEventView['origin'],
+    resourceId,
+    exactOccurredAt: parts[0],
+  }
+}
+
+function activityCursor(event: AuditEventView): NonNullable<AuditListQuery['cursor']> {
+  return {
+    occurredAt: new Date(event.occurredAt),
+    id: event.origin === 'audit' ? Number(event.id) : 0,
+    origin: event.origin,
+    resourceId: event.id,
+    exactOccurredAt: event.occurredAt,
+  }
 }
 
 function readDate(value: string | null): Date | null {

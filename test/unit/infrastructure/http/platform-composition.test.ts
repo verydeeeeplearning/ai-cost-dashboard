@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { PlatformConfig } from '@/infrastructure/config/platform-config'
+import { platformRoute } from '@/infrastructure/http/routes/platform-composition'
 import { callRoute } from '../../../support/http'
 
 const config: PlatformConfig = {
@@ -32,7 +33,6 @@ vi.mock('@/infrastructure/db/client', () => ({
 
 describe('Clerk 설치 전 플랫폼 경로', () => {
   it('POST /api/me는 인증 설정이 없으므로, 503 PLATFORM_NOT_CONFIGURED다', async () => {
-    const { platformRoute } = await import('@/infrastructure/http/routes/platform-composition')
     const response = await callRoute(
       platformRoute('C2'),
       new Request('https://example.test/api/me', {

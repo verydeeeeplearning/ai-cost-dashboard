@@ -4,7 +4,7 @@ import type {
   ScenarioRepository,
   StoredScenario,
 } from '@/application/platform/ports/project-repositories'
-import type { ScenarioStatus } from '@/domain/platform/projects/scenario'
+import type { ForkPurpose, ScenarioStatus } from '@/domain/platform/projects/scenario'
 import type { PlatformDatabase } from './platform-database'
 import { decodeTimestampIdCursor, encodePageCursor } from './page-cursor'
 
@@ -73,16 +73,37 @@ export class DrizzleScenarioRepository implements ScenarioRepository {
     expectedRevisionId: string | null,
     latestRevisionId: string,
     latestRevisionNumber: number,
+    updatedAt?: Date,
   ): Promise<boolean> {
     if (!this.inTransaction) throw new Error('최신 개정 갱신은 트랜잭션 안에서만 사용할 수 있다.')
     const result = await this.database.execute(sql`
       update scenarios set latest_revision_id = ${latestRevisionId},
-                           latest_revision_number = ${latestRevisionNumber}, updated_at = now()
+                           latest_revision_number = ${latestRevisionNumber}, updated_at = ${updatedAt === undefined ? sql`now()` : sql`${updatedAt}`}
        where organization_id = ${organizationId} and id = ${scenarioId} and status = 'active'
          and latest_revision_id is not distinct from ${expectedRevisionId}
        returning id
     `)
     return result.rows.length > 0
+  }
+
+  async update(scenario: StoredScenario): Promise<void> {
+    await this.database.execute(sql`
+      update scenarios set name = ${scenario.name}, status = ${scenario.status}, updated_at = ${scenario.updatedAt},
+        archived_by = ${scenario.archivedBy}, archived_at = ${scenario.archivedAt}
+       where organization_id = ${scenario.organizationId} and id = ${scenario.id}
+    `)
+  }
+
+  async findActiveByName(
+    organizationId: string,
+    projectId: string,
+    name: string,
+  ): Promise<StoredScenario | null> {
+    const result = await this.database.execute(
+      sql`select * from scenarios where organization_id = ${organizationId} and project_id = ${projectId} and name = ${name} and status = 'active'`,
+    )
+    const row = result.rows[0] as ScenarioRow | undefined
+    return row === undefined ? null : toScenario(row)
   }
 
   async findInOrganizations(
@@ -104,14 +125,17 @@ export class DrizzleScenarioRepository implements ScenarioRepository {
   async listByProject(
     organizationId: string,
     projectId: string,
-    status: ScenarioStatus,
+    status: ScenarioStatus | 'all',
     limit: number,
     cursor: string | null = null,
+    purpose?: ForkPurpose,
   ): Promise<CursorPage<StoredScenario>> {
     const [date, id] = cursor === null ? [null, null] : decodeTimestampIdCursor(cursor)
     const result = await this.database.execute(sql`
       select *, updated_at::text as cursor_time from scenarios
-       where organization_id = ${organizationId} and project_id = ${projectId} and status = ${status}
+       where organization_id = ${organizationId} and project_id = ${projectId}
+         ${status === 'all' ? sql`` : sql`and status = ${status}`}
+         ${purpose === undefined ? sql`` : sql`and fork_purpose = ${purpose}`}
          ${date === null ? sql`` : sql`and (updated_at, id) < (${date}::timestamptz, ${id}::uuid)`}
        order by updated_at desc, id desc limit ${limit + 1}
     `)
@@ -136,10 +160,15 @@ export class DrizzleScenarioRepository implements ScenarioRepository {
     return row === undefined ? null : toScenario(row)
   }
 
-  async countByProject(organizationId: string, projectId: string): Promise<number> {
+  async countByProject(
+    organizationId: string,
+    projectId: string,
+    status?: ScenarioStatus,
+  ): Promise<number> {
     const result = await this.database.execute(sql`
       select count(*)::integer as count from scenarios
        where organization_id = ${organizationId} and project_id = ${projectId}
+         ${status === undefined ? sql`` : sql`and status = ${status}`}
     `)
     return (result.rows[0] as { count: number }).count
   }

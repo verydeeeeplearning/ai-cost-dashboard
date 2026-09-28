@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import type { AuditEventView } from '@/application/platform/use-cases/organizations/list-audit-events'
+import type { AuditEventView } from '@/application/platform/dtos/activity'
 import type { MemberDto } from '@/application/platform/use-cases/organizations/list-members'
 import { AUDIT_ACTION_LABELS } from '@/presentation/copy'
 import { formatLocalDateTime } from '@/presentation/view-models/format'

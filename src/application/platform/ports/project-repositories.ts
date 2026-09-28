@@ -24,10 +24,17 @@ export interface StoredProject {
 
 export interface ProjectRepository {
   insert(project: StoredProject): Promise<void>
+  update(project: StoredProject): Promise<void>
   findInOrganizations(id: string, organizationIds: readonly string[]): Promise<StoredProject | null>
   listByOrganization(
     organizationId: string,
-    status: ProjectStatus,
+    status: ProjectStatus | 'all',
+    limit: number,
+    cursor?: string | null,
+  ): Promise<CursorPage<StoredProject>>
+  listInOrganizations(
+    organizationIds: readonly string[],
+    status: ProjectStatus | 'all',
     limit: number,
     cursor?: string | null,
   ): Promise<CursorPage<StoredProject>>
@@ -54,26 +61,38 @@ export interface StoredScenario {
 
 export interface ScenarioRepository {
   insert(scenario: StoredScenario): Promise<void>
+  update(scenario: StoredScenario): Promise<void>
   setLatestRevision(
     organizationId: string,
     scenarioId: string,
     expectedRevisionId: string | null,
     latestRevisionId: string,
     latestRevisionNumber: number,
+    updatedAt?: Date,
   ): Promise<boolean>
   findInOrganizations(
     id: string,
     organizationIds: readonly string[],
   ): Promise<StoredScenario | null>
+  findActiveByName(
+    organizationId: string,
+    projectId: string,
+    name: string,
+  ): Promise<StoredScenario | null>
   listByProject(
     organizationId: string,
     projectId: string,
-    status: ScenarioStatus,
+    status: ScenarioStatus | 'all',
     limit: number,
     cursor?: string | null,
+    purpose?: ForkPurpose,
   ): Promise<CursorPage<StoredScenario>>
   lockForUpdate(organizationId: string, id: string): Promise<StoredScenario | null>
-  countByProject(organizationId: string, projectId: string): Promise<number>
+  countByProject(
+    organizationId: string,
+    projectId: string,
+    status?: ScenarioStatus,
+  ): Promise<number>
 }
 
 export interface StoredRevision {
@@ -108,6 +127,7 @@ export interface RevisionRepository {
     cursor?: string | null,
   ): Promise<CursorPage<StoredRevision>>
   countCreatedBySince(userId: string, since: Date): Promise<number>
+  countByScenario(organizationId: string, scenarioId: string): Promise<number>
 }
 
 export interface StoredRun {
@@ -119,9 +139,6 @@ export interface StoredRun {
   readonly completeness: 'complete' | 'incomplete' | null
   readonly resultDocument: unknown | null
   readonly createdAt: Date
-}
-
-export interface RunInsert extends StoredRun {
   readonly manifest: unknown
   readonly engineVersion: string
   readonly engineArtifactHash: string
@@ -138,6 +155,8 @@ export interface RunInsert extends StoredRun {
   readonly requestId: string
 }
 
+export type RunInsert = StoredRun
+
 export interface RunRepository {
   insert(run: RunInsert): Promise<void>
   findInOrganizations(id: string, organizationIds: readonly string[]): Promise<StoredRun | null>
@@ -146,4 +165,5 @@ export interface RunRepository {
     revisionId: string,
     calculationKey: string,
   ): Promise<StoredRun | null>
+  listByRevision(organizationId: string, revisionId: string): Promise<readonly StoredRun[]>
 }

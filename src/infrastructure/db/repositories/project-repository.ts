@@ -77,16 +77,39 @@ export class DrizzleProjectRepository implements ProjectRepository {
     return row === undefined ? null : toProject(row)
   }
 
+  async update(project: StoredProject): Promise<void> {
+    await this.database.execute(sql`
+      update projects set name = ${project.name}, purpose = ${project.purpose}, client = ${project.client},
+        default_currency = ${project.defaultCurrency}, status = ${project.status}, updated_at = ${project.updatedAt},
+        archived_by = ${project.archivedBy}, archived_at = ${project.archivedAt}
+       where id = ${project.id} and organization_id = ${project.organizationId}
+    `)
+  }
+
   async listByOrganization(
     organizationId: string,
-    status: ProjectStatus,
+    status: ProjectStatus | 'all',
     limit: number,
     cursor: string | null = null,
   ): Promise<CursorPage<StoredProject>> {
+    return this.listInOrganizations([organizationId], status, limit, cursor)
+  }
+
+  async listInOrganizations(
+    organizationIds: readonly string[],
+    status: ProjectStatus | 'all',
+    limit: number,
+    cursor: string | null = null,
+  ): Promise<CursorPage<StoredProject>> {
+    if (organizationIds.length === 0) return { items: [], nextCursor: null }
     const [date, id] = cursor === null ? [null, null] : decodeTimestampIdCursor(cursor)
     const result = await this.database.execute(sql`
       select *, updated_at::text as cursor_time from projects
-       where organization_id = ${organizationId} and status = ${status}
+       where organization_id in (${sql.join(
+         organizationIds.map((value) => sql`${value}`),
+         sql`, `,
+       )})
+         ${status === 'all' ? sql`` : sql`and status = ${status}`}
          ${date === null ? sql`` : sql`and (updated_at, id) < (${date}::timestamptz, ${id}::uuid)`}
        order by updated_at desc, id desc limit ${limit + 1}
     `)

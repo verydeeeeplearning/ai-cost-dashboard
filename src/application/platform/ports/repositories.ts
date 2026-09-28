@@ -18,7 +18,7 @@ export interface StoredUser {
 }
 
 export interface UserRepository {
-  findById(id: string): Promise<StoredUser | null>
+  findById(id: string, lockForUpdate?: boolean): Promise<StoredUser | null>
   findByEmail(email: string): Promise<StoredUser | null>
   listByEmail(email: string): Promise<readonly StoredUser[]>
   findByClerkUserId(clerkUserId: string): Promise<StoredUser | null>

@@ -1,0 +1,359 @@
+import type {
+  ProjectRepository,
+  ScenarioRepository,
+  RevisionRepository,
+  RunRepository,
+  StoredProject,
+  StoredScenario,
+  StoredRevision,
+  RunInsert,
+  CursorPage,
+} from '@/application/platform/ports/project-repositories'
+import type {
+  ProjectTransactionalPorts,
+  UnitOfWork,
+} from '@/application/platform/ports/unit-of-work'
+import type { RequestContext } from '@/application/platform/request-context'
+import type { OrganizationRole } from '@/domain/platform/access/roles'
+import { RevisionWriter } from '@/application/platform/revision-writer'
+import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
+import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-input-parser'
+import { FakeReferenceDataRepository, syntheticScenario } from './application'
+import { createIdentityFakes } from './platform-identity-fakes'
+
+export const PROJECT_USER = '00000000-0000-4000-8000-000000000101'
+export const PROJECT_ORG = '00000000-0000-4000-8000-000000000201'
+export const PROJECT_OTHER_ORG = '00000000-0000-4000-8000-000000000202'
+export const PROJECT_NOW = new Date('2026-09-28T00:00:00.000Z')
+
+interface ProjectFakeState {
+  projects: StoredProject[]
+  scenarios: StoredScenario[]
+  revisions: StoredRevision[]
+  runs: RunInsert[]
+}
+
+function page<T extends { readonly id: string; readonly updatedAt: Date }>(
+  rows: readonly T[],
+  limit: number,
+  cursor?: string | null,
+): CursorPage<T> {
+  const key: readonly [string, string] | null = cursor
+    ? JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8'))
+    : null
+  const ordered = [...rows]
+    .sort((a, b) => b.updatedAt.getTime() - a.updatedAt.getTime() || b.id.localeCompare(a.id))
+    .filter(
+      (row) =>
+        key === null ||
+        row.updatedAt.toISOString() < key[0] ||
+        (row.updatedAt.toISOString() === key[0] && row.id < key[1]),
+    )
+  const items = ordered.slice(0, limit)
+  const last = items.at(-1)
+  return {
+    items,
+    nextCursor:
+      ordered.length > limit && last
+        ? Buffer.from(JSON.stringify([last.updatedAt.toISOString(), last.id])).toString('base64url')
+        : null,
+  }
+}
+
+/** 신원 저장소와 프로젝트 저장소의 초안을 함께 확정하는 단위 테스트 도구다. */
+export function createProjectFakes(roles: readonly OrganizationRole[] = ['admin']) {
+  const identity = createIdentityFakes()
+  identity.state.users.push({
+    id: PROJECT_USER,
+    clerkUserId: 'clerk-project-user',
+    email: 'owner@example.com',
+    displayName: '작성자',
+    profileSyncedAt: PROJECT_NOW,
+    deletedAt: null,
+  })
+  identity.state.organizations.push({
+    id: PROJECT_ORG,
+    name: '계획 조직',
+    kind: 'personal',
+    createdBy: PROJECT_USER,
+    createdAt: PROJECT_NOW,
+  })
+  identity.state.memberships.push({
+    organizationId: PROJECT_ORG,
+    userId: PROJECT_USER,
+    roles,
+    status: 'active',
+    joinedAt: PROJECT_NOW,
+  })
+  identity.state.usage.push({
+    organizationId: PROJECT_ORG,
+    revisionCount: 0,
+    storedBytes: 0,
+    updatedAt: PROJECT_NOW,
+  })
+  const state: ProjectFakeState = { projects: [], scenarios: [], revisions: [], runs: [] }
+  const switches = { failRunInsert: false, failLatestUpdate: false }
+  let sequence = 1000
+  const ids = { next: () => `00000000-0000-4000-8000-${String(sequence++).padStart(12, '0')}` }
+  const referenceData = new FakeReferenceDataRepository()
+  const hasher = new Sha256Hasher()
+  const unitOfWork: UnitOfWork<ProjectTransactionalPorts> = {
+    run: async (work) =>
+      identity.unitOfWork.run(async (identityTx) => {
+        const draft = structuredClone(state)
+        const projects: ProjectRepository = {
+          insert: async (row) => {
+            draft.projects.push(row)
+          },
+          update: async (row) => {
+            draft.projects = draft.projects.map((current) =>
+              current.id === row.id && current.organizationId === row.organizationId
+                ? row
+                : current,
+            )
+          },
+          findInOrganizations: async (id, organizations) =>
+            draft.projects.find(
+              (row) => row.id === id && organizations.includes(row.organizationId),
+            ) ?? null,
+          lockForUpdate: async (org, id) =>
+            draft.projects.find((row) => row.id === id && row.organizationId === org) ?? null,
+          listByOrganization: async (org, status, limit, cursor) =>
+            page(
+              draft.projects.filter(
+                (row) => row.organizationId === org && (status === 'all' || row.status === status),
+              ),
+              limit,
+              cursor,
+            ),
+          listInOrganizations: async (organizations, status, limit, cursor) =>
+            page(
+              draft.projects.filter(
+                (row) =>
+                  organizations.includes(row.organizationId) &&
+                  (status === 'all' || row.status === status),
+              ),
+              limit,
+              cursor,
+            ),
+          countByOrganization: async (org) =>
+            draft.projects.filter((row) => row.organizationId === org).length,
+        }
+        const scenarios: ScenarioRepository = {
+          insert: async (row) => {
+            draft.scenarios.push(row)
+          },
+          update: async (row) => {
+            draft.scenarios = draft.scenarios.map((current) =>
+              current.id === row.id && current.organizationId === row.organizationId
+                ? row
+                : current,
+            )
+          },
+          findInOrganizations: async (id, organizations) =>
+            draft.scenarios.find(
+              (row) => row.id === id && organizations.includes(row.organizationId),
+            ) ?? null,
+          lockForUpdate: async (org, id) =>
+            draft.scenarios.find((row) => row.id === id && row.organizationId === org) ?? null,
+          findActiveByName: async (org, projectId, name) =>
+            draft.scenarios.find(
+              (row) =>
+                row.organizationId === org &&
+                row.projectId === projectId &&
+                row.status === 'active' &&
+                row.name === name,
+            ) ?? null,
+          listByProject: async (org, projectId, status, limit, cursor, purpose) =>
+            page(
+              draft.scenarios.filter(
+                (row) =>
+                  row.organizationId === org &&
+                  row.projectId === projectId &&
+                  (status === 'all' || row.status === status) &&
+                  (purpose === undefined || row.forkPurpose === purpose),
+              ),
+              limit,
+              cursor,
+            ),
+          countByProject: async (org, projectId, status) =>
+            draft.scenarios.filter(
+              (row) =>
+                row.organizationId === org &&
+                row.projectId === projectId &&
+                (status === undefined || row.status === status),
+            ).length,
+          setLatestRevision: async (org, id, expected, revisionId, number, now) => {
+            if (switches.failLatestUpdate) return false
+            const row = draft.scenarios.find(
+              (item) =>
+                item.organizationId === org &&
+                item.id === id &&
+                item.latestRevisionId === expected &&
+                item.status === 'active',
+            )
+            if (!row) return false
+            draft.scenarios = draft.scenarios.map((item) =>
+              item === row
+                ? {
+                    ...row,
+                    latestRevisionId: revisionId,
+                    latestRevisionNumber: number,
+                    updatedAt: now ?? PROJECT_NOW,
+                  }
+                : item,
+            )
+            return true
+          },
+        }
+        const revisions: RevisionRepository = {
+          insert: async (row) => {
+            draft.revisions.push(row)
+          },
+          findInOrganizations: async (id, organizations) =>
+            draft.revisions.find(
+              (row) => row.id === id && organizations.includes(row.organizationId),
+            ) ?? null,
+          countByScenario: async (org, id) =>
+            draft.revisions.filter((row) => row.organizationId === org && row.scenarioId === id)
+              .length,
+          countCreatedBySince: async (userId, since) =>
+            draft.revisions.filter((row) => row.createdBy === userId && row.createdAt >= since)
+              .length,
+          listByScenario: async (org, id, limit, cursor) => {
+            const before: number | null = cursor
+              ? JSON.parse(Buffer.from(cursor, 'base64url').toString('utf8'))[0]
+              : null
+            const rows = draft.revisions
+              .filter(
+                (row) =>
+                  row.organizationId === org &&
+                  row.scenarioId === id &&
+                  (before === null || row.number < before),
+              )
+              .sort((a, b) => b.number - a.number)
+            const items = rows.slice(0, limit)
+            const last = items.at(-1)
+            return {
+              items,
+              nextCursor:
+                rows.length > limit && last
+                  ? Buffer.from(JSON.stringify([last.number])).toString('base64url')
+                  : null,
+            }
+          },
+        }
+        const runs: RunRepository = {
+          insert: async (row) => {
+            if (switches.failRunInsert) throw new Error('실행 저장 실패')
+            draft.runs.push(row)
+          },
+          findInOrganizations: async (id, organizations) =>
+            draft.runs.find((row) => row.id === id && organizations.includes(row.organizationId)) ??
+            null,
+          findCompletedByKey: async (org, revisionId, key) =>
+            draft.runs.find(
+              (row) =>
+                row.organizationId === org &&
+                row.revisionId === revisionId &&
+                row.calculationKey === key &&
+                row.status === 'completed',
+            ) ?? null,
+          listByRevision: async (org, revisionId) =>
+            draft.runs
+              .filter((row) => row.organizationId === org && row.revisionId === revisionId)
+              .sort(
+                (a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id),
+              ),
+        }
+        const tx = {
+          ...identityTx,
+          projects,
+          scenarios,
+          revisions,
+          runs,
+          referenceData,
+          catalogMetadata: {
+            get: async (releaseId: string) => ({
+              releaseId,
+              scope: 'public' as const,
+              status: 'published' as const,
+              contentHash: 'a'.repeat(64),
+              loadedAt: PROJECT_NOW.toISOString(),
+            }),
+          },
+        }
+        const result = await work(tx)
+        Object.assign(state, draft)
+        return result
+      }),
+  }
+  const context: RequestContext = {
+    actor: {
+      kind: 'user',
+      userId: PROJECT_USER,
+      verifiedEmail: 'owner@example.com',
+      memberships: [{ organizationId: PROJECT_ORG, roles }],
+      platformRoles: [],
+    },
+    requestId: 'request-project',
+    now: PROJECT_NOW,
+  }
+  const writer = new RevisionWriter({
+    parser: new ScenarioInputParserAdapter(),
+    hasher,
+    ids,
+    timer: { nowMs: () => 0 },
+  })
+  function seedProject(): StoredProject {
+    const row: StoredProject = {
+      id: ids.next(),
+      organizationId: PROJECT_ORG,
+      name: '도입 계획',
+      purpose: '',
+      client: '',
+      defaultCurrency: 'USD',
+      status: 'active',
+      createdBy: PROJECT_USER,
+      createdAt: PROJECT_NOW,
+      updatedAt: PROJECT_NOW,
+      archivedBy: null,
+      archivedAt: null,
+    }
+    state.projects.push(row)
+    return row
+  }
+  function seedScenario(project = seedProject()): StoredScenario {
+    const row: StoredScenario = {
+      id: ids.next(),
+      organizationId: PROJECT_ORG,
+      projectId: project.id,
+      name: '기본 계획',
+      status: 'active',
+      latestRevisionId: null,
+      latestRevisionNumber: 0,
+      forkedFromRevisionId: null,
+      forkPurpose: null,
+      createdBy: PROJECT_USER,
+      createdAt: PROJECT_NOW,
+      updatedAt: PROJECT_NOW,
+      archivedBy: null,
+      archivedAt: null,
+    }
+    state.scenarios.push(row)
+    return row
+  }
+  return {
+    state,
+    identity: identity.state,
+    switches,
+    unitOfWork,
+    writer,
+    context,
+    ids,
+    hasher,
+    seedProject,
+    seedScenario,
+    input: syntheticScenario,
+  }
+}

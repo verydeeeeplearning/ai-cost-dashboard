@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from '@testing-library/rea
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { MeDto } from '@/application/platform/dtos/me'
 import type { AuditEventView } from '@/application/platform/use-cases/organizations/list-audit-events'
-import { AUDIT_ACTIONS } from '@/domain/platform/audit/audit-action'
+import { ACTIVITY_ACTIONS } from '@/application/platform/dtos/activity'
 import { AuditLog } from '@/presentation/components/platform/audit-log'
 import { AUDIT_ACTION_LABELS } from '@/presentation/copy'
 import { AuditLogClient } from '@/app/settings/audit/audit-log-client'
@@ -52,7 +52,7 @@ beforeEach(() => {
 
 describe('AuditLog', () => {
   it('모든 감사 동작에 한국어 문구가 있다', () => {
-    expect(Object.keys(AUDIT_ACTION_LABELS).sort()).toEqual([...AUDIT_ACTIONS].sort())
+    expect(Object.keys(AUDIT_ACTION_LABELS).sort()).toEqual([...ACTIVITY_ACTIONS].sort())
     for (const label of Object.values(AUDIT_ACTION_LABELS)) {
       expect(label).toMatch(/[가-힣]/)
     }

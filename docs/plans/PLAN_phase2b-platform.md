@@ -1316,7 +1316,7 @@ type ResultSummary = {
 
 type RunSummary = {
   id: string
-  calculationKey: string
+  calculationKey: string | null // 입력 준비 실패 실행에는 계산 키가 없다
   status: 'completed' | 'failed'
   completeness: 'complete' | 'incomplete' | null
   engineVersion: string
@@ -3172,29 +3172,29 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### 5-4 저장 절차와 프로젝트·시나리오 유스케이스
 
 **RED**
-- [ ] Test 5.16: `test/unit/application/platform/revision-writer.test.ts`
+- [x] Test 5.16: `test/unit/application/platform/revision-writer.test.ts`
   - '입력 구조 오류는 INVALID_SCENARIO와 fieldErrors다'
   - '정규화한 입력이 256KB를 넘으면, VALIDATION_FAILED다'
   - '조직 개정본 수, 저장 용량, 하루 저장 수 한도를 넘으면, QUOTA_EXCEEDED다'
   - '개정본, 최신 개정 갱신, 사용량 증가, 실행 기록을 같은 트랜잭션에 저장한다'
   - '계산이 실패해도 개정본은 저장하고, 실패 실행을 기록한다'
-- [ ] Test 5.17: `test/unit/application/platform/use-cases/projects/*.test.ts`, `scenarios/*.test.ts`(U22~U37)
+- [x] Test 5.17: `test/unit/application/platform/use-cases/projects/*.test.ts`, `scenarios/*.test.ts`(U22~U37)
   - 권한별 결과, 보관 상태, 이름 충돌, 감사 동작
   - 'U32는 예상 개정 ID가 다르면, REVISION_CONFLICT와 최신 개정 정보를 반환한다'
   - 'U32는 개정본 입력 해시가 같으면, unchanged를 반환하고, 개정본을 만들지 않는다'
   - 'U35는 원본과 다른 조직의 대상 프로젝트를 NOT_FOUND로 거부한다'
   - 'U22, U24, U28은 단계 6 전까지 currentBaseline을 null, isBaselineScenario를 false로 반환한다'
   - 'U21 확장: 감사 기록, 개정본 저장 기록, 계산 실행 기록을 시간순으로 병합하고, 동작 묶음 조건에서 개정본 기록은 `scenario`, 계산 실행 기록은 `calculation` 묶음으로 분류한다'
-- [ ] Test 5.18: `test/integration/db/revision-flow.test.ts`(PGlite)
+- [x] Test 5.18: `test/integration/db/revision-flow.test.ts`(PGlite)
   - '같은 개정본을 기준으로 한 두 번째 저장은 409이고, 개정본 수는 1개 증가한다'
   - '복제한 시나리오를 수정해도 원본 개정본과 실행 기록이 바뀌지 않는다'
   - '보관한 시나리오의 개정본과 실행 기록을 조회할 수 있다'
 
 **GREEN**
-- [ ] Task 5.19: `src/application/platform/revision-writer.ts`, `ScenarioInputParser` 포트와 인프라 어댑터(`src/infrastructure/parsers/scenario-input-parser.ts`, 2A의 `scenario-schema.ts` 사용), U22~U37, U21 확장(개정본·계산 실행 기록 병합), DTO와 매퍼
+- [x] Task 5.19: `src/application/platform/revision-writer.ts`, `ScenarioInputParser` 포트와 인프라 어댑터(`src/infrastructure/parsers/scenario-input-parser.ts`, 2A의 `scenario-schema.ts` 사용), U22~U37, U21 확장(개정본·계산 실행 기록 병합), DTO와 매퍼
 
 **REFACTOR**
-- [ ] Task 5.20: 유스케이스의 반복 흐름을 `RevisionWriter`와 `AccessGuard`로 정리하고, 유스케이스 파일마다 한 가지 책임만 가지는지 확인한다
+- [x] Task 5.20: 유스케이스의 반복 흐름을 `RevisionWriter`와 `AccessGuard`로 정리하고, 유스케이스 파일마다 한 가지 책임만 가지는지 확인한다
 
 #### 5-5 계산 실행, 저장한 보고서, 파일 내보내기
 
@@ -3686,7 +3686,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 | 2 | In Progress | 80% | 2026-09-28 | | |
 | 3 | In Progress | 86% | 2026-09-28 | | |
 | 4 | In Progress | 0% | 2026-09-28 | | |
-| 5 | Pending | 0% | | | |
+| 5 | In Progress | 37% | 2026-09-28 | | 5-4까지 로컬 구현과 품질 검사 완료, 운영 반영 대기 |
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
@@ -3860,5 +3860,9 @@ Overall: 33%(2026-09-28, 단계 1의 하위 단계 8개, 단계 2의 하위 단�
 - GREEN과 REFACTOR 기록(5-2): 마이그레이션 0004는 프로젝트, 시나리오, 불변 개정본, 계산 실행의 4개 테이블을 추가한다. 조직 범위 복합 외래키, 활성 시나리오 이름과 실패하지 않은 실행의 부분 고유 인덱스, 실행 상태별 CHECK는 스키마에 선언했다. 시나리오의 최신 개정 외래키는 `DEFERRABLE INITIALLY DEFERRED`로, 개정본의 UPDATE·DELETE 거부와 실행의 상태 전이는 SQL 트리거로 추가했다. 생성 SQL은 복합 외래키가 참조할 고유 인덱스보다 먼저 나왔으므로, 적용 순서를 수동으로 바꾼 뒤 PGlite에서 확인했다. 저장소 포트와 어댑터는 조직 범위 조회·추가·커서 목록·잠금 조회·개수와 최근 24시간 저장 수 조회를 제공한다. `DrizzleUnitOfWork`가 새 저장소와 사용량 행 잠금을 같은 트랜잭션에 연결하고, 실패 시 사용량 증가를 되돌리는 테스트가 통과했다. 공통 커서는 수정 시각의 마이크로초와 UUID를 보존하며, 잘못된 형식은 DB에 보내기 전에 `VALIDATION_FAILED`로 거부한다.
 - 품질 명령(5-2 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 단위·통합 테스트 2,552개와 공개 E2E 186개가 통과했고, 전체 문장 커버리지는 96.23%, 분기 커버리지는 90.01%다. 마이그레이션 0004는 로컬 PGlite에만 적용했고, 운영 DB 적용은 단계 5의 main 반영 승인 뒤 확인한다. Clerk 설정이 없어 플랫폼 E2E는 대기한다.
 - RED 기록(5-3): 서버 계산 단위 테스트와 DB 고정값 테스트 파일은 `CalculateRevision` 모듈이 없어 실패했다. 구현 뒤 비교 기준의 가정 해시에 기준정보 릴리스 ID가 남아, 릴리스 ID만 바꾸면 해시가 달라지는 테스트 1개가 실패했다. 정규화한 계산 입력에서 릴리스 ID를 제외한 뒤 통과했다.
-- GREEN과 REFACTOR 기록(5-3): `CalculateRevision`은 DB 기준정보와 내용 해시로 2A의 `prepareScenario → reportOf → toResultDocument` 경로를 다시 실행한다. 결과 문서에서 `scenario`를 제외한 결과 해시, 기간·누적 합계 요약, 가정 해시와 비용 포함 범위의 비교 기준, 릴리스 내용 해시·엔진 버전·커밋 SHA·환율 참조를 담은 manifest를 만든다. 입력 준비 실패는 계산 키·입력 해시가 없는 `PREPARE_ERROR`, 계산 중 실패는 계산 키가 있는 `CALCULATION_ERROR` 실행으로 반환한다. 단조 증가 시계로 계산한 `durationMs`도 실행에 기록한다. 기본 시나리오 2개의 계산 키와 변형 시나리오 5개의 결과 해시는 고정값 테스트로 확인했고, 같은 입력의 브라우저 JSON 내보내기 문서와 서버 결과 문서가 같았다. `Server-Timing: calc;dur=` 머리글은 계산 API 경로가 생기는 5-7에서 연결하고, Task 5.15는 그때 완료 표시한다.
+- GREEN과 REFACTOR 기록(5-3): `CalculateRevision`은 DB 기준정보와 내용 해시로 2A의 `prepareScenario → reportOf → toResultDocument` 경로를 다시 실행한다. 결과 문서에서 `scenario`를 제외한 결과 해시, 기간·누적 합계 요약, 가정 해시와 비용 포함 범위의 비교 기준, 릴리스 내용 해시·엔진 버전·커밋 SHA·환율 참조를 담은 manifest를 만든다. 입력 준비 실패는 계산 키·입력 해시가 없는 `PREPARE_ERROR`, 계산 중 실패는 계산 키가 있는 `CALCULATION_ERROR` 실행으로 반환한다. 단조 증가 시계로 계산한 `durationMs`도 실행에 기록한다. 기본 시나리오 2개의 계산 키와 변형 시나리오 5개의 결과 해시는 고정값 테스트로 확인했고, 같은 입력의 브라우저 JSON 내보내기 문서와 서버 결과 문서가 같았다. `Server-Timing: calc;dur=` 머리글은 계산 API 경로가 생기는 5-6에서 연결하고, Task 5.15는 그때 완료 표시한다.
 - 품질 명령(5-3 로컬 작업, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `check:static`, `audit --prod`가 통과했다. 단위·통합 테스트 2,567개와 공개 E2E 186개가 통과했고, 전체 문장 커버리지는 96.25%, 분기 커버리지는 90.01%다. Clerk 설정이 없어 플랫폼 E2E는 대기한다.
+- RED 기록(5-4): 개정본 저장기, 프로젝트·시나리오 유스케이스와 PGlite 저장 흐름의 테스트 파일은 모듈 누락으로 실패했다. 활동 이력 테스트 3개는 개정본·계산 기록을 조회하지 않아 실패했고, HTTP 테스트 2개는 계산 묶음이 빈 목록이거나 UUID 커서를 거부해 실패했다. 사용자 행의 선행 잠금 테스트 1개도 기존 조직 잠금 순서로 실패했다.
+- GREEN과 REFACTOR 기록(5-4): `RevisionWriter`는 입력 구조·버전 변환, 전체 입력 정규화와 해시, 입력 크기와 사용량 한도, 개정본·최신 개정·실행·사용량의 원자적 저장을 처리한다. U22~U37은 조직 범위와 최신 권한, 보관 상태, 이름 충돌, 예상 개정 ID, 입력 변경 없음, 같은 조직 복제를 확인하며, 같은 기준 개정의 동시 저장 2개 중 1개만 성공하는 PGlite 테스트가 통과했다. 계산은 같은 트랜잭션의 기준정보 저장소를 사용하므로, 연결 수가 1개인 풀에서도 추가 연결을 기다리지 않는다. 사용자 행을 조직보다 먼저 `FOR NO KEY UPDATE`로 잠가 하루 저장 한도와 계정 삭제의 잠금 순서를 맞춘다.
+- 활동 이력 보완(5-4): U21과 B12는 감사 기록, 개정본, 완료·실패 실행을 조직 범위 안에서 병합한다. 파생 이력 동작 3개는 저장하는 감사 동작과 별도로 정의하며, 커서는 자료 출처·UUID·마이크로초를 보존한다. 계산 입력 준비 실패의 계산 키는 null이므로, `RunSummary` 명세도 이에 맞췄다. 프로젝트의 `currentBaseline`은 null, 시나리오의 `isBaselineScenario`는 false로 반환하며, 단계 6에서 승인 예산 저장소를 연결한다.
+- 품질 명령(5-4 로컬 작업, 2026-09-28): 공통 명령 9개와 `test:e2e:platform`, `check:static`이 통과했다. 단위·통합 테스트는 225개 파일의 2,630개, 공개 E2E는 186개, 실제 Clerk 세션 플랫폼 E2E는 10개다. 전체 문장 커버리지는 96.15%, 분기 커버리지는 89.73%이고, 도메인·애플리케이션 등 계층별 기준을 모두 충족했다. 공개 조회 화면 6개는 정적 경로이고, 마이그레이션 0004는 운영에 적용하지 않았다.

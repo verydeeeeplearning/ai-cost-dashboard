@@ -15,6 +15,20 @@ interface RunRow {
   completeness: StoredRun['completeness']
   result_document: unknown | null
   created_at: Date | string
+  manifest: unknown
+  engine_version: string
+  engine_artifact_hash: string
+  catalog_release_id: string
+  input_hash: string | null
+  result_schema_version: number | null
+  result_hash: string | null
+  result_summary: unknown | null
+  comparison_basis: unknown | null
+  result_size_bytes: number | null
+  failure_code: string | null
+  duration_ms: number
+  requested_by: string
+  request_id: string
 }
 
 function toRun(row: RunRow): StoredRun {
@@ -27,6 +41,20 @@ function toRun(row: RunRow): StoredRun {
     completeness: row.completeness,
     resultDocument: row.result_document,
     createdAt: new Date(row.created_at),
+    manifest: row.manifest,
+    engineVersion: row.engine_version,
+    engineArtifactHash: row.engine_artifact_hash,
+    catalogReleaseId: row.catalog_release_id,
+    inputHash: row.input_hash,
+    resultSchemaVersion: row.result_schema_version,
+    resultHash: row.result_hash,
+    resultSummary: row.result_summary,
+    comparisonBasis: row.comparison_basis,
+    resultSizeBytes: row.result_size_bytes,
+    failureCode: row.failure_code,
+    durationMs: row.duration_ms,
+    requestedBy: row.requested_by,
+    requestId: row.request_id,
   }
 }
 
@@ -58,8 +86,7 @@ export class DrizzleRunRepository implements RunRepository {
   ): Promise<StoredRun | null> {
     if (organizationIds.length === 0) return null
     const result = await this.database.execute(sql`
-      select id, organization_id, revision_id, calculation_key, status, completeness,
-             result_document, created_at from calculation_runs where id = ${id}
+      select * from calculation_runs where id = ${id}
         and organization_id in ${sql`(${sql.join(
           organizationIds.map((value) => sql`${value}`),
           sql`, `,
@@ -75,13 +102,19 @@ export class DrizzleRunRepository implements RunRepository {
     calculationKey: string,
   ): Promise<StoredRun | null> {
     const result = await this.database.execute(sql`
-      select id, organization_id, revision_id, calculation_key, status, completeness,
-             result_document, created_at from calculation_runs
+      select * from calculation_runs
        where organization_id = ${organizationId} and revision_id = ${revisionId}
          and calculation_key = ${calculationKey} and status = 'completed'
        order by created_at desc, id desc limit 1
     `)
     const row = result.rows[0] as RunRow | undefined
     return row === undefined ? null : toRun(row)
+  }
+
+  async listByRevision(organizationId: string, revisionId: string): Promise<readonly StoredRun[]> {
+    const result = await this.database.execute(
+      sql`select * from calculation_runs where organization_id = ${organizationId} and revision_id = ${revisionId} order by created_at desc, id desc`,
+    )
+    return (result.rows as unknown as RunRow[]).map(toRun)
   }
 }

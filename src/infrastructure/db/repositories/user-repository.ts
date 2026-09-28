@@ -23,12 +23,17 @@ function toUser(row: UserRow): StoredUser {
 }
 
 export class DrizzleUserRepository implements UserRepository {
-  constructor(private readonly database: PlatformDatabase) {}
+  constructor(
+    private readonly database: PlatformDatabase,
+    private readonly inTransaction = false,
+  ) {}
 
-  async findById(id: string): Promise<StoredUser | null> {
+  async findById(id: string, lockForUpdate = false): Promise<StoredUser | null> {
+    if (lockForUpdate && !this.inTransaction)
+      throw new Error('사용자 행 잠금은 트랜잭션 안에서만 사용할 수 있다.')
     const result = await this.database.execute(sql`
       select id, clerk_user_id, email, display_name, profile_synced_at, deleted_at
-        from users where id = ${id}
+        from users where id = ${id} ${lockForUpdate ? sql`for no key update` : sql``}
     `)
     const row = result.rows[0] as UserRow | undefined
     return row === undefined ? null : toUser(row)

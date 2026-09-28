@@ -1,5 +1,16 @@
 import type { AuditEvent } from '@/domain/platform/audit/audit-event'
 import type { AuditAction } from '@/domain/platform/audit/audit-action'
+import type { ActivityOrigin } from '@/application/platform/dtos/activity'
+
+export type ActivityGroup =
+  | 'organization'
+  | 'membership'
+  | 'project'
+  | 'scenario'
+  | 'calculation'
+  | 'budget'
+  | 'sharing'
+  | 'system'
 
 export type NewAuditEvent = Omit<AuditEvent, 'id'>
 
@@ -14,7 +25,14 @@ export interface AuditListQuery {
   readonly to?: Date
   readonly actions?: readonly AuditAction[]
   readonly actorUserId?: string
-  readonly cursor?: { readonly id: number; readonly occurredAt: Date }
+  readonly group?: ActivityGroup
+  readonly cursor?: {
+    readonly id: number
+    readonly occurredAt: Date
+    readonly origin?: ActivityOrigin
+    readonly resourceId?: string
+    readonly exactOccurredAt?: string
+  }
 }
 
 export interface AuditReader {

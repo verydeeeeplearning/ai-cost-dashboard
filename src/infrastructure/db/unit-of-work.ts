@@ -16,6 +16,9 @@ import { DrizzleScenarioRepository } from './repositories/scenario-repository'
 import { DrizzleUserRepository } from './repositories/user-repository'
 import { DrizzleWebhookEventStore } from './repositories/webhook-event-store'
 import type { PlatformDatabase } from './repositories/platform-database'
+import { DbReferenceDataRepository } from './repositories/db-reference-data-repository'
+import { DbCatalogMetadata } from './repositories/db-catalog-metadata'
+import { DrizzleActivityReader } from './repositories/activity-reader'
 
 /** 한 업무의 조직 변경, 감사 기록, 멱등 완료를 같은 DB 트랜잭션에 묶는다. */
 export class DrizzleUnitOfWork implements UnitOfWork<ProjectTransactionalPorts> {
@@ -26,7 +29,9 @@ export class DrizzleUnitOfWork implements UnitOfWork<ProjectTransactionalPorts> 
       const db = transaction as unknown as PlatformDatabase
       return work({
         webhookEvents: new DrizzleWebhookEventStore(db),
-        users: new DrizzleUserRepository(db),
+        users: new DrizzleUserRepository(db, true),
+        referenceData: new DbReferenceDataRepository(db),
+        catalogMetadata: new DbCatalogMetadata(db),
         organizations: new DrizzleOrganizationRepository(db, true),
         memberships: new DrizzleMembershipRepository(db),
         invitations: new DrizzleInvitationRepository(db),
@@ -37,6 +42,7 @@ export class DrizzleUnitOfWork implements UnitOfWork<ProjectTransactionalPorts> 
         revisions: new DrizzleRevisionRepository(db),
         runs: new DrizzleRunRepository(db),
         audit: new DrizzleAuditLog(db),
+        activities: new DrizzleActivityReader(db),
         idempotency: new DrizzleIdempotencyStore(db),
       })
     })
