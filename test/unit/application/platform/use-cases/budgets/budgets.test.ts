@@ -11,9 +11,11 @@ import {
   createProjectFakes,
   PROJECT_OTHER_ORG,
 } from '../../../../../support/platform-project-fakes'
+import { releaseWithRentalSoftwareFee } from '../../../../../support/application'
+import type { ScopedRelease } from '@/application/reference-data/reference-release'
 
-async function setup() {
-  const f = createProjectFakes(),
+async function setup(release?: ScopedRelease) {
+  const f = createProjectFakes(['admin'], release),
     scenario = f.seedScenario()
   const saved = await f.unitOfWork.run(async (tx) =>
     f.writer.write(f.context, scenario, await f.writer.prepare({ input: f.input() }, tx), tx),
@@ -242,5 +244,72 @@ describe('승인 예산 유스케이스 U43~U47', () => {
         experiments: {},
       }),
     ).rejects.toMatchObject({ code: 'SCENARIO_NAME_TAKEN' })
+  })
+  it('최신 개정에 실행이 없으면, 다른 개정의 실행으로 대신 비교하지 않는다', async () => {
+    const f = await setup(),
+      first = await f.approve.execute(f.context, f.scenario.projectId, f.request)
+    f.state.scenarios[0] = { ...f.state.scenarios[0]!, latestRevisionId: null }
+    await expect(
+      new CompareForecast(f.unitOfWork).execute(f.context, first.baseline.id),
+    ).rejects.toMatchObject({ code: 'NOT_FOUND' })
+  })
+  it('비용 범위 변경은 업무·대안 이름과 바뀐 비용 항목을 반환한다', async () => {
+    const f = await setup(releaseWithRentalSoftwareFee()),
+      first = await f.approve.execute(f.context, f.scenario.projectId, f.request)
+    const saved = await new SaveRevision(f).execute(f.context, f.scenario.id, {
+      expectedRevisionId: f.saved.revision.id,
+      input: { ...f.input(), selection: { ...f.input().selection, chat: 'gpu-rental' } },
+    })
+    const comparison = await new CompareForecast(f.unitOfWork).execute(
+      f.context,
+      first.baseline.id,
+      saved.run.id,
+    )
+    expect(comparison).toMatchObject({
+      comparable: true,
+      notes: [
+        {
+          code: 'COST_SCOPE_CHANGED',
+          details: {
+            changes: expect.arrayContaining([
+              expect.objectContaining({
+                workloadId: 'chat',
+                workloadName: '업무 chat',
+                baselineOptionName: 'API api-basic',
+                forecastOptionName: 'GPU 임대',
+                components: expect.arrayContaining(['software']),
+              }),
+            ]),
+          },
+        },
+      ],
+    })
+  })
+  it('최신 전망 실행이 실패하면, 이전 실행을 대신 사용하지 않고 비교 차단 사유를 반환한다', async () => {
+    const f = await setup(),
+      first = await f.approve.execute(f.context, f.scenario.projectId, f.request)
+    const saved = await new SaveRevision(f).execute(f.context, f.scenario.id, {
+      expectedRevisionId: f.saved.revision.id,
+      input: {
+        ...f.input(),
+        periods: f.input().periods.map((p) => ({ ...p, employees: '10000' })),
+      },
+    })
+    const index = f.state.runs.findIndex((run) => run.id === saved.run.id)
+    f.state.runs[index] = {
+      ...f.state.runs[index]!,
+      status: 'failed',
+      completeness: null,
+      resultSummary: null,
+      resultDocument: null,
+      comparisonBasis: null,
+    }
+    expect(
+      await new CompareForecast(f.unitOfWork).execute(f.context, first.baseline.id),
+    ).toMatchObject({
+      comparable: false,
+      forecast: { id: saved.run.id, status: 'failed' },
+      issues: [{ code: 'INCOMPLETE_RESULT' }],
+    })
   })
 })

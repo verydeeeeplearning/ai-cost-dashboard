@@ -13,6 +13,65 @@ describe('승인 예산 API F1~F5', () => {
     f = await createProjectHttpFixture()
   })
   afterEach(async () => f.database.close())
+  it('원화 표시 승인 금액을 고정하고, 표시 통화가 달라도 계산 통화로 비교한다', async () => {
+    const project = await f.project(),
+      routes = createBudgetApiRoutes(f.deps)
+    const saved = await f.call(
+      'D8',
+      `/api/projects/${project.id}/scenarios`,
+      { projectId: project.id },
+      'POST',
+      {
+        name: '원화 승인안',
+        input: { ...HTTP_INPUT, displayCurrency: 'KRW', exchangeRate: '1400' },
+      },
+    )
+    expect(saved.status).toBe(201)
+    const runId = (saved.body as { run: { id: string } }).run.id
+    const approved = (
+      await callRoute(
+        routes.F2,
+        f.request(`/api/projects/${project.id}/budget-baselines`, 'POST', {
+          runId,
+          reason: '환산 금액 승인',
+          expectedCurrentBaselineId: null,
+        }),
+        { projectId: project.id },
+      )
+    ).body as ApproveBaselineDto
+    expect(approved.baseline.snapshot).toMatchObject({
+      calculationCurrency: 'USD',
+      display: { currency: 'KRW', exchangeRate: '1400', userInput: true },
+    })
+    const forecast = await f.call(
+      'D8',
+      `/api/projects/${project.id}/scenarios`,
+      { projectId: project.id },
+      'POST',
+      {
+        name: '비용 범위 변경안',
+        input: PARITY_SCENARIOS.find(([name]) => name === 'GPU 공유 비용 배분')![1],
+      },
+    )
+    expect(forecast.status).toBe(201)
+    const comparison = await callRoute(
+      routes.F4,
+      f.request(
+        `/api/budget-baselines/${approved.baseline.id}/comparison?runId=${(forecast.body as { run: { id: string } }).run.id}`,
+      ),
+      { baselineId: approved.baseline.id },
+    )
+    expect(comparison).toMatchObject({
+      status: 200,
+      body: {
+        comparable: true,
+        currency: 'USD',
+      },
+    })
+    expect((comparison.body as { cumulative: { baseline: string } }).cumulative.baseline).toBe(
+      approved.baseline.snapshot.cumulative,
+    )
+  })
   it('승인 재전송은 승인 예산 1개만 만들고, 프로젝트 응답도 현재 승인을 포함한다', async () => {
     const project = await f.project(),
       saved = await f.scenario(project.id),

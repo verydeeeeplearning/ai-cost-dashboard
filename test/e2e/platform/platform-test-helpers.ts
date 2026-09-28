@@ -19,7 +19,15 @@ export async function firstOrganizationId(page: Page): Promise<string> {
   expect(response.status).toBe(200)
   const organizations = record(response.body).organizations
   if (!Array.isArray(organizations)) throw new Error('조직 목록을 찾을 수 없다.')
-  return stringField(organizations[0], 'id')
+  const personal = organizations.find((value: unknown) => {
+    const organization = record(value)
+    return (
+      organization.kind === 'personal' &&
+      Array.isArray(organization.roles) &&
+      organization.roles.includes('admin')
+    )
+  })
+  return stringField(personal ?? organizations[0], 'id')
 }
 
 export async function platformRequest(

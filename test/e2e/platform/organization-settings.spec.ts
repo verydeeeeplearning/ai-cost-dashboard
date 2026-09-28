@@ -37,9 +37,12 @@ test('키보드로 구성원의 역할을 바꾸면, 감사 기록에 역할 변
   await signOut(page)
   await signIn(page, process.env.PLATFORM_TEST_APPROVER_EMAIL!)
   await page.goto('/settings/organization')
-  const memberRow = page.getByRole('table', { name: '구성원' }).getByRole('row').filter({
-    hasText: process.env.PLATFORM_TEST_EDITOR_EMAIL!,
-  })
+  const memberRow = page
+    .getByRole('table', { name: '구성원' })
+    .getByRole('row')
+    .filter({
+      has: page.getByRole('cell', { name: process.env.PLATFORM_TEST_EDITOR_EMAIL!, exact: true }),
+    })
   const edit = memberRow.getByRole('button', { name: '역할 변경' })
   await edit.focus()
   await page.keyboard.press('Enter')

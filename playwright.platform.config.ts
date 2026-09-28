@@ -27,6 +27,8 @@ export default defineConfig({
   testDir: 'test/e2e/platform',
   outputDir: 'test-results-platform',
   fullyParallel: true,
+  // 로컬 PGlite의 연결 2개와 서버 풀 1개에 맞춰, 외부 로그인 흐름의 동시 실행 수를 제한한다.
+  workers: 2,
   forbidOnly: true,
   retries: 0,
   reporter: 'list',

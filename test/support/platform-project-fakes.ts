@@ -19,6 +19,7 @@ import { RevisionWriter } from '@/application/platform/revision-writer'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-input-parser'
 import { FakeReferenceDataRepository, syntheticScenario } from './application'
+import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import { createIdentityFakes } from './platform-identity-fakes'
 import type {
   BudgetBaselineRepository,
@@ -66,7 +67,10 @@ function page<T extends { readonly id: string; readonly updatedAt: Date }>(
 }
 
 /** 신원 저장소와 프로젝트 저장소의 초안을 함께 확정하는 단위 테스트 도구다. */
-export function createProjectFakes(roles: readonly OrganizationRole[] = ['admin']) {
+export function createProjectFakes(
+  roles: readonly OrganizationRole[] = ['admin'],
+  release?: ScopedRelease,
+) {
   const identity = createIdentityFakes()
   identity.state.users.push({
     id: PROJECT_USER,
@@ -106,7 +110,7 @@ export function createProjectFakes(roles: readonly OrganizationRole[] = ['admin'
   const switches = { failRunInsert: false, failLatestUpdate: false, failBaselineInsert: false }
   let sequence = 1000
   const ids = { next: () => `00000000-0000-4000-8000-${String(sequence++).padStart(12, '0')}` }
-  const referenceData = new FakeReferenceDataRepository()
+  const referenceData = new FakeReferenceDataRepository(...(release ? [release] : []))
   const hasher = new Sha256Hasher()
   const unitOfWork: UnitOfWork<ProjectTransactionalPorts> = {
     run: async (work) =>
