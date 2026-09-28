@@ -7,6 +7,10 @@ import type {
 } from '@/domain/platform/budgets/forecast-comparison'
 import type { ScenarioInputChange } from '@/domain/platform/projects/scenario-input-diff'
 import type { ProjectUserRef, RunSummaryDto, SaveResultDto } from './projects'
+export type {
+  ComparisonIssue,
+  ForecastChangeKind,
+} from '@/domain/platform/budgets/forecast-comparison'
 
 export interface BaselineDto {
   readonly id: string

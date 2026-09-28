@@ -15,7 +15,7 @@ import { withProjectTransaction } from '../projects/project-context'
 import { requireRun } from '../calculations/calculation-context'
 import { runSummary } from '../projects/project-mappers'
 import { requireBaseline } from './budget-context'
-import { baselineDto, forecastOfRun } from './budget-mappers'
+import { baselineDto, forecastOfRun, namedComparisonNotes } from './budget-mappers'
 
 export class CompareForecast {
   constructor(private readonly unitOfWork: UnitOfWork<ProjectTransactionalPorts>) {}
@@ -63,7 +63,7 @@ export class CompareForecast {
         },
         kind: result.kind,
         issues: result.issues,
-        notes: result.notes,
+        notes: namedComparisonNotes(result.notes, baselineRun, forecast.run),
         changedFields:
           result.kind === 'assumption_change' || result.kind === 'mixed_change'
             ? diffScenarioInputs(

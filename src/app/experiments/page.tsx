@@ -14,7 +14,11 @@ export default function Page() {
         title={COPY.experimentsPage.title}
         description={COPY.experimentsPage.description}
       />
-      <ExperimentsPage />
+      <ExperimentsPage
+        authEnabled={Boolean(
+          process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY,
+        )}
+      />
     </>
   )
 }

@@ -5,7 +5,7 @@ import type { StoredRun } from '@/application/platform/ports/project-repositorie
 import type { ProjectTransactionalPorts } from '@/application/platform/ports/unit-of-work'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { createBaselineSnapshot } from '@/domain/platform/budgets/baseline-snapshot'
-import type { ForecastInput } from '@/domain/platform/budgets/forecast-comparison'
+import type { ForecastInput, ComparisonIssue } from '@/domain/platform/budgets/forecast-comparison'
 import type { ComparisonBasis } from '@/domain/platform/calculations/calculation-run'
 import type { ResultSummary } from '@/application/platform/calculation/result-summary'
 import { projectUserRef } from '../projects/project-mappers'
@@ -99,4 +99,37 @@ export function forecastOfRun(run: StoredRun): ForecastInput {
       })) ?? [],
     cumulative: summary ? calculationAmount(summary.cumulative, currency) : null,
   }
+}
+
+/** 비교 안내의 업무·대안 이름은 승인·전망 실행에 저장한 문서에서 조회한다. */
+export function namedComparisonNotes(
+  notes: readonly ComparisonIssue[],
+  baselineRun: StoredRun,
+  forecastRun: StoredRun,
+): readonly ComparisonIssue[] {
+  const before = baselineRun.resultDocument as ResultDocumentDto | null
+  const after = forecastRun.resultDocument as ResultDocumentDto | null
+  return notes.map((note) => ({
+    ...note,
+    details: {
+      ...note.details,
+      changes: Array.isArray(note.details.changes)
+        ? note.details.changes.map((value: unknown) => {
+            const change = value as { workloadId: string; components: string[] }
+            const baseline = before?.workloads.find(
+              (workload) => workload.workloadId === change.workloadId,
+            )
+            const forecast = after?.workloads.find(
+              (workload) => workload.workloadId === change.workloadId,
+            )
+            return {
+              ...Object(value),
+              workloadName: forecast?.name ?? baseline?.name ?? '업무',
+              baselineOptionName: baseline?.optionName ?? '이전 대안',
+              forecastOptionName: forecast?.optionName ?? '새 대안',
+            }
+          })
+        : [],
+    },
+  }))
 }

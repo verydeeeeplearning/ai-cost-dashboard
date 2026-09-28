@@ -13,6 +13,7 @@ import { formatLocalDateTime } from '@/presentation/view-models/format'
 import { storedCostText } from '@/presentation/view-models/stored-report-view'
 import { platformScreenError } from '@/presentation/platform/platform-error'
 import { userDisplayName } from '@/presentation/view-models/user-label'
+import { changedInputLabel } from '@/presentation/view-models/project-input-label'
 import { PlatformTable } from './platform-table'
 import { PlatformTabs } from './platform-tabs'
 import { ForkDialog, type ForkFields } from './fork-dialog'
@@ -416,26 +417,4 @@ export const FAILURE_TEXT: Readonly<Record<string, string>> = {
 }
 function valueText(value: unknown): string {
   return value === null ? '없음' : typeof value === 'string' ? value : JSON.stringify(value)
-}
-function changedInputLabel(path: string): string {
-  const labels: Readonly<Record<string, string>> = {
-    periods: '기간',
-    employees: '직원 수',
-    months: '개월 수',
-    releaseId: '기준정보 릴리스',
-    selection: '선택 대안',
-    baselineSelection: '기준안 대안',
-    demand: '업무 수요',
-    penetrationRate: '참여율',
-    quoteMode: '견적 방식',
-    displayCurrency: '표시 통화',
-    exchangeRate: '환율',
-    experiments: '실험',
-    budget: '예산',
-    constraints: '조건',
-  }
-  return path
-    .split('.')
-    .map((part) => labels[part] ?? (/^\d+$/.test(part) ? String(Number(part) + 1) : part))
-    .join(' · ')
 }

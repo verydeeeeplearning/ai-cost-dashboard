@@ -88,7 +88,10 @@ export function ProjectDetail(props: ProjectDetailProps) {
         <section className={styles.panel}>
           <h2>승인 예산</h2>
           {props.project.currentBaseline === null ? (
-            <p>승인 예산이 없다.</p>
+            <>
+              <p>승인 예산이 없다.</p>
+              <Link href={`/projects/${props.project.id}/budget`}>승인 예산과 이력 보기</Link>
+            </>
           ) : (
             <Link href={`/projects/${props.project.id}/budget`}>
               {formatMoneyFull({

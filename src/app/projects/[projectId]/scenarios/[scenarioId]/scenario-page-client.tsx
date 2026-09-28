@@ -10,6 +10,7 @@ import type {
 } from '@/application/platform/dtos/projects'
 import type { CalculationRunDto } from '@/application/platform/dtos/calculations'
 import { ScenarioPage } from '@/presentation/components/platform/scenario-page'
+import { BaselineReasonDialog } from '@/presentation/components/platform/baseline-reason-dialog'
 import { platformScreenError } from '@/presentation/platform/platform-error'
 import { listAllPages } from '@/app/platform-pages'
 import {
@@ -42,6 +43,7 @@ export function ScenarioPageClient({
   const [data, setData] = useState<ScenarioData | null>(null),
     [error, setError] = useState<string | null>(null),
     [refresh, setRefresh] = useState(0)
+  const [approvalRunId, setApprovalRunId] = useState<string | null>(null)
   const path = `/projects/${projectId}/scenarios/${scenarioId}`
   const reload = () => {
     setRefresh((value) => value + 1)
@@ -107,6 +109,7 @@ export function ScenarioPageClient({
           targetProjects={data.targets}
           canWrite={organization?.permissions.includes('scenario.write') ?? false}
           canApprove={organization?.permissions.includes('budget.approve') ?? false}
+          onApprove={setApprovalRunId}
           onSelectRevision={(id) => router.replace(`${path}?revision=${id}`, { scroll: false })}
           onRename={async (name) => {
             await context.api.request(`/api/scenarios/${scenarioId}`, {
@@ -144,6 +147,37 @@ export function ScenarioPageClient({
             reload()
           }}
         />
+      ) : null}
+      {approvalRunId && data ? (
+        <BaselineReasonDialog
+          mode="approve"
+          onClose={() => setApprovalRunId(null)}
+          onConflict={reload}
+          onSubmit={async (reason, idempotencyKey) => {
+            await context.api.request(`/api/projects/${projectId}/budget-baselines`, {
+              method: 'POST',
+              idempotencyKey,
+              body: {
+                runId: approvalRunId,
+                reason,
+                expectedCurrentBaselineId: data.project.currentBaseline?.id ?? null,
+              },
+            })
+            router.push(`/projects/${projectId}/budget`)
+          }}
+        >
+          <p>
+            {data.scenario.name} · 개정 {data.revision.number}
+          </p>
+          {data.project.currentBaseline ? (
+            <p>
+              현재 승인 금액: {data.project.currentBaseline.cumulative}{' '}
+              {data.project.currentBaseline.currency}
+            </p>
+          ) : (
+            <p>현재 승인 예산이 없다.</p>
+          )}
+        </BaselineReasonDialog>
       ) : null}
     </PlatformPageGate>
   )
