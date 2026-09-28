@@ -2,7 +2,7 @@ import type { NodePgDatabase } from 'drizzle-orm/node-postgres'
 import type { PgliteDatabase } from 'drizzle-orm/pglite'
 import type { ModelCatalogRepository } from '@/application/ports/model-catalog-repository'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
-import type { CatalogMetadataReader } from '@/application/platform/ports/catalog-metadata'
+import type { CurrentCatalogMetadataReader } from '@/application/platform/ports/catalog-metadata'
 import type { SqlExecutor } from '@/infrastructure/db/database-health'
 import { DbCatalogMetadata } from './db-catalog-metadata'
 import { DbModelCatalogRepository } from './db-model-catalog-repository'
@@ -17,7 +17,7 @@ type CatalogDatabase = NodePgDatabase | PgliteDatabase
 export interface CatalogRepositories {
   readonly referenceData: ReferenceDataRepository
   readonly modelCatalogs: ModelCatalogRepository
-  readonly metadata: CatalogMetadataReader
+  readonly metadata: CurrentCatalogMetadataReader
   readonly publications: CatalogPublicationReader
   readonly readPublishedCatalog: ReadPublishedCatalog
 }

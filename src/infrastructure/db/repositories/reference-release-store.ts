@@ -14,6 +14,7 @@ type ReferenceDatabase = NodePgDatabase | PgliteDatabase
 
 interface StoredRow {
   readonly release_id: string
+  readonly scope: 'public' | 'organization'
   readonly release_hash: string
   readonly catalog_hash: string | null
   readonly is_default: boolean
@@ -28,7 +29,7 @@ export class DrizzleReferenceReleaseStore implements ReferenceReleaseStore {
       const store: ReferenceReleaseTransaction = {
         async find(releaseId): Promise<StoredReferenceRelease | null> {
           const result = await tx.execute(sql`
-            select r.id as release_id, r.content_hash as release_hash,
+            select r.id as release_id, r.scope, r.content_hash as release_hash,
                    m.content_hash as catalog_hash, r.is_default
               from reference_releases r
               left join model_catalogs m on m.release_id = r.id
@@ -39,6 +40,7 @@ export class DrizzleReferenceReleaseStore implements ReferenceReleaseStore {
             ? null
             : {
                 releaseId: row.release_id,
+                scope: row.scope,
                 releaseHash: row.release_hash,
                 catalogHash: row.catalog_hash,
                 isDefault: row.is_default,
@@ -67,20 +69,14 @@ export class DrizzleReferenceReleaseStore implements ReferenceReleaseStore {
           `)
           return true
         },
-        async setDefault(releaseId): Promise<void> {
+        async ensureInitialDefault(releaseId): Promise<boolean> {
           const result = await tx.execute(sql`
             insert into catalog_release_heads (scope_key,current_release_id,generation)
             select 'public',id,1 from reference_releases where id=${releaseId} and scope='public'
-            on conflict (scope_key) do update
-              set current_release_id=excluded.current_release_id,
-                  generation=catalog_release_heads.generation +
-                    case when catalog_release_heads.current_release_id <> excluded.current_release_id then 1 else 0 end,
-                  updated_at=now()
+            on conflict (scope_key) do nothing
             returning current_release_id
           `)
-          if (result.rows.length !== 1) {
-            throw new Error('기본 릴리스로 지정할 행이 없다.')
-          }
+          return result.rows.length === 1
         },
       }
       return work(store)

@@ -135,6 +135,43 @@ describe('마이그레이션과 기준정보 적재 절차', () => {
     expect(after.rows).toEqual(before.rows)
   })
 
+  it('새 현재 버전과 출처 설정이 있어도 재배포는 포인터·개정·설정을 초기화하지 않는다', async () => {
+    const { client, db } = await emptyDatabase()
+    await runDatabaseSetup(db, () => migratePglite(db))
+    const loader = new LoadReferenceRelease({
+      store: new DrizzleReferenceReleaseStore(db),
+      parser: new BundledReferenceReleaseParser(),
+      hasher: new Sha256Hasher(),
+    })
+    valueOrThrow(
+      await loader.execute({
+        releaseDocument: { ...workbookRelease, releaseId: 'published-new' },
+        catalogDocument: { ...workbookCatalog, releaseId: 'published-new' },
+        isDefault: false,
+      }),
+    )
+    await client.query(
+      "update catalog_release_heads set current_release_id='published-new',generation=generation+1 where scope_key='public'",
+    )
+    await client.query(`insert into catalog_sources
+      (id,scope_key,kind,connector_type,parser_version,enabled,freshness_hours,target_filter,warning_policy)
+      values ('00000000-0000-4000-8000-000000000911','public','price','openrouter','v2',true,72,
+        '{"models":["kept"]}','{"stale":"warning"}')`)
+    const head = (await client.query('select * from catalog_release_heads')).rows
+    const sources = (await client.query('select * from catalog_sources')).rows
+    const revisions = (await client.query('select * from reference_revisions order by id')).rows
+    const result = await runDatabaseSetup(db, () => migratePglite(db))
+    expect(result.status).toBe('unchanged')
+    expect((await client.query('select * from catalog_release_heads')).rows).toEqual(head)
+    expect((await client.query('select * from catalog_sources')).rows).toEqual(sources)
+    expect((await client.query('select * from reference_revisions order by id')).rows).toEqual(
+      revisions,
+    )
+    expect((await client.query('select id from reference_releases where is_default')).rows).toEqual(
+      [{ id: 'published-new' }],
+    )
+  })
+
   it('기존 데이터가 있는 PGlite DB에 나머지 마이그레이션을 적용해도, 기존 행을 유지한다', async () => {
     const { client, db } = await emptyDatabase()
     const drizzleFolder = join(process.cwd(), 'drizzle')
@@ -186,6 +223,7 @@ describe('마이그레이션과 기준정보 적재 절차', () => {
       '새로 적용한 마이그레이션: 0000_foundation, 0001_reference_data',
     )
     expect(result.stdout).toContain('기준정보 적재: added')
+    expect(result.stdout).toContain('초기 공개 포인터를 추가했다.')
     const rows = await client.query<{ count: number }>(
       'select count(*)::int as count from reference_releases',
     )

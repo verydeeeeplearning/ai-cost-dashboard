@@ -80,6 +80,11 @@ async function main(): Promise<void> {
       },
     )
     console.log(`[db:deploy] 기준정보 적재: ${seed.status}`)
+    console.log(
+      seed.initialPointerCreated
+        ? '[db:deploy] 초기 공개 포인터를 추가했다.'
+        : '[db:deploy] 기존 공개 포인터를 유지했다.',
+    )
     if (seed.auditAction !== null) {
       console.log(`[db:deploy] 감사 동작: ${seed.auditAction}`)
     }

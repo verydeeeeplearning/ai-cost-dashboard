@@ -16,3 +16,8 @@ export interface CatalogMetadata {
 export interface CatalogMetadataReader {
   get(releaseId: string): Promise<CatalogMetadata>
 }
+
+/** 현재 조회만 포인터와 generation을 한 번에 읽는다. 과거 계산은 고정 ID를 사용한다. */
+export interface CurrentCatalogMetadataReader extends CatalogMetadataReader {
+  getCurrent(): Promise<CatalogMetadata & { readonly generation: number }>
+}

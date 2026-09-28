@@ -65,6 +65,7 @@ class FakeStore implements ReferenceReleaseStore, ReferenceReleaseTransaction {
     }
     this.rows.set(release.releaseId, {
       releaseId: release.releaseId,
+      scope: 'public',
       releaseHash: release.contentHash,
       catalogHash: catalog.contentHash,
       isDefault: false,
@@ -73,11 +74,13 @@ class FakeStore implements ReferenceReleaseStore, ReferenceReleaseTransaction {
     return true
   }
 
-  async setDefault(releaseId: string): Promise<void> {
+  async ensureInitialDefault(releaseId: string): Promise<boolean> {
+    if ([...this.rows.values()].some((row) => row.isDefault)) return false
     this.rows = new Map(
       [...this.rows].map(([id, row]) => [id, { ...row, isDefault: id === releaseId }]),
     )
     this.defaultChanges += 1
+    return true
   }
 
   snapshot(): readonly StoredReferenceRelease[] {
@@ -165,7 +168,7 @@ describe('LoadReferenceRelease', () => {
     expect(store.snapshot()).toEqual([])
   })
 
-  it('기본 릴리스 표시를 지정한 릴리스 1개로 옮긴다', async () => {
+  it('새 번들을 추가해도 기존 현재 포인터를 옮기지 않는다', async () => {
     const { store, useCase } = setup()
     await useCase.execute(input('release-1'))
 
@@ -173,12 +176,12 @@ describe('LoadReferenceRelease', () => {
 
     expect(result).toMatchObject({ ok: true, value: { status: 'added' } })
     expect(store.snapshot()).toMatchObject([
-      { releaseId: 'release-1', isDefault: false },
-      { releaseId: 'release-2', isDefault: true },
+      { releaseId: 'release-1', isDefault: true },
+      { releaseId: 'release-2', isDefault: false },
     ])
   })
 
-  it('기존 릴리스를 새 기본 릴리스로 지정할 때 원문을 다시 쓰지 않는다', async () => {
+  it('이미 저장한 번들을 다시 적재해도 기존 현재 포인터와 원문을 바꾸지 않는다', async () => {
     const { store, useCase } = setup()
     await useCase.execute(input('release-1'))
     await useCase.execute({ ...input('release-2'), isDefault: false })
@@ -187,9 +190,20 @@ describe('LoadReferenceRelease', () => {
 
     expect(result).toMatchObject({ ok: true, value: { status: 'unchanged' } })
     expect(store.snapshot()).toMatchObject([
-      { releaseId: 'release-1', isDefault: false },
-      { releaseId: 'release-2', isDefault: true },
+      { releaseId: 'release-1', isDefault: true },
+      { releaseId: 'release-2', isDefault: false },
     ])
     expect(store.inserts).toBe(2)
+  })
+  it('현재 포인터가 없을 때 기존 같은 해시의 번들로 초기 포인터만 추가한다', async () => {
+    const { store, useCase } = setup()
+    await useCase.execute({ ...input(), isDefault: false })
+    const result = await useCase.execute(input())
+    expect(result).toMatchObject({
+      ok: true,
+      value: { status: 'unchanged', initialPointerCreated: true },
+    })
+    expect(store.snapshot()).toMatchObject([{ isDefault: true }])
+    expect(store.inserts).toBe(1)
   })
 })

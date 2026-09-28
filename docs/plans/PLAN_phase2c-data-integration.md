@@ -1485,15 +1485,15 @@ pnpm audit --prod
 
 **RED**
 
-- [ ] Test 1.18: 기존 `test/integration/db/deploy-run.test.ts`. 새 버전이 현재인 DB를 재배포하면 번들로 돌아가는 현재 동작을 실패로 확인한다. 빈 DB·반복 bootstrap·다른 해시도 시험한다.
+- [x] Test 1.18: 기존 `test/integration/db/deploy-run.test.ts`. 새 버전이 현재인 DB를 재배포하면 번들로 돌아가는 현재 동작을 실패로 확인한다. 빈 DB·반복 bootstrap·다른 해시도 시험한다.
 
 **GREEN**
 
-- [ ] Task 1.19: deploy-run·LoadReferenceRelease·UC47이 초기 포인터만 생성하도록 변경하고, 새 포인터와 enabled·등록 범위를 재배포로 초기화하지 않는다.
+- [x] Task 1.19: deploy-run·LoadReferenceRelease·UC47이 초기 포인터만 생성하도록 변경하고, 새 포인터와 enabled·등록 범위를 재배포로 초기화하지 않는다.
 
 **REFACTOR**
 
-- [ ] Task 1.20: 배포 적재와 사람의 발행 책임을 구분하고, 초기 추가·unchanged·포인터 변경의 감사와 운영 기록을 정리한다.
+- [x] Task 1.20: 배포 적재와 사람의 발행 책임을 구분하고, 초기 추가·unchanged·포인터 변경의 감사와 운영 기록을 정리한다.
 
 #### 1-7 역할 화면과 기준정보 회귀
 
@@ -2346,7 +2346,7 @@ D3이 AWS·Azure 우선이면, 7-6·7-7의 공급업체·endpoint·자격·과�
 
 | 단계 | 상태        | 구현 진행률 | 시작일     | 완료일 | 태그 |
 | :--: | ----------- | :---------: | ---------- | ------ | ---- |
-|  1   | In Progress |     61%     | 2026-09-29 |        |      |
+|  1   | In Progress |     71%     | 2026-09-29 |        |      |
 |  2   | Pending     |     0%      |            |        |      |
 |  3   | Pending     |     0%      |            |        |      |
 |  4   | Pending     |     0%      |            |        |      |
@@ -2354,7 +2354,7 @@ D3이 AWS·Azure 우선이면, 7-6·7-7의 공급업체·endpoint·자격·과�
 |  6   | Pending     |     0%      |            |        |      |
 |  7   | Pending     |     0%      |            |        |      |
 
-Overall: 9%(19/210). 계획 작성과 외부 공개 문서 조사는 구현 체크박스에 포함하지 않는다. 진행률은 단계 안의 완료 체크박스 비율이며, Success Criteria·Dependencies·공통 QG는 별도 추적한다. 사용자 승인·실제 계정·운영 배포·태그 항목은 확인 전까지 미완료다.
+Overall: 10%(22/210). 계획 작성과 외부 공개 문서 조사는 구현 체크박스에 포함하지 않는다. 진행률은 단계 안의 완료 체크박스 비율이며, Success Criteria·Dependencies·공통 QG는 별도 추적한다. 사용자 승인·실제 계정·운영 배포·태그 항목은 확인 전까지 미완료다.
 
 ## Notes & Learnings
 
@@ -2484,6 +2484,14 @@ Overall: 9%(19/210). 계획 작성과 외부 공개 문서 조사는 구현 체�
 - 좌석 계산도 계약 누락이면 정적 단가로 대체하지 않는다. 확인한 원 단위·최소 좌석 수·연 결제 조건·공개 대체 근거를 적용하며, 미지원 선납·미확인 연 결제는 미산정으로 남긴다. 사용자가 없는 실제 비용 0과 미산정을 구분한다. 기존 시나리오 모델의 좌석 대안에도 가격 선택을 전달했다.
 - REFACTOR: 공통 SQL 범위·자격 검사, 기존 커서·정규 JSON·불변 복사·가격 선택·계산 근거를 재사용했다. HTTP 원문 조회 P2·P15와 발행 저장 경로는 후속 단계에서 이 검증을 공유한다. 0007의 항목 범위 트리거와 public 상속 검사는 이미 적용되어 있다.
 - 검증: 전체 테스트 파일 282개·테스트 3,136개와 typecheck·lint·format:check·lint:arch·db:check가 통과했다. 독립 코드 검토의 현재 목록 캐시 기대값 1건을 수정한 뒤 APPROVE·CLEAR를 확인했다. 1-5의 로컬 체크박스를 완료하며, 다음 작업은 1-6의 재배포 시드다. 단계 전체 품질 기준과 운영 적용은 미완료다.
+
+### 단계 1-6: 재배포 시드와 현재 포인터 보존(2026-09-29)
+
+- RED: 새 번들·반복 적재의 기존 포인터 유지와 초기 추가 표시 등 5개가 실패했다. 실제 재배포 회귀에서는 published-new/generation 2가 2026-06-workbook/generation 3으로 변경되는 것을 확인했다. 또한 A2의 generation 누락, 형식 3을 bootstrap으로 적재할 때의 DB 예외, 같은 해시 조직 자료의 공개 번들 처리 3개를 추가로 실패 확인했다.
+- GREEN: setDefault를 ensureInitialDefault로 바꾸고, 공개 포인터 삽입에 ON CONFLICT DO NOTHING을 적용했다. 빈 DB와 기존 같은 해시 번들의 초기 포인터만 추가하며, 기존 현재 ID·generation·시각·개정과 출처 설정을 유지한다. 두 번들의 초기 적재가 겹쳐도 초기 추가는 1번이고 generation은 1이다. 같은 ID의 다른 해시나 조직 범위는 REFERENCE_DATA_CONFLICT로 중단한다.
+- BundledReferenceReleaseParser는 신규 형식 3을 REFERENCE_DATA_INVALID로 거부해 승인한 발행 경로를 요구한다. 기존 형식 2의 검증·두 원문 해시·트랜잭션 적재는 유지한다. added/unchanged와 initialPointerCreated를 구분하고, 배포 로그는 신규 원문 적재 감사 동작과 초기 포인터 추가 여부를 따로 기록한다. 이후 포인터 변경의 예상 상태·승인·감사는 발행·철회 경로에서 처리한다.
+- A2는 현재 ID와 generation을 같은 SQL 조회에서 읽고, 그 ID의 불변 원문을 고정해 반환한다. 현재 조회 포트만 별도로 확장하므로, 과거 계산의 고정 ID 조회에는 현재 포인터 조회를 추가하지 않는다. A3는 기존 불변 요약 DTO를 유지한다. 운영 절차에 재배포 전후 ID·generation·출처 설정 대조를 추가했다.
+- 검증: 실제 로컬 CLI·포인터·형식 경계·조직 범위·동시 초기 적재·HTTP 등 6개 파일·43개 테스트와 typecheck·lint·format:check·lint:arch·db:check가 통과했다. 독립 검토는 APPROVE·CLEAR다. 1-6의 로컬 체크박스를 완료하며, 다음 작업은 1-7의 역할 관리 화면과 단계 전체 품질 기준이다. 운영 적용은 미완료다.
 
 ## 공식 조사 자료
 

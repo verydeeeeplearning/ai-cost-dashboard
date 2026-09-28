@@ -4,8 +4,8 @@ import type { CatalogMetadata } from '@/application/platform/ports/catalog-metad
 export type { PriceRevision as PriceRevisionDto } from '@/domain/platform/catalog/price-revision'
 export type { ProviderModelMapping as ModelMappingDto } from '@/domain/platform/catalog/model-mapping'
 
-/** A2의 기본 기준정보 릴리스 요약이다. */
-export interface CurrentCatalogDto {
+/** 기준정보 원문과 DB 해시의 요약이다. */
+export interface CatalogSummaryDto {
   readonly releaseId: string
   readonly title: string
   readonly priceAsOf: string
@@ -14,8 +14,13 @@ export interface CurrentCatalogDto {
   readonly loadedAt: string
 }
 
+/** A2는 같은 포인터 조회에서 읽은 버전과 generation을 반환한다. */
+export interface CurrentCatalogDto extends CatalogSummaryDto {
+  readonly generation: number
+}
+
 /** A3의 기준정보 릴리스 공개 요약이다. */
-export interface CatalogReleaseDto extends CurrentCatalogDto {
+export interface CatalogReleaseDto extends CatalogSummaryDto {
   readonly scope: 'public'
   readonly currency: string
   readonly status: 'published'
@@ -29,11 +34,10 @@ export interface CatalogReleaseDto extends CurrentCatalogDto {
   readonly knownIssues: readonly { readonly id: string; readonly title: string }[]
 }
 
-/** DB 열과 2A 릴리스 값을 A2 응답으로 바꾼다. */
-export function currentCatalogDto(
+function catalogSummaryDto(
   release: ReferenceRelease,
   metadata: CatalogMetadata,
-): CurrentCatalogDto {
+): CatalogSummaryDto {
   return {
     releaseId: release.releaseId,
     title: release.title,
@@ -44,13 +48,21 @@ export function currentCatalogDto(
   }
 }
 
+/** DB 열과 2A 릴리스 값을 A2 응답으로 바꾼다. */
+export function currentCatalogDto(
+  release: ReferenceRelease,
+  metadata: CatalogMetadata & { readonly generation: number },
+): CurrentCatalogDto {
+  return { ...catalogSummaryDto(release, metadata), generation: metadata.generation }
+}
+
 /** 계산에 필요하지 않은 원문과 출처는 제외하고 A3의 공개 요약을 만든다. */
 export function catalogReleaseDto(
   release: ReferenceRelease,
   metadata: CatalogMetadata & { readonly scope: 'public' },
 ): CatalogReleaseDto {
   return {
-    ...currentCatalogDto(release, metadata),
+    ...catalogSummaryDto(release, metadata),
     scope: 'public',
     currency: release.currency,
     status: metadata.status,

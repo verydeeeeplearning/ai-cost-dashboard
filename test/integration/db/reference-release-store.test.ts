@@ -6,6 +6,8 @@ import { BundledReferenceReleaseParser } from '@/infrastructure/parsers/referenc
 import workbookCatalog from '@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json'
 import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
 import { createTestDatabase, type TestDatabase } from '../../support/db'
+import { seedPlatformIdentity, ORG_ID } from '../../support/platform-db'
+import { contentHash } from '@/application/platform/catalog/content-hash'
 
 describe('기준정보 릴리스 DB 적재', () => {
   let database: TestDatabase
@@ -111,7 +113,7 @@ describe('기준정보 릴리스 DB 적재', () => {
     expect(catalog.rows[0]?.content).toEqual(workbookCatalog)
   })
 
-  it('새 기본 릴리스를 적재하면, 기존 기본 표시를 해제한다', async () => {
+  it('새 번들을 적재해도 초기 공개 포인터와 기존 기본 표시를 유지한다', async () => {
     await loader.execute(bundle())
 
     const result = await loader.execute(bundle('2026-07-workbook'))
@@ -121,8 +123,8 @@ describe('기준정보 릴리스 DB 적재', () => {
       'select id, is_default from reference_releases order by id',
     )
     expect(rows.rows).toEqual([
-      { id: '2026-06-workbook', is_default: false },
-      { id: '2026-07-workbook', is_default: true },
+      { id: '2026-06-workbook', is_default: true },
+      { id: '2026-07-workbook', is_default: false },
     ])
   })
 
@@ -145,5 +147,69 @@ describe('기준정보 릴리스 DB 적재', () => {
       'select count(*)::int as count from reference_releases',
     )
     expect(rows.rows[0]?.count).toBe(0)
+  })
+
+  it('신규 발행 형식은 배포 bootstrap으로 적재하지 않고 승인 경로를 요구한다', async () => {
+    const result = await loader.execute({
+      ...bundle(),
+      releaseDocument: {
+        ...workbookRelease,
+        schemaVersion: 3,
+        publication: {
+          scope: { kind: 'public' },
+          basePublicReleaseId: null,
+          contractPolicy: null,
+          referenceRevisionIds: ['00000000-0000-4000-8000-000000000913'],
+        },
+      },
+    })
+    expect(result).toMatchObject({ ok: false, error: { code: 'REFERENCE_DATA_INVALID' } })
+    expect((await database.client.query('select id from reference_releases')).rows).toEqual([])
+  })
+
+  it('두 번들의 초기 적재가 겹쳐도 포인터의 generation은 1이고 초기 추가는 1번이다', async () => {
+    const results = await Promise.all([
+      loader.execute(bundle('seed-a')),
+      loader.execute(bundle('seed-b')),
+    ])
+    expect(results.map((result) => result.ok && result.value.initialPointerCreated).sort()).toEqual(
+      [false, true],
+    )
+    const heads = (
+      await database.client.query<{ generation: number }>(
+        'select generation from catalog_release_heads',
+      )
+    ).rows
+    expect(heads).toEqual([{ generation: 1 }])
+    expect(
+      (await database.client.query('select id from reference_releases where is_default')).rows,
+    ).toHaveLength(1)
+  })
+
+  it('같은 원문 해시라도 조직 자료를 공개 번들과 같은 자료로 처리하지 않는다', async () => {
+    await loader.execute(bundle())
+    await seedPlatformIdentity(database)
+    const value = bundle('scope-reserved')
+    const releaseHash = await contentHash(value.releaseDocument, new Sha256Hasher())
+    const catalogHash = await contentHash(value.catalogDocument, new Sha256Hasher())
+    await database.client.transaction(async (tx) => {
+      await tx.query(
+        `insert into reference_releases
+        (id,scope,organization_id,title,currency,price_as_of,verification,content,content_hash,loaded_by_source)
+        values ($1,'organization',$2,'조직 자료','USD','2026-06','unverified',$3::jsonb,$4,'bundle')`,
+        ['scope-reserved', ORG_ID, value.releaseDocument, releaseHash],
+      )
+      await tx.query(
+        'insert into model_catalogs (release_id,content,content_hash) values ($1,$2::jsonb,$3)',
+        ['scope-reserved', value.catalogDocument, catalogHash],
+      )
+    })
+    expect(await loader.execute(value)).toMatchObject({
+      ok: false,
+      error: { code: 'REFERENCE_DATA_CONFLICT' },
+    })
+    expect(
+      (await database.client.query('select current_release_id from catalog_release_heads')).rows,
+    ).toEqual([{ current_release_id: workbookRelease.releaseId }])
   })
 })

@@ -13,7 +13,7 @@ import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-wo
 
 type DeployDatabase = NodePgDatabase | PgliteDatabase
 
-/** 마이그레이션과 적용 기록 확인을 마친 뒤 번들 기준정보를 적재한다. */
+/** UC47: 번들의 같은 해시를 확인하고, 초기 포인터만 추가하며 발행·출처 설정은 유지한다. */
 export async function runDatabaseSetup(
   database: DeployDatabase,
   migrate: () => Promise<void>,

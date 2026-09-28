@@ -10,6 +10,7 @@ import type {
 export interface LoadReferenceReleaseInput {
   readonly releaseDocument: unknown
   readonly catalogDocument: unknown
+  /** true이면 누락한 초기 포인터를 추가하며, 기존 포인터는 옮기지 않는다. */
   readonly isDefault: boolean
 }
 
@@ -17,6 +18,7 @@ export interface LoadReferenceReleaseResult {
   readonly status: 'added' | 'unchanged'
   /** 추가한 경우에만 배포 절차가 기록하는 감사 동작이다. */
   readonly auditAction: 'reference_release.loaded' | null
+  readonly initialPointerCreated: boolean
 }
 
 export interface LoadReferenceReleaseDependencies {
@@ -66,12 +68,13 @@ export class LoadReferenceRelease {
             `같은 릴리스 ID에 다른 내용이 이미 있다: ${release.releaseId}`,
           )
         }
-        if (input.isDefault && (inserted || stored?.isDefault === false)) {
-          await store.setDefault(release.releaseId)
-        }
+        const initialPointerCreated = input.isDefault
+          ? await store.ensureInitialDefault(release.releaseId)
+          : false
         return {
           status: inserted ? 'added' : 'unchanged',
           auditAction: inserted ? 'reference_release.loaded' : null,
+          initialPointerCreated,
         } as const
       })
       return success(value)
@@ -89,5 +92,9 @@ function sameContent(
   releaseHash: string,
   catalogHash: string,
 ): boolean {
-  return stored?.releaseHash === releaseHash && stored.catalogHash === catalogHash
+  return (
+    stored?.scope === 'public' &&
+    stored.releaseHash === releaseHash &&
+    stored.catalogHash === catalogHash
+  )
 }

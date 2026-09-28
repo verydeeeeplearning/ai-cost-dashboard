@@ -59,6 +59,7 @@ describe('공개 기준정보 API(A2~A4)', () => {
     expect(response.headers.get('cache-control')).toBe('no-store')
     expect(response.body).toMatchObject({
       releaseId: RELEASE_ID,
+      generation: 1,
       title: workbookRelease.title,
       priceAsOf: workbookRelease.priceAsOf,
       verification: workbookRelease.verification,
@@ -93,6 +94,30 @@ describe('공개 기준정보 API(A2~A4)', () => {
     expect(missing.status).toBe(404)
     expect(missing.body).toMatchObject({ code: 'RELEASE_NOT_FOUND' })
     expect(missing.headers.get('cache-control')).toBe('no-store')
+  })
+
+  it('A2는 사람의 포인터 변경으로 선택한 버전과 같은 generation을 함께 반환한다', async () => {
+    const releaseId = 'published-new'
+    valueOrThrow(
+      await new LoadReferenceRelease({
+        store: new DrizzleReferenceReleaseStore(database.db),
+        parser: new BundledReferenceReleaseParser(),
+        hasher: new Sha256Hasher(),
+      }).execute({
+        releaseDocument: { ...workbookRelease, releaseId },
+        catalogDocument: { ...workbookCatalog, releaseId },
+        isDefault: false,
+      }),
+    )
+    await database.client.query(
+      "update catalog_release_heads set current_release_id=$1,generation=generation+1 where scope_key='public'",
+      [releaseId],
+    )
+    const result = await callRoute(
+      createCurrentCatalogRoute(container),
+      new Request('http://localhost:3000/api/catalog/current'),
+    )
+    expect(result.body).toMatchObject({ releaseId, generation: 2 })
   })
 
   it('A4는 2A 모델 목록 DTO와 같은 구조를 반환한다', async () => {
