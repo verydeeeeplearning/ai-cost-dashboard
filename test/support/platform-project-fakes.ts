@@ -20,6 +20,10 @@ import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-input-parser'
 import { FakeReferenceDataRepository, syntheticScenario } from './application'
 import type { ScopedRelease } from '@/application/reference-data/reference-release'
+import type {
+  PublicLinkRepository,
+  StoredPublicLink,
+} from '@/application/platform/ports/public-links'
 import { createIdentityFakes } from './platform-identity-fakes'
 import type {
   BudgetBaselineRepository,
@@ -37,6 +41,7 @@ interface ProjectFakeState {
   revisions: StoredRevision[]
   runs: RunInsert[]
   baselines: StoredBudgetBaseline[]
+  publicLinks: StoredPublicLink[]
 }
 
 function page<T extends { readonly id: string; readonly updatedAt: Date }>(
@@ -106,6 +111,7 @@ export function createProjectFakes(
     revisions: [],
     runs: [],
     baselines: [],
+    publicLinks: [],
   }
   const switches = { failRunInsert: false, failLatestUpdate: false, failBaselineInsert: false }
   let sequence = 1000
@@ -324,6 +330,49 @@ export function createProjectFakes(
               )
               .slice(0, limit),
         }
+        const publicLinks: PublicLinkRepository = {
+          insert: async (row) => {
+            draft.publicLinks.push(row)
+          },
+          revoke: async (row) => {
+            const index = draft.publicLinks.findIndex(
+              (link) =>
+                link.id === row.id &&
+                link.organizationId === row.organizationId &&
+                link.revokedAt === null,
+            )
+            if (index < 0) return false
+            draft.publicLinks[index] = row
+            return true
+          },
+          findInOrganizations: async (id, orgs) =>
+            draft.publicLinks.find((row) => row.id === id && orgs.includes(row.organizationId)) ??
+            null,
+          findActiveByHash: async (hash) =>
+            draft.publicLinks.find((row) => row.tokenHash === hash && row.revokedAt === null) ??
+            null,
+          countActive: async (org, revision) =>
+            draft.publicLinks.filter(
+              (row) =>
+                row.organizationId === org && row.revisionId === revision && row.revokedAt === null,
+            ).length,
+          listByRevision: async (org, revision) =>
+            draft.publicLinks.filter(
+              (row) => row.organizationId === org && row.revisionId === revision,
+            ),
+          listByOrganization: async (org, status, limit, cursor) =>
+            page(
+              draft.publicLinks
+                .filter(
+                  (row) =>
+                    row.organizationId === org &&
+                    (status === 'all' || (status === 'active') === (row.revokedAt === null)),
+                )
+                .map((row) => ({ ...row, updatedAt: row.createdAt })),
+              limit,
+              cursor,
+            ),
+        }
         const tx = {
           ...identityTx,
           projects,
@@ -331,6 +380,7 @@ export function createProjectFakes(
           revisions,
           runs,
           baselines,
+          publicLinks,
           referenceData,
           catalogMetadata: {
             get: async (releaseId: string) => ({

@@ -5,6 +5,7 @@ import type { ReferenceDataRepository } from '@/application/ports/reference-data
 import type { CatalogMetadataReader } from './catalog-metadata'
 import type { ActivityReader } from './activity-reader'
 import type { BudgetBaselineRepository } from './budget-baselines'
+import type { PublicLinkRepository } from './public-links'
 import type {
   ProjectRepository,
   RevisionRepository,
@@ -47,6 +48,7 @@ export interface ProjectTransactionalPorts extends IdentityTransactionalPorts {
   readonly revisions: RevisionRepository
   readonly runs: RunRepository
   readonly baselines: BudgetBaselineRepository
+  readonly publicLinks: PublicLinkRepository
 }
 
 export interface UnitOfWork<TPorts extends TransactionalPorts = TransactionalPorts> {

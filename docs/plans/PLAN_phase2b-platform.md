@@ -3438,23 +3438,23 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 ### Phase 7: 공개 링크, 가져오기, 보안과 운영
 
 **Goal**: 개정본 공개 링크의 발급, 조회, 폐기, 브라우저 저장 시나리오 가져오기, 공유 링크 시나리오의 프로젝트 저장을 구현한다. 또한 보안 머리글, 익명 요청 제한, 개인정보 처리 안내 보완, 백업과 복원 시험, 운영 문서를 완성하고, 2B 전체 성공 기준을 확인한다.
-**Status**: Pending
+**Status**: In Progress
 **예상 시간**: 16~22시간
 **선행 조건**: 단계 6 완료. 결정 D8(백업 방식)은 7-8 시작 전에 확정한다
 
 #### 7-1 도메인, 스키마(마이그레이션 0006), 어댑터
 
 **RED**
-- [ ] Test 7.1: `test/unit/domain/platform/sharing/public-link.test.ts`
+- [x] Test 7.1: `test/unit/domain/platform/sharing/public-link.test.ts`
   - '폐기는 한 번만 기록하고, 이미 폐기한 링크의 폐기는 같은 결과다'
   - '개정본당 활성 링크 한도를 확인한다'
-- [ ] Test 7.2: `test/unit/infrastructure/system/crypto-token-generator.test.ts`
+- [x] Test 7.2: `test/unit/infrastructure/system/crypto-token-generator.test.ts`
   - '토큰은 32바이트 난수의 base64url 43자이고, 1,000개가 서로 다르다'
-- [ ] Test 7.3: `test/integration/db/public-links-schema.test.ts`
+- [x] Test 7.3: `test/integration/db/public-links-schema.test.ts`
   - '토큰 해시는 고유하다', '폐기 열 외의 UPDATE와 DELETE, TRUNCATE는 실패한다', '다른 조직의 개정본은 참조할 수 없다'
 
 **GREEN**
-- [ ] Task 7.4: `src/domain/platform/sharing/public-link.ts`, `src/infrastructure/system/crypto-token-generator.ts`, `src/infrastructure/db/schema/sharing.ts`, `drizzle/0006_public_links.sql`, 저장소 어댑터
+- [x] Task 7.4: `src/domain/platform/sharing/public-link.ts`, `src/infrastructure/system/crypto-token-generator.ts`, `src/infrastructure/db/schema/sharing.ts`, `drizzle/0006_public_links.sql`, 저장소 어댑터
 
 #### 7-2 공개 링크 유스케이스와 API
 
@@ -3688,9 +3688,9 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 | 4 | In Progress | 70% | 2026-09-28 | | |
 | 5 | In Progress | 84% | 2026-09-28 | | 로컬 저장 흐름·변이 확인 완료, 내레이터 확인과 운영 확인 대기 |
 | 6 | In Progress | 83% | 2026-09-28 | | 로컬 구현·변이·품질 명령 완료, 운영 확인 대기 |
-| 7 | Pending | 0% | | | |
+| 7 | In Progress | 11% | 2026-09-28 | | 공개 링크 도메인·스키마·저장소 완료 |
 
-Overall: 74%(2026-09-28, 계획 체크박스 273개 중 203개 완료). 진행률은 완료한 체크박스의 비율이다. 운영 반영과 사용자 검증 항목은 미완료로 유지한다. GitHub CI는 적용 대상에서 제외한다.
+Overall: 76%(2026-09-28, 계획 체크박스 273개 중 207개 완료). 진행률은 완료한 체크박스의 비율이다. 운영 반영과 사용자 검증 항목은 미완료로 유지한다. GitHub CI는 적용 대상에서 제외한다.
 
 ## Notes & Learnings
 
@@ -3924,3 +3924,7 @@ Overall: 74%(2026-09-28, 계획 체크박스 273개 중 203개 완료). 진행�
 - 변이 확인(6-6): 미산정 승인 허용, 예상 이전 승인 확인 제거, 기준 0의 증감률 계산, 조건이 다른 비교를 가격 변경으로 표시, 승인 금액을 실행 결과에서 다시 조회의 변이 5개를 각각 테스트 1개가 검출했다. 모든 파일을 원래 바이트로 복구했다. 운영 동시 승인 201·409와 대체·철회 확인 절차는 docs/operations/platform-performance-check.md에 추가했다. 운영 반영과 마이그레이션 0005의 운영 적용은 사용자 승인 이후 수행한다.
 - 전체 품질 확인(6-6): 공통 명령 9개와 test:e2e:platform, check:static이 통과했다. 단위·통합 테스트는 248개 파일의 2,775개, 공개 E2E는 193개, 실제 Clerk 플랫폼 E2E는 25개다. 전체 문장 커버리지는 94.44%, 분기는 87.19%이며, 모든 계층별 기준을 충족한다. 처음 애플리케이션 분기가 89.59%였으므로, 표시 통화가 다른 승인 비교·실패 전망·최신 실행 없음·비용 범위 변경의 검증 사례를 추가했다. 플랫폼 실행은 로컬 DB 연결 수에 맞춰 동시 브라우저 2개로 제한했고, editor 이메일을 other-editor 이메일과 부분 일치로 선택하는 기존 테스트를 정확한 셀 일치로 수정했다. 조회 화면 6개는 정적 경로이고, 새 화면 4개·해상도 5개의 캡처에서 가로 넘침이 없다.
 - M06 완료 조건 6개(6-6): 조건 차이는 forecast-comparison의 ‘비용 포함 범위나 단가 조건이 바뀌면, 금액과 바뀐 배포 방식·비용 항목을 함께 반환한다’, 기준 0은 ‘승인 금액이 0이면, 증감률은 적용 불가이며, 절대 차이는 계산한다’, 미산정 승인 차단은 budgets의 ‘incomplete 실행을 승인하지 않는다’로 확인했다. 승인 금액 고정은 ‘승인 뒤 실행 결과가 달라져도 비교 기준 금액은 승인 스냅숏이다’와 DB 스냅숏 변경 거부로 확인했다. 승인 근거는 ‘완전한 실행의 금액을 승인하고, 대체 때 감사 기록 2개와 이전 승인 참조를 남긴다’로 확인했다. 실험 원본 유지·중복 효과는 ‘실험 복제는 원본과 승인 예산을 바꾸지 않고, 준비되지 않은 입력을 반환한다’와 기존 run-optimization-experiments의 ‘같은 업무에 적용한 실험의 절감액을 더하지 않고 결합 결과로 다시 계산하며, 차이를 실험 간 중복 효과로 표시한다’로 확인했다.
+
+### 단계 7: 공개 링크와 가져오기
+
+- 7-1: 도메인·난수 토큰·DB 스키마 테스트 파일 3개가 모듈 누락으로 실패했다. 토큰은 서버 난수 32바이트의 base64url 43자이며, 1,000개의 고유성을 확인했다. 마이그레이션 0006은 토큰 해시의 고유·형식 제약, 조직·개정본 복합 외래키, 첫 폐기만 허용하는 트리거와 삭제·TRUNCATE 거부를 추가했다. 토큰 원문은 저장소 포트에 없으며, 조회는 해시로 수행한다. 새 테스트 9개와 기존 승인 예산 16개, 타입·계층·스키마 검사가 통과했다. TRUNCATE는 기존 reject_truncate 함수의 P0001 오류를 사용한다. 사용자 전체 구현 요청에 따라 단계 6의 운영 확인을 기다리는 동안 단계 7 로컬 작업을 이어간다.
