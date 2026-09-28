@@ -12,6 +12,7 @@ test('방문자의 공개 조회 화면은 플랫폼 API를 요청하지 않는�
   })
   for (const path of ['/', '/mix', '/crossover', '/experiments', '/catalog', '/report']) {
     await page.goto(path)
+    await expect(page.locator('main').first()).toBeVisible()
   }
   await clerk.loaded({ page })
   expect(apiRequests).toEqual([])

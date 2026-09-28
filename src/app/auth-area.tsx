@@ -1,6 +1,6 @@
 'use client'
 
-import { SignedIn, SignedOut, SignInButton, UserButton, useAuth } from '@clerk/nextjs'
+import { Show, SignInButton, UserButton, useAuth } from '@clerk/nextjs'
 import { useEffect, useState } from 'react'
 import type { MeDto } from '@/application/platform/dtos/me'
 import { platformScreenError } from '@/presentation/platform/platform-error'
@@ -55,16 +55,16 @@ export function AuthArea() {
 
   return (
     <>
-      <SignedOut>
+      <Show when="signed-out">
         <SignInButton mode="redirect">
           <button className={styles.signIn} type="button">
             로그인
           </button>
         </SignInButton>
-      </SignedOut>
-      <SignedIn>
+      </Show>
+      <Show when="signed-in">
         <UserButton />
-      </SignedIn>
+      </Show>
       {bootstrapError !== null && bootstrapError.sessionId === sessionId ? (
         <p className={styles.bootstrapError} role="alert">
           {bootstrapError.message}

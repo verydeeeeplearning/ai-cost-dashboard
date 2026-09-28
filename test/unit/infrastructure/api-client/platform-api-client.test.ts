@@ -9,6 +9,21 @@ const failure = (code: string, status: number) =>
   )
 
 describe('플랫폼 API 클라이언트', () => {
+  it('브라우저 fetch를 클라이언트 객체의 메서드로 호출하지 않는다', async () => {
+    vi.stubGlobal('fetch', function (this: unknown) {
+      if (this !== undefined && this !== globalThis) {
+        throw new TypeError('Illegal invocation')
+      }
+      return Promise.resolve(ok({ provisioned: true }))
+    })
+    try {
+      const client = new PlatformApiClient({ getToken: async () => 'session-token' })
+      expect(await client.request('/api/me')).toEqual({ provisioned: true })
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+
   it('공개 기준정보 API에는 세션 토큰을 요청하거나 보내지 않는다', async () => {
     const getToken = vi.fn()
     const fetcher = vi.fn().mockResolvedValue(ok({ items: [] }))

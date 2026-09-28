@@ -148,7 +148,7 @@
 |------|------|--------|---------|------|
 | D1 | 역할 조합 | 관리자 역할이 조직의 모든 권한(조회, 편집, 예산 승인, 구성원 관리)을 포함한다. 구성원은 역할을 여러 개 가질 수 있고, 편집자, 예산 승인자, 조회자 역할은 관리자가 아닌 구성원에게 부여한다. 첫 로그인으로 만든 개인 조직의 사용자는 관리자 역할을 받는다(2026-09-27 사용자 선택) | 관리자 역할은 구성원 관리와 조회 권한만 포함하고, 편집과 예산 승인은 별도 역할로 부여한다(검토 당시 권장안) | 역할 구성이 단순하다. 반면 관리자의 예산 승인 권한을 편집이나 구성원 관리에서 분리할 수 없다 |
 | D2 | 초대 방식 | 관리자가 이메일 주소와 역할로 초대를 만들고, 초대받은 사람이 같은 이메일로 로그인하면, '내 계정' 화면에서 수락한다. 앱은 초대 메일을 발송하지 않고, 초대 유효 기간은 7일이다 | 초대 메일 발송(메일 발송 서비스 추가 설치 필요), 초대 링크 복사 | 메일 발송 서비스의 설치와 비용이 없다. 반면 관리자가 서비스 주소를 직접 안내해야 한다 |
-| D3 | 로그인 방식 | 이메일 인증 코드 | Google 로그인 추가(프로덕션에서 Google OAuth 앱 등록 필요) | 설치 작업이 적고, 공급업체 계정을 추가로 연결하지 않는다 |
+| D3 | 로그인 방식 | Google OAuth와 이메일 인증 코드를 사용한다(2026-09-28 사용자 변경 결정) | 이메일 인증 코드만 사용한다 | Clerk 개발 인스턴스는 기본 Google OAuth 설정을 사용한다. Clerk 운영 인스턴스로 전환할 때는 별도의 Google OAuth 앱 설정이 필요하다 |
 | D4 | 공개 링크 만료 | 만료 없음(폐기할 때까지 유효) | 발급 후 90일 만료 | 만료를 설정하면, 링크를 받은 사람이 나중에 조회할 수 없다 |
 | D5 | 계산 실행 방식 | 저장 요청 안에서 동기로 실행해 201을 반환한다. 단계 5의 측정에서 실행 시간의 95번째 백분위수가 5초를 넘으면, 모듈 설계서 M05의 비동기 방식(202, queued, running)으로 전환한다 | 처음부터 비동기 방식 | 작업 큐 없이 구현할 수 있다 |
 | D6 | 사용량 한도 | 조직당 프로젝트 50개, 프로젝트당 시나리오 100개, 시나리오당 개정본 500개, 조직당 개정본 2,000개와 저장 용량 50MB, 사용자당 하루 저장 200회, 개정본당 활성 공개 링크 20개, 조직당 대기 중인 초대 50개(도메인 모델의 사용량 한도 표, 초과 시 429). 또한 요청 크기 규칙(개정본 입력 256KB, 가져오기 1회 50개)은 위반 시 422다. 단계 5의 저장 용량 측정 뒤 조정한다 | 한도 없음 | 누구나 가입할 수 있으므로, Neon Free 요금제의 저장 용량(0.5GB)을 한 조직이 모두 사용하지 못하게 한다 |
@@ -156,7 +156,7 @@
 | D8 | 백업 방식 | 단계 7-8 시작 전에 결정한다. 권장안은 GitHub Actions로 주 1회 `pg_dump`를 실행하고, 암호화한 파일을 비공개 저장소의 작업 산출물로 90일 보관하는 방식이다 | 사용자가 월 1회 직접 백업, Neon 유료 요금제로 복원 기간 확대 | 즉시 복원 범위(6시간)를 넘은 오류를 되돌릴 수 있다 |
 | D9 | Vercel 요금제 | Hobby 요금제를 유지한다(비상업적 내부 용도, 2026-09-27 사용자 확인) | Pro 요금제 전환 | 서비스를 상업적으로 사용하게 되면, Hobby 약관상 Pro 전환이 필요하다 |
 | D10 | Clerk 프로덕션 운영 방식 | 도메인을 구매하지 않고, Clerk 개발 인스턴스로 프로덕션 배포(`*.vercel.app`)의 로그인을 운영한다(내부 용도, 2026-09-27 사용자 선택). 따라서 Clerk 문서의 개발 인스턴스 제약(사용자 100명 한도, 완화된 보안 수준, 메일 제목의 환경 접두사, `accounts.dev` 계정 포털)을 수용한다 | 서비스 도메인을 구매해 Clerk 프로덕션 인스턴스로 운영한다(Clerk 공식 배포 절차이며, `*.vercel.app` 주소는 프로덕션 인스턴스에 사용할 수 없다) | 도메인 비용과 DNS 설정이 없다. 반면 사용자가 100명에 가까워지거나 외부 고객에게 제공하려면, 도메인을 구매해 프로덕션 인스턴스로 전환해야 하고, Clerk 사용자 데이터는 인스턴스 사이에 이전할 수 없으므로, 사용자가 다시 가입해야 한다(S17, 위험 R1) |
-| D11 | 조직 SSO(M08) | 2B는 이메일 인증 코드 로그인만 제공한다. 조직 고객이 SSO를 요청하면, Clerk의 기업용 연결(유료 요금제 필요) 설정으로 추가한다 | 2B에서 SAML SSO 구성 | 앱은 Clerk 사용자 ID와 확인된 이메일로 사용자를 식별하므로, SSO를 추가해도 권한 모델은 바뀌지 않는다. 반면 SSO를 추가하기 전에는 기업 고객도 이메일 인증 코드로 로그인한다 |
+| D11 | 조직 SSO(M08) | 2B는 Google OAuth와 이메일 인증 코드 로그인을 제공한다. 조직 고객이 조직 전용 SSO를 요청하면, Clerk의 기업용 연결(유료 요금제 필요) 설정으로 추가한다 | 2B에서 SAML SSO 구성 | 앱은 Clerk 사용자 ID와 확인된 이메일로 사용자를 식별하므로, 로그인 공급자를 추가해도 조직 권한은 서비스 DB에서 확인한다 |
 | D12 | CI | GitHub CI를 사용하지 않고, 로컬 품질 명령을 실행한 뒤 직접 배포한다(2026-09-28 사용자 변경 결정). 플랫폼 E2E도 로컬에서 실행한다 | GitHub Actions로 main 반영과 수동 실행 시 품질 명령을 실행한다 | GitHub 결제 문제를 진행의 선행 조건에서 제외한다. 원격 Linux의 지속 검증은 수행하지 않으며, 화면 rev8 C3의 Ubuntu 24.04 확인 기록을 유지한다 |
 
 ### 사용자가 직접 수행하는 작업
@@ -169,9 +169,9 @@
 | 단계 1-6 전 | Vercel CLI 설치와 로그인. 설치(`npm i -g vercel`)는 사용자 확인 뒤 Claude가 실행할 수 있고, 로그인(`vercel login`)과 저장소 폴더의 프로젝트 연결(`vercel link`) 확인은 사용자가 수행한다 | `vercel whoami`로 계정 이름만 확인한다 |
 | 단계 1-6 | Vercel 대시보드의 Marketplace에서 Neon을 설치한다. 먼저 'Create New Neon Account'를 선택하고, 약관에 동의한 뒤, 요금제 Free, 지역 Singapore(`sin1`), 인증 기능(Auth) 끔을 선택한다. 다음으로 Storage 화면의 'Connect Project'에서 프로젝트 `ai-cost-dashboard`를 연결하고, 환경은 Production과 Preview만 선택한다(Development 제외). 마지막으로 Advanced Options의 Deployments Configuration에서 Preview를 켜고 'Resource must be active before deployment'를 켠다. Postgres 주 버전을 선택할 수 있으면, 18을 선택한다. 설치 화면의 기본값은 지역 Washington, D.C.(`iad1`)와 인증 기능 켬이므로, 두 값을 반드시 변경해야 한다(2026-09-27 기록). 또는 운영 문서의 'Neon 연동' 절의 CLI 명령으로 설치한다 | `vercel env ls`로 변수 이름과 환경만 확인한다(Task 1.35) |
 | 단계 1-6 | Vercel 환경 변수 `PLATFORM_REQUIRED=database`를 Production과 Preview에 추가한다(2026-09-27 사용자 허락을 받아 Claude가 CLI로 추가) | 다음 배포의 빌드 로그 |
-| 단계 4-0 | Vercel 대시보드의 Marketplace에서 Clerk를 설치한다. 'Create New Clerk Account'와 요금제 Hobby를 선택하고, 환경은 Development와 Preview를 연결한다. 설치 화면이 Production 연결을 요구하면, 연결한 뒤 결정 D10의 행에 따라 Production 값을 바꾼다(조사 확인 항목 C15). 다음으로 'Open in Clerk'로 Clerk 대시보드를 열어, 로그인 방식은 이메일 인증 코드만 켜고(비밀번호와 소셜 로그인 끔), Organizations 기능은 끈다. 또한 `NEXT_PUBLIC_CLERK_TELEMETRY_DISABLED=1`을 3개 환경에 추가한다 | `vercel env ls` |
+| 단계 4-0 | Vercel 대시보드의 Marketplace에서 Clerk를 설치한다. 'Create New Clerk Account'와 요금제 Hobby를 선택하고, 환경은 Development와 Preview를 연결한다. 설치 화면이 Production 연결을 요구하면, 연결한 뒤 결정 D10의 행에 따라 Production 값을 바꾼다(조사 확인 항목 C15). 다음으로 'Open in Clerk'로 Clerk 대시보드를 열어, Google OAuth와 이메일 인증 코드를 켜고, 비밀번호와 다른 소셜 로그인, Organizations 기능은 끈다. 또한 `NEXT_PUBLIC_CLERK_TELEMETRY_DISABLED=1`을 3개 환경에 추가한다 | `vercel env ls` |
 | 단계 4-0 | `vercel env pull .env.platform.local`로 개발 환경 변수를 받는다. Next.js는 `.env.local`을 모든 빌드에 사용하므로, 플랫폼 값은 `.env.platform.local`에만 보관한다. 파일은 커밋하지 않는다 | 키 접두사(`pk_test_`, `sk_test_`)와 `DATABASE_URL`의 부재만 확인한다(Task 4.2) |
-| 단계 4-0 | Clerk 개발 인스턴스의 Users 화면에서 E2E 고정 사용자 5명(`+clerk_test`가 포함된 이메일)을 만들고, 이메일을 `.env.platform.local`의 `E2E_CLERK_USER_ADMIN`, `E2E_CLERK_USER_EDITOR`, `E2E_CLERK_USER_APPROVER`, `E2E_CLERK_USER_VIEWER`, `E2E_CLERK_USER_OTHER`에 기록한다. `vercel env pull`은 파일을 다시 만들므로, 이메일은 환경 변수를 받은 뒤 기록한다 | 플랫폼 E2E 설정 파일이 변수 이름으로 확인한다 |
+| 단계 4-0 | Clerk 개발 인스턴스의 Users 화면에서 E2E 고정 사용자 5명(`+clerk_test`가 포함된 이메일)을 만들고, 이메일을 `.env.platform.local`의 `PLATFORM_TEST_ADMIN_EMAIL`, `PLATFORM_TEST_EDITOR_EMAIL`, `PLATFORM_TEST_APPROVER_EMAIL`, `PLATFORM_TEST_VIEWER_EMAIL`, `PLATFORM_TEST_OTHER_EDITOR_EMAIL`에 기록한다. `vercel env pull`은 파일을 다시 만들므로, 이메일은 환경 변수를 받은 뒤 기록한다 | 플랫폼 E2E 설정 파일이 변수 이름으로 확인한다 |
 | 단계 4-0 | 결정 D10: Clerk 대시보드의 개발 인스턴스 API Keys 화면에서 공개 키와 비밀 키를 확인하고, Vercel 환경 변수 `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`와 `CLERK_SECRET_KEY`의 Production 값으로 추가한다. 비밀 키는 사용자가 직접 입력한다 | `vercel env ls`로 이름과 환경만 확인하고, 공개 키의 접두사(`pk_test_`)를 확인한다(Task 4.3) |
 | 단계 4-9 | Clerk 개발 인스턴스에 프로덕션 주소의 웹훅 엔드포인트(`https://<프로덕션 주소>/api/webhooks/clerk`, 이벤트 `user.deleted`, `user.updated`)를 만들고, 서명 비밀 값을 Vercel 환경 변수 `CLERK_WEBHOOK_SIGNING_SECRET`(Production)에 추가한다. 미리보기 배포의 웹훅은 확인이 필요할 때만 별도 엔드포인트로 추가한다 | Clerk 대시보드의 시험 전송 결과가 2xx인지 확인한다 |
 | 단계 4-9 | Vercel 환경 변수 `PLATFORM_ADMIN_EMAILS`(운영자의 확인된 이메일)를 Production과 Preview에 추가하고, `PLATFORM_REQUIRED`를 `database,auth`로 바꾼다 | 다음 배포의 `/api/health` |
@@ -2288,7 +2288,7 @@ DB 오류는 오류 코드, 제약 이름, 테이블 이름만 기록하고, DB 
 | `DATABASE_POOL_MAX` | 선택 | 로컬 E2E | | 연결 풀 최대 연결 수(기본 5). PGlite 소켓 서버에서는 1 |
 | `NEXT_PUBLIC_CLERK_TELEMETRY_DISABLED` | 저장소(`.env.example`)와 사용자 | 3개 환경 | | Clerk SDK 원격 측정 비활성화(`1`) |
 | `NEXT_PUBLIC_CLERK_SIGN_IN_URL`, `NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL`, `NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL` | 저장소(`.env.example`)와 사용자 | 3개 환경 | | 로그인 화면 주소(`/sign-in`)와 로그인·가입 뒤 기본 이동 주소(`/projects`). 설정하지 않으면, Clerk가 계정 포털로 이동시킨다 |
-| `E2E_CLERK_USER_*` | 사용자(`.env.platform.local`) | 로컬 | | 플랫폼 E2E 고정 사용자 5명의 이메일(비밀 아님) |
+| `PLATFORM_TEST_*_EMAIL` | 사용자(`.env.platform.local`) | 로컬 | | 플랫폼 E2E 고정 사용자 5명의 이메일(비밀 아님) |
 | `VERCEL_ENV`, `VERCEL_URL`, `VERCEL_BRANCH_URL`, `VERCEL_PROJECT_PRODUCTION_URL`, `VERCEL_GIT_COMMIT_SHA`, `VERCEL_REGION` | Vercel(시스템) | 배포 | | 환경 구분, 허용 출처 목록, 엔진 산출물 식별, 상태 확인. `VERCEL_PROJECT_PRODUCTION_URL`은 프로덕션 주소(`*.vercel.app`)를 반환하고, 사용자 도메인을 연결하면, 가장 짧은 사용자 도메인을 반환한다 |
 
 저장소에는 이름과 설명만 적은 `.env.example`을 추가하고, 실제 값은 커밋하지 않는다. 또한 `src/infrastructure/config/platform-config.ts`가 직접 작성한 해석 함수로 환경 변수를 해석하고, 오류 메시지에는 변수 이름만 포함한다(단계 1 기록 참고).
@@ -2961,7 +2961,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 - [x] Test 4.10: `scripts/check-static-routes.mjs`(빌드 결과에서 조회 화면 6개가 정적인지 확인)와 품질 명령 연결. 첫 실행에서 Clerk 추가 전 빌드로 통과를 확인하고, 동적 렌더링을 만드는 변이(`auth()` 호출을 레이아웃에 추가)로 실패를 확인한다. 또한 `scripts/check-client-bundle.mjs`(빌드 결과의 클라이언트 번들 `.next/static/**`에 서버 비밀 변수 이름 `CLERK_SECRET_KEY`, `CLERK_WEBHOOK_SIGNING_SECRET`, `DATABASE_URL`, `BACKUP_`이 없는지 확인)를 추가하고, 변이(Client Component에서 `process.env.CLERK_SECRET_KEY` 참조)로 실패를 확인한다(보안 S10). Clerk SDK 자체의 변수 이름 1건은 값이 아니므로, 정확한 SDK 참조만 예외로 두고, 앱 소스의 참조와 실제 비밀 값 포함은 거부한다(Notes의 4-2 기록)
 - [x] Test 4.11: 공개 E2E `test/e2e/platform-off.spec.ts`
   - '플랫폼 설정이 없으면, 계정 영역을 표시하지 않고, 플랫폼 API는 503이다'. 프로젝트에 저장 버튼의 확인은 단계 5의 Test 5.37에서 추가한다
-- [ ] Test 4.12: 플랫폼 E2E 실행 환경과 `test/e2e/platform/public-pages.spec.ts`. 실행 환경은 `playwright.platform.config.ts`(Test Strategy의 플랫폼 E2E 절), `clerk-setup` 프로젝트(`test/e2e/platform/clerk.setup.ts`), `package.json`의 `test:e2e:platform`, 공개 설정의 `testIgnore: ['platform/**']`와 webServer의 빈 플랫폼 변수(`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `DATABASE_URL`), `next.config.ts`의 `distDir`(`NEXT_DIST_DIR`)를 포함한다
+- [x] Test 4.12: 플랫폼 E2E 실행 환경과 `test/e2e/platform/public-pages.spec.ts`. 실행 환경은 `playwright.platform.config.ts`(Test Strategy의 플랫폼 E2E 절), `clerk-setup` 프로젝트(`test/e2e/platform/clerk.setup.ts`), `package.json`의 `test:e2e:platform`, 공개 설정의 `testIgnore: ['platform/**']`와 webServer의 빈 플랫폼 변수(`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `DATABASE_URL`), `next.config.ts`의 `distDir`(`NEXT_DIST_DIR`)를 포함한다
   - '로그인하지 않은 방문자의 조회 화면 요청에 /api/ 요청이 없다'
   - '계정 영역은 clerk-js를 불러오기 전과 후에 같은 크기다(배치 이동 없음)'
 
@@ -2972,7 +2972,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 
 **REFACTOR**
 - [ ] Task 4.16: 공개 E2E를 플랫폼 키 없이 실행해 2A E2E 184개가 통과하는지 확인한다(조사 확인 항목 C10). 또한 방문자에게 설정되는 쿠키와 외부 요청을 측정해 Notes에 기록한다(조사 확인 항목 C6)
-- [ ] Task 4.17: 제한한 matcher로 개발 인스턴스의 로그인과 API 요청이 동작하는지 확인한다(조사 확인 항목 C8). 동작하지 않으면, 공식 기본 matcher로 바꾸고, 함수 호출 증가를 위험 표에 기록한다
+- [x] Task 4.17: 제한한 matcher로 개발 인스턴스의 로그인과 API 요청이 동작하는지 확인한다(조사 확인 항목 C8). 동작하지 않으면, 공식 기본 matcher로 바꾸고, 함수 호출 증가를 위험 표에 기록한다. 실제 Clerk 세션으로 계정, 초대와 역할 변경 API를 확인했다
 
 #### 4-3 로그인 화면과 첫 로그인
 
@@ -3018,7 +3018,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
   - '받은 초대가 없으면, 안내 문구를 표시한다'
   - '마지막 관리자의 탈퇴 버튼은 비활성화하고, 이유를 표시한다'
   - '수락이 실패하면, 오류 문구를 표 안에 표시하고, 목록을 유지한다'
-- [ ] Test 4.27: 플랫폼 E2E `test/e2e/platform/invitations.spec.ts`(FL9)
+- [x] Test 4.27: 플랫폼 E2E `test/e2e/platform/invitations.spec.ts`(FL9)
   - '관리자가 초대를 만들고, 초대받은 사용자가 내 계정 화면에서 수락하면, 조직 목록에 조직이 추가된다'
   - '다른 이메일로 로그인한 사용자에게는 초대가 표시되지 않고, 초대 ID로 수락하면, 403이다'
 
@@ -3036,7 +3036,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
   - '역할 변경 창은 역할별 권한 설명을 표시하고, 마지막 관리자 위반을 저장 전에 경고한다'
   - '초대 양식은 이메일 형식과 역할 선택을 확인한다'
   - '관리자가 아닌 구성원에게는 탭 대신 안내 문구를 표시한다'
-- [ ] Test 4.31: 플랫폼 E2E `test/e2e/platform/organization-settings.spec.ts`(FL10)
+- [x] Test 4.31: 플랫폼 E2E `test/e2e/platform/organization-settings.spec.ts`(FL10)
   - '키보드만으로 구성원의 역할을 바꾸고, 감사 기록 화면에 역할 변경이 표시된다'
   - '유일한 관리자는 자기 관리자 역할을 제거할 수 없다'
   - '관리자가 다른 관리자의 관리자 역할을 제거하면, 역할을 잃은 사용자의 다음 구성원 목록 요청은 403이다'(보안 S14)
@@ -3809,6 +3809,12 @@ Overall: 33%(2026-09-28, 단계 1의 하위 단계 8개, 단계 2의 하위 단�
 - 품질 명령(3-7 보완 뒤, 2026-09-28): `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 모두 통과했다. 전체 테스트 2,431개와 공개 E2E 184개가 통과했고, 전체 문장 커버리지는 97.51%, 분기 커버리지는 91.30%다. 공개 조회 화면 6개는 정적 경로로 유지된다.
 
 #### 단계 4 기록(진행 중)
+
+- 브라우저 API의 RED와 GREEN 기록(4-3 보완, 2026-09-28): `Show` 교체 뒤 방문자 화면과 Google 로그인 버튼은 정상으로 표시됐지만, 로그인한 계정 화면은 일반 오류를 표시했다. 브라우저에서 `fetch`를 클라이언트 객체의 메서드로 호출하면, `Illegal invocation`이 발생하는 것을 확인했다. 같은 수신 객체 조건을 재현하는 단위 테스트 1개가 실패했고, 요청 전에 함수 참조를 분리한 뒤 API 클라이언트와 계정 영역 테스트 12개가 통과했다. 실제 세션의 계정 등록, 초대 수락, 다른 이메일의 수락 거부, 키보드 역할 변경, 마지막 관리자 보호, 역할 제거 뒤 403 응답까지 플랫폼 E2E 10개가 통과했다. Google OAuth의 실제 사용자 인증과 Test 4.19의 원래 화면 복귀·별도 첫 로그인 조건은 아직 완료 표시하지 않았다.
+- 품질 명령(4-0 연결과 4-2·4-3 보완, 2026-09-28): 공통 명령 9개와 `test:e2e:platform`, `check:static`이 통과했다. 단위·통합 테스트는 217개 파일의 2,569개, 공개 E2E는 186개, 플랫폼 E2E는 10개다. 문장 커버리지는 96.25%, 분기 커버리지는 90.03%다. Clerk 키가 있는 별도 빌드와 키가 없는 공개 빌드에서 조회 화면 6개의 정적 렌더링과 클라이언트 비밀 값 검사를 각각 통과했다. Production 키와 웹훅, 쿠키·캡처 검토, 남은 단계 4 Quality Gate는 이어서 확인한다.
+
+- 사용자 설정과 로그인 결정(4-0, 2026-09-28): 사용자는 Google OAuth를 유지하기로 결정했고, Clerk의 설치와 `ai-cost-dashboard` 연결, 테스트 계정 5명 등록을 완료했다. Vercel의 변수 이름과 환경만 확인한 결과, Clerk 키 2개는 Development와 Preview에 있다. Development 값을 커밋에서 제외하는 `.env.platform.local`로 받았고, 키의 개발 형식과 원격 `DATABASE_URL`의 부재를 값 출력 없이 확인했다. 로컬 시험 이메일의 변수 이름은 실제 설정 파일의 `PLATFORM_TEST_*_EMAIL`로 바로잡았다. Clerk Backend API에서 시험 사용자 5명의 존재와 기본 이메일 인증 상태만 읽었으며, 모두 확인된 이메일이었다. Production 키와 웹훅은 아직 준비하지 않았다.
+- 실제 세션의 RED 기록(4-2 보완, 2026-09-28): 첫 플랫폼 E2E는 Clerk 시험 토큰 준비와 방문자 API 미호출만 통과했고, 계정 영역과 계정 화면의 테스트 3개가 실패했다. 브라우저 오류는 Core 3에서 제거된 `SignedOut`의 실행 예외였으며, 방문자 API 미호출 테스트는 오류 화면의 내용도 확인해야 했다. SDK의 같은 예외를 모의 구현한 뒤 계정 영역 단위 테스트 4개가 실패했다. `Show`로 교체한 뒤 단위 테스트 4개가 통과했고, 방문자 E2E에는 실제 본문 확인도 추가했다([공식 Core 3 오류 안내](https://clerk.com/docs/reference/nextjs/errors/signedout-is-not-available-in-clerk-nextjs)). 별도 플랫폼 빌드 폴더는 커밋에서 제외하고, Next.js가 추가한 형식 선언 경로는 명시적으로 관리한다.
 
 - 시작(2026-09-28): 단계 1의 GitHub CI는 Billing & plans 오류로 시작되지 않았고, 단계 2와 3의 운영 반영도 기다린다. Clerk 변수 이름과 `.env.platform.local`이 아직 없으므로, 4-0의 사용자 작업은 완료 표시하지 않았다. 사용자의 2B 전체 구현 요청에 따라 계정 키 없이 검증할 수 있는 4-1 로컬 코드를 선행한다. 단계 4의 진행률은 4-0과 추가 품질 명령(`test:e2e:platform`, `check:static`)이 끝날 때까지 0%다.
 - 공식 자료 확인(4-1, 2026-09-28): [Clerk `auth()` 문서](https://clerk.com/docs/reference/nextjs/app-router/auth)에서 Next.js App Router의 비동기 세션 조회를, [Clerk Backend Client 문서](https://clerk.com/docs/reference/backend/overview)에서 비동기 `clerkClient()`와 `users.getUser()`를 확인했다. [Backend User](https://clerk.com/docs/reference/backend/types/backend-user)는 기본 이메일과 전체 이름을 제공하고, [Verification](https://clerk.com/docs/reference/backend/types/backend-verification)의 상태가 `verified`일 때만 확인된 이메일로 사용한다. npm의 현재 버전은 계획의 `@clerk/nextjs` 7.9.7, `@clerk/testing` 2.2.39, `standardwebhooks` 1.1.1과 같고, `@clerk/localizations`는 4.20.0이다.

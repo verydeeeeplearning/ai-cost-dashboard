@@ -7,10 +7,18 @@ import { PlatformApiError } from '@/infrastructure/api-client/platform-api-clien
 const mock = vi.hoisted(() => ({ request: vi.fn(), auth: vi.fn() }))
 vi.mock('@clerk/nextjs', () => ({
   useAuth: mock.auth,
-  SignedIn: ({ children }: { readonly children: ReactNode }) => children,
-  SignedOut: () => null,
+  SignedIn: () => {
+    throw new Error('Core 3은 SignedIn을 지원하지 않는다.')
+  },
+  SignedOut: () => {
+    throw new Error('Core 3은 SignedOut을 지원하지 않는다.')
+  },
+  Show: ({ when, children }: { readonly when: string; readonly children: ReactNode }) => {
+    const signedIn = mock.auth().isSignedIn === true
+    return (when === 'signed-in' ? signedIn : !signedIn) ? children : null
+  },
   SignInButton: ({ children }: { readonly children: ReactNode }) => children,
-  UserButton: () => null,
+  UserButton: () => <button type="button">계정 메뉴</button>,
 }))
 vi.mock('@/app/platform-services', () => ({
   usePlatformApiClient: () => ({ request: mock.request }),
@@ -22,6 +30,14 @@ describe('첫 로그인 계정 준비', () => {
     mock.auth.mockReset()
     sessionStorage.clear()
     localStorage.clear()
+  })
+
+  it('방문자에게 로그인 버튼을 표시하고, 계정 등록 API를 요청하지 않는다', () => {
+    mock.auth.mockReturnValue({ isLoaded: true, isSignedIn: false, sessionId: null })
+    render(<AuthArea />)
+    expect(screen.getByRole('button', { name: '로그인' })).toBeVisible()
+    expect(screen.queryByRole('button', { name: '계정 메뉴' })).not.toBeInTheDocument()
+    expect(mock.request).not.toHaveBeenCalled()
   })
 
   it('같은 탭의 같은 세션에서는 POST /api/me를 한 번 실행하고, 첫 조직을 보관한다', async () => {

@@ -13,6 +13,9 @@ const eslintConfig = defineConfig([
   },
   globalIgnores([
     '.next/**',
+    '.next-platform/**',
+    '.playwright-cli/**',
+    'output/playwright/**',
     'out/**',
     'build/**',
     'next-env.d.ts',

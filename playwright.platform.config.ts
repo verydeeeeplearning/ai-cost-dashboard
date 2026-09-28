@@ -45,6 +45,12 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
     {
+      name: 'authentication',
+      testMatch: /authentication\.spec\.ts/,
+      dependencies: ['clerk-setup'],
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
       name: 'organization-settings',
       testMatch: /organization-settings\.spec\.ts/,
       dependencies: ['clerk-setup'],

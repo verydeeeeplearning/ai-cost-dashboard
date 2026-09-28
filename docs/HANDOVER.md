@@ -25,7 +25,7 @@
 | 1 | DB 기반과 배포 구성 | 45/45 | 10~14시간 |
 | 2 | 기준정보 DB 저장소와 조회 API | 22/25 | 6~9시간 |
 | 3 | 권한 모델, 조직과 초대, 감사 기록, API 공통 처리 | 38/40 | 14~18시간 |
-| 4 | Clerk 로그인, 계정과 조직 관리 화면 | 31/50 | 16~22시간 |
+| 4 | Clerk 로그인, 계정과 조직 관리 화면 | 35/50 | 16~22시간 |
 | 5 | 프로젝트, 시나리오, 개정본, 계산 실행 | 14/51 | 24~32시간 |
 | 6 | 승인 예산, 전망 비교, 실험 시나리오 | 0/24 | 14~18시간 |
 | 7 | 공개 링크, 가져오기, 보안과 운영 | 0/38 | 16~22시간 |
@@ -133,7 +133,7 @@ pnpm audit --prod
 | 배포 보호 | Vercel 배포 보호 꺼짐(`ssoProtection: null`), Git fork 보호 켬 |
 | Neon | 리소스 `neon-erin-house`, 지역 `sin1`(`ap-southeast-1`), Free 요금제, Neon Auth 끔, Postgres 18, Production과 Preview에 연결 |
 | 환경 변수 | Neon 변수 16개(Config 형식)와 `PLATFORM_REQUIRED=database`, Production과 Preview에만 등록 |
-| Clerk | 설치 전(단계 4-0), 결정 D10에 따라 개발 인스턴스 키로 운영 |
+| Clerk | 설치와 Development·Preview 연결 완료. Google OAuth와 이메일 인증 코드 사용, 시험 사용자 5명과 플랫폼 E2E 10개 확인. Production 키와 웹훅은 대기 |
 | CI | 사용하지 않는다(2026-09-28 사용자 결정). 원격 CI 비활성화 완료, 작업 브랜치에서 CI 파일 제거. main의 파일 제거는 다음 반영 때 적용 |
 | 로컬 환경 | Windows 11, PowerShell과 Git Bash, Node.js 22.20.0, pnpm 10.29.2, Vercel CLI 60.1.3(로그인 완료), GitHub CLI(`gh`) 인증 완료 |
 

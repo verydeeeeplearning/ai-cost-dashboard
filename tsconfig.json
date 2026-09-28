@@ -17,7 +17,11 @@
     "jsx": "react-jsx",
     "incremental": true,
     "types": ["node"],
-    "plugins": [{ "name": "next" }],
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
     "paths": {
       "@/*": ["./src/*"]
     }
@@ -32,7 +36,9 @@
     "*.ts",
     "*.mts",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    ".next/dev/types/**/*.ts",
+    ".next-platform/types/**/*.ts",
+    ".next-platform/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules", ".next", "coverage"]
 }

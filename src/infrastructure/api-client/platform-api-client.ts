@@ -78,13 +78,14 @@ export class PlatformApiClient {
       throw new PlatformApiError(401, { code: 'UNAUTHENTICATED' })
     let refreshed = false
     let provisioned = false
+    const fetcher = this.fetcher
 
     for (;;) {
       const headers: Record<string, string> = {}
       if (token !== null) headers.Authorization = `Bearer ${token}`
       if (mutation) headers['Content-Type'] = 'application/json'
       if (key !== null) headers['Idempotency-Key'] = key
-      const response = await this.fetcher(path, {
+      const response = await fetcher(path, {
         method,
         credentials: 'same-origin',
         headers,

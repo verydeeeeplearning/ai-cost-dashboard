@@ -24,14 +24,31 @@ Clerk 대시보드에서 방금 만든 앱을 선택하고, Development 인스�
 | Email verification code | 사용 |
 | Email verification link | 사용하지 않음 |
 | Password | 사용하지 않음 |
-| Google, GitHub 등 소셜 로그인 | 사용하지 않음 |
+| Google OAuth | 사용 |
+| GitHub 등 다른 소셜 로그인 | 사용하지 않음 |
 | Phone, Username, Passkeys | 사용하지 않음 |
 | Organizations | 사용하지 않음 |
 
 Organizations는 공식 문서 기준으로 기본값이 비활성화다. 'Organizations Settings'에서 비활성화 상태를 확인하고, 그대로 유지한다([공식 조직 설정 안내](https://clerk.com/docs/guides/organizations/configure)). AI Cost Dashboard의 조직과 역할은 서비스 DB에서 관리한다.
 
+Google OAuth는 'SSO connections → Google'에서 'Enable for sign-up and sign-in'을 켠다. 개발 인스턴스는 Clerk의 기본 인증 설정을 사용할 수 있으므로, 이 단계에서 별도의 Google OAuth 앱을 등록하지 않는다. 'Block email subaddresses'는 기본값을 유지한다. Clerk 운영 인스턴스로 전환할 때는 별도 인증 정보가 필요하다([공식 Google 설정 안내](https://clerk.com/docs/guides/configure/auth-strategies/social-connections/google)).
+
 ## 3. 설치 완료 확인
 
 설치와 로그인 설정을 완료하면, 에이전트에게 완료 사실을 알린다. 화면이 안내와 다르면, 계정 생성 또는 설정 화면을 첨부할 수 있다. API 키와 서명 비밀 값은 채팅이나 캡처에 포함하지 않는다. 에이전트는 키 값을 표시하지 않고, 변수 이름, 연결 환경과 개발 키 접두사만 확인한다.
 
-다음 작업은 개발 키를 `.env.platform.local`로 받는 절차, 테스트 사용자 5명 생성, 운영 환경의 키와 웹훅 설정이다. `.env.platform.local`은 저장소에 커밋하지 않는다. 테스트 이메일의 환경 변수 이름은 실제 플랫폼 E2E 설정 파일을 기준으로 확인한 뒤 안내한다. 운영 환경 변수 변경과 배포는 필요한 사용자 확인을 받은 뒤 수행한다.
+다음 작업은 개발 키를 `.env.platform.local`로 받는 절차, 테스트 사용자 5명 생성, 운영 환경의 키와 웹훅 설정이다. `.env.platform.local`은 저장소에 커밋하지 않는다. 테스트 이메일의 환경 변수는 `PLATFORM_TEST_ADMIN_EMAIL`, `PLATFORM_TEST_EDITOR_EMAIL`, `PLATFORM_TEST_APPROVER_EMAIL`, `PLATFORM_TEST_VIEWER_EMAIL`, `PLATFORM_TEST_OTHER_EDITOR_EMAIL`이다. 운영 환경 변수 변경과 배포는 필요한 사용자 확인을 받은 뒤 수행한다.
+
+## 4. 테스트 사용자 등록
+
+Development 인스턴스의 'Users → Create user'에서 다음 이메일을 1개씩 등록한다. 'Create User' 탭을 사용하며, 'Ignore password policies'와 'Ignore access restrictions'는 선택하지 않는다. 비밀번호는 비워 두고, 필수 오류가 있으면, 'User & authentication → Password'에서 비밀번호 로그인을 끈 뒤 생성한다. 조직 역할은 서비스의 테스트 코드에서 설정한다.
+
+| 시험 용도 | 이메일 |
+|-----------|--------|
+| 관리자 | `admin+clerk_test@example.com` |
+| 편집자 | `editor+clerk_test@example.com` |
+| 예산 승인자 | `approver+clerk_test@example.com` |
+| 조회자 | `viewer+clerk_test@example.com` |
+| 다른 조직의 편집자 | `other-editor+clerk_test@example.com` |
+
+Clerk 개발 환경은 `+clerk_test` 주소를 시험 이메일로 인식하고, 인증 코드 `424242`를 사용하므로, 실제 메일함이 필요하지 않다. 이 계정은 로컬 권한·초대·저장 시험에 사용한다. Google OAuth의 실제 사용자 로그인은 실제 Google 계정으로 별도 확인한다([공식 시험 이메일 안내](https://clerk.com/docs/guides/development/testing/test-emails-and-phones)).
