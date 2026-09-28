@@ -32,7 +32,11 @@ export class LoadReferenceRelease {
   async execute(input: LoadReferenceReleaseInput): Promise<Result<LoadReferenceReleaseResult>> {
     try {
       const release = this.dependencies.parser.parseRelease(input.releaseDocument)
-      await this.dependencies.parser.parseCatalog(release.releaseId, input.catalogDocument)
+      await this.dependencies.parser.parseCatalog(
+        release.releaseId,
+        input.catalogDocument,
+        input.releaseDocument,
+      )
       const [releaseHash, catalogHash] = await Promise.all([
         contentHash(input.releaseDocument, this.dependencies.hasher),
         contentHash(input.catalogDocument, this.dependencies.hasher),

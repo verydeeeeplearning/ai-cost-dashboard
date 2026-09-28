@@ -922,6 +922,9 @@ function toOptionTemplate(option: OptionDocument): DeploymentOptionTemplate {
       ...base,
       kind: 'api',
       channel: option.channel,
+      ...(option.priceReferences === undefined
+        ? {}
+        : { priceReferences: Object.freeze({ ...option.priceReferences }) }),
       pricing: Object.freeze({
         ...optionalDecimal('inputPerMillion', option.pricing.inputPerMillion),
         ...optionalDecimal('outputPerMillion', option.pricing.outputPerMillion),

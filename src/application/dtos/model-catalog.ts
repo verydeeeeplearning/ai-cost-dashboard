@@ -4,6 +4,7 @@ import type { SeatBillingDto, SourcedTextDto } from '@/application/dtos/scenario
 import type {
   ModelMetricKind,
   ModelWeights,
+  PriceRecordPurpose,
   PriceRecordSource,
 } from '@/application/reference-data/model-catalog'
 import type { PriceAgreement } from '@/domain/services/model-catalog'
@@ -52,6 +53,10 @@ export type TokenPriceSource = PriceRecordSource | 'deployment_option'
 /** 토큰 100만 개당 단가 기록 하나다. */
 export interface TokenPriceDto {
   readonly source: TokenPriceSource
+  readonly recordPurpose?: PriceRecordPurpose
+  readonly priceRevisionId?: string | null
+  readonly outputPriceRevisionId?: string | null
+  readonly modelId?: string
   /** 원문의 모델 표기다. 대시보드 대안은 대안의 모델 표기 전체이며, 여러 모델을 함께 표기할 수 있다. */
   readonly recordedName: string
   readonly inputPerMillion: MoneyDto
@@ -75,6 +80,9 @@ export interface GpuPriceDto {
   /** 임대 대안의 과금 단위와 단가 조건이다. 구매 대안은 없다. */
   readonly billingUnit?: 'gpu_hour' | 'gpu_month'
   readonly pricingCondition?: RentalPricingCondition
+  readonly commitmentMonths?: string
+  readonly upfrontPerUnit?: MoneyDto
+  readonly billedHoursPerMonth?: string
   /** 단가의 기준이다. gpu는 GPU 1개, unit은 구성 단위 1개(GPU gpusPerUnit개)다. */
   readonly per: 'gpu' | 'unit'
   readonly price: MoneyDto
@@ -142,11 +150,13 @@ export interface CatalogModelDto {
   readonly aliases: readonly CatalogAliasDto[]
   /** 단가 행이 있는 공급 채널이다. api, gpu, seat 순서다. */
   readonly channels: readonly SupplyChannel[]
-  /** 모델 단가표의 토큰 단가다. 목록에 표시하는 대표 단가다. */
+  /** 대표 단가다. 형식 1은 모델 단가표, 형식 2는 실제 계산 가격 개정에서 읽는다. */
   readonly listPrice?: TokenPriceDto
+  /** 계산 단가가 여러 조건으로 나뉘어 있으면 대표 단가 대신 조건 선택을 안내한다. */
+  readonly priceSelectionRequired?: boolean
   /**
-   * 워크북 토큰 단가 기록 사이의 일치 여부다. 대시보드 대안의 단가는 여러 모델에 함께 적용하는 등급 단가이므로
-   * 판단에서 제외한다.
+   * 형식 1은 워크북 토큰 단가의 일치 여부다. 형식 2는 같은 실제 계산 개정의 기록만 비교하고,
+   * 정보용 과거·묶음 평균은 제외한다.
    */
   readonly priceAgreement: PriceAgreement
   /** 워크북 토큰 단가 기록(모델 단가표, 비용 분석표, 모델 조사표 순서)과 API 대안의 단가다. */
@@ -173,6 +183,7 @@ export interface UnlinkedNameDto {
 }
 
 export interface ModelCatalogDto {
+  readonly schemaVersion?: 2
   readonly release: CatalogReleaseDto
   readonly sourceNote: string
   /** 필터를 적용하기 전의 모델 수다. */

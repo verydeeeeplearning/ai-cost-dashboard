@@ -89,6 +89,17 @@ const apiOption = z.strictObject({
   ...optionBase,
   kind: z.literal('api'),
   channel: z.enum(['closed', 'open']),
+  priceReferences: z
+    .strictObject({
+      modelId: identifier,
+      inputPriceRevisionId: text.max(200),
+      outputPriceRevisionId: text.max(200),
+    })
+    .refine((refs) => refs.inputPriceRevisionId !== refs.outputPriceRevisionId, {
+      message: '입력과 출력의 가격 개정은 서로 달라야 한다.',
+      path: ['outputPriceRevisionId'],
+    })
+    .optional(),
   pricing: z.strictObject({
     inputPerMillion: decimalString.optional(),
     outputPerMillion: decimalString.optional(),

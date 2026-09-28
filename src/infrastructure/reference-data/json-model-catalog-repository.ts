@@ -68,7 +68,16 @@ async function readCatalog(releaseId: string, load: () => Promise<unknown>): Pro
     throw invalidCatalog(`모델 목록의 릴리스 ID가 다르다: ${document.releaseId}`)
   }
   try {
-    ModelNameIndex.of(document.models, document.aliases)
+    const index = ModelNameIndex.of(document.models, document.aliases)
+    if (document.schemaVersion === 2) {
+      for (const record of document.priceRecords) {
+        if (
+          record.recordPurpose === 'calculation' &&
+          index.resolve(record.modelName) !== record.modelId
+        )
+          throw invalidCatalog('계산 가격의 모델 ID와 원문 모델 이름이 다르다.')
+      }
+    }
   } catch (error) {
     if (error instanceof DomainError) {
       throw invalidCatalog(error.message)
@@ -87,6 +96,7 @@ function invalidCatalog(
 
 function toModelCatalog(document: CatalogDocument): ModelCatalog {
   return {
+    ...(document.schemaVersion === 2 ? { schemaVersion: 2 as const } : {}),
     releaseId: document.releaseId,
     sourceNote: document.sourceNote,
     models: document.models,

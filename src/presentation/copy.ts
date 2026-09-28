@@ -1339,7 +1339,7 @@ export const COPY = {
   catalogPage: {
     title: '모델·가격 목록',
     description:
-      '모델 단가표의 모델과 공급 채널별 단가를 비교한다. 워크북 시트와 대시보드 대안의 단가는 원문 기록이며 확인하지 않은 값이다. 단위가 다른 단가는 서로 환산하지 않는다.',
+      '모델과 공급 채널별 단가를 비교한다. 기준정보의 검증 상태와 가격 기록의 출처·용도를 확인한다. 단위가 다른 단가는 서로 환산하지 않는다.',
     loading: '모델 목록을 불러오는 중이다.',
     unavailable: '모델 목록 파일을 불러오지 못했다. 네트워크 연결을 확인한 뒤 다시 불러온다.',
     failed: (code: string, message: string) => `모델 목록을 불러올 수 없다(${code}): ${message}`,
@@ -1364,6 +1364,9 @@ export const COPY = {
       agreement: '단가 기록',
       note: '입력 단가와 출력 단가는 모델 단가표의 토큰 100만 개당 단가다. 단가 기록은 워크북 시트 3곳(모델 단가표, 비용 분석표, 모델 조사표)의 토큰 단가가 서로 같은지 표시한다. 목록의 단가는 기준정보 통화(USD)로 표시하며, 표시 통화를 원화로 바꿔도 환산하지 않는다.',
       noPrice: '없음',
+      selectPrice: '조건 선택',
+      currentNote:
+        '과거 기록과 묶음 평균은 정보용으로 표시하고, 현재 계산 가격의 일치 여부에서 제외한다.',
       companyLine: (company: string, weights: string) => `${company} · ${weights}`,
     },
     agreement: {
@@ -1381,6 +1384,9 @@ export const COPY = {
       useCase: '적합한 용도',
       capabilities: '주요 기능',
       pricesTitle: '채널별 단가 비교',
+      selectPrice: '채널·리전·가격 조건을 정한 뒤 계산 단가를 선택한다.',
+      calculationInconsistent: (count: number) =>
+        `같은 계산 가격 개정의 단가 기록 ${count}건이 서로 다르다.`,
       channelColumn: '채널',
       recordColumn: '기록',
       priceColumn: '단가와 단위',
@@ -1426,7 +1432,16 @@ export const COPY = {
         cost_analysis: '비용 분석표',
         research: '모델 조사표',
         deployment_option: '대시보드 대안',
+        published_price: '발행 가격',
       },
+      purposes: {
+        calculation: '계산 가격',
+        historical: '정보용 과거 기록',
+        bundle_average: '정보용 묶음 평균',
+      },
+      commitmentMonths: (months: string) => `${months}개월 약정`,
+      upfrontPerUnit: (amount: string) => `구성 단위 선납액 ${amount}`,
+      billedHoursPerMonth: (hours: string) => `월 과금 시간 ${hours}시간`,
       recordedName: (name: string) => `원문 표기: ${name}`,
       optionModels: (names: string) => `모델 표기: ${names}`,
       perGpu: 'GPU 1개',

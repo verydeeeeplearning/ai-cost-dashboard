@@ -101,6 +101,12 @@ interface OptionTemplateBase {
 export interface ApiOptionTemplate extends OptionTemplateBase {
   readonly kind: 'api'
   readonly channel: ApiChannel
+  /** 입력과 출력은 별도 가격 개정이며, 실제 계산에 사용한 개정을 가리킨다. */
+  readonly priceReferences?: {
+    readonly modelId: string
+    readonly inputPriceRevisionId: string
+    readonly outputPriceRevisionId: string
+  }
   readonly pricing: TokenPricing & {
     readonly note?: string
     readonly cache?: { readonly note?: string }

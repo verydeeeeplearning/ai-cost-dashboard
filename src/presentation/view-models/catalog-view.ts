@@ -59,9 +59,9 @@ export function channelLabel(channel: SupplyChannel): string {
   return copy.channels[channel]
 }
 
-/** 워크북 토큰 단가 기록의 요약이다. 대시보드 대안의 단가는 기록 수에 포함하지 않는다. */
+/** 형식 1은 워크북 기록, 형식 2는 같은 계산 가격 개정 기록의 일치 여부를 요약한다. */
 export function agreementText(model: CatalogModelDto): string {
-  const count = workbookPriceCount(model)
+  const count = priceRecordCount(model)
   switch (model.priceAgreement) {
     case 'none':
       return copy.agreement.none
@@ -74,9 +74,12 @@ export function agreementText(model: CatalogModelDto): string {
   }
 }
 
-/** 워크북 토큰 단가 기록 수다. 단가 기록 불일치 안내에 사용한다. */
-export function workbookPriceCount(model: CatalogModelDto): number {
-  return model.tokenPrices.filter(({ source }) => source !== 'deployment_option').length
+/** 해당 형식에서 단가의 일치 여부를 확인한 기록 수다. */
+export function priceRecordCount(model: CatalogModelDto): number {
+  const modern = model.tokenPrices.some(({ recordPurpose }) => recordPurpose !== undefined)
+  return model.tokenPrices.filter(({ source, recordPurpose }) =>
+    modern ? recordPurpose === 'calculation' : source !== 'deployment_option',
+  ).length
 }
 
 export function metricLabel(metric: ModelMetricDto): string {
@@ -101,6 +104,7 @@ function tokenRow(model: CatalogModelDto, price: TokenPriceDto, index: number): 
     channel: channelLabel('api'),
     record: option === undefined ? copy.price.sources[price.source] : option.name,
     details: [
+      ...(price.recordPurpose === undefined ? [] : [copy.price.purposes[price.recordPurpose]]),
       ...(option === undefined ? [] : [copy.price.sources.deployment_option]),
       ...recordedNameDetail(model, price.recordedName, option === undefined),
       ...sourceDetails(price),
@@ -120,14 +124,22 @@ function gpuRow(model: CatalogModelDto, price: GpuPriceDto, index: number): Chan
       copy.price.sources.deployment_option,
       ...recordedNameDetail(model, price.recordedName, false),
       price.hardware,
+      ...(price.upfrontPerUnit === undefined
+        ? []
+        : [copy.price.upfrontPerUnit(formatUnitPrice(price.upfrontPerUnit))]),
+      ...(price.billedHoursPerMonth === undefined
+        ? []
+        : [copy.price.billedHoursPerMonth(price.billedHoursPerMonth)]),
       ...sourceDetails(price),
     ],
     price: formatUnitPrice(price.price),
     unit:
-      price.pricingCondition === undefined
+      price.commitmentMonths === undefined && price.pricingCondition === undefined
         ? unit
         : joined([
-            PRICING_CONDITION_LABELS[price.pricingCondition] ?? price.pricingCondition,
+            price.commitmentMonths === undefined
+              ? (PRICING_CONDITION_LABELS[price.pricingCondition!] ?? price.pricingCondition!)
+              : copy.price.commitmentMonths(price.commitmentMonths),
             unit,
           ]),
   }

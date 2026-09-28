@@ -10,5 +10,5 @@ export interface ParsedReferenceRelease {
 /** 번들 JSON을 검증하는 포트다. 검증에 실패하면, REFERENCE_DATA_INVALID 오류를 발생시킨다. */
 export interface ReferenceReleaseParser {
   parseRelease(raw: unknown): ParsedReferenceRelease
-  parseCatalog(releaseId: string, raw: unknown): Promise<void>
+  parseCatalog(releaseId: string, raw: unknown, releaseDocument: unknown): Promise<void>
 }

@@ -33,6 +33,47 @@ const priceRecord = z.strictObject({
   note: text.optional(),
 })
 
+const revisionId = text.max(200)
+const modernPriceBase = {
+  modelName: text,
+  source: z.enum(['model_price_sheet', 'cost_analysis', 'research', 'published_price']),
+  inputPerMillion: decimalString,
+  outputPerMillion: decimalString,
+  sourceRef: text,
+  note: text.optional(),
+}
+const modernPriceRecord = z.discriminatedUnion('recordPurpose', [
+  z
+    .strictObject({
+      ...modernPriceBase,
+      recordPurpose: z.literal('calculation'),
+      modelId: identifier,
+      optionId: identifier,
+      priceRevisionId: revisionId,
+      outputPriceRevisionId: revisionId,
+    })
+    .refine((record) => record.priceRevisionId !== record.outputPriceRevisionId, {
+      message: '입력과 출력의 가격 개정은 서로 달라야 한다.',
+      path: ['outputPriceRevisionId'],
+    }),
+  z.strictObject({
+    ...modernPriceBase,
+    recordPurpose: z.literal('historical'),
+    priceRevisionId: revisionId.nullable(),
+    outputPriceRevisionId: revisionId.nullable().optional(),
+    modelId: identifier.optional(),
+    optionId: identifier.optional(),
+  }),
+  z.strictObject({
+    ...modernPriceBase,
+    recordPurpose: z.literal('bundle_average'),
+    priceRevisionId: z.null(),
+    outputPriceRevisionId: z.null().optional(),
+    modelId: identifier.optional(),
+    optionId: identifier.optional(),
+  }),
+])
+
 const profile = z.strictObject({
   modelName: text,
   sourceRef: text,
@@ -60,16 +101,27 @@ const metric = z.union([
   z.strictObject({ ...metricBase, kind: z.enum(['context_window', 'max_output', 'speed']) }),
 ])
 
-export const catalogDocumentSchema = z.strictObject({
-  schemaVersion: z.literal(1),
+const catalogBase = {
   releaseId: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, '릴리스 ID 형식이 아니다'),
   sourceNote: text,
   models: z.array(model).min(1),
   aliases: z.array(alias),
-  priceRecords: z.array(priceRecord),
   profiles: z.array(profile),
   metrics: z.array(metric),
   nameNotes: z.array(z.strictObject({ name: text, note: text })),
-})
+}
+
+export const catalogDocumentSchema = z.discriminatedUnion('schemaVersion', [
+  z.strictObject({
+    ...catalogBase,
+    schemaVersion: z.literal(1),
+    priceRecords: z.array(priceRecord),
+  }),
+  z.strictObject({
+    ...catalogBase,
+    schemaVersion: z.literal(2),
+    priceRecords: z.array(modernPriceRecord),
+  }),
+])
 
 export type CatalogDocument = z.infer<typeof catalogDocumentSchema>

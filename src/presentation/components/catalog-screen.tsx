@@ -22,7 +22,7 @@ import {
   formatUnitPrice,
   metricLabel,
   tokenPriceText,
-  workbookPriceCount,
+  priceRecordCount,
 } from '@/presentation/view-models/catalog-view'
 import { tierLabel } from '@/presentation/view-models/format'
 import { settle, type ScreenErrorDto } from '@/presentation/view-models/screen-result'
@@ -195,6 +195,7 @@ export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScr
                   shownId={shown?.id}
                   onSelect={select}
                   tableRef={tableRef}
+                  modern={catalog.schemaVersion === 2}
                 />
               )}
             </section>
@@ -278,9 +279,10 @@ interface ModelTableProps {
   readonly onSelect: (id: string) => void
   /** 다시 불러온 뒤 초점을 옮길 표다. 표는 초점 순서에 넣지 않고 코드로만 초점을 받는다. */
   readonly tableRef: RefObject<HTMLTableElement | null>
+  readonly modern: boolean
 }
 
-function ModelTable({ models, shownId, onSelect, tableRef }: ModelTableProps) {
+function ModelTable({ models, shownId, onSelect, tableRef, modern }: ModelTableProps) {
   return (
     <ScrollRegion label={COPY.scrollRegion.table(copy.table.caption)} className={styles.tableWrap}>
       <table ref={tableRef} tabIndex={-1} className={styles.table}>
@@ -320,12 +322,16 @@ function ModelTable({ models, shownId, onSelect, tableRef }: ModelTableProps) {
                 <td>{tierLabel(model.qualityTier)}</td>
                 <td className={styles.number}>
                   {model.listPrice === undefined
-                    ? copy.table.noPrice
+                    ? model.priceSelectionRequired
+                      ? copy.table.selectPrice
+                      : copy.table.noPrice
                     : formatUnitPrice(model.listPrice.inputPerMillion)}
                 </td>
                 <td className={styles.number}>
                   {model.listPrice === undefined
-                    ? copy.table.noPrice
+                    ? model.priceSelectionRequired
+                      ? copy.table.selectPrice
+                      : copy.table.noPrice
                     : formatUnitPrice(model.listPrice.outputPerMillion)}
                 </td>
                 <td>
@@ -348,7 +354,7 @@ function ModelTable({ models, shownId, onSelect, tableRef }: ModelTableProps) {
           })}
         </tbody>
       </table>
-      <p className={styles.note}>{copy.table.note}</p>
+      <p className={styles.note}>{modern ? copy.table.currentNote : copy.table.note}</p>
     </ScrollRegion>
   )
 }
@@ -407,9 +413,16 @@ function ModelDetail({ model, crossoverHref, panelRef, headingRef }: ModelDetail
           <h3 id={pricesId} className={styles.blockTitle}>
             {copy.detail.pricesTitle}
           </h3>
+          {model.priceSelectionRequired ? (
+            <p role="note" className={styles.note}>
+              {copy.detail.selectPrice}
+            </p>
+          ) : null}
           {model.priceAgreement === 'inconsistent' ? (
             <p role="note" className={styles.warning}>
-              {copy.detail.inconsistent(workbookPriceCount(model))}
+              {model.priceSelectionRequired === undefined
+                ? copy.detail.inconsistent(priceRecordCount(model))
+                : copy.detail.calculationInconsistent(priceRecordCount(model))}
             </p>
           ) : null}
           {rows.length === 0 ? (
@@ -585,7 +598,14 @@ function UnlinkedNames({ names }: { readonly names: readonly UnlinkedNameDto[] }
                         <span key={index} className={styles.line}>
                           {copy.unlinked.price(
                             copy.price.sources[price.source],
-                            tokenPriceText(price),
+                            [
+                              price.recordPurpose === undefined
+                                ? ''
+                                : copy.price.purposes[price.recordPurpose],
+                              tokenPriceText(price),
+                            ]
+                              .filter(Boolean)
+                              .join(' · '),
                           )}
                         </span>
                       ))}

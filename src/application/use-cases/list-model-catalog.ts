@@ -34,6 +34,7 @@ import type {
   SeatOptionTemplate,
 } from '@/application/reference-data/reference-release'
 import { runUseCase } from '@/application/scenario/prepare-scenario'
+import { validateModelCatalogPrices } from '@/application/reference-data/validate-model-catalog-prices'
 import { ModelNameIndex, priceAgreementOf } from '@/domain/services/model-catalog'
 import type { Decimal } from '@/domain/value-objects/decimal'
 
@@ -45,6 +46,7 @@ const SOURCE_ORDER: Readonly<Record<PriceRecordSource, number>> = Object.freeze(
   model_price_sheet: 0,
   cost_analysis: 1,
   research: 2,
+  published_price: 3,
 })
 
 type ToMoney = (amount: Decimal) => MoneyDto
@@ -98,6 +100,7 @@ function catalogView(
   query: ModelCatalogQuery,
 ): ModelCatalogDto {
   const index = ModelNameIndex.of(catalog.models, catalog.aliases)
+  validateModelCatalogPrices(release, catalog)
   const money: ToMoney = (amount) => ({ amount: amount.toString(), currency: release.currency })
   const linked = new Map<string, ModelRecords>(
     catalog.models.map(({ id }) => [id, emptyModelRecords()]),
@@ -150,15 +153,29 @@ function catalogView(
       if (target === undefined) {
         addOption(unlinkedOf(name).options, ref)
       } else if (addOption(target.options, ref)) {
-        addOptionPrices(target, option, ref, money)
+        addOptionPrices(
+          target,
+          option,
+          ref,
+          money,
+          catalog.schemaVersion === 2,
+          index.resolve(name),
+        )
       }
     }
   }
 
   const models = catalog.models.map((model) =>
-    modelDto(model, linked.get(model.id) ?? emptyModelRecords(), catalog.aliases, money),
+    modelDto(
+      model,
+      linked.get(model.id) ?? emptyModelRecords(),
+      catalog.aliases,
+      money,
+      catalog.schemaVersion === 2,
+    ),
   )
   return {
+    ...(catalog.schemaVersion === 2 ? { schemaVersion: 2 as const } : {}),
     release: {
       releaseId: release.releaseId,
       title: release.title,
@@ -201,10 +218,12 @@ function addOptionPrices(
   option: DeploymentOptionTemplate,
   ref: CatalogOptionRefDto,
   money: ToMoney,
+  modern: boolean,
+  modelId: string | undefined,
 ): void {
   switch (option.kind) {
     case 'api': {
-      const price = apiOptionPrice(option, ref, money)
+      const price = apiOptionPrice(option, ref, money, modern, modelId)
       if (price !== undefined) {
         target.optionTokenPrices.push(price)
       }
@@ -223,11 +242,21 @@ function modelDto(
   records: ModelRecords,
   aliases: readonly CatalogAlias[],
   money: ToMoney,
+  modern: boolean,
 ): CatalogModelDto {
-  const workbookPrices = sortedBySource(records.workbookPrices).map((record) =>
-    workbookPriceDto(record, money),
+  const workbookPrices = (
+    modern ? records.workbookPrices : sortedBySource(records.workbookPrices)
+  ).map((record) => workbookPriceDto(record, money))
+  const current = records.optionTokenPrices.filter((price) => price.recordPurpose === 'calculation')
+  const choices = new Set(
+    current.map((price) => JSON.stringify([price.priceRevisionId, price.outputPriceRevisionId])),
   )
-  const listPrice = workbookPrices.find(({ source }) => source === 'model_price_sheet')
+  const listPrice = modern
+    ? choices.size === 1
+      ? current[0]
+      : undefined
+    : workbookPrices.find(({ source }) => source === 'model_price_sheet')
+  const tokenPrices = [...workbookPrices, ...records.optionTokenPrices]
   const rows: Readonly<Record<SupplyChannel, number>> = {
     api: workbookPrices.length + records.optionTokenPrices.length,
     gpu: records.gpuPrices.length,
@@ -247,8 +276,11 @@ function modelDto(
       .map((alias) => ({ name: alias.name, ...sourceOf(alias) })),
     channels: SUPPLY_CHANNELS.filter((channel) => rows[channel] > 0),
     ...(listPrice === undefined ? {} : { listPrice }),
-    priceAgreement: priceAgreementOf(records.workbookPrices),
-    tokenPrices: [...workbookPrices, ...records.optionTokenPrices],
+    ...(modern ? { priceSelectionRequired: choices.size > 1 } : {}),
+    priceAgreement: modern
+      ? calculationPriceAgreement(tokenPrices)
+      : priceAgreementOf(records.workbookPrices),
+    tokenPrices,
     gpuPrices: records.gpuPrices,
     seatPrices: records.seatPrices,
     options: records.options,
@@ -276,9 +308,10 @@ function unlinkedNameDto(
     name,
     ...(note === undefined ? {} : { note }),
     sourceRefs: [...records.sourceRefs],
-    tokenPrices: sortedBySource(records.workbookPrices).map((record) =>
-      workbookPriceDto(record, money),
-    ),
+    tokenPrices: (catalog.schemaVersion === 2
+      ? records.workbookPrices
+      : sortedBySource(records.workbookPrices)
+    ).map((record) => workbookPriceDto(record, money)),
     options: records.options,
   }
 }
@@ -293,6 +326,16 @@ function workbookPriceDto(record: CatalogPriceRecord, money: ToMoney): TokenPric
     recordedName: record.modelName,
     inputPerMillion: money(record.inputPerMillion),
     outputPerMillion: money(record.outputPerMillion),
+    ...(record.recordPurpose === undefined
+      ? {}
+      : {
+          recordPurpose: record.recordPurpose,
+          priceRevisionId: record.priceRevisionId ?? null,
+          ...(record.outputPriceRevisionId === undefined
+            ? {}
+            : { outputPriceRevisionId: record.outputPriceRevisionId }),
+          ...(record.modelId === undefined ? {} : { modelId: record.modelId }),
+        }),
     ...sourceOf(record),
   }
 }
@@ -302,6 +345,8 @@ function apiOptionPrice(
   option: ApiOptionTemplate,
   ref: CatalogOptionRefDto,
   money: ToMoney,
+  modern: boolean,
+  modelId: string | undefined,
 ): TokenPriceDto | undefined {
   const { inputPerMillion, outputPerMillion } = option.pricing
   if (inputPerMillion === undefined || outputPerMillion === undefined) {
@@ -312,9 +357,42 @@ function apiOptionPrice(
     recordedName: option.model,
     inputPerMillion: money(inputPerMillion),
     outputPerMillion: money(outputPerMillion),
+    ...(modern
+      ? option.priceReferences !== undefined && option.priceReferences.modelId === modelId
+        ? {
+            recordPurpose: 'calculation' as const,
+            modelId: option.priceReferences.modelId,
+            priceRevisionId: option.priceReferences.inputPriceRevisionId,
+            outputPriceRevisionId: option.priceReferences.outputPriceRevisionId,
+          }
+        : { recordPurpose: 'bundle_average' as const, priceRevisionId: null }
+      : {}),
     ...sourceOf(option.pricing),
     option: ref,
   }
+}
+
+/** 정보용 과거 기록은 비교하지 않고, 같은 입력·출력 개정의 계산 가격만 비교한다. */
+function calculationPriceAgreement(
+  prices: readonly TokenPriceDto[],
+): CatalogModelDto['priceAgreement'] {
+  const current = prices.filter((price) => price.recordPurpose === 'calculation')
+  if (current.length === 0) return 'none'
+  const groups = new Map<string, TokenPriceDto>()
+  for (const price of current) {
+    const key = JSON.stringify([price.priceRevisionId, price.outputPriceRevisionId])
+    const previous = groups.get(key)
+    if (
+      previous !== undefined &&
+      (previous.inputPerMillion.amount !== price.inputPerMillion.amount ||
+        previous.outputPerMillion.amount !== price.outputPerMillion.amount ||
+        previous.inputPerMillion.currency !== price.inputPerMillion.currency ||
+        previous.outputPerMillion.currency !== price.outputPerMillion.currency)
+    )
+      return 'inconsistent'
+    groups.set(key, price)
+  }
+  return current.length === 1 ? 'single' : 'consistent'
 }
 
 /** GPU 대안의 단가다. 임대 대안은 단가 조건마다 행을 만들고, 단가가 없는 조건은 행을 만들지 않는다. */
@@ -347,6 +425,15 @@ function gpuOptionPrices(
             acquisition: 'rental' as const,
             billingUnit: acquisition.billingUnit,
             pricingCondition: entry.pricingCondition,
+            ...(entry.commitmentMonths === undefined
+              ? {}
+              : { commitmentMonths: entry.commitmentMonths.toString() }),
+            ...(entry.upfrontPerUnit === undefined
+              ? {}
+              : { upfrontPerUnit: money(entry.upfrontPerUnit) }),
+            ...(entry.billedHoursPerMonth === undefined
+              ? {}
+              : { billedHoursPerMonth: entry.billedHoursPerMonth.toString() }),
             ...unitPrice,
             ...sourceOf(entry),
           },

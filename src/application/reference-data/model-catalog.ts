@@ -8,7 +8,10 @@ export type ModelWeights = 'open' | 'closed'
  * 토큰 단가 기록의 출처 시트다. model_price_sheet는 모델 단가표(AI Source Model Cost Data Colle), cost_analysis는
  * 비용 분석표(Cost Analysis), research는 모델 조사표(AI Models Competitive Research)다.
  */
-export type PriceRecordSource = 'model_price_sheet' | 'cost_analysis' | 'research'
+export type PriceRecordSource =
+  'model_price_sheet' | 'cost_analysis' | 'research' | 'published_price'
+
+export type PriceRecordPurpose = 'calculation' | 'historical' | 'bundle_average'
 
 export type ModelMetricKind = 'context_window' | 'max_output' | 'speed' | 'benchmark'
 
@@ -41,6 +44,13 @@ export interface CatalogPriceRecord {
   readonly outputPerMillion: Decimal
   readonly sourceRef: string
   readonly note?: string
+  /** 형식 2는 실제 계산 단가와 정보용 과거·묶음 기록을 구분한다. */
+  readonly recordPurpose?: PriceRecordPurpose
+  /** 토큰 입력 항목의 개정이다. 정보용 워크북·묶음 평균은 null이다. */
+  readonly priceRevisionId?: string | null
+  readonly outputPriceRevisionId?: string | null
+  readonly modelId?: string
+  readonly optionId?: string
 }
 
 /** 모델 조사표의 기록이다. 모든 값은 원문 표기다. */
@@ -76,6 +86,8 @@ export interface CatalogNameNote {
 
 /** 기준정보 릴리스 하나의 모델 목록이다. */
 export interface ModelCatalog {
+  /** 구형 형식 1은 이 필드를 추가하지 않고 기존 읽기 결과를 유지한다. */
+  readonly schemaVersion?: 2
   readonly releaseId: string
   readonly sourceNote: string
   readonly models: readonly CatalogModel[]

@@ -93,6 +93,56 @@ describe('단가 문구', () => {
 })
 
 describe('모델의 단가 기록 요약과 채널별 단가 행', () => {
+  it('GPU 단가 행은 실제 약정 개월과 구성 선납액·월 과금 시간을 표시한다', async () => {
+    const model = (await catalogFixture()).models[0]!
+    const modern = {
+      ...model,
+      tokenPrices: [],
+      seatPrices: [],
+      gpuPrices: [
+        {
+          ...model.gpuPrices[0]!,
+          per: 'unit' as const,
+          gpusPerUnit: '8',
+          pricingCondition: 'reserved_3_year' as const,
+          commitmentMonths: '6',
+          upfrontPerUnit: usd('120'),
+          billedHoursPerMonth: '720',
+        },
+      ],
+    }
+    const row = channelPriceRows(modern)[0]!
+    expect(row.unit).toBe('6개월 약정 · 구성 단위(GPU 8개) 시간당')
+    expect(row.details).toContain('구성 단위 선납액 $120')
+    expect(row.details).toContain('월 과금 시간 720시간')
+  })
+
+  it('형식 2는 계산 가격만 일치 여부에 포함하고 기록의 용도를 표시한다', async () => {
+    const model = (await catalogFixture()).models[0]!
+    const base = model.tokenPrices[0]!
+    const modern = {
+      ...model,
+      priceAgreement: 'single' as const,
+      tokenPrices: [
+        { ...base, recordPurpose: 'historical' as const, priceRevisionId: null },
+        { ...base, recordPurpose: 'bundle_average' as const, priceRevisionId: null },
+        {
+          ...base,
+          source: 'published_price' as const,
+          recordPurpose: 'calculation' as const,
+          priceRevisionId: 'current-input',
+          outputPriceRevisionId: 'current-output',
+        },
+      ],
+    }
+    expect(agreementText(modern)).toBe('1건')
+    expect(
+      channelPriceRows(modern)
+        .slice(0, 3)
+        .map(({ details }) => details[0]),
+    ).toEqual(['정보용 과거 기록', '정보용 묶음 평균', '계산 가격'])
+  })
+
   it('워크북 단가 기록의 일치 여부와 기록 수를 요약한다', async () => {
     // Arrange
     const catalog = await catalogFixture()

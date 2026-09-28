@@ -2,7 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type { ModelCatalogDto, ModelCatalogQuery } from '@/application/dtos/model-catalog'
-import { ApplicationError, failure, type Result } from '@/application/errors'
+import { ApplicationError, failure, success, valueOrThrow, type Result } from '@/application/errors'
 import { CatalogScreen, type CatalogServices } from '@/presentation/components/catalog-screen'
 import { catalogLister } from '../../../support/presentation'
 
@@ -53,6 +53,38 @@ function deferred() {
 }
 
 describe('CatalogScreen 모델 목록', () => {
+  it('대표 단가의 조건이 여러 개면 가격 자리에 조건 선택을 표시하고 기록 용도를 설명한다', async () => {
+    const base = valueOrThrow(await catalogLister().execute({ releaseId: RELEASE_ID }))
+    const { listPrice: _listPrice, ...alpha } = base.models[0]!
+    expect(_listPrice).toBeDefined()
+    const modern: ModelCatalogDto = {
+      ...base,
+      schemaVersion: 2,
+      models: [
+        {
+          ...alpha,
+          priceSelectionRequired: true,
+          priceAgreement: 'none',
+          tokenPrices: alpha.tokenPrices.map((price) => ({
+            ...price,
+            recordPurpose: 'historical',
+            priceRevisionId: null,
+          })),
+        },
+      ],
+    }
+    setup(() => Promise.resolve(success(modern)))
+    const row = within(await modelTable()).getAllByRole('row')[1]!
+    expect(within(row).getAllByText('조건 선택')).toHaveLength(2)
+    expect(screen.getByText('채널·리전·가격 조건을 정한 뒤 계산 단가를 선택한다.')).toBeVisible()
+    expect(screen.getAllByText('정보용 과거 기록').length).toBeGreaterThan(0)
+    expect(
+      screen.getByText(
+        '과거 기록과 묶음 평균은 정보용으로 표시하고, 현재 계산 가격의 일치 여부에서 제외한다.',
+      ),
+    ).toBeVisible()
+  })
+
   it('모델 목록을 모델 단가표 순서로 표시하고, 표시한 모델 수와 단가 기록 불일치 수를 알린다', async () => {
     // Act
     const { list } = setup()
