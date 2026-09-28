@@ -3,7 +3,7 @@ import { PlatformError } from '@/application/platform/platform-errors'
 import type { ServerCatalog, ServerContainer } from '@/infrastructure/config/server-container'
 import { defineRoute, type RouteHandler } from '@/infrastructure/http/route'
 
-const CURRENT_CACHE = 'public, max-age=60, s-maxage=300'
+const CURRENT_CACHE = 'no-store'
 const RELEASE_CACHE = 'public, max-age=3600, s-maxage=86400'
 
 function catalogOf(container: ServerContainer): ServerCatalog {

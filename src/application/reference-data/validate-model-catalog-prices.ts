@@ -37,7 +37,6 @@ export function validateModelCatalogPrices(release: ReferenceRelease, catalog: M
     identities.set(id, identity)
   }
   for (const option of release.options) {
-    if (option.kind !== 'api' && option.kind !== 'gpu') continue
     if (option.priceSelection !== undefined) {
       const selection = option.priceSelection
       try {

@@ -49,14 +49,14 @@ describe('공개 기준정보 API(A2~A4)', () => {
     await database.close()
   })
 
-  it('A2는 기본 릴리스의 요약과 내용 해시를 반환하고, 공개 캐시 머리글을 설정한다', async () => {
+  it('A2는 현재 포인터의 요약과 내용 해시를 no-store로 반환한다', async () => {
     const response = await callRoute(
       createCurrentCatalogRoute(container),
       new Request('http://localhost:3000/api/catalog/current'),
     )
 
     expect(response.status).toBe(200)
-    expect(response.headers.get('cache-control')).toBe('public, max-age=60, s-maxage=300')
+    expect(response.headers.get('cache-control')).toBe('no-store')
     expect(response.body).toMatchObject({
       releaseId: RELEASE_ID,
       title: workbookRelease.title,
@@ -114,7 +114,7 @@ describe('공개 기준정보 API(A2~A4)', () => {
 
     expect(response.status).toBe(200)
     expect(response.body).toEqual(expected)
-    expect(response.headers.get('cache-control')).toContain('public')
+    expect(response.headers.get('cache-control')).toBe('no-store')
   })
 
   it('플랫폼 설정이 없으면, A2~A4는 503 PLATFORM_NOT_CONFIGURED다', async () => {

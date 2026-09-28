@@ -133,7 +133,107 @@ function ruleIssues(document: Document): FieldIssue[] {
     ...crossoverIssues(document),
     ...assumptionIssues(document),
     ...exchangeRateIssues(document),
+    ...publicationIssues(document),
   ]
+}
+
+function publicationIssues(document: Document): FieldIssue[] {
+  if (document.schemaVersion !== 3) return []
+  const { scope, basePublicReleaseId, contractPolicy, referenceRevisionIds } = document.publication
+  const issues = duplicateIssues(
+    referenceRevisionIds,
+    (index) => `publication.referenceRevisionIds.${index}`,
+  )
+  const publicScope = scope.kind === 'public'
+  if (
+    publicScope
+      ? basePublicReleaseId !== null || contractPolicy !== null
+      : basePublicReleaseId === null || contractPolicy === null
+  ) {
+    issues.push(
+      issue(
+        'publication',
+        'SCOPE_MISMATCH',
+        '조직 발행만 공개 기준 버전과 계약 정책을 지정해야 한다.',
+      ),
+    )
+  }
+  for (const [index, option] of document.deploymentOptions.entries()) {
+    const path = `deploymentOptions.${index}.priceSelection`
+    const selection = option.priceSelection
+    if (selection === undefined) {
+      if (!publicScope)
+        issues.push(
+          issue(path, 'REQUIRED', '조직 발행의 계산은 계약 정책을 적용하는 가격 선택이 필요하다.'),
+        )
+      continue
+    }
+    const query = selection.query
+    if (
+      query.scope.kind !== scope.kind ||
+      (query.scope.kind === 'organization' &&
+        scope.kind === 'organization' &&
+        query.scope.organizationId !== scope.organizationId) ||
+      (publicScope ? query.contractPolicy !== undefined : query.contractPolicy !== contractPolicy)
+    ) {
+      issues.push(
+        issue(
+          `${path}.query`,
+          'SCOPE_MISMATCH',
+          '가격 조회는 발행 범위와 계약 정책이 같아야 한다.',
+        ),
+      )
+    }
+    for (const [revisionIndex, revision] of selection.revisions.entries()) {
+      if (!referenceRevisionIds.includes(revision.id)) {
+        issues.push(
+          issue(
+            `${path}.revisions.${revisionIndex}.id`,
+            'REFERENCE_NOT_FOUND',
+            '가격 개정이 발행 항목에 없다.',
+          ),
+        )
+      }
+      if (
+        revision.scope.kind === 'organization' &&
+        (publicScope ||
+          scope.kind !== 'organization' ||
+          revision.scope.organizationId !== scope.organizationId)
+      ) {
+        issues.push(
+          issue(
+            `${path}.revisions.${revisionIndex}.scope`,
+            'SCOPE_MISMATCH',
+            '다른 조직의 가격 개정을 읽을 수 없다.',
+          ),
+        )
+      }
+      if (
+        revision.conversionFxRevisionId !== null &&
+        !referenceRevisionIds.includes(revision.conversionFxRevisionId)
+      ) {
+        issues.push(
+          issue(
+            `${path}.revisions.${revisionIndex}.conversionFxRevisionId`,
+            'REFERENCE_NOT_FOUND',
+            '환율 개정이 발행 항목에 없다.',
+          ),
+        )
+      }
+    }
+    for (const rate of query.conversionRates ?? []) {
+      if (!referenceRevisionIds.includes(rate.revisionId)) {
+        issues.push(
+          issue(
+            `${path}.query.conversionRates`,
+            'REFERENCE_NOT_FOUND',
+            '환율 개정이 발행 항목에 없다.',
+          ),
+        )
+      }
+    }
+  }
+  return issues
 }
 
 /** 환율은 0보다 커야 하고, 릴리스 통화가 아닌 통화마다 하나만 기록한다. */
@@ -354,7 +454,7 @@ function recurringCostIssues(option: OptionDocument, base: string): FieldIssue[]
 
 function priceRuleIssues(option: OptionDocument, base: string): FieldIssue[] {
   if (option.kind === 'seat') {
-    return seatPriceIssues(option, base)
+    return [...seatPriceIssues(option, base), ...priceSelectionIssues(option, base)]
   }
   if (option.kind === 'api') {
     const { inputPerMillion, outputPerMillion, sourceRef, cache, batch } = option.pricing
@@ -428,10 +528,7 @@ function priceRuleIssues(option: OptionDocument, base: string): FieldIssue[] {
   ]
 }
 
-function priceSelectionIssues(
-  option: Extract<OptionDocument, { kind: 'api' | 'gpu' }>,
-  path: string,
-): FieldIssue[] {
+function priceSelectionIssues(option: OptionDocument, path: string): FieldIssue[] {
   if (option.priceSelection === undefined) return []
   try {
     validatePriceSelectionOwner(option.priceSelection, option.id)
@@ -789,6 +886,15 @@ function toReferenceRelease(document: Document): ReferenceRelease {
     priceAsOf: document.priceAsOf,
     verification: document.verification,
     sourceNote: document.sourceNote,
+    ...(document.schemaVersion === 3
+      ? {
+          publication: Object.freeze({
+            ...document.publication,
+            scope: Object.freeze({ ...document.publication.scope }),
+            referenceRevisionIds: Object.freeze([...document.publication.referenceRevisionIds]),
+          }),
+        }
+      : {}),
     workloadSets: freezeAll(document.workloadSets.map(toWorkloadSet)),
     gpuSizing: Object.freeze({
       headroomFactor: sourcedDecimal(document.gpuSizing.headroomFactor),
@@ -968,6 +1074,7 @@ function toOptionTemplate(option: OptionDocument): DeploymentOptionTemplate {
     return {
       ...base,
       kind: 'seat',
+      ...optional('priceSelection', option.priceSelection),
       ...(option.minimumSeats === undefined
         ? {}
         : { minimumSeats: sourcedDecimal(option.minimumSeats) }),

@@ -26,6 +26,18 @@ import { CryptoTokenGenerator } from '@/infrastructure/system/crypto-token-gener
 import { createImportApiRoute } from './import-api'
 import { createOrganizationApiRoutes, type OrganizationApiRouteId } from './organization-api'
 import { createPlatformRoleApiRoutes, type PlatformRoleRouteId } from './platform-role-api'
+import { createPublishedCatalogRoutes } from './published-catalog'
+
+let publishedCatalogRoutes: ReturnType<typeof createPublishedCatalogRoutes> | null = null
+export function publishedCatalogRoute(id: 'P1' | 'P14'): RouteHandler {
+  return (request, context) => {
+    publishedCatalogRoutes ??= createPublishedCatalogRoutes(
+      getServerContainer(),
+      identityDependencies(),
+    )
+    return publishedCatalogRoutes[id](request, context)
+  }
+}
 
 let routes: ReturnType<typeof createOrganizationApiRoutes> | null = null
 let roleRoutes: ReturnType<typeof createPlatformRoleApiRoutes> | null = null

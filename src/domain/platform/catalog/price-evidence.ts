@@ -8,16 +8,18 @@ export function priceEvidenceInputs(
 ): EvidenceInput[] {
   const { price } = resolved
   const unit =
-    price.dimension === 'request'
-      ? 'requests'
-      : price.dimension === 'purchase'
-        ? price.conditions.gpusPerUnit === undefined
-          ? 'GPUs'
-          : 'units'
-        : price.dimension.startsWith('gpu_')
-          ? (price.conditions.gpusPerUnit === undefined ? 'GPU-' : 'unit-') +
-            (price.dimension === 'gpu_hour' ? 'hours' : 'months')
-          : 'tokens'
+    price.dimension === 'seat_month'
+      ? 'seat-months'
+      : price.dimension === 'request'
+        ? 'requests'
+        : price.dimension === 'purchase'
+          ? price.conditions.gpusPerUnit === undefined
+            ? 'GPUs'
+            : 'units'
+          : price.dimension.startsWith('gpu_')
+            ? (price.conditions.gpusPerUnit === undefined ? 'GPU-' : 'unit-') +
+              (price.dimension === 'gpu_hour' ? 'hours' : 'months')
+            : 'tokens'
   const inputs = [
     evidenceInput('priceRevisionId', price.id, undefined, price.id),
     evidenceInput('nativeRate', price.rate, price.currency, price.id),

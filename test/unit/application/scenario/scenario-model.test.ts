@@ -320,6 +320,31 @@ describe('buildScenarioModel', () => {
 })
 
 describe('buildScenarioModel 좌석형 대안', () => {
+  it('조직의 required 가격 선택을 좌석 계산 대안에도 전달해 정적 단가 대체를 차단한다', () => {
+    const release = releaseWithSeatOption(syntheticRelease(), {
+      ...SEAT_OPTION,
+      priceSelection: {
+        query: {
+          scope: { kind: 'organization', organizationId: 'org-a' },
+          contractPolicy: 'contract_required',
+          modelId: null,
+          optionId: SEAT_OPTION.id,
+          provider: 'provider-test',
+          channel: 'subscription',
+          region: null,
+          valuationDate: '2026-09-28',
+        },
+        revisions: [],
+      },
+    })
+    const model = buildScenarioModel(syntheticScenario(), release)
+    const seat = optionOf(model, SEAT_OPTION.id)
+    expect(isPriced(seat)).toBe(false)
+    expect(seat.kind === 'seat' && seat.subscription.priceResolution).toMatchObject({
+      status: 'incomplete',
+      code: 'PRICE_MISSING',
+    })
+  })
   it.each([
     ['reserved_1_year', 'annual', '25', 'Seat!A'],
     ['reserved_3_year', 'annual', '25', 'Seat!A'],

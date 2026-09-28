@@ -143,6 +143,7 @@ const gpuOption = z.strictObject({
 const seatOption = z.strictObject({
   ...optionBase,
   kind: z.literal('seat'),
+  priceSelection: priceSelectionSchema.optional(),
   minimumSeats: sourced(decimalString).optional(),
   prices: z
     .array(
@@ -210,8 +211,7 @@ const workloadSet = z.strictObject({
   baselineSelection: z.record(z.string(), z.string()),
 })
 
-export const releaseDocumentSchema = z.strictObject({
-  schemaVersion: z.literal(2),
+const releaseBody = {
   releaseId: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, '릴리스 ID 형식이 아니다'),
   title: text,
   currency: z.string().regex(/^[A-Z]{3}$/, 'ISO 4217 통화 코드여야 한다'),
@@ -274,6 +274,24 @@ export const releaseDocumentSchema = z.strictObject({
       refs: z.array(text),
     }),
   ),
+}
+
+const publication = z.strictObject({
+  scope: z.discriminatedUnion('kind', [
+    z.strictObject({ kind: z.literal('public') }),
+    z.strictObject({ kind: z.literal('organization'), organizationId: z.uuid() }),
+  ]),
+  basePublicReleaseId: z
+    .string()
+    .regex(/^[a-z0-9][a-z0-9-]*$/)
+    .nullable(),
+  contractPolicy: z.enum(['contract_required', 'contract_then_public']).nullable(),
+  referenceRevisionIds: z.array(z.uuid()).min(1),
 })
+
+export const releaseDocumentSchema = z.discriminatedUnion('schemaVersion', [
+  z.strictObject({ schemaVersion: z.literal(2), ...releaseBody }),
+  z.strictObject({ schemaVersion: z.literal(3), ...releaseBody, publication }),
+])
 
 export type ReleaseDocument = z.infer<typeof releaseDocumentSchema>

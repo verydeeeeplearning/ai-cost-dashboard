@@ -7,6 +7,10 @@ import type { SqlExecutor } from '@/infrastructure/db/database-health'
 import { DbCatalogMetadata } from './db-catalog-metadata'
 import { DbModelCatalogRepository } from './db-model-catalog-repository'
 import { DbReferenceDataRepository } from './db-reference-data-repository'
+import type { CatalogReadContext } from '@/application/platform/ports/catalog-metadata'
+import type { CatalogPublicationReader } from '@/application/platform/ports/catalog-publications'
+import { ReadPublishedCatalog } from '@/application/platform/catalog/read-published-catalog'
+import { DbCatalogPublicationRepository } from './db-catalog-publication-repository'
 
 type CatalogDatabase = NodePgDatabase | PgliteDatabase
 
@@ -14,11 +18,14 @@ export interface CatalogRepositories {
   readonly referenceData: ReferenceDataRepository
   readonly modelCatalogs: ModelCatalogRepository
   readonly metadata: CatalogMetadataReader
+  readonly publications: CatalogPublicationReader
+  readonly readPublishedCatalog: ReadPublishedCatalog
 }
 
 /** 서버 구성 루트가 DB 설정에 따라 기준정보 저장소 2개를 함께 선택한다. */
 export function selectCatalogRepositories(
   database: SqlExecutor | null,
+  context: CatalogReadContext = { kind: 'public' },
 ): CatalogRepositories | null {
   if (
     database === null ||
@@ -28,9 +35,12 @@ export function selectCatalogRepositories(
     return null
   }
   const catalogDatabase = database as CatalogDatabase
+  const publications = new DbCatalogPublicationRepository(catalogDatabase, context)
   return Object.freeze({
-    referenceData: new DbReferenceDataRepository(catalogDatabase),
-    modelCatalogs: new DbModelCatalogRepository(catalogDatabase),
-    metadata: new DbCatalogMetadata(catalogDatabase),
+    referenceData: new DbReferenceDataRepository(catalogDatabase, undefined, context),
+    modelCatalogs: new DbModelCatalogRepository(catalogDatabase, context),
+    metadata: new DbCatalogMetadata(catalogDatabase, context),
+    publications,
+    readPublishedCatalog: new ReadPublishedCatalog(publications),
   })
 }

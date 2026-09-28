@@ -15,6 +15,7 @@ import type { CostComponent } from '@/domain/value-objects/cost-boundary'
 import type { Decimal } from '@/domain/value-objects/decimal'
 import type { QualityTier } from '@/domain/value-objects/quality-tier'
 import type { PriceSelection } from '@/domain/platform/catalog/resolve-price'
+import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
 
 /** 기준정보 값과 그 원본 위치다. 워크북 값은 셀 주소를 sourceRef에 기록한다. */
 export interface SourcedValue<T> {
@@ -168,6 +169,7 @@ export interface SeatPriceTemplate {
 /** 좌석형 구독 대안이다. 좌석 수는 사용자 수로 정하고, 요금제의 사용량 한도를 넘는 사용량은 산정하지 않는다. */
 export interface SeatOptionTemplate extends OptionTemplateBase {
   readonly kind: 'seat'
+  readonly priceSelection?: PriceSelection
   /** 최소 좌석 수다. 없으면 최소 좌석 수를 적용하지 않는다. */
   readonly minimumSeats?: SourcedValue<Decimal>
   /** 결제 방식별 좌석당 월 단가다. 목록에 없는 결제 방식의 단가는 미산정이다. */
@@ -269,6 +271,13 @@ export interface ExchangeRateTemplate {
   readonly note?: string
 }
 
+export interface ReleasePublication {
+  readonly scope: ReferenceScope
+  readonly basePublicReleaseId: string | null
+  readonly contractPolicy: 'contract_required' | 'contract_then_public' | null
+  readonly referenceRevisionIds: readonly string[]
+}
+
 interface ReleaseCommon {
   readonly releaseId: string
   readonly title: string
@@ -277,6 +286,7 @@ interface ReleaseCommon {
   readonly priceAsOf: string
   readonly verification: VerificationStatus
   readonly sourceNote: string
+  readonly publication?: ReleasePublication
   readonly gpuSizing: GpuSizingRule
   readonly options: readonly DeploymentOptionTemplate[]
   /** 표시 통화 환산에 사용하는 환율이다. 목록에 있는 통화만 표시 통화로 선택할 수 있다. */

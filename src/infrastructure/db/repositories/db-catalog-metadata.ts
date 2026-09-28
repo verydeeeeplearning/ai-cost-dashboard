@@ -5,7 +5,9 @@ import { ApplicationError } from '@/application/errors'
 import type {
   CatalogMetadata,
   CatalogMetadataReader,
+  CatalogReadContext,
 } from '@/application/platform/ports/catalog-metadata'
+import { catalogScopeFilter } from './catalog-scope'
 
 type CatalogDatabase = NodePgDatabase | PgliteDatabase
 
@@ -19,13 +21,19 @@ interface MetadataRow {
 
 /** 기준정보 API가 원문과 함께 반환할 DB 열을 읽는다. */
 export class DbCatalogMetadata implements CatalogMetadataReader {
-  constructor(private readonly database: CatalogDatabase) {}
+  private readonly context: CatalogReadContext
+  constructor(
+    private readonly database: CatalogDatabase,
+    context: CatalogReadContext = { kind: 'public' },
+  ) {
+    this.context = Object.freeze({ ...context })
+  }
 
   async get(releaseId: string): Promise<CatalogMetadata> {
     const result = await this.database.execute(sql`
-      select id, scope, status, content_hash, loaded_at
-        from reference_releases
-       where id = ${releaseId} and status = 'published'
+      select r.id, r.scope, r.status, r.content_hash, r.loaded_at
+        from reference_releases r
+       where r.id = ${releaseId} and r.status = 'published' and ${catalogScopeFilter(this.context, 'r')}
     `)
     const row = result.rows[0] as MetadataRow | undefined
     if (row === undefined) {

@@ -24,6 +24,7 @@ export function scopeRelease(
     priceAsOf: release.priceAsOf,
     verification: release.verification,
     sourceNote: release.sourceNote,
+    ...(release.publication === undefined ? {} : { publication: release.publication }),
     gpuSizing: release.gpuSizing,
     options: release.options,
     exchangeRates: release.exchangeRates,

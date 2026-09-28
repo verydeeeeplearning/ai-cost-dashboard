@@ -33,6 +33,10 @@ export interface ServerContainer {
   readonly routes: RouteDependencies
   readonly getPlatformHealth: GetPlatformHealth
   readonly catalog: ServerCatalog | null
+  readonly organizationCatalog: (
+    organizationId: string,
+    actorUserId: string,
+  ) => CatalogRepositories | null
   readonly identity: (unitOfWork: UnitOfWork<IdentityTransactionalPorts>) => ServerIdentity
 }
 
@@ -100,6 +104,12 @@ export function createServerContainer(
   return Object.freeze({
     config,
     catalog,
+    organizationCatalog: (organizationId: string, actorUserId: string) =>
+      selectCatalogRepositories(executor, {
+        kind: 'organization',
+        organizationId: organizationId.toLowerCase(),
+        actorUserId: actorUserId.toLowerCase(),
+      }),
     identity: (unitOfWork: UnitOfWork<IdentityTransactionalPorts>): ServerIdentity =>
       config.auth === null
         ? {

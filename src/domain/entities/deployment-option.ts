@@ -2,8 +2,10 @@ import { InvalidInputError } from '@/domain/errors/domain-error'
 import { resolveGpuAcquisition } from '@/domain/platform/catalog/resolve-gpu-price'
 import {
   priceSelectionOf,
+  resolvePrice,
   validatePriceSelectionOwner,
   type PriceSelection,
+  type PriceResolution,
 } from '@/domain/platform/catalog/resolve-price'
 import {
   requireAtLeast,
@@ -251,6 +253,7 @@ export interface SeatSubscription {
   /** 최소 좌석 수다. 없으면 최소 좌석 수를 적용하지 않는다. */
   readonly minimumSeats?: Decimal
   readonly sourceRef?: string
+  readonly priceResolution?: PriceResolution
 }
 
 /**
@@ -259,6 +262,7 @@ export interface SeatSubscription {
  */
 export interface SeatDeploymentOption extends DeploymentOptionBase {
   readonly kind: 'seat'
+  readonly priceSelection?: PriceSelection
   readonly subscription: SeatSubscription
 }
 
@@ -352,6 +356,49 @@ export function createGpuOption(props: GpuOptionProps): GpuDeploymentOption {
 export function createSeatOption(props: SeatOptionProps): SeatDeploymentOption {
   const base = validateBase(props, { allowsGpuBasis: false })
   validateSeatSubscription(props.subscription)
+  const selection =
+    props.priceSelection === undefined ? undefined : priceSelectionOf(props.priceSelection)
+  let subscription = props.subscription
+  if (selection !== undefined) {
+    validatePriceSelectionOwner(selection, props.id)
+    if (props.currency !== 'USD')
+      throw new InvalidInputError('currency', '가격 개정의 계산 통화는 USD여야 한다.')
+    let resolution = resolvePrice(
+      {
+        ...selection.query,
+        dimension: 'seat_month',
+        billingPeriod: subscription.billing === 'annual' ? 'year' : 'month',
+        commitmentMonths: subscription.billing === 'annual' ? 12 : 1,
+      },
+      selection.revisions,
+    )
+    if (
+      resolution.status === 'resolved' &&
+      (resolution.price.conditions.upfrontAmount !== undefined ||
+        (subscription.billing === 'annual' &&
+          resolution.price.conditions.billingPeriod !== 'year' &&
+          resolution.price.conditions.commitmentMonths !== 12))
+    ) {
+      resolution = Object.freeze({
+        status: 'incomplete',
+        code: 'PRICE_CONDITION_UNSUPPORTED',
+        candidateIds: Object.freeze([resolution.price.id]),
+      })
+    }
+    const minimumSeats =
+      resolution.status === 'resolved' && resolution.price.conditions.minimumSeats !== undefined
+        ? Decimal.fromInteger(resolution.price.conditions.minimumSeats)
+        : subscription.minimumSeats
+    subscription = {
+      billing: subscription.billing,
+      priceResolution: resolution,
+      ...(minimumSeats === undefined ? {} : { minimumSeats }),
+      ...(resolution.status === 'resolved'
+        ? { pricePerSeatPerMonth: resolution.rateUsd, sourceRef: resolution.price.id }
+        : {}),
+    }
+    validateSeatSubscription(subscription)
+  }
   if (props.readiness?.commitmentMonths !== undefined) {
     throw new InvalidInputError(
       'readiness.commitmentMonths',
@@ -362,7 +409,8 @@ export function createSeatOption(props: SeatOptionProps): SeatDeploymentOption {
     ...props,
     ...base,
     kind: 'seat',
-    subscription: Object.freeze({ ...props.subscription }),
+    ...(selection === undefined ? {} : { priceSelection: selection }),
+    subscription: Object.freeze({ ...subscription }),
   }
   return Object.freeze(option)
 }

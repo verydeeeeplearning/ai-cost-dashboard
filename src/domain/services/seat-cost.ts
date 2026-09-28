@@ -9,6 +9,7 @@ import {
   type CostCalculation,
 } from '@/domain/value-objects/evidence'
 import { Money } from '@/domain/value-objects/money'
+import { priceEvidenceInputs } from '@/domain/platform/catalog/price-evidence'
 import { ASSUMPTION_CODES, FORMULA_IDS } from './formula-ids'
 
 /** 좌석형 대안을 사용하는 주체의 사용자 수다. key는 업무 ID 같은 사용 주체의 ID다. */
@@ -46,7 +47,15 @@ export function calculateSeatCost(
   const result: SeatCost = {
     seats,
     calculation: Object.freeze({
-      cost: seatLineCost(seats, subscription.pricePerSeatPerMonth, months, currency),
+      cost: seatLineCost(
+        seats,
+        subscription.pricePerSeatPerMonth,
+        months,
+        currency,
+        subscription.priceResolution?.status === 'incomplete'
+          ? subscription.priceResolution.code
+          : undefined,
+      ),
       evidence: createEvidence(
         FORMULA_IDS.seatSubscription,
         [
@@ -66,6 +75,12 @@ export function calculateSeatCost(
             subscription.sourceRef,
           ),
           evidenceInput('months', months, 'months'),
+          ...(subscription.priceResolution?.status === 'resolved'
+            ? priceEvidenceInputs(subscription.priceResolution, option.priceSelection?.query ?? {})
+            : []),
+          ...(subscription.priceResolution?.status === 'incomplete'
+            ? [evidenceInput('priceResolution', subscription.priceResolution.code)]
+            : []),
         ],
         [{ code: ASSUMPTION_CODES.seatBilling, value: subscription.billing }],
       ),
@@ -92,12 +107,13 @@ function seatLineCost(
   pricePerSeatPerMonth: Decimal | undefined,
   months: Decimal,
   currency: string,
+  reasonCode: string = REASON_CODES.missingPrice,
 ): CostValue {
   if (seats.isZero()) {
     return calculatedCost(Money.zero(currency))
   }
   if (pricePerSeatPerMonth === undefined) {
-    return unknownCost(REASON_CODES.missingPrice, ['pricePerSeat'])
+    return unknownCost(reasonCode, ['pricePerSeat'])
   }
   return calculatedCost(Money.of(seats.times(pricePerSeatPerMonth).times(months), currency))
 }

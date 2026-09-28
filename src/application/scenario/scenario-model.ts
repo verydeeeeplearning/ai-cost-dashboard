@@ -431,7 +431,11 @@ function optionOf(
     })
   }
   if (template.kind === 'seat') {
-    return createSeatOption({ ...base, subscription: subscriptionOf(template, pricingCondition) })
+    return createSeatOption({
+      ...base,
+      subscription: subscriptionOf(template, pricingCondition),
+      ...(template.priceSelection === undefined ? {} : { priceSelection: template.priceSelection }),
+    })
   }
   const { curve } = throughput
   return createGpuOption({

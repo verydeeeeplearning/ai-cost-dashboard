@@ -1,0 +1,43 @@
+import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
+import type { CursorPage } from './project-repositories'
+
+export interface PublishedReleaseSummary {
+  readonly releaseId: string
+  readonly scope: ReferenceScope
+  readonly basePublicReleaseId: string | null
+  readonly title: string
+  readonly publishedAt: string
+  readonly verification: 'unverified' | 'verified'
+  readonly contentHash: string
+  readonly isCurrent: boolean
+  readonly withdrawal: {
+    readonly reason: string
+    readonly withdrawnAt: string
+    readonly replacementReleaseId: string
+  } | null
+}
+
+export interface PublishedCatalogPage extends CursorPage<PublishedReleaseSummary> {
+  readonly currentReleaseId: string | null
+}
+export interface CatalogListQuery {
+  readonly limit: number
+  readonly includeWithdrawn: boolean
+  readonly cursor?: string
+}
+export interface ReleaseData {
+  readonly releaseDocument: unknown
+  readonly modelCatalogDocument: unknown
+  readonly manifest: Readonly<Record<string, unknown>>
+  readonly contentHashes: {
+    readonly release: string
+    readonly catalog: string
+    readonly manifest: string
+  }
+}
+
+/** 범위에 바인딩한 발행 자료의 읽기 포트다. */
+export interface CatalogPublicationReader {
+  list(query: CatalogListQuery): Promise<PublishedCatalogPage>
+  readData(releaseId: string): Promise<ReleaseData>
+}
