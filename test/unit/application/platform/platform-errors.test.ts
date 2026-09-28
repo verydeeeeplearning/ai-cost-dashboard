@@ -31,6 +31,8 @@ const expected: Readonly<Record<string, readonly [number, boolean]>> = {
   PAYLOAD_TOO_LARGE: [413, false],
   UNSUPPORTED_MEDIA_TYPE: [415, false],
   VALIDATION_FAILED: [422, false],
+  MODEL_UNRESOLVED: [422, false],
+  MODEL_AMBIGUOUS: [422, false],
   INVALID_SCENARIO: [422, false],
   UNSUPPORTED_SCHEMA_VERSION: [422, false],
   RUN_INCOMPLETE: [422, false],

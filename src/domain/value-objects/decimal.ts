@@ -7,6 +7,8 @@ import type { Comparison } from './comparison'
 
 /** 소수점 이하 자릿수의 상한이다. 입력 검사와 화면의 자릿수 안내도 같은 상한을 사용한다. */
 export const DECIMAL_SCALE = 12
+/** 기준정보·저장 입력·공유 링크에서 허용하는 10진 문자열의 최대 길이다. */
+export const MAX_DECIMAL_TEXT_LENGTH = 40
 const SCALE = DECIMAL_SCALE
 const UNITS_PER_ONE = 10n ** BigInt(SCALE)
 const DECIMAL_PATTERN = new RegExp(String.raw`^(-?)(\d+)(?:\.(\d{1,${SCALE}}))?$`)

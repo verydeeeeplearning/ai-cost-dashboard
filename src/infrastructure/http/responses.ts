@@ -122,6 +122,16 @@ export const ERROR_RESPONSES: Readonly<
     retryable: false,
     message: '입력 항목을 확인한다.',
   },
+  MODEL_UNRESOLVED: {
+    status: 422,
+    retryable: false,
+    message: '정확한 모델 대응을 확인한 뒤 다시 검증한다.',
+  },
+  MODEL_AMBIGUOUS: {
+    status: 422,
+    retryable: false,
+    message: '같은 정체성이 여러 모델을 가리킨다. 모델 대응을 검토한다.',
+  },
   INVALID_SCENARIO: {
     status: 422,
     retryable: false,

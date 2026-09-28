@@ -15,6 +15,8 @@ export type PlatformDomainErrorCode =
   | 'RUN_FAILED'
   | 'RUN_INCOMPLETE'
   | 'INVALID_BASELINE_TRANSITION'
+  | 'MODEL_UNRESOLVED'
+  | 'MODEL_AMBIGUOUS'
 
 export class PlatformDomainError extends Error {
   readonly code: PlatformDomainErrorCode

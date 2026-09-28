@@ -65,6 +65,21 @@ const request = (init?: RequestInit, url = 'http://localhost:3000/api/probe/1') 
   new Request(url, init)
 
 describe('defineRoute', () => {
+  it.each(['MODEL_UNRESOLVED', 'MODEL_AMBIGUOUS'] as const)(
+    '모델 대응 오류 %s 값을 422로 반환하며, 내부 대응과 원문을 노출하지 않는다',
+    async (code) => {
+      const { handler } = setup({
+        handle: async () => {
+          throw new PlatformDomainError(code, '비공개 공급업체 원문과 계약 정보')
+        },
+      })
+      const response = await callRoute(handler, request(), { id: '1' })
+      expect(response.status).toBe(422)
+      expect(response.body).toMatchObject({ code, retryable: false, requestId: REQUEST_ID })
+      expect(JSON.stringify(response.body)).not.toContain('비공개 공급업체 원문')
+    },
+  )
+
   it('응답에 X-Request-Id와 Cache-Control: no-store를 설정한다', async () => {
     // Arrange
     const { handler } = setup()

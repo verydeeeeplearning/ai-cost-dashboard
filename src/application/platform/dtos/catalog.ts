@@ -1,6 +1,9 @@
 import type { ReferenceRelease } from '@/application/reference-data/reference-release'
 import type { CatalogMetadata } from '@/application/platform/ports/catalog-metadata'
 
+export type { PriceRevision as PriceRevisionDto } from '@/domain/platform/catalog/price-revision'
+export type { ProviderModelMapping as ModelMappingDto } from '@/domain/platform/catalog/model-mapping'
+
 /** A2의 기본 기준정보 릴리스 요약이다. */
 export interface CurrentCatalogDto {
   readonly releaseId: string
