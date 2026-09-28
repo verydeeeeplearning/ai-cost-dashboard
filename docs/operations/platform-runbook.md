@@ -44,6 +44,8 @@
 
 ## 배포 절차
 
+2026-09-28 사용자 결정 D12에 따라 GitHub CI를 사용하지 않는다. 에이전트는 로컬에서 `AGENTS.md`의 공통 품질 명령과 단계별 검증을 실행하고, 결과를 계획 문서에 기록한 뒤 직접 배포 절차로 진행한다. 단계 4부터는 `pnpm test:e2e:platform`과 `pnpm check:static`도 포함한다. main·작업 브랜치·태그 push와 Vercel 환경 변수 변경의 사용자 확인 규칙은 유지한다.
+
 `vercel.json`의 빌드 명령은 `pnpm db:deploy && pnpm build`이고, 함수 지역은 `sin1`이다. 따라서 배포 절차가 실패하면, `next build`는 실행되지 않고, 이전 배포가 계속 서비스된다. 배포 절차는 4단계로 실행한다.
 
 1. 먼저 플랫폼 설정을 해석하고, `PLATFORM_REQUIRED`에 지정한 구성 요소의 변수를 확인한다. DB 설정이 없고, database가 필수 구성 요소가 아니면, 마이그레이션을 건너뛴다.

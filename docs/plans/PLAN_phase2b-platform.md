@@ -157,7 +157,7 @@
 | D9 | Vercel 요금제 | Hobby 요금제를 유지한다(비상업적 내부 용도, 2026-09-27 사용자 확인) | Pro 요금제 전환 | 서비스를 상업적으로 사용하게 되면, Hobby 약관상 Pro 전환이 필요하다 |
 | D10 | Clerk 프로덕션 운영 방식 | 도메인을 구매하지 않고, Clerk 개발 인스턴스로 프로덕션 배포(`*.vercel.app`)의 로그인을 운영한다(내부 용도, 2026-09-27 사용자 선택). 따라서 Clerk 문서의 개발 인스턴스 제약(사용자 100명 한도, 완화된 보안 수준, 메일 제목의 환경 접두사, `accounts.dev` 계정 포털)을 수용한다 | 서비스 도메인을 구매해 Clerk 프로덕션 인스턴스로 운영한다(Clerk 공식 배포 절차이며, `*.vercel.app` 주소는 프로덕션 인스턴스에 사용할 수 없다) | 도메인 비용과 DNS 설정이 없다. 반면 사용자가 100명에 가까워지거나 외부 고객에게 제공하려면, 도메인을 구매해 프로덕션 인스턴스로 전환해야 하고, Clerk 사용자 데이터는 인스턴스 사이에 이전할 수 없으므로, 사용자가 다시 가입해야 한다(S17, 위험 R1) |
 | D11 | 조직 SSO(M08) | 2B는 이메일 인증 코드 로그인만 제공한다. 조직 고객이 SSO를 요청하면, Clerk의 기업용 연결(유료 요금제 필요) 설정으로 추가한다 | 2B에서 SAML SSO 구성 | 앱은 Clerk 사용자 ID와 확인된 이메일로 사용자를 식별하므로, SSO를 추가해도 권한 모델은 바뀌지 않는다. 반면 SSO를 추가하기 전에는 기업 고객도 이메일 인증 코드로 로그인한다 |
-| D12 | CI | GitHub Actions로 main 반영과 수동 실행 시 정적 검사, 단위·통합 테스트, 빌드, 공개 E2E를 실행한다. 비밀 값은 사용하지 않고, 플랫폼 E2E는 로컬에서 실행한다 | CI 없이 로컬 품질 명령만 실행 | 원격 실행 환경(Linux)에서 E2E를 실행해 화면 rev8 C3을 확인할 수 있다. 반면 비공개 저장소의 GitHub Actions 사용 시간(GitHub Free 월 2,000분)을 사용한다 |
+| D12 | CI | GitHub CI를 사용하지 않고, 로컬 품질 명령을 실행한 뒤 직접 배포한다(2026-09-28 사용자 변경 결정). 플랫폼 E2E도 로컬에서 실행한다 | GitHub Actions로 main 반영과 수동 실행 시 품질 명령을 실행한다 | GitHub 결제 문제를 진행의 선행 조건에서 제외한다. 원격 Linux의 지속 검증은 수행하지 않으며, 화면 rev8 C3의 Ubuntu 24.04 확인 기록을 유지한다 |
 
 ### 사용자가 직접 수행하는 작업
 
@@ -347,7 +347,7 @@ src/
 drizzle/                    0000_foundation.sql ~ 0006_public_links.sql, meta/
 scripts/                    db-deploy.ts, db-local.ts, db-drift-check.ts, db-restore-check.ts,
                             check-static-routes.mjs, check-client-bundle.mjs
-.github/workflows/          ci.yml(결정 D12), db-backup.yml(결정 D8)
+.github/workflows/          db-backup.yml(결정 D8, 방식 확정 전)
 docs/operations/            platform-runbook.md
 test/
 ├── unit/domain/platform/, unit/application/platform/
@@ -2267,7 +2267,7 @@ DB 오류는 오류 코드, 제약 이름, 테이블 이름만 기록하고, DB 
 | 로컬 개발(`pnpm dev:platform`) | PGlite 소켓 서버(`pnpm db:local`, 포트 5433, 파일 저장 `.pglite/dev`) | Clerk 개발 인스턴스 | `.env.platform.local`(`vercel env pull .env.platform.local`의 Development 값과 로컬 DB 주소). `pnpm dev:platform`만 `.env.platform.local`을 불러온다 | 화면 개발 |
 | 공개 E2E(`pnpm test:e2e`) | 없음 | 없음 | 없음. 공개 설정의 webServer는 플랫폼 변수를 빈 값으로 지정하고, 설정 해석은 빈 값을 없음으로 처리한다 | 2A E2E와 미설정 모드 |
 | 플랫폼 E2E(`pnpm test:e2e:platform`) | PGlite 소켓 서버(메모리, 포트 5434, 실행마다 새로 생성) | Clerk 개발 인스턴스, 고정 사용자 5명 | `.env.platform.local`(플랫폼 Playwright 설정이 불러온다) | 로그인, 권한, 저장, 승인, 공유 흐름 |
-| CI(결정 D12) | PGlite | 없음 | 없음 | 정적 검사, 단위·통합 테스트, 빌드, 공개 E2E |
+| 로컬 품질 검사(결정 D12) | PGlite | 공개 검사는 없음, 플랫폼 E2E는 Clerk 개발 인스턴스 | 플랫폼 E2E만 `.env.platform.local` | 정적 검사, 단위·통합 테스트, 빌드, 공개·플랫폼 E2E |
 | 미리보기 배포 | Neon 미리보기 브랜치(`preview/<Git 브랜치>`) | Clerk 개발 인스턴스 | Vercel Preview | 사용자가 작업 브랜치의 원격 반영을 승인한 경우만 |
 | 프로덕션 | Neon 기본 브랜치(`sin1`) | Clerk 개발 인스턴스(결정 D10, 미리보기 배포와 같은 사용자 목록) | Vercel Production | 서비스 |
 
@@ -2450,7 +2450,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 
 | 단계 | 제목 | 주요 산출물 | API | 화면 | 예상 시간 |
 |:---:|------|-------------|-----|------|-----------|
-| 1 | DB 기반과 배포 구성 | 설정 해석, DB 연결, 마이그레이션 도구, PGlite 테스트 도구, 상태 확인 API, 계층 규칙, `vercel.json`, CI | A1 | 없음 | 10~14시간 |
+| 1 | DB 기반과 배포 구성 | 설정 해석, DB 연결, 마이그레이션 도구, PGlite 테스트 도구, 상태 확인 API, 계층 규칙, `vercel.json`, 로컬 품질 검사 | A1 | 없음 | 10~14시간 |
 | 2 | 기준정보 DB 저장소와 조회 API | 기준정보 테이블, 적재, DB 저장소, 계산 동일성 테스트 | A2~A4 | 없음 | 6~9시간 |
 | 3 | 권한 모델, 조직과 초대, 감사 기록, API 공통 처리 | 권한 도메인, 조직 유스케이스, 감사 기록, 멱등 처리, 변경 요청 공통 처리 | B1~B12, C1, C2 | 없음 | 14~18시간 |
 | 4 | Clerk 로그인, 계정과 조직 관리 화면 | Clerk 어댑터, `proxy.ts`, 로그인, 웹훅, 내 계정, 조직 설정, 감사 기록, 개인정보 처리 안내(1차) | C3 | 로그인, 내 계정, 조직 설정, 감사 기록, 개인정보 처리 안내, 문맥 막대 계정 영역 | 16~22시간 |
@@ -2480,7 +2480,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 ### Phase 1: DB 기반과 배포 구성
 
 **Goal**: 환경 설정 해석, DB 연결 모듈, 마이그레이션 도구와 적용 절차, PGlite 통합 테스트 도구, 상태 확인 API, 계층 규칙, 빌드 구성(`sin1`, `db:deploy`)을 구성하고, 프로덕션 배포에서 DB 연결과 함수 지역을 확인한다.
-**Status**: In Progress (2026-09-27 main 반영과 운영 확인 완료, CI 첫 실행 대기)
+**Status**: Complete (2026-09-27 main 반영과 운영 확인 완료, 2026-09-28 CI 적용 제외 결정과 로컬 품질 기록으로 Quality Gate 확인)
 **예상 시간**: 10~14시간
 **선행 조건**: 계획 승인, 결정 D12(CI) 확정. Neon 설치는 1-6 전에 사용자가 수행한다.
 
@@ -2618,17 +2618,17 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 - [x] Task 1.37: 사용자 확인을 받아 단계 1을 main에 반영하고, `phase2b-1` 태그를 추가한다. 빌드 로그에서 마이그레이션 적용, Postgres 주 버전(18 목표, 조사 확인 항목 N4), 연결 풀 호스트의 `-pooler` 포함(조사 확인 항목 N5)을 확인한다. 2026-09-27에 완료했다(c59c7c5, 태그 `phase2b-1`, N4는 18, N5는 `-pooler` 포함)
 - [x] Task 1.38: 프로덕션에서 `/api/health`가 `database: ok`를 반환하고, 응답 머리글 `x-vercel-id`의 함수 지역이 `sin1`인지 확인한다. 조회 화면 6개가 이전과 같은 정적 응답인지 확인한다. 2026-09-27에 완료했다
 
-#### 1-7 CI 구성과 2A 넘김 항목(화면 rev8 C3)
+#### 1-7 로컬 품질 검사와 2A 넘김 항목(화면 rev8 C3)
 
-결정 D12를 승인한 경우에만 수행하고, 승인하지 않으면, 화면 rev8 C3를 Notes에 '원격 실행 환경 없음'으로 기록한다.
+2026-09-28 사용자 결정에 따라 GitHub CI를 적용하지 않는다. 로컬 품질 명령을 유지하고, 화면 rev8 C3의 Ubuntu 24.04 확인 결과를 Notes에 기록한다. GitHub Actions 실행 환경의 확인은 적용 대상에서 제외한다.
 
-- [ ] Task 1.39: `.github/workflows/ci.yml`(main 반영과 수동 실행 시: `pnpm install --frozen-lockfile`, 타입 검사, 린트, 형식 검사, 계층 규칙, 단위·통합 테스트와 커버리지, 빌드, 공개 E2E의 `chromium`과 `chromium-scrollbar` 프로젝트). 비밀 값을 사용하지 않는다. 파일은 커밋 38470cd에서 작성했고, 첫 실행의 통과를 main 반영 뒤 확인하면, 완료로 표시한다. 첫 실행(run 36324775879)은 GitHub 계정의 결제 문제로 작업이 시작되지 않았다(사용자 조치 대기)
-- [x] Task 1.40: Linux 실행 환경에서 스크롤 막대 E2E를 실행하고, 조건 표 영역의 여유(Windows 글꼴 측정값 기준)를 확인한다(화면 rev8 C3). 실패하면, 원인(글꼴 폭 차이)을 측정해 기준을 조정하고, 조정 근거를 Notes에 기록한다. 2026-09-27에 Ubuntu 24.04에서 처음 실행한 테스트 2개가 실패했고, CSS 수정 뒤 2개와 공개 E2E 전체 184개가 통과했다. GitHub CI의 동일한 확인은 Task 1.39가 해결된 뒤 수행한다
+- Task 1.39(적용 제외): GitHub CI의 첫 실행 통과는 2026-09-28 사용자 결정으로 적용 대상에서 제외한다. 원격 CI를 비활성화했고, `.github/workflows/ci.yml`을 작업 브랜치에서 제거해 다음 main 반영에 포함한다. 기존 실행 2건은 결제 문제로 시작되지 않았으며, 통과한 것으로 기록하지 않는다
+- [x] Task 1.40: Linux 실행 환경에서 스크롤 막대 E2E를 실행하고, 조건 표 영역의 여유(Windows 글꼴 측정값 기준)를 확인한다(화면 rev8 C3). 실패하면, 원인(글꼴 폭 차이)을 측정해 기준을 조정하고, 조정 근거를 Notes에 기록한다. 2026-09-27에 Ubuntu 24.04에서 처음 실행한 테스트 2개가 실패했고, CSS 수정 뒤 2개와 공개 E2E 전체 184개가 통과했다. GitHub Actions에서의 재확인은 결정 D12에 따라 적용 대상에서 제외한다
 
 #### Quality Gate
 
-- [ ] 공통 품질 기준을 모두 충족했다(단계 1은 `test:e2e:platform`과 캡처 검토를 제외한다)
-- [ ] 품질 명령에 `db:check`를 추가했다. 또한 결정 D12를 도입으로 확정했으면, CI가 같은 명령을 실행하고, 통과한다
+- [x] 공통 품질 기준을 모두 충족했다(단계 1은 `test:e2e:platform`과 캡처 검토를 제외한다). 2026-09-28의 5-3 품질 기록과 단계 1 운영 확인 기록을 근거로 확인했고, CI 적용 제외 변경의 형식 검사도 통과했다
+- [x] 품질 명령에 `db:check`를 추가했고, 로컬에서 통과했다. GitHub CI는 결정 D12에 따라 적용 대상에서 제외한다
 - [x] Clean Architecture: DB 패키지는 `src/infrastructure/db/`에서만 가져온다
 - [x] 마이그레이션 0000을 PGlite와 프로덕션 DB에 적용하고, 결과를 기록했다
 - [x] 프로덕션 상태 확인과 함수 지역(`sin1`)을 확인했다
@@ -2640,7 +2640,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 ### Phase 2: 기준정보 DB 저장소와 조회 API
 
 **Goal**: 번들 기준정보를 DB에 적재하고, 2A 포트를 구현한 DB 기준정보 저장소가 JSON 저장소와 같은 결과를 반환함을 테스트로 확인한다. 또한 모듈 설계서 M01의 기준정보 조회 API 3개를 제공한다.
-**Status**: In Progress (2026-09-28, 단계 1의 GitHub CI 차단 중 로컬 작업 선행)
+**Status**: In Progress (2026-09-28, 로컬 작업 완료, 운영 반영 대기)
 **예상 시간**: 6~9시간
 **선행 조건**: 단계 1 완료
 
@@ -2740,7 +2740,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 ### Phase 3: 권한 모델, 조직과 초대, 감사 기록, API 공통 처리
 
 **Goal**: 역할과 권한의 도메인 규칙, 조직·구성원·초대 유스케이스, 추가만 가능한 감사 기록, 멱등 처리, 변경 요청의 공통 처리를 구현하고, 가짜 행위자로 조직 API를 통합 시험한다. Clerk 연결은 단계 4에서 수행하므로, 프로덕션의 인증 API는 단계 3 동안 503을 반환한다.
-**Status**: In Progress (2026-09-28, 단계 1 CI와 단계 2 운영 적용 대기 중 로컬 작업 선행)
+**Status**: In Progress (2026-09-28, 로컬 작업 완료, 단계 2와 3 운영 반영 대기)
 **예상 시간**: 14~18시간
 **선행 조건**: 단계 2 완료
 
@@ -3083,7 +3083,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 #### Quality Gate
 
 - [ ] 공통 품질 기준을 모두 충족했다
-- [x] 정적 렌더링과 클라이언트 번들 확인 명령(`pnpm check:static`)을 품질 명령과 CI에 추가했다
+- [x] 정적 렌더링과 클라이언트 번들 확인 명령(`pnpm check:static`)을 로컬 품질 명령에 추가했다
 - [x] Clean Architecture: Clerk 서버 패키지는 `src/infrastructure/auth/`에서만, Clerk 화면 패키지는 `src/app/`에서만 가져온다
 - [ ] 변이 확인(제거된 자격 포함, 웹훅 중복 확인 제거, 출처 확인 제거, 이동 주소 확인 제거)을 검출했다
 - [ ] 캡처 검토에서 계정 영역의 배치 이동이 없다
@@ -3635,7 +3635,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 
 ### If Phase 1 Fails
 
-- 되돌릴 코드: `src/infrastructure/config/`, `src/infrastructure/db/`, `src/infrastructure/http/`, `src/app/api/health/`, `scripts/db-deploy.ts`, `scripts/db-local.ts`, `drizzle/`, `vercel.json`, `.dependency-cruiser.cjs`의 새 규칙, `vitest.config.mts`의 `db` 프로젝트, CI 작업 흐름
+- 되돌릴 코드: `src/infrastructure/config/`, `src/infrastructure/db/`, `src/infrastructure/http/`, `src/app/api/health/`, `scripts/db-deploy.ts`, `scripts/db-local.ts`, `drizzle/`, `vercel.json`, `.dependency-cruiser.cjs`의 새 규칙, `vitest.config.mts`의 `db` 프로젝트
 - 설정: `vercel.json`을 되돌리면, 빌드 명령과 함수 지역이 이전 값(`iad1`)으로 돌아간다. `PLATFORM_REQUIRED`를 삭제해야 이전 코드가 설정 확인 없이 빌드된다
 - 외부 서비스: Neon 통합은 유지한다. 2B를 중단하면, 사용자가 Vercel의 Integrations 화면에서 Neon을 제거한다
 - 사용자 영향: 조회 화면은 DB를 사용하지 않으므로, 영향이 없다
@@ -3682,7 +3682,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 
 | 단계 | 상태 | 진행률 | 시작일 | 완료일 | 태그 |
 |:---:|------|:---:|------|------|------|
-| 1 | In Progress | 88% | 2026-09-27 | | `phase2b-1`(main 반영) |
+| 1 | Complete | 100% | 2026-09-27 | 2026-09-28 | `phase2b-1`(main 반영) |
 | 2 | In Progress | 80% | 2026-09-28 | | |
 | 3 | In Progress | 86% | 2026-09-28 | | |
 | 4 | In Progress | 0% | 2026-09-28 | | |
@@ -3690,7 +3690,7 @@ pnpm check:static              # 조회 화면 6개의 정적 렌더링과 클�
 | 6 | Pending | 0% | | | |
 | 7 | Pending | 0% | | | |
 
-Overall: 31%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 하위 단계 5개 중 4개, 단계 3의 하위 단계 7개 중 6개 완료. 1-7은 CI 첫 실행 차단으로 미완료). 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
+Overall: 33%(2026-09-28, 단계 1의 하위 단계 8개, 단계 2의 하위 단계 5개 중 4개, 단계 3의 하위 단계 7개 중 6개 완료, 전체 55개 중 18개). GitHub CI는 적용 대상에서 제외했고, 단계 1은 운영 확인과 로컬 품질 기록으로 완료했다. 진행률은 단계의 하위 단계 중 품질 기준까지 마친 하위 단계의 비율이다.
 
 ## Notes & Learnings
 
@@ -3741,6 +3741,10 @@ Overall: 31%(2026-09-28, 단계 1의 하위 단계 8개 중 7개, 단계 2의 �
 - Linux 글꼴(Task 1.40): Ubuntu 24.04에서 `fc-match`는 Pretendard, Malgun Gothic, Noto Sans KR에 DejaVu Sans를, `sans-serif:lang=ko`에 WenQuanYi Zen Hei를, Consolas와 monospace에 DejaVu Sans Mono를 선택했다. GitHub Actions의 `ubuntu-24.04` 실행 환경은 결제 문제로 아직 확인하지 못했다.
 - 추가 품질 명령(2026-09-27): Windows에서 `typecheck`, `lint`, `format:check`, `lint:arch`, `db:check`, `test:coverage`, `test:e2e`, `build`, `audit --prod`가 모두 통과했다. 커버리지 테스트는 기존과 같은 테스트 2,146개가 통과했고, 문장 커버리지는 98.68%, 분기 커버리지는 91.95%다. 빌드의 공개 조회 화면 6개는 정적 경로로 유지된다. 반면 GitHub CI는 계정 결제 문제로 작업을 시작하지 못해, 단계 1 Quality Gate는 완료로 표시하지 않았다.
 - 인수인계(2026-09-27): 사용자가 남은 작업을 다른 에이전트가 이어받는다고 알렸다. 따라서 `docs/HANDOVER.md`(현재 상태, 남은 작업, 작업 규칙, 환경 정보, 주의 사항), 저장소 루트의 `AGENTS.md`(작업 규칙 요약), `CLAUDE.md`(`AGENTS.md` 가져오기)를 추가했다. 또한 계획 문서는 지금부터 저장소의 파일을 직접 수정하고, 세션 임시 폴더의 조각 파일 방식은 사용하지 않는다.
+
+- CI 결정 변경(2026-09-28): 사용자는 GitHub CI 없이 직접 진행하기로 결정했다. 따라서 결정 D12를 로컬 품질 검사 뒤 직접 배포하는 방식으로 변경하고, Task 1.39를 적용 대상에서 제외하며, 작업 브랜치의 `.github/workflows/ci.yml`을 제거한다. GitHub 결제 문제는 개발과 배포의 선행 조건에서 제외한다. 기존 CI 실패 기록과 Ubuntu 24.04 공개 E2E 184개 통과 기록은 유지하며, CI가 통과한 것으로 기록하지 않는다. 공통 품질 명령, 실제 Clerk 세션을 사용하는 플랫폼 E2E, 배포와 환경 변수 변경의 사용자 확인 규칙은 유지한다. 변경은 문서와 CI 작업 흐름 제거만 포함하므로, 새 기능 테스트를 작성하지 않고, 형식과 변경 내용을 확인한다. 원격 main의 CI 파일은 다음 main 반영에서 제거한다.
+
+- 원격 CI와 품질 확인(2026-09-28): 사용자의 CI 생략 요청에 따라 `gh workflow disable`로 원격 CI를 비활성화했고, 조회 결과는 `disabled_manually`다. 로컬 코드의 마지막 품질 검증은 5-3 커밋 `817687c`의 9개 공통 명령과 `check:static` 통과 기록이며, 이번 변경은 앱 코드를 수정하지 않는다. 따라서 단계 1의 기존 운영 확인과 로컬 품질 기록을 근거로 남은 Quality Gate를 확인하고, 단계 1을 Complete로 변경했다. 이번 문서와 CI 파일 제거에 대해서는 `pnpm format:check`와 `git diff --check`가 통과했다. Clerk 키와 시험 사용자가 필요한 단계 4 이후의 플랫폼 E2E는 완료한 것으로 처리하지 않는다.
 
 #### 단계 2 기록(진행 중)
 
