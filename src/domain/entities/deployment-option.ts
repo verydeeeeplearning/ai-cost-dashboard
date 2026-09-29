@@ -24,6 +24,7 @@ import {
 } from '@/domain/value-objects/cost-boundary'
 import { Decimal } from '@/domain/value-objects/decimal'
 import type { GpuRental, GpuPurchase } from '@/domain/value-objects/gpu-acquisition'
+import { normalizeHardwareKey } from '@/domain/value-objects/gpu-hardware'
 export type { GpuBillingUnit, GpuRental, GpuPurchase } from '@/domain/value-objects/gpu-acquisition'
 import { isCurrencyCode } from '@/domain/value-objects/money'
 import type { PricingCondition } from '@/domain/value-objects/pricing-condition'
@@ -240,6 +241,11 @@ export interface ApiDeploymentOption extends DeploymentOptionBase {
 export interface GpuDeploymentOption extends DeploymentOptionBase {
   readonly kind: 'gpu'
   readonly priceSelection?: PriceSelection
+  /**
+   * GPU 하드웨어의 기본 키다(예를 들어 h100, b200, mi355x). 하드웨어 비교에서 추가한 대안에만 있고, 기준정보의
+   * 기존 대안은 값이 없어도 같은 방식으로 계산한다.
+   */
+  readonly hardwareId?: string
   readonly hosting: GpuHosting
   readonly capacity: GpuCapacity
   readonly acquisition: GpuRental | GpuPurchase
@@ -343,6 +349,9 @@ export function createGpuOption(props: GpuOptionProps): GpuDeploymentOption {
     ...props,
     ...base,
     kind: 'gpu',
+    ...(props.hardwareId === undefined
+      ? {}
+      : { hardwareId: normalizeHardwareKey(props.hardwareId) }),
     ...(priceSelection === undefined ? {} : { priceSelection }),
     capacity: Object.freeze({
       ...props.capacity,

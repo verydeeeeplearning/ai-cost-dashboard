@@ -337,21 +337,21 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 ### Phase 3: 하드웨어·벤치마크 도메인과 하드웨어 산정
 
 **Goal**: 외부 자료 없이 시험할 수 있는 하드웨어 식별, 곡선 정규화, 길이 근사, 하드웨어별 산정 규칙을 도메인에 추가한다.
-**Status**: Pending
+**Status**: In Progress
 
 #### 3-1 하드웨어 식별과 목록
 
 **RED**
 
-- [ ] Test 3.1: `test/unit/domain/value-objects/gpu-hardware.test.ts`. 기본 키 정규화(`h200_sxm` → `h200`), 알 수 없는 키 거부, 공급사·이름·메모리·임대 단위 목록을 검증한다.
+- [x] Test 3.1: `test/unit/domain/value-objects/gpu-hardware.test.ts`. 기본 키 정규화(`h200_sxm` → `h200`), 알 수 없는 키 거부, 공급사·이름·메모리·임대 단위 목록을 검증한다.
 
 **GREEN**
 
-- [ ] Task 3.2: `src/domain/value-objects/gpu-hardware.ts`에 `GpuHardware`와 정규화 함수를 추가한다. 목록 자료는 인프라 계층이 주입한다.
+- [x] Task 3.2: `src/domain/value-objects/gpu-hardware.ts`에 `GpuHardware`와 정규화 함수를 추가한다. 목록 자료는 인프라 계층이 주입한다.
 
 **REFACTOR**
 
-- [ ] Task 3.3: `deployment-option.ts`의 GPU 대안에 선택 필드 `hardwareId`를 추가하고, 기존 대안은 값이 없어도 동작하게 한다.
+- [x] Task 3.3: `deployment-option.ts`의 GPU 대안에 선택 필드 `hardwareId`를 추가하고, 기존 대안은 값이 없어도 동작하게 한다.
 
 #### 3-2 벤치마크 그룹과 곡선 선택
 
@@ -706,3 +706,4 @@ Overall: 0%
 - 2026-09-29 2-3 RED: 요약 화면 시험 16개(탭 대신 추천 조합 영역을 기다리는 시험 포함)와 공유 코덱 시험 3개(질문 값 무시)가 실패했다.
 - 2026-09-29 2-3 GREEN: 요약 화면에서 질문 탭을 제거하고, 배포 방식 선택의 결론 1개, 추천 조합 패널, 절감 기회 목록(첫 행은 추천 조합 전체)을 한 화면에 표시한다. 추천 조합 적용과 절감 기회의 행별 적용은 시나리오의 선택만 바꾼다. 공유 코덱은 기존 주소의 `questionType`을 오류 없이 읽고 결과에서 제외하며, 화면 상태와 저장 주소도 질문 값을 기록하지 않는다. 1920×1080 첫 화면에 결론과 추천 조합이 함께 보인다.
 - 2026-09-29 2-3 REFACTOR: `QuestionTabs` 컴포넌트, 스타일, 시험과 '결정 질문' 문구를 제거했다. 보고서와 저장 보고서는 질문 3개의 결론을 계속 표시하므로 `statements`와 질문 이름 문구는 유지했다. 공개 E2E 6개 파일의 탭 선택자를 결론 영역과 추천 조합 영역으로 바꿨다.
+- 2026-09-29 3-1 RED·GREEN: `gpu-hardware.test.ts`는 모듈이 없어 불러오기 단계에서 실패했다. `normalizeHardwareKey`는 소문자로 바꾸고 첫 밑줄 뒤를 제거한다(예를 들어 `mi355x_atom_mtp` → `mi355x`). 하드웨어 목록은 인프라 계층이 주입하고, 같은 기본 키, 목록 밖 공급사, 정수가 아닌 임대 단위를 거부한다. REFACTOR에서 GPU 대안에 선택 필드 `hardwareId`를 추가했고, 기준정보의 기존 대안은 값 없이 같은 방식으로 계산한다(도메인 시험 1,009개 통과).

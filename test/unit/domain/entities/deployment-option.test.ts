@@ -103,6 +103,17 @@ describe('createApiOption', () => {
 })
 
 describe('createGpuOption', () => {
+  it('하드웨어 키가 있으면 기본 키로 정규화해 보관하고, 없으면 기존 대안처럼 동작한다', () => {
+    // Act
+    const withHardware = createGpuOption(gpuOptionProps({ hardwareId: 'H100_sxm' }))
+    const legacy = createGpuOption(gpuOptionProps())
+
+    // Assert
+    expect(withHardware.hardwareId).toBe('h100')
+    expect(legacy.hardwareId).toBeUndefined()
+    expectInvalidField(() => createGpuOption(gpuOptionProps({ hardwareId: ' ' })), 'hardwareId')
+  })
+
   it('유효한 GPU 대안을 생성하고, 하위 구조도 변경할 수 없게 한다', () => {
     // Act
     const option = createGpuOption(
