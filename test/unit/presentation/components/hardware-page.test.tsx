@@ -19,7 +19,7 @@ const fake = vi.hoisted(() => ({
 vi.mock('@/app/app-services', () => ({
   container: {},
   HARDWARE_PARAM: 'hw',
-  scenarioHref: (path: string) => path,
+  screenQuery: () => '',
 }))
 
 vi.mock('@/presentation/state/scenario-store', () => ({

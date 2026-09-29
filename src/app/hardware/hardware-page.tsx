@@ -7,21 +7,26 @@ import {
   type HardwareComparisonServices,
 } from '@/presentation/components/hardware-comparison-screen'
 import { ScenarioGate } from '@/presentation/components/scenario-gate'
-import { useScenarioStore } from '@/presentation/state/scenario-store'
+import { useScenarioStore, type ReadyScenario } from '@/presentation/state/scenario-store'
 import {
   decodeHardwareState,
   encodeHardwareState,
   type HardwareScreenState,
 } from '@/presentation/view-models/hardware-screen-state'
-import { container, HARDWARE_PARAM, scenarioHref } from '../app-services'
+import { container, HARDWARE_PARAM, screenQuery } from '../app-services'
 
 const services: HardwareComparisonServices = {
   compareHardware: (input, settings) => container.compareHardware.execute(input, settings),
   applyHardwareOption: (input, request) => container.applyHardwareOption.execute(input, request),
 }
 
-/** 하드웨어를 적용한 시나리오로 조합 화면을 여는 주소다. */
-const mixHrefFor = (scenario: ScenarioInput) => scenarioHref('/mix', scenario)
+/**
+ * 하드웨어를 적용한 시나리오로 조합 화면을 여는 주소다. 이동 막대와 같은 규칙이므로, 저장한 개정본을 열었으면, 개정본
+ * ID와 보기 방식을 유지한다.
+ */
+function mixHrefFor(ready: ReadyScenario, scenario: ScenarioInput): string {
+  return `/mix${screenQuery({ ...ready, scenario })}`
+}
 
 /** 비교 화면이 기본 조건으로 시작하는 화면 상태다. */
 const NO_STATE: Partial<HardwareScreenState> = Object.freeze({})
@@ -66,16 +71,16 @@ export function HardwarePage() {
   }, [startWithDefault])
   return (
     <ScenarioGate state={store.state} onStartWithDefault={startOver}>
-      {({ scenario }) => (
+      {(ready) => (
         <HardwareComparisonScreen
-          key={`${scenario.workloadSetId}:${store.resetKey}`}
-          initialScenario={scenario}
+          key={`${ready.scenario.workloadSetId}:${store.resetKey}`}
+          initialScenario={ready.scenario}
           services={services}
           initialState={initialState}
           onStateChange={recordState}
           onStartWithDefault={startOver}
           onScenarioChange={store.setScenario}
-          mixHrefFor={mixHrefFor}
+          mixHrefFor={(scenario) => mixHrefFor(ready, scenario)}
         />
       )}
     </ScenarioGate>

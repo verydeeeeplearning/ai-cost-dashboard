@@ -58,6 +58,25 @@ test.describe('하드웨어 대안 적용', () => {
     await expect(recommended).toContainText('선택 조합보다 $34K 절감')
   })
 
+  test('업무별 조합에서 확인 링크는 문서를 다시 불러오지 않고 조합 화면으로 이동하므로, 브라우저의 시나리오 상태를 유지한다', async ({
+    page,
+  }) => {
+    await applyB200ToResearch(page)
+    // 문서를 다시 불러오면, 창 객체에 기록한 값이 사라진다.
+    await page.evaluate(() => {
+      ;(window as unknown as { beforeMix?: boolean }).beforeMix = true
+    })
+
+    await page.getByRole('link', { name: '업무별 조합에서 확인' }).click()
+
+    await expect(page.getByRole('columnheader', { name: /NeoCloud GPU · B200/ })).toContainText(
+      '측정 곡선',
+    )
+    expect(
+      await page.evaluate(() => (window as unknown as { beforeMix?: boolean }).beforeMix),
+    ).toBe(true)
+  })
+
   test('하드웨어를 적용한 뒤 하드웨어 화면을 새로 고쳐도, 적용한 대안을 유지한다', async ({
     page,
   }) => {

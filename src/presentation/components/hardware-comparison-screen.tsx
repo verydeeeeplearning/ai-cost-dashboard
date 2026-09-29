@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { CostValueDto, MoneyDto } from '@/application/dtos/common'
 import type {
@@ -517,7 +518,7 @@ function isApplicable(row: HardwareRowDto): boolean {
 
 /**
  * 조합에 적용한 결과다. 상태 영역은 항상 두어 화면 낭독기가 적용 결과를 읽게 하고, 적용하지 못한 사유는 경고로
- * 표시한다.
+ * 표시한다. 조합 화면 링크는 문서를 다시 불러오지 않는 클라이언트 이동이므로, 주소에 담지 못한 시나리오도 유지한다.
  */
 function ApplyResult({
   outcome,
@@ -536,7 +537,7 @@ function ApplyResult({
             {outcome.href === undefined ? null : (
               <>
                 {' '}
-                <a href={outcome.href}>{copy.appliedLink}</a>
+                <Link href={outcome.href}>{copy.appliedLink}</Link>
               </>
             )}
           </>

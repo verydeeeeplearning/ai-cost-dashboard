@@ -4,7 +4,12 @@ import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { ApplicationError } from '@/application/errors'
 import { SHARE_STATE_VERSION } from '@/application/ports/share-state-codec'
 import { createContainer } from '@/infrastructure/config/container'
-import type { ScenarioLoadState, ScenarioView } from '@/presentation/state/scenario-store'
+import {
+  viewOf,
+  type ReadyScenario,
+  type ScenarioLoadState,
+  type ScenarioView,
+} from '@/presentation/state/scenario-store'
 
 /** 브라우저에서 사용하는 유스케이스와 어댑터다. 계산은 브라우저에서 실행한다. */
 export const container = createContainer()
@@ -86,6 +91,17 @@ export function scenarioQuery(scenario: ScenarioInput, view: ScenarioView = {}):
     }
     throw error
   }
+}
+
+/**
+ * 이동 막대와 화면 안의 이동 링크가 사용하는 주소의 검색 문자열이다. 저장한 개정본을 열었으면, 개정본 ID(rev)와 보기
+ * 방식을 기록해 개정본과의 연결을 유지하고, 아니면, 시나리오 상태(s)를 기록한다. 시나리오 상태를 공유 문자열로 만들 수
+ * 없으면, 빈 문자열이므로, 이동 링크는 문서를 다시 불러오지 않는 클라이언트 이동으로 시나리오를 유지해야 한다.
+ */
+export function screenQuery(state: ReadyScenario): string {
+  return state.savedRevision
+    ? `?${new URLSearchParams({ rev: state.savedRevision.id, ...viewOf(state) })}`
+    : scenarioQuery(state.scenario, viewOf(state))
 }
 
 /** 다른 화면으로 옮길 때 시나리오를 유지하는 주소다. */
