@@ -58,6 +58,20 @@ test.describe('하드웨어 대안 적용', () => {
     await expect(recommended).toContainText('선택 조합보다 $34K 절감')
   })
 
+  test('하드웨어를 적용한 뒤 하드웨어 화면을 새로 고쳐도, 적용한 대안을 유지한다', async ({
+    page,
+  }) => {
+    await applyB200ToResearch(page)
+
+    await page.reload()
+    await expect(chart(page)).toBeVisible()
+    await navigate(page, '업무별 조합')
+
+    await expect(page.getByRole('columnheader', { name: /NeoCloud GPU · B200/ })).toContainText(
+      '측정 곡선',
+    )
+  })
+
   test('요약의 결론이 달라지는 조건 카드에 하드웨어 대안별 충족 여부와 측정 처리량을 표시한다', async ({
     page,
   }) => {

@@ -23,7 +23,15 @@ import {
 export const PENDING_SAVE_KEY = 'ai-cost-dashboard:pending-save:v1'
 const DRAFT_PREFIX = 'ai-cost-dashboard:draft:'
 const BACKUP_PREFIX = 'ai-cost-dashboard:conflict-backup:'
-const SCENARIO_ROUTES = new Set(['/', '/mix', '/crossover', '/experiments', '/catalog', '/report'])
+const SCENARIO_ROUTES = new Set([
+  '/',
+  '/mix',
+  '/crossover',
+  '/hardware',
+  '/experiments',
+  '/catalog',
+  '/report',
+])
 interface BrowserClerk {
   readonly loaded?: boolean
   readonly user?: { readonly id: string }
