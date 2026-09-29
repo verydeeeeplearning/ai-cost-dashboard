@@ -167,6 +167,37 @@ export interface CatalogModelDto {
   readonly options: readonly CatalogOptionRefDto[]
   readonly metrics: readonly ModelMetricDto[]
   readonly profiles: readonly ModelProfileDto[]
+  /** 자체 운영 후보가 이 모델의 목록 ID를 지정했으면 공개 벤치마크의 모델 키와 측정 하드웨어 수다. */
+  readonly benchmark?: CatalogModelBenchmarkDto
+}
+
+export interface CatalogModelBenchmarkDto {
+  readonly modelKey: string
+  readonly modelName: string
+  readonly hardwareCount: number
+}
+
+/** 공개 벤치마크 스냅숏의 출처다. */
+export interface BenchmarkSourceDto {
+  readonly snapshotId: string
+  readonly name: string
+  readonly retrievedAt: string
+}
+
+/** 자체 운영 후보 모델과 스냅숏의 측정 범위다. 하드웨어와 시나리오는 스냅숏의 순서다. */
+export interface SelfHostCandidateDto {
+  readonly benchmarkModelKey: string
+  readonly name: string
+  readonly company: string
+  readonly qualityTier: QualityTier
+  readonly qualityBasis: string
+  /** 모델 목록에 같은 ID가 있을 때만 있다. */
+  readonly catalogModelId?: string
+  readonly hardwareIds: readonly string[]
+  readonly scenarioIds: readonly string[]
+  readonly precisions: readonly string[]
+  /** 측정이 없으면 없다. */
+  readonly latestMeasuredAt?: string
 }
 
 /** 모델에 연결하지 않은 이름과 그 이름의 기록이다. */
@@ -192,4 +223,7 @@ export interface ModelCatalogDto {
   readonly models: readonly CatalogModelDto[]
   /** 모델에 연결하지 않은 이름이다. 조회 조건과 관계없이 모두 반환하며, 워크북 기록에 처음 나온 순서다. */
   readonly unlinkedNames: readonly UnlinkedNameDto[]
+  /** 벤치마크 저장소를 연결한 구성에서만 있다. */
+  readonly benchmarkSource?: BenchmarkSourceDto
+  readonly selfHostCandidates?: readonly SelfHostCandidateDto[]
 }

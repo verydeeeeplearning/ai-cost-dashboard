@@ -25,6 +25,10 @@ import {
 } from '@/infrastructure/db/repositories/catalog-repositories'
 import type { RouteDependencies } from '@/infrastructure/http/route'
 import { UnconfiguredCurrentActor } from '@/infrastructure/http/unconfigured-current-actor'
+import {
+  createBundledBenchmarkRepository,
+  createBundledCandidateRepository,
+} from '@/infrastructure/reference-data/bundled-benchmarks'
 import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
 
 /** 서버의 유스케이스와 Route Handler 공통 처리 함수의 의존성이다. */
@@ -98,6 +102,8 @@ export function createServerContainer(
           listModelCatalog: new ListModelCatalog({
             referenceData: repositories.referenceData,
             catalogs: repositories.modelCatalogs,
+            benchmarks: createBundledBenchmarkRepository(),
+            candidates: createBundledCandidateRepository(),
           }),
         })
   const ids = new CryptoIdGenerator()

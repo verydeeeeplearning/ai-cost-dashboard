@@ -8,6 +8,7 @@ import {
   type ModelCatalogQuery,
   type ModelMetricDto,
   type ModelProfileDto,
+  type SelfHostCandidateDto,
   type SeatPriceDto,
   type SupplyChannel,
   type TokenPriceDto,
@@ -15,7 +16,11 @@ import {
 } from '@/application/dtos/model-catalog'
 import type { Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
+import type { BenchmarkRepository } from '@/application/ports/benchmark-repository'
 import type { ModelCatalogRepository } from '@/application/ports/model-catalog-repository'
+import type { SelfHostCandidateRepository } from '@/application/ports/self-host-candidate-repository'
+import { coverageOf, type BenchmarkSnapshot } from '@/application/reference-data/benchmark-snapshot'
+import type { SelfHostCandidate } from '@/application/reference-data/self-host-candidate'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
 import type {
   CatalogAlias,
@@ -81,6 +86,9 @@ export class ListModelCatalog {
     private readonly dependencies: {
       readonly referenceData: ReferenceDataRepository
       readonly catalogs: ModelCatalogRepository
+      /** 두 저장소를 모두 연결하면 자체 운영 후보와 모델별 측정 하드웨어 수를 함께 반환한다. */
+      readonly benchmarks?: BenchmarkRepository
+      readonly candidates?: SelfHostCandidateRepository
     },
   ) {}
 
@@ -88,12 +96,84 @@ export class ListModelCatalog {
     return runUseCase(async () => {
       const { referenceData, catalogs } = this.dependencies
       const releaseId = query.releaseId ?? (await referenceData.getDefaultReleaseId())
-      const [release, catalog] = await Promise.all([
+      const [release, catalog, benchmarks] = await Promise.all([
         referenceData.getRelease(releaseId),
         catalogs.getCatalog(releaseId),
+        this.benchmarkInputs(),
       ])
-      return deepFreeze(catalogView(release, catalog, query))
+      const view = catalogView(release, catalog, query)
+      return deepFreeze(benchmarks === undefined ? view : withCandidates(view, catalog, benchmarks))
     })
+  }
+
+  private async benchmarkInputs(): Promise<BenchmarkInputs | undefined> {
+    const { benchmarks, candidates } = this.dependencies
+    if (benchmarks === undefined || candidates === undefined) {
+      return undefined
+    }
+    const [snapshot, list] = await Promise.all([
+      benchmarks.getSnapshot(),
+      candidates.listCandidates(),
+    ])
+    return { snapshot, candidates: list }
+  }
+}
+
+interface BenchmarkInputs {
+  readonly snapshot: BenchmarkSnapshot
+  readonly candidates: readonly SelfHostCandidate[]
+}
+
+/**
+ * 자체 운영 후보와 측정 범위를 추가한다. 모델 목록의 모델에는 후보의 catalogModelId가 목록 ID와 정확히 같을 때만
+ * 벤치마크 모델 키를 연결하고, 목록에 없는 ID는 연결하지 않는다.
+ */
+function withCandidates(
+  view: ModelCatalogDto,
+  catalog: ModelCatalog,
+  { snapshot, candidates }: BenchmarkInputs,
+): ModelCatalogDto {
+  const catalogIds = new Set(catalog.models.map(({ id }) => id))
+  const selfHostCandidates: SelfHostCandidateDto[] = candidates.map((candidate) => {
+    const { catalogModelId } = candidate
+    return {
+      benchmarkModelKey: candidate.benchmarkModelKey,
+      name: candidate.benchmarkModelName,
+      company: candidate.company,
+      qualityTier: candidate.qualityTier,
+      qualityBasis: candidate.qualityBasis,
+      ...(catalogModelId !== undefined && catalogIds.has(catalogModelId) ? { catalogModelId } : {}),
+      ...coverageOf(snapshot, candidate.benchmarkModelKey),
+    }
+  })
+  const byModelId = new Map(
+    selfHostCandidates.flatMap((candidate) =>
+      candidate.catalogModelId === undefined
+        ? []
+        : [[candidate.catalogModelId, candidate] as const],
+    ),
+  )
+  return {
+    ...view,
+    models: view.models.map((model) => {
+      const candidate = byModelId.get(model.id)
+      return candidate === undefined
+        ? model
+        : {
+            ...model,
+            benchmark: {
+              modelKey: candidate.benchmarkModelKey,
+              modelName: candidate.name,
+              hardwareCount: candidate.hardwareIds.length,
+            },
+          }
+    }),
+    benchmarkSource: {
+      snapshotId: snapshot.snapshotId,
+      name: snapshot.source.name,
+      retrievedAt: snapshot.source.retrievedAt,
+    },
+    selfHostCandidates,
   }
 }
 

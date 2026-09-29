@@ -374,6 +374,39 @@ describe('createContainer 모델 목록', () => {
     ).toEqual(['hyperscaler-a100', 'neocloud-a100', 'on-premise-a100'])
   })
 
+  it('자체 운영 후보 4개를 번들 벤치마크 스냅숏의 측정 범위와 함께 반환하고, 목록 ID가 같은 모델에만 벤치마크 키를 연결한다', async () => {
+    // Act
+    const catalog = valueOf(await createContainer().listModelCatalog.execute())
+
+    // Assert
+    expect(catalog.benchmarkSource).toEqual({
+      snapshotId: 'inferencex-2026-09-29',
+      name: 'SemiAnalysis InferenceX™',
+      retrievedAt: '2026-09-29',
+    })
+    expect(
+      catalog.selfHostCandidates?.map(({ name, qualityTier, catalogModelId, hardwareIds }) => [
+        name,
+        qualityTier,
+        catalogModelId,
+        hardwareIds.length,
+      ]),
+    ).toEqual([
+      ['Qwen-3.5-397B-A17B', 'balanced', undefined, 9],
+      ['Kimi-K2.5', 'balanced', 'kimi-k2-5', 8],
+      ['DeepSeek-V4-Pro', 'flagship', 'deepseek-v4-pro', 8],
+      ['MiniMax-M3', 'flagship', 'minimax-m3', 9],
+    ])
+    const linked = catalog.models.filter(({ benchmark }) => benchmark !== undefined)
+    expect(linked.map(({ id, benchmark }) => [id, benchmark?.modelKey])).toEqual([
+      ['deepseek-v4-pro', 'dsv4'],
+      ['minimax-m3', 'minimaxm3'],
+      ['kimi-k2-5', 'kimik2.5'],
+    ])
+    // DeepSeek-V4-Flash는 이름이 비슷한 DeepSeek-V4.1-Flash와 연결하지 않는다.
+    expect(catalog.models.find(({ id }) => id === 'deepseek-v4-flash')?.benchmark).toBeUndefined()
+  })
+
   it('Nemotron 3 Ultra는 세 시트의 단가가 서로 달라 단가 기록 불일치로 판단한다', async () => {
     // Act
     const catalog = valueOf(await createContainer().listModelCatalog.execute())

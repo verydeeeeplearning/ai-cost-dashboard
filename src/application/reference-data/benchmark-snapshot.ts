@@ -104,3 +104,36 @@ export function findCurves(
       (query.hardwareId === undefined || key.hardwareId === query.hardwareId),
   )
 }
+
+/** 모델 1개의 측정 범위다. 하드웨어와 시나리오는 스냅숏의 순서이고, 정밀도는 사전 순서다. */
+export interface ModelCoverage {
+  readonly hardwareIds: readonly string[]
+  readonly scenarioIds: readonly string[]
+  readonly precisions: readonly string[]
+  readonly latestMeasuredAt?: string
+}
+
+export function coverageOf(snapshot: BenchmarkSnapshot, model: string): ModelCoverage {
+  const curves = snapshot.curves.filter(({ key }) => key.model === model)
+  const latest = curves
+    .map(({ key }) => key.date)
+    .sort()
+    .at(-1)
+  return {
+    hardwareIds: snapshot.hardware
+      .map(({ id }) => id)
+      .filter((id) => curves.some(({ key }) => key.hardwareId === id)),
+    scenarioIds: snapshot.scenarios
+      .filter((scenario) =>
+        curves.some(
+          ({ key }) =>
+            key.benchmarkType === scenario.benchmarkType &&
+            key.isl === scenario.isl &&
+            key.osl === scenario.osl,
+        ),
+      )
+      .map(({ id }) => id),
+    precisions: [...new Set(curves.map(({ key }) => key.precision))].sort(),
+    ...(latest === undefined ? {} : { latestMeasuredAt: latest }),
+  }
+}

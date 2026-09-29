@@ -454,7 +454,7 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 **GREEN**
 
 - [x] Task 4.8: `scripts/benchmark-snapshot.ts`와 `pnpm benchmarks:snapshot` 명령을 추가한다. 결과는 `src/infrastructure/reference-data/benchmarks/<조회일>-inferencex.json`이다.
-- [ ] Task 4.9: `BenchmarkRepository` 포트(`src/application/ports/benchmark-repository.ts`)와 `JsonBenchmarkRepository`를 추가하고, 브라우저·서버 구성 루트에 등록한다.
+- [x] Task 4.9: `BenchmarkRepository` 포트(`src/application/ports/benchmark-repository.ts`)와 `JsonBenchmarkRepository`를 추가하고, 브라우저·서버 구성 루트에 등록한다.
 - [x] Task 4.10: 4-0에서 확인한 모델로 첫 스냅숏을 생성하고, 조회 기록(주소, 응답 크기, 행 수, 제외 수)을 Notes에 기록한다.
 
 **REFACTOR**
@@ -479,15 +479,15 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 
 **RED**
 
-- [ ] Test 4.15: `test/unit/application/use-cases/list-model-catalog.test.ts`. 4-0에서 확인한 후보 모델이 InferenceX 키와 함께 목록에 표시되고, 측정 하드웨어 수를 반환해야 한다.
+- [x] Test 4.15: `test/unit/application/use-cases/list-model-catalog.test.ts`. 4-0에서 확인한 후보 모델이 InferenceX 키와 함께 목록에 표시되고, 측정 하드웨어 수를 반환해야 한다.
 
 **GREEN**
 
-- [ ] Task 4.16: 모델 목록 JSON에 후보 모델과 `benchmarkModelKey`를 추가한다. 품질 등급과 근거는 4-0의 확인 결과를 사용한다.
+- [x] Task 4.16: 모델 목록 JSON에 후보 모델과 `benchmarkModelKey`를 추가한다. 품질 등급과 근거는 4-0의 확인 결과를 사용한다.
 
 **REFACTOR**
 
-- [ ] Task 4.17: 모델 이름 대응은 정확한 키로만 연결하고, 이름이 비슷한 모델(예를 들어 DeepSeek-V4-Flash와 DeepSeek-V4.1-Flash)을 연결하지 않는 시험을 추가한다.
+- [x] Task 4.17: 모델 이름 대응은 정확한 키로만 연결하고, 이름이 비슷한 모델(예를 들어 DeepSeek-V4-Flash와 DeepSeek-V4.1-Flash)을 연결하지 않는 시험을 추가한다.
 
 #### Quality Gate
 
@@ -734,3 +734,6 @@ Overall: 약 37%(예상 시간 기준, 단계 1~3의 26~37시간 / 전체 70~98�
 - 2026-09-29 4-2 GREEN: `buildBenchmarkSnapshot`은 고정 길이(single_turn) 행만 도메인의 `groupBenchmarkRows`와 `selectBenchmarkCurve`로 곡선 조건별 비지배점 곡선으로 만들고, 측정값을 소수 6자리로 기록한다. 제외 사유는 `OTHER_MODEL_KEY`(같은 표시 이름의 다른 키), `AGENTIC_SCENARIO`, `UNKNOWN_HARDWARE`(GPU 사양 응답에 없는 하드웨어), `MISSING_SEQUENCE_LENGTH`, `MISSING_THROUGHPUT`, 도메인의 `MISSING_MEAN_INTERACTIVITY`·`NON_POSITIVE_VALUE`다. 하드웨어의 임대 단위는 GPU 사양의 scale-up 크기로 정하고(8개 구성은 1·8개, NVL72는 컴퓨트 트레이 4개·랙 72개), SemiAnalysis 비용 추정은 `referenceCostPerHour`(owning, rental)로 보관한다. 저장소는 구조 스키마, 곡선 ID, 도메인 곡선 규칙, 하드웨어 목록을 검사하고, 없는 스냅숏은 새 오류 코드 `BENCHMARK_SNAPSHOT_NOT_FOUND`로 거부한다.
 - 2026-09-29 4-2 Task 4.10 조회 기록: `pnpm benchmarks:snapshot`으로 `inferencex-2026-09-29`(267,235바이트, 내용 해시 535bb8fe…c126)를 만들었다. 요청은 `/views/options` 16,178바이트, `/views/gpu-specs` 6,976바이트, `/benchmarks?model=Qwen-3.5-397B-A17B` 2,336,246바이트(964행), `Kimi-K2.5` 705,869바이트(372행), `DeepSeek-V4-Pro` 2,006,785바이트(910행), `MiniMax-M3` 2,632,599바이트(1,248행)다(압축을 푼 크기). 결과는 Qwen-3.5 곡선 89개(하드웨어 9종, 측정점 614개, 제외 AgentX 240·하드웨어 16), Kimi-K2.5 곡선 38개(8종, 279개, 제외 다른 키 6), DeepSeek-V4-Pro 곡선 77개(8종, 657개, 제외 AgentX 144), MiniMax-M3 곡선 67개(9종, 656개, 제외 AgentX 124)다. 가장 큰 응답은 2.6MB로 한도 5MiB 안에 있다.
 - 2026-09-29 4-2 REFACTOR: 번들 스냅숏은 `bundled-benchmarks.ts`가 동적 가져오기로 불러오며, 번들 시험이 후보 모델 4개의 곡선, 내용 해시 재계산, 모든 측정점의 실행 링크, 출처 필드를 확인한다. 스냅숏 JSON은 생성 도구가 Prettier로 정리하므로 `format:check`를 통과한다. 구성 루트 등록(Task 4.9)은 저장소를 처음 사용하는 4-4의 모델 목록 조회와 함께 한다.
+- 2026-09-29 4-4 RED: 모델 목록 유스케이스 시험 3개(후보 목록, 목록 ID 연결, 이름이 비슷한 모델)와 구성 루트 시험 1개가 필드가 없어 실패했고, 후보 저장소 시험은 모듈이 없어 실패했다.
+- 2026-09-29 4-4 GREEN: 계획의 Task 4.16과 달리 후보 모델은 워크북 모델 목록 JSON이 아니라 `reference-data/benchmarks/candidate-models.json`에 둔다. 워크북 모델 목록은 내용 해시가 고정되어 있고, 배포 절차가 DB에 적재하는 발행 자료이기 때문이다. `ListModelCatalog`는 벤치마크 저장소와 후보 저장소를 선택 의존성으로 받아, 후보별 InferenceX 키, 측정 하드웨어, 측정 시나리오, 정밀도, 최신 측정일(`selfHostCandidates`)과 스냅숏 출처(`benchmarkSource`)를 반환한다. 모델 목록의 모델에는 후보의 `catalogModelId`가 목록 ID와 정확히 같을 때만 `benchmark`(모델 키, 측정 하드웨어 수)를 연결하므로, DeepSeek-V4-Flash는 DeepSeek-V4.1-Flash와 연결되지 않는다. 목록에 없는 ID는 연결하지 않고 후보 목록에만 둔다. 브라우저와 서버 구성 루트에 두 저장소를 등록했다(Task 4.9).
+- 2026-09-29 4-4 참고: 모델 목록 화면은 후보의 측정 범위를 계산하려고 스냅숏(약 270KB)을 동적으로 불러온다. 목록 화면은 이미 모델 목록 JSON을 동적으로 불러오므로 초기 JS에는 영향이 없고, 화면 표시는 5단계의 하드웨어 비교 화면에서 추가한다.

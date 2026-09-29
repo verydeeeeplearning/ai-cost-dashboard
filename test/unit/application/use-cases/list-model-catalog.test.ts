@@ -4,6 +4,10 @@ import type { ScopedRelease } from '@/application/reference-data/reference-relea
 import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import { FakeReferenceDataRepository } from '../../../support/application'
 import {
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import {
   catalogRelease,
   FakeModelCatalogRepository,
   syntheticCatalog,
@@ -397,5 +401,116 @@ describe('ListModelCatalog 릴리스와 오류', () => {
     expect(Object.isFrozen(catalog)).toBe(true)
     expect(Object.isFrozen(catalog.models[0]?.tokenPrices[0])).toBe(true)
     expect(Object.isFrozen(catalog.unlinkedNames)).toBe(true)
+  })
+})
+
+describe('ListModelCatalog 자체 운영 후보', () => {
+  const withBenchmarks = () =>
+    new ListModelCatalog({
+      referenceData: new FakeReferenceDataRepository(catalogRelease()),
+      catalogs: new FakeModelCatalogRepository(),
+      benchmarks: new FakeBenchmarkRepository(),
+      candidates: new FakeSelfHostCandidateRepository(),
+    })
+
+  it('자체 운영 후보 모델을 InferenceX 키, 측정 하드웨어, 측정 시나리오, 정밀도, 최신 측정일과 함께 반환한다', async () => {
+    // Act
+    const result = await withBenchmarks().execute({ releaseId: 'synthetic-release' })
+
+    // Assert
+    if (!result.ok) throw new Error(result.error.code)
+    expect(result.value.benchmarkSource).toEqual({
+      snapshotId: 'inferencex-2026-09-29',
+      name: 'SemiAnalysis InferenceX™',
+      retrievedAt: '2026-09-29',
+    })
+    expect(result.value.selfHostCandidates).toEqual([
+      {
+        benchmarkModelKey: 'alpha-bench',
+        name: 'Alpha-Bench',
+        company: 'Open Lab',
+        qualityTier: 'balanced',
+        qualityBasis: '모델 목록의 등급이다.',
+        catalogModelId: 'alpha',
+        hardwareIds: ['h100', 'b200'],
+        scenarioIds: ['1k/1k', '8k/1k'],
+        precisions: ['fp8'],
+        latestMeasuredAt: '2026-09-20',
+      },
+      {
+        benchmarkModelKey: 'omega-bench',
+        name: 'Omega-Bench',
+        company: 'Omega Lab',
+        qualityTier: 'flagship',
+        qualityBasis: '모델 목록에 없으므로 계획 초안의 분류를 유지한다.',
+        hardwareIds: ['mi355x'],
+        scenarioIds: ['8k/1k'],
+        precisions: ['fp4'],
+        latestMeasuredAt: '2026-09-25',
+      },
+    ])
+  })
+
+  it('모델 목록의 모델에는 후보가 지정한 목록 ID와 정확히 같을 때만 InferenceX 키와 측정 하드웨어 수를 연결한다', async () => {
+    // Act
+    const result = await withBenchmarks().execute({ releaseId: 'synthetic-release' })
+
+    // Assert
+    if (!result.ok) throw new Error(result.error.code)
+    const models = new Map(result.value.models.map((model) => [model.id, model]))
+    expect(models.get('alpha')?.benchmark).toEqual({
+      modelKey: 'alpha-bench',
+      modelName: 'Alpha-Bench',
+      hardwareCount: 2,
+    })
+    expect(models.get('beta')?.benchmark).toBeUndefined()
+    expect(models.get('gamma')?.benchmark).toBeUndefined()
+  })
+
+  it('이름이 비슷한 모델은 연결하지 않고, 목록에 없는 목록 ID의 후보는 모델 연결 없이 후보 목록에만 둔다', async () => {
+    // Arrange: DeepSeek-V4-Flash와 DeepSeek-V4.1-Flash처럼 이름이 비슷한 후보가 목록 ID 없이 들어온다.
+    const lister = new ListModelCatalog({
+      referenceData: new FakeReferenceDataRepository(catalogRelease()),
+      catalogs: new FakeModelCatalogRepository(),
+      benchmarks: new FakeBenchmarkRepository(),
+      candidates: new FakeSelfHostCandidateRepository([
+        {
+          benchmarkModelKey: 'alpha-bench',
+          benchmarkModelName: 'Alpha 1.1',
+          company: 'Open Lab',
+          qualityTier: 'balanced',
+          qualityBasis: '근거',
+        },
+        {
+          benchmarkModelKey: 'omega-bench',
+          benchmarkModelName: 'Omega-Bench',
+          company: 'Omega Lab',
+          qualityTier: 'flagship',
+          qualityBasis: '근거',
+          catalogModelId: 'missing-model',
+        },
+      ]),
+    })
+
+    // Act
+    const result = await lister.execute({ releaseId: 'synthetic-release' })
+
+    // Assert
+    if (!result.ok) throw new Error(result.error.code)
+    expect(result.value.models.every(({ benchmark }) => benchmark === undefined)).toBe(true)
+    expect(result.value.selfHostCandidates?.map((item) => item.catalogModelId)).toEqual([
+      undefined,
+      undefined,
+    ])
+  })
+
+  it('벤치마크 저장소가 없으면 후보 목록과 연결 정보를 반환하지 않는다', async () => {
+    // Act
+    const catalog = await catalogOf()
+
+    // Assert
+    expect(catalog.selfHostCandidates).toBeUndefined()
+    expect(catalog.benchmarkSource).toBeUndefined()
+    expect(catalog.models.every(({ benchmark }) => benchmark === undefined)).toBe(true)
   })
 })
