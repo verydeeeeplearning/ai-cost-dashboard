@@ -10,6 +10,10 @@ const ROUTES: readonly { readonly path: string; readonly ready: (page: Page) => 
   { path: '/', ready: (page) => page.getByRole('region', { name: '추천 조합' }) },
   { path: '/mix', ready: (page) => page.getByTestId('mix-results') },
   { path: '/crossover', ready: (page) => page.getByRole('group', { name: '연차 사용량' }) },
+  {
+    path: '/hardware',
+    ready: (page) => page.getByRole('region', { name: 'GPU 하드웨어 곡선' }),
+  },
   { path: '/experiments', ready: (page) => page.getByRole('region', { name: '실험 설정' }) },
   { path: '/catalog', ready: (page) => page.getByRole('table', { name: '모델 목록' }) },
   {

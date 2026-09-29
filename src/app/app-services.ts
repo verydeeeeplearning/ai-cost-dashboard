@@ -12,6 +12,12 @@ export const container = createContainer()
 /** 주소의 시나리오 상태 파라미터 이름이다. */
 export const SCENARIO_PARAM = 's'
 
+/** 주소의 하드웨어 비교 화면 상태 파라미터 이름이다. */
+export const HARDWARE_PARAM = 'hw'
+
+/** 공유 링크에 그대로 옮기는 화면별 상태 파라미터다. 시나리오 상태와 달리 해당 화면만 읽는다. */
+const SCREEN_STATE_PARAMS = [HARDWARE_PARAM] as const
+
 export type InitialScenario = ScenarioLoadState
 
 /**
@@ -53,12 +59,17 @@ export function encodeShareState(scenario: ScenarioInput, view: ScenarioView = {
   return container.shareStateCodec.encode({ version: SHARE_STATE_VERSION, scenario, ...view })
 }
 
-/** 현재 화면 상태를 복원하는 공유 링크를 만든다. */
+/** 현재 화면 상태를 복원하는 공유 링크를 만든다. 화면별 상태 파라미터(예를 들어 hw)는 현재 주소의 값을 옮긴다. */
 export function buildShareUrl(scenario: ScenarioInput, view: ScenarioView = {}): string {
   const url = new URL(window.location.href)
-  url.search = new URLSearchParams({
-    [SCENARIO_PARAM]: encodeShareState(scenario, view),
-  }).toString()
+  const params = new URLSearchParams({ [SCENARIO_PARAM]: encodeShareState(scenario, view) })
+  for (const name of SCREEN_STATE_PARAMS) {
+    const value = url.searchParams.get(name)
+    if (value !== null) {
+      params.set(name, value)
+    }
+  }
+  url.search = params.toString()
   return url.toString()
 }
 

@@ -347,7 +347,6 @@ export function HardwareComparisonScreen({
             onPick={pick}
             onLegendToggle={toggleLegend}
           />
-          <p className={styles.srOnly}>{spec.summary}</p>
           {spec.unpriced.length === 0 ? null : (
             <p className={styles.note}>{copy.unpriced(spec.unpriced.join(', '))}</p>
           )}

@@ -1225,7 +1225,10 @@ export const COPY = {
     resetZoom: '원래 크기로 보기',
     chartLoading: '그래프를 불러오는 중이다.',
     chartFailed: '그래프를 불러오지 못했다. 운영점 값과 구간별 최저 비용은 계속 확인할 수 있다.',
-    chartHint: '그래프를 누르면 그 응답 속도로 운영점을 옮긴다. 범례를 누르면 하드웨어를 숨긴다.',
+    chartHint:
+      '그래프를 누르면 운영점을 누른 위치의 응답 속도로 이동한다. 하드웨어 이름 단추를 누르면 곡선을 숨기거나 다시 표시한다.',
+    chartLabel: '하드웨어별 곡선 그래프',
+    legendGroup: '그래프에 표시할 하드웨어',
     unpriced: (names: string) => `가격이 없어 비용 곡선에서 뺀 하드웨어: ${names}`,
     estimateOnly: (names: string) => `측정 곡선 없이 추정 처리량으로 계산한 하드웨어: ${names}`,
     envelope: '응답 속도 구간별 최저 비용',

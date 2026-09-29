@@ -7,7 +7,6 @@ import type { HardwareChartSpec } from '@/presentation/view-models/hardware-curv
 export interface ChartHandlers {
   /** 그래프를 누른 위치의 응답 속도(사용자당 초당 토큰)다. */
   readonly onPick: (interactivity: number) => void
-  readonly onLegendToggle: (hardwareId: string, visible: boolean) => void
 }
 
 export interface MountedChart {

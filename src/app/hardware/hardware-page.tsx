@@ -12,10 +12,7 @@ import {
   encodeHardwareState,
   type HardwareScreenState,
 } from '@/presentation/view-models/hardware-screen-state'
-import { container } from '../app-services'
-
-/** 주소의 하드웨어 비교 화면 상태 파라미터 이름이다. */
-const HARDWARE_PARAM = 'hw'
+import { container, HARDWARE_PARAM } from '../app-services'
 
 const services: HardwareComparisonServices = {
   compareHardware: (input, settings) => container.compareHardware.execute(input, settings),

@@ -1,9 +1,7 @@
 import { LineChart } from 'echarts/charts'
 import {
-  AriaComponent,
   DataZoomComponent,
   GridComponent,
-  LegendComponent,
   MarkAreaComponent,
   MarkLineComponent,
   TooltipComponent,
@@ -13,17 +11,16 @@ import { SVGRenderer } from 'echarts/renderers'
 import type { ChartRuntime } from './hardware-curve-chart-runtime'
 import { echartsOptionOf, type ThemeColors } from './hardware-curve-chart-option'
 
-// 비교 화면에서만 동적으로 불러오는 ECharts 연결이다. 필요한 모듈(선 그래프, 좌표축, 범례, 정보 상자, 확대, 기준선,
-// 구간 음영, 접근성 설명)만 등록한다(H7). 측정점을 문서 요소로 그리도록 SVG 렌더러를 사용한다.
+// 비교 화면에서만 동적으로 불러오는 ECharts 연결이다. 필요한 모듈(선 그래프, 좌표축, 정보 상자, 확대, 기준선, 구간
+// 표시)만 등록한다(H7). 범례와 화면 낭독기용 설명은 키보드로 조작할 수 있도록 컴포넌트가 HTML로 제공한다. 측정점을
+// 문서 요소로 그리도록 SVG 렌더러를 사용한다.
 registerModules([
   LineChart,
   GridComponent,
-  LegendComponent,
   TooltipComponent,
   DataZoomComponent,
   MarkLineComponent,
   MarkAreaComponent,
-  AriaComponent,
   SVGRenderer,
 ])
 
@@ -45,14 +42,6 @@ function themeColors(element: HTMLElement): ThemeColors {
 export const echartsRuntime: ChartRuntime = {
   mount(element, handlers) {
     const chart = init(element, undefined, { renderer: 'svg' })
-    let idByName = new Map<string, string>()
-    chart.on('legendselectchanged', (event) => {
-      const { name, selected } = event as { name: string; selected: Record<string, boolean> }
-      const hardwareId = idByName.get(name)
-      if (hardwareId !== undefined) {
-        handlers.onLegendToggle(hardwareId, selected[name] !== false)
-      }
-    })
     chart.getZr().on('click', (event) => {
       const pixel = [event.offsetX, event.offsetY]
       if (!chart.containPixel('grid', pixel)) {
@@ -65,7 +54,6 @@ export const echartsRuntime: ChartRuntime = {
     })
     return {
       render(spec) {
-        idByName = new Map(spec.series.map(({ name, hardwareId }) => [name, hardwareId]))
         chart.setOption(echartsOptionOf(spec, themeColors(element)), {
           notMerge: false,
           replaceMerge: ['series'],

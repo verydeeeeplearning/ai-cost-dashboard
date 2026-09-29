@@ -1,10 +1,10 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { COPY } from '@/presentation/copy'
 import type { HardwareChartSpec } from '@/presentation/view-models/hardware-curve-chart'
 import styles from './hardware-curve-chart.module.css'
-import type { ChartHandlers, ChartLoader, MountedChart } from './hardware-curve-chart-runtime'
+import type { ChartLoader, MountedChart } from './hardware-curve-chart-runtime'
 
 export type {
   ChartHandlers,
@@ -30,8 +30,10 @@ interface HardwareCurveChartProps {
 type LoadStatus = 'loading' | 'ready' | 'failed'
 
 /**
- * 하드웨어별 처리량 곡선 그래프다. 확대·이동, 범례로 하드웨어 숨기기, 측정점 정보 상자, 그래프를 눌러 운영점 옮기기를
- * 제공한다. 그래프 라이브러리를 불러오지 못하면 대체 문구를 표시하고, 화면의 다른 영역은 그대로 사용할 수 있다.
+ * 하드웨어별 처리량 곡선 그래프다. 확대·이동, 측정점 정보 상자, 그래프를 눌러 운영점 이동하기를 제공한다. 범례는
+ * 키보드로 조작할 수 있도록 하드웨어별 HTML 단추(aria-pressed)로 제공하고, 화면 낭독기용 요약은 그래프의 설명
+ * (aria-describedby)으로 연결한다. 그래프 라이브러리를 불러오지 못하면 대체 문구를 표시하고, 범례, 요약, 화면의 다른
+ * 영역은 그대로 사용할 수 있다.
  */
 export function HardwareCurveChart({
   spec,
@@ -41,13 +43,14 @@ export function HardwareCurveChart({
 }: HardwareCurveChartProps) {
   const element = useRef<HTMLDivElement>(null)
   const chart = useRef<MountedChart | undefined>(undefined)
-  const handlers = useRef<ChartHandlers>({ onPick, onLegendToggle })
+  const pick = useRef(onPick)
   const [status, setStatus] = useState<LoadStatus>('loading')
+  const summaryId = useId()
   const copy = COPY.hardwarePage
 
   useEffect(() => {
-    handlers.current = { onPick, onLegendToggle }
-  }, [onPick, onLegendToggle])
+    pick.current = onPick
+  }, [onPick])
 
   useEffect(() => {
     let cancelled = false
@@ -57,9 +60,7 @@ export function HardwareCurveChart({
           return
         }
         chart.current = runtime.mount(element.current, {
-          onPick: (value) => handlers.current.onPick(value),
-          onLegendToggle: (hardwareId, visible) =>
-            handlers.current.onLegendToggle(hardwareId, visible),
+          onPick: (value) => pick.current(value),
         })
         setStatus('ready')
       },
@@ -105,6 +106,23 @@ export function HardwareCurveChart({
           {copy.resetZoom}
         </button>
       </div>
+      {spec.series.length === 0 ? null : (
+        <div role="group" aria-label={copy.legendGroup} className={styles.legend}>
+          {spec.series.map((item) => (
+            <button
+              key={item.hardwareId}
+              type="button"
+              aria-pressed={!item.hidden}
+              className={styles.legendItem}
+              style={{ '--swatch': `var(${item.color})` } as React.CSSProperties}
+              onClick={() => onLegendToggle(item.hardwareId, item.hidden)}
+            >
+              <span aria-hidden="true" className={styles.legendSwatch} data-line={item.lineStyle} />
+              {item.name}
+            </button>
+          ))}
+        </div>
+      )}
       {status === 'failed' ? <p className={styles.fallback}>{copy.chartFailed}</p> : null}
       {status === 'loading' ? (
         <p role="status" className={styles.loading}>
@@ -116,9 +134,13 @@ export function HardwareCurveChart({
         className={styles.canvas}
         data-status={status}
         role="img"
-        aria-label={spec.summary}
+        aria-label={copy.chartLabel}
+        aria-describedby={summaryId}
         hidden={status === 'failed'}
       />
+      <p id={summaryId} className={styles.srOnly}>
+        {spec.summary}
+      </p>
     </div>
   )
 }

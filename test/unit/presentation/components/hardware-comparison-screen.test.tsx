@@ -22,7 +22,7 @@ import {
   FakeSelfHostCandidateRepository,
 } from '../../../support/benchmarks'
 
-/** 그래프 라이브러리 대신 그린 설정을 기록하고, 사용자가 그래프를 누르거나 범례를 고른 것처럼 호출한다. */
+/** 그래프 라이브러리 대신 그린 설정을 기록하고, 사용자가 그래프를 누른 것처럼 호출한다. */
 function fakeChart() {
   const renders: HardwareChartSpec[] = []
   let handlers: ChartHandlers | undefined
@@ -46,7 +46,6 @@ function fakeChart() {
     resetZoom,
     last: () => renders.at(-1),
     pick: (x: number) => handlers?.onPick(x),
-    toggle: (hardwareId: string, visible: boolean) => handlers?.onLegendToggle(hardwareId, visible),
   }
 }
 
@@ -137,7 +136,7 @@ describe('HardwareComparisonScreen 조건과 그래프', () => {
     await waitFor(() => expect(chart.last()?.metric).toBe('costPerMillion'))
   })
 
-  it('구간별 최저 비용 띠와 화면 낭독기용 요약, 측정 출처를 그래프 아래에 표시한다', async () => {
+  it('구간별 최저 비용 띠와 측정 출처를 그래프 아래에 표시하고, 화면 낭독기용 요약은 그래프의 설명으로 한 번만 둔다', async () => {
     // Arrange
     setup()
 
@@ -145,29 +144,56 @@ describe('HardwareComparisonScreen 조건과 그래프', () => {
     const band = await screen.findByRole('list', { name: '응답 속도 구간별 최저 비용' })
     expect(within(band).getByText('20~25 H100')).toBeTruthy()
     expect(within(band).getByText('25~90 B200')).toBeTruthy()
-    expect(screen.getByText(/GPU당 처리량 곡선 2개다/)).toBeTruthy()
+    expect(screen.getAllByText(/GPU당 처리량 곡선 2개다/)).toHaveLength(1)
+    expect(screen.getByRole('img', { name: '하드웨어별 곡선 그래프' })).toHaveAccessibleDescription(
+      /GPU당 처리량 곡선 2개다/,
+    )
     expect(
       screen.getByText(/SemiAnalysis InferenceX™ · 2026-09-29 조회 · 스냅숏 inferencex-2026-09-29/),
     ).toBeTruthy()
   })
 
-  it('그래프를 누른 위치를 운영점으로 사용하고, 범례에서 숨긴 하드웨어를 그래프 설정과 화면 상태에 기록한다', async () => {
+  it('그래프를 누른 위치를 운영점으로 사용하고 화면 상태에 기록한다', async () => {
     // Arrange
     const { chart, calls, states } = setup()
     await waitFor(() => expect(chart.renders.length).toBeGreaterThan(0))
 
     // Act
     chart.pick(44.6)
-    chart.toggle('h100', false)
 
     // Assert
     await waitFor(() => expect(calls.at(-1)?.operatingPoint).toBe('45'))
-    await waitFor(() =>
-      expect(chart.last()?.series.find(({ hardwareId }) => hardwareId === 'h100')?.hidden).toBe(
-        true,
-      ),
-    )
-    expect(states.at(-1)).toMatchObject({ hidden: ['h100'], settings: { operatingPoint: '45' } })
+    await waitFor(() => expect(states.at(-1)).toMatchObject({ settings: { operatingPoint: '45' } }))
+  })
+
+  it('범례는 하드웨어별 단추이고, 키보드로 곡선을 숨기거나 다시 표시하며, 눌림 상태로 표시 여부를 알린다', async () => {
+    // Arrange
+    const { chart, states, user } = setup()
+    const legend = await screen.findByRole('group', { name: '그래프에 표시할 하드웨어' })
+    const h100 = within(legend).getByRole('button', { name: 'H100' })
+    const hiddenOf = (hardwareId: string) =>
+      chart.last()?.series.find((item) => item.hardwareId === hardwareId)?.hidden
+
+    // Act
+    h100.focus()
+    await user.keyboard('{Enter}')
+
+    // Assert: 단추 순서는 그래프 계열의 순서(하드웨어 목록 순서)와 같다.
+    expect(
+      within(legend)
+        .getAllByRole('button')
+        .map((button) => button.textContent),
+    ).toEqual(['H100', 'B200'])
+    expect(h100).toHaveAttribute('aria-pressed', 'false')
+    await waitFor(() => expect(hiddenOf('h100')).toBe(true))
+    expect(states.at(-1)).toMatchObject({ hidden: ['h100'] })
+
+    // Act
+    await user.keyboard(' ')
+
+    // Assert
+    expect(h100).toHaveAttribute('aria-pressed', 'true')
+    await waitFor(() => expect(hiddenOf('h100')).toBe(false))
   })
 
   it('원래 크기 복원 단추는 그래프의 확대를 되돌린다', async () => {

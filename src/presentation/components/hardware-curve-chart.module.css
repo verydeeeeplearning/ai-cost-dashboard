@@ -34,9 +34,61 @@
   opacity: 0.5;
 }
 
-.reset:focus-visible {
+.reset:focus-visible,
+.legendItem:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* 범례는 하드웨어별 단추다. 눌린 단추(aria-pressed=true)는 그래프에 곡선을 표시하는 하드웨어다. */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 12.5px;
+  padding: 3px 10px 3px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.legendItem[aria-pressed='false'] {
+  border-style: dashed;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.legendItem[aria-pressed='false'] .legendSwatch {
+  opacity: 0.35;
+}
+
+.legendSwatch {
+  display: inline-block;
+  width: 16px;
+  height: 0;
+  border-top: 3px solid var(--swatch);
+}
+
+.legendSwatch[data-line='dashed'] {
+  border-top-style: dashed;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 
 /* 그래프는 1920×1080에서 첫 화면에 곡선과 운영점 값을 함께 보이도록 높이를 정한다. */

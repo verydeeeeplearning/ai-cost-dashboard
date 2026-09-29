@@ -132,6 +132,27 @@ describe('echartsOptionOf 구간별 최저 비용 띠', () => {
   })
 })
 
+describe('echartsOptionOf 계열', () => {
+  it('숨긴 하드웨어는 계열에서 빼고, 범례와 접근성 설명은 그래프 밖의 HTML로 제공하므로 그래프 안에 두지 않는다', () => {
+    // Arrange
+    const spec = hardwareChartSpec(hardwareView(), {
+      metric: 'throughput',
+      hidden: new Set(['mi355x']),
+    })
+
+    // Act
+    const option = echartsOptionOf(spec, colors) as unknown as TestOption & {
+      readonly legend?: unknown
+      readonly aria?: unknown
+    }
+
+    // Assert
+    expect(option.series.map(({ id }) => id)).toEqual(['b200', MARKS_SERIES_ID])
+    expect(option.legend).toBeUndefined()
+    expect(option.aria).toBeUndefined()
+  })
+})
+
 describe('tooltipHtml', () => {
   const tooltip = {
     hardware: 'B200 <NVL>',

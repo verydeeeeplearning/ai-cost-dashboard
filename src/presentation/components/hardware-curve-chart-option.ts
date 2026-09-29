@@ -7,8 +7,8 @@ import type {
 
 // 그래프 설정(HardwareChartSpec)을 ECharts 설정으로 바꾼다. 라이브러리를 불러오지 않는 순수 함수이므로, 라이브러리
 // 없이 시험할 수 있다. 운영점 세로선과 곡선 교차선, 구간별 최저 비용 띠는 데이터가 없는 보조 계열에 둔다. 구간별 최저
-// 비용 띠는 범례와 그림 영역 사이의 별도 줄에 그린다. 따라서 색 띠는 곡선과 운영점 표시를 가리지 않고, 첫 구간 왼쪽의
-// 이름표와 마우스 설명으로 의미를 표시한다.
+// 비용 띠는 그림 영역 위쪽의 별도 줄에 그린다. 따라서 색 띠는 곡선과 운영점 표시를 가리지 않고, 첫 구간 왼쪽의
+// 이름표와 마우스 설명으로 의미를 표시한다. 범례에서 숨긴 하드웨어는 계열에서 뺀다.
 
 export interface ThemeColors {
   /** 색 토큰 이름(예를 들어 --series-3)을 색 값으로 바꾼다. */
@@ -24,13 +24,13 @@ export interface ThemeColors {
 export const MARKS_SERIES_ID = '__marks'
 
 /**
- * 그래프 위쪽의 배치(픽셀)다. 위에서부터 범례(0~24), 구간별 최저 비용 띠, 세로축 이름, 운영점 표시를 각각 다른 줄에
- * 둔다. 따라서 운영점이 그림 영역의 왼쪽 끝에 있어도 세로축 이름과 운영점 표시가 겹치지 않는다. 그림 영역은
- * GRID_TOP에서 시작한다.
+ * 그래프 위쪽의 배치(픽셀)다. 위에서부터 구간별 최저 비용 띠, 세로축 이름, 운영점 표시를 각각 다른 줄에 둔다. 따라서
+ * 운영점이 그림 영역의 왼쪽 끝에 있어도 세로축 이름과 운영점 표시가 겹치지 않는다. 범례는 그래프 밖의 HTML 단추다.
+ * 그림 영역은 GRID_TOP에서 시작한다.
  */
-const BAND_TOP = 32
+const BAND_TOP = 8
 const BAND_HEIGHT = 8
-const GRID_TOP = 80
+const GRID_TOP = 58
 const Y_NAME_GAP = 22
 
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`)
@@ -72,20 +72,22 @@ export function echartsOptionOf(spec: HardwareChartSpec, colors: ThemeColors): E
     axisLine: { lineStyle: { color: colors.line } },
     splitLine: { lineStyle: { color: colors.line } },
   }
-  const series = spec.series.map((item) => {
-    const color = colors.resolve(item.color)
-    return {
-      id: item.hardwareId,
-      name: item.name,
-      type: 'line',
-      showSymbol: true,
-      symbolSize: 7,
-      emphasis: { focus: 'series' },
-      lineStyle: { color, width: 2.5, type: item.lineStyle },
-      itemStyle: { color, borderColor: colors.surface, borderWidth: 1 },
-      data: item.points.map((point) => ({ value: [point.x, point.y], tooltip: point.tooltip })),
-    }
-  })
+  const series = spec.series
+    .filter(({ hidden }) => !hidden)
+    .map((item) => {
+      const color = colors.resolve(item.color)
+      return {
+        id: item.hardwareId,
+        name: item.name,
+        type: 'line',
+        showSymbol: true,
+        symbolSize: 7,
+        emphasis: { focus: 'series' },
+        lineStyle: { color, width: 2.5, type: item.lineStyle },
+        itemStyle: { color, borderColor: colors.surface, borderWidth: 1 },
+        data: item.points.map((point) => ({ value: [point.x, point.y], tooltip: point.tooltip })),
+      }
+    })
   const bands = spec.envelope.filter((band) => band.color !== undefined)
   const marks = {
     id: MARKS_SERIES_ID,
@@ -139,16 +141,8 @@ export function echartsOptionOf(spec: HardwareChartSpec, colors: ThemeColors): E
   }
   return {
     animation: false,
-    aria: { enabled: true, label: { description: spec.summary } },
     textStyle: { fontFamily: 'inherit', color: colors.ink },
     grid: { left: 72, right: 32, top: GRID_TOP, bottom: 64 },
-    legend: {
-      type: 'scroll',
-      top: 0,
-      data: spec.series.map(({ name }) => name),
-      selected: Object.fromEntries(spec.series.map(({ name, hidden }) => [name, !hidden])),
-      textStyle: { color: colors.ink2 },
-    },
     tooltip: {
       trigger: 'item',
       enterable: true,
