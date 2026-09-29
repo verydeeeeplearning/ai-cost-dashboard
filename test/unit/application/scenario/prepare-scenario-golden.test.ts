@@ -32,7 +32,7 @@ describe('구형 기본 시나리오의 고정 해시와 2C 계산 엔진', () =
         }),
       )
       expect(`run-${legacyHash.slice(0, 16)}`).toBe(expected)
-      expect(prepared.record.engineVersion).toBe('1.2.0')
+      expect(prepared.record.engineVersion).toBe('1.3.0')
       expect(prepared.record.runId).not.toBe(expected)
     },
   )

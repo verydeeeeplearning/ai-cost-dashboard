@@ -26,24 +26,31 @@ const LEGACY_KEYS: Readonly<Record<string, string>> = {
   '전사 기본': 'run-963ec1fc0fe0b51f',
   '업무 단위 기본': 'run-6e7d3adef896d0c2',
 }
-const LEGACY_RESULT_HASHES: Readonly<Record<string, string>> = {
-  '원화 표시와 기간별 예산': '58fd88a3a7a3ecdfb1e451fd4d9644d5965749bf4b88c3cc60556fb4a7b84f19',
-  '미산정 단가': 'e3e00f2c04bfccecca4019b09ea4c41bbf0b78824f9634ab506a3960995f3642',
-  '좌석형 선택': 'b61c5dc5a5199b82f3ac6a1b3af25ffb808efb7fd4f8efc12bb0280dce68b00f',
-  'GPU 공유 비용 배분': 'ef23520682af3ae427d48e2305c1e24d976b6b1e90a53599d494802d9d88a927',
-  '실험 설정': '811b90659549ba0338e09aaf5d5546d5784aeb13ffd84936ea326468d9af96bd',
+/**
+ * 엔진 1.2.0의 결과 문서에서 결론(decisions)을 제외하고, 계산 기록의 엔진 버전·입력 해시·실행 ID를 비운 문서의 해시다.
+ * 1.3.0은 가격 검증 전 기준정보의 결론만 조건부로 바꾸므로, 금액과 근거는 1.2.0과 같아야 한다. 1.1.0과 1.2.0의 전체
+ * 문서 동일성은 2C 1-2b의 고정 해시(커밋 ccc5900까지의 이 시험)로 확인했다.
+ */
+const DECISION_FREE_HASHES_1_2_0: Readonly<Record<string, string>> = {
+  '전사 기본': 'de8e4e22ed85ff947fed661379e7c641d799fd5a1b117039af941ee48581ac5f',
+  '업무 단위 기본': '38cc6eac0f754a8949cefac57e9f2926d375c1374b1dfaee1cd8082e18cff9b8',
+  '원화 표시와 기간별 예산': '52caabd7aeb03d574098639de1cab9975d9c3a6dc4b8a7aa8f0efd32d12f3e3e',
+  '미산정 단가': '17edff528981d15e61a05dfc52d7f602c29e458d18a9ce52678162cf2c2a3d43',
+  '좌석형 선택': '09be1de73eb78799716e942dfcf6043195e678dd80a88eb60cbcdd18bc65467d',
+  'GPU 공유 비용 배분': 'bfc3ad5551693334ed852326c32285ada8f7720ad3092e9597b66c6b57bf16d8',
+  '실험 설정': 'de8e4e22ed85ff947fed661379e7c641d799fd5a1b117039af941ee48581ac5f',
 }
 
 const CURRENT_KEYS: Readonly<Record<string, string>> = {
-  '전사 기본': 'run-01a12986f32dc40a',
-  '업무 단위 기본': 'run-f8674ed27a45c05e',
+  '전사 기본': 'run-4eba08f4b9039d80',
+  '업무 단위 기본': 'run-195183edc05ff282',
 }
 const CURRENT_RESULT_HASHES: Readonly<Record<string, string>> = {
-  '원화 표시와 기간별 예산': 'b1d4b40c4f5d05eb0877619f0cf475c15215e6f5a0afdbd5e3f25c6cb4e9e71d',
-  '미산정 단가': 'cf887ac85a63b2371427c397517ecc5d045bab01a3a54018feb4b796d5594e37',
-  '좌석형 선택': '1838cf9110e8c520a9be7b2fa806d10f9c344cce31003eebe4cc9f2cf53af25d',
-  'GPU 공유 비용 배분': 'a631e8d896a3bce793e0aa7d2bba76cfe984832bd3388e78fa8387a26b389c57',
-  '실험 설정': '82987ea2396e3115cd58f1b2b58c64d96724798f83c28069cad5e04b2c735746',
+  '원화 표시와 기간별 예산': '8e2fdc94572a2494887f2f61633b66a9503882fc167eae5438194f3e930f1dc5',
+  '미산정 단가': 'ed44dbaffa393075de0b675732bb5e04406484bfd7ed4504f9c51d608e7fd33c',
+  '좌석형 선택': '55e829875c07406e8876e08725acdbaf198a3d8c031be22ed91fe98f75361518',
+  'GPU 공유 비용 배분': 'dcf95af24356e1ec0b7dfa92f0882cd5fcda4cc76936ab1ebe80836ed458d06c',
+  '실험 설정': '790e23ace52d298a3aa160e8bf79cdfe1bbcc8060d4f91694f95a43c68c349b7',
 }
 
 describe('서버 계산의 고정 결과와 브라우저 JSON 동일성', () => {
@@ -96,12 +103,12 @@ describe('서버 계산의 고정 결과와 브라우저 JSON 동일성', () => 
       )
       expect(run.status).toBe('completed')
       expect(run.resultDocument).toEqual(JSON.parse(exported.content))
-      expect(run.engineVersion).toBe('1.2.0')
+      expect(run.engineVersion).toBe('1.3.0')
       if (CURRENT_KEYS[name] !== undefined) expect(run.calculationKey).toBe(CURRENT_KEYS[name])
       if (CURRENT_RESULT_HASHES[name] !== undefined)
         expect(run.resultHash).toBe(CURRENT_RESULT_HASHES[name])
 
-      // 엔진 표기만 1.1.0으로 환원한 전체 문서가 기존 고정 해시와 같아야 한다.
+      // 1.1.0의 입력 해시(실행 ID)는 유지하고, 결론을 제외한 문서는 1.2.0과 같아야 한다.
       const prepared = await prepareScenario(input, { referenceData, hasher })
       const currentDocument = toResultDocument(reportOf(prepared), input)
       expect(currentDocument).toEqual(run.resultDocument)
@@ -114,21 +121,16 @@ describe('서버 계산의 고정 결과와 브라우저 JSON 동일성', () => 
       )
       const legacyRunId = `run-${legacyInputHash.slice(0, 16)}`
       if (LEGACY_KEYS[name] !== undefined) expect(legacyRunId).toBe(LEGACY_KEYS[name])
-      if (LEGACY_RESULT_HASHES[name] !== undefined)
-        expect(
-          await resultHashOf(
-            {
-              ...currentDocument,
-              record: {
-                ...currentDocument.record,
-                engineVersion: '1.1.0',
-                inputHash: legacyInputHash,
-                runId: legacyRunId,
-              },
-            },
-            hasher,
-          ),
-        ).toBe(LEGACY_RESULT_HASHES[name])
+      const { decisions: _decisions, record, ...amounts } = currentDocument
+      expect(
+        await resultHashOf(
+          {
+            ...amounts,
+            record: { ...record, engineVersion: '', inputHash: '', runId: '' },
+          } as unknown as typeof currentDocument,
+          hasher,
+        ),
+      ).toBe(DECISION_FREE_HASHES_1_2_0[name])
     },
   )
 })
