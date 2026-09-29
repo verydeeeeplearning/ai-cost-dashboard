@@ -2538,7 +2538,13 @@ Overall: 14%(29/210). 계획 작성과 외부 공개 문서 조사는 구현 체
 - 사용자의 '배포해줘' 요청으로 codex/phase2c-data-integration push와 Preview 배포를 승인받았다. 배포 e6a36f3·dpl_F9cTArUacT1vY3Xq1SGCXnJT2WZB는 READY이며, 함수 지역은 sin1이다. 배포 로그에서 Postgres 18·0001~0007 신규 적용·초기 번들·공개 포인터를 확인했다.
 - 공개 화면 6개와 상태·가격 조회는 200이다. 현재 공개 버전은 2026-06-workbook·generation 1이고, 공개 발행 목록에는 public 범위만 있다. 익명 /api/me와 /api/platform/roles는 401·no-store이며, 사용자 목록을 반환하지 않는다. 실제 브라우저의 요약·Google 버튼·이메일 입력이 표시됐고, 콘솔 오류는 0개다.
 - Production 프로젝트 변수의 기본 DB에는 reference_releases·catalog_release_heads가 없었다. 미리보기 API는 새 테이블의 자료를 읽었으므로, 두 조회 대상의 DB 상태가 다름을 확인했다. 실제 Production 배포 연결·미리보기 호스트 해시·브랜치 ID와 다음 배포의 자료 유지는 직접 확인한 것으로 표시하지 않는다.
-- [관리자 설정 안내](../operations/clerk-setup.md#5-preview-플랫폼-관리자-설정)를 추가했다. 사용자는 설정 방법을 질문했으며, 실제 이메일·Preview 관리자 변수 등록의 승인은 아직 받지 않았다. 관리자 역할·실제 Google 로그인·main 반영·운영 gate·태그는 미완료로 유지한다. 로컬 품질 검사 이후 런타임 코드는 변경하지 않았고, 단계 2 구현도 시작하지 않았다.
+- [관리자 설정 안내](../operations/clerk-setup.md#5-preview-플랫폼-관리자-설정)를 추가했다. 최초 배포 확인 시점에는 실제 이메일·Preview 관리자 변수 등록의 승인이 남아 있었다. 관리자 역할·실제 Google 로그인·main 반영·운영 gate·태그는 미완료로 유지한다. 로컬 품질 검사 이후 런타임 코드는 변경하지 않았고, 단계 2 구현도 시작하지 않았다.
+
+### Preview 관리자 변수 등록과 재배포(2026-09-29)
+
+- 사용자는 본인 이메일로 로그인했다고 알렸고, PLATFORM_ADMIN_EMAILS를 Preview에 직접 저장했다. 변수 이름·대상 환경을 확인한 뒤 같은 커밋 e6a36f3을 재배포했으며, 새 배포 dpl_2bhmPcbyXbdGHE3WFpNNvrS19u1w는 READY다.
+- 새 배포에 관리자 변수 이름이 포함됐고, DB 상태·공개 화면 6개·가격 조회 2개·익명 보호 API 2개를 확인했다. 현재 공개 버전·generation·내용 해시는 최초 배포와 같으며, 확인 기록은 .omc/reviews/phase2c-1-admin-preview-http.json에 있다.
+- 이메일 값은 출력하거나 기록하지 않았다. 재배포의 새 Visit 주소에서 재로그인하도록 안내하며, 실제 관리자 역할·화면 접근과 운영 main·태그는 미완료로 유지한다. 이번 작업은 설정 적용과 문서 갱신이며, 런타임 코드와 단계 2 체크박스는 변경하지 않았다.
 
 ## 공식 조사 자료
 
