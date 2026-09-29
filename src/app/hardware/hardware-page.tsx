@@ -45,10 +45,18 @@ function writeState(state: HardwareScreenState): void {
 
 export function HardwarePage() {
   const store = useScenarioStore()
-  const [initialState] = useState(readState)
+  const [initialState, setInitialState] = useState(readState)
   const recordState = useCallback((state: HardwareScreenState) => writeState(state), [])
+  const { startWithDefault } = store
+  // 기본 시나리오로 시작하면 주소에서 읽은 화면 상태도 버린다. 예를 들어 스냅숏을 갱신하기 전의 공유 링크가 고른
+  // 곡선은 최신 스냅숏에 없으므로, 화면 상태를 유지하면 다시 만든 화면도 같은 이유로 계산하지 못한다. 다시 만든
+  // 화면이 기본 상태를 기록하면, 주소의 화면 상태도 지워진다.
+  const startOver = useCallback(() => {
+    setInitialState({})
+    startWithDefault()
+  }, [startWithDefault])
   return (
-    <ScenarioGate state={store.state} onStartWithDefault={store.startWithDefault}>
+    <ScenarioGate state={store.state} onStartWithDefault={startOver}>
       {({ scenario }) => (
         <HardwareComparisonScreen
           key={`${scenario.workloadSetId}:${store.resetKey}`}
@@ -56,7 +64,7 @@ export function HardwarePage() {
           services={services}
           initialState={initialState}
           onStateChange={recordState}
-          onStartWithDefault={store.startWithDefault}
+          onStartWithDefault={startOver}
           onScenarioChange={store.setScenario}
           mixHrefFor={mixHrefFor}
         />

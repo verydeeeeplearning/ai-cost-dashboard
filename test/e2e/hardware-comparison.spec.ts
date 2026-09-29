@@ -279,4 +279,33 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     await expect(row(shared, 'b200').getByLabel('B200 조직 견적(USD/GPU·시간)')).toHaveValue('3.7')
     expect(hardwareState(shared).hidden).toEqual(['h100'])
   })
+
+  test('공유 링크가 고른 곡선이 최신 스냅숏에 없으면 계산 실패를 표시하고, 기본 시나리오로 시작하면 비교 조건도 초기화한다', async ({
+    page,
+  }) => {
+    // 스냅숏을 갱신하면 곡선 ID의 측정일이 바뀌므로, 갱신 전 공유 링크가 고른 곡선은 최신 스냅숏에 없다.
+    const stale = JSON.stringify({
+      metric: 'costPerMillion',
+      settings: {
+        operatingPoint: '45',
+        hardware: {
+          b200: {
+            curveId:
+              '["qwen3.5","b200","sglang","fp8","none",false,"fixed",1024,1024,"2000-01-01"]',
+          },
+        },
+      },
+    })
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await page.goto(`/hardware?hw=${encodeURIComponent(stale)}`)
+    const failure = page.getByRole('alert').filter({ hasText: '하드웨어 비교를 계산할 수 없다' })
+    await expect(failure).toContainText('하드웨어의 같은 조건 곡선이 아니다')
+
+    await failure.getByRole('button', { name: '기본 시나리오로 시작' }).click()
+    await expect(chart(page)).toBeVisible()
+    await expect(metricButton(page, 'GPU당 처리량')).toHaveAttribute('aria-pressed', 'true')
+    await expect(values(page, 37)).toBeVisible()
+    await expect(failure).toHaveCount(0)
+    expect(hardwareState(page)).toEqual({})
+  })
 })
