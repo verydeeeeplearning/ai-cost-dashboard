@@ -141,7 +141,7 @@ describe('상태와 사유 표기', () => {
     ],
     [
       { code: 'WORKLOAD_CURVE_MISSING', required: 'productivity', offered: 'research' },
-      '이 업무에 적용하지 않은 하드웨어',
+      '해당 업무에 적용하지 않은 하드웨어',
     ],
   ])('조건 불충족 사유를 설명한다: %#', (violation, expected) => {
     expect(violationText(violation)).toBe(expected)

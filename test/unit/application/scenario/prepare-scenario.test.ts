@@ -158,7 +158,7 @@ describe('prepareScenario', () => {
 })
 
 describe('prepareScenario 형식 4', () => {
-  /** 같은 곡선을 담았지만 ID와 내용 해시가 다른 두 번째 스냅숏이다. */
+  /** 같은 곡선을 담았지만, ID와 내용 해시가 다른 두 번째 스냅숏이다. */
   const nextSnapshot = () => ({
     ...comparisonSnapshot(),
     snapshotId: 'inferencex-2026-10-06',
@@ -256,7 +256,7 @@ describe('prepareScenario 하드웨어 대안의 벤치마크 자료', () => {
     expect(benchmarks.requested).toEqual(['inferencex-2026-09-29'])
   })
 
-  it('하드웨어 대안이 없으면 벤치마크 자료를 조회하지 않는다', async () => {
+  it('하드웨어 대안이 없으면, 벤치마크 자료를 조회하지 않는다', async () => {
     // Arrange
     const benchmarks = new FakeBenchmarkRepository(comparisonSnapshot())
 
@@ -268,7 +268,7 @@ describe('prepareScenario 하드웨어 대안의 벤치마크 자료', () => {
     expect(benchmarks.requested).toEqual([])
   })
 
-  it('벤치마크 저장소 없이 하드웨어 대안을 계산하면 REFERENCE_DATA_UNAVAILABLE로 거부한다', async () => {
+  it('벤치마크 저장소 없이 하드웨어 대안을 계산하면, REFERENCE_DATA_UNAVAILABLE로 거부한다', async () => {
     // Act
     const error = await prepareScenario(hardwareScenario(), {
       referenceData: new FakeReferenceDataRepository(),
@@ -280,7 +280,7 @@ describe('prepareScenario 하드웨어 대안의 벤치마크 자료', () => {
     expect((error as ApplicationError).code).toBe('REFERENCE_DATA_UNAVAILABLE')
   })
 
-  it('측정 곡선을 적용하지 않은 업무에 하드웨어 대안을 선택하면 INELIGIBLE_OPTION으로 거부한다', async () => {
+  it('측정 곡선을 적용하지 않은 업무에 하드웨어 대안을 선택하면, INELIGIBLE_OPTION으로 거부한다', async () => {
     // Arrange
     const scenario = hardwareScenario(
       [

@@ -61,7 +61,7 @@ const lambdaPrice = {
 }
 
 describe('ApplyHardwareOption', () => {
-  it('비교 화면의 하드웨어를 대상 업무에 적용하면 형식 4의 하드웨어 대안을 추가하고 그 업무의 선택을 바꾼다', async () => {
+  it('비교 화면의 하드웨어를 대상 업무에 적용하면, 형식 4의 하드웨어 대안을 추가하고, 그 업무의 선택을 바꾼다', async () => {
     // Arrange
     const scenario = syntheticScenario()
 
@@ -117,7 +117,7 @@ describe('ApplyHardwareOption', () => {
     })
   })
 
-  it('하드웨어, 호스팅, 가격, 임대 단위, 모델, 스냅숏이 같은 대안이 있으면 그 대안에 업무 곡선을 추가한다', async () => {
+  it('하드웨어, 호스팅, 가격, 임대 단위, 모델, 스냅숏이 같은 대안이 있으면, 그 대안에 업무 곡선을 추가한다', async () => {
     // Arrange
     const first = await apply('b200', { workloadId: 'analysis' })
 
@@ -137,7 +137,7 @@ describe('ApplyHardwareOption', () => {
     })
   })
 
-  it('같은 업무에 다시 적용하면 그 업무의 곡선과 운영점을 바꾼다', async () => {
+  it('같은 업무에 다시 적용하면, 그 업무의 곡선과 운영점을 바꾼다', async () => {
     // Arrange
     const first = await apply('b200', { workloadId: 'analysis' })
 
@@ -175,7 +175,7 @@ describe('ApplyHardwareOption', () => {
     expect(second.selection.chat).toBe('hw-b200-2')
   })
 
-  it('가격 항목의 공급업체가 AWS, Google Cloud, Microsoft Azure, Oracle OCI이면 Hyperscaler로 적용한다', async () => {
+  it('가격 항목의 공급업체가 AWS, Google Cloud, Microsoft Azure, Oracle OCI이면, Hyperscaler로 적용한다', async () => {
     // Arrange
     const prices = syntheticPriceCatalog([
       priceEntry('lambda-b200', 'b200', '4', '1', 'Lambda'),

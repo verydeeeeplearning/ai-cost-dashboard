@@ -6,7 +6,7 @@ import styles from './throughput-source-banner.module.css'
 interface ThroughputSourceBannerProps {
   readonly throughput: ThroughputDto
   /**
-   * 분석한 자체 운영 대안이 하드웨어 대안이면 측정 출처 이름과 측정 곡선의 처리량이다. 처리량을 산정하지 못했으면
+   * 분석한 자체 운영 대안이 하드웨어 대안이면, 측정 출처 이름과 측정 곡선의 처리량이다. 처리량을 산정하지 못했으면,
    * measured가 없다.
    */
   readonly hardware?: { readonly sourceName: string; readonly measured?: MeasuredThroughputDto }

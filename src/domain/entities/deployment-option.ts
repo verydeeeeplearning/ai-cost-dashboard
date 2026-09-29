@@ -179,7 +179,7 @@ export interface GpuCapacity {
   /** 처리량 근거가 없으면 비워 두고, GPU 수를 미산정으로 처리한다. */
   readonly throughput?: GpuThroughput
   /**
-   * 하드웨어 비교에서 추가한 대안의 업무별 측정 곡선이다. 있으면 업무마다 자기 곡선의 처리량으로 GPU 수를 산정하므로,
+   * 하드웨어 비교에서 추가한 대안의 업무별 측정 곡선이다. 있으면, 업무마다 자기 곡선의 처리량으로 GPU 수를 산정하므로,
    * 공통 처리량(throughput)과 함께 지정할 수 없다.
    */
   readonly measured?: MeasuredCapacity
@@ -281,7 +281,7 @@ export interface GpuDeploymentOption extends DeploymentOptionBase {
   readonly priceSelection?: PriceSelection
   /**
    * GPU 하드웨어의 기본 키다(예를 들어 h100, b200, mi355x). 하드웨어 비교에서 추가한 대안에만 있고, 기준정보의
-   * 기존 대안은 값이 없어도 같은 방식으로 계산한다.
+   * 기존 대안은 값이 없어도, 같은 방식으로 계산한다.
    */
   readonly hardwareId?: string
   readonly hosting: GpuHosting
@@ -507,7 +507,7 @@ function freezeScaling(scaling: ThroughputScaling): ThroughputScaling {
 /**
  * 대안이 업무에 제공할 수 있는 최대 응답 속도(사용자당 초당 토큰)다. API 대안은 기준정보의 응답 속도이고,
  * GPU 대안은 처리량 곡선에서 가장 빠른 측정점의 응답 속도다. 업무별 측정 곡선이 있는 하드웨어 대안은 그 업무 곡선의
- * 가장 빠른 측정점이며, 업무를 지정하지 않았거나 업무 곡선이 없으면 값이 없다. 좌석형 대안과 근거가 없는 대안도 값이
+ * 가장 빠른 측정점이며, 업무를 지정하지 않았거나 업무 곡선이 없으면, 값이 없다. 좌석형 대안과 근거가 없는 대안도 값이
  * 없다.
  */
 export function maxResponseSpeedOf(
@@ -532,7 +532,7 @@ export function maxResponseSpeedOf(
   }
 }
 
-/** 업무의 측정 곡선이다. 업무 ID가 'constructor' 같은 이름이어도 프로토타입 속성을 곡선으로 읽지 않는다. */
+/** 업무의 측정 곡선이다. 업무 ID가 'constructor' 같은 이름이어도, 프로토타입 속성을 곡선으로 읽지 않는다. */
 export function workloadCurveOf(
   measured: MeasuredCapacity,
   workloadId: string,
@@ -648,7 +648,7 @@ export function validateGpuCapacity(capacity: GpuCapacity): void {
   }
 }
 
-/** 가동률은 0보다 크고 1 이하이며, 업무 곡선은 곡선 규칙을 따르고 운영점은 0보다 커야 한다. */
+/** 가동률은 0보다 크고 1 이하이며, 업무 곡선은 곡선 규칙을 따르고, 운영점은 0보다 커야 한다. */
 function validateMeasuredCapacity(measured: MeasuredCapacity): void {
   requirePositive(measured.utilization, 'utilization')
   requireBetween(measured.utilization, Decimal.ZERO, Decimal.ONE, 'utilization')

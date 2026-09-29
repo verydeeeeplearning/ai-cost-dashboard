@@ -246,7 +246,7 @@ describe('승인 예산 유스케이스 U43~U47', () => {
       }),
     ).rejects.toMatchObject({ code: 'SCENARIO_NAME_TAKEN' })
   })
-  it('형식 4 개정본에서 만든 실험 시나리오도 같은 스냅숏으로 실험 설정을 검사하고 계산한다', async () => {
+  it('형식 4 개정본에서 만든 실험 시나리오도 같은 스냅숏으로 실험 설정을 검사하고, 계산한다', async () => {
     const f = createProjectFakes(),
       scenario = f.seedScenario()
     const base = await f.unitOfWork.run(async (tx) =>

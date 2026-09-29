@@ -408,7 +408,7 @@ function planRental(
   }
 }
 
-/** 기준정보 밖에서 입력한 가격이면 가격 출처를 근거의 가정으로 기록한다. */
+/** 기준정보 밖에서 입력한 가격이면, 가격 출처를 근거의 가정으로 기록한다. */
 function priceSourceOf(rental: GpuRental): EvidenceAssumption[] {
   return rental.priceSource === undefined
     ? []

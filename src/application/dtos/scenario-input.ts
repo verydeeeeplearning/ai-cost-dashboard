@@ -26,14 +26,14 @@ export const SCENARIO_SCHEMA_VERSION = 4
 
 /**
  * 하드웨어 대안이 없는 시나리오의 버전이다. 하드웨어 대안이 없는 형식 4는 형식 3과 계산 의미가 같으므로, 형식 3으로
- * 저장하고 계산 키를 만든다. 따라서 형식 1·2·3 시나리오의 계산 키와 결과 해시가 바뀌지 않는다.
+ * 저장하고, 계산 키를 만든다. 따라서 형식 1·2·3 시나리오의 계산 키와 결과 해시가 바뀌지 않는다.
  */
 export const BASE_SCENARIO_SCHEMA_VERSION = 3
 
 export type ScenarioSchemaVersion =
   typeof BASE_SCENARIO_SCHEMA_VERSION | typeof SCENARIO_SCHEMA_VERSION
 
-/** 하드웨어 대안의 호스팅 방식이다. 하드웨어 대안은 GPU 시간 단위의 임대이므로 자체 구축(on_premise)은 없다. */
+/** 하드웨어 대안의 호스팅 방식이다. 하드웨어 대안은 GPU 시간 단위의 임대이므로, 자체 구축(on_premise)은 없다. */
 export const HARDWARE_OPTION_HOSTINGS = Object.freeze(['hyperscaler', 'neocloud'] as const)
 export type HardwareOptionHosting = (typeof HARDWARE_OPTION_HOSTINGS)[number]
 
@@ -191,7 +191,7 @@ export const EXPERIMENT_SETTING_KEYS = Object.freeze({
 
 /**
  * 하드웨어 대안의 가격이다. 시간당 가격은 기준정보 통화의 GPU 1개 가격이며, 대안을 추가할 때의 가격을 고정한다.
- * 가격 목록의 가격이 바뀌어도 저장한 시나리오의 계산은 바뀌지 않는다.
+ * 가격 목록의 가격이 바뀌어도, 저장한 시나리오의 계산은 바뀌지 않는다.
  */
 export interface HardwarePriceInput {
   readonly hourlyPerGpu: string
@@ -210,7 +210,7 @@ export interface HardwarePriceInput {
 export interface HardwareWorkloadCurveInput {
   /** 스냅숏의 곡선 ID다. 업무 길이에 가장 가까운 측정 시나리오의 곡선이다. */
   readonly curveId: string
-  /** 운영점(사용자당 초당 토큰)이다. 업무에 응답 속도 목표가 있으면 목표를 사용한다. */
+  /** 운영점(사용자당 초당 토큰)이다. 업무에 응답 속도 목표가 있으면, 목표를 사용한다. */
   readonly operatingPoint: string
 }
 
@@ -242,7 +242,7 @@ export interface HardwareOptionInput {
  * 기준정보 릴리스의 기본값으로 모든 항목을 채운 뒤 사용자가 바꾼다.
  */
 export interface ScenarioInput {
-  /** 하드웨어 대안이 있으면 4, 없으면 3이다. */
+  /** 하드웨어 대안이 있으면, 4, 없으면, 3이다. */
   readonly schemaVersion: ScenarioSchemaVersion
   readonly releaseId: string
   /** 업무 묶음(견적 방식) ID다. 기간과 업무는 이 묶음의 값을 사용한다. */

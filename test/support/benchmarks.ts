@@ -120,7 +120,7 @@ export function syntheticSnapshot(overrides: Partial<BenchmarkSnapshot> = {}): B
   }
 }
 
-/** 합성 후보 모델이다. beta-bench는 모델 목록의 Beta와 이름이 같지만 목록 ID를 연결하지 않았다. */
+/** 합성 후보 모델이다. beta-bench는 모델 목록의 Beta와 이름이 같지만, 목록 ID를 연결하지 않았다. */
 export function syntheticCandidates(): readonly SelfHostCandidate[] {
   return [
     {
@@ -203,7 +203,7 @@ export function priceEntry(
 }
 
 /**
- * 합성 가격 목록이다. B200은 공개 가격 2건(GPU 1개 $4, 8개 단위 $6)이고 중앙값은 $4다. H100은 참고 추정가만 있고,
+ * 합성 가격 목록이다. B200은 공개 가격 2건(GPU 1개 $4, 8개 단위 $6)이고, 중앙값은 $4다. H100은 참고 추정가만 있고,
  * A100은 공개 가격 1건이다.
  */
 export function syntheticPriceCatalog(

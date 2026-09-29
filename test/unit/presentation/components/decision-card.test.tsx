@@ -24,7 +24,7 @@ describe('DecisionCard', () => {
     // Assert
     expect(screen.getByText('결론', { selector: '[data-status]' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent(
-      '업무별로 선택한 배포 방식 조합의 1년차~2년차 누적 예상 비용은 $35.5K이며 지정한 기준안보다 $16.4K(86.2%) 높다.',
+      '업무별로 선택한 배포 방식 조합의 1년차~2년차 누적 예상 비용은 $35.5K이며, 지정한 기준안보다 $16.4K(86.2%) 높다.',
     )
     const selection = screen.getByRole('list', { name: '업무별 선택' })
     expect(within(selection).getAllByRole('listitem')).toHaveLength(3)

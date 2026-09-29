@@ -49,7 +49,7 @@ export interface HardwareComparisonServices {
     input: ScenarioInput,
     settings: HardwareComparisonSettings,
   ) => Promise<Result<HardwareComparisonViewDto>>
-  /** 하드웨어를 대상 업무에 적용한 시나리오를 만든다. 없으면 조합에 적용 버튼을 표시하지 않는다. */
+  /** 하드웨어를 대상 업무에 적용한 시나리오를 만든다. 없으면, 조합에 적용 버튼을 표시하지 않는다. */
   readonly applyHardwareOption?: (
     input: ScenarioInput,
     request: ApplyHardwareRequest,
@@ -66,7 +66,7 @@ interface HardwareComparisonScreenProps {
   readonly onStateChange?: (state: HardwareScreenState) => void
   readonly chartLoader?: ChartLoader
   readonly onStartWithDefault?: () => void
-  /** 하드웨어를 조합에 적용해 바뀐 시나리오를 받는다. 없으면 조합에 적용 버튼을 표시하지 않는다. */
+  /** 하드웨어를 조합에 적용해 바뀐 시나리오를 받는다. 없으면, 조합에 적용 버튼을 표시하지 않는다. */
   readonly onScenarioChange?: (scenario: ScenarioInput) => void
   /** 적용한 시나리오로 조합 화면을 여는 주소를 만든다. */
   readonly mixHrefFor?: (scenario: ScenarioInput) => string
@@ -82,15 +82,15 @@ interface Outcome {
   readonly error?: ScreenErrorDto
 }
 
-/** 조합에 적용한 결과다. 적용하면 결과 문구와 조합 화면 주소를, 적용하지 못하면 사유를 표시한다. */
+/** 조합에 적용한 결과다. 적용하면, 결과 문구와 조합 화면 주소를, 적용하지 못하면, 사유를 표시한다. */
 type ApplyOutcome =
   | { readonly status: 'applied'; readonly text: string; readonly href?: string }
   | { readonly status: 'failed'; readonly text: string }
 
 /**
  * GPU 하드웨어 비교 화면이다. 화면의 중심은 하드웨어별 처리량 곡선 그래프이고, 필요 GPU 수와 월 비용은 같은 패널에서
- * 그래프의 운영점에서 읽은 값으로만 표시한다(SC8). 조작 값이 바뀌면 유스케이스로 다시 계산하고, 계산 중이거나 입력
- * 오류가 있으면 이전 결과를 이전 입력 기준이라고 표시한다.
+ * 그래프의 운영점에서 읽은 값으로만 표시한다(SC8). 조작 값이 바뀌면, 유스케이스로 다시 계산하고, 계산 중이거나 입력
+ * 오류가 있으면, 이전 결과를 이전 입력 기준이라고 표시한다.
  */
 export function HardwareComparisonScreen({
   initialScenario,
@@ -586,7 +586,7 @@ interface HardwareValueRowProps {
   /** 조합에 적용 버튼이다. 적용할 수 없는 하드웨어는 없다. */
   readonly apply?: {
     readonly label: string
-    /** 다른 적용을 처리하는 중이면 true다. */
+    /** 다른 적용을 처리하는 중이면, true다. */
     readonly busy: boolean
     readonly onApply: () => void
   }
@@ -858,7 +858,7 @@ function SourcesBlock({
   )
 }
 
-/** 값 하나를 바꾼다. 값이 없으면 항목을 빼서 기본값으로 계산하게 한다. */
+/** 값 하나를 바꾼다. 값이 없으면, 항목을 빼서 기본값으로 계산하게 한다. */
 function withEntry<T extends object, K extends keyof T>(
   target: T,
   key: K,

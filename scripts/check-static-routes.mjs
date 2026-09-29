@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 const expected = ['/', '/mix', '/crossover', '/hardware', '/experiments', '/catalog', '/report']
 const distDir = resolve(process.env.NEXT_DIST_DIR ?? '.next')
 const manifestPath = resolve(distDir, 'prerender-manifest.json')
-// 번들 자료와 그래프 라이브러리는 사용하는 화면에서만 동적으로 불러온다. 조회 화면의 초기 JS에 있으면 거부한다.
+// 번들 자료와 그래프 라이브러리는 사용하는 화면에서만 동적으로 불러온다. 조회 화면의 초기 JS에 있으면, 거부한다.
 // 벤치마크 스냅숏은 측정 실행 링크, GPU 가격 목록은 목록 ID, ECharts는 차트 요소에 기록하는 속성 이름으로 확인한다.
 const deferredModules = [
   { name: '벤치마크 스냅숏', pattern: /SemiAnalysisAI\/InferenceX\/actions\/runs/ },

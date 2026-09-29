@@ -37,7 +37,7 @@ describe('statementText', () => {
       reasons: [],
     })
     expect(mix?.headline).toBe(
-      '업무별로 선택한 배포 방식 조합의 1년차~2년차 누적 예상 비용은 $35.5K이며 지정한 기준안보다 $16.4K(86.2%) 높다.',
+      '업무별로 선택한 배포 방식 조합의 1년차~2년차 누적 예상 비용은 $35.5K이며, 지정한 기준안보다 $16.4K(86.2%) 높다.',
     )
     expect(savings?.headline).toBe(
       '선택 조합은 지정한 기준안보다 1년차~2년차 누적 예상 비용이 $16.4K(86.2%) 높아 비용 절감 기회가 없다.',
@@ -83,7 +83,7 @@ describe('statementText', () => {
     })
   })
 
-  it('가격을 검증하지 않은 기준정보이면 조건부 결론의 첫 사유로 가격 확인 필요를 설명한다', async () => {
+  it('가격을 검증하지 않은 기준정보이면, 조건부 결론의 첫 사유로 가격 확인 필요를 설명한다', async () => {
     // Act
     const [budget] = await textsOf(syntheticScenario(), syntheticRelease(), 'unverified')
 
@@ -112,7 +112,7 @@ describe('statementText', () => {
     )
   })
 
-  it('하드웨어 대안을 선택하면 선택 조합과 근사 처리량 사유를 하드웨어 대안 이름으로 설명한다', async () => {
+  it('하드웨어 대안을 선택하면, 선택 조합과 근사 처리량 사유를 하드웨어 대안 이름으로 설명한다', async () => {
     // Act
     const [budget] = await textsOf(
       hardwareScenario(undefined, {

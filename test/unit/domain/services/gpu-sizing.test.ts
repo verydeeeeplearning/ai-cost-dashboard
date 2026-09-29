@@ -593,7 +593,7 @@ describe('sizeGpus · 업무별 측정 곡선', () => {
     ['60', '400'],
   ] as const
 
-  it('업무별 GPU당 월 처리량이 2,628,000/1,314,000토큰이면 GPU 3개, 5,256,000/2,628,000토큰이면 GPU 2개다', () => {
+  it('업무별 GPU당 월 처리량이 2,628,000/1,314,000토큰이면, GPU 3개, 5,256,000/2,628,000토큰이면, GPU 2개다', () => {
     // Arrange: 가동률 1에서 초당 1토큰은 월 3,600초 × 730시간 = 2,628,000토큰이다. 업무마다 월 2,628,000토큰을 처리한다.
     const loads = [load('chat', '2628000'), load('analysis', '2628000')]
     const slower = measuredCapacity({
@@ -609,7 +609,7 @@ describe('sizeGpus · 업무별 측정 곡선', () => {
     const slow = sizeGpus({ loads, capacity: slower })
     const fast = sizeGpus({ loads, capacity: faster })
 
-    // Assert: 대안 A는 1 + 2 = 3개, 대안 B는 0.5 + 1 = 1.5개이므로 올림해서 2개다.
+    // Assert: 대안 A는 1 + 2 = 3개, 대안 B는 0.5 + 1 = 1.5개이므로, 올림해서, 2개다.
     expect(slow.status === 'calculated' && slow.exactGpus.toString()).toBe('3')
     expect(slow.status === 'calculated' && slow.requiredGpus.toString()).toBe('3')
     expect(fast.status === 'calculated' && fast.exactGpus.toString()).toBe('1.5')
@@ -654,7 +654,7 @@ describe('sizeGpus · 업무별 측정 곡선', () => {
   })
 
   it('GPU당 월 처리량은 하드웨어 비교 화면과 같은 산식으로 1토큰 미만을 버린다', () => {
-    // Arrange: 운영점 30의 처리량은 (1,000 × 21 + 1 × 10) ÷ 31이므로 소수점 이하가 있다.
+    // Arrange: 운영점 30의 처리량은 (1,000 × 21 + 1 × 10) ÷ 31이므로, 소수점 이하가 있다.
     const curve = workloadCurve(
       [
         ['20', '1000'],
@@ -681,21 +681,21 @@ describe('sizeGpus · 업무별 측정 곡선', () => {
     expect(valueOf('tokensPerSecondPerGpu:chat')).toBe('677.741935483871')
   })
 
-  it('운영점이 가장 느린 측정점보다 느리면 가장 느린 측정점의 처리량을 사용한다', () => {
-    // Act: 운영점 10은 측정 범위(20~60)보다 느리므로 응답 속도 20의 초당 1,200토큰을 사용한다.
+  it('운영점이 가장 느린 측정점보다 느리면, 가장 느린 측정점의 처리량을 사용한다', () => {
+    // Act: 운영점 10은 측정 범위(20~60)보다 느리므로, 응답 속도 20의 초당 1,200토큰을 사용한다.
     const sizing = sizeGpus({
       loads: [load('chat', '2628000000')],
       capacity: measuredCapacity({ chat: workloadCurve(twoPoints, '10') }),
     })
 
-    // Assert: 1,200 × 2,628,000 = 3,153,600,000이므로 1개다.
+    // Assert: 1,200 × 2,628,000 = 3,153,600,000이므로, 1개다.
     expect(sizing.status === 'calculated' && sizing.requiredGpus.toString()).toBe('1')
     expect(
       sizing.evidence.inputs.find(({ name }) => name === 'tokensPerSecondPerGpu:chat')?.value,
     ).toBe('1200')
   })
 
-  it('운영점이 가장 빠른 측정점보다 빠르면 GPU 수를 미산정으로 반환한다', () => {
+  it('운영점이 가장 빠른 측정점보다 빠르면, GPU 수를 미산정으로 반환한다', () => {
     // Act
     const sizing = sizeGpus({
       loads: [load('chat', '1000', within10Seconds('700'))],
@@ -713,7 +713,7 @@ describe('sizeGpus · 업무별 측정 곡선', () => {
     ).toBeNull()
   })
 
-  it('수요가 있는 업무의 곡선이 없으면 GPU 수를 미산정으로 반환한다', () => {
+  it('수요가 있는 업무의 곡선이 없으면, GPU 수를 미산정으로 반환한다', () => {
     // Act
     const sizing = sizeGpus({
       loads: [load('chat', '1000'), load('agent', '1000')],
@@ -738,7 +738,7 @@ describe('sizeGpus · 업무별 측정 곡선', () => {
     ])
   })
 
-  it('수요가 0인 업무는 곡선이 없거나 운영점이 측정 범위 밖이어도 산정에서 제외한다', () => {
+  it('수요가 0인 업무는 곡선이 없거나 운영점이 측정 범위 밖이어도, 산정에서 제외한다', () => {
     // Act
     const sizing = sizeGpus({
       loads: [
@@ -756,7 +756,7 @@ describe('sizeGpus · 업무별 측정 곡선', () => {
     expect(sizing.status === 'calculated' && sizing.requiredGpus.toString()).toBe('1')
   })
 
-  it('근사 곡선을 사용한 업무가 있으면 측정 길이 가정을 가장 가까운 측정 길이로 기록한다', () => {
+  it('근사 곡선을 사용한 업무가 있으면, 측정 길이 가정을 가장 가까운 측정 길이로 기록한다', () => {
     // Act
     const sizing = sizeGpus({
       loads: [load('chat', '1000'), load('batch', '1000')],
@@ -785,7 +785,7 @@ describe('sizeGpus · 업무별 측정 곡선', () => {
     ['utilization', measuredCapacity({ chat: workloadCurve(twoPoints, '40') }, '1.01')],
     ['operatingPoint', measuredCapacity({ chat: workloadCurve(twoPoints, '0') })],
     ['measured', measuredCapacity({ 'not an id': workloadCurve(twoPoints, '40') })],
-  ])('업무별 곡선의 %s 값이 규칙에 맞지 않으면 오류다', (field, invalid) => {
+  ])('업무별 곡선의 %s 값이 규칙에 맞지 않으면, 오류다', (field, invalid) => {
     // Act
     const error = captureError(() => sizeGpus({ loads: single('1'), capacity: invalid }))
 
@@ -811,7 +811,7 @@ describe('measuredThroughputOf', () => {
     utilization: d(utilization),
   })
 
-  it('Σ 월 토큰 ÷ Σ(업무 월 토큰 ÷ 업무 처리량)이고, 이 처리량을 모든 업무에 적용하면 GPU 수가 같다', () => {
+  it('Σ 월 토큰 ÷ Σ(업무 월 토큰 ÷ 업무 처리량)이고, 이 처리량을 모든 업무에 적용하면, GPU 수가 같다', () => {
     // Arrange: chat은 운영점 20에서 월 3,153,600,000토큰, batch는 운영점 60에서 월 1,051,200,000토큰이다.
     const measured = measuredOf({ chat: curveAt('20'), batch: curveAt('60') })
     const loads = [load('chat', '3153600000'), load('batch', '1051200000')]
@@ -837,7 +837,7 @@ describe('measuredThroughputOf', () => {
     expect(byCommon.status === 'calculated' && byCommon.exactGpus.toString()).toBe('2')
   })
 
-  it('업무별 처리량이 모두 같으면 그 처리량이고, 다르면 1토큰 단위로 반올림한다', () => {
+  it('업무별 처리량이 모두 같으면, 그 처리량이고, 다르면, 1토큰 단위로 반올림한다', () => {
     // Arrange
     const measured = measuredOf({ chat: curveAt('20'), batch: curveAt('60') }, '0.75')
 
@@ -870,7 +870,7 @@ describe('measuredThroughputOf', () => {
     ['곡선이 없는 업무', [load('chat', '1000'), load('research', '1000')]],
     ['측정 범위보다 빠른 목표', [load('chat', '1000', within10Seconds('700'))]],
     ['수요가 없는 부하', [load('chat', '0')]],
-  ])('%s가 있으면 값이 없다', (_label, loads) => {
+  ])('%s가 있으면, 값이 없다', (_label, loads) => {
     // Act
     const throughput = measuredThroughputOf(measuredOf({ chat: curveAt('20') }), loads)
 
@@ -878,7 +878,7 @@ describe('measuredThroughputOf', () => {
     expect(throughput).toBeUndefined()
   })
 
-  it('수요가 없는 업무는 곡선이 없어도 제외한다', () => {
+  it('수요가 없는 업무는 곡선이 없어도, 제외한다', () => {
     // Act
     const throughput = measuredThroughputOf(measuredOf({ chat: curveAt('20') }), [
       load('chat', '1000'),

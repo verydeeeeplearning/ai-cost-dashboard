@@ -130,7 +130,7 @@ describe('화면 문구', () => {
   })
 
   it('업무별 측정 곡선의 필요 GPU 수 산식은 근거 창의 행 이름으로 월 처리량 환산을 설명한다', () => {
-    // 근거 창의 행 이름으로 기대 문장을 구성하므로, 행 이름이 바뀌면 산식 설명도 함께 바꿔야 한다.
+    // 근거 창의 행 이름으로 기대 문장을 구성하므로, 행 이름이 바뀌면, 산식 설명도 함께 바꿔야 한다.
     const label = copy.EVIDENCE_INPUT_LABELS
     const formula = copy.FORMULA_LABELS['capacity.gpu_count_by_workload_curve']?.formula
     expect(formula).toContain(

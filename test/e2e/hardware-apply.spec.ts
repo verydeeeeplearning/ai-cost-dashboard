@@ -27,7 +27,7 @@ async function applyB200ToResearch(page: Page) {
 }
 
 test.describe('하드웨어 대안 적용', () => {
-  test('비교 화면에서 B200을 리서치 업무에 적용하면 조합 화면에 B200 열이 추가되고, 요약의 필요 예산과 추천 조합이 다시 계산된다', async ({
+  test('비교 화면에서 B200을 리서치 업무에 적용하면, 조합 화면에 B200 열이 추가되고, 요약의 필요 예산과 추천 조합이 다시 계산된다', async ({
     page,
   }) => {
     await applyB200ToResearch(page)
@@ -41,7 +41,9 @@ test.describe('하드웨어 대안 적용', () => {
       page.getByRole('button', { name: /^리서치·의사결정 · NeoCloud GPU · B200:/ }),
     ).toHaveAttribute('aria-pressed', 'true')
     await expect(
-      page.getByRole('row', { name: /^생산성·운영/ }).getByText('이 업무에 적용하지 않은 하드웨어'),
+      page
+        .getByRole('row', { name: /^생산성·운영/ })
+        .getByText('해당 업무에 적용하지 않은 하드웨어'),
     ).toBeVisible()
 
     await navigate(page, '의사결정 요약')
@@ -105,7 +107,7 @@ test.describe('하드웨어 대안 적용', () => {
       const layout = await drawer.evaluate((dialog) => {
         const table = dialog.querySelector('table')
         const source = Array.from(dialog.querySelectorAll('thead th')).at(-1)
-        // 칸의 높이가 행과 다르면 칸의 아래 테두리가 행의 경계와 어긋난다.
+        // 칸의 높이가 행과 다르면, 칸의 아래 테두리가 행의 경계와 어긋난다.
         const misaligned = Array.from(dialog.querySelectorAll('tbody tr')).filter((row) =>
           Array.from(row.children).some(
             (cell) =>
@@ -120,7 +122,7 @@ test.describe('하드웨어 대안 적용', () => {
           misaligned: misaligned.map((row) => row.querySelector('th')?.textContent ?? ''),
         }
       })
-      // 값 열의 긴 값(측정 곡선의 운영점과 측정 범위)이 줄을 바꾸지 않으면 출처 열이 표 폭의 10% 안팎으로 줄어든다.
+      // 값 열의 긴 값(측정 곡선의 운영점과 측정 범위)이 줄을 바꾸지 않으면, 출처 열이 표 폭의 10% 안팎으로 줄어든다.
       expect(layout.overflow, `${viewport.width}px 가로 넘침`).toBeLessThanOrEqual(0)
       expect(layout.source, `${viewport.width}px 출처 열 폭`).toBeGreaterThanOrEqual(
         layout.table * 0.3,

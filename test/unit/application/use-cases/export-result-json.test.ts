@@ -820,7 +820,7 @@ describe('ExportResultJson 하드웨어 대안', () => {
     expect(document).not.toHaveProperty('hardware')
   })
 
-  it('하드웨어 대안의 기록도 JSON으로 직렬화해도 값이 바뀌지 않도록 undefined 대신 null을 사용한다', async () => {
+  it('하드웨어 대안의 기록도 JSON으로 직렬화해도, 값이 바뀌지 않도록 undefined 대신 null을 사용한다', async () => {
     // Arrange: 조직 견적은 가격 목록 항목, 출처 주소, 조회일이 없다.
     const scenario = hardwareScenario([
       hardwareOptionInput({

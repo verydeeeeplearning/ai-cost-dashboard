@@ -5,7 +5,7 @@ import {
   type ThroughputPoint,
 } from '@/domain/value-objects/throughput-curve'
 
-/** 벤치마크 곡선의 최대 측정점 수다. 넘으면 균등 간격으로 줄인다. */
+/** 벤치마크 곡선의 최대 측정점 수다. 넘으면, 균등 간격으로 줄인다. */
 export const MAX_BENCHMARK_CURVE_POINTS = 64
 
 export interface MeasuredPoint {
@@ -21,7 +21,7 @@ export interface Frontier<T extends MeasuredPoint> {
 
 /**
  * 비지배점(파레토 경계)을 고른다. 응답 속도가 같거나 더 빠른 측정점의 처리량이 같거나 높으면, 그 측정점으로 같은
- * 목표를 더 적은 GPU로 처리할 수 있으므로 제외한다. 따라서 남은 점은 응답 속도가 높을수록 처리량이 낮다. 같은 응답
+ * 목표를 더 적은 GPU로 처리할 수 있으므로, 제외한다. 따라서 남은 점은 응답 속도가 높을수록 처리량이 낮다. 같은 응답
  * 속도의 측정점은 처리량이 높은 점을 남긴다.
  */
 export function paretoFrontier<T extends MeasuredPoint>(points: readonly T[]): Frontier<T> {
@@ -53,7 +53,7 @@ export interface SelectedCurve<T extends MeasuredPoint> {
 }
 
 /**
- * 벤치마크 측정점으로 처리량 곡선을 만든다. 비지배점만 남기고, 한도를 넘으면 가장 느린 점과 가장 빠른 점을 포함해
+ * 벤치마크 측정점으로 처리량 곡선을 만든다. 비지배점만 남기고, 한도를 넘으면, 가장 느린 점과 가장 빠른 점을 포함해
  * 균등 간격으로 줄인다. 결과 곡선은 기존 처리량 곡선 규칙(createThroughputCurve)을 통과한다.
  */
 export function selectBenchmarkCurve<T extends MeasuredPoint>(

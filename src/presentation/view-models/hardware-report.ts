@@ -15,7 +15,7 @@ export interface HardwareReportEntry {
   readonly optionId: string
   readonly title: string
   readonly items: readonly ReportItem[]
-  /** 요약 카드와 같은 전환 조건 문장이다. 전환 조건을 계산하지 못했으면 없다. */
+  /** 요약 카드와 같은 전환 조건 문장이다. 전환 조건을 계산하지 못했으면, 없다. */
   readonly tipping?: HardwareTippingText
 }
 
@@ -138,7 +138,7 @@ function tippingOf(
   return hardwareTippingText(item, (optionId) => names[optionId] ?? optionId, periodLabel)
 }
 
-/** 금액이 빠진 탐색 결과는 결과를 확인할 수 없으므로 미산정으로 표시한다. */
+/** 금액이 빠진 탐색 결과는 결과를 확인할 수 없으므로, 미산정으로 표시한다. */
 function searchResultOf(
   result: ResultHardwareTippingPointDto['result'],
 ): HardwareTippingPointDto['result'] {

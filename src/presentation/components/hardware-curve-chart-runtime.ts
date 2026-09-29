@@ -16,7 +16,7 @@ export interface MountedChart {
   readonly dispose: () => void
 }
 
-/** 그래프 라이브러리의 연결이다. 라이브러리를 바꾸면 이 연결만 바꾼다. */
+/** 그래프 라이브러리의 연결이다. 라이브러리를 바꾸면, 이 연결만 바꾼다. */
 export interface ChartRuntime {
   readonly mount: (element: HTMLElement, handlers: ChartHandlers) => MountedChart
 }

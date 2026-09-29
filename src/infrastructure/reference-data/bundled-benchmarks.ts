@@ -2,7 +2,7 @@ import { JsonBenchmarkRepository } from './json-benchmark-repository'
 import { JsonCandidateModelRepository } from './json-candidate-model-repository'
 import { JsonGpuPriceCatalogRepository } from './json-gpu-price-catalog-repository'
 
-/** 번들에 포함한 최신 벤치마크 스냅숏 ID다. 새 스냅숏을 커밋하면 이 값과 불러오기 목록을 갱신한다. */
+/** 번들에 포함한 최신 벤치마크 스냅숏 ID다. 새 스냅숏을 커밋하면, 이 값과 불러오기 목록을 갱신한다. */
 export const LATEST_BENCHMARK_SNAPSHOT_ID = 'inferencex-2026-09-29'
 
 /**

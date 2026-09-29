@@ -77,7 +77,7 @@ interface SupportedLoad {
 }
 
 /**
- * 업무별 측정 곡선으로 정한 부하의 운영점과 처리량이다. 곡선이 없으면 운영점도 없고, 운영점이 측정 범위보다 빠르면
+ * 업무별 측정 곡선으로 정한 부하의 운영점과 처리량이다. 곡선이 없으면, 운영점도 없고, 운영점이 측정 범위보다 빠르면,
  * 처리량이 없다.
  */
 interface CurveLoad {
@@ -85,7 +85,7 @@ interface CurveLoad {
   readonly curve?: WorkloadCurve
   readonly operatingPoint?: Decimal
   readonly tokensPerSecond?: Decimal
-  /** 가동률로 환산하고 1토큰 미만을 버린 GPU당 월 처리량이다. */
+  /** 가동률로 환산하고, 1토큰 미만을 버린 GPU당 월 처리량이다. */
   readonly throughput?: Decimal
 }
 
@@ -223,10 +223,10 @@ function sizeByResponseSpeed(
 }
 
 /**
- * 업무마다 자기 측정 곡선의 처리량을 적용한다. 운영점은 응답 속도 목표가 있으면 목표 응답 속도이고, 없으면 곡선의
+ * 업무마다 자기 측정 곡선의 처리량을 적용한다. 운영점은 응답 속도 목표가 있으면, 목표 응답 속도이고, 없으면, 곡선의
  * 운영점이다. 운영점의 GPU당 초당 토큰을 월 처리량으로 바꾸는 산식은 하드웨어 비교 화면과 같다(monthlyThroughputOf).
  * 근거에는 업무별 월 토큰, 운영점, 초당 토큰과 곡선 출처, 월 처리량, 가동률을 기록한다. 수요가 있는 업무의 곡선이
- * 없으면 처리량 근거가 없고, 운영점이 가장 빠른 측정점보다 빠르면 응답 속도를 지원하지 않으므로 미산정이다.
+ * 없으면, 처리량 근거가 없고, 운영점이 가장 빠른 측정점보다 빠르면, 응답 속도를 지원하지 않으므로, 미산정이다.
  */
 function sizeByWorkloadCurves(input: GpuSizingInput, measured: MeasuredCapacity): GpuSizing {
   const { headroomFactor, gpusPerUnit } = input.capacity
@@ -275,9 +275,9 @@ function sizeByWorkloadCurves(input: GpuSizingInput, measured: MeasuredCapacity)
 
 /**
  * 업무별 측정 곡선으로 부하 전체를 처리할 때의 GPU당 월 처리량이다. 업무별 처리량의 토큰 가중 조화 평균(Σ 월 토큰 ÷
- * Σ(업무 월 토큰 ÷ 업무 처리량))이므로, 이 처리량을 모든 업무에 적용하면 업무별 곡선으로 산정한 GPU 수와 같다.
- * 처리량이 모두 같으면 그 처리량이고, 다르면 1토큰 단위로 반올림한다. 수요가 없거나, 수요가 있는 업무 중 곡선이
- * 없거나 운영점의 처리량을 산정할 수 없는 업무가 있으면 값이 없다.
+ * Σ(업무 월 토큰 ÷ 업무 처리량))이므로, 이 처리량을 모든 업무에 적용하면, 업무별 곡선으로 산정한 GPU 수와 같다.
+ * 처리량이 모두 같으면, 그 처리량이고, 다르면, 1토큰 단위로 반올림한다. 수요가 없거나, 수요가 있는 업무 중 곡선이
+ * 없거나 운영점의 처리량을 산정할 수 없는 업무가 있으면, 값이 없다.
  */
 export function measuredThroughputOf(
   measured: MeasuredCapacity,

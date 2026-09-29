@@ -102,7 +102,7 @@ function resultTable(
   }
 }
 
-/** 하드웨어 대안 ID별 출처 기록이다. 하드웨어 대안이 없으면 값이 없고, 출처 열도 덧붙이지 않는다. */
+/** 하드웨어 대안 ID별 출처 기록이다. 하드웨어 대안이 없으면, 값이 없고, 출처 열도 덧붙이지 않는다. */
 function hardwareSourcesOf(
   model: ScenarioModel,
 ): ReadonlyMap<string, HardwareExportSource> | undefined {

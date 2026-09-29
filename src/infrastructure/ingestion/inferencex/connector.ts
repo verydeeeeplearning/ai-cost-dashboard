@@ -180,7 +180,7 @@ export class InferenceXConnector {
     })
   }
 
-  /** 직전 요청 시작 뒤 1초가 지나지 않았으면 남은 시간만큼 기다린다. */
+  /** 직전 요청 시작 뒤 1초가 지나지 않았으면, 남은 시간만큼 기다린다. */
   private async throttle(): Promise<void> {
     const started = this.now().getTime()
     if (this.lastRequestAt !== undefined) {
@@ -201,7 +201,7 @@ function retryable(error: unknown): boolean {
   return !(error instanceof InferenceXSchemaError)
 }
 
-/** 응답의 apiVersion 필드를 우선하고, 없으면 기본 주소의 마지막 경로(예를 들어 v1)를 사용한다. */
+/** 응답의 apiVersion 필드를 우선하고, 없으면, 기본 주소의 마지막 경로(예를 들어 v1)를 사용한다. */
 function apiVersionOf(body: unknown, baseUrl: string): string {
   if (typeof body === 'object' && body !== null && 'apiVersion' in body) {
     const { apiVersion } = body as { apiVersion: unknown }

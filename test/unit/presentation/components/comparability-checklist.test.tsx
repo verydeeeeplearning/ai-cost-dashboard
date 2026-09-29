@@ -48,7 +48,7 @@ describe('ComparabilityChecklist', () => {
     ])
   })
 
-  it('가격이 검증 전이면 첫 항목을 주의 상태로 표시하고 가격 확인 방법을 안내한다', async () => {
+  it('가격이 검증 전이면, 첫 항목을 주의 상태로 표시하고, 가격 확인 방법을 안내한다', async () => {
     // Act
     const list = await renderChecklist(await summaryFixture())
 

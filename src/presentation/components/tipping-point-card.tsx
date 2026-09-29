@@ -6,14 +6,14 @@ import styles from './summary-card.module.css'
 
 interface TippingPointCardProps {
   readonly tippingPoint?: TippingPointDto
-  /** 하드웨어 대안별 전환 조건이다. 하드웨어 대안이 없으면 비어 있다. */
+  /** 하드웨어 대안별 전환 조건이다. 하드웨어 대안이 없으면, 비어 있다. */
   readonly hardware?: readonly HardwareTippingPointDto[]
   readonly optionName: (optionId: string) => string
   readonly periodLabel: (periodId: string) => string
 }
 
 /**
- * 자체 운영의 월 비용이 API보다 낮아지는 GPU 처리량과 현재 처리량 가정을 설명한다. 하드웨어 대안이 있으면 대안마다
+ * 자체 운영의 월 비용이 API보다 낮아지는 GPU 처리량과 현재 처리량 가정을 설명한다. 하드웨어 대안이 있으면, 대안마다
  * 측정 곡선 기준 충족 여부를 함께 표시한다.
  */
 export function TippingPointCard({

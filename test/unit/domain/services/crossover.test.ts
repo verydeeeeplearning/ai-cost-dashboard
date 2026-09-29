@@ -398,7 +398,7 @@ describe('apiMonthlyCostDetailAt', () => {
 
 describe('apiMonthlyCostDetailOf', () => {
   it('업무의 입력·출력 토큰량을 비중으로 환산하지 않고 그대로 사용한다', () => {
-    // Arrange: 입력 40M·출력 20M의 입력 비중은 0.666…이므로, 비중으로 환산하면 소수 12자리에서 반올림된다.
+    // Arrange: 입력 40M·출력 20M의 입력 비중은 0.666…이므로, 비중으로 환산하면, 소수 12자리에서 반올림된다.
     const volume = tokenVolume(d('40000000'), d('20000000'))
 
     // Act
@@ -596,7 +596,7 @@ describe('하드웨어 대안의 업무별 곡선', () => {
     { key: 'batch', weight: d('1') },
   ]
 
-  it('응답 속도 목표가 없어도 월 사용량을 업무 비중으로 나눠 업무별 곡선으로 GPU 수를 산정한다', () => {
+  it('응답 속도 목표가 없어도, 월 사용량을 업무 비중으로 나눠 업무별 곡선으로 GPU 수를 산정한다', () => {
     // Act: 운영점 40의 초당 800토큰은 가동률 1에서 GPU당 월 2,102,400,000토큰이다. chat은 6,307,200,000토큰으로
     // 3개, batch는 2,102,400,000토큰으로 1개다.
     const detail = selfHostMonthlyCostDetailAt(

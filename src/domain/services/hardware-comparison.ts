@@ -34,7 +34,7 @@ export interface HardwareCandidate {
   readonly hardwareId: string
   /** 한 번에 임대하는 GPU 수다. */
   readonly gpusPerUnit: Decimal
-  /** 가격이 없으면 GPU 수만 계산하고 비용은 '가격 입력 필요'로 표시한다. */
+  /** 가격이 없으면, GPU 수만 계산하고, 비용은 '가격 입력 필요'로 표시한다. */
   readonly price?: HardwarePrice
   readonly measurement: HardwareMeasurement
 }
@@ -57,7 +57,7 @@ export interface InteractivityRange {
   readonly max: Decimal
 }
 
-/** 곡선의 측정점 하나를 지표 3개로 바꾼 값이다. 비용 지표는 가동률 100% 기준이며, 가격이 없으면 없다. */
+/** 곡선의 측정점 하나를 지표 3개로 바꾼 값이다. 비용 지표는 가동률 100% 기준이며, 가격이 없으면, 없다. */
 export interface SeriesPoint {
   readonly interactivity: Decimal
   readonly throughputPerGpu: Decimal
@@ -75,7 +75,7 @@ export interface HardwareSeries {
 interface SizedValue {
   /** 운영점의 GPU당 초당 처리량이다. 추정 처리량 대안은 없다. */
   readonly throughputPerGpu?: Decimal
-  /** 운영점이 측정점 사이라서 선형 보간했으면 true다. */
+  /** 운영점이 측정점 사이라서 선형 보간했으면, true다. */
   readonly interpolated: boolean
   readonly monthlyThroughputPerGpu: Decimal
   readonly requiredGpus: Decimal
@@ -103,7 +103,7 @@ export interface HardwareResult {
   readonly operating: OperatingValue
 }
 
-/** 응답 속도 구간과 그 구간에서 1M 토큰당 비용이 가장 낮은 하드웨어다. 측정 하드웨어가 없으면 null이다. */
+/** 응답 속도 구간과 그 구간에서 1M 토큰당 비용이 가장 낮은 하드웨어다. 측정 하드웨어가 없으면, null이다. */
 export interface EnvelopeSegment {
   readonly hardwareId: string | null
   readonly from: Decimal
@@ -127,10 +127,10 @@ const MILLION = Decimal.fromInteger(1_000_000)
 
 /**
  * 하드웨어별 곡선을 지표로 바꾸고, 운영점에서 필요 GPU 수와 월 비용을 계산하며, 응답 속도 구간별 최저 비용
- * 하드웨어를 찾는다. 운영점 값은 측정 범위 안에서만 계산하고(선형 보간), 범위 밖이면 계산하지 않는다. GPU 수는
+ * 하드웨어를 찾는다. 운영점 값은 측정 범위 안에서만 계산하고(선형 보간), 범위 밖이면, 계산하지 않는다. GPU 수는
  * 기존 GPU 산정(sizeGpus)과 월 처리량 환산(monthlyThroughputOf)을 사용한다. 월 비용은 GPU 수 × 시간당 단가 ×
  * 730시간 + 운영 고정비이며, 같은 조건에서 자체 운영 월 비용 계산(calculateSelfHostCost)과 같은 값이다. 비교
- * 대상은 배포 대안이 아닌 하드웨어이므로 대안 엔티티를 만들지 않고, 일치 여부는 시험으로 확인한다.
+ * 대상은 배포 대안이 아닌 하드웨어이므로, 대안 엔티티를 만들지 않고, 일치 여부는 시험으로 확인한다.
  */
 export function compareHardware(input: HardwareComparisonInput): HardwareComparisonResult {
   const hardware = input.hardware.map((candidate) => hardwareResultOf(candidate, input))
@@ -226,7 +226,7 @@ function lengthMatchOf(approximated: boolean): EvidenceAssumption {
 }
 
 /**
- * 운영점 처리량의 근거다. 운영점이 측정점과 같으면 그 측정점을, 측정점 사이이면 운영점 양쪽의 측정점과 선형 보간 값을
+ * 운영점 처리량의 근거다. 운영점이 측정점과 같으면, 그 측정점을, 측정점 사이이면, 운영점 양쪽의 측정점과 선형 보간 값을
  * 기록한다. 운영점은 곡선 범위 안에 있어야 한다.
  */
 function operatingThroughputEvidence(
@@ -355,7 +355,7 @@ interface PricedCurve {
 /**
  * 응답 속도 구간별 최저 비용 하드웨어다. 1M 토큰당 비용이 가장 낮은 하드웨어는 가격 대비 처리량(처리량 ÷ 시간당
  * 가격)이 가장 큰 하드웨어다. 모든 측정점과 곡선의 교차점을 경계로 구간을 나누고, 구간 중간의 값으로 최저 비용
- * 하드웨어를 정한다. 값이 같으면 입력 순서가 앞선 하드웨어다. 가격이 없는 하드웨어는 제외한다.
+ * 하드웨어를 정한다. 값이 같으면, 입력 순서가 앞선 하드웨어다. 가격이 없는 하드웨어는 제외한다.
  */
 function costEnvelopeOf(candidates: readonly HardwareCandidate[]): readonly EnvelopeSegment[] {
   const curves: PricedCurve[] = candidates.flatMap((candidate) =>

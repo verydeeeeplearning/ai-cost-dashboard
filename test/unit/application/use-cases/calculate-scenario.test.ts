@@ -610,7 +610,7 @@ describe('CalculateScenario 하드웨어 대안', () => {
     return result.value
   }
 
-  it('하드웨어 대안을 기준정보 대안 뒤에 두고 하드웨어, 호스팅, 입력한 가격의 단가 조건을 반환한다', async () => {
+  it('하드웨어 대안을 기준정보 대안 뒤에 두고, 하드웨어, 호스팅, 입력한 가격의 단가 조건을 반환한다', async () => {
     // Act
     const { options, pricingCondition } = await hardwareOverviewOf()
 

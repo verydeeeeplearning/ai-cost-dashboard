@@ -16,8 +16,8 @@ import { Money } from '@/domain/value-objects/money'
 import { SOURCE_CURRENCY_DISPLAY } from './money-display'
 
 /**
- * 하드웨어 대안의 하드웨어, 가격, 측정 출처를 반환한다. 가격은 대안을 추가할 때 입력한 값이므로 표시 통화와 관계없이
- * 기준정보 통화로 반환한다. 업무별 곡선은 업무 순서를 따르고, 운영점은 계산에 사용한 값(응답 속도 목표가 있으면
+ * 하드웨어 대안의 하드웨어, 가격, 측정 출처를 반환한다. 가격은 대안을 추가할 때 입력한 값이므로, 표시 통화와 관계없이
+ * 기준정보 통화로 반환한다. 업무별 곡선은 업무 순서를 따르고, 운영점은 계산에 사용한 값(응답 속도 목표가 있으면,
  * 목표)이다.
  */
 export function toHardwareOptionDto(

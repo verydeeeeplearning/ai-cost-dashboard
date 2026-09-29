@@ -9,7 +9,7 @@ export function issue(path: string, code: string, message: string): FieldIssue {
   return { path, code, message }
 }
 
-/** 10진 문자열을 해석한다. 형식이 잘못되었으면 값이 없다. */
+/** 10진 문자열을 해석한다. 형식이 잘못되었으면, 값이 없다. */
 export function parseDecimal(text: string): Decimal | undefined {
   try {
     return Decimal.parse(text)

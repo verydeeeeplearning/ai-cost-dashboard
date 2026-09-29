@@ -159,7 +159,7 @@ describe('HardwareComparisonScreen 조건과 그래프', () => {
     ).toBeTruthy()
   })
 
-  it('그래프를 누른 위치를 운영점으로 사용하고 화면 상태에 기록한다', async () => {
+  it('그래프를 누른 위치를 운영점으로 사용하고, 화면 상태에 기록한다', async () => {
     // Arrange
     const { chart, calls, states } = setup()
     await waitFor(() => expect(chart.renders.length).toBeGreaterThan(0))
@@ -229,7 +229,7 @@ describe('HardwareComparisonScreen 운영점 값', () => {
     expect(within(b200).getByText('$44,800/월')).toBeTruthy()
   })
 
-  it('운영점을 바꾸면 값과 순서가 바뀌고, 측정 범위 밖 하드웨어는 값을 계산하지 않는다', async () => {
+  it('운영점을 바꾸면, 값과 순서가 바뀌고, 측정 범위 밖 하드웨어는 값을 계산하지 않는다', async () => {
     // Arrange
     const { user } = setup()
     const input = await screen.findByRole('spinbutton', { name: '운영점(토큰/초)' })
@@ -332,7 +332,7 @@ describe('HardwareComparisonScreen 운영점 값', () => {
 })
 
 describe('HardwareComparisonScreen 그래프를 불러오지 못한 경우', () => {
-  it('대체 문구와 운영점 값 영역을 표시하고 화면 오류가 발생하지 않는다', async () => {
+  it('대체 문구와 운영점 값 영역을 표시하고, 화면 오류가 발생하지 않는다', async () => {
     // Arrange
     setup({ loader: () => Promise.reject(new Error('chunk load failed')) })
 
@@ -392,7 +392,7 @@ describe('HardwareComparisonScreen 조합에 적용', () => {
   const applyButton = (hardware: string) =>
     screen.findByRole('button', { name: `${hardware} 하드웨어를 업무 chat 업무의 조합에 적용` })
 
-  it('가격이 있고 운영점이 측정 범위 안인 측정 하드웨어에만 조합에 적용 버튼을 둔다', async () => {
+  it('가격이 있고, 운영점이 측정 범위 안인 측정 하드웨어에만 조합에 적용 버튼을 둔다', async () => {
     // Arrange
     setupApply()
 
@@ -405,7 +405,7 @@ describe('HardwareComparisonScreen 조합에 적용', () => {
     expect(within(a100 as HTMLElement).queryByRole('button', { name: /조합에 적용/ })).toBeNull()
   })
 
-  it('적용 버튼을 누르면 현재 조작 값으로 적용하고, 바뀐 시나리오와 결과 문구, 조합 화면 링크를 표시한다', async () => {
+  it('적용 버튼을 누르면, 현재 조작 값으로 적용하고, 바뀐 시나리오와 결과 문구, 조합 화면 링크를 표시한다', async () => {
     // Arrange
     const { changes, requests, user } = setupApply()
 
@@ -427,7 +427,7 @@ describe('HardwareComparisonScreen 조합에 적용', () => {
     )
   })
 
-  it('적용하지 못하면 사유를 알리고 시나리오를 바꾸지 않는다', async () => {
+  it('적용하지 못하면, 사유를 알리고, 시나리오를 바꾸지 않는다', async () => {
     // Arrange
     const { changes, user } = setupApply(async () => ({
       ok: false,

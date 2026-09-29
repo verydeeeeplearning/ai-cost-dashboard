@@ -278,7 +278,7 @@ describe('evaluateEligibility · 하드웨어 대안의 업무별 곡선', () =>
   const within10Seconds = (outputTokens: string) =>
     createResponseTarget({ outputTokens: d(outputTokens), completionSeconds: d('10') })
 
-  it('업무 곡선의 가장 빠른 측정점이 목표 응답 속도보다 느리면 차단하고, 목표 이상이면 선택할 수 있다', () => {
+  it('업무 곡선의 가장 빠른 측정점이 목표 응답 속도보다 느리면, 차단하고, 목표 이상이면, 선택할 수 있다', () => {
     // Arrange: chat과 batch의 곡선은 응답 속도 60까지 측정했다.
     const option = createGpuOption(hardwareOptionProps())
     const workload = (id: string, outputTokens: string) =>

@@ -32,7 +32,7 @@ type LoadStatus = 'loading' | 'ready' | 'failed'
 /**
  * 하드웨어별 처리량 곡선 그래프다. 확대·이동, 측정점 정보 상자, 그래프를 눌러 운영점 이동하기를 제공한다. 범례는
  * 키보드로 조작할 수 있도록 하드웨어별 HTML 단추(aria-pressed)로 제공하고, 화면 낭독기용 요약은 그래프의 설명
- * (aria-describedby)으로 연결한다. 그래프 라이브러리를 불러오지 못하면 대체 문구를 표시하고, 범례, 요약, 화면의 다른
+ * (aria-describedby)으로 연결한다. 그래프 라이브러리를 불러오지 못하면, 대체 문구를 표시하고, 범례, 요약, 화면의 다른
  * 영역은 그대로 사용할 수 있다.
  */
 export function HardwareCurveChart({

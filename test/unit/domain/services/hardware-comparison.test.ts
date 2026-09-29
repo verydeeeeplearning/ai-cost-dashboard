@@ -105,7 +105,7 @@ describe('compareHardware 운영점 값', () => {
     ])
   })
 
-  it('8개 단위로 임대하면 GPU 수를 8의 배수로 올려 월 비용을 계산한다', () => {
+  it('8개 단위로 임대하면, GPU 수를 8의 배수로 올려 월 비용을 계산한다', () => {
     // Act
     const result = compareHardware(
       baseInput(CALCULATOR_AT_30.map(([id, value, hourly]) => measured(id, value, hourly, '8'))),
@@ -129,8 +129,8 @@ describe('compareHardware 운영점 값', () => {
     ])
   })
 
-  it('운영점이 측정점 사이이면 선형 보간하고, 보간 여부를 기록한다', () => {
-    // Arrange: 20토큰/초에 1,200, 30토큰/초에 1,000이면 25토큰/초는 1,100이다.
+  it('운영점이 측정점 사이이면, 선형 보간하고, 보간 여부를 기록한다', () => {
+    // Arrange: 20토큰/초에 1,200, 30토큰/초에 1,000이면, 25토큰/초는 1,100이다.
     const input = { ...baseInput([measured('b200', '1000', '3.70')]), operatingPoint: d('25') }
 
     // Act
@@ -143,7 +143,7 @@ describe('compareHardware 운영점 값', () => {
     )
   })
 
-  it('운영점이 측정 범위 밖이면 값을 계산하지 않고 측정 범위를 반환한다', () => {
+  it('운영점이 측정 범위 밖이면, 값을 계산하지 않고 측정 범위를 반환한다', () => {
     // Act
     const [slow, fast] = [d('10'), d('61')].map((operatingPoint) =>
       operatingOf(
@@ -160,7 +160,7 @@ describe('compareHardware 운영점 값', () => {
     }
   })
 
-  it('가격이 없으면 GPU 수만 계산하고 비용은 가격 입력 필요로 표시한다', () => {
+  it('가격이 없으면, GPU 수만 계산하고, 비용은 가격 입력 필요로 표시한다', () => {
     // Arrange
     const [b200] = CALCULATOR_AT_30
     if (b200 === undefined) throw new Error('자료가 없다')
@@ -179,7 +179,7 @@ describe('compareHardware 운영점 값', () => {
 
 describe('compareHardware 곡선 지표', () => {
   it('측정점마다 GPU당 처리량, 1M 토큰당 비용, $1당 토큰을 가동률 100% 기준으로 계산하고, 측정 범위를 반환한다', () => {
-    // Arrange: GPU당 초당 1,000토큰, 시간당 $3.60이면 시간당 3.6M 토큰이므로 1M 토큰당 $1, $1당 1M 토큰이다.
+    // Arrange: GPU당 초당 1,000토큰, 시간당 $3.60이면, 시간당 3.6M 토큰이므로, 1M 토큰당 $1, $1당 1M 토큰이다.
     const input = baseInput([
       {
         hardwareId: 'b200',
@@ -237,9 +237,9 @@ describe('compareHardware 곡선 지표', () => {
 })
 
 describe('compareHardware 구간별 최저 비용', () => {
-  it('두 곡선이 교차하면 교차점에서 최저 비용 하드웨어가 바뀐다', () => {
-    // Arrange: A는 10토큰/초 4,000에서 50토큰/초 1,000, B는 10토큰/초 2,000에서 50토큰/초 1,800이다. 가격이 같으면
-    // A(x) = 4,750 - 75x, B(x) = 2,050 - 5x이므로 x = 270/7 ≈ 38.57에서 교차한다.
+  it('두 곡선이 교차하면, 교차점에서 최저 비용 하드웨어가 바뀐다', () => {
+    // Arrange: A는 10토큰/초 4,000에서 50토큰/초 1,000, B는 10토큰/초 2,000에서 50토큰/초 1,800이다. 가격이 같으면,
+    // A(x) = 4,750 - 75x, B(x) = 2,050 - 5x이므로, x = 270/7 ≈ 38.57에서 교차한다.
     const line = (id: string, low: string, high: string): HardwareCandidate => ({
       hardwareId: id,
       gpusPerUnit: d('1'),
@@ -269,7 +269,7 @@ describe('compareHardware 구간별 최저 비용', () => {
     expect(Number(crossings[0]?.interactivity.toString())).toBeCloseTo(38.5714, 3)
   })
 
-  it('Qwen-3.5 자료에 참고 추정가를 적용하면 약 23~47토큰/초 B200, 47~136토큰/초 GB200 NVL72, 136~362토큰/초 B200이 가장 저렴하다', () => {
+  it('Qwen-3.5 자료에 참고 추정가를 적용하면, 약 23~47토큰/초 B200, 47~136토큰/초 GB200 NVL72, 136~362토큰/초 B200이 가장 저렴하다', () => {
     // Arrange
     const hardware: HardwareCandidate[] = qwen.series.map((series) => ({
       hardwareId: series.hardwareId,
@@ -303,7 +303,7 @@ describe('compareHardware 구간별 최저 비용', () => {
 })
 
 describe('compareHardware 근거', () => {
-  it('운영점이 측정점 사이이면 근거에 운영점 양쪽의 측정점, 선형 보간, 근사 여부, 가격 출처를 기록한다', () => {
+  it('운영점이 측정점 사이이면, 근거에 운영점 양쪽의 측정점, 선형 보간, 근사 여부, 가격 출처를 기록한다', () => {
     // Arrange: 25토큰/초는 20토큰/초(1,200)와 30토큰/초(1,000) 사이다.
     const candidate: HardwareCandidate = {
       ...measured('b200', '1000', '3.70'),
@@ -352,7 +352,7 @@ describe('compareHardware 근거', () => {
     ])
   })
 
-  it('운영점이 측정점과 같으면 측정점 하나만 기록하고, 추정 처리량 대안은 GPU 수와 임대 비용 근거만 기록한다', () => {
+  it('운영점이 측정점과 같으면, 측정점 하나만 기록하고, 추정 처리량 대안은 GPU 수와 임대 비용 근거만 기록한다', () => {
     // Act
     const result = compareHardware(baseInput([measured('b200', '1000', '3.70'), A100]))
 
@@ -383,7 +383,7 @@ describe('compareHardware 근거', () => {
     })
   })
 
-  it('곡선 지표의 근거에 측정점 수, GPU 단가, 가격 출처, 근사 여부를 기록하고, 가격이 없으면 단가를 비워 둔다', () => {
+  it('곡선 지표의 근거에 측정점 수, GPU 단가, 가격 출처, 근사 여부를 기록하고, 가격이 없으면, 단가를 비워 둔다', () => {
     // Arrange
     const withoutPrice = unpriced(measured('h100', '2000', '2.00'))
 

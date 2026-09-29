@@ -79,7 +79,7 @@ export type ProjectApiRouteId =
   | 'E3'
   | 'E4'
   | 'E5'
-/** 하드웨어 대안의 벤치마크 저장소(benchmarks, candidates)는 형식 4 개정본을 저장하고 계산할 때 필요하다. */
+/** 하드웨어 대안의 벤치마크 저장소(benchmarks, candidates)는 형식 4 개정본을 저장하고, 계산할 때 필요하다. */
 export interface ProjectApiDependencies
   extends MutationRouteDependencies<ProjectTransactionalPorts>, HardwareSources {
   readonly unitOfWork: UnitOfWork<ProjectTransactionalPorts>

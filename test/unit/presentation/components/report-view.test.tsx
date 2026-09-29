@@ -353,7 +353,7 @@ describe('ReportView 하드웨어 대안', () => {
     expect(item).toHaveTextContent('측정 곡선의 처리량은 GPU당 월 2.68B 토큰(근사값)이다.')
   })
 
-  it('하드웨어 대안이 없으면 하드웨어 대안 항목과 목록을 표시하지 않는다', async () => {
+  it('하드웨어 대안이 없으면, 하드웨어 대안 항목과 목록을 표시하지 않는다', async () => {
     // Act
     await renderReport()
 

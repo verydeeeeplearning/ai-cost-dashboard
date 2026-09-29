@@ -278,7 +278,7 @@ describe('ContextBar', () => {
     expect(screen.queryByRole('textbox', { name: '공유 링크' })).not.toBeInTheDocument()
   })
 
-  it('공유 링크가 길이 한도를 넘으면 시나리오를 저장한 뒤 공유하도록 안내한다', async () => {
+  it('공유 링크가 길이 한도를 넘으면, 시나리오를 저장한 뒤 공유하도록 안내한다', async () => {
     // Arrange
     renderBar(ready(), {
       buildShareUrl: () => {

@@ -145,7 +145,7 @@ export interface HardwareWorkloadCurveDto {
   readonly range: { readonly min: string; readonly max: string }
   /** 곡선의 측정 길이(요청당 입력·출력 토큰)다. */
   readonly measuredLength: { readonly isl: number; readonly osl: number }
-  /** 업무의 요청당 입력·출력 토큰이 측정 길이와 달라 가장 가까운 측정 시나리오를 사용했으면 true다(D2). */
+  /** 업무의 요청당 입력·출력 토큰이 측정 길이와 달라 가장 가까운 측정 시나리오를 사용했으면, true다(D2). */
   readonly approximated: boolean
   /** 측정일(YYYY-MM-DD)이다. */
   readonly measuredAt: string
@@ -202,10 +202,10 @@ export interface OptionOverviewDto {
   /**
    * 대안이 제공할 수 있는 최대 응답 속도(사용자당 초당 토큰)다. API 대안은 기준정보 값이고, GPU 대안은
    * 처리량 곡선의 최대 응답 속도다. 좌석형 대안은 값이 없다. 값이 없으면 응답 속도 목표가 있는 업무에서 확인
-   * 필요로 표시한다. 하드웨어 대안은 업무마다 곡선이 다르므로 값이 없고, 업무별 측정 범위를 hardwareOption에 담는다.
+   * 필요로 표시한다. 하드웨어 대안은 업무마다 곡선이 다르므로, 값이 없고, 업무별 측정 범위를 hardwareOption에 담는다.
    */
   readonly responseSpeed: ReadinessDto
-  /** GPU 하드웨어 비교에서 추가한 대안이면 하드웨어, 가격, 측정 출처다. 기준정보 대안에는 없다. */
+  /** GPU 하드웨어 비교에서 추가한 대안이면, 하드웨어, 가격, 측정 출처다. 기준정보 대안에는 없다. */
   readonly hardwareOption?: HardwareOptionDto
 }
 
@@ -225,7 +225,7 @@ export interface ThroughputDto {
 export interface MeasuredThroughputDto {
   /** 업무별 처리량을 월 토큰 비중으로 가중한 조화 평균(GPU당 월 토큰)이다. */
   readonly tokensPerGpuPerMonth: string
-  /** 업무 길이와 측정 길이가 다른 곡선을 사용했으면 true다(D2). */
+  /** 업무 길이와 측정 길이가 다른 곡선을 사용했으면, true다(D2). */
   readonly approximated: boolean
 }
 

@@ -85,7 +85,7 @@ describe('DecisionSummaryScreen', () => {
     expect(onStateChange).toHaveBeenLastCalledWith({ viewMode: 'review' })
   })
 
-  it('하드웨어 대안이 있으면 결론이 달라지는 조건 카드에 하드웨어 대안별 충족 여부와 측정 처리량을 표시한다', async () => {
+  it('하드웨어 대안이 있으면, 결론이 달라지는 조건 카드에 하드웨어 대안별 충족 여부와 측정 처리량을 표시한다', async () => {
     // Act
     await renderScreen({ scenario: hardwareScenario() })
 
@@ -114,8 +114,8 @@ describe('DecisionSummaryScreen', () => {
     )
   })
 
-  it('추천 조합의 변경이 1개이면 같은 변경의 절감 기회 행만 표시하고, 전체 적용 행을 중복해 표시하지 않는다', async () => {
-    // Arrange: chat을 이미 API api-balanced로 선택했으므로 추천 조합은 analysis 1개만 바꾼다.
+  it('추천 조합의 변경이 1개이면, 같은 변경의 절감 기회 행만 표시하고, 전체 적용 행을 중복해 표시하지 않는다', async () => {
+    // Arrange: chat을 이미 API api-balanced로 선택했으므로, 추천 조합은 analysis 1개만 바꾼다.
     await renderScreen({
       onScenarioChange: vi.fn(),
       scenario: syntheticScenario({

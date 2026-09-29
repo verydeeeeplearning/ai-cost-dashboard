@@ -451,13 +451,13 @@ describe('validateScenarioFields 하드웨어 대안', () => {
     expect(issuesOf(syntheticScenario({ schemaVersion: 4 }))).toEqual([])
   })
 
-  it('형식 3에 하드웨어 대안이 있으면 오류다', () => {
+  it('형식 3에 하드웨어 대안이 있으면, 오류다', () => {
     expect(issuesOf({ ...hardwareScenario(), schemaVersion: 3 })).toEqual([
       ['hardwareOptions', 'UNSUPPORTED_VERSION'],
     ])
   })
 
-  it('하드웨어 대안 ID가 기준정보 대안 ID나 다른 하드웨어 대안 ID와 같으면 오류다', () => {
+  it('하드웨어 대안 ID가 기준정보 대안 ID나 다른 하드웨어 대안 ID와 같으면, 오류다', () => {
     // Arrange
     const input = hardwareScenario([
       option,

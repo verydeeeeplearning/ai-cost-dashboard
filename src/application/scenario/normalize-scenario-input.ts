@@ -9,7 +9,7 @@ import { compareText } from '@/application/mappers/canonical-json'
 import { Decimal } from '@/domain/value-objects/decimal'
 
 /**
- * 2A 계산 키와 개정본 입력 해시가 공유하는 시나리오 입력의 정규 형태다. 하드웨어 대안이 없으면 형식 3과 같은 형태이므로,
+ * 2A 계산 키와 개정본 입력 해시가 공유하는 시나리오 입력의 정규 형태다. 하드웨어 대안이 없으면, 형식 3과 같은 형태이므로,
  * 하드웨어 대안이 없는 형식 4는 형식 3과 같은 계산 키를 만든다. 하드웨어 대안은 입력 순서를 유지한다. 화면의 대안
  * 순서가 입력 순서를 따르기 때문이다.
  */

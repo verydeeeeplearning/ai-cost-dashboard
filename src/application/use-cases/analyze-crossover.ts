@@ -67,7 +67,7 @@ export class AnalyzeCrossover {
   }
 }
 
-/** 조작 값의 형식을 검사한다. 자체 운영 대안은 하드웨어 대안의 품질 등급이 필요하므로 계산 모델로 검사한다. */
+/** 조작 값의 형식을 검사한다. 자체 운영 대안은 하드웨어 대안의 품질 등급이 필요하므로, 계산 모델로 검사한다. */
 function settingsIssues(settings: CrossoverSettings): FieldIssue[] {
   const decimal = (
     text: string | undefined,

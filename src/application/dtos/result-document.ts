@@ -225,7 +225,7 @@ export interface ResultHardwareCurveDto {
   readonly range: { readonly min: string; readonly max: string }
   /** 곡선의 측정 길이(요청당 입력·출력 토큰)다. */
   readonly measuredLength: { readonly isl: number; readonly osl: number }
-  /** 업무 길이와 측정 길이가 달라 가장 가까운 측정 시나리오를 사용했으면 true다. */
+  /** 업무 길이와 측정 길이가 달라 가장 가까운 측정 시나리오를 사용했으면, true다. */
   readonly approximated: boolean
   readonly measuredAt: string
   readonly runUrl: string | null
@@ -239,7 +239,7 @@ export interface ResultHardwareTippingPointDto {
   readonly apiOptionName: string
   readonly periodId: string
   readonly monthlyTokens: string
-  /** 측정 곡선의 GPU당 월 처리량이다. 측정 범위 밖 운영점이 있어 산정하지 못했으면 null이다. */
+  /** 측정 곡선의 GPU당 월 처리량이다. 측정 범위 밖 운영점이 있어 산정하지 못했으면, null이다. */
   readonly measured: {
     readonly tokensPerGpuPerMonth: string
     readonly approximated: boolean
@@ -281,7 +281,7 @@ export interface ResultHardwareOptionDto {
     readonly retrievedAt: string
   }
   readonly workloads: readonly ResultHardwareCurveDto[]
-  /** 같은 등급의 API 대안이 없거나 측정 곡선을 적용한 업무의 사용량이 없으면 null이다. */
+  /** 같은 등급의 API 대안이 없거나 측정 곡선을 적용한 업무의 사용량이 없으면, null이다. */
   readonly tippingPoint: ResultHardwareTippingPointDto | null
 }
 
@@ -314,7 +314,7 @@ export interface ResultDocumentDto {
   /** 자체 운영 전환 기준이다. 전환 기준을 계산할 GPU 대안과 같은 등급의 API 대안이 없으면 null이다. */
   readonly tippingPoint: ResultTippingPointDto | null
   /**
-   * 하드웨어 대안(시나리오 형식 4)의 측정 자료와 출처다. 다른 속성과 달리 하드웨어 대안이 없으면 null로 기록하지 않고
+   * 하드웨어 대안(시나리오 형식 4)의 측정 자료와 출처다. 다른 속성과 달리 하드웨어 대안이 없으면, null로 기록하지 않고
    * 생략한다. 형식 1·2·3 시나리오의 문서와 결과 해시를 바꾸지 않기 위해서다.
    */
   readonly hardware?: readonly ResultHardwareOptionDto[]

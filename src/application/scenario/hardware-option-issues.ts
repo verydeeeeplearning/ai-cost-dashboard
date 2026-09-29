@@ -20,7 +20,7 @@ export function hardwareOptionIds(input: ScenarioInput): string[] {
 
 /**
  * 하드웨어 대안(형식 4)의 형식과 범위를 검사한다. 오류 경로는 'hardwareOptions.<대안 ID>.<필드>'다. 형식 3에 하드웨어
- * 대안이 있으면 다른 항목을 검사하지 않고 버전 오류 1개만 반환한다. 스냅숏에 곡선이 있는지와 내용 해시가 같은지는
+ * 대안이 있으면, 다른 항목을 검사하지 않고 버전 오류 1개만 반환한다. 스냅숏에 곡선이 있는지와 내용 해시가 같은지는
  * 스냅숏을 읽을 때 검사한다.
  */
 export function hardwareOptionIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[] {

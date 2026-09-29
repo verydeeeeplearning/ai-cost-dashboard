@@ -25,7 +25,7 @@ describe('selectBenchmarkCurve', () => {
   })
 
   it('응답 속도와 처리량이 모두 낮은 지배점을 제거하고, 곡선은 응답 속도 순서로 처리량이 줄어든다', () => {
-    // Arrange: (15, 800)은 (20, 900)보다 느리고 처리량도 낮다.
+    // Arrange: (15, 800)은 (20, 900)보다 느리고, 처리량도 낮다.
     const points = [point('20', '900'), point('10', '1000'), point('15', '800'), point('40', '300')]
 
     // Act
@@ -41,7 +41,7 @@ describe('selectBenchmarkCurve', () => {
     expect(selected.reducedCount).toBe(0)
   })
 
-  it('측정점이 64개를 넘으면 가장 느린 점과 가장 빠른 점을 포함해 균등 간격으로 64개를 남긴다', () => {
+  it('측정점이 64개를 넘으면, 가장 느린 점과 가장 빠른 점을 포함해 균등 간격으로 64개를 남긴다', () => {
     // Arrange: 응답 속도 1~100, 처리량 1,000~901의 단조 감소 곡선이다.
     const points = Array.from({ length: 100 }, (_, index) =>
       point(String(index + 1), String(1000 - index)),

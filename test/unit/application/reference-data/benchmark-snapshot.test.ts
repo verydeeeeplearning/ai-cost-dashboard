@@ -33,7 +33,7 @@ describe('summarizeSnapshot', () => {
     })
   })
 
-  it('곡선이 없는 모델은 빈 측정 범위를 반환하고 최신 측정일을 두지 않는다', () => {
+  it('곡선이 없는 모델은 빈 측정 범위를 반환하고, 최신 측정일을 두지 않는다', () => {
     // Arrange
     const snapshot = syntheticSnapshot()
     const empty = syntheticSnapshot({

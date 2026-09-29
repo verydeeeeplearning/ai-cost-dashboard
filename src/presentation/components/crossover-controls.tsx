@@ -18,8 +18,8 @@ interface CrossoverControlsProps {
   /** 시나리오에 처리량 곡선이 있으면 true다. 분석 조건의 처리량 값은 곡선을 대체한다. */
   readonly scenarioHasCurve: boolean
   /**
-   * 자체 운영 대안이 업무별 측정 곡선을 사용하는 하드웨어 대안이면 true다. 처리량 값은 적용하지 않으므로 입력 칸을
-   * 잠그고 측정 곡선의 처리량을 표시한다.
+   * 자체 운영 대안이 업무별 측정 곡선을 사용하는 하드웨어 대안이면, true다. 처리량 값은 적용하지 않으므로, 입력 칸을
+   * 잠그고, 측정 곡선의 처리량을 표시한다.
    */
   readonly measuredSelfHost?: boolean
   /** 선택한 월 사용량이다. 계산이 끝나기 전에도 막대가 바로 움직이도록 조작 값을 쓴다. */
@@ -215,7 +215,7 @@ interface TextControlProps {
   readonly hint: string
   readonly value: string
   readonly issue: string | undefined
-  /** 값을 적용하지 않는 상태이면 입력 칸을 잠근다. */
+  /** 값을 적용하지 않는 상태이면, 입력 칸을 잠근다. */
   readonly disabled?: boolean
   readonly onChange: (text: string) => void
 }

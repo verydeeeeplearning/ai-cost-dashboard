@@ -135,7 +135,7 @@ describe('LocalStorageScenarioRepository', () => {
     })
   })
 
-  it('하드웨어 대안을 추가한 형식 4 시나리오를 저장하고 같은 입력으로 읽는다', async () => {
+  it('하드웨어 대안을 추가한 형식 4 시나리오를 저장하고, 같은 입력으로 읽는다', async () => {
     // Arrange
     const { repository } = repositoryWith()
     const saved = { ...entry('plan-hw', '2026-09-29T10:00:00.000Z'), scenario: hardwareScenario() }

@@ -458,7 +458,7 @@ describe('CrossoverScreen', () => {
 })
 
 describe('CrossoverScreen 하드웨어 대안', () => {
-  it('하드웨어 대안을 고르면 측정 곡선의 처리량을 출처로 표시하고, 처리량 입력은 적용하지 않는다고 알린다', async () => {
+  it('하드웨어 대안을 고르면, 측정 곡선의 처리량을 출처로 표시하고, 처리량 입력은 적용하지 않는다고 알린다', async () => {
     // Arrange
     const user = userEvent.setup()
     const { analyzeCalls } = setup(success(measured), hardwareScenario())
@@ -481,7 +481,7 @@ describe('CrossoverScreen 하드웨어 대안', () => {
     expect(throughput).toBeDisabled()
     expect(throughput).toHaveValue('2.68056')
     expect(throughput).toHaveAccessibleDescription(
-      '하드웨어 대안은 업무별 측정 곡선으로 GPU 수를 산정하므로 이 값을 적용하지 않는다.',
+      '하드웨어 대안은 업무별 측정 곡선으로 GPU 수를 산정하므로, 하드웨어 대안에는 GPU당 월 처리량 입력값을 적용하지 않는다.',
     )
     expect(lastSettings(analyzeCalls)).toEqual({ selfHostOptionId: 'hw-b200' })
   })

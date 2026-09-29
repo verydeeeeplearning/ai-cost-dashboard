@@ -178,7 +178,7 @@ describe('JsonBenchmarkRepository', () => {
     expect((error as ApplicationError).code).toBe('REFERENCE_DATA_INVALID')
   })
 
-  it('파일을 불러오지 못하면 REFERENCE_DATA_UNAVAILABLE 오류로 거부하고, 다음 요청에서 다시 불러온다', async () => {
+  it('파일을 불러오지 못하면, REFERENCE_DATA_UNAVAILABLE 오류로 거부하고, 다음 요청에서 다시 불러온다', async () => {
     // Arrange
     const document = await fixtureDocument()
     const load = vi
@@ -207,7 +207,7 @@ describe('JsonBenchmarkRepository 스냅숏 요약', () => {
     ...summarizeSnapshot(await repositoryOf(await fixtureDocument()).getSnapshot()),
   })
 
-  it('요약 파일이 있으면 스냅숏을 불러오지 않고 요약을 반환한다', async () => {
+  it('요약 파일이 있으면, 스냅숏을 불러오지 않고 요약을 반환한다', async () => {
     // Arrange
     const document = await summaryDocument()
     const loadSnapshot = vi.fn<() => Promise<unknown>>()
@@ -226,7 +226,7 @@ describe('JsonBenchmarkRepository 스냅숏 요약', () => {
     expect(Object.isFrozen(summary.models)).toBe(true)
   })
 
-  it('요약 파일이 없으면 스냅숏을 읽어 요약을 만든다', async () => {
+  it('요약 파일이 없으면, 스냅숏을 읽어 요약을 만든다', async () => {
     // Arrange
     const repository = repositoryOf(await fixtureDocument())
 
@@ -238,7 +238,7 @@ describe('JsonBenchmarkRepository 스냅숏 요약', () => {
     expect(summary.models[0]?.hardwareIds.length).toBeGreaterThan(0)
   })
 
-  it('요약의 스냅숏 ID가 다르거나 필수 필드가 없으면 REFERENCE_DATA_INVALID 오류로 거부한다', async () => {
+  it('요약의 스냅숏 ID가 다르거나 필수 필드가 없으면, REFERENCE_DATA_INVALID 오류로 거부한다', async () => {
     // Arrange
     const document = await summaryDocument()
     const { models, ...withoutModels } = document

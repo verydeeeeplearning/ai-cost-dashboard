@@ -361,7 +361,7 @@ function totalWeightOf(usageMix: readonly UsageComponent[]): Decimal {
 
 /**
  * 월 사용량을 사용량 구성의 비중으로 나눈 부하다. 응답 속도 목표가 없으면 나누어도 GPU 수가 같으므로 월 사용량
- * 전체를 부하 하나로 둔다. 다만 업무별 측정 곡선이 있는 대안은 업무마다 처리량이 다르므로 항상 나눈다(forceSplit).
+ * 전체를 부하 하나로 둔다. 다만 업무별 측정 곡선이 있는 대안은 업무마다 처리량이 다르므로, 항상 나눈다(forceSplit).
  * 비중으로 나눈 값의 반올림 오차는 비중이 있는 마지막 업무에 더해, 부하의 합계가 월 사용량과 같게 한다.
  */
 function loadsOf(
@@ -494,7 +494,7 @@ function withThroughput(
   option: GpuDeploymentOption,
   tokensPerGpuPerMonth: Decimal,
 ): GpuDeploymentOption {
-  // 업무별 측정 곡선이 있는 대안은 공통 처리량이 없으므로, 곡선을 빼고 탐색 처리량만 적용한다.
+  // 업무별 측정 곡선이 있는 대안은 공통 처리량이 없으므로, 곡선을 빼고, 탐색 처리량만 적용한다.
   const { measured, ...capacity } = option.capacity
   const current = measured === undefined ? capacity.throughput : undefined
   const curve =

@@ -15,7 +15,7 @@ import { costOf, moneyOf, searchResultOf } from './result-document'
 
 /**
  * 보고서와 JSON 결과 문서의 하드웨어 대안 기록이다. 시나리오 개요의 하드웨어 대안(기준정보 대안 뒤의 순서)마다
- * 하드웨어, 가격과 가격 출처, 측정 스냅숏, 업무별 측정 곡선과 요약의 전환 조건을 옮긴다. 하드웨어 대안이 없으면 값이
+ * 하드웨어, 가격과 가격 출처, 측정 스냅숏, 업무별 측정 곡선과 요약의 전환 조건을 옮긴다. 하드웨어 대안이 없으면, 값이
  * 없다. 선택하지 않은 속성은 결과 문서의 규칙대로 null로 기록한다.
  */
 export function toResultHardwareOptions(

@@ -26,7 +26,7 @@ export interface PointTooltip {
   readonly concurrency: string
   readonly measuredAt: string
   readonly runUrl?: string
-  /** 비용 지표에 적용한 가격의 출처다. 가격이 없으면 가격 입력이 필요하다는 문구다. */
+  /** 비용 지표에 적용한 가격의 출처다. 가격이 없으면, 가격 입력이 필요하다는 문구다. */
   readonly price: string
   /** 측정 자료의 출처와 조회일이다. */
   readonly source: string
@@ -43,11 +43,11 @@ export interface ChartSeriesSpec {
   readonly name: string
   /** 색 토큰 이름이다. 예를 들어 --series-3이다. */
   readonly color: string
-  /** NVIDIA는 실선, AMD는 점선이다. 색을 구분하기 어려워도 선 모양으로 공급사를 구분한다. */
+  /** NVIDIA는 실선, AMD는 점선이다. 색을 구분하기 어려워도, 선 모양으로 공급사를 구분한다. */
   readonly lineStyle: 'solid' | 'dashed'
   readonly hidden: boolean
   readonly approximated: boolean
-  /** 운영점이 측정 범위 밖이면 true다. */
+  /** 운영점이 측정 범위 밖이면, true다. */
   readonly outOfRange: boolean
   readonly range: { readonly min: number; readonly max: number }
   readonly points: readonly ChartPointSpec[]
@@ -116,7 +116,7 @@ const FRAMEWORK_NAMES: Readonly<Record<string, string>> = Object.freeze({
   'vllm-disagg': 'vLLM',
 })
 
-/** 측정 구성 문구다. 예를 들어 'SGLang · MTP · 분리 구성'이다. 추측 디코딩이 없으면 생략한다. */
+/** 측정 구성 문구다. 예를 들어 'SGLang · MTP · 분리 구성'이다. 추측 디코딩이 없으면, 생략한다. */
 export function curveConfigText(curve: {
   readonly framework: string
   readonly specDecoding: string
@@ -131,7 +131,7 @@ export function curveConfigText(curve: {
     .join(' · ')
 }
 
-/** 하드웨어 행에 적용한 가격의 출처 문구다. 가격이 없으면 없다. */
+/** 하드웨어 행에 적용한 가격의 출처 문구다. 가격이 없으면, 없다. */
 export function hardwarePriceSourceText(row: HardwareRowDto): string | undefined {
   if (row.price === undefined) {
     return undefined
@@ -146,12 +146,12 @@ export function hardwarePriceSourceText(row: HardwareRowDto): string | undefined
 /** 하드웨어 행의 처리량 출처다. 화면은 측정일을 줄을 바꾸지 않는 요소로 표시한다. */
 export interface MeasurementSourceText {
   readonly source: string
-  /** 곡선의 측정일 문구다. 곡선이 없으면 없다. */
+  /** 곡선의 측정일 문구다. 곡선이 없으면, 없다. */
   readonly measuredAt?: string
 }
 
 /**
- * 하드웨어 행의 처리량 출처다. 곡선이 있으면 측정 자료의 이름과 곡선의 측정일이고, 곡선이 없으면 기준정보·시나리오의
+ * 하드웨어 행의 처리량 출처다. 곡선이 있으면, 측정 자료의 이름과 곡선의 측정일이고, 곡선이 없으면, 기준정보·시나리오의
  * 처리량 종류(추정값, 측정값)다.
  */
 export function hardwareMeasurementSource(

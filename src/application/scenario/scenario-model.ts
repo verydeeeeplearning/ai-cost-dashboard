@@ -97,8 +97,8 @@ export interface ModelOptions {
   /** 민감도 분석에서 바꾸는 가정 하나다. */
   readonly adjustment?: AssumptionAdjustment
   /**
-   * 기준정보 GPU 대안의 GPU당 월 처리량을 이 값으로 바꾼다. 사용자가 조작한 값이므로 추정값으로 표시한다. 하드웨어
-   * 대안은 업무별 측정 곡선을 사용하므로 바꾸지 않는다.
+   * 기준정보 GPU 대안의 GPU당 월 처리량을 이 값으로 바꾼다. 사용자가 조작한 값이므로, 추정값으로 표시한다. 하드웨어
+   * 대안은 업무별 측정 곡선을 사용하므로, 바꾸지 않는다.
    */
   readonly throughput?: Decimal
 }
@@ -149,9 +149,9 @@ const RENTAL_BUNDLED_COMPONENTS: readonly CostComponent[] = Object.freeze([
 
 /**
  * 계산 모델을 만든다. 입력은 형식 검사(validateScenarioFields)를 통과해야 한다.
- * 기준정보의 GPU 대안에는 같은 처리량, 여유율, 단가 조건을 적용하고, 선택한 단가 조건의 단가가 없으면
+ * 기준정보의 GPU 대안에는 같은 처리량, 여유율, 단가 조건을 적용하고, 선택한 단가 조건의 단가가 없으면,
  * 단가를 비워 두어 계산 엔진이 미산정으로 처리하게 한다. 반면 하드웨어 대안은 업무별 측정 곡선과 입력한 가격을
- * 사용한다(hardwareOptionOf). 하드웨어 대안이 있으면 hardware에 벤치마크 자료를 넘겨야 한다.
+ * 사용한다(hardwareOptionOf). 하드웨어 대안이 있으면, hardware에 벤치마크 자료를 넘겨야 한다.
  */
 export function buildScenarioModel(
   input: ScenarioInput,
@@ -292,7 +292,7 @@ export interface HardwareSource {
 
 /**
  * 하드웨어 대안을 입력 순서로 만든다. 이름은 호스팅과 하드웨어 이름이며('NeoCloud GPU · B200'), 같은 이름이 이미
- * 있으면 순번을 붙인다('NeoCloud GPU · B200 (2)').
+ * 있으면, 순번을 붙인다('NeoCloud GPU · B200 (2)').
  */
 function hardwareOptionsOf(
   inputs: readonly HardwareOptionInput[],
@@ -334,8 +334,8 @@ export function hardwareSourceOf(
 /**
  * 하드웨어 대안 하나를 계산용 GPU 임대 대안으로 만든다. 품질 등급은 후보 모델의 등급이고, 처리 환경은 자체 관리
  * 환경이다. 반복 비용, 가격 포함 요소, 운영 준비 조건은 기준정보에서 호스팅이 같은 GPU 임대 대안의 값을 사용하고,
- * 그런 대안이 없으면 반복 비용 없이 시설비와 유지보수비를 임대 가격에 포함한다. 여유율과 가동률은 기준정보의 GPU
- * 산정 규칙이다. 가격은 입력한 GPU당 시간 단가이며, 조직 견적에 출처가 없으면 사용자 입력으로 기록한다.
+ * 그런 대안이 없으면, 반복 비용 없이 시설비와 유지보수비를 임대 가격에 포함한다. 여유율과 가동률은 기준정보의 GPU
+ * 산정 규칙이다. 가격은 입력한 GPU당 시간 단가이며, 조직 견적에 출처가 없으면, 사용자 입력으로 기록한다.
  */
 function hardwareOptionOf(
   item: HardwareOptionInput,
@@ -398,7 +398,7 @@ function hardwareOptionOf(
 
 /**
  * 하드웨어 대안과 호스팅이 같은 기준정보의 GPU 임대 대안이다. 하드웨어 대안은 이 대안의 반복 비용, 가격 포함 요소,
- * 운영 준비 조건을 사용한다. 같은 호스팅의 임대 대안이 없으면 값이 없다.
+ * 운영 준비 조건을 사용한다. 같은 호스팅의 임대 대안이 없으면, 값이 없다.
  */
 export function rentalTemplateOf(
   release: ScopedRelease,
@@ -411,8 +411,8 @@ export function rentalTemplateOf(
 }
 
 /**
- * 업무 하나의 측정 곡선이다. 업무의 요청당 입력·출력 토큰이 곡선의 측정 길이(ISL/OSL)와 다르면 근사값이다(D2).
- * 처리량 민감도의 배수는 근사 곡선에만 적용한다. 측정 길이와 같은 곡선은 측정값이므로 바꾸지 않는다.
+ * 업무 하나의 측정 곡선이다. 업무의 요청당 입력·출력 토큰이 곡선의 측정 길이(ISL/OSL)와 다르면, 근사값이다(D2).
+ * 처리량 민감도의 배수는 근사 곡선에만 적용한다. 측정 길이와 같은 곡선은 측정값이므로, 바꾸지 않는다.
  */
 function workloadCurveOf(
   selection: HardwareWorkloadCurveInput,

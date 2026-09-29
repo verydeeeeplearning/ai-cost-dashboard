@@ -43,7 +43,7 @@ const input = (rows: readonly InferenceXBenchmarkRow[] = benchmarks): BuildSnaps
 })
 
 describe('buildBenchmarkSnapshot', () => {
-  it('출처, 하드웨어, 시나리오, 모델을 기록하고 스냅숏 ID를 조회일로 정한다', async () => {
+  it('출처, 하드웨어, 시나리오, 모델을 기록하고, 스냅숏 ID를 조회일로 정한다', async () => {
     // Act
     const snapshot = await buildBenchmarkSnapshot(input(), hasher)
 
@@ -169,7 +169,7 @@ describe('buildBenchmarkSnapshot', () => {
     })
   })
 
-  it('내용 해시는 해시 필드를 제외한 문서의 SHA-256이며, 같은 입력이면 같고 측정값이 바뀌면 달라진다', async () => {
+  it('내용 해시는 해시 필드를 제외한 문서의 SHA-256이며, 같은 입력이면, 같고, 측정값이 바뀌면, 달라진다', async () => {
     // Arrange
     const changed = benchmarks.map((row) =>
       row.id === benchmarks[0]?.id

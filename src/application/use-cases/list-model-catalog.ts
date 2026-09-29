@@ -86,7 +86,7 @@ export class ListModelCatalog {
     private readonly dependencies: {
       readonly referenceData: ReferenceDataRepository
       readonly catalogs: ModelCatalogRepository
-      /** 두 저장소를 모두 연결하면 자체 운영 후보와 모델별 측정 하드웨어 수를 함께 반환한다. */
+      /** 두 저장소를 모두 연결하면, 자체 운영 후보와 모델별 측정 하드웨어 수를 함께 반환한다. */
       readonly benchmarks?: BenchmarkRepository
       readonly candidates?: SelfHostCandidateRepository
     },

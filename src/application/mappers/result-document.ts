@@ -249,7 +249,7 @@ function tippingPointOf(point: TippingPointDto): ResultTippingPointDto {
   }
 }
 
-/** 처리량 임계값의 탐색 결과다. 찾지 못했으면 금액을 null로 두고 사유 코드를 기록한다. */
+/** 처리량 임계값의 탐색 결과다. 찾지 못했으면, 금액을 null로 두고, 사유 코드를 기록한다. */
 export function searchResultOf(result: TippingPointDto['result']): ResultTippingPointDto['result'] {
   return result.status === 'found'
     ? {

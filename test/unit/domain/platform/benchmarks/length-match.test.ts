@@ -45,7 +45,7 @@ describe('matchScenarioLength', () => {
     expect(result?.distance).toBeCloseTo(0.2934, 4)
   })
 
-  it('업무 길이와 측정 길이가 같으면 근사값이 아니다', () => {
+  it('업무 길이와 측정 길이가 같으면, 근사값이 아니다', () => {
     // Act
     const result = match('8192', '1024')
 
@@ -54,7 +54,7 @@ describe('matchScenarioLength', () => {
     expect(result?.scenario.id).toBe('8k/1k')
   })
 
-  it('AgentX 시나리오는 길이가 없으므로 자동으로 선택하지 않고, 고정 길이 시나리오가 없으면 결과가 없다', () => {
+  it('AgentX 시나리오는 길이가 없으므로, 자동으로 선택하지 않고, 고정 길이 시나리오가 없으면, 결과가 없다', () => {
     // Act
     const agentOnly = match(
       '8192',
@@ -66,7 +66,7 @@ describe('matchScenarioLength', () => {
     expect(agentOnly).toBeUndefined()
   })
 
-  it('거리가 소수 12자리 안에서 같으면 활성 시나리오를 우선한다', () => {
+  it('거리가 소수 12자리 안에서 같으면, 활성 시나리오를 우선한다', () => {
     // Arrange: 입력 2,896토큰은 1k와 8k의 기하 평균에 가까워 두 시나리오의 거리가 같다.
     const scenarios: readonly BenchmarkScenario[] = [
       { id: 'short', benchmarkType: 'fixed', isl: 1024, osl: 1024, active: false },

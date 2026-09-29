@@ -175,7 +175,7 @@ describe('TippingPointCard 하드웨어 대안', () => {
     expect(screen.getByText('GPU당 월 4.2B 토큰')).toBeInTheDocument()
   })
 
-  it('하드웨어 대안이 없으면 하드웨어별 목록이 없다', () => {
+  it('하드웨어 대안이 없으면, 하드웨어별 목록이 없다', () => {
     // Act
     render(<TippingPointCard tippingPoint={found} hardware={[]} {...names} />)
 
@@ -183,7 +183,7 @@ describe('TippingPointCard 하드웨어 대안', () => {
     expect(screen.queryByRole('list', { name: '하드웨어 대안별 전환 조건' })).toBeNull()
   })
 
-  it('공통 처리량 가정으로 비교할 GPU 임대 대안이 없어도 하드웨어 대안이 있으면 하드웨어별 전환 조건만 표시한다', () => {
+  it('공통 처리량 가정으로 비교할 GPU 임대 대안이 없어도, 하드웨어 대안이 있으면, 하드웨어별 전환 조건만 표시한다', () => {
     // Act
     render(<TippingPointCard hardware={[hardware('hw-b200', 'not_met', '48597.5')]} {...names} />)
 

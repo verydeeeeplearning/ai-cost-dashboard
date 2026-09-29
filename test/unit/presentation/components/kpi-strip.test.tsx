@@ -50,7 +50,7 @@ describe('KpiStrip', () => {
     expect(tile('예산 대비')).toHaveTextContent('예산 $40K보다 11.2% 낮음')
   })
 
-  it('카드 제목에 기준안 이름을 표시하고, 기준안보다 낮으면 부호 대신 절감 문구와 절감 색을 사용한다', async () => {
+  it('카드 제목에 기준안 이름을 표시하고, 기준안보다 낮으면, 부호 대신 절감 문구와 절감 색을 사용한다', async () => {
     // Arrange
     const { summary } = await summaryFixture()
     const reduced: DecisionSummaryDto = {
@@ -71,7 +71,7 @@ describe('KpiStrip', () => {
     expect(card).toHaveAttribute('data-tone', 'lower')
   })
 
-  it('기준안보다 높으면 증가 문구와 경고 색을 사용한다', async () => {
+  it('기준안보다 높으면, 증가 문구와 경고 색을 사용한다', async () => {
     // Act
     await renderStrip()
 

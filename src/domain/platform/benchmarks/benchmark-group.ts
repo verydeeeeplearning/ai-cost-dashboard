@@ -13,7 +13,7 @@ export interface BenchmarkRow {
   readonly precision: string
   /** 추측 디코딩 방식이다. 예를 들어 none, mtp다. */
   readonly specDecoding: string
-  /** 입력 처리(prefill)와 출력 처리(decode)를 다른 GPU에서 수행하는 구성이면 true다. */
+  /** 입력 처리(prefill)와 출력 처리(decode)를 다른 GPU에서 수행하는 구성이면, true다. */
   readonly disaggregated: boolean
   /** fixed는 입력·출력 길이가 고정된 시나리오, agentx는 에이전트 작업 시나리오다. */
   readonly benchmarkType: 'fixed' | 'agentx'
@@ -30,7 +30,7 @@ export interface BenchmarkRow {
   readonly runUrl?: string
 }
 
-/** 곡선을 구성하는 조건이다. 조건이 하나라도 다르면 같은 곡선으로 묶지 않는다(2C 결정 K12). */
+/** 곡선을 구성하는 조건이다. 조건이 하나라도 다르면, 같은 곡선으로 묶지 않는다(2C 결정 K12). */
 export interface BenchmarkGroupKey {
   readonly model: string
   readonly hardwareId: string

@@ -85,7 +85,7 @@ export interface BatchProcessingExperiment {
 /**
  * GPU 임대 대안과 좌석형 대안에 다른 단가 조건을 적용한다. 단가는 기준정보에 있으므로 새 단가 조건으로 만든 대안을
  * 받고, 그 대안의 임대 단가와 좌석 구독 조건만 가져온다. 하드웨어 비교에서 추가한 대안은 입력한 단가 조건 하나의
- * 가격만 있으므로 바꾸지 않는다.
+ * 가격만 있으므로, 바꾸지 않는다.
  */
 export interface CommitmentExperiment {
   readonly kind: 'commitment'
@@ -771,7 +771,7 @@ function operatedCapacity(capacity: GpuCapacity, experiment: GpuOperationsExperi
 
 /**
  * 업무별 측정 곡선은 측정값 그대로 두고, 곡선의 초당 토큰을 월 처리량으로 바꿀 때 곱하는 가동률을 목표 가동률로
- * 바꾼다. 가동률의 원본 위치는 실험의 출처다. 목표 가동률이 기준 가동률과 같으면 바꾸지 않는다.
+ * 바꾼다. 가동률의 원본 위치는 실험의 출처다. 목표 가동률이 기준 가동률과 같으면, 바꾸지 않는다.
  */
 function operatedMeasurement(
   measured: MeasuredCapacity,

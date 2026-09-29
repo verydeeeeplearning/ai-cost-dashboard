@@ -73,7 +73,7 @@ describe('ComposeDecisionSummary', () => {
     })
   })
 
-  it('가격을 검증하지 않은 기준정보이면 세 질문의 결론이 조건부이고, 가격 검증 사유를 첫 사유로 반환한다', async () => {
+  it('가격을 검증하지 않은 기준정보이면, 세 질문의 결론이 조건부이고, 가격 검증 사유를 첫 사유로 반환한다', async () => {
     // Act
     const summary = await summaryOf(syntheticScenario(), syntheticRelease(), 'unverified')
 
@@ -480,7 +480,7 @@ describe('ComposeDecisionSummary 하드웨어 대안', () => {
     return result.value
   }
 
-  it('근사 곡선의 하드웨어 대안을 선택하면 세 질문의 결론이 조건부이고, 추정 처리량 사유와 구분해 근사 처리량 사유로 표시한다', async () => {
+  it('근사 곡선의 하드웨어 대안을 선택하면, 세 질문의 결론이 조건부이고, 추정 처리량 사유와 구분해 근사 처리량 사유로 표시한다', async () => {
     // Act
     const summary = await hardwareSummaryOf(hardwareSelected())
 
@@ -502,8 +502,8 @@ describe('ComposeDecisionSummary 하드웨어 대안', () => {
 
   /**
    * 2년차 직원 200,000명의 시나리오다. chat(월 400억 토큰)과 analysis(월 100억 토큰)의 사용량은 월 500억 토큰이고,
-   * 같은 등급(balanced) API의 월 비용은 $36,000이다. B200 대안은 GPU당 월 2,680,560,000토큰이므로 GPU 19개가
-   * 필요하다. 시간당 $4이면 월 $55,480, $1이면 월 $13,870이고, 운영 고정비 월 $1,000을 더한다.
+   * 같은 등급(balanced) API의 월 비용은 $36,000이다. B200 대안은 GPU당 월 2,680,560,000토큰이므로, GPU 19개가
+   * 필요하다. 시간당 $4이면, 월 $55,480, $1이면, 월 $13,870이고, 운영 고정비 월 $1,000을 더한다.
    */
   const largeUsage = (options = [hardwareOptionInput(), lowPriceOption()]): ScenarioInput =>
     hardwareScenario(options, {
@@ -794,7 +794,7 @@ describe('ComposeDecisionSummary 표시 통화', () => {
 })
 
 describe('ComposeDecisionSummary 기준안 이름', () => {
-  it('업무마다 기준안 대안이 다르면 지정한 기준안(custom)이고, 대안 ID를 업무 순서로 반환한다', async () => {
+  it('업무마다 기준안 대안이 다르면, 지정한 기준안(custom)이고, 대안 ID를 업무 순서로 반환한다', async () => {
     // Act
     const { savings } = await summaryOf()
 
@@ -805,7 +805,7 @@ describe('ComposeDecisionSummary 기준안 이름', () => {
     })
   })
 
-  it('모든 업무의 기준안이 같은 대안이면 single_option이다', async () => {
+  it('모든 업무의 기준안이 같은 대안이면, single_option이다', async () => {
     // Act
     const { savings } = await summaryOf(
       syntheticScenario({
@@ -821,7 +821,7 @@ describe('ComposeDecisionSummary 기준안 이름', () => {
     expect(savings.baseline).toEqual({ kind: 'single_option', optionIds: ['api-flagship'] })
   })
 
-  it('기준안의 모든 대안이 Closed API이면 대안이 같아도 closed_api_all이다', async () => {
+  it('기준안의 모든 대안이 Closed API이면, 대안이 같아도, closed_api_all이다', async () => {
     // Arrange
     const base = syntheticRelease()
     const release = syntheticRelease({
@@ -853,7 +853,7 @@ describe('ComposeDecisionSummary 기준안 이름', () => {
 
 describe('ComposeDecisionSummary 추천 조합과 절감 기회', () => {
   it('추천 조합의 업무별 선택, 누적 금액, 선택 조합 대비 차이, 바뀌는 업무를 반환한다', async () => {
-    // Act: 합성 시나리오의 최저 조합은 chat·analysis 모두 api-balanced이며 누적 13,680이다.
+    // Act: 합성 시나리오의 최저 조합은 chat·analysis 모두 api-balanced이며, 누적 13,680이다.
     const { recommendedMix } = await summaryOf()
 
     // Assert
@@ -877,8 +877,8 @@ describe('ComposeDecisionSummary 추천 조합과 절감 기회', () => {
     // Act
     const { savingsOpportunities } = await summaryOf()
 
-    // Assert: 선택 조합 35,520에서 chat을 gpu-rental로 바꾸면 24,720, api-balanced로 바꾸면 30,120이다.
-    // analysis를 api-balanced로 바꾸면 19,080이다.
+    // Assert: 선택 조합 35,520에서 chat을 gpu-rental로 바꾸면, 24,720, api-balanced로 바꾸면, 30,120이다.
+    // analysis를 api-balanced로 바꾸면, 19,080이다.
     expect(
       savingsOpportunities.map(({ workloadId, toOptionId, reduction }) => [
         workloadId,
@@ -894,7 +894,7 @@ describe('ComposeDecisionSummary 추천 조합과 절감 기회', () => {
     expect(savingsOpportunities[0]).toMatchObject({ fromOptionId: 'gpu-rental' })
   })
 
-  it('선택 조합이 이미 최저 비용이면 추천 조합 차이는 0이고 바뀌는 업무가 없다', async () => {
+  it('선택 조합이 이미 최저 비용이면, 추천 조합 차이는 0이고, 바뀌는 업무가 없다', async () => {
     // Act
     const { recommendedMix, savingsOpportunities } = await summaryOf(
       syntheticScenario({

@@ -35,7 +35,7 @@ export interface PreparedRevisionInput {
   readonly client: RevisionInputRequest['client']
 }
 
-/** 하드웨어 대안의 벤치마크 저장소(benchmarks, candidates)는 형식 4의 하드웨어 대안을 검사하고 계산할 때 필요하다. */
+/** 하드웨어 대안의 벤치마크 저장소(benchmarks, candidates)는 형식 4의 하드웨어 대안을 검사하고, 계산할 때 필요하다. */
 export interface RevisionWriterDependencies extends HardwareSources {
   readonly parser: ScenarioInputParser
   readonly hasher: Hasher

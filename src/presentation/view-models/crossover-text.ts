@@ -16,7 +16,7 @@ export interface CrossoverStatement {
 /** 전환 지점 화면이 문장을 만들 때 필요한 대안 정보다. */
 export interface CrossoverContext {
   /**
-   * 자체 운영 대안이 업무별 측정 곡선을 사용하는 하드웨어 대안이면 true다. 측정 곡선의 처리량을 산정하지 못하면
+   * 자체 운영 대안이 업무별 측정 곡선을 사용하는 하드웨어 대안이면, true다. 측정 곡선의 처리량을 산정하지 못하면,
    * 결과에 측정 처리량이 없으므로, 화면이 대안 정보로 알려 준다.
    */
   readonly measuredSelfHost?: boolean
@@ -123,7 +123,7 @@ function thresholdText(
 
 /**
  * 하드웨어 대안의 처리량 임계값 문장이다. 현재 처리량은 공통 처리량 가정이 아니라 업무별 측정 곡선의 처리량(토큰 가중
- * 조화 평균)이고, 근사값이면 함께 알린다. 측정 곡선의 처리량을 산정하지 못했으면 그 사실을 알린다.
+ * 조화 평균)이고, 근사값이면, 함께 알린다. 측정 곡선의 처리량을 산정하지 못했으면, 그 사실을 알린다.
  */
 function measuredThresholdText(
   view: CrossoverViewDto,

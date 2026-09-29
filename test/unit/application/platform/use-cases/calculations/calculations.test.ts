@@ -58,7 +58,7 @@ describe('저장 계산 유스케이스 U38~U42', () => {
     )
   })
 
-  it('형식 4 개정본을 다시 계산하면 같은 스냅숏의 계산 키로 저장 때의 완료 실행을 재사용한다', async () => {
+  it('형식 4 개정본을 다시 계산하면, 같은 스냅숏의 계산 키로 저장 때의 완료 실행을 재사용한다', async () => {
     const f = createProjectFakes()
     const scenario = f.seedScenario()
     const saved = await f.unitOfWork.run(async (tx) =>

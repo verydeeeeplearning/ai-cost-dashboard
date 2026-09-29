@@ -175,7 +175,7 @@ describe('evaluateDecisionGate', () => {
     ])
   })
 
-  it('업무 길이와 측정 길이가 다른 곡선의 하드웨어 대안을 선택하면 THROUGHPUT_APPROXIMATED 사유로 conditional 상태다', () => {
+  it('업무 길이와 측정 길이가 다른 곡선의 하드웨어 대안을 선택하면, THROUGHPUT_APPROXIMATED 사유로 conditional 상태다', () => {
     // Act
     const gate = evaluateDecisionGate(
       gateInput({ approximatedThroughputOptions: ['neocloud-b200'] }),
@@ -210,7 +210,7 @@ describe('evaluateDecisionGate', () => {
     ])
   })
 
-  it('가격을 검증하지 않은 기준정보를 사용하면 결론 상태를 conditional로 바꾸고 PRICE_UNVERIFIED 사유를 반환한다', () => {
+  it('가격을 검증하지 않은 기준정보를 사용하면, 결론 상태를 conditional로 바꾸고, PRICE_UNVERIFIED 사유를 반환한다', () => {
     // Act
     const gate = evaluateDecisionGate(gateInput({ unverifiedPriceReleases: ['2026-06-workbook'] }))
 
@@ -237,7 +237,7 @@ describe('evaluateDecisionGate', () => {
     ])
   })
 
-  it('결론 표시 조건을 충족하지 못하면 가격 검증 사유보다 comparison_only를 우선한다', () => {
+  it('결론 표시 조건을 충족하지 못하면, 가격 검증 사유보다 comparison_only를 우선한다', () => {
     // Act
     const gate = evaluateDecisionGate(
       gateInput({

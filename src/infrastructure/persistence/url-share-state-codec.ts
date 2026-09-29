@@ -32,7 +32,7 @@ const shareStateSchema = z.strictObject({
 export class UrlShareStateCodec implements ShareStateCodec {
   /**
    * 다시 해석할 수 없는 상태는 공유 문자열로 만들지 않고 SHARE_STATE_INVALID 오류로 거부한다. 또한 공유 문자열이
-   * 길이 한도를 넘으면 해석할 수 없는 주소를 만들지 않도록 SHARE_STATE_TOO_LONG 오류로 거부한다.
+   * 길이 한도를 넘으면, 해석할 수 없는 주소를 만들지 않도록 SHARE_STATE_TOO_LONG 오류로 거부한다.
    */
   encode(state: ShareState): string {
     const parsed = shareStateSchema.safeParse(state)

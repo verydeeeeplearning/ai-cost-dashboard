@@ -290,7 +290,7 @@ describe('UrlShareStateCodec 형식 4', () => {
     expect(decoded).toEqual(original)
   })
 
-  it('공유 문자열이 길이 한도를 넘으면 해석할 수 없는 주소를 만들지 않고 SHARE_STATE_TOO_LONG으로 거부한다', () => {
+  it('공유 문자열이 길이 한도를 넘으면, 해석할 수 없는 주소를 만들지 않고 SHARE_STATE_TOO_LONG으로 거부한다', () => {
     // Arrange: 곡선 ID가 긴 하드웨어 대안 20개는 공유 문자열 한도 20,000자를 넘는다.
     const curve = { curveId: 'c'.repeat(200), operatingPoint: '30' }
     const options = Array.from({ length: 20 }, (_, index) =>

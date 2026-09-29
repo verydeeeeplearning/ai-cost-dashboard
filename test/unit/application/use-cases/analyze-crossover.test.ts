@@ -471,7 +471,7 @@ describe('AnalyzeCrossover 하드웨어 대안', () => {
     expect(view).not.toHaveProperty('measured')
   })
 
-  it('하드웨어 대안을 선택하면 업무별 측정 곡선으로 GPU 수를 산정하고 측정 처리량을 반환한다', async () => {
+  it('하드웨어 대안을 선택하면, 업무별 측정 곡선으로 GPU 수를 산정하고, 측정 처리량을 반환한다', async () => {
     // Act: 운영점 30의 처리량은 1,360토큰/초 × 3,600초 × 730시간 × 가동률 0.75 = GPU당 월 2,680,560,000토큰이다.
     const view = await hardwareCrossoverOf({ selfHostOptionId: 'hw-b200' })
 
@@ -520,7 +520,7 @@ describe('AnalyzeCrossover 하드웨어 대안', () => {
     expect(adjusted.measured).toEqual(plain.measured)
   })
 
-  it('시나리오에 없는 대안을 지정하면 INVALID_SCENARIO로 반환한다', async () => {
+  it('시나리오에 없는 대안을 지정하면, INVALID_SCENARIO로 반환한다', async () => {
     // Act
     const result = await hardwareUseCase().execute(hardwareScenario(), {
       selfHostOptionId: 'hw-h100',

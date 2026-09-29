@@ -57,7 +57,7 @@ describe('hardwareChartSpec 지표와 축', () => {
     ])
   })
 
-  it('1M 토큰당 비용은 로그 축이고, 가격이 없는 하드웨어는 계열에서 빼고 가격 입력 필요 목록에 둔다', () => {
+  it('1M 토큰당 비용은 로그 축이고, 가격이 없는 하드웨어는 계열에서 빼고, 가격 입력 필요 목록에 둔다', () => {
     // Act
     const spec = hardwareChartSpec(hardwareView(), {
       metric: 'costPerMillion',
@@ -139,7 +139,7 @@ describe('hardwareChartSpec 운영점, 구간, 정보 상자', () => {
       precision: 'FP8',
       interactivity: '25토큰/초',
       value: 'GPU당 1,500토큰/초',
-      concurrency: '동시 사용자 64',
+      concurrency: '동시 사용자 64명',
       measuredAt: '측정일 2026-09-18',
       runUrl: 'https://github.com/SemiAnalysisAI/InferenceX/actions/runs/7',
       price: '가격 출처: 공개 임대 가격 · Lambda · 2026-09-29 조회',

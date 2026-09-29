@@ -681,7 +681,7 @@ describe('buildScenarioModel 하드웨어 대안', () => {
     expect(model.hardware).toEqual(references())
   })
 
-  it('기존 A100 대안은 기존 공통 처리량을 사용하고 업무별 곡선이 없다', () => {
+  it('기존 A100 대안은 기존 공통 처리량을 사용하고, 업무별 곡선이 없다', () => {
     // Act
     const model = buildScenarioModel(hardwareScenario(), syntheticRelease(), {}, references())
 
@@ -727,7 +727,7 @@ describe('buildScenarioModel 하드웨어 대안', () => {
     )
   })
 
-  it('처리량을 직접 지정해도 하드웨어 대안의 곡선은 바꾸지 않는다', () => {
+  it('처리량을 직접 지정해도, 하드웨어 대안의 곡선은 바꾸지 않는다', () => {
     // Act
     const model = buildScenarioModel(
       hardwareScenario(),
@@ -743,7 +743,7 @@ describe('buildScenarioModel 하드웨어 대안', () => {
     )
   })
 
-  it('호스팅과 하드웨어가 같은 대안이 여러 개이면 이름에 순번을 붙이고, 호스팅별 임대 대안의 비용 범위를 사용한다', () => {
+  it('호스팅과 하드웨어가 같은 대안이 여러 개이면, 이름에 순번을 붙이고, 호스팅별 임대 대안의 비용 범위를 사용한다', () => {
     // Arrange
     const quote = hardwareOptionInput({
       optionId: 'hw-b200-quote',
@@ -781,7 +781,7 @@ describe('buildScenarioModel 하드웨어 대안', () => {
     expect(gpuOf(model, 'hw-b200-cloud').bundledComponents).toEqual(['maintenance'])
   })
 
-  it('같은 호스팅의 임대 대안이 없으면 반복 비용 없이 시설비와 유지보수비를 임대 가격에 포함한다', () => {
+  it('같은 호스팅의 임대 대안이 없으면, 반복 비용 없이 시설비와 유지보수비를 임대 가격에 포함한다', () => {
     // Arrange
     const release = syntheticRelease({
       options: syntheticRelease().options.filter(({ id }) => id !== 'gpu-instance'),
@@ -801,7 +801,7 @@ describe('buildScenarioModel 하드웨어 대안', () => {
     expect(option.bundledComponents).toEqual(['facility', 'maintenance'])
   })
 
-  it('하드웨어 대안의 벤치마크 자료 없이 계산 모델을 만들면 결함으로 거부한다', () => {
+  it('하드웨어 대안의 벤치마크 자료 없이 계산 모델을 만들면, 결함으로 거부한다', () => {
     expect(() => buildScenarioModel(hardwareScenario(), syntheticRelease())).toThrow(
       '검사를 통과한 입력에 없는 값이다',
     )

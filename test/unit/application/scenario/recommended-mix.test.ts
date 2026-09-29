@@ -28,7 +28,7 @@ async function modelOf(
   return model
 }
 
-/** API basic·balanced 단가를 입력 1.5, 출력 3으로 바꾼 릴리스다. GPU 1개를 두 업무가 함께 쓰면 API보다 저렴하다. */
+/** API basic·balanced 단가를 입력 1.5, 출력 3으로 바꾼 릴리스다. GPU 1개를 두 업무가 함께 쓰면, API보다 저렴하다. */
 function sharedGpuRelease(): ScopedRelease {
   const base = syntheticRelease()
   return syntheticRelease({
@@ -103,8 +103,8 @@ describe('searchRecommendedMix', () => {
     )
   })
 
-  it('공유 GPU를 두 업무가 함께 쓰는 조합은 업무별로 한 대안씩 바꿔서는 찾을 수 없어도 조합 평가로 찾는다', async () => {
-    // Arrange: 선택 조합 26,640에서 한 업무만 GPU로 바꾸면 27,960과 40,920으로 늘지만, 두 업무를 함께 바꾸면 24,720이다.
+  it('공유 GPU를 두 업무가 함께 쓰는 조합은 업무별로 한 대안씩 바꿔서는 찾을 수 없어도, 조합 평가로 찾는다', async () => {
+    // Arrange: 선택 조합 26,640에서 한 업무만 GPU로 바꾸면, 27,960과 40,920으로 늘지만, 두 업무를 함께 바꾸면, 24,720이다.
     const model = await modelOf(
       syntheticScenario({
         selection: { chat: 'api-basic', analysis: 'api-balanced', agent: 'api-flagship' },
@@ -147,7 +147,7 @@ describe('searchRecommendedMix', () => {
     })
   })
 
-  it('합계가 같은 조합이 여러 개이면 선택 조합과 다른 업무가 적은 조합을 선택한다', async () => {
+  it('합계가 같은 조합이 여러 개이면, 선택 조합과 다른 업무가 적은 조합을 선택한다', async () => {
     // Arrange: chat 업무는 api-basic과 api-balanced의 금액이 같고, GPU는 단가가 높아 후보 중 가장 비싸다.
     const release = expensiveGpuRelease()
     const [keepBasic, keepBalanced] = await Promise.all([
@@ -178,8 +178,8 @@ describe('searchRecommendedMix', () => {
     expect(basic?.total.toString()).toBe(balanced?.total.toString())
   })
 
-  it('조합 수가 한도를 넘으면 업무 순서의 좌표 탐색을 개선이 없을 때까지 반복한다', async () => {
-    // Arrange: 전수 탐색의 최저 조합은 13,680이지만, 선택 조합(35,520)에서 한 업무씩 바꾸면 24,720에서 멈춘다.
+  it('조합 수가 한도를 넘으면, 업무 순서의 좌표 탐색을 개선이 없을 때까지 반복한다', async () => {
+    // Arrange: 전수 탐색의 최저 조합은 13,680이지만, 선택 조합(35,520)에서 한 업무씩 바꾸면, 24,720에서 멈춘다.
     const model = await modelOf()
 
     // Act

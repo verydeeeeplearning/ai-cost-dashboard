@@ -37,7 +37,7 @@ export interface AppliedHardware {
 
 /**
  * 비교 결과의 하드웨어 행으로 적용할 조건을 만든다. 곡선과 운영점은 비교 화면의 대상 업무에만 적용한다. 추정 처리량
- * 하드웨어(A100)는 기준정보 대안이 이미 있고, 가격이 없거나 운영점이 측정 범위 밖이면 비용을 산정할 수 없으므로
+ * 하드웨어(A100)는 기준정보 대안이 이미 있고, 가격이 없거나 운영점이 측정 범위 밖이면, 비용을 산정할 수 없으므로,
  * 거부한다.
  */
 export function appliedHardwareOf(
@@ -82,8 +82,8 @@ export function appliedHardwareOf(
 
 /**
  * 시나리오에 하드웨어 대안을 적용한다. 곡선을 제외한 조건(하드웨어, 호스팅, 모델, 정밀도, 스냅숏, 임대 단위, 가격)이
- * 같은 대안이 있으면 그 대안에 업무 곡선을 추가하거나 바꾸고, 없으면 새 대안을 끝에 추가한다. 새 대안의 ID는
- * 'hw-<하드웨어 ID>'이고, 기준정보 대안이나 다른 하드웨어 대안이 같은 ID를 쓰면 순번을 붙인다. 업무의 선택은 적용한
+ * 같은 대안이 있으면, 그 대안에 업무 곡선을 추가하거나 바꾸고, 없으면, 새 대안을 끝에 추가한다. 새 대안의 ID는
+ * 'hw-<하드웨어 ID>'이고, 기준정보 대안이나 다른 하드웨어 대안이 같은 ID를 쓰면, 순번을 붙인다. 업무의 선택은 적용한
  * 대안으로 바꾸고, 기준안은 바꾸지 않는다.
  */
 export function withHardwareOption(
@@ -115,7 +115,7 @@ export function withHardwareOption(
   }
 }
 
-/** 가격 항목의 공급업체로 호스팅을 정한다. 조직 견적은 공급업체가 없으므로 NeoCloud다. */
+/** 가격 항목의 공급업체로 호스팅을 정한다. 조직 견적은 공급업체가 없으므로, NeoCloud다. */
 function hostingOf(price: AppliedGpuPriceDto): HardwareOptionHosting {
   const provider = price.entry?.provider
   return provider !== undefined && HYPERSCALER_PROVIDERS.includes(provider)

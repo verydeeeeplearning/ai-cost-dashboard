@@ -25,7 +25,7 @@ export const MARKS_SERIES_ID = '__marks'
 
 /**
  * 그래프 위쪽의 배치(픽셀)다. 위에서부터 구간별 최저 비용 띠, 세로축 이름, 운영점 표시를 각각 다른 줄에 둔다. 따라서
- * 운영점이 그림 영역의 왼쪽 끝에 있어도 세로축 이름과 운영점 표시가 겹치지 않는다. 범례는 그래프 밖의 HTML 단추다.
+ * 운영점이 그림 영역의 왼쪽 끝에 있어도, 세로축 이름과 운영점 표시가 겹치지 않는다. 범례는 그래프 밖의 HTML 단추다.
  * 그림 영역은 GRID_TOP에서 시작한다.
  */
 const BAND_TOP = 8
@@ -59,7 +59,7 @@ export function envelopeTooltipHtml(description: string): string {
   return `<strong>${escapeHtml(description)}</strong><br><small>${escapeHtml(COPY.hardwarePage.envelopeBasis)}</small>`
 }
 
-/** 투명도를 적용한 색이다. 색 값이 #rrggbb가 아니면 그대로 사용한다. */
+/** 투명도를 적용한 색이다. 색 값이 #rrggbb가 아니면, 그대로 사용한다. */
 function withAlpha(color: string, alpha: number): string {
   const match = /^#([0-9a-f]{6})$/i.exec(color)
   if (match === null) {
@@ -115,7 +115,7 @@ export function echartsOptionOf(spec: HardwareChartSpec, colors: ThemeColors): E
         })),
       ],
     },
-    // 색 띠에 마우스를 올리면 설명을 표시하도록 silent를 끈다. 이름표는 첫 구간의 왼쪽에만 표시한다.
+    // 색 띠에 마우스를 올리면, 설명을 표시하도록 silent를 끈다. 이름표는 첫 구간의 왼쪽에만 표시한다.
     markArea: {
       silent: false,
       label: { show: false },

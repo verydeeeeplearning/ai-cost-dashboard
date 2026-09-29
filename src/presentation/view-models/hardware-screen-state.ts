@@ -14,7 +14,7 @@ export interface HardwareScreenState {
   readonly settings: HardwareComparisonSettings
 }
 
-/** 주소 값의 최대 길이다. 넘으면 무시한다. */
+/** 주소 값의 최대 길이다. 넘으면, 무시한다. */
 const MAX_LENGTH = 4000
 const MAX_TEXT = 200
 const MAX_HARDWARE = 20
@@ -38,7 +38,7 @@ const HARDWARE_TEXT_KEYS = [
   'gpusPerUnit',
 ] as const satisfies readonly (keyof HardwareSettings)[]
 
-/** 기본 상태이면 빈 문자열이다. */
+/** 기본 상태이면, 빈 문자열이다. */
 export function encodeHardwareState(state: HardwareScreenState): string {
   const body = {
     ...(state.metric === 'throughput' ? {} : { metric: state.metric }),

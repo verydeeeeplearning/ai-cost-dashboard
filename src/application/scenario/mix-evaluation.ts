@@ -22,7 +22,7 @@ export function evaluateMix(model: ScenarioModel, selection: Selection): MixEval
 }
 
 /**
- * 선택 조합에서 한 업무의 대안만 바꾼 조합을 평가한다. 바꾸려는 대안이 현재 선택과 같으면 이미 평가한 선택 조합을
+ * 선택 조합에서 한 업무의 대안만 바꾼 조합을 평가한다. 바꾸려는 대안이 현재 선택과 같으면, 이미 평가한 선택 조합을
  * 재사용한다. 조합 화면의 선택 시 합계와 요약의 절감 기회가 같은 값을 사용한다.
  */
 export function evaluateSingleChange(

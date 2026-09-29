@@ -85,7 +85,7 @@ export function createContainer(options: ContainerOptions = {}): Container {
   })
   const benchmarks = createBundledBenchmarkRepository()
   const candidates = createBundledCandidateRepository()
-  // 하드웨어 대안이 있는 시나리오만 벤치마크 스냅숏을 불러온다. 하드웨어 대안이 없으면 스냅숏을 조회하지 않는다.
+  // 하드웨어 대안이 있는 시나리오만 벤치마크 스냅숏을 불러온다. 하드웨어 대안이 없으면, 스냅숏을 조회하지 않는다.
   const dependencies = { referenceData, hasher: new Sha256Hasher(), benchmarks, candidates }
   const prices = createBundledGpuPriceRepository()
   const scenarios = new LocalStorageScenarioRepository(

@@ -56,7 +56,7 @@ interface DecisionSummaryScreenProps {
   readonly initialViewMode?: ViewMode
   /** 보기를 바꿀 때마다 호출한다. 공유 저장소와 주소를 갱신하는 데 사용한다. */
   readonly onStateChange?: (state: SummaryViewState) => void
-  /** 예산이나 선택 조합을 바꾸면 호출한다. 지정하지 않으면 예산 입력과 추천 조합 적용을 할 수 없다. */
+  /** 예산이나 선택 조합을 바꾸면, 호출한다. 지정하지 않으면, 예산 입력과 추천 조합 적용을 할 수 없다. */
   readonly onScenarioChange?: (scenario: ScenarioInput) => void
   /** 가정을 바꾸는 화면(업무별 조합)의 주소다. */
   readonly editHref?: string

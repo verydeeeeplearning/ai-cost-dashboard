@@ -47,7 +47,7 @@ const ENTRIES: readonly GpuPriceEntry[] = [
 ]
 
 describe('selectHardwarePrice', () => {
-  it('조직 견적이 있으면 공개 가격보다 먼저 사용한다', () => {
+  it('조직 견적이 있으면, 공개 가격보다 먼저 사용한다', () => {
     // Act
     const selection = selectHardwarePrice(ENTRIES, {
       hardwareId: 'b200',
@@ -62,8 +62,8 @@ describe('selectHardwarePrice', () => {
     })
   })
 
-  it('조직 견적이 없으면 공개 온디맨드 가격의 중앙값 항목을 사용하고, 항목 수가 짝수이면 낮은 쪽 항목을 사용한다', () => {
-    // Arrange: 온디맨드 가격은 6.69, 7.15, 8.60, 14이므로 중앙의 두 항목 중 낮은 7.15를 사용한다.
+  it('조직 견적이 없으면, 공개 온디맨드 가격의 중앙값 항목을 사용하고, 항목 수가 짝수이면, 낮은 쪽 항목을 사용한다', () => {
+    // Arrange: 온디맨드 가격은 6.69, 7.15, 8.60, 14이므로, 중앙의 두 항목 중 낮은 7.15를 사용한다.
 
     // Act
     const selection = selectHardwarePrice(ENTRIES, { hardwareId: 'b200', allowReference: true })
@@ -80,7 +80,7 @@ describe('selectHardwarePrice', () => {
     })
   })
 
-  it('사용자가 고른 공개 가격 항목이 있으면 그 항목을 사용한다', () => {
+  it('사용자가 고른 공개 가격 항목이 있으면, 그 항목을 사용한다', () => {
     // Act
     const selection = selectHardwarePrice(ENTRIES, {
       hardwareId: 'b200',
@@ -93,7 +93,7 @@ describe('selectHardwarePrice', () => {
     expect(selection?.price.hourlyPerGpu.toString()).toBe('5')
   })
 
-  it('공개 가격이 없으면 참고 추정가 선택을 허용한 경우에만 참고 추정가를 사용한다', () => {
+  it('공개 가격이 없으면, 참고 추정가 선택을 허용한 경우에만 참고 추정가를 사용한다', () => {
     // Act
     const allowed = selectHardwarePrice(ENTRIES, { hardwareId: 'mi355x', allowReference: true })
     const denied = selectHardwarePrice(ENTRIES, { hardwareId: 'mi355x', allowReference: false })
@@ -111,7 +111,7 @@ describe('selectHardwarePrice', () => {
     expect(denied).toBeUndefined()
   })
 
-  it('참고 추정가를 허용해도 공개 가격이 있으면 공개 가격을 사용한다', () => {
+  it('참고 추정가를 허용해도, 공개 가격이 있으면, 공개 가격을 사용한다', () => {
     // Act
     const selection = selectHardwarePrice(ENTRIES, { hardwareId: 'h100', allowReference: true })
 
@@ -123,7 +123,7 @@ describe('selectHardwarePrice', () => {
   it.each([
     ['다른 하드웨어의 항목', 'h100'],
     ['없는 항목', 'missing'],
-  ])('%s을 고르면 입력 오류로 거부한다', (_, entryId) => {
+  ])('%s을 고르면, 입력 오류로 거부한다', (_, entryId) => {
     // Act
     const error = captureError(() =>
       selectHardwarePrice(ENTRIES, { hardwareId: 'b200', entryId, allowReference: false }),
@@ -163,7 +163,7 @@ describe('defaultRentalUnit', () => {
     expect(tray.toString()).toBe('4')
   })
 
-  it('가격 항목이 없으면 가장 작은 임대 단위를, 항목의 GPU 수보다 큰 임대 단위가 없으면 항목의 GPU 수를 사용한다', () => {
+  it('가격 항목이 없으면, 가장 작은 임대 단위를, 항목의 GPU 수보다 큰 임대 단위가 없으면, 항목의 GPU 수를 사용한다', () => {
     // Act
     const quote = defaultRentalUnit(units)
     const larger = defaultRentalUnit(units, d('16'))
@@ -175,7 +175,7 @@ describe('defaultRentalUnit', () => {
 })
 
 describe('referenceFallbackAvailable', () => {
-  it('공개 온디맨드 가격이 없고 참고 추정가가 있을 때만 참고 추정가 적용이 가격을 바꾼다', () => {
+  it('공개 온디맨드 가격이 없고, 참고 추정가가 있을 때만 참고 추정가 적용이 가격을 바꾼다', () => {
     // Act
     const withPublic = referenceFallbackAvailable(ENTRIES, 'b200')
     const referenceOnly = referenceFallbackAvailable(ENTRIES, 'mi355x')
@@ -186,7 +186,7 @@ describe('referenceFallbackAvailable', () => {
     expect([withPublic, referenceOnly, publicOnly, none]).toEqual([false, true, false, false])
   })
 
-  it('예약 가격만 있으면 중앙값 후보가 없으므로 참고 추정가를 적용할 수 있다', () => {
+  it('예약 가격만 있으면, 중앙값 후보가 없으므로, 참고 추정가를 적용할 수 있다', () => {
     // Arrange
     const entries = ENTRIES.filter(({ id }) => id === 'reserved' || id === 'reference-b200')
 

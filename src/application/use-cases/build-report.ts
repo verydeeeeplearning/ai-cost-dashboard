@@ -27,7 +27,7 @@ export class BuildReport {
 }
 
 /**
- * 준비한 시나리오로 보고서 읽기 모델을 만든다. JSON 내보내기도 같은 읽기 모델을 사용한다. 하드웨어 대안이 있으면
+ * 준비한 시나리오로 보고서 읽기 모델을 만든다. JSON 내보내기도 같은 읽기 모델을 사용한다. 하드웨어 대안이 있으면,
  * 하드웨어 대안의 측정 자료와 출처를 결과 문서 형식으로 함께 반환한다.
  */
 export function reportOf(prepared: PreparedScenario): ReportDto {

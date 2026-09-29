@@ -393,7 +393,7 @@ describe('MixMatrix 좌석형 대안', () => {
  * 균등 배분 규칙을 적용하고, 셀의 기간마다 규칙이 다를 수 있기 때문이다.
  */
 describe('MixMatrix 하드웨어 대안', () => {
-  /** analysis 업무에만 B200 측정 곡선을 적용하고 선택한 조합이다. */
+  /** analysis 업무에만 B200 측정 곡선을 적용하고, 선택한 조합이다. */
   const hardwareFixture = () =>
     mixFixture(
       hardwareScenario(
@@ -429,7 +429,7 @@ describe('MixMatrix 하드웨어 대안', () => {
     // Assert
     const blocked = cellButton('업무 chat · NeoCloud GPU · B200')
     expect(blocked).toBeDisabled()
-    expect(blocked).toHaveTextContent('이 업무에 적용하지 않은 하드웨어')
+    expect(blocked).toHaveTextContent('해당 업무에 적용하지 않은 하드웨어')
     expect(cellButton('업무 analysis · NeoCloud GPU · B200')).toHaveAttribute(
       'aria-pressed',
       'true',

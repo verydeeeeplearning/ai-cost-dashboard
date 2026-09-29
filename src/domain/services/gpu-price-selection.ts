@@ -26,11 +26,11 @@ export interface GpuPriceEntry {
 
 export interface HardwarePriceQuery {
   readonly hardwareId: string
-  /** 조직 견적(GPU 1개 시간당 가격)이다. 있으면 다른 가격보다 먼저 사용한다. */
+  /** 조직 견적(GPU 1개 시간당 가격)이다. 있으면, 다른 가격보다 먼저 사용한다. */
   readonly orgQuote?: { readonly hourlyPerGpu: Decimal }
   /** 사용자가 고른 공개 가격 항목이다. */
   readonly entryId?: string
-  /** 사용자가 참고 추정가 적용을 선택했으면 true다(H4). */
+  /** 사용자가 참고 추정가 적용을 선택했으면, true다(H4). */
   readonly allowReference: boolean
 }
 
@@ -38,15 +38,15 @@ export type PriceRule = 'org_quote' | 'chosen_entry' | 'public_median' | 'refere
 
 export interface HardwarePriceSelection {
   readonly rule: PriceRule
-  /** 가격 목록의 항목에서 가져온 가격이면 항목 ID다. */
+  /** 가격 목록의 항목에서 가져온 가격이면, 항목 ID다. */
   readonly entryId?: string
   readonly price: HardwarePrice
 }
 
 /**
  * 하드웨어의 GPU 가격을 고른다. 순서는 조직 견적, 사용자가 고른 공개 가격 항목, 공개 온디맨드 가격의 중앙값 항목,
- * 참고 추정가(사용자가 허용한 경우만)다(D4, H4). 중앙값은 실제 공개 항목 1개를 가리키도록, 항목 수가 짝수이면 중앙의
- * 두 항목 중 낮은 쪽을 사용한다. 고를 가격이 없으면 결과가 없고, 화면은 '가격 입력 필요'로 표시한다.
+ * 참고 추정가(사용자가 허용한 경우만)다(D4, H4). 중앙값은 실제 공개 항목 1개를 가리키도록, 항목 수가 짝수이면, 중앙의
+ * 두 항목 중 낮은 쪽을 사용한다. 고를 가격이 없으면, 결과가 없고, 화면은 '가격 입력 필요'로 표시한다.
  */
 export function selectHardwarePrice(
   entries: readonly GpuPriceEntry[],
@@ -83,7 +83,7 @@ export function selectHardwarePrice(
 }
 
 /**
- * 참고 추정가 허용(allowReference)이 가격을 바꿀 수 있으면 true다. 공개 온디맨드 가격이 있으면 중앙값을 먼저 사용하므로
+ * 참고 추정가 허용(allowReference)이 가격을 바꿀 수 있으면, true다. 공개 온디맨드 가격이 있으면, 중앙값을 먼저 사용하므로,
  * 참고 추정가 허용은 가격을 바꾸지 않는다. 이 경우 참고 추정가는 가격 항목으로 직접 고른다.
  */
 export function referenceFallbackAvailable(
@@ -127,8 +127,8 @@ function selectionOf(rule: PriceRule, entry: GpuPriceEntry): HardwarePriceSelect
 }
 
 /**
- * 가격에 맞는 기본 임대 단위다. 가격 목록 항목의 가격이면 항목의 GPU 수 이상인 가장 작은 임대 단위이고(예를 들어 8개
- * 단위 인스턴스 가격은 8개), 그런 단위가 없으면 항목의 GPU 수다. 조직 견적처럼 항목이 없으면 가장 작은 임대 단위다.
+ * 가격에 맞는 기본 임대 단위다. 가격 목록 항목의 가격이면, 항목의 GPU 수 이상인 가장 작은 임대 단위이고(예를 들어 8개
+ * 단위 인스턴스 가격은 8개), 그런 단위가 없으면, 항목의 GPU 수다. 조직 견적처럼 항목이 없으면, 가장 작은 임대 단위다.
  */
 export function defaultRentalUnit(rentalUnits: readonly Decimal[], priceUnit?: Decimal): Decimal {
   const units = rentalUnits.toSorted((left, right) => left.compare(right))

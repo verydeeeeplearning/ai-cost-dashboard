@@ -77,7 +77,7 @@ export function hardwareTippingText(
   }
 }
 
-/** 사용량 지점에서 측정 곡선 기준 월 비용과 API 월 비용을 비교한 문장이다. 산정하지 못한 비용이 있으면 사유를 알린다. */
+/** 사용량 지점에서 측정 곡선 기준 월 비용과 API 월 비용을 비교한 문장이다. 산정하지 못한 비용이 있으면, 사유를 알린다. */
 function comparisonText(
   item: HardwareTippingPointDto,
   optionName: (optionId: string) => string,

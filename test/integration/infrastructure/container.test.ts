@@ -441,7 +441,7 @@ describe('createContainer 모델 목록', () => {
     expect(view.envelope.length).toBeGreaterThan(0)
   })
 
-  it('비교 화면의 B200을 리서치 업무에 적용하면 공개 온디맨드 중앙값 가격과 운영점의 MTP 곡선을 저장하고, 요약을 다시 계산한다', async () => {
+  it('비교 화면의 B200을 리서치 업무에 적용하면, 공개 온디맨드 중앙값 가격과 운영점의 MTP 곡선을 저장하고, 요약을 다시 계산한다', async () => {
     // Arrange
     const container = createContainer()
 

@@ -81,7 +81,7 @@ describe('echartsOptionOf 구간별 최저 비용 띠', () => {
     }
   })
 
-  it('색 띠, 세로축 이름, 운영점 표시를 서로 다른 줄에 두어, 운영점이 왼쪽 끝에 있어도 문구가 겹치지 않는다', () => {
+  it('색 띠, 세로축 이름, 운영점 표시를 서로 다른 줄에 두어, 운영점이 왼쪽 끝에 있어도, 문구가 겹치지 않는다', () => {
     // Arrange: 문구 한 줄의 높이는 약 14픽셀이고, 운영점 표시는 그림 영역 위쪽 끝에서 5픽셀 위에 붙는다.
     const textHeight = 14
     const operatingLabelTop = (top: number) => top - 5 - textHeight
@@ -111,7 +111,7 @@ describe('echartsOptionOf 구간별 최저 비용 띠', () => {
     expect(area.data[1]?.[0]?.label?.show).not.toBe(true)
   })
 
-  it('색 띠에 마우스를 올리면 구간과 최저 비용 하드웨어, 월 총비용 기준을 설명한다', () => {
+  it('색 띠에 마우스를 올리면, 구간과 최저 비용 하드웨어, 월 총비용 기준을 설명한다', () => {
     // Arrange
     const option = optionWithBands()
     const { series, area } = marksOf(option)
@@ -122,7 +122,7 @@ describe('echartsOptionOf 구간별 최저 비용 띠', () => {
       name: area.data[1]?.[0]?.name,
     })
 
-    // Assert: 마우스 설명을 받으려면 보조 계열과 색 띠가 마우스 동작을 무시하지 않아야 한다.
+    // Assert: 마우스 설명을 받으려면, 보조 계열과 색 띠가 마우스 동작을 무시하지 않아야 한다.
     expect(series.silent).not.toBe(true)
     expect(area.silent).toBe(false)
     expect(area.data[1]?.[0]?.name).toBe('47.3~90토큰/초 최저 비용: MI355X')
@@ -133,7 +133,7 @@ describe('echartsOptionOf 구간별 최저 비용 띠', () => {
 })
 
 describe('echartsOptionOf 계열', () => {
-  it('숨긴 하드웨어는 계열에서 빼고, 범례와 접근성 설명은 그래프 밖의 HTML로 제공하므로 그래프 안에 두지 않는다', () => {
+  it('숨긴 하드웨어는 계열에서 빼고, 범례와 접근성 설명은 그래프 밖의 HTML로 제공하므로, 그래프 안에 두지 않는다', () => {
     // Arrange
     const spec = hardwareChartSpec(hardwareView(), {
       metric: 'throughput',

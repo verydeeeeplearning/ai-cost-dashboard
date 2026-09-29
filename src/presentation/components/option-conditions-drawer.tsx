@@ -24,7 +24,7 @@ import { SideDrawer } from './side-drawer'
 interface OptionConditionsDrawerProps {
   readonly option: OptionOverviewDto
   readonly onClose: () => void
-  /** 하드웨어 대안의 업무별 곡선에 표시할 업무 이름이다. 없으면 업무 ID를 표시한다. */
+  /** 하드웨어 대안의 업무별 곡선에 표시할 업무 이름이다. 없으면, 업무 ID를 표시한다. */
   readonly workloadName?: (workloadId: string) => string
 }
 
@@ -185,7 +185,7 @@ function commitmentNote(option: OptionOverviewDto): string[] {
     : [COPY.readiness.byPricing(PRICING_CONDITION_LABELS[condition] ?? condition)]
 }
 
-/** https 주소이면 링크로 표시할 주소다. 다른 형식은 문구로만 표시한다. */
+/** https 주소이면, 링크로 표시할 주소다. 다른 형식은 문구로만 표시한다. */
 function httpsUrl(url: string | undefined): string | undefined {
   return url !== undefined && /^https:\/\/\S+$/.test(url) ? url : undefined
 }
@@ -195,8 +195,8 @@ function httpsUrl(url: string | undefined): string | undefined {
  * 화면의 운영점 또는 업무의 응답 속도 목표), 곡선의 측정 범위, 근사 여부, 곡선 출처와 측정 실행 기록을 표시한다.
  */
 /**
- * 값 여러 개를 줄마다 표시한다. 하드웨어 대안의 값은 길어서 한 줄로 표시하면 값 열이 넓어지고 원본 위치와 설명 열이
- * 좁아지므로, 값마다 줄을 나누고 좁은 창에서는 값 안에서도 줄을 바꾼다. 빈 값은 표시하지 않는다.
+ * 값 여러 개를 줄마다 표시한다. 하드웨어 대안의 값은 길어서, 한 줄로 표시하면, 값 열이 넓어지고, 원본 위치와 설명 열이
+ * 좁아지므로, 값마다 줄을 나누고, 좁은 창에서는 값 안에서도 줄을 바꾼다. 빈 값은 표시하지 않는다.
  */
 function ValueLines({ lines }: { readonly lines: readonly string[] }) {
   return (

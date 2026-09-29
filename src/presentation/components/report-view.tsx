@@ -193,14 +193,14 @@ export function ReportView({ report, onShowEvidence }: ReportViewProps) {
   )
 }
 
-/** 하드웨어 대안 중 전환 조건을 계산한 대안이 있으면 true다. */
+/** 하드웨어 대안 중 전환 조건을 계산한 대안이 있으면, true다. */
 export function hasHardwareTipping(entries: readonly HardwareReportEntry[]): boolean {
   return entries.some(({ tipping }) => tipping !== undefined)
 }
 
 /**
  * 하드웨어 대안의 측정 자료와 출처다. 인쇄용 보고서, 저장 보고서, 공개 링크가 같은 항목으로 표시한다. 하드웨어 대안이
- * 없으면 표시하지 않는다.
+ * 없으면, 표시하지 않는다.
  */
 export function HardwareSources({ entries }: { readonly entries: readonly HardwareReportEntry[] }) {
   return entries.map((entry) => <HardwareSource key={entry.optionId} entry={entry} />)
@@ -218,7 +218,7 @@ function HardwareSource({ entry }: { readonly entry: HardwareReportEntry }) {
   )
 }
 
-/** 하드웨어 대안별 전환 조건이다. 요약 화면의 카드와 같은 문장을 사용한다. 전환 조건이 없으면 표시하지 않는다. */
+/** 하드웨어 대안별 전환 조건이다. 요약 화면의 카드와 같은 문장을 사용한다. 전환 조건이 없으면, 표시하지 않는다. */
 export function HardwareTippingList({
   entries,
 }: {

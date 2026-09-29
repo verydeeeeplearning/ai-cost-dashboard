@@ -55,7 +55,7 @@ describe('crossoverStatement', () => {
 
     // Assert
     expect(statement.threshold).toBe(
-      '이 사용량에서 GPU 임대의 월 비용이 API api-balanced 이하가 되려면 GPU당 월 처리량이 1.3B 토큰 이상이어야 한다. 현재 가정은 GPU당 월 1B 토큰(추정값)이다.',
+      '선택한 월 사용량에서 GPU 임대의 월 비용이 API api-balanced 이하가 되려면, GPU당 월 처리량이 1.3B 토큰 이상이어야 한다. 현재 가정은 GPU당 월 1B 토큰(추정값)이다.',
     )
   })
 
@@ -73,7 +73,7 @@ describe('crossoverStatement', () => {
 
     // Assert
     expect(statement.threshold).toBe(
-      '이 사용량에서 GPU 임대의 월 비용이 API api-balanced 이하가 되려면 GPU당 월 처리량이 1.3B 토큰 이상이어야 한다. 현재 가정은 GPU당 월 1B 토큰(측정값)이다. 처리량 곡선이 있으면 곡선의 모든 측정점이 같은 비율로 달라진다고 가정한다.',
+      '선택한 월 사용량에서 GPU 임대의 월 비용이 API api-balanced 이하가 되려면, GPU당 월 처리량이 1.3B 토큰 이상이어야 한다. 현재 가정은 GPU당 월 1B 토큰(측정값)이다. 처리량 곡선이 있으면 곡선의 모든 측정점이 같은 비율로 달라진다고 가정한다.',
     )
   })
 
@@ -91,11 +91,11 @@ describe('crossoverStatement', () => {
 
     // Assert
     expect(statement.threshold).toBe(
-      '이 사용량에서 NeoCloud GPU · B200의 월 비용이 API api-balanced 이하가 되려면 GPU당 월 처리량이 5B 토큰 이상이어야 한다. 현재 측정 곡선의 처리량은 GPU당 월 2.68B 토큰(측정 곡선, 근사값)이다.',
+      '선택한 월 사용량에서 NeoCloud GPU · B200의 월 비용이 API api-balanced 이하가 되려면, GPU당 월 처리량이 5B 토큰 이상이어야 한다. 현재 측정 곡선의 처리량은 GPU당 월 2.68B 토큰(측정 곡선, 근사값)이다.',
     )
   })
 
-  it('하드웨어 대안의 측정 곡선 처리량을 산정하지 못하면 산정하지 못했다고 알린다', async () => {
+  it('하드웨어 대안의 측정 곡선 처리량을 산정하지 못하면, 산정하지 못했다고 알린다', async () => {
     // Arrange: chat 업무의 운영점 95토큰/초는 측정 범위(25~90토큰/초) 밖이다.
     const scenario = hardwareScenario([
       hardwareOptionInput({
@@ -123,7 +123,7 @@ describe('crossoverStatement', () => {
 
     // Assert
     expect(statement.threshold).toBe(
-      '이 사용량에서 NeoCloud GPU · B200의 월 비용이 API api-balanced 이하가 되려면 GPU당 월 처리량이 5B 토큰 이상이어야 한다. 측정 범위 밖 운영점이 있어 측정 곡선의 처리량을 산정하지 못했다.',
+      '선택한 월 사용량에서 NeoCloud GPU · B200의 월 비용이 API api-balanced 이하가 되려면, GPU당 월 처리량이 5B 토큰 이상이어야 한다. 측정 범위 밖 운영점이 있어 측정 곡선의 처리량을 산정하지 못했다.',
     )
   })
 
@@ -138,7 +138,7 @@ describe('crossoverStatement', () => {
     // Assert
     expect(statement.headline).toMatch(/^월 5B 토큰에서는 GPU 임대의 월 비용이 가장 낮다\./)
     expect(statement.threshold).toBe(
-      '현재 처리량 가정(GPU당 월 10B 토큰, 추정값)에서 GPU 임대의 월 비용이 API api-balanced 이하다. 이 사용량에서 API api-balanced 이하가 되는 최소 처리량은 GPU당 월 1.3B 토큰이다.',
+      '현재 처리량 가정(GPU당 월 10B 토큰, 추정값)에서 GPU 임대의 월 비용이 API api-balanced 이하다. 선택한 월 사용량에서 API api-balanced 이하가 되는 최소 처리량은 GPU당 월 1.3B 토큰이다.',
     )
   })
 
@@ -204,7 +204,7 @@ describe('crossoverStatement', () => {
   it.each([
     [
       'MIN_CAPACITY_COST_EXCEEDS',
-      'GPU 1개로 이 사용량을 처리해도 GPU 임대의 월 비용이 API api-balanced보다 높다.',
+      'GPU 1개로 선택한 월 사용량을 처리해도, GPU 임대의 월 비용이 API api-balanced보다 높다.',
     ],
     [
       'NOT_FOUND_IN_RANGE',

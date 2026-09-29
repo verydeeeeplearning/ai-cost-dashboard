@@ -181,7 +181,7 @@ export function composeSummary({ model, record, display }: PreparedScenario): De
   })
 }
 
-/** 추천 조합과 선택 조합의 차이다. 산정한 후보 조합이 없으면 없다. */
+/** 추천 조합과 선택 조합의 차이다. 산정한 후보 조합이 없으면, 없다. */
 function recommendedMixOf(
   model: ScenarioModel,
   selected: MixEvaluation,
@@ -347,8 +347,8 @@ interface ThroughputSensitivity {
 
 /**
  * 처리량이 추정값일 때 처리량 가정 범위가 결론에 주는 영향을 정리한다. 필요 예산은 누적 금액의 변화 폭이 0이 아니면,
- * 나머지 질문은 선택 조합과 기준안의 우열이 바뀌면 처리량의 영향을 받는다. 대상은 공통 처리량을 사용하는 기준정보
- * GPU 대안이다. 하드웨어 대안은 업무별 측정 곡선을 사용하므로 근사 처리량 사유(approximatedOptionsIn)로 표시한다.
+ * 나머지 질문은 선택 조합과 기준안의 우열이 바뀌면, 처리량의 영향을 받는다. 대상은 공통 처리량을 사용하는 기준정보
+ * GPU 대안이다. 하드웨어 대안은 업무별 측정 곡선을 사용하므로, 근사 처리량 사유(approximatedOptionsIn)로 표시한다.
  */
 function throughputSensitivityOf(
   model: ScenarioModel,
@@ -450,9 +450,9 @@ function isZeroCost(cost: CostValue): boolean {
 }
 
 /**
- * 결론이 달라지는 GPU 처리량이다. 선택 조합의 공통 처리량 GPU 임대 대안(없으면 기준정보의 전환 지점 기본 대안)과
+ * 결론이 달라지는 GPU 처리량이다. 선택 조합의 공통 처리량 GPU 임대 대안(없으면, 기준정보의 전환 지점 기본 대안)과
  * 같은 등급의 API 대안 중 월 비용이 가장 낮은 대안을, 사용량이 있는 마지막 기간의 월 사용량에서 비교한다.
- * 하드웨어 대안은 공통 처리량 가정과 관계없이 측정 곡선을 사용하므로 hardwareTippingPointsOf로 따로 계산한다.
+ * 하드웨어 대안은 공통 처리량 가정과 관계없이 측정 곡선을 사용하므로, hardwareTippingPointsOf로 따로 계산한다.
  */
 function tippingPointOf(model: ScenarioModel, display: MoneyDisplay): TippingPointDto | undefined {
   const defaults = model.release.defaults.crossover
@@ -482,7 +482,7 @@ function tippingPointOf(model: ScenarioModel, display: MoneyDisplay): TippingPoi
 /**
  * 하드웨어 대안별 전환 조건이다. 대안마다 전환 지점 분석의 기준(같은 등급의 API 대안, 측정 곡선을 적용한 업무의
  * 사용량)을 만들고, 사용량이 있는 마지막 기간의 월 사용량에서 입력한 가격의 처리량 임계값과 측정 곡선의 월 비용을
- * 계산한다. 같은 등급의 API 대안이 없거나 사용량이 없는 대안은 제외하고, 하드웨어 대안이 없으면 값이 없다.
+ * 계산한다. 같은 등급의 API 대안이 없거나 사용량이 없는 대안은 제외하고, 하드웨어 대안이 없으면, 값이 없다.
  */
 function hardwareTippingPointsOf(
   model: ScenarioModel,
@@ -561,7 +561,7 @@ function thresholdOf(
   )
 }
 
-/** 자체 운영 월 비용이 API 월 비용 이하이면 충족이다. 두 비용 중 하나라도 산정하지 못했으면 미확인이다. */
+/** 자체 운영 월 비용이 API 월 비용 이하이면, 충족이다. 두 비용 중 하나라도 산정하지 못했으면, 미확인이다. */
 function tippingStatusOf({ selfHost, api }: MonthlyCosts): HardwareTippingPointDto['status'] {
   if (selfHost.status !== 'calculated' || api.status !== 'calculated') {
     return 'unknown'

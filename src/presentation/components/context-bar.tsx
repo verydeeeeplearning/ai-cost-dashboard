@@ -583,7 +583,7 @@ function BarActions({
       url = buildShareUrl(scenario, view)
     } catch (error) {
       setShareUrl(undefined)
-      // 하드웨어 대안을 여러 개 추가하면 주소가 길어진다. 저장한 시나리오는 주소 대신 저장소의 ID로 공유한다.
+      // 하드웨어 대안을 여러 개 추가하면, 주소가 길어진다. 저장한 시나리오는 주소 대신 저장소의 ID로 공유한다.
       setMessage(
         error instanceof ApplicationError && error.code === 'SHARE_STATE_TOO_LONG'
           ? copy.shareTooLong

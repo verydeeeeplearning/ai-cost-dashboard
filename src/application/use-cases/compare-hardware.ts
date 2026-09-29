@@ -53,7 +53,7 @@ export interface CompareHardwareDependencies extends ScenarioDependencies {
 }
 
 /**
- * 응답 속도 목표가 없고 모든 측정 하드웨어의 공통 측정 범위도 없을 때의 운영점(사용자당 초당 토큰)이다. 검토 문서의
+ * 응답 속도 목표가 없고, 모든 측정 하드웨어의 공통 측정 범위도 없을 때의 운영점(사용자당 초당 토큰)이다. 검토 문서의
  * 예시 운영점이다.
  */
 export const DEFAULT_OPERATING_POINT = '30'
@@ -313,7 +313,7 @@ function operatingPointOf(
     : { operatingPoint: common, operatingPointSource: 'common_range' }
 }
 
-/** 측정 하드웨어가 가장 많은 정밀도다. 수가 같으면 사전 순서가 앞선 정밀도다. */
+/** 측정 하드웨어가 가장 많은 정밀도다. 수가 같으면, 사전 순서가 앞선 정밀도다. */
 function mostMeasuredPrecision(
   curves: readonly SnapshotCurve[],
   precisions: readonly string[],
@@ -350,7 +350,7 @@ function workloadOption({ workload, total }: WorkloadUsage): HardwareWorkloadOpt
 }
 
 /**
- * 월 사용량의 입력·출력 토큰이다. 사용량을 바꾸지 않았으면 업무의 수요를 그대로 사용하고, 바꿨으면 업무의 입력·출력
+ * 월 사용량의 입력·출력 토큰이다. 사용량을 바꾸지 않았으면, 업무의 수요를 그대로 사용하고, 바꿨으면, 업무의 입력·출력
  * 비율로 나눈다.
  */
 function volumeAt(usage: WorkloadUsage, monthlyTokens: Decimal): TokenVolume {
@@ -361,7 +361,7 @@ function volumeAt(usage: WorkloadUsage, monthlyTokens: Decimal): TokenVolume {
   return tokenVolume(input, monthlyTokens.minus(input))
 }
 
-/** 후보 모델과 같은 등급이고 대상 업무의 조건을 충족하는 API 대안 중 월 비용이 가장 낮은 대안이다. */
+/** 후보 모델과 같은 등급이고, 대상 업무의 조건을 충족하는 API 대안 중 월 비용이 가장 낮은 대안이다. */
 function apiBaselineOf(
   model: ScenarioModel,
   workload: Workload,

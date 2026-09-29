@@ -71,7 +71,7 @@ describe('CompareHardware 기본 조건', () => {
     // Act
     const view = await compare()
 
-    // Assert: chat은 요청당 입력·출력 1,000토큰이므로 1k/1k 측정값을 근사값으로 사용한다.
+    // Assert: chat은 요청당 입력·출력 1,000토큰이므로, 1k/1k 측정값을 근사값으로 사용한다.
     expect(view.workloadId).toBe('chat')
     expect(view.model).toEqual({ key: 'alpha-bench', name: 'Alpha-Bench', qualityTier: 'balanced' })
     expect(view.scenarios).toEqual(['1k/1k', '8k/1k'])
@@ -110,7 +110,7 @@ describe('CompareHardware 기본 조건', () => {
     ])
   })
 
-  it('하드웨어의 측정 범위에 공통 범위가 없으면 기본 운영점 30을 사용한다', async () => {
+  it('하드웨어의 측정 범위에 공통 범위가 없으면, 기본 운영점 30을 사용한다', async () => {
     // Arrange: H100(50~60)과 B200(20~40)의 측정 범위가 겹치지 않는다.
     const disjoint = syntheticSnapshot({
       curves: [
@@ -254,7 +254,7 @@ describe('CompareHardware 하드웨어별 곡선과 운영점 값', () => {
     expect(b200.priceEntries.map(({ id }) => id)).toEqual(['lambda-b200', 'cloud-b200-8x'])
   })
 
-  it('공개 가격이 없는 하드웨어는 참고 추정가를 선택하기 전까지 가격 입력 필요로 표시하고 GPU 수만 계산한다', async () => {
+  it('공개 가격이 없는 하드웨어는 참고 추정가를 선택하기 전까지 가격 입력 필요로 표시하고, GPU 수만 계산한다', async () => {
     // Act
     const h100Row = row(await compare(AT_30), 'h100')
 
@@ -269,8 +269,8 @@ describe('CompareHardware 하드웨어별 곡선과 운영점 값', () => {
     expect(h100Row.operating).not.toHaveProperty('monthlyTotal')
   })
 
-  it('공개 온디맨드 가격이 있으면 참고 추정가 항목이 있어도 참고 추정가 적용을 제공하지 않고, 가격 항목에서 고르게 한다', async () => {
-    // Arrange: 참고 추정가 적용은 공개 가격이 없을 때만 가격을 바꾼다(H4). 따라서 공개 가격이 있으면 선택을 제공하지 않는다.
+  it('공개 온디맨드 가격이 있으면, 참고 추정가 항목이 있어도, 참고 추정가 적용을 제공하지 않고, 가격 항목에서 고르게 한다', async () => {
+    // Arrange: 참고 추정가 적용은 공개 가격이 없을 때만 가격을 바꾼다(H4). 따라서 공개 가격이 있으면, 선택을 제공하지 않는다.
     const prices = syntheticPriceCatalog([
       ...syntheticPriceCatalog().entries,
       priceEntry('semianalysis-b200', 'b200', '3', '1', 'SemiAnalysis', 'reference_estimate'),
@@ -301,7 +301,7 @@ describe('CompareHardware 하드웨어별 곡선과 운영점 값', () => {
     })
   })
 
-  it('운영점을 옮기면 곡선 선택과 운영점 값이 함께 바뀐다', async () => {
+  it('운영점을 옮기면, 곡선 선택과 운영점 값이 함께 바뀐다', async () => {
     // Act
     const view = await compare({ operatingPoint: '22' })
 
@@ -312,7 +312,7 @@ describe('CompareHardware 하드웨어별 곡선과 운영점 값', () => {
     expect(row(view, 'h100').operating).toMatchObject({ throughputPerGpu: '480' })
   })
 
-  it('운영점이 측정 범위 밖이면 값을 계산하지 않고 가장 가까운 구성의 측정 범위를 반환한다', async () => {
+  it('운영점이 측정 범위 밖이면, 값을 계산하지 않고 가장 가까운 구성의 측정 범위를 반환한다', async () => {
     // Act
     const view = await compare({ operatingPoint: '100' })
 
@@ -328,7 +328,7 @@ describe('CompareHardware 하드웨어별 곡선과 운영점 값', () => {
     })
   })
 
-  it('업무 길이와 측정 길이가 다르면 하드웨어별 결과와 곡선 근거에 근사를 표시한다', async () => {
+  it('업무 길이와 측정 길이가 다르면, 하드웨어별 결과와 곡선 근거에 근사를 표시한다', async () => {
     // Act
     const b200 = row(await compare(AT_30), 'b200')
 
@@ -342,7 +342,7 @@ describe('CompareHardware 하드웨어별 곡선과 운영점 값', () => {
 })
 
 describe('CompareHardware 가격과 구성 선택', () => {
-  it('참고 추정가를 선택하면 참고 추정가로 계산하고 가격 출처를 참고 추정가로 표시한다', async () => {
+  it('참고 추정가를 선택하면, 참고 추정가로 계산하고, 가격 출처를 참고 추정가로 표시한다', async () => {
     // Act
     const h100Row = row(
       await compare({ ...AT_30, hardware: { h100: { useReference: true } } }),
@@ -359,14 +359,14 @@ describe('CompareHardware 가격과 구성 선택', () => {
     expect(h100Row.operating).toMatchObject({ status: 'calculated', monthlyTotal: usd('2460') })
   })
 
-  it('가격 항목을 고르면 그 항목의 가격과 임대 단위로 GPU 수를 올림한다', async () => {
+  it('가격 항목을 고르면, 그 항목의 가격과 임대 단위로 GPU 수를 올림한다', async () => {
     // Act
     const b200 = row(
       await compare({ ...AT_30, hardware: { b200: { entryId: 'cloud-b200-8x' } } }),
       'b200',
     )
 
-    // Assert: 필요 GPU 1개를 8개 단위로 임대하므로 8개 × $6 × 730시간이다.
+    // Assert: 필요 GPU 1개를 8개 단위로 임대하므로, 8개 × $6 × 730시간이다.
     expect(b200.price).toMatchObject({ rule: 'chosen_entry', hourlyPerGpu: '6' })
     expect(b200.gpusPerUnit).toBe('8')
     expect(b200.operating).toMatchObject({
@@ -387,7 +387,7 @@ describe('CompareHardware 가격과 구성 선택', () => {
     expect(b200.operating).toMatchObject({ monthlyTotal: usd('3555') })
   })
 
-  it('임대 단위와 구성을 직접 고르면 그 값으로 계산한다', async () => {
+  it('임대 단위와 구성을 직접 고르면, 그 값으로 계산한다', async () => {
     // Act
     const b200 = row(
       await compare({
@@ -435,7 +435,7 @@ describe('CompareHardware 가격과 구성 선택', () => {
     })
   })
 
-  it('표시 통화가 원화이면 월 비용을 원화로 환산하고 원래 금액을 함께 반환한다', async () => {
+  it('표시 통화가 원화이면, 월 비용을 원화로 환산하고, 원래 금액을 함께 반환한다', async () => {
     // Act
     const view = await compare(AT_30, syntheticScenario({ displayCurrency: 'KRW' }))
 
@@ -471,7 +471,7 @@ describe('CompareHardware 입력 검사', () => {
     expect(paths).toContain(path)
   })
 
-  it('조작 값이 다르면 계산 기록의 입력 해시가 다르다', async () => {
+  it('조작 값이 다르면, 계산 기록의 입력 해시가 다르다', async () => {
     // Act
     const base = await compare()
     const moved = await compare({ operatingPoint: '40' })

@@ -26,9 +26,9 @@ export type SnapshotLoaders = Readonly<Record<string, () => Promise<unknown>>>
 
 /**
  * 저장소에 포함한 벤치마크 스냅숏 JSON을 제공한다. 처음 읽을 때 구조, 곡선 ID, 곡선 규칙(응답 속도가 높을수록
- * 처리량이 같거나 낮음), 하드웨어 목록을 검사하고, 위반하면 REFERENCE_DATA_INVALID 오류로 거부한다. 파일을 불러오지
- * 못한 요청은 결과를 보관하지 않고 다음 요청에서 다시 불러온다. 요약은 요약 파일이 있으면 요약 파일만 불러오고,
- * 없으면 스냅숏을 읽어 만든다.
+ * 처리량이 같거나 낮음), 하드웨어 목록을 검사하고, 위반하면, REFERENCE_DATA_INVALID 오류로 거부한다. 파일을 불러오지
+ * 못한 요청은 결과를 보관하지 않고 다음 요청에서 다시 불러온다. 요약은 요약 파일이 있으면, 요약 파일만 불러오고,
+ * 없으면, 스냅숏을 읽어 만든다.
  */
 export class JsonBenchmarkRepository implements BenchmarkRepository {
   private readonly snapshots = new Map<string, Promise<BenchmarkSnapshot>>()

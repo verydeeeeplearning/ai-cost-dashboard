@@ -254,7 +254,7 @@ describe('OptionConditionsDrawer 하드웨어 대안', () => {
     expect(source).toHaveTextContent('스냅숏 inferencex-2026-09-29 · 2026-09-29 조회')
   })
 
-  it('업무별 측정 곡선의 운영점, 측정 범위, 근사 여부, 곡선 출처를 보여주고 공통 응답 속도 행은 두지 않는다', async () => {
+  it('업무별 측정 곡선의 운영점, 측정 범위, 근사 여부, 곡선 출처를 보여주고, 공통 응답 속도 행은 두지 않는다', async () => {
     // Act
     const { dialog } = await renderHardware()
 

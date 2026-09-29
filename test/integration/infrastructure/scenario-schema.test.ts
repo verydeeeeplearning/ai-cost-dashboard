@@ -60,7 +60,7 @@ describe('scenarioInputSchema 형식 4', () => {
     expect(SUPPORTED_SCENARIO_VERSIONS).toEqual([1, 2, 3, 4])
   })
 
-  it('형식 3에 하드웨어 대안이 있으면 거부한다', () => {
+  it('형식 3에 하드웨어 대안이 있으면, 거부한다', () => {
     // Act
     const parsed = scenarioInputSchema.safeParse({
       ...syntheticScenario(),

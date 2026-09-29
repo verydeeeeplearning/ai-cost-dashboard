@@ -13,7 +13,7 @@ export interface ComparabilityCheckInput {
   readonly record: Pick<CalculationRecordDto, 'priceAsOf' | 'verification'>
 }
 
-/** ok는 통과, warn은 결론을 표시하지만 확인이 필요한 항목, fail은 결론을 표시하지 못하는 항목이다. */
+/** ok는 통과, warn은 결론을 표시하지만, 확인이 필요한 항목, fail은 결론을 표시하지 못하는 항목이다. */
 export type CheckState = 'ok' | 'warn' | 'fail'
 
 export interface CheckItem {

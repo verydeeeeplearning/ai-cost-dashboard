@@ -32,7 +32,7 @@ const item = (overrides: Partial<HardwareTippingPointDto> = {}): HardwareTipping
 })
 
 describe('hardwareTippingText', () => {
-  it('미충족이면 측정 곡선 기준 월 비용이 API보다 높다고 알리고, 측정 처리량과 전환 기준을 함께 알린다', () => {
+  it('미충족이면, 측정 곡선 기준 월 비용이 API보다 높다고 알리고, 측정 처리량과 전환 기준을 함께 알린다', () => {
     // Act
     const text = hardwareTippingText(item(), names.optionName, names.periodLabel)
 
@@ -47,7 +47,7 @@ describe('hardwareTippingText', () => {
     })
   })
 
-  it('충족이면 측정 곡선 기준 월 비용이 API 이하라고 알리고, 근사값이 아니면 근사 표시가 없다', () => {
+  it('충족이면, 측정 곡선 기준 월 비용이 API 이하라고 알리고, 근사값이 아니면, 근사 표시가 없다', () => {
     // Act
     const text = hardwareTippingText(
       item({
@@ -73,8 +73,8 @@ describe('hardwareTippingText', () => {
     ])
   })
 
-  it('측정 곡선의 월 비용을 산정하지 못하면 확인 필요와 사유를 알리고, 전환 기준은 그대로 알린다', () => {
-    // Arrange: 측정 범위 밖 운영점이 있으면 측정 곡선의 처리량(measured)이 없다.
+  it('측정 곡선의 월 비용을 산정하지 못하면, 확인 필요와 사유를 알리고, 전환 기준은 그대로 알린다', () => {
+    // Arrange: 측정 범위 밖 운영점이 있으면, 측정 곡선의 처리량(measured)이 없다.
     const outOfRange: HardwareTippingPointDto = {
       ...item({
         status: 'unknown',
@@ -98,7 +98,7 @@ describe('hardwareTippingText', () => {
     ])
   })
 
-  it('API의 월 비용을 산정하지 못하면 확인 필요와 사유를 알린다', () => {
+  it('API의 월 비용을 산정하지 못하면, 확인 필요와 사유를 알린다', () => {
     // Act
     const text = hardwareTippingText(
       item({
@@ -133,13 +133,18 @@ describe('hardwareTippingText', () => {
       result: { status: 'unknown', reasonCode: 'MISSING_PRICE', missingFields: ['pricePerGpu'] },
       reason: '처리량 임계값을 계산할 수 없다(단가 없음: GPU 단가).',
     },
-  ])('전환 기준이 없으면 측정 처리량과 사유를 알린다($result.reasonCode)', ({ result, reason }) => {
-    // Act
-    const text = hardwareTippingText(item({ result }), names.optionName, names.periodLabel)
+  ])(
+    '전환 기준이 없으면, 측정 처리량과 사유를 알린다($result.reasonCode)',
+    ({ result, reason }) => {
+      // Act
+      const text = hardwareTippingText(item({ result }), names.optionName, names.periodLabel)
 
-    // Assert
-    expect(text.details[1]).toBe(`측정 곡선의 처리량은 GPU당 월 20.1B 토큰(근사값)이다. ${reason}`)
-  })
+      // Assert
+      expect(text.details[1]).toBe(
+        `측정 곡선의 처리량은 GPU당 월 20.1B 토큰(근사값)이다. ${reason}`,
+      )
+    },
+  )
 
   it('문장에 금지 표현이 없다', () => {
     // Act

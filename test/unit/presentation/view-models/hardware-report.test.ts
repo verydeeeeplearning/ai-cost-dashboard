@@ -153,7 +153,7 @@ describe('hardwareReportEntries', () => {
     expect(view?.tipping).toBeUndefined()
   })
 
-  it('전환 기준이 미산정이면 사유와 누락 항목을 요약 카드와 같은 문장으로 표시한다', () => {
+  it('전환 기준이 미산정이면, 사유와 누락 항목을 요약 카드와 같은 문장으로 표시한다', () => {
     // Arrange
     const base = entry()
     const tipping = base.tippingPoint

@@ -35,8 +35,8 @@ export interface LoadedHardware {
 
 /**
  * 하드웨어 대안이 참조하는 벤치마크 스냅숏과 자체 운영 후보 모델을 조회하고, 계산에 사용할 수 있는지 검사한다.
- * 하드웨어 대안이 없으면 조회하지 않는다. 저장소가 없으면 REFERENCE_DATA_UNAVAILABLE로 거부하고, 스냅숏이 없거나
- * 내용 해시가 입력과 다르거나, 후보 모델·하드웨어·곡선이 스냅숏과 맞지 않으면 필드 경로와 함께 issues에 담는다.
+ * 하드웨어 대안이 없으면, 조회하지 않는다. 저장소가 없으면, REFERENCE_DATA_UNAVAILABLE로 거부하고, 스냅숏이 없거나
+ * 내용 해시가 입력과 다르거나, 후보 모델·하드웨어·곡선이 스냅숏과 맞지 않으면, 필드 경로와 함께 issues에 담는다.
  */
 export async function loadHardwareReferences(
   input: ScenarioInput,
@@ -65,7 +65,7 @@ export async function loadHardwareReferences(
   }
 }
 
-/** 스냅숏을 조회한다. 스냅숏이 없으면 값이 없고, 그 밖의 오류는 그대로 던진다. */
+/** 스냅숏을 조회한다. 스냅숏이 없으면, 값이 없고, 그 밖의 오류는 그대로 던진다. */
 async function snapshotOf(
   benchmarks: BenchmarkRepository,
   snapshotId: string,
@@ -125,7 +125,7 @@ function referenceIssues(
   ]
 }
 
-/** 곡선이 하드웨어 대안의 모델, 하드웨어, 정밀도로 측정한 고정 길이 곡선이면 true다. */
+/** 곡선이 하드웨어 대안의 모델, 하드웨어, 정밀도로 측정한 고정 길이 곡선이면, true다. */
 function measures(curve: SnapshotCurve, option: HardwareOptionInput): boolean {
   const { key } = curve
   return (

@@ -48,17 +48,17 @@ export interface CrossoverBasis {
 
 /** 하드웨어 대안의 사용량 구성에서 측정 곡선의 GPU당 월 처리량과 근사 여부다. */
 export interface MeasuredThroughput {
-  /** 업무별 처리량의 토큰 가중 조화 평균이다. 이 처리량을 모든 업무에 적용하면 GPU 수가 같다. */
+  /** 업무별 처리량의 토큰 가중 조화 평균이다. 이 처리량을 모든 업무에 적용하면, GPU 수가 같다. */
   readonly tokensPerGpuPerMonth: Decimal
-  /** 사용량이 있는 업무 중 업무 길이와 측정 길이가 다른 곡선을 사용한 업무가 있으면 true다. */
+  /** 사용량이 있는 업무 중 업무 길이와 측정 길이가 다른 곡선을 사용한 업무가 있으면, true다. */
   readonly approximated: boolean
 }
 
 export const CROSSOVER_OPTION_PATH = 'crossover.selfHostOptionId'
 
 /**
- * 전환 지점을 분석할 수 있는 대안인지 검사한다. 계산 모델의 GPU 임대 대안(하드웨어 대안 포함)이고 같은 등급의 API
- * 대안이 있어야 한다. 하드웨어 대안의 품질 등급은 후보 모델로 정하므로 계산 모델로 검사한다.
+ * 전환 지점을 분석할 수 있는 대안인지 검사한다. 계산 모델의 GPU 임대 대안(하드웨어 대안 포함)이고, 같은 등급의 API
+ * 대안이 있어야 한다. 하드웨어 대안의 품질 등급은 후보 모델로 정하므로, 계산 모델로 검사한다.
  */
 export function crossoverOptionIssues(model: ScenarioModel, optionId: string): FieldIssue[] {
   const option = model.options.find(({ id }) => id === optionId)
@@ -150,7 +150,7 @@ export function crossoverBasisOf(
 
 /**
  * 하드웨어 대안의 측정 곡선으로 사용량 구성 전체를 처리하는 GPU당 월 처리량과 근사 여부다. 처리량 임계값과 비교하는
- * 현재 처리량이다. 공통 처리량 대안이거나, 사용량이 있는 업무의 처리량을 산정할 수 없으면 값이 없다.
+ * 현재 처리량이다. 공통 처리량 대안이거나, 사용량이 있는 업무의 처리량을 산정할 수 없으면, 값이 없다.
  */
 export function measuredThroughputAt(basis: CrossoverBasis): MeasuredThroughput | undefined {
   const { measured } = basis.selfHost.capacity
@@ -239,7 +239,7 @@ export function peerApiOptions(
   )
 }
 
-/** 계산 엔진의 비용이 가장 낮은 항목이다. 모든 비용이 미산정이면 첫 항목이고, 항목이 없으면 결과가 없다. */
+/** 계산 엔진의 비용이 가장 낮은 항목이다. 모든 비용이 미산정이면, 첫 항목이고, 항목이 없으면, 결과가 없다. */
 export function cheapestByCost<T>(
   items: readonly T[],
   costOf: (item: T) => CostValue,
