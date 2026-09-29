@@ -37,6 +37,12 @@ function renderDrawer(option: OptionOverviewDto, workloadName?: (workloadId: str
 const rowOf = (dialog: HTMLElement, header: string) =>
   within(dialog).getByRole('row', { name: new RegExp(`^${header}`) })
 
+/** 값 칸의 줄이다. 하드웨어 대안의 긴 값은 좁은 창에서도 출처 열의 폭을 유지하도록 값마다 줄을 나눈다. */
+const valueLines = (row: HTMLElement) =>
+  within(within(row).getAllByRole('cell')[0] as HTMLElement)
+    .getAllByRole('listitem')
+    .map((item) => item.textContent)
+
 describe('OptionConditionsDrawer', () => {
   it('필요 인력, 도입 기간, 약정 기간을 값과 원본 위치로 보여주고, 값이 없으면 미확인으로 표시한다', async () => {
     // Arrange
@@ -237,10 +243,10 @@ describe('OptionConditionsDrawer 하드웨어 대안', () => {
 
     // Assert
     const hardware = rowOf(dialog, '하드웨어와 호스팅')
-    expect(hardware).toHaveTextContent('B200 · NeoCloud · GPU 1개 단위 임대')
+    expect(valueLines(hardware)).toEqual(['B200', 'NeoCloud', 'GPU 1개 단위 임대'])
     expect(hardware).toHaveTextContent('Alpha-Bench · FP8')
     const price = rowOf(dialog, 'GPU 가격')
-    expect(price).toHaveTextContent('$4/GPU·시간 · 온디맨드')
+    expect(valueLines(price)).toEqual(['$4/GPU·시간', '온디맨드'])
     expect(price).toHaveTextContent('공개 임대 가격 · 2026-09-29 조회')
     expect(price).toHaveTextContent('https://prices.example.com/lambda-b200')
     const source = rowOf(dialog, '측정 출처')
@@ -254,11 +260,14 @@ describe('OptionConditionsDrawer 하드웨어 대안', () => {
 
     // Assert
     const chat = rowOf(dialog, '업무 chat 측정 곡선')
-    expect(chat).toHaveTextContent('운영점 30토큰/초(비교 화면의 운영점) · 측정 범위 25~90토큰/초')
+    expect(valueLines(chat)).toEqual([
+      '운영점 30토큰/초(비교 화면의 운영점)',
+      '측정 범위 25~90토큰/초',
+    ])
     expect(chat).toHaveTextContent('근사값: 측정 길이 1,024·1,024토큰과 업무 길이가 다르다')
     expect(chat).toHaveTextContent(curveSource)
     expect(within(chat).getByRole('link', { name: '측정 실행 기록' })).toHaveAttribute('href', RUN)
-    expect(rowOf(dialog, '업무 analysis 측정 곡선')).toHaveTextContent(
+    expect(valueLines(rowOf(dialog, '업무 analysis 측정 곡선'))[0]).toBe(
       '운영점 50토큰/초(응답 속도 목표)',
     )
     expect(within(dialog).queryByRole('row', { name: /^최대 응답 속도/ })).toBeNull()

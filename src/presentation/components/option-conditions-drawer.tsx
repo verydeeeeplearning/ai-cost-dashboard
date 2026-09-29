@@ -194,6 +194,22 @@ function httpsUrl(url: string | undefined): string | undefined {
  * 하드웨어 대안의 하드웨어, 가격, 측정 출처와 업무별 측정 곡선이다. 업무마다 계산에 사용한 운영점과 그 출처(비교
  * 화면의 운영점 또는 업무의 응답 속도 목표), 곡선의 측정 범위, 근사 여부, 곡선 출처와 측정 실행 기록을 표시한다.
  */
+/**
+ * 값 여러 개를 줄마다 표시한다. 하드웨어 대안의 값은 길어서 한 줄로 표시하면 값 열이 넓어지고 원본 위치와 설명 열이
+ * 좁아지므로, 값마다 줄을 나누고 좁은 창에서는 값 안에서도 줄을 바꾼다. 빈 값은 표시하지 않는다.
+ */
+function ValueLines({ lines }: { readonly lines: readonly string[] }) {
+  return (
+    <ul className={styles.lines}>
+      {lines
+        .filter((line) => line !== '')
+        .map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+    </ul>
+  )
+}
+
 function HardwareRows({
   option,
   hardware,
@@ -210,12 +226,16 @@ function HardwareRows({
     <>
       <tr>
         <th scope="row">{copy.hardware}</th>
-        <td className={styles.value}>
-          {copy.hardwareValue(
-            option.hardware ?? hardware.hardwareId,
-            option.hosting === undefined ? '' : (HOSTING_LABELS[option.hosting] ?? option.hosting),
-            groupDigits(hardware.gpusPerUnit),
-          )}
+        <td className={styles.wrappingValue}>
+          <ValueLines
+            lines={[
+              option.hardware ?? hardware.hardwareId,
+              option.hosting === undefined
+                ? ''
+                : (HOSTING_LABELS[option.hosting] ?? option.hosting),
+              copy.rentalUnit(groupDigits(hardware.gpusPerUnit)),
+            ]}
+          />
         </td>
         <td className={styles.source}>
           <span className={styles.detail}>
@@ -225,11 +245,13 @@ function HardwareRows({
       </tr>
       <tr>
         <th scope="row">{copy.gpuPrice}</th>
-        <td className={styles.value}>
-          {copy.gpuPriceValue(
-            formatMoneyFull(price.hourlyPerGpu),
-            PRICING_CONDITION_LABELS[price.pricingCondition] ?? price.pricingCondition,
-          )}
+        <td className={styles.wrappingValue}>
+          <ValueLines
+            lines={[
+              copy.gpuPriceValue(formatMoneyFull(price.hourlyPerGpu)),
+              PRICING_CONDITION_LABELS[price.pricingCondition] ?? price.pricingCondition,
+            ]}
+          />
         </td>
         <td className={styles.source}>
           <span className={styles.detail}>
@@ -253,7 +275,7 @@ function HardwareRows({
       </tr>
       <tr>
         <th scope="row">{copy.measurement}</th>
-        <td className={styles.value}>{snapshot.name}</td>
+        <td className={styles.wrappingValue}>{snapshot.name}</td>
         <td className={styles.source}>
           <span className={styles.detail}>
             {copy.snapshotDetail(snapshot.snapshotId, snapshot.retrievedAt)}
@@ -265,13 +287,16 @@ function HardwareRows({
         return (
           <tr key={curve.workloadId}>
             <th scope="row">{copy.workloadCurve(workloadName(curve.workloadId))}</th>
-            <td className={styles.value}>
-              {copy.curveValue(
-                formatSpeed(curve.operatingPoint),
-                copy.operatingPointSources[curve.operatingPointSource],
-                formatSpeed(curve.range.min),
-                formatSpeed(curve.range.max),
-              )}
+            <td className={styles.wrappingValue}>
+              <ValueLines
+                lines={[
+                  copy.operatingPoint(
+                    formatSpeed(curve.operatingPoint),
+                    copy.operatingPointSources[curve.operatingPointSource],
+                  ),
+                  copy.measuredRange(formatSpeed(curve.range.min), formatSpeed(curve.range.max)),
+                ]}
+              />
             </td>
             <td className={styles.source}>
               {curve.approximated ? (

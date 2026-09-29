@@ -606,16 +606,15 @@ export const COPY = {
   readiness: {
     title: (option: string) => `${option} 운영 준비 조건`,
     hardware: '하드웨어와 호스팅',
-    hardwareValue: (hardware: string, hosting: string, gpusPerUnit: string) =>
-      `${hardware} · ${hosting} · GPU ${gpusPerUnit}개 단위 임대`,
+    rentalUnit: (gpusPerUnit: string) => `GPU ${gpusPerUnit}개 단위 임대`,
     hardwareDetail: (model: string, precision: string) => `${model} · ${precision}`,
     gpuPrice: 'GPU 가격',
-    gpuPriceValue: (price: string, condition: string) => `${price}/GPU·시간 · ${condition}`,
+    gpuPriceValue: (price: string) => `${price}/GPU·시간`,
     measurement: '측정 출처',
     snapshotDetail: (snapshotId: string, date: string) => `스냅숏 ${snapshotId} · ${date} 조회`,
     workloadCurve: (workload: string) => `${workload} 측정 곡선`,
-    curveValue: (point: string, source: string, min: string, max: string) =>
-      `운영점 ${point}토큰/초(${source}) · 측정 범위 ${min}~${max}토큰/초`,
+    operatingPoint: (point: string, source: string) => `운영점 ${point}토큰/초(${source})`,
+    measuredRange: (min: string, max: string) => `측정 범위 ${min}~${max}토큰/초`,
     operatingPointSources: {
       input: '비교 화면의 운영점',
       workload_target: '응답 속도 목표',

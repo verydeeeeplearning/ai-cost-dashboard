@@ -86,4 +86,47 @@ test.describe('하드웨어 대안 적용', () => {
     await expect(drawer).toContainText('SemiAnalysis InferenceX™ · inferencex-2026-09-29')
     await expect(drawer).toContainText('근사값')
   })
+
+  test('하드웨어 대안의 조건 창은 1920×1080과 390×844에서 가로로 넘치지 않고, 원본 위치와 설명 열의 폭과 행의 경계를 유지한다', async ({
+    page,
+  }) => {
+    await applyB200ToResearch(page)
+    await page.getByRole('link', { name: '업무별 조합에서 확인' }).click()
+
+    for (const viewport of [
+      { width: 1920, height: 1080 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(viewport)
+      await page.getByRole('button', { name: 'NeoCloud GPU · B200 운영 준비 조건 보기' }).click()
+      const drawer = page.getByRole('dialog', { name: 'NeoCloud GPU · B200 운영 준비 조건' })
+      await expect(drawer).toBeVisible()
+      const layout = await drawer.evaluate((dialog) => {
+        const table = dialog.querySelector('table')
+        const source = Array.from(dialog.querySelectorAll('thead th')).at(-1)
+        // 칸의 높이가 행과 다르면 칸의 아래 테두리가 행의 경계와 어긋난다.
+        const misaligned = Array.from(dialog.querySelectorAll('tbody tr')).filter((row) =>
+          Array.from(row.children).some(
+            (cell) =>
+              Math.abs(cell.getBoundingClientRect().height - row.getBoundingClientRect().height) >
+              1,
+          ),
+        )
+        return {
+          overflow: dialog.scrollWidth - dialog.clientWidth,
+          table: table?.getBoundingClientRect().width ?? 0,
+          source: source?.getBoundingClientRect().width ?? 0,
+          misaligned: misaligned.map((row) => row.querySelector('th')?.textContent ?? ''),
+        }
+      })
+      // 값 열의 긴 값(측정 곡선의 운영점과 측정 범위)이 줄을 바꾸지 않으면 출처 열이 표 폭의 10% 안팎으로 줄어든다.
+      expect(layout.overflow, `${viewport.width}px 가로 넘침`).toBeLessThanOrEqual(0)
+      expect(layout.source, `${viewport.width}px 출처 열 폭`).toBeGreaterThanOrEqual(
+        layout.table * 0.3,
+      )
+      expect(layout.misaligned, `${viewport.width}px 행과 높이가 다른 칸`).toEqual([])
+      await page.keyboard.press('Escape')
+      await expect(drawer).toBeHidden()
+    }
+  })
 })
