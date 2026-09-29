@@ -1,4 +1,5 @@
-import type { ThroughputDto } from '@/application/dtos/scenario-overview'
+import type { MeasuredThroughputDto, ThroughputDto } from '@/application/dtos/scenario-overview'
+import type { MeasuredThroughput } from '@/application/scenario/crossover-basis'
 import type { ScenarioThroughput } from '@/application/scenario/scenario-model'
 
 export function toThroughputDto(throughput: ScenarioThroughput): ThroughputDto {
@@ -15,5 +16,12 @@ export function toThroughputDto(throughput: ScenarioThroughput): ThroughputDto {
             tokensPerGpuPerMonth: tokensPerGpuPerMonth.toString(),
           })),
         }),
+  }
+}
+
+export function toMeasuredThroughputDto(measured: MeasuredThroughput): MeasuredThroughputDto {
+  return {
+    tokensPerGpuPerMonth: measured.tokensPerGpuPerMonth.toString(),
+    approximated: measured.approximated,
   }
 }

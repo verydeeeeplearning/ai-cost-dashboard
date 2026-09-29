@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { GpuCapacity, GpuThroughput, WorkloadCurve } from '@/domain/entities/deployment-option'
 import { InvalidInputError } from '@/domain/errors/domain-error'
-import { sizeGpus, type GpuLoad } from '@/domain/services/gpu-sizing'
+import { measuredThroughputOf, sizeGpus, type GpuLoad } from '@/domain/services/gpu-sizing'
 import { monthlyThroughputOf } from '@/domain/services/throughput'
 import type { Decimal } from '@/domain/value-objects/decimal'
 import { createResponseTarget, type ResponseTarget } from '@/domain/value-objects/response-target'
@@ -792,5 +792,100 @@ describe('sizeGpus · 업무별 측정 곡선', () => {
     // Assert
     expect(error).toBeInstanceOf(InvalidInputError)
     expect((error as InvalidInputError).field).toBe(field)
+  })
+})
+
+describe('measuredThroughputOf', () => {
+  /** 응답 속도 20에서 초당 1,200토큰, 60에서 400토큰인 업무 곡선이다. 가동률 1의 월 처리량은 초당 토큰 × 2,628,000이다. */
+  const curveAt = (operatingPoint: string): WorkloadCurve => ({
+    curve: curveOf([
+      ['20', '1200'],
+      ['60', '400'],
+    ]),
+    operatingPoint: d(operatingPoint),
+    approximated: false,
+  })
+
+  const measuredOf = (workloads: Readonly<Record<string, WorkloadCurve>>, utilization = '1') => ({
+    workloads,
+    utilization: d(utilization),
+  })
+
+  it('Σ 월 토큰 ÷ Σ(업무 월 토큰 ÷ 업무 처리량)이고, 이 처리량을 모든 업무에 적용하면 GPU 수가 같다', () => {
+    // Arrange: chat은 운영점 20에서 월 3,153,600,000토큰, batch는 운영점 60에서 월 1,051,200,000토큰이다.
+    const measured = measuredOf({ chat: curveAt('20'), batch: curveAt('60') })
+    const loads = [load('chat', '3153600000'), load('batch', '1051200000')]
+
+    // Act
+    const throughput = measuredThroughputOf(measured, loads)
+
+    // Assert: 4,204,800,000 ÷ (1 + 1) = 2,102,400,000이다.
+    expect(throughput?.toString()).toBe('2102400000')
+    const byCurves = sizeGpus({
+      loads,
+      capacity: { headroomFactor: d('1'), gpusPerUnit: d('1'), measured },
+    })
+    const byCommon = sizeGpus({
+      loads,
+      capacity: {
+        headroomFactor: d('1'),
+        gpusPerUnit: d('1'),
+        throughput: { tokensPerGpuPerMonth: throughput as Decimal, source: 'estimated' },
+      },
+    })
+    expect(byCurves.status === 'calculated' && byCurves.exactGpus.toString()).toBe('2')
+    expect(byCommon.status === 'calculated' && byCommon.exactGpus.toString()).toBe('2')
+  })
+
+  it('업무별 처리량이 모두 같으면 그 처리량이고, 다르면 1토큰 단위로 반올림한다', () => {
+    // Arrange
+    const measured = measuredOf({ chat: curveAt('20'), batch: curveAt('60') }, '0.75')
+
+    // Act: 같은 월 토큰의 조화 평균은 2 × 2,365,200,000 × 788,400,000 ÷ 3,153,600,000 = 1,182,600,000이다.
+    const same = measuredThroughputOf(measured, [load('chat', '400000000')])
+    const mixed = measuredThroughputOf(measured, [
+      load('chat', '1000000000'),
+      load('batch', '1000000000'),
+    ])
+
+    // Assert
+    expect(same?.toString()).toBe('2365200000')
+    expect(mixed?.toString()).toBe('1182600000')
+  })
+
+  it('응답 속도 목표가 있는 업무는 목표 응답 속도의 처리량을 사용한다', () => {
+    // Arrange: 목표 40에서 초당 800토큰이다.
+    const measured = measuredOf({ chat: curveAt('20') })
+
+    // Act
+    const throughput = measuredThroughputOf(measured, [
+      load('chat', '1000000000', within10Seconds('400')),
+    ])
+
+    // Assert
+    expect(throughput?.toString()).toBe('2102400000')
+  })
+
+  it.each<[string, readonly GpuLoad[]]>([
+    ['곡선이 없는 업무', [load('chat', '1000'), load('research', '1000')]],
+    ['측정 범위보다 빠른 목표', [load('chat', '1000', within10Seconds('700'))]],
+    ['수요가 없는 부하', [load('chat', '0')]],
+  ])('%s가 있으면 값이 없다', (_label, loads) => {
+    // Act
+    const throughput = measuredThroughputOf(measuredOf({ chat: curveAt('20') }), loads)
+
+    // Assert
+    expect(throughput).toBeUndefined()
+  })
+
+  it('수요가 없는 업무는 곡선이 없어도 제외한다', () => {
+    // Act
+    const throughput = measuredThroughputOf(measuredOf({ chat: curveAt('20') }), [
+      load('chat', '1000'),
+      load('research', '0'),
+    ])
+
+    // Assert
+    expect(throughput?.toString()).toBe('3153600000')
   })
 })

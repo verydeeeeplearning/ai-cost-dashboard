@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useState } from 'react'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import {
   HardwareComparisonScreen,
   type HardwareComparisonServices,
@@ -12,11 +13,15 @@ import {
   encodeHardwareState,
   type HardwareScreenState,
 } from '@/presentation/view-models/hardware-screen-state'
-import { container, HARDWARE_PARAM } from '../app-services'
+import { container, HARDWARE_PARAM, scenarioHref } from '../app-services'
 
 const services: HardwareComparisonServices = {
   compareHardware: (input, settings) => container.compareHardware.execute(input, settings),
+  applyHardwareOption: (input, request) => container.applyHardwareOption.execute(input, request),
 }
+
+/** 하드웨어를 적용한 시나리오로 조합 화면을 여는 주소다. */
+const mixHrefFor = (scenario: ScenarioInput) => scenarioHref('/mix', scenario)
 
 /** 주소에 기록한 화면 상태다. 서버에서 그릴 때는 주소가 없으므로 빈 상태다. */
 function readState(): Partial<HardwareScreenState> {
@@ -52,6 +57,8 @@ export function HardwarePage() {
           initialState={initialState}
           onStateChange={recordState}
           onStartWithDefault={store.startWithDefault}
+          onScenarioChange={store.setScenario}
+          mixHrefFor={mixHrefFor}
         />
       )}
     </ScenarioGate>

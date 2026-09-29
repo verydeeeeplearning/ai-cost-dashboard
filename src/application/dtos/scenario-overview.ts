@@ -8,13 +8,15 @@ import type {
 import type {
   DataRequirement,
   DemandProfileField,
+  GpuPriceSource,
   QualityTier,
   RentalPricingCondition,
   ThroughputSource,
 } from '@/application/dtos/scenario-input'
 import type { ReadinessField } from '@/domain/entities/deployment-option'
+import type { GpuVendor } from '@/domain/value-objects/gpu-hardware'
 
-export type { ReadinessField }
+export type { GpuVendor, ReadinessField }
 
 // 화면이 운영 준비 조건 항목을 나열할 때 사용한다. 화면은 Domain 계층을 직접 가져오지 않는다.
 export { READINESS_FIELDS } from '@/domain/entities/deployment-option'
@@ -119,6 +121,59 @@ export type ReadinessDto =
     }
   | { readonly status: 'unknown'; readonly sourceRef?: string; readonly note?: string }
 
+/** 하드웨어 대안의 가격이다. 시간당 가격은 기준정보 통화의 GPU 1개 가격이며, 대안을 추가할 때의 값이다. */
+export interface HardwarePriceDto {
+  readonly hourlyPerGpu: MoneyDto
+  readonly source: GpuPriceSource
+  readonly pricingCondition: RentalPricingCondition
+  /** 가격 목록 항목 ID다. 조직 견적은 없다. */
+  readonly entryId?: string
+  readonly sourceRef?: string
+  /** 가격의 조회일(YYYY-MM-DD) 또는 기준 월(YYYY-MM)이다. */
+  readonly asOf?: string
+}
+
+/** 하드웨어 대안을 업무 하나에 적용한 측정 곡선이다. */
+export interface HardwareWorkloadCurveDto {
+  readonly workloadId: string
+  readonly curveId: string
+  /** 계산에 사용한 운영점(사용자당 초당 토큰)이다. */
+  readonly operatingPoint: string
+  /** workload_target은 업무의 응답 속도 목표이고, input은 대안에 저장한 운영점이다. */
+  readonly operatingPointSource: 'workload_target' | 'input'
+  /** 곡선의 측정 범위(사용자당 초당 토큰)다. */
+  readonly range: { readonly min: string; readonly max: string }
+  /** 곡선의 측정 길이(요청당 입력·출력 토큰)다. */
+  readonly measuredLength: { readonly isl: number; readonly osl: number }
+  /** 업무의 요청당 입력·출력 토큰이 측정 길이와 달라 가장 가까운 측정 시나리오를 사용했으면 true다(D2). */
+  readonly approximated: boolean
+  /** 측정일(YYYY-MM-DD)이다. */
+  readonly measuredAt: string
+  readonly runUrl?: string
+  /** 곡선의 출처 문구다. 스냅숏의 출처와 ID, 하드웨어 구성, 측정 길이, 측정일이다. */
+  readonly sourceRef: string
+}
+
+/** GPU 하드웨어 비교에서 추가한 대안의 하드웨어, 가격, 측정 출처다. */
+export interface HardwareOptionDto {
+  readonly hardwareId: string
+  readonly vendor: GpuVendor
+  /** InferenceX 모델 키다. */
+  readonly modelKey: string
+  readonly precision: string
+  /** 한 번에 임대하는 GPU 수다. */
+  readonly gpusPerUnit: string
+  readonly price: HardwarePriceDto
+  /** 측정 곡선을 읽은 벤치마크 스냅숏이다. retrievedAt은 조회일(YYYY-MM-DD)이다. */
+  readonly snapshot: {
+    readonly name: string
+    readonly snapshotId: string
+    readonly retrievedAt: string
+  }
+  /** 곡선을 적용한 업무다. 업무 순서를 따른다. */
+  readonly workloads: readonly HardwareWorkloadCurveDto[]
+}
+
 export interface OptionOverviewDto {
   readonly optionId: string
   readonly name: string
@@ -143,9 +198,11 @@ export interface OptionOverviewDto {
   /**
    * 대안이 제공할 수 있는 최대 응답 속도(사용자당 초당 토큰)다. API 대안은 기준정보 값이고, GPU 대안은
    * 처리량 곡선의 최대 응답 속도다. 좌석형 대안은 값이 없다. 값이 없으면 응답 속도 목표가 있는 업무에서 확인
-   * 필요로 표시한다.
+   * 필요로 표시한다. 하드웨어 대안은 업무마다 곡선이 다르므로 값이 없고, 업무별 측정 범위를 hardwareOption에 담는다.
    */
   readonly responseSpeed: ReadinessDto
+  /** GPU 하드웨어 비교에서 추가한 대안이면 하드웨어, 가격, 측정 출처다. 기준정보 대안에는 없다. */
+  readonly hardwareOption?: HardwareOptionDto
 }
 
 export interface ThroughputDto {
@@ -158,6 +215,14 @@ export interface ThroughputDto {
     readonly interactivity: string
     readonly tokensPerGpuPerMonth: string
   }[]
+}
+
+/** 하드웨어 대안의 측정 곡선으로 사용량 구성 전체를 처리하는 GPU당 월 처리량이다. */
+export interface MeasuredThroughputDto {
+  /** 업무별 처리량을 월 토큰 비중으로 가중한 조화 평균(GPU당 월 토큰)이다. */
+  readonly tokensPerGpuPerMonth: string
+  /** 업무 길이와 측정 길이가 다른 곡선을 사용했으면 true다(D2). */
+  readonly approximated: boolean
 }
 
 /** 기준정보에 기록한 환율이다. 기준정보 통화 1단위당 대상 통화 금액이다. */

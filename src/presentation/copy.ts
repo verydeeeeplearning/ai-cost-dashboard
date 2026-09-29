@@ -138,6 +138,13 @@ export const SEAT_BILLING_LABELS: Readonly<Record<string, string>> = {
   annual: '연 결제',
 }
 
+/** GPU 대안의 호스팅 방식이다. */
+export const HOSTING_LABELS: Readonly<Record<string, string>> = {
+  hyperscaler: 'Hyperscaler',
+  neocloud: 'NeoCloud',
+  on_premise: '자체 구축',
+}
+
 export const PRICING_CONDITION_LABELS: Readonly<Record<string, string>> = {
   on_demand: '온디맨드',
   reserved_1_month: '1개월 예약',
@@ -478,6 +485,7 @@ export const COPY = {
     dataConstraint: '자체 관리 환경 필요',
     responseSpeed: (offered: string) => `응답 속도 부족(최대 ${offered} 토큰/초)`,
     usageMode: '자동 실행 업무에 적용 불가',
+    workloadCurveMissing: '이 업무에 적용하지 않은 하드웨어',
   },
   periodRange: (first: string, last: string) => `${first}~${last} 누적`,
   periodSpan: (first: string, last: string) => `${first}~${last}`,
@@ -509,6 +517,7 @@ export const COPY = {
     responseSpeedUnconfirmed: '응답 속도 확인 필요',
     optionKind: { api: 'API', gpu: '자체 운영', seat: '좌석형 구독' },
     purchase: '구매',
+    measuredCurve: '측정 곡선',
     modelSummary: (first: string, rest: number) => `${first} 외 ${rest}개`,
     dominantOnly: '우위 대안만 표시',
     dominantHint:
@@ -596,6 +605,24 @@ export const COPY = {
   },
   readiness: {
     title: (option: string) => `${option} 운영 준비 조건`,
+    hardware: '하드웨어와 호스팅',
+    hardwareValue: (hardware: string, hosting: string, gpusPerUnit: string) =>
+      `${hardware} · ${hosting} · GPU ${gpusPerUnit}개 단위 임대`,
+    hardwareDetail: (model: string, precision: string) => `${model} · ${precision}`,
+    gpuPrice: 'GPU 가격',
+    gpuPriceValue: (price: string, condition: string) => `${price}/GPU·시간 · ${condition}`,
+    measurement: '측정 출처',
+    snapshotDetail: (snapshotId: string, date: string) => `스냅숏 ${snapshotId} · ${date} 조회`,
+    workloadCurve: (workload: string) => `${workload} 측정 곡선`,
+    curveValue: (point: string, source: string, min: string, max: string) =>
+      `운영점 ${point}토큰/초(${source}) · 측정 범위 ${min}~${max}토큰/초`,
+    operatingPointSources: {
+      input: '비교 화면의 운영점',
+      workload_target: '응답 속도 목표',
+    },
+    approximated: (isl: string, osl: string) =>
+      `근사값: 측정 길이 ${isl}·${osl}토큰과 업무 길이가 다르다`,
+    runLink: '측정 실행 기록',
     caption: '운영 준비 조건과 비교 범위',
     itemColumn: '항목',
     valueColumn: '값',
@@ -1035,6 +1062,20 @@ export const COPY = {
     unknown: (reason: string) => `처리량 임계값을 계산할 수 없다(${reason}).`,
     noOption: '비교할 GPU 임대 대안이 없다.',
     sources: { estimated: '추정값', measured: '측정값' } as Readonly<Record<string, string>>,
+    hardware: {
+      title: '하드웨어 대안별 전환 조건',
+      statuses: { met: '충족', not_met: '미충족', unknown: '확인 필요' },
+      met: (period: string, usage: string, selfHostCost: string, api: string, apiCost: string) =>
+        `${period} 사용량(월 ${usage})에서 측정 곡선 기준 월 비용(${selfHostCost})이 ${api}의 월 비용(${apiCost}) 이하다.`,
+      notMet: (period: string, usage: string, selfHostCost: string, api: string, apiCost: string) =>
+        `${period} 사용량(월 ${usage})에서 측정 곡선 기준 월 비용(${selfHostCost})이 ${api}의 월 비용(${apiCost})보다 높다.`,
+      selfHostUnknown: (reason: string) => `측정 곡선 기준 월 비용을 산정하지 못했다(${reason}).`,
+      apiUnknown: (api: string, reason: string) => `${api}의 월 비용을 산정하지 못했다(${reason}).`,
+      measured: (throughput: string, approximated: boolean) =>
+        `측정 곡선의 처리량은 GPU당 월 ${throughput}${approximated ? '(근사값)' : ''}이다.`,
+      measuredUnknown: '측정 범위 밖 운영점이 있어 측정 곡선의 처리량을 산정하지 못했다.',
+      threshold: (threshold: string) => `전환 기준은 GPU당 월 ${threshold} 이상이다.`,
+    },
   },
   totalsEvidence: {
     selectedTitle: '선택 조합 합계 근거',
@@ -1133,6 +1174,8 @@ export const COPY = {
     throughputHint: '값을 바꾸면 추정값으로 계산한다. 측정값은 아래 측정값 가져오기에서 적용한다.',
     throughputHintWithCurve:
       '처리량 곡선을 적용한 상태에서 이 값은 응답 속도 목표가 없는 업무에 적용한다. 값을 바꾸면 곡선 대신 이 값을 모든 업무에 추정값으로 적용한다.',
+    throughputHintHardware:
+      '하드웨어 대안은 업무별 측정 곡선으로 GPU 수를 산정하므로 이 값을 적용하지 않는다.',
     operatingCostLabel: '운영 고정비(월, USD)',
     operatingCostHint:
       '자체 운영에 더하는 인력비와 소프트웨어비의 월 합계다. 기본값은 기준정보의 운영비다.',
@@ -1150,6 +1193,7 @@ export const COPY = {
     responseTargetsNone:
       '응답 속도 목표가 있는 업무가 없다. 업무별 조합 화면의 계산 조건에서 정할 수 있다.',
     responseTargetsHint: '처리량 곡선에서 목표 응답 속도의 처리량으로 GPU 수를 산정한다.',
+    responseTargetsMeasured: '업무별 측정 곡선에서 목표 응답 속도의 처리량으로 GPU 수를 산정한다.',
     responseTargetsNoCurve:
       '처리량 곡선이 없어 목표 응답 속도를 반영하지 못했다. 측정값을 가져와 곡선을 적용한다.',
     responseTargetsCurveReplaced:
@@ -1295,6 +1339,15 @@ export const COPY = {
     sourceLine: (name: string, date: string, snapshotId: string) =>
       `${name} · ${date} 조회 · 스냅숏 ${snapshotId}`,
     priceCatalogLine: (catalogId: string, note: string) => `가격 목록 ${catalogId}: ${note}`,
+    apply: '조합에 적용',
+    applyLabel: (hardware: string, workload: string) =>
+      `${hardware} 하드웨어를 ${workload} 업무의 조합에 적용`,
+    applyStatus: '하드웨어 적용 결과',
+    applied: (option: string, workload: string, point: string) =>
+      `${option} 대안을 ${workload} 업무에 적용했다. 운영점 ${point}토큰/초, 가격, 임대 단위를 시나리오에 저장했다.`,
+    appliedLink: '업무별 조합에서 확인',
+    applyFailed: (reason: string) => `조합에 적용하지 못했다: ${reason}`,
+    applyDismiss: '닫기',
   },
   throughputBanner: {
     label: '처리량 출처',
@@ -1307,6 +1360,13 @@ export const COPY = {
     measuredCurve: (count: string, speed: string) =>
       `응답 속도별 처리량 곡선(측정점 ${count}개, 최대 응답 속도 ${speed} 토큰/초)을 적용했다.`,
     notRecorded: '기록 없음',
+    hardwareMeasured: (tokens: string, approximated: boolean) =>
+      `측정 곡선의 GPU당 월 처리량은 ${tokens}${approximated ? '(근사값)' : ''}이다.`,
+    hardwareUnknown: '측정 곡선의 처리량을 산정하지 못했다.',
+    hardwareDetail: (source: string) =>
+      `선택한 하드웨어 대안은 ${source}의 업무별 측정 곡선으로 GPU 수를 산정한다.`,
+    hardwareUnknownDetail:
+      '측정 범위 밖 운영점이 있다. GPU 하드웨어 비교 화면에서 측정 범위 안의 운영점으로 다시 적용한다.',
   },
   chart: {
     title: '월 토큰 사용량에 따른 대안별 월 비용',
@@ -1513,6 +1573,7 @@ export const COPY = {
       RESPONSE_SPEED_INSUFFICIENT: '응답 속도 부족',
       USAGE_MODE_UNSUPPORTED: '자동 실행 업무에 적용 불가',
       TIER_INSUFFICIENT: '모델 등급 부족',
+      WORKLOAD_CURVE_MISSING: '측정 곡선을 적용하지 않은 업무',
     } as Readonly<Record<string, string>>,
     percentPrecision: '백분율은 소수 10자리까지 입력한다.',
     decimalPrecision: '소수 12자리까지 입력한다.',
@@ -1762,6 +1823,26 @@ export const COPY = {
     notFoundInRange: (selfHost: string, api: string) =>
       `탐색 범위 안에서 ${selfHost}의 월 비용이 ${api} 이하가 되는 처리량을 찾지 못했다.`,
     thresholdUnknown: (reason: string) => `처리량 임계값을 산정하지 못했다(${reason}).`,
+    measuredThresholdNeeded: (
+      selfHost: string,
+      api: string,
+      threshold: string,
+      current: string,
+      source: string,
+    ) =>
+      `이 사용량에서 ${selfHost}의 월 비용이 ${api} 이하가 되려면 GPU당 월 처리량이 ${threshold} 이상이어야 한다. 현재 측정 곡선의 처리량은 GPU당 월 ${current}(${source})이다.`,
+    measuredThresholdMet: (
+      current: string,
+      source: string,
+      selfHost: string,
+      api: string,
+      threshold: string,
+    ) =>
+      `측정 곡선의 처리량(GPU당 월 ${current}, ${source})에서 ${selfHost}의 월 비용이 ${api} 이하다. 이 사용량에서 ${api} 이하가 되는 최소 처리량은 GPU당 월 ${threshold}이다.`,
+    measuredThresholdUnknown: (selfHost: string, api: string, threshold: string) =>
+      `이 사용량에서 ${selfHost}의 월 비용이 ${api} 이하가 되려면 GPU당 월 처리량이 ${threshold} 이상이어야 한다. 측정 범위 밖 운영점이 있어 측정 곡선의 처리량을 산정하지 못했다.`,
+    measuredCurve: '측정 곡선',
+    measuredApproximated: '측정 곡선, 근사값',
     curveScaled: '처리량 곡선이 있으면 곡선의 모든 측정점이 같은 비율로 달라진다고 가정한다.',
     note: '같은 품질 등급의 대안만 비교한다. 같은 등급이어도 모델이 다르면 품질 차이를 함께 검토한다.',
   },

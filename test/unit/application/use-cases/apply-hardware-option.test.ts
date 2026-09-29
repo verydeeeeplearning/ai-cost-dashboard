@@ -1,0 +1,228 @@
+import { describe, expect, it } from 'vitest'
+import type { HardwareComparisonSettings } from '@/application/dtos/hardware-comparison-view'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { ApplyHardwareOption } from '@/application/use-cases/apply-hardware-option'
+import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
+import {
+  FakeHasher,
+  FakeReferenceDataRepository,
+  syntheticScenario,
+} from '../../../support/application'
+import {
+  comparisonCurves,
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeGpuPriceCatalogRepository,
+  FakeSelfHostCandidateRepository,
+  priceEntry,
+  syntheticPriceCatalog,
+} from '../../../support/benchmarks'
+
+const snapshot = comparisonSnapshot()
+
+function dependencies(prices = syntheticPriceCatalog()) {
+  return {
+    referenceData: new FakeReferenceDataRepository(),
+    hasher: new FakeHasher(),
+    benchmarks: new FakeBenchmarkRepository(snapshot),
+    candidates: new FakeSelfHostCandidateRepository(),
+    prices: new FakeGpuPriceCatalogRepository(prices),
+  }
+}
+
+async function applyResult(
+  hardwareId: string,
+  settings: HardwareComparisonSettings = { workloadId: 'analysis' },
+  scenario: ScenarioInput = syntheticScenario(),
+  prices = syntheticPriceCatalog(),
+) {
+  const result = await new ApplyHardwareOption(dependencies(prices)).execute(scenario, {
+    hardwareId,
+    settings,
+  })
+  if (!result.ok) throw new Error(JSON.stringify(result.error))
+  return result.value
+}
+
+async function apply(...args: Parameters<typeof applyResult>): Promise<ScenarioInput> {
+  return (await applyResult(...args)).scenario
+}
+
+/** 비교 화면의 기본 운영점(H100과 B200의 공통 범위에서 가장 낮은 20)에서 처리량이 가장 높은 B200 곡선이다. */
+const plainAt20 = { curveId: comparisonCurves.plainB200.id, operatingPoint: '20' }
+
+const lambdaPrice = {
+  hourlyPerGpu: '4',
+  source: 'public_list',
+  pricingCondition: 'on_demand',
+  entryId: 'lambda-b200',
+  sourceRef: 'https://prices.example.com/lambda-b200',
+  asOf: '2026-09-29',
+}
+
+describe('ApplyHardwareOption', () => {
+  it('비교 화면의 하드웨어를 대상 업무에 적용하면 형식 4의 하드웨어 대안을 추가하고 그 업무의 선택을 바꾼다', async () => {
+    // Arrange
+    const scenario = syntheticScenario()
+
+    // Act
+    const applied = await apply('b200', { workloadId: 'analysis' }, scenario)
+
+    // Assert
+    expect(applied).toEqual({
+      ...scenario,
+      schemaVersion: 4,
+      selection: { chat: 'api-basic', analysis: 'hw-b200', agent: 'api-flagship' },
+      hardwareOptions: [
+        {
+          optionId: 'hw-b200',
+          hardwareId: 'b200',
+          hosting: 'neocloud',
+          modelKey: 'alpha-bench',
+          precision: 'fp8',
+          snapshotId: snapshot.snapshotId,
+          snapshotHash: snapshot.contentHash,
+          gpusPerUnit: '1',
+          price: lambdaPrice,
+          workloads: { analysis: plainAt20 },
+        },
+      ],
+    })
+  })
+
+  it('적용한 대안의 ID와 이름, 대상 업무를 함께 반환한다', async () => {
+    // Act
+    const result = await applyResult('b200')
+
+    // Assert
+    expect(result).toMatchObject({
+      optionId: 'hw-b200',
+      optionName: 'NeoCloud GPU · B200',
+      workloadId: 'analysis',
+    })
+  })
+
+  it('적용한 시나리오는 조합 화면에서 하드웨어 대안을 선택한 합계로 계산한다', async () => {
+    // Arrange
+    const applied = await apply('b200')
+
+    // Act
+    const mix = await new BuildDeploymentMix(dependencies()).execute(applied)
+
+    // Assert
+    expect(mix.ok && mix.value.selected.selection).toEqual({
+      chat: 'api-basic',
+      analysis: 'hw-b200',
+      agent: 'api-flagship',
+    })
+  })
+
+  it('하드웨어, 호스팅, 가격, 임대 단위, 모델, 스냅숏이 같은 대안이 있으면 그 대안에 업무 곡선을 추가한다', async () => {
+    // Arrange
+    const first = await apply('b200', { workloadId: 'analysis' })
+
+    // Act
+    const second = await apply('b200', { workloadId: 'chat' }, first)
+
+    // Assert
+    expect(second.hardwareOptions?.map(({ optionId }) => optionId)).toEqual(['hw-b200'])
+    expect(second.hardwareOptions?.[0]?.workloads).toEqual({
+      analysis: plainAt20,
+      chat: plainAt20,
+    })
+    expect(second.selection).toEqual({
+      chat: 'hw-b200',
+      analysis: 'hw-b200',
+      agent: 'api-flagship',
+    })
+  })
+
+  it('같은 업무에 다시 적용하면 그 업무의 곡선과 운영점을 바꾼다', async () => {
+    // Arrange
+    const first = await apply('b200', { workloadId: 'analysis' })
+
+    // Act: 운영점 40에서는 MTP 구성(1,080토큰/초)이 추측 디코딩 없는 구성(약 833토큰/초)보다 빠르다.
+    const second = await apply('b200', { workloadId: 'analysis', operatingPoint: '40' }, first)
+
+    // Assert
+    expect(second.hardwareOptions?.[0]?.workloads).toEqual({
+      analysis: { curveId: comparisonCurves.mtpB200.id, operatingPoint: '40' },
+    })
+  })
+
+  it('가격이 다른 같은 하드웨어는 순번을 붙인 새 대안이고, 조직 견적은 시나리오의 단가 조건과 NeoCloud 호스팅을 사용한다', async () => {
+    // Arrange
+    const first = await apply('b200', { workloadId: 'analysis' })
+
+    // Act
+    const second = await apply(
+      'b200',
+      { workloadId: 'chat', hardware: { b200: { orgQuote: '3.5' } } },
+      first,
+    )
+
+    // Assert
+    expect(second.hardwareOptions?.map(({ optionId }) => optionId)).toEqual([
+      'hw-b200',
+      'hw-b200-2',
+    ])
+    expect(second.hardwareOptions?.[1]).toMatchObject({
+      hosting: 'neocloud',
+      price: { hourlyPerGpu: '3.5', source: 'org_quote', pricingCondition: 'reserved_1_year' },
+      workloads: { chat: plainAt20 },
+    })
+    expect(second.hardwareOptions?.[1]?.price).not.toHaveProperty('entryId')
+    expect(second.selection.chat).toBe('hw-b200-2')
+  })
+
+  it('가격 항목의 공급업체가 AWS, Google Cloud, Microsoft Azure, Oracle OCI이면 Hyperscaler로 적용한다', async () => {
+    // Arrange
+    const prices = syntheticPriceCatalog([
+      priceEntry('lambda-b200', 'b200', '4', '1', 'Lambda'),
+      priceEntry('aws-b200', 'b200', '5', '8', 'AWS'),
+    ])
+
+    // Act
+    const applied = await apply(
+      'b200',
+      { workloadId: 'analysis', hardware: { b200: { entryId: 'aws-b200' } } },
+      syntheticScenario(),
+      prices,
+    )
+
+    // Assert
+    expect(applied.hardwareOptions?.[0]).toMatchObject({
+      optionId: 'hw-b200',
+      hosting: 'hyperscaler',
+      gpusPerUnit: '8',
+      price: { hourlyPerGpu: '5', source: 'public_list', entryId: 'aws-b200' },
+    })
+  })
+
+  it.each<[string, string, HardwareComparisonSettings, string]>([
+    ['추정 처리량 하드웨어', 'a100', { workloadId: 'analysis' }, 'ESTIMATE_NOT_APPLICABLE'],
+    ['가격이 없는 하드웨어', 'h100', { workloadId: 'analysis' }, 'PRICE_REQUIRED'],
+    [
+      '운영점이 측정 범위 밖인 하드웨어',
+      'b200',
+      { workloadId: 'analysis', operatingPoint: '100' },
+      'OUT_OF_RANGE',
+    ],
+    ['비교 결과에 없는 하드웨어', 'b300', { workloadId: 'analysis' }, 'UNKNOWN_HARDWARE'],
+  ])('%s는 적용하지 않는다', async (_label, hardwareId, settings, code) => {
+    // Act
+    const result = await new ApplyHardwareOption(dependencies()).execute(syntheticScenario(), {
+      hardwareId,
+      settings,
+    })
+
+    // Assert
+    expect(result).toMatchObject({
+      ok: false,
+      error: {
+        code: 'INVALID_SCENARIO',
+        issues: [{ path: `hardwareComparison.hardware.${hardwareId}`, code }],
+      },
+    })
+  })
+})

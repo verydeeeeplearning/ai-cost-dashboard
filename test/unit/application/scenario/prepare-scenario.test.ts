@@ -280,6 +280,31 @@ describe('prepareScenario 하드웨어 대안의 벤치마크 자료', () => {
     expect((error as ApplicationError).code).toBe('REFERENCE_DATA_UNAVAILABLE')
   })
 
+  it('측정 곡선을 적용하지 않은 업무에 하드웨어 대안을 선택하면 INELIGIBLE_OPTION으로 거부한다', async () => {
+    // Arrange
+    const scenario = hardwareScenario(
+      [
+        hardwareOptionInput({
+          workloads: { analysis: { curveId: comparisonCurves.mtpB200.id, operatingPoint: '30' } },
+        }),
+      ],
+      { selection: { chat: 'hw-b200', analysis: 'hw-b200', agent: 'api-flagship' } },
+    )
+
+    // Act
+    const error = await prepareScenario(scenario, dependencies()).catch((caught: unknown) => caught)
+
+    // Assert
+    expect(error).toBeInstanceOf(ApplicationError)
+    expect((error as ApplicationError).issues).toEqual([
+      {
+        path: 'selection.chat',
+        code: 'INELIGIBLE_OPTION',
+        message: '업무 조건을 충족하지 않는 배포 방식이다',
+      },
+    ])
+  })
+
   it.each<[string, HardwareOptionInput, string, string]>([
     [
       '스냅숏이 없음',

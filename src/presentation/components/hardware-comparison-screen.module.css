@@ -383,6 +383,64 @@
   cursor: pointer;
 }
 
+/* 조합에 적용 버튼은 근거 보기 다음에 둔다. */
+.apply {
+  order: 3;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--accent-ink);
+  cursor: pointer;
+}
+
+.apply:hover:not(:disabled) {
+  background: var(--accent-weak);
+}
+
+.apply:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+/*
+ * 적용 결과 상태 영역은 화면 낭독기가 적용 결과를 읽도록 항상 둔다. 문구가 없으면 높이가 0이므로, 운영점 값 영역의
+ * 간격(10px)만큼 올려 행 간격이 늘지 않게 한다.
+ */
+.applyStatus {
+  margin: 0;
+  font-size: 13px;
+  color: var(--good-ink);
+}
+
+.applyStatus:empty {
+  margin-top: -10px;
+}
+
+.applyStatus a {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.applyError {
+  margin: 0;
+  font-size: 13px;
+  color: var(--crit-ink);
+}
+
+.dismiss {
+  font: inherit;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
 .sources {
   grid-area: sources;
   display: flex;

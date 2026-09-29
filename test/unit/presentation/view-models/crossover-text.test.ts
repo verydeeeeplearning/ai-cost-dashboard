@@ -3,6 +3,7 @@ import type { CrossoverViewDto } from '@/application/dtos/crossover-view'
 import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import { crossoverStatement } from '@/presentation/view-models/crossover-text'
 import { measuredCurve, syntheticScenario } from '../../../support/application'
+import { hardwareOptionInput, hardwareScenario } from '../../../support/hardware-options'
 import { crossoverFixture } from '../../../support/presentation'
 
 async function statementOf(settings = {}) {
@@ -73,6 +74,56 @@ describe('crossoverStatement', () => {
     // Assert
     expect(statement.threshold).toBe(
       '이 사용량에서 GPU 임대의 월 비용이 API api-balanced 이하가 되려면 GPU당 월 처리량이 1.3B 토큰 이상이어야 한다. 현재 가정은 GPU당 월 1B 토큰(측정값)이다. 처리량 곡선이 있으면 곡선의 모든 측정점이 같은 비율로 달라진다고 가정한다.',
+    )
+  })
+
+  it('하드웨어 대안은 공통 처리량 가정 대신 측정 곡선의 처리량과 근사값 여부를 현재 처리량으로 알린다', async () => {
+    // Arrange: 월 5B 토큰에서 B200(GPU당 월 2,680,560,000토큰, $4/GPU·시간)은 GPU 2개, 월 $5,840이다.
+    const { overview, view } = await crossoverFixture(
+      { selfHostOptionId: 'hw-b200', operatingCostPerMonth: '0', monthlyTokens: '5000000000' },
+      hardwareScenario(),
+    )
+    const name = (optionId: string) =>
+      overview.options.find((option) => option.optionId === optionId)?.name ?? optionId
+
+    // Act
+    const statement = crossoverStatement(view, name)
+
+    // Assert
+    expect(statement.threshold).toBe(
+      '이 사용량에서 NeoCloud GPU · B200의 월 비용이 API api-balanced 이하가 되려면 GPU당 월 처리량이 5B 토큰 이상이어야 한다. 현재 측정 곡선의 처리량은 GPU당 월 2.68B 토큰(측정 곡선, 근사값)이다.',
+    )
+  })
+
+  it('하드웨어 대안의 측정 곡선 처리량을 산정하지 못하면 산정하지 못했다고 알린다', async () => {
+    // Arrange: chat 업무의 운영점 95토큰/초는 측정 범위(25~90토큰/초) 밖이다.
+    const scenario = hardwareScenario([
+      hardwareOptionInput({
+        workloads: {
+          chat: {
+            curveId: hardwareOptionInput().workloads.chat?.curveId ?? '',
+            operatingPoint: '95',
+          },
+          analysis: {
+            curveId: hardwareOptionInput().workloads.analysis?.curveId ?? '',
+            operatingPoint: '30',
+          },
+        },
+      }),
+    ])
+    const { overview, view } = await crossoverFixture(
+      { selfHostOptionId: 'hw-b200', operatingCostPerMonth: '0', monthlyTokens: '5000000000' },
+      scenario,
+    )
+    const name = (optionId: string) =>
+      overview.options.find((option) => option.optionId === optionId)?.name ?? optionId
+
+    // Act
+    const statement = crossoverStatement(view, name, { measuredSelfHost: true })
+
+    // Assert
+    expect(statement.threshold).toBe(
+      '이 사용량에서 NeoCloud GPU · B200의 월 비용이 API api-balanced 이하가 되려면 GPU당 월 처리량이 5B 토큰 이상이어야 한다. 측정 범위 밖 운영점이 있어 측정 곡선의 처리량을 산정하지 못했다.',
     )
   })
 

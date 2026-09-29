@@ -11,6 +11,7 @@ import type { RequestContext } from '@/application/platform/request-context'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { recordAuditEvent } from '@/application/platform/audit-recorder'
 import { assertQuota, type RevisionWriter } from '@/application/platform/revision-writer'
+import { hardwareSourcesOf, type HardwareSources } from '@/application/scenario/hardware-references'
 import { prepareScenario } from '@/application/scenario/prepare-scenario'
 import { assessExperiments } from '@/application/scenario/experiment-settings'
 import { assertProjectWritable } from '@/domain/platform/projects/project'
@@ -27,7 +28,7 @@ export interface CreateExperimentRequest {
 }
 export class CreateOptimizationExperiment {
   constructor(
-    private readonly dependencies: {
+    private readonly dependencies: HardwareSources & {
       readonly unitOfWork: UnitOfWork<ProjectTransactionalPorts>
       readonly ids: IdGenerator
       readonly writer: RevisionWriter
@@ -68,6 +69,7 @@ export class CreateOptimizationExperiment {
         const calculation = await prepareScenario(prepared.input, {
           referenceData: tx.referenceData,
           hasher: this.dependencies.hasher,
+          ...hardwareSourcesOf(this.dependencies),
         })
         const assessments = assessExperiments(prepared.input, calculation.release)
         const invalid = assessments.flatMap((item) =>

@@ -1,6 +1,7 @@
 import type { ScenarioRepository } from '@/application/ports/scenario-repository'
 import type { ShareStateCodec } from '@/application/ports/share-state-codec'
 import { AnalyzeCrossover } from '@/application/use-cases/analyze-crossover'
+import { ApplyHardwareOption } from '@/application/use-cases/apply-hardware-option'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
 import { BuildReport } from '@/application/use-cases/build-report'
 import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
@@ -55,6 +56,7 @@ export interface Container {
   readonly importThroughputMeasurements: ImportThroughputMeasurements
   readonly listModelCatalog: ListModelCatalog
   readonly compareHardware: CompareHardware
+  readonly applyHardwareOption: ApplyHardwareOption
   readonly shareStateCodec: ShareStateCodec
   readonly scenarioRepository: ScenarioRepository
 }
@@ -85,6 +87,7 @@ export function createContainer(options: ContainerOptions = {}): Container {
   const candidates = createBundledCandidateRepository()
   // 하드웨어 대안이 있는 시나리오만 벤치마크 스냅숏을 불러온다. 하드웨어 대안이 없으면 스냅숏을 조회하지 않는다.
   const dependencies = { referenceData, hasher: new Sha256Hasher(), benchmarks, candidates }
+  const prices = createBundledGpuPriceRepository()
   const scenarios = new LocalStorageScenarioRepository(
     options.storage ?? (() => globalThis.localStorage),
   )
@@ -116,10 +119,8 @@ export function createContainer(options: ContainerOptions = {}): Container {
       parser: new ThroughputCsvParser(),
     }),
     listModelCatalog: new ListModelCatalog({ referenceData, catalogs, benchmarks, candidates }),
-    compareHardware: new CompareHardware({
-      ...dependencies,
-      prices: createBundledGpuPriceRepository(),
-    }),
+    compareHardware: new CompareHardware({ ...dependencies, prices }),
+    applyHardwareOption: new ApplyHardwareOption({ ...dependencies, prices }),
     shareStateCodec: new UrlShareStateCodec(),
     scenarioRepository: scenarios,
   })

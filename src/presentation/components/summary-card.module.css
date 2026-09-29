@@ -68,3 +68,34 @@
   font-size: 12px;
   color: var(--muted);
 }
+
+/* 카드 안에서 앞 내용과 구분하는 하위 구획이다. 예를 들어 전환 조건 카드의 하드웨어 대안별 목록이다. */
+.subsection {
+  display: grid;
+  gap: 8px;
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.card .itemHeading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+/* 충족 여부는 색과 함께 문구로 구분한다. */
+.status {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.status[data-status='met'] {
+  color: var(--good-ink);
+}
+
+.status[data-status='unknown'] {
+  color: var(--warn-ink);
+}

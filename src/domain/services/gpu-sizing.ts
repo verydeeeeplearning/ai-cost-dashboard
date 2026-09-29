@@ -92,6 +92,9 @@ interface CurveLoad {
 /** 10^12다. 소수점 이하 12자리 값을 정수로 바꿔 곱셈과 나눗셈을 반올림 없이 계산한다. */
 const EXACT_SCALE = Decimal.fromInteger(10n ** 12n)
 
+/** 1토큰 단위 반올림에 더하는 값이다. */
+const HALF = Decimal.parse('0.5')
+
 /**
  * 필요 GPU 수를 산정한다. 필요 GPU 수 = 올림(Σ 업무별 월 토큰 × 여유율 ÷ 업무에 적용하는 GPU당 월 처리량)이고,
  * 단위 크기의 배수로 다시 올림한다. 업무에 적용하는 처리량은 응답 속도 목표가 있고 처리량 곡선이 있으면
@@ -268,6 +271,38 @@ function sizeByWorkloadCurves(input: GpuSizingInput, measured: MeasuredCapacity)
     return unknownSizing(REASON_CODES.responseSpeedUnsupported, ['throughputCurve'], evidence)
   }
   return sizeGroups(groupByThroughput(supported, headroomFactor), gpusPerUnit, evidence)
+}
+
+/**
+ * 업무별 측정 곡선으로 부하 전체를 처리할 때의 GPU당 월 처리량이다. 업무별 처리량의 토큰 가중 조화 평균(Σ 월 토큰 ÷
+ * Σ(업무 월 토큰 ÷ 업무 처리량))이므로, 이 처리량을 모든 업무에 적용하면 업무별 곡선으로 산정한 GPU 수와 같다.
+ * 처리량이 모두 같으면 그 처리량이고, 다르면 1토큰 단위로 반올림한다. 수요가 없거나, 수요가 있는 업무 중 곡선이
+ * 없거나 운영점의 처리량을 산정할 수 없는 업무가 있으면 값이 없다.
+ */
+export function measuredThroughputOf(
+  measured: MeasuredCapacity,
+  loads: readonly GpuLoad[],
+): Decimal | undefined {
+  validateLoads(loads)
+  const demanding = loads.filter(({ monthlyTokens }) => monthlyTokens.isPositive())
+  const supported = demanding.flatMap((load) => {
+    const { throughput } = curveLoadOf(load, measured)
+    return throughput === undefined || throughput.isZero() ? [] : [{ load, throughput }]
+  })
+  if (supported.length === 0 || supported.length < demanding.length) {
+    return undefined
+  }
+  const groups = groupByThroughput(supported, Decimal.ONE)
+  const [first] = groups
+  if (first !== undefined && groups.length === 1) {
+    return first.throughput
+  }
+  const tokens = groups.reduce((sum, { load }) => sum.plus(load), Decimal.ZERO)
+  const gpuMonths = groups.reduce(
+    (sum, { load, throughput }) => sum.plus(load.dividedBy(throughput)),
+    Decimal.ZERO,
+  )
+  return tokens.dividedBy(gpuMonths).plus(HALF).floor()
 }
 
 /** 부하의 업무 곡선에서 운영점의 초당 토큰과 월 처리량을 구한다. */

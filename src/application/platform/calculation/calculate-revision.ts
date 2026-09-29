@@ -9,6 +9,7 @@ import type {
   CatalogMetadataReader,
 } from '@/application/platform/ports/catalog-metadata'
 import type { RunInsert } from '@/application/platform/ports/project-repositories'
+import type { HardwareSources } from '@/application/scenario/hardware-references'
 import { prepareScenario, type PreparedScenario } from '@/application/scenario/prepare-scenario'
 import { reportOf } from '@/application/use-cases/build-report'
 import type { ReportDto } from '@/application/dtos/report'
@@ -28,7 +29,8 @@ export interface CalculateRevisionRequest {
   readonly createdAt: Date
 }
 
-export interface CalculateRevisionDependencies {
+/** 하드웨어 대안의 벤치마크 저장소는 브라우저 계산과 같은 번들 스냅숏을 사용해야 같은 결과를 만든다. */
+export interface CalculateRevisionDependencies extends HardwareSources {
   readonly referenceData: ReferenceDataRepository
   readonly hasher: Hasher
   readonly catalogMetadata: CatalogMetadataReader

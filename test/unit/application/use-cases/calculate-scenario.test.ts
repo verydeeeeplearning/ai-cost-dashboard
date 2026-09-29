@@ -17,6 +17,13 @@ import {
   twoSetRepository,
   withWorkload,
 } from '../../../support/application'
+import {
+  comparisonCurves,
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import { hardwareOptionInput, hardwareScenario } from '../../../support/hardware-options'
 import { d } from '../../../support/values'
 import { priceRevisionInput } from '../../../support/price-revision'
 
@@ -584,5 +591,140 @@ describe('CalculateScenario 표시 통화', () => {
     expect(overview.exchangeRates).toEqual([
       { currency: 'KRW', rate: '1300', asOf: '2026-09-25', sourceRef: 'Rates!KRW' },
     ])
+  })
+})
+
+describe('CalculateScenario 하드웨어 대안', () => {
+  const curveSource =
+    'SemiAnalysis InferenceX™ · inferencex-2026-09-29 · b200 sglang mtp fp8 · 1024/1024 · 2026-09-18'
+
+  async function hardwareOverviewOf(scenario = hardwareScenario()) {
+    const calculate = new CalculateScenario({
+      referenceData: new FakeReferenceDataRepository(),
+      hasher: new FakeHasher(),
+      benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+      candidates: new FakeSelfHostCandidateRepository(),
+    })
+    const result = await calculate.execute(scenario)
+    if (!result.ok) throw new Error(JSON.stringify(result.error))
+    return result.value
+  }
+
+  it('하드웨어 대안을 기준정보 대안 뒤에 두고 하드웨어, 호스팅, 입력한 가격의 단가 조건을 반환한다', async () => {
+    // Act
+    const { options, pricingCondition } = await hardwareOverviewOf()
+
+    // Assert
+    expect(options.map(({ optionId }) => optionId)).toEqual([
+      'api-basic',
+      'api-balanced',
+      'api-flagship',
+      'gpu-rental',
+      'gpu-instance',
+      'hw-b200',
+    ])
+    expect(pricingCondition).toBe('reserved_1_year')
+    const hardware = options.at(-1)
+    expect(hardware).toMatchObject({
+      optionId: 'hw-b200',
+      name: 'NeoCloud GPU · B200',
+      model: 'Alpha-Bench',
+      kind: 'gpu',
+      hosting: 'neocloud',
+      hardware: 'B200',
+      qualityTier: 'balanced',
+      dataEnvironment: 'self_managed',
+      pricingCondition: 'on_demand',
+      priced: true,
+      responseSpeed: { status: 'unknown' },
+    })
+    expect(hardware?.boundary).toEqual(
+      options.find(({ optionId }) => optionId === 'gpu-rental')?.boundary,
+    )
+    expect(options.find(({ optionId }) => optionId === 'gpu-rental')).not.toHaveProperty(
+      'hardwareOption',
+    )
+  })
+
+  it('하드웨어 대안의 가격 출처와 업무별 측정 곡선의 출처, 운영점, 측정 범위, 근사 여부를 반환한다', async () => {
+    // Arrange
+    const scenario = withWorkload(hardwareScenario(), 'analysis', {
+      responseTarget: RESPONSE_TARGET_50,
+    })
+
+    // Act
+    const { options } = await hardwareOverviewOf(scenario)
+
+    // Assert
+    const curve = {
+      curveId: comparisonCurves.mtpB200.id,
+      range: { min: '25', max: '90' },
+      measuredLength: { isl: 1024, osl: 1024 },
+      approximated: true,
+      measuredAt: '2026-09-18',
+      runUrl: 'https://github.com/SemiAnalysisAI/InferenceX/actions/runs/1',
+      sourceRef: curveSource,
+    }
+    expect(options.find(({ optionId }) => optionId === 'hw-b200')?.hardwareOption).toEqual({
+      hardwareId: 'b200',
+      vendor: 'nvidia',
+      modelKey: 'alpha-bench',
+      precision: 'fp8',
+      gpusPerUnit: '1',
+      price: {
+        hourlyPerGpu: { amount: '4', currency: 'USD' },
+        source: 'public_list',
+        pricingCondition: 'on_demand',
+        entryId: 'lambda-b200',
+        sourceRef: 'https://prices.example.com/lambda-b200',
+        asOf: '2026-09-29',
+      },
+      snapshot: {
+        name: 'SemiAnalysis InferenceX™',
+        snapshotId: 'inferencex-2026-09-29',
+        retrievedAt: '2026-09-29',
+      },
+      workloads: [
+        { workloadId: 'chat', operatingPoint: '30', operatingPointSource: 'input', ...curve },
+        {
+          workloadId: 'analysis',
+          operatingPoint: '50',
+          operatingPointSource: 'workload_target',
+          ...curve,
+        },
+      ],
+    })
+  })
+
+  it('업무 길이와 측정 길이가 같은 곡선은 근사값이 아니고, 조직 견적은 가격 출처와 조회일이 없다', async () => {
+    // Arrange
+    const scenario = withWorkload(
+      hardwareScenario([
+        hardwareOptionInput({
+          price: { hourlyPerGpu: '3.5', source: 'org_quote', pricingCondition: 'reserved_1_year' },
+          workloads: { chat: { curveId: comparisonCurves.mtpB200.id, operatingPoint: '30' } },
+        }),
+      ]),
+      'chat',
+      { demand: { inputTokensPerRequest: '1024', outputTokensPerRequest: '1024' } },
+    )
+
+    // Act
+    const { options } = await hardwareOverviewOf(scenario)
+
+    // Assert
+    const hardware = options.find(({ optionId }) => optionId === 'hw-b200')
+    expect(hardware?.pricingCondition).toBe('reserved_1_year')
+    expect(hardware?.hardwareOption?.price).toEqual({
+      hourlyPerGpu: { amount: '3.5', currency: 'USD' },
+      source: 'org_quote',
+      pricingCondition: 'reserved_1_year',
+    })
+    expect(
+      hardware?.hardwareOption?.workloads.map(({ workloadId, approximated }) => [
+        workloadId,
+        approximated,
+      ]),
+    ).toEqual([['chat', false]])
   })
 })

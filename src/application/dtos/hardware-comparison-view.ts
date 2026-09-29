@@ -4,7 +4,7 @@ import type {
   EvidenceDto,
   MoneyDto,
 } from '@/application/dtos/common'
-import type { QualityTier } from '@/application/dtos/scenario-input'
+import type { QualityTier, ScenarioInput } from '@/application/dtos/scenario-input'
 
 /** 하드웨어 1종의 조작 값이다. 값을 비우면 가격 선택 규칙과 곡선 선택 규칙의 기본값을 사용한다. */
 export interface HardwareSettings {
@@ -226,4 +226,19 @@ export interface HardwareComparisonViewDto {
   readonly crossings: readonly CostCrossingDto[]
   /** 같은 등급의 API 대안이 없으면 없다. */
   readonly apiBaseline?: ApiBaselineDto
+}
+
+/** 비교 화면의 하드웨어를 업무에 적용하는 요청이다. settings는 비교 화면의 현재 조작 값이다. */
+export interface ApplyHardwareRequest {
+  readonly hardwareId: string
+  readonly settings: HardwareComparisonSettings
+}
+
+/** 비교 화면의 하드웨어를 업무에 적용한 결과다. 화면은 scenario로 시나리오를 바꾸고 다른 화면을 다시 계산한다. */
+export interface AppliedHardwareOptionDto {
+  readonly scenario: ScenarioInput
+  readonly optionId: string
+  /** 계산 모델의 대안 이름이다. 예를 들어 'NeoCloud GPU · B200'이다. */
+  readonly optionName: string
+  readonly workloadId: string
 }

@@ -211,6 +211,9 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
         </section>
         <TippingPointCard
           {...(summary.tippingPoint === undefined ? {} : { tippingPoint: summary.tippingPoint })}
+          {...(summary.hardwareTippingPoints === undefined
+            ? {}
+            : { hardware: summary.hardwareTippingPoints })}
           optionName={context.optionName}
           periodLabel={periodLabel}
         />

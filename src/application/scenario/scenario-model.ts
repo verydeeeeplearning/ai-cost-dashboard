@@ -284,7 +284,7 @@ interface HardwareContext {
 }
 
 /** 하드웨어 대안 하나가 참조하는 스냅숏, 후보 모델, 하드웨어다. */
-interface HardwareSource {
+export interface HardwareSource {
   readonly snapshot: BenchmarkSnapshot
   readonly candidate: SelfHostCandidate
   readonly device: BenchmarkHardware
@@ -308,7 +308,8 @@ function hardwareOptionsOf(
   })
 }
 
-function hardwareSourceOf(
+/** 하드웨어 대안이 참조하는 스냅숏, 후보 모델, 하드웨어를 찾는다. 시나리오 준비가 참조를 검사한 뒤에 호출한다. */
+export function hardwareSourceOf(
   item: HardwareOptionInput,
   hardware: HardwareReferences | undefined,
 ): HardwareSource {
@@ -343,12 +344,7 @@ function hardwareOptionOf(
   context: HardwareContext,
 ): GpuDeploymentOption {
   const { release } = context
-  const template = release.options.find(
-    (option): option is GpuOptionTemplate =>
-      option.kind === 'gpu' &&
-      option.acquisition.kind === 'rental' &&
-      option.hosting === item.hosting,
-  )
+  const template = rentalTemplateOf(release, item.hosting)
   const { headroomFactor, utilization } = release.gpuSizing
   const { price } = item
   const priceSourceRef =
@@ -401,6 +397,20 @@ function hardwareOptionOf(
 }
 
 /**
+ * 하드웨어 대안과 호스팅이 같은 기준정보의 GPU 임대 대안이다. 하드웨어 대안은 이 대안의 반복 비용, 가격 포함 요소,
+ * 운영 준비 조건을 사용한다. 같은 호스팅의 임대 대안이 없으면 값이 없다.
+ */
+export function rentalTemplateOf(
+  release: ScopedRelease,
+  hosting: HardwareOptionHosting,
+): GpuOptionTemplate | undefined {
+  return release.options.find(
+    (option): option is GpuOptionTemplate =>
+      option.kind === 'gpu' && option.acquisition.kind === 'rental' && option.hosting === hosting,
+  )
+}
+
+/**
  * 업무 하나의 측정 곡선이다. 업무의 요청당 입력·출력 토큰이 곡선의 측정 길이(ISL/OSL)와 다르면 근사값이다(D2).
  * 처리량 민감도의 배수는 근사 곡선에만 적용한다. 측정 길이와 같은 곡선은 측정값이므로 바꾸지 않는다.
  */
@@ -436,7 +446,7 @@ function workloadCurveOf(
 }
 
 /** 곡선의 출처 문구다. 스냅숏의 출처와 ID, 하드웨어 구성, 측정 길이(ISL/OSL), 측정일이다. */
-function curveSourceRefOf(snapshot: BenchmarkSnapshot, curve: SnapshotCurve): string {
+export function curveSourceRefOf(snapshot: BenchmarkSnapshot, curve: SnapshotCurve): string {
   const { key } = curve
   const configuration = [
     key.hardwareId,

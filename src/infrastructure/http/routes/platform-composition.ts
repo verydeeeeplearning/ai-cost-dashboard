@@ -106,6 +106,7 @@ function projectDependencies(): ProjectApiDependencies {
     parser: new ScenarioInputParserAdapter(),
     timer: { nowMs: () => performance.now() },
     commitSha: process.env.VERCEL_GIT_COMMIT_SHA ?? null,
+    ...container.hardware,
     csv: new CsvResultExporter(),
     json: new JsonResultExporter(),
     ...(database.ok

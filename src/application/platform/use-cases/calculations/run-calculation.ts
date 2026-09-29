@@ -13,6 +13,7 @@ import type {
 } from '@/application/platform/ports/unit-of-work'
 import type { RequestContext } from '@/application/platform/request-context'
 import { assertQuota } from '@/application/platform/revision-writer'
+import { hardwareSourcesOf, type HardwareSources } from '@/application/scenario/hardware-references'
 import { prepareScenario } from '@/application/scenario/prepare-scenario'
 import { withProjectTransaction } from '../projects/project-context'
 import { calculationRunDto, requireRevision } from './calculation-context'
@@ -22,7 +23,7 @@ export interface RunCalculationRequest {
   readonly releaseId?: string
   readonly engineVersion?: string
 }
-export interface RunCalculationDependencies {
+export interface RunCalculationDependencies extends HardwareSources {
   readonly unitOfWork: UnitOfWork<ProjectTransactionalPorts>
   readonly ids: IdGenerator
   readonly hasher: Hasher
@@ -69,6 +70,7 @@ export class RunCalculation {
             await prepareScenario(input, {
               referenceData: tx.referenceData,
               hasher: this.dependencies.hasher,
+              ...hardwareSourcesOf(this.dependencies),
             })
           ).record.runId
         } catch {

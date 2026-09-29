@@ -1,4 +1,8 @@
-import type { RentalPricingCondition, ScenarioInput } from '@/application/dtos/scenario-input'
+import type {
+  HardwareOptionInput,
+  RentalPricingCondition,
+  ScenarioInput,
+} from '@/application/dtos/scenario-input'
 import type {
   DemandAssumptionDto,
   OptionOverviewDto,
@@ -10,6 +14,7 @@ import type {
 import type { Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
 import { toEvidenceDto } from '@/application/mappers/domain-dto'
+import { toHardwareOptionDto } from '@/application/mappers/hardware-option-dto'
 import { SOURCE_CURRENCY_DISPLAY } from '@/application/mappers/money-display'
 import { toThroughputDto } from '@/application/mappers/throughput-dto'
 import {
@@ -27,8 +32,11 @@ import {
   type PreparedScenario,
   type ScenarioDependencies,
 } from '@/application/scenario/prepare-scenario'
+import { required } from '@/application/scenario/required'
 import {
+  hardwareSourceOf,
   isPriced,
+  rentalTemplateOf,
   type ScenarioModel,
   type ScenarioWorkload,
 } from '@/application/scenario/scenario-model'
@@ -78,20 +86,16 @@ export function toScenarioOverview({
       employees: period.employees.toString(),
     })),
     workloads: model.workloadEntries.map((entry) => workloadOverview(model, entry)),
-    options: release.options.flatMap((template) =>
-      model.options
-        .filter(({ id }) => id === template.id)
-        .map((option) => {
-          const selected = model.workloads.filter(
-            ({ id }) => model.input.selection[id] === option.id,
-          )
-          const priced =
-            selected.length === 0
-              ? isPriced(option, model.workloads)
-              : selected.every((workload) => isPriced(option, [workload]))
-          return optionOverview(template, option, pricingCondition, priced)
-        }),
-    ),
+    options: [
+      ...release.options.flatMap((template) =>
+        model.options
+          .filter(({ id }) => id === template.id)
+          .map((option) =>
+            optionOverview(template, option, pricingCondition, pricedIn(model, option)),
+          ),
+      ),
+      ...(model.input.hardwareOptions ?? []).map((item) => hardwareOptionOverview(model, item)),
+    ],
     throughput: toThroughputDto(model.throughput),
     exchangeRates: release.exchangeRates.map((rate) => ({
       currency: rate.currency,
@@ -147,6 +151,49 @@ function workloadOverview(
         monthlyTotalTokens: totalTokens(demand.result.monthly).toString(),
         evidence: toEvidenceDto(demand.result.evidence),
       })),
+  }
+}
+
+/** 대안을 선택한 업무가 있으면 그 업무 모두의 단가가, 없으면 어느 업무의 단가든 있으면 단가를 확인한 대안이다. */
+function pricedIn(model: ScenarioModel, option: DeploymentOption): boolean {
+  const selected = model.workloads.filter(({ id }) => model.input.selection[id] === option.id)
+  return selected.length === 0
+    ? isPriced(option, model.workloads)
+    : selected.every((workload) => isPriced(option, [workload]))
+}
+
+/**
+ * 하드웨어 대안의 표시 정보다. 이름, 품질 등급, 비용 포함 범위는 계산용 대안에서, 모델 이름과 하드웨어 이름은 벤치마크
+ * 자료에서 가져온다. 단가 조건은 입력한 가격의 조건이고, 운영 준비 조건의 설명은 호스팅이 같은 기준정보 임대 대안의
+ * 설명이다. 최대 응답 속도는 업무마다 곡선이 다르므로 미확인으로 두고, 업무별 측정 범위를 hardwareOption에 담는다.
+ */
+function hardwareOptionOverview(
+  model: ScenarioModel,
+  item: HardwareOptionInput,
+): OptionOverviewDto {
+  const option = required(
+    model.options.find(
+      (candidate): candidate is GpuDeploymentOption =>
+        candidate.kind === 'gpu' && candidate.id === item.optionId,
+    ),
+    `options.${item.optionId}`,
+  )
+  const { candidate, device } = hardwareSourceOf(item, model.hardware)
+  return {
+    optionId: option.id,
+    name: option.name,
+    model: candidate.benchmarkModelName,
+    kind: 'gpu',
+    hosting: item.hosting,
+    hardware: device.name,
+    qualityTier: option.qualityTier,
+    dataEnvironment: option.dataEnvironment,
+    pricingCondition: item.price.pricingCondition,
+    priced: pricedIn(model, option),
+    boundary: costBoundaryOf(option),
+    readiness: readinessOverview(rentalTemplateOf(model.release, item.hosting)?.readiness, option),
+    responseSpeed: { status: 'unknown' },
+    hardwareOption: toHardwareOptionDto(model, item, option),
   }
 }
 
@@ -225,7 +272,7 @@ function optionOverview(
     dataEnvironment: template.dataEnvironment,
     priced,
     boundary: costBoundaryOf(option),
-    readiness: readinessOverview(template, option),
+    readiness: readinessOverview(template.readiness, option),
     responseSpeed: responseSpeedOverview(pair),
   }
   switch (pair.kind) {
@@ -325,13 +372,13 @@ function responseSpeedSourceOf(pair: OptionPair): string | undefined {
  * 관련 자료의 원본 위치를 함께 반환한다.
  */
 function readinessOverview(
-  template: DeploymentOptionTemplate,
+  references: DeploymentOptionTemplate['readiness'],
   option: DeploymentOption,
 ): Readonly<Record<ReadinessField, ReadinessDto>> {
   const statuses = readinessOf(option)
   const item = (field: ReadinessField): ReadinessDto => {
     const status = statuses[field]
-    const reference = template.readiness?.[field]
+    const reference = references?.[field]
     const described = reference?.note === undefined ? {} : { note: reference.note }
     if (status.status === 'unknown') {
       const related = reference?.sourceRef === undefined ? {} : { sourceRef: reference.sourceRef }

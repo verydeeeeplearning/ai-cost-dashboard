@@ -16,6 +16,12 @@ import {
   releaseWithDiscounts,
   syntheticScenario,
 } from '../../../support/application'
+import {
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import { hardwareScenario } from '../../../support/hardware-options'
 import { experimentsFixture, OVERLAPPING_EXPERIMENTS } from '../../../support/presentation'
 
 function setup(
@@ -695,5 +701,48 @@ describe('ExperimentsScreen 근거 보기', () => {
       screen.getByRole('button', { name: '업무 chat 실험별 금액 근거 보기' }),
     ).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: /실험 결과 근거 보기$/ })).not.toBeInTheDocument()
+  })
+})
+
+describe('ExperimentsScreen 하드웨어 대안', () => {
+  it('모델 구성 실험의 하위 대안 선택지에는 좌석형 대안과 하드웨어 대안을 두지 않는다', async () => {
+    // Arrange
+    const dependencies = {
+      referenceData: new FakeReferenceDataRepository(),
+      hasher: new FakeHasher(),
+      benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+      candidates: new FakeSelfHostCandidateRepository(),
+    }
+    const calculate = new CalculateScenario(dependencies)
+    const run = new RunOptimizationExperiments(dependencies)
+    render(
+      <ExperimentsScreen
+        initialScenario={hardwareScenario()}
+        services={{
+          calculateScenario: (input) => calculate.execute(input),
+          runExperiments: (input) => run.execute(input),
+        }}
+        onScenarioChange={vi.fn()}
+        onStartWithDefault={vi.fn()}
+      />,
+    )
+    const user = userEvent.setup()
+
+    // Act
+    await user.click(await screen.findByRole('checkbox', { name: '모델 구성 실험 켜기' }))
+
+    // Assert
+    const routing = screen.getByRole('region', { name: '모델 구성' })
+    const choices = within(within(routing).getByLabelText('하위 대안'))
+      .getAllByRole('option')
+      .map((option) => option.getAttribute('value'))
+    expect(choices).toEqual([
+      '',
+      'api-basic',
+      'api-balanced',
+      'api-flagship',
+      'gpu-rental',
+      'gpu-instance',
+    ])
   })
 })

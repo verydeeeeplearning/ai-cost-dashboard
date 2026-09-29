@@ -272,8 +272,9 @@ function CardBody({
             onChange={(event) => onValueChange(spec.field, event.target.value)}
           >
             <option value="">{copy.routedPlaceholder}</option>
+            {/* 좌석형 대안은 토큰 단위 사용량을 옮길 수 없고, 하드웨어 대안은 곡선을 적용한 업무에만 쓴다. */}
             {options
-              .filter((option) => option.kind !== 'seat')
+              .filter((option) => option.kind !== 'seat' && option.hardwareOption === undefined)
               .map((option) => (
                 <option key={option.optionId} value={option.optionId}>
                   {copy.routedOption(option.name, tierLabel(option.qualityTier))}

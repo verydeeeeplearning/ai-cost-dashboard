@@ -12,6 +12,7 @@ import {
   PROJECT_OTHER_ORG,
 } from '../../../../../support/platform-project-fakes'
 import { releaseWithRentalSoftwareFee } from '../../../../../support/application'
+import { hardwareScenario } from '../../../../../support/hardware-options'
 import type { ScopedRelease } from '@/application/reference-data/reference-release'
 
 async function setup(release?: ScopedRelease) {
@@ -244,6 +245,31 @@ describe('승인 예산 유스케이스 U43~U47', () => {
         experiments: {},
       }),
     ).rejects.toMatchObject({ code: 'SCENARIO_NAME_TAKEN' })
+  })
+  it('형식 4 개정본에서 만든 실험 시나리오도 같은 스냅숏으로 실험 설정을 검사하고 계산한다', async () => {
+    const f = createProjectFakes(),
+      scenario = f.seedScenario()
+    const base = await f.unitOfWork.run(async (tx) =>
+      f.writer.write(
+        f.context,
+        scenario,
+        await f.writer.prepare({ input: hardwareScenario() }, tx),
+        tx,
+      ),
+    )
+    const result = await new CreateOptimizationExperiment(f).execute(f.context, {
+      baseRevisionId: base.revision.id,
+      name: '하드웨어 대안 실험',
+      experiments: {
+        contextReduction: { enabled: true, workloadIds: ['chat'], reduction: '0.25' },
+      },
+    })
+    expect(result).toMatchObject({
+      status: 'calculated',
+      pendingInputs: [],
+      run: { status: 'completed' },
+      scenario: { forkedFrom: { purpose: 'experiment' } },
+    })
   })
   it('최신 개정에 실행이 없으면, 다른 개정의 실행으로 대신 비교하지 않는다', async () => {
     const f = await setup(),

@@ -21,11 +21,12 @@ import {
   withWorkload,
 } from '../../../support/application'
 import {
+  comparisonCurves,
   comparisonSnapshot,
   FakeBenchmarkRepository,
   FakeSelfHostCandidateRepository,
 } from '../../../support/benchmarks'
-import { hardwareScenario } from '../../../support/hardware-options'
+import { hardwareOptionInput, hardwareScenario } from '../../../support/hardware-options'
 import { PARITY_SCENARIOS } from '../../../support/scenarios'
 import { d } from '../../../support/values'
 
@@ -497,6 +498,100 @@ describe('ComposeDecisionSummary 하드웨어 대안', () => {
       expect(statement.reasons.map(({ code }) => code)).not.toContain('ESTIMATED_THROUGHPUT')
       expect(statement.conditions).toEqual([])
     }
+  })
+
+  /**
+   * 2년차 직원 200,000명의 시나리오다. chat(월 400억 토큰)과 analysis(월 100억 토큰)의 사용량은 월 500억 토큰이고,
+   * 같은 등급(balanced) API의 월 비용은 $36,000이다. B200 대안은 GPU당 월 2,680,560,000토큰이므로 GPU 19개가
+   * 필요하다. 시간당 $4이면 월 $55,480, $1이면 월 $13,870이고, 운영 고정비 월 $1,000을 더한다.
+   */
+  const largeUsage = (options = [hardwareOptionInput(), lowPriceOption()]): ScenarioInput =>
+    hardwareScenario(options, {
+      periods: [
+        { periodId: 'Y1', employees: '1000' },
+        { periodId: 'Y2', employees: '200000' },
+      ],
+    })
+
+  function lowPriceOption() {
+    return hardwareOptionInput({
+      optionId: 'hw-b200-low',
+      price: { hourlyPerGpu: '1', source: 'org_quote', pricingCondition: 'on_demand' },
+    })
+  }
+
+  const money = (amount: string) => ({ amount, currency: 'USD' })
+
+  it('결론이 달라지는 조건은 하드웨어 대안마다 입력한 가격의 처리량 임계값과 측정 곡선 기준 충족 여부를 반환한다', async () => {
+    // Act
+    const summary = await hardwareSummaryOf(largeUsage())
+
+    // Assert
+    const common = {
+      apiOptionId: 'api-balanced',
+      periodId: 'Y2',
+      monthlyTokens: '50000000000',
+      measured: { tokensPerGpuPerMonth: '2680560000', approximated: true },
+      apiCost: usd('36000'),
+      operatingCostPerMonth: usd('1000'),
+    }
+    expect(summary.hardwareTippingPoints).toEqual([
+      {
+        optionId: 'hw-b200',
+        ...common,
+        selfHostCost: usd('56480'),
+        status: 'not_met',
+        result: {
+          status: 'found',
+          tokensPerGpuPerMonth: '4600000000',
+          selfHostCost: money('33120'),
+          apiCost: money('36000'),
+        },
+      },
+      {
+        optionId: 'hw-b200-low',
+        ...common,
+        selfHostCost: usd('14870'),
+        status: 'met',
+        result: {
+          status: 'found',
+          tokensPerGpuPerMonth: '1100000000',
+          selfHostCost: money('34580'),
+          apiCost: money('36000'),
+        },
+      },
+    ])
+  })
+
+  it('측정 범위 밖 운영점이 있어 측정 곡선의 월 비용을 산정하지 못한 하드웨어 대안은 충족 여부가 미확인이다', async () => {
+    // Arrange
+    const outOfRange = hardwareOptionInput({
+      workloads: {
+        chat: { curveId: comparisonCurves.mtpB200.id, operatingPoint: '95' },
+        analysis: { curveId: comparisonCurves.mtpB200.id, operatingPoint: '30' },
+      },
+    })
+
+    // Act
+    const summary = await hardwareSummaryOf(largeUsage([outOfRange]))
+
+    // Assert
+    const [tipping] = summary.hardwareTippingPoints ?? []
+    expect(tipping).toMatchObject({
+      optionId: 'hw-b200',
+      status: 'unknown',
+      selfHostCost: { status: 'unknown', reasonCode: 'RESPONSE_SPEED_UNSUPPORTED' },
+      result: { status: 'found', tokensPerGpuPerMonth: '4600000000' },
+    })
+    expect(tipping).not.toHaveProperty('measured')
+  })
+
+  it('하드웨어 대안이 없는 시나리오의 요약에는 하드웨어별 전환 조건이 없다', async () => {
+    // Act
+    const summary = await summaryOf()
+
+    // Assert
+    expect(summary).not.toHaveProperty('hardwareTippingPoints')
   })
 
   it('업무 길이와 측정 길이가 같은 곡선의 하드웨어 대안은 근사 처리량 사유가 없다', async () => {

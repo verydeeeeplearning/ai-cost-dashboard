@@ -49,6 +49,11 @@ export interface PrepareOptions {
   /** 유스케이스별 추가 입력의 검사다. 시나리오 입력과 같은 기준정보 릴리스로 검사한다. */
   readonly validate?: (release: ScopedRelease) => readonly FieldIssue[]
   /**
+   * 계산 모델이 필요한 추가 입력의 검사다. 선택 조합 검사와 함께 실행한다. 예를 들어 하드웨어 대안의 품질 등급은
+   * 벤치마크 자료로 정하므로, 하드웨어 대안을 지정하는 추가 입력은 계산 모델로 검사한다.
+   */
+  readonly validateModel?: (model: ScenarioModel) => readonly FieldIssue[]
+  /**
    * 유스케이스별 추가 입력의 정규 형태다. 검사를 통과한 뒤 호출하며, 결과를 입력 해시에 포함한다.
    * 추가 입력이 계산을 바꾸지 않으면 null을 반환해 다른 화면과 같은 계산 실행 ID를 사용하게 한다.
    */
@@ -74,7 +79,7 @@ export async function prepareScenario(
   const hardware = await loadHardwareReferences(input, dependencies)
   rejectIssues(hardware?.issues ?? [])
   const model = buildScenarioModel(input, release, {}, hardware?.references)
-  rejectIssues(validateSelections(model))
+  rejectIssues([...validateSelections(model), ...(options.validateModel?.(model) ?? [])])
   const conversion = currencyConversionFor(input, release)
   const assumptions = calculationHashAssumptions(
     input,

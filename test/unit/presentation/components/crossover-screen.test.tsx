@@ -16,6 +16,12 @@ import {
   syntheticScenario,
   withWorkload,
 } from '../../../support/application'
+import {
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import { hardwareScenario } from '../../../support/hardware-options'
 import { crossoverRelease } from '../../../support/presentation'
 
 const measured: ThroughputImportDto = {
@@ -70,6 +76,8 @@ function setup(
   const dependencies = {
     referenceData: new FakeReferenceDataRepository(crossoverRelease()),
     hasher: new FakeHasher(),
+    benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+    candidates: new FakeSelfHostCandidateRepository(),
   }
   const analyze = new AnalyzeCrossover(dependencies)
   const calculate = new CalculateScenario(dependencies)
@@ -446,6 +454,36 @@ describe('CrossoverScreen', () => {
     const dialog = screen.getByRole('dialog', { name: 'GPU 임대 월 비용 근거' })
     expect(within(dialog).getByText('필요 GPU 수')).toBeInTheDocument()
     expect(within(dialog).getByText('GPU 임대 비용')).toBeInTheDocument()
+  })
+})
+
+describe('CrossoverScreen 하드웨어 대안', () => {
+  it('하드웨어 대안을 고르면 측정 곡선의 처리량을 출처로 표시하고, 처리량 입력은 적용하지 않는다고 알린다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    const { analyzeCalls } = setup(success(measured), hardwareScenario())
+
+    // Act
+    await user.selectOptions(await screen.findByLabelText('자체 운영 대안'), 'hw-b200')
+
+    // Assert
+    await waitFor(() =>
+      expect(screen.getByRole('note', { name: '처리량 출처' })).toHaveTextContent(
+        '측정 곡선의 GPU당 월 처리량은 2.68B 토큰(근사값)이다.',
+      ),
+    )
+    const banner = screen.getByRole('note', { name: '처리량 출처' })
+    expect(banner).toHaveAttribute('data-tone', 'info')
+    expect(banner).toHaveTextContent(
+      '선택한 하드웨어 대안은 SemiAnalysis InferenceX™의 업무별 측정 곡선으로 GPU 수를 산정한다.',
+    )
+    const throughput = screen.getByLabelText('GPU당 월 처리량(B 토큰)')
+    expect(throughput).toBeDisabled()
+    expect(throughput).toHaveValue('2.68056')
+    expect(throughput).toHaveAccessibleDescription(
+      '하드웨어 대안은 업무별 측정 곡선으로 GPU 수를 산정하므로 이 값을 적용하지 않는다.',
+    )
+    expect(lastSettings(analyzeCalls)).toEqual({ selfHostOptionId: 'hw-b200' })
   })
 })
 

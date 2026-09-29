@@ -441,6 +441,66 @@ describe('createContainer 모델 목록', () => {
     expect(view.envelope.length).toBeGreaterThan(0)
   })
 
+  it('비교 화면의 B200을 리서치 업무에 적용하면 공개 온디맨드 중앙값 가격과 운영점의 MTP 곡선을 저장하고, 요약을 다시 계산한다', async () => {
+    // Arrange
+    const container = createContainer()
+
+    // Act
+    const applied = valueOf(
+      await container.applyHardwareOption.execute(await defaultScenario(), {
+        hardwareId: 'b200',
+        settings: { workloadId: 'research' },
+      }),
+    )
+    const summary = valueOf(await container.composeDecisionSummary.execute(applied.scenario))
+
+    // Assert: 리서치 업무(요청당 20,000·5,000토큰)는 8k/1k 곡선을 근사값으로 사용하고, 운영점은 모든 측정 하드웨어의
+    // 공통 측정 범위에서 가장 낮은 47토큰/초다.
+    expect(applied).toMatchObject({
+      optionId: 'hw-b200',
+      optionName: 'NeoCloud GPU · B200',
+      workloadId: 'research',
+    })
+    expect(applied.scenario.selection.research).toBe('hw-b200')
+    expect(applied.scenario.hardwareOptions).toMatchObject([
+      {
+        optionId: 'hw-b200',
+        hardwareId: 'b200',
+        hosting: 'neocloud',
+        modelKey: 'qwen3.5',
+        precision: 'fp8',
+        snapshotId: 'inferencex-2026-09-29',
+        gpusPerUnit: '1',
+        price: {
+          hourlyPerGpu: '7.15',
+          source: 'public_list',
+          pricingCondition: 'on_demand',
+          entryId: 'nebius-b200-on-demand',
+        },
+        workloads: {
+          research: {
+            curveId: '["qwen3.5","b200","sglang","fp8","mtp",false,"fixed",8192,1024,"2026-09-18"]',
+            operatingPoint: '47',
+          },
+        },
+      },
+    ])
+    expect(summary.budget.cumulative).toEqual({
+      status: 'calculated',
+      value: { amount: '1561822.944', currency: 'USD' },
+    })
+    expect(summary.recommendedMix?.changes).toEqual([
+      { workloadId: 'research', fromOptionId: 'hw-b200', toOptionId: 'open-api-balanced' },
+    ])
+    expect(
+      summary.hardwareTippingPoints?.map(({ optionId, status, measured }) => [
+        optionId,
+        status,
+        measured?.tokensPerGpuPerMonth,
+      ]),
+    ).toEqual([['hw-b200', 'not_met', '20098253580']])
+  })
+
   it('검토 문서의 예시 조건(Qwen-3.5 FP8 8k/1k, 30토큰/초, 월 143B토큰)에서 B200 조직 견적 $3.70은 GPU 8개와 월 $44,108이다', async () => {
     // Arrange
     const container = createContainer()

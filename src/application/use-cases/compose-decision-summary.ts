@@ -3,6 +3,7 @@ import type {
   BudgetVarianceDto,
   DecisionStatementDto,
   DecisionSummaryDto,
+  HardwareTippingPointDto,
   RecommendedMixDto,
   SummaryKpisDto,
   SummaryPeriodDto,
@@ -16,7 +17,7 @@ import { toEvidenceDto, toRatioDto } from '@/application/mappers/domain-dto'
 import type { MoneyDisplay } from '@/application/mappers/money-display'
 import { toComparabilityDto } from '@/application/mappers/mix-dto'
 import { toThresholdResultDto } from '@/application/mappers/search-dto'
-import { toThroughputDto } from '@/application/mappers/throughput-dto'
+import { toMeasuredThroughputDto, toThroughputDto } from '@/application/mappers/throughput-dto'
 import {
   assessAssumptions,
   outcomeOf,
@@ -34,7 +35,9 @@ import {
   cheapestApiAt,
   crossoverBasisOf,
   crossoverOptionIssues,
+  measuredThroughputAt,
   operatingCostsOf,
+  type CrossoverBasis,
 } from '@/application/scenario/crossover-basis'
 import {
   comparabilityOf,
@@ -51,12 +54,21 @@ import {
 } from '@/application/scenario/prepare-scenario'
 import { required } from '@/application/scenario/required'
 import type { ScenarioModel } from '@/application/scenario/scenario-model'
-import { workloadCurveOf, type DeploymentOption } from '@/domain/entities/deployment-option'
+import {
+  isHardwareOption,
+  workloadCurveOf,
+  type ApiDeploymentOption,
+  type DeploymentOption,
+} from '@/domain/entities/deployment-option'
 import { evaluateDecisionGate, type SubjectCost } from '@/domain/policies/decision-gate'
 import { evaluateEligibility } from '@/domain/policies/eligibility'
 import { compareWithBaseline } from '@/domain/services/baseline-comparison'
 import { compareWithBudget } from '@/domain/services/budget-comparison'
-import { findThroughputThreshold } from '@/domain/services/crossover'
+import {
+  findThroughputThreshold,
+  monthlyCostsAt,
+  type MonthlyCosts,
+} from '@/domain/services/crossover'
 import {
   composeDecisionStatement,
   DECISION_QUESTION_TYPES,
@@ -138,6 +150,7 @@ export function composeSummary({ model, record, display }: PreparedScenario): De
     )
   })
   const tippingPoint = tippingPointOf(model, display)
+  const hardwareTippingPoints = hardwareTippingPointsOf(model, display)
   const recommendedMix = recommendedMixOf(model, selected, display)
   return deepFreeze({
     record,
@@ -156,6 +169,7 @@ export function composeSummary({ model, record, display }: PreparedScenario): De
       changeRate: toRatioDto(comparison.changeRate),
     },
     ...(tippingPoint === undefined ? {} : { tippingPoint }),
+    ...(hardwareTippingPoints === undefined ? {} : { hardwareTippingPoints }),
     assumptions: assessments.map((assessment) => toAssumptionDto(assessment, display)),
     ...(recommendedMix === undefined ? {} : { recommendedMix }),
     savingsOpportunities: listSavingsOpportunities(model, selected).map((item) => ({
@@ -436,16 +450,16 @@ function isZeroCost(cost: CostValue): boolean {
 }
 
 /**
- * 결론이 달라지는 GPU 처리량이다. 선택 조합의 GPU 임대 대안(없으면 기준정보의 전환 지점 기본 대안)과
+ * 결론이 달라지는 GPU 처리량이다. 선택 조합의 공통 처리량 GPU 임대 대안(없으면 기준정보의 전환 지점 기본 대안)과
  * 같은 등급의 API 대안 중 월 비용이 가장 낮은 대안을, 사용량이 있는 마지막 기간의 월 사용량에서 비교한다.
+ * 하드웨어 대안은 공통 처리량 가정과 관계없이 측정 곡선을 사용하므로 hardwareTippingPointsOf로 따로 계산한다.
  */
 function tippingPointOf(model: ScenarioModel, display: MoneyDisplay): TippingPointDto | undefined {
-  const { release } = model
-  const defaults = release.defaults.crossover
+  const defaults = model.release.defaults.crossover
   const selfHostOptionId = [
-    ...gpuOptionIds(model, [model.input.selection]),
+    ...commonThroughputOptionIds(model, [model.input.selection]),
     defaults.selfHostOptionId,
-  ].find((optionId) => crossoverOptionIssues(release, optionId).length === 0)
+  ].find((optionId) => crossoverOptionIssues(model, optionId).length === 0)
   if (selfHostOptionId === undefined) {
     return undefined
   }
@@ -453,31 +467,106 @@ function tippingPointOf(model: ScenarioModel, display: MoneyDisplay): TippingPoi
   if (basis === undefined) {
     return undefined
   }
+  const point = comparisonPointOf(basis)
+  return {
+    selfHostOptionId: basis.selfHost.id,
+    apiOptionId: point.api.id,
+    periodId: point.usage.periodId,
+    monthlyTokens: point.usage.monthlyTokens.toString(),
+    throughput: toThroughputDto(model.throughput),
+    operatingCostPerMonth: display.cost(basis.operatingCostPerMonth),
+    result: thresholdOf(model, basis, point, display),
+  }
+}
+
+/**
+ * 하드웨어 대안별 전환 조건이다. 대안마다 전환 지점 분석의 기준(같은 등급의 API 대안, 측정 곡선을 적용한 업무의
+ * 사용량)을 만들고, 사용량이 있는 마지막 기간의 월 사용량에서 입력한 가격의 처리량 임계값과 측정 곡선의 월 비용을
+ * 계산한다. 같은 등급의 API 대안이 없거나 사용량이 없는 대안은 제외하고, 하드웨어 대안이 없으면 값이 없다.
+ */
+function hardwareTippingPointsOf(
+  model: ScenarioModel,
+  display: MoneyDisplay,
+): HardwareTippingPointDto[] | undefined {
+  const hardware = model.options.filter(isHardwareOption)
+  if (hardware.length === 0) {
+    return undefined
+  }
+  const operatingCosts = operatingCostsOf(model.release.defaults.crossover.operatingCosts)
+  return hardware.flatMap((option) => {
+    const basis =
+      crossoverOptionIssues(model, option.id).length === 0
+        ? crossoverBasisOf(model, option.id, operatingCosts)
+        : undefined
+    if (basis === undefined) {
+      return []
+    }
+    const point = comparisonPointOf(basis)
+    const { selfHost, inputShare, usageMix } = basis
+    const costs = monthlyCostsAt(
+      { api: point.api, selfHost, inputShare, usageMix },
+      point.usage.monthlyTokens,
+    )
+    const measured = measuredThroughputAt(basis)
+    return [
+      {
+        optionId: option.id,
+        apiOptionId: point.api.id,
+        periodId: point.usage.periodId,
+        monthlyTokens: point.usage.monthlyTokens.toString(),
+        ...(measured === undefined ? {} : { measured: toMeasuredThroughputDto(measured) }),
+        selfHostCost: display.cost(costs.selfHost),
+        apiCost: display.cost(costs.api),
+        operatingCostPerMonth: display.cost(basis.operatingCostPerMonth),
+        status: tippingStatusOf(costs),
+        result: thresholdOf(model, basis, point, display),
+      },
+    ]
+  })
+}
+
+/** 사용량이 있는 마지막 기간의 월 사용량과 그 사용량에서 월 비용이 가장 낮은 같은 등급의 API 대안이다. */
+interface ComparisonPoint {
+  readonly usage: CrossoverBasis['usagePresets'][number]
+  readonly api: ApiDeploymentOption
+}
+
+function comparisonPointOf(basis: CrossoverBasis): ComparisonPoint {
   const usage = required(
     basis.usagePresets.findLast(({ monthlyTokens }) => monthlyTokens.isPositive()),
     'usagePresets',
   )
-  const api = cheapestApiAt(basis, usage.monthlyTokens)
-  return {
-    selfHostOptionId: basis.selfHost.id,
-    apiOptionId: api.id,
-    periodId: usage.periodId,
-    monthlyTokens: usage.monthlyTokens.toString(),
-    throughput: toThroughputDto(model.throughput),
-    operatingCostPerMonth: display.cost(basis.operatingCostPerMonth),
-    result: toThresholdResultDto(
-      findThroughputThreshold({
-        api,
-        selfHost: basis.selfHost,
-        inputShare: basis.inputShare,
-        usageMix: basis.usageMix,
-        monthlyTokens: usage.monthlyTokens,
-        step: defaults.thresholdStep,
-        maxThroughput: defaults.maxThroughput,
-      }),
-      display,
-    ),
+  return { usage, api: cheapestApiAt(basis, usage.monthlyTokens) }
+}
+
+/** 비교 사용량에서 자체 운영 월 비용이 API 월 비용 이하가 되는 최소 GPU당 월 처리량이다. */
+function thresholdOf(
+  model: ScenarioModel,
+  basis: CrossoverBasis,
+  { usage, api }: ComparisonPoint,
+  display: MoneyDisplay,
+): TippingPointDto['result'] {
+  const { thresholdStep, maxThroughput } = model.release.defaults.crossover
+  return toThresholdResultDto(
+    findThroughputThreshold({
+      api,
+      selfHost: basis.selfHost,
+      inputShare: basis.inputShare,
+      usageMix: basis.usageMix,
+      monthlyTokens: usage.monthlyTokens,
+      step: thresholdStep,
+      maxThroughput,
+    }),
+    display,
+  )
+}
+
+/** 자체 운영 월 비용이 API 월 비용 이하이면 충족이다. 두 비용 중 하나라도 산정하지 못했으면 미확인이다. */
+function tippingStatusOf({ selfHost, api }: MonthlyCosts): HardwareTippingPointDto['status'] {
+  if (selfHost.status !== 'calculated' || api.status !== 'calculated') {
+    return 'unknown'
   }
+  return selfHost.value.compare(api.value) <= 0 ? 'met' : 'not_met'
 }
 
 function toStatementDto(statement: DecisionStatement, display: MoneyDisplay): DecisionStatementDto {

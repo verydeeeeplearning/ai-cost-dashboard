@@ -2,6 +2,7 @@
 
 import {
   READINESS_FIELDS,
+  type HardwareOptionDto,
   type OptionOverviewDto,
   type ReadinessDto,
   type ReadinessField,
@@ -11,16 +12,20 @@ import {
   COMPONENT_LABELS,
   COPY,
   DATA_ENVIRONMENT_LABELS,
+  HOSTING_LABELS,
   PRICING_CONDITION_LABELS,
   SEAT_BILLING_LABELS,
 } from '@/presentation/copy'
 import { formatMoneyFull, formatSpeed, groupDigits } from '@/presentation/view-models/format'
+import { gpuPriceSourceText } from '@/presentation/view-models/gpu-price-source'
 import styles from './option-conditions-drawer.module.css'
 import { SideDrawer } from './side-drawer'
 
 interface OptionConditionsDrawerProps {
   readonly option: OptionOverviewDto
   readonly onClose: () => void
+  /** 하드웨어 대안의 업무별 곡선에 표시할 업무 이름이다. 없으면 업무 ID를 표시한다. */
+  readonly workloadName?: (workloadId: string) => string
 }
 
 /** 비용 포함 범위를 표시하는 순서다. 산정 요소, 가격 포함 요소, 미포함 요소 순서로 나열한다. */
@@ -32,9 +37,14 @@ const SEAT_BILLING_ORDER = ['monthly', 'annual'] as const
 /**
  * 대안의 운영 준비 조건이다. 필요 인력, 도입 기간, 약정 기간, 최대 응답 속도를 원본 위치와 함께 표시하고, 값이
  * 없는 항목은 미확인으로 표시한다. 비교에 필요한 모델 목록, 처리 환경, 비용 포함 범위도 함께 보여준다. 좌석형
- * 대안은 결제 방식별 좌석당 월 단가와 최소 좌석 수를 함께 보여준다.
+ * 대안은 결제 방식별 좌석당 월 단가와 최소 좌석 수를 함께 보여준다. 하드웨어 대안은 공통 최대 응답 속도 대신
+ * 하드웨어, 호스팅, 가격과 출처, 측정 출처, 업무별 측정 곡선을 보여준다.
  */
-export function OptionConditionsDrawer({ option, onClose }: OptionConditionsDrawerProps) {
+export function OptionConditionsDrawer({
+  option,
+  onClose,
+  workloadName = (workloadId) => workloadId,
+}: OptionConditionsDrawerProps) {
   const copy = COPY.readiness
   return (
     <SideDrawer title={copy.title(option.name)} onClose={onClose}>
@@ -57,12 +67,20 @@ export function OptionConditionsDrawer({ option, onClose }: OptionConditionsDraw
               notes={field === 'commitmentMonths' ? commitmentNote(option) : []}
             />
           ))}
-          <ConditionRow
-            label={copy.responseSpeed}
-            item={option.responseSpeed}
-            format={(value) => copy.speedValue(formatSpeed(value))}
-            unknownNotes={SPEED_UNKNOWN_NOTES[option.kind]}
-          />
+          {option.hardwareOption === undefined ? (
+            <ConditionRow
+              label={copy.responseSpeed}
+              item={option.responseSpeed}
+              format={(value) => copy.speedValue(formatSpeed(value))}
+              unknownNotes={SPEED_UNKNOWN_NOTES[option.kind]}
+            />
+          ) : (
+            <HardwareRows
+              option={option}
+              hardware={option.hardwareOption}
+              workloadName={workloadName}
+            />
+          )}
           {option.subscription === undefined ? null : (
             <SeatRows subscription={option.subscription} />
           )}
@@ -165,6 +183,119 @@ function commitmentNote(option: OptionOverviewDto): string[] {
   return condition === undefined || condition === 'purchase'
     ? []
     : [COPY.readiness.byPricing(PRICING_CONDITION_LABELS[condition] ?? condition)]
+}
+
+/** https 주소이면 링크로 표시할 주소다. 다른 형식은 문구로만 표시한다. */
+function httpsUrl(url: string | undefined): string | undefined {
+  return url !== undefined && /^https:\/\/\S+$/.test(url) ? url : undefined
+}
+
+/**
+ * 하드웨어 대안의 하드웨어, 가격, 측정 출처와 업무별 측정 곡선이다. 업무마다 계산에 사용한 운영점과 그 출처(비교
+ * 화면의 운영점 또는 업무의 응답 속도 목표), 곡선의 측정 범위, 근사 여부, 곡선 출처와 측정 실행 기록을 표시한다.
+ */
+function HardwareRows({
+  option,
+  hardware,
+  workloadName,
+}: {
+  readonly option: OptionOverviewDto
+  readonly hardware: HardwareOptionDto
+  readonly workloadName: (workloadId: string) => string
+}) {
+  const copy = COPY.readiness
+  const { price, snapshot } = hardware
+  const priceUrl = httpsUrl(price.sourceRef)
+  return (
+    <>
+      <tr>
+        <th scope="row">{copy.hardware}</th>
+        <td className={styles.value}>
+          {copy.hardwareValue(
+            option.hardware ?? hardware.hardwareId,
+            option.hosting === undefined ? '' : (HOSTING_LABELS[option.hosting] ?? option.hosting),
+            groupDigits(hardware.gpusPerUnit),
+          )}
+        </td>
+        <td className={styles.source}>
+          <span className={styles.detail}>
+            {copy.hardwareDetail(option.model, hardware.precision.toUpperCase())}
+          </span>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{copy.gpuPrice}</th>
+        <td className={styles.value}>
+          {copy.gpuPriceValue(
+            formatMoneyFull(price.hourlyPerGpu),
+            PRICING_CONDITION_LABELS[price.pricingCondition] ?? price.pricingCondition,
+          )}
+        </td>
+        <td className={styles.source}>
+          <span className={styles.detail}>
+            {gpuPriceSourceText({
+              source: price.source,
+              ...(price.asOf === undefined ? {} : { asOf: price.asOf }),
+            })}
+          </span>
+          {price.sourceRef === undefined ? null : (
+            <span className={styles.detail}>
+              {priceUrl === undefined ? (
+                price.sourceRef
+              ) : (
+                <a href={priceUrl} target="_blank" rel="noreferrer noopener">
+                  {priceUrl}
+                </a>
+              )}
+            </span>
+          )}
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">{copy.measurement}</th>
+        <td className={styles.value}>{snapshot.name}</td>
+        <td className={styles.source}>
+          <span className={styles.detail}>
+            {copy.snapshotDetail(snapshot.snapshotId, snapshot.retrievedAt)}
+          </span>
+        </td>
+      </tr>
+      {hardware.workloads.map((curve) => {
+        const runUrl = httpsUrl(curve.runUrl)
+        return (
+          <tr key={curve.workloadId}>
+            <th scope="row">{copy.workloadCurve(workloadName(curve.workloadId))}</th>
+            <td className={styles.value}>
+              {copy.curveValue(
+                formatSpeed(curve.operatingPoint),
+                copy.operatingPointSources[curve.operatingPointSource],
+                formatSpeed(curve.range.min),
+                formatSpeed(curve.range.max),
+              )}
+            </td>
+            <td className={styles.source}>
+              {curve.approximated ? (
+                <span className={styles.detail}>
+                  {copy.approximated(
+                    groupDigits(String(curve.measuredLength.isl)),
+                    groupDigits(String(curve.measuredLength.osl)),
+                  )}
+                </span>
+              ) : null}
+              <span className={styles.detail}>{curve.sourceRef}</span>
+              {runUrl === undefined ? null : (
+                <span className={styles.detail}>
+                  <a href={runUrl} target="_blank" rel="noreferrer noopener">
+                    {copy.runLink}
+                  </a>
+                </span>
+              )}
+            </td>
+          </tr>
+        )
+      })}
+    </>
+  )
 }
 
 type Subscription = NonNullable<OptionOverviewDto['subscription']>

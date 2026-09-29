@@ -1,0 +1,89 @@
+import { expect, test, type Page } from '@playwright/test'
+
+// 비교 화면에서 고른 하드웨어를 업무에 적용하는 흐름을 번들 자료(InferenceX 스냅숏 inferencex-2026-09-29, GPU 가격
+// 목록 2026-09)와 워크북 기본 시나리오로 검증한다. 리서치·의사결정 업무의 비교 조건은 Qwen-3.5, 8k/1k(근사값),
+// FP8, 운영점 47토큰/초이고, B200의 가격은 공개 온디맨드 가격의 중앙값(Nebius $7.15/GPU·시간)이다.
+
+const chart = (page: Page) => page.locator('[role="img"][data-status="ready"]')
+const values = (page: Page, point: number) =>
+  page.getByRole('region', { name: `운영점 ${point}토큰/초에서 읽은 값` })
+const row = (page: Page, hardwareId: string) => page.locator(`li[data-hardware="${hardwareId}"]`)
+const navigate = (page: Page, name: string) =>
+  page.getByRole('navigation', { name: '화면' }).getByRole('link', { name }).click()
+
+async function applyB200ToResearch(page: Page) {
+  await page.setViewportSize({ width: 1920, height: 1080 })
+  await page.goto('/hardware')
+  await expect(chart(page)).toBeVisible()
+  await page.getByLabel('대상 업무').selectOption('research')
+  await expect(values(page, 47)).toBeVisible()
+  await row(page, 'b200')
+    .getByRole('button', { name: 'B200 하드웨어를 리서치·의사결정 업무의 조합에 적용' })
+    .click()
+  await expect(page.getByRole('status', { name: '하드웨어 적용 결과' })).toContainText(
+    'NeoCloud GPU · B200 대안을 리서치·의사결정 업무에 적용했다.',
+  )
+}
+
+test.describe('하드웨어 대안 적용', () => {
+  test('비교 화면에서 B200을 리서치 업무에 적용하면 조합 화면에 B200 열이 추가되고, 요약의 필요 예산과 추천 조합이 다시 계산된다', async ({
+    page,
+  }) => {
+    await applyB200ToResearch(page)
+
+    await page.getByRole('link', { name: '업무별 조합에서 확인' }).click()
+
+    await expect(page.getByRole('columnheader', { name: /NeoCloud GPU · B200/ })).toContainText(
+      '측정 곡선',
+    )
+    await expect(
+      page.getByRole('button', { name: /^리서치·의사결정 · NeoCloud GPU · B200:/ }),
+    ).toHaveAttribute('aria-pressed', 'true')
+    await expect(
+      page.getByRole('row', { name: /^생산성·운영/ }).getByText('이 업무에 적용하지 않은 하드웨어'),
+    ).toBeVisible()
+
+    await navigate(page, '의사결정 요약')
+
+    await expect(
+      page.getByRole('region', { name: '핵심 지표' }).getByRole('group', { name: '필요 예산' }),
+    ).toContainText('$1.56M')
+    const recommended = page.getByRole('region', { name: '추천 조합' })
+    await expect(recommended.getByRole('list', { name: '바뀌는 업무' })).toHaveText(
+      '리서치·의사결정: NeoCloud GPU · B200 → Open API · Balanced',
+    )
+    await expect(recommended).toContainText('선택 조합보다 $34K 절감')
+  })
+
+  test('요약의 결론이 달라지는 조건 카드에 하드웨어 대안별 충족 여부와 측정 처리량을 표시한다', async ({
+    page,
+  }) => {
+    await applyB200ToResearch(page)
+    await navigate(page, '의사결정 요약')
+
+    const card = page.getByRole('region', { name: '결론이 달라지는 조건' })
+    const hardware = card.getByRole('list', { name: '하드웨어 대안별 전환 조건' })
+    await expect(hardware.getByRole('listitem')).toHaveCount(1)
+    await expect(hardware.getByRole('listitem').first()).toContainText('NeoCloud GPU · B200')
+    await expect(hardware.getByRole('listitem').first()).toContainText('미충족')
+    await expect(hardware.getByRole('listitem').first()).toContainText('GPU당 월 20.1B')
+  })
+
+  test('조합의 대안 조건 창에 하드웨어, 호스팅, 가격 출처, 업무별 측정 곡선의 출처를 표시한다', async ({
+    page,
+  }) => {
+    await applyB200ToResearch(page)
+    await page.getByRole('link', { name: '업무별 조합에서 확인' }).click()
+
+    await page.getByRole('button', { name: 'NeoCloud GPU · B200 운영 준비 조건 보기' }).click()
+
+    const drawer = page.getByRole('dialog', { name: 'NeoCloud GPU · B200 운영 준비 조건' })
+    await expect(drawer).toContainText('B200')
+    await expect(drawer).toContainText('NeoCloud')
+    await expect(drawer).toContainText('$7.15/GPU·시간')
+    await expect(drawer).toContainText('https://nebius.com/prices')
+    await expect(drawer).toContainText('리서치·의사결정')
+    await expect(drawer).toContainText('SemiAnalysis InferenceX™ · inferencex-2026-09-29')
+    await expect(drawer).toContainText('근사값')
+  })
+})

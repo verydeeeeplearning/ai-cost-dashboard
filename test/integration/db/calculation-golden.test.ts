@@ -17,10 +17,15 @@ import { DrizzleReferenceReleaseStore } from '@/infrastructure/db/repositories/r
 import { JsonResultExporter } from '@/infrastructure/export/json-result-exporter'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { BundledReferenceReleaseParser } from '@/infrastructure/parsers/reference-release-parser'
+import {
+  createBundledBenchmarkRepository,
+  createBundledCandidateRepository,
+} from '@/infrastructure/reference-data/bundled-benchmarks'
+import { JsonReferenceDataRepository } from '@/infrastructure/reference-data/json-reference-data-repository'
 import workbookCatalog from '@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json'
 import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
 import { createTestDatabase, type TestDatabase } from '../../support/db'
-import { PARITY_SCENARIOS } from '../../support/scenarios'
+import { hardwareParityScenario, PARITY_SCENARIOS } from '../../support/scenarios'
 
 const LEGACY_KEYS: Readonly<Record<string, string>> = {
   '전사 기본': 'run-963ec1fc0fe0b51f',
@@ -136,4 +141,45 @@ describe('서버 계산의 고정 결과와 브라우저 JSON 동일성', () => 
       ).toBe(DECISION_FREE_HASHES_1_2_0[name])
     },
   )
+
+  it('형식 4 하드웨어 대안 시나리오의 서버 결과는 같은 스냅숏으로 계산한 브라우저 JSON 문서와 같다', async () => {
+    const input = await hardwareParityScenario()
+    const hardware = {
+      benchmarks: createBundledBenchmarkRepository(),
+      candidates: createBundledCandidateRepository(),
+    }
+    const run = await new CalculateRevision({
+      referenceData,
+      catalogMetadata: metadata,
+      hasher,
+      timer: { nowMs: () => 0 },
+      ...hardware,
+    }).execute({
+      id: '00000000-0000-4000-8000-000000000702',
+      organizationId: '00000000-0000-4000-8000-000000000201',
+      revisionId: '00000000-0000-4000-8000-000000000602',
+      input,
+      requestedBy: '00000000-0000-4000-8000-000000000101',
+      requestId: 'request-golden-hardware',
+      createdAt: new Date('2026-09-29T00:00:00.000Z'),
+    })
+    // 브라우저 앱과 같이 번들 기준정보(JSON)와 번들 스냅숏으로 계산한다.
+    const exported = valueOrThrow(
+      await new ExportResultJson({
+        referenceData: new JsonReferenceDataRepository(
+          [workbookRelease],
+          workbookRelease.releaseId,
+        ),
+        hasher,
+        exporter: new JsonResultExporter(),
+        ...hardware,
+      }).execute(input),
+    )
+    const browserDocument = JSON.parse(exported.content)
+    expect(input.schemaVersion).toBe(4)
+    expect(run.status).toBe('completed')
+    expect(run.resultDocument).toEqual(browserDocument)
+    expect(run.calculationKey).toBe(browserDocument.record.runId)
+    expect(run.resultHash).toBe(await resultHashOf(browserDocument, hasher))
+  })
 })

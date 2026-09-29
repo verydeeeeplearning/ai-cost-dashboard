@@ -5,10 +5,13 @@ import type { OptionOverviewDto } from '@/application/dtos/scenario-overview'
 import { OptionConditionsDrawer } from '@/presentation/components/option-conditions-drawer'
 import {
   releaseWithSeatOption,
+  RESPONSE_TARGET_50,
   SEAT_OPTION_WITHOUT_MINIMUM,
   syntheticRelease,
   syntheticScenario,
+  withWorkload,
 } from '../../../support/application'
+import { hardwareScenario } from '../../../support/hardware-options'
 import { mixFixture } from '../../../support/presentation'
 import { d } from '../../../support/values'
 
@@ -19,9 +22,15 @@ async function optionOf(optionId: string, release = syntheticRelease()) {
   return option
 }
 
-function renderDrawer(option: OptionOverviewDto) {
+function renderDrawer(option: OptionOverviewDto, workloadName?: (workloadId: string) => string) {
   const onClose = vi.fn()
-  render(<OptionConditionsDrawer option={option} onClose={onClose} />)
+  render(
+    <OptionConditionsDrawer
+      option={option}
+      onClose={onClose}
+      {...(workloadName === undefined ? {} : { workloadName })}
+    />,
+  )
   return { onClose, dialog: screen.getByRole('dialog', { name: `${option.name} 운영 준비 조건` }) }
 }
 
@@ -202,5 +211,56 @@ describe('OptionConditionsDrawer 좌석형 대안', () => {
     // Assert
     expect(rowOf(dialog, '최소 좌석 수')).toHaveTextContent('기준정보에 없음(적용하지 않음)')
     expect(rowOf(dialog, '좌석당 월 단가')).toHaveTextContent('연 결제 미확인(적용)')
+  })
+})
+
+describe('OptionConditionsDrawer 하드웨어 대안', () => {
+  const RUN = 'https://github.com/SemiAnalysisAI/InferenceX/actions/runs/1'
+  const curveSource =
+    'SemiAnalysis InferenceX™ · inferencex-2026-09-29 · b200 sglang mtp fp8 · 1024/1024 · 2026-09-18'
+
+  /** analysis 업무에 응답 속도 목표(50토큰/초)가 있는 시나리오의 B200 대안이다. */
+  async function renderHardware() {
+    const { overview } = await mixFixture(
+      withWorkload(hardwareScenario(), 'analysis', { responseTarget: RESPONSE_TARGET_50 }),
+    )
+    const option = overview.options.find(({ optionId }) => optionId === 'hw-b200')
+    if (option === undefined) throw new Error('hw-b200')
+    const workloadName = (workloadId: string) =>
+      overview.workloads.find((workload) => workload.workloadId === workloadId)?.name ?? workloadId
+    return renderDrawer(option, workloadName)
+  }
+
+  it('하드웨어, 호스팅, 임대 단위, 입력한 가격과 출처, 측정 스냅숏을 보여준다', async () => {
+    // Act
+    const { dialog } = await renderHardware()
+
+    // Assert
+    const hardware = rowOf(dialog, '하드웨어와 호스팅')
+    expect(hardware).toHaveTextContent('B200 · NeoCloud · GPU 1개 단위 임대')
+    expect(hardware).toHaveTextContent('Alpha-Bench · FP8')
+    const price = rowOf(dialog, 'GPU 가격')
+    expect(price).toHaveTextContent('$4/GPU·시간 · 온디맨드')
+    expect(price).toHaveTextContent('공개 임대 가격 · 2026-09-29 조회')
+    expect(price).toHaveTextContent('https://prices.example.com/lambda-b200')
+    const source = rowOf(dialog, '측정 출처')
+    expect(source).toHaveTextContent('SemiAnalysis InferenceX™')
+    expect(source).toHaveTextContent('스냅숏 inferencex-2026-09-29 · 2026-09-29 조회')
+  })
+
+  it('업무별 측정 곡선의 운영점, 측정 범위, 근사 여부, 곡선 출처를 보여주고 공통 응답 속도 행은 두지 않는다', async () => {
+    // Act
+    const { dialog } = await renderHardware()
+
+    // Assert
+    const chat = rowOf(dialog, '업무 chat 측정 곡선')
+    expect(chat).toHaveTextContent('운영점 30토큰/초(비교 화면의 운영점) · 측정 범위 25~90토큰/초')
+    expect(chat).toHaveTextContent('근사값: 측정 길이 1,024·1,024토큰과 업무 길이가 다르다')
+    expect(chat).toHaveTextContent(curveSource)
+    expect(within(chat).getByRole('link', { name: '측정 실행 기록' })).toHaveAttribute('href', RUN)
+    expect(rowOf(dialog, '업무 analysis 측정 곡선')).toHaveTextContent(
+      '운영점 50토큰/초(응답 속도 목표)',
+    )
+    expect(within(dialog).queryByRole('row', { name: /^최대 응답 속도/ })).toBeNull()
   })
 })

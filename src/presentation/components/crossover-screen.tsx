@@ -147,7 +147,13 @@ export function CrossoverScreen({
     overview.options.find((option) => option.optionId === optionId)?.name ?? optionId
   const workloadName = (workloadId: string) =>
     overview.workloads.find((workload) => workload.workloadId === workloadId)?.name ?? workloadId
-  const statement = crossoverStatement(view, optionName)
+  // 하드웨어 대안은 공통 처리량 가정이 아니라 업무별 측정 곡선으로 GPU 수를 산정한다.
+  const hardware = overview.options.find(
+    (option) => option.optionId === view.selfHostOptionId,
+  )?.hardwareOption
+  const statement = crossoverStatement(view, optionName, {
+    measuredSelfHost: hardware !== undefined,
+  })
   const updateSettings = (key: keyof CrossoverSettings, value: string | undefined) =>
     setRequest((current) => ({ ...current, settings: withSetting(current.settings, key, value) }))
   const changeThroughput = (throughput: ThroughputInput | undefined) => {
@@ -174,7 +180,17 @@ export function CrossoverScreen({
         data-stale={calculated.request !== request}
         aria-busy={calculating}
       >
-        <ThroughputSourceBanner throughput={view.throughput} />
+        <ThroughputSourceBanner
+          throughput={view.throughput}
+          {...(hardware === undefined
+            ? {}
+            : {
+                hardware: {
+                  sourceName: hardware.snapshot.name,
+                  ...(view.measured === undefined ? {} : { measured: view.measured }),
+                },
+              })}
+        />
         <div className={styles.board}>
           <div className={styles.controls} data-area="controls">
             <CrossoverControls
@@ -183,9 +199,14 @@ export function CrossoverScreen({
               workloadName={workloadName}
               selfHostOptionId={settings.selfHostOptionId ?? view.selfHostOptionId}
               scenarioHasCurve={(scenario.throughput?.curve?.length ?? 0) > 0}
+              measuredSelfHost={hardware !== undefined}
               monthlyTokens={settings.monthlyTokens ?? view.monthlyTokens}
               throughputText={
-                drafts.throughput ?? tokensToBillions(view.throughput.tokensPerGpuPerMonth)
+                hardware === undefined
+                  ? (drafts.throughput ?? tokensToBillions(view.throughput.tokensPerGpuPerMonth))
+                  : view.measured === undefined
+                    ? ''
+                    : tokensToBillions(view.measured.tokensPerGpuPerMonth)
               }
               operatingCostText={
                 drafts.operatingCost ??

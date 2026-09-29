@@ -37,6 +37,7 @@ export const ELIGIBILITY_VIOLATION_CODES = Object.freeze({
   dataConstraint: 'DATA_CONSTRAINT',
   responseSpeedInsufficient: 'RESPONSE_SPEED_INSUFFICIENT',
   usageModeUnsupported: 'USAGE_MODE_UNSUPPORTED',
+  workloadCurveMissing: 'WORKLOAD_CURVE_MISSING',
 } as const)
 
 /**

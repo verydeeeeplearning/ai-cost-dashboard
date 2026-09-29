@@ -293,9 +293,9 @@ describe('evaluateEligibility · 하드웨어 대안의 업무별 곡선', () =>
     expect(maxResponseSpeedOf(option, 'chat')).toEqual(d('60'))
   })
 
-  it('곡선이 없는 업무는 응답 속도를 확인하지 못한 상태다', () => {
+  it('측정 곡선을 적용하지 않은 업무에는 사용할 수 없고, 곡선을 적용한 업무를 함께 반환한다', () => {
     // Arrange
-    const option = createGpuOption(hardwareOptionProps(['chat']))
+    const option = createGpuOption(hardwareOptionProps(['chat', 'batch']))
     const workload = createWorkload(
       workloadProps({ id: 'agent', responseTarget: within10Seconds('500') }),
     )
@@ -303,8 +303,8 @@ describe('evaluateEligibility · 하드웨어 대안의 업무별 곡선', () =>
     // Act & Assert
     expect(maxResponseSpeedOf(option, 'agent')).toBeUndefined()
     expect(evaluateEligibility(workload, option)).toEqual({
-      eligible: true,
-      unconfirmed: [{ code: 'RESPONSE_SPEED_UNCONFIRMED', required: d('50') }],
+      eligible: false,
+      violations: [{ code: 'WORKLOAD_CURVE_MISSING', required: 'agent', offered: 'chat,batch' }],
     })
   })
 })

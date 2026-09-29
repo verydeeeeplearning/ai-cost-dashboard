@@ -19,6 +19,11 @@ import { RevisionWriter } from '@/application/platform/revision-writer'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-input-parser'
 import { FakeReferenceDataRepository, syntheticScenario } from './application'
+import {
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from './benchmarks'
 import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import type {
   PublicLinkRepository,
@@ -118,6 +123,9 @@ export function createProjectFakes(
   const ids = { next: () => `00000000-0000-4000-8000-${String(sequence++).padStart(12, '0')}` }
   const referenceData = new FakeReferenceDataRepository(...(release ? [release] : []))
   const hasher = new Sha256Hasher()
+  // 하드웨어 대안(형식 4)의 벤치마크 자료다. 서버 계산도 브라우저와 같은 스냅숏으로 계산한다.
+  const benchmarks = new FakeBenchmarkRepository(comparisonSnapshot())
+  const candidates = new FakeSelfHostCandidateRepository()
   const unitOfWork: UnitOfWork<ProjectTransactionalPorts> = {
     run: async (work) =>
       identity.unitOfWork.run(async (identityTx) => {
@@ -424,6 +432,8 @@ export function createProjectFakes(
     hasher,
     ids,
     timer: { nowMs: () => 0 },
+    benchmarks,
+    candidates,
   })
   function seedProject(): StoredProject {
     const row: StoredProject = {
@@ -472,6 +482,8 @@ export function createProjectFakes(
     context,
     ids,
     hasher,
+    benchmarks,
+    candidates,
     seedProject,
     seedScenario,
     input: syntheticScenario,

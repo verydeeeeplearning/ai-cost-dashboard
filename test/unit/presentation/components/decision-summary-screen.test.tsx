@@ -13,11 +13,19 @@ import {
   FakeReferenceDataRepository,
   syntheticScenario,
 } from '../../../support/application'
+import {
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import { hardwareScenario } from '../../../support/hardware-options'
 
 function services(): SummaryServices {
   const dependencies = {
     referenceData: new FakeReferenceDataRepository(),
     hasher: new FakeHasher(),
+    benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+    candidates: new FakeSelfHostCandidateRepository(),
   }
   const calculate = new CalculateScenario(dependencies)
   const compose = new ComposeDecisionSummary(dependencies)
@@ -75,6 +83,19 @@ describe('DecisionSummaryScreen', () => {
       'true',
     )
     expect(onStateChange).toHaveBeenLastCalledWith({ viewMode: 'review' })
+  })
+
+  it('하드웨어 대안이 있으면 결론이 달라지는 조건 카드에 하드웨어 대안별 충족 여부와 측정 처리량을 표시한다', async () => {
+    // Act
+    await renderScreen({ scenario: hardwareScenario() })
+
+    // Assert
+    const card = screen.getByRole('region', { name: '결론이 달라지는 조건' })
+    const list = within(card).getByRole('list', { name: '하드웨어 대안별 전환 조건' })
+    const [item] = within(list).getAllByRole('listitem')
+    expect(within(list).getAllByRole('listitem')).toHaveLength(1)
+    expect(item).toHaveTextContent('NeoCloud GPU · B200')
+    expect(item).toHaveTextContent('측정 곡선의 처리량은 GPU당 월 2.68B 토큰(근사값)이다.')
   })
 
   it('추천 조합 적용 버튼은 시나리오의 선택을 추천 조합으로 바꾼다', async () => {

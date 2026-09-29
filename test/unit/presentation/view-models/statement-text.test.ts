@@ -10,6 +10,7 @@ import {
   throughputSensitiveRelease,
   withWorkload,
 } from '../../../support/application'
+import { hardwareScenario } from '../../../support/hardware-options'
 import { summaryFixture } from '../../../support/presentation'
 import { d } from '../../../support/values'
 
@@ -108,6 +109,22 @@ describe('statementText', () => {
     expect(budget?.status).toBe('조건부 결론')
     expect(budget?.reasons).toContain(
       '사용량 한도 안의 비용만 산정한 좌석형 대안: 팀 좌석 구독. 한도를 넘는 사용량은 추가 비용이 생길 수 있다.',
+    )
+  })
+
+  it('하드웨어 대안을 선택하면 선택 조합과 근사 처리량 사유를 하드웨어 대안 이름으로 설명한다', async () => {
+    // Act
+    const [budget] = await textsOf(
+      hardwareScenario(undefined, {
+        selection: { chat: 'api-basic', analysis: 'hw-b200', agent: 'api-flagship' },
+      }),
+    )
+
+    // Assert
+    expect(budget?.status).toBe('조건부 결론')
+    expect(budget?.selection).toContain('업무 analysis: NeoCloud GPU · B200')
+    expect(budget?.reasons).toContain(
+      '업무 길이와 다른 측정 길이의 처리량으로 계산한 하드웨어 대안: NeoCloud GPU · B200. 실제 처리량은 업무 길이로 측정해 확인해야 한다.',
     )
   })
 

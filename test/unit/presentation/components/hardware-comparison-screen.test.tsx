@@ -1,7 +1,13 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import type { HardwareComparisonSettings } from '@/application/dtos/hardware-comparison-view'
+import type {
+  AppliedHardwareOptionDto,
+  HardwareComparisonSettings,
+} from '@/application/dtos/hardware-comparison-view'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { Result } from '@/application/errors'
+import { ApplyHardwareOption } from '@/application/use-cases/apply-hardware-option'
 import { CompareHardware } from '@/application/use-cases/compare-hardware'
 import {
   HardwareComparisonScreen,
@@ -338,5 +344,113 @@ describe('HardwareComparisonScreen 그래프를 불러오지 못한 경우', () 
     ).toBeTruthy()
     expect(valuesPanel()).toBeTruthy()
     expect(rowNames()).toEqual(['b200', 'a100', 'h100'])
+  })
+})
+
+describe('HardwareComparisonScreen 조합에 적용', () => {
+  function dependencies() {
+    return {
+      referenceData: new FakeReferenceDataRepository(syntheticRelease()),
+      hasher: new FakeHasher(),
+      benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+      candidates: new FakeSelfHostCandidateRepository(),
+      prices: new FakeGpuPriceCatalogRepository(),
+    }
+  }
+
+  function setupApply(
+    apply?: (
+      input: ScenarioInput,
+      request: { hardwareId: string; settings: HardwareComparisonSettings },
+    ) => Promise<Result<AppliedHardwareOptionDto>>,
+  ) {
+    const compare = new CompareHardware(dependencies())
+    const applyUseCase = new ApplyHardwareOption(dependencies())
+    const changes: ScenarioInput[] = []
+    const requests: { hardwareId: string; settings: HardwareComparisonSettings }[] = []
+    render(
+      <HardwareComparisonScreen
+        initialScenario={syntheticScenario()}
+        services={{
+          compareHardware: (input, settings) => compare.execute(input, settings),
+          applyHardwareOption: (input, request) => {
+            requests.push(request)
+            return apply === undefined
+              ? applyUseCase.execute(input, request)
+              : apply(input, request)
+          },
+        }}
+        initialState={{ settings: LARGE }}
+        chartLoader={fakeChart().loader}
+        onScenarioChange={(scenario) => changes.push(scenario)}
+        mixHrefFor={() => '/mix?s=applied'}
+      />,
+    )
+    return { changes, requests, user: userEvent.setup() }
+  }
+
+  const applyButton = (hardware: string) =>
+    screen.findByRole('button', { name: `${hardware} 하드웨어를 업무 chat 업무의 조합에 적용` })
+
+  it('가격이 있고 운영점이 측정 범위 안인 측정 하드웨어에만 조합에 적용 버튼을 둔다', async () => {
+    // Arrange
+    setupApply()
+
+    // Assert
+    expect(await applyButton('B200')).toHaveTextContent('조합에 적용')
+    expect(await applyButton('H100')).toBeTruthy()
+    const a100 = within(valuesPanel())
+      .getAllByRole('listitem')
+      .find((item) => item.getAttribute('data-hardware') === 'a100')
+    expect(within(a100 as HTMLElement).queryByRole('button', { name: /조합에 적용/ })).toBeNull()
+  })
+
+  it('적용 버튼을 누르면 현재 조작 값으로 적용하고, 바뀐 시나리오와 결과 문구, 조합 화면 링크를 표시한다', async () => {
+    // Arrange
+    const { changes, requests, user } = setupApply()
+
+    // Act
+    await user.click(await applyButton('B200'))
+
+    // Assert
+    const status = screen.getByRole('status', { name: '하드웨어 적용 결과' })
+    await waitFor(() =>
+      expect(status).toHaveTextContent(
+        'NeoCloud GPU · B200 대안을 업무 chat 업무에 적용했다. 운영점 30토큰/초, 가격, 임대 단위를 시나리오에 저장했다.',
+      ),
+    )
+    expect(requests).toEqual([{ hardwareId: 'b200', settings: LARGE }])
+    expect(changes.map(({ selection }) => selection.chat)).toEqual(['hw-b200'])
+    expect(within(status).getByRole('link', { name: '업무별 조합에서 확인' })).toHaveAttribute(
+      'href',
+      '/mix?s=applied',
+    )
+  })
+
+  it('적용하지 못하면 사유를 알리고 시나리오를 바꾸지 않는다', async () => {
+    // Arrange
+    const { changes, user } = setupApply(async () => ({
+      ok: false,
+      error: {
+        code: 'INVALID_SCENARIO',
+        message: '시나리오 입력이 규칙을 벗어났다.',
+        issues: [
+          {
+            path: 'hardwareComparison.hardware.b200',
+            code: 'PRICE_REQUIRED',
+            message: '가격을 입력하거나 선택해야 적용할 수 있다',
+          },
+        ],
+      },
+    }))
+
+    // Act
+    await user.click(await applyButton('B200'))
+
+    // Assert
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      '조합에 적용하지 못했다: 가격을 입력하거나 선택해야 적용할 수 있다',
+    )
+    expect(changes).toEqual([])
   })
 })

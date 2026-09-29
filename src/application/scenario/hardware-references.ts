@@ -16,6 +16,17 @@ export interface HardwareSources {
   readonly candidates?: SelfHostCandidateRepository
 }
 
+/**
+ * 의존성에서 하드웨어 대안의 벤치마크 저장소만 고른다. 저장 개정본의 계산처럼 다른 의존성과 함께 받은 저장소를
+ * 계산 준비(prepareScenario)에 넘길 때 사용하며, 없는 저장소는 포함하지 않는다.
+ */
+export function hardwareSourcesOf({ benchmarks, candidates }: HardwareSources): HardwareSources {
+  return {
+    ...(benchmarks === undefined ? {} : { benchmarks }),
+    ...(candidates === undefined ? {} : { candidates }),
+  }
+}
+
 /** 조회한 벤치마크 자료와 하드웨어 대안의 검사 결과다. */
 export interface LoadedHardware {
   readonly references: HardwareReferences

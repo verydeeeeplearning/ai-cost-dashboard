@@ -13,9 +13,19 @@ export interface CrossoverStatement {
   readonly note: string
 }
 
+/** 전환 지점 화면이 문장을 만들 때 필요한 대안 정보다. */
+export interface CrossoverContext {
+  /**
+   * 자체 운영 대안이 업무별 측정 곡선을 사용하는 하드웨어 대안이면 true다. 측정 곡선의 처리량을 산정하지 못하면
+   * 결과에 측정 처리량이 없으므로, 화면이 대안 정보로 알려 준다.
+   */
+  readonly measuredSelfHost?: boolean
+}
+
 export function crossoverStatement(
   view: CrossoverViewDto,
   optionName: (optionId: string) => string,
+  context: CrossoverContext = {},
 ): CrossoverStatement {
   const usage = formatTokens(view.monthlyTokens)
   const selfHost = optionName(view.selfHostOptionId)
@@ -25,7 +35,12 @@ export function crossoverStatement(
     crossovers: view.crossovers.map(({ apiOptionId, result }) =>
       crossoverText(view, result, selfHost, optionName(apiOptionId)),
     ),
-    threshold: thresholdText(view, selfHost, optionName),
+    threshold: thresholdText(
+      view,
+      selfHost,
+      optionName,
+      view.measured !== undefined || context.measuredSelfHost === true,
+    ),
     note: COPY.crossoverText.note,
   }
 }
@@ -83,6 +98,7 @@ function thresholdText(
   view: CrossoverViewDto,
   selfHost: string,
   optionName: (optionId: string) => string,
+  measuredSelfHost: boolean,
 ): string {
   const { apiOptionId, result } = view.threshold
   const api = optionName(apiOptionId)
@@ -93,6 +109,9 @@ function thresholdText(
     return notFoundText(view, result.reasonCode, selfHost, api)
   }
   const threshold = formatTokens(result.tokensPerGpuPerMonth)
+  if (measuredSelfHost) {
+    return measuredThresholdText(view, selfHost, api, threshold)
+  }
   const current = formatTokens(view.throughput.tokensPerGpuPerMonth)
   const source = ASSUMPTION_VALUE_LABELS[view.throughput.source] ?? view.throughput.source
   const text = selfHostWithin(view, apiOptionId)
@@ -100,6 +119,28 @@ function thresholdText(
     : COPY.crossoverText.thresholdNeeded(selfHost, api, threshold, current, source)
   // 임계값 탐색은 곡선의 모든 측정점에 같은 배수를 적용하므로, 곡선이 있으면 그 가정을 함께 알린다.
   return view.throughput.curve === undefined ? text : `${text} ${COPY.crossoverText.curveScaled}`
+}
+
+/**
+ * 하드웨어 대안의 처리량 임계값 문장이다. 현재 처리량은 공통 처리량 가정이 아니라 업무별 측정 곡선의 처리량(토큰 가중
+ * 조화 평균)이고, 근사값이면 함께 알린다. 측정 곡선의 처리량을 산정하지 못했으면 그 사실을 알린다.
+ */
+function measuredThresholdText(
+  view: CrossoverViewDto,
+  selfHost: string,
+  api: string,
+  threshold: string,
+): string {
+  const { measured } = view
+  const copy = COPY.crossoverText
+  if (measured === undefined) {
+    return copy.measuredThresholdUnknown(selfHost, api, threshold)
+  }
+  const current = formatTokens(measured.tokensPerGpuPerMonth)
+  const source = measured.approximated ? copy.measuredApproximated : copy.measuredCurve
+  return selfHostWithin(view, view.threshold.apiOptionId)
+    ? copy.measuredThresholdMet(current, source, selfHost, api, threshold)
+    : copy.measuredThresholdNeeded(selfHost, api, threshold, current, source)
 }
 
 function notFoundText(
