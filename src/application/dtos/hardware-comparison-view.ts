@@ -241,4 +241,10 @@ export interface AppliedHardwareOptionDto {
   /** 계산 모델의 대안 이름이다. 예를 들어 'NeoCloud GPU · B200'이다. */
   readonly optionName: string
   readonly workloadId: string
+  /**
+   * 시나리오에 저장한 운영점(사용자당 초당 토큰)이다. 대상 업무에 응답 속도 목표가 있으면, 화면의 운영점 대신 목표
+   * 응답 속도이고, operatingPointSource는 workload_target이다.
+   */
+  readonly operatingPoint: string
+  readonly operatingPointSource: HardwareComparisonViewDto['operatingPointSource']
 }

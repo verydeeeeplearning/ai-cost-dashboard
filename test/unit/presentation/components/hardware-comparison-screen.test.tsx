@@ -18,8 +18,10 @@ import type { HardwareChartSpec } from '@/presentation/view-models/hardware-curv
 import {
   FakeHasher,
   FakeReferenceDataRepository,
+  RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
+  withWorkload,
 } from '../../../support/application'
 import {
   comparisonSnapshot,
@@ -358,21 +360,37 @@ describe('HardwareComparisonScreen 조합에 적용', () => {
     }
   }
 
+  /** hold가 true인 동안 비교 요청은 release를 호출할 때까지 결과를 반환하지 않는다. */
+  interface CompareGate {
+    hold: boolean
+    release: () => void
+  }
+
   function setupApply(
     apply?: (
       input: ScenarioInput,
       request: { hardwareId: string; settings: HardwareComparisonSettings },
     ) => Promise<Result<AppliedHardwareOptionDto>>,
+    options: { readonly scenario?: ScenarioInput; readonly gate?: CompareGate } = {},
   ) {
     const compare = new CompareHardware(dependencies())
     const applyUseCase = new ApplyHardwareOption(dependencies())
     const changes: ScenarioInput[] = []
     const requests: { hardwareId: string; settings: HardwareComparisonSettings }[] = []
+    const { gate } = options
     render(
       <HardwareComparisonScreen
-        initialScenario={syntheticScenario()}
+        initialScenario={options.scenario ?? syntheticScenario()}
         services={{
-          compareHardware: (input, settings) => compare.execute(input, settings),
+          compareHardware: async (input, settings) => {
+            const result = await compare.execute(input, settings)
+            if (gate?.hold === true) {
+              await new Promise<void>((resolve) => {
+                gate.release = resolve
+              })
+            }
+            return result
+          },
           applyHardwareOption: (input, request) => {
             requests.push(request)
             return apply === undefined
@@ -425,6 +443,43 @@ describe('HardwareComparisonScreen 조합에 적용', () => {
       'href',
       '/mix?s=applied',
     )
+  })
+
+  it('응답 속도 목표가 있는 업무에 적용하면, 결과 문구에 화면의 운영점 대신 저장한 목표 응답 속도를 알린다', async () => {
+    // Arrange: 화면의 운영점은 30토큰/초이고, 업무 chat의 응답 속도 목표는 50토큰/초다.
+    const { requests, user } = setupApply(undefined, {
+      scenario: withWorkload(syntheticScenario(), 'chat', { responseTarget: RESPONSE_TARGET_50 }),
+    })
+
+    // Act
+    await user.click(await applyButton('B200'))
+
+    // Assert
+    await waitFor(() =>
+      expect(screen.getByRole('status', { name: '하드웨어 적용 결과' })).toHaveTextContent(
+        'NeoCloud GPU · B200 대안을 업무 chat 업무에 적용했다. 업무의 응답 속도 목표가 있으므로, 목표 응답 속도 50토큰/초를 운영점으로 저장했고, 가격과 임대 단위도 시나리오에 저장했다.',
+      ),
+    )
+    expect(requests).toEqual([{ hardwareId: 'b200', settings: LARGE }])
+  })
+
+  it('조작 값을 바꿔 다시 계산하는 동안에는 적용 버튼을 비활성으로 두고, 계산이 끝나면 다시 활성으로 바꾼다', async () => {
+    // Arrange: 첫 계산이 끝난 뒤의 비교 요청은 release를 호출할 때까지 대기한다.
+    const gate: CompareGate = { hold: false, release: () => {} }
+    const { user } = setupApply(undefined, { gate })
+    expect(await applyButton('B200')).toBeEnabled()
+    gate.hold = true
+    const input = screen.getByRole('spinbutton', { name: '운영점(토큰/초)' })
+
+    // Act
+    await user.clear(input)
+    await user.type(input, '40')
+
+    // Assert
+    expect(await applyButton('B200')).toBeDisabled()
+    gate.hold = false
+    gate.release()
+    await waitFor(async () => expect(await applyButton('B200')).toBeEnabled())
   })
 
   it('적용하지 못하면, 사유를 알리고, 시나리오를 바꾸지 않는다', async () => {

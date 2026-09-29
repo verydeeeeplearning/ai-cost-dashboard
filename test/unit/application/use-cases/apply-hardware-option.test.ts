@@ -10,7 +10,9 @@ import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix
 import {
   FakeHasher,
   FakeReferenceDataRepository,
+  RESPONSE_TARGET_50,
   syntheticScenario,
+  withWorkload,
 } from '../../../support/application'
 import {
   comparisonCurves,
@@ -103,6 +105,64 @@ describe('ApplyHardwareOption', () => {
       optionId: 'hw-b200',
       optionName: 'NeoCloud GPU · B200',
       workloadId: 'analysis',
+    })
+  })
+
+  it('응답 속도 목표가 없는 업무는 화면의 운영점으로 적용하고, 사용한 운영점을 반환한다', async () => {
+    // Act
+    const result = await applyResult('b200', { workloadId: 'analysis', operatingPoint: '30' })
+
+    // Assert
+    expect(result).toMatchObject({ operatingPoint: '30', operatingPointSource: 'input' })
+    expect(result.scenario.hardwareOptions?.[0]?.workloads.analysis?.operatingPoint).toBe('30')
+  })
+
+  it('대상 업무에 응답 속도 목표가 있으면, 화면의 운영점 대신 목표 응답 속도로 곡선과 운영점을 정하고, 사용한 운영점을 반환한다', async () => {
+    // Arrange: 시나리오 계산은 응답 속도 목표가 있는 업무에서 목표 응답 속도(50토큰/초)를 운영점으로 사용한다.
+    const scenario = withWorkload(syntheticScenario(), 'analysis', {
+      responseTarget: RESPONSE_TARGET_50,
+    })
+    const atTarget = await applyResult('b200', { workloadId: 'analysis' }, scenario)
+
+    // Act
+    const result = await applyResult(
+      'b200',
+      { workloadId: 'analysis', operatingPoint: '30' },
+      scenario,
+    )
+
+    // Assert
+    expect(result).toMatchObject({ operatingPoint: '50', operatingPointSource: 'workload_target' })
+    expect(result.scenario.hardwareOptions?.[0]?.workloads.analysis).toEqual({
+      curveId: atTarget.scenario.hardwareOptions?.[0]?.workloads.analysis?.curveId,
+      operatingPoint: '50',
+    })
+  })
+
+  it('대상 업무의 응답 속도 목표가 하드웨어의 측정 범위 밖이면, 화면의 운영점이 측정 범위 안이어도 목표를 사유로 거부한다', async () => {
+    // Arrange: 목표 응답 속도는 100토큰/초(1,000토큰, 10초)이고, B200 곡선은 100토큰/초를 측정하지 않았다.
+    const scenario = withWorkload(syntheticScenario(), 'analysis', {
+      responseTarget: { outputTokens: '1000', completionSeconds: '10' },
+    })
+
+    // Act
+    const result = await new ApplyHardwareOption(dependencies()).execute(scenario, {
+      hardwareId: 'b200',
+      settings: { workloadId: 'analysis', operatingPoint: '30' },
+    })
+
+    // Assert
+    expect(result).toMatchObject({
+      ok: false,
+      error: {
+        issues: [
+          {
+            path: 'hardwareComparison.hardware.b200',
+            code: 'OUT_OF_RANGE',
+            message: '업무의 응답 속도 목표가 하드웨어의 측정 범위 밖이다',
+          },
+        ],
+      },
     })
   })
 

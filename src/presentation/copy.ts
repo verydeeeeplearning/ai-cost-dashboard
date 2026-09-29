@@ -1344,6 +1344,8 @@ export const COPY = {
     applyStatus: '하드웨어 적용 결과',
     applied: (option: string, workload: string, point: string) =>
       `${option} 대안을 ${workload} 업무에 적용했다. 운영점 ${point}토큰/초, 가격, 임대 단위를 시나리오에 저장했다.`,
+    appliedAtTarget: (option: string, workload: string, point: string) =>
+      `${option} 대안을 ${workload} 업무에 적용했다. 업무의 응답 속도 목표가 있으므로, 목표 응답 속도 ${point}토큰/초를 운영점으로 저장했고, 가격과 임대 단위도 시나리오에 저장했다.`,
     appliedLink: '업무별 조합에서 확인',
     applyFailed: (reason: string) => `조합에 적용하지 못했다: ${reason}`,
     applyDismiss: '닫기',

@@ -196,12 +196,18 @@ export function HardwareComparisonScreen({
         setApplyOutcome({ status: 'failed', text: COPY.hardwarePage.applyFailed(reason) })
         return
       }
-      const { scenario, optionName, workloadId } = result.value
+      const { scenario, optionName, workloadId, operatingPoint, operatingPointSource } =
+        result.value
       onScenarioChange(scenario)
       const workload = view.workloads.find(({ id }) => id === workloadId)?.name ?? workloadId
+      // 결과 문구의 운영점은 시나리오에 저장한 운영점이다. 업무에 응답 속도 목표가 있으면, 화면의 운영점과 다를 수 있다.
+      const applied =
+        operatingPointSource === 'workload_target'
+          ? COPY.hardwarePage.appliedAtTarget
+          : COPY.hardwarePage.applied
       setApplyOutcome({
         status: 'applied',
-        text: COPY.hardwarePage.applied(optionName, workload, formatSpeed(view.operatingPoint)),
+        text: applied(optionName, workload, formatSpeed(operatingPoint)),
         ...(mixHrefFor === undefined ? {} : { href: mixHrefFor(scenario) }),
       })
     },
@@ -460,7 +466,7 @@ export function HardwareComparisonScreen({
                           view.workloads.find(({ id }) => id === view.workloadId)?.name ??
                             view.workloadId,
                         ),
-                        busy: applying !== undefined,
+                        busy: applying !== undefined || calculating,
                         onApply: () => void apply(row.hardwareId, view),
                       },
                     }
@@ -586,7 +592,10 @@ interface HardwareValueRowProps {
   /** 조합에 적용 버튼이다. 적용할 수 없는 하드웨어는 없다. */
   readonly apply?: {
     readonly label: string
-    /** 다른 적용을 처리하는 중이면, true다. */
+    /**
+     * 다른 적용을 처리하는 중이거나 바뀐 조작 값으로 다시 계산하는 중이면, true다. 다시 계산하는 동안 적용하면, 적용
+     * 요청은 새 조작 값을 사용하지만, 화면은 이전 계산의 값을 표시하므로, 적용을 막는다.
+     */
     readonly busy: boolean
     readonly onApply: () => void
   }

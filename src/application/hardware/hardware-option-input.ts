@@ -38,7 +38,7 @@ export interface AppliedHardware {
 /**
  * 비교 결과의 하드웨어 행으로 적용할 조건을 만든다. 곡선과 운영점은 비교 화면의 대상 업무에만 적용한다. 추정 처리량
  * 하드웨어(A100)는 기준정보 대안이 이미 있고, 가격이 없거나 운영점이 측정 범위 밖이면, 비용을 산정할 수 없으므로,
- * 거부한다.
+ * 거부한다. 운영점이 업무의 응답 속도 목표이면, 거부 사유도 응답 속도 목표를 알린다.
  */
 export function appliedHardwareOf(
   input: ScenarioInput,
@@ -62,7 +62,13 @@ export function appliedHardwareOf(
     return reject(path, 'PRICE_REQUIRED', '가격을 입력하거나 선택해야 적용할 수 있다')
   }
   if (row.operating.status === 'out_of_range') {
-    return reject(path, 'OUT_OF_RANGE', '운영점이 하드웨어의 측정 범위 밖이다')
+    return reject(
+      path,
+      'OUT_OF_RANGE',
+      view.operatingPointSource === 'workload_target'
+        ? '업무의 응답 속도 목표가 하드웨어의 측정 범위 밖이다'
+        : '운영점이 하드웨어의 측정 범위 밖이다',
+    )
   }
   return {
     conditions: {
