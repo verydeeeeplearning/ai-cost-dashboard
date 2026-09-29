@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { InvalidInputError } from '@/domain/errors/domain-error'
-import { selectHardwarePrice, type GpuPriceEntry } from '@/domain/services/gpu-price-selection'
+import {
+  defaultRentalUnit,
+  selectHardwarePrice,
+  type GpuPriceEntry,
+} from '@/domain/services/gpu-price-selection'
 import { captureError } from '../../../support/capture-error'
 import { d } from '../../../support/values'
 
@@ -140,5 +144,31 @@ describe('selectHardwarePrice', () => {
 
     // Assert
     expect(error).toBeInstanceOf(InvalidInputError)
+  })
+})
+
+describe('defaultRentalUnit', () => {
+  const units = [d('8'), d('1')]
+
+  it('가격 항목의 GPU 수 이상인 가장 작은 임대 단위를 사용한다', () => {
+    // Act
+    const perGpu = defaultRentalUnit(units, d('1'))
+    const perServer = defaultRentalUnit(units, d('8'))
+    const tray = defaultRentalUnit([d('72'), d('4')], d('1'))
+
+    // Assert
+    expect(perGpu.toString()).toBe('1')
+    expect(perServer.toString()).toBe('8')
+    expect(tray.toString()).toBe('4')
+  })
+
+  it('가격 항목이 없으면 가장 작은 임대 단위를, 항목의 GPU 수보다 큰 임대 단위가 없으면 항목의 GPU 수를 사용한다', () => {
+    // Act
+    const quote = defaultRentalUnit(units)
+    const larger = defaultRentalUnit(units, d('16'))
+
+    // Assert
+    expect(quote.toString()).toBe('1')
+    expect(larger.toString()).toBe('16')
   })
 })

@@ -1,6 +1,6 @@
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import { requirePositive } from '@/domain/shared/input-guards'
-import type { Decimal } from '@/domain/value-objects/decimal'
+import { Decimal } from '@/domain/value-objects/decimal'
 import type { PricingCondition } from '@/domain/value-objects/pricing-condition'
 import type { HardwarePrice } from './hardware-comparison'
 
@@ -99,4 +99,16 @@ function selectionOf(rule: PriceRule, entry: GpuPriceEntry): HardwarePriceSelect
       sourceRef: entry.sourceRef,
     }),
   })
+}
+
+/**
+ * 가격에 맞는 기본 임대 단위다. 가격 목록 항목의 가격이면 항목의 GPU 수 이상인 가장 작은 임대 단위이고(예를 들어 8개
+ * 단위 인스턴스 가격은 8개), 그런 단위가 없으면 항목의 GPU 수다. 조직 견적처럼 항목이 없으면 가장 작은 임대 단위다.
+ */
+export function defaultRentalUnit(rentalUnits: readonly Decimal[], priceUnit?: Decimal): Decimal {
+  const units = rentalUnits.toSorted((left, right) => left.compare(right))
+  if (priceUnit === undefined) {
+    return units[0] ?? Decimal.ONE
+  }
+  return units.find((unit) => unit.compare(priceUnit) >= 0) ?? priceUnit
 }

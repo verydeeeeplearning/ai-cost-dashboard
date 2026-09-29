@@ -15,6 +15,7 @@ import { monthlyCostsAt, type UsageComponent } from '@/domain/services/crossover
 import { calculateRecurringComponents } from '@/domain/services/recurring-cost'
 import { rankByCost, sumCosts, type CostValue } from '@/domain/value-objects/cost-value'
 import { Decimal } from '@/domain/value-objects/decimal'
+import type { QualityTier } from '@/domain/value-objects/quality-tier'
 import { sumTokenVolumes, totalTokens } from '@/domain/value-objects/token-volume'
 import { required } from './required'
 import type { ScenarioModel } from './scenario-model'
@@ -79,10 +80,7 @@ export function crossoverBasisOf(
     `options.${selfHostOptionId}`,
   )
   const selfHost = withOperatingCosts(rental, operatingCosts)
-  const apiOptions = model.options.filter(
-    (option): option is ApiDeploymentOption =>
-      option.kind === 'api' && option.qualityTier === selfHost.qualityTier,
-  )
+  const apiOptions = peerApiOptions(model.options, selfHost.qualityTier)
   // 자체 운영과 API 중 하나를 고를 수 있는 업무만 사용량에 포함한다.
   const workloadIds = model.workloads
     .filter(
@@ -196,18 +194,35 @@ export function operatingCostPerMonthOf(
   )
 }
 
+/** 품질 등급이 같은 API 대안이다. 기준정보 순서를 따른다. */
+export function peerApiOptions(
+  options: readonly DeploymentOption[],
+  tier: QualityTier,
+): ApiDeploymentOption[] {
+  return options.filter(
+    (option): option is ApiDeploymentOption => option.kind === 'api' && option.qualityTier === tier,
+  )
+}
+
+/** 계산 엔진의 비용이 가장 낮은 항목이다. 모든 비용이 미산정이면 첫 항목이고, 항목이 없으면 결과가 없다. */
+export function cheapestByCost<T>(
+  items: readonly T[],
+  costOf: (item: T) => CostValue,
+): T | undefined {
+  return rankByCost(items.map((key) => ({ key, cost: costOf(key) }))).ranked[0]?.key ?? items[0]
+}
+
 /** 월 사용량에서 계산 엔진의 월 비용이 가장 낮은 API 대안이다. 모든 비용이 미산정이면 첫 대안이다. */
 export function cheapestApiAt(basis: CrossoverBasis, monthlyTokens: Decimal): ApiDeploymentOption {
-  const { ranked } = rankByCost(
-    basis.apiOptions.map((api) => ({
-      key: api,
-      cost: monthlyCostsAt(
+  const cheapest = cheapestByCost(
+    basis.apiOptions,
+    (api) =>
+      monthlyCostsAt(
         { api, selfHost: basis.selfHost, inputShare: basis.inputShare, usageMix: basis.usageMix },
         monthlyTokens,
       ).api,
-    })),
   )
-  return ranked[0]?.key ?? required(basis.apiOptions[0], 'apiOptions')
+  return required(cheapest, 'apiOptions')
 }
 
 /**
