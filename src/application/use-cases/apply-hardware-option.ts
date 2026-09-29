@@ -4,7 +4,7 @@ import type {
   HardwareComparisonSettings,
   HardwareComparisonViewDto,
 } from '@/application/dtos/hardware-comparison-view'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { RentalPricingCondition, ScenarioInput } from '@/application/dtos/scenario-input'
 import { ApplicationError, type Result } from '@/application/errors'
 import { appliedHardwareOf, withHardwareOption } from '@/application/hardware/hardware-option-input'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
@@ -47,6 +47,7 @@ export class ApplyHardwareOption {
         workloadId: applied.workloadId,
         operatingPoint: applied.curve.operatingPoint,
         operatingPointSource: view.operatingPointSource,
+        ...pricingConditionMismatchOf(applied.conditions.price.pricingCondition, input),
       })
     })
   }
@@ -81,4 +82,17 @@ export class ApplyHardwareOption {
     }
     return compared.value
   }
+}
+
+/**
+ * 가격의 단가 조건과 시나리오의 단가 조건이 다르면, 두 단가 조건을 반환한다. 예를 들어 공개 온디맨드 가격을 1년 예약
+ * 시나리오에 적용하면, 추천 조합과 절감 기회는 적용한 대안을 후보로 사용하지 않으므로, 화면이 사실을 알린다.
+ */
+function pricingConditionMismatchOf(
+  price: RentalPricingCondition,
+  input: ScenarioInput,
+): Pick<AppliedHardwareOptionDto, 'pricingConditionMismatch'> {
+  return price === input.pricingCondition
+    ? {}
+    : { pricingConditionMismatch: { price, scenario: input.pricingCondition } }
 }

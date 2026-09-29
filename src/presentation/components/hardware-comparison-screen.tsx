@@ -197,8 +197,14 @@ export function HardwareComparisonScreen({
         setApplyOutcome({ status: 'failed', text: COPY.hardwarePage.applyFailed(reason) })
         return
       }
-      const { scenario, optionName, workloadId, operatingPoint, operatingPointSource } =
-        result.value
+      const {
+        scenario,
+        optionName,
+        workloadId,
+        operatingPoint,
+        operatingPointSource,
+        pricingConditionMismatch,
+      } = result.value
       onScenarioChange(scenario)
       const workload = view.workloads.find(({ id }) => id === workloadId)?.name ?? workloadId
       // 결과 문구의 운영점은 시나리오에 저장한 운영점이다. 업무에 응답 속도 목표가 있으면, 화면의 운영점과 다를 수 있다.
@@ -206,9 +212,20 @@ export function HardwareComparisonScreen({
         operatingPointSource === 'workload_target'
           ? COPY.hardwarePage.appliedAtTarget
           : COPY.hardwarePage.applied
+      const mismatch =
+        pricingConditionMismatch === undefined
+          ? []
+          : [
+              COPY.hardwarePage.pricingConditionMismatch(
+                PRICING_CONDITION_LABELS[pricingConditionMismatch.price] ??
+                  pricingConditionMismatch.price,
+                PRICING_CONDITION_LABELS[pricingConditionMismatch.scenario] ??
+                  pricingConditionMismatch.scenario,
+              ),
+            ]
       setApplyOutcome({
         status: 'applied',
-        text: applied(optionName, workload, formatSpeed(operatingPoint)),
+        text: [applied(optionName, workload, formatSpeed(operatingPoint)), ...mismatch].join(' '),
         ...(mixHrefFor === undefined ? {} : { href: mixHrefFor(scenario) }),
       })
     },

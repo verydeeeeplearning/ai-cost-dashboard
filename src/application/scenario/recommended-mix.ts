@@ -1,3 +1,4 @@
+import type { DeploymentOption, RentalPricingCondition } from '@/domain/entities/deployment-option'
 import { evaluateEligibility } from '@/domain/policies/eligibility'
 import type { Money } from '@/domain/value-objects/money'
 import {
@@ -11,8 +12,11 @@ import type { ScenarioModel } from './scenario-model'
 /** 추천 조합 탐색의 기본 전수 탐색 한도다. 후보 조합 수가 한도 이하이면, 모든 조합을 평가한다. */
 export const EXHAUSTIVE_SEARCH_LIMIT = 1_000
 
-/** 후보에서 제외한 사유다. 조건 미충족 대안은 조합 화면에서 이미 차단하므로, 기록하지 않는다. */
-export type ExclusionReason = 'UNCONFIRMED_CONDITION'
+/**
+ * 후보에서 제외한 사유다. 조건 미충족 대안은 조합 화면에서 이미 차단하므로, 기록하지 않는다. PRICING_CONDITION은 단가
+ * 조건이 시나리오와 다른 GPU 임대 대안(하드웨어 대안)이다.
+ */
+export type ExclusionReason = 'UNCONFIRMED_CONDITION' | 'PRICING_CONDITION'
 
 export interface ExcludedCandidate {
   readonly workloadId: string
@@ -77,8 +81,10 @@ interface Candidates {
 }
 
 /**
- * 업무별 후보 대안이다. 업무 조건을 충족하고, 확인 필요 조건이 없는 대안이며, 기준정보의 대안 순서를 따른다. 후보가
- * 없는 업무는 현재 선택만 후보로 둔다. 확인 필요 조건 때문에 제외한 대안을 함께 반환한다.
+ * 업무별 후보 대안이다. 업무 조건을 충족하고, 확인 필요 조건이 없으며, GPU 임대 대안이면, 단가 조건이 시나리오와 같은
+ * 대안이고, 기준정보의 대안 순서를 따른다. 단가 조건이 다른 GPU 임대 대안을 다른 GPU 임대 대안과 함께 선택하면, 요약은
+ * 기준안과 비교할 수 없으므로(PRICING_CONDITION), 추천 조합과 절감 기회의 후보에서 제외한다. 후보가 없는 업무는 현재
+ * 선택만 후보로 둔다. 확인 필요 조건과 단가 조건 때문에 제외한 대안을 함께 반환한다.
  */
 function candidatesOf(model: ScenarioModel): {
   readonly candidates: readonly Candidates[]
@@ -99,6 +105,10 @@ function candidatesOf(model: ScenarioModel): {
         })
         return false
       }
+      if (hasOtherPricingCondition(option, model.input.pricingCondition)) {
+        excluded.push({ workloadId: workload.id, optionId: option.id, reason: 'PRICING_CONDITION' })
+        return false
+      }
       return true
     })
     const current = model.input.selection[workload.id]
@@ -109,6 +119,18 @@ function candidatesOf(model: ScenarioModel): {
     }
   })
   return { candidates, excluded }
+}
+
+/** GPU 임대 대안의 단가 조건이 시나리오의 단가 조건과 다르면, true다. 구매 대안과 API 대안은 비교하지 않는다. */
+function hasOtherPricingCondition(
+  option: DeploymentOption,
+  pricingCondition: RentalPricingCondition,
+): boolean {
+  return (
+    option.kind === 'gpu' &&
+    option.acquisition.kind === 'rental' &&
+    option.acquisition.pricingCondition !== pricingCondition
+  )
 }
 
 /** 요약에 표시하는 절감 기회의 최대 수다. */

@@ -1346,6 +1346,8 @@ export const COPY = {
       `${option} 대안을 ${workload} 업무에 적용했다. 운영점 ${point}토큰/초, 가격, 임대 단위를 시나리오에 저장했다.`,
     appliedAtTarget: (option: string, workload: string, point: string) =>
       `${option} 대안을 ${workload} 업무에 적용했다. 업무의 응답 속도 목표가 있으므로, 목표 응답 속도 ${point}토큰/초를 운영점으로 저장했고, 가격과 임대 단위도 시나리오에 저장했다.`,
+    pricingConditionMismatch: (price: string, scenario: string) =>
+      `가격의 단가 조건(${price})이 시나리오의 단가 조건(${scenario})과 다르다. 따라서 추천 조합과 절감 기회는 적용한 대안을 후보로 사용하지 않고, 적용한 대안을 단가 조건이 다른 GPU 임대 대안과 함께 선택하면, 요약은 결론 대신 비교만 표시한다. 같은 단가 조건의 가격 항목을 고르거나 조직 견적을 입력하면, 단가 조건을 맞출 수 있다.`,
     appliedLink: '업무별 조합에서 확인',
     applyFailed: (reason: string) => `조합에 적용하지 못했다: ${reason}`,
     applyDismiss: '닫기',

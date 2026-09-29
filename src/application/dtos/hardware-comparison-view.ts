@@ -4,7 +4,11 @@ import type {
   EvidenceDto,
   MoneyDto,
 } from '@/application/dtos/common'
-import type { QualityTier, ScenarioInput } from '@/application/dtos/scenario-input'
+import type {
+  QualityTier,
+  RentalPricingCondition,
+  ScenarioInput,
+} from '@/application/dtos/scenario-input'
 
 /** 하드웨어 1종의 조작 값이다. 값을 비우면, 가격 선택 규칙과 곡선 선택 규칙의 기본값을 사용한다. */
 export interface HardwareSettings {
@@ -247,4 +251,12 @@ export interface AppliedHardwareOptionDto {
    */
   readonly operatingPoint: string
   readonly operatingPointSource: HardwareComparisonViewDto['operatingPointSource']
+  /**
+   * 가격의 단가 조건이 시나리오의 단가 조건과 다르면, 두 단가 조건이다. 추천 조합과 절감 기회는 적용한 대안을 후보로
+   * 사용하지 않고, 적용한 대안을 단가 조건이 다른 GPU 임대 대안과 함께 선택하면, 요약은 결론 대신 비교만 표시한다.
+   */
+  readonly pricingConditionMismatch?: {
+    readonly price: RentalPricingCondition
+    readonly scenario: RentalPricingCondition
+  }
 }

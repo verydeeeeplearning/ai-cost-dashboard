@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest'
+import type { RentalPricingCondition } from '@/application/dtos/scenario-input'
 import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import { evaluateMix } from '@/application/scenario/mix-evaluation'
 import { prepareScenario } from '@/application/scenario/prepare-scenario'
-import { searchRecommendedMix } from '@/application/scenario/recommended-mix'
+import {
+  listSavingsOpportunities,
+  searchRecommendedMix,
+} from '@/application/scenario/recommended-mix'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { JsonReferenceDataRepository } from '@/infrastructure/reference-data/json-reference-data-repository'
@@ -14,6 +18,12 @@ import {
   syntheticRelease,
   syntheticScenario,
 } from '../../../support/application'
+import {
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import { hardwareOptionInput, hardwareScenario } from '../../../support/hardware-options'
 import { PARITY_SCENARIOS } from '../../../support/scenarios'
 import { d } from '../../../support/values'
 
@@ -193,5 +203,59 @@ describe('searchRecommendedMix', () => {
       selection: { chat: 'gpu-rental', analysis: 'gpu-rental', agent: 'api-flagship' },
     })
     expect(coordinate?.total.toString()).toBe('24720 USD')
+  })
+})
+
+describe('searchRecommendedMix 하드웨어 대안의 단가 조건', () => {
+  /**
+   * 시간당 $0.01의 조직 견적으로 B200 대안을 추가한 시나리오의 계산 모델이다. 시나리오의 단가 조건은 1년 예약이고,
+   * 선택 조합의 analysis 업무는 같은 단가 조건의 GPU 임대(gpu-rental)를 사용한다.
+   */
+  async function hardwareModelOf(pricingCondition: RentalPricingCondition) {
+    const { model } = await prepareScenario(
+      hardwareScenario([
+        hardwareOptionInput({
+          price: { hourlyPerGpu: '0.01', source: 'org_quote', pricingCondition },
+        }),
+      ]),
+      {
+        referenceData: new FakeReferenceDataRepository(syntheticRelease()),
+        hasher: new FakeHasher(),
+        benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+        candidates: new FakeSelfHostCandidateRepository(),
+      },
+    )
+    return model
+  }
+
+  it('시나리오의 단가 조건과 다른 GPU 임대 대안은 추천 조합과 절감 기회의 후보에서 제외한다', async () => {
+    // Arrange: 온디맨드 가격의 하드웨어 대안은 가장 저렴하지만, 1년 예약 GPU 임대와 함께 선택하면, 비교할 수 없다.
+    const model = await hardwareModelOf('on_demand')
+
+    // Act
+    const recommendation = searchRecommendedMix(model)
+    const opportunities = listSavingsOpportunities(model, evaluateMix(model, model.input.selection))
+
+    // Assert
+    expect(Object.values(recommendation?.selection ?? {})).not.toContain('hw-b200')
+    expect(recommendation?.excluded).toContainEqual({
+      workloadId: 'analysis',
+      optionId: 'hw-b200',
+      reason: 'PRICING_CONDITION',
+    })
+    expect(opportunities.map(({ toOptionId }) => toOptionId)).not.toContain('hw-b200')
+  })
+
+  it('시나리오와 단가 조건이 같은 하드웨어 대안은 추천 조합과 절감 기회의 후보로 사용한다', async () => {
+    // Arrange
+    const model = await hardwareModelOf('reserved_1_year')
+
+    // Act
+    const recommendation = searchRecommendedMix(model)
+    const opportunities = listSavingsOpportunities(model, evaluateMix(model, model.input.selection))
+
+    // Assert
+    expect(recommendation?.selection.analysis).toBe('hw-b200')
+    expect(opportunities.map(({ toOptionId }) => toOptionId)).toContain('hw-b200')
   })
 })

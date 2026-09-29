@@ -166,6 +166,28 @@ describe('ApplyHardwareOption', () => {
     })
   })
 
+  it('가격의 단가 조건이 시나리오의 단가 조건과 다르면, 결과에 두 단가 조건을 함께 반환한다', async () => {
+    // Act: 공개 가격(Lambda)은 온디맨드이고, 시나리오의 단가 조건은 1년 예약이다.
+    const result = await applyResult('b200')
+
+    // Assert
+    expect(result.pricingConditionMismatch).toEqual({
+      price: 'on_demand',
+      scenario: 'reserved_1_year',
+    })
+  })
+
+  it('조직 견적처럼 시나리오의 단가 조건을 사용하는 가격은 단가 조건 불일치를 반환하지 않는다', async () => {
+    // Act
+    const result = await applyResult('b200', {
+      workloadId: 'analysis',
+      hardware: { b200: { orgQuote: '3.5' } },
+    })
+
+    // Assert
+    expect(result).not.toHaveProperty('pricingConditionMismatch')
+  })
+
   it('적용한 시나리오는 조합 화면에서 하드웨어 대안을 선택한 합계로 계산한다', async () => {
     // Arrange
     const applied = await apply('b200')

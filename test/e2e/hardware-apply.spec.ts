@@ -31,6 +31,10 @@ test.describe('하드웨어 대안 적용', () => {
     page,
   }) => {
     await applyB200ToResearch(page)
+    // 기본 가격(Nebius)은 온디맨드이고, 기본 시나리오의 단가 조건은 1년 예약이다.
+    await expect(page.getByRole('status', { name: '하드웨어 적용 결과' })).toContainText(
+      '가격의 단가 조건(온디맨드)이 시나리오의 단가 조건(1년 예약)과 다르다.',
+    )
 
     await page.getByRole('link', { name: '업무별 조합에서 확인' }).click()
 
