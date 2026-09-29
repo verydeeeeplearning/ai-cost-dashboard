@@ -2,6 +2,8 @@
 
 AI Cost Dashboard는 AI 도입 비용을 계산하고, 비교하는 Next.js 16 웹 서비스다. 현재 작업은 2차 개발 2C(가격·성능·환율·실적 데이터 연동)다. 2026-09-29 사용자 승인으로 2B 단계 2~7과 2C 단계 1의 코드를 main에 반영하고, 운영 DB에 0001~0007을 적용했다. Production 로그인 설정과 운영 Quality Gate·사용자 확인은 계획에서 별도로 추적한다. 또한 2026-09-29 사용자 승인으로 2C 단계 2 이전에 [2C-H 계획](docs/plans/PLAN_phase2c-hardware-summary.md)(요약 화면 정리와 GPU 하드웨어 비교)을 삽입했고, 현재 작업은 2C-H다. 따라서 작업을 시작하기 전에 [인수인계 문서](docs/HANDOVER.md), [2B 계획](docs/plans/PLAN_phase2b-platform.md), [2C 계획](docs/plans/PLAN_phase2c-data-integration.md), 2C-H 계획을 읽어야 한다.
 
+2C-H는 단계 7-2까지 로컬 구현을 마쳤고, 원격 main과 운영 배포는 단계 5-3의 커밋 8bfd2dc다. 남은 작업은 단계 7-3의 전체 재검토, 운영 반영 검토 문서 작성, 사용자 승인 뒤 main 반영과 `phase2c-h1`~`phase2c-h7` 태그다. 또한 InferenceX 벤치마크 스냅숏은 [벤치마크 스냅숏 갱신 절차](docs/operations/benchmark-snapshot.md)에 따라 갱신하고, 배포한 스냅숏 파일은 수정하거나 삭제하지 않는다.
+
 ## 작업 방식
 
 - 계획 문서가 원본이다. 하위 단계마다 RED(실패하는 테스트 작성과 실패 확인), GREEN(최소 구현), REFACTOR를 순서대로 수행하고, 계획 문서의 체크박스와 Notes & Learnings를 갱신한다.
@@ -42,4 +44,4 @@ pnpm audit --prod
 
 ## 한국어 문체
 
-문서, 주석, 커밋 메시지, 테스트 이름은 사용자의 한국어 문체 규칙(`C:\Users\aquap\.claude\CLAUDE.md`)을 따른다. 인수인계 문서의 4.5절이 핵심 규칙 8가지를 요약한다.
+문서, 주석, 커밋 메시지, 테스트 이름은 사용자의 한국어 문체 규칙(`C:\Users\aquap\.claude\CLAUDE.md`)을 따른다. 인수인계 문서의 4.5절이 핵심 규칙 8가지를 요약하며, 규칙 파일이 없는 macOS 환경에서는 4.5절의 요약을 따른다.
