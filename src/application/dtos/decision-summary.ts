@@ -1,4 +1,5 @@
 import type {
+  BaselineDto,
   CalculationRecordDto,
   CostValueDto,
   EvidenceDto,
@@ -133,6 +134,7 @@ export interface DecisionSummaryDto {
   }
   readonly kpis: SummaryKpisDto
   readonly savings: {
+    readonly baseline: BaselineDto
     readonly baselineCumulative: CostValueDto
     readonly difference: CostValueDto
     readonly changeRate: RatioDto

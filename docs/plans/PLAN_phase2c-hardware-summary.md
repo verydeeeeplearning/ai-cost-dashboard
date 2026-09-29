@@ -253,16 +253,16 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 
 **RED**
 
-- [ ] Test 1.8: `test/unit/application/use-cases/compose-decision-summary.test.ts`. 기준안이 모두 Closed API이면 이름 종류가 `closed_api_all`, 모두 같은 대안이면 `single_option`, 그 밖에는 `custom`이어야 한다.
-- [ ] Test 1.9: `test/unit/presentation/components/kpi-strip.test.tsx`. 카드 제목이 'Closed API 전면 사용 대비'이고, 값이 '$12.1M 절감'이며, 증가일 때는 '증가' 문구와 경고 색을 사용해야 한다.
+- [x] Test 1.8: `test/unit/application/use-cases/compose-decision-summary.test.ts`. 기준안이 모두 Closed API이면 이름 종류가 `closed_api_all`, 모두 같은 대안이면 `single_option`, 그 밖에는 `custom`이어야 한다.
+- [x] Test 1.9: `test/unit/presentation/components/kpi-strip.test.tsx`. 카드 제목이 'Closed API 전면 사용 대비'이고, 값이 '$12.1M 절감'이며, 증가일 때는 '증가' 문구와 경고 색을 사용해야 한다.
 
 **GREEN**
 
-- [ ] Task 1.10: `DecisionSummaryDto.savings`에 `baseline: { kind, optionIds }`를 추가하고, `KpiStrip`과 결론 문장이 기준안 이름을 사용한다.
+- [x] Task 1.10: `DecisionSummaryDto.savings`에 `baseline: { kind, optionIds }`를 추가하고, `KpiStrip`과 결론 문장이 기준안 이름을 사용한다.
 
 **REFACTOR**
 
-- [ ] Task 1.11: 보고서와 조합 화면의 '기준안' 표시를 같은 이름 규칙으로 통일한다.
+- [x] Task 1.11: 보고서와 조합 화면의 '기준안' 표시를 같은 이름 규칙으로 통일한다.
 
 #### Quality Gate
 
@@ -690,3 +690,6 @@ Overall: 0%
 - 2026-09-29 1-1 REFACTOR: 결론 사유 문장을 사유 대상의 종류(업무, 대안, 비교 조건, 릴리스)로 묶어 정리했다.
 - 2026-09-29 1-2 RED: `comparability-checklist.test.tsx`의 4개가 모두 실패했다. 실패 이유는 목록 이름('선택 조합의 비교 조건'), 가격 검증 항목, 항목 상태 속성(`data-state`)이 없던 것이다. 같은 목록 이름을 확인하는 요약 화면·보고서 컴포넌트 시험과 E2E의 이름도 함께 변경했다.
 - 2026-09-29 1-2 GREEN·REFACTOR: 항목 상태를 통과·주의·불일치 3가지로 확장하고, 가격 검증 전은 '주의'로 표시한다. '검증 완료'는 금지 표현이므로 검증한 가격은 기존 계산 기록 문구('가격 확인')를 사용한다. 항목 구성은 `view-models/comparability-checks.ts`로 추출해 요약 화면과 보고서가 같은 함수를 사용한다.
+- 2026-09-29 1-3 RED: `compose-decision-summary.test.ts`의 기준안 종류 3개, `kpi-strip.test.tsx`의 3개(기준안 이름 제목, 절감 문구, 증가 문구), `statement-text.test.ts`의 결론 문장 1개가 실패했다. 실패 이유는 `savings.baseline`이 없고, 카드 제목이 '기준안 대비'로 고정되어 있으며, 차이를 부호(+, -)로 표시한 것이다.
+- 2026-09-29 1-3 GREEN: 도메인 `identifyBaseline`(`baseline-kind.ts`)이 기준안 종류를 정한다. 모든 대안이 Closed API이면 대안이 같아도 `closed_api_all`이다. 모든 업무가 한 대안이면 화면 이름은 '<대안 이름> 전면 사용'으로 정했다. 계획의 '그 대안 이름'보다 전면 사용 여부가 드러나기 때문이다. 지표 카드는 '$12.1M 절감', '$16.4K 증가'로 표시하고, 결론 문장은 '기준안보다' 대신 기준안 이름을 사용한다. 워크북 기본 시나리오의 결론 문장은 'Closed API 전면 사용보다'가 된다.
+- 2026-09-29 1-3 REFACTOR: 기준안 식별을 `application/scenario/baseline-identity.ts`로 추출해 요약과 조합이 함께 사용하고, 조합 화면(`MixViewDto.baselineIdentity`)과 보고서의 핵심 지표 이름에 같은 규칙을 적용했다. `BaselineDto`를 `decision-summary.ts`에 두면 `mix-view.ts`와 순환 의존이 생기므로 `dtos/common.ts`로 옮겼다. 저장 결과 문서에는 기준안 종류가 없으므로 저장 보고서는 '기준안'으로 표시한다(7단계 내보내기에서 기준안 종류 추가를 검토한다).

@@ -7,6 +7,7 @@ import type {
 } from '@/application/dtos/decision-summary'
 import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
 import { COPY } from '@/presentation/copy'
+import { baselineName } from './baseline-name'
 import {
   costStatusLabel,
   formatMoney,
@@ -21,7 +22,12 @@ export interface StatementContext {
   readonly workloadName: (workloadId: string) => string
   readonly optionName: (optionId: string) => string
   readonly budget: DecisionSummaryDto['budget']
-  readonly savings: DecisionSummaryDto['savings']
+  readonly savings: Pick<
+    DecisionSummaryDto['savings'],
+    'baselineCumulative' | 'difference' | 'changeRate'
+  >
+  /** 기준안의 표시 이름이다. 예를 들어 'Closed API 전면 사용'이다. */
+  readonly baselineName: string
 }
 
 /** 화면에 표시할 결론이다. 문장은 구조화된 결론 항목과 규칙 템플릿으로 만들고 LLM을 사용하지 않는다. */
@@ -38,14 +44,16 @@ export function statementContextOf(
   summary: DecisionSummaryDto,
   overview: ScenarioOverviewDto,
 ): StatementContext {
+  const optionName = (optionId: string) =>
+    overview.options.find((item) => item.optionId === optionId)?.name ?? optionId
   return {
     periods: overview.periods,
     workloadName: (workloadId) =>
       overview.workloads.find((item) => item.workloadId === workloadId)?.name ?? workloadId,
-    optionName: (optionId) =>
-      overview.options.find((item) => item.optionId === optionId)?.name ?? optionId,
+    optionName,
     budget: summary.budget,
     savings: summary.savings,
+    baselineName: baselineName(summary.savings.baseline, optionName),
   }
 }
 
@@ -60,7 +68,7 @@ export function statementText(
     headline:
       recommendation === undefined
         ? comparisonHeadline(statement, context, range)
-        : recommendationHeadline(statement.questionType, recommendation, range),
+        : recommendationHeadline(statement.questionType, recommendation, range, context),
     selection:
       recommendation === undefined
         ? []
@@ -79,6 +87,7 @@ function recommendationHeadline(
   questionType: DecisionStatementDto['questionType'],
   recommendation: NonNullable<DecisionStatementDto['recommendation']>,
   range: string,
+  context: StatementContext,
 ): string {
   const total = formatMoney(recommendation.total)
   const { baseline } = recommendation
@@ -101,6 +110,7 @@ function recommendationHeadline(
     return COPY.statement.mixWithBaseline(
       range,
       total,
+      context.baselineName,
       difference,
       rate,
       amount < 0 ? COPY.statement.lower : COPY.statement.higher,
@@ -110,8 +120,8 @@ function recommendationHeadline(
     return COPY.statement.savingsSame(range)
   }
   return amount < 0
-    ? COPY.statement.savingsLower(range, difference, rate)
-    : COPY.statement.savingsHigher(range, difference, rate)
+    ? COPY.statement.savingsLower(range, context.baselineName, difference, rate)
+    : COPY.statement.savingsHigher(range, context.baselineName, difference, rate)
 }
 
 /** 결론을 표시하지 않을 때의 비교 결과 문장이다. 미산정 금액은 금액 대신 상태로 표시한다. */

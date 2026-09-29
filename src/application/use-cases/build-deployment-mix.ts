@@ -26,6 +26,7 @@ import {
   type PreparedScenario,
   type ScenarioDependencies,
 } from '@/application/scenario/prepare-scenario'
+import { baselineIdentityOf } from '@/application/scenario/baseline-identity'
 import type { ScenarioModel } from '@/application/scenario/scenario-model'
 import type { DeploymentOption } from '@/domain/entities/deployment-option'
 import type { Workload } from '@/domain/entities/workload'
@@ -58,6 +59,7 @@ export function buildMixView({ model, record, display }: PreparedScenario): MixV
     cells: model.workloads.flatMap((workload) => workloadCells(model, selected, workload, display)),
     selected: toMixTotalsDto(selected, display),
     baseline: toMixTotalsDto(baseline, display),
+    baselineIdentity: baselineIdentityOf(model),
     difference: display.cost(comparison.difference),
     changeRate: toRatioDto(comparison.changeRate),
     comparability: toComparabilityDto(

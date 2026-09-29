@@ -29,7 +29,9 @@ test.describe('의사결정 요약 화면', () => {
       'aria-selected',
       'true',
     )
-    await expect(headline(page)).toContainText('기준안보다 1년차~3년차 누적 예상 비용이')
+    await expect(headline(page)).toContainText(
+      'Closed API 전면 사용보다 1년차~3년차 누적 예상 비용이',
+    )
   })
 
   test('발표 보기는 근거 영역을 숨기고 같은 계산 실행 ID를 유지한다', async ({ page }) => {

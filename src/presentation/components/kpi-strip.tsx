@@ -18,6 +18,8 @@ interface KpiStripProps {
   readonly summary: DecisionSummaryDto
   /** 누적 표기가 없는 기간 범위다. 예를 들어 '1년차~3년차'다. */
   readonly rangeLabel: string
+  /** 기준안의 표시 이름이다. 예를 들어 'Closed API 전면 사용'이다. */
+  readonly baselineName: string
   /** 검토 보기에서만 지정한다. 지정하면 지표마다 근거 보기 버튼을 둔다. */
   readonly onShowEvidence?: ((target: KpiEvidenceTarget) => void) | undefined
   /** 지정하면 예산 지표에 예산 입력 버튼을 둔다. */
@@ -28,7 +30,13 @@ interface KpiStripProps {
  * 요약 화면 맨 위의 핵심 지표 5개다. 필요 예산, 기준안 대비 차이, 직원 1인당 월 비용, 요청 1건당 비용,
  * 예산 대비 차이를 같은 높이의 칸으로 보여준다. 미산정 지표는 0이 아니라 미산정으로 표시한다.
  */
-export function KpiStrip({ summary, rangeLabel, onShowEvidence, onEditBudget }: KpiStripProps) {
+export function KpiStrip({
+  summary,
+  rangeLabel,
+  baselineName,
+  onShowEvidence,
+  onEditBudget,
+}: KpiStripProps) {
   const copy = COPY.kpi
   const evidence = (target: KpiEvidenceTarget, label: string, text?: string) =>
     onShowEvidence === undefined ? null : (
@@ -50,8 +58,8 @@ export function KpiStrip({ summary, rangeLabel, onShowEvidence, onEditBudget }: 
         actions={[evidence('selected', COPY.totalsEvidence.selectedButton)]}
       />
       <KpiTile
-        label={copy.savings}
-        value={<DeltaValue cost={savings.difference} />}
+        label={copy.savings(baselineName)}
+        value={<SavingsValue cost={savings.difference} />}
         tone={toneOf(savings.difference)}
         note={`${changeRateText(savings.changeRate)} · ${copy.baselineAmount(
           costText(savings.baselineCumulative),
@@ -138,6 +146,22 @@ export function DeltaValue({ cost }: { readonly cost: CostValueDto }) {
   ) : (
     <CostValueCell cost={cost} compact />
   )
+}
+
+/** 기준안 대비 차이 금액이다. 부호 대신 '절감', '증가' 문구와 색으로 방향을 구분한다. */
+function SavingsValue({ cost }: { readonly cost: CostValueDto }) {
+  if (cost.status !== 'calculated') {
+    return <CostValueCell cost={cost} compact />
+  }
+  const amount = Number(cost.value.amount)
+  const magnitude = formatMoney({ ...cost.value, amount: cost.value.amount.replace(/^-/, '') })
+  const text =
+    amount === 0
+      ? COPY.kpi.noDifference
+      : amount < 0
+        ? COPY.kpi.saved(magnitude)
+        : COPY.kpi.increased(magnitude)
+  return <span className={styles.amount}>{text}</span>
 }
 
 export function toneOf(cost: CostValueDto): Tone {

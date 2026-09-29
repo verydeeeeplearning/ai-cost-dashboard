@@ -139,6 +139,7 @@ export function reportKpis(report: ReportDto): readonly ReportItem[] {
   const span = periodSpanLabel(overview.periods)
   const variance = summary.kpis.budgetVariance
   const totals = COPY.totalsEvidence
+  const { baselineName } = statementContextOf(summary, overview)
   return [
     {
       label: copy.selected(span),
@@ -146,12 +147,12 @@ export function reportKpis(report: ReportDto): readonly ReportItem[] {
       evidence: { target: 'selected', label: totals.selectedButton },
     },
     {
-      label: copy.baseline(span),
+      label: copy.baseline(baselineName, span),
       value: reportCostText(summary.savings.baselineCumulative),
       evidence: { target: 'baseline', label: totals.baselineButton },
     },
     {
-      label: copy.difference,
+      label: copy.difference(baselineName),
       value: differenceText(summary.savings.difference, summary.savings.changeRate),
       wide: true,
       evidence: { target: 'difference', label: totals.differenceButton },

@@ -103,14 +103,14 @@ describe('ReportView', () => {
     // Assert
     const kpis = section('핵심 지표')
     expect(kpis).toHaveTextContent('선택 조합 누적 비용(1년차~2년차)$35,520')
-    expect(kpis).toHaveTextContent('기준안 대비 차이+$16,440(기준안보다 86.2% 높음)')
+    expect(kpis).toHaveTextContent('지정한 기준안 대비 차이+$16,440(기준안보다 86.2% 높음)')
     // 값이 긴 지표는 한 행 전체를 사용해, 두 열 격자에서 지표 하나만 남는 행이 생기지 않는다.
     expect(
       within(kpis)
         .getAllByRole('term')
         .filter((term) => term.parentElement?.dataset['wide'] === 'true')
         .map((term) => term.textContent),
-    ).toEqual(['기준안 대비 차이'])
+    ).toEqual(['지정한 기준안 대비 차이'])
   })
 
   it('기간별 비용 표와 업무별 선택 표를 표시한다', async () => {

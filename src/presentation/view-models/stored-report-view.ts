@@ -8,6 +8,7 @@ import type { ReportItem, ReportStatement } from './report-view'
 import type { DecisionStatementDto } from '@/application/dtos/decision-summary'
 import type { RatioDto } from '@/application/dtos/common'
 import { COPY } from '@/presentation/copy'
+import { baselineName } from './baseline-name'
 import { statementText, type StatementContext } from './statement-text'
 import { formatMoneyFull, costStatusLabel, reasonText } from './format'
 
@@ -93,6 +94,8 @@ export function storedStatements(document: ResultDocumentDto): readonly ReportSt
       difference: storedCostOf(document.comparison.difference),
       changeRate: ratio,
     },
+    // 저장 결과 문서에는 기준안의 이름 종류가 없으므로 일반 이름을 사용한다.
+    baselineName: baselineName(undefined, (id) => id),
   }
   return document.decisions.map((decision) => {
     const recommendation = decision.recommendation

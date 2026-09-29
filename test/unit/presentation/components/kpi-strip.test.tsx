@@ -17,6 +17,7 @@ async function renderStrip(
     <KpiStrip
       summary={resolved}
       rangeLabel="1년차~2년차"
+      baselineName="지정한 기준안"
       onShowEvidence={onShowEvidence}
       onEditBudget={onEditBudget}
       {...props}
@@ -47,6 +48,38 @@ describe('KpiStrip', () => {
     expect(tile('요청 1건당 비용')).toHaveTextContent('$0.00809')
     expect(tile('예산 대비')).toHaveTextContent('-$4.48K')
     expect(tile('예산 대비')).toHaveTextContent('예산 $40K보다 11.2% 낮음')
+  })
+
+  it('카드 제목에 기준안 이름을 표시하고, 기준안보다 낮으면 부호 대신 절감 문구와 절감 색을 사용한다', async () => {
+    // Arrange
+    const { summary } = await summaryFixture()
+    const reduced: DecisionSummaryDto = {
+      ...summary,
+      savings: {
+        ...summary.savings,
+        difference: { status: 'calculated', value: { amount: '-12100000', currency: 'USD' } },
+      },
+    }
+
+    // Act
+    await renderStrip(reduced, { baselineName: 'Closed API 전면 사용' })
+
+    // Assert
+    const card = tile('Closed API 전면 사용 대비')
+    expect(card).toHaveTextContent('$12.1M 절감')
+    expect(card).not.toHaveTextContent('-$')
+    expect(card).toHaveAttribute('data-tone', 'lower')
+  })
+
+  it('기준안보다 높으면 증가 문구와 경고 색을 사용한다', async () => {
+    // Act
+    await renderStrip()
+
+    // Assert
+    const card = tile('지정한 기준안 대비')
+    expect(card).toHaveTextContent('$16.4K 증가')
+    expect(card).not.toHaveTextContent('+$')
+    expect(card).toHaveAttribute('data-tone', 'higher')
   })
 
   it('미산정 지표를 0으로 표시하지 않는다', async () => {
@@ -126,7 +159,7 @@ describe('KpiStrip', () => {
     await renderStrip()
 
     // Assert
-    const buttons = within(tile('기준안 대비')).getAllByRole('button')
+    const buttons = within(tile('지정한 기준안 대비')).getAllByRole('button')
     const texts = buttons.map((button) => button.textContent ?? '')
     expect(new Set(texts).size).toBe(buttons.length)
     for (const button of buttons) {

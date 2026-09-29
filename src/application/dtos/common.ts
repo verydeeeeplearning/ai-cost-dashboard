@@ -73,3 +73,12 @@ export interface KnownIssueDto {
 
 /** 사용자가 바꾼 값의 근거에 원본 위치 대신 기록하는 표시다. */
 export const USER_INPUT_SOURCE = 'user-input'
+
+/**
+ * 기준안의 이름 종류와 대안이다. closed_api_all은 Closed API 전면 사용, single_option은 한 대안의 전면 사용,
+ * custom은 업무마다 지정한 기준안이다. 화면은 이 값으로 기준안 이름을 만든다.
+ */
+export interface BaselineDto {
+  readonly kind: 'closed_api_all' | 'single_option' | 'custom'
+  readonly optionIds: readonly string[]
+}

@@ -156,6 +156,7 @@ describe('ComposeDecisionSummary', () => {
       ['Y2', usd('20760'), usd('35520')],
     ])
     expect(savings).toEqual({
+      baseline: { kind: 'custom', optionIds: ['api-basic', 'api-balanced', 'api-flagship'] },
       baselineCumulative: usd('19080'),
       difference: usd('16440'),
       changeRate: { status: 'calculated', value: '0.861635220126' },
@@ -630,5 +631,63 @@ describe('ComposeDecisionSummary 표시 통화', () => {
 
     // Assert
     expect(summary.budget.cumulative).toEqual(krw('49728000', '35520'))
+  })
+})
+
+describe('ComposeDecisionSummary 기준안 이름', () => {
+  it('업무마다 기준안 대안이 다르면 지정한 기준안(custom)이고, 대안 ID를 업무 순서로 반환한다', async () => {
+    // Act
+    const { savings } = await summaryOf()
+
+    // Assert
+    expect(savings.baseline).toEqual({
+      kind: 'custom',
+      optionIds: ['api-basic', 'api-balanced', 'api-flagship'],
+    })
+  })
+
+  it('모든 업무의 기준안이 같은 대안이면 single_option이다', async () => {
+    // Act
+    const { savings } = await summaryOf(
+      syntheticScenario({
+        baselineSelection: {
+          chat: 'api-flagship',
+          analysis: 'api-flagship',
+          agent: 'api-flagship',
+        },
+      }),
+    )
+
+    // Assert
+    expect(savings.baseline).toEqual({ kind: 'single_option', optionIds: ['api-flagship'] })
+  })
+
+  it('기준안의 모든 대안이 Closed API이면 대안이 같아도 closed_api_all이다', async () => {
+    // Arrange
+    const base = syntheticRelease()
+    const release = syntheticRelease({
+      options: base.options.map((option) =>
+        option.kind === 'api' ? { ...option, channel: 'closed' as const } : option,
+      ),
+    })
+
+    // Act
+    const [custom, same] = await Promise.all([
+      summaryOf(syntheticScenario(), release),
+      summaryOf(
+        syntheticScenario({
+          baselineSelection: {
+            chat: 'api-flagship',
+            analysis: 'api-flagship',
+            agent: 'api-flagship',
+          },
+        }),
+        release,
+      ),
+    ])
+
+    // Assert
+    expect(custom.savings.baseline.kind).toBe('closed_api_all')
+    expect(same.savings.baseline).toEqual({ kind: 'closed_api_all', optionIds: ['api-flagship'] })
   })
 })

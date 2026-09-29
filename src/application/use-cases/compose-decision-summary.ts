@@ -24,6 +24,7 @@ import {
   type AssumptionAssessment,
   type AssumptionOutcome,
 } from '@/application/scenario/assumption-assessment'
+import { baselineIdentityOf } from '@/application/scenario/baseline-identity'
 import {
   cheapestApiAt,
   crossoverBasisOf,
@@ -139,6 +140,7 @@ export function composeSummary({ model, record, display }: PreparedScenario): De
     },
     kpis: summaryKpis(model, selected, display),
     savings: {
+      baseline: baselineIdentityOf(model),
       baselineCumulative: display.cost(baseline.cumulative),
       difference: display.cost(comparison.difference),
       changeRate: toRatioDto(comparison.changeRate),

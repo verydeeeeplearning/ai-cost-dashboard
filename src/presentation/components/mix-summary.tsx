@@ -2,6 +2,7 @@ import type { PeriodDto } from '@/application/dtos/common'
 import type { ComparabilityIssueDto, MixViewDto } from '@/application/dtos/mix-view'
 import type { OptionOverviewDto, WorkloadOverviewDto } from '@/application/dtos/scenario-overview'
 import { COMPONENT_LABELS, COPY } from '@/presentation/copy'
+import { baselineName } from '@/presentation/view-models/baseline-name'
 import { changeRateText, formatDelta, periodRangeLabel } from '@/presentation/view-models/format'
 import type { TotalsTarget } from '@/presentation/view-models/totals-evidence'
 import { CostValueCell } from './cost-value-cell'
@@ -24,6 +25,7 @@ export function MixSummary({ view, options, workloads, periods, onShowEvidence }
   const workloadName = (workloadId: string) =>
     workloads.find((workload) => workload.workloadId === workloadId)?.name ?? workloadId
   const { difference } = view
+  const baseline = baselineName(view.baselineIdentity, nameOf)
   return (
     <section className={styles.summary} aria-labelledby="mix-summary-heading">
       <h2 id="mix-summary-heading" className={styles.heading}>
@@ -40,7 +42,7 @@ export function MixSummary({ view, options, workloads, periods, onShowEvidence }
           <TotalsEvidenceButton target="selected" onShowEvidence={onShowEvidence} />
         </div>
         <div>
-          <span className={styles.label}>{COPY.summary.baselineDelta}</span>
+          <span className={styles.label}>{COPY.summary.baselineDelta(baseline)}</span>
           <span className={styles.delta} data-testid="baseline-delta">
             {difference.status === 'calculated' ? (
               <>
@@ -54,7 +56,7 @@ export function MixSummary({ view, options, workloads, periods, onShowEvidence }
           <TotalsEvidenceButton target="difference" onShowEvidence={onShowEvidence} />
         </div>
         <div>
-          <span className={styles.label}>{COPY.summary.baselineTotal}</span>
+          <span className={styles.label}>{COPY.summary.baselineTotal(baseline)}</span>
           <span data-testid="baseline-total">
             <CostValueCell cost={view.baseline.cumulative} />
           </span>

@@ -164,6 +164,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
       <KpiStrip
         summary={summary}
         rangeLabel={span}
+        baselineName={context.baselineName}
         onShowEvidence={review ? setEvidenceTarget : undefined}
         onEditBudget={canEditBudget ? () => setEditingBudget(true) : undefined}
       />

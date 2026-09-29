@@ -1,4 +1,5 @@
 import type {
+  BaselineDto,
   CalculationRecordDto,
   CostComponent,
   CostValueDto,
@@ -138,6 +139,8 @@ export interface MixViewDto {
   readonly cells: readonly MixCellDto[]
   readonly selected: MixTotalsDto
   readonly baseline: MixTotalsDto
+  /** 기준안의 이름 종류와 대안이다. 화면은 요약과 같은 규칙으로 기준안 이름을 만든다. */
+  readonly baselineIdentity: BaselineDto
   /** 선택 조합의 누적 금액 - 기준안의 누적 금액이다. */
   readonly difference: CostValueDto
   readonly changeRate: RatioDto

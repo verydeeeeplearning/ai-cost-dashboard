@@ -140,8 +140,8 @@ describe('reportKpis', () => {
     // Assert
     expect(items.map(({ label, value }) => [label, value])).toEqual([
       ['선택 조합 누적 비용(1년차~2년차)', '$35,520'],
-      ['기준안 누적 비용(1년차~2년차)', '$19,080'],
-      ['기준안 대비 차이', '+$16,440(기준안보다 86.2% 높음)'],
+      ['지정한 기준안 누적 비용(1년차~2년차)', '$19,080'],
+      ['지정한 기준안 대비 차이', '+$16,440(기준안보다 86.2% 높음)'],
       ['직원 1인당 월 비용', fullText(kpis.costPerUserPerMonth.cost)],
       ['요청 1건당 비용', fullText(kpis.costPerRequest.cost)],
     ])
@@ -174,7 +174,7 @@ describe('reportKpis', () => {
     const valueOf = (label: string) => items.find((item) => item.label === label)?.value
 
     // Assert
-    expect(valueOf('기준안 대비 차이')).toBe('미산정(단가 없음: GPU 단가)')
+    expect(valueOf('지정한 기준안 대비 차이')).toBe('미산정(단가 없음: GPU 단가)')
     expect(valueOf('예산 대비 차이')).toBe('미산정(단가 없음: GPU 단가), 예산 $40,000')
   })
 
@@ -189,7 +189,7 @@ describe('reportKpis', () => {
 
     // Assert
     expect(items.filter(({ wide }) => wide === true).map(({ label }) => label)).toEqual([
-      '기준안 대비 차이',
+      '지정한 기준안 대비 차이',
       '예산 대비 차이',
     ])
   })
@@ -398,8 +398,11 @@ describe('보고서의 금액 근거', () => {
         '선택 조합 누적 비용(1년차~2년차)',
         { target: 'selected', label: '선택 조합 합계 근거 보기' },
       ],
-      ['기준안 누적 비용(1년차~2년차)', { target: 'baseline', label: '기준안 합계 근거 보기' }],
-      ['기준안 대비 차이', { target: 'difference', label: '기준안 대비 차이 근거 보기' }],
+      [
+        '지정한 기준안 누적 비용(1년차~2년차)',
+        { target: 'baseline', label: '기준안 합계 근거 보기' },
+      ],
+      ['지정한 기준안 대비 차이', { target: 'difference', label: '기준안 대비 차이 근거 보기' }],
       ['직원 1인당 월 비용', { target: 'perUser', label: '직원 1인당 월 비용 근거 보기' }],
       ['요청 1건당 비용', { target: 'perRequest', label: '요청 1건당 비용 근거 보기' }],
       ['예산 대비 차이', { target: 'budget', label: '예산 대비 차이 근거 보기' }],

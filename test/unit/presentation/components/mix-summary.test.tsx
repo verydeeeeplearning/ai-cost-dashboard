@@ -29,6 +29,9 @@ describe('MixSummary', () => {
     expect(screen.getByTestId('baseline-delta')).toHaveTextContent('+$16.4K')
     expect(screen.getByTestId('baseline-delta')).toHaveTextContent('기준안보다 86.2% 높음')
     expect(screen.getByTestId('baseline-total')).toHaveTextContent('$19.1K')
+    // 기준안 이름은 요약 화면과 같은 규칙으로 표시한다.
+    expect(screen.getByText('지정한 기준안 대비')).toBeInTheDocument()
+    expect(screen.getByText('지정한 기준안', { exact: true })).toBeInTheDocument()
     expect(screen.getByText('선택 조합 1년차~2년차 누적')).toBeInTheDocument()
   })
 

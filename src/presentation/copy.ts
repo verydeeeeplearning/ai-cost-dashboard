@@ -491,8 +491,8 @@ export const COPY = {
   summary: {
     heading: '선택 조합 합계',
     selectedTotal: (range: string) => `선택 조합 ${range}`,
-    baselineDelta: '기준안 대비',
-    baselineTotal: '기준안',
+    baselineDelta: (baseline: string) => `${baseline} 대비`,
+    baselineTotal: (baseline: string) => baseline,
     periodTable: '기간별 비용',
     periodColumn: '기간',
     selectedColumn: '선택 조합',
@@ -686,11 +686,20 @@ export const COPY = {
   pageHeader: {
     help: '화면 설명',
   },
+  baseline: {
+    closedApiAll: 'Closed API 전면 사용',
+    singleOption: (option: string) => `${option} 전면 사용`,
+    custom: '지정한 기준안',
+    generic: '기준안',
+  },
   kpi: {
     label: '핵심 지표',
     requiredBudget: '필요 예산',
     requiredBudgetNote: (range: string) => `${range} 누적 전망`,
-    savings: '기준안 대비',
+    savings: (baseline: string) => `${baseline} 대비`,
+    saved: (amount: string) => `${amount} 절감`,
+    increased: (amount: string) => `${amount} 증가`,
+    noDifference: '차이 없음',
     baselineAmount: (amount: string) => `기준안 ${amount}`,
     perUser: '직원 1인당 월 비용',
     perUserNote: (range: string) => `${range} 평균, 기간 직원 수 기준`,
@@ -861,15 +870,16 @@ export const COPY = {
     mixWithBaseline: (
       range: string,
       total: string,
+      baseline: string,
       difference: string,
       rate: string,
       direction: string,
     ) =>
-      `업무별로 선택한 배포 방식 조합의 ${range} 예상 비용은 ${total}이며 기준안보다 ${difference}(${rate}) ${direction}.`,
-    savingsLower: (range: string, difference: string, rate: string) =>
-      `선택 조합은 기준안보다 ${range} 예상 비용이 ${difference}(${rate}) 낮다.`,
-    savingsHigher: (range: string, difference: string, rate: string) =>
-      `선택 조합은 기준안보다 ${range} 예상 비용이 ${difference}(${rate}) 높아 비용 절감 기회가 없다.`,
+      `업무별로 선택한 배포 방식 조합의 ${range} 예상 비용은 ${total}이며 ${baseline}보다 ${difference}(${rate}) ${direction}.`,
+    savingsLower: (range: string, baseline: string, difference: string, rate: string) =>
+      `선택 조합은 ${baseline}보다 ${range} 예상 비용이 ${difference}(${rate}) 낮다.`,
+    savingsHigher: (range: string, baseline: string, difference: string, rate: string) =>
+      `선택 조합은 ${baseline}보다 ${range} 예상 비용이 ${difference}(${rate}) 높아 비용 절감 기회가 없다.`,
     savingsSame: (range: string) => `선택 조합과 기준안의 ${range} 예상 비용이 같다.`,
     savingsUnknown: (range: string) => `선택 조합의 ${range} 예상 비용은 기준안과 비교할 수 없다.`,
     lower: '낮다',
@@ -1608,8 +1618,8 @@ export const COPY = {
     },
     kpis: {
       selected: (span: string) => `선택 조합 누적 비용(${span})`,
-      baseline: (span: string) => `기준안 누적 비용(${span})`,
-      difference: '기준안 대비 차이',
+      baseline: (baseline: string, span: string) => `${baseline} 누적 비용(${span})`,
+      difference: (baseline: string) => `${baseline} 대비 차이`,
       differenceValue: (amount: string, rate: string) => `${amount}(${rate})`,
       perUser: '직원 1인당 월 비용',
       perRequest: '요청 1건당 비용',
