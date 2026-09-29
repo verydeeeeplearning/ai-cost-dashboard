@@ -176,7 +176,7 @@ describe('ReportView', () => {
     })
     expect(assumptions).toHaveTextContent('GPU당 월 처리량')
     expect(
-      within(section('비교 조건 점검')).getByRole('list', { name: '결론 표시 조건 점검' }),
+      within(section('비교 조건 점검')).getByRole('list', { name: '선택 조합의 비교 조건' }),
     ).toBeInTheDocument()
     const issues = section('확인 사항')
     expect(issues).toHaveTextContent('확인 사항')

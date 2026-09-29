@@ -239,15 +239,15 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 
 **RED**
 
-- [ ] Test 1.5: `test/unit/presentation/components/comparability-checklist.test.tsx`. 첫 항목이 '가격 검증'이고, 검증 전이면 주의 표시와 '가격 기준 2026-06 · 검증 전' 문구를 표시해야 한다. 목록 제목은 '선택 조합의 비교 조건'이어야 한다.
+- [x] Test 1.5: `test/unit/presentation/components/comparability-checklist.test.tsx`. 첫 항목이 '가격 검증'이고, 검증 전이면 주의 표시와 '가격 기준 2026-06 · 검증 전' 문구를 표시해야 한다. 목록 제목은 '선택 조합의 비교 조건'이어야 한다.
 
 **GREEN**
 
-- [ ] Task 1.6: `ComparabilityChecklist`에 검증 항목을 추가하고, 주의 상태(통과·주의·불일치)를 표시한다.
+- [x] Task 1.6: `ComparabilityChecklist`에 검증 항목을 추가하고, 주의 상태(통과·주의·불일치)를 표시한다.
 
 **REFACTOR**
 
-- [ ] Task 1.7: 보고서의 비교 조건 점검(`report-view.ts`)도 같은 항목 구성을 사용하도록 공통 뷰 모델로 추출한다.
+- [x] Task 1.7: 보고서의 비교 조건 점검(`report-view.ts`)도 같은 항목 구성을 사용하도록 공통 뷰 모델로 추출한다.
 
 #### 1-3 기준안 이름과 절감 표시
 
@@ -688,3 +688,5 @@ Overall: 0%
 - 2026-09-29 1-1 RED: `decision-gate.test.ts`의 2개(가격 검증 전 사유 추가, 조건부 사유 순서)와 `compose-decision-summary.test.ts`의 2개(합성 릴리스의 검증 전 결론, 워크북 릴리스의 결론 3개)가 실패했다. 실패 이유는 `PRICE_UNVERIFIED` 사유가 없어 결론 상태가 'recommend'로 유지된 것이다. `decision-statement.test.ts`의 추가 시험 1개는 실행 시 통과했지만, 사유 코드 형식 검사(`pnpm typecheck`)에서 실패했다.
 - 2026-09-29 1-1 GREEN: 결론 표시 조건에 `unverifiedPriceReleases`를 추가하고, 가격 검증 사유를 조건부 사유의 첫 항목으로 반환한다. 차단 사유가 있으면 기존 규칙대로 비교 결과만 표시하고 조건부 사유를 반환하지 않는다. 합성 릴리스는 '검증 전'이므로 기존 시험 8개(결론 상태 'recommend'를 확인하는 요약, 결론 카드, 보고서, JSON 내보내기)가 실패했고, 가격 검증을 시험하지 않는 사례는 `verifiedRelease`로 계산하도록 수정했다.
 - 2026-09-29 1-1 REFACTOR: 결론 사유 문장을 사유 대상의 종류(업무, 대안, 비교 조건, 릴리스)로 묶어 정리했다.
+- 2026-09-29 1-2 RED: `comparability-checklist.test.tsx`의 4개가 모두 실패했다. 실패 이유는 목록 이름('선택 조합의 비교 조건'), 가격 검증 항목, 항목 상태 속성(`data-state`)이 없던 것이다. 같은 목록 이름을 확인하는 요약 화면·보고서 컴포넌트 시험과 E2E의 이름도 함께 변경했다.
+- 2026-09-29 1-2 GREEN·REFACTOR: 항목 상태를 통과·주의·불일치 3가지로 확장하고, 가격 검증 전은 '주의'로 표시한다. '검증 완료'는 금지 표현이므로 검증한 가격은 기존 계산 기록 문구('가격 확인')를 사용한다. 항목 구성은 `view-models/comparability-checks.ts`로 추출해 요약 화면과 보고서가 같은 함수를 사용한다.

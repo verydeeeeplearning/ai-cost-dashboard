@@ -1,7 +1,12 @@
 import { render, screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { ComparabilityChecklist } from '@/presentation/components/comparability-checklist'
-import { syntheticRelease, syntheticScenario, withWorkload } from '../../../support/application'
+import {
+  syntheticRelease,
+  syntheticScenario,
+  verifiedRelease,
+  withWorkload,
+} from '../../../support/application'
 import { summaryFixture } from '../../../support/presentation'
 import { d } from '../../../support/values'
 
@@ -16,29 +21,42 @@ async function renderChecklist(fixture: Awaited<ReturnType<typeof summaryFixture
       workloadsWithoutQualityCondition={summary.workloadsWithoutQualityCondition}
       workloads={overview.workloads}
       options={overview.options}
+      record={summary.record}
     />,
   )
-  return within(screen.getByRole('list', { name: '결론 표시 조건 점검' }))
+  return within(screen.getByRole('list', { name: '선택 조합의 비교 조건' }))
 }
 
 const itemsOf = (list: ReturnType<typeof within>) =>
   list
     .getAllByRole('listitem')
-    .map((item: HTMLElement) => [item.getAttribute('data-ok'), item.textContent])
+    .map((item: HTMLElement) => [item.getAttribute('data-state'), item.textContent])
 
 describe('ComparabilityChecklist', () => {
-  it('비교 조건과 결론 표시 조건을 항목별로 점검한다', async () => {
+  it('가격 검증 상태를 첫 항목으로 점검하고, 비교 조건과 결론 표시 조건을 항목별로 점검한다', async () => {
+    // Act
+    const list = await renderChecklist(await summaryFixture(syntheticScenario(), verifiedRelease()))
+
+    // Assert
+    expect(itemsOf(list)).toEqual([
+      ['ok', '통과가격 기준 2026-06 · 가격 확인'],
+      ['ok', '통과같은 수요로 계산'],
+      ['ok', '통과같은 GPU 단가 조건'],
+      ['ok', '통과같은 비용 포함 범위'],
+      ['ok', '통과품질 조건 설정 완료'],
+      ['ok', '통과모든 비용 산정 완료'],
+    ])
+  })
+
+  it('가격이 검증 전이면 첫 항목을 주의 상태로 표시하고 가격 확인 방법을 안내한다', async () => {
     // Act
     const list = await renderChecklist(await summaryFixture())
 
     // Assert
-    expect(itemsOf(list)).toEqual([
-      ['true', '일치같은 수요로 계산'],
-      ['true', '일치같은 GPU 단가 조건'],
-      ['true', '일치같은 비용 포함 범위'],
-      ['true', '일치품질 조건 설정 완료'],
-      ['true', '일치모든 비용 산정 완료'],
-    ])
+    const [price] = list.getAllByRole('listitem')
+    expect(price).toHaveAttribute('data-state', 'warn')
+    expect(price).toHaveTextContent('주의가격 기준 2026-06 · 검증 전')
+    expect(price).toHaveTextContent('공급업체 견적이나 공개 가격표로 가격을 확인해야 한다.')
   })
 
   it('비용 포함 범위가 다르면 대안과 누락 요소를 표시한다', async () => {
@@ -59,8 +77,8 @@ describe('ComparabilityChecklist', () => {
     const list = await renderChecklist(await summaryFixture(syntheticScenario(), release))
 
     // Assert
-    const [, , boundary] = list.getAllByRole('listitem')
-    expect(boundary).toHaveAttribute('data-ok', 'false')
+    const [, , , boundary] = list.getAllByRole('listitem')
+    expect(boundary).toHaveAttribute('data-state', 'fail')
     expect(boundary).toHaveTextContent('불일치비용 포함 범위가 다르다')
     expect(boundary).toHaveTextContent('API api-basic: 인력비 미포함')
   })
@@ -81,7 +99,7 @@ describe('ComparabilityChecklist', () => {
 
     // Assert
     const items = list.getAllByRole('listitem')
-    expect(items[3]).toHaveTextContent('품질 조건을 설정하지 않은 업무: 업무 chat')
-    expect(items[4]).toHaveTextContent('비용을 산정하지 못한 업무: 업무 analysis')
+    expect(items[4]).toHaveTextContent('품질 조건을 설정하지 않은 업무: 업무 chat')
+    expect(items[5]).toHaveTextContent('비용을 산정하지 못한 업무: 업무 analysis')
   })
 })

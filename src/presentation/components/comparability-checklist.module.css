@@ -30,12 +30,17 @@
   margin-top: 2px;
 }
 
-.item[data-ok='true']::before {
+.item[data-state='ok']::before {
   content: '✓';
   background: var(--good);
 }
 
-.item[data-ok='false']::before {
+.item[data-state='warn']::before {
+  content: '!';
+  background: var(--warn);
+}
+
+.item[data-state='fail']::before {
   content: '✕';
   background: var(--crit);
 }

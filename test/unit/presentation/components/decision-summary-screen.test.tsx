@@ -91,14 +91,14 @@ describe('DecisionSummaryScreen', () => {
     await userEvent.click(screen.getByRole('button', { name: '발표 보기' }))
 
     // Assert
-    expect(screen.queryByRole('list', { name: '결론 표시 조건 점검' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('list', { name: '선택 조합의 비교 조건' })).not.toBeInTheDocument()
     expect(screen.queryByRole('table', { name: '확인이 필요한 가정' })).not.toBeInTheDocument()
     expect(onStateChange).toHaveBeenLastCalledWith({
       viewMode: 'presentation',
       questionType: 'deployment_mix',
     })
     await userEvent.click(screen.getByRole('button', { name: '검토 보기' }))
-    expect(screen.getByRole('list', { name: '결론 표시 조건 점검' })).toBeInTheDocument()
+    expect(screen.getByRole('list', { name: '선택 조합의 비교 조건' })).toBeInTheDocument()
     expect(screen.getByRole('table', { name: '확인이 필요한 가정' })).toBeInTheDocument()
   })
 

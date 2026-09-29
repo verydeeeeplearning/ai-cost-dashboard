@@ -206,6 +206,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
                   workloadsWithoutQualityCondition={summary.workloadsWithoutQualityCondition}
                   workloads={overview.workloads}
                   options={overview.options}
+                  record={summary.record}
                 />
               ) : null}
             </>

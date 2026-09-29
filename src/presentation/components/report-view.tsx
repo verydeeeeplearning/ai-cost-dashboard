@@ -146,6 +146,7 @@ export function ReportView({ report, onShowEvidence }: ReportViewProps) {
             workloadsWithoutQualityCondition={summary.workloadsWithoutQualityCondition}
             workloads={overview.workloads}
             options={overview.options}
+            record={summary.record}
           />
         )}
       </ReportSection>

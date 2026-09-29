@@ -38,7 +38,7 @@ test.describe('의사결정 요약 화면', () => {
 
     await page.getByRole('button', { name: '발표 보기' }).click()
 
-    await expect(page.getByRole('list', { name: '결론 표시 조건 점검' })).toBeHidden()
+    await expect(page.getByRole('list', { name: '선택 조합의 비교 조건' })).toBeHidden()
     await expect(runId(page)).toHaveText(record ?? '')
   })
 

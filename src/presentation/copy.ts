@@ -933,9 +933,10 @@ export const COPY = {
     failed: (code: string, message: string) => `요약을 계산할 수 없다(${code}): ${message}`,
   },
   checklist: {
-    label: '결론 표시 조건 점검',
-    ok: '일치',
-    notOk: '불일치',
+    label: '선택 조합의 비교 조건',
+    state: { ok: '통과', warn: '주의', fail: '불일치' },
+    price: (priceAsOf: string, verification: string) => `가격 기준 ${priceAsOf} · ${verification}`,
+    priceIssue: '공급업체 견적이나 공개 가격표로 가격을 확인해야 한다.',
     demand: '같은 수요로 계산',
     demandIssue: '대안마다 수요 기준이 다르다',
     pricing: '같은 GPU 단가 조건',
