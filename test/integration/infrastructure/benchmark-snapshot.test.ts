@@ -42,6 +42,13 @@ const input = (rows: readonly InferenceXBenchmarkRow[] = benchmarks): BuildSnaps
   ],
 })
 
+/** 측정 행의 병렬 구성이다. fixture의 행은 모두 분리 구성이 아니므로, 입력 처리와 출력 처리의 병렬 구성이 같다. */
+const parallelOf = (row: {
+  readonly prefill_tp: number
+  readonly prefill_ep: number
+  readonly prefill_dp_attention: boolean
+}) => `TP${row.prefill_tp} EP${row.prefill_ep}${row.prefill_dp_attention ? ' DP' : ''}`
+
 describe('buildBenchmarkSnapshot', () => {
   it('출처, 하드웨어, 시나리오, 모델을 기록하고, 스냅숏 ID를 조회일로 정한다', async () => {
     // Act
@@ -152,6 +159,30 @@ describe('buildBenchmarkSnapshot', () => {
       { model: 'minimaxm3', reason: 'MISSING_MEAN_INTERACTIVITY', count: 1 },
       { model: 'minimaxm3', reason: 'UNKNOWN_HARDWARE', count: 1 },
     ])
+  })
+
+  it('병렬 구성(TP, EP, DP)만 다른 측정 행은 곡선 1개로 묶고, 병렬 구성과 관계없이 비지배점을 선택한다(SC6)', async () => {
+    // Arrange: fixture의 B200 고정 길이 행은 병렬 구성 6개로 측정했다.
+    const b200 = benchmarks.filter(
+      (row) => row.hardware === 'b200' && row.benchmark_type === 'single_turn',
+    )
+    expect(new Set(b200.map(parallelOf)).size).toBe(6)
+
+    // Act
+    const snapshot = await buildBenchmarkSnapshot(input(), hasher)
+
+    // Assert: B200 곡선은 1개이고, 비지배점 10개는 병렬 구성 3개의 측정점이다.
+    const curves = snapshot.curves.filter(({ hardwareId }) => hardwareId === 'b200')
+    expect(curves).toHaveLength(1)
+    const configs = curves[0]?.points.map(([interactivity, , concurrency]) => {
+      const row = b200.find(
+        (candidate) =>
+          candidate.conc === concurrency &&
+          Math.abs((candidate.metrics.mean_intvty ?? 0) - Number(interactivity)) < 1e-6,
+      )
+      return row === undefined ? undefined : parallelOf(row)
+    })
+    expect(new Set(configs)).toEqual(new Set(['TP4 EP1', 'TP4 EP4', 'TP8 EP1']))
   })
 
   it('다른 모델 키의 행은 사유와 함께 제외한다', async () => {
