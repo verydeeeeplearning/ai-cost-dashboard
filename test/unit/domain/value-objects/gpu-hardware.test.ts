@@ -67,7 +67,7 @@ describe('createHardwareCatalog', () => {
     expect((error as InvalidInputError).message).toContain('tpu7')
   })
 
-  it('같은 기본 키가 두 번 있거나, 공급사가 목록 밖이거나, 임대 단위가 양의 정수가 아니면, 거부한다', () => {
+  it('같은 기본 키가 2번 있거나, 공급사가 목록 밖이거나, 임대 단위가 양의 정수가 아니면, 거부한다', () => {
     const [first] = ITEMS
     if (first === undefined) throw new Error('목록이 비었다')
     expect(

@@ -143,7 +143,7 @@ export interface BenchmarkModelSummary extends BenchmarkModel, ModelCoverage {}
 
 /**
  * 모델 목록 화면이 사용하는 스냅숏 요약이다. 스냅숏 전체(약 270KB)는 하드웨어 비교 화면만 불러오고, 모델 목록 화면은
- * 모델별 측정 범위와 출처만 담은 요약을 불러온다. contentHash는 요약을 만든 스냅숏의 내용 해시다.
+ * 모델별 측정 범위와 출처만 포함한 요약을 불러온다. contentHash는 요약을 만든 스냅숏의 내용 해시다.
  */
 export interface BenchmarkSummary {
   readonly snapshotId: string

@@ -82,8 +82,8 @@ export interface CrossoverViewDto {
   readonly range: { readonly minMonthlyTokens: string; readonly maxMonthlyTokens: string }
   readonly throughput: ThroughputDto
   /**
-   * 자체 운영 대안이 하드웨어 대안이면, 측정 곡선의 GPU당 월 처리량이다. 처리량 임계값은 이 값과 비교하고, 처리량 조작
-   * 값(tokensPerGpuPerMonth)은 하드웨어 대안에 적용하지 않는다. 처리량을 산정할 수 없으면, 없다.
+   * 자체 운영 대안이 하드웨어 대안이면, 측정 곡선의 GPU당 월 처리량이다. 처리량 임계값은 측정 처리량과 비교하고, 처리량
+   * 조작 값(tokensPerGpuPerMonth)은 하드웨어 대안에 적용하지 않는다. 처리량을 산정할 수 없으면, 없다.
    */
   readonly measured?: MeasuredThroughputDto
   readonly operatingCostPerMonth: CostValueDto

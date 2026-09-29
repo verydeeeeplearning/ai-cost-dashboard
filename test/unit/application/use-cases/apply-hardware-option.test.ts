@@ -67,7 +67,7 @@ const lambdaPrice = {
 }
 
 describe('ApplyHardwareOption', () => {
-  it('비교 화면의 하드웨어를 대상 업무에 적용하면, 형식 4의 하드웨어 대안을 추가하고, 그 업무의 선택을 바꾼다', async () => {
+  it('비교 화면의 하드웨어를 대상 업무에 적용하면, 형식 4의 하드웨어 대안을 추가하고, 대상 업무의 선택을 바꾼다', async () => {
     // Arrange
     const scenario = syntheticScenario()
 
@@ -139,7 +139,7 @@ describe('ApplyHardwareOption', () => {
     })
   })
 
-  it('대상 업무의 응답 속도 목표가 하드웨어의 측정 범위 밖이면, 화면의 운영점이 측정 범위 안이어도 목표를 사유로 거부한다', async () => {
+  it('대상 업무의 응답 속도 목표가 하드웨어의 측정 범위 밖이면, 화면의 운영점이 측정 범위 안이어도, 목표를 사유로 거부한다', async () => {
     // Arrange: 목표 응답 속도는 100토큰/초(1,000토큰, 10초)이고, B200 곡선은 100토큰/초를 측정하지 않았다.
     const scenario = withWorkload(syntheticScenario(), 'analysis', {
       responseTarget: { outputTokens: '1000', completionSeconds: '10' },
@@ -166,7 +166,7 @@ describe('ApplyHardwareOption', () => {
     })
   })
 
-  it('가격의 단가 조건이 시나리오의 단가 조건과 다르면, 결과에 두 단가 조건을 함께 반환한다', async () => {
+  it('가격의 단가 조건이 시나리오의 단가 조건과 다르면, 결과에 단가 조건 2개를 함께 반환한다', async () => {
     // Act: 공개 가격(Lambda)은 온디맨드이고, 시나리오의 단가 조건은 1년 예약이다.
     const result = await applyResult('b200')
 
@@ -203,7 +203,7 @@ describe('ApplyHardwareOption', () => {
     })
   })
 
-  it('하드웨어, 호스팅, 가격, 임대 단위, 모델, 스냅숏이 같은 대안이 있으면, 그 대안에 업무 곡선을 추가한다', async () => {
+  it('하드웨어, 호스팅, 가격, 임대 단위, 모델, 스냅숏이 같은 대안이 있으면, 기존 대안에 업무 곡선을 추가한다', async () => {
     // Arrange
     const first = await apply('b200', { workloadId: 'analysis' })
 
@@ -223,7 +223,7 @@ describe('ApplyHardwareOption', () => {
     })
   })
 
-  it('같은 업무에 다시 적용하면, 그 업무의 곡선과 운영점을 바꾼다', async () => {
+  it('같은 업무에 다시 적용하면, 해당 업무의 곡선과 운영점을 바꾼다', async () => {
     // Arrange
     const first = await apply('b200', { workloadId: 'analysis' })
 

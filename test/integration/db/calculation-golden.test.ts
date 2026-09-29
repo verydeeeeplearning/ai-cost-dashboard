@@ -34,7 +34,7 @@ const LEGACY_KEYS: Readonly<Record<string, string>> = {
 /**
  * 엔진 1.2.0의 결과 문서에서 결론(decisions)을 제외하고, 계산 기록의 엔진 버전·입력 해시·실행 ID를 비운 문서의 해시다.
  * 1.3.0은 가격 검증 전 기준정보의 결론만 조건부로 바꾸므로, 금액과 근거는 1.2.0과 같아야 한다. 1.1.0과 1.2.0의 전체
- * 문서 동일성은 2C 1-2b의 고정 해시(커밋 ccc5900까지의 이 시험)로 확인했다.
+ * 문서 동일성은 2C 1-2b의 고정 해시(커밋 ccc5900까지의 calculation-golden.test.ts)로 확인했다.
  */
 const DECISION_FREE_HASHES_1_2_0: Readonly<Record<string, string>> = {
   '전사 기본': 'de8e4e22ed85ff947fed661379e7c641d799fd5a1b117039af941ee48581ac5f',

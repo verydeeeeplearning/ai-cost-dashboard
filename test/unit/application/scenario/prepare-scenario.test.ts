@@ -158,7 +158,7 @@ describe('prepareScenario', () => {
 })
 
 describe('prepareScenario 형식 4', () => {
-  /** 같은 곡선을 담았지만, ID와 내용 해시가 다른 두 번째 스냅숏이다. */
+  /** 같은 곡선을 포함하지만, ID와 내용 해시가 다른 2번째 스냅숏이다. */
   const nextSnapshot = () => ({
     ...comparisonSnapshot(),
     snapshotId: 'inferencex-2026-10-06',

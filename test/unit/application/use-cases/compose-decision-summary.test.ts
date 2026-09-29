@@ -73,7 +73,7 @@ describe('ComposeDecisionSummary', () => {
     })
   })
 
-  it('가격을 검증하지 않은 기준정보이면, 세 질문의 결론이 조건부이고, 가격 검증 사유를 첫 사유로 반환한다', async () => {
+  it('가격을 검증하지 않은 기준정보이면, 질문 3개의 결론이 조건부이고, 가격 검증 사유를 첫 사유로 반환한다', async () => {
     // Act
     const summary = await summaryOf(syntheticScenario(), syntheticRelease(), 'unverified')
 
@@ -480,7 +480,7 @@ describe('ComposeDecisionSummary 하드웨어 대안', () => {
     return result.value
   }
 
-  it('근사 곡선의 하드웨어 대안을 선택하면, 세 질문의 결론이 조건부이고, 추정 처리량 사유와 구분해 근사 처리량 사유로 표시한다', async () => {
+  it('근사 곡선의 하드웨어 대안을 선택하면, 질문 3개의 결론이 조건부이고, 추정 처리량 사유와 구분해 근사 처리량 사유로 표시한다', async () => {
     // Act
     const summary = await hardwareSummaryOf(hardwareSelected())
 

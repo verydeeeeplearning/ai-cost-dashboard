@@ -535,7 +535,7 @@ function isApplicable(row: HardwareRowDto): boolean {
 
 /**
  * 조합에 적용한 결과다. 상태 영역은 항상 두어 화면 낭독기가 적용 결과를 읽게 하고, 적용하지 못한 사유는 경고로
- * 표시한다. 조합 화면 링크는 문서를 다시 불러오지 않는 클라이언트 이동이므로, 주소에 담지 못한 시나리오도 유지한다.
+ * 표시한다. 조합 화면 링크는 문서를 다시 불러오지 않는 클라이언트 이동이므로, 주소에 기록하지 못한 시나리오도 유지한다.
  */
 function ApplyResult({
   outcome,
@@ -885,7 +885,7 @@ function SourcesBlock({
   )
 }
 
-/** 값 하나를 바꾼다. 값이 없으면, 항목을 빼서 기본값으로 계산하게 한다. */
+/** 값 1개를 바꾼다. 값이 없으면, 항목을 제거해 기본값으로 계산하게 한다. */
 function withEntry<T extends object, K extends keyof T>(
   target: T,
   key: K,

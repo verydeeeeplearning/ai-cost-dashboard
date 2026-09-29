@@ -22,7 +22,7 @@ describe('parseJsonStrict', () => {
 })
 
 describe('scenarioInputSchema 형식 4', () => {
-  it('형식 4의 하드웨어 대안(대안 ID, 하드웨어, 호스팅, 가격과 출처, 임대 단위, 모델 키, 업무별 곡선과 운영점, 스냅숏 ID와 해시)을 읽고, 같은 값으로 다시 쓴다', () => {
+  it('형식 4의 하드웨어 대안(대안 ID, 하드웨어, 호스팅, 가격과 출처, 임대 단위, 모델 키, 업무별 곡선과 운영점, 스냅숏 ID와 해시)을 읽고, 같은 값으로 다시 기록한다', () => {
     // Arrange
     const scenario = hardwareScenario()
 

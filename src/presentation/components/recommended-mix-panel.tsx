@@ -26,7 +26,7 @@ interface RecommendedMixPanelProps extends Names {
 
 /**
  * 조건을 충족하는 최저 비용 조합과 선택 조합의 차이다. 선택 조합과 다른 업무를 목록으로 보여주고, 적용 버튼으로
- * 시나리오의 선택을 추천 조합으로 바꾼다. 선택 조합이 이미 최저 비용이면, 적용 버튼 대신 그 사실을 표시한다.
+ * 시나리오의 선택을 추천 조합으로 바꾼다. 선택 조합이 이미 최저 비용이면, 적용 버튼 대신 최저 비용임을 표시한다.
  */
 export function RecommendedMixPanel({
   recommendedMix,
@@ -91,7 +91,7 @@ interface SavingsOpportunityListProps extends Names {
 }
 
 /**
- * 금액 순 절감 기회 목록이다. 첫 행은 추천 조합 전체를 적용할 때의 감소액이고, 다음 행부터는 업무 하나의 대안만
+ * 금액 순 절감 기회 목록이다. 첫 행은 추천 조합 전체를 적용할 때의 감소액이고, 다음 행부터는 업무 1개의 대안만
  * 바꿨을 때의 감소액이다. 행마다 적용 버튼을 둔다.
  */
 export function SavingsOpportunityList({
@@ -167,8 +167,8 @@ function applyLabel(changes: readonly SelectionChangeDto[], names: Names): strin
 }
 
 /**
- * 추천 조합이 업무 1개만 바꾸고, 같은 변경이 절감 기회 목록에 있으면, true다. 이 경우 전체 적용 행과 그 절감 기회
- * 행은 같은 선택을 적용하므로, 전체 적용 행을 표시하지 않는다.
+ * 추천 조합이 업무 1개만 바꾸고, 같은 변경이 절감 기회 목록에 있으면, true다. 반환값이 true이면, 전체 적용 행과 같은
+ * 변경의 절감 기회 행은 같은 선택을 적용하므로, 전체 적용 행을 표시하지 않는다.
  */
 function duplicatesOpportunity(
   recommendedMix: RecommendedMixDto | undefined,

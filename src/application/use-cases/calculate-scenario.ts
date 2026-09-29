@@ -154,7 +154,7 @@ function workloadOverview(
   }
 }
 
-/** 대안을 선택한 업무가 있으면, 그 업무 모두의 단가가, 없으면, 어느 업무의 단가든 있으면, 단가를 확인한 대안이다. */
+/** 대안을 선택한 업무가 있으면, 해당 업무 모두의 단가가, 없으면, 어느 업무의 단가든 있으면, 단가를 확인한 대안이다. */
 function pricedIn(model: ScenarioModel, option: DeploymentOption): boolean {
   const selected = model.workloads.filter(({ id }) => model.input.selection[id] === option.id)
   return selected.length === 0
@@ -165,7 +165,7 @@ function pricedIn(model: ScenarioModel, option: DeploymentOption): boolean {
 /**
  * 하드웨어 대안의 표시 정보다. 이름, 품질 등급, 비용 포함 범위는 계산용 대안에서, 모델 이름과 하드웨어 이름은 벤치마크
  * 자료에서 가져온다. 단가 조건은 입력한 가격의 조건이고, 운영 준비 조건의 설명은 호스팅이 같은 기준정보 임대 대안의
- * 설명이다. 최대 응답 속도는 업무마다 곡선이 다르므로, 미확인으로 두고, 업무별 측정 범위를 hardwareOption에 담는다.
+ * 설명이다. 최대 응답 속도는 업무마다 곡선이 다르므로, 미확인으로 두고, 업무별 측정 범위를 hardwareOption에 기록한다.
  */
 function hardwareOptionOverview(
   model: ScenarioModel,

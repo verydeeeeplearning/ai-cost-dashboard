@@ -458,7 +458,7 @@ describe('CrossoverScreen', () => {
 })
 
 describe('CrossoverScreen 하드웨어 대안', () => {
-  it('하드웨어 대안을 고르면, 측정 곡선의 처리량을 출처로 표시하고, 처리량 입력은 적용하지 않는다고 알린다', async () => {
+  it('하드웨어 대안을 선택하면, 측정 곡선의 처리량을 출처로 표시하고, 처리량 입력은 적용하지 않는다고 알린다', async () => {
     // Arrange
     const user = userEvent.setup()
     const { analyzeCalls } = setup(success(measured), hardwareScenario())

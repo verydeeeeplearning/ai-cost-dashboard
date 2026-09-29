@@ -48,7 +48,7 @@ export function normalizedSettings(settings: HardwareComparisonSettings) {
   }
 }
 
-/** 조작 값 하나를 INVALID_SCENARIO 오류로 거부한다. */
+/** 조작 값 1개를 INVALID_SCENARIO 오류로 거부한다. */
 export function reject(path: string, code: string, message: string): never {
   rejectIssues([issue(`${PATH}.${path}`, code, message)])
   throw new Error('unreachable')

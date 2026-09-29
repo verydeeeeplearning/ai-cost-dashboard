@@ -16,7 +16,7 @@ import { reject } from './comparison-input'
 
 // 비교 화면의 하드웨어 1종을 시나리오의 하드웨어 대안(형식 4)으로 바꾸는 규칙이다.
 
-/** Hyperscaler로 분류하는 GPU 가격 공급업체다. 그 밖의 공급업체와 조직 견적은 NeoCloud로 분류한다. */
+/** Hyperscaler로 분류하는 GPU 가격 공급업체다. 나머지 공급업체와 조직 견적은 NeoCloud로 분류한다. */
 export const HYPERSCALER_PROVIDERS: readonly string[] = Object.freeze([
   'AWS',
   'Google Cloud',
@@ -27,7 +27,7 @@ export const HYPERSCALER_PROVIDERS: readonly string[] = Object.freeze([
 /** 하드웨어 대안 ID의 접두사다. 예를 들어 B200 대안은 hw-b200이다. */
 const OPTION_ID_PREFIX = 'hw-'
 
-/** 대상 업무 하나에 적용할 하드웨어 대안의 조건과 곡선이다. */
+/** 대상 업무 1개에 적용할 하드웨어 대안의 조건과 곡선이다. */
 export interface AppliedHardware {
   /** 대안 ID와 업무별 곡선을 제외한 조건이다. */
   readonly conditions: Omit<HardwareOptionInput, 'optionId' | 'workloads'>
@@ -88,9 +88,9 @@ export function appliedHardwareOf(
 
 /**
  * 시나리오에 하드웨어 대안을 적용한다. 곡선을 제외한 조건(하드웨어, 호스팅, 모델, 정밀도, 스냅숏, 임대 단위, 가격)이
- * 같은 대안이 있으면, 그 대안에 업무 곡선을 추가하거나 바꾸고, 없으면, 새 대안을 끝에 추가한다. 새 대안의 ID는
- * 'hw-<하드웨어 ID>'이고, 기준정보 대안이나 다른 하드웨어 대안이 같은 ID를 쓰면, 순번을 붙인다. 업무의 선택은 적용한
- * 대안으로 바꾸고, 기준안은 바꾸지 않는다.
+ * 같은 대안이 있으면, 기존 대안에 업무 곡선을 추가하거나 바꾸고, 없으면, 새 대안을 끝에 추가한다. 새 대안의 ID는
+ * 'hw-<하드웨어 ID>'이고, 기준정보 대안이나 다른 하드웨어 대안이 같은 ID를 사용하면, 순번을 붙인다. 업무의 선택은
+ * 적용한 대안으로 바꾸고, 기준안은 바꾸지 않는다.
  */
 export function withHardwareOption(
   input: ScenarioInput,

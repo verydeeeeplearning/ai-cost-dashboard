@@ -149,7 +149,7 @@ describe('CompareHardware 기본 조건', () => {
     expect(view.workloads[0]?.responseTarget).toBe('50')
   })
 
-  it('요구 등급이 Flagship인 업무는 Flagship 후보 모델과 그 모델이 측정한 시나리오를 사용한다', async () => {
+  it('요구 등급이 Flagship인 업무는 Flagship 후보 모델과 해당 모델이 측정한 시나리오를 사용한다', async () => {
     // Act
     const view = await compare({ workloadId: 'agent' })
 
@@ -269,7 +269,7 @@ describe('CompareHardware 하드웨어별 곡선과 운영점 값', () => {
     expect(h100Row.operating).not.toHaveProperty('monthlyTotal')
   })
 
-  it('공개 온디맨드 가격이 있으면, 참고 추정가 항목이 있어도, 참고 추정가 적용을 제공하지 않고, 가격 항목에서 고르게 한다', async () => {
+  it('공개 온디맨드 가격이 있으면, 참고 추정가 항목이 있어도, 참고 추정가 적용을 제공하지 않고, 가격 항목에서 선택하게 한다', async () => {
     // Arrange: 참고 추정가 적용은 공개 가격이 없을 때만 가격을 바꾼다(H4). 따라서 공개 가격이 있으면, 선택을 제공하지 않는다.
     const prices = syntheticPriceCatalog([
       ...syntheticPriceCatalog().entries,
@@ -301,7 +301,7 @@ describe('CompareHardware 하드웨어별 곡선과 운영점 값', () => {
     })
   })
 
-  it('운영점을 옮기면, 곡선 선택과 운영점 값이 함께 바뀐다', async () => {
+  it('운영점을 이동하면, 곡선 선택과 운영점 값이 함께 바뀐다', async () => {
     // Act
     const view = await compare({ operatingPoint: '22' })
 
@@ -359,7 +359,7 @@ describe('CompareHardware 가격과 구성 선택', () => {
     expect(h100Row.operating).toMatchObject({ status: 'calculated', monthlyTotal: usd('2460') })
   })
 
-  it('가격 항목을 고르면, 그 항목의 가격과 임대 단위로 GPU 수를 올림한다', async () => {
+  it('가격 항목을 선택하면, 해당 항목의 가격과 임대 단위로 GPU 수를 올림한다', async () => {
     // Act
     const b200 = row(
       await compare({ ...AT_30, hardware: { b200: { entryId: 'cloud-b200-8x' } } }),
@@ -387,7 +387,7 @@ describe('CompareHardware 가격과 구성 선택', () => {
     expect(b200.operating).toMatchObject({ monthlyTotal: usd('3555') })
   })
 
-  it('임대 단위와 구성을 직접 고르면, 그 값으로 계산한다', async () => {
+  it('임대 단위와 구성을 직접 선택하면, 선택한 값으로 계산한다', async () => {
     // Act
     const b200 = row(
       await compare({

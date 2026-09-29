@@ -85,7 +85,7 @@ export interface TippingPointDto {
 }
 
 /**
- * 하드웨어 대안 하나의 전환 조건이다. 하드웨어 대안과 같은 등급의 API 대안의 조건을 모두 충족하고, 측정 곡선을 적용한
+ * 하드웨어 대안 1개의 전환 조건이다. 하드웨어 대안과 같은 등급의 API 대안의 조건을 모두 충족하고, 측정 곡선을 적용한
  * 업무의 사용량(사용량이 있는 마지막 기간)에서, 입력한 가격으로 처리량 임계값을 구한다. 충족 여부는 측정 곡선으로
  * 계산한 월 비용(운영 고정비 포함)이 같은 등급에서 가장 저렴한 API의 월 비용 이하인지다. 임계값은 탐색 단위의
  * 배수이므로, 측정 처리량이 임계값보다 조금 낮아도, 월 비용이 API 이하일 수 있다.
@@ -150,7 +150,7 @@ export interface SummaryKpisDto {
 }
 
 /** 의사결정 요약 화면(시안 A)의 표시 데이터다. */
-/** 업무 하나의 선택 변경이다. */
+/** 업무 1개의 선택 변경이다. */
 export interface SelectionChangeDto {
   readonly workloadId: string
   readonly fromOptionId: string
@@ -172,7 +172,7 @@ export interface RecommendedMixDto {
   readonly method: 'exhaustive' | 'coordinate'
 }
 
-/** 업무 하나의 대안만 바꿨을 때의 누적 금액 감소액이다. */
+/** 업무 1개의 대안만 바꿨을 때의 누적 금액 감소액이다. */
 export interface SavingsOpportunityDto extends SelectionChangeDto {
   readonly reduction: MoneyDto
 }

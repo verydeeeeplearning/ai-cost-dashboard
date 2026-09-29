@@ -206,7 +206,7 @@ export interface HardwarePriceInput {
   readonly asOf?: string
 }
 
-/** 하드웨어 대안을 업무 하나에 적용하는 곡선과 운영점이다. */
+/** 하드웨어 대안을 업무 1개에 적용하는 곡선과 운영점이다. */
 export interface HardwareWorkloadCurveInput {
   /** 스냅숏의 곡선 ID다. 업무 길이에 가장 가까운 측정 시나리오의 곡선이다. */
   readonly curveId: string

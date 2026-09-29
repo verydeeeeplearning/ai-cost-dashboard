@@ -56,15 +56,15 @@ export function HardwarePage() {
   const [initialState, setInitialState] = useState(readState)
   // 주소에서 읽은 화면 상태는 처음 만든 비교 화면에만 적용한다. 라이브러리에서 다른 시나리오나 개정본을 열면, 비교
   // 화면을 다시 만드는데, 처음 읽은 화면 상태를 다시 적용하면, 업무 묶음이 다른 시나리오는 계산하지 못하고, 업무
-  // 묶음이 같아도 비교 조건이 처음 연 시점으로 되돌아간다. 따라서 비교 화면이 화면 상태를 기록하면, 주소에서 읽은
-  // 화면 상태를 버리고, 다시 만든 비교 화면은 기본 조건으로 시작한다.
+  // 묶음이 같아도, 비교 조건이 처음 연 시점으로 되돌아간다. 따라서 비교 화면이 화면 상태를 기록하면, 주소에서 읽은
+  // 화면 상태를 폐기하고, 다시 만든 비교 화면은 기본 조건으로 시작한다.
   const recordState = useCallback((state: HardwareScreenState) => {
     writeState(state)
     setInitialState(NO_STATE)
   }, [])
   const { startWithDefault } = store
-  // 시나리오를 불러오지 못해 비교 화면을 만들기 전에 기본 시나리오로 시작해도, 주소에서 읽은 화면 상태를 버린다.
-  // 다시 만든 화면이 기본 상태를 기록하면, 주소의 화면 상태도 지워진다.
+  // 시나리오를 불러오지 못해 비교 화면을 만들기 전에 기본 시나리오로 시작해도, 주소에서 읽은 화면 상태를 폐기한다.
+  // 다시 만든 화면이 기본 상태를 기록하면, 주소의 화면 상태도 삭제된다.
   const startOver = useCallback(() => {
     setInitialState(NO_STATE)
     startWithDefault()

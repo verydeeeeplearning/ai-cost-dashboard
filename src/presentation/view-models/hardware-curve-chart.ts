@@ -8,7 +8,7 @@ import { compactNumber, formatMoneyFull, formatSpeed } from './format'
 import { gpuPriceSourceText } from './gpu-price-source'
 
 // GPU 하드웨어 비교 그래프의 설정이다. 그래프 라이브러리와 관계없는 형태로 만들고, 컴포넌트가 라이브러리 설정으로
-// 바꾼다. 따라서 라이브러리를 바꿔도 이 설정의 시험은 유지된다. 좌표는 화면 표시에만 쓰는 부동소수점이다.
+// 바꾼다. 따라서 라이브러리를 바꿔도, 그래프 설정의 시험은 유지된다. 좌표는 화면 표시에만 사용하는 부동소수점이다.
 
 export const HARDWARE_METRICS = Object.freeze([
   'throughput',

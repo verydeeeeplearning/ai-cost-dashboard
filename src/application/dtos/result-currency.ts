@@ -5,7 +5,7 @@ export interface AppliedExchangeRateDto {
   readonly unit: string
   /** 사용자가 입력한 환율이면, true이고, 기준정보 환율이면, false다. */
   readonly userInput: boolean
-  /** 기준정보 환율이다. 사용자가 환율을 입력해도, 두 환율을 비교할 수 있도록 기록한다. */
+  /** 기준정보 환율이다. 사용자가 환율을 입력해도, 입력 환율과 기준정보 환율을 비교할 수 있도록 기록한다. */
   readonly reference: {
     readonly value: string
     readonly asOf: string

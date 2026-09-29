@@ -75,7 +75,7 @@ function notFound(snapshotId: string): Promise<never> {
   )
 }
 
-/** 읽기 결과를 보관한다. 파일을 불러오지 못한 요청은 결과를 지워 다음 요청에서 다시 불러온다. */
+/** 읽기 결과를 보관한다. 파일을 불러오지 못한 요청은 결과를 삭제해 다음 요청에서 다시 불러온다. */
 function cachedRead<T>(
   cache: Map<string, Promise<T>>,
   snapshotId: string,

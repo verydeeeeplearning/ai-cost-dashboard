@@ -52,7 +52,7 @@ async function symbolCenters(page: Page): Promise<(readonly [number, number])[]>
 }
 
 test.describe('GPU 하드웨어 비교 화면', () => {
-  test('메뉴에서 이동하면, 곡선 그래프와 운영점 값을 한 패널에 표시하고, 같은 등급 API 기준을 함께 표시한다', async ({
+  test('메뉴에서 이동하면, 곡선 그래프와 운영점 값을 패널 1개에 표시하고, 같은 등급 API 기준을 함께 표시한다', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1920, height: 1080 })
@@ -101,7 +101,7 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     await expect.poll(() => hardwareState(page).metric).toBe('tokensPerDollar')
   })
 
-  test('운영점을 옮기면, 운영점 값의 제목, 값, 순서가 바뀌고, 측정 범위 밖 하드웨어는 계산하지 않는다', async ({
+  test('운영점을 이동하면, 운영점 값의 제목, 값, 순서가 바뀌고, 측정 범위 밖 하드웨어는 계산하지 않는다', async ({
     page,
   }) => {
     await openHardware(page)
@@ -130,7 +130,7 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     await expect.poll(() => recordedPoint(page)).toBe('101')
   })
 
-  test('그래프를 누르면, 누른 응답 속도로 운영점을 옮긴다', async ({ page }) => {
+  test('그래프를 누르면, 누른 위치의 응답 속도로 운영점을 이동한다', async ({ page }) => {
     await openHardware(page)
     const box = await chart(page).boundingBox()
     if (box === null) throw new Error('그래프 영역이 없다.')
@@ -142,7 +142,7 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     await expect(values(page, Number(recordedPoint(page)))).toBeVisible()
   })
 
-  test('범례 단추를 키보드로 누르면, 하드웨어 곡선을 숨기고, 주소에 기록하며, 다시 누르면, 표시한다', async ({
+  test('범례 버튼을 키보드로 누르면, 하드웨어 곡선을 숨기고, 주소에 기록하며, 다시 누르면, 곡선을 표시한다', async ({
     page,
   }) => {
     await openHardware(page)
@@ -203,7 +203,7 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     await expect(row(page, 'a100')).toContainText('처리량 출처: 추정값(공개 벤치마크 측정 없음)')
   })
 
-  test('조직 견적을 입력하거나 참고 추정가 항목을 고르면, 가격 출처와 월 비용을 다시 계산한다', async ({
+  test('조직 견적을 입력하거나 참고 추정가 항목을 선택하면, 가격 출처와 월 비용을 다시 계산한다', async ({
     page,
   }) => {
     await openHardware(page)
@@ -280,10 +280,10 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     expect(hardwareState(shared).hidden).toEqual(['h100'])
   })
 
-  test('공유 링크가 고른 곡선이 최신 스냅숏에 없으면, 계산 실패를 표시하고, 기본 시나리오로 시작하면, 비교 조건도 초기화한다', async ({
+  test('공유 링크에 기록한 곡선이 최신 스냅숏에 없으면, 계산 실패를 표시하고, 기본 시나리오로 시작하면, 비교 조건도 초기화한다', async ({
     page,
   }) => {
-    // 스냅숏을 갱신하면, 곡선 ID의 측정일이 바뀌므로, 갱신 전 공유 링크가 고른 곡선은 최신 스냅숏에 없다.
+    // 스냅숏을 갱신하면, 곡선 ID의 측정일이 바뀌므로, 갱신 전 공유 링크에 기록한 곡선은 최신 스냅숏에 없다.
     const stale = JSON.stringify({
       metric: 'costPerMillion',
       settings: {

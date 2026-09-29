@@ -20,7 +20,7 @@ export interface Frontier<T extends MeasuredPoint> {
 }
 
 /**
- * 비지배점(파레토 경계)을 고른다. 응답 속도가 같거나 더 빠른 측정점의 처리량이 같거나 높으면, 그 측정점으로 같은
+ * 비지배점(파레토 경계)을 선택한다. 응답 속도가 같거나 더 빠른 측정점의 처리량이 같거나 높으면, 해당 측정점으로 같은
  * 목표를 더 적은 GPU로 처리할 수 있으므로, 제외한다. 따라서 남은 점은 응답 속도가 높을수록 처리량이 낮다. 같은 응답
  * 속도의 측정점은 처리량이 높은 점을 남긴다.
  */
@@ -74,7 +74,7 @@ export function selectBenchmarkCurve<T extends MeasuredPoint>(
   })
 }
 
-/** 첫 점과 마지막 점을 포함해 균등 간격의 색인으로 count개를 고른다. */
+/** 첫 점과 마지막 점을 포함해 균등 간격의 색인으로 count개를 선택한다. */
 function evenlySpaced<T>(items: readonly T[], count: number): T[] {
   const last = items.length - 1
   const indexes = new Set(

@@ -28,7 +28,7 @@ export interface HardwarePriceQuery {
   readonly hardwareId: string
   /** 조직 견적(GPU 1개 시간당 가격)이다. 있으면, 다른 가격보다 먼저 사용한다. */
   readonly orgQuote?: { readonly hourlyPerGpu: Decimal }
-  /** 사용자가 고른 공개 가격 항목이다. */
+  /** 사용자가 선택한 공개 가격 항목이다. */
   readonly entryId?: string
   /** 사용자가 참고 추정가 적용을 선택했으면, true다(H4). */
   readonly allowReference: boolean
@@ -44,9 +44,9 @@ export interface HardwarePriceSelection {
 }
 
 /**
- * 하드웨어의 GPU 가격을 고른다. 순서는 조직 견적, 사용자가 고른 공개 가격 항목, 공개 온디맨드 가격의 중앙값 항목,
+ * 하드웨어의 GPU 가격을 선택한다. 순서는 조직 견적, 사용자가 선택한 공개 가격 항목, 공개 온디맨드 가격의 중앙값 항목,
  * 참고 추정가(사용자가 허용한 경우만)다(D4, H4). 중앙값은 실제 공개 항목 1개를 가리키도록, 항목 수가 짝수이면, 중앙의
- * 두 항목 중 낮은 쪽을 사용한다. 고를 가격이 없으면, 결과가 없고, 화면은 '가격 입력 필요'로 표시한다.
+ * 항목 2개 중 낮은 쪽을 사용한다. 선택할 가격이 없으면, 결과가 없고, 화면은 '가격 입력 필요'로 표시한다.
  */
 export function selectHardwarePrice(
   entries: readonly GpuPriceEntry[],
@@ -84,7 +84,7 @@ export function selectHardwarePrice(
 
 /**
  * 참고 추정가 허용(allowReference)이 가격을 바꿀 수 있으면, true다. 공개 온디맨드 가격이 있으면, 중앙값을 먼저 사용하므로,
- * 참고 추정가 허용은 가격을 바꾸지 않는다. 이 경우 참고 추정가는 가격 항목으로 직접 고른다.
+ * 참고 추정가 허용은 가격을 바꾸지 않는다. 따라서 참고 추정가는 가격 항목으로 직접 선택한다.
  */
 export function referenceFallbackAvailable(
   entries: readonly GpuPriceEntry[],

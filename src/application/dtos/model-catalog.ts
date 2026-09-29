@@ -167,7 +167,7 @@ export interface CatalogModelDto {
   readonly options: readonly CatalogOptionRefDto[]
   readonly metrics: readonly ModelMetricDto[]
   readonly profiles: readonly ModelProfileDto[]
-  /** 자체 운영 후보가 이 모델의 목록 ID를 지정했으면, 공개 벤치마크의 모델 키와 측정 하드웨어 수다. */
+  /** 자체 운영 후보가 해당 모델의 목록 ID를 지정했으면, 공개 벤치마크의 모델 키와 측정 하드웨어 수다. */
   readonly benchmark?: CatalogModelBenchmarkDto
 }
 

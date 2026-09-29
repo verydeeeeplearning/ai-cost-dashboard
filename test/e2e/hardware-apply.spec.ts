@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 
-// 비교 화면에서 고른 하드웨어를 업무에 적용하는 흐름을 번들 자료(InferenceX 스냅숏 inferencex-2026-09-29, GPU 가격
+// 비교 화면에서 선택한 하드웨어를 업무에 적용하는 흐름을 번들 자료(InferenceX 스냅숏 inferencex-2026-09-29, GPU 가격
 // 목록 2026-09)와 워크북 기본 시나리오로 검증한다. 리서치·의사결정 업무의 비교 조건은 Qwen-3.5, 8k/1k(근사값),
 // FP8, 운영점 47토큰/초이고, B200의 가격은 공개 온디맨드 가격의 중앙값(Nebius $7.15/GPU·시간)이다.
 

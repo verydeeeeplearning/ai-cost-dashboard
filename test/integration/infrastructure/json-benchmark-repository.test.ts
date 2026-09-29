@@ -98,7 +98,7 @@ describe('JsonBenchmarkRepository', () => {
     expect(short).toEqual([])
   })
 
-  it('한 번 읽은 스냅숏은 다시 불러오지 않는다', async () => {
+  it('1회 읽은 스냅숏은 다시 불러오지 않는다', async () => {
     // Arrange
     const document = await fixtureDocument()
     const load = vi.fn(async () => document)

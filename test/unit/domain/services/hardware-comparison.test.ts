@@ -33,7 +33,7 @@ const measured = (
   measurement: { kind: 'curve', curve: curveAt30(value), approximated: false },
 })
 
-/** 가격을 뺀 후보다. */
+/** 가격을 제외한 후보다. */
 const unpriced = ({
   hardwareId,
   gpusPerUnit,
@@ -237,7 +237,7 @@ describe('compareHardware 곡선 지표', () => {
 })
 
 describe('compareHardware 구간별 최저 비용', () => {
-  it('두 곡선이 교차하면, 교차점에서 최저 비용 하드웨어가 바뀐다', () => {
+  it('곡선 2개가 교차하면, 교차점에서 최저 비용 하드웨어가 바뀐다', () => {
     // Arrange: A는 10토큰/초 4,000에서 50토큰/초 1,000, B는 10토큰/초 2,000에서 50토큰/초 1,800이다. 가격이 같으면,
     // A(x) = 4,750 - 75x, B(x) = 2,050 - 5x이므로, x = 270/7 ≈ 38.57에서 교차한다.
     const line = (id: string, low: string, high: string): HardwareCandidate => ({
@@ -352,7 +352,7 @@ describe('compareHardware 근거', () => {
     ])
   })
 
-  it('운영점이 측정점과 같으면, 측정점 하나만 기록하고, 추정 처리량 대안은 GPU 수와 임대 비용 근거만 기록한다', () => {
+  it('운영점이 측정점과 같으면, 측정점 1개만 기록하고, 추정 처리량 대안은 GPU 수와 임대 비용 근거만 기록한다', () => {
     // Act
     const result = compareHardware(baseInput([measured('b200', '1000', '3.70'), A100]))
 

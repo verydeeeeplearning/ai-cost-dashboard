@@ -67,7 +67,7 @@ describe('matchScenarioLength', () => {
   })
 
   it('거리가 소수 12자리 안에서 같으면, 활성 시나리오를 우선한다', () => {
-    // Arrange: 입력 2,896토큰은 1k와 8k의 기하 평균에 가까워 두 시나리오의 거리가 같다.
+    // Arrange: 입력 2,896토큰은 1k와 8k의 기하 평균에 가까워 시나리오 2개의 거리가 같다.
     const scenarios: readonly BenchmarkScenario[] = [
       { id: 'short', benchmarkType: 'fixed', isl: 1024, osl: 1024, active: false },
       { id: 'long', benchmarkType: 'fixed', isl: 8192, osl: 1024, active: true },

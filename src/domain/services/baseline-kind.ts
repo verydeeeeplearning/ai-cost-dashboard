@@ -2,7 +2,7 @@ import type { DeploymentOption } from '@/domain/entities/deployment-option'
 
 /**
  * 기준안 이름의 종류다. closed_api_all은 모든 업무가 Closed API 대안을 사용하고, single_option은 모든 업무가 같은
- * 대안을 사용하며, custom은 그 밖의 조합이다.
+ * 대안을 사용하며, custom은 나머지 조합이다.
  */
 export const BASELINE_KINDS = Object.freeze(['closed_api_all', 'single_option', 'custom'] as const)
 

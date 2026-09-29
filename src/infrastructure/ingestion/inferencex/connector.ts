@@ -13,7 +13,7 @@ export type { InferenceXBenchmarkRow, InferenceXGpuSpecs, InferenceXOptions }
 /** 기본 주소다. InferenceX Data API v1은 인증이 없고, 교차 출처 호출을 허용하지 않는다(K2). */
 export const INFERENCEX_API_BASE_URL = 'https://inferencex.semianalysis.com/api/v1'
 /**
- * 요청에 보내는 도구 식별 문자열이다. 브라우저 번들 검사(`scripts/check-client-bundle.mjs`)는 이 문자열로 조회
+ * 요청에 보내는 도구 식별 문자열이다. 브라우저 번들 검사(`scripts/check-client-bundle.mjs`)는 도구 식별 문자열로 조회
  * 코드가 번들에 포함되지 않았는지 확인한다.
  */
 export const INFERENCEX_USER_AGENT = 'ai-cost-dashboard-benchmark-snapshot/1'

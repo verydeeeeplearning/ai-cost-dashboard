@@ -9,7 +9,7 @@ import {
 } from '@/presentation/view-models/hardware-screen-state'
 import { syntheticScenario, taskScenario } from '../../../support/application'
 
-// 페이지는 시나리오 저장소와 비교 화면을 연결하므로, 두 모듈을 대역으로 바꾼다. 비교 화면 대역은 실제 화면처럼 처음
+// 페이지는 시나리오 저장소와 비교 화면을 연결하므로, 모듈 2개를 대역으로 바꾼다. 비교 화면 대역은 실제 화면처럼 처음
 // 그릴 때 받은 화면 상태로 설정을 정하고, 정한 화면 상태를 기록한다.
 const fake = vi.hoisted(() => ({
   mounts: [] as HardwareScreenState[],

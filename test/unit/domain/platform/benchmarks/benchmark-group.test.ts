@@ -21,7 +21,7 @@ const row = (overrides: Partial<BenchmarkRow> = {}): BenchmarkRow => ({
 })
 
 describe('groupBenchmarkRows', () => {
-  it('모델·하드웨어·프레임워크·정밀도·추측 디코딩·분리 구성·종류·길이·측정일이 같은 행만 한 그룹으로 묶는다', () => {
+  it('모델·하드웨어·프레임워크·정밀도·추측 디코딩·분리 구성·종류·길이·측정일이 같은 행만 그룹 1개로 묶는다', () => {
     // Arrange
     const rows = [
       row(),

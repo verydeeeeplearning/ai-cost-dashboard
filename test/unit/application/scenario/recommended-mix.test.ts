@@ -38,7 +38,9 @@ async function modelOf(
   return model
 }
 
-/** API basic·balanced 단가를 입력 1.5, 출력 3으로 바꾼 릴리스다. GPU 1개를 두 업무가 함께 쓰면, API보다 저렴하다. */
+/**
+ * API basic·balanced 단가를 입력 1.5, 출력 3으로 바꾼 릴리스다. GPU 1개를 업무 2개가 함께 사용하면, API보다 저렴하다.
+ */
 function sharedGpuRelease(): ScopedRelease {
   const base = syntheticRelease()
   return syntheticRelease({
@@ -113,8 +115,9 @@ describe('searchRecommendedMix', () => {
     )
   })
 
-  it('공유 GPU를 두 업무가 함께 쓰는 조합은 업무별로 한 대안씩 바꿔서는 찾을 수 없어도, 조합 평가로 찾는다', async () => {
-    // Arrange: 선택 조합 26,640에서 한 업무만 GPU로 바꾸면, 27,960과 40,920으로 늘지만, 두 업무를 함께 바꾸면, 24,720이다.
+  it('공유 GPU를 업무 2개가 함께 사용하는 조합은 업무별로 대안을 1개씩 바꿔서는 찾을 수 없어도, 조합 평가로 찾는다', async () => {
+    // Arrange: 선택 조합 26,640에서 업무 1개만 GPU로 바꾸면, 27,960과 40,920으로 늘지만,
+    // 업무 2개를 함께 바꾸면, 24,720이다.
     const model = await modelOf(
       syntheticScenario({
         selection: { chat: 'api-basic', analysis: 'api-balanced', agent: 'api-flagship' },
@@ -189,7 +192,7 @@ describe('searchRecommendedMix', () => {
   })
 
   it('조합 수가 한도를 넘으면, 업무 순서의 좌표 탐색을 개선이 없을 때까지 반복한다', async () => {
-    // Arrange: 전수 탐색의 최저 조합은 13,680이지만, 선택 조합(35,520)에서 한 업무씩 바꾸면, 24,720에서 멈춘다.
+    // Arrange: 전수 탐색의 최저 조합은 13,680이지만, 선택 조합(35,520)에서 업무를 1개씩 바꾸면, 24,720에서 멈춘다.
     const model = await modelOf()
 
     // Act

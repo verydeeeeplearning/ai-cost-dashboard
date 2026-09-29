@@ -97,15 +97,15 @@ export interface ModelOptions {
   /** 민감도 분석에서 바꾸는 가정 하나다. */
   readonly adjustment?: AssumptionAdjustment
   /**
-   * 기준정보 GPU 대안의 GPU당 월 처리량을 이 값으로 바꾼다. 사용자가 조작한 값이므로, 추정값으로 표시한다. 하드웨어
-   * 대안은 업무별 측정 곡선을 사용하므로, 바꾸지 않는다.
+   * 기준정보 GPU 대안의 GPU당 월 처리량을 처리량 조작 값으로 바꾼다. 사용자가 조작한 값이므로, 추정값으로 표시한다.
+   * 하드웨어 대안은 업무별 측정 곡선을 사용하므로, 바꾸지 않는다.
    */
   readonly throughput?: Decimal
 }
 
 /**
  * 하드웨어 대안을 계산 모델로 만들 때 사용하는 벤치마크 자료다. 시나리오 준비(prepareScenario)가 스냅숏의 내용
- * 해시와 곡선 조건을 검사한 뒤 넘긴다.
+ * 해시와 곡선 조건을 검사한 뒤 전달한다.
  */
 export interface HardwareReferences {
   /** 하드웨어 대안이 참조하는 스냅숏이다. */
@@ -135,7 +135,7 @@ export interface ScenarioModel {
 
 const LOWEST_TIER = QUALITY_TIERS[0]
 
-/** 하드웨어 대안의 이름에 쓰는 호스팅 이름이다. 기준정보 GPU 대안의 이름 규칙('NeoCloud GPU · A100')을 따른다. */
+/** 하드웨어 대안의 이름에 사용하는 호스팅 이름이다. 기준정보 GPU 대안의 이름 규칙('NeoCloud GPU · A100')을 따른다. */
 const HOSTING_NAMES: Readonly<Record<HardwareOptionHosting, string>> = Object.freeze({
   hyperscaler: 'Hyperscaler',
   neocloud: 'NeoCloud',
@@ -151,7 +151,7 @@ const RENTAL_BUNDLED_COMPONENTS: readonly CostComponent[] = Object.freeze([
  * 계산 모델을 만든다. 입력은 형식 검사(validateScenarioFields)를 통과해야 한다.
  * 기준정보의 GPU 대안에는 같은 처리량, 여유율, 단가 조건을 적용하고, 선택한 단가 조건의 단가가 없으면,
  * 단가를 비워 두어 계산 엔진이 미산정으로 처리하게 한다. 반면 하드웨어 대안은 업무별 측정 곡선과 입력한 가격을
- * 사용한다(hardwareOptionOf). 하드웨어 대안이 있으면, hardware에 벤치마크 자료를 넘겨야 한다.
+ * 사용한다(hardwareOptionOf). 하드웨어 대안이 있으면, hardware에 벤치마크 자료를 전달해야 한다.
  */
 export function buildScenarioModel(
   input: ScenarioInput,
@@ -262,7 +262,7 @@ export function buildScenarioModel(
 
 /**
  * 기준정보 대안만 단가 조건으로 만든다. 약정 조건 실험은 기준정보 단가표가 있는 대안만 새 단가 조건으로 바꾸므로,
- * 입력한 단가 조건 하나의 가격만 있는 하드웨어 대안은 만들지 않는다.
+ * 입력한 단가 조건 1개의 가격만 있는 하드웨어 대안은 만들지 않는다.
  */
 export function releaseOptionsAt(
   input: ScenarioInput,
@@ -283,7 +283,7 @@ interface HardwareContext {
   readonly profileOf: (workloadId: string) => WorkloadDemandProfile
 }
 
-/** 하드웨어 대안 하나가 참조하는 스냅숏, 후보 모델, 하드웨어다. */
+/** 하드웨어 대안 1개가 참조하는 스냅숏, 후보 모델, 하드웨어다. */
 export interface HardwareSource {
   readonly snapshot: BenchmarkSnapshot
   readonly candidate: SelfHostCandidate
@@ -332,7 +332,7 @@ export function hardwareSourceOf(
 }
 
 /**
- * 하드웨어 대안 하나를 계산용 GPU 임대 대안으로 만든다. 품질 등급은 후보 모델의 등급이고, 처리 환경은 자체 관리
+ * 하드웨어 대안 1개를 계산용 GPU 임대 대안으로 만든다. 품질 등급은 후보 모델의 등급이고, 처리 환경은 자체 관리
  * 환경이다. 반복 비용, 가격 포함 요소, 운영 준비 조건은 기준정보에서 호스팅이 같은 GPU 임대 대안의 값을 사용하고,
  * 그런 대안이 없으면, 반복 비용 없이 시설비와 유지보수비를 임대 가격에 포함한다. 여유율과 가동률은 기준정보의 GPU
  * 산정 규칙이다. 가격은 입력한 GPU당 시간 단가이며, 조직 견적에 출처가 없으면, 사용자 입력으로 기록한다.
@@ -397,8 +397,8 @@ function hardwareOptionOf(
 }
 
 /**
- * 하드웨어 대안과 호스팅이 같은 기준정보의 GPU 임대 대안이다. 하드웨어 대안은 이 대안의 반복 비용, 가격 포함 요소,
- * 운영 준비 조건을 사용한다. 같은 호스팅의 임대 대안이 없으면, 값이 없다.
+ * 하드웨어 대안과 호스팅이 같은 기준정보의 GPU 임대 대안이다. 하드웨어 대안은 해당 GPU 임대 대안의 반복 비용,
+ * 가격 포함 요소, 운영 준비 조건을 사용한다. 같은 호스팅의 임대 대안이 없으면, 값이 없다.
  */
 export function rentalTemplateOf(
   release: ScopedRelease,
@@ -411,7 +411,7 @@ export function rentalTemplateOf(
 }
 
 /**
- * 업무 하나의 측정 곡선이다. 업무의 요청당 입력·출력 토큰이 곡선의 측정 길이(ISL/OSL)와 다르면, 근사값이다(D2).
+ * 업무 1개의 측정 곡선이다. 업무의 요청당 입력·출력 토큰이 곡선의 측정 길이(ISL/OSL)와 다르면, 근사값이다(D2).
  * 처리량 민감도의 배수는 근사 곡선에만 적용한다. 측정 길이와 같은 곡선은 측정값이므로, 바꾸지 않는다.
  */
 function workloadCurveOf(

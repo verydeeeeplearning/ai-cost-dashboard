@@ -198,7 +198,7 @@ describe('InferenceXConnector 오류와 재시도', () => {
 })
 
 describe('InferenceXConnector 요청 방식', () => {
-  it('gzip 압축과 JSON 형식을 요청하고, 번들 검사에 쓰는 도구 식별 문자열을 보낸다', async () => {
+  it('gzip 압축과 JSON 형식을 요청하고, 번들 검사에 사용하는 도구 식별 문자열을 보낸다', async () => {
     // Arrange
     const fetch = fakeFetch(json(options))
 

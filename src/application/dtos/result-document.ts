@@ -214,7 +214,7 @@ export interface ResultTippingPointDto {
   }
 }
 
-/** 하드웨어 대안을 업무 하나에 적용한 측정 곡선이다. */
+/** 하드웨어 대안을 업무 1개에 적용한 측정 곡선이다. */
 export interface ResultHardwareCurveDto {
   readonly workloadId: string
   readonly curveId: string
@@ -233,7 +233,7 @@ export interface ResultHardwareCurveDto {
   readonly sourceRef: string
 }
 
-/** 하드웨어 대안 하나의 전환 조건이다. 저장 문서만으로 문장을 만들 수 있도록 API 대안의 이름을 함께 기록한다. */
+/** 하드웨어 대안 1개의 전환 조건이다. 저장 문서만으로 문장을 만들 수 있도록 API 대안의 이름을 함께 기록한다. */
 export interface ResultHardwareTippingPointDto {
   readonly apiOptionId: string
   readonly apiOptionName: string

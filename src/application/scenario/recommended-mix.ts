@@ -48,7 +48,7 @@ interface Scored {
  * 조건을 충족하는 최저 비용 조합을 찾는다. 후보는 업무 조건을 충족하고, 확인 필요 조건이 없는 대안이며, 조합 평가
  * (evaluateMix)로 공유 GPU 비용을 포함한 누적 금액을 계산한다. 금액을 산정하지 못한 조합은 추천하지 않는다.
  * 후보 조합 수가 한도 이하이면, 전수 탐색하고, 넘으면, 선택 조합에서 시작해 업무 순서의 좌표 탐색을 개선이 없을 때까지
- * 반복한다. 합계가 같으면, 선택 조합과 다른 업무가 적은 조합을, 그다음 기준정보의 대안 순서가 앞선 조합을 선택한다.
+ * 반복한다. 합계가 같으면, 선택 조합과 다른 업무가 적은 조합을, 다음으로 기준정보의 대안 순서가 앞선 조합을 선택한다.
  * 후보가 없는 업무는 현재 선택을 유지한다.
  */
 export function searchRecommendedMix(
@@ -227,7 +227,7 @@ function coordinateSearch(
   }
 }
 
-/** 좌표 탐색의 시작 조합이다. 현재 선택이 후보가 아니면, 그 업무의 첫 후보로 바꾼다. */
+/** 좌표 탐색의 시작 조합이다. 현재 선택이 후보가 아니면, 해당 업무의 첫 후보로 바꾼다. */
 function startingSelection(model: ScenarioModel, candidates: readonly Candidates[]): Selection {
   return Object.fromEntries(
     candidates.map(({ workloadId, optionIds }) => {

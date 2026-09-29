@@ -67,7 +67,7 @@ interface PlanInputs {
 }
 
 /**
- * 비교할 하드웨어별로 곡선, 가격, 임대 단위를 고른다. 측정 하드웨어는 스냅숏 순서이고, 추정 처리량의 A100을 마지막에
+ * 비교할 하드웨어별로 곡선, 가격, 임대 단위를 선택한다. 측정 하드웨어는 스냅숏 순서이고, 추정 처리량의 A100을 마지막에
  * 둔다. 조작 값의 하드웨어, 곡선, 가격 항목, 임대 단위가 비교 대상에 없으면, INVALID_SCENARIO 오류로 거부한다.
  */
 export function hardwarePlans(inputs: PlanInputs): HardwarePlan[] {
@@ -169,7 +169,9 @@ function priceSelectionOf(
   })
 }
 
-/** 임대 단위다. 사용자가 고른 단위는 하드웨어의 임대 단위 중 하나여야 하고, 고르지 않으면, 가격에 맞는 기본 단위다. */
+/**
+ * 임대 단위다. 사용자가 선택한 단위는 하드웨어의 임대 단위 중 하나여야 하고, 선택하지 않으면, 가격에 맞는 기본 단위다.
+ */
 function rentalUnitOf(
   hardware: GpuHardware,
   setting: HardwareSettings,

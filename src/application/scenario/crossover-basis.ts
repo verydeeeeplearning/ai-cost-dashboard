@@ -48,7 +48,7 @@ export interface CrossoverBasis {
 
 /** 하드웨어 대안의 사용량 구성에서 측정 곡선의 GPU당 월 처리량과 근사 여부다. */
 export interface MeasuredThroughput {
-  /** 업무별 처리량의 토큰 가중 조화 평균이다. 이 처리량을 모든 업무에 적용하면, GPU 수가 같다. */
+  /** 업무별 처리량의 토큰 가중 조화 평균이다. 조화 평균 처리량을 모든 업무에 적용하면, GPU 수가 같다. */
   readonly tokensPerGpuPerMonth: Decimal
   /** 사용량이 있는 업무 중 업무 길이와 측정 길이가 다른 곡선을 사용한 업무가 있으면, true다. */
   readonly approximated: boolean
@@ -72,8 +72,8 @@ export function crossoverOptionIssues(model: ScenarioModel, optionId: string): F
 
 /**
  * 전환 지점 분석의 기준을 만든다. 사용량은 자체 운영 대안과 같은 등급의 API 대안의 조건을 모두 충족하는
- * 업무의 수요 합계다. 두 방식 중 하나만 쓸 수 있는 업무는 전환 판단의 대상이 아니기 때문이다. 하드웨어 대안은
- * 측정 곡선을 적용한 업무의 조건만 충족하므로, 사용량도 그 업무만 포함한다.
+ * 업무의 수요 합계다. 자체 운영과 API 중 1개만 사용할 수 있는 업무는 전환 판단의 대상이 아니기 때문이다. 하드웨어
+ * 대안은 측정 곡선을 적용한 업무의 조건만 충족하므로, 사용량도 측정 곡선을 적용한 업무만 포함한다.
  * 조건을 충족하는 업무의 사용량이 모든 기간에 0이면 입력 토큰 비중을 정할 수 없으므로 값이 없다.
  */
 export function crossoverBasisOf(

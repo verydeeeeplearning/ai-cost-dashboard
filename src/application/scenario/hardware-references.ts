@@ -17,8 +17,8 @@ export interface HardwareSources {
 }
 
 /**
- * 의존성에서 하드웨어 대안의 벤치마크 저장소만 고른다. 저장 개정본의 계산처럼 다른 의존성과 함께 받은 저장소를
- * 계산 준비(prepareScenario)에 넘길 때 사용하며, 없는 저장소는 포함하지 않는다.
+ * 의존성에서 하드웨어 대안의 벤치마크 저장소만 선택한다. 저장 개정본의 계산처럼 다른 의존성과 함께 받은 저장소를
+ * 계산 준비(prepareScenario)에 전달할 때 사용하며, 없는 저장소는 포함하지 않는다.
  */
 export function hardwareSourcesOf({ benchmarks, candidates }: HardwareSources): HardwareSources {
   return {
@@ -36,7 +36,7 @@ export interface LoadedHardware {
 /**
  * 하드웨어 대안이 참조하는 벤치마크 스냅숏과 자체 운영 후보 모델을 조회하고, 계산에 사용할 수 있는지 검사한다.
  * 하드웨어 대안이 없으면, 조회하지 않는다. 저장소가 없으면, REFERENCE_DATA_UNAVAILABLE로 거부하고, 스냅숏이 없거나
- * 내용 해시가 입력과 다르거나, 후보 모델·하드웨어·곡선이 스냅숏과 맞지 않으면, 필드 경로와 함께 issues에 담는다.
+ * 내용 해시가 입력과 다르거나, 후보 모델·하드웨어·곡선이 스냅숏과 맞지 않으면, 필드 경로와 함께 issues에 기록한다.
  */
 export async function loadHardwareReferences(
   input: ScenarioInput,
@@ -65,7 +65,7 @@ export async function loadHardwareReferences(
   }
 }
 
-/** 스냅숏을 조회한다. 스냅숏이 없으면, 값이 없고, 그 밖의 오류는 그대로 던진다. */
+/** 스냅숏을 조회한다. 스냅숏이 없으면, 값이 없고, 나머지 오류는 그대로 던진다. */
 async function snapshotOf(
   benchmarks: BenchmarkRepository,
   snapshotId: string,

@@ -45,7 +45,7 @@ export function tippingPointText(
   }
 }
 
-/** 하드웨어 대안 하나의 전환 조건 표시 문장이다. status는 충족 여부의 표시 문구다. */
+/** 하드웨어 대안 1개의 전환 조건 표시 문장이다. status는 충족 여부의 표시 문구다. */
 export interface HardwareTippingText {
   readonly name: string
   readonly status: string

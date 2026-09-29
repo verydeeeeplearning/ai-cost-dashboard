@@ -133,7 +133,7 @@ export interface HardwarePriceDto {
   readonly asOf?: string
 }
 
-/** 하드웨어 대안을 업무 하나에 적용한 측정 곡선이다. */
+/** 하드웨어 대안을 업무 1개에 적용한 측정 곡선이다. */
 export interface HardwareWorkloadCurveDto {
   readonly workloadId: string
   readonly curveId: string
@@ -202,7 +202,7 @@ export interface OptionOverviewDto {
   /**
    * 대안이 제공할 수 있는 최대 응답 속도(사용자당 초당 토큰)다. API 대안은 기준정보 값이고, GPU 대안은
    * 처리량 곡선의 최대 응답 속도다. 좌석형 대안은 값이 없다. 값이 없으면 응답 속도 목표가 있는 업무에서 확인
-   * 필요로 표시한다. 하드웨어 대안은 업무마다 곡선이 다르므로, 값이 없고, 업무별 측정 범위를 hardwareOption에 담는다.
+   * 필요로 표시한다. 하드웨어 대안은 업무마다 곡선이 다르므로, 값이 없고, 업무별 측정 범위를 hardwareOption에 기록한다.
    */
   readonly responseSpeed: ReadinessDto
   /** GPU 하드웨어 비교에서 추가한 대안이면, 하드웨어, 가격, 측정 출처다. 기준정보 대안에는 없다. */

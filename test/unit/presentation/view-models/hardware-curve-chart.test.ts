@@ -57,7 +57,7 @@ describe('hardwareChartSpec 지표와 축', () => {
     ])
   })
 
-  it('1M 토큰당 비용은 로그 축이고, 가격이 없는 하드웨어는 계열에서 빼고, 가격 입력 필요 목록에 둔다', () => {
+  it('1M 토큰당 비용은 로그 축이고, 가격이 없는 하드웨어는 계열에서 제외하고, 가격 입력 필요 목록에 둔다', () => {
     // Act
     const spec = hardwareChartSpec(hardwareView(), {
       metric: 'costPerMillion',
@@ -128,7 +128,7 @@ describe('hardwareChartSpec 운영점, 구간, 정보 상자', () => {
     expect(spec.crossings).toEqual([{ x: 47.3, label: '47.3토큰/초에서 B200 → MI355X' }])
   })
 
-  it('측정점 정보 상자에 하드웨어, 구성, 정밀도, 동시 사용자, 측정일, 실행 링크, 가격 출처, 측정 출처를 담는다', () => {
+  it('측정점 정보 상자에 하드웨어, 구성, 정밀도, 동시 사용자, 측정일, 실행 링크, 가격 출처, 측정 출처를 포함한다', () => {
     // Act
     const spec = hardwareChartSpec(hardwareView(), { metric: 'throughput', hidden: noneHidden })
 
@@ -185,7 +185,7 @@ describe('hardwareChartSpec 운영점, 구간, 정보 상자', () => {
     expect(spec.series[0]?.points[0]?.tooltip.price).toBe('가격 출처: 조직 견적')
   })
 
-  it('화면 낭독기용 요약에 하드웨어별 측정 범위와 구간별 최저 비용을 담는다', () => {
+  it('화면 낭독기용 요약에 하드웨어별 측정 범위와 구간별 최저 비용을 포함한다', () => {
     // Act
     const spec = hardwareChartSpec(hardwareView(), { metric: 'throughput', hidden: noneHidden })
 

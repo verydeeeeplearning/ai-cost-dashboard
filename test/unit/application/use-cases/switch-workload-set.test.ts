@@ -72,7 +72,7 @@ describe('SwitchWorkloadSet', () => {
     })
   })
 
-  it('하드웨어 대안은 이전 묶음의 업무별 곡선이므로, 빼고, 형식 3 시나리오로 바꾼다', async () => {
+  it('하드웨어 대안은 이전 묶음의 업무별 곡선이므로, 제거하고, 형식 3 시나리오로 바꾼다', async () => {
     // Act
     const result = await switcher().execute(hardwareScenario(), 'synthetic-tasks')
 

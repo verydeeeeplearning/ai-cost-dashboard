@@ -204,7 +204,7 @@ describe('ExportResultCsv 하드웨어 대안', () => {
     return exporter.table
   }
 
-  it('하드웨어 대안이 있으면, 측정 곡선, 스냅숏 해시, 근사값, 가격 출처 열을 덧붙이고, 하드웨어 대안을 선택한 업무 행에 값을 기록한다', async () => {
+  it('하드웨어 대안이 있으면, 측정 곡선, 스냅숏 해시, 근사값, 가격 출처 열을 추가하고, 하드웨어 대안을 선택한 업무 행에 값을 기록한다', async () => {
     // Act
     const table = await hardwareExportOf(
       hardwareScenario(undefined, {

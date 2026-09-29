@@ -30,7 +30,7 @@ const mtp = option('b200-mtp', '2026-09-18', [
 ])
 
 describe('chooseCurveAt', () => {
-  it('운영점을 측정 범위에 포함하는 곡선 중 운영점의 처리량이 가장 높은 곡선을 고른다', () => {
+  it('운영점을 측정 범위에 포함하는 곡선 중 운영점의 처리량이 가장 높은 곡선을 선택한다', () => {
     // Act
     const chosen = chooseCurveAt([plain, mtp], d('30'))
 
@@ -38,7 +38,7 @@ describe('chooseCurveAt', () => {
     expect(chosen?.id).toBe('b200-mtp')
   })
 
-  it('운영점을 포함하는 곡선이 1개뿐이면, 처리량과 관계없이 그 곡선을 고른다', () => {
+  it('운영점을 포함하는 곡선이 1개뿐이면, 처리량과 관계없이 해당 곡선을 선택한다', () => {
     // Act
     const chosen = chooseCurveAt([plain, mtp], d('22'))
 
@@ -46,7 +46,7 @@ describe('chooseCurveAt', () => {
     expect(chosen?.id).toBe('b200-none')
   })
 
-  it('처리량이 같으면, 측정일이 늦은 곡선을, 측정일도 같으면, 목록 순서가 앞선 곡선을 고른다', () => {
+  it('처리량이 같으면, 측정일이 늦은 곡선을, 측정일도 같으면, 목록 순서가 앞선 곡선을 선택한다', () => {
     // Arrange
     const older = option('older', '2026-08-01', [
       ['20', '1000'],
@@ -70,7 +70,7 @@ describe('chooseCurveAt', () => {
     expect(byOrder?.id).toBe('newer')
   })
 
-  it('운영점을 포함하는 곡선이 없으면, 측정 범위가 운영점에 가장 가까운 곡선을 고른다', () => {
+  it('운영점을 포함하는 곡선이 없으면, 측정 범위가 운영점에 가장 가까운 곡선을 선택한다', () => {
     // Act
     const faster = chooseCurveAt([plain, mtp], d('100'))
     const slower = chooseCurveAt([mtp, plain], d('10'))
@@ -112,7 +112,7 @@ describe('commonOperatingPoint', () => {
     expect(point?.toString()).toBe('37')
   })
 
-  it('측정 범위의 최저값이 정수이면, 그 값을 반환한다', () => {
+  it('측정 범위의 최저값이 정수이면, 최저값을 반환한다', () => {
     // Act
     const point = commonOperatingPoint([range('20', '60'), range('25', '90')])
 

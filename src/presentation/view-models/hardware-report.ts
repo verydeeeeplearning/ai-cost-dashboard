@@ -10,7 +10,7 @@ import type { ReportItem } from './report-view'
 import { storedCostOf, storedMoneyOf } from './stored-report-view'
 import { hardwareTippingText, type HardwareTippingText } from './tipping-text'
 
-/** 보고서에 표시하는 하드웨어 대안 하나의 측정 자료, 출처, 전환 조건이다. */
+/** 보고서에 표시하는 하드웨어 대안 1개의 측정 자료, 출처, 전환 조건이다. */
 export interface HardwareReportEntry {
   readonly optionId: string
   readonly title: string
@@ -26,7 +26,7 @@ export interface HardwareReportLabels {
 
 /**
  * 결과 문서 형식의 하드웨어 대안 기록으로 보고서 항목을 만든다. 인쇄용 보고서(보고서 읽기 모델)와 저장 보고서·공개
- * 링크(저장 문서)가 같은 기록을 사용하므로, 세 화면의 표시 규칙이 같다. 스냅숏 해시는 저장 보고서의 결과 해시와 같이
+ * 링크(저장 문서)가 같은 기록을 사용하므로, 화면 3개의 표시 규칙이 같다. 스냅숏 해시는 저장 보고서의 결과 해시와 같이
  * 앞 12자리만 표시하고, 전체 해시는 JSON과 CSV에 기록한다.
  */
 export function hardwareReportEntries(
@@ -113,7 +113,7 @@ function itemsOf(
   ]
 }
 
-/** 저장 문서의 전환 조건을 요약 화면의 전환 조건으로 옮겨, 요약 카드와 같은 문장 규칙을 적용한다. */
+/** 저장 문서의 전환 조건을 요약 화면의 전환 조건으로 변환해, 요약 카드와 같은 문장 규칙을 적용한다. */
 function tippingOf(
   entry: ResultHardwareOptionDto,
   tipping: ResultHardwareTippingPointDto,

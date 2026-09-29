@@ -63,7 +63,7 @@ describe('selectHardwarePrice', () => {
   })
 
   it('조직 견적이 없으면, 공개 온디맨드 가격의 중앙값 항목을 사용하고, 항목 수가 짝수이면, 낮은 쪽 항목을 사용한다', () => {
-    // Arrange: 온디맨드 가격은 6.69, 7.15, 8.60, 14이므로, 중앙의 두 항목 중 낮은 7.15를 사용한다.
+    // Arrange: 온디맨드 가격은 6.69, 7.15, 8.60, 14이므로, 중앙의 항목 2개 중 낮은 7.15를 사용한다.
 
     // Act
     const selection = selectHardwarePrice(ENTRIES, { hardwareId: 'b200', allowReference: true })
@@ -80,7 +80,7 @@ describe('selectHardwarePrice', () => {
     })
   })
 
-  it('사용자가 고른 공개 가격 항목이 있으면, 그 항목을 사용한다', () => {
+  it('사용자가 선택한 공개 가격 항목이 있으면, 해당 항목을 사용한다', () => {
     // Act
     const selection = selectHardwarePrice(ENTRIES, {
       hardwareId: 'b200',
@@ -123,7 +123,7 @@ describe('selectHardwarePrice', () => {
   it.each([
     ['다른 하드웨어의 항목', 'h100'],
     ['없는 항목', 'missing'],
-  ])('%s을 고르면, 입력 오류로 거부한다', (_, entryId) => {
+  ])('%s을 선택하면, 입력 오류로 거부한다', (_, entryId) => {
     // Act
     const error = captureError(() =>
       selectHardwarePrice(ENTRIES, { hardwareId: 'b200', entryId, allowReference: false }),

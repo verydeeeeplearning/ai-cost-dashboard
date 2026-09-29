@@ -525,7 +525,7 @@ function hardwareTippingPointsOf(
   })
 }
 
-/** 사용량이 있는 마지막 기간의 월 사용량과 그 사용량에서 월 비용이 가장 낮은 같은 등급의 API 대안이다. */
+/** 사용량이 있는 마지막 기간의 월 사용량과 해당 월 사용량에서 월 비용이 가장 낮은 같은 등급의 API 대안이다. */
 interface ComparisonPoint {
   readonly usage: CrossoverBasis['usagePresets'][number]
   readonly api: ApiDeploymentOption
@@ -561,7 +561,7 @@ function thresholdOf(
   )
 }
 
-/** 자체 운영 월 비용이 API 월 비용 이하이면, 충족이다. 두 비용 중 하나라도 산정하지 못했으면, 미확인이다. */
+/** 자체 운영 월 비용이 API 월 비용 이하이면, 충족이다. 비용 2개 중 1개라도 산정하지 못했으면, 미확인이다. */
 function tippingStatusOf({ selfHost, api }: MonthlyCosts): HardwareTippingPointDto['status'] {
   if (selfHost.status !== 'calculated' || api.status !== 'calculated') {
     return 'unknown'

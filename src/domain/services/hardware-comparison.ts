@@ -45,7 +45,7 @@ export interface HardwareCandidate {
 
 export interface HardwareComparisonInput {
   readonly hardware: readonly HardwareCandidate[]
-  /** 운영점(사용자당 초당 토큰)이다. 곡선에서 이 응답 속도의 처리량을 읽는다. */
+  /** 운영점(사용자당 초당 토큰)이다. 곡선에서 운영점 응답 속도의 처리량을 읽는다. */
   readonly operatingPoint: Decimal
   readonly monthlyTokens: Decimal
   readonly headroomFactor: Decimal
@@ -61,7 +61,7 @@ export interface InteractivityRange {
   readonly max: Decimal
 }
 
-/** 곡선의 측정점 하나를 지표 3개로 바꾼 값이다. 비용 지표는 가동률 100% 기준이며, 가격이 없으면, 없다. */
+/** 곡선의 측정점 1개를 지표 3개로 바꾼 값이다. 비용 지표는 가동률 100% 기준이며, 가격이 없으면, 없다. */
 export interface SeriesPoint {
   readonly interactivity: Decimal
   readonly throughputPerGpu: Decimal
@@ -107,7 +107,7 @@ export interface HardwareResult {
   readonly operating: OperatingValue
 }
 
-/** 응답 속도 구간과 그 구간에서 1M 토큰당 비용이 가장 낮은 하드웨어다. 측정 하드웨어가 없으면, null이다. */
+/** 응답 속도 구간과 해당 구간에서 1M 토큰당 비용이 가장 낮은 하드웨어다. 측정 하드웨어가 없으면, null이다. */
 export interface EnvelopeSegment {
   readonly hardwareId: string | null
   readonly from: Decimal
@@ -230,8 +230,8 @@ function lengthMatchOf(approximated: boolean): EvidenceAssumption {
 }
 
 /**
- * 운영점 처리량의 근거다. 운영점이 측정점과 같으면, 그 측정점을, 측정점 사이이면, 운영점 양쪽의 측정점과 선형 보간 값을
- * 기록한다. 운영점은 곡선 범위 안에 있어야 한다.
+ * 운영점 처리량의 근거다. 운영점이 측정점과 같으면, 해당 측정점을, 측정점 사이이면, 운영점 양쪽의 측정점과 선형 보간
+ * 값을 기록한다. 운영점은 곡선 범위 안에 있어야 한다.
  */
 function operatingThroughputEvidence(
   curve: ThroughputCurve,
@@ -404,7 +404,7 @@ function valueAt(curve: PricedCurve, interactivity: Decimal): Decimal {
   return throughput.dividedBy(curve.hourly)
 }
 
-/** 구간 안에서 두 곡선의 가격 대비 처리량이 같아지는 응답 속도다. 구간 안에서 두 곡선은 모두 직선이다. */
+/** 구간 안에서 곡선 2개의 가격 대비 처리량이 같아지는 응답 속도다. 구간 안에서 곡선 2개는 모두 직선이다. */
 function intersectionsIn(active: readonly PricedCurve[], from: Decimal, to: Decimal): Decimal[] {
   const found: Decimal[] = []
   for (let first = 0; first < active.length; first += 1) {

@@ -133,7 +133,7 @@ describe('echartsOptionOf 구간별 최저 비용 띠', () => {
 })
 
 describe('echartsOptionOf 계열', () => {
-  it('숨긴 하드웨어는 계열에서 빼고, 범례와 접근성 설명은 그래프 밖의 HTML로 제공하므로, 그래프 안에 두지 않는다', () => {
+  it('숨긴 하드웨어는 계열에서 제외하고, 범례와 접근성 설명은 그래프 밖의 HTML로 제공하므로, 그래프 안에 두지 않는다', () => {
     // Arrange
     const spec = hardwareChartSpec(hardwareView(), {
       metric: 'throughput',
@@ -166,7 +166,7 @@ describe('tooltipHtml', () => {
     source: '측정 출처: SemiAnalysis InferenceX™ · 2026-09-29 조회',
   }
 
-  it('측정점 정보를 줄마다 표시하고, 가격 출처와 측정 출처를 마지막 두 줄에 두며, 문자를 HTML 문자 참조로 바꾼다', () => {
+  it('측정점 정보를 줄마다 표시하고, 가격 출처와 측정 출처를 마지막 줄 2개에 두며, 문자를 HTML 문자 참조로 바꾼다', () => {
     // Act
     const html = tooltipHtml(tooltip)
 

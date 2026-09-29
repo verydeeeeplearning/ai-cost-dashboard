@@ -681,7 +681,7 @@ describe('sizeGpus · 업무별 측정 곡선', () => {
     expect(valueOf('tokensPerSecondPerGpu:chat')).toBe('677.741935483871')
   })
 
-  it('운영점이 가장 느린 측정점보다 느리면, 측정 범위 밖이므로 GPU 수를 미산정으로 반환한다', () => {
+  it('운영점이 가장 느린 측정점보다 느리면, 측정 범위 밖이므로, GPU 수를 미산정으로 반환한다', () => {
     // Act: 운영점 10은 측정 범위(20~60)보다 느리다. 하드웨어 대안은 측정 범위 밖의 처리량을 추정하지 않는다.
     const sizing = sizeGpus({
       loads: [load('chat', '2628000000')],
@@ -815,7 +815,7 @@ describe('measuredThroughputOf', () => {
     utilization: d(utilization),
   })
 
-  it('Σ 월 토큰 ÷ Σ(업무 월 토큰 ÷ 업무 처리량)이고, 이 처리량을 모든 업무에 적용하면, GPU 수가 같다', () => {
+  it('Σ 월 토큰 ÷ Σ(업무 월 토큰 ÷ 업무 처리량)이고, 조화 평균 처리량을 모든 업무에 적용하면, GPU 수가 같다', () => {
     // Arrange: chat은 운영점 20에서 월 3,153,600,000토큰, batch는 운영점 60에서 월 1,051,200,000토큰이다.
     const measured = measuredOf({ chat: curveAt('20'), batch: curveAt('60') })
     const loads = [load('chat', '3153600000'), load('batch', '1051200000')]
@@ -841,7 +841,7 @@ describe('measuredThroughputOf', () => {
     expect(byCommon.status === 'calculated' && byCommon.exactGpus.toString()).toBe('2')
   })
 
-  it('업무별 처리량이 모두 같으면, 그 처리량이고, 다르면, 1토큰 단위로 반올림한다', () => {
+  it('업무별 처리량이 모두 같으면, 공통 처리량이고, 다르면, 1토큰 단위로 반올림한다', () => {
     // Arrange
     const measured = measuredOf({ chat: curveAt('20'), batch: curveAt('60') }, '0.75')
 

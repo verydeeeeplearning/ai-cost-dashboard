@@ -144,7 +144,7 @@ describe('HardwareComparisonScreen 조건과 그래프', () => {
     await waitFor(() => expect(chart.last()?.metric).toBe('costPerMillion'))
   })
 
-  it('구간별 최저 비용 띠와 측정 출처를 그래프 아래에 표시하고, 화면 낭독기용 요약은 그래프의 설명으로 한 번만 둔다', async () => {
+  it('구간별 최저 비용 띠와 측정 출처를 그래프 아래에 표시하고, 화면 낭독기용 요약은 그래프의 설명으로 1회만 둔다', async () => {
     // Arrange
     setup()
 
@@ -174,7 +174,7 @@ describe('HardwareComparisonScreen 조건과 그래프', () => {
     await waitFor(() => expect(states.at(-1)).toMatchObject({ settings: { operatingPoint: '45' } }))
   })
 
-  it('범례는 하드웨어별 단추이고, 키보드로 곡선을 숨기거나 다시 표시하며, 눌림 상태로 표시 여부를 알린다', async () => {
+  it('범례는 하드웨어별 버튼이고, 키보드로 곡선을 숨기거나 다시 표시하며, 눌림 상태로 표시 여부를 알린다', async () => {
     // Arrange
     const { chart, states, user } = setup()
     const legend = await screen.findByRole('group', { name: '그래프에 표시할 하드웨어' })
@@ -186,7 +186,7 @@ describe('HardwareComparisonScreen 조건과 그래프', () => {
     h100.focus()
     await user.keyboard('{Enter}')
 
-    // Assert: 단추 순서는 그래프 계열의 순서(하드웨어 목록 순서)와 같다.
+    // Assert: 버튼 순서는 그래프 계열의 순서(하드웨어 목록 순서)와 같다.
     expect(
       within(legend)
         .getAllByRole('button')
@@ -204,7 +204,7 @@ describe('HardwareComparisonScreen 조건과 그래프', () => {
     await waitFor(() => expect(hiddenOf('h100')).toBe(false))
   })
 
-  it('원래 크기 복원 단추는 그래프의 확대를 되돌린다', async () => {
+  it('원래 크기 복원 버튼은 그래프의 확대를 되돌린다', async () => {
     // Arrange
     const { chart, user } = setup()
     await waitFor(() => expect(chart.renders.length).toBeGreaterThan(0))
@@ -463,7 +463,7 @@ describe('HardwareComparisonScreen 조합에 적용', () => {
     expect(requests).toEqual([{ hardwareId: 'b200', settings: LARGE }])
   })
 
-  it('조작 값을 바꿔 다시 계산하는 동안에는 적용 버튼을 비활성으로 두고, 계산이 끝나면 다시 활성으로 바꾼다', async () => {
+  it('조작 값을 바꿔 다시 계산하는 동안에는 적용 버튼을 비활성으로 두고, 계산이 끝나면, 다시 활성으로 바꾼다', async () => {
     // Arrange: 첫 계산이 끝난 뒤의 비교 요청은 release를 호출할 때까지 대기한다.
     const gate: CompareGate = { hold: false, release: () => {} }
     const { user } = setupApply(undefined, { gate })
@@ -482,7 +482,7 @@ describe('HardwareComparisonScreen 조합에 적용', () => {
     await waitFor(async () => expect(await applyButton('B200')).toBeEnabled())
   })
 
-  it('가격의 단가 조건이 시나리오와 다르면, 결과 문구에 추천 후보에서 제외되고 비교만 표시될 수 있음을 알린다', async () => {
+  it('가격의 단가 조건이 시나리오와 다르면, 결과 문구에 추천 후보에서 제외되고, 비교만 표시될 수 있음을 알린다', async () => {
     // Arrange: B200의 기본 가격(Lambda)은 온디맨드이고, 시나리오의 단가 조건은 1년 예약이다.
     const { user } = setupApply()
 
@@ -492,7 +492,7 @@ describe('HardwareComparisonScreen 조합에 적용', () => {
     // Assert
     await waitFor(() =>
       expect(screen.getByRole('status', { name: '하드웨어 적용 결과' })).toHaveTextContent(
-        '가격의 단가 조건(온디맨드)이 시나리오의 단가 조건(1년 예약)과 다르다. 따라서 추천 조합과 절감 기회는 적용한 대안을 후보로 사용하지 않고, 적용한 대안을 단가 조건이 다른 GPU 임대 대안과 함께 선택하면, 요약은 결론 대신 비교만 표시한다. 같은 단가 조건의 가격 항목을 고르거나 조직 견적을 입력하면, 단가 조건을 맞출 수 있다.',
+        '가격의 단가 조건(온디맨드)이 시나리오의 단가 조건(1년 예약)과 다르다. 따라서 추천 조합과 절감 기회는 적용한 대안을 후보로 사용하지 않고, 적용한 대안을 단가 조건이 다른 GPU 임대 대안과 함께 선택하면, 요약은 결론 대신 비교만 표시한다. 같은 단가 조건의 가격 항목을 선택하거나 조직 견적을 입력하면, 단가 조건을 맞출 수 있다.',
       ),
     )
   })

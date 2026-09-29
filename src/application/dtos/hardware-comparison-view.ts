@@ -16,7 +16,7 @@ export interface HardwareSettings {
   readonly curveId?: string
   /** 조직 견적(GPU 1개 시간당, 기준정보 통화)이다. 있으면, 다른 가격보다 먼저 사용한다. */
   readonly orgQuote?: string
-  /** 사용자가 고른 가격 목록 항목이다. */
+  /** 사용자가 선택한 가격 목록 항목이다. */
   readonly entryId?: string
   /** 공개 가격이 없을 때 참고 추정가를 사용한다(H4). */
   readonly useReference?: boolean
@@ -167,13 +167,13 @@ export interface HardwareRowDto {
   readonly priceEntries: readonly GpuPriceEntryDto[]
   /**
    * 참고 추정가 적용을 제공하면, true다. 참고 추정가 항목이 있고, 공개 온디맨드 가격이 없을 때다. 공개 가격이 있으면,
-   * 참고 추정가는 가격 항목(priceEntries)에서 직접 고른다.
+   * 참고 추정가는 가격 항목(priceEntries)에서 직접 선택한다.
    */
   readonly referenceAvailable: boolean
   readonly operating: HardwareOperatingDto
 }
 
-/** 응답 속도 구간과 그 구간의 최저 비용 하드웨어다. 가격이 있는 측정 하드웨어가 없는 구간은 null이다. */
+/** 응답 속도 구간과 해당 구간의 최저 비용 하드웨어다. 가격이 있는 측정 하드웨어가 없는 구간은 null이다. */
 export interface EnvelopeSegmentDto {
   readonly hardwareId: string | null
   readonly from: string
@@ -252,7 +252,7 @@ export interface AppliedHardwareOptionDto {
   readonly operatingPoint: string
   readonly operatingPointSource: HardwareComparisonViewDto['operatingPointSource']
   /**
-   * 가격의 단가 조건이 시나리오의 단가 조건과 다르면, 두 단가 조건이다. 추천 조합과 절감 기회는 적용한 대안을 후보로
+   * 가격의 단가 조건이 시나리오의 단가 조건과 다르면, 단가 조건 2개다. 추천 조합과 절감 기회는 적용한 대안을 후보로
    * 사용하지 않고, 적용한 대안을 단가 조건이 다른 GPU 임대 대안과 함께 선택하면, 요약은 결론 대신 비교만 표시한다.
    */
   readonly pricingConditionMismatch?: {

@@ -11,7 +11,7 @@ const benchmarkType = z.enum(['fixed', 'agentx'])
 const snapshotId = z.string().regex(/^[a-z0-9][a-z0-9-]*$/, '영문 소문자와 숫자의 식별자여야 한다')
 const contentHash = z.string().regex(/^[0-9a-f]{64}$/, 'SHA-256 16진 문자열이어야 한다')
 
-/** 측정점은 [응답 속도, GPU당 초당 토큰, 동시 요청 수]이고, 실행 링크가 곡선과 다르면, 네 번째 값으로 둔다. */
+/** 측정점은 [응답 속도, GPU당 초당 토큰, 동시 요청 수]이고, 실행 링크가 곡선과 다르면, 4번째 값으로 둔다. */
 const point = z.union([
   z.tuple([decimalString, decimalString, z.number().int().positive()]),
   z.tuple([decimalString, decimalString, z.number().int().positive(), httpsUrl]),

@@ -50,7 +50,7 @@ describe('hardware-screen-state', () => {
     expect(decodeHardwareState('')).toEqual({})
   })
 
-  it('형식이 잘못된 문자열은 무시하고, 알 수 없는 필드와 형식이 다른 값은 버린다', () => {
+  it('형식이 잘못된 문자열은 무시하고, 알 수 없는 필드와 형식이 다른 값은 제거한다', () => {
     // Arrange: 주소의 값은 사용자가 바꿀 수 있으므로, 신뢰하지 않는다.
     const crafted = JSON.stringify({
       metric: 'unknown',
