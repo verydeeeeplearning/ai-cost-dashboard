@@ -110,7 +110,7 @@ test.describe('시나리오 저장·불러오기', () => {
     const yearOnePreset = page
       .getByRole('group', { name: '연차 사용량' })
       .getByRole('button', { name: /^1년차 / })
-    const summaryHeadline = page.getByRole('region', { name: '결론' }).locator('h3')
+    const summaryHeadline = page.getByRole('region', { name: '결론', exact: true }).locator('h3')
     const experimentsBase = page
       .getByRole('region', { name: '실험 결과 요약' })
       .getByText(/^\$[\d.]+M$/)

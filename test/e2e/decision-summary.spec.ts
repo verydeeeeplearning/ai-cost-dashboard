@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 
-const headline = (page: Page) => page.getByRole('region', { name: '결론' }).locator('h3')
+const headline = (page: Page) =>
+  page.getByRole('region', { name: '결론', exact: true }).locator('h3')
 /** 문맥 막대에 표시한 현재 시나리오의 계산 실행 ID다. */
 const runId = (page: Page) =>
   page.getByRole('banner', { name: '시나리오 정보' }).getByText(/^run-[0-9a-f]{16}$/)

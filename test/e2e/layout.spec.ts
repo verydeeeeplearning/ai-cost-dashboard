@@ -129,7 +129,9 @@ test.describe('요약 화면 배치', () => {
     await page.setViewportSize({ width: 1920, height: 1080 })
     await page.goto('/')
     await expect(page.getByRole('region', { name: '핵심 지표' })).toBeVisible()
-    await expect(page.getByRole('region', { name: '결론' }).locator('h3')).toBeVisible()
+    await expect(
+      page.getByRole('region', { name: '결론', exact: true }).locator('h3'),
+    ).toBeVisible()
 
     const layout = await page.evaluate(() => {
       const bottom = (element: Element | null) => element?.getBoundingClientRect().bottom ?? NaN

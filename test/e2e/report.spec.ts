@@ -78,7 +78,10 @@ test.describe('검토 보고서 화면', () => {
     await page.goto('/')
     await expect(page.getByRole('region', { name: '추천 조합' })).toBeVisible()
     const record = await barRunId(page).textContent()
-    const headline = await page.getByRole('region', { name: '결론' }).locator('h3').textContent()
+    const headline = await page
+      .getByRole('region', { name: '결론', exact: true })
+      .locator('h3')
+      .textContent()
 
     await page
       .getByRole('navigation', { name: '화면' })
@@ -352,7 +355,10 @@ test.describe('검토 보고서 화면 배치', () => {
       expect(actions.y).toBeCloseTo(sheet.y, 0)
       await expect(reportActions(page).getByRole('button', { name: '인쇄' })).toBeInViewport()
       await expect(
-        page.getByRole('region', { name: '결론' }).getByRole('heading', { level: 3 }).first(),
+        page
+          .getByRole('region', { name: '결론', exact: true })
+          .getByRole('heading', { level: 3 })
+          .first(),
       ).toBeInViewport()
 
       await page.evaluate(() => window.scrollTo(0, 1200))
