@@ -14,6 +14,10 @@ import {
 } from '@/infrastructure/http/routes/catalog'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { BundledReferenceReleaseParser } from '@/infrastructure/parsers/reference-release-parser'
+import {
+  createBundledBenchmarkRepository,
+  createBundledCandidateRepository,
+} from '@/infrastructure/reference-data/bundled-benchmarks'
 import { JsonModelCatalogRepository } from '@/infrastructure/reference-data/json-model-catalog-repository'
 import { JsonReferenceDataRepository } from '@/infrastructure/reference-data/json-reference-data-repository'
 import workbookCatalog from '@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json'
@@ -120,7 +124,7 @@ describe('공개 기준정보 API(A2~A4)', () => {
     expect(result.body).toMatchObject({ releaseId, generation: 2 })
   })
 
-  it('A4는 2A 모델 목록 DTO와 같은 구조를 반환한다', async () => {
+  it('A4는 2A 모델 목록 DTO와 같은 구조를 반환하고, 자체 운영 후보와 측정 출처를 포함한다', async () => {
     const jsonReferenceData = new JsonReferenceDataRepository([workbookRelease], RELEASE_ID)
     const jsonCatalogs = new JsonModelCatalogRepository({
       [RELEASE_ID]: async () => workbookCatalog,
@@ -129,6 +133,8 @@ describe('공개 기준정보 API(A2~A4)', () => {
       await new ListModelCatalog({
         referenceData: jsonReferenceData,
         catalogs: jsonCatalogs,
+        benchmarks: createBundledBenchmarkRepository(),
+        candidates: createBundledCandidateRepository(),
       }).execute(),
     )
 
@@ -139,6 +145,7 @@ describe('공개 기준정보 API(A2~A4)', () => {
 
     expect(response.status).toBe(200)
     expect(response.body).toEqual(expected)
+    expect(expected.selfHostCandidates).toHaveLength(4)
     expect(response.headers.get('cache-control')).toBe('no-store')
   })
 
