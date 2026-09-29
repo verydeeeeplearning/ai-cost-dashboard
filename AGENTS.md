@@ -1,6 +1,6 @@
 # AI Cost Dashboard 에이전트 작업 규칙
 
-AI Cost Dashboard는 AI 도입 비용을 계산하고, 비교하는 Next.js 16 웹 서비스다. 현재 작업은 2차 개발 2C(가격·성능·환율·실적 데이터 연동)다. 2B 단계 2~7의 로컬 구현을 기반으로 2C 구현을 진행하며, 2B 운영 반영은 별도 승인을 기다린다. 따라서 작업을 시작하기 전에 [인수인계 문서](docs/HANDOVER.md), [2B 계획](docs/plans/PLAN_phase2b-platform.md), [2C 계획](docs/plans/PLAN_phase2c-data-integration.md)을 읽어야 한다.
+AI Cost Dashboard는 AI 도입 비용을 계산하고, 비교하는 Next.js 16 웹 서비스다. 현재 작업은 2차 개발 2C(가격·성능·환율·실적 데이터 연동)다. 2026-09-29 사용자 승인으로 2B 단계 2~7과 2C 단계 1의 코드를 main에 반영하고, 운영 DB에 0001~0007을 적용했다. Production 로그인 설정과 운영 Quality Gate·사용자 확인은 계획에서 별도로 추적한다. 따라서 작업을 시작하기 전에 [인수인계 문서](docs/HANDOVER.md), [2B 계획](docs/plans/PLAN_phase2b-platform.md), [2C 계획](docs/plans/PLAN_phase2c-data-integration.md)을 읽어야 한다.
 
 ## 작업 방식
 
