@@ -9,6 +9,8 @@ export const FORMULA_IDS = Object.freeze({
   gpuSizing: 'capacity.gpu_count',
   gpuSizingByResponseSpeed: 'capacity.gpu_count_by_response_speed',
   monthlyThroughput: 'capacity.monthly_throughput',
+  hardwareOperatingThroughput: 'hardware.operating_point_throughput',
+  hardwareCurveMetrics: 'hardware.curve_metrics',
   gpuRent: 'self_host.gpu_rent',
   gpuRentCommitment: 'self_host.gpu_rent_commitment',
   gpuPurchase: 'self_host.gpu_purchase',
@@ -41,4 +43,7 @@ export const ASSUMPTION_CODES = Object.freeze({
   allocationBasis: 'ALLOCATION_BASIS',
   seatBilling: 'SEAT_BILLING',
   exchangeRateAsOf: 'EXCHANGE_RATE_AS_OF',
+  priceSource: 'PRICE_SOURCE',
+  interpolation: 'INTERPOLATION',
+  lengthMatch: 'LENGTH_MATCH',
 } as const)

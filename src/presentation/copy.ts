@@ -271,6 +271,16 @@ export const FORMULA_LABELS: Readonly<
     formula:
       'GPU당 월 처리량 = GPU 1개의 초당 토큰 × 3,600초 × 월 730시간 × 가동률. 처리량을 크게 잡지 않도록 1토큰 미만은 버린다.',
   },
+  'hardware.operating_point_throughput': {
+    title: '운영점의 GPU당 초당 토큰',
+    formula:
+      '운영점 응답 속도가 측정점과 같으면 그 측정점의 처리량을 사용한다. 측정점 사이이면 운영점 양쪽의 측정점을 직선으로 이어 처리량을 구한다(선형 보간). 운영점이 측정 범위 밖이면 값을 추정하지 않는다.',
+  },
+  'hardware.curve_metrics': {
+    title: '하드웨어 곡선 지표',
+    formula:
+      '측정점마다 1M 토큰당 비용 = GPU 시간당 단가 × 1,000,000 ÷ (GPU당 초당 토큰 × 3,600초), $1당 토큰 = GPU당 초당 토큰 × 3,600초 ÷ GPU 시간당 단가. 가동률 100% 기준이며, 가격이 없으면 GPU당 처리량만 표시한다.',
+  },
 }
 
 /** 근거 입력값의 이름이다. */
@@ -359,6 +369,11 @@ export const EVIDENCE_INPUT_LABELS: Readonly<Record<string, string>> = {
   pricePerSeat: '좌석당 월 단가',
   exchangeRate: '적용 환율',
   referenceExchangeRate: '기준정보 환율',
+  lowerInteractivity: '운영점보다 낮은 측정점의 응답 속도',
+  lowerTokensPerSecondPerGpu: '운영점보다 낮은 측정점의 GPU 1개 초당 토큰',
+  upperInteractivity: '운영점보다 높은 측정점의 응답 속도',
+  upperTokensPerSecondPerGpu: '운영점보다 높은 측정점의 GPU 1개 초당 토큰',
+  measuredPoints: '측정점 수',
 }
 
 /** 산식마다 이름이 다른 근거 입력값이다. 없으면 EVIDENCE_INPUT_LABELS를 사용한다. */
@@ -395,6 +410,7 @@ export const UNIT_LABELS: Readonly<Record<string, string>> = {
   'tokens/s/user': '토큰/초(사용자당)',
   seats: '석',
   'KRW/USD': '원/달러',
+  points: '개',
 }
 
 export const ASSUMPTION_LABELS: Readonly<Record<string, string>> = {
@@ -409,6 +425,9 @@ export const ASSUMPTION_LABELS: Readonly<Record<string, string>> = {
   ALLOCATION_BASIS: '배분 기준',
   SEAT_BILLING: '결제 방식',
   EXCHANGE_RATE_AS_OF: '기준정보 환율 기준일',
+  PRICE_SOURCE: '가격 출처',
+  INTERPOLATION: '운영점 처리량 산정 방식',
+  LENGTH_MATCH: '측정 길이',
 }
 
 export const ASSUMPTION_VALUE_LABELS: Readonly<Record<string, string>> = {
@@ -428,6 +447,13 @@ export const ASSUMPTION_VALUE_LABELS: Readonly<Record<string, string>> = {
   sole_workload_without_users: '대안 비용 전체(대안을 선택한 유일한 업무이며 사용자가 없음)',
   equal_workloads: '업무 수로 균등 배분(대안을 선택한 모든 업무에 토큰이 없음)',
   equal_workloads_without_users: '업무 수로 균등 배분(대안을 선택한 모든 업무에 사용자가 없음)',
+  org_quote: '조직 견적',
+  public_list: '공개 임대 가격',
+  reference_estimate: '참고 추정가(SemiAnalysis)',
+  linear: '운영점 양쪽 측정점의 선형 보간',
+  measured_point: '측정점 값',
+  exact: '업무 길이와 같은 측정 길이',
+  nearest_scenario: '업무 길이에 가장 가까운 측정 길이(근사값)',
 }
 
 export const COPY = {

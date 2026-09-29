@@ -10,6 +10,7 @@ import { currencyConversionOf } from '@/domain/services/currency-conversion'
 import { calculateDemand } from '@/domain/services/demand'
 import { FORMULA_IDS } from '@/domain/services/formula-ids'
 import { sizeGpus } from '@/domain/services/gpu-sizing'
+import { compareHardware } from '@/domain/services/hardware-comparison'
 import { calculateSeatCost } from '@/domain/services/seat-cost'
 import { calculateSelfHostCost } from '@/domain/services/self-host-cost'
 import { allocateSharedCost } from '@/domain/services/shared-infrastructure'
@@ -222,6 +223,30 @@ function runAllCalculations() {
     },
   })
 
+  const hardware = compareHardware({
+    hardware: [
+      {
+        hardwareId: 'b200',
+        gpusPerUnit: d('8'),
+        price: { hourlyPerGpu: d('3.7'), source: 'reference_estimate' },
+        measurement: {
+          kind: 'curve',
+          curve: createThroughputCurve([
+            { interactivity: d('20'), throughput: d('1200') },
+            { interactivity: d('40'), throughput: d('800') },
+          ]),
+          approximated: true,
+        },
+      },
+    ],
+    operatingPoint: d('30'),
+    monthlyTokens: d('143000000000'),
+    headroomFactor: d('1.2'),
+    utilization: d('0.75'),
+    operatingCostPerMonth: d('22500'),
+    currency: 'USD',
+  })
+
   const conversion = currencyConversionOf({
     rate: ExchangeRate.of('USD', 'KRW', d('1355.05')),
     asOf: '2026-09-25',
@@ -256,6 +281,10 @@ function runAllCalculations() {
     budget.evidence,
     throughput.evidence,
     sizingByResponseSpeed.evidence,
+    ...hardware.hardware.flatMap(({ series, operating }) => [
+      ...(series === undefined ? [] : [series.evidence]),
+      ...(operating.status === 'out_of_range' ? [] : operating.evidence),
+    ]),
     conversion.evidence,
   ]
   return {
@@ -284,6 +313,7 @@ function runAllCalculations() {
       budget,
       throughput,
       sizingByResponseSpeed,
+      hardware,
       conversion,
     },
     evidences,

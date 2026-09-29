@@ -386,17 +386,17 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 
 **RED**
 
-- [ ] Test 3.11: `test/unit/domain/services/hardware-comparison.test.ts`. 운영점 값의 고정값을 검증한다. 검토 문서의 운영점 30토큰/초 값 8개(B200 10개·$49,510, MI355X 17개·$58,489, B300 14개·$65,935, H100 36개·$75,060, MI325X 59개·$91,412, MI300X 73개·$91,777, A100 86개·$102,858, H200 46개·$119,882)와 8개 단위 임대 값이 기준이다.
-- [ ] Test 3.12: 같은 파일. 하드웨어별 곡선을 지표 3개(GPU당 처리량, 1M 토큰당 비용, $1당 토큰)로 변환한 결과, 측정 범위(최저·최고 응답 속도), 운영점이 범위 밖일 때의 '측정 범위 밖', 가격 없음의 '가격 입력 필요', 참고 추정가 사용 표시를 검증한다.
-- [ ] Test 3.13: 같은 파일. 두 곡선이 교차하는 고정값에서 교차점과 응답 속도 구간별 최저 비용 하드웨어를 검증한다. 검토 문서의 Qwen-3.5 자료(참고 추정가 적용)에서는 약 23~47토큰/초 B200, 47~136토큰/초 GB200 NVL72, 136~362토큰/초 B200이어야 한다.
+- [x] Test 3.11: `test/unit/domain/services/hardware-comparison.test.ts`. 운영점 값의 고정값을 검증한다. 검토 문서의 운영점 30토큰/초 값 8개(B200 10개·$49,510, MI355X 17개·$58,489, B300 14개·$65,935, H100 36개·$75,060, MI325X 59개·$91,412, MI300X 73개·$91,777, A100 86개·$102,858, H200 46개·$119,882)와 8개 단위 임대 값이 기준이다.
+- [x] Test 3.12: 같은 파일. 하드웨어별 곡선을 지표 3개(GPU당 처리량, 1M 토큰당 비용, $1당 토큰)로 변환한 결과, 측정 범위(최저·최고 응답 속도), 운영점이 범위 밖일 때의 '측정 범위 밖', 가격 없음의 '가격 입력 필요', 참고 추정가 사용 표시를 검증한다.
+- [x] Test 3.13: 같은 파일. 두 곡선이 교차하는 고정값에서 교차점과 응답 속도 구간별 최저 비용 하드웨어를 검증한다. 검토 문서의 Qwen-3.5 자료(참고 추정가 적용)에서는 약 23~47토큰/초 B200, 47~136토큰/초 GB200 NVL72, 136~362토큰/초 B200이어야 한다.
 
 **GREEN**
 
-- [ ] Task 3.14: `src/domain/services/hardware-comparison.ts`를 추가한다. 결과는 하드웨어별 곡선(측정점, 지표 값, 측정 범위), 구간별 최저 비용과 교차점, 운영점 값(필요 GPU, 월 비용, 보간 여부)이다. 운영점 값은 기존 `sizeGpus`, `calculateSelfHostCost`, `monthlyThroughputOf`를 재사용한다.
+- [x] Task 3.14: `src/domain/services/hardware-comparison.ts`를 추가한다. 결과는 하드웨어별 곡선(측정점, 지표 값, 측정 범위), 구간별 최저 비용과 교차점, 운영점 값(필요 GPU, 월 비용, 보간 여부)이다. 운영점 값은 기존 `sizeGpus`, `calculateSelfHostCost`, `monthlyThroughputOf`를 재사용한다.
 
 **REFACTOR**
 
-- [ ] Task 3.15: 근거(`Evidence`)에 측정점, 보간 여부, 근사 여부, 가격 출처를 기록하고, 산식 ID를 `formula-ids.ts`에 추가한다.
+- [x] Task 3.15: 근거(`Evidence`)에 측정점, 보간 여부, 근사 여부, 가격 출처를 기록하고, 산식 ID를 `formula-ids.ts`에 추가한다.
 
 #### Quality Gate
 
@@ -702,7 +702,7 @@ Overall: 0%
 - 2026-09-29 2-2 GREEN: 요약 DTO의 필드 이름은 계획의 `recommendation` 대신 `recommendedMix`로 정했다. 결론 항목(`statements[].recommendation`)과 이름이 같으면 두 값을 혼동할 수 있기 때문이다. `savingsOpportunities`는 추천 조합과 같은 후보 규칙을 사용하며, 합성 시나리오에서 감소액 순서는 analysis→api-balanced $16,440, chat→gpu-rental $10,800, analysis→api-flagship $6,720, chat→api-balanced $5,400이다. 결과 문서(JSON 내보내기)에는 두 필드를 추가하지 않으므로 결과 해시는 바뀌지 않는다.
 - 2026-09-29 2-2 REFACTOR: 결론 문장과 지표 카드에서 반복하던 부호 제거 표기를 `formatMagnitude`로 정리했다.
 - 2026-09-29 단계 1 Quality Gate: 품질 명령 11개가 통과했다. 9e6bdb3 기준 별도 작업 폴더에서 typecheck, lint, format:check, lint:arch, db:check, test:coverage, build, check:static, 공개 E2E 194개, audit(취약점 0건)이 통과했고, 플랫폼 E2E 33개는 `.env.local`이 있는 원래 폴더에서 fd17679 기준으로 통과했다. 5개 해상도 캡처(요약, 조합, 보고서)에서 가로 넘침은 없었다.
-- 2026-09-29 작업 사고 기록: 변경 전 코드와 결과를 비교하려고 만든 임시 작업 폴더에 `node_modules` 연결(junction)을 두었고, `git worktree remove --force`가 연결을 따라가 원래 폴더의 `node_modules` 대부분을 삭제했다. `pnpm install --frozen-lockfile --force`로 복구했고, 소스와 커밋에는 영향이 없었다. 임시 폴더 `C:UsersaquapDesktopacd-h0`의 남은 파일은 삭제 권한이 없어 남겨 두었다.
+- 2026-09-29 작업 사고 기록: 변경 전 코드와 결과를 비교하려고 만든 임시 작업 폴더에 `node_modules` 연결(junction)을 두었고, `git worktree remove --force`가 연결을 따라가 원래 폴더의 `node_modules` 대부분을 삭제했다. `pnpm install --frozen-lockfile --force`로 복구했고, 소스와 커밋에는 영향이 없었다. 임시 폴더 `C:\Users\aquap\Desktop\acd-h0`의 남은 파일은 삭제 권한이 없어 남겨 두었다.
 - 2026-09-29 2-3 RED: 요약 화면 시험 16개(탭 대신 추천 조합 영역을 기다리는 시험 포함)와 공유 코덱 시험 3개(질문 값 무시)가 실패했다.
 - 2026-09-29 2-3 GREEN: 요약 화면에서 질문 탭을 제거하고, 배포 방식 선택의 결론 1개, 추천 조합 패널, 절감 기회 목록(첫 행은 추천 조합 전체)을 한 화면에 표시한다. 추천 조합 적용과 절감 기회의 행별 적용은 시나리오의 선택만 바꾼다. 공유 코덱은 기존 주소의 `questionType`을 오류 없이 읽고 결과에서 제외하며, 화면 상태와 저장 주소도 질문 값을 기록하지 않는다. 1920×1080 첫 화면에 결론과 추천 조합이 함께 보인다.
 - 2026-09-29 2-3 REFACTOR: `QuestionTabs` 컴포넌트, 스타일, 시험과 '결정 질문' 문구를 제거했다. 보고서와 저장 보고서는 질문 3개의 결론을 계속 표시하므로 `statements`와 질문 이름 문구는 유지했다. 공개 E2E 6개 파일의 탭 선택자를 결론 영역과 추천 조합 영역으로 바꿨다.
@@ -711,3 +711,7 @@ Overall: 0%
 - 2026-09-29 3-2 RED·GREEN: 벤치마크 시험 2개 파일은 모듈이 없어 불러오기 단계에서 실패했다. `groupBenchmarkRows`는 모델·하드웨어(기본 키)·프레임워크·정밀도·추측 디코딩·분리 구성·종류·길이·측정일로 묶고, 평균 응답 속도가 없는 행(`MISSING_MEAN_INTERACTIVITY`)과 0 이하 값(`NON_POSITIVE_VALUE`)을 제외한다. 처리량은 `tput_per_gpu`만 사용한다. `selectBenchmarkCurve`는 비지배점을 남기고 64점을 넘으면 첫 점과 마지막 점을 포함해 균등 간격으로 줄인다.
 - 2026-09-29 3-2 REFACTOR: 측정값 가져오기(`import-throughput-measurements.ts`)의 비지배점 선택을 도메인의 `paretoFrontier`로 옮겼다. 기존 가져오기 시험 12개가 그대로 통과했다.
 - 2026-09-29 3-3 RED·GREEN·REFACTOR: `length-match.test.ts`는 모듈이 없어 실패했다. 계획의 예시 거리 대신 실제 계산값을 사용했다. 예를 들어 800/1,200토큰과 1k/1k의 거리는 0.2934다. 거리는 부동소수로 계산하고 1e-12 안에서 같으면 활성 시나리오를 우선하며, 이 규칙을 함수 설명에 기록했다. 길이가 없는 AgentX만 있으면 결과가 없다.
+- 2026-09-29 3-4 RED: 시험 파일(`hardware-comparison.test.ts`)과 Qwen-3.5 곡선 fixture를 먼저 작성했다. 다만 구현 파일을 만들기 전에 시험을 실행해 실패를 확인하는 절차를 생략했다. 구현 모듈이 없었으므로 불러오기 단계에서 실패하는 상태였다. 근거 시험 3개는 구현 전에 실행해 실패를 확인했다.
+- 2026-09-29 3-4 GREEN: `compareHardware`는 하드웨어별 곡선 지표(GPU당 처리량, 1M 토큰당 비용, $1당 토큰, 가동률 100% 기준), 측정 범위, 운영점 값(필요 GPU, 월 비용, 보간 여부), 구간별 최저 비용과 교차점을 반환한다. 구간별 최저 비용은 모든 측정점과 두 곡선의 교차점으로 구간을 나누고 구간 중간의 가격 대비 처리량으로 정한다. Qwen-3.5 자료에 참고 추정가를 적용하면 MI355X 15.5~22.7, B200 22.7~47.3, GB200 NVL72 47.3~136.4, B200 136.4~361.6, GB200 NVL72 361.6~401.4토큰/초이며, 검토 문서의 구간과 같다. InferenceX 계산기의 처리량 값은 소수 13자리였으므로 `Decimal`의 12자리 한도에 맞춰 12자리까지 잘라 사용했고, GPU 수와 월 비용은 달라지지 않았다.
+- 2026-09-29 3-4 계획과 다른 점: Task 3.14는 운영점 값에 `calculateSelfHostCost`를 재사용하도록 정했다. 그러나 이 함수는 품질 등급, 데이터 환경, 취득 조건을 가진 배포 대안 엔티티를 입력으로 받으므로, 하드웨어 후보마다 대안 엔티티를 만들어야 한다. 따라서 비교 서비스는 `sizeGpus`와 `monthlyThroughputOf`를 재사용하고 월 비용(GPU 수 × 시간당 단가 × 730시간 + 운영 고정비)을 직접 계산한다. 또한 같은 A100 조건에서 전환 지점 화면의 `selfHostMonthlyCostAt`(내부에서 `calculateSelfHostCost` 사용)과 비교 서비스가 모두 $102,858.4를 반환하는지 시험으로 확인한다. 하드웨어를 배포 대안으로 적용하는 6단계에서는 기존 계산 경로(`calculateSelfHostCost`)를 사용한다.
+- 2026-09-29 3-4 REFACTOR: 산식 ID `hardware.operating_point_throughput`(운영점 처리량)과 `hardware.curve_metrics`(곡선 지표), 가정 코드 `PRICE_SOURCE`, `INTERPOLATION`, `LENGTH_MATCH`를 추가했다. 운영점 값의 근거는 운영점 처리량(측정점 또는 운영점 양쪽의 측정점과 보간 값), GPU당 월 처리량, GPU 수, GPU 임대 비용(기존 `self_host.gpu_rent`, 가격 출처 포함) 순서로 기록한다. 곡선의 근거는 측정점 수, GPU 단가, 가격 출처, 근사 여부다. 근거 적용 범위 시험과 화면 문구 시험(모든 산식 ID와 가정 코드에 화면 이름)에 새 항목을 추가했다.
