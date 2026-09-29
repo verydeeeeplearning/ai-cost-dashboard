@@ -372,15 +372,15 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 
 **RED**
 
-- [ ] Test 3.8: `test/unit/domain/platform/benchmarks/length-match.test.ts`. 업무 800/1,200토큰은 1k/1k, 4,000/800은 8k/1k, 20,000/5,000은 8k/1k, 75,000/25,000은 8k/1k를 선택해야 한다. 정확히 같으면 근사값이 아니고, AgentX는 자동 선택 대상이 아니어야 한다.
+- [x] Test 3.8: `test/unit/domain/platform/benchmarks/length-match.test.ts`. 업무 800/1,200토큰은 1k/1k, 4,000/800은 8k/1k, 20,000/5,000은 8k/1k, 75,000/25,000은 8k/1k를 선택해야 한다. 정확히 같으면 근사값이 아니고, AgentX는 자동 선택 대상이 아니어야 한다.
 
 **GREEN**
 
-- [ ] Task 3.9: `matchScenarioLength`를 추가하고, 결과에 측정 길이, 업무 길이, 로그 거리, 근사 여부를 기록한다.
+- [x] Task 3.9: `matchScenarioLength`를 추가하고, 결과에 측정 길이, 업무 길이, 로그 거리, 근사 여부를 기록한다.
 
 **REFACTOR**
 
-- [ ] Task 3.10: 거리 계산을 소수 12자리 이내로 비교하고, 동률이면 활성 시나리오(8k/1k)를 우선하도록 규칙을 문서화한다.
+- [x] Task 3.10: 거리 계산을 소수 12자리 이내로 비교하고, 동률이면 활성 시나리오(8k/1k)를 우선하도록 규칙을 문서화한다.
 
 #### 3-4 하드웨어 비교 서비스
 
@@ -710,3 +710,4 @@ Overall: 0%
 - 2026-09-29 단계 2 품질 확인(f5388b3, 별도 작업 폴더): typecheck, lint, format:check, lint:arch, db:check, test:coverage, build, check:static, audit은 통과했고, 공개 E2E 6개가 실패했다. 실패 이유는 영역 이름 '결론'이 '결론이 달라지는 조건' 카드와 부분 일치해 선택자가 제목 2개를 찾은 것이다(Playwright의 이름 비교는 기본이 부분 일치). 선택자를 정확한 이름으로 바꾼 뒤 해당 5개 파일의 153개가 통과했다.
 - 2026-09-29 3-2 RED·GREEN: 벤치마크 시험 2개 파일은 모듈이 없어 불러오기 단계에서 실패했다. `groupBenchmarkRows`는 모델·하드웨어(기본 키)·프레임워크·정밀도·추측 디코딩·분리 구성·종류·길이·측정일로 묶고, 평균 응답 속도가 없는 행(`MISSING_MEAN_INTERACTIVITY`)과 0 이하 값(`NON_POSITIVE_VALUE`)을 제외한다. 처리량은 `tput_per_gpu`만 사용한다. `selectBenchmarkCurve`는 비지배점을 남기고 64점을 넘으면 첫 점과 마지막 점을 포함해 균등 간격으로 줄인다.
 - 2026-09-29 3-2 REFACTOR: 측정값 가져오기(`import-throughput-measurements.ts`)의 비지배점 선택을 도메인의 `paretoFrontier`로 옮겼다. 기존 가져오기 시험 12개가 그대로 통과했다.
+- 2026-09-29 3-3 RED·GREEN·REFACTOR: `length-match.test.ts`는 모듈이 없어 실패했다. 계획의 예시 거리 대신 실제 계산값을 사용했다. 예를 들어 800/1,200토큰과 1k/1k의 거리는 0.2934다. 거리는 부동소수로 계산하고 1e-12 안에서 같으면 활성 시나리오를 우선하며, 이 규칙을 함수 설명에 기록했다. 길이가 없는 AgentX만 있으면 결과가 없다.
