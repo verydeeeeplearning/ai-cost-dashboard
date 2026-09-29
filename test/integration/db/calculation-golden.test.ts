@@ -121,7 +121,10 @@ describe('서버 계산의 고정 결과와 브라우저 JSON 동일성', () => 
       )
       const legacyRunId = `run-${legacyInputHash.slice(0, 16)}`
       if (LEGACY_KEYS[name] !== undefined) expect(legacyRunId).toBe(LEGACY_KEYS[name])
-      const { decisions: _decisions, record, ...amounts } = currentDocument
+      const { record } = currentDocument
+      const amounts = Object.fromEntries(
+        Object.entries(currentDocument).filter(([key]) => key !== 'decisions'),
+      )
       expect(
         await resultHashOf(
           {

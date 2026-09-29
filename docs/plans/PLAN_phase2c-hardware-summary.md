@@ -218,7 +218,7 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 ### Phase 1: 요약 화면의 신뢰 표시와 비교 기준
 
 **Goal**: 가격 검증 상태와 비교 기준을 결론과 지표에 표시한다(UX1, UX3).
-**Status**: In Progress
+**Status**: In Progress(로컬 구현 완료, Quality Gate 확인 중)
 
 #### 1-1 가격 검증 사유와 결론 상태
 
@@ -277,22 +277,22 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 ### Phase 2: 추천 조합과 한 화면 요약
 
 **Goal**: 탭을 제거하고, 추천 조합과 절감 기회를 결론과 함께 한 화면에 표시한다(UX2, UX4).
-**Status**: Pending
+**Status**: In Progress
 
 #### 2-1 추천 조합 탐색
 
 **RED**
 
-- [ ] Test 2.1: `test/unit/application/scenario/recommended-mix.test.ts`. 워크북 기본 시나리오에서 추천 조합은 리서치·의사결정 업무에 Open API · Balanced를 선택하고, 나머지 업무의 선택은 유지해야 한다. 선택 조합 대비 3년 누적 감소액은 조합 화면의 '선택 시 -$217K'와 같은 계산 값이어야 한다.
-- [ ] Test 2.2: 같은 파일. 공유 GPU 대안을 2개 업무가 함께 사용할 때 업무별 최저값의 합과 다른 결과가 나오는 고정값, 확인 필요 조건이 있는 대안의 제외, 금액 미산정 대안의 제외, 합계가 같을 때 선택 조합 유지, 조합 수 1,000개 초과 시 좌표 탐색을 검증한다.
+- [x] Test 2.1: `test/unit/application/scenario/recommended-mix.test.ts`. 워크북 기본 시나리오에서 추천 조합은 리서치·의사결정 업무에 Open API · Balanced를 선택하고, 나머지 업무의 선택은 유지해야 한다. 선택 조합 대비 3년 누적 감소액은 조합 화면의 '선택 시 -$217K'와 같은 계산 값이어야 한다.
+- [x] Test 2.2: 같은 파일. 공유 GPU 대안을 2개 업무가 함께 사용할 때 업무별 최저값의 합과 다른 결과가 나오는 고정값, 확인 필요 조건이 있는 대안의 제외, 금액 미산정 대안의 제외, 합계가 같을 때 선택 조합 유지, 조합 수 1,000개 초과 시 좌표 탐색을 검증한다.
 
 **GREEN**
 
-- [ ] Task 2.3: `src/application/scenario/recommended-mix.ts`에 탐색 함수를 추가하고, `evaluateMix`와 `evaluateEligibility`를 재사용한다.
+- [x] Task 2.3: `src/application/scenario/recommended-mix.ts`에 탐색 함수를 추가하고, `evaluateMix`와 `evaluateEligibility`를 재사용한다.
 
 **REFACTOR**
 
-- [ ] Task 2.4: `build-deployment-mix.ts`의 칸별 선택 시 합계 계산과 공통 부분을 추출한다.
+- [x] Task 2.4: `build-deployment-mix.ts`의 칸별 선택 시 합계 계산과 공통 부분을 추출한다.
 
 #### 2-2 절감 기회 목록과 요약 DTO
 
@@ -695,3 +695,6 @@ Overall: 0%
 - 2026-09-29 1-3 REFACTOR: 기준안 식별을 `application/scenario/baseline-identity.ts`로 추출해 요약과 조합이 함께 사용하고, 조합 화면(`MixViewDto.baselineIdentity`)과 보고서의 핵심 지표 이름에 같은 규칙을 적용했다. `BaselineDto`를 `decision-summary.ts`에 두면 `mix-view.ts`와 순환 의존이 생기므로 `dtos/common.ts`로 옮겼다. 저장 결과 문서에는 기준안 종류가 없으므로 저장 보고서는 '기준안'으로 표시한다(7단계 내보내기에서 기준안 종류 추가를 검토한다).
 - 2026-09-29 단계 1 품질 확인: `pnpm test:coverage`에서 `calculation-golden.test.ts`의 4개가 실패했다. 실패 이유는 결과 문서의 결론(`decisions`)에 `PRICE_UNVERIFIED`가 추가되어 결과 해시가 바뀐 것이다. 또한 계산 키가 같으면 저장된 실행 결과를 재사용하므로(`findCompletedByKey`), 엔진 버전을 유지하면 저장된 실행이 이전 결론을 표시할 수 있다. 따라서 2C 계획의 규칙('계산 의미가 바뀌면 엔진 버전을 올린다')에 따라 `ENGINE_VERSION`을 1.3.0으로 올렸다.
 - 2026-09-29 엔진 1.3.0 검증: 변경 전 코드(ccc5900)와 변경 후 코드에서 기본 시나리오 7개의 결과 문서를 결론과 계산 기록 식별값(엔진 버전, 입력 해시, 실행 ID)을 제외하고 해시로 비교했고, 7개 모두 같았다. 따라서 금액과 근거는 바뀌지 않았다. 골든 시험의 1.1.0 전체 문서 해시 비교는 1.2.0 결론 제외 해시 비교로 바꾸고, 1.3.0의 계산 키와 결과 해시를 새로 고정했다.
+- 2026-09-29 2-1 RED: `recommended-mix.test.ts`는 `@/application/scenario/recommended-mix` 모듈이 없어 불러오기 단계에서 실패했다(시험 5개).
+- 2026-09-29 2-1 GREEN: 워크북 기본 시나리오의 후보 조합은 882개이므로 전수 탐색한다(Node 기준 약 0.6초). 추천 조합은 리서치·의사결정 업무만 Open API · Balanced로 바꾸며, 3년 누적 감소액은 $216,954.24로 조합 화면의 '선택 시' 차이와 같다. 합성 시나리오의 공유 GPU 사례(API 단가 1.5배)에서는 한 업무만 GPU로 바꾸면 비용이 늘지만, 두 업무를 함께 바꾸면 $26,640에서 $24,720으로 감소하며, 전수 탐색이 이 조합을 찾는다. 좌표 탐색은 선택 조합에서 시작해 $24,720에서 멈추므로, 전수 탐색($13,680)과 결과가 다를 수 있다는 점을 시험으로 고정했다.
+- 2026-09-29 2-1 REFACTOR: 한 업무의 대안만 바꾼 조합 평가를 `evaluateSingleChange`로 추출해 조합 화면과 요약의 절감 기회가 함께 사용한다. 골든 시험의 사용하지 않는 변수 경고도 정리했다.

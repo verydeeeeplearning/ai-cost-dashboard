@@ -1,0 +1,178 @@
+import { evaluateEligibility } from '@/domain/policies/eligibility'
+import type { Money } from '@/domain/value-objects/money'
+import { evaluateMix, type MixEvaluation, type Selection } from './mix-evaluation'
+import type { ScenarioModel } from './scenario-model'
+
+/** 추천 조합 탐색의 기본 전수 탐색 한도다. 후보 조합 수가 한도 이하이면 모든 조합을 평가한다. */
+export const EXHAUSTIVE_SEARCH_LIMIT = 1_000
+
+/** 후보에서 제외한 사유다. 조건 미충족 대안은 조합 화면에서 이미 차단하므로 기록하지 않는다. */
+export type ExclusionReason = 'UNCONFIRMED_CONDITION'
+
+export interface ExcludedCandidate {
+  readonly workloadId: string
+  readonly optionId: string
+  readonly reason: ExclusionReason
+}
+
+export interface MixRecommendation {
+  readonly selection: Selection
+  readonly evaluation: MixEvaluation
+  /** 추천 조합의 누적 금액이다. 산정한 조합만 추천하므로 항상 금액이 있다. */
+  readonly total: Money
+  readonly method: 'exhaustive' | 'coordinate'
+  readonly excluded: readonly ExcludedCandidate[]
+}
+
+export interface RecommendedMixOptions {
+  readonly exhaustiveLimit?: number
+}
+
+interface Scored {
+  readonly selection: Selection
+  readonly evaluation: MixEvaluation
+  readonly total: Money
+  readonly changes: number
+}
+
+/**
+ * 조건을 충족하는 최저 비용 조합을 찾는다. 후보는 업무 조건을 충족하고 확인 필요 조건이 없는 대안이며, 조합 평가
+ * (evaluateMix)로 공유 GPU 비용을 포함한 누적 금액을 계산한다. 금액을 산정하지 못한 조합은 추천하지 않는다.
+ * 후보 조합 수가 한도 이하이면 전수 탐색하고, 넘으면 선택 조합에서 시작해 업무 순서의 좌표 탐색을 개선이 없을 때까지
+ * 반복한다. 합계가 같으면 선택 조합과 다른 업무가 적은 조합을, 그다음 기준정보의 대안 순서가 앞선 조합을 선택한다.
+ * 후보가 없는 업무는 현재 선택을 유지한다.
+ */
+export function searchRecommendedMix(
+  model: ScenarioModel,
+  options: RecommendedMixOptions = {},
+): MixRecommendation | undefined {
+  const excluded: ExcludedCandidate[] = []
+  const candidates = model.workloads.map((workload) => {
+    const eligible = model.options.filter((option) => {
+      const eligibility = evaluateEligibility(workload, option)
+      if (!eligibility.eligible) {
+        return false
+      }
+      if ((eligibility.unconfirmed ?? []).length > 0) {
+        excluded.push({
+          workloadId: workload.id,
+          optionId: option.id,
+          reason: 'UNCONFIRMED_CONDITION',
+        })
+        return false
+      }
+      return true
+    })
+    const current = model.input.selection[workload.id]
+    return {
+      workloadId: workload.id,
+      optionIds:
+        eligible.length === 0 && current !== undefined ? [current] : eligible.map(({ id }) => id),
+    }
+  })
+  const combinations = candidates.reduce((count, { optionIds }) => count * optionIds.length, 1)
+  const limit = options.exhaustiveLimit ?? EXHAUSTIVE_SEARCH_LIMIT
+  const best =
+    combinations <= limit
+      ? exhaustiveSearch(model, candidates)
+      : coordinateSearch(model, candidates)
+  if (best === undefined) {
+    return undefined
+  }
+  const recommendation: MixRecommendation = {
+    selection: best.selection,
+    evaluation: best.evaluation,
+    total: best.total,
+    method: combinations <= limit ? 'exhaustive' : 'coordinate',
+    excluded: Object.freeze(excluded),
+  }
+  return Object.freeze(recommendation)
+}
+
+interface Candidates {
+  readonly workloadId: string
+  readonly optionIds: readonly string[]
+}
+
+function exhaustiveSearch(
+  model: ScenarioModel,
+  candidates: readonly Candidates[],
+): Scored | undefined {
+  let best: Scored | undefined
+  const visit = (index: number, partial: Record<string, string>) => {
+    const next = candidates[index]
+    if (next === undefined) {
+      best = better(best, score(model, { ...partial }))
+      return
+    }
+    for (const optionId of next.optionIds) {
+      visit(index + 1, { ...partial, [next.workloadId]: optionId })
+    }
+  }
+  visit(0, {})
+  return best
+}
+
+function coordinateSearch(
+  model: ScenarioModel,
+  candidates: readonly Candidates[],
+): Scored | undefined {
+  let current = score(model, startingSelection(model, candidates))
+  for (;;) {
+    let improved = false
+    for (const { workloadId, optionIds } of candidates) {
+      for (const optionId of optionIds) {
+        const base = current?.selection ?? startingSelection(model, candidates)
+        if (base[workloadId] === optionId) {
+          continue
+        }
+        const next = better(current, score(model, { ...base, [workloadId]: optionId }))
+        if (next !== current) {
+          current = next
+          improved = true
+        }
+      }
+    }
+    if (!improved) {
+      return current
+    }
+  }
+}
+
+/** 좌표 탐색의 시작 조합이다. 현재 선택이 후보가 아니면 그 업무의 첫 후보로 바꾼다. */
+function startingSelection(model: ScenarioModel, candidates: readonly Candidates[]): Selection {
+  return Object.fromEntries(
+    candidates.map(({ workloadId, optionIds }) => {
+      const current = model.input.selection[workloadId]
+      const start =
+        current !== undefined && optionIds.includes(current) ? current : (optionIds[0] ?? current)
+      return [workloadId, start ?? '']
+    }),
+  )
+}
+
+function score(model: ScenarioModel, selection: Selection): Scored | undefined {
+  const evaluation = evaluateMix(model, selection)
+  if (evaluation.cumulative.status !== 'calculated') {
+    return undefined
+  }
+  const changes = model.workloads.filter(
+    ({ id }) => selection[id] !== model.input.selection[id],
+  ).length
+  return { selection, evaluation, total: evaluation.cumulative.value, changes }
+}
+
+/** 합계가 낮은 조합, 합계가 같으면 선택 조합과 다른 업무가 적은 조합이다. 모두 같으면 먼저 찾은 조합을 유지한다. */
+function better(current: Scored | undefined, next: Scored | undefined): Scored | undefined {
+  if (next === undefined) {
+    return current
+  }
+  if (current === undefined) {
+    return next
+  }
+  const order = next.total.compare(current.total)
+  if (order !== 0) {
+    return order < 0 ? next : current
+  }
+  return next.changes < current.changes ? next : current
+}

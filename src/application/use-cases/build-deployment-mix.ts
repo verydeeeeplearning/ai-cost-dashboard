@@ -17,6 +17,7 @@ import type { MoneyDisplay } from '@/application/mappers/money-display'
 import {
   comparabilityOf,
   evaluateMix,
+  evaluateSingleChange,
   workloadCumulative,
   type MixEvaluation,
 } from '@/application/scenario/mix-evaluation'
@@ -145,9 +146,7 @@ function mixCell(
   if (!eligibility.eligible) {
     return { cell, option }
   }
-  const candidate = isSelected
-    ? selected
-    : evaluateMix(model, { ...model.input.selection, [workload.id]: option.id })
+  const candidate = evaluateSingleChange(model, selected, workload.id, option.id)
   return {
     cell: {
       ...cell,
