@@ -19,6 +19,7 @@ import type { SourcedValue } from '@/application/reference-data/reference-releas
 import { runUseCase } from '@/application/scenario/prepare-scenario'
 import { required } from '@/application/scenario/required'
 import { decimalIssues, MIN_THROUGHPUT } from '@/application/scenario/scenario-validation'
+import { paretoFrontier } from '@/domain/platform/benchmarks/throughput-selection'
 import { monthlyThroughputOf } from '@/domain/services/throughput'
 import { Decimal } from '@/domain/value-objects/decimal'
 
@@ -160,28 +161,14 @@ type CurveResult =
  */
 function curveOf(rows: readonly ThroughputMeasurementDto[]): CurveResult {
   const first = required(rows[0], 'curve.rows')
-  const points = rows
-    .map((row) => ({
+  const { kept: frontier, excluded: dominated } = paretoFrontier(
+    rows.map((row) => ({
       row,
       interactivity: Decimal.parse(row.interactivity),
       throughput: Decimal.parse(row.tokensPerGpuPerMonth),
-    }))
-    .toSorted(
-      (left, right) =>
-        right.interactivity.compare(left.interactivity) ||
-        right.throughput.compare(left.throughput),
-    )
-  const kept: typeof points = []
-  const excluded: number[] = []
-  for (const point of points) {
-    const fastest = kept.at(-1)
-    if (fastest !== undefined && point.throughput.compare(fastest.throughput) <= 0) {
-      excluded.push(point.row.rowNumber)
-    } else {
-      kept.push(point)
-    }
-  }
-  const frontier = kept.toReversed()
+    })),
+  )
+  const excluded = dominated.map(({ row }) => row.rowNumber)
   if (frontier.length > MAX_THROUGHPUT_CURVE_POINTS) {
     return {
       ok: false,

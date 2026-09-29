@@ -357,16 +357,16 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 
 **RED**
 
-- [ ] Test 3.4: `test/unit/domain/platform/benchmarks/benchmark-group.test.ts`. 모델·길이·정밀도·프레임워크·분리 구성·측정일이 다른 행을 서로 다른 그룹으로 분리하고, 평균 응답 속도가 없는 행을 제외 사유와 함께 제외하며, 분리 구성의 입력·출력 처리량을 합산하지 않는지 검증한다.
-- [ ] Test 3.5: `test/unit/domain/platform/benchmarks/throughput-selection.test.ts`. 같은 응답 속도의 측정점 중 높은 처리량 선택, 지배점 제거, 64점 초과 시 균등 축소, 기존 `createThroughputCurve` 검증 통과를 확인한다.
+- [x] Test 3.4: `test/unit/domain/platform/benchmarks/benchmark-group.test.ts`. 모델·길이·정밀도·프레임워크·분리 구성·측정일이 다른 행을 서로 다른 그룹으로 분리하고, 평균 응답 속도가 없는 행을 제외 사유와 함께 제외하며, 분리 구성의 입력·출력 처리량을 합산하지 않는지 검증한다.
+- [x] Test 3.5: `test/unit/domain/platform/benchmarks/throughput-selection.test.ts`. 같은 응답 속도의 측정점 중 높은 처리량 선택, 지배점 제거, 64점 초과 시 균등 축소, 기존 `createThroughputCurve` 검증 통과를 확인한다.
 
 **GREEN**
 
-- [ ] Task 3.6: `src/domain/platform/benchmarks/`에 그룹 키, 측정점, 곡선 선택 함수를 추가한다. 곡선은 기존 `ThroughputCurve` 형식을 반환한다.
+- [x] Task 3.6: `src/domain/platform/benchmarks/`에 그룹 키, 측정점, 곡선 선택 함수를 추가한다. 곡선은 기존 `ThroughputCurve` 형식을 반환한다.
 
 **REFACTOR**
 
-- [ ] Task 3.7: `import-throughput-measurements.ts`의 비지배점 선택과 중복되는 부분을 공통 함수로 이동한다.
+- [x] Task 3.7: `import-throughput-measurements.ts`의 비지배점 선택과 중복되는 부분을 공통 함수로 이동한다.
 
 #### 3-3 길이 근사
 
@@ -707,3 +707,6 @@ Overall: 0%
 - 2026-09-29 2-3 GREEN: 요약 화면에서 질문 탭을 제거하고, 배포 방식 선택의 결론 1개, 추천 조합 패널, 절감 기회 목록(첫 행은 추천 조합 전체)을 한 화면에 표시한다. 추천 조합 적용과 절감 기회의 행별 적용은 시나리오의 선택만 바꾼다. 공유 코덱은 기존 주소의 `questionType`을 오류 없이 읽고 결과에서 제외하며, 화면 상태와 저장 주소도 질문 값을 기록하지 않는다. 1920×1080 첫 화면에 결론과 추천 조합이 함께 보인다.
 - 2026-09-29 2-3 REFACTOR: `QuestionTabs` 컴포넌트, 스타일, 시험과 '결정 질문' 문구를 제거했다. 보고서와 저장 보고서는 질문 3개의 결론을 계속 표시하므로 `statements`와 질문 이름 문구는 유지했다. 공개 E2E 6개 파일의 탭 선택자를 결론 영역과 추천 조합 영역으로 바꿨다.
 - 2026-09-29 3-1 RED·GREEN: `gpu-hardware.test.ts`는 모듈이 없어 불러오기 단계에서 실패했다. `normalizeHardwareKey`는 소문자로 바꾸고 첫 밑줄 뒤를 제거한다(예를 들어 `mi355x_atom_mtp` → `mi355x`). 하드웨어 목록은 인프라 계층이 주입하고, 같은 기본 키, 목록 밖 공급사, 정수가 아닌 임대 단위를 거부한다. REFACTOR에서 GPU 대안에 선택 필드 `hardwareId`를 추가했고, 기준정보의 기존 대안은 값 없이 같은 방식으로 계산한다(도메인 시험 1,009개 통과).
+- 2026-09-29 단계 2 품질 확인(f5388b3, 별도 작업 폴더): typecheck, lint, format:check, lint:arch, db:check, test:coverage, build, check:static, audit은 통과했고, 공개 E2E 6개가 실패했다. 실패 이유는 영역 이름 '결론'이 '결론이 달라지는 조건' 카드와 부분 일치해 선택자가 제목 2개를 찾은 것이다(Playwright의 이름 비교는 기본이 부분 일치). 선택자를 정확한 이름으로 바꾼 뒤 해당 5개 파일의 153개가 통과했다.
+- 2026-09-29 3-2 RED·GREEN: 벤치마크 시험 2개 파일은 모듈이 없어 불러오기 단계에서 실패했다. `groupBenchmarkRows`는 모델·하드웨어(기본 키)·프레임워크·정밀도·추측 디코딩·분리 구성·종류·길이·측정일로 묶고, 평균 응답 속도가 없는 행(`MISSING_MEAN_INTERACTIVITY`)과 0 이하 값(`NON_POSITIVE_VALUE`)을 제외한다. 처리량은 `tput_per_gpu`만 사용한다. `selectBenchmarkCurve`는 비지배점을 남기고 64점을 넘으면 첫 점과 마지막 점을 포함해 균등 간격으로 줄인다.
+- 2026-09-29 3-2 REFACTOR: 측정값 가져오기(`import-throughput-measurements.ts`)의 비지배점 선택을 도메인의 `paretoFrontier`로 옮겼다. 기존 가져오기 시험 12개가 그대로 통과했다.
