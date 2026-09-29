@@ -1,8 +1,10 @@
 # AI Cost Dashboard 에이전트 작업 규칙
 
-AI Cost Dashboard는 AI 도입 비용을 계산하고, 비교하는 Next.js 16 웹 서비스다. 현재 작업은 2차 개발 2C(가격·성능·환율·실적 데이터 연동)다. 2026-09-29 사용자 승인으로 2B 단계 2~7과 2C 단계 1의 코드를 main에 반영하고, 운영 DB에 0001~0007을 적용했다. Production 로그인 설정과 운영 Quality Gate·사용자 확인은 계획에서 별도로 추적한다. 또한 2026-09-29 사용자 승인으로 2C 단계 2 이전에 [2C-H 계획](docs/plans/PLAN_phase2c-hardware-summary.md)(요약 화면 정리와 GPU 하드웨어 비교)을 삽입했고, 현재 작업은 2C-H다. 따라서 작업을 시작하기 전에 [인수인계 문서](docs/HANDOVER.md), [2B 계획](docs/plans/PLAN_phase2b-platform.md), [2C 계획](docs/plans/PLAN_phase2c-data-integration.md), 2C-H 계획을 읽어야 한다.
+AI Cost Dashboard는 AI 도입 비용을 계산하고, 비교하는 Next.js 16 웹 서비스다. 현재 작업은 2차 개발 2C(가격·성능·환율·실적 데이터 연동)다. 2026-09-29 사용자 승인으로 2B 단계 2~7과 2C 단계 1의 코드를 main에 반영하고, 운영 DB에 0001~0007을 적용했다.
 
-2C-H는 단계 7-2까지 로컬 구현을 마쳤고, 원격 main과 운영 배포는 단계 5-3의 커밋 8bfd2dc다. 남은 작업은 단계 7-3의 전체 재검토, 운영 반영 검토 문서 작성, 사용자 승인 뒤 main 반영과 `phase2c-h1`~`phase2c-h7` 태그다. 또한 InferenceX 벤치마크 스냅숏은 [벤치마크 스냅숏 갱신 절차](docs/operations/benchmark-snapshot.md)에 따라 갱신하고, 배포한 스냅숏 파일은 수정하거나 삭제하지 않는다.
+Production 로그인 설정과 운영 Quality Gate·사용자 확인은 계획에서 별도로 추적한다. 또한 2026-09-29 사용자 승인으로 2C 단계 2 이전에 [2C-H 계획](docs/plans/PLAN_phase2c-hardware-summary.md)(요약 화면 정리와 GPU 하드웨어 비교)을 삽입했고, 현재 작업은 2C-H다. 따라서 작업을 시작하기 전에 [인수인계 문서](docs/HANDOVER.md), [2B 계획](docs/plans/PLAN_phase2b-platform.md), [2C 계획](docs/plans/PLAN_phase2c-data-integration.md), 2C-H 계획을 읽어야 한다.
+
+2C-H는 단계 7-3(전체 재검토, 결함 수정, 플랫폼 E2E를 제외한 Quality Gate, 운영 반영 검토 문서)까지 로컬에서 마쳤고, 원격 main과 운영 배포는 단계 5-3의 커밋 8bfd2dc다. 남은 작업은 [2C-H 운영 반영 검토](docs/operations/phase2c-h-release-review.md)의 사용자 확인 4건(8bfd2dc의 반영 경위, 4-0의 확정 표와 가격 조사 대상, SC6의 병렬 구성 처리, 하드웨어 비교의 기본 가격 규칙), 플랫폼 E2E(사용자가 `.env.platform.local`을 준비한 뒤 실행), 사용자 승인 뒤 main 반영과 운영 화면 확인, `phase2c-h1`~`phase2c-h7` 태그다. 또한 InferenceX 벤치마크 스냅숏은 [벤치마크 스냅숏 갱신 절차](docs/operations/benchmark-snapshot.md)에 따라 갱신하고, 배포한 스냅숏 파일은 수정하거나 삭제하지 않는다.
 
 ## 작업 방식
 
@@ -27,7 +29,7 @@ pnpm build
 pnpm audit --prod
 ```
 
-2C의 각 단계는 모든 명령이 통과해야 로컬 품질 기준을 충족한다. 운영 적용과 사용자 확인이 남으면 단계 완료로 표시하지 않는다.
+2C의 각 단계는 모든 명령이 통과해야 로컬 품질 기준을 충족한다. 운영 적용과 사용자 확인이 남으면, 단계 완료로 표시하지 않는다.
 
 ## 설계 규칙
 
@@ -44,4 +46,4 @@ pnpm audit --prod
 
 ## 한국어 문체
 
-문서, 주석, 커밋 메시지, 테스트 이름은 사용자의 한국어 문체 규칙(`C:\Users\aquap\.claude\CLAUDE.md`)을 따른다. 인수인계 문서의 4.5절이 핵심 규칙 8가지를 요약하며, 규칙 파일이 없는 macOS 환경에서는 4.5절의 요약을 따른다.
+문서, 주석, 커밋 메시지, 테스트 이름은 사용자의 한국어 문체 규칙(`C:\Users\aquap\.claude\CLAUDE.md`)을 따른다. 인수인계 문서의 4.5절은 핵심 규칙 8가지를 요약한다. 규칙 파일이 없는 macOS 환경에서는 4.5절의 요약을 따른다.
