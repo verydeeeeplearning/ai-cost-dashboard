@@ -1,0 +1,144 @@
+import { describe, expect, it } from 'vitest'
+import { InvalidInputError } from '@/domain/errors/domain-error'
+import { selectHardwarePrice, type GpuPriceEntry } from '@/domain/services/gpu-price-selection'
+import { captureError } from '../../../support/capture-error'
+import { d } from '../../../support/values'
+
+const entry = (overrides: Partial<GpuPriceEntry> & Pick<GpuPriceEntry, 'id'>): GpuPriceEntry => ({
+  hardwareId: 'b200',
+  provider: 'Provider',
+  product: 'B200 instance',
+  pricingCondition: 'on_demand',
+  hourlyPerGpu: d('7'),
+  gpusPerUnit: d('8'),
+  source: 'public_list',
+  sourceRef: 'https://example.com/pricing',
+  asOf: '2026-09-29',
+  ...overrides,
+})
+
+const ENTRIES: readonly GpuPriceEntry[] = [
+  entry({ id: 'a', hourlyPerGpu: d('6.69') }),
+  entry({ id: 'b', hourlyPerGpu: d('8.60') }),
+  entry({ id: 'c', hourlyPerGpu: d('7.15') }),
+  entry({ id: 'd', hourlyPerGpu: d('14') }),
+  entry({ id: 'reserved', pricingCondition: 'reserved_1_year', hourlyPerGpu: d('5') }),
+  entry({ id: 'h100', hardwareId: 'h100', hourlyPerGpu: d('3.99') }),
+  entry({
+    id: 'reference-b200',
+    source: 'reference_estimate',
+    provider: 'SemiAnalysis',
+    hourlyPerGpu: d('3.7'),
+    gpusPerUnit: d('1'),
+    sourceRef: 'inferencex-2026-09-29',
+  }),
+  entry({
+    id: 'reference-mi355x',
+    hardwareId: 'mi355x',
+    source: 'reference_estimate',
+    hourlyPerGpu: d('2.9'),
+    sourceRef: 'inferencex-2026-09-29',
+  }),
+]
+
+describe('selectHardwarePrice', () => {
+  it('조직 견적이 있으면 공개 가격보다 먼저 사용한다', () => {
+    // Act
+    const selection = selectHardwarePrice(ENTRIES, {
+      hardwareId: 'b200',
+      orgQuote: { hourlyPerGpu: d('5.5') },
+      allowReference: true,
+    })
+
+    // Assert
+    expect(selection).toEqual({
+      rule: 'org_quote',
+      price: { hourlyPerGpu: d('5.5'), source: 'org_quote' },
+    })
+  })
+
+  it('조직 견적이 없으면 공개 온디맨드 가격의 중앙값 항목을 사용하고, 항목 수가 짝수이면 낮은 쪽 항목을 사용한다', () => {
+    // Arrange: 온디맨드 가격은 6.69, 7.15, 8.60, 14이므로 중앙의 두 항목 중 낮은 7.15를 사용한다.
+
+    // Act
+    const selection = selectHardwarePrice(ENTRIES, { hardwareId: 'b200', allowReference: true })
+
+    // Assert
+    expect(selection).toEqual({
+      rule: 'public_median',
+      entryId: 'c',
+      price: {
+        hourlyPerGpu: d('7.15'),
+        source: 'public_list',
+        sourceRef: 'https://example.com/pricing',
+      },
+    })
+  })
+
+  it('사용자가 고른 공개 가격 항목이 있으면 그 항목을 사용한다', () => {
+    // Act
+    const selection = selectHardwarePrice(ENTRIES, {
+      hardwareId: 'b200',
+      entryId: 'reserved',
+      allowReference: false,
+    })
+
+    // Assert
+    expect(selection).toMatchObject({ rule: 'chosen_entry', entryId: 'reserved' })
+    expect(selection?.price.hourlyPerGpu.toString()).toBe('5')
+  })
+
+  it('공개 가격이 없으면 참고 추정가 선택을 허용한 경우에만 참고 추정가를 사용한다', () => {
+    // Act
+    const allowed = selectHardwarePrice(ENTRIES, { hardwareId: 'mi355x', allowReference: true })
+    const denied = selectHardwarePrice(ENTRIES, { hardwareId: 'mi355x', allowReference: false })
+
+    // Assert
+    expect(allowed).toEqual({
+      rule: 'reference_estimate',
+      entryId: 'reference-mi355x',
+      price: {
+        hourlyPerGpu: d('2.9'),
+        source: 'reference_estimate',
+        sourceRef: 'inferencex-2026-09-29',
+      },
+    })
+    expect(denied).toBeUndefined()
+  })
+
+  it('참고 추정가를 허용해도 공개 가격이 있으면 공개 가격을 사용한다', () => {
+    // Act
+    const selection = selectHardwarePrice(ENTRIES, { hardwareId: 'h100', allowReference: true })
+
+    // Assert
+    expect(selection?.rule).toBe('public_median')
+    expect(selection?.price.hourlyPerGpu.toString()).toBe('3.99')
+  })
+
+  it.each([
+    ['다른 하드웨어의 항목', 'h100'],
+    ['없는 항목', 'missing'],
+  ])('%s을 고르면 입력 오류로 거부한다', (_, entryId) => {
+    // Act
+    const error = captureError(() =>
+      selectHardwarePrice(ENTRIES, { hardwareId: 'b200', entryId, allowReference: false }),
+    )
+
+    // Assert
+    expect(error).toBeInstanceOf(InvalidInputError)
+  })
+
+  it('조직 견적은 0보다 커야 한다', () => {
+    // Act
+    const error = captureError(() =>
+      selectHardwarePrice(ENTRIES, {
+        hardwareId: 'b200',
+        orgQuote: { hourlyPerGpu: d('0') },
+        allowReference: false,
+      }),
+    )
+
+    // Assert
+    expect(error).toBeInstanceOf(InvalidInputError)
+  })
+})

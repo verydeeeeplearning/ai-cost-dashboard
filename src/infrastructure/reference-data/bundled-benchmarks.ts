@@ -1,5 +1,6 @@
 import { JsonBenchmarkRepository } from './json-benchmark-repository'
 import { JsonCandidateModelRepository } from './json-candidate-model-repository'
+import { JsonGpuPriceCatalogRepository } from './json-gpu-price-catalog-repository'
 
 /** 번들에 포함한 최신 벤치마크 스냅숏 ID다. 새 스냅숏을 커밋하면 이 값과 불러오기 목록을 갱신한다. */
 export const LATEST_BENCHMARK_SNAPSHOT_ID = 'inferencex-2026-09-29'
@@ -22,5 +23,12 @@ export function createBundledBenchmarkRepository(): JsonBenchmarkRepository {
 export function createBundledCandidateRepository(): JsonCandidateModelRepository {
   return new JsonCandidateModelRepository(() =>
     import('./benchmarks/candidate-models.json').then((module) => module.default),
+  )
+}
+
+/** 번들 GPU 가격 목록 저장소를 만든다. 가격 목록도 처음 조회할 때 동적으로 불러온다. */
+export function createBundledGpuPriceRepository(): JsonGpuPriceCatalogRepository {
+  return new JsonGpuPriceCatalogRepository(() =>
+    import('./gpu-prices/2026-09.json').then((module) => module.default),
   )
 }

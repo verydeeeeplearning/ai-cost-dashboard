@@ -417,7 +417,7 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 #### 4-0 자체 운영 후보 모델과 가격 출처 확인(사용자 확인)
 
 - [x] Task 4.1: InferenceX 측정 모델과 모델·가격 목록을 대조해, 품질 등급별 자체 운영 후보 표(모델, InferenceX 키, 품질 등급 근거, 측정 하드웨어 수, 측정 시나리오)를 작성하고 사용자 확인을 받는다. 초안 후보는 Balanced의 Qwen-3.5-397B-A17B·DeepSeek-V4.1-Flash, Flagship의 DeepSeek-V4-Pro·MiniMax-M3·GLM-5.2다.
-- [ ] Task 4.2: 공개 임대가 조사 대상(공급업체, 하드웨어, 요금 조건, 페이지 주소)을 사용자와 확인한다.
+- [x] Task 4.2: 공개 임대가 조사 대상(공급업체, 하드웨어, 요금 조건, 페이지 주소)을 사용자와 확인한다.
 
 4-0 확정 결과(2026-09-29, InferenceX 조회 자료 기준)는 다음과 같다. 초안 후보 중 DeepSeek-V4.1-Flash와 GLM-5.2는 AgentX 시나리오만 측정되어 고정 길이 곡선이 없으므로, 워크북 모델 목록에 있고 고정 길이 측정이 있는 Kimi-K2.5로 Balanced 후보를 대체했다. 제외한 2개 모델은 고정 길이 측정이 추가되면 다시 검토한다.
 
@@ -465,15 +465,15 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 
 **RED**
 
-- [ ] Test 4.12: `test/integration/infrastructure/gpu-price-catalog.test.ts`. 가격 항목(하드웨어, 공급업체, 요금 조건, 시간당 가격, 임대 단위, 출처 주소, 조회일, 출처 종류 `public_list`·`reference_estimate`)의 검증과 선택 순서를 검증한다.
+- [x] Test 4.12: `test/integration/infrastructure/gpu-price-catalog.test.ts`. 가격 항목(하드웨어, 공급업체, 요금 조건, 시간당 가격, 임대 단위, 출처 주소, 조회일, 출처 종류 `public_list`·`reference_estimate`)의 검증과 선택 순서를 검증한다.
 
 **GREEN**
 
-- [ ] Task 4.13: `src/infrastructure/reference-data/gpu-prices/2026-09.json`을 추가한다. 워크북의 H100 행(Infra TCO!U35, U50, U52)과 A100 행, 4-0에서 확인한 공개 임대가, 스냅숏의 SemiAnalysis 추정가(`reference_estimate`)를 포함한다.
+- [x] Task 4.13: `src/infrastructure/reference-data/gpu-prices/2026-09.json`을 추가한다. 워크북의 H100 행(Infra TCO!U35, U50, U52)과 A100 행, 4-0에서 확인한 공개 임대가, 스냅숏의 SemiAnalysis 추정가(`reference_estimate`)를 포함한다.
 
 **REFACTOR**
 
-- [ ] Task 4.14: 가격 항목의 표시 문구(출처 종류, 조회일)를 목록 화면과 공통으로 사용하도록 정리한다.
+- [x] Task 4.14: 가격 항목의 표시 문구(출처 종류, 조회일)를 목록 화면과 공통으로 사용하도록 정리한다.
 
 #### 4-4 후보 모델의 목록 연결
 
@@ -737,3 +737,7 @@ Overall: 약 37%(예상 시간 기준, 단계 1~3의 26~37시간 / 전체 70~98�
 - 2026-09-29 4-4 RED: 모델 목록 유스케이스 시험 3개(후보 목록, 목록 ID 연결, 이름이 비슷한 모델)와 구성 루트 시험 1개가 필드가 없어 실패했고, 후보 저장소 시험은 모듈이 없어 실패했다.
 - 2026-09-29 4-4 GREEN: 계획의 Task 4.16과 달리 후보 모델은 워크북 모델 목록 JSON이 아니라 `reference-data/benchmarks/candidate-models.json`에 둔다. 워크북 모델 목록은 내용 해시가 고정되어 있고, 배포 절차가 DB에 적재하는 발행 자료이기 때문이다. `ListModelCatalog`는 벤치마크 저장소와 후보 저장소를 선택 의존성으로 받아, 후보별 InferenceX 키, 측정 하드웨어, 측정 시나리오, 정밀도, 최신 측정일(`selfHostCandidates`)과 스냅숏 출처(`benchmarkSource`)를 반환한다. 모델 목록의 모델에는 후보의 `catalogModelId`가 목록 ID와 정확히 같을 때만 `benchmark`(모델 키, 측정 하드웨어 수)를 연결하므로, DeepSeek-V4-Flash는 DeepSeek-V4.1-Flash와 연결되지 않는다. 목록에 없는 ID는 연결하지 않고 후보 목록에만 둔다. 브라우저와 서버 구성 루트에 두 저장소를 등록했다(Task 4.9).
 - 2026-09-29 4-4 참고: 모델 목록 화면은 후보의 측정 범위를 계산하려고 스냅숏(약 270KB)을 동적으로 불러온다. 목록 화면은 이미 모델 목록 JSON을 동적으로 불러오므로 초기 JS에는 영향이 없고, 화면 표시는 5단계의 하드웨어 비교 화면에서 추가한다.
+- 2026-09-29 4-0 Task 4.2: 공개 임대가 조사 대상은 Lambda, RunPod(Secure Cloud), CoreWeave, Nebius, Crusoe, DigitalOcean, Oracle OCI, Microsoft Azure(소매 가격 API), AWS(가격 목록), Google Cloud, Together AI, Verda, Hot Aisle이다. 2026-09-29에 공개 페이지에서 91건을 수집했고, 표준 요금 조건(온디맨드, 1개월·1년·3년 예약)만 사용한다. 따라서 Vultr 5건(API에서 온디맨드 주문 불가로 표시), TensorWave 3건('Starting at' 표기로 요금 조건 없음), AWS Capacity Blocks 6건과 Lambda 클러스터 예약 2건(표준이 아닌 약정 기간), RunPod Community Cloud 4건(개인 호스트 기반)을 제외했다. 인스턴스 가격만 공개한 공급업체는 인스턴스 가격을 GPU 수로 나눈 값을 사용하고, 항목 설명에 환산 과정과 지역을 기록했다.
+- 2026-09-29 4-3 RED·GREEN: 가격 선택 시험 8개(`gpu-price-selection.test.ts`)와 가격 목록 시험 9개(`gpu-price-catalog.test.ts`)는 모듈이 없어 실패했다. 가격 선택 순서는 조직 견적, 사용자가 고른 공개 가격 항목, 공개 온디맨드 가격의 중앙값 항목, 참고 추정가(사용자가 허용한 경우만)다. 중앙값은 실제 공개 항목 1개를 가리키도록 항목 수가 짝수이면 낮은 쪽을 사용한다. 예를 들어 B200은 온디맨드 8건 중 Nebius $7.15, MI355X는 Oracle OCI $8.60(공개 온디맨드 1건), A100은 워크북의 CoreWeave $2.21이다. 가격 목록은 84건(공개 가격 75건, 참고 추정가 9건)이며, 참고 추정가는 스냅숏의 `costPerHour.r`과 같은지 시험으로 확인한다.
+- 2026-09-29 4-3 계획과 다른 점: 워크북의 H100 행(Infra TCO!U35, U50, U52)은 워크북 원본 파일을 작업 환경에서 찾지 못해 포함하지 않았다. H100은 공개 가격 18건으로 대체했고, 워크북의 A100 행 4건(Infra TCO!Y36, Y51, Z51, AA51, 2026-06 기준, 검증 전)은 기준정보 릴리스의 값으로 포함했다. Nebius는 2026-10-01에 가격 인상을 공지했으므로 항목 설명에 인상 후 가격을 기록했다. 가격 목록은 조회일이 지나면 다시 수집해야 한다.
+- 2026-09-29 4-3 REFACTOR: 가격 출처 문구(조직 견적, 공개 임대 가격과 공급업체, 참고 추정가, 조회일·기준 월)를 `view-models/gpu-price-source.ts`로 모아, 5단계 비교 화면과 모델 목록 화면이 같은 문구를 사용하게 했다.

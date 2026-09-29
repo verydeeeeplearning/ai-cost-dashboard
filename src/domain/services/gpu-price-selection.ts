@@ -1,0 +1,102 @@
+import { InvalidInputError } from '@/domain/errors/domain-error'
+import { requirePositive } from '@/domain/shared/input-guards'
+import type { Decimal } from '@/domain/value-objects/decimal'
+import type { PricingCondition } from '@/domain/value-objects/pricing-condition'
+import type { HardwarePrice } from './hardware-comparison'
+
+/**
+ * GPU 가격 목록의 항목이다. public_list는 공급업체가 공개한 임대 가격이고, reference_estimate는 SemiAnalysis의 비용
+ * 추정이다. sourceRef는 공개 가격 페이지 주소 또는 워크북 셀 위치이고, asOf는 조회일 또는 기준 월이다.
+ */
+export interface GpuPriceEntry {
+  readonly id: string
+  readonly hardwareId: string
+  readonly provider: string
+  readonly product: string
+  /** 공개 가격의 요금 조건이다. 참고 추정가는 요금 조건이 없다. */
+  readonly pricingCondition?: Exclude<PricingCondition, 'purchase'>
+  readonly hourlyPerGpu: Decimal
+  /** 한 번에 임대하는 GPU 수다. */
+  readonly gpusPerUnit: Decimal
+  readonly source: 'public_list' | 'reference_estimate'
+  readonly sourceRef: string
+  readonly asOf: string
+  readonly note?: string
+}
+
+export interface HardwarePriceQuery {
+  readonly hardwareId: string
+  /** 조직 견적(GPU 1개 시간당 가격)이다. 있으면 다른 가격보다 먼저 사용한다. */
+  readonly orgQuote?: { readonly hourlyPerGpu: Decimal }
+  /** 사용자가 고른 공개 가격 항목이다. */
+  readonly entryId?: string
+  /** 사용자가 참고 추정가 적용을 선택했으면 true다(H4). */
+  readonly allowReference: boolean
+}
+
+export type PriceRule = 'org_quote' | 'chosen_entry' | 'public_median' | 'reference_estimate'
+
+export interface HardwarePriceSelection {
+  readonly rule: PriceRule
+  /** 가격 목록의 항목에서 가져온 가격이면 항목 ID다. */
+  readonly entryId?: string
+  readonly price: HardwarePrice
+}
+
+/**
+ * 하드웨어의 GPU 가격을 고른다. 순서는 조직 견적, 사용자가 고른 공개 가격 항목, 공개 온디맨드 가격의 중앙값 항목,
+ * 참고 추정가(사용자가 허용한 경우만)다(D4, H4). 중앙값은 실제 공개 항목 1개를 가리키도록, 항목 수가 짝수이면 중앙의
+ * 두 항목 중 낮은 쪽을 사용한다. 고를 가격이 없으면 결과가 없고, 화면은 '가격 입력 필요'로 표시한다.
+ */
+export function selectHardwarePrice(
+  entries: readonly GpuPriceEntry[],
+  query: HardwarePriceQuery,
+): HardwarePriceSelection | undefined {
+  if (query.orgQuote !== undefined) {
+    requirePositive(query.orgQuote.hourlyPerGpu, 'orgQuote')
+    return Object.freeze({
+      rule: 'org_quote',
+      price: Object.freeze({ hourlyPerGpu: query.orgQuote.hourlyPerGpu, source: 'org_quote' }),
+    })
+  }
+  if (query.entryId !== undefined) {
+    const chosen = entries.find(({ id }) => id === query.entryId)
+    if (chosen === undefined || chosen.hardwareId !== query.hardwareId) {
+      throw new InvalidInputError(
+        'entryId',
+        `하드웨어 ${query.hardwareId}의 가격 항목이 아니다: ${query.entryId}`,
+      )
+    }
+    return selectionOf('chosen_entry', chosen)
+  }
+  const onDemand = entries
+    .filter(
+      (item) =>
+        item.hardwareId === query.hardwareId &&
+        item.source === 'public_list' &&
+        item.pricingCondition === 'on_demand',
+    )
+    .toSorted((left, right) => left.hourlyPerGpu.compare(right.hourlyPerGpu))
+  const median = onDemand[Math.floor((onDemand.length - 1) / 2)]
+  if (median !== undefined) {
+    return selectionOf('public_median', median)
+  }
+  const reference = entries.find(
+    (item) => item.hardwareId === query.hardwareId && item.source === 'reference_estimate',
+  )
+  return query.allowReference && reference !== undefined
+    ? selectionOf('reference_estimate', reference)
+    : undefined
+}
+
+function selectionOf(rule: PriceRule, entry: GpuPriceEntry): HardwarePriceSelection {
+  return Object.freeze({
+    rule,
+    entryId: entry.id,
+    price: Object.freeze({
+      hourlyPerGpu: entry.hourlyPerGpu,
+      source: entry.source,
+      sourceRef: entry.sourceRef,
+    }),
+  })
+}
