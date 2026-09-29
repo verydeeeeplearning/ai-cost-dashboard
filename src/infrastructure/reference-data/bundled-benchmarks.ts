@@ -1,26 +1,38 @@
-import { JsonBenchmarkRepository } from './json-benchmark-repository'
+import { JsonBenchmarkRepository, type SnapshotLoaders } from './json-benchmark-repository'
 import { JsonCandidateModelRepository } from './json-candidate-model-repository'
 import { JsonGpuPriceCatalogRepository } from './json-gpu-price-catalog-repository'
 
-/** 번들에 포함한 최신 벤치마크 스냅숏 ID다. 새 스냅숏을 커밋하면, 이 값과 불러오기 목록을 갱신한다. */
+/**
+ * 번들에 포함한 최신 벤치마크 스냅숏 ID다. 새 스냅숏을 커밋하면, 불러오기 목록 2개에 새 스냅숏 ID의 항목을 추가한 뒤
+ * 최신 스냅숏 ID를 바꾼다.
+ */
 export const LATEST_BENCHMARK_SNAPSHOT_ID = 'inferencex-2026-09-29'
+
+/**
+ * 스냅숏 ID별 스냅숏 JSON의 불러오기 목록이다. 형식 4 시나리오는 스냅숏 ID와 내용 해시를 고정하므로, 배포한 항목은
+ * 삭제하거나 다른 파일로 바꾸지 않는다. 따라서 키는 최신 스냅숏 ID 상수가 아니라 스냅숏 ID 문자열로 기록한다.
+ */
+const SNAPSHOT_LOADERS: SnapshotLoaders = {
+  'inferencex-2026-09-29': () =>
+    import('./benchmarks/2026-09-29-inferencex.json').then((module) => module.default),
+}
+
+/** 스냅숏 ID별 측정 범위 요약 JSON의 불러오기 목록이다. 요약이 없는 스냅숏은 저장소가 스냅숏에서 요약을 만든다. */
+const SUMMARY_LOADERS: SnapshotLoaders = {
+  'inferencex-2026-09-29': () =>
+    import('./benchmarks/2026-09-29-inferencex-summary.json').then((module) => module.default),
+}
 
 /**
  * 번들 벤치마크 스냅숏 저장소를 만든다. 스냅숏 JSON은 크기가 크므로(약 270KB, gzip 약 40KB) 정적으로 가져오지 않고,
  * 처음 조회할 때 동적으로 불러온다. 또한 모델 목록 화면은 요약 JSON(약 2KB)만 불러오므로, 스냅숏 전체는 하드웨어
- * 비교 화면에서만 내려받는다.
+ * 비교 화면과 하드웨어 대안의 계산에서만 내려받는다.
  */
 export function createBundledBenchmarkRepository(): JsonBenchmarkRepository {
   return new JsonBenchmarkRepository(
-    {
-      [LATEST_BENCHMARK_SNAPSHOT_ID]: () =>
-        import('./benchmarks/2026-09-29-inferencex.json').then((module) => module.default),
-    },
+    SNAPSHOT_LOADERS,
     LATEST_BENCHMARK_SNAPSHOT_ID,
-    {
-      [LATEST_BENCHMARK_SNAPSHOT_ID]: () =>
-        import('./benchmarks/2026-09-29-inferencex-summary.json').then((module) => module.default),
-    },
+    SUMMARY_LOADERS,
   )
 }
 
