@@ -89,14 +89,33 @@
 
 로컬에서 운영 DB 연결 주소로 `db:deploy`를 실행하지 않는다. 운영 적용은 main 배포의 빌드 절차로 수행한다. 미리보기 공개, Google OAuth, Neon의 Production·Preview 연결·Required·두 환경의 브랜치 생성 설정은 사용자가 결정한 값을 기준으로 확인한다.
 
+## 승인한 미리보기 배포 확인
+
+2026-09-29 사용자가 '배포해줘'로 앞서 제시한 미리보기 배포를 승인했다. codex/phase2c-data-integration을 push했고, 커밋 e6a36f3의 배포가 READY 상태가 되었다. 배포 대상은 Preview이며, 함수 지역은 sin1이다.
+
+| 항목          | 확인 결과                                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------------------------- |
+| 주소          | https://ai-cost-dashboard-3uwemltpy-verydeeeeplearnings-projects.vercel.app                                         |
+| 배포 ID       | dpl_F9cTArUacT1vY3Xq1SGCXnJT2WZB                                                                                    |
+| DB 적용       | Postgres 18, 0001_reference_data~0007_catalog_foundation을 새로 적용했다                                            |
+| 초기 적재     | reference_release.loaded, 초기 공개 포인터를 추가했다                                                               |
+| 상태 확인     | /api/health는 database=ok·region=sin1·commit=e6a36f3다                                                              |
+| 가격 조회     | /api/catalog/current와 /api/catalog/releases는 200·no-store이고, 공개 현재 버전은 2026-06-workbook·generation 1이다 |
+| 익명 접근     | 공개 화면 6개는 200이며, /api/me와 /api/platform/roles는 401·no-store이고 사용자 목록을 반환하지 않는다             |
+| 실제 브라우저 | 의사결정 요약과 Google 로그인 버튼·이메일 입력이 표시되고, 콘솔 오류는 0개다                                        |
+
+Production 프로젝트 변수의 기본 DB를 읽기 전용으로 조회한 결과, reference_releases와 catalog_release_heads는 없었다. 미리보기 API에서는 해당 테이블의 자료를 읽었으므로, 두 조회 대상의 DB 상태가 다르다. 이 조회를 기존 Production 배포의 실제 연결 주소나 미리보기 호스트 해시를 직접 확인한 결과로 보고하지 않는다. 배포별 DB 브랜치 ID·연결 증거와 다음 배포의 자료 유지는 추가로 확인해야 한다.
+
+관리자 이메일은 아직 등록하지 않았고, 실제 Google 계정의 로그인 승인도 실행하지 않았다. [관리자 등록 안내](clerk-setup.md#5-preview-플랫폼-관리자-설정)에 변수 이름·대상 환경·재배포·재로그인 절차를 기록했다. 미리보기 확인만으로 단계 1의 운영 완료·main 반영·태그를 완료 처리하지 않는다.
+
 ## 현재 승인 범위와 다음 단계
 
 2026-09-29 사용자 요청에 따라 Private Blob 저장소 생성·연결의 승인 요청을 취소했다. 원문은 기존 Neon DB에 보관하고, 앱에서 현재 사용자·조직 권한을 확인한 뒤 파일을 제공하는 계획이다. 별도 파일 저장소나 Blob 환경 변수의 등록은 현재 작업에 포함하지 않는다.
 
-| 현재 필요한 승인         | 적용할 내용                                                                  |
-| ------------------------ | ---------------------------------------------------------------------------- |
-| 미리보기 배포            | codex/phase2c-data-integration push와 미리보기 DB의 0001~0007 적용·기능 검증 |
-| Preview 시험 관리자 설정 | PLATFORM_ADMIN_EMAILS에 admin+clerk_test@example.com 등록과 역할 관리 검증   |
+| 현재 필요한 승인         | 적용할 내용                                                                                  |
+| ------------------------ | -------------------------------------------------------------------------------------------- |
+| 미리보기 배포            | 승인·배포·0001~0007 적용과 공개·익명 API 확인 완료, 관리자의 실제 권한 검증은 설정 이후 수행 |
+| Preview 시험 관리자 설정 | PLATFORM_ADMIN_EMAILS에 admin+clerk_test@example.com 등록과 역할 관리 검증                   |
 
 운영 main·태그 push와 Production 설정은 검증 결과·변경 목록을 제시한 뒤 별도 승인을 받는다. 단계 2는 단계 1의 운영 완료와 기존 DB 연결 분리·원문 보관 정책을 확인한 뒤 시작한다. DB 원문 저장소의 TDD·0008·최대 파일·권한·원문 백업 검증은 아직 미완료다.
 

@@ -18,16 +18,16 @@ Clerk 대시보드에서 방금 만든 앱을 선택하고, Development 인스�
 
 'User & authentication'에서 다음 설정을 적용한다. 이메일 인증 코드는 Clerk가 제공하는 로그인 방식이다([공식 인증 설정 안내](https://clerk.com/docs/guides/configure/auth-strategies/sign-up-sign-in-options)).
 
-| 항목 | AI Cost Dashboard 설정 |
-|------|-------------------------|
-| Email | 사용 |
-| Email verification code | 사용 |
-| Email verification link | 사용하지 않음 |
-| Password | 사용하지 않음 |
-| Google OAuth | 사용 |
-| GitHub 등 다른 소셜 로그인 | 사용하지 않음 |
-| Phone, Username, Passkeys | 사용하지 않음 |
-| Organizations | 사용하지 않음 |
+| 항목                       | AI Cost Dashboard 설정 |
+| -------------------------- | ---------------------- |
+| Email                      | 사용                   |
+| Email verification code    | 사용                   |
+| Email verification link    | 사용하지 않음          |
+| Password                   | 사용하지 않음          |
+| Google OAuth               | 사용                   |
+| GitHub 등 다른 소셜 로그인 | 사용하지 않음          |
+| Phone, Username, Passkeys  | 사용하지 않음          |
+| Organizations              | 사용하지 않음          |
 
 Organizations는 공식 문서 기준으로 기본값이 비활성화다. 'Organizations Settings'에서 비활성화 상태를 확인하고, 그대로 유지한다([공식 조직 설정 안내](https://clerk.com/docs/guides/organizations/configure)). AI Cost Dashboard의 조직과 역할은 서비스 DB에서 관리한다.
 
@@ -43,12 +43,32 @@ Google OAuth는 'SSO connections → Google'에서 'Enable for sign-up and sign-
 
 Development 인스턴스의 'Users → Create user'에서 다음 이메일을 1개씩 등록한다. 'Create User' 탭을 사용하며, 'Ignore password policies'와 'Ignore access restrictions'는 선택하지 않는다. 비밀번호는 비워 두고, 필수 오류가 있으면, 'User & authentication → Password'에서 비밀번호 로그인을 끈 뒤 생성한다. 조직 역할은 서비스의 테스트 코드에서 설정한다.
 
-| 시험 용도 | 이메일 |
-|-----------|--------|
-| 관리자 | `admin+clerk_test@example.com` |
-| 편집자 | `editor+clerk_test@example.com` |
-| 예산 승인자 | `approver+clerk_test@example.com` |
-| 조회자 | `viewer+clerk_test@example.com` |
+| 시험 용도          | 이메일                                |
+| ------------------ | ------------------------------------- |
+| 관리자             | `admin+clerk_test@example.com`        |
+| 편집자             | `editor+clerk_test@example.com`       |
+| 예산 승인자        | `approver+clerk_test@example.com`     |
+| 조회자             | `viewer+clerk_test@example.com`       |
 | 다른 조직의 편집자 | `other-editor+clerk_test@example.com` |
 
 Clerk 개발 환경은 `+clerk_test` 주소를 시험 이메일로 인식하고, 인증 코드 `424242`를 사용하므로, 실제 메일함이 필요하지 않다. 이 계정은 로컬 권한·초대·저장 시험에 사용한다. Google OAuth의 실제 사용자 로그인은 실제 Google 계정으로 별도 확인한다([공식 시험 이메일 안내](https://clerk.com/docs/guides/development/testing/test-emails-and-phones)).
+
+## 5. Preview 플랫폼 관리자 설정
+
+플랫폼 관리자는 가격 발행자를 부여·회수하는 역할이다. 서비스는 Vercel 환경 변수 PLATFORM_ADMIN_EMAILS와 로그인한 Clerk 계정의 이메일을 대조한다. 기존 조직 관리자와 플랫폼 관리자의 권한은 별개다.
+
+1. Vercel의 ai-cost-dashboard 프로젝트에서 Settings → Environment Variables를 연다.
+2. 다음 이름·값·환경으로 변수를 등록하고, Save를 선택한다.
+3. Deployments에서 해당 Preview 배포의 Redeploy를 실행한다. 환경 변수는 새 배포에 적용되므로, 저장만으로 기존 배포가 바뀌지는 않는다.
+4. 미리보기 사이트에서 로그아웃 후 같은 이메일 계정으로 로그인하고, 새로고침한 뒤 /settings/platform을 연다.
+
+| 입력 항목   | 입력할 내용                         |
+| ----------- | ----------------------------------- |
+| Name        | PLATFORM_ADMIN_EMAILS               |
+| Value       | 관리자로 사용할 Clerk 로그인 이메일 |
+| Environment | Preview                             |
+| 시험용 예시 | admin+clerk_test@example.com        |
+
+실제 Google 계정으로 관리하려면 해당 Clerk 계정의 이메일을 사용한다. 관리자가 여러 명이면 이메일을 쉼표로 구분한다. 새 로그인 세션의 POST /api/me가 환경 관리자 역할을 DB에 반영하고, 같은 역할의 중복 감사는 만들지 않는다.
+
+변수 추가와 재배포의 일반 절차는 [Vercel 환경 변수 안내](https://vercel.com/docs/environment-variables/managing-environment-variables)를 따른다. 실제 Google 로그인은 사용자가 직접 확인한다. 에이전트에게 설정을 맡기려면 적용할 이메일과 Preview 등록을 승인해야 하며, API 키나 비밀번호는 전달하지 않는다.

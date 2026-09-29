@@ -93,6 +93,8 @@ GPU 가격 개정의 계산·JSON·시나리오·목록 연결도 완료했다. 
 
 2026-09-29의 읽기 전용 운영 조회에서도 main과 최신 READY 배포는 ca28ac4다. 운영 /api/health는 DB 정상·sin1·ca28ac4를 반환하며, 2B·2C 작업 브랜치는 원격에 없다. Clerk 키의 변수 이름은 Development·Preview에만 있고, Production 인증·웹훅·플랫폼 관리자·발행자·Blob 변수의 이름은 현재 목록에 없다. Preview의 실제 역할 검증에는 기존 시험 관리자 이메일의 환경 설정 승인이 추가로 필요하며, 모든 운영 gate는 미완료로 유지한다.
 
+2026-09-29 사용자 승인 뒤 작업 브랜치를 push해 커밋 e6a36f3의 [미리보기 배포](https://ai-cost-dashboard-3uwemltpy-verydeeeeplearnings-projects.vercel.app)를 확인했다. 상태는 READY이며, Postgres 18·0001~0007 적용·공개 현재 버전 2026-06-workbook·generation 1과 익명 보호 API의 401을 확인했다. 실제 브라우저의 요약·Google 버튼·이메일 입력이 표시됐고, 콘솔 오류는 0개다. Production 프로젝트 변수의 기본 DB에는 새 기준정보·공개 포인터 테이블이 없으나, 실제 배포별 호스트·브랜치 ID의 직접 대조는 남아 있다. 사용자가 관리자 설정 방법을 질문해 [설정 안내](operations/clerk-setup.md#5-preview-플랫폼-관리자-설정)를 추가했으며, 관리자 이메일 등록·실제 Google 로그인·main 반영·운영 완료·태그는 미완료다.
+
 ## 4. 작업 규칙
 
 ### 4.1 계획 문서와 진행 기록
