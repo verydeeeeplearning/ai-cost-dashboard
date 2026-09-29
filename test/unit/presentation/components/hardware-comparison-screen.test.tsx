@@ -482,18 +482,21 @@ describe('HardwareComparisonScreen 조합에 적용', () => {
     await waitFor(async () => expect(await applyButton('B200')).toBeEnabled())
   })
 
-  it('가격의 단가 조건이 시나리오와 다르면, 결과 문구에 추천 후보에서 제외되고, 비교만 표시될 수 있음을 알린다', async () => {
+  it('가격의 단가 조건이 시나리오와 다르면, 적용 문구와 별도인 경고 안내로 추천 후보에서 제외되고, 비교만 표시될 수 있음을 알린다', async () => {
     // Arrange: B200의 기본 가격(Lambda)은 온디맨드이고, 시나리오의 단가 조건은 1년 예약이다.
     const { user } = setupApply()
 
     // Act
     await user.click(await applyButton('B200'))
 
-    // Assert
-    await waitFor(() =>
-      expect(screen.getByRole('status', { name: '하드웨어 적용 결과' })).toHaveTextContent(
-        '가격의 단가 조건(온디맨드)이 시나리오의 단가 조건(1년 예약)과 다르다. 따라서 추천 조합과 절감 기회는 적용한 대안을 후보로 사용하지 않고, 적용한 대안을 단가 조건이 다른 GPU 임대 대안과 함께 선택하면, 요약은 결론 대신 비교만 표시한다. 같은 단가 조건의 가격 항목을 선택하거나 조직 견적을 입력하면, 단가 조건을 맞출 수 있다.',
-      ),
+    // Assert: 안내는 적용 결과 영역 안에 있어, 화면 낭독기가 적용 문구와 함께 읽는다.
+    const status = screen.getByRole('status', { name: '하드웨어 적용 결과' })
+    const notice = await within(status).findByRole('note', { name: '단가 조건 안내' })
+    expect(notice).toHaveTextContent(
+      '가격의 단가 조건(온디맨드)이 시나리오의 단가 조건(1년 예약)과 다르다. 따라서 추천 조합과 절감 기회는 적용한 대안을 후보로 사용하지 않고, 적용한 대안을 단가 조건이 다른 GPU 임대 대안과 함께 선택하면, 요약은 결론 대신 비교만 표시한다. 같은 단가 조건의 가격 항목을 선택하거나 조직 견적을 입력하면, 단가 조건을 맞출 수 있다.',
+    )
+    expect(within(status).getByText(/대안을 업무 chat 업무에 적용했다/)).not.toHaveTextContent(
+      '단가 조건',
     )
   })
 
@@ -513,6 +516,7 @@ describe('HardwareComparisonScreen 조합에 적용', () => {
     const status = screen.getByRole('status', { name: '하드웨어 적용 결과' })
     await waitFor(() => expect(status).toHaveTextContent('적용했다.'))
     expect(status).not.toHaveTextContent('단가 조건')
+    expect(within(status).queryByRole('note')).toBeNull()
   })
 
   it('적용하지 못하면, 사유를 알리고, 시나리오를 바꾸지 않는다', async () => {

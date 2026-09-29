@@ -408,16 +408,30 @@
 
 /*
  * 적용 결과 상태 영역은 화면 낭독기가 적용 결과를 읽도록 항상 둔다. 문구가 없으면, 높이가 0이므로, 운영점 값 영역의
- * 간격(10px)만큼 올려 행 간격이 늘지 않게 한다.
+ * 간격(10px)만큼 올려 행 간격이 늘지 않게 한다. 단가 조건 안내는 적용 문구와 같은 영역에 두지만, 경고로 구분한다.
  */
 .applyStatus {
-  margin: 0;
+  display: grid;
+  gap: 8px;
   font-size: 13px;
   color: var(--good-ink);
 }
 
 .applyStatus:empty {
   margin-top: -10px;
+}
+
+.applyStatus p {
+  margin: 0;
+}
+
+.applyStatus .applyNotice {
+  padding: 8px 12px;
+  border-left: 3px solid var(--warn);
+  border-radius: 4px;
+  background: var(--surface-2);
+  line-height: 1.6;
+  color: var(--ink);
 }
 
 .applyStatus a {

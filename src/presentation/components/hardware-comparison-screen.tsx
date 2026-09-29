@@ -83,9 +83,17 @@ interface Outcome {
   readonly error?: ScreenErrorDto
 }
 
-/** 조합에 적용한 결과다. 적용하면, 결과 문구와 조합 화면 주소를, 적용하지 못하면, 사유를 표시한다. */
+/**
+ * 조합에 적용한 결과다. 적용하면, 결과 문구와 조합 화면 주소를, 적용하지 못하면, 사유를 표시한다. 적용했지만, 가격의
+ * 단가 조건이 시나리오와 다르면, 안내(notice)를 결과 문구와 별도의 경고로 표시한다.
+ */
 type ApplyOutcome =
-  | { readonly status: 'applied'; readonly text: string; readonly href?: string }
+  | {
+      readonly status: 'applied'
+      readonly text: string
+      readonly notice?: string
+      readonly href?: string
+    }
   | { readonly status: 'failed'; readonly text: string }
 
 /**
@@ -212,20 +220,19 @@ export function HardwareComparisonScreen({
         operatingPointSource === 'workload_target'
           ? COPY.hardwarePage.appliedAtTarget
           : COPY.hardwarePage.applied
-      const mismatch =
-        pricingConditionMismatch === undefined
-          ? []
-          : [
-              COPY.hardwarePage.pricingConditionMismatch(
+      setApplyOutcome({
+        status: 'applied',
+        text: applied(optionName, workload, formatSpeed(operatingPoint)),
+        ...(pricingConditionMismatch === undefined
+          ? {}
+          : {
+              notice: COPY.hardwarePage.pricingConditionMismatch(
                 PRICING_CONDITION_LABELS[pricingConditionMismatch.price] ??
                   pricingConditionMismatch.price,
                 PRICING_CONDITION_LABELS[pricingConditionMismatch.scenario] ??
                   pricingConditionMismatch.scenario,
               ),
-            ]
-      setApplyOutcome({
-        status: 'applied',
-        text: [applied(optionName, workload, formatSpeed(operatingPoint)), ...mismatch].join(' '),
+            }),
         ...(mixHrefFor === undefined ? {} : { href: mixHrefFor(scenario) }),
       })
     },
@@ -547,19 +554,30 @@ function ApplyResult({
   const copy = COPY.hardwarePage
   return (
     <>
-      <p role="status" aria-label={copy.applyStatus} className={styles.applyStatus}>
+      <div role="status" aria-label={copy.applyStatus} className={styles.applyStatus}>
         {outcome?.status === 'applied' ? (
           <>
-            {outcome.text}
-            {outcome.href === undefined ? null : (
-              <>
-                {' '}
-                <Link href={outcome.href}>{copy.appliedLink}</Link>
-              </>
+            <p>
+              {outcome.text}
+              {outcome.href === undefined ? null : (
+                <>
+                  {' '}
+                  <Link href={outcome.href}>{copy.appliedLink}</Link>
+                </>
+              )}
+            </p>
+            {outcome.notice === undefined ? null : (
+              <p
+                role="note"
+                aria-label={copy.pricingConditionNotice}
+                className={styles.applyNotice}
+              >
+                {outcome.notice}
+              </p>
             )}
           </>
         ) : null}
-      </p>
+      </div>
       {outcome?.status === 'failed' ? (
         <p role="alert" className={styles.applyError}>
           {outcome.text}{' '}
