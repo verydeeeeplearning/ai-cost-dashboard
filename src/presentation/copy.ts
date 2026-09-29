@@ -914,11 +914,34 @@ export const COPY = {
       DEMAND_BASIS: '수요 기준',
     } as Readonly<Record<string, string>>,
   },
+  recommendedMix: {
+    title: '추천 조합',
+    description: (range: string) =>
+      `업무 조건을 충족하고 확인이 필요한 조건이 없는 대안 중 ${range} 비용이 가장 낮은 조합이다.`,
+    none: '금액을 산정할 수 있는 후보 조합이 없어 추천 조합을 계산하지 못했다.',
+    lower: (amount: string) => `선택 조합보다 ${amount} 절감`,
+    higher: (amount: string) => `선택 조합보다 ${amount} 증가`,
+    same: '선택 조합과 같음',
+    differenceUnknown: (status: string) => `선택 조합과 비교할 수 없음(${status})`,
+    alreadyLowest: '현재 선택 조합이 조건을 충족하는 최저 비용 조합이다.',
+    changesLabel: '바뀌는 업무',
+    change: (workload: string, from: string, to: string) => `${workload}: ${from} → ${to}`,
+    apply: '추천 조합 적용',
+    applyWhole: '적용: 추천 조합 전체',
+    applyRow: '적용',
+    applyOne: (workload: string, option: string) => `적용: ${workload} ${option}로 변경`,
+    coordinateNote:
+      '후보 조합이 많아 업무 순서로 대안을 하나씩 바꿔 찾은 조합이다. 더 낮은 조합이 있을 수 있다.',
+    opportunitiesTitle: '절감 기회',
+    wholeRow: '추천 조합 전체 적용',
+    saved: (amount: string) => `${amount} 절감`,
+    noOpportunities: '업무 하나의 대안만 바꿔 비용을 줄일 수 있는 변경이 없다.',
+  },
   summaryPage: {
     title: '의사결정 요약',
     description:
-      '결정 질문마다 결론, 결론이 달라지는 조건, 비교 조건 점검 결과, 확인이 필요한 가정을 보여준다. 결론은 결론 표시 조건을 충족할 때만 표시한다.',
-    questionTabs: '결정 질문',
+      '선택 조합의 결론, 추천 조합과 절감 기회, 결론이 달라지는 조건, 비교 조건 점검 결과, 확인이 필요한 가정을 한 화면에 보여준다. 결론은 결론 표시 조건을 충족할 때만 표시한다.',
+    answerLabel: '결론',
     questions: {
       budget: '필요 예산',
       deployment_mix: '배포 방식 선택',

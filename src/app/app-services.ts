@@ -22,12 +22,11 @@ export async function loadInitialScenario(search: string): Promise<InitialScenar
   const encoded = new URLSearchParams(search).get(SCENARIO_PARAM)
   if (encoded !== null) {
     try {
-      const { scenario, viewMode, questionType } = container.shareStateCodec.decode(encoded)
+      const { scenario, viewMode } = container.shareStateCodec.decode(encoded)
       return {
         status: 'ready',
         scenario,
         ...(viewMode === undefined ? {} : { viewMode }),
-        ...(questionType === undefined ? {} : { questionType }),
       }
     } catch (error) {
       if (error instanceof ApplicationError) {

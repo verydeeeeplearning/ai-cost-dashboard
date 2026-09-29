@@ -16,7 +16,6 @@ const state = (overrides: Partial<ShareState> = {}): ShareState => ({
   version: 1,
   scenario: syntheticScenario(),
   viewMode: 'presentation',
-  questionType: 'savings',
   ...overrides,
 })
 
@@ -30,6 +29,27 @@ function errorCodeOf(text: string): string {
 }
 
 describe('UrlShareStateCodec', () => {
+  it.each(['budget', 'deployment_mix', 'savings'])(
+    '결정 질문 값(%s)이 있는 기존 공유 문자열을 오류 없이 읽고, 질문 값은 결과와 새 문자열에 남기지 않는다',
+    (questionType) => {
+      // Arrange
+      const legacy = encodeJson({
+        version: 1,
+        scenario: syntheticScenario(),
+        viewMode: 'review',
+        questionType,
+      })
+
+      // Act
+      const decoded = codec.decode(legacy)
+      const reencoded = JSON.parse(Buffer.from(codec.encode(decoded), 'base64url').toString())
+
+      // Assert
+      expect(decoded).toEqual({ version: 1, scenario: syntheticScenario(), viewMode: 'review' })
+      expect(reencoded).not.toHaveProperty('questionType')
+    },
+  )
+
   it('시나리오 입력, 조합 선택, 보기 상태를 URL에 넣을 수 있는 문자열로 왕복 복원한다', () => {
     // Arrange
     const original = state()

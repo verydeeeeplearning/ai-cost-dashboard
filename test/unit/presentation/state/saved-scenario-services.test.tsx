@@ -17,7 +17,7 @@ beforeEach(() => {
   })
 })
 describe('개정본의 브라우저 주소와 탭 보관', () => {
-  it('rev를 조회하고, 이동 주소에 입력 전체를 기록하지 않으며, 공유 주소는 s만 포함한다', async () => {
+  it('rev를 조회하고, 이동 주소에 입력 전체를 기록하지 않으며, 공유 주소는 s만 포함한다. 기존 주소의 결정 질문 값은 무시한다', async () => {
     const f = await platformProjectViews(),
       request = vi.fn(async () => f.revision)
     window.history.replaceState(
@@ -28,12 +28,13 @@ describe('개정본의 브라우저 주소와 탭 보관', () => {
     const services = createScenarioStoreServices(true, { request } as Parameters<
       typeof createScenarioStoreServices
     >[1])
-    expect(await services.loadInitial()).toMatchObject({
+    const loaded = await services.loadInitial()
+    expect(loaded).toMatchObject({
       savedRevision: { id: f.revision.id },
       scenario: f.revision.input,
       viewMode: 'presentation',
-      questionType: 'savings',
     })
+    expect(loaded).not.toHaveProperty('questionType')
     expect(request).toHaveBeenCalledWith(`/api/scenario-revisions/${f.revision.id}`)
     services.writeRevisionToUrl?.(f.revision.id, { viewMode: 'review' })
     expect(new URLSearchParams(window.location.search).has('s')).toBe(false)

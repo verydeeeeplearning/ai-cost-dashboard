@@ -39,48 +39,74 @@ async function renderScreen(overrides: Partial<Parameters<typeof DecisionSummary
       {...overrides}
     />,
   )
-  await screen.findByRole('tablist', { name: '결정 질문' })
+  await screen.findByRole('region', { name: '추천 조합' })
   return { onStateChange }
 }
 
-const headline = () => screen.getByRole('tabpanel').querySelector('h3')?.textContent
+const headline = () =>
+  within(screen.getByRole('region', { name: '결론' })).getByRole('heading', { level: 3 })
+    .textContent
 
 describe('DecisionSummaryScreen', () => {
-  it('기본으로 배포 방식 선택 질문의 결론을 검토 보기로 표시한다', async () => {
+  it('탭 없이 결론, 추천 조합, 절감 기회, 비교 조건, 전환 조건을 한 화면에 표시한다', async () => {
     // Act
-    await renderScreen()
+    const { onStateChange } = await renderScreen()
 
     // Assert
-    expect(screen.getByRole('tab', { name: '배포 방식 선택' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    )
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument()
     expect(headline()).toContain('업무별로 선택한 배포 방식 조합')
+    const recommended = screen.getByRole('region', { name: '추천 조합' })
+    expect(recommended).toHaveTextContent('$13.7K')
+    expect(recommended).toHaveTextContent('선택 조합보다 $21.8K 절감')
+    expect(within(recommended).getByRole('list', { name: '바뀌는 업무' })).toHaveTextContent(
+      '업무 analysis: GPU 임대 → API api-balanced',
+    )
+    const opportunities = screen.getByRole('list', { name: '절감 기회' })
+    expect(within(opportunities).getAllByRole('listitem')[0]).toHaveTextContent(
+      '추천 조합 전체 적용$21.8K 절감',
+    )
+    expect(within(opportunities).getAllByRole('listitem')[1]).toHaveTextContent(
+      '업무 analysis: GPU 임대 → API api-balanced$16.4K 절감',
+    )
+    expect(screen.getByRole('list', { name: '선택 조합의 비교 조건' })).toBeInTheDocument()
+    expect(screen.getByText('결론이 달라지는 조건')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: '검토 보기' })).toHaveAttribute(
       'aria-pressed',
       'true',
     )
+    expect(onStateChange).toHaveBeenLastCalledWith({ viewMode: 'review' })
   })
 
-  it('질문 탭을 누르거나 화살표 키로 옮기면 해당 질문의 결론을 표시한다', async () => {
+  it('추천 조합 적용 버튼은 시나리오의 선택을 추천 조합으로 바꾼다', async () => {
     // Arrange
-    const { onStateChange } = await renderScreen()
-    const user = userEvent.setup()
+    const onScenarioChange = vi.fn()
+    await renderScreen({ onScenarioChange })
 
     // Act
-    await user.click(screen.getByRole('tab', { name: '필요 예산' }))
-    const budget = headline()
-    await user.keyboard('{ArrowRight}{ArrowRight}')
+    await userEvent.click(screen.getByRole('button', { name: '추천 조합 적용' }))
 
     // Assert
-    expect(budget).toBe('선택 조합의 1년차~2년차 누적 예상 비용은 $35.5K이다.')
-    expect(screen.getByRole('tab', { name: '비용 절감 기회' })).toHaveAttribute(
-      'aria-selected',
-      'true',
+    expect(onScenarioChange).toHaveBeenCalledWith(
+      syntheticScenario({
+        selection: { chat: 'api-balanced', analysis: 'api-balanced', agent: 'api-flagship' },
+      }),
     )
-    expect(screen.getByRole('tab', { name: '비용 절감 기회' })).toHaveFocus()
-    expect(headline()).toContain('비용 절감 기회가 없다')
-    expect(onStateChange).toHaveBeenLastCalledWith({ viewMode: 'review', questionType: 'savings' })
+  })
+
+  it('절감 기회의 적용 버튼은 해당 업무의 선택만 바꾼다', async () => {
+    // Arrange
+    const onScenarioChange = vi.fn()
+    await renderScreen({ onScenarioChange })
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: '적용: 업무 chat GPU 임대로 변경' }))
+
+    // Assert
+    expect(onScenarioChange).toHaveBeenCalledWith(
+      syntheticScenario({
+        selection: { chat: 'gpu-rental', analysis: 'gpu-rental', agent: 'api-flagship' },
+      }),
+    )
   })
 
   it('발표 보기는 근거 영역을 숨기고, 검토 보기로 되돌리면 다시 표시한다', async () => {
@@ -93,10 +119,7 @@ describe('DecisionSummaryScreen', () => {
     // Assert
     expect(screen.queryByRole('list', { name: '선택 조합의 비교 조건' })).not.toBeInTheDocument()
     expect(screen.queryByRole('table', { name: '확인이 필요한 가정' })).not.toBeInTheDocument()
-    expect(onStateChange).toHaveBeenLastCalledWith({
-      viewMode: 'presentation',
-      questionType: 'deployment_mix',
-    })
+    expect(onStateChange).toHaveBeenLastCalledWith({ viewMode: 'presentation' })
     await userEvent.click(screen.getByRole('button', { name: '검토 보기' }))
     expect(screen.getByRole('list', { name: '선택 조합의 비교 조건' })).toBeInTheDocument()
     expect(screen.getByRole('table', { name: '확인이 필요한 가정' })).toBeInTheDocument()
@@ -193,7 +216,7 @@ describe('DecisionSummaryScreen', () => {
         broken ? Promise.reject(new Error('결함')) : working.composeDecisionSummary(input),
     }
     const view = render(<DecisionSummaryScreen scenario={syntheticScenario()} services={flaky} />)
-    await screen.findByRole('tablist', { name: '결정 질문' })
+    await screen.findByRole('region', { name: '추천 조합' })
     broken = true
 
     // Act
@@ -208,7 +231,7 @@ describe('DecisionSummaryScreen', () => {
     const alert = await screen.findByRole('alert')
     expect(alert).toHaveTextContent('요약을 계산할 수 없다(UNEXPECTED_ERROR)')
     expect(alert).toHaveTextContent('다시 계산하지 못해 이전 입력 기준 결과를 표시한다.')
-    expect(screen.getByRole('tablist', { name: '결정 질문' })).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: '추천 조합' })).toBeInTheDocument()
 
     // Act
     broken = false
@@ -273,14 +296,18 @@ describe('DecisionSummaryScreen', () => {
     expect(screen.queryByRole('button', { name: /근거 보기$/ })).not.toBeInTheDocument()
   })
 
-  it('핵심 지표를 결정 질문과 결론보다 먼저 표시한다', async () => {
+  it('핵심 지표를 결론과 추천 조합보다 먼저 표시한다', async () => {
     // Act
     await renderScreen()
 
     // Assert
     const kpis = screen.getByRole('region', { name: '핵심 지표' })
-    const tabs = screen.getByRole('tablist', { name: '결정 질문' })
-    expect(kpis.compareDocumentPosition(tabs) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const answer = screen.getByRole('region', { name: '결론' })
+    const recommended = screen.getByRole('region', { name: '추천 조합' })
+    expect(kpis.compareDocumentPosition(answer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(
+      answer.compareDocumentPosition(recommended) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
   })
 
   it('예산을 입력하면 예산을 포함한 시나리오로 바꾼다', async () => {

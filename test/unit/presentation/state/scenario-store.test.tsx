@@ -59,10 +59,7 @@ function Screen({ name }: { readonly name: string }) {
       >
         내용이 같은 새 시나리오 설정
       </button>
-      <button
-        type="button"
-        onClick={() => store.setView({ viewMode: 'presentation', questionType: 'savings' })}
-      >
+      <button type="button" onClick={() => store.setView({ viewMode: 'presentation' })}>
         보기 변경
       </button>
       <button type="button" onClick={store.startWithDefault}>
@@ -174,7 +171,6 @@ describe('ScenarioStoreProvider', () => {
     ).toBeInTheDocument()
     expect(services.writeToUrl).toHaveBeenCalledWith(syntheticScenario(), {
       viewMode: 'presentation',
-      questionType: 'savings',
     })
   })
 
@@ -264,7 +260,6 @@ describe('ScenarioStoreProvider', () => {
     await waitFor(() => expect(services.writeToUrl).toHaveBeenCalledTimes(2))
     expect(services.writeToUrl).toHaveBeenLastCalledWith(syntheticScenario(), {
       viewMode: 'presentation',
-      questionType: 'savings',
     })
   })
 
@@ -407,10 +402,7 @@ describe('ScenarioStoreProvider', () => {
     expect(
       await screen.findByText('요약: 직원 1000, 단가 reserved_1_month, 보기 presentation'),
     ).toBeInTheDocument()
-    expect(services.writeToUrl).toHaveBeenLastCalledWith(loaded, {
-      viewMode: 'presentation',
-      questionType: 'savings',
-    })
+    expect(services.writeToUrl).toHaveBeenLastCalledWith(loaded, { viewMode: 'presentation' })
   })
 
   it('주소 상태가 손상된 오류 상태에서도 저장한 시나리오를 불러와 계산을 시작할 수 있다', async () => {

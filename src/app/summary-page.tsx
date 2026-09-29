@@ -52,7 +52,6 @@ function SummaryContent({
       scenario={state.scenario}
       services={services}
       {...(state.viewMode === undefined ? {} : { initialViewMode: state.viewMode })}
-      {...(state.questionType === undefined ? {} : { initialQuestion: state.questionType })}
       onStateChange={onStateChange}
       onScenarioChange={onScenarioChange}
       onStartWithDefault={onStartWithDefault}

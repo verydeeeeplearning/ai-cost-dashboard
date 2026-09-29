@@ -2,10 +2,7 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useId, useState } from 'react'
-import type {
-  DecisionQuestionTypeDto,
-  DecisionSummaryDto,
-} from '@/application/dtos/decision-summary'
+import type { DecisionSummaryDto, SelectionChangeDto } from '@/application/dtos/decision-summary'
 import type { MixViewDto } from '@/application/dtos/mix-view'
 import type { BudgetInput, ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
@@ -32,7 +29,7 @@ import { EvidenceDrawer } from './evidence-drawer'
 import { evidenceSubjectNames } from '@/presentation/view-models/evidence-subject-names'
 import { KpiStrip } from './kpi-strip'
 import { PeriodCostChart } from './period-cost-chart'
-import { QuestionTabs } from './question-tabs'
+import { RecommendedMixPanel, SavingsOpportunityList } from './recommended-mix-panel'
 import { CalculationFailure } from './scenario-gate'
 import { ScrollRegion } from './scroll-region'
 import { SensitivityChart } from './sensitivity-chart'
@@ -51,17 +48,15 @@ export interface SummaryServices {
 /** 공유 링크로 복원하는 화면 상태다. */
 export interface SummaryViewState {
   readonly viewMode: ViewMode
-  readonly questionType: DecisionQuestionTypeDto
 }
 
 interface DecisionSummaryScreenProps {
   readonly scenario: ScenarioInput
   readonly services: SummaryServices
   readonly initialViewMode?: ViewMode
-  readonly initialQuestion?: DecisionQuestionTypeDto
-  /** 보기나 질문을 바꿀 때마다 호출한다. 공유 저장소와 주소를 갱신하는 데 사용한다. */
+  /** 보기를 바꿀 때마다 호출한다. 공유 저장소와 주소를 갱신하는 데 사용한다. */
   readonly onStateChange?: (state: SummaryViewState) => void
-  /** 예산을 바꾸면 호출한다. 지정하지 않으면 예산을 입력할 수 없다. */
+  /** 예산이나 선택 조합을 바꾸면 호출한다. 지정하지 않으면 예산 입력과 추천 조합 적용을 할 수 없다. */
   readonly onScenarioChange?: (scenario: ScenarioInput) => void
   /** 가정을 바꾸는 화면(업무별 조합)의 주소다. */
   readonly editHref?: string
@@ -76,19 +71,15 @@ interface Loaded {
 }
 
 /**
- * 의사결정 요약 화면(시안 A)이다. 핵심 지표를 맨 위에 두고, 결정 질문의 결론과 결론이 달라지는 조건,
- * 기간별 비용과 가정별 영향 차트를 차례로 보여준다. 검토 보기에서는 결론 표시 조건 점검, 기간별 표,
+ * 의사결정 요약 화면(시안 A)이다. 핵심 지표를 맨 위에 두고, 선택 조합의 결론과 결론이 달라지는 조건, 추천 조합과
+ * 절감 기회, 기간별 비용과 가정별 영향 차트를 탭 없이 차례로 보여준다. 검토 보기에서는 비교 조건 점검, 기간별 표,
  * 가정 표, 근거 보기까지 보여준다. 두 보기는 같은 계산 결과를 사용한다.
  */
 export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
   const { scenario, services, onStateChange, onScenarioChange, onStartWithDefault } = props
-  const idPrefix = useId()
   const [loaded, setLoaded] = useState<Loaded>()
   const [error, setError] = useState<ScreenErrorDto>()
   const [viewMode, setViewMode] = useState<ViewMode>(props.initialViewMode ?? 'review')
-  const [question, setQuestion] = useState<DecisionQuestionTypeDto>(
-    props.initialQuestion ?? 'deployment_mix',
-  )
   const [evidenceTarget, setEvidenceTarget] = useState<SummaryEvidenceTarget>()
   const [editingBudget, setEditingBudget] = useState(false)
   const closeEvidence = useCallback(() => setEvidenceTarget(undefined), [])
@@ -118,8 +109,8 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
   }, [scenario, services])
 
   useEffect(() => {
-    onStateChange?.({ viewMode, questionType: question })
-  }, [viewMode, question, onStateChange])
+    onStateChange?.({ viewMode })
+  }, [viewMode, onStateChange])
 
   if (loaded === undefined) {
     return error === undefined ? (
@@ -135,10 +126,10 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
 
   const { overview, summary, mix } = loaded
   const review = viewMode === 'review'
-  const statement = summary.statements.find((item) => item.questionType === question)
+  // 요약 화면은 배포 방식 선택의 결론 1개를 표시한다. 질문 3개의 결론은 보고서와 JSON 호환을 위해 DTO에 유지한다.
+  const statement = summary.statements.find((item) => item.questionType === 'deployment_mix')
   const context = statementContextOf(summary, overview)
-  const tabId = (item: DecisionQuestionTypeDto) => `${idPrefix}-tab-${item}`
-  const panelId = `${idPrefix}-panel`
+  const range = periodRangeLabel(overview.periods)
   const periodLabel = (periodId: string) =>
     overview.periods.find((item) => item.periodId === periodId)?.label ?? periodId
   const span = periodSpanLabel(overview.periods)
@@ -152,6 +143,17 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
     onScenarioChange?.(withScenarioField(scenario, 'budget', budget))
   }
   const canEditBudget = review && onScenarioChange !== undefined
+  const applySelection =
+    onScenarioChange === undefined
+      ? undefined
+      : (changes: readonly SelectionChangeDto[]) =>
+          onScenarioChange({
+            ...scenario,
+            selection: {
+              ...scenario.selection,
+              ...Object.fromEntries(changes.map((item) => [item.workloadId, item.toOptionId])),
+            },
+          })
 
   return (
     <div className={styles.screen} data-view-mode={viewMode}>
@@ -177,8 +179,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
           onCancel={() => setEditingBudget(false)}
         />
       ) : null}
-      <div className={styles.questionBar}>
-        <QuestionTabs value={question} onChange={setQuestion} tabId={tabId} panelId={panelId} />
+      <div className={styles.toolbar}>
         <div className={styles.controls}>
           <ViewModeToggle value={viewMode} onChange={setViewMode} />
           {props.editHref === undefined ? null : (
@@ -189,12 +190,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
         </div>
       </div>
       <DashboardRow columns={[3, 1]}>
-        <div
-          role="tabpanel"
-          id={panelId}
-          aria-labelledby={tabId(question)}
-          className={styles.answer}
-        >
+        <section aria-label={COPY.summaryPage.answerLabel} className={styles.answer}>
           {statement === undefined ? null : (
             <>
               <Panel>
@@ -212,11 +208,27 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
               ) : null}
             </>
           )}
-        </div>
+        </section>
         <TippingPointCard
           {...(summary.tippingPoint === undefined ? {} : { tippingPoint: summary.tippingPoint })}
           optionName={context.optionName}
           periodLabel={periodLabel}
+        />
+      </DashboardRow>
+      <DashboardRow columns={[1, 1]}>
+        <RecommendedMixPanel
+          recommendedMix={summary.recommendedMix}
+          rangeLabel={range}
+          onApply={applySelection}
+          workloadName={context.workloadName}
+          optionName={context.optionName}
+        />
+        <SavingsOpportunityList
+          recommendedMix={summary.recommendedMix}
+          opportunities={summary.savingsOpportunities}
+          onApply={applySelection}
+          workloadName={context.workloadName}
+          optionName={context.optionName}
         />
       </DashboardRow>
       <DashboardRow columns={[7, 5]}>

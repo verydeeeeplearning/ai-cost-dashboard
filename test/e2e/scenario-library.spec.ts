@@ -110,7 +110,7 @@ test.describe('시나리오 저장·불러오기', () => {
     const yearOnePreset = page
       .getByRole('group', { name: '연차 사용량' })
       .getByRole('button', { name: /^1년차 / })
-    const summaryHeadline = page.getByRole('tabpanel').locator('h3')
+    const summaryHeadline = page.getByRole('region', { name: '결론' }).locator('h3')
     const experimentsBase = page
       .getByRole('region', { name: '실험 결과 요약' })
       .getByText(/^\$[\d.]+M$/)
@@ -137,7 +137,6 @@ test.describe('시나리오 저장·불러오기', () => {
     await expect(page.getByTestId('selected-total')).toHaveText('$1.79M')
 
     await nav.getByRole('link', { name: '의사결정 요약' }).click()
-    await page.getByRole('tab', { name: '필요 예산' }).click()
     await expect(summaryHeadline).toContainText('$1.79M')
     await loadSaved()
     await expect(summaryHeadline).toContainText('$1.71M')
@@ -216,7 +215,7 @@ test.describe('시나리오 저장·불러오기', () => {
     await expect(bar(page).getByRole('status', { name: '작업 상태' })).toHaveText(
       "'복구용' 시나리오를 불러왔다.",
     )
-    await expect(page.getByRole('tablist', { name: '결정 질문' })).toBeVisible()
+    await expect(page.getByRole('region', { name: '추천 조합' })).toBeVisible()
     await expect(bar(page).getByRole('button', { name: 'CSV 내보내기' })).toBeVisible()
   })
 })

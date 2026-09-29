@@ -1,16 +1,17 @@
-import type { DecisionQuestionTypeDto } from '@/application/dtos/decision-summary'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 
 export const SHARE_STATE_VERSION = 1
 
 export type ViewMode = 'review' | 'presentation'
 
-/** 공유 링크로 복원하는 화면 상태다. 시나리오 입력과 조합 선택을 모두 포함한다. */
+/**
+ * 공유 링크로 복원하는 화면 상태다. 시나리오 입력과 조합 선택을 모두 포함한다. 2C-H 이전 주소의 결정 질문 값
+ * (questionType)은 요약 화면이 탭 없이 결론 1개를 표시하므로 읽기만 하고 버린다.
+ */
 export interface ShareState {
   readonly version: typeof SHARE_STATE_VERSION
   readonly scenario: ScenarioInput
   readonly viewMode?: ViewMode
-  readonly questionType?: DecisionQuestionTypeDto
 }
 
 export interface ShareStateCodec {

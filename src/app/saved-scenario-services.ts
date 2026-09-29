@@ -36,14 +36,8 @@ function clerk(): BrowserClerk | undefined {
 }
 function readView(): ScenarioView {
   const query = new URLSearchParams(window.location.search)
-  const viewMode = query.get('viewMode'),
-    questionType = query.get('questionType')
-  return {
-    ...(viewMode === 'review' || viewMode === 'presentation' ? { viewMode } : {}),
-    ...(questionType === 'budget' || questionType === 'deployment_mix' || questionType === 'savings'
-      ? { questionType }
-      : {}),
-  }
+  const viewMode = query.get('viewMode')
+  return viewMode === 'review' || viewMode === 'presentation' ? { viewMode } : {}
 }
 
 /** 개정본을 요청할 때만 Clerk 세션 준비를 기다리며, 방문자의 기본 계산은 즉시 시작한다. */

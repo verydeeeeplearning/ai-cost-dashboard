@@ -7,7 +7,7 @@ const WIDE_VIEWPORTS = [
 ] as const
 
 const ROUTES: readonly { readonly path: string; readonly ready: (page: Page) => Locator }[] = [
-  { path: '/', ready: (page) => page.getByRole('tablist', { name: '결정 질문' }) },
+  { path: '/', ready: (page) => page.getByRole('region', { name: '추천 조합' }) },
   { path: '/mix', ready: (page) => page.getByTestId('mix-results') },
   { path: '/crossover', ready: (page) => page.getByRole('group', { name: '연차 사용량' }) },
   { path: '/experiments', ready: (page) => page.getByRole('region', { name: '실험 설정' }) },
@@ -129,7 +129,7 @@ test.describe('요약 화면 배치', () => {
     await page.setViewportSize({ width: 1920, height: 1080 })
     await page.goto('/')
     await expect(page.getByRole('region', { name: '핵심 지표' })).toBeVisible()
-    await expect(page.getByRole('tabpanel').locator('h3')).toBeVisible()
+    await expect(page.getByRole('region', { name: '결론' }).locator('h3')).toBeVisible()
 
     const layout = await page.evaluate(() => {
       const bottom = (element: Element | null) => element?.getBoundingClientRect().bottom ?? NaN
@@ -143,7 +143,7 @@ test.describe('요약 화면 배치', () => {
       })
       return {
         kpiBottom: bottom(document.querySelector('[aria-label="핵심 지표"]')),
-        headlineBottom: bottom(document.querySelector('[role="tabpanel"] h3')),
+        headlineBottom: bottom(document.querySelector('[aria-label="결론"] h3')),
         rows,
       }
     })

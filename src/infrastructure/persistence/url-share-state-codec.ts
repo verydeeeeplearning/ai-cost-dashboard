@@ -21,6 +21,7 @@ const shareStateSchema = z.strictObject({
   version: z.literal(SHARE_STATE_VERSION),
   scenario: scenarioInputSchema,
   viewMode: z.enum(['review', 'presentation']).optional(),
+  // 2C-H 이전 주소와의 호환을 위해 결정 질문 값을 허용하고, 해석 결과에서는 제외한다.
   questionType: z.enum(DECISION_QUESTION_TYPES).optional(),
 })
 
@@ -50,7 +51,8 @@ export class UrlShareStateCodec implements ShareStateCodec {
     if (!parsed.success) {
       throw invalid(issuesOf(parsed.error))
     }
-    return parsed.data
+    const { version, scenario, viewMode } = parsed.data
+    return { version, scenario, ...(viewMode === undefined ? {} : { viewMode }) }
   }
 }
 

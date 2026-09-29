@@ -1,0 +1,96 @@
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.difference {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.difference[data-tone='lower'] {
+  color: var(--good-ink);
+}
+
+.changes {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 2px;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.apply {
+  justify-self: start;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  cursor: pointer;
+}
+
+.note {
+  font-size: 12.5px;
+}
+
+.opportunities {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+.opportunity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+
+.opportunity:first-child {
+  font-weight: 600;
+}
+
+.opportunityText {
+  min-width: 0;
+  color: var(--ink);
+}
+
+.reduction {
+  font-family: var(--font-mono);
+  color: var(--good-ink);
+  white-space: nowrap;
+}
+
+.rowApply {
+  font: inherit;
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .opportunity {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .rowApply {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}

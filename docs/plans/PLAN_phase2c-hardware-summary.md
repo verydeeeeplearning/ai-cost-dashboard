@@ -312,17 +312,17 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 
 **RED**
 
-- [ ] Test 2.8: `test/unit/presentation/components/decision-summary-screen.test.tsx`. 탭 역할(`tablist`)이 없고, 결론, 추천 조합 비교, 절감 기회 목록, 확인 목록, 전환 조건이 한 화면에 있어야 한다. '추천 조합 적용' 버튼은 시나리오 선택을 추천 조합으로 바꿔야 한다.
-- [ ] Test 2.9: `test/integration/infrastructure/url-share-state-codec.test.ts`. 질문 값(`budget`, `deployment_mix`, `savings`)이 있는 기존 주소를 오류 없이 읽고, 새 주소는 질문 값을 기록하지 않아야 한다.
-- [ ] Test 2.10: `test/e2e/decision-summary.spec.ts`. 추천 조합을 적용하면 필요 예산이 $1.74M에서 감소하고, 조합 화면의 리서치 행 선택이 바뀌어야 한다.
+- [x] Test 2.8: `test/unit/presentation/components/decision-summary-screen.test.tsx`. 탭 역할(`tablist`)이 없고, 결론, 추천 조합 비교, 절감 기회 목록, 확인 목록, 전환 조건이 한 화면에 있어야 한다. '추천 조합 적용' 버튼은 시나리오 선택을 추천 조합으로 바꿔야 한다.
+- [x] Test 2.9: `test/integration/infrastructure/url-share-state-codec.test.ts`. 질문 값(`budget`, `deployment_mix`, `savings`)이 있는 기존 주소를 오류 없이 읽고, 새 주소는 질문 값을 기록하지 않아야 한다.
+- [x] Test 2.10: `test/e2e/decision-summary.spec.ts`. 추천 조합을 적용하면 필요 예산이 $1.74M에서 감소하고, 조합 화면의 리서치 행 선택이 바뀌어야 한다.
 
 **GREEN**
 
-- [ ] Task 2.11: `QuestionTabs`를 요약 화면에서 제거하고, 추천 조합 패널과 절감 기회 패널을 추가한다. 1920×1080에서 결론과 추천 조합이 첫 화면에 보여야 한다.
+- [x] Task 2.11: `QuestionTabs`를 요약 화면에서 제거하고, 추천 조합 패널과 절감 기회 패널을 추가한다. 1920×1080에서 결론과 추천 조합이 첫 화면에 보여야 한다.
 
 **REFACTOR**
 
-- [ ] Task 2.12: 사용하지 않는 탭 컴포넌트와 문구를 제거하고, 저장 보고서(`stored-report.tsx`)의 질문 표시를 확인한다.
+- [x] Task 2.12: 사용하지 않는 탭 컴포넌트와 문구를 제거하고, 저장 보고서(`stored-report.tsx`)의 질문 표시를 확인한다.
 
 #### Quality Gate
 
@@ -701,3 +701,8 @@ Overall: 0%
 - 2026-09-29 2-2 RED: `compose-decision-summary.test.ts`의 3개(추천 조합, 절감 기회 순서, 이미 최저 비용인 선택 조합)가 필드가 없어 실패했다.
 - 2026-09-29 2-2 GREEN: 요약 DTO의 필드 이름은 계획의 `recommendation` 대신 `recommendedMix`로 정했다. 결론 항목(`statements[].recommendation`)과 이름이 같으면 두 값을 혼동할 수 있기 때문이다. `savingsOpportunities`는 추천 조합과 같은 후보 규칙을 사용하며, 합성 시나리오에서 감소액 순서는 analysis→api-balanced $16,440, chat→gpu-rental $10,800, analysis→api-flagship $6,720, chat→api-balanced $5,400이다. 결과 문서(JSON 내보내기)에는 두 필드를 추가하지 않으므로 결과 해시는 바뀌지 않는다.
 - 2026-09-29 2-2 REFACTOR: 결론 문장과 지표 카드에서 반복하던 부호 제거 표기를 `formatMagnitude`로 정리했다.
+- 2026-09-29 단계 1 Quality Gate: 품질 명령 11개가 통과했다. 9e6bdb3 기준 별도 작업 폴더에서 typecheck, lint, format:check, lint:arch, db:check, test:coverage, build, check:static, 공개 E2E 194개, audit(취약점 0건)이 통과했고, 플랫폼 E2E 33개는 `.env.local`이 있는 원래 폴더에서 fd17679 기준으로 통과했다. 5개 해상도 캡처(요약, 조합, 보고서)에서 가로 넘침은 없었다.
+- 2026-09-29 작업 사고 기록: 변경 전 코드와 결과를 비교하려고 만든 임시 작업 폴더에 `node_modules` 연결(junction)을 두었고, `git worktree remove --force`가 연결을 따라가 원래 폴더의 `node_modules` 대부분을 삭제했다. `pnpm install --frozen-lockfile --force`로 복구했고, 소스와 커밋에는 영향이 없었다. 임시 폴더 `C:UsersaquapDesktopacd-h0`의 남은 파일은 삭제 권한이 없어 남겨 두었다.
+- 2026-09-29 2-3 RED: 요약 화면 시험 16개(탭 대신 추천 조합 영역을 기다리는 시험 포함)와 공유 코덱 시험 3개(질문 값 무시)가 실패했다.
+- 2026-09-29 2-3 GREEN: 요약 화면에서 질문 탭을 제거하고, 배포 방식 선택의 결론 1개, 추천 조합 패널, 절감 기회 목록(첫 행은 추천 조합 전체)을 한 화면에 표시한다. 추천 조합 적용과 절감 기회의 행별 적용은 시나리오의 선택만 바꾼다. 공유 코덱은 기존 주소의 `questionType`을 오류 없이 읽고 결과에서 제외하며, 화면 상태와 저장 주소도 질문 값을 기록하지 않는다. 1920×1080 첫 화면에 결론과 추천 조합이 함께 보인다.
+- 2026-09-29 2-3 REFACTOR: `QuestionTabs` 컴포넌트, 스타일, 시험과 '결정 질문' 문구를 제거했다. 보고서와 저장 보고서는 질문 3개의 결론을 계속 표시하므로 `statements`와 질문 이름 문구는 유지했다. 공개 E2E 6개 파일의 탭 선택자를 결론 영역과 추천 조합 영역으로 바꿨다.

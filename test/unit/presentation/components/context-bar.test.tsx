@@ -230,17 +230,13 @@ describe('ContextBar', () => {
       status: 'ready',
       scenario: syntheticScenario(),
       viewMode: 'presentation',
-      questionType: 'savings',
     })
 
     // Act
     await user.click(screen.getByRole('button', { name: '공유 링크 만들기' }))
 
     // Assert
-    expect(buildShareUrl).toHaveBeenCalledWith(syntheticScenario(), {
-      viewMode: 'presentation',
-      questionType: 'savings',
-    })
+    expect(buildShareUrl).toHaveBeenCalledWith(syntheticScenario(), { viewMode: 'presentation' })
     expect(screen.getByRole('textbox', { name: '공유 링크' })).toHaveValue(
       'https://example.test/?s=shared',
     )

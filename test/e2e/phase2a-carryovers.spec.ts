@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test'
 test('요약 재계산 실패의 현재 표시와 흐림 표시를 비교용으로 캡처한다', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1080 })
   await page.goto('/')
-  await expect(page.getByRole('tabpanel').locator('h3')).toBeVisible()
+  await expect(page.getByRole('region', { name: '결론' }).locator('h3')).toBeVisible()
   await page.evaluate(() => {
     const encode = TextEncoder.prototype.encode
     TextEncoder.prototype.encode = function (input) {

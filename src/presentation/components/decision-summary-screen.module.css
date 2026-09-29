@@ -9,17 +9,10 @@
   color: var(--warn-ink);
 }
 
-.questionBar {
+/* 보기 방식 전환과 가정 변경 링크를 오른쪽에 둔다. */
+.toolbar {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8px 16px;
-  border-bottom: 1px solid var(--line);
-}
-
-.questionBar [role='tablist'] {
-  border-bottom: 0;
+  justify-content: flex-end;
 }
 
 .controls {

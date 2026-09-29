@@ -11,20 +11,18 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import type { DecisionQuestionTypeDto } from '@/application/dtos/decision-summary'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { RevisionDetailDto } from '@/application/platform/dtos/projects'
 import type { ViewMode } from '@/application/ports/share-state-codec'
 import { COPY } from '@/presentation/copy'
 import { UNEXPECTED_ERROR, type ScreenErrorDto } from '@/presentation/view-models/screen-result'
 
-/** 요약 화면의 보기 방식과 결정 질문이다. 주소와 공유 링크에 시나리오와 함께 기록한다. */
+/** 요약 화면의 보기 방식이다. 주소와 공유 링크에 시나리오와 함께 기록한다. */
 export interface ScenarioView {
   readonly viewMode?: ViewMode
-  readonly questionType?: DecisionQuestionTypeDto
 }
 
-/** 공유 링크나 기본값에서 복원한 화면 상태다. 보기 방식과 결정 질문은 공유 링크에만 있다. */
+/** 공유 링크나 기본값에서 복원한 화면 상태다. 보기 방식은 공유 링크에만 있다. */
 export interface ReadyScenario extends ScenarioView {
   readonly status: 'ready'
   readonly scenario: ScenarioInput
@@ -101,10 +99,7 @@ const ScenarioStoreContext = createContext<ScenarioStore | undefined>(undefined)
 
 /** 준비된 시나리오의 보기 상태만 모은다. 값이 없는 항목은 넣지 않는다. */
 export function viewOf(state: ReadyScenario): ScenarioView {
-  return {
-    ...(state.viewMode === undefined ? {} : { viewMode: state.viewMode }),
-    ...(state.questionType === undefined ? {} : { questionType: state.questionType }),
-  }
+  return state.viewMode === undefined ? {} : { viewMode: state.viewMode }
 }
 
 interface ScenarioStoreProviderProps {
@@ -264,8 +259,7 @@ export function ScenarioStoreProvider({
 
   const setView = useCallback((view: Required<ScenarioView>) => {
     setStore((current) =>
-      current.load.status !== 'ready' ||
-      (current.load.viewMode === view.viewMode && current.load.questionType === view.questionType)
+      current.load.status !== 'ready' || current.load.viewMode === view.viewMode
         ? current
         : { ...current, load: { ...current.load, ...view }, changes: current.changes + 1 },
     )

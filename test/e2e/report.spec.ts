@@ -76,12 +76,9 @@ test.describe('검토 보고서 화면', () => {
     page,
   }) => {
     await page.goto('/')
-    await expect(page.getByRole('tab', { name: '배포 방식 선택' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    )
+    await expect(page.getByRole('region', { name: '추천 조합' })).toBeVisible()
     const record = await barRunId(page).textContent()
-    const headline = await page.getByRole('tabpanel').locator('h3').textContent()
+    const headline = await page.getByRole('region', { name: '결론' }).locator('h3').textContent()
 
     await page
       .getByRole('navigation', { name: '화면' })
