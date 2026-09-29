@@ -217,3 +217,41 @@ export class FakeGpuPriceCatalogRepository implements GpuPriceCatalogRepository 
     return this.catalog
   }
 }
+
+const ONE_K = { isl: 1024, osl: 1024 }
+
+/**
+ * 하드웨어 비교 시험의 스냅숏이다. 1k/1k에서 alpha-bench는 B200 구성 2개(추측 디코딩 없음 20~60, MTP 25~90)와
+ * H100 1개를 FP8로, MI355X 1개를 FP4로 측정했다. 운영점 30에서 B200 MTP는 1,360, 추측 디코딩 없음은 1,000, H100은
+ * 400토큰/초다. 8k/1k에서는 alpha-bench의 B200과 omega-bench의 MI355X를 측정했다.
+ */
+export const comparisonCurves = Object.freeze({
+  plainB200: syntheticCurve(ONE_K),
+  mtpB200: syntheticCurve({ ...ONE_K, specDecoding: 'mtp', date: '2026-09-18' }, [
+    ['25', '1500', 64],
+    ['50', '800', 16],
+    ['90', '300', 4],
+  ]),
+  h100: syntheticCurve({ ...ONE_K, hardwareId: 'h100', date: '2026-09-18' }, [
+    ['20', '500', 64],
+    ['40', '300', 16],
+  ]),
+})
+
+export function comparisonSnapshot(): BenchmarkSnapshot {
+  return syntheticSnapshot({
+    curves: [
+      comparisonCurves.plainB200,
+      comparisonCurves.mtpB200,
+      comparisonCurves.h100,
+      syntheticCurve({ ...ONE_K, hardwareId: 'mi355x', precision: 'fp4', date: '2026-09-25' }),
+      syntheticCurve({}),
+      syntheticCurve({
+        model: 'omega-bench',
+        hardwareId: 'mi355x',
+        precision: 'fp4',
+        date: '2026-09-25',
+      }),
+    ],
+  })
+}

@@ -1,0 +1,285 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
+import type { HardwareComparisonSettings } from '@/application/dtos/hardware-comparison-view'
+import { CompareHardware } from '@/application/use-cases/compare-hardware'
+import {
+  HardwareComparisonScreen,
+  type HardwareScreenState,
+} from '@/presentation/components/hardware-comparison-screen'
+import type { ChartHandlers, ChartLoader } from '@/presentation/components/hardware-curve-chart'
+import type { HardwareChartSpec } from '@/presentation/view-models/hardware-curve-chart'
+import {
+  FakeHasher,
+  FakeReferenceDataRepository,
+  syntheticRelease,
+  syntheticScenario,
+} from '../../../support/application'
+import {
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeGpuPriceCatalogRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+
+/** 그래프 라이브러리 대신 그린 설정을 기록하고, 사용자가 그래프를 누르거나 범례를 고른 것처럼 호출한다. */
+function fakeChart() {
+  const renders: HardwareChartSpec[] = []
+  let handlers: ChartHandlers | undefined
+  const resetZoom = vi.fn()
+  const loader: ChartLoader = async () => ({
+    mount: (_element, chartHandlers) => {
+      handlers = chartHandlers
+      return {
+        render: (spec) => {
+          renders.push(spec)
+        },
+        resetZoom,
+        resize: () => {},
+        dispose: () => {},
+      }
+    },
+  })
+  return {
+    loader,
+    renders,
+    resetZoom,
+    last: () => renders.at(-1),
+    pick: (x: number) => handlers?.onPick(x),
+    toggle: (hardwareId: string, visible: boolean) => handlers?.onLegendToggle(hardwareId, visible),
+  }
+}
+
+/** 월 40B토큰, 운영점 30, H100 참고 추정가 적용이다. B200 $44,800, A100 $59,400, H100 $75,460 순서다. */
+const LARGE: HardwareComparisonSettings = {
+  monthlyTokens: '40000000000',
+  operatingPoint: '30',
+  hardware: { h100: { useReference: true } },
+}
+
+function setup(
+  options: {
+    readonly settings?: HardwareComparisonSettings
+    readonly loader?: ChartLoader
+  } = {},
+) {
+  const useCase = new CompareHardware({
+    referenceData: new FakeReferenceDataRepository(syntheticRelease()),
+    hasher: new FakeHasher(),
+    benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+    candidates: new FakeSelfHostCandidateRepository(),
+    prices: new FakeGpuPriceCatalogRepository(),
+  })
+  const calls: HardwareComparisonSettings[] = []
+  const states: HardwareScreenState[] = []
+  const chart = fakeChart()
+  render(
+    <HardwareComparisonScreen
+      initialScenario={syntheticScenario()}
+      services={{
+        compareHardware: (input, settings) => {
+          calls.push(settings)
+          return useCase.execute(input, settings)
+        },
+      }}
+      initialState={{ settings: options.settings ?? LARGE }}
+      onStateChange={(state) => states.push(state)}
+      chartLoader={options.loader ?? chart.loader}
+    />,
+  )
+  return { calls, states, chart, user: userEvent.setup() }
+}
+
+const valuesPanel = () => screen.getByRole('region', { name: /운영점 .*토큰\/초에서 읽은 값/ })
+const rowNames = () =>
+  within(valuesPanel())
+    .getAllByRole('listitem')
+    .map((item) => item.getAttribute('data-hardware'))
+
+describe('HardwareComparisonScreen 조건과 그래프', () => {
+  it('조건 막대에 대상 업무, 모델, 측정 길이, 정밀도, 운영점 입력(숫자와 슬라이더)을 표시한다', async () => {
+    // Arrange
+    setup()
+
+    // Assert
+    const conditions = await screen.findByRole('region', { name: '비교 조건' })
+    expect(within(conditions).getByLabelText('대상 업무')).toHaveValue('chat')
+    expect(within(conditions).getByLabelText('모델')).toHaveValue('alpha-bench')
+    expect(within(conditions).getByLabelText('측정 길이')).toHaveValue('')
+    expect(within(conditions).getByLabelText('정밀도')).toHaveValue('fp8')
+    expect(within(conditions).getByRole('spinbutton', { name: '운영점(토큰/초)' })).toHaveValue(30)
+    expect(within(conditions).getByRole('slider', { name: '운영점 조절' })).toHaveValue('30')
+    expect(
+      within(conditions).getByText(/업무 길이 1,000·1,000토큰에 가장 가까운 1k\/1k/),
+    ).toBeTruthy()
+  })
+
+  it('지표 선택 버튼 3개로 그래프의 세로축 지표를 바꾼다', async () => {
+    // Arrange
+    const { chart, user } = setup()
+    await waitFor(() => expect(chart.last()?.metric).toBe('throughput'))
+    const group = screen.getByRole('group', { name: '세로축 지표' })
+    const buttons = within(group).getAllByRole('button')
+
+    // Act
+    await user.click(within(group).getByRole('button', { name: '1M 토큰당 비용' }))
+
+    // Assert
+    expect(buttons.map((button) => button.textContent)).toEqual([
+      'GPU당 처리량',
+      '1M 토큰당 비용',
+      '$1당 토큰',
+    ])
+    expect(within(group).getByRole('button', { name: '1M 토큰당 비용' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await waitFor(() => expect(chart.last()?.metric).toBe('costPerMillion'))
+  })
+
+  it('구간별 최저 비용 띠와 화면 낭독기용 요약, 측정 출처를 그래프 아래에 표시한다', async () => {
+    // Arrange
+    setup()
+
+    // Assert
+    const band = await screen.findByRole('list', { name: '응답 속도 구간별 최저 비용' })
+    expect(within(band).getByText('20~25 H100')).toBeTruthy()
+    expect(within(band).getByText('25~90 B200')).toBeTruthy()
+    expect(screen.getByText(/GPU당 처리량 곡선 2개다/)).toBeTruthy()
+    expect(
+      screen.getByText(/SemiAnalysis InferenceX™ · 2026-09-29 조회 · 스냅숏 inferencex-2026-09-29/),
+    ).toBeTruthy()
+  })
+
+  it('그래프를 누른 위치를 운영점으로 사용하고, 범례에서 숨긴 하드웨어를 그래프 설정과 화면 상태에 기록한다', async () => {
+    // Arrange
+    const { chart, calls, states } = setup()
+    await waitFor(() => expect(chart.renders.length).toBeGreaterThan(0))
+
+    // Act
+    chart.pick(44.6)
+    chart.toggle('h100', false)
+
+    // Assert
+    await waitFor(() => expect(calls.at(-1)?.operatingPoint).toBe('45'))
+    await waitFor(() =>
+      expect(chart.last()?.series.find(({ hardwareId }) => hardwareId === 'h100')?.hidden).toBe(
+        true,
+      ),
+    )
+    expect(states.at(-1)).toMatchObject({ hidden: ['h100'], settings: { operatingPoint: '45' } })
+  })
+
+  it('원래 크기 복원 단추는 그래프의 확대를 되돌린다', async () => {
+    // Arrange
+    const { chart, user } = setup()
+    await waitFor(() => expect(chart.renders.length).toBeGreaterThan(0))
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '원래 크기로 보기' }))
+
+    // Assert
+    expect(chart.resetZoom).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('HardwareComparisonScreen 운영점 값', () => {
+  it('운영점 값 영역은 그래프와 같은 패널 안에 있고, 월 비용이 낮은 순서로 GPU 수와 월 비용을 표시한다', async () => {
+    // Arrange
+    setup()
+
+    // Assert
+    const panel = await screen.findByRole('region', { name: 'GPU 하드웨어 곡선' })
+    expect(within(panel).getByRole('region', { name: '운영점 30토큰/초에서 읽은 값' })).toBeTruthy()
+    expect(rowNames()).toEqual(['b200', 'a100', 'h100'])
+    const b200 = within(valuesPanel()).getAllByRole('listitem')[0] as HTMLElement
+    expect(within(b200).getByText('GPU 15개')).toBeTruthy()
+    expect(within(b200).getByText('$44,800/월')).toBeTruthy()
+  })
+
+  it('운영점을 바꾸면 값과 순서가 바뀌고, 측정 범위 밖 하드웨어는 값을 계산하지 않는다', async () => {
+    // Arrange
+    const { user } = setup()
+    const input = await screen.findByRole('spinbutton', { name: '운영점(토큰/초)' })
+
+    // Act
+    await user.clear(input)
+    await user.type(input, '80')
+
+    // Assert: B200은 80에서 425토큰/초라 GPU 48개가 필요하고, H100의 측정 범위는 20~40이다.
+    await screen.findByRole('region', { name: '운영점 80토큰/초에서 읽은 값' })
+    expect(rowNames()).toEqual(['a100', 'b200', 'h100'])
+    const h100 = within(valuesPanel()).getAllByRole('listitem')[2] as HTMLElement
+    expect(within(h100).getByText('측정 범위 밖(20~40토큰/초)')).toBeTruthy()
+  })
+
+  it('근사값, 가격 입력 필요, 추정 처리량 상태를 문구로 표시한다', async () => {
+    // Arrange
+    setup({ settings: { operatingPoint: '30' } })
+
+    // Assert
+    await screen.findByRole('region', { name: '운영점 30토큰/초에서 읽은 값' })
+    const items = within(valuesPanel()).getAllByRole('listitem')
+    const byId = (id: string) =>
+      items.find((item) => item.getAttribute('data-hardware') === id) as HTMLElement
+    expect(within(byId('b200')).getByText('근사값')).toBeTruthy()
+    expect(within(byId('h100')).getByText('가격 입력 필요')).toBeTruthy()
+    expect(within(byId('a100')).getByText('추정 처리량')).toBeTruthy()
+  })
+
+  it('가격 출처를 표시하고, 가격 항목 선택, 조직 견적 입력, 참고 추정가 적용을 조작 값으로 보낸다', async () => {
+    // Arrange
+    const { calls, user } = setup({ settings: { operatingPoint: '30' } })
+    await screen.findByRole('region', { name: '운영점 30토큰/초에서 읽은 값' })
+    const byId = (id: string) =>
+      within(valuesPanel())
+        .getAllByRole('listitem')
+        .find((item) => item.getAttribute('data-hardware') === id) as HTMLElement
+    expect(within(byId('b200')).getByText('공개 임대 가격 · Lambda · 2026-09-29 조회')).toBeTruthy()
+
+    // Act
+    await user.selectOptions(within(byId('b200')).getByLabelText('B200 가격'), 'cloud-b200-8x')
+    await user.click(within(byId('h100')).getByRole('checkbox', { name: 'H100 참고 추정가 적용' }))
+    await user.type(within(byId('a100')).getByLabelText('A100 조직 견적(USD/GPU·시간)'), '1.5')
+
+    // Assert
+    await waitFor(() =>
+      expect(calls.at(-1)?.hardware).toEqual({
+        b200: { entryId: 'cloud-b200-8x' },
+        h100: { useReference: true },
+        a100: { orgQuote: '1.5' },
+      }),
+    )
+    await waitFor(() =>
+      expect(
+        within(byId('h100')).getByText('참고 추정가(SemiAnalysis) · 2026-09-29 조회'),
+      ).toBeTruthy(),
+    )
+  })
+
+  it('같은 등급 API 대안의 월 비용을 비교 기준으로 표시한다', async () => {
+    // Arrange
+    setup()
+
+    // Assert
+    expect(
+      await screen.findByText('같은 등급 API 중 가장 낮은 월 비용: API api-balanced $30,000/월'),
+    ).toBeTruthy()
+  })
+})
+
+describe('HardwareComparisonScreen 그래프를 불러오지 못한 경우', () => {
+  it('대체 문구와 운영점 값 영역을 표시하고 화면 오류가 발생하지 않는다', async () => {
+    // Arrange
+    setup({ loader: () => Promise.reject(new Error('chunk load failed')) })
+
+    // Assert
+    expect(
+      await screen.findByText(
+        '그래프를 불러오지 못했다. 운영점 값과 구간별 최저 비용은 계속 확인할 수 있다.',
+      ),
+    ).toBeTruthy()
+    expect(valuesPanel()).toBeTruthy()
+    expect(rowNames()).toEqual(['b200', 'a100', 'h100'])
+  })
+})

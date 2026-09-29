@@ -3,7 +3,7 @@ import type { MeDto, OrganizationSummary } from '@/application/platform/dtos/me'
 import { COPY } from '@/presentation/copy'
 import styles from './nav-rail.module.css'
 
-type RouteIcon = 'summary' | 'mix' | 'crossover' | 'experiments' | 'catalog' | 'report'
+type RouteIcon = 'summary' | 'mix' | 'crossover' | 'hardware' | 'experiments' | 'catalog' | 'report'
 
 /** 이동 막대에 표시하는 화면이다. */
 export const NAV_ROUTES: readonly {
@@ -14,6 +14,7 @@ export const NAV_ROUTES: readonly {
   { path: '/', label: COPY.nav.summary, icon: 'summary' },
   { path: '/mix', label: COPY.nav.mix, icon: 'mix' },
   { path: '/crossover', label: COPY.nav.crossover, icon: 'crossover' },
+  { path: '/hardware', label: COPY.nav.hardware, icon: 'hardware' },
   { path: '/experiments', label: COPY.nav.experiments, icon: 'experiments' },
   { path: '/catalog', label: COPY.nav.catalog, icon: 'catalog' },
   { path: '/report', label: COPY.nav.report, icon: 'report' },
@@ -175,6 +176,11 @@ function RouteGlyph({ icon }: { readonly icon: RouteIcon }) {
         </>
       ) : icon === 'crossover' ? (
         <path d="M1.5 14.5h13M2.5 12l4-5 3 3 4.5-7" />
+      ) : icon === 'hardware' ? (
+        <>
+          <rect x="4" y="4" width="8" height="8" rx="1" />
+          <path d="M6 1.5V4M10 1.5V4M6 12v2.5M10 12v2.5M1.5 6H4M1.5 10H4M12 6h2.5M12 10h2.5" />
+        </>
       ) : icon === 'catalog' ? (
         <>
           <path d="M6 3h8.5M6 8h8.5M6 13h8.5" />

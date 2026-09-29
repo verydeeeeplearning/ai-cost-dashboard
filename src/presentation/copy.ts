@@ -64,6 +64,7 @@ export const AUDIT_ACTION_LABELS = {
 /** 미산정·적용 불가 사유 코드의 설명이다. */
 export const REASON_LABELS: Readonly<Record<string, string>> = {
   MISSING_PRICE: '단가 없음',
+  OUT_OF_MEASURED_RANGE: '측정 범위 밖',
   MISSING_REQUEST_COUNT: '요청당 비용의 요청 수 미확인',
   PRICE_MISSING: '평가 조건에 맞는 가격 없음',
   PRICE_AMBIGUOUS: '평가 조건에 맞는 가격 중복',
@@ -681,6 +682,7 @@ export const COPY = {
     summary: '의사결정 요약',
     mix: '업무별 조합',
     crossover: '전환 지점',
+    hardware: 'GPU 하드웨어 비교',
     experiments: '비용 절감 실험',
     catalog: '모델·가격 목록',
     report: '검토 보고서',
@@ -1142,6 +1144,140 @@ export const COPY = {
       '처리량 곡선이 없어 목표 응답 속도를 반영하지 못했다. 측정값을 가져와 곡선을 적용한다.',
     responseTargetsCurveReplaced:
       '분석 조건의 처리량 값이 처리량 곡선을 대체해 목표 응답 속도를 반영하지 못했다. 되돌리기를 선택하면 곡선을 다시 사용한다.',
+  },
+  hardwarePage: {
+    title: 'GPU 하드웨어 비교',
+    description:
+      '모델과 업무 조건을 정하면 SemiAnalysis InferenceX™의 측정 곡선으로 하드웨어별 GPU당 처리량과 비용을 비교한다. 필요 GPU 수와 월 비용은 그래프의 운영점에서 읽은 값이다.',
+    loading: '하드웨어 비교를 계산하는 중이다.',
+    failed: (code: string, message: string) =>
+      `하드웨어 비교를 계산할 수 없다(${code}): ${message}`,
+    status: '비교 상태',
+    calculating: '다시 계산하는 중이다.',
+    invalid: '입력 오류가 있어 이전 입력 기준 결과를 표시한다.',
+    axisX: '사용자당 응답 속도(토큰/초)',
+    metrics: {
+      throughput: 'GPU당 처리량',
+      costPerMillion: '1M 토큰당 비용',
+      tokensPerDollar: '$1당 토큰',
+    },
+    axisY: {
+      throughput: 'GPU당 처리량(토큰/초)',
+      costPerMillion: '1M 토큰당 GPU 비용(USD, 가동률 100%)',
+      tokensPerDollar: '$1당 토큰(가동률 100%)',
+    },
+    tooltipValue: {
+      throughput: (value: string) => `GPU당 ${value}토큰/초`,
+      costPerMillion: (value: string) => `1M 토큰당 ${value}`,
+      tokensPerDollar: (value: string) => `$1당 ${value}토큰`,
+    },
+    speed: (value: string) => `${value}토큰/초`,
+    concurrency: (count: number) => `동시 사용자 ${count}`,
+    measuredAt: (date: string) => `측정일 ${date}`,
+    measurementSource: (name: string, date: string) => `${name} · ${date} 조회`,
+    disaggregated: '분리 구성',
+    operatingPointMark: (value: string) => `운영점 ${value}`,
+    noMeasurement: '측정 없음',
+    rangeItem: (from: string, to: string, name: string) => `${from}~${to} ${name}`,
+    crossing: (value: string, from: string, to: string) => `${value}토큰/초에서 ${from} → ${to}`,
+    summary: (
+      metric: string,
+      count: number,
+      ranges: string,
+      envelope: string | undefined,
+      operatingPoint: string,
+    ) =>
+      [
+        `${metric} 곡선 ${count}개다.`,
+        count > 0 ? `측정 범위는 ${ranges}토큰/초다.` : '',
+        envelope === undefined
+          ? '가격을 적용한 측정 하드웨어가 없어 구간별 최저 비용을 계산하지 않았다.'
+          : `구간별 최저 비용은 ${envelope}이다.`,
+        `운영점은 ${operatingPoint}토큰/초다.`,
+      ]
+        .filter((sentence) => sentence !== '')
+        .join(' '),
+    rangeOf: (name: string, from: string, to: string) => `${name} ${from}~${to}`,
+    conditions: '비교 조건',
+    workloadLabel: '대상 업무',
+    workloadOption: (name: string, tokens: string) => `${name} (${tokens}/월)`,
+    modelLabel: '모델',
+    modelOption: (name: string, tier: string) => `${name} · ${tier}`,
+    scenarioLabel: '측정 길이',
+    scenarioAutoOption: '업무 길이에 가장 가까운 길이',
+    scenarioMatch: (input: string, output: string, id: string, approximated: boolean) =>
+      `업무 길이 ${input}·${output}토큰에 가장 가까운 ${id}${approximated ? ' · 근사값' : ''}`,
+    scenarioChosen: (input: string, output: string, id: string, approximated: boolean) =>
+      `업무 길이 ${input}·${output}토큰, 측정 길이 ${id}${approximated ? ' · 근사값' : ''}`,
+    precisionLabel: '정밀도',
+    operatingPointLabel: '운영점(토큰/초)',
+    operatingPointSlider: '운영점 조절',
+    operatingPointSource: {
+      input: '직접 정한 운영점이다.',
+      workload_target: '업무의 응답 속도 목표다.',
+      common_range: '모든 하드웨어의 측정 범위에 포함되는 가장 낮은 응답 속도다.',
+      default: '측정 범위의 공통 구간이 없어 기본 운영점을 사용한다.',
+    },
+    usageLine: (tokens: string, utilization: string, headroom: string, cost: string) =>
+      `월 ${tokens} · 가동률 ${utilization} · 여유율 ${headroom} · 운영 고정비 ${cost}/월`,
+    panel: 'GPU 하드웨어 곡선',
+    metricGroup: '세로축 지표',
+    resetZoom: '원래 크기로 보기',
+    chartLoading: '그래프를 불러오는 중이다.',
+    chartFailed: '그래프를 불러오지 못했다. 운영점 값과 구간별 최저 비용은 계속 확인할 수 있다.',
+    chartHint: '그래프를 누르면 그 응답 속도로 운영점을 옮긴다. 범례를 누르면 하드웨어를 숨긴다.',
+    unpriced: (names: string) => `가격이 없어 비용 곡선에서 뺀 하드웨어: ${names}`,
+    estimateOnly: (names: string) => `측정 곡선 없이 추정 처리량으로 계산한 하드웨어: ${names}`,
+    envelope: '응답 속도 구간별 최저 비용',
+    envelopeMark: '최저 비용',
+    envelopeDescription: (from: string, to: string, name: string) =>
+      `${from}~${to}토큰/초 최저 비용: ${name}`,
+    envelopeBasis: '색 띠는 월 총비용 기준이며, 세로축 지표와 관계없다.',
+    envelopeNone: '가격을 적용한 측정 하드웨어가 없어 구간별 최저 비용을 계산하지 않았다.',
+    crossings: '최저 비용 하드웨어가 바뀌는 응답 속도',
+    values: (point: string) => `운영점 ${point}토큰/초에서 읽은 값`,
+    apiBaseline: (name: string, cost: string) =>
+      `같은 등급 API 중 가장 낮은 월 비용: ${name} ${cost}/월`,
+    apiBaselineNone: '같은 등급의 API 대안이 없다.',
+    gpuCount: (count: string) => `GPU ${count}개`,
+    rentalUnit: (unit: string) => `${unit}개 단위 임대`,
+    perMonth: (amount: string) => `${amount}/월`,
+    throughputAt: (value: string) => `GPU당 ${value}토큰/초`,
+    estimateThroughput: (value: string) => `GPU당 월 ${value}토큰(추정)`,
+    chips: {
+      approximated: '근사값',
+      estimate: '추정 처리량',
+      priceRequired: '가격 입력 필요',
+      reference: '참고 추정가 기준',
+      interpolated: '보간값',
+    },
+    outOfRange: (from: string, to: string) => `측정 범위 밖(${from}~${to}토큰/초)`,
+    noPrice: '가격 설정에서 조직 견적을 입력하거나 참고 추정가를 적용하면 월 비용을 계산한다.',
+    priceSettings: '가격과 임대 단위',
+    priceLabel: (name: string) => `${name} 가격`,
+    priceDefault: '가격 목록 기본값(공개 온디맨드 중앙값)',
+    priceOption: (provider: string, product: string, condition: string, hourly: string) =>
+      `${provider} ${product} · ${condition} · ${hourly}/GPU·시간`,
+    orgQuoteLabel: (name: string) => `${name} 조직 견적(USD/GPU·시간)`,
+    useReferenceLabel: (name: string) => `${name} 참고 추정가 적용`,
+    rentalUnitLabel: (name: string) => `${name} 임대 단위`,
+    rentalUnitDefault: '가격에 맞는 단위',
+    curveLabel: (name: string) => `${name} 측정 구성`,
+    curveDefault: '운영점에서 처리량이 가장 높은 구성',
+    evidenceButton: (name: string) => `${name} 운영점 값 근거 보기`,
+    evidenceShort: '근거 보기',
+    evidenceTitle: (name: string) => `${name} 운영점 값 근거`,
+    evidenceSection: (point: string) => `운영점 ${point}토큰/초의 월 비용`,
+    sourcesHeading: '측정과 가격 출처',
+    measuredConfig: (config: string, precision: string, date: string) =>
+      `측정 구성: ${config} · ${precision} · 측정일 ${date}`,
+    runLink: '측정 실행 기록',
+    lengthNote: (workload: string, measured: string) =>
+      `업무 길이 ${workload}토큰과 측정 길이 ${measured}가 달라 가장 가까운 시나리오의 측정값을 사용했다.`,
+    priceLink: '가격 출처',
+    sourceLine: (name: string, date: string, snapshotId: string) =>
+      `${name} · ${date} 조회 · 스냅숏 ${snapshotId}`,
+    priceCatalogLine: (catalogId: string, note: string) => `가격 목록 ${catalogId}: ${note}`,
   },
   throughputBanner: {
     label: '처리량 출처',

@@ -15,6 +15,8 @@ import {
   withWorkload,
 } from '../../../support/application'
 import {
+  comparisonCurves,
+  comparisonSnapshot,
   FakeBenchmarkRepository,
   FakeGpuPriceCatalogRepository,
   FakeSelfHostCandidateRepository,
@@ -23,36 +25,8 @@ import {
 } from '../../../support/benchmarks'
 
 const oneK = { isl: 1024, osl: 1024 }
-
-/**
- * 1k/1k에서 alpha-bench는 B200 구성 2개(추측 디코딩 없음 20~60, MTP 25~90)와 H100 1개를 FP8로, MI355X 1개를 FP4로
- * 측정했다. 운영점 30에서 B200 MTP는 1,360, 추측 디코딩 없음은 1,000, H100은 400토큰/초다.
- */
-const plainB200 = syntheticCurve(oneK)
-const mtpB200 = syntheticCurve({ ...oneK, specDecoding: 'mtp', date: '2026-09-18' }, [
-  ['25', '1500', 64],
-  ['50', '800', 16],
-  ['90', '300', 4],
-])
-const h100 = syntheticCurve({ ...oneK, hardwareId: 'h100', date: '2026-09-18' }, [
-  ['20', '500', 64],
-  ['40', '300', 16],
-])
-const snapshot = syntheticSnapshot({
-  curves: [
-    plainB200,
-    mtpB200,
-    h100,
-    syntheticCurve({ ...oneK, hardwareId: 'mi355x', precision: 'fp4', date: '2026-09-25' }),
-    syntheticCurve({}),
-    syntheticCurve({
-      model: 'omega-bench',
-      hardwareId: 'mi355x',
-      precision: 'fp4',
-      date: '2026-09-25',
-    }),
-  ],
-})
+const snapshot = comparisonSnapshot()
+const { plainB200, mtpB200 } = comparisonCurves
 
 function createUseCase(benchmarks = snapshot) {
   return new CompareHardware({

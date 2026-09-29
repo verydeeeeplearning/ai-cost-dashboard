@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-const expected = ['/', '/mix', '/crossover', '/experiments', '/catalog', '/report']
+const expected = ['/', '/mix', '/crossover', '/hardware', '/experiments', '/catalog', '/report']
 const distDir = resolve(process.env.NEXT_DIST_DIR ?? '.next')
 const manifestPath = resolve(distDir, 'prerender-manifest.json')
 // 번들 자료는 사용하는 화면에서만 동적으로 불러온다. 조회 화면의 초기 JS에 자료가 있으면 거부한다.

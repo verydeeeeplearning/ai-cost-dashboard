@@ -47,6 +47,8 @@ interface EvidenceDrawerProps {
   readonly sections: readonly EvidenceSection[]
   readonly record: CalculationRecordDto
   readonly onClose: () => void
+  /** 근거 다음에 표시하는 추가 내용이다. 예를 들어 측정과 가격의 출처다. */
+  readonly children?: React.ReactNode
 }
 
 /**
@@ -61,6 +63,7 @@ export function EvidenceDrawer({
   record,
   onClose,
   names,
+  children,
 }: EvidenceDrawerProps) {
   return (
     <SideDrawer title={title} onClose={onClose}>
@@ -72,6 +75,7 @@ export function EvidenceDrawer({
         <ConversionStep conversion={record.conversion} sections={sections} names={names} />
       )}
       {sections.length > 1 ? <p className={styles.rounding}>{COPY.evidence.roundingNote}</p> : null}
+      {children}
       <RecordLine record={record} />
     </SideDrawer>
   )

@@ -70,6 +70,7 @@ describe('NavRail', () => {
       '/?s=abc',
       '/mix?s=abc',
       '/crossover?s=abc',
+      '/hardware?s=abc',
       '/experiments?s=abc',
       '/catalog?s=abc',
       '/report?s=abc',
@@ -77,6 +78,10 @@ describe('NavRail', () => {
     expect(within(nav).getByRole('link', { name: '검토 보고서' })).toHaveAttribute(
       'href',
       '/report?s=abc',
+    )
+    expect(within(nav).getByRole('link', { name: 'GPU 하드웨어 비교' })).toHaveAttribute(
+      'href',
+      '/hardware?s=abc',
     )
     expect(within(nav).getByRole('link', { name: '모델·가격 목록' })).toHaveAttribute(
       'href',
