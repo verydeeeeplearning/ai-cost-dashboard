@@ -132,7 +132,7 @@ export function storedStatements(document: ResultDocumentDto): readonly ReportSt
   })
 }
 
-function storedMoneyOf(money: ResultMoneyDto): MoneyDto {
+export function storedMoneyOf(money: ResultMoneyDto): MoneyDto {
   return {
     amount: money.amount,
     currency: money.currency,

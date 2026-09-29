@@ -37,6 +37,7 @@ export function toHardwareOptionDto(
     snapshot: {
       name: snapshot.source.name,
       snapshotId: snapshot.snapshotId,
+      contentHash: item.snapshotHash,
       retrievedAt: snapshot.source.retrievedAt,
     },
     workloads: model.workloads.flatMap((workload): HardwareWorkloadCurveDto[] => {

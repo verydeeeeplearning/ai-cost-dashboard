@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 
 // 비교 화면에서 고른 하드웨어를 업무에 적용하는 흐름을 번들 자료(InferenceX 스냅숏 inferencex-2026-09-29, GPU 가격
@@ -127,6 +128,76 @@ test.describe('하드웨어 대안 적용', () => {
       expect(layout.misaligned, `${viewport.width}px 행과 높이가 다른 칸`).toEqual([])
       await page.keyboard.press('Escape')
       await expect(drawer).toBeHidden()
+    }
+  })
+
+  test('보고서의 계산 기준 절과 JSON·CSV 파일에 하드웨어 대안의 측정 출처, 근사 여부, 가격 출처, 스냅숏 ID와 해시를 기록한다', async ({
+    page,
+  }) => {
+    await applyB200ToResearch(page)
+    await navigate(page, '검토 보고서')
+
+    const report = page.getByRole('article', { name: '비용 검토 보고서' })
+    const hardware = report
+      .getByRole('region', { name: '계산 기준' })
+      .getByRole('group', { name: '하드웨어 대안: NeoCloud GPU · B200' })
+    await expect(hardware).toContainText('B200 · NeoCloud · GPU 1개 단위 임대')
+    await expect(hardware).toContainText('https://nebius.com/prices')
+    await expect(hardware).toContainText(
+      /SemiAnalysis InferenceX™ · 스냅숏 inferencex-2026-09-29 · 2026-09-29 조회 · 해시 [0-9a-f]{12}/,
+    )
+    await expect(hardware).toContainText('리서치·의사결정 측정 곡선')
+    await expect(hardware).toContainText('근사값')
+    await expect(
+      report
+        .getByRole('region', { name: '결론이 달라지는 조건' })
+        .getByRole('list', { name: '하드웨어 대안별 전환 조건' }),
+    ).toContainText('NeoCloud GPU · B200')
+
+    const actions = page.getByRole('complementary', { name: '보고서 작업' })
+    const [json] = await Promise.all([
+      page.waitForEvent('download'),
+      actions.getByRole('button', { name: 'JSON 내보내기' }).click(),
+    ])
+    const document = JSON.parse(await readFile(await json.path(), 'utf8')) as {
+      readonly hardware: readonly {
+        readonly optionId: string
+        readonly price: { readonly source: string; readonly sourceRef: string | null }
+        readonly snapshot: { readonly snapshotId: string; readonly contentHash: string }
+        readonly workloads: readonly {
+          readonly workloadId: string
+          readonly approximated: boolean
+        }[]
+      }[]
+    }
+    expect(document.hardware).toHaveLength(1)
+    const [b200] = document.hardware
+    expect(b200?.price).toMatchObject({
+      source: 'public_list',
+      sourceRef: 'https://nebius.com/prices',
+    })
+    expect(b200?.snapshot.snapshotId).toBe('inferencex-2026-09-29')
+    expect(b200?.snapshot.contentHash).toMatch(/^[0-9a-f]{64}$/)
+    expect(b200?.workloads).toEqual([
+      expect.objectContaining({ workloadId: 'research', approximated: true }),
+    ])
+
+    const [csv] = await Promise.all([
+      page.waitForEvent('download'),
+      page.getByRole('button', { name: 'CSV 내보내기' }).click(),
+    ])
+    const [header, ...rows] = (await readFile(await csv.path(), 'utf8'))
+      .replace(/^\uFEFF/, '')
+      .split('\r\n')
+    expect(header).toBe(
+      '업무,배포 방식,기간,상태,금액,통화,사유,기준정보 버전,계산 실행 ID,측정 곡선,스냅숏 해시,근사값,가격 출처',
+    )
+    const research = rows.filter((row) => row.startsWith('리서치·의사결정,'))
+    expect(research.length).toBeGreaterThan(0)
+    for (const row of research) {
+      expect(row).toContain(b200?.snapshot.contentHash ?? '')
+      expect(row).toContain('true')
+      expect(row).toContain('public_list(https://nebius.com/prices')
     }
   })
 })

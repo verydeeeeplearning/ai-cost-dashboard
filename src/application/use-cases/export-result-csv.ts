@@ -11,9 +11,16 @@ import {
 } from '@/application/scenario/prepare-scenario'
 import { required } from '@/application/scenario/required'
 import type { ScenarioModel } from '@/application/scenario/scenario-model'
+import { toHardwareOptionDto } from '@/application/mappers/hardware-option-dto'
+import type { GpuDeploymentOption } from '@/domain/entities/deployment-option'
 import type { CostValue } from '@/domain/value-objects/cost-value'
-import { EXPORT_COLUMNS } from '@/application/mappers/export-columns'
-export { EXPORT_COLUMNS } from '@/application/mappers/export-columns'
+import {
+  EXPORT_COLUMNS,
+  HARDWARE_EXPORT_COLUMNS,
+  hardwareExportCells,
+  type HardwareExportSource,
+} from '@/application/mappers/export-columns'
+export { EXPORT_COLUMNS, HARDWARE_EXPORT_COLUMNS } from '@/application/mappers/export-columns'
 
 const PERIOD_TOTAL_LABEL = '선택 조합 합계'
 const CUMULATIVE_TOTAL_LABEL = '선택 조합 누적 합계'
@@ -47,13 +54,26 @@ function resultTable(
   display: MoneyDisplay,
 ): ExportTable {
   const selected = evaluateMix(model, model.input.selection)
-  const row = (subject: string, option: string, period: string, cost: CostValue) => [
+  const hardware = hardwareSourcesOf(model)
+  const row = (
+    subject: string,
+    option: string,
+    period: string,
+    cost: CostValue,
+    workload?: { readonly workloadId: string; readonly optionId: string },
+  ) => [
     subject,
     option,
     period,
     ...costColumns(display.cost(cost)),
     record.releaseId,
     record.runId,
+    ...(hardware === undefined
+      ? []
+      : hardwareExportCells(
+          workload === undefined ? undefined : hardware.get(workload.optionId),
+          workload?.workloadId ?? '',
+        )),
   ]
   const labelOf = (periodId: string) =>
     required(
@@ -63,7 +83,7 @@ function resultTable(
   const labels = model.periods.map(({ label }) => label)
   const periodRange = [...new Set([labels[0], labels.at(-1)])].join('~')
   return {
-    columns: [...EXPORT_COLUMNS],
+    columns: [...EXPORT_COLUMNS, ...(hardware === undefined ? [] : HARDWARE_EXPORT_COLUMNS)],
     rows: [
       ...selected.result.periods.flatMap((period) => [
         ...period.workloads.map(({ workloadId, optionId, cost }) =>
@@ -72,6 +92,7 @@ function resultTable(
             optionNameOf(model, optionId),
             labelOf(period.periodId),
             cost,
+            { workloadId, optionId },
           ),
         ),
         row(PERIOD_TOTAL_LABEL, '', labelOf(period.periodId), period.total),
@@ -79,6 +100,28 @@ function resultTable(
       row(CUMULATIVE_TOTAL_LABEL, '', periodRange, selected.cumulative),
     ],
   }
+}
+
+/** 하드웨어 대안 ID별 출처 기록이다. 하드웨어 대안이 없으면 값이 없고, 출처 열도 덧붙이지 않는다. */
+function hardwareSourcesOf(
+  model: ScenarioModel,
+): ReadonlyMap<string, HardwareExportSource> | undefined {
+  const items = model.input.hardwareOptions ?? []
+  if (items.length === 0) {
+    return undefined
+  }
+  return new Map(
+    items.map((item) => {
+      const option = required(
+        model.options.find(
+          (candidate): candidate is GpuDeploymentOption =>
+            candidate.kind === 'gpu' && candidate.id === item.optionId,
+        ),
+        `options.${item.optionId}`,
+      )
+      return [item.optionId, toHardwareOptionDto(model, item, option)]
+    }),
+  )
 }
 
 function workloadNameOf(model: ScenarioModel, workloadId: string): string {

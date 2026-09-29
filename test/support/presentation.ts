@@ -86,12 +86,7 @@ export async function reportFixture(
   scenario: ScenarioInput = syntheticScenario(),
   release: ScopedRelease = syntheticRelease(),
 ) {
-  const report = await new BuildReport({
-    referenceData: new FakeReferenceDataRepository(release),
-    hasher: new FakeHasher(),
-  })
-    .execute(scenario)
-    .then(valueOf)
+  const report = await new BuildReport(fixtureDependencies(release)).execute(scenario).then(valueOf)
   return { scenario, report }
 }
 

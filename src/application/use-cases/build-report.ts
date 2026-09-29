@@ -2,6 +2,7 @@ import type { ReportDto, ResultCurrencyDto } from '@/application/dtos/report'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
+import { toResultHardwareOptions } from '@/application/mappers/result-hardware'
 import {
   prepareScenario,
   runUseCase,
@@ -25,14 +26,21 @@ export class BuildReport {
   }
 }
 
-/** 준비한 시나리오로 보고서 읽기 모델을 만든다. JSON 내보내기도 같은 읽기 모델을 사용한다. */
+/**
+ * 준비한 시나리오로 보고서 읽기 모델을 만든다. JSON 내보내기도 같은 읽기 모델을 사용한다. 하드웨어 대안이 있으면
+ * 하드웨어 대안의 측정 자료와 출처를 결과 문서 형식으로 함께 반환한다.
+ */
 export function reportOf(prepared: PreparedScenario): ReportDto {
+  const overview = toScenarioOverview(prepared)
+  const summary = composeSummary(prepared)
+  const hardware = toResultHardwareOptions(overview, summary)
   return deepFreeze({
     record: prepared.record,
     currency: currencyOf(prepared),
-    overview: toScenarioOverview(prepared),
-    summary: composeSummary(prepared),
+    overview,
+    summary,
     mix: buildMixView(prepared),
+    ...(hardware === undefined ? {} : { hardware }),
   })
 }
 

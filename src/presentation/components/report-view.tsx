@@ -3,6 +3,10 @@ import type { ReportDto } from '@/application/dtos/report'
 import { COPY } from '@/presentation/copy'
 import { periodSpanLabel } from '@/presentation/view-models/format'
 import {
+  hardwareReportEntries,
+  type HardwareReportEntry,
+} from '@/presentation/view-models/hardware-report'
+import {
   reportAssumptionRows,
   reportBasis,
   reportKpis,
@@ -68,6 +72,11 @@ export function ReportView({ report, onShowEvidence }: ReportViewProps) {
     summary.tippingPoint === undefined
       ? undefined
       : tippingPointText(summary.tippingPoint, optionName, periodLabel)
+  const hardware = hardwareReportEntries(report.hardware ?? [], {
+    workloadName: (workloadId) =>
+      overview.workloads.find((workload) => workload.workloadId === workloadId)?.name ?? workloadId,
+    periodLabel,
+  })
   return (
     <article aria-labelledby={titleId} className={styles.sheet} data-print-document="report">
       <header className={styles.header}>
@@ -121,7 +130,9 @@ export function ReportView({ report, onShowEvidence }: ReportViewProps) {
 
       <ReportSection id="report-conditions">
         {tipping === undefined ? (
-          <p className={styles.text}>{COPY.tipping.noOption}</p>
+          hasHardwareTipping(hardware) ? null : (
+            <p className={styles.text}>{COPY.tipping.noOption}</p>
+          )
         ) : (
           <>
             <p className={styles.emphasis}>{tipping.headline}</p>
@@ -132,6 +143,7 @@ export function ReportView({ report, onShowEvidence }: ReportViewProps) {
             ))}
           </>
         )}
+        <HardwareTippingList entries={hardware} />
       </ReportSection>
 
       <ReportSection id="report-assumptions">
@@ -153,6 +165,7 @@ export function ReportView({ report, onShowEvidence }: ReportViewProps) {
 
       <ReportSection id="report-basis">
         <ItemList items={reportBasis(report)} className={styles.basis} onShowEvidence={undefined} />
+        <HardwareSources entries={hardware} />
       </ReportSection>
 
       <ReportSection id="report-issues">
@@ -177,6 +190,67 @@ export function ReportView({ report, onShowEvidence }: ReportViewProps) {
         <p className={styles.source}>{copy.source(overview.sourceNote)}</p>
       </footer>
     </article>
+  )
+}
+
+/** 하드웨어 대안 중 전환 조건을 계산한 대안이 있으면 true다. */
+export function hasHardwareTipping(entries: readonly HardwareReportEntry[]): boolean {
+  return entries.some(({ tipping }) => tipping !== undefined)
+}
+
+/**
+ * 하드웨어 대안의 측정 자료와 출처다. 인쇄용 보고서, 저장 보고서, 공개 링크가 같은 항목으로 표시한다. 하드웨어 대안이
+ * 없으면 표시하지 않는다.
+ */
+export function HardwareSources({ entries }: { readonly entries: readonly HardwareReportEntry[] }) {
+  return entries.map((entry) => <HardwareSource key={entry.optionId} entry={entry} />)
+}
+
+function HardwareSource({ entry }: { readonly entry: HardwareReportEntry }) {
+  const headingId = useId()
+  return (
+    <div role="group" aria-labelledby={headingId} className={styles.hardware}>
+      <h3 id={headingId} className={styles.subheading}>
+        {entry.title}
+      </h3>
+      <ItemList items={entry.items} className={styles.basis} onShowEvidence={undefined} />
+    </div>
+  )
+}
+
+/** 하드웨어 대안별 전환 조건이다. 요약 화면의 카드와 같은 문장을 사용한다. 전환 조건이 없으면 표시하지 않는다. */
+export function HardwareTippingList({
+  entries,
+}: {
+  readonly entries: readonly HardwareReportEntry[]
+}) {
+  const headingId = useId()
+  const items = entries.flatMap(({ optionId, tipping }) =>
+    tipping === undefined ? [] : [{ optionId, tipping }],
+  )
+  if (items.length === 0) {
+    return null
+  }
+  return (
+    <div className={styles.hardware}>
+      <h3 id={headingId} className={styles.subheading}>
+        {COPY.tipping.hardware.title}
+      </h3>
+      <ul aria-labelledby={headingId} className={styles.hardwareTipping}>
+        {items.map(({ optionId, tipping }) => (
+          <li key={optionId}>
+            <p className={styles.text}>
+              <strong>{tipping.name}</strong> <span className={styles.note}>{tipping.status}</span>
+            </p>
+            {tipping.details.map((detail) => (
+              <p key={detail} className={styles.text}>
+                {detail}
+              </p>
+            ))}
+          </li>
+        ))}
+      </ul>
+    </div>
   )
 }
 

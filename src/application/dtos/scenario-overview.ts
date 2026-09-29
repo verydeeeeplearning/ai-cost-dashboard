@@ -164,10 +164,14 @@ export interface HardwareOptionDto {
   /** 한 번에 임대하는 GPU 수다. */
   readonly gpusPerUnit: string
   readonly price: HardwarePriceDto
-  /** 측정 곡선을 읽은 벤치마크 스냅숏이다. retrievedAt은 조회일(YYYY-MM-DD)이다. */
+  /**
+   * 측정 곡선을 읽은 벤치마크 스냅숏이다. contentHash는 시나리오에 고정한 스냅숏 내용 해시이고, retrievedAt은
+   * 조회일(YYYY-MM-DD)이다.
+   */
   readonly snapshot: {
     readonly name: string
     readonly snapshotId: string
+    readonly contentHash: string
     readonly retrievedAt: string
   }
   /** 곡선을 적용한 업무다. 업무 순서를 따른다. */

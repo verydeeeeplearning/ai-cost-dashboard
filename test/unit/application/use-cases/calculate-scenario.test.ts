@@ -682,6 +682,7 @@ describe('CalculateScenario 하드웨어 대안', () => {
       snapshot: {
         name: 'SemiAnalysis InferenceX™',
         snapshotId: 'inferencex-2026-09-29',
+        contentHash: comparisonSnapshot().contentHash,
         retrievedAt: '2026-09-29',
       },
       workloads: [

@@ -109,6 +109,34 @@
   overflow-wrap: anywhere;
 }
 
+/* 하드웨어 대안의 측정 자료와 전환 조건은 절 안의 하위 구획으로 표시한다. */
+.hardware {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  break-inside: avoid;
+}
+
+.subheading {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+.hardwareTipping {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.hardwareTipping li {
+  display: grid;
+  gap: 2px;
+}
+
 /* 핵심 지표는 이름 아래에 전체 금액을 표시한다. */
 .kpis {
   margin: 0;

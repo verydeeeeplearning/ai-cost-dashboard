@@ -21,6 +21,13 @@ import {
   verifiedRelease,
   withParticipation,
 } from '../../../support/application'
+import {
+  comparisonCurves,
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import { hardwareOptionInput, hardwareScenario } from '../../../support/hardware-options'
 import { d } from '../../../support/values'
 
 class CapturingExporter implements DocumentExporter {
@@ -691,5 +698,148 @@ describe('ExportResultJson 비교 조건과 전환 기준', () => {
         missingFields: [],
       },
     })
+  })
+})
+
+describe('ExportResultJson 하드웨어 대안', () => {
+  const RUN = 'https://github.com/SemiAnalysisAI/InferenceX/actions/runs/1'
+  const curveSource =
+    'SemiAnalysis InferenceX™ · inferencex-2026-09-29 · b200 sglang mtp fp8 · 1024/1024 · 2026-09-18'
+
+  /** analysis 업무에 B200 대안을 선택한 형식 4 시나리오다. */
+  const selectedHardware = () =>
+    hardwareScenario(undefined, {
+      selection: { chat: 'api-basic', analysis: 'hw-b200', agent: 'api-flagship' },
+    })
+
+  function hardwareDependencies() {
+    return {
+      ...dependencies(),
+      benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+      candidates: new FakeSelfHostCandidateRepository(),
+    }
+  }
+
+  async function hardwareExportOf(scenario: ScenarioInput) {
+    const exporter = new CapturingExporter()
+    const result = await new ExportResultJson({ ...hardwareDependencies(), exporter }).execute(
+      scenario,
+    )
+    if (!result.ok) throw new Error(JSON.stringify(result.error))
+    if (exporter.document === undefined) throw new Error('문서를 내보내지 않았다')
+    return exporter.document
+  }
+
+  it('하드웨어 대안마다 하드웨어, 호스팅, 모델, 가격과 가격 출처, 측정 스냅숏의 ID와 해시, 업무별 측정 곡선과 근사 여부를 기록한다', async () => {
+    // Act
+    const document = await hardwareExportOf(selectedHardware())
+
+    // Assert
+    const snapshot = comparisonSnapshot()
+    const curve = (workloadId: string) => ({
+      workloadId,
+      curveId: comparisonCurves.mtpB200.id,
+      operatingPoint: '30',
+      operatingPointSource: 'input',
+      range: { min: '25', max: '90' },
+      measuredLength: { isl: 1024, osl: 1024 },
+      approximated: true,
+      measuredAt: '2026-09-18',
+      runUrl: RUN,
+      sourceRef: curveSource,
+    })
+    expect(document.hardware).toEqual([
+      {
+        optionId: 'hw-b200',
+        name: 'NeoCloud GPU · B200',
+        hardwareId: 'b200',
+        hardwareName: 'B200',
+        vendor: 'nvidia',
+        hosting: 'neocloud',
+        modelKey: 'alpha-bench',
+        modelName: 'Alpha-Bench',
+        precision: 'fp8',
+        gpusPerUnit: '1',
+        price: {
+          hourlyPerGpu: { amount: '4', currency: 'USD', original: null },
+          source: 'public_list',
+          pricingCondition: 'on_demand',
+          entryId: 'lambda-b200',
+          sourceRef: 'https://prices.example.com/lambda-b200',
+          asOf: '2026-09-29',
+        },
+        snapshot: {
+          name: 'SemiAnalysis InferenceX™',
+          snapshotId: snapshot.snapshotId,
+          contentHash: snapshot.contentHash,
+          retrievedAt: snapshot.source.retrievedAt,
+        },
+        workloads: [curve('chat'), curve('analysis')],
+        tippingPoint: expect.anything(),
+      },
+    ])
+  })
+
+  it('하드웨어 대안의 전환 조건은 요약과 같은 충족 여부, 측정 처리량, 월 비용, 전환 기준 처리량을 기록한다', async () => {
+    // Arrange
+    const scenario = selectedHardware()
+
+    // Act
+    const [document, report] = await Promise.all([
+      hardwareExportOf(scenario),
+      new BuildReport(hardwareDependencies()).execute(scenario),
+    ])
+
+    // Assert
+    if (!report.ok) throw new Error(JSON.stringify(report.error))
+    const [expected] = report.value.summary.hardwareTippingPoints ?? []
+    if (expected === undefined) throw new Error('하드웨어 전환 조건이 없다')
+    const money = (value: CostValueDto) =>
+      value.status === 'calculated'
+        ? expect.objectContaining({ status: 'calculated', amount: value.value.amount })
+        : expect.objectContaining({ status: value.status, amount: null })
+    expect(document.hardware?.[0]?.tippingPoint).toEqual({
+      apiOptionId: expected.apiOptionId,
+      apiOptionName: 'API api-balanced',
+      periodId: expected.periodId,
+      monthlyTokens: expected.monthlyTokens,
+      measured: { tokensPerGpuPerMonth: '2680560000', approximated: true },
+      selfHostCost: money(expected.selfHostCost),
+      apiCost: money(expected.apiCost),
+      operatingCostPerMonth: money(expected.operatingCostPerMonth),
+      status: expected.status,
+      result: expect.objectContaining({ status: expected.result.status }),
+    })
+  })
+
+  it('하드웨어 대안이 없는 시나리오의 문서에는 hardware 속성을 두지 않아 형식 1·2·3의 문서와 결과 해시를 유지한다', async () => {
+    // Act
+    const { document } = await exportOf()
+
+    // Assert
+    expect(document).not.toHaveProperty('hardware')
+  })
+
+  it('하드웨어 대안의 기록도 JSON으로 직렬화해도 값이 바뀌지 않도록 undefined 대신 null을 사용한다', async () => {
+    // Arrange: 조직 견적은 가격 목록 항목, 출처 주소, 조회일이 없다.
+    const scenario = hardwareScenario([
+      hardwareOptionInput({
+        price: { hourlyPerGpu: '3.5', source: 'org_quote', pricingCondition: 'on_demand' },
+      }),
+    ])
+
+    // Act
+    const document = await hardwareExportOf(scenario)
+
+    // Assert
+    expect(document.hardware?.[0]?.price).toEqual({
+      hourlyPerGpu: { amount: '3.5', currency: 'USD', original: null },
+      source: 'org_quote',
+      pricingCondition: 'on_demand',
+      entryId: null,
+      sourceRef: null,
+      asOf: null,
+    })
+    expect(JSON.parse(JSON.stringify(document))).toStrictEqual(document)
   })
 })

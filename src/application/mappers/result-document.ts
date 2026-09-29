@@ -89,6 +89,7 @@ export function toResultDocument(report: ReportDto, scenario: ScenarioInput): Re
     budget: budgetOf(summary),
     assumptions: summary.assumptions.map(assumptionOf),
     tippingPoint: summary.tippingPoint === undefined ? null : tippingPointOf(summary.tippingPoint),
+    ...(report.hardware === undefined ? {} : { hardware: report.hardware }),
     knownIssues: overview.knownIssues.map(({ id, title, detail, refs }) => ({
       id,
       title,
@@ -231,7 +232,7 @@ function assumptionOf(assumption: AssumptionDto): ResultAssumptionDto {
 }
 
 function tippingPointOf(point: TippingPointDto): ResultTippingPointDto {
-  const { throughput, result } = point
+  const { throughput } = point
   return {
     selfHostOptionId: point.selfHostOptionId,
     apiOptionId: point.apiOptionId,
@@ -244,25 +245,29 @@ function tippingPointOf(point: TippingPointDto): ResultTippingPointDto {
       measuredAt: throughput.measuredAt ?? null,
     },
     operatingCostPerMonth: costOf(point.operatingCostPerMonth),
-    result:
-      result.status === 'found'
-        ? {
-            status: result.status,
-            tokensPerGpuPerMonth: result.tokensPerGpuPerMonth,
-            selfHostCost: moneyOf(result.selfHostCost),
-            apiCost: moneyOf(result.apiCost),
-            reasonCode: null,
-            missingFields: [],
-          }
-        : {
-            status: result.status,
-            tokensPerGpuPerMonth: null,
-            selfHostCost: null,
-            apiCost: null,
-            reasonCode: result.reasonCode,
-            missingFields: result.status === 'unknown' ? [...result.missingFields] : [],
-          },
+    result: searchResultOf(point.result),
   }
+}
+
+/** 처리량 임계값의 탐색 결과다. 찾지 못했으면 금액을 null로 두고 사유 코드를 기록한다. */
+export function searchResultOf(result: TippingPointDto['result']): ResultTippingPointDto['result'] {
+  return result.status === 'found'
+    ? {
+        status: result.status,
+        tokensPerGpuPerMonth: result.tokensPerGpuPerMonth,
+        selfHostCost: moneyOf(result.selfHostCost),
+        apiCost: moneyOf(result.apiCost),
+        reasonCode: null,
+        missingFields: [],
+      }
+    : {
+        status: result.status,
+        tokensPerGpuPerMonth: null,
+        selfHostCost: null,
+        apiCost: null,
+        reasonCode: result.reasonCode,
+        missingFields: result.status === 'unknown' ? [...result.missingFields] : [],
+      }
 }
 
 /**
@@ -304,7 +309,7 @@ export function costOf(cost: CostValueDto): ResultCostDto {
   }
 }
 
-function moneyOf(money: MoneyDto): ResultMoneyDto {
+export function moneyOf(money: MoneyDto): ResultMoneyDto {
   return {
     amount: money.amount,
     currency: money.currency,

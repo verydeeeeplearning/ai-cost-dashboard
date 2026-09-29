@@ -1891,6 +1891,12 @@ export const COPY = {
       runId: '계산 실행 ID',
       engineVersion: '계산 엔진 버전',
     },
+    hardware: {
+      title: (option: string) => `하드웨어 대안: ${option}`,
+      model: '모델',
+      priceSource: '가격 출처',
+      hash: (value: string) => `해시 ${value}`,
+    },
     currency: {
       rate: (from: string, value: string, to: string) => `1 ${from} = ${value} ${to}`,
       source: (currency: string) => `${currency}(기준정보 통화)`,
