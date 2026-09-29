@@ -22,6 +22,8 @@ export interface DecisionGateInput {
   readonly responseSpeedUnconfirmed: readonly string[]
   /** 선택한 좌석형 대안의 ID다. 좌석형 요금은 요금제의 사용량 한도를 넘는 사용량을 포함하지 않는다. */
   readonly seatSubscriptionOptions: readonly string[]
+  /** 가격을 공급업체 견적이나 공개 가격표로 검증하지 않은 기준정보 릴리스의 ID다. */
+  readonly unverifiedPriceReleases: readonly string[]
 }
 
 /**
@@ -46,8 +48,9 @@ export interface DecisionGate {
 /**
  * 결론 표시 조건을 점검한다. 선택 값이 모두 산정되고, 비교 조건이 일치하고, 업무별 품질 조건이
  * 설정되어야 결론을 표시한다. 하나라도 충족하지 않으면 comparison_only이며, 실패한 조건을 모두 반환한다.
- * 결론 표시 조건을 충족해도 추정 처리량이 결론에 영향을 주거나, 선택한 대안의 응답 속도를 확인하지 못한
- * 업무가 있거나, 좌석형 대안을 선택했으면 conditional이다.
+ * 결론 표시 조건을 충족해도 가격을 검증하지 않았거나, 추정 처리량이 결론에 영향을 주거나, 선택한 대안의 응답
+ * 속도를 확인하지 못한 업무가 있거나, 좌석형 대안을 선택했으면 conditional이다. 가격 검증 사유는 모든 금액에
+ * 영향을 주므로 조건부 사유의 첫 항목으로 반환한다.
  */
 export function evaluateDecisionGate(input: DecisionGateInput): DecisionGate {
   const blockingReasons = [
@@ -74,6 +77,7 @@ export function evaluateDecisionGate(input: DecisionGateInput): DecisionGate {
     return gate('comparison_only', blockingReasons)
   }
   const conditions = [
+    ...reasonIfAny(DECISION_GATE_REASON_CODES.priceUnverified, input.unverifiedPriceReleases),
     ...reasonIfAny(
       DECISION_GATE_REASON_CODES.estimatedThroughput,
       input.throughputSensitiveOptions,

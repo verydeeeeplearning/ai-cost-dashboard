@@ -87,7 +87,7 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 
 | ID  | 결정할 내용            | 권장안                                                                                                                                                                                           | 영향                                                                      |
 | --- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------- |
-| H7  | 곡선 그래프의 구현 방식 | 차트 라이브러리 Apache ECharts(Apache-2.0)를 추가하고, 필요한 모듈(`echarts/core`, 선 그래프, 확대, 범례, 정보 상자, 기준선)만 하드웨어 비교 화면에서 동적으로 불러온다. 기존 SVG 차트는 유지한다 | 새 의존성 1개. 공개 초기 JS에는 포함하지 않고, 비교 화면 진입 시에만 불러온다 |
+| H7  | 곡선 그래프의 구현 방식(2026-09-29 승인) | 차트 라이브러리 Apache ECharts(Apache-2.0)를 추가하고, 필요한 모듈(`echarts/core`, 선 그래프, 확대, 범례, 정보 상자, 기준선)만 하드웨어 비교 화면에서 동적으로 불러온다. 기존 SVG 차트는 유지한다 | 새 의존성 1개. 공개 초기 JS에는 포함하지 않고, 비교 화면 진입 시에만 불러온다 |
 
 ## Architecture Decisions (Clean Architecture)
 
@@ -218,22 +218,22 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 ### Phase 1: 요약 화면의 신뢰 표시와 비교 기준
 
 **Goal**: 가격 검증 상태와 비교 기준을 결론과 지표에 표시한다(UX1, UX3).
-**Status**: Pending
+**Status**: In Progress
 
 #### 1-1 가격 검증 사유와 결론 상태
 
 **RED**
 
-- [ ] Test 1.1: `test/unit/domain/services/decision-statement.test.ts`, `test/unit/domain/policies/decision-gate.test.ts`. 가격이 검증 전이면 사유 `PRICE_UNVERIFIED`가 추가되고, '권장' 상태가 '조건부'로 바뀌는지 검증한다. 검증 완료 릴리스의 결론은 변하지 않아야 한다.
-- [ ] Test 1.2: `test/unit/application/use-cases/compose-decision-summary.test.ts`. 현재 워크북 릴리스의 결론 3개가 모두 `PRICE_UNVERIFIED` 사유를 가져야 한다.
+- [x] Test 1.1: `test/unit/domain/services/decision-statement.test.ts`, `test/unit/domain/policies/decision-gate.test.ts`. 가격이 검증 전이면 사유 `PRICE_UNVERIFIED`가 추가되고, '권장' 상태가 '조건부'로 바뀌는지 검증한다. 검증 완료 릴리스의 결론은 변하지 않아야 한다.
+- [x] Test 1.2: `test/unit/application/use-cases/compose-decision-summary.test.ts`. 현재 워크북 릴리스의 결론 3개가 모두 `PRICE_UNVERIFIED` 사유를 가져야 한다.
 
 **GREEN**
 
-- [ ] Task 1.3: `decision-gate.ts`에 가격 검증 입력을 추가하고, `compose-decision-summary.ts`가 릴리스 검증 상태를 전달한다.
+- [x] Task 1.3: `decision-gate.ts`에 가격 검증 입력을 추가하고, `compose-decision-summary.ts`가 릴리스 검증 상태를 전달한다.
 
 **REFACTOR**
 
-- [ ] Task 1.4: 사유 코드 목록(`reason-codes.ts`)과 결론 문구(`statement-text.ts`)의 중복을 정리한다.
+- [x] Task 1.4: 사유 코드 목록(`reason-codes.ts`)과 결론 문구(`statement-text.ts`)의 중복을 정리한다.
 
 #### 1-2 확인 목록의 검증 항목과 제목
 
@@ -684,3 +684,7 @@ Overall: 0%
 - 2026-09-29: InferenceX의 1k/1k와 1k/8k 시나리오는 중단되었지만 과거 행은 조회할 수 있다. 길이 근사에서 중단 시나리오를 선택하면 측정일과 '중단 시나리오'를 함께 표시한다.
 - 2026-09-29 사용자 의견 반영: 하드웨어 성능은 사용자당 응답 속도(가로축)와 GPU당 처리량(세로축)의 곡선이므로, 운영점 1개의 값을 표로 정리하면 하드웨어 순위를 잘못 이해할 수 있다는 의견을 받았다. 예를 들어 Qwen-3.5-397B FP8 8k/1k 자료에서 1M 토큰당 비용이 가장 낮은 하드웨어는 15~22토큰/초에서 MI355X, 23~47토큰/초에서 B200, 47~136토큰/초에서 GB200 NVL72로 달라진다. 따라서 비교 화면을 곡선 그래프 중심으로 변경했다(K9, 5단계).
 - 2026-09-29 사용자 의견 반영: 받은 자료로 SVG를 직접 작성하지 않고, 그래프 라이브러리로 대화형 그래프를 표시해야 한다는 의견을 받았다. 따라서 검토 문서의 그래프를 ECharts로 다시 작성했고, 계획에 H7(ECharts, 비교 화면에서만 동적 로드)과 K10을 추가했다. H7은 5단계를 시작하기 전에 사용자 확인을 받는다.
+- 2026-09-29: 사용자가 곡선 그래프 중심의 계획 수정을 확인하고 '전체 계획 문서를 기반으로 구현 진행'을 지시했다. 따라서 H7(ECharts, 비교 화면에서만 동적 로드)을 승인된 결정으로 기록한다.
+- 2026-09-29 1-1 RED: `decision-gate.test.ts`의 2개(가격 검증 전 사유 추가, 조건부 사유 순서)와 `compose-decision-summary.test.ts`의 2개(합성 릴리스의 검증 전 결론, 워크북 릴리스의 결론 3개)가 실패했다. 실패 이유는 `PRICE_UNVERIFIED` 사유가 없어 결론 상태가 'recommend'로 유지된 것이다. `decision-statement.test.ts`의 추가 시험 1개는 실행 시 통과했지만, 사유 코드 형식 검사(`pnpm typecheck`)에서 실패했다.
+- 2026-09-29 1-1 GREEN: 결론 표시 조건에 `unverifiedPriceReleases`를 추가하고, 가격 검증 사유를 조건부 사유의 첫 항목으로 반환한다. 차단 사유가 있으면 기존 규칙대로 비교 결과만 표시하고 조건부 사유를 반환하지 않는다. 합성 릴리스는 '검증 전'이므로 기존 시험 8개(결론 상태 'recommend'를 확인하는 요약, 결론 카드, 보고서, JSON 내보내기)가 실패했고, 가격 검증을 시험하지 않는 사례는 `verifiedRelease`로 계산하도록 수정했다.
+- 2026-09-29 1-1 REFACTOR: 결론 사유 문장을 사유 대상의 종류(업무, 대안, 비교 조건, 릴리스)로 묶어 정리했다.

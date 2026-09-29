@@ -78,6 +78,11 @@ export const SYNTHETIC_KRW_RATE = '1300'
  * 계산하기 쉬운 합성 기준정보다. 월 수요는 chat 입력·출력 100M, analysis 입력 40M·출력 10M,
  * agent 입력 20M·출력 10M이며, 2년차는 직원 수가 두 배라 수요도 두 배다. agent는 자동 실행 업무다.
  */
+/** 가격을 검증한 릴리스다. 가격 검증 사유 없이 결론 상태를 시험할 때 사용한다. */
+export function verifiedRelease(release: ScopedRelease = syntheticRelease()): ScopedRelease {
+  return { ...release, verification: 'verified' }
+}
+
 export function syntheticRelease(overrides: Partial<ScopedRelease> = {}): ScopedRelease {
   const api = (
     id: string,

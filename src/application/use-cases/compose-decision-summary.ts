@@ -109,6 +109,8 @@ export function composeSummary({ model, record, display }: PreparedScenario): De
         comparesBaseline ? [selection, baselineSelection] : [selection],
         'seat',
       ),
+      unverifiedPriceReleases:
+        model.release.verification === 'unverified' ? [model.release.releaseId] : [],
     })
     return toStatementDto(
       composeDecisionStatement({

@@ -895,6 +895,8 @@ export const COPY = {
         `응답 속도를 확인하지 못한 업무: ${subjects}`,
       SEAT_USAGE_LIMIT: (subjects: string) =>
         `사용량 한도 안의 비용만 산정한 좌석형 대안: ${subjects}. 한도를 넘는 사용량은 추가 비용이 생길 수 있다.`,
+      PRICE_UNVERIFIED: () =>
+        '가격이 검증 전이다. 공급업체 견적이나 공개 가격표로 가격을 확인해야 결론을 확정할 수 있다.',
     },
     comparabilityIssues: {
       COST_BOUNDARY: '비용 포함 범위',

@@ -13,11 +13,13 @@ import {
 import { summaryFixture } from '../../../support/presentation'
 import { d } from '../../../support/values'
 
+/** 결론 문장을 만든다. 가격 검증을 시험하지 않는 사례는 검증 완료 릴리스로 계산한다. */
 async function textsOf(
   scenario = syntheticScenario(),
   release: ScopedRelease = syntheticRelease(),
+  verification: ScopedRelease['verification'] = 'verified',
 ) {
-  const { overview, summary } = await summaryFixture(scenario, release)
+  const { overview, summary } = await summaryFixture(scenario, { ...release, verification })
   const context = statementContextOf(summary, overview)
   return summary.statements.map((statement) => statementText(statement, context))
 }
@@ -77,6 +79,19 @@ describe('statementText', () => {
     expect(budget).toMatchObject({
       status: '조건부 결론',
       reasons: ['응답 속도를 확인하지 못한 업무: 업무 chat'],
+    })
+  })
+
+  it('가격을 검증하지 않은 기준정보이면 조건부 결론의 첫 사유로 가격 확인 필요를 설명한다', async () => {
+    // Act
+    const [budget] = await textsOf(syntheticScenario(), syntheticRelease(), 'unverified')
+
+    // Assert
+    expect(budget).toMatchObject({
+      status: '조건부 결론',
+      reasons: [
+        '가격이 검증 전이다. 공급업체 견적이나 공개 가격표로 가격을 확인해야 결론을 확정할 수 있다.',
+      ],
     })
   })
 

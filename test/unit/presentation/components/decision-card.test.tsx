@@ -3,11 +3,11 @@ import { describe, expect, it } from 'vitest'
 import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import { DecisionCard } from '@/presentation/components/decision-card'
 import { statementContextOf } from '@/presentation/view-models/statement-text'
-import { syntheticScenario, withWorkload } from '../../../support/application'
+import { syntheticScenario, verifiedRelease, withWorkload } from '../../../support/application'
 import { summaryFixture } from '../../../support/presentation'
 
 async function renderCard(index: number, scenario = syntheticScenario()) {
-  const { overview, summary } = await summaryFixture(scenario)
+  const { overview, summary } = await summaryFixture(scenario, verifiedRelease())
   const statement = summary.statements[index]
   if (statement === undefined) throw new Error('결론 항목이 없다')
   const { container } = render(

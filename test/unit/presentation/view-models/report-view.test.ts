@@ -18,7 +18,7 @@ import {
   reportWorkloadRows,
 } from '@/presentation/view-models/report-view'
 import { summaryEvidence } from '@/presentation/view-models/summary-evidence'
-import { syntheticScenario } from '../../../support/application'
+import { syntheticScenario, verifiedRelease } from '../../../support/application'
 import { reportFixture } from '../../../support/presentation'
 
 const WITH_UNKNOWN_ANALYSIS = syntheticScenario({
@@ -308,7 +308,7 @@ describe('reportWorkloadRows', () => {
 describe('reportStatements', () => {
   it('결정 질문마다 질문 이름, 상태, 결론 문장, 업무별 선택을 규칙 문장으로 만든다', async () => {
     // Arrange
-    const { report } = await reportFixture()
+    const { report } = await reportFixture(syntheticScenario(), verifiedRelease())
 
     // Act
     const statements = reportStatements(report)

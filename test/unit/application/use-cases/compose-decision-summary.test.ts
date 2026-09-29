@@ -3,6 +3,9 @@ import type { DecisionSummaryDto } from '@/application/dtos/decision-summary'
 import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision-summary'
 import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
+import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
+import { JsonReferenceDataRepository } from '@/infrastructure/reference-data/json-reference-data-repository'
+import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
 import {
   convertedToKrw,
   FakeHasher,
@@ -16,16 +19,21 @@ import {
   withParticipation,
   withWorkload,
 } from '../../../support/application'
+import { PARITY_SCENARIOS } from '../../../support/scenarios'
 import { d } from '../../../support/values'
 
 const usd = (amount: string) => ({ status: 'calculated', value: { amount, currency: 'USD' } })
 
+/**
+ * 요약을 계산한다. 가격 검증 여부가 결론 상태를 바꾸므로, 가격 검증을 시험하지 않는 사례는 검증 완료 릴리스로 계산한다.
+ */
 async function summaryOf(
   scenario = syntheticScenario(),
   release: ScopedRelease = syntheticRelease(),
+  verification: ScopedRelease['verification'] = 'verified',
 ): Promise<DecisionSummaryDto> {
   const useCase = new ComposeDecisionSummary({
-    referenceData: new FakeReferenceDataRepository(release),
+    referenceData: new FakeReferenceDataRepository({ ...release, verification }),
     hasher: new FakeHasher(),
   })
   const result = await useCase.execute(scenario)
@@ -55,6 +63,43 @@ describe('ComposeDecisionSummary', () => {
       total: { amount: '35520', currency: 'USD' },
       baseline: { difference: { amount: '16440', currency: 'USD' }, changeRate: '0.861635220126' },
     })
+  })
+
+  it('가격을 검증하지 않은 기준정보이면 세 질문의 결론이 조건부이고, 가격 검증 사유를 첫 사유로 반환한다', async () => {
+    // Act
+    const summary = await summaryOf(syntheticScenario(), syntheticRelease(), 'unverified')
+
+    // Assert
+    expect(summary.statements.map(({ status, reasons }) => [status, reasons[0]])).toEqual([
+      ['conditional', { code: 'PRICE_UNVERIFIED', subjects: ['synthetic-release'] }],
+      ['conditional', { code: 'PRICE_UNVERIFIED', subjects: ['synthetic-release'] }],
+      ['conditional', { code: 'PRICE_UNVERIFIED', subjects: ['synthetic-release'] }],
+    ])
+    expect(summary.statements[1]?.recommendation?.total).toEqual({
+      amount: '35520',
+      currency: 'USD',
+    })
+  })
+
+  it('현재 워크북 릴리스의 결론 3개는 모두 가격 검증 사유를 가진다', async () => {
+    // Arrange
+    const input = PARITY_SCENARIOS.find(([label]) => label === '전사 기본')?.[1]
+    if (input === undefined) throw new Error('기본 시나리오를 찾을 수 없다.')
+    const useCase = new ComposeDecisionSummary({
+      referenceData: new JsonReferenceDataRepository([workbookRelease], workbookRelease.releaseId),
+      hasher: new Sha256Hasher(),
+    })
+
+    // Act
+    const result = await useCase.execute(input)
+
+    // Assert
+    if (!result.ok) throw new Error(JSON.stringify(result.error))
+    expect(
+      result.value.statements.map(({ reasons }) =>
+        reasons.some(({ code }) => code === 'PRICE_UNVERIFIED'),
+      ),
+    ).toEqual([true, true, true])
   })
 
   it('응답 속도 목표가 있는 업무의 선택 대안이 응답 속도를 확인하지 못했으면 조건부 결론과 사유를 반환한다', async () => {

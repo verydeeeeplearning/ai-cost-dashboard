@@ -63,6 +63,7 @@ export const DECISION_GATE_REASON_CODES = Object.freeze({
   estimatedThroughput: 'ESTIMATED_THROUGHPUT',
   responseSpeedUnconfirmed: 'RESPONSE_SPEED_UNCONFIRMED',
   seatUsageLimit: 'SEAT_USAGE_LIMIT',
+  priceUnverified: 'PRICE_UNVERIFIED',
 } as const)
 
 /**

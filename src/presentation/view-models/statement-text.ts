@@ -145,25 +145,23 @@ function conditionText(condition: DecisionConditionDto, context: StatementContex
     : template(formatTokens(condition.value), subject)
 }
 
+/** 사유 문장이다. 사유 대상은 사유 코드에 따라 업무 ID, 대안 ID, 비교 조건 문제 코드, 릴리스 ID 중 하나다. */
 function reasonText(reason: DecisionReasonDto, context: StatementContext): string {
   const { reasons, comparabilityIssues } = COPY.statement
-  const join = (names: readonly string[]) => names.join(', ')
+  const names = (name: (subject: string) => string) => reason.subjects.map(name).join(', ')
   switch (reason.code) {
     case 'INCOMPLETE_COST':
-      return reasons.INCOMPLETE_COST(join(reason.subjects.map(context.workloadName)))
     case 'QUALITY_CONDITION_MISSING':
-      return reasons.QUALITY_CONDITION_MISSING(join(reason.subjects.map(context.workloadName)))
-    case 'ESTIMATED_THROUGHPUT':
-      return reasons.ESTIMATED_THROUGHPUT(join(reason.subjects.map(context.optionName)))
     case 'RESPONSE_SPEED_UNCONFIRMED':
-      return reasons.RESPONSE_SPEED_UNCONFIRMED(join(reason.subjects.map(context.workloadName)))
+      return reasons[reason.code](names(context.workloadName))
+    case 'ESTIMATED_THROUGHPUT':
     case 'SEAT_USAGE_LIMIT':
-      return reasons.SEAT_USAGE_LIMIT(join(reason.subjects.map(context.optionName)))
+      return reasons[reason.code](names(context.optionName))
     case 'NOT_COMPARABLE':
-      return reasons.NOT_COMPARABLE(
-        join(reason.subjects.map((code) => comparabilityIssues[code] ?? code)),
-      )
+      return reasons.NOT_COMPARABLE(names((code) => comparabilityIssues[code] ?? code))
+    case 'PRICE_UNVERIFIED':
+      return reasons.PRICE_UNVERIFIED()
     default:
-      return `${reason.code}: ${join(reason.subjects)}`
+      return `${reason.code}: ${reason.subjects.join(', ')}`
   }
 }

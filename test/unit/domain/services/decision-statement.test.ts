@@ -80,6 +80,27 @@ describe('composeDecisionStatement', () => {
     expect(statement.conditions).toEqual(conditions)
   })
 
+  it('가격 검증 전 사유가 있는 조건부 결론은 권장 조합과 PRICE_UNVERIFIED 사유를 함께 반환한다', () => {
+    // Act
+    const statement = composeDecisionStatement(
+      statementInput({
+        gate: {
+          status: 'conditional',
+          reasons: [{ code: 'PRICE_UNVERIFIED', subjects: ['2026-06-workbook'] }],
+        },
+      }),
+    )
+
+    // Assert
+    expect(statement).toEqual({
+      questionType: 'deployment_mix',
+      status: 'conditional',
+      recommendation: { selection, total: usd('14640') },
+      conditions: [],
+      reasons: [{ code: 'PRICE_UNVERIFIED', subjects: ['2026-06-workbook'] }],
+    })
+  })
+
   it('기준안 비교 결과가 산정 값이면 권장 조합에 절대 차이와 증감률을 포함한다', () => {
     // Act
     const statement = composeDecisionStatement(

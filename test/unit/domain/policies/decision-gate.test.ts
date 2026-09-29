@@ -16,6 +16,7 @@ const gateInput = (overrides: Partial<DecisionGateInput> = {}): DecisionGateInpu
   throughputSensitiveOptions: [],
   responseSpeedUnconfirmed: [],
   seatSubscriptionOptions: [],
+  unverifiedPriceReleases: [],
   ...overrides,
 })
 
@@ -171,6 +172,49 @@ describe('evaluateDecisionGate', () => {
       'RESPONSE_SPEED_UNCONFIRMED',
       'SEAT_USAGE_LIMIT',
     ])
+  })
+
+  it('가격을 검증하지 않은 기준정보를 사용하면 결론 상태를 conditional로 바꾸고 PRICE_UNVERIFIED 사유를 반환한다', () => {
+    // Act
+    const gate = evaluateDecisionGate(gateInput({ unverifiedPriceReleases: ['2026-06-workbook'] }))
+
+    // Assert
+    expect(gate).toEqual({
+      status: 'conditional',
+      reasons: [{ code: 'PRICE_UNVERIFIED', subjects: ['2026-06-workbook'] }],
+    })
+  })
+
+  it('가격 검증 사유는 다른 조건부 사유보다 앞에 반환한다', () => {
+    // Act
+    const gate = evaluateDecisionGate(
+      gateInput({
+        throughputSensitiveOptions: ['neocloud'],
+        unverifiedPriceReleases: ['2026-06-workbook'],
+      }),
+    )
+
+    // Assert
+    expect(gate.reasons.map(({ code }) => code)).toEqual([
+      'PRICE_UNVERIFIED',
+      'ESTIMATED_THROUGHPUT',
+    ])
+  })
+
+  it('결론 표시 조건을 충족하지 못하면 가격 검증 사유보다 comparison_only를 우선한다', () => {
+    // Act
+    const gate = evaluateDecisionGate(
+      gateInput({
+        workloadsWithoutQualityCondition: ['agentic'],
+        unverifiedPriceReleases: ['2026-06-workbook'],
+      }),
+    )
+
+    // Assert
+    expect(gate).toEqual({
+      status: 'comparison_only',
+      reasons: [{ code: 'QUALITY_CONDITION_MISSING', subjects: ['agentic'] }],
+    })
   })
 
   it('결론 표시 조건을 충족하지 못하면 추정 처리량 조건보다 comparison_only를 우선한다', () => {

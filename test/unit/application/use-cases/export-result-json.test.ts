@@ -18,6 +18,7 @@ import {
   SYNTHETIC_SET,
   syntheticRelease,
   syntheticScenario,
+  verifiedRelease,
   withParticipation,
 } from '../../../support/application'
 import { d } from '../../../support/values'
@@ -404,7 +405,7 @@ describe('ExportResultJson 표시 통화', () => {
 describe('ExportResultJson 결론과 지표', () => {
   it('결론은 문장이 아니라 결정 질문, 상태, 권장 조합, 조건, 사유 코드로 기록한다', async () => {
     // Act
-    const { document } = await exportOf()
+    const { document } = await exportOf(syntheticScenario(), verifiedRelease())
 
     // Assert
     expect(document.decisions.map(({ questionType, status }) => [questionType, status])).toEqual([
@@ -438,6 +439,7 @@ describe('ExportResultJson 결론과 지표', () => {
       syntheticScenario({
         baselineSelection: { chat: 'api-basic', analysis: 'gpu-instance', agent: 'api-flagship' },
       }),
+      verifiedRelease(),
     )
 
     // Assert
