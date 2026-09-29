@@ -7,7 +7,11 @@ import {
   type Evidence,
   type EvidenceAssumption,
 } from '@/domain/value-objects/evidence'
-import { throughputAt, type ThroughputCurve } from '@/domain/value-objects/throughput-curve'
+import {
+  throughputAt,
+  throughputWithinRange,
+  type ThroughputCurve,
+} from '@/domain/value-objects/throughput-curve'
 import { HOURS_PER_MONTH, SECONDS_PER_HOUR } from '@/domain/value-objects/units'
 import { ASSUMPTION_CODES, FORMULA_IDS } from './formula-ids'
 import { sizeGpus } from './gpu-sizing'
@@ -273,14 +277,10 @@ function operatingValueOf(
   let monthlyThroughputPerGpu: Decimal
   const evidence: Evidence[] = []
   if (measurement.kind === 'curve') {
-    const range = rangeOf(measurement.curve)
     const point = input.operatingPoint
-    const value =
-      point.compare(range.min) < 0 || point.compare(range.max) > 0
-        ? undefined
-        : throughputAt(measurement.curve, point)
+    const value = throughputWithinRange(measurement.curve, point)
     if (value === undefined) {
-      return Object.freeze({ status: 'out_of_range', range })
+      return Object.freeze({ status: 'out_of_range', range: rangeOf(measurement.curve) })
     }
     throughputPerGpu = value
     interpolated = !measurement.curve.points.some(

@@ -681,18 +681,22 @@ describe('sizeGpus · 업무별 측정 곡선', () => {
     expect(valueOf('tokensPerSecondPerGpu:chat')).toBe('677.741935483871')
   })
 
-  it('운영점이 가장 느린 측정점보다 느리면, 가장 느린 측정점의 처리량을 사용한다', () => {
-    // Act: 운영점 10은 측정 범위(20~60)보다 느리므로, 응답 속도 20의 초당 1,200토큰을 사용한다.
+  it('운영점이 가장 느린 측정점보다 느리면, 측정 범위 밖이므로 GPU 수를 미산정으로 반환한다', () => {
+    // Act: 운영점 10은 측정 범위(20~60)보다 느리다. 하드웨어 대안은 측정 범위 밖의 처리량을 추정하지 않는다.
     const sizing = sizeGpus({
       loads: [load('chat', '2628000000')],
       capacity: measuredCapacity({ chat: workloadCurve(twoPoints, '10') }),
     })
 
-    // Assert: 1,200 × 2,628,000 = 3,153,600,000이므로, 1개다.
-    expect(sizing.status === 'calculated' && sizing.requiredGpus.toString()).toBe('1')
+    // Assert
+    expect(sizing).toMatchObject({
+      status: 'unknown',
+      reasonCode: 'RESPONSE_SPEED_UNSUPPORTED',
+      missingFields: ['throughputCurve'],
+    })
     expect(
       sizing.evidence.inputs.find(({ name }) => name === 'tokensPerSecondPerGpu:chat')?.value,
-    ).toBe('1200')
+    ).toBeNull()
   })
 
   it('운영점이 가장 빠른 측정점보다 빠르면, GPU 수를 미산정으로 반환한다', () => {
@@ -869,6 +873,7 @@ describe('measuredThroughputOf', () => {
   it.each<[string, readonly GpuLoad[]]>([
     ['곡선이 없는 업무', [load('chat', '1000'), load('research', '1000')]],
     ['측정 범위보다 빠른 목표', [load('chat', '1000', within10Seconds('700'))]],
+    ['측정 범위보다 느린 목표', [load('chat', '1000', within10Seconds('100'))]],
     ['수요가 없는 부하', [load('chat', '0')]],
   ])('%s가 있으면, 값이 없다', (_label, loads) => {
     // Act

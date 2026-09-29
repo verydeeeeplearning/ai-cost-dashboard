@@ -18,7 +18,11 @@ import {
   type EvidenceAssumption,
 } from '@/domain/value-objects/evidence'
 import type { ResponseTarget } from '@/domain/value-objects/response-target'
-import { throughputAt, type ThroughputCurve } from '@/domain/value-objects/throughput-curve'
+import {
+  throughputAt,
+  throughputWithinRange,
+  type ThroughputCurve,
+} from '@/domain/value-objects/throughput-curve'
 import { HOURS_PER_MONTH, SECONDS_PER_HOUR } from '@/domain/value-objects/units'
 import { ASSUMPTION_CODES, FORMULA_IDS } from './formula-ids'
 import { monthlyThroughputOf } from './throughput'
@@ -77,7 +81,7 @@ interface SupportedLoad {
 }
 
 /**
- * 업무별 측정 곡선으로 정한 부하의 운영점과 처리량이다. 곡선이 없으면, 운영점도 없고, 운영점이 측정 범위보다 빠르면,
+ * 업무별 측정 곡선으로 정한 부하의 운영점과 처리량이다. 곡선이 없으면, 운영점도 없고, 운영점이 측정 범위 밖이면,
  * 처리량이 없다.
  */
 interface CurveLoad {
@@ -226,7 +230,7 @@ function sizeByResponseSpeed(
  * 업무마다 자기 측정 곡선의 처리량을 적용한다. 운영점은 응답 속도 목표가 있으면, 목표 응답 속도이고, 없으면, 곡선의
  * 운영점이다. 운영점의 GPU당 초당 토큰을 월 처리량으로 바꾸는 산식은 하드웨어 비교 화면과 같다(monthlyThroughputOf).
  * 근거에는 업무별 월 토큰, 운영점, 초당 토큰과 곡선 출처, 월 처리량, 가동률을 기록한다. 수요가 있는 업무의 곡선이
- * 없으면, 처리량 근거가 없고, 운영점이 가장 빠른 측정점보다 빠르면, 응답 속도를 지원하지 않으므로, 미산정이다.
+ * 없으면, 처리량 근거가 없고, 운영점이 측정 범위 밖이면, 측정 곡선이 응답 속도를 지원하지 않으므로, 미산정이다.
  */
 function sizeByWorkloadCurves(input: GpuSizingInput, measured: MeasuredCapacity): GpuSizing {
   const { headroomFactor, gpusPerUnit } = input.capacity
@@ -312,7 +316,7 @@ function curveLoadOf(load: GpuLoad, measured: MeasuredCapacity): CurveLoad {
     return { load }
   }
   const operatingPoint = load.responseTarget?.interactivity ?? curve.operatingPoint
-  const tokensPerSecond = throughputAt(curve.curve, operatingPoint)
+  const tokensPerSecond = throughputWithinRange(curve.curve, operatingPoint)
   if (tokensPerSecond === undefined) {
     return { load, curve, operatingPoint }
   }
@@ -342,8 +346,9 @@ function unitInput(capacity: GpuCapacity) {
 }
 
 /**
- * 부하에 적용하는 처리량이다. 응답 속도 목표가 없으면 기본 처리량이고, 목표가 있으면 곡선에서 목표 응답 속도의
- * 처리량이다. 곡선이 없거나 목표 응답 속도가 측정 범위 밖이면 값이 없다.
+ * 부하에 적용하는 처리량이다. 응답 속도 목표가 없으면, 기본 처리량이고, 목표가 있으면, 곡선에서 목표 응답 속도의
+ * 처리량이다. 곡선이 없거나 목표 응답 속도가 가장 빠른 측정점보다 빠르면, 값이 없다. 반면 목표 응답 속도가 가장 느린
+ * 측정점보다 느리면, 가장 느린 측정점의 처리량을 보수적으로 사용한다.
  */
 function throughputFor(
   load: GpuLoad,
