@@ -1,7 +1,9 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 
-const forbidden = /CLERK_SECRET_KEY|CLERK_WEBHOOK_SIGNING_SECRET|DATABASE_URL|BACKUP_[A-Z0-9_]*/g
+// ai-cost-dashboard-benchmark-snapshot은 InferenceX 조회 도구의 식별 문자열이다. 조회 코드는 Node 전용이므로 번들에 없어야 한다.
+const forbidden =
+  /CLERK_SECRET_KEY|CLERK_WEBHOOK_SIGNING_SECRET|DATABASE_URL|BACKUP_[A-Z0-9_]*|ai-cost-dashboard-benchmark-snapshot/g
 const clientEnvReference =
   /process\.env\.(CLERK_SECRET_KEY|CLERK_WEBHOOK_SIGNING_SECRET|DATABASE_URL\w*|BACKUP_\w*)/g
 const staticDir = resolve(process.env.NEXT_DIST_DIR ?? '.next', 'static')

@@ -411,27 +411,38 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 ### Phase 4: InferenceX 스냅숏과 GPU 가격 목록
 
 **Goal**: InferenceX 측정값과 GPU 가격을 출처와 함께 번들 자료로 준비한다.
-**Status**: Pending
-**선행 조건**: 4-0의 사용자 확인
+**Status**: In Progress
+**선행 조건**: 4-0의 사용자 확인(2026-09-29 사용자가 전체 단계 진행과 InferenceX 자료 사용을 확인했다)
 
 #### 4-0 자체 운영 후보 모델과 가격 출처 확인(사용자 확인)
 
-- [ ] Task 4.1: InferenceX 측정 모델과 모델·가격 목록을 대조해, 품질 등급별 자체 운영 후보 표(모델, InferenceX 키, 품질 등급 근거, 측정 하드웨어 수, 측정 시나리오)를 작성하고 사용자 확인을 받는다. 초안 후보는 Balanced의 Qwen-3.5-397B-A17B·DeepSeek-V4.1-Flash, Flagship의 DeepSeek-V4-Pro·MiniMax-M3·GLM-5.2다.
+- [x] Task 4.1: InferenceX 측정 모델과 모델·가격 목록을 대조해, 품질 등급별 자체 운영 후보 표(모델, InferenceX 키, 품질 등급 근거, 측정 하드웨어 수, 측정 시나리오)를 작성하고 사용자 확인을 받는다. 초안 후보는 Balanced의 Qwen-3.5-397B-A17B·DeepSeek-V4.1-Flash, Flagship의 DeepSeek-V4-Pro·MiniMax-M3·GLM-5.2다.
 - [ ] Task 4.2: 공개 임대가 조사 대상(공급업체, 하드웨어, 요금 조건, 페이지 주소)을 사용자와 확인한다.
+
+4-0 확정 결과(2026-09-29, InferenceX 조회 자료 기준)는 다음과 같다. 초안 후보 중 DeepSeek-V4.1-Flash와 GLM-5.2는 AgentX 시나리오만 측정되어 고정 길이 곡선이 없으므로, 워크북 모델 목록에 있고 고정 길이 측정이 있는 Kimi-K2.5로 Balanced 후보를 대체했다. 제외한 2개 모델은 고정 길이 측정이 추가되면 다시 검토한다.
+
+| 품질 등급 | 모델(InferenceX 표시 이름) | InferenceX 키 | 모델 목록 연결 | 고정 길이 측정 하드웨어 | 고정 길이 시나리오 | 정밀도 | 최신 측정일 | 등급 근거 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Balanced | Qwen-3.5-397B-A17B | `qwen3.5` | 없음(워크북 모델 목록에 없음) | 9종 | 1k/1k, 1k/8k, 8k/1k | BF16, FP4, FP8 | 2026-09-25 | 워크북 목록에 없으므로 D3 초안의 분류를 유지한다 |
+| Balanced | Kimi-K2.5 | `kimik2.5` | `kimi-k2-5`(Balanced) | 8종(H100 없음) | 1k/1k, 1k/8k, 8k/1k | FP4, INT4 | 2026-08-07 | 워크북 모델 목록의 등급 |
+| Flagship | DeepSeek-V4-Pro | `dsv4` | `deepseek-v4-pro`(Flagship) | 8종(H100 없음) | 1k/1k, 8k/1k | FP4, FP8 | 2026-09-09 | 워크북 모델 목록의 등급 |
+| Flagship | MiniMax-M3 | `minimaxm3` | `minimax-m3`(Flagship) | 9종 | 1k/1k, 8k/1k | FP4, FP8 | 2026-08-04 | 워크북 모델 목록의 등급 |
+| 제외 | DeepSeek-V4.1-Flash | `dsv41flash` | 없음(목록의 DeepSeek-V4-Flash와 다른 모델) | 0종(AgentX만 측정) | 없음 | FP4 | 2026-09-29 | 고정 길이 측정 없음 |
+| 제외 | GLM-5.2 | `glm5.2` | `glm-5-2`(Flagship) | 0종(AgentX만 측정) | 없음 | FP4, FP8 | 2026-09-29 | 고정 길이 측정 없음 |
 
 #### 4-1 InferenceX 조회 어댑터
 
 **RED**
 
-- [ ] Test 4.3: `test/unit/infrastructure/ingestion/inferencex-connector.test.ts`. 저장한 응답 fixture로 필드 검증, 알 수 없는 필드 허용, 필수 필드 누락 거부, 응답 크기 한도(모델당 5MiB), 오류 응답(400·404·500), gzip 요청 머리글, `apiVersion` 기록을 검증한다.
+- [x] Test 4.3: `test/unit/infrastructure/ingestion/inferencex-connector.test.ts`. 저장한 응답 fixture로 필드 검증, 알 수 없는 필드 허용, 필수 필드 누락 거부, 응답 크기 한도(모델당 5MiB), 오류 응답(400·404·500), gzip 요청 머리글, `apiVersion` 기록을 검증한다.
 
 **GREEN**
 
-- [ ] Task 4.4: `src/infrastructure/ingestion/inferencex/connector.ts`에 Node 전용 어댑터를 추가한다. 브라우저 번들에 포함되지 않는지 `pnpm check:static`으로 확인한다.
+- [x] Task 4.4: `src/infrastructure/ingestion/inferencex/connector.ts`에 Node 전용 어댑터를 추가한다. 브라우저 번들에 포함되지 않는지 `pnpm check:static`으로 확인한다.
 
 **REFACTOR**
 
-- [ ] Task 4.5: 스키마(`inferencex-schema.ts`)와 조회 함수를 분리하고, 요청 간격(최소 1초)과 재시도(최대 2회)를 설정한다.
+- [x] Task 4.5: 스키마(`inferencex-schema.ts`)와 조회 함수를 분리하고, 요청 간격(최소 1초)과 재시도(최대 2회)를 설정한다.
 
 #### 4-2 스냅숏 생성 도구와 벤치마크 저장소
 
@@ -717,3 +728,5 @@ Overall: 약 37%(예상 시간 기준, 단계 1~3의 26~37시간 / 전체 70~98�
 - 2026-09-29 3-4 REFACTOR: 산식 ID `hardware.operating_point_throughput`(운영점 처리량)과 `hardware.curve_metrics`(곡선 지표), 가정 코드 `PRICE_SOURCE`, `INTERPOLATION`, `LENGTH_MATCH`를 추가했다. 운영점 값의 근거는 운영점 처리량(측정점 또는 운영점 양쪽의 측정점과 보간 값), GPU당 월 처리량, GPU 수, GPU 임대 비용(기존 `self_host.gpu_rent`, 가격 출처 포함) 순서로 기록한다. 곡선의 근거는 측정점 수, GPU 단가, 가격 출처, 근사 여부다. 근거 적용 범위 시험과 화면 문구 시험(모든 산식 ID와 가정 코드에 화면 이름)에 새 항목을 추가했다.
 - 2026-09-29 단계 3 Quality Gate: 0f010fd 기준 별도 작업 폴더에서 typecheck, lint, format:check, lint:arch, db:check, test:coverage(3,215개), check:static, build, 공개 E2E 194개, audit(취약점 0건)이 통과했다. 플랫폼 E2E 33개는 원래 폴더에서 통과했으므로, 단계 2 코드의 플랫폼 E2E 재확인도 함께 마쳤다. 도메인 커버리지는 `domain/services` 99.46%, `value-objects` 99.3%, `platform/benchmarks` 100%다.
 - 2026-09-29 단계 2 Quality Gate 보완: 키보드 조작 항목을 확인하던 중, 추천 조합이 업무 1개만 바꾸면 전체 적용 행과 같은 변경의 절감 기회 행이 같은 버튼 이름으로 두 번 표시되는 결함을 발견했다(워크북 기본 시나리오의 리서치·의사결정 행). 실패하는 컴포넌트 시험을 먼저 추가하고, 같은 변경이 목록에 있으면 전체 적용 행을 생략하도록 수정했다(f8c6f80). 또한 절감 기회 적용 버튼의 키보드(Enter) 실행과 결정 질문 값 3종이 있는 이전 공유 링크를 E2E로 확인했다(요약 E2E 11개 통과).
+- 2026-09-29 4-0 Task 4.1: 사용자가 전체 단계 진행을 지시하고 InferenceX 자료를 그대로 사용해도 된다고 확인했으므로, 후보 표를 InferenceX 조회 자료로 확정했다(4-0 절의 표). 측정 하드웨어 수는 스냅숏에 포함하는 9종(H100, H200, B200, B300, GB200 NVL72, GB300 NVL72, MI300X, MI325X, MI355X) 기준이다. Vera Rubin NVL72와 RTX PRO 6000은 GPU 사양 응답에 없으므로 제외한다. 또한 워크북 모델 목록 JSON은 내용 해시가 고정되어 있고(`release-content-hash.test.ts`) DB 발행 자료와 같아야 하므로, 계획의 Task 4.16과 달리 후보 모델은 별도 파일로 관리한다(4-4에서 구현).
+- 2026-09-29 4-1 RED·GREEN·REFACTOR: `inferencex-connector.test.ts`는 모듈이 없어 불러오기 단계에서 실패했다. 실제 응답(2026-09-29 조회)을 줄인 fixture 3개(`test/support/inferencex/`)를 사용한다. 벤치마크 fixture에는 평균 응답 속도를 지운 행 1개와 하드웨어를 `rtx6000pro`로 바꾼 행 1개를 추가했다. 실제 응답의 `id`는 문자열이고 지표 표에 문자열 값(예를 들어 `router_name`)이 있어 OpenAPI 문서와 다르므로, 스키마는 사용하는 숫자 지표만 검사한다. 스키마는 `inferencex-schema.ts`로 분리했고, 요청 간격은 최소 1초, 재시도는 네트워크 오류와 5xx에 최대 2회다. 브라우저 번들 검사는 조회 도구의 식별 문자열(`ai-cost-dashboard-benchmark-snapshot`)이 번들에 없는지 확인한다.

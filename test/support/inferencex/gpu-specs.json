@@ -1,0 +1,100 @@
+{
+  "view": "gpu-specs",
+  "apiVersion": "v1",
+  "params": {
+    "metric": null,
+    "format": "json"
+  },
+  "chips": [
+    {
+      "key": "h100-sxm",
+      "label": "H100 SXM",
+      "name": "H100 SXM",
+      "vendor": "nvidia",
+      "memory": "80 GB",
+      "memoryGB": 80,
+      "scaleUpWorldSize": 8,
+      "memoryBandwidthTBs": 3.35
+    },
+    {
+      "key": "h200-sxm",
+      "label": "H200 SXM",
+      "name": "H200 SXM",
+      "vendor": "nvidia",
+      "memory": "141 GB",
+      "memoryGB": 141,
+      "scaleUpWorldSize": 8,
+      "memoryBandwidthTBs": 4.8
+    },
+    {
+      "key": "b200-sxm",
+      "label": "B200 SXM",
+      "name": "B200 SXM",
+      "vendor": "nvidia",
+      "memory": "180 GB",
+      "memoryGB": 180,
+      "scaleUpWorldSize": 8,
+      "memoryBandwidthTBs": 8
+    },
+    {
+      "key": "b300-sxm",
+      "label": "B300 SXM",
+      "name": "B300 SXM",
+      "vendor": "nvidia",
+      "memory": "268 GB",
+      "memoryGB": 268,
+      "scaleUpWorldSize": 8,
+      "memoryBandwidthTBs": 8
+    },
+    {
+      "key": "gb200-nvl72",
+      "label": "GB200 NVL72",
+      "name": "GB200 NVL72",
+      "vendor": "nvidia",
+      "memory": "186 GB",
+      "memoryGB": 186,
+      "scaleUpWorldSize": 72,
+      "memoryBandwidthTBs": 8
+    },
+    {
+      "key": "gb300-nvl72",
+      "label": "GB300 NVL72",
+      "name": "GB300 NVL72",
+      "vendor": "nvidia",
+      "memory": "278 GB",
+      "memoryGB": 278,
+      "scaleUpWorldSize": 72,
+      "memoryBandwidthTBs": 8
+    },
+    {
+      "key": "mi300x",
+      "label": "MI300X",
+      "name": "MI300X",
+      "vendor": "amd",
+      "memory": "192 GB",
+      "memoryGB": 192,
+      "scaleUpWorldSize": 8,
+      "memoryBandwidthTBs": 5.3
+    },
+    {
+      "key": "mi325x",
+      "label": "MI325X",
+      "name": "MI325X",
+      "vendor": "amd",
+      "memory": "256 GB",
+      "memoryGB": 256,
+      "scaleUpWorldSize": 8,
+      "memoryBandwidthTBs": 6
+    },
+    {
+      "key": "mi355x",
+      "label": "MI355X",
+      "name": "MI355X",
+      "vendor": "amd",
+      "memory": "288 GB",
+      "memoryGB": 288,
+      "scaleUpWorldSize": 8,
+      "memoryBandwidthTBs": 8
+    }
+  ]
+}
