@@ -126,6 +126,23 @@ describe('JsonBenchmarkRepository', () => {
     expect((error as ApplicationError).code).toBe('BENCHMARK_SNAPSHOT_NOT_FOUND')
   })
 
+  it('없는 스냅숏 ID의 조회 실패는 보관하지 않는다', async () => {
+    // Arrange: 서버 요청의 스냅숏 ID는 형식만 검사하므로, 없는 ID의 실패를 보관하면, 요청마다 캐시가 늘어난다.
+    // 불러오기 목록에 나중에 추가한 ID를 다시 조회해, 첫 조회의 실패를 보관하지 않았음을 확인한다.
+    const document = await fixtureDocument()
+    const loaders: Record<string, () => Promise<unknown>> = {}
+    const repository = new JsonBenchmarkRepository(loaders, 'inferencex-2026-09-29')
+    const error = await rejectionOf(repository.getSnapshot())
+    loaders['inferencex-2026-09-29'] = async () => document
+
+    // Act
+    const snapshot = await repository.getSnapshot()
+
+    // Assert
+    expect((error as ApplicationError).code).toBe('BENCHMARK_SNAPSHOT_NOT_FOUND')
+    expect(snapshot.snapshotId).toBe('inferencex-2026-09-29')
+  })
+
   it.each<[string, (document: BenchmarkSnapshotDocument) => unknown]>([
     [
       '출처가 없다',
@@ -269,5 +286,21 @@ describe('JsonBenchmarkRepository 스냅숏 요약', () => {
 
     // Assert
     expect((error as ApplicationError).code).toBe('BENCHMARK_SNAPSHOT_NOT_FOUND')
+  })
+
+  it('없는 스냅숏 ID의 요약 조회 실패는 보관하지 않는다', async () => {
+    // Arrange
+    const document = await fixtureDocument()
+    const loaders: Record<string, () => Promise<unknown>> = {}
+    const repository = new JsonBenchmarkRepository(loaders, SNAPSHOT_ID)
+    const error = await rejectionOf(repository.getSummary())
+    loaders[SNAPSHOT_ID] = async () => document
+
+    // Act
+    const summary = await repository.getSummary()
+
+    // Assert
+    expect((error as ApplicationError).code).toBe('BENCHMARK_SNAPSHOT_NOT_FOUND')
+    expect(summary.snapshotId).toBe(SNAPSHOT_ID)
   })
 })
