@@ -2,7 +2,7 @@
 
 **기준 시점**: 2026-09-29(한국 시간). 사용자 승인으로 2B 단계 2~7과 2C 단계 1의 코드를 main에 반영했다(3f347a8). 운영 배포는 READY이며, Postgres 18에 0001~0007을 적용했다. 공개 화면·가격 조회는 정상이고, Production의 Clerk·관리자 변수 등록과 운영 기능·사용자 검증은 남아 있다.
 **작성 배경**: 사용자가 2B 계획의 남은 작업을 다른 에이전트가 이어받는다고 알렸다. 따라서 현재 상태, 남은 작업, 작업 규칙, 환경 정보, 주의 사항을 문서 1개에 정리한다.
-**원본 계획**: 현재 구현은 [PLAN_phase2c-data-integration.md](plans/PLAN_phase2c-data-integration.md)를 따르고, 2B 완료·운영 기록은 [PLAN_phase2b-platform.md](plans/PLAN_phase2b-platform.md)를 따른다. 계획 문서와 인수인계 문서의 내용이 다르면, 계획 문서의 Notes & Learnings를 먼저 확인하고, 두 문서를 함께 수정한다.
+**원본 계획**: 현재 구현은 2C 단계 2 이전에 삽입한 [PLAN_phase2c-hardware-summary.md](plans/PLAN_phase2c-hardware-summary.md)(2C-H, 2026-09-29 승인)를 따른다. 2C의 나머지 범위는 [PLAN_phase2c-data-integration.md](plans/PLAN_phase2c-data-integration.md)를 따르고, 2B 완료·운영 기록은 [PLAN_phase2b-platform.md](plans/PLAN_phase2b-platform.md)를 따른다. 계획 문서와 인수인계 문서의 내용이 다르면, 계획 문서의 Notes & Learnings를 먼저 확인하고, 두 문서를 함께 수정한다.
 
 ## 1. 먼저 읽을 문서
 
@@ -15,6 +15,7 @@
 |  5   | `docs/plans/PLAN_phase2-roadmap.md`                                  | 2A, 2B, 2C의 범위와 의존 관계                                                                    |
 |  6   | `docs/plans/PLAN_phase2a-wide-dashboard.md`                          | 완료한 2A의 기록과 2B로 넘긴 항목                                                                |
 |  7   | `docs/plans/PLAN_phase2c-data-integration.md`                        | 가격·성능·환율·실적 연동의 상세 초안, 승인할 결정, 2B 운영 완료 조건                             |
+|  8   | `docs/plans/PLAN_phase2c-hardware-summary.md`                        | 현재 진행 중인 2C-H(요약 화면 정리와 GPU 하드웨어 비교)의 결정 D1~D4·H1~H6과 7단계               |
 | 참고 | `AI-Cost-Web-Plan.ko.md`, `AI-Cost-Module-Design.ko.md`, `DESIGN.md` | 서비스 구성안, 모듈 설계서(M01~M08), 화면 디자인 기준                                            |
 
 ## 2. 현재 상태
@@ -103,11 +104,19 @@ GPU 가격 개정의 계산·JSON·시나리오·목록 연결도 완료했다. 
 
 Production에는 Clerk 공개 키·비밀 키·관리자 이메일 변수가 없으며, 보호 API는 503 PLATFORM_NOT_CONFIGURED다. Preview의 3개 변수를 Production에도 적용하는 별도 승인을 요청했고, 아직 외부 설정은 변경하지 않았다. 운영 인증·저장·승인·공개 링크·DB 유지·백업·사용자 검증과 태그는 미완료로 유지한다. 기존 feat/phase2b-platform과 작업 브랜치의 이력은 보존했다.
 
+### 3.5 2C-H 요약 화면 정리와 GPU 하드웨어 비교(2026-09-29)
+
+사용자는 2026-09-29에 main 기준 화면을 UI/UX 관점과 기업 담당자 관점으로 검토하도록 요청했다. 검토 결과는 [AI 비용 대시보드 의사결정 점검](https://claude.ai/artifact/SdFArPDD1ZnBfSUNMshbfX)에 있으며, 요약 화면의 표시 4가지(UX1~UX4)와 하드웨어 비교 부재를 우선 과제로 정리했다. 사용자는 두 과제를 한 계획으로 작성하도록 선택했고, [2C-H 계획](plans/PLAN_phase2c-hardware-summary.md)을 승인했다. 따라서 2C-H를 2C 단계 2 이전에 수행하고, 2C 단계 5는 2C-H가 구현한 기반 위에서 자동 수집과 검토·발행 연결을 완성한다.
+
+사용자 결정은 D1~D4와 H1~H6이다. 예를 들어 하드웨어 비교는 2C 단계 5의 일부를 먼저 구현하고(D1), 업무 길이와 측정 길이가 다르면 가장 가까운 시나리오를 근사값으로 계산에 사용한다(D2). 또한 자체 운영 후보 모델은 InferenceX 측정 모델로 다시 선정하고(D3), 참고 추정가는 사용자가 명시적으로 선택할 때만 계산에 사용한다(D4, H4). 마지막으로 가격이 '검증 전'이면 결론을 '조건부'로 표시하고(H1), InferenceX 스냅숏은 번들 JSON으로 시작한다(H6).
+
+커밋 메시지 형식은 `<유형>: <한국어 설명>(2C-H<단계>단계 <하위 단계>)`이고, 운영 배포를 확인한 뒤 `phase2c-h<단계>` 태그를 추가한다. 2C 단계 1의 운영 Quality Gate와 Production 로그인 설정은 기존 절차로 계속 추적한다.
+
 ## 4. 작업 규칙
 
 ### 4.1 계획 문서와 진행 기록
 
-- 현재 원본 계획은 `docs/plans/PLAN_phase2c-data-integration.md`이고, 파일을 직접 수정한다. 2B 기록은 `docs/plans/PLAN_phase2b-platform.md`에 보존한다.
+- 현재 원본 계획은 `docs/plans/PLAN_phase2c-hardware-summary.md`(2C-H)이고, 2C의 나머지 범위는 `docs/plans/PLAN_phase2c-data-integration.md`다. 두 파일을 직접 수정한다. 2B 기록은 `docs/plans/PLAN_phase2b-platform.md`에 보존한다.
 - 하위 단계마다 RED에서 실패한 테스트 이름과 수를 기록한 뒤 구현한다. 또한 GREEN과 REFACTOR 뒤 품질 명령을 실행하고, 체크박스를 표시하며, Notes & Learnings의 단계 기록에 결과와 계획과 다르게 구현한 사항을 기록한다.
 - 하위 단계를 마칠 때마다 `codex/phase2c-data-integration`에 커밋한다. 커밋 메시지 형식은 `<유형>: <한국어 설명>(2C-<단계>단계 <하위 단계>)`다.
 - 단계를 마치면, 공통 품질 기준과 단계별 Quality Gate를 확인한다. 2B 단계 1은 main 반영 전에 증거(완료 표시와 기록의 근거), 코드(동작 오류와 보안), 문체의 3개 관점으로 재검토했고, 이후 단계도 같은 방식을 권장한다. 마지막으로 사용자 확인을 받아 main에 fast-forward로 반영하고, 운영 배포를 확인한 뒤 `phase2c-<단계>` 태그를 추가한다.

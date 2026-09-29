@@ -1,12 +1,12 @@
 # AI Cost Dashboard 에이전트 작업 규칙
 
-AI Cost Dashboard는 AI 도입 비용을 계산하고, 비교하는 Next.js 16 웹 서비스다. 현재 작업은 2차 개발 2C(가격·성능·환율·실적 데이터 연동)다. 2026-09-29 사용자 승인으로 2B 단계 2~7과 2C 단계 1의 코드를 main에 반영하고, 운영 DB에 0001~0007을 적용했다. Production 로그인 설정과 운영 Quality Gate·사용자 확인은 계획에서 별도로 추적한다. 따라서 작업을 시작하기 전에 [인수인계 문서](docs/HANDOVER.md), [2B 계획](docs/plans/PLAN_phase2b-platform.md), [2C 계획](docs/plans/PLAN_phase2c-data-integration.md)을 읽어야 한다.
+AI Cost Dashboard는 AI 도입 비용을 계산하고, 비교하는 Next.js 16 웹 서비스다. 현재 작업은 2차 개발 2C(가격·성능·환율·실적 데이터 연동)다. 2026-09-29 사용자 승인으로 2B 단계 2~7과 2C 단계 1의 코드를 main에 반영하고, 운영 DB에 0001~0007을 적용했다. Production 로그인 설정과 운영 Quality Gate·사용자 확인은 계획에서 별도로 추적한다. 또한 2026-09-29 사용자 승인으로 2C 단계 2 이전에 [2C-H 계획](docs/plans/PLAN_phase2c-hardware-summary.md)(요약 화면 정리와 GPU 하드웨어 비교)을 삽입했고, 현재 작업은 2C-H다. 따라서 작업을 시작하기 전에 [인수인계 문서](docs/HANDOVER.md), [2B 계획](docs/plans/PLAN_phase2b-platform.md), [2C 계획](docs/plans/PLAN_phase2c-data-integration.md), 2C-H 계획을 읽어야 한다.
 
 ## 작업 방식
 
 - 계획 문서가 원본이다. 하위 단계마다 RED(실패하는 테스트 작성과 실패 확인), GREEN(최소 구현), REFACTOR를 순서대로 수행하고, 계획 문서의 체크박스와 Notes & Learnings를 갱신한다.
-- 하위 단계를 마칠 때마다 작업 브랜치 `codex/phase2c-data-integration`에 커밋한다. 커밋 메시지 형식은 `<유형>: <한국어 설명>(2C-<단계>단계 <하위 단계>)`다. 기존 2B 브랜치 `feat/phase2b-platform`과 완료 기록은 보존한다.
-- 단계를 마치면, 공통 품질 기준과 단계별 Quality Gate를 확인하고, 사용자 확인을 받아 main에 반영한다. 운영 배포를 확인한 뒤에는 `phase2c-<단계>` 태그를 추가한다.
+- 하위 단계를 마칠 때마다 작업 브랜치 `codex/phase2c-data-integration`에 커밋한다. 커밋 메시지 형식은 `<유형>: <한국어 설명>(2C-<단계>단계 <하위 단계>)`이고, 2C-H 계획의 작업은 `(2C-H<단계>단계 <하위 단계>)`를 사용한다. 기존 2B 브랜치 `feat/phase2b-platform`과 완료 기록은 보존한다.
+- 단계를 마치면, 공통 품질 기준과 단계별 Quality Gate를 확인하고, 사용자 확인을 받아 main에 반영한다. 운영 배포를 확인한 뒤에는 `phase2c-<단계>` 태그(2C-H는 `phase2c-h<단계>`)를 추가한다.
 - 2026-09-28 사용자 결정에 따라 GitHub CI를 사용하지 않는다. 로컬 품질 명령을 실행한 뒤 직접 배포 절차로 진행하고, GitHub 결제 문제를 진행의 선행 조건으로 두지 않는다.
 
 ## 품질 명령
