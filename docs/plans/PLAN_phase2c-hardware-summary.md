@@ -448,14 +448,14 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 
 **RED**
 
-- [ ] Test 4.6: `test/integration/infrastructure/benchmark-snapshot.test.ts`. fixture로 만든 스냅숏의 형식, 내용 해시, 그룹 수, 제외 사유 집계, 출처 필드를 검증하고, 같은 입력이면 같은 해시가 나와야 한다.
-- [ ] Test 4.7: `test/integration/infrastructure/json-benchmark-repository.test.ts`. 스냅숏 읽기, 모델·하드웨어·시나리오 조회, 스키마 위반 시 `REFERENCE_DATA_INVALID` 오류를 검증한다.
+- [x] Test 4.6: `test/integration/infrastructure/benchmark-snapshot.test.ts`. fixture로 만든 스냅숏의 형식, 내용 해시, 그룹 수, 제외 사유 집계, 출처 필드를 검증하고, 같은 입력이면 같은 해시가 나와야 한다.
+- [x] Test 4.7: `test/integration/infrastructure/json-benchmark-repository.test.ts`. 스냅숏 읽기, 모델·하드웨어·시나리오 조회, 스키마 위반 시 `REFERENCE_DATA_INVALID` 오류를 검증한다.
 
 **GREEN**
 
-- [ ] Task 4.8: `scripts/benchmark-snapshot.ts`와 `pnpm benchmarks:snapshot` 명령을 추가한다. 결과는 `src/infrastructure/reference-data/benchmarks/<조회일>-inferencex.json`이다.
+- [x] Task 4.8: `scripts/benchmark-snapshot.ts`와 `pnpm benchmarks:snapshot` 명령을 추가한다. 결과는 `src/infrastructure/reference-data/benchmarks/<조회일>-inferencex.json`이다.
 - [ ] Task 4.9: `BenchmarkRepository` 포트(`src/application/ports/benchmark-repository.ts`)와 `JsonBenchmarkRepository`를 추가하고, 브라우저·서버 구성 루트에 등록한다.
-- [ ] Task 4.10: 4-0에서 확인한 모델로 첫 스냅숏을 생성하고, 조회 기록(주소, 응답 크기, 행 수, 제외 수)을 Notes에 기록한다.
+- [x] Task 4.10: 4-0에서 확인한 모델로 첫 스냅숏을 생성하고, 조회 기록(주소, 응답 크기, 행 수, 제외 수)을 Notes에 기록한다.
 
 **REFACTOR**
 
@@ -730,3 +730,7 @@ Overall: 약 37%(예상 시간 기준, 단계 1~3의 26~37시간 / 전체 70~98�
 - 2026-09-29 단계 2 Quality Gate 보완: 키보드 조작 항목을 확인하던 중, 추천 조합이 업무 1개만 바꾸면 전체 적용 행과 같은 변경의 절감 기회 행이 같은 버튼 이름으로 두 번 표시되는 결함을 발견했다(워크북 기본 시나리오의 리서치·의사결정 행). 실패하는 컴포넌트 시험을 먼저 추가하고, 같은 변경이 목록에 있으면 전체 적용 행을 생략하도록 수정했다(f8c6f80). 또한 절감 기회 적용 버튼의 키보드(Enter) 실행과 결정 질문 값 3종이 있는 이전 공유 링크를 E2E로 확인했다(요약 E2E 11개 통과).
 - 2026-09-29 4-0 Task 4.1: 사용자가 전체 단계 진행을 지시하고 InferenceX 자료를 그대로 사용해도 된다고 확인했으므로, 후보 표를 InferenceX 조회 자료로 확정했다(4-0 절의 표). 측정 하드웨어 수는 스냅숏에 포함하는 9종(H100, H200, B200, B300, GB200 NVL72, GB300 NVL72, MI300X, MI325X, MI355X) 기준이다. Vera Rubin NVL72와 RTX PRO 6000은 GPU 사양 응답에 없으므로 제외한다. 또한 워크북 모델 목록 JSON은 내용 해시가 고정되어 있고(`release-content-hash.test.ts`) DB 발행 자료와 같아야 하므로, 계획의 Task 4.16과 달리 후보 모델은 별도 파일로 관리한다(4-4에서 구현).
 - 2026-09-29 4-1 RED·GREEN·REFACTOR: `inferencex-connector.test.ts`는 모듈이 없어 불러오기 단계에서 실패했다. 실제 응답(2026-09-29 조회)을 줄인 fixture 3개(`test/support/inferencex/`)를 사용한다. 벤치마크 fixture에는 평균 응답 속도를 지운 행 1개와 하드웨어를 `rtx6000pro`로 바꾼 행 1개를 추가했다. 실제 응답의 `id`는 문자열이고 지표 표에 문자열 값(예를 들어 `router_name`)이 있어 OpenAPI 문서와 다르므로, 스키마는 사용하는 숫자 지표만 검사한다. 스키마는 `inferencex-schema.ts`로 분리했고, 요청 간격은 최소 1초, 재시도는 네트워크 오류와 5xx에 최대 2회다. 브라우저 번들 검사는 조회 도구의 식별 문자열(`ai-cost-dashboard-benchmark-snapshot`)이 번들에 없는지 확인한다.
+- 2026-09-29 4-2 RED: 스냅숏 생성 시험(`benchmark-snapshot.test.ts`)과 저장소 시험(`json-benchmark-repository.test.ts`)은 모듈이 없어 불러오기 단계에서 실패했다.
+- 2026-09-29 4-2 GREEN: `buildBenchmarkSnapshot`은 고정 길이(single_turn) 행만 도메인의 `groupBenchmarkRows`와 `selectBenchmarkCurve`로 곡선 조건별 비지배점 곡선으로 만들고, 측정값을 소수 6자리로 기록한다. 제외 사유는 `OTHER_MODEL_KEY`(같은 표시 이름의 다른 키), `AGENTIC_SCENARIO`, `UNKNOWN_HARDWARE`(GPU 사양 응답에 없는 하드웨어), `MISSING_SEQUENCE_LENGTH`, `MISSING_THROUGHPUT`, 도메인의 `MISSING_MEAN_INTERACTIVITY`·`NON_POSITIVE_VALUE`다. 하드웨어의 임대 단위는 GPU 사양의 scale-up 크기로 정하고(8개 구성은 1·8개, NVL72는 컴퓨트 트레이 4개·랙 72개), SemiAnalysis 비용 추정은 `referenceCostPerHour`(owning, rental)로 보관한다. 저장소는 구조 스키마, 곡선 ID, 도메인 곡선 규칙, 하드웨어 목록을 검사하고, 없는 스냅숏은 새 오류 코드 `BENCHMARK_SNAPSHOT_NOT_FOUND`로 거부한다.
+- 2026-09-29 4-2 Task 4.10 조회 기록: `pnpm benchmarks:snapshot`으로 `inferencex-2026-09-29`(267,235바이트, 내용 해시 535bb8fe…c126)를 만들었다. 요청은 `/views/options` 16,178바이트, `/views/gpu-specs` 6,976바이트, `/benchmarks?model=Qwen-3.5-397B-A17B` 2,336,246바이트(964행), `Kimi-K2.5` 705,869바이트(372행), `DeepSeek-V4-Pro` 2,006,785바이트(910행), `MiniMax-M3` 2,632,599바이트(1,248행)다(압축을 푼 크기). 결과는 Qwen-3.5 곡선 89개(하드웨어 9종, 측정점 614개, 제외 AgentX 240·하드웨어 16), Kimi-K2.5 곡선 38개(8종, 279개, 제외 다른 키 6), DeepSeek-V4-Pro 곡선 77개(8종, 657개, 제외 AgentX 144), MiniMax-M3 곡선 67개(9종, 656개, 제외 AgentX 124)다. 가장 큰 응답은 2.6MB로 한도 5MiB 안에 있다.
+- 2026-09-29 4-2 REFACTOR: 번들 스냅숏은 `bundled-benchmarks.ts`가 동적 가져오기로 불러오며, 번들 시험이 후보 모델 4개의 곡선, 내용 해시 재계산, 모든 측정점의 실행 링크, 출처 필드를 확인한다. 스냅숏 JSON은 생성 도구가 Prettier로 정리하므로 `format:check`를 통과한다. 구성 루트 등록(Task 4.9)은 저장소를 처음 사용하는 4-4의 모델 목록 조회와 함께 한다.

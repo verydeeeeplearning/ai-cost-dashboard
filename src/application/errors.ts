@@ -13,6 +13,7 @@ export type ApplicationErrorCode =
   | 'STORED_SCENARIO_INVALID'
   | 'SCENARIO_NAME_TAKEN'
   | 'INVALID_MEASUREMENT_FILE'
+  | 'BENCHMARK_SNAPSHOT_NOT_FOUND'
 
 /** 입력 항목 하나의 오류다. path는 입력 구조의 위치이며, 예를 들어 'workloads.agentic.participationRates.Y1'이다. */
 export interface FieldIssue {

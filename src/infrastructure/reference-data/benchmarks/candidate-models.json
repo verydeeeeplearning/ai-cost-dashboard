@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "sourceNote": "자체 운영 후보 모델이다. 2C-H 계획 4-0(2026-09-29)의 확정 표를 따른다. 모델 목록 연결은 catalogModelId로만 하고, 이름이 비슷한 모델은 연결하지 않는다.",
+  "candidates": [
+    {
+      "benchmarkModelKey": "qwen3.5",
+      "benchmarkModelName": "Qwen-3.5-397B-A17B",
+      "company": "Alibaba Qwen",
+      "qualityTier": "balanced",
+      "qualityBasis": "워크북 모델 목록에 없으므로 계획 초안(D3)의 분류를 유지한다.",
+      "catalogModelId": null
+    },
+    {
+      "benchmarkModelKey": "kimik2.5",
+      "benchmarkModelName": "Kimi-K2.5",
+      "company": "Moonshot",
+      "qualityTier": "balanced",
+      "qualityBasis": "워크북 모델 목록의 등급이다.",
+      "catalogModelId": "kimi-k2-5"
+    },
+    {
+      "benchmarkModelKey": "dsv4",
+      "benchmarkModelName": "DeepSeek-V4-Pro",
+      "company": "DeepSeek",
+      "qualityTier": "flagship",
+      "qualityBasis": "워크북 모델 목록의 등급이다.",
+      "catalogModelId": "deepseek-v4-pro"
+    },
+    {
+      "benchmarkModelKey": "minimaxm3",
+      "benchmarkModelName": "MiniMax-M3",
+      "company": "MiniMax",
+      "qualityTier": "flagship",
+      "qualityBasis": "워크북 모델 목록의 등급이다.",
+      "catalogModelId": "minimax-m3"
+    }
+  ]
+}

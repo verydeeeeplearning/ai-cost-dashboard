@@ -25,6 +25,7 @@
     "screens": "node scripts/capture-screens.mjs",
     "db:generate": "drizzle-kit generate",
     "db:check": "drizzle-kit check && tsx scripts/db-drift-check.ts",
+    "benchmarks:snapshot": "tsx scripts/benchmark-snapshot.ts",
     "check:static": "node scripts/check-static-routes.mjs && node scripts/check-client-bundle.mjs",
     "db:deploy": "tsx scripts/db-deploy.ts",
     "db:local": "tsx scripts/db-local.ts",
