@@ -20,7 +20,9 @@ import {
   FakeBenchmarkRepository,
   FakeGpuPriceCatalogRepository,
   FakeSelfHostCandidateRepository,
+  priceEntry,
   syntheticCurve,
+  syntheticPriceCatalog,
   syntheticSnapshot,
 } from '../../../support/benchmarks'
 
@@ -28,13 +30,13 @@ const oneK = { isl: 1024, osl: 1024 }
 const snapshot = comparisonSnapshot()
 const { plainB200, mtpB200 } = comparisonCurves
 
-function createUseCase(benchmarks = snapshot) {
+function createUseCase(benchmarks = snapshot, prices = syntheticPriceCatalog()) {
   return new CompareHardware({
     referenceData: new FakeReferenceDataRepository(syntheticRelease()),
     hasher: new FakeHasher(),
     benchmarks: new FakeBenchmarkRepository(benchmarks),
     candidates: new FakeSelfHostCandidateRepository(),
-    prices: new FakeGpuPriceCatalogRepository(),
+    prices: new FakeGpuPriceCatalogRepository(prices),
   })
 }
 
@@ -265,6 +267,24 @@ describe('CompareHardware 하드웨어별 곡선과 운영점 값', () => {
       provisionedGpus: '1',
     })
     expect(h100Row.operating).not.toHaveProperty('monthlyTotal')
+  })
+
+  it('공개 온디맨드 가격이 있으면 참고 추정가 항목이 있어도 참고 추정가 적용을 제공하지 않고, 가격 항목에서 고르게 한다', async () => {
+    // Arrange: 참고 추정가 적용은 공개 가격이 없을 때만 가격을 바꾼다(H4). 따라서 공개 가격이 있으면 선택을 제공하지 않는다.
+    const prices = syntheticPriceCatalog([
+      ...syntheticPriceCatalog().entries,
+      priceEntry('semianalysis-b200', 'b200', '3', '1', 'SemiAnalysis', 'reference_estimate'),
+    ])
+
+    // Act
+    const result = await createUseCase(snapshot, prices).execute(syntheticScenario(), AT_30)
+
+    // Assert
+    if (!result.ok) throw new Error(JSON.stringify(result.error))
+    const b200 = row(result.value, 'b200')
+    expect(b200.referenceAvailable).toBe(false)
+    expect(b200.price).toMatchObject({ rule: 'public_median' })
+    expect(b200.priceEntries.map(({ id }) => id)).toContain('semianalysis-b200')
   })
 
   it('추정 처리량의 A100은 운영점과 관계없이 기준정보 처리량으로 GPU 수와 월 비용을 계산한다', async () => {

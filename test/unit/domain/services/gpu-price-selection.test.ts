@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import {
   defaultRentalUnit,
+  referenceFallbackAvailable,
   selectHardwarePrice,
   type GpuPriceEntry,
 } from '@/domain/services/gpu-price-selection'
@@ -170,5 +171,31 @@ describe('defaultRentalUnit', () => {
     // Assert
     expect(quote.toString()).toBe('1')
     expect(larger.toString()).toBe('16')
+  })
+})
+
+describe('referenceFallbackAvailable', () => {
+  it('공개 온디맨드 가격이 없고 참고 추정가가 있을 때만 참고 추정가 적용이 가격을 바꾼다', () => {
+    // Act
+    const withPublic = referenceFallbackAvailable(ENTRIES, 'b200')
+    const referenceOnly = referenceFallbackAvailable(ENTRIES, 'mi355x')
+    const publicOnly = referenceFallbackAvailable(ENTRIES, 'h100')
+    const none = referenceFallbackAvailable(ENTRIES, 'a100')
+
+    // Assert
+    expect([withPublic, referenceOnly, publicOnly, none]).toEqual([false, true, false, false])
+  })
+
+  it('예약 가격만 있으면 중앙값 후보가 없으므로 참고 추정가를 적용할 수 있다', () => {
+    // Arrange
+    const entries = ENTRIES.filter(({ id }) => id === 'reserved' || id === 'reference-b200')
+
+    // Act
+    const available = referenceFallbackAvailable(entries, 'b200')
+    const selected = selectHardwarePrice(entries, { hardwareId: 'b200', allowReference: true })
+
+    // Assert
+    expect(available).toBe(true)
+    expect(selected?.rule).toBe('reference_estimate')
   })
 })

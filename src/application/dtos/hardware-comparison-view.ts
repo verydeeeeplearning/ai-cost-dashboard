@@ -161,7 +161,10 @@ export interface HardwareRowDto {
   readonly approximated: boolean
   readonly price?: AppliedGpuPriceDto
   readonly priceEntries: readonly GpuPriceEntryDto[]
-  /** 참고 추정가 항목이 있으면 true다. */
+  /**
+   * 참고 추정가 적용을 제공하면 true다. 참고 추정가 항목이 있고 공개 온디맨드 가격이 없을 때다. 공개 가격이 있으면
+   * 참고 추정가는 가격 항목(priceEntries)에서 직접 고른다.
+   */
   readonly referenceAvailable: boolean
   readonly operating: HardwareOperatingDto
 }

@@ -10,7 +10,11 @@ import type { HardwarePlan } from '@/application/hardware/hardware-plans'
 import { toEvidenceDto } from '@/application/mappers/domain-dto'
 import type { MoneyDisplay } from '@/application/mappers/money-display'
 import type { SnapshotCurve } from '@/application/reference-data/benchmark-snapshot'
-import type { GpuPriceEntry, HardwarePriceSelection } from '@/domain/services/gpu-price-selection'
+import {
+  referenceFallbackAvailable,
+  type GpuPriceEntry,
+  type HardwarePriceSelection,
+} from '@/domain/services/gpu-price-selection'
 import type { HardwareResult, OperatingValue } from '@/domain/services/hardware-comparison'
 import { Money } from '@/domain/value-objects/money'
 
@@ -47,7 +51,7 @@ export function toHardwareRowDto(
     approximated: result.approximated,
     ...(selection === undefined ? {} : { price: appliedPriceOf(selection, entry) }),
     priceEntries: entries.map(priceEntryOf),
-    referenceAvailable: entries.some(({ source }) => source === 'reference_estimate'),
+    referenceAvailable: referenceFallbackAvailable(entries, hardware.id),
     operating: operatingOf(result.operating, display, currency),
   }
 }

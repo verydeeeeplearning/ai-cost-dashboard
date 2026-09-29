@@ -69,24 +69,49 @@ export function selectHardwarePrice(
     }
     return selectionOf('chosen_entry', chosen)
   }
-  const onDemand = entries
-    .filter(
-      (item) =>
-        item.hardwareId === query.hardwareId &&
-        item.source === 'public_list' &&
-        item.pricingCondition === 'on_demand',
-    )
-    .toSorted((left, right) => left.hourlyPerGpu.compare(right.hourlyPerGpu))
+  const onDemand = publicOnDemandOf(entries, query.hardwareId).toSorted((left, right) =>
+    left.hourlyPerGpu.compare(right.hourlyPerGpu),
+  )
   const median = onDemand[Math.floor((onDemand.length - 1) / 2)]
   if (median !== undefined) {
     return selectionOf('public_median', median)
   }
-  const reference = entries.find(
-    (item) => item.hardwareId === query.hardwareId && item.source === 'reference_estimate',
-  )
+  const reference = referenceOf(entries, query.hardwareId)
   return query.allowReference && reference !== undefined
     ? selectionOf('reference_estimate', reference)
     : undefined
+}
+
+/**
+ * 참고 추정가 허용(allowReference)이 가격을 바꿀 수 있으면 true다. 공개 온디맨드 가격이 있으면 중앙값을 먼저 사용하므로
+ * 참고 추정가 허용은 가격을 바꾸지 않는다. 이 경우 참고 추정가는 가격 항목으로 직접 고른다.
+ */
+export function referenceFallbackAvailable(
+  entries: readonly GpuPriceEntry[],
+  hardwareId: string,
+): boolean {
+  return (
+    publicOnDemandOf(entries, hardwareId).length === 0 &&
+    referenceOf(entries, hardwareId) !== undefined
+  )
+}
+
+function publicOnDemandOf(entries: readonly GpuPriceEntry[], hardwareId: string): GpuPriceEntry[] {
+  return entries.filter(
+    (item) =>
+      item.hardwareId === hardwareId &&
+      item.source === 'public_list' &&
+      item.pricingCondition === 'on_demand',
+  )
+}
+
+function referenceOf(
+  entries: readonly GpuPriceEntry[],
+  hardwareId: string,
+): GpuPriceEntry | undefined {
+  return entries.find(
+    (item) => item.hardwareId === hardwareId && item.source === 'reference_estimate',
+  )
 }
 
 function selectionOf(rule: PriceRule, entry: GpuPriceEntry): HardwarePriceSelection {
