@@ -7,6 +7,7 @@ import {
   costStatusLabel,
   directionText,
   formatDelta,
+  formatMagnitude,
   formatMoney,
 } from '@/presentation/view-models/format'
 import type { KpiEvidenceTarget } from '@/presentation/view-models/summary-evidence'
@@ -154,7 +155,7 @@ function SavingsValue({ cost }: { readonly cost: CostValueDto }) {
     return <CostValueCell cost={cost} compact />
   }
   const amount = Number(cost.value.amount)
-  const magnitude = formatMoney({ ...cost.value, amount: cost.value.amount.replace(/^-/, '') })
+  const magnitude = formatMagnitude(cost.value)
   const text =
     amount === 0
       ? COPY.kpi.noDifference

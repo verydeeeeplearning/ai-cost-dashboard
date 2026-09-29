@@ -3,6 +3,7 @@ import type {
   BudgetVarianceDto,
   DecisionStatementDto,
   DecisionSummaryDto,
+  RecommendedMixDto,
   SummaryKpisDto,
   SummaryPeriodDto,
   TippingPointDto,
@@ -25,6 +26,10 @@ import {
   type AssumptionOutcome,
 } from '@/application/scenario/assumption-assessment'
 import { baselineIdentityOf } from '@/application/scenario/baseline-identity'
+import {
+  listSavingsOpportunities,
+  searchRecommendedMix,
+} from '@/application/scenario/recommended-mix'
 import {
   cheapestApiAt,
   crossoverBasisOf,
@@ -129,6 +134,7 @@ export function composeSummary({ model, record, display }: PreparedScenario): De
     )
   })
   const tippingPoint = tippingPointOf(model, display)
+  const recommendedMix = recommendedMixOf(model, selected, display)
   return deepFreeze({
     record,
     statements,
@@ -147,7 +153,43 @@ export function composeSummary({ model, record, display }: PreparedScenario): De
     },
     ...(tippingPoint === undefined ? {} : { tippingPoint }),
     assumptions: assessments.map((assessment) => toAssumptionDto(assessment, display)),
+    ...(recommendedMix === undefined ? {} : { recommendedMix }),
+    savingsOpportunities: listSavingsOpportunities(model, selected).map((item) => ({
+      workloadId: item.workloadId,
+      fromOptionId: item.fromOptionId,
+      toOptionId: item.toOptionId,
+      reduction: display.money(item.reduction),
+    })),
   })
+}
+
+/** 추천 조합과 선택 조합의 차이다. 산정한 후보 조합이 없으면 없다. */
+function recommendedMixOf(
+  model: ScenarioModel,
+  selected: MixEvaluation,
+  display: MoneyDisplay,
+): RecommendedMixDto | undefined {
+  const recommendation = searchRecommendedMix(model)
+  if (recommendation === undefined) {
+    return undefined
+  }
+  const current = model.input.selection
+  return {
+    selection: model.workloads.map(({ id }) => ({
+      workloadId: id,
+      optionId: required(recommendation.selection[id], `recommendation.${id}`),
+    })),
+    total: display.money(recommendation.total),
+    differenceFromSelected: display.cost(
+      compareWithBaseline(recommendation.evaluation.cumulative, selected.cumulative).difference,
+    ),
+    changes: model.workloads.flatMap(({ id }) => {
+      const fromOptionId = required(current[id], `selection.${id}`)
+      const toOptionId = required(recommendation.selection[id], `recommendation.${id}`)
+      return fromOptionId === toOptionId ? [] : [{ workloadId: id, fromOptionId, toOptionId }]
+    }),
+    method: recommendation.method,
+  }
 }
 
 /** 기간마다 선택 조합의 금액, 단위 비용, 기간별 예산 대비 차이를 정리한다. */

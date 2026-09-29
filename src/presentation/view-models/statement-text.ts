@@ -10,6 +10,7 @@ import { COPY } from '@/presentation/copy'
 import { baselineName } from './baseline-name'
 import {
   costStatusLabel,
+  formatMagnitude,
   formatMoney,
   formatPercent,
   formatTokens,
@@ -100,10 +101,7 @@ function recommendationHeadline(
       : COPY.statement.mix(range, total)
   }
   const amount = Number(baseline.difference.amount)
-  const difference = formatMoney({
-    ...baseline.difference,
-    amount: baseline.difference.amount.replace(/^-/, ''),
-  })
+  const difference = formatMagnitude(baseline.difference)
   const rate =
     baseline.changeRate === undefined ? '' : formatPercent(baseline.changeRate.replace(/^-/, ''))
   if (questionType === 'deployment_mix') {

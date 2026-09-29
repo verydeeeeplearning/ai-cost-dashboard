@@ -691,3 +691,61 @@ describe('ComposeDecisionSummary 기준안 이름', () => {
     expect(same.savings.baseline).toEqual({ kind: 'closed_api_all', optionIds: ['api-flagship'] })
   })
 })
+
+describe('ComposeDecisionSummary 추천 조합과 절감 기회', () => {
+  it('추천 조합의 업무별 선택, 누적 금액, 선택 조합 대비 차이, 바뀌는 업무를 반환한다', async () => {
+    // Act: 합성 시나리오의 최저 조합은 chat·analysis 모두 api-balanced이며 누적 13,680이다.
+    const { recommendedMix } = await summaryOf()
+
+    // Assert
+    expect(recommendedMix).toEqual({
+      selection: [
+        { workloadId: 'chat', optionId: 'api-balanced' },
+        { workloadId: 'analysis', optionId: 'api-balanced' },
+        { workloadId: 'agent', optionId: 'api-flagship' },
+      ],
+      total: { amount: '13680', currency: 'USD' },
+      differenceFromSelected: usd('-21840'),
+      changes: [
+        { workloadId: 'chat', fromOptionId: 'api-basic', toOptionId: 'api-balanced' },
+        { workloadId: 'analysis', fromOptionId: 'gpu-rental', toOptionId: 'api-balanced' },
+      ],
+      method: 'exhaustive',
+    })
+  })
+
+  it('업무별로 대안 1개만 바꿨을 때의 감소액을 큰 순서로 최대 5개 반환한다', async () => {
+    // Act
+    const { savingsOpportunities } = await summaryOf()
+
+    // Assert: 선택 조합 35,520에서 chat을 gpu-rental로 바꾸면 24,720, api-balanced로 바꾸면 30,120이다.
+    // analysis를 api-balanced로 바꾸면 19,080이다.
+    expect(
+      savingsOpportunities.map(({ workloadId, toOptionId, reduction }) => [
+        workloadId,
+        toOptionId,
+        reduction.amount,
+      ]),
+    ).toEqual([
+      ['analysis', 'api-balanced', '16440'],
+      ['chat', 'gpu-rental', '10800'],
+      ['analysis', 'api-flagship', '6720'],
+      ['chat', 'api-balanced', '5400'],
+    ])
+    expect(savingsOpportunities[0]).toMatchObject({ fromOptionId: 'gpu-rental' })
+  })
+
+  it('선택 조합이 이미 최저 비용이면 추천 조합 차이는 0이고 바뀌는 업무가 없다', async () => {
+    // Act
+    const { recommendedMix, savingsOpportunities } = await summaryOf(
+      syntheticScenario({
+        selection: { chat: 'api-balanced', analysis: 'api-balanced', agent: 'api-flagship' },
+      }),
+    )
+
+    // Assert
+    expect(recommendedMix?.changes).toEqual([])
+    expect(recommendedMix?.differenceFromSelected).toEqual(usd('0'))
+    expect(savingsOpportunities).toEqual([])
+  })
+})

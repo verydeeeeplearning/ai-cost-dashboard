@@ -298,15 +298,15 @@ D2는 2C 계획의 결정 K12('같은 조건 안에서만 곡선을 만들고, �
 
 **RED**
 
-- [ ] Test 2.5: `test/unit/application/use-cases/compose-decision-summary.test.ts`. `recommendation`(선택 조합, 합계, 선택 조합 대비 차액)과 `savingsOpportunities`(업무, 현재 대안, 변경 대안, 3년 누적 감소액, 최대 5개, 감소액 순)를 검증한다.
+- [x] Test 2.5: `test/unit/application/use-cases/compose-decision-summary.test.ts`. `recommendation`(선택 조합, 합계, 선택 조합 대비 차액)과 `savingsOpportunities`(업무, 현재 대안, 변경 대안, 3년 누적 감소액, 최대 5개, 감소액 순)를 검증한다.
 
 **GREEN**
 
-- [ ] Task 2.6: `DecisionSummaryDto`에 두 필드를 추가한다. 질문 3개의 결론(`statements`)은 보고서와 JSON 호환을 위해 유지한다.
+- [x] Task 2.6: `DecisionSummaryDto`에 두 필드를 추가한다. 질문 3개의 결론(`statements`)은 보고서와 JSON 호환을 위해 유지한다.
 
 **REFACTOR**
 
-- [ ] Task 2.7: 결론 문장 구성에서 질문 종류에 따라 반복하던 문구를 정리한다.
+- [x] Task 2.7: 결론 문장 구성에서 질문 종류에 따라 반복하던 문구를 정리한다.
 
 #### 2-3 요약 화면 재구성과 공유 상태 호환
 
@@ -698,3 +698,6 @@ Overall: 0%
 - 2026-09-29 2-1 RED: `recommended-mix.test.ts`는 `@/application/scenario/recommended-mix` 모듈이 없어 불러오기 단계에서 실패했다(시험 5개).
 - 2026-09-29 2-1 GREEN: 워크북 기본 시나리오의 후보 조합은 882개이므로 전수 탐색한다(Node 기준 약 0.6초). 추천 조합은 리서치·의사결정 업무만 Open API · Balanced로 바꾸며, 3년 누적 감소액은 $216,954.24로 조합 화면의 '선택 시' 차이와 같다. 합성 시나리오의 공유 GPU 사례(API 단가 1.5배)에서는 한 업무만 GPU로 바꾸면 비용이 늘지만, 두 업무를 함께 바꾸면 $26,640에서 $24,720으로 감소하며, 전수 탐색이 이 조합을 찾는다. 좌표 탐색은 선택 조합에서 시작해 $24,720에서 멈추므로, 전수 탐색($13,680)과 결과가 다를 수 있다는 점을 시험으로 고정했다.
 - 2026-09-29 2-1 REFACTOR: 한 업무의 대안만 바꾼 조합 평가를 `evaluateSingleChange`로 추출해 조합 화면과 요약의 절감 기회가 함께 사용한다. 골든 시험의 사용하지 않는 변수 경고도 정리했다.
+- 2026-09-29 2-2 RED: `compose-decision-summary.test.ts`의 3개(추천 조합, 절감 기회 순서, 이미 최저 비용인 선택 조합)가 필드가 없어 실패했다.
+- 2026-09-29 2-2 GREEN: 요약 DTO의 필드 이름은 계획의 `recommendation` 대신 `recommendedMix`로 정했다. 결론 항목(`statements[].recommendation`)과 이름이 같으면 두 값을 혼동할 수 있기 때문이다. `savingsOpportunities`는 추천 조합과 같은 후보 규칙을 사용하며, 합성 시나리오에서 감소액 순서는 analysis→api-balanced $16,440, chat→gpu-rental $10,800, analysis→api-flagship $6,720, chat→api-balanced $5,400이다. 결과 문서(JSON 내보내기)에는 두 필드를 추가하지 않으므로 결과 해시는 바뀌지 않는다.
+- 2026-09-29 2-2 REFACTOR: 결론 문장과 지표 카드에서 반복하던 부호 제거 표기를 `formatMagnitude`로 정리했다.

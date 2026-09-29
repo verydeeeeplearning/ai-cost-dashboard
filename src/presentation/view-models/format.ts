@@ -84,6 +84,11 @@ export function formatMoneyFull(money: MoneyDto): string {
 }
 
 /** 차이 금액에 증감 부호를 붙인다. 0이면 부호가 없다. */
+/** 부호 없이 금액의 크기만 표기한다. 방향은 '절감', '증가', '낮다' 같은 문구로 따로 표시한다. */
+export function formatMagnitude(money: MoneyDto): string {
+  return formatMoney({ ...money, amount: money.amount.replace(/^-/, '') })
+}
+
 export function formatDelta(money: MoneyDto): string {
   const value = Number(money.amount)
   return value > 0 ? `+${formatMoney(money)}` : formatMoney(money)

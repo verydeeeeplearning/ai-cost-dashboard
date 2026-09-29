@@ -123,6 +123,33 @@ export interface SummaryKpisDto {
 }
 
 /** 의사결정 요약 화면(시안 A)의 표시 데이터다. */
+/** 업무 하나의 선택 변경이다. */
+export interface SelectionChangeDto {
+  readonly workloadId: string
+  readonly fromOptionId: string
+  readonly toOptionId: string
+}
+
+/**
+ * 조건을 충족하는 최저 비용 조합이다. 후보는 업무 조건을 충족하고 확인 필요 조건이 없는 대안이며, 공유 GPU 비용을
+ * 포함한 조합 평가로 계산한다.
+ */
+export interface RecommendedMixDto {
+  readonly selection: readonly { readonly workloadId: string; readonly optionId: string }[]
+  readonly total: MoneyDto
+  /** 추천 조합의 누적 금액 - 선택 조합의 누적 금액이다. 음수이면 추천 조합이 저렴하다. */
+  readonly differenceFromSelected: CostValueDto
+  /** 선택 조합과 다른 업무다. 업무 순서를 따른다. */
+  readonly changes: readonly SelectionChangeDto[]
+  /** exhaustive는 전수 탐색, coordinate는 후보 조합이 많아 업무 순서의 좌표 탐색으로 찾은 조합이다. */
+  readonly method: 'exhaustive' | 'coordinate'
+}
+
+/** 업무 하나의 대안만 바꿨을 때의 누적 금액 감소액이다. */
+export interface SavingsOpportunityDto extends SelectionChangeDto {
+  readonly reduction: MoneyDto
+}
+
 export interface DecisionSummaryDto {
   readonly record: CalculationRecordDto
   readonly statements: readonly DecisionStatementDto[]
@@ -141,4 +168,8 @@ export interface DecisionSummaryDto {
   }
   readonly tippingPoint?: TippingPointDto
   readonly assumptions: readonly AssumptionDto[]
+  /** 산정한 후보 조합이 없으면 없다. */
+  readonly recommendedMix?: RecommendedMixDto
+  /** 감소액이 큰 순서로 최대 5개다. */
+  readonly savingsOpportunities: readonly SavingsOpportunityDto[]
 }
