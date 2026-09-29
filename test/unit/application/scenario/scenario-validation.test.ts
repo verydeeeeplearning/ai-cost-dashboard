@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { MAX_HARDWARE_OPTIONS, type ScenarioInput } from '@/application/dtos/scenario-input'
 import {
   decimalIssues,
   parseDecimal,
@@ -470,6 +470,18 @@ describe('validateScenarioFields 하드웨어 대안', () => {
       ['hardwareOptions.gpu-rental.optionId', 'DUPLICATE_OPTION'],
       ['hardwareOptions.hw-b200.optionId', 'DUPLICATE_OPTION'],
     ])
+  })
+
+  it('하드웨어 대안이 20개를 넘으면, 대안 수 오류 1개만 반환한다', () => {
+    // Arrange: 저장과 공유의 입력 스키마와 같은 한도(20개)다.
+    const options = Array.from({ length: MAX_HARDWARE_OPTIONS + 1 }, (_, index) =>
+      hardwareOptionInput({ optionId: `hw-b200-${index + 1}` }),
+    )
+
+    // Assert
+    expect(MAX_HARDWARE_OPTIONS).toBe(20)
+    expect(issuesOf(hardwareScenario(options.slice(0, MAX_HARDWARE_OPTIONS)))).toEqual([])
+    expect(issuesOf(hardwareScenario(options))).toEqual([['hardwareOptions', 'TOO_MANY_OPTIONS']])
   })
 
   it.each<[string, Record<string, unknown>, [string, string][]]>([

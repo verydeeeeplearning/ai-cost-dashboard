@@ -2,6 +2,7 @@ import {
   BASE_SCENARIO_SCHEMA_VERSION,
   GPU_PRICE_SOURCES,
   HARDWARE_OPTION_HOSTINGS,
+  MAX_HARDWARE_OPTIONS,
   type HardwareOptionInput,
   type ScenarioInput,
 } from '@/application/dtos/scenario-input'
@@ -20,8 +21,9 @@ export function hardwareOptionIds(input: ScenarioInput): string[] {
 
 /**
  * 하드웨어 대안(형식 4)의 형식과 범위를 검사한다. 오류 경로는 'hardwareOptions.<대안 ID>.<필드>'다. 형식 3에 하드웨어
- * 대안이 있으면, 다른 항목을 검사하지 않고 버전 오류 1개만 반환한다. 스냅숏에 곡선이 있는지와 내용 해시가 같은지는
- * 스냅숏을 읽을 때 검사한다.
+ * 대안이 있으면, 다른 항목을 검사하지 않고 버전 오류 1개만 반환한다. 또한 대안이 저장과 공유의 한도(20개)를 넘으면,
+ * 대안 수 오류 1개만 반환하므로, 하드웨어 적용은 저장하거나 공유할 수 없는 시나리오를 만들지 않는다. 스냅숏에 곡선이
+ * 있는지와 내용 해시가 같은지는 스냅숏을 읽을 때 검사한다.
  */
 export function hardwareOptionIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[] {
   const options = input.hardwareOptions ?? []
@@ -34,6 +36,15 @@ export function hardwareOptionIssues(input: ScenarioInput, release: ScopedReleas
         'hardwareOptions',
         'UNSUPPORTED_VERSION',
         '하드웨어 대안은 형식 4에서만 입력할 수 있다',
+      ),
+    ]
+  }
+  if (options.length > MAX_HARDWARE_OPTIONS) {
+    return [
+      issue(
+        'hardwareOptions',
+        'TOO_MANY_OPTIONS',
+        `하드웨어 대안은 ${MAX_HARDWARE_OPTIONS}개까지 추가할 수 있다`,
       ),
     ]
   }

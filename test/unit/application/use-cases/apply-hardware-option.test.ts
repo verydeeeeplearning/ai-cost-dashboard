@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { HardwareComparisonSettings } from '@/application/dtos/hardware-comparison-view'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import {
+  MAX_HARDWARE_OPTIONS,
+  type HardwareOptionInput,
+  type ScenarioInput,
+} from '@/application/dtos/scenario-input'
 import { ApplyHardwareOption } from '@/application/use-cases/apply-hardware-option'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
 import {
@@ -196,6 +200,35 @@ describe('ApplyHardwareOption', () => {
       hosting: 'hyperscaler',
       gpusPerUnit: '8',
       price: { hourlyPerGpu: '5', source: 'public_list', entryId: 'aws-b200' },
+    })
+  })
+
+  it('하드웨어 대안이 20개인 시나리오에 조건이 다른 대안을 적용하면, 대안 수 한도로 거부한다', async () => {
+    // Arrange: 가격만 다른 B200 대안 20개를 만든다. 저장과 공유의 입력 스키마는 21번째 대안을 거부한다.
+    const first = await apply('b200', { workloadId: 'analysis' })
+    const option = first.hardwareOptions?.[0] as HardwareOptionInput
+    const full: ScenarioInput = {
+      ...first,
+      hardwareOptions: Array.from({ length: MAX_HARDWARE_OPTIONS }, (_, index) => ({
+        ...option,
+        optionId: index === 0 ? 'hw-b200' : `hw-b200-${index + 1}`,
+        price: { ...option.price, hourlyPerGpu: String(4 + index) },
+      })),
+    }
+
+    // Act
+    const result = await new ApplyHardwareOption(dependencies()).execute(full, {
+      hardwareId: 'b200',
+      settings: { workloadId: 'chat', hardware: { b200: { orgQuote: '3.5' } } },
+    })
+
+    // Assert
+    expect(result).toMatchObject({
+      ok: false,
+      error: {
+        code: 'INVALID_SCENARIO',
+        issues: [{ path: 'hardwareOptions', code: 'TOO_MANY_OPTIONS' }],
+      },
     })
   })
 
