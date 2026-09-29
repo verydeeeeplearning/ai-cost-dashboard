@@ -23,6 +23,9 @@ const services: HardwareComparisonServices = {
 /** 하드웨어를 적용한 시나리오로 조합 화면을 여는 주소다. */
 const mixHrefFor = (scenario: ScenarioInput) => scenarioHref('/mix', scenario)
 
+/** 비교 화면이 기본 조건으로 시작하는 화면 상태다. */
+const NO_STATE: Partial<HardwareScreenState> = Object.freeze({})
+
 /** 주소에 기록한 화면 상태다. 서버에서 그릴 때는 주소가 없으므로, 빈 상태다. */
 function readState(): Partial<HardwareScreenState> {
   if (typeof window === 'undefined') {
@@ -46,13 +49,19 @@ function writeState(state: HardwareScreenState): void {
 export function HardwarePage() {
   const store = useScenarioStore()
   const [initialState, setInitialState] = useState(readState)
-  const recordState = useCallback((state: HardwareScreenState) => writeState(state), [])
+  // 주소에서 읽은 화면 상태는 처음 만든 비교 화면에만 적용한다. 라이브러리에서 다른 시나리오나 개정본을 열면, 비교
+  // 화면을 다시 만드는데, 처음 읽은 화면 상태를 다시 적용하면, 업무 묶음이 다른 시나리오는 계산하지 못하고, 업무
+  // 묶음이 같아도 비교 조건이 처음 연 시점으로 되돌아간다. 따라서 비교 화면이 화면 상태를 기록하면, 주소에서 읽은
+  // 화면 상태를 버리고, 다시 만든 비교 화면은 기본 조건으로 시작한다.
+  const recordState = useCallback((state: HardwareScreenState) => {
+    writeState(state)
+    setInitialState(NO_STATE)
+  }, [])
   const { startWithDefault } = store
-  // 기본 시나리오로 시작하면, 주소에서 읽은 화면 상태도 버린다. 예를 들어 스냅숏을 갱신하기 전의 공유 링크가 고른
-  // 곡선은 최신 스냅숏에 없으므로, 화면 상태를 유지하면, 다시 만든 화면도 같은 이유로 계산하지 못한다. 다시 만든
-  // 화면이 기본 상태를 기록하면, 주소의 화면 상태도 지워진다.
+  // 시나리오를 불러오지 못해 비교 화면을 만들기 전에 기본 시나리오로 시작해도, 주소에서 읽은 화면 상태를 버린다.
+  // 다시 만든 화면이 기본 상태를 기록하면, 주소의 화면 상태도 지워진다.
   const startOver = useCallback(() => {
-    setInitialState({})
+    setInitialState(NO_STATE)
     startWithDefault()
   }, [startWithDefault])
   return (
