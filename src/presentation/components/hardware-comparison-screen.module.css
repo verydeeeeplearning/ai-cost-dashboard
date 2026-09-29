@@ -317,6 +317,11 @@
   color: var(--muted);
 }
 
+/* 측정일(YYYY-MM-DD)은 좁은 화면에서도 줄의 중간에서 나누지 않는다. */
+.keepLine {
+  white-space: nowrap;
+}
+
 .rowActions {
   display: flex;
   flex-wrap: wrap;

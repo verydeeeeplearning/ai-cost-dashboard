@@ -35,7 +35,10 @@ const Y_NAME_GAP = 22
 
 const escapeHtml = (text: string) => text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`)
 
-/** 측정점 정보 상자의 HTML이다. 실행 링크는 https 주소일 때만 링크로 표시한다. */
+/**
+ * 측정점 정보 상자의 HTML이다. 가격 출처와 측정 출처를 마지막 두 줄에 둔다. 실행 링크는 https 주소일 때만 링크로
+ * 표시한다.
+ */
 export function tooltipHtml(tooltip: PointTooltip): string {
   const lines = [
     `<strong>${escapeHtml(tooltip.hardware)}</strong>`,
@@ -45,6 +48,7 @@ export function tooltipHtml(tooltip: PointTooltip): string {
     tooltip.runUrl !== undefined && /^https:\/\/\S+$/.test(tooltip.runUrl)
       ? `<a href="${escapeHtml(tooltip.runUrl)}" target="_blank" rel="noreferrer noopener">${escapeHtml(COPY.hardwarePage.runLink)}</a>`
       : '',
+    `<small>${escapeHtml(tooltip.price)}</small>`,
     `<small>${escapeHtml(tooltip.source)}</small>`,
   ]
   return lines.filter((line) => line !== '').join('<br>')

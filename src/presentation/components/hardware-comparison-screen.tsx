@@ -20,13 +20,15 @@ import {
   groupDigits,
   tierLabel,
 } from '@/presentation/view-models/format'
-import { gpuPriceSourceText } from '@/presentation/view-models/gpu-price-source'
 import {
   curveConfigText,
   HARDWARE_METRICS,
   hardwareChartSpec,
   hardwareColorToken,
+  hardwareMeasurementSource,
+  hardwarePriceSourceText,
   type HardwareMetric,
+  type MeasurementSourceText,
 } from '@/presentation/view-models/hardware-curve-chart'
 import type { HardwareScreenState } from '@/presentation/view-models/hardware-screen-state'
 import {
@@ -397,6 +399,7 @@ export function HardwareComparisonScreen({
               <HardwareValueRow
                 key={row.hardwareId}
                 row={row}
+                measurementSource={hardwareMeasurementSource(row, view.source.name)}
                 setting={settings.hardware?.[row.hardwareId] ?? {}}
                 onChange={updateHardware}
                 onShowEvidence={setEvidenceId}
@@ -462,6 +465,8 @@ function operatingCost(row: HardwareRowDto): CostValueDto {
 
 interface HardwareValueRowProps {
   readonly row: HardwareRowDto
+  /** 처리량의 측정 출처다. */
+  readonly measurementSource: MeasurementSourceText
   readonly setting: HardwareSettings
   readonly onChange: (
     hardwareId: string,
@@ -471,8 +476,17 @@ interface HardwareValueRowProps {
   readonly onShowEvidence: (hardwareId: string) => void
 }
 
-/** 운영점 값 영역의 하드웨어 1종이다. 상태는 색과 함께 문구로 표시한다. */
-function HardwareValueRow({ row, setting, onChange, onShowEvidence }: HardwareValueRowProps) {
+/**
+ * 운영점 값 영역의 하드웨어 1종이다. 상태는 색과 함께 문구로 표시하고, 처리량의 측정 출처와 가격 출처를 행마다
+ * 표시한다.
+ */
+function HardwareValueRow({
+  row,
+  measurementSource,
+  setting,
+  onChange,
+  onShowEvidence,
+}: HardwareValueRowProps) {
   const copy = COPY.hardwarePage
   const { operating } = row
   const [quoteDraft, setQuoteDraft] = useState<string>()
@@ -482,7 +496,6 @@ function HardwareValueRow({ row, setting, onChange, onShowEvidence }: HardwareVa
     operating.status === 'price_required' ? copy.chips.priceRequired : undefined,
     row.price?.source === 'reference_estimate' ? copy.chips.reference : undefined,
   ].filter((chip) => chip !== undefined)
-  const entry = row.price?.entry
   return (
     <li
       data-hardware={row.hardwareId}
@@ -533,13 +546,15 @@ function HardwareValueRow({ row, setting, onChange, onShowEvidence }: HardwareVa
           </span>
         )}
         <span>
-          {row.price === undefined
-            ? copy.noPrice
-            : gpuPriceSourceText({
-                source: row.price.source,
-                ...(entry === undefined ? {} : { provider: entry.provider, asOf: entry.asOf }),
-              })}
+          {measurementSource.source}
+          {measurementSource.measuredAt === undefined ? null : (
+            <>
+              {' · '}
+              <span className={styles.keepLine}>{measurementSource.measuredAt}</span>
+            </>
+          )}
         </span>
+        <span>{hardwarePriceSourceText(row) ?? copy.noPrice}</span>
       </p>
       <div className={styles.rowActions}>
         <button
@@ -701,12 +716,7 @@ function SourcesBlock({
         </p>
       ) : null}
       <p>
-        {row.price === undefined
-          ? copy.chips.priceRequired
-          : gpuPriceSourceText({
-              source: row.price.source,
-              ...(entry === undefined ? {} : { provider: entry.provider, asOf: entry.asOf }),
-            })}
+        {hardwarePriceSourceText(row) ?? copy.chips.priceRequired}
         {priceUrl === undefined ? null : (
           <>
             {' · '}

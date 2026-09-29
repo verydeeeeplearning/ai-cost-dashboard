@@ -128,7 +128,7 @@ describe('hardwareChartSpec 운영점, 구간, 정보 상자', () => {
     expect(spec.crossings).toEqual([{ x: 47.3, label: '47.3토큰/초에서 B200 → MI355X' }])
   })
 
-  it('측정점 정보 상자에 하드웨어, 구성, 정밀도, 동시 사용자, 측정일, 실행 링크, 출처를 담는다', () => {
+  it('측정점 정보 상자에 하드웨어, 구성, 정밀도, 동시 사용자, 측정일, 실행 링크, 가격 출처, 측정 출처를 담는다', () => {
     // Act
     const spec = hardwareChartSpec(hardwareView(), { metric: 'throughput', hidden: noneHidden })
 
@@ -142,8 +142,47 @@ describe('hardwareChartSpec 운영점, 구간, 정보 상자', () => {
       concurrency: '동시 사용자 64',
       measuredAt: '측정일 2026-09-18',
       runUrl: 'https://github.com/SemiAnalysisAI/InferenceX/actions/runs/7',
-      source: 'SemiAnalysis InferenceX™ · 2026-09-29 조회',
+      price: '가격 출처: 공개 임대 가격 · Lambda · 2026-09-29 조회',
+      source: '측정 출처: SemiAnalysis InferenceX™ · 2026-09-29 조회',
     })
+  })
+
+  it('가격이 없는 하드웨어의 측정점 정보 상자는 가격 입력이 필요하다는 사실을 가격 출처 자리에 표시한다', () => {
+    // Act
+    const spec = hardwareChartSpec(hardwareView(), { metric: 'throughput', hidden: noneHidden })
+
+    // Assert
+    const mi355x = spec.series.find(({ hardwareId }) => hardwareId === 'mi355x')
+    expect(mi355x?.points.map(({ tooltip }) => tooltip.price)).toEqual([
+      '가격 출처: 없음(가격 입력 필요)',
+      '가격 출처: 없음(가격 입력 필요)',
+    ])
+  })
+
+  it('조직 견적을 적용한 하드웨어의 측정점 정보 상자는 조직 견적을 가격 출처로 표시한다', () => {
+    // Arrange
+    const base = hardwareView()
+    const view = {
+      ...base,
+      hardware: base.hardware.map((row) =>
+        row.hardwareId === 'b200'
+          ? {
+              ...row,
+              price: {
+                rule: 'org_quote' as const,
+                source: 'org_quote' as const,
+                hourlyPerGpu: '3.7',
+              },
+            }
+          : row,
+      ),
+    }
+
+    // Act
+    const spec = hardwareChartSpec(view, { metric: 'costPerMillion', hidden: noneHidden })
+
+    // Assert
+    expect(spec.series[0]?.points[0]?.tooltip.price).toBe('가격 출처: 조직 견적')
   })
 
   it('화면 낭독기용 요약에 하드웨어별 측정 범위와 구간별 최저 비용을 담는다', () => {

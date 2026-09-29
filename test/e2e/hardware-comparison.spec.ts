@@ -181,7 +181,26 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     )
     await expect(link).toHaveAttribute('target', '_blank')
     await expect(link.locator('..')).toContainText('측정일')
-    await expect(link.locator('..')).toContainText('SemiAnalysis InferenceX™')
+    await expect(link.locator('..')).toContainText(
+      '측정 출처: SemiAnalysis InferenceX™ · 2026-09-29 조회',
+    )
+    await expect(link.locator('..')).toContainText(
+      /가격 출처: (공개 임대 가격|조직 견적|참고 추정가)/,
+    )
+  })
+
+  test('운영점 값의 모든 행은 처리량의 측정 출처와 가격 출처를 함께 표시한다', async ({ page }) => {
+    await openHardware(page)
+    const rows = values(page, 37).locator('li[data-hardware]')
+    await expect(rows).toHaveCount(10)
+
+    for (const item of await rows.all()) {
+      await expect(item).toContainText(
+        /측정 출처: SemiAnalysis InferenceX™ · 측정일 \d{4}-\d{2}-\d{2}|처리량 출처: 추정값/,
+      )
+      await expect(item).toContainText(/공개 임대 가격|조직 견적|참고 추정가|가격 설정에서/)
+    }
+    await expect(row(page, 'a100')).toContainText('처리량 출처: 추정값(공개 벤치마크 측정 없음)')
   })
 
   test('조직 견적을 입력하거나 참고 추정가 항목을 고르면 가격 출처와 월 비용을 다시 계산한다', async ({

@@ -283,6 +283,37 @@ describe('HardwareComparisonScreen 운영점 값', () => {
     )
   })
 
+  it('운영점 값 행마다 처리량의 측정 출처를 가격 출처와 함께 표시하고, 측정일은 줄을 바꾸지 않는 별도 요소에 둔다', async () => {
+    // Arrange
+    setup({ settings: { operatingPoint: '30' } })
+    const fullText = (text: string) => (_: string, element: Element | null) =>
+      element?.textContent === text
+
+    // Assert
+    await screen.findByRole('region', { name: '운영점 30토큰/초에서 읽은 값' })
+    const items = within(valuesPanel()).getAllByRole('listitem')
+    const byId = (id: string) =>
+      items.find((item) => item.getAttribute('data-hardware') === id) as HTMLElement
+    expect(
+      within(byId('b200')).getByText(
+        fullText('측정 출처: SemiAnalysis InferenceX™ · 측정일 2026-09-18'),
+      ),
+    ).toBeTruthy()
+    expect(within(byId('b200')).getByText('측정일 2026-09-18').tagName).toBe('SPAN')
+    expect(
+      within(byId('h100')).getByText(
+        fullText('측정 출처: SemiAnalysis InferenceX™ · 측정일 2026-09-18'),
+      ),
+    ).toBeTruthy()
+    expect(
+      within(byId('a100')).getByText('처리량 출처: 추정값(공개 벤치마크 측정 없음)'),
+    ).toBeTruthy()
+    for (const item of items) {
+      expect(item.textContent).toMatch(/측정 출처|처리량 출처/)
+      expect(item.textContent).toMatch(/공개 임대 가격|조직 견적|참고 추정가|가격 설정에서/)
+    }
+  })
+
   it('같은 등급 API 대안의 월 비용을 비교 기준으로 표시한다', async () => {
     // Arrange
     setup()

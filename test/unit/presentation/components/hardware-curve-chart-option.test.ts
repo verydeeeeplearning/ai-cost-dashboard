@@ -162,10 +162,11 @@ describe('tooltipHtml', () => {
     value: 'GPU당 1,500토큰/초',
     concurrency: '동시 사용자 64',
     measuredAt: '측정일 2026-09-18',
-    source: 'SemiAnalysis InferenceX™ · 2026-09-29 조회',
+    price: '가격 출처: 공개 임대 가격 · Lambda · 2026-09-29 조회',
+    source: '측정 출처: SemiAnalysis InferenceX™ · 2026-09-29 조회',
   }
 
-  it('측정점 정보를 줄마다 표시하고, 문자를 HTML 문자 참조로 바꾼다', () => {
+  it('측정점 정보를 줄마다 표시하고, 가격 출처와 측정 출처를 마지막 두 줄에 두며, 문자를 HTML 문자 참조로 바꾼다', () => {
     // Act
     const html = tooltipHtml(tooltip)
 
@@ -175,7 +176,8 @@ describe('tooltipHtml', () => {
       'SGLang · MTP · FP8',
       '25토큰/초 · GPU당 1,500토큰/초',
       '동시 사용자 64 · 측정일 2026-09-18',
-      '<small>SemiAnalysis InferenceX™ · 2026-09-29 조회</small>',
+      '<small>가격 출처: 공개 임대 가격 · Lambda · 2026-09-29 조회</small>',
+      '<small>측정 출처: SemiAnalysis InferenceX™ · 2026-09-29 조회</small>',
     ])
   })
 
