@@ -103,7 +103,9 @@ export function SavingsOpportunityList({
 }: SavingsOpportunityListProps) {
   const headingId = useId()
   const copy = COPY.recommendedMix
-  const whole = wholeReduction(recommendedMix)
+  const whole = duplicatesOpportunity(recommendedMix, opportunities)
+    ? undefined
+    : wholeReduction(recommendedMix)
   const rows = [
     ...(whole === undefined || recommendedMix === undefined
       ? []
@@ -162,6 +164,24 @@ function applyLabel(changes: readonly SelectionChangeDto[], names: Names): strin
         names.optionName(only.toOptionId),
       )
     : COPY.recommendedMix.applyWhole
+}
+
+/**
+ * 추천 조합이 업무 1개만 바꾸고 같은 변경이 절감 기회 목록에 있으면 true다. 이 경우 전체 적용 행과 그 절감 기회
+ * 행은 같은 선택을 적용하므로 전체 적용 행을 표시하지 않는다.
+ */
+function duplicatesOpportunity(
+  recommendedMix: RecommendedMixDto | undefined,
+  opportunities: readonly SavingsOpportunityDto[],
+): boolean {
+  const [only, ...rest] = recommendedMix?.changes ?? []
+  return (
+    only !== undefined &&
+    rest.length === 0 &&
+    opportunities.some(
+      (item) => item.workloadId === only.workloadId && item.toOptionId === only.toOptionId,
+    )
+  )
 }
 
 /** 추천 조합 전체의 감소액이다. 추천 조합이 선택 조합보다 저렴할 때만 있다. */

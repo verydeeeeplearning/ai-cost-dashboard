@@ -93,6 +93,25 @@ describe('DecisionSummaryScreen', () => {
     )
   })
 
+  it('추천 조합의 변경이 1개이면 같은 변경의 절감 기회 행만 표시하고, 전체 적용 행을 중복해 표시하지 않는다', async () => {
+    // Arrange: chat을 이미 API api-balanced로 선택했으므로 추천 조합은 analysis 1개만 바꾼다.
+    await renderScreen({
+      onScenarioChange: vi.fn(),
+      scenario: syntheticScenario({
+        selection: { chat: 'api-balanced', analysis: 'gpu-rental', agent: 'api-flagship' },
+      }),
+    })
+
+    // Assert
+    const opportunities = screen.getByRole('list', { name: '절감 기회' })
+    expect(within(opportunities).queryByText('추천 조합 전체 적용')).not.toBeInTheDocument()
+    expect(
+      within(opportunities).getAllByRole('button', {
+        name: '적용: 업무 analysis API api-balanced로 변경',
+      }),
+    ).toHaveLength(1)
+  })
+
   it('절감 기회의 적용 버튼은 해당 업무의 선택만 바꾼다', async () => {
     // Arrange
     const onScenarioChange = vi.fn()

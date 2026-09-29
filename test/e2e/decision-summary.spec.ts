@@ -44,6 +44,49 @@ test.describe('의사결정 요약 화면', () => {
     ).toHaveAttribute('aria-pressed', 'true')
   })
 
+  test('절감 기회 행의 적용 버튼을 키보드로 실행하면 해당 업무의 선택이 바뀐다', async ({
+    page,
+  }) => {
+    await openSummary(page)
+    const opportunities = page.getByRole('list', { name: '절감 기회' })
+    await expect(opportunities.getByText('추천 조합 전체 적용')).toHaveCount(0)
+    const apply = opportunities.getByRole('button', {
+      name: '적용: 리서치·의사결정 Open API · Balanced로 변경',
+    })
+
+    await apply.focus()
+    await expect(apply).toBeFocused()
+    await page.keyboard.press('Enter')
+
+    await expect(
+      page.getByRole('region', { name: '핵심 지표' }).getByRole('group', { name: '필요 예산' }),
+    ).toContainText('$1.53M')
+  })
+
+  for (const questionType of ['budget', 'deployment_mix', 'savings']) {
+    test(`결정 질문 값(${questionType})이 있는 이전 공유 링크를 오류 없이 연다`, async ({
+      page,
+    }) => {
+      await openSummary(page)
+      await page.getByRole('button', { name: '공유 링크 만들기' }).click()
+      const link = new URL(await page.getByRole('textbox', { name: '공유 링크' }).inputValue())
+      const state: unknown = JSON.parse(
+        Buffer.from(link.searchParams.get('s') ?? '', 'base64url').toString('utf8'),
+      )
+      link.searchParams.set(
+        's',
+        Buffer.from(JSON.stringify({ ...(state as object), questionType }), 'utf8').toString(
+          'base64url',
+        ),
+      )
+
+      await openSummary(page, `${link.pathname}${link.search}`)
+
+      await expect(page.getByRole('tablist')).toHaveCount(0)
+      await expect(headline(page)).toContainText('누적 예상 비용은 $1.74M')
+    })
+  }
+
   test('발표 보기는 근거 영역을 숨기고 같은 계산 실행 ID를 유지한다', async ({ page }) => {
     await openSummary(page)
     const record = await runId(page).textContent()
