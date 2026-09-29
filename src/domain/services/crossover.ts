@@ -29,7 +29,7 @@ import type { Money } from '@/domain/value-objects/money'
 import type { ResponseTarget } from '@/domain/value-objects/response-target'
 import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
 import { splitTokenVolume } from '@/domain/value-objects/token-volume'
-import { calculateApiOptionCost, type ApiOptionCost } from './api-cost'
+import { calculateApiOptionCost, type ApiOptionCost, type ApiUsage } from './api-cost'
 import type { GpuLoad, GpuSizing } from './gpu-sizing'
 import type { ComponentCosts } from './recurring-cost'
 import { calculateSelfHostCost, type SelfHostPeriodCost } from './self-host-cost'
@@ -150,7 +150,21 @@ export function apiMonthlyCostDetailAt(
   requireBetween(inputShare, Decimal.ZERO, Decimal.ONE, 'inputShare')
   requireNonNegative(monthlyTokens, 'monthlyTokens')
   validateUsageMix(usageMix)
-  const result = apiMonthlyResult(api, inputShare, monthlyTokens, usageMix)
+  return apiDetailOf(apiMonthlyResult(api, inputShare, monthlyTokens, usageMix))
+}
+
+/**
+ * 사용량 목록으로 API 대안의 1개월 비용과 근거를 계산한다. 업무의 입력·출력 토큰량을 그대로 사용하므로, 월 토큰을
+ * 입력 비중으로 나눌 때의 반올림이 없다.
+ */
+export function apiMonthlyCostDetailOf(
+  api: ApiDeploymentOption,
+  usages: readonly ApiUsage[],
+): MonthlyCostDetail {
+  return apiDetailOf(calculateApiOptionCost(api, usages, ONE_MONTH))
+}
+
+function apiDetailOf(result: ApiOptionCost): MonthlyCostDetail {
   const detail: MonthlyCostDetail = {
     cost: result.total,
     evidence: Object.freeze([

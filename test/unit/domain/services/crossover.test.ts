@@ -3,6 +3,7 @@ import { createApiOption, createGpuOption } from '@/domain/entities/deployment-o
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import {
   apiMonthlyCostDetailAt,
+  apiMonthlyCostDetailOf,
   compareMonthlyCosts,
   findCrossover,
   findThroughputThreshold,
@@ -16,6 +17,7 @@ import { FORMULA_IDS } from '@/domain/services/formula-ids'
 import { calculatedCost, unknownCost } from '@/domain/value-objects/cost-value'
 import { createResponseTarget } from '@/domain/value-objects/response-target'
 import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
+import { tokenVolume } from '@/domain/value-objects/token-volume'
 import { apiOptionProps, gpuOptionProps } from '../../../support/builders'
 import { captureError } from '../../../support/capture-error'
 import { d, usd } from '../../../support/values'
@@ -391,6 +393,20 @@ describe('apiMonthlyCostDetailAt', () => {
       FORMULA_IDS.apiTokenCost,
       FORMULA_IDS.recurringCost,
     ])
+  })
+})
+
+describe('apiMonthlyCostDetailOf', () => {
+  it('업무의 입력·출력 토큰량을 비중으로 환산하지 않고 그대로 사용한다', () => {
+    // Arrange: 입력 40M·출력 20M의 입력 비중은 0.666…이므로, 비중으로 환산하면 소수 12자리에서 반올림된다.
+    const volume = tokenVolume(d('40000000'), d('20000000'))
+
+    // Act
+    const detail = apiMonthlyCostDetailOf(openBalanced, [{ key: 'agent', volume }])
+
+    // Assert: 40M × $0.3 + 20M × $0.75 = $12 + $15다.
+    expect(detail.cost).toEqual(calculatedCost(usd('27')))
+    expect(detail.evidence.map(({ formulaId }) => formulaId)).toEqual([FORMULA_IDS.apiTokenCost])
   })
 })
 

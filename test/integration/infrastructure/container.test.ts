@@ -407,6 +407,67 @@ describe('createContainer 모델 목록', () => {
     expect(catalog.models.find(({ id }) => id === 'deepseek-v4-flash')?.benchmark).toBeUndefined()
   })
 
+  it('하드웨어 비교는 기본 시나리오의 첫 업무를 번들 스냅숏과 가격 목록으로 비교하고, 모든 측정 하드웨어의 운영점 값을 계산한다', async () => {
+    // Arrange
+    const container = createContainer()
+
+    // Act
+    const view = valueOf(await container.compareHardware.execute(await defaultScenario()))
+
+    // Assert: 생산성·운영 업무(요청당 800·1,200토큰)는 1k/1k 측정값을 근사값으로 사용한다.
+    expect(view).toMatchObject({
+      workloadId: 'productivity',
+      model: { key: 'qwen3.5', qualityTier: 'balanced' },
+      scenario: { id: '1k/1k', approximated: true, selection: 'length_match' },
+      precision: 'fp8',
+      operatingPointSource: 'common_range',
+      source: { name: 'SemiAnalysis InferenceX™', snapshotId: 'inferencex-2026-09-29' },
+      priceCatalog: { catalogId: 'gpu-prices-2026-09' },
+      apiBaseline: { optionId: 'open-api-balanced' },
+    })
+    expect(view.hardware.map(({ hardwareId }) => hardwareId)).toEqual([
+      'h100',
+      'h200',
+      'b200',
+      'b300',
+      'gb200',
+      'gb300',
+      'mi300x',
+      'mi325x',
+      'mi355x',
+      'a100',
+    ])
+    expect(view.hardware.filter(({ operating }) => operating.status === 'out_of_range')).toEqual([])
+    expect(view.envelope.length).toBeGreaterThan(0)
+  })
+
+  it('검토 문서의 예시 조건(Qwen-3.5 FP8 8k/1k, 30토큰/초, 월 143B토큰)에서 B200 조직 견적 $3.70은 GPU 8개와 월 $44,108이다', async () => {
+    // Arrange
+    const container = createContainer()
+
+    // Act
+    const view = valueOf(
+      await container.compareHardware.execute(await defaultScenario(), {
+        modelKey: 'qwen3.5',
+        scenarioId: '8k/1k',
+        precision: 'fp8',
+        operatingPoint: '30',
+        monthlyTokens: '143000000000',
+        operatingCostPerMonth: '22500',
+        hardware: { b200: { orgQuote: '3.7' } },
+      }),
+    )
+
+    // Assert: 30토큰/초에서 MTP 구성의 GPU당 11,579토큰/초이므로, 올림(143B × 1.2 ÷ 22.82B) = 8개다.
+    const b200 = view.hardware.find(({ hardwareId }) => hardwareId === 'b200')
+    expect(b200?.curve).toMatchObject({ specDecoding: 'mtp', framework: 'sglang' })
+    expect(b200?.operating).toMatchObject({
+      status: 'calculated',
+      provisionedGpus: '8',
+      monthlyTotal: { amount: '44108', currency: 'USD' },
+    })
+  })
+
   it('Nemotron 3 Ultra는 세 시트의 단가가 서로 달라 단가 기록 불일치로 판단한다', async () => {
     // Act
     const catalog = valueOf(await createContainer().listModelCatalog.execute())

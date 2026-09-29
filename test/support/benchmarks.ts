@@ -1,5 +1,6 @@
 import { ApplicationError } from '@/application/errors'
 import type { BenchmarkRepository } from '@/application/ports/benchmark-repository'
+import type { GpuPriceCatalogRepository } from '@/application/ports/gpu-price-catalog-repository'
 import type { SelfHostCandidateRepository } from '@/application/ports/self-host-candidate-repository'
 import {
   summarizeSnapshot,
@@ -7,11 +8,13 @@ import {
   type BenchmarkSummary,
   type SnapshotCurve,
 } from '@/application/reference-data/benchmark-snapshot'
+import type { GpuPriceCatalog } from '@/application/reference-data/gpu-price-catalog'
 import type { SelfHostCandidate } from '@/application/reference-data/self-host-candidate'
 import {
   benchmarkGroupId,
   type BenchmarkGroupKey,
 } from '@/domain/platform/benchmarks/benchmark-group'
+import type { GpuPriceEntry } from '@/domain/services/gpu-price-selection'
 import { d } from './values'
 
 const RUN = 'https://github.com/SemiAnalysisAI/InferenceX/actions/runs/1'
@@ -166,5 +169,51 @@ export class FakeSelfHostCandidateRepository implements SelfHostCandidateReposit
 
   async listCandidates(): Promise<readonly SelfHostCandidate[]> {
     return this.candidates
+  }
+}
+
+/** 가격 목록 항목이다. 공개 가격은 온디맨드이고, 출처 주소는 항목 ID로 만든다. */
+export function priceEntry(
+  id: string,
+  hardwareId: string,
+  hourlyPerGpu: string,
+  gpusPerUnit: string,
+  provider: string,
+  source: GpuPriceEntry['source'] = 'public_list',
+): GpuPriceEntry {
+  return {
+    id,
+    hardwareId,
+    provider,
+    product: `${provider} ${hardwareId}`,
+    ...(source === 'public_list' ? { pricingCondition: 'on_demand' as const } : {}),
+    hourlyPerGpu: d(hourlyPerGpu),
+    gpusPerUnit: d(gpusPerUnit),
+    source,
+    sourceRef: `https://prices.example.com/${id}`,
+    asOf: '2026-09-29',
+  }
+}
+
+/**
+ * 합성 가격 목록이다. B200은 공개 가격 2건(GPU 1개 $4, 8개 단위 $6)이고 중앙값은 $4다. H100은 참고 추정가만 있고,
+ * A100은 공개 가격 1건이다.
+ */
+export function syntheticPriceCatalog(
+  entries: readonly GpuPriceEntry[] = [
+    priceEntry('lambda-b200', 'b200', '4', '1', 'Lambda'),
+    priceEntry('cloud-b200-8x', 'b200', '6', '8', 'Cloud'),
+    priceEntry('semianalysis-h100', 'h100', '2', '1', 'SemiAnalysis', 'reference_estimate'),
+    priceEntry('coreweave-a100', 'a100', '2', '1', 'CoreWeave'),
+  ],
+): GpuPriceCatalog {
+  return { catalogId: 'gpu-prices-2026-09', sourceNote: '합성 가격 목록이다.', entries }
+}
+
+export class FakeGpuPriceCatalogRepository implements GpuPriceCatalogRepository {
+  constructor(private readonly catalog: GpuPriceCatalog = syntheticPriceCatalog()) {}
+
+  async getCatalog(): Promise<GpuPriceCatalog> {
+    return this.catalog
   }
 }

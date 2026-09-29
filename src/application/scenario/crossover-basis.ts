@@ -137,11 +137,7 @@ export function crossoverBasisOf(
     ),
     inputShare: shareSource.volume.input.dividedBy(totalTokens(shareSource.volume)),
     usageMix: Object.freeze(usageMix),
-    operatingCostPerMonth: sumCosts(
-      Object.values(
-        calculateRecurringComponents(operatingCosts, Decimal.ONE, selfHost.currency),
-      ).map(({ cost }) => cost),
-    ),
+    operatingCostPerMonth: operatingCostPerMonthOf(operatingCosts, selfHost.currency),
   }
   return Object.freeze(basis)
 }
@@ -186,6 +182,18 @@ export function operatingCostsOf(
     amount,
     sourceRef,
   }))
+}
+
+/** 운영 고정비의 1개월 금액이다. 계산 엔진의 반복 비용 계산으로 구한다. */
+export function operatingCostPerMonthOf(
+  operatingCosts: readonly RecurringCost[],
+  currency: string,
+): CostValue {
+  return sumCosts(
+    Object.values(calculateRecurringComponents(operatingCosts, Decimal.ONE, currency)).map(
+      ({ cost }) => cost,
+    ),
+  )
 }
 
 /** 월 사용량에서 계산 엔진의 월 비용이 가장 낮은 API 대안이다. 모든 비용이 미산정이면 첫 대안이다. */

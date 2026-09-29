@@ -10,6 +10,7 @@ import { DeleteScenario } from '@/application/use-cases/delete-scenario'
 import { ExportResultCsv } from '@/application/use-cases/export-result-csv'
 import { ExportResultJson } from '@/application/use-cases/export-result-json'
 import { ImportThroughputMeasurements } from '@/application/use-cases/import-throughput-measurements'
+import { CompareHardware } from '@/application/use-cases/compare-hardware'
 import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import { ListScenarios } from '@/application/use-cases/list-scenarios'
 import { LoadScenario } from '@/application/use-cases/load-scenario'
@@ -29,6 +30,7 @@ import { CryptoIdGenerator, SystemClock } from '@/infrastructure/system/system-s
 import {
   createBundledBenchmarkRepository,
   createBundledCandidateRepository,
+  createBundledGpuPriceRepository,
 } from '@/infrastructure/reference-data/bundled-benchmarks'
 import { JsonModelCatalogRepository } from '@/infrastructure/reference-data/json-model-catalog-repository'
 import { JsonReferenceDataRepository } from '@/infrastructure/reference-data/json-reference-data-repository'
@@ -52,6 +54,7 @@ export interface Container {
   readonly exportResultJson: ExportResultJson
   readonly importThroughputMeasurements: ImportThroughputMeasurements
   readonly listModelCatalog: ListModelCatalog
+  readonly compareHardware: CompareHardware
   readonly shareStateCodec: ShareStateCodec
   readonly scenarioRepository: ScenarioRepository
 }
@@ -64,8 +67,8 @@ export interface ContainerOptions {
 /**
  * 의존성을 조립한다(composition root). 저장소에 포함한 기준정보 릴리스를 생성할 때 한 번 검증하므로,
  * 릴리스 파일이 규칙을 위반하면 앱 시작 시점에 REFERENCE_DATA_INVALID 오류로 드러난다. 반면 모델 목록은 계산에
- * 사용하지 않으므로, 모델 목록 JSON은 목록을 처음 조회할 때 따로 불러와 검증한다. 벤치마크 스냅숏과 자체 운영
- * 후보 목록도 처음 조회할 때 불러온다.
+ * 사용하지 않으므로, 모델 목록 JSON은 목록을 처음 조회할 때 따로 불러와 검증한다. 벤치마크 스냅숏, 자체 운영
+ * 후보 목록, GPU 가격 목록도 처음 조회할 때 불러온다.
  */
 export function createContainer(options: ContainerOptions = {}): Container {
   const referenceData = new JsonReferenceDataRepository(
@@ -112,6 +115,12 @@ export function createContainer(options: ContainerOptions = {}): Container {
       parser: new ThroughputCsvParser(),
     }),
     listModelCatalog: new ListModelCatalog({ referenceData, catalogs, benchmarks, candidates }),
+    compareHardware: new CompareHardware({
+      ...dependencies,
+      benchmarks,
+      candidates,
+      prices: createBundledGpuPriceRepository(),
+    }),
     shareStateCodec: new UrlShareStateCodec(),
     scenarioRepository: scenarios,
   })
