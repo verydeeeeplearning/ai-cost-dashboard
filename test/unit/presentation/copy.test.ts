@@ -124,6 +124,19 @@ describe('화면 문구', () => {
       expect(violationText({ code, required: 'X', offered: 'Y' })).not.toBe(code)
     }
     expect(copy.COPY.statement.reasons.SEAT_USAGE_LIMIT('팀 좌석 구독')).toContain('팀 좌석 구독')
+    expect(copy.COPY.statement.reasons.THROUGHPUT_APPROXIMATED('NeoCloud GPU · B200')).toContain(
+      'NeoCloud GPU · B200',
+    )
+  })
+
+  it('업무별 측정 곡선의 필요 GPU 수 산식은 근거 창의 행 이름으로 월 처리량 환산을 설명한다', () => {
+    // 근거 창의 행 이름으로 기대 문장을 구성하므로, 행 이름이 바뀌면 산식 설명도 함께 바꿔야 한다.
+    const label = copy.EVIDENCE_INPUT_LABELS
+    const formula = copy.FORMULA_LABELS['capacity.gpu_count_by_workload_curve']?.formula
+    expect(formula).toContain(
+      `${label.throughputPerGpu} = ${label.tokensPerSecondPerGpu} × 3,600초 × 월 730시간 × ${label.utilization}`,
+    )
+    expect(formula).toContain(`${label.operatingPoint}의 값`)
   })
 
   it('계산 엔진이 근거에 기록하는 입력값 이름에 모두 화면 이름이 있다', async () => {

@@ -21,6 +21,7 @@ import { scopeRelease } from '@/application/reference-data/scope-release'
 import { DomainError, InvalidInputError, InvalidSelectionError } from '@/domain/errors/domain-error'
 import type { CurrencyConversion } from '@/domain/services/currency-conversion'
 import { currencyConversionFor } from './display-currency'
+import { loadHardwareReferences, type HardwareSources } from './hardware-references'
 import { buildScenarioModel, type ScenarioModel } from './scenario-model'
 import { normalizeScenarioBase } from './normalize-scenario-input'
 import { validateScenarioFields, validateSelections } from './scenario-validation'
@@ -28,7 +29,8 @@ import { validateScenarioFields, validateSelections } from './scenario-validatio
 export { canonicalJson } from '@/application/mappers/canonical-json'
 export { normalizeDecimal } from './normalize-scenario-input'
 
-export interface ScenarioDependencies {
+/** 하드웨어 대안의 벤치마크 저장소(benchmarks, candidates)는 하드웨어 대안이 있는 시나리오를 계산할 때 필요하다. */
+export interface ScenarioDependencies extends HardwareSources {
   readonly referenceData: ReferenceDataRepository
   readonly hasher: Hasher
 }
@@ -54,9 +56,10 @@ export interface PrepareOptions {
 }
 
 /**
- * 기준정보 릴리스를 한 번 조회해 고정하고, 시나리오의 업무 묶음을 적용한다. 다음으로 시나리오 입력을 검사한 뒤
- * 계산 모델과 계산 기록을 만든다. 계산 중에는 기준정보를 다시 조회하지 않는다. 입력 오류는 필드 경로와 함께
- * INVALID_SCENARIO로 거부한다.
+ * 기준정보 릴리스를 한 번 조회해 고정하고, 시나리오의 업무 묶음을 적용한다. 다음으로 시나리오 입력을 검사하고,
+ * 하드웨어 대안이 있으면 참조하는 벤치마크 스냅숏과 후보 모델을 조회해 검사한 뒤 계산 모델과 계산 기록을 만든다.
+ * 계산 중에는 기준정보와 벤치마크 자료를 다시 조회하지 않는다. 입력 오류는 필드 경로와 함께 INVALID_SCENARIO로
+ * 거부한다.
  */
 export async function prepareScenario(
   input: ScenarioInput,
@@ -68,7 +71,9 @@ export async function prepareScenario(
     input.workloadSetId,
   )
   rejectIssues([...validateScenarioFields(input, release), ...(options.validate?.(release) ?? [])])
-  const model = buildScenarioModel(input, release)
+  const hardware = await loadHardwareReferences(input, dependencies)
+  rejectIssues(hardware?.issues ?? [])
+  const model = buildScenarioModel(input, release, {}, hardware?.references)
   rejectIssues(validateSelections(model))
   const conversion = currencyConversionFor(input, release)
   const assumptions = calculationHashAssumptions(

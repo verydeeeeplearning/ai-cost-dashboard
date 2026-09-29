@@ -22,6 +22,7 @@ import { tokenVolume } from '@/domain/value-objects/token-volume'
 import {
   apiOptionProps,
   gpuOptionProps,
+  hardwareOptionProps,
   seatOptionProps,
   workloadProps,
 } from '../../../support/builders'
@@ -854,6 +855,58 @@ describe('GPU 운영 조건 실험', () => {
     // Assert
     expect(error).toBeInstanceOf(InvalidInputError)
     expect((error as InvalidInputError).field).toBe(field)
+  })
+})
+
+describe('하드웨어 대안의 실험', () => {
+  /** secure 업무에 하드웨어 대안을 선택한 계산 입력이다. */
+  const hardware = createGpuOption(hardwareOptionProps(['secure']))
+  const withHardware = () =>
+    baseInput({
+      options: [...OPTIONS, hardware],
+      selection: { ...baseInput().selection, secure: hardware.id },
+    })
+
+  it('GPU 운영 조건 실험의 가동률은 업무별 곡선을 월 처리량으로 바꾸는 가동률을 바꾸고, 곡선은 측정값으로 유지한다', () => {
+    // Act
+    const result = applyExperiments(withHardware(), [
+      {
+        kind: 'gpu_operations',
+        utilization: { target: d('0.9'), base: d('0.75'), targetSourceRef: 'user-input' },
+        headroomFactor: d('1.2'),
+      },
+    ])
+
+    // Assert
+    const option = result.input.options.find(({ id }) => id === hardware.id)
+    const capacity = option?.kind === 'gpu' ? option.capacity : undefined
+    expect(capacity?.headroomFactor).toEqual(d('1.2'))
+    expect(capacity?.throughput).toBeUndefined()
+    expect(capacity?.measured?.utilization).toEqual(d('0.9'))
+    expect(capacity?.measured?.utilizationSourceRef).toBe('user-input')
+    expect(capacity?.measured?.workloads.secure).toEqual(
+      hardware.capacity.measured?.workloads.secure,
+    )
+    expect(result.scopes[0]?.applied).toEqual(['secure'])
+  })
+
+  it('약정 조건 실험은 입력한 단가 조건의 가격만 있는 하드웨어 대안의 업무에 적용하지 않는다', () => {
+    // Act
+    const result = applyExperiments(withHardware(), [
+      {
+        kind: 'commitment',
+        pricingCondition: 'on_demand',
+        repricedOptions: [onDemandGpu(), annualSeat()],
+      },
+    ])
+
+    // Assert
+    expect(result.input.options.find(({ id }) => id === hardware.id)).toBe(hardware)
+    expect(result.scopes[0]?.skipped).toContainEqual({
+      workloadId: 'secure',
+      reason: 'HARDWARE_OPTION',
+    })
+    expect(result.scopes[0]?.impacts.map(({ code }) => code)).toEqual(['COMMITMENT_MONTHS'])
   })
 })
 

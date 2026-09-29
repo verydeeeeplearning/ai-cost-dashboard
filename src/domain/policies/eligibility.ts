@@ -99,7 +99,7 @@ export function evaluateEligibility(workload: Workload, option: DeploymentOption
     })
   }
   const target = workload.responseTarget
-  const offered = target === undefined ? undefined : maxResponseSpeedOf(option)
+  const offered = target === undefined ? undefined : maxResponseSpeedOf(option, workload.id)
   if (target !== undefined && offered !== undefined && offered.compare(target.interactivity) < 0) {
     violations.push({
       code: ELIGIBILITY_VIOLATION_CODES.responseSpeedInsufficient,

@@ -32,7 +32,7 @@ export function outcomeOf(model: ScenarioModel): AssumptionOutcome {
 }
 
 function outcomeWith(model: ScenarioModel, options: ModelOptions): AssumptionOutcome {
-  return outcomeOf(buildScenarioModel(model.input, model.release, options))
+  return outcomeOf(buildScenarioModel(model.input, model.release, options, model.hardware))
 }
 
 /**

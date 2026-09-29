@@ -18,6 +18,11 @@ export interface DecisionGateInput {
   readonly workloadsWithoutQualityCondition: readonly string[]
   /** 처리량이 추정값이고, 처리량에 따라 결론이 달라지는 대안의 ID다. */
   readonly throughputSensitiveOptions: readonly string[]
+  /**
+   * 업무 길이와 측정 길이가 달라 가장 가까운 측정 길이의 곡선으로 GPU 수를 산정한 하드웨어 대안의 ID다(D2). 근사값은
+   * 실제 처리량과 다를 수 있으므로 결론에 영향을 주는지와 관계없이 조건을 붙인다.
+   */
+  readonly approximatedThroughputOptions: readonly string[]
   /** 응답 속도 목표가 있지만 선택한 대안의 응답 속도를 확인하지 못한 업무의 ID다. */
   readonly responseSpeedUnconfirmed: readonly string[]
   /** 선택한 좌석형 대안의 ID다. 좌석형 요금은 요금제의 사용량 한도를 넘는 사용량을 포함하지 않는다. */
@@ -48,9 +53,9 @@ export interface DecisionGate {
 /**
  * 결론 표시 조건을 점검한다. 선택 값이 모두 산정되고, 비교 조건이 일치하고, 업무별 품질 조건이
  * 설정되어야 결론을 표시한다. 하나라도 충족하지 않으면 comparison_only이며, 실패한 조건을 모두 반환한다.
- * 결론 표시 조건을 충족해도 가격을 검증하지 않았거나, 추정 처리량이 결론에 영향을 주거나, 선택한 대안의 응답
- * 속도를 확인하지 못한 업무가 있거나, 좌석형 대안을 선택했으면 conditional이다. 가격 검증 사유는 모든 금액에
- * 영향을 주므로 조건부 사유의 첫 항목으로 반환한다.
+ * 결론 표시 조건을 충족해도 가격을 검증하지 않았거나, 추정 처리량이 결론에 영향을 주거나, 근사 곡선의 하드웨어
+ * 대안을 선택했거나, 선택한 대안의 응답 속도를 확인하지 못한 업무가 있거나, 좌석형 대안을 선택했으면
+ * conditional이다. 가격 검증 사유는 모든 금액에 영향을 주므로 조건부 사유의 첫 항목으로 반환한다.
  */
 export function evaluateDecisionGate(input: DecisionGateInput): DecisionGate {
   const blockingReasons = [
@@ -81,6 +86,10 @@ export function evaluateDecisionGate(input: DecisionGateInput): DecisionGate {
     ...reasonIfAny(
       DECISION_GATE_REASON_CODES.estimatedThroughput,
       input.throughputSensitiveOptions,
+    ),
+    ...reasonIfAny(
+      DECISION_GATE_REASON_CODES.throughputApproximated,
+      input.approximatedThroughputOptions,
     ),
     ...reasonIfAny(
       DECISION_GATE_REASON_CODES.responseSpeedUnconfirmed,

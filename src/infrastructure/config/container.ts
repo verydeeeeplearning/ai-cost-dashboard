@@ -83,7 +83,8 @@ export function createContainer(options: ContainerOptions = {}): Container {
   })
   const benchmarks = createBundledBenchmarkRepository()
   const candidates = createBundledCandidateRepository()
-  const dependencies = { referenceData, hasher: new Sha256Hasher() }
+  // 하드웨어 대안이 있는 시나리오만 벤치마크 스냅숏을 불러온다. 하드웨어 대안이 없으면 스냅숏을 조회하지 않는다.
+  const dependencies = { referenceData, hasher: new Sha256Hasher(), benchmarks, candidates }
   const scenarios = new LocalStorageScenarioRepository(
     options.storage ?? (() => globalThis.localStorage),
   )
@@ -117,8 +118,6 @@ export function createContainer(options: ContainerOptions = {}): Container {
     listModelCatalog: new ListModelCatalog({ referenceData, catalogs, benchmarks, candidates }),
     compareHardware: new CompareHardware({
       ...dependencies,
-      benchmarks,
-      candidates,
       prices: createBundledGpuPriceRepository(),
     }),
     shareStateCodec: new UrlShareStateCodec(),

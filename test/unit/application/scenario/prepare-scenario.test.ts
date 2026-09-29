@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { HardwareOptionInput, ScenarioInput } from '@/application/dtos/scenario-input'
 import { ApplicationError } from '@/application/errors'
 import { normalizeStoredScenarioInput } from '@/application/scenario/normalize-scenario-input'
 import { canonicalJson, prepareScenario, runUseCase } from '@/application/scenario/prepare-scenario'
@@ -13,6 +13,7 @@ import {
   withWorkload,
 } from '../../../support/application'
 import {
+  comparisonCurves,
   comparisonSnapshot,
   FakeBenchmarkRepository,
   FakeSelfHostCandidateRepository,
@@ -230,6 +231,118 @@ describe('prepareScenario 형식 4', () => {
     expect(empty).toBe(base)
     expect(absent).toBe(base)
   })
+})
+
+describe('prepareScenario 하드웨어 대안의 벤치마크 자료', () => {
+  const dependencies = (benchmarks = new FakeBenchmarkRepository(comparisonSnapshot())) => ({
+    referenceData: new FakeReferenceDataRepository(),
+    hasher: new FakeHasher(),
+    benchmarks,
+    candidates: new FakeSelfHostCandidateRepository(),
+  })
+
+  it('하드웨어 대안이 참조하는 스냅숏과 후보 모델로 계산 모델에 하드웨어 대안을 추가한다', async () => {
+    // Arrange
+    const benchmarks = new FakeBenchmarkRepository(comparisonSnapshot())
+
+    // Act
+    const prepared = await prepareScenario(hardwareScenario(), dependencies(benchmarks))
+
+    // Assert
+    expect(prepared.model.options.at(-1)?.id).toBe('hw-b200')
+    expect(prepared.model.hardware?.snapshots.map(({ snapshotId }) => snapshotId)).toEqual([
+      'inferencex-2026-09-29',
+    ])
+    expect(benchmarks.requested).toEqual(['inferencex-2026-09-29'])
+  })
+
+  it('하드웨어 대안이 없으면 벤치마크 자료를 조회하지 않는다', async () => {
+    // Arrange
+    const benchmarks = new FakeBenchmarkRepository(comparisonSnapshot())
+
+    // Act
+    const prepared = await prepareScenario(syntheticScenario(), dependencies(benchmarks))
+
+    // Assert
+    expect(prepared.model.hardware).toBeUndefined()
+    expect(benchmarks.requested).toEqual([])
+  })
+
+  it('벤치마크 저장소 없이 하드웨어 대안을 계산하면 REFERENCE_DATA_UNAVAILABLE로 거부한다', async () => {
+    // Act
+    const error = await prepareScenario(hardwareScenario(), {
+      referenceData: new FakeReferenceDataRepository(),
+      hasher: new FakeHasher(),
+    }).catch((caught: unknown) => caught)
+
+    // Assert
+    expect(error).toBeInstanceOf(ApplicationError)
+    expect((error as ApplicationError).code).toBe('REFERENCE_DATA_UNAVAILABLE')
+  })
+
+  it.each<[string, HardwareOptionInput, string, string]>([
+    [
+      '스냅숏이 없음',
+      hardwareOptionInput({ snapshotId: 'inferencex-2026-01-01' }),
+      'hardwareOptions.hw-b200.snapshotId',
+      'UNKNOWN_SNAPSHOT',
+    ],
+    [
+      '스냅숏 해시가 다름',
+      hardwareOptionInput({ snapshotHash: 'c'.repeat(64) }),
+      'hardwareOptions.hw-b200.snapshotHash',
+      'SNAPSHOT_HASH_MISMATCH',
+    ],
+    [
+      '후보 모델이 아님',
+      hardwareOptionInput({ modelKey: 'beta-bench' }),
+      'hardwareOptions.hw-b200.modelKey',
+      'UNKNOWN_MODEL',
+    ],
+    [
+      '스냅숏에 없는 하드웨어',
+      hardwareOptionInput({ hardwareId: 'gb300' }),
+      'hardwareOptions.hw-b200.hardwareId',
+      'UNKNOWN_HARDWARE',
+    ],
+    [
+      '스냅숏에 없는 곡선',
+      hardwareOptionInput({
+        workloads: { chat: { curveId: '["missing"]', operatingPoint: '30' } },
+      }),
+      'hardwareOptions.hw-b200.workloads.chat.curveId',
+      'UNKNOWN_CURVE',
+    ],
+    [
+      '다른 하드웨어의 곡선',
+      hardwareOptionInput({
+        workloads: { chat: { curveId: comparisonCurves.h100.id, operatingPoint: '30' } },
+      }),
+      'hardwareOptions.hw-b200.workloads.chat.curveId',
+      'CURVE_MISMATCH',
+    ],
+    [
+      '다른 정밀도의 곡선',
+      hardwareOptionInput({ precision: 'fp4' }),
+      'hardwareOptions.hw-b200.workloads.analysis.curveId',
+      'CURVE_MISMATCH',
+    ],
+  ])(
+    '벤치마크 자료와 맞지 않는 하드웨어 대안은 INVALID_SCENARIO로 거부한다: %s',
+    async (_label, option, path, code) => {
+      // Act
+      const error = await prepareScenario(hardwareScenario([option]), dependencies()).catch(
+        (caught: unknown) => caught,
+      )
+
+      // Assert
+      expect(error).toBeInstanceOf(ApplicationError)
+      expect((error as ApplicationError).code).toBe('INVALID_SCENARIO')
+      expect(
+        (error as ApplicationError).issues.map((item) => [item.path, item.code]),
+      ).toContainEqual([path, code])
+    },
+  )
 })
 
 describe('normalizeStoredScenarioInput 형식 4', () => {

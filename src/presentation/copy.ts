@@ -188,6 +188,11 @@ export const FORMULA_LABELS: Readonly<
     formula:
       'GPU 수 = 올림(Σ 업무별 월 토큰 × 여유율 ÷ 업무에 적용하는 GPU당 월 처리량)을 임대·구매 단위의 배수로 다시 올림한 값. 응답 속도 목표가 있는 업무는 처리량 곡선에서 목표 응답 속도의 처리량을 사용하고, 목표가 없는 업무는 기본 처리량을 사용한다. 측정점 사이는 선형 보간하고, 가장 느린 측정점보다 느린 목표는 그 측정점의 처리량을 사용한다. 가동률을 바꾼 비용 절감 실험에서는 곡선을 포함한 처리량을 목표 가동률 ÷ 기준 가동률의 비율로 환산한다. 따라서 업무마다 GPU당 월 처리량 = 환산 전 GPU당 월 처리량 × 목표 가동률 ÷ 기준 가동률이다.',
   },
+  'capacity.gpu_count_by_workload_curve': {
+    title: '업무별 측정 곡선의 필요 GPU 수',
+    formula:
+      'GPU 수 = 올림(Σ 업무별 월 토큰 × 여유율 ÷ 업무의 GPU당 월 처리량)을 임대 단위의 배수로 다시 올림한 값. 업무의 GPU당 월 처리량 = GPU 1개의 초당 토큰 × 3,600초 × 월 730시간 × 가동률이며, 하드웨어 비교 화면과 같게 1토큰 미만은 버린다. GPU 1개의 초당 토큰은 업무 곡선에서 운영점 응답 속도의 값이다. 운영점 응답 속도는 응답 속도 목표가 있으면 목표 응답 속도이고, 없으면 하드웨어를 적용할 때 정한 운영점이다. 측정점 사이는 선형 보간하고, 가장 느린 측정점보다 느린 운영점은 그 측정점의 처리량을 사용하며, 가장 빠른 측정점보다 빠른 운영점은 산정하지 않는다.',
+  },
   'self_host.gpu_rent': {
     title: 'GPU 임대 비용',
     formula:
@@ -357,6 +362,7 @@ export const EVIDENCE_INPUT_LABELS: Readonly<Record<string, string>> = {
   confirmedGpuMonths: '확인된 과금 GPU·개월',
   total: '배분 전 총액',
   tokensPerSecondPerGpu: 'GPU 1개의 초당 토큰',
+  operatingPoint: '운영점 응답 속도',
   utilization: '가동률',
   annual: '기간 비용',
   tokens: '토큰',
@@ -931,6 +937,8 @@ export const COPY = {
       QUALITY_CONDITION_MISSING: (subjects: string) =>
         `품질 조건을 설정하지 않은 업무: ${subjects}`,
       ESTIMATED_THROUGHPUT: (subjects: string) => `GPU 처리량이 추정값인 대안: ${subjects}`,
+      THROUGHPUT_APPROXIMATED: (subjects: string) =>
+        `업무 길이와 다른 측정 길이의 처리량으로 계산한 하드웨어 대안: ${subjects}. 실제 처리량은 업무 길이로 측정해 확인해야 한다.`,
       RESPONSE_SPEED_UNCONFIRMED: (subjects: string) =>
         `응답 속도를 확인하지 못한 업무: ${subjects}`,
       SEAT_USAGE_LIMIT: (subjects: string) =>
@@ -1491,6 +1499,7 @@ export const COPY = {
       GPU_OPTION: 'GPU 대안 선택',
       API_OPTION: 'API 대안 선택',
       PURCHASE_OPTION: 'GPU 구매 대안 선택',
+      HARDWARE_OPTION: '입력한 가격 하나만 있는 하드웨어 대안 선택',
       NO_CACHE_PRICING: '캐시 단가 없음',
       NO_BATCH_PRICING: '배치 할인율 없음',
       INTERACTIVE_WORKLOAD: '사람이 응답을 기다리는 업무',

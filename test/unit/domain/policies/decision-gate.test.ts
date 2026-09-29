@@ -14,6 +14,7 @@ const gateInput = (overrides: Partial<DecisionGateInput> = {}): DecisionGateInpu
   comparability: comparable,
   workloadsWithoutQualityCondition: [],
   throughputSensitiveOptions: [],
+  approximatedThroughputOptions: [],
   responseSpeedUnconfirmed: [],
   seatSubscriptionOptions: [],
   unverifiedPriceReleases: [],
@@ -169,6 +170,41 @@ describe('evaluateDecisionGate', () => {
     // Assert
     expect(gate.reasons.map(({ code }) => code)).toEqual([
       'ESTIMATED_THROUGHPUT',
+      'RESPONSE_SPEED_UNCONFIRMED',
+      'SEAT_USAGE_LIMIT',
+    ])
+  })
+
+  it('업무 길이와 측정 길이가 다른 곡선의 하드웨어 대안을 선택하면 THROUGHPUT_APPROXIMATED 사유로 conditional 상태다', () => {
+    // Act
+    const gate = evaluateDecisionGate(
+      gateInput({ approximatedThroughputOptions: ['neocloud-b200'] }),
+    )
+
+    // Assert
+    expect(gate).toEqual({
+      status: 'conditional',
+      reasons: [{ code: 'THROUGHPUT_APPROXIMATED', subjects: ['neocloud-b200'] }],
+    })
+  })
+
+  it('근사 처리량 사유는 추정 처리량 사유 다음, 응답 속도 확인 필요 사유 앞에 반환한다', () => {
+    // Act
+    const gate = evaluateDecisionGate(
+      gateInput({
+        throughputSensitiveOptions: ['neocloud'],
+        approximatedThroughputOptions: ['neocloud-b200'],
+        responseSpeedUnconfirmed: ['productivity'],
+        seatSubscriptionOptions: ['claude-team-standard'],
+        unverifiedPriceReleases: ['2026-06-workbook'],
+      }),
+    )
+
+    // Assert
+    expect(gate.reasons.map(({ code }) => code)).toEqual([
+      'PRICE_UNVERIFIED',
+      'ESTIMATED_THROUGHPUT',
+      'THROUGHPUT_APPROXIMATED',
       'RESPONSE_SPEED_UNCONFIRMED',
       'SEAT_USAGE_LIMIT',
     ])

@@ -23,9 +23,18 @@ import {
   type CostComponent,
 } from '@/domain/value-objects/cost-boundary'
 import { Decimal } from '@/domain/value-objects/decimal'
-import type { GpuRental, GpuPurchase } from '@/domain/value-objects/gpu-acquisition'
+import {
+  GPU_PRICE_SOURCES,
+  type GpuPurchase,
+  type GpuRental,
+} from '@/domain/value-objects/gpu-acquisition'
 import { normalizeHardwareKey } from '@/domain/value-objects/gpu-hardware'
-export type { GpuBillingUnit, GpuRental, GpuPurchase } from '@/domain/value-objects/gpu-acquisition'
+export type {
+  GpuBillingUnit,
+  GpuPriceSource,
+  GpuRental,
+  GpuPurchase,
+} from '@/domain/value-objects/gpu-acquisition'
 import { isCurrencyCode } from '@/domain/value-objects/money'
 import type { PricingCondition } from '@/domain/value-objects/pricing-condition'
 import { parseQualityTier, type QualityTier } from '@/domain/value-objects/quality-tier'
@@ -134,6 +143,30 @@ export interface GpuThroughput {
   readonly scaling?: ThroughputScaling
 }
 
+/**
+ * 업무 하나에 적용하는 공개 벤치마크의 측정 곡선이다. 곡선은 응답 속도별 GPU 1개의 초당 토큰이며, 가동률을 반영하지
+ * 않은 측정값이다. operatingPoint는 응답 속도 목표가 없는 업무의 운영점(사용자당 초당 토큰)이다. approximated는 업무
+ * 길이와 측정 길이가 달라 가장 가까운 측정 길이의 곡선을 사용했다는 뜻이다(D2).
+ */
+export interface WorkloadCurve {
+  readonly curve: ThroughputCurve
+  readonly operatingPoint: Decimal
+  readonly approximated: boolean
+  readonly sourceRef?: string
+}
+
+/**
+ * 하드웨어 대안의 업무별 측정 처리량이다. 업무의 GPU당 월 처리량 = 버림(운영점의 초당 토큰 × 3,600초 × 월 730시간 ×
+ * 가동률)이며, 하드웨어 비교 화면과 같은 산식이다. 곡선이 없는 업무는 처리량 근거가 없다.
+ */
+export interface MeasuredCapacity {
+  /** 업무 ID별 측정 곡선이다. */
+  readonly workloads: Readonly<Record<string, WorkloadCurve>>
+  /** 월 평균 가동률이다. 0보다 크고 1 이하다. */
+  readonly utilization: Decimal
+  readonly utilizationSourceRef?: string
+}
+
 export interface GpuCapacity {
   /** 수요 대비 여유 용량 배수다. 1 이상이어야 한다. */
   readonly headroomFactor: Decimal
@@ -145,6 +178,11 @@ export interface GpuCapacity {
   readonly gpusPerUnitSourceRef?: string
   /** 처리량 근거가 없으면 비워 두고, GPU 수를 미산정으로 처리한다. */
   readonly throughput?: GpuThroughput
+  /**
+   * 하드웨어 비교에서 추가한 대안의 업무별 측정 곡선이다. 있으면 업무마다 자기 곡선의 처리량으로 GPU 수를 산정하므로,
+   * 공통 처리량(throughput)과 함께 지정할 수 없다.
+   */
+  readonly measured?: MeasuredCapacity
 }
 
 export const RENTAL_PRICING_CONDITIONS = Object.freeze([
@@ -344,7 +382,7 @@ export function createGpuOption(props: GpuOptionProps): GpuDeploymentOption {
       '임대 대안의 약정 기간은 단가 조건으로 정한다.',
     )
   }
-  const { throughput } = props.capacity
+  const { throughput, measured } = props.capacity
   const option: GpuDeploymentOption = {
     ...props,
     ...base,
@@ -356,6 +394,7 @@ export function createGpuOption(props: GpuOptionProps): GpuDeploymentOption {
     capacity: Object.freeze({
       ...props.capacity,
       ...(throughput === undefined ? {} : { throughput: freezeThroughput(throughput) }),
+      ...(measured === undefined ? {} : { measured: freezeMeasured(measured) }),
     }),
     acquisition: Object.freeze({ ...acquisition }),
   }
@@ -443,6 +482,20 @@ function freezeThroughput(throughput: GpuThroughput): GpuThroughput {
   })
 }
 
+function freezeMeasured(measured: MeasuredCapacity): MeasuredCapacity {
+  return Object.freeze({
+    ...measured,
+    workloads: Object.freeze(
+      Object.fromEntries(
+        Object.entries(measured.workloads).map(([workloadId, item]) => [
+          workloadId,
+          Object.freeze({ ...item, curve: createThroughputCurve(item.curve.points) }),
+        ]),
+      ),
+    ),
+  })
+}
+
 function freezeScaling(scaling: ThroughputScaling): ThroughputScaling {
   const { baseCurve } = scaling
   return Object.freeze({
@@ -452,20 +505,47 @@ function freezeScaling(scaling: ThroughputScaling): ThroughputScaling {
 }
 
 /**
- * 대안이 제공할 수 있는 최대 응답 속도(사용자당 초당 토큰)다. API 대안은 기준정보의 응답 속도이고,
- * GPU 대안은 처리량 곡선에서 가장 빠른 측정점의 응답 속도다. 좌석형 대안과 근거가 없는 대안은 값이 없다.
+ * 대안이 업무에 제공할 수 있는 최대 응답 속도(사용자당 초당 토큰)다. API 대안은 기준정보의 응답 속도이고,
+ * GPU 대안은 처리량 곡선에서 가장 빠른 측정점의 응답 속도다. 업무별 측정 곡선이 있는 하드웨어 대안은 그 업무 곡선의
+ * 가장 빠른 측정점이며, 업무를 지정하지 않았거나 업무 곡선이 없으면 값이 없다. 좌석형 대안과 근거가 없는 대안도 값이
+ * 없다.
  */
-export function maxResponseSpeedOf(option: DeploymentOption): Decimal | undefined {
+export function maxResponseSpeedOf(
+  option: DeploymentOption,
+  workloadId?: string,
+): Decimal | undefined {
   switch (option.kind) {
     case 'api':
       return option.responseSpeed?.interactivity
     case 'gpu': {
-      const curve = option.capacity.throughput?.curve
+      const { measured, throughput } = option.capacity
+      const curve =
+        measured === undefined
+          ? throughput?.curve
+          : workloadId === undefined
+            ? undefined
+            : workloadCurveOf(measured, workloadId)?.curve
       return curve === undefined ? undefined : maxInteractivityOf(curve)
     }
     case 'seat':
       return undefined
   }
+}
+
+/** 업무의 측정 곡선이다. 업무 ID가 'constructor' 같은 이름이어도 프로토타입 속성을 곡선으로 읽지 않는다. */
+export function workloadCurveOf(
+  measured: MeasuredCapacity,
+  workloadId: string,
+): WorkloadCurve | undefined {
+  return Object.hasOwn(measured.workloads, workloadId) ? measured.workloads[workloadId] : undefined
+}
+
+/**
+ * 하드웨어 비교에서 추가한 대안이다. 가격은 입력한 단가 조건 하나의 가격이고, 처리량은 업무별 측정 곡선이다. 기준정보의
+ * GPU 대안은 하드웨어 키가 없다.
+ */
+export function isHardwareOption(option: DeploymentOption): boolean {
+  return option.kind === 'gpu' && option.hardwareId !== undefined
 }
 
 /**
@@ -557,6 +637,26 @@ export function validateGpuCapacity(capacity: GpuCapacity): void {
       validateThroughputCurve(capacity.throughput.curve)
     }
   }
+  if (capacity.measured !== undefined) {
+    if (capacity.throughput !== undefined) {
+      throw new InvalidInputError(
+        'measured',
+        '업무별 측정 곡선과 공통 처리량을 함께 지정할 수 없다.',
+      )
+    }
+    validateMeasuredCapacity(capacity.measured)
+  }
+}
+
+/** 가동률은 0보다 크고 1 이하이며, 업무 곡선은 곡선 규칙을 따르고 운영점은 0보다 커야 한다. */
+function validateMeasuredCapacity(measured: MeasuredCapacity): void {
+  requirePositive(measured.utilization, 'utilization')
+  requireBetween(measured.utilization, Decimal.ZERO, Decimal.ONE, 'utilization')
+  for (const [workloadId, item] of Object.entries(measured.workloads)) {
+    requireIdentifier(workloadId, 'measured')
+    validateThroughputCurve(item.curve)
+    requirePositive(item.operatingPoint, 'operatingPoint')
+  }
 }
 
 function validateAcquisition(acquisition: GpuRental | GpuPurchase): void {
@@ -573,6 +673,9 @@ function validateAcquisition(acquisition: GpuRental | GpuPurchase): void {
   if (acquisition.kind === 'rental') {
     requireOneOf(acquisition.pricingCondition, RENTAL_PRICING_CONDITIONS, 'pricingCondition')
     requireOneOf(acquisition.billingUnit, GPU_BILLING_UNITS, 'billingUnit')
+    if (acquisition.priceSource !== undefined) {
+      requireOneOf(acquisition.priceSource, GPU_PRICE_SOURCES, 'priceSource')
+    }
     validateRentalTerms(acquisition)
   }
 }

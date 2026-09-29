@@ -1,5 +1,6 @@
 import { InvalidArgumentError } from '@/domain/errors/domain-error'
 import { Decimal } from '@/domain/value-objects/decimal'
+import type { GpuPriceSource } from '@/domain/value-objects/gpu-acquisition'
 import {
   createEvidence,
   evidenceInput,
@@ -12,16 +13,7 @@ import { ASSUMPTION_CODES, FORMULA_IDS } from './formula-ids'
 import { sizeGpus } from './gpu-sizing'
 import { monthlyThroughputOf } from './throughput'
 
-/**
- * GPU 가격의 출처다. org_quote는 조직 견적, public_list는 공개 임대가, reference_estimate는 SemiAnalysis 참고
- * 추정가다. 참고 추정가는 사용자가 명시적으로 선택한 경우에만 입력한다(H4).
- */
-export const GPU_PRICE_SOURCES = Object.freeze([
-  'org_quote',
-  'public_list',
-  'reference_estimate',
-] as const)
-export type GpuPriceSource = (typeof GPU_PRICE_SOURCES)[number]
+export { GPU_PRICE_SOURCES, type GpuPriceSource } from '@/domain/value-objects/gpu-acquisition'
 
 export interface HardwarePrice {
   readonly hourlyPerGpu: Decimal

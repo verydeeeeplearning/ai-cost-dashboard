@@ -51,7 +51,7 @@ import {
 } from '@/application/scenario/prepare-scenario'
 import { required } from '@/application/scenario/required'
 import type { ScenarioModel } from '@/application/scenario/scenario-model'
-import type { DeploymentOption } from '@/domain/entities/deployment-option'
+import { workloadCurveOf, type DeploymentOption } from '@/domain/entities/deployment-option'
 import { evaluateDecisionGate, type SubjectCost } from '@/domain/policies/decision-gate'
 import { evaluateEligibility } from '@/domain/policies/eligibility'
 import { compareWithBaseline } from '@/domain/services/baseline-comparison'
@@ -106,6 +106,10 @@ export function composeSummary({ model, record, display }: PreparedScenario): De
       throughputSensitiveOptions: comparesBaseline
         ? sensitivity.comparisonOptions
         : sensitivity.budgetOptions,
+      approximatedThroughputOptions: approximatedOptionsIn(
+        model,
+        comparesBaseline ? [selection, baselineSelection] : [selection],
+      ),
       responseSpeedUnconfirmed: responseSpeedUnconfirmedIn(
         model,
         comparesBaseline ? [selection, baselineSelection] : [selection],
@@ -329,7 +333,8 @@ interface ThroughputSensitivity {
 
 /**
  * 처리량이 추정값일 때 처리량 가정 범위가 결론에 주는 영향을 정리한다. 필요 예산은 누적 금액의 변화 폭이 0이 아니면,
- * 나머지 질문은 선택 조합과 기준안의 우열이 바뀌면 처리량의 영향을 받는다.
+ * 나머지 질문은 선택 조합과 기준안의 우열이 바뀌면 처리량의 영향을 받는다. 대상은 공통 처리량을 사용하는 기준정보
+ * GPU 대안이다. 하드웨어 대안은 업무별 측정 곡선을 사용하므로 근사 처리량 사유(approximatedOptionsIn)로 표시한다.
  */
 function throughputSensitivityOf(
   model: ScenarioModel,
@@ -342,10 +347,12 @@ function throughputSensitivityOf(
   }
   const { selection, baselineSelection } = model.input
   const comparisonOptions = throughput.changesDecision
-    ? gpuOptionIds(model, [selection, baselineSelection])
+    ? commonThroughputOptionIds(model, [selection, baselineSelection])
     : []
   return {
-    budgetOptions: isZeroCost(throughput.swing) ? [] : gpuOptionIds(model, [selection]),
+    budgetOptions: isZeroCost(throughput.swing)
+      ? []
+      : commonThroughputOptionIds(model, [selection]),
     comparisonOptions,
     conditions: throughput.changesDecision
       ? throughputConditions(model, throughput, comparisonOptions)
@@ -379,6 +386,37 @@ function responseSpeedUnconfirmedIn(
 
 function gpuOptionIds(model: ScenarioModel, selections: readonly Selection[]): string[] {
   return optionIdsOfKind(model, selections, 'gpu')
+}
+
+/** 선택 조합에 포함된 GPU 대안 중 업무별 측정 곡선이 없어 공통 처리량을 사용하는 대안이다. */
+function commonThroughputOptionIds(
+  model: ScenarioModel,
+  selections: readonly Selection[],
+): string[] {
+  return gpuOptionIds(model, selections).filter((optionId) => {
+    const option = model.options.find(({ id }) => id === optionId)
+    return option?.kind === 'gpu' && option.capacity.measured === undefined
+  })
+}
+
+/**
+ * 선택 조합에서 업무 길이와 측정 길이가 다른 곡선으로 GPU 수를 산정하는 하드웨어 대안이다. 대안을 선택한 업무의
+ * 곡선만 확인하며, 대안 순서를 따른다.
+ */
+function approximatedOptionsIn(model: ScenarioModel, selections: readonly Selection[]): string[] {
+  return model.options
+    .filter((option) =>
+      selections.some((selection) =>
+        model.workloads.some(({ id }) => {
+          if (option.kind !== 'gpu' || selection[id] !== option.id) {
+            return false
+          }
+          const { measured } = option.capacity
+          return measured !== undefined && workloadCurveOf(measured, id)?.approximated === true
+        }),
+      ),
+    )
+    .map(({ id }) => id)
 }
 
 /** 선택 조합에 포함된 대안 중 해당 종류의 대안 ID다. 기준정보의 대안 순서를 따른다. */

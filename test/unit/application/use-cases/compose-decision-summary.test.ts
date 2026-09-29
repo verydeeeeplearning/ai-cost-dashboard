@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { DecisionSummaryDto } from '@/application/dtos/decision-summary'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import { ComposeDecisionSummary } from '@/application/use-cases/compose-decision-summary'
 import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
@@ -19,6 +20,12 @@ import {
   withParticipation,
   withWorkload,
 } from '../../../support/application'
+import {
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import { hardwareScenario } from '../../../support/hardware-options'
 import { PARITY_SCENARIOS } from '../../../support/scenarios'
 import { d } from '../../../support/values'
 
@@ -450,6 +457,63 @@ describe('ComposeDecisionSummary', () => {
  * 합성 기준정보의 선택 조합 비용은 1년차 $14,760, 2년차 $20,760, 누적 $35,520이다.
  * 사용자·월은 1,000명 × 12개월과 2,000명 × 12개월이고, 월 요청 수는 1년차 122,000건, 2년차 244,000건이다.
  */
+describe('ComposeDecisionSummary 하드웨어 대안', () => {
+  /** analysis 업무(요청당 2,000/500토큰)에 1k/1k 측정 곡선의 B200 대안을 선택한 시나리오다. */
+  const hardwareSelected = (): ScenarioInput =>
+    hardwareScenario(undefined, {
+      selection: { chat: 'api-basic', analysis: 'hw-b200', agent: 'api-flagship' },
+    })
+
+  async function hardwareSummaryOf(scenario: ScenarioInput): Promise<DecisionSummaryDto> {
+    const useCase = new ComposeDecisionSummary({
+      referenceData: new FakeReferenceDataRepository({
+        ...syntheticRelease(),
+        verification: 'verified',
+      }),
+      hasher: new FakeHasher(),
+      benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+      candidates: new FakeSelfHostCandidateRepository(),
+    })
+    const result = await useCase.execute(scenario)
+    if (!result.ok) throw new Error(JSON.stringify(result.error))
+    return result.value
+  }
+
+  it('근사 곡선의 하드웨어 대안을 선택하면 세 질문의 결론이 조건부이고, 추정 처리량 사유와 구분해 근사 처리량 사유로 표시한다', async () => {
+    // Act
+    const summary = await hardwareSummaryOf(hardwareSelected())
+
+    // Assert
+    expect(summary.statements.map(({ status }) => status)).toEqual([
+      'conditional',
+      'conditional',
+      'conditional',
+    ])
+    for (const statement of summary.statements) {
+      expect(statement.reasons).toContainEqual({
+        code: 'THROUGHPUT_APPROXIMATED',
+        subjects: ['hw-b200'],
+      })
+      expect(statement.reasons.map(({ code }) => code)).not.toContain('ESTIMATED_THROUGHPUT')
+      expect(statement.conditions).toEqual([])
+    }
+  })
+
+  it('업무 길이와 측정 길이가 같은 곡선의 하드웨어 대안은 근사 처리량 사유가 없다', async () => {
+    // Act
+    const summary = await hardwareSummaryOf(
+      withWorkload(hardwareSelected(), 'analysis', {
+        demand: { inputTokensPerRequest: '1024', outputTokensPerRequest: '1024' },
+      }),
+    )
+
+    // Assert
+    for (const statement of summary.statements) {
+      expect(statement.reasons.map(({ code }) => code)).not.toContain('THROUGHPUT_APPROXIMATED')
+    }
+  })
+})
+
 describe('ComposeDecisionSummary 핵심 지표', () => {
   const quotient = (dividend: string, divisor: string) =>
     d(dividend).dividedBy(d(divisor)).toString()

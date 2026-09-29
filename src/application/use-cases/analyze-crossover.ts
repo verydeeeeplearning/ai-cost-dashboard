@@ -106,9 +106,12 @@ function crossoverView(
   const model =
     settings.tokensPerGpuPerMonth === undefined
       ? scenarioModel
-      : buildScenarioModel(scenarioModel.input, release, {
-          throughput: Decimal.parse(settings.tokensPerGpuPerMonth),
-        })
+      : buildScenarioModel(
+          scenarioModel.input,
+          release,
+          { throughput: Decimal.parse(settings.tokensPerGpuPerMonth) },
+          scenarioModel.hardware,
+        )
   const basis = crossoverBasisOf(
     model,
     settings.selfHostOptionId ?? defaults.selfHostOptionId,

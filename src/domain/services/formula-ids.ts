@@ -8,6 +8,7 @@ export const FORMULA_IDS = Object.freeze({
   apiPriceRevisionCost: 'api.price_revision_cost',
   gpuSizing: 'capacity.gpu_count',
   gpuSizingByResponseSpeed: 'capacity.gpu_count_by_response_speed',
+  gpuSizingByWorkloadCurve: 'capacity.gpu_count_by_workload_curve',
   monthlyThroughput: 'capacity.monthly_throughput',
   hardwareOperatingThroughput: 'hardware.operating_point_throughput',
   hardwareCurveMetrics: 'hardware.curve_metrics',

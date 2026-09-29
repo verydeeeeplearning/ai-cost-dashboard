@@ -6,7 +6,7 @@ import { calculateSelfHostCost } from '@/domain/services/self-host-cost'
 import { calculatedCost, unknownCost } from '@/domain/value-objects/cost-value'
 import { createResponseTarget } from '@/domain/value-objects/response-target'
 import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
-import { capacityPeriod, gpuOptionProps } from '../../../support/builders'
+import { capacityPeriod, gpuOptionProps, hardwareOptionProps } from '../../../support/builders'
 import { d, usd } from '../../../support/values'
 
 const ONE_BILLION = '1000000000'
@@ -431,6 +431,26 @@ describe('calculateSelfHostCost', () => {
         code: 'PRICING_CONDITION',
         value: 'reserved_1_year',
       })
+    })
+
+    it('하드웨어 대안의 임대 비용 근거에 가격 출처를 기록하고, 가격 출처가 없는 대안은 기록하지 않는다', () => {
+      // Arrange: 운영점 40의 초당 800토큰은 가동률 1에서 GPU당 월 2,102,400,000토큰이다.
+      const hardware = createGpuOption(hardwareOptionProps(['usage']))
+      const period = capacityPeriod('Y1', '1', '2102400000')
+
+      // Act
+      const [measured] = calculateSelfHostCost(hardware, [period]).periods
+      const [flat] = calculateSelfHostCost(createGpuOption(gpuOptionProps()), [period]).periods
+
+      // Assert: GPU 1개 × $4 × 730시간 = $2,920이다.
+      expect(measured?.components.compute?.cost).toEqual(calculatedCost(usd('2920')))
+      expect(measured?.components.compute?.evidence.assumptions).toContainEqual({
+        code: 'PRICE_SOURCE',
+        value: 'public_list',
+      })
+      expect(flat?.components.compute?.evidence.assumptions.map(({ code }) => code)).not.toContain(
+        'PRICE_SOURCE',
+      )
     })
   })
 

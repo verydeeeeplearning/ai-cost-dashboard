@@ -61,6 +61,7 @@ export const DECISION_GATE_REASON_CODES = Object.freeze({
   notComparable: 'NOT_COMPARABLE',
   qualityConditionMissing: 'QUALITY_CONDITION_MISSING',
   estimatedThroughput: 'ESTIMATED_THROUGHPUT',
+  throughputApproximated: 'THROUGHPUT_APPROXIMATED',
   responseSpeedUnconfirmed: 'RESPONSE_SPEED_UNCONFIRMED',
   seatUsageLimit: 'SEAT_USAGE_LIMIT',
   priceUnverified: 'PRICE_UNVERIFIED',
@@ -93,6 +94,8 @@ export const EXPERIMENT_SKIP_REASONS = Object.freeze({
   apiOption: 'API_OPTION',
   /** GPU 구매 대안은 단가 조건이 없다. */
   purchaseOption: 'PURCHASE_OPTION',
+  /** 하드웨어 비교에서 추가한 대안은 입력한 단가 조건 하나의 가격만 있다. */
+  hardwareOption: 'HARDWARE_OPTION',
   noCachePricing: 'NO_CACHE_PRICING',
   noBatchPricing: 'NO_BATCH_PRICING',
   /** 사람이 응답을 기다리는 업무는 배치로 처리하지 않는다. */

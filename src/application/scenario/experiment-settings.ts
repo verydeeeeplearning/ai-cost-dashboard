@@ -22,7 +22,7 @@ import {
 } from '@/domain/services/experiment'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { required } from './required'
-import { buildScenarioModel, sourceOf } from './scenario-model'
+import { releaseOptionsAt, sourceOf } from './scenario-model'
 import { decimalIssues, issue } from './scenario-validation'
 
 export interface ExperimentAssessment {
@@ -201,8 +201,8 @@ function assessBatchProcessing(
 }
 
 /**
- * 약정 조건 실험은 시나리오와 다른 단가 조건을 골라야 한다. 새 단가 조건의 대안은 시나리오 입력의 단가 조건만 바꿔
- * 기준정보 단가로 만든다.
+ * 약정 조건 실험은 시나리오와 다른 단가 조건을 골라야 한다. 새 단가 조건의 대안은 기준정보 대안을 새 단가 조건의
+ * 기준정보 단가로 만든다. 하드웨어 대안은 입력한 단가 조건 하나의 가격만 있으므로 실험에서 바꾸지 않는다.
  */
 function assessCommitment(
   settings: CommitmentSettingsInput | undefined,
@@ -227,8 +227,7 @@ function assessCommitment(
   return assessed(target, [], [], () => ({
     kind: 'commitment',
     pricingCondition,
-    repricedOptions: buildScenarioModel({ ...context.input, pricingCondition }, context.release)
-      .options,
+    repricedOptions: releaseOptionsAt(context.input, context.release, pricingCondition),
   }))
 }
 

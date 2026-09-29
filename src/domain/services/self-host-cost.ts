@@ -21,6 +21,7 @@ import {
   evidenceInput,
   type CostCalculation,
   type Evidence,
+  type EvidenceAssumption,
 } from '@/domain/value-objects/evidence'
 import { Money } from '@/domain/value-objects/money'
 import { HOURS_PER_MONTH } from '@/domain/value-objects/units'
@@ -265,6 +266,7 @@ function planCommittedRental(
     [
       { code: ASSUMPTION_CODES.pricingCondition, value: rental.pricingCondition },
       { code: ASSUMPTION_CODES.rentalRenewal, value: 'same_terms' },
+      ...priceSourceOf(rental),
     ],
   )
   if (unitMonths === null || newUnits === null) {
@@ -376,6 +378,7 @@ function planRental(
         ? [{ code: ASSUMPTION_CODES.hoursPerMonth, value: HOURS_PER_MONTH.toString() }]
         : []),
       { code: ASSUMPTION_CODES.pricingCondition, value: rental.pricingCondition },
+      ...priceSourceOf(rental),
     ],
   )
   if (sizing.status === 'unknown') {
@@ -403,6 +406,13 @@ function planRental(
       evidence,
     },
   }
+}
+
+/** 기준정보 밖에서 입력한 가격이면 가격 출처를 근거의 가정으로 기록한다. */
+function priceSourceOf(rental: GpuRental): EvidenceAssumption[] {
+  return rental.priceSource === undefined
+    ? []
+    : [{ code: ASSUMPTION_CODES.priceSource, value: rental.priceSource }]
 }
 
 function planPurchase(

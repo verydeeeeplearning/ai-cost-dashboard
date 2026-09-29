@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import type { GpuCapacity, GpuThroughput } from '@/domain/entities/deployment-option'
+import type { GpuCapacity, GpuThroughput, WorkloadCurve } from '@/domain/entities/deployment-option'
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import { sizeGpus, type GpuLoad } from '@/domain/services/gpu-sizing'
+import { monthlyThroughputOf } from '@/domain/services/throughput'
+import type { Decimal } from '@/domain/value-objects/decimal'
 import { createResponseTarget, type ResponseTarget } from '@/domain/value-objects/response-target'
-import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
+import { createThroughputCurve, throughputAt } from '@/domain/value-objects/throughput-curve'
 import { captureError } from '../../../support/capture-error'
 import { d } from '../../../support/values'
 
@@ -559,5 +561,236 @@ describe('sizeGpus · 응답 속도 목표', () => {
     if (sizing.status !== 'calculated') return
     expect(sizing.exactGpus.toString()).toBe('2.000000000001')
     expect(sizing.requiredGpus.toString()).toBe('2')
+  })
+})
+
+describe('sizeGpus · 업무별 측정 곡선', () => {
+  /** 측정점(응답 속도, GPU 1개의 초당 토큰)과 운영점으로 만든 업무 곡선이다. */
+  const workloadCurve = (
+    points: readonly (readonly [string, string])[],
+    operatingPoint: string,
+    approximated = false,
+  ): WorkloadCurve => ({
+    curve: curveOf(points),
+    operatingPoint: d(operatingPoint),
+    approximated,
+    sourceRef: 'InferenceX · b200',
+  })
+
+  /** 업무별 곡선만 있는 용량이다. 여유율 1, 구성당 GPU 1개이며, 공통 처리량은 없다. */
+  const measuredCapacity = (
+    workloads: Readonly<Record<string, WorkloadCurve>>,
+    utilization = '1',
+  ): GpuCapacity => ({
+    headroomFactor: d('1'),
+    gpusPerUnit: d('1'),
+    measured: { workloads, utilization: d(utilization), utilizationSourceRef: 'Infra TCO!AD49' },
+  })
+
+  /** 응답 속도 20에서 초당 1,200토큰, 60에서 400토큰인 곡선이다. */
+  const twoPoints = [
+    ['20', '1200'],
+    ['60', '400'],
+  ] as const
+
+  it('업무별 GPU당 월 처리량이 2,628,000/1,314,000토큰이면 GPU 3개, 5,256,000/2,628,000토큰이면 GPU 2개다', () => {
+    // Arrange: 가동률 1에서 초당 1토큰은 월 3,600초 × 730시간 = 2,628,000토큰이다. 업무마다 월 2,628,000토큰을 처리한다.
+    const loads = [load('chat', '2628000'), load('analysis', '2628000')]
+    const slower = measuredCapacity({
+      chat: workloadCurve([['30', '1']], '30'),
+      analysis: workloadCurve([['30', '0.5']], '30'),
+    })
+    const faster = measuredCapacity({
+      chat: workloadCurve([['30', '2']], '30'),
+      analysis: workloadCurve([['30', '1']], '30'),
+    })
+
+    // Act
+    const slow = sizeGpus({ loads, capacity: slower })
+    const fast = sizeGpus({ loads, capacity: faster })
+
+    // Assert: 대안 A는 1 + 2 = 3개, 대안 B는 0.5 + 1 = 1.5개이므로 올림해서 2개다.
+    expect(slow.status === 'calculated' && slow.exactGpus.toString()).toBe('3')
+    expect(slow.status === 'calculated' && slow.requiredGpus.toString()).toBe('3')
+    expect(fast.status === 'calculated' && fast.exactGpus.toString()).toBe('1.5')
+    expect(fast.status === 'calculated' && fast.requiredGpus.toString()).toBe('2')
+  })
+
+  it('응답 속도 목표가 없는 업무는 곡선의 운영점, 목표가 있는 업무는 목표 응답 속도의 처리량을 가동률로 환산한다', () => {
+    // Act: chat의 목표 50에서 초당 600토큰, batch의 운영점 40에서 초당 800토큰이다. 가동률 75%의 월 처리량은
+    // 600 × 1,971,000 = 1,182,600,000과 800 × 1,971,000 = 1,576,800,000이다.
+    const sizing = sizeGpus({
+      loads: [load('chat', '2365200000', within10Seconds('500')), load('batch', '1576800000')],
+      capacity: measuredCapacity(
+        { chat: workloadCurve(twoPoints, '40'), batch: workloadCurve(twoPoints, '40') },
+        '0.75',
+      ),
+    })
+
+    // Assert: chat은 2개, batch는 1개다.
+    expect(sizing.status === 'calculated' && sizing.requiredGpus.toString()).toBe('3')
+    expect(sizing.evidence.formulaId).toBe('capacity.gpu_count_by_workload_curve')
+    expect(
+      sizing.evidence.inputs.map(({ name, value, sourceRef }) => [name, value, sourceRef]),
+    ).toEqual([
+      ['monthlyTokens:chat', '2365200000', undefined],
+      ['operatingPoint:chat', '50', undefined],
+      ['tokensPerSecondPerGpu:chat', '600', 'InferenceX · b200'],
+      ['throughputPerGpu:chat', '1182600000', undefined],
+      ['monthlyTokens:batch', '1576800000', undefined],
+      ['operatingPoint:batch', '40', undefined],
+      ['tokensPerSecondPerGpu:batch', '800', 'InferenceX · b200'],
+      ['throughputPerGpu:batch', '1576800000', undefined],
+      ['utilization', '0.75', 'Infra TCO!AD49'],
+      ['headroomFactor', '1', undefined],
+      ['gpusPerUnit', '1', undefined],
+    ])
+    expect(sizing.evidence.assumptions).toEqual([
+      { code: 'THROUGHPUT_SOURCE', value: 'measured' },
+      { code: 'SECONDS_PER_HOUR', value: '3600' },
+      { code: 'HOURS_PER_MONTH', value: '730' },
+      { code: 'LENGTH_MATCH', value: 'exact' },
+    ])
+  })
+
+  it('GPU당 월 처리량은 하드웨어 비교 화면과 같은 산식으로 1토큰 미만을 버린다', () => {
+    // Arrange: 운영점 30의 처리량은 (1,000 × 21 + 1 × 10) ÷ 31이므로 소수점 이하가 있다.
+    const curve = workloadCurve(
+      [
+        ['20', '1000'],
+        ['51', '1'],
+      ],
+      '30',
+    )
+
+    // Act
+    const sizing = sizeGpus({
+      loads: [load('chat', '1000000000')],
+      capacity: measuredCapacity({ chat: curve }, '0.75'),
+    })
+
+    // Assert
+    const expected = monthlyThroughputOf({
+      tokensPerSecondPerGpu: throughputAt(curve.curve, d('30')) as Decimal,
+      utilization: d('0.75'),
+    }).tokensPerGpuPerMonth
+    const valueOf = (name: string) =>
+      sizing.evidence.inputs.find((input) => input.name === name)?.value
+    expect(expected.isInteger()).toBe(true)
+    expect(valueOf('throughputPerGpu:chat')).toBe(expected.toString())
+    expect(valueOf('tokensPerSecondPerGpu:chat')).toBe('677.741935483871')
+  })
+
+  it('운영점이 가장 느린 측정점보다 느리면 가장 느린 측정점의 처리량을 사용한다', () => {
+    // Act: 운영점 10은 측정 범위(20~60)보다 느리므로 응답 속도 20의 초당 1,200토큰을 사용한다.
+    const sizing = sizeGpus({
+      loads: [load('chat', '2628000000')],
+      capacity: measuredCapacity({ chat: workloadCurve(twoPoints, '10') }),
+    })
+
+    // Assert: 1,200 × 2,628,000 = 3,153,600,000이므로 1개다.
+    expect(sizing.status === 'calculated' && sizing.requiredGpus.toString()).toBe('1')
+    expect(
+      sizing.evidence.inputs.find(({ name }) => name === 'tokensPerSecondPerGpu:chat')?.value,
+    ).toBe('1200')
+  })
+
+  it('운영점이 가장 빠른 측정점보다 빠르면 GPU 수를 미산정으로 반환한다', () => {
+    // Act
+    const sizing = sizeGpus({
+      loads: [load('chat', '1000', within10Seconds('700'))],
+      capacity: measuredCapacity({ chat: workloadCurve(twoPoints, '40') }),
+    })
+
+    // Assert
+    expect(sizing).toMatchObject({
+      status: 'unknown',
+      reasonCode: 'RESPONSE_SPEED_UNSUPPORTED',
+      missingFields: ['throughputCurve'],
+    })
+    expect(
+      sizing.evidence.inputs.find(({ name }) => name === 'throughputPerGpu:chat')?.value,
+    ).toBeNull()
+  })
+
+  it('수요가 있는 업무의 곡선이 없으면 GPU 수를 미산정으로 반환한다', () => {
+    // Act
+    const sizing = sizeGpus({
+      loads: [load('chat', '1000'), load('agent', '1000')],
+      capacity: measuredCapacity({ chat: workloadCurve(twoPoints, '40') }),
+    })
+
+    // Assert
+    expect(sizing).toMatchObject({
+      status: 'unknown',
+      reasonCode: 'MISSING_THROUGHPUT',
+      missingFields: ['throughputCurve'],
+    })
+    expect(
+      sizing.evidence.inputs
+        .filter(({ name }) => name.endsWith(':agent'))
+        .map(({ name, value }) => [name, value]),
+    ).toEqual([
+      ['monthlyTokens:agent', '1000'],
+      ['operatingPoint:agent', null],
+      ['tokensPerSecondPerGpu:agent', null],
+      ['throughputPerGpu:agent', null],
+    ])
+  })
+
+  it('수요가 0인 업무는 곡선이 없거나 운영점이 측정 범위 밖이어도 산정에서 제외한다', () => {
+    // Act
+    const sizing = sizeGpus({
+      loads: [
+        load('chat', '0', within10Seconds('700')),
+        load('agent', '0'),
+        load('batch', '3153600000'),
+      ],
+      capacity: measuredCapacity({
+        chat: workloadCurve(twoPoints, '40'),
+        batch: workloadCurve(twoPoints, '20'),
+      }),
+    })
+
+    // Assert
+    expect(sizing.status === 'calculated' && sizing.requiredGpus.toString()).toBe('1')
+  })
+
+  it('근사 곡선을 사용한 업무가 있으면 측정 길이 가정을 가장 가까운 측정 길이로 기록한다', () => {
+    // Act
+    const sizing = sizeGpus({
+      loads: [load('chat', '1000'), load('batch', '1000')],
+      capacity: measuredCapacity({
+        chat: workloadCurve(twoPoints, '40'),
+        batch: workloadCurve(twoPoints, '40', true),
+      }),
+    })
+
+    // Assert
+    expect(sizing.evidence.assumptions).toContainEqual({
+      code: 'LENGTH_MATCH',
+      value: 'nearest_scenario',
+    })
+  })
+
+  it.each<[string, GpuCapacity]>([
+    [
+      'measured',
+      {
+        ...measuredCapacity({ chat: workloadCurve(twoPoints, '40') }),
+        throughput: { tokensPerGpuPerMonth: d('1'), source: 'estimated' },
+      },
+    ],
+    ['utilization', measuredCapacity({ chat: workloadCurve(twoPoints, '40') }, '0')],
+    ['utilization', measuredCapacity({ chat: workloadCurve(twoPoints, '40') }, '1.01')],
+    ['operatingPoint', measuredCapacity({ chat: workloadCurve(twoPoints, '0') })],
+    ['measured', measuredCapacity({ 'not an id': workloadCurve(twoPoints, '40') })],
+  ])('업무별 곡선의 %s 값이 규칙에 맞지 않으면 오류다', (field, invalid) => {
+    // Act
+    const error = captureError(() => sizeGpus({ loads: single('1'), capacity: invalid }))
+
+    // Assert
+    expect(error).toBeInstanceOf(InvalidInputError)
+    expect((error as InvalidInputError).field).toBe(field)
   })
 })

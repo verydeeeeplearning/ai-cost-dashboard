@@ -1,8 +1,11 @@
 import {
   validateGpuCapacity,
+  workloadCurveOf,
   type GpuCapacity,
   type GpuThroughput,
+  type MeasuredCapacity,
   type ThroughputScaling,
+  type WorkloadCurve,
 } from '@/domain/entities/deployment-option'
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import { requireIdentifier, requireNonNegative } from '@/domain/shared/input-guards'
@@ -16,7 +19,9 @@ import {
 } from '@/domain/value-objects/evidence'
 import type { ResponseTarget } from '@/domain/value-objects/response-target'
 import { throughputAt, type ThroughputCurve } from '@/domain/value-objects/throughput-curve'
+import { HOURS_PER_MONTH, SECONDS_PER_HOUR } from '@/domain/value-objects/units'
 import { ASSUMPTION_CODES, FORMULA_IDS } from './formula-ids'
+import { monthlyThroughputOf } from './throughput'
 
 /** GPU로 처리하는 업무 하나의 월 토큰과 응답 속도 목표다. */
 export interface GpuLoad {
@@ -71,6 +76,19 @@ interface SupportedLoad {
   readonly throughput: Decimal
 }
 
+/**
+ * 업무별 측정 곡선으로 정한 부하의 운영점과 처리량이다. 곡선이 없으면 운영점도 없고, 운영점이 측정 범위보다 빠르면
+ * 처리량이 없다.
+ */
+interface CurveLoad {
+  readonly load: GpuLoad
+  readonly curve?: WorkloadCurve
+  readonly operatingPoint?: Decimal
+  readonly tokensPerSecond?: Decimal
+  /** 가동률로 환산하고 1토큰 미만을 버린 GPU당 월 처리량이다. */
+  readonly throughput?: Decimal
+}
+
 /** 10^12다. 소수점 이하 12자리 값을 정수로 바꿔 곱셈과 나눗셈을 반올림 없이 계산한다. */
 const EXACT_SCALE = Decimal.fromInteger(10n ** 12n)
 
@@ -78,14 +96,18 @@ const EXACT_SCALE = Decimal.fromInteger(10n ** 12n)
  * 필요 GPU 수를 산정한다. 필요 GPU 수 = 올림(Σ 업무별 월 토큰 × 여유율 ÷ 업무에 적용하는 GPU당 월 처리량)이고,
  * 단위 크기의 배수로 다시 올림한다. 업무에 적용하는 처리량은 응답 속도 목표가 있고 처리량 곡선이 있으면
  * 목표 응답 속도의 처리량이고, 그렇지 않으면 대안의 기본 처리량이다. 곡선이 없어 응답 속도를 반영하지 못하면
- * 근거에 '응답 속도 미확인'을 기록한다. 필요 GPU 수는 모든 부하를 처리할 수 있는 최소 정수이며, 수요가 있으면
+ * 근거에 '응답 속도 미확인'을 기록한다. 업무별 측정 곡선이 있는 하드웨어 대안은 업무마다 자기 곡선의 처리량을
+ * 사용한다(sizeByWorkloadCurves). 필요 GPU 수는 모든 부하를 처리할 수 있는 최소 정수이며, 수요가 있으면
  * 1개 이상이다. 처리량 근거가 없거나 목표 응답 속도가 측정 범위를 벗어나면 GPU 수를 추정하지 않고 미산정으로
  * 반환한다. 다만 월 수요가 0이면 처리량과 관계없이 GPU가 필요하지 않으므로 0개로 산정한다.
  */
 export function sizeGpus(input: GpuSizingInput): GpuSizing {
   validateLoads(input.loads)
   validateGpuCapacity(input.capacity)
-  const { throughput } = input.capacity
+  const { throughput, measured } = input.capacity
+  if (measured !== undefined) {
+    return sizeByWorkloadCurves(input, measured)
+  }
   const hasTargets = input.loads.some(({ responseTarget }) => responseTarget !== undefined)
   return throughput?.curve !== undefined && hasTargets
     ? sizeByResponseSpeed(input, throughput, throughput.curve)
@@ -195,6 +217,75 @@ function sizeByResponseSpeed(
     return unknownSizing(REASON_CODES.responseSpeedUnsupported, ['throughputCurve'], evidence)
   }
   return sizeGroups(groupByThroughput(supported, headroomFactor), gpusPerUnit, evidence)
+}
+
+/**
+ * 업무마다 자기 측정 곡선의 처리량을 적용한다. 운영점은 응답 속도 목표가 있으면 목표 응답 속도이고, 없으면 곡선의
+ * 운영점이다. 운영점의 GPU당 초당 토큰을 월 처리량으로 바꾸는 산식은 하드웨어 비교 화면과 같다(monthlyThroughputOf).
+ * 근거에는 업무별 월 토큰, 운영점, 초당 토큰과 곡선 출처, 월 처리량, 가동률을 기록한다. 수요가 있는 업무의 곡선이
+ * 없으면 처리량 근거가 없고, 운영점이 가장 빠른 측정점보다 빠르면 응답 속도를 지원하지 않으므로 미산정이다.
+ */
+function sizeByWorkloadCurves(input: GpuSizingInput, measured: MeasuredCapacity): GpuSizing {
+  const { headroomFactor, gpusPerUnit } = input.capacity
+  const resolved = input.loads.map((load) => curveLoadOf(load, measured))
+  const demanding = resolved.filter(({ load }) => load.monthlyTokens.isPositive())
+  const approximated = demanding.some(({ curve }) => curve?.approximated === true)
+  const evidence = createEvidence(
+    FORMULA_IDS.gpuSizingByWorkloadCurve,
+    [
+      ...resolved.flatMap(({ load, curve, operatingPoint, tokensPerSecond, throughput }) => [
+        evidenceInput(`monthlyTokens:${load.key}`, load.monthlyTokens, 'tokens/month'),
+        evidenceInput(`operatingPoint:${load.key}`, operatingPoint ?? null, 'tokens/s/user'),
+        evidenceInput(
+          `tokensPerSecondPerGpu:${load.key}`,
+          tokensPerSecond ?? null,
+          'tokens/s',
+          curve?.sourceRef,
+        ),
+        evidenceInput(`throughputPerGpu:${load.key}`, throughput ?? null, 'tokens/GPU-month'),
+      ]),
+      evidenceInput('utilization', measured.utilization, 'ratio', measured.utilizationSourceRef),
+      headroomInput(input.capacity),
+      unitInput(input.capacity),
+    ],
+    [
+      { code: ASSUMPTION_CODES.throughputSource, value: 'measured' },
+      { code: ASSUMPTION_CODES.secondsPerHour, value: SECONDS_PER_HOUR.toString() },
+      { code: ASSUMPTION_CODES.hoursPerMonth, value: HOURS_PER_MONTH.toString() },
+      { code: ASSUMPTION_CODES.lengthMatch, value: approximated ? 'nearest_scenario' : 'exact' },
+    ],
+  )
+  if (demanding.length === 0) {
+    return calculatedSizing(Decimal.ZERO, Decimal.ZERO, gpusPerUnit, evidence)
+  }
+  if (demanding.some(({ curve, throughput }) => curve === undefined || throughput?.isZero())) {
+    return unknownSizing(REASON_CODES.missingThroughput, ['throughputCurve'], evidence)
+  }
+  const supported = demanding.flatMap(({ load, throughput }) =>
+    throughput === undefined ? [] : [{ load, throughput }],
+  )
+  if (supported.length < demanding.length) {
+    return unknownSizing(REASON_CODES.responseSpeedUnsupported, ['throughputCurve'], evidence)
+  }
+  return sizeGroups(groupByThroughput(supported, headroomFactor), gpusPerUnit, evidence)
+}
+
+/** 부하의 업무 곡선에서 운영점의 초당 토큰과 월 처리량을 구한다. */
+function curveLoadOf(load: GpuLoad, measured: MeasuredCapacity): CurveLoad {
+  const curve = workloadCurveOf(measured, load.key)
+  if (curve === undefined) {
+    return { load }
+  }
+  const operatingPoint = load.responseTarget?.interactivity ?? curve.operatingPoint
+  const tokensPerSecond = throughputAt(curve.curve, operatingPoint)
+  if (tokensPerSecond === undefined) {
+    return { load, curve, operatingPoint }
+  }
+  const { tokensPerGpuPerMonth } = monthlyThroughputOf({
+    tokensPerSecondPerGpu: tokensPerSecond,
+    utilization: measured.utilization,
+  })
+  return { load, curve, operatingPoint, tokensPerSecond, throughput: tokensPerGpuPerMonth }
 }
 
 function headroomInput(capacity: GpuCapacity) {

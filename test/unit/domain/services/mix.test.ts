@@ -18,6 +18,7 @@ import { tokenVolume } from '@/domain/value-objects/token-volume'
 import {
   apiOptionProps,
   gpuOptionProps,
+  hardwareOptionProps,
   seatOptionProps,
   workloadProps,
 } from '../../../support/builders'
@@ -699,5 +700,35 @@ describe('buildDeploymentMix', () => {
       expect(error).toBeInstanceOf(InvalidInputError)
       expect((error as InvalidInputError).field).toBe('demands')
     })
+  })
+})
+
+describe('buildDeploymentMix 하드웨어 대안', () => {
+  it('하드웨어 대안은 선택한 업무마다 업무별 곡선의 처리량으로 GPU 수를 산정한다', () => {
+    // Arrange: 운영점 40의 초당 800토큰은 가동률 1에서 GPU당 월 2,102,400,000토큰이다.
+    const hardware = createGpuOption(hardwareOptionProps(['productivity', 'research']))
+
+    // Act
+    const result = buildDeploymentMix(
+      mixInput(
+        { productivity: hardware.id, research: hardware.id },
+        { options: [openBalanced, hardware] },
+      ),
+    )
+
+    // Assert: 0.5B와 0.4B를 합쳐도 GPU 1개이며, 12개월 비용은 1 × $4 × 730시간 × 12 = $35,040이다.
+    const option = result.periods[0]?.options[0]
+    expect(option?.selfHostPeriod?.sizing.evidence.formulaId).toBe(
+      'capacity.gpu_count_by_workload_curve',
+    )
+    expect(
+      option?.selfHostPeriod?.sizing.evidence.inputs
+        .filter(({ name }) => name.startsWith('monthlyTokens:'))
+        .map(({ name, value }) => [name, value]),
+    ).toEqual([
+      ['monthlyTokens:productivity', '500000000'],
+      ['monthlyTokens:research', '400000000'],
+    ])
+    expect(option?.cost).toEqual(calculatedCost(usd('35040')))
   })
 })
