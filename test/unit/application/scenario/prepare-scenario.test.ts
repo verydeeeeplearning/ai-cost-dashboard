@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { ApplicationError } from '@/application/errors'
+import { normalizeStoredScenarioInput } from '@/application/scenario/normalize-scenario-input'
 import { canonicalJson, prepareScenario, runUseCase } from '@/application/scenario/prepare-scenario'
 import { DomainError, InvalidInputError, InvalidSelectionError } from '@/domain/errors/domain-error'
 import {
@@ -11,6 +12,12 @@ import {
   twoSetRepository,
   withWorkload,
 } from '../../../support/application'
+import {
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import { hardwareOptionInput, hardwareScenario } from '../../../support/hardware-options'
 
 describe('runUseCase', () => {
   it('Application 오류는 오류 코드와 입력 항목별 오류를 그대로 반환한다', async () => {
@@ -146,6 +153,99 @@ describe('prepareScenario', () => {
     expect((error as ApplicationError).issues.map(({ path }) => path)).toEqual([
       'crossover.monthlyTokens',
     ])
+  })
+})
+
+describe('prepareScenario 형식 4', () => {
+  /** 같은 곡선을 담았지만 ID와 내용 해시가 다른 두 번째 스냅숏이다. */
+  const nextSnapshot = () => ({
+    ...comparisonSnapshot(),
+    snapshotId: 'inferencex-2026-10-06',
+    contentHash: 'b'.repeat(64),
+  })
+  const dependencies = () => ({
+    referenceData: new FakeReferenceDataRepository(),
+    hasher: new FakeHasher(),
+    benchmarks: new FakeBenchmarkRepository(comparisonSnapshot(), nextSnapshot()),
+    candidates: new FakeSelfHostCandidateRepository(),
+  })
+  const keyOf = async (input: ScenarioInput) =>
+    (await prepareScenario(input, dependencies())).record.inputHash
+
+  it('형식 4의 계산 키는 하드웨어 입력과 스냅숏 해시를 포함하고, 수치 표기 차이는 같은 키로 정규화한다', async () => {
+    // Arrange
+    const option = hardwareOptionInput()
+    const next = nextSnapshot()
+    const variants = [
+      hardwareScenario([option]),
+      hardwareScenario([
+        { ...option, snapshotId: next.snapshotId, snapshotHash: next.contentHash },
+      ]),
+      hardwareScenario([{ ...option, price: { ...option.price, hourlyPerGpu: '4.5' } }]),
+      hardwareScenario([{ ...option, gpusPerUnit: '8' }]),
+      hardwareScenario([
+        {
+          ...option,
+          workloads: {
+            ...option.workloads,
+            chat: { ...option.workloads.chat!, operatingPoint: '31' },
+          },
+        },
+      ]),
+      hardwareScenario([{ ...option, workloads: { chat: option.workloads.chat! } }]),
+    ]
+
+    // Act
+    const keys = await Promise.all(variants.map(keyOf))
+    const [plain, notation] = await Promise.all([
+      keyOf(syntheticScenario()),
+      keyOf(
+        hardwareScenario([
+          {
+            ...option,
+            price: { ...option.price, hourlyPerGpu: '4.00' },
+            workloads: {
+              chat: { ...option.workloads.chat!, operatingPoint: '30.0' },
+              analysis: option.workloads.analysis!,
+            },
+          },
+        ]),
+      ),
+    ])
+
+    // Assert
+    expect(new Set([...keys, plain]).size).toBe(variants.length + 1)
+    expect(notation).toBe(keys[0])
+  })
+
+  it('하드웨어 대안이 없는 형식 4는 형식 3과 같은 계산 키를 만든다', async () => {
+    // Act
+    const [base, empty, absent] = await Promise.all([
+      keyOf(syntheticScenario()),
+      keyOf(syntheticScenario({ schemaVersion: 4, hardwareOptions: [] })),
+      keyOf(syntheticScenario({ schemaVersion: 4 })),
+    ])
+
+    // Assert
+    expect(empty).toBe(base)
+    expect(absent).toBe(base)
+  })
+})
+
+describe('normalizeStoredScenarioInput 형식 4', () => {
+  it('저장할 입력은 하드웨어 대안을 보존하고, 하드웨어 대안이 없는 형식 4는 형식 3으로 저장한다', () => {
+    // Act
+    const stored = normalizeStoredScenarioInput(hardwareScenario())
+    const empty = normalizeStoredScenarioInput(
+      syntheticScenario({ schemaVersion: 4, hardwareOptions: [] }),
+    )
+
+    // Assert
+    expect(stored.schemaVersion).toBe(4)
+    expect(stored.hardwareOptions).toEqual([hardwareOptionInput()])
+    expect(empty).toEqual(normalizeStoredScenarioInput(syntheticScenario()))
+    expect(empty.schemaVersion).toBe(3)
+    expect(empty).not.toHaveProperty('hardwareOptions')
   })
 })
 

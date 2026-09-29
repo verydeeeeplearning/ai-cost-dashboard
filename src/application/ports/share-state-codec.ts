@@ -15,6 +15,10 @@ export interface ShareState {
 }
 
 export interface ShareStateCodec {
+  /**
+   * 공유 문자열을 만든다. 다시 해석할 수 없는 상태는 SHARE_STATE_INVALID, 길이 한도를 넘는 상태는
+   * SHARE_STATE_TOO_LONG 오류로 거부한다.
+   */
   encode(state: ShareState): string
   /**
    * 공유 문자열을 해석한다. 손상된 문자열은 SHARE_STATE_INVALID, 버전이 다르면 SHARE_STATE_VERSION_MISMATCH

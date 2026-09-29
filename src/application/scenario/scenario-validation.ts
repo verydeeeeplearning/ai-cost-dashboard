@@ -1,6 +1,6 @@
 import {
+  BASE_SCENARIO_SCHEMA_VERSION,
   BUDGET_MODES,
-  MAX_DECIMAL_TEXT_LENGTH,
   MAX_THROUGHPUT_CURVE_POINTS,
   SCENARIO_SCHEMA_VERSION,
   type ResponseTargetInput,
@@ -30,7 +30,11 @@ import {
   MAX_RESPONSE_OUTPUT_TOKENS,
 } from '@/domain/value-objects/response-target'
 import { MAX_DAYS_PER_MONTH } from '@/domain/value-objects/units'
+import { decimalIssues, issue, oneOf, parseDecimal } from './field-issues'
+import { hardwareOptionIds, hardwareOptionIssues } from './hardware-option-issues'
 import type { ScenarioModel } from './scenario-model'
+
+export { decimalIssues, issue, parseDecimal } from './field-issues'
 
 type SelectionKey = 'selection' | 'baselineSelection'
 
@@ -46,7 +50,8 @@ export const MIN_THROUGHPUT = Decimal.ONE
  */
 export function validateScenarioFields(input: ScenarioInput, release: ScopedRelease): FieldIssue[] {
   return [
-    ...(input.schemaVersion === SCENARIO_SCHEMA_VERSION
+    ...(input.schemaVersion === BASE_SCENARIO_SCHEMA_VERSION ||
+    input.schemaVersion === SCENARIO_SCHEMA_VERSION
       ? []
       : [issue('schemaVersion', 'UNSUPPORTED_VERSION', '지원하지 않는 시나리오 버전이다')]),
     ...(input.workloadSetId === release.workloadSet.id
@@ -66,6 +71,7 @@ export function validateScenarioFields(input: ScenarioInput, release: ScopedRele
     ...throughputIssues(input),
     ...budgetIssues(input, release),
     ...displayCurrencyIssues(input, release),
+    ...hardwareOptionIssues(input, release),
     ...selectionShapeIssues(input, release, 'selection'),
     ...selectionShapeIssues(input, release, 'baselineSelection'),
   ]
@@ -88,42 +94,6 @@ export function validateSelections(model: ScenarioModel): FieldIssue[] {
       ]
     }),
   )
-}
-
-/** 10진 문자열을 해석한다. 형식이 잘못되었으면 값이 없다. */
-export function parseDecimal(text: string): Decimal | undefined {
-  try {
-    return Decimal.parse(text)
-  } catch {
-    return undefined
-  }
-}
-
-/** 0 이상 또는 지정한 범위의 10진 문자열인지 검사한다. */
-export function decimalIssues(
-  text: string | undefined,
-  path: string,
-  range: { readonly min?: Decimal; readonly max?: Decimal; readonly positive?: boolean },
-): FieldIssue[] {
-  if (text === undefined) {
-    return [issue(path, 'MISSING', '값이 없다')]
-  }
-  if (text.length > MAX_DECIMAL_TEXT_LENGTH) {
-    return [issue(path, 'TOO_LONG', `${MAX_DECIMAL_TEXT_LENGTH}자 이하로 입력한다`)]
-  }
-  const value = parseDecimal(text)
-  if (value === undefined) {
-    return [issue(path, 'INVALID_DECIMAL', '10진 숫자 형식이 아니다')]
-  }
-  const tooSmall =
-    (range.positive === true && !value.isPositive()) ||
-    (range.min !== undefined && value.compare(range.min) < 0)
-  const tooLarge = range.max !== undefined && value.compare(range.max) > 0
-  return tooSmall || tooLarge ? [issue(path, 'OUT_OF_RANGE', '허용 범위를 벗어났다')] : []
-}
-
-export function issue(path: string, code: string, message: string): FieldIssue {
-  return { path, code, message }
 }
 
 /** 기간 직원 수의 허용 범위다. */
@@ -478,7 +448,7 @@ function selectionShapeIssues(
 ): FieldIssue[] {
   const selection = input[key]
   const workloadIds = release.workloads.map(({ id }) => id)
-  const optionIds = release.options.map(({ id }) => id)
+  const optionIds = [...release.options.map(({ id }) => id), ...hardwareOptionIds(input)]
   return [
     ...workloadIds.flatMap((workloadId) => {
       const optionId = Object.hasOwn(selection, workloadId) ? selection[workloadId] : undefined
@@ -495,8 +465,4 @@ function selectionShapeIssues(
         issue(`${key}.${workloadId}`, 'UNKNOWN_WORKLOAD', '기준정보에 없는 업무다'),
       ),
   ]
-}
-
-function oneOf<T extends string>(value: string, allowed: readonly T[]): value is T {
-  return (allowed as readonly string[]).includes(value)
 }

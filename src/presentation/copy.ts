@@ -819,6 +819,8 @@ export const COPY = {
     copied: '공유 링크를 복사했다.',
     copyManually: '공유 링크를 선택해 복사한다.',
     shareFailed: '공유 링크를 만들 수 없다. 입력 값의 길이를 확인한다.',
+    shareTooLong:
+      '공유 링크가 주소 길이 한도를 넘는다. 시나리오를 저장한 뒤 저장한 시나리오를 공유한다.',
     exportButton: 'CSV 내보내기',
     exportFailed: (code: string) => `CSV 파일을 만들 수 없다(${code}).`,
     workloadSet: '견적 방식',

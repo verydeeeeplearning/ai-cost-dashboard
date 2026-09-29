@@ -1,9 +1,15 @@
 import { z } from 'zod'
 import {
+  BASE_SCENARIO_SCHEMA_VERSION,
+  GPU_PRICE_SOURCES,
+  HARDWARE_OPTION_HOSTINGS,
+  MAX_CURVE_ID_LENGTH,
   MAX_DECIMAL_TEXT_LENGTH,
+  MAX_HARDWARE_OPTIONS,
   MAX_THROUGHPUT_CURVE_POINTS,
   SCENARIO_SCHEMA_VERSION,
   type ExperimentSettingsInput,
+  type HardwareOptionInput,
   type ScenarioInput,
 } from '@/application/dtos/scenario-input'
 import { RENTAL_PRICING_CONDITIONS, THROUGHPUT_SOURCES } from '@/domain/entities/deployment-option'
@@ -120,6 +126,42 @@ const scenarioFields = {
     .optional(),
 }
 
+/**
+ * 벤치마크 자료의 키다. 모델 키(예를 들어 qwen3.5), 정밀도, 스냅숏 ID, 가격 목록 항목 ID는 영문자, 숫자, 점, 밑줄,
+ * 하이픈만 사용한다.
+ */
+const benchmarkKey = z
+  .string()
+  .max(64)
+  .regex(/^[A-Za-z0-9._-]+$/, '키 형식이 아니다')
+
+/** 하드웨어 대안의 입력이다. 수치와 해시 형식은 유스케이스가 대안 ID 경로와 함께 검사한다. */
+const hardwareOptionSchema = z.strictObject({
+  optionId: identifier,
+  hardwareId: benchmarkKey,
+  hosting: z.enum(HARDWARE_OPTION_HOSTINGS),
+  modelKey: benchmarkKey,
+  precision: benchmarkKey,
+  snapshotId: benchmarkKey,
+  snapshotHash: z.string().max(64),
+  gpusPerUnit: decimalText,
+  price: z.strictObject({
+    hourlyPerGpu: decimalText,
+    source: z.enum(GPU_PRICE_SOURCES),
+    pricingCondition: z.enum(RENTAL_PRICING_CONDITIONS),
+    entryId: benchmarkKey.optional(),
+    sourceRef: z.string().max(500).optional(),
+    asOf: z.string().max(10).optional(),
+  }),
+  workloads: z.record(
+    identifier,
+    z.strictObject({
+      curveId: z.string().max(MAX_CURVE_ID_LENGTH),
+      operatingPoint: decimalText,
+    }),
+  ),
+} satisfies Record<keyof HardwareOptionInput, z.ZodType>)
+
 const legacyWorkloads = z.array(legacyWorkloadSchema).max(100)
 
 const scenarioV1Schema = z.strictObject({
@@ -133,8 +175,8 @@ const scenarioV2Schema = z.strictObject({
   workloads: legacyWorkloads,
   budget: budgetSchema.optional(),
 })
-const scenarioV3Schema = z.strictObject({
-  schemaVersion: z.literal(SCENARIO_SCHEMA_VERSION),
+/** 버전 3과 4가 같은 시나리오 필드다. */
+const currentFields = {
   ...scenarioFields,
   workloadSetId: identifier,
   workloads: z.array(workloadSchema).max(100),
@@ -142,6 +184,16 @@ const scenarioV3Schema = z.strictObject({
   displayCurrency: currencyCode.optional(),
   exchangeRate: decimalText.optional(),
   experiments: experimentsSchema.optional(),
+}
+
+const scenarioV3Schema = z.strictObject({
+  schemaVersion: z.literal(BASE_SCENARIO_SCHEMA_VERSION),
+  ...currentFields,
+})
+const scenarioV4Schema = z.strictObject({
+  schemaVersion: z.literal(SCENARIO_SCHEMA_VERSION),
+  ...currentFields,
+  hardwareOptions: z.array(hardwareOptionSchema).max(MAX_HARDWARE_OPTIONS).optional(),
 })
 
 /**
@@ -151,24 +203,45 @@ const scenarioV3Schema = z.strictObject({
 export const LEGACY_WORKLOAD_SET_ID = 'enterprise'
 
 /** 읽을 수 있는 시나리오 입력 버전이다. 이전 버전은 현재 버전으로 변환해 읽는다. */
-export const SUPPORTED_SCENARIO_VERSIONS: readonly number[] = [1, 2, SCENARIO_SCHEMA_VERSION]
+export const SUPPORTED_SCENARIO_VERSIONS: readonly number[] = [
+  1,
+  2,
+  BASE_SCENARIO_SCHEMA_VERSION,
+  SCENARIO_SCHEMA_VERSION,
+]
 
 /**
  * 저장소와 공유 링크의 시나리오 입력이다. 버전 1은 예산이 없는 버전 2와 같고, 버전 2는 업무 묶음이 없는
- * 버전 3과 같으므로 버전 번호를 바꾸고 업무 묶음을 기록한다. 버전을 올릴 때는 이전 버전의 스키마와 변환 함수를
- * 남겨 이미 공유한 링크를 계속 읽는다.
+ * 버전 3과 같으므로 버전 번호를 바꾸고 업무 묶음을 기록한다. 버전 4는 버전 3에 하드웨어 대안을 더한 형식이며,
+ * 하드웨어 대안이 없는 버전 4는 버전 3과 계산 의미가 같으므로 하드웨어 대안 목록을 지우고 버전 3으로 읽는다.
+ * 버전을 올릴 때는 이전 버전의 스키마와 변환 함수를 남겨 이미 공유한 링크를 계속 읽는다.
  */
 export const scenarioInputSchema = z
-  .discriminatedUnion('schemaVersion', [scenarioV1Schema, scenarioV2Schema, scenarioV3Schema])
-  .transform((scenario): ScenarioInput =>
-    scenario.schemaVersion === SCENARIO_SCHEMA_VERSION
-      ? scenario
-      : {
+  .discriminatedUnion('schemaVersion', [
+    scenarioV1Schema,
+    scenarioV2Schema,
+    scenarioV3Schema,
+    scenarioV4Schema,
+  ])
+  .transform((scenario): ScenarioInput => {
+    switch (scenario.schemaVersion) {
+      case 1:
+      case 2:
+        return {
           ...scenario,
-          schemaVersion: SCENARIO_SCHEMA_VERSION,
+          schemaVersion: BASE_SCENARIO_SCHEMA_VERSION,
           workloadSetId: LEGACY_WORKLOAD_SET_ID,
-        },
-  )
+        }
+      case BASE_SCENARIO_SCHEMA_VERSION:
+        return scenario
+      case SCENARIO_SCHEMA_VERSION: {
+        const { hardwareOptions, ...base } = scenario
+        return hardwareOptions === undefined || hardwareOptions.length === 0
+          ? { ...base, schemaVersion: BASE_SCENARIO_SCHEMA_VERSION }
+          : scenario
+      }
+    }
+  })
 
 export function issuesOf(error: z.ZodError) {
   return error.issues.map((issue) => ({

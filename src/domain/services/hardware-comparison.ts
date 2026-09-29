@@ -16,7 +16,12 @@ import { monthlyThroughputOf } from './throughput'
  * GPU 가격의 출처다. org_quote는 조직 견적, public_list는 공개 임대가, reference_estimate는 SemiAnalysis 참고
  * 추정가다. 참고 추정가는 사용자가 명시적으로 선택한 경우에만 입력한다(H4).
  */
-export type GpuPriceSource = 'org_quote' | 'public_list' | 'reference_estimate'
+export const GPU_PRICE_SOURCES = Object.freeze([
+  'org_quote',
+  'public_list',
+  'reference_estimate',
+] as const)
+export type GpuPriceSource = (typeof GPU_PRICE_SOURCES)[number]
 
 export interface HardwarePrice {
   readonly hourlyPerGpu: Decimal
