@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import type { CatalogModelDto, ModelCatalogQuery } from '@/application/dtos/model-catalog'
 import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
@@ -502,6 +502,61 @@ describe('ListModelCatalog 자체 운영 후보', () => {
       undefined,
       undefined,
     ])
+  })
+
+  it('모델 목록은 스냅숏 전체를 불러오지 않고 스냅숏 요약만 조회한다', async () => {
+    // Arrange: 스냅숏 전체는 약 270KB이므로 하드웨어 비교 화면만 불러온다(Task 4.11).
+    const benchmarks = new FakeBenchmarkRepository()
+    const getSnapshot = vi.spyOn(benchmarks, 'getSnapshot')
+    const lister = new ListModelCatalog({
+      referenceData: new FakeReferenceDataRepository(catalogRelease()),
+      catalogs: new FakeModelCatalogRepository(),
+      benchmarks,
+      candidates: new FakeSelfHostCandidateRepository(),
+    })
+
+    // Act
+    const result = await lister.execute({ releaseId: 'synthetic-release' })
+
+    // Assert
+    if (!result.ok) throw new Error(result.error.code)
+    expect(getSnapshot).not.toHaveBeenCalled()
+    expect(result.value.selfHostCandidates?.map(({ hardwareIds }) => hardwareIds)).toEqual([
+      ['h100', 'b200'],
+      ['mi355x'],
+    ])
+  })
+
+  it('요약에 없는 모델 키의 후보는 빈 측정 범위로 반환한다', async () => {
+    // Arrange
+    const lister = new ListModelCatalog({
+      referenceData: new FakeReferenceDataRepository(catalogRelease()),
+      catalogs: new FakeModelCatalogRepository(),
+      benchmarks: new FakeBenchmarkRepository(),
+      candidates: new FakeSelfHostCandidateRepository([
+        {
+          benchmarkModelKey: 'missing-bench',
+          benchmarkModelName: 'Missing-Bench',
+          company: 'Open Lab',
+          qualityTier: 'balanced',
+          qualityBasis: '근거',
+          catalogModelId: 'alpha',
+        },
+      ]),
+    })
+
+    // Act
+    const result = await lister.execute({ releaseId: 'synthetic-release' })
+
+    // Assert
+    if (!result.ok) throw new Error(result.error.code)
+    expect(result.value.selfHostCandidates?.[0]).toMatchObject({
+      hardwareIds: [],
+      scenarioIds: [],
+      precisions: [],
+    })
+    expect(result.value.selfHostCandidates?.[0]).not.toHaveProperty('latestMeasuredAt')
+    expect(result.value.models.find(({ id }) => id === 'alpha')?.benchmark?.hardwareCount).toBe(0)
   })
 
   it('벤치마크 저장소가 없으면 후보 목록과 연결 정보를 반환하지 않는다', async () => {

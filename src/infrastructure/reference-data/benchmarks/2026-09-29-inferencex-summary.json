@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "snapshotId": "inferencex-2026-09-29",
+  "contentHash": "535bb8fe6c298a720dc8bfe0e40b77f73ed4fb078d3b888c7d95b1c21096c126",
+  "source": { "name": "SemiAnalysis InferenceX™", "retrievedAt": "2026-09-29" },
+  "models": [
+    {
+      "key": "qwen3.5",
+      "displayName": "Qwen-3.5-397B-A17B",
+      "hardwareIds": [
+        "h100",
+        "h200",
+        "b200",
+        "b300",
+        "gb200",
+        "gb300",
+        "mi300x",
+        "mi325x",
+        "mi355x"
+      ],
+      "scenarioIds": ["1k/1k", "1k/8k", "8k/1k"],
+      "precisions": ["bf16", "fp4", "fp8"],
+      "latestMeasuredAt": "2026-09-25"
+    },
+    {
+      "key": "kimik2.5",
+      "displayName": "Kimi-K2.5",
+      "hardwareIds": ["h200", "b200", "b300", "gb200", "gb300", "mi300x", "mi325x", "mi355x"],
+      "scenarioIds": ["1k/1k", "1k/8k", "8k/1k"],
+      "precisions": ["fp4", "int4"],
+      "latestMeasuredAt": "2026-08-07"
+    },
+    {
+      "key": "dsv4",
+      "displayName": "DeepSeek-V4-Pro",
+      "hardwareIds": ["h200", "b200", "b300", "gb200", "gb300", "mi300x", "mi325x", "mi355x"],
+      "scenarioIds": ["1k/1k", "8k/1k"],
+      "precisions": ["fp4", "fp8"],
+      "latestMeasuredAt": "2026-09-09"
+    },
+    {
+      "key": "minimaxm3",
+      "displayName": "MiniMax-M3",
+      "hardwareIds": [
+        "h100",
+        "h200",
+        "b200",
+        "b300",
+        "gb200",
+        "gb300",
+        "mi300x",
+        "mi325x",
+        "mi355x"
+      ],
+      "scenarioIds": ["1k/1k", "8k/1k"],
+      "precisions": ["fp4", "fp8"],
+      "latestMeasuredAt": "2026-08-04"
+    }
+  ]
+}

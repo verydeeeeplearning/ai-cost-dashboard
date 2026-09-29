@@ -6,8 +6,9 @@ import { JsonGpuPriceCatalogRepository } from './json-gpu-price-catalog-reposito
 export const LATEST_BENCHMARK_SNAPSHOT_ID = 'inferencex-2026-09-29'
 
 /**
- * 번들 벤치마크 스냅숏 저장소를 만든다. 스냅숏 JSON은 크기가 크므로(약 270KB) 정적으로 가져오지 않고, 처음 조회할
- * 때 동적으로 불러온다. 따라서 스냅숏을 조회하지 않는 화면의 초기 JS에는 스냅숏이 포함되지 않는다.
+ * 번들 벤치마크 스냅숏 저장소를 만든다. 스냅숏 JSON은 크기가 크므로(약 270KB, gzip 약 40KB) 정적으로 가져오지 않고,
+ * 처음 조회할 때 동적으로 불러온다. 또한 모델 목록 화면은 요약 JSON(약 2KB)만 불러오므로, 스냅숏 전체는 하드웨어
+ * 비교 화면에서만 내려받는다.
  */
 export function createBundledBenchmarkRepository(): JsonBenchmarkRepository {
   return new JsonBenchmarkRepository(
@@ -16,6 +17,10 @@ export function createBundledBenchmarkRepository(): JsonBenchmarkRepository {
         import('./benchmarks/2026-09-29-inferencex.json').then((module) => module.default),
     },
     LATEST_BENCHMARK_SNAPSHOT_ID,
+    {
+      [LATEST_BENCHMARK_SNAPSHOT_ID]: () =>
+        import('./benchmarks/2026-09-29-inferencex-summary.json').then((module) => module.default),
+    },
   )
 }
 

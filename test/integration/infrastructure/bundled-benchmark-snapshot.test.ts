@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { contentHash } from '@/application/platform/catalog/content-hash'
+import { summarizeSnapshot } from '@/application/reference-data/benchmark-snapshot'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import {
   createBundledBenchmarkRepository,
@@ -7,6 +8,7 @@ import {
 } from '@/infrastructure/reference-data/bundled-benchmarks'
 import candidateModels from '@/infrastructure/reference-data/benchmarks/candidate-models.json'
 import snapshotFile from '@/infrastructure/reference-data/benchmarks/2026-09-29-inferencex.json'
+import summaryFile from '@/infrastructure/reference-data/benchmarks/2026-09-29-inferencex-summary.json'
 
 describe('번들 벤치마크 스냅숏', () => {
   it('최신 스냅숏은 후보 모델 4개의 곡선을 포함하고, 저장소 검사를 통과한다', async () => {
@@ -48,5 +50,18 @@ describe('번들 벤치마크 스냅숏', () => {
       retrievedAt: '2026-09-29',
     })
     expect(snapshot.source.requests).toHaveLength(2 + candidateModels.candidates.length)
+  })
+
+  it('스냅숏 요약 파일은 스냅숏에서 만든 요약과 같고, 모델 목록 화면이 불러오는 요약은 4KB보다 작다', async () => {
+    // Arrange
+    const repository = createBundledBenchmarkRepository()
+
+    // Act
+    const summary = await repository.getSummary()
+
+    // Assert
+    expect(summary).toEqual(summarizeSnapshot(await repository.getSnapshot()))
+    expect(summaryFile.contentHash).toBe(snapshotFile.contentHash)
+    expect(JSON.stringify(summaryFile).length).toBeLessThan(4096)
   })
 })

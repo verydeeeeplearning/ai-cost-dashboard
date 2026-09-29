@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { ApplicationError } from '@/application/errors'
-import { findCurves } from '@/application/reference-data/benchmark-snapshot'
+import { findCurves, summarizeSnapshot } from '@/application/reference-data/benchmark-snapshot'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import type {
   InferenceXBenchmarkRow,
@@ -197,5 +197,77 @@ describe('JsonBenchmarkRepository', () => {
     // Assert
     expect((error as ApplicationError).code).toBe('REFERENCE_DATA_UNAVAILABLE')
     expect(snapshot.snapshotId).toBe('inferencex-2026-09-29')
+  })
+})
+
+describe('JsonBenchmarkRepository 스냅숏 요약', () => {
+  const SNAPSHOT_ID = 'inferencex-2026-09-29'
+  const summaryDocument = async () => ({
+    schemaVersion: 1,
+    ...summarizeSnapshot(await repositoryOf(await fixtureDocument()).getSnapshot()),
+  })
+
+  it('요약 파일이 있으면 스냅숏을 불러오지 않고 요약을 반환한다', async () => {
+    // Arrange
+    const document = await summaryDocument()
+    const loadSnapshot = vi.fn<() => Promise<unknown>>()
+    const repository = new JsonBenchmarkRepository({ [SNAPSHOT_ID]: loadSnapshot }, SNAPSHOT_ID, {
+      [SNAPSHOT_ID]: async () => document,
+    })
+
+    // Act
+    const summary = await repository.getSummary()
+
+    // Assert
+    const { schemaVersion, ...expected } = document
+    expect(schemaVersion).toBe(1)
+    expect(summary).toEqual(expected)
+    expect(loadSnapshot).not.toHaveBeenCalled()
+    expect(Object.isFrozen(summary.models)).toBe(true)
+  })
+
+  it('요약 파일이 없으면 스냅숏을 읽어 요약을 만든다', async () => {
+    // Arrange
+    const repository = repositoryOf(await fixtureDocument())
+
+    // Act
+    const summary = await repository.getSummary()
+
+    // Assert
+    expect(summary).toEqual(summarizeSnapshot(await repository.getSnapshot()))
+    expect(summary.models[0]?.hardwareIds.length).toBeGreaterThan(0)
+  })
+
+  it('요약의 스냅숏 ID가 다르거나 필수 필드가 없으면 REFERENCE_DATA_INVALID 오류로 거부한다', async () => {
+    // Arrange
+    const document = await summaryDocument()
+    const { models, ...withoutModels } = document
+    const cases: unknown[] = [{ ...document, snapshotId: 'inferencex-2026-01-01' }, withoutModels]
+
+    for (const content of cases) {
+      const repository = new JsonBenchmarkRepository(
+        { [SNAPSHOT_ID]: async () => fixtureDocument() },
+        SNAPSHOT_ID,
+        { [SNAPSHOT_ID]: async () => content },
+      )
+
+      // Act
+      const error = await rejectionOf(repository.getSummary())
+
+      // Assert
+      expect(models.length).toBeGreaterThan(0)
+      expect((error as ApplicationError).code).toBe('REFERENCE_DATA_INVALID')
+    }
+  })
+
+  it('없는 스냅숏 ID의 요약은 BENCHMARK_SNAPSHOT_NOT_FOUND 오류로 거부한다', async () => {
+    // Arrange
+    const repository = repositoryOf(await fixtureDocument())
+
+    // Act
+    const error = await rejectionOf(repository.getSummary('inferencex-2026-01-01'))
+
+    // Assert
+    expect((error as ApplicationError).code).toBe('BENCHMARK_SNAPSHOT_NOT_FOUND')
   })
 })

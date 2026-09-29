@@ -1,9 +1,11 @@
 import { ApplicationError } from '@/application/errors'
 import type { BenchmarkRepository } from '@/application/ports/benchmark-repository'
 import type { SelfHostCandidateRepository } from '@/application/ports/self-host-candidate-repository'
-import type {
-  BenchmarkSnapshot,
-  SnapshotCurve,
+import {
+  summarizeSnapshot,
+  type BenchmarkSnapshot,
+  type BenchmarkSummary,
+  type SnapshotCurve,
 } from '@/application/reference-data/benchmark-snapshot'
 import type { SelfHostCandidate } from '@/application/reference-data/self-host-candidate'
 import {
@@ -140,6 +142,15 @@ export class FakeBenchmarkRepository implements BenchmarkRepository {
   constructor(private readonly snapshot: BenchmarkSnapshot = syntheticSnapshot()) {}
 
   async getSnapshot(snapshotId: string = this.snapshot.snapshotId): Promise<BenchmarkSnapshot> {
+    return this.require(snapshotId)
+  }
+
+  /** 모델 목록 시험이 스냅숏 전체 조회 여부를 확인하므로, getSnapshot을 거치지 않는다. */
+  async getSummary(snapshotId: string = this.snapshot.snapshotId): Promise<BenchmarkSummary> {
+    return summarizeSnapshot(this.require(snapshotId))
+  }
+
+  private require(snapshotId: string): BenchmarkSnapshot {
     if (snapshotId !== this.snapshot.snapshotId) {
       throw new ApplicationError(
         'BENCHMARK_SNAPSHOT_NOT_FOUND',

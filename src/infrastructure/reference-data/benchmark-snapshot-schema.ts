@@ -8,6 +8,9 @@ const count = z.number().int().nonnegative()
 const sequenceLength = z.number().int().positive().nullable()
 const benchmarkType = z.enum(['fixed', 'agentx'])
 
+const snapshotId = z.string().regex(/^[a-z0-9][a-z0-9-]*$/, '영문 소문자와 숫자의 식별자여야 한다')
+const contentHash = z.string().regex(/^[0-9a-f]{64}$/, 'SHA-256 16진 문자열이어야 한다')
+
 /** 측정점은 [응답 속도, GPU당 초당 토큰, 동시 요청 수]이고, 실행 링크가 곡선과 다르면 네 번째 값으로 둔다. */
 const point = z.union([
   z.tuple([decimalString, decimalString, z.number().int().positive()]),
@@ -16,8 +19,8 @@ const point = z.union([
 
 export const benchmarkSnapshotSchema = z.strictObject({
   schemaVersion: z.literal(1),
-  snapshotId: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, '영문 소문자와 숫자의 식별자여야 한다'),
-  contentHash: z.string().regex(/^[0-9a-f]{64}$/, 'SHA-256 16진 문자열이어야 한다'),
+  snapshotId,
+  contentHash,
   source: z.strictObject({
     name: text,
     apiBaseUrl: httpsUrl,
@@ -84,3 +87,23 @@ export const benchmarkSnapshotSchema = z.strictObject({
 })
 
 export type BenchmarkSnapshotDocument = z.infer<typeof benchmarkSnapshotSchema>
+
+/** 스냅숏 요약 JSON의 구조 스키마다. 하드웨어와 시나리오는 스냅숏의 순서이고, 정밀도는 사전 순서다. */
+export const benchmarkSummarySchema = z.strictObject({
+  schemaVersion: z.literal(1),
+  snapshotId,
+  contentHash,
+  source: z.strictObject({ name: text, retrievedAt: calendarDate }),
+  models: z
+    .array(
+      z.strictObject({
+        key: text,
+        displayName: text,
+        hardwareIds: z.array(text),
+        scenarioIds: z.array(text),
+        precisions: z.array(text),
+        latestMeasuredAt: calendarDate.optional(),
+      }),
+    )
+    .min(1),
+})

@@ -19,7 +19,7 @@ import { deepFreeze } from '@/application/mappers/deep-freeze'
 import type { BenchmarkRepository } from '@/application/ports/benchmark-repository'
 import type { ModelCatalogRepository } from '@/application/ports/model-catalog-repository'
 import type { SelfHostCandidateRepository } from '@/application/ports/self-host-candidate-repository'
-import { coverageOf, type BenchmarkSnapshot } from '@/application/reference-data/benchmark-snapshot'
+import type { BenchmarkSummary } from '@/application/reference-data/benchmark-snapshot'
 import type { SelfHostCandidate } from '@/application/reference-data/self-host-candidate'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
 import type {
@@ -111,18 +111,22 @@ export class ListModelCatalog {
     if (benchmarks === undefined || candidates === undefined) {
       return undefined
     }
-    const [snapshot, list] = await Promise.all([
-      benchmarks.getSnapshot(),
+    // 스냅숏 전체는 하드웨어 비교 화면만 사용하므로, 모델 목록은 측정 범위 요약만 조회한다.
+    const [summary, list] = await Promise.all([
+      benchmarks.getSummary(),
       candidates.listCandidates(),
     ])
-    return { snapshot, candidates: list }
+    return { summary, candidates: list }
   }
 }
 
 interface BenchmarkInputs {
-  readonly snapshot: BenchmarkSnapshot
+  readonly summary: BenchmarkSummary
   readonly candidates: readonly SelfHostCandidate[]
 }
+
+/** 요약에 없는 모델 키의 측정 범위다. */
+const NO_COVERAGE = { hardwareIds: [], scenarioIds: [], precisions: [] } as const
 
 /**
  * 자체 운영 후보와 측정 범위를 추가한다. 모델 목록의 모델에는 후보의 catalogModelId가 목록 ID와 정확히 같을 때만
@@ -131,9 +135,20 @@ interface BenchmarkInputs {
 function withCandidates(
   view: ModelCatalogDto,
   catalog: ModelCatalog,
-  { snapshot, candidates }: BenchmarkInputs,
+  { summary, candidates }: BenchmarkInputs,
 ): ModelCatalogDto {
   const catalogIds = new Set(catalog.models.map(({ id }) => id))
+  const coverage = new Map(
+    summary.models.map(({ key, hardwareIds, scenarioIds, precisions, latestMeasuredAt }) => [
+      key,
+      {
+        hardwareIds,
+        scenarioIds,
+        precisions,
+        ...(latestMeasuredAt === undefined ? {} : { latestMeasuredAt }),
+      },
+    ]),
+  )
   const selfHostCandidates: SelfHostCandidateDto[] = candidates.map((candidate) => {
     const { catalogModelId } = candidate
     return {
@@ -143,7 +158,7 @@ function withCandidates(
       qualityTier: candidate.qualityTier,
       qualityBasis: candidate.qualityBasis,
       ...(catalogModelId !== undefined && catalogIds.has(catalogModelId) ? { catalogModelId } : {}),
-      ...coverageOf(snapshot, candidate.benchmarkModelKey),
+      ...(coverage.get(candidate.benchmarkModelKey) ?? NO_COVERAGE),
     }
   })
   const byModelId = new Map(
@@ -169,9 +184,9 @@ function withCandidates(
           }
     }),
     benchmarkSource: {
-      snapshotId: snapshot.snapshotId,
-      name: snapshot.source.name,
-      retrievedAt: snapshot.source.retrievedAt,
+      snapshotId: summary.snapshotId,
+      name: summary.source.name,
+      retrievedAt: summary.source.retrievedAt,
     },
     selfHostCandidates,
   }

@@ -137,3 +137,30 @@ export function coverageOf(snapshot: BenchmarkSnapshot, model: string): ModelCov
     ...(latest === undefined ? {} : { latestMeasuredAt: latest }),
   }
 }
+
+/** 모델 1개의 측정 범위 요약이다. */
+export interface BenchmarkModelSummary extends BenchmarkModel, ModelCoverage {}
+
+/**
+ * 모델 목록 화면이 사용하는 스냅숏 요약이다. 스냅숏 전체(약 270KB)는 하드웨어 비교 화면만 불러오고, 모델 목록 화면은
+ * 모델별 측정 범위와 출처만 담은 요약을 불러온다. contentHash는 요약을 만든 스냅숏의 내용 해시다.
+ */
+export interface BenchmarkSummary {
+  readonly snapshotId: string
+  readonly contentHash: string
+  readonly source: Pick<BenchmarkSnapshotSource, 'name' | 'retrievedAt'>
+  readonly models: readonly BenchmarkModelSummary[]
+}
+
+export function summarizeSnapshot(snapshot: BenchmarkSnapshot): BenchmarkSummary {
+  return {
+    snapshotId: snapshot.snapshotId,
+    contentHash: snapshot.contentHash,
+    source: { name: snapshot.source.name, retrievedAt: snapshot.source.retrievedAt },
+    models: snapshot.models.map((model) => ({
+      key: model.key,
+      displayName: model.displayName,
+      ...coverageOf(snapshot, model.key),
+    })),
+  }
+}
