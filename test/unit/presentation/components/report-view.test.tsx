@@ -59,7 +59,7 @@ describe('ReportView', () => {
     expect(within(basis).getAllByRole('definition').at(7)).toHaveTextContent(report.record.runId)
   })
 
-  it('결정 질문 3개의 결론을 질문 이름, 상태, 결론 문장으로 표시하고, 업무별 선택은 업무별 선택 표에만 표시한다', async () => {
+  it('결론은 배포 방식 선택 1개로 표시하고, 필요 예산과 추가 절감 기회는 관련 결론 목록에 결론 문장만 표시한다', async () => {
     // Act
     await renderReport()
 
@@ -69,7 +69,12 @@ describe('ReportView', () => {
       within(decisions)
         .getAllByRole('heading', { level: 3 })
         .map((heading) => heading.textContent),
-    ).toEqual(['필요 예산', '배포 방식 선택', '비용 절감 기회'])
+    ).toEqual(['배포 방식 선택'])
+    const related = within(decisions).getByRole('list', { name: '관련 결론' })
+    const items = within(related).getAllByRole('listitem')
+    expect(items).toHaveLength(2)
+    expect(items[0]).toHaveTextContent(/^필요 예산: /)
+    expect(items[1]).toHaveTextContent(/^추가 절감 기회: /)
     const mix = within(decisions).getByRole('group', { name: '배포 방식 선택' })
     expect(mix).toHaveTextContent('결론')
     expect(mix).toHaveTextContent('기준안보다 $16.4K(86.2%) 높다.')
@@ -97,14 +102,15 @@ describe('ReportView', () => {
     expect(within(mix).getByText('조건을 붙인 사유')).toBeInTheDocument()
   })
 
-  it('핵심 지표를 줄이지 않은 전체 금액으로 표시한다', async () => {
+  it('핵심 지표는 요약 화면과 같이 세 자리 유효숫자로 줄여 표시하고, 기간별 표는 전체 금액으로 표시한다', async () => {
     // Act
     await renderReport()
 
     // Assert
     const kpis = section('핵심 지표')
-    expect(kpis).toHaveTextContent('선택 조합 누적 비용(1년차~2년차)$35,520')
-    expect(kpis).toHaveTextContent('지정한 기준안 대비 차이+$16,440(기준안보다 86.2% 높음)')
+    expect(kpis).toHaveTextContent('선택 조합 누적 비용(1년차~2년차)$35.5K')
+    expect(kpis).toHaveTextContent('지정한 기준안 대비 차이+$16.4K(기준안보다 86.2% 높음)')
+    expect(section('기간별 비용')).toHaveTextContent('$35,520')
     // 값이 긴 지표는 한 행 전체를 사용해, 두 열 격자에서 지표 하나만 남는 행이 생기지 않는다.
     expect(
       within(kpis)

@@ -189,6 +189,16 @@
   gap: 10px;
 }
 
+/* 관련 결론은 주 결론 아래의 짧은 목록이다. 같은 선택 조합의 수치를 반복하지 않도록 결론 문장만 표시한다. */
+.related {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+
 .decision {
   display: grid;
   gap: 6px;

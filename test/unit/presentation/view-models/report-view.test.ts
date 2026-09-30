@@ -129,7 +129,7 @@ describe('reportBasis', () => {
 })
 
 describe('reportKpis', () => {
-  it('선택 조합과 기준안의 누적 비용, 기준안 대비 차이와 증감률, 단위 비용을 표시한다', async () => {
+  it('선택 조합과 기준안의 누적 비용, 기준안 대비 차이와 증감률을 세 자리 유효숫자로 줄여 표시하고, 단위 비용은 전체 금액으로 표시한다', async () => {
     // Arrange
     const { report } = await reportFixture()
     const { kpis } = report.summary
@@ -139,9 +139,9 @@ describe('reportKpis', () => {
 
     // Assert
     expect(items.map(({ label, value }) => [label, value])).toEqual([
-      ['선택 조합 누적 비용(1년차~2년차)', '$35,520'],
-      ['지정한 기준안 누적 비용(1년차~2년차)', '$19,080'],
-      ['지정한 기준안 대비 차이', '+$16,440(기준안보다 86.2% 높음)'],
+      ['선택 조합 누적 비용(1년차~2년차)', '$35.5K'],
+      ['지정한 기준안 누적 비용(1년차~2년차)', '$19.1K'],
+      ['지정한 기준안 대비 차이', '+$16.4K(기준안보다 86.2% 높음)'],
       ['직원 1인당 월 비용', fullText(kpis.costPerUserPerMonth.cost)],
       ['요청 1건당 비용', fullText(kpis.costPerRequest.cost)],
     ])
@@ -157,7 +157,7 @@ describe('reportKpis', () => {
     const budget = reportKpis(report).find(({ label }) => label === '예산 대비 차이')
 
     // Assert
-    expect(budget?.value).toBe('-$4,480(예산 $40,000, 전망 $35,520)')
+    expect(budget?.value).toBe('-$4.48K(예산 $40K, 전망 $35.5K)')
   })
 
   it('차이를 산정하지 못하면 사유를 한 번만 표기하고, 예산 대비 차이에는 예산 금액만 덧붙인다', async () => {
@@ -175,7 +175,7 @@ describe('reportKpis', () => {
 
     // Assert
     expect(valueOf('지정한 기준안 대비 차이')).toBe('미산정(단가 없음: GPU 단가)')
-    expect(valueOf('예산 대비 차이')).toBe('미산정(단가 없음: GPU 단가), 예산 $40,000')
+    expect(valueOf('예산 대비 차이')).toBe('미산정(단가 없음: GPU 단가), 예산 $40K')
   })
 
   it('값이 긴 기준안 대비 차이와 예산 대비 차이만 한 행 전체를 사용하는 지표로 표시한다', async () => {

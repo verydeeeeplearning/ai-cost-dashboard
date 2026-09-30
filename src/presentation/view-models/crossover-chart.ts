@@ -94,7 +94,7 @@ const CROSSOVER_LABEL_PLACEMENTS = [
   { anchor: 'end', side: -1, below: true },
 ] as const
 /** 곡선 끝 이름표 사이의 최소 간격이다. 이름표 글자 크기(12px)보다 크다. */
-const LABEL_GAP = 16
+const LABEL_GAP = 20
 /** 차트 높이는 너비에 비례하되, 이 범위 안에서 정한다. */
 const HEIGHT_RATIO = 0.55
 const MIN_HEIGHT = 260

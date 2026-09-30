@@ -9,9 +9,9 @@ import {
 import {
   reportAssumptionRows,
   reportBasis,
+  reportConclusions,
   reportKpis,
   reportPeriodRows,
-  reportStatements,
   reportWorkloadRows,
   type ReportEvidenceTarget,
   type ReportItem,
@@ -55,8 +55,8 @@ interface ReportViewProps {
 
 /**
  * 인쇄용 보고서 문서다. 결론, 핵심 지표, 기간별 비용, 업무별 선택, 결론이 달라지는 조건, 가정, 비교 조건, 계산 기준,
- * 확인 사항을 차례로 보여준다. 지표와 표의 금액은 줄이지 않은 전체 금액으로 표기하고, 결론 문장은 요약 화면과 같은
- * 문장을 사용한다. 화면에서는 금액 옆에 근거 보기 버튼을 둘 수 있으며, 인쇄물에는 조작 요소를 인쇄하지 않는다.
+ * 확인 사항을 차례로 보여준다. 결론은 요약 화면과 같은 배포 방식 선택 1개이고, 나머지 질문은 관련 결론 목록에 둔다.
+ * 핵심 지표는 요약 화면과 같이 줄여 표기하고, 기간별·업무별 표와 가정 표는 전체 금액으로 표기한다. 화면에서는 금액 옆에 근거 보기 버튼을 둘 수 있으며, 인쇄물에는 조작 요소를 인쇄하지 않는다.
  */
 export function ReportView({ report, onShowEvidence }: ReportViewProps) {
   const titleId = useId()
@@ -65,6 +65,7 @@ export function ReportView({ report, onShowEvidence }: ReportViewProps) {
   const { optionName } = statementContextOf(summary, overview)
   const periodLabel = (periodId: string) =>
     overview.periods.find((period) => period.periodId === periodId)?.label ?? periodId
+  const conclusions = reportConclusions(report)
   const mixStatement = summary.statements.find(
     ({ questionType }) => questionType === 'deployment_mix',
   )
@@ -98,9 +99,14 @@ export function ReportView({ report, onShowEvidence }: ReportViewProps) {
 
       <ReportSection id="report-decisions">
         <div className={styles.decisions}>
-          {reportStatements(report).map((statement) => (
-            <Decision key={statement.questionType} statement={statement} />
-          ))}
+          {conclusions.primary === undefined ? null : <Decision statement={conclusions.primary} />}
+          {conclusions.related.length === 0 ? null : (
+            <ul aria-label={copy.relatedList} className={styles.related}>
+              {conclusions.related.map((item) => (
+                <li key={item.questionType}>{item.text}</li>
+              ))}
+            </ul>
+          )}
         </div>
       </ReportSection>
 

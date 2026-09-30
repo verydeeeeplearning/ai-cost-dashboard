@@ -2058,3 +2058,35 @@ async function waitForScrollEnd(page: Page) {
     )
     .toBe(true)
 }
+
+test.describe('기본 접근성과 오류 화면', () => {
+  test('첫 Tab 초점은 본문으로 이동 링크이고, 링크를 누르면 다음 Tab에서 본문 첫 버튼에 도달한다', async ({
+    page,
+  }) => {
+    await page.goto('/')
+    await expect(page.getByRole('region', { name: '추천 조합' })).toBeVisible()
+
+    await page.keyboard.press('Tab')
+    const skip = page.getByRole('link', { name: '본문으로 이동' })
+    await expect(skip).toBeFocused()
+    await expect(skip).toBeInViewport()
+    await page.keyboard.press('Enter')
+    await page.keyboard.press('Tab')
+
+    const focusedInMain = await page.evaluate(
+      () => document.activeElement?.closest('main') !== null,
+    )
+    expect(focusedInMain).toBe(true)
+  })
+
+  test('없는 경로는 한국어 안내와 의사결정 요약 이동 링크를 표시한다', async ({ page }) => {
+    const response = await page.goto('/no-such-screen')
+
+    expect(response?.status()).toBe(404)
+    await expect(
+      page.getByRole('heading', { level: 1, name: '요청한 화면을 찾을 수 없다' }),
+    ).toBeVisible()
+    await page.getByRole('link', { name: '의사결정 요약으로 이동' }).click()
+    await expect(page).toHaveURL((url) => url.pathname === '/')
+  })
+})

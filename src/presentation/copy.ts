@@ -752,6 +752,14 @@ export const COPY = {
     custom: '지정한 기준안',
     generic: '기준안',
   },
+  skipToMain: '본문으로 이동',
+  notFound: {
+    title: '요청한 화면을 찾을 수 없다',
+    body: '주소가 바뀌었거나 없는 화면이다. 이동 막대에서 화면을 선택하거나 의사결정 요약으로 이동한다.',
+    platform:
+      '프로젝트, 계정, 조직 설정 화면은 로그인 기능을 설정한 배포에서만 사용할 수 있다. 조회 화면은 로그인 없이 사용할 수 있다.',
+    home: '의사결정 요약으로 이동',
+  },
   kpi: {
     label: '핵심 지표',
     requiredBudget: '필요 예산',
@@ -1873,6 +1881,12 @@ export const COPY = {
       `계산 실행 ID ${runId} · 가격 기준 ${priceAsOf} · ${verification}`,
     loading: '보고서를 만드는 중이다.',
     failed: (code: string, message: string) => `보고서를 만들 수 없다(${code}): ${message}`,
+    relatedList: '관련 결론',
+    relatedQuestions: {
+      budget: '필요 예산',
+      savings: '추가 절감 기회',
+    } as Readonly<Record<string, string>>,
+    relatedConclusion: (question: string, headline: string) => `${question}: ${headline}`,
     actions: '보고서 작업',
     print: '인쇄',
     printHint:

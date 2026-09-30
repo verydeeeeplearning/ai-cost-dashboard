@@ -14,6 +14,25 @@ async function renderChart(settings = {}) {
 }
 
 describe('CrossoverChart', () => {
+  it('곡선 끝 이름표 앞에 곡선과 같은 색의 표지를 둔다', async () => {
+    // Act
+    const { container } = await renderChart()
+
+    // Assert
+    const swatches = [...container.querySelectorAll('[data-end-swatch]')]
+    expect(swatches.map((node) => node.getAttribute('data-end-swatch')).toSorted()).toEqual(
+      [...container.querySelectorAll('[data-end-label]')]
+        .map((node) => node.getAttribute('data-end-label'))
+        .toSorted(),
+    )
+    expect(swatches.length).toBeGreaterThan(0)
+    for (const swatch of swatches) {
+      const optionId = swatch.getAttribute('data-end-swatch')
+      const path = container.querySelector(`path[data-series="${optionId}"]`) as SVGElement
+      expect((swatch as SVGElement).style.fill).toBe(path.style.stroke)
+    }
+  })
+
   it('사용량 축과 금액 축을 로그 눈금으로 표시한다', async () => {
     // Act
     const { container } = await renderChart()

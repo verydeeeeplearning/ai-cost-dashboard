@@ -1,10 +1,11 @@
-import type { CostValueDto, RatioDto } from '@/application/dtos/common'
+import type { CostValueDto, MoneyDto, RatioDto } from '@/application/dtos/common'
 import type { ReportDto, ResultCurrencyDto } from '@/application/dtos/report'
 import { COPY, PRICING_CONDITION_LABELS } from '@/presentation/copy'
 import { assumptionDecisionOf } from './assumption-decision'
 import {
   changeRateText,
   costStatusLabel,
+  formatMoney,
   formatMoneyFull,
   groupDigits,
   periodSpanLabel,
@@ -56,23 +57,29 @@ export function reportEvidence(
   return summaryEvidence(report.summary, report.mix, target, labels)
 }
 
+/** 금액 표기 방식이다. full은 전체 금액, compact는 요약 화면과 같은 세 자리 유효숫자다. */
+export type ReportMoneyStyle = 'full' | 'compact'
+
+const moneyText = (money: MoneyDto, style: ReportMoneyStyle) =>
+  style === 'compact' ? formatMoney(money) : formatMoneyFull(money)
+
 /**
  * 보고서의 금액 문자열이다. 산정하지 못한 금액은 금액 대신 상태와 사유를 표기하고, 미산정 합계 중 확인된 부분합은
- * 합계와 구분해 표기한다.
+ * 합계와 구분해 표기한다. 핵심 지표는 compact로 줄여 표기하고, 기간별·업무별 표와 가정 표는 전체 금액으로 표기한다.
  */
-export function reportCostText(cost: CostValueDto): string {
+export function reportCostText(cost: CostValueDto, style: ReportMoneyStyle = 'full'): string {
   if (cost.status === 'calculated') {
-    return formatMoneyFull(cost.value)
+    return moneyText(cost.value, style)
   }
   const text = `${costStatusLabel(cost.status)}(${reasonText(cost)})`
   return cost.status === 'unknown' && cost.knownPartial !== undefined
-    ? `${text} · ${COPY.knownPartial(formatMoneyFull(cost.knownPartial))}`
+    ? `${text} · ${COPY.knownPartial(moneyText(cost.knownPartial, style))}`
     : text
 }
 
 /** 차이 금액 문자열이다. 증가는 + 부호를 붙이고, 산정하지 못한 차이는 상태와 사유를 표기한다. */
-export function reportDeltaText(cost: CostValueDto): string {
-  const text = reportCostText(cost)
+export function reportDeltaText(cost: CostValueDto, style: ReportMoneyStyle = 'full'): string {
+  const text = reportCostText(cost, style)
   return cost.status === 'calculated' && Number(cost.value.amount) > 0 ? `+${text}` : text
 }
 
@@ -143,12 +150,12 @@ export function reportKpis(report: ReportDto): readonly ReportItem[] {
   return [
     {
       label: copy.selected(span),
-      value: reportCostText(summary.budget.cumulative),
+      value: reportCostText(summary.budget.cumulative, 'compact'),
       evidence: { target: 'selected', label: totals.selectedButton },
     },
     {
       label: copy.baseline(baselineName, span),
-      value: reportCostText(summary.savings.baselineCumulative),
+      value: reportCostText(summary.savings.baselineCumulative, 'compact'),
       evidence: { target: 'baseline', label: totals.baselineButton },
     },
     {
@@ -176,13 +183,13 @@ export function reportKpis(report: ReportDto): readonly ReportItem[] {
             value:
               variance.variance.status === 'calculated'
                 ? copy.budgetValue(
-                    reportDeltaText(variance.variance),
-                    formatMoneyFull(variance.budget),
-                    reportCostText(variance.forecast),
+                    reportDeltaText(variance.variance, 'compact'),
+                    formatMoney(variance.budget),
+                    reportCostText(variance.forecast, 'compact'),
                   )
                 : copy.budgetUnknownValue(
-                    reportDeltaText(variance.variance),
-                    formatMoneyFull(variance.budget),
+                    reportDeltaText(variance.variance, 'compact'),
+                    formatMoney(variance.budget),
                   ),
             wide: true,
             evidence: { target: 'budget', label: COPY.kpi.budgetButton } as const,
@@ -194,8 +201,11 @@ export function reportKpis(report: ReportDto): readonly ReportItem[] {
 /** 기준안 대비 차이와 증감률이다. 차이를 산정하지 못하면 증감률도 같은 사유이므로 차이의 상태와 사유만 표기한다. */
 function differenceText(difference: CostValueDto, changeRate: RatioDto): string {
   return difference.status === 'calculated'
-    ? COPY.reportPage.kpis.differenceValue(reportDeltaText(difference), changeRateText(changeRate))
-    : reportDeltaText(difference)
+    ? COPY.reportPage.kpis.differenceValue(
+        reportDeltaText(difference, 'compact'),
+        changeRateText(changeRate),
+      )
+    : reportDeltaText(difference, 'compact')
 }
 
 /** 기간 하나의 비용이다. 예산과 예산 대비 차이는 기간별 예산을 입력했을 때만 있다. */
@@ -274,6 +284,33 @@ export interface ReportStatement {
   readonly question: string
   readonly status: string
   readonly text: StatementText
+}
+
+/** 보고서 결론 절에서 주 결론으로 표시하는 질문이다. 요약 화면의 결론과 같은 질문이다. */
+export const PRIMARY_QUESTION = 'deployment_mix'
+
+/**
+ * 보고서 결론 절의 구성이다. 주 결론은 배포 방식 선택 1개이고, 나머지 질문은 같은 선택 조합의 수치를 반복하므로,
+ * 질문 이름과 결론 문장만 관련 결론 목록에 표시한다. 비용 절감 기회는 추천 조합과의 차이이므로 '추가 절감 기회'로
+ * 표시한다.
+ */
+export function reportConclusions(report: ReportDto): {
+  readonly primary: ReportStatement | undefined
+  readonly related: readonly { readonly questionType: string; readonly text: string }[]
+} {
+  const statements = reportStatements(report)
+  return {
+    primary: statements.find(({ questionType }) => questionType === PRIMARY_QUESTION),
+    related: statements
+      .filter(({ questionType }) => questionType !== PRIMARY_QUESTION)
+      .map(({ questionType, question, text }) => ({
+        questionType,
+        text: COPY.reportPage.relatedConclusion(
+          COPY.reportPage.relatedQuestions[questionType] ?? question,
+          text.headline,
+        ),
+      })),
+  }
 }
 
 export function reportStatements(report: ReportDto): readonly ReportStatement[] {

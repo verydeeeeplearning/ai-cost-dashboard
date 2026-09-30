@@ -169,7 +169,7 @@ describe('chartModel', () => {
     expect(Math.abs((second?.y ?? 0) - (first?.y ?? 0))).toBeGreaterThanOrEqual(16)
   })
 
-  it('곡선 끝 이름표는 14px 이상 벌리고, 차트 아래쪽을 넘으면 위로 옮긴다', () => {
+  it('곡선 끝 이름표는 20px 이상 벌리고, 차트 아래쪽을 넘으면 위로 옮긴다', () => {
     // Arrange: 세 곡선의 마지막 금액이 같고 금액 축의 가장 아래에 있다.
     const tokens = ['1000000000', '100000000000'] as const
     const series = ['a', 'b', 'c'].map((optionId) => ({
@@ -188,7 +188,7 @@ describe('chartModel', () => {
     const positions = model.labels.map(({ y }) => y).toSorted((left, right) => left - right)
     expect(positions).toHaveLength(3)
     positions.slice(1).forEach((y, index) => {
-      expect(y - (positions[index] ?? 0)).toBeGreaterThanOrEqual(14)
+      expect(y - (positions[index] ?? 0)).toBeGreaterThanOrEqual(20)
     })
     expect(Math.max(...positions)).toBeLessThanOrEqual(model.plot.bottom)
   })

@@ -193,15 +193,23 @@ export function CrossoverChart({ view, optionName, width, status }: CrossoverCha
               </text>
             </g>
             {model.labels.map((label) => (
-              <text
-                key={label.optionId}
-                data-end-label={label.optionId}
-                x={model.plot.right + 8}
-                y={label.y + 4}
-                className={styles.endLabel}
-              >
-                {optionName(label.optionId)}
-              </text>
+              <g key={label.optionId}>
+                <circle
+                  data-end-swatch={label.optionId}
+                  cx={model.plot.right + 12}
+                  cy={label.y}
+                  r={4}
+                  style={{ fill: seriesColor(view.series, label.optionId) }}
+                />
+                <text
+                  data-end-label={label.optionId}
+                  x={model.plot.right + 20}
+                  y={label.y + 4}
+                  className={styles.endLabel}
+                >
+                  {optionName(label.optionId)}
+                </text>
+              </g>
             ))}
           </svg>
         ) : (
