@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useState } from 'react'
 import type { CostValueDto, MoneyDto } from '@/application/dtos/common'
 import type {
   AppliedHardwareOptionDto,
@@ -33,6 +33,10 @@ import {
   type HardwareMetric,
   type MeasurementSourceText,
 } from '@/presentation/view-models/hardware-curve-chart'
+import {
+  hardwareConclusionOf,
+  splitHardwareRows,
+} from '@/presentation/view-models/hardware-conclusion'
 import type { HardwareScreenState } from '@/presentation/view-models/hardware-screen-state'
 import {
   recalculationStatus,
@@ -127,6 +131,7 @@ export function HardwareComparisonScreen({
   const [evidenceId, setEvidenceId] = useState<string>()
   const [applying, setApplying] = useState<string>()
   const [applyOutcome, setApplyOutcome] = useState<ApplyOutcome>()
+  const estimatedHeadingId = useId()
 
   useEffect(() => {
     let cancelled = false
@@ -256,7 +261,8 @@ export function HardwareComparisonScreen({
   }
 
   const statusText = recalculationStatus(error, calculating, copy)
-  const rows = orderedRows(view.hardware)
+  const { measured, estimated } = splitHardwareRows(view.hardware)
+  const conclusion = hardwareConclusionOf(view)
   const evidenceRow = view.hardware.find(({ hardwareId }) => hardwareId === evidenceId)
   const sliderMin = Math.floor(Math.min(...spec.series.map(({ range }) => range.min), 1))
   const sliderMax = Math.ceil(
@@ -271,6 +277,11 @@ export function HardwareComparisonScreen({
       <p role="status" aria-label={copy.status} className={styles.srOnly}>
         {statusText}
       </p>
+      {conclusion === undefined ? null : (
+        <section aria-label={copy.conclusion.label} className={styles.conclusion}>
+          <p>{conclusion}</p>
+        </section>
+      )}
       <section aria-label={copy.conditions} className={styles.conditions}>
         <label className={styles.field}>
           <span>{copy.workloadLabel}</span>
@@ -373,6 +384,9 @@ export function HardwareComparisonScreen({
           />
         </div>
         <div className={styles.readouts}>
+          <p className={styles.summaryLine}>
+            {copy.conditionSummary(view.model.name, view.precision.toUpperCase(), view.scenario.id)}
+          </p>
           <p>
             {(view.scenario.selection === 'input' ? copy.scenarioChosen : copy.scenarioMatch)(
               groupDigits(view.scenario.workload.inputTokens),
@@ -474,8 +488,8 @@ export function HardwareComparisonScreen({
           {canApply ? (
             <ApplyResult outcome={applyOutcome} onDismiss={() => setApplyOutcome(undefined)} />
           ) : null}
-          <ul className={styles.rows}>
-            {rows.map((row) => (
+          <ul aria-label={copy.measuredList} className={styles.rows}>
+            {orderedRows(measured).map((row) => (
               <HardwareValueRow
                 key={row.hardwareId}
                 row={row}
@@ -499,6 +513,39 @@ export function HardwareComparisonScreen({
               />
             ))}
           </ul>
+          {estimated.length === 0 ? null : (
+            <section aria-labelledby={estimatedHeadingId} className={styles.estimated}>
+              <h4 id={estimatedHeadingId} className={styles.estimatedHeading}>
+                {copy.estimatedHeading}
+              </h4>
+              <p className={styles.note}>{copy.estimatedNote}</p>
+              <ul aria-label={copy.estimatedHeading} className={styles.rows}>
+                {estimated.map((row) => (
+                  <HardwareValueRow
+                    key={row.hardwareId}
+                    row={row}
+                    measurementSource={hardwareMeasurementSource(row, view.source.name)}
+                    setting={settings.hardware?.[row.hardwareId] ?? {}}
+                    onChange={updateHardware}
+                    onShowEvidence={setEvidenceId}
+                    {...(canApply && isApplicable(row)
+                      ? {
+                          apply: {
+                            label: copy.applyLabel(
+                              row.name,
+                              view.workloads.find(({ id }) => id === view.workloadId)?.name ??
+                                view.workloadId,
+                            ),
+                            busy: applying !== undefined || calculating,
+                            onApply: () => void apply(row.hardwareId, view),
+                          },
+                        }
+                      : {})}
+                  />
+                ))}
+              </ul>
+            </section>
+          )}
         </section>
         <footer className={styles.sources}>
           <p>

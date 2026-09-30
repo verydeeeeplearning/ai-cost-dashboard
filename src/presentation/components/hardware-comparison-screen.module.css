@@ -40,6 +40,7 @@
 
 .field select,
 .field input {
+  min-width: 0;
   font: inherit;
   font-size: 13.5px;
   padding: 6px 8px;
@@ -484,4 +485,38 @@
 
 .drawerSources p {
   margin: 0;
+}
+
+/* 비교 결론은 조건 띠 위의 1줄이다. 곡선을 읽기 전에 API와 측정 하드웨어의 월 비용 비교를 먼저 보여준다. */
+.conclusion {
+  padding: 12px 16px;
+  border-radius: var(--card-radius);
+  border: 1px solid var(--line);
+  background: var(--accent-weak);
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.conclusion p {
+  margin: 0;
+}
+
+/* 선택 상자의 문구가 잘려도 선택한 조건 전체를 읽을 수 있도록 요약 줄에 표시한다. */
+.summaryLine {
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.estimated {
+  display: grid;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-strong);
+}
+
+.estimatedHeading {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 700;
 }

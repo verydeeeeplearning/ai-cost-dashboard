@@ -73,6 +73,12 @@ test.describe('GPU 하드웨어 비교 화면', () => {
       'data-hardware',
       'gb300',
     )
+    await expect(page.getByRole('region', { name: '비교 결론' })).toHaveText(
+      '이 조건에서는 Open API · Balanced의 월 비용이 가장 낮다. 가장 낮은 측정 하드웨어 GB300 NVL72보다 월 $31,019.04 낮다.',
+    )
+    await expect(
+      page.getByRole('list', { name: '추정값 대안' }).locator('li[data-hardware]'),
+    ).toHaveCount(1)
     await expect(row(page, 'gb300')).toContainText('GPU 4개$50,882.40/월')
     await expect(row(page, 'a100')).toContainText('추정 처리량')
     await expect(chartText(page, 'GPU당 처리량(토큰/초)')).toBeVisible()

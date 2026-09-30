@@ -98,10 +98,11 @@ function setup(
 }
 
 const valuesPanel = () => screen.getByRole('region', { name: /운영점 .*토큰\/초에서 읽은 값/ })
-const rowNames = () =>
-  within(valuesPanel())
+const listNames = (name: string) =>
+  within(within(valuesPanel()).getByRole('list', { name }))
     .getAllByRole('listitem')
     .map((item) => item.getAttribute('data-hardware'))
+const rowNames = () => listNames('측정 곡선 하드웨어의 월 비용 순서')
 
 describe('HardwareComparisonScreen 조건과 그래프', () => {
   it('조건 막대에 대상 업무, 모델, 측정 길이, 정밀도, 운영점 입력(숫자와 슬라이더)을 표시한다', async () => {
@@ -225,7 +226,7 @@ describe('HardwareComparisonScreen 운영점 값', () => {
     // Assert
     const panel = await screen.findByRole('region', { name: 'GPU 하드웨어 곡선' })
     expect(within(panel).getByRole('region', { name: '운영점 30토큰/초에서 읽은 값' })).toBeTruthy()
-    expect(rowNames()).toEqual(['b200', 'a100', 'h100'])
+    expect(rowNames()).toEqual(['b200', 'h100'])
     const b200 = within(valuesPanel()).getAllByRole('listitem')[0] as HTMLElement
     expect(within(b200).getByText('GPU 15개')).toBeTruthy()
     expect(within(b200).getByText('$44,800/월')).toBeTruthy()
@@ -242,8 +243,8 @@ describe('HardwareComparisonScreen 운영점 값', () => {
 
     // Assert: B200은 80에서 425토큰/초라 GPU 48개가 필요하고, H100의 측정 범위는 20~40이다.
     await screen.findByRole('region', { name: '운영점 80토큰/초에서 읽은 값' })
-    expect(rowNames()).toEqual(['a100', 'b200', 'h100'])
-    const h100 = within(valuesPanel()).getAllByRole('listitem')[2] as HTMLElement
+    expect(rowNames()).toEqual(['b200', 'h100'])
+    const h100 = within(valuesPanel()).getAllByRole('listitem')[1] as HTMLElement
     expect(within(h100).getByText('측정 범위 밖(20~40토큰/초)')).toBeTruthy()
   })
 
@@ -322,6 +323,37 @@ describe('HardwareComparisonScreen 운영점 값', () => {
     }
   })
 
+  it('추정 처리량 하드웨어는 측정 곡선 하드웨어의 순위에 넣지 않고, 별도의 추정값 대안 목록에 표시한다', async () => {
+    // Arrange
+    setup()
+
+    // Assert
+    await screen.findByRole('region', { name: '운영점 30토큰/초에서 읽은 값' })
+    expect(rowNames()).not.toContain('a100')
+    expect(within(valuesPanel()).getByRole('heading', { name: '추정값 대안' })).toBeTruthy()
+    expect(listNames('추정값 대안')).toEqual(['a100'])
+  })
+
+  it('화면 위쪽에 같은 등급 API와 가장 낮은 측정 하드웨어의 월 비용 비교를 결론 문장으로 표시한다', async () => {
+    // Arrange
+    setup()
+
+    // Assert: API $30,000은 B200 $44,800보다 월 $14,800 낮다.
+    const conclusion = await screen.findByRole('region', { name: '비교 결론' })
+    expect(conclusion).toHaveTextContent(
+      '이 조건에서는 API api-balanced의 월 비용이 가장 낮다. 가장 낮은 측정 하드웨어 B200보다 월 $14,800 낮다.',
+    )
+  })
+
+  it('조건 요약 줄에 선택한 모델과 측정 길이의 전체 이름을 표시한다', async () => {
+    // Arrange
+    setup()
+
+    // Assert
+    const conditions = await screen.findByRole('region', { name: '비교 조건' })
+    expect(within(conditions).getByText('선택 조건: Alpha-Bench · FP8 · 1k/1k')).toBeTruthy()
+  })
+
   it('같은 등급 API 대안의 월 비용을 비교 기준으로 표시한다', async () => {
     // Arrange
     setup()
@@ -345,7 +377,8 @@ describe('HardwareComparisonScreen 그래프를 불러오지 못한 경우', () 
       ),
     ).toBeTruthy()
     expect(valuesPanel()).toBeTruthy()
-    expect(rowNames()).toEqual(['b200', 'a100', 'h100'])
+    expect(rowNames()).toEqual(['b200', 'h100'])
+    expect(listNames('추정값 대안')).toEqual(['a100'])
   })
 })
 

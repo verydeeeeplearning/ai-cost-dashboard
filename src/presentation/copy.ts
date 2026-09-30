@@ -1255,6 +1255,21 @@ export const COPY = {
         .join(' '),
     rangeOf: (name: string, from: string, to: string) => `${name} ${from}~${to}`,
     conditions: '비교 조건',
+    conditionSummary: (model: string, precision: string, scenario: string) =>
+      `선택 조건: ${model} · ${precision} · ${scenario}`,
+    conclusion: {
+      label: '비교 결론',
+      apiLower: (api: string, hardware: string, difference: string) =>
+        `이 조건에서는 ${api}의 월 비용이 가장 낮다. 가장 낮은 측정 하드웨어 ${hardware}보다 월 ${difference} 낮다.`,
+      hardwareLower: (hardware: string, api: string, difference: string) =>
+        `이 조건에서는 측정 하드웨어 ${hardware}의 월 비용이 가장 낮다. 같은 등급 API ${api}보다 월 ${difference} 낮다.`,
+      same: (hardware: string, api: string) =>
+        `이 조건에서는 측정 하드웨어 ${hardware}의 월 비용과 같은 등급 API ${api}의 월 비용이 같다.`,
+    },
+    measuredList: '측정 곡선 하드웨어의 월 비용 순서',
+    estimatedHeading: '추정값 대안',
+    estimatedNote:
+      '측정 곡선이 없어 추정 처리량으로 계산했으므로, 측정 하드웨어의 순위에 포함하지 않는다.',
     workloadLabel: '대상 업무',
     workloadOption: (name: string, tokens: string) => `${name} (${tokens}/월)`,
     modelLabel: '모델',
