@@ -1825,7 +1825,7 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 
 **RED**
 
-- [ ] Test 4.7: `test/unit/infrastructure/ingestion/aws-pricing-connector.test.ts`. 호출 리전·제품 리전, GPU SKU·테넌시·OS·선납·OnDemand/Reserved·NextToken·권한 오류를 검증한다.
+- [x] Test 4.7: `test/unit/infrastructure/ingestion/aws-pricing-connector.test.ts`. 호출 리전·제품 리전, GPU SKU·테넌시·OS·선납·OnDemand/Reserved·NextToken·권한 오류를 검증한다.
 
 **GREEN**
 
@@ -1833,7 +1833,7 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 
 **REFACTOR**
 
-- [ ] Task 4.9: SDK를 AWS 어댑터에 제한하고, 다중 재시도를 제거한다. 전체 EC2 원문 다운로드와 가격보다 넓은 IAM 권한을 사용하지 않는다.
+- [x] Task 4.9: SDK를 AWS 어댑터에 제한하고, 다중 재시도를 제거한다. 전체 EC2 원문 다운로드와 가격보다 넓은 IAM 권한을 사용하지 않는다.
 
 #### 4-4 공식 가격 HTML 어댑터
 
@@ -2769,3 +2769,6 @@ Overall: 14%(29/210). 계획 작성과 외부 공개 문서 조사는 구현 체
 - 4-6 GREEN(시스템 행위자): 예약 수집의 감사 행위자는 시스템 `catalog_cron`이다. 도메인 행위자 형식과 감사 표의 CHECK에 추가했고, 마이그레이션 0012(`0012_catalog_cron_actor.sql`)는 제약 1개만 교체한다.
 - 4-6 Task 4.18 남은 항목: `vercel.json`의 일일 Cron 등록(D5 기준 UTC 00시대, 예를 들어 `10 0 * * *`)과 Production 환경 변수 `CRON_SECRET`, `INGESTION_CRON_ENABLED=true` 등록은 사용자 승인 뒤 적용한다. 따라서 코드가 준비되어도 승인 전에는 예약 수집이 실행되지 않으며, Task 4.18은 미완료로 유지한다. 또한 0012의 운영 적용은 main 반영(운영 배포) 때 실행된다.
 - 4-6 REFACTOR(Task 4.19): Cron 키 비교는 SHA-256 해시의 시간 일정 비교를 사용하고, 오류 응답과 로그에 키를 포함하지 않는다. 실패한 출처는 해당 실행의 상태와 오류 코드만 바꾸며, 성공한 후보와 현재 가격 포인터를 삭제하거나 바꾸지 않는다. 불완전 범위는 partial의 커서와 not_started 실행으로 남아, 다음 호출이나 I5가 이어서 수집한다.
+- 4-3 RED: `aws-pricing-connector.test.ts`(21개)는 어댑터 모듈이 없어 불러오기 단계에서 실패했다. fixture는 AWS Price List의 공개 필드 구조(product.attributes, terms.OnDemand·Reserved, priceDimensions)와 합성 값으로 작성했다.
+- 4-3 GREEN(Task 4.8 로컬 부분): `@aws-sdk/client-pricing` 3.1143.0(Apache-2.0, Node 20 이상)을 정확한 버전으로 추가했다. `AwsPricingConnector`는 호출 리전 us-east-1에서 GetProducts를 요청하고, 제품 리전(ap-northeast-2, ap-southeast-1)과 GPU 인스턴스 3개(p5.48xlarge, p5e.48xlarge, p4d.24xlarge), Linux, 공유 테넌시, 사전 설치 소프트웨어 없음, capacitystatus Used를 필터로 지정한다. 커서는 인스턴스·리전 조합 번호와 NextToken이며, 만료한 NextToken은 같은 조합의 첫 페이지부터 1번 다시 조회한다. 가격은 인스턴스 1대 기준이므로 등록부의 GPU 수를 조건으로 기록하고, 예약은 표준 등급의 선납 없음(시간당)과 전체 선납(선납액)만 기록한다. 부분 선납은 같은 조건 키에서 선납액과 시간당 금액을 함께 표현해야 하므로 제외 사유(PURCHASE_OPTION_NOT_SUPPORTED)로 남긴다. SDK 오류는 이름으로 SOURCE_ACCESS_DENIED, SOURCE_NOT_CONFIGURED, SOURCE_RATE_LIMITED, SOURCE_HTTP_ERROR로 바꾸고, SDK의 원래 메시지는 저장하지 않는다. 실제 공급 SKU와 가격 조건 확인은 AWS 읽기 자격(DEP07)과 사용자 승인 뒤의 연결 시험에서 진행하므로, Task 4.8은 미완료로 유지한다.
+- 4-3 REFACTOR(Task 4.9): SDK는 `src/infrastructure/ingestion/aws/sdk-pricing-client.ts`에서만 가져오고, 재시도는 maxAttempts 1로 제한한다. 전체 EC2 원문 파일 다운로드는 사용하지 않으며, 필요한 IAM 권한은 `pricing:GetProducts` 1개다.

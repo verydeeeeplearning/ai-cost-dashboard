@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { CatalogSourceRecord } from '@/application/platform/ports/ingestion'
+import { AwsPricingConnector } from '@/infrastructure/ingestion/aws/aws-pricing-connector'
 import { AzurePricesConnector } from '@/infrastructure/ingestion/azure/azure-prices-connector'
 import { OpenRouterConnector } from '@/infrastructure/ingestion/openrouter/openrouter-connector'
 import { RegisteredSourceConnectors } from '@/infrastructure/ingestion/registered-source-connectors'
@@ -24,6 +25,7 @@ describe('등록 출처의 커넥터 선택(2C 4-5)', () => {
     expect(connectors.connectorFor(source('azure-retail-prices'))).toBeInstanceOf(
       AzurePricesConnector,
     )
+    expect(connectors.connectorFor(source('aws-price-list'))).toBeInstanceOf(AwsPricingConnector)
     expect(connectors.connectorFor(source('manual_upload'))).toBeNull()
     expect(connectors.connectorFor(source('constructor'))).toBeNull()
   })

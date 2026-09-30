@@ -25,6 +25,28 @@ export const AZURE_REGIONS: readonly string[] = Object.freeze([
   'southeastasia',
 ])
 
+/** AWS 가격 API(GetProducts)를 호출하는 리전이다. 가격 API는 일부 리전에서만 제공하며, 제품 리전과 다르다. */
+export const AWS_PRICING_CALL_REGION = 'us-east-1'
+
+/** AWS에서 수집하는 GPU 인스턴스다. GPU 수는 인스턴스 공개 사양이며, 응답에서 추정하지 않는다. */
+export interface AwsGpuInstance {
+  readonly instanceType: string
+  readonly hardwareId: string
+  readonly gpusPerUnit: number
+}
+
+export const AWS_GPU_INSTANCES: readonly AwsGpuInstance[] = Object.freeze([
+  { instanceType: 'p5.48xlarge', hardwareId: 'h100', gpusPerUnit: 8 },
+  { instanceType: 'p5e.48xlarge', hardwareId: 'h200', gpusPerUnit: 8 },
+  { instanceType: 'p4d.24xlarge', hardwareId: 'a100', gpusPerUnit: 8 },
+])
+
+/** AWS에서 수집하는 제품 리전이다(계획 기본안: 서울, 싱가포르). 실제 공급 여부는 연결 시험에서 확인한다. */
+export const AWS_PRODUCT_REGIONS: readonly string[] = Object.freeze([
+  'ap-northeast-2',
+  'ap-southeast-1',
+])
+
 /**
  * 서버 출처 등록부다. 출처 행의 connectorType만 이 등록부의 키로 사용하고, 요청 origin, 경로, 키 참조는 이
  * 파일에서만 정한다. 따라서 DB 행, 사용자 입력, 외부 응답은 요청 주소나 서버 환경 변수를 선택하지 못한다.

@@ -3,6 +3,8 @@ import type {
   SourceConnector,
   SourceConnectorResolver,
 } from '@/application/platform/ports/source-connector'
+import { AwsPricingConnector } from './aws/aws-pricing-connector'
+import { SdkPricingClient } from './aws/sdk-pricing-client'
 import { AzurePricesConnector } from './azure/azure-prices-connector'
 import { SourceHttpClient, type SourceHttpClientOptions } from './http/source-http-client'
 import { OpenRouterConnector } from './openrouter/openrouter-connector'
@@ -21,6 +23,9 @@ export class RegisteredSourceConnectors implements SourceConnectorResolver {
   constructor(private readonly options: SourceHttpClientOptions = {}) {}
 
   connectorFor(source: CatalogSourceRecord): SourceConnector | null {
+    // AWS는 HTTP 등록 범위 대신 공식 SDK와 등록부의 호출 리전을 사용한다.
+    if (source.connectorType === 'aws-price-list')
+      return new AwsPricingConnector(new SdkPricingClient())
     const endpoint = sourceEndpointOf(source.connectorType)
     const factory = Object.hasOwn(FACTORIES, source.connectorType)
       ? FACTORIES[source.connectorType]
