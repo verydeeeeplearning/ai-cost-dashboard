@@ -242,6 +242,101 @@ describe('집계기 교차 검증 예약 실행(2D 7-4)', () => {
   })
 })
 
+describe('예약 확인의 경계 조건(2D 7-4)', () => {
+  it('적용 기간 밖의 가격은 1차 값에서 제외하고, 공개 발행 버전이 없으면 1차 값 없이 보고서를 만든다', async () => {
+    // Arrange
+    const outOfRange = [
+      price({ id: 'future', effectiveFrom: '2026-11-01', effectiveDateStatus: 'confirmed' }),
+      price({ id: 'expired', effectiveUntil: '2026-10-01' }),
+    ]
+    const empty: PublishedPriceReader = {
+      currentPublicReleaseId: async () => null,
+      releasePrices: async () => null,
+    }
+
+    // Act
+    const excluded = await new RunAggregatorCrossCheck({
+      prices: reader(outOfRange),
+      feeds: [feed('litellm', [])],
+      checks: store(),
+      clock: clock(),
+    }).execute(NOW, DEADLINE)
+    const noRelease = await new RunAggregatorCrossCheck({
+      prices: empty,
+      feeds: [feed('litellm', [])],
+      checks: store(),
+      clock: clock(),
+    }).execute(NOW, DEADLINE)
+
+    // Assert
+    expect(excluded.summary).toMatchObject({ releaseId: 'pub-1', primaryPrices: 0 })
+    expect(noRelease.summary).toMatchObject({ releaseId: null, primaryPrices: 0 })
+  })
+
+  it('다른 요청이 먼저 저장하면 이미 완료로 반환하고, 요약이 없는 이전 보고서는 빈 요약으로 반환한다', async () => {
+    // Arrange
+    const racing = { ...store(), save: async () => false }
+    const legacy = store()
+    await legacy.save('aggregator_cross_check', '2026-10-01', { report: {} })
+
+    // Act
+    const lost = await new RunAggregatorCrossCheck({
+      prices: reader(),
+      feeds: [feed('litellm', [])],
+      checks: racing,
+      clock: clock(),
+    }).execute(NOW, DEADLINE)
+    const old = await new RunAggregatorCrossCheck({
+      prices: reader(),
+      feeds: [feed('litellm', [])],
+      checks: legacy,
+      clock: clock(),
+    }).execute(NOW, DEADLINE)
+    const modelLost = await new CheckModelPerformanceSource({
+      source: { fingerprint: async () => ({ sha256: 'a', bytes: 1, retrievedAt: '' }) },
+      bundled: async () => ({ snapshotId: 's', sha256: 'a' }),
+      checks: racing,
+      clock: clock(),
+    }).execute(NOW, DEADLINE)
+
+    // Assert
+    expect(lost.outcome).toBe('already_completed')
+    expect(old).toMatchObject({ outcome: 'already_completed', summary: {} })
+    expect(modelLost).toMatchObject({ outcome: 'already_completed', summary: { changed: false } })
+  })
+
+  it('성능 자료 확인도 남은 시간이 부족하면 시작하지 않고, 조회 실패는 오류 코드로 반환한다', async () => {
+    // Arrange
+    const failing = Object.assign(new Error('x'), { code: 'EPOCH_REQUEST_FAILED' })
+
+    // Act
+    const late = await new CheckModelPerformanceSource({
+      source: { fingerprint: async () => ({ sha256: 'a', bytes: 1, retrievedAt: '' }) },
+      bundled: async () => ({ snapshotId: 's', sha256: 'a' }),
+      checks: store(),
+      clock: clock(DEADLINE.getTime()),
+    }).execute(NOW, DEADLINE)
+    const failed = await new CheckModelPerformanceSource({
+      source: {
+        fingerprint: async () => {
+          throw failing
+        },
+      },
+      bundled: async () => ({ snapshotId: 's', sha256: 'a' }),
+      checks: store(),
+      clock: clock(),
+    }).execute(NOW, DEADLINE)
+
+    // Assert
+    expect(late.outcome).toBe('not_started')
+    expect(failed).toEqual({
+      checkType: 'model_performance_source',
+      outcome: 'error',
+      errorCode: 'EPOCH_REQUEST_FAILED',
+    })
+  })
+})
+
 describe('모델 성능 자료 변경 확인 예약 실행(2D 7-4)', () => {
   it('Epoch AI 원문 해시가 번들 최신 스냅숏과 다르면 변경으로 기록하고, 같은 날짜에는 다시 조회하지 않는다', async () => {
     // Arrange

@@ -123,6 +123,52 @@ describe('집계기 교차 검증(2D 7-4, Test 7.10)', () => {
     ])
   })
 
+  it('0원 1차 값은 비교하지 않고, 경고는 비교 키 순서이며, 같은 수의 집계기가 일치한 값이 둘이면 낮은 값을 사용한다', () => {
+    // Arrange
+    const prices = [
+      primary('Zeta', 'llama-3.3-70b', '1'),
+      primary('Alpha', 'llama-3.3-70b', '1'),
+      primary('Free', 'gpt-oss-120b', '0'),
+    ]
+    const observations = [
+      observed('litellm', 'zeta', 'llama-3.3-70b', '2'),
+      observed('litellm', 'alpha', 'llama-3.3-70b', '2'),
+      observed('litellm', 'groq', 'llama-3.3-70b', '0.7'),
+      observed('models-dev', 'groq', 'llama-3.3-70b', '0.7'),
+      observed('openrouter', 'groq', 'llama-3.3-70b', '0.5'),
+      observed('shadeform', 'groq', 'llama-3.3-70b', '0.5'),
+      observed('litellm', 'free', 'gpt-oss-120b', '0.1'),
+    ]
+
+    // Act
+    const report = crossCheckAggregatorPrices(prices, observations)
+
+    // Assert
+    expect(report.warnings.map(({ provider }) => provider)).toEqual(['Alpha', 'Zeta'])
+    expect(report.references.map(({ provider, rate }) => [provider, rate])).toEqual([
+      ['groq', '0.5'],
+    ])
+  })
+
+  it('수동 확인 대상의 값은 집계기 이름 순서이고, 같은 집계기의 값은 낮은 값부터 기록한다', () => {
+    // Act
+    const report = crossCheckAggregatorPrices(
+      [primary('Cerebras', 'llama-3.3-70b', '0.85')],
+      [
+        observed('models-dev', 'groq', 'llama-3.3-70b', '0.79'),
+        observed('litellm', 'groq', 'llama-3.3-70b', '0.6'),
+        observed('litellm', 'groq', 'llama-3.3-70b', '0.59'),
+      ],
+    )
+
+    // Assert
+    expect(report.unresolved[0]!.rates).toEqual([
+      { aggregator: 'litellm', rate: '0.59' },
+      { aggregator: 'litellm', rate: '0.6' },
+      { aggregator: 'models-dev', rate: '0.79' },
+    ])
+  })
+
   it('해석할 수 없는 단가는 비교하지 않는다', () => {
     // Act
     const report = crossCheckAggregatorPrices(

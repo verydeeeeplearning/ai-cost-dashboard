@@ -178,6 +178,35 @@ describe('발행 가격의 GPU 가격 항목 변환(2D 7-3)', () => {
   })
 })
 
+describe('발행 가격 변환의 경계 조건(2D 7-3)', () => {
+  it('약정 없이 선납액만 있는 가격은 제외하고, GPU당 가격이 같은 지역은 지역 이름 순서로 1개를 고르며, 항목은 ID 순서다', () => {
+    // Arrange
+    const revisions = [
+      revision({ id: 'upfront', conditions: { gpusPerUnit: 8, upfrontAmount: '100' } }),
+      revision({ id: 'west', region: 'us-west-2', rate: '48' }),
+      revision({ id: 'east', region: 'us-east-1', rate: '48' }),
+      revision({ id: 'azure', provider: 'Microsoft Azure', channel: 'azure_vm', rate: '80' }),
+      revision({ id: 'crusoe', provider: 'Crusoe', channel: 'crusoe', rate: '30' }),
+    ]
+
+    // Act
+    const entries = gpuPriceEntriesOf(revisions, { today: TODAY, asOf: '2026-09-30' })
+    const merged = mergeReleaseGpuPrices(
+      { catalogId: 'b', sourceNote: '번들', entries: [] },
+      entries,
+      { catalogId: 'gpu-prices-release-p', releaseId: 'p', publishedAt: '2026-09-30T00:00:00Z' },
+    )
+
+    // Assert
+    expect(entries.map(({ id, sourceRef }) => `${id} ${sourceRef}`)).toEqual([
+      'aws-h100-on-demand price-revision:east',
+      'crusoe-h100-on-demand price-revision:crusoe',
+      'microsoft-azure-h100-on-demand price-revision:azure',
+    ])
+    expect(merged!.entries.map(({ id }) => id)).toEqual(entries.map(({ id }) => id))
+  })
+})
+
 describe('번들 GPU 가격 목록과 발행 가격의 병합(2D 7-3)', () => {
   const bundledEntry = (
     id: string,
