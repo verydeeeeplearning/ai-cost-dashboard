@@ -520,7 +520,7 @@ function AssumptionTable({ report }: { readonly report: ReportDto }) {
               <th scope="col" className={styles.number}>
                 {copy.swing}
               </th>
-              <th scope="col">{copy.decision}</th>
+              <th scope="col">{COPY.assumptions.decisionColumn}</th>
             </tr>
           </thead>
           {/* 가정마다 금액 행 다음에 설명 행을 두어 설명이 표 전체 폭을 사용하고, 두 행을 같은 쪽에 인쇄한다. */}

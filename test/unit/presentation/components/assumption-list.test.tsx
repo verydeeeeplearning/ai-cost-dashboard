@@ -15,12 +15,12 @@ describe('AssumptionList', () => {
     // Assert
     const table = screen.getByRole('table', { name: '확인이 필요한 가정' })
     const [header, first, second] = within(table).getAllByRole('row')
-    expect(header).toHaveTextContent('가정설명원본 위치낮음 값높음 값변화 폭결론 영향')
+    expect(header).toHaveTextContent('가정설명원본 위치낮음 값높음 값변화 폭배포 방식 결론 변경')
     expect(first).toHaveTextContent('직원 수')
     expect(first).toHaveTextContent('$26.5K$44.5K$18K')
     expect(second).toHaveTextContent('GPU당 월 처리량')
     expect(second).toHaveTextContent('Sheet!T1')
-    expect(second).toHaveTextContent('없음')
+    expect(second).toHaveTextContent('변경 없음')
     expect(
       screen.getByText(
         '변화 폭은 가정을 낮음, 기준, 높음 값으로 바꿔 다시 계산한 선택 조합 누적 금액 중 가장 큰 값과 가장 작은 값의 차이다.',
@@ -28,7 +28,7 @@ describe('AssumptionList', () => {
     ).toBeInTheDocument()
   })
 
-  it('선택 조합이나 기준안 금액을 산정하지 못해 우열을 판단할 수 없으면 결론 영향을 없음으로 단정하지 않는다', async () => {
+  it('선택 조합이나 기준안 금액을 산정하지 못해 우열을 판단할 수 없으면 결론 변경 여부를 변경 없음으로 단정하지 않는다', async () => {
     // Arrange
     const { summary } = await summaryFixture(
       syntheticScenario({

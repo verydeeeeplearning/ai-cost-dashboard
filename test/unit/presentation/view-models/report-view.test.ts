@@ -346,12 +346,12 @@ describe('reportAssumptionRows', () => {
       base: first === undefined ? '' : fullText(first.base.total),
       high: first === undefined ? '' : fullText(first.high.total),
       swing: first === undefined ? '' : fullText(first.swing),
-      decision: first?.changesDecision ? '결론 변경' : '결론 유지',
+      decision: first?.changesDecision ? '변경' : '변경 없음',
     })
     expect(row?.base).toBe('$35,520')
   })
 
-  it('선택 조합이나 기준안 금액을 산정하지 못해 우열을 판단할 수 없으면 결론 유지로 단정하지 않는다', async () => {
+  it('선택 조합이나 기준안 금액을 산정하지 못해 우열을 판단할 수 없으면 변경 없음으로 단정하지 않는다', async () => {
     // Arrange
     const { report } = await reportFixture(WITH_UNKNOWN_ANALYSIS)
     expect(

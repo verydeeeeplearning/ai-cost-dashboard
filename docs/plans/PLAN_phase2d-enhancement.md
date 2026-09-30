@@ -162,7 +162,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 
 - [x] 사용자의 이 계획 승인과 F1~F4 결정(2026-09-30)
 - [x] 계획 승인 뒤 HANDOVER, AGENTS.md, 2C 계획의 Notes & Learnings에 2D 계획의 삽입과 변경 결정을 기록하고, 계획 문서와 함께 커밋한다
-- [ ] 작업 브랜치의 품질 명령 통과(시작 기록)
+- [x] 작업 브랜치의 품질 명령 통과(시작 기록, Notes 참고)
 - [ ] 단계 2 시작 전: 사용자의 Artificial Analysis 키 발급, Data Platform Terms 확인(2-0), `.env.local` 등록(키 값은 채팅과 커밋에 포함하지 않는다)
 - [ ] 단계 5 시작 전: 2C 단계 2 완료
 - [ ] 단계 6 시작 전: 2C 단계 3 완료
@@ -252,22 +252,22 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 ### Phase 1: 화면 판단 오류 수정과 기본 접근성
 
 **Goal**: 잘못된 판단으로 이어질 수 있는 표시와 기본 접근성 결함을 수정한다.
-**Status**: Pending
+**Status**: In Progress(1-1 완료)
 
 #### 1-1 결론 영향 표시와 필요 예산 범위(UX-3)
 
 **RED**
 
-- [ ] Test 1.1: `test/unit/presentation/components/assumption-list.test.tsx`. 열 이름이 '배포 방식 결론 변경'이고, 변화 폭이 있는 가정도 결론이 바뀌지 않으면 '변경 없음'으로 표시해야 한다.
-- [ ] Test 1.2: `test/unit/presentation/components/kpi-strip.test.tsx`. 필요 예산 카드가 가정 범위(최소~최대)를 표시해야 한다. 범위는 기존 민감도 결과에서 계산한다.
+- [x] Test 1.1: `test/unit/presentation/components/assumption-list.test.tsx`. 열 이름이 '배포 방식 결론 변경'이고, 변화 폭이 있는 가정도 결론이 바뀌지 않으면 '변경 없음'으로 표시해야 한다.
+- [x] Test 1.2: `test/unit/presentation/components/kpi-strip.test.tsx`. 필요 예산 카드가 가정 범위(최소~최대)를 표시해야 한다. 범위는 기존 민감도 결과에서 계산한다.
 
 **GREEN**
 
-- [ ] Task 1.3: 가정 표의 열 이름과 문구, 필요 예산 카드의 범위 표시를 추가한다.
+- [x] Task 1.3: 가정 표의 열 이름과 문구, 필요 예산 카드의 범위 표시를 추가한다.
 
 **REFACTOR**
 
-- [ ] Task 1.4: 보고서의 같은 표와 문구를 같은 뷰 모델로 통일한다.
+- [x] Task 1.4: 보고서의 같은 표와 문구를 같은 뷰 모델로 통일한다.
 
 #### 1-2 하드웨어 비교의 추정값 분리와 결론 문장(UX-6, UX-7, UX-8)
 
@@ -719,3 +719,7 @@ Overall: 0%(예상 시간 기준, 전체 78~111시간)
 
 - 2026-09-30 계획 작성: 조사 4건(추론 API 가격, GPU 임대 가격, 파이프라인과 동적 반영, 관점별 UX 검토)과 Artificial Analysis API 문서 확인 결과를 근거로 작성했다. 사용자는 결정 항목 E1~E14의 권장안 전체와 새 계획 문서(2D) 형식을 선택했고, Artificial Analysis 키는 계획 승인 뒤 발급하기로 했다.
 - 2026-09-30 계획 승인: 사용자가 2D 계획과 F1~F4의 권장안을 승인했다. 따라서 작업 브랜치 `codex/phase2c-data-integration`을 계속 사용하고(F1), 2C 계획, HANDOVER, AGENTS.md에 2D 삽입과 변경 결정을 기록했다.
+- 2026-09-30 시작 기록: 928fdbf 기준으로 typecheck, lint, lint:arch, db:check가 통과했다. test:coverage는 테스트 파일 312개, 테스트 3,563개 중 3,561개가 통과했고, 실패 2개는 실행 중에 추가한 1-1의 RED 테스트였다.
+- 2026-09-30 1-1 RED: 실패하는 테스트 3건을 확인했다. 먼저 `assumption-range.test.ts`는 범위 계산 모듈(`assumption-range`)이 없어 불러오기 단계에서 실패했다. 다음으로 `assumption-list.test.tsx`의 표 머리글 시험은 열 이름이 '결론 영향'이라 실패했다. 마지막으로 `kpi-strip.test.tsx`의 범위 시험은 필요 예산 카드에 '가정 범위' 문구가 없어 실패했다.
+- 2026-09-30 1-1 GREEN: `assumptionRangeOf`는 모든 가정의 낮음, 기준, 높음 누적 금액 중 최솟값과 최댓값을 반환하고, 미산정 금액은 제외하며, 통화가 섞이면 범위를 반환하지 않는다. 필요 예산 카드의 설명은 '1년차~3년차 누적 전망 · 가정 범위 $890K~$8.37M' 형식이다. 가정 표의 열 이름은 '배포 방식 결론 변경'이고, 값은 '변경', '변경 없음', '판단할 수 없음'이다.
+- 2026-09-30 1-1 REFACTOR(Task 1.4): 요약 가정 표, 검토 보고서의 가정 표, 저장 보고서의 가정 표가 같은 문구 묶음(`COPY.assumptions.decisionColumn`, `decisions`)과 같은 판정 함수(`assumptionDecisionOf`)를 사용하도록 통일했다. 저장 보고서는 기존에 '있음'과 '없음'만 표시했으므로, 기준 값에서 우열을 판단할 수 없는 경우도 '변경 없음'으로 표시했다. 통일 뒤에는 '판단할 수 없음'으로 표시한다. 판정 함수의 입력 형식은 결과 문서 DTO도 받을 수 있도록 구조 형식으로 넓혔다.

@@ -50,6 +50,47 @@ describe('KpiStrip', () => {
     expect(tile('예산 대비')).toHaveTextContent('예산 $40K보다 11.2% 낮음')
   })
 
+  it('필요 예산 카드에 확인이 필요한 가정의 누적 금액 범위를 함께 표시한다', async () => {
+    // Arrange
+    const { summary } = await summaryFixture()
+    const outcome = (amount: string) => ({
+      total: { status: 'calculated' as const, value: { amount, currency: 'USD' } },
+      preferred: 'selection' as const,
+    })
+    const withRange: DecisionSummaryDto = {
+      ...summary,
+      assumptions: [
+        {
+          assumptionId: 'headcount',
+          label: '직원 수',
+          note: '',
+          low: outcome('890000'),
+          base: outcome('1744731.74'),
+          high: outcome('8370000'),
+          swing: { status: 'calculated', value: { amount: '7480000', currency: 'USD' } },
+          changesDecision: false,
+        },
+      ],
+    }
+
+    // Act
+    await renderStrip(withRange)
+
+    // Assert
+    expect(tile('필요 예산')).toHaveTextContent('가정 범위 $890K~$8.37M')
+  })
+
+  it('가정 범위를 계산할 수 없으면 필요 예산 카드에 범위를 표시하지 않는다', async () => {
+    // Arrange
+    const { summary } = await summaryFixture()
+
+    // Act
+    await renderStrip({ ...summary, assumptions: [] })
+
+    // Assert
+    expect(tile('필요 예산')).not.toHaveTextContent('가정 범위')
+  })
+
   it('카드 제목에 기준안 이름을 표시하고, 기준안보다 낮으면, 부호 대신 절감 문구와 절감 색을 사용한다', async () => {
     // Arrange
     const { summary } = await summaryFixture()

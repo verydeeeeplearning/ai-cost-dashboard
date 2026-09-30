@@ -8,6 +8,8 @@ import {
   storedCostOf,
   storedCostText,
 } from '@/presentation/view-models/stored-report-view'
+import { COPY } from '@/presentation/copy'
+import { assumptionDecisionOf } from '@/presentation/view-models/assumption-decision'
 import { formatLocalDateTime, formatTokens } from '@/presentation/view-models/format'
 import { hardwareReportEntries } from '@/presentation/view-models/hardware-report'
 import { CostValueCell } from '../cost-value-cell'
@@ -235,7 +237,7 @@ export function StoredReportDocument({
                   '기준값의 비용',
                   '높은 값의 비용',
                   '변화 폭',
-                  '결론 변경',
+                  COPY.assumptions.decisionColumn,
                 ].map((label) => (
                   <th scope="col" key={label}>
                     {label}
@@ -262,7 +264,7 @@ export function StoredReportDocument({
                   <td>
                     <StoredCost cost={assumption.swing} />
                   </td>
-                  <td>{assumption.changesDecision ? '있음' : '없음'}</td>
+                  <td>{COPY.assumptions.decisions[assumptionDecisionOf(assumption)]}</td>
                 </tr>
               ))}
             </tbody>

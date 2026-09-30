@@ -10,7 +10,7 @@ import summaryCard from './summary-card.module.css'
 
 /**
  * 확인이 필요한 가정의 표다. 가정마다 설명, 원본 위치, 낮음 값과 높음 값의 누적 금액, 변화 폭,
- * 결론 영향 여부를 한 행에 표시한다. 행 순서는 유스케이스가 정한 변화 폭 순서를 따른다.
+ * 배포 방식 결론의 변경 여부를 한 행에 표시한다. 행 순서는 유스케이스가 정한 변화 폭 순서를 따른다.
  */
 export function AssumptionList({
   assumptions,
@@ -19,11 +19,6 @@ export function AssumptionList({
 }) {
   const headingId = useId()
   const copy = COPY.assumptions
-  const decisionText = {
-    changes: copy.changesDecision,
-    keeps: copy.noDecisionChange,
-    undetermined: copy.undeterminedDecision,
-  }
   return (
     <section aria-labelledby={headingId} className={summaryCard.card}>
       <h3 id={headingId} className={summaryCard.label}>
@@ -64,7 +59,7 @@ export function AssumptionList({
                     <td className={styles.number}>{costText(assumption.high.total)}</td>
                     <td className={styles.number}>{costText(assumption.swing)}</td>
                     <td data-changes={assumption.changesDecision} className={styles.decision}>
-                      {decisionText[assumptionDecisionOf(assumption)]}
+                      {copy.decisions[assumptionDecisionOf(assumption)]}
                     </td>
                   </tr>
                 ))}

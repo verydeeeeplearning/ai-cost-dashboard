@@ -8,9 +8,10 @@ export type AssumptionDecision = 'changes' | 'keeps' | 'undetermined'
  * 기준 값에서 선택 조합이나 기준안 금액을 산정하지 못했다면 세 값 모두 우열을 판단할 수 없으므로, 결론이 유지된다고
  * 표시하지 않는다.
  */
-export function assumptionDecisionOf(
-  assumption: Pick<AssumptionDto, 'changesDecision' | 'base'>,
-): AssumptionDecision {
+export function assumptionDecisionOf(assumption: {
+  readonly changesDecision: boolean
+  readonly base: Pick<AssumptionDto['base'], 'preferred'>
+}): AssumptionDecision {
   if (assumption.changesDecision) {
     return 'changes'
   }

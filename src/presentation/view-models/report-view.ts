@@ -300,7 +300,6 @@ export interface ReportAssumptionRow {
 }
 
 export function reportAssumptionRows(report: ReportDto): readonly ReportAssumptionRow[] {
-  const copy = COPY.reportPage.assumptionsTable
   return report.summary.assumptions.map((assumption) => ({
     assumptionId: assumption.assumptionId,
     label: assumption.label,
@@ -310,6 +309,6 @@ export function reportAssumptionRows(report: ReportDto): readonly ReportAssumpti
     base: reportCostText(assumption.base.total),
     high: reportCostText(assumption.high.total),
     swing: reportCostText(assumption.swing),
-    decision: copy.decisions[assumptionDecisionOf(assumption)],
+    decision: COPY.assumptions.decisions[assumptionDecisionOf(assumption)],
   }))
 }

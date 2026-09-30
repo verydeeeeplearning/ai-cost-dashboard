@@ -2,6 +2,7 @@ import { useId, type ReactNode } from 'react'
 import type { CostValueDto, MoneyDto, RatioDto } from '@/application/dtos/common'
 import type { DecisionSummaryDto } from '@/application/dtos/decision-summary'
 import { COPY } from '@/presentation/copy'
+import { assumptionRangeOf } from '@/presentation/view-models/assumption-range'
 import {
   changeRateText,
   costStatusLabel,
@@ -55,7 +56,7 @@ export function KpiStrip({
       <KpiTile
         label={copy.requiredBudget}
         value={<CostValueCell cost={summary.budget.cumulative} compact />}
-        note={copy.requiredBudgetNote(rangeLabel)}
+        note={requiredBudgetNote(rangeLabel, summary)}
         actions={[evidence('selected', COPY.totalsEvidence.selectedButton)]}
       />
       <KpiTile
@@ -182,6 +183,15 @@ function budgetNote(budget: MoneyDto, rate: RatioDto): string {
     return COPY.kpi.budgetSame(amount)
   }
   return COPY.kpi.budgetNote(amount, directionText(rate))
+}
+
+/** 필요 예산 설명이다. 가정 범위를 계산할 수 있으면 누적 전망 뒤에 범위를 함께 표시한다. */
+function requiredBudgetNote(rangeLabel: string, summary: DecisionSummaryDto): string {
+  const note = COPY.kpi.requiredBudgetNote(rangeLabel)
+  const range = assumptionRangeOf(summary.assumptions)
+  return range === undefined
+    ? note
+    : `${note} · ${COPY.kpi.assumptionRange(formatMoney(range.low), formatMoney(range.high))}`
 }
 
 function costText(cost: CostValueDto): string {
