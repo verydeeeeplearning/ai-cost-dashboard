@@ -20,6 +20,7 @@ const expected: Readonly<Record<string, readonly [number, boolean]>> = {
   ACCOUNT_NOT_READY: [409, true],
   REVISION_CONFLICT: [409, false],
   BASELINE_CONFLICT: [409, false],
+  FX_POLICY_CONFLICT: [409, false],
   INVALID_BASELINE_TRANSITION: [409, false],
   PROJECT_ARCHIVED: [409, false],
   SCENARIO_ARCHIVED: [409, false],

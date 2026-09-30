@@ -64,6 +64,11 @@ export const ERROR_RESPONSES: Readonly<
     retryable: false,
     message: '다른 사용자가 승인 예산을 먼저 변경했다.',
   },
+  FX_POLICY_CONFLICT: {
+    status: 409,
+    retryable: false,
+    message: '다른 사용자가 조직 기본 환율을 먼저 변경했다.',
+  },
   INVALID_BASELINE_TRANSITION: {
     status: 409,
     retryable: false,

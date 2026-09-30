@@ -32,3 +32,4 @@ export {
   referenceRevisionEvidence,
 } from './ingestion'
 export { scheduledChecks } from './scheduled-checks'
+export { organizationFxPolicies } from './fx-policies'

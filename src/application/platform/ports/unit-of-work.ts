@@ -5,7 +5,7 @@ import type { ReferenceDataRepository } from '@/application/ports/reference-data
 import type { CatalogMetadataReader } from './catalog-metadata'
 import type { ReleaseReferenceSources } from './release-references'
 import type { IngestionRepository } from './ingestion'
-import type { FxRevisionStore } from './fx-revisions'
+import type { FxPolicyStore, FxRevisionRepository, FxRevisionStore } from './fx-revisions'
 import type { ChangeSetRepository } from './change-sets'
 import type { CatalogPublicationWriter } from './catalog-publication-writer'
 import type { ActivityReader } from './activity-reader'
@@ -63,10 +63,16 @@ export interface ProjectTransactionalPorts extends IdentityTransactionalPorts {
   readonly publicLinks: PublicLinkRepository
 }
 
+/** 조직 수동 환율과 기본 환율 정책(2C 6-3)은 조직 확인·감사·멱등 기록과 같은 트랜잭션에서 바꾼다. */
+export interface FxTransactionalPorts extends IdentityTransactionalPorts {
+  readonly fxRevisions: FxRevisionRepository
+  readonly fxPolicies: FxPolicyStore
+}
+
 /** 2C의 수집 실행, 원문 근거, 후보, 가격 검토·발행은 조직 자료·감사·멱등 기록과 같은 트랜잭션에서 바꾼다. */
-export interface CatalogTransactionalPorts extends ProjectTransactionalPorts {
+export interface CatalogTransactionalPorts extends ProjectTransactionalPorts, FxTransactionalPorts {
   readonly ingestion: IngestionRepository
-  readonly fxRevisions: FxRevisionStore
+  readonly fxRevisions: FxRevisionRepository
   readonly changeSets: ChangeSetRepository
   readonly publications: CatalogPublicationWriter
 }

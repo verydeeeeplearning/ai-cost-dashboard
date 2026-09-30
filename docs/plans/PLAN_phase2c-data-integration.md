@@ -2074,15 +2074,15 @@ DB 발행으로 이전할 때 번들 스냅숏을 고정한 형식 4 시나리�
 
 **RED**
 
-- [ ] Test 6.7: `test/integration/db/organization-fx-policy.test.ts`·`test/integration/http/exchange-rates.test.ts`. 관리자·범위·같은 조직·예상 fx/generation·양수·날짜·정책 경쟁을 검증한다.
+- [x] Test 6.7: `test/integration/db/organization-fx-policy.test.ts`·`test/integration/http/exchange-rates.test.ts`. 관리자·범위·같은 조직·예상 fx/generation·양수·날짜·정책 경쟁을 검증한다.
 
 **GREEN**
 
-- [ ] Task 6.8: 예정 0010, organizations의 기본 fx FK·generation, UC29~UC31과 L1~L4를 추가한다. 이미 저장한 입력·승인에 소급 적용하지 않는다.
+- [x] Task 6.8: 예정 0010, organizations의 기본 fx FK·generation, UC29~UC31과 L1~L4를 추가한다. 이미 저장한 입력·승인에 소급 적용하지 않는다.
 
 **REFACTOR**
 
-- [ ] Task 6.9: 불변 fx 개정과 가변 조직 기본 선택을 구분하고, 기본 정책 변경을 감사 기록에 남긴다.
+- [x] Task 6.9: 불변 fx 개정과 가변 조직 기본 선택을 구분하고, 기본 정책 변경을 감사 기록에 남긴다.
 
 #### 6-4 환율 선택·기준일·실패 화면
 
@@ -2371,7 +2371,7 @@ D3이 AWS·Azure 우선이면, 7-6·7-7의 공급업체·endpoint·자격·과�
 |  3   | In Progress |     95%     | 2026-09-30 |        |      |
 |  4   | In Progress |     86%     | 2026-09-30 |        |      |
 |  5   | In Progress |    100%     | 2026-09-30 |        |      |
-|  6   | In Progress |     40%     | 2026-10-01 |        |      |
+|  6   | In Progress |     60%     | 2026-10-01 |        |      |
 |  7   | Pending     |     0%      |            |        |      |
 
 Overall: 68%(Test·Task 체크박스 113/166, 2026-09-30 갱신). 계획 작성과 외부 공개 문서 조사는 구현 체크박스에 포함하지 않는다. 진행률은 단계 안의 완료 체크박스 비율이며, Success Criteria·Dependencies·공통 QG는 별도 추적한다. 사용자 승인·실제 계정·운영 배포·태그 항목은 확인 전까지 미완료다.
@@ -2835,3 +2835,6 @@ Overall: 68%(Test·Task 체크박스 113/166, 2026-09-30 갱신). 계획 작성�
 - 6-2 RED(Test 6.4): 입력 검사(개정 ID와 값의 동시 입력, 사용자 입력 환율과의 충돌, 환산하지 않는 시나리오, 값·기준일·제공자), 정규화(같은 값의 같은 계산 키), 계산 적용(선택한 값·기준일·근거, manifest의 개정 ID, USD 원금 유지), 서버 확인(공개 ECB와 같은 조직의 수동 기준, 없는 개정과 다른 조직 개정의 같은 오류, 값·기준일·제공자·방향 불일치, 오래된 기준일의 고정, 새 개정으로 바꾸지 않음) 시험 11개가 실패하는 것을 확인했다.
 - 6-2 GREEN(Task 6.5): 형식 5의 참조 선택에 선택 값(`references.exchangeRate`: `rate`, `asOf`, `provider`)을 추가했다. 기존 필드 `exchangeRateRevisionId`는 그대로 사용하며, 이전 입력은 두 값이 없으므로 저장 형식과 계산 키가 바뀌지 않는다. 표시 통화 환산(`currencyConversionFor`)은 입력에 고정한 값과 기준일을 사용하고 근거 위치를 `fx-revision:<ID>`로 기록하므로, 브라우저와 서버가 같은 값으로 계산하고 계산 중에 최신 환율을 조회하지 않는다. manifest의 `exchangeRateRevisionId`는 선택한 개정 ID다. 서버의 참조 해석(UC04)은 `ReleaseReferenceSources.fxRevision`으로 개정을 읽어, 공개 개정 또는 같은 조직 개정인지와 값·기준일·제공자·방향(1 USD당 표시 통화)이 선택과 같은지 확인한다. D4에 따라 개정의 기준 통화는 USD로 확인한다.
 - 6-2 REFACTOR(Task 6.6): 보고서의 적용 환율(`AppliedExchangeRateDto`)에 선택한 개정(ID, 기준일, 제공자, 근거)을 추가했고, 선택하지 않은 결과에는 속성이 없으므로 기존 결과 해시가 바뀌지 않는다. 예산 승인 스냅숏은 선택한 환율의 기준일을 기록한다. 이전에는 기준정보 환율의 기준일을 기록했으므로, 선택 환율을 사용한 승인에서 기준일이 달라지는 문제를 막았다. 보고서 화면은 'ECB 환율' 또는 '조직 수동 기준'과 기준일, 개정 ID를 표시한다. CSV 내보내기는 환율 열이 없고, JSON 내보내기는 결과 문서의 적용 환율을 그대로 사용하므로 같은 값을 기록한다. 계약 단가의 통화 환산은 가격 선택의 `conversionRates`(발행 시 고정)를 사용하고 표시 환율 선택과 독립이며, 이 구분은 기존 발행 검증 시험이 확인한다. 또한 실제 DB로 공개 ECB 개정을 선택해 저장하는 통합 시험과 `DbReleaseReferences.fxRevision` 시험을 추가했다.
+- 6-3 RED(Test 6.7): DB 시험(정책 없음의 기본값, 예상 개정 비교와 generation 증가, 다른 조직·fx가 아닌 개정의 DB 거부, 범위별 개정 목록의 순서·기준일 상한·개수, ID 조회)과 HTTP 시험(L1 익명 조회·오래된 자료 표시·자료 없음 상태·조건 거부, L3 생성·같은 값 재사용·감사·입력 거부·편집자 403, L2 구성원 조회·비구성원 404, L4 예상 정책 비교·409·감사, 다른 조직·없는 개정의 같은 422)을 작성하고, 모듈이 없어 실패하는 것을 확인했다.
+- 6-3 GREEN(Task 6.8): 마이그레이션 번호는 계획의 '예정 0010'이 아니라 0015(`0015_organization_fx_policies.sql`)다. 또한 `organizations`에 열을 추가하는 대신 별도 테이블 `organization_fx_policies`(조직 ID, 기본 fx 개정 ID·범위 키, generation, 변경자, 변경 시각)를 추가했다. `organizations`(identity 스키마)가 `reference_revisions`(publication 스키마)를 참조하면 스키마 파일 사이에 순환 참조가 생기기 때문이다. 개정 ID와 범위 키의 복합 외래키와 범위 검사로 공개 개정 또는 같은 조직 개정만 저장하고, fx 종류는 트리거가 확인한다. UC29(ReadPublicFxRevisions, ReadOrganizationFx), UC30(CreateOrganizationFx), UC31(SetOrganizationFxPolicy)과 L1~L4(`/api/exchange-rates`, `/api/organizations/{id}/exchange-rates`, `/api/organizations/{id}/exchange-rate-policy`)를 추가했다. L1은 익명·60초 CDN 캐시이고, 기준일이 요청일보다 7일 넘게 오래된 개정은 `stale`로 표시한다. L3은 USD 기준 방향, 양수 값, 요청일 이전 기준일, 1~500자 사유를 확인하고, 같은 값이면 새 개정 없이 기존 개정을 200으로 반환한다. L4의 경쟁은 새 오류 코드 `FX_POLICY_CONFLICT`(409, 현재 개정 ID 포함)로 거부한다. 감사 동작은 `fx.manual_created`(사유 포함)와 `fx.policy_changed`다.
+- 6-3 REFACTOR(Task 6.9): fx 개정은 기존 `reference_revisions`의 불변 규칙(수정·삭제 거부)을 그대로 사용하고, 가변 선택은 정책 테이블의 포인터와 generation으로만 바꾼다. 기본 정책은 새 입력의 기본값을 정하는 용도이며, 저장한 입력은 6-2에 따라 선택한 개정 ID와 값을 그대로 사용하므로 정책 변경이 소급되지 않는다. 새 입력에 기본 정책을 채우는 화면 동작은 6-4에서 연결한다.

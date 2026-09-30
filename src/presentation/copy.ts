@@ -66,6 +66,8 @@ export const AUDIT_ACTION_LABELS = {
   'ingestion.failed': '가격 수집 실패',
   'ingestion.resumed': '가격 수집 재개',
   'fx.revisions_created': '참고 환율 추가',
+  'fx.manual_created': '조직 수동 환율 추가',
+  'fx.policy_changed': '조직 기본 환율 변경',
   'catalog.change_set_created': '가격 변경 세트 생성',
   'catalog.change_set_updated': '가격 변경 세트 수정',
   'catalog.validated': '가격 변경 검증',

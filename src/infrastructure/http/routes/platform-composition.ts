@@ -1,5 +1,6 @@
 import 'server-only'
 import type {
+  FxTransactionalPorts,
   IdentityTransactionalPorts,
   ProjectTransactionalPorts,
   UnitOfWork,
@@ -43,6 +44,11 @@ import {
   type ProjectApiDependencies,
 } from './project-api'
 import { createBudgetApiRoutes, type BudgetApiRouteId } from './budget-api'
+import {
+  createExchangeRateApiRoutes,
+  type ExchangeRateApiDependencies,
+  type ExchangeRateApiRouteId,
+} from './exchange-rate-api'
 import { createPublicLinkApiRoutes, type PublicLinkRouteId } from './public-link-api'
 import { CryptoTokenGenerator } from '@/infrastructure/system/crypto-token-generator'
 import { createImportApiRoute } from './import-api'
@@ -104,6 +110,15 @@ export function publicLinkRoute(id: PublicLinkRouteId): RouteHandler {
   }
 }
 
+let exchangeRateRoutes: ReturnType<typeof createExchangeRateApiRoutes> | null = null
+/** 환율 조회와 조직 환율 정책 경로(L1~L4, 2C 6-3)다. 쓰기 경로는 프로젝트 경로와 같은 멱등 저장소를 사용한다. */
+export function exchangeRateRoute(id: ExchangeRateApiRouteId): RouteHandler {
+  return (request, context) => {
+    exchangeRateRoutes ??= createExchangeRateApiRoutes(exchangeRateDependencies())
+    return exchangeRateRoutes[id](request, context)
+  }
+}
+
 export function budgetRoute(id: BudgetApiRouteId): RouteHandler {
   return (request, context) => {
     budgetRoutes ??= createBudgetApiRoutes(projectDependencies())
@@ -120,6 +135,30 @@ export function projectRoute(id: ProjectApiRouteId): RouteHandler {
 
 function buildProjectRoutes(): ReturnType<typeof createProjectApiRoutes> {
   return createProjectApiRoutes(projectDependencies())
+}
+
+function exchangeRateDependencies(): ExchangeRateApiDependencies {
+  const container = getServerContainer()
+  const database = getDatabase(container.config)
+  const unitOfWork: UnitOfWork<FxTransactionalPorts> = database.ok
+    ? new DrizzleUnitOfWork(database.db)
+    : {
+        run: async () => {
+          throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+        },
+      }
+  const hasher = new Sha256Hasher()
+  return {
+    ...container.routes,
+    ...container.identity(unitOfWork),
+    unitOfWork,
+    requestNow: () => new Date(),
+    ids: new CryptoIdGenerator(),
+    hasher,
+    ...(database.ok
+      ? { idempotency: { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher } }
+      : {}),
+  }
 }
 
 function projectDependencies(): ProjectApiDependencies {

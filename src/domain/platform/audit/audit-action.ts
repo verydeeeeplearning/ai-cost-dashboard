@@ -84,6 +84,8 @@ export const AUDIT_ACTION_SPECS = {
   'ingestion.failed': spec('ingestion_run', ['sourceId', 'pages', 'records', 'errorCode']),
   'ingestion.resumed': spec('ingestion_run', ['sourceId', 'pages']),
   'fx.revisions_created': spec('ingestion_run', ['sourceId', 'created']),
+  'fx.manual_created': spec('fx_revision', ['revisionId', 'rate', 'asOf']),
+  'fx.policy_changed': spec('organization', ['previousRevisionId', 'revisionId', 'generation']),
 } as const satisfies Readonly<Record<string, AuditActionSpecification>>
 
 export type AuditAction = keyof typeof AUDIT_ACTION_SPECS
