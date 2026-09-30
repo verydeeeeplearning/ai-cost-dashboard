@@ -12,6 +12,7 @@ import { ProjectForm, type ProjectFields } from './project-form'
 import { ForkDialog, type ForkFields } from './fork-dialog'
 import { ConfirmDialog } from './confirm-dialog'
 import { RunStatus } from './run-status'
+import { PriceUpdatesPanel, type PriceUpdatesPanelProps } from './comparisons'
 import styles from './platform-projects.module.css'
 
 export interface ProjectDetailProps {
@@ -26,6 +27,8 @@ export interface ProjectDetailProps {
   readonly onFork: (scenario: ScenarioDto, fields: ForkFields) => Promise<void>
   readonly onArchiveScenario: (id: string) => Promise<void>
   readonly onImport?: () => void
+  /** 가격 변경 알림(J4)이다. 조회 전이거나 조회하지 않는 화면에서는 표시하지 않는다. */
+  readonly priceUpdates?: PriceUpdatesPanelProps
 }
 /** 프로젝트의 저장 상태와 실제 시나리오·실행 요약을 표시한다. */
 export function ProjectDetail(props: ProjectDetailProps) {
@@ -113,6 +116,7 @@ export function ProjectDetail(props: ProjectDetailProps) {
             진행 중 {props.project.scenarioCount.active}개 · 보관{' '}
             {props.project.scenarioCount.archived}개
           </p>
+          <Link href={`/projects/${props.project.id}/comparisons`}>저장 비교 보기</Link>
         </section>
         <section className={styles.panel}>
           <h2>최근 저장</h2>
@@ -123,6 +127,7 @@ export function ProjectDetail(props: ProjectDetailProps) {
           </p>
         </section>
       </div>
+      {props.priceUpdates ? <PriceUpdatesPanel {...props.priceUpdates} /> : null}
       <section className={styles.panel}>
         <h2>시나리오</h2>
         {props.scenarios.length === 0 ? (
@@ -236,6 +241,9 @@ export function ProjectDetail(props: ProjectDetailProps) {
         <ForkDialog
           defaultName={forking.name}
           projects={props.targetProjects ?? [props.project]}
+          {...(props.priceUpdates
+            ? { currentReleaseId: props.priceUpdates.updates.currentReleaseId }
+            : {})}
           onClose={() => setForking(null)}
           onFork={(fields) => props.onFork(forking, fields)}
         />

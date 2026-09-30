@@ -51,3 +51,28 @@ function isFieldIssue(value: unknown): value is FieldIssue {
     typeof value.message === 'string'
   )
 }
+
+/** 비교 조건 위반처럼 오류 상세에 담긴 사유 목록이다. API 오류가 아니거나 목록이 없으면 빈 배열이다. */
+export function platformErrorIssues(
+  error: unknown,
+): readonly { readonly code: string; readonly details: Readonly<Record<string, unknown>> }[] {
+  const details = (error as { readonly details?: unknown } | null)?.details
+  const issues =
+    details !== null && typeof details === 'object'
+      ? (details as { readonly issues?: unknown }).issues
+      : undefined
+  if (!Array.isArray(issues)) return []
+  return issues.flatMap((issue: unknown) =>
+    issue !== null && typeof issue === 'object' && 'code' in issue && typeof issue.code === 'string'
+      ? [
+          {
+            code: issue.code,
+            details:
+              'details' in issue && issue.details !== null && typeof issue.details === 'object'
+                ? (issue.details as Record<string, unknown>)
+                : {},
+          },
+        ]
+      : [],
+  )
+}

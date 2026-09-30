@@ -1750,15 +1750,15 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 
 **RED**
 
-- [ ] Test 3.17: `test/unit/presentation/platform/comparisons.test.tsx`·`test/e2e/platform/price-refresh.spec.ts`. 알림→차이→복제→비교 저장·재조회, mixed 변경, 권한·공개 차단·실패 결과 유지를 검증한다.
+- [x] Test 3.17: `test/unit/presentation/platform/comparisons.test.tsx`·`test/e2e/platform/price-refresh.spec.ts`. 알림→차이→복제→비교 저장·재조회, mixed 변경, 권한·공개 차단·실패 결과 유지를 검증한다.
 
 **GREEN**
 
-- [ ] Task 3.18: 프로젝트 알림, comparisons 목록·상세, 복제 창을 연결한다. 기준·대상·같은 조건·다른 조건과 미산정을 표시한다.
+- [x] Task 3.18: 프로젝트 알림, comparisons 목록·상세, 복제 창을 연결한다. 기준·대상·같은 조건·다른 조건과 미산정을 표시한다.
 
 **REFACTOR**
 
-- [ ] Task 3.19: 승인 예산 비교의 표·금액·증감률을 재사용하고, 가격 효과·엔진 효과·전체 전망 차이를 구분한다.
+- [x] Task 3.19: 승인 예산 비교의 표·금액·증감률을 재사용하고, 가격 효과·엔진 효과·전체 전망 차이를 구분한다.
 
 #### 3-7 배포 없는 발행 반영과 정적 경로
 
@@ -2738,3 +2738,7 @@ Overall: 14%(29/210). 계획 작성과 외부 공개 문서 조사는 구현 체
 - 3-5 GREEN(0011): 계획의 0009 번호는 이미 사용했으므로 마이그레이션 번호는 0011이다. `comparisons`와 `comparison_runs`를 추가했다. 연결 행은 조직→프로젝트→시나리오→개정본→실행의 복합 외래키로 같은 프로젝트의 실행만 참조한다(실행 테이블에는 project_id가 없으므로 승인 예산과 같은 연쇄 방식을 사용했다). 위치 0~9, 기준 실행 부분 고유 인덱스, 커밋 시점 제약 트리거(실행 2~10개, 기준 실행 1개와 baseline_run_id 일치, run_ids와 연결 행 일치)를 적용했고, 두 테이블의 수정·삭제·TRUNCATE는 55000으로 거부한다. drizzle-kit이 외래키를 고유 인덱스보다 먼저 생성해 42830이 발생했으므로, 생성한 SQL에서 비교 테이블의 고유 인덱스를 외래키 앞으로 옮겼다.
 - 3-5 GREEN(UC21~UC23, J1~J4): `CreateStoredComparison`은 실행 수·중복·기준 포함·이름 길이를 먼저 확인하고, 모든 실행이 요청 프로젝트에 속하는지 확인한다(다른 프로젝트는 404). 다음으로 3-4의 비교 가능성과 요청 종류 검사를 적용하며, 위반은 422 VALIDATION_FAILED와 실행별 issues다. 결과는 기간·누적·업무별 차이이고, 참조 fingerprint와 결과 해시를 함께 저장한다. 권한은 새 동작 `comparison.create`(scenario.write)와 기존 `comparison.read`(project.read)이며, 감사 동작 `comparison.created`를 추가했다. `GetPriceUpdates`(J4)는 선택 조합·기준안 대안의 가격 변경·중단과 환율 변경만 알리고, 사용하지 않은 대안만 바뀐 발행은 알리지 않는다. 알림 조회는 쓰기를 하지 않는다.
 - 3-5 REFACTOR(Task 3.16): 실행의 가격 참조와 비교 기준을 만드는 `comparisonFactsOf`를 `use-cases/comparisons/comparison-mappers.ts`로 옮겨 가격 갱신 복제와 저장 비교가 같은 함수를 사용한다. J1 응답과 J2 조회는 같은 `comparisonDetail` DTO를 사용하며, 별도 알림 저장·발송·복제 테이블은 추가하지 않았다.
+- 3-6 RED: `test/unit/presentation/platform/comparisons.test.tsx`(15개)는 화면 모듈이 없어 불러오기 단계에서 실패했고, `project-detail.test.tsx`의 알림·저장 비교 링크 시험 1개는 표시 요소가 없어 실패했다. `test/e2e/platform/price-refresh.spec.ts`는 플랫폼 E2E의 `comparisons` 프로젝트로 등록했다. 로컬 시험 DB의 공개 현재 버전은 시나리오가 사용하는 버전과 같으므로, E2E는 알림 없음 상태와 사용량 가정만 다른 두 실행의 비교 저장·재조회·종류 위반·다른 조직 404를 확인한다. 실제 가격 발행은 모델 목록 가격을 바꾸고 배포 대안 가격은 바꾸지 않으므로, 발행 뒤의 복제·비교는 3-7의 발행 반영 시험과 Task 3.21의 운영 확인에서 다룬다.
+- 3-6 GREEN(Task 3.18): `PriceUpdatesPanel`은 바뀐 대안·중단 대안·환율 변경을 구분하고, 중단 대안이 있거나 쓰기 권한이 없으면 복제를 막는다. 복제는 D15 price_refresh에 현재 공개 버전을 전달하며, 결과는 가격 효과·엔진 효과·전체 전망 차이로 구분한다. 비교 저장은 kind가 있고 비교 차단 사유가 없을 때만 허용하며, NON_PRICE_CHANGE 안내는 저장을 막지 않는다. 복제나 저장에 실패하면 이전 결과를 유지하고 오류를 표시한다. `/projects/[projectId]/comparisons`는 J3 목록과 완료·완전 실행으로 만든 비교 양식을 표시하고, J1 위반은 오류 상세의 issues를 실행 이름과 함께 표시한다. `/comparisons/[comparisonId]`는 J2 DTO를 그대로 표시하며, 두 화면 모두 Clerk 설정이 없는 배포에서는 404다. 복제 창은 가격 갱신 목적의 기본 버전으로 현재 공개 버전을 채운다.
+- 3-6 REFACTOR(Task 3.19): 승인 예산 비교와 저장 비교가 `ComparisonAmountTable`(기준·대상·차이·증감률)과 `comparison-labels.ts`(비교 사유 문구, 종류 이름, 조건 이름, 효과 구분)를 함께 사용한다. 승인 예산의 알 수 없는 사유 문구는 '비교 조건을 확인할 수 없다.'로 통일했다. 오류 상세의 사유 목록은 `platformErrorIssues`로 읽어, 화면이 API 클라이언트 구현에 의존하지 않는다.
+- 3-6 확인: 플랫폼 E2E `comparisons` 프로젝트 2개(Clerk 준비 포함)가 통과했다. 5개 해상도의 비교 상세 캡처(`captures/phase2c-3-6`)에서 가로 넘침이 없었고, 첫 캡처에서 기간별 표와 업무별 표가 붙어 보여 표 사이 간격(`tableStack`)을 추가했다. 프로젝트 상세의 요약 카드는 3개를 유지하고, 저장 비교 링크는 시나리오 카드에 넣었다.

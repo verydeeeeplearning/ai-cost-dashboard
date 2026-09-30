@@ -10,17 +10,15 @@ import type { ProjectDto } from '@/application/platform/dtos/projects'
 import type { ForecastChangeKind, ComparisonIssue } from '@/application/platform/dtos/budgets'
 import { CostValueCell } from '../cost-value-cell'
 import { storedCostOf, storedCostText } from '@/presentation/view-models/stored-report-view'
-import {
-  changeRateText,
-  formatLocalDateTime,
-  formatMoneyFull,
-} from '@/presentation/view-models/format'
+import { formatLocalDateTime, formatMoneyFull } from '@/presentation/view-models/format'
 import { userDisplayName } from '@/presentation/view-models/user-label'
 import { changedInputLabel } from '@/presentation/view-models/project-input-label'
 import { COMPONENT_LABELS } from '@/presentation/copy'
 import { PlatformTable } from './platform-table'
 import { BaselineReasonDialog } from './baseline-reason-dialog'
 import { RunStatus } from './run-status'
+import { ComparisonAmountTable } from './comparison-amount-table'
+import { comparisonIssueText } from '@/presentation/view-models/comparison-labels'
 import styles from './platform-projects.module.css'
 
 export interface BudgetScreenProps {
@@ -43,14 +41,6 @@ const KINDS: Readonly<Record<ForecastChangeKind, string>> = {
   mixed_change: '여러 조건 변경',
 }
 const STATUS = { approved: '승인', superseded: '대체', withdrawn: '철회' } as const
-const ISSUE: Readonly<Record<string, string>> = {
-  INCOMPLETE_RESULT: '미산정 비용이나 완료하지 못한 실행이 있어 비교할 수 없다.',
-  CURRENCY_MISMATCH: '계산 통화가 달라 비교할 수 없다.',
-  HORIZON_MISMATCH: '기간 구성이 달라 비교할 수 없다.',
-  WORKLOAD_SCOPE_MISMATCH: '업무 범위가 달라 비교할 수 없다.',
-  COST_SCOPE_CHANGED:
-    '배포 방식이나 비용 포함 범위가 달라졌다. 차이를 가격만의 효과로 해석할 수 없다.',
-}
 
 /** 서버 비교 DTO를 표시한다. 금액과 비교 가능성을 화면에서 다시 계산하지 않는다. */
 export function BudgetScreen(props: BudgetScreenProps) {
@@ -149,41 +139,25 @@ export function BudgetScreen(props: BudgetScreenProps) {
           {comparison.comparable ? (
             <>
               <p>금액 차이는 계산 통화 {comparison.currency} 기준이다.</p>
-              <PlatformTable label="승인 예산과 전망">
-                <thead>
-                  <tr>
-                    {['기간', '승인 예산', '최근 개정본 전망', '차이', '증감률'].map((label) => (
-                      <th key={label} scope="col">
-                        {label}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    ...comparison.periods,
-                    { ...comparison.cumulative, periodId: 'cumulative', label: '누적' },
-                  ].map((row) => (
-                    <tr key={row.periodId}>
-                      <th scope="row">{row.label}</th>
-                      <td>
-                        <Amount amount={row.baseline} currency={comparison.currency} />
-                      </td>
-                      <td>
-                        <CostValueCell cost={storedCostOf(row.forecast)} />
-                      </td>
-                      <td>
-                        <CostValueCell cost={storedCostOf(row.difference)} signed />
-                      </td>
-                      <td>
-                        {row.changeRate.status === 'not_applicable'
-                          ? '적용 불가 (승인 예산이 0)'
-                          : changeRateText(row.changeRate)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </PlatformTable>
+              <ComparisonAmountTable
+                label="승인 예산과 전망"
+                headers={['승인 예산', '최근 개정본 전망']}
+                notApplicableReason="승인 예산이 0"
+                rows={[
+                  ...comparison.periods,
+                  { ...comparison.cumulative, periodId: 'cumulative', label: '누적' },
+                ].map((row) => ({
+                  key: row.periodId,
+                  label: row.label,
+                  baseline: {
+                    status: 'calculated' as const,
+                    value: { amount: row.baseline, currency: comparison.currency },
+                  },
+                  target: storedCostOf(row.forecast),
+                  difference: storedCostOf(row.difference),
+                  changeRate: row.changeRate,
+                }))}
+              />
               {comparison.notes.map((note) => (
                 <Issue key={note.code} issue={note} />
               ))}
@@ -191,7 +165,7 @@ export function BudgetScreen(props: BudgetScreenProps) {
           ) : (
             <ul>
               {comparison.issues.map((issue) => (
-                <li key={issue.code}>{ISSUE[issue.code] ?? '비교 조건을 확인할 수 없다.'}</li>
+                <li key={issue.code}>{comparisonIssueText(issue.code)}</li>
               ))}
             </ul>
           )}
@@ -374,7 +348,7 @@ function Issue({ issue }: { readonly issue: ComparisonIssue }) {
     : []
   return (
     <details>
-      <summary>{ISSUE[issue.code] ?? '비교 조건이 달라졌다.'}</summary>
+      <summary>{comparisonIssueText(issue.code)}</summary>
       {changes.length ? (
         <ul>
           {changes.map((change, index) => (

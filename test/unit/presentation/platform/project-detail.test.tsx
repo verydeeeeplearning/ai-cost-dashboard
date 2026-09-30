@@ -27,4 +27,36 @@ describe('프로젝트 상세', () => {
     expect(screen.getByRole('button', { name: '새 시나리오' })).toBeDisabled()
     expect(screen.getByRole('button', { name: '보관 해제' })).toBeEnabled()
   })
+  it('가격 변경 알림과 저장 비교 목록 링크를 표시한다(2C-3단계 3-6)', async () => {
+    // Arrange
+    const f = await platformProjectViews()
+
+    // Act
+    render(
+      <ProjectDetail
+        project={f.project}
+        scenarios={[f.scenario]}
+        canWrite
+        onCreateScenario={vi.fn(async () => undefined)}
+        onUpdate={vi.fn(async () => undefined)}
+        onArchive={vi.fn(async () => undefined)}
+        onRestore={vi.fn(async () => undefined)}
+        onFork={vi.fn(async () => undefined)}
+        onArchiveScenario={vi.fn(async () => undefined)}
+        priceUpdates={{
+          updates: { currentReleaseId: 'catalog-2026-10', items: [] },
+          canWrite: true,
+          onRefresh: vi.fn(),
+          onSaveComparison: vi.fn(),
+        }}
+      />,
+    )
+
+    // Assert
+    expect(screen.getByRole('heading', { name: '가격 변경 알림' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '저장 비교 보기' })).toHaveAttribute(
+      'href',
+      `/projects/${f.project.id}/comparisons`,
+    )
+  })
 })

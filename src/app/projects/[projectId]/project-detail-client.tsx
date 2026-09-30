@@ -2,6 +2,11 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import type { ProjectDto, ScenarioDto, SaveResultDto } from '@/application/platform/dtos/projects'
+import type {
+  ComparisonDetailDto,
+  PriceRefreshResultDto,
+  PriceUpdatesDto,
+} from '@/application/platform/dtos/comparisons'
 import { valueOrThrow } from '@/application/errors'
 import { ProjectDetail } from '@/presentation/components/platform/project-detail'
 import { platformScreenError } from '@/presentation/platform/platform-error'
@@ -19,6 +24,7 @@ interface ProjectData {
   readonly project: ProjectDto
   readonly scenarios: readonly ScenarioDto[]
   readonly targets: readonly ProjectDto[]
+  readonly priceUpdates: PriceUpdatesDto
 }
 export function ProjectDetailClient({ projectId }: { readonly projectId: string }) {
   const context = usePlatformOrganization(),
@@ -38,15 +44,16 @@ export function ProjectDetailClient({ projectId }: { readonly projectId: string 
     void context.api
       .request<ProjectDto>(`/api/projects/${projectId}`)
       .then(async (project) => {
-        const [scenarios, targets] = await Promise.all([
+        const [scenarios, targets, priceUpdates] = await Promise.all([
           listAllPages<ScenarioDto>(context.api, `/api/projects/${projectId}/scenarios?status=all`),
           listAllPages<ProjectDto>(
             context.api,
             `/api/projects?organizationId=${project.organizationId}`,
           ),
+          context.api.request<PriceUpdatesDto>(`/api/projects/${projectId}/price-updates`),
         ])
         if (active) {
-          setData({ ownerId, project, scenarios, targets })
+          setData({ ownerId, project, scenarios, targets, priceUpdates })
           setError(null)
           selectPlatformOrganization(project.organizationId)
         }
@@ -61,6 +68,7 @@ export function ProjectDetailClient({ projectId }: { readonly projectId: string 
   const organization = context.me?.organizations.find(
     (item) => item.id === data?.project.organizationId,
   )
+  const canWrite = organization?.permissions.includes('scenario.write') ?? false
   return (
     <PlatformPageGate
       title="프로젝트 상세"
@@ -76,7 +84,43 @@ export function ProjectDetailClient({ projectId }: { readonly projectId: string 
           project={data.project}
           scenarios={data.scenarios}
           targetProjects={data.targets}
-          canWrite={organization?.permissions.includes('scenario.write') ?? false}
+          canWrite={canWrite}
+          priceUpdates={{
+            updates: data.priceUpdates,
+            canWrite: canWrite && data.project.status === 'active',
+            onRefresh: async (item) => {
+              // 가격 갱신 복제(D15)는 원본 입력을 유지하고 현재 공개 가격 버전만 바꾼다.
+              const result = await context.api.request<PriceRefreshResultDto>(
+                `/api/scenarios/${item.scenarioId}/fork`,
+                {
+                  method: 'POST',
+                  body: {
+                    sourceRevisionId: item.revisionId,
+                    purpose: 'price_refresh',
+                    name: `${item.scenarioName.slice(0, 90)} (새 가격)`,
+                    referenceReleaseId: data.priceUpdates.currentReleaseId,
+                  },
+                },
+              )
+              setRefresh((value) => value + 1)
+              return result
+            },
+            onSaveComparison: async (result) => {
+              const { kind, baselineRunId, targetRunId } = result.comparison
+              if (kind === null) return
+              const saved = await context.api.request<ComparisonDetailDto>('/api/comparisons', {
+                method: 'POST',
+                body: {
+                  projectId,
+                  kind,
+                  baselineRunId,
+                  runIds: [baselineRunId, targetRunId],
+                  title: `${result.scenario.name} 가격 갱신 비교`.slice(0, 120),
+                },
+              })
+              router.push(`/comparisons/${saved.id}`)
+            },
+          }}
           onImport={() => setImportOpen(true)}
           onCreateScenario={async (name, mode) => {
             const input = valueOrThrow(

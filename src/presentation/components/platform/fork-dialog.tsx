@@ -14,11 +14,14 @@ export interface ForkFields {
 export function ForkDialog({
   defaultName,
   projects,
+  currentReleaseId,
   onClose,
   onFork,
 }: {
   readonly defaultName: string
   readonly projects: readonly ProjectDto[]
+  /** 가격 갱신 복제의 기본 공개 가격 버전이다. 현재 공개 버전을 알면 입력 없이 복제할 수 있다. */
+  readonly currentReleaseId?: string
   readonly onClose: () => void
   readonly onFork: (fields: ForkFields) => Promise<void>
 }) {
@@ -27,7 +30,7 @@ export function ForkDialog({
     [targetProjectId, setTarget] = useState(
       projects.find((project) => project.status === 'active')?.id ?? '',
     ),
-    [release, setRelease] = useState(''),
+    [release, setRelease] = useState(currentReleaseId ?? ''),
     [pending, setPending] = useState(false),
     [error, setError] = useState<string | null>(null)
   return (
