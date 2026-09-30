@@ -34,6 +34,33 @@ describe('플랫폼 API 클라이언트', () => {
     expect(options.headers).not.toHaveProperty('Authorization')
   })
 
+  it('가격 관리·근거·감사·철회 API에는 /api/catalog 경로여도 세션 토큰을 보낸다', async () => {
+    // Arrange
+    const getToken = vi.fn().mockResolvedValue('session-token')
+    const fetcher = vi.fn().mockImplementation(async () => ok({}))
+    const client = new PlatformApiClient({ getToken, fetcher, createKey: () => 'key-1' })
+
+    // Act
+    for (const path of [
+      '/api/catalog/change-sets?scope=public',
+      '/api/catalog/audit?scope=public',
+      '/api/catalog/evidence/00000000-0000-4000-8000-000000000701/summary',
+    ])
+      await client.request(path)
+    await client.request('/api/catalog/change-sets', { method: 'POST', body: {} })
+    await client.request('/api/catalog/releases/pub-20260930-abc/withdraw', {
+      method: 'POST',
+      body: {},
+    })
+
+    // Assert
+    expect(fetcher).toHaveBeenCalledTimes(5)
+    for (const [, options] of fetcher.mock.calls)
+      expect((options as RequestInit).headers).toMatchObject({
+        Authorization: 'Bearer session-token',
+      })
+  })
+
   it('보호 API에 Bearer 토큰을 보내고, 401이면 새 토큰으로 한 번 재시도한다', async () => {
     const getToken = vi.fn().mockResolvedValueOnce('old-token').mockResolvedValueOnce('new-token')
     const fetcher = vi

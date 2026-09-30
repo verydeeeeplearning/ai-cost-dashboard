@@ -1,4 +1,10 @@
-import type { ChangeSetDto } from '@/application/platform/dtos/change-sets'
+import type {
+  CatalogAuditEventDto,
+  ChangeSetDetailDto,
+  ChangeSetPageDto,
+  ChangeSetSummaryDto,
+  CursorPageDto,
+} from '@/application/platform/dtos/catalog-management'
 import { PlatformError } from '@/application/platform/platform-errors'
 import type { ChangeSetSummaryRecord } from '@/application/platform/ports/change-sets'
 import type {
@@ -10,7 +16,6 @@ import { authorize } from '@/domain/platform/access/authorize'
 import type { AuditAction } from '@/domain/platform/audit/audit-action'
 import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import type { ChangeSetStatus } from '@/domain/platform/publication/change-set'
-import type { PriceChange } from '@/domain/platform/publication/price-changes'
 import {
   changeSetDto,
   organizationIdOf,
@@ -20,41 +25,6 @@ import {
 } from './change-set-support'
 
 const PAGE_LIMIT = 50
-
-export interface ChangeSetSummaryDto {
-  readonly id: string
-  readonly scope: ReferenceScope
-  readonly status: ChangeSetStatus
-  readonly baseReleaseId: string
-  readonly note: string | null
-  readonly revisionNumber: number
-  readonly changeCount: number
-  readonly validated: boolean
-  readonly blockingCount: number | null
-  readonly warningCount: number | null
-  readonly updatedAt: string
-}
-
-export interface ChangeSetDetailDto extends ChangeSetDto {
-  readonly changes: readonly PriceChange[]
-  readonly createdBy: string
-  readonly createdAt: string
-  readonly updatedAt: string
-}
-
-export interface CatalogAuditEventDto {
-  readonly id: number
-  readonly action: string
-  readonly targetId: string | null
-  readonly actorUserId: string | null
-  readonly occurredAt: string
-  readonly details: Readonly<Record<string, unknown>>
-}
-
-export interface CursorPageDto<T> {
-  readonly items: readonly T[]
-  readonly nextCursor: string | null
-}
 
 /** 가격 관리 화면이 읽는 가격 발행·수집 감사 동작이다. 사용자·프로젝트 감사는 포함하지 않는다. */
 export const CATALOG_AUDIT_ACTIONS: readonly AuditAction[] = [
@@ -129,7 +99,7 @@ export class CatalogQueries {
       readonly status?: ChangeSetStatus
       readonly cursor?: string
     },
-  ): Promise<CursorPageDto<ChangeSetSummaryDto>> {
+  ): Promise<ChangeSetPageDto> {
     requireCatalogManager(context, query.scope)
     const cursor = decodeCursor(query.cursor)
     if (
@@ -149,6 +119,7 @@ export class CatalogQueries {
       const last = page.at(-1)
       return {
         items: page.map(summaryOf),
+        currentReleaseId: await tx.changeSets.currentReleaseId(query.scope),
         nextCursor:
           records.length > PAGE_LIMIT && last !== undefined
             ? encodeCursor([last.header.updatedAt.toISOString(), last.header.id])
@@ -166,6 +137,7 @@ export class CatalogQueries {
       return {
         ...changeSetDto(header, revision, false, approval),
         changes: revision.changes,
+        currentReleaseId: await tx.changeSets.currentReleaseId(header.scope),
         createdBy: header.createdBy,
         createdAt: header.createdAt.toISOString(),
         updatedAt: header.updatedAt.toISOString(),

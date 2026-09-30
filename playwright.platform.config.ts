@@ -108,6 +108,12 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
     {
+      name: 'catalog-management',
+      testMatch: /catalog-management-captures\.spec\.ts/,
+      dependencies: ['clerk-setup'],
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
       name: 'cross-organization',
       testMatch: /cross-organization\.spec\.ts/,
       dependencies: ['clerk-setup'],

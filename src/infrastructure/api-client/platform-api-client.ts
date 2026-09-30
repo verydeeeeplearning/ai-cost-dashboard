@@ -69,7 +69,10 @@ export class PlatformApiClient {
   async request<T = unknown>(path: string, options: PlatformRequestOptions = {}): Promise<T> {
     requireApiPath(path)
     const method = options.method ?? 'GET'
-    const publicCatalog = /^\/api\/catalog(?:\/|\?|$)/.test(path)
+    // 공개 기준정보 조회(현재 버전·모델·버전 목록과 상세)만 토큰 없이 요청한다. 가격 관리·근거·감사·철회는 보호 API다.
+    const publicCatalog =
+      method === 'GET' &&
+      /^\/api\/catalog\/(?:current|models|releases(?:\/[^/?]+)?)(?:\?|$)/.test(path)
     const bootstrap = method === 'POST' && path === '/api/me'
     const mutation = method !== 'GET'
     const key = mutation && !bootstrap ? (options.idempotencyKey ?? this.createKey()) : null

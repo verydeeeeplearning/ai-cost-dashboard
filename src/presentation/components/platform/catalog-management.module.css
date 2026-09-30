@@ -1,0 +1,112 @@
+.scope {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+.scope select {
+  min-width: 220px;
+  padding: 6px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+.summary > div {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.summary dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+.summary dd {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.summary dd.subtle {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+.stack {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.tableSection {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.tableSection h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.tableSection p {
+  margin: 0;
+  color: var(--muted);
+}
+.detail {
+  display: grid;
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.aside {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.facts {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 6px 12px;
+  margin: 0;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.actions {
+  display: grid;
+  gap: 8px;
+}
+.actions h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.actions p {
+  margin: 0;
+  font-size: 14px;
+}
+.body {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.issues {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+@media (max-width: 900px) {
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

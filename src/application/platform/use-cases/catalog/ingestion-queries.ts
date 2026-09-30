@@ -1,9 +1,8 @@
 import { PlatformError } from '@/application/platform/platform-errors'
 import type {
-  CandidateIssue,
-  CatalogSourceRecord,
-  IngestionRunRecord,
-} from '@/application/platform/ports/ingestion'
+  IngestionRunDetailDto,
+  IngestionSourceDto,
+} from '@/application/platform/dtos/catalog-management'
 import type {
   CatalogTransactionalPorts,
   UnitOfWork,
@@ -12,44 +11,6 @@ import type { RequestContext } from '@/application/platform/request-context'
 import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import { requireCatalogManager } from '../publication/catalog-queries'
 import { requireCatalogEditor } from '../publication/change-set-support'
-
-export interface IngestionSourceDto {
-  readonly id: string
-  readonly kind: CatalogSourceRecord['kind']
-  readonly scope: ReferenceScope
-  readonly connectorType: string
-  readonly parserVersion: string
-  readonly enabled: boolean
-  readonly lastRun: {
-    readonly id: string
-    readonly status: IngestionRunRecord['status']
-    readonly recordCount: number
-    readonly finishedAt: string | null
-  } | null
-}
-
-export interface IngestionCandidateDto {
-  readonly id: string
-  readonly logicalKey: string
-  readonly rowLocation: string
-  readonly state: 'pending' | 'included' | 'rejected'
-  readonly issues: readonly CandidateIssue[]
-  readonly payload: Readonly<Record<string, unknown>>
-  readonly evidenceId: string
-}
-
-export interface IngestionRunDetailDto {
-  readonly id: string
-  readonly sourceId: string
-  readonly scope: ReferenceScope
-  readonly trigger: IngestionRunRecord['trigger']
-  readonly status: IngestionRunRecord['status']
-  readonly recordCount: number
-  readonly lastErrorCode: string | null
-  readonly createdAt: string
-  readonly finishedAt: string | null
-  readonly candidates: readonly IngestionCandidateDto[]
-}
 
 /** 수집 출처와 실행 조회다(I1, I4). 공개 범위는 가격 편집 권한, 조직 범위는 계약 관리 권한이 필요하다. */
 export class IngestionQueries {

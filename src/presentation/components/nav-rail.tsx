@@ -43,6 +43,11 @@ export function NavRail({ currentPath, hrefFor, management }: NavRailProps) {
   const canManage =
     management?.isSignedIn &&
     (selectedOrganization?.permissions.includes('membership.manage') ?? false)
+  // 공개 가격은 가격 게시 역할, 조직 계약 단가는 현재 조직의 계약 관리 권한으로 관리한다.
+  const canManageCatalog =
+    management?.isSignedIn === true &&
+    ((management.platformRoles?.includes('price_publisher') ?? false) ||
+      (selectedOrganization?.permissions.includes('contract.manage') ?? false))
   return (
     <nav aria-label={COPY.nav.label} className={styles.rail}>
       <span className={styles.brand}>{COPY.appTitle}</span>
@@ -115,6 +120,13 @@ export function NavRail({ currentPath, hrefFor, management }: NavRailProps) {
                 </li>
               </>
             ) : null}
+            {canManageCatalog ? (
+              <li>
+                <ManagementLink path="/settings/data" currentPath={currentPath} matchPrefix>
+                  {COPY.nav.catalogManagement}
+                </ManagementLink>
+              </li>
+            ) : null}
             {management.isSignedIn ? (
               <li>
                 <ManagementLink path="/account" currentPath={currentPath}>
@@ -144,18 +156,18 @@ export function NavRail({ currentPath, hrefFor, management }: NavRailProps) {
 function ManagementLink({
   path,
   currentPath,
+  matchPrefix = false,
   children,
 }: {
   readonly path: string
   readonly currentPath: string
+  /** 하위 화면(예: 변경 세트 상세)에서도 현재 위치로 표시한다. */
+  readonly matchPrefix?: boolean
   readonly children: React.ReactNode
 }) {
+  const current = path === currentPath || (matchPrefix && currentPath.startsWith(`${path}/`))
   return (
-    <Link
-      href={path}
-      className={styles.link}
-      aria-current={path === currentPath ? 'page' : undefined}
-    >
+    <Link href={path} className={styles.link} aria-current={current ? 'page' : undefined}>
       {children}
     </Link>
   )

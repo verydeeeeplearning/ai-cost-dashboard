@@ -140,7 +140,10 @@ describe('가격 관리 API P4~P13·P19와 수동 입력 I1·I3·I4', () => {
     expect(run.status).toBe(200)
     expect(run.headers.get('cache-control')).toContain('no-store')
     expect(created.status).toBe(201)
-    expect(detail).toMatchObject({ status: 200, body: { id, changes: [{}, {}] } })
+    expect(detail).toMatchObject({
+      status: 200,
+      body: { id, changes: [{}, {}], currentReleaseId: '2026-06-workbook' },
+    })
     expect(validated.status).toBe(200)
     expect(submitted).toMatchObject({ status: 200, body: { status: 'in_review' } })
     expect(approved).toMatchObject({ status: 200, body: { status: 'approved' } })
@@ -155,7 +158,12 @@ describe('가격 관리 API P4~P13·P19와 수동 입력 I1·I3·I4', () => {
     })
     expect(list).toMatchObject({
       status: 200,
-      body: { items: [{ id, status: 'published', revisionNumber: 2 }] },
+      body: {
+        items: [{ id, status: 'published', revisionNumber: 2 }],
+        nextCursor: null,
+        // 철회로 현재 버전이 기존 버전으로 돌아갔다.
+        currentReleaseId: '2026-06-workbook',
+      },
     })
     expect(sources).toMatchObject({
       status: 200,

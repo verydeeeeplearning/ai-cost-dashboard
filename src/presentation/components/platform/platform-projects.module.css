@@ -86,6 +86,13 @@
   color: var(--accent-ink);
   font-weight: 600;
 }
+/* 좁은 화면에서는 가로 스크롤로 탭을 숨기지 않고, 줄을 바꿔 모든 탭을 표시한다. */
+@media (max-width: 480px) {
+  .tabs {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
 .form {
   display: grid;
   gap: 14px;

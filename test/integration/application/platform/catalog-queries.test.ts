@@ -93,8 +93,13 @@ describe('가격 관리 조회(P4·P6·P19)', () => {
     const contract = await queries.listChangeSets(changeSetContext(), { scope: ORG })
 
     // Assert
-    expect(inReview).toEqual({ items: [], nextCursor: null })
-    expect(contract).toEqual({ items: [], nextCursor: null })
+    expect(inReview).toEqual({
+      items: [],
+      nextCursor: null,
+      currentReleaseId: '2026-06-workbook',
+    })
+    // 조직 계약은 아직 발행한 버전이 없다.
+    expect(contract).toEqual({ items: [], nextCursor: null, currentReleaseId: null })
   })
 
   it('형식이 틀린 커서는 VALIDATION_FAILED로 거부한다', async () => {

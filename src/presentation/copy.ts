@@ -722,6 +722,7 @@ export const COPY = {
     currentOrganization: '현재 조직',
     organizationSettings: '조직 설정',
     audit: '감사 기록',
+    catalogManagement: '가격 관리',
     account: '내 계정',
     privacy: '개인정보 처리 안내',
     summary: '의사결정 요약',

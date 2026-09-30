@@ -190,4 +190,41 @@ describe('NavRail', () => {
     expect(screen.getByRole('link', { name: '개인정보 처리 안내' })).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: '내 계정' })).not.toBeInTheDocument()
   })
+  it('가격 게시 역할이나 현재 조직의 계약 관리 권한이 있으면 가격 관리 링크를 표시한다', () => {
+    // Arrange
+    const management = {
+      isSignedIn: true,
+      organizations: [],
+      currentOrganizationId: null,
+      onSelectOrganization: vi.fn(),
+      platformRoles: ['price_publisher'] as const,
+    }
+    const view = render(
+      <NavRail currentPath="/settings/data" hrefFor={(path) => path} management={management} />,
+    )
+    expect(screen.getByRole('link', { name: '가격 관리' })).toHaveAttribute(
+      'href',
+      '/settings/data',
+    )
+    view.rerender(
+      <NavRail
+        currentPath="/settings/data/change-sets/00000000-0000-4000-8000-000000000601"
+        hrefFor={(path) => path}
+        management={management}
+      />,
+    )
+    expect(screen.getByRole('link', { name: '가격 관리' })).toHaveAttribute('aria-current', 'page')
+
+    // Act
+    view.rerender(
+      <NavRail
+        currentPath="/"
+        hrefFor={(path) => path}
+        management={{ ...management, platformRoles: [] }}
+      />,
+    )
+
+    // Assert
+    expect(screen.queryByRole('link', { name: '가격 관리' })).not.toBeInTheDocument()
+  })
 })
