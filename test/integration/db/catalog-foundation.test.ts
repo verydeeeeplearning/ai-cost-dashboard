@@ -4,6 +4,7 @@ import { createProjectHttpFixture } from '../../support/project-http'
 import { ORG_ID, SECOND_ORG_ID, USER_ID } from '../../support/platform-db'
 import { priceRevisionInput } from '../../support/price-revision'
 import { priceRevisionOf } from '@/domain/platform/catalog/price-revision'
+import { seedApprovedRevision } from '../../support/publication-db'
 
 const hash = 'a'.repeat(64)
 describe('발행 DB 기반의 범위와 불변성', () => {
@@ -103,6 +104,7 @@ describe('발행 DB 기반의 범위와 불변성', () => {
   })
 
   it('manifest와 연결 항목 또는 원문 해시가 다르면 같은 트랜잭션도 확정하지 못한다', async () => {
+    const approved = await seedApprovedRevision(f.database.client)
     await expect(
       f.database.client.transaction(async (tx) => {
         await tx.query(
@@ -120,8 +122,8 @@ describe('발행 DB 기반의 범위와 불변성', () => {
         (release_id,scope_key,source,change_set_revision_id,approval_id,manifest,content_hash,published_by)
         values ('invalid-manifest','public','publication',$1,$2,$3,$4,$5)`,
           [
-            randomUUID(),
-            randomUUID(),
+            approved.revisionId,
+            approved.approvalId,
             {
               schemaVersion: 1,
               releaseHash: hash,

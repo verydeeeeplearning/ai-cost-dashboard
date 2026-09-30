@@ -81,7 +81,7 @@ export const referenceRevisions = pgTable(
   ],
 )
 
-/** 근거·승인 FK는 실제 테이블을 만드는 0008에서 연결한다. */
+/** 정상 발행은 승인한 변경 개정과 승인을 참조한다(0008). bootstrap은 기존 번들의 호환 연결이다. */
 export const catalogReleaseManifests = pgTable(
   'catalog_release_manifests',
   {
@@ -94,6 +94,7 @@ export const catalogReleaseManifests = pgTable(
     }),
     contractPolicy: text('contract_policy'),
     source: text('source').notNull(),
+    /** 승인한 변경 개정과 승인의 외래키는 순환 참조를 피하려고 0008의 SQL에서 추가한다. */
     changeSetRevisionId: uuid('change_set_revision_id'),
     approvalId: uuid('approval_id'),
     manifest: jsonb('manifest').notNull(),

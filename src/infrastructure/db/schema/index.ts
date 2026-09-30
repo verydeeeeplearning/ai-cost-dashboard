@@ -20,3 +20,13 @@ export {
   catalogSources,
   modelAliases,
 } from './publication'
+export {
+  ingestionRuns,
+  sourceEvidence,
+  stagedRecords,
+  catalogChangeSets,
+  catalogChangeSetRevisions,
+  catalogApprovals,
+  catalogChangeSetCandidates,
+  referenceRevisionEvidence,
+} from './ingestion'

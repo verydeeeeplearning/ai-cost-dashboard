@@ -1,0 +1,102 @@
+import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
+
+/** 수집 실행의 시작 방식이다. manual_import는 가격 관리자가 올린 파일이다. */
+export type IngestionTrigger = 'manual_import' | 'manual' | 'schedule' | 'resume'
+export type IngestionRunStatus = 'pending' | 'running' | 'completed' | 'partial' | 'failed'
+export type CandidateKind = 'model' | 'price' | 'infrastructure' | 'throughput' | 'fx'
+export type CandidateState = 'pending' | 'included' | 'rejected'
+
+/** 등록한 출처다. 비밀 값과 임의 요청 주소는 없다. */
+export interface CatalogSourceRecord {
+  readonly id: string
+  readonly kind: 'price' | 'throughput' | 'fx' | 'billing_api' | 'billing_csv'
+  readonly scope: ReferenceScope
+  readonly connectorType: string
+  readonly parserVersion: string
+  readonly enabled: boolean
+}
+
+export interface IngestionRunRecord {
+  readonly id: string
+  readonly sourceId: string
+  readonly scope: ReferenceScope
+  readonly trigger: IngestionTrigger
+  readonly dedupKey: string
+  readonly parserVersion: string
+  readonly status: IngestionRunStatus
+  readonly pageCount: number
+  readonly recordCount: number
+  readonly lastErrorCode: string | null
+  readonly requestId: string
+  readonly createdBy: string | null
+  readonly createdAt: Date
+  readonly finishedAt: Date | null
+}
+
+/** 원문 근거의 메타데이터다. 원문 바이트는 포함하지 않는다. */
+export interface EvidenceRecord {
+  readonly id: string
+  readonly sourceId: string
+  readonly runId: string
+  readonly scope: ReferenceScope
+  readonly sourceUrl: string
+  readonly pageIndex: number
+  readonly rawHash: string
+  readonly byteLength: number
+  readonly contentType: 'text/csv' | 'application/json' | 'text/plain' | 'text/html'
+  readonly observedAt: Date
+  readonly parserVersion: string
+}
+
+export interface NewEvidence extends EvidenceRecord {
+  readonly bytes: Uint8Array
+  readonly safeResponseMetadata: Readonly<Record<string, string | number>>
+}
+
+/** 행 하나의 보류 사유다. blocking은 발행을 막고, warning은 승인할 때 확인한다. */
+export interface CandidateIssue {
+  readonly code: string
+  readonly severity: 'blocking' | 'warning'
+  readonly field?: string
+}
+
+export interface CandidateRecord {
+  readonly id: string
+  readonly sourceId: string
+  readonly runId: string
+  readonly evidenceId: string
+  readonly scope: ReferenceScope
+  readonly kind: CandidateKind
+  readonly logicalKey: string
+  readonly contentHash: string
+  readonly payload: Readonly<Record<string, unknown>>
+  readonly issues: readonly CandidateIssue[]
+  readonly rowLocation: string
+  readonly state: CandidateState
+}
+
+/** 수집 실행, 원문 근거, 후보를 저장한다. 원문과 후보는 수정하지 않고, 실행 진행 상태와 후보 상태만 바꾼다. */
+export interface IngestionRepository {
+  findSource(sourceId: string): Promise<CatalogSourceRecord | null>
+  findRunByDedupKey(dedupKey: string): Promise<IngestionRunRecord | null>
+  findRun(runId: string): Promise<IngestionRunRecord | null>
+  insertRun(run: Omit<IngestionRunRecord, 'createdAt' | 'finishedAt'>): Promise<void>
+  finishRun(
+    runId: string,
+    result: {
+      readonly status: Extract<IngestionRunStatus, 'completed' | 'partial' | 'failed'>
+      readonly pageCount: number
+      readonly recordCount: number
+      readonly lastErrorCode: string | null
+      readonly finishedAt: Date
+    },
+  ): Promise<void>
+  /** 같은 실행·페이지·원문 해시의 근거가 있으면 새로 저장하지 않고 기존 근거를 반환한다. */
+  addEvidence(evidence: NewEvidence): Promise<EvidenceRecord>
+  /** 같은 범위·출처·종류·논리 키·내용의 후보가 있으면 새로 저장하지 않고 기존 후보를 반환한다. */
+  addCandidates(
+    candidates: readonly Omit<CandidateRecord, 'state'>[],
+  ): Promise<readonly CandidateRecord[]>
+  listCandidates(runId: string): Promise<readonly CandidateRecord[]>
+  findCandidates(ids: readonly string[]): Promise<readonly CandidateRecord[]>
+}

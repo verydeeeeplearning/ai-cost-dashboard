@@ -1,0 +1,229 @@
+import { sql } from 'drizzle-orm'
+import type {
+  CandidateRecord,
+  CatalogSourceRecord,
+  EvidenceRecord,
+  IngestionRepository,
+  IngestionRunRecord,
+  NewEvidence,
+} from '@/application/platform/ports/ingestion'
+import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
+import type { PlatformDatabase } from './platform-database'
+
+const scopeKeyOf = (scope: ReferenceScope) =>
+  scope.kind === 'public' ? 'public' : 'org:' + scope.organizationId.toLowerCase()
+const organizationOf = (scope: ReferenceScope) =>
+  scope.kind === 'public' ? null : scope.organizationId
+const scopeOf = (organizationId: string | null): ReferenceScope =>
+  organizationId === null ? { kind: 'public' } : { kind: 'organization', organizationId }
+
+interface RunRow {
+  id: string
+  source_id: string
+  organization_id: string | null
+  trigger: IngestionRunRecord['trigger']
+  dedup_key: string
+  parser_version: string
+  status: IngestionRunRecord['status']
+  page_count: number
+  record_count: number
+  last_error_code: string | null
+  request_id: string
+  created_by: string | null
+  created_at: Date | string
+  finished_at: Date | string | null
+}
+const runOf = (row: RunRow): IngestionRunRecord => ({
+  id: row.id,
+  sourceId: row.source_id,
+  scope: scopeOf(row.organization_id),
+  trigger: row.trigger,
+  dedupKey: row.dedup_key,
+  parserVersion: row.parser_version,
+  status: row.status,
+  pageCount: Number(row.page_count),
+  recordCount: Number(row.record_count),
+  lastErrorCode: row.last_error_code,
+  requestId: row.request_id,
+  createdBy: row.created_by,
+  createdAt: new Date(row.created_at),
+  finishedAt: row.finished_at === null ? null : new Date(row.finished_at),
+})
+
+interface EvidenceRow {
+  id: string
+  source_id: string
+  run_id: string
+  organization_id: string | null
+  source_url: string
+  page_index: number
+  raw_hash: string
+  byte_length: number
+  content_type: EvidenceRecord['contentType']
+  observed_at: Date | string
+  parser_version: string
+}
+const evidenceOf = (row: EvidenceRow): EvidenceRecord => ({
+  id: row.id,
+  sourceId: row.source_id,
+  runId: row.run_id,
+  scope: scopeOf(row.organization_id),
+  sourceUrl: row.source_url,
+  pageIndex: Number(row.page_index),
+  rawHash: row.raw_hash,
+  byteLength: Number(row.byte_length),
+  contentType: row.content_type,
+  observedAt: new Date(row.observed_at),
+  parserVersion: row.parser_version,
+})
+const EVIDENCE_COLUMNS = sql`id,source_id,run_id,organization_id,source_url,page_index,raw_hash,byte_length,content_type,observed_at,parser_version`
+
+interface CandidateRow {
+  id: string
+  source_id: string
+  run_id: string
+  evidence_id: string
+  organization_id: string | null
+  kind: CandidateRecord['kind']
+  logical_key: string
+  content_hash: string
+  payload: Record<string, unknown>
+  issues: CandidateRecord['issues']
+  row_location: string
+  state: CandidateRecord['state']
+}
+const candidateOf = (row: CandidateRow): CandidateRecord => ({
+  id: row.id,
+  sourceId: row.source_id,
+  runId: row.run_id,
+  evidenceId: row.evidence_id,
+  scope: scopeOf(row.organization_id),
+  kind: row.kind,
+  logicalKey: row.logical_key,
+  contentHash: row.content_hash,
+  payload: row.payload,
+  issues: row.issues,
+  rowLocation: row.row_location,
+  state: row.state,
+})
+
+/** 수집 실행, 원문 근거, 후보의 DB 저장소다. 원문 바이트는 저장만 하고, 메타데이터 조회에서 읽지 않는다. */
+export class DrizzleIngestionRepository implements IngestionRepository {
+  constructor(private readonly database: PlatformDatabase) {}
+
+  async findSource(sourceId: string): Promise<CatalogSourceRecord | null> {
+    const result = await this.database.execute(
+      sql`select id,kind,organization_id,connector_type,parser_version,enabled from catalog_sources where id=${sourceId}`,
+    )
+    const row = result.rows[0] as
+      | {
+          id: string
+          kind: CatalogSourceRecord['kind']
+          organization_id: string | null
+          connector_type: string
+          parser_version: string
+          enabled: boolean
+        }
+      | undefined
+    return row === undefined
+      ? null
+      : {
+          id: row.id,
+          kind: row.kind,
+          scope: scopeOf(row.organization_id),
+          connectorType: row.connector_type,
+          parserVersion: row.parser_version,
+          enabled: row.enabled,
+        }
+  }
+
+  async findRunByDedupKey(dedupKey: string): Promise<IngestionRunRecord | null> {
+    const result = await this.database.execute(
+      sql`select * from ingestion_runs where dedup_key=${dedupKey}`,
+    )
+    return result.rows[0] ? runOf(result.rows[0] as unknown as RunRow) : null
+  }
+
+  async findRun(runId: string): Promise<IngestionRunRecord | null> {
+    const result = await this.database.execute(sql`select * from ingestion_runs where id=${runId}`)
+    return result.rows[0] ? runOf(result.rows[0] as unknown as RunRow) : null
+  }
+
+  async insertRun(run: Omit<IngestionRunRecord, 'createdAt' | 'finishedAt'>): Promise<void> {
+    await this.database.execute(sql`insert into ingestion_runs
+      (id,source_id,scope_key,organization_id,trigger,dedup_key,parser_version,status,page_count,record_count,last_error_code,request_id,created_by)
+      values (${run.id},${run.sourceId},${scopeKeyOf(run.scope)},${organizationOf(run.scope)},${run.trigger},${run.dedupKey},
+        ${run.parserVersion},${run.status},${run.pageCount},${run.recordCount},${run.lastErrorCode},${run.requestId},${run.createdBy})`)
+  }
+
+  async finishRun(
+    runId: string,
+    result: Parameters<IngestionRepository['finishRun']>[1],
+  ): Promise<void> {
+    await this.database.execute(sql`update ingestion_runs set status=${result.status},
+      page_count=${result.pageCount},record_count=${result.recordCount},last_error_code=${result.lastErrorCode},
+      finished_at=${result.finishedAt},lease_token=null,lease_until=null
+      where id=${runId} and status not in ('completed','failed')`)
+  }
+
+  async addEvidence(evidence: NewEvidence): Promise<EvidenceRecord> {
+    const inserted = await this.database.execute(sql`insert into source_evidence
+      (id,source_id,run_id,scope_key,organization_id,source_url,page_index,raw_hash,raw_bytes,byte_length,content_type,observed_at,parser_version,safe_response_metadata)
+      values (${evidence.id},${evidence.sourceId},${evidence.runId},${scopeKeyOf(evidence.scope)},${organizationOf(evidence.scope)},
+        ${evidence.sourceUrl},${evidence.pageIndex},${evidence.rawHash},${Buffer.from(evidence.bytes)},${evidence.byteLength},
+        ${evidence.contentType},${evidence.observedAt},${evidence.parserVersion},${JSON.stringify(evidence.safeResponseMetadata)}::jsonb)
+      on conflict (run_id,page_index,raw_hash) do nothing
+      returning ${EVIDENCE_COLUMNS}`)
+    const row =
+      inserted.rows[0] ??
+      (
+        await this.database.execute(
+          sql`select ${EVIDENCE_COLUMNS} from source_evidence where run_id=${evidence.runId} and page_index=${evidence.pageIndex} and raw_hash=${evidence.rawHash}`,
+        )
+      ).rows[0]
+    return evidenceOf(row as unknown as EvidenceRow)
+  }
+
+  async addCandidates(
+    candidates: readonly Omit<CandidateRecord, 'state'>[],
+  ): Promise<readonly CandidateRecord[]> {
+    const stored: CandidateRecord[] = []
+    for (const candidate of candidates) {
+      const scopeKey = scopeKeyOf(candidate.scope)
+      const inserted = await this.database.execute(sql`insert into staged_records
+        (id,source_id,run_id,evidence_id,scope_key,organization_id,kind,logical_key,content_hash,payload,issues,row_location)
+        values (${candidate.id},${candidate.sourceId},${candidate.runId},${candidate.evidenceId},${scopeKey},
+          ${organizationOf(candidate.scope)},${candidate.kind},${candidate.logicalKey},${candidate.contentHash},
+          ${JSON.stringify(candidate.payload)}::jsonb,${JSON.stringify(candidate.issues)}::jsonb,${candidate.rowLocation})
+        on conflict (scope_key,source_id,kind,logical_key,content_hash) do nothing
+        returning *`)
+      const row =
+        inserted.rows[0] ??
+        (
+          await this.database.execute(sql`select * from staged_records where scope_key=${scopeKey}
+            and source_id=${candidate.sourceId} and kind=${candidate.kind}
+            and logical_key=${candidate.logicalKey} and content_hash=${candidate.contentHash}`)
+        ).rows[0]
+      stored.push(candidateOf(row as unknown as CandidateRow))
+    }
+    return stored
+  }
+
+  async listCandidates(runId: string): Promise<readonly CandidateRecord[]> {
+    const result = await this.database.execute(
+      sql`select * from staged_records where run_id=${runId} order by row_location, id`,
+    )
+    return result.rows.map((row) => candidateOf(row as unknown as CandidateRow))
+  }
+
+  async findCandidates(ids: readonly string[]): Promise<readonly CandidateRecord[]> {
+    if (ids.length === 0) return []
+    const result = await this.database.execute(
+      sql`select * from staged_records where id in (${sql.join(
+        ids.map((id) => sql`${id}`),
+        sql`, `,
+      )})`,
+    )
+    return result.rows.map((row) => candidateOf(row as unknown as CandidateRow))
+  }
+}

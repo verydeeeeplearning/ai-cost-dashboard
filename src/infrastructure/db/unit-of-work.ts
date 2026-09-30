@@ -1,5 +1,5 @@
 import type {
-  ProjectTransactionalPorts,
+  CatalogTransactionalPorts,
   UnitOfWork,
 } from '@/application/platform/ports/unit-of-work'
 import { DrizzleAuditLog } from './repositories/audit-log'
@@ -21,12 +21,13 @@ import { DbCatalogMetadata } from './repositories/db-catalog-metadata'
 import { DrizzleActivityReader } from './repositories/activity-reader'
 import { DrizzleBudgetBaselineRepository } from './repositories/budget-baseline-repository'
 import { DrizzlePublicLinkRepository } from './repositories/public-link-repository'
+import { DrizzleIngestionRepository } from './repositories/ingestion-repository'
 
 /** 한 업무의 조직 변경, 감사 기록, 멱등 완료를 같은 DB 트랜잭션에 묶는다. */
-export class DrizzleUnitOfWork implements UnitOfWork<ProjectTransactionalPorts> {
+export class DrizzleUnitOfWork implements UnitOfWork<CatalogTransactionalPorts> {
   constructor(private readonly database: PlatformDatabase) {}
 
-  run<T>(work: (tx: ProjectTransactionalPorts) => Promise<T>): Promise<T> {
+  run<T>(work: (tx: CatalogTransactionalPorts) => Promise<T>): Promise<T> {
     return this.database.transaction(async (transaction) => {
       const db = transaction as unknown as PlatformDatabase
       return work({
@@ -45,6 +46,7 @@ export class DrizzleUnitOfWork implements UnitOfWork<ProjectTransactionalPorts> 
         runs: new DrizzleRunRepository(db),
         baselines: new DrizzleBudgetBaselineRepository(db),
         publicLinks: new DrizzlePublicLinkRepository(db, true),
+        ingestion: new DrizzleIngestionRepository(db),
         audit: new DrizzleAuditLog(db),
         activities: new DrizzleActivityReader(db),
         idempotency: new DrizzleIdempotencyStore(db),

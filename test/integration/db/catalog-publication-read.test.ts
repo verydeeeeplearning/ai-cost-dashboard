@@ -10,6 +10,7 @@ import catalog from '@/infrastructure/reference-data/catalogs/2026-06-workbook-m
 import { createProjectHttpFixture } from '../../support/project-http'
 import { USER_ID } from '../../support/platform-db'
 import { priceRevisionInput } from '../../support/price-revision'
+import { linkEvidence, seedApprovedRevision, seedEvidence } from '../../support/publication-db'
 
 describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
   let f: Awaited<ReturnType<typeof createProjectHttpFixture>>
@@ -18,7 +19,11 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
   })
   afterEach(async () => f?.database.close())
 
-  async function seed(id: string, variant: 'ids' | 'kind' | 'price' | 'fx' | null = null) {
+  async function seed(
+    id: string,
+    variant: 'ids' | 'kind' | 'price' | 'fx' | null = null,
+    publication: { readonly linkEvidence?: boolean; readonly approvalId?: string } = {},
+  ) {
     const item = (
       await f.database.client.query<{
         revision_id: string
@@ -33,6 +38,8 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
     const hasher = new Sha256Hasher()
     const hash = (value: unknown) => hasher.sha256Hex(canonicalJson(value))
     const fxId = randomUUID()
+    const { evidenceId } = await seedEvidence(f.database.client)
+    const approved = await seedApprovedRevision(f.database.client)
     const fxPayload = { from: 'USD', to: 'KRW', rate: '1500', asOf: '2026-09-28', provider: 'ECB' }
     const price = priceRevisionInput({
       id: variant === 'kind' ? item.revision_id : randomUUID(),
@@ -44,7 +51,7 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
       rate: variant === 'fx' ? '3000' : '2',
       currency: variant === 'fx' ? 'KRW' : 'USD',
       conversionFxRevisionId: variant === 'fx' ? fxId : null,
-      evidenceIds: [randomUUID()],
+      evidenceIds: [evidenceId],
     })
     const payload = Object.fromEntries(
       Object.entries(price).filter(([key]) => key !== 'id' && key !== 'contentHash'),
@@ -138,6 +145,7 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
             USER_ID,
           ],
         )
+        if (publication.linkEvidence !== false) await linkEvidence(tx, price.id, price.evidenceIds)
         if (variant === 'fx')
           await tx.query(
             `insert into reference_revisions
@@ -160,7 +168,14 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
         `insert into catalog_release_manifests
         (release_id,scope_key,source,change_set_revision_id,approval_id,manifest,content_hash,published_by)
         values ($1,'public','publication',$2,$3,$4::jsonb,$5,$6)`,
-        [id, randomUUID(), randomUUID(), manifest, await hash(manifest), USER_ID],
+        [
+          id,
+          approved.revisionId,
+          publication.approvalId ?? approved.approvalId,
+          manifest,
+          await hash(manifest),
+          USER_ID,
+        ],
       )
       await tx.query(
         "insert into catalog_release_items (release_id,revision_id,logical_key,scope_key) values ($1,$2,$3,'public')",
@@ -174,6 +189,23 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
     })
     return { document, models, manifest }
   }
+
+  it('정상 발행은 가격 항목의 근거 연결과 같은 개정의 승인이 있어야 하고, 없으면 원문도 저장하지 않는다', async () => {
+    // Arrange
+    const other = await seedApprovedRevision(f.database.client)
+
+    // Act and Assert
+    await expect(seed('no-evidence-link', 'price', { linkEvidence: false })).rejects.toMatchObject({
+      code: '23514',
+    })
+    await expect(
+      seed('other-approval', 'price', { approvalId: other.approvalId }),
+    ).rejects.toMatchObject({ code: '23514' })
+    const stored = await f.database.client.query(
+      "select id from reference_releases where id in ('no-evidence-link','other-approval')",
+    )
+    expect(stored.rows).toHaveLength(0)
+  })
 
   it('발행 항목을 상속한 형식 3의 원문·모델 목록·manifest를 그대로 읽는다', async () => {
     const pair = await seed('modern-release')

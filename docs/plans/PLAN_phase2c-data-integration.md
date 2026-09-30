@@ -1524,7 +1524,7 @@ pnpm audit --prod
 ### Phase 2: 수동 수집·검토·승인·발행·철회
 
 **Goal**: 수동 자료 1개를 근거·후보·검증·승인·발행·철회까지 처리하고, 모든 이력을 보존한다.
-**Status**: Pending
+**Status**: In Progress
 **선행 조건**: Phase 1 완료, DEP06·D6의 기존 DB 연결·원문 보관 정책 확인.
 **예상 시간**: 18~26시간
 
@@ -1534,15 +1534,15 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 
 **RED**
 
-- [ ] Test 2.1: `test/integration/db/publication-schema.test.ts`. 0008의 범위 FK·원문 bytea·바이트 수·후보 중복·개정 불변·근거 연결·승인 FK·실행 상태 제약을 확인한다.
+- [x] Test 2.1: `test/integration/db/publication-schema.test.ts`. 0008의 범위 FK·원문 bytea·바이트 수·후보 중복·개정 불변·근거 연결·승인 FK·실행 상태 제약을 확인한다.
 
 **GREEN**
 
-- [ ] Task 2.2: 0008과 ingestion/publication 저장소·트랜잭션 포트를 추가한다. 파일 해시·후보 내용·검토 개정·원본 근거를 원자적으로 저장한다.
+- [x] Task 2.2: 0008과 ingestion/publication 저장소·트랜잭션 포트를 추가한다. 파일 해시·후보 내용·검토 개정·원본 근거를 원자적으로 저장한다.
 
 **REFACTOR**
 
-- [ ] Task 2.3: 단계 1에서 준비한 manifest에 승인·근거 FK를 연결하고, bootstrap 예외와 정상 발행 조건을 구분한다.
+- [x] Task 2.3: 단계 1에서 준비한 manifest에 승인·근거 FK를 연결하고, bootstrap 예외와 정상 발행 조건을 구분한다.
 
 #### 2-2 DB 원문과 근거 경계
 
@@ -2367,7 +2367,7 @@ D3이 AWS·Azure 우선이면, 7-6·7-7의 공급업체·endpoint·자격·과�
 | 단계 | 상태        | 구현 진행률 | 시작일     | 완료일 | 태그 |
 | :--: | ----------- | :---------: | ---------- | ------ | ---- |
 |  1   | In Progress |     94%     | 2026-09-29 |        |      |
-|  2   | Pending     |     0%      |            |        |      |
+|  2   | In Progress |     11%     | 2026-09-30 |        |      |
 |  3   | Pending     |     0%      |            |        |      |
 |  4   | Pending     |     0%      |            |        |      |
 |  5   | Pending     |     0%      |            |        |      |
@@ -2615,3 +2615,11 @@ Overall: 14%(29/210). 계획 작성과 외부 공개 문서 조사는 구현 체
 | [PostgreSQL bytea](https://www.postgresql.org/docs/18/datatype-binary.html)                                                                               | 원문 바이트를 문자열 변환 없이 보관하는 이진 자료형을 확인한다                                |
 | [PostgreSQL TOAST](https://www.postgresql.org/docs/18/storage-toast.html)                                                                                 | 큰 가변 길이 값의 DB 내부 저장·압축 처리를 확인하고 실제 물리 용량을 측정한다                 |
 | [Vercel Public Blob](https://vercel.com/docs/vercel-blob/public-storage)                                                                                  | 파일 URL을 아는 사람의 익명 읽기를 확인했으며, 보호 원문의 저장 방식으로 선택하지 않는다      |
+
+### 단계 2-1: 수집·근거·후보·검토 스키마(2026-09-30)
+
+- 2D 계획의 목표('7단계까지 구현')에 따라 2D 단계 4 뒤 2C 단계 2를 시작했다. RED로 `test/integration/db/publication-schema.test.ts`의 시험 15개(바이트 수와 SHA-256, 인증 쿼리가 있는 주소 거부, 범위 FK, 후보 중복과 상태 변경, 근거와 실행의 일치, 불변 테이블 3개, 실행 진행 열, 후보 목록과 연결 행, 현재 개정과 헤더 열, 조직 변경 세트의 계약 조건, 승인 해시, 근거 연결의 범위, 정상 발행의 FK)가 테이블이 없어 실패했다.
+- GREEN으로 0008(`0008_ingestion_and_publication.sql`)을 추가했다. 테이블은 ingestion_runs, source_evidence(원문 bytea, 5MiB 이하, 바이트 수·SHA-256 CHECK), staged_records, catalog_change_sets, catalog_change_set_revisions, catalog_approvals, catalog_change_set_candidates, reference_revision_evidence다. 불변 행은 기존 reject_modification 트리거를 사용하고, 가변 행은 허용한 열만 바꾸는 allow_columns_only 트리거를 사용한다. 원문 위치는 인증 쿼리·사용자 정보가 없는 https 주소 또는 'upload:<파일 이름>'만 허용한다. drizzle-kit이 복합 FK를 고유 인덱스보다 먼저 만드는 순서를 0007과 같이 직접 조정했다.
+- 수집 저장소 포트(`IngestionRepository`)와 DB 구현을 추가하고, 작업 단위의 새 포트 묶음(`CatalogTransactionalPorts`)에 연결했다. 같은 실행·페이지·원문 해시의 근거와 같은 범위·출처·종류·논리 키·내용의 후보는 기존 행을 반환한다. 저장소 시험 4개는 후보 저장이 실패하면 같은 작업 단위의 실행과 원문도 저장하지 않는 것을 확인한다.
+- REFACTOR로 manifest의 승인·변경 개정 FK와 정상 발행 지연 검사(check_catalog_publication)를 추가했다. 정상 발행은 같은 범위의 현재 개정과 해시가 같은 승인이 필요하고, 가격 항목의 모든 근거 연결이 있어야 한다. bootstrap manifest는 기존 번들의 호환 연결이므로 이 검사에서 제외한다. 단계 1 시험 2개 파일은 임의 ID로 정상 발행 manifest를 만들었으므로, 승인한 개정과 근거를 만드는 시험 도우미(`test/support/publication-db.ts`)를 사용하도록 고쳤고, 근거 연결이 없거나 다른 개정의 승인을 사용한 발행이 원문을 저장하지 않는 시험을 추가했다.
+- schema 파일 2개(ingestion.ts와 publication.ts)의 순환 참조를 lint:arch가 거부했으므로, manifest의 승인·개정 FK는 0008의 직접 작성 SQL에서 추가하고 스냅숏에서 제외했다. db:check의 스키마 변경 누락 검사는 통과한다.
