@@ -76,6 +76,35 @@ describe('공개 링크 유스케이스 U48~U53', () => {
     ).rejects.toMatchObject({ code: 'PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN' })
     expect(f.state.publicLinks).toHaveLength(0)
   })
+  it('조직 수동 환율 기준을 선택한 개정본은 공개 링크를 발급하지 않는다', async () => {
+    // Arrange: 형식 5의 환율 선택이 조직 수동 기준인 개정본이다
+    const f = await setup()
+    const revision = f.state.revisions[0]!
+    f.state.revisions[0] = {
+      ...revision,
+      input: {
+        ...(revision.input as object),
+        schemaVersion: 5,
+        displayCurrency: 'KRW',
+        references: {
+          publicReleaseId: revision.referenceReleaseId,
+          contractReleaseId: null,
+          contractPolicy: 'public_only',
+          valuationDate: '2026-09-30',
+          exchangeRateRevisionId: '00000000-0000-4000-8000-0000000000f1',
+          exchangeRate: { rate: '1400', asOf: '2026-09-27', provider: 'organization' },
+          throughputSelections: [],
+        },
+      },
+    }
+
+    // Act and Assert
+    await expect(
+      f.issue.execute(f.context, revision.id, true, 'https://example.test'),
+    ).rejects.toMatchObject({ code: 'PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN' })
+    expect(f.state.publicLinks).toHaveLength(0)
+  })
+
   it('안내 확인이 없으면, 발급하지 않는다', async () => {
     const f = await setup()
     await expect(

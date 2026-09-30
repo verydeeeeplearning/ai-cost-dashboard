@@ -80,11 +80,18 @@ export class IssuePublicLink {
     return withProjectTransaction(this.d.unitOfWork, transaction, context, true, async (tx) => {
       if (acknowledged !== true) throw new PlatformError('VALIDATION_FAILED')
       const { revision } = await requireRevision(tx, context, revisionId, 'public_link.issue', true)
-      // 조직 계약 가격을 포함한 개정본은 공개 링크를 발급하지 않는다(D9). 조직 안의 보고서와 보호 파일은 허용한다.
+      // 조직 계약 가격(D9)이나 조직 수동 환율을 포함한 개정본은 공개 링크를 발급하지 않는다. 두 참조는 해당 조직만 조회할 수
+      // 있는 자료이기 때문이다. 조직 안의 보고서와 보호 파일은 허용한다.
       const input = revision.input as {
-        readonly references?: { readonly contractReleaseId: string | null }
+        readonly references?: {
+          readonly contractReleaseId: string | null
+          readonly exchangeRate?: { readonly provider: string }
+        }
       }
-      if (input.references?.contractReleaseId != null)
+      if (
+        input.references?.contractReleaseId != null ||
+        input.references?.exchangeRate?.provider === 'organization'
+      )
         throw new PlatformError('PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN')
       const described = await tx.releaseReferences?.describe(revision.referenceReleaseId)
       if (described?.scope === 'organization')

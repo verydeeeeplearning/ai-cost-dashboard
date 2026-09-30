@@ -282,7 +282,7 @@ export const ERROR_RESPONSES: Readonly<
   PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN: {
     status: 403,
     retryable: false,
-    message: '조직 계약 가격을 포함한 견적은 공개 링크로 공유할 수 없다.',
+    message: '조직 계약 가격이나 조직 수동 환율을 포함한 견적은 공개 링크로 공유할 수 없다.',
   },
   IDENTITY_PROVIDER_UNAVAILABLE: {
     status: 503,
