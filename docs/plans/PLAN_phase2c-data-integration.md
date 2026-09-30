@@ -1944,15 +1944,15 @@ DB 발행으로 이전할 때 번들 스냅숏을 고정한 형식 4 시나리�
 
 **RED**
 
-- [ ] Test 5.4: `test/unit/domain/platform/benchmarks/benchmark-group.test.ts`. 정확한 모델·하드웨어·프레임워크 버전·정밀도·길이·분리 구성, mean/p99 혼동·GPU 재나누기를 검증한다.
+- [x] Test 5.4: `test/unit/domain/platform/benchmarks/benchmark-group.test.ts`. 정확한 모델·하드웨어·프레임워크 버전·정밀도·길이·분리 구성, mean/p99 혼동·GPU 재나누기를 검증한다.
 
 **GREEN**
 
-- [ ] Task 5.5: UC27과 종류별 payload를 구현한다. 같은 조건의 그룹에서 동시성은 측정점의 값으로 보존하고, 다른 길이·스택·구성은 분리한다.
+- [x] Task 5.5: UC27과 종류별 payload를 구현한다. 같은 조건의 그룹에서 동시성은 측정점의 값으로 보존하고, 다른 길이·스택·구성은 분리한다.
 
 **REFACTOR**
 
-- [ ] Task 5.6: 원본 수치와 월 환산·정규화 수치를 구분한다. 성능 수치가 소수 12자리를 넘으면 계산용 값은 보수적으로 절사하고, 원문·정밀도·변환 이유를 보존한다.
+- [x] Task 5.6: 원본 수치와 월 환산·정규화 수치를 구분한다. 성능 수치가 소수 12자리를 넘으면 계산용 값은 보수적으로 절사하고, 원문·정밀도·변환 이유를 보존한다.
 
 #### 5-3 비지배 측정점·단조 곡선·월 환산
 
@@ -2789,3 +2789,6 @@ Overall: 55%(Test·Task 체크박스 92/166, 2026-09-30 갱신). 계획 작성�
 - 5-1 RED: `inferencex-source-connector.test.ts`(6개)는 수집 포트를 구현한 커넥터 모듈이 없어 불러오기 단계에서 실패했다. 계획의 Test 5.1 파일(`inferencex-connector.test.ts`)은 2C-H의 조회 도구 시험이므로 유지하고, 수집 커넥터 시험을 별도 파일로 추가했다. fixture는 2C-H가 저장한 실제 응답(`test/support/inferencex/benchmarks-minimax-m3.json`)이다.
 - 5-1 GREEN(Task 5.2): `InferenceXSourceConnector`는 수집 포트(`SourceConnector`)를 구현한다. 페이지 1개는 등록 모델 1개의 `/api/v1/benchmarks?model=<표시 이름>` 응답이고, 커서는 다음 모델의 순번이다. 요청은 공통 HTTP 클라이언트(등록 origin·경로, 20초, 5MiB, 리다이렉트 차단)를 사용하고, 응답 원문은 페이지 근거로 보관한다. 고정 길이 행만 측정 행(`SourceBenchmarkRow`: 위치, BenchmarkRow, 서빙 이미지)으로 옮기고, 다른 모델 키, 에이전트 시나리오, 미등록 GPU, 길이 누락, 처리량 누락 행은 사유만 기록한다. 응답이 스키마와 다르거나 JSON이 아니면 SOURCE_STRUCTURE_CHANGED다. 등록부에 `inferencex-benchmarks` 요청 범위, 후보 모델 4개(`candidate-models.json`에서 읽는다), GPU 10종(H100, H200, B200, B300, GB200, GB300, MI300X, MI325X, MI350X, MI355X)을 추가했다.
 - 5-1 REFACTOR(Task 5.3): 수동 스냅숏 도구와 수집 커넥터가 같은 행 변환(`inferencex/benchmark-rows.ts`의 제외 사유, 측정 행 변환, 소수 6자리 기록)을 사용한다. 번들 스냅숏의 내용 해시 시험은 바뀌지 않았다. 이용 안내와 출처 표시는 [벤치마크 스냅숏 갱신 절차](../operations/benchmark-snapshot.md)의 규칙을 따르며, InferenceX 앱·변환기·차트 코드는 사용하지 않는다.
+- 5-2 RED: `test/unit/application/platform/catalog/normalize-benchmark-rows.test.ts`(6개)는 정규화 모듈이 없어 불러오기 단계에서 실패했다. 계획의 Test 5.4 파일(`benchmark-group.test.ts`)은 2C-H에서 조건별 묶기, 평균 응답 속도 누락, 0 이하 값의 제외를 이미 검증하므로, 수집 후보의 원문 형식과 위치·실행·이미지 기록을 새 파일에서 검증했다.
+- 5-2 GREEN(Task 5.5): `normalizeBenchmarkRows`(UC27)는 측정 행을 조건별 곡선으로 묶고, 곡선마다 throughput 후보 1개를 만든다. 논리 키는 `benchmark:` 뒤에 곡선 ID(조건의 JSON 배열)를 붙이고, 200자를 넘으면 후보 대신 LOGICAL_KEY_TOO_LONG으로 기록한다. 원문(payloadVersion 1)은 곡선 조건, 지표 정의(mean_intvty, tput_per_gpu, GPU 1개의 초당 토큰), 선택 규칙(`pareto-frontier/max-64`), 비지배 측정점(동시 요청 수와 다른 실행 주소 포함), 원문 행 수, 지배점·축소 수, 대표 실행 주소, 단일 서빙 이미지를 기록한다. 측정점이 1개인 곡선은 BENCHMARK_SINGLE_POINT 경고다.
+- 5-2 REFACTOR(Task 5.6): 원문은 원본 초당 값만 기록하고, 월 환산과 가동률은 선택(UC26)에서 기존 `monthlyThroughputOf`로 계산한다. 측정값은 수집할 때 소수 6자리로 기록하므로, 계획의 12자리 한도를 넘지 않는다. 원문 응답은 페이지 근거에 그대로 보관하므로, 6자리 기록의 변환 근거를 확인할 수 있다.
