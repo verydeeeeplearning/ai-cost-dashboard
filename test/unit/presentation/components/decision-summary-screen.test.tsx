@@ -467,3 +467,41 @@ describe('DecisionSummaryScreen 첫 방문 안내', () => {
     expect(screen.queryByRole('region', { name: '예시 조직 안내' })).not.toBeInTheDocument()
   })
 })
+
+describe('DecisionSummaryScreen 발표 보기', () => {
+  it('결론, 필요 예산, 절감액, 결론이 달라지는 조건 4개 이하만 큰 글자로 표시한다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    await renderScreen()
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '발표 보기' }))
+
+    // Assert
+    const slide = screen.getByRole('region', { name: '발표 요약' })
+    expect(within(slide).getByRole('heading', { level: 2 })).toHaveTextContent(/\S/)
+    expect(within(slide).getByText('필요 예산')).toBeInTheDocument()
+    expect(within(slide).getByText(/^절감액/)).toBeInTheDocument()
+    const conditions = within(slide).getByRole('list', { name: '결론이 달라지는 조건' })
+    expect(within(conditions).getAllByRole('listitem').length).toBeLessThanOrEqual(4)
+    expect(screen.queryByRole('region', { name: '추천 조합' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: '핵심 지표' })).not.toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '전체 화면' })).toBeInTheDocument()
+  })
+
+  it('전체 화면 버튼은 발표 요약을 전체 화면으로 연다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    await renderScreen()
+    await user.click(screen.getByRole('button', { name: '발표 보기' }))
+    const slide = screen.getByRole('region', { name: '발표 요약' })
+    const requestFullscreen = vi.fn().mockResolvedValue(undefined)
+    Object.defineProperty(slide, 'requestFullscreen', { value: requestFullscreen })
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '전체 화면' }))
+
+    // Assert
+    expect(requestFullscreen).toHaveBeenCalledOnce()
+  })
+})

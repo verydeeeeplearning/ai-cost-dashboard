@@ -18,9 +18,16 @@ import {
   type SummaryEvidenceTarget,
   type SummaryLabels,
 } from './summary-evidence'
+import { tippingPointText } from './tipping-text'
 import { cellEvidence, type TotalsEvidenceView } from './totals-evidence'
 
 // 인쇄용 보고서의 표시 데이터다. 보고서는 문서로 읽으므로 금액을 줄이지 않고 전체 금액으로 표기한다.
+
+/**
+ * 결론과 핵심 지표를 만드는 데 필요한 보고서 자료다. 요약 화면의 발표 보기도 같은 자료(요약과 시나리오 개요)로 임원 요약을
+ * 만든다.
+ */
+export type ReportSource = Pick<ReportDto, 'summary' | 'overview'>
 
 /** 이름과 값의 쌍이다. 계산 기준과 핵심 지표 목록에 사용한다. */
 export interface ReportItem {
@@ -140,7 +147,7 @@ function currencyText(currency: ResultCurrencyDto): string {
 }
 
 /** 핵심 지표다. 선택 조합과 기준안의 누적 비용, 기준안 대비 차이, 단위 비용, 예산 대비 차이다. */
-export function reportKpis(report: ReportDto): readonly ReportItem[] {
+export function reportKpis(report: ReportSource): readonly ReportItem[] {
   const { summary, overview } = report
   const copy = COPY.reportPage.kpis
   const span = periodSpanLabel(overview.periods)
@@ -294,7 +301,7 @@ export const PRIMARY_QUESTION = 'deployment_mix'
  * 선택 조합보다 낮을 때의 추가 절감 기회를 표시한다. 비용 절감 기회 질문의 결론은 주 결론과 같은 기준안 대비 수치를
  * 반복하므로 표시하지 않는다.
  */
-export function reportConclusions(report: ReportDto): {
+export function reportConclusions(report: ReportSource): {
   readonly primary: ReportStatement | undefined
   readonly related: readonly { readonly questionType: string; readonly text: string }[]
 } {
@@ -332,7 +339,7 @@ export function reportConclusions(report: ReportDto): {
   }
 }
 
-export function reportStatements(report: ReportDto): readonly ReportStatement[] {
+export function reportStatements(report: ReportSource): readonly ReportStatement[] {
   const context = statementContextOf(report.summary, report.overview)
   return report.summary.statements.map((statement) => ({
     questionType: statement.questionType,
@@ -367,4 +374,91 @@ export function reportAssumptionRows(report: ReportDto): readonly ReportAssumpti
     swing: reportCostText(assumption.swing),
     decision: COPY.assumptions.decisions[assumptionDecisionOf(assumption)],
   }))
+}
+
+/** 임원 요약에 표시하는 결론이 달라지는 조건의 최대 개수다. */
+export const BRIEF_CONDITION_LIMIT = 4
+/** 임원 요약에 표시하는 확정에 필요한 항목의 최대 개수다. */
+export const BRIEF_CONFIRM_LIMIT = 5
+
+/**
+ * 임원 요약 1쪽과 요약 화면의 발표 보기가 표시하는 내용이다. 결론 문장과 금액은 보고서와 같은 읽기 모델에서 만든다.
+ */
+export interface ReportBriefView {
+  readonly subtitle: string
+  readonly conclusion: ReportStatement | undefined
+  /** 선택 조합의 누적 비용이다. */
+  readonly budget: ReportItem
+  /** 기준안 대비 차이다. */
+  readonly savings: ReportItem
+  /** 결론이 조건부이거나 비교만 가능한 사유다. */
+  readonly reasons: readonly string[]
+  /** 결론이 달라지는 조건이다. 전환 기준, 결론의 조건, 결론을 바꾸는 가정의 순서로 최대 4개다. */
+  readonly conditions: readonly string[]
+  /** 확정에 필요한 항목이다. 결론을 바꾸거나 우열을 판단할 수 없는 가정을 변화 폭 순서로 최대 5개 표시한다. */
+  readonly toConfirm: readonly string[]
+  readonly priceAsOf: string
+  readonly runId: string
+}
+
+/**
+ * 기준안 대비 차이다. 큰 글자로 표시하는 값에는 금액만 두고, 증감률은 설명에 둔다. 차이를 산정하지 못하면 상태와 사유를
+ * 값으로 표시한다.
+ */
+function savingsItem({ summary }: ReportSource, label: string): ReportItem {
+  const { difference, changeRate } = summary.savings
+  const value = reportDeltaText(difference, 'compact')
+  return difference.status === 'calculated'
+    ? { label: `${label} · ${changeRateText(changeRate)}`, value }
+    : { label, value }
+}
+
+export function reportBrief(report: ReportSource): ReportBriefView {
+  const { summary, overview } = report
+  const copy = COPY.reportPage.brief
+  const kpis = reportKpis(report)
+  const itemOf = (target: KpiEvidenceTarget): ReportItem => {
+    const item = kpis.find((kpi) => kpi.evidence?.target === target)
+    return { label: item?.label ?? '', value: item?.value ?? '' }
+  }
+  const conclusion = reportConclusions(report).primary
+  const { optionName } = statementContextOf(summary, overview)
+  const periodLabel = (periodId: string) =>
+    overview.periods.find((period) => period.periodId === periodId)?.label ?? periodId
+  const tipping =
+    summary.tippingPoint === undefined
+      ? undefined
+      : tippingPointText(summary.tippingPoint, optionName, periodLabel)
+  const uncertain = summary.assumptions.filter(
+    (assumption) => assumptionDecisionOf(assumption) !== 'keeps',
+  )
+  const changing = summary.assumptions.filter((assumption) => assumption.changesDecision)
+  // 전환 기준의 요약(headline)은 값만 있으므로, 조건과 결과를 함께 설명하는 첫 문장을 사용한다.
+  const conditions = [
+    ...(tipping === undefined ? [] : [tipping.details[0] ?? tipping.headline]),
+    ...(conclusion?.text.conditions ?? []),
+    ...changing.map((assumption) => copy.assumptionChanges(assumption.label)),
+  ]
+  return {
+    subtitle: COPY.reportPage.subtitle(
+      overview.workloadSet.name,
+      periodSpanLabel(overview.periods),
+    ),
+    conclusion,
+    budget: itemOf('selected'),
+    savings: savingsItem(report, itemOf('difference').label),
+    reasons: conclusion?.text.reasons ?? [],
+    conditions: [...new Set(conditions)].slice(0, BRIEF_CONDITION_LIMIT),
+    toConfirm: uncertain
+      .slice(0, BRIEF_CONFIRM_LIMIT)
+      .map((assumption) =>
+        copy.confirmItem(
+          assumption.label,
+          COPY.assumptions.decisions[assumptionDecisionOf(assumption)],
+          reportCostText(assumption.swing, 'compact'),
+        ),
+      ),
+    priceAsOf: summary.record.priceAsOf,
+    runId: summary.record.runId,
+  }
 }

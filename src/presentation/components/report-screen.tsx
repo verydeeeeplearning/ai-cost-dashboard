@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import type { ReportDto } from '@/application/dtos/report'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
@@ -7,11 +8,16 @@ import type { Result } from '@/application/errors'
 import type { ExportedFile } from '@/application/ports/result-exporter'
 import { COPY } from '@/presentation/copy'
 import { periodRangeLabel, periodSpanLabel } from '@/presentation/view-models/format'
-import { reportEvidence, type ReportEvidenceTarget } from '@/presentation/view-models/report-view'
+import {
+  reportBrief,
+  reportEvidence,
+  type ReportEvidenceTarget,
+} from '@/presentation/view-models/report-view'
 import { settle, type ScreenResult } from '@/presentation/view-models/screen-result'
 import { downloadFile } from './download-file'
 import { EvidenceDrawer } from './evidence-drawer'
 import { evidenceSubjectNames } from '@/presentation/view-models/evidence-subject-names'
+import { ReportBrief } from './report-brief'
 import styles from './report-screen.module.css'
 import { REPORT_SECTIONS, ReportView } from './report-view'
 import { CalculationFailure } from './scenario-gate'
@@ -29,6 +35,10 @@ interface ReportScreenProps {
   readonly print?: () => void
   readonly download?: (file: ExportedFile) => void
   readonly onStartWithDefault?: () => void
+  /** full은 전체 보고서, brief는 임원 요약 1쪽이다. 기본값은 full이다. */
+  readonly variant?: 'full' | 'brief'
+  /** 다른 문서의 주소다. 전체 보고서에서는 임원 요약, 임원 요약에서는 전체 보고서의 주소다. */
+  readonly alternateHref?: string
 }
 
 /** 시나리오 하나로 만든 보고서다. 유스케이스가 예외를 던지면 UNEXPECTED_ERROR 실패로 기록한다. */
@@ -47,6 +57,8 @@ export function ReportScreen({
   print = openPrintDialog,
   download = downloadFile,
   onStartWithDefault,
+  variant = 'full',
+  alternateHref,
 }: ReportScreenProps) {
   const [built, setBuilt] = useState<Built>()
   const [evidenceTarget, setEvidenceTarget] = useState<ReportEvidenceTarget>()
@@ -81,11 +93,29 @@ export function ReportScreen({
     )
   }
   const report = result.value
+  if (variant === 'brief') {
+    return (
+      <div className={styles.screen}>
+        <div className={styles.layout}>
+          <BriefActions print={print} fullHref={alternateHref} />
+          <div className={styles.document}>
+            <ReportBrief brief={reportBrief(report)} />
+          </div>
+        </div>
+      </div>
+    )
+  }
   return (
     <div className={styles.screen}>
       <div className={styles.layout}>
         {/* 작업 영역을 보고서보다 먼저 두어, 키보드 사용자가 긴 보고서를 지나지 않고 인쇄와 내보내기에 도달한다. */}
-        <ReportActions scenario={scenario} services={services} print={print} download={download} />
+        <ReportActions
+          scenario={scenario}
+          services={services}
+          print={print}
+          download={download}
+          briefHref={alternateHref}
+        />
         <div className={styles.document}>
           <ReportView report={report} onShowEvidence={setEvidenceTarget} />
         </div>
@@ -125,6 +155,39 @@ interface ReportActionsProps {
   readonly services: ReportServices
   readonly print: () => void
   readonly download: (file: ExportedFile) => void
+  readonly briefHref: string | undefined
+}
+
+/** 임원 요약의 작업 영역이다. 인쇄와 전체 보고서 링크로 구성한다. 인쇄할 때는 표시하지 않는다. */
+function BriefActions({
+  print,
+  fullHref,
+}: {
+  readonly print: () => void
+  readonly fullHref: string | undefined
+}) {
+  const copy = COPY.reportPage.brief
+  const titleId = useId()
+  return (
+    <aside aria-labelledby={titleId} className={styles.actions}>
+      <p id={titleId} className={styles.title}>
+        {copy.actions}
+      </p>
+      <div className={styles.buttons}>
+        <button type="button" className={styles.primary} onClick={print}>
+          {copy.print}
+        </button>
+        {fullHref === undefined ? null : (
+          <Link className={styles.secondary} href={fullHref}>
+            {copy.fullReport}
+          </Link>
+        )}
+      </div>
+      <ul className={styles.hints}>
+        <li>{copy.printHint}</li>
+      </ul>
+    </aside>
+  )
 }
 
 interface Notice {
@@ -133,7 +196,7 @@ interface Notice {
 }
 
 /** 보고서 작업 영역이다. 인쇄, JSON 내보내기, 작업 결과 알림, 절 목차로 구성한다. 인쇄할 때는 표시하지 않는다. */
-function ReportActions({ scenario, services, print, download }: ReportActionsProps) {
+function ReportActions({ scenario, services, print, download, briefHref }: ReportActionsProps) {
   const copy = COPY.reportPage
   const titleId = useId()
   const [exporting, setExporting] = useState(false)
@@ -196,6 +259,11 @@ function ReportActions({ scenario, services, print, download }: ReportActionsPro
         >
           {copy.exportJson}
         </button>
+        {briefHref === undefined ? null : (
+          <Link className={styles.secondary} href={briefHref}>
+            {copy.brief.open}
+          </Link>
+        )}
       </div>
       <p role="status" className={styles.status}>
         {/* 번호를 key로 사용해 같은 문구도 새 요소로 추가하므로, 화면 낭독기가 다시 읽는다. */}

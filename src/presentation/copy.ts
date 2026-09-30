@@ -1026,6 +1026,10 @@ export const COPY = {
     } as Readonly<Record<string, string>>,
     viewModeGroup: '보기 방식',
     viewModes: { review: '검토 보기', presentation: '발표 보기' },
+    presentation: {
+      label: '발표 요약',
+      fullscreen: '전체 화면',
+    },
     selectionList: '업무별 선택',
     conditionsList: '결론이 유지되는 조건',
     reasonsList: '결론을 표시하지 않는 사유',
@@ -2023,6 +2027,33 @@ export const COPY = {
     loading: '보고서를 만드는 중이다.',
     failed: (code: string, message: string) => `보고서를 만들 수 없다(${code}): ${message}`,
     relatedList: '관련 결론',
+    brief: {
+      title: '임원 요약',
+      description:
+        '현재 시나리오의 결론, 필요 예산, 절감액, 결론이 달라지는 조건, 확정에 필요한 항목을 A4 1쪽으로 정리한다.',
+      sections: {
+        conclusion: '결론',
+        budget: '필요 예산',
+        savings: '절감액',
+        reasons: '조건부 사유',
+        conditions: '결론이 달라지는 조건',
+        toConfirm: '확정에 필요한 항목',
+      },
+      noReasons: '조건부 사유가 없다.',
+      noConditions: '결론이 달라지는 조건이 없다.',
+      noConfirm: '결론을 바꾸는 가정이 없어 추가로 확인할 항목이 없다.',
+      priceAsOf: (date: string) => `가격 확인일 ${date}`,
+      runId: (runId: string) => `계산 실행 ID ${runId}`,
+      assumptionChanges: (label: string) =>
+        `${label}의 값이 낮음이나 높음 범위로 바뀌면 결론이 바뀐다.`,
+      confirmItem: (label: string, decision: string, swing: string) =>
+        `${label}: 결론 ${decision}, 변화 폭 ${swing}`,
+      actions: '임원 요약 작업',
+      print: '인쇄',
+      printHint: '인쇄 창에서 A4 1쪽 PDF로 저장할 수 있다.',
+      fullReport: '전체 보고서 보기',
+      open: '임원 요약 1쪽 보기',
+    },
     recommendedSavingLabel: '추가 절감 기회',
     recommendedSaving: (span: string, amount: string) =>
       `추천 조합을 적용하면 ${span} 누적 비용이 선택 조합보다 ${amount} 낮다.`,

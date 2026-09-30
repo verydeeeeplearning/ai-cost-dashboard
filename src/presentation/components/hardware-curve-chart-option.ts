@@ -133,7 +133,7 @@ export function echartsOptionOf(spec: HardwareChartSpec, colors: ThemeColors): E
                   position: 'left',
                   formatter: COPY.hardwarePage.envelopeMark,
                   color: colors.ink2,
-                  fontSize: 12,
+                  fontSize: 13,
                   fontWeight: 600,
                 },
               }

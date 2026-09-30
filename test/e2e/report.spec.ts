@@ -426,4 +426,47 @@ test.describe('검토 보고서 화면 배치', () => {
     )
     expect(overflow).toBe(0)
   })
+
+  test('임원 요약은 결론, 필요 예산, 절감액을 표시하고, A4 용지 1쪽으로 인쇄된다', async ({
+    page,
+  }) => {
+    // Arrange
+    await openReport(page)
+    await reportActions(page).getByRole('link', { name: '임원 요약 1쪽 보기' }).click()
+    const brief = page.getByRole('article', { name: '임원 요약' })
+    await expect(brief).toBeVisible()
+
+    // Act
+    await page.emulateMedia({ media: 'print' })
+    const pdf = await page.pdf({ format: 'A4', preferCSSPageSize: true, printBackground: true })
+
+    // Assert
+    await expect(brief.getByRole('region', { name: '결론', exact: true })).toBeVisible()
+    await expect(brief.getByRole('region', { name: '필요 예산' })).toContainText('$')
+    await expect(brief.getByRole('region', { name: '절감액' })).toBeVisible()
+    await expect(brief).toContainText('가격 확인일')
+    await expect(page.getByRole('complementary', { name: '임원 요약 작업' })).toBeHidden()
+    const pages = pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []
+    expect(pages).toHaveLength(1)
+  })
+
+  test('임원 요약에서 전체 보고서로 돌아가면 같은 계산 실행 ID의 보고서를 연다', async ({
+    page,
+  }) => {
+    // Arrange
+    await openReport(page)
+    const record = await barRunId(page).textContent()
+    await reportActions(page).getByRole('link', { name: '임원 요약 1쪽 보기' }).click()
+    await expect(page.getByRole('article', { name: '임원 요약' })).toContainText(record ?? '')
+
+    // Act
+    await page
+      .getByRole('complementary', { name: '임원 요약 작업' })
+      .getByRole('link', { name: '전체 보고서 보기' })
+      .click()
+
+    // Assert
+    await expect(reportArticle(page)).toBeVisible()
+    await expect(barRunId(page)).toHaveText(record ?? '')
+  })
 })

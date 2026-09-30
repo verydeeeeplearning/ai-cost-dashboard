@@ -9,6 +9,7 @@ test('모든 화면과 API 응답이 보안 머리글을 포함한다', async ({
     '/models',
     '/experiments',
     '/report',
+    '/report/brief',
     '/catalog',
     '/shared',
     '/privacy',

@@ -10,6 +10,7 @@ const expected = [
   '/experiments',
   '/catalog',
   '/report',
+  '/report/brief',
 ]
 const distDir = resolve(process.env.NEXT_DIST_DIR ?? '.next')
 const manifestPath = resolve(distDir, 'prerender-manifest.json')

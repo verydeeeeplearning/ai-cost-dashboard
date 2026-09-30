@@ -12,6 +12,7 @@ import { COPY } from '@/presentation/copy'
 import { periodRangeLabel, periodSpanLabel } from '@/presentation/view-models/format'
 import { withScenarioField } from '@/presentation/view-models/scenario-edits'
 import { settle, type ScreenErrorDto } from '@/presentation/view-models/screen-result'
+import { reportBrief } from '@/presentation/view-models/report-view'
 import { statementContextOf } from '@/presentation/view-models/statement-text'
 import {
   summaryEvidence,
@@ -28,6 +29,7 @@ import { EvidenceButton } from './evidence-button'
 import { EvidenceDrawer } from './evidence-drawer'
 import { ExampleNotice } from './example-notice'
 import { evidenceSubjectNames } from '@/presentation/view-models/evidence-subject-names'
+import { PresentationSummary } from './presentation-summary'
 import { KpiStrip } from './kpi-strip'
 import { PeriodCostChart } from './period-cost-chart'
 import { RecommendedMixPanel, SavingsOpportunityList } from './recommended-mix-panel'
@@ -126,7 +128,6 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
   }
 
   const { overview, summary, mix } = loaded
-  const review = viewMode === 'review'
   // 요약 화면은 배포 방식 선택의 결론 1개를 표시한다. 질문 3개의 결론은 보고서와 JSON 호환을 위해 DTO에 유지한다.
   const statement = summary.statements.find((item) => item.questionType === 'deployment_mix')
   const context = statementContextOf(summary, overview)
@@ -143,7 +144,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
     setEditingBudget(false)
     onScenarioChange?.(withScenarioField(scenario, 'budget', budget))
   }
-  const canEditBudget = review && onScenarioChange !== undefined
+  const canEditBudget = onScenarioChange !== undefined
   const applySelection =
     onScenarioChange === undefined
       ? undefined
@@ -156,14 +157,40 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
             },
           })
 
+  // 다시 계산하지 못하면 이전 입력 기준 결과를 그대로 두므로, 결과가 현재 입력 기준이 아니라는 사실을 알린다.
+  const failure =
+    error === undefined ? null : (
+      <p role="alert" className={styles.failure}>
+        {COPY.summaryPage.failed(error.code, error.message)} {COPY.staleResult}
+      </p>
+    )
+  const toolbar = (
+    <div className={styles.toolbar}>
+      <div className={styles.controls}>
+        <ViewModeToggle value={viewMode} onChange={setViewMode} />
+        {props.editHref === undefined ? null : (
+          <Link className={styles.link} href={props.editHref}>
+            {COPY.summaryPage.editAssumptions}
+          </Link>
+        )}
+      </div>
+    </div>
+  )
+
+  // 발표 보기는 결론, 필요 예산, 절감액, 결론이 달라지는 조건만 큰 글자로 표시한다(UX-32).
+  if (viewMode === 'presentation') {
+    return (
+      <div className={styles.screen} data-view-mode={viewMode}>
+        {failure}
+        {toolbar}
+        <PresentationSummary brief={reportBrief({ summary, overview })} />
+      </div>
+    )
+  }
+
   return (
     <div className={styles.screen} data-view-mode={viewMode}>
-      {/* 다시 계산하지 못하면 이전 입력 기준 결과를 그대로 두므로, 결과가 현재 입력 기준이 아니라는 사실을 알린다. */}
-      {error === undefined ? null : (
-        <p role="alert" className={styles.failure}>
-          {COPY.summaryPage.failed(error.code, error.message)} {COPY.staleResult}
-        </p>
-      )}
+      {failure}
       {summary.exampleOrganization ? (
         <ExampleNotice {...(props.editHref === undefined ? {} : { editHref: props.editHref })} />
       ) : null}
@@ -171,7 +198,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
         summary={summary}
         rangeLabel={span}
         baselineName={context.baselineName}
-        onShowEvidence={review ? setEvidenceTarget : undefined}
+        onShowEvidence={setEvidenceTarget}
         onEditBudget={canEditBudget ? () => setEditingBudget(true) : undefined}
       />
       {editingBudget ? (
@@ -183,16 +210,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
           onCancel={() => setEditingBudget(false)}
         />
       ) : null}
-      <div className={styles.toolbar}>
-        <div className={styles.controls}>
-          <ViewModeToggle value={viewMode} onChange={setViewMode} />
-          {props.editHref === undefined ? null : (
-            <Link className={styles.link} href={props.editHref}>
-              {COPY.summaryPage.editAssumptions}
-            </Link>
-          )}
-        </div>
-      </div>
+      {toolbar}
       <DashboardRow columns={[3, 1]}>
         <section aria-label={COPY.summaryPage.answerLabel} className={styles.answer}>
           {statement === undefined ? null : (
@@ -200,16 +218,14 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
               <Panel>
                 <DecisionCard statement={statement} context={context} />
               </Panel>
-              {review ? (
-                <ComparabilityChecklist
-                  comparability={summary.comparability}
-                  statement={statement}
-                  workloadsWithoutQualityCondition={summary.workloadsWithoutQualityCondition}
-                  workloads={overview.workloads}
-                  options={overview.options}
-                  record={summary.record}
-                />
-              ) : null}
+              <ComparabilityChecklist
+                comparability={summary.comparability}
+                statement={statement}
+                workloadsWithoutQualityCondition={summary.workloadsWithoutQualityCondition}
+                workloads={overview.workloads}
+                options={overview.options}
+                record={summary.record}
+              />
             </>
           )}
         </section>
@@ -245,21 +261,19 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
             periods={overview.periods}
             optionName={context.optionName}
             budgets={budgets}
-            {...(review ? { onShowEvidence: (periodId) => setEvidenceTarget({ periodId }) } : {})}
+            onShowEvidence={(periodId) => setEvidenceTarget({ periodId })}
           />
         </Panel>
         <Panel>
           <SensitivityChart assumptions={summary.assumptions} base={summary.budget.cumulative} />
         </Panel>
       </DashboardRow>
-      {review ? (
-        <PeriodTable
-          summary={summary}
-          periodLabel={periodLabel}
-          onShowEvidence={() => setEvidenceTarget('selected')}
-        />
-      ) : null}
-      {review ? <AssumptionList assumptions={summary.assumptions} /> : null}
+      <PeriodTable
+        summary={summary}
+        periodLabel={periodLabel}
+        onShowEvidence={() => setEvidenceTarget('selected')}
+      />
+      <AssumptionList assumptions={summary.assumptions} />
       {evidenceTarget === undefined ? null : (
         <EvidenceDrawer
           {...summaryEvidence(summary, mix, evidenceTarget, {

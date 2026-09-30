@@ -63,6 +63,13 @@
   color: var(--ink);
 }
 
+/* 다른 문서로 이동하는 링크도 버튼과 같은 모양으로 표시한다. */
+a.secondary {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
 .secondary:hover {
   background: var(--surface-2);
 }
@@ -85,7 +92,7 @@
   padding-left: 16px;
   display: grid;
   gap: 4px;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.55;
   color: var(--muted);
 }

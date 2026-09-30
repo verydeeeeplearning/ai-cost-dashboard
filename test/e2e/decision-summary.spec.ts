@@ -117,7 +117,8 @@ test.describe('의사결정 요약 화면', () => {
     await page.getByRole('button', { name: '공유 링크 만들기' }).click()
     const link = await page.getByRole('textbox', { name: '공유 링크' }).inputValue()
     const shared = await context.newPage()
-    await openSummary(shared, link)
+    await shared.goto(link)
+    await expect(shared.getByRole('region', { name: '발표 요약' })).toBeVisible()
 
     await expect(shared.getByRole('button', { name: '발표 보기' })).toHaveAttribute(
       'aria-pressed',

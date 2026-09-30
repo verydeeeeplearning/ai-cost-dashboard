@@ -31,6 +31,7 @@ const SCENARIO_ROUTES = new Set([
   '/experiments',
   '/catalog',
   '/report',
+  '/report/brief',
 ])
 interface BrowserClerk {
   readonly loaded?: boolean

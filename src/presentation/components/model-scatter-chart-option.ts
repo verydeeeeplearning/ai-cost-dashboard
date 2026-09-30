@@ -30,7 +30,7 @@ interface TooltipParams {
 }
 
 export function scatterOptionOf(spec: ModelScatterSpec, colors: ThemeColors): EChartsCoreOption {
-  const axisText = { color: colors.muted, fontSize: 12 }
+  const axisText = { color: colors.muted, fontSize: 13 }
   return {
     animation: false,
     grid: { left: 64, right: 104, top: 40, bottom: 56 },
@@ -45,7 +45,7 @@ export function scatterOptionOf(spec: ModelScatterSpec, colors: ThemeColors): EC
       name: spec.xAxis.label,
       nameLocation: 'middle',
       nameGap: 34,
-      nameTextStyle: { color: colors.ink2, fontSize: 12.5 },
+      nameTextStyle: { color: colors.ink2, fontSize: 13 },
       axisLabel: { ...axisText, formatter: (value: number) => `$${value}` },
       axisLine: { lineStyle: { color: colors.line } },
       splitLine: { lineStyle: { color: colors.line, type: 'dashed' } },
@@ -54,7 +54,7 @@ export function scatterOptionOf(spec: ModelScatterSpec, colors: ThemeColors): EC
       type: 'value',
       scale: true,
       name: spec.yAxis.label,
-      nameTextStyle: { color: colors.ink2, fontSize: 12.5, align: 'left' },
+      nameTextStyle: { color: colors.ink2, fontSize: 13, align: 'left' },
       axisLabel: axisText,
       axisLine: { lineStyle: { color: colors.line } },
       splitLine: { lineStyle: { color: colors.line, type: 'dashed' } },
@@ -93,7 +93,7 @@ export function scatterOptionOf(spec: ModelScatterSpec, colors: ThemeColors): EC
               show: point.onFrontier || point.selected,
               formatter: point.name,
               position: 'right',
-              fontSize: 11.5,
+              fontSize: 13,
               color: colors.ink2,
             },
           })),

@@ -21,6 +21,10 @@ const ROUTES: readonly { readonly path: string; readonly ready: (page: Page) => 
     path: '/report',
     ready: (page) => page.getByRole('heading', { level: 1, name: '비용 검토 보고서' }),
   },
+  {
+    path: '/report/brief',
+    ready: (page) => page.getByRole('heading', { level: 1, name: '임원 요약' }),
+  },
 ]
 
 interface Box {
@@ -593,24 +597,24 @@ test.describe('카드 안 문단의 글자 규칙', () => {
 
     const error = table.getByText('0보다 큰 숫자로 입력한다')
     await expect(error).toBeVisible()
-    expect(await textStyle(error, '--crit-ink')).toEqual(expectedStyle('11.5px'))
+    expect(await textStyle(error, '--crit-ink')).toEqual(expectedStyle('13px'))
     // 두 업무의 배수 기준값이 모두 1.1이므로, 오류가 없는 생산성·운영 행의 설명을 확인한다.
     const productivity = table.getByRole('row').filter({ hasText: '생산성·운영' })
     expect(await textStyle(productivity.getByText('기준값 1.1'), '--accent-ink')).toEqual(
-      expectedStyle('11.5px'),
+      expectedStyle('13px'),
     )
     expect(
       await textStyle(page.getByText(/^수요 가정의 기준값은 워크북 값이다/), '--muted'),
-    ).toEqual(expectedStyle('12px'))
+    ).toEqual(expectedStyle('13px'))
     expect(await textStyle(page.getByText(/^선택 시 합계가 같거나 낮고/), '--muted')).toEqual(
-      expectedStyle('12px'),
+      expectedStyle('13px'),
     )
     expect(
       await textStyle(page.getByRole('status').filter({ hasText: '숨겼다' }), '--ink-2'),
-    ).toEqual(expectedStyle('12px'))
+    ).toEqual(expectedStyle('13px'))
     expect(
       await textStyle(page.getByText(/^모든 GPU 임대 대안에 같은 단가 조건을 적용한다/), '--muted'),
-    ).toEqual(expectedStyle('11.5px'))
+    ).toEqual(expectedStyle('13px'))
   })
 
   test('1920×1080 요약 화면의 민감도 차트 설명과 값은 카드 본문 규칙이 아니라 자기 글자 크기와 색으로 표시한다', async ({
@@ -621,9 +625,9 @@ test.describe('카드 안 문단의 글자 규칙', () => {
     const note = page.getByText(/^가정을 낮음 값과 높음 값으로 바꿔/)
     await expect(note).toBeVisible()
 
-    expect(await textStyle(note, '--muted')).toEqual(expectedStyle('12.5px'))
+    expect(await textStyle(note, '--muted')).toEqual(expectedStyle('13px'))
     expect(await textStyle(page.getByText(/^낮음 값 /).first(), '--ink-2')).toEqual(
-      expectedStyle('12px'),
+      expectedStyle('13px'),
     )
   })
 
