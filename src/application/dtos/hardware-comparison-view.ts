@@ -97,6 +97,8 @@ export interface CurveConfigDto {
 export interface HardwareCurveDto extends CurveConfigDto {
   readonly image?: string
   readonly runUrl?: string
+  /** 발행한 성능 개정의 ID다. 발행 릴리스 스냅숏의 곡선에만 있다(2C 5-7). */
+  readonly revisionId?: string
   readonly points: readonly CurvePointDto[]
   readonly dominatedCount: number
   readonly reducedCount: number

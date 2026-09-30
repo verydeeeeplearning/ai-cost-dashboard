@@ -68,12 +68,16 @@ function setup(
   options: {
     readonly settings?: HardwareComparisonSettings
     readonly loader?: ChartLoader
+    readonly snapshotId?: string
   } = {},
 ) {
   const useCase = new CompareHardware({
     referenceData: new FakeReferenceDataRepository(syntheticRelease()),
     hasher: new FakeHasher(),
-    benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+    benchmarks: new FakeBenchmarkRepository({
+      ...comparisonSnapshot(),
+      ...(options.snapshotId === undefined ? {} : { snapshotId: options.snapshotId }),
+    }),
     candidates: new FakeSelfHostCandidateRepository(),
     prices: new FakeGpuPriceCatalogRepository(),
   })
@@ -160,6 +164,30 @@ describe('HardwareComparisonScreen 조건과 그래프', () => {
     expect(
       screen.getByText(/SemiAnalysis InferenceX™ · 2026-09-29 조회 · 스냅숏 inferencex-2026-09-29/),
     ).toBeTruthy()
+  })
+
+  it('측정 지표가 평균 사용자당 응답 속도이고, 첫 토큰 지연과 꼬리 지연은 포함하지 않음을 출처와 함께 알린다(2C 5-6)', async () => {
+    // Arrange
+    setup()
+
+    // Assert
+    expect(
+      await screen.findByText(
+        '응답 속도는 평균 사용자당 초당 토큰이고, 처리량은 GPU 1개의 초당 토큰(입력·출력 합계)이다. 첫 토큰 지연과 꼬리 지연(p99)은 측정 곡선에 포함하지 않으므로, 이 화면의 비교에 반영하지 않는다.',
+      ),
+    ).toBeVisible()
+  })
+
+  it('공개 발행 릴리스의 곡선이면, 출처 줄에 스냅숏 ID 대신 발행 버전과 발행일을 표시한다(2C 5-6)', async () => {
+    // Arrange
+    setup({ snapshotId: 'release-pub-20260930-0123456789ab' })
+
+    // Assert
+    expect(
+      await screen.findByText(
+        'SemiAnalysis InferenceX™ · 2026-09-29 발행 · 공개 발행 버전 pub-20260930-0123456789ab',
+      ),
+    ).toBeVisible()
   })
 
   it('그래프를 누른 위치를 운영점으로 사용하고, 화면 상태에 기록한다', async () => {

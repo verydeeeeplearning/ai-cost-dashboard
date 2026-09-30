@@ -1458,8 +1458,13 @@ export const COPY = {
     lengthNote: (workload: string, measured: string) =>
       `업무 길이 ${workload}토큰과 측정 길이 ${measured}가 달라 가장 가까운 시나리오의 측정값을 사용했다.`,
     priceLink: '가격 출처',
+    // 공개 발행 릴리스의 스냅숏 ID는 'release-<릴리스 ID>'이고, 날짜는 릴리스의 발행일이다(2C 5-7).
     sourceLine: (name: string, date: string, snapshotId: string) =>
-      `${name} · ${date} 조회 · 스냅숏 ${snapshotId}`,
+      snapshotId.startsWith('release-')
+        ? `${name} · ${date} 발행 · 공개 발행 버전 ${snapshotId.slice('release-'.length)}`
+        : `${name} · ${date} 조회 · 스냅숏 ${snapshotId}`,
+    metricNote:
+      '응답 속도는 평균 사용자당 초당 토큰이고, 처리량은 GPU 1개의 초당 토큰(입력·출력 합계)이다. 첫 토큰 지연과 꼬리 지연(p99)은 측정 곡선에 포함하지 않으므로, 이 화면의 비교에 반영하지 않는다.',
     priceCatalogLine: (catalogId: string, note: string) => `가격 목록 ${catalogId}: ${note}`,
     apply: '조합에 적용',
     applyLabel: (hardware: string, workload: string) =>

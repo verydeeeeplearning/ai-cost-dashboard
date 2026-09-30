@@ -97,6 +97,7 @@ function curveOf(
     }),
     dominatedCount: source.dominatedCount,
     reducedCount: source.reducedCount,
+    ...(source.revisionId === undefined ? {} : { revisionId: source.revisionId }),
     evidence: toEvidenceDto(series.evidence),
   }
 }

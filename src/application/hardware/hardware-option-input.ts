@@ -3,6 +3,7 @@ import type {
   HardwareComparisonViewDto,
 } from '@/application/dtos/hardware-comparison-view'
 import {
+  REFERENCE_SCENARIO_SCHEMA_VERSION,
   RENTAL_PRICING_CONDITIONS,
   SCENARIO_SCHEMA_VERSION,
   type HardwareOptionHosting,
@@ -33,6 +34,8 @@ export interface AppliedHardware {
   readonly conditions: Omit<HardwareOptionInput, 'optionId' | 'workloads'>
   readonly workloadId: string
   readonly curve: HardwareWorkloadCurveInput
+  /** 적용한 곡선의 발행 개정 ID다. 번들 스냅숏 곡선이면 없다. */
+  readonly revisionId?: string
 }
 
 /**
@@ -83,6 +86,7 @@ export function appliedHardwareOf(
     },
     workloadId: view.workloadId,
     curve: { curveId: curve.id, operatingPoint: view.operatingPoint },
+    ...(curve.revisionId === undefined ? {} : { revisionId: curve.revisionId }),
   }
 }
 
@@ -90,12 +94,15 @@ export function appliedHardwareOf(
  * 시나리오에 하드웨어 대안을 적용한다. 곡선을 제외한 조건(하드웨어, 호스팅, 모델, 정밀도, 스냅숏, 임대 단위, 가격)이
  * 같은 대안이 있으면, 기존 대안에 업무 곡선을 추가하거나 바꾸고, 없으면, 새 대안을 끝에 추가한다. 새 대안의 ID는
  * 'hw-<하드웨어 ID>'이고, 기준정보 대안이나 다른 하드웨어 대안이 같은 ID를 사용하면, 순번을 붙인다. 업무의 선택은
- * 적용한 대안으로 바꾸고, 기준안은 바꾸지 않는다.
+ * 적용한 대안으로 바꾸고, 기준안은 바꾸지 않는다. 형식 5 시나리오는 형식 5를 유지하고, 같은 대안·업무의 성능 선택을
+ * 적용한 곡선의 발행 개정으로 바꾼다(2C 5-6). 가동률은 같은 대안의 기존 선택 값을 사용하고, 없으면 기준정보의 GPU
+ * 가동률(defaultUtilization)이다. 번들 스냅숏 곡선은 발행 개정이 없으므로, 같은 대안·업무의 선택을 제거한다.
  */
 export function withHardwareOption(
   input: ScenarioInput,
-  { conditions, workloadId, curve }: AppliedHardware,
+  { conditions, workloadId, curve, revisionId }: AppliedHardware,
   releaseOptionIds: readonly string[],
+  defaultUtilization: string,
 ): ScenarioInput {
   const options = input.hardwareOptions ?? []
   const existing = options.find((option) => hasSameConditions(option, conditions))
@@ -113,11 +120,31 @@ export function withHardwareOption(
             ? { ...option, workloads: { ...option.workloads, [workloadId]: curve } }
             : option,
         )
+  const references = input.references
+  const existingSelections = references?.throughputSelections ?? []
+  const selections = existingSelections.filter(
+    (item) => !(item.optionId === optionId && item.workloadId === workloadId),
+  )
+  // 같은 업무에 다시 적용해도 사용자가 선택한 대안의 가동률을 유지한다.
+  const utilization =
+    existingSelections.find((item) => item.optionId === optionId)?.utilization ?? defaultUtilization
   return {
     ...input,
-    schemaVersion: SCENARIO_SCHEMA_VERSION,
+    schemaVersion:
+      references === undefined ? SCENARIO_SCHEMA_VERSION : REFERENCE_SCENARIO_SCHEMA_VERSION,
     selection: { ...input.selection, [workloadId]: optionId },
     hardwareOptions,
+    ...(references === undefined
+      ? {}
+      : {
+          references: {
+            ...references,
+            throughputSelections:
+              revisionId === undefined
+                ? selections
+                : [...selections, { optionId, workloadId, revisionId, utilization }],
+          },
+        }),
   }
 }
 

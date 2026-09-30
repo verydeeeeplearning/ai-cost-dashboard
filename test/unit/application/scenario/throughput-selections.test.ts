@@ -190,3 +190,119 @@ describe('형식 5 성능 선택과 발행 성능 개정의 연결(2C 5-4)', () 
     )
   })
 })
+
+describe('하드웨어 적용과 형식 5 성능 선택(2C 5-6)', () => {
+  const apply = (benchmarks: BenchmarkRepository) =>
+    new ApplyHardwareOption({
+      referenceData,
+      hasher,
+      benchmarks,
+      candidates,
+      prices: createBundledGpuPriceRepository(),
+    })
+
+  it('형식 5 시나리오에 발행 곡선을 적용하면, 형식 5를 유지하고 적용한 곡선의 개정을 기준정보 가동률로 선택한다', async () => {
+    // Arrange
+    const benchmarks = await releaseRepository()
+    const { format5, optionId } = await scenarioWith(benchmarks)
+
+    // Act
+    const applied = valueOrThrow(
+      await apply(benchmarks).execute(format5([]), {
+        hardwareId: 'b200',
+        settings: { workloadId: 'data-analysis' },
+      }),
+    ).scenario
+
+    // Assert
+    const option = applied.hardwareOptions!.find((item) => item.optionId === optionId)!
+    const snapshot = await benchmarks.getSnapshot(option.snapshotId)
+    const revisionOf = (workloadId: string) =>
+      snapshot.curves.find(({ id }) => id === option.workloads[workloadId]!.curveId)!.revisionId
+    expect(applied.schemaVersion).toBe(5)
+    expect(applied.references?.throughputSelections).toEqual([
+      {
+        optionId,
+        workloadId: 'data-analysis',
+        revisionId: revisionOf('data-analysis'),
+        utilization: '0.75',
+      },
+    ])
+  })
+
+  it('같은 대안에 이미 선택한 가동률이 있으면 새 업무의 선택도 그 가동률을 사용한다', async () => {
+    // Arrange
+    const benchmarks = await releaseRepository()
+    const { format5, optionId, revisionId } = await scenarioWith(benchmarks)
+    const research = { optionId, workloadId: 'research', revisionId, utilization: '0.3' }
+
+    // Act
+    const applied = valueOrThrow(
+      await apply(benchmarks).execute(format5([research]), {
+        hardwareId: 'b200',
+        settings: { workloadId: 'data-analysis' },
+      }),
+    ).scenario
+
+    // Assert
+    expect(applied.references?.throughputSelections).toEqual([
+      research,
+      expect.objectContaining({ optionId, workloadId: 'data-analysis', utilization: '0.3' }),
+    ])
+  })
+
+  it('같은 대안·업무에 다시 적용하면 선택을 새 곡선의 개정으로 바꾸고, 선택한 가동률을 유지한다', async () => {
+    // Arrange
+    const benchmarks = await releaseRepository()
+    const { format5, optionId, revisionId } = await scenarioWith(benchmarks)
+    const research = { optionId, workloadId: 'research', revisionId, utilization: '0.3' }
+
+    // Act
+    const applied = valueOrThrow(
+      await apply(benchmarks).execute(format5([research]), {
+        hardwareId: 'b200',
+        settings: { workloadId: 'research' },
+      }),
+    ).scenario
+
+    // Assert
+    expect(applied.references?.throughputSelections).toEqual([research])
+  })
+
+  it('번들 스냅숏 곡선은 별도 대안으로 적용하고 성능 선택을 만들지 않으며, 형식 4 시나리오는 형식 4를 유지한다', async () => {
+    // Arrange
+    const released = await releaseRepository()
+    const bundled = createBundledBenchmarkRepository()
+    // 발행 스냅숏은 시나리오의 기존 대안에만 쓰고, 새 비교의 최신 스냅숏은 번들 스냅숏이다.
+    const mixed: BenchmarkRepository = {
+      getSnapshot: (id) =>
+        id === RELEASE_SNAPSHOT ? released.getSnapshot(id) : bundled.getSnapshot(id),
+      getSummary: (id) => bundled.getSummary(id),
+    }
+    const { format5, optionId, revisionId } = await scenarioWith(released)
+    const research = { optionId, workloadId: 'research', revisionId, utilization: '0.5' }
+
+    // Act
+    const onFormat5 = valueOrThrow(
+      await apply(mixed).execute(format5([research]), {
+        hardwareId: 'b200',
+        settings: { workloadId: 'research' },
+      }),
+    ).scenario
+    const onFormat4 = valueOrThrow(
+      await apply(mixed).execute(
+        { ...format5([]), schemaVersion: 4, references: undefined },
+        { hardwareId: 'b200', settings: { workloadId: 'data-analysis' } },
+      ),
+    ).scenario
+
+    // Assert
+    // 스냅숏이 다르면 조건이 다르므로 새 대안이 되고, 기존 대안의 선택은 그 대안의 곡선을 계속 가리킨다.
+    const bundledOption = onFormat5.selection.research!
+    expect(bundledOption).not.toBe(optionId)
+    expect(onFormat5.schemaVersion).toBe(5)
+    expect(onFormat5.references?.throughputSelections).toEqual([research])
+    expect(onFormat4.schemaVersion).toBe(4)
+    expect(onFormat4.references).toBeUndefined()
+  })
+})

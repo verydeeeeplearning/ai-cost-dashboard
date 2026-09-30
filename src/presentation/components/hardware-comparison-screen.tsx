@@ -551,6 +551,7 @@ export function HardwareComparisonScreen({
           <p>
             {copy.sourceLine(view.source.name, view.source.retrievedAt, view.source.snapshotId)}
           </p>
+          <p>{copy.metricNote}</p>
           <p>{copy.priceCatalogLine(view.priceCatalog.catalogId, view.priceCatalog.sourceNote)}</p>
         </footer>
       </section>

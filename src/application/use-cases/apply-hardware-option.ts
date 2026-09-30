@@ -34,6 +34,7 @@ export class ApplyHardwareOption {
         input,
         applied,
         release.options.map(({ id }) => id),
+        release.gpuSizing.utilization.value.toString(),
       )
       const { model } = await prepareScenario(scenario, this.dependencies)
       const optionId = required(scenario.selection[applied.workloadId], 'selection')
