@@ -113,6 +113,29 @@ describe('defineRoute', () => {
     expect(response.headers.get('x-request-id')).toBe(REQUEST_ID)
   })
 
+  it('파일 응답의 원문 바이트는 문자열로 바꾸지 않고 그대로 전송한다', async () => {
+    // Arrange
+    const bytes = Uint8Array.from([0x00, 0xff, 0xfe, 0x41])
+    const { handler } = setup({
+      handle: async () => ({
+        status: 200,
+        body: null,
+        content: bytes,
+        headers: { 'Content-Type': 'text/csv', 'Content-Disposition': 'attachment' },
+      }),
+    })
+
+    // Act
+    const response = await handler(new Request('https://example.test/api/probe/1'), {
+      params: Promise.resolve({ id: '1' }),
+    })
+
+    // Assert
+    expect(new Uint8Array(await response.arrayBuffer())).toEqual(bytes)
+    expect(response.headers.get('content-type')).toBe('text/csv')
+    expect(response.headers.get('cache-control')).toBe('no-store')
+  })
+
   it('경로 인자는 Next.js 16의 Promise 형식에서 읽는다', async () => {
     // Arrange
     const handle = vi.fn(async () => ({ status: 200, body: null }))

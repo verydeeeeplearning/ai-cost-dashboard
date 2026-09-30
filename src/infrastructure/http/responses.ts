@@ -169,6 +169,11 @@ export const ERROR_RESPONSES: Readonly<
     retryable: true,
     message: '저장소에 연결하지 못했다. 잠시 뒤 다시 시도한다.',
   },
+  EVIDENCE_UNAVAILABLE: {
+    status: 503,
+    retryable: true,
+    message: '원문 근거를 읽지 못했다. 가격과 금액은 바뀌지 않았으며, 잠시 뒤 다시 시도한다.',
+  },
   INTEGRITY_VIOLATION: {
     status: 500,
     retryable: false,
@@ -246,7 +251,7 @@ export function jsonResponse(
 /** 다운로드 파일도 공개 캐시를 사용하지 않으며, 요청 ID를 응답에 포함한다. */
 export function fileResponse(
   status: number,
-  content: string,
+  content: string | Uint8Array,
   requestId: string,
   headers: Readonly<Record<string, string>> = {},
 ): Response {
@@ -256,5 +261,7 @@ export function fileResponse(
     ...headers,
   })
   merged.set('X-Request-Id', requestId)
-  return new Response(content, { status, headers: merged })
+  // 바이트는 복사한 ArrayBuffer로 전송해, 호출자가 이후에 배열을 바꿔도 응답 본문이 바뀌지 않게 한다.
+  const body = typeof content === 'string' ? content : content.slice().buffer
+  return new Response(body, { status, headers: merged })
 }

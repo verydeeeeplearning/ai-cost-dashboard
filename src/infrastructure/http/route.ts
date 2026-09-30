@@ -59,8 +59,8 @@ export interface RouteContext {
 export interface RouteResult {
   readonly status: number
   readonly body: unknown
-  /** 파일 응답의 원문이다. 지정하면 JSON 직렬화를 수행하지 않는다. */
-  readonly content?: string
+  /** 파일 응답의 원문이다. 지정하면 JSON 직렬화를 수행하지 않는다. 원문 근거는 바이트를 그대로 전송한다. */
+  readonly content?: string | Uint8Array
   readonly headers?: Readonly<Record<string, string>>
   readonly errorCode?: PlatformErrorCode
 }

@@ -43,6 +43,7 @@ const expected: Readonly<Record<string, readonly [number, boolean]>> = {
   INTERNAL_ERROR: [500, false],
   PLATFORM_NOT_CONFIGURED: [503, false],
   STORAGE_UNAVAILABLE: [503, true],
+  EVIDENCE_UNAVAILABLE: [503, true],
   IDENTITY_PROVIDER_UNAVAILABLE: [503, true],
 }
 

@@ -106,3 +106,48 @@ export async function seedApprovedRevision(
   ])
   return { changeSetId, revisionId, approvalId }
 }
+
+/**
+ * 항목 개정 1개를 가진 공개 릴리스를 정상 발행 manifest로 만든다. 원문과 모델 목록은 빈 문서이며, manifest 해시는 DB의
+ * 정규 JSON 함수로 계산한다. 공개 현재 포인터는 바꾸지 않는다.
+ */
+export async function publishPublicRevision(
+  client: SqlClient & { transaction<T>(work: (tx: SqlClient) => Promise<T>): Promise<T> },
+  revisionId: string,
+  logicalKey: string,
+  releaseId = 'published-' + randomUUID().slice(0, 8),
+): Promise<string> {
+  const approved = await seedApprovedRevision(client)
+  const releaseHash = sha256('release:' + releaseId)
+  const catalogHash = sha256('catalog:' + releaseId)
+  const manifest = {
+    schemaVersion: 1,
+    releaseHash,
+    catalogHash,
+    referenceRevisionIds: [revisionId],
+    basePublicReleaseId: null,
+    contractPolicy: null,
+    source: 'publication',
+  }
+  await client.transaction(async (tx) => {
+    await tx.query(
+      `insert into reference_releases (id,scope,title,currency,price_as_of,verification,content,content_hash,loaded_by_source)
+       values ($1,'public',$1,'USD','2026-09','unverified','{}'::jsonb,$2,'publication')`,
+      [releaseId, releaseHash],
+    )
+    await tx.query(
+      `insert into model_catalogs (release_id,content,content_hash) values ($1,'{}'::jsonb,$2)`,
+      [releaseId, catalogHash],
+    )
+    await tx.query(
+      `insert into catalog_release_manifests (release_id,scope_key,source,change_set_revision_id,approval_id,manifest,content_hash,published_by)
+       values ($1,'public','publication',$2,$3,$4::jsonb,encode(sha256(convert_to(catalog_canonical_json($4::jsonb),'UTF8')),'hex'),$5)`,
+      [releaseId, approved.revisionId, approved.approvalId, JSON.stringify(manifest), USER_ID],
+    )
+    await tx.query(
+      `insert into catalog_release_items (release_id,revision_id,logical_key,scope_key) values ($1,$2,$3,'public')`,
+      [releaseId, revisionId, logicalKey],
+    )
+  })
+  return releaseId
+}

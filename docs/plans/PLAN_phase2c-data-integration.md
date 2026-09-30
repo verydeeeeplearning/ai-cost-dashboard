@@ -1548,15 +1548,15 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 
 **RED**
 
-- [ ] Test 2.4: `test/integration/db/evidence-store.test.ts`. DB 미설정·저장 실패·raw SHA·범위별 중복·바이트 동일성·타 조직 다운로드가 실패한다.
+- [x] Test 2.4: `test/integration/db/evidence-store.test.ts`. DB 미설정·저장 실패·raw SHA·범위별 중복·바이트 동일성·타 조직 다운로드가 실패한다.
 
 **GREEN**
 
-- [ ] Task 2.5: `src/application/platform/ports/evidence-store.ts`와 `src/infrastructure/db/repositories/db-evidence-store.ts`를 추가한다. 기존 Neon 연결을 사용해 원문과 근거를 DB에 보관하며, 현재 사용자·범위 검사를 파일 API에 연결한다.
+- [x] Task 2.5: `src/application/platform/ports/evidence-store.ts`와 `src/infrastructure/db/repositories/db-evidence-store.ts`를 추가한다. 기존 Neon 연결을 사용해 원문과 근거를 DB에 보관하며, 현재 사용자·범위 검사를 파일 API에 연결한다.
 
 **REFACTOR**
 
-- [ ] Task 2.6: DB 패키지를 기존 DB 계층에 제한하고, 파일 응답·안전한 메타데이터·불변 바이트·보관 규칙을 정리한다. 원문과 후보의 동시 저장을 기존 작업 단위에 연결한다.
+- [x] Task 2.6: DB 패키지를 기존 DB 계층에 제한하고, 파일 응답·안전한 메타데이터·불변 바이트·보관 규칙을 정리한다. 원문과 후보의 동시 저장을 기존 작업 단위에 연결한다.
 
 #### 2-3 공통 CSV 구분과 수동 가격 입력
 
@@ -2367,7 +2367,7 @@ D3이 AWS·Azure 우선이면, 7-6·7-7의 공급업체·endpoint·자격·과�
 | 단계 | 상태        | 구현 진행률 | 시작일     | 완료일 | 태그 |
 | :--: | ----------- | :---------: | ---------- | ------ | ---- |
 |  1   | In Progress |     94%     | 2026-09-29 |        |      |
-|  2   | In Progress |     11%     | 2026-09-30 |        |      |
+|  2   | In Progress |     21%     | 2026-09-30 |        |      |
 |  3   | Pending     |     0%      |            |        |      |
 |  4   | Pending     |     0%      |            |        |      |
 |  5   | Pending     |     0%      |            |        |      |
@@ -2623,3 +2623,10 @@ Overall: 14%(29/210). 계획 작성과 외부 공개 문서 조사는 구현 체
 - 수집 저장소 포트(`IngestionRepository`)와 DB 구현을 추가하고, 작업 단위의 새 포트 묶음(`CatalogTransactionalPorts`)에 연결했다. 같은 실행·페이지·원문 해시의 근거와 같은 범위·출처·종류·논리 키·내용의 후보는 기존 행을 반환한다. 저장소 시험 4개는 후보 저장이 실패하면 같은 작업 단위의 실행과 원문도 저장하지 않는 것을 확인한다.
 - REFACTOR로 manifest의 승인·변경 개정 FK와 정상 발행 지연 검사(check_catalog_publication)를 추가했다. 정상 발행은 같은 범위의 현재 개정과 해시가 같은 승인이 필요하고, 가격 항목의 모든 근거 연결이 있어야 한다. bootstrap manifest는 기존 번들의 호환 연결이므로 이 검사에서 제외한다. 단계 1 시험 2개 파일은 임의 ID로 정상 발행 manifest를 만들었으므로, 승인한 개정과 근거를 만드는 시험 도우미(`test/support/publication-db.ts`)를 사용하도록 고쳤고, 근거 연결이 없거나 다른 개정의 승인을 사용한 발행이 원문을 저장하지 않는 시험을 추가했다.
 - schema 파일 2개(ingestion.ts와 publication.ts)의 순환 참조를 lint:arch가 거부했으므로, manifest의 승인·개정 FK는 0008의 직접 작성 SQL에서 추가하고 스냅숏에서 제외했다. db:check의 스키마 변경 누락 검사는 통과한다.
+
+### 단계 2-2: DB 원문과 근거 경계(2026-09-30)
+
+- RED로 `test/integration/db/evidence-store.test.ts`의 시험 5개(바이트 동일성과 SHA-256, 범위별 중복 저장과 다른 범위 차단, 요약의 원문 제외, 정상 발행 여부, DB 미설정과 읽기 실패)와 유스케이스 시험 6개(`test/unit/application/platform/catalog/read-evidence.test.ts`)가 모듈이 없어 실패했다.
+- GREEN으로 근거 읽기 포트(`EvidenceStore`)와 DB 구현(`DbEvidenceStore`)을 추가했다. 원문 쓰기는 2-1의 수집 저장소가 후보와 같은 작업 단위에서 수행하고, 근거 저장소는 읽기만 담당한다. 파일 읽기는 허용한 범위 키를 조회 조건에 넣으므로, 다른 조직의 같은 원문 해시로 원문을 찾을 수 없다(S11). 읽은 바이트의 길이와 SHA-256을 다시 확인하고, DB 오류와 DB 미설정은 원문을 0바이트로 바꾸지 않고 EVIDENCE_UNAVAILABLE(503)로 알린다. 요약의 발행 여부는 철회하지 않은 공개 정상 발행 릴리스의 항목에 연결한 공개 근거인지로 판단한다.
+- 근거 조회 유스케이스(`ReadEvidence`, UC14)는 요약과 원문 파일을 구분한다. 발행한 공개 근거의 요약은 익명도 읽을 수 있다. 반면 원문 파일은 로그인과 범위의 관리 권한(공개는 catalog.edit, 조직 청구 근거는 billing.manage, 나머지 조직 근거는 contract.manage)이 필요하다. 다른 조직과 공개 가격 역할이 없는 사용자의 미발행 공개 근거는 존재를 알리지 않도록 404이고, 같은 조직의 권한 부족과 발행한 공개 근거의 원문 요청은 403이다. 파일 접근 사실은 감사 동작 catalog_evidence.downloaded(세부 항목은 바이트 수)로 기록한다.
+- REFACTOR로 공통 경로 처리의 파일 응답이 원문 바이트를 문자열로 바꾸지 않고 전송하도록 확장했다(시험 1개 추가). DB 패키지는 기존 DB 계층에서만 가져오며, lint:arch가 통과한다. 미사용 근거의 90일 정리 후보 표시(D6)는 원문을 삭제하지 않는 조회이므로, 출처·수집 화면(2-8)에서 함께 구현한다.
