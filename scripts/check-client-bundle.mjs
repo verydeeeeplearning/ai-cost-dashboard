@@ -2,8 +2,10 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { join, relative, resolve } from 'node:path'
 
 // ai-cost-dashboard-benchmark-snapshot은 InferenceX 조회 도구의 식별 문자열이다. 조회 코드는 Node 전용이므로, 번들에 없어야 한다.
+// ai-cost-dashboard-model-snapshot은 Epoch AI 조회 도구의 식별 문자열이고, Artificial Analysis의 키 이름과 API 주소는 내부 교차
+// 확인 도구에만 있어야 한다.
 const forbidden =
-  /CLERK_SECRET_KEY|CLERK_WEBHOOK_SIGNING_SECRET|DATABASE_URL|BACKUP_[A-Z0-9_]*|ai-cost-dashboard-benchmark-snapshot/g
+  /CLERK_SECRET_KEY|CLERK_WEBHOOK_SIGNING_SECRET|DATABASE_URL|BACKUP_[A-Z0-9_]*|ARTIFICIAL_ANALYSIS_API_KEY|artificialanalysis\.ai\/api|ai-cost-dashboard-benchmark-snapshot|ai-cost-dashboard-model-snapshot/g
 const clientEnvReference =
   /process\.env\.(CLERK_SECRET_KEY|CLERK_WEBHOOK_SIGNING_SECRET|DATABASE_URL\w*|BACKUP_\w*)/g
 const staticDir = resolve(process.env.NEXT_DIST_DIR ?? '.next', 'static')

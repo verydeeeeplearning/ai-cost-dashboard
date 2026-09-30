@@ -327,19 +327,19 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 
 **RED**
 
-- [ ] Test 2.1: `test/unit/infrastructure/ingestion/epoch-zip-csv.test.ts`. 압축 파일에서 지정한 항목(저장 방식과 deflate 방식)을 읽고, 없는 항목과 손상된 파일을 오류로 거부하며, 따옴표와 쉼표와 줄바꿈이 있는 CSV 필드를 읽어야 한다.
-- [ ] Test 2.1b: `test/unit/infrastructure/ingestion/epoch-connector.test.ts`. 저장한 압축 파일 fixture에서 ECI 표와 벤치마크 표를 읽고 조회 기록(주소, 상태, 응답 크기, 조회 시각, 내용 해시)을 반환하며, HTTP 오류, 크기 한도 초과, 필수 열 누락을 오류로 거부해야 한다.
-- [ ] Test 2.2: `test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts`. 필수 필드 누락, 음수, 범위 밖 점수(벤치마크 정답률 0~1), 신뢰 구간 역전, 중복 모델을 거부해야 한다.
-- [ ] Test 2.2b: `test/unit/infrastructure/ingestion/epoch-build-snapshot.test.ts`. 대응표의 모델만 스냅숏에 포함하고, 대응하지 않는 모델과 자료가 없는 모델을 사유와 함께 기록하며, 출처 표시 문구와 사용 허가 조건을 기록해야 한다.
+- [x] Test 2.1: `test/unit/infrastructure/ingestion/epoch-zip-csv.test.ts`. 압축 파일에서 지정한 항목(저장 방식과 deflate 방식)을 읽고, 없는 항목과 손상된 파일을 오류로 거부하며, 따옴표와 쉼표와 줄바꿈이 있는 CSV 필드를 읽어야 한다.
+- [x] Test 2.1b: `test/unit/infrastructure/ingestion/epoch-connector.test.ts`. 저장한 압축 파일 fixture에서 ECI 표와 벤치마크 표를 읽고 조회 기록(주소, 상태, 응답 크기, 조회 시각, 내용 해시)을 반환하며, HTTP 오류, 크기 한도 초과, 필수 열 누락을 오류로 거부해야 한다.
+- [x] Test 2.2: `test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts`. 필수 필드 누락, 음수, 범위 밖 점수(벤치마크 정답률 0~1), 신뢰 구간 역전, 중복 모델을 거부해야 한다.
+- [x] Test 2.2b: `test/unit/infrastructure/ingestion/epoch-build-snapshot.test.ts`. 대응표의 모델만 스냅숏에 포함하고, 대응하지 않는 모델과 자료가 없는 모델을 사유와 함께 기록하며, 출처 표시 문구와 사용 허가 조건을 기록해야 한다.
 
 **GREEN**
 
-- [ ] Task 2.3: `EpochBenchmarkConnector`(Node 전용), 압축 파일과 CSV 읽기 모듈, zod 스키마, `pnpm models:snapshot` CLI를 추가한다. CLI는 스냅숏 JSON과 요약(모델 수, 제외 사유, 조회일)을 생성한다.
-- [ ] Task 2.3b: `pnpm models:cross-check` 도구를 추가한다. 도구는 Artificial Analysis 응답을 저장소에 커밋하지 않는 `.data/artificial-analysis/`에 저장하고, 대응 모델의 Epoch ECI 순서와 Artificial Analysis 지능 지수 순서가 반대인 쌍을 출력한다. 키 값은 출력하지 않는다.
+- [x] Task 2.3: `EpochBenchmarkConnector`(Node 전용), 압축 파일과 CSV 읽기 모듈, zod 스키마, `pnpm models:snapshot` CLI를 추가한다. CLI는 스냅숏 JSON과 요약(모델 수, 제외 사유, 조회일)을 생성한다.
+- [x] Task 2.3b: `pnpm models:cross-check` 도구를 추가한다. 도구는 Artificial Analysis 응답을 저장소에 커밋하지 않는 `.data/artificial-analysis/`에 저장하고, 대응 모델의 Epoch ECI 순서와 Artificial Analysis 지능 지수 순서가 반대인 쌍을 출력한다. 키 값은 출력하지 않는다.
 
 **REFACTOR**
 
-- [ ] Task 2.4: InferenceX 스냅숏 도구와 공통인 JSON 파일 쓰기와 조회 제한 코드를 공통 모듈로 추출한다.
+- [x] Task 2.4: InferenceX 스냅숏 도구와 공통인 JSON 파일 쓰기와 조회 제한 코드를 공통 모듈로 추출한다.
 
 #### 2-2 성능 저장소와 모델 대응
 
@@ -711,7 +711,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 ## Progress Tracking
 
 - Phase 1: 로컬 100%(main 반영과 운영 확인 대기)
-- Phase 2: 10%(2-0 완료)
+- Phase 2: 45%(2-0, 2-1 완료)
 - Phase 3: 0%
 - Phase 4: 0%
 - Phase 5: 0%
@@ -740,3 +740,7 @@ Overall: 약 9%(예상 시간 기준, 단계 1의 6~9시간 / 전체 78~111시�
 - 2026-09-30 단계 1 캡처 결함 수정: 보고서의 관련 결론 '추가 절감 기회'가 비용 절감 기회 질문의 결론(기준안 대비 $12.1M)을 표시해 주 결론의 수치를 반복했다. 먼저 `reportConclusions` 시험 2개(추천 조합이 있을 때와 없을 때)가 실패하는 것을 확인했다. 다음으로 관련 결론을 필요 예산의 결론과 추천 조합의 추가 절감 기회('추천 조합을 적용하면 1년차~3년차 누적 비용이 선택 조합보다 $217K 낮다.')로 바꾸고, 비용 절감 기회 질문의 결론은 표시하지 않도록 수정했다. 수정 뒤 단위 시험 932개와 공개 E2E(report, layout) 142개가 통과했고, 운영 빌드 화면에서 문장을 확인했다.
 - 2026-09-30 2-0 이용 조건 확인: Artificial Analysis의 Data Platform Terms(무료 등급에도 적용)는 원자료를 고객용 대시보드에 표시하는 것, 다른 출처 자료와 결합해 제3자에게 제공하는 것, 모델이나 공급업체 선택 안내 제품에 사용하는 것을 금지한다. 대시보드는 공개 화면에서 모델 선택을 안내하므로, 번들 JSON(F2)과 DB 저장 대안이 모두 약관을 충족하지 못한다. 따라서 공개 성능 출처를 Epoch AI의 벤치마크 자료로 바꿨다. Epoch AI 자료는 CC BY 4.0이며, 출처 표시 문구는 'Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai. Retrieved from ‘https://epoch.ai/benchmarks’'다. 자료에는 ECI(Epoch Capabilities Index)와 신뢰 구간 268개 모델, 벤치마크 점수 2,780행(GPQA diamond 180개, OTIS Mock AIME 2024-2025 170개, SWE-Bench verified 32개 등)이 있다. 속도와 첫 토큰 지연은 공개 표시가 가능한 출처가 없으므로, 응답 완료 시간 지표는 도메인 규칙만 구현하고 공개 화면에 표시하지 않는다.
 - 2026-09-30 2-0 모델 대응표: 모델 목록 34개 중 Epoch AI 모델 이름과 정확히 일치하는 24개를 대응했다. 대응 모델은 Claude Haiku 4.5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Fable 5, GPT-5.4 mini(Epoch 'GPT-5.4 Mini'), GPT-5.4, GPT-5.5, Gemini 3.1 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Pro, DeepSeek-V4-Flash, DeepSeek-V4-Pro, Nemotron 3 Ultra, Llama 4 Scout, Llama 4 Maverick, Mistral Medium 3.5, Qwen3.7-Plus, Qwen3.7-Max, GLM-5, GLM-5.2, MiniMax-M2.7, MiniMax-M3, Kimi K2.5, Kimi K2.7 Code다. 대응하지 않는 10개(grok-build-0-1, grok-4-3, nemotron-3-nano, nemotron-3-super, command-r7b, command-a-plus, llama-3-1-8b, mistral-small-4, mistral-large-3, qwen3-6-flash)는 '성능 자료 없음'으로 표시한다. 예를 들어 grok-4-3은 Epoch AI에 'Grok 4.3 Beta'만 있으므로, 이름이 다른 모델을 추정해 대응하지 않는다. 자체 운영 후보 Qwen3.5 397B-A17B는 후보 키 `qwen3.5`로 대응한다.
+- 2026-09-30 2-1 RED: 새 시험 파일 5개(압축 파일과 CSV 읽기, Epoch AI 조회 어댑터, 스냅숏 생성, 스냅숏 스키마, Artificial Analysis 교차 확인)는 구현 모듈이 없어 불러오기 단계에서 실패했다. 이후 추가한 대응표 누락 확인 시험 1개와 ECI 신뢰 구간이 빈 행의 시험 2개도 구현 전에 실패하는 것을 확인했다.
+- 2026-09-30 2-1 GREEN: Epoch AI 조회 어댑터는 압축 파일(약 2.3MB)을 1회 내려받아 `eci_scores.csv`와 `processed_data_for_eci.csv`만 읽는다. 새 패키지를 추가하지 않도록 압축 파일은 Node `zlib`(deflate 해제와 CRC 확인)로, CSV는 RFC 4180 읽기 함수로 처리한다. 스냅숏은 ECI(신뢰 구간 포함)와 벤치마크 3개(GPQA diamond, SWE-Bench verified, OTIS Mock AIME 2024-2025)의 정답률을 소수점 이하 12자리 이하로 기록한다. 원래 값은 배정밀도 부동소수점으로 기록된 값이므로, 12자리 반올림으로 계산에 필요한 정밀도를 잃지 않는다. 실제 실행에서 ECI의 기준 모델(GPT-5, Claude 3.5 Sonnet)은 신뢰 구간이 비어 있어 스키마 검사가 실패했으므로, 빈 신뢰 구간을 값 없음으로 읽도록 고쳤다. `pnpm models:snapshot` 결과는 `2026-09-30-epoch.json`(15,192바이트)이며, 포함 모델 25개(모델 목록 24개와 자체 운영 후보 1개), 제외 10개, 지표별 모델 수는 ECI 25개, GPQA diamond 22개, SWE-Bench verified 10개, OTIS Mock AIME 22개다. 원문 해시(SHA-256)는 8c06b1e5…fa9fd8이다.
+- 2026-09-30 2-1 내부 교차 확인: `pnpm models:cross-check`는 Artificial Analysis 응답을 `.data/artificial-analysis/2026-09-30-models.json`(커밋 제외 확인)에 저장하고, 두 지수가 모두 있는 24개 모델의 276쌍 중 43쌍(약 16%)의 순서가 반대라고 출력했다. 순서가 반대인 쌍은 대부분 ECI 차이가 신뢰 구간 안에 있는 중간 등급 모델이다. 따라서 공개 화면은 ECI의 신뢰 구간을 함께 표시하고, 같은 등급 안의 작은 지수 차이를 순위로 단정하지 않아야 한다(단계 3).
+- 2026-09-30 2-1 계획과 다른 점: 조회 어댑터 시험은 InferenceX 조회 어댑터와 같이 가짜 fetch를 사용하므로 `test/unit/infrastructure/ingestion/`에 두었다. 또한 REFACTOR(Task 2.4)에서 JSON 파일 쓰기를 `scripts/lib/json-file.ts`로 추출해 두 스냅숏 도구가 함께 사용하고, 브라우저 번들 검사에 Epoch AI 조회 도구의 식별 문자열, Artificial Analysis 키 이름, API 주소를 금지 표지로 추가했다.

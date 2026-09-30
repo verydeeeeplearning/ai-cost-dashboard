@@ -1,0 +1,161 @@
+import { z } from 'zod'
+import {
+  MODEL_PERFORMANCE_METRIC_IDS,
+  subjectKey,
+} from '@/application/reference-data/model-performance-snapshot'
+import { Decimal } from '@/domain/value-objects/decimal'
+import { calendarDate, decimalString, identifier, text } from './value-schema'
+
+// 모델 성능 스냅숏 JSON(model-benchmarks/<조회일>-epoch.json)과 모델 대응표(model-mapping.json)의 스키마다.
+
+const metricId = z.enum(MODEL_PERFORMANCE_METRIC_IDS)
+const subjectSchema = z.discriminatedUnion('kind', [
+  z.object({ kind: z.literal('catalog'), catalogModelId: identifier }),
+  z.object({ kind: z.literal('self_host_candidate'), benchmarkModelKey: text }),
+])
+
+const scoreSchema = z
+  .object({
+    metric: metricId,
+    value: decimalString,
+    low: decimalString.optional(),
+    high: decimalString.optional(),
+  })
+  .superRefine((score, context) => {
+    if ((score.low === undefined) !== (score.high === undefined)) {
+      context.addIssue({ code: 'custom', message: '신뢰 구간은 하한과 상한을 함께 기록해야 한다' })
+      return
+    }
+    if (score.low === undefined || score.high === undefined) return
+    const value = Decimal.parse(score.value)
+    if (
+      Decimal.parse(score.low).compare(value) > 0 ||
+      value.compare(Decimal.parse(score.high)) > 0
+    ) {
+      context.addIssue({ code: 'custom', message: '값이 신뢰 구간 안에 있어야 한다' })
+    }
+  })
+
+const modelSchema = z.object({
+  subject: subjectSchema,
+  sourceModel: text,
+  organization: z.string(),
+  accessibility: z.string(),
+  releaseDate: calendarDate,
+  scores: z.array(scoreSchema).min(1),
+})
+
+export const modelPerformanceSnapshotSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    snapshotId: z.string().regex(/^epoch-\d{4}-\d{2}-\d{2}$/),
+    source: z.object({
+      name: text,
+      title: text,
+      url: z.url(),
+      license: text,
+      licenseUrl: z.url(),
+      citation: text,
+      retrievedAt: calendarDate,
+      request: z.object({
+        url: z.url(),
+        status: z.number().int(),
+        bytes: z.number().int().positive(),
+        retrievedAt: z.iso.datetime(),
+        sha256: z.string().regex(/^[0-9a-f]{64}$/),
+        rows: z.object({
+          eci: z.number().int().nonnegative(),
+          benchmarks: z.number().int().nonnegative(),
+        }),
+      }),
+    }),
+    metrics: z
+      .array(z.object({ id: metricId, name: text, kind: z.enum(['index', 'accuracy']) }))
+      .min(1),
+    models: z.array(modelSchema),
+    excluded: z.array(
+      z.object({
+        subject: subjectSchema,
+        reason: z.enum(['not_mapped', 'source_missing']),
+        note: z.string().optional(),
+      }),
+    ),
+  })
+  .superRefine((snapshot, context) => {
+    if (snapshot.snapshotId !== `epoch-${snapshot.source.retrievedAt}`) {
+      context.addIssue({
+        code: 'custom',
+        path: ['snapshotId'],
+        message: '스냅숏 ID는 epoch-<조회일>이어야 한다',
+      })
+    }
+    const kinds = new Map(snapshot.metrics.map(({ id, kind }) => [id, kind]))
+    if (kinds.size !== snapshot.metrics.length) {
+      context.addIssue({ code: 'custom', path: ['metrics'], message: '지표 ID가 중복된다' })
+    }
+    const subjects = new Set<string>()
+    for (const [index, model] of snapshot.models.entries()) {
+      const key = subjectKey(model.subject)
+      if (subjects.has(key)) {
+        context.addIssue({
+          code: 'custom',
+          path: ['models', index],
+          message: `대상이 중복된다: ${key}`,
+        })
+      }
+      subjects.add(key)
+      const seen = new Set<string>()
+      for (const [scoreIndex, score] of model.scores.entries()) {
+        const path = ['models', index, 'scores', scoreIndex]
+        const kind = kinds.get(score.metric)
+        if (kind === undefined || seen.has(score.metric)) {
+          context.addIssue({
+            code: 'custom',
+            path,
+            message: `정의하지 않았거나 중복된 지표다: ${score.metric}`,
+          })
+        }
+        seen.add(score.metric)
+        if (kind === 'accuracy' && Decimal.parse(score.value).compare(Decimal.ONE) > 0) {
+          context.addIssue({ code: 'custom', path, message: '정답률은 1 이하여야 한다' })
+        }
+      }
+    }
+  })
+
+export type ModelPerformanceSnapshotDocument = z.output<typeof modelPerformanceSnapshotSchema>
+
+const catalogMappingSchema = z
+  .object({
+    catalogModelId: identifier,
+    epochModel: text.nullable(),
+    /** 내부 교차 확인에만 사용하는 Artificial Analysis 모델 slug다. 공개 화면에 표시하지 않는다. */
+    artificialAnalysisSlug: text.nullable().optional(),
+    note: text.optional(),
+  })
+  .refine(({ epochModel, note }) => epochModel !== null || note !== undefined, {
+    message: '대응하지 않는 모델은 사유(note)를 기록해야 한다',
+  })
+
+export const modelMappingSchema = z
+  .object({
+    schemaVersion: z.literal(1),
+    sourceNote: text,
+    catalog: z.array(catalogMappingSchema),
+    selfHostCandidates: z.array(
+      z.object({
+        benchmarkModelKey: text,
+        epochModel: text,
+        artificialAnalysisSlug: text.nullable().optional(),
+      }),
+    ),
+  })
+  .superRefine((mapping, context) => {
+    const ids = mapping.catalog.map(({ catalogModelId }) => catalogModelId)
+    const keys = mapping.selfHostCandidates.map(({ benchmarkModelKey }) => benchmarkModelKey)
+    if (new Set(ids).size !== ids.length || new Set(keys).size !== keys.length) {
+      context.addIssue({ code: 'custom', message: '대응표의 모델 ID나 후보 키가 중복된다' })
+    }
+  })
+
+export type ModelMappingDocument = z.output<typeof modelMappingSchema>

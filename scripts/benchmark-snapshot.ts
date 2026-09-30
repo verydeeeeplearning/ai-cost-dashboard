@@ -5,8 +5,6 @@
  * 측정 범위 요약을 <조회일>-inferencex-summary.json에 저장하고, 검토할 요약을 출력한다. 조회일은 UTC 날짜다.
  * 관리자는 요약을 검토한 뒤 파일을 커밋하고, 번들 저장소의 최신 스냅숏 ID와 불러오기 목록을 갱신한다.
  */
-import { stat, writeFile } from 'node:fs/promises'
-import { format } from 'prettier'
 import { summarizeSnapshot } from '@/application/reference-data/benchmark-snapshot'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { buildBenchmarkSnapshot } from '@/infrastructure/ingestion/inferencex/build-snapshot'
@@ -14,6 +12,7 @@ import { InferenceXConnector } from '@/infrastructure/ingestion/inferencex/conne
 import candidateModels from '@/infrastructure/reference-data/benchmarks/candidate-models.json'
 import { candidateModelsSchema } from '@/infrastructure/reference-data/candidate-models-schema'
 import { JsonBenchmarkRepository } from '@/infrastructure/reference-data/json-benchmark-repository'
+import { writeJsonFile } from './lib/json-file'
 
 const OUTPUT_DIR = 'src/infrastructure/reference-data/benchmarks'
 
@@ -48,10 +47,11 @@ async function main(): Promise<void> {
   ).getSnapshot()
   const path = `${OUTPUT_DIR}/${retrievedAt}-inferencex.json`
   const summaryPath = `${OUTPUT_DIR}/${retrievedAt}-inferencex-summary.json`
-  await writeJson(path, snapshot)
-  await writeJson(summaryPath, { schemaVersion: 1, ...summarizeSnapshot(checked) })
-  const { size } = await stat(path)
-  const { size: summarySize } = await stat(summaryPath)
+  const size = await writeJsonFile(path, snapshot)
+  const summarySize = await writeJsonFile(summaryPath, {
+    schemaVersion: 1,
+    ...summarizeSnapshot(checked),
+  })
   console.log(`스냅숏 ${snapshot.snapshotId}을 ${path}에 저장했다(${size}바이트).`)
   console.log(`측정 범위 요약을 ${summaryPath}에 저장했다(${summarySize}바이트).`)
   console.log(`내용 해시: ${snapshot.contentHash}`)
@@ -71,10 +71,6 @@ async function main(): Promise<void> {
       `${model.displayName}: 곡선 ${curves.length}개, 하드웨어 ${hardware.size}종, 측정점 ${points}개, 제외 ${excluded || '없음'}`,
     )
   }
-}
-
-async function writeJson(path: string, value: unknown): Promise<void> {
-  await writeFile(path, await format(JSON.stringify(value), { parser: 'json', printWidth: 100 }))
 }
 
 main().catch((error: unknown) => {
