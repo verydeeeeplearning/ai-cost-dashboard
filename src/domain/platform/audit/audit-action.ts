@@ -86,6 +86,14 @@ export const AUDIT_ACTION_SPECS = {
   'fx.revisions_created': spec('ingestion_run', ['sourceId', 'created']),
   'fx.manual_created': spec('fx_revision', ['revisionId', 'rate', 'asOf']),
   'fx.policy_changed': spec('organization', ['previousRevisionId', 'revisionId', 'generation']),
+  'billing.import_created': spec('billing_import', ['rows', 'errors', 'fileHash']),
+  'billing.import_confirmed': spec('billing_import', [
+    'completeness',
+    'rows',
+    'ranges',
+    'replacedImportIds',
+  ]),
+  'billing.import_rejected': spec('billing_import', ['rows']),
 } as const satisfies Readonly<Record<string, AuditActionSpecification>>
 
 export type AuditAction = keyof typeof AUDIT_ACTION_SPECS

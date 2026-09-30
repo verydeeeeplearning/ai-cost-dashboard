@@ -56,6 +56,12 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
     target: 'organization',
     details: ['previousRevisionId', 'revisionId', 'generation'],
   },
+  'billing.import_created': { target: 'billing_import', details: ['rows', 'errors', 'fileHash'] },
+  'billing.import_confirmed': {
+    target: 'billing_import',
+    details: ['completeness', 'rows', 'ranges', 'replacedImportIds'],
+  },
+  'billing.import_rejected': { target: 'billing_import', details: ['rows'] },
   'catalog.change_set_created': {
     target: 'catalog_change_set',
     details: ['revisionNumber', 'changes', 'candidates'],

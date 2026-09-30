@@ -99,6 +99,29 @@ describe('실적 행의 정규화(2C 7-1, Task 7.2)', () => {
     ])
   })
 
+  it('키 원문이나 이메일로 보이는 값은 저장하지 않고 SECRET_VALUE 행 문제로 표시한다', () => {
+    // Act
+    const { records } = normalizeBillingRows([
+      row(2, { note: 'key sk-proj-AbCdEfGhIjKlMnOpQrStUv' }),
+      row(3, { dimension: 'owner@example.com' }),
+      row(4, { workspaceId: 'sk-ant-admin01-abcdefghijklmnop' }),
+    ])
+
+    // Assert
+    expect(records.map(({ issues }) => issues)).toEqual([
+      [{ field: 'note', code: 'SECRET_VALUE' }],
+      [{ field: 'dimension', code: 'SECRET_VALUE' }],
+      [{ field: 'workspace_id', code: 'SECRET_VALUE' }],
+    ])
+    expect(
+      records.map(({ note, dimension, workspaceId }) => [note, dimension, workspaceId]),
+    ).toEqual([
+      [null, null, null],
+      [null, null, null],
+      [null, null, null],
+    ])
+  })
+
   it('한 파일에 계정·레코드 종류·비용 종류·집계 단위·통화가 섞이면 파일 문제다', () => {
     // Act
     const { fileIssues } = normalizeBillingRows([

@@ -1,0 +1,170 @@
+import { z } from 'zod'
+import type { ByteHasher } from '@/application/ports/hasher'
+import type { IdGenerator } from '@/application/ports/id-generator'
+import { PlatformError } from '@/application/platform/platform-errors'
+import { BILLING_FILE_FIELDS } from '@/application/platform/ports/billing-file-parser'
+import type {
+  BillingTransactionalPorts,
+  UnitOfWork,
+} from '@/application/platform/ports/unit-of-work'
+import type { RequestContext } from '@/application/platform/request-context'
+import {
+  PrepareBillingImport,
+  type PreparedBillingImport,
+} from '@/application/platform/use-cases/billing/prepare-billing-import'
+import {
+  ListBillingImports,
+  ReadBillingImport,
+} from '@/application/platform/use-cases/billing/read-billing-imports'
+import { requireOrganization } from '@/application/platform/use-cases/organizations/require-organization'
+import {
+  BillingCsvParser,
+  MAX_BILLING_FILE_BYTES,
+} from '@/infrastructure/import/billing-csv-parser'
+import {
+  defineMutationRoute,
+  defineRoute,
+  type MutationContext,
+  type MutationRouteDependencies,
+  type RouteContext,
+  type RouteHandler,
+} from '@/infrastructure/http/route'
+
+export type BillingApiRouteId = 'M5' | 'M5L' | 'M6'
+
+export interface BillingApiDependencies extends MutationRouteDependencies<BillingTransactionalPorts> {
+  readonly unitOfWork: UnitOfWork<BillingTransactionalPorts>
+  readonly ids: IdGenerator
+  readonly hasher: ByteHasher
+}
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+/** 본문은 JSON 문자열로 감싼 CSV이므로, 파일 한도(2MiB)에 따옴표 이스케이프 여유를 더한다. */
+const IMPORT_BODY_BYTES = MAX_BILLING_FILE_BYTES * 2 + 64 * 1024
+const importBody = z.strictObject({
+  provider: z.string().max(40),
+  fileName: z.string().max(300),
+  content: z.string(),
+  columnMap: z.record(z.string().max(100), z.enum(BILLING_FILE_FIELDS)).optional(),
+})
+const cursorQuery = z.strictObject({
+  cursor: z
+    .string()
+    .regex(/^[1-9][0-9]{0,5}$/)
+    .transform(Number)
+    .optional(),
+})
+const listQuery = z.strictObject({ cursor: z.string().max(200).optional() })
+
+/**
+ * 조직 실적 배치 경로다(2C 7-3). M5는 CSV를 미리보기 배치로 등록하고(청구 관리 권한), M5L은 배치 목록, M6은 배치 상세와
+ * 행을 cursor(마지막 행 번호) 다음부터 반환한다. 실적은 조직의 비공개 자료이므로 모든 응답은 캐시하지 않는다.
+ */
+export function createBillingApiRoutes(
+  dependencies: BillingApiDependencies,
+): Readonly<Record<BillingApiRouteId, RouteHandler>> {
+  const importer = new PrepareBillingImport({ ...dependencies, parser: new BillingCsvParser() })
+  const reader = new ReadBillingImport(dependencies.unitOfWork)
+  const lister = new ListBillingImports(dependencies.unitOfWork)
+  const now = () => dependencies.requestNow?.() ?? new Date()
+  const readContext = async (ctx: RouteContext): Promise<RequestContext> => {
+    const actor = await dependencies.currentActor.current()
+    if (actor.kind === 'registration_required') throw new PlatformError('ACCOUNT_NOT_READY')
+    if (actor.kind !== 'user') throw new PlatformError('UNAUTHENTICATED')
+    ctx.annotate({ actorId: actor.userId })
+    return { actor, requestId: ctx.requestId, now: now() }
+  }
+  const query = <T extends z.ZodType>(ctx: RouteContext, schema: T): z.infer<T> => {
+    const parsed = schema.safeParse(Object.fromEntries(new URL(ctx.request.url).searchParams))
+    if (!parsed.success) throw new PlatformError('VALIDATION_FAILED', '조회 조건을 확인한다.')
+    return parsed.data
+  }
+  const noStore = { 'Cache-Control': 'private, no-store' }
+
+  return {
+    M5: defineMutationRoute<z.infer<typeof importBody>, BillingTransactionalPorts>(
+      {
+        method: 'POST',
+        route: '/api/organizations/:organizationId/billing/imports',
+        schema: importBody,
+        maxBodyBytes: IMPORT_BODY_BYTES,
+        authorizeReplay: (ctx) =>
+          requireOrganization(txOf(ctx), ctx, organizationParam(ctx), 'billing.manage'),
+        prepare: (ctx) =>
+          importer.prepare({
+            organizationId: organizationParam(ctx),
+            provider: ctx.body.provider,
+            fileName: ctx.body.fileName,
+            bytes: new TextEncoder().encode(ctx.body.content),
+            ...(ctx.body.columnMap === undefined ? {} : { columnMap: ctx.body.columnMap }),
+          }),
+        handle: async (ctx) => {
+          const detail = await importer.execute(
+            requestContext(ctx),
+            ctx.prepared as PreparedBillingImport,
+            ctx.transaction,
+          )
+          return { status: detail.duplicate ? 200 : 201, body: detail }
+        },
+      },
+      dependencies,
+    ),
+    M5L: defineRoute(
+      {
+        method: 'GET',
+        route: '/api/organizations/:organizationId/billing/imports',
+        requires: ['database', 'auth'],
+        handle: async (ctx) => {
+          const { cursor } = query(ctx, listQuery)
+          return {
+            status: 200,
+            body: await lister.execute(await readContext(ctx), organizationParam(ctx), {
+              cursor: cursor ?? null,
+            }),
+            headers: noStore,
+          }
+        },
+      },
+      dependencies,
+    ),
+    M6: defineRoute(
+      {
+        method: 'GET',
+        route: '/api/billing/imports/:importId',
+        requires: ['database', 'auth'],
+        handle: async (ctx) => {
+          const importId = idParam(ctx, 'importId')
+          const { cursor } = query(ctx, cursorQuery)
+          return {
+            status: 200,
+            body: await reader.execute(await readContext(ctx), importId, {
+              afterRow: cursor ?? null,
+            }),
+            headers: noStore,
+          }
+        },
+      },
+      dependencies,
+    ),
+  }
+}
+
+/** 경로의 ID는 UUID여야 하고, 형식이 틀리면 존재를 알리지 않도록 404로 응답한다. */
+function idParam(ctx: Pick<RouteContext, 'params'>, name: string): string {
+  const value = ctx.params[name]
+  if (typeof value !== 'string' || !UUID.test(value)) throw new PlatformError('NOT_FOUND')
+  return value.toLowerCase()
+}
+
+function organizationParam(ctx: Pick<RouteContext, 'params'>): string {
+  return idParam(ctx, 'organizationId')
+}
+
+function requestContext<T>(ctx: MutationContext<T, BillingTransactionalPorts>): RequestContext {
+  return { actor: ctx.actor, requestId: ctx.requestId, now: ctx.now }
+}
+
+function txOf<T>(ctx: MutationContext<T, BillingTransactionalPorts>): BillingTransactionalPorts {
+  if (!ctx.transaction) throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+  return ctx.transaction
+}

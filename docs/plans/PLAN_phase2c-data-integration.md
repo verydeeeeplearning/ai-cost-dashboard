@@ -2162,15 +2162,15 @@ DB 발행으로 이전할 때 번들 스냅숏을 고정한 형식 4 시나리�
 
 **RED**
 
-- [ ] Test 7.7: `test/unit/application/platform/billing/prepare-import.test.ts`. 원문·hash·행 오류·열 대응·합계·중복·원문 DB 저장 실패·부분 자료가 current를 바꾸지 않는지 확인한다.
+- [x] Test 7.7: `test/unit/application/platform/billing/prepare-import.test.ts`. 원문·hash·행 오류·열 대응·합계·중복·원문 DB 저장 실패·부분 자료가 current를 바꾸지 않는지 확인한다.
 
 **GREEN**
 
-- [ ] Task 7.8: UC35~UC36과 M5~M6을 연결한다. 원문은 사전 저장하고, 검증 결과·합계·겹침과 확정 가능 여부를 반환한다.
+- [x] Task 7.8: UC35~UC36과 M5~M6을 연결한다. 원문은 사전 저장하고, 검증 결과·합계·겹침과 확정 가능 여부를 반환한다.
 
 **REFACTOR**
 
-- [ ] Task 7.9: 불필요 개인정보 열과 키 원문을 거부하고, UI 미리보기와 서버 확정 검증이 같은 정규 데이터를 사용한다.
+- [x] Task 7.9: 불필요 개인정보 열과 키 원문을 거부하고, UI 미리보기와 서버 확정 검증이 같은 정규 데이터를 사용한다.
 
 #### 7-4 확정·중복·정정·동시성
 
@@ -2852,3 +2852,6 @@ Overall: 68%(Test·Task 체크박스 113/166, 2026-09-30 갱신). 계획 작성�
 - 7-2 RED(Test 7.4): `billing-schema.test.ts`(다른 조직 배치 연결, 비용·사용량 필수 값, 배치·행 불변과 상태 전이, 포인터 대상, 매핑 기간 겹침)와 `billing-repository.test.ts`(CSV 출처 1회 생성, 조직 범위 조회, 행·배치 목록 cursor, 확정·반려와 포인터 전환)를 작성하고, 저장소 모듈이 없어 2개 파일이 실패하는 것을 확인했다.
 - 7-2 GREEN(Task 7.5): 마이그레이션 번호는 계획의 '예정 0011'이 아니라 0016(`0016_billing_and_actuals.sql`)이다. 테이블 6개(`billing_connections`, `billing_imports`, `billing_records`, `billing_dataset_heads`, `billing_project_mappings`, `actual_period_mappings`)와 트리거를 추가했다. drizzle-kit이 같은 파일 안에서 외래키를 고유 색인보다 먼저 만들어 42830 오류가 발생했으므로, 고유 색인 7개를 외래키 앞으로 옮겼다. 계획과 다른 점은 다음과 같다. 먼저 파일의 모든 행을 문제 코드와 함께 저장하고(`valid`, `included`), 집계는 포함한 정상 행만 읽는다. 다음으로 포인터는 날짜 범위(`range_start`, `range_end`)로 저장해 일별·월별 겹침을 한 조회로 찾는다. 마지막으로 매핑 기간의 겹침은 PGlite에 btree_gist가 없으므로 트리거로 검사한다. `DrizzleUnitOfWork`는 `BillingTransactionalPorts`(`billing` 포트)를 제공한다. 기존 시험 1개(`budget-schema.test.ts`의 truncate)는 기간 대응의 외래키 참조 때문에 오류 코드가 55000에서 0A000으로 바뀔 수 있으므로, 두 코드를 모두 거부로 인정하도록 고쳤다.
 - 7-2 REFACTOR(Task 7.6): 책임을 다음과 같이 구분했다. 원문은 `source_evidence`, 미리보기와 확정 상태는 `billing_imports`, 행은 `billing_records`, 현재 자료는 `billing_dataset_heads`, 읽기 집계는 7-8의 유스케이스가 담당한다. 조직 범위 조회는 `ux_billing_imports_org_id`, `ix_billing_imports_org_created`, `ix_billing_records_aggregate`(조직·배치·기간·구성 요소·통화)를 사용한다. 조직별 실적 저장 용량 20MiB 한도는 기존 조직 사용량 계산에 포함하지 않았고, 대신 조직당 100,000행 한도를 7-3의 가져오기에서 확인한다.
+- 7-3 RED(Test 7.7): 계획의 단위 시험 대신 PGlite 통합 시험(`test/integration/application/platform/billing-import.test.ts`)으로 작성했다. 원문·해시·트랜잭션 원자성은 실제 DB에서 확인해야 하기 때문이다. 원문·해시·행 문제·합계·포인터 불변, 같은 원문의 중복 반환, 열 대응·섞인 파일·금지 열·공급업체 이름, 저장 중 실패의 전체 되돌림과 조직 행 한도, 권한(403·404)과 쪽 단위 조회를 확인한다. HTTP 시험(`billing-imports.test.ts`)도 함께 작성했고, 두 시험은 모듈이 없어 실패했다.
+- 7-3 GREEN(Task 7.8): `PrepareBillingImport`(UC35), `ReadBillingImport`·`ListBillingImports`(UC36)와 경로 M5(`POST /api/organizations/{id}/billing/imports`), M5L(같은 경로의 GET, 배치 목록), M6(`GET /api/billing/imports/{id}?cursor=`)을 추가했다. 파일 해석은 트랜잭션 밖에서 수행하고, 청구 CSV 출처(조직당 1개, 조직 행 잠금으로 생성), 수집 실행, 원문 근거, 배치, 행, 감사 기록(`billing.import_created`)을 한 트랜잭션에서 저장한다. 섞인 파일은 배치를 만들지 않고 422(`INVALID_IMPORT`)로 거부한다. 알 수 없는 본문 필드는 기존 경로와 같이 400이다.
+- 7-3 REFACTOR(Task 7.9): 금지 열(이메일·키·토큰 등)은 열 대응과 관계없이 파일 전체를 거부한다. 또한 선택 텍스트 열(external_project_id, workspace_id, model_id, dimension, note)의 값이 키 원문(sk-, sk-proj-, sk-ant-)이나 이메일로 보이면 값을 저장하지 않고 `SECRET_VALUE` 행 문제로 표시한다. 미리보기와 확정은 같은 정규화 결과(`billing_records`의 valid·issues)를 사용하므로, 서버 확정 검사가 화면과 다른 규칙을 적용하지 않는다.

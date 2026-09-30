@@ -61,6 +61,21 @@ const MAX_NOTE = 500
 
 const optional = (value: string, limit = MAX_TEXT) => (value === '' ? null : value.slice(0, limit))
 
+/**
+ * 키 원문이나 이메일로 보이는 값이다(Task 7.9). OpenAI(sk-, sk-proj-)와 Anthropic(sk-ant-) 키, 이메일 주소를 찾는다.
+ * 설명·차원 열에 붙여 넣은 비밀 값을 DB에 저장하지 않기 위해서다.
+ */
+const SECRET_VALUE = /\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{16,}|[^\s@]+@[^\s@]+\.[A-Za-z]{2,}/
+
+/** 비밀 값을 검사하는 선택 텍스트 열과 공통 CSV의 열 이름이다. */
+const FREE_TEXT_FIELDS = [
+  ['externalProjectId', 'external_project_id'],
+  ['workspaceId', 'workspace_id'],
+  ['modelId', 'model_id'],
+  ['dimension', 'dimension'],
+  ['note', 'note'],
+] as const
+
 function booleanOf(value: string, field: string, issues: ActualRecordIssue[]): boolean | null {
   const lowered = value.toLowerCase()
   if (lowered === '') return null
@@ -88,6 +103,14 @@ function normalizeRow(row: RawBillingRow): NormalizedActualRecord {
     issues.push({ field: 'external_account_id', code: 'ACCOUNT_REQUIRED' })
   if (values.sourceRecordId === '')
     issues.push({ field: 'source_record_id', code: 'SOURCE_RECORD_ID_REQUIRED' })
+  const secret = new Set(
+    FREE_TEXT_FIELDS.filter(([key]) => SECRET_VALUE.test(values[key])).map(([key, field]) => {
+      issues.push({ field, code: 'SECRET_VALUE' })
+      return key
+    }),
+  )
+  const text = (key: (typeof FREE_TEXT_FIELDS)[number][0], limit = MAX_TEXT) =>
+    secret.has(key) ? null : optional(values[key], limit)
   const taxIncluded = booleanOf(values.taxIncluded, 'tax_included', issues)
   const creditsIncluded = booleanOf(values.creditsIncluded, 'credits_included', issues)
   const finalized = booleanOf(values.finalized, 'finalized', issues)
@@ -116,14 +139,14 @@ function normalizeRow(row: RawBillingRow): NormalizedActualRecord {
     currency: isCost ? optional(values.currency) : null,
     quantity: recordKind === 'usage' ? decimalText(values.quantity) : null,
     unit: recordKind === 'usage' ? optional(values.unit.trim()) : null,
-    externalProjectId: optional(values.externalProjectId),
-    workspaceId: optional(values.workspaceId),
-    modelId: optional(values.modelId),
-    dimension: optional(values.dimension),
+    externalProjectId: text('externalProjectId'),
+    workspaceId: text('workspaceId'),
+    modelId: text('modelId'),
+    dimension: text('dimension'),
     taxIncluded,
     creditsIncluded,
     finalized,
-    note: optional(values.note, MAX_NOTE),
+    note: text('note', MAX_NOTE),
     issues,
   }
 }

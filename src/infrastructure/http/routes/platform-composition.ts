@@ -1,5 +1,6 @@
 import 'server-only'
 import type {
+  BillingTransactionalPorts,
   FxTransactionalPorts,
   IdentityTransactionalPorts,
   ProjectTransactionalPorts,
@@ -34,6 +35,11 @@ import {
 } from '@/infrastructure/reference-data/bundled-benchmarks'
 import type { IngestionGroupSettings } from './ingestion-api'
 import { createBenchmarkRoutes, type BenchmarkRouteId } from './benchmarks-api'
+import {
+  createBillingApiRoutes,
+  type BillingApiDependencies,
+  type BillingApiRouteId,
+} from './billing-api'
 import { createIngestionRoutes, type IngestionRouteId } from './ingestion-api'
 import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-input-parser'
 import { CsvResultExporter } from '@/infrastructure/export/csv-result-exporter'
@@ -107,6 +113,39 @@ export function publicLinkRoute(id: PublicLinkRouteId): RouteHandler {
       tokens: new CryptoTokenGenerator(),
     })
     return publicLinkRoutes[id](request, context)
+  }
+}
+
+let billingRoutes: ReturnType<typeof createBillingApiRoutes> | null = null
+/** 조직 실적 경로(M1~M12, 2C 7)다. 쓰기 경로는 프로젝트 경로와 같은 멱등 저장소를 사용한다. */
+export function billingRoute(id: BillingApiRouteId): RouteHandler {
+  return (request, context) => {
+    billingRoutes ??= createBillingApiRoutes(billingDependencies())
+    return billingRoutes[id](request, context)
+  }
+}
+
+function billingDependencies(): BillingApiDependencies {
+  const container = getServerContainer()
+  const database = getDatabase(container.config)
+  const unitOfWork: UnitOfWork<BillingTransactionalPorts> = database.ok
+    ? new DrizzleUnitOfWork(database.db)
+    : {
+        run: async () => {
+          throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+        },
+      }
+  const hasher = new Sha256Hasher()
+  return {
+    ...container.routes,
+    ...container.identity(unitOfWork),
+    unitOfWork,
+    requestNow: () => new Date(),
+    ids: new CryptoIdGenerator(),
+    hasher,
+    ...(database.ok
+      ? { idempotency: { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher } }
+      : {}),
   }
 }
 

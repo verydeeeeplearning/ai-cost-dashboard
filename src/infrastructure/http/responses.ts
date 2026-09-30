@@ -69,6 +69,26 @@ export const ERROR_RESPONSES: Readonly<
     retryable: false,
     message: '다른 사용자가 조직 기본 환율을 먼저 변경했다.',
   },
+  BILLING_IMPORT_CONFLICT: {
+    status: 409,
+    retryable: false,
+    message: '실적 배치의 상태나 같은 기간의 현재 실적이 바뀌었다.',
+  },
+  BILLING_MAPPING_CONFLICT: {
+    status: 409,
+    retryable: false,
+    message: '다른 사용자가 실적 매핑을 먼저 변경했다.',
+  },
+  BILLING_CONNECTION_CONFLICT: {
+    status: 409,
+    retryable: false,
+    message: '다른 사용자가 청구 연결을 먼저 변경했다.',
+  },
+  ACTUAL_SOURCE_OVERLAP: {
+    status: 409,
+    retryable: false,
+    message: '같은 기간의 실적이 이미 있다. 대체할 자료를 지정한다.',
+  },
   INVALID_BASELINE_TRANSITION: {
     status: 409,
     retryable: false,

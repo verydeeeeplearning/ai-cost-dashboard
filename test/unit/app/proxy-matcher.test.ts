@@ -19,6 +19,10 @@ describe('Clerk Proxy 경로 범위', () => {
       '/api/budget-baselines/00000000-0000-4000-8000-000000000401/approve',
       '/api/public-links/00000000-0000-4000-8000-000000000501/revoke',
       '/api/optimization-experiments',
+      '/api/organizations/00000000-0000-4000-8000-000000000201/billing/imports',
+      '/api/billing/imports/00000000-0000-4000-8000-000000000701',
+      '/api/billing/imports/00000000-0000-4000-8000-000000000701/confirm',
+      '/api/projects/00000000-0000-4000-8000-000000000401/actuals',
     ]) {
       expect(matches(path), path).toBe(true)
     }
