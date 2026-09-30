@@ -1,10 +1,6 @@
-import {
-  SourceConnectorError,
-  type SkippedSourceItem,
-  type SourcePage,
-} from '@/application/platform/ports/source-connector'
+import { SourceConnectorError } from '@/application/platform/ports/source-connector'
 import type { SourceHttpClient, SourceResponse } from '../http/source-http-client'
-import { isRecord, resolveDuplicates, type SourceEntry } from '../source-rows'
+import { isRecord } from '../source-rows'
 
 /** 한 페이지로 된 모델 목록은 커서를 사용하지 않는다. */
 export function requireFirstPage(cursor: string | null, name: string): void {
@@ -37,25 +33,4 @@ export async function fetchModelList(
   if (models.length === 0)
     throw new SourceConnectorError('SOURCE_EMPTY_RESPONSE', `${name} 모델 목록이 비어 있다.`, false)
   return { response, models }
-}
-
-/** 모델 목록 1페이지의 결과다. 원문 바이트를 근거로 보관하고, 같은 모델의 중복 항목을 정리한다. */
-export function modelListPage(
-  response: SourceResponse,
-  entries: readonly SourceEntry[],
-  skipped: readonly SkippedSourceItem[],
-): SourcePage {
-  const resolved = resolveDuplicates(entries)
-  return {
-    evidence: {
-      sourceUrl: response.evidenceUrl,
-      contentType: 'application/json',
-      bytes: response.bytes,
-      observedAt: response.observedAt,
-      metadata: response.metadata,
-    },
-    rows: resolved.rows,
-    skipped: [...skipped, ...resolved.skipped],
-    nextCursor: null,
-  }
 }

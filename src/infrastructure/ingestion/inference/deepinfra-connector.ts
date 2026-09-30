@@ -5,14 +5,20 @@ import type {
   SourcePage,
 } from '@/application/platform/ports/source-connector'
 import type { SourceHttpClient } from '../http/source-http-client'
-import { isRecord, priceRowValues, sourceText, type SourceEntry } from '../source-rows'
+import {
+  isRecord,
+  priceRowValues,
+  sourceText,
+  type SourceEntry,
+  jsonSourcePage,
+} from '../source-rows'
 import {
   DISCOUNT_ACTIVE,
   quantizationOf,
   shiftDecimal,
   utcDateOfSeconds,
 } from '../units/source-units'
-import { fetchModelList, modelListPage, requireFirstPage } from './model-list'
+import { fetchModelList, requireFirstPage } from './model-list'
 
 export const DEEPINFRA_MODELS_URL = 'https://api.deepinfra.com/models/list'
 export const DEEPINFRA_PARSER_VERSION = 'deepinfra-models/1'
@@ -114,6 +120,6 @@ export class DeepInfraConnector implements SourceConnector {
         })),
       })
     })
-    return modelListPage(response, entries, skipped)
+    return jsonSourcePage(response, entries, skipped)
   }
 }

@@ -4,8 +4,8 @@ import {
   type PriceFileField,
   type SourcePriceRow,
 } from '@/application/platform/ports/reference-file-parser'
-import type { SkippedSourceItem } from '@/application/platform/ports/source-connector'
-import { LosslessNumber } from './http/source-http-client'
+import type { SkippedSourceItem, SourcePage } from '@/application/platform/ports/source-connector'
+import { LosslessNumber, type SourceResponse } from './http/source-http-client'
 
 /** 원문 항목 1개(모델 1개, 가격 항목 1개)에서 만든 행이다. key가 같은 항목은 같은 가격을 가리킨다. */
 export interface SourceEntry {
@@ -86,4 +86,26 @@ export function resolveDuplicates(entries: readonly SourceEntry[]): {
     })
   })
   return { rows, skipped }
+}
+
+/** JSON 응답 1페이지의 결과다. 원문 바이트를 근거로 보관하고, 같은 항목의 중복을 정리한다. */
+export function jsonSourcePage(
+  response: SourceResponse,
+  entries: readonly SourceEntry[],
+  skipped: readonly SkippedSourceItem[],
+  nextCursor: string | null = null,
+): SourcePage {
+  const resolved = resolveDuplicates(entries)
+  return {
+    evidence: {
+      sourceUrl: response.evidenceUrl,
+      contentType: 'application/json',
+      bytes: response.bytes,
+      observedAt: response.observedAt,
+      metadata: response.metadata,
+    },
+    rows: resolved.rows,
+    skipped: [...skipped, ...resolved.skipped],
+    nextCursor,
+  }
 }

@@ -70,3 +70,9 @@ export function utcDateOfSeconds(text: string): string | null {
   if (!/^\d{1,12}$/.test(text)) return null
   return new Date(Number(text) * 1000).toISOString().slice(0, 10)
 }
+
+/** 숫자 표기를 가격 정규화가 읽는 10진 표기로 바꾼다. 지수 표기만 바꾸고 다른 표기는 원문 그대로 둔다. 형식이 틀리면 null이다. */
+export function decimalTextOf(text: string): string | null {
+  const plain = shiftDecimal(text, 0)
+  return plain === null || /[eE]/.test(text) ? plain : text.trim()
+}

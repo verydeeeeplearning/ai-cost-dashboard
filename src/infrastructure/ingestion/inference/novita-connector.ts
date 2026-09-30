@@ -5,7 +5,13 @@ import type {
   SourcePage,
 } from '@/application/platform/ports/source-connector'
 import type { SourceHttpClient } from '../http/source-http-client'
-import { isRecord, priceRowValues, sourceText, type SourceEntry } from '../source-rows'
+import {
+  isRecord,
+  priceRowValues,
+  sourceText,
+  type SourceEntry,
+  jsonSourcePage,
+} from '../source-rows'
 import {
   DISCOUNT_ACTIVE,
   isZeroDecimal,
@@ -13,7 +19,7 @@ import {
   shiftDecimal,
   UNIT_CHANGED,
 } from '../units/source-units'
-import { fetchModelList, modelListPage, requireFirstPage } from './model-list'
+import { fetchModelList, requireFirstPage } from './model-list'
 
 export const NOVITA_MODELS_URL = 'https://api.novita.ai/v3/openai/models'
 export const NOVITA_PARSER_VERSION = 'novita-models/1'
@@ -94,7 +100,7 @@ export class NovitaConnector implements SourceConnector {
         else entries.push(entry)
       }
     })
-    return modelListPage(response, entries, skipped)
+    return jsonSourcePage(response, entries, skipped)
   }
 
   /** 문맥 길이 구간이 있으면 구간별 가격을, 없으면 모델 가격을 반환한다. 구간 형식이 틀리면 null이다. */

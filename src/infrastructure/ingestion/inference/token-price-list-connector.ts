@@ -4,9 +4,15 @@ import type {
   SourcePage,
 } from '@/application/platform/ports/source-connector'
 import type { SourceHttpClient } from '../http/source-http-client'
-import { isRecord, priceRowValues, sourceText, type SourceEntry } from '../source-rows'
+import {
+  isRecord,
+  priceRowValues,
+  sourceText,
+  type SourceEntry,
+  jsonSourcePage,
+} from '../source-rows'
 import { isZeroDecimal, quantizationOf, shiftDecimal } from '../units/source-units'
-import { fetchModelList, modelListPage, requireFirstPage } from './model-list'
+import { fetchModelList, requireFirstPage } from './model-list'
 
 /** OpenAI 호환 모델 목록에 1토큰당 USD 가격 문자열을 싣는 공급업체다. */
 export interface TokenPriceList {
@@ -109,6 +115,6 @@ export class TokenPriceListConnector implements SourceConnector {
           })),
       })
     })
-    return modelListPage(response, entries, skipped)
+    return jsonSourcePage(response, entries, skipped)
   }
 }

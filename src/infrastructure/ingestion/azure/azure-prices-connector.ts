@@ -1,23 +1,21 @@
 import type { CandidateIssue } from '@/application/platform/ports/ingestion'
-import {
-  SourceConnectorError,
-  type SkippedSourceItem,
-  type SourceConnector,
-  type SourcePage,
+import type {
+  SkippedSourceItem,
+  SourceConnector,
+  SourcePage,
 } from '@/application/platform/ports/source-connector'
 import type { SourceHttpClient } from '../http/source-http-client'
 import { AZURE_GPU_SKUS, AZURE_REGIONS, AZURE_RETAIL_PRICES_ORIGIN } from '../source-registry'
 import {
   isRecord,
+  jsonSourcePage,
   priceRowValues,
-  resolveDuplicates,
   sourceText,
   type SourceEntry,
 } from '../source-rows'
+import { AZURE_RETAIL_PRICES_PATH, azureRetailUrl, fetchAzureRetailPage } from './azure-retail-page'
 
 export const AZURE_PARSER_VERSION = 'azure-retail-prices/1'
-const API_VERSION = '2023-01-01-preview'
-const PRICES_PATH = '/api/retail/prices'
 /** 예약 기간 표기와 약정 개월 수의 대응이다. */
 const RESERVATION_TERMS: Readonly<Record<string, string>> = { '1 Year': '12', '3 Years': '36' }
 
@@ -25,17 +23,12 @@ const RESERVATION_TERMS: Readonly<Record<string, string>> = { '1 Year': '12', '3
 export function azureFirstPageUrl(): string {
   const skus = AZURE_GPU_SKUS.map(({ armSkuName }) => `armSkuName eq '${armSkuName}'`)
   const regions = AZURE_REGIONS.map((region) => `armRegionName eq '${region}'`)
-  const filter = `serviceName eq 'Virtual Machines' and (${skus.join(' or ')}) and (${regions.join(' or ')})`
-  return new URL(
-    `${AZURE_RETAIL_PRICES_ORIGIN}${PRICES_PATH}?api-version=${API_VERSION}&$filter=${encodeURIComponent(filter)}`,
-  ).href
+  return azureRetailUrl(
+    `serviceName eq 'Virtual Machines' and (${skus.join(' or ')}) and (${regions.join(' or ')})`,
+  )
 }
 
 const text = (value: unknown) => (typeof value === 'string' ? value : '')
-
-function structureError(message: string): SourceConnectorError {
-  return new SourceConnectorError('SOURCE_STRUCTURE_CHANGED', message, false)
-}
 
 /**
  * Azure Retail Prices의 GPU VM 가격을 읽는다(2C 4-2). 가격은 VM 1대 기준이므로 등록부의 GPU 수를 구성 단위 조건으로
@@ -48,50 +41,21 @@ export class AzurePricesConnector implements SourceConnector {
   constructor(private readonly http: SourceHttpClient) {}
 
   async fetchPage(cursor: string | null): Promise<SourcePage> {
-    const url = cursor === null ? azureFirstPageUrl() : this.http.nextPageUrl(cursor)
-    if (url === null)
-      throw new SourceConnectorError('SOURCE_CURSOR_INVALID', '빈 커서는 사용하지 않는다.', false)
-    const { response, body } = await this.http.getJson(url)
-    if (!isRecord(body) || !Array.isArray(body.Items))
-      throw structureError('Azure 응답에 가격 항목(Items 배열)이 없다.')
-    const link = body.NextPageLink
-    if (link !== undefined && link !== null && typeof link !== 'string')
-      throw structureError('Azure 응답의 다음 페이지 주소가 문자열이 아니다.')
-    if (cursor === null && body.Items.length === 0)
-      throw new SourceConnectorError(
-        'SOURCE_EMPTY_RESPONSE',
-        '등록한 Azure GPU 가격이 첫 페이지에 없다.',
-        false,
-      )
-    const nextCursor = this.http.nextPageUrl(link ?? null)
-    if (nextCursor !== null && nextCursor === response.url)
-      throw new SourceConnectorError(
-        'SOURCE_PAGE_LOOP',
-        'Azure 응답의 다음 페이지 주소가 현재 페이지와 같다.',
-        false,
-      )
-
+    const { response, items, nextCursor } = await fetchAzureRetailPage(
+      this.http,
+      cursor,
+      azureFirstPageUrl(),
+      '등록한 Azure GPU 가격이 첫 페이지에 없다.',
+    )
     const entries: SourceEntry[] = []
     const skipped: SkippedSourceItem[] = []
-    body.Items.forEach((item: unknown, index) => {
+    items.forEach((item: unknown, index) => {
       const location = `Items[${index}]`
       const result = entryOf(item, location)
       if ('code' in result) skipped.push(result)
       else entries.push(result)
     })
-    const resolved = resolveDuplicates(entries)
-    return {
-      evidence: {
-        sourceUrl: response.evidenceUrl,
-        contentType: 'application/json',
-        bytes: response.bytes,
-        observedAt: response.observedAt,
-        metadata: response.metadata,
-      },
-      rows: resolved.rows,
-      skipped: [...skipped, ...resolved.skipped],
-      nextCursor,
-    }
+    return jsonSourcePage(response, entries, skipped, nextCursor)
   }
 }
 
@@ -126,7 +90,7 @@ function entryOf(item: unknown, location: string): SourceEntry | SkippedSourceIt
     currency,
     effectiveFrom: /^\d{4}-\d{2}-\d{2}/.exec(text(item.effectiveStartDate))?.[0] ?? '',
     billingPeriod: 'hour',
-    sourceRef: `${AZURE_RETAIL_PRICES_ORIGIN}${PRICES_PATH}#${text(item.meterId)}/${type}${term === '' ? '' : `/${term}`}`,
+    sourceRef: `${AZURE_RETAIL_PRICES_ORIGIN}${AZURE_RETAIL_PRICES_PATH}#${text(item.meterId)}/${type}${term === '' ? '' : `/${term}`}`,
   }
   const gpusPerUnit = String(sku.gpusPerUnit)
   let row

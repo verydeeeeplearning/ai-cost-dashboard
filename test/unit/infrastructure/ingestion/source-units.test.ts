@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  decimalTextOf,
   quantizationOf,
   sameDecimal,
   shiftDecimal,
@@ -25,6 +26,14 @@ describe('수집 원문의 단위 변환(2D 7-2)', () => {
     expect(shiftDecimal('1,000', 0)).toBeNull()
     expect(shiftDecimal('$1', 0)).toBeNull()
     expect(shiftDecimal('1e999', 0)).toBeNull()
+  })
+
+  it('지수 표기만 10진 표기로 바꾸고, 다른 표기는 원문 그대로 둔다', () => {
+    // Act and Assert
+    expect(decimalTextOf('7.5e-05')).toBe('0.000075')
+    expect(decimalTextOf('5.0')).toBe('5.0')
+    expect(decimalTextOf('0.0033000000')).toBe('0.0033000000')
+    expect(decimalTextOf('abc')).toBeNull()
   })
 
   it('같은 값의 다른 표기를 같다고 판단한다', () => {

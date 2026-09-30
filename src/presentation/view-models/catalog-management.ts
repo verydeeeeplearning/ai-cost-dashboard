@@ -60,6 +60,7 @@ const ISSUE_LABELS: Readonly<Record<string, string>> = {
   SOURCE_CONDITION_UNKNOWN: '가격 조건(문맥 길이 등)을 확인하지 못했다',
   SOURCE_DUPLICATE_ROW: '원문에 같은 가격 항목이 다른 값으로 두 번 있다',
   SOURCE_FOOTNOTE: '원문 각주의 조건을 확인해야 한다',
+  SOURCE_MODEL_NAME_ABBREVIATED: '원문 모델 이름이 약어다. 모델 대응을 확인해야 한다',
   SOURCE_DISCOUNT_ACTIVE: '원문에 기간 할인이 표시되어 있다. 할인 전후 가격을 확인해야 한다',
   PRICE_MARKET_UNSUPPORTED: '지원하지 않는 판매 경로다',
   NEW_THROUGHPUT_ITEM: '새 성능 곡선이다',
@@ -117,6 +118,9 @@ const SOURCE_CONNECTOR_LABELS: Readonly<Record<string, string>> = {
   'gemini-pricing-page': 'Google Gemini 가격 문서',
   'xai-models-page': 'xAI 모델 문서',
   'cloudflare-workers-ai-pricing': 'Cloudflare Workers AI 가격 문서',
+  'aws-bedrock-price-list': 'AWS Bedrock 가격 목록',
+  'azure-foundry-prices': 'Azure AI Foundry 가격',
+  'oci-price-list': 'OCI Generative AI 가격 목록',
 }
 
 export function sourceLabel(connectorType: string): string {

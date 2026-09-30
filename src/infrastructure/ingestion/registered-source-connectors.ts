@@ -4,7 +4,9 @@ import type {
   SourceConnectorResolver,
 } from '@/application/platform/ports/source-connector'
 import { AwsPricingConnector } from './aws/aws-pricing-connector'
+import { BedrockPriceListConnector } from './aws/bedrock-price-list-connector'
 import { SdkPricingClient } from './aws/sdk-pricing-client'
+import { AzureFoundryPricesConnector } from './azure/azure-foundry-prices-connector'
 import { AzurePricesConnector } from './azure/azure-prices-connector'
 import { SourceHttpClient, type SourceHttpClientOptions } from './http/source-http-client'
 import { DeepInfraConnector } from './inference/deepinfra-connector'
@@ -15,6 +17,7 @@ import {
   TokenPriceListConnector,
 } from './inference/token-price-list-connector'
 import { InferenceXSourceConnector } from './inferencex/inferencex-source-connector'
+import { OciGenerativeAiConnector } from './oci/oci-generative-ai-connector'
 import { AnthropicPricingConnector } from './official/anthropic-pricing-connector'
 import { CloudflarePricingConnector } from './official/cloudflare-pricing-connector'
 import { GeminiPricingConnector } from './official/gemini-pricing-connector'
@@ -131,6 +134,27 @@ const ENTRIES: readonly ConnectorEntry[] = Object.freeze([
     group: 'inference-api',
     transport: 'http',
     create: (client) => new CloudflarePricingConnector(http(client)),
+  },
+  {
+    connectorType: 'aws-bedrock-price-list',
+    kind: 'price',
+    group: 'inference-api',
+    transport: 'http',
+    create: (client) => new BedrockPriceListConnector(http(client)),
+  },
+  {
+    connectorType: 'azure-foundry-prices',
+    kind: 'price',
+    group: 'inference-api',
+    transport: 'http',
+    create: (client) => new AzureFoundryPricesConnector(http(client)),
+  },
+  {
+    connectorType: 'oci-price-list',
+    kind: 'price',
+    group: 'inference-api',
+    transport: 'http',
+    create: (client) => new OciGenerativeAiConnector(http(client)),
   },
   {
     connectorType: 'inferencex-benchmarks',

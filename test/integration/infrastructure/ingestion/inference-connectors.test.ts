@@ -2,7 +2,10 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { SourcePage } from '@/application/platform/ports/source-connector'
 import { normalizePriceRow } from '@/application/platform/catalog/normalize-price-record'
+import { AzureFoundryPricesConnector } from '@/infrastructure/ingestion/azure/azure-foundry-prices-connector'
+import { BedrockPriceListConnector } from '@/infrastructure/ingestion/aws/bedrock-price-list-connector'
 import { DeepInfraConnector } from '@/infrastructure/ingestion/inference/deepinfra-connector'
+import { OciGenerativeAiConnector } from '@/infrastructure/ingestion/oci/oci-generative-ai-connector'
 import { NovitaConnector } from '@/infrastructure/ingestion/inference/novita-connector'
 import { CloudflarePricingConnector } from '@/infrastructure/ingestion/official/cloudflare-pricing-connector'
 import { GeminiPricingConnector } from '@/infrastructure/ingestion/official/gemini-pricing-connector'
@@ -334,5 +337,211 @@ describe('Cloudflare Workers AI 가격 문서(2D 7-2, Test 7.4)', () => {
       values: { provider: 'Cloudflare', channel: 'workers_ai' },
     })
     expect(rows.some((row) => row.values.modelId === '@cf/baai/bge-m3')).toBe(false)
+  })
+})
+
+describe('AWS Bedrock 가격 목록(2D 7-2, Test 7.4)', () => {
+  const INDEX = 'bedrock-region-index.json'
+  const connector = () =>
+    new BedrockPriceListConnector(
+      contractClient('aws-bedrock-price-list', (url) => ({
+        body: fixture(
+          url.endsWith('/region_index.json') ? INDEX : `bedrock-${url.split('/').at(-2)}.json`,
+        ),
+        contentType: 'application/json',
+      })).http,
+    )
+  const mantle = (tier: string) => (row: Rows[number]) =>
+    row.values.channel === 'bedrock_mantle' &&
+    row.market?.serviceTier === tier &&
+    row.values.batch === ''
+
+  it('리전 색인에서 리전 가격 파일을 찾아 1K 토큰 단가를 그대로 읽고, 리전마다 1페이지로 나눈다', async () => {
+    // Act
+    const first = await connector().fetchPage(null)
+    const second = await connector().fetchPage(first.nextCursor)
+
+    // Assert
+    expect(first.nextCursor).toBe('ap-northeast-2')
+    expect(second.nextCursor).toBeNull()
+    expect(select(first.rows, 'Kimi K3', 'input_token', mantle('standard'))[0]).toMatchObject({
+      market: { vendorChannel: 'csp_managed', serviceTier: 'standard' },
+      values: {
+        provider: 'Amazon Bedrock',
+        region: 'us-east-1',
+        unitQuantity: '1000',
+        rate: '0.0033000000',
+        effectiveFrom: '2026-09-01',
+      },
+    })
+    expect(
+      select(second.rows, 'Kimi K3', 'input_token', mantle('standard')).map(
+        (row) => row.values.region,
+      ),
+    ).toEqual(['ap-northeast-2'])
+  })
+
+  it('처리 등급, 배치, 교차 리전(global), 판매 경로(mantle)를 구분하고, 캐시 유지 시간 조건과 텍스트 외 토큰은 제외한다', async () => {
+    // Act
+    const { rows, skipped } = await connector().fetchPage(null)
+
+    // Assert
+    expect(ratesOf(select(rows, 'Kimi K3', 'input_token', mantle('priority')))).toEqual([
+      '0.0057750000',
+    ])
+    expect(
+      ratesOf(
+        select(
+          rows,
+          'Kimi K3',
+          'input_token',
+          (row) =>
+            row.values.channel === 'bedrock_mantle_global' &&
+            row.market?.serviceTier === 'standard',
+        ),
+      ),
+    ).toEqual(['0.0030000000'])
+    expect(
+      ratesOf(select(rows, 'Kimi K3', 'input_token', (row) => row.values.batch === 'true')),
+    ).toEqual(['0.0016500000'])
+    expect(ratesOf(select(rows, 'Kimi K3', 'cache_read', mantle('standard')))).toEqual([
+      '0.0003300000',
+    ])
+    expect(
+      ratesOf(
+        select(
+          rows,
+          'Kimi K2.5',
+          'input_token',
+          (row) =>
+            row.values.channel === 'bedrock' &&
+            row.values.batch === '' &&
+            row.market?.serviceTier === 'standard',
+        ),
+      ),
+    ).toEqual(['0.0006000000'])
+    expect(select(rows, 'Kimi K3', 'cache_write')).toEqual([])
+    // Nova는 교차 리전과 배치 표지가 사용 유형(usagetype)에만 있다.
+    expect(
+      select(rows, 'Nova 2.0 Pro', 'input_token', (row) => row.market?.serviceTier === 'standard')
+        .map((row) => [row.values.channel, row.values.batch])
+        .sort(),
+    ).toEqual([
+      ['bedrock', ''],
+      ['bedrock', 'true'],
+      ['bedrock_global', ''],
+      ['bedrock_global', 'true'],
+    ])
+    expect(skipped.some(({ code }) => code === 'CONDITION_NOT_SUPPORTED')).toBe(true)
+    expect(skipped.some(({ code }) => code === 'PRICE_TYPE_NOT_SUPPORTED')).toBe(true)
+  })
+})
+
+describe('Azure AI Foundry 가격(2D 7-2, Test 7.4)', () => {
+  const page = () =>
+    new AzureFoundryPricesConnector(
+      jsonClient('azure-foundry-prices', fixture('azure-foundry-eastus2.json')),
+    ).fetchPage(null)
+
+  it('미터 이름의 과금 항목·배포 유형 약어를 등록한 표지로만 읽고, 1K·1M 토큰 단위를 구분한다', async () => {
+    // Act
+    const { rows } = await page()
+
+    // Assert
+    expect(rowOf(rows, 'Azure Kimi / K2.6 Thinking', 'input_token')).toMatchObject({
+      market: { vendorChannel: 'csp_managed', serviceTier: 'standard' },
+      values: {
+        provider: 'Microsoft Azure',
+        channel: 'azure_foundry_global',
+        region: 'eastus2',
+        unitQuantity: '1000',
+        rate: '0.00095',
+      },
+      sourceIssues: [
+        { code: 'SOURCE_MODEL_NAME_ABBREVIATED', severity: 'warning', field: 'modelId' },
+      ],
+    })
+    expect(rowOf(rows, 'Azure Kimi / K2.6 Thinking', 'output_token')?.values.channel).toBe(
+      'azure_foundry_data_zone',
+    )
+    expect(rowOf(rows, 'Azure Kimi / K2.6', 'cache_read')?.values.rate).toBe('0.00016')
+    expect(rowOf(rows, 'Azure OpenAI GPT6 / 6-sol', 'cache_write')).toMatchObject({
+      market: { serviceTier: 'priority' },
+      values: { unitQuantity: '1000000', rate: '5.0' },
+    })
+    expect(rowOf(rows, 'Azure OpenAI / gpt 4o 1120', 'input_token')?.values.batch).toBe('true')
+  })
+
+  it('문맥 길이 표지(ShortCo, LongCo)는 기준을 알 수 없으므로 발행을 막고, 미세 조정·이미지·예약·배포 유형이 없는 미터는 제외한다', async () => {
+    // Act
+    const { rows, skipped } = await page()
+
+    // Assert
+    expect(
+      select(rows, 'Azure OpenAI GPT6 / 6-sol', 'input_token').map((row) =>
+        row.sourceIssues?.some((issue) => issue.code === 'SOURCE_CONDITION_UNKNOWN'),
+      ),
+    ).toEqual([true, true])
+    const codes = skipped.map(({ code }) => code)
+    expect(
+      codes.filter((code) => code === 'PRICE_TYPE_NOT_SUPPORTED').length,
+    ).toBeGreaterThanOrEqual(4)
+    expect(codes).toContain('SOURCE_METER_UNSUPPORTED')
+    expect(rows.some((row) => /FT|Image|gpt4omini-rt/.test(row.values.modelId))).toBe(false)
+  })
+})
+
+describe('OCI Generative AI 가격 목록(2D 7-2, Test 7.4)', () => {
+  const page = () =>
+    new OciGenerativeAiConnector(
+      jsonClient('oci-price-list', fixture('oci-products.json')),
+    ).fetchPage(null)
+
+  it('제품 이름에서 모델과 과금 항목을 나누고, 100만 토큰 단가와 200K 문맥 조건을 기록한다', async () => {
+    // Act
+    const { rows } = await page()
+
+    // Assert
+    expect(pricesOf(rows, 'gpt-oss-120b')).toEqual([
+      ['input_token', '1000000', '0.15'],
+      ['output_token', '1000000', '0.6'],
+    ])
+    expect(rowOf(rows, 'gpt-oss-120b', 'input_token')).toMatchObject({
+      market: { vendorChannel: 'csp_managed' },
+      values: { provider: 'Oracle Cloud', channel: 'oci_generative_ai', currency: 'USD' },
+    })
+    expect(conditionsOf(select(rows, 'Gemini 2.5 Pro', 'input_token'))).toEqual([
+      ['', '200000', '', '', '1.25'],
+      ['200000', '', '', '', '2.5'],
+    ])
+    expect(conditionsOf(select(rows, 'Grok 4.2', 'cache_read'))).toEqual([
+      ['', '200000', '', '', '0.2'],
+      ['200000', '', '', '', '0.4'],
+    ])
+  })
+
+  it('텍스트가 아닌 입력 가격과 토큰 단위가 아닌 제품은 제외하고, 기준이 없는 문맥 표기는 발행을 막는다', async () => {
+    // Act
+    const { rows, skipped } = await page()
+
+    // Assert
+    expect(ratesOf(select(rows, 'Gemini 2.5 Flash GA', 'input_token'))).toEqual(['0.3'])
+    // 우선 처리 제품은 모델 이름의 'Priority'를 서비스 등급으로 기록한다.
+    expect(
+      select(rows, 'Grok 4.7', 'output_token').map((row) => [
+        row.market?.serviceTier,
+        row.values.rate,
+      ]),
+    ).toEqual([
+      ['standard', '6'],
+      ['standard', '12'],
+      ['priority', '12'],
+      ['priority', '24'],
+    ])
+    expect(rows.some((row) => row.values.modelId === 'Meta Llama 4 Scout')).toBe(false)
+    expect(skipped.some(({ code }) => code === 'PRICE_UNIT_NOT_SUPPORTED')).toBe(true)
+    expect(select(rows, 'Grok 4.6', 'input_token')[0]?.sourceIssues).toEqual([
+      { code: 'SOURCE_CONDITION_UNKNOWN', severity: 'blocking', field: 'contextFrom' },
+    ])
   })
 })

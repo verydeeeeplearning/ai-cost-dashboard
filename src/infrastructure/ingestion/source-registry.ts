@@ -125,6 +125,18 @@ const SOURCE_ENDPOINTS: Readonly<Record<string, SourceEndpoint>> = Object.freeze
     origin: 'https://developers.cloudflare.com',
     pathPrefixes: Object.freeze(['/workers-ai/platform/pricing/index.md']),
   }),
+  'azure-foundry-prices': Object.freeze({
+    origin: AZURE_RETAIL_PRICES_ORIGIN,
+    pathPrefixes: Object.freeze(['/api/retail/prices']),
+  }),
+  'aws-bedrock-price-list': Object.freeze({
+    origin: 'https://pricing.us-east-1.amazonaws.com',
+    pathPrefixes: Object.freeze(['/offers/v1.0/aws/AmazonBedrock']),
+  }),
+  'oci-price-list': Object.freeze({
+    origin: 'https://apexapps.oracle.com',
+    pathPrefixes: Object.freeze(['/pls/apex/cetools/api/v1/products']),
+  }),
   'inferencex-benchmarks': Object.freeze({
     origin: INFERENCEX_ORIGIN,
     pathPrefixes: Object.freeze(['/api/v1/benchmarks']),
