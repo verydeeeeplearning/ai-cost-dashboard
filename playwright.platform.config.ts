@@ -156,6 +156,13 @@ export default defineConfig({
       ],
       use: { ...devices['Desktop Chrome'] },
     },
+    {
+      // 공개 현재 버전을 다시 발행하고 철회하므로, 가격 발행 E2E 뒤에 실행한다(2C-3단계 3-7).
+      name: 'publication-refresh',
+      testMatch: /publication-refresh\.spec\.ts/,
+      dependencies: ['clerk-setup', 'catalog-publication'],
+      use: { ...devices['Desktop Chrome'] },
+    },
   ],
   webServer: [
     {
@@ -179,6 +186,8 @@ export default defineConfig({
         PLATFORM_ADMIN_EMAILS: process.env.PLATFORM_TEST_ADMIN_EMAIL!,
         PLATFORM_REQUIRED: 'database,auth',
         NEXT_DIST_DIR: '.next-platform',
+        // 운영과 같이 공개 기준정보를 HTTP로 읽는다. 발행 반영 E2E(2C-3단계 3-7)가 이 방식을 검증한다.
+        NEXT_PUBLIC_CATALOG_MODE: 'http',
       },
     },
   ],

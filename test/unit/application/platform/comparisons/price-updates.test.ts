@@ -75,6 +75,18 @@ describe('가격 변경 알림(UC23, 3-5)', () => {
     })
   })
 
+  it('저장한 개정본이 없는 시나리오는 알림 대상에서 제외한다', async () => {
+    // Arrange
+    const f = await setup(usedPriceChanged)
+    f.seedScenario(f.project)
+
+    // Act
+    const result = await f.updates.execute(f.context, f.project.id)
+
+    // Assert
+    expect(result.items.map((item) => item.scenarioId)).toEqual([f.scenario.id])
+  })
+
   it('사용하지 않은 대안만 바뀐 발행은 알리지 않는다', async () => {
     // Arrange
     const f = await setup(unusedChanged)
