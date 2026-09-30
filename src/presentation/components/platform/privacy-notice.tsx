@@ -153,6 +153,22 @@ export function PrivacyNotice() {
         </p>
       </section>
 
+      <section aria-labelledby="privacy-billing">
+        <h2 id="privacy-billing">청구 실적 자료</h2>
+        <p>
+          조직 관리자가 입력한 청구 CSV와 공급업체 비용 API의 결과를 조직 자료로 보관한다. 공급업체
+          관리자 키는 서버 설정에만 두고, 데이터베이스와 화면, 파일에 저장하지 않는다. 또한 원문
+          파일과 공급업체 응답을 근거로 보관하므로, 확정한 실적의 금액과 기간을 나중에 확인할 수
+          있다.
+        </p>
+        <p>
+          실적 행에는 사용자 이름과 이메일을 기록하지 않는다. 키 원문이나 이메일로 보이는 값이 있는
+          파일은 저장하지 않고 거부한다. 계정을 삭제해도 조직의 실적 자료와 변경 이력은 사용자 식별
+          ID와 함께 남으며, 실적 자료의 영구 삭제는 조직 관리자의 요청을 확인한 뒤 운영자가
+          처리한다.
+        </p>
+      </section>
+
       <section aria-labelledby="privacy-backup">
         <h2 id="privacy-backup">백업과 복원</h2>
         <p>

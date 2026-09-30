@@ -215,6 +215,33 @@ function dumpSql(url: URL, snapshot: string, binary: string): Promise<string> {
   })
 }
 
+/**
+ * 복원한 실적 배치가 원문 근거와 맞는지 확인한다. 모든 배치는 원문 근거가 있어야 하고, CSV 배치의 파일 해시는 원문 바이트의
+ * 해시, API 배치의 파일 해시는 수집 실행의 쪽별 원문 해시를 쪽 순서대로 줄바꿈으로 이은 문자열의 해시다. 원문 바이트 자체의
+ * 해시와 바이트 수는 source_evidence의 CHECK 제약이 복원 중에 확인한다.
+ */
+async function verifyBillingEvidence(pg: PGlite): Promise<void> {
+  const exists = await pg.query<{ found: boolean }>(
+    "select to_regclass('public.billing_imports') is not null as found",
+  )
+  if (!exists.rows[0]?.found) return
+  const missing = await pg.query<{ c: number }>(
+    'select count(*)::int as c from billing_imports where evidence_id is null',
+  )
+  if (missing.rows[0]!.c > 0) throw new Error('원문 근거가 없는 실적 배치가 있다.')
+  const imports = await pg.query<{ source_kind: string; file_hash: string; hashes: string[] }>(
+    `select i.source_kind, i.file_hash,
+       array(select e.raw_hash from source_evidence e where e.run_id = i.run_id order by e.page_index)
+         as hashes
+     from billing_imports i`,
+  )
+  for (const row of imports.rows) {
+    const expected = row.source_kind === 'csv' ? row.hashes[0] : hash(row.hashes.join('\n'))
+    if (row.hashes.length === 0 || expected !== row.file_hash)
+      throw new Error('복원한 실적 배치의 원문 해시가 근거와 다르다.')
+  }
+}
+
 /** 원본 연결 없이 새 메모리 DB에 복원하며, SQL이나 사용자 행을 출력하지 않는다. */
 export async function restoreBackup(file: Buffer, passphrase: string): Promise<BackupSnapshot> {
   const payload = decryptBackup(file, passphrase)
@@ -235,6 +262,7 @@ export async function restoreBackup(file: Buffer, passphrase: string): Promise<B
       )
     )
       return restored
+    await verifyBillingEvidence(pg)
     const runs = await pg.query<{ result_document: unknown; result_hash: string }>(
       'select result_document,result_hash from calculation_runs where result_document is not null',
     )

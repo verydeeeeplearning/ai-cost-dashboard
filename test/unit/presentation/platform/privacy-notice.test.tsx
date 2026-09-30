@@ -37,6 +37,18 @@ describe('PrivacyNotice', () => {
     expect(screen.getByText(/백업을 복원하면.*계정 삭제/)).toBeVisible()
   })
 
+  it('청구 실적 자료는 공급업체 키를 저장하지 않고, 원문 파일을 근거로 보관하며, 비밀 값이 있는 파일을 거부한다고 설명한다(2C 7-10)', () => {
+    render(<PrivacyNotice />)
+    expect(screen.getByRole('heading', { name: '청구 실적 자료' })).toBeInTheDocument()
+    expect(
+      screen.getByText(/공급업체 관리자 키는 서버 설정에만 두고.*저장하지 않는다/),
+    ).toBeVisible()
+    expect(screen.getByText(/원문 파일과 공급업체 응답을 근거로 보관/)).toBeVisible()
+    expect(
+      screen.getByText(/키 원문이나 이메일로 보이는 값이 있는 파일은 저장하지 않고 거부한다/),
+    ).toBeVisible()
+  })
+
   it('쿠키 목록은 미연결 공개 화면의 로컬·운영 측정 결과와 같다', () => {
     expect(COOKIE_OBSERVATIONS.local).toEqual([])
     expect(COOKIE_OBSERVATIONS.production).toEqual([])

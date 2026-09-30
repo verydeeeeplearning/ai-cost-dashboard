@@ -98,6 +98,24 @@ export function draftBillingImport(
         })),
       },
     )
+  // 키 원문이나 이메일이 있는 파일은 원문 바이트를 근거로 보관하게 되므로, 행 문제로 남기지 않고 파일 전체를 거부한다.
+  const secretRows = normalized
+    .filter(({ issues }) => issues.some(({ code }) => code === 'SECRET_VALUE'))
+    .map(({ rowNumber }) => rowNumber)
+  if (secretRows.length > 0)
+    throw new PlatformError(
+      'INVALID_IMPORT',
+      '키 원문이나 이메일로 보이는 값이 있다. 값을 지운 파일을 다시 입력한다.',
+      {
+        fieldErrors: [
+          {
+            path: 'file',
+            code: 'SECRET_VALUE',
+            message: `비밀 값으로 보이는 행: ${secretRows.slice(0, 20).join(', ')}`,
+          },
+        ],
+      },
+    )
   const records = [
     ...normalized,
     ...rowErrors.map((error): NormalizedActualRecord => ({
