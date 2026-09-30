@@ -99,6 +99,7 @@ export const AUDIT_ACTION_SPECS = {
     'provider',
     'externalAccountId',
   ]),
+  'billing.sync_completed': spec('billing_import', ['connectionId', 'recordKind', 'pages', 'rows']),
   'billing.connection_changed': spec('billing_connection', [
     'enabled',
     'allowedDimensions',

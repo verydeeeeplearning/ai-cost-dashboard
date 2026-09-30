@@ -35,6 +35,8 @@ export interface SourceEndpoint {
   }
   /** 출처별 응답 크기 한도다. 생략하면 기본 한도(5MiB)를 적용한다. */
   readonly maxBytes?: number
+  /** 모든 요청에 붙이는 고정 머리글이다. 예를 들어 Anthropic API의 anthropic-version이다. 비밀 값은 넣지 않는다. */
+  readonly headers?: Readonly<Record<string, string>>
 }
 
 export type SourceHttpErrorCode =
@@ -181,7 +183,7 @@ export class SourceHttpClient {
   async get(url: string, accept = '*/*'): Promise<SourceResponse> {
     const target = this.allowedUrl(url)
     const safe = safeUrl(target.href)
-    const headers = new Headers({ accept, 'user-agent': USER_AGENT })
+    const headers = new Headers({ ...this.endpoint.headers, accept, 'user-agent': USER_AGENT })
     const secrets = this.applyCredential(headers, safe)
     await this.checkAddresses(target, safe)
 

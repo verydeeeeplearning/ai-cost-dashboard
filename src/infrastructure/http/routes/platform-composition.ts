@@ -36,6 +36,7 @@ import {
 import type { IngestionGroupSettings } from './ingestion-api'
 import { createBenchmarkRoutes, type BenchmarkRouteId } from './benchmarks-api'
 import { EnvBillingConnectionRegistry } from '@/infrastructure/billing/connection-registry'
+import { OpenAiBillingConnector } from '@/infrastructure/billing/openai-billing-connector'
 import {
   createBillingApiRoutes,
   type BillingApiDependencies,
@@ -128,6 +129,7 @@ export function billingRoute(id: BillingApiRouteId): RouteHandler {
 
 function billingDependencies(): BillingApiDependencies {
   const container = getServerContainer()
+  const registry = new EnvBillingConnectionRegistry(process.env)
   const database = getDatabase(container.config)
   const unitOfWork: UnitOfWork<BillingTransactionalPorts> = database.ok
     ? new DrizzleUnitOfWork(database.db)
@@ -144,7 +146,10 @@ function billingDependencies(): BillingApiDependencies {
     requestNow: () => new Date(),
     ids: new CryptoIdGenerator(),
     hasher,
-    billingRegistry: new EnvBillingConnectionRegistry(process.env),
+    billingRegistry: registry,
+    billingConnectors: {
+      openai: new OpenAiBillingConnector({ credential: (alias) => registry.credential(alias) }),
+    },
     ...(database.ok
       ? { idempotency: { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher } }
       : {}),

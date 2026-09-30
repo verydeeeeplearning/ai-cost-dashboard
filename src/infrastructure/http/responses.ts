@@ -84,6 +84,11 @@ export const ERROR_RESPONSES: Readonly<
     retryable: false,
     message: '다른 사용자가 청구 연결을 먼저 변경했다.',
   },
+  BILLING_SOURCE_UNAVAILABLE: {
+    status: 502,
+    retryable: true,
+    message: '공급업체 비용 API에서 자료를 읽지 못했다.',
+  },
   ACTUAL_SOURCE_OVERLAP: {
     status: 409,
     retryable: false,

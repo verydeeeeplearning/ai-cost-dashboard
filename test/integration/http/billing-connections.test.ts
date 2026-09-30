@@ -1,4 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { SourceConnectorError } from '@/application/platform/ports/source-connector'
+import { billingRow } from '@/infrastructure/billing/billing-api-support'
 import { EnvBillingConnectionRegistry } from '@/infrastructure/billing/connection-registry'
 import { createBillingApiRoutes } from '@/infrastructure/http/routes/billing-api'
 import { callRoute } from '../../support/http'
@@ -120,6 +122,68 @@ describe('청구 연결 API M1~M3(2C 7-5, Test 7.13)', () => {
     })
     expect(duplicate).toMatchObject({ status: 409, body: { code: 'BILLING_CONNECTION_CONFLICT' } })
     expect(third).toMatchObject({ status: 429, body: { code: 'QUOTA_EXCEEDED' } })
+  })
+
+  it('M4는 연결의 비용을 API 미리보기 배치로 수집하고(201), 같은 원문은 기존 배치(200)이며, 공급업체 실패는 502다', async () => {
+    // Arrange
+    const connection = (await create()).body as Connection
+    const page = {
+      evidenceUrl: 'https://api.openai.com/v1/organization/costs',
+      bytes: new TextEncoder().encode('{"page":1}'),
+      observedAt: new Date('2026-09-28T00:00:00.000Z'),
+      metadata: { contentType: 'application/json' },
+      rows: [
+        billingRow(1, {
+          externalAccountId: 'org-acme',
+          periodStart: '2026-09-20',
+          periodEnd: '2026-09-21',
+          recordKind: 'cost',
+          sourceRecordId: 'r1',
+          costKind: 'reported_cost',
+          component: 'charge',
+          amount: '4',
+          currency: 'USD',
+        }),
+      ],
+      nextPage: null,
+    }
+    let fail = false
+    const connector = {
+      fetchPage: async () => {
+        if (fail) throw new SourceConnectorError('SOURCE_ACCESS_DENIED', '거부', false)
+        return page
+      },
+    }
+    const syncRoutes = createBillingApiRoutes({
+      ...f.deps,
+      billingRegistry: REGISTRY,
+      billingConnectors: { openai: connector, anthropic: connector },
+    })
+    const m4 = () =>
+      callRoute(
+        syncRoutes.M4,
+        f.request(`/api/billing/connections/${connection.id}/sync`, 'POST', {
+          start: '2026-09-20',
+          end: '2026-09-27',
+          recordKind: 'cost',
+          expectedVersion: 1,
+        }),
+        { connectionId: connection.id },
+      )
+
+    // Act
+    const first = await m4()
+    const second = await m4()
+    fail = true
+    const failed = await m4()
+
+    // Assert
+    expect(first).toMatchObject({ status: 201, body: { import: { sourceKind: 'api' } } })
+    expect(second).toMatchObject({ status: 200, body: { duplicate: true } })
+    expect(failed).toMatchObject({
+      status: 502,
+      body: { code: 'BILLING_SOURCE_UNAVAILABLE', details: { sourceCode: 'SOURCE_ACCESS_DENIED' } },
+    })
   })
 
   it('M3는 예상 버전이 같을 때만 활성·차원을 바꾸고, 허용하지 않은 차원은 422, 오래된 버전은 409, 다른 조직 사용자는 404다', async () => {

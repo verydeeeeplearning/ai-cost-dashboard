@@ -66,6 +66,10 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
     target: 'billing_connection',
     details: ['alias', 'provider', 'externalAccountId'],
   },
+  'billing.sync_completed': {
+    target: 'billing_import',
+    details: ['connectionId', 'recordKind', 'pages', 'rows'],
+  },
   'billing.connection_changed': {
     target: 'billing_connection',
     details: ['enabled', 'allowedDimensions', 'version'],

@@ -12,7 +12,13 @@ import {
   PrepareBillingImport,
   type PreparedBillingImport,
 } from '@/application/platform/use-cases/billing/prepare-billing-import'
-import type { BillingConnectionRegistry } from '@/application/platform/ports/billing-connections'
+import type {
+  BillingApiConnector,
+  BillingApiProvider,
+  BillingConnectionRegistry,
+} from '@/application/platform/ports/billing-connections'
+import { SourceConnectorError } from '@/application/platform/ports/source-connector'
+import { SyncBillingRecords } from '@/application/platform/use-cases/billing/sync-billing-records'
 import {
   CreateBillingConnection,
   ListBillingConnections,
@@ -40,7 +46,7 @@ import {
   type RouteHandler,
 } from '@/infrastructure/http/route'
 
-export type BillingApiRouteId = 'M1' | 'M2' | 'M3' | 'M5' | 'M5L' | 'M6' | 'M7' | 'M8'
+export type BillingApiRouteId = 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M5L' | 'M6' | 'M7' | 'M8'
 
 export interface BillingApiDependencies extends MutationRouteDependencies<BillingTransactionalPorts> {
   readonly unitOfWork: UnitOfWork<BillingTransactionalPorts>
@@ -48,6 +54,8 @@ export interface BillingApiDependencies extends MutationRouteDependencies<Billin
   readonly hasher: ByteHasher
   /** 청구 연결의 서버 등록부다. 없으면 등록한 연결이 없는 것으로 본다. */
   readonly billingRegistry?: BillingConnectionRegistry
+  /** 공급업체별 비용·사용량 API 어댑터다. 없는 공급업체는 수집하지 않는다. */
+  readonly billingConnectors?: Readonly<Partial<Record<BillingApiProvider, BillingApiConnector>>>
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -90,6 +98,22 @@ const EMPTY_REGISTRY: BillingConnectionRegistry = {
   find: () => null,
   liveSyncAllowed: () => false,
 }
+/** 어댑터를 주입하지 않은 공급업체의 수집은 설정 없음으로 실패한다. */
+const UNCONFIGURED: BillingApiConnector = {
+  fetchPage: async () => {
+    throw new SourceConnectorError(
+      'SOURCE_NOT_CONFIGURED',
+      '공급업체 비용 API 어댑터가 없다.',
+      false,
+    )
+  },
+}
+const syncBody = z.strictObject({
+  start: z.string().max(10),
+  end: z.string().max(10),
+  recordKind: z.enum(['cost', 'usage']),
+  expectedVersion: z.number().int().positive(),
+})
 
 /**
  * 조직 실적 배치 경로다(2C 7-3·7-4). M5는 CSV를 미리보기 배치로 등록하고(청구 관리 권한), M5L은 배치 목록, M6은 배치 상세와
@@ -108,6 +132,15 @@ export function createBillingApiRoutes(
   const createConnection = new CreateBillingConnection(connectionDeps)
   const listConnections = new ListBillingConnections(connectionDeps)
   const updateConnection = new UpdateBillingConnection(connectionDeps)
+  const syncer = new SyncBillingRecords({
+    ...connectionDeps,
+    hasher: dependencies.hasher,
+    connectors: {
+      openai: UNCONFIGURED,
+      anthropic: UNCONFIGURED,
+      ...dependencies.billingConnectors,
+    },
+  })
   const now = () => dependencies.requestNow?.() ?? new Date()
   const readContext = async (ctx: RouteContext): Promise<RequestContext> => {
     const actor = await dependencies.currentActor.current()
@@ -178,6 +211,26 @@ export function createBillingApiRoutes(
               ctx.transaction,
             ),
           }
+        },
+      },
+      dependencies,
+    ),
+    M4: defineMutationRoute<z.infer<typeof syncBody>, BillingTransactionalPorts>(
+      {
+        method: 'POST',
+        route: '/api/billing/connections/:connectionId/sync',
+        schema: syncBody,
+        // 공급업체 요청을 트랜잭션 밖에서 기다리므로 공통 멱등 저장을 사용하지 않는다. 같은 원문은 수집 실행의 중복 키가
+        // 기존 배치로 돌려준다.
+        idempotencyExempt: true,
+        authorizeReplay: async () => undefined,
+        handle: async (ctx) => {
+          const detail = await syncer.execute(
+            requestContext(ctx),
+            idParam(ctx, 'connectionId'),
+            ctx.body,
+          )
+          return { status: detail.duplicate ? 200 : 201, body: detail }
         },
       },
       dependencies,

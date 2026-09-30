@@ -1,3 +1,5 @@
+import type { RawBillingRow } from './billing-file-parser'
+
 /** 공급업체 비용 API를 지원하는 공급업체다(D3 기본안). */
 export const BILLING_API_PROVIDERS = ['openai', 'anthropic'] as const
 export type BillingApiProvider = (typeof BILLING_API_PROVIDERS)[number]
@@ -68,4 +70,37 @@ export interface BillingConnectionRepository {
     id: string,
     input: { readonly at: Date; readonly success: boolean; readonly errorCode: string | null },
   ): Promise<void>
+}
+
+/** 공급업체 비용·사용량 API 1쪽의 요청이다. 기간은 [start, end) UTC 날짜다. */
+export interface BillingApiRequest {
+  readonly alias: string
+  readonly provider: BillingApiProvider
+  readonly externalAccountId: string
+  readonly recordKind: 'cost' | 'usage'
+  readonly start: string
+  readonly end: string
+  /** 연결이 허용한 그룹 차원이다. 어댑터는 이 차원만 요청한다. */
+  readonly dimensions: readonly string[]
+  /** 이전 쪽이 준 다음 페이지 토큰이다. 첫 쪽은 null이다. */
+  readonly page: string | null
+}
+
+/** 공급업체 API 1쪽의 원문과 공통 실적 행이다. 행은 공통 CSV와 같은 필드로 만든다. */
+export interface BillingApiPage {
+  /** 원문 근거에 기록하는 주소다. 조회 문자열을 제외한다. */
+  readonly evidenceUrl: string
+  readonly bytes: Uint8Array
+  readonly observedAt: Date
+  readonly metadata: Readonly<Record<string, string | number>>
+  readonly rows: readonly RawBillingRow[]
+  readonly nextPage: string | null
+}
+
+/**
+ * 공급업체 비용·사용량 API 어댑터다. 키는 서버 등록부에서 alias로 직접 읽고, 실패는 SourceConnectorError로 알린다.
+ * 오류 메시지와 행에는 키 원문을 넣지 않는다.
+ */
+export interface BillingApiConnector {
+  fetchPage(request: BillingApiRequest): Promise<BillingApiPage>
 }

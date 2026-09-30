@@ -2204,15 +2204,15 @@ DB 발행으로 이전할 때 번들 스냅숏을 고정한 형식 4 시나리�
 
 **RED**
 
-- [ ] Test 7.16: `test/unit/infrastructure/billing/openai-billing-connector.test.ts`. 조직 관리자 자격·UTC 기간·비용/사용량의 서로 다른 차원·페이지·캐시 입력 포함·지연 정정을 검증한다.
+- [x] Test 7.16: `test/unit/infrastructure/billing/openai-billing-connector.test.ts`. 조직 관리자 자격·UTC 기간·비용/사용량의 서로 다른 차원·페이지·캐시 입력 포함·지연 정정을 검증한다.
 
 **GREEN**
 
-- [ ] Task 7.17: 기본안의 비용·completions 사용량 fetch 어댑터와 UC34·M4를 연결한다. 그룹 합계·세부·사용량 추정을 이중 합산하지 않는다.
+- [x] Task 7.17: 기본안의 비용·completions 사용량 fetch 어댑터와 UC34·M4를 연결한다. 그룹 합계·세부·사용량 추정을 이중 합산하지 않는다.
 
 **REFACTOR**
 
-- [ ] Task 7.18: 실제 지원 차원·필터·자료 지연을 Notes에 기록하고, 사용자·모델 비용을 근거 없이 배분하지 않는다.
+- [x] Task 7.18: 실제 지원 차원·필터·자료 지연을 Notes에 기록하고, 사용자·모델 비용을 근거 없이 배분하지 않는다.
 
 #### 7-7 Anthropic 비용·사용량 API
 
@@ -2861,3 +2861,6 @@ Overall: 68%(Test·Task 체크박스 113/166, 2026-09-30 갱신). 계획 작성�
 - 7-5 RED(Test 7.13): 등록부 단위 시험(`connection-registry.test.ts`: 임의 환경 변수 참조 거부, 키 미설정, 형식 오류·중복 alias, 미리보기 수집 금지, 키 비반환)과 HTTP 시험(`billing-connections.test.ts`: 같은 조직 alias만 연결, 다른 조직·미등록 alias·계정·차원 422, 중복 409, 조직당 한도, 버전 경쟁 409, 다른 조직 404, 응답·목록·감사의 키 비반사)을 작성하고, 모듈과 경로가 없어 실패하는 것을 확인했다.
 - 7-5 GREEN(Task 7.14): 서버 등록부 `EnvBillingConnectionRegistry`는 환경 변수 `BILLING_CONNECTION_REGISTRY`(JSON 배열: alias, organizationId, provider, externalAccountId, credentialEnv, allowedDimensions)를 읽는다. 키 환경 변수 이름은 `BILLING_` 접두어만 허용하므로, 등록부로 DB 주소나 Clerk 키를 읽을 수 없다. 애플리케이션 포트(`BillingConnectionRegistry`)는 alias의 등록 정보와 키 설정 여부만 제공하고, 키 원문은 7-6·7-7의 서버 어댑터만 `credential(alias)`로 읽는다. `CreateBillingConnection`(UC32, M2), `ListBillingConnections`·`UpdateBillingConnection`(UC33, M1·M3)을 추가했다. 연결마다 조직 범위의 `billing_api` 출처를 만들고, `catalog_sources.credential_ref`에는 키 참조를 저장하지 않는다. 미리보기 배포(`VERCEL_ENV=preview`)는 실제 수집을 허용하지 않는다. 운영 등록부와 키는 운영자가 Vercel 환경 변수로 설정해야 하며, 사용자 승인 전에는 설정하지 않는다.
 - 7-5 REFACTOR(Task 7.15): 연결 범위 확인은 `requireBillingConnection` 1곳에서 연결의 조직을 찾은 뒤 `requireOrganization`으로 역할을 다시 조회한다. 가격 수집 커넥터(공개 출처 등록부, 키 없음)와 고객 비용 커넥터(청구 등록부, `BILLING_` 키)는 서로 다른 등록부를 사용하므로, 가격 관리자는 고객 청구 자격을 사용할 수 없다.
+- 7-6 RED(Test 7.16): 커넥터 단위 시험(`openai-billing-connector.test.ts`: UTC 기간과 일별 bucket, 허용 차원의 group_by, 원문 숫자 표기 보존, 다음 페이지 토큰, 음수 금액의 크레딧 구분, 빈 bucket의 0원 행, 사용량의 캐시 제외 입력·캐시 입력·출력·요청 수 분리, 키 없음·인증 거부·구조 변경의 수집 오류)과 PGlite 통합 시험(`billing-sync.test.ts`: 모든 쪽을 읽은 뒤 쪽별 원문과 미리보기 배치 저장, 같은 원문의 중복 반환, 중간 쪽 실패 시 저장 없음과 연결 오류 기록, 31일 초과·미래 종료일·버전 불일치·꺼진 연결·미리보기 배포·권한)을 작성했다. HTTP 시험(`billing-connections.test.ts`)에는 M4의 201·200(중복)·502를 추가했다. 시험은 모듈과 경로가 없어 실패했다(M4는 `handler is not a function`, 1개 실패).
+- 7-6 GREEN(Task 7.17): `OpenAiBillingConnector`는 `/v1/organization/costs`와 `/v1/organization/usage/completions`를 `bucket_width=1d`로 읽는다. 비용 결과는 project_id·line_item 조합마다 1행이고 공급업체 합계 행을 따로 만들지 않으므로, 그룹 합계와 세부 행을 이중 합산하지 않는다. 또한 사용량은 레코드 종류가 다른 별도 배치로 저장하고 비용으로 환산하지 않는다. `SyncBillingRecords`(UC34)는 권한·버전·활성을 확인한 뒤 트랜잭션 밖에서 모든 쪽을 읽고, 한 트랜잭션에서 쪽별 원문 근거, 수집 실행, 배치, 행, 감사 기록(`billing.sync_completed`)을 저장한다. 경로 M4(`POST /api/billing/connections/{id}/sync`)는 공급업체 요청을 트랜잭션 밖에서 기다리므로 공통 멱등 저장을 사용하지 않고, 수집 실행의 중복 키(연결·레코드 종류·기간·원문 해시)가 같은 원문의 재요청에 기존 배치를 반환한다(200). CSV 등록과 API 수집은 배치 초안 작성과 저장을 `billing-import-store`로 공유한다. Anthropic 커넥터는 7-7에서 연결하며, 그 전에는 설정 없음(`SOURCE_NOT_CONFIGURED`)으로 실패한다.
+- 7-6 REFACTOR(Task 7.18): 지원 차원은 비용의 project_id·line_item과 사용량의 project_id·model·batch다. 기간 필터는 UTC 날짜의 [start, end)이고 1회 31일, 100쪽까지 수집한다. OpenAI 비용 자료는 당일과 최근 날짜가 늦게 반영되거나 정정될 수 있으므로, 같은 기간을 다시 수집해 원문 해시가 달라지면 새 미리보기 배치가 생긴다. 따라서 정정한 자료는 M7에서 예상 현재 배치와 대체를 명시해야 현재 실적이 된다. 사용자·API 키·모델별 비용은 사용량 비율로 배분하지 않고, 공급업체가 제공한 차원만 저장한다.
