@@ -74,6 +74,24 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
     target: 'billing_connection',
     details: ['enabled', 'allowedDimensions', 'version'],
   },
+  'billing.mapping_created': {
+    target: 'billing_mapping',
+    details: [
+      'provider',
+      'externalAccountId',
+      'dimensionType',
+      'dimensionId',
+      'projectId',
+      'validFrom',
+      'validUntil',
+      'version',
+      'closedMappingId',
+    ],
+  },
+  'actuals.periods_created': {
+    target: 'actual_period_mapping',
+    details: ['projectId', 'baselineId', 'periods', 'contentHash'],
+  },
   'catalog.change_set_created': {
     target: 'catalog_change_set',
     details: ['revisionNumber', 'changes', 'candidates'],

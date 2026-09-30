@@ -2234,15 +2234,15 @@ D3이 AWS·Azure 우선이면, 7-6·7-7의 공급업체·endpoint·자격·과�
 
 **RED**
 
-- [ ] Test 7.22: `test/unit/application/platform/billing/actual-mappings.test.ts`·`test/unit/domain/platform/billing/budget-actuals.test.ts`. 미배분·정확한 차원·겹친 매핑·Y1 날짜·기간·통화·세금·크레딧·예산 0·일부 비용 범위를 검증한다.
+- [x] Test 7.22: `test/unit/application/platform/billing/actual-mappings.test.ts`·`test/unit/domain/platform/billing/budget-actuals.test.ts`. 미배분·정확한 차원·겹친 매핑·Y1 날짜·기간·통화·세금·크레딧·예산 0·일부 비용 범위를 검증한다.
 
 **GREEN**
 
-- [ ] Task 7.23: UC39~UC41·M9~M12를 연결한다. 읽기 스냅숏 안에서 실제 dataset·baseline·mapping을 고정하고, 동일 범위의 금액만 비교한다.
+- [x] Task 7.23: UC39~UC41·M9~M12를 연결한다. 읽기 스냅숏 안에서 실제 dataset·baseline·mapping을 고정하고, 동일 범위의 금액만 비교한다.
 
 **REFACTOR**
 
-- [ ] Task 7.24: 기존 예산 차이·Money·Decimal을 사용하고, 비교 불가·기간 중·추정·미배분을 DTO 상태로 구분한다.
+- [x] Task 7.24: 기존 예산 차이·Money·Decimal을 사용하고, 비교 불가·기간 중·추정·미배분을 DTO 상태로 구분한다.
 
 #### 7-9 가져오기·연결·실적 화면과 파일
 
@@ -2868,3 +2868,6 @@ Overall: 68%(Test·Task 체크박스 113/166, 2026-09-30 갱신). 계획 작성�
 - 7-7 RED(Test 7.19): 커넥터 단위 시험(`anthropic-billing-connector.test.ts`: `x-api-key`와 `anthropic-version` 머리글, RFC 3339 UTC 기간, `group_by[]` 허용 차원, 센트 단위 금액의 달러 변환, 비용 유형(토큰·웹 검색)의 구분, null workspace의 기본 workspace 기록, 다음 페이지와 빈 bucket, 사용량의 캐시 제외 입력·캐시 읽기·캐시 쓰기(5분·1시간)·출력·웹 검색 수, 키 없음·workspace API 키·인증 거부·구조 변경)을 작성했다. 시험은 모듈이 없어 실패했다(`Cannot find package`, 시험 0개 실행).
 - 7-7 GREEN(Task 7.20): `AnthropicBillingConnector`는 Admin API의 `/v1/organizations/cost_report`와 `/v1/organizations/usage_report/messages`를 일별 bucket으로 읽는다. 2026-10-01에 공식 API 문서로 형식을 확인했다. 먼저 비용 금액은 센트 단위 10진 문자열이고(예를 들어 "123.45"는 1.2345달러), 통화는 현재 USD뿐이다. 다음으로 비용의 그룹 차원은 workspace_id·description이고, description으로 묶으면 cost_type(tokens, web_search, code_execution, session_usage)·token_type·model·service_tier가 함께 제공된다. 마지막으로 사용량의 uncached_input_tokens는 캐시 읽기·쓰기를 포함하지 않으므로, 입력 토큰을 두 번 세지 않도록 공급업체의 구분을 그대로 기록한다. 사용량 보고서는 요청 수를 제공하지 않는다. Admin API는 조직 관리자 키(`sk-ant-admin`)만 허용하므로, workspace API 키는 요청하기 전에 `SOURCE_ACCESS_DENIED`로 거부한다. 이 API는 Claude Console 조직의 API 사용 비용만 제공하므로, Claude 구독·Enterprise 좌석·Bedrock·Vertex 비용으로 확대 해석하지 않는다. 실제 계정 범위·필터·그룹의 확인은 사용자가 관리자 키를 제공한 뒤 수행해야 하므로, 운영 완료 표시는 남겨둔다.
 - 7-7 REFACTOR(Task 7.21): 키 확인(`requireBillingKey`), 공통 HTTP 요청과 오류 변환(`getBillingJson`), 쪽 조립(`billingPage`)을 `billing-api-support`로 옮겨 두 어댑터가 공유한다. 수집 실행·원문 근거·쪽 저장은 7-6의 `SyncBillingRecords`를 그대로 사용한다. 반면 금액 단위, 입력 토큰 구분, 기본 workspace, 비용 유형처럼 공급업체마다 다른 의미는 각 어댑터에서 구분한다. 구성 루트는 두 공급업체의 어댑터를 모두 연결한다.
+- 7-8 RED(Test 7.22): 도메인 시험은 계획의 `budget-actuals.test.ts`와 새 `project-mapping.test.ts`로 나누었다. 먼저 매핑 시험은 정확한 차원·날짜 유효 범위·프로젝트 우선, 비밀 값과 와일드카드 거부, 열린 이전 매핑의 종료와 겹침 거부를 확인한다. 다음으로 비교 시험은 모든 예산 기간의 날짜 지정(Y1을 임의 연도로 해석하지 않음), 선택한 구성 요소(세금·환불 제외, 크레딧 포함), 예산 0, 미배분, 빠진 날·부분 배치·진행 중·미래·매핑 없음, 고정 환율·통화 불일치·일부 비용 범위·기간 경계를 넘는 월 자료를 확인한다. 계획의 `actual-mappings.test.ts`(단위 시험) 대신 PGlite 통합 시험(`test/integration/application/platform/billing-actuals.test.ts`)과 HTTP 시험(`billing-actuals.test.ts`)을 작성했다. 버전·권한·감사·현재 포인터 조회는 실제 DB에서 확인해야 하기 때문이다. 도메인 시험 2개 파일은 모듈이 없어 실행되지 않았고, 통합 시험도 모듈이 없어 실패했으며, HTTP 시험은 경로가 없어 2개 모두 `handler is not a function`으로 실패했다.
+- 7-8 GREEN(Task 7.23): `ListBillingMappings`·`CreateBillingMapping`(UC39, M9·M10), `CreateActualPeriodMapping`(UC40, M11), `GetBudgetActuals`(UC41, M12)와 기간 대응 목록 M11L(`GET /api/projects/{id}/actual-periods`, 7-9 화면의 선택 목록)을 추가했다. 권한 동작 `actuals.read`(billing.read)와 `actuals.periods_create`(billing.read와 budget.approve)를 추가했으므로, 예산 승인자는 기간 대응과 실적 조회를 할 수 있지만 매핑을 관리할 수 없다. 매핑의 예상 버전은 조직의 마지막 매핑 개정 번호(`expectedMappingVersion`, 없으면 0)이고, 기간 대응의 예상 값은 같은 예산의 마지막 대응 ID다. 둘 다 다르면 409 `BILLING_MAPPING_CONFLICT`다. M12는 트랜잭션을 읽기 전용 REPEATABLE READ로 바꾼 뒤 매핑·포인터·행을 읽으므로, 확정이 포인터를 바꾸는 중에도 같은 시점의 자료를 비교한다. 행은 현재 포인터 범위 안에서 시작한 것만 합산하므로, 대체된 배치의 행을 함께 합산하지 않는다. 계획과 다른 점은 다음과 같다. 먼저 M12의 선택 조건 start·end는 두지 않고 기간 대응 전체를 비교한다. 다음으로 M12의 `format=csv` 내려받기는 7-9의 화면 작업에서 추가한다. 마지막으로 기간 대응의 `cost_scope`는 구성 요소 목록과 범위 표시(full·partial)이고, `conversion_policy`는 예산 금액(계산 통화·표시 통화)과 고정 환율이다.
+- 7-8 REFACTOR(Task 7.24): 금액은 `Decimal`로 합산·환산하고, 기간 상태(complete·partial_data·in_progress·future·no_data)와 사유(NO_MAPPING, NO_DATA, MISSING_DAYS, PARTIAL_IMPORT, IN_PROGRESS, FUTURE, GRAIN_MISMATCH, CURRENCY_MISMATCH, SCOPE_PARTIAL)를 DTO로 구분한다. 차이는 완료한 기간이 같은 범위·통화일 때만 계산한다. BUDGET_ZERO와 ESTIMATED(사용량 추정 비용)는 안내 사유이므로 차이 계산 여부를 바꾸지 않는다. 미배분 금액은 비교 기간 안에서 어느 프로젝트에도 배분하지 않은 금액이고, 미배분 차원 목록(M9)은 비용 종류별 금액을 따로 표시해 보고 비용과 청구 비용을 합산하지 않는다. 비밀 값 규칙은 도메인 `looksLikeSecret`으로 옮겨, 실적 행 정규화와 매핑 입력이 같은 규칙을 사용한다. 기존 2B의 예산 차이 함수(`compareForecast`)는 예측 실행끼리 비교하는 규칙이므로 재사용하지 않았다.

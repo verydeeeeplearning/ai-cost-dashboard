@@ -105,6 +105,23 @@ export const AUDIT_ACTION_SPECS = {
     'allowedDimensions',
     'version',
   ]),
+  'billing.mapping_created': spec('billing_mapping', [
+    'provider',
+    'externalAccountId',
+    'dimensionType',
+    'dimensionId',
+    'projectId',
+    'validFrom',
+    'validUntil',
+    'version',
+    'closedMappingId',
+  ]),
+  'actuals.periods_created': spec('actual_period_mapping', [
+    'projectId',
+    'baselineId',
+    'periods',
+    'contentHash',
+  ]),
 } as const satisfies Readonly<Record<string, AuditActionSpecification>>
 
 export type AuditAction = keyof typeof AUDIT_ACTION_SPECS

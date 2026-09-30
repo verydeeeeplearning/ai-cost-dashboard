@@ -34,6 +34,16 @@ import {
 } from '@/application/platform/use-cases/billing/read-billing-imports'
 import { requireOrganization } from '@/application/platform/use-cases/organizations/require-organization'
 import {
+  CreateBillingMapping,
+  ListBillingMappings,
+} from '@/application/platform/use-cases/billing/billing-mappings'
+import {
+  CreateActualPeriodMapping,
+  GetBudgetActuals,
+  ListActualPeriodMappings,
+} from '@/application/platform/use-cases/billing/budget-actuals'
+import { requireProject } from '@/application/platform/use-cases/projects/project-context'
+import {
   BillingCsvParser,
   MAX_BILLING_FILE_BYTES,
 } from '@/infrastructure/import/billing-csv-parser'
@@ -46,7 +56,21 @@ import {
   type RouteHandler,
 } from '@/infrastructure/http/route'
 
-export type BillingApiRouteId = 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M5L' | 'M6' | 'M7' | 'M8'
+export type BillingApiRouteId =
+  | 'M1'
+  | 'M2'
+  | 'M3'
+  | 'M4'
+  | 'M5'
+  | 'M5L'
+  | 'M6'
+  | 'M7'
+  | 'M8'
+  | 'M9'
+  | 'M10'
+  | 'M11'
+  | 'M11L'
+  | 'M12'
 
 export interface BillingApiDependencies extends MutationRouteDependencies<BillingTransactionalPorts> {
   readonly unitOfWork: UnitOfWork<BillingTransactionalPorts>
@@ -108,6 +132,45 @@ const UNCONFIGURED: BillingApiConnector = {
     )
   },
 }
+const date = z.string().max(10)
+const mappingBody = z.strictObject({
+  expectedMappingVersion: z.number().int().min(0),
+  provider: z.string().max(40),
+  externalAccountId: z.string().max(200),
+  dimensionType: z.string().max(20),
+  dimensionId: z.string().max(200),
+  projectId: z.string().regex(UUID),
+  validFrom: date,
+  validUntil: date.nullable().optional(),
+})
+const periodBody = z.strictObject({
+  baselineId: z.string().regex(UUID),
+  expectedMappingId: z.string().regex(UUID).nullable().optional(),
+  periods: z
+    .array(z.strictObject({ periodId: z.string().max(40), start: date, end: date }))
+    .max(20),
+  costScope: z.strictObject({
+    components: z.array(z.string().max(20)).max(4),
+    coverage: z.string().max(20),
+  }),
+  conversionPolicy: z.strictObject({
+    budgetAmounts: z.string().max(20),
+    rate: z
+      .strictObject({
+        from: z.string().max(3),
+        to: z.string().max(3),
+        rate: z.string().max(30),
+        asOf: date,
+      })
+      .nullable(),
+  }),
+})
+const periodListQuery = z.strictObject({ baselineId: z.string().regex(UUID).optional() })
+const actualsQuery = z.strictObject({
+  baselineId: z.string().regex(UUID),
+  periodMappingId: z.string().regex(UUID),
+  costKind: z.string().max(40),
+})
 const syncBody = z.strictObject({
   start: z.string().max(10),
   end: z.string().max(10),
@@ -116,8 +179,9 @@ const syncBody = z.strictObject({
 })
 
 /**
- * 조직 실적 배치 경로다(2C 7-3·7-4). M5는 CSV를 미리보기 배치로 등록하고(청구 관리 권한), M5L은 배치 목록, M6은 배치 상세와
- * 행을 cursor(마지막 행 번호) 다음부터 반환한다. M7은 배치를 확정해 현재 실적 포인터를 전환하고, M8은 반려한다. 실적은 조직의 비공개 자료이므로 모든 응답은 캐시하지 않는다.
+ * 조직 실적 경로다(2C 7-3~7-8). M5는 CSV를 미리보기 배치로 등록하고(청구 관리 권한), M5L은 배치 목록, M6은 배치 상세와
+ * 행을 cursor(마지막 행 번호) 다음부터 반환한다. M7은 배치를 확정해 현재 실적 포인터를 전환하고, M8은 반려한다. 또한 M9·M10은 외부 차원과 프로젝트의 매핑, M11·M11L은 예산 기간과
+ * 달력 날짜의 대응, M12는 예산 대비 실적이다. 실적은 조직의 비공개 자료이므로 모든 응답은 캐시하지 않는다.
  */
 export function createBillingApiRoutes(
   dependencies: BillingApiDependencies,
@@ -141,6 +205,11 @@ export function createBillingApiRoutes(
       ...dependencies.billingConnectors,
     },
   })
+  const listMappings = new ListBillingMappings(dependencies.unitOfWork)
+  const createMapping = new CreateBillingMapping(dependencies)
+  const createPeriods = new CreateActualPeriodMapping(dependencies)
+  const listPeriods = new ListActualPeriodMappings(dependencies.unitOfWork)
+  const actuals = new GetBudgetActuals(dependencies.unitOfWork)
   const now = () => dependencies.requestNow?.() ?? new Date()
   const readContext = async (ctx: RouteContext): Promise<RequestContext> => {
     const actor = await dependencies.currentActor.current()
@@ -341,6 +410,100 @@ export function createBillingApiRoutes(
             ctx.transaction,
           ),
         }),
+      },
+      dependencies,
+    ),
+    M9: defineRoute(
+      {
+        method: 'GET',
+        route: '/api/organizations/:organizationId/billing/mappings',
+        requires: ['database', 'auth'],
+        handle: async (ctx) => ({
+          status: 200,
+          body: await listMappings.execute(await readContext(ctx), organizationParam(ctx)),
+          headers: noStore,
+        }),
+      },
+      dependencies,
+    ),
+    M10: defineMutationRoute<z.infer<typeof mappingBody>, BillingTransactionalPorts>(
+      {
+        method: 'POST',
+        route: '/api/organizations/:organizationId/billing/mappings',
+        schema: mappingBody,
+        authorizeReplay: (ctx) =>
+          requireOrganization(txOf(ctx), ctx, organizationParam(ctx), 'billing.manage'),
+        handle: async (ctx) => ({
+          status: 201,
+          body: await createMapping.execute(
+            requestContext(ctx),
+            organizationParam(ctx),
+            ctx.body,
+            ctx.transaction,
+          ),
+        }),
+      },
+      dependencies,
+    ),
+    M11: defineMutationRoute<z.infer<typeof periodBody>, BillingTransactionalPorts>(
+      {
+        method: 'POST',
+        route: '/api/projects/:projectId/actual-periods',
+        schema: periodBody,
+        authorizeReplay: (ctx) =>
+          requireProject(txOf(ctx), ctx, idParam(ctx, 'projectId'), 'actuals.periods_create'),
+        handle: async (ctx) => {
+          const { expectedMappingId, ...rest } = ctx.body
+          return {
+            status: 201,
+            body: await createPeriods.execute(
+              requestContext(ctx),
+              idParam(ctx, 'projectId'),
+              { ...rest, ...(expectedMappingId === undefined ? {} : { expectedMappingId }) },
+              ctx.transaction,
+            ),
+          }
+        },
+      },
+      dependencies,
+    ),
+    M11L: defineRoute(
+      {
+        method: 'GET',
+        route: '/api/projects/:projectId/actual-periods',
+        requires: ['database', 'auth'],
+        handle: async (ctx) => {
+          const { baselineId } = query(ctx, periodListQuery)
+          return {
+            status: 200,
+            body: await listPeriods.execute(
+              await readContext(ctx),
+              idParam(ctx, 'projectId'),
+              baselineId?.toLowerCase() ?? null,
+            ),
+            headers: noStore,
+          }
+        },
+      },
+      dependencies,
+    ),
+    M12: defineRoute(
+      {
+        method: 'GET',
+        route: '/api/projects/:projectId/actuals',
+        requires: ['database', 'auth'],
+        handle: async (ctx) => {
+          const { baselineId, periodMappingId, costKind } = query(ctx, actualsQuery)
+          return {
+            status: 200,
+            body: await actuals.execute(await readContext(ctx), idParam(ctx, 'projectId'), {
+              baselineId: baselineId.toLowerCase(),
+              periodMappingId: periodMappingId.toLowerCase(),
+              costKind,
+            }),
+            headers: noStore,
+          }
+        },
       },
       dependencies,
     ),

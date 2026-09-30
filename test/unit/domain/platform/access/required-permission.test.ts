@@ -62,6 +62,11 @@ const EXPECTED = {
   'contract.manage': permission('contract.manage'),
   'billing.read': permission('billing.read'),
   'billing.manage': permission('billing.manage'),
+  'actuals.read': permission('billing.read'),
+  'actuals.periods_create': {
+    kind: 'all_permissions',
+    permissions: ['billing.read', 'budget.approve'],
+  },
   'platform_role.list': { kind: 'platform_role', role: 'platform_admin' },
   'platform_role.grant': { kind: 'platform_role', role: 'platform_admin' },
   'platform_role.revoke': { kind: 'platform_role', role: 'platform_admin' },

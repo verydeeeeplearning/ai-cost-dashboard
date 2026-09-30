@@ -74,6 +74,8 @@ export const AUDIT_ACTION_LABELS = {
   'billing.connection_created': '청구 연결 추가',
   'billing.connection_changed': '청구 연결 변경',
   'billing.sync_completed': '청구 API 수집',
+  'billing.mapping_created': '실적 프로젝트 매핑 추가',
+  'actuals.periods_created': '예산 기간 날짜 지정',
   'catalog.change_set_created': '가격 변경 세트 생성',
   'catalog.change_set_updated': '가격 변경 세트 수정',
   'catalog.validated': '가격 변경 검증',

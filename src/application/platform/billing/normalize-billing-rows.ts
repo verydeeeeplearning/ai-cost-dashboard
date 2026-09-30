@@ -8,6 +8,7 @@ import {
   type ActualRecordIssue,
   type ActualRecordKind,
 } from '@/domain/platform/billing/actual-record'
+import { looksLikeSecret } from '@/domain/platform/billing/billing-values'
 import { Decimal } from '@/domain/value-objects/decimal'
 
 /**
@@ -61,12 +62,6 @@ const MAX_NOTE = 500
 
 const optional = (value: string, limit = MAX_TEXT) => (value === '' ? null : value.slice(0, limit))
 
-/**
- * 키 원문이나 이메일로 보이는 값이다(Task 7.9). OpenAI(sk-, sk-proj-)와 Anthropic(sk-ant-) 키, 이메일 주소를 찾는다.
- * 설명·차원 열에 붙여 넣은 비밀 값을 DB에 저장하지 않기 위해서다.
- */
-const SECRET_VALUE = /\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{16,}|[^\s@]+@[^\s@]+\.[A-Za-z]{2,}/
-
 /** 비밀 값을 검사하는 선택 텍스트 열과 공통 CSV의 열 이름이다. */
 const FREE_TEXT_FIELDS = [
   ['externalProjectId', 'external_project_id'],
@@ -104,7 +99,7 @@ function normalizeRow(row: RawBillingRow): NormalizedActualRecord {
   if (values.sourceRecordId === '')
     issues.push({ field: 'source_record_id', code: 'SOURCE_RECORD_ID_REQUIRED' })
   const secret = new Set(
-    FREE_TEXT_FIELDS.filter(([key]) => SECRET_VALUE.test(values[key])).map(([key, field]) => {
+    FREE_TEXT_FIELDS.filter(([key]) => looksLikeSecret(values[key])).map(([key, field]) => {
       issues.push({ field, code: 'SECRET_VALUE' })
       return key
     }),

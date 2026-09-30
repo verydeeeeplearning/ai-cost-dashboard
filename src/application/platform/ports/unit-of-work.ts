@@ -1,3 +1,4 @@
+import type { ActualsRepository } from './actuals'
 import type { AuditLog, AuditReader } from './audit-log'
 import type { IdempotencyStore } from './idempotency-store'
 import type { WebhookEventStore } from './webhook-event-store'
@@ -84,6 +85,7 @@ export interface CatalogTransactionalPorts extends ProjectTransactionalPorts, Fx
 export interface BillingTransactionalPorts extends CatalogTransactionalPorts {
   readonly billing: BillingRepository
   readonly billingConnections: BillingConnectionRepository
+  readonly actuals: ActualsRepository
 }
 
 export interface IngestionTransactionalPorts extends TransactionalPorts {
