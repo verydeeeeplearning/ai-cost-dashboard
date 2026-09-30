@@ -62,6 +62,23 @@ describe('OrganizationSettings', () => {
     expect(within(tabs).getByRole('tab', { name: '조직 정보' })).toHaveFocus()
   })
 
+  it('환율 탭 내용이 있으면 공개 링크 다음에 환율 탭을 표시하고, 선택하면 내용을 표시한다(2C 6-4)', () => {
+    // Arrange
+    render(<OrganizationSettings {...props()} exchangeRates={<p>조직 환율 내용</p>} />)
+    const tabs = screen.getByRole('tablist', { name: '조직 설정' })
+
+    // Act
+    fireEvent.click(within(tabs).getByRole('tab', { name: '환율' }))
+
+    // Assert
+    expect(
+      within(tabs)
+        .getAllByRole('tab')
+        .map(({ textContent }) => textContent),
+    ).toEqual(['구성원', '초대', '공개 링크', '환율', '계산 실패', '조직 정보'])
+    expect(screen.getByRole('tabpanel', { name: '환율' })).toHaveTextContent('조직 환율 내용')
+  })
+
   it('계산 실패 탭은 코드의 한국어 설명과 개정 이력 링크를 표시한다', async () => {
     const f = await platformProjectViews()
     render(

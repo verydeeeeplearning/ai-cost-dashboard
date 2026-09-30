@@ -24,16 +24,28 @@ export function withScenarioField<K extends OptionalScenarioField>(
   return value === undefined ? rest : { ...rest, [key]: value }
 }
 
+/** 형식 5의 환율 개정 선택을 지운다(2C 6-4). 참조 선택의 다른 항목은 유지하고, 선택이 없으면 그대로 반환한다. */
+export function withoutFxRevision(scenario: ScenarioInput): ScenarioInput {
+  const references = scenario.references
+  if (references === undefined) return scenario
+  if (references.exchangeRateRevisionId === null && references.exchangeRate === undefined)
+    return scenario
+  const rest = Object.fromEntries(
+    Object.entries(references).filter(([name]) => name !== 'exchangeRate'),
+  ) as typeof references
+  return { ...scenario, references: { ...rest, exchangeRateRevisionId: null } }
+}
+
 /**
  * 표시 통화를 바꾼 새 시나리오를 만든다. 기준정보 통화를 고르면 표시 통화 항목을 빼서 환산하지 않게 한다. 사용자 입력
- * 환율은 표시 통화마다 다르므로 표시 통화를 바꾸면 뺀다.
+ * 환율과 환율 개정 선택은 표시 통화마다 다르므로 표시 통화를 바꾸면 뺀다.
  */
 export function withDisplayCurrency(
   scenario: ScenarioInput,
   currency: string,
   sourceCurrency: string,
 ): ScenarioInput {
-  const withoutRate = withScenarioField(scenario, 'exchangeRate', undefined)
+  const withoutRate = withoutFxRevision(withScenarioField(scenario, 'exchangeRate', undefined))
   return withScenarioField(
     withoutRate,
     'displayCurrency',

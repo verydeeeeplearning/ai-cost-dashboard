@@ -22,7 +22,8 @@ import {
 } from '@/presentation/state/scenario-store'
 import { compactDecimalText } from '@/presentation/view-models/decimal-text'
 import { groupDigits } from '@/presentation/view-models/format'
-import { withDisplayCurrency, withScenarioField } from '@/presentation/view-models/scenario-edits'
+import { withUserRate } from '@/presentation/view-models/fx-selection'
+import { withDisplayCurrency } from '@/presentation/view-models/scenario-edits'
 import {
   settle,
   withUnexpectedGuidance,
@@ -30,6 +31,7 @@ import {
 } from '@/presentation/view-models/screen-result'
 import styles from './context-bar.module.css'
 import { downloadFile } from './download-file'
+import { FxSelector, type FxSelectionServices } from './fx-selector'
 import {
   ReferenceVersionField,
   type ContractAccess,
@@ -55,6 +57,8 @@ export interface ContextBarServices {
     workloadSetId: string,
   ) => Promise<Result<ScenarioInput>>
   readonly referenceVersions?: ReferenceVersionServices
+  /** 환율 개정 조회다. 있으면 환산하는 표시 통화에 환율 기준 선택을 표시한다(2C 6-4). */
+  readonly exchangeRates?: FxSelectionServices
 }
 
 export interface ContextBarClientRecord {
@@ -257,6 +261,7 @@ function ScenarioFacts({
       <CurrencyField
         scenario={state.scenario}
         overview={overview}
+        {...(services.exchangeRates === undefined ? {} : { exchangeRates: services.exchangeRates })}
         {...(onScenarioChange === undefined ? {} : { onScenarioChange })}
       />
       <Fact label={copy.runId} value={runText} mono={current?.ok === true} />
@@ -356,6 +361,7 @@ function WorkloadSetField({
 interface CurrencyFieldProps {
   readonly scenario: ScenarioInput
   readonly overview: ScenarioOverviewDto | undefined
+  readonly exchangeRates?: FxSelectionServices
   readonly onScenarioChange?: (scenario: ScenarioInput) => void
 }
 
@@ -363,7 +369,12 @@ interface CurrencyFieldProps {
  * 표시 통화 선택이다. 기준정보 통화와 기준정보에 환율을 기록한 통화를 고를 수 있다. 환산하는 통화를 고르면 환율 입력
  * 칸을 함께 표시한다. 입력 칸의 금액은 표시 통화와 관계없이 기준정보 통화로 입력한다.
  */
-function CurrencyField({ scenario, overview, onScenarioChange }: CurrencyFieldProps) {
+function CurrencyField({
+  scenario,
+  overview,
+  exchangeRates,
+  onScenarioChange,
+}: CurrencyFieldProps) {
   const copy = COPY.contextBar
   const id = useId()
   if (overview === undefined) {
@@ -404,6 +415,16 @@ function CurrencyField({ scenario, overview, onScenarioChange }: CurrencyFieldPr
             scenario={scenario}
             rate={rate}
             source={source}
+            {...(onScenarioChange === undefined ? {} : { onScenarioChange })}
+          />
+        )}
+        {rate === undefined || exchangeRates === undefined ? null : (
+          <FxSelector
+            scenario={scenario}
+            source={source}
+            releaseRate={rate}
+            services={exchangeRates}
+            today={new Date().toISOString().slice(0, 10)}
             {...(onScenarioChange === undefined ? {} : { onScenarioChange })}
           />
         )}
@@ -464,9 +485,7 @@ function ExchangeRateField({ scenario, rate, source, onScenarioChange }: Exchang
     }
     setDraft(undefined)
     if (value !== (scenario.exchangeRate ?? '')) {
-      onScenarioChange?.(
-        withScenarioField(scenario, 'exchangeRate', value === '' ? undefined : value),
-      )
+      onScenarioChange?.(withUserRate(scenario, value === '' ? undefined : value))
     }
   }
 

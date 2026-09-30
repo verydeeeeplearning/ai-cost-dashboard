@@ -23,6 +23,10 @@ const barServices: ContextBarServices = {
     previewImpact: (input: ScenarioInput, releaseId: string) =>
       container.previewPriceImpact.execute(input, releaseId),
   },
+  // 기준정보를 HTTP로 읽는 배포만 공개 환율 개정을 선택지로 제공한다(2C 6-4).
+  ...(container.exchangeRates === null
+    ? {}
+    : { exchangeRates: { list: () => container.exchangeRates!.list() } }),
 }
 
 const libraryServices: ScenarioLibraryServices = {

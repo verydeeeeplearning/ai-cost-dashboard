@@ -254,6 +254,12 @@
  * '적용하지 않음' 표시로 거부 상태를 보여준다. 숨긴 오류 문구는 보조 기술에 남으므로, 칸을 벗어날 때 거부한 입력도
  * 알림으로 전달한다.
  */
+.fxNote {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 .rateError {
   flex-basis: 100%;
   contain: inline-size;

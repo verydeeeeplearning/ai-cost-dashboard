@@ -47,6 +47,7 @@ import {
   createBundledModelPerformanceRepository,
 } from '@/infrastructure/reference-data/bundled-benchmarks'
 import { HttpBenchmarkRepository } from '@/infrastructure/reference-data/http-benchmark-repository'
+import { HttpExchangeRateReader } from '@/infrastructure/reference-data/http-exchange-rate-reader'
 import { HttpGpuPriceCatalogRepository } from '@/infrastructure/reference-data/http-gpu-price-catalog-repository'
 import {
   BundledCompanionData,
@@ -59,6 +60,8 @@ import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-wo
 
 /** 화면이 사용하는 유스케이스와 어댑터다. */
 export interface Container {
+  /** 공개 환율 개정 조회다(2C 6-4). 기준정보를 HTTP로 읽는 배포만 제공하고, 번들 배포는 null이다. */
+  readonly exchangeRates: HttpExchangeRateReader | null
   readonly createDefaultScenario: CreateDefaultScenario
   readonly switchWorkloadSet: SwitchWorkloadSet
   readonly listReferenceVersions: ListReferenceVersions
@@ -149,6 +152,7 @@ export function createContainer(options: ContainerOptions = {}): Container {
     options.storage ?? (() => globalThis.localStorage),
   )
   return Object.freeze({
+    exchangeRates: httpCurrent === null ? null : new HttpExchangeRateReader(fetchJson),
     createDefaultScenario: new CreateDefaultScenario({ referenceData }),
     switchWorkloadSet: new SwitchWorkloadSet({ referenceData }),
     listReferenceVersions: new ListReferenceVersions({ referenceData }),

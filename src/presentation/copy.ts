@@ -789,6 +789,38 @@ export const COPY = {
     members: '구성원',
     invitations: '초대',
     information: '조직 정보',
+    /** 환율 탭(2C 6-4)이다. */
+    exchangeRates: {
+      tab: '환율',
+      title: '조직 환율',
+      scope:
+        '기본 환율은 새 견적의 기본값이다. 따라서 기본 환율을 바꿔도 저장한 견적과 승인한 예산의 적용 환율은 바뀌지 않는다.',
+      noDefault: '기본 환율이 없다. 새 견적은 기준정보 환율을 사용한다.',
+      currentDefault: (label: string, note: string) => `현재 기본 환율은 ${label}이다.${note}`,
+      staleNote: ' 기준일이 7일보다 오래되었으므로, 최신 환율로 바꿀지 확인한다.',
+      publicFailed: '공개 ECB 환율을 불러오지 못했다. 조직 수동 기준만 선택할 수 있다.',
+      defaultLabel: '기본 환율',
+      none: '기본 환율 없음(기준정보 환율)',
+      change: '기본 환율 변경',
+      rate: (value: string) => `1 USD = ${value} KRW`,
+      option: (provider: string, rate: string, asOf: string, stale: boolean) =>
+        `${provider} · ${rate} · 기준일 ${asOf}${stale ? '(7일 초과)' : ''}`,
+      addTitle: '수동 기준 추가',
+      rateLabel: '1 USD당 KRW',
+      asOfLabel: '기준일',
+      reasonLabel: '사유',
+      add: '수동 기준 추가',
+      invalidRate: '환율은 0보다 큰 숫자로 입력한다.',
+      invalidDate: (today: string) => `기준일은 오늘(${today}) 이전 날짜로 입력한다.`,
+      reasonRequired: '사유를 입력한다.',
+      tableLabel: '조직 수동 기준',
+      rateColumn: '환율',
+      createdAt: '저장 시각',
+      freshness: '기준일 경과',
+      stale: '7일 초과',
+      fresh: '7일 이내',
+      empty: '조직 수동 기준이 없다.',
+    },
     noAccess: (roles: string) =>
       `조직 설정은 관리자 역할이 있는 구성원만 사용할 수 있다. 현재 역할: ${roles}`,
     lastAdminHint: '다른 구성원에게 관리자 역할을 먼저 부여한다.',
@@ -983,6 +1015,20 @@ export const COPY = {
     userRateTag: '사용자 입력',
     rejectedRateTag: '적용하지 않음',
     invalidRate: '환율은 0보다 큰 숫자로 입력한다.',
+    /** 환율 기준 선택(2C 6-4)이다. */
+    fx: {
+      label: '환율 기준',
+      rate: (from: string, value: string, to: string) => `1 ${from} = ${value} ${to}`,
+      release: (rate: string, asOf: string) => `기준정보 환율 · ${rate} · 기준일 ${asOf}`,
+      user: (rate: string) => `직접 입력 · ${rate} · 기준일 없음`,
+      revision: (provider: string, rate: string, asOf: string, stale: boolean) =>
+        `${provider} · ${rate} · 기준일 ${asOf}${stale ? '(7일 초과)' : ''}`,
+      failed: '환율 목록을 불러오지 못했다. 이 견적의 선택은 그대로 유지한다.',
+      userNoDate: '직접 입력한 환율은 기준일이 없다.',
+      stale: (asOf: string) => `선택한 환율의 기준일(${asOf})이 7일보다 오래되었다.`,
+      applied: (applied: string, current: string) =>
+        `이 견적의 적용 환율은 ${applied}이고, 현재 ECB 환율은 ${current}다.`,
+    },
   },
   scenarioLibrary: {
     title: '시나리오 저장·불러오기',

@@ -12,6 +12,7 @@ import { listAllPages } from '@/app/platform-pages'
 import { usePlatformApiClient } from '@/app/platform-services'
 import { OrganizationSettings } from '@/presentation/components/platform/organization-settings'
 import { OrganizationPublicLinks } from '@/app/public-links-clients'
+import { OrganizationExchangeRatesClient } from '@/app/exchange-rates-client'
 import { platformScreenError } from '@/presentation/platform/platform-error'
 
 const CURRENT_ORGANIZATION = 'ai-cost-dashboard:current-organization'
@@ -107,6 +108,17 @@ export function OrganizationSettingsClient() {
       publicLinks={
         <OrganizationPublicLinks key={organizationId} api={api} organizationId={organizationId} />
       }
+      {...(data.organization.permissions.includes('contract.manage')
+        ? {
+            exchangeRates: (
+              <OrganizationExchangeRatesClient
+                key={organizationId}
+                api={api}
+                organizationId={organizationId}
+              />
+            ),
+          }
+        : {})}
       members={data.members}
       invitations={data.invitations}
       calculationFailures={data.failures}

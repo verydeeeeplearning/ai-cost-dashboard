@@ -20,7 +20,7 @@ import { ConfirmDialog } from './confirm-dialog'
 import { PlatformTable } from './platform-table'
 import styles from './organization-settings.module.css'
 
-type Tab = 'members' | 'invitations' | 'links' | 'failures' | 'information'
+type Tab = 'members' | 'invitations' | 'links' | 'exchangeRates' | 'failures' | 'information'
 type OrganizationRole = OrganizationSummary['roles'][number]
 const TABS: readonly { readonly id: Tab; readonly label: string }[] = [
   { id: 'members', label: COPY.organizationSettings.members },
@@ -36,6 +36,8 @@ export interface OrganizationSettingsProps {
   readonly invitations: readonly InvitationDto[]
   readonly calculationFailures?: readonly CalculationFailureDto[]
   readonly publicLinks?: ReactNode
+  /** 환율 탭의 내용이다(2C 6-4). 없으면 환율 탭을 표시하지 않는다. */
+  readonly exchangeRates?: ReactNode
   readonly onChangeRoles: (userId: string, roles: readonly OrganizationRole[]) => Promise<void>
   readonly onRemoveMember: (userId: string) => Promise<void>
   readonly onInvite: (email: string, roles: readonly OrganizationRole[]) => Promise<void>
@@ -46,6 +48,20 @@ export interface OrganizationSettingsProps {
 
 /** 현재 조직의 구성원, 초대, 조직 정보를 권한과 탭 상태에 따라 표시한다. */
 export function OrganizationSettings(props: OrganizationSettingsProps) {
+  const tabs =
+    props.exchangeRates === undefined
+      ? TABS
+      : TABS.flatMap((item) =>
+          item.id === 'links'
+            ? [
+                item,
+                {
+                  id: 'exchangeRates' as const,
+                  label: COPY.organizationSettings.exchangeRates.tab,
+                },
+              ]
+            : [item],
+        )
   const [tab, setTab] = useState<Tab>('members')
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
   const [editing, setEditing] = useState<MemberDto | null>(null)
@@ -69,12 +85,12 @@ export function OrganizationSettings(props: OrganizationSettingsProps) {
   }
 
   function onTabKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, index: number) {
-    const last = TABS.length - 1
+    const last = tabs.length - 1
     const next =
       event.key === 'ArrowRight'
-        ? (index + 1) % TABS.length
+        ? (index + 1) % tabs.length
         : event.key === 'ArrowLeft'
-          ? (index + last) % TABS.length
+          ? (index + last) % tabs.length
           : event.key === 'Home'
             ? 0
             : event.key === 'End'
@@ -82,7 +98,7 @@ export function OrganizationSettings(props: OrganizationSettingsProps) {
               : null
     if (next === null) return
     event.preventDefault()
-    chooseTab(TABS[next]!.id, next)
+    chooseTab(tabs[next]!.id, next)
   }
 
   async function changeRoles() {
@@ -166,7 +182,7 @@ export function OrganizationSettings(props: OrganizationSettingsProps) {
       ) : (
         <>
           <div role="tablist" aria-label={copy.title} className={styles.tabs}>
-            {TABS.map((item, index) => (
+            {tabs.map((item, index) => (
               <button
                 key={item.id}
                 ref={(element) => {
@@ -322,6 +338,8 @@ export function OrganizationSettings(props: OrganizationSettingsProps) {
               </>
             ) : tab === 'links' ? (
               (props.publicLinks ?? <p>공개 링크가 없다.</p>)
+            ) : tab === 'exchangeRates' ? (
+              props.exchangeRates
             ) : tab === 'failures' ? (
               <>
                 <h2>계산 실패</h2>
