@@ -61,6 +61,8 @@ const ISSUE_LABELS: Readonly<Record<string, string>> = {
   SOURCE_DUPLICATE_ROW: '원문에 같은 가격 항목이 다른 값으로 두 번 있다',
   SOURCE_FOOTNOTE: '원문 각주의 조건을 확인해야 한다',
   SOURCE_MODEL_NAME_ABBREVIATED: '원문 모델 이름이 약어다. 모델 대응을 확인해야 한다',
+  SOURCE_NOT_ORDERABLE: '주문 가능한 리전이 없는 제품이다. 비교에 사용할지 확인해야 한다',
+  SOURCE_PRICE_STRUCK_THROUGH: '원문이 취소선으로 표시한 가격이다. 현재 적용 여부를 확인해야 한다',
   SOURCE_DISCOUNT_ACTIVE: '원문에 기간 할인이 표시되어 있다. 할인 전후 가격을 확인해야 한다',
   PRICE_MARKET_UNSUPPORTED: '지원하지 않는 판매 경로다',
   NEW_THROUGHPUT_ITEM: '새 성능 곡선이다',
@@ -121,6 +123,18 @@ const SOURCE_CONNECTOR_LABELS: Readonly<Record<string, string>> = {
   'aws-bedrock-price-list': 'AWS Bedrock 가격 목록',
   'azure-foundry-prices': 'Azure AI Foundry 가격',
   'oci-price-list': 'OCI Generative AI 가격 목록',
+  'oci-gpu-price-list': 'OCI GPU 가격 목록',
+  'aws-ec2-on-demand-prices': 'AWS EC2 온디맨드 가격',
+  'verda-instance-types': 'Verda 인스턴스 가격',
+  'vultr-plans-metal': 'Vultr 베어메탈 가격',
+  'coreweave-pricing-page': 'CoreWeave 가격 페이지',
+  'nebius-pricing-page': 'Nebius 가격 페이지',
+  'crusoe-pricing-page': 'Crusoe 가격 페이지',
+  'digitalocean-gpu-pricing-page': 'DigitalOcean GPU 가격 페이지',
+  'hyperstack-pricing-page': 'Hyperstack 가격 페이지',
+  'hot-aisle-pricing-page': 'Hot Aisle 가격 페이지',
+  'runpod-pricing-page': 'RunPod 가격 페이지',
+  'google-cloud-gpu-pricing-page': 'Google Cloud GPU 가격 페이지',
 }
 
 export function sourceLabel(connectorType: string): string {

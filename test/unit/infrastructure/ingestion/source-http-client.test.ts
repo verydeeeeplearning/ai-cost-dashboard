@@ -221,6 +221,25 @@ describe('응답 제한과 오류(2C 4-1)', () => {
     expect(error.retryable).toBe(false)
   })
 
+  it('등록부가 출처별 한도를 정하면 그 한도를 사용한다(2D 7-3)', async () => {
+    // Arrange: 기본 한도(5MiB)를 넘고 출처별 한도(8MiB) 안인 응답이다.
+    const size = SOURCE_MAX_RESPONSE_BYTES + 1
+    const fetch = vi.fn<FetchLike>(
+      async () => new Response(new Uint8Array(size), { headers: { 'content-type': 'text/html' } }),
+    )
+    const large = new SourceHttpClient(
+      { ...ENDPOINT, credential: undefined, maxBytes: 8 * 1024 * 1024 },
+      { fetch, lookup: PUBLIC_ADDRESS, env: {} },
+    )
+
+    // Act
+    const response = await large.get(URL_OK)
+
+    // Assert
+    expect(response.byteLength).toBe(size)
+    expect(sourceEndpointOf('google-cloud-gpu-pricing-page')?.maxBytes).toBe(8 * 1024 * 1024)
+  })
+
   it('크기를 선언하지 않은 본문도 읽은 바이트가 한도를 넘는 즉시 거부한다', async () => {
     // Arrange
     const chunk = new Uint8Array(1024)

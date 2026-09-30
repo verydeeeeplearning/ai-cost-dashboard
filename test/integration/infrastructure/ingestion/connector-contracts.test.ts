@@ -3,6 +3,18 @@ import { describe, expect, it } from 'vitest'
 import { BedrockPriceListConnector } from '@/infrastructure/ingestion/aws/bedrock-price-list-connector'
 import { AzureFoundryPricesConnector } from '@/infrastructure/ingestion/azure/azure-foundry-prices-connector'
 import { AzurePricesConnector } from '@/infrastructure/ingestion/azure/azure-prices-connector'
+import { OciGpuPricesConnector } from '@/infrastructure/ingestion/gpu/oci-gpu-prices-connector'
+import { AwsEc2OnDemandConnector } from '@/infrastructure/ingestion/gpu/aws-ec2-on-demand-connector'
+import { VerdaInstanceTypesConnector } from '@/infrastructure/ingestion/gpu/verda-instance-types-connector'
+import { VultrMetalPlansConnector } from '@/infrastructure/ingestion/gpu/vultr-metal-plans-connector'
+import { CoreWeavePricingConnector } from '@/infrastructure/ingestion/gpu/coreweave-pricing-connector'
+import { NebiusPricingConnector } from '@/infrastructure/ingestion/gpu/nebius-pricing-connector'
+import { CrusoePricingConnector } from '@/infrastructure/ingestion/gpu/crusoe-pricing-connector'
+import { DigitalOceanGpuPricingConnector } from '@/infrastructure/ingestion/gpu/digitalocean-gpu-pricing-connector'
+import { HyperstackPricingConnector } from '@/infrastructure/ingestion/gpu/hyperstack-pricing-connector'
+import { HotAislePricingConnector } from '@/infrastructure/ingestion/gpu/hot-aisle-pricing-connector'
+import { RunPodPricingConnector } from '@/infrastructure/ingestion/gpu/runpod-pricing-connector'
+import { GoogleCloudGpuPricingConnector } from '@/infrastructure/ingestion/gpu/google-cloud-gpu-pricing-connector'
 import { DeepInfraConnector } from '@/infrastructure/ingestion/inference/deepinfra-connector'
 import { NovitaConnector } from '@/infrastructure/ingestion/inference/novita-connector'
 import {
@@ -28,6 +40,12 @@ const fixture = (name: string) => readFileSync(`test/support/ingestion/${name}`)
 const json = (body: Uint8Array) => () => ({ body, contentType: 'application/json' })
 const markdown = (body: Uint8Array) => () => ({ body, contentType: 'text/markdown' })
 const BROKEN_JSON = { body: '{"unexpected":true}', contentType: 'application/json' }
+const gpuFixture = (name: string) => readFileSync(`test/support/ingestion/gpu/${name}`)
+const html = (body: Uint8Array) => () => ({ body, contentType: 'text/html; charset=utf-8' })
+const BROKEN_HTML = {
+  body: '<!doctype html><html><body><p>가격 표가 없다.</p></body></html>',
+  contentType: 'text/html',
+}
 const BROKEN_MARKDOWN = { body: '# 다른 문서\n\n가격 표가 없다.\n', contentType: 'text/markdown' }
 
 const CASES: readonly (ConnectorContractCase & { readonly name: string })[] = [
@@ -148,9 +166,93 @@ const CASES: readonly (ConnectorContractCase & { readonly name: string })[] = [
     responses: json(fixture('oci-products.json')),
     broken: BROKEN_JSON,
   },
+  {
+    name: 'OCI GPU 가격 목록',
+    connectorType: 'oci-gpu-price-list',
+    create: (http) => new OciGpuPricesConnector(http),
+    responses: json(gpuFixture('oci-gpu-products.json')),
+    broken: BROKEN_JSON,
+  },
+  {
+    name: 'AWS EC2 온디맨드 가격',
+    connectorType: 'aws-ec2-on-demand-prices',
+    create: (http) => new AwsEc2OnDemandConnector(http),
+    responses: json(gpuFixture('aws-ec2-ondemand-us-east-1.json')),
+    broken: BROKEN_JSON,
+  },
+  {
+    name: 'Verda 인스턴스 가격',
+    connectorType: 'verda-instance-types',
+    create: (http) => new VerdaInstanceTypesConnector(http),
+    responses: json(gpuFixture('verda-instance-types.json')),
+    broken: BROKEN_JSON,
+  },
+  {
+    name: 'Vultr 베어메탈 가격',
+    connectorType: 'vultr-plans-metal',
+    create: (http) => new VultrMetalPlansConnector(http),
+    responses: json(gpuFixture('vultr-plans-metal.json')),
+    broken: BROKEN_JSON,
+  },
+  {
+    name: 'CoreWeave 가격 페이지',
+    connectorType: 'coreweave-pricing-page',
+    create: (http) => new CoreWeavePricingConnector(http),
+    responses: html(gpuFixture('coreweave.html')),
+    broken: BROKEN_HTML,
+  },
+  {
+    name: 'Nebius 가격 페이지',
+    connectorType: 'nebius-pricing-page',
+    create: (http) => new NebiusPricingConnector(http),
+    responses: html(gpuFixture('nebius.html')),
+    broken: BROKEN_HTML,
+  },
+  {
+    name: 'Crusoe 가격 페이지',
+    connectorType: 'crusoe-pricing-page',
+    create: (http) => new CrusoePricingConnector(http),
+    responses: html(gpuFixture('crusoe.html')),
+    broken: BROKEN_HTML,
+  },
+  {
+    name: 'DigitalOcean GPU 가격 페이지',
+    connectorType: 'digitalocean-gpu-pricing-page',
+    create: (http) => new DigitalOceanGpuPricingConnector(http),
+    responses: html(gpuFixture('digitalocean.html')),
+    broken: BROKEN_HTML,
+  },
+  {
+    name: 'Hyperstack 가격 페이지',
+    connectorType: 'hyperstack-pricing-page',
+    create: (http) => new HyperstackPricingConnector(http),
+    responses: html(gpuFixture('hyperstack.html')),
+    broken: BROKEN_HTML,
+  },
+  {
+    name: 'Hot Aisle 가격 페이지',
+    connectorType: 'hot-aisle-pricing-page',
+    create: (http) => new HotAislePricingConnector(http),
+    responses: html(gpuFixture('hotaisle.html')),
+    broken: BROKEN_HTML,
+  },
+  {
+    name: 'RunPod 가격 페이지',
+    connectorType: 'runpod-pricing-page',
+    create: (http) => new RunPodPricingConnector(http),
+    responses: html(gpuFixture('runpod.html')),
+    broken: BROKEN_HTML,
+  },
+  {
+    name: 'Google Cloud GPU 가격 페이지',
+    connectorType: 'google-cloud-gpu-pricing-page',
+    create: (http) => new GoogleCloudGpuPricingConnector(http),
+    responses: html(gpuFixture('gcp-accelerator-optimized.html')),
+    broken: BROKEN_HTML,
+  },
 ]
 
-describe('등록 커넥터의 공통 계약(2D 7-1, 7-2)', () => {
+describe('등록 커넥터의 공통 계약(2D 7-1, 7-2, 7-3)', () => {
   it.each(CASES)('$name 커넥터는 공통 계약을 지킨다', async (contract) => {
     // Act
     const violations = await contractViolations(contract)

@@ -33,6 +33,8 @@ export interface SourceEndpoint {
     readonly scheme?: 'Bearer'
     readonly envVar: string
   }
+  /** 출처별 응답 크기 한도다. 생략하면 기본 한도(5MiB)를 적용한다. */
+  readonly maxBytes?: number
 }
 
 export type SourceHttpErrorCode =
@@ -145,7 +147,7 @@ export class SourceHttpClient {
     this.env = options.env ?? process.env
     this.now = options.now ?? (() => new Date())
     this.timeoutMs = options.timeoutMs ?? SOURCE_REQUEST_TIMEOUT_MS
-    this.maxBytes = options.maxBytes ?? SOURCE_MAX_RESPONSE_BYTES
+    this.maxBytes = options.maxBytes ?? endpoint.maxBytes ?? SOURCE_MAX_RESPONSE_BYTES
   }
 
   /**

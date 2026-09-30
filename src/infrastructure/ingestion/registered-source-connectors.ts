@@ -8,6 +8,18 @@ import { BedrockPriceListConnector } from './aws/bedrock-price-list-connector'
 import { SdkPricingClient } from './aws/sdk-pricing-client'
 import { AzureFoundryPricesConnector } from './azure/azure-foundry-prices-connector'
 import { AzurePricesConnector } from './azure/azure-prices-connector'
+import { OciGpuPricesConnector } from './gpu/oci-gpu-prices-connector'
+import { AwsEc2OnDemandConnector } from './gpu/aws-ec2-on-demand-connector'
+import { VerdaInstanceTypesConnector } from './gpu/verda-instance-types-connector'
+import { VultrMetalPlansConnector } from './gpu/vultr-metal-plans-connector'
+import { CoreWeavePricingConnector } from './gpu/coreweave-pricing-connector'
+import { NebiusPricingConnector } from './gpu/nebius-pricing-connector'
+import { CrusoePricingConnector } from './gpu/crusoe-pricing-connector'
+import { DigitalOceanGpuPricingConnector } from './gpu/digitalocean-gpu-pricing-connector'
+import { HyperstackPricingConnector } from './gpu/hyperstack-pricing-connector'
+import { HotAislePricingConnector } from './gpu/hot-aisle-pricing-connector'
+import { RunPodPricingConnector } from './gpu/runpod-pricing-connector'
+import { GoogleCloudGpuPricingConnector } from './gpu/google-cloud-gpu-pricing-connector'
 import { SourceHttpClient, type SourceHttpClientOptions } from './http/source-http-client'
 import { DeepInfraConnector } from './inference/deepinfra-connector'
 import { NovitaConnector } from './inference/novita-connector'
@@ -155,6 +167,90 @@ const ENTRIES: readonly ConnectorEntry[] = Object.freeze([
     group: 'inference-api',
     transport: 'http',
     create: (client) => new OciGenerativeAiConnector(http(client)),
+  },
+  {
+    connectorType: 'oci-gpu-price-list',
+    kind: 'price',
+    group: 'gpu-rental',
+    transport: 'http',
+    create: (client) => new OciGpuPricesConnector(http(client)),
+  },
+  {
+    connectorType: 'aws-ec2-on-demand-prices',
+    kind: 'price',
+    group: 'gpu-rental',
+    transport: 'http',
+    create: (client) => new AwsEc2OnDemandConnector(http(client)),
+  },
+  {
+    connectorType: 'verda-instance-types',
+    kind: 'price',
+    group: 'gpu-rental',
+    transport: 'http',
+    create: (client) => new VerdaInstanceTypesConnector(http(client)),
+  },
+  {
+    connectorType: 'vultr-plans-metal',
+    kind: 'price',
+    group: 'gpu-rental',
+    transport: 'http',
+    create: (client) => new VultrMetalPlansConnector(http(client)),
+  },
+  {
+    connectorType: 'coreweave-pricing-page',
+    kind: 'price',
+    group: 'gpu-rental',
+    transport: 'http',
+    create: (client) => new CoreWeavePricingConnector(http(client)),
+  },
+  {
+    connectorType: 'nebius-pricing-page',
+    kind: 'price',
+    group: 'gpu-rental',
+    transport: 'http',
+    create: (client) => new NebiusPricingConnector(http(client)),
+  },
+  {
+    connectorType: 'crusoe-pricing-page',
+    kind: 'price',
+    group: 'gpu-rental',
+    transport: 'http',
+    create: (client) => new CrusoePricingConnector(http(client)),
+  },
+  {
+    connectorType: 'digitalocean-gpu-pricing-page',
+    kind: 'price',
+    group: 'gpu-rental',
+    transport: 'http',
+    create: (client) => new DigitalOceanGpuPricingConnector(http(client)),
+  },
+  {
+    connectorType: 'hyperstack-pricing-page',
+    kind: 'price',
+    group: 'gpu-rental',
+    transport: 'http',
+    create: (client) => new HyperstackPricingConnector(http(client)),
+  },
+  {
+    connectorType: 'hot-aisle-pricing-page',
+    kind: 'price',
+    group: 'gpu-rental',
+    transport: 'http',
+    create: (client) => new HotAislePricingConnector(http(client)),
+  },
+  {
+    connectorType: 'runpod-pricing-page',
+    kind: 'price',
+    group: 'gpu-rental',
+    transport: 'http',
+    create: (client) => new RunPodPricingConnector(http(client)),
+  },
+  {
+    connectorType: 'google-cloud-gpu-pricing-page',
+    kind: 'price',
+    group: 'gpu-rental',
+    transport: 'http',
+    create: (client) => new GoogleCloudGpuPricingConnector(http(client)),
   },
   {
     connectorType: 'inferencex-benchmarks',

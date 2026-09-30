@@ -137,6 +137,58 @@ const SOURCE_ENDPOINTS: Readonly<Record<string, SourceEndpoint>> = Object.freeze
     origin: 'https://apexapps.oracle.com',
     pathPrefixes: Object.freeze(['/pls/apex/cetools/api/v1/products']),
   }),
+  'oci-gpu-price-list': Object.freeze({
+    origin: 'https://apexapps.oracle.com',
+    pathPrefixes: Object.freeze(['/pls/apex/cetools/api/v1/products']),
+  }),
+  'aws-ec2-on-demand-prices': Object.freeze({
+    origin: 'https://b0.p.awsstatic.com',
+    pathPrefixes: Object.freeze([
+      '/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel',
+    ]),
+  }),
+  'verda-instance-types': Object.freeze({
+    origin: 'https://api.verda.com',
+    pathPrefixes: Object.freeze(['/v1/instance-types']),
+  }),
+  'vultr-plans-metal': Object.freeze({
+    origin: 'https://api.vultr.com',
+    pathPrefixes: Object.freeze(['/v2/plans-metal']),
+  }),
+  'coreweave-pricing-page': Object.freeze({
+    origin: 'https://www.coreweave.com',
+    pathPrefixes: Object.freeze(['/pricing']),
+  }),
+  'nebius-pricing-page': Object.freeze({
+    origin: 'https://nebius.com',
+    pathPrefixes: Object.freeze(['/prices']),
+  }),
+  'crusoe-pricing-page': Object.freeze({
+    origin: 'https://www.crusoe.ai',
+    pathPrefixes: Object.freeze(['/cloud/pricing']),
+  }),
+  'digitalocean-gpu-pricing-page': Object.freeze({
+    origin: 'https://www.digitalocean.com',
+    pathPrefixes: Object.freeze(['/pricing/gpu-droplets']),
+  }),
+  'hyperstack-pricing-page': Object.freeze({
+    origin: 'https://www.hyperstack.cloud',
+    pathPrefixes: Object.freeze(['/gpu-pricing']),
+  }),
+  'hot-aisle-pricing-page': Object.freeze({
+    origin: 'https://hotaisle.xyz',
+    pathPrefixes: Object.freeze(['/pricing']),
+  }),
+  'runpod-pricing-page': Object.freeze({
+    origin: 'https://www.runpod.io',
+    pathPrefixes: Object.freeze(['/pricing']),
+  }),
+  'google-cloud-gpu-pricing-page': Object.freeze({
+    origin: 'https://cloud.google.com',
+    pathPrefixes: Object.freeze(['/products/compute/pricing/accelerator-optimized']),
+    // 가격 페이지가 약 6MB이므로 기본 한도(5MiB) 대신 8MiB를 적용한다.
+    maxBytes: 8 * 1024 * 1024,
+  }),
   'inferencex-benchmarks': Object.freeze({
     origin: INFERENCEX_ORIGIN,
     pathPrefixes: Object.freeze(['/api/v1/benchmarks']),
