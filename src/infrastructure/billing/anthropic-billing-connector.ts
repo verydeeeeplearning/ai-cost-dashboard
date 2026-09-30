@@ -7,6 +7,7 @@ import type {
 import type { RawBillingRow } from '@/application/platform/ports/billing-file-parser'
 import { SourceConnectorError } from '@/application/platform/ports/source-connector'
 import {
+  amountText,
   arrayOf,
   billingPage,
   billingRow,
@@ -36,12 +37,13 @@ const BUCKET_LIMIT = 31
 const DEFAULT_WORKSPACE = 'default'
 
 /**
- * 센트 단위 10진 문자열을 달러 단위로 바꾼다. 예를 들어 "123.45"는 "1.2345"다. 숫자가 아니면 null이다.
+ * 센트 단위 10진 문자열을 달러 단위로 바꾼다. 예를 들어 "123.45"는 "1.2345"다. 결과는 소수점 12자리로 반올림하고,
+ * 숫자가 아니면 null이다.
  */
 function centsToUnits(value: unknown): string | null {
   if (typeof value !== 'string') return null
   const cents = decimalText(value)
-  return cents === null ? null : decimalText(`${cents}e-2`)
+  return cents === null ? null : amountText(`${cents}e-2`)
 }
 
 /**

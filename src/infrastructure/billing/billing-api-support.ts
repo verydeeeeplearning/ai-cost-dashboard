@@ -6,6 +6,7 @@ import {
   type RawBillingRow,
 } from '@/application/platform/ports/billing-file-parser'
 import { SourceConnectorError } from '@/application/platform/ports/source-connector'
+import { DECIMAL_SCALE } from '@/domain/value-objects/decimal'
 import {
   LosslessNumber,
   SourceHttpClient,
@@ -78,6 +79,24 @@ export function decimalText(value: unknown): string | null {
   const trimmedPart = part.replace(/0+$/, '')
   const text = trimmedPart === '' ? trimmedWhole : `${trimmedWhole}.${trimmedPart}`
   return text === '0' || sign === '' ? text : `-${text}`
+}
+
+/**
+ * 공급업체 금액을 실적 규칙의 소수점 12자리로 half-even 반올림한 10진 문자열이다. 예를 들어 OpenAI는 소수점 17자리까지
+ * 반환하므로, 원문은 근거 바이트에 보관하고 행 금액만 12자리로 맞춘다. 반올림 오차는 행마다 5×10^-13 이하다. 숫자가
+ * 아니면 null이다.
+ */
+export function amountText(value: unknown): string | null {
+  const text = decimalText(value)
+  if (text === null) return null
+  const [, sign, whole, fraction = ''] = /^(-?)(\d+)(?:\.(\d+))?$/.exec(text)!
+  if (fraction.length <= DECIMAL_SCALE) return text
+  const kept = BigInt(`${whole}${fraction.slice(0, DECIMAL_SCALE)}`)
+  const rest = fraction.slice(DECIMAL_SCALE)
+  const half = `5${'0'.repeat(rest.length - 1)}`
+  const roundUp = rest > half || (rest === half && kept % 2n === 1n)
+  const units = (roundUp ? kept + 1n : kept).toString().padStart(DECIMAL_SCALE + 1, '0')
+  return decimalText(`${sign}${units.slice(0, -DECIMAL_SCALE)}.${units.slice(-DECIMAL_SCALE)}`)
 }
 
 /** 정수 사용량 값이다. 음수나 정수가 아니면 null이다. */

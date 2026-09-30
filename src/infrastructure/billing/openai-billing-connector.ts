@@ -6,12 +6,12 @@ import type {
 } from '@/application/platform/ports/billing-connections'
 import type { RawBillingRow } from '@/application/platform/ports/billing-file-parser'
 import {
+  amountText,
   arrayOf,
   billingPage,
   billingRow,
   countText,
   dateOfUnix,
-  decimalText,
   getBillingJson,
   optionalText,
   recordOf,
@@ -124,7 +124,7 @@ export class OpenAiBillingConnector implements BillingApiConnector {
         const project = optionalText(result.project_id)
         if (cost) {
           const amountRecord = recordOf(result.amount, 'result의 amount')
-          const amount = decimalText(amountRecord.value)
+          const amount = amountText(amountRecord.value)
           if (amount === null || typeof amountRecord.currency !== 'string')
             throw structureChanged('비용 결과의 금액이 올바르지 않다.')
           const lineItem = optionalText(result.line_item)

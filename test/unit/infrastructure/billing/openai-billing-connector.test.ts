@@ -44,7 +44,7 @@ const request = (overrides: Partial<BillingApiRequest> = {}): BillingApiRequest 
 })
 
 describe('OpenAI 비용·사용량 커넥터(2C 7-6, Test 7.16)', () => {
-  it('비용은 UTC 기간·일별 bucket·허용 차원으로 요청하고, 원문 숫자 표기를 잃지 않은 비용 행과 다음 페이지를 반환한다', async () => {
+  it('비용은 UTC 기간·일별 bucket·허용 차원으로 요청하고, 소수점 12자리로 정규화한 비용 행과 다음 페이지를 반환한다', async () => {
     // Arrange
     const { fetch, calls } = fakeFetch([fixture('openai-costs-page-1.json')])
 
@@ -70,7 +70,8 @@ describe('OpenAI 비용·사용량 커넥터(2C 7-6, Test 7.16)', () => {
         sourceRecordId: '2026-09-01|proj_alpha|gpt-5-mini, input',
         costKind: 'reported_cost',
         component: 'charge',
-        amount: '0.13080438340307526',
+        // 원문(0.13080438340307526)은 근거에 보관하고, 행 금액은 실적 규칙의 12자리로 반올림한다.
+        amount: '0.130804383403',
         currency: 'USD',
         externalProjectId: 'proj_alpha',
         dimension: 'gpt-5-mini, input',
