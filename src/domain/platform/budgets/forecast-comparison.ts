@@ -2,6 +2,7 @@ import type {
   CalculationRun,
   ComparisonBasis,
 } from '@/domain/platform/calculations/calculation-run'
+import { basisIssues, type ComparisonIssue } from '@/domain/platform/comparisons/comparability'
 import { compareWithBudget } from '@/domain/services/budget-comparison'
 import type { RatioValue } from '@/domain/services/baseline-comparison'
 import { calculatedCost, type CostValue } from '@/domain/value-objects/cost-value'
@@ -23,10 +24,7 @@ export interface ForecastInput extends RunState {
 }
 export type ForecastChangeKind =
   'no_change' | 'assumption_change' | 'price_refresh' | 'engine_change' | 'mixed_change'
-export interface ComparisonIssue {
-  readonly code: string
-  readonly details: Readonly<Record<string, unknown>>
-}
+export type { ComparisonIssue } from '@/domain/platform/comparisons/comparability'
 interface AmountComparison {
   readonly baseline: string
   readonly forecast: CostValue
@@ -69,25 +67,6 @@ export function forecastChangeKind(
   return changes[2] ? 'engine_change' : 'no_change'
 }
 
-function sameHorizon(left: ComparisonBasis, right: ComparisonBasis): boolean {
-  return (
-    left.periods.length === right.periods.length &&
-    left.periods.every(
-      (period, index) =>
-        period.periodId === right.periods[index]?.periodId &&
-        period.months === right.periods[index]?.months,
-    )
-  )
-}
-function sameScope(left: ComparisonBasis, right: ComparisonBasis): boolean {
-  const ids = [...new Set(left.workloadIds)].sort(),
-    other = [...new Set(right.workloadIds)].sort()
-  return (
-    left.workloadSetId === right.workloadSetId &&
-    ids.length === other.length &&
-    ids.every((id, index) => id === other[index])
-  )
-}
 function scopeNotes(left: ComparisonBasis, right: ComparisonBasis): readonly ComparisonIssue[] {
   const changes = [...new Set([...left.workloadIds, ...right.workloadIds])].flatMap(
     (workloadId) => {
@@ -152,26 +131,21 @@ export function compareForecast(
   )
     issues.push({ code: 'INCOMPLETE_RESULT', details: {} })
   if (left && right) {
-    if (
-      left.calculationCurrency !== right.calculationCurrency ||
-      baseline.snapshot.calculationCurrency !== left.calculationCurrency
-    )
-      issues.push({
-        code: 'CURRENCY_MISMATCH',
-        details: {
-          baseline: baseline.snapshot.calculationCurrency,
-          forecast: right.calculationCurrency,
-        },
-      })
-    if (
-      !sameHorizon(left, right) ||
+    // 통화·기간·업무 범위는 저장 비교와 같은 규칙으로 확인하고, 승인 스냅숏의 통화와 기간도 함께 확인한다.
+    const common = basisIssues(left, right, baseline.snapshot.calculationCurrency)
+    const snapshotHorizonChanged =
       baseline.snapshot.periods.length !== forecast.periods.length ||
       baseline.snapshot.periods.some(
         (period, index) => period.periodId !== forecast.periods[index]?.periodId,
       )
+    const has = (code: string) => common.some((issue) => issue.code === code)
+    issues.push(
+      ...common.filter((issue) => issue.code === 'CURRENCY_MISMATCH'),
+      ...(has('HORIZON_MISMATCH') || snapshotHorizonChanged
+        ? [{ code: 'HORIZON_MISMATCH', details: {} }]
+        : []),
+      ...common.filter((issue) => issue.code === 'WORKLOAD_SCOPE_MISMATCH'),
     )
-      issues.push({ code: 'HORIZON_MISMATCH', details: {} })
-    if (!sameScope(left, right)) issues.push({ code: 'WORKLOAD_SCOPE_MISMATCH', details: {} })
   }
   if (issues.length || !left || !right || forecast.cumulative === null)
     return { comparable: false, kind, issues, notes: [] }

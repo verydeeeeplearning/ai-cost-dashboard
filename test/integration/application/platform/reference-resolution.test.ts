@@ -6,6 +6,7 @@ import { RevisionWriter } from '@/application/platform/revision-writer'
 import { CreateProject } from '@/application/platform/use-cases/projects/create-project'
 import { CreateScenario } from '@/application/platform/use-cases/scenarios/create-scenario'
 import { SaveRevision } from '@/application/platform/use-cases/scenarios/save-revision'
+import { ForkWithNewPrices } from '@/application/platform/use-cases/scenarios/fork-with-new-prices'
 import { resolveCalculationReferences } from '@/application/platform/calculation/resolve-calculation-references'
 import { WithdrawCatalogRelease } from '@/application/platform/use-cases/publication/withdraw-catalog-release'
 import { DrizzleUnitOfWork } from '@/infrastructure/db/unit-of-work'
@@ -202,6 +203,39 @@ describe('참조 선택의 서버 해석과 고정(UC04)', () => {
     expect(await codeOf(create(format5({ publicReleaseId: 'pub-20990101-missing' })))).toBe(
       'RELEASE_NOT_FOUND',
     )
+  })
+
+  it('가격 갱신 복제는 공개 가격 ID만 바꿔 새 버전으로 계산하고, 비교 종류는 price_refresh다(3-4)', async () => {
+    // Arrange
+    const source = await create(format5({}))
+    const forkWithNewPrices = new ForkWithNewPrices({
+      unitOfWork,
+      ids: { next: randomUUID },
+      writer,
+      hasher: new Sha256Hasher(),
+      timer: { nowMs: () => 0 },
+    })
+
+    // Act
+    const result = await forkWithNewPrices.execute(context, {
+      sourceRevisionId: source.revision.id,
+      name: '새 가격 반영',
+      publicReleaseId: p2,
+    })
+
+    // Assert
+    expect(result.revision.referenceReleaseId).toBe(p2)
+    expect(await runOf(result.revision.id)).toMatchObject({
+      status: 'completed',
+      manifest: { publicReleaseId: p2, contractReleaseId: null },
+    })
+    expect(result.comparison).toMatchObject({
+      kind: 'price_refresh',
+      dimensions: ['price'],
+      sourceRunId: source.run.id,
+      engineBaselineRunId: null,
+      issues: [],
+    })
   })
 
   it('철회한 버전은 새 선택으로 저장할 수 없고, 이미 그 버전을 쓰는 견적은 같은 버전으로 개정할 수 있다', async () => {

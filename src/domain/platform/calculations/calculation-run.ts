@@ -1,7 +1,13 @@
 import type { CalculationManifest } from './manifest'
 
 export interface ComparisonBasis {
+  /** 비가격 fingerprint다. 엔진 버전과 공개·계약 가격 버전 ID를 뺀 정규 계산 가정의 해시다. */
   readonly assumptionHash: string
+  /**
+   * 수요 fingerprint다. 비가격 fingerprint에서 선택 조합과 기준안을 뺀 해시다. 이 값이 같고 비가격 fingerprint가
+   * 다르면 선택 조합만 바뀐 것이다. 2C 3-4 이전의 실행에는 없다.
+   */
+  readonly demandHash?: string
   readonly calculationCurrency: string
   readonly displayCurrency: string
   readonly workloadSetId: string

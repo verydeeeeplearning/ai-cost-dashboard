@@ -27,6 +27,29 @@ export interface ForkScenarioRequest {
   readonly name: string
   readonly targetProjectId?: string
   readonly referenceReleaseId?: string
+  /** 가격 갱신 복제의 새 계약 가격 버전이다. 형식 5 시나리오만 지정할 수 있다. */
+  readonly contractReleaseId?: string | null
+}
+
+/**
+ * 가격 갱신 복제의 입력이다. 형식 5 시나리오는 공개·계약 가격 ID만 바꾸고, 계약 정책·평가일·환율 개정·성능 선택은
+ * 유지한다. 참조 선택이 없는 시나리오는 계약 가격을 지정할 수 없다.
+ */
+function priceRefreshInput(
+  input: ScenarioInput,
+  publicReleaseId: string,
+  contractReleaseId: string | null,
+): ScenarioInput {
+  if (input.references === undefined) {
+    if (contractReleaseId !== null)
+      throw new PlatformError('VALIDATION_FAILED', '계약 가격은 형식 5 시나리오만 지정할 수 있다.')
+    return { ...input, releaseId: publicReleaseId }
+  }
+  return {
+    ...input,
+    releaseId: contractReleaseId ?? publicReleaseId,
+    references: { ...input.references, publicReleaseId, contractReleaseId },
+  }
 }
 
 /** U35: 보관한 원본도 같은 조직의 활성 프로젝트에 새 시나리오로 복제한다. */
@@ -71,11 +94,19 @@ export class ForkScenario {
           'scenariosPerProject',
           await tx.scenarios.countByProject(source.organizationId, targetId),
         )
-        const releaseId = request.referenceReleaseId ?? source.referenceReleaseId
-        assertForkPurpose(request.purpose, source.referenceReleaseId, releaseId)
+        const sourceInput = source.input as ScenarioInput
+        const input =
+          request.purpose === 'price_refresh'
+            ? priceRefreshInput(
+                sourceInput,
+                request.referenceReleaseId ?? source.referenceReleaseId,
+                request.contractReleaseId ?? null,
+              )
+            : { ...sourceInput, releaseId: request.referenceReleaseId ?? source.referenceReleaseId }
+        assertForkPurpose(request.purpose, source.referenceReleaseId, input.releaseId)
         const prepared = await this.dependencies.writer.prepare(
           {
-            input: { ...(source.input as ScenarioInput), releaseId },
+            input,
             note: source.note,
             assumptions: source.assumptions as RevisionAssumptions,
           },

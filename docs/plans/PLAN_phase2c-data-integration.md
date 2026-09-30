@@ -1722,15 +1722,15 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 
 **RED**
 
-- [ ] Test 3.11: `test/unit/domain/platform/comparisons/comparison.test.ts`·`test/unit/application/platform/comparisons/price-refresh.test.ts`. 엔진·환율·성능·수요·범위 변경, 기준 0, 미산정·대안 누락, 구형 엔진의 비교 기준을 검증한다.
+- [x] Test 3.11: `test/unit/domain/platform/comparisons/comparison.test.ts`·`test/unit/application/platform/comparisons/price-refresh.test.ts`. 엔진·환율·성능·수요·범위 변경, 기준 0, 미산정·대안 누락, 구형 엔진의 비교 기준을 검증한다.
 
 **GREEN**
 
-- [ ] Task 3.12: compareForecast·comparison-basis·RevisionWriter·D15로 UC21·UC24를 구현한다. 가격 ID만 다르면 다른 계산 키·같은 비가격 fingerprint·price_refresh이며, fx·성능·가동률 변화는 비가격 차이다. 엔진 차이의 비교 기준은 별도 생성한다.
+- [x] Task 3.12: compareForecast·comparison-basis·RevisionWriter·D15로 UC21·UC24를 구현한다. 가격 ID만 다르면 다른 계산 키·같은 비가격 fingerprint·price_refresh이며, fx·성능·가동률 변화는 비가격 차이다. 엔진 차이의 비교 기준은 별도 생성한다.
 
 **REFACTOR**
 
-- [ ] Task 3.13: 비교 가능성·금액 차이·종류 구분을 도메인 공통 규칙으로 정리하고, 실행 조회에서 새 계산을 제거한다.
+- [x] Task 3.13: 비교 가능성·금액 차이·종류 구분을 도메인 공통 규칙으로 정리하고, 실행 조회에서 새 계산을 제거한다.
 
 #### 3-5 저장 비교 DB와 API
 
@@ -2728,3 +2728,8 @@ Overall: 14%(29/210). 계획 작성과 외부 공개 문서 조사는 구현 체
 - 3-3 GREEN(화면): 문맥 막대의 '기준정보' 항목을 버전 선택으로 바꿨다. 목록을 다시 조회해도 시나리오의 버전 ID는 자동으로 바꾸지 않고, 상태를 현재 버전, 새 가격 버전 있음, 철회된 버전, 목록 조회 실패, 계약 가격, 로그인 필요, 목록에 없는 버전으로 구분해 표시한다. 저장하지 않은 입력(`dirty`)이 있거나, 기본값으로 바꿔야 하거나, 계약 선택을 해제하면 확인 창에서 확인을 받은 뒤에만 시나리오를 바꾼다. 버전 자료를 읽지 못하면 시나리오를 유지하고 오류 코드를 작업 알림으로 표시한다. HTTP 어댑터의 목록은 철회 버전을 함께 조회한다(`includeWithdrawn=true`).
 - 3-3 GREEN(계약 로그아웃): 로그인 기능이 없는 배포는 `contractAccess`를 signed_out으로 전달해 계약 시나리오에 로그인 필요 상태를 표시한다. 로그인 기능이 있는 배포는 P15가 권한을 확인하므로, 로그아웃한 사용자의 계약 조회는 계산 오류로 드러난다. 로그인 세션 상태를 문맥 막대에 전달하는 작업은 3-6 화면 작업에서 프로젝트 알림과 함께 다룬다.
 - 3-3 REFACTOR(Task 3.10): 모든 공개 화면은 공통 레이아웃의 문맥 막대와 시나리오 저장소를 공유하고, 모델·가격 목록 화면도 시나리오의 버전 ID(`scenario.releaseId`)로 목록을 조회한다. 따라서 가격 목록만 새 버전을 표시하고 계산은 예전 자료를 사용하는 상태가 생기지 않는다. E2E `catalog-versions.spec.ts`는 번들 방식에서 요약·모델·가격 목록·전환 지점 화면이 같은 버전을 유지하고, 1920×1080에서 문맥 막대가 한 줄을 유지하는지 확인한다. 상태 표시의 글자 크기는 스타일 규칙(13px 이상)에 맞췄다. 처음 구현에서는 '현재 버전' 표시로 버전 칸이 325px로 넓어져, 1920×1080에서 계산 실행 항목이 다음 줄로 넘어갔다(막대 높이 68px). 따라서 정상 상태의 표시는 화면에서 숨기고 새 버전·철회·조회 실패·로그인 필요 상태만 표시한다. 기존 배치 시험 2개와 새 시험이 막대 높이 57px 이하를 확인한다.
+- 3-4 RED: `comparison.test.ts`(19개)와 `price-refresh.test.ts`(10개)는 비교 규칙 모듈과 `ForkWithNewPrices`가 없어 불러오기 단계에서 실패했다. 구현 중 시험 2건은 저장 입력이 정규화(업무 정렬)된다는 점을 반영해 원본 개정본의 저장 입력과 비교하도록 고쳤고, 엔진 비교 기준 시험은 이전 엔진 실행의 계산 키도 함께 바꿨다. 이전 엔진의 계산 키는 엔진 버전을 포함하므로 현재 엔진의 계산 키와 같을 수 없기 때문이다.
+- 3-4 GREEN(도메인): `domain/platform/comparisons/comparison.ts`는 변경 항목(price, selection, assumption, cost_scope, engine)과 저장 비교 종류, 요청 종류 검사(KIND_MISMATCH), 비교 가능성(INCOMPLETE_RESULT, BASIS_MISSING, 통화·기간·업무 범위), 이전 엔진의 비교 기준 필요 여부, 기간·누적·업무별 금액 차이를 정한다. 가격 변경은 부모 버전이 아니라 실행이 실제 사용한 계산·공개·계약 버전으로 판단한다. 기준 금액 0의 증감률은 적용 불가이고, 미산정과 대안 누락은 0으로 바꾸지 않는다.
+- 3-4 GREEN(비교 기준): `comparisonBasisOf`는 최상위 releaseId뿐 아니라 형식 5의 공개·계약 버전 ID도 비가격 fingerprint에서 뺀다. 계약 정책·평가일·환율 개정·성능 선택은 남긴다. 또한 선택 조합과 기준안을 뺀 수요 fingerprint(`demandHash`)를 추가해 선택 변경(deployment_options)과 가정 변경을 구분한다. 형식 3·4 시나리오의 비가격 fingerprint는 이전과 같으므로 기존 실행의 예산 비교는 바뀌지 않는다. 기준정보 환율이 바뀐 새 버전은 적용 환율이 계산 가정에 들어가므로 비가격 변경으로 분류된다.
+- 3-4 GREEN(UC24·D15): `ForkWithNewPrices`는 기존 ForkScenario로 가격 갱신 복제를 저장하고, 형식 5는 공개·계약 가격 ID만 바꾼다. 원본 실행의 엔진이 현재 엔진과 다르거나 비교 기준이 없으면 RunCalculation으로 원본 조건의 현재 엔진 실행을 만든 뒤 새 가격 실행과 비교한다. 가격 외 변경이 있으면 NON_PRICE_CHANGE를 반환한다. D15는 purpose가 price_refresh이면 이 유스케이스를 사용하고 응답에 `comparison`을 추가하며, 새 공개 버전이 없거나 가격 갱신 외 목적에 계약 버전을 지정하면 VALIDATION_FAILED다. DB 시험은 P1 견적을 P2로 복제해 manifest의 공개 버전과 price_refresh 판단을 확인했다.
+- 3-4 REFACTOR(Task 3.13): 통화·기간·업무 범위 검사를 `comparisons/comparability.ts`로 옮기고, 승인 예산 비교(compareForecast)와 저장 비교가 같은 규칙을 사용한다. 기존 예산 비교 시험은 그대로 통과했다. 실행 조회(GetCalculationRun·GetStoredReport)는 기존처럼 저장 결과만 읽고 계산하지 않는다.

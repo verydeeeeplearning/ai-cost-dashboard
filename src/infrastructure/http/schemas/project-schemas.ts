@@ -44,6 +44,7 @@ export const projectSchemas = {
     name: z.string(),
     targetProjectId: uuid.optional(),
     referenceReleaseId: z.string().optional(),
+    contractReleaseId: z.string().nullable().optional(),
   }),
   calculate: z.strictObject({
     scenarioRevisionId: uuid,

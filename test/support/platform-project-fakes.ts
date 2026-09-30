@@ -79,7 +79,7 @@ function page<T extends { readonly id: string; readonly updatedAt: Date }>(
 /** 신원 저장소와 프로젝트 저장소의 초안을 함께 확정하는 단위 테스트 도구다. */
 export function createProjectFakes(
   roles: readonly OrganizationRole[] = ['admin'],
-  release?: ScopedRelease,
+  release?: ScopedRelease | readonly ScopedRelease[],
 ) {
   const identity = createIdentityFakes()
   identity.state.users.push({
@@ -121,7 +121,9 @@ export function createProjectFakes(
   const switches = { failRunInsert: false, failLatestUpdate: false, failBaselineInsert: false }
   let sequence = 1000
   const ids = { next: () => `00000000-0000-4000-8000-${String(sequence++).padStart(12, '0')}` }
-  const referenceData = new FakeReferenceDataRepository(...(release ? [release] : []))
+  const releases: readonly ScopedRelease[] =
+    release === undefined ? [] : Array.isArray(release) ? release : [release as ScopedRelease]
+  const referenceData = new FakeReferenceDataRepository(...releases)
   const hasher = new Sha256Hasher()
   // 하드웨어 대안(형식 4)의 벤치마크 자료다. 서버 계산도 브라우저와 같은 스냅숏으로 계산한다.
   const benchmarks = new FakeBenchmarkRepository(comparisonSnapshot())

@@ -34,6 +34,7 @@ import { SaveRevision } from '@/application/platform/use-cases/scenarios/save-re
 import { ListRevisions } from '@/application/platform/use-cases/scenarios/list-revisions'
 import { GetRevision } from '@/application/platform/use-cases/scenarios/get-revision'
 import { ForkScenario } from '@/application/platform/use-cases/scenarios/fork-scenario'
+import { ForkWithNewPrices } from '@/application/platform/use-cases/scenarios/fork-with-new-prices'
 import { ArchiveScenario } from '@/application/platform/use-cases/scenarios/archive-scenario'
 import { RestoreScenario } from '@/application/platform/use-cases/scenarios/restore-scenario'
 import { RunCalculation } from '@/application/platform/use-cases/calculations/run-calculation'
@@ -132,6 +133,7 @@ export function createProjectApiRoutes(
     listRevisions = new ListRevisions(uow),
     getRevision = new GetRevision(uow),
     fork = new ForkScenario({ unitOfWork: uow, ids: dependencies.ids, writer }),
+    forkWithNewPrices = new ForkWithNewPrices({ ...dependencies, unitOfWork: uow, writer }),
     archiveScenario = new ArchiveScenario(uow),
     restoreScenario = new RestoreScenario(uow)
   const calculate = new RunCalculation(dependencies),
@@ -353,7 +355,29 @@ export function createProjectApiRoutes(
           orgIds,
         )
         if (source === null || source.scenarioId !== id) throw new PlatformError('NOT_FOUND')
-        return saveResponse(ctx, await fork.execute(requestContext(ctx), ctx.body, txOf(ctx)))
+        if (ctx.body.purpose !== 'price_refresh') {
+          if (ctx.body.contractReleaseId !== undefined)
+            throw new PlatformError('VALIDATION_FAILED', '계약 가격은 가격 갱신 복제에만 지정한다.')
+          return saveResponse(ctx, await fork.execute(requestContext(ctx), ctx.body, txOf(ctx)))
+        }
+        // 가격 갱신 복제는 새 가격 실행과 비교 기준 실행의 변경 종류를 함께 반환한다(UC24).
+        const { referenceReleaseId, contractReleaseId, targetProjectId } = ctx.body
+        if (referenceReleaseId === undefined)
+          throw new PlatformError('VALIDATION_FAILED', '가격 갱신에는 새 공개 버전이 필요하다.')
+        return saveResponse(
+          ctx,
+          await forkWithNewPrices.execute(
+            requestContext(ctx),
+            {
+              sourceRevisionId: ctx.body.sourceRevisionId,
+              name: ctx.body.name,
+              publicReleaseId: referenceReleaseId,
+              contractReleaseId: contractReleaseId ?? null,
+              ...(targetProjectId === undefined ? {} : { targetProjectId }),
+            },
+            txOf(ctx),
+          ),
+        )
       },
     }),
     D16: mutate({

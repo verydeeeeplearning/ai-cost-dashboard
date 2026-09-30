@@ -248,6 +248,34 @@ describe('시나리오와 개정본 HTTP API D7~D17', () => {
       (await f.call('D12', `/api/scenarios/${saved.scenario.id}/revisions`, params)).body,
     ).toMatchObject({ items: [{ number: 1 }] })
   })
+  it('가격 갱신 복제는 새 공개 버전이 필요하고, 계약 가격은 가격 갱신 복제에만 지정한다(3-4)', async () => {
+    // Arrange
+    const p = await f.project()
+    const saved = await f.scenario(p.id)
+    const params = { scenarioId: saved.scenario.id }
+    const fork = (body: Record<string, unknown>) =>
+      f.call('D15', `/api/scenarios/${saved.scenario.id}/fork`, params, 'POST', {
+        sourceRevisionId: saved.revision.id,
+        name: '새 가격',
+        ...body,
+      })
+
+    // Act
+    const withoutRelease = await fork({ purpose: 'price_refresh' })
+    const missingRelease = await fork({
+      purpose: 'price_refresh',
+      referenceReleaseId: 'pub-20990101-missing',
+    })
+    const contractOnCopy = await fork({ purpose: 'copy', contractReleaseId: 'pub-20260930-c1' })
+
+    // Assert
+    expect(withoutRelease.body).toMatchObject({ code: 'VALIDATION_FAILED' })
+    expect(missingRelease.body).toMatchObject({ code: 'RELEASE_NOT_FOUND' })
+    expect(contractOnCopy.body).toMatchObject({ code: 'VALIDATION_FAILED' })
+    expect(
+      (await f.call('D12', `/api/scenarios/${saved.scenario.id}/revisions`, params)).body,
+    ).toMatchObject({ items: [{ number: 1 }] })
+  })
   it('잘못된 입력과 버전, 알 수 없는 속성, 저장 한도를 구분한다', async () => {
     const p = await f.project()
     const path = `/api/projects/${p.id}/scenarios`
