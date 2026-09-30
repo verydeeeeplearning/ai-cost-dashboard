@@ -50,6 +50,7 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
     details: ['sourceId', 'pages', 'records', 'errorCode'],
   },
   'ingestion.resumed': { target: 'ingestion_run', details: ['sourceId', 'pages'] },
+  'fx.revisions_created': { target: 'ingestion_run', details: ['sourceId', 'created'] },
   'catalog.change_set_created': {
     target: 'catalog_change_set',
     details: ['revisionNumber', 'changes', 'candidates'],

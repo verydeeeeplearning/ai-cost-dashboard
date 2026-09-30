@@ -5,6 +5,7 @@ import type { ReferenceDataRepository } from '@/application/ports/reference-data
 import type { CatalogMetadataReader } from './catalog-metadata'
 import type { ReleaseReferenceSources } from './release-references'
 import type { IngestionRepository } from './ingestion'
+import type { FxRevisionStore } from './fx-revisions'
 import type { ChangeSetRepository } from './change-sets'
 import type { CatalogPublicationWriter } from './catalog-publication-writer'
 import type { ActivityReader } from './activity-reader'
@@ -65,13 +66,15 @@ export interface ProjectTransactionalPorts extends IdentityTransactionalPorts {
 /** 2C의 수집 실행, 원문 근거, 후보, 가격 검토·발행은 조직 자료·감사·멱등 기록과 같은 트랜잭션에서 바꾼다. */
 export interface CatalogTransactionalPorts extends ProjectTransactionalPorts {
   readonly ingestion: IngestionRepository
+  readonly fxRevisions: FxRevisionStore
   readonly changeSets: ChangeSetRepository
   readonly publications: CatalogPublicationWriter
 }
 
-/** 수집 실행(UC17)은 실행·근거·후보와 감사 기록만 같은 트랜잭션에서 바꾼다. */
+/** 수집 실행(UC17)은 실행·근거·후보, 검증한 참고 fx 개정(UC28), 감사 기록만 같은 트랜잭션에서 바꾼다. */
 export interface IngestionTransactionalPorts extends TransactionalPorts {
   readonly ingestion: IngestionRepository
+  readonly fxRevisions: FxRevisionStore
 }
 
 export interface UnitOfWork<TPorts extends TransactionalPorts = TransactionalPorts> {

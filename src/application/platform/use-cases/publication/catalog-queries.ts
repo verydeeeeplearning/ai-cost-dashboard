@@ -33,6 +33,7 @@ export const CATALOG_AUDIT_ACTIONS: readonly AuditAction[] = [
   'ingestion.partial',
   'ingestion.failed',
   'ingestion.resumed',
+  'fx.revisions_created',
   'catalog_evidence.downloaded',
   'catalog.change_set_created',
   'catalog.change_set_updated',

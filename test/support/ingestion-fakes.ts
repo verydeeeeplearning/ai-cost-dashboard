@@ -1,4 +1,5 @@
 import type { NewAuditEvent } from '@/application/platform/ports/audit-log'
+import type { NewFxRevision } from '@/application/platform/ports/fx-revisions'
 import type {
   CandidateRecord,
   CatalogSourceRecord,
@@ -52,6 +53,7 @@ export class MemoryIngestion {
   evidence: EvidenceRecord[] = []
   candidates: CandidateRecord[] = []
   audits: NewAuditEvent[] = []
+  fxRevisions: NewFxRevision[] = []
   openTransactions = 0
   sources = new Map<string, CatalogSourceRecord>([[SOURCE.id, SOURCE]])
   failNextEvidence = false
@@ -90,6 +92,7 @@ export class MemoryIngestion {
           evidence: [...this.evidence],
           candidates: [...this.candidates],
           audits: [...this.audits],
+          fxRevisions: [...this.fxRevisions],
         }
         this.openTransactions += 1
         try {
@@ -190,8 +193,21 @@ export class MemoryIngestion {
         return stored
       },
     }
+    const sameRevision = (left: NewFxRevision, right: NewFxRevision) =>
+      JSON.stringify(left.scope) === JSON.stringify(right.scope) &&
+      left.logicalKey === right.logicalKey &&
+      left.contentHash === right.contentHash
     return {
       ingestion: ingestion as IngestionRepository,
+      fxRevisions: {
+        addVerified: async (revisions) => {
+          const added = revisions.filter(
+            (revision) => !store.fxRevisions.some((stored) => sameRevision(stored, revision)),
+          )
+          store.fxRevisions.push(...added)
+          return added.length
+        },
+      },
       audit: { append: async (event) => void store.audits.push(event) },
       idempotency: { complete: async () => true },
     }

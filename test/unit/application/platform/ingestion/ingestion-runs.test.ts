@@ -85,7 +85,7 @@ describe('수집 실행 생성(2C 4-5, UC15)', () => {
 
   it.each([
     ['비활성 출처', { enabled: false }, 'SOURCE_NOT_COLLECTABLE'],
-    ['가격이 아닌 출처', { kind: 'fx' as const }, 'SOURCE_NOT_COLLECTABLE'],
+    ['청구 파일 출처', { kind: 'billing_csv' as const }, 'SOURCE_NOT_COLLECTABLE'],
     ['파서 버전이 다른 출처', { parserVersion: 'fake/0' }, 'SOURCE_NOT_COLLECTABLE'],
   ])('%s는 실행을 만들지 않는다', async (_, overrides, code) => {
     // Arrange

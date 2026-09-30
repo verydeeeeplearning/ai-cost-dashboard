@@ -193,6 +193,11 @@ const SOURCE_ENDPOINTS: Readonly<Record<string, SourceEndpoint>> = Object.freeze
     origin: INFERENCEX_ORIGIN,
     pathPrefixes: Object.freeze(['/api/v1/benchmarks']),
   }),
+  // ECB 전용 환율(2C 6-1)의 요청 범위다. 요청 주소에 providers=ECB를 고정한다.
+  'frankfurter-ecb-rates': Object.freeze({
+    origin: 'https://api.frankfurter.dev',
+    pathPrefixes: Object.freeze(['/v2/rates']),
+  }),
   // 집계기 교차 검증(2D 7-4)의 요청 범위다. 집계기 값은 발행 후보를 만들지 않는다.
   'models-dev-api': Object.freeze({
     origin: 'https://models.dev',

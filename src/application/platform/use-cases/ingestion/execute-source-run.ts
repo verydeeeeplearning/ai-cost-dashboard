@@ -4,8 +4,13 @@ import type { IdGenerator } from '@/application/ports/id-generator'
 import { recordAuditEvent } from '@/application/platform/audit-recorder'
 import { contentHash } from '@/application/platform/catalog/content-hash'
 import { normalizeBenchmarkRows } from '@/application/platform/catalog/normalize-benchmark-rows'
+import { normalizeFxRows } from '@/application/platform/catalog/normalize-fx-rows'
 import { normalizePriceRow } from '@/application/platform/catalog/normalize-price-record'
 import type { IngestionRunDto } from '@/application/platform/dtos/ingestion-run'
+import type {
+  FxRevisionCreator,
+  FxRevisionPayload,
+} from '@/application/platform/ports/fx-revisions'
 import { PlatformError } from '@/application/platform/platform-errors'
 import type {
   CandidateRecord,
@@ -50,6 +55,8 @@ interface PreparedCandidate {
   readonly payload: Readonly<Record<string, unknown>>
   readonly issues: CandidateRecord['issues']
   readonly rowLocation: string
+  /** 차단 문제가 없는 fx 후보의 개정 내용 해시다. 다른 후보는 undefined다. */
+  readonly fxRevisionHash?: string
 }
 
 export function ingestionRunDto(run: IngestionRunRecord): IngestionRunDto {
@@ -153,9 +160,15 @@ export class ExecuteSourceRun {
             runId,
             evidenceId: evidence.id,
             scope: run.scope,
-            ...candidate,
+            kind: candidate.kind,
+            logicalKey: candidate.logicalKey,
+            contentHash: candidate.contentHash,
+            payload: candidate.payload,
+            issues: candidate.issues,
+            rowLocation: candidate.rowLocation,
           })),
         )
+        await this.addFxRevisions(context, run, evidence.id, prepared, tx)
         return true
       })
       if (!committed)
@@ -176,8 +189,51 @@ export class ExecuteSourceRun {
   }
 
   /**
-   * 가격 행(UC46)과 벤치마크 측정 행(UC27)을 정규화하고 내용 해시를 계산한다. 원문 위치가 없는 가격 행은 행 번호를
-   * 위치로 사용한다.
+   * 검증한 fx 후보를 참고 fx 개정으로 추가한다(UC28). 가격 현재 포인터는 바꾸지 않고, 같은 기준일·값의 개정이 이미
+   * 있으면 추가하지 않는다. 새 개정이 있으면 같은 트랜잭션에 감사 기록을 남긴다.
+   */
+  private async addFxRevisions(
+    context: RequestContext,
+    run: IngestionRunRecord,
+    evidenceId: string,
+    prepared: readonly PreparedCandidate[],
+    tx: IngestionTransactionalPorts,
+  ): Promise<void> {
+    const verified = prepared.filter(({ fxRevisionHash }) => fxRevisionHash !== undefined)
+    if (verified.length === 0) return
+    const createdBy: FxRevisionCreator =
+      context.actor.kind === 'user'
+        ? { kind: 'user', userId: context.actor.userId }
+        : { kind: 'system', source: 'catalog_cron' }
+    const createdAt = this.now()
+    const created = await tx.fxRevisions.addVerified(
+      verified.map((candidate) => ({
+        id: this.dependencies.ids.next(),
+        scope: run.scope,
+        logicalKey: candidate.logicalKey,
+        payload: candidate.payload as unknown as FxRevisionPayload,
+        contentHash: candidate.fxRevisionHash!,
+        evidenceIds: [evidenceId],
+        createdBy,
+        createdAt,
+      })),
+    )
+    if (created === 0) return
+    await recordAuditEvent(
+      { ...context, now: createdAt },
+      {
+        organizationId: run.scope.kind === 'public' ? null : run.scope.organizationId,
+        action: 'fx.revisions_created',
+        targetId: run.id,
+        details: { sourceId: run.sourceId, created },
+      },
+      tx.audit,
+    )
+  }
+
+  /**
+   * 가격 행(UC46), 벤치마크 측정 행(UC27), 환율 행(UC28)을 정규화하고 내용 해시를 계산한다. 원문 위치가 없는 가격 행은
+   * 행 번호를 위치로 사용한다. 환율 행의 기준일은 원문을 받은 날짜(UTC)보다 뒤일 수 없다.
    */
   private async prepare(page: SourcePage): Promise<readonly PreparedCandidate[]> {
     const normalized = [
@@ -198,16 +254,31 @@ export class ExecuteSourceRun {
         issues: candidate.issues,
         rowLocation: candidate.rowLocation,
       })),
+      ...normalizeFxRows(page.fxRows ?? [], {
+        today: page.evidence.observedAt.toISOString().slice(0, 10),
+      }).map((candidate) => ({
+        kind: 'fx' as const,
+        logicalKey: candidate.logicalKey,
+        payload: candidate.payload as unknown as Readonly<Record<string, unknown>>,
+        issues: candidate.issues,
+        rowLocation: candidate.rowLocation,
+      })),
     ]
     const prepared: PreparedCandidate[] = []
-    for (const candidate of normalized)
+    for (const candidate of normalized) {
+      const verifiedFx =
+        candidate.kind === 'fx' && candidate.issues.every(({ severity }) => severity !== 'blocking')
       prepared.push({
         ...candidate,
         contentHash: await contentHash(
           { payload: candidate.payload, issues: candidate.issues },
           this.dependencies.hasher,
         ),
+        ...(verifiedFx
+          ? { fxRevisionHash: await contentHash(candidate.payload, this.dependencies.hasher) }
+          : {}),
       })
+    }
     return prepared
   }
 

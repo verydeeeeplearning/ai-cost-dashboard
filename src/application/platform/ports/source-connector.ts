@@ -44,12 +44,27 @@ export interface SourceBenchmarkRow {
   readonly image?: string
 }
 
+/**
+ * 환율 출처의 행 1개다(2C 6-1). 커넥터는 원문의 방향·값·기준일만 옮기고, 검증은 정규화(UC28)가 수행한다. rate는
+ * 1 base 통화에 해당하는 quote 통화 금액의 10진 원문이고, date는 제공자가 기록한 기준일(YYYY-MM-DD)이다.
+ */
+export interface SourceFxRow {
+  readonly location: string
+  readonly provider: 'ECB'
+  readonly base: string
+  readonly quote: string
+  readonly rate: string
+  readonly date: string
+}
+
 export interface SourcePage {
   readonly evidence: SourcePageEvidence
   /** 정규화(UC46) 전의 가격 행이다. 커넥터는 원문에 있는 값만 넣고, 모델 대응이나 단가 환산을 추정하지 않는다. */
   readonly rows: readonly SourcePriceRow[]
   /** 성능 출처의 측정 행이다. 가격 출처는 비워 둔다. */
   readonly benchmarkRows?: readonly SourceBenchmarkRow[]
+  /** 환율 출처의 행이다. 가격·성능 출처는 비워 둔다. */
+  readonly fxRows?: readonly SourceFxRow[]
   readonly skipped: readonly SkippedSourceItem[]
   /** 다음 페이지의 커서다. 마지막 페이지이면 null이다. */
   readonly nextCursor: string | null

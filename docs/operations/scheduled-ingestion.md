@@ -11,6 +11,7 @@
 
 | 그룹 | 예약 시각(UTC) | 한국 시간 | 경로 | 확인 작업 |
 | --- | --- | --- | --- | --- |
+| `exchange-rates` | 00:05 | 09:05 | `/api/internal/ingestion/daily?group=exchange-rates` | 없음(검증한 환율은 수집 실행이 참고 fx 개정으로 추가) |
 | `inference-api` | 00:10 | 09:10 | `/api/internal/ingestion/daily?group=inference-api` | 없음 |
 | `gpu-rental` | 00:25 | 09:25 | `/api/internal/ingestion/daily?group=gpu-rental` | 없음 |
 | `aggregators` | 00:40 | 09:40 | `/api/internal/ingestion/daily?group=aggregators` | 집계기 교차 검증 |
@@ -52,6 +53,7 @@
 | gpu-rental | `google-cloud-gpu-pricing-page` | `google-cloud-accelerator-html/1` | https://cloud.google.com |
 | aggregators | `openrouter-models` | `openrouter-models/1` | https://openrouter.ai |
 | benchmarks | `inferencex-benchmarks` | `inferencex-benchmarks/1` | https://inferencex.semianalysis.com |
+| exchange-rates | `frankfurter-ecb-rates` | `frankfurter-ecb/1` | https://api.frankfurter.dev (출처 종류 `fx`) |
 
 ## 예약 작업 적용 절차
 

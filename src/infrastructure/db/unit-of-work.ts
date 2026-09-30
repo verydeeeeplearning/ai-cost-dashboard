@@ -26,6 +26,7 @@ import { DrizzleCatalogPublicationWriter } from './repositories/catalog-publicat
 import { DrizzleChangeSetRepository } from './repositories/change-set-repository'
 import { DbReleaseReferences } from './repositories/release-references'
 import { DrizzleIngestionRepository } from './repositories/ingestion-repository'
+import { DrizzleFxRevisionStore } from './repositories/fx-revision-store'
 
 /** 한 업무의 조직 변경, 감사 기록, 멱등 완료를 같은 DB 트랜잭션에 묶는다. */
 export class DrizzleUnitOfWork implements UnitOfWork<CatalogTransactionalPorts> {
@@ -53,6 +54,7 @@ export class DrizzleUnitOfWork implements UnitOfWork<CatalogTransactionalPorts> 
         comparisons: new DrizzleComparisonRepository(db),
         publicLinks: new DrizzlePublicLinkRepository(db, true),
         ingestion: new DrizzleIngestionRepository(db),
+        fxRevisions: new DrizzleFxRevisionStore(db),
         changeSets: new DrizzleChangeSetRepository(db),
         publications: new DrizzleCatalogPublicationWriter(db),
         audit: new DrizzleAuditLog(db),

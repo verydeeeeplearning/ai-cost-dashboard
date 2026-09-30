@@ -20,6 +20,7 @@ import { HyperstackPricingConnector } from './gpu/hyperstack-pricing-connector'
 import { HotAislePricingConnector } from './gpu/hot-aisle-pricing-connector'
 import { RunPodPricingConnector } from './gpu/runpod-pricing-connector'
 import { GoogleCloudGpuPricingConnector } from './gpu/google-cloud-gpu-pricing-connector'
+import { FrankfurterEcbConnector } from './fx/frankfurter-ecb-connector'
 import { SourceHttpClient, type SourceHttpClientOptions } from './http/source-http-client'
 import { DeepInfraConnector } from './inference/deepinfra-connector'
 import { NovitaConnector } from './inference/novita-connector'
@@ -39,15 +40,16 @@ import { OpenRouterConnector } from './openrouter/openrouter-connector'
 import { sourceEndpointOf } from './source-registry'
 
 /** 예약 수집의 출처 그룹이다. 그룹마다 예약 작업 1개가 실행한다(2D 7-4). */
-export type SourceGroup = 'inference-api' | 'gpu-rental' | 'aggregators' | 'benchmarks'
+export type SourceGroup =
+  'inference-api' | 'gpu-rental' | 'aggregators' | 'benchmarks' | 'exchange-rates'
 
 /**
- * 등록한 커넥터 1개다. kind는 출처 행의 종류(가격 또는 성능)이고, transport는 요청 방식이다. HTTP 커넥터는 서버
+ * 등록한 커넥터 1개다. kind는 출처 행의 종류(가격, 성능, 환율)이고, transport는 요청 방식이다. HTTP 커넥터는 서버
  * 등록부(`source-registry.ts`)의 요청 범위만 사용하고, SDK 커넥터는 공식 SDK와 등록부의 호출 리전을 사용한다.
  */
 export interface RegisteredConnector {
   readonly connectorType: string
-  readonly kind: 'price' | 'throughput'
+  readonly kind: 'price' | 'throughput' | 'fx'
   readonly group: SourceGroup
   readonly transport: 'http' | 'sdk'
 }
@@ -258,6 +260,13 @@ const ENTRIES: readonly ConnectorEntry[] = Object.freeze([
     group: 'benchmarks',
     transport: 'http',
     create: (client) => new InferenceXSourceConnector(http(client)),
+  },
+  {
+    connectorType: 'frankfurter-ecb-rates',
+    kind: 'fx',
+    group: 'exchange-rates',
+    transport: 'http',
+    create: (client) => new FrankfurterEcbConnector(http(client)),
   },
 ] satisfies ConnectorEntry[])
 

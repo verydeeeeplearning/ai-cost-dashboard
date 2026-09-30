@@ -39,7 +39,7 @@ const registered: SourceConnectorResolver = {
 }
 
 describe('수집 출처 목록의 조치 가능 여부(2C 4-7)', () => {
-  it('등록한 커넥터와 해석기 버전이 같은 사용 중 가격 출처만 수집할 수 있다', async () => {
+  it('등록한 커넥터와 해석기 버전이 같은 사용 중 가격·성능·환율 출처만 수집할 수 있다', async () => {
     // Arrange
     const sources: CatalogSourceSummary[] = [
       { ...SOURCE, id: 'ok', lastRun: null },
@@ -47,6 +47,7 @@ describe('수집 출처 목록의 조치 가능 여부(2C 4-7)', () => {
       { ...SOURCE, id: 'upload', connectorType: 'manual_upload', lastRun: null },
       { ...SOURCE, id: 'parser', parserVersion: 'fake/2', lastRun: null },
       { ...SOURCE, id: 'fx', kind: 'fx', lastRun: null },
+      { ...SOURCE, id: 'billing', kind: 'billing_csv', lastRun: null },
     ]
 
     // Act
@@ -58,7 +59,8 @@ describe('수집 출처 목록의 조치 가능 여부(2C 4-7)', () => {
       ['disabled', false],
       ['upload', false],
       ['parser', false],
-      ['fx', false],
+      ['fx', true],
+      ['billing', false],
     ])
   })
 

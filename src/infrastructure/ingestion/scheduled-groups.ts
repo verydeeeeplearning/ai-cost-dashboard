@@ -12,13 +12,15 @@ export const INGESTION_CRON_PATH = '/api/internal/ingestion/daily'
 
 /**
  * 출처 그룹별 예약 시각(UTC, cron 표기)이다(E3, 2D 7-4). 그룹마다 예약 작업 1개가 300초 함수 1회로 실행한다. 먼저
- * 1차 출처(추론 API, GPU 임대)를 수집하고, 다음으로 집계기 교차 검증을, 마지막으로 성능 자료를 확인한다. 시각은 이
+ * 환율(전 영업일 ECB 기준, 2C 6-1)과 1차 출처(추론 API, GPU 임대)를 수집하고, 다음으로 집계기 교차 검증을, 마지막으로
+ * 성능 자료를 확인한다. 시각은 이
  * 목록에서만 바꾸고, vercel.json의 예약 작업은 ingestionCronEntries()와 같아야 한다.
  */
 export const INGESTION_GROUP_SCHEDULES: readonly {
   readonly group: SourceGroup
   readonly schedule: string
 }[] = Object.freeze([
+  { group: 'exchange-rates', schedule: '5 0 * * *' },
   { group: 'inference-api', schedule: '10 0 * * *' },
   { group: 'gpu-rental', schedule: '25 0 * * *' },
   { group: 'aggregators', schedule: '40 0 * * *' },

@@ -66,6 +66,12 @@ describe('수집 출처 등록부(2D 7-1, Task 7.2)', () => {
       transport: 'http',
     })
     expect(REGISTERED_CONNECTORS).toContainEqual({
+      connectorType: 'frankfurter-ecb-rates',
+      kind: 'fx',
+      group: 'exchange-rates',
+      transport: 'http',
+    })
+    expect(REGISTERED_CONNECTORS).toContainEqual({
       connectorType: 'aws-price-list',
       kind: 'price',
       group: 'gpu-rental',
