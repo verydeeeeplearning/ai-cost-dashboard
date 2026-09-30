@@ -1839,15 +1839,15 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 
 **RED**
 
-- [ ] Test 4.10: `test/unit/infrastructure/ingestion/official-price-page.test.ts`. OpenAI·Anthropic의 실제 공개 표 구조와 단위·조건·각주, 열 변경·삭제·JS 전용·악성 텍스트를 검증한다.
+- [x] Test 4.10: `test/unit/infrastructure/ingestion/official-price-page.test.ts`. OpenAI·Anthropic의 실제 공개 표 구조와 단위·조건·각주, 열 변경·삭제·JS 전용·악성 텍스트를 검증한다.
 
 **GREEN**
 
-- [ ] Task 4.11: 등록한 페이지·표·열의 버전별 파서를 추가한다. 구조와 단위가 확인된 필드만 후보로 만들고, 원문에 없는 값·모델·적용일을 생성하지 않는다.
+- [x] Task 4.11: 등록한 페이지·표·열의 버전별 파서를 추가한다. 구조와 단위가 확인된 필드만 후보로 만들고, 원문에 없는 값·모델·적용일을 생성하지 않는다.
 
 **REFACTOR**
 
-- [ ] Task 4.12: 공식 JSON을 제공하는 대상은 JSON을 우선하고, 불필요한 HTML 의존성을 제외한다. AI 추출·헤드리스 렌더링을 최초 필수 조건으로 추가하지 않는다.
+- [x] Task 4.12: 공식 JSON을 제공하는 대상은 JSON을 우선하고, 불필요한 HTML 의존성을 제외한다. AI 추출·헤드리스 렌더링을 최초 필수 조건으로 추가하지 않는다.
 
 #### 4-5 실행·lease·체크포인트·재개
 
@@ -2772,3 +2772,8 @@ Overall: 14%(29/210). 계획 작성과 외부 공개 문서 조사는 구현 체
 - 4-3 RED: `aws-pricing-connector.test.ts`(21개)는 어댑터 모듈이 없어 불러오기 단계에서 실패했다. fixture는 AWS Price List의 공개 필드 구조(product.attributes, terms.OnDemand·Reserved, priceDimensions)와 합성 값으로 작성했다.
 - 4-3 GREEN(Task 4.8 로컬 부분): `@aws-sdk/client-pricing` 3.1143.0(Apache-2.0, Node 20 이상)을 정확한 버전으로 추가했다. `AwsPricingConnector`는 호출 리전 us-east-1에서 GetProducts를 요청하고, 제품 리전(ap-northeast-2, ap-southeast-1)과 GPU 인스턴스 3개(p5.48xlarge, p5e.48xlarge, p4d.24xlarge), Linux, 공유 테넌시, 사전 설치 소프트웨어 없음, capacitystatus Used를 필터로 지정한다. 커서는 인스턴스·리전 조합 번호와 NextToken이며, 만료한 NextToken은 같은 조합의 첫 페이지부터 1번 다시 조회한다. 가격은 인스턴스 1대 기준이므로 등록부의 GPU 수를 조건으로 기록하고, 예약은 표준 등급의 선납 없음(시간당)과 전체 선납(선납액)만 기록한다. 부분 선납은 같은 조건 키에서 선납액과 시간당 금액을 함께 표현해야 하므로 제외 사유(PURCHASE_OPTION_NOT_SUPPORTED)로 남긴다. SDK 오류는 이름으로 SOURCE_ACCESS_DENIED, SOURCE_NOT_CONFIGURED, SOURCE_RATE_LIMITED, SOURCE_HTTP_ERROR로 바꾸고, SDK의 원래 메시지는 저장하지 않는다. 실제 공급 SKU와 가격 조건 확인은 AWS 읽기 자격(DEP07)과 사용자 승인 뒤의 연결 시험에서 진행하므로, Task 4.8은 미완료로 유지한다.
 - 4-3 REFACTOR(Task 4.9): SDK는 `src/infrastructure/ingestion/aws/sdk-pricing-client.ts`에서만 가져오고, 재시도는 maxAttempts 1로 제한한다. 전체 EC2 원문 파일 다운로드는 사용하지 않으며, 필요한 IAM 권한은 `pricing:GetProducts` 1개다.
+- 4-4 조사(2026-09-30): Anthropic(`https://platform.claude.com/docs/en/about-claude/pricing.md`, docs.claude.com에서 이동)과 OpenAI(`https://developers.openai.com/api/docs/pricing.md`)는 가격 문서의 Markdown 원문을 제공한다. HTML 페이지(OpenAI 약 575KB)는 스크립트와 화면 구성 요소가 많으므로, Task 4.12에 따라 기계 판독 형식인 Markdown을 우선하고 `cheerio`를 추가하지 않았다. 등록부는 이동 뒤의 최종 주소를 사용한다(HTTP 클라이언트는 리다이렉트를 따라가지 않는다).
+- 4-4 RED: `official-price-page.test.ts`(17개)는 어댑터 모듈이 없어 불러오기 단계에서 실패했다. fixture는 확인한 문서의 표 제목, 열 이름, 단위 표기('$4 / MTok', '$2.00'과 'Prices per 1M tokens.'), 각주(`<sup>`), 괄호 설명(retired, '<272K context length')을 따르고, 가격 숫자는 합성 값이다.
+- 4-4 GREEN(Task 4.11): 공통 `parseMarkdownTables`는 제목·머리글·행을 읽고, 칸 수가 다른 행은 추정해 채우지 않고 줄 번호로 기록한다. Anthropic 어댑터는 'Model pricing' 표와 'Batch processing' 표를, OpenAI 어댑터는 'Standard pricing data' 표와 'Batch pricing data' 표를 읽고, 제목·열 이름·열 순서가 등록한 구조와 다르거나 단위 문장이 없으면 후보 없이 SOURCE_STRUCTURE_CHANGED로 보류한다. Markdown 대신 HTML을 받으면(스크립트로 그리는 본문) 같은 오류다. 모델 칸은 링크를 글로 바꾸고 괄호 설명을 나눈 뒤 허용 글자만 받으므로, HTML·스크립트가 든 칸은 행을 만들지 않는다. 각주가 붙은 단가는 SOURCE_FOOTNOTE 경고, 다른 단위의 칸은 SOURCE_UNIT_CHANGED로 막는다. 은퇴한 모델은 MODEL_RETIRED로 제외하고, Anthropic의 1시간 캐시 쓰기는 캐시 유지 시간 조건을 표현할 수 없어 CONDITION_NOT_SUPPORTED로 제외한다. OpenAI의 짧은·긴 문맥 가격은 모델 칸의 기준(<272K)으로 문맥 조건을 기록하고, 기준이 모델 칸에 없는 긴 문맥 가격은 SOURCE_CONDITION_UNKNOWN으로 막는다. 적용일과 모델 대응은 문서에 없으므로 만들지 않는다.
+- 4-4 실제 문서 확인: 2026-09-30에 받은 두 원문을 어댑터에 넣은 결과, Anthropic은 모델 15개의 행 90개(각주 경고 5개, 은퇴 모델 8개 제외), OpenAI는 모델 40개의 행 285개를 만들었다. OpenAI의 긴 문맥 행 56개는 모델 칸에 기준이 없어 발행을 막았으며, 기준 위치는 문서 본문의 다른 설명에 있으므로 조건 규칙 추가는 2D 7-2의 공급업체 확장에서 검토한다.
+- 4-4 REFACTOR(Task 4.12): 두 어댑터는 원문 조회·형식 확인(`fetchMarkdown`), 모델 칸 해석(`modelCellOf`), 공통 행 값(`officialRow`)을 `official/markdown-page.ts`에서 함께 사용한다. AI 추출과 헤드리스 렌더링은 사용하지 않는다.

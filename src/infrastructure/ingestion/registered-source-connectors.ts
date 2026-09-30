@@ -7,12 +7,16 @@ import { AwsPricingConnector } from './aws/aws-pricing-connector'
 import { SdkPricingClient } from './aws/sdk-pricing-client'
 import { AzurePricesConnector } from './azure/azure-prices-connector'
 import { SourceHttpClient, type SourceHttpClientOptions } from './http/source-http-client'
+import { AnthropicPricingConnector } from './official/anthropic-pricing-connector'
+import { OpenAiPricingConnector } from './official/openai-pricing-connector'
 import { OpenRouterConnector } from './openrouter/openrouter-connector'
 import { sourceEndpointOf } from './source-registry'
 
 const FACTORIES: Readonly<Record<string, (http: SourceHttpClient) => SourceConnector>> = {
   'openrouter-models': (http) => new OpenRouterConnector(http),
   'azure-retail-prices': (http) => new AzurePricesConnector(http),
+  'anthropic-pricing-page': (http) => new AnthropicPricingConnector(http),
+  'openai-pricing-page': (http) => new OpenAiPricingConnector(http),
 }
 
 /**

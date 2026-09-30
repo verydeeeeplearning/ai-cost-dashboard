@@ -60,6 +60,14 @@ const SOURCE_ENDPOINTS: Readonly<Record<string, SourceEndpoint>> = Object.freeze
     origin: AZURE_RETAIL_PRICES_ORIGIN,
     pathPrefixes: Object.freeze(['/api/retail/prices']),
   }),
+  'anthropic-pricing-page': Object.freeze({
+    origin: 'https://platform.claude.com',
+    pathPrefixes: Object.freeze(['/docs/en/about-claude/pricing.md']),
+  }),
+  'openai-pricing-page': Object.freeze({
+    origin: 'https://developers.openai.com',
+    pathPrefixes: Object.freeze(['/api/docs/pricing.md']),
+  }),
 })
 
 /** 등록한 커넥터 종류의 요청 범위다. 등록하지 않은 종류는 null이다. */
