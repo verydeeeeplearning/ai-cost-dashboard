@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { ApplicationError, type FieldIssue } from '@/application/errors'
 import {
   SHARE_STATE_VERSION,
@@ -39,6 +40,7 @@ export class UrlShareStateCodec implements ShareStateCodec {
     if (!parsed.success) {
       throw invalid(issuesOf(parsed.error))
     }
+    rejectContract(parsed.data.scenario)
     const encoded = toBase64Url(JSON.stringify(state))
     if (encoded.length > MAX_ENCODED_LENGTH) {
       throw new ApplicationError(
@@ -62,8 +64,18 @@ export class UrlShareStateCodec implements ShareStateCodec {
       throw invalid(issuesOf(parsed.error))
     }
     const { version, scenario, viewMode } = parsed.data
+    rejectContract(scenario)
     return { version, scenario, ...(viewMode === undefined ? {} : { viewMode }) }
   }
+}
+
+/** 조직 계약 가격을 포함한 입력은 공개 주소로 공유하지 않는다(D9). 조직 안의 보고서와 보호 파일만 허용한다. */
+function rejectContract(scenario: ScenarioInput): void {
+  if (scenario.references?.contractReleaseId != null)
+    throw new ApplicationError(
+      'SHARE_STATE_CONTRACT_BLOCKED',
+      '조직 계약 가격을 포함한 입력은 공유 링크로 만들 수 없다.',
+    )
 }
 
 function parseJson(text: string): unknown {

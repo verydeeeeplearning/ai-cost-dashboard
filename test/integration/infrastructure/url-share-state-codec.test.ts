@@ -215,7 +215,7 @@ describe('UrlShareStateCodec', () => {
 
   it.each<[string, unknown]>([
     ['공유 상태 버전', { ...state(), version: 2 }],
-    ['시나리오 버전', { ...state(), scenario: { ...syntheticScenario(), schemaVersion: 5 } }],
+    ['시나리오 버전', { ...state(), scenario: { ...syntheticScenario(), schemaVersion: 6 } }],
   ])('버전이 다르면 SHARE_STATE_VERSION_MISMATCH로 거부한다: %s', (_label, value) => {
     expect(errorCodeOf(encodeJson(value))).toBe('SHARE_STATE_VERSION_MISMATCH')
   })

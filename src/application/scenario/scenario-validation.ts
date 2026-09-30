@@ -1,5 +1,6 @@
 import {
   BASE_SCENARIO_SCHEMA_VERSION,
+  REFERENCE_SCENARIO_SCHEMA_VERSION,
   BUDGET_MODES,
   MAX_THROUGHPUT_CURVE_POINTS,
   SCENARIO_SCHEMA_VERSION,
@@ -32,6 +33,7 @@ import {
 import { MAX_DAYS_PER_MONTH } from '@/domain/value-objects/units'
 import { decimalIssues, issue, oneOf, parseDecimal } from './field-issues'
 import { hardwareOptionIds, hardwareOptionIssues } from './hardware-option-issues'
+import { referenceSelectionIssues } from './reference-selection-issues'
 import type { ScenarioModel } from './scenario-model'
 
 export { decimalIssues, issue, parseDecimal } from './field-issues'
@@ -51,7 +53,8 @@ export const MIN_THROUGHPUT = Decimal.ONE
 export function validateScenarioFields(input: ScenarioInput, release: ScopedRelease): FieldIssue[] {
   return [
     ...(input.schemaVersion === BASE_SCENARIO_SCHEMA_VERSION ||
-    input.schemaVersion === SCENARIO_SCHEMA_VERSION
+    input.schemaVersion === SCENARIO_SCHEMA_VERSION ||
+    input.schemaVersion === REFERENCE_SCENARIO_SCHEMA_VERSION
       ? []
       : [issue('schemaVersion', 'UNSUPPORTED_VERSION', '지원하지 않는 시나리오 버전이다')]),
     ...(input.workloadSetId === release.workloadSet.id
@@ -72,6 +75,7 @@ export function validateScenarioFields(input: ScenarioInput, release: ScopedRele
     ...budgetIssues(input, release),
     ...displayCurrencyIssues(input, release),
     ...hardwareOptionIssues(input, release),
+    ...referenceSelectionIssues(input),
     ...selectionShapeIssues(input, release, 'selection'),
     ...selectionShapeIssues(input, release, 'baselineSelection'),
   ]

@@ -7,6 +7,8 @@ import {
   MAX_DECIMAL_TEXT_LENGTH,
   MAX_HARDWARE_OPTIONS,
   MAX_THROUGHPUT_CURVE_POINTS,
+  REFERENCE_CONTRACT_POLICIES,
+  REFERENCE_SCENARIO_SCHEMA_VERSION,
   SCENARIO_SCHEMA_VERSION,
   type ExperimentSettingsInput,
   type HardwareOptionInput,
@@ -195,6 +197,34 @@ const scenarioV4Schema = z.strictObject({
   ...currentFields,
   hardwareOptions: z.array(hardwareOptionSchema).max(MAX_HARDWARE_OPTIONS).optional(),
 })
+/** 발행 버전·개정 ID 형식이다. 기준정보 ID와 같이 영문, 숫자, 점, 밑줄, 하이픈만 사용한다. */
+const referenceId = z
+  .string()
+  .max(128)
+  .regex(/^[A-Za-z0-9._-]+$/, 'ID 형식이 아니다')
+const referencesSchema = z.strictObject({
+  publicReleaseId: referenceId,
+  contractReleaseId: referenceId.nullable(),
+  contractPolicy: z.enum(REFERENCE_CONTRACT_POLICIES),
+  valuationDate: z.string().max(10),
+  exchangeRateRevisionId: referenceId.nullable(),
+  throughputSelections: z
+    .array(
+      z.strictObject({
+        optionId: identifier,
+        workloadId: identifier,
+        revisionId: referenceId,
+        utilization: decimalText,
+      }),
+    )
+    .max(200),
+})
+const scenarioV5Schema = z.strictObject({
+  schemaVersion: z.literal(REFERENCE_SCENARIO_SCHEMA_VERSION),
+  ...currentFields,
+  hardwareOptions: z.array(hardwareOptionSchema).max(MAX_HARDWARE_OPTIONS).optional(),
+  references: referencesSchema,
+})
 
 /**
  * 버전 1과 2의 시나리오가 사용하는 업무 묶음이다. 두 버전은 업무 묶음이 하나인 릴리스에서 만들었고, 그 묶음은
@@ -208,12 +238,14 @@ export const SUPPORTED_SCENARIO_VERSIONS: readonly number[] = [
   2,
   BASE_SCENARIO_SCHEMA_VERSION,
   SCENARIO_SCHEMA_VERSION,
+  REFERENCE_SCENARIO_SCHEMA_VERSION,
 ]
 
 /**
  * 저장소와 공유 링크의 시나리오 입력이다. 버전 1은 예산이 없는 버전 2와 같고, 버전 2는 업무 묶음이 없는
  * 버전 3과 같으므로, 버전 번호를 바꾸고, 업무 묶음을 기록한다. 버전 4는 버전 3에 하드웨어 대안을 더한 형식이며,
  * 하드웨어 대안이 없는 버전 4는 버전 3과 계산 의미가 같으므로, 하드웨어 대안 목록을 제거하고, 버전 3으로 읽는다.
+ * 버전 5는 참조 선택을 기록하므로 하드웨어 대안이 없어도 버전 5로 읽고, 빈 대안 목록만 제거한다.
  * 버전을 올릴 때는 이전 버전의 스키마와 변환 함수를 남겨 이미 공유한 링크를 계속 읽는다.
  */
 export const scenarioInputSchema = z
@@ -222,6 +254,7 @@ export const scenarioInputSchema = z
     scenarioV2Schema,
     scenarioV3Schema,
     scenarioV4Schema,
+    scenarioV5Schema,
   ])
   .transform((scenario): ScenarioInput => {
     switch (scenario.schemaVersion) {
@@ -239,6 +272,10 @@ export const scenarioInputSchema = z
         return hardwareOptions === undefined || hardwareOptions.length === 0
           ? { ...base, schemaVersion: BASE_SCENARIO_SCHEMA_VERSION }
           : scenario
+      }
+      case REFERENCE_SCENARIO_SCHEMA_VERSION: {
+        const { hardwareOptions, ...base } = scenario
+        return hardwareOptions === undefined || hardwareOptions.length === 0 ? base : scenario
       }
     }
   })

@@ -30,8 +30,49 @@ export const SCENARIO_SCHEMA_VERSION = 4
  */
 export const BASE_SCENARIO_SCHEMA_VERSION = 3
 
+/**
+ * 외부 참조 선택(공개·계약 가격 버전, 평가일, 환율, 성능 선택)을 기록한 시나리오의 버전이다(2C 단계 3). 형식 4의 하드웨어
+ * 대안도 같은 필드와 계산 의미로 보존한다. 참조 선택이 없는 입력은 계속 형식 3·4로 저장하므로 계산 키가 바뀌지 않는다.
+ */
+export const REFERENCE_SCENARIO_SCHEMA_VERSION = 5
+
 export type ScenarioSchemaVersion =
-  typeof BASE_SCENARIO_SCHEMA_VERSION | typeof SCENARIO_SCHEMA_VERSION
+  | typeof BASE_SCENARIO_SCHEMA_VERSION
+  | typeof SCENARIO_SCHEMA_VERSION
+  | typeof REFERENCE_SCENARIO_SCHEMA_VERSION
+
+/**
+ * 가격 버전 선택 정책이다. public_only는 공개 가격만, contract_required는 계약 가격만, contract_then_public은 계약에
+ * 없는 가격을 같은 기반 공개 버전에서 읽는다. 계약 정책은 발행한 계약 버전의 정책과 같아야 한다.
+ */
+export const REFERENCE_CONTRACT_POLICIES = Object.freeze([
+  'public_only',
+  'contract_required',
+  'contract_then_public',
+] as const)
+export type ReferenceContractPolicy = (typeof REFERENCE_CONTRACT_POLICIES)[number]
+
+/** 대안·업무에 고정한 발행 성능 곡선과 가동률이다. 가동률은 0보다 크고 1 이하의 10진 문자열이다. */
+export interface ThroughputSelectionInput {
+  readonly optionId: string
+  readonly workloadId: string
+  readonly revisionId: string
+  readonly utilization: string
+}
+
+/**
+ * 형식 5의 외부 참조 선택이다. 서버는 저장할 때 '현재 가격'을 구체 ID로 한 번 해석하고, 입력에는 구체 선택만 저장한다.
+ * 공개 전용이면 releaseId는 publicReleaseId이고, 계약 선택이면 releaseId는 contractReleaseId다.
+ */
+export interface ReferenceSelectionInput {
+  readonly publicReleaseId: string
+  readonly contractReleaseId: string | null
+  readonly contractPolicy: ReferenceContractPolicy
+  /** 가격 평가일(YYYY-MM-DD)이다. */
+  readonly valuationDate: string
+  readonly exchangeRateRevisionId: string | null
+  readonly throughputSelections: readonly ThroughputSelectionInput[]
+}
 
 /** 하드웨어 대안의 호스팅 방식이다. 하드웨어 대안은 GPU 시간 단위의 임대이므로, 자체 구축(on_premise)은 없다. */
 export const HARDWARE_OPTION_HOSTINGS = Object.freeze(['hyperscaler', 'neocloud'] as const)
@@ -257,7 +298,7 @@ export interface HardwareOptionInput {
  * 기준정보 릴리스의 기본값으로 모든 항목을 채운 뒤 사용자가 바꾼다.
  */
 export interface ScenarioInput {
-  /** 하드웨어 대안이 있으면, 4, 없으면, 3이다. */
+  /** 참조 선택이 있으면 5이고, 없으면 하드웨어 대안이 있을 때 4, 없을 때 3이다. */
   readonly schemaVersion: ScenarioSchemaVersion
   readonly releaseId: string
   /** 업무 묶음(견적 방식) ID다. 기간과 업무는 이 묶음의 값을 사용한다. */
@@ -285,6 +326,8 @@ export interface ScenarioInput {
   readonly exchangeRate?: string
   /** 최적화 실험 설정이다. 없으면 실험을 모두 끈 상태다. */
   readonly experiments?: ExperimentSettingsInput
-  /** GPU 하드웨어 비교에서 추가한 대안이다. 형식 4에만 있다. */
+  /** GPU 하드웨어 비교에서 추가한 대안이다. 형식 4·5에만 있다. */
   readonly hardwareOptions?: readonly HardwareOptionInput[]
+  /** 외부 참조 선택이다. 형식 5에만 있다. */
+  readonly references?: ReferenceSelectionInput
 }

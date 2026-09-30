@@ -1,7 +1,9 @@
 import {
   BASE_SCENARIO_SCHEMA_VERSION,
+  REFERENCE_SCENARIO_SCHEMA_VERSION,
   SCENARIO_SCHEMA_VERSION,
   type HardwareOptionInput,
+  type ReferenceSelectionInput,
   type ScenarioInput,
   type ScenarioSchemaVersion,
 } from '@/application/dtos/scenario-input'
@@ -11,12 +13,17 @@ import { Decimal } from '@/domain/value-objects/decimal'
 /**
  * 2A 계산 키와 개정본 입력 해시가 공유하는 시나리오 입력의 정규 형태다. 하드웨어 대안이 없으면, 형식 3과 같은 형태이므로,
  * 하드웨어 대안이 없는 형식 4는 형식 3과 같은 계산 키를 만든다. 하드웨어 대안은 입력 순서를 유지한다. 화면의 대안
- * 순서가 입력 순서를 따르기 때문이다.
+ * 순서가 입력 순서를 따르기 때문이다. 형식 5는 참조 선택을 포함하므로, 공개·계약 가격, 평가일, 환율, 성능 선택 중
+ * 하나라도 다르면 계산 키가 다르다.
  */
 export function normalizeScenarioBase(input: ScenarioInput) {
   const hardwareOptions = input.hardwareOptions ?? []
   const schemaVersion: ScenarioSchemaVersion =
-    hardwareOptions.length === 0 ? BASE_SCENARIO_SCHEMA_VERSION : SCENARIO_SCHEMA_VERSION
+    input.references !== undefined
+      ? REFERENCE_SCENARIO_SCHEMA_VERSION
+      : hardwareOptions.length === 0
+        ? BASE_SCENARIO_SCHEMA_VERSION
+        : SCENARIO_SCHEMA_VERSION
   return {
     schemaVersion,
     releaseId: input.releaseId,
@@ -53,7 +60,42 @@ export function normalizeScenarioBase(input: ScenarioInput) {
     ...(hardwareOptions.length === 0
       ? {}
       : { hardwareOptions: hardwareOptions.map(normalizeHardwareOption) }),
+    ...(input.references === undefined
+      ? {}
+      : { references: normalizeReferences(input.references) }),
   }
+}
+
+/**
+ * 성능 선택을 대안·업무 순서로 정렬하고 가동률을 정규 문자열로 바꾼다. 가동률이 10진수가 아니면 예외가 발생하고,
+ * 저장 절차는 입력 검사를 실행해 필드 오류로 반환한다.
+ */
+function normalizeReferences(references: ReferenceSelectionInput): ReferenceSelectionInput {
+  return {
+    publicReleaseId: references.publicReleaseId,
+    contractReleaseId: references.contractReleaseId,
+    contractPolicy: references.contractPolicy,
+    valuationDate: references.valuationDate,
+    exchangeRateRevisionId: references.exchangeRateRevisionId,
+    throughputSelections: references.throughputSelections
+      .map((selection) => ({
+        optionId: selection.optionId,
+        workloadId: selection.workloadId,
+        revisionId: selection.revisionId,
+        utilization: normalizeDecimal(selection.utilization),
+      }))
+      .toSorted(
+        (left, right) =>
+          compareKey(left.optionId, right.optionId) ||
+          compareKey(left.workloadId, right.workloadId) ||
+          compareKey(left.revisionId, right.revisionId),
+      ),
+  }
+}
+
+/** 같은 값이면 0을 반환하는 문자열 비교다. 여러 키로 정렬할 때 앞 키가 같으면 다음 키를 비교한다. */
+function compareKey(left: string, right: string): number {
+  return left === right ? 0 : compareText(left, right)
 }
 
 /** 하드웨어 대안의 수치를 정규 문자열로 바꾼다. 곡선 ID와 가격 출처는 그대로 둔다. */
