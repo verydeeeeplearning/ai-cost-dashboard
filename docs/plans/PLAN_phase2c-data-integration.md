@@ -1788,7 +1788,7 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 ### Phase 4: 공식 가격 자동 수집과 일일 실행
 
 **Goal**: 등록한 외부 자료를 하루 1회 후보로 수집하고, 부분 실패·구조 변경·중단 재개를 처리한다.
-**Status**: Pending
+**Status**: In Progress
 **선행 조건**: Phase 3 완료, DEP07, D5·D12, AWS·Cron 설정 승인.
 **2D 변경(2026-09-30)**: 예약 작업은 출처 그룹별 일일 작업 5개 내외로 나누고(E3), 출처 한도 8개는 2D 단계 7의 출처 25개 이상으로 바꾼다(E4). 4-1, 4-5, 4-6은 2D 단계 7의 선행 조건이며, 4-2~4-4의 어댑터는 2D 7-1의 커넥터 계약으로 정리한다.
 **예상 시간**: 18~24시간
@@ -1797,15 +1797,15 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 
 **RED**
 
-- [ ] Test 4.1: `test/unit/infrastructure/ingestion/source-http-client.test.ts`. origin·path·IP·리다이렉트·NextPageLink·20초·5MiB·429·오류 키 반사·10진 숫자 원문을 검증한다.
+- [x] Test 4.1: `test/unit/infrastructure/ingestion/source-http-client.test.ts`. origin·path·IP·리다이렉트·NextPageLink·20초·5MiB·429·오류 키 반사·10진 숫자 원문을 검증한다.
 
 **GREEN**
 
-- [ ] Task 4.2: 서버 fetch의 제한·안전한 URL·lossless JSON·허용 메타데이터를 추가한다. 출처·필터·키 참조는 서버 등록부에서 해석한다.
+- [x] Task 4.2: 서버 fetch의 제한·안전한 URL·lossless JSON·허용 메타데이터를 추가한다. 출처·필터·키 참조는 서버 등록부에서 해석한다.
 
 **REFACTOR**
 
-- [ ] Task 4.3: 기존 요청·설정 오류 패턴을 사용하고, 사용자·외부 문서가 인증·수집 주소·서버 변수를 선택하는 경로를 제거한다.
+- [x] Task 4.3: 기존 요청·설정 오류 패턴을 사용하고, 사용자·외부 문서가 인증·수집 주소·서버 변수를 선택하는 경로를 제거한다.
 
 #### 4-2 OpenRouter·Azure 가격 어댑터
 
@@ -2748,3 +2748,11 @@ Overall: 14%(29/210). 계획 작성과 외부 공개 문서 조사는 구현 체
 - 3-7 Task 3.21: 운영의 http 모드는 2026-09-30에 연결했다. 같은 날 Production 로그인 설정(Clerk 키, 웹훅, 관리자 이메일)도 사용자 확인으로 마쳤다. 반면 운영의 가격 발행→새 견적→저장·복제·비교 확인은 사용자의 실제 로그인과 가격 발행 담당자 지정 뒤에 진행하므로 미완료로 유지한다.
 - 3-7 Task 3.22: 5개 해상도 캡처는 `captures/phase2c-3-6`(저장 비교 상세, 목록, 프로젝트 알림)에 있다. `check:static`은 조회 화면 9개의 정적 경로와 초기 JS의 번들 자료·그래프 라이브러리 제외, 클라이언트 비밀 값 부재를 확인했다. 새 화면 2개(`/projects/[projectId]/comparisons`, `/comparisons/[comparisonId]`)는 로그인 화면이므로 동적 경로다. 원본 보고서·승인 금액·버전·캐시의 운영 근거는 2026-09-30 운영 확인(P2 immutable, A2 no-store, 계산 키 일치)과 3-7 E2E로 기록했다.
 - 단계 3 로컬 품질 기록(2026-09-30): 품질 명령 11개가 통과했다. 처음 실행에서 test:coverage는 애플리케이션 분기 89.66%로 기준(90%)에 미달했으므로, 비교 매퍼 분기 시험 11개와 가격 변경 알림의 미저장 시나리오 시험 1개를 추가했다. 또한 플랫폼 E2E의 공개 화면 시험 1개가 http 방식의 공개 기준정보 조회를 금지 요청으로 판단해 실패했으므로, 3-7 REFACTOR의 기준으로 고쳤다. 다시 실행한 결과 단위·통합 시험 4,051개, 공개 E2E, 플랫폼 E2E 37개가 통과했고, `pnpm audit --prod`는 알려진 취약점 0개다. 운영의 가격 발행→저장·복제·비교 확인(Task 3.21 나머지)과 QG10이 남았으므로 단계 상태는 In Progress로 유지한다.
+
+### 단계 4(2026-09-30 시작)
+
+- 시작 조건: DEP07(AWS 가격 조회 대상·자격, Cron 시각·시간 제한)과 AWS·Cron 설정 승인은 아직 받지 않았다. 따라서 4-1, 4-2, 4-4, 4-5는 가짜 fetch와 로컬 DB로 먼저 구현하고, 4-3의 실제 AWS 읽기, 4-6의 `vercel.json` 예약 작업 적용, 실제 공개 API 연결 확인은 사용자 승인 뒤에 진행한다.
+- 4-1 RED: `source-http-client.test.ts`(42개)는 모듈이 없어 불러오기 단계에서 실패했다. 시험은 origin·하위 도메인·http·포트·경로 접두어·상위 경로·사용자 정보·IP 주소의 거부, 사설망·루프백·링크 로컬·IPv4 매핑 주소로 해석되는 호스트의 거부, 리다이렉트 4종 차단, 20초 제한(머리글과 본문 읽기), 5MiB 한도(선언 크기와 실제 읽기), 429의 Retry-After, 5xx·4xx의 재시도 구분, 오류 응답이 키를 되돌려 보내는 경우, 다음 페이지 주소의 등록 범위 검사, 10진 숫자 원문 보존을 확인한다.
+- 4-1 GREEN(Task 4.2): `src/infrastructure/ingestion/http/source-http-client.ts`의 `SourceHttpClient`는 등록 출처 1개만 요청하고, `redirect: 'manual'`, 20초 AbortController, 스트림 단위 5MiB 검사를 적용한다. 실패는 `SourceHttpError`(코드, retryable, status, Retry-After 초)이며, 스스로 반복 요청하지 않는다. 메시지와 주소는 origin과 경로만 포함하고, 응답 본문, 원래 오류 메시지, 쿼리, 키를 포함하지 않는다. 근거 메타데이터는 content-type, etag, last-modified, date만 보관하고, 비밀 값을 포함한 머리글 값은 제외한다.
+- 4-1 GREEN(10진 원문): 계획의 후보 패키지 `lossless-json`은 추가하지 않았다. 대신 Node 22의 `JSON.parse` 원문 접근(reviver의 `context.source`)으로 모든 숫자를 `LosslessNumber(raw)`로 반환한다. 따라서 '0.10000000000000001', '1e6', 20자리 정수를 원래 표기로 보존하고, 12자리 한도 검사(GT13)는 기존 Decimal 해석이 담당한다. 실행 환경이 원문 접근을 지원하지 않으면 값을 추정하지 않고 오류로 처리한다.
+- 4-1 REFACTOR(Task 4.3): 요청 범위와 키 참조는 서버 등록부 `src/infrastructure/ingestion/source-registry.ts`에서만 정한다. 출처 행의 `connectorType`은 등록부의 키로만 사용하므로, DB 행, 사용자 입력, 외부 응답은 origin, 경로, 서버 환경 변수를 선택하지 못한다. 등록부는 우선 `openrouter-models`, `azure-retail-prices` 2개이며, 공식 가격 페이지와 AWS는 4-3, 4-4에서 추가한다. 키 환경 변수가 없으면 요청 전에 `SOURCE_NOT_CONFIGURED`로 거부한다.
