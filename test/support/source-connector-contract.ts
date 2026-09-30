@@ -27,6 +27,8 @@ export interface ConnectorContractCase {
   readonly maxPages?: number
   /** 커넥터가 원문 수치를 반올림해 기록하는 소수 자릿수다. 예를 들어 InferenceX 측정값은 6자리다. */
   readonly roundedDigits?: number
+  /** 커넥터가 원문 수치에 곱하는 단위 환산 계수다. 예를 들어 1토큰당 센트를 100만 토큰당 USD로 바꾸면 10000이다. */
+  readonly unitScales?: readonly number[]
 }
 
 const STRUCTURE_ERRORS = new Set(['SOURCE_STRUCTURE_CHANGED', 'SOURCE_INVALID_JSON'])
@@ -35,16 +37,29 @@ const NUMBER = /-?\d[\d,]*(?:\.\d+)?(?:[eE][-+]?\d+)?/g
 const bytesOf = (body: string | Uint8Array) =>
   typeof body === 'string' ? new TextEncoder().encode(body) : body
 
-/** 원문에 적힌 숫자의 집합이다. 천 단위 쉼표는 제거하고, 자릿수를 지정하면 반올림한 값도 포함한다. */
-function numbersIn(bytes: Uint8Array, roundedDigits?: number): ReadonlySet<number> {
+/** 부동소수점 곱셈의 오차를 지우고 비교하려고 유효 숫자 12자리로 맞춘다. */
+const comparable = (value: number) => Number(value.toPrecision(12))
+
+/**
+ * 원문에 적힌 숫자의 집합이다. 천 단위 쉼표는 제거하고, 자릿수를 지정하면 반올림한 값도 포함한다. 또한 단위 환산
+ * 계수를 지정하면 원문 수치에 계수를 곱한 값도 포함한다.
+ */
+function numbersIn(
+  bytes: Uint8Array,
+  roundedDigits?: number,
+  unitScales: readonly number[] = [],
+): ReadonlySet<number> {
   const text = new TextDecoder().decode(bytes)
   const values = [...text.matchAll(NUMBER)].map(([token]) => Number(token.replaceAll(',', '')))
-  return new Set([
-    ...values,
-    ...(roundedDigits === undefined
-      ? []
-      : values.map((value) => Number(value.toFixed(roundedDigits)))),
-  ])
+  return new Set(
+    [
+      ...values,
+      ...(roundedDigits === undefined
+        ? []
+        : values.map((value) => Number(value.toFixed(roundedDigits)))),
+      ...unitScales.flatMap((scale) => values.map((value) => value * scale)),
+    ].map(comparable),
+  )
 }
 
 function sameBytes(left: Uint8Array, right: Uint8Array): boolean {
@@ -53,7 +68,8 @@ function sameBytes(left: Uint8Array, right: Uint8Array): boolean {
   )
 }
 
-function clientOf(connectorType: string, respond: (url: string) => ContractResponse) {
+/** 등록부의 요청 범위와 저장한 응답으로 HTTP 클라이언트를 만든다. responses는 받은 원문 바이트를 순서대로 기록한다. */
+export function contractClient(connectorType: string, respond: (url: string) => ContractResponse) {
   const endpoint = sourceEndpointOf(connectorType)
   if (endpoint === null) throw new Error(`등록부에 없는 커넥터 종류다: ${connectorType}`)
   const responses: Uint8Array[] = []
@@ -82,7 +98,7 @@ function clientOf(connectorType: string, respond: (url: string) => ContractRespo
  */
 export async function contractViolations(contract: ConnectorContractCase): Promise<string[]> {
   const violations: string[] = []
-  const { http, responses } = clientOf(contract.connectorType, contract.responses)
+  const { http, responses } = contractClient(contract.connectorType, contract.responses)
   const connector = contract.create(http)
   const maxPages = contract.maxPages ?? 50
   let cursor: string | null = null
@@ -99,9 +115,9 @@ export async function contractViolations(contract: ConnectorContractCase): Promi
     const raw = responses.at(-1)
     if (raw === undefined || !sameBytes(page.evidence.bytes, raw))
       violations.push(`EVIDENCE_NOT_RAW:${index}`)
-    const numbers = numbersIn(raw ?? new Uint8Array(), contract.roundedDigits)
+    const numbers = numbersIn(raw ?? new Uint8Array(), contract.roundedDigits, contract.unitScales)
     const check = (location: string, field: string, value: string | undefined) => {
-      if (value !== undefined && !numbers.has(Number(value)))
+      if (value !== undefined && !numbers.has(comparable(Number(value))))
         violations.push(`VALUE_NOT_IN_SOURCE:${location}:${field}`)
     }
     rowCount += page.rows.length + (page.benchmarkRows?.length ?? 0)
@@ -122,7 +138,7 @@ export async function contractViolations(contract: ConnectorContractCase): Promi
   // 행이 없으면 규칙을 확인하지 못하므로, 저장한 원문에서 행을 1개 이상 만들어야 한다.
   if (rowCount === 0) violations.push('NO_ROWS')
 
-  const broken = clientOf(contract.connectorType, () => contract.broken)
+  const broken = contractClient(contract.connectorType, () => contract.broken)
   try {
     await contract.create(broken.http).fetchPage(null)
     violations.push('BROKEN_RESPONSE_ACCEPTED')

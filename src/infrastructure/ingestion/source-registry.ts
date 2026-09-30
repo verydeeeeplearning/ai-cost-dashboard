@@ -97,6 +97,22 @@ const SOURCE_ENDPOINTS: Readonly<Record<string, SourceEndpoint>> = Object.freeze
     origin: 'https://developers.openai.com',
     pathPrefixes: Object.freeze(['/api/docs/pricing.md']),
   }),
+  'deepinfra-models': Object.freeze({
+    origin: 'https://api.deepinfra.com',
+    pathPrefixes: Object.freeze(['/models/list']),
+  }),
+  'novita-models': Object.freeze({
+    origin: 'https://api.novita.ai',
+    pathPrefixes: Object.freeze(['/v3/openai/models']),
+  }),
+  'cerebras-models': Object.freeze({
+    origin: 'https://api.cerebras.ai',
+    pathPrefixes: Object.freeze(['/public/v1/models']),
+  }),
+  'sambanova-models': Object.freeze({
+    origin: 'https://api.sambanova.ai',
+    pathPrefixes: Object.freeze(['/v1/models']),
+  }),
   'inferencex-benchmarks': Object.freeze({
     origin: INFERENCEX_ORIGIN,
     pathPrefixes: Object.freeze(['/api/v1/benchmarks']),

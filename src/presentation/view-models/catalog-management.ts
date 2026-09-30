@@ -60,6 +60,7 @@ const ISSUE_LABELS: Readonly<Record<string, string>> = {
   SOURCE_CONDITION_UNKNOWN: '가격 조건(문맥 길이 등)을 확인하지 못했다',
   SOURCE_DUPLICATE_ROW: '원문에 같은 가격 항목이 다른 값으로 두 번 있다',
   SOURCE_FOOTNOTE: '원문 각주의 조건을 확인해야 한다',
+  SOURCE_DISCOUNT_ACTIVE: '원문에 기간 할인이 표시되어 있다. 할인 전후 가격을 확인해야 한다',
   PRICE_MARKET_UNSUPPORTED: '지원하지 않는 판매 경로다',
   NEW_THROUGHPUT_ITEM: '새 성능 곡선이다',
   THROUGHPUT_CHANGED: '같은 조건의 성능 곡선 값이 바뀐다',
@@ -109,6 +110,10 @@ const SOURCE_CONNECTOR_LABELS: Readonly<Record<string, string>> = {
   'aws-price-list': 'AWS 가격 목록',
   'anthropic-pricing-page': 'Anthropic 가격 문서',
   'openai-pricing-page': 'OpenAI 가격 문서',
+  'deepinfra-models': 'DeepInfra 모델 가격',
+  'novita-models': 'Novita 모델 가격',
+  'cerebras-models': 'Cerebras 모델 가격',
+  'sambanova-models': 'SambaNova 모델 가격',
 }
 
 export function sourceLabel(connectorType: string): string {

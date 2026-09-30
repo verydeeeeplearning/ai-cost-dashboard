@@ -7,6 +7,13 @@ import { AwsPricingConnector } from './aws/aws-pricing-connector'
 import { SdkPricingClient } from './aws/sdk-pricing-client'
 import { AzurePricesConnector } from './azure/azure-prices-connector'
 import { SourceHttpClient, type SourceHttpClientOptions } from './http/source-http-client'
+import { DeepInfraConnector } from './inference/deepinfra-connector'
+import { NovitaConnector } from './inference/novita-connector'
+import {
+  CEREBRAS_MODELS,
+  SAMBANOVA_MODELS,
+  TokenPriceListConnector,
+} from './inference/token-price-list-connector'
 import { InferenceXSourceConnector } from './inferencex/inferencex-source-connector'
 import { AnthropicPricingConnector } from './official/anthropic-pricing-connector'
 import { OpenAiPricingConnector } from './official/openai-pricing-connector'
@@ -72,6 +79,34 @@ const ENTRIES: readonly ConnectorEntry[] = Object.freeze([
     group: 'inference-api',
     transport: 'http',
     create: (client) => new OpenAiPricingConnector(http(client)),
+  },
+  {
+    connectorType: 'deepinfra-models',
+    kind: 'price',
+    group: 'inference-api',
+    transport: 'http',
+    create: (client) => new DeepInfraConnector(http(client)),
+  },
+  {
+    connectorType: 'novita-models',
+    kind: 'price',
+    group: 'inference-api',
+    transport: 'http',
+    create: (client) => new NovitaConnector(http(client)),
+  },
+  {
+    connectorType: 'cerebras-models',
+    kind: 'price',
+    group: 'inference-api',
+    transport: 'http',
+    create: (client) => new TokenPriceListConnector(CEREBRAS_MODELS, http(client)),
+  },
+  {
+    connectorType: 'sambanova-models',
+    kind: 'price',
+    group: 'inference-api',
+    transport: 'http',
+    create: (client) => new TokenPriceListConnector(SAMBANOVA_MODELS, http(client)),
   },
   {
     connectorType: 'inferencex-benchmarks',
