@@ -16,10 +16,14 @@ import type { GpuDeploymentOption } from '@/domain/entities/deployment-option'
 import type { CostValue } from '@/domain/value-objects/cost-value'
 import {
   EXPORT_COLUMNS,
+  FX_EXPORT_COLUMNS,
+  fxExportCells,
   HARDWARE_EXPORT_COLUMNS,
   hardwareExportCells,
+  type FxExportSource,
   type HardwareExportSource,
 } from '@/application/mappers/export-columns'
+import { Decimal } from '@/domain/value-objects/decimal'
 export { EXPORT_COLUMNS, HARDWARE_EXPORT_COLUMNS } from '@/application/mappers/export-columns'
 
 const PERIOD_TOTAL_LABEL = '선택 조합 합계'
@@ -55,6 +59,8 @@ function resultTable(
 ): ExportTable {
   const selected = evaluateMix(model, model.input.selection)
   const hardware = hardwareSourcesOf(model)
+  const fx = fxSourceOf(model.input)
+  const fxCells = fx === undefined ? [] : fxExportCells(fx)
   const row = (
     subject: string,
     option: string,
@@ -74,6 +80,7 @@ function resultTable(
           workload === undefined ? undefined : hardware.get(workload.optionId),
           workload?.workloadId ?? '',
         )),
+    ...fxCells,
   ]
   const labelOf = (periodId: string) =>
     required(
@@ -83,7 +90,11 @@ function resultTable(
   const labels = model.periods.map(({ label }) => label)
   const periodRange = [...new Set([labels[0], labels.at(-1)])].join('~')
   return {
-    columns: [...EXPORT_COLUMNS, ...(hardware === undefined ? [] : HARDWARE_EXPORT_COLUMNS)],
+    columns: [
+      ...EXPORT_COLUMNS,
+      ...(hardware === undefined ? [] : HARDWARE_EXPORT_COLUMNS),
+      ...(fx === undefined ? [] : FX_EXPORT_COLUMNS),
+    ],
     rows: [
       ...selected.result.periods.flatMap((period) => [
         ...period.workloads.map(({ workloadId, optionId, cost }) =>
@@ -99,6 +110,22 @@ function resultTable(
       ]),
       row(CUMULATIVE_TOTAL_LABEL, '', periodRange, selected.cumulative),
     ],
+  }
+}
+
+/**
+ * 형식 5에서 선택한 환율 개정이다. 표시 통화 환산(currencyConversionFor)과 같이 입력에 고정한 값을 10진 표기로 바꿔
+ * 기록하므로, 저장 결과 문서의 적용 환율과 같다. 선택하지 않았으면 undefined다.
+ */
+function fxSourceOf(input: ScenarioInput): FxExportSource | undefined {
+  const selection = input.references?.exchangeRate
+  const revisionId = input.references?.exchangeRateRevisionId ?? null
+  if (selection === undefined || revisionId === null) return undefined
+  return {
+    value: Decimal.parse(selection.rate).toString(),
+    asOf: selection.asOf,
+    provider: selection.provider,
+    revisionId,
   }
 }
 

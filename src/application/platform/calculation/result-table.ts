@@ -2,16 +2,34 @@ import type { ResultCostDto, ResultDocumentDto } from '@/application/dtos/result
 import type { ExportTable } from '@/application/ports/result-exporter'
 import {
   EXPORT_COLUMNS,
+  FX_EXPORT_COLUMNS,
+  fxExportCells,
   HARDWARE_EXPORT_COLUMNS,
   hardwareExportCells,
+  type FxExportSource,
 } from '@/application/mappers/export-columns'
+
+/** 저장 문서에 기록한 선택 환율 개정이다. 선택하지 않았으면 undefined다. */
+function fxSourceOf(document: ResultDocumentDto): FxExportSource | undefined {
+  const rate = document.currency.exchangeRate
+  const selected = rate?.selected
+  if (rate === null || selected === undefined) return undefined
+  return {
+    value: rate.value,
+    asOf: selected.asOf,
+    provider: selected.provider,
+    revisionId: selected.revisionId,
+  }
+}
 
 /**
  * 저장 당시의 표시 금액과 이름만 사용하며, 기준정보를 다시 조회하지 않는다. 하드웨어 대안의 기록이 있는 문서는
- * 브라우저 내보내기와 같이 하드웨어 출처 열을 추가한다.
+ * 브라우저 내보내기와 같이 하드웨어 출처 열을 추가하고, 선택한 환율 개정이 있으면 환율 열을 추가한다.
  */
 export function resultTableFromDocument(document: ResultDocumentDto): ExportTable {
   const { hardware } = document
+  const fx = fxSourceOf(document)
+  const fxCells = fx === undefined ? [] : fxExportCells(fx)
   const hardwareCells = (workload?: { readonly workloadId: string; readonly optionId: string }) =>
     hardware === undefined
       ? []
@@ -38,11 +56,18 @@ export function resultTableFromDocument(document: ResultDocumentDto): ExportTabl
     document.record.releaseId,
     document.record.runId,
     ...hardwareCells(workload),
+    ...fxCells,
   ]
   const labels = document.periods.map((period) => period.label)
   return {
     columns:
-      hardware === undefined ? EXPORT_COLUMNS : [...EXPORT_COLUMNS, ...HARDWARE_EXPORT_COLUMNS],
+      hardware === undefined && fx === undefined
+        ? EXPORT_COLUMNS
+        : [
+            ...EXPORT_COLUMNS,
+            ...(hardware === undefined ? [] : HARDWARE_EXPORT_COLUMNS),
+            ...(fx === undefined ? [] : FX_EXPORT_COLUMNS),
+          ],
     rows: [
       ...document.selected.periods.flatMap((period) => {
         const label =

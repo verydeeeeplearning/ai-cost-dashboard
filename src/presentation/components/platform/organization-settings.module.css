@@ -95,11 +95,14 @@
 
 .form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   max-width: 520px;
 }
 
-.form > input {
+/* 환율 선택지처럼 긴 선택지가 있어도 좁은 화면의 너비를 넘지 않게 한다. */
+.form > input,
+.form > select {
   min-width: 0;
   padding: 8px;
   border: 1px solid var(--line-strong);

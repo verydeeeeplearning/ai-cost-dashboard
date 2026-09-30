@@ -14,9 +14,18 @@ import {
 } from '@/presentation/view-models/fx-selection'
 import styles from './context-bar.module.css'
 
-/** 환율 선택이 사용하는 조회다. 공개 ECB 개정과 조직 수동 기준을 최신 기준일부터 반환한다. */
+/**
+ * 환율 선택지다. items는 공개 ECB 개정과 조직 수동 기준을 최신 기준일부터 나열하고, organizationDefault는 현재 조직의
+ * 기본 환율이다. 로그인하지 않았거나 조직 기본 환율이 없으면 organizationDefault는 null이다.
+ */
+export interface FxOptions {
+  readonly items: readonly FxRevisionDto[]
+  readonly organizationDefault: FxRevisionDto | null
+}
+
+/** 환율 선택이 사용하는 조회다. */
 export interface FxSelectionServices {
-  readonly list: () => Promise<readonly FxRevisionDto[]>
+  readonly list: () => Promise<FxOptions>
 }
 
 interface FxSelectorProps {
@@ -33,7 +42,7 @@ interface FxSelectorProps {
 
 type Listing =
   | { readonly status: 'loading' }
-  | { readonly status: 'ready'; readonly items: readonly FxRevisionDto[] }
+  | ({ readonly status: 'ready' } & FxOptions)
   | { readonly status: 'failed' }
 
 const RELEASE = 'release'
@@ -62,8 +71,8 @@ export function FxSelector({
   useEffect(() => {
     let cancelled = false
     services.list().then(
-      (items) => {
-        if (!cancelled) setListing({ status: 'ready', items })
+      (options) => {
+        if (!cancelled) setListing({ status: 'ready', ...options })
       },
       () => {
         if (!cancelled) setListing({ status: 'failed' })
@@ -79,9 +88,22 @@ export function FxSelector({
     COPY.reportPage.currency.provider[provider as keyof typeof COPY.reportPage.currency.provider] ??
     provider
   const selection = fxSelectionOf(scenario)
+  const matches = (item: FxRevisionDto) => item.to === currency && item.from === source
+  // 조직 기본 환율은 첫 선택지로 표시하고, 같은 개정을 목록에서 다시 표시하지 않는다.
+  const organizationDefault =
+    listing.status === 'ready' &&
+    listing.organizationDefault !== null &&
+    matches(listing.organizationDefault)
+      ? listing.organizationDefault
+      : null
   const items =
     listing.status === 'ready'
-      ? listing.items.filter(({ to, from }) => to === currency && from === source)
+      ? [
+          ...(organizationDefault === null ? [] : [organizationDefault]),
+          ...listing.items.filter(
+            (item) => matches(item) && item.revisionId !== organizationDefault?.revisionId,
+          ),
+        ]
       : []
   const saved =
     selection !== null && !items.some(({ revisionId }) => revisionId === selection.revisionId)
@@ -119,7 +141,7 @@ export function FxSelector({
       </label>
       <select
         id={`${id}-fx`}
-        className={styles.select}
+        className={`${styles.select} ${styles.fxSelect}`}
         value={current}
         disabled={onScenarioChange === undefined}
         onChange={(event) => choose(event.target.value)}
@@ -130,16 +152,21 @@ export function FxSelector({
         {scenario.exchangeRate === undefined ? null : (
           <option value={USER}>{copy.user(rateText(scenario.exchangeRate))}</option>
         )}
-        {options.map((item) => (
-          <option key={item.key} value={valueOf(item.revisionId)}>
-            {copy.revision(
-              providerText(item.provider),
-              rateText(item.rate),
-              item.asOf,
-              isStaleFx(item.asOf, today),
-            )}
-          </option>
-        ))}
+        {options.map((item) => {
+          const text = copy.revision(
+            providerText(item.provider),
+            rateText(item.rate),
+            item.asOf,
+            isStaleFx(item.asOf, today),
+          )
+          return (
+            <option key={item.key} value={valueOf(item.revisionId)}>
+              {item.revisionId === organizationDefault?.revisionId
+                ? copy.organizationDefault(text)
+                : text}
+            </option>
+          )
+        })}
       </select>
       {listing.status === 'failed' ? (
         <span role="alert" className={styles.fxNote}>

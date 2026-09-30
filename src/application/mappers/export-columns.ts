@@ -61,3 +61,26 @@ export function hardwareExportCells(
     details.length === 0 ? price.source : `${price.source}(${details.join(', ')})`,
   ]
 }
+
+/**
+ * 형식 5에서 환율 개정을 선택했을 때만 추가하는 환율 열이다(2C 6-5). 모든 행에 같은 값을 기록하며, 개정을 선택하지 않은
+ * 시나리오의 CSV는 바뀌지 않는다.
+ */
+export const FX_EXPORT_COLUMNS = Object.freeze([
+  '적용 환율',
+  '환율 기준일',
+  '환율 출처',
+  '환율 개정',
+] as const)
+
+/** 환율 열을 만드는 선택 개정의 기록이다. value는 계산 통화 1단위당 표시 통화 금액의 10진 문자열이다. */
+export interface FxExportSource {
+  readonly value: string
+  readonly asOf: string
+  readonly provider: string
+  readonly revisionId: string
+}
+
+export function fxExportCells(source: FxExportSource): readonly string[] {
+  return [source.value, source.asOf, source.provider, source.revisionId]
+}

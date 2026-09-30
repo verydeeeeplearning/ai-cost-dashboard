@@ -56,7 +56,10 @@ const KRW = syntheticScenario({ displayCurrency: 'KRW' })
 
 function renderSelector(
   scenario: ScenarioInput,
-  list: FxSelectionServices['list'] = async () => [LATEST, OLDER, MANUAL],
+  list: FxSelectionServices['list'] = async () => ({
+    items: [LATEST, OLDER, MANUAL],
+    organizationDefault: null,
+  }),
 ) {
   const onScenarioChange = vi.fn<(scenario: ScenarioInput) => void>()
   const view = render(
@@ -199,9 +202,33 @@ describe('환율 선택 화면(2C 6-4)', () => {
     expect((selector() as HTMLSelectElement).value).toBe(`fx:${LATEST.revisionId}`)
   })
 
+  it('조직 기본 환율이 있으면 개정 선택지의 첫 항목으로 표시하고, 같은 개정을 다시 표시하지 않는다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    const { onScenarioChange } = renderSelector(KRW, async () => ({
+      items: [LATEST, MANUAL],
+      organizationDefault: MANUAL,
+    }))
+    await waitFor(() => expect(optionTexts()).toHaveLength(3))
+
+    // Act
+    await user.selectOptions(selector(), `fx:${MANUAL.revisionId}`)
+
+    // Assert
+    expect(optionTexts()).toEqual([
+      '기준정보 환율 · 1 USD = 1,300 KRW · 기준일 2026-09-25',
+      '조직 기본 환율 · 조직 수동 기준 · 1 USD = 1,400 KRW · 기준일 2026-09-27',
+      'ECB 환율 · 1 USD = 1,355.4 KRW · 기준일 2026-09-30',
+    ])
+    expect(fxSelectionOf(onScenarioChange.mock.calls[0]![0])?.revisionId).toBe(MANUAL.revisionId)
+  })
+
   it('다른 통화의 개정은 선택지에 넣지 않는다', async () => {
     // Act
-    renderSelector(KRW, async () => [LATEST, revision({ revisionId: 'x', to: 'JPY' })])
+    renderSelector(KRW, async () => ({
+      items: [LATEST, revision({ revisionId: 'x', to: 'JPY' })],
+      organizationDefault: null,
+    }))
 
     // Assert
     await waitFor(() => expect(optionTexts()).toHaveLength(2))
@@ -223,7 +250,7 @@ describe('문맥 막대의 환율 기준(2C 6-4, Task 6.11)', () => {
           exportCsv: async () =>
             failure(new ApplicationError('RELEASE_NOT_FOUND', '사용하지 않는다.')),
           switchWorkloadSet: async (input) => success(input),
-          exchangeRates: { list: async () => [LATEST] },
+          exchangeRates: { list: async () => ({ items: [LATEST], organizationDefault: null }) },
         }}
         buildShareUrl={() => 'https://example.test/?s=shared'}
         download={() => undefined}

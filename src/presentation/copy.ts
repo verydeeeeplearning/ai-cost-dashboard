@@ -1025,6 +1025,7 @@ export const COPY = {
         `${provider} · ${rate} · 기준일 ${asOf}${stale ? '(7일 초과)' : ''}`,
       failed: '환율 목록을 불러오지 못했다. 이 견적의 선택은 그대로 유지한다.',
       userNoDate: '직접 입력한 환율은 기준일이 없다.',
+      organizationDefault: (label: string) => `조직 기본 환율 · ${label}`,
       stale: (asOf: string) => `선택한 환율의 기준일(${asOf})이 7일보다 오래되었다.`,
       applied: (applied: string, current: string) =>
         `이 견적의 적용 환율은 ${applied}이고, 현재 ECB 환율은 ${current}다.`,
