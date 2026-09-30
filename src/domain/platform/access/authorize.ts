@@ -19,8 +19,11 @@ export type Actor =
     }
   | {
       readonly kind: 'system'
-      /** auto_publish_policy는 등급 A 변경을 자동 발행하는 시스템 정책이다(2D 단계 5). */
-      readonly source: 'clerk_webhook' | 'reference_seed' | 'auto_publish_policy'
+      /**
+       * auto_publish_policy는 등급 A 변경을 자동 발행하는 시스템 정책이고(2D 단계 5), catalog_cron은 인증한 일일
+       * 가격 수집이다(2C 단계 4).
+       */
+      readonly source: 'clerk_webhook' | 'reference_seed' | 'auto_publish_policy' | 'catalog_cron'
     }
 
 export type AuthorizationResult =

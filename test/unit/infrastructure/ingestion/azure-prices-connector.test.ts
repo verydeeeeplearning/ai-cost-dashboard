@@ -254,6 +254,7 @@ describe('Azure 가격 어댑터(2C 4-2)', () => {
     expect(first.nextCursor).toBe('https://prices.azure.com/api/retail/prices?$filter=x&$skip=1000')
     expect(fetch.mock.calls[1]![0]).toBe(first.nextCursor)
     expect(second.nextCursor).toBeNull()
+    expect([first.evidence.sourceUrl, second.evidence.sourceUrl]).toEqual([BASE, BASE])
     expect(second.rows).toHaveLength(1)
   })
 

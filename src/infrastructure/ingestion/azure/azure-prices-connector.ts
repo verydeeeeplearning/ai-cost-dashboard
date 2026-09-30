@@ -82,7 +82,7 @@ export class AzurePricesConnector implements SourceConnector {
     const resolved = resolveDuplicates(entries)
     return {
       evidence: {
-        sourceUrl: response.url,
+        sourceUrl: response.evidenceUrl,
         contentType: 'application/json',
         bytes: response.bytes,
         observedAt: response.observedAt,

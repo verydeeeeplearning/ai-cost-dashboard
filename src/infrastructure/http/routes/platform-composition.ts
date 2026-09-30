@@ -11,7 +11,9 @@ import { DrizzleIdempotencyStore } from '@/infrastructure/db/repositories/idempo
 import { DrizzleUnitOfWork } from '@/infrastructure/db/unit-of-work'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import type { RouteHandler } from '@/infrastructure/http/route'
-import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
+import { CryptoIdGenerator, SystemClock } from '@/infrastructure/system/system-services'
+import { RegisteredSourceConnectors } from '@/infrastructure/ingestion/registered-source-connectors'
+import { createIngestionRoutes, type IngestionRouteId } from './ingestion-api'
 import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-input-parser'
 import { CsvResultExporter } from '@/infrastructure/export/csv-result-exporter'
 import { JsonResultExporter } from '@/infrastructure/export/json-result-exporter'
@@ -178,6 +180,27 @@ export function catalogManagementRoute(id: CatalogManagementRouteId): RouteHandl
   return (request, context) => {
     catalogRoutes ??= createCatalogManagementRoutes(catalogDependencies())
     return catalogRoutes[id](request, context)
+  }
+}
+
+let ingestionRoutes: ReturnType<typeof createIngestionRoutes> | null = null
+/**
+ * 수집 실행·재개·일일 예약 수집 경로(I2, I5, I6)의 구성이다. 예약 수집은 CRON_SECRET이 있고, Production 배포이며,
+ * INGESTION_CRON_ENABLED가 true일 때만 실행한다. 따라서 미리보기와 복원 확인 배포는 같은 키로도 수집하지 않는다.
+ */
+export function ingestionRoute(id: IngestionRouteId): RouteHandler {
+  return (request, context) => {
+    ingestionRoutes ??= createIngestionRoutes({
+      ...catalogDependencies(),
+      connectors: new RegisteredSourceConnectors(),
+      clock: new SystemClock(),
+      cron: {
+        secret: process.env.CRON_SECRET ?? null,
+        production: process.env.VERCEL_ENV === 'production',
+        enabled: process.env.INGESTION_CRON_ENABLED === 'true',
+      },
+    })
+    return ingestionRoutes[id](request, context)
   }
 }
 

@@ -1868,7 +1868,7 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 
 **RED**
 
-- [ ] Test 4.17: `test/integration/http/ingestion-cron.test.ts`. 잘못된 Bearer·미설정 키·preview·복원 비활성·같은 UTC 날짜 2회·오래된 partial 우선·일일 결과를 검증한다.
+- [x] Test 4.17: `test/integration/http/ingestion-cron.test.ts`. 잘못된 Bearer·미설정 키·preview·복원 비활성·같은 UTC 날짜 2회·오래된 partial 우선·일일 결과를 검증한다.
 
 **GREEN**
 
@@ -1876,7 +1876,7 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 
 **REFACTOR**
 
-- [ ] Task 4.19: 키 검증·로그·출처별 상태·불완전 범위를 정리하고, 실패한 출처 때문에 성공한 자료나 current를 삭제하지 않는다.
+- [x] Task 4.19: 키 검증·로그·출처별 상태·불완전 범위를 정리하고, 실패한 출처 때문에 성공한 자료나 current를 삭제하지 않는다.
 
 #### 4-7 상태·재시도 화면과 운영 자료
 
@@ -2764,3 +2764,8 @@ Overall: 14%(29/210). 계획 작성과 외부 공개 문서 조사는 구현 체
 - 4-5 GREEN(Task 4.15): `ExecuteSourceRun`(UC17)은 짧은 트랜잭션에서 lease를 얻고, 트랜잭션 밖에서 페이지를 조회·정규화한 뒤 다음 트랜잭션에서 체크포인트 저장(lease 확인·연장), 원문 근거, 후보를 함께 확정한다. 시간 예산은 240초이고, 다음 페이지를 시작하려면 30초(요청 20초와 저장 시간)가 남아 있어야 하며, 부족하면 확정한 페이지까지 partial(TIME_BUDGET_EXCEEDED)로 종료한다. lease는 60초이며 페이지를 확정할 때마다 연장한다. 커넥터 오류는 첫 페이지이면 failed, 확정한 페이지가 있으면 partial이고, 예상하지 못한 오류는 메시지를 저장하지 않고 SOURCE_UNEXPECTED_ERROR로 기록한다. `CreateIngestionRun`(UC15)은 출처·범위·파서 버전·요청 구분(멱등 키 또는 UTC 예약 날짜)으로 실행 키를 만들고, `ResumeSourceRun`(UC18)은 완료 실행을 다시 처리하지 않으며, 재시도할 수 없는 오류·파서 변경·비활성 출처는 INGESTION_NOT_RESUMABLE(409)로 거부한다. 유효 lease는 INGESTION_RUN_IN_PROGRESS(409)다.
 - 4-5 GREEN(저장소): `acquireLease`는 완료하지 않았고 lease가 없거나 만료한 실행만 running으로 바꾸며, partial·failed 실행의 완료 시각을 지운다. `commitCheckpoint`는 같은 lease 토큰이 유효할 때만 커서와 개수를 저장하고, `finishRun`은 lease 토큰을 주면 같은 lease의 실행만 종료한다. 마이그레이션은 추가하지 않았다(0008의 cursor·lease 열을 사용한다). 감사 동작 `ingestion.completed/partial/failed/resumed`를 추가했다.
 - 4-5 REFACTOR(Task 4.16): 중복 요청은 실행 키, 동시 실행은 lease, 같은 후보는 기존 후보 해시(실행·종류·논리 키·내용 해시의 고유 제약)로 처리한다. 별도 큐, 응답 뒤 계속 실행하는 메모리 작업, waitUntil 완료 보장은 사용하지 않는다. 유스케이스는 수집 전용 트랜잭션 포트(`IngestionTransactionalPorts`)에만 의존하고, 커넥터는 서버 등록부(`RegisteredSourceConnectors`)가 출처 행의 커넥터 종류로 만든다. 시험의 메모리 저장소는 `test/support/ingestion-fakes.ts`로 옮겼다. I2·I5 HTTP 경로와 구성 루트 연결은 4-6에서 Cron(I6)과 함께 추가한다.
+- 4-6 RED: `run-daily-collection.test.ts`(UC19)와 `test/integration/http/ingestion-cron.test.ts`(6개)는 유스케이스와 경로 모듈이 없어 불러오기 단계에서 실패했다. HTTP 시험의 첫 GREEN 실행에서는 3개가 INTEGRITY_VIOLATION으로 실패했다. 원인은 DB 제약 2가지였다. 먼저 원문 근거 주소는 쿼리를 허용하지 않으므로(`ck_source_evidence_url`), Azure 다음 페이지처럼 쿼리가 있는 주소를 저장할 수 없었다. 다음으로 응답 메타데이터의 허용 키는 status, contentType, etag, lastModified이므로, 머리글 이름(content-type, date)을 그대로 저장할 수 없었다. 따라서 HTTP 클라이언트가 근거용 주소(`evidenceUrl`, origin과 경로)와 허용 키 이름의 메타데이터를 반환하도록 고쳤다. 페이지는 근거의 page_index로 구분한다.
+- 4-6 GREEN: `RunDailyCollection`(UC19)은 이전 날짜의 끝나지 않은 실행(pending, partial, lease가 만료한 running)을 오래된 순서로 먼저 재개하고, 자동 수집을 등록한 공개 출처마다 UTC 날짜의 예약 실행을 만든다. 실행은 동시에 2개까지 진행하고, 남은 시간이 30초보다 적으면 새 실행을 시작하지 않고 not_started로 보고한다. 결과는 출처별 executed, already_completed, in_progress, not_started, error이며, 한 출처의 저장 오류는 다른 출처의 결과를 지우지 않는다. I2(`POST /api/ingestion/runs`)는 멱등 키를 실행 키에 사용하므로 재전송은 같은 실행을 200으로 반환하고 다시 수집하지 않으며, 새 실행은 요청 안에서 수집을 마친 결과를 201로 반환한다. I5(`POST /api/ingestion/runs/{runId}/resume`)는 UC18을 호출한다. I6(`GET /api/internal/ingestion/daily`)은 사용자 세션을 사용하지 않고 `Authorization: Bearer <CRON_SECRET>`만 인정하며, 키가 없으면 503, Bearer가 없거나 다르면 401, Production이 아니거나 `INGESTION_CRON_ENABLED`가 true가 아니면 503이다. 세 경로 모두 `maxDuration = 300`이다.
+- 4-6 GREEN(시스템 행위자): 예약 수집의 감사 행위자는 시스템 `catalog_cron`이다. 도메인 행위자 형식과 감사 표의 CHECK에 추가했고, 마이그레이션 0012(`0012_catalog_cron_actor.sql`)는 제약 1개만 교체한다.
+- 4-6 Task 4.18 남은 항목: `vercel.json`의 일일 Cron 등록(D5 기준 UTC 00시대, 예를 들어 `10 0 * * *`)과 Production 환경 변수 `CRON_SECRET`, `INGESTION_CRON_ENABLED=true` 등록은 사용자 승인 뒤 적용한다. 따라서 코드가 준비되어도 승인 전에는 예약 수집이 실행되지 않으며, Task 4.18은 미완료로 유지한다. 또한 0012의 운영 적용은 main 반영(운영 배포) 때 실행된다.
+- 4-6 REFACTOR(Task 4.19): Cron 키 비교는 SHA-256 해시의 시간 일정 비교를 사용하고, 오류 응답과 로그에 키를 포함하지 않는다. 실패한 출처는 해당 실행의 상태와 오류 코드만 바꾸며, 성공한 후보와 현재 가격 포인터를 삭제하거나 바꾸지 않는다. 불완전 범위는 partial의 커서와 not_started 실행으로 남아, 다음 호출이나 I5가 이어서 수집한다.

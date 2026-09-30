@@ -7,8 +7,15 @@ export const SOURCE_REQUEST_TIMEOUT_MS = 20_000
 /** 응답 1건의 원문 크기 한도(5MiB)다. */
 export const SOURCE_MAX_RESPONSE_BYTES = 5 * 1024 * 1024
 const USER_AGENT = 'ai-cost-dashboard-price-ingestion/1'
-/** 근거에 보관하는 응답 머리글이다. 쿠키, 내부 추적 값 같은 나머지 머리글은 보관하지 않는다. */
-const ALLOWED_METADATA = ['content-type', 'etag', 'last-modified', 'date'] as const
+/**
+ * 근거에 보관하는 응답 머리글과 메타데이터 키다. DB의 허용 키(status, contentType, etag, lastModified)와 같고, 쿠키,
+ * 내부 추적 값 같은 나머지 머리글은 보관하지 않는다.
+ */
+const ALLOWED_METADATA = [
+  ['content-type', 'contentType'],
+  ['etag', 'etag'],
+  ['last-modified', 'lastModified'],
+] as const
 
 export type FetchLike = (url: string, init?: RequestInit) => Promise<Response>
 /** 호스트 이름을 IP 주소 목록으로 해석한다. */
@@ -94,6 +101,8 @@ export function parseLosslessJson(text: string): unknown {
 /** 응답 원문과 근거에 보관할 허용 메타데이터다. */
 export interface SourceResponse {
   readonly url: string
+  /** 원문 근거에 기록하는 주소다. 쿼리 문자열과 사용자 정보를 제외한 origin과 경로다. */
+  readonly evidenceUrl: string
   readonly status: number
   readonly bytes: Uint8Array
   readonly byteLength: number
@@ -209,6 +218,7 @@ export class SourceHttpClient {
       const bytes = await this.readBody(response, controller.signal, safe)
       return Object.freeze({
         url: target.href,
+        evidenceUrl: safe,
         status: response.status,
         bytes,
         byteLength: bytes.byteLength,
@@ -366,10 +376,10 @@ function metadataOf(
   secrets: readonly string[],
 ): Record<string, string | number> {
   const metadata: Record<string, string | number> = { status: response.status }
-  for (const name of ALLOWED_METADATA) {
-    const value = response.headers.get(name)
+  for (const [header, key] of ALLOWED_METADATA) {
+    const value = response.headers.get(header)
     if (value === null || secrets.some((secret) => value.includes(secret))) continue
-    metadata[name] = value
+    metadata[key] = value
   }
   return metadata
 }

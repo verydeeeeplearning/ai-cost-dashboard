@@ -69,9 +69,17 @@ export function ingestionRunDto(run: IngestionRunRecord): IngestionRunDto {
 export class ExecuteSourceRun {
   constructor(private readonly dependencies: ExecuteSourceRunDependencies) {}
 
-  async execute(context: RequestContext, runId: string): Promise<IngestionRunDto> {
+  /** deadline을 주면 시간 예산과 deadline 중 이른 시각까지만 진행한다. 일일 수집은 요청 전체의 마감 시각을 전달한다. */
+  async execute(
+    context: RequestContext,
+    runId: string,
+    options: { readonly deadline?: Date } = {},
+  ): Promise<IngestionRunDto> {
     const { unitOfWork, connectors, ids } = this.dependencies
-    const deadline = this.now().getTime() + (this.dependencies.budgetMs ?? INGESTION_TIME_BUDGET_MS)
+    const deadline = Math.min(
+      this.now().getTime() + (this.dependencies.budgetMs ?? INGESTION_TIME_BUDGET_MS),
+      options.deadline?.getTime() ?? Number.POSITIVE_INFINITY,
+    )
     let lease: RunLease = { token: ids.next(), until: this.leaseUntil() }
     const started = await unitOfWork.run(async (tx) => {
       const run = await tx.ingestion.findRun(runId)

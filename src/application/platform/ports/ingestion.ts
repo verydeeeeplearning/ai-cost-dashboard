@@ -107,6 +107,15 @@ export interface IngestionRepository {
   listSources(scope: ReferenceScope): Promise<readonly CatalogSourceSummary[]>
   findRunByDedupKey(dedupKey: string): Promise<IngestionRunRecord | null>
   findRun(runId: string): Promise<IngestionRunRecord | null>
+  /**
+   * 범위의 끝나지 않은 실행을 오래된 순서로 반환한다. pending, partial, lease가 만료한 running 실행이며, 일일 수집이
+   * 오늘 실행보다 먼저 재개한다.
+   */
+  listUnfinishedRuns(
+    scope: ReferenceScope,
+    now: Date,
+    limit: number,
+  ): Promise<readonly IngestionRunRecord[]>
   insertRun(run: Omit<IngestionRunRecord, 'createdAt' | 'finishedAt'>): Promise<void>
   /**
    * 완료하지 않은 실행의 lease를 얻고 running으로 바꾼다. 다른 lease가 유효하면 얻지 못하고 null을 반환한다. 얻으면

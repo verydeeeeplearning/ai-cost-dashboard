@@ -108,6 +108,19 @@ export class MemoryIngestion {
     const store = this as MemoryIngestion
     const ingestion: Partial<IngestionRepository> = {
       findSource: async (id) => store.sources.get(id) ?? null,
+      listSources: async () =>
+        [...store.sources.values()].map((source) => ({ ...source, lastRun: null })),
+      listUnfinishedRuns: async (_scope, now, limit) =>
+        [...store.runs.values()]
+          .filter(
+            (run) =>
+              run.status === 'pending' ||
+              run.status === 'partial' ||
+              (run.status === 'running' && (run.lease === null || run.lease.until <= now)),
+          )
+          .sort((left, right) => left.createdAt.getTime() - right.createdAt.getTime())
+          .slice(0, limit)
+          .map((run) => ({ ...run })),
       findRunByDedupKey: async (key) => {
         const run = [...store.runs.values()].find((item) => item.dedupKey === key)
         return run === undefined ? null : { ...run }
@@ -210,7 +223,7 @@ export function priceRow(rate: string, location: string): SourcePriceRow {
 export function page(cursor: string | null, next: string | null, rows = 1): SourcePage {
   return {
     evidence: {
-      sourceUrl: `https://prices.example.com/p?${cursor ?? 'first'}`,
+      sourceUrl: `https://prices.example.com/p/${cursor ?? 'first'}`,
       contentType: 'application/json',
       bytes: new TextEncoder().encode(`{"page":"${cursor ?? 'first'}"}`),
       observedAt: CONTEXT.now,

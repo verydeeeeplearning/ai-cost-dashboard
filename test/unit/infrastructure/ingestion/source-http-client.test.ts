@@ -122,9 +122,10 @@ describe('등록 출처의 주소 검사(2C 4-1)', () => {
     expect(new TextDecoder().decode(response.bytes)).toBe('{"Items":[]}')
     expect(response.byteLength).toBe(12)
     expect(response.observedAt.toISOString()).toBe('2026-09-30T00:00:00.000Z')
+    expect(response.evidenceUrl).toBe('https://prices.example.com/api/retail/prices')
     expect(response.metadata).toEqual({
       status: 200,
-      'content-type': 'application/json; charset=utf-8',
+      contentType: 'application/json; charset=utf-8',
       etag: '"v1"',
     })
   })

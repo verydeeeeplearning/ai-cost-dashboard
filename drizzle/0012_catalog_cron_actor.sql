@@ -1,0 +1,2 @@
+ALTER TABLE "audit_events" DROP CONSTRAINT "ck_audit_events_actor";--> statement-breakpoint
+ALTER TABLE "audit_events" ADD CONSTRAINT "ck_audit_events_actor" CHECK (("audit_events"."actor_kind" = 'user' and "audit_events"."actor_user_id" is not null and "audit_events"."actor_source" is null) or ("audit_events"."actor_kind" = 'system' and "audit_events"."actor_user_id" is null and "audit_events"."actor_source" in ('clerk_webhook','reference_seed','auto_publish_policy','catalog_cron')));

@@ -210,6 +210,18 @@ export class DrizzleIngestionRepository implements IngestionRepository {
     return result.rows[0] ? runOf(result.rows[0] as unknown as RunRow) : null
   }
 
+  async listUnfinishedRuns(
+    scope: ReferenceScope,
+    now: Date,
+    limit: number,
+  ): Promise<readonly IngestionRunRecord[]> {
+    const result = await this.database.execute(sql`select * from ingestion_runs
+      where scope_key=${scopeKeyOf(scope)} and (status in ('pending','partial')
+        or (status='running' and (lease_until is null or lease_until<=${now})))
+      order by created_at, id limit ${limit}`)
+    return result.rows.map((row) => runOf(row as unknown as RunRow))
+  }
+
   async insertRun(run: Omit<IngestionRunRecord, 'createdAt' | 'finishedAt'>): Promise<void> {
     await this.database.execute(sql`insert into ingestion_runs
       (id,source_id,scope_key,organization_id,trigger,dedup_key,parser_version,status,page_count,record_count,last_error_code,request_id,created_by)
