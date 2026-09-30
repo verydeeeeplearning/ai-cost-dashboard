@@ -48,6 +48,14 @@ interface ReleaseDataBody {
   readonly contentHashes?: { readonly release?: unknown; readonly catalog?: unknown }
 }
 
+/** P1 목록의 항목이다. 철회한 버전은 withdrawal에 대체 버전을 기록한다. */
+interface ReleaseListItem {
+  readonly releaseId: string
+  readonly title: string
+  readonly publishedAt?: string
+  readonly withdrawal?: { readonly replacementReleaseId: string } | null
+}
+
 const unavailable = () =>
   new ApplicationError('REFERENCE_DATA_UNAVAILABLE', '가격 버전 자료를 불러오지 못했다.')
 const invalid = () =>
@@ -87,7 +95,10 @@ export class HttpReferenceData implements ReferenceDataRepository, ModelCatalogR
   }
 
   async listReleases(): Promise<readonly ReleaseSummary[]> {
-    const response = await this.fetch('/api/catalog/releases?limit=100').catch(() => null)
+    // 철회한 버전을 선택한 시나리오도 철회 상태와 대체 버전을 표시해야 하므로, 철회한 버전을 함께 조회한다.
+    const response = await this.fetch(
+      '/api/catalog/releases?limit=100&includeWithdrawn=true',
+    ).catch(() => null)
     const items = (response?.body as { items?: unknown } | undefined)?.items
     if (response?.status !== 200 || !Array.isArray(items)) {
       if (this.options.fallback !== undefined)
@@ -95,11 +106,14 @@ export class HttpReferenceData implements ReferenceDataRepository, ModelCatalogR
       throw unavailable()
     }
     return Object.freeze(
-      items.map((item: { releaseId: string; title: string; publishedAt?: string }) =>
+      items.map((item: ReleaseListItem) =>
         Object.freeze({
           releaseId: item.releaseId,
           title: item.title,
           priceAsOf: item.publishedAt?.slice(0, 10) ?? '',
+          ...(item.withdrawal == null
+            ? {}
+            : { withdrawal: { replacementReleaseId: item.withdrawal.replacementReleaseId } }),
         }),
       ),
     )

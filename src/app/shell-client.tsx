@@ -15,6 +15,11 @@ const barServices: ContextBarServices = {
   exportCsv: (input: ScenarioInput) => container.exportResultCsv.execute(input),
   switchWorkloadSet: (input: ScenarioInput, workloadSetId: string) =>
     container.switchWorkloadSet.execute(input, workloadSetId),
+  referenceVersions: {
+    listVersions: () => container.listReferenceVersions.execute(),
+    changeVersion: (input: ScenarioInput, releaseId: string) =>
+      container.changeReferenceVersion.execute(input, releaseId),
+  },
 }
 
 const libraryServices: ScenarioLibraryServices = {
@@ -67,7 +72,7 @@ export function NavRailClient({ authEnabled = false }: { readonly authEnabled?: 
 
 /** 문맥 막대에 현재 시나리오, 시나리오 변경, 시나리오 불러오기, 유스케이스를 연결한다. */
 export function ContextBarClient({ authEnabled = false }: { readonly authEnabled?: boolean }) {
-  const { state, setScenario, replaceScenario } = useScenarioStore()
+  const { state, setScenario, replaceScenario, dirty } = useScenarioStore()
   const library = useMemo(
     () => ({ services: libraryServices, onLoad: replaceScenario }),
     [replaceScenario],
@@ -79,6 +84,9 @@ export function ContextBarClient({ authEnabled = false }: { readonly authEnabled
       onScenarioChange={setScenario}
       buildShareUrl={buildShareUrl}
       library={library}
+      unsavedChanges={dirty}
+      // 로그인 기능이 없는 배포는 계약 가격을 읽을 수 없다. 로그인 기능이 있으면 조직 자료 조회(P15)가 권한을 확인한다.
+      contractAccess={authEnabled ? 'signed_in' : 'signed_out'}
       {...(authEnabled ? { accountArea: <AuthArea /> } : {})}
       {...(authEnabled
         ? { platform: { render: (record) => <PlatformScenarioControls client={record} /> } }

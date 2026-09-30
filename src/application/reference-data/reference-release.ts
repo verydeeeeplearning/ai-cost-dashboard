@@ -320,4 +320,6 @@ export interface ReleaseSummary {
   readonly releaseId: string
   readonly title: string
   readonly priceAsOf: string
+  /** 철회한 버전의 대체 버전이다. 철회하지 않은 버전과 번들 버전에는 없다. */
+  readonly withdrawal?: { readonly replacementReleaseId: string }
 }

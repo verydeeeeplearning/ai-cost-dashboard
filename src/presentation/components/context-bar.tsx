@@ -30,13 +30,23 @@ import {
 } from '@/presentation/view-models/screen-result'
 import styles from './context-bar.module.css'
 import { downloadFile } from './download-file'
+import {
+  ReferenceVersionField,
+  type ContractAccess,
+  type ReferenceVersionServices,
+} from './reference-version-field'
 import { ScenarioLibrary, type ScenarioLibraryConnection } from './scenario-library'
 import { useBarOffset } from './use-bar-offset'
 
 /** 환율 입력 형식이다. 0보다 큰 10진 숫자이고, 소수점 이하는 12자리까지다. */
 const RATE_PATTERN = /^\d+(\.\d{1,12})?$/
 
-/** 문맥 막대가 사용하는 유스케이스다. 계산 실행 기록과 CSV 파일을 만들고, 견적 방식을 바꾼다. */
+export type { ContractAccess, ReferenceVersionServices } from './reference-version-field'
+
+/**
+ * 문맥 막대가 사용하는 유스케이스다. 계산 실행 기록과 CSV 파일을 만들고, 견적 방식을 바꾼다. 버전 유스케이스가 있으면
+ * 기준정보 버전을 선택할 수 있다.
+ */
 export interface ContextBarServices {
   readonly calculateScenario: (input: ScenarioInput) => Promise<Result<ScenarioOverviewDto>>
   readonly exportCsv: (input: ScenarioInput) => Promise<Result<ExportedFile>>
@@ -44,6 +54,7 @@ export interface ContextBarServices {
     input: ScenarioInput,
     workloadSetId: string,
   ) => Promise<Result<ScenarioInput>>
+  readonly referenceVersions?: ReferenceVersionServices
 }
 
 export interface ContextBarClientRecord {
@@ -63,6 +74,10 @@ interface ContextBarProps {
   /** 인증 서비스의 계정 영역이다. Presentation 계층은 Clerk에 의존하지 않는다. */
   readonly accountArea?: ReactNode
   readonly platform?: { readonly render: (record: ContextBarClientRecord | undefined) => ReactNode }
+  /** 저장하지 않은 입력이 있는지 여부다. 있으면 기준정보 버전을 바꾸기 전에 확인을 받는다. */
+  readonly unsavedChanges?: boolean
+  /** 계약 가격 사용 가능 여부다. 지정하지 않으면 로그인한 상태로 본다. */
+  readonly contractAccess?: ContractAccess
 }
 
 interface Calculated {
@@ -85,6 +100,8 @@ export function ContextBar({
   library,
   accountArea,
   platform,
+  unsavedChanges = false,
+  contractAccess = 'signed_in',
 }: ContextBarProps) {
   const scenario = state.status === 'ready' ? state.scenario : undefined
   const [calculated, setCalculated] = useState<Calculated>()
@@ -129,6 +146,8 @@ export function ContextBar({
           lastOverview={lastOverview}
           services={services}
           notices={notices}
+          unsavedChanges={unsavedChanges}
+          contractAccess={contractAccess}
           {...(onScenarioChange === undefined ? {} : { onScenarioChange })}
         />
       )}
@@ -168,6 +187,8 @@ interface ScenarioFactsProps {
   readonly lastOverview: ScenarioOverviewDto | undefined
   readonly services: ContextBarServices
   readonly notices: Notices
+  readonly unsavedChanges: boolean
+  readonly contractAccess: ContractAccess
   readonly onScenarioChange?: (scenario: ScenarioInput) => void
 }
 
@@ -177,6 +198,8 @@ function ScenarioFacts({
   lastOverview,
   services,
   notices,
+  unsavedChanges,
+  contractAccess,
   onScenarioChange,
 }: ScenarioFactsProps) {
   const copy = COPY.contextBar
@@ -200,7 +223,19 @@ function ScenarioFacts({
 
   return (
     <dl className={styles.facts}>
-      <Fact label={copy.release} value={record?.releaseTitle ?? copy.pending} />
+      {services.referenceVersions === undefined ? (
+        <Fact label={copy.release} value={record?.releaseTitle ?? copy.pending} />
+      ) : (
+        <ReferenceVersionField
+          scenario={state.scenario}
+          releaseTitle={record?.releaseTitle}
+          services={services.referenceVersions}
+          notices={notices}
+          unsavedChanges={unsavedChanges}
+          contractAccess={contractAccess}
+          {...(onScenarioChange === undefined ? {} : { onScenarioChange })}
+        />
+      )}
       <WorkloadSetField
         scenario={state.scenario}
         overview={overview}

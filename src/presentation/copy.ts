@@ -883,6 +883,42 @@ export const COPY = {
     workloadSetHint:
       '견적 방식을 바꾸면 업무 조건, 직원 수, 선택 조합, 기준안을 그 방식의 기준값으로 바꾼다.',
     switchFailed: (code: string) => `견적 방식을 바꾸지 못했다(${code}).`,
+    /** 기준정보 버전 옆에 표시하는 상태다. 자세한 설명은 선택 칸의 설명(versionHint)으로 알린다. */
+    versionStatus: {
+      current: '현재 버전',
+      newer: '새 가격 버전 있음',
+      withdrawn: '철회된 버전',
+      unavailable: '목록 조회 실패',
+      contract: '계약 가격',
+      contract_signed_out: '로그인 필요',
+      unlisted: '목록에 없는 버전',
+    },
+    versionHint: {
+      current: '새 견적과 같은 현재 기준정보 버전으로 계산한다.',
+      newer: (title: string) =>
+        `새 견적의 기본 버전은 ${title}이다. 버전을 바꾸기 전까지 선택한 버전으로 계속 계산한다.`,
+      withdrawn: (title: string) =>
+        `선택한 버전은 철회되었고, 대체 버전은 ${title}이다. 버전을 바꾸기 전까지 선택한 버전으로 계속 계산한다.`,
+      unavailable:
+        '버전 목록을 불러오지 못했다. 따라서 버전을 바꿀 수 없고, 현재 버전의 자료로 계속 계산한다.',
+      contract: '조직 계약 가격을 적용한 버전으로 계산한다.',
+      contractSignedOut:
+        '계약 가격은 로그인한 조직 구성원만 사용할 수 있다. 로그인하거나 공개 버전을 선택해야 계산할 수 있다.',
+      unlisted: '버전 목록에 없는 버전이다. 선택한 버전의 자료로 계속 계산한다.',
+    },
+    versionConfirm: {
+      label: '기준정보 버전 변경 확인',
+      target: (title: string) => `기준정보 버전을 다음 버전으로 바꾼다: ${title}.`,
+      unsaved:
+        '저장하지 않은 입력이 있다. 버전을 바꾸면 현재 입력을 새 버전의 가격으로 다시 계산한다.',
+      reset: (count: number) =>
+        `새 버전에 없는 항목 ${count}개가 있다. 따라서 모든 입력을 새 버전의 기본값으로 바꾼다.`,
+      contractCleared: '또한 공개 버전을 바꾸면 계약 가격 선택을 해제한다.',
+      confirm: '버전 바꾸기',
+      cancel: '취소',
+    },
+    versionChanged: (title: string) => `기준정보 버전을 바꿨다: ${title}`,
+    versionChangeFailed: (code: string) => `기준정보 버전을 바꾸지 못했다(${code}).`,
     displayCurrency: '표시 통화',
     displayCurrencyHint:
       '결과 금액을 선택한 통화로 환산해 표시한다. 입력 칸의 금액은 기준정보 통화로 입력한다.',

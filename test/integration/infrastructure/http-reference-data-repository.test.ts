@@ -166,6 +166,43 @@ describe('HTTP 기준정보 저장소(3-2)', () => {
     expect(calls).toHaveLength(3)
   })
 
+  it('버전 목록은 철회한 버전과 대체 버전을 함께 조회한다(3-3)', async () => {
+    // Arrange
+    const { calls, fetchJson } = fetcher({
+      '/api/catalog/releases?limit=100&includeWithdrawn=true': ok({
+        items: [
+          {
+            releaseId: 'p2',
+            title: '9월 가격',
+            publishedAt: '2026-09-30T00:00:00Z',
+            withdrawal: null,
+          },
+          {
+            releaseId: 'p1',
+            title: '8월 가격',
+            publishedAt: '2026-08-31T00:00:00Z',
+            withdrawal: { reason: '오류', withdrawnAt: '2026-09-30', replacementReleaseId: 'p2' },
+          },
+        ],
+      }),
+    })
+
+    // Act
+    const releases = await new HttpReferenceData({ fetchJson, hasher }).listReleases()
+
+    // Assert
+    expect(releases).toEqual([
+      { releaseId: 'p2', title: '9월 가격', priceAsOf: '2026-09-30' },
+      {
+        releaseId: 'p1',
+        title: '8월 가격',
+        priceAsOf: '2026-08-31',
+        withdrawal: { replacementReleaseId: 'p2' },
+      },
+    ])
+    expect(calls).toEqual(['/api/catalog/releases?limit=100&includeWithdrawn=true'])
+  })
+
   it('조직 문맥이 있으면 공개 자료에 없는 버전을 같은 조직의 계약 자료(P15)에서 읽는다', async () => {
     // Arrange
     const contract = 'pub-20260930-c1'

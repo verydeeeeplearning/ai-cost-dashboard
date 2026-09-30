@@ -18,6 +18,10 @@ import { ListScenarios } from '@/application/use-cases/list-scenarios'
 import { LoadScenario } from '@/application/use-cases/load-scenario'
 import { RunOptimizationExperiments } from '@/application/use-cases/run-optimization-experiments'
 import { SaveScenario } from '@/application/use-cases/save-scenario'
+import {
+  ChangeReferenceVersion,
+  ListReferenceVersions,
+} from '@/application/use-cases/reference-versions'
 import { SwitchWorkloadSet } from '@/application/use-cases/switch-workload-set'
 import { CsvResultExporter } from '@/infrastructure/export/csv-result-exporter'
 import { JsonResultExporter } from '@/infrastructure/export/json-result-exporter'
@@ -48,6 +52,8 @@ import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-wo
 export interface Container {
   readonly createDefaultScenario: CreateDefaultScenario
   readonly switchWorkloadSet: SwitchWorkloadSet
+  readonly listReferenceVersions: ListReferenceVersions
+  readonly changeReferenceVersion: ChangeReferenceVersion
   readonly calculateScenario: CalculateScenario
   readonly buildDeploymentMix: BuildDeploymentMix
   readonly composeDecisionSummary: ComposeDecisionSummary
@@ -119,6 +125,8 @@ export function createContainer(options: ContainerOptions = {}): Container {
   return Object.freeze({
     createDefaultScenario: new CreateDefaultScenario({ referenceData }),
     switchWorkloadSet: new SwitchWorkloadSet({ referenceData }),
+    listReferenceVersions: new ListReferenceVersions({ referenceData }),
+    changeReferenceVersion: new ChangeReferenceVersion({ referenceData }),
     calculateScenario: new CalculateScenario(dependencies),
     buildDeploymentMix: new BuildDeploymentMix(dependencies),
     composeDecisionSummary: new ComposeDecisionSummary(dependencies),

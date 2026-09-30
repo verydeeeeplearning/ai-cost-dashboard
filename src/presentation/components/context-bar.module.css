@@ -355,3 +355,57 @@
     display: none;
   }
 }
+
+.version {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+}
+
+.versionStatus {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* 새 버전, 철회, 조회 실패, 로그인 필요 상태는 강조 색으로 표시한다. */
+.versionStatus:is(
+  [data-version-status='newer'],
+  [data-version-status='withdrawn'],
+  [data-version-status='unavailable'],
+  [data-version-status='contract_signed_out']
+) {
+  color: var(--accent-ink);
+}
+
+/* 버전 변경 확인 창이다. 막대 아래에 겹쳐 표시하므로 막대 높이를 바꾸지 않는다. */
+.versionConfirm {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: var(--page-gutter);
+  z-index: 30;
+  display: grid;
+  gap: 8px;
+  width: min(480px, calc(100vw - 2 * var(--page-gutter)));
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
+  font-weight: 400;
+}
+
+.versionConfirmText {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+.versionConfirmActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
