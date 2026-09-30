@@ -12,6 +12,13 @@ import {
   PrepareBillingImport,
   type PreparedBillingImport,
 } from '@/application/platform/use-cases/billing/prepare-billing-import'
+import type { BillingConnectionRegistry } from '@/application/platform/ports/billing-connections'
+import {
+  CreateBillingConnection,
+  ListBillingConnections,
+  UpdateBillingConnection,
+  requireBillingConnection,
+} from '@/application/platform/use-cases/billing/billing-connections'
 import { ConfirmBillingImport } from '@/application/platform/use-cases/billing/confirm-billing-import'
 import { requireBillingImport } from '@/application/platform/use-cases/billing/billing-import-detail'
 import {
@@ -33,12 +40,14 @@ import {
   type RouteHandler,
 } from '@/infrastructure/http/route'
 
-export type BillingApiRouteId = 'M5' | 'M5L' | 'M6' | 'M7' | 'M8'
+export type BillingApiRouteId = 'M1' | 'M2' | 'M3' | 'M5' | 'M5L' | 'M6' | 'M7' | 'M8'
 
 export interface BillingApiDependencies extends MutationRouteDependencies<BillingTransactionalPorts> {
   readonly unitOfWork: UnitOfWork<BillingTransactionalPorts>
   readonly ids: IdGenerator
   readonly hasher: ByteHasher
+  /** 청구 연결의 서버 등록부다. 없으면 등록한 연결이 없는 것으로 본다. */
+  readonly billingRegistry?: BillingConnectionRegistry
 }
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -65,6 +74,22 @@ const confirmBody = z.strictObject({
   selectedRows: z.array(z.number().int().positive()).max(5000).optional(),
 })
 const rejectBody = z.strictObject({ reason: z.string().max(500) })
+const dimensions = z.array(z.string().max(40)).max(10)
+const connectionBody = z.strictObject({
+  alias: z.string().max(63),
+  externalAccountId: z.string().max(200),
+  allowedDimensions: dimensions.default([]),
+})
+const connectionPatch = z.strictObject({
+  expectedVersion: z.number().int().positive(),
+  enabled: z.boolean().optional(),
+  allowedDimensions: dimensions.optional(),
+})
+/** 등록한 연결이 없는 등록부다. 서버 등록부를 주입하지 않은 시험과 배포에서 사용한다. */
+const EMPTY_REGISTRY: BillingConnectionRegistry = {
+  find: () => null,
+  liveSyncAllowed: () => false,
+}
 
 /**
  * 조직 실적 배치 경로다(2C 7-3·7-4). M5는 CSV를 미리보기 배치로 등록하고(청구 관리 권한), M5L은 배치 목록, M6은 배치 상세와
@@ -78,6 +103,11 @@ export function createBillingApiRoutes(
   const lister = new ListBillingImports(dependencies.unitOfWork)
   const confirmer = new ConfirmBillingImport(dependencies.unitOfWork)
   const rejecter = new RejectBillingImport(dependencies.unitOfWork)
+  const registry = dependencies.billingRegistry ?? EMPTY_REGISTRY
+  const connectionDeps = { unitOfWork: dependencies.unitOfWork, registry, ids: dependencies.ids }
+  const createConnection = new CreateBillingConnection(connectionDeps)
+  const listConnections = new ListBillingConnections(connectionDeps)
+  const updateConnection = new UpdateBillingConnection(connectionDeps)
   const now = () => dependencies.requestNow?.() ?? new Date()
   const readContext = async (ctx: RouteContext): Promise<RequestContext> => {
     const actor = await dependencies.currentActor.current()
@@ -94,6 +124,64 @@ export function createBillingApiRoutes(
   const noStore = { 'Cache-Control': 'private, no-store' }
 
   return {
+    M1: defineRoute(
+      {
+        method: 'GET',
+        route: '/api/organizations/:organizationId/billing/connections',
+        requires: ['database', 'auth'],
+        handle: async (ctx) => ({
+          status: 200,
+          body: await listConnections.execute(await readContext(ctx), organizationParam(ctx)),
+          headers: noStore,
+        }),
+      },
+      dependencies,
+    ),
+    M2: defineMutationRoute<z.infer<typeof connectionBody>, BillingTransactionalPorts>(
+      {
+        method: 'POST',
+        route: '/api/organizations/:organizationId/billing/connections',
+        schema: connectionBody,
+        authorizeReplay: (ctx) =>
+          requireOrganization(txOf(ctx), ctx, organizationParam(ctx), 'billing.manage'),
+        handle: async (ctx) => ({
+          status: 201,
+          body: await createConnection.execute(
+            requestContext(ctx),
+            organizationParam(ctx),
+            ctx.body,
+            ctx.transaction,
+          ),
+        }),
+      },
+      dependencies,
+    ),
+    M3: defineMutationRoute<z.infer<typeof connectionPatch>, BillingTransactionalPorts>(
+      {
+        method: 'PATCH',
+        route: '/api/billing/connections/:connectionId',
+        schema: connectionPatch,
+        authorizeReplay: (ctx) =>
+          requireBillingConnection(txOf(ctx), ctx, idParam(ctx, 'connectionId'), 'billing.manage'),
+        handle: async (ctx) => {
+          const { enabled, allowedDimensions, expectedVersion } = ctx.body
+          return {
+            status: 200,
+            body: await updateConnection.execute(
+              requestContext(ctx),
+              idParam(ctx, 'connectionId'),
+              {
+                expectedVersion,
+                ...(enabled === undefined ? {} : { enabled }),
+                ...(allowedDimensions === undefined ? {} : { allowedDimensions }),
+              },
+              ctx.transaction,
+            ),
+          }
+        },
+      },
+      dependencies,
+    ),
     M5: defineMutationRoute<z.infer<typeof importBody>, BillingTransactionalPorts>(
       {
         method: 'POST',

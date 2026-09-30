@@ -29,6 +29,7 @@ import { DrizzleIngestionRepository } from './repositories/ingestion-repository'
 import { DrizzleFxRevisionStore } from './repositories/fx-revision-store'
 import { DrizzleFxPolicyStore } from './repositories/fx-policy-store'
 import { DrizzleBillingRepository } from './repositories/billing-repository'
+import { DrizzleBillingConnectionRepository } from './repositories/billing-connection-repository'
 
 /** 한 업무의 조직 변경, 감사 기록, 멱등 완료를 같은 DB 트랜잭션에 묶는다. */
 export class DrizzleUnitOfWork implements UnitOfWork<BillingTransactionalPorts> {
@@ -59,6 +60,7 @@ export class DrizzleUnitOfWork implements UnitOfWork<BillingTransactionalPorts> 
         fxRevisions: new DrizzleFxRevisionStore(db),
         fxPolicies: new DrizzleFxPolicyStore(db),
         billing: new DrizzleBillingRepository(db),
+        billingConnections: new DrizzleBillingConnectionRepository(db),
         changeSets: new DrizzleChangeSetRepository(db),
         publications: new DrizzleCatalogPublicationWriter(db),
         audit: new DrizzleAuditLog(db),

@@ -71,3 +71,26 @@ export interface BillingImportListDto {
   readonly items: readonly BillingImportSummaryDto[]
   readonly nextCursor: string | null
 }
+
+/** 청구 연결의 응답이다(M1~M3). 키 원문과 환경 변수 이름은 포함하지 않는다. */
+export interface BillingConnectionDto {
+  readonly id: string
+  readonly alias: string
+  readonly provider: string
+  readonly externalAccountId: string
+  readonly allowedDimensions: readonly string[]
+  readonly enabled: boolean
+  readonly version: number
+  /** 운영자가 서버에 키를 설정했는지다. */
+  readonly credentialConfigured: boolean
+  readonly lastCheckedAt: string | null
+  readonly lastSuccessAt: string | null
+  readonly lastErrorCode: string | null
+  readonly createdAt: string
+}
+
+export interface BillingConnectionListDto {
+  readonly items: readonly BillingConnectionDto[]
+  /** 이 배포에서 실제 공급업체 API 수집을 허용하는지다. 미리보기 배포는 false다. */
+  readonly liveSyncAllowed: boolean
+}

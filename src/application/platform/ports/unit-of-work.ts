@@ -8,6 +8,7 @@ import type { IngestionRepository } from './ingestion'
 import type { FxPolicyStore, FxRevisionRepository, FxRevisionStore } from './fx-revisions'
 import type { ChangeSetRepository } from './change-sets'
 import type { BillingRepository } from './billing'
+import type { BillingConnectionRepository } from './billing-connections'
 import type { CatalogPublicationWriter } from './catalog-publication-writer'
 import type { ActivityReader } from './activity-reader'
 import type { BudgetBaselineRepository } from './budget-baselines'
@@ -82,6 +83,7 @@ export interface CatalogTransactionalPorts extends ProjectTransactionalPorts, Fx
 /** 조직 실적의 가져오기·확정·매핑·예산 대비 실적이 사용하는 트랜잭션 포트다(2C 7-2). */
 export interface BillingTransactionalPorts extends CatalogTransactionalPorts {
   readonly billing: BillingRepository
+  readonly billingConnections: BillingConnectionRepository
 }
 
 export interface IngestionTransactionalPorts extends TransactionalPorts {

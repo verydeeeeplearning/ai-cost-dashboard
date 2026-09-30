@@ -94,6 +94,16 @@ export const AUDIT_ACTION_SPECS = {
     'replacedImportIds',
   ]),
   'billing.import_rejected': spec('billing_import', ['rows']),
+  'billing.connection_created': spec('billing_connection', [
+    'alias',
+    'provider',
+    'externalAccountId',
+  ]),
+  'billing.connection_changed': spec('billing_connection', [
+    'enabled',
+    'allowedDimensions',
+    'version',
+  ]),
 } as const satisfies Readonly<Record<string, AuditActionSpecification>>
 
 export type AuditAction = keyof typeof AUDIT_ACTION_SPECS

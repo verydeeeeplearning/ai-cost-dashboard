@@ -35,6 +35,7 @@ import {
 } from '@/infrastructure/reference-data/bundled-benchmarks'
 import type { IngestionGroupSettings } from './ingestion-api'
 import { createBenchmarkRoutes, type BenchmarkRouteId } from './benchmarks-api'
+import { EnvBillingConnectionRegistry } from '@/infrastructure/billing/connection-registry'
 import {
   createBillingApiRoutes,
   type BillingApiDependencies,
@@ -143,6 +144,7 @@ function billingDependencies(): BillingApiDependencies {
     requestNow: () => new Date(),
     ids: new CryptoIdGenerator(),
     hasher,
+    billingRegistry: new EnvBillingConnectionRegistry(process.env),
     ...(database.ok
       ? { idempotency: { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher } }
       : {}),

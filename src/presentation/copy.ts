@@ -71,6 +71,8 @@ export const AUDIT_ACTION_LABELS = {
   'billing.import_created': '실적 파일 미리보기 등록',
   'billing.import_confirmed': '실적 배치 확정',
   'billing.import_rejected': '실적 배치 반려',
+  'billing.connection_created': '청구 연결 추가',
+  'billing.connection_changed': '청구 연결 변경',
   'catalog.change_set_created': '가격 변경 세트 생성',
   'catalog.change_set_updated': '가격 변경 세트 수정',
   'catalog.validated': '가격 변경 검증',

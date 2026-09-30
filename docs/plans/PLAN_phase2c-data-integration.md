@@ -2190,15 +2190,15 @@ DB 발행으로 이전할 때 번들 스냅숏을 고정한 형식 4 시나리�
 
 **RED**
 
-- [ ] Test 7.13: `test/unit/infrastructure/billing/connection-registry.test.ts`·`test/integration/http/billing-connections.test.ts`. 임의 env 참조·다른 조직 alias·계정·필터·미설정·preview·활성 변경·키 반사를 검증한다.
+- [x] Test 7.13: `test/unit/infrastructure/billing/connection-registry.test.ts`·`test/integration/http/billing-connections.test.ts`. 임의 env 참조·다른 조직 alias·계정·필터·미설정·preview·활성 변경·키 반사를 검증한다.
 
 **GREEN**
 
-- [ ] Task 7.14: 서버 등록부와 UC32~UC33·M1~M3을 추가한다. 연결 DTO에 키·변수 원문을 반환하지 않고, 운영자만 실제 자격을 등록한다.
+- [x] Task 7.14: 서버 등록부와 UC32~UC33·M1~M3을 추가한다. 연결 DTO에 키·변수 원문을 반환하지 않고, 운영자만 실제 자격을 등록한다.
 
 **REFACTOR**
 
-- [ ] Task 7.15: 역할·조직·연결 범위를 1곳에서 확인하고, 가격용 public connector와 고객 비용 connector의 자격을 분리한다.
+- [x] Task 7.15: 역할·조직·연결 범위를 1곳에서 확인하고, 가격용 public connector와 고객 비용 connector의 자격을 분리한다.
 
 #### 7-6 OpenAI 비용·사용량 API
 
@@ -2858,3 +2858,6 @@ Overall: 68%(Test·Task 체크박스 113/166, 2026-09-30 갱신). 계획 작성�
 - 7-4 RED(Test 7.10): PGlite 통합 시험(`billing-confirmation.test.ts`)은 완전 확정과 날짜별 포인터, 행 문제의 전체 확정 거부와 정상 행만의 부분 확정, 겹친 기간의 대체 명시·예상 배치 변경·이전 배치 보존, 부분 자료의 완전 자료 대체 거부와 비용 종류별 자료 분리, 월별 자료의 일별 포인터 대체, 파일 해시 불일치·확정 뒤 재처리·반려 사유와 권한을 확인한다. HTTP 시험에는 M7의 멱등 재요청, 409 `ACTUAL_SOURCE_OVERLAP`의 현재 배치 ID, M8 반려를 추가했다. 두 시험은 유스케이스와 경로가 없어 실패했다.
 - 7-4 GREEN(Task 7.11): `ConfirmBillingImport`(UC37, M7)와 `RejectBillingImport`(UC38, M8)를 추가했다. 포인터는 포함한 행이 있는 기간(일별은 날짜, 월별은 달)마다 만들므로, 행이 없는 날은 포인터가 없고 7-8의 비교에서 자료 없음으로 구분한다. 계획의 M7 본문 `expectedCurrentImportId`(1개)는 `expectedCurrentImportIds`(배열)로 바꿨다. 새 배치의 기간이 여러 현재 배치와 겹칠 수 있기 때문이다. 겹침 확인은 자료 키(조직·공급업체·계정·레코드 종류·비용 종류)가 같으면 CSV와 API를 구분하지 않으므로, 같은 기간의 CSV와 API 자료는 대체를 명시하기 전까지 함께 사용하지 않는다. 비용 종류가 다른 자료는 자료 키가 달라 서로 대체하지 않으며, 7-8의 비교가 1개 비용 종류만 선택한다.
 - 7-4 REFACTOR(Task 7.12): 대체 규칙(예상 배치 비교, 대체 명시, 부분 자료 제한, generation 증가)을 도메인 순수 함수 `planDatasetReplacement`로 옮기고 단위 시험을 추가했다. 7-6의 API 동기화 확정도 같은 함수를 사용한다. 이전 배치와 행은 수정·삭제하지 않고 포인터만 바꾸며, DB 트리거가 이를 강제한다.
+- 7-5 RED(Test 7.13): 등록부 단위 시험(`connection-registry.test.ts`: 임의 환경 변수 참조 거부, 키 미설정, 형식 오류·중복 alias, 미리보기 수집 금지, 키 비반환)과 HTTP 시험(`billing-connections.test.ts`: 같은 조직 alias만 연결, 다른 조직·미등록 alias·계정·차원 422, 중복 409, 조직당 한도, 버전 경쟁 409, 다른 조직 404, 응답·목록·감사의 키 비반사)을 작성하고, 모듈과 경로가 없어 실패하는 것을 확인했다.
+- 7-5 GREEN(Task 7.14): 서버 등록부 `EnvBillingConnectionRegistry`는 환경 변수 `BILLING_CONNECTION_REGISTRY`(JSON 배열: alias, organizationId, provider, externalAccountId, credentialEnv, allowedDimensions)를 읽는다. 키 환경 변수 이름은 `BILLING_` 접두어만 허용하므로, 등록부로 DB 주소나 Clerk 키를 읽을 수 없다. 애플리케이션 포트(`BillingConnectionRegistry`)는 alias의 등록 정보와 키 설정 여부만 제공하고, 키 원문은 7-6·7-7의 서버 어댑터만 `credential(alias)`로 읽는다. `CreateBillingConnection`(UC32, M2), `ListBillingConnections`·`UpdateBillingConnection`(UC33, M1·M3)을 추가했다. 연결마다 조직 범위의 `billing_api` 출처를 만들고, `catalog_sources.credential_ref`에는 키 참조를 저장하지 않는다. 미리보기 배포(`VERCEL_ENV=preview`)는 실제 수집을 허용하지 않는다. 운영 등록부와 키는 운영자가 Vercel 환경 변수로 설정해야 하며, 사용자 승인 전에는 설정하지 않는다.
+- 7-5 REFACTOR(Task 7.15): 연결 범위 확인은 `requireBillingConnection` 1곳에서 연결의 조직을 찾은 뒤 `requireOrganization`으로 역할을 다시 조회한다. 가격 수집 커넥터(공개 출처 등록부, 키 없음)와 고객 비용 커넥터(청구 등록부, `BILLING_` 키)는 서로 다른 등록부를 사용하므로, 가격 관리자는 고객 청구 자격을 사용할 수 없다.
