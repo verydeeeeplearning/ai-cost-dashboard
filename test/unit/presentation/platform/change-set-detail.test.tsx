@@ -47,6 +47,7 @@ const validation = {
     uncoveredLogicalKeys: [],
   },
   classification: null,
+  throughputItems: [],
 }
 function changeSet(overrides: Partial<ChangeSetDetailDto> = {}): ChangeSetDetailDto {
   return {
@@ -95,6 +96,75 @@ function props(overrides: Partial<ChangeSetDetailProps> = {}): ChangeSetDetailPr
 const conflict = (code: string) => new PlatformApiError(409, { code, message: '충돌' })
 
 describe('가격 변경 세트 상세', () => {
+  it('성능 곡선 변경은 가격 표와 분리해 측정점 수, 최대 응답 속도, 원문 근거를 표시한다', () => {
+    // Arrange
+    const curveKey =
+      'benchmark:["minimaxm3","b200","vllm","fp8","none",false,"fixed",1024,1024,"2026-09-01"]'
+    const removedKey = 'benchmark:["dsv4","h200"]'
+    const curve = {
+      payloadVersion: 1 as const,
+      curveId: curveKey.slice('benchmark:'.length),
+      model: 'minimaxm3',
+      hardwareId: 'b200',
+      framework: 'vllm',
+      precision: 'fp8',
+      specDecoding: 'none',
+      disaggregated: false,
+      benchmarkType: 'fixed' as const,
+      isl: 1024,
+      osl: 1024,
+      date: '2026-09-01',
+      metrics: {
+        interactivity: 'mean_intvty' as const,
+        throughput: 'tput_per_gpu' as const,
+        unit: 'tokens_per_second_per_gpu' as const,
+      },
+      selectionRule: 'pareto-frontier/max-64',
+      points: [
+        { interactivity: '40', throughput: '1500', concurrency: 64 },
+        { interactivity: '100', throughput: '600', concurrency: 8 },
+      ],
+      sourceRowCount: 3,
+      dominatedCount: 1,
+      reducedCount: 0,
+      evidenceIds: ['00000000-0000-4000-8000-000000000702'],
+    }
+    const p = props({
+      changeSet: changeSet({
+        changes: [
+          {
+            action: 'upsert_throughput',
+            logicalKey: curveKey,
+            candidateId: 'c-2',
+            reason: null,
+            curve,
+          },
+          { action: 'remove', logicalKey: removedKey, reason: '측정 철회' },
+        ],
+      }),
+    })
+
+    // Act
+    render(<ChangeSetDetail {...p} />)
+
+    // Assert
+    const table = screen.getByRole('table', { name: '성능 곡선 변경' })
+    const added = within(table).getByRole('row', { name: /minimaxm3/ })
+    expect(added).toHaveTextContent('검증 전')
+    expect(added).toHaveTextContent('측정점 2개, 최대 응답 속도 100')
+    expect(within(added).getByRole('link', { name: '원문 1' })).toHaveAttribute(
+      'href',
+      '/api/catalog/evidence/00000000-0000-4000-8000-000000000702/file',
+    )
+    const removed = within(table).getByRole('row', { name: /dsv4/ })
+    expect(removed).toHaveTextContent('제외')
+    expect(removed).toHaveTextContent('제외 사유: 측정 철회')
+    expect(screen.queryByRole('table', { name: '변경 전후 가격' })).toBeInTheDocument()
+    expect(
+      within(screen.getByRole('table', { name: '변경 전후 가격' })).queryByText(/minimaxm3/),
+    ).toBeNull()
+  })
+
   it('검증 전에는 변경 후 가격과 근거를 표시하고, 검토 요청 버튼 옆에 검증이 필요한 이유를 표시한다', () => {
     // Arrange
     const p = props()

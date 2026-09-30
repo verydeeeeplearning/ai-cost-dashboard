@@ -6,6 +6,7 @@ import { platformScreenError } from '@/presentation/platform/platform-error'
 import {
   changeRateLabel,
   changeSetStateLabel,
+  isThroughputChange,
   dateTimeLabel,
   groupDigits,
   issueLabel,
@@ -253,6 +254,7 @@ export function ChangeSetDetail({
         </aside>
         <div className={styles.body}>
           <ChangesTable changeSet={changeSet} evidenceHref={evidenceHref} />
+          <ThroughputChangesTable changeSet={changeSet} evidenceHref={evidenceHref} />
           <section className={projectStyles.panel} aria-labelledby="change-set-validation">
             <h2 id="change-set-validation">검증 결과</h2>
             {validation === null ? (
@@ -322,10 +324,13 @@ function ChangesTable({
   readonly evidenceHref: (evidenceId: string) => string
 }) {
   const items = changeSet.revision.validation?.items ?? null
-  const byKey = new Map(changeSet.changes.map((change) => [change.logicalKey, change]))
+  const priceChanges = changeSet.changes.flatMap((change) =>
+    change.action === 'upsert_throughput' || isThroughputChange(change) ? [] : [change],
+  )
+  const byKey = new Map(priceChanges.map((change) => [change.logicalKey, change]))
   const rows =
     items ??
-    changeSet.changes.map((change) => ({
+    priceChanges.map((change) => ({
       logicalKey: change.logicalKey,
       action: change.action === 'remove' ? ('removed' as const) : ('changed' as const),
       before: null,
@@ -387,6 +392,80 @@ function ChangesTable({
                   {price === null || price.evidenceIds.length === 0
                     ? '-'
                     : price.evidenceIds.map((id, index) => (
+                        <a key={id} href={evidenceHref(id)} download>
+                          원문 {index + 1}
+                        </a>
+                      ))}
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </PlatformTable>
+    </section>
+  )
+}
+
+/** 성능 곡선 변경이다(2C 5-5). 곡선 ID, 측정점 수, 측정한 최대 응답 속도, 원문 근거를 표시한다. */
+function ThroughputChangesTable({
+  changeSet,
+  evidenceHref,
+}: {
+  readonly changeSet: ChangeSetDetailDto
+  readonly evidenceHref: (evidenceId: string) => string
+}) {
+  const changes = changeSet.changes.filter(isThroughputChange)
+  if (changes.length === 0) return null
+  const items = new Map(
+    (changeSet.revision.validation?.throughputItems ?? []).map((item) => [item.logicalKey, item]),
+  )
+  const summary = (value: { readonly points: number; readonly maxInteractivity: string } | null) =>
+    value === null ? '-' : `측정점 ${value.points}개, 최대 응답 속도 ${value.maxInteractivity}`
+  return (
+    <section className={styles.tableSection} aria-labelledby="change-set-throughput">
+      <h2 id="change-set-throughput">성능 곡선 변경</h2>
+      <p>처리량은 GPU 1개의 초당 토큰(입력·출력 합계), 응답 속도는 평균 사용자당 초당 토큰이다.</p>
+      <PlatformTable label="성능 곡선 변경">
+        <thead>
+          <tr>
+            <th>성능 곡선</th>
+            <th>변경</th>
+            <th>변경 전</th>
+            <th>변경 후</th>
+            <th>원문 근거</th>
+          </tr>
+        </thead>
+        <tbody>
+          {changes.map((change) => {
+            const item = items.get(change.logicalKey)
+            const curve = change.action === 'upsert_throughput' ? change.curve : null
+            return (
+              <tr key={change.logicalKey}>
+                <td>
+                  <code>{change.logicalKey}</code>
+                </td>
+                <td>
+                  {item === undefined
+                    ? change.action === 'remove'
+                      ? ACTION_TEXT.removed
+                      : '검증 전'
+                    : ACTION_TEXT[item.action]}
+                </td>
+                <td>{summary(item?.before ?? null)}</td>
+                <td>
+                  {item === undefined
+                    ? curve === null
+                      ? `제외 사유: ${change.action === 'remove' ? change.reason : ''}`
+                      : summary({
+                          points: curve.points.length,
+                          maxInteractivity: curve.points.at(-1)?.interactivity ?? '0',
+                        })
+                    : summary(item.after)}
+                </td>
+                <td>
+                  {curve === null
+                    ? '-'
+                    : curve.evidenceIds.map((id, index) => (
                         <a key={id} href={evidenceHref(id)} download>
                           원문 {index + 1}
                         </a>

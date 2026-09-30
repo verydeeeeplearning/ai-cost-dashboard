@@ -1,3 +1,4 @@
+import type { ThroughputRevision } from '@/domain/platform/benchmarks/throughput-revision'
 import type { PriceRevision, ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import type { ContractPolicy } from './change-sets'
 
@@ -60,6 +61,18 @@ export interface CatalogPublicationWriter {
     createdBy: PublisherRef,
     createdAt: Date,
   ): Promise<void>
+  /** 같은 범위·논리 키·내용의 성능 곡선 개정이 있으면 그 ID를 반환한다(2C 5-5). */
+  findThroughputRevision(
+    scope: ReferenceScope,
+    logicalKey: string,
+    contentHash: string,
+  ): Promise<string | null>
+  /** 성능 곡선 개정과 원문 근거 연결을 저장한다. */
+  insertThroughputRevision(
+    revision: ThroughputRevision,
+    createdBy: PublisherRef,
+    createdAt: Date,
+  ): Promise<void>
   /** 릴리스·모델 목록·manifest·항목을 저장한다. manifest 해시는 DB의 정규 JSON 함수로 계산한다. */
   insertRelease(release: NewPublishedRelease): Promise<void>
   /** 포인터를 옮긴다. 포인터가 없으면 generation 1로 만든다. */
@@ -87,7 +100,10 @@ export interface CatalogPublicationWriter {
     readonly withdrawnAt: Date
     readonly requestId: string
   }): Promise<void>
-  /** 릴리스 항목 중 가격이 아닌 항목(예: bootstrap 호환 항목)이다. 다음 버전이 그대로 이어받는다. */
+  /**
+   * 릴리스 항목 중 가격·성능 곡선이 아닌 항목(예: bootstrap 호환 항목)이다. 다음 버전이 그대로 이어받는다. 성능 곡선은
+   * 변경을 적용해야 하므로 releaseThroughput으로 따로 읽는다.
+   */
   releaseOtherItems(
     releaseId: string,
   ): Promise<readonly { readonly revisionId: string; readonly logicalKey: string }[]>

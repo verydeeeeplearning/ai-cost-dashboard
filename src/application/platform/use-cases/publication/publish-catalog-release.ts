@@ -9,7 +9,9 @@ import type {
 import type { ReleaseCompiler } from '@/application/platform/ports/release-compiler'
 import type { CatalogTransactionalPorts } from '@/application/platform/ports/unit-of-work'
 import type { RequestContext } from '@/application/platform/request-context'
+import type { ThroughputRevision } from '@/domain/platform/benchmarks/throughput-revision'
 import type { PriceRevision, ReferenceScope } from '@/domain/platform/catalog/price-revision'
+import { priceChangesOf, throughputChangesOf } from '@/domain/platform/publication/catalog-changes'
 import { assertExpectedRevision } from '@/domain/platform/publication/change-set'
 import { assertPublishable } from '@/domain/platform/publication/release-pointer'
 import { requirePublisher } from './approve-change-set'
@@ -20,7 +22,12 @@ import {
   requireCurrentRevision,
 } from './change-set-support'
 import type { ChangeSetDependencies } from './create-change-set'
-import { buildNextPrices, editBaseReleaseIdOf, readEditBase } from './next-release'
+import {
+  buildNextPrices,
+  buildNextThroughput,
+  editBaseReleaseIdOf,
+  readEditBase,
+} from './next-release'
 
 export interface PublishCatalogReleaseRequest {
   readonly changeSetId: string
@@ -57,6 +64,8 @@ export interface PreparedPublication {
   readonly modelCatalogDocument: unknown
   readonly catalogHash: string
   readonly newRevisions: readonly PriceRevision[]
+  /** 아직 저장하지 않은 새 성능 곡선 개정이다(2C 5-5). */
+  readonly newThroughputRevisions: readonly ThroughputRevision[]
   readonly items: readonly { readonly revisionId: string; readonly logicalKey: string }[]
 }
 
@@ -89,12 +98,19 @@ export class PublishCatalogRelease {
         tx,
         header,
         base.prices,
-        revision.changes,
+        priceChangesOf(revision.changes),
         this.dependencies,
       )
-      return { header, revision, base, next }
+      const throughput = await buildNextThroughput(
+        tx,
+        header,
+        base.throughput,
+        throughputChangesOf(revision.changes),
+        this.dependencies,
+      )
+      return { header, revision, base, next, throughput }
     })
-    const { header, revision, base, next } = read
+    const { header, revision, base, next, throughput } = read
     const releaseId = releaseIdOf(date, revision.id)
     const title = (header.note ?? `가격 발행 ${date}`).slice(0, MAX_TITLE_LENGTH)
     const compiled = await this.dependencies.compiler.compile({
@@ -104,7 +120,10 @@ export class PublishCatalogRelease {
       basePublicReleaseId: header.basePublicReleaseId,
       contractPolicy: header.contractPolicy,
       prices: next.prices,
-      carriedRevisionIds: base.carried.map((item) => item.revisionId),
+      carriedRevisionIds: [
+        ...base.carried.map((item) => item.revisionId),
+        ...throughput.revisions.map((item) => item.id),
+      ],
       title,
       priceAsOf: date,
     })
@@ -128,8 +147,13 @@ export class PublishCatalogRelease {
         this.dependencies.hasher,
       ),
       newRevisions: next.newRevisions,
+      newThroughputRevisions: throughput.newRevisions,
       items: [
         ...next.prices.map((price) => ({ revisionId: price.id, logicalKey: price.logicalKey })),
+        ...throughput.revisions.map((curve) => ({
+          revisionId: curve.id,
+          logicalKey: curve.logicalKey,
+        })),
         ...base.carried,
       ],
     }
@@ -193,6 +217,17 @@ export class PublishCatalogRelease {
         throw new PlatformError('REVISION_CONFLICT', '같은 가격 개정이 먼저 저장되었다.')
       if (existing === null)
         await tx.publications.insertPriceRevision(price, publisher, context.now)
+    }
+    for (const curve of prepared.newThroughputRevisions) {
+      const existing = await tx.publications.findThroughputRevision(
+        header.scope,
+        curve.logicalKey,
+        curve.contentHash,
+      )
+      if (existing !== null && existing !== curve.id)
+        throw new PlatformError('REVISION_CONFLICT', '같은 성능 곡선 개정이 먼저 저장되었다.')
+      if (existing === null)
+        await tx.publications.insertThroughputRevision(curve, publisher, context.now)
     }
     await tx.publications.insertRelease({
       releaseId: prepared.releaseId,

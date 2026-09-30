@@ -7,6 +7,7 @@ import type {
   ChangeSetRevisionRecord,
   ReleaseScopeRecord,
 } from '@/application/platform/ports/change-sets'
+import type { ThroughputRevision } from '@/domain/platform/benchmarks/throughput-revision'
 import type { PriceRevision, ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import type { PlatformDatabase } from './platform-database'
 
@@ -260,6 +261,20 @@ export class DrizzleChangeSetRepository implements ChangeSetRepository {
     return (
       (result.rows[0] as { current_release_id: string } | undefined)?.current_release_id ?? null
     )
+  }
+
+  async releaseThroughput(releaseId: string): Promise<readonly ThroughputRevision[]> {
+    const result = await this.database.execute(sql`select r.id, r.content_hash, r.payload
+      from catalog_release_items i join reference_revisions r on r.id=i.revision_id
+      where i.release_id=${releaseId} and r.kind='throughput' order by i.logical_key`)
+    return result.rows.map((row) => {
+      const { id, content_hash, payload } = row as {
+        id: string
+        content_hash: string
+        payload: Omit<ThroughputRevision, 'id' | 'contentHash'>
+      }
+      return { ...payload, id, contentHash: content_hash }
+    })
   }
 
   async releasePrices(releaseId: string): Promise<readonly PriceRevision[]> {

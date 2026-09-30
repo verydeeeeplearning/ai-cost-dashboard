@@ -1,6 +1,11 @@
 import type { PriceRevision, ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import type { ChangeSetStatus } from '@/domain/platform/publication/change-set'
-import type { PriceChange, PriceValidation } from '@/domain/platform/publication/price-changes'
+import type {
+  ThroughputChangeItem,
+  ThroughputRevision,
+} from '@/domain/platform/benchmarks/throughput-revision'
+import type { CatalogChange } from '@/domain/platform/publication/catalog-changes'
+import type { PriceValidation } from '@/domain/platform/publication/price-changes'
 import type {
   ChangeClassification,
   ChangeDetectionPolicy,
@@ -47,6 +52,8 @@ export interface StoredValidation extends PriceValidation {
     | { readonly status: 'failed'; readonly detail: string }
   /** 변경 등급 분류다(2D 단계 5). 단계 5 이전에 저장한 검증 결과에는 없다. */
   readonly classification?: CandidateClassification
+  /** 성능 곡선 변경의 요약이다(2C 5-5). 이전에 저장한 검증 결과에는 없다. */
+  readonly throughputItems?: readonly ThroughputChangeItem[]
 }
 
 /** 대표 시나리오의 변경 전후 금액이다. 계산에 반영하지 못한 변경 항목이 있으면 complete가 false다. */
@@ -68,7 +75,7 @@ export interface ChangeSetRevisionRecord {
   readonly scope: ReferenceScope
   readonly revisionNumber: number
   readonly expectedParentId: string | null
-  readonly changes: readonly PriceChange[]
+  readonly changes: readonly CatalogChange[]
   readonly candidateIds: readonly string[]
   readonly contentHash: string
   readonly validation: StoredValidation | null
@@ -148,4 +155,6 @@ export interface ChangeSetRepository {
   currentReleaseId(scope: ReferenceScope): Promise<string | null>
   /** 릴리스 항목 중 가격 개정이다. 논리 키 순서로 반환한다. */
   releasePrices(releaseId: string): Promise<readonly PriceRevision[]>
+  /** 릴리스 항목 중 성능 곡선 개정이다(2C 5-5). 논리 키 순서로 반환한다. */
+  releaseThroughput(releaseId: string): Promise<readonly ThroughputRevision[]>
 }

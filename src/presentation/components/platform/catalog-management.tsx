@@ -12,6 +12,7 @@ import { platformScreenError } from '@/presentation/platform/platform-error'
 import {
   changeSetStateLabel,
   dateTimeLabel,
+  isThroughputChange,
   issueLabel,
   priceLabel,
   runErrorLabel,
@@ -408,7 +409,13 @@ function CandidatePanel({
                       <code>{candidate.logicalKey}</code>
                     </td>
                     <td>{candidatePrice(candidate)}</td>
-                    <td>{text(candidate.payload.effectiveFrom) ?? '미확인'}</td>
+                    <td>
+                      {text(
+                        isThroughputChange({ action: '', logicalKey: candidate.logicalKey })
+                          ? candidate.payload.date
+                          : candidate.payload.effectiveFrom,
+                      ) ?? '미확인'}
+                    </td>
                     <td>{candidateIssues(candidate)}</td>
                   </tr>
                 )
@@ -451,8 +458,14 @@ function text(value: unknown): string | null {
   return typeof value === 'string' && value !== '' ? value : null
 }
 
+/** 가격 후보는 가격, 성능 곡선 후보는 측정점 수와 측정한 최대 응답 속도를 표시한다. */
 function candidatePrice(candidate: IngestionCandidateDto): string {
   const payload = candidate.payload
+  if (isThroughputChange({ action: '', logicalKey: candidate.logicalKey })) {
+    const points = Array.isArray(payload.points) ? (payload.points as readonly unknown[]) : []
+    const last = points.at(-1) as { readonly interactivity?: unknown } | undefined
+    return `측정점 ${points.length}개, 최대 응답 속도 ${text(last?.interactivity) ?? '-'}`
+  }
   const rate = text(payload.rate)
   const currency = text(payload.currency)
   const unitQuantity = text(payload.unitQuantity)

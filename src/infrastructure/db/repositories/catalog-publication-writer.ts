@@ -6,6 +6,7 @@ import type {
   PublisherRef,
   ReleaseHead,
 } from '@/application/platform/ports/catalog-publication-writer'
+import type { ThroughputRevision } from '@/domain/platform/benchmarks/throughput-revision'
 import type { PriceRevision, ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import type { PlatformDatabase } from './platform-database'
 
@@ -55,19 +56,54 @@ export class DrizzleCatalogPublicationWriter implements CatalogPublicationWriter
       : { currentReleaseId: row.current_release_id, generation: Number(row.generation) }
   }
 
-  async findPriceRevision(
+  findPriceRevision(
+    scope: ReferenceScope,
+    logicalKey: string,
+    contentHash: string,
+  ): Promise<string | null> {
+    return this.findRevision('price', scope, logicalKey, contentHash)
+  }
+
+  findThroughputRevision(
+    scope: ReferenceScope,
+    logicalKey: string,
+    contentHash: string,
+  ): Promise<string | null> {
+    return this.findRevision('throughput', scope, logicalKey, contentHash)
+  }
+
+  insertPriceRevision(
+    revision: PriceRevision,
+    createdBy: PublisherRef,
+    createdAt: Date,
+  ): Promise<void> {
+    return this.insertRevision('price', revision, createdBy, createdAt)
+  }
+
+  insertThroughputRevision(
+    revision: ThroughputRevision,
+    createdBy: PublisherRef,
+    createdAt: Date,
+  ): Promise<void> {
+    return this.insertRevision('throughput', revision, createdBy, createdAt)
+  }
+
+  private async findRevision(
+    kind: 'price' | 'throughput',
     scope: ReferenceScope,
     logicalKey: string,
     contentHash: string,
   ): Promise<string | null> {
     const result = await this.database.execute(sql`select id from reference_revisions
-      where scope_key=${scopeKeyOf(scope)} and kind='price' and logical_key=${logicalKey}
+      where scope_key=${scopeKeyOf(scope)} and kind=${kind} and logical_key=${logicalKey}
         and content_hash=${contentHash}`)
     return (result.rows[0] as { id: string } | undefined)?.id ?? null
   }
 
-  async insertPriceRevision(
-    revision: PriceRevision,
+  /** 항목 개정과 원문 근거 연결을 저장한다. 원문(payload)은 개정 ID와 내용 해시를 제외한 값이다. */
+  private async insertRevision(
+    kind: 'price' | 'throughput',
+    revision: PriceRevision | ThroughputRevision,
     createdBy: PublisherRef,
     createdAt: Date,
   ): Promise<void> {
@@ -76,7 +112,7 @@ export class DrizzleCatalogPublicationWriter implements CatalogPublicationWriter
     const organizationId = organizationOf(revision.scope)
     await this.database.execute(sql`insert into reference_revisions
       (id,scope,organization_id,scope_key,kind,logical_key,payload_version,payload,content_hash,evidence_ids,created_by,created_by_source,created_at)
-      values (${id},${revision.scope.kind},${organizationId},${scopeKey},'price',${revision.logicalKey},1,
+      values (${id},${revision.scope.kind},${organizationId},${scopeKey},${kind},${revision.logicalKey},1,
         ${JSON.stringify(payload)}::jsonb,${contentHash},${uuidList(revision.evidenceIds)},${userOf(createdBy)},${sourceOf(createdBy)},${createdAt})`)
     for (const evidenceId of revision.evidenceIds)
       await this.database.execute(sql`insert into reference_revision_evidence
@@ -181,7 +217,8 @@ export class DrizzleCatalogPublicationWriter implements CatalogPublicationWriter
   ): Promise<readonly { readonly revisionId: string; readonly logicalKey: string }[]> {
     const result = await this.database.execute(sql`select i.revision_id, i.logical_key
       from catalog_release_items i join reference_revisions r on r.id=i.revision_id
-      where i.release_id=${releaseId} and r.kind <> 'price' order by i.logical_key`)
+      where i.release_id=${releaseId} and r.kind not in ('price','throughput')
+      order by i.logical_key`)
     return result.rows.map((row) => {
       const { revision_id, logical_key } = row as { revision_id: string; logical_key: string }
       return { revisionId: revision_id, logicalKey: logical_key }

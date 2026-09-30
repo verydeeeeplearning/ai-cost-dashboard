@@ -61,6 +61,25 @@ const ISSUE_LABELS: Readonly<Record<string, string>> = {
   SOURCE_DUPLICATE_ROW: '원문에 같은 가격 항목이 다른 값으로 두 번 있다',
   SOURCE_FOOTNOTE: '원문 각주의 조건을 확인해야 한다',
   PRICE_MARKET_UNSUPPORTED: '지원하지 않는 판매 경로다',
+  NEW_THROUGHPUT_ITEM: '새 성능 곡선이다',
+  THROUGHPUT_CHANGED: '같은 조건의 성능 곡선 값이 바뀐다',
+  THROUGHPUT_REMOVED: '다음 버전에서 성능 곡선을 제외한다',
+  THROUGHPUT_KEY_MISMATCH: '성능 곡선 ID가 측정 조건과 다르다',
+  THROUGHPUT_CURVE_INVALID: '성능 곡선이 곡선 규칙(응답 속도 오름차순, 처리량 비증가)을 위반한다',
+  BENCHMARK_SINGLE_POINT: '측정점이 1개인 곡선이다',
+}
+
+/** 성능 곡선 항목의 논리 키 접두어다. 도메인 규칙(throughput-revision)과 같은 값이다. */
+const THROUGHPUT_KEY_PREFIX = 'benchmark:'
+
+/** 변경이 성능 곡선 항목의 변경인지 판단한다. 제외 변경은 논리 키로 구분한다. */
+export function isThroughputChange(change: {
+  readonly action: string
+  readonly logicalKey: string
+}): boolean {
+  return (
+    change.action === 'upsert_throughput' || change.logicalKey.startsWith(THROUGHPUT_KEY_PREFIX)
+  )
 }
 
 /** 검증 문제 코드를 화면 문구로 바꾼다. 모르는 코드는 코드를 그대로 표시한다. */

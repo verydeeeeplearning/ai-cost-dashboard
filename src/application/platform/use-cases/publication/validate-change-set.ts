@@ -17,9 +17,11 @@ import type { RequestContext } from '@/application/platform/request-context'
 import { PlatformDomainError } from '@/domain/platform/platform-error'
 import { assertExpectedRevision } from '@/domain/platform/publication/change-set'
 import {
-  validatePriceChanges,
-  type ValidationIssue,
-} from '@/domain/platform/publication/price-changes'
+  priceChangesOf,
+  throughputChangesOf,
+  validateCatalogChanges,
+} from '@/domain/platform/publication/catalog-changes'
+import type { ValidationIssue } from '@/domain/platform/publication/price-changes'
 import {
   changeSetDto,
   organizationIdOf,
@@ -28,7 +30,7 @@ import {
 } from './change-set-support'
 import type { ChangeSetDependencies } from './create-change-set'
 import { classifyCandidates } from './classify-candidates'
-import { buildNextPrices, readEditBase } from './next-release'
+import { buildNextPrices, buildNextThroughput, readEditBase } from './next-release'
 
 export interface ValidateChangeSetDependencies extends ChangeSetDependencies {
   readonly compiler: ReleaseCompiler
@@ -62,8 +64,8 @@ export class ValidateChangeSet {
   constructor(private readonly dependencies: ValidateChangeSetDependencies) {}
 
   async prepare(context: RequestContext, command: ChangeSetCommand): Promise<PreparedValidation> {
-    const { header, revision, headReleaseId, base, next } = await this.dependencies.unitOfWork.run(
-      async (tx) => {
+    const { header, revision, headReleaseId, base, next, throughput } =
+      await this.dependencies.unitOfWork.run(async (tx) => {
         const header = await requireChangeSet(tx, context, command.changeSetId, false)
         assertDraft(header)
         assertExpectedRevision(header.currentRevisionId, command.expectedRevisionId)
@@ -74,14 +76,27 @@ export class ValidateChangeSet {
           revision,
           headReleaseId: await tx.changeSets.currentReleaseId(header.scope),
           base,
-          next: await buildNextPrices(tx, header, base.prices, revision.changes, this.dependencies),
+          next: await buildNextPrices(
+            tx,
+            header,
+            base.prices,
+            priceChangesOf(revision.changes),
+            this.dependencies,
+          ),
+          throughput: await buildNextThroughput(
+            tx,
+            header,
+            base.throughput,
+            throughputChangesOf(revision.changes),
+            this.dependencies,
+          ),
         }
-      },
-    )
+      })
     const valuationDate = context.now.toISOString().slice(0, 10)
-    const result = validatePriceChanges({
+    const result = validateCatalogChanges({
       scope: header.scope,
       base: base.prices,
+      throughputBase: base.throughput,
       changes: revision.changes,
       knownModelIds: await this.dependencies.compiler.knownModelIds(header.baseReleaseId),
       valuationDate,
@@ -97,7 +112,10 @@ export class ValidateChangeSet {
         basePublicReleaseId: header.basePublicReleaseId,
         contractPolicy: header.contractPolicy,
         prices: next.prices,
-        carriedRevisionIds: base.carried.map((item) => item.revisionId),
+        carriedRevisionIds: [
+          ...base.carried.map((item) => item.revisionId),
+          ...throughput.revisions.map((item) => item.id),
+        ],
       })
       if (compiled.ok) {
         compile = { status: 'passed' }
@@ -125,7 +143,7 @@ export class ValidateChangeSet {
       issues,
       classification: classifyCandidates({
         base: base.prices,
-        changes: revision.changes,
+        changes: priceChangesOf(revision.changes),
         validation: { ...result, issues },
       }),
       contentHash: revision.contentHash,

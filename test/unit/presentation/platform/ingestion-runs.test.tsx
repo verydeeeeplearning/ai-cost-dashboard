@@ -152,6 +152,43 @@ function sourceRow(name: string): HTMLElement {
 }
 
 describe('수집 실행 상태 화면', () => {
+  it('성능 곡선 후보는 측정점 수, 최대 응답 속도, 측정일을 표시한다', async () => {
+    // Arrange
+    const curveRun: IngestionRunDetailDto = {
+      ...detail,
+      candidates: [
+        {
+          id: 'candidate-curve',
+          logicalKey: 'benchmark:["minimaxm3","b200"]',
+          rowLocation: 'minimaxm3[0] 외 2행',
+          state: 'pending',
+          issues: [],
+          payload: {
+            date: '2026-09-01',
+            points: [
+              { interactivity: '40', throughput: '1500', concurrency: 64 },
+              { interactivity: '100', throughput: '600', concurrency: 8 },
+            ],
+          },
+          evidenceId: 'evidence-2',
+        },
+      ],
+    }
+    render(<CatalogManagement {...props({ onLoadRun: vi.fn().mockResolvedValue(curveRun) })} />)
+
+    // Act
+    fireEvent.click(
+      within(sourceRow('OpenRouter 모델 가격')).getByRole('button', { name: '후보 보기' }),
+    )
+
+    // Assert
+    const table = await screen.findByRole('table', { name: '가격 후보' })
+    const row = within(table).getByRole('row', { name: /minimaxm3/ })
+    expect(row).toHaveTextContent('측정점 2개, 최대 응답 속도 100')
+    expect(row).toHaveTextContent('2026-09-01')
+    expect(within(row).getByRole('checkbox')).toBeEnabled()
+  })
+
   it('완료한 실행은 수집 성공과 보류 후보 수를 구분해 표시하고, 재개 단추를 표시하지 않는다', () => {
     // Arrange
     render(<CatalogManagement {...props()} />)

@@ -1,3 +1,4 @@
+import type { ThroughputChangeItem } from '@/domain/platform/benchmarks/throughput-revision'
 import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import type { ChangeSetStatus } from '@/domain/platform/publication/change-set'
 import type {
@@ -74,6 +75,8 @@ export interface ChangeSetRevisionDto {
     readonly warningCount: number
     readonly issues: readonly ValidationIssue[]
     readonly items: readonly PriceChangeItem[]
+    /** 성능 곡선 변경의 요약이다(2C 5-5). */
+    readonly throughputItems: readonly ThroughputChangeItem[]
     readonly impact: ImpactSummary | null
     /** 변경 등급 분류다. 2D 단계 5 이전에 저장한 검증 결과이면 null이다. */
     readonly classification: CandidateClassification | null

@@ -8,6 +8,7 @@ import {
   type BenchmarkGroupKey,
   type BenchmarkPoint,
 } from '@/domain/platform/benchmarks/benchmark-group'
+import type { ThroughputCurveValue } from '@/domain/platform/benchmarks/throughput-revision'
 import {
   MAX_BENCHMARK_CURVE_POINTS,
   selectBenchmarkCurve,
@@ -17,34 +18,8 @@ import {
 export const BENCHMARK_SELECTION_RULE = `pareto-frontier/max-${MAX_BENCHMARK_CURVE_POINTS}`
 const MAX_LOGICAL_KEY_LENGTH = 200
 
-export interface ThroughputPointPayload {
-  /** 평균 사용자당 초당 토큰(mean_intvty)이다. */
-  readonly interactivity: string
-  /** 입력·출력을 합한 물리 GPU 1개의 초당 토큰(tput_per_gpu)이다. 월 환산과 가동률은 적용하지 않는다. */
-  readonly throughput: string
-  readonly concurrency: number
-  /** 곡선의 대표 실행과 다른 경우에만 기록한다. */
-  readonly runUrl?: string
-}
-
-/** throughput 후보의 원문이다(payloadVersion 1). 원본 측정값만 기록하고, 월 처리량은 선택할 때 계산한다. */
-export interface ThroughputCandidatePayload extends BenchmarkGroupKey {
-  readonly payloadVersion: 1
-  readonly curveId: string
-  readonly metrics: {
-    readonly interactivity: 'mean_intvty'
-    readonly throughput: 'tput_per_gpu'
-    readonly unit: 'tokens_per_second_per_gpu'
-  }
-  readonly selectionRule: string
-  readonly points: readonly ThroughputPointPayload[]
-  /** 조건이 같은 원문 행 수다. */
-  readonly sourceRowCount: number
-  readonly dominatedCount: number
-  readonly reducedCount: number
-  readonly runUrl?: string
-  readonly image?: string
-}
+/** throughput 후보의 원문이다(payloadVersion 1). 발행하면 원문 근거 ID를 더해 throughput 개정이 된다. */
+export type ThroughputCandidatePayload = Omit<ThroughputCurveValue, 'evidenceIds'>
 
 export interface NormalizedThroughputCandidate {
   readonly logicalKey: string

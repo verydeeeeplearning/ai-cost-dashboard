@@ -6,7 +6,7 @@ import type {
 } from '@/application/platform/ports/ingestion'
 import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import type { ChangeSetStatus } from '@/domain/platform/publication/change-set'
-import type { PriceChange } from '@/domain/platform/publication/price-changes'
+import type { CatalogChange } from '@/domain/platform/publication/catalog-changes'
 
 /* 가격 관리 화면(/settings/data)과 가격 관리 API(P4·P6·P19, I1·I4)가 주고받는 자료다. */
 
@@ -25,7 +25,7 @@ export interface ChangeSetSummaryDto {
 }
 
 export interface ChangeSetDetailDto extends ChangeSetDto {
-  readonly changes: readonly PriceChange[]
+  readonly changes: readonly CatalogChange[]
   /** 변경 세트 범위의 현재 발행 버전이다. 발행 창은 이 값으로 기반 버전과의 충돌을 미리 알린다. */
   readonly currentReleaseId: string | null
   readonly createdBy: string

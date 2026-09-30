@@ -14,7 +14,9 @@ import type { RequestContext } from '@/application/platform/request-context'
 import type { FieldIssue } from '@/application/errors'
 import { authorize } from '@/domain/platform/access/authorize'
 import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
-import type { PriceChange, PriceChangeValue } from '@/domain/platform/publication/price-changes'
+import type { ThroughputCandidatePayload } from '@/application/platform/catalog/normalize-benchmark-rows'
+import type { CatalogChange } from '@/domain/platform/publication/catalog-changes'
+import type { PriceChangeValue } from '@/domain/platform/publication/price-changes'
 
 const MAX_REASON_LENGTH = 500
 
@@ -137,7 +139,10 @@ export async function normalizeChangeInputs(
   tx: CatalogTransactionalPorts,
   scope: ReferenceScope,
   inputs: readonly ChangeInput[],
-): Promise<{ readonly changes: readonly PriceChange[]; readonly candidateIds: readonly string[] }> {
+): Promise<{
+  readonly changes: readonly CatalogChange[]
+  readonly candidateIds: readonly string[]
+}> {
   const candidateIds = inputs.flatMap((input) =>
     input.kind === 'candidate' ? [input.candidateId] : [],
   )
@@ -148,7 +153,7 @@ export async function normalizeChangeInputs(
   const found = new Map(
     (await tx.ingestion.findCandidates(candidateIds)).map((candidate) => [candidate.id, candidate]),
   )
-  const changes = inputs.map((input, index): PriceChange => {
+  const changes = inputs.map((input, index): CatalogChange => {
     const path = `changes.${index}`
     if (input.kind === 'remove')
       return {
@@ -159,10 +164,37 @@ export async function normalizeChangeInputs(
     const candidate = found.get(input.candidateId)
     if (candidate === undefined || !sameScope(candidate.scope, scope))
       throw new PlatformError('NOT_FOUND')
-    if (candidate.kind !== 'price' || candidate.state !== 'pending')
+    if (
+      (candidate.kind !== 'price' && candidate.kind !== 'throughput') ||
+      candidate.state !== 'pending'
+    )
       throw invalid([
-        { path, code: 'CANDIDATE_NOT_PENDING', message: '대기 중인 가격 후보만 선택한다.' },
+        { path, code: 'CANDIDATE_NOT_PENDING', message: '대기 중인 가격·성능 후보만 선택한다.' },
       ])
+    if (candidate.kind === 'throughput') {
+      if (input.override !== undefined)
+        throw invalid([
+          {
+            path: `${path}.override`,
+            code: 'OVERRIDE_NOT_SUPPORTED',
+            message: '성능 곡선 후보는 값을 보정할 수 없다. 원문을 다시 수집한다.',
+          },
+        ])
+      if (candidate.issues.some((issue) => issue.severity === 'blocking'))
+        throw invalid([
+          { path, code: 'CANDIDATE_BLOCKED', message: '발행을 막는 문제가 있는 성능 곡선 후보다.' },
+        ])
+      return {
+        action: 'upsert_throughput',
+        logicalKey: candidate.logicalKey,
+        candidateId: candidate.id,
+        reason: input.reason === undefined ? null : reasonOf(input.reason, `${path}.reason`),
+        curve: {
+          ...(candidate.payload as unknown as ThroughputCandidatePayload),
+          evidenceIds: [candidate.evidenceId],
+        },
+      }
+    }
     if (input.override === undefined) {
       if (candidate.issues.some((issue) => issue.severity === 'blocking'))
         throw invalid([
@@ -194,7 +226,7 @@ export async function normalizeChangeInputs(
   return { changes, candidateIds }
 }
 
-export function changesHash(changes: readonly PriceChange[], hasher: Hasher): Promise<string> {
+export function changesHash(changes: readonly CatalogChange[], hasher: Hasher): Promise<string> {
   return contentHash({ changes }, hasher)
 }
 
@@ -241,6 +273,7 @@ export function changeSetDto(
               warningCount: validation.warningCount,
               issues: validation.issues,
               items: validation.items,
+              throughputItems: validation.throughputItems ?? [],
               impact: revision.impactSummary,
               classification: validation.classification ?? null,
             },

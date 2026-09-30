@@ -97,6 +97,11 @@ export const referenceRevisions = pgTable(
       'ck_reference_revisions_market',
       sql`${table.kind} <> 'price' or not (${table.payload} ? 'market') or (jsonb_typeof(${table.payload}->'market') = 'object' and coalesce(${table.payload}->'market'->>'vendorChannel', 'direct') in ('direct','csp_managed','aggregator') and coalesce(${table.payload}->'market'->>'serviceTier', 'standard') in ('standard','batch','priority','flex') and coalesce(${table.payload}->'market'->>'priceKind', 'list') in ('list','contract','aggregator') and (${table.payload}->'market'->>'quantization' is null or (${table.payload}->'market'->>'quantization') ~ '^[a-z0-9][a-z0-9._-]{0,31}$'))`,
     ),
+    // 성능 곡선 개정(2C 5-5)은 원문 근거, 곡선 ID, 측정점 1~64개가 있어야 한다.
+    check(
+      'ck_reference_revisions_throughput',
+      sql`${table.kind} <> 'throughput' or (${table.payload} ?& array['curveId','points'] and jsonb_typeof(${table.payload}->'curveId') = 'string' and jsonb_typeof(${table.payload}->'points') = 'array' and jsonb_array_length(${table.payload}->'points') between 1 and 64 and cardinality(${table.evidenceIds}) > 0)`,
+    ),
     check(
       'ck_reference_revisions_price_evidence_currency',
       sql`${table.kind} <> 'price' or (jsonb_typeof(${table.payload}->'currency') = 'string' and cardinality(${table.evidenceIds}) > 0)`,
