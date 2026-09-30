@@ -14,7 +14,7 @@ import {
   ingestionRunDto,
   type ExecuteSourceRun,
 } from './execute-source-run'
-import type { CreateIngestionRun } from './ingestion-runs'
+import { collectProblemOf, type CreateIngestionRun } from './ingestion-runs'
 
 /** 일일 수집에서 동시에 진행하는 실행 수다. */
 export const DAILY_COLLECTION_CONCURRENCY = 2
@@ -64,10 +64,7 @@ export class RunDailyCollection {
         UNFINISHED_LIMIT,
       ),
     }))
-    const collectable = sources.filter((source) => {
-      const connector = source.enabled && source.kind === 'price' && connectors.connectorFor(source)
-      return connector ? connector.parserVersion === source.parserVersion : false
-    })
+    const collectable = sources.filter((source) => collectProblemOf(source, connectors) === null)
     const collectableIds = new Set(collectable.map((source) => source.id))
     const queue: IngestionRunDto[] = unfinished
       .filter((run) => collectableIds.has(run.sourceId))

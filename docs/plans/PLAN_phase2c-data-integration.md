@@ -1958,15 +1958,15 @@ DB 발행으로 이전할 때 번들 스냅숏을 고정한 형식 4 시나리�
 
 **RED**
 
-- [ ] Test 5.7: `test/unit/domain/platform/benchmarks/throughput-selection.test.ts`. 같은 X의 측정점, 지배점 제거, 64점 한도, 최대 속도 밖, 가동률 1회·월 환산을 검증한다.
+- [x] Test 5.7: `test/unit/domain/platform/benchmarks/throughput-selection.test.ts`. 같은 X의 측정점, 지배점 제거, 64점 한도, 최대 속도 밖, 가동률 1회·월 환산을 검증한다.
 
 **GREEN**
 
-- [ ] Task 5.8: 기존 createThroughputCurve·throughputAt·monthlyThroughputOf를 재사용한다. 곡선 선택 규칙과 원본 실행의 대응을 저장하고, 가정한 미측정점은 만들지 않는다.
+- [x] Task 5.8: 기존 createThroughputCurve·throughputAt·monthlyThroughputOf를 재사용한다. 곡선 선택 규칙과 원본 실행의 대응을 저장하고, 가정한 미측정점은 만들지 않는다.
 
 **REFACTOR**
 
-- [ ] Task 5.9: 기존 CSV 곡선과 같은 형식·근거를 반환하고, 순서·동일점·보간의 기존 테스트를 유지한다.
+- [x] Task 5.9: 기존 CSV 곡선과 같은 형식·근거를 반환하고, 순서·동일점·보간의 기존 테스트를 유지한다.
 
 #### 5-4 실제 GPU 산정의 대안·업무별 성능
 
@@ -2792,3 +2792,6 @@ Overall: 55%(Test·Task 체크박스 92/166, 2026-09-30 갱신). 계획 작성�
 - 5-2 RED: `test/unit/application/platform/catalog/normalize-benchmark-rows.test.ts`(6개)는 정규화 모듈이 없어 불러오기 단계에서 실패했다. 계획의 Test 5.4 파일(`benchmark-group.test.ts`)은 2C-H에서 조건별 묶기, 평균 응답 속도 누락, 0 이하 값의 제외를 이미 검증하므로, 수집 후보의 원문 형식과 위치·실행·이미지 기록을 새 파일에서 검증했다.
 - 5-2 GREEN(Task 5.5): `normalizeBenchmarkRows`(UC27)는 측정 행을 조건별 곡선으로 묶고, 곡선마다 throughput 후보 1개를 만든다. 논리 키는 `benchmark:` 뒤에 곡선 ID(조건의 JSON 배열)를 붙이고, 200자를 넘으면 후보 대신 LOGICAL_KEY_TOO_LONG으로 기록한다. 원문(payloadVersion 1)은 곡선 조건, 지표 정의(mean_intvty, tput_per_gpu, GPU 1개의 초당 토큰), 선택 규칙(`pareto-frontier/max-64`), 비지배 측정점(동시 요청 수와 다른 실행 주소 포함), 원문 행 수, 지배점·축소 수, 대표 실행 주소, 단일 서빙 이미지를 기록한다. 측정점이 1개인 곡선은 BENCHMARK_SINGLE_POINT 경고다.
 - 5-2 REFACTOR(Task 5.6): 원문은 원본 초당 값만 기록하고, 월 환산과 가동률은 선택(UC26)에서 기존 `monthlyThroughputOf`로 계산한다. 측정값은 수집할 때 소수 6자리로 기록하므로, 계획의 12자리 한도를 넘지 않는다. 원문 응답은 페이지 근거에 그대로 보관하므로, 6자리 기록의 변환 근거를 확인할 수 있다.
+- 5-3 RED: `test/unit/application/platform/ingestion/throughput-ingestion.test.ts`(4개)는 수집 실행이 측정 행을 후보로 저장하지 않고, 수동 수집(I2)·일일 수집(UC19)·출처 목록(I1)이 가격 출처만 수집 대상으로 판단해 실패했다. 계획의 Test 5.7 파일(`throughput-selection.test.ts`)은 2C-H에서 같은 X의 측정점, 지배점 제거, 64점 한도를 이미 검증한다.
+- 5-3 GREEN(Task 5.8): 수집 실행(UC17)은 페이지의 가격 행은 price 후보로, 측정 행은 UC27의 곡선별 throughput 후보로 만들고, 같은 트랜잭션에서 페이지 원문 근거와 함께 확정한다. 후보 원문은 곡선 선택 규칙, 대표 실행 주소, 측정점별 실행 주소를 포함하므로, 곡선과 원본 실행의 대응을 후보와 근거에서 확인할 수 있다. 측정하지 않은 점은 만들지 않는다. 수집 가능 여부는 `collectProblemOf` 1곳에서 판단하고(사용 중인 가격·성능 출처, 등록 커넥터, 파서 버전 일치), 수동 수집·일일 수집·출처 목록이 같은 규칙을 사용한다.
+- 5-3 REFACTOR(Task 5.9): 곡선은 기존 `createThroughputCurve` 규칙을 통과한 비지배점만 기록하고, 2C-H의 곡선 순서·동일점·보간 시험은 바꾸지 않았다. throughput 후보의 변경 세트·발행 연결은 5-5에서 추가한다.

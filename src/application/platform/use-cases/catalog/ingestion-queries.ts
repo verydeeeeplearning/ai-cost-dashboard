@@ -16,15 +16,14 @@ import type { RequestContext } from '@/application/platform/request-context'
 import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import { requireCatalogManager } from '../publication/catalog-queries'
 import { requireCatalogEditor } from '../publication/change-set-support'
-import { RETRYABLE_INGESTION_ERRORS } from '../ingestion/ingestion-runs'
+import { collectProblemOf, RETRYABLE_INGESTION_ERRORS } from '../ingestion/ingestion-runs'
 
-/** 등록한 커넥터와 해석기 버전이 같은 사용 중 가격 출처만 수집 실행(I2)을 요청할 수 있다. */
+/** 수집 실행(I2)과 같은 규칙으로 수집 가능 여부를 판단한다. 커넥터 목록이 없으면 수집할 수 없다. */
 function collectable(
   source: CatalogSourceRecord,
   connectors: SourceConnectorResolver | undefined,
 ): boolean {
-  if (source.kind !== 'price' || !source.enabled || connectors === undefined) return false
-  return connectors.connectorFor(source)?.parserVersion === source.parserVersion
+  return connectors !== undefined && collectProblemOf(source, connectors) === null
 }
 
 /** 재개(I5)가 받아들이는 실행이다. 진행 중인 실행은 lease가 끝난 뒤 일일 수집이 이어서 처리한다. */

@@ -3,6 +3,7 @@ import type { Clock } from '@/application/ports/clock'
 import type { IdGenerator } from '@/application/ports/id-generator'
 import { recordAuditEvent } from '@/application/platform/audit-recorder'
 import { contentHash } from '@/application/platform/catalog/content-hash'
+import { normalizeBenchmarkRows } from '@/application/platform/catalog/normalize-benchmark-rows'
 import { normalizePriceRow } from '@/application/platform/catalog/normalize-price-record'
 import type { IngestionRunDto } from '@/application/platform/dtos/ingestion-run'
 import { PlatformError } from '@/application/platform/platform-errors'
@@ -43,6 +44,7 @@ export interface ExecuteSourceRunDependencies {
 type FinishStatus = 'completed' | 'partial' | 'failed'
 
 interface PreparedCandidate {
+  readonly kind: CandidateRecord['kind']
   readonly logicalKey: string
   readonly contentHash: string
   readonly payload: Readonly<Record<string, unknown>>
@@ -151,7 +153,6 @@ export class ExecuteSourceRun {
             runId,
             evidenceId: evidence.id,
             scope: run.scope,
-            kind: 'price',
             ...candidate,
           })),
         )
@@ -174,23 +175,39 @@ export class ExecuteSourceRun {
     return new Date(this.now().getTime() + INGESTION_LEASE_MS)
   }
 
-  /** 행을 정규화(UC46)하고 내용 해시를 계산한다. 원문 위치가 없는 행은 행 번호를 위치로 사용한다. */
+  /**
+   * 가격 행(UC46)과 벤치마크 측정 행(UC27)을 정규화하고 내용 해시를 계산한다. 원문 위치가 없는 가격 행은 행 번호를
+   * 위치로 사용한다.
+   */
   private async prepare(page: SourcePage): Promise<readonly PreparedCandidate[]> {
-    const prepared: PreparedCandidate[] = []
-    for (const row of page.rows) {
-      const candidate = normalizePriceRow(row)
-      const payload = candidate.payload as unknown as Readonly<Record<string, unknown>>
-      prepared.push({
+    const normalized = [
+      ...page.rows.map((row) => {
+        const candidate = normalizePriceRow(row)
+        return {
+          kind: 'price' as const,
+          logicalKey: candidate.logicalKey,
+          payload: candidate.payload as unknown as Readonly<Record<string, unknown>>,
+          issues: candidate.issues,
+          rowLocation: row.location ?? `행 ${row.rowNumber}`,
+        }
+      }),
+      ...normalizeBenchmarkRows(page.benchmarkRows ?? []).candidates.map((candidate) => ({
+        kind: 'throughput' as const,
         logicalKey: candidate.logicalKey,
-        payload,
+        payload: candidate.payload as unknown as Readonly<Record<string, unknown>>,
         issues: candidate.issues,
-        rowLocation: row.location ?? `행 ${row.rowNumber}`,
+        rowLocation: candidate.rowLocation,
+      })),
+    ]
+    const prepared: PreparedCandidate[] = []
+    for (const candidate of normalized)
+      prepared.push({
+        ...candidate,
         contentHash: await contentHash(
-          { payload, issues: candidate.issues },
+          { payload: candidate.payload, issues: candidate.issues },
           this.dependencies.hasher,
         ),
       })
-    }
     return prepared
   }
 

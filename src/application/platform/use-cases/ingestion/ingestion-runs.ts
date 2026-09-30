@@ -25,6 +25,25 @@ export const RETRYABLE_INGESTION_ERRORS: readonly string[] = [
   'TIME_BUDGET_EXCEEDED',
 ]
 const MAX_DEDUP_KEY_LENGTH = 200
+/** 자동 수집하는 출처 종류다. 가격(2C 4)과 공개 벤치마크 성능(2C 5)이다. */
+const COLLECTABLE_KINDS: readonly CatalogSourceRecord['kind'][] = ['price', 'throughput']
+
+/**
+ * 출처를 자동 수집할 수 없는 사유다. 수집할 수 있으면 null이다. 사용 중인 가격·성능 출처이고, 서버 등록부에 커넥터가
+ * 있으며, 파서 버전이 등록부와 같아야 한다. 수동 수집(I2), 일일 수집(UC19), 출처 목록(I1)이 같은 규칙을 사용한다.
+ */
+export function collectProblemOf(
+  source: CatalogSourceRecord,
+  connectors: SourceConnectorResolver,
+): string | null {
+  if (!source.enabled || !COLLECTABLE_KINDS.includes(source.kind))
+    return '사용 중인 가격·성능 출처만 수집한다.'
+  const connector = connectors.connectorFor(source)
+  if (connector === null) return '자동 수집을 등록하지 않은 출처다.'
+  if (connector.parserVersion !== source.parserVersion)
+    return '출처의 파서 버전이 서버 등록부와 다르다.'
+  return null
+}
 
 export interface IngestionRunDependencies {
   readonly unitOfWork: UnitOfWork<IngestionTransactionalPorts>
@@ -112,12 +131,8 @@ export class CreateIngestionRun {
   }
 
   private requireCollectable(source: CatalogSourceRecord, connectors: SourceConnectorResolver) {
-    if (!source.enabled || source.kind !== 'price')
-      throw notCollectable('사용 중인 가격 출처만 수집한다.')
-    const connector = connectors.connectorFor(source)
-    if (connector === null) throw notCollectable('자동 수집을 등록하지 않은 출처다.')
-    if (connector.parserVersion !== source.parserVersion)
-      throw notCollectable('출처의 파서 버전이 서버 등록부와 다르다.')
+    const problem = collectProblemOf(source, connectors)
+    if (problem !== null) throw notCollectable(problem)
   }
 }
 
