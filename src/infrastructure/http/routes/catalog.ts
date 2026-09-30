@@ -3,6 +3,12 @@ import { PlatformError } from '@/application/platform/platform-errors'
 import type { ServerCatalog, ServerContainer } from '@/infrastructure/config/server-container'
 import { defineRoute, type RouteHandler } from '@/infrastructure/http/route'
 
+/**
+ * A2는 공유 캐시에 60초 보관하고, 만료 뒤 5분 동안은 이전 응답을 제공하면서 다시 검증한다. 따라서 새 발행은 최대
+ * 60초 뒤 새 견적에 반영된다(2D 6-1).
+ */
+const CURRENT_BUNDLE_CACHE = 'public, max-age=0, s-maxage=60, stale-while-revalidate=300'
+/** A4의 현재 모델 목록은 기존과 같이 공유 캐시에 저장하지 않는다. */
 const CURRENT_CACHE = 'no-store'
 const RELEASE_CACHE = 'public, max-age=3600, s-maxage=86400'
 
@@ -28,7 +34,7 @@ export function createCurrentCatalogRoute(container: ServerContainer): RouteHand
       handle: async ({ request }) => ({
         status: 200,
         body: await catalogOf(container).getCurrentCatalog.execute(),
-        headers: cacheHeaders(request, CURRENT_CACHE),
+        headers: cacheHeaders(request, CURRENT_BUNDLE_CACHE),
       }),
     },
     container.routes,

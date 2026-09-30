@@ -560,23 +560,23 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 ### Phase 6: 현재 자료 묶음과 가격 화면
 
 **Goal**: 발행한 자료를 배포 없이 화면에 반영하고, 새 버전과 가격 신선도, 공급업체별 가격을 표시한다.
-**Status**: Pending
+**Status**: In Progress
 **선행 조건**: 2C 단계 3 완료(HTTP 기준정보, 형식 5, 가격 변경 알림)
 
 #### 6-1 현재 자료 묶음과 캐시
 
 **RED**
 
-- [ ] Test 6.1: `test/unit/application/use-cases/resolve-current-data-bundle.test.ts`. 가격 릴리스, 성능 스냅숏, GPU 가격 목록, 환율 개정, 모델 성능 스냅숏의 ID를 반환하고, DB 장애 때 실제 사용한 대체 버전을 표시해야 한다.
-- [ ] Test 6.2: HTTP 통합 시험. 응답 헤더가 `s-maxage=60`과 `stale-while-revalidate`를 포함해야 한다.
+- [x] Test 6.1: `test/unit/application/use-cases/resolve-current-data-bundle.test.ts`. 가격 릴리스, 성능 스냅숏, GPU 가격 목록, 환율 개정, 모델 성능 스냅숏의 ID를 반환하고, DB 장애 때 실제 사용한 대체 버전을 표시해야 한다.
+- [x] Test 6.2: HTTP 통합 시험. 응답 헤더가 `s-maxage=60`과 `stale-while-revalidate`를 포함해야 한다.
 
 **GREEN**
 
-- [ ] Task 6.3: `ResolveCurrentDataBundle`과 `/api/catalog/current` 응답 확장, `HttpCurrentDataRepository`를 추가한다.
+- [x] Task 6.3: `ResolveCurrentDataBundle`과 `/api/catalog/current` 응답 확장, `HttpCurrentDataRepository`를 추가한다.
 
 **REFACTOR**
 
-- [ ] Task 6.4: 2C의 현재 버전 해석과 중복된 코드를 정리한다.
+- [x] Task 6.4: 2C의 현재 버전 해석과 중복된 코드를 정리한다.
 
 #### 6-2 새 버전 표지와 전환
 
@@ -784,3 +784,6 @@ Overall: 약 33%(예상 시간 기준, 단계 1~3의 26~37시간 / 전체 78~111
 - 2026-09-30 5-3 연결 범위: 자동 발행을 호출하는 예약 수집 실행은 2C 단계 4에서 연결하고, 출처 설정 화면의 자동 발행 전환은 2C 단계 4의 출처 관리에서 추가한다. 현재 출처 목록 API는 `autoPublish` 값을 읽기 전용으로 반환한다.
 - 2026-09-30 단계 5 Quality Gate: 품질 명령 11개가 통과했다. 전체 시험은 3,912개(시험 파일 359개), 공개 E2E는 234개, 플랫폼 E2E는 35개이고, 커버리지는 문장 93.21%, 분기 86.3%, 함수 92.68%, 줄 94.18%다. 0010 기존 자료 적용은 2C 사용자 승인·발행·감사 자료를 만든 DB에서 0010의 검사 조건 5개를 제거하고 다시 추가하는 시험으로 확인했다(PostgreSQL은 검사 조건을 추가할 때 기존 행을 모두 검사한다). 불변 조건은 승인·발행 표의 수정 금지 트리거와 출처 설정 트리거(허용 열에 auto_publish 추가)로 유지한다. 운영 DB의 자동 발행 기본값 확인은 main 반영과 운영 마이그레이션 뒤에 기록하므로, 단계 5는 운영 확인 전까지 완료로 표시하지 않는다.
 - 2026-09-30 운영 반영 기록: 2026-09-30 사용자 승인으로 main을 e6b342d로 반영했다. 운영 배포(dpl 주소 ai-cost-dashboard-6w615sivc)는 Ready이고, 빌드가 운영 DB에 0009_vendor_price_dimensions와 0010_auto_publish_policy를 새로 적용했으며, 기존 공개 포인터를 유지했다. `/api/health`는 database=ok, region=sin1, commit=e6b342d를 반환했다. 공개 화면 8개와 가격 조회 API 2개가 200이고, P2는 `public, max-age=31536000, immutable`로 원문과 해시를 반환하며, 없는 버전은 404다. 1920×1080에서 요약·하드웨어 비교·모델 성능 비교·보고서 화면의 가로 넘침과 콘솔 오류가 없었다. 운영 확인 뒤 태그 11개를 push했다. phase2c-h1~h3은 c432260, phase2c-h4는 1234f69, phase2c-h5는 9562445, phase2c-h6은 2dac342, phase2c-h7은 74ca3ef이고, phase2d-1은 e72bbae, phase2d-2는 9adef51, phase2d-3은 b4f76cb, phase2d-4는 80558b9다. 단계 5의 태그는 운영 DB의 auto_publish 기본값을 확인한 뒤 추가한다.
+- 2026-09-30 6-1 RED: `resolve-current-data-bundle.test.ts`(4개)는 유스케이스 모듈이 없어 불러오기 단계에서 실패했고, `catalog.test.ts`의 A2 시험 1개는 캐시 머리글이 no-store여서 실패했다.
+- 2026-09-30 6-1 GREEN: `ResolveCurrentDataBundle`은 현재 자료 묶음(가격 릴리스, InferenceX 성능 스냅숏, GPU 가격 목록, 환율 개정, 모델 성능 스냅숏)의 ID를 반환한다. 환율은 가격 릴리스에 포함하므로 환율 개정 ID는 `release:<가격 릴리스 ID>`다. 현재 자료를 조회하지 못하면 번들 대체 버전의 ID를 반환하고, source=fallback과 사유 코드를 함께 표시한다. A2는 같은 포인터 조회에서 읽은 릴리스로 `data` 묶음을 추가하고, 로그인 토큰이 없는 요청은 `public, max-age=0, s-maxage=60, stale-while-revalidate=300`으로 공유 캐시에 보관한다. 따라서 새 발행은 최대 60초 뒤 새 견적에 반영된다. A4의 현재 모델 목록은 no-store를 유지한다. 성능·GPU 가격·모델 성능 자료는 아직 번들만 있으므로, 서버는 `BundledCompanionData`로 번들 ID를 반환하고, 2D 단계 7의 수집 자동화에서 DB 자료로 바꾼다. 브라우저 구성 루트는 http 방식에서 `HttpCurrentDataRepository`(A2)를, 번들 방식에서 `BundledCurrentData`를 사용한다.
+- 2026-09-30 6-1 REFACTOR(Task 6.4): 2C의 현재 버전 해석(`HttpReferenceData.getDefaultReleaseId`)과 새 어댑터가 같은 A2 경로 상수 `CURRENT_CATALOG_PATH`를 사용한다. 두 값은 A2의 같은 포인터 조회에서 만들므로 서로 다를 수 없고, 기본 버전 해석은 기존 응답(묶음 없는 A2)과의 호환을 위해 releaseId만 읽는다.

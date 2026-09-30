@@ -17,6 +17,7 @@ import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import { ListScenarios } from '@/application/use-cases/list-scenarios'
 import { LoadScenario } from '@/application/use-cases/load-scenario'
 import { RunOptimizationExperiments } from '@/application/use-cases/run-optimization-experiments'
+import { ResolveCurrentDataBundle } from '@/application/use-cases/resolve-current-data-bundle'
 import { SaveScenario } from '@/application/use-cases/save-scenario'
 import {
   ChangeReferenceVersion,
@@ -44,6 +45,11 @@ import {
   createBundledGpuPriceRepository,
   createBundledModelPerformanceRepository,
 } from '@/infrastructure/reference-data/bundled-benchmarks'
+import {
+  BundledCompanionData,
+  BundledCurrentData,
+  HttpCurrentDataRepository,
+} from '@/infrastructure/reference-data/current-data'
 import { JsonModelCatalogRepository } from '@/infrastructure/reference-data/json-model-catalog-repository'
 import { JsonReferenceDataRepository } from '@/infrastructure/reference-data/json-reference-data-repository'
 import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
@@ -70,6 +76,8 @@ export interface Container {
   readonly listModelCatalog: ListModelCatalog
   readonly compareHardware: CompareHardware
   readonly compareModelPerformance: CompareModelPerformance
+  /** 새 견적의 현재 자료 묶음이다. http 방식은 A2를, 번들 방식은 번들 기본 버전을 사용한다(2D 6-1). */
+  readonly resolveCurrentDataBundle: ResolveCurrentDataBundle
   readonly applyHardwareOption: ApplyHardwareOption
   readonly shareStateCodec: ShareStateCodec
   readonly scenarioRepository: ScenarioRepository
@@ -119,6 +127,8 @@ export function createContainer(options: ContainerOptions = {}): Container {
   // 하드웨어 대안이 있는 시나리오만 벤치마크 스냅숏을 불러온다. 하드웨어 대안이 없으면, 스냅숏을 조회하지 않는다.
   const dependencies = { referenceData, hasher: new Sha256Hasher(), benchmarks, candidates }
   const prices = createBundledGpuPriceRepository()
+  const performance = createBundledModelPerformanceRepository()
+  const bundledCurrent = new BundledCurrentData(bundledReleases, new BundledCompanionData(prices))
   const scenarios = new LocalStorageScenarioRepository(
     options.storage ?? (() => globalThis.localStorage),
   )
@@ -157,7 +167,19 @@ export function createContainer(options: ContainerOptions = {}): Container {
       ...dependencies,
       catalogs,
       prices,
-      performance: createBundledModelPerformanceRepository(),
+      performance,
+    }),
+    resolveCurrentDataBundle: new ResolveCurrentDataBundle({
+      current:
+        options.catalogMode === 'http'
+          ? new HttpCurrentDataRepository(options.fetchJson ?? sameOriginJsonFetcher)
+          : bundledCurrent,
+      fallback: {
+        referenceData: bundledReleases,
+        benchmarks,
+        gpuPrices: prices,
+        modelPerformance: performance,
+      },
     }),
     applyHardwareOption: new ApplyHardwareOption({ ...dependencies, prices }),
     shareStateCodec: new UrlShareStateCodec(),

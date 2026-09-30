@@ -16,6 +16,9 @@ export type JsonFetcher = (
   path: string,
 ) => Promise<{ readonly status: number; readonly body: unknown }>
 
+/** 현재 공개 버전과 현재 자료 묶음을 함께 반환하는 A2 경로다. 새 견적의 기본값만 이 경로를 조회한다. */
+export const CURRENT_CATALOG_PATH = '/api/catalog/current'
+
 /** 같은 출처의 fetch로 JSON을 읽는다. 공개 기준정보 조회는 로그인 토큰을 보내지 않는다. */
 export const sameOriginJsonFetcher: JsonFetcher = async (path) => {
   const response = await fetch(path, { headers: { Accept: 'application/json' } })
@@ -121,7 +124,7 @@ export class HttpReferenceData implements ReferenceDataRepository, ModelCatalogR
 
   /** 새 견적만 사용하는 현재 공개 버전이다. 조회 장애 때는 번들 기본값을 사용한다. */
   async getDefaultReleaseId(): Promise<string> {
-    const response = await this.fetch('/api/catalog/current').catch(() => null)
+    const response = await this.fetch(CURRENT_CATALOG_PATH).catch(() => null)
     const releaseId = (response?.body as { releaseId?: unknown } | undefined)?.releaseId
     if (response?.status === 200 && typeof releaseId === 'string') return releaseId
     if (this.options.fallback !== undefined)

@@ -53,16 +53,26 @@ describe('공개 기준정보 API(A2~A4)', () => {
     await database.close()
   })
 
-  it('A2는 현재 포인터의 요약과 내용 해시를 no-store로 반환한다', async () => {
+  it('A2는 현재 포인터의 요약과 내용 해시, 현재 자료 묶음 ID를 60초 공유 캐시로 반환한다(2D 6-1)', async () => {
     const response = await callRoute(
       createCurrentCatalogRoute(container),
       new Request('http://localhost:3000/api/catalog/current'),
     )
 
     expect(response.status).toBe(200)
-    expect(response.headers.get('cache-control')).toBe('no-store')
+    expect(response.headers.get('cache-control')).toContain('s-maxage=60')
+    expect(response.headers.get('cache-control')).toContain('stale-while-revalidate')
     expect(response.body).toMatchObject({
       releaseId: RELEASE_ID,
+      data: {
+        priceReleaseId: RELEASE_ID,
+        benchmarkSnapshotId: 'inferencex-2026-09-29',
+        gpuPriceCatalogId: 'gpu-prices-2026-09',
+        modelPerformanceSnapshotId: 'epoch-2026-09-30',
+        exchangeRateRevisionId: `release:${RELEASE_ID}`,
+        source: 'published',
+        fallbackReason: null,
+      },
       generation: 1,
       title: workbookRelease.title,
       priceAsOf: workbookRelease.priceAsOf,

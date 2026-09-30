@@ -29,7 +29,9 @@ import { UnconfiguredCurrentActor } from '@/infrastructure/http/unconfigured-cur
 import {
   createBundledBenchmarkRepository,
   createBundledCandidateRepository,
+  createBundledGpuPriceRepository,
 } from '@/infrastructure/reference-data/bundled-benchmarks'
+import { BundledCompanionData } from '@/infrastructure/reference-data/current-data'
 import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
 
 /** 서버의 유스케이스와 Route Handler 공통 처리 함수의 의존성이다. */
@@ -107,7 +109,10 @@ export function createServerContainer(
       ? null
       : Object.freeze({
           ...repositories,
-          getCurrentCatalog: new GetCurrentCatalog(repositories),
+          getCurrentCatalog: new GetCurrentCatalog({
+            ...repositories,
+            companions: new BundledCompanionData(createBundledGpuPriceRepository()),
+          }),
           getCatalogRelease: new GetCatalogRelease(repositories),
           listModelCatalog: new ListModelCatalog({
             referenceData: repositories.referenceData,
