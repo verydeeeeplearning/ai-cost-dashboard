@@ -69,6 +69,7 @@ export const AUDIT_ACTION_LABELS = {
   'catalog.rejected': '가격 변경 반려',
   'catalog.published': '가격 버전 발행',
   'catalog.withdrawn': '가격 버전 철회',
+  'comparison.created': '저장 비교 생성',
 } as const
 
 /** 미산정·적용 불가 사유 코드의 설명이다. */

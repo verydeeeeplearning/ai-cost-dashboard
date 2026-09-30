@@ -52,6 +52,7 @@ export async function insertRun(
   id: string,
   status: 'queued' | 'running' | 'completed' | 'failed',
   organizationId: string = ORG_ID,
+  calculationKey = 'run-aaaaaaaaaaaaaaaa',
 ): Promise<void> {
   const completed = status === 'completed'
   await database.client.query(
@@ -60,7 +61,7 @@ export async function insertRun(
        manifest, engine_version, engine_artifact_hash, catalog_release_id, input_hash,
        result_document, result_schema_version, result_hash, result_summary, comparison_basis,
        result_size_bytes, failure_code, duration_ms, requested_by, request_id)
-     values ($1, $2, $3, 'run-aaaaaaaaaaaaaaaa', 'report', $4, $5,
+     values ($1, $2, $3, $14, 'report', $4, $5,
              '{}'::jsonb, '1.1.0', 'development', 'release-one', repeat('c', 64),
              $6::jsonb, $7, $8, $9::jsonb, $10::jsonb, $11, $12, 5, $13, 'request-run')`,
     [
@@ -77,6 +78,7 @@ export async function insertRun(
       completed ? 2 : null,
       status === 'failed' ? 'CALCULATION_ERROR' : null,
       USER_ID,
+      calculationKey,
     ],
   )
 }

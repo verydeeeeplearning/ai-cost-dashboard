@@ -54,7 +54,7 @@
 | 2D | 6, 7 | 시작 전 |
 | 2C | 4~7 | 시작 전(단계 5는 2C-H가 번들 JSON으로 일부 구현했다) |
 
-**3-5의 설계 메모**: 계획의 '저장 비교와 성능' 절(UC21~UC23), J1~J4 API 표, 'comparisons'·'comparison_runs' 테이블 설명을 따른다. 다음 마이그레이션 번호는 0011이다(계획 문서는 0009로 적었으나, 0009·0010은 이미 사용했다). 비교 종류·비교 가능성·금액 차이는 3-4의 `src/domain/platform/comparisons/comparison.ts`를 사용하고, 실행의 가격 참조와 비교 기준은 `fork-with-new-prices.ts`의 `comparisonFactsOf`로 만든다. 요청 종류와 실제 변경이 다르면 `requestedKindIssues`의 KIND_MISMATCH로 422를 반환한다. 저장 결과는 불변이며, 조회할 때 다시 계산하지 않는다.
+**3-5의 설계 메모**: 계획의 '저장 비교와 성능' 절(UC21~UC23), J1~J4 API 표, 'comparisons'·'comparison_runs' 테이블 설명을 따른다. 다음 마이그레이션 번호는 0011이다(계획 문서는 0009로 적었으나, 0009·0010은 이미 사용했다). 비교 종류·비교 가능성·금액 차이는 3-4의 `src/domain/platform/comparisons/comparison.ts`를 사용하고, 실행의 가격 참조와 비교 기준은 `use-cases/comparisons/comparison-mappers.ts`의 `comparisonFactsOf`로 만든다. 3-5는 2026-09-30에 로컬 커밋으로 완료했다. 요청 종류와 실제 변경이 다르면 `requestedKindIssues`의 KIND_MISMATCH로 422를 반환한다. 저장 결과는 불변이며, 조회할 때 다시 계산하지 않는다.
 
 **3-3·3-4에서 남긴 후속 작업**: 첫째, 로그인 기능이 있는 배포에서 문맥 막대의 `contractAccess`는 항상 signed_in이다. 로그인 세션 상태를 전달하는 작업은 3-6 화면 작업에서 함께 처리한다. 둘째, 기준정보 버전의 GPU 기본 처리량(gpuSizing) 변화는 비가격 fingerprint에 포함되지 않는다. 셋째, 운영의 `NEXT_PUBLIC_CATALOG_MODE`는 http로 전환했다(아래 운영 기록). Task 3.21의 나머지(가격 발행에서 새 견적·저장·복제·비교까지의 운영 확인)는 Production 로그인 설정 뒤에 수행한다.
 

@@ -42,6 +42,12 @@ import { GetCalculationRun } from '@/application/platform/use-cases/calculations
 import { GetStoredReport } from '@/application/platform/use-cases/calculations/get-stored-report'
 import { ExportStoredRun } from '@/application/platform/use-cases/calculations/export-stored-run'
 import { ListCalculationFailures } from '@/application/platform/use-cases/calculations/list-calculation-failures'
+import { CreateStoredComparison } from '@/application/platform/use-cases/comparisons/create-stored-comparison'
+import { GetPriceUpdates } from '@/application/platform/use-cases/comparisons/get-price-updates'
+import {
+  GetStoredComparison,
+  ListStoredComparisons,
+} from '@/application/platform/use-cases/comparisons/read-stored-comparisons'
 import {
   defineRoute,
   defineMutationRoute,
@@ -80,6 +86,10 @@ export type ProjectApiRouteId =
   | 'E3'
   | 'E4'
   | 'E5'
+  | 'J1'
+  | 'J2'
+  | 'J3'
+  | 'J4'
 /** 하드웨어 대안의 벤치마크 저장소(benchmarks, candidates)는 형식 4 개정본을 저장하고, 계산할 때 필요하다. */
 export interface ProjectApiDependencies
   extends MutationRouteDependencies<ProjectTransactionalPorts>, HardwareSources {
@@ -145,6 +155,14 @@ export function createProjectApiRoutes(
       json: dependencies.json,
     }),
     failures = new ListCalculationFailures(uow)
+  const createComparison = new CreateStoredComparison({
+      unitOfWork: uow,
+      ids: dependencies.ids,
+      hasher: dependencies.hasher,
+    }),
+    getComparison = new GetStoredComparison(uow),
+    listComparisons = new ListStoredComparisons(uow),
+    priceUpdates = new GetPriceUpdates(uow)
 
   const get = (
     route: string,
@@ -453,6 +471,34 @@ export function createProjectApiRoutes(
     E5: get('/api/organizations/:organizationId/calculation-failures', async (context, ctx) => ({
       status: 200,
       body: await failures.execute(context, param(ctx, 'organizationId'), query(ctx, queries.page)),
+    })),
+    J1: mutate({
+      method: 'POST',
+      route: '/api/comparisons',
+      schema: schemas.createComparison,
+      authorizeReplay: async (ctx) => {
+        await requireProject(txOf(ctx), ctx, ctx.body.projectId, 'comparison.create')
+      },
+      handle: async (ctx) => ({
+        status: 201,
+        body: await createComparison.execute(requestContext(ctx), ctx.body, txOf(ctx)),
+      }),
+    }),
+    J2: get('/api/comparisons/:comparisonId', async (context, ctx) => ({
+      status: 200,
+      body: await getComparison.execute(context, param(ctx, 'comparisonId')),
+    })),
+    J3: get('/api/projects/:projectId/comparisons', async (context, ctx) => ({
+      status: 200,
+      body: await listComparisons.execute(
+        context,
+        param(ctx, 'projectId'),
+        query(ctx, queries.comparisons),
+      ),
+    })),
+    J4: get('/api/projects/:projectId/price-updates', async (context, ctx) => ({
+      status: 200,
+      body: await priceUpdates.execute(context, param(ctx, 'projectId')),
     })),
   }
 }

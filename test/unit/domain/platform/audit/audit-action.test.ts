@@ -33,6 +33,10 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
   },
   'budget_baseline.superseded': { target: 'budget_baseline', details: ['supersededBy'] },
   'budget_baseline.withdrawn': { target: 'budget_baseline', details: [] },
+  'comparison.created': {
+    target: 'comparison',
+    details: ['kind', 'baselineRunId', 'runIds', 'resultHash'],
+  },
   'public_link.issued': { target: 'public_link', details: [] },
   'public_link.revoked': { target: 'public_link', details: ['byAdmin'] },
   'catalog_evidence.downloaded': { target: 'evidence', details: ['byteLength'] },

@@ -36,6 +36,7 @@ const REQUIREMENTS = {
   'scenario.archive': permission('scenario.write'),
   'scenario.unarchive': permission('scenario.write'),
   'calculation.run': permission('scenario.write'),
+  'comparison.create': permission('scenario.write'),
   'experiment.create': permission('scenario.write'),
   'scenario.import': permission('scenario.write'),
   'public_link.issue': permission('scenario.write'),

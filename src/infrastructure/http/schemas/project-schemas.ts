@@ -46,6 +46,19 @@ export const projectSchemas = {
     referenceReleaseId: z.string().optional(),
     contractReleaseId: z.string().nullable().optional(),
   }),
+  createComparison: z.strictObject({
+    projectId: uuid,
+    kind: z.enum([
+      'deployment_options',
+      'price_refresh',
+      'assumption_change',
+      'engine_change',
+      'mixed_change',
+    ]),
+    baselineRunId: uuid,
+    runIds: z.array(uuid).min(1).max(20),
+    title: z.string().max(200).optional(),
+  }),
   calculate: z.strictObject({
     scenarioRevisionId: uuid,
     releaseId: z.string().optional(),
@@ -69,5 +82,6 @@ export const projectQuerySchemas = {
     purpose: z.enum(['copy', 'experiment', 'price_refresh']).optional(),
   }),
   page: z.object(page),
+  comparisons: z.object({ ...page, kind: z.string().optional() }),
   export: z.object({ format: z.enum(['json', 'csv']) }),
 }

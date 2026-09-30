@@ -20,6 +20,7 @@ import { DbReferenceDataRepository } from './repositories/db-reference-data-repo
 import { DbCatalogMetadata } from './repositories/db-catalog-metadata'
 import { DrizzleActivityReader } from './repositories/activity-reader'
 import { DrizzleBudgetBaselineRepository } from './repositories/budget-baseline-repository'
+import { DrizzleComparisonRepository } from './repositories/comparison-repository'
 import { DrizzlePublicLinkRepository } from './repositories/public-link-repository'
 import { DrizzleCatalogPublicationWriter } from './repositories/catalog-publication-writer'
 import { DrizzleChangeSetRepository } from './repositories/change-set-repository'
@@ -49,6 +50,7 @@ export class DrizzleUnitOfWork implements UnitOfWork<CatalogTransactionalPorts> 
         revisions: new DrizzleRevisionRepository(db),
         runs: new DrizzleRunRepository(db),
         baselines: new DrizzleBudgetBaselineRepository(db),
+        comparisons: new DrizzleComparisonRepository(db),
         publicLinks: new DrizzlePublicLinkRepository(db, true),
         ingestion: new DrizzleIngestionRepository(db),
         changeSets: new DrizzleChangeSetRepository(db),

@@ -9,6 +9,7 @@ import type { ChangeSetRepository } from './change-sets'
 import type { CatalogPublicationWriter } from './catalog-publication-writer'
 import type { ActivityReader } from './activity-reader'
 import type { BudgetBaselineRepository } from './budget-baselines'
+import type { ComparisonRepository } from './comparisons'
 import type { PublicLinkRepository } from './public-links'
 import type {
   ProjectRepository,
@@ -57,6 +58,7 @@ export interface ProjectTransactionalPorts extends IdentityTransactionalPorts {
   readonly revisions: RevisionRepository
   readonly runs: RunRepository
   readonly baselines: BudgetBaselineRepository
+  readonly comparisons: ComparisonRepository
   readonly publicLinks: PublicLinkRepository
 }
 

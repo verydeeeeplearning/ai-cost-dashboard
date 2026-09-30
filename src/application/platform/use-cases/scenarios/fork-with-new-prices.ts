@@ -8,15 +8,14 @@ import type { StoredRun } from '@/application/platform/ports/project-repositorie
 import type { ProjectTransactionalPorts } from '@/application/platform/ports/unit-of-work'
 import type { RequestContext } from '@/application/platform/request-context'
 import type { RevisionWriter } from '@/application/platform/revision-writer'
-import type { ComparisonBasis } from '@/domain/platform/calculations/calculation-run'
 import {
   changeDimensionsOf,
   comparabilityIssues,
   comparisonKindOf,
   requiresEngineBaseline,
-  type RunComparisonFacts,
 } from '@/domain/platform/comparisons/comparison'
 import { RunCalculation, type RunCalculationDependencies } from '../calculations/run-calculation'
+import { comparisonFactsOf } from '../comparisons/comparison-mappers'
 import { withProjectTransaction } from '../projects/project-context'
 import { ForkScenario } from './fork-scenario'
 
@@ -28,25 +27,6 @@ export interface ForkWithNewPricesRequest {
   /** 새 계약 가격 버전이다. 형식 5 시나리오만 지정할 수 있고, 없으면 공개 가격만 사용한다. */
   readonly contractReleaseId?: string | null
   readonly targetProjectId?: string
-}
-
-/** 실행 기록의 가격 참조와 비교 기준이다. 3-1 이전 실행의 manifest에 공개 버전이 없으면 계산 버전을 사용한다. */
-export function comparisonFactsOf(run: StoredRun): RunComparisonFacts {
-  const manifest = (run.manifest ?? {}) as {
-    readonly publicReleaseId?: string
-    readonly contractReleaseId?: string | null
-  }
-  return {
-    status: run.status,
-    completeness: run.completeness,
-    basis: run.comparisonBasis as ComparisonBasis | null,
-    engineVersion: run.engineVersion,
-    prices: {
-      catalogReleaseId: run.catalogReleaseId,
-      publicReleaseId: manifest.publicReleaseId ?? run.catalogReleaseId,
-      contractReleaseId: manifest.contractReleaseId ?? null,
-    },
-  }
 }
 
 /**

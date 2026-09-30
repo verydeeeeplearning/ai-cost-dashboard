@@ -34,6 +34,11 @@ import type {
   BudgetBaselineRepository,
   StoredBudgetBaseline,
 } from '@/application/platform/ports/budget-baselines'
+import type {
+  ComparisonRepository,
+  StoredComparison,
+  StoredComparisonRun,
+} from '@/application/platform/ports/comparisons'
 
 export const PROJECT_USER = '00000000-0000-4000-8000-000000000101'
 export const PROJECT_ORG = '00000000-0000-4000-8000-000000000201'
@@ -47,6 +52,7 @@ interface ProjectFakeState {
   runs: RunInsert[]
   baselines: StoredBudgetBaseline[]
   publicLinks: StoredPublicLink[]
+  comparisons: { comparison: StoredComparison; runs: readonly StoredComparisonRun[] }[]
 }
 
 function page<T extends { readonly id: string; readonly updatedAt: Date }>(
@@ -116,6 +122,7 @@ export function createProjectFakes(
     revisions: [],
     runs: [],
     baselines: [],
+    comparisons: [],
     publicLinks: [],
   }
   const switches = { failRunInsert: false, failLatestUpdate: false, failBaselineInsert: false }
@@ -316,6 +323,28 @@ export function createProjectFakes(
                 (a, b) => b.createdAt.getTime() - a.createdAt.getTime() || b.id.localeCompare(a.id),
               ),
         }
+        const comparisons: ComparisonRepository = {
+          insert: async (comparison, rows) => {
+            draft.comparisons.push({ comparison, runs: rows })
+          },
+          findInOrganizations: async (id, organizations) =>
+            draft.comparisons.find(
+              ({ comparison }) =>
+                comparison.id === id && organizations.includes(comparison.organizationId),
+            ) ?? null,
+          listByProject: async (org, projectId, query) => ({
+            items: draft.comparisons
+              .filter(
+                ({ comparison }) =>
+                  comparison.organizationId === org &&
+                  comparison.projectId === projectId &&
+                  (query.kind === undefined || comparison.kind === query.kind),
+              )
+              .slice(0, query.limit)
+              .map(({ comparison, runs: rows }) => ({ ...comparison, runCount: rows.length })),
+            nextCursor: null,
+          }),
+        }
         const baselines: BudgetBaselineRepository = {
           insert: async (row) => {
             if (switches.failBaselineInsert) throw new Error('승인 예산 저장 실패')
@@ -402,6 +431,7 @@ export function createProjectFakes(
           runs,
           baselines,
           publicLinks,
+          comparisons,
           referenceData,
           catalogMetadata: {
             get: async (releaseId: string) => ({

@@ -44,6 +44,7 @@ export const AUDIT_ACTION_SPECS = {
   ),
   'budget_baseline.superseded': spec('budget_baseline', ['supersededBy'], true, true),
   'budget_baseline.withdrawn': spec('budget_baseline', [], true),
+  'comparison.created': spec('comparison', ['kind', 'baselineRunId', 'runIds', 'resultHash']),
   'public_link.issued': spec('public_link', [], false, true),
   'public_link.revoked': spec('public_link', ['byAdmin'], true),
   'catalog_evidence.downloaded': spec('evidence', ['byteLength']),

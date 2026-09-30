@@ -10,6 +10,7 @@ export { organizationUsage } from './usage'
 export { webhookEvents } from './webhooks'
 export { projects, scenarios, scenarioRevisions, calculationRuns } from './projects'
 export { budgetBaselines } from './budgets'
+export { comparisons, comparisonRuns } from './comparisons'
 export { publicLinks } from './sharing'
 export {
   referenceRevisions,

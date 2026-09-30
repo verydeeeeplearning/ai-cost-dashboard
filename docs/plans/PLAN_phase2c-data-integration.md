@@ -1736,15 +1736,15 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 
 **RED**
 
-- [ ] Test 3.14: `test/integration/db/comparisons.test.ts`·`test/integration/http/comparisons.test.ts`. 같은 프로젝트·조직 FK, 기준 1개·2~10개 실행, 불변 결과·권한·재전송을 검증한다.
+- [x] Test 3.14: `test/integration/db/comparisons.test.ts`·`test/integration/http/comparisons.test.ts`. 같은 프로젝트·조직 FK, 기준 1개·2~10개 실행, 불변 결과·권한·재전송을 검증한다.
 
 **GREEN**
 
-- [ ] Task 3.15: 0009, comparison 저장소·UC21~UC23, J1~J4를 추가한다. 결과와 참조 fingerprint를 저장하고, 변경 알림은 관련 항목의 조회 차이로 계산한다.
+- [x] Task 3.15: 0009, comparison 저장소·UC21~UC23, J1~J4를 추가한다. 결과와 참조 fingerprint를 저장하고, 변경 알림은 관련 항목의 조회 차이로 계산한다.
 
 **REFACTOR**
 
-- [ ] Task 3.16: 비교 조회·파일·화면이 같은 고정 DTO를 사용하고, 별도 알림 저장·발송·복제 테이블을 추가하지 않는다.
+- [x] Task 3.16: 비교 조회·파일·화면이 같은 고정 DTO를 사용하고, 별도 알림 저장·발송·복제 테이블을 추가하지 않는다.
 
 #### 3-6 저장 비교·가격 변경 알림 화면
 
@@ -2734,3 +2734,7 @@ Overall: 14%(29/210). 계획 작성과 외부 공개 문서 조사는 구현 체
 - 3-4 GREEN(UC24·D15): `ForkWithNewPrices`는 기존 ForkScenario로 가격 갱신 복제를 저장하고, 형식 5는 공개·계약 가격 ID만 바꾼다. 원본 실행의 엔진이 현재 엔진과 다르거나 비교 기준이 없으면 RunCalculation으로 원본 조건의 현재 엔진 실행을 만든 뒤 새 가격 실행과 비교한다. 가격 외 변경이 있으면 NON_PRICE_CHANGE를 반환한다. D15는 purpose가 price_refresh이면 이 유스케이스를 사용하고 응답에 `comparison`을 추가하며, 새 공개 버전이 없거나 가격 갱신 외 목적에 계약 버전을 지정하면 VALIDATION_FAILED다. DB 시험은 P1 견적을 P2로 복제해 manifest의 공개 버전과 price_refresh 판단을 확인했다.
 - 3-4 REFACTOR(Task 3.13): 통화·기간·업무 범위 검사를 `comparisons/comparability.ts`로 옮기고, 승인 예산 비교(compareForecast)와 저장 비교가 같은 규칙을 사용한다. 기존 예산 비교 시험은 그대로 통과했다. 실행 조회(GetCalculationRun·GetStoredReport)는 기존처럼 저장 결과만 읽고 계산하지 않는다.
 - 2026-09-30 운영 반영(Task 3.21 일부): 2026-09-30 사용자 승인으로 main을 e6b342d로 반영했다. 운영 배포(dpl 주소 ai-cost-dashboard-6w615sivc)는 Ready이고, 빌드가 운영 DB에 0009_vendor_price_dimensions와 0010_auto_publish_policy를 새로 적용했으며, 기존 공개 포인터를 유지했다. `/api/health`는 database=ok, region=sin1, commit=e6b342d를 반환했다. 공개 화면 8개와 가격 조회 API 2개가 200이고, P2는 `public, max-age=31536000, immutable`로 원문과 해시를 반환하며, 없는 버전은 404다. 1920×1080에서 요약·하드웨어 비교·모델 성능 비교·보고서 화면의 가로 넘침과 콘솔 오류가 없었다. 다음으로 운영 P2 자료를 HTTP 어댑터로 읽어 해시 검증과 번들과 같은 계산 키를 확인한 뒤, Production에 `NEXT_PUBLIC_CATALOG_MODE=http`를 등록하고 같은 커밋을 재배포했다(ai-cost-dashboard-1vmyxpcfv, Ready). 재배포 뒤 첫 화면은 A2(현재 버전), P2(발행 자료), P1(철회 포함 목록)을 조회했고, 계산 실행 ID는 번들 방식과 같은 run-4eba08f4b9039d80이다. 따라서 운영의 http 모드 연결은 마쳤다. 반면 가격 발행에서 새 견적·저장·복제·비교까지의 운영 확인은 Production 로그인 설정이 필요하므로, Task 3.21은 미완료로 유지한다.
+- 3-5 RED: `test/integration/db/comparisons.test.ts`(12개)는 비교 테이블이 없어 실패했고, `test/integration/http/comparisons.test.ts`(6개)는 J1~J4 처리 함수가 없어 실패했다. `price-updates.test.ts`(5개)는 UC23 모듈이 없어 불러오기 단계에서 실패했다. `create-stored-comparison.test.ts`(8개)는 GREEN 뒤 입력 검사 분기를 보강한 시험이다.
+- 3-5 GREEN(0011): 계획의 0009 번호는 이미 사용했으므로 마이그레이션 번호는 0011이다. `comparisons`와 `comparison_runs`를 추가했다. 연결 행은 조직→프로젝트→시나리오→개정본→실행의 복합 외래키로 같은 프로젝트의 실행만 참조한다(실행 테이블에는 project_id가 없으므로 승인 예산과 같은 연쇄 방식을 사용했다). 위치 0~9, 기준 실행 부분 고유 인덱스, 커밋 시점 제약 트리거(실행 2~10개, 기준 실행 1개와 baseline_run_id 일치, run_ids와 연결 행 일치)를 적용했고, 두 테이블의 수정·삭제·TRUNCATE는 55000으로 거부한다. drizzle-kit이 외래키를 고유 인덱스보다 먼저 생성해 42830이 발생했으므로, 생성한 SQL에서 비교 테이블의 고유 인덱스를 외래키 앞으로 옮겼다.
+- 3-5 GREEN(UC21~UC23, J1~J4): `CreateStoredComparison`은 실행 수·중복·기준 포함·이름 길이를 먼저 확인하고, 모든 실행이 요청 프로젝트에 속하는지 확인한다(다른 프로젝트는 404). 다음으로 3-4의 비교 가능성과 요청 종류 검사를 적용하며, 위반은 422 VALIDATION_FAILED와 실행별 issues다. 결과는 기간·누적·업무별 차이이고, 참조 fingerprint와 결과 해시를 함께 저장한다. 권한은 새 동작 `comparison.create`(scenario.write)와 기존 `comparison.read`(project.read)이며, 감사 동작 `comparison.created`를 추가했다. `GetPriceUpdates`(J4)는 선택 조합·기준안 대안의 가격 변경·중단과 환율 변경만 알리고, 사용하지 않은 대안만 바뀐 발행은 알리지 않는다. 알림 조회는 쓰기를 하지 않는다.
+- 3-5 REFACTOR(Task 3.16): 실행의 가격 참조와 비교 기준을 만드는 `comparisonFactsOf`를 `use-cases/comparisons/comparison-mappers.ts`로 옮겨 가격 갱신 복제와 저장 비교가 같은 함수를 사용한다. J1 응답과 J2 조회는 같은 `comparisonDetail` DTO를 사용하며, 별도 알림 저장·발송·복제 테이블은 추가하지 않았다.
