@@ -1,6 +1,7 @@
 import { sql } from 'drizzle-orm'
 import type { CatalogReadContext } from '@/application/platform/ports/catalog-metadata'
 import type {
+  FxRevisionReference,
   PublishedReleaseReference,
   ReleaseReferenceSources,
 } from '@/application/platform/ports/release-references'
@@ -39,6 +40,34 @@ export class DbReleaseReferences implements ReleaseReferenceSources {
           contractPolicy: row.contract_policy,
           withdrawn: row.withdrawn,
         }
+  }
+
+  async fxRevision(revisionId: string): Promise<FxRevisionReference | null> {
+    const result = await this.database.execute(sql`
+      select id, scope, organization_id, payload
+        from reference_revisions
+       where id::text=${revisionId.toLowerCase()} and kind='fx'`)
+    const row = result.rows[0] as
+      | {
+          id: string
+          scope: 'public' | 'organization'
+          organization_id: string | null
+          payload: Record<string, unknown>
+        }
+      | undefined
+    if (row === undefined) return null
+    const text = (key: string) =>
+      typeof row.payload[key] === 'string' ? (row.payload[key] as string) : ''
+    return {
+      revisionId: row.id,
+      scope: row.scope,
+      organizationId: row.organization_id,
+      from: text('from'),
+      to: text('to'),
+      rate: text('rate'),
+      asOf: text('asOf'),
+      provider: text('provider'),
+    }
   }
 
   referenceData(context: CatalogReadContext) {

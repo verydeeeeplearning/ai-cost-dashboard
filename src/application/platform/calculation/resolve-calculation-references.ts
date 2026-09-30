@@ -1,6 +1,7 @@
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
 import { PlatformError } from '@/application/platform/platform-errors'
+import { Decimal } from '@/domain/value-objects/decimal'
 import type {
   CatalogMetadataReader,
   CatalogReadContext,
@@ -13,6 +14,8 @@ export interface ResolvedReferences {
   readonly catalogReleaseId: string
   readonly publicReleaseId: string
   readonly contractReleaseId: string | null
+  /** 확인한 환율 개정 ID다. 환율을 선택하지 않았으면 null이다. */
+  readonly exchangeRateRevisionId: string | null
   readonly readContext: CatalogReadContext
 }
 
@@ -30,6 +33,58 @@ export interface ResolveReferencesRequest {
 
 const sameId = (left: string | null, right: string | null) =>
   left !== null && right !== null && left.toLowerCase() === right.toLowerCase()
+
+/** D4에 따라 환율 개정은 1 USD당 표시 통화 금액이다. 기준정보 통화(USD)와 방향이 다른 개정은 사용하지 않는다. */
+const FX_BASE_CURRENCY = 'USD'
+
+const fxInvalid = (path: string, code: string, message: string) =>
+  new PlatformError('VALIDATION_FAILED', undefined, { fieldErrors: [{ path, code, message }] })
+
+function sameRate(stored: string, selected: string): boolean {
+  try {
+    return Decimal.parse(stored).equals(Decimal.parse(selected))
+  } catch {
+    return false
+  }
+}
+
+/**
+ * 선택한 환율 개정을 확인한다(2C 6-2). 공개 개정 또는 같은 조직의 수동 기준만 사용할 수 있고, 다른 조직의 개정과 없는
+ * 개정은 존재를 알리지 않도록 같은 오류로 거부한다. 입력에 고정한 값·기준일·제공자와 표시 통화 방향이 개정과 같아야 한다.
+ * 기준일이 오래되어도 선택을 최신 개정으로 바꾸지 않는다.
+ */
+async function resolveExchangeRate(
+  request: ResolveReferencesRequest,
+  sources: ReleaseReferenceSources,
+): Promise<string | null> {
+  const references = request.input.references
+  const revisionId = references?.exchangeRateRevisionId ?? null
+  const selection = references?.exchangeRate
+  if (revisionId === null || selection === undefined) return null
+  const revision = await sources.fxRevision(revisionId)
+  if (
+    revision === null ||
+    (revision.scope === 'organization' && !sameId(revision.organizationId, request.organizationId))
+  )
+    throw fxInvalid(
+      'references.exchangeRateRevisionId',
+      'FX_REVISION_NOT_FOUND',
+      '선택한 환율 개정이 없다.',
+    )
+  if (
+    revision.from !== FX_BASE_CURRENCY ||
+    revision.to !== request.input.displayCurrency ||
+    revision.asOf !== selection.asOf ||
+    revision.provider !== selection.provider ||
+    !sameRate(revision.rate, selection.rate)
+  )
+    throw fxInvalid(
+      'references.exchangeRate',
+      'FX_SELECTION_MISMATCH',
+      '선택한 환율 값이 저장한 개정과 다르다.',
+    )
+  return revision.revisionId
+}
 
 /**
  * 계산 참조를 해석한다(UC04). 형식 1~4는 releaseId를 공개 버전으로 읽는다. 형식 5는 공개 버전이 발행한 공개 범위이고,
@@ -50,12 +105,14 @@ export async function resolveCalculationReferences(
     throw new PlatformError('RELEASE_NOT_FOUND')
   if (published.withdrawn && !kept) throw new PlatformError('RELEASE_WITHDRAWN')
 
+  const exchangeRateRevisionId = await resolveExchangeRate(request, sources)
   const contractReleaseId = references?.contractReleaseId ?? null
   if (contractReleaseId === null)
     return {
       catalogReleaseId: published.releaseId,
       publicReleaseId: published.releaseId,
       contractReleaseId: null,
+      exchangeRateRevisionId,
       readContext: { kind: 'public' },
     }
 
@@ -84,6 +141,7 @@ export async function resolveCalculationReferences(
     catalogReleaseId: contract.releaseId,
     publicReleaseId: published.releaseId,
     contractReleaseId: contract.releaseId,
+    exchangeRateRevisionId,
     readContext: {
       kind: 'organization',
       organizationId: request.organizationId!,

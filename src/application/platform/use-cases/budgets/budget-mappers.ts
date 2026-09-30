@@ -69,7 +69,7 @@ export function snapshotOfRun(run: StoredRun) {
     display: {
       currency: document.currency.display,
       exchangeRate: rate?.value ?? null,
-      exchangeRateAsOf: rate?.reference.asOf ?? null,
+      exchangeRateAsOf: rate?.selected?.asOf ?? rate?.reference.asOf ?? null,
       userInput: rate?.userInput ?? false,
       periods: document.selected.periods.map((period) => ({
         periodId: period.periodId,

@@ -97,6 +97,7 @@ describe('참조 선택의 서버 해석과 고정(UC04)', () => {
           catalogReleaseId: string
           publicReleaseId: string
           contractReleaseId: string | null
+          exchangeRateRevisionId: string | null
         }
       }>('select status, catalog_release_id, manifest from calculation_runs where revision_id=$1', [
         revisionId,
@@ -144,6 +145,48 @@ describe('참조 선택의 서버 해석과 고정(UC04)', () => {
     })
   })
 
+  it('저장한 공개 ECB 환율 개정을 선택하면 manifest에 개정 ID를 고정하고, 값이 다르면 FX_SELECTION_MISMATCH로 거부한다(2C 6-2)', async () => {
+    // Arrange
+    const fxId = randomUUID()
+    await publication.fixture.database.client.query(
+      `insert into reference_revisions
+         (id,scope,organization_id,scope_key,kind,logical_key,payload_version,payload,content_hash,created_by_source)
+       values ($1,'public',null,'public','fx','fx:USD:KRW',1,$2::jsonb,$3,'catalog_cron')`,
+      [
+        fxId,
+        JSON.stringify({
+          from: 'USD',
+          to: 'KRW',
+          rate: '1355.4',
+          asOf: '2026-09-30',
+          provider: 'ECB',
+        }),
+        'f'.repeat(64),
+      ],
+    )
+    const selected = (rate: string) => ({
+      ...format5({
+        exchangeRateRevisionId: fxId,
+        exchangeRate: { rate, asOf: '2026-09-30', provider: 'ECB' },
+      }),
+      displayCurrency: 'KRW',
+    })
+
+    // Act
+    const saved = await create(selected('1355.40'))
+    const mismatch = await codeOf(create(selected('1400')))
+
+    // Assert
+    expect(saved.revision.input).toMatchObject({
+      references: { exchangeRateRevisionId: fxId, exchangeRate: { rate: '1355.4' } },
+    })
+    expect(await runOf(saved.revision.id)).toMatchObject({
+      status: 'completed',
+      manifest: { exchangeRateRevisionId: fxId },
+    })
+    expect(mismatch).toBe('VALIDATION_FAILED:FX_SELECTION_MISMATCH')
+  })
+
   it('P1 기반 계약 C1을 선택하면 계약 버전을 계산 스냅숏으로, P1을 공개 기반 버전으로 해석하고 조직 범위로 읽는다', async () => {
     // Act: 계약 문서는 공개 형식으로 컴파일한 시험 문서이므로, 저장 전 단계의 참조 해석 결과를 확인한다
     const resolved = await unitOfWork.run((tx) =>
@@ -163,6 +206,7 @@ describe('참조 선택의 서버 해석과 고정(UC04)', () => {
       catalogReleaseId: c1,
       publicReleaseId: p1,
       contractReleaseId: c1,
+      exchangeRateRevisionId: null,
       readContext: { kind: 'organization', organizationId: ORG_ID, actorUserId: USER_ID },
     })
   })

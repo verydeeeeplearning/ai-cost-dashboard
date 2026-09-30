@@ -77,6 +77,15 @@ function normalizeReferences(references: ReferenceSelectionInput): ReferenceSele
     contractPolicy: references.contractPolicy,
     valuationDate: references.valuationDate,
     exchangeRateRevisionId: references.exchangeRateRevisionId,
+    ...(references.exchangeRate === undefined
+      ? {}
+      : {
+          exchangeRate: {
+            rate: normalizeDecimal(references.exchangeRate.rate),
+            asOf: references.exchangeRate.asOf,
+            provider: references.exchangeRate.provider,
+          },
+        }),
     throughputSelections: references.throughputSelections
       .map((selection) => ({
         optionId: selection.optionId,

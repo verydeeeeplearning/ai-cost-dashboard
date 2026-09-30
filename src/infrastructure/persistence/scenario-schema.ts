@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import {
   BASE_SCENARIO_SCHEMA_VERSION,
+  FX_SELECTION_PROVIDERS,
   GPU_PRICE_SOURCES,
   HARDWARE_OPTION_HOSTINGS,
   MAX_CURVE_ID_LENGTH,
@@ -208,6 +209,13 @@ const referencesSchema = z.strictObject({
   contractPolicy: z.enum(REFERENCE_CONTRACT_POLICIES),
   valuationDate: z.string().max(10),
   exchangeRateRevisionId: referenceId.nullable(),
+  exchangeRate: z
+    .strictObject({
+      rate: decimalText,
+      asOf: z.string().max(10),
+      provider: z.enum(FX_SELECTION_PROVIDERS),
+    })
+    .optional(),
   throughputSelections: z
     .array(
       z.strictObject({

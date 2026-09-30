@@ -134,6 +134,31 @@ describe('형식 5의 참조 선택과 구형 입력의 호환', () => {
     ])
   })
 
+  it('형식 5의 환율 선택(개정 ID, 값, 기준일, 제공자)을 저장 형식으로 읽고, 정의하지 않은 속성과 제공자는 거부한다(2C 6-2)', () => {
+    // Arrange
+    const exchangeRate = { rate: '1355.4', asOf: '2026-09-30', provider: 'ECB' as const }
+    const selected = format5(
+      { exchangeRateRevisionId: '00000000-0000-4000-8000-00000000f001', exchangeRate },
+      { displayCurrency: 'KRW' },
+    )
+
+    // Act
+    const parsed = parse(selected)
+    const extra = scenarioInputSchema.safeParse({
+      ...selected,
+      references: { ...selected.references, exchangeRate: { ...exchangeRate, source: 'x' } },
+    })
+    const provider = scenarioInputSchema.safeParse({
+      ...selected,
+      references: { ...selected.references, exchangeRate: { ...exchangeRate, provider: 'BOK' } },
+    })
+
+    // Assert
+    expect(parsed.references?.exchangeRate).toEqual(exchangeRate)
+    expect(extra.success).toBe(false)
+    expect(provider.success).toBe(false)
+  })
+
   it('공개 버전, 계약 버전, 정책, 평가일, 환율, 성능 선택 중 하나라도 다르면 계산 키 정규 형태가 다르다', () => {
     // Arrange
     const base = canonicalJson(normalizeScenarioBase(format5()))

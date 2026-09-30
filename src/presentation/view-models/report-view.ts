@@ -129,7 +129,18 @@ function currencyText(currency: ResultCurrencyDto): string {
   }
   const rateOf = (value: string) =>
     copy.rate(currency.calculation, groupDigits(value), currency.display)
-  const { reference } = exchangeRate
+  const { reference, selected } = exchangeRate
+  if (selected !== undefined)
+    return copy.selected(
+      currency.display,
+      rateOf(exchangeRate.value),
+      copy.provider[selected.provider as keyof typeof copy.provider] ?? selected.provider,
+      selected.asOf,
+      selected.revisionId,
+      rateOf(reference.value),
+      reference.asOf,
+      reference.sourceRef,
+    )
   return exchangeRate.userInput
     ? copy.user(
         currency.display,

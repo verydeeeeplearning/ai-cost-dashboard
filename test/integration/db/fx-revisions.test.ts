@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { NewFxRevision } from '@/application/platform/ports/fx-revisions'
 import { DrizzleFxRevisionStore } from '@/infrastructure/db/repositories/fx-revision-store'
 import { DrizzleIngestionRepository } from '@/infrastructure/db/repositories/ingestion-repository'
+import { DbReleaseReferences } from '@/infrastructure/db/repositories/release-references'
 import { createTestDatabase, type TestDatabase } from '../../support/db'
 import { USER_ID, seedPlatformIdentity } from '../../support/platform-db'
 
@@ -114,5 +115,37 @@ describe('검증한 참고 fx 개정의 저장(2C 6-1)', () => {
        from reference_revisions where kind = 'fx'`,
     )
     expect(row.rows[0]).toEqual({ from: 'USD', to: 'KRW', rate: '1355.4' })
+  })
+
+  it('참조 해석은 fx 개정의 범위·방향·값·기준일·제공자를 읽고, 없는 ID·UUID가 아닌 ID·다른 종류는 null이다(2C 6-2)', async () => {
+    // Arrange
+    const stored = revision('1355.4', { kind: 'system', source: 'catalog_cron' })
+    await store.addVerified([stored])
+    const references = new DbReleaseReferences(database.db)
+    const price = await database.client.query(
+      `select id from reference_revisions where kind <> 'fx' limit 1`,
+    )
+
+    // Act
+    const found = await references.fxRevision(stored.id.toUpperCase())
+    const missing = await references.fxRevision(randomUUID())
+    const malformed = await references.fxRevision('release-2026')
+    const other =
+      price.rows[0] === undefined
+        ? null
+        : await references.fxRevision((price.rows[0] as { id: string }).id)
+
+    // Assert
+    expect(found).toEqual({
+      revisionId: stored.id,
+      scope: 'public',
+      organizationId: null,
+      from: 'USD',
+      to: 'KRW',
+      rate: '1355.4',
+      asOf: '2026-09-30',
+      provider: 'ECB',
+    })
+    expect([missing, malformed, other]).toEqual([null, null, null])
   })
 })

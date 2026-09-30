@@ -1,4 +1,5 @@
 import {
+  FX_SELECTION_PROVIDERS,
   REFERENCE_CONTRACT_POLICIES,
   REFERENCE_SCENARIO_SCHEMA_VERSION,
   type ScenarioInput,
@@ -18,6 +19,53 @@ function isCalendarDate(text: string): boolean {
   return (
     date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
   )
+}
+
+/**
+ * 환율 선택을 검사한다(2C 6-2). 개정 ID와 값은 함께 입력하고, 사용자 입력 환율과 동시에 지정할 수 없으며, 표시 통화를
+ * 환산하는 시나리오에만 선택한다. 개정의 존재, 범위, 값의 일치는 서버의 참조 해석이 확인한다.
+ */
+function fxSelectionIssues(input: ScenarioInput): FieldIssue[] {
+  const { exchangeRateRevisionId, exchangeRate } = input.references!
+  if (exchangeRateRevisionId === null && exchangeRate === undefined) return []
+  if (exchangeRate === undefined)
+    return [
+      issue('references.exchangeRate', 'FX_SELECTION_INCOMPLETE', '선택한 환율 개정의 값이 없다'),
+    ]
+  if (exchangeRateRevisionId === null)
+    return [
+      issue(
+        'references.exchangeRateRevisionId',
+        'FX_SELECTION_INCOMPLETE',
+        '환율 값에 해당하는 개정 ID가 없다',
+      ),
+    ]
+  if (input.exchangeRate !== undefined)
+    return [
+      issue(
+        'exchangeRate',
+        'FX_SELECTION_CONFLICT',
+        '환율 개정을 선택하면 사용자 입력 환율을 함께 지정할 수 없다',
+      ),
+    ]
+  if (input.displayCurrency === undefined)
+    return [
+      issue(
+        'references.exchangeRate',
+        'NOT_APPLICABLE',
+        '환산하지 않는 시나리오에는 환율을 선택하지 않는다',
+      ),
+    ]
+  const issues = decimalIssues(exchangeRate.rate, 'references.exchangeRate.rate', {
+    positive: true,
+  })
+  if (!isCalendarDate(exchangeRate.asOf))
+    issues.push(issue('references.exchangeRate.asOf', 'INVALID_DATE', 'YYYY-MM-DD 날짜가 아니다'))
+  if (!oneOf(exchangeRate.provider, FX_SELECTION_PROVIDERS))
+    issues.push(
+      issue('references.exchangeRate.provider', 'INVALID_VALUE', '정의되지 않은 제공자다'),
+    )
+  return issues
 }
 
 /**
@@ -65,6 +113,7 @@ export function referenceSelectionIssues(input: ScenarioInput): FieldIssue[] {
     )
   if (!isCalendarDate(references.valuationDate))
     issues.push(issue('references.valuationDate', 'INVALID_DATE', 'YYYY-MM-DD 날짜가 아니다'))
+  issues.push(...fxSelectionIssues(input))
 
   const seen = new Set<string>()
   const utilizations = new Map<string, string>()

@@ -11,6 +11,16 @@ export interface AppliedExchangeRateDto {
     readonly asOf: string
     readonly sourceRef: string
   }
+  /**
+   * 형식 5에서 선택한 환율 개정이다(2C 6-2). 선택하지 않았으면 속성이 없다. 값(value)은 이 개정의 값이고, 기준일은
+   * 제공자의 기준일이다.
+   */
+  readonly selected?: {
+    readonly revisionId: string
+    readonly asOf: string
+    readonly provider: string
+    readonly sourceRef: string
+  }
 }
 
 /** 결과 금액의 통화다. 표시 통화가 계산 통화와 같으면, 적용 환율이 없다. */

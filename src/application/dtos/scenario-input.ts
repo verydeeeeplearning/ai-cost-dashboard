@@ -60,6 +60,21 @@ export interface ThroughputSelectionInput {
   readonly utilization: string
 }
 
+/** 선택할 수 있는 환율 개정의 제공자다. ECB는 공개 수집 자료이고, organization은 조직의 수동 기준이다(2C 6-3). */
+export const FX_SELECTION_PROVIDERS = Object.freeze(['ECB', 'organization'] as const)
+export type FxSelectionProvider = (typeof FX_SELECTION_PROVIDERS)[number]
+
+/**
+ * 선택한 환율 개정의 값이다(2C 6-2). 기준정보 통화 1단위당 표시 통화 금액(rate), 제공자의 기준일(asOf), 제공자를 입력에
+ * 고정하므로, 브라우저와 서버가 같은 값으로 계산하고, 새 환율 개정이 저장한 견적의 금액을 바꾸지 않는다. 서버는 저장할 때
+ * 개정의 값과 같은지 확인한다.
+ */
+export interface FxSelectionInput {
+  readonly rate: string
+  readonly asOf: string
+  readonly provider: FxSelectionProvider
+}
+
 /**
  * 형식 5의 외부 참조 선택이다. 서버는 저장할 때 '현재 가격'을 구체 ID로 한 번 해석하고, 입력에는 구체 선택만 저장한다.
  * 공개 전용이면 releaseId는 publicReleaseId이고, 계약 선택이면 releaseId는 contractReleaseId다.
@@ -70,7 +85,10 @@ export interface ReferenceSelectionInput {
   readonly contractPolicy: ReferenceContractPolicy
   /** 가격 평가일(YYYY-MM-DD)이다. */
   readonly valuationDate: string
+  /** 표시 통화 환산에 사용할 환율 개정 ID다. null이면 기준정보 환율 또는 사용자 입력 환율을 사용한다. */
   readonly exchangeRateRevisionId: string | null
+  /** 선택한 환율 개정의 값이다. exchangeRateRevisionId가 있을 때만 입력한다. */
+  readonly exchangeRate?: FxSelectionInput
   readonly throughputSelections: readonly ThroughputSelectionInput[]
 }
 

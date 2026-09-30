@@ -150,9 +150,10 @@ function manifestOf(
     exchangeRateRevisionId:
       prepared?.conversion === undefined || prepared === null
         ? null
-        : request.input.exchangeRate === undefined
-          ? `release:${releaseId}#${prepared.conversion.rate.to}`
-          : 'user-input',
+        : (request.input.references?.exchangeRateRevisionId ??
+          (request.input.exchangeRate === undefined
+            ? `release:${releaseId}#${prepared.conversion.rate.to}`
+            : 'user-input')),
     valuationDate: prepared?.record.priceAsOf ?? 'unavailable',
     projectionPolicy: 'constant_at_valuation',
     inputHash: prepared?.record.inputHash ?? null,

@@ -113,6 +113,32 @@ describe('reportBasis', () => {
     )
   })
 
+  it('환율 개정을 선택하면 제공자·기준일·개정 ID로 표시하고 기준정보 환율을 함께 표시한다(2C 6-2)', async () => {
+    // Arrange
+    const input = syntheticScenario({
+      schemaVersion: 5,
+      displayCurrency: 'KRW',
+      references: {
+        publicReleaseId: 'synthetic-release',
+        contractReleaseId: null,
+        contractPolicy: 'public_only',
+        valuationDate: '2026-09-30',
+        exchangeRateRevisionId: 'fx-1',
+        exchangeRate: { rate: '1355.4', asOf: '2026-09-30', provider: 'ECB' },
+        throughputSelections: [],
+      },
+    })
+    const { report } = await reportFixture(input)
+
+    // Act
+    const currency = reportBasis(report).find(({ label }) => label === '표시 통화')
+
+    // Assert
+    expect(currency?.value).toBe(
+      'KRW, 1 USD = 1,355.4 KRW(ECB 환율, 기준일 2026-09-30, 환율 개정 fx-1). 기준정보 환율은 1 USD = 1,300 KRW(기준일 2026-09-25, 원본 위치 Rates!KRW)다.',
+    )
+  })
+
   it('사용자가 입력한 환율이면 사용자 입력 환율로 표시하고 기준정보 환율을 함께 표시한다', async () => {
     // Arrange
     const { report } = await reportFixture(

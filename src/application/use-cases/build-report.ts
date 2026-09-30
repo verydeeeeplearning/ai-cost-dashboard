@@ -9,6 +9,7 @@ import {
   type PreparedScenario,
   type ScenarioDependencies,
 } from '@/application/scenario/prepare-scenario'
+import { fxRevisionSourceRef } from '@/application/scenario/display-currency'
 import { required } from '@/application/scenario/required'
 import { buildMixView } from './build-deployment-mix'
 import { toScenarioOverview } from './calculate-scenario'
@@ -45,8 +46,8 @@ export function reportOf(prepared: PreparedScenario): ReportDto {
 }
 
 /**
- * 결과 금액의 통화와 적용 환율이다. 사용자가 환율을 입력해도 기준정보 환율의 값, 기준일, 원본 위치를 함께 기록해
- * 두 환율을 비교할 수 있게 한다.
+ * 결과 금액의 통화와 적용 환율이다. 사용자가 환율을 입력하거나 환율 개정을 선택해도 기준정보 환율의 값, 기준일, 원본
+ * 위치를 함께 기록해 두 환율을 비교할 수 있게 한다. 선택한 개정은 ID·기준일·제공자·근거를 기록한다(2C 6-2).
  */
 function currencyOf({ release, model, conversion }: PreparedScenario): ResultCurrencyDto {
   if (conversion === undefined) {
@@ -57,6 +58,8 @@ function currencyOf({ release, model, conversion }: PreparedScenario): ResultCur
     release.exchangeRates.find(({ currency }) => currency === rate.to),
     `exchangeRates.${rate.to}`,
   )
+  const selection = model.input.references?.exchangeRate
+  const revisionId = model.input.references?.exchangeRateRevisionId ?? null
   return {
     calculation: release.currency,
     display: rate.to,
@@ -69,6 +72,16 @@ function currencyOf({ release, model, conversion }: PreparedScenario): ResultCur
         asOf: reference.asOf,
         sourceRef: reference.sourceRef,
       },
+      ...(selection === undefined || revisionId === null
+        ? {}
+        : {
+            selected: {
+              revisionId,
+              asOf: selection.asOf,
+              provider: selection.provider,
+              sourceRef: fxRevisionSourceRef(revisionId),
+            },
+          }),
     },
   }
 }

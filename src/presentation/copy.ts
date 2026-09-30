@@ -2213,6 +2213,18 @@ export const COPY = {
       source: (currency: string) => `${currency}(기준정보 통화)`,
       reference: (currency: string, rate: string, asOf: string, sourceRef: string) =>
         `${currency}, ${rate}(기준정보 환율, 기준일 ${asOf}, 원본 위치 ${sourceRef})`,
+      selected: (
+        currency: string,
+        rate: string,
+        provider: string,
+        asOf: string,
+        revisionId: string,
+        reference: string,
+        referenceAsOf: string,
+        sourceRef: string,
+      ) =>
+        `${currency}, ${rate}(${provider}, 기준일 ${asOf}, 환율 개정 ${revisionId}). 기준정보 환율은 ${reference}(기준일 ${referenceAsOf}, 원본 위치 ${sourceRef})다.`,
+      provider: { ECB: 'ECB 환율', organization: '조직 수동 기준' },
       user: (currency: string, rate: string, reference: string, asOf: string, sourceRef: string) =>
         `${currency}, ${rate}(사용자 입력 환율). 기준정보 환율은 ${reference}(기준일 ${asOf}, 원본 위치 ${sourceRef})다.`,
     },
