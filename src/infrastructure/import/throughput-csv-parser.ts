@@ -8,6 +8,7 @@ import {
   type ThroughputMeasurementParser,
   type ThroughputMeasurementRecord,
 } from '@/application/ports/throughput-measurement-parser'
+import { CsvSyntaxError, isBlankRow, stripBom, tokenizeCsv } from './csv-tokenizer'
 
 /** 읽을 수 있는 최대 글자 수(약 1MB)다. */
 const MAX_FILE_LENGTH = 1_000_000
@@ -59,8 +60,8 @@ export class ThroughputCsvParser implements ThroughputMeasurementParser {
     if (text.length > MAX_FILE_LENGTH) {
       throw fileError([issue('file', 'FILE_TOO_LARGE', '1MB 이하의 파일만 읽는다')])
     }
-    const rows = tokenize(text.replace(/^﻿/, ''))
-    const headerIndex = rows.findIndex((cells) => !isBlank(cells))
+    const rows = tokenize(stripBom(text))
+    const headerIndex = rows.findIndex((cells) => !isBlankRow(cells))
     const header = rows[headerIndex]
     if (header === undefined) {
       throw fileError([issue('file', 'EMPTY_FILE', '머리글과 측정값이 없다')])
@@ -69,7 +70,7 @@ export class ThroughputCsvParser implements ThroughputMeasurementParser {
     const dataRows = rows
       .map((cells, index) => ({ cells, rowNumber: index + 1 }))
       .slice(headerIndex + 1)
-      .filter(({ cells }) => !isBlank(cells))
+      .filter(({ cells }) => !isBlankRow(cells))
     if (dataRows.length > MAX_DATA_ROWS) {
       throw fileError([issue('file', 'TOO_MANY_ROWS', `측정값은 ${MAX_DATA_ROWS}행까지 읽는다`)])
     }
@@ -138,64 +139,16 @@ function rowErrorsOf(error: z.ZodError, rowNumber: number): MeasurementRowError[
   })
 }
 
-/**
- * CSV 문자열을 행과 칸으로 나눈다. 따옴표로 감싼 칸은 쉼표, 줄바꿈, 이중 따옴표("")를 값으로 읽는다.
- * 닫히지 않은 따옴표가 있으면 이후 행을 구분할 수 없으므로 파일 오류다.
- */
-function tokenize(text: string): string[][] {
-  const rows: string[][] = []
-  let row: string[] = []
-  let cell = ''
-  let quoted = false
-  let index = 0
-  while (index < text.length) {
-    const char = text.charAt(index)
-    if (quoted) {
-      if (char === '"' && text.charAt(index + 1) === '"') {
-        cell += '"'
-        index += 2
-        continue
-      }
-      if (char === '"') {
-        quoted = false
-      } else {
-        cell += char
-      }
-      index += 1
-      continue
-    }
-    if (char === '"' && cell === '') {
-      quoted = true
-    } else if (char === ',') {
-      row.push(cell)
-      cell = ''
-    } else if (char === '\r' || char === '\n') {
-      row.push(cell)
-      rows.push(row)
-      row = []
-      cell = ''
-      if (char === '\r' && text.charAt(index + 1) === '\n') {
-        index += 1
-      }
-    } else {
-      cell += char
-    }
-    index += 1
-  }
-  if (quoted) {
+/** 공통 CSV 구분 기능으로 행을 나눈다. 닫히지 않은 따옴표는 CSV 행 순서와 함께 파일 오류로 바꾼다. */
+function tokenize(text: string): (readonly string[])[] {
+  try {
+    return tokenizeCsv(text).map((record) => record.cells)
+  } catch (error) {
+    if (!(error instanceof CsvSyntaxError)) throw error
     throw fileError([
-      issue(`row.${rows.length + 1}`, 'UNTERMINATED_QUOTE', '닫히지 않은 따옴표가 있다'),
+      issue(`row.${error.record}`, 'UNTERMINATED_QUOTE', '닫히지 않은 따옴표가 있다'),
     ])
   }
-  if (cell !== '' || row.length > 0) {
-    row.push(cell)
-    rows.push(row)
-  }
-  return rows
-}
-
-function isBlank(cells: readonly string[]): boolean {
-  return cells.every((cell) => cell.trim() === '')
 }
 
 function issue(path: string, code: string, message: string): FieldIssue {

@@ -35,6 +35,11 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
   'budget_baseline.withdrawn': { target: 'budget_baseline', details: [] },
   'public_link.issued': { target: 'public_link', details: [] },
   'public_link.revoked': { target: 'public_link', details: ['byAdmin'] },
+  'catalog_evidence.downloaded': { target: 'evidence', details: ['byteLength'] },
+  'reference_file.imported': {
+    target: 'ingestion_run',
+    details: ['sourceId', 'candidates', 'blocking', 'warnings'],
+  },
 }
 
 const revisions: Readonly<Record<string, readonly [boolean, boolean]>> = {

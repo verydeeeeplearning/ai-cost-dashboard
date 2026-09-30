@@ -158,15 +158,19 @@ describe('0008 수집·근거·후보·검토 스키마', () => {
     await expect(run(sourceId, ORG_SCOPE, ORG_ID)).resolves.toMatch(/^[0-9a-f-]{36}$/)
   })
 
-  it('같은 출처·종류·논리 키·내용의 후보는 중복 저장하지 않고, 후보는 상태만 바꿀 수 있다', async () => {
+  it('같은 실행의 같은 종류·논리 키·내용의 후보는 중복 저장하지 않고, 후보는 상태만 바꿀 수 있다', async () => {
     // Arrange
     const sourceId = await source()
     const runId = await run(sourceId)
     const evidenceId = await evidence(sourceId, runId)
     const candidateId = await candidate(sourceId, runId, evidenceId)
+    const otherRun = await run(sourceId)
+    const otherEvidence = await evidence(sourceId, otherRun)
 
     // Act and Assert
     await expect(candidate(sourceId, runId, evidenceId)).rejects.toMatchObject({ code: '23505' })
+    // 다른 실행의 같은 행은 그 실행의 원문 근거를 가진 새 후보다.
+    await expect(candidate(sourceId, otherRun, otherEvidence)).resolves.toMatch(/^[0-9a-f-]{36}$/)
     await expect(
       query(`update staged_records set payload='{"rate":"2"}'::jsonb where id=$1`, [candidateId]),
     ).rejects.toMatchObject({ code: 'P0001' })

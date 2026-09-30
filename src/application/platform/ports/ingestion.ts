@@ -93,7 +93,7 @@ export interface IngestionRepository {
   ): Promise<void>
   /** 같은 실행·페이지·원문 해시의 근거가 있으면 새로 저장하지 않고 기존 근거를 반환한다. */
   addEvidence(evidence: NewEvidence): Promise<EvidenceRecord>
-  /** 같은 범위·출처·종류·논리 키·내용의 후보가 있으면 새로 저장하지 않고 기존 후보를 반환한다. */
+  /** 같은 실행에 같은 종류·논리 키·내용의 후보가 있으면 새로 저장하지 않고 기존 후보를 반환한다. */
   addCandidates(
     candidates: readonly Omit<CandidateRecord, 'state'>[],
   ): Promise<readonly CandidateRecord[]>

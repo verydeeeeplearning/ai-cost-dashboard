@@ -1562,15 +1562,15 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 
 **RED**
 
-- [ ] Test 2.7: `test/integration/infrastructure/reference-csv-parser.test.ts`. BOM·인용 쉼표·여러 줄·빈 행·열 중복·행 번호·2MiB·5,000행·금지 열을 시험한다.
+- [x] Test 2.7: `test/integration/infrastructure/reference-csv-parser.test.ts`. BOM·인용 쉼표·여러 줄·빈 행·열 중복·행 번호·2MiB·5,000행·금지 열을 시험한다.
 
 **GREEN**
 
-- [ ] Task 2.8: 기존 throughput-csv-parser의 tokenize만 `src/infrastructure/import/csv-tokenizer.ts`로 추출하고, 엄격한 가격 JSON·CSV 파서를 추가한다(UC16·UC46).
+- [x] Task 2.8: 기존 throughput-csv-parser의 tokenize만 `src/infrastructure/import/csv-tokenizer.ts`로 추출하고, 엄격한 가격 JSON·CSV 파서를 추가한다(UC16·UC46).
 
 **REFACTOR**
 
-- [ ] Task 2.9: 기존 처리량 CSV 전체 기대값을 유지하고, 가격·실적의 열 검증과 공통 구분 기능을 분리한다.
+- [x] Task 2.9: 기존 처리량 CSV 전체 기대값을 유지하고, 가격·실적의 열 검증과 공통 구분 기능을 분리한다.
 
 #### 2-4 변경 세트와 검증
 
@@ -2630,3 +2630,13 @@ Overall: 14%(29/210). 계획 작성과 외부 공개 문서 조사는 구현 체
 - GREEN으로 근거 읽기 포트(`EvidenceStore`)와 DB 구현(`DbEvidenceStore`)을 추가했다. 원문 쓰기는 2-1의 수집 저장소가 후보와 같은 작업 단위에서 수행하고, 근거 저장소는 읽기만 담당한다. 파일 읽기는 허용한 범위 키를 조회 조건에 넣으므로, 다른 조직의 같은 원문 해시로 원문을 찾을 수 없다(S11). 읽은 바이트의 길이와 SHA-256을 다시 확인하고, DB 오류와 DB 미설정은 원문을 0바이트로 바꾸지 않고 EVIDENCE_UNAVAILABLE(503)로 알린다. 요약의 발행 여부는 철회하지 않은 공개 정상 발행 릴리스의 항목에 연결한 공개 근거인지로 판단한다.
 - 근거 조회 유스케이스(`ReadEvidence`, UC14)는 요약과 원문 파일을 구분한다. 발행한 공개 근거의 요약은 익명도 읽을 수 있다. 반면 원문 파일은 로그인과 범위의 관리 권한(공개는 catalog.edit, 조직 청구 근거는 billing.manage, 나머지 조직 근거는 contract.manage)이 필요하다. 다른 조직과 공개 가격 역할이 없는 사용자의 미발행 공개 근거는 존재를 알리지 않도록 404이고, 같은 조직의 권한 부족과 발행한 공개 근거의 원문 요청은 403이다. 파일 접근 사실은 감사 동작 catalog_evidence.downloaded(세부 항목은 바이트 수)로 기록한다.
 - REFACTOR로 공통 경로 처리의 파일 응답이 원문 바이트를 문자열로 바꾸지 않고 전송하도록 확장했다(시험 1개 추가). DB 패키지는 기존 DB 계층에서만 가져오며, lint:arch가 통과한다. 미사용 근거의 90일 정리 후보 표시(D6)는 원문을 삭제하지 않는 조회이므로, 출처·수집 화면(2-8)에서 함께 구현한다.
+
+### 단계 2-3: 공통 CSV 구분과 수동 가격 입력(2026-09-30)
+
+- RED로 CSV 구분과 가격 파일 파서 시험 14개(`test/integration/infrastructure/reference-csv-parser.test.ts`), 가격 행 정규화 시험 19개(`test/unit/application/platform/catalog/normalize-price-record.test.ts`), 파일 입력 유스케이스의 DB 시험 6개(`test/integration/application/platform/import-reference-file.test.ts`)가 모듈이 없어 실패했다.
+- GREEN으로 공통 CSV 구분 기능(`csv-tokenizer.ts`)과 엄격한 가격 파일 파서(`ReferencePriceFileParser`)를 추가했다. CSV는 snake_case 머리글을 사용하고, 알 수 없는 열·중복 열·필수 열 누락·금지 열(이메일, API 키, 비밀 값, 토큰, 비밀번호, 인증 머리글, 쿠키)이 있으면 파일 전체를 INVALID_IMPORT(422)로 거부한다. 오류 정보에는 열 위치만 넣고 원문 값은 넣지 않는다. 또한 2MiB와 5,000행을 넘는 파일, UTF-8이 아닌 파일, 가격 행이 없는 파일도 거부한다. JSON은 formatVersion 1의 prices 배열이며, 숫자 형식의 가격과 알 수 없는 필드를 거부한다.
+- 가격 행 정규화(UC46, `normalizePriceRow`)는 행을 버리지 않고 후보로 바꾼다. 발행을 막는 문제(필수 값 누락, 알 수 없는 과금 항목, 10진 형식 오류, 통화, 날짜, 적용 기간, 지원하지 않는 조건 값, 길이 초과, 제어 문자)와 경고(0원 가격 미확인, 적용일 미확인, 근거 위치 누락)를 구분해 기록한다. 따라서 검토자는 원래 값과 문제를 함께 비교할 수 있다. 10진 값은 후행 0을 지운 정규 문자열로 기록하고, 논리 키는 채널·모델·과금 항목에 리전과 가격 조건을 덧붙인다.
+- 파일 입력 유스케이스(`ImportReferenceFile`, UC16)는 파일 해석·정규화·해시를 트랜잭션 밖에서 수행하고, 실행·원문 바이트·근거·후보·완료 실행·감사 기록(reference_file.imported)은 한 트랜잭션에서 등록한다. 공개 출처는 catalog.edit, 조직 출처는 contract.manage 권한이 필요하고, 조직 구성원이 아니면 404다. 원문 해시는 BOM과 줄바꿈 형식을 반영하도록 문자열이 아니라 바이트로 계산하며, 이를 위해 해시 포트에 ByteHasher를 추가했다. 열 개수가 다른 행은 `invalid-row:<행 번호>` 키의 차단 후보로 남긴다. 파일 이름은 경로와 제어 문자를 지운 뒤 근거 주소(`upload:<파일 이름>`)에만 사용한다.
+- 계획과 다르게 구현한 점: 후보의 중복 기준을 범위·출처·종류·논리 키·내용에서 같은 실행 안의 중복으로 좁혔다(staged_records 고유 인덱스에 run_id 추가). 이전 기준에서는 다른 파일에 같은 가격 행이 있으면 새 실행의 후보가 이전 실행의 근거를 가리키게 되어, 실행과 근거의 일치 검사와 충돌한다. 따라서 같은 파일의 반복 입력은 실행의 중복 키(`upload:<범위 키>:<출처>:<원문 해시>`)로 막고, 기존 실행을 duplicate로 반환한다.
+- REFACTOR로 처리량 CSV 파서가 자체 구분 함수 대신 공통 구분 기능을 사용하도록 바꿨다. 처리량 파서는 행 번호를 파일 줄이 아니라 CSV 행 순서로 세므로, 구문 오류에 줄 번호와 행 순서를 모두 기록한다. 기존 처리량 CSV 시험의 기대값은 바꾸지 않았다. 실적 CSV 파서는 단계 5의 과금 연동에서 같은 구분 기능을 사용한다.
+- 검증: 전체 테스트를 실행한 결과, 2-2에서 추가한 감사 동작(catalog_evidence.downloaded)이 감사 동작 표 시험의 기대값에 빠져 있었다. 따라서 2-2 커밋 뒤 전체 테스트 1개가 실패한 상태였으며, 이번 하위 단계에서 두 감사 동작을 기대값에 추가했다. 이후 하위 단계는 커밋 전에 전체 테스트를 실행한다. typecheck·lint·format:check·lint:arch·db:check가 통과했다.

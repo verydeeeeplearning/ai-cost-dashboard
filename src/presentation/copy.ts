@@ -60,6 +60,7 @@ export const AUDIT_ACTION_LABELS = {
   'public_link.issued': '공개 링크 발급',
   'public_link.revoked': '공개 링크 폐기',
   'catalog_evidence.downloaded': '원문 근거 내려받기',
+  'reference_file.imported': '가격 파일 입력',
 } as const
 
 /** 미산정·적용 불가 사유 코드의 설명이다. */

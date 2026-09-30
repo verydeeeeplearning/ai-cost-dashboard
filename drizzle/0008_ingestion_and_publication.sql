@@ -174,7 +174,7 @@ CREATE UNIQUE INDEX "ux_source_evidence_page" ON "source_evidence" USING btree (
 --> statement-breakpoint
 CREATE UNIQUE INDEX "ux_staged_records_id_scope" ON "staged_records" USING btree ("id","scope_key");
 --> statement-breakpoint
-CREATE UNIQUE INDEX "ux_staged_records_content" ON "staged_records" USING btree ("scope_key","source_id","kind","logical_key","content_hash");
+CREATE UNIQUE INDEX "ux_staged_records_content" ON "staged_records" USING btree ("scope_key","source_id","run_id","kind","logical_key","content_hash");
 --> statement-breakpoint
 ALTER TABLE "catalog_approvals" ADD CONSTRAINT "catalog_approvals_approver_id_users_id_fk" FOREIGN KEY ("approver_id") REFERENCES "public"."users"("id") ON DELETE restrict ON UPDATE no action;
 --> statement-breakpoint

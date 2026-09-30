@@ -47,6 +47,12 @@ export const AUDIT_ACTION_SPECS = {
   'public_link.issued': spec('public_link', [], false, true),
   'public_link.revoked': spec('public_link', ['byAdmin'], true),
   'catalog_evidence.downloaded': spec('evidence', ['byteLength']),
+  'reference_file.imported': spec('ingestion_run', [
+    'sourceId',
+    'candidates',
+    'blocking',
+    'warnings',
+  ]),
 } as const satisfies Readonly<Record<string, AuditActionSpecification>>
 
 export type AuditAction = keyof typeof AUDIT_ACTION_SPECS

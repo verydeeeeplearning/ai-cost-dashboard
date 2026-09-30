@@ -151,7 +151,10 @@ export const sourceEvidence = pgTable(
   ],
 )
 
-/** 정규화한 후보다. 상태만 바꿀 수 있고, 원본 내용과 해시는 바꾸지 않는다. */
+/**
+ * 정규화한 후보다. 상태만 바꿀 수 있고, 원본 내용과 해시는 바꾸지 않는다. 같은 실행 안의 같은 내용만 중복으로 보며,
+ * 다른 실행의 같은 행은 그 실행의 원문 근거를 가진 새 후보다. 같은 파일의 중복은 실행의 중복 키가 막는다.
+ */
 export const stagedRecords = pgTable(
   'staged_records',
   {
@@ -174,6 +177,7 @@ export const stagedRecords = pgTable(
     uniqueIndex('ux_staged_records_content').on(
       table.scopeKey,
       table.sourceId,
+      table.runId,
       table.kind,
       table.logicalKey,
       table.contentHash,

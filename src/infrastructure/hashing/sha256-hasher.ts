@@ -1,4 +1,4 @@
-import type { Hasher } from '@/application/ports/hasher'
+import type { ByteHasher, Hasher } from '@/application/ports/hasher'
 
 // FIPS 180-4의 SHA-256 상수다. 처음 64개 소수의 세제곱근 소수 부분의 첫 32비트다.
 const ROUND_CONSTANTS = new Uint32Array([
@@ -21,9 +21,13 @@ const INITIAL_HASH = [
  * 입력 해시를 만드는 SHA-256 구현이다. 보안 목적이 아니라 같은 입력을 같은 계산 실행 ID로 식별하는 데 사용한다.
  * WebCrypto는 보안 컨텍스트(HTTPS, localhost)에서만 동작하므로, 모든 실행 환경에서 같은 결과를 내도록 직접 계산한다.
  */
-export class Sha256Hasher implements Hasher {
+export class Sha256Hasher implements Hasher, ByteHasher {
   async sha256Hex(text: string): Promise<string> {
     return sha256Hex(new TextEncoder().encode(text))
+  }
+
+  async sha256HexOfBytes(bytes: Uint8Array): Promise<string> {
+    return sha256Hex(bytes)
   }
 }
 

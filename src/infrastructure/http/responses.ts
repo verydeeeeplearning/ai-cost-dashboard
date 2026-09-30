@@ -169,6 +169,11 @@ export const ERROR_RESPONSES: Readonly<
     retryable: true,
     message: '저장소에 연결하지 못했다. 잠시 뒤 다시 시도한다.',
   },
+  INVALID_IMPORT: {
+    status: 422,
+    retryable: false,
+    message: '파일을 읽을 수 없다. 오류 항목을 고친 뒤 다시 입력한다.',
+  },
   EVIDENCE_UNAVAILABLE: {
     status: 503,
     retryable: true,

@@ -195,13 +195,13 @@ export class DrizzleIngestionRepository implements IngestionRepository {
         values (${candidate.id},${candidate.sourceId},${candidate.runId},${candidate.evidenceId},${scopeKey},
           ${organizationOf(candidate.scope)},${candidate.kind},${candidate.logicalKey},${candidate.contentHash},
           ${JSON.stringify(candidate.payload)}::jsonb,${JSON.stringify(candidate.issues)}::jsonb,${candidate.rowLocation})
-        on conflict (scope_key,source_id,kind,logical_key,content_hash) do nothing
+        on conflict (scope_key,source_id,run_id,kind,logical_key,content_hash) do nothing
         returning *`)
       const row =
         inserted.rows[0] ??
         (
           await this.database.execute(sql`select * from staged_records where scope_key=${scopeKey}
-            and source_id=${candidate.sourceId} and kind=${candidate.kind}
+            and source_id=${candidate.sourceId} and run_id=${candidate.runId} and kind=${candidate.kind}
             and logical_key=${candidate.logicalKey} and content_hash=${candidate.contentHash}`)
         ).rows[0]
       stored.push(candidateOf(row as unknown as CandidateRow))
