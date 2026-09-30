@@ -5,7 +5,11 @@ import { AzurePricesConnector } from '@/infrastructure/ingestion/azure/azure-pri
 import { AnthropicPricingConnector } from '@/infrastructure/ingestion/official/anthropic-pricing-connector'
 import { OpenAiPricingConnector } from '@/infrastructure/ingestion/official/openai-pricing-connector'
 import { OpenRouterConnector } from '@/infrastructure/ingestion/openrouter/openrouter-connector'
-import { RegisteredSourceConnectors } from '@/infrastructure/ingestion/registered-source-connectors'
+import {
+  REGISTERED_CONNECTORS,
+  RegisteredSourceConnectors,
+} from '@/infrastructure/ingestion/registered-source-connectors'
+import { sourceEndpointOf } from '@/infrastructure/ingestion/source-registry'
 
 const source = (connectorType: string): CatalogSourceRecord => ({
   id: 'source-1',
@@ -36,5 +40,36 @@ describe('등록 출처의 커넥터 선택(2C 4-5)', () => {
     )
     expect(connectors.connectorFor(source('manual_upload'))).toBeNull()
     expect(connectors.connectorFor(source('constructor'))).toBeNull()
+  })
+})
+
+describe('수집 출처 등록부(2D 7-1, Task 7.2)', () => {
+  it('등록한 커넥터마다 종류·출처 그룹·요청 방식을 1곳에 두고, HTTP 커넥터는 요청 범위와 생성 함수가 모두 있다', () => {
+    // Arrange
+    const connectors = new RegisteredSourceConnectors()
+
+    // Act
+    const types = REGISTERED_CONNECTORS.map(({ connectorType }) => connectorType)
+    const incomplete = REGISTERED_CONNECTORS.filter(
+      (entry) =>
+        (entry.transport === 'http' && sourceEndpointOf(entry.connectorType) === null) ||
+        connectors.connectorFor({ ...source(entry.connectorType), kind: entry.kind }) === null,
+    )
+
+    // Assert
+    expect(new Set(types).size).toBe(types.length)
+    expect(incomplete).toEqual([])
+    expect(REGISTERED_CONNECTORS).toContainEqual({
+      connectorType: 'inferencex-benchmarks',
+      kind: 'throughput',
+      group: 'benchmarks',
+      transport: 'http',
+    })
+    expect(REGISTERED_CONNECTORS).toContainEqual({
+      connectorType: 'aws-price-list',
+      kind: 'price',
+      group: 'gpu-rental',
+      transport: 'sdk',
+    })
   })
 })

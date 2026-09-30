@@ -13,13 +13,81 @@ import { OpenAiPricingConnector } from './official/openai-pricing-connector'
 import { OpenRouterConnector } from './openrouter/openrouter-connector'
 import { sourceEndpointOf } from './source-registry'
 
-const FACTORIES: Readonly<Record<string, (http: SourceHttpClient) => SourceConnector>> = {
-  'openrouter-models': (http) => new OpenRouterConnector(http),
-  'azure-retail-prices': (http) => new AzurePricesConnector(http),
-  'anthropic-pricing-page': (http) => new AnthropicPricingConnector(http),
-  'openai-pricing-page': (http) => new OpenAiPricingConnector(http),
-  'inferencex-benchmarks': (http) => new InferenceXSourceConnector(http),
+/** 예약 수집의 출처 그룹이다. 그룹마다 예약 작업 1개가 실행한다(2D 7-4). */
+export type SourceGroup = 'inference-api' | 'gpu-rental' | 'aggregators' | 'benchmarks'
+
+/**
+ * 등록한 커넥터 1개다. kind는 출처 행의 종류(가격 또는 성능)이고, transport는 요청 방식이다. HTTP 커넥터는 서버
+ * 등록부(`source-registry.ts`)의 요청 범위만 사용하고, SDK 커넥터는 공식 SDK와 등록부의 호출 리전을 사용한다.
+ */
+export interface RegisteredConnector {
+  readonly connectorType: string
+  readonly kind: 'price' | 'throughput'
+  readonly group: SourceGroup
+  readonly transport: 'http' | 'sdk'
 }
+
+interface ConnectorEntry extends RegisteredConnector {
+  readonly create: (http: SourceHttpClient | null) => SourceConnector
+}
+
+const http = (client: SourceHttpClient | null): SourceHttpClient => {
+  if (client === null) throw new Error('HTTP 커넥터에는 등록 범위의 클라이언트가 필요하다.')
+  return client
+}
+
+/** 수집 출처 등록부다. 커넥터 종류, 출처 그룹, 요청 방식, 생성 함수를 이 목록 1곳에서 관리한다. */
+const ENTRIES: readonly ConnectorEntry[] = Object.freeze([
+  {
+    connectorType: 'openrouter-models',
+    kind: 'price',
+    group: 'aggregators',
+    transport: 'http',
+    create: (client) => new OpenRouterConnector(http(client)),
+  },
+  {
+    connectorType: 'azure-retail-prices',
+    kind: 'price',
+    group: 'gpu-rental',
+    transport: 'http',
+    create: (client) => new AzurePricesConnector(http(client)),
+  },
+  {
+    connectorType: 'aws-price-list',
+    kind: 'price',
+    group: 'gpu-rental',
+    transport: 'sdk',
+    create: () => new AwsPricingConnector(new SdkPricingClient()),
+  },
+  {
+    connectorType: 'anthropic-pricing-page',
+    kind: 'price',
+    group: 'inference-api',
+    transport: 'http',
+    create: (client) => new AnthropicPricingConnector(http(client)),
+  },
+  {
+    connectorType: 'openai-pricing-page',
+    kind: 'price',
+    group: 'inference-api',
+    transport: 'http',
+    create: (client) => new OpenAiPricingConnector(http(client)),
+  },
+  {
+    connectorType: 'inferencex-benchmarks',
+    kind: 'throughput',
+    group: 'benchmarks',
+    transport: 'http',
+    create: (client) => new InferenceXSourceConnector(http(client)),
+  },
+] satisfies ConnectorEntry[])
+
+/** 등록한 커넥터 목록이다. 생성 함수는 포함하지 않는다. */
+export const REGISTERED_CONNECTORS: readonly RegisteredConnector[] = Object.freeze(
+  ENTRIES.map(({ connectorType, kind, group, transport }) =>
+    Object.freeze({ connectorType, kind, group, transport }),
+  ),
+)
 
 /**
  * 출처 행의 커넥터 종류로 서버 등록부의 요청 범위와 커넥터를 만든다. 등록부에 없는 종류(파일 입력 출처 포함)는
@@ -29,14 +97,10 @@ export class RegisteredSourceConnectors implements SourceConnectorResolver {
   constructor(private readonly options: SourceHttpClientOptions = {}) {}
 
   connectorFor(source: CatalogSourceRecord): SourceConnector | null {
-    // AWS는 HTTP 등록 범위 대신 공식 SDK와 등록부의 호출 리전을 사용한다.
-    if (source.connectorType === 'aws-price-list')
-      return new AwsPricingConnector(new SdkPricingClient())
-    const endpoint = sourceEndpointOf(source.connectorType)
-    const factory = Object.hasOwn(FACTORIES, source.connectorType)
-      ? FACTORIES[source.connectorType]
-      : undefined
-    if (endpoint === null || factory === undefined) return null
-    return factory(new SourceHttpClient(endpoint, this.options))
+    const entry = ENTRIES.find(({ connectorType }) => connectorType === source.connectorType)
+    if (entry === undefined) return null
+    if (entry.transport === 'sdk') return entry.create(null)
+    const endpoint = sourceEndpointOf(entry.connectorType)
+    return endpoint === null ? null : entry.create(new SourceHttpClient(endpoint, this.options))
   }
 }

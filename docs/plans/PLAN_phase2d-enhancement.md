@@ -621,22 +621,22 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 ### Phase 7: 공급업체 수집 확장과 예약 실행
 
 **Goal**: 추론 API와 GPU 임대 가격을 공급업체별로 수집하고, 집계기로 교차 검증하며, 출처 그룹별 예약 작업으로 실행한다.
-**Status**: Pending
+**Status**: In Progress(2026-09-30 시작)
 **선행 조건**: 2C 단계 4의 4-1, 4-5, 4-6 완료, 예약 작업 추가의 사용자 승인
 
 #### 7-1 커넥터 계약과 등록부
 
 **RED**
 
-- [ ] Test 7.1: `test/unit/application/ports/source-connector-contract.test.ts`. 공통 계약 시험 틀이 `fetchPage`, `normalize`, `validateStructure`의 규칙(외부 통신만, 원문에 없는 값 생성 금지, 구조 실패 시 후보 없음)을 검증해야 한다.
+- [x] Test 7.1: `test/unit/application/ports/source-connector-contract.test.ts`. 공통 계약 시험 틀이 `fetchPage`, `normalize`, `validateStructure`의 규칙(외부 통신만, 원문에 없는 값 생성 금지, 구조 실패 시 후보 없음)을 검증해야 한다.
 
 **GREEN**
 
-- [ ] Task 7.2: `SourceConnector` 계약, `SourceRegistry`, 공통 계약 시험 틀을 추가한다.
+- [x] Task 7.2: `SourceConnector` 계약, `SourceRegistry`, 공통 계약 시험 틀을 추가한다.
 
 **REFACTOR**
 
-- [ ] Task 7.3: 2C 단계 4의 OpenRouter·AWS·Azure·HTML 어댑터를 같은 계약으로 정리한다.
+- [x] Task 7.3: 2C 단계 4의 OpenRouter·AWS·Azure·HTML 어댑터를 같은 계약으로 정리한다.
 
 #### 7-2 추론 API 1차 출처 12곳
 
@@ -798,3 +798,6 @@ Overall: 약 33%(예상 시간 기준, 단계 1~3의 26~37시간 / 전체 78~111
 - 2026-09-30 6-3 REFACTOR: 가격 변경 알림(UC23)과 결론 영향이 같은 가격 판단 함수(`application/reference-data/price-changes.ts`의 `optionPriceChanges`, `usedOptionIds`)를 사용한다.
 - 2026-09-30 6-3 남은 항목(Task 6.11, 6.12 미완료): 비교표 행의 '이 공급업체 가격으로 계산'은 시나리오 입력에 대안별 공급업체 가격 선택 항목이 없으므로, 입력 형식과 계산 엔진의 변경이 필요하다. 또한 머리글의 '사용한 가격 중 가장 오래된 확인일'은 번들 기준정보(형식 1)에 개정별 확인일이 없고, 모델 성능 화면과 비교표의 가격 해석 통합(Task 6.12)도 같은 입력 항목을 전제로 한다. 따라서 세 항목은 2D 단계 7의 수집 커넥터가 공급업체별 대안과 원문 조회일을 발행한 뒤 함께 구현하고, 그때까지 Task 6.11과 6.12는 미완료로 유지한다.
 - 2026-09-30 단계 6 로컬 품질 기록: 처음 실행에서 3가지가 실패했다. 먼저 `build`는 신선도 색 선택자 `[data-freshness='check']`가 CSS 모듈의 순수 선택자 규칙(지역 클래스 포함)을 위반해 실패했으므로, `.sub[data-freshness=...]`로 고쳤다. 다음으로 `test:coverage`는 애플리케이션 분기 89.88%로 기준(90%)에 미달했으므로, 결론 키(`conclusionKey`)의 방향·권장 조합 분기 시험과 공급업체 가격 비교의 확인일 없음·집계 채널 분기 시험을 추가했다. 마지막으로 `check:static`은 현재 자료 감시(6-2)가 초기 JS에서 사용하는 GPU 가격 목록 ID 상수('gpu-prices-2026-09')를 번들 자료로 판단했다. 목록 자료 파일은 여전히 지연 불러오기 청크에만 있으므로, 검사 기준을 목록 ID에서 자료 파일에만 있는 항목 ID(예를 들어 aws-h100-on-demand)로 바꿨다. 다시 실행한 결과 품질 명령 11개가 통과했다. 단위·통합 시험 4,112개 이상과 공개 E2E가 통과했고, 플랫폼 E2E는 첫 실행에서 platform-roles(조회자 로그인 뒤 안내 문구 대기)와 verification-captures(ECONNRESET) 2개가 실패했지만 코드 변경 없이 다시 실행해 37개가 모두 통과했다. `pnpm audit --prod`는 알려진 취약점 0개다. 5개 해상도(1920, 2560, 1440, 1536, 390) 캡처는 `captures/phase2d-6-3`에 있으며, 검색·정렬이 필터 영역에 들어가고 가로 넘침이 없다. 번들 방식의 워크북 버전은 가격 선택 개정이 없어 공급업체별 가격 표를 표시하지 않으며, 표의 표시는 단위 시험과 http 방식 발행 자료에서 확인한다. 미리보기 배포의 표지 확인, 저장 개정본·공유 링크의 결과 유지 확인, main 반영은 사용자 확인 뒤 진행하므로 단계 상태는 In Progress로 유지한다.
+- 2026-09-30 단계 7 시작: 선행 조건 중 2C 단계 4의 4-1, 4-5, 4-6은 로컬 완료다. 반면 예약 작업 추가(`vercel.json`)의 사용자 승인은 받지 않았으므로, 7-4의 예약 작업은 코드와 시험까지 구현하고 `vercel.json` 변경과 운영 적용은 승인 뒤로 둔다.
+- 2026-09-30 7-1 RED·GREEN(Test 7.1, Task 7.2): 공통 계약 시험 틀(`test/support/source-connector-contract.ts`)은 4가지 규칙을 확인한다. 첫째, 등록부의 origin과 경로만 요청한다. 둘째, 페이지 근거는 받은 원문 바이트와 같다. 셋째, 가격 행의 단가·선납액과 측정 행의 측정값은 원문에 적힌 숫자다(커넥터가 반올림 자릿수를 선언하면 반올림 값도 허용한다). 넷째, 구조가 다른 응답은 페이지를 만들지 않고 구조 변경으로 거부한다. 또한 페이지 커서는 한도 안에서 끝나고, 저장한 원문에서 행을 1개 이상 만들어야 한다. 계획의 `normalize`, `validateStructure`는 별도 메서드로 두지 않았다. 정규화는 애플리케이션의 공통 정규화(UC46, UC27)가 수행하고, 구조 검사는 `fetchPage`가 구조 변경 오류로 표현하기 때문이다. 시험 틀의 자체 시험(4개)은 틀과 함께 작성해, 실패 실행을 따로 기록하지 않았다. 등록부는 `REGISTERED_CONNECTORS`(커넥터 종류, 가격·성능 종류, 출처 그룹, 요청 방식)와 생성 함수를 1곳에 두고, 등록 시험은 목록에 없는 등록부 값이 없어 실패했다(RED).
+- 2026-09-30 7-1 REFACTOR(Task 7.3): 기존 HTTP 커넥터 5개(OpenRouter, Azure, Anthropic, OpenAI, InferenceX)를 2026-09-30에 저장한 실제 공개 응답(`test/support/ingestion/`, OpenRouter는 앞 25개 모델)으로 공통 계약 시험에 연결했고, 모두 통과했다. AWS는 공식 SDK 커넥터이므로 HTTP 계약 시험 대신 기존 SDK 시험을 유지한다.
