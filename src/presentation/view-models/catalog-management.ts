@@ -67,6 +67,8 @@ const ISSUE_LABELS: Readonly<Record<string, string>> = {
   THROUGHPUT_KEY_MISMATCH: '성능 곡선 ID가 측정 조건과 다르다',
   THROUGHPUT_CURVE_INVALID: '성능 곡선이 곡선 규칙(응답 속도 오름차순, 처리량 비증가)을 위반한다',
   BENCHMARK_SINGLE_POINT: '측정점이 1개인 곡선이다',
+  HARDWARE_VARIANT_MIXED:
+    '원본 하드웨어 이름이 다른 측정 행을 합친 곡선이다. 물리 구성이 같은지 확인한다',
 }
 
 /** 성능 곡선 항목의 논리 키 접두어다. 도메인 규칙(throughput-revision)과 같은 값이다. */

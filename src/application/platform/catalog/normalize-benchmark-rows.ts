@@ -64,13 +64,21 @@ export function normalizeBenchmarkRows(rows: readonly SourceBenchmarkRow[]): Nor
     const rowLocation = items.length > 1 ? `${first} 외 ${items.length - 1}행` : first
     // 묶음의 측정점은 모두 양수이므로, 비지배점 곡선은 기존 곡선 규칙(createThroughputCurve)을 통과한다.
     const selected = selectBenchmarkCurve(group.points)
+    // GPU당 측정값은 기본 하드웨어 키로 묶는다(2C-H). 원본 이름(예를 들어 b200_sxm과 b200)이 다른 행을 합쳤으면, 물리
+    // 구성이 같은지 검토하도록 경고한다. 하드웨어 이름만으로 구성이 같다고 판단하지 않기 위해서다(Task 5.12).
+    const variants = new Set(items.map(({ row }) => row.hardware.trim().toLowerCase()))
+    const issues: CandidateIssue[] = [
+      ...(selected.points.length === 1
+        ? [{ code: 'BENCHMARK_SINGLE_POINT', severity: 'warning', field: 'points' } as const]
+        : []),
+      ...(variants.size > 1
+        ? [{ code: 'HARDWARE_VARIANT_MIXED', severity: 'warning', field: 'hardware' } as const]
+        : []),
+    ]
     candidates.push({
       logicalKey,
       rowLocation,
-      issues:
-        selected.points.length === 1
-          ? [{ code: 'BENCHMARK_SINGLE_POINT', severity: 'warning', field: 'points' }]
-          : [],
+      issues,
       payload: payloadOf(
         group.id,
         group.key,

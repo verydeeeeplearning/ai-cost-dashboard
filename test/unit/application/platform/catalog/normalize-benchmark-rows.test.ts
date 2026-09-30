@@ -107,6 +107,15 @@ describe('InferenceX 측정 행 정규화(UC27, 2C 5-2)', () => {
       'minimaxm3[4]',
       'minimaxm3[5]',
     ])
+    // 원본 하드웨어 이름이 다른 행을 묶은 곡선은 검토 경고를 남긴다(2C 5-5, Task 5.12).
+    expect(result.candidates[0]!.issues).toContainEqual({
+      code: 'HARDWARE_VARIANT_MIXED',
+      severity: 'warning',
+      field: 'hardware',
+    })
+    expect(result.candidates[1]!.issues.map(({ code }) => code)).not.toContain(
+      'HARDWARE_VARIANT_MIXED',
+    )
   })
 
   it('평균 응답 속도가 없거나 0 이하인 행은 사유를 기록하고, p99나 다른 지표로 대체하지 않는다', () => {
