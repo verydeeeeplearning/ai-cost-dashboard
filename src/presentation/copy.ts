@@ -1728,6 +1728,9 @@ export const COPY = {
       blended: '혼합 단가(100만 토큰당)',
       requestCost: '요청 1건 비용',
       qualityPerCost: '지수 ÷ 혼합 단가',
+      selfHost: '자체 운영(100만 토큰당)',
+      selfHostValue: (cost: string, hardware: string, point: string, ratio: string) =>
+        `${cost} · ${hardware}, 초당 ${point}토큰 · 지수 ÷ 비용 ${ratio}`,
       frontier: '파레토 선',
       action: '업무별 조합',
       onFrontier: '파레토 선',

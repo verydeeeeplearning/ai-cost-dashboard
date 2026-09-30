@@ -430,6 +430,14 @@ describe('createContainer 모델 목록', () => {
       applicableOptions: [{ optionId: 'closed-api-basic' }],
     })
     expect(view.points.some(({ onFrontier }) => onFrontier)).toBe(true)
+    // 공개 가중치이면서 InferenceX 측정이 있는 후보 모델(Kimi K2.5, DeepSeek-V4-Pro, MiniMax-M3)은 자체 운영 지표가 있다.
+    expect(
+      view.points.filter(({ selfHost }) => selfHost !== undefined).map(({ modelId }) => modelId),
+    ).toEqual(expect.arrayContaining(['kimi-k2-5', 'deepseek-v4-pro', 'minimax-m3']))
+    expect(view.points.find(({ modelId }) => modelId === 'kimi-k2-5')?.selfHost).toMatchObject({
+      snapshotId: 'inferencex-2026-09-29',
+      costPerMillion: { currency: 'USD' },
+    })
   })
 
   it('하드웨어 비교는 기본 시나리오의 첫 업무를 번들 스냅숏과 가격 목록으로 비교하고, 모든 측정 하드웨어의 운영점 값을 계산한다', async () => {

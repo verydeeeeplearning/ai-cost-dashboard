@@ -7,11 +7,13 @@ import type {
   ModelPerformanceSettings,
   ModelPerformanceViewDto,
   ModelPerformanceWorkloadDto,
+  SelfHostPerformanceDto,
   TierInversionDto,
 } from '@/application/dtos/model-performance-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { ApplicationError, type Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
+import type { GpuPriceCatalogRepository } from '@/application/ports/gpu-price-catalog-repository'
 import type { ModelCatalogRepository } from '@/application/ports/model-catalog-repository'
 import type { ModelPerformanceRepository } from '@/application/ports/model-performance-repository'
 import {
@@ -37,12 +39,16 @@ import {
   type RequestShape,
 } from '@/domain/services/model-performance'
 import { Decimal } from '@/domain/value-objects/decimal'
+import { TOKENS_PER_MILLION } from '@/domain/value-objects/units'
 import { compareQualityTiers, meetsQualityTier } from '@/domain/value-objects/quality-tier'
+import { CompareHardware } from './compare-hardware'
 import { ListModelCatalog } from './list-model-catalog'
 
 export interface CompareModelPerformanceDependencies extends ScenarioDependencies {
   readonly catalogs: ModelCatalogRepository
   readonly performance: ModelPerformanceRepository
+  /** 연결하면, 공개 벤치마크 측정이 있는 모델의 자체 운영 지표를 함께 계산한다. */
+  readonly prices?: GpuPriceCatalogRepository
 }
 
 /** 계산 중인 모델 점이다. 파레토 선과 등급 역전을 계산한 뒤 DTO로 바꾼다. */
@@ -107,6 +113,7 @@ export class CompareModelPerformance {
           scored.push(result)
         }
       }
+      const selfHost = await this.selfHostOf(input, workload.id, scored)
       const meets = (item: ScoredModel) =>
         meetsQualityTier(item.model.qualityTier, workload.requiredTier)
       const frontier = frontierOf(scored)
@@ -135,11 +142,65 @@ export class CompareModelPerformance {
           onFrontier: frontier.has(item.model.id),
           meetsRequiredTier: meets(item),
           onEligibleFrontier: eligibleFrontier.has(item.model.id),
+          ...(selfHost.has(item.model.id) ? { selfHost: selfHost.get(item.model.id) } : {}),
         })),
         missing,
         tierInversions: tierInversionsOf(ordered),
       })
     })
+  }
+
+  /**
+   * 공개 가중치 모델이면서 자체 운영 후보로 공개 벤치마크 측정이 있는 모델의 자체 운영 지표다. 하드웨어 비교 유스케이스를
+   * 같은 업무로 실행하고, 운영점에서 월 비용을 산정한 측정 하드웨어 중 가장 낮은 월 비용을 사용한다. 비교할 수 없는
+   * 모델(측정 없음, 가격 없음)은 결과에 넣지 않는다.
+   */
+  private async selfHostOf(
+    input: ScenarioInput,
+    workloadId: string,
+    scored: readonly ScoredModel[],
+  ): Promise<ReadonlyMap<string, SelfHostPerformanceDto>> {
+    const { prices, benchmarks, candidates } = this.dependencies
+    const result = new Map<string, SelfHostPerformanceDto>()
+    if (prices === undefined || benchmarks === undefined || candidates === undefined) {
+      return result
+    }
+    const compare = new CompareHardware({ ...this.dependencies, prices, benchmarks, candidates })
+    for (const { model, score } of scored) {
+      if (model.weights !== 'open' || model.benchmark === undefined) continue
+      const compared = await compare.execute(input, {
+        workloadId,
+        modelKey: model.benchmark.modelKey,
+      })
+      if (!compared.ok) continue
+      const view = compared.value
+      const cheapest = view.hardware
+        .flatMap((row) =>
+          row.measurement === 'curve' &&
+          row.operating.status === 'calculated' &&
+          row.operating.monthlyTotal !== undefined
+            ? [{ name: row.name, total: row.operating.monthlyTotal }]
+            : [],
+        )
+        .toSorted((left, right) =>
+          Decimal.parse(left.total.amount).compare(Decimal.parse(right.total.amount)),
+        )
+        .at(0)
+      const tokens = Decimal.parse(view.monthlyTokens)
+      if (cheapest === undefined || tokens.isZero()) continue
+      const perMillion = Decimal.parse(cheapest.total.amount)
+        .times(TOKENS_PER_MILLION)
+        .dividedBy(tokens)
+      const ratio = qualityPerCost(score.value, perMillion)
+      result.set(model.id, {
+        hardwareName: cheapest.name,
+        operatingPoint: view.operatingPoint,
+        costPerMillion: { amount: perMillion.toString(), currency: cheapest.total.currency },
+        ...(ratio === undefined ? {} : { qualityPerCost: ratio.toString() }),
+        snapshotId: view.source.snapshotId,
+      })
+    }
+    return result
   }
 
   private async catalog(releaseId: string): Promise<readonly CatalogModelDto[]> {

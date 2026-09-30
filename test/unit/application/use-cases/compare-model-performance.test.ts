@@ -4,14 +4,18 @@ import type {
   ModelPerformanceViewDto,
 } from '@/application/dtos/model-performance-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { CompareHardware } from '@/application/use-cases/compare-hardware'
 import { CompareModelPerformance } from '@/application/use-cases/compare-model-performance'
+import { Decimal } from '@/domain/value-objects/decimal'
 import {
   FakeHasher,
   FakeReferenceDataRepository,
   syntheticScenario,
 } from '../../../support/application'
 import {
+  comparisonSnapshot,
   FakeBenchmarkRepository,
+  FakeGpuPriceCatalogRepository,
   FakeSelfHostCandidateRepository,
 } from '../../../support/benchmarks'
 import { catalogRelease, FakeModelCatalogRepository } from '../../../support/catalog'
@@ -191,5 +195,53 @@ describe('CompareModelPerformance', () => {
     expect(view.workloadId).toBe('chat')
     expect(unknownWorkload).toMatchObject({ ok: false, error: { code: 'INVALID_SCENARIO' } })
     expect(unknownMetric).toMatchObject({ ok: false, error: { code: 'INVALID_SCENARIO' } })
+  })
+
+  it('공개 가중치 모델이면서 공개 벤치마크 측정이 있으면, 하드웨어 비교의 운영점 월 비용으로 자체 운영 100만 토큰당 비용과 품질 대비 비용을 계산한다', async () => {
+    // Arrange
+    const dependencies = {
+      referenceData: new FakeReferenceDataRepository(catalogRelease()),
+      hasher: new FakeHasher(),
+      benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+      candidates: new FakeSelfHostCandidateRepository(),
+      prices: new FakeGpuPriceCatalogRepository(),
+    }
+    const scenario = syntheticScenario()
+    const hardware = await new CompareHardware(dependencies).execute(scenario, {
+      workloadId: 'analysis',
+      modelKey: 'alpha-bench',
+    })
+    if (!hardware.ok) throw new Error(JSON.stringify(hardware.error))
+    const cheapest = hardware.value.hardware
+      .flatMap((row) =>
+        row.measurement === 'curve' &&
+        row.operating.status === 'calculated' &&
+        row.operating.monthlyTotal !== undefined
+          ? [{ name: row.name, total: Decimal.parse(row.operating.monthlyTotal.amount) }]
+          : [],
+      )
+      .toSorted((left, right) => left.total.compare(right.total))[0]!
+    const perMillion = cheapest.total
+      .times(Decimal.fromInteger(1_000_000))
+      .dividedBy(Decimal.parse(hardware.value.monthlyTokens))
+
+    // Act
+    const result = await new CompareModelPerformance({
+      ...dependencies,
+      catalogs: new FakeModelCatalogRepository(),
+      performance: new FakeModelPerformanceRepository(),
+    }).execute(scenario, { workloadId: 'analysis' })
+
+    // Assert
+    if (!result.ok) throw new Error(JSON.stringify(result.error))
+    const alpha = result.value.points.find(({ modelId }) => modelId === 'alpha')
+    expect(alpha?.selfHost).toEqual({
+      hardwareName: cheapest.name,
+      operatingPoint: hardware.value.operatingPoint,
+      costPerMillion: { amount: perMillion.toString(), currency: 'USD' },
+      qualityPerCost: Decimal.parse('140').dividedBy(perMillion).toString(),
+      snapshotId: 'inferencex-2026-09-29',
+    })
+    expect(result.value.points.find(({ modelId }) => modelId === 'beta')?.selfHost).toBeUndefined()
   })
 })

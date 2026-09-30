@@ -72,6 +72,23 @@ export interface ModelPerformancePointDto {
   readonly selected: boolean
   /** 업무 조건을 충족하는 API 대안 중 이 모델을 사용하는 대안이다. 없으면, 조합에 적용할 수 없다. */
   readonly applicableOptions: readonly ApplicableOptionDto[]
+  /** 공개 가중치 모델이면서 공개 벤치마크 측정이 있을 때만 있는 자체 운영 지표다. */
+  readonly selfHost?: SelfHostPerformanceDto
+}
+
+/**
+ * 자체 운영 지표다. 하드웨어 비교의 운영점에서 월 비용이 가장 낮은 측정 하드웨어의 월 비용을 업무의 월 토큰으로 나눠
+ * 100만 토큰당 비용으로 바꾼다.
+ */
+export interface SelfHostPerformanceDto {
+  readonly hardwareName: string
+  /** 운영점 응답 속도(사용자당 초당 토큰)다. */
+  readonly operatingPoint: string
+  readonly costPerMillion: MoneyDto
+  /** 지수 ÷ 자체 운영 100만 토큰당 비용이다. 비용이 0이면 없다. */
+  readonly qualityPerCost?: string
+  /** 측정 자료의 스냅숏 ID다. */
+  readonly snapshotId: string
 }
 
 /**

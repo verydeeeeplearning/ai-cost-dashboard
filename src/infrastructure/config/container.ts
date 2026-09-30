@@ -126,6 +126,7 @@ export function createContainer(options: ContainerOptions = {}): Container {
     compareModelPerformance: new CompareModelPerformance({
       ...dependencies,
       catalogs,
+      prices,
       performance: createBundledModelPerformanceRepository(),
     }),
     applyHardwareOption: new ApplyHardwareOption({ ...dependencies, prices }),

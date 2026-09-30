@@ -27,6 +27,7 @@ import {
   settle,
   type ScreenErrorDto,
 } from '@/presentation/view-models/screen-result'
+import { selfHostText } from '@/presentation/view-models/model-performance-table'
 import styles from './model-performance-screen.module.css'
 import { ModelScatterChart, type ScatterChartLoader } from './model-scatter-chart'
 import { CalculationFailure } from './scenario-gate'
@@ -312,6 +313,7 @@ export function ModelPerformanceScreen({
                 sort={sort}
                 onSort={setSort}
               />
+              <th scope="col">{copy.table.selfHost}</th>
               <th scope="col">{copy.table.action}</th>
             </tr>
           </thead>
@@ -342,6 +344,7 @@ export function ModelPerformanceScreen({
                     ? '-'
                     : groupDigits(Math.round(Number(point.qualityPerCost)).toString())}
                 </td>
+                <td className={styles.selfHost}>{selfHostText(point.selfHost)}</td>
                 <td>
                   <div className={styles.badges}>
                     {point.onFrontier ? (

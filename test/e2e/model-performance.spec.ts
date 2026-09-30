@@ -1,0 +1,68 @@
+import { expect, test, type Page } from '@playwright/test'
+
+// 모델 성능 비교 화면을 번들 자료(Epoch AI 스냅숏 epoch-2026-09-30, 기준정보 2026-06 워크북)와 기본 시나리오로
+// 검증한다. 기본 시나리오의 생산성·운영 업무는 Open API · Basic을 선택했고, 요청 1건은 입력 800토큰, 출력 1,200토큰이다.
+
+const table = (page: Page) => page.getByRole('table', { name: '모델별 성능과 비용' })
+const modelRow = (page: Page, name: string) =>
+  table(page)
+    .getByRole('row')
+    .filter({ has: page.getByRole('rowheader', { name, exact: true }) })
+
+test.describe('모델 성능 비교', () => {
+  test('모델을 사용하는 API 대안을 적용하면, 업무별 조합 화면에서 해당 업무의 선택이 바뀐다', async ({
+    page,
+  }) => {
+    // Arrange
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await page.goto('/models')
+    await expect(table(page)).toBeVisible()
+    await expect(page.locator('[role="img"][data-status="ready"]')).toBeVisible()
+
+    // Act
+    await modelRow(page, 'Claude Sonnet 4.6')
+      .getByRole('button', { name: 'Closed API · Balanced 적용' })
+      .click()
+
+    // Assert
+    await expect(
+      page.getByText(
+        '생산성·운영 업무에 Closed API · Balanced를 적용했다. 업무별 조합 화면에서 비용을 다시 확인해야 한다.',
+      ),
+    ).toBeVisible()
+    await expect(modelRow(page, 'Claude Sonnet 4.6')).toContainText('선택한 대안의 모델')
+    await page.getByRole('link', { name: '업무별 조합에서 확인' }).click()
+    await expect(
+      page.getByRole('button', { name: /^생산성·운영 · Closed API · Balanced:/ }),
+    ).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  test('공유 주소의 화면 상태(지표, 공개 여부, 보기 방식, 정렬)를 복원한다', async ({ page }) => {
+    // Arrange
+    const state = JSON.stringify({
+      settings: { metric: 'gpqa_diamond', weights: 'open' },
+      view: 'table',
+      sort: 'blended',
+    })
+
+    // Act
+    await page.goto(`/models?mp=${encodeURIComponent(state)}`)
+
+    // Assert
+    await expect(table(page)).toBeVisible()
+    await expect(page.getByLabel('성능 지표')).toHaveValue('gpqa_diamond')
+    await expect(page.getByLabel('공개 여부')).toHaveValue('open')
+    await expect(page.getByRole('radio', { name: '표' })).toBeChecked()
+    await expect(
+      page.getByRole('img', { name: '모델별 혼합 단가와 성능 지표 산점도' }),
+    ).toHaveCount(0)
+    await expect(
+      table(page).getByRole('columnheader', { name: '혼합 단가(100만 토큰당)' }),
+    ).toHaveAttribute('aria-sort', 'ascending')
+    const rows = table(page).getByRole('row')
+    await expect(rows.nth(1)).not.toContainText('비공개')
+    await expect(
+      page.getByText('성능 자료: Epoch AI, ‘Capabilities & benchmarking’', { exact: false }),
+    ).toBeVisible()
+  })
+})
