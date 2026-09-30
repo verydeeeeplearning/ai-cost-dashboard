@@ -642,15 +642,15 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 
 **RED**
 
-- [ ] Test 7.4: `test/integration/infrastructure/ingestion/inference-connectors.test.ts`. 공급업체마다 저장한 fixture로 단위 변환(센트/토큰, 0.0001 USD/1M 정수, 1K 토큰, USD/토큰 문자열), 서비스 등급, 양자화 변형, 깨진 Markdown 표의 행 수 검증을 시험한다.
+- [x] Test 7.4: `test/integration/infrastructure/ingestion/inference-connectors.test.ts`. 공급업체마다 저장한 fixture로 단위 변환(센트/토큰, 0.0001 USD/1M 정수, 1K 토큰, USD/토큰 문자열), 서비스 등급, 양자화 변형, 깨진 Markdown 표의 행 수 검증을 시험한다.
 
 **GREEN**
 
-- [ ] Task 7.5: AWS Bedrock, Azure AI Foundry, OCI, DeepInfra, Novita, Cerebras, SambaNova, OpenAI, Anthropic, Google Gemini, xAI, Cloudflare 커넥터를 추가한다.
+- [x] Task 7.5: AWS Bedrock, Azure AI Foundry, OCI, DeepInfra, Novita, Cerebras, SambaNova, OpenAI, Anthropic, Google Gemini, xAI, Cloudflare 커넥터를 추가한다.
 
 **REFACTOR**
 
-- [ ] Task 7.6: Markdown 표 파서와 단위 변환을 공통 모듈로 추출한다.
+- [x] Task 7.6: Markdown 표 파서와 단위 변환을 공통 모듈로 추출한다.
 
 #### 7-3 GPU 임대 출처 13곳
 
@@ -801,3 +801,7 @@ Overall: 약 33%(예상 시간 기준, 단계 1~3의 26~37시간 / 전체 78~111
 - 2026-09-30 단계 7 시작: 선행 조건 중 2C 단계 4의 4-1, 4-5, 4-6은 로컬 완료다. 반면 예약 작업 추가(`vercel.json`)의 사용자 승인은 받지 않았으므로, 7-4의 예약 작업은 코드와 시험까지 구현하고 `vercel.json` 변경과 운영 적용은 승인 뒤로 둔다.
 - 2026-09-30 7-1 RED·GREEN(Test 7.1, Task 7.2): 공통 계약 시험 틀(`test/support/source-connector-contract.ts`)은 4가지 규칙을 확인한다. 첫째, 등록부의 origin과 경로만 요청한다. 둘째, 페이지 근거는 받은 원문 바이트와 같다. 셋째, 가격 행의 단가·선납액과 측정 행의 측정값은 원문에 적힌 숫자다(커넥터가 반올림 자릿수를 선언하면 반올림 값도 허용한다). 넷째, 구조가 다른 응답은 페이지를 만들지 않고 구조 변경으로 거부한다. 또한 페이지 커서는 한도 안에서 끝나고, 저장한 원문에서 행을 1개 이상 만들어야 한다. 계획의 `normalize`, `validateStructure`는 별도 메서드로 두지 않았다. 정규화는 애플리케이션의 공통 정규화(UC46, UC27)가 수행하고, 구조 검사는 `fetchPage`가 구조 변경 오류로 표현하기 때문이다. 시험 틀의 자체 시험(4개)은 틀과 함께 작성해, 실패 실행을 따로 기록하지 않았다. 등록부는 `REGISTERED_CONNECTORS`(커넥터 종류, 가격·성능 종류, 출처 그룹, 요청 방식)와 생성 함수를 1곳에 두고, 등록 시험은 목록에 없는 등록부 값이 없어 실패했다(RED).
 - 2026-09-30 7-1 REFACTOR(Task 7.3): 기존 HTTP 커넥터 5개(OpenRouter, Azure, Anthropic, OpenAI, InferenceX)를 2026-09-30에 저장한 실제 공개 응답(`test/support/ingestion/`, OpenRouter는 앞 25개 모델)으로 공통 계약 시험에 연결했고, 모두 통과했다. AWS는 공식 SDK 커넥터이므로 HTTP 계약 시험 대신 기존 SDK 시험을 유지한다.
+- 2026-10-01 7-2 RED(Test 7.4): 2026-09-30에 저장한 실제 공개 응답으로 3묶음의 시험을 먼저 작성하고, 커넥터 모듈이 없어 실패하는 것을 확인했다. 첫째, 모델 목록 API(DeepInfra, Novita, Cerebras, SambaNova)는 1토큰당 센트(지수 표기), 0.0001 USD 단위 정수, 1토큰당 USD 문자열의 단위와 양자화 표기를 시험한다. 둘째, Markdown 문서(Google Gemini, xAI, Cloudflare)는 처리 등급(표준, 배치, 유연, 우선), 문맥 길이 구간, 예정된 가격 변경일, 칸 수가 다른 표 행의 제외를 시험한다. 셋째, CSP 가격 목록(AWS Bedrock, Azure AI Foundry, OCI)은 1K 토큰 단위, 교차 리전과 배포 유형, 약어 미터 이름, 제품 이름의 문맥 조건을 시험한다. 고정값 확인으로 DeepInfra gpt-oss-120b는 입력 $0.037, 출력 $0.17(100만 토큰)이다.
+- 2026-10-01 7-2 GREEN(Task 7.5): 커넥터 10곳을 추가했고, OpenAI와 Anthropic은 2C 4-4의 커넥터를 사용한다. 원문에 없는 값을 만들지 않는 원칙에 따라 3가지를 결정했다. 첫째, DeepInfra의 캐시·우선·유연 가격은 입력 가격에 곱하는 비율이므로 행을 만들지 않고 제외 사유(RATE_MULTIPLIER_NOT_SUPPORTED)만 기록한다. 둘째, 1토큰당 센트는 소수점만 옮겨 100만 토큰당 USD로 정확하게 환산하고, 공통 계약 시험 틀에 단위 환산 계수(unitScales)를 선언하게 했다. 셋째, 기준 토큰 수가 없는 문맥 표기(Azure ShortCo·LongCo, OCI Short Context)는 조건을 추정하지 않고 발행을 막는다(SOURCE_CONDITION_UNKNOWN). 또한 Azure AI Foundry의 미터 이름은 약어이므로 등록한 표지만 해석하고, 모든 행에 모델 대응 확인 경고(SOURCE_MODEL_NAME_ABBREVIATED)를 기록한다. Gemini 문서는 `pricing.md`가 HTML을 반환하므로 `pricing.md.txt`를 등록했고, 한 절에 모델 ID가 여러 개이면 같은 가격 표를 모든 ID에 기록한다. xAI 문서는 `docs/models.md`가 `developers/models.md`로 이동했으므로 이동한 주소를 등록했다.
+- 2026-10-01 7-2 실제 응답 전체 확인: 저장한 fixture 밖의 전체 응답(Azure Foundry eastus2 1페이지 1,000건, Bedrock us-east-1 1.4MB, OCI 650건)으로 커넥터를 실행해 3가지 결함을 찾아 고쳤다. 첫째, Bedrock Nova 모델은 교차 리전과 배치 표지가 사용 유형(usagetype)에만 있어 중복 행 50건이 발행을 막았다. 둘째, OCI의 'Grok 4.7 Priority'가 별도 모델로 기록됐다. 셋째, Azure의 실시간 음성 미터(예: gpt4omini-rt-aud1217)가 낱말 가운데의 표지 때문에 제외되지 않았다. 따라서 이 3건의 시험은 수정과 함께 작성해, 실패 실행을 따로 기록하지 않았다. 수정 뒤 전체 응답의 발행 차단은 Bedrock 0건, 문맥 기준이 없는 Azure 113건과 OCI 24건이다. Gemini 문서는 277행을 만들고, 음성·실시간 모델처럼 텍스트 가격이 없는 칸은 SOURCE_CELL_UNSUPPORTED로 제외한다.
+- 2026-10-01 7-2 REFACTOR(Task 7.6): 단위 변환(소수점 이동, 지수 표기 변환, 양자화 표기, UNIX 시각)을 `src/infrastructure/ingestion/units/source-units.ts`로, JSON 응답 1페이지 결과를 `source-rows.ts`의 `jsonSourcePage`로, Azure Retail Prices의 페이지 읽기를 `azure/azure-retail-page.ts`로 추출했다. Markdown 표 파서는 2C 4-4의 `markdown/markdown-table.ts`에 상위 제목(parentHeading)을 추가해 Gemini의 모델 절과 처리 등급 표를 함께 읽는다. 단위 변환과 상위 제목의 시험은 추출과 함께 작성했다.
