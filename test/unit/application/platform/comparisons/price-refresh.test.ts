@@ -120,8 +120,16 @@ describe('비교 기준의 가격·비가격 분리(3-4)', () => {
   })
 })
 
+/** 조직 계약 가격 버전이다. 시험 저장소에는 범위 구분이 없으므로 공개 버전과 같은 저장소에 둔다. */
+const contractReleases = ['contract-release', 'contract-release-2'].map((releaseId) =>
+  syntheticRelease({ releaseId, title: releaseId }),
+)
+
 async function setup(input: ScenarioInput = syntheticScenario()) {
-  const f = createProjectFakes(['admin'], [baseRelease, priceRelease, fxRelease])
+  const f = createProjectFakes(
+    ['admin'],
+    [baseRelease, priceRelease, fxRelease, ...contractReleases],
+  )
   const scenario = f.seedScenario()
   const saved = await f.unitOfWork.run(async (tx) =>
     f.writer.write(f.context, scenario, await f.writer.prepare({ input }, tx, null), tx),
@@ -259,5 +267,101 @@ describe('가격 갱신 복제(UC24, 3-4)', () => {
       }),
     ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
     expect(f.state.scenarios).toHaveLength(1)
+  })
+
+  it('형식 5의 계약 시나리오는 새 계약 버전을 계산 버전으로 사용하고, 계약 정책을 유지한다', async () => {
+    // Arrange
+    const input = syntheticScenario({
+      schemaVersion: 5,
+      releaseId: 'contract-release',
+      references: {
+        ...references('synthetic-release'),
+        contractReleaseId: 'contract-release',
+        contractPolicy: 'contract_then_public',
+      },
+    })
+    const f = await setup(input)
+
+    // Act
+    const result = await f.forkWithNewPrices.execute(f.context, {
+      sourceRevisionId: f.saved.revision.id,
+      name: '새 계약 가격',
+      publicReleaseId: 'synthetic-release-2',
+      contractReleaseId: 'contract-release-2',
+    })
+
+    // Assert
+    expect(result.revision.input).toMatchObject({
+      releaseId: 'contract-release-2',
+      references: {
+        publicReleaseId: 'synthetic-release-2',
+        contractReleaseId: 'contract-release-2',
+        contractPolicy: 'contract_then_public',
+      },
+    })
+    expect(result.comparison.kind).toBe('price_refresh')
+  })
+
+  it('참조 선택이 없는 시나리오에는 계약 가격을 지정할 수 없다', async () => {
+    // Arrange
+    const f = await setup()
+
+    // Act and Assert
+    await expect(
+      f.forkWithNewPrices.execute(f.context, {
+        sourceRevisionId: f.saved.revision.id,
+        name: '계약 지정',
+        publicReleaseId: 'synthetic-release-2',
+        contractReleaseId: 'contract-release-2',
+      }),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+  })
+
+  it('다른 프로젝트로 복제할 수 있고, 원본의 완료 실행이 없으면 현재 엔진의 비교 기준 실행을 만든다', async () => {
+    // Arrange
+    const f = await setup()
+    const target = f.seedProject()
+    f.state.runs = f.state.runs.map((run) => ({
+      ...run,
+      status: 'failed' as const,
+      calculationKey: 'run-failed',
+    }))
+
+    // Act
+    const result = await f.forkWithNewPrices.execute(f.context, {
+      sourceRevisionId: f.saved.revision.id,
+      name: '다른 프로젝트',
+      publicReleaseId: 'synthetic-release-2',
+      targetProjectId: target.id,
+    })
+
+    // Assert
+    expect(result.scenario.projectId).toBe(target.id)
+    expect(result.comparison).toMatchObject({
+      kind: 'price_refresh',
+      sourceRunId: null,
+      baselineRunId: result.comparison.engineBaselineRunId,
+    })
+    expect(result.comparison.engineBaselineRunId).not.toBeNull()
+  })
+
+  it('manifest에 공개 버전이 없는 이전 실행은 계산 버전을 공개 버전으로 본다', async () => {
+    // Arrange
+    const f = await setup()
+    f.state.runs = f.state.runs.map((run) => ({ ...run, manifest: null }))
+
+    // Act
+    const result = await f.forkWithNewPrices.execute(f.context, {
+      sourceRevisionId: f.saved.revision.id,
+      name: '이전 실행',
+      publicReleaseId: 'synthetic-release-2',
+    })
+
+    // Assert
+    expect(result.comparison).toMatchObject({
+      kind: 'price_refresh',
+      dimensions: ['price'],
+      engineBaselineRunId: null,
+    })
   })
 })

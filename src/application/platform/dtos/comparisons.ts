@@ -16,7 +16,7 @@ export interface PriceRefreshComparisonDto {
   readonly dimensions: readonly ChangeDimension[]
   readonly sourceRunId: string | null
   readonly engineBaselineRunId: string | null
-  readonly baselineRunId: string | null
+  readonly baselineRunId: string
   readonly targetRunId: string
   /** 비교 차단 사유와 가격 외 변경(NON_PRICE_CHANGE)이다. 비어 있으면 가격 효과만 비교할 수 있다. */
   readonly issues: readonly ComparisonIssue[]

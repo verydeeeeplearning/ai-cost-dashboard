@@ -100,42 +100,36 @@ export class ForkWithNewPrices {
         (await tx.runs.listByRevision(organizationId, request.sourceRevisionId)).find(
           (run) => run.status === 'completed',
         ) ?? null
-      let engineBaseline: StoredRun | null = null
-      if (
-        sourceRun === null ||
-        requiresEngineBaseline(comparisonFactsOf(sourceRun), ENGINE_VERSION)
-      ) {
-        const calculated = await new RunCalculation(this.dependencies).execute(
-          context,
-          { scenarioRevisionId: request.sourceRevisionId },
-          tx,
-        )
-        engineBaseline = await find(calculated.run.id)
-      }
-      const baseline = engineBaseline ?? sourceRun
+      // 원본 실행을 그대로 비교할 수 없으면, 원본 조건의 현재 엔진 실행을 비교 기준으로 만든다.
+      const baseline =
+        sourceRun !== null && !requiresEngineBaseline(comparisonFactsOf(sourceRun), ENGINE_VERSION)
+          ? sourceRun
+          : await find(
+              (
+                await new RunCalculation(this.dependencies).execute(
+                  context,
+                  { scenarioRevisionId: request.sourceRevisionId },
+                  tx,
+                )
+              ).run.id,
+            )
       const target = await find(saved.run.id)
-      return {
-        ...saved,
-        comparison: comparisonOf(sourceRun, engineBaseline, baseline, target),
-      }
+      return { ...saved, comparison: comparisonOf(sourceRun, baseline, target) }
     })
   }
 }
 
 function comparisonOf(
   source: StoredRun | null,
-  engineBaseline: StoredRun | null,
-  baseline: StoredRun | null,
+  baseline: StoredRun,
   target: StoredRun,
 ): PriceRefreshComparisonDto {
   const ids = {
     sourceRunId: source?.id ?? null,
-    engineBaselineRunId: engineBaseline?.id ?? null,
-    baselineRunId: baseline?.id ?? null,
+    engineBaselineRunId: baseline === source ? null : baseline.id,
+    baselineRunId: baseline.id,
     targetRunId: target.id,
   }
-  if (baseline === null)
-    return { kind: null, dimensions: [], ...ids, issues: [{ code: 'BASIS_MISSING', details: {} }] }
   const left = comparisonFactsOf(baseline),
     right = comparisonFactsOf(target)
   const dimensions = changeDimensionsOf(left, right)
