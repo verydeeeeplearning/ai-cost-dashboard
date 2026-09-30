@@ -138,6 +138,12 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'] },
     },
     {
+      name: 'budget-actuals',
+      testMatch: /budget-actuals\.spec\.ts/,
+      dependencies: ['clerk-setup'],
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
       // 공개 현재 버전을 바꾸므로, 다른 플랫폼 E2E가 모두 끝난 뒤 실행한다.
       name: 'catalog-publication',
       testMatch: /catalog-publication\.spec\.ts/,
@@ -160,6 +166,7 @@ export default defineConfig({
         'share-link-save',
         'comparisons',
         'fx-selection',
+        'budget-actuals',
       ],
       use: { ...devices['Desktop Chrome'] },
     },

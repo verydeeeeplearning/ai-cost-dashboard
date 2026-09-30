@@ -151,6 +151,53 @@ describe('실적 매핑·기간 대응·예산 대비 실적 API M9~M12(2C 7-8, 
     expect(later.map(({ difference }) => difference)).toEqual(later.map(() => null))
   })
 
+  it('M12의 format=csv·json은 같은 DTO를 내려받기 파일로 반환하고, CSV에는 자료 ID·범위 기준과 수식 보호를 적용한다', async () => {
+    // Arrange
+    await m10({
+      expectedMappingVersion: 0,
+      provider: 'openai',
+      externalAccountId: 'acct',
+      dimensionType: 'project',
+      dimensionId: 'proj_a',
+      projectId,
+      validFrom: '2026-09-01',
+    })
+    const created = await m11({
+      baselineId: baseline.id,
+      periods: periods(),
+      costScope: { components: ['charge'], coverage: 'full' },
+      conversionPolicy: { budgetAmounts: 'calculation', rate: null },
+    })
+    const query = `baselineId=${baseline.id}&periodMappingId=${(created.body as { id: string }).id}&costKind=reported_cost`
+    const download = async (format: string) => {
+      const response = await routes.M12(
+        f.request(`/api/projects/${projectId}/actuals?${query}&format=${format}`),
+        { params: Promise.resolve({ projectId }) },
+      )
+      return { response, text: await response.text() }
+    }
+
+    // Act
+    const screen = await m12(query)
+    const csv = await download('csv')
+    const json = await download('json')
+    const bad = await download('xlsx')
+
+    // Assert
+    expect(csv.response.status).toBe(200)
+    expect(csv.response.headers.get('Content-Type')).toContain('text/csv')
+    expect(csv.response.headers.get('Content-Disposition')).toMatch(
+      /^attachment; filename=".+\.csv"$/,
+    )
+    expect(csv.response.headers.get('Cache-Control')).toBe('private, no-store')
+    const summary = screen.body as { importIds: string[] }
+    expect(csv.text).toContain('미배분')
+    expect(csv.text).toContain(summary.importIds[0])
+    expect(json.response.headers.get('Content-Disposition')).toMatch(/\.json"$/)
+    expect(JSON.parse(json.text)).toEqual(screen.body)
+    expect(bad.response.status).toBe(422)
+  })
+
   it('알 수 없는 본문 필드는 400, 잘못된 값은 422이고, 예산 승인자는 실적을 읽지만 매핑을 관리하지 못하며, 편집자는 실적을 읽지 못한다', async () => {
     // Act
     const unknownField = await m10({ expectedMappingVersion: 0, extra: true })

@@ -7,6 +7,10 @@ import type {
 import type { ActualCostKind } from '@/domain/platform/billing/actual-record'
 import type { MappingDimensionType } from '@/domain/platform/billing/project-mapping'
 
+/** 화면이 사용하는 실적 도메인 형식이다. 표현 계층은 도메인을 직접 가져오지 않고 이 DTO 형식을 사용한다. */
+export type { ActualComponent, ActualCostKind } from '@/domain/platform/billing/actual-record'
+export type { PeriodActuals as PeriodActualsDto } from '@/domain/platform/billing/budget-actuals'
+
 export interface ProjectMappingDto {
   readonly id: string
   readonly provider: string

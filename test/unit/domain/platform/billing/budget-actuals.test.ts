@@ -260,6 +260,34 @@ describe('예산 대비 실적(2C 7-8, Test 7.22)', () => {
     expect(result.completeness).toBe('partial')
   })
 
+  it('진행 중인 기간에 들어온 자료가 하나도 없으면 실적을 0원이 아닌 자료 없음으로 표시하고, 완료한 기간의 확정 자료에 행이 없으면 0원이다', () => {
+    // Act
+    const result = compareBudgetActuals({
+      ...JULY_AUGUST,
+      today: '2026-08-10',
+      coverage: [cover('2026-07-01', '2026-08-01', 'I1')],
+      lines: [],
+    })
+
+    // Assert
+    expect(
+      result.periods.map(({ status, actuals, converted, reasons }) => ({
+        status,
+        actuals,
+        converted,
+        reasons,
+      })),
+    ).toEqual([
+      { status: 'complete', actuals: [], converted: '0', reasons: [] },
+      {
+        status: 'in_progress',
+        actuals: [],
+        converted: null,
+        reasons: ['MISSING_DAYS', 'IN_PROGRESS'],
+      },
+    ])
+  })
+
   it('사용량 추정 비용은 차이를 계산하되 추정 표시를 붙이고, 자료가 없는 기간에는 붙이지 않는다', () => {
     // Act
     const result = compareBudgetActuals({ ...JULY_AUGUST, estimated: true })

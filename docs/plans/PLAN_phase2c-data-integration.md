@@ -2248,15 +2248,15 @@ D3이 AWS·Azure 우선이면, 7-6·7-7의 공급업체·endpoint·자격·과�
 
 **RED**
 
-- [ ] Test 7.25: `test/unit/presentation/platform/actuals.test.tsx`·`billing-import.test.tsx`·`test/e2e/platform/budget-actuals.spec.ts`. 빈·부분·실패·중복·정정·범위 불일치·권한·키보드·다운로드 합계를 검증한다.
+- [x] Test 7.25: `test/unit/presentation/platform/actuals.test.tsx`·`billing-import.test.tsx`·`test/e2e/platform/budget-actuals.spec.ts`. 빈·부분·실패·중복·정정·범위 불일치·권한·키보드·다운로드 합계를 검증한다.
 
 **GREEN**
 
-- [ ] Task 7.26: 조직 청구 탭·배치 상세·프로젝트 actuals와 파일을 연결한다. CSV 수식 보호, 원통화·환산·비용 종류·기준 자료를 표시한다.
+- [x] Task 7.26: 조직 청구 탭·배치 상세·프로젝트 actuals와 파일을 연결한다. CSV 수식 보호, 원통화·환산·비용 종류·기준 자료를 표시한다.
 
 **REFACTOR**
 
-- [ ] Task 7.27: 기존 표·차트·금액 형식을 재사용하고, 과도한 자동 비용 예측·프로젝트 이름 유사 매핑을 추가하지 않는다.
+- [x] Task 7.27: 기존 표·차트·금액 형식을 재사용하고, 과도한 자동 비용 예측·프로젝트 이름 유사 매핑을 추가하지 않는다.
 
 #### 7-10 개인정보·백업·복원·운영
 
@@ -2871,3 +2871,6 @@ Overall: 68%(Test·Task 체크박스 113/166, 2026-09-30 갱신). 계획 작성�
 - 7-8 RED(Test 7.22): 도메인 시험은 계획의 `budget-actuals.test.ts`와 새 `project-mapping.test.ts`로 나누었다. 먼저 매핑 시험은 정확한 차원·날짜 유효 범위·프로젝트 우선, 비밀 값과 와일드카드 거부, 열린 이전 매핑의 종료와 겹침 거부를 확인한다. 다음으로 비교 시험은 모든 예산 기간의 날짜 지정(Y1을 임의 연도로 해석하지 않음), 선택한 구성 요소(세금·환불 제외, 크레딧 포함), 예산 0, 미배분, 빠진 날·부분 배치·진행 중·미래·매핑 없음, 고정 환율·통화 불일치·일부 비용 범위·기간 경계를 넘는 월 자료를 확인한다. 계획의 `actual-mappings.test.ts`(단위 시험) 대신 PGlite 통합 시험(`test/integration/application/platform/billing-actuals.test.ts`)과 HTTP 시험(`billing-actuals.test.ts`)을 작성했다. 버전·권한·감사·현재 포인터 조회는 실제 DB에서 확인해야 하기 때문이다. 도메인 시험 2개 파일은 모듈이 없어 실행되지 않았고, 통합 시험도 모듈이 없어 실패했으며, HTTP 시험은 경로가 없어 2개 모두 `handler is not a function`으로 실패했다.
 - 7-8 GREEN(Task 7.23): `ListBillingMappings`·`CreateBillingMapping`(UC39, M9·M10), `CreateActualPeriodMapping`(UC40, M11), `GetBudgetActuals`(UC41, M12)와 기간 대응 목록 M11L(`GET /api/projects/{id}/actual-periods`, 7-9 화면의 선택 목록)을 추가했다. 권한 동작 `actuals.read`(billing.read)와 `actuals.periods_create`(billing.read와 budget.approve)를 추가했으므로, 예산 승인자는 기간 대응과 실적 조회를 할 수 있지만 매핑을 관리할 수 없다. 매핑의 예상 버전은 조직의 마지막 매핑 개정 번호(`expectedMappingVersion`, 없으면 0)이고, 기간 대응의 예상 값은 같은 예산의 마지막 대응 ID다. 둘 다 다르면 409 `BILLING_MAPPING_CONFLICT`다. M12는 트랜잭션을 읽기 전용 REPEATABLE READ로 바꾼 뒤 매핑·포인터·행을 읽으므로, 확정이 포인터를 바꾸는 중에도 같은 시점의 자료를 비교한다. 행은 현재 포인터 범위 안에서 시작한 것만 합산하므로, 대체된 배치의 행을 함께 합산하지 않는다. 계획과 다른 점은 다음과 같다. 먼저 M12의 선택 조건 start·end는 두지 않고 기간 대응 전체를 비교한다. 다음으로 M12의 `format=csv` 내려받기는 7-9의 화면 작업에서 추가한다. 마지막으로 기간 대응의 `cost_scope`는 구성 요소 목록과 범위 표시(full·partial)이고, `conversion_policy`는 예산 금액(계산 통화·표시 통화)과 고정 환율이다.
 - 7-8 REFACTOR(Task 7.24): 금액은 `Decimal`로 합산·환산하고, 기간 상태(complete·partial_data·in_progress·future·no_data)와 사유(NO_MAPPING, NO_DATA, MISSING_DAYS, PARTIAL_IMPORT, IN_PROGRESS, FUTURE, GRAIN_MISMATCH, CURRENCY_MISMATCH, SCOPE_PARTIAL)를 DTO로 구분한다. 차이는 완료한 기간이 같은 범위·통화일 때만 계산한다. BUDGET_ZERO와 ESTIMATED(사용량 추정 비용)는 안내 사유이므로 차이 계산 여부를 바꾸지 않는다. 미배분 금액은 비교 기간 안에서 어느 프로젝트에도 배분하지 않은 금액이고, 미배분 차원 목록(M9)은 비용 종류별 금액을 따로 표시해 보고 비용과 청구 비용을 합산하지 않는다. 비밀 값 규칙은 도메인 `looksLikeSecret`으로 옮겨, 실적 행 정규화와 매핑 입력이 같은 규칙을 사용한다. 기존 2B의 예산 차이 함수(`compareForecast`)는 예측 실행끼리 비교하는 규칙이므로 재사용하지 않았다.
+- 7-9 RED(Test 7.25): 화면 시험(`actuals.test.tsx` 7개: 요약·기간 표·내려받기 링크, 자료 없음·일부 자료의 0원 비표시, 기간 날짜 입력과 저장, 날짜 누락 오류, 권한 안내, 비용 종류 선택, 승인 예산 없음)과 `billing-import.test.tsx`(6개: 연결 표와 수집, 연결 없음·미리보기 배포 안내, CSV 입력과 배치 목록, 행 문제와 정상 행 확정·반려 사유, 겹침의 대체 선택, 미배분 차원의 매핑)를 작성했다. 또한 내려받기 표 시험(`actuals-export.test.ts`)과 HTTP 시험(M12의 `format=csv`·`json`)을 추가했고, E2E(`budget-actuals.spec.ts`)를 작성했다. 시험은 모듈과 형식이 없어 실패했다.
+- 7-9 GREEN(Task 7.26): 조직 설정에 실적 자료 탭(`OrganizationBilling`, 청구 관리 권한)을 추가하고, 프로젝트에 `/projects/{id}/actuals` 화면(`BudgetActualsScreen`)을 추가했다. 배치 상세는 계획의 별도 경로(`/settings/organization/billing/imports/[id]`) 대신 실적 자료 탭의 상세 창으로 구현했다. 목록과 같은 화면에서 확정·반려 뒤 목록을 바로 갱신하기 위해서다. M12는 `format=csv`·`json`으로 화면과 같은 DTO를 내려받기 파일로 반환하고, CSV는 기존 CSV 어댑터의 수식 보호를 사용한다. 파일의 행마다 비용 종류·범위·예산 금액 기준·고정 환율·자료 ID·완전성·기준일을 기록한다. E2E를 처음 실행했을 때 세 가지 결함을 발견해 고쳤다. 먼저 390px에서 긴 선택지 문구가 문서를 1px 넓혔으므로, 비교 조건의 선택 상자를 칸 너비로 줄였다. 다음으로 확정 요청이 끝나기 전에 상세 창을 닫으면 응답이 창을 다시 열었으므로, 같은 배치의 창이 열려 있을 때만 상세를 갱신한다. 마지막으로 캡처에서 자료가 하나도 들어오지 않은 진행 중 기간이 $0으로 표시되는 것을 확인했으므로, 확정 자료가 있는 날이 없는 기간은 도메인 규칙에서 금액을 null로 반환하도록 고치고 단위 시험을 추가했다. E2E 설정(`playwright.platform.config.ts`)에 `budget-actuals` 프로젝트를 추가했고, 캡처는 `captures/phase2c-7-9`의 4개 화면(배치 상세, 실적 자료 탭, 기간 날짜 입력, 예산 대비 실적)을 해상도 5개로 저장했다.
+- 7-9 REFACTOR(Task 7.27): 기존 `PlatformTable`, `SideDrawer`, 금액 형식(`formatMoneyFull`, `formatPercent`), CSV 어댑터를 재사용하고, 새 차트 라이브러리 대신 예산 대비 막대를 CSS로 표시한다. 상태·사유·비용 종류·구성 요소의 표시 이름은 애플리케이션 매퍼(`actuals-export.ts`) 1곳에 두어 화면과 내려받기 파일이 같은 이름을 사용한다. 표현 계층은 도메인을 직접 가져오지 않으므로(`lint:arch`), 필요한 도메인 형식은 DTO 모듈에서 다시 내보낸다. 남은 기간의 지출 예측과 이름이 비슷한 프로젝트의 자동 매핑은 추가하지 않았다.

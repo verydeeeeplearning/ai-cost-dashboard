@@ -20,7 +20,8 @@ import { ConfirmDialog } from './confirm-dialog'
 import { PlatformTable } from './platform-table'
 import styles from './organization-settings.module.css'
 
-type Tab = 'members' | 'invitations' | 'links' | 'exchangeRates' | 'failures' | 'information'
+type Tab =
+  'members' | 'invitations' | 'links' | 'exchangeRates' | 'billing' | 'failures' | 'information'
 type OrganizationRole = OrganizationSummary['roles'][number]
 const TABS: readonly { readonly id: Tab; readonly label: string }[] = [
   { id: 'members', label: COPY.organizationSettings.members },
@@ -38,6 +39,8 @@ export interface OrganizationSettingsProps {
   readonly publicLinks?: ReactNode
   /** 환율 탭의 내용이다(2C 6-4). 없으면 환율 탭을 표시하지 않는다. */
   readonly exchangeRates?: ReactNode
+  /** 실적 자료 탭의 내용이다(2C 7-9). 없으면 실적 자료 탭을 표시하지 않는다. */
+  readonly billing?: ReactNode
   readonly onChangeRoles: (userId: string, roles: readonly OrganizationRole[]) => Promise<void>
   readonly onRemoveMember: (userId: string) => Promise<void>
   readonly onInvite: (email: string, roles: readonly OrganizationRole[]) => Promise<void>
@@ -48,20 +51,14 @@ export interface OrganizationSettingsProps {
 
 /** 현재 조직의 구성원, 초대, 조직 정보를 권한과 탭 상태에 따라 표시한다. */
 export function OrganizationSettings(props: OrganizationSettingsProps) {
-  const tabs =
-    props.exchangeRates === undefined
-      ? TABS
-      : TABS.flatMap((item) =>
-          item.id === 'links'
-            ? [
-                item,
-                {
-                  id: 'exchangeRates' as const,
-                  label: COPY.organizationSettings.exchangeRates.tab,
-                },
-              ]
-            : [item],
-        )
+  // 권한이 있는 조직 탭만 공개 링크 뒤에 추가한다.
+  const extraTabs = [
+    ...(props.exchangeRates === undefined
+      ? []
+      : [{ id: 'exchangeRates' as const, label: COPY.organizationSettings.exchangeRates.tab }]),
+    ...(props.billing === undefined ? [] : [{ id: 'billing' as const, label: '실적 자료' }]),
+  ]
+  const tabs = TABS.flatMap((item) => (item.id === 'links' ? [item, ...extraTabs] : [item]))
   const [tab, setTab] = useState<Tab>('members')
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([])
   const [editing, setEditing] = useState<MemberDto | null>(null)
@@ -340,6 +337,8 @@ export function OrganizationSettings(props: OrganizationSettingsProps) {
               (props.publicLinks ?? <p>공개 링크가 없다.</p>)
             ) : tab === 'exchangeRates' ? (
               props.exchangeRates
+            ) : tab === 'billing' ? (
+              props.billing
             ) : tab === 'failures' ? (
               <>
                 <h2>계산 실패</h2>

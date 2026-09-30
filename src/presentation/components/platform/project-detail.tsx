@@ -102,12 +102,15 @@ export function ProjectDetail(props: ProjectDetailProps) {
               <Link href={`/projects/${props.project.id}/budget`}>승인 예산과 이력 보기</Link>
             </>
           ) : (
-            <Link href={`/projects/${props.project.id}/budget`}>
-              {formatMoneyFull({
-                amount: props.project.currentBaseline.cumulative,
-                currency: props.project.currentBaseline.currency,
-              })}
-            </Link>
+            <>
+              <Link href={`/projects/${props.project.id}/budget`}>
+                {formatMoneyFull({
+                  amount: props.project.currentBaseline.cumulative,
+                  currency: props.project.currentBaseline.currency,
+                })}
+              </Link>
+              <Link href={`/projects/${props.project.id}/actuals`}>예산 대비 실적 보기</Link>
+            </>
           )}
         </section>
         <section className={styles.panel}>

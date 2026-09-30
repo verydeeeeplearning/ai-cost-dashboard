@@ -13,6 +13,7 @@ import { usePlatformApiClient } from '@/app/platform-services'
 import { OrganizationSettings } from '@/presentation/components/platform/organization-settings'
 import { OrganizationPublicLinks } from '@/app/public-links-clients'
 import { OrganizationExchangeRatesClient } from '@/app/exchange-rates-client'
+import { OrganizationBillingClient } from '@/app/billing-client'
 import { platformScreenError } from '@/presentation/platform/platform-error'
 
 const CURRENT_ORGANIZATION = 'ai-cost-dashboard:current-organization'
@@ -112,6 +113,17 @@ export function OrganizationSettingsClient() {
         ? {
             exchangeRates: (
               <OrganizationExchangeRatesClient
+                key={organizationId}
+                api={api}
+                organizationId={organizationId}
+              />
+            ),
+          }
+        : {})}
+      {...(data.organization.permissions.includes('billing.manage')
+        ? {
+            billing: (
+              <OrganizationBillingClient
                 key={organizationId}
                 api={api}
                 organizationId={organizationId}

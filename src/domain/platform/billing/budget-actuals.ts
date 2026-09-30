@@ -273,7 +273,8 @@ export function compareBudgetActuals(input: BudgetActualsInput): BudgetActualsRe
     }
     if (crossing) reasons.push('GRAIN_MISMATCH')
 
-    const hasData = status !== 'future' && status !== 'no_data'
+    // 확정 자료가 있는 날이 하나도 없으면, 진행 중인 기간이어도 0원이 아닌 자료 없음이다.
+    const hasData = status !== 'future' && status !== 'no_data' && covered > 0
     const converted =
       hasData && !crossing ? convert(actuals, input.budgetCurrency, input.conversion) : null
     if (hasData && !crossing && converted === null) reasons.push('CURRENCY_MISMATCH')

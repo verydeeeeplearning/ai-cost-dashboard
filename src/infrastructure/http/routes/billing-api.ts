@@ -43,6 +43,9 @@ import {
   ListActualPeriodMappings,
 } from '@/application/platform/use-cases/billing/budget-actuals'
 import { requireProject } from '@/application/platform/use-cases/projects/project-context'
+import { actualsExportTable } from '@/application/mappers/actuals-export'
+import { CsvResultExporter } from '@/infrastructure/export/csv-result-exporter'
+import { exportFileName } from '@/infrastructure/export/file-name'
 import {
   BillingCsvParser,
   MAX_BILLING_FILE_BYTES,
@@ -133,6 +136,7 @@ const UNCONFIGURED: BillingApiConnector = {
   },
 }
 const date = z.string().max(10)
+const ACTUALS_FILE = 'ai-cost-actuals'
 const mappingBody = z.strictObject({
   expectedMappingVersion: z.number().int().min(0),
   provider: z.string().max(40),
@@ -170,6 +174,7 @@ const actualsQuery = z.strictObject({
   baselineId: z.string().regex(UUID),
   periodMappingId: z.string().regex(UUID),
   costKind: z.string().max(40),
+  format: z.enum(['csv', 'json']).optional(),
 })
 const syncBody = z.strictObject({
   start: z.string().max(10),
@@ -493,15 +498,31 @@ export function createBillingApiRoutes(
         route: '/api/projects/:projectId/actuals',
         requires: ['database', 'auth'],
         handle: async (ctx) => {
-          const { baselineId, periodMappingId, costKind } = query(ctx, actualsQuery)
+          const { baselineId, periodMappingId, costKind, format } = query(ctx, actualsQuery)
+          const summary = await actuals.execute(await readContext(ctx), idParam(ctx, 'projectId'), {
+            baselineId: baselineId.toLowerCase(),
+            periodMappingId: periodMappingId.toLowerCase(),
+            costKind,
+          })
+          if (format === undefined) return { status: 200, body: summary, headers: noStore }
+          // 내려받기 파일은 화면과 같은 DTO를 직렬화한다. CSV의 수식 보호는 CSV 어댑터가 적용한다.
+          const file =
+            format === 'csv'
+              ? new CsvResultExporter().exportTable(actualsExportTable(summary), ACTUALS_FILE)
+              : {
+                  fileName: exportFileName(ACTUALS_FILE, 'json'),
+                  mimeType: 'application/json;charset=utf-8',
+                  content: JSON.stringify(summary, null, 2),
+                }
           return {
             status: 200,
-            body: await actuals.execute(await readContext(ctx), idParam(ctx, 'projectId'), {
-              baselineId: baselineId.toLowerCase(),
-              periodMappingId: periodMappingId.toLowerCase(),
-              costKind,
-            }),
-            headers: noStore,
+            body: null,
+            content: file.content,
+            headers: {
+              ...noStore,
+              'Content-Type': file.mimeType,
+              'Content-Disposition': `attachment; filename="${file.fileName}"`,
+            },
           }
         },
       },
