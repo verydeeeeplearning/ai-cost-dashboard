@@ -345,15 +345,15 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 
 **RED**
 
-- [ ] Test 2.5: `test/unit/infrastructure/reference-data/json-model-performance-repository.test.ts`. 스냅숏 ID로 조회하고, ID가 없으면 최신을 반환하며, 대응표에 없는 모델은 빈 값을 반환해야 한다.
+- [x] Test 2.5: `test/integration/infrastructure/json-model-performance-repository.test.ts`. 스냅숏 ID로 조회하고, ID가 없으면 최신을 반환하며, 대응표에 없는 모델은 빈 값을 반환해야 한다.
 
 **GREEN**
 
-- [ ] Task 2.6: `ModelPerformanceRepository` 포트와 번들 저장소, 대응표 파일을 추가하고, 구성 루트에 등록한다.
+- [x] Task 2.6: `ModelPerformanceRepository` 포트와 번들 저장소, 대응표 파일을 추가하고, 구성 루트에 등록한다.
 
 **REFACTOR**
 
-- [ ] Task 2.7: 스냅숏 불러오기 목록을 스냅숏 ID 문자열 키로 고정한다(2C-H 7-3의 규칙과 같다).
+- [x] Task 2.7: 스냅숏 불러오기 목록을 스냅숏 ID 문자열 키로 고정한다(2C-H 7-3의 규칙과 같다).
 
 #### 2-3 성능 지표 도메인 규칙
 
@@ -711,7 +711,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 ## Progress Tracking
 
 - Phase 1: 로컬 100%(main 반영과 운영 확인 대기)
-- Phase 2: 45%(2-0, 2-1 완료)
+- Phase 2: 65%(2-0~2-2 완료)
 - Phase 3: 0%
 - Phase 4: 0%
 - Phase 5: 0%
@@ -744,3 +744,5 @@ Overall: 약 9%(예상 시간 기준, 단계 1의 6~9시간 / 전체 78~111시�
 - 2026-09-30 2-1 GREEN: Epoch AI 조회 어댑터는 압축 파일(약 2.3MB)을 1회 내려받아 `eci_scores.csv`와 `processed_data_for_eci.csv`만 읽는다. 새 패키지를 추가하지 않도록 압축 파일은 Node `zlib`(deflate 해제와 CRC 확인)로, CSV는 RFC 4180 읽기 함수로 처리한다. 스냅숏은 ECI(신뢰 구간 포함)와 벤치마크 3개(GPQA diamond, SWE-Bench verified, OTIS Mock AIME 2024-2025)의 정답률을 소수점 이하 12자리 이하로 기록한다. 원래 값은 배정밀도 부동소수점으로 기록된 값이므로, 12자리 반올림으로 계산에 필요한 정밀도를 잃지 않는다. 실제 실행에서 ECI의 기준 모델(GPT-5, Claude 3.5 Sonnet)은 신뢰 구간이 비어 있어 스키마 검사가 실패했으므로, 빈 신뢰 구간을 값 없음으로 읽도록 고쳤다. `pnpm models:snapshot` 결과는 `2026-09-30-epoch.json`(15,192바이트)이며, 포함 모델 25개(모델 목록 24개와 자체 운영 후보 1개), 제외 10개, 지표별 모델 수는 ECI 25개, GPQA diamond 22개, SWE-Bench verified 10개, OTIS Mock AIME 22개다. 원문 해시(SHA-256)는 8c06b1e5…fa9fd8이다.
 - 2026-09-30 2-1 내부 교차 확인: `pnpm models:cross-check`는 Artificial Analysis 응답을 `.data/artificial-analysis/2026-09-30-models.json`(커밋 제외 확인)에 저장하고, 두 지수가 모두 있는 24개 모델의 276쌍 중 43쌍(약 16%)의 순서가 반대라고 출력했다. 순서가 반대인 쌍은 대부분 ECI 차이가 신뢰 구간 안에 있는 중간 등급 모델이다. 따라서 공개 화면은 ECI의 신뢰 구간을 함께 표시하고, 같은 등급 안의 작은 지수 차이를 순위로 단정하지 않아야 한다(단계 3).
 - 2026-09-30 2-1 계획과 다른 점: 조회 어댑터 시험은 InferenceX 조회 어댑터와 같이 가짜 fetch를 사용하므로 `test/unit/infrastructure/ingestion/`에 두었다. 또한 REFACTOR(Task 2.4)에서 JSON 파일 쓰기를 `scripts/lib/json-file.ts`로 추출해 두 스냅숏 도구가 함께 사용하고, 브라우저 번들 검사에 Epoch AI 조회 도구의 식별 문자열, Artificial Analysis 키 이름, API 주소를 금지 표지로 추가했다.
+- 2026-09-30 2-2 RED와 GREEN: 저장소 시험 1개 파일(7개)은 저장소 모듈이 없어 불러오기 단계에서 실패했다. 구현 뒤에는 `ModelPerformanceRepository` 포트, `JsonModelPerformanceRepository`(스키마 검사, 점수의 Decimal 변환, 불변 객체, 불러오기 실패 뒤 재시도), `performanceOf`(대응하지 않은 모델은 undefined), 새 오류 코드 `MODEL_PERFORMANCE_SNAPSHOT_NOT_FOUND`를 추가했다. 번들 시험은 대응표가 모델 목록 34개와 모델 목록에 없는 자체 운영 후보를 모두 포함하는지, 모델 목록의 모든 모델에 성능 자료나 제외 사유가 있는지 확인한다.
+- 2026-09-30 2-2 계획과 다른 점: 저장소 시험은 기존 JSON 저장소 시험과 같이 `test/integration/infrastructure/`에 두었다. 또한 구성 루트(`container.ts`)는 유스케이스만 보관하므로, 번들 저장소 생성 함수(`createBundledModelPerformanceRepository`)만 추가하고, 구성 루트 등록은 성능 비교 유스케이스를 추가하는 3-1에서 수행한다. 불러오기 목록은 처음부터 스냅숏 ID 문자열 키로 기록했다(Task 2.7).

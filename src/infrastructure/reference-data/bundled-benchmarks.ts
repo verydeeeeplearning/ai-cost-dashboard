@@ -1,6 +1,7 @@
 import { JsonBenchmarkRepository, type SnapshotLoaders } from './json-benchmark-repository'
 import { JsonCandidateModelRepository } from './json-candidate-model-repository'
 import { JsonGpuPriceCatalogRepository } from './json-gpu-price-catalog-repository'
+import { JsonModelPerformanceRepository } from './json-model-performance-repository'
 
 /**
  * 번들에 포함한 최신 벤치마크 스냅숏 ID다. 새 스냅숏을 커밋하면, 불러오기 목록 2개에 새 스냅숏 ID의 항목을 추가한 뒤
@@ -47,5 +48,25 @@ export function createBundledCandidateRepository(): JsonCandidateModelRepository
 export function createBundledGpuPriceRepository(): JsonGpuPriceCatalogRepository {
   return new JsonGpuPriceCatalogRepository(() =>
     import('./gpu-prices/2026-09.json').then((module) => module.default),
+  )
+}
+
+/** 번들에 포함한 최신 모델 성능 스냅숏 ID다. 새 스냅숏을 커밋하면, 불러오기 목록에 항목을 추가한 뒤 바꾼다. */
+export const LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID = 'epoch-2026-09-30'
+
+/**
+ * 모델 성능 스냅숏 ID별 JSON의 불러오기 목록이다. 공유 링크가 스냅숏 ID를 기록할 수 있으므로, 배포한 항목은 삭제하지
+ * 않고, 키는 스냅숏 ID 문자열로 기록한다.
+ */
+const MODEL_PERFORMANCE_LOADERS: SnapshotLoaders = {
+  'epoch-2026-09-30': () =>
+    import('./model-benchmarks/2026-09-30-epoch.json').then((module) => module.default),
+}
+
+/** 번들 모델 성능 저장소를 만든다. 스냅숏(약 15KB)은 모델 성능 화면에서 처음 조회할 때 불러온다. */
+export function createBundledModelPerformanceRepository(): JsonModelPerformanceRepository {
+  return new JsonModelPerformanceRepository(
+    MODEL_PERFORMANCE_LOADERS,
+    LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID,
   )
 }

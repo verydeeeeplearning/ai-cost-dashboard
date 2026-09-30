@@ -83,3 +83,12 @@ export function subjectKey(subject: ModelPerformanceSubject): string {
     ? `catalog:${subject.catalogModelId}`
     : `self_host_candidate:${subject.benchmarkModelKey}`
 }
+
+/** 대상의 성능 자료다. 대응표에서 대응하지 않았거나 출처 자료에 없는 대상은 undefined다. */
+export function performanceOf(
+  snapshot: ModelPerformanceSnapshot,
+  subject: ModelPerformanceSubject,
+): ModelPerformanceRecord | undefined {
+  const key = subjectKey(subject)
+  return snapshot.models.find((model) => subjectKey(model.subject) === key)
+}
