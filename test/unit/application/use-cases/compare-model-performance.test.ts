@@ -1,0 +1,171 @@
+import { describe, expect, it } from 'vitest'
+import type {
+  ModelPerformanceSettings,
+  ModelPerformanceViewDto,
+} from '@/application/dtos/model-performance-view'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { CompareModelPerformance } from '@/application/use-cases/compare-model-performance'
+import {
+  FakeHasher,
+  FakeReferenceDataRepository,
+  syntheticScenario,
+} from '../../../support/application'
+import {
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import { catalogRelease, FakeModelCatalogRepository } from '../../../support/catalog'
+import {
+  FakeModelPerformanceRepository,
+  syntheticPerformanceSnapshot,
+} from '../../../support/model-performance'
+
+function comparer(snapshot = syntheticPerformanceSnapshot()) {
+  return new CompareModelPerformance({
+    referenceData: new FakeReferenceDataRepository(catalogRelease()),
+    hasher: new FakeHasher(),
+    benchmarks: new FakeBenchmarkRepository(),
+    candidates: new FakeSelfHostCandidateRepository(),
+    catalogs: new FakeModelCatalogRepository(),
+    performance: new FakeModelPerformanceRepository(snapshot),
+  })
+}
+
+async function compare(
+  settings: ModelPerformanceSettings = { workloadId: 'analysis' },
+  scenario: ScenarioInput = syntheticScenario(),
+): Promise<ModelPerformanceViewDto> {
+  const result = await comparer().execute(scenario, settings)
+  if (!result.ok) throw new Error(JSON.stringify(result.error))
+  return result.value
+}
+
+const idsOf = (view: ModelPerformanceViewDto) => view.points.map(({ modelId }) => modelId)
+
+describe('CompareModelPerformance', () => {
+  it('선택한 업무의 요청당 토큰으로 모델별 혼합 단가, 요청 1건 비용, 품질 대비 비용을 계산하고, 지수가 높은 순서로 반환한다', async () => {
+    // Act
+    const view = await compare()
+
+    // Assert
+    expect(view.workloadId).toBe('analysis')
+    expect(view.workloads.find(({ id }) => id === 'analysis')).toMatchObject({
+      inputTokens: '2000',
+      outputTokens: '500',
+      multiplier: '1',
+    })
+    expect(view.metric).toBe('eci')
+    expect(idsOf(view)).toEqual(['beta', 'gamma', 'alpha'])
+    // Alpha: (2000 × 0.1 + 500 × 0.3) ÷ 2500 = 0.14, 요청 1건 = 350 ÷ 1,000,000
+    expect(view.points.find(({ modelId }) => modelId === 'alpha')).toMatchObject({
+      name: 'Alpha',
+      qualityTier: 'balanced',
+      weights: 'open',
+      sourceModel: 'Alpha Epoch',
+      score: { value: '140', low: '138', high: '142' },
+      blendedPricePerMillion: { amount: '0.14', currency: 'USD' },
+      requestCost: { amount: '0.00035', currency: 'USD' },
+      qualityPerCost: '1000',
+      price: { inputPerMillion: { amount: '0.1', currency: 'USD' }, sourceRef: 'Models!H1:I1' },
+    })
+  })
+
+  it('파레토 선에 있는 모델을 표시한다', async () => {
+    const view = await compare()
+
+    expect(
+      view.points.filter(({ onFrontier }) => onFrontier).map(({ modelId }) => modelId),
+    ).toEqual(['beta', 'gamma'])
+  })
+
+  it('업무에 선택한 대안이 사용하는 모델과, 업무 조건을 충족하는 API 대안 중 그 모델을 사용하는 대안을 반환한다', async () => {
+    // Act
+    const view = await compare()
+
+    // Assert
+    expect(view.selectedOptionId).toBe('gpu-rental')
+    const byId = new Map(view.points.map((point) => [point.modelId, point]))
+    expect(byId.get('alpha')?.selected).toBe(true)
+    expect(byId.get('beta')?.selected).toBe(false)
+    expect(byId.get('alpha')?.applicableOptions).toEqual([
+      { optionId: 'api-balanced', name: 'API api-balanced' },
+    ])
+    expect(byId.get('beta')?.applicableOptions).toEqual([
+      { optionId: 'api-flagship', name: 'API api-flagship' },
+    ])
+    // Gamma의 대안(api-basic)은 Basic 등급이므로 Balanced 업무 조건을 충족하지 않는다.
+    expect(byId.get('gamma')?.applicableOptions).toEqual([])
+  })
+
+  it('대응하지 않은 모델, 선택한 지표가 없는 모델, 단가가 없는 모델을 사유와 함께 성능 자료 없음 목록에 반환한다', async () => {
+    // Act
+    const view = await compare({ workloadId: 'analysis', metric: 'gpqa_diamond' })
+
+    // Assert
+    expect(idsOf(view)).toEqual(['alpha', 'gamma'])
+    expect(view.missing).toEqual([
+      { modelId: 'beta', name: 'Beta', reason: 'metric_missing' },
+      { modelId: 'delta', name: 'Delta', reason: 'not_mapped', note: '같은 이름이 없다.' },
+    ])
+  })
+
+  it('성능 자료가 있어도 대표 단가가 없는 모델은 단가 없음으로 반환한다', async () => {
+    // Arrange
+    const base = syntheticPerformanceSnapshot()
+    const delta = {
+      ...base.models[0]!,
+      subject: { kind: 'catalog', catalogModelId: 'delta' } as const,
+    }
+    const snapshot = syntheticPerformanceSnapshot({ models: [...base.models, delta], excluded: [] })
+
+    // Act
+    const result = await comparer(snapshot).execute(syntheticScenario(), { workloadId: 'analysis' })
+
+    // Assert
+    expect(result.ok && result.value.missing).toEqual([
+      { modelId: 'delta', name: 'Delta', reason: 'price_missing' },
+    ])
+  })
+
+  it('낮은 등급 모델의 지수가 높은 등급 모델보다 신뢰 구간을 넘어 높으면 등급 역전으로 반환한다', async () => {
+    const view = await compare()
+
+    expect(view.tierInversions).toEqual([
+      {
+        lowerTier: { modelId: 'gamma', name: 'Gamma', qualityTier: 'basic' },
+        higherTier: { modelId: 'alpha', name: 'Alpha', qualityTier: 'balanced' },
+      },
+    ])
+  })
+
+  it('출처, 사용 허가 조건, 조회일과 가격 기준을 반환한다', async () => {
+    const view = await compare()
+
+    expect(view.source).toMatchObject({
+      snapshotId: 'epoch-2026-09-30',
+      name: 'Epoch AI',
+      license: 'CC BY 4.0',
+      retrievedAt: '2026-09-30',
+    })
+    expect(view.price).toEqual({
+      releaseId: 'synthetic-release',
+      title: '합성 기준정보',
+      priceAsOf: '2026-06',
+      currency: 'USD',
+    })
+  })
+
+  it('업무를 지정하지 않으면 첫 업무를 사용하고, 없는 업무나 지표는 입력 오류로 거부한다', async () => {
+    // Act
+    const view = await compare({})
+    const unknownWorkload = await comparer().execute(syntheticScenario(), { workloadId: 'nope' })
+    const unknownMetric = await comparer().execute(syntheticScenario(), {
+      metric: 'mmlu' as ModelPerformanceSettings['metric'],
+    })
+
+    // Assert
+    expect(view.workloadId).toBe('chat')
+    expect(unknownWorkload).toMatchObject({ ok: false, error: { code: 'INVALID_SCENARIO' } })
+    expect(unknownMetric).toMatchObject({ ok: false, error: { code: 'INVALID_SCENARIO' } })
+  })
+})

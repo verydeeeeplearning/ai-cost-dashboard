@@ -1,0 +1,113 @@
+import type { MoneyDto } from '@/application/dtos/common'
+import type { ModelWeights } from '@/application/dtos/model-catalog'
+import type { QualityTier } from '@/application/dtos/scenario-input'
+import type {
+  ModelPerformanceExclusionReason,
+  ModelPerformanceMetric,
+  ModelPerformanceMetricId,
+  ModelPerformanceSource,
+} from '@/application/reference-data/model-performance-snapshot'
+
+export type { ModelPerformanceMetricId }
+
+/** 모델 성능 비교 화면의 조작 값이다. 없으면, 첫 업무와 ECI를 사용한다. */
+export interface ModelPerformanceSettings {
+  readonly workloadId?: string
+  readonly metric?: ModelPerformanceMetricId
+}
+
+/** 비교 기준 업무의 요청 1건 형태다. 값은 10진 문자열이다. */
+export interface ModelPerformanceWorkloadDto {
+  readonly id: string
+  readonly name: string
+  readonly requiredTier: QualityTier
+  readonly inputTokens: string
+  readonly outputTokens: string
+  readonly multiplier: string
+}
+
+/** 지표 값이다. low와 high는 신뢰 구간이며, ECI에만 있다. */
+export interface ModelPerformanceScoreDto {
+  readonly value: string
+  readonly low?: string
+  readonly high?: string
+}
+
+/** 모델의 대표 토큰 단가와 원본 위치다. */
+export interface ModelPerformancePriceDto {
+  readonly inputPerMillion: MoneyDto
+  readonly outputPerMillion: MoneyDto
+  readonly sourceRef?: string
+}
+
+/** 모델을 업무에 적용할 수 있는 API 대안이다. */
+export interface ApplicableOptionDto {
+  readonly optionId: string
+  readonly name: string
+}
+
+export interface ModelPerformancePointDto {
+  readonly modelId: string
+  readonly name: string
+  readonly company: string
+  readonly weights: ModelWeights
+  readonly qualityTier: QualityTier
+  /** 성능 출처의 모델 이름이다. */
+  readonly sourceModel: string
+  readonly score: ModelPerformanceScoreDto
+  readonly price: ModelPerformancePriceDto
+  /** 업무 기준 혼합 단가(100만 토큰당)다. 업무의 요청당 토큰이 0이면 없다. */
+  readonly blendedPricePerMillion?: MoneyDto
+  readonly requestCost: MoneyDto
+  /** 지수 ÷ 혼합 단가다. 혼합 단가가 0이거나 없으면 없다. */
+  readonly qualityPerCost?: string
+  readonly onFrontier: boolean
+  /** 업무에 선택한 대안이 이 모델을 사용하면 true다. */
+  readonly selected: boolean
+  /** 업무 조건을 충족하는 API 대안 중 이 모델을 사용하는 대안이다. 없으면, 조합에 적용할 수 없다. */
+  readonly applicableOptions: readonly ApplicableOptionDto[]
+}
+
+/**
+ * 비교하지 못한 모델과 사유다. not_mapped와 source_missing은 성능 자료가 없는 모델이고, metric_missing은 선택한
+ * 지표가 없는 모델, price_missing은 대표 단가가 없는 모델이다.
+ */
+export interface ModelPerformanceMissingDto {
+  readonly modelId: string
+  readonly name: string
+  readonly reason: ModelPerformanceExclusionReason | 'metric_missing' | 'price_missing'
+  readonly note?: string
+}
+
+export interface TierInversionModelDto {
+  readonly modelId: string
+  readonly name: string
+  readonly qualityTier: QualityTier
+}
+
+/** 낮은 등급 모델의 지수가 높은 등급 모델보다 높은 쌍이다. 신뢰 구간이 있으면 구간이 겹치지 않는 쌍만 포함한다. */
+export interface TierInversionDto {
+  readonly lowerTier: TierInversionModelDto
+  readonly higherTier: TierInversionModelDto
+}
+
+export interface ModelPerformanceViewDto {
+  readonly source: ModelPerformanceSource & { readonly snapshotId: string }
+  readonly price: {
+    readonly releaseId: string
+    readonly title: string
+    readonly priceAsOf: string
+    readonly currency: string
+  }
+  readonly workloads: readonly ModelPerformanceWorkloadDto[]
+  readonly workloadId: string
+  readonly metrics: readonly ModelPerformanceMetric[]
+  readonly metric: ModelPerformanceMetricId
+  /** 업무에 선택한 대안이다. */
+  readonly selectedOptionId?: string
+  /** 선택한 지표가 높은 순서다. 지표가 같으면 혼합 단가가 낮은 순서다. */
+  readonly points: readonly ModelPerformancePointDto[]
+  /** 모델 목록 순서다. */
+  readonly missing: readonly ModelPerformanceMissingDto[]
+  readonly tierInversions: readonly TierInversionDto[]
+}

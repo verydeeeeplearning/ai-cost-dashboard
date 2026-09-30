@@ -407,6 +407,31 @@ describe('createContainer 모델 목록', () => {
     expect(catalog.models.find(({ id }) => id === 'deepseek-v4-flash')?.benchmark).toBeUndefined()
   })
 
+  it('모델 성능 비교는 기본 시나리오의 첫 업무로 모델 24개를 Epoch AI 지수와 대표 단가로 비교하고, 대응하지 않은 모델 10개를 따로 반환한다', async () => {
+    // Act
+    const view = valueOf(
+      await createContainer().compareModelPerformance.execute(await defaultScenario()),
+    )
+
+    // Assert
+    expect(view).toMatchObject({
+      workloadId: 'productivity',
+      metric: 'eci',
+      source: { name: 'Epoch AI', license: 'CC BY 4.0', snapshotId: 'epoch-2026-09-30' },
+      price: { releaseId: '2026-06-workbook', currency: 'USD' },
+    })
+    expect(view.points).toHaveLength(24)
+    expect(view.missing.map(({ modelId }) => modelId)).toContain('grok-4-3')
+    expect(view.missing).toHaveLength(10)
+    // Claude Haiku 4.5: 요청당 800 + 1,200토큰, (800 × $1 + 1,200 × $5) ÷ 2,000 = $3.4
+    expect(view.points.find(({ modelId }) => modelId === 'claude-haiku-4-5')).toMatchObject({
+      score: { value: '142.42' },
+      blendedPricePerMillion: { amount: '3.4', currency: 'USD' },
+      applicableOptions: [{ optionId: 'closed-api-basic' }],
+    })
+    expect(view.points.some(({ onFrontier }) => onFrontier)).toBe(true)
+  })
+
   it('하드웨어 비교는 기본 시나리오의 첫 업무를 번들 스냅숏과 가격 목록으로 비교하고, 모든 측정 하드웨어의 운영점 값을 계산한다', async () => {
     // Arrange
     const container = createContainer()
