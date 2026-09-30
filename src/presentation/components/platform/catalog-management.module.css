@@ -119,3 +119,30 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.filters label {
+  display: grid;
+  gap: 4px;
+  font-size: 14px;
+}
+.filters select {
+  min-width: 160px;
+  padding: 6px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+.filters p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 14px;
+}

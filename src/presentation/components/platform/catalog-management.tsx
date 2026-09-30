@@ -625,6 +625,14 @@ function BenchmarkList({
   readonly page: BenchmarkGroupPageDto
   readonly evidenceHref: (evidenceId: string) => string
 }) {
+  // 곡선은 수백 개이므로, 모델 1개(기본값은 첫 모델)와 GPU로 걸러 표시한다.
+  const models = [...new Set(page.items.map(({ model }) => model))].sort()
+  const [chosenModel, setModel] = useState<string | null>(null)
+  const [hardware, setHardware] = useState('')
+  const model = chosenModel !== null && models.includes(chosenModel) ? chosenModel : models[0]
+  const ofModel = page.items.filter((curve) => curve.model === model)
+  const hardwareIds = [...new Set(ofModel.map(({ hardwareId }) => hardwareId))].sort()
+  const shown = ofModel.filter((curve) => hardware === '' || curve.hardwareId === hardware)
   return (
     <section className={styles.tableSection} aria-labelledby="catalog-benchmarks">
       <h2 id="catalog-benchmarks">발행한 성능 곡선({page.releaseId})</h2>
@@ -637,58 +645,96 @@ function BenchmarkList({
           발행한 성능 곡선이 없다. 성능 출처를 수집한 뒤 곡선 후보를 변경 세트로 발행하면 표시한다.
         </p>
       ) : (
-        <PlatformTable label="발행한 성능 곡선">
-          <thead>
-            <tr>
-              <th>모델</th>
-              <th>GPU</th>
-              <th>구성</th>
-              <th>입력 / 출력 길이</th>
-              <th>측정일</th>
-              <th>측정점</th>
-              <th>최대 응답 속도</th>
-              <th>근거</th>
-            </tr>
-          </thead>
-          <tbody>
-            {page.items.map((curve) => (
-              <tr key={curve.revisionId}>
-                <td>{curve.model}</td>
-                <td>{curve.hardwareId.toUpperCase()}</td>
-                <td>
-                  {[
-                    curve.framework,
-                    curve.precision,
-                    curve.specDecoding,
-                    ...(curve.disaggregated ? ['분리 구성'] : []),
-                  ].join(', ')}
-                </td>
-                <td>
-                  {curve.isl === null || curve.osl === null
-                    ? '-'
-                    : `${groupDigits(String(curve.isl))} / ${groupDigits(String(curve.osl))}`}
-                </td>
-                <td>{curve.measuredAt}</td>
-                <td>{`측정점 ${curve.points.length}개(원문 ${curve.sourceRowCount}행)`}</td>
-                <td>{curve.points.at(-1)?.interactivity ?? '-'}</td>
-                <td>
-                  <div className={styles.rowActions}>
-                    {curve.runUrl === null ? null : (
-                      <a href={curve.runUrl} target="_blank" rel="noreferrer">
-                        실행 기록
-                      </a>
-                    )}
-                    {curve.evidenceIds.map((id, index) => (
-                      <a key={id} href={evidenceHref(id)} download>
-                        원문 {index + 1}
-                      </a>
-                    ))}
-                  </div>
-                </td>
+        <>
+          <div className={styles.filters}>
+            <label>
+              모델
+              <select
+                value={model}
+                onChange={(event) => {
+                  setModel(event.target.value)
+                  setHardware('')
+                }}
+              >
+                {models.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              GPU
+              <select value={hardware} onChange={(event) => setHardware(event.target.value)}>
+                <option value="">전체</option>
+                {hardwareIds.map((item) => (
+                  <option key={item} value={item}>
+                    {item.toUpperCase()}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <p role="status">{`곡선 ${page.items.length}개 중 ${shown.length}개를 표시한다.`}</p>
+          </div>
+          <PlatformTable label="발행한 성능 곡선">
+            <thead>
+              <tr>
+                <th>모델</th>
+                <th>GPU</th>
+                <th>구성</th>
+                <th>입력 / 출력 길이</th>
+                <th>측정일</th>
+                <th>측정점</th>
+                <th>최대 응답 속도(토큰/초)</th>
+                <th>근거</th>
               </tr>
-            ))}
-          </tbody>
-        </PlatformTable>
+            </thead>
+            <tbody>
+              {shown.map((curve) => (
+                <tr key={curve.revisionId}>
+                  <td>{curve.model}</td>
+                  <td>{curve.hardwareId.toUpperCase()}</td>
+                  <td>
+                    {[
+                      curve.framework,
+                      curve.precision,
+                      curve.specDecoding,
+                      ...(curve.disaggregated ? ['분리 구성'] : []),
+                    ].join(', ')}
+                  </td>
+                  <td>
+                    {curve.isl === null || curve.osl === null
+                      ? '-'
+                      : `${groupDigits(String(curve.isl))} / ${groupDigits(String(curve.osl))}`}
+                  </td>
+                  <td>{curve.measuredAt}</td>
+                  <td>{`측정점 ${curve.points.length}개(원문 ${curve.sourceRowCount}행)`}</td>
+                  <td>
+                    {curve.points.length === 0
+                      ? '-'
+                      : Number(curve.points.at(-1)!.interactivity).toLocaleString('ko-KR', {
+                          maximumFractionDigits: 1,
+                        })}
+                  </td>
+                  <td>
+                    <div className={styles.rowActions}>
+                      {curve.runUrl === null ? null : (
+                        <a href={curve.runUrl} target="_blank" rel="noreferrer">
+                          실행 기록
+                        </a>
+                      )}
+                      {curve.evidenceIds.map((id, index) => (
+                        <a key={id} href={evidenceHref(id)} download>
+                          원문 {index + 1}
+                        </a>
+                      ))}
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </PlatformTable>
+        </>
       )}
     </section>
   )

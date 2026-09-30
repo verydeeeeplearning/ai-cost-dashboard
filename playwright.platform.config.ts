@@ -27,7 +27,7 @@ export default defineConfig({
   testDir: 'test/e2e/platform',
   outputDir: 'test-results-platform',
   fullyParallel: true,
-  // 로컬 PGlite의 연결 2개와 서버 풀 1개에 맞춰, 외부 로그인 흐름의 동시 실행 수를 제한한다.
+  // 로컬 PGlite의 연결 3개(작업자 2개의 시험 준비 연결과 서버 풀 1개)에 맞춰, 외부 로그인 흐름의 동시 실행 수를 제한한다.
   workers: 2,
   forbidOnly: true,
   retries: 0,
@@ -170,10 +170,17 @@ export default defineConfig({
       dependencies: ['clerk-setup', 'publication-refresh'],
       use: { ...devices['Desktop Chrome'] },
     },
+    {
+      // 공개 현재 버전에 성능 곡선을 발행하고 철회하므로, 자동 수집 E2E 뒤에 실행한다(2C-5단계 5-7).
+      name: 'benchmark-selection',
+      testMatch: /benchmark-selection\.spec\.ts/,
+      dependencies: ['clerk-setup', 'ingestion-recovery'],
+      use: { ...devices['Desktop Chrome'] },
+    },
   ],
   webServer: [
     {
-      command: `pnpm db:local --memory --port ${DB_PORT} --max-connections 2`,
+      command: `pnpm db:local --memory --port ${DB_PORT} --max-connections 3`,
       port: DB_PORT,
       reuseExistingServer: false,
       timeout: 120_000,

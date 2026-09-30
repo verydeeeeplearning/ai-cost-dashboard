@@ -107,4 +107,46 @@ describe('가격 관리의 성능 탭(2C 5-6)', () => {
     render(<CatalogManagement {...props({ benchmarks: null })} />)
     expect(screen.queryByRole('tab', { name: '성능' })).toBeNull()
   })
+
+  it('모델과 GPU로 곡선을 걸러 표시하고, 전체 곡선 수 중 표시한 수를 알린다', () => {
+    // Arrange
+    const [first] = page.items
+    const curve = (model: string, hardwareId: string, revisionId: string) => ({
+      ...first!,
+      model,
+      hardwareId,
+      revisionId,
+      logicalKey: `benchmark:${model}:${hardwareId}`,
+    })
+    render(
+      <CatalogManagement
+        {...props({
+          benchmarks: {
+            ...page,
+            items: [
+              curve('minimaxm3', 'b200', 'r1'),
+              curve('minimaxm3', 'mi355x', 'r2'),
+              curve('qwen3.5', 'h100', 'r3'),
+            ],
+          },
+        })}
+      />,
+    )
+    fireEvent.click(screen.getByRole('tab', { name: '성능' }))
+    const rows = () =>
+      within(screen.getByRole('table', { name: '발행한 성능 곡선' })).getAllByRole('row').length - 1
+
+    // Act & Assert
+    expect(screen.getByRole('combobox', { name: '모델' })).toHaveValue('minimaxm3')
+    expect(rows()).toBe(2)
+    expect(screen.getByText('곡선 3개 중 2개를 표시한다.')).toBeVisible()
+    fireEvent.change(screen.getByRole('combobox', { name: 'GPU' }), { target: { value: 'mi355x' } })
+    expect(rows()).toBe(1)
+    fireEvent.change(screen.getByRole('combobox', { name: '모델' }), {
+      target: { value: 'qwen3.5' },
+    })
+    expect(screen.getByRole('combobox', { name: 'GPU' })).toHaveValue('')
+    expect(rows()).toBe(1)
+    expect(screen.getByText('곡선 3개 중 1개를 표시한다.')).toBeVisible()
+  })
 })
