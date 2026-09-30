@@ -7,6 +7,7 @@ import type {
   IngestionRunDetailDto,
   IngestionSourceDto,
 } from '@/application/platform/dtos/catalog-management'
+import type { IngestionRunDto } from '@/application/platform/dtos/ingestion-run'
 import type { PlatformApiClient } from '@/infrastructure/api-client/platform-api-client'
 import {
   CatalogManagement,
@@ -179,6 +180,27 @@ export function CatalogManagementClient() {
           onLoadRun={(runId) =>
             api.request<IngestionRunDetailDto>(`/api/ingestion/runs/${encodeURIComponent(runId)}`)
           }
+          onStartRun={async (sourceId) => {
+            // 수집 결과와 관계없이 출처의 마지막 실행 상태가 바뀌었을 수 있으므로 목록을 다시 읽는다.
+            try {
+              return await api.request<IngestionRunDto>('/api/ingestion/runs', {
+                method: 'POST',
+                body: { sourceId },
+              })
+            } finally {
+              reload()
+            }
+          }}
+          onResumeRun={async (runId) => {
+            try {
+              return await api.request<IngestionRunDto>(
+                `/api/ingestion/runs/${encodeURIComponent(runId)}/resume`,
+                { method: 'POST', body: {} },
+              )
+            } finally {
+              reload()
+            }
+          }}
           onCreateChangeSet={async ({ candidateIds, note }) => {
             const baseReleaseId = current.currentReleaseId ?? current.publicReleaseId
             if (baseReleaseId === null) return

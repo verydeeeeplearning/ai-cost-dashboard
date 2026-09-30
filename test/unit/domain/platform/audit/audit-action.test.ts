@@ -40,6 +40,16 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
   'public_link.issued': { target: 'public_link', details: [] },
   'public_link.revoked': { target: 'public_link', details: ['byAdmin'] },
   'catalog_evidence.downloaded': { target: 'evidence', details: ['byteLength'] },
+  'ingestion.completed': { target: 'ingestion_run', details: ['sourceId', 'pages', 'records'] },
+  'ingestion.partial': {
+    target: 'ingestion_run',
+    details: ['sourceId', 'pages', 'records', 'errorCode'],
+  },
+  'ingestion.failed': {
+    target: 'ingestion_run',
+    details: ['sourceId', 'pages', 'records', 'errorCode'],
+  },
+  'ingestion.resumed': { target: 'ingestion_run', details: ['sourceId', 'pages'] },
   'catalog.change_set_created': {
     target: 'catalog_change_set',
     details: ['revisionNumber', 'changes', 'candidates'],

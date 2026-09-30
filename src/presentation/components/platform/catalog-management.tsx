@@ -7,14 +7,18 @@ import type {
   IngestionRunDetailDto,
   IngestionSourceDto,
 } from '@/application/platform/dtos/catalog-management'
+import type { IngestionRunDto } from '@/application/platform/dtos/ingestion-run'
 import { platformScreenError } from '@/presentation/platform/platform-error'
 import {
   changeSetStateLabel,
   dateTimeLabel,
   issueLabel,
   priceLabel,
+  runErrorLabel,
+  runResultLabel,
   sortChangeSets,
   SOURCE_KIND_LABELS,
+  sourceLabel,
   validationLabel,
 } from '@/presentation/view-models/catalog-management'
 import { SideDrawer } from '../side-drawer'
@@ -51,6 +55,10 @@ export interface CatalogManagementProps {
   readonly changeSetHref: (changeSetId: string) => string
   readonly onImport: (input: CatalogImportInput) => Promise<IngestionRunDetailDto>
   readonly onLoadRun: (runId: string) => Promise<IngestionRunDetailDto>
+  /** 출처의 수집 실행(I2)이다. 결과를 받은 뒤 호출한 쪽이 출처 목록을 다시 읽는다. */
+  readonly onStartRun: (sourceId: string) => Promise<IngestionRunDto>
+  /** 일부 완료·대기·재시도 가능한 실패 실행의 재개(I5)다. 마지막으로 저장한 페이지 다음부터 수집한다. */
+  readonly onResumeRun: (runId: string) => Promise<IngestionRunDto>
   readonly onCreateChangeSet: (input: {
     readonly candidateIds: readonly string[]
     readonly note: string
@@ -144,7 +152,12 @@ export function CatalogManagement(props: CatalogManagementProps) {
         onSelect={setTab}
         panelId={panelId}
       />
-      <div id={panelId} role="tabpanel" aria-labelledby={`${panelId}-${tab}`}>
+      <div
+        id={panelId}
+        role="tabpanel"
+        aria-labelledby={`${panelId}-${tab}`}
+        className={styles.panel}
+      >
         {tab === 'change-sets' ? (
           <ChangeSetList changeSets={props.changeSets} href={props.changeSetHref} />
         ) : null}
@@ -161,6 +174,8 @@ export function CatalogManagement(props: CatalogManagementProps) {
         {tab === 'sources' ? (
           <SourceList
             sources={props.sources}
+            onStartRun={props.onStartRun}
+            onResumeRun={props.onResumeRun}
             onOpenRun={async (runId) => {
               setRun(await props.onLoadRun(runId))
               setTab('candidates')
@@ -350,8 +365,10 @@ function CandidatePanel({
       ) : (
         <section className={styles.tableSection} aria-labelledby="catalog-candidates">
           <h2 id="catalog-candidates">
-            가격 후보 {run.candidates.length}개 ({RUN_STATUS_LABELS[run.status]})
+            가격 후보 {run.candidates.length}개 ({RUN_STATUS_LABELS[run.status]}, {run.pageCount}
+            페이지, 보류 {run.candidates.filter(isHeld).length}개)
           </h2>
+          {run.lastErrorCode !== null ? <p>중단 사유: {runErrorLabel(run.lastErrorCode)}</p> : null}
           <p>
             차단 문제가 있는 후보는 보류로 표시하며 선택할 수 없다. 경고가 있는 후보는 변경 세트의
             검토 과정에서 확인한다.
@@ -422,11 +439,12 @@ function CandidatePanel({
   )
 }
 
+function isHeld(candidate: IngestionCandidateDto): boolean {
+  return candidate.issues.some((issue) => issue.severity === 'blocking')
+}
+
 function isSelectable(candidate: IngestionCandidateDto): boolean {
-  return (
-    candidate.state === 'pending' &&
-    !candidate.issues.some((issue) => issue.severity === 'blocking')
-  )
+  return candidate.state === 'pending' && !isHeld(candidate)
 }
 
 function text(value: unknown): string | null {
@@ -462,16 +480,49 @@ function candidateIssues(candidate: IngestionCandidateDto): string {
 function SourceList({
   sources,
   onOpenRun,
+  onStartRun,
+  onResumeRun,
 }: {
   readonly sources: readonly IngestionSourceDto[]
   readonly onOpenRun: (runId: string) => Promise<void>
+  readonly onStartRun: CatalogManagementProps['onStartRun']
+  readonly onResumeRun: CatalogManagementProps['onResumeRun']
 }) {
   const [error, setError] = useState<string | null>(null)
+  const [notice, setNotice] = useState<string | null>(null)
+  const [busy, setBusy] = useState(false)
   if (sources.length === 0)
     return <p>등록한 출처가 없다. 운영 담당자가 출처를 등록하면 수집 상태를 표시한다.</p>
+  const act = (
+    source: IngestionSourceDto,
+    action: '수집' | '재개',
+    request: () => Promise<IngestionRunDto>,
+  ) => {
+    setError(null)
+    setNotice(null)
+    setBusy(true)
+    void request()
+      .then((result) =>
+        setNotice(
+          [
+            `${sourceLabel(source.connectorType)} ${action} 결과: ${RUN_STATUS_LABELS[result.status]}`,
+            `${result.pageCount}페이지`,
+            `${result.recordCount}행`,
+            ...(result.lastErrorCode === null ? [] : [runErrorLabel(result.lastErrorCode)]),
+          ].join(', '),
+        ),
+      )
+      .catch((cause: unknown) => setError(platformScreenError(cause).message))
+      .finally(() => setBusy(false))
+  }
   return (
     <>
+      <p>
+        수집은 가격 후보만 만들고, 가격을 자동으로 발행하지 않는다. 일부 완료한 실행은 마지막으로
+        저장한 페이지 다음부터 재개한다.
+      </p>
       {error !== null ? <p role="alert">{error}</p> : null}
+      {notice !== null ? <p role="status">{notice}</p> : null}
       <PlatformTable label="출처와 수집 실행">
         <thead>
           <tr>
@@ -479,43 +530,65 @@ function SourceList({
             <th>자료 종류</th>
             <th>상태</th>
             <th>마지막 실행</th>
+            <th>결과</th>
             <th>실제 완료 시각</th>
             <th>수집 행</th>
-            <th>실행 상세</th>
+            <th>작업</th>
           </tr>
         </thead>
         <tbody>
-          {sources.map((source) => (
-            <tr key={source.id}>
-              <td>
-                {source.connectorType === 'manual_upload' ? '파일 입력' : source.connectorType}
-              </td>
-              <td>{SOURCE_KIND_LABELS[source.kind] ?? source.kind}</td>
-              <td>{source.enabled ? '사용' : '중지'}</td>
-              <td>
-                {source.lastRun === null ? '실행 없음' : RUN_STATUS_LABELS[source.lastRun.status]}
-              </td>
-              <td>{dateTimeLabel(source.lastRun?.finishedAt ?? null)}</td>
-              <td>{source.lastRun === null ? '-' : `${source.lastRun.recordCount}행`}</td>
-              <td>
-                {source.lastRun === null ? (
-                  '-'
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setError(null)
-                      void onOpenRun(source.lastRun!.id).catch((cause: unknown) =>
-                        setError(platformScreenError(cause).message),
-                      )
-                    }}
-                  >
-                    후보 보기
-                  </button>
-                )}
-              </td>
-            </tr>
-          ))}
+          {sources.map((source) => {
+            const run = source.lastRun
+            return (
+              <tr key={source.id}>
+                <td>{sourceLabel(source.connectorType)}</td>
+                <td>{SOURCE_KIND_LABELS[source.kind] ?? source.kind}</td>
+                <td>{source.enabled ? '사용' : '중지'}</td>
+                <td>{run === null ? '실행 없음' : RUN_STATUS_LABELS[run.status]}</td>
+                <td>{run === null ? '-' : runResultLabel(run)}</td>
+                <td>{dateTimeLabel(run?.finishedAt ?? null)}</td>
+                <td>{run === null ? '-' : `${run.recordCount}행`}</td>
+                <td>
+                  <div className={styles.rowActions}>
+                    {run === null ? null : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setError(null)
+                          void onOpenRun(run.id).catch((cause: unknown) =>
+                            setError(platformScreenError(cause).message),
+                          )
+                        }}
+                      >
+                        후보 보기
+                      </button>
+                    )}
+                    {run !== null && run.resumable ? (
+                      <button
+                        type="button"
+                        disabled={busy}
+                        aria-busy={busy}
+                        onClick={() => act(source, '재개', () => onResumeRun(run.id))}
+                      >
+                        재개
+                      </button>
+                    ) : null}
+                    {source.collectable ? (
+                      <button
+                        type="button"
+                        disabled={busy}
+                        aria-busy={busy}
+                        onClick={() => act(source, '수집', () => onStartRun(source.id))}
+                      >
+                        수집 실행
+                      </button>
+                    ) : null}
+                    {run === null && !source.collectable ? '-' : null}
+                  </div>
+                </td>
+              </tr>
+            )
+          })}
         </tbody>
       </PlatformTable>
     </>

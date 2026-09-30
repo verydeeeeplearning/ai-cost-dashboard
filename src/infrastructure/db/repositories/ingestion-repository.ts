@@ -158,10 +158,13 @@ export class DrizzleIngestionRepository implements IngestionRepository {
   async listSources(scope: ReferenceScope): Promise<readonly CatalogSourceSummary[]> {
     const result = await this.database.execute(sql`select s.id, s.kind, s.organization_id,
         s.connector_type, s.parser_version, s.enabled, s.auto_publish,
-        r.id as run_id, r.status as run_status, r.record_count, r.finished_at
+        r.id as run_id, r.status as run_status, r.page_count, r.record_count, r.last_error_code,
+        r.finished_at,
+        (select count(*) from staged_records c where c.run_id=r.id
+          and jsonb_path_exists(c.issues, '$[*] ? (@.severity == "blocking")')) as held_count
       from catalog_sources s
-      left join lateral (select id, status, record_count, finished_at from ingestion_runs
-        where source_id=s.id order by created_at desc, id desc limit 1) r on true
+      left join lateral (select id, status, page_count, record_count, last_error_code, finished_at
+        from ingestion_runs where source_id=s.id order by created_at desc, id desc limit 1) r on true
       where s.scope_key=${scopeKeyOf(scope)} order by s.kind, s.connector_type, s.id`)
     return result.rows.map((row) => {
       const value = row as {
@@ -174,7 +177,10 @@ export class DrizzleIngestionRepository implements IngestionRepository {
         auto_publish: boolean
         run_id: string | null
         run_status: IngestionRunRecord['status'] | null
+        page_count: number | null
         record_count: number | null
+        held_count: number | string | null
+        last_error_code: string | null
         finished_at: Date | string | null
       }
       return {
@@ -191,7 +197,10 @@ export class DrizzleIngestionRepository implements IngestionRepository {
             : {
                 id: value.run_id,
                 status: value.run_status!,
+                pageCount: Number(value.page_count),
                 recordCount: Number(value.record_count),
+                heldCount: Number(value.held_count),
+                lastErrorCode: value.last_error_code,
                 finishedAt: value.finished_at === null ? null : new Date(value.finished_at),
               },
       }
@@ -320,9 +329,13 @@ export class DrizzleIngestionRepository implements IngestionRepository {
 
   async listCandidates(runId: string): Promise<readonly CandidateRecord[]> {
     const result = await this.database.execute(
-      sql`select * from staged_records where run_id=${runId}
-        order by nullif(regexp_replace(row_location,'[^0-9]','','g'),'')::bigint nulls last,
-          row_location, logical_key, id`,
+      // 원문 페이지 순서, 행 위치의 첫 숫자(최대 18자리), 행 위치 글자 순서로 정렬한다.
+      sql`select c.* from staged_records c
+        left join source_evidence e on e.id=c.evidence_id
+        where c.run_id=${runId}
+        order by e.page_index nulls last,
+          substring(c.row_location from '[0-9]{1,18}')::bigint nulls last,
+          c.row_location, c.logical_key, c.id`,
     )
     return result.rows.map((row) => candidateOf(row as unknown as CandidateRow))
   }

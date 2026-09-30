@@ -23,7 +23,11 @@ export interface CatalogSourceSummary extends CatalogSourceRecord {
   readonly lastRun: {
     readonly id: string
     readonly status: IngestionRunStatus
+    readonly pageCount: number
     readonly recordCount: number
+    /** 차단 문제가 있어 변경 세트에 넣을 수 없는 후보 수다. */
+    readonly heldCount: number
+    readonly lastErrorCode: string | null
     readonly finishedAt: Date | null
   } | null
 }

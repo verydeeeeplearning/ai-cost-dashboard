@@ -181,6 +181,61 @@ describe('가격 관리 API 연결', () => {
     expect(mocks.request).toHaveBeenCalledWith(`/api/ingestion/runs/${RUN_ID}`)
   })
 
+  it('수집 실행과 재개는 I2·I5를 요청하고, 결과를 받으면 출처 목록을 다시 읽는다', async () => {
+    // Arrange
+    const PARTIAL_RUN = '00000000-0000-4000-8000-000000000802'
+    const collected = {
+      ...source,
+      id: '00000000-0000-4000-8000-000000000502',
+      connectorType: 'azure-retail-prices',
+      collectable: true,
+      lastRun: {
+        id: PARTIAL_RUN,
+        status: 'partial',
+        pageCount: 2,
+        recordCount: 200,
+        heldCount: 0,
+        lastErrorCode: 'TIME_BUDGET_EXCEEDED',
+        resumable: true,
+        finishedAt: null,
+      },
+    }
+    const result = {
+      runId: PARTIAL_RUN,
+      sourceId: collected.id,
+      status: 'completed',
+      pageCount: 3,
+      recordCount: 300,
+      lastErrorCode: null,
+    }
+    mocks.request.mockImplementation(async (path: string, options?: { method?: string }) => {
+      if (path.startsWith('/api/ingestion/sources?')) return { items: [collected] }
+      if (path === '/api/ingestion/runs' || path.endsWith('/resume')) return result
+      return listResponses(path, options)
+    })
+    render(<CatalogManagementClient />)
+    fireEvent.click(await screen.findByRole('tab', { name: '출처·수집' }))
+    const sourceCalls = () =>
+      mocks.request.mock.calls.filter(([path]) => String(path).startsWith('/api/ingestion/sources'))
+        .length
+
+    // Act
+    fireEvent.click(screen.getByRole('button', { name: '재개' }))
+    await screen.findByRole('status')
+    fireEvent.click(screen.getByRole('button', { name: '수집 실행' }))
+
+    // Assert
+    await waitFor(() => expect(sourceCalls()).toBe(3))
+    expect(mocks.request).toHaveBeenCalledWith(`/api/ingestion/runs/${PARTIAL_RUN}/resume`, {
+      method: 'POST',
+      body: {},
+    })
+    expect(mocks.request).toHaveBeenCalledWith('/api/ingestion/runs', {
+      method: 'POST',
+      body: { sourceId: collected.id },
+    })
+  })
+
   it('조직 계약 단가를 선택하면 조직 범위로 읽고, 계약이 없으면 공개 현재 버전을 기반으로 만든다', async () => {
     // Arrange
     mocks.request.mockImplementation(async (path: string, options?: { method?: string }) =>

@@ -163,6 +163,13 @@ export default defineConfig({
       dependencies: ['clerk-setup', 'catalog-publication'],
       use: { ...devices['Desktop Chrome'] },
     },
+    {
+      // 공개 범위에 자동 수집 출처를 추가하므로, 공개 출처 목록을 읽는 다른 E2E가 모두 끝난 뒤 실행한다(2C-4단계 4-7).
+      name: 'ingestion-recovery',
+      testMatch: /ingestion-recovery\.spec\.ts/,
+      dependencies: ['clerk-setup', 'publication-refresh'],
+      use: { ...devices['Desktop Chrome'] },
+    },
   ],
   webServer: [
     {

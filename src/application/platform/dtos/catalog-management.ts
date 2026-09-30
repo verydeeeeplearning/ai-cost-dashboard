@@ -61,10 +61,19 @@ export interface IngestionSourceDto {
   readonly enabled: boolean
   /** 등급 A 변경의 자동 발행 허용이다. 기본값은 false다. */
   readonly autoPublish: boolean
+  /** 등록한 커넥터로 수집 실행(I2)을 요청할 수 있는지 여부다. 파일 입력 출처는 false다. */
+  readonly collectable: boolean
   readonly lastRun: {
     readonly id: string
     readonly status: IngestionRunRecord['status']
+    /** 원문과 후보를 저장한 페이지 수다. 재개는 이 페이지 다음부터 수집한다. */
+    readonly pageCount: number
     readonly recordCount: number
+    /** 차단 문제가 있어 변경 세트에 넣을 수 없는 후보 수다. */
+    readonly heldCount: number
+    readonly lastErrorCode: string | null
+    /** 재개(I5)를 요청할 수 있는지 여부다. */
+    readonly resumable: boolean
     readonly finishedAt: string | null
   } | null
 }
@@ -85,6 +94,7 @@ export interface IngestionRunDetailDto {
   readonly scope: ReferenceScope
   readonly trigger: IngestionRunRecord['trigger']
   readonly status: IngestionRunRecord['status']
+  readonly pageCount: number
   readonly recordCount: number
   readonly lastErrorCode: string | null
   readonly createdAt: string

@@ -192,7 +192,6 @@ export function ingestionRoute(id: IngestionRouteId): RouteHandler {
   return (request, context) => {
     ingestionRoutes ??= createIngestionRoutes({
       ...catalogDependencies(),
-      connectors: new RegisteredSourceConnectors(),
       clock: new SystemClock(),
       cron: {
         secret: process.env.CRON_SECRET ?? null,
@@ -227,6 +226,7 @@ function catalogDependencies() {
     estimator: new EngineImpactEstimator(source, hasher),
     evidence: database.ok ? new DbEvidenceStore(database.db) : new UnavailableEvidenceStore(),
     fileParser: new ReferencePriceFileParser(),
+    connectors: new RegisteredSourceConnectors(),
     // 2026-09-29 결정(D1)에 따라 작성자도 승인할 수 있다. 분리가 필요하면 이 값을 true로 바꾼다.
     requireSeparateApprover: false,
     ...(database.ok

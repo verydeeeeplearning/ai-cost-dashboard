@@ -202,4 +202,89 @@ describe('수집 실행의 lease와 페이지 체크포인트(2C 4-5)', () => {
     expect(resumed).toEqual({ cursor: 'page-2', pageCount: 1, recordCount: 3 })
     expect(await row()).toMatchObject({ status: 'running', finished_at: null })
   })
+
+  it('출처 목록은 마지막 실행의 페이지 수, 오류 코드, 차단 문제가 있는 보류 후보 수를 반환한다', async () => {
+    // Arrange
+    const current = lease(60)
+    await repository.acquireLease(runId, current, T0)
+    const stored = await repository.addEvidence(evidence(0))
+    const candidate = (key: string, severity: 'blocking' | 'warning' | null) => ({
+      id: randomUUID(),
+      sourceId,
+      runId,
+      evidenceId: stored.id,
+      scope: PUBLIC,
+      kind: 'price' as const,
+      logicalKey: key,
+      contentHash: createHash('sha256').update(key).digest('hex'),
+      payload: { rate: '1' },
+      issues: severity === null ? [] : [{ code: 'SOURCE_UNIT_CHANGED', severity, field: 'rate' }],
+      rowLocation: `Items[${key.length}]`,
+    })
+    await repository.addCandidates([
+      candidate('a', 'blocking'),
+      candidate('bb', 'warning'),
+      candidate('ccc', null),
+    ])
+    await repository.finishRun(runId, {
+      status: 'partial',
+      pageCount: 3,
+      recordCount: 3,
+      lastErrorCode: 'TIME_BUDGET_EXCEEDED',
+      finishedAt: at(20),
+      leaseToken: current.token,
+    })
+
+    // Act
+    const [source] = await repository.listSources(PUBLIC)
+
+    // Assert
+    expect(source!.lastRun).toMatchObject({
+      id: runId,
+      status: 'partial',
+      pageCount: 3,
+      recordCount: 3,
+      heldCount: 1,
+      lastErrorCode: 'TIME_BUDGET_EXCEEDED',
+    })
+  })
+
+  it('후보는 원문 페이지 순서와 행 위치의 첫 숫자로 정렬하고, 숫자가 긴 행 위치도 조회할 수 있다', async () => {
+    // Arrange
+    const first = await repository.addEvidence(evidence(0))
+    const second = await repository.addEvidence(evidence(1))
+    const candidate = (evidenceId: string, rowLocation: string) => ({
+      id: randomUUID(),
+      sourceId,
+      runId,
+      evidenceId,
+      scope: PUBLIC,
+      kind: 'price' as const,
+      logicalKey: rowLocation,
+      contentHash: createHash('sha256').update(rowLocation).digest('hex'),
+      payload: { rate: '1' },
+      issues: [],
+      rowLocation,
+    })
+    await repository.addCandidates([
+      candidate(second.id, 'Items[0]'),
+      candidate(first.id, 'Items[10]'),
+      candidate(first.id, 'Items[2]'),
+      candidate(
+        first.id,
+        'p5.48xlarge@ap-northeast-2[0].4NA7Y494T4.JRTCKXETXF.6YS6EN2CT7.2026093012345678',
+      ),
+    ])
+
+    // Act
+    const rows = await repository.listCandidates(runId)
+
+    // Assert
+    expect(rows.map((row) => row.rowLocation)).toEqual([
+      'Items[2]',
+      'p5.48xlarge@ap-northeast-2[0].4NA7Y494T4.JRTCKXETXF.6YS6EN2CT7.2026093012345678',
+      'Items[10]',
+      'Items[0]',
+    ])
+  })
 })

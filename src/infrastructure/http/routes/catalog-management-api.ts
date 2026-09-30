@@ -6,6 +6,7 @@ import type { ChangeInput } from '@/application/platform/dtos/change-sets'
 import { PlatformError } from '@/application/platform/platform-errors'
 import type { EvidenceStore } from '@/application/platform/ports/evidence-store'
 import type { ReferenceFileParser } from '@/application/platform/ports/reference-file-parser'
+import type { SourceConnectorResolver } from '@/application/platform/ports/source-connector'
 import type {
   ImpactEstimator,
   ReleaseCompiler,
@@ -85,6 +86,8 @@ export interface CatalogManagementDependencies extends MutationRouteDependencies
   readonly estimator: ImpactEstimator
   readonly evidence: EvidenceStore
   readonly fileParser: ReferenceFileParser
+  /** 수집 가능 여부(I1)를 판단하는 커넥터 목록이다. 없으면 모든 출처를 수집할 수 없는 것으로 표시한다. */
+  readonly connectors?: SourceConnectorResolver
   /** 작성자와 승인자의 분리(D1)다. 2026-09-29 결정의 기본값은 false다. */
   readonly requireSeparateApprover: boolean
 }
@@ -213,7 +216,7 @@ export function createCatalogManagementRoutes(
 ): Readonly<Record<CatalogManagementRouteId, RouteHandler>> {
   const uow = dependencies.unitOfWork
   const catalog = new CatalogQueries(uow)
-  const ingestion = new IngestionQueries(uow)
+  const ingestion = new IngestionQueries(uow, dependencies.connectors)
   const evidence = new ReadEvidence({ evidence: dependencies.evidence, unitOfWork: uow })
   const create = new CreateChangeSet(dependencies)
   const append = new AppendChangeSetRevision(dependencies)

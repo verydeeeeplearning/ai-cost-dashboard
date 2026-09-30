@@ -1,4 +1,7 @@
-import type { ChangeSetSummaryDto } from '@/application/platform/dtos/catalog-management'
+import type {
+  ChangeSetSummaryDto,
+  IngestionSourceDto,
+} from '@/application/platform/dtos/catalog-management'
 
 type ChangeSetStatus = ChangeSetSummaryDto['status']
 
@@ -51,6 +54,13 @@ const ISSUE_LABELS: Readonly<Record<string, string>> = {
   PRICE_JUMP: '기존 가격 대비 30% 이상 바뀐다',
   IMPACT_INCOMPLETE: '일부 변경은 대표 시나리오 금액에 반영되지 않는다',
   SOURCE_REF_MISSING: '출처 표기가 없다',
+  SOURCE_UNIT_CHANGED: '원문의 가격 단위가 바뀌었다',
+  SOURCE_CURRENCY_UNEXPECTED: '원문의 통화가 등록한 통화와 다르다',
+  SOURCE_TERM_UNKNOWN: '약정 기간을 확인하지 못했다',
+  SOURCE_CONDITION_UNKNOWN: '가격 조건(문맥 길이 등)을 확인하지 못했다',
+  SOURCE_DUPLICATE_ROW: '원문에 같은 가격 항목이 다른 값으로 두 번 있다',
+  SOURCE_FOOTNOTE: '원문 각주의 조건을 확인해야 한다',
+  PRICE_MARKET_UNSUPPORTED: '지원하지 않는 판매 경로다',
 }
 
 /** 검증 문제 코드를 화면 문구로 바꾼다. 모르는 코드는 코드를 그대로 표시한다. */
@@ -68,6 +78,68 @@ const DIMENSION_LABELS: Readonly<Record<string, string>> = {
   gpu_month: 'GPU 월',
   seat_month: '좌석 월',
   purchase: '구매',
+}
+
+/** 출처 커넥터의 화면 이름이다. 모르는 커넥터는 등록 이름을 그대로 표시한다. */
+const SOURCE_CONNECTOR_LABELS: Readonly<Record<string, string>> = {
+  manual_upload: '파일 입력',
+  'openrouter-models': 'OpenRouter 모델 가격',
+  'azure-retail-prices': 'Azure 소매 가격',
+  'aws-price-list': 'AWS 가격 목록',
+  'anthropic-pricing-page': 'Anthropic 가격 문서',
+  'openai-pricing-page': 'OpenAI 가격 문서',
+}
+
+export function sourceLabel(connectorType: string): string {
+  return SOURCE_CONNECTOR_LABELS[connectorType] ?? connectorType
+}
+
+/** 수집 실행의 실패·중단 사유와 담당자의 조치다. */
+const RUN_ERROR_LABELS: Readonly<Record<string, string>> = {
+  TIME_BUDGET_EXCEEDED: '실행 시간 한도에 도달했다',
+  SOURCE_TIMEOUT: '출처 응답 시간이 초과됐다',
+  SOURCE_RATE_LIMITED: '출처의 요청 한도를 초과했다',
+  SOURCE_NETWORK_ERROR: '출처에 연결하지 못했다',
+  SOURCE_HTTP_ERROR: '출처가 오류 응답을 반환했다',
+  SOURCE_STRUCTURE_CHANGED: '출처 구조가 바뀌었다. 해석기를 확인해야 한다',
+  SOURCE_EMPTY_RESPONSE: '출처가 빈 응답을 반환했다. 해석기를 확인해야 한다',
+  SOURCE_INVALID_JSON: '출처 응답을 해석하지 못했다. 해석기를 확인해야 한다',
+  SOURCE_PAGE_LOOP: '다음 페이지 주소가 반복됐다. 해석기를 확인해야 한다',
+  SOURCE_CURSOR_INVALID: '저장한 페이지 위치를 사용할 수 없다',
+  SOURCE_RESPONSE_TOO_LARGE: '출처 응답이 크기 한도를 초과했다',
+  SOURCE_REDIRECT_BLOCKED: '출처가 등록하지 않은 주소로 이동을 요청했다',
+  SOURCE_URL_NOT_ALLOWED: '등록하지 않은 출처 주소다',
+  SOURCE_ACCESS_DENIED: '출처 접근 권한이 없다. 연결 설정을 확인해야 한다',
+  SOURCE_NOT_CONFIGURED: '출처 연결 설정이 없다',
+  SOURCE_UNEXPECTED_ERROR: '예상하지 못한 오류로 중단했다',
+  PARSER_CHANGED: '해석기 버전이 바뀌어 새 실행이 필요하다',
+}
+
+export function runErrorLabel(code: string): string {
+  return RUN_ERROR_LABELS[code] ?? code
+}
+
+type LastRun = NonNullable<IngestionSourceDto['lastRun']>
+
+/** 마지막 실행의 결과다. 수집 성공과 후보 보류, 일부 저장과 중단 사유를 구분한다. */
+export function runResultLabel(
+  run: Pick<LastRun, 'status' | 'pageCount' | 'heldCount' | 'lastErrorCode'>,
+): string {
+  const reason = run.lastErrorCode === null ? null : runErrorLabel(run.lastErrorCode)
+  switch (run.status) {
+    case 'completed':
+      return run.heldCount > 0
+        ? `수집 완료, 보류 후보 ${run.heldCount}개`
+        : '수집 완료, 보류 후보 없음'
+    case 'partial':
+      return `${run.pageCount}페이지까지 저장, ${reason ?? '중단'}`
+    case 'failed':
+      return reason ?? '실패'
+    case 'running':
+      return `${run.pageCount}페이지까지 저장, 수집 중`
+    case 'pending':
+      return '수집 대기'
+  }
 }
 
 /** 출처의 자료 종류 문구다. */

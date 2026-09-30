@@ -96,6 +96,15 @@
   margin: 0;
   font-size: 14px;
 }
+/* 탭 영역이 표의 최소 폭만큼 넓어지지 않도록, 넓은 표는 표 영역 안에서 가로로 스크롤한다. */
+.panel {
+  min-width: 0;
+}
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 .body {
   display: grid;
   gap: 20px;
