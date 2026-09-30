@@ -1906,7 +1906,7 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 ### Phase 5: InferenceX와 GPU 대안
 
 **Goal**: 검토한 공개 성능 자료를 정확한 조건의 곡선으로 사용하고, 하드웨어·모델·출처를 추적한다.
-**Status**: Pending(2C-H가 일부를 번들 JSON으로 먼저 구현했다. 아래 '2C-H 반영 범위' 참조)
+**Status**: In Progress(2026-09-30 시작. 2C-H가 일부를 번들 JSON으로 먼저 구현했다. 아래 '2C-H 반영 범위' 참조)
 **선행 조건**: Phase 4 완료, 성능 적용 범위·모델 대응 담당자 확인. 2026-09-30 2D 계획의 E11에 따라, Phase 3 완료 뒤 Phase 4와 병행할 수 있다. 또한 E12에 따라 하드웨어 비교 공유 주소에 스냅숏 ID를 기록한다.
 **예상 시간**: 16~24시간
 
@@ -1930,15 +1930,15 @@ DB 발행으로 이전할 때 번들 스냅숏을 고정한 형식 4 시나리�
 
 **RED**
 
-- [ ] Test 5.1: `test/unit/infrastructure/ingestion/inferencex-connector.test.ts`. 실제 benchmarks 필드·평균/꼬리 지표·ISL/OSL·GPU 구성·run_url·원문·단위 변경을 검증한다.
+- [x] Test 5.1: `test/unit/infrastructure/ingestion/inferencex-connector.test.ts`. 실제 benchmarks 필드·평균/꼬리 지표·ISL/OSL·GPU 구성·run_url·원문·단위 변경을 검증한다.
 
 **GREEN**
 
-- [ ] Task 5.2: 등록한 모델의 공개 benchmarks를 제한 수집하고, 관측·파서 버전·이미지·레시피·실행을 원문 근거와 함께 저장한다.
+- [x] Task 5.2: 등록한 모델의 공개 benchmarks를 제한 수집하고, 관측·파서 버전·이미지·레시피·실행을 원문 근거와 함께 저장한다.
 
 **REFACTOR**
 
-- [ ] Task 5.3: 공개 자료 이용 안내·API 버전·출처를 기록하고, InferenceX 앱·변환기·차트 코드를 복사하지 않는다.
+- [x] Task 5.3: 공개 자료 이용 안내·API 버전·출처를 기록하고, InferenceX 앱·변환기·차트 코드를 복사하지 않는다.
 
 #### 5-2 모델·조건·GPU당 지표 정규화
 
@@ -2782,3 +2782,10 @@ Overall: 55%(Test·Task 체크박스 92/166, 2026-09-30 갱신). 계획 작성�
 - 4-7 실제 조회(Task 4.21): 2026-09-30에 공개 출처 4개를 등록 커넥터로 실제 조회했다. OpenRouter는 1페이지 762,175바이트에서 후보 1,356행(144ms), Azure는 1페이지 36행(399ms), Anthropic 문서는 90행(513ms), OpenAI 문서는 285행(127ms)이다. 차단 문제는 OpenRouter의 미등록 과금 항목 44행과 소수 자릿수 초과 15행, Azure의 5년 예약 3행, OpenAI의 기준 없는 긴 문맥 56행이며, 모두 의도한 보류다. AWS 읽기는 자격 증명 승인(Task 4.8) 전이므로 확인하지 않았고, 따라서 Task 4.21은 미완료로 유지한다.
 - 4-7 REFACTOR(Task 4.22): 운영 문서 [가격 자동 수집 운영 절차](../operations/price-ingestion.md)에 출처 등록, 예약 수집 적용 순서, 일일 조치 표, 재개 규칙, 자동 발행 금지, 실제 조회 결과, 원문 정리 후보(일일 원문 약 0.9MB, 1년 약 330MB)를 기록했다. 플랫폼 E2E `ingestion-recovery.spec.ts`는 외부 출처를 호출하지 않도록 실행 상태를 DB에 준비하고, 해석기 버전이 다른 실행으로 재개 거부를 확인하며, 공개 출처 목록을 바꾸므로 `publication-refresh` 뒤에 실행한다. 수집 가능 여부 계산을 위해 가격 관리 경로의 구성에 커넥터 목록을 추가했다. 또한 단계 4 전체 시험에서 감사 동작 표 시험(`audit-action.test.ts`)이 4-5에서 추가한 `ingestion.*` 동작 4개를 기대값에 포함하지 않아 실패했으므로, 기대값을 추가했다. 4-5부터 4-7 전까지 해당 시험 파일만 실행해 전체 시험의 실패를 확인하지 못했다.
 - 단계 4 Quality Gate(2026-09-30, 로컬): typecheck, lint, format:check, lint:arch, db:check, test:coverage(395개 파일, 4,295개), test:e2e(236개), test:e2e:platform(38개), check:static, build, audit --prod(취약점 없음)가 통과했다. 플랫폼 E2E의 첫 실행에서는 출처 표에 결과 열을 추가한 뒤 390px 화면의 가로 넘침(6px)이 발생했다. 원인은 탭 영역(grid 항목)의 최소 폭이 표의 최소 폭을 따른 것이므로, 탭 영역에 `min-width: 0`을 적용해 표 영역 안에서 가로로 스크롤하게 했다. 두 번째 실행에서는 Next.js의 경로 안내 영역이 alert 역할이어서 E2E의 오류 문구 탐색이 요소 2개를 찾았으므로, 문구로 대상을 좁혔다. 남은 항목은 AWS 실제 조회(Task 4.8, 4.21), 예약 수집 적용(Task 4.18), 운영 적용과 사용자 확인이며, 모두 사용자 승인이 필요하다. 따라서 단계 4는 In Progress로 유지한다.
+
+### 단계 5(2026-09-30 시작)
+
+- 선행 조건: 계획의 '성능 적용 범위·모델 대응 담당자 확인'은 2C-H의 확정 표(후보 모델 4개, `candidate-models.json`)와 2026-09-29 결정(D1~D4)을 기준으로 진행한다. 등록 모델이나 GPU 범위를 바꾸면, 사용자 확인을 다시 받는다. 또한 2D 계획의 E11에 따라 단계 4의 승인 대기 항목과 병행한다.
+- 5-1 RED: `inferencex-source-connector.test.ts`(6개)는 수집 포트를 구현한 커넥터 모듈이 없어 불러오기 단계에서 실패했다. 계획의 Test 5.1 파일(`inferencex-connector.test.ts`)은 2C-H의 조회 도구 시험이므로 유지하고, 수집 커넥터 시험을 별도 파일로 추가했다. fixture는 2C-H가 저장한 실제 응답(`test/support/inferencex/benchmarks-minimax-m3.json`)이다.
+- 5-1 GREEN(Task 5.2): `InferenceXSourceConnector`는 수집 포트(`SourceConnector`)를 구현한다. 페이지 1개는 등록 모델 1개의 `/api/v1/benchmarks?model=<표시 이름>` 응답이고, 커서는 다음 모델의 순번이다. 요청은 공통 HTTP 클라이언트(등록 origin·경로, 20초, 5MiB, 리다이렉트 차단)를 사용하고, 응답 원문은 페이지 근거로 보관한다. 고정 길이 행만 측정 행(`SourceBenchmarkRow`: 위치, BenchmarkRow, 서빙 이미지)으로 옮기고, 다른 모델 키, 에이전트 시나리오, 미등록 GPU, 길이 누락, 처리량 누락 행은 사유만 기록한다. 응답이 스키마와 다르거나 JSON이 아니면 SOURCE_STRUCTURE_CHANGED다. 등록부에 `inferencex-benchmarks` 요청 범위, 후보 모델 4개(`candidate-models.json`에서 읽는다), GPU 10종(H100, H200, B200, B300, GB200, GB300, MI300X, MI325X, MI350X, MI355X)을 추가했다.
+- 5-1 REFACTOR(Task 5.3): 수동 스냅숏 도구와 수집 커넥터가 같은 행 변환(`inferencex/benchmark-rows.ts`의 제외 사유, 측정 행 변환, 소수 6자리 기록)을 사용한다. 번들 스냅숏의 내용 해시 시험은 바뀌지 않았다. 이용 안내와 출처 표시는 [벤치마크 스냅숏 갱신 절차](../operations/benchmark-snapshot.md)의 규칙을 따르며, InferenceX 앱·변환기·차트 코드는 사용하지 않는다.

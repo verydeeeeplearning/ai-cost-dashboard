@@ -1,3 +1,4 @@
+import candidateModels from '../reference-data/benchmarks/candidate-models.json'
 import type { SourceEndpoint } from './http/source-http-client'
 
 export const AZURE_RETAIL_PRICES_ORIGIN = 'https://prices.azure.com'
@@ -47,6 +48,34 @@ export const AWS_PRODUCT_REGIONS: readonly string[] = Object.freeze([
   'ap-southeast-1',
 ])
 
+export const INFERENCEX_ORIGIN = 'https://inferencex.semianalysis.com'
+
+/** InferenceX에서 수집하는 모델이다. 자체 운영 후보 모델 목록(2C-H 4-0)의 모델 키와 표시 이름을 사용한다. */
+export interface InferenceXModel {
+  readonly key: string
+  readonly name: string
+}
+
+export const INFERENCEX_MODELS: readonly InferenceXModel[] = Object.freeze(
+  candidateModels.candidates.map((candidate) =>
+    Object.freeze({ key: candidate.benchmarkModelKey, name: candidate.benchmarkModelName }),
+  ),
+)
+
+/** InferenceX에서 곡선을 만드는 GPU다(2C 계획의 등록 GPU). 실제 측정 자료가 있는지는 수집 결과로 구분한다. */
+export const INFERENCEX_HARDWARE: readonly string[] = Object.freeze([
+  'h100',
+  'h200',
+  'b200',
+  'b300',
+  'gb200',
+  'gb300',
+  'mi300x',
+  'mi325x',
+  'mi350x',
+  'mi355x',
+])
+
 /**
  * 서버 출처 등록부다. 출처 행의 connectorType만 이 등록부의 키로 사용하고, 요청 origin, 경로, 키 참조는 이
  * 파일에서만 정한다. 따라서 DB 행, 사용자 입력, 외부 응답은 요청 주소나 서버 환경 변수를 선택하지 못한다.
@@ -67,6 +96,10 @@ const SOURCE_ENDPOINTS: Readonly<Record<string, SourceEndpoint>> = Object.freeze
   'openai-pricing-page': Object.freeze({
     origin: 'https://developers.openai.com',
     pathPrefixes: Object.freeze(['/api/docs/pricing.md']),
+  }),
+  'inferencex-benchmarks': Object.freeze({
+    origin: INFERENCEX_ORIGIN,
+    pathPrefixes: Object.freeze(['/api/v1/benchmarks']),
   }),
 })
 

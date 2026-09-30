@@ -1,3 +1,4 @@
+import type { BenchmarkRow } from '@/domain/platform/benchmarks/benchmark-group'
 import type { CatalogSourceRecord, EvidenceRecord } from './ingestion'
 import type { SourcePriceRow } from './reference-file-parser'
 
@@ -31,10 +32,24 @@ export interface SkippedSourceItem {
   readonly code: string
 }
 
+/**
+ * 공개 벤치마크의 측정 행 1개다(UC27). 커넥터는 원문의 값만 측정 행으로 옮기고, 곡선 조건별 묶기와 비지배점 선택은
+ * 정규화가 수행한다.
+ */
+export interface SourceBenchmarkRow {
+  /** 원문 안의 위치다. 예를 들어 minimaxm3[3]이다. */
+  readonly location: string
+  readonly row: BenchmarkRow
+  /** 측정에 사용한 서빙 컨테이너 이미지다. */
+  readonly image?: string
+}
+
 export interface SourcePage {
   readonly evidence: SourcePageEvidence
   /** 정규화(UC46) 전의 가격 행이다. 커넥터는 원문에 있는 값만 넣고, 모델 대응이나 단가 환산을 추정하지 않는다. */
   readonly rows: readonly SourcePriceRow[]
+  /** 성능 출처의 측정 행이다. 가격 출처는 비워 둔다. */
+  readonly benchmarkRows?: readonly SourceBenchmarkRow[]
   readonly skipped: readonly SkippedSourceItem[]
   /** 다음 페이지의 커서다. 마지막 페이지이면 null이다. */
   readonly nextCursor: string | null

@@ -6,9 +6,9 @@ import {
   type BenchmarkRow,
 } from '@/domain/platform/benchmarks/benchmark-group'
 import { selectBenchmarkCurve } from '@/domain/platform/benchmarks/throughput-selection'
-import { Decimal } from '@/domain/value-objects/decimal'
 import { normalizeHardwareKey } from '@/domain/value-objects/gpu-hardware'
 import type { BenchmarkSnapshotDocument } from '@/infrastructure/reference-data/benchmark-snapshot-schema'
+import { inferenceXExclusionOf, inferenceXRowOf, recordedDecimal } from './benchmark-rows'
 import type {
   InferenceXBenchmarkRow,
   InferenceXGpuSpecs,
@@ -20,8 +20,6 @@ export type { BenchmarkSnapshotDocument }
 
 /** 출처 표시 이름이다(SC11). */
 export const INFERENCEX_SOURCE_NAME = 'SemiAnalysis InferenceX™'
-/** 측정값을 기록하는 소수 자릿수다. 원문은 부동소수이며, 6자리 아래는 측정 오차보다 작다. */
-const RECORDED_DIGITS = 6
 /** GPU 72개 구성(NVL72)은 컴퓨트 트레이 1개(GPU 4개)를 가장 작은 임대 단위로 본다. */
 const RACK_TRAY_GPUS = 4
 
@@ -111,11 +109,16 @@ function hardwareOf(options: InferenceXOptions, specs: InferenceXGpuSpecs): Hard
         id,
         vendor,
         name: option?.label ?? chip.label,
-        memoryGb: decimalOf(chip.memoryGB),
+        memoryGb: recordedDecimal(chip.memoryGB),
         rentalUnits: [String(smallest), String(chip.scaleUpWorldSize)],
         ...(cost === undefined
           ? {}
-          : { referenceCostPerHour: { owning: decimalOf(cost.h), rental: decimalOf(cost.r) } }),
+          : {
+              referenceCostPerHour: {
+                owning: recordedDecimal(cost.h),
+                rental: recordedDecimal(cost.r),
+              },
+            }),
       },
     ]
   })
@@ -130,12 +133,12 @@ function curvesOf(
   const rows: BenchmarkRow[] = []
   const images = new Map<string, Set<string>>()
   for (const raw of model.response.data) {
-    const reason = exclusionOf(raw, model.key, order)
+    const reason = inferenceXExclusionOf(raw, model.key, (id) => order.has(id))
     if (reason !== undefined) {
       exclude(reason)
       continue
     }
-    const row = rowOf(raw)
+    const row = inferenceXRowOf(raw)
     rows.push(row)
     if (typeof raw.image === 'string' && raw.image.length > 0) {
       const id = groupIdOf(row)
@@ -165,43 +168,6 @@ function curvesOf(
     excluded: [...counts]
       .sort(([left], [right]) => left.localeCompare(right))
       .map(([reason, count]) => ({ model: model.key, reason, count })),
-  }
-}
-
-function exclusionOf(
-  raw: InferenceXBenchmarkRow,
-  key: string,
-  order: ReadonlyMap<string, number>,
-): string | undefined {
-  if (raw.model !== key) return 'OTHER_MODEL_KEY'
-  if (raw.benchmark_type !== 'single_turn') return 'AGENTIC_SCENARIO'
-  if (!order.has(normalizeHardwareKey(raw.hardware))) return 'UNKNOWN_HARDWARE'
-  if (raw.isl === null || raw.osl === null) return 'MISSING_SEQUENCE_LENGTH'
-  if (raw.metrics.tput_per_gpu === undefined) return 'MISSING_THROUGHPUT'
-  return undefined
-}
-
-function rowOf(raw: InferenceXBenchmarkRow): BenchmarkRow {
-  const { mean_intvty: interactivity, tput_per_gpu: throughput } = raw.metrics
-  return {
-    model: raw.model,
-    hardware: raw.hardware,
-    framework: raw.framework,
-    precision: raw.precision,
-    specDecoding: raw.spec_method,
-    disaggregated: raw.disagg,
-    benchmarkType: 'fixed',
-    isl: raw.isl,
-    osl: raw.osl,
-    date: raw.date,
-    concurrency: raw.conc,
-    tputPerGpu: Decimal.parse(decimalOf(throughput ?? 0)),
-    ...(interactivity === undefined
-      ? {}
-      : { meanInteractivity: Decimal.parse(decimalOf(interactivity)) }),
-    ...(typeof raw.run_url === 'string' && raw.run_url.startsWith('https://')
-      ? { runUrl: raw.run_url }
-      : {}),
   }
 }
 
@@ -267,10 +233,4 @@ function requestOf(request: InferenceXResponse<unknown>['request']) {
 /** 요청 주소에서 API 기본 주소(예를 들어 https://…/api/v1)를 구한다. */
 function baseUrlOf(url: string): string {
   return url.replace(/\/views\/options$/, '')
-}
-
-/** 부동소수를 소수 6자리 이하의 10진 문자열로 바꾼다. 끝의 0은 제거한다. */
-function decimalOf(value: number): string {
-  const fixed = value.toFixed(RECORDED_DIGITS)
-  return fixed.includes('.') ? fixed.replace(/\.?0+$/, '') : fixed
 }

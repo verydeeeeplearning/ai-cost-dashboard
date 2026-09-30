@@ -7,6 +7,7 @@ import { AwsPricingConnector } from './aws/aws-pricing-connector'
 import { SdkPricingClient } from './aws/sdk-pricing-client'
 import { AzurePricesConnector } from './azure/azure-prices-connector'
 import { SourceHttpClient, type SourceHttpClientOptions } from './http/source-http-client'
+import { InferenceXSourceConnector } from './inferencex/inferencex-source-connector'
 import { AnthropicPricingConnector } from './official/anthropic-pricing-connector'
 import { OpenAiPricingConnector } from './official/openai-pricing-connector'
 import { OpenRouterConnector } from './openrouter/openrouter-connector'
@@ -17,6 +18,7 @@ const FACTORIES: Readonly<Record<string, (http: SourceHttpClient) => SourceConne
   'azure-retail-prices': (http) => new AzurePricesConnector(http),
   'anthropic-pricing-page': (http) => new AnthropicPricingConnector(http),
   'openai-pricing-page': (http) => new OpenAiPricingConnector(http),
+  'inferencex-benchmarks': (http) => new InferenceXSourceConnector(http),
 }
 
 /**
