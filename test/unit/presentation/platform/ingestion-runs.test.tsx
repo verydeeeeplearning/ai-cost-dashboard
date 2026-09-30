@@ -134,6 +134,8 @@ function props(overrides: Partial<CatalogManagementProps> = {}): CatalogManageme
     releases: [],
     changeSets: [],
     sources: [completed, partial, changed, upload],
+    benchmarks: null,
+    evidenceHref: (id: string) => `/api/catalog/evidence/${id}/file`,
     changeSetHref: (id: string) => `/settings/data/change-sets/${id}`,
     onImport: vi.fn(),
     onLoadRun: vi.fn().mockResolvedValue(detail),

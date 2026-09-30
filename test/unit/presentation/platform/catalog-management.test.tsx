@@ -118,6 +118,8 @@ function props(overrides: Partial<CatalogManagementProps> = {}): CatalogManageme
     ],
     changeSets: [],
     sources: [source],
+    benchmarks: null,
+    evidenceHref: (id: string) => `/api/catalog/evidence/${id}/file`,
     changeSetHref: (id: string) => `/settings/data/change-sets/${id}`,
     onImport: vi.fn().mockResolvedValue(run),
     onLoadRun: vi.fn().mockResolvedValue(run),

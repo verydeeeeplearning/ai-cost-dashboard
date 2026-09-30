@@ -1,6 +1,7 @@
 'use client'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
+import type { BenchmarkGroupPageDto } from '@/application/platform/dtos/benchmarks'
 import type {
   ChangeSetPageDto,
   ChangeSetSummaryDto,
@@ -38,6 +39,8 @@ interface ScopeData {
   readonly releases: readonly CatalogReleaseSummary[] | null
   /** 공개 가격의 현재 버전이다. 조직 계약의 첫 변경 세트는 이 버전을 기반으로 만든다. */
   readonly publicReleaseId: string | null
+  /** 공개 현재 버전의 발행 성능 곡선이다. 조직 계약 범위는 null이다. */
+  readonly benchmarks: BenchmarkGroupPageDto | null
 }
 
 /** 관리 범위(공개 가격 또는 조직 계약)의 조회 조건이다. */
@@ -69,12 +72,15 @@ async function allPages<T extends { readonly nextCursor: string | null }>(
 
 async function loadScope(api: PlatformApiClient, scopeId: string): Promise<ScopeData> {
   const query = scopeQuery(scopeId)
-  const [changeSetPages, sources, releasePages] = await Promise.all([
+  const [changeSetPages, sources, releasePages, benchmarkPages] = await Promise.all([
     allPages<ChangeSetPageDto>(api, `/api/catalog/change-sets?${query}`),
     api.request<{ readonly items: readonly IngestionSourceDto[] }>(
       `/api/ingestion/sources?${query}`,
     ),
     allPages<ReleasePage>(api, '/api/catalog/releases?limit=100'),
+    scopeId === PUBLIC
+      ? allPages<BenchmarkGroupPageDto>(api, '/api/benchmarks?limit=200')
+      : Promise.resolve(null),
   ])
   const releases = releasePages.flatMap((page) => page.items)
   return {
@@ -87,6 +93,14 @@ async function loadScope(api: PlatformApiClient, scopeId: string): Promise<Scope
         ? releases.map(({ releaseId, title, publishedAt }) => ({ releaseId, title, publishedAt }))
         : null,
     publicReleaseId: releasePages[0]?.currentReleaseId ?? null,
+    benchmarks:
+      benchmarkPages === null || benchmarkPages[0] === undefined
+        ? null
+        : {
+            releaseId: benchmarkPages[0].releaseId,
+            items: benchmarkPages.flatMap((page) => page.items),
+            nextCursor: null,
+          },
   }
 }
 
@@ -166,6 +180,8 @@ export function CatalogManagementClient() {
           releases={current.releases}
           changeSets={current.changeSets}
           sources={current.sources}
+          benchmarks={current.benchmarks}
+          evidenceHref={(id) => `/api/catalog/evidence/${encodeURIComponent(id)}/file`}
           changeSetHref={changeSetPath}
           onImport={async (input) => {
             // I3는 실행 요약만 반환하므로, 후보를 포함한 실행 상세(I4)를 다시 읽는다.

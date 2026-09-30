@@ -7,11 +7,13 @@ import type {
   IngestionRunDetailDto,
   IngestionSourceDto,
 } from '@/application/platform/dtos/catalog-management'
+import type { BenchmarkGroupPageDto } from '@/application/platform/dtos/benchmarks'
 import type { IngestionRunDto } from '@/application/platform/dtos/ingestion-run'
 import { platformScreenError } from '@/presentation/platform/platform-error'
 import {
   changeSetStateLabel,
   dateTimeLabel,
+  groupDigits,
   isThroughputChange,
   issueLabel,
   priceLabel,
@@ -53,6 +55,9 @@ export interface CatalogManagementProps {
   readonly releases: readonly CatalogReleaseSummary[] | null
   readonly changeSets: readonly ChangeSetSummaryDto[]
   readonly sources: readonly IngestionSourceDto[]
+  /** 공개 현재 버전의 발행 성능 곡선이다(K1). 조직 계약 범위는 성능 곡선이 없으므로 null이다. */
+  readonly benchmarks: BenchmarkGroupPageDto | null
+  readonly evidenceHref: (evidenceId: string) => string
   readonly changeSetHref: (changeSetId: string) => string
   readonly onImport: (input: CatalogImportInput) => Promise<IngestionRunDetailDto>
   readonly onLoadRun: (runId: string) => Promise<IngestionRunDetailDto>
@@ -71,11 +76,12 @@ export interface CatalogManagementProps {
   }) => Promise<void>
 }
 
-type Tab = 'change-sets' | 'candidates' | 'sources' | 'versions'
+type Tab = 'change-sets' | 'candidates' | 'sources' | 'benchmarks' | 'versions'
 const TABS: readonly { readonly id: Tab; readonly label: string }[] = [
   { id: 'change-sets', label: '변경 세트' },
   { id: 'candidates', label: '변경 후보' },
   { id: 'sources', label: '출처·수집' },
+  { id: 'benchmarks', label: '성능' },
   { id: 'versions', label: '버전' },
 ]
 
@@ -148,7 +154,7 @@ export function CatalogManagement(props: CatalogManagementProps) {
       </dl>
       <PlatformTabs
         label="가격 관리"
-        items={TABS}
+        items={props.benchmarks === null ? TABS.filter((item) => item.id !== 'benchmarks') : TABS}
         selected={tab}
         onSelect={setTab}
         panelId={panelId}
@@ -182,6 +188,9 @@ export function CatalogManagement(props: CatalogManagementProps) {
               setTab('candidates')
             }}
           />
+        ) : null}
+        {tab === 'benchmarks' && props.benchmarks !== null ? (
+          <BenchmarkList page={props.benchmarks} evidenceHref={props.evidenceHref} />
         ) : null}
         {tab === 'versions' ? (
           <VersionList
@@ -605,6 +614,83 @@ function SourceList({
         </tbody>
       </PlatformTable>
     </>
+  )
+}
+
+/** 발행한 공개 성능 곡선이다(2C 5-6). 원본 초당 측정값의 조건과 측정 범위, 실행 기록과 원문 근거를 표시한다. */
+function BenchmarkList({
+  page,
+  evidenceHref,
+}: {
+  readonly page: BenchmarkGroupPageDto
+  readonly evidenceHref: (evidenceId: string) => string
+}) {
+  return (
+    <section className={styles.tableSection} aria-labelledby="catalog-benchmarks">
+      <h2 id="catalog-benchmarks">발행한 성능 곡선({page.releaseId})</h2>
+      <p>
+        처리량은 GPU 1개의 초당 토큰(입력·출력 합계)이고, 응답 속도는 평균 사용자당 초당 토큰이다.
+        측정 범위 밖의 응답 속도는 추정하지 않는다.
+      </p>
+      {page.items.length === 0 ? (
+        <p>
+          발행한 성능 곡선이 없다. 성능 출처를 수집한 뒤 곡선 후보를 변경 세트로 발행하면 표시한다.
+        </p>
+      ) : (
+        <PlatformTable label="발행한 성능 곡선">
+          <thead>
+            <tr>
+              <th>모델</th>
+              <th>GPU</th>
+              <th>구성</th>
+              <th>입력 / 출력 길이</th>
+              <th>측정일</th>
+              <th>측정점</th>
+              <th>최대 응답 속도</th>
+              <th>근거</th>
+            </tr>
+          </thead>
+          <tbody>
+            {page.items.map((curve) => (
+              <tr key={curve.revisionId}>
+                <td>{curve.model}</td>
+                <td>{curve.hardwareId.toUpperCase()}</td>
+                <td>
+                  {[
+                    curve.framework,
+                    curve.precision,
+                    curve.specDecoding,
+                    ...(curve.disaggregated ? ['분리 구성'] : []),
+                  ].join(', ')}
+                </td>
+                <td>
+                  {curve.isl === null || curve.osl === null
+                    ? '-'
+                    : `${groupDigits(String(curve.isl))} / ${groupDigits(String(curve.osl))}`}
+                </td>
+                <td>{curve.measuredAt}</td>
+                <td>{`측정점 ${curve.points.length}개(원문 ${curve.sourceRowCount}행)`}</td>
+                <td>{curve.points.at(-1)?.interactivity ?? '-'}</td>
+                <td>
+                  <div className={styles.rowActions}>
+                    {curve.runUrl === null ? null : (
+                      <a href={curve.runUrl} target="_blank" rel="noreferrer">
+                        실행 기록
+                      </a>
+                    )}
+                    {curve.evidenceIds.map((id, index) => (
+                      <a key={id} href={evidenceHref(id)} download>
+                        원문 {index + 1}
+                      </a>
+                    ))}
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </PlatformTable>
+      )}
+    </section>
   )
 }
 

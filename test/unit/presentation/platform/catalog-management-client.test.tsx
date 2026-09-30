@@ -115,6 +115,8 @@ function listResponses(path: string, options?: { method?: string }) {
       currentReleaseId: '2026-06-workbook',
     }
   if (path.startsWith('/api/ingestion/runs/')) return run
+  if (path.startsWith('/api/benchmarks?'))
+    return { releaseId: '2026-06-workbook', items: [], nextCursor: null }
   if (path === '/api/catalog/change-sets' && options?.method === 'POST') return { id: detail.id }
   throw new Error(`예상하지 않은 요청: ${path}`)
 }
@@ -145,6 +147,8 @@ describe('가격 관리 API 연결', () => {
     )
     expect(mocks.request).toHaveBeenCalledWith('/api/catalog/change-sets?scope=public')
     expect(mocks.request).toHaveBeenCalledWith('/api/ingestion/sources?scope=public')
+    expect(mocks.request).toHaveBeenCalledWith('/api/benchmarks?limit=200')
+    expect(screen.getByRole('tab', { name: '성능' })).toBeVisible()
     expect(mocks.request).toHaveBeenCalledWith(`/api/ingestion/runs/${RUN_ID}`)
     expect(mocks.request).toHaveBeenCalledWith('/api/catalog/change-sets', {
       method: 'POST',
@@ -259,6 +263,7 @@ describe('가격 관리 API 연결', () => {
         '계약 버전 없음, 공개 가격 적용',
       ),
     ).toBeVisible()
+    expect(screen.queryByRole('tab', { name: '성능' })).toBeNull()
   })
 
   it('가격 게시 역할과 계약 관리 권한이 없으면 목록을 요청하지 않고 필요한 권한을 안내한다', async () => {

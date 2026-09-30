@@ -13,6 +13,8 @@ import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import type { RouteHandler } from '@/infrastructure/http/route'
 import { CryptoIdGenerator, SystemClock } from '@/infrastructure/system/system-services'
 import { RegisteredSourceConnectors } from '@/infrastructure/ingestion/registered-source-connectors'
+import { DbPublishedBenchmarkReader } from '@/infrastructure/db/repositories/published-benchmark-reader'
+import { createBenchmarkRoutes, type BenchmarkRouteId } from './benchmarks-api'
 import { createIngestionRoutes, type IngestionRouteId } from './ingestion-api'
 import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-input-parser'
 import { CsvResultExporter } from '@/infrastructure/export/csv-result-exporter'
@@ -181,6 +183,32 @@ export function catalogManagementRoute(id: CatalogManagementRouteId): RouteHandl
     catalogRoutes ??= createCatalogManagementRoutes(catalogDependencies())
     return catalogRoutes[id](request, context)
   }
+}
+
+let benchmarkRoutes: ReturnType<typeof createBenchmarkRoutes> | null = null
+/** 발행 성능 곡선의 조회·선택 경로(K1~K3)의 구성이다. DB가 없으면 경로가 503을 반환한다. */
+export function benchmarkRoute(id: BenchmarkRouteId): RouteHandler {
+  return (request, context) => {
+    if (benchmarkRoutes === null) {
+      const container = getServerContainer()
+      const database = getDatabase(container.config)
+      benchmarkRoutes = createBenchmarkRoutes({
+        routes: container.routes,
+        reader: database.ok
+          ? new DbPublishedBenchmarkReader(database.db)
+          : {
+              currentPublicReleaseId: unavailable,
+              listReleaseCurves: unavailable,
+              findReleaseCurve: unavailable,
+              findPublishedCurve: unavailable,
+            },
+      })
+    }
+    return benchmarkRoutes[id](request, context)
+  }
+}
+async function unavailable(): Promise<never> {
+  throw new PlatformError('PLATFORM_NOT_CONFIGURED')
 }
 
 let ingestionRoutes: ReturnType<typeof createIngestionRoutes> | null = null
