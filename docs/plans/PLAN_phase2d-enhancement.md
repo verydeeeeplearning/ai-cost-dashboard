@@ -1,6 +1,6 @@
 # Implementation Plan: 데이터 자동 반영, 공급업체별 가격, 모델 성능 비교와 화면 개선(2D)
 
-**Status**: In Progress(2026-09-30 승인, F1~F4 권장안 채택, 단계 1 대기)
+**Status**: In Progress(2026-09-30 승인, F1~F4 권장안 채택. 단계 1~4 완료(운영 확인과 태그), 단계 5 구현 완료와 운영 DB 확인 대기, 단계 6 시작 전)
 **Started**: 2026-09-30
 **Last Updated**: 2026-09-30
 **관련 계획**: [2C 데이터 연동](PLAN_phase2c-data-integration.md)의 수집·검토·발행 기반 위에서 동작하고, 2C의 결정 일부를 변경한다(변경 목록은 'Scope'의 '2C 계획에서 변경하는 결정'). [2C-H 요약 화면 정리와 GPU 하드웨어 비교](PLAN_phase2c-hardware-summary.md)의 하드웨어 비교 화면과 스냅숏 방식을 재사용한다.
@@ -254,7 +254,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 ### Phase 1: 화면 판단 오류 수정과 기본 접근성
 
 **Goal**: 잘못된 판단으로 이어질 수 있는 표시와 기본 접근성 결함을 수정한다.
-**Status**: In Progress(로컬 Quality Gate 통과, main 반영과 운영 확인 대기)
+**Status**: Complete(2026-09-30 main e6b342d 운영 확인과 태그 push)
 
 #### 1-1 결론 영향 표시와 필요 예산 범위(UX-3)
 
@@ -315,7 +315,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 ### Phase 2: 모델 성능 스냅숏과 지표
 
 **Goal**: Epoch AI의 공개 벤치마크 자료(CC BY 4.0)를 출처와 함께 번들 스냅숏으로 준비하고, 성능 지표를 도메인 규칙으로 계산한다. Artificial Analysis 자료는 저장소에 커밋하지 않는 로컬 폴더에서 내부 교차 확인에만 사용한다.
-**Status**: In Progress(로컬 Quality Gate 통과, main 반영과 운영 확인 대기)
+**Status**: Complete(2026-09-30 main e6b342d 운영 확인과 태그 push)
 **선행 조건**: 2-0 확인(2026-09-30 완료)
 
 #### 2-0 이용 조건과 모델 대응표 확인(사용자 확인)
@@ -382,7 +382,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 ### Phase 3: 모델 성능 비교 화면
 
 **Goal**: 모델 성능과 비용을 한 화면에서 비교하고, 선택한 모델을 업무별 조합에 적용한다(N-11).
-**Status**: In Progress(로컬 Quality Gate 통과, main 반영과 운영 확인 대기)
+**Status**: Complete(2026-09-30 main e6b342d 운영 확인과 태그 push)
 
 #### 3-1 성능 비교 유스케이스
 
@@ -441,7 +441,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 ### Phase 4: 첫 방문 안내와 승인 출력
 
 **Goal**: 첫 방문자가 자기 조건으로 계산을 시작하고, 승인자가 1쪽 요약을 제출할 수 있게 한다.
-**Status**: In Progress(로컬 Quality Gate 통과, main 반영과 운영 확인 대기)
+**Status**: Complete(2026-09-30 main e6b342d 운영 확인과 태그 push)
 
 #### 4-1 예시 조직 표지, 조건 안내, 용어 설명(N-9, UX-18, UX-19)
 
@@ -710,11 +710,11 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 
 ## Progress Tracking
 
-- Phase 1: 로컬 100%(main 반영과 운영 확인 대기)
-- Phase 2: 로컬 100%(main 반영과 운영 확인 대기)
-- Phase 3: 로컬 100%(main 반영과 운영 확인 대기)
-- Phase 4: 95%(로컬 Quality Gate 통과, main 반영과 운영 확인 대기)
-- Phase 5: 0%
+- Phase 1: 100%(운영 확인, 태그 phase2d-1)
+- Phase 2: 100%(운영 확인, 태그 phase2d-2)
+- Phase 3: 100%(운영 확인, 태그 phase2d-3)
+- Phase 4: 100%(운영 확인, 태그 phase2d-4)
+- Phase 5: 95%(로컬 Quality Gate 통과, main 반영과 0010 운영 적용 완료, 운영 DB의 auto_publish 기본값 확인 대기)
 - Phase 6: 0%
 - Phase 7: 0%
 
@@ -783,3 +783,4 @@ Overall: 약 33%(예상 시간 기준, 단계 1~3의 26~37시간 / 전체 78~111
 - 2026-09-30 5-3 롤백 기준: 운영 절차(`platform-runbook.md`)는 순방향 마이그레이션만 사용한다. 0010은 열 추가와 검사 조건 완화이므로, 이전 코드가 쓰는 행(사용자 승인·발행)은 새 검사 조건도 충족한다. 따라서 계획의 '되돌림 스크립트로 열 제거' 대신 코드 롤백만 수행하고, 추가한 열은 남긴다. 자동 발행을 멈추려면 출처의 `auto_publish`를 false로 바꾸고, 이미 자동 발행한 버전은 철회 절차로 되돌린다.
 - 2026-09-30 5-3 연결 범위: 자동 발행을 호출하는 예약 수집 실행은 2C 단계 4에서 연결하고, 출처 설정 화면의 자동 발행 전환은 2C 단계 4의 출처 관리에서 추가한다. 현재 출처 목록 API는 `autoPublish` 값을 읽기 전용으로 반환한다.
 - 2026-09-30 단계 5 Quality Gate: 품질 명령 11개가 통과했다. 전체 시험은 3,912개(시험 파일 359개), 공개 E2E는 234개, 플랫폼 E2E는 35개이고, 커버리지는 문장 93.21%, 분기 86.3%, 함수 92.68%, 줄 94.18%다. 0010 기존 자료 적용은 2C 사용자 승인·발행·감사 자료를 만든 DB에서 0010의 검사 조건 5개를 제거하고 다시 추가하는 시험으로 확인했다(PostgreSQL은 검사 조건을 추가할 때 기존 행을 모두 검사한다). 불변 조건은 승인·발행 표의 수정 금지 트리거와 출처 설정 트리거(허용 열에 auto_publish 추가)로 유지한다. 운영 DB의 자동 발행 기본값 확인은 main 반영과 운영 마이그레이션 뒤에 기록하므로, 단계 5는 운영 확인 전까지 완료로 표시하지 않는다.
+- 2026-09-30 운영 반영 기록: 2026-09-30 사용자 승인으로 main을 e6b342d로 반영했다. 운영 배포(dpl 주소 ai-cost-dashboard-6w615sivc)는 Ready이고, 빌드가 운영 DB에 0009_vendor_price_dimensions와 0010_auto_publish_policy를 새로 적용했으며, 기존 공개 포인터를 유지했다. `/api/health`는 database=ok, region=sin1, commit=e6b342d를 반환했다. 공개 화면 8개와 가격 조회 API 2개가 200이고, P2는 `public, max-age=31536000, immutable`로 원문과 해시를 반환하며, 없는 버전은 404다. 1920×1080에서 요약·하드웨어 비교·모델 성능 비교·보고서 화면의 가로 넘침과 콘솔 오류가 없었다. 운영 확인 뒤 태그 11개를 push했다. phase2c-h1~h3은 c432260, phase2c-h4는 1234f69, phase2c-h5는 9562445, phase2c-h6은 2dac342, phase2c-h7은 74ca3ef이고, phase2d-1은 e72bbae, phase2d-2는 9adef51, phase2d-3은 b4f76cb, phase2d-4는 80558b9다. 단계 5의 태그는 운영 DB의 auto_publish 기본값을 확인한 뒤 추가한다.

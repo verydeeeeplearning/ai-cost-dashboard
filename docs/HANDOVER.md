@@ -46,19 +46,21 @@
 
 | 계획 | 단계 | 상태 |
 | ---- | ---- | ---- |
-| 2C-H | 1~7 | 구현·로컬 Quality Gate 완료. 플랫폼 E2E 35개가 c033b64 기준으로 통과했다. 운영 화면 확인 뒤 태그를 추가한다 |
-| 2D | 1~4 | 구현·로컬 Quality Gate 완료. 운영 화면 확인 뒤 태그를 추가한다 |
+| 2C-H | 1~7 | 완료. 플랫폼 E2E 35개 통과, 운영 확인, 태그 `phase2c-h1`~`phase2c-h7` push(2026-09-30) |
+| 2D | 1~4 | 완료. 운영 확인, 태그 `phase2d-1`~`phase2d-4` push(2026-09-30) |
 | 2C | 2 | 구현 완료(5293ee9에서 main 반영). 운영의 가격 관리 기능은 Production 로그인 설정 뒤 확인한다 |
-| 2D | 5 | 구현 완료. 운영 DB에서 `catalog_sources.auto_publish`의 기본값(false) 확인이 남았다 |
+| 2D | 5 | 구현 완료, 0010 운영 적용 완료. 운영 DB에서 `catalog_sources.auto_publish`의 기본값(false) 확인과 태그가 남았다 |
 | 2C | 3 | 3-1~3-4 완료. 3-5, 3-6, 3-7이 남았다 |
 | 2D | 6, 7 | 시작 전 |
 | 2C | 4~7 | 시작 전(단계 5는 2C-H가 번들 JSON으로 일부 구현했다) |
 
 **3-5의 설계 메모**: 계획의 '저장 비교와 성능' 절(UC21~UC23), J1~J4 API 표, 'comparisons'·'comparison_runs' 테이블 설명을 따른다. 다음 마이그레이션 번호는 0011이다(계획 문서는 0009로 적었으나, 0009·0010은 이미 사용했다). 비교 종류·비교 가능성·금액 차이는 3-4의 `src/domain/platform/comparisons/comparison.ts`를 사용하고, 실행의 가격 참조와 비교 기준은 `fork-with-new-prices.ts`의 `comparisonFactsOf`로 만든다. 요청 종류와 실제 변경이 다르면 `requestedKindIssues`의 KIND_MISMATCH로 422를 반환한다. 저장 결과는 불변이며, 조회할 때 다시 계산하지 않는다.
 
-**3-3·3-4에서 남긴 후속 작업**: 첫째, 로그인 기능이 있는 배포에서 문맥 막대의 `contractAccess`는 항상 signed_in이다. 로그인 세션 상태를 전달하는 작업은 3-6 화면 작업에서 함께 처리한다. 둘째, 기준정보 버전의 GPU 기본 처리량(gpuSizing) 변화는 비가격 fingerprint에 포함되지 않는다. 셋째, 운영의 `NEXT_PUBLIC_CATALOG_MODE` 전환(Task 3.21)은 아래 운영 기록을 확인한다.
+**3-3·3-4에서 남긴 후속 작업**: 첫째, 로그인 기능이 있는 배포에서 문맥 막대의 `contractAccess`는 항상 signed_in이다. 로그인 세션 상태를 전달하는 작업은 3-6 화면 작업에서 함께 처리한다. 둘째, 기준정보 버전의 GPU 기본 처리량(gpuSizing) 변화는 비가격 fingerprint에 포함되지 않는다. 셋째, 운영의 `NEXT_PUBLIC_CATALOG_MODE`는 http로 전환했다(아래 운영 기록). Task 3.21의 나머지(가격 발행에서 새 견적·저장·복제·비교까지의 운영 확인)는 Production 로그인 설정 뒤에 수행한다.
 
 **품질 기록(c033b64)**: 품질 명령 11개가 통과했다. 테스트 파일 367개와 테스트 3,992개, 공개 E2E 236개, 플랫폼 E2E 35개를 확인했다. 첫 실행에서 `src/application`의 분기 커버리지가 89.79%로 기준(90%)에 미달해, 3-4의 가격 갱신 복제에 분기 테스트 4개를 추가하고 도달할 수 없는 분기를 제거했다. `pnpm audit --prod`는 알려진 취약점이 없다.
+
+**운영 기록(2026-09-30)**: 2026-09-30 사용자 승인으로 main을 e6b342d로 반영했다. 운영 배포(dpl 주소 ai-cost-dashboard-6w615sivc)는 Ready이고, 빌드가 운영 DB에 0009_vendor_price_dimensions와 0010_auto_publish_policy를 새로 적용했으며, 기존 공개 포인터를 유지했다. `/api/health`는 database=ok, region=sin1, commit=e6b342d를 반환했다. 공개 화면 8개와 가격 조회 API 2개가 200이고, P2는 `public, max-age=31536000, immutable`로 원문과 해시를 반환하며, 없는 버전은 404다. 1920×1080에서 요약·하드웨어 비교·모델 성능 비교·보고서 화면의 가로 넘침과 콘솔 오류가 없었다. 다음으로 운영 P2 자료를 HTTP 어댑터로 읽어 해시 검증과 번들과 같은 계산 키를 확인한 뒤, Production에 `NEXT_PUBLIC_CATALOG_MODE=http`를 등록하고 같은 커밋을 재배포했다(ai-cost-dashboard-1vmyxpcfv, Ready). 재배포 뒤 첫 화면은 A2(현재 버전), P2(발행 자료), P1(철회 포함 목록)을 조회했고, 계산 실행 ID는 번들 방식과 같은 run-4eba08f4b9039d80이다. 운영 확인 뒤 태그 11개를 push했다. phase2c-h1~h3은 c432260, phase2c-h4는 1234f69, phase2c-h5는 9562445, phase2c-h6은 2dac342, phase2c-h7은 74ca3ef이고, phase2d-1은 e72bbae, phase2d-2는 9adef51, phase2d-3은 b4f76cb, phase2d-4는 80558b9다.
 
 **사용자 확인이 남은 작업**: Production의 Clerk 공개 키·비밀 키·관리자 이메일 등록은 사용자가 직접 수행한다. 따라서 2B 단계 2~7, 2C 단계 1~2, 2D 단계 5의 운영 기능 확인과 해당 태그는 Production 로그인 설정 뒤에 진행한다. 백업 주기·보관 위치, WAF 규칙 게시, 실제 Google 로그인, Windows 내레이터 확인도 3.3절대로 남아 있다.
 
