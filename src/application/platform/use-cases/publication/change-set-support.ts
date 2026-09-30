@@ -125,6 +125,7 @@ function candidateValue(payload: PriceCandidatePayload, evidenceId: string): Pri
     effectiveDateStatus: payload.effectiveDateStatus,
     evidenceIds: [evidenceId],
     conversionFxRevisionId: null,
+    ...(payload.market === undefined ? {} : { market: payload.market }),
   }
 }
 

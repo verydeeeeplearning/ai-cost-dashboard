@@ -1,5 +1,6 @@
 import { lookup as dnsLookup } from 'node:dns/promises'
 import { isIP } from 'node:net'
+import { SourceConnectorError } from '@/application/platform/ports/source-connector'
 
 /** 요청 1건의 제한 시간(20초)이다. 응답 머리글과 본문 읽기를 모두 포함한다. */
 export const SOURCE_REQUEST_TIMEOUT_MS = 20_000
@@ -42,16 +43,18 @@ export type SourceHttpErrorCode =
  * 외부 출처 요청의 실패다. 메시지와 필드는 이 모듈이 만든 문장과 안전한 주소(origin과 경로)만 포함하고, 응답 본문,
  * 원래 오류 메시지, 인증 키, 쿼리 문자열을 포함하지 않는다.
  */
-export class SourceHttpError extends Error {
+export class SourceHttpError extends SourceConnectorError {
+  declare readonly code: SourceHttpErrorCode
+
   constructor(
-    readonly code: SourceHttpErrorCode,
+    code: SourceHttpErrorCode,
     message: string,
     readonly url: string,
-    readonly retryable: boolean,
+    retryable: boolean,
     readonly status?: number,
     readonly retryAfterSeconds?: number,
   ) {
-    super(message)
+    super(code, message, retryable)
     this.name = 'SourceHttpError'
   }
 }

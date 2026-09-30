@@ -1,3 +1,6 @@
+import type { PriceMarketInput } from '@/domain/value-objects/vendor-price-key'
+import type { CandidateIssue } from './ingestion'
+
 /** 가격 파일의 필드다. CSV는 snake_case 머리글, JSON은 같은 이름의 camelCase 필드를 사용한다. */
 export const PRICE_FILE_FIELDS = [
   'provider',
@@ -36,6 +39,21 @@ export interface RawPriceRow {
   /** CSV는 행이 시작하는 파일의 줄 번호, JSON은 prices 배열의 순서(1부터)다. */
   readonly rowNumber: number
   readonly values: Readonly<Record<PriceFileField, string>>
+}
+
+/**
+ * 외부 출처 커넥터가 만드는 가격 행이다(2C 4-2). 파일 필드 밖의 구조화된 값은 커넥터가 원문에서 직접 읽은 값만
+ * 넣는다. sourceIssues는 커넥터가 원문 구조에서 확인한 문제이고, location은 원문 안의 위치(예를 들어
+ * data[3].pricing.prompt)다.
+ */
+export interface SourcePriceRow extends RawPriceRow {
+  /** 구성 단위(예를 들어 VM 1대)에 들어 있는 GPU 수다. */
+  readonly gpusPerUnit?: string
+  /** 구성 단위 1개의 약정 전체 선납액이다. */
+  readonly upfrontAmount?: string
+  readonly market?: PriceMarketInput
+  readonly sourceIssues?: readonly CandidateIssue[]
+  readonly location?: string
 }
 
 /** 파일 구조는 읽었지만 행 하나를 읽을 수 없는 경우다. */

@@ -1811,15 +1811,15 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 
 **RED**
 
-- [ ] Test 4.4: `test/unit/infrastructure/ingestion/openrouter-connector.test.ts`·`azure-prices-connector.test.ts`. 가격 단위·무료·조건·채널·리전·Consumption·예약·페이지·중복·빈 응답을 검증한다.
+- [x] Test 4.4: `test/unit/infrastructure/ingestion/openrouter-connector.test.ts`·`azure-prices-connector.test.ts`. 가격 단위·무료·조건·채널·리전·Consumption·예약·페이지·중복·빈 응답을 검증한다.
 
 **GREEN**
 
-- [ ] Task 4.5: 두 SourceConnector를 추가하고, typed 후보와 safe 근거 DTO를 반환한다. OpenRouter 가격을 직접 API 가격으로 재표기하지 않는다.
+- [x] Task 4.5: 두 SourceConnector를 추가하고, typed 후보와 safe 근거 DTO를 반환한다. OpenRouter 가격을 직접 API 가격으로 재표기하지 않는다.
 
 **REFACTOR**
 
-- [ ] Task 4.6: UC46의 단위·모델·조건 해석을 공유하고, 필수 의미가 바뀐 응답은 보류한다.
+- [x] Task 4.6: UC46의 단위·모델·조건 해석을 공유하고, 필수 의미가 바뀐 응답은 보류한다.
 
 #### 4-3 AWS Price List 어댑터
 
@@ -2756,3 +2756,7 @@ Overall: 14%(29/210). 계획 작성과 외부 공개 문서 조사는 구현 체
 - 4-1 GREEN(Task 4.2): `src/infrastructure/ingestion/http/source-http-client.ts`의 `SourceHttpClient`는 등록 출처 1개만 요청하고, `redirect: 'manual'`, 20초 AbortController, 스트림 단위 5MiB 검사를 적용한다. 실패는 `SourceHttpError`(코드, retryable, status, Retry-After 초)이며, 스스로 반복 요청하지 않는다. 메시지와 주소는 origin과 경로만 포함하고, 응답 본문, 원래 오류 메시지, 쿼리, 키를 포함하지 않는다. 근거 메타데이터는 content-type, etag, last-modified, date만 보관하고, 비밀 값을 포함한 머리글 값은 제외한다.
 - 4-1 GREEN(10진 원문): 계획의 후보 패키지 `lossless-json`은 추가하지 않았다. 대신 Node 22의 `JSON.parse` 원문 접근(reviver의 `context.source`)으로 모든 숫자를 `LosslessNumber(raw)`로 반환한다. 따라서 '0.10000000000000001', '1e6', 20자리 정수를 원래 표기로 보존하고, 12자리 한도 검사(GT13)는 기존 Decimal 해석이 담당한다. 실행 환경이 원문 접근을 지원하지 않으면 값을 추정하지 않고 오류로 처리한다.
 - 4-1 REFACTOR(Task 4.3): 요청 범위와 키 참조는 서버 등록부 `src/infrastructure/ingestion/source-registry.ts`에서만 정한다. 출처 행의 `connectorType`은 등록부의 키로만 사용하므로, DB 행, 사용자 입력, 외부 응답은 origin, 경로, 서버 환경 변수를 선택하지 못한다. 등록부는 우선 `openrouter-models`, `azure-retail-prices` 2개이며, 공식 가격 페이지와 AWS는 4-3, 4-4에서 추가한다. 키 환경 변수가 없으면 요청 전에 `SOURCE_NOT_CONFIGURED`로 거부한다.
+- 4-2 RED: `openrouter-connector.test.ts`(11개)와 `azure-prices-connector.test.ts`(24개)는 수집 포트(`source-connector`)가 없어 불러오기 단계에서 실패했고, `normalize-price-record-extras.test.ts`는 9개가 실패했다. 실패 내용은 GPU 수·선납액 조건 누락, 선납 예약의 0원 경고, 시장 차원·원문 문제의 미반영이다. fixture는 공개 문서의 응답 형식과 합성 값으로 작성했고, 실제 가격 숫자를 기대값으로 고정하지 않았다.
+- 4-2 GREEN(Task 4.5): 수집 포트 `SourceConnector.fetchPage(cursor)`는 원문 근거, 정규화 전 행(`SourcePriceRow`), 제외 항목, 다음 커서를 반환하고, 구조가 필수 의미와 다르면 `SourceConnectorError`(SOURCE_STRUCTURE_CHANGED, SOURCE_EMPTY_RESPONSE, SOURCE_PAGE_LOOP, SOURCE_CURSOR_INVALID)를 던진다. `SourceHttpError`는 이 오류를 상속하므로 HTTP 실패도 같은 코드 체계로 실행에 기록한다. OpenRouter 어댑터는 공급업체 OpenRouter, 채널 openrouter, 판매 경로 aggregator로 기록하고, 모델 제작사의 직접 API 가격으로 표기하지 않는다. 단위는 원문대로 1토큰(요청은 1요청)이며, 요청마다 가격이 달라지는 모델(-1)은 VARIABLE_PRICE로 제외한다. 계산에 사용하지 않는 공개 항목(image, web_search 등)은 행을 만들지 않고, 알 수 없는 항목은 원래 이름의 행으로 남겨 정규화가 PRICE_UNIT_UNKNOWN으로 막는다.
+- 4-2 GREEN(Azure): 첫 페이지는 등록부의 서비스, GPU SKU 5개, 리전 4개(eastus, eastus2, koreacentral, southeastasia)만 필터로 요청하고, 다음 페이지 주소는 등록 origin과 경로만 허용한다(`:443` 표기는 같은 origin으로 정규화한다). Consumption은 VM 1대의 시간당 가격이며, GPU 수는 등록부의 SKU 사양을 `gpusPerUnit` 조건으로 기록하고 GPU 1개 가격으로 나누지 않는다. 예약은 약정 기간 전체 금액을 `upfrontAmount`로, 시간당 요금을 0으로 기록하며 시간당 금액 환산은 2D 7-3에서 다룬다. Windows, Spot, Low Priority, DevTest, 주 미터가 아닌 리전은 제외 사유만 기록하고, USD가 아닌 가격, 시간 단위가 아닌 Consumption, 알 수 없는 예약 기간은 행을 남기되 발행을 막는다.
+- 4-2 REFACTOR(Task 4.6): 두 어댑터는 파일 입력과 같은 정규화(UC46, `normalizePriceRow`)를 사용한다. 정규화는 수집 행의 `gpusPerUnit`, `upfrontAmount`, 시장 차원(`market`), 원문 문제(`sourceIssues`)를 받아 가격 조건과 논리 키(`:gpu8`, `:upfront`, 기본값이 아닌 시장 차원)에 반영하고, 시장 차원은 원래 입력만 원문에 기록한다. 따라서 기존 파일 후보의 논리 키와 내용 해시는 바뀌지 않는다. 변경 세트는 후보의 시장 차원을 가격 개정에 전달한다. 같은 항목이 같은 값으로 반복되면 1번만 쓰고(DUPLICATE_ROW), 값이 다르면 모든 행을 SOURCE_DUPLICATE_ROW로 막는 규칙은 `source-rows.ts`에 두어 두 어댑터가 함께 사용한다.
