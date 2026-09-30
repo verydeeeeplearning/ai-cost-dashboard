@@ -53,7 +53,9 @@ class FakeReader implements PublishedBenchmarkReader {
     filter: Parameters<PublishedBenchmarkReader['listReleaseCurves']>[1],
   ) {
     this.filters.push({ releaseId, ...filter })
-    return releaseId === RELEASE ? { items: [curve], nextCursor: null } : null
+    return releaseId === RELEASE
+      ? { items: [curve], nextCursor: null, publishedAt: '2026-09-30T00:00:00.000Z' }
+      : null
   }
   async findReleaseCurve(releaseId: string, revisionId: string) {
     return releaseId === RELEASE && revisionId === curve.id ? curve : null

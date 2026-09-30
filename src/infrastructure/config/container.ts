@@ -46,6 +46,7 @@ import {
   createBundledGpuPriceRepository,
   createBundledModelPerformanceRepository,
 } from '@/infrastructure/reference-data/bundled-benchmarks'
+import { HttpBenchmarkRepository } from '@/infrastructure/reference-data/http-benchmark-repository'
 import {
   BundledCompanionData,
   BundledCurrentData,
@@ -125,7 +126,13 @@ export function createContainer(options: ContainerOptions = {}): Container {
       : null
   const referenceData = published ?? bundledReleases
   const catalogs = published ?? bundledCatalogs
-  const benchmarks = createBundledBenchmarkRepository()
+  const bundledBenchmarks = createBundledBenchmarkRepository()
+  const fetchJson = options.fetchJson ?? sameOriginJsonFetcher
+  const httpCurrent =
+    options.catalogMode === 'http' ? new HttpCurrentDataRepository(fetchJson) : null
+  // HTTP 배포는 공개 발행 릴리스의 성능 스냅숏(K4)도 읽는다(2C 5-7). 번들 방식은 번들 스냅숏만 사용한다.
+  const benchmarks =
+    httpCurrent === null ? bundledBenchmarks : new HttpBenchmarkRepository(fetchJson, httpCurrent)
   const candidates = createBundledCandidateRepository()
   // 하드웨어 대안이 있는 시나리오만 벤치마크 스냅숏을 불러온다. 하드웨어 대안이 없으면, 스냅숏을 조회하지 않는다.
   const dependencies = { referenceData, hasher: new Sha256Hasher(), benchmarks, candidates }
@@ -180,13 +187,10 @@ export function createContainer(options: ContainerOptions = {}): Container {
     }),
     previewPriceImpact: new PreviewPriceImpact(dependencies),
     resolveCurrentDataBundle: new ResolveCurrentDataBundle({
-      current:
-        options.catalogMode === 'http'
-          ? new HttpCurrentDataRepository(options.fetchJson ?? sameOriginJsonFetcher)
-          : bundledCurrent,
+      current: httpCurrent ?? bundledCurrent,
       fallback: {
         referenceData: bundledReleases,
-        benchmarks,
+        benchmarks: bundledBenchmarks,
         gpuPrices: prices,
         modelPerformance: performance,
       },

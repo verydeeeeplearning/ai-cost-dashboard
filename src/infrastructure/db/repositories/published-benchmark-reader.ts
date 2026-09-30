@@ -23,6 +23,9 @@ const curveOf = (row: CurveRow): ThroughputRevision => ({
 const publicRelease = (releaseId: string) =>
   sql`exists (select 1 from reference_releases rr where rr.id=${releaseId} and rr.scope='public')`
 
+const isoOf = (value: unknown) =>
+  value instanceof Date ? value.toISOString() : new Date(String(value)).toISOString()
+
 /**
  * 공개 발행한 성능 곡선의 DB 읽기다(UC25, UC26). 공개 릴리스의 항목에 포함된 throughput 개정만 반환하고, 조직 범위
  * 릴리스와 항목에 연결하지 않은 개정은 반환하지 않는다.
@@ -40,8 +43,14 @@ export class DbPublishedBenchmarkReader implements PublishedBenchmarkReader {
   }
 
   async listReleaseCurves(releaseId: string, filter: BenchmarkCurveFilter) {
-    const exists = await this.database.execute(sql`select ${publicRelease(releaseId)} as found`)
-    if ((exists.rows[0] as { found: boolean } | undefined)?.found !== true) return null
+    const release = await this.database.execute(
+      // 번들 적재 릴리스는 발행 기록이 없으므로 적재 시각을 사용한다.
+      sql`select coalesce(m.published_at, rr.loaded_at) as published_at from reference_releases rr
+        left join catalog_release_manifests m on m.release_id=rr.id
+        where rr.id=${releaseId} and rr.scope='public'`,
+    )
+    const published = release.rows[0] as { published_at: unknown } | undefined
+    if (published === undefined) return null
     const after = filter.cursor === undefined ? null : String(decodePageCursor(filter.cursor, 1)[0])
     const result = await this.database.execute(sql`select r.id, r.content_hash, r.payload
       from catalog_release_items i join reference_revisions r on r.id=i.revision_id
@@ -55,6 +64,7 @@ export class DbPublishedBenchmarkReader implements PublishedBenchmarkReader {
     const last = items.at(-1)
     return {
       items,
+      publishedAt: isoOf(published.published_at),
       nextCursor:
         rows.length > filter.limit && last !== undefined
           ? encodePageCursor([last.logicalKey])

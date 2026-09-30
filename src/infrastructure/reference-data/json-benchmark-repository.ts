@@ -25,6 +25,12 @@ import {
 export type SnapshotLoaders = Readonly<Record<string, () => Promise<unknown>>>
 
 /**
+ * 불러오기 목록에 없는 스냅숏 ID의 JSON을 읽는 함수를 정한다. 발행 릴리스로 만든 스냅숏처럼 ID를 미리 알 수 없는
+ * 스냅숏에 사용하고, 다루지 않는 ID이면 undefined를 반환한다.
+ */
+export type SnapshotResolver = (snapshotId: string) => (() => Promise<unknown>) | undefined
+
+/**
  * 저장소에 포함한 벤치마크 스냅숏 JSON을 제공한다. 처음 읽을 때 구조, 곡선 ID, 곡선 규칙(응답 속도가 높을수록
  * 처리량이 같거나 낮음), 하드웨어 목록을 검사하고, 위반하면, REFERENCE_DATA_INVALID 오류로 거부한다. 파일을 불러오지
  * 못한 요청은 결과를 보관하지 않고 다음 요청에서 다시 불러온다. 또한 불러오기 목록에 없는 스냅숏 ID는 캐시에 넣기 전에
@@ -39,10 +45,11 @@ export class JsonBenchmarkRepository implements BenchmarkRepository {
     private readonly loaders: SnapshotLoaders,
     private readonly latestSnapshotId: string,
     private readonly summaryLoaders: SnapshotLoaders = {},
+    private readonly resolve: SnapshotResolver = () => undefined,
   ) {}
 
   getSnapshot(snapshotId: string = this.latestSnapshotId): Promise<BenchmarkSnapshot> {
-    const load = loaderOf(this.loaders, snapshotId)
+    const load = loaderOf(this.loaders, snapshotId) ?? this.resolve(snapshotId)
     if (load === undefined) {
       return notFound(snapshotId)
     }
@@ -50,7 +57,10 @@ export class JsonBenchmarkRepository implements BenchmarkRepository {
   }
 
   getSummary(snapshotId: string = this.latestSnapshotId): Promise<BenchmarkSummary> {
-    if (loaderOf(this.loaders, snapshotId) === undefined) {
+    if (
+      loaderOf(this.loaders, snapshotId) === undefined &&
+      this.resolve(snapshotId) === undefined
+    ) {
       return notFound(snapshotId)
     }
     return cachedRead(this.summaries, snapshotId, () => {
@@ -75,7 +85,10 @@ function notFound(snapshotId: string): Promise<never> {
   )
 }
 
-/** 읽기 결과를 보관한다. 파일을 불러오지 못한 요청은 결과를 삭제해 다음 요청에서 다시 불러온다. */
+/**
+ * 읽기 결과를 보관한다. 파일을 불러오지 못한 요청과 찾지 못한 스냅숏은 결과를 삭제해 다음 요청에서 다시 불러온다. 따라서
+ * 임의의 스냅숏 ID가 캐시를 늘리지 않는다.
+ */
 function cachedRead<T>(
   cache: Map<string, Promise<T>>,
   snapshotId: string,
@@ -88,7 +101,10 @@ function cachedRead<T>(
   const reading = read()
   cache.set(snapshotId, reading)
   reading.catch((error: unknown) => {
-    if (error instanceof ApplicationError && error.code === 'REFERENCE_DATA_UNAVAILABLE') {
+    if (
+      error instanceof ApplicationError &&
+      (error.code === 'REFERENCE_DATA_UNAVAILABLE' || error.code === 'BENCHMARK_SNAPSHOT_NOT_FOUND')
+    ) {
       cache.delete(snapshotId)
     }
   })
@@ -133,7 +149,9 @@ async function readSnapshot(
   let content: unknown
   try {
     content = await load()
-  } catch {
+  } catch (error) {
+    // 동적 불러오기(SnapshotResolver)가 판단한 '스냅숏 없음'과 조회 장애는 그대로 전달한다.
+    if (error instanceof ApplicationError) throw error
     throw new ApplicationError(
       'REFERENCE_DATA_UNAVAILABLE',
       `벤치마크 스냅숏 파일을 불러오지 못했다: ${snapshotId}`,
@@ -241,6 +259,7 @@ function toCurve(curve: BenchmarkSnapshotDocument['curves'][number]): SnapshotCu
     key,
     ...(curve.image === undefined ? {} : { image: curve.image }),
     ...(curve.runUrl === undefined ? {} : { runUrl: curve.runUrl }),
+    ...(curve.revisionId === undefined ? {} : { revisionId: curve.revisionId }),
     points,
     dominatedCount: curve.dominatedCount,
     reducedCount: curve.reducedCount,

@@ -52,6 +52,8 @@ export interface SnapshotCurve {
   readonly dominatedCount: number
   /** 측정점 수 한도를 넘어 줄인 측정점 수다. */
   readonly reducedCount: number
+  /** 발행한 성능 개정의 ID다. 발행 릴리스로 만든 스냅숏의 곡선에만 있다(2C 5-7). */
+  readonly revisionId?: string
 }
 
 /** 제외한 측정 행 수다. reason은 제외 사유 코드다. */

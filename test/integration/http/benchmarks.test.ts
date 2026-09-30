@@ -1,7 +1,13 @@
 import { randomUUID } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { DbPublishedBenchmarkReader } from '@/infrastructure/db/repositories/published-benchmark-reader'
-import { createServerContainer } from '@/infrastructure/config/server-container'
+import {
+  createServerContainer,
+  type ServerContainer,
+} from '@/infrastructure/config/server-container'
+import { LATEST_BENCHMARK_SNAPSHOT_ID } from '@/infrastructure/reference-data/bundled-benchmarks'
+import { ReleaseBenchmarkRepository } from '@/infrastructure/reference-data/release-benchmark-snapshots'
+import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { createBenchmarkRoutes } from '@/infrastructure/http/routes/benchmarks-api'
 import { callRoute } from '../../support/http'
 import {
@@ -17,6 +23,7 @@ describe('발행 성능 곡선 조회·선택 API(K1~K3, 2C 5-6)', () => {
   let routes: ReturnType<typeof createBenchmarkRoutes>
   let releaseId: string
   let revisionId: string
+  let container: ServerContainer
 
   beforeEach(async () => {
     fixture = await createThroughputFixture()
@@ -29,13 +36,15 @@ describe('발행 성능 곡선 조회·선택 API(K1~K3, 2C 5-6)', () => {
         `select id from reference_revisions where kind='throughput'`,
       )
     ).rows[0]!.id
-    const container = createServerContainer(
+    container = createServerContainer(
       { DATABASE_URL: 'postgresql://postgres@localhost:5433/postgres?sslmode=disable' },
       { database: fixture.database.db, log: () => undefined },
     )
+    const reader = new DbPublishedBenchmarkReader(fixture.database.db)
     routes = createBenchmarkRoutes({
       routes: container.routes,
-      reader: new DbPublishedBenchmarkReader(fixture.database.db),
+      reader,
+      snapshots: new ReleaseBenchmarkRepository({ reader, hasher: new Sha256Hasher() }),
     })
   })
   afterEach(async () => fixture.database.close())
@@ -165,5 +174,44 @@ describe('발행 성능 곡선 조회·선택 API(K1~K3, 2C 5-6)', () => {
     expect([outOfRange.status, extra.status]).toEqual([422, 422])
     const after = await fixture.database.client.query('select count(*)::int as n from audit_events')
     expect(after.rows).toEqual(before.rows)
+  })
+
+  it('K4는 공개 릴리스의 성능 곡선을 스냅숏 JSON으로 반환하고, 번들·없는 스냅숏은 404다', async () => {
+    // Arrange
+    const snapshotId = `release-${releaseId}`
+
+    // Act
+    const found = await callRoute(routes.K4, get(`/api/benchmarks/snapshots/${snapshotId}`), {
+      snapshotId,
+    })
+    const bundled = await callRoute(routes.K4, get('/api/benchmarks/snapshots/x'), {
+      snapshotId: LATEST_BENCHMARK_SNAPSHOT_ID,
+    })
+    const malformed = await callRoute(routes.K4, get('/api/benchmarks/snapshots/x'), {
+      snapshotId: 'release-Bad_ID',
+    })
+
+    // Assert
+    expect(found.status).toBe(200)
+    expect(found.headers.get('cache-control')).toBe('public, max-age=31536000, immutable')
+    expect(found.body).toMatchObject({
+      schemaVersion: 1,
+      snapshotId,
+      curves: [{ revisionId, model: 'minimaxm3', hardwareId: 'b200' }],
+    })
+    expect([bundled.status, malformed.status]).toEqual([404, 404])
+  })
+
+  it('서버 구성은 현재 자료 묶음과 저장 개정본 계산에 곡선이 있는 공개 현재 버전의 스냅숏을 사용한다', async () => {
+    // Act
+    const current = await container.catalog!.getCurrentCatalog.execute()
+    const latest = await container.hardware.benchmarks.getSnapshot()
+    const bundled = await container.hardware.benchmarks.getSnapshot(LATEST_BENCHMARK_SNAPSHOT_ID)
+
+    // Assert
+    expect(current.data.benchmarkSnapshotId).toBe(`release-${releaseId}`)
+    expect(latest.snapshotId).toBe(`release-${releaseId}`)
+    expect(latest.curves.map((curve) => curve.revisionId)).toEqual([revisionId])
+    expect(bundled.snapshotId).toBe(LATEST_BENCHMARK_SNAPSHOT_ID)
   })
 })

@@ -31,6 +31,8 @@ import {
   createBundledCandidateRepository,
 } from '@/infrastructure/reference-data/bundled-benchmarks'
 import { BundledCompanionData } from '@/infrastructure/reference-data/current-data'
+import { ReleaseBenchmarkRepository } from '@/infrastructure/reference-data/release-benchmark-snapshots'
+import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
 
 /** 서버의 유스케이스와 Route Handler 공통 처리 함수의 의존성이다. */
@@ -45,10 +47,13 @@ export interface ServerContainer {
   ) => CatalogRepositories | null
   readonly identity: (unitOfWork: UnitOfWork<IdentityTransactionalPorts>) => ServerIdentity
   /**
-   * 하드웨어 대안(형식 4)의 번들 벤치마크 스냅숏과 자체 운영 후보 모델이다. 저장 개정본의 계산이 브라우저 앱과 같은
-   * 스냅숏을 사용하므로, 같은 입력은 같은 결과를 만든다.
+   * 하드웨어 대안(형식 4)의 벤치마크 스냅숏과 자체 운영 후보 모델이다. DB가 있으면 번들 스냅숏과 공개 발행 릴리스의
+   * 스냅숏(release-<릴리스 ID>)을 함께 제공한다(2C 5-7). 저장 개정본의 계산이 브라우저 앱과 같은 스냅숏을
+   * 사용하므로, 같은 입력은 같은 결과를 만든다.
    */
   readonly hardware: Required<HardwareSources>
+  /** 공개 발행 릴리스의 성능 스냅숏이다(K4). DB가 없으면 null이다. */
+  readonly releaseBenchmarks: ReleaseBenchmarkRepository | null
 }
 
 export interface ServerIdentity {
@@ -99,8 +104,15 @@ export function createServerContainer(
   const config = parsed.ok ? parsed.config : UNCONFIGURED
   const executor = config.database === null ? null : (options.database ?? connect(config))
   const repositories = selectCatalogRepositories(executor)
+  const releaseBenchmarks =
+    repositories === null
+      ? null
+      : new ReleaseBenchmarkRepository({
+          reader: repositories.publishedBenchmarks,
+          hasher: new Sha256Hasher(),
+        })
   const hardware = Object.freeze({
-    benchmarks: createBundledBenchmarkRepository(),
+    benchmarks: releaseBenchmarks ?? createBundledBenchmarkRepository(),
     candidates: createBundledCandidateRepository(),
   })
   const catalog: ServerCatalog | null =
@@ -110,7 +122,7 @@ export function createServerContainer(
           ...repositories,
           getCurrentCatalog: new GetCurrentCatalog({
             ...repositories,
-            companions: new BundledCompanionData(),
+            companions: new BundledCompanionData(() => releaseBenchmarks!.latestSnapshotId()),
           }),
           getCatalogRelease: new GetCatalogRelease(repositories),
           listModelCatalog: new ListModelCatalog({
@@ -124,6 +136,7 @@ export function createServerContainer(
     config,
     catalog,
     hardware,
+    releaseBenchmarks,
     organizationCatalog: (organizationId: string, actorUserId: string) =>
       selectCatalogRepositories(executor, {
         kind: 'organization',

@@ -26,16 +26,14 @@ export const benchmarkSnapshotSchema = z.strictObject({
     apiBaseUrl: httpsUrl,
     apiVersion: text,
     retrievedAt: calendarDate,
-    requests: z
-      .array(
-        z.strictObject({
-          url: httpsUrl,
-          bytes: count,
-          retrievedAt: text,
-          rows: count.optional(),
-        }),
-      )
-      .min(1),
+    requests: z.array(
+      z.strictObject({
+        url: httpsUrl,
+        bytes: count,
+        retrievedAt: text,
+        rows: count.optional(),
+      }),
+    ),
   }),
   models: z.array(z.strictObject({ key: text, displayName: text })).min(1),
   hardware: z
@@ -76,6 +74,10 @@ export const benchmarkSnapshotSchema = z.strictObject({
       date: calendarDate,
       image: text.optional(),
       runUrl: httpsUrl.optional(),
+      revisionId: z
+        .string()
+        .regex(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/)
+        .optional(),
       dominatedCount: count,
       reducedCount: count,
       points: z.array(point).min(1),

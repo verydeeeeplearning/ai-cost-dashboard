@@ -17,13 +17,17 @@ export interface BenchmarkCurveFilter {
 export interface PublishedBenchmarkReader {
   /** 공개 현재 버전이다. 아직 발행한 버전이 없으면 null이다. */
   currentPublicReleaseId(): Promise<string | null>
-  /** 공개 발행 릴리스의 곡선을 논리 키 순서로 반환한다. 공개 발행 릴리스가 아니면 null이다. */
+  /**
+   * 공개 발행 릴리스의 곡선을 논리 키 순서로 반환한다. publishedAt은 릴리스의 발행 시각(ISO 8601)이다. 공개 발행
+   * 릴리스가 아니면 null이다.
+   */
   listReleaseCurves(
     releaseId: string,
     filter: BenchmarkCurveFilter,
   ): Promise<{
     readonly items: readonly ThroughputRevision[]
     readonly nextCursor: string | null
+    readonly publishedAt: string
   } | null>
   /** 공개 발행 릴리스에 포함된 곡선이다. 릴리스에 없으면 null이다. */
   findReleaseCurve(releaseId: string, revisionId: string): Promise<ThroughputRevision | null>

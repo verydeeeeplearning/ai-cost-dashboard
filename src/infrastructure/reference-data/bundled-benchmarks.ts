@@ -1,4 +1,8 @@
-import { JsonBenchmarkRepository, type SnapshotLoaders } from './json-benchmark-repository'
+import {
+  JsonBenchmarkRepository,
+  type SnapshotLoaders,
+  type SnapshotResolver,
+} from './json-benchmark-repository'
 import { JsonCandidateModelRepository } from './json-candidate-model-repository'
 import { JsonGpuPriceCatalogRepository } from './json-gpu-price-catalog-repository'
 import { JsonModelPerformanceRepository } from './json-model-performance-repository'
@@ -27,14 +31,25 @@ const SUMMARY_LOADERS: SnapshotLoaders = {
 /**
  * 번들 벤치마크 스냅숏 저장소를 만든다. 스냅숏 JSON은 크기가 크므로(약 270KB, gzip 약 40KB) 정적으로 가져오지 않고,
  * 처음 조회할 때 동적으로 불러온다. 또한 모델 목록 화면은 요약 JSON(약 2KB)만 불러오므로, 스냅숏 전체는 하드웨어
- * 비교 화면과 하드웨어 대안의 계산에서만 내려받는다.
+ * 비교 화면과 하드웨어 대안의 계산에서만 내려받는다. resolve는 발행 릴리스 스냅숏처럼 번들에 없는 스냅숏을 읽는다.
  */
-export function createBundledBenchmarkRepository(): JsonBenchmarkRepository {
+export function createBundledBenchmarkRepository(
+  resolve?: SnapshotResolver,
+): JsonBenchmarkRepository {
   return new JsonBenchmarkRepository(
     SNAPSHOT_LOADERS,
     LATEST_BENCHMARK_SNAPSHOT_ID,
     SUMMARY_LOADERS,
+    resolve,
   )
+}
+
+/**
+ * 번들 최신 스냅숏의 JSON 원문이다. 발행 릴리스 스냅숏은 이 원문의 모델, 하드웨어, 측정 시나리오, 출처 이름을
+ * 사용한다.
+ */
+export function loadLatestBundledSnapshotDocument(): Promise<unknown> {
+  return SNAPSHOT_LOADERS[LATEST_BENCHMARK_SNAPSHOT_ID]!()
 }
 
 /** 번들 자체 운영 후보 모델 저장소를 만든다. 후보 목록도 처음 조회할 때 동적으로 불러온다. */
