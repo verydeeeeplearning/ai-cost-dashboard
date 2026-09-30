@@ -1,0 +1,31 @@
+import type { CatalogSourceRecord } from '@/application/platform/ports/ingestion'
+import type {
+  SourceConnector,
+  SourceConnectorResolver,
+} from '@/application/platform/ports/source-connector'
+import { AzurePricesConnector } from './azure/azure-prices-connector'
+import { SourceHttpClient, type SourceHttpClientOptions } from './http/source-http-client'
+import { OpenRouterConnector } from './openrouter/openrouter-connector'
+import { sourceEndpointOf } from './source-registry'
+
+const FACTORIES: Readonly<Record<string, (http: SourceHttpClient) => SourceConnector>> = {
+  'openrouter-models': (http) => new OpenRouterConnector(http),
+  'azure-retail-prices': (http) => new AzurePricesConnector(http),
+}
+
+/**
+ * 출처 행의 커넥터 종류로 서버 등록부의 요청 범위와 커넥터를 만든다. 등록부에 없는 종류(파일 입력 출처 포함)는
+ * 자동 수집 대상이 아니므로 null이다.
+ */
+export class RegisteredSourceConnectors implements SourceConnectorResolver {
+  constructor(private readonly options: SourceHttpClientOptions = {}) {}
+
+  connectorFor(source: CatalogSourceRecord): SourceConnector | null {
+    const endpoint = sourceEndpointOf(source.connectorType)
+    const factory = Object.hasOwn(FACTORIES, source.connectorType)
+      ? FACTORIES[source.connectorType]
+      : undefined
+    if (endpoint === null || factory === undefined) return null
+    return factory(new SourceHttpClient(endpoint, this.options))
+  }
+}

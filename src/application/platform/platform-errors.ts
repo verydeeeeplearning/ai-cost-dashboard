@@ -59,6 +59,8 @@ export type PlatformErrorCode =
   | 'CONTRACT_BASE_MISMATCH'
   | 'PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN'
   | 'IDENTITY_PROVIDER_UNAVAILABLE'
+  | 'INGESTION_RUN_IN_PROGRESS'
+  | 'INGESTION_NOT_RESUMABLE'
 
 export interface PlatformErrorOptions {
   /** 입력 항목별 오류다. 응답 본문의 fieldErrors가 된다. */

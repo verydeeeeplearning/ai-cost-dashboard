@@ -69,6 +69,11 @@ export interface CatalogTransactionalPorts extends ProjectTransactionalPorts {
   readonly publications: CatalogPublicationWriter
 }
 
+/** 수집 실행(UC17)은 실행·근거·후보와 감사 기록만 같은 트랜잭션에서 바꾼다. */
+export interface IngestionTransactionalPorts extends TransactionalPorts {
+  readonly ingestion: IngestionRepository
+}
+
 export interface UnitOfWork<TPorts extends TransactionalPorts = TransactionalPorts> {
   run<T>(work: (tx: TPorts) => Promise<T>): Promise<T>
 }

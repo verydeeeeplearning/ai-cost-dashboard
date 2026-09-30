@@ -1853,16 +1853,16 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 
 **RED**
 
-- [ ] Test 4.13: `test/unit/application/platform/ingestion/execute-run.test.ts`·`test/integration/db/ingestion-checkpoints.test.ts`. 중복 요청·lease 경쟁·페이지 완료 직후 종료·원문 DB 저장 실패·파서 변경·시간 초과·복구를 검증한다.
-- [ ] Test 4.14: 외부 fake fetch가 호출될 때 열린 DB 트랜잭션이 없고, cursor와 페이지 확정이 함께 유지되는지 확인한다.
+- [x] Test 4.13: `test/unit/application/platform/ingestion/execute-run.test.ts`·`test/integration/db/ingestion-checkpoints.test.ts`. 중복 요청·lease 경쟁·페이지 완료 직후 종료·원문 DB 저장 실패·파서 변경·시간 초과·복구를 검증한다.
+- [x] Test 4.14: 외부 fake fetch가 호출될 때 열린 DB 트랜잭션이 없고, cursor와 페이지 확정이 함께 유지되는지 확인한다.
 
 **GREEN**
 
-- [ ] Task 4.15: UC15·UC17·UC18을 연결한다. RunRef의 짧은 멱등 생성 뒤 외부 작업을 기다리고, 페이지별 확정과 240초 제한·partial·재개를 구현한다.
+- [x] Task 4.15: UC15·UC17·UC18을 연결한다. RunRef의 짧은 멱등 생성 뒤 외부 작업을 기다리고, 페이지별 확정과 240초 제한·partial·재개를 구현한다.
 
 **REFACTOR**
 
-- [ ] Task 4.16: 작업 ID·lease·후보 해시로 중복을 처리하고, 별도 큐·무기한 메모리 작업·응답 뒤 완료 보장을 제거한다.
+- [x] Task 4.16: 작업 ID·lease·후보 해시로 중복을 처리하고, 별도 큐·무기한 메모리 작업·응답 뒤 완료 보장을 제거한다.
 
 #### 4-6 Cron 인증·production·일일 중복
 
@@ -2760,3 +2760,7 @@ Overall: 14%(29/210). 계획 작성과 외부 공개 문서 조사는 구현 체
 - 4-2 GREEN(Task 4.5): 수집 포트 `SourceConnector.fetchPage(cursor)`는 원문 근거, 정규화 전 행(`SourcePriceRow`), 제외 항목, 다음 커서를 반환하고, 구조가 필수 의미와 다르면 `SourceConnectorError`(SOURCE_STRUCTURE_CHANGED, SOURCE_EMPTY_RESPONSE, SOURCE_PAGE_LOOP, SOURCE_CURSOR_INVALID)를 던진다. `SourceHttpError`는 이 오류를 상속하므로 HTTP 실패도 같은 코드 체계로 실행에 기록한다. OpenRouter 어댑터는 공급업체 OpenRouter, 채널 openrouter, 판매 경로 aggregator로 기록하고, 모델 제작사의 직접 API 가격으로 표기하지 않는다. 단위는 원문대로 1토큰(요청은 1요청)이며, 요청마다 가격이 달라지는 모델(-1)은 VARIABLE_PRICE로 제외한다. 계산에 사용하지 않는 공개 항목(image, web_search 등)은 행을 만들지 않고, 알 수 없는 항목은 원래 이름의 행으로 남겨 정규화가 PRICE_UNIT_UNKNOWN으로 막는다.
 - 4-2 GREEN(Azure): 첫 페이지는 등록부의 서비스, GPU SKU 5개, 리전 4개(eastus, eastus2, koreacentral, southeastasia)만 필터로 요청하고, 다음 페이지 주소는 등록 origin과 경로만 허용한다(`:443` 표기는 같은 origin으로 정규화한다). Consumption은 VM 1대의 시간당 가격이며, GPU 수는 등록부의 SKU 사양을 `gpusPerUnit` 조건으로 기록하고 GPU 1개 가격으로 나누지 않는다. 예약은 약정 기간 전체 금액을 `upfrontAmount`로, 시간당 요금을 0으로 기록하며 시간당 금액 환산은 2D 7-3에서 다룬다. Windows, Spot, Low Priority, DevTest, 주 미터가 아닌 리전은 제외 사유만 기록하고, USD가 아닌 가격, 시간 단위가 아닌 Consumption, 알 수 없는 예약 기간은 행을 남기되 발행을 막는다.
 - 4-2 REFACTOR(Task 4.6): 두 어댑터는 파일 입력과 같은 정규화(UC46, `normalizePriceRow`)를 사용한다. 정규화는 수집 행의 `gpusPerUnit`, `upfrontAmount`, 시장 차원(`market`), 원문 문제(`sourceIssues`)를 받아 가격 조건과 논리 키(`:gpu8`, `:upfront`, 기본값이 아닌 시장 차원)에 반영하고, 시장 차원은 원래 입력만 원문에 기록한다. 따라서 기존 파일 후보의 논리 키와 내용 해시는 바뀌지 않는다. 변경 세트는 후보의 시장 차원을 가격 개정에 전달한다. 같은 항목이 같은 값으로 반복되면 1번만 쓰고(DUPLICATE_ROW), 값이 다르면 모든 행을 SOURCE_DUPLICATE_ROW로 막는 규칙은 `source-rows.ts`에 두어 두 어댑터가 함께 사용한다.
+- 4-5 RED: `execute-run.test.ts`(12개)는 유스케이스 모듈이 없어 불러오기 단계에서 실패했고, `test/integration/db/ingestion-checkpoints.test.ts`(5개)는 저장소에 `acquireLease`가 없어 실패했다. 시험은 페이지별 확정, 외부 조회 중 열린 트랜잭션 0개(Test 4.14), 유효 lease 경쟁, 완료 실행 재처리 금지, 페이지 확정 직후 중단과 lease 만료 뒤 재개, 원문 저장 실패의 되돌림, 파서 변경, 시간 예산, 첫 페이지·후속 페이지 오류, lease 상실을 확인한다. UC15·UC18의 시험(`ingestion-runs.test.ts`, 14개)은 유스케이스 초안을 작성한 뒤 추가했으므로, RED 근거는 UC17과 저장소 시험이다.
+- 4-5 GREEN(Task 4.15): `ExecuteSourceRun`(UC17)은 짧은 트랜잭션에서 lease를 얻고, 트랜잭션 밖에서 페이지를 조회·정규화한 뒤 다음 트랜잭션에서 체크포인트 저장(lease 확인·연장), 원문 근거, 후보를 함께 확정한다. 시간 예산은 240초이고, 다음 페이지를 시작하려면 30초(요청 20초와 저장 시간)가 남아 있어야 하며, 부족하면 확정한 페이지까지 partial(TIME_BUDGET_EXCEEDED)로 종료한다. lease는 60초이며 페이지를 확정할 때마다 연장한다. 커넥터 오류는 첫 페이지이면 failed, 확정한 페이지가 있으면 partial이고, 예상하지 못한 오류는 메시지를 저장하지 않고 SOURCE_UNEXPECTED_ERROR로 기록한다. `CreateIngestionRun`(UC15)은 출처·범위·파서 버전·요청 구분(멱등 키 또는 UTC 예약 날짜)으로 실행 키를 만들고, `ResumeSourceRun`(UC18)은 완료 실행을 다시 처리하지 않으며, 재시도할 수 없는 오류·파서 변경·비활성 출처는 INGESTION_NOT_RESUMABLE(409)로 거부한다. 유효 lease는 INGESTION_RUN_IN_PROGRESS(409)다.
+- 4-5 GREEN(저장소): `acquireLease`는 완료하지 않았고 lease가 없거나 만료한 실행만 running으로 바꾸며, partial·failed 실행의 완료 시각을 지운다. `commitCheckpoint`는 같은 lease 토큰이 유효할 때만 커서와 개수를 저장하고, `finishRun`은 lease 토큰을 주면 같은 lease의 실행만 종료한다. 마이그레이션은 추가하지 않았다(0008의 cursor·lease 열을 사용한다). 감사 동작 `ingestion.completed/partial/failed/resumed`를 추가했다.
+- 4-5 REFACTOR(Task 4.16): 중복 요청은 실행 키, 동시 실행은 lease, 같은 후보는 기존 후보 해시(실행·종류·논리 키·내용 해시의 고유 제약)로 처리한다. 별도 큐, 응답 뒤 계속 실행하는 메모리 작업, waitUntil 완료 보장은 사용하지 않는다. 유스케이스는 수집 전용 트랜잭션 포트(`IngestionTransactionalPorts`)에만 의존하고, 커넥터는 서버 등록부(`RegisteredSourceConnectors`)가 출처 행의 커넥터 종류로 만든다. 시험의 메모리 저장소는 `test/support/ingestion-fakes.ts`로 옮겼다. I2·I5 HTTP 경로와 구성 루트 연결은 4-6에서 Cron(I6)과 함께 추가한다.

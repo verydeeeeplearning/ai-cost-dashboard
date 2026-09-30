@@ -7,6 +7,8 @@ import type {
   IngestionRepository,
   IngestionRunRecord,
   NewEvidence,
+  RunCheckpoint,
+  RunLease,
 } from '@/application/platform/ports/ingestion'
 import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import type { PlatformDatabase } from './platform-database'
@@ -215,14 +217,50 @@ export class DrizzleIngestionRepository implements IngestionRepository {
         ${run.parserVersion},${run.status},${run.pageCount},${run.recordCount},${run.lastErrorCode},${run.requestId},${run.createdBy})`)
   }
 
+  async acquireLease(runId: string, lease: RunLease, now: Date): Promise<RunCheckpoint | null> {
+    const result = await this.database.execute(sql`update ingestion_runs set status='running',
+        finished_at=null,lease_token=${lease.token},lease_until=${lease.until},
+        attempt_count=attempt_count+1,started_at=coalesce(started_at,${now})
+      where id=${runId} and status<>'completed' and (lease_until is null or lease_until<=${now})
+      returning cursor,page_count,record_count`)
+    const row = result.rows[0] as
+      { cursor: unknown; page_count: number; record_count: number } | undefined
+    if (row === undefined) return null
+    return {
+      cursor: typeof row.cursor === 'string' ? row.cursor : null,
+      pageCount: Number(row.page_count),
+      recordCount: Number(row.record_count),
+    }
+  }
+
+  async commitCheckpoint(
+    runId: string,
+    lease: RunLease,
+    checkpoint: RunCheckpoint,
+    now: Date,
+  ): Promise<boolean> {
+    const cursor =
+      checkpoint.cursor === null ? sql`null` : sql`${JSON.stringify(checkpoint.cursor)}::jsonb`
+    const result = await this.database.execute(sql`update ingestion_runs set cursor=${cursor},
+        page_count=${checkpoint.pageCount},record_count=${checkpoint.recordCount},lease_until=${lease.until}
+      where id=${runId} and status='running' and lease_token=${lease.token} and lease_until>${now}
+      returning id`)
+    return result.rows.length === 1
+  }
+
   async finishRun(
     runId: string,
     result: Parameters<IngestionRepository['finishRun']>[1],
-  ): Promise<void> {
-    await this.database.execute(sql`update ingestion_runs set status=${result.status},
+  ): Promise<boolean> {
+    const lease =
+      result.leaseToken === undefined ? sql`true` : sql`lease_token=${result.leaseToken}`
+    const updated = await this.database
+      .execute(sql`update ingestion_runs set status=${result.status},
       page_count=${result.pageCount},record_count=${result.recordCount},last_error_code=${result.lastErrorCode},
       finished_at=${result.finishedAt},lease_token=null,lease_until=null
-      where id=${runId} and status not in ('completed','failed')`)
+      where id=${runId} and status not in ('completed','failed') and ${lease}
+      returning id`)
+    return updated.rows.length === 1
   }
 
   async addEvidence(evidence: NewEvidence): Promise<EvidenceRecord> {

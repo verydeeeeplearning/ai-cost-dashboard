@@ -79,6 +79,10 @@ export const AUDIT_ACTION_SPECS = {
     'blocking',
     'warnings',
   ]),
+  'ingestion.completed': spec('ingestion_run', ['sourceId', 'pages', 'records']),
+  'ingestion.partial': spec('ingestion_run', ['sourceId', 'pages', 'records', 'errorCode']),
+  'ingestion.failed': spec('ingestion_run', ['sourceId', 'pages', 'records', 'errorCode']),
+  'ingestion.resumed': spec('ingestion_run', ['sourceId', 'pages']),
 } as const satisfies Readonly<Record<string, AuditActionSpecification>>
 
 export type AuditAction = keyof typeof AUDIT_ACTION_SPECS

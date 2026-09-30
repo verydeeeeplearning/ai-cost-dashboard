@@ -1,4 +1,4 @@
-import type { EvidenceRecord } from './ingestion'
+import type { CatalogSourceRecord, EvidenceRecord } from './ingestion'
 import type { SourcePriceRow } from './reference-file-parser'
 
 /**
@@ -47,4 +47,9 @@ export interface SourcePage {
 export interface SourceConnector {
   readonly parserVersion: string
   fetchPage(cursor: string | null): Promise<SourcePage>
+}
+
+/** 출처 행의 커넥터 종류에 맞는 커넥터를 서버 등록부에서 찾는다. 등록하지 않은 종류는 null이다. */
+export interface SourceConnectorResolver {
+  connectorFor(source: CatalogSourceRecord): SourceConnector | null
 }

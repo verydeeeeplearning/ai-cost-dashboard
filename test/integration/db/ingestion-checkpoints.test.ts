@@ -1,0 +1,205 @@
+import { createHash, randomUUID } from 'node:crypto'
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import type { NewEvidence } from '@/application/platform/ports/ingestion'
+import { DrizzleIngestionRepository } from '@/infrastructure/db/repositories/ingestion-repository'
+import { DrizzleUnitOfWork } from '@/infrastructure/db/unit-of-work'
+import { createTestDatabase, type TestDatabase } from '../../support/db'
+import { USER_ID, seedPlatformIdentity } from '../../support/platform-db'
+
+const PUBLIC = { kind: 'public' } as const
+const T0 = new Date('2026-09-30T00:00:00.000Z')
+const at = (seconds: number) => new Date(T0.getTime() + seconds * 1000)
+const lease = (seconds: number, token: string = randomUUID()) => ({ token, until: at(seconds) })
+
+describe('수집 실행의 lease와 페이지 체크포인트(2C 4-5)', () => {
+  let database: TestDatabase
+  let repository: DrizzleIngestionRepository
+  let sourceId: string
+  let runId: string
+
+  beforeEach(async () => {
+    database = await createTestDatabase()
+    await seedPlatformIdentity(database)
+    repository = new DrizzleIngestionRepository(database.db)
+    sourceId = randomUUID()
+    runId = randomUUID()
+    await database.client.query(
+      `insert into catalog_sources (id,kind,scope_key,connector_type,parser_version,enabled,freshness_hours)
+       values ($1,'price','public','azure-retail-prices','azure-retail-prices/1',true,24)`,
+      [sourceId],
+    )
+    await repository.insertRun({
+      id: runId,
+      sourceId,
+      scope: PUBLIC,
+      trigger: 'manual',
+      dedupKey: 'manual:' + runId,
+      parserVersion: 'azure-retail-prices/1',
+      status: 'pending',
+      pageCount: 0,
+      recordCount: 0,
+      lastErrorCode: null,
+      requestId: 'request-1',
+      createdBy: USER_ID,
+    })
+  })
+  afterEach(async () => database.close())
+
+  const evidence = (pageIndex: number): NewEvidence => {
+    const bytes = new TextEncoder().encode(`{"page":${pageIndex}}`)
+    return {
+      id: randomUUID(),
+      sourceId,
+      runId,
+      scope: PUBLIC,
+      sourceUrl: 'https://prices.azure.com/api/retail/prices',
+      pageIndex,
+      rawHash: createHash('sha256').update(bytes).digest('hex'),
+      byteLength: bytes.byteLength,
+      contentType: 'application/json',
+      observedAt: T0,
+      parserVersion: 'azure-retail-prices/1',
+      bytes,
+      safeResponseMetadata: { status: 200 },
+    }
+  }
+  const row = async () =>
+    (
+      await database.client.query(
+        'select status,cursor,page_count,attempt_count,lease_token,finished_at from ingestion_runs where id=$1',
+        [runId],
+      )
+    ).rows[0] as Record<string, unknown>
+
+  it('대기 실행의 lease를 얻으면 running으로 바꾸고, 유효한 lease가 있는 동안 다른 요청은 lease를 얻지 못한다', async () => {
+    // Arrange
+    const first = lease(60)
+
+    // Act
+    const checkpoint = await repository.acquireLease(runId, first, T0)
+    const competing = await repository.acquireLease(runId, lease(90), at(30))
+    const afterExpiry = await repository.acquireLease(runId, lease(120), at(60))
+
+    // Assert
+    expect(checkpoint).toEqual({ cursor: null, pageCount: 0, recordCount: 0 })
+    expect(competing).toBeNull()
+    expect(afterExpiry).toEqual({ cursor: null, pageCount: 0, recordCount: 0 })
+    expect(await row()).toMatchObject({ status: 'running', attempt_count: 2 })
+  })
+
+  it('같은 lease만 페이지 체크포인트를 저장하고 lease를 연장하며, 만료했거나 다른 lease는 저장하지 못한다', async () => {
+    // Arrange
+    const current = lease(60)
+    await repository.acquireLease(runId, current, T0)
+
+    // Act
+    const saved = await repository.commitCheckpoint(
+      runId,
+      { token: current.token, until: at(90) },
+      {
+        cursor: 'https://prices.azure.com/api/retail/prices?$skip=1000',
+        pageCount: 1,
+        recordCount: 7,
+      },
+      at(30),
+    )
+    const other = await repository.commitCheckpoint(
+      runId,
+      lease(120),
+      { cursor: 'x', pageCount: 2, recordCount: 8 },
+      at(40),
+    )
+    const expired = await repository.commitCheckpoint(
+      runId,
+      { token: current.token, until: at(200) },
+      { cursor: 'y', pageCount: 2, recordCount: 8 },
+      at(90),
+    )
+
+    // Assert
+    expect([saved, other, expired]).toEqual([true, false, false])
+    expect(await row()).toMatchObject({
+      cursor: 'https://prices.azure.com/api/retail/prices?$skip=1000',
+      page_count: 1,
+    })
+    expect(await repository.acquireLease(runId, lease(200), at(90))).toEqual({
+      cursor: 'https://prices.azure.com/api/retail/prices?$skip=1000',
+      pageCount: 1,
+      recordCount: 7,
+    })
+  })
+
+  it('페이지의 원문 저장이 실패하면 같은 트랜잭션의 체크포인트도 되돌린다', async () => {
+    // Arrange
+    const current = lease(60)
+    await repository.acquireLease(runId, current, T0)
+    const unitOfWork = new DrizzleUnitOfWork(database.db)
+
+    // Act
+    const attempt = unitOfWork.run(async (tx) => {
+      await tx.ingestion.commitCheckpoint(
+        runId,
+        current,
+        { cursor: 'next', pageCount: 1, recordCount: 1 },
+        at(10),
+      )
+      await tx.ingestion.addEvidence({ ...evidence(0), rawHash: 'not-a-hash' })
+    })
+
+    // Assert
+    await expect(attempt).rejects.toBeDefined()
+    expect(await row()).toMatchObject({ cursor: null, page_count: 0 })
+    const stored = await database.client.query('select id from source_evidence')
+    expect(stored.rows).toHaveLength(0)
+  })
+
+  it('다른 lease의 종료 요청은 거부하고, 같은 lease의 종료는 lease를 지우며, 완료한 실행은 다시 lease를 얻지 못한다', async () => {
+    // Arrange
+    const current = lease(60)
+    await repository.acquireLease(runId, current, T0)
+    const result = {
+      status: 'completed' as const,
+      pageCount: 1,
+      recordCount: 1,
+      lastErrorCode: null,
+      finishedAt: at(20),
+    }
+
+    // Act
+    const denied = await repository.finishRun(runId, { ...result, leaseToken: randomUUID() })
+    const finished = await repository.finishRun(runId, { ...result, leaseToken: current.token })
+    const again = await repository.acquireLease(runId, lease(300), at(200))
+
+    // Assert
+    expect([denied, finished]).toEqual([false, true])
+    expect(again).toBeNull()
+    expect(await row()).toMatchObject({ status: 'completed', lease_token: null })
+  })
+
+  it('partial 실행을 재개하면 완료 시각을 지우고 running으로 바꾸며, 저장한 커서를 반환한다', async () => {
+    // Arrange
+    const current = lease(60)
+    await repository.acquireLease(runId, current, T0)
+    await repository.commitCheckpoint(
+      runId,
+      current,
+      { cursor: 'page-2', pageCount: 1, recordCount: 3 },
+      at(10),
+    )
+    await repository.finishRun(runId, {
+      status: 'partial',
+      pageCount: 1,
+      recordCount: 3,
+      lastErrorCode: 'TIME_BUDGET_EXCEEDED',
+      finishedAt: at(20),
+      leaseToken: current.token,
+    })
+
+    // Act
+    const resumed = await repository.acquireLease(runId, lease(120), at(30))
+
+    // Assert
+    expect(resumed).toEqual({ cursor: 'page-2', pageCount: 1, recordCount: 3 })
+    expect(await row()).toMatchObject({ status: 'running', finished_at: null })
+  })
+})

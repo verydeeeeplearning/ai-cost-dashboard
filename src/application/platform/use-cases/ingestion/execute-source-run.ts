@@ -1,0 +1,236 @@
+import type { ByteHasher, Hasher } from '@/application/ports/hasher'
+import type { Clock } from '@/application/ports/clock'
+import type { IdGenerator } from '@/application/ports/id-generator'
+import { recordAuditEvent } from '@/application/platform/audit-recorder'
+import { contentHash } from '@/application/platform/catalog/content-hash'
+import { normalizePriceRow } from '@/application/platform/catalog/normalize-price-record'
+import type { IngestionRunDto } from '@/application/platform/dtos/ingestion-run'
+import { PlatformError } from '@/application/platform/platform-errors'
+import type {
+  CandidateRecord,
+  IngestionRunRecord,
+  RunCheckpoint,
+  RunLease,
+} from '@/application/platform/ports/ingestion'
+import {
+  SourceConnectorError,
+  type SourceConnectorResolver,
+  type SourcePage,
+} from '@/application/platform/ports/source-connector'
+import type {
+  IngestionTransactionalPorts,
+  UnitOfWork,
+} from '@/application/platform/ports/unit-of-work'
+import type { RequestContext } from '@/application/platform/request-context'
+
+/** 요청 1건이 수집에 사용하는 시간 예산(240초)이다. Vercel 함수 제한(300초) 안에서 상태 저장 시간을 남긴다. */
+export const INGESTION_TIME_BUDGET_MS = 240_000
+/** lease의 유효 시간이다. 페이지를 확정할 때마다 연장하며, 프로세스가 종료되면 이 시간 뒤에 재개할 수 있다. */
+export const INGESTION_LEASE_MS = 60_000
+/** 다음 페이지를 시작하려면 남아 있어야 하는 시간이다. 요청 제한 20초와 정규화·저장 시간을 포함한다. */
+export const INGESTION_PAGE_RESERVE_MS = 30_000
+
+export interface ExecuteSourceRunDependencies {
+  readonly unitOfWork: UnitOfWork<IngestionTransactionalPorts>
+  readonly connectors: SourceConnectorResolver
+  readonly ids: IdGenerator
+  readonly hasher: Hasher & ByteHasher
+  readonly clock: Clock
+  /** 시간 예산이다. 시험은 짧은 값을 사용한다. */
+  readonly budgetMs?: number
+}
+
+type FinishStatus = 'completed' | 'partial' | 'failed'
+
+interface PreparedCandidate {
+  readonly logicalKey: string
+  readonly contentHash: string
+  readonly payload: Readonly<Record<string, unknown>>
+  readonly issues: CandidateRecord['issues']
+  readonly rowLocation: string
+}
+
+export function ingestionRunDto(run: IngestionRunRecord): IngestionRunDto {
+  return {
+    runId: run.id,
+    sourceId: run.sourceId,
+    status: run.status,
+    pageCount: run.pageCount,
+    recordCount: run.recordCount,
+    lastErrorCode: run.lastErrorCode,
+  }
+}
+
+/**
+ * 수집 실행 1개를 lease와 체크포인트로 진행한다(UC17). 외부 페이지 조회와 정규화는 DB 트랜잭션 밖에서 수행하고, 페이지의
+ * 원문 근거, 후보, 다음 커서는 한 트랜잭션에서 확정한다. 시간 예산이 부족하면 확정한 페이지까지 partial로 종료하고,
+ * 재개는 저장한 커서부터 진행한다. 수집 실패는 현재 가격 포인터를 바꾸지 않는다.
+ */
+export class ExecuteSourceRun {
+  constructor(private readonly dependencies: ExecuteSourceRunDependencies) {}
+
+  async execute(context: RequestContext, runId: string): Promise<IngestionRunDto> {
+    const { unitOfWork, connectors, ids } = this.dependencies
+    const deadline = this.now().getTime() + (this.dependencies.budgetMs ?? INGESTION_TIME_BUDGET_MS)
+    let lease: RunLease = { token: ids.next(), until: this.leaseUntil() }
+    const started = await unitOfWork.run(async (tx) => {
+      const run = await tx.ingestion.findRun(runId)
+      if (run === null) throw new PlatformError('NOT_FOUND')
+      if (run.status === 'completed') return { run, checkpoint: null, source: null }
+      const source = await tx.ingestion.findSource(run.sourceId)
+      if (source === null) throw new PlatformError('INTEGRITY_VIOLATION')
+      const checkpoint = await tx.ingestion.acquireLease(runId, lease, this.now())
+      if (checkpoint === null)
+        throw new PlatformError('INGESTION_RUN_IN_PROGRESS', undefined, {
+          details: { runId },
+        })
+      return { run, checkpoint, source }
+    })
+    const { run, source } = started
+    if (started.checkpoint === null || source === null) return ingestionRunDto(run)
+
+    let checkpoint: RunCheckpoint = started.checkpoint
+    const connector = connectors.connectorFor(source)
+    if (connector === null || connector.parserVersion !== run.parserVersion)
+      return this.finish(context, run, lease, checkpoint, 'failed', 'PARSER_CHANGED')
+
+    for (;;) {
+      if (this.now().getTime() + INGESTION_PAGE_RESERVE_MS > deadline)
+        return this.finish(context, run, lease, checkpoint, 'partial', 'TIME_BUDGET_EXCEEDED')
+      let page: SourcePage
+      try {
+        page = await connector.fetchPage(checkpoint.cursor)
+      } catch (error) {
+        const code = error instanceof SourceConnectorError ? error.code : 'SOURCE_UNEXPECTED_ERROR'
+        return this.finish(
+          context,
+          run,
+          lease,
+          checkpoint,
+          checkpoint.pageCount > 0 ? 'partial' : 'failed',
+          code,
+        )
+      }
+      const prepared = await this.prepare(page)
+      const rawHash = await this.dependencies.hasher.sha256HexOfBytes(page.evidence.bytes)
+      const next: RunCheckpoint = {
+        cursor: page.nextCursor,
+        pageCount: checkpoint.pageCount + 1,
+        recordCount: checkpoint.recordCount + prepared.length,
+      }
+      const renewed: RunLease = { token: lease.token, until: this.leaseUntil() }
+      const committed = await unitOfWork.run(async (tx) => {
+        if (!(await tx.ingestion.commitCheckpoint(runId, renewed, next, this.now()))) return false
+        const evidence = await tx.ingestion.addEvidence({
+          id: ids.next(),
+          sourceId: run.sourceId,
+          runId,
+          scope: run.scope,
+          sourceUrl: page.evidence.sourceUrl,
+          pageIndex: checkpoint.pageCount,
+          rawHash,
+          byteLength: page.evidence.bytes.byteLength,
+          contentType: page.evidence.contentType,
+          observedAt: page.evidence.observedAt,
+          parserVersion: run.parserVersion,
+          bytes: page.evidence.bytes,
+          safeResponseMetadata: page.evidence.metadata,
+        })
+        await tx.ingestion.addCandidates(
+          prepared.map((candidate) => ({
+            id: ids.next(),
+            sourceId: run.sourceId,
+            runId,
+            evidenceId: evidence.id,
+            scope: run.scope,
+            kind: 'price',
+            ...candidate,
+          })),
+        )
+        return true
+      })
+      if (!committed)
+        throw new PlatformError('INGESTION_RUN_IN_PROGRESS', undefined, { details: { runId } })
+      lease = renewed
+      checkpoint = next
+      if (next.cursor === null)
+        return this.finish(context, run, lease, checkpoint, 'completed', null)
+    }
+  }
+
+  private now(): Date {
+    return new Date(this.dependencies.clock.now())
+  }
+
+  private leaseUntil(): Date {
+    return new Date(this.now().getTime() + INGESTION_LEASE_MS)
+  }
+
+  /** 행을 정규화(UC46)하고 내용 해시를 계산한다. 원문 위치가 없는 행은 행 번호를 위치로 사용한다. */
+  private async prepare(page: SourcePage): Promise<readonly PreparedCandidate[]> {
+    const prepared: PreparedCandidate[] = []
+    for (const row of page.rows) {
+      const candidate = normalizePriceRow(row)
+      const payload = candidate.payload as unknown as Readonly<Record<string, unknown>>
+      prepared.push({
+        logicalKey: candidate.logicalKey,
+        payload,
+        issues: candidate.issues,
+        rowLocation: row.location ?? `행 ${row.rowNumber}`,
+        contentHash: await contentHash(
+          { payload, issues: candidate.issues },
+          this.dependencies.hasher,
+        ),
+      })
+    }
+    return prepared
+  }
+
+  private async finish(
+    context: RequestContext,
+    run: IngestionRunRecord,
+    lease: RunLease,
+    checkpoint: RunCheckpoint,
+    status: FinishStatus,
+    errorCode: string | null,
+  ): Promise<IngestionRunDto> {
+    const finishedAt = this.now()
+    return this.dependencies.unitOfWork.run(async (tx) => {
+      const finished = await tx.ingestion.finishRun(run.id, {
+        status,
+        pageCount: checkpoint.pageCount,
+        recordCount: checkpoint.recordCount,
+        lastErrorCode: errorCode,
+        finishedAt,
+        leaseToken: lease.token,
+      })
+      if (!finished)
+        throw new PlatformError('INGESTION_RUN_IN_PROGRESS', undefined, {
+          details: { runId: run.id },
+        })
+      const common = {
+        sourceId: run.sourceId,
+        pages: checkpoint.pageCount,
+        records: checkpoint.recordCount,
+      }
+      await recordAuditEvent(
+        { ...context, now: finishedAt },
+        {
+          organizationId: run.scope.kind === 'public' ? null : run.scope.organizationId,
+          action: `ingestion.${status}`,
+          targetId: run.id,
+          details: status === 'completed' ? common : { ...common, errorCode: errorCode ?? '' },
+        },
+        tx.audit,
+      )
+      return {
+        runId: run.id,
+        sourceId: run.sourceId,
+        status,
+        pageCount: checkpoint.pageCount,
+        recordCount: checkpoint.recordCount,
+        lastErrorCode: errorCode,
+      }
+    })
+  }
+}

@@ -57,6 +57,8 @@ const expected: Readonly<Record<string, readonly [number, boolean]>> = {
   BASE_RELEASE_CHANGED: [409, false],
   APPROVAL_REVOKED: [409, false],
   IDENTITY_PROVIDER_UNAVAILABLE: [503, true],
+  INGESTION_RUN_IN_PROGRESS: [409, true],
+  INGESTION_NOT_RESUMABLE: [409, false],
 }
 
 describe('플랫폼 오류 코드', () => {

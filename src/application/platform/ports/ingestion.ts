@@ -45,6 +45,19 @@ export interface IngestionRunRecord {
   readonly finishedAt: Date | null
 }
 
+/** 실행의 진행 위치다. cursor는 다음에 조회할 페이지의 커서이며, 첫 페이지 전과 마지막 페이지 뒤에는 null이다. */
+export interface RunCheckpoint {
+  readonly cursor: string | null
+  readonly pageCount: number
+  readonly recordCount: number
+}
+
+/** 실행을 진행할 권리다. 만료 시각이 지나면 다른 요청이 같은 실행을 마지막 확정 페이지부터 재개할 수 있다. */
+export interface RunLease {
+  readonly token: string
+  readonly until: Date
+}
+
 /** 원문 근거의 메타데이터다. 원문 바이트는 포함하지 않는다. */
 export interface EvidenceRecord {
   readonly id: string
@@ -95,6 +108,19 @@ export interface IngestionRepository {
   findRunByDedupKey(dedupKey: string): Promise<IngestionRunRecord | null>
   findRun(runId: string): Promise<IngestionRunRecord | null>
   insertRun(run: Omit<IngestionRunRecord, 'createdAt' | 'finishedAt'>): Promise<void>
+  /**
+   * 완료하지 않은 실행의 lease를 얻고 running으로 바꾼다. 다른 lease가 유효하면 얻지 못하고 null을 반환한다. 얻으면
+   * 마지막 확정 체크포인트를 반환한다.
+   */
+  acquireLease(runId: string, lease: RunLease, now: Date): Promise<RunCheckpoint | null>
+  /** 같은 lease가 유효하면 다음 체크포인트를 저장하고 lease를 연장한다. lease를 잃었으면 false다. */
+  commitCheckpoint(
+    runId: string,
+    lease: RunLease,
+    checkpoint: RunCheckpoint,
+    now: Date,
+  ): Promise<boolean>
+  /** 실행을 종료하고 lease를 지운다. leaseToken을 주면 같은 lease를 가진 실행만 종료한다. 종료하지 못하면 false다. */
   finishRun(
     runId: string,
     result: {
@@ -103,8 +129,9 @@ export interface IngestionRepository {
       readonly recordCount: number
       readonly lastErrorCode: string | null
       readonly finishedAt: Date
+      readonly leaseToken?: string
     },
-  ): Promise<void>
+  ): Promise<boolean>
   /** 같은 실행·페이지·원문 해시의 근거가 있으면 새로 저장하지 않고 기존 근거를 반환한다. */
   addEvidence(evidence: NewEvidence): Promise<EvidenceRecord>
   /** 같은 실행에 같은 종류·논리 키·내용의 후보가 있으면 새로 저장하지 않고 기존 후보를 반환한다. */

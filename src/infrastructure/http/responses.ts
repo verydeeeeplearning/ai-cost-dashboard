@@ -219,6 +219,16 @@ export const ERROR_RESPONSES: Readonly<
     retryable: true,
     message: '원문 근거를 읽지 못했다. 가격과 금액은 바뀌지 않았으며, 잠시 뒤 다시 시도한다.',
   },
+  INGESTION_RUN_IN_PROGRESS: {
+    status: 409,
+    retryable: true,
+    message: '같은 수집 실행이 진행 중이다. 잠시 뒤 상태를 확인한다.',
+  },
+  INGESTION_NOT_RESUMABLE: {
+    status: 409,
+    retryable: false,
+    message: '이 수집 실행은 재개할 수 없다. 새 수집을 시작한다.',
+  },
   INTEGRITY_VIOLATION: {
     status: 500,
     retryable: false,
