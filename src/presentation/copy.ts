@@ -715,6 +715,7 @@ export const COPY = {
     mix: '업무별 조합',
     crossover: '전환 지점',
     hardware: 'GPU 하드웨어 비교',
+    models: '모델 성능 비교',
     experiments: '비용 절감 실험',
     catalog: '모델·가격 목록',
     report: '검토 보고서',
@@ -1670,6 +1671,98 @@ export const COPY = {
       combinedGroup: '모든 실험 적용',
       cumulativeColumn: '누적 비용',
       differenceColumn: '기준 대비 차이',
+    },
+  },
+  modelsPage: {
+    title: '모델 성능 비교',
+    description:
+      '업무의 요청당 입력·출력 토큰으로 모델의 혼합 단가를 계산하고, 공개 벤치마크 지수와 함께 비교한다. 선택한 모델을 사용하는 API 대안을 업무별 조합에 적용할 수 있다.',
+    loading: '모델 성능을 계산하는 중이다.',
+    controls: '비교 조건',
+    workload: '기준 업무',
+    metric: '성능 지표',
+    weights: '공개 여부',
+    all: '전체',
+    view: '보기 방식',
+    viewChart: '그래프',
+    viewTable: '표',
+    xAxis: '업무 기준 혼합 단가(USD/100만 토큰, 로그 척도)',
+    metricLabels: {
+      eci: 'ECI(종합 지수)',
+      gpqa_diamond: 'GPQA diamond(과학 추론 정답률)',
+      swe_bench_verified: 'SWE-Bench verified(코딩 과제 해결률)',
+      otis_mock_aime: 'OTIS Mock AIME(경시 수학 정답률)',
+    } as Readonly<Record<string, string>>,
+    workloadShape: (input: string, output: string, multiplier: string) =>
+      `요청 1건: 입력 ${input}토큰, 출력 ${output}토큰, 반복 배수 ${multiplier}`,
+    tooltip: {
+      model: (name: string, company: string) => `${name} · ${company}`,
+      tier: (tier: string, weights: string) => `${tier} · ${weights}`,
+      interval: (score: string, low: string, high: string) => `${score}(신뢰 구간 ${low}~${high})`,
+      price: (blended: string, input: string, output: string) =>
+        `혼합 단가 ${blended} · 입력 ${input} · 출력 ${output}(100만 토큰당)`,
+      priceSource: (title: string, asOf: string, sourceRef?: string) =>
+        `가격: ${title}(단가 기준 ${asOf})${sourceRef === undefined ? '' : ` · ${sourceRef}`}`,
+      performanceSource: (name: string, license: string, retrievedAt: string) =>
+        `성능: ${name}(${license}) · 조회일 ${retrievedAt}`,
+    },
+    summary: (workload: string, count: number, frontier: string) =>
+      `${workload} 업무 기준으로 모델 ${count}개를 비교했다. 파레토 선의 모델은 ${frontier}다.`,
+    noFrontier: '없음',
+    chartLabel: '모델별 혼합 단가와 성능 지표 산점도',
+    chartHint: '점 위에 마우스를 올리면 지표, 가격, 출처를 표시한다. 선은 파레토 선이다.',
+    chartLoading: '그래프를 불러오는 중이다.',
+    chartFailed: '그래프를 불러오지 못했다. 아래 표에서 같은 값을 확인할 수 있다.',
+    legend: '품질 등급 색',
+    frontierLegend: '파레토 선: 더 싸면서 지수가 같거나 높은 다른 모델이 없는 모델을 연결한 선',
+    selectedLegend: '큰 점: 기준 업무에 선택한 대안의 모델',
+    conclusion: (count: number, cheapest: string, price: string) =>
+      `기준 업무의 요구 등급 이상 모델 중 파레토 선의 모델은 ${count}개이며, 혼합 단가가 가장 낮은 모델은 ${cheapest}(${price})다.`,
+    noConclusion: '기준 업무의 요구 등급 이상 모델 중 비교할 수 있는 모델이 없다.',
+    table: {
+      label: '모델별 성능과 비용',
+      model: '모델',
+      company: '공급사 · 공개 여부',
+      tier: '등급',
+      score: '지표',
+      blended: '혼합 단가(100만 토큰당)',
+      requestCost: '요청 1건 비용',
+      qualityPerCost: '지수 ÷ 혼합 단가',
+      frontier: '파레토 선',
+      action: '업무별 조합',
+      onFrontier: '파레토 선',
+      selected: '선택한 대안의 모델',
+      sortBy: (label: string) => `${label} 기준으로 정렬`,
+      notApplicable: '적용할 API 대안 없음',
+      apply: (option: string) => `${option} 적용`,
+    },
+    applied: (workload: string, option: string) =>
+      `${workload} 업무에 ${option}를 적용했다. 업무별 조합 화면에서 비용을 다시 확인해야 한다.`,
+    openMix: '업무별 조합에서 확인',
+    inversions: {
+      heading: (count: number) => `등급 역전 ${count}쌍`,
+      note: '낮은 등급 모델의 지수가 높은 등급 모델보다 신뢰 구간을 넘어 높은 쌍이다. 등급 기준은 기준정보의 분류이며, 이 화면은 등급을 바꾸지 않는다.',
+      item: (lower: string, lowerTier: string, higher: string, higherTier: string) =>
+        `${lower}(${lowerTier}) > ${higher}(${higherTier})`,
+      more: (count: number) => `외 ${count}쌍`,
+    },
+    missing: {
+      heading: (count: number) => `성능 자료 없음 ${count}개`,
+      reasons: {
+        not_mapped: '출처에 같은 이름의 모델이 없다',
+        source_missing: '대응한 모델이 출처 자료에 없다',
+        metric_missing: '선택한 지표의 점수가 없다',
+        price_missing: '대표 단가가 없다',
+      } as Readonly<Record<string, string>>,
+    },
+    sources: {
+      heading: '자료 출처와 제한',
+      performance: (citation: string) => `성능 자료: ${citation}`,
+      license: '사용 허가 조건',
+      price: (title: string, asOf: string) =>
+        `가격 자료: ${title}(단가 기준 ${asOf})의 모델별 대표 단가`,
+      limitation:
+        '벤치마크 점수는 공개 과제의 결과이며, 조직의 업무 품질과 다를 수 있다. 응답 속도와 첫 토큰 지연은 공개 표시가 가능한 출처가 없어 표시하지 않는다.',
     },
   },
   catalogPage: {

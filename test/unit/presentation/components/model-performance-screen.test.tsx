@@ -1,0 +1,200 @@
+import { render, screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it } from 'vitest'
+import type { ModelPerformanceSettings } from '@/application/dtos/model-performance-view'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { CompareModelPerformance } from '@/application/use-cases/compare-model-performance'
+import { ModelPerformanceScreen } from '@/presentation/components/model-performance-screen'
+import type { ScatterChartLoader } from '@/presentation/components/model-scatter-chart'
+import type { ModelScatterSpec } from '@/presentation/view-models/model-scatter-chart'
+import type { ModelsScreenState } from '@/presentation/view-models/models-screen-state'
+import {
+  FakeHasher,
+  FakeReferenceDataRepository,
+  syntheticScenario,
+} from '../../../support/application'
+import {
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import { catalogRelease, FakeModelCatalogRepository } from '../../../support/catalog'
+import { FakeModelPerformanceRepository } from '../../../support/model-performance'
+
+function fakeChart() {
+  const renders: ModelScatterSpec[] = []
+  const loader: ScatterChartLoader = async () => ({
+    mount: () => ({
+      render: (spec) => {
+        renders.push(spec)
+      },
+      resize: () => {},
+      dispose: () => {},
+    }),
+  })
+  return { loader, renders }
+}
+
+function setup(
+  options: {
+    readonly initialState?: Partial<ModelsScreenState>
+    readonly loader?: ScatterChartLoader
+  } = {},
+) {
+  const useCase = new CompareModelPerformance({
+    referenceData: new FakeReferenceDataRepository(catalogRelease()),
+    hasher: new FakeHasher(),
+    benchmarks: new FakeBenchmarkRepository(),
+    candidates: new FakeSelfHostCandidateRepository(),
+    catalogs: new FakeModelCatalogRepository(),
+    performance: new FakeModelPerformanceRepository(),
+  })
+  const calls: ModelPerformanceSettings[] = []
+  const states: ModelsScreenState[] = []
+  const scenarios: ScenarioInput[] = []
+  const chart = fakeChart()
+  const utils = render(
+    <ModelPerformanceScreen
+      initialScenario={syntheticScenario()}
+      services={{
+        compareModelPerformance: (input, settings) => {
+          calls.push(settings)
+          return useCase.execute(input, settings)
+        },
+      }}
+      initialState={{ settings: { workloadId: 'analysis' }, ...options.initialState }}
+      onStateChange={(state) => states.push(state)}
+      chartLoader={options.loader ?? chart.loader}
+      onScenarioChange={(scenario) => scenarios.push(scenario)}
+      mixHrefFor={() => '/mix?s=applied'}
+    />,
+  )
+  return { ...utils, calls, states, scenarios, chart, user: userEvent.setup() }
+}
+
+async function table() {
+  return screen.findByRole('table', { name: '모델별 성능과 비용' })
+}
+
+function rowNames(element: HTMLElement): string[] {
+  return within(element)
+    .getAllByRole('row')
+    .slice(1)
+    .map((row) => within(row).getAllByRole('rowheader')[0]?.textContent ?? '')
+}
+
+describe('ModelPerformanceScreen', () => {
+  it('비교 조건, 결론 문장, 지수 순서의 표, 그래프 설정을 표시한다', async () => {
+    // Act
+    const { chart } = setup()
+
+    // Assert
+    const body = await table()
+    expect(rowNames(body)).toEqual(['Beta', 'Gamma', 'Alpha'])
+    expect(screen.getByLabelText('기준 업무')).toHaveValue('analysis')
+    expect(screen.getByLabelText('성능 지표')).toHaveValue('eci')
+    expect(screen.getByText('요청 1건: 입력 2,000토큰, 출력 500토큰, 반복 배수 1')).toBeVisible()
+    expect(
+      screen.getByText(
+        '기준 업무의 요구 등급 이상 모델 중 파레토 선의 모델은 2개이며, 혼합 단가가 가장 낮은 모델은 Alpha($0.14)다.',
+      ),
+    ).toBeVisible()
+    await waitFor(() => expect(chart.renders.at(-1)?.points).toHaveLength(3))
+  })
+
+  it('지표나 공개 여부를 바꾸면 다시 계산하고, 화면 상태를 기록한다', async () => {
+    // Arrange
+    const { user, calls, states } = setup()
+    await table()
+
+    // Act
+    await user.selectOptions(screen.getByLabelText('성능 지표'), 'gpqa_diamond')
+
+    // Assert
+    await waitFor(() =>
+      expect(rowNames(screen.getByRole('table', { name: '모델별 성능과 비용' }))).toEqual([
+        'Alpha',
+        'Gamma',
+      ]),
+    )
+    expect(calls.at(-1)).toEqual({ workloadId: 'analysis', metric: 'gpqa_diamond' })
+    expect(states.at(-1)?.settings).toEqual({ workloadId: 'analysis', metric: 'gpqa_diamond' })
+    expect(screen.getByText('성능 자료 없음 2개')).toBeVisible()
+    expect(screen.getByText('Beta: 선택한 지표의 점수가 없다')).toBeInTheDocument()
+  })
+
+  it('표 머리글의 정렬 단추로 혼합 단가가 낮은 순서로 정렬한다', async () => {
+    // Arrange
+    const { user } = setup()
+    await table()
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '혼합 단가(100만 토큰당) 기준으로 정렬' }))
+
+    // Assert
+    expect(rowNames(await table())).toEqual(['Gamma', 'Alpha', 'Beta'])
+    expect(screen.getByRole('columnheader', { name: '혼합 단가(100만 토큰당)' })).toHaveAttribute(
+      'aria-sort',
+      'ascending',
+    )
+  })
+
+  it('표 보기를 선택하면 그래프를 숨기고, 그래프를 불러오지 못해도 표를 사용할 수 있다', async () => {
+    // Arrange
+    const failing: ScatterChartLoader = () => Promise.reject(new Error('chunk'))
+    const { user } = setup({ loader: failing })
+
+    // Act and Assert
+    expect(await screen.findByText(/그래프를 불러오지 못했다/)).toBeVisible()
+    await user.click(screen.getByRole('radio', { name: '표' }))
+    expect(screen.queryByRole('img', { name: '모델별 혼합 단가와 성능 지표 산점도' })).toBeNull()
+    expect(await table()).toBeVisible()
+  })
+
+  it('적용할 API 대안이 있는 모델은 업무에 대안을 선택한 시나리오를 전달하고, 조합 화면 링크를 표시한다', async () => {
+    // Arrange
+    const { user, scenarios } = setup()
+    const body = await table()
+    const alpha = within(body)
+      .getAllByRole('row')
+      .find((row) => row.textContent?.includes('Alpha'))
+
+    // Act
+    await user.click(within(alpha!).getByRole('button', { name: 'API api-balanced 적용' }))
+
+    // Assert
+    expect(scenarios.at(-1)?.selection).toEqual({
+      chat: 'api-basic',
+      analysis: 'api-balanced',
+      agent: 'api-flagship',
+    })
+    expect(
+      screen.getByText(
+        '업무 analysis 업무에 API api-balanced를 적용했다. 업무별 조합 화면에서 비용을 다시 확인해야 한다.',
+      ),
+    ).toBeVisible()
+    expect(screen.getByRole('link', { name: '업무별 조합에서 확인' })).toHaveAttribute(
+      'href',
+      '/mix?s=applied',
+    )
+    const gamma = within(body)
+      .getAllByRole('row')
+      .find((row) => row.textContent?.includes('Gamma'))
+    expect(gamma).toHaveTextContent('적용할 API 대안 없음')
+  })
+
+  it('등급 역전, 출처 표시 문구, 사용 허가 조건 링크, 제한 문구를 표시한다', async () => {
+    // Act
+    setup()
+    await table()
+
+    // Assert
+    expect(screen.getByText('등급 역전 1쌍')).toBeVisible()
+    expect(screen.getByText('Gamma(Basic) > Alpha(Balanced)')).toBeInTheDocument()
+    expect(screen.getByText('성능 자료: Epoch AI, ‘Capabilities & benchmarking’.')).toBeVisible()
+    expect(screen.getByRole('link', { name: '사용 허가 조건' })).toHaveAttribute(
+      'href',
+      'https://creativecommons.org/licenses/by/4.0/',
+    )
+    expect(screen.getByText(/조직의 업무 품질과 다를 수 있다/)).toBeVisible()
+  })
+})

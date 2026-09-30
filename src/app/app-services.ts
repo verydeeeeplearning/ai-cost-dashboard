@@ -20,8 +20,11 @@ export const SCENARIO_PARAM = 's'
 /** 주소의 하드웨어 비교 화면 상태 파라미터 이름이다. */
 export const HARDWARE_PARAM = 'hw'
 
+/** 주소의 모델 성능 비교 화면 상태 파라미터 이름이다. */
+export const MODELS_PARAM = 'mp'
+
 /** 공유 링크에 그대로 복사하는 화면별 상태 파라미터다. 시나리오 상태와 달리 해당 화면만 읽는다. */
-const SCREEN_STATE_PARAMS = [HARDWARE_PARAM] as const
+const SCREEN_STATE_PARAMS = [HARDWARE_PARAM, MODELS_PARAM] as const
 
 export type InitialScenario = ScenarioLoadState
 

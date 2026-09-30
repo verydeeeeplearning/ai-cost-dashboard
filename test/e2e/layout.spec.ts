@@ -14,6 +14,7 @@ const ROUTES: readonly { readonly path: string; readonly ready: (page: Page) => 
     path: '/hardware',
     ready: (page) => page.getByRole('region', { name: 'GPU 하드웨어 곡선' }),
   },
+  { path: '/models', ready: (page) => page.getByRole('table', { name: '모델별 성능과 비용' }) },
   { path: '/experiments', ready: (page) => page.getByRole('region', { name: '실험 설정' }) },
   { path: '/catalog', ready: (page) => page.getByRole('table', { name: '모델 목록' }) },
   {

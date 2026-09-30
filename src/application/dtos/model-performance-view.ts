@@ -10,10 +10,12 @@ import type {
 
 export type { ModelPerformanceMetricId }
 
-/** 모델 성능 비교 화면의 조작 값이다. 없으면, 첫 업무와 ECI를 사용한다. */
+/** 모델 성능 비교 화면의 조작 값이다. 없으면, 첫 업무와 ECI를 사용하고, 모든 모델을 비교한다. */
 export interface ModelPerformanceSettings {
   readonly workloadId?: string
   readonly metric?: ModelPerformanceMetricId
+  /** 가중치 공개 조건이다. 지정하면 조건을 만족하는 모델만 비교한다. */
+  readonly weights?: ModelWeights
 }
 
 /** 비교 기준 업무의 요청 1건 형태다. 값은 10진 문자열이다. */
@@ -62,6 +64,10 @@ export interface ModelPerformancePointDto {
   /** 지수 ÷ 혼합 단가다. 혼합 단가가 0이거나 없으면 없다. */
   readonly qualityPerCost?: string
   readonly onFrontier: boolean
+  /** 모델 등급이 업무의 요구 등급 이상이면 true다. */
+  readonly meetsRequiredTier: boolean
+  /** 업무의 요구 등급 이상 모델만으로 계산한 파레토 선에 있으면 true다. */
+  readonly onEligibleFrontier: boolean
   /** 업무에 선택한 대안이 이 모델을 사용하면 true다. */
   readonly selected: boolean
   /** 업무 조건을 충족하는 API 대안 중 이 모델을 사용하는 대안이다. 없으면, 조합에 적용할 수 없다. */
@@ -103,6 +109,7 @@ export interface ModelPerformanceViewDto {
   readonly workloadId: string
   readonly metrics: readonly ModelPerformanceMetric[]
   readonly metric: ModelPerformanceMetricId
+  readonly weights?: ModelWeights
   /** 업무에 선택한 대안이다. */
   readonly selectedOptionId?: string
   /** 선택한 지표가 높은 순서다. 지표가 같으면 혼합 단가가 낮은 순서다. */

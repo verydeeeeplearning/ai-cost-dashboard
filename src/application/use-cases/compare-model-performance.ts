@@ -1,5 +1,5 @@
 import type { MoneyDto } from '@/application/dtos/common'
-import type { CatalogModelDto } from '@/application/dtos/model-catalog'
+import { MODEL_WEIGHTS, type CatalogModelDto } from '@/application/dtos/model-catalog'
 import type {
   ApplicableOptionDto,
   ModelPerformanceMissingDto,
@@ -37,7 +37,7 @@ import {
   type RequestShape,
 } from '@/domain/services/model-performance'
 import { Decimal } from '@/domain/value-objects/decimal'
-import { compareQualityTiers } from '@/domain/value-objects/quality-tier'
+import { compareQualityTiers, meetsQualityTier } from '@/domain/value-objects/quality-tier'
 import { ListModelCatalog } from './list-model-catalog'
 
 export interface CompareModelPerformanceDependencies extends ScenarioDependencies {
@@ -50,7 +50,10 @@ interface ScoredModel {
   readonly model: CatalogModelDto
   readonly score: ModelPerformanceScore
   readonly blended: Decimal | undefined
-  readonly point: Omit<ModelPerformancePointDto, 'onFrontier'>
+  readonly point: Omit<
+    ModelPerformancePointDto,
+    'onFrontier' | 'meetsRequiredTier' | 'onEligibleFrontier'
+  >
 }
 
 /**
@@ -70,6 +73,10 @@ export class CompareModelPerformance {
       if (!MODEL_PERFORMANCE_METRIC_IDS.includes(metric)) {
         throw settingsError('metric', `모델 성능 지표가 아니다: ${String(metric)}`)
       }
+      const { weights } = settings
+      if (weights !== undefined && !MODEL_WEIGHTS.includes(weights)) {
+        throw settingsError('weights', `가중치 공개 조건이 아니다: ${String(weights)}`)
+      }
       const [{ model: scenario, release }, catalog, snapshot] = await Promise.all([
         prepareScenario(input, this.dependencies),
         this.catalog(input.releaseId),
@@ -86,7 +93,9 @@ export class CompareModelPerformance {
       const shape = shapeOf(workload)
       const scored: ScoredModel[] = []
       const missing: ModelPerformanceMissingDto[] = []
-      for (const model of catalog) {
+      for (const model of catalog.filter(
+        (item) => weights === undefined || item.weights === weights,
+      )) {
         const result = scoreModel(model, snapshot, metric, shape, {
           workload,
           options: scenario.options,
@@ -98,15 +107,10 @@ export class CompareModelPerformance {
           scored.push(result)
         }
       }
-      const frontier = new Set(
-        paretoFrontier(
-          scored.flatMap((item) =>
-            item.blended === undefined
-              ? []
-              : [{ id: item.model.id, price: item.blended, score: item.score.value }],
-          ),
-        ).map(({ id }) => id),
-      )
+      const meets = (item: ScoredModel) =>
+        meetsQualityTier(item.model.qualityTier, workload.requiredTier)
+      const frontier = frontierOf(scored)
+      const eligibleFrontier = frontierOf(scored.filter(meets))
       const ordered = scored.toSorted(
         (left, right) =>
           right.score.value.compare(left.score.value) ||
@@ -124,10 +128,13 @@ export class CompareModelPerformance {
         workloadId: workload.id,
         metrics: snapshot.metrics,
         metric,
+        ...(weights === undefined ? {} : { weights }),
         ...(selectedOptionId === undefined ? {} : { selectedOptionId }),
-        points: ordered.map(({ model, point }) => ({
-          ...point,
-          onFrontier: frontier.has(model.id),
+        points: ordered.map((item) => ({
+          ...item.point,
+          onFrontier: frontier.has(item.model.id),
+          meetsRequiredTier: meets(item),
+          onEligibleFrontier: eligibleFrontier.has(item.model.id),
         })),
         missing,
         tierInversions: tierInversionsOf(ordered),
@@ -216,6 +223,19 @@ function scoreModel(
       applicableOptions: applicableOptionsOf(optionIds, context),
     },
   }
+}
+
+/** 혼합 단가가 있는 모델로 계산한 파레토 선의 모델 ID다. */
+function frontierOf(scored: readonly ScoredModel[]): ReadonlySet<string> {
+  return new Set(
+    paretoFrontier(
+      scored.flatMap((item) =>
+        item.blended === undefined
+          ? []
+          : [{ id: item.model.id, price: item.blended, score: item.score.value }],
+      ),
+    ).map(({ id }) => id),
+  )
 }
 
 /** 업무 조건을 충족하는 API 대안 중 모델을 사용하는 대안이다. 시나리오의 대안 순서다. */

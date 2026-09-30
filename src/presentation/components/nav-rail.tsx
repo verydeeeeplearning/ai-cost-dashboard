@@ -3,7 +3,8 @@ import type { MeDto, OrganizationSummary } from '@/application/platform/dtos/me'
 import { COPY } from '@/presentation/copy'
 import styles from './nav-rail.module.css'
 
-type RouteIcon = 'summary' | 'mix' | 'crossover' | 'hardware' | 'experiments' | 'catalog' | 'report'
+type RouteIcon =
+  'summary' | 'mix' | 'crossover' | 'hardware' | 'models' | 'experiments' | 'catalog' | 'report'
 
 /** 이동 막대에 표시하는 화면이다. */
 export const NAV_ROUTES: readonly {
@@ -15,6 +16,7 @@ export const NAV_ROUTES: readonly {
   { path: '/mix', label: COPY.nav.mix, icon: 'mix' },
   { path: '/crossover', label: COPY.nav.crossover, icon: 'crossover' },
   { path: '/hardware', label: COPY.nav.hardware, icon: 'hardware' },
+  { path: '/models', label: COPY.nav.models, icon: 'models' },
   { path: '/experiments', label: COPY.nav.experiments, icon: 'experiments' },
   { path: '/catalog', label: COPY.nav.catalog, icon: 'catalog' },
   { path: '/report', label: COPY.nav.report, icon: 'report' },
@@ -180,6 +182,14 @@ function RouteGlyph({ icon }: { readonly icon: RouteIcon }) {
         <>
           <rect x="4" y="4" width="8" height="8" rx="1" />
           <path d="M6 1.5V4M10 1.5V4M6 12v2.5M10 12v2.5M1.5 6H4M1.5 10H4M12 6h2.5M12 10h2.5" />
+        </>
+      ) : icon === 'models' ? (
+        <>
+          <path d="M1.5 1.5v13h13" />
+          <circle cx="5" cy="10" r="1.3" />
+          <circle cx="8.5" cy="6.5" r="1.3" />
+          <circle cx="12" cy="4" r="1.3" />
+          <circle cx="11" cy="10.5" r="1.3" />
         </>
       ) : icon === 'catalog' ? (
         <>

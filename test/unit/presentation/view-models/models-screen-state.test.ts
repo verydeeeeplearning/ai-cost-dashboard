@@ -1,0 +1,37 @@
+import { describe, expect, it } from 'vitest'
+import {
+  decodeModelsState,
+  encodeModelsState,
+} from '@/presentation/view-models/models-screen-state'
+
+describe('모델 성능 화면 상태', () => {
+  it('기본 상태는 빈 문자열이고, 바꾼 값만 기록한 뒤 같은 상태로 읽는다', () => {
+    // Arrange
+    const state = {
+      settings: { workloadId: 'analysis', metric: 'gpqa_diamond', weights: 'open' },
+      view: 'table',
+      sort: 'blended',
+    } as const
+
+    // Act
+    const text = encodeModelsState(state)
+
+    // Assert
+    expect(encodeModelsState({ settings: {}, view: 'chart', sort: 'score' })).toBe('')
+    expect(decodeModelsState(text)).toEqual(state)
+  })
+
+  it('형식이 다르거나 허용하지 않는 값은 제거한다', () => {
+    expect(decodeModelsState('not json')).toEqual({})
+    expect(
+      decodeModelsState(
+        JSON.stringify({
+          settings: { workloadId: 'a'.repeat(300), metric: 'mmlu', weights: 'semi', extra: 1 },
+          view: 'grid',
+          sort: 'name',
+        }),
+      ),
+    ).toEqual({})
+    expect(decodeModelsState('x'.repeat(5000))).toEqual({})
+  })
+})

@@ -78,6 +78,17 @@ describe('CompareModelPerformance', () => {
     ).toEqual(['beta', 'gamma'])
   })
 
+  it('업무 요구 등급 충족 여부와, 요구 등급 이상 모델만으로 계산한 파레토 선을 표시한다', async () => {
+    // Act
+    const view = await compare()
+
+    // Assert: Alpha는 Basic 모델 Gamma에 지배되지만, Balanced 이상 모델 중에서는 파레토 선에 있다.
+    const byId = new Map(view.points.map((point) => [point.modelId, point]))
+    expect(byId.get('gamma')).toMatchObject({ meetsRequiredTier: false, onEligibleFrontier: false })
+    expect(byId.get('alpha')).toMatchObject({ meetsRequiredTier: true, onEligibleFrontier: true })
+    expect(byId.get('beta')).toMatchObject({ meetsRequiredTier: true, onEligibleFrontier: true })
+  })
+
   it('업무에 선택한 대안이 사용하는 모델과, 업무 조건을 충족하는 API 대안 중 그 모델을 사용하는 대안을 반환한다', async () => {
     // Act
     const view = await compare()
@@ -136,6 +147,19 @@ describe('CompareModelPerformance', () => {
         higherTier: { modelId: 'alpha', name: 'Alpha', qualityTier: 'balanced' },
       },
     ])
+  })
+
+  it('가중치 공개 조건을 지정하면 조건을 만족하는 모델만 비교하고, 파레토 선을 다시 계산한다', async () => {
+    // Act
+    const view = await compare({ workloadId: 'analysis', weights: 'open' })
+
+    // Assert: 공개 가중치 모델은 Alpha, Gamma이고, Gamma가 Alpha보다 싸고 지수가 높다.
+    expect(view.weights).toBe('open')
+    expect(idsOf(view)).toEqual(['gamma', 'alpha'])
+    expect(
+      view.points.filter(({ onFrontier }) => onFrontier).map(({ modelId }) => modelId),
+    ).toEqual(['gamma'])
+    expect(view.missing).toEqual([])
   })
 
   it('출처, 사용 허가 조건, 조회일과 가격 기준을 반환한다', async () => {
