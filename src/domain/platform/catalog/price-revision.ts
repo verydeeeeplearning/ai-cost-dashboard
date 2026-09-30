@@ -7,6 +7,7 @@ import {
 } from '@/domain/shared/input-guards'
 import { Decimal, MAX_DECIMAL_TEXT_LENGTH } from '@/domain/value-objects/decimal'
 import { isCurrencyCode } from '@/domain/value-objects/money'
+import { priceMarketOf, type PriceMarketInput } from '@/domain/value-objects/vendor-price-key'
 
 export type ReferenceScope = PermissionScope
 export const PRICE_DIMENSIONS = [
@@ -61,6 +62,11 @@ export interface PriceRevision {
   readonly effectiveDateStatus: 'confirmed' | 'unknown'
   readonly evidenceIds: readonly string[]
   readonly conversionFxRevisionId: string | null
+  /**
+   * 공급업체별 비교의 시장 차원(판매 경로, 양자화, 서비스 등급, 가격 종류)이다. 생략하면 직판·표준·목록가이며,
+   * 기존 개정의 내용 해시를 바꾸지 않도록 값이 있을 때만 원문에 저장한다.
+   */
+  readonly market?: PriceMarketInput
   readonly contentHash: string
 }
 
@@ -222,12 +228,23 @@ export function priceRevisionOf(input: PriceRevision): PriceRevision {
     input.effectiveFrom >= input.effectiveUntil
   )
     invalid('가격 적용 종료일은 시작일보다 늦어야 한다.')
+  if (input.market !== undefined) marketOf(input.market)
   return Object.freeze({
     ...input,
     scope: Object.freeze({ ...input.scope }),
     conditions: conditionsOf(input.conditions),
     evidenceIds: Object.freeze([...input.evidenceIds]),
+    ...(input.market === undefined ? {} : { market: Object.freeze({ ...input.market }) }),
   })
+}
+
+/** 시장 차원의 형식 오류를 가격 개정의 검증 오류로 바꾼다. */
+export function marketOf(market: PriceMarketInput | undefined) {
+  try {
+    return priceMarketOf(market)
+  } catch (cause) {
+    return invalid(cause instanceof Error ? cause.message : '가격의 시장 차원을 확인해야 한다.')
+  }
 }
 
 /** 같은 과금 항목의 단위 수량만 바꾸며, 소수 12자리 밖의 값을 반올림해 가격으로 수용하지 않는다. */

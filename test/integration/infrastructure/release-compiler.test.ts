@@ -192,9 +192,20 @@ describe('다음 버전 릴리스 컴파일', () => {
       }),
     )
 
+    const otherTier = await compiler.compile(
+      request({
+        baseReleaseId: MODERN,
+        prices: [
+          price({ id: randomUUID(), logicalKey: 'input', market: { serviceTier: 'priority' } }),
+          output,
+        ],
+      }),
+    )
+
     // Assert
     expect(removed).toEqual({ ok: false, detail: expect.stringContaining('input') })
     expect(mismatched).toMatchObject({ ok: false })
+    expect(otherTier).toEqual({ ok: false, detail: expect.stringContaining('시장 차원') })
   })
 
   it('목록의 계산 가격 행은 새 개정의 ID와 계산 단가로 바꾸고, 과거 기록과 묶음 평균은 그대로 보존한다', async () => {

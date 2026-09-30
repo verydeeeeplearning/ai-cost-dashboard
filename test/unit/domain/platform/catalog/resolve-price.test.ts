@@ -42,6 +42,29 @@ describe('평가 조건별 가격 선택', () => {
     })
   })
 
+  it('서비스 등급·가격 종류가 다른 가격은 기본 조회에서 제외하고, 같은 시장 차원을 요청하면 선택한다', () => {
+    // Arrange
+    const priority = priceRevisionOf(
+      priceRevisionInput({ id: 'priority', rate: '0.000004', market: { serviceTier: 'priority' } }),
+    )
+
+    // Act
+    const standard = resolvePrice(query, [price, priority])
+    const selected = resolvePrice({ ...query, market: { serviceTier: 'priority' } }, [
+      price,
+      priority,
+    ])
+    const aggregator = resolvePrice({ ...query, market: { priceKind: 'aggregator' } }, [
+      price,
+      priority,
+    ])
+
+    // Assert
+    expect(standard).toMatchObject({ status: 'resolved', price })
+    expect(selected).toMatchObject({ status: 'resolved', price: priority })
+    expect(aggregator).toMatchObject({ status: 'incomplete', code: 'PRICE_MISSING' })
+  })
+
   it('컨텍스트 구간의 시작은 포함하고, 종료는 다음 구간에 적용한다', () => {
     const short = priceRevisionOf(
       priceRevisionInput({

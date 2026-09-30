@@ -152,4 +152,25 @@ describe('가격 개정과 원문 단위', () => {
       priceRevisionOf(priceRevisionInput({ conditions } as Partial<PriceRevision>)),
     ).toThrow()
   })
+
+  it('공급업체 시장 차원은 선택 항목이며, 값이 있으면 확인한 형식으로 보관하고 틀린 값은 거부한다', () => {
+    // Arrange
+    const market = {
+      vendorChannel: 'csp_managed',
+      serviceTier: 'priority',
+      priceKind: 'list',
+    } as const
+
+    // Act
+    const withMarket = priceRevisionOf(priceRevisionInput({ market }))
+    const legacy = priceRevisionOf(priceRevisionInput())
+
+    // Assert
+    expect(withMarket.market).toEqual(market)
+    expect(Object.isFrozen(withMarket.market)).toBe(true)
+    expect(legacy).not.toHaveProperty('market')
+    expect(() =>
+      priceRevisionOf(priceRevisionInput({ market: { serviceTier: 'gold' } as never })),
+    ).toThrow()
+  })
 })

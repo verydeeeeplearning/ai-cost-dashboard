@@ -1,8 +1,10 @@
 import { PlatformDomainError } from '@/domain/platform/platform-error'
 import { requirePositive, requireText } from '@/domain/shared/input-guards'
 import { Decimal } from '@/domain/value-objects/decimal'
+import { sameMarket, type PriceMarketInput } from '@/domain/value-objects/vendor-price-key'
 import {
   isCatalogDate,
+  marketOf,
   pricePerQuantity,
   priceRevisionOf,
   type PriceConditions,
@@ -27,6 +29,8 @@ export interface PriceQuery {
   readonly commitmentMonths?: number
   readonly gpusPerUnit?: number
   readonly billingPeriod?: PriceConditions['billingPeriod']
+  /** 공급업체별 비교의 시장 차원이다. 생략하면 직판·표준·목록가의 가격만 선택한다. */
+  readonly market?: PriceMarketInput
   readonly conversionRates?: readonly {
     readonly revisionId: string
     readonly currency: string
@@ -123,7 +127,8 @@ export function resolvePrice(
       price.provider === query.provider &&
       price.channel === query.channel &&
       price.region === query.region &&
-      price.dimension === query.dimension,
+      price.dimension === query.dimension &&
+      sameMarket(price.market, query.market),
   )
   const own = matching.filter(
     (price) =>
@@ -148,6 +153,7 @@ export function resolvePrice(
 }
 
 function validateQuery(query: PriceQuery): void {
+  marketOf(query.market)
   if (!isCatalogDate(query.valuationDate))
     throw new PlatformDomainError('VALIDATION_FAILED', '평가일은 유효한 YYYY-MM-DD 날짜여야 한다.')
   if (query.scope.kind === 'organization') {

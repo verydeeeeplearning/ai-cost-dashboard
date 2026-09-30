@@ -42,9 +42,32 @@ export const referenceRevisions = pgTable(
     createdBy: uuid('created_by').references(() => users.id, { onDelete: 'restrict' }),
     createdBySource: text('created_by_source'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    /**
+     * 가격 개정의 공급업체 시장 차원이다(2D 단계 5). 원문(payload.market)에서 계산하므로 원문과 내용 해시는 바뀌지
+     * 않고, 차원이 없는 기존 가격은 직판·표준·목록가로 조회한다. 가격이 아닌 개정은 null이다.
+     */
+    vendorChannel: text('vendor_channel').generatedAlwaysAs(
+      sql`case when "kind" = 'price' then coalesce("payload"->'market'->>'vendorChannel', 'direct') end`,
+    ),
+    quantization: text('quantization').generatedAlwaysAs(
+      sql`case when "kind" = 'price' then "payload"->'market'->>'quantization' end`,
+    ),
+    serviceTier: text('service_tier').generatedAlwaysAs(
+      sql`case when "kind" = 'price' then coalesce("payload"->'market'->>'serviceTier', 'standard') end`,
+    ),
+    priceKind: text('price_kind').generatedAlwaysAs(
+      sql`case when "kind" = 'price' then coalesce("payload"->'market'->>'priceKind', 'list') end`,
+    ),
   },
   (table) => [
     uniqueIndex('ux_reference_revisions_id_scope').on(table.id, table.scopeKey),
+    index('ix_reference_revisions_vendor').on(
+      table.scopeKey,
+      table.kind,
+      table.vendorChannel,
+      table.serviceTier,
+      table.priceKind,
+    ),
     uniqueIndex('ux_reference_revisions_content').on(
       table.scopeKey,
       table.kind,
@@ -69,6 +92,10 @@ export const referenceRevisions = pgTable(
     check(
       'ck_reference_revisions_creator',
       sql`(${table.createdBy} is null) <> (${table.createdBySource} is null) and (${table.createdBySource} is null or ${table.createdBySource} in ('reference_seed','catalog_cron'))`,
+    ),
+    check(
+      'ck_reference_revisions_market',
+      sql`${table.kind} <> 'price' or not (${table.payload} ? 'market') or (jsonb_typeof(${table.payload}->'market') = 'object' and coalesce(${table.payload}->'market'->>'vendorChannel', 'direct') in ('direct','csp_managed','aggregator') and coalesce(${table.payload}->'market'->>'serviceTier', 'standard') in ('standard','batch','priority','flex') and coalesce(${table.payload}->'market'->>'priceKind', 'list') in ('list','contract','aggregator') and (${table.payload}->'market'->>'quantization' is null or (${table.payload}->'market'->>'quantization') ~ '^[a-z0-9][a-z0-9._-]{0,31}$'))`,
     ),
     check(
       'ck_reference_revisions_price_evidence_currency',

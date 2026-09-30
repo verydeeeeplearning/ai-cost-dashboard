@@ -18,6 +18,7 @@ import {
 import type { ReferenceRelease } from '@/application/reference-data/reference-release'
 import { prepareScenario } from '@/application/scenario/prepare-scenario'
 import { reportOf } from '@/application/use-cases/build-report'
+import { sameMarket } from '@/domain/value-objects/vendor-price-key'
 import { CreateDefaultScenario } from '@/application/use-cases/create-default-scenario'
 import { DomainError } from '@/domain/errors/domain-error'
 import type { PriceRevision } from '@/domain/platform/catalog/price-revision'
@@ -112,6 +113,10 @@ export class DocumentReleaseCompiler implements ReleaseCompiler {
             throw new CompileFailure(
               `계산 가격(${revision.logicalKey})의 ${field} 값이 기존 개정과 다르다. 새 논리 키로 추가한다.`,
             )
+        if (!sameMarket(next.market, revision.market))
+          throw new CompileFailure(
+            `계산 가격(${revision.logicalKey})의 시장 차원(판매 경로·양자화·서비스 등급·가격 종류)이 기존 개정과 다르다. 새 논리 키로 추가한다.`,
+          )
         used.add(revision.logicalKey)
         if (next.id !== revision.id) replaced.set(revision.id, next)
         return next
