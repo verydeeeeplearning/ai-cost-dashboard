@@ -33,7 +33,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 ### Success Criteria
 
 - [ ] SC1: 요약 화면의 가정 표는 '배포 방식 결론 변경' 열과 필요 예산의 가정 범위를 표시하고, 하드웨어 비교의 추정값 대안은 측정값 순위와 분리된다(UX-3, UX-7).
-- [ ] SC2: 모델 성능 스냅숏은 서버 측 도구로만 수집하고, API 키는 브라우저 번들, 로그, 저장소에 포함되지 않으며, 모든 지표에 출처(Artificial Analysis 링크)와 조회일을 표시한다.
+- [ ] SC2: 모델 성능 스냅숏은 서버 측 도구로만 수집하고, API 키는 브라우저 번들, 로그, 저장소에 포함되지 않으며, 모든 지표에 출처(Epoch AI 링크와 CC BY 4.0 출처 표시)와 조회일을 표시한다. Artificial Analysis 자료는 공개 화면과 번들에 포함하지 않는다(2-0 결과).
 - [ ] SC3: 모델 성능 비교 화면은 업무 기준 혼합 단가와 선택한 품질 지수의 산점도, 파레토 선, 선택 조합 모델 강조, 지표 표를 제공하고, 혼합 단가는 업무별 입력·출력 토큰 비율과 출력 토큰 배수로 계산한다.
 - [ ] SC4: 모델 대응표에 없는 모델은 성능 값을 추정하지 않고 '성능 자료 없음'으로 표시한다.
 - [ ] SC5: 첫 화면은 '예시 조직 기준' 표지와 내 조건 계산 안내를 표시하고, 임원 요약 1쪽은 결론, 필요 예산, 절감액, 조건부 사유, 확정에 필요한 항목, 가격 확인일을 A4 1쪽에 담는다.
@@ -53,7 +53,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 | 구분 | 포함 | 제외(다른 계획에서 처리) |
 | --- | --- | --- |
 | 화면 즉시 수정 | UX-2, UX-3, UX-6, UX-7, UX-8, UX-11, UX-22, UX-27 | 모바일 재배치(UX-28, UX-30), 모델 설명 한국어화(UX-17) |
-| 모델 성능 | Artificial Analysis 스냅숏 도구, 모델 대응표, 성능 지표 계산, 모델 성능 비교 화면(N-11) | 조직 자체 품질 평가, 공급업체별 속도 측정 |
+| 모델 성능 | Epoch AI 스냅숏 도구, Artificial Analysis 내부 교차 확인 도구, 모델 대응표, 성능 지표 계산, 모델 성능 비교 화면(N-11) | 조직 자체 품질 평가, 공급업체별 속도 측정 |
 | 첫 방문·승인 출력 | 예시 조직 표지와 안내(N-9), 용어 설명(UX-19), 조합 격자 간소화(UX-20), 실험 예시 값(UX-21), 임원 요약 1쪽(N-7), 발표 보기(UX-32), 글자 크기(UX-29) | PDF 파일 생성 서버, 이메일 발송 |
 | 자동 반영 | 변경 등급, 자동 발행 정책, 현재 자료 묶음, 새 버전 표지, 출처 그룹별 예약 수집 | 실시간 푸시(SSE, WebSocket), 워크플로 엔진 |
 | 공급업체별 가격 | 가격 차원 확장, 공급업체별 비교표(N-1), 신선도(N-2), 결론 영향 표시(N-4), 추론 API·GPU 임대 커넥터, 집계기 교차 검증 | 공급업체 계약가 자동 수집, 유료 가격 API(gpus.io) |
@@ -105,6 +105,8 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 | F3 | 품질 등급 표시 방식 | 산점도에서 등급을 점 색으로 표시하고, 등급 경계선은 그리지 않는다. 같은 등급 안의 지수 차이와 등급 간 역전은 정보 표시로 알린다 | 등급 기준을 지수 구간으로 바꾸려면 별도 결정이 필요하다 |
 | F4 | 임원 요약 1쪽의 출력 방식 | 인쇄용 화면(`/report/brief`)과 브라우저 인쇄 기능을 사용한다. 서버 PDF 생성은 추가하지 않는다 | PDF 파일을 직접 내려받으려면 서버 렌더링 의존성이 필요하다 |
 
+2-0 결과(2026-09-30): Artificial Analysis 약관이 공개 표시와 DB 저장 대안을 모두 허용하지 않으므로, F2의 번들 JSON 저장 방식은 유지하고 자료 출처를 Epoch AI(CC BY 4.0)로 바꿨다. 번들 경로는 같다(`src/infrastructure/reference-data/model-benchmarks/`).
+
 ## Architecture Decisions (Clean Architecture)
 
 ### Layer Mapping for This Feature
@@ -113,7 +115,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 | --- | --- | --- |
 | Domain | `ModelQualityMetrics`, `workloadBlendedPrice`, `qualityPerCost`, `paretoFrontier`, `responseCompletionTime`, `ChangeClassification`, `ChangeDetectionPolicy`, `AutoPublishPolicy`, `PriceFreshness`, `VendorPriceKey`(공급업체·채널·양자화·서비스 등급·리전·가격 종류) | 성능 지표 계산, 변경 등급 판정, 자동 발행 조건, 신선도, 가격 비교 키 |
 | Application | `CompareModelPerformance`, `ModelPerformanceRepository` 포트, `ClassifyCandidates`, `AutoPublishChangeSet`, `ResolveCurrentDataBundle`, `CompareVendorPrices`, `SourceConnector` 계약, `SourceRegistry` 포트 | 성능 비교 DTO, 후보 분류와 시스템 발행, 현재 자료 묶음, 공급업체별 비교 |
-| Infrastructure | `ArtificialAnalysisConnector`(Node 전용), 성능 스냅숏 CLI, `JsonModelPerformanceRepository`, 추론 API·GPU 임대 커넥터, 집계기 교차 검증 어댑터, 출처 그룹별 Cron Route, `HttpCurrentDataRepository` | 외부 API 조회, 원문 검증, 번들 JSON과 DB 읽기, 예약 실행 |
+| Infrastructure | `EpochBenchmarkConnector`(Node 전용), Artificial Analysis 내부 교차 확인 도구, 성능 스냅숏 CLI, `JsonModelPerformanceRepository`, 추론 API·GPU 임대 커넥터, 집계기 교차 검증 어댑터, 출처 그룹별 Cron Route, `HttpCurrentDataRepository` | 외부 API 조회, 원문 검증, 번들 JSON과 DB 읽기, 예약 실행 |
 | Presentation | 모델 성능 비교 화면, 산점도(ECharts 동적 로드), 공급업체별 비교표, 신선도 표지, 새 버전 표지, 첫 방문 안내, 임원 요약, 화면 즉시 수정 항목 | 입력과 출력의 변환, 상태 표시, 출처 표시 |
 
 ### 기존 코드의 연결 지점
@@ -150,7 +152,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 
 ### 전체 처리 흐름
 
-1. 관리자가 로컬에서 `pnpm models:snapshot`을 실행한다. 도구는 Artificial Analysis API를 서버 측에서 조회하고, 스키마를 검증한 뒤 번들 JSON과 요약을 생성한다. 관리자는 요약을 검토하고 커밋한다.
+1. 관리자가 로컬에서 `pnpm models:snapshot`을 실행한다. 도구는 Epoch AI의 공개 벤치마크 자료를 서버 측에서 조회하고, 스키마를 검증한 뒤 번들 JSON과 요약을 생성한다. 관리자는 요약을 검토하고 커밋한다.
 2. 모델 성능 비교 화면은 성능 스냅숏, 모델 대응표, 발행 가격, 업무 조건으로 지표를 계산한다.
 3. 2C 단계 4의 수집 실행과 2D 단계 7의 커넥터가 출처 그룹별 예약 작업으로 후보를 만든다. 후보는 변경 등급으로 분류되고, 등급 A이면서 출처가 자동 발행을 허용하면 시스템 정책으로 발행되며, 나머지는 가격 발행자의 검토를 기다린다.
 4. 발행이 끝나면 현재 자료 묶음의 ID가 바뀐다. 새 화면은 새 ID를 사용하고, 열린 화면은 다음 조회에서 새 버전 표지를 표시한다.
@@ -170,7 +172,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 
 ### External Dependencies
 
-- Artificial Analysis API(`https://artificialanalysis.ai/api/v2/data/llms/models`, `x-api-key` 헤더, 하루 1,000회, 출처 링크 필수). 새 패키지는 추가하지 않고, Node의 `fetch`와 기존 `zod`를 사용한다.
+- Epoch AI 벤치마크 자료(`https://epoch.ai/data/benchmark_data.zip`, 인증 없음, CC BY 4.0, 출처 표시 필수). Artificial Analysis API(`https://artificialanalysis.ai/api/v2/data/llms/models`, `x-api-key` 헤더, 하루 1,000회)는 내부 교차 확인에만 사용한다. 새 패키지는 추가하지 않고, Node의 `fetch`와 기존 `zod`를 사용한다.
 - 추론 API 1차 출처 12곳: AWS Price List(Bedrock 2개 오퍼), Azure Retail Prices, OCI 가격 API, DeepInfra·Novita·Cerebras·SambaNova 모델 목록 API, OpenAI·Anthropic·Google Gemini·xAI·Cloudflare 문서의 Markdown 변형.
 - GPU 1~3순위 출처 13곳: OCI, Azure, AWS(콘솔용 가격 파일), Verda, Vultr, CoreWeave, Nebius, Crusoe, DigitalOcean, Hyperstack, Hot Aisle, Google Cloud(HTML), RunPod 가격 페이지(HTML, GraphQL은 사용하지 않음).
 - 교차 검증: OpenRouter `/api/v1/models`와 엔드포인트 API, models.dev `api.json`, LiteLLM 가격 JSON(MIT), Shadeform 인스턴스 유형 API.
@@ -189,7 +191,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 | 자체 운영 품질 대비 비용 | 선택한 지수 ÷ 하드웨어 비교의 운영점 기준 1M 토큰 비용. 공개 가중치이면서 InferenceX 측정이 있는 모델만 계산한다 |
 | 파레토 선 | 혼합 단가가 더 낮으면서 지수가 더 높거나 같은 다른 점이 없는 점의 집합 |
 
-지수 값은 스냅숏의 원래 소수 값을 사용하고, 화면 표시용 반올림 값을 계산에 사용하지 않는다. 벤치마크 점수는 Artificial Analysis의 평가 결과이며 조직의 업무 품질과 다를 수 있으므로, 화면과 보고서에 이 제한을 표시한다.
+지수 값은 스냅숏의 원래 소수 값을 사용하고, 화면 표시용 반올림 값을 계산에 사용하지 않는다. 벤치마크 점수는 Epoch AI가 수집하거나 측정한 평가 결과이며 조직의 업무 품질과 다를 수 있으므로, 화면과 보고서에 이 제한을 표시한다.
 
 ### 변경 등급
 
@@ -225,7 +227,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 | --- | --- | --- |
 | Unit(도메인) | 90% 이상 | 성능 지표, 파레토 선, 변경 등급, 자동 발행 조건, 신선도, 가격 비교 키 |
 | Unit(애플리케이션) | 90% 이상 | 성능 비교, 후보 분류, 시스템 발행, 현재 자료 묶음, 공급업체별 비교 |
-| Integration | 어댑터 80% 이상 | Artificial Analysis와 커넥터 25곳의 응답 fixture 계약, 단위 변환, 구조 검사, 캐시 헤더 |
+| Integration | 어댑터 80% 이상 | Epoch AI와 커넥터 25곳의 응답 fixture 계약, 단위 변환, 구조 검사, 캐시 헤더 |
 | Component | 주요 상태 | 성능 화면, 비교표, 신선도·새 버전 표지, 첫 방문 안내, 임원 요약 |
 | E2E | 핵심 흐름 | 성능 화면에서 모델을 조합에 적용, 새 버전 표지와 전환, 공급업체 가격으로 계산 |
 
@@ -238,7 +240,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 | 단계 | 이름 | 핵심 결과 | 수행 시점 | 예상 시간 |
 | :-: | --- | --- | --- | :-: |
 | 1 | 화면 판단 오류 수정과 기본 접근성 | UX-2, UX-3, UX-6, UX-7, UX-8, UX-11, UX-22, UX-27 | 2C 단계 2 전 | 6~9시간 |
-| 2 | 모델 성능 스냅숏과 지표 | Artificial Analysis 도구, 모델 대응표, 지표 계산 | 2C 단계 2 전 | 8~12시간 |
+| 2 | 모델 성능 스냅숏과 지표 | Epoch AI 도구, 모델 대응표, 지표 계산 | 2C 단계 2 전 | 8~12시간 |
 | 3 | 모델 성능 비교 화면 | 산점도, 파레토 선, 지표 표, 조합 적용 | 2C 단계 2 전 | 10~14시간 |
 | 4 | 첫 방문 안내와 승인 출력 | N-9, UX-19~21, N-7, UX-32, UX-29 | 2C 단계 2 전 또는 병행 | 10~14시간 |
 | 5 | 변경 등급과 자동 발행 | 분류 규칙, 자동 발행 정책, 가격 차원 확장 | 2C 단계 2 뒤 | 10~14시간 |
@@ -312,29 +314,32 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 
 ### Phase 2: 모델 성능 스냅숏과 지표
 
-**Goal**: Artificial Analysis 자료를 출처와 함께 번들 스냅숏으로 준비하고, 성능 지표를 도메인 규칙으로 계산한다.
-**Status**: Pending
-**선행 조건**: 사용자의 키 발급과 2-0 확인
+**Goal**: Epoch AI의 공개 벤치마크 자료(CC BY 4.0)를 출처와 함께 번들 스냅숏으로 준비하고, 성능 지표를 도메인 규칙으로 계산한다. Artificial Analysis 자료는 저장소에 커밋하지 않는 로컬 폴더에서 내부 교차 확인에만 사용한다.
+**Status**: In Progress
+**선행 조건**: 2-0 확인(2026-09-30 완료)
 
 #### 2-0 이용 조건과 모델 대응표 확인(사용자 확인)
 
-- [ ] Task 2.0a: 사용자가 Data Platform Terms에서 저장, 공개 화면 표시, 출처 표시 조건을 확인한다. 공개 표시를 제한하면 F2의 대안(DB 저장과 서버 응답)으로 바꾸고, 단계 3의 화면 범위를 다시 확인한다.
-- [ ] Task 2.0b: 현재 모델 목록 34개와 Artificial Analysis slug의 대응표 초안을 작성하고, 사용자 확인을 받는다. 대응하지 않는 모델은 '성능 자료 없음'으로 둔다.
+- [x] Task 2.0a: Artificial Analysis의 Data Platform Terms를 확인했다. 약관은 무료 등급에도 적용되고, 원자료를 고객용 대시보드에 표시하는 것(2.4(c)), 다른 출처 자료와 결합해 제3자에게 제공하는 것(2.4(d)), 모델이나 공급업체 선택 안내 제품에 사용하는 것(2.5)을 금지하며, 내부 사용만 허용한다. 따라서 F2의 공개 번들과 DB 저장 대안이 모두 약관을 충족하지 못한다. 공개 화면의 성능 출처는 Epoch AI 벤치마크 자료(CC BY 4.0, 출처 표시 필수)로 바꾸고, Artificial Analysis 자료는 로컬 내부 교차 확인에만 사용한다. 속도와 첫 토큰 지연은 공개 표시가 가능한 출처가 없으므로 공개 화면에 표시하지 않는다.
+- [x] Task 2.0b: 현재 모델 목록 34개와 Epoch AI 모델 이름의 대응표를 작성했다(Notes의 대응표). 이름이 정확히 일치하는 24개만 대응하고, 나머지 10개는 '성능 자료 없음'으로 둔다. 자체 운영 후보 중 모델 목록에 없는 Qwen3.5 397B-A17B는 후보 키(`qwen3.5`)로 대응한다.
 
 #### 2-1 조회 어댑터와 스냅숏 스키마
 
 **RED**
 
-- [ ] Test 2.1: `test/integration/infrastructure/ingestion/artificial-analysis-connector.test.ts`. 저장한 응답 fixture에서 지수 3개, 벤치마크 7개, 속도, 첫 토큰 지연, 대표 가격을 읽고, 키가 없으면 오류 코드를 반환하며, 키 값이 오류 문구와 로그에 포함되지 않아야 한다.
-- [ ] Test 2.2: `test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts`. 필수 필드 누락, 음수, 범위 밖 지수, 중복 slug를 거부해야 한다.
+- [ ] Test 2.1: `test/unit/infrastructure/ingestion/epoch-zip-csv.test.ts`. 압축 파일에서 지정한 항목(저장 방식과 deflate 방식)을 읽고, 없는 항목과 손상된 파일을 오류로 거부하며, 따옴표와 쉼표와 줄바꿈이 있는 CSV 필드를 읽어야 한다.
+- [ ] Test 2.1b: `test/unit/infrastructure/ingestion/epoch-connector.test.ts`. 저장한 압축 파일 fixture에서 ECI 표와 벤치마크 표를 읽고 조회 기록(주소, 상태, 응답 크기, 조회 시각, 내용 해시)을 반환하며, HTTP 오류, 크기 한도 초과, 필수 열 누락을 오류로 거부해야 한다.
+- [ ] Test 2.2: `test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts`. 필수 필드 누락, 음수, 범위 밖 점수(벤치마크 정답률 0~1), 신뢰 구간 역전, 중복 모델을 거부해야 한다.
+- [ ] Test 2.2b: `test/unit/infrastructure/ingestion/epoch-build-snapshot.test.ts`. 대응표의 모델만 스냅숏에 포함하고, 대응하지 않는 모델과 자료가 없는 모델을 사유와 함께 기록하며, 출처 표시 문구와 사용 허가 조건을 기록해야 한다.
 
 **GREEN**
 
-- [ ] Task 2.3: `ArtificialAnalysisConnector`(Node 전용, `server-only`), zod 스키마, `pnpm models:snapshot` CLI를 추가한다. CLI는 스냅숏 JSON과 요약(모델 수, 제외 사유, 조회일)을 생성한다.
+- [ ] Task 2.3: `EpochBenchmarkConnector`(Node 전용), 압축 파일과 CSV 읽기 모듈, zod 스키마, `pnpm models:snapshot` CLI를 추가한다. CLI는 스냅숏 JSON과 요약(모델 수, 제외 사유, 조회일)을 생성한다.
+- [ ] Task 2.3b: `pnpm models:cross-check` 도구를 추가한다. 도구는 Artificial Analysis 응답을 저장소에 커밋하지 않는 `.data/artificial-analysis/`에 저장하고, 대응 모델의 Epoch ECI 순서와 Artificial Analysis 지능 지수 순서가 반대인 쌍을 출력한다. 키 값은 출력하지 않는다.
 
 **REFACTOR**
 
-- [ ] Task 2.4: InferenceX 스냅숏 도구와 공통인 원문 해시, 조회 기록, 파일 쓰기를 공통 모듈로 추출한다.
+- [ ] Task 2.4: InferenceX 스냅숏 도구와 공통인 JSON 파일 쓰기와 조회 제한 코드를 공통 모듈로 추출한다.
 
 #### 2-2 성능 저장소와 모델 대응
 
@@ -670,7 +675,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 
 **GREEN**
 
-- [ ] Task 7.12: OpenRouter, models.dev, LiteLLM, Shadeform 교차 검증 어댑터, Artificial Analysis 예약 수집, `vercel.json`의 출처 그룹별 예약 작업을 추가한다.
+- [ ] Task 7.12: OpenRouter, models.dev, LiteLLM, Shadeform 교차 검증 어댑터, Epoch AI 성능 자료 예약 수집, `vercel.json`의 출처 그룹별 예약 작업을 추가한다.
 
 **REFACTOR**
 
@@ -691,7 +696,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 
 | Risk | Probability | Impact | Mitigation |
 | --- | :-: | :-: | --- |
-| Artificial Analysis 약관이 공개 화면 표시나 저장을 제한한다 | Med | High | 2-0에서 먼저 확인하고, 제한이 있으면 DB 저장과 서버 응답으로 바꾸거나 화면 범위를 줄인다 |
+| Artificial Analysis 약관이 공개 화면 표시나 저장을 제한한다 | 발생 | High | 2-0에서 제한을 확인했다. 공개 출처를 Epoch AI(CC BY 4.0)로 바꾸고, Artificial Analysis 자료는 로컬 내부 교차 확인에만 사용한다 |
 | 비공식 경로(AWS 콘솔용 파일, Verda API, Shadeform)가 예고 없이 바뀐다 | Med | Med | 구조 검사 실패를 '구조 이상'으로 처리하고 이전 값을 유지한다. 교차 검증으로 변경을 감지한다 |
 | HTML 파서가 페이지 개편 뒤 잘못된 값을 넣는다 | Med | High | 기대 GPU 목록, 값 범위, 행 수 검증을 적용하고, 등급 C 이상은 사람이 승인한다 |
 | 자동 발행이 잘못된 값을 발행한다 | Low | High | 등급 A와 출처 허용만 대상으로 하고, 대량 변경 규칙과 철회를 적용한다. 기본값은 끔이다 |
@@ -706,7 +711,7 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 ## Progress Tracking
 
 - Phase 1: 로컬 100%(main 반영과 운영 확인 대기)
-- Phase 2: 0%
+- Phase 2: 10%(2-0 완료)
 - Phase 3: 0%
 - Phase 4: 0%
 - Phase 5: 0%
@@ -733,3 +738,5 @@ Overall: 약 9%(예상 시간 기준, 단계 1의 6~9시간 / 전체 78~111시�
 - 2026-09-30 1-3 E2E: 관련 공개 E2E 5개 파일(layout, report, hardware-comparison, decision-summary, crossover)을 실행해 170개 중 169개가 통과했다. 실패 1개는 404 화면에서 요약으로 이동한 뒤 주소에 공유 상태(`?s=`)가 붙어 정규식 비교가 맞지 않은 시험 결함이므로, 경로(`pathname`)를 비교하도록 고쳤고 재실행에서 통과했다.
 - 2026-09-30 단계 1 Quality Gate: 2219195 기준으로 품질 명령 11개가 통과했다. 결과는 typecheck·lint·format:check 통과, lint:arch 위반 0건, db:check 통과, test:coverage 테스트 파일 314개·테스트 3,573개 통과(구문 93.64%), build 통과, check:static 통과(조회 화면 7개의 초기 JS에 번들 자료와 그래프 라이브러리 없음), 공개 E2E 222개, 플랫폼 E2E 33개(`.env.platform.local` 사용), audit 취약점 0건이다. 5개 해상도 캡처(요약, 하드웨어 비교, 전환 지점, 보고서, 404)에서 가로 넘침은 없었다. 404 화면의 콘솔 오류 1건은 문서 자체의 404 응답 기록이다. 키보드 확인은 E2E로 수행했으며, 첫 Tab이 본문 바로가기이고, 링크를 누른 뒤 다음 Tab이 본문 안의 첫 버튼이다.
 - 2026-09-30 단계 1 캡처 결함 수정: 보고서의 관련 결론 '추가 절감 기회'가 비용 절감 기회 질문의 결론(기준안 대비 $12.1M)을 표시해 주 결론의 수치를 반복했다. 먼저 `reportConclusions` 시험 2개(추천 조합이 있을 때와 없을 때)가 실패하는 것을 확인했다. 다음으로 관련 결론을 필요 예산의 결론과 추천 조합의 추가 절감 기회('추천 조합을 적용하면 1년차~3년차 누적 비용이 선택 조합보다 $217K 낮다.')로 바꾸고, 비용 절감 기회 질문의 결론은 표시하지 않도록 수정했다. 수정 뒤 단위 시험 932개와 공개 E2E(report, layout) 142개가 통과했고, 운영 빌드 화면에서 문장을 확인했다.
+- 2026-09-30 2-0 이용 조건 확인: Artificial Analysis의 Data Platform Terms(무료 등급에도 적용)는 원자료를 고객용 대시보드에 표시하는 것, 다른 출처 자료와 결합해 제3자에게 제공하는 것, 모델이나 공급업체 선택 안내 제품에 사용하는 것을 금지한다. 대시보드는 공개 화면에서 모델 선택을 안내하므로, 번들 JSON(F2)과 DB 저장 대안이 모두 약관을 충족하지 못한다. 따라서 공개 성능 출처를 Epoch AI의 벤치마크 자료로 바꿨다. Epoch AI 자료는 CC BY 4.0이며, 출처 표시 문구는 'Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai. Retrieved from ‘https://epoch.ai/benchmarks’'다. 자료에는 ECI(Epoch Capabilities Index)와 신뢰 구간 268개 모델, 벤치마크 점수 2,780행(GPQA diamond 180개, OTIS Mock AIME 2024-2025 170개, SWE-Bench verified 32개 등)이 있다. 속도와 첫 토큰 지연은 공개 표시가 가능한 출처가 없으므로, 응답 완료 시간 지표는 도메인 규칙만 구현하고 공개 화면에 표시하지 않는다.
+- 2026-09-30 2-0 모델 대응표: 모델 목록 34개 중 Epoch AI 모델 이름과 정확히 일치하는 24개를 대응했다. 대응 모델은 Claude Haiku 4.5, Claude Sonnet 4.6, Claude Opus 4.8, Claude Fable 5, GPT-5.4 mini(Epoch 'GPT-5.4 Mini'), GPT-5.4, GPT-5.5, Gemini 3.1 Flash-Lite, Gemini 3.5 Flash, Gemini 3.1 Pro, DeepSeek-V4-Flash, DeepSeek-V4-Pro, Nemotron 3 Ultra, Llama 4 Scout, Llama 4 Maverick, Mistral Medium 3.5, Qwen3.7-Plus, Qwen3.7-Max, GLM-5, GLM-5.2, MiniMax-M2.7, MiniMax-M3, Kimi K2.5, Kimi K2.7 Code다. 대응하지 않는 10개(grok-build-0-1, grok-4-3, nemotron-3-nano, nemotron-3-super, command-r7b, command-a-plus, llama-3-1-8b, mistral-small-4, mistral-large-3, qwen3-6-flash)는 '성능 자료 없음'으로 표시한다. 예를 들어 grok-4-3은 Epoch AI에 'Grok 4.3 Beta'만 있으므로, 이름이 다른 모델을 추정해 대응하지 않는다. 자체 운영 후보 Qwen3.5 397B-A17B는 후보 키 `qwen3.5`로 대응한다.
