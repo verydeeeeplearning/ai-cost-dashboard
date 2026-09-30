@@ -220,6 +220,7 @@ export function changeSetDto(
               issues: validation.issues,
               items: validation.items,
               impact: revision.impactSummary,
+              classification: validation.classification ?? null,
             },
     },
   }

@@ -200,6 +200,10 @@ describe('변경 세트 생성·개정·검증·제출(UC05~UC08)', () => {
           blockingCount: 0,
           warningCount: 3,
           impact: { complete: false },
+          classification: {
+            counts: { record: 0, A: 0, B: 2, C: 0, hold: 0 },
+            automatic: false,
+          },
         },
       },
     })

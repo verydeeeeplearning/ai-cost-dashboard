@@ -522,15 +522,15 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 
 **RED**
 
-- [ ] Test 5.5: `test/unit/domain/policies/change-classification.test.ts`. 도메인 규칙 표의 변경 종류 11개와 경계값(5%, 30%, 20%, 연속 3회, 3배)을 검증한다.
+- [x] Test 5.5: `test/unit/domain/policies/change-classification.test.ts`. 도메인 규칙 표의 변경 종류 11개와 경계값(5%, 30%, 20%, 연속 3회, 3배)을 검증한다.
 
 **GREEN**
 
-- [ ] Task 5.6: `ChangeClassification`, `ChangeDetectionPolicy`, `ClassifyCandidates`를 추가하고, 2C의 검증 단계 뒤에 분류를 연결한다.
+- [x] Task 5.6: `ChangeClassification`, `ChangeDetectionPolicy`, `ClassifyCandidates`를 추가하고, 2C의 검증 단계 뒤에 분류를 연결한다.
 
 **REFACTOR**
 
-- [ ] Task 5.7: 2C의 급변 경고(30%)를 같은 정책 값으로 통일한다.
+- [x] Task 5.7: 2C의 급변 경고(30%)를 같은 정책 값으로 통일한다.
 
 #### 5-3 자동 발행 정책과 기록
 
@@ -769,3 +769,7 @@ Overall: 약 33%(예상 시간 기준, 단계 1~3의 26~37시간 / 전체 78~111
 - 2026-09-30 5-1 GREEN(Task 5.3): 도메인 값 객체 `vendor-price-key.ts`에 판매 경로(direct, csp_managed, aggregator), 양자화, 서비스 등급(standard, batch, priority, flex), 가격 종류(list, contract, aggregator)와 비교 키를 추가했다. 가격 개정은 선택 필드 `market`을 가지며, 값이 없으면 직판·원본 정밀도·표준·목록가로 읽는다. 기존 개정의 원문을 바꾸지 않으므로 내용 해시도 바뀌지 않는다. 마이그레이션 0009는 원문에서 계산하는 조회 열 4개(vendor_channel, quantization, service_tier, price_kind)와 색인, 허용 값 검사를 추가한다. 가격이 아닌 개정의 조회 열은 null이다.
 - 2026-09-30 5-1 REFACTOR(Task 5.4): 가격 선택(`resolvePrice`)은 같은 시장 차원의 가격만 선택하고, 조회 조건을 생략하면 기본 차원의 가격만 선택한다. 따라서 기존 계산 결과는 바뀌지 않는다. 검증 중 릴리스 문서의 형식 검사가 가격 선택 개정의 `market`을 알 수 없는 항목으로 거부하는 문제를 발견해, 가격 개정과 조회 조건의 형식 검사에 시장 차원을 추가했다. 또한 릴리스 컴파일러는 계산에 쓰는 가격의 시장 차원이 기존 개정과 다르면 컴파일하지 않는다.
 - 2026-09-30 5-1 계획과 다른 점: 배치 할인 조건(conditions.batch)은 요청 단위 할인으로 유지하고, 서비스 등급 batch는 별도 SKU로 판매하는 등급으로 구분한다. 가격 파일 열과 수동 보정 API는 아직 시장 차원을 받지 않으며, 공급업체 수집기를 추가하는 단계 7에서 입력 경로를 추가한다.
+- 2026-09-30 5-2 RED: 도메인 시험 `change-classification.test.ts`(17개)와 애플리케이션 시험 `classify-candidates.test.ts`(9개)는 모듈이 없어 불러오기 단계에서 실패했다. 변경 세트 통합 시험에는 검증 결과의 분류 요약(B 2개, 자동 발행 후보 아님) 조건을 추가했고, 분류 항목이 없어 실패했다.
+- 2026-09-30 5-2 GREEN(Task 5.6): 도메인 정책 `change-classification.ts`는 도메인 규칙 표의 변경 종류 11개를 판정하고, 기본 정책 값(5%, 30%, 20%, 연속 3회, 3배, 행 수 50%)을 10진 문자열로 보관한다. 판정 순서는 사라짐, 음수, 새 항목, 내용 동일, 단위·조건 변경, 이상치, 무료·유료 전환, 변경 폭이다. 애플리케이션 함수 `classifyCandidates`는 검증 결과의 항목마다 등급을 정하고, 변경 세트 검증(`ValidateChangeSet`)이 결과를 `StoredValidation.classification`에 저장한다. 변경 세트 DTO는 분류를 `classification`으로 제공하고, 단계 5 이전에 저장한 검증 결과이면 null을 반환한다.
+- 2026-09-30 5-2 판단: 사유를 적은 수동 보정은 원문 파서 결과가 아니므로 A로 분류하지 않는다. 또한 대량 변경 규칙(A 20% 초과 시 B)의 전체 항목은 기존 버전과 변경의 논리 키 합집합으로 계산한다. 예를 들어 항목 10개 중 1개만 소폭 변경하면 A 비율은 10%이므로 A를 유지한다. 이상치 비교 대상은 같은 모델·과금 항목·단위·통화이면서 리전이나 판매 경로가 다른 기존 가격이다. 구조 이상(스키마 위반, 빈 응답, 행 수 50% 이상 감소)은 수집 실행 전체의 판정이므로 `classifyRun`으로 분리했고, 2C 단계 4의 수집 실행에서 연결한다.
+- 2026-09-30 5-2 REFACTOR(Task 5.7): 2C 검증의 급변 경고 기준 `DEFAULT_PRICE_JUMP_THRESHOLD`는 변경 등급 정책의 `jumpMin`에서 읽는다. 대량 변경 규칙은 `escalateBulkAutomatic`으로 분리해 수집 실행 판정과 변경 세트 분류가 같은 함수를 사용한다. 변경 세트 상세 화면의 등급 표시는 가격 화면을 정리하는 단계 6에서 추가한다.

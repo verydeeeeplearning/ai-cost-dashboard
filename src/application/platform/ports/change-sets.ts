@@ -1,6 +1,11 @@
 import type { PriceRevision, ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import type { ChangeSetStatus } from '@/domain/platform/publication/change-set'
 import type { PriceChange, PriceValidation } from '@/domain/platform/publication/price-changes'
+import type {
+  ChangeClassification,
+  ChangeDetectionPolicy,
+  ChangeGrade,
+} from '@/domain/policies/change-classification'
 
 export type ContractPolicy = 'contract_required' | 'contract_then_public'
 
@@ -20,6 +25,14 @@ export interface ChangeSetRecord {
   readonly updatedAt: Date
 }
 
+/** 변경 세트의 변경 등급 분류 결과다. automatic은 차단 문제가 없고, 기록 외 모든 항목이 A일 때만 true다. */
+export interface CandidateClassification {
+  readonly policy: ChangeDetectionPolicy
+  readonly items: readonly (ChangeClassification & { readonly logicalKey: string })[]
+  readonly counts: Readonly<Record<ChangeGrade, number>>
+  readonly automatic: boolean
+}
+
 /** 저장한 검증 결과다. 검증한 내용 해시와 기반·현재 릴리스를 함께 기록해, 제출할 때 오래된 검증을 구분한다. */
 export interface StoredValidation extends PriceValidation {
   readonly contentHash: string
@@ -32,6 +45,8 @@ export interface StoredValidation extends PriceValidation {
   readonly compile:
     | { readonly status: 'passed' | 'skipped' }
     | { readonly status: 'failed'; readonly detail: string }
+  /** 변경 등급 분류다(2D 단계 5). 단계 5 이전에 저장한 검증 결과에는 없다. */
+  readonly classification?: CandidateClassification
 }
 
 /** 대표 시나리오의 변경 전후 금액이다. 계산에 반영하지 못한 변경 항목이 있으면 complete가 false다. */

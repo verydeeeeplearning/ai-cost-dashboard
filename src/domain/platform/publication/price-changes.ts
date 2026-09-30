@@ -5,14 +5,18 @@ import {
   type ReferenceScope,
 } from '@/domain/platform/catalog/price-revision'
 import { PlatformDomainError } from '@/domain/platform/platform-error'
+import {
+  DEFAULT_CHANGE_DETECTION_POLICY,
+  type PriceSnapshot,
+} from '@/domain/policies/change-classification'
 import { Decimal } from '@/domain/value-objects/decimal'
 
 /** 검증 규칙의 버전이다. 규칙이 바뀌면 올려서, 저장한 검증 결과가 어떤 규칙의 결과인지 구분한다. */
 export const PRICE_VALIDATION_RULES_VERSION = 'price-validation/1'
 /** 변경 개정 1개에 담을 수 있는 최대 변경 수다(DB 제약과 같다). */
 export const MAX_PRICE_CHANGES = 1_000
-/** 가격 급변 경고의 초기 기준(기존 금액 대비 30%)이다. */
-export const DEFAULT_PRICE_JUMP_THRESHOLD = Decimal.parse('0.3')
+/** 가격 급변 경고의 기준(기존 금액 대비 30%)이다. 변경 등급 정책의 급변 기준과 같은 값을 사용한다. */
+export const DEFAULT_PRICE_JUMP_THRESHOLD = Decimal.parse(DEFAULT_CHANGE_DETECTION_POLICY.jumpMin)
 
 /** 변경할 가격 값이다. ID, 범위, 논리 키, 내용 해시는 발행할 때 정한다. */
 export type PriceChangeValue = Omit<PriceRevision, 'id' | 'scope' | 'logicalKey' | 'contentHash'>
@@ -113,6 +117,22 @@ export function priceChangeValueOf(revision: PriceRevision): PriceChangeValue {
     effectiveDateStatus: revision.effectiveDateStatus,
     evidenceIds: revision.evidenceIds,
     conversionFxRevisionId: revision.conversionFxRevisionId,
+  }
+}
+/**
+ * 변경 등급 분류에 사용하는 가격 요약이다. 내용 키는 속성 순서와 관계없는 정규 문자열이고, 단위 키는 과금 항목,
+ * 단위 수량, 통화, 과금 조건을 합친다.
+ */
+export function priceSnapshotOf(value: PriceChangeValue): PriceSnapshot {
+  return {
+    contentHash: stableJson(value),
+    rate: value.rate,
+    unitKey: stableJson([
+      value.dimension,
+      decimalOrNull(value.unitQuantity)?.toString() ?? value.unitQuantity,
+      value.currency,
+      value.conditions,
+    ]),
   }
 }
 function amountOf(value: PriceChangeValue): PriceAmount {

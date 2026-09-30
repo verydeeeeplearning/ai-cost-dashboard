@@ -5,7 +5,11 @@ import type {
   PriceChangeValue,
   ValidationIssue,
 } from '@/domain/platform/publication/price-changes'
-import type { ContractPolicy, ImpactSummary } from '@/application/platform/ports/change-sets'
+import type {
+  CandidateClassification,
+  ContractPolicy,
+  ImpactSummary,
+} from '@/application/platform/ports/change-sets'
 
 /**
  * 변경 입력이다. 후보는 그대로 사용하거나 수동 보정값(override)과 사유로 고칠 수 있으며, 어느 경우든 후보의 원문
@@ -71,6 +75,8 @@ export interface ChangeSetRevisionDto {
     readonly issues: readonly ValidationIssue[]
     readonly items: readonly PriceChangeItem[]
     readonly impact: ImpactSummary | null
+    /** 변경 등급 분류다. 2D 단계 5 이전에 저장한 검증 결과이면 null이다. */
+    readonly classification: CandidateClassification | null
   } | null
 }
 

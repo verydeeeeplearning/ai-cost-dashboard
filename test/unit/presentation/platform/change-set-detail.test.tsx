@@ -46,6 +46,7 @@ const validation = {
     ],
     uncoveredLogicalKeys: [],
   },
+  classification: null,
 }
 function changeSet(overrides: Partial<ChangeSetDetailDto> = {}): ChangeSetDetailDto {
   return {

@@ -27,6 +27,7 @@ import {
   requireCurrentRevision,
 } from './change-set-support'
 import type { ChangeSetDependencies } from './create-change-set'
+import { classifyCandidates } from './classify-candidates'
 import { buildNextPrices, readEditBase } from './next-release'
 
 export interface ValidateChangeSetDependencies extends ChangeSetDependencies {
@@ -122,6 +123,11 @@ export class ValidateChangeSet {
     const validation: StoredValidation = {
       ...result,
       issues,
+      classification: classifyCandidates({
+        base: base.prices,
+        changes: revision.changes,
+        validation: { ...result, issues },
+      }),
       contentHash: revision.contentHash,
       baseReleaseId: header.baseReleaseId,
       headReleaseId,
