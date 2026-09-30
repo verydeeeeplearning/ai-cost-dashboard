@@ -7,8 +7,11 @@ import type {
 } from '@/application/dtos/reference-versions'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { CurrentDataBundleDto } from '@/application/dtos/current-data'
+import type { CostValueDto } from '@/application/dtos/common'
+import type { PriceImpactDto } from '@/application/dtos/price-impact'
 import type { Result } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
+import { formatMoneyFull } from '@/presentation/view-models/format'
 import { useCurrentDataWatch } from '@/presentation/state/current-data-watch'
 import {
   settle,
@@ -26,6 +29,11 @@ export interface ReferenceVersionServices {
   ) => Promise<Result<ReferenceVersionChangeDto>>
   /** 새 견적의 현재 자료 묶음이다. 있으면 새 발행을 감시해 전환 표지를 표시한다(2D 6-2). */
   readonly currentData?: () => Promise<CurrentDataBundleDto>
+  /** 새 버전으로 바꿨을 때의 결론 영향이다. 있으면 새 버전 표지 옆에 표시한다(2D 6-3). */
+  readonly previewImpact?: (
+    input: ScenarioInput,
+    releaseId: string,
+  ) => Promise<Result<PriceImpactDto>>
 }
 
 /** 계약 가격 사용 가능 여부다. signed_out이면 계약 가격을 읽을 수 없다. */
@@ -97,6 +105,29 @@ export function ReferenceVersionField({
   const failure = useRef<number>(undefined)
   const watch = useCurrentDataWatch(services.currentData)
   const published = watch.changed ? watch.latest?.priceReleaseId : undefined
+  const [impact, setImpact] = useState<{
+    releaseId: string
+    result: ScreenResult<PriceImpactDto>
+  }>()
+  const scenarioRef = useRef(scenario)
+  // 결론 영향은 새 버전을 감지할 때 한 번 계산하므로, 현재 입력은 ref로 읽고 입력이 바뀔 때마다 다시 계산하지 않는다.
+  useEffect(() => {
+    scenarioRef.current = scenario
+  }, [scenario])
+  const previewImpact = services.previewImpact
+
+  // 새 버전을 감지하면 전환하기 전에 결론 영향을 계산한다. 입력은 바꾸지 않는다.
+  useEffect(() => {
+    if (published === undefined || previewImpact === undefined) return
+    if (published === scenarioRef.current.releaseId) return
+    let cancelled = false
+    void settle(previewImpact(scenarioRef.current, published)).then((result) => {
+      if (!cancelled) setImpact({ releaseId: published, result })
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [published, previewImpact])
 
   // 새 발행을 감지하면 버전 목록을 다시 조회해 새 버전의 이름과 상태를 표시한다. 입력의 버전은 바꾸지 않는다.
   useEffect(() => {
@@ -207,6 +238,14 @@ export function ReferenceVersionField({
             {copy.newVersionMarker(titleOf(published))}
           </button>
         )}
+        {published === undefined ||
+        published === scenario.releaseId ||
+        impact?.releaseId !== published ||
+        !impact.result.ok ? null : (
+          <span className={styles.versionStatus} data-price-impact>
+            {impactText(impact.result.value)}
+          </span>
+        )}
         {pending === undefined ? null : (
           <div
             role="group"
@@ -240,6 +279,24 @@ export function ReferenceVersionField({
       </dd>
     </div>
   )
+}
+
+function costText(cost: CostValueDto): string {
+  return cost.status === 'calculated'
+    ? formatMoneyFull(cost.value)
+    : COPY.contextBar.priceImpact.notCalculated
+}
+
+/** 결론 영향 문구다. 비교할 수 없으면 중단한 대안 수와 입력 재설정을 알린다. */
+function impactText(impact: PriceImpactDto): string {
+  const text = COPY.contextBar.priceImpact
+  if (!impact.comparable || impact.after === null || impact.conclusionChanged === null)
+    return text.reset(impact.discontinuedOptionIds.length)
+  return [
+    text.changed(impact.changedOptionIds.length),
+    text.cumulative(costText(impact.before), costText(impact.after)),
+    impact.conclusionChanged ? text.conclusionChanged : text.conclusionKept,
+  ].join(' · ')
 }
 
 function Pending({ label }: { readonly label: string }) {

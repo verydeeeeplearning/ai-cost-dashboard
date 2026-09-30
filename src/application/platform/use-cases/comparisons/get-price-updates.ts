@@ -8,14 +8,10 @@ import type {
 } from '@/application/platform/ports/unit-of-work'
 import type { RequestContext } from '@/application/platform/request-context'
 import type { ReferenceRelease } from '@/application/reference-data/reference-release'
+import { optionPriceChanges, usedOptionIds } from '@/application/reference-data/price-changes'
 import { requireProject, withProjectTransaction } from '../projects/project-context'
 
 const PAGE = 100
-
-/** 가격 판단에 사용하는 대안의 내용이다. 표시 이름은 가격이 아니므로 비교에서 뺀다. */
-function priceContentOf(option: ReferenceRelease['options'][number]): string {
-  return canonicalJson({ ...option, name: undefined })
-}
 
 async function activeScenarios(
   tx: ProjectTransactionalPorts,
@@ -64,21 +60,11 @@ export class GetPriceUpdates {
         const releaseId = input.references?.publicReleaseId ?? revision.referenceReleaseId
         if (releaseId === currentReleaseId) continue
         const previous = await releaseOf(releaseId)
-        const used = [
-          ...new Set([
-            ...Object.values(input.selection),
-            ...Object.values(input.baselineSelection),
-          ]),
-        ].sort()
-        const changedOptionIds: string[] = []
-        const discontinuedOptionIds: string[] = []
-        for (const optionId of used) {
-          const before = previous.options.find((option) => option.id === optionId)
-          const after = current.options.find((option) => option.id === optionId)
-          if (after === undefined) discontinuedOptionIds.push(optionId)
-          else if (before === undefined || priceContentOf(before) !== priceContentOf(after))
-            changedOptionIds.push(optionId)
-        }
+        const { changedOptionIds, discontinuedOptionIds } = optionPriceChanges(
+          previous,
+          current,
+          usedOptionIds(input),
+        )
         const otherChanges: 'exchange_rate'[] =
           canonicalJson(previous.exchangeRates) === canonicalJson(current.exchangeRates)
             ? []

@@ -952,6 +952,15 @@ export const COPY = {
     versionChanged: (title: string) => `기준정보 버전을 바꿨다: ${title}`,
     /** 새 가격 버전이 발행되었을 때 문맥 막대에 표시하는 전환 단추다. 누를 때만 기존 확인 절차로 전환한다. */
     newVersionMarker: (title: string) => `새 버전으로 전환: ${title}`,
+    /** 새 버전으로 바꿨을 때의 결론 영향이다(2D 6-3). */
+    priceImpact: {
+      changed: (count: number) => `선택 조합 가격 변경 ${count}건`,
+      cumulative: (before: string, after: string) => `누적 ${before} → ${after}`,
+      conclusionChanged: '결론 변경 있음',
+      conclusionKept: '결론 변경 없음',
+      notCalculated: '미산정',
+      reset: (count: number) => `중단한 대안 ${count}건 · 전환하면 입력을 다시 만든다`,
+    },
     versionChangeFailed: (code: string) => `기준정보 버전을 바꾸지 못했다(${code}).`,
     displayCurrency: '표시 통화',
     displayCurrencyHint:

@@ -20,6 +20,8 @@ const barServices: ContextBarServices = {
     changeVersion: (input: ScenarioInput, releaseId: string) =>
       container.changeReferenceVersion.execute(input, releaseId),
     currentData: () => container.resolveCurrentDataBundle.execute(),
+    previewImpact: (input: ScenarioInput, releaseId: string) =>
+      container.previewPriceImpact.execute(input, releaseId),
   },
 }
 

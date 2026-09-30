@@ -17,6 +17,7 @@ import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import { ListScenarios } from '@/application/use-cases/list-scenarios'
 import { LoadScenario } from '@/application/use-cases/load-scenario'
 import { RunOptimizationExperiments } from '@/application/use-cases/run-optimization-experiments'
+import { PreviewPriceImpact } from '@/application/use-cases/preview-price-impact'
 import { ResolveCurrentDataBundle } from '@/application/use-cases/resolve-current-data-bundle'
 import { SaveScenario } from '@/application/use-cases/save-scenario'
 import {
@@ -78,6 +79,8 @@ export interface Container {
   readonly compareModelPerformance: CompareModelPerformance
   /** 새 견적의 현재 자료 묶음이다. http 방식은 A2를, 번들 방식은 번들 기본 버전을 사용한다(2D 6-1). */
   readonly resolveCurrentDataBundle: ResolveCurrentDataBundle
+  /** 새 가격 버전으로 바꿨을 때의 결론 영향이다(2D 6-3). */
+  readonly previewPriceImpact: PreviewPriceImpact
   readonly applyHardwareOption: ApplyHardwareOption
   readonly shareStateCodec: ShareStateCodec
   readonly scenarioRepository: ScenarioRepository
@@ -175,6 +178,7 @@ export function createContainer(options: ContainerOptions = {}): Container {
       prices,
       performance,
     }),
+    previewPriceImpact: new PreviewPriceImpact(dependencies),
     resolveCurrentDataBundle: new ResolveCurrentDataBundle({
       current:
         options.catalogMode === 'http'

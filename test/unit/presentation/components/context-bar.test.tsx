@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
+import type { PriceImpactDto } from '@/application/dtos/price-impact'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
 import { failure, ApplicationError, success, type Result } from '@/application/errors'
@@ -972,5 +973,133 @@ describe('ContextBar 시나리오 저장·불러오기', () => {
     )
     expect(openButton()).toHaveFocus()
     expect(within(bar()).getByRole('button', { name: '공유 링크 만들기' })).toBeVisible()
+  })
+})
+
+describe('ContextBar 새 가격 버전의 결론 영향(2D 6-3)', () => {
+  const VERSIONS = {
+    defaultReleaseId: 'synthetic-release',
+    versions: [
+      {
+        releaseId: 'synthetic-release',
+        title: '합성 기준정보',
+        priceAsOf: '2026-06',
+        withdrawn: false,
+        replacementReleaseId: null,
+      },
+      {
+        releaseId: 'release-2',
+        title: '10월 가격',
+        priceAsOf: '2026-10-01',
+        withdrawn: false,
+        replacementReleaseId: null,
+      },
+    ],
+  }
+  const bundle = (priceReleaseId: string) => ({
+    priceReleaseId,
+    benchmarkSnapshotId: 'inferencex-2026-09-29',
+    gpuPriceCatalogId: 'gpu-prices-2026-09',
+    modelPerformanceSnapshotId: 'epoch-2026-09-30',
+    exchangeRateRevisionId: `release:${priceReleaseId}`,
+    source: 'published' as const,
+    fallbackReason: null,
+  })
+  const money = (amount: string) => ({
+    status: 'calculated' as const,
+    value: { amount, currency: 'USD' },
+  })
+
+  function renderWithImpact(impact: PriceImpactDto) {
+    let call = 0
+    const previewImpact = vi.fn(async () => success(impact))
+    render(
+      <ContextBar
+        state={ready()}
+        services={{
+          ...services(),
+          referenceVersions: {
+            listVersions: async () => success(VERSIONS),
+            changeVersion: async (input, releaseId) =>
+              success({
+                kind: 'kept',
+                scenario: { ...input, releaseId },
+                contractCleared: false,
+                issues: [],
+              }),
+            currentData: async () => bundle(call++ === 0 ? 'synthetic-release' : 'release-2'),
+            previewImpact,
+          },
+        }}
+        buildShareUrl={() => 'https://example.test/?s=shared'}
+        onScenarioChange={vi.fn()}
+      />,
+    )
+    return { previewImpact }
+  }
+
+  it('새 버전 표지와 함께 가격 변경 건수, 변경 전후 누적 비용, 결론 변경 여부를 표시한다', async () => {
+    // Arrange
+    const { previewImpact } = renderWithImpact({
+      targetReleaseId: 'release-2',
+      changedOptionIds: ['api-basic'],
+      discontinuedOptionIds: [],
+      comparable: true,
+      before: money('35520'),
+      after: money('71040'),
+      conclusionChanged: false,
+    })
+    await screen.findByRole('combobox', { name: '기준정보' })
+
+    // Act
+    fireEvent.focus(window)
+
+    // Assert
+    const impact = await screen.findByText(/선택 조합 가격 변경 1건/)
+    expect(impact).toHaveTextContent('누적 $35,520 → $71,040')
+    expect(impact).toHaveTextContent('결론 변경 없음')
+    expect(previewImpact).toHaveBeenCalledWith(expect.anything(), 'release-2')
+  })
+
+  it('결론이 바뀌면 결론 변경을 표시한다', async () => {
+    // Arrange
+    renderWithImpact({
+      targetReleaseId: 'release-2',
+      changedOptionIds: ['api-balanced'],
+      discontinuedOptionIds: [],
+      comparable: true,
+      before: money('35520'),
+      after: money('36000'),
+      conclusionChanged: true,
+    })
+    await screen.findByRole('combobox', { name: '기준정보' })
+
+    // Act
+    fireEvent.focus(window)
+
+    // Assert
+    expect(await screen.findByText(/결론 변경 있음/)).toBeInTheDocument()
+  })
+
+  it('사용 중인 대안이 새 버전에 없으면 비교하지 않고 입력 재설정이 필요하다고 표시한다', async () => {
+    // Arrange
+    renderWithImpact({
+      targetReleaseId: 'release-2',
+      changedOptionIds: [],
+      discontinuedOptionIds: ['api-balanced'],
+      comparable: false,
+      before: money('35520'),
+      after: null,
+      conclusionChanged: null,
+    })
+    await screen.findByRole('combobox', { name: '기준정보' })
+
+    // Act
+    fireEvent.focus(window)
+
+    // Assert
+    expect(
+      await screen.findByText(/중단한 대안 1건 · 전환하면 입력을 다시 만든다/),
+    ).toBeInTheDocument()
   })
 })
