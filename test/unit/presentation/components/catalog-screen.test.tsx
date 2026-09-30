@@ -110,6 +110,100 @@ describe('CatalogScreen 모델 목록', () => {
     )
   })
 
+  it('검색어로 모델 이름·회사·별칭을 찾고, 표시한 모델 수를 알린다(2D 6-3)', async () => {
+    // Arrange
+    const { user } = setup()
+    await modelTable()
+
+    // Act
+    await user.type(screen.getByRole('searchbox', { name: '모델 검색' }), 'gam')
+
+    // Assert
+    expect(await modelNames()).toEqual(['Gamma'])
+    expect(screen.getByRole('status')).toHaveTextContent('모델 4개 중 1개 표시')
+  })
+
+  it('검색 결과가 없으면 빈 목록 안내를 표시한다(2D 6-3)', async () => {
+    // Arrange
+    const { user } = setup()
+    await modelTable()
+
+    // Act
+    await user.type(screen.getByRole('searchbox', { name: '모델 검색' }), '없는 모델')
+
+    // Assert
+    expect(screen.queryByRole('table', { name: '모델 목록' })).not.toBeInTheDocument()
+    expect(screen.getByText('조건에 맞는 모델이 없다.', { exact: false })).toBeInTheDocument()
+  })
+
+  it('입력 단가 낮은 순으로 정렬하고, 단가가 없는 모델은 마지막에 둔다(2D 6-3)', async () => {
+    // Arrange
+    const catalog = valueOrThrow(await catalogLister().execute({ releaseId: RELEASE_ID }))
+    const expected = [...catalog.models]
+      .sort((left, right) => {
+        const a = left.listPrice ? Number(left.listPrice.inputPerMillion.amount) : Infinity
+        const b = right.listPrice ? Number(right.listPrice.inputPerMillion.amount) : Infinity
+        return a - b
+      })
+      .map((model) => model.name)
+    const { user } = setup()
+    await modelTable()
+
+    // Act
+    await user.selectOptions(screen.getByRole('combobox', { name: '정렬' }), '입력 단가 낮은 순')
+
+    // Assert
+    expect(await modelNames()).toEqual(expected)
+  })
+
+  it('공급업체별 가격이 있으면 상세에 비교표를 표시한다(2D 6-3)', async () => {
+    // Arrange
+    const base = valueOrThrow(await catalogLister().execute({ releaseId: RELEASE_ID }))
+    const withVendors: ModelCatalogDto = {
+      ...base,
+      models: base.models.map((model, index) =>
+        index !== 0
+          ? model
+          : {
+              ...model,
+              vendorPrices: {
+                modelId: model.id,
+                lowestKey: 'Groq',
+                currentKey: null,
+                rows: [
+                  {
+                    key: 'Groq',
+                    provider: 'Groq',
+                    vendorChannel: 'direct',
+                    quantization: null,
+                    serviceTier: 'standard',
+                    priceKind: 'list',
+                    region: null,
+                    inputPerMillion: '0.1',
+                    outputPerMillion: '0.3',
+                    blendedPerMillion: '0.15',
+                    checkedOn: '2026-09-28',
+                    freshness: 'fresh',
+                    label: 'list',
+                    isLowest: true,
+                    isCurrent: false,
+                    revisionIds: ['groq-input', 'groq-output'],
+                  },
+                ],
+              },
+            },
+      ),
+    }
+
+    // Act
+    setup(async () => success(withVendors))
+
+    // Assert
+    const table = await screen.findByRole('table', { name: '공급업체별 가격' })
+    expect(table).toHaveTextContent('Groq')
+    expect(table).toHaveTextContent('최저가')
+  })
+
   it('처음에는 첫 모델의 상세를 표시하고, 모델을 고르면 그 모델의 상세로 바꾼다', async () => {
     // Arrange
     const { user } = setup()

@@ -28,6 +28,12 @@ import { tierLabel } from '@/presentation/view-models/format'
 import { settle, type ScreenErrorDto } from '@/presentation/view-models/screen-result'
 import styles from './catalog-screen.module.css'
 import { ScrollRegion } from './scroll-region'
+import { VendorPriceTable } from './vendor-price-table'
+import {
+  CATALOG_SORTS,
+  visibleModels,
+  type CatalogSort,
+} from '@/presentation/view-models/catalog-list'
 
 const copy = COPY.catalogPage
 
@@ -57,6 +63,8 @@ type LoadState =
  */
 export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScreenProps) {
   const [filters, setFilters] = useState<Filters>({})
+  const [search, setSearch] = useState('')
+  const [sort, setSort] = useState<CatalogSort>('catalog')
   const [attempt, setAttempt] = useState(0)
   const [state, setState] = useState<LoadState>({ status: 'loading' })
   const [selectedId, setSelectedId] = useState<string>()
@@ -91,7 +99,8 @@ export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScr
   }, [services, releaseId, filters, attempt])
 
   const catalog = state.status === 'ready' ? state.catalog : undefined
-  const shown = catalog?.models.find(({ id }) => id === selectedId) ?? catalog?.models[0]
+  const models = catalog === undefined ? [] : visibleModels(catalog.models, search, sort)
+  const shown = models.find(({ id }) => id === selectedId) ?? models[0]
 
   // 고른 모델의 상세가 화면 밖에 있으면(좁은 화면에서 표 아래에 있을 때) 상세 제목으로 초점을 옮긴다.
   useEffect(() => {
@@ -161,12 +170,26 @@ export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScr
           labelOf={(weights: ModelWeights) => copy.weights[weights]}
           onChange={(value: ModelWeights | undefined) => changeFilter('weights', value)}
         />
+        <label className={styles.search}>
+          {copy.search}
+          <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} />
+        </label>
+        <label className={styles.search}>
+          {copy.sort.label}
+          <select value={sort} onChange={(event) => setSort(event.target.value as CatalogSort)}>
+            {CATALOG_SORTS.map((value) => (
+              <option key={value} value={value}>
+                {copy.sort[value]}
+              </option>
+            ))}
+          </select>
+        </label>
         <p role="status" className={styles.count}>
           {catalog === undefined
             ? state.status === 'loading'
               ? copy.loading
               : ''
-            : countText(catalog)}
+            : countText(catalog, models)}
         </p>
       </div>
       {state.status === 'error' ? (
@@ -185,13 +208,13 @@ export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScr
         <div className={styles.results}>
           <div className={styles.board}>
             <section className={styles.card}>
-              {catalog.models.length === 0 ? (
+              {models.length === 0 ? (
                 <p ref={emptyRef} tabIndex={-1} className={styles.empty}>
                   {copy.empty}
                 </p>
               ) : (
                 <ModelTable
-                  models={catalog.models}
+                  models={models}
                   shownId={shown?.id}
                   onSelect={select}
                   tableRef={tableRef}
@@ -217,11 +240,11 @@ export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScr
   )
 }
 
-function countText(catalog: ModelCatalogDto): string {
-  const inconsistent = catalog.models.filter(
+function countText(catalog: ModelCatalogDto, models: readonly CatalogModelDto[]): string {
+  const inconsistent = models.filter(
     ({ priceAgreement }) => priceAgreement === 'inconsistent',
   ).length
-  const count = copy.count(catalog.models.length, catalog.totalModels)
+  const count = copy.count(models.length, catalog.totalModels)
   return inconsistent === 0 ? count : `${count} · ${copy.inconsistentCount(inconsistent)}`
 }
 
@@ -469,6 +492,9 @@ function ModelDetail({ model, crossoverHref, panelRef, headingRef }: ModelDetail
             {copy.detail.unitNoteEnd}
           </p>
         </div>
+        {model.vendorPrices === undefined ? null : (
+          <VendorPriceTable comparison={model.vendorPrices} />
+        )}
       </div>
       <div className={styles.detailColumn}>
         <div className={styles.block}>

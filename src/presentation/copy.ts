@@ -487,6 +487,37 @@ export const COPY = {
   unexpectedError: '예상하지 못한 오류가 발생했다. 페이지를 새로 고친 뒤 다시 시도한다.',
   staleResult: '다시 계산하지 못해 이전 입력 기준 결과를 표시한다.',
   /** 가로로 스크롤하는 영역의 이름이다. 영역을 감싼 절과 이름이 겹치지 않도록 표와 차트를 구분한다. */
+  /** 모델·가격 목록의 공급업체별 가격 비교표다(2D 6-3). */
+  vendorPrices: {
+    title: '공급업체별 가격',
+    note: '혼합 단가는 입력 3 : 출력 1로 섞은 100만 토큰당 USD 단가다. 조건(판매 경로, 양자화, 서비스 등급, 리전, 가격 종류)이 다른 가격은 다른 행으로 표시한다. 확인일은 가격 개정의 적용 시작일이다.',
+    columns: {
+      provider: '공급업체',
+      condition: '조건',
+      input: '입력(1M)',
+      output: '출력(1M)',
+      blended: '혼합 단가(1M)',
+      checkedOn: '확인일',
+      marks: '구분',
+    },
+    channel: { direct: '직판', csp_managed: 'CSP 관리형', aggregator: '집계기 경유' },
+    fullPrecision: '원본 정밀도',
+    globalRegion: '리전 구분 없음',
+    notEstimated: '미산정',
+    noDate: '확인일 없음',
+    freshness: {
+      fresh: '30일 이내 확인',
+      check: '확인 필요(31~90일)',
+      stale: '오래됨(90일 초과)',
+    },
+    marks: {
+      lowest: '최저가',
+      current: '현재 계산 가격',
+      aggregator: '집계기 기준 가격',
+      openrouter: 'OpenRouter 경유 가격',
+      contract: '계약가',
+    },
+  },
   scrollRegion: {
     table: (name: string) => `${name} 표`,
     chart: (name: string) => `${name} 차트`,
@@ -1883,6 +1914,13 @@ export const COPY = {
     channels: { api: 'API', gpu: 'GPU', seat: '좌석 구독' },
     weights: { open: '공개 가중치', closed: '비공개' },
     count: (shown: number, total: number) => `모델 ${total}개 중 ${shown}개 표시`,
+    search: '모델 검색',
+    sort: {
+      label: '정렬',
+      catalog: '모델 단가표 순서',
+      name: '이름 순',
+      input_price: '입력 단가 낮은 순',
+    },
     inconsistentCount: (count: number) => `단가 기록 불일치 ${count}개`,
     empty: '조건에 맞는 모델이 없다. 필터를 바꾼다.',
     table: {

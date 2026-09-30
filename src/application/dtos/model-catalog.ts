@@ -8,6 +8,7 @@ import type {
   PriceRecordSource,
 } from '@/application/reference-data/model-catalog'
 import type { PriceAgreement } from '@/domain/services/model-catalog'
+import type { VendorPriceComparisonDto } from './vendor-prices'
 
 export type { ModelMetricKind, ModelWeights, PriceAgreement, PriceRecordSource }
 
@@ -169,6 +170,8 @@ export interface CatalogModelDto {
   readonly profiles: readonly ModelProfileDto[]
   /** 자체 운영 후보가 해당 모델의 목록 ID를 지정했으면, 공개 벤치마크의 모델 키와 측정 하드웨어 수다. */
   readonly benchmark?: CatalogModelBenchmarkDto
+  /** 발행 자료의 가격 개정에 비교할 공급업체 단가가 있으면, 공급업체별 가격 비교다(2D 6-3). */
+  readonly vendorPrices?: VendorPriceComparisonDto
 }
 
 export interface CatalogModelBenchmarkDto {

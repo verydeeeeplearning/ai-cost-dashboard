@@ -17,6 +17,7 @@ import {
 import type { Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
 import type { BenchmarkRepository } from '@/application/ports/benchmark-repository'
+import type { Clock } from '@/application/ports/clock'
 import type { ModelCatalogRepository } from '@/application/ports/model-catalog-repository'
 import type { SelfHostCandidateRepository } from '@/application/ports/self-host-candidate-repository'
 import type { BenchmarkSummary } from '@/application/reference-data/benchmark-snapshot'
@@ -39,6 +40,7 @@ import type {
   SeatOptionTemplate,
 } from '@/application/reference-data/reference-release'
 import { runUseCase } from '@/application/scenario/prepare-scenario'
+import { CompareVendorPrices, type VendorPriceInput } from './compare-vendor-prices'
 import { validateModelCatalogPrices } from '@/application/reference-data/validate-model-catalog-prices'
 import { ModelNameIndex, priceAgreementOf } from '@/domain/services/model-catalog'
 import { Decimal } from '@/domain/value-objects/decimal'
@@ -89,6 +91,8 @@ export class ListModelCatalog {
       /** 저장소 2개를 모두 연결하면, 자체 운영 후보와 모델별 측정 하드웨어 수를 함께 반환한다. */
       readonly benchmarks?: BenchmarkRepository
       readonly candidates?: SelfHostCandidateRepository
+      /** 연결하면 가격 확인일의 신선도를 판단하고, 공급업체별 가격 비교 행을 함께 반환한다(2D 6-3). */
+      readonly clock?: Clock
     },
   ) {}
 
@@ -101,7 +105,10 @@ export class ListModelCatalog {
         catalogs.getCatalog(releaseId),
         this.benchmarkInputs(),
       ])
-      const view = catalogView(release, catalog, query)
+      const base = catalogView(release, catalog, query)
+      const clock = this.dependencies.clock
+      const view =
+        clock === undefined ? base : withVendorPrices(base, release, clock.now().slice(0, 10))
       return deepFreeze(benchmarks === undefined ? view : withCandidates(view, catalog, benchmarks))
     })
   }
@@ -132,6 +139,77 @@ const NO_COVERAGE = { hardwareIds: [], scenarioIds: [], precisions: [] } as cons
  * 자체 운영 후보와 측정 범위를 추가한다. 모델 목록의 모델에는 후보의 catalogModelId가 목록 ID와 정확히 같을 때만
  * 벤치마크 모델 키를 연결하고, 목록에 없는 ID는 연결하지 않는다.
  */
+const MILLION = Decimal.fromInteger(1_000_000)
+
+/**
+ * 가격 선택 개정 중 기준일에 적용하는 조건 없는 USD 토큰 단가를 공급업체 비교 입력으로 바꾼다. 컨텍스트 구간·배치·
+ * 캐시 같은 조건부 단가는 기본 단가와 섞지 않고, 다른 통화의 단가는 환산 근거가 없으므로 제외한다. 확인일은 개정의
+ * 적용 시작일이다. 수집 자동화(2D 단계 7)가 원문 조회일을 기록하면 그 날짜로 바꾼다.
+ */
+function vendorPriceInputs(release: ReferenceRelease, today: string): VendorPriceInput[] {
+  const seen = new Set<string>()
+  const inputs: VendorPriceInput[] = []
+  for (const option of release.options) {
+    for (const revision of option.priceSelection?.revisions ?? []) {
+      if (seen.has(revision.id)) continue
+      seen.add(revision.id)
+      if (
+        revision.modelId === null ||
+        revision.currency !== 'USD' ||
+        (revision.dimension !== 'input_token' && revision.dimension !== 'output_token') ||
+        Object.keys(revision.conditions).length > 0 ||
+        (revision.effectiveFrom !== null && revision.effectiveFrom > today) ||
+        (revision.effectiveUntil !== null && revision.effectiveUntil < today)
+      )
+        continue
+      inputs.push({
+        priceRevisionId: revision.id,
+        modelId: revision.modelId,
+        provider: revision.provider,
+        region: revision.region,
+        ...(revision.market === undefined ? {} : { market: revision.market }),
+        dimension: revision.dimension,
+        ratePerMillionUsd: Decimal.parse(revision.rate)
+          .times(MILLION)
+          .dividedBy(Decimal.parse(revision.unitQuantity))
+          .toString(),
+        checkedOn: revision.effectiveFrom,
+      })
+    }
+  }
+  return inputs
+}
+
+/** 비교할 단가가 있는 모델에만 공급업체별 비교 행을 붙인다. 현재 계산 가격은 모델의 계산 가격 개정이다. */
+function withVendorPrices(
+  view: ModelCatalogDto,
+  release: ReferenceRelease,
+  today: string,
+): ModelCatalogDto {
+  const inputs = vendorPriceInputs(release, today)
+  if (inputs.length === 0) return view
+  const compare = new CompareVendorPrices()
+  return {
+    ...view,
+    models: view.models.map((model) => {
+      if (!inputs.some((input) => input.modelId === model.id)) return model
+      const currentRevisionIds = model.tokenPrices
+        .filter((price) => price.recordPurpose === 'calculation')
+        .flatMap((price) => [price.priceRevisionId, price.outputPriceRevisionId])
+        .filter((id): id is string => typeof id === 'string')
+      return {
+        ...model,
+        vendorPrices: compare.execute({
+          modelId: model.id,
+          prices: inputs,
+          currentRevisionIds,
+          today,
+        }),
+      }
+    }),
+  }
+}
+
 function withCandidates(
   view: ModelCatalogDto,
   catalog: ModelCatalog,

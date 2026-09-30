@@ -161,7 +161,13 @@ export function createContainer(options: ContainerOptions = {}): Container {
       referenceData,
       parser: new ThroughputCsvParser(),
     }),
-    listModelCatalog: new ListModelCatalog({ referenceData, catalogs, benchmarks, candidates }),
+    listModelCatalog: new ListModelCatalog({
+      referenceData,
+      catalogs,
+      benchmarks,
+      candidates,
+      clock: new SystemClock(),
+    }),
     compareHardware: new CompareHardware({ ...dependencies, prices }),
     compareModelPerformance: new CompareModelPerformance({
       ...dependencies,

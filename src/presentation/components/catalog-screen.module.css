@@ -63,6 +63,30 @@
   font-weight: 600;
 }
 
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.search input,
+.search select {
+  min-height: 32px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.search input {
+  width: 180px;
+}
+
 .count {
   margin: 0 0 0 auto;
   font-size: 13px;
@@ -484,4 +508,12 @@
 
 .profile[open] summary {
   margin-bottom: 8px;
+}
+
+[data-freshness='check'] {
+  color: var(--warn-ink);
+}
+
+[data-freshness='stale'] {
+  color: var(--crit-ink);
 }
