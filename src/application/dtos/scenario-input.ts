@@ -190,6 +190,21 @@ export const EXPERIMENT_SETTING_KEYS = Object.freeze({
 } as const satisfies Record<ExperimentKind, keyof ExperimentSettingsInput>)
 
 /**
+ * 실험 입력 칸의 예시 값이다. 비중과 가동률은 비율(0~1)로, 여유율은 배수로 기록한다. 입력 칸의 안내 문구와 '예시 값으로
+ * 계산'이 같은 값을 사용한다. 하위 대안은 시나리오마다 달라지므로 예시 값을 두지 않고, 약정 조건은 현재 단가 조건에 따라
+ * 고를 수 있는 값이 달라지므로 예시 값을 두지 않는다.
+ */
+export const EXPERIMENT_EXAMPLE_VALUES: Readonly<
+  Partial<Record<ExperimentKind, Readonly<Record<string, string>>>>
+> = Object.freeze({
+  model_routing: { topShare: '0.3' },
+  context_reduction: { reduction: '0.2' },
+  prompt_caching: { readShare: '0.5', writeShare: '0.1' },
+  batch_processing: { share: '0.5' },
+  gpu_operations: { utilization: '0.85', headroomFactor: '1.1' },
+})
+
+/**
  * 하드웨어 대안의 가격이다. 시간당 가격은 기준정보 통화의 GPU 1개 가격이며, 대안을 추가할 때의 가격을 고정한다.
  * 가격 목록의 가격이 바뀌어도, 저장한 시나리오의 계산은 바뀌지 않는다.
  */

@@ -789,3 +789,38 @@ describe('MixMatrix 배분값 표시와 설명', () => {
     },
   )
 })
+
+describe('MixMatrix 간소화 표시', () => {
+  it('격자 위에 칸 선택 안내를 두고, 모델과 선택 시 차액은 칸의 상세 영역에 둔다', async () => {
+    // Act
+    await renderMatrix()
+
+    // Assert
+    const guide = screen.getByText(
+      '칸을 눌러 업무별 배포 방식을 선택한다. 칸에 마우스를 올리거나 선택하면 모델과 선택 시 차액을 표시한다.',
+    )
+    expect(guide.compareDocumentPosition(table()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    const cell = cellButton('업무 analysis · API api-balanced')
+    const detail = cell.querySelector('[data-cell-detail]')
+    expect(detail).not.toBeNull()
+    expect(detail?.querySelector('[data-model-line]')).not.toBeNull()
+    expect(detail).toHaveTextContent('선택 시')
+    expect(cell.querySelector('[data-cell-amount]')?.closest('[data-cell-detail]')).toBeNull()
+  })
+
+  it('업무마다 누적 금액이 가장 낮은 칸을 업무 최저로 표시한다', async () => {
+    // Act
+    await renderMatrix()
+
+    // Assert
+    for (const row of within(table()).getAllByRole('row').slice(1)) {
+      const lowest = within(row)
+        .queryAllByRole('button')
+        .filter((button) => button.hasAttribute('data-row-lowest'))
+      expect(lowest.length, row.textContent ?? '').toBeGreaterThanOrEqual(1)
+      for (const button of lowest) {
+        expect(button).toHaveTextContent('업무 최저')
+      }
+    }
+  })
+})

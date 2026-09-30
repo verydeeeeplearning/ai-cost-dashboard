@@ -87,6 +87,13 @@ export function MixMatrix(props: MixMatrixProps) {
   const missingByOption = missingComponentsByOption(props.comparability)
   const nameOf = (optionId: string) =>
     options.find((option) => option.optionId === optionId)?.name ?? optionId
+  const lowest = rowLowestAmounts(
+    cells.filter(
+      (cell) =>
+        (!dominantOnly || cell.shownWhenDominantOnly) &&
+        columns.visible.some((option) => option.optionId === cell.optionId),
+    ),
+  )
   return (
     <div className={styles.matrix}>
       <div className={styles.toolbar}>
@@ -110,6 +117,7 @@ export function MixMatrix(props: MixMatrixProps) {
           </p>
         )}
       </div>
+      <p className={styles.guide}>{COPY.matrix.selectGuide}</p>
       <p className={styles.hint}>{COPY.matrix.allocationDescription}</p>
       <div
         className={styles.wrap}
@@ -190,6 +198,10 @@ export function MixMatrix(props: MixMatrixProps) {
                           workload={workload}
                           option={option}
                           dominantOnly={dominantOnly}
+                          rowLowest={
+                            (!dominantOnly || cell.shownWhenDominantOnly) &&
+                            isRowLowest(cell, lowest)
+                          }
                           betterOption={
                             cell.dominatedBy === undefined ? undefined : nameOf(cell.dominatedBy)
                           }
@@ -215,6 +227,8 @@ interface MatrixCellProps {
   readonly workload: WorkloadOverviewDto
   readonly option: OptionOverviewDto
   readonly dominantOnly: boolean
+  /** 업무의 누적 금액이 가장 낮은 칸이면, true다. */
+  readonly rowLowest: boolean
   /** 이 칸보다 우위인 대안의 이름이다. */
   readonly betterOption: string | undefined
   readonly missingComponents: readonly string[]
@@ -227,6 +241,7 @@ function MatrixCell({
   workload,
   option,
   dominantOnly,
+  rowLowest,
   betterOption,
   missingComponents,
   ...handlers
@@ -262,6 +277,7 @@ function MatrixCell({
     costText(cell.cumulative),
     ...warnings,
     ...(cell.baseline ? [COPY.matrix.baseline] : []),
+    ...(rowLowest ? [COPY.matrix.rowLowest] : []),
   ]
   const allocationHint = allocationHintOf(option)
   const showAllocation = allocationHint !== undefined && cell.cumulative.status === 'calculated'
@@ -275,17 +291,12 @@ function MatrixCell({
         aria-pressed={cell.selected}
         aria-label={`${label}: ${spoken.join(', ')}`}
         aria-describedby={showAllocation ? allocationId : undefined}
+        data-row-lowest={rowLowest || undefined}
         onClick={() => handlers.onSelect(cell.workloadId, cell.optionId)}
       >
-        <span className={styles.amount}>
+        <span className={styles.amount} data-cell-amount>
           <CostValueCell cost={cell.cumulative} />
         </span>
-        <span className={styles.model} title={model.full} data-model-line>
-          {model.text}
-        </span>
-        {betterOption === undefined ? null : (
-          <span className={styles.better}>{COPY.matrix.betterOption(betterOption)}</span>
-        )}
         {missingComponents.length === 0 ? null : (
           <span className={styles.warning}>
             <span aria-hidden="true">▲ </span>
@@ -301,14 +312,23 @@ function MatrixCell({
           </span>
         ))}
         <span className={styles.status}>
-          {cell.selected ? (
-            <span className={styles.selected}>{COPY.matrix.selected}</span>
-          ) : delta?.status === 'calculated' ? (
-            <span>{COPY.matrix.deltaIfSelected(formatDelta(delta.value))}</span>
-          ) : null}
+          {cell.selected ? <span className={styles.selected}>{COPY.matrix.selected}</span> : null}
+          {rowLowest ? <span className={styles.lowest}>{COPY.matrix.rowLowest}</span> : null}
           {cell.baseline ? <span className={styles.tag}>{COPY.matrix.baseline}</span> : null}
           {showAllocation ? (
             <span className={styles.allocation}>{COPY.matrix.sharedAllocation}</span>
+          ) : null}
+        </span>
+        {/* 모델, 더 나은 대안, 선택 시 차액은 칸에 마우스를 올리거나, 초점을 주거나, 선택했을 때 표시한다(UX-20). */}
+        <span className={styles.detail} data-cell-detail>
+          <span className={styles.model} title={model.full} data-model-line>
+            {model.text}
+          </span>
+          {betterOption === undefined ? null : (
+            <span className={styles.better}>{COPY.matrix.betterOption(betterOption)}</span>
+          )}
+          {!cell.selected && delta?.status === 'calculated' ? (
+            <span>{COPY.matrix.deltaIfSelected(formatDelta(delta.value))}</span>
           ) : null}
         </span>
       </button>
@@ -323,6 +343,28 @@ function MatrixCell({
         className={styles.evidenceSlot}
       />
     </div>
+  )
+}
+
+/** 업무별로 금액을 표시하는 선택 가능 칸 가운데 누적 금액이 가장 낮은 금액이다. */
+function rowLowestAmounts(cells: readonly MixCellDto[]): ReadonlyMap<string, number> {
+  const lowest = new Map<string, number>()
+  for (const cell of cells) {
+    if (!cell.eligible || cell.cumulative?.status !== 'calculated') continue
+    const amount = Number(cell.cumulative.value.amount)
+    const current = lowest.get(cell.workloadId)
+    if (current === undefined || amount < current) {
+      lowest.set(cell.workloadId, amount)
+    }
+  }
+  return lowest
+}
+
+function isRowLowest(cell: MixCellDto, lowest: ReadonlyMap<string, number>): boolean {
+  return (
+    cell.eligible &&
+    cell.cumulative?.status === 'calculated' &&
+    Number(cell.cumulative.value.amount) === lowest.get(cell.workloadId)
   )
 }
 

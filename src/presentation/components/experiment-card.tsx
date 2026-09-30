@@ -7,6 +7,7 @@ import type {
   GpuOperationsBaseDto,
 } from '@/application/dtos/experiments-view'
 import {
+  EXPERIMENT_EXAMPLE_VALUES,
   EXPERIMENT_SETTING_KEYS,
   MAX_DECIMAL_TEXT_LENGTH,
   RENTAL_PRICING_CONDITIONS,
@@ -109,6 +110,28 @@ function displayStatusOf(result: ExperimentResultDto): string {
     : result.status
 }
 
+/**
+ * 모든 입력 칸에 예시 값이 있는 실험의 예시 값이다. 하위 대안이나 단가 조건을 골라야 하는 실험은 예시 값을 적용할 수 없으므로
+ * undefined다.
+ */
+function applicableExamples(kind: ExperimentKind): Readonly<Record<string, string>> | undefined {
+  const examples = EXPERIMENT_EXAMPLE_VALUES[kind]
+  if (examples === undefined) return undefined
+  return FIELDS[kind].every(({ field }) => examples[field] !== undefined) ? examples : undefined
+}
+
+/** 입력한 값이 모두 예시 값과 같으면 true다. 10진 문자열은 값으로 비교한다. */
+function usesExamples(
+  settings: ExperimentSettings,
+  examples: Readonly<Record<string, string>> | undefined,
+): boolean {
+  if (examples === undefined) return false
+  return Object.entries(examples).every(([field, example]) => {
+    const value = valueOf(settings, field)
+    return value !== '' && Number(value) === Number(example)
+  })
+}
+
 /** 설정 항목의 문자열 값이다. 설정이 없거나 항목이 없으면 빈 문자열이다. */
 function valueOf(settings: ExperimentSettings, field: string): string {
   const value = (settings as Readonly<Record<string, unknown>> | undefined)?.[field]
@@ -179,6 +202,18 @@ function CardBody({
   const cardIssues = result.issues.filter((issue) => !fieldPaths.has(issue.path))
   const applicable = result.applicability.filter(selectable)
   const sourceRef = (ref: string | undefined) => (ref === undefined ? '' : copy.sourceRef(ref))
+  const examples = applicableExamples(result.kind)
+  const exampleOf = (spec: FieldSpec): string | undefined => {
+    const example = EXPERIMENT_EXAMPLE_VALUES[result.kind]?.[spec.field]
+    if (example === undefined) return undefined
+    return copy.examplePlaceholder(spec.type === 'percent' ? ratioToPercent(example) : example)
+  }
+  const applyExamples = (values: Readonly<Record<string, string>>) => {
+    setDrafts({})
+    for (const [field, value] of Object.entries(values)) {
+      onValueChange(field, value)
+    }
+  }
 
   const noteOf = (field: string): string | undefined => {
     switch (field) {
@@ -238,7 +273,7 @@ function CardBody({
             className={styles.input}
             inputMode="decimal"
             maxLength={MAX_PERCENT_TEXT_LENGTH}
-            placeholder={copy.examples[spec.field]}
+            placeholder={exampleOf(spec)}
             value={drafts[spec.field] ?? ratioToPercent(value)}
             onChange={(event) => {
               const text = event.target.value
@@ -254,7 +289,7 @@ function CardBody({
             className={styles.input}
             inputMode="decimal"
             maxLength={MAX_DECIMAL_TEXT_LENGTH}
-            placeholder={copy.examples[spec.field]}
+            placeholder={exampleOf(spec)}
             value={drafts[spec.field] ?? value}
             onChange={(event) => {
               const text = event.target.value
@@ -344,6 +379,15 @@ function CardBody({
             </div>
           )
         })}
+        {examples === undefined ? null : (
+          <button
+            type="button"
+            className={styles.exampleButton}
+            onClick={() => applyExamples(examples)}
+          >
+            {copy.applyExamples}
+          </button>
+        )}
       </div>
       {scoped ? (
         <fieldset className={styles.scope}>
@@ -419,6 +463,7 @@ function CardBody({
         <OutcomeBlock
           kind={result.kind}
           outcome={result.outcome}
+          example={usesExamples(settings, examples)}
           workloadName={workloadName}
           optionName={optionName}
           onShowEvidence={onShowEvidence}
@@ -441,12 +486,15 @@ interface ControlProps {
 function OutcomeBlock({
   kind,
   outcome,
+  example,
   workloadName,
   optionName,
   onShowEvidence,
 }: {
   readonly kind: ExperimentKind
   readonly outcome: ExperimentOutcomeDto
+  /** 예시 값으로 계산한 결과면 true다. */
+  readonly example: boolean
   readonly workloadName: (workloadId: string) => string
   readonly optionName: (optionId: string) => string
   readonly onShowEvidence: (() => void) | undefined
@@ -460,9 +508,16 @@ function OutcomeBlock({
   return (
     <div className={styles.outcome}>
       <div className={styles.outcomeHead}>
-        <p className={styles.outcomeLine} data-tone={toneOf(outcome.difference)}>
-          {copy.outcome(difference, rateText(outcome.changeRate))}
-        </p>
+        <div className={styles.outcomeMain}>
+          {example ? (
+            <span className={styles.exampleBadge} title={copy.exampleBadgeNote}>
+              {copy.exampleBadge}
+            </span>
+          ) : null}
+          <p className={styles.outcomeLine} data-tone={toneOf(outcome.difference)}>
+            {copy.outcome(difference, rateText(outcome.changeRate))}
+          </p>
+        </div>
         {onShowEvidence === undefined ? null : (
           <EvidenceButton
             label={COPY.experimentEvidence.experimentButton(copy.names[kind] ?? kind)}

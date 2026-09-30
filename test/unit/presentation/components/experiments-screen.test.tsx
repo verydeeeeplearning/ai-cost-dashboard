@@ -746,3 +746,67 @@ describe('ExperimentsScreen 하드웨어 대안', () => {
     ])
   })
 })
+
+describe('ExperimentsScreen 예시 값', () => {
+  it('예시 값으로 계산을 누르면 캐시 사용 실험에 예시 비중을 적용하고, 결과에 예시 값 표지를 표시한다', async () => {
+    // Arrange
+    const { onScenarioChange, user } = setup()
+    await user.click(await screen.findByRole('checkbox', { name: '캐시 사용 실험 켜기' }))
+    const card = screen.getByRole('region', { name: '캐시 사용' })
+
+    // Act
+    await user.click(within(card).getByRole('button', { name: '예시 값으로 계산' }))
+
+    // Assert
+    await waitFor(() => expect(within(card).getByText('계산함')).toBeInTheDocument())
+    expect(within(card).getByLabelText('캐시 읽기 비중(%)')).toHaveValue('50')
+    expect(within(card).getByLabelText('캐시 쓰기 비중(%)')).toHaveValue('10')
+    expect(lastScenario(onScenarioChange).experiments?.promptCaching).toMatchObject({
+      readShare: '0.5',
+      writeShare: '0.1',
+    })
+    expect(within(card).getByText('예시 값')).toBeInTheDocument()
+  })
+
+  it('예시 값을 바꾸면 예시 값 표지를 표시하지 않는다', async () => {
+    // Arrange
+    const { user } = setup()
+    await user.click(await screen.findByRole('checkbox', { name: '배치 처리 실험 켜기' }))
+    const card = screen.getByRole('region', { name: '배치 처리' })
+    await user.click(within(card).getByRole('button', { name: '예시 값으로 계산' }))
+    await waitFor(() => expect(within(card).getByText('예시 값')).toBeInTheDocument())
+
+    // Act
+    const input = within(card).getByLabelText('배치 처리 비중(%)')
+    await user.clear(input)
+    await user.type(input, '40')
+
+    // Assert
+    await waitFor(() => expect(within(card).queryByText('예시 값')).not.toBeInTheDocument())
+  })
+
+  it('입력 칸의 안내 값은 예시 값과 같은 원본에서 읽는다', async () => {
+    // Arrange
+    const { user } = setup()
+
+    // Act
+    await user.click(await screen.findByRole('checkbox', { name: 'GPU 운영 조건 실험 켜기' }))
+
+    // Assert
+    const card = screen.getByRole('region', { name: 'GPU 운영 조건' })
+    expect(within(card).getByLabelText(/가동률/)).toHaveAttribute('placeholder', '예: 85')
+    expect(within(card).getByLabelText(/여유율/)).toHaveAttribute('placeholder', '예: 1.1')
+  })
+
+  it('하위 대안이나 단가 조건을 골라야 하는 실험은 예시 값 버튼을 두지 않는다', async () => {
+    // Arrange
+    const { user } = setup()
+
+    // Act
+    await user.click(await screen.findByRole('checkbox', { name: '모델 구성 실험 켜기' }))
+
+    // Assert
+    const card = screen.getByRole('region', { name: '모델 구성' })
+    expect(within(card).queryByRole('button', { name: '예시 값으로 계산' })).toBeNull()
+  })
+})
