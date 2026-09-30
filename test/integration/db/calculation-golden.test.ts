@@ -22,6 +22,12 @@ import {
   createBundledCandidateRepository,
 } from '@/infrastructure/reference-data/bundled-benchmarks'
 import { JsonReferenceDataRepository } from '@/infrastructure/reference-data/json-reference-data-repository'
+import { HttpBenchmarkRepository } from '@/infrastructure/reference-data/http-benchmark-repository'
+import { ReleaseBenchmarkRepository } from '@/infrastructure/reference-data/release-benchmark-snapshots'
+import snapshotJson from '@/infrastructure/reference-data/benchmarks/2026-09-29-inferencex.json'
+import type { ThroughputRevision } from '@/domain/platform/benchmarks/throughput-revision'
+import { ApplyHardwareOption } from '@/application/use-cases/apply-hardware-option'
+import { createBundledGpuPriceRepository } from '@/infrastructure/reference-data/bundled-benchmarks'
 import workbookCatalog from '@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json'
 import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
 import { createTestDatabase, type TestDatabase } from '../../support/db'
@@ -180,6 +186,140 @@ describe('서버 계산의 고정 결과와 브라우저 JSON 동일성', () => 
     expect(run.status).toBe('completed')
     expect(run.resultDocument).toEqual(browserDocument)
     expect(run.calculationKey).toBe(browserDocument.record.runId)
+    expect(run.resultHash).toBe(await resultHashOf(browserDocument, hasher))
+  })
+
+  it('발행 릴리스 스냅숏의 곡선을 선택한 형식 5 시나리오도 서버 결과와 브라우저 JSON 문서가 같다(2C 5-7)', async () => {
+    // Arrange: 번들 스냅숏의 곡선을 발행 개정으로 가진 공개 릴리스 1개를 가짜 읽기로 제공한다.
+    const releaseId = 'pub-20260930-0123456789ab'
+    const curves: ThroughputRevision[] = snapshotJson.curves.map((curve, index) => {
+      const { id, points, dominatedCount, reducedCount, ...key } = curve as typeof curve & {
+        image?: string
+        runUrl?: string
+      }
+      const { image, runUrl, ...groupKey } = key as typeof key & { image?: string; runUrl?: string }
+      return {
+        ...(groupKey as Omit<ThroughputRevision, 'id'>),
+        benchmarkType: groupKey.benchmarkType as 'fixed' | 'agentx',
+        id: `00000000-0000-4000-8000-${String(index).padStart(12, '0')}`,
+        scope: { kind: 'public' },
+        logicalKey: `benchmark:${id}`,
+        contentHash: 'a'.repeat(64),
+        payloadVersion: 1,
+        curveId: id,
+        metrics: {
+          interactivity: 'mean_intvty',
+          throughput: 'tput_per_gpu',
+          unit: 'tokens_per_second_per_gpu',
+        },
+        selectionRule: 'pareto-frontier/max-64',
+        points: (points as unknown as [string, string, number, string?][]).map(
+          ([interactivity, throughput, concurrency, pointRun]) => ({
+            interactivity,
+            throughput,
+            concurrency,
+            ...(pointRun === undefined ? {} : { runUrl: pointRun }),
+          }),
+        ),
+        sourceRowCount: points.length + dominatedCount + reducedCount,
+        dominatedCount,
+        reducedCount,
+        ...(runUrl === undefined ? {} : { runUrl }),
+        ...(image === undefined ? {} : { image }),
+        evidenceIds: ['00000000-0000-4000-8000-000000000701'],
+      }
+    })
+    const server = new ReleaseBenchmarkRepository({
+      hasher,
+      reader: {
+        currentPublicReleaseId: async () => releaseId,
+        listReleaseCurves: async (id) =>
+          id === releaseId
+            ? { items: curves, nextCursor: null, publishedAt: '2026-09-30T00:00:00.000Z' }
+            : null,
+        findReleaseCurve: async () => null,
+        findPublishedCurve: async () => null,
+      },
+    })
+    const snapshotId = `release-${releaseId}`
+    // 브라우저는 같은 스냅숏을 K4 응답으로 받는다.
+    const browserBenchmarks = new HttpBenchmarkRepository(
+      async (path) => ({
+        status: 200,
+        body: await server.document(decodeURIComponent(path.split('/').at(-1)!)),
+      }),
+      {
+        getCurrent: async () => ({
+          priceReleaseId: workbookRelease.releaseId,
+          benchmarkSnapshotId: snapshotId,
+          gpuPriceCatalogId: 'gpu-prices-2026-09',
+          modelPerformanceSnapshotId: 'epoch-2026-09-30',
+        }),
+      },
+    )
+    const candidates = createBundledCandidateRepository()
+    const bundledReference = new JsonReferenceDataRepository(
+      [workbookRelease],
+      workbookRelease.releaseId,
+    )
+    const base = PARITY_SCENARIOS[0]![1]
+    const input = valueOrThrow(
+      await new ApplyHardwareOption({
+        referenceData: bundledReference,
+        hasher,
+        benchmarks: browserBenchmarks,
+        candidates,
+        prices: createBundledGpuPriceRepository(),
+      }).execute(
+        {
+          ...base,
+          schemaVersion: 5,
+          references: {
+            publicReleaseId: base.releaseId,
+            contractReleaseId: null,
+            contractPolicy: 'public_only',
+            valuationDate: '2026-09-30',
+            exchangeRateRevisionId: null,
+            throughputSelections: [],
+          },
+        },
+        { hardwareId: 'b200', settings: { workloadId: 'research' } },
+      ),
+    ).scenario
+
+    // Act
+    const run = await new CalculateRevision({
+      referenceData,
+      catalogMetadata: metadata,
+      hasher,
+      timer: { nowMs: () => 0 },
+      benchmarks: server,
+      candidates,
+    }).execute({
+      id: '00000000-0000-4000-8000-000000000703',
+      organizationId: '00000000-0000-4000-8000-000000000201',
+      revisionId: '00000000-0000-4000-8000-000000000603',
+      input,
+      requestedBy: '00000000-0000-4000-8000-000000000101',
+      requestId: 'request-golden-release-snapshot',
+      createdAt: new Date('2026-09-30T00:00:00.000Z'),
+    })
+    const exported = valueOrThrow(
+      await new ExportResultJson({
+        referenceData: bundledReference,
+        hasher,
+        exporter: new JsonResultExporter(),
+        benchmarks: browserBenchmarks,
+        candidates,
+      }).execute(input),
+    )
+    const browserDocument = JSON.parse(exported.content)
+
+    // Assert
+    expect(input.hardwareOptions![0]!.snapshotId).toBe(snapshotId)
+    expect(input.references?.throughputSelections).toHaveLength(1)
+    expect(run.status).toBe('completed')
+    expect(run.resultDocument).toEqual(browserDocument)
     expect(run.resultHash).toBe(await resultHashOf(browserDocument, hasher))
   })
 })
