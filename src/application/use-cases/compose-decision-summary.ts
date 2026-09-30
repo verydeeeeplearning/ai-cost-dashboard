@@ -1,3 +1,4 @@
+import { isExampleOrganization } from '@/application/scenario/example-organization'
 import type {
   AssumptionDto,
   BudgetVarianceDto,
@@ -154,6 +155,7 @@ export function composeSummary({ model, record, display }: PreparedScenario): De
   const recommendedMix = recommendedMixOf(model, selected, display)
   return deepFreeze({
     record,
+    exampleOrganization: isExampleOrganization(model.input, model.release),
     statements,
     comparability: toComparabilityDto(comparability),
     workloadsWithoutQualityCondition: [...model.workloadsWithoutQualityCondition],

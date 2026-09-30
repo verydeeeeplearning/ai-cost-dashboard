@@ -15,11 +15,12 @@ describe('AssumptionList', () => {
     // Assert
     const table = screen.getByRole('table', { name: '확인이 필요한 가정' })
     const [header, first, second] = within(table).getAllByRole('row')
-    expect(header).toHaveTextContent('가정설명원본 위치낮음 값높음 값변화 폭배포 방식 결론 변경')
+    expect(header).toHaveTextContent('가정설명낮음 값높음 값변화 폭배포 방식 결론 변경')
     expect(first).toHaveTextContent('직원 수')
     expect(first).toHaveTextContent('$26.5K$44.5K$18K')
     expect(second).toHaveTextContent('GPU당 월 처리량')
-    expect(second).toHaveTextContent('Sheet!T1')
+    // 워크북 셀 주소는 워크북이 없는 사용자에게 의미가 없으므로, 요약 화면에 표시하지 않고 보고서에 표시한다.
+    expect(second).not.toHaveTextContent('Sheet!T1')
     expect(second).toHaveTextContent('변경 없음')
     expect(
       screen.getByText(

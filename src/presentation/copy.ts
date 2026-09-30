@@ -1137,7 +1137,6 @@ export const COPY = {
     label: '확인이 필요한 가정',
     assumptionColumn: '가정',
     noteColumn: '설명',
-    sourceColumn: '원본 위치',
     lowColumn: '낮음 값',
     highColumn: '높음 값',
     swingColumn: '변화 폭',
@@ -1672,6 +1671,54 @@ export const COPY = {
       cumulativeColumn: '누적 비용',
       differenceColumn: '기준 대비 차이',
     },
+  },
+  /** 화면에 설명 없이 나오는 용어의 설명이다. 용어 설명 풍선과 첫 방문 안내가 함께 사용한다. */
+  glossary: {
+    closed_api: {
+      term: 'Closed API',
+      description:
+        '가중치를 공개하지 않은 모델을 모델 공급사의 API로 사용하는 방식이다. 예를 들어 Claude, GPT다.',
+    },
+    open_api: {
+      term: 'Open API',
+      description:
+        '가중치를 공개한 모델을 추론 서비스 공급업체의 API로 사용하는 방식이다. 같은 모델도 공급업체마다 가격이 다를 수 있다.',
+    },
+    neocloud: {
+      term: 'NeoCloud',
+      description:
+        'GPU 임대를 주력으로 하는 클라우드 공급업체다. 예를 들어 CoreWeave, Nebius, Lambda다.',
+    },
+    hyperscaler: {
+      term: 'Hyperscaler',
+      description:
+        'AWS, Azure, Google Cloud처럼 여러 서비스를 함께 제공하는 대형 클라우드 공급업체다.',
+    },
+    basic: {
+      term: 'Basic',
+      description: '요약, 분류, 짧은 답변처럼 단순한 업무에 충분한 품질 등급이다.',
+    },
+    balanced: {
+      term: 'Balanced',
+      description: '분석, 문서 작성처럼 일반 업무에 필요한 중간 품질 등급이다.',
+    },
+    flagship: {
+      term: 'Flagship',
+      description: '복잡한 추론, 코딩, 에이전트 업무에 필요한 최고 품질 등급이다.',
+    },
+  },
+  exampleNotice: {
+    label: '예시 조직 안내',
+    badge: '예시 조직 기준',
+    body: '아래 결과는 기준정보의 예시 조직(기간별 직원 수, 업무별 참여율과 요청량) 조건으로 계산한 값이다. 조직의 조건을 입력하면 모든 화면의 결과를 다시 계산한다.',
+    stepsLabel: '내 조건으로 계산하는 3단계',
+    steps: [
+      '기간별 직원 수를 입력한다.',
+      '업무별 참여율과 요청량을 조직에 맞게 바꾼다.',
+      '업무마다 필요한 품질 등급(Basic, Balanced, Flagship)을 고른다.',
+    ],
+    edit: '업무별 조합에서 내 조건 입력',
+    termsLabel: '용어',
   },
   modelsPage: {
     title: '모델 성능 비교',

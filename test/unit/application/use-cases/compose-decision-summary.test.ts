@@ -908,3 +908,47 @@ describe('ComposeDecisionSummary 추천 조합과 절감 기회', () => {
     expect(savingsOpportunities).toEqual([])
   })
 })
+
+describe('ComposeDecisionSummary 예시 조직 표시', () => {
+  it('기간별 직원 수와 업무 조건이 기준정보 기본값과 같으면 예시 조직 기준으로 표시하고, 대안 선택만 바꾼 경우도 예시 조직이다', async () => {
+    // Act
+    const base = await summaryOf()
+    const reselected = await summaryOf(
+      syntheticScenario({
+        selection: { chat: 'api-basic', analysis: 'api-balanced', agent: 'api-flagship' },
+      }),
+    )
+
+    // Assert
+    expect(base.exampleOrganization).toBe(true)
+    expect(reselected.exampleOrganization).toBe(true)
+  })
+
+  it('직원 수나 업무 조건을 바꾸면 예시 조직이 아니다', async () => {
+    // Arrange
+    const employees = syntheticScenario({
+      periods: [
+        { periodId: 'Y1', employees: '1500' },
+        { periodId: 'Y2', employees: '2000' },
+      ],
+    })
+    const tier = withWorkload(syntheticScenario(), 'chat', {
+      participationRates: { Y1: '0.6', Y2: '0.5' },
+    })
+
+    // Act and Assert
+    expect((await summaryOf(employees)).exampleOrganization).toBe(false)
+    expect((await summaryOf(tier)).exampleOrganization).toBe(false)
+  })
+
+  it('같은 값의 다른 10진 표기(1000과 1000.0)는 같은 조건으로 본다', async () => {
+    const scenario = syntheticScenario({
+      periods: [
+        { periodId: 'Y1', employees: '1000.0' },
+        { periodId: 'Y2', employees: '2000' },
+      ],
+    })
+
+    expect((await summaryOf(scenario)).exampleOrganization).toBe(true)
+  })
+})

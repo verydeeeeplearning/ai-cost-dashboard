@@ -26,6 +26,7 @@ import { DecisionCard } from './decision-card'
 import styles from './decision-summary-screen.module.css'
 import { EvidenceButton } from './evidence-button'
 import { EvidenceDrawer } from './evidence-drawer'
+import { ExampleNotice } from './example-notice'
 import { evidenceSubjectNames } from '@/presentation/view-models/evidence-subject-names'
 import { KpiStrip } from './kpi-strip'
 import { PeriodCostChart } from './period-cost-chart'
@@ -163,6 +164,9 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
           {COPY.summaryPage.failed(error.code, error.message)} {COPY.staleResult}
         </p>
       )}
+      {summary.exampleOrganization ? (
+        <ExampleNotice {...(props.editHref === undefined ? {} : { editHref: props.editHref })} />
+      ) : null}
       <KpiStrip
         summary={summary}
         rangeLabel={span}

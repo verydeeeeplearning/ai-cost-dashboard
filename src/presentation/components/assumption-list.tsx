@@ -9,8 +9,9 @@ import { ScrollRegion } from './scroll-region'
 import summaryCard from './summary-card.module.css'
 
 /**
- * 확인이 필요한 가정의 표다. 가정마다 설명, 원본 위치, 낮음 값과 높음 값의 누적 금액, 변화 폭,
- * 배포 방식 결론의 변경 여부를 한 행에 표시한다. 행 순서는 유스케이스가 정한 변화 폭 순서를 따른다.
+ * 확인이 필요한 가정의 표다. 가정마다 설명, 낮음 값과 높음 값의 누적 금액, 변화 폭, 배포 방식 결론의 변경 여부를
+ * 한 행에 표시한다. 워크북 셀 주소(원본 위치)는 워크북이 없는 사용자에게 의미가 없으므로 보고서의 가정 표에만
+ * 표시한다(UX-19). 행 순서는 유스케이스가 정한 변화 폭 순서를 따른다.
  */
 export function AssumptionList({
   assumptions,
@@ -36,7 +37,6 @@ export function AssumptionList({
                 <tr>
                   <th scope="col">{copy.assumptionColumn}</th>
                   <th scope="col">{copy.noteColumn}</th>
-                  <th scope="col">{copy.sourceColumn}</th>
                   <th scope="col" className={styles.number}>
                     {copy.lowColumn}
                   </th>
@@ -54,7 +54,6 @@ export function AssumptionList({
                   <tr key={assumption.assumptionId}>
                     <th scope="row">{assumption.label}</th>
                     <td className={styles.note}>{assumption.note}</td>
-                    <td className={styles.source}>{assumption.sourceRef ?? ''}</td>
                     <td className={styles.number}>{costText(assumption.low.total)}</td>
                     <td className={styles.number}>{costText(assumption.high.total)}</td>
                     <td className={styles.number}>{costText(assumption.swing)}</td>

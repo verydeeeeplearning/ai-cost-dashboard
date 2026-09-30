@@ -179,6 +179,11 @@ export interface SavingsOpportunityDto extends SelectionChangeDto {
 
 export interface DecisionSummaryDto {
   readonly record: CalculationRecordDto
+  /**
+   * 조직 조건(업무 묶음, 기간별 직원 수, 업무 조건)이 기준정보의 예시 조직과 같으면 true다. 화면은 '예시 조직 기준' 표지와
+   * 조건 입력 안내를 표시한다.
+   */
+  readonly exampleOrganization: boolean
   readonly statements: readonly DecisionStatementDto[]
   readonly comparability: ComparabilityDto
   readonly workloadsWithoutQualityCondition: readonly string[]

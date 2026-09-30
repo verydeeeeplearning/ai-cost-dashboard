@@ -427,3 +427,43 @@ describe('DecisionSummaryScreen', () => {
     expect(within(dialog).queryByText(/^2년차/)).not.toBeInTheDocument()
   })
 })
+
+describe('DecisionSummaryScreen 첫 방문 안내', () => {
+  it('예시 조직 조건이면 예시 조직 표지, 내 조건으로 계산하는 3단계 안내, 용어 설명을 표시한다', async () => {
+    // Act
+    await renderScreen({ editHref: '/mix?s=abc' })
+
+    // Assert
+    const notice = screen.getByRole('region', { name: '예시 조직 안내' })
+    expect(notice).toHaveTextContent('예시 조직 기준')
+    const steps = within(notice).getByRole('list', { name: '내 조건으로 계산하는 3단계' })
+    expect(
+      within(steps)
+        .getAllByRole('listitem')
+        .map((item) => item.textContent),
+    ).toEqual([
+      '기간별 직원 수를 입력한다.',
+      '업무별 참여율과 요청량을 조직에 맞게 바꾼다.',
+      '업무마다 필요한 품질 등급(Basic, Balanced, Flagship)을 고른다.',
+    ])
+    expect(
+      within(notice).getByRole('link', { name: '업무별 조합에서 내 조건 입력' }),
+    ).toHaveAttribute('href', '/mix?s=abc')
+    expect(within(notice).getByRole('button', { name: 'Closed API' })).toBeInTheDocument()
+  })
+
+  it('직원 수를 바꾼 조직 조건이면 예시 조직 안내를 표시하지 않는다', async () => {
+    // Act
+    await renderScreen({
+      scenario: syntheticScenario({
+        periods: [
+          { periodId: 'Y1', employees: '1500' },
+          { periodId: 'Y2', employees: '2000' },
+        ],
+      }),
+    })
+
+    // Assert
+    expect(screen.queryByRole('region', { name: '예시 조직 안내' })).not.toBeInTheDocument()
+  })
+})
