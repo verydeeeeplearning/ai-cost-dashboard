@@ -28,7 +28,7 @@ import { tierLabel } from '@/presentation/view-models/format'
 import { settle, type ScreenErrorDto } from '@/presentation/view-models/screen-result'
 import styles from './catalog-screen.module.css'
 import { ScrollRegion } from './scroll-region'
-import { VendorPriceTable } from './vendor-price-table'
+import { VendorPriceTable, type VendorPriceChoice } from './vendor-price-table'
 import {
   CATALOG_SORTS,
   visibleModels,
@@ -48,6 +48,8 @@ interface CatalogScreenProps {
   readonly releaseId: string | undefined
   /** 전환 지점 화면의 주소다. 현재 시나리오를 유지한다. */
   readonly crossoverHref: string
+  /** 현재 시나리오의 공급업체 가격 선택이다(2D 7-5). 없으면 비교표에서 계산 가격을 선택할 수 없다. */
+  readonly vendorChoice?: VendorPriceChoice
 }
 
 type Filters = Pick<ModelCatalogQuery, 'qualityTier' | 'channel' | 'weights'>
@@ -61,7 +63,12 @@ type LoadState =
  * 모델·가격 목록 화면이다. 필터를 바꿀 때마다 유스케이스로 목록을 다시 조회하고, 늦게 도착한 이전 조회 결과는 버린다.
  * 넓은 화면에서는 모델 표 오른쪽에 고른 모델의 상세를 고정해 표시한다.
  */
-export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScreenProps) {
+export function CatalogScreen({
+  services,
+  releaseId,
+  crossoverHref,
+  vendorChoice,
+}: CatalogScreenProps) {
   const [filters, setFilters] = useState<Filters>({})
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState<CatalogSort>('catalog')
@@ -229,6 +236,7 @@ export function CatalogScreen({ services, releaseId, crossoverHref }: CatalogScr
                 crossoverHref={crossoverHref}
                 panelRef={detailRef}
                 headingRef={headingRef}
+                vendorChoice={vendorChoice}
               />
             )}
           </div>
@@ -387,9 +395,16 @@ interface ModelDetailProps {
   readonly crossoverHref: string
   readonly panelRef: RefObject<HTMLElement | null>
   readonly headingRef: RefObject<HTMLHeadingElement | null>
+  readonly vendorChoice: VendorPriceChoice | undefined
 }
 
-function ModelDetail({ model, crossoverHref, panelRef, headingRef }: ModelDetailProps) {
+function ModelDetail({
+  model,
+  crossoverHref,
+  panelRef,
+  headingRef,
+  vendorChoice,
+}: ModelDetailProps) {
   const headingId = useId()
   const pricesId = useId()
   const metricsId = useId()
@@ -493,7 +508,10 @@ function ModelDetail({ model, crossoverHref, panelRef, headingRef }: ModelDetail
           </p>
         </div>
         {model.vendorPrices === undefined ? null : (
-          <VendorPriceTable comparison={model.vendorPrices} />
+          <VendorPriceTable
+            comparison={model.vendorPrices}
+            {...(vendorChoice === undefined ? {} : { choice: vendorChoice })}
+          />
         )}
       </div>
       <div className={styles.detailColumn}>

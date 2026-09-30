@@ -182,6 +182,62 @@ describe('다음 버전 릴리스 컴파일', () => {
     ])
   })
 
+  it('같은 대안·모델의 다른 공급업체 가격은 대안의 가격 선택에 추가하고, 기본 공급업체 조건과 같거나 모델이 다른 가격은 추가하지 않는다(2D 7-5)', async () => {
+    // Arrange
+    const groqInput = price({
+      id: randomUUID(),
+      logicalKey: 'groq-input',
+      provider: 'Groq',
+      channel: 'partner_api',
+      rate: '1',
+    })
+    const groqOutput = price({
+      id: randomUUID(),
+      logicalKey: 'groq-output',
+      provider: 'Groq',
+      channel: 'partner_api',
+      dimension: 'output_token',
+      rate: '3',
+    })
+    const sameVendor = price({ id: randomUUID(), logicalKey: 'openai-batch-note', rate: '2' })
+    const otherModel = price({
+      id: randomUUID(),
+      logicalKey: 'other-model',
+      provider: 'Groq',
+      channel: 'partner_api',
+      modelId: 'other-model',
+      rate: '1',
+    })
+
+    // Act
+    const result = await compiler.compile(
+      request({
+        baseReleaseId: MODERN,
+        prices: [input, output, groqInput, groqOutput, sameVendor, otherModel],
+      }),
+    )
+
+    // Assert
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.release.usedLogicalKeys).toEqual(['groq-input', 'groq-output', 'input', 'output'])
+    const option = (
+      result.release.releaseDocument as {
+        deploymentOptions: {
+          id: string
+          priceSelection?: { query: { provider: string }; revisions: { id: string }[] }
+        }[]
+      }
+    ).deploymentOptions.find((item) => item.id === apiOption.id)!
+    expect(option.priceSelection!.query.provider).toBe('OpenAI')
+    expect(option.priceSelection!.revisions.map((revision) => revision.id)).toEqual([
+      INPUT_ID,
+      OUTPUT_ID,
+      groqInput.id,
+      groqOutput.id,
+    ])
+  })
+
   it('계산에 사용하는 가격 항목을 빼거나, 대안과 모델이 다른 가격으로 바꾸면 컴파일 실패로 알린다', async () => {
     // Act
     const removed = await compiler.compile(request({ baseReleaseId: MODERN, prices: [output] }))

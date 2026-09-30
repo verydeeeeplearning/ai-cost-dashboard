@@ -25,6 +25,17 @@ export interface VendorPriceRowDto {
   readonly isLowest: boolean
   readonly isCurrent: boolean
   readonly revisionIds: readonly string[]
+  /**
+   * 이 행의 가격으로 계산할 수 있는 API 대안과 그 대안의 가격 개정이다(2D 7-5). 행의 개정이 대안의 발행 가격 선택에
+   * 있을 때만 포함하며, 없으면 계산에 선택할 수 없다.
+   */
+  readonly selectableOptions?: readonly VendorPriceOptionDto[]
+}
+
+/** 공급업체 가격으로 계산할 대안과 가격 개정이다. 시나리오 입력의 공급업체 가격 선택과 같은 형식이다. */
+export interface VendorPriceOptionDto {
+  readonly optionId: string
+  readonly priceRevisionId: string
 }
 
 export interface VendorPriceComparisonDto {

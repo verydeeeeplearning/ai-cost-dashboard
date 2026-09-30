@@ -40,6 +40,7 @@ import type {
   SeatOptionTemplate,
 } from '@/application/reference-data/reference-release'
 import { runUseCase } from '@/application/scenario/prepare-scenario'
+import type { VendorPriceComparisonDto } from '@/application/dtos/vendor-prices'
 import { CompareVendorPrices, type VendorPriceInput } from './compare-vendor-prices'
 import { validateModelCatalogPrices } from '@/application/reference-data/validate-model-catalog-prices'
 import { ModelNameIndex, priceAgreementOf } from '@/domain/services/model-catalog'
@@ -199,13 +200,33 @@ function withVendorPrices(
         .filter((id): id is string => typeof id === 'string')
       return {
         ...model,
-        vendorPrices: compare.execute({
-          modelId: model.id,
-          prices: inputs,
-          currentRevisionIds,
-          today,
-        }),
+        vendorPrices: withSelectableOptions(
+          compare.execute({ modelId: model.id, prices: inputs, currentRevisionIds, today }),
+          release,
+        ),
       }
+    }),
+  }
+}
+
+/**
+ * 비교 행마다 계산에 선택할 수 있는 API 대안을 붙인다(2D 7-5). 대안의 발행 가격 선택에 행의 개정이 있으면, 행의 개정 중
+ * 대안에 있는 첫 개정을 선택 값으로 사용한다. 계산은 그 개정의 공급업체·판매 경로·리전·시장 차원으로 단가를 해석한다.
+ */
+function withSelectableOptions(
+  comparison: VendorPriceComparisonDto,
+  release: ReferenceRelease,
+): VendorPriceComparisonDto {
+  return {
+    ...comparison,
+    rows: comparison.rows.map((row) => {
+      const selectableOptions = release.options.flatMap((option) => {
+        if (option.kind !== 'api' || option.priceSelection === undefined) return []
+        const ids = new Set(option.priceSelection.revisions.map(({ id }) => id))
+        const priceRevisionId = row.revisionIds.find((id) => ids.has(id))
+        return priceRevisionId === undefined ? [] : [{ optionId: option.id, priceRevisionId }]
+      })
+      return selectableOptions.length === 0 ? row : { ...row, selectableOptions }
     }),
   }
 }

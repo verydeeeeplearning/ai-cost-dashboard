@@ -10,7 +10,7 @@ import type {
   SelfHostPerformanceDto,
   TierInversionDto,
 } from '@/application/dtos/model-performance-view'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { ScenarioInput, VendorPriceSelectionInput } from '@/application/dtos/scenario-input'
 import { ApplicationError, type Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
 import type { GpuPriceCatalogRepository } from '@/application/ports/gpu-price-catalog-repository'
@@ -30,6 +30,7 @@ import {
 } from '@/application/scenario/prepare-scenario'
 import type { Workload } from '@/domain/entities/workload'
 import type { DeploymentOption } from '@/domain/entities/deployment-option'
+import { resolvePrice } from '@/domain/platform/catalog/resolve-price'
 import { evaluateEligibility } from '@/domain/policies/eligibility'
 import {
   blendedPricePerMillion,
@@ -106,6 +107,7 @@ export class CompareModelPerformance {
           workload,
           options: scenario.options,
           selectedOptionId,
+          vendorSelections: input.references?.vendorPriceSelections ?? [],
         })
         if ('reason' in result) {
           missing.push(result)
@@ -216,6 +218,43 @@ interface ScoreContext {
   readonly workload: Workload
   readonly options: readonly DeploymentOption[]
   readonly selectedOptionId: string | undefined
+  /** 시나리오의 공급업체 가격 선택이다(2D 7-5). */
+  readonly vendorSelections: readonly VendorPriceSelectionInput[]
+}
+
+/** 모델 점이 사용하는 100만 토큰당 입력·출력 단가와 근거다. */
+interface ModelPrice {
+  readonly inputPerMillion: MoneyDto
+  readonly outputPerMillion: MoneyDto
+  readonly sourceRef?: string
+}
+
+/**
+ * 시나리오가 공급업체 가격을 선택한 이 모델의 API 대안이 있으면, 계산 모델과 같은 조회 조건으로 해석한 USD 단가를
+ * 반환한다(2D 7-5). 따라서 성능 화면과 비용 계산은 같은 공급업체 가격을 사용한다. 선택이 없거나 해석하지 못하면
+ * undefined이고, 대표 단가를 사용한다.
+ */
+function vendorPriceOf(model: CatalogModelDto, context: ScoreContext): ModelPrice | undefined {
+  const modelOptionIds = new Set(model.options.map(({ id }) => id))
+  for (const option of context.options) {
+    if (
+      option.kind !== 'api' ||
+      option.priceSelection === undefined ||
+      !modelOptionIds.has(option.id) ||
+      !context.vendorSelections.some(({ optionId }) => optionId === option.id)
+    )
+      continue
+    const { query, revisions } = option.priceSelection
+    const input = resolvePrice({ ...query, dimension: 'input_token' }, revisions)
+    const output = resolvePrice({ ...query, dimension: 'output_token' }, revisions)
+    if (input.status !== 'resolved' || output.status !== 'resolved') continue
+    return {
+      inputPerMillion: { amount: input.rateUsd.toString(), currency: 'USD' },
+      outputPerMillion: { amount: output.rateUsd.toString(), currency: 'USD' },
+      sourceRef: input.price.id,
+    }
+  }
+  return undefined
 }
 
 function scoreModel(
@@ -242,7 +281,7 @@ function scoreModel(
   if (score === undefined) {
     return { modelId: model.id, name: model.name, reason: 'metric_missing' }
   }
-  const price = model.listPrice
+  const price: ModelPrice | undefined = vendorPriceOf(model, context) ?? model.listPrice
   if (price === undefined) {
     return { modelId: model.id, name: model.name, reason: 'price_missing' }
   }

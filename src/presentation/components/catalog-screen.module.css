@@ -517,3 +517,21 @@
 .sub[data-freshness='stale'] {
   color: var(--crit-ink);
 }
+
+/* 공급업체별 가격 표의 계산 가격 선택 버튼이다(2D 7-5). 좁은 화면에서도 한 줄로 표시한다. */
+.rowAction {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--accent-ink);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.rowAction:hover {
+  background: var(--accent-weak);
+}

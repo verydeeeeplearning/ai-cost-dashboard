@@ -112,13 +112,14 @@ describe('형식 5의 공급업체 가격 선택(2D 7-5, Test 7.14)', () => {
     })
   })
 
-  it('선택이 없거나 빈 목록이면 발행한 기본 조회 조건을 그대로 사용한다', () => {
+  it('선택이 없거나, 빈 목록이거나, 대안에 없는 개정이면 발행한 기본 조회 조건을 그대로 사용한다', () => {
     // Act
     const without = apiBasic(scenario())
     const empty = apiBasic(scenario([]))
+    const unknown = apiBasic(scenario([{ optionId: 'api-basic', priceRevisionId: 'missing' }]))
 
     // Assert
-    for (const option of [without, empty]) {
+    for (const option of [without, empty, unknown]) {
       expect(resolvedId(option, 'input_token')).toBe('openai-input')
       expect(option.kind === 'api' && option.priceSelection?.query).toEqual(
         expect.objectContaining({ provider: 'OpenAI', channel: 'native_api', region: null }),

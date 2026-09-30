@@ -19,6 +19,7 @@ import {
   FakeSelfHostCandidateRepository,
 } from '../../../support/benchmarks'
 import { catalogRelease, FakeModelCatalogRepository } from '../../../support/catalog'
+import { priceRevisionInput } from '../../../support/price-revision'
 import {
   FakeModelPerformanceRepository,
   syntheticPerformanceSnapshot,
@@ -122,6 +123,110 @@ describe('CompareModelPerformance', () => {
       { modelId: 'beta', name: 'Beta', reason: 'metric_missing' },
       { modelId: 'delta', name: 'Delta', reason: 'not_mapped', note: '같은 이름이 없다.' },
     ])
+  })
+
+  it('시나리오가 API 대안에 공급업체 가격을 선택했으면 그 모델의 혼합 단가와 요청 비용을 선택한 가격으로 계산한다(2D 7-5)', async () => {
+    // Arrange: api-balanced(Alpha)의 가격 선택에 기본 공급업체(OpenAI)와 Groq 가격을 둔다.
+    const query = {
+      scope: { kind: 'public' as const },
+      modelId: 'alpha',
+      optionId: 'api-balanced',
+      provider: 'OpenAI',
+      channel: 'native_api',
+      region: null,
+      valuationDate: '2026-09-28',
+    }
+    const perMillion = (
+      id: string,
+      provider: string,
+      dimension: 'input_token' | 'output_token',
+      rate: string,
+    ) => priceRevisionInput({ ...query, id, provider, dimension, rate, unitQuantity: '1000000' })
+    const base = catalogRelease()
+    const release = {
+      ...base,
+      options: base.options.map((option) =>
+        option.kind === 'api' && option.id === 'api-balanced'
+          ? {
+              ...option,
+              priceSelection: {
+                query,
+                revisions: [
+                  perMillion('openai-input', 'OpenAI', 'input_token', '0.1'),
+                  perMillion('openai-output', 'OpenAI', 'output_token', '0.3'),
+                  perMillion('groq-input', 'Groq', 'input_token', '0.05'),
+                  perMillion('groq-output', 'Groq', 'output_token', '0.2'),
+                ],
+              },
+            }
+          : option,
+      ),
+    }
+    const scenarioBase = syntheticScenario()
+    const scenario: ScenarioInput = {
+      ...scenarioBase,
+      schemaVersion: 5,
+      references: {
+        publicReleaseId: scenarioBase.releaseId,
+        contractReleaseId: null,
+        contractPolicy: 'public_only',
+        valuationDate: '2026-09-28',
+        exchangeRateRevisionId: null,
+        throughputSelections: [],
+        vendorPriceSelections: [{ optionId: 'api-balanced', priceRevisionId: 'groq-input' }],
+      },
+    }
+    const comparerOf = (target = release) =>
+      new CompareModelPerformance({
+        referenceData: new FakeReferenceDataRepository(target),
+        hasher: new FakeHasher(),
+        benchmarks: new FakeBenchmarkRepository(),
+        candidates: new FakeSelfHostCandidateRepository(),
+        catalogs: new FakeModelCatalogRepository(),
+        performance: new FakeModelPerformanceRepository(syntheticPerformanceSnapshot()),
+      })
+
+    // Act
+    const chosen = await comparerOf().execute(scenario, { workloadId: 'analysis' })
+    const defaults = await comparerOf().execute(
+      { ...scenario, references: { ...scenario.references!, vendorPriceSelections: [] } },
+      { workloadId: 'analysis' },
+    )
+
+    // Groq 출력 단가가 없으면 선택한 공급업체 가격을 해석할 수 없으므로 대표 단가를 사용한다.
+    const withoutGroqOutput = {
+      ...release,
+      options: release.options.map((option) =>
+        option.kind === 'api' && option.priceSelection !== undefined
+          ? {
+              ...option,
+              priceSelection: {
+                ...option.priceSelection,
+                revisions: option.priceSelection.revisions.filter(({ id }) => id !== 'groq-output'),
+              },
+            }
+          : option,
+      ),
+    }
+    const unresolved = await comparerOf(withoutGroqOutput).execute(scenario, {
+      workloadId: 'analysis',
+    })
+
+    // Assert: (2000 × 0.05 + 500 × 0.2) ÷ 2500 = 0.08이고, 선택이 없으면 대표 단가(0.1, 0.3)의 0.14다.
+    const alphaOf = (result: typeof chosen) =>
+      result.ok ? result.value.points.find(({ modelId }) => modelId === 'alpha') : undefined
+    expect(alphaOf(chosen)).toMatchObject({
+      price: {
+        inputPerMillion: { amount: '0.05', currency: 'USD' },
+        outputPerMillion: { amount: '0.2', currency: 'USD' },
+        sourceRef: 'groq-input',
+      },
+      blendedPricePerMillion: { amount: '0.08', currency: 'USD' },
+    })
+    for (const result of [defaults, unresolved])
+      expect(alphaOf(result)).toMatchObject({
+        blendedPricePerMillion: { amount: '0.14', currency: 'USD' },
+      })
   })
 
   it('성능 자료가 있어도 대표 단가가 없는 모델은 단가 없음으로 반환한다', async () => {

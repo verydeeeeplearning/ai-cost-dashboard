@@ -514,7 +514,12 @@ export const COPY = {
       blended: '혼합 단가(1M)',
       checkedOn: '확인일',
       marks: '구분',
+      choice: '계산 가격',
     },
+    choose: '이 공급업체 가격으로 계산',
+    reset: '기본 가격으로 계산',
+    choiceNote:
+      '공급업체를 선택하면 현재 시나리오에서 이 모델을 사용하는 API 대안의 입력·출력 단가를 그 공급업체의 가격으로 계산한다. 기본 가격으로 계산하면 선택을 해제한다.',
     channel: { direct: '직판', csp_managed: 'CSP 관리형', aggregator: '집계기 경유' },
     fullPrecision: '원본 정밀도',
     globalRegion: '리전 구분 없음',

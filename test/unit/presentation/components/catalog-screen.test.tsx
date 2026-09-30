@@ -204,6 +204,79 @@ describe('CatalogScreen 모델 목록', () => {
     expect(table).toHaveTextContent('최저가')
   })
 
+  it('비교표 행에서 이 공급업체 가격으로 계산을 선택하고, 선택한 행을 현재 계산 가격으로 표시하며 해제할 수 있다(2D 7-5)', async () => {
+    // Arrange
+    const base = valueOrThrow(await catalogLister().execute({ releaseId: RELEASE_ID }))
+    const row = (provider: string, revision: string, isCurrent: boolean) => ({
+      key: provider,
+      provider,
+      vendorChannel: 'direct' as const,
+      quantization: null,
+      serviceTier: 'standard' as const,
+      priceKind: 'list' as const,
+      region: null,
+      inputPerMillion: '0.1',
+      outputPerMillion: '0.3',
+      blendedPerMillion: '0.15',
+      checkedOn: '2026-09-28',
+      freshness: 'fresh' as const,
+      label: 'list' as const,
+      isLowest: false,
+      isCurrent,
+      revisionIds: [`${revision}-input`, `${revision}-output`],
+      selectableOptions: [{ optionId: 'api-balanced', priceRevisionId: `${revision}-input` }],
+    })
+    const catalog: ModelCatalogDto = {
+      ...base,
+      models: base.models.map((model, index) =>
+        index !== 0
+          ? model
+          : {
+              ...model,
+              vendorPrices: {
+                modelId: model.id,
+                lowestKey: null,
+                currentKey: 'OpenAI',
+                rows: [row('OpenAI', 'openai', true), row('Groq', 'groq', false)],
+              },
+            },
+      ),
+    }
+    const onSelect = vi.fn()
+    const onClear = vi.fn()
+    const user = userEvent.setup()
+    const view = (selections: readonly { optionId: string; priceRevisionId: string }[]) => (
+      <CatalogScreen
+        services={{ listModelCatalog: async () => success(catalog) }}
+        releaseId={RELEASE_ID}
+        crossoverHref="/crossover?s=abc"
+        vendorChoice={{ selections, onSelect, onClear }}
+      />
+    )
+    const { rerender } = render(view([]))
+    const table = await screen.findByRole('table', { name: '공급업체별 가격' })
+    const groq = () => within(table).getByRole('row', { name: /Groq/ })
+    const openai = () => within(table).getByRole('row', { name: /OpenAI/ })
+
+    // Act
+    await user.click(within(groq()).getByRole('button', { name: '이 공급업체 가격으로 계산' }))
+
+    // Assert
+    expect(onSelect).toHaveBeenCalledWith([
+      { optionId: 'api-balanced', priceRevisionId: 'groq-input' },
+    ])
+    expect(openai()).toHaveTextContent('현재 계산 가격')
+
+    // Act: 선택을 반영한 시나리오로 다시 그린 뒤, 선택을 해제한다.
+    rerender(view([{ optionId: 'api-balanced', priceRevisionId: 'groq-input' }]))
+    await user.click(within(groq()).getByRole('button', { name: '기본 가격으로 계산' }))
+
+    // Assert
+    expect(groq()).toHaveTextContent('현재 계산 가격')
+    expect(openai()).not.toHaveTextContent('현재 계산 가격')
+    expect(onClear).toHaveBeenCalledWith(['api-balanced'])
+  })
+
   it('처음에는 첫 모델의 상세를 표시하고, 모델을 고르면 그 모델의 상세로 바꾼다', async () => {
     // Arrange
     const { user } = setup()

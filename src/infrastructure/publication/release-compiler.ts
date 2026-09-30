@@ -121,11 +121,13 @@ export class DocumentReleaseCompiler implements ReleaseCompiler {
         if (next.id !== revision.id) replaced.set(revision.id, next)
         return next
       })
+      const vendorPrices = otherVendorPrices(request.prices, option.id as string, selection)
+      for (const price of vendorPrices) used.add(price.logicalKey)
       // 공개 발행의 가격 조회에는 계약 정책이 없고, 조직 발행은 변경 세트의 계약 정책을 모든 조회에 고정한다.
       const query: JsonObject = { ...selection.query, scope: request.scope }
       if (request.contractPolicy === null) delete query.contractPolicy
       else query.contractPolicy = request.contractPolicy
-      return { ...option, priceSelection: { query, revisions } }
+      return { ...option, priceSelection: { query, revisions: [...revisions, ...vendorPrices] } }
     })
     const releaseDocument = {
       ...base,
@@ -160,6 +162,38 @@ export class DocumentReleaseCompiler implements ReleaseCompiler {
       usedLogicalKeys: [...used].sort(),
     }
   }
+}
+
+/**
+ * 같은 대안·모델의 다른 공급업체 가격이다(2D 7-5). 대안 ID가 같고, 가격 선택에 없는 논리 키이며, 공급업체·판매 경로·
+ * 리전·시장 차원이 기본 조회 조건과 다른 개정만 추가한다. 기본 조회 조건과 같은 조건의 개정을 추가하면 기본 계산 가격이
+ * 모호해지므로 추가하지 않는다. 추가한 개정은 시나리오가 공급업체 가격을 선택할 때만 계산에 사용한다.
+ */
+function otherVendorPrices(
+  prices: readonly PriceRevision[],
+  optionId: string,
+  selection: SelectionDocument,
+): PriceRevision[] {
+  const query = selection.query as {
+    readonly modelId?: string | null
+    readonly provider?: string
+    readonly channel?: string
+    readonly region?: string | null
+    readonly market?: PriceRevision['market']
+  }
+  const selected = new Set(selection.revisions.map(({ logicalKey }) => logicalKey))
+  return prices.filter(
+    (price) =>
+      price.optionId === optionId &&
+      price.modelId === (query.modelId ?? null) &&
+      !selected.has(price.logicalKey) &&
+      !(
+        price.provider === query.provider &&
+        price.channel === query.channel &&
+        price.region === (query.region ?? null) &&
+        sameMarket(price.market, query.market)
+      ),
+  )
 }
 
 /**

@@ -149,6 +149,21 @@ describe('모델 목록의 공급업체별 가격 비교(2D 6-3)', () => {
     })
   })
 
+  it('비교 행마다 계산에 선택할 수 있는 API 대안과 그 대안의 가격 개정을 반환한다(2D 7-5)', async () => {
+    // Act
+    const alpha = valueOrThrow(await list('2026-09-30')).models.find(({ id }) => id === 'alpha')!
+    const rowOf = (provider: string) =>
+      alpha.vendorPrices?.rows.find((row) => row.provider === provider)
+
+    // Assert
+    expect(rowOf('Groq')?.selectableOptions).toEqual([
+      { optionId: 'api-balanced', priceRevisionId: 'groq-input' },
+    ])
+    expect(rowOf('OpenAI')?.selectableOptions).toEqual([
+      { optionId: 'api-balanced', priceRevisionId: 'alpha-input' },
+    ])
+  })
+
   it('USD가 아닌 개정은 환산 근거가 없으므로 비교 행에서 제외한다', async () => {
     // Act
     const alpha = valueOrThrow(await list('2026-09-30')).models.find(({ id }) => id === 'alpha')!
