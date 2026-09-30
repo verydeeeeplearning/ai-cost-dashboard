@@ -97,6 +97,7 @@ export interface IngestionRepository {
   addCandidates(
     candidates: readonly Omit<CandidateRecord, 'state'>[],
   ): Promise<readonly CandidateRecord[]>
+  /** 실행의 후보를 행 번호의 숫자 순서로 반환하고, 같은 행은 논리 키 순서로 정렬한다. */
   listCandidates(runId: string): Promise<readonly CandidateRecord[]>
   findCandidates(ids: readonly string[]): Promise<readonly CandidateRecord[]>
 }

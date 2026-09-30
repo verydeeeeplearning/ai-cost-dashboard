@@ -126,12 +126,17 @@ export class DocumentReleaseCompiler implements ReleaseCompiler {
       ...base,
       schemaVersion: 3,
       releaseId: request.releaseId,
+      ...(request.title === undefined ? {} : { title: request.title }),
+      ...(request.priceAsOf === undefined ? {} : { priceAsOf: request.priceAsOf }),
       deploymentOptions,
       publication: {
         scope: request.scope,
         basePublicReleaseId: request.basePublicReleaseId,
         contractPolicy: request.contractPolicy,
-        referenceRevisionIds: request.prices.map((price) => price.id),
+        referenceRevisionIds: [
+          ...request.prices.map((price) => price.id),
+          ...(request.carriedRevisionIds ?? []),
+        ],
       },
     }
     const release = parseReferenceRelease(releaseDocument)

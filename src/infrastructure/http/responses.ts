@@ -204,6 +204,16 @@ export const ERROR_RESPONSES: Readonly<
     retryable: false,
     message: '작성자가 아닌 다른 사용자가 승인해야 한다.',
   },
+  BASE_RELEASE_CHANGED: {
+    status: 409,
+    retryable: false,
+    message: '다른 발행이 먼저 현재 가격 버전을 바꿨다. 새 버전을 기반으로 다시 검토한다.',
+  },
+  APPROVAL_REVOKED: {
+    status: 409,
+    retryable: false,
+    message: '승인자의 발행 권한이 회수되었다. 현재 권한이 있는 사용자가 다시 승인한다.',
+  },
   EVIDENCE_UNAVAILABLE: {
     status: 503,
     retryable: true,

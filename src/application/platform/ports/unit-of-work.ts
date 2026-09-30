@@ -5,6 +5,7 @@ import type { ReferenceDataRepository } from '@/application/ports/reference-data
 import type { CatalogMetadataReader } from './catalog-metadata'
 import type { IngestionRepository } from './ingestion'
 import type { ChangeSetRepository } from './change-sets'
+import type { CatalogPublicationWriter } from './catalog-publication-writer'
 import type { ActivityReader } from './activity-reader'
 import type { BudgetBaselineRepository } from './budget-baselines'
 import type { PublicLinkRepository } from './public-links'
@@ -57,6 +58,7 @@ export interface ProjectTransactionalPorts extends IdentityTransactionalPorts {
 export interface CatalogTransactionalPorts extends ProjectTransactionalPorts {
   readonly ingestion: IngestionRepository
   readonly changeSets: ChangeSetRepository
+  readonly publications: CatalogPublicationWriter
 }
 
 export interface UnitOfWork<TPorts extends TransactionalPorts = TransactionalPorts> {

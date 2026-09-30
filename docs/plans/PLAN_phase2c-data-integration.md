@@ -1604,16 +1604,16 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 
 **RED**
 
-- [ ] Test 2.16: `test/integration/db/catalog-publication.test.ts`. 동시 발행 2개·승인 해시 불일치·중간 저장/감사 실패·철회 포인터를 확인한다.
-- [ ] Test 2.17: `test/unit/application/platform/publication/publish-and-withdraw.test.ts`. 과거 결과·계약 범위·삭제 금지·현재 버전 충돌·재전송을 확인한다.
+- [x] Test 2.16: `test/integration/db/catalog-publication.test.ts`. 동시 발행 2개·승인 해시 불일치·중간 저장/감사 실패·철회 포인터를 확인한다.
+- [x] Test 2.17: `test/unit/application/platform/publication/publish-and-withdraw.test.ts`. 과거 결과·계약 범위·삭제 금지·현재 버전 충돌·재전송을 확인한다.
 
 **GREEN**
 
-- [ ] Task 2.18: UC11~UC12를 publication 포트에 연결하고, 포인터·릴리스·모델 목록·항목·manifest·감사를 한 트랜잭션에 저장한다.
+- [x] Task 2.18: UC11~UC12를 publication 포트에 연결하고, 포인터·릴리스·모델 목록·항목·manifest·감사를 한 트랜잭션에 저장한다.
 
 **REFACTOR**
 
-- [ ] Task 2.19: 공개 is_default의 호환 갱신, 조직 포인터, 철회 상태·이력의 책임을 정리하고, 데이터 삭제 경로를 제거한다.
+- [x] Task 2.19: 공개 is_default의 호환 갱신, 조직 포인터, 철회 상태·이력의 책임을 정리하고, 데이터 삭제 경로를 제거한다.
 
 #### 2-7 가격 관리·근거 API
 
@@ -2659,3 +2659,13 @@ Overall: 14%(29/210). 계획 작성과 외부 공개 문서 조사는 구현 체
 - UC09(ApproveChangeSet)와 UC10(RejectChangeSet)을 추가했다. 공개 가격은 catalog.publish, 조직 계약은 contract.manage가 필요하며, 요청마다 현재 역할로 권한을 확인하므로 역할을 회수한 사용자는 승인·반려할 수 없다. 같은 승인자가 같은 해시로 다시 승인하면 기존 승인을 반환한다. 반려는 1~500자 사유를 감사 기록에 남기고, 이미 반려한 변경 세트는 같은 결과를 반환하며 감사 기록을 다시 남기지 않는다. 승인 뒤 새 개정을 만들면 이전 승인은 기록으로 남고, 응답의 현재 승인은 null이 된다. 감사 동작 catalog.approved, catalog.rejected를 추가했다.
 - REFACTOR로 상태 전이 조건은 모두 도메인(`change-set.ts`)에 두고, 유스케이스는 도메인 규칙을 호출만 한다. 따라서 2-7의 HTTP와 2-8의 화면은 같은 조건을 다시 구현하지 않는다. 변경 세트 DB 시험의 준비 과정(번들 적재, 가격 파일 입력, 시험용 컴파일러·영향 계산)은 `test/support/change-set-fixture.ts`로 분리해 2-4와 2-5 시험이 함께 사용한다.
 - 커밋 단위: 2-5의 승인 포트·DTO·상태 규칙이 2-4에서 만든 같은 파일을 확장하므로, 2-4와 2-5를 한 커밋으로 기록했다. 발행 시점의 승인자 현재 권한 재확인(역할 회수 뒤 오래된 승인으로 발행 금지)은 2-6의 발행 유스케이스에서 구현한다.
+
+### 단계 2-6: 발행·동시성·철회(2026-09-30)
+
+- RED로 발행·철회 규칙 시험 6개(`test/unit/application/platform/publication/publish-and-withdraw.test.ts`)와 DB 시험 8개(`test/integration/db/catalog-publication.test.ts`)가 모듈이 없어 실패했다. DB 시험은 실제 릴리스 컴파일과 대표 영향 계산으로 가격 파일 입력부터 생성·검증·검토 요청·승인·발행·철회까지 전체 흐름을 수행한다.
+- GREEN으로 도메인 규칙 assertPublishable·planWithdrawal(`release-pointer.ts`)을 추가했다. 발행은 승인한 현재 개정, 승인 해시와 개정의 일치, 승인자의 현재 권한, 요청이 기대한 현재 버전과 편집 기반이 모두 같은 범위의 현재 버전과 같아야 한다. 다른 발행이 먼저 현재 버전을 바꿨으면 BASE_RELEASE_CHANGED(409), 승인자의 역할이 회수되었으면 APPROVAL_REVOKED(409)다. 철회는 같은 범위의 철회하지 않은 다른 버전을 대체 버전으로 요구하고, 철회 대상이 현재 버전일 때만 포인터를 옮긴다.
+- UC11(PublishCatalogRelease)은 트랜잭션 밖에서 다음 버전 문서를 컴파일하고, 트랜잭션 안에서 현재 포인터를 잠근 뒤 권한·승인·승인자 권한·기대 버전을 다시 확인한다. 새 가격 개정과 근거 연결, 릴리스, 모델 목록, manifest(해시는 DB의 정규 JSON 함수로 계산), 항목, 포인터, 변경 세트 상태, 후보 상태(included), 감사(catalog.published)를 한 트랜잭션에 저장한다. 같은 범위·논리 키·내용의 가격 개정은 새로 만들지 않고 재사용한다. 발행 릴리스 ID는 날짜와 변경 개정 ID로 정하므로, 같은 발행 요청을 다시 보내면 새 릴리스 없이 같은 결과(replayed)를 반환한다. 기반 버전의 가격 외 항목(bootstrap 호환 항목)은 다음 버전이 그대로 이어받는다.
+- UC12(WithdrawCatalogRelease)는 철회 기록과 포인터 이동, 감사(catalog.withdrawn)를 한 트랜잭션에 저장한다. 철회한 버전의 릴리스·항목은 남고, 이미 철회한 버전은 같은 결과를 반환한다. 공개 포인터를 옮기면 기존 트리거가 기본 릴리스 표시(is_default)를 함께 옮긴다.
+- 검증: 동시 발행 2개 중 1개만 성공하고, 다른 1개는 BASE_RELEASE_CHANGED로 거부된다. 저장 중간에 감사 기록이 실패하면 릴리스·포인터·가격 개정이 모두 남지 않는다. 발행한 릴리스는 기존 DB 읽기(`DbCatalogPublicationRepository.readData`)의 해시·항목·가격 선택 검사를 통과한다.
+- REFACTOR로 다음 버전 가격 항목을 만드는 로직을 `next-release.ts`로 옮겨 검증과 발행이 공유한다. 따라서 검증과 발행은 같은 개정 ID 재사용 규칙과 이어받은 항목으로 같은 문서를 컴파일한다. 조직 포인터는 첫 발행에서 generation 1로 만들고, 이후 발행·철회에서 1씩 올린다. 발행·수집 테이블을 삭제하거나 비우는 SQL이 코드에 없음을 확인하는 시험(`test/unit/infrastructure/db/catalog-no-delete.test.ts`)을 추가했다.
+- 검증 중 발견: 2-1의 수집 저장소 시험 1개가 간헐적으로 실패했다. 후보 목록이 행 위치 문자열과 무작위 ID로 정렬되어, 같은 행의 후보 순서가 실행마다 달랐기 때문이다. 또한 문자열 정렬에서는 '행 10'이 '행 2'보다 앞선다. 따라서 후보 목록을 행 번호의 숫자 순서, 논리 키, ID 순서로 정렬하도록 고치고, 숫자 순서 시험을 추가했다. 전체 테스트 3,803개 중 이 1개를 제외한 모두가 통과했고, 수정 뒤 해당 파일을 3회 반복해 통과를 확인했다.

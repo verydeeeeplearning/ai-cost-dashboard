@@ -21,6 +21,7 @@ import { DbCatalogMetadata } from './repositories/db-catalog-metadata'
 import { DrizzleActivityReader } from './repositories/activity-reader'
 import { DrizzleBudgetBaselineRepository } from './repositories/budget-baseline-repository'
 import { DrizzlePublicLinkRepository } from './repositories/public-link-repository'
+import { DrizzleCatalogPublicationWriter } from './repositories/catalog-publication-writer'
 import { DrizzleChangeSetRepository } from './repositories/change-set-repository'
 import { DrizzleIngestionRepository } from './repositories/ingestion-repository'
 
@@ -49,6 +50,7 @@ export class DrizzleUnitOfWork implements UnitOfWork<CatalogTransactionalPorts> 
         publicLinks: new DrizzlePublicLinkRepository(db, true),
         ingestion: new DrizzleIngestionRepository(db),
         changeSets: new DrizzleChangeSetRepository(db),
+        publications: new DrizzleCatalogPublicationWriter(db),
         audit: new DrizzleAuditLog(db),
         activities: new DrizzleActivityReader(db),
         idempotency: new DrizzleIdempotencyStore(db),

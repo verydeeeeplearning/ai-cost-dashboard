@@ -211,7 +211,9 @@ export class DrizzleIngestionRepository implements IngestionRepository {
 
   async listCandidates(runId: string): Promise<readonly CandidateRecord[]> {
     const result = await this.database.execute(
-      sql`select * from staged_records where run_id=${runId} order by row_location, id`,
+      sql`select * from staged_records where run_id=${runId}
+        order by nullif(regexp_replace(row_location,'[^0-9]','','g'),'')::bigint nulls last,
+          row_location, logical_key, id`,
     )
     return result.rows.map((row) => candidateOf(row as unknown as CandidateRow))
   }

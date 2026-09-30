@@ -122,6 +122,29 @@ describe('수집 저장소', () => {
     ).toEqual([first[0]!.id])
   })
 
+  it('후보 목록은 행 번호의 숫자 순서로 반환하고, 같은 행은 논리 키 순서로 정렬한다', async () => {
+    // Arrange
+    const repository = new DrizzleIngestionRepository(database.db)
+    const run = newRun()
+    await repository.insertRun(run)
+    const evidence = await repository.addEvidence(newEvidence(run.id))
+    const at = (key: string, rowLocation: string) => ({
+      ...newCandidate(run.id, evidence.id, key),
+      rowLocation,
+    })
+
+    // Act
+    await repository.addCandidates([at('c', '행 10'), at('b', '행 2'), at('a', '행 2')])
+    const listed = await repository.listCandidates(run.id)
+
+    // Assert
+    expect(listed.map((item) => `${item.rowLocation}:${item.logicalKey}`)).toEqual([
+      '행 2:a',
+      '행 2:b',
+      '행 10:c',
+    ])
+  })
+
   it('실행을 완료하면 상태·개수·완료 시각을 기록하고, 같은 중복 키의 실행을 찾는다', async () => {
     // Arrange
     const repository = new DrizzleIngestionRepository(database.db)

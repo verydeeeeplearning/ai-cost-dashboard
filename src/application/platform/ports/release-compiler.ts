@@ -25,6 +25,11 @@ export interface CompileReleaseRequest {
   readonly contractPolicy: ContractPolicy | null
   /** 다음 버전의 전체 가격 항목이다. ID와 내용 해시를 포함한다. */
   readonly prices: readonly PriceRevision[]
+  /** 기반에서 그대로 이어받는 가격 외 항목(예: bootstrap 호환 항목)의 개정 ID다. */
+  readonly carriedRevisionIds?: readonly string[]
+  /** 다음 버전의 이름과 가격 기준 시점이다. 없으면 기반 문서의 값을 사용한다. */
+  readonly title?: string
+  readonly priceAsOf?: string
 }
 
 export type CompileReleaseResult =

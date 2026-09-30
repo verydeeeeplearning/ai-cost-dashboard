@@ -51,6 +51,8 @@ const expected: Readonly<Record<string, readonly [number, boolean]>> = {
   VALIDATION_STALE: [409, false],
   WARNING_ACKNOWLEDGEMENT_REQUIRED: [422, false],
   SEPARATE_APPROVER_REQUIRED: [403, false],
+  BASE_RELEASE_CHANGED: [409, false],
+  APPROVAL_REVOKED: [409, false],
   IDENTITY_PROVIDER_UNAVAILABLE: [503, true],
 }
 

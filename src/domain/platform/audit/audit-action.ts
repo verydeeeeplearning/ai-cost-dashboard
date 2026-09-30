@@ -65,6 +65,13 @@ export const AUDIT_ACTION_SPECS = {
     'acknowledgedWarnings',
   ]),
   'catalog.rejected': spec('catalog_change_set', ['revisionNumber', 'reason']),
+  'catalog.published': spec('catalog_change_set', ['releaseId', 'previousReleaseId', 'items']),
+  'catalog.withdrawn': spec('reference_release', [
+    'releaseId',
+    'replacementReleaseId',
+    'reason',
+    'movedHead',
+  ]),
   'reference_file.imported': spec('ingestion_run', [
     'sourceId',
     'candidates',

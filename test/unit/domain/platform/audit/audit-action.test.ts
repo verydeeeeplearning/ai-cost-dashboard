@@ -54,6 +54,14 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
     details: ['revisionNumber', 'approvalId', 'acknowledgedWarnings'],
   },
   'catalog.rejected': { target: 'catalog_change_set', details: ['revisionNumber', 'reason'] },
+  'catalog.published': {
+    target: 'catalog_change_set',
+    details: ['releaseId', 'previousReleaseId', 'items'],
+  },
+  'catalog.withdrawn': {
+    target: 'reference_release',
+    details: ['releaseId', 'replacementReleaseId', 'reason', 'movedHead'],
+  },
   'reference_file.imported': {
     target: 'ingestion_run',
     details: ['sourceId', 'candidates', 'blocking', 'warnings'],

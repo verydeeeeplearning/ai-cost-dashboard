@@ -1,0 +1,84 @@
+import type { PriceRevision, ReferenceScope } from '@/domain/platform/catalog/price-revision'
+import type { ContractPolicy } from './change-sets'
+
+/** 범위의 현재 포인터다. generation은 포인터를 옮길 때마다 1 증가한다. */
+export interface ReleaseHead {
+  readonly currentReleaseId: string
+  readonly generation: number
+}
+
+/** 발행 릴리스의 요약이다. */
+export interface PublishedReleaseRecord {
+  readonly releaseId: string
+  readonly scope: ReferenceScope
+  readonly changeSetRevisionId: string | null
+  readonly publishedAt: Date
+}
+
+export interface NewPublishedRelease {
+  readonly releaseId: string
+  readonly scope: ReferenceScope
+  readonly title: string
+  readonly currency: string
+  readonly priceAsOf: string
+  readonly verification: 'unverified' | 'verified'
+  readonly releaseDocument: unknown
+  readonly releaseHash: string
+  readonly modelCatalogDocument: unknown
+  readonly catalogHash: string
+  readonly basePublicReleaseId: string | null
+  readonly contractPolicy: ContractPolicy | null
+  readonly changeSetRevisionId: string
+  readonly approvalId: string
+  /** 발행 항목 전체다. 새 가격 개정과 기반에서 이어받은 항목을 모두 포함한다. */
+  readonly items: readonly { readonly revisionId: string; readonly logicalKey: string }[]
+  readonly publishedBy: string
+  readonly publishedAt: Date
+}
+
+/**
+ * 가격 발행의 쓰기 포트다. 항목 개정·릴리스·모델 목록·manifest·항목·포인터·철회를 같은 트랜잭션에서 저장한다. 저장한
+ * 릴리스와 항목은 바꾸거나 삭제하지 않는다.
+ */
+export interface CatalogPublicationWriter {
+  /** 범위의 현재 포인터를 잠그고 읽는다. 아직 없으면 null이다. */
+  lockHead(scope: ReferenceScope): Promise<ReleaseHead | null>
+  /** 같은 범위·논리 키·내용의 가격 개정이 있으면 그 ID를 반환한다. */
+  findPriceRevision(
+    scope: ReferenceScope,
+    logicalKey: string,
+    contentHash: string,
+  ): Promise<string | null>
+  /** 가격 개정과 원문 근거 연결을 저장한다. */
+  insertPriceRevision(revision: PriceRevision, createdBy: string, createdAt: Date): Promise<void>
+  /** 릴리스·모델 목록·manifest·항목을 저장한다. manifest 해시는 DB의 정규 JSON 함수로 계산한다. */
+  insertRelease(release: NewPublishedRelease): Promise<void>
+  /** 포인터를 옮긴다. 포인터가 없으면 generation 1로 만든다. */
+  moveHead(
+    scope: ReferenceScope,
+    releaseId: string,
+    previous: ReleaseHead | null,
+    updatedBy: string,
+    updatedAt: Date,
+  ): Promise<void>
+  /** 발행에 포함한 후보를 included로 바꾼다. */
+  includeCandidates(candidateIds: readonly string[]): Promise<void>
+  /** 변경 개정을 발행한 릴리스다. 다시 보낸 발행 요청에 같은 결과를 반환할 때 사용한다. */
+  findReleaseByRevision(changeSetRevisionId: string): Promise<PublishedReleaseRecord | null>
+  findPublishedRelease(releaseId: string): Promise<PublishedReleaseRecord | null>
+  isWithdrawn(releaseId: string): Promise<boolean>
+  insertWithdrawal(withdrawal: {
+    readonly id: string
+    readonly releaseId: string
+    readonly scope: ReferenceScope
+    readonly replacementReleaseId: string
+    readonly reason: string
+    readonly withdrawnBy: string
+    readonly withdrawnAt: Date
+    readonly requestId: string
+  }): Promise<void>
+  /** 릴리스 항목 중 가격이 아닌 항목(예: bootstrap 호환 항목)이다. 다음 버전이 그대로 이어받는다. */
+  releaseOtherItems(
+    releaseId: string,
+  ): Promise<readonly { readonly revisionId: string; readonly logicalKey: string }[]>
+}

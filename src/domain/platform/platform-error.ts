@@ -23,6 +23,8 @@ export type PlatformDomainErrorCode =
   | 'VALIDATION_STALE'
   | 'WARNING_ACKNOWLEDGEMENT_REQUIRED'
   | 'SEPARATE_APPROVER_REQUIRED'
+  | 'BASE_RELEASE_CHANGED'
+  | 'APPROVAL_REVOKED'
 
 export class PlatformDomainError extends Error {
   readonly code: PlatformDomainErrorCode

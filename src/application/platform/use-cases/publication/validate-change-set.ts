@@ -14,13 +14,10 @@ import type {
 } from '@/application/platform/ports/release-compiler'
 import type { CatalogTransactionalPorts } from '@/application/platform/ports/unit-of-work'
 import type { RequestContext } from '@/application/platform/request-context'
-import type { PriceRevision, ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import { PlatformDomainError } from '@/domain/platform/platform-error'
 import { assertExpectedRevision } from '@/domain/platform/publication/change-set'
 import {
-  applyPriceChanges,
   validatePriceChanges,
-  type PriceChange,
   type ValidationIssue,
 } from '@/domain/platform/publication/price-changes'
 import {
@@ -30,6 +27,7 @@ import {
   requireCurrentRevision,
 } from './change-set-support'
 import type { ChangeSetDependencies } from './create-change-set'
+import { buildNextPrices, readEditBase } from './next-release'
 
 export interface ValidateChangeSetDependencies extends ChangeSetDependencies {
   readonly compiler: ReleaseCompiler
@@ -63,26 +61,26 @@ export class ValidateChangeSet {
   constructor(private readonly dependencies: ValidateChangeSetDependencies) {}
 
   async prepare(context: RequestContext, command: ChangeSetCommand): Promise<PreparedValidation> {
-    const { header, revision, headReleaseId, base } = await this.dependencies.unitOfWork.run(
+    const { header, revision, headReleaseId, base, next } = await this.dependencies.unitOfWork.run(
       async (tx) => {
         const header = await requireChangeSet(tx, context, command.changeSetId, false)
         assertDraft(header)
         assertExpectedRevision(header.currentRevisionId, command.expectedRevisionId)
         const revision = await requireCurrentRevision(tx, header)
-        const editBase =
-          header.scope.kind === 'public' ? header.baseReleaseId : header.inheritedContractReleaseId
+        const base = await readEditBase(tx, header)
         return {
           header,
           revision,
           headReleaseId: await tx.changeSets.currentReleaseId(header.scope),
-          base: editBase === null ? [] : await tx.changeSets.releasePrices(editBase),
+          base,
+          next: await buildNextPrices(tx, header, base.prices, revision.changes, this.dependencies),
         }
       },
     )
     const valuationDate = context.now.toISOString().slice(0, 10)
     const result = validatePriceChanges({
       scope: header.scope,
-      base,
+      base: base.prices,
       changes: revision.changes,
       knownModelIds: await this.dependencies.compiler.knownModelIds(header.baseReleaseId),
       valuationDate,
@@ -97,7 +95,8 @@ export class ValidateChangeSet {
         scope: header.scope,
         basePublicReleaseId: header.basePublicReleaseId,
         contractPolicy: header.contractPolicy,
-        prices: await this.nextPrices(header.scope, base, revision.changes),
+        prices: next.prices,
+        carriedRevisionIds: base.carried.map((item) => item.revisionId),
       })
       if (compiled.ok) {
         compile = { status: 'passed' }
@@ -196,29 +195,5 @@ export class ValidateChangeSet {
       { ...header, currentRevisionId: revision.id, updatedAt: context.now },
       revision,
     )
-  }
-
-  /** 다음 버전의 전체 가격 항목이다. 바꾸지 않은 항목은 기존 개정을 그대로 사용한다. */
-  private async nextPrices(
-    scope: ReferenceScope,
-    base: readonly PriceRevision[],
-    changes: readonly PriceChange[],
-  ): Promise<PriceRevision[]> {
-    const byId = new Map(base.map((revision) => [revision.id, revision]))
-    const prices: PriceRevision[] = []
-    for (const item of applyPriceChanges(base, changes)) {
-      const kept = item.kind === 'kept' && item.baseRevisionId !== null
-      if (kept) {
-        prices.push(byId.get(item.baseRevisionId!)!)
-        continue
-      }
-      const payload = { ...item.value, scope, logicalKey: item.logicalKey }
-      prices.push({
-        ...payload,
-        id: this.dependencies.ids.next(),
-        contentHash: await contentHash(payload, this.dependencies.hasher),
-      })
-    }
-    return prices
   }
 }
