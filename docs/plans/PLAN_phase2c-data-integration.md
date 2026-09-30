@@ -2126,7 +2126,7 @@ DB 발행으로 이전할 때 번들 스냅숏을 고정한 형식 4 시나리�
 ### Phase 7: 실제 청구·사용량과 예산 대비 실적
 
 **Goal**: CSV와 선택한 공급업체 API를 조직 실적으로 확정하고, 같은 기준의 승인 예산과 비교한다.
-**Status**: Pending
+**Status**: In Progress(2026-10-01 시작)
 **선행 조건**: Phase 6 완료, DEP08·D3·D7·D8·D11, 계정·범위·키·자료 정책 승인.
 **예상 시간**: 22~32시간
 
@@ -2134,15 +2134,15 @@ DB 발행으로 이전할 때 번들 스냅숏을 고정한 형식 4 시나리�
 
 **RED**
 
-- [ ] Test 7.1: `test/unit/domain/platform/billing/actual-record.test.ts`·`test/integration/infrastructure/billing-csv-parser.test.ts`. 비용/사용량·통화·음수 크레딧·기간·세금·오류 행·금지 열·파일 한도를 검증한다.
+- [x] Test 7.1: `test/unit/domain/platform/billing/actual-record.test.ts`·`test/integration/infrastructure/billing-csv-parser.test.ts`. 비용/사용량·통화·음수 크레딧·기간·세금·오류 행·금지 열·파일 한도를 검증한다.
 
 **GREEN**
 
-- [ ] Task 7.2: typed 비용·사용량 DTO와 파서를 추가하고, 기존 CSV 구분과 10진 검증을 재사용한다. report/invoice/estimate를 구분한다.
+- [x] Task 7.2: typed 비용·사용량 DTO와 파서를 추가하고, 기존 CSV 구분과 10진 검증을 재사용한다. report/invoice/estimate를 구분한다.
 
 **REFACTOR**
 
-- [ ] Task 7.3: 가격·사용량·실제 지출의 필드 의미와 원 단위를 정리하고, 미확인을 0으로 변환하는 경로를 제거한다.
+- [x] Task 7.3: 가격·사용량·실제 지출의 필드 의미와 원 단위를 정리하고, 미확인을 0으로 변환하는 경로를 제거한다.
 
 #### 7-2 실적 DB·범위·불변·사용량
 
@@ -2845,3 +2845,7 @@ Overall: 68%(Test·Task 체크박스 113/166, 2026-09-30 갱신). 계획 작성�
 - 6-5 GREEN(Task 6.14): 6-4에서 남긴 제한을 해소했다. 로그인한 배포의 문맥 막대는 현재 조직(localStorage의 현재 조직 ID)의 L2를 함께 읽어 조직 수동 기준을 기준일 순서로 합치고, 조직 기본 환율을 '조직 기본 환율 · ...'로 첫 개정 선택지에 표시한다(`src/app/fx-options.ts`). 조직 환율 조회가 실패하면 공개 개정만 표시한다. 조직 기본 환율은 자동 적용하지 않으며, 불러온 입력을 소급해 바꾸지 않기 위한 결정이다. CSV 내보내기는 형식 5에서 환율 개정을 선택했을 때만 열 4개(적용 환율, 환율 기준일, 환율 출처, 환율 개정)를 추가하고, 브라우저 내보내기와 저장 결과 내보내기의 모든 셀이 같다. 따라서 개정을 선택하지 않은 시나리오의 CSV는 바뀌지 않는다. 실제 Frankfurter 응답(2026-09-17~2026-10-01)은 제공자 ECB, USD→KRW, 주말 제외를 확인했고, 시험 자료 9행의 값과 같았다.
 - 6-5 REFACTOR(Task 6.15): 운영 안내 `docs/operations/exchange-rates.md`(출처, 휴일과 주말, 검증과 개정, 오래된 자료, 조직 기본 환율, 선택 고정, 운영 적용 순서)를 작성했다. 캡처 중 390px에서 조직 설정 환율 탭의 선택 상자가 긴 선택지 폭을 따라 87px 넘쳤으므로, 설정 양식의 열을 `minmax(0, 1fr)`로 제한하고 선택 상자에 입력 칸과 같은 `min-width: 0`을 적용했다. 또한 문맥 막대의 환율 선택은 220px 제한으로 값이 잘렸으므로 768px 이상에서만 440px로 넓혔다. 390px에서는 이름표와 같은 줄에 둘 폭이 약 240px이므로 기존 제한을 유지했다. 변이 4개(`providers=ECB` 제거, 방향 검사 제거, 수집일을 기준일로 사용, 선택 값 대조 제거)는 각각 시험 2개, 3개, 5개, 1개가 실패했고, 모든 원래 파일은 SHA-256이 복구 뒤 같았다(`.omc/reviews/phase2c-6-mutations.json`). 과거 금액은 새 ECB 개정 뒤 보고서의 적용 환율 1,355.4와 선택 개정 ID가 같은 것으로 확인했다. 계획의 '0010'은 실제 마이그레이션 0015다.
 - 단계 6 Quality Gate(2026-10-01, 로컬): typecheck, lint, format:check, lint:arch, db:check, test:coverage(432개 파일, 4,553개, 구문 93.26%·분기 86.59%), test:e2e(236개), test:e2e:platform(40개), check:static, build, audit --prod(취약점 없음)가 통과했다. 첫 coverage 실행에서 화면 문구 규칙 시험이 조직 환율 탭의 '최신 환율' 문구를 검출했으므로, '새 ECB 환율'로 고쳤다. 6-4에서 추가한 문구가 전체 node 시험을 거치지 않았기 때문이다. 남은 항목은 마이그레이션 0015의 운영 적용, 운영 DB의 `frankfurter-ecb-rates` 출처 등록, `exchange-rates` 예약 작업, 운영 배포와 사용자 확인이며, 모두 사용자 승인이 필요하다. 따라서 공통 QG와 단계 6은 In Progress로 유지한다.
+- 단계 7 시작 조건: 공급업체 선택(DEP08·D3)은 계획의 기본안(CSV 먼저, OpenAI·Anthropic 관리자 API)을 따른다. 실제 관리자 키와 시험 계정이 없으므로, 두 API는 공개 문서의 응답 형식으로 만든 fixture로만 확인하고 운영 완료로 표시하지 않는다. 문서 확인(2026-10-01): OpenAI `GET /v1/organization/costs`는 `amount.value`(달러 숫자)와 `amount.currency`, `line_item`, `project_id`를 일별 bucket으로 반환하고, Anthropic `GET /v1/organizations/cost_report`는 `amount`를 최소 통화 단위(센트)의 10진 문자열로 반환한다.
+- 7-1 RED(Test 7.1): 실적 행 규칙(`actual-record.test.ts`), 공통 CSV 파서(`billing-csv-parser.test.ts`), 행 정규화(`normalize-billing-rows.test.ts`) 시험을 작성하고, 세 모듈이 없어 3개 파일이 실패하는 것을 확인했다.
+- 7-1 GREEN(Task 7.2): 도메인 `actual-record.ts`는 레코드 종류(cost/usage), 비용 종류(reported_cost/invoiced_cost/usage_estimate), 구성 요소(charge/tax/credit/refund), 집계 단위(day/month)와 행 규칙을 정의한다. 크레딧·환불은 0 이하, 사용 요금·세금은 0 이상이며, 기간은 [시작, 종료) UTC 날짜의 하루 또는 달력 한 달만 허용한다. 파서는 기존 `csv-tokenizer`(RFC 4180)를 재사용하고, 2MiB·5,000행 한도, 금지 열, 열 대응(columnMap)을 적용한다. 정규화는 1개 파일의 계정·레코드 종류·비용 종류·집계 단위·통화가 섞이면 파일 문제로 반환한다. 통화 혼합 금지는 계획에 없는 추가 규칙이며, 예산 비교를 통화별로 분리하지 않기 위한 결정이다.
+- 7-1 REFACTOR(Task 7.3): 필드 의미를 정리했다. 가격(단가)은 기준정보의 `rate`, 사용량은 원 단위의 `quantity`·`unit`, 실제 지출은 원통화의 `amount`·`currency`다. 빈 금액·수량은 `AMOUNT_REQUIRED`·`QUANTITY_REQUIRED`로 거부하고 정규화 결과는 null이므로, 미확인 값을 0으로 바꾸는 경로가 없다. 금액의 천 단위 쉼표는 허용하지 않는다(`AMOUNT_INVALID`).
