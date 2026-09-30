@@ -85,6 +85,15 @@ export interface ReleaseScopeRecord {
   readonly withdrawn: boolean
 }
 
+/** 변경 세트 목록의 행이다. 검증하지 않은 현재 개정은 차단·경고 수가 null이다. */
+export interface ChangeSetSummaryRecord {
+  readonly header: ChangeSetRecord
+  readonly revisionNumber: number
+  readonly changeCount: number
+  readonly blockingCount: number | null
+  readonly warningCount: number | null
+}
+
 /** 변경 세트와 개정을 저장한다. 개정은 추가만 하고, 헤더는 현재 개정·상태·갱신 시각만 바꾼다. */
 export interface ChangeSetRepository {
   insertChangeSet(header: Omit<ChangeSetRecord, 'currentRevisionId' | 'updatedAt'>): Promise<void>
@@ -104,6 +113,15 @@ export interface ChangeSetRepository {
     options?: { readonly forUpdate?: boolean },
   ): Promise<ChangeSetRecord | null>
   findRevision(id: string): Promise<ChangeSetRevisionRecord | null>
+  /** 범위의 변경 세트를 최근 갱신 순서로 반환한다. cursor 이후의 행만 읽는다. */
+  listChangeSets(
+    scope: ReferenceScope,
+    query: {
+      readonly status?: ChangeSetStatus
+      readonly limit: number
+      readonly cursor?: { readonly updatedAt: Date; readonly id: string }
+    },
+  ): Promise<readonly ChangeSetSummaryRecord[]>
   findRelease(releaseId: string): Promise<ReleaseScopeRecord | null>
   insertApproval(approval: ApprovalRecord): Promise<void>
   /** 개정의 승인이다. 같은 개정·해시의 승인은 1개다. */

@@ -10,6 +10,8 @@ const databaseTests = [
   'test/integration/db/**/*.test.ts',
   'test/integration/http/**/*.test.ts',
   'test/integration/auth/**/*.test.ts',
+  // 유스케이스를 PGlite DB와 함께 실행하는 시험이다.
+  'test/integration/application/platform/**/*.test.ts',
 ]
 
 export default defineConfig({

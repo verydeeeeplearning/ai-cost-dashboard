@@ -1,0 +1,4 @@
+import { catalogManagementRoute } from '@/infrastructure/http/routes/platform-composition'
+
+export const dynamic = 'force-dynamic'
+export const GET = catalogManagementRoute('I4')

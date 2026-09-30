@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm'
 import type {
   ApprovalRecord,
   ChangeSetRecord,
+  ChangeSetSummaryRecord,
   ChangeSetRepository,
   ChangeSetRevisionRecord,
   ReleaseScopeRecord,
@@ -148,6 +149,38 @@ export class DrizzleChangeSetRepository implements ChangeSetRepository {
       from catalog_change_set_revisions r join catalog_change_sets s on s.id=r.change_set_id
       where r.id=${id}`)
     return result.rows[0] ? revisionOf(result.rows[0] as unknown as RevisionRow) : null
+  }
+
+  async listChangeSets(
+    scope: ReferenceScope,
+    query: Parameters<ChangeSetRepository['listChangeSets']>[1],
+  ): Promise<readonly ChangeSetSummaryRecord[]> {
+    const conditions = [sql`s.scope_key=${scopeKeyOf(scope)}`]
+    if (query.status !== undefined) conditions.push(sql`s.status=${query.status}`)
+    if (query.cursor !== undefined)
+      conditions.push(sql`(s.updated_at, s.id) < (${query.cursor.updatedAt}, ${query.cursor.id})`)
+    const result = await this.database.execute(sql`select s.*, r.revision_number,
+        jsonb_array_length(r.normalized_changes) as change_count,
+        (r.validation->>'blockingCount')::int as blocking_count,
+        (r.validation->>'warningCount')::int as warning_count
+      from catalog_change_sets s join catalog_change_set_revisions r on r.id=s.current_revision_id
+      where ${sql.join(conditions, sql` and `)}
+      order by s.updated_at desc, s.id desc limit ${query.limit}`)
+    return result.rows.map((row) => {
+      const value = row as unknown as HeaderRow & {
+        revision_number: number
+        change_count: number
+        blocking_count: number | null
+        warning_count: number | null
+      }
+      return {
+        header: headerOf(value),
+        revisionNumber: Number(value.revision_number),
+        changeCount: Number(value.change_count),
+        blockingCount: value.blocking_count === null ? null : Number(value.blocking_count),
+        warningCount: value.warning_count === null ? null : Number(value.warning_count),
+      }
+    })
   }
 
   async findRelease(releaseId: string): Promise<ReleaseScopeRecord | null> {

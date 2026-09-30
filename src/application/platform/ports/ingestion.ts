@@ -16,6 +16,16 @@ export interface CatalogSourceRecord {
   readonly enabled: boolean
 }
 
+/** 출처 목록의 행이다. 마지막 실행이 없으면 lastRun이 null이다. */
+export interface CatalogSourceSummary extends CatalogSourceRecord {
+  readonly lastRun: {
+    readonly id: string
+    readonly status: IngestionRunStatus
+    readonly recordCount: number
+    readonly finishedAt: Date | null
+  } | null
+}
+
 export interface IngestionRunRecord {
   readonly id: string
   readonly sourceId: string
@@ -78,6 +88,8 @@ export interface CandidateRecord {
 /** 수집 실행, 원문 근거, 후보를 저장한다. 원문과 후보는 수정하지 않고, 실행 진행 상태와 후보 상태만 바꾼다. */
 export interface IngestionRepository {
   findSource(sourceId: string): Promise<CatalogSourceRecord | null>
+  /** 범위에 등록한 출처와 가장 최근 실행이다. */
+  listSources(scope: ReferenceScope): Promise<readonly CatalogSourceSummary[]>
   findRunByDedupKey(dedupKey: string): Promise<IngestionRunRecord | null>
   findRun(runId: string): Promise<IngestionRunRecord | null>
   insertRun(run: Omit<IngestionRunRecord, 'createdAt' | 'finishedAt'>): Promise<void>

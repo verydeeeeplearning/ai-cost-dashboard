@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm'
 import type {
   CandidateRecord,
   CatalogSourceRecord,
+  CatalogSourceSummary,
   EvidenceRecord,
   IngestionRepository,
   IngestionRunRecord,
@@ -135,6 +136,47 @@ export class DrizzleIngestionRepository implements IngestionRepository {
           parserVersion: row.parser_version,
           enabled: row.enabled,
         }
+  }
+
+  async listSources(scope: ReferenceScope): Promise<readonly CatalogSourceSummary[]> {
+    const result = await this.database.execute(sql`select s.id, s.kind, s.organization_id,
+        s.connector_type, s.parser_version, s.enabled,
+        r.id as run_id, r.status as run_status, r.record_count, r.finished_at
+      from catalog_sources s
+      left join lateral (select id, status, record_count, finished_at from ingestion_runs
+        where source_id=s.id order by created_at desc, id desc limit 1) r on true
+      where s.scope_key=${scopeKeyOf(scope)} order by s.kind, s.connector_type, s.id`)
+    return result.rows.map((row) => {
+      const value = row as {
+        id: string
+        kind: CatalogSourceRecord['kind']
+        organization_id: string | null
+        connector_type: string
+        parser_version: string
+        enabled: boolean
+        run_id: string | null
+        run_status: IngestionRunRecord['status'] | null
+        record_count: number | null
+        finished_at: Date | string | null
+      }
+      return {
+        id: value.id,
+        kind: value.kind,
+        scope: scopeOf(value.organization_id),
+        connectorType: value.connector_type,
+        parserVersion: value.parser_version,
+        enabled: value.enabled,
+        lastRun:
+          value.run_id === null
+            ? null
+            : {
+                id: value.run_id,
+                status: value.run_status!,
+                recordCount: Number(value.record_count),
+                finishedAt: value.finished_at === null ? null : new Date(value.finished_at),
+              },
+      }
+    })
   }
 
   async findRunByDedupKey(dedupKey: string): Promise<IngestionRunRecord | null> {

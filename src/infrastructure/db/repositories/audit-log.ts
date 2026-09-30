@@ -62,8 +62,12 @@ export class DrizzleAuditLog implements AuditLog, AuditReader {
     `)
   }
 
-  async list(organizationId: string, query: AuditListQuery): Promise<readonly AuditEvent[]> {
-    const conditions: SQL[] = [sql`organization_id = ${organizationId}`]
+  async list(organizationId: string | null, query: AuditListQuery): Promise<readonly AuditEvent[]> {
+    const conditions: SQL[] = [
+      organizationId === null
+        ? sql`organization_id is null`
+        : sql`organization_id = ${organizationId}`,
+    ]
     if (query.from !== undefined) conditions.push(sql`occurred_at >= ${query.from}`)
     if (query.to !== undefined) conditions.push(sql`occurred_at <= ${query.to}`)
     if (query.actions !== undefined && query.actions.length > 0) {

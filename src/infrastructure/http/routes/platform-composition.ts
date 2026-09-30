@@ -27,6 +27,21 @@ import { createImportApiRoute } from './import-api'
 import { createOrganizationApiRoutes, type OrganizationApiRouteId } from './organization-api'
 import { createPlatformRoleApiRoutes, type PlatformRoleRouteId } from './platform-role-api'
 import { createPublishedCatalogRoutes } from './published-catalog'
+import {
+  createCatalogManagementRoutes,
+  type CatalogManagementRouteId,
+} from './catalog-management-api'
+import {
+  DbEvidenceStore,
+  UnavailableEvidenceStore,
+} from '@/infrastructure/db/repositories/db-evidence-store'
+import { DbReleaseDocumentSource } from '@/infrastructure/db/repositories/release-document-source'
+import { ReferencePriceFileParser } from '@/infrastructure/import/reference-price-file-parser'
+import {
+  DocumentReleaseCompiler,
+  EngineImpactEstimator,
+} from '@/infrastructure/publication/release-compiler'
+import type { CatalogTransactionalPorts } from '@/application/platform/ports/unit-of-work'
 
 let publishedCatalogRoutes: ReturnType<typeof createPublishedCatalogRoutes> | null = null
 export function publishedCatalogRoute(id: 'P1' | 'P14'): RouteHandler {
@@ -153,6 +168,46 @@ function identityDependencies() {
             hasher: new Sha256Hasher(),
           },
         }
+      : {}),
+  }
+}
+
+let catalogRoutes: ReturnType<typeof createCatalogManagementRoutes> | null = null
+/** 가격 관리·근거·수동 입력 경로(P4~P13, P17~P19, I1, I3, I4)의 구성이다. */
+export function catalogManagementRoute(id: CatalogManagementRouteId): RouteHandler {
+  return (request, context) => {
+    catalogRoutes ??= createCatalogManagementRoutes(catalogDependencies())
+    return catalogRoutes[id](request, context)
+  }
+}
+
+function catalogDependencies() {
+  const container = getServerContainer()
+  const database = getDatabase(container.config)
+  const unitOfWork: UnitOfWork<CatalogTransactionalPorts> = database.ok
+    ? new DrizzleUnitOfWork(database.db)
+    : {
+        run: async () => {
+          throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+        },
+      }
+  const hasher = new Sha256Hasher()
+  const source = database.ok ? new DbReleaseDocumentSource(database.db) : { read: async () => null }
+  return {
+    ...container.routes,
+    ...container.identity(unitOfWork),
+    unitOfWork,
+    requestNow: () => new Date(),
+    ids: new CryptoIdGenerator(),
+    hasher,
+    compiler: new DocumentReleaseCompiler(source),
+    estimator: new EngineImpactEstimator(source, hasher),
+    evidence: database.ok ? new DbEvidenceStore(database.db) : new UnavailableEvidenceStore(),
+    fileParser: new ReferencePriceFileParser(),
+    // 2026-09-29 결정(D1)에 따라 작성자도 승인할 수 있다. 분리가 필요하면 이 값을 true로 바꾼다.
+    requireSeparateApprover: false,
+    ...(database.ok
+      ? { idempotency: { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher } }
       : {}),
   }
 }

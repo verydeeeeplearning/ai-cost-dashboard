@@ -36,5 +36,6 @@ export interface AuditListQuery {
 }
 
 export interface AuditReader {
-  list(organizationId: string, query: AuditListQuery): Promise<readonly AuditEvent[]>
+  /** organizationId가 null이면 조직이 없는 공개 가격·플랫폼 감사를 읽는다. */
+  list(organizationId: string | null, query: AuditListQuery): Promise<readonly AuditEvent[]>
 }

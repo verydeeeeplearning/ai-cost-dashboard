@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { config } from '@/proxy'
 
-const matcher = new RegExp(`^${config.matcher}$`)
+const patterns = (Array.isArray(config.matcher) ? config.matcher : [config.matcher]).map(
+  (pattern: string) => new RegExp(`^${pattern}$`),
+)
+const matches = (path: string) => patterns.some((pattern) => pattern.test(path))
 
 describe('Clerk Proxy 경로 범위', () => {
   it('보호 API 경로를 포함한다', () => {
@@ -17,7 +20,24 @@ describe('Clerk Proxy 경로 범위', () => {
       '/api/public-links/00000000-0000-4000-8000-000000000501/revoke',
       '/api/optimization-experiments',
     ]) {
-      expect(matcher.test(path), path).toBe(true)
+      expect(matches(path), path).toBe(true)
+    }
+  })
+
+  it('가격 관리·근거·감사·수동 입력 경로를 보호 경로에 포함한다', () => {
+    for (const path of [
+      '/api/catalog/change-sets',
+      '/api/catalog/change-sets/00000000-0000-4000-8000-000000000601',
+      '/api/catalog/change-sets/00000000-0000-4000-8000-000000000601/approve',
+      '/api/catalog/evidence/00000000-0000-4000-8000-000000000701/summary',
+      '/api/catalog/evidence/00000000-0000-4000-8000-000000000701/file',
+      '/api/catalog/audit',
+      '/api/catalog/releases/pub-20260930-abc/withdraw',
+      '/api/ingestion/sources',
+      '/api/ingestion/imports',
+      '/api/ingestion/runs/00000000-0000-4000-8000-000000000801',
+    ]) {
+      expect(matches(path), path).toBe(true)
     }
   })
 
@@ -26,13 +46,15 @@ describe('Clerk Proxy 경로 범위', () => {
       '/api/health',
       '/api/catalog/current',
       '/api/catalog/models',
+      '/api/catalog/releases',
+      '/api/catalog/releases/2026-06-workbook',
       '/api/shared-revision',
       '/api/webhooks/clerk',
       '/',
       '/mix',
       '/sign-in',
     ]) {
-      expect(matcher.test(path), path).toBe(false)
+      expect(matches(path), path).toBe(false)
     }
   })
 })

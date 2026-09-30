@@ -125,4 +125,43 @@ describe('normalizePriceRow', () => {
     expect(candidate.payload).toMatchObject({ rate: '1,000', dimension: 'per_image' })
     expect(candidate.issues.map((issue) => issue.field)).toEqual(['dimension', 'rate'])
   })
+
+  it('틀린 종료일, 너무 긴 금액, 틀린 문맥 길이와 약정 개월은 발행을 막고, 지정한 선택지 ID를 유지한다', () => {
+    // Arrange
+    const invalid = rowOf({
+      optionId: 'native-api-gpt-5-4',
+      effectiveUntil: '2026-13-01',
+      rate: '1'.repeat(60),
+      contextUntil: '0',
+      commitmentMonths: '0',
+    })
+    const openStart = rowOf({ contextUntil: '128000', effectiveUntil: '2026-12-31' })
+
+    // Act
+    const candidate = normalizePriceRow(invalid)
+    const ranged = normalizePriceRow(openStart)
+
+    // Assert
+    expect(codes(invalid)).toEqual([
+      'blocking:INVALID_DECIMAL',
+      'blocking:INVALID_DATE',
+      'blocking:PRICE_CONDITION_UNSUPPORTED',
+      'blocking:PRICE_CONDITION_UNSUPPORTED',
+    ])
+    expect(candidate.issues.map((issue) => issue.field)).toEqual([
+      'rate',
+      'effectiveUntil',
+      'contextUntil',
+      'commitmentMonths',
+    ])
+    expect(candidate.payload).toMatchObject({
+      optionId: 'native-api-gpt-5-4',
+      effectiveUntil: '2026-13-01',
+    })
+    expect(ranged.payload.conditions).toEqual({ contextTokens: { from: 0, until: 128000 } })
+    expect(ranged.payload.effectiveUntil).toBe('2026-12-31')
+    expect(normalizePriceRow(rowOf({ contextFrom: '1e3' })).issues).toEqual([
+      { code: 'PRICE_CONDITION_UNSUPPORTED', severity: 'blocking', field: 'contextFrom' },
+    ])
+  })
 })
