@@ -21,6 +21,8 @@ import {
   type PreparedReferenceFile,
 } from '@/application/platform/use-cases/catalog/import-reference-file'
 import { IngestionQueries } from '@/application/platform/use-cases/catalog/ingestion-queries'
+import { ScheduledCheckQueries } from '@/application/platform/use-cases/catalog/scheduled-check-queries'
+import type { ScheduledCheckStore } from '@/application/platform/ports/scheduled-checks'
 import { ReadEvidence } from '@/application/platform/use-cases/catalog/read-evidence'
 import { AppendChangeSetRevision } from '@/application/platform/use-cases/publication/append-change-set-revision'
 import {
@@ -77,6 +79,7 @@ export type CatalogManagementRouteId =
   | 'I1'
   | 'I3'
   | 'I4'
+  | 'I7'
 
 export interface CatalogManagementDependencies extends MutationRouteDependencies<CatalogTransactionalPorts> {
   readonly unitOfWork: UnitOfWork<CatalogTransactionalPorts>
@@ -88,6 +91,8 @@ export interface CatalogManagementDependencies extends MutationRouteDependencies
   readonly fileParser: ReferenceFileParser
   /** 수집 가능 여부(I1)를 판단하는 커넥터 목록이다. 없으면 모든 출처를 수집할 수 없는 것으로 표시한다. */
   readonly connectors?: SourceConnectorResolver
+  /** 예약 확인 결과(I7)의 저장소다(2D 7-4). 없으면 I7이 503이다. */
+  readonly scheduledChecks?: ScheduledCheckStore
   /** 작성자와 승인자의 분리(D1)다. 2026-09-29 결정의 기본값은 false다. */
   readonly requireSeparateApprover: boolean
 }
@@ -217,6 +222,7 @@ export function createCatalogManagementRoutes(
   const uow = dependencies.unitOfWork
   const catalog = new CatalogQueries(uow)
   const ingestion = new IngestionQueries(uow, dependencies.connectors)
+  const scheduledChecks = new ScheduledCheckQueries(dependencies.scheduledChecks)
   const evidence = new ReadEvidence({ evidence: dependencies.evidence, unitOfWork: uow })
   const create = new CreateChangeSet(dependencies)
   const append = new AppendChangeSetRevision(dependencies)
@@ -502,6 +508,11 @@ export function createCatalogManagementRoutes(
     I4: get('/api/ingestion/runs/:runId', async (context, ctx) => ({
       status: 200,
       body: await ingestion.getRun(context, param(ctx, 'runId')),
+    })),
+    I7: get('/api/ingestion/checks', async (context) => ({
+      status: 200,
+      body: await scheduledChecks.latest(context),
+      headers: { 'Cache-Control': 'no-store' },
     })),
   }
 }

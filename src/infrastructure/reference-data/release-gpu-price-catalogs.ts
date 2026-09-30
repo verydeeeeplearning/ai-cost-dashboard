@@ -1,5 +1,5 @@
 import type { GpuPriceCatalogRepository } from '@/application/ports/gpu-price-catalog-repository'
-import type { PublishedGpuPriceReader } from '@/application/platform/ports/published-gpu-prices'
+import type { PublishedPriceReader } from '@/application/platform/ports/published-prices'
 import type { GpuPriceCatalog } from '@/application/reference-data/gpu-price-catalog'
 import {
   gpuPriceEntriesOf,
@@ -47,7 +47,7 @@ export function gpuPriceCatalogDocumentOf(catalog: GpuPriceCatalog): GpuPriceCat
 }
 
 export interface ReleaseGpuPriceCatalogDependencies {
-  readonly reader: PublishedGpuPriceReader
+  readonly reader: PublishedPriceReader
   /** 교체 대상인 번들 GPU 가격 목록이다. 기본값은 번들 최신 목록이다. */
   readonly bundled?: GpuPriceCatalogRepository
 }
@@ -91,7 +91,7 @@ export class ReleaseGpuPriceCatalogs {
     catalogId: string,
     releaseId: string,
   ): Promise<GpuPriceCatalogDocument | null> {
-    const release = await this.dependencies.reader.releaseGpuPrices(releaseId)
+    const release = await this.dependencies.reader.releasePrices(releaseId, ['gpu_hour'])
     if (release === null) return null
     const date = release.publishedAt.slice(0, 10)
     const catalog = mergeReleaseGpuPrices(

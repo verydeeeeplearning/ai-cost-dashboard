@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { normalizePriceRow } from '@/application/platform/catalog/normalize-price-record'
-import { DbPublishedGpuPriceReader } from '@/infrastructure/db/repositories/published-gpu-price-reader'
+import { DbPublishedPriceReader } from '@/infrastructure/db/repositories/published-price-reader'
 import { DbPublishedBenchmarkReader } from '@/infrastructure/db/repositories/published-benchmark-reader'
 import { createServerContainer } from '@/infrastructure/config/server-container'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
@@ -73,7 +73,7 @@ describe('GPU 시간 가격의 발행과 GPU 가격 목록(2D 7-3)', () => {
       fixture.candidateInput(0),
     ])
     const catalogId = `gpu-prices-release-${result.releaseId}`
-    const reader = new DbPublishedGpuPriceReader(fixture.database.db)
+    const reader = new DbPublishedPriceReader(fixture.database.db)
     const container = createServerContainer(
       { DATABASE_URL: 'postgresql://postgres@localhost:5433/postgres?sslmode=disable' },
       { database: fixture.database.db, log: () => undefined },
@@ -87,8 +87,8 @@ describe('GPU 시간 가격의 발행과 GPU 가격 목록(2D 7-3)', () => {
     })
 
     // Act
-    const release = await reader.releaseGpuPrices(result.releaseId)
-    const base = await reader.releaseGpuPrices(THROUGHPUT_BASE_RELEASE)
+    const release = await reader.releasePrices(result.releaseId, ['gpu_hour'])
+    const base = await reader.releasePrices(THROUGHPUT_BASE_RELEASE, ['gpu_hour'])
     const current = await callRoute(
       createCurrentCatalogRoute(container),
       new Request(`${ORIGIN}/api/catalog/current`),
@@ -108,7 +108,7 @@ describe('GPU 시간 가격의 발행과 GPU 가격 목록(2D 7-3)', () => {
       release?.prices.map(({ provider, rate, conditions }) => [provider, rate, conditions]),
     ).toEqual([['AWS', '48', { billingPeriod: 'hour', gpusPerUnit: 8 }]])
     expect(base?.prices).toEqual([])
-    expect(await reader.releaseGpuPrices('pub-unknown')).toBeNull()
+    expect(await reader.releasePrices('pub-unknown', ['gpu_hour'])).toBeNull()
     expect(current.body).toMatchObject({ data: { gpuPriceCatalogId: catalogId } })
     expect(k5.status).toBe(200)
     expect(k5.headers.get('cache-control')).toBe('public, max-age=31536000, immutable')

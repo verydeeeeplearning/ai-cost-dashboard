@@ -100,14 +100,14 @@ function providerSlugOf(provider: string): string {
 }
 
 /**
- * 모델 이름의 비교 표기다. 경로의 마지막 부분만 사용하고('openai/gpt-oss-120b'는 'gpt-oss-120b'), Bedrock의 제작사
- * 접두어('openai.')를 지운 뒤, 영문 소문자와 숫자 외의 글자를 '-'로 바꾼다. 따라서 'claude-opus-5.5'와
+ * 모델 이름의 비교 표기다. 경로의 마지막 부분만 사용하고('openai/gpt-oss-120b'는 'gpt-oss-120b'), Bedrock의 추론
+ * 범위와 제작사 접두어('global.anthropic.')를 지운 뒤, 영문 소문자와 숫자 외의 글자를 '-'로 바꾼다. 따라서 'claude-opus-5.5'와
  * 'claude-opus-5-5'는 같은 모델이다.
  */
 function modelSlugOf(model: string): string {
   const last = model.slice(model.lastIndexOf('/') + 1).toLowerCase()
   return last
-    .replace(/^[a-z][a-z0-9-]*\.(?=[a-z])/, '')
+    .replace(/^(?:[a-z][a-z0-9-]*\.(?=[a-z]))+/, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 }
@@ -121,6 +121,18 @@ export function crossCheckKeyOf(
   return `${providerSlugOf(provider)}|${modelSlugOf(model)}|${dimension}`
 }
 
+/** 해석할 수 있는 양의 단가다. 지수 표기나 소수점 12자리를 넘는 값처럼 해석할 수 없으면 null이다. */
+function rateOf(text: string): Decimal | null {
+  try {
+    const rate = Decimal.parse(text)
+    return rate.isPositive() ? rate : null
+  } catch {
+    return null
+  }
+}
+
+const modelPartOf = (key: string) => key.slice(key.indexOf('|') + 1)
+
 const byKey = <T extends { readonly key: string }>(left: T, right: T) =>
   left.key < right.key ? -1 : left.key > right.key ? 1 : 0
 
@@ -128,7 +140,8 @@ const byKey = <T extends { readonly key: string }>(left: T, right: T) =>
  * 1차 출처 가격과 집계기 가격을 비교한다(2D 7-4). 먼저 1차 값이 있는 항목은 집계기 값마다 가장 가까운 1차 값(지역이
  * 여러 개인 경우)과 비교해, 차이가 허용 범위(20%)를 넘으면 경고한다. 다음으로 1차 값이 없는 항목은 서로 다른 집계기
  * 2곳 이상이 같은 값을 기록했을 때만 집계기 기준 가격으로 기록하고, 같은 값이 없으면 수동 확인 대상으로 기록한다.
- * 집계기 1곳만 기록한 항목은 비교 근거가 부족하므로 기록하지 않는다.
+ * 이때 1차 가격이 있는 모델(다른 공급업체의 1차 가격 포함)만 기록하므로, 대시보드가 다루지 않는 모델은 제외한다.
+ * 또한 집계기 1곳만 기록한 항목은 비교 근거가 부족하므로 기록하지 않는다.
  */
 export function crossCheckAggregatorPrices(
   primary: readonly CrossCheckPrice[],
@@ -138,18 +151,22 @@ export function crossCheckAggregatorPrices(
   const primaryByKey = new Map<string, { price: CrossCheckPrice; rate: Decimal }[]>()
   for (const price of primary) {
     const key = crossCheckKeyOf(price.provider, price.model, price.dimension)
-    const rate = Decimal.parse(price.rate)
-    if (!rate.isPositive()) continue
+    const rate = rateOf(price.rate)
+    if (rate === null) continue
     primaryByKey.set(key, [...(primaryByKey.get(key) ?? []), { price, rate }])
   }
+  // 모델·과금 항목(비교 키의 공급업체 뒤 부분)이다. 1차 가격이 있는 모델만 다른 공급업체의 집계기 값을 기록한다.
+  const pricedModels = new Set([...primaryByKey.keys()].map(modelPartOf))
   const warnings: AggregatorWarning[] = []
   const withoutPrimary = new Map<string, AggregatorObservation[]>()
   let compared = 0
   for (const observation of observations) {
     const key = crossCheckKeyOf(observation.provider, observation.model, observation.dimension)
-    const rate = Decimal.parse(observation.rate)
+    const rate = rateOf(observation.rate)
+    if (rate === null) continue
     const candidates = primaryByKey.get(key)
     if (candidates === undefined) {
+      if (!pricedModels.has(modelPartOf(key))) continue
       withoutPrimary.set(key, [...(withoutPrimary.get(key) ?? []), observation])
       continue
     }

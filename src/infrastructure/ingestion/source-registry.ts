@@ -193,6 +193,22 @@ const SOURCE_ENDPOINTS: Readonly<Record<string, SourceEndpoint>> = Object.freeze
     origin: INFERENCEX_ORIGIN,
     pathPrefixes: Object.freeze(['/api/v1/benchmarks']),
   }),
+  // 집계기 교차 검증(2D 7-4)의 요청 범위다. 집계기 값은 발행 후보를 만들지 않는다.
+  'models-dev-api': Object.freeze({
+    origin: 'https://models.dev',
+    pathPrefixes: Object.freeze(['/api.json']),
+    // 응답이 약 5.3MB이므로 기본 한도(5MiB) 대신 8MiB를 적용한다.
+    maxBytes: 8 * 1024 * 1024,
+  }),
+  'litellm-prices': Object.freeze({
+    origin: 'https://raw.githubusercontent.com',
+    pathPrefixes: Object.freeze(['/BerriAI/litellm/main/model_prices_and_context_window.json']),
+    maxBytes: 8 * 1024 * 1024,
+  }),
+  'shadeform-instance-types': Object.freeze({
+    origin: 'https://api.shadeform.ai',
+    pathPrefixes: Object.freeze(['/v1/instances/types']),
+  }),
 })
 
 /** 등록한 커넥터 종류의 요청 범위다. 등록하지 않은 종류는 null이다. */

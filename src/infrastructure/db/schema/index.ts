@@ -31,3 +31,4 @@ export {
   catalogChangeSetCandidates,
   referenceRevisionEvidence,
 } from './ingestion'
+export { scheduledChecks } from './scheduled-checks'

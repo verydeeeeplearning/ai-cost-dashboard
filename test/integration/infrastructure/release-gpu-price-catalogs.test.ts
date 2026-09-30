@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { PublishedGpuPriceReader } from '@/application/platform/ports/published-gpu-prices'
+import type { PublishedPriceReader } from '@/application/platform/ports/published-prices'
 import type { PriceRevision } from '@/domain/platform/catalog/price-revision'
 import { selectHardwarePrice } from '@/domain/services/gpu-price-selection'
 import { LATEST_GPU_PRICE_CATALOG_ID } from '@/infrastructure/reference-data/bundled-benchmarks'
@@ -43,12 +43,12 @@ const awsH100: PriceRevision = {
 function reader(
   current: string | null,
   prices: readonly PriceRevision[] = [awsH100],
-): PublishedGpuPriceReader & { calls: string[] } {
+): PublishedPriceReader & { calls: string[] } {
   const calls: string[] = []
   return {
     calls,
     currentPublicReleaseId: async () => current,
-    releaseGpuPrices: async (releaseId) => {
+    releasePrices: async (releaseId) => {
       calls.push(releaseId)
       return releaseId === RELEASE ? { publishedAt: '2026-09-30T01:00:00.000Z', prices } : null
     },

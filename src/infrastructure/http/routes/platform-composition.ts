@@ -14,6 +14,24 @@ import type { RouteHandler } from '@/infrastructure/http/route'
 import { CryptoIdGenerator, SystemClock } from '@/infrastructure/system/system-services'
 import { RegisteredSourceConnectors } from '@/infrastructure/ingestion/registered-source-connectors'
 import { DbPublishedBenchmarkReader } from '@/infrastructure/db/repositories/published-benchmark-reader'
+import { DbPublishedPriceReader } from '@/infrastructure/db/repositories/published-price-reader'
+import { DbScheduledCheckStore } from '@/infrastructure/db/repositories/scheduled-check-store'
+import {
+  CheckModelPerformanceSource,
+  RunAggregatorCrossCheck,
+} from '@/application/platform/use-cases/ingestion/scheduled-checks'
+import type { ScheduledCheck } from '@/application/platform/ports/scheduled-checks'
+import { EpochBenchmarkConnector } from '@/infrastructure/ingestion/epoch/connector'
+import {
+  createAggregatorFeeds,
+  INGESTION_GROUP_SCHEDULES,
+  sourceGroupOf,
+} from '@/infrastructure/ingestion/scheduled-groups'
+import {
+  LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID,
+  loadLatestModelPerformanceDocument,
+} from '@/infrastructure/reference-data/bundled-benchmarks'
+import type { IngestionGroupSettings } from './ingestion-api'
 import { createBenchmarkRoutes, type BenchmarkRouteId } from './benchmarks-api'
 import { createIngestionRoutes, type IngestionRouteId } from './ingestion-api'
 import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-input-parser'
@@ -213,6 +231,61 @@ async function unavailable(): Promise<never> {
   throw new PlatformError('PLATFORM_NOT_CONFIGURED')
 }
 
+/** 번들 최신 모델 성능 스냅숏의 원문 해시다. 스냅숏 JSON의 source.request.sha256을 읽는다. */
+async function bundledModelPerformanceSource() {
+  const document = (await loadLatestModelPerformanceDocument()) as {
+    source?: { request?: { sha256?: unknown } }
+  }
+  const sha256 = document.source?.request?.sha256
+  if (typeof sha256 !== 'string') throw new PlatformError('INTERNAL_ERROR')
+  return { snapshotId: LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID, sha256 }
+}
+
+/**
+ * 출처 그룹별 예약 작업의 구성이다(2D 7-4). 집계기 그룹은 수집 뒤 집계기 교차 검증을, 성능 그룹은 Epoch AI 성능 자료의
+ * 변경 확인을 실행한다. 두 확인 작업은 결과만 저장하고, 발행 후보를 만들지 않는다.
+ */
+function ingestionGroups(): IngestionGroupSettings {
+  const database = getDatabase(getServerContainer().config)
+  const clock = new SystemClock()
+  return {
+    names: INGESTION_GROUP_SCHEDULES.map(({ group }) => group),
+    groupOf: sourceGroupOf,
+    checks: (group): readonly ScheduledCheck[] => {
+      if (!database.ok) return []
+      const checks = new DbScheduledCheckStore(database.db)
+      if (group === 'aggregators')
+        return [
+          new RunAggregatorCrossCheck({
+            prices: new DbPublishedPriceReader(database.db),
+            feeds: createAggregatorFeeds(),
+            checks,
+            clock,
+          }),
+        ]
+      if (group === 'benchmarks')
+        return [
+          new CheckModelPerformanceSource({
+            source: {
+              fingerprint: async () => {
+                const { request } = await new EpochBenchmarkConnector().getBenchmarkData()
+                return {
+                  sha256: request.sha256,
+                  bytes: request.bytes,
+                  retrievedAt: request.retrievedAt,
+                }
+              },
+            },
+            bundled: bundledModelPerformanceSource,
+            checks,
+            clock,
+          }),
+        ]
+      return []
+    },
+  }
+}
+
 let ingestionRoutes: ReturnType<typeof createIngestionRoutes> | null = null
 /**
  * 수집 실행·재개·일일 예약 수집 경로(I2, I5, I6)의 구성이다. 예약 수집은 CRON_SECRET이 있고, Production 배포이며,
@@ -228,6 +301,7 @@ export function ingestionRoute(id: IngestionRouteId): RouteHandler {
         production: process.env.VERCEL_ENV === 'production',
         enabled: process.env.INGESTION_CRON_ENABLED === 'true',
       },
+      groups: ingestionGroups(),
     })
     return ingestionRoutes[id](request, context)
   }
@@ -257,6 +331,7 @@ function catalogDependencies() {
     evidence: database.ok ? new DbEvidenceStore(database.db) : new UnavailableEvidenceStore(),
     fileParser: new ReferencePriceFileParser(),
     connectors: new RegisteredSourceConnectors(),
+    ...(database.ok ? { scheduledChecks: new DbScheduledCheckStore(database.db) } : {}),
     // 2026-09-29 결정(D1)에 따라 작성자도 승인할 수 있다. 분리가 필요하면 이 값을 true로 바꾼다.
     requireSeparateApprover: false,
     ...(database.ok

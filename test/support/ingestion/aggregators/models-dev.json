@@ -1,0 +1,755 @@
+{
+ "deepinfra": {
+  "id": "deepinfra",
+  "env": [
+   "DEEPINFRA_API_KEY"
+  ],
+  "npm": "@ai-sdk/deepinfra",
+  "name": "Deep Infra",
+  "doc": "https://deepinfra.com/models",
+  "models": {
+   "meta-llama/Llama-3.3-70B-Instruct-Turbo": {
+    "id": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "name": "Llama 3.3 70B Turbo",
+    "description": "Compact Llama instruction model for fast chat and local deployment",
+    "family": "llama",
+    "attachment": false,
+    "reasoning": false,
+    "tool_call": true,
+    "structured_output": true,
+    "release_date": "2024-12-06",
+    "last_updated": "2024-12-06",
+    "modalities": {
+     "input": [
+      "text"
+     ],
+     "output": [
+      "text"
+     ]
+    },
+    "open_weights": true,
+    "limit": {
+     "context": 131072,
+     "output": 16384
+    },
+    "cost": {
+     "input": 0.1,
+     "output": 0.32
+    }
+   },
+   "deepseek-ai/DeepSeek-V3.1": {
+    "id": "deepseek-ai/DeepSeek-V3.1",
+    "name": "DeepSeek-V3.1",
+    "description": "Hybrid-reasoning DeepSeek model with thinking and non-thinking modes",
+    "family": "deepseek",
+    "attachment": false,
+    "reasoning": true,
+    "reasoning_options": [
+     {
+      "type": "toggle"
+     }
+    ],
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "release_date": "2025-08-21",
+    "last_updated": "2025-08-21",
+    "modalities": {
+     "input": [
+      "text"
+     ],
+     "output": [
+      "text"
+     ]
+    },
+    "open_weights": true,
+    "limit": {
+     "context": 163840,
+     "output": 8192
+    },
+    "cost": {
+     "input": 0.25,
+     "output": 0.95,
+     "cache_read": 0.13
+    },
+    "canonical_model_id": "deepseek/deepseek-v3.1"
+   },
+   "openai/gpt-oss-120b": {
+    "id": "openai/gpt-oss-120b",
+    "name": "GPT OSS 120B",
+    "description": "Open-weight GPT model for self-hosted reasoning and instruction-following workloads",
+    "family": "gpt-oss",
+    "attachment": false,
+    "reasoning": true,
+    "reasoning_options": [
+     {
+      "type": "effort",
+      "values": [
+       "low",
+       "medium",
+       "high"
+      ]
+     }
+    ],
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "release_date": "2025-08-05",
+    "last_updated": "2025-08-05",
+    "modalities": {
+     "input": [
+      "text"
+     ],
+     "output": [
+      "text"
+     ]
+    },
+    "open_weights": true,
+    "limit": {
+     "context": 131072,
+     "output": 16384
+    },
+    "cost": {
+     "input": 0.037,
+     "output": 0.17
+    }
+   }
+  }
+ },
+ "cerebras": {
+  "id": "cerebras",
+  "env": [
+   "CEREBRAS_API_KEY"
+  ],
+  "npm": "@ai-sdk/cerebras",
+  "name": "Cerebras",
+  "doc": "https://inference-docs.cerebras.ai/models/overview",
+  "models": {
+   "gpt-oss-120b": {
+    "id": "gpt-oss-120b",
+    "name": "GPT OSS 120B",
+    "description": "Open GPT reasoning model for self-hosted agents and controllable deployments",
+    "family": "gpt-oss",
+    "attachment": false,
+    "reasoning": true,
+    "reasoning_options": [
+     {
+      "type": "effort",
+      "values": [
+       "low",
+       "medium",
+       "high"
+      ]
+     }
+    ],
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "release_date": "2025-08-05",
+    "last_updated": "2026-06-10",
+    "modalities": {
+     "input": [
+      "text"
+     ],
+     "output": [
+      "text"
+     ]
+    },
+    "open_weights": true,
+    "limit": {
+     "context": 131072,
+     "output": 40960
+    },
+    "cost": {
+     "input": 0.35,
+     "output": 0.75
+    },
+    "canonical_model_id": "openai/gpt-oss-120b"
+   }
+  }
+ },
+ "anthropic": {
+  "id": "anthropic",
+  "env": [
+   "ANTHROPIC_API_KEY"
+  ],
+  "npm": "@ai-sdk/anthropic",
+  "name": "Anthropic",
+  "doc": "https://docs.anthropic.com/en/docs/about-claude/models",
+  "models": {
+   "claude-opus-5-5": {
+    "id": "claude-opus-5-5",
+    "name": "Claude Opus 5.5",
+    "description": "Claude model for long-running agentic coding and knowledge work",
+    "family": "claude-opus",
+    "attachment": true,
+    "reasoning": true,
+    "reasoning_options": [
+     {
+      "type": "effort",
+      "values": [
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ]
+     }
+    ],
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": false,
+    "knowledge": "2026-06",
+    "release_date": "2026-09-22",
+    "last_updated": "2026-09-22",
+    "modalities": {
+     "input": [
+      "text",
+      "image",
+      "pdf"
+     ],
+     "output": [
+      "text"
+     ]
+    },
+    "open_weights": false,
+    "limit": {
+     "context": 1000000,
+     "output": 128000
+    },
+    "experimental": {
+     "modes": {
+      "fast": {
+       "cost": {
+        "input": 8,
+        "output": 40,
+        "cache_read": 0.4,
+        "cache_write": 10
+       },
+       "provider": {
+        "body": {
+         "speed": "fast"
+        },
+        "headers": {
+         "anthropic-beta": "fast-mode-2026-02-01"
+        }
+       }
+      }
+     }
+    },
+    "cost": {
+     "input": 4,
+     "output": 20,
+     "cache_read": 0.2,
+     "cache_write": 5
+    },
+    "canonical_model_id": "anthropic/claude-opus-5-5"
+   },
+   "claude-opus-5": {
+    "id": "claude-opus-5",
+    "name": "Claude Opus 5",
+    "description": "Strongest Claude Opus model for coding, agents, and professional work",
+    "family": "claude-opus",
+    "attachment": true,
+    "reasoning": true,
+    "reasoning_options": [
+     {
+      "type": "effort",
+      "values": [
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ]
+     }
+    ],
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": false,
+    "knowledge": "2026-05",
+    "release_date": "2026-07-24",
+    "last_updated": "2026-07-24",
+    "modalities": {
+     "input": [
+      "text",
+      "image",
+      "pdf"
+     ],
+     "output": [
+      "text"
+     ]
+    },
+    "open_weights": false,
+    "limit": {
+     "context": 1000000,
+     "output": 128000
+    },
+    "experimental": {
+     "modes": {
+      "fast": {
+       "cost": {
+        "input": 10,
+        "output": 50,
+        "cache_read": 1,
+        "cache_write": 12.5
+       },
+       "provider": {
+        "body": {
+         "speed": "fast"
+        },
+        "headers": {
+         "anthropic-beta": "fast-mode-2026-02-01"
+        }
+       }
+      }
+     }
+    },
+    "cost": {
+     "input": 5,
+     "output": 25,
+     "cache_read": 0.5,
+     "cache_write": 6.25
+    },
+    "canonical_model_id": "anthropic/claude-opus-5"
+   }
+  }
+ },
+ "groq": {
+  "id": "groq",
+  "env": [
+   "GROQ_API_KEY"
+  ],
+  "npm": "@ai-sdk/groq",
+  "name": "Groq",
+  "doc": "https://console.groq.com/docs/models",
+  "models": {
+   "llama-3.3-70b-versatile": {
+    "id": "llama-3.3-70b-versatile",
+    "name": "Llama 3.3 70B",
+    "description": "Open Llama instruction model for multilingual chat, reasoning, and coding",
+    "family": "llama",
+    "attachment": false,
+    "reasoning": false,
+    "tool_call": true,
+    "temperature": true,
+    "knowledge": "2023-12",
+    "release_date": "2024-12-06",
+    "last_updated": "2024-12-06",
+    "modalities": {
+     "input": [
+      "text"
+     ],
+     "output": [
+      "text"
+     ]
+    },
+    "open_weights": true,
+    "limit": {
+     "context": 131072,
+     "output": 32768
+    },
+    "cost": {
+     "input": 0.59,
+     "output": 0.79
+    }
+   },
+   "openai/gpt-oss-120b": {
+    "id": "openai/gpt-oss-120b",
+    "name": "GPT OSS 120B",
+    "description": "Open GPT reasoning model for self-hosted agents and controllable deployments",
+    "family": "gpt-oss",
+    "attachment": false,
+    "reasoning": true,
+    "reasoning_options": [
+     {
+      "type": "effort",
+      "values": [
+       "low",
+       "medium",
+       "high"
+      ]
+     }
+    ],
+    "tool_call": true,
+    "structured_output": true,
+    "temperature": true,
+    "release_date": "2025-08-05",
+    "last_updated": "2025-10-21",
+    "modalities": {
+     "input": [
+      "text"
+     ],
+     "output": [
+      "text"
+     ]
+    },
+    "open_weights": true,
+    "limit": {
+     "context": 131072,
+     "output": 65536
+    },
+    "cost": {
+     "input": 0.15,
+     "output": 0.6,
+     "cache_read": 0.075
+    },
+    "canonical_model_id": "openai/gpt-oss-120b"
+   }
+  }
+ },
+ "togetherai": {
+  "id": "togetherai",
+  "env": [
+   "TOGETHER_API_KEY"
+  ],
+  "npm": "@ai-sdk/togetherai",
+  "name": "Together AI",
+  "doc": "https://docs.together.ai/docs/serverless-models",
+  "models": {
+   "meta-llama/Llama-3.3-70B-Instruct-Turbo": {
+    "id": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+    "name": "Llama 3.3 70B",
+    "description": "Compact Llama instruction model for fast chat and local deployment",
+    "family": "llama",
+    "attachment": false,
+    "reasoning": false,
+    "tool_call": true,
+    "temperature": true,
+    "knowledge": "2023-12",
+    "release_date": "2024-12-06",
+    "last_updated": "2026-07-02",
+    "modalities": {
+     "input": [
+      "text"
+     ],
+     "output": [
+      "text"
+     ]
+    },
+    "open_weights": true,
+    "limit": {
+     "context": 131072,
+     "output": 131072
+    },
+    "cost": {
+     "input": 1.04,
+     "output": 1.04
+    }
+   },
+   "openai/gpt-oss-120b": {
+    "id": "openai/gpt-oss-120b",
+    "name": "GPT OSS 120B",
+    "description": "Open-weight GPT model for self-hosted reasoning and instruction-following workloads",
+    "family": "gpt-oss",
+    "attachment": false,
+    "reasoning": true,
+    "reasoning_options": [
+     {
+      "type": "effort",
+      "values": [
+       "low",
+       "medium",
+       "high"
+      ]
+     }
+    ],
+    "tool_call": true,
+    "temperature": true,
+    "knowledge": "2025-08",
+    "release_date": "2025-08-05",
+    "last_updated": "2025-08-05",
+    "modalities": {
+     "input": [
+      "text"
+     ],
+     "output": [
+      "text"
+     ]
+    },
+    "open_weights": true,
+    "limit": {
+     "context": 131072,
+     "output": 131072
+    },
+    "cost": {
+     "input": 0.15,
+     "output": 0.6
+    }
+   }
+  }
+ },
+ "fireworks-ai": {
+  "id": "fireworks-ai",
+  "env": [
+   "FIREWORKS_API_KEY"
+  ],
+  "npm": "@ai-sdk/openai-compatible",
+  "api": "https://api.fireworks.ai/inference/v1/",
+  "name": "Fireworks AI",
+  "doc": "https://fireworks.ai/docs/",
+  "models": {
+   "accounts/fireworks/models/gpt-oss-120b": {
+    "id": "accounts/fireworks/models/gpt-oss-120b",
+    "name": "GPT OSS 120B",
+    "description": "Open-weight GPT model for self-hosted reasoning and instruction-following workloads",
+    "family": "gpt-oss",
+    "attachment": false,
+    "reasoning": true,
+    "reasoning_options": [
+     {
+      "type": "effort",
+      "values": [
+       "low",
+       "medium",
+       "high"
+      ]
+     }
+    ],
+    "tool_call": true,
+    "temperature": true,
+    "release_date": "2025-08-05",
+    "last_updated": "2026-06-16",
+    "modalities": {
+     "input": [
+      "text"
+     ],
+     "output": [
+      "text"
+     ]
+    },
+    "open_weights": true,
+    "limit": {
+     "context": 131072,
+     "output": 32768
+    },
+    "experimental": {
+     "modes": {
+      "priority": {
+       "cost": {
+        "input": 0.18,
+        "output": 0.72,
+        "cache_read": 0.018
+       },
+       "provider": {
+        "body": {
+         "service_tier": "priority"
+        }
+       }
+      }
+     }
+    },
+    "cost": {
+     "input": 0.15,
+     "output": 0.6,
+     "cache_read": 0.015
+    }
+   }
+  }
+ },
+ "amazon-bedrock": {
+  "id": "amazon-bedrock",
+  "env": [
+   "AWS_ACCESS_KEY_ID",
+   "AWS_SECRET_ACCESS_KEY",
+   "AWS_REGION",
+   "AWS_BEARER_TOKEN_BEDROCK"
+  ],
+  "npm": "@ai-sdk/amazon-bedrock",
+  "name": "Amazon Bedrock",
+  "doc": "https://docs.aws.amazon.com/bedrock/latest/userguide/models-supported.html",
+  "models": {
+   "global.anthropic.claude-opus-5-5": {
+    "id": "global.anthropic.claude-opus-5-5",
+    "name": "Claude Opus 5.5 (Global)",
+    "description": "Claude model for long-running agentic coding and knowledge work",
+    "family": "claude-opus",
+    "attachment": true,
+    "reasoning": true,
+    "reasoning_options": [
+     {
+      "type": "effort",
+      "values": [
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ]
+     }
+    ],
+    "tool_call": true,
+    "temperature": false,
+    "knowledge": "2026-06",
+    "release_date": "2026-09-22",
+    "last_updated": "2026-09-22",
+    "modalities": {
+     "input": [
+      "text",
+      "image",
+      "pdf"
+     ],
+     "output": [
+      "text"
+     ]
+    },
+    "open_weights": false,
+    "limit": {
+     "context": 1000000,
+     "output": 128000
+    },
+    "cost": {
+     "input": 4,
+     "output": 20,
+     "cache_read": 0.2,
+     "cache_write": 5
+    },
+    "canonical_model_id": "anthropic/claude-opus-5-5"
+   },
+   "anthropic.claude-opus-5-5": {
+    "id": "anthropic.claude-opus-5-5",
+    "name": "Claude Opus 5.5",
+    "description": "Claude model for long-running agentic coding and knowledge work",
+    "family": "claude-opus",
+    "attachment": true,
+    "reasoning": true,
+    "reasoning_options": [
+     {
+      "type": "effort",
+      "values": [
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ]
+     }
+    ],
+    "tool_call": true,
+    "temperature": false,
+    "knowledge": "2026-06",
+    "release_date": "2026-09-22",
+    "last_updated": "2026-09-22",
+    "modalities": {
+     "input": [
+      "text",
+      "image",
+      "pdf"
+     ],
+     "output": [
+      "text"
+     ]
+    },
+    "open_weights": false,
+    "limit": {
+     "context": 1000000,
+     "output": 128000
+    },
+    "cost": {
+     "input": 4,
+     "output": 20,
+     "cache_read": 0.2,
+     "cache_write": 5
+    },
+    "canonical_model_id": "anthropic/claude-opus-5-5"
+   },
+   "jp.anthropic.claude-opus-5-5": {
+    "id": "jp.anthropic.claude-opus-5-5",
+    "name": "Claude Opus 5.5 (JP)",
+    "description": "Claude model for long-running agentic coding and knowledge work",
+    "family": "claude-opus",
+    "attachment": true,
+    "reasoning": true,
+    "reasoning_options": [
+     {
+      "type": "effort",
+      "values": [
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ]
+     }
+    ],
+    "tool_call": true,
+    "temperature": false,
+    "knowledge": "2026-06",
+    "release_date": "2026-09-22",
+    "last_updated": "2026-09-22",
+    "modalities": {
+     "input": [
+      "text",
+      "image",
+      "pdf"
+     ],
+     "output": [
+      "text"
+     ]
+    },
+    "open_weights": false,
+    "limit": {
+     "context": 1000000,
+     "output": 128000
+    },
+    "cost": {
+     "input": 4.4,
+     "output": 22,
+     "cache_read": 0.22,
+     "cache_write": 5.5
+    },
+    "canonical_model_id": "anthropic/claude-opus-5-5"
+   },
+   "au.anthropic.claude-opus-5": {
+    "id": "au.anthropic.claude-opus-5",
+    "name": "Claude Opus 5 (AU)",
+    "description": "Strongest Claude Opus model for coding, agents, and professional work",
+    "family": "claude-opus",
+    "attachment": true,
+    "reasoning": true,
+    "reasoning_options": [
+     {
+      "type": "toggle"
+     },
+     {
+      "type": "effort",
+      "values": [
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ]
+     }
+    ],
+    "tool_call": true,
+    "temperature": false,
+    "knowledge": "2026-05",
+    "release_date": "2026-07-24",
+    "last_updated": "2026-07-24",
+    "modalities": {
+     "input": [
+      "text",
+      "image",
+      "pdf"
+     ],
+     "output": [
+      "text"
+     ]
+    },
+    "open_weights": false,
+    "limit": {
+     "context": 1000000,
+     "output": 128000
+    },
+    "cost": {
+     "input": 5.5,
+     "output": 27.5,
+     "cache_read": 0.55,
+     "cache_write": 6.875
+    },
+    "canonical_model_id": "anthropic/claude-opus-5"
+   }
+  }
+ }
+}

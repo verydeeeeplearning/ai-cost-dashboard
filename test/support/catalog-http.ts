@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { DbEvidenceStore } from '@/infrastructure/db/repositories/db-evidence-store'
+import { DbScheduledCheckStore } from '@/infrastructure/db/repositories/scheduled-check-store'
 import { DbReleaseDocumentSource } from '@/infrastructure/db/repositories/release-document-source'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import {
@@ -25,6 +26,7 @@ function catalogRoutes(f: Fixture) {
     estimator: new EngineImpactEstimator(source, new Sha256Hasher()),
     evidence: new DbEvidenceStore(f.database.db),
     fileParser: new ReferencePriceFileParser(),
+    scheduledChecks: new DbScheduledCheckStore(f.database.db),
     requireSeparateApprover: false,
   })
 }

@@ -117,7 +117,7 @@ export function createServerContainer(
   const releaseGpuPrices =
     repositories === null
       ? null
-      : new ReleaseGpuPriceCatalogs({ reader: repositories.publishedGpuPrices })
+      : new ReleaseGpuPriceCatalogs({ reader: repositories.publishedPrices })
   const hardware = Object.freeze({
     benchmarks: releaseBenchmarks ?? createBundledBenchmarkRepository(),
     candidates: createBundledCandidateRepository(),

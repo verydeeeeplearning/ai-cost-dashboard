@@ -81,6 +81,11 @@ const MODEL_PERFORMANCE_LOADERS: SnapshotLoaders = {
     import('./model-benchmarks/2026-09-30-epoch.json').then((module) => module.default),
 }
 
+/** 번들 최신 모델 성능 스냅숏의 JSON 원문을 불러온다. 성능 자료 변경 확인(2D 7-4)이 원문 해시를 비교한다. */
+export function loadLatestModelPerformanceDocument(): Promise<unknown> {
+  return MODEL_PERFORMANCE_LOADERS[LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID]!()
+}
+
 /** 번들 모델 성능 저장소를 만든다. 스냅숏(약 15KB)은 모델 성능 화면에서 처음 조회할 때 불러온다. */
 export function createBundledModelPerformanceRepository(): JsonModelPerformanceRepository {
   return new JsonModelPerformanceRepository(

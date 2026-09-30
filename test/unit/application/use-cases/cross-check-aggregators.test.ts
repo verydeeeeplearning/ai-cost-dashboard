@@ -31,6 +31,9 @@ describe('집계기 교차 검증(2D 7-4, Test 7.10)', () => {
     expect(crossCheckKeyOf('AWS', 'gpt-oss-120b', 'input_token')).toBe(
       crossCheckKeyOf('bedrock', 'openai.gpt-oss-120b', 'input_token'),
     )
+    expect(crossCheckKeyOf('AWS', 'claude-opus-5-5', 'input_token')).toBe(
+      crossCheckKeyOf('amazon-bedrock', 'global.anthropic.claude-opus-5-5', 'input_token'),
+    )
     expect(crossCheckKeyOf('fireworks_ai', 'gpt-oss-120b', 'input_token')).toBe(
       crossCheckKeyOf('Fireworks', 'gpt-oss-120b', 'input_token'),
     )
@@ -84,6 +87,7 @@ describe('집계기 교차 검증(2D 7-4, Test 7.10)', () => {
 
   it('1차 출처가 없는 공급업체는 집계기 2곳 이상의 값이 같을 때만 집계기 기준 가격을 만든다', () => {
     // Arrange
+    const prices = [primary('Cerebras', 'llama-3.3-70b', '0.85')]
     const observations = [
       observed('litellm', 'together_ai', 'Llama-3.3-70B', '0.88'),
       observed('models-dev', 'togetherai', 'llama-3.3-70b', '0.880'),
@@ -94,7 +98,7 @@ describe('집계기 교차 검증(2D 7-4, Test 7.10)', () => {
     ]
 
     // Act
-    const report = crossCheckAggregatorPrices([], observations)
+    const report = crossCheckAggregatorPrices(prices, observations)
 
     // Assert
     expect(report.references).toEqual([
@@ -119,10 +123,41 @@ describe('집계기 교차 검증(2D 7-4, Test 7.10)', () => {
     ])
   })
 
+  it('해석할 수 없는 단가는 비교하지 않는다', () => {
+    // Act
+    const report = crossCheckAggregatorPrices(
+      [primary('Cerebras', 'gpt-oss-120b', '0.35')],
+      [
+        observed('litellm', 'cerebras', 'gpt-oss-120b', '0.04999999999999999'),
+        observed('models-dev', 'cerebras', 'gpt-oss-120b', '1e-7'),
+      ],
+    )
+
+    // Assert
+    expect(report.counts.compared).toBe(0)
+  })
+
+  it('1차 가격이 있는 모델만 기록하므로, 대시보드가 다루지 않는 모델의 집계기 값은 기록하지 않는다', () => {
+    // Act
+    const report = crossCheckAggregatorPrices(
+      [primary('Cerebras', 'gpt-oss-120b', '0.35')],
+      [
+        observed('litellm', 'aihubmix', 'claude-opus-5', '5'),
+        observed('models-dev', 'aihubmix', 'claude-opus-5', '5'),
+        observed('litellm', 'groq', 'llama-3.3-70b', '0.59'),
+        observed('models-dev', 'groq', 'llama-3.3-70b', '0.79'),
+      ],
+    )
+
+    // Assert
+    expect(report.references).toEqual([])
+    expect(report.unresolved).toEqual([])
+  })
+
   it('같은 집계기의 값이 여러 번 일치해도 집계기 1곳으로 센다', () => {
     // Act
     const report = crossCheckAggregatorPrices(
-      [],
+      [primary('Cerebras', 'llama-3.3-70b', '0.85')],
       [
         observed('litellm', 'groq', 'llama-3.3-70b', '0.59'),
         observed('litellm', 'groq', 'llama-3.3-70b', '0.59'),
@@ -139,8 +174,8 @@ describe('집계기 교차 검증(2D 7-4, Test 7.10)', () => {
       [primary('Cerebras', 'gpt-oss-120b', '0.35')],
       [
         observed('litellm', 'cerebras', 'gpt-oss-120b', '0.35'),
-        observed('litellm', 'groq', 'llama-3.3-70b', '0.59'),
-        observed('models-dev', 'groq', 'llama-3.3-70b', '0.59'),
+        observed('litellm', 'groq', 'gpt-oss-120b', '0.15'),
+        observed('models-dev', 'groq', 'gpt-oss-120b', '0.15'),
       ],
     )
 

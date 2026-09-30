@@ -1,7 +1,10 @@
 import type { Clock } from '@/application/ports/clock'
 import type { IngestionRunDto } from '@/application/platform/dtos/ingestion-run'
 import { PlatformError } from '@/application/platform/platform-errors'
-import type { IngestionRunRecord } from '@/application/platform/ports/ingestion'
+import type {
+  CatalogSourceRecord,
+  IngestionRunRecord,
+} from '@/application/platform/ports/ingestion'
 import type { SourceConnectorResolver } from '@/application/platform/ports/source-connector'
 import type {
   IngestionTransactionalPorts,
@@ -30,6 +33,13 @@ export interface DailyCollectionDto {
   readonly runs: readonly (IngestionRunDto & { readonly outcome: DailyRunOutcome })[]
 }
 
+export interface DailyCollectionOptions {
+  /** 수집할 출처를 고른다. 출처 그룹별 예약 작업(2D 7-4)이 사용하며, 생략하면 모든 자동 수집 출처다. */
+  readonly include?: (source: CatalogSourceRecord) => boolean
+  /** 요청 전체의 시간 예산이 끝나는 시각이다. 생략하면 시작 시각에 예산을 더한 시각이다. */
+  readonly deadline?: Date
+}
+
 export interface RunDailyCollectionDependencies {
   readonly unitOfWork: UnitOfWork<IngestionTransactionalPorts>
   readonly connectors: SourceConnectorResolver
@@ -49,12 +59,15 @@ export interface RunDailyCollectionDependencies {
 export class RunDailyCollection {
   constructor(private readonly dependencies: RunDailyCollectionDependencies) {}
 
-  async execute(context: RequestContext): Promise<DailyCollectionDto> {
+  async execute(
+    context: RequestContext,
+    options: DailyCollectionOptions = {},
+  ): Promise<DailyCollectionDto> {
     const { unitOfWork, connectors, create, clock } = this.dependencies
     const startedAt = new Date(clock.now())
-    const deadline = new Date(
-      startedAt.getTime() + (this.dependencies.budgetMs ?? INGESTION_TIME_BUDGET_MS),
-    )
+    const deadline =
+      options.deadline ??
+      new Date(startedAt.getTime() + (this.dependencies.budgetMs ?? INGESTION_TIME_BUDGET_MS))
     const date = context.now.toISOString().slice(0, 10)
     const { sources, unfinished } = await unitOfWork.run(async (tx) => ({
       sources: await tx.ingestion.listSources({ kind: 'public' }),
@@ -64,7 +77,10 @@ export class RunDailyCollection {
         UNFINISHED_LIMIT,
       ),
     }))
-    const collectable = sources.filter((source) => collectProblemOf(source, connectors) === null)
+    const include = options.include ?? (() => true)
+    const collectable = sources.filter(
+      (source) => include(source) && collectProblemOf(source, connectors) === null,
+    )
     const collectableIds = new Set(collectable.map((source) => source.id))
     const queue: IngestionRunDto[] = unfinished
       .filter((run) => collectableIds.has(run.sourceId))

@@ -28,7 +28,7 @@ values (gen_random_uuid(), 'price', 'public', 'openrouter-models', 'openrouter-m
 
 ## 일일 예약 수집
 
-예약 수집(I6, `GET /api/internal/ingestion/daily`)은 Vercel Cron이 매일 00:10 UTC(한국 시간 09:10)에 1회 호출한다. 먼저 미완료 실행(일부 완료, 대기, lease가 끝난 실행)을 오래된 순서로 재개하고, 다음으로 그날의 출처별 실행을 만든다. 같은 날짜의 실행 키가 이미 있으면, 새 실행을 만들지 않는다. 동시에 실행하는 출처는 2개이고, 전체 실행 시간 한도는 240초다.
+예약 수집(I6, `GET /api/internal/ingestion/daily`)은 Vercel Cron이 출처 그룹마다 매일 1회 호출한다(2D 7-4). 먼저 미완료 실행(일부 완료, 대기, lease가 끝난 실행)을 오래된 순서로 재개하고, 다음으로 그날의 출처별 실행을 만든다. 같은 날짜의 실행 키가 이미 있으면, 새 실행을 만들지 않는다. 동시에 실행하는 출처는 2개이고, 전체 실행 시간 한도는 240초다.
 
 | 조건                                                                   | 응답과 동작                          |
 | ---------------------------------------------------------------------- | ------------------------------------ |
@@ -37,7 +37,7 @@ values (gen_random_uuid(), 'price', 'public', 'openrouter-models', 'openrouter-m
 | Production이 아니거나 `INGESTION_CRON_ENABLED`가 `true`가 아니다       | 503, 수집하지 않는다                 |
 | 위 조건을 모두 충족한다                                                | 200, 실행별 결과를 반환한다          |
 
-따라서 미리보기 배포와 DB 복원 확인 배포는 같은 키를 받아도 수집하지 않는다. 적용 순서는 다음과 같다. 먼저 사용자가 Vercel에서 `CRON_SECRET`(32바이트 이상의 임의 값)과 `INGESTION_CRON_ENABLED=true`를 Production 환경에만 추가한다. 다음으로 `vercel.json`에 `{"path": "/api/internal/ingestion/daily", "schedule": "10 0 * * *"}`를 추가하고, 사용자 승인을 받아 main에 반영한다. 마지막으로 다음 날 가격 관리 화면의 출처·수집 탭에서 실행 결과를 확인한다.
+따라서 미리보기 배포와 DB 복원 확인 배포는 같은 키를 받아도 수집하지 않는다. 적용 순서는 다음과 같다. 먼저 사용자가 Vercel에서 `CRON_SECRET`(32바이트 이상의 임의 값)과 `INGESTION_CRON_ENABLED=true`를 Production 환경에만 추가한다. 다음으로 `vercel.json`에 출처 그룹별 예약 작업 4개를 추가하고, 사용자 승인을 받아 main에 반영한다. 그룹, 시각, 항목은 [출처 그룹별 예약 수집과 교차 검증 운영 절차](scheduled-ingestion.md)에 있다(2D 7-4). 마지막으로 다음 날 가격 관리 화면의 출처·수집 탭에서 실행 결과를 확인한다.
 
 ## 일일 조치
 
