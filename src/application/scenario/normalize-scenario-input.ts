@@ -99,6 +99,18 @@ function normalizeReferences(references: ReferenceSelectionInput): ReferenceSele
           compareKey(left.workloadId, right.workloadId) ||
           compareKey(left.revisionId, right.revisionId),
       ),
+    // 공급업체 가격 선택은 입력한 경우에만 포함하므로, 선택이 없는 기존 입력의 계산 키는 바뀌지 않는다(2D 7-5).
+    ...(references.vendorPriceSelections === undefined
+      ? {}
+      : {
+          vendorPriceSelections: references.vendorPriceSelections
+            .map(({ optionId, priceRevisionId }) => ({ optionId, priceRevisionId }))
+            .toSorted(
+              (left, right) =>
+                compareKey(left.optionId, right.optionId) ||
+                compareKey(left.priceRevisionId, right.priceRevisionId),
+            ),
+        }),
   }
 }
 

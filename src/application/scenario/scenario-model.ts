@@ -6,8 +6,10 @@ import type {
   ScenarioInput,
   ScenarioWorkloadInput,
   ThroughputSelectionInput,
+  VendorPriceSelectionInput,
   ThroughputSource,
 } from '@/application/dtos/scenario-input'
+import { withVendorPrice } from './vendor-price-selection'
 import type {
   BenchmarkHardware,
   BenchmarkSnapshot,
@@ -243,7 +245,7 @@ export function buildScenarioModel(
     throughput,
     options: Object.freeze([
       ...release.options.map((template) =>
-        optionOf(template, release, input.pricingCondition, throughput),
+        optionOf(template, release, input.pricingCondition, throughput, vendorPricesOf(input)),
       ),
       ...hardwareOptionsOf(input.hardwareOptions ?? [], {
         release,
@@ -273,7 +275,9 @@ export function releaseOptionsAt(
 ): readonly DeploymentOption[] {
   const throughput = throughputOf(input, release, {})
   return Object.freeze(
-    release.options.map((template) => optionOf(template, release, pricingCondition, throughput)),
+    release.options.map((template) =>
+      optionOf(template, release, pricingCondition, throughput, vendorPricesOf(input)),
+    ),
   )
 }
 
@@ -651,11 +655,17 @@ function baseThroughputOf(
   return { tokensPerGpuPerMonth: value, source, ...(sourceRef === undefined ? {} : { sourceRef }) }
 }
 
+/** 형식 5의 공급업체 가격 선택이다. 형식 1~4와 선택이 없는 입력은 빈 목록이다(2D 7-5). */
+function vendorPricesOf(input: ScenarioInput): readonly VendorPriceSelectionInput[] {
+  return input.references?.vendorPriceSelections ?? []
+}
+
 function optionOf(
   template: DeploymentOptionTemplate,
   release: ScopedRelease,
   pricingCondition: RentalPricingCondition,
   throughput: ScenarioThroughput,
+  vendorPrices: readonly VendorPriceSelectionInput[],
 ): DeploymentOption {
   const base = {
     id: template.id,
@@ -678,7 +688,9 @@ function optionOf(
     return createApiOption({
       ...base,
       channel: template.channel,
-      ...(template.priceSelection === undefined ? {} : { priceSelection: template.priceSelection }),
+      ...(template.priceSelection === undefined
+        ? {}
+        : { priceSelection: withVendorPrice(template.priceSelection, template.id, vendorPrices) }),
       pricing: {
         inputPerMillion,
         outputPerMillion,

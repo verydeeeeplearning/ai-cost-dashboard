@@ -60,6 +60,18 @@ export interface ThroughputSelectionInput {
   readonly utilization: string
 }
 
+/**
+ * API 대안에 고정한 공급업체 가격이다(2D 7-5). 대안의 발행 가격 선택에 있는 개정 1개를 가리키며, 계산은 그 개정의
+ * 공급업체·판매 경로·리전·시장 차원으로 입력·출력 단가를 해석한다. 선택이 없는 대안은 발행한 기본 조회 조건을 사용한다.
+ */
+export interface VendorPriceSelectionInput {
+  readonly optionId: string
+  readonly priceRevisionId: string
+}
+
+/** 공급업체 가격 선택의 최대 개수다. 대안 1개에 1개만 선택한다. */
+export const MAX_VENDOR_PRICE_SELECTIONS = 50
+
 /** 선택할 수 있는 환율 개정의 제공자다. ECB는 공개 수집 자료이고, organization은 조직의 수동 기준이다(2C 6-3). */
 export const FX_SELECTION_PROVIDERS = Object.freeze(['ECB', 'organization'] as const)
 export type FxSelectionProvider = (typeof FX_SELECTION_PROVIDERS)[number]
@@ -90,6 +102,8 @@ export interface ReferenceSelectionInput {
   /** 선택한 환율 개정의 값이다. exchangeRateRevisionId가 있을 때만 입력한다. */
   readonly exchangeRate?: FxSelectionInput
   readonly throughputSelections: readonly ThroughputSelectionInput[]
+  /** 대안별 공급업체 가격 선택이다. 생략하거나 비우면 모든 대안이 발행한 기본 가격을 사용한다. */
+  readonly vendorPriceSelections?: readonly VendorPriceSelectionInput[]
 }
 
 /** 하드웨어 대안의 호스팅 방식이다. 하드웨어 대안은 GPU 시간 단위의 임대이므로, 자체 구축(on_premise)은 없다. */

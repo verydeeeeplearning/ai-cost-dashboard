@@ -7,6 +7,7 @@ import {
   MAX_CURVE_ID_LENGTH,
   MAX_DECIMAL_TEXT_LENGTH,
   MAX_HARDWARE_OPTIONS,
+  MAX_VENDOR_PRICE_SELECTIONS,
   MAX_THROUGHPUT_CURVE_POINTS,
   REFERENCE_CONTRACT_POLICIES,
   REFERENCE_SCENARIO_SCHEMA_VERSION,
@@ -226,6 +227,10 @@ const referencesSchema = z.strictObject({
       }),
     )
     .max(200),
+  vendorPriceSelections: z
+    .array(z.strictObject({ optionId: identifier, priceRevisionId: referenceId }))
+    .max(MAX_VENDOR_PRICE_SELECTIONS)
+    .optional(),
 })
 const scenarioV5Schema = z.strictObject({
   schemaVersion: z.literal(REFERENCE_SCENARIO_SCHEMA_VERSION),

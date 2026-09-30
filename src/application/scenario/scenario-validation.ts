@@ -34,6 +34,7 @@ import { MAX_DAYS_PER_MONTH } from '@/domain/value-objects/units'
 import { decimalIssues, issue, oneOf, parseDecimal } from './field-issues'
 import { hardwareOptionIds, hardwareOptionIssues } from './hardware-option-issues'
 import { referenceSelectionIssues } from './reference-selection-issues'
+import { vendorPriceSelectionIssues } from './vendor-price-selection'
 import type { ScenarioModel } from './scenario-model'
 
 export { decimalIssues, issue, parseDecimal } from './field-issues'
@@ -76,6 +77,7 @@ export function validateScenarioFields(input: ScenarioInput, release: ScopedRele
     ...displayCurrencyIssues(input, release),
     ...hardwareOptionIssues(input, release),
     ...referenceSelectionIssues(input),
+    ...vendorPriceSelectionIssues(input, release),
     ...selectionShapeIssues(input, release, 'selection'),
     ...selectionShapeIssues(input, release, 'baselineSelection'),
   ]
