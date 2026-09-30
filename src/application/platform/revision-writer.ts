@@ -7,6 +7,11 @@ import {
   CalculateRevision,
   type CalculateRevisionDependencies,
 } from './calculation/calculate-revision'
+import {
+  resolveCalculationReferences,
+  scopedReferenceData,
+  type ResolvedReferences,
+} from './calculation/resolve-calculation-references'
 import { PlatformError } from './platform-errors'
 import type { ScenarioInputParser } from './ports/scenario-input-parser'
 import type { ProjectTransactionalPorts } from './ports/unit-of-work'
@@ -26,8 +31,23 @@ export interface RevisionInputRequest {
   readonly client?: { readonly engineVersion: string; readonly calculationKey: string }
 }
 
+/** 개정본을 저장하는 조직과 행위자, 이전 개정본의 계산 스냅숏이다. 참조 해석이 계약 범위와 철회 상태를 확인한다. */
+export interface RevisionReferenceScope {
+  readonly organizationId: string
+  readonly actorUserId: string | null
+  /** 같은 계산 스냅숏을 유지하는 개정·복제이면 이전 ID다. 새 선택이면 null이다. */
+  readonly keptReleaseId: string | null
+}
+
+type ReferencePorts = Pick<
+  ProjectTransactionalPorts,
+  'referenceData' | 'catalogMetadata' | 'releaseReferences'
+>
+
 export interface PreparedRevisionInput {
   readonly input: ScenarioInput
+  /** 해석한 구체 참조다. 참조 조회 포트가 없는 시험용 저장소에서는 null이다. */
+  readonly references: ResolvedReferences | null
   readonly inputHash: string
   readonly inputSizeBytes: number
   readonly note: string
@@ -74,9 +94,14 @@ export function matchesClient(
 export class RevisionWriter {
   constructor(private readonly dependencies: RevisionWriterDependencies) {}
 
+  /**
+   * 입력을 정규화하고, 참조를 해석한 뒤 해석한 범위의 기준정보로 검사한다. 범위를 지정하지 않으면 조직 계약을 선택할 수
+   * 없고, 모든 참조를 새 선택으로 확인한다.
+   */
   async prepare(
     request: RevisionInputRequest,
-    tx: Pick<ProjectTransactionalPorts, 'referenceData'>,
+    tx: ReferencePorts,
+    scope: RevisionReferenceScope | null = null,
   ): Promise<PreparedRevisionInput> {
     const metadata = revisionMetadata(request)
     const input = this.dependencies.parser.parse(request.input)
@@ -84,29 +109,47 @@ export class RevisionWriter {
     try {
       normalized = normalizeStoredScenarioInput(input)
     } catch {
-      await this.validate(input, tx)
+      await this.validate(input, scopedReferenceData(tx, null).referenceData)
       throw new PlatformError('INVALID_SCENARIO')
     }
     const inputSizeBytes = new TextEncoder().encode(canonicalJson(normalized)).byteLength
     if (inputSizeBytes > 256 * 1024)
       throw new PlatformError('VALIDATION_FAILED', '정규화한 시나리오 입력은 256KB 이하여야 한다.')
-    await this.validate(normalized, tx)
+    const references =
+      tx.releaseReferences === undefined
+        ? null
+        : await resolveCalculationReferences(
+            {
+              input: normalized,
+              organizationId: scope?.organizationId ?? null,
+              actorUserId: scope?.actorUserId ?? null,
+              keptReleaseId: scope?.keptReleaseId ?? null,
+            },
+            tx.releaseReferences,
+          )
+    await this.validate(normalized, scopedReferenceData(tx, references).referenceData)
     return {
       ...metadata,
       input: normalized,
+      references,
       inputSizeBytes,
       inputHash: await revisionInputHash(normalized, this.dependencies.hasher),
       client: request.client,
     }
   }
 
+  /** 준비한 입력의 참조 범위로 고정한 기준정보 저장소다. 실험 평가처럼 저장 전에 다시 계산할 때 사용한다. */
+  referenceDataFor(prepared: PreparedRevisionInput, tx: ReferencePorts) {
+    return scopedReferenceData(tx, prepared.references).referenceData
+  }
+
   private async validate(
     input: ScenarioInput,
-    tx: Pick<ProjectTransactionalPorts, 'referenceData'>,
+    referenceData: ProjectTransactionalPorts['referenceData'],
   ): Promise<void> {
     try {
       await prepareScenario(input, {
-        referenceData: tx.referenceData,
+        referenceData,
         hasher: this.dependencies.hasher,
         ...hardwareSourcesOf(this.dependencies),
       })
@@ -163,8 +206,7 @@ export class RevisionWriter {
       requestId: context.requestId,
     }
     const run = await new CalculateRevision({
-      referenceData: tx.referenceData,
-      catalogMetadata: tx.catalogMetadata,
+      ...scopedReferenceData(tx, prepared.references),
       hasher: this.dependencies.hasher,
       timer: this.dependencies.timer,
       commitSha: this.dependencies.commitSha,
@@ -175,6 +217,7 @@ export class RevisionWriter {
       organizationId: scenario.organizationId,
       revisionId: revision.id,
       input: prepared.input,
+      references: prepared.references,
       requestedBy: userId,
       requestId: context.requestId,
       createdAt: context.now,

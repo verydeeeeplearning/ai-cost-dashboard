@@ -3,6 +3,7 @@ import type { IdempotencyStore } from './idempotency-store'
 import type { WebhookEventStore } from './webhook-event-store'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
 import type { CatalogMetadataReader } from './catalog-metadata'
+import type { ReleaseReferenceSources } from './release-references'
 import type { IngestionRepository } from './ingestion'
 import type { ChangeSetRepository } from './change-sets'
 import type { CatalogPublicationWriter } from './catalog-publication-writer'
@@ -46,6 +47,11 @@ export interface IdentityTransactionalPorts extends TransactionalPorts {
 export interface ProjectTransactionalPorts extends IdentityTransactionalPorts {
   readonly referenceData: ReferenceDataRepository
   readonly catalogMetadata: CatalogMetadataReader
+  /**
+   * 형식 5의 공개·계약 참조를 해석하고, 해석한 범위의 기준정보를 읽는다(2C 단계 3). 없으면(시험용 가짜 저장소) 공개
+   * 기준정보만 사용한다.
+   */
+  readonly releaseReferences?: ReleaseReferenceSources
   readonly projects: ProjectRepository
   readonly scenarios: ScenarioRepository
   readonly revisions: RevisionRepository

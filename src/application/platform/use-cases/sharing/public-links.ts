@@ -80,6 +80,15 @@ export class IssuePublicLink {
     return withProjectTransaction(this.d.unitOfWork, transaction, context, true, async (tx) => {
       if (acknowledged !== true) throw new PlatformError('VALIDATION_FAILED')
       const { revision } = await requireRevision(tx, context, revisionId, 'public_link.issue', true)
+      // 조직 계약 가격을 포함한 개정본은 공개 링크를 발급하지 않는다(D9). 조직 안의 보고서와 보호 파일은 허용한다.
+      const input = revision.input as {
+        readonly references?: { readonly contractReleaseId: string | null }
+      }
+      if (input.references?.contractReleaseId != null)
+        throw new PlatformError('PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN')
+      const described = await tx.releaseReferences?.describe(revision.referenceReleaseId)
+      if (described?.scope === 'organization')
+        throw new PlatformError('PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN')
       const metadata = await tx.catalogMetadata.get(revision.referenceReleaseId)
       if (metadata?.scope !== 'public') throw new PlatformError('FORBIDDEN')
       assertQuota(

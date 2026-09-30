@@ -229,6 +229,21 @@ export const ERROR_RESPONSES: Readonly<
     retryable: false,
     message: '기준정보 릴리스를 찾을 수 없다.',
   },
+  RELEASE_WITHDRAWN: {
+    status: 409,
+    retryable: false,
+    message: '철회한 가격 버전은 새로 선택할 수 없다. 유효한 버전을 선택한다.',
+  },
+  CONTRACT_BASE_MISMATCH: {
+    status: 409,
+    retryable: false,
+    message: '계약 버전의 기반 공개 버전과 선택한 공개 버전이 다르다.',
+  },
+  PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN: {
+    status: 403,
+    retryable: false,
+    message: '조직 계약 가격을 포함한 견적은 공개 링크로 공유할 수 없다.',
+  },
   IDENTITY_PROVIDER_UNAVAILABLE: {
     status: 503,
     retryable: true,

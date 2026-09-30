@@ -73,7 +73,11 @@ export class SaveRevision {
             },
           })
         }
-        const prepared = await this.dependencies.writer.prepare(request, tx)
+        const prepared = await this.dependencies.writer.prepare(request, tx, {
+          organizationId: project.organizationId,
+          actorUserId: context.actor.kind === 'user' ? context.actor.userId : null,
+          keptReleaseId: latest.referenceReleaseId,
+        })
         if (prepared.inputHash === latest.inputHash) {
           const run = (await tx.runs.listByRevision(project.organizationId, latest.id))[0]
           if (run === undefined) throw new PlatformError('INTEGRITY_VIOLATION')

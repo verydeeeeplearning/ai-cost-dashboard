@@ -80,6 +80,12 @@ export class ForkScenario {
             assumptions: source.assumptions as RevisionAssumptions,
           },
           tx,
+          {
+            organizationId: source.organizationId,
+            actorUserId: context.actor.kind === 'user' ? context.actor.userId : null,
+            // 가격 갱신 복제는 새 가격 선택이므로 철회 상태를 확인하고, 일반 복제는 원본 버전을 유지한다.
+            keptReleaseId: request.purpose === 'price_refresh' ? null : source.referenceReleaseId,
+          },
         )
         const scenario: StoredScenario = {
           id: this.dependencies.ids.next(),

@@ -16,6 +16,7 @@ import type { ReportDto } from '@/application/dtos/report'
 import { completenessOf } from '@/domain/platform/calculations/completeness'
 import type { CalculationManifest } from '@/domain/platform/calculations/manifest'
 import { comparisonBasisOf } from './comparison-basis'
+import type { ResolvedReferences } from './resolve-calculation-references'
 import { resultHashOf } from './result-hash'
 import { resultSummaryOf } from './result-summary'
 
@@ -24,6 +25,8 @@ export interface CalculateRevisionRequest {
   readonly organizationId: string
   readonly revisionId: string
   readonly input: ScenarioInput
+  /** 저장할 때 해석한 구체 참조다. 없으면 releaseId를 공개 버전으로 기록한다. */
+  readonly references?: ResolvedReferences | null
   readonly requestedBy: string
   readonly requestId: string
   readonly createdAt: Date
@@ -138,7 +141,8 @@ function manifestOf(
   return {
     scenarioRevisionId: request.revisionId,
     catalogReleaseId: releaseId,
-    contractReleaseId: null,
+    publicReleaseId: request.references?.publicReleaseId ?? releaseId,
+    contractReleaseId: request.references?.contractReleaseId ?? null,
     resolvedReferenceRevisionIds:
       metadata === null ? [] : [`release:${releaseId}@${metadata.contentHash}`],
     engineVersion: prepared?.record.engineVersion ?? ENGINE_VERSION,

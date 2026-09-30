@@ -50,6 +50,32 @@ describe('공개 링크 유스케이스 U48~U53', () => {
       ).items,
     ).toHaveLength(1)
   })
+  it('조직 계약 가격을 포함한 개정본은 공개 링크를 발급하지 않는다(D9)', async () => {
+    // Arrange: 형식 5의 계약 선택을 기록한 개정본이다
+    const f = await setup()
+    const revision = f.state.revisions[0]!
+    f.state.revisions[0] = {
+      ...revision,
+      input: {
+        ...(revision.input as object),
+        schemaVersion: 5,
+        references: {
+          publicReleaseId: revision.referenceReleaseId,
+          contractReleaseId: 'pub-20260930-c1',
+          contractPolicy: 'contract_then_public',
+          valuationDate: '2026-09-30',
+          exchangeRateRevisionId: null,
+          throughputSelections: [],
+        },
+      },
+    }
+
+    // Act and Assert
+    await expect(
+      f.issue.execute(f.context, revision.id, true, 'https://example.test'),
+    ).rejects.toMatchObject({ code: 'PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN' })
+    expect(f.state.publicLinks).toHaveLength(0)
+  })
   it('안내 확인이 없으면, 발급하지 않는다', async () => {
     const f = await setup()
     await expect(

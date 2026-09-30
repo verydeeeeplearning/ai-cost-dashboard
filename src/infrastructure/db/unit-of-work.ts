@@ -23,6 +23,7 @@ import { DrizzleBudgetBaselineRepository } from './repositories/budget-baseline-
 import { DrizzlePublicLinkRepository } from './repositories/public-link-repository'
 import { DrizzleCatalogPublicationWriter } from './repositories/catalog-publication-writer'
 import { DrizzleChangeSetRepository } from './repositories/change-set-repository'
+import { DbReleaseReferences } from './repositories/release-references'
 import { DrizzleIngestionRepository } from './repositories/ingestion-repository'
 
 /** 한 업무의 조직 변경, 감사 기록, 멱등 완료를 같은 DB 트랜잭션에 묶는다. */
@@ -37,6 +38,7 @@ export class DrizzleUnitOfWork implements UnitOfWork<CatalogTransactionalPorts> 
         users: new DrizzleUserRepository(db, true),
         referenceData: new DbReferenceDataRepository(db),
         catalogMetadata: new DbCatalogMetadata(db),
+        releaseReferences: new DbReleaseReferences(db),
         organizations: new DrizzleOrganizationRepository(db, true),
         memberships: new DrizzleMembershipRepository(db),
         invitations: new DrizzleInvitationRepository(db),

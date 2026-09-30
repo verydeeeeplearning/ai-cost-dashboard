@@ -63,7 +63,11 @@ export class ImportBrowserScenarios {
       for (const item of request.items) {
         try {
           const name = normalizeScenarioName(item.name)
-          const prepared = await this.d.writer.prepare({ input: item.scenario }, tx)
+          const prepared = await this.d.writer.prepare({ input: item.scenario }, tx, {
+            organizationId: project.organizationId,
+            actorUserId: context.actor.kind === 'user' ? context.actor.userId : null,
+            keptReleaseId: null,
+          })
           items.push({ clientId: item.clientId, name, prepared })
         } catch (error) {
           if (

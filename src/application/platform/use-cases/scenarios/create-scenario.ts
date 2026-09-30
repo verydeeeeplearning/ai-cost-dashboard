@@ -55,7 +55,11 @@ export class CreateScenario {
         const source = request.source ?? 'editor'
         if (!['editor', 'share_link', 'public_link_copy'].includes(source))
           throw new PlatformError('VALIDATION_FAILED')
-        const prepared = await this.dependencies.writer.prepare(request, tx)
+        const prepared = await this.dependencies.writer.prepare(request, tx, {
+          organizationId: project.organizationId,
+          actorUserId: context.actor.kind === 'user' ? context.actor.userId : null,
+          keptReleaseId: null,
+        })
         const scenario: StoredScenario = {
           id: this.dependencies.ids.next(),
           organizationId: project.organizationId,

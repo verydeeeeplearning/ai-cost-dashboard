@@ -65,9 +65,14 @@ export class CreateOptimizationExperiment {
             note: '실험 설정 저장',
           },
           tx,
+          {
+            organizationId: project.organizationId,
+            actorUserId: context.actor.kind === 'user' ? context.actor.userId : null,
+            keptReleaseId: source.referenceReleaseId,
+          },
         )
         const calculation = await prepareScenario(prepared.input, {
-          referenceData: tx.referenceData,
+          referenceData: this.dependencies.writer.referenceDataFor(prepared, tx),
           hasher: this.dependencies.hasher,
           ...hardwareSourcesOf(this.dependencies),
         })

@@ -1,3 +1,7 @@
+import {
+  resolveCalculationReferences,
+  scopedReferenceData,
+} from '@/application/platform/calculation/resolve-calculation-references'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { ENGINE_VERSION } from '@/application/engine-version'
 import type { Hasher } from '@/application/ports/hasher'
@@ -64,11 +68,25 @@ export class RunCalculation {
         const usage = await tx.usage.lockForUpdate(revision.organizationId)
         if (usage === null) throw new PlatformError('INTEGRITY_VIOLATION')
         const input = revision.input as ScenarioInput
+        // 저장한 개정본의 참조를 같은 ID로 다시 해석한다. 철회한 버전도 과거 입력의 재계산에는 사용할 수 있다.
+        const references =
+          tx.releaseReferences === undefined
+            ? null
+            : await resolveCalculationReferences(
+                {
+                  input,
+                  organizationId: revision.organizationId,
+                  actorUserId: context.actor.kind === 'user' ? context.actor.userId : null,
+                  keptReleaseId: revision.referenceReleaseId,
+                },
+                tx.releaseReferences,
+              )
+        const scoped = scopedReferenceData(tx, references)
         let key: string | null = null
         try {
           key = (
             await prepareScenario(input, {
-              referenceData: tx.referenceData,
+              referenceData: scoped.referenceData,
               hasher: this.dependencies.hasher,
               ...hardwareSourcesOf(this.dependencies),
             })
@@ -87,13 +105,13 @@ export class RunCalculation {
         if (context.actor.kind !== 'user') throw new PlatformError('UNAUTHENTICATED')
         const run = await new CalculateRevision({
           ...this.dependencies,
-          referenceData: tx.referenceData,
-          catalogMetadata: tx.catalogMetadata,
+          ...scoped,
         }).execute({
           id: this.dependencies.ids.next(),
           organizationId: revision.organizationId,
           revisionId: revision.id,
           input,
+          references,
           requestedBy: context.actor.userId,
           requestId: context.requestId,
           createdAt: context.now,
