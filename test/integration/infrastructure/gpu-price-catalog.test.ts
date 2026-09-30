@@ -36,7 +36,7 @@ describe('번들 GPU 가격 목록', () => {
     }
   })
 
-  it('조직 견적이 없으면 공개 온디맨드 가격의 중앙값 항목을 사용한다', async () => {
+  it('조직 견적이 없으면, 공개 온디맨드 가격의 중앙값 항목을 사용한다', async () => {
     // Arrange
     const { entries } = await createBundledGpuPriceRepository().getCatalog()
 
@@ -87,7 +87,7 @@ describe('JsonGpuPriceCatalogRepository', () => {
     expect((error as ApplicationError).code).toBe('REFERENCE_DATA_INVALID')
   })
 
-  it('파일을 불러오지 못하면 REFERENCE_DATA_UNAVAILABLE 오류로 거부하고, 다음 요청에서 다시 불러온다', async () => {
+  it('파일을 불러오지 못하면, REFERENCE_DATA_UNAVAILABLE 오류로 거부하고, 다음 요청에서 다시 불러온다', async () => {
     // Arrange
     const load = vi
       .fn<() => Promise<unknown>>()

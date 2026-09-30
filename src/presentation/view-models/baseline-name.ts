@@ -2,8 +2,8 @@ import type { BaselineDto } from '@/application/dtos/common'
 import { COPY } from '@/presentation/copy'
 
 /**
- * 기준안의 표시 이름이다. 예를 들어 모든 업무가 Closed API이면 'Closed API 전면 사용', 모든 업무가 한 대안이면
- * '<대안 이름> 전면 사용', 그 밖에는 '지정한 기준안'이다. 기준안 정보가 없는 저장 자료는 '기준안'으로 표시한다.
+ * 기준안의 표시 이름이다. 예를 들어 모든 업무가 Closed API이면, 'Closed API 전면 사용', 모든 업무가 같은 대안이면,
+ * '<대안 이름> 전면 사용', 나머지 경우는 '지정한 기준안'이다. 기준안 정보가 없는 저장 자료는 '기준안'으로 표시한다.
  */
 export function baselineName(
   baseline: BaselineDto | undefined,

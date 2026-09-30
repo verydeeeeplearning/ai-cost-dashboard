@@ -5,7 +5,7 @@ import {
 } from '@/presentation/view-models/hardware-screen-state'
 
 describe('hardware-screen-state', () => {
-  it('지표, 숨긴 하드웨어, 조작 값을 주소 문자열로 바꾸고 같은 상태로 되돌린다', () => {
+  it('지표, 숨긴 하드웨어, 조작 값을 주소 문자열로 바꾸고, 같은 상태로 되돌린다', () => {
     // Arrange
     const state = {
       metric: 'costPerMillion' as const,
@@ -50,8 +50,8 @@ describe('hardware-screen-state', () => {
     expect(decodeHardwareState('')).toEqual({})
   })
 
-  it('형식이 잘못된 문자열은 무시하고, 알 수 없는 필드와 형식이 다른 값은 버린다', () => {
-    // Arrange: 주소의 값은 사용자가 바꿀 수 있으므로 신뢰하지 않는다.
+  it('형식이 잘못된 문자열은 무시하고, 알 수 없는 필드와 형식이 다른 값은 제거한다', () => {
+    // Arrange: 주소의 값은 사용자가 바꿀 수 있으므로, 신뢰하지 않는다.
     const crafted = JSON.stringify({
       metric: 'unknown',
       hidden: ['b200', 3, '<script>'],

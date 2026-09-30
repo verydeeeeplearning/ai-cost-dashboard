@@ -21,6 +21,7 @@ import { scopeRelease } from '@/application/reference-data/scope-release'
 import { DomainError, InvalidInputError, InvalidSelectionError } from '@/domain/errors/domain-error'
 import type { CurrencyConversion } from '@/domain/services/currency-conversion'
 import { currencyConversionFor } from './display-currency'
+import { loadHardwareReferences, type HardwareSources } from './hardware-references'
 import { buildScenarioModel, type ScenarioModel } from './scenario-model'
 import { normalizeScenarioBase } from './normalize-scenario-input'
 import { validateScenarioFields, validateSelections } from './scenario-validation'
@@ -28,7 +29,8 @@ import { validateScenarioFields, validateSelections } from './scenario-validatio
 export { canonicalJson } from '@/application/mappers/canonical-json'
 export { normalizeDecimal } from './normalize-scenario-input'
 
-export interface ScenarioDependencies {
+/** 하드웨어 대안의 벤치마크 저장소(benchmarks, candidates)는 하드웨어 대안이 있는 시나리오를 계산할 때 필요하다. */
+export interface ScenarioDependencies extends HardwareSources {
   readonly referenceData: ReferenceDataRepository
   readonly hasher: Hasher
 }
@@ -47,6 +49,11 @@ export interface PrepareOptions {
   /** 유스케이스별 추가 입력의 검사다. 시나리오 입력과 같은 기준정보 릴리스로 검사한다. */
   readonly validate?: (release: ScopedRelease) => readonly FieldIssue[]
   /**
+   * 계산 모델이 필요한 추가 입력의 검사다. 선택 조합 검사와 함께 실행한다. 예를 들어 하드웨어 대안의 품질 등급은
+   * 벤치마크 자료로 정하므로, 하드웨어 대안을 지정하는 추가 입력은 계산 모델로 검사한다.
+   */
+  readonly validateModel?: (model: ScenarioModel) => readonly FieldIssue[]
+  /**
    * 유스케이스별 추가 입력의 정규 형태다. 검사를 통과한 뒤 호출하며, 결과를 입력 해시에 포함한다.
    * 추가 입력이 계산을 바꾸지 않으면 null을 반환해 다른 화면과 같은 계산 실행 ID를 사용하게 한다.
    */
@@ -54,9 +61,10 @@ export interface PrepareOptions {
 }
 
 /**
- * 기준정보 릴리스를 한 번 조회해 고정하고, 시나리오의 업무 묶음을 적용한다. 다음으로 시나리오 입력을 검사한 뒤
- * 계산 모델과 계산 기록을 만든다. 계산 중에는 기준정보를 다시 조회하지 않는다. 입력 오류는 필드 경로와 함께
- * INVALID_SCENARIO로 거부한다.
+ * 기준정보 릴리스를 1회 조회해 고정하고, 시나리오의 업무 묶음을 적용한다. 다음으로 시나리오 입력을 검사하고,
+ * 하드웨어 대안이 있으면, 참조하는 벤치마크 스냅숏과 후보 모델을 조회해 검사한 뒤 계산 모델과 계산 기록을 만든다.
+ * 계산 중에는 기준정보와 벤치마크 자료를 다시 조회하지 않는다. 입력 오류는 필드 경로와 함께 INVALID_SCENARIO로
+ * 거부한다.
  */
 export async function prepareScenario(
   input: ScenarioInput,
@@ -68,8 +76,10 @@ export async function prepareScenario(
     input.workloadSetId,
   )
   rejectIssues([...validateScenarioFields(input, release), ...(options.validate?.(release) ?? [])])
-  const model = buildScenarioModel(input, release)
-  rejectIssues(validateSelections(model))
+  const hardware = await loadHardwareReferences(input, dependencies)
+  rejectIssues(hardware?.issues ?? [])
+  const model = buildScenarioModel(input, release, {}, hardware?.references)
+  rejectIssues([...validateSelections(model), ...(options.validateModel?.(model) ?? [])])
   const conversion = currencyConversionFor(input, release)
   const assumptions = calculationHashAssumptions(
     input,

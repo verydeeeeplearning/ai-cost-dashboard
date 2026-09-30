@@ -91,6 +91,22 @@ export function throughputAt(curve: ThroughputCurve, interactivity: Decimal): De
   return undefined
 }
 
+/**
+ * 측정 범위(가장 느린 측정점부터 가장 빠른 측정점까지) 안의 응답 속도의 처리량이다. 측정점 사이는 선형 보간하고,
+ * 측정 범위 밖이면, 값이 없다. 하드웨어 대안의 측정 곡선은 측정 범위 밖의 처리량을 추정하지 않으므로, 가장 느린
+ * 측정점의 처리량을 보수적으로 적용하는 `throughputAt`과 달리 가장 느린 측정점보다 느린 응답 속도도 값이 없다.
+ */
+export function throughputWithinRange(
+  curve: ThroughputCurve,
+  interactivity: Decimal,
+): Decimal | undefined {
+  const first = curve.points[0]
+  if (first === undefined || interactivity.compare(first.interactivity) < 0) {
+    return undefined
+  }
+  return throughputAt(curve, interactivity)
+}
+
 /** 곡선의 최대 응답 속도다. 가장 빠른 측정점의 응답 속도다. */
 export function maxInteractivityOf(curve: ThroughputCurve): Decimal {
   const last = curve.points.at(-1)

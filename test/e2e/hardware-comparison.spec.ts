@@ -23,13 +23,13 @@ async function openHardware(page: Page, path = '/hardware') {
   await expect(chart(page)).toBeVisible()
 }
 
-/** 주소의 hw 값(화면 상태)이다. 기본 상태이면 빈 객체다. */
+/** 주소의 hw 값(화면 상태)이다. 기본 상태이면, 빈 객체다. */
 function hardwareState(page: Page): Record<string, unknown> {
   const text = new URL(page.url()).searchParams.get('hw')
   return text === null ? {} : (JSON.parse(text) as Record<string, unknown>)
 }
 
-/** 주소에 기록한 운영점이다. 기본 운영점을 사용하면 값이 없다. */
+/** 주소에 기록한 운영점이다. 기본 운영점을 사용하면, 값이 없다. */
 function recordedPoint(page: Page): string | undefined {
   return (hardwareState(page).settings as { operatingPoint?: string } | undefined)?.operatingPoint
 }
@@ -52,7 +52,7 @@ async function symbolCenters(page: Page): Promise<(readonly [number, number])[]>
 }
 
 test.describe('GPU 하드웨어 비교 화면', () => {
-  test('메뉴에서 이동하면 곡선 그래프와 운영점 값을 한 패널에 표시하고, 같은 등급 API 기준을 함께 표시한다', async ({
+  test('메뉴에서 이동하면, 곡선 그래프와 운영점 값을 패널 1개에 표시하고, 같은 등급 API 기준을 함께 표시한다', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1920, height: 1080 })
@@ -82,7 +82,7 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     )
   })
 
-  test('세로축 지표를 바꾸면 축 이름과 눌린 버튼이 바뀌고, 주소에 지표를 기록한다', async ({
+  test('세로축 지표를 바꾸면, 축 이름과 눌린 버튼이 바뀌고, 주소에 지표를 기록한다', async ({
     page,
   }) => {
     await openHardware(page)
@@ -101,7 +101,7 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     await expect.poll(() => hardwareState(page).metric).toBe('tokensPerDollar')
   })
 
-  test('운영점을 옮기면 운영점 값의 제목, 값, 순서가 바뀌고, 측정 범위 밖 하드웨어는 계산하지 않는다', async ({
+  test('운영점을 이동하면, 운영점 값의 제목, 값, 순서가 바뀌고, 측정 범위 밖 하드웨어는 계산하지 않는다', async ({
     page,
   }) => {
     await openHardware(page)
@@ -130,7 +130,7 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     await expect.poll(() => recordedPoint(page)).toBe('101')
   })
 
-  test('그래프를 누르면 누른 응답 속도로 운영점을 옮긴다', async ({ page }) => {
+  test('그래프를 누르면, 누른 위치의 응답 속도로 운영점을 이동한다', async ({ page }) => {
     await openHardware(page)
     const box = await chart(page).boundingBox()
     if (box === null) throw new Error('그래프 영역이 없다.')
@@ -142,7 +142,7 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     await expect(values(page, Number(recordedPoint(page)))).toBeVisible()
   })
 
-  test('범례 단추를 키보드로 누르면 하드웨어 곡선을 숨기고 주소에 기록하며, 다시 누르면 표시한다', async ({
+  test('범례 버튼을 키보드로 누르면, 하드웨어 곡선을 숨기고, 주소에 기록하며, 다시 누르면, 곡선을 표시한다', async ({
     page,
   }) => {
     await openHardware(page)
@@ -163,7 +163,7 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     await expect.poll(() => hardwareState(page).hidden).toBeUndefined()
   })
 
-  test('측정점에 마우스를 올리면 하드웨어, 구성, 측정일과 측정 실행 기록 링크를 표시한다', async ({
+  test('측정점에 마우스를 올리면, 하드웨어, 구성, 측정일과 측정 실행 기록 링크를 표시한다', async ({
     page,
   }) => {
     await openHardware(page)
@@ -181,10 +181,29 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     )
     await expect(link).toHaveAttribute('target', '_blank')
     await expect(link.locator('..')).toContainText('측정일')
-    await expect(link.locator('..')).toContainText('SemiAnalysis InferenceX™')
+    await expect(link.locator('..')).toContainText(
+      '측정 출처: SemiAnalysis InferenceX™ · 2026-09-29 조회',
+    )
+    await expect(link.locator('..')).toContainText(
+      /가격 출처: (공개 임대 가격|조직 견적|참고 추정가)/,
+    )
   })
 
-  test('조직 견적을 입력하거나 참고 추정가 항목을 고르면 가격 출처와 월 비용을 다시 계산한다', async ({
+  test('운영점 값의 모든 행은 처리량의 측정 출처와 가격 출처를 함께 표시한다', async ({ page }) => {
+    await openHardware(page)
+    const rows = values(page, 37).locator('li[data-hardware]')
+    await expect(rows).toHaveCount(10)
+
+    for (const item of await rows.all()) {
+      await expect(item).toContainText(
+        /측정 출처: SemiAnalysis InferenceX™ · 측정일 \d{4}-\d{2}-\d{2}|처리량 출처: 추정값/,
+      )
+      await expect(item).toContainText(/공개 임대 가격|조직 견적|참고 추정가|가격 설정에서/)
+    }
+    await expect(row(page, 'a100')).toContainText('처리량 출처: 추정값(공개 벤치마크 측정 없음)')
+  })
+
+  test('조직 견적을 입력하거나 참고 추정가 항목을 선택하면, 가격 출처와 월 비용을 다시 계산한다', async ({
     page,
   }) => {
     await openHardware(page)
@@ -192,7 +211,7 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     await expect(b200).toContainText('GPU 8개$64,256/월')
     await expect(b200).toContainText('공개 임대 가격 · Nebius')
     await openPriceSettings(b200)
-    // 공개 온디맨드 가격이 있으면 참고 추정가 적용은 가격을 바꾸지 않으므로 선택을 제공하지 않는다.
+    // 공개 온디맨드 가격이 있으면, 참고 추정가 적용은 가격을 바꾸지 않으므로, 선택을 제공하지 않는다.
     await expect(b200.getByLabel('B200 참고 추정가 적용')).toHaveCount(0)
 
     await b200.getByLabel('B200 조직 견적(USD/GPU·시간)').fill('3.7')
@@ -259,5 +278,34 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     await openPriceSettings(row(shared, 'b200'))
     await expect(row(shared, 'b200').getByLabel('B200 조직 견적(USD/GPU·시간)')).toHaveValue('3.7')
     expect(hardwareState(shared).hidden).toEqual(['h100'])
+  })
+
+  test('공유 링크에 기록한 곡선이 최신 스냅숏에 없으면, 계산 실패를 표시하고, 기본 시나리오로 시작하면, 비교 조건도 초기화한다', async ({
+    page,
+  }) => {
+    // 스냅숏을 갱신하면, 곡선 ID의 측정일이 바뀌므로, 갱신 전 공유 링크에 기록한 곡선은 최신 스냅숏에 없다.
+    const stale = JSON.stringify({
+      metric: 'costPerMillion',
+      settings: {
+        operatingPoint: '45',
+        hardware: {
+          b200: {
+            curveId:
+              '["qwen3.5","b200","sglang","fp8","none",false,"fixed",1024,1024,"2000-01-01"]',
+          },
+        },
+      },
+    })
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await page.goto(`/hardware?hw=${encodeURIComponent(stale)}`)
+    const failure = page.getByRole('alert').filter({ hasText: '하드웨어 비교를 계산할 수 없다' })
+    await expect(failure).toContainText('하드웨어의 같은 조건 곡선이 아니다')
+
+    await failure.getByRole('button', { name: '기본 시나리오로 시작' }).click()
+    await expect(chart(page)).toBeVisible()
+    await expect(metricButton(page, 'GPU당 처리량')).toHaveAttribute('aria-pressed', 'true')
+    await expect(values(page, 37)).toBeVisible()
+    await expect(failure).toHaveCount(0)
+    expect(hardwareState(page)).toEqual({})
   })
 })

@@ -24,7 +24,7 @@ registerModules([
   SVGRenderer,
 ])
 
-/** 화면 테마 토큰의 색이다. 토큰이 없으면 대체 색을 사용한다. */
+/** 화면 테마 토큰의 색이다. 토큰이 없으면, 대체 색을 사용한다. */
 function themeColors(element: HTMLElement): ThemeColors {
   const style = getComputedStyle(element)
   const token = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback

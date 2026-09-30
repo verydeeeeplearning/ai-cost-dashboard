@@ -9,8 +9,16 @@ import {
   storedCostText,
 } from '@/presentation/view-models/stored-report-view'
 import { formatLocalDateTime, formatTokens } from '@/presentation/view-models/format'
+import { hardwareReportEntries } from '@/presentation/view-models/hardware-report'
 import { CostValueCell } from '../cost-value-cell'
-import { Decision, ItemList, ReportSection } from '../report-view'
+import {
+  Decision,
+  HardwareSources,
+  HardwareTippingList,
+  hasHardwareTipping,
+  ItemList,
+  ReportSection,
+} from '../report-view'
 import { PlatformTable } from './platform-table'
 import reportStyles from '../report-view.module.css'
 import styles from './platform-projects.module.css'
@@ -81,7 +89,11 @@ export function StoredReportDocument({
 }) {
   const view = storedReportView(document),
     statements = storedStatements(document),
-    tipping = document.tippingPoint
+    tipping = document.tippingPoint,
+    hardware = hardwareReportEntries(document.hardware ?? [], {
+      workloadName: (id) => document.workloads.find((item) => item.workloadId === id)?.name ?? id,
+      periodLabel: (id) => document.periods.find((item) => item.periodId === id)?.label ?? id,
+    })
   const Heading = heading
   return (
     <article
@@ -185,7 +197,9 @@ export function StoredReportDocument({
       </ReportSection>
       <ReportSection id="report-conditions">
         {tipping === null ? (
-          <p>저장한 전환 기준이 없다.</p>
+          hasHardwareTipping(hardware) ? null : (
+            <p>저장한 전환 기준이 없다.</p>
+          )
         ) : (
           <>
             <p>
@@ -206,6 +220,7 @@ export function StoredReportDocument({
             <p>월 운영 비용: {storedCostText(tipping.operatingCostPerMonth)}</p>
           </>
         )}
+        <HardwareTippingList entries={hardware} />
       </ReportSection>
       <ReportSection id="report-assumptions">
         {document.assumptions.length === 0 ? (
@@ -275,6 +290,7 @@ export function StoredReportDocument({
       </ReportSection>
       <ReportSection id="report-basis">
         <ItemList items={view.basis} className={reportStyles.basis} onShowEvidence={undefined} />
+        <HardwareSources entries={hardware} />
       </ReportSection>
       <ReportSection id="report-issues">
         {document.knownIssues.length === 0 ? (

@@ -5,6 +5,9 @@ import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-in
 import { QUOTA_LIMITS } from '@/domain/platform/quotas'
 import { normalizeStoredScenarioInput } from '@/application/scenario/normalize-scenario-input'
 import { revisionInputHash } from '@/application/platform/revision-input-hash'
+import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
+import { FakeReferenceDataRepository } from '../../../support/application'
+import { hardwareScenario } from '../../../support/hardware-options'
 import { PARITY_SCENARIOS } from '../../../support/scenarios'
 import {
   createProjectFakes,
@@ -24,6 +27,26 @@ describe('개정본 공통 저장', () => {
       )
     },
   )
+
+  it('형식 4의 하드웨어 대안 시나리오는 같은 스냅숏으로 계산해 브라우저와 같은 계산 키로 저장한다', async () => {
+    const f = createProjectFakes()
+    const scenario = f.seedScenario()
+    const input = hardwareScenario(undefined, {
+      selection: { chat: 'api-basic', analysis: 'hw-b200', agent: 'api-flagship' },
+    })
+    const saved = await f.unitOfWork.run(async (tx) =>
+      f.writer.write(f.context, scenario, await f.writer.prepare({ input }, tx), tx),
+    )
+    const browser = await new CalculateScenario({
+      referenceData: new FakeReferenceDataRepository(),
+      hasher: f.hasher,
+      benchmarks: f.benchmarks,
+      candidates: f.candidates,
+    }).execute(input)
+    expect(saved.revision.inputSchemaVersion).toBe(4)
+    expect(saved.run).toMatchObject({ status: 'completed', failureCode: null })
+    expect(browser.ok && saved.run.calculationKey).toBe(browser.ok && browser.value.record.runId)
+  })
 
   it.each([
     { note: '가'.repeat(501) },

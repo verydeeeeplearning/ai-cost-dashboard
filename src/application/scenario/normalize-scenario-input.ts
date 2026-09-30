@@ -1,11 +1,24 @@
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import {
+  BASE_SCENARIO_SCHEMA_VERSION,
+  SCENARIO_SCHEMA_VERSION,
+  type HardwareOptionInput,
+  type ScenarioInput,
+  type ScenarioSchemaVersion,
+} from '@/application/dtos/scenario-input'
 import { compareText } from '@/application/mappers/canonical-json'
 import { Decimal } from '@/domain/value-objects/decimal'
 
-/** 2A 계산 키와 개정본 입력 해시가 공유하는 시나리오 입력의 정규 형태다. */
+/**
+ * 2A 계산 키와 개정본 입력 해시가 공유하는 시나리오 입력의 정규 형태다. 하드웨어 대안이 없으면, 형식 3과 같은 형태이므로,
+ * 하드웨어 대안이 없는 형식 4는 형식 3과 같은 계산 키를 만든다. 하드웨어 대안은 입력 순서를 유지한다. 화면의 대안
+ * 순서가 입력 순서를 따르기 때문이다.
+ */
 export function normalizeScenarioBase(input: ScenarioInput) {
+  const hardwareOptions = input.hardwareOptions ?? []
+  const schemaVersion: ScenarioSchemaVersion =
+    hardwareOptions.length === 0 ? BASE_SCENARIO_SCHEMA_VERSION : SCENARIO_SCHEMA_VERSION
   return {
-    schemaVersion: input.schemaVersion,
+    schemaVersion,
     releaseId: input.releaseId,
     workloadSetId: input.workloadSetId,
     pricingCondition: input.pricingCondition,
@@ -37,6 +50,24 @@ export function normalizeScenarioBase(input: ScenarioInput) {
             ...normalizeCurve(input.throughput.curve),
           },
     budget: normalizeBudget(input.budget),
+    ...(hardwareOptions.length === 0
+      ? {}
+      : { hardwareOptions: hardwareOptions.map(normalizeHardwareOption) }),
+  }
+}
+
+/** 하드웨어 대안의 수치를 정규 문자열로 바꾼다. 곡선 ID와 가격 출처는 그대로 둔다. */
+function normalizeHardwareOption(option: HardwareOptionInput): HardwareOptionInput {
+  return {
+    ...option,
+    gpusPerUnit: normalizeDecimal(option.gpusPerUnit),
+    price: { ...option.price, hourlyPerGpu: normalizeDecimal(option.price.hourlyPerGpu) },
+    workloads: Object.fromEntries(
+      Object.entries(option.workloads).map(([workloadId, curve]) => [
+        workloadId,
+        { curveId: curve.curveId, operatingPoint: normalizeDecimal(curve.operatingPoint) },
+      ]),
+    ),
   }
 }
 

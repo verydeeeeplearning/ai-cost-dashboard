@@ -222,6 +222,35 @@ function runAllCalculations() {
       },
     },
   })
+  const sizingByWorkloadCurve = sizeGpus({
+    loads: [
+      { key: 'chat', monthlyTokens: d('2000000000') },
+      { key: 'batch', monthlyTokens: d('1000000000') },
+    ],
+    capacity: {
+      headroomFactor: d('1.2'),
+      gpusPerUnit: d('1'),
+      measured: {
+        workloads: {
+          chat: {
+            curve: createThroughputCurve([
+              { interactivity: d('20'), throughput: d('1200') },
+              { interactivity: d('60'), throughput: d('400') },
+            ]),
+            operatingPoint: d('30'),
+            approximated: true,
+            sourceRef: 'InferenceX · b200',
+          },
+          batch: {
+            curve: createThroughputCurve([{ interactivity: d('20'), throughput: d('1000') }]),
+            operatingPoint: d('20'),
+            approximated: false,
+          },
+        },
+        utilization: d('0.75'),
+      },
+    },
+  })
 
   const hardware = compareHardware({
     hardware: [
@@ -281,6 +310,7 @@ function runAllCalculations() {
     budget.evidence,
     throughput.evidence,
     sizingByResponseSpeed.evidence,
+    sizingByWorkloadCurve.evidence,
     ...hardware.hardware.flatMap(({ series, operating }) => [
       ...(series === undefined ? [] : [series.evidence]),
       ...(operating.status === 'out_of_range' ? [] : operating.evidence),
@@ -313,6 +343,7 @@ function runAllCalculations() {
       budget,
       throughput,
       sizingByResponseSpeed,
+      sizingByWorkloadCurve,
       hardware,
       conversion,
     },

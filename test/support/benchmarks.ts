@@ -120,7 +120,7 @@ export function syntheticSnapshot(overrides: Partial<BenchmarkSnapshot> = {}): B
   }
 }
 
-/** 합성 후보 모델이다. beta-bench는 모델 목록의 Beta와 이름이 같지만 목록 ID를 연결하지 않았다. */
+/** 합성 후보 모델이다. beta-bench는 모델 목록의 Beta와 이름이 같지만, 목록 ID를 연결하지 않았다. */
 export function syntheticCandidates(): readonly SelfHostCandidate[] {
   return [
     {
@@ -141,26 +141,33 @@ export function syntheticCandidates(): readonly SelfHostCandidate[] {
   ]
 }
 
+/** 스냅숏을 조회하는 가짜 저장소다. 첫 스냅숏이 최신 스냅숏이고, 조회한 스냅숏 ID를 기록한다. */
 export class FakeBenchmarkRepository implements BenchmarkRepository {
-  constructor(private readonly snapshot: BenchmarkSnapshot = syntheticSnapshot()) {}
+  private readonly snapshots: readonly BenchmarkSnapshot[]
+  readonly requested: string[] = []
 
-  async getSnapshot(snapshotId: string = this.snapshot.snapshotId): Promise<BenchmarkSnapshot> {
+  constructor(...snapshots: readonly BenchmarkSnapshot[]) {
+    this.snapshots = snapshots.length === 0 ? [syntheticSnapshot()] : snapshots
+  }
+
+  async getSnapshot(snapshotId?: string): Promise<BenchmarkSnapshot> {
     return this.require(snapshotId)
   }
 
   /** 모델 목록 시험이 스냅숏 전체 조회 여부를 확인하므로, getSnapshot을 거치지 않는다. */
-  async getSummary(snapshotId: string = this.snapshot.snapshotId): Promise<BenchmarkSummary> {
+  async getSummary(snapshotId?: string): Promise<BenchmarkSummary> {
     return summarizeSnapshot(this.require(snapshotId))
   }
 
-  private require(snapshotId: string): BenchmarkSnapshot {
-    if (snapshotId !== this.snapshot.snapshotId) {
-      throw new ApplicationError(
-        'BENCHMARK_SNAPSHOT_NOT_FOUND',
-        `벤치마크 스냅숏이 없다: ${snapshotId}`,
-      )
+  private require(snapshotId: string | undefined): BenchmarkSnapshot {
+    const latest = this.snapshots[0] as BenchmarkSnapshot
+    const id = snapshotId ?? latest.snapshotId
+    this.requested.push(id)
+    const snapshot = this.snapshots.find((item) => item.snapshotId === id)
+    if (snapshot === undefined) {
+      throw new ApplicationError('BENCHMARK_SNAPSHOT_NOT_FOUND', `벤치마크 스냅숏이 없다: ${id}`)
     }
-    return this.snapshot
+    return snapshot
   }
 }
 
@@ -196,7 +203,7 @@ export function priceEntry(
 }
 
 /**
- * 합성 가격 목록이다. B200은 공개 가격 2건(GPU 1개 $4, 8개 단위 $6)이고 중앙값은 $4다. H100은 참고 추정가만 있고,
+ * 합성 가격 목록이다. B200은 공개 가격 2건(GPU 1개 $4, 8개 단위 $6)이고, 중앙값은 $4다. H100은 참고 추정가만 있고,
  * A100은 공개 가격 1건이다.
  */
 export function syntheticPriceCatalog(

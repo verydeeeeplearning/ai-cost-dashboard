@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { HardwareOptionInput, ScenarioInput } from '@/application/dtos/scenario-input'
 import { ApplicationError } from '@/application/errors'
+import { normalizeStoredScenarioInput } from '@/application/scenario/normalize-scenario-input'
 import { canonicalJson, prepareScenario, runUseCase } from '@/application/scenario/prepare-scenario'
 import { DomainError, InvalidInputError, InvalidSelectionError } from '@/domain/errors/domain-error'
 import {
@@ -11,6 +12,13 @@ import {
   twoSetRepository,
   withWorkload,
 } from '../../../support/application'
+import {
+  comparisonCurves,
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import { hardwareOptionInput, hardwareScenario } from '../../../support/hardware-options'
 
 describe('runUseCase', () => {
   it('Application 오류는 오류 코드와 입력 항목별 오류를 그대로 반환한다', async () => {
@@ -146,6 +154,236 @@ describe('prepareScenario', () => {
     expect((error as ApplicationError).issues.map(({ path }) => path)).toEqual([
       'crossover.monthlyTokens',
     ])
+  })
+})
+
+describe('prepareScenario 형식 4', () => {
+  /** 같은 곡선을 포함하지만, ID와 내용 해시가 다른 2번째 스냅숏이다. */
+  const nextSnapshot = () => ({
+    ...comparisonSnapshot(),
+    snapshotId: 'inferencex-2026-10-06',
+    contentHash: 'b'.repeat(64),
+  })
+  const dependencies = () => ({
+    referenceData: new FakeReferenceDataRepository(),
+    hasher: new FakeHasher(),
+    benchmarks: new FakeBenchmarkRepository(comparisonSnapshot(), nextSnapshot()),
+    candidates: new FakeSelfHostCandidateRepository(),
+  })
+  const keyOf = async (input: ScenarioInput) =>
+    (await prepareScenario(input, dependencies())).record.inputHash
+
+  it('형식 4의 계산 키는 하드웨어 입력과 스냅숏 해시를 포함하고, 수치 표기 차이는 같은 키로 정규화한다', async () => {
+    // Arrange
+    const option = hardwareOptionInput()
+    const next = nextSnapshot()
+    const variants = [
+      hardwareScenario([option]),
+      hardwareScenario([
+        { ...option, snapshotId: next.snapshotId, snapshotHash: next.contentHash },
+      ]),
+      hardwareScenario([{ ...option, price: { ...option.price, hourlyPerGpu: '4.5' } }]),
+      hardwareScenario([{ ...option, gpusPerUnit: '8' }]),
+      hardwareScenario([
+        {
+          ...option,
+          workloads: {
+            ...option.workloads,
+            chat: { ...option.workloads.chat!, operatingPoint: '31' },
+          },
+        },
+      ]),
+      hardwareScenario([{ ...option, workloads: { chat: option.workloads.chat! } }]),
+    ]
+
+    // Act
+    const keys = await Promise.all(variants.map(keyOf))
+    const [plain, notation] = await Promise.all([
+      keyOf(syntheticScenario()),
+      keyOf(
+        hardwareScenario([
+          {
+            ...option,
+            price: { ...option.price, hourlyPerGpu: '4.00' },
+            workloads: {
+              chat: { ...option.workloads.chat!, operatingPoint: '30.0' },
+              analysis: option.workloads.analysis!,
+            },
+          },
+        ]),
+      ),
+    ])
+
+    // Assert
+    expect(new Set([...keys, plain]).size).toBe(variants.length + 1)
+    expect(notation).toBe(keys[0])
+  })
+
+  it('하드웨어 대안이 없는 형식 4는 형식 3과 같은 계산 키를 만든다', async () => {
+    // Act
+    const [base, empty, absent] = await Promise.all([
+      keyOf(syntheticScenario()),
+      keyOf(syntheticScenario({ schemaVersion: 4, hardwareOptions: [] })),
+      keyOf(syntheticScenario({ schemaVersion: 4 })),
+    ])
+
+    // Assert
+    expect(empty).toBe(base)
+    expect(absent).toBe(base)
+  })
+})
+
+describe('prepareScenario 하드웨어 대안의 벤치마크 자료', () => {
+  const dependencies = (benchmarks = new FakeBenchmarkRepository(comparisonSnapshot())) => ({
+    referenceData: new FakeReferenceDataRepository(),
+    hasher: new FakeHasher(),
+    benchmarks,
+    candidates: new FakeSelfHostCandidateRepository(),
+  })
+
+  it('하드웨어 대안이 참조하는 스냅숏과 후보 모델로 계산 모델에 하드웨어 대안을 추가한다', async () => {
+    // Arrange
+    const benchmarks = new FakeBenchmarkRepository(comparisonSnapshot())
+
+    // Act
+    const prepared = await prepareScenario(hardwareScenario(), dependencies(benchmarks))
+
+    // Assert
+    expect(prepared.model.options.at(-1)?.id).toBe('hw-b200')
+    expect(prepared.model.hardware?.snapshots.map(({ snapshotId }) => snapshotId)).toEqual([
+      'inferencex-2026-09-29',
+    ])
+    expect(benchmarks.requested).toEqual(['inferencex-2026-09-29'])
+  })
+
+  it('하드웨어 대안이 없으면, 벤치마크 자료를 조회하지 않는다', async () => {
+    // Arrange
+    const benchmarks = new FakeBenchmarkRepository(comparisonSnapshot())
+
+    // Act
+    const prepared = await prepareScenario(syntheticScenario(), dependencies(benchmarks))
+
+    // Assert
+    expect(prepared.model.hardware).toBeUndefined()
+    expect(benchmarks.requested).toEqual([])
+  })
+
+  it('벤치마크 저장소 없이 하드웨어 대안을 계산하면, REFERENCE_DATA_UNAVAILABLE로 거부한다', async () => {
+    // Act
+    const error = await prepareScenario(hardwareScenario(), {
+      referenceData: new FakeReferenceDataRepository(),
+      hasher: new FakeHasher(),
+    }).catch((caught: unknown) => caught)
+
+    // Assert
+    expect(error).toBeInstanceOf(ApplicationError)
+    expect((error as ApplicationError).code).toBe('REFERENCE_DATA_UNAVAILABLE')
+  })
+
+  it('측정 곡선을 적용하지 않은 업무에 하드웨어 대안을 선택하면, INELIGIBLE_OPTION으로 거부한다', async () => {
+    // Arrange
+    const scenario = hardwareScenario(
+      [
+        hardwareOptionInput({
+          workloads: { analysis: { curveId: comparisonCurves.mtpB200.id, operatingPoint: '30' } },
+        }),
+      ],
+      { selection: { chat: 'hw-b200', analysis: 'hw-b200', agent: 'api-flagship' } },
+    )
+
+    // Act
+    const error = await prepareScenario(scenario, dependencies()).catch((caught: unknown) => caught)
+
+    // Assert
+    expect(error).toBeInstanceOf(ApplicationError)
+    expect((error as ApplicationError).issues).toEqual([
+      {
+        path: 'selection.chat',
+        code: 'INELIGIBLE_OPTION',
+        message: '업무 조건을 충족하지 않는 배포 방식이다',
+      },
+    ])
+  })
+
+  it.each<[string, HardwareOptionInput, string, string]>([
+    [
+      '스냅숏이 없음',
+      hardwareOptionInput({ snapshotId: 'inferencex-2026-01-01' }),
+      'hardwareOptions.hw-b200.snapshotId',
+      'UNKNOWN_SNAPSHOT',
+    ],
+    [
+      '스냅숏 해시가 다름',
+      hardwareOptionInput({ snapshotHash: 'c'.repeat(64) }),
+      'hardwareOptions.hw-b200.snapshotHash',
+      'SNAPSHOT_HASH_MISMATCH',
+    ],
+    [
+      '후보 모델이 아님',
+      hardwareOptionInput({ modelKey: 'beta-bench' }),
+      'hardwareOptions.hw-b200.modelKey',
+      'UNKNOWN_MODEL',
+    ],
+    [
+      '스냅숏에 없는 하드웨어',
+      hardwareOptionInput({ hardwareId: 'gb300' }),
+      'hardwareOptions.hw-b200.hardwareId',
+      'UNKNOWN_HARDWARE',
+    ],
+    [
+      '스냅숏에 없는 곡선',
+      hardwareOptionInput({
+        workloads: { chat: { curveId: '["missing"]', operatingPoint: '30' } },
+      }),
+      'hardwareOptions.hw-b200.workloads.chat.curveId',
+      'UNKNOWN_CURVE',
+    ],
+    [
+      '다른 하드웨어의 곡선',
+      hardwareOptionInput({
+        workloads: { chat: { curveId: comparisonCurves.h100.id, operatingPoint: '30' } },
+      }),
+      'hardwareOptions.hw-b200.workloads.chat.curveId',
+      'CURVE_MISMATCH',
+    ],
+    [
+      '다른 정밀도의 곡선',
+      hardwareOptionInput({ precision: 'fp4' }),
+      'hardwareOptions.hw-b200.workloads.analysis.curveId',
+      'CURVE_MISMATCH',
+    ],
+  ])(
+    '벤치마크 자료와 맞지 않는 하드웨어 대안은 INVALID_SCENARIO로 거부한다: %s',
+    async (_label, option, path, code) => {
+      // Act
+      const error = await prepareScenario(hardwareScenario([option]), dependencies()).catch(
+        (caught: unknown) => caught,
+      )
+
+      // Assert
+      expect(error).toBeInstanceOf(ApplicationError)
+      expect((error as ApplicationError).code).toBe('INVALID_SCENARIO')
+      expect(
+        (error as ApplicationError).issues.map((item) => [item.path, item.code]),
+      ).toContainEqual([path, code])
+    },
+  )
+})
+
+describe('normalizeStoredScenarioInput 형식 4', () => {
+  it('저장할 입력은 하드웨어 대안을 보존하고, 하드웨어 대안이 없는 형식 4는 형식 3으로 저장한다', () => {
+    // Act
+    const stored = normalizeStoredScenarioInput(hardwareScenario())
+    const empty = normalizeStoredScenarioInput(
+      syntheticScenario({ schemaVersion: 4, hardwareOptions: [] }),
+    )
+
+    // Assert
+    expect(stored.schemaVersion).toBe(4)
+    expect(stored.hardwareOptions).toEqual([hardwareOptionInput()])
+    expect(empty).toEqual(normalizeStoredScenarioInput(syntheticScenario()))
+    expect(empty.schemaVersion).toBe(3)
+    expect(empty).not.toHaveProperty('hardwareOptions')
   })
 })
 

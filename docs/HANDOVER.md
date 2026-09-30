@@ -1,8 +1,8 @@
 # AI Cost Dashboard 작업 인수인계
 
-**기준 시점**: 2026-09-29(한국 시간). 사용자 승인으로 2B 단계 2~7과 2C 단계 1의 코드를 main에 반영했고(3f347a8), 이어서 2C-H 단계 1~5를 반영했다(8bfd2dc). 운영 배포는 READY이며, Postgres 18에 0001~0007을 적용했다(2C-H는 마이그레이션이 없다). 공개 화면·가격 조회는 정상이고, Production의 Clerk·관리자 변수 등록과 운영 기능·사용자 검증은 남아 있다.
+**기준 시점**: 2026-09-29(한국 시간). 사용자 승인으로 2B 단계 2~7과 2C 단계 1의 코드를 main에 반영했다(3f347a8). 운영 배포는 READY이며, Postgres 18에 0001~0007을 적용했다. 이후 사용자 승인으로 원격 main에 2C-H 단계 5-3의 커밋 8bfd2dc까지 반영했다. 다음으로 2C-H 단계 7-3(전체 재검토, 결함 수정, 플랫폼 E2E를 제외한 Quality Gate, 운영 반영 검토 문서)과 사용자 확인 4건을 마쳤고, 2026-09-29 사용자 승인('main push하자')으로 플랫폼 E2E 전에 main에 반영했다. 운영 배포와 화면 확인 결과는 2C-H 계획의 Notes와 운영 반영 검토에 기록한다. Production의 Clerk·관리자 변수 등록과 운영 기능·사용자 검증은 남아 있다.
 **작성 배경**: 사용자가 2B 계획의 남은 작업을 다른 에이전트가 이어받는다고 알렸다. 따라서 현재 상태, 남은 작업, 작업 규칙, 환경 정보, 주의 사항을 문서 1개에 정리한다.
-**원본 계획**: 현재 구현은 2C 단계 2 이전에 삽입한 [PLAN_phase2c-hardware-summary.md](plans/PLAN_phase2c-hardware-summary.md)(2C-H, 2026-09-29 승인)를 따른다. 2C의 나머지 범위는 [PLAN_phase2c-data-integration.md](plans/PLAN_phase2c-data-integration.md)를 따르고, 2B 완료·운영 기록은 [PLAN_phase2b-platform.md](plans/PLAN_phase2b-platform.md)를 따른다. 계획 문서와 인수인계 문서의 내용이 다르면, 계획 문서의 Notes & Learnings를 먼저 확인하고, 두 문서를 함께 수정한다.
+**원본 계획**: 현재 구현은 2C 단계 2 이전에 삽입한 [PLAN_phase2c-hardware-summary.md](plans/PLAN_phase2c-hardware-summary.md)(2C-H, 2026-09-29 승인)를 따른다. 2C의 나머지 범위는 [PLAN_phase2c-data-integration.md](plans/PLAN_phase2c-data-integration.md)를 따르고, 2B 완료·운영 기록은 [PLAN_phase2b-platform.md](plans/PLAN_phase2b-platform.md)를 따른다. 계획 문서와 인수인계 문서의 내용이 다르면, 계획 문서의 Notes & Learnings를 먼저 확인하고, 계획 문서와 인수인계 문서를 함께 수정한다.
 
 ## 1. 먼저 읽을 문서
 
@@ -15,10 +15,13 @@
 |  5   | `docs/plans/PLAN_phase2-roadmap.md`                                  | 2A, 2B, 2C의 범위와 의존 관계                                                                    |
 |  6   | `docs/plans/PLAN_phase2a-wide-dashboard.md`                          | 완료한 2A의 기록과 2B로 넘긴 항목                                                                |
 |  7   | `docs/plans/PLAN_phase2c-data-integration.md`                        | 가격·성능·환율·실적 연동의 상세 초안, 승인할 결정, 2B 운영 완료 조건                             |
-|  8   | `docs/plans/PLAN_phase2c-hardware-summary.md`                        | 현재 진행 중인 2C-H(요약 화면 정리와 GPU 하드웨어 비교)의 결정 D1~D4·H1~H6과 7단계               |
+|  8   | `docs/plans/PLAN_phase2c-hardware-summary.md`                        | 현재 진행 중인 2C-H(요약 화면 정리와 GPU 하드웨어 비교)의 결정 D1~D4·H1~H7과 7단계               |
+|  9   | `docs/operations/benchmark-snapshot.md`                              | InferenceX 벤치마크 스냅숏의 갱신 명령, 검토 항목, 번들 등록, 이용 조건과 출처 표시              |
 | 참고 | `AI-Cost-Web-Plan.ko.md`, `AI-Cost-Module-Design.ko.md`, `DESIGN.md` | 서비스 구성안, 모듈 설계서(M01~M08), 화면 디자인 기준                                            |
 
 ## 2. 현재 상태
+
+2026-09-29 기준으로 2B 단계 2~7과 2C 단계 1은 main(3f347a8)에 반영했다. 원격 main은 같은 날 2C-H 단계 7-3의 최종 커밋으로 반영했고, 반영 전의 운영 배포는 2C-H 단계 5-3의 8bfd2dc다. 현재 작업은 2C-H(3.5절)이며, 2B 단계 2~7과 2C 단계 1의 운영 확인은 3.3절과 3.4절을 따른다. 아래 표와 설명은 2B 단계 1 완료 시점의 기록이다.
 
 2차 개발은 2A, 2B, 2C의 3개 계획으로 구성된다. 먼저 2A(넓은 화면 개편과 계산 기능 확장)는 7단계를 모두 마쳤고, 태그는 `phase2a-1`~`phase2a-7`이다. 다음으로 2B(플랫폼)는 7단계 중 단계 1을 main에 반영했다(커밋 c59c7c5, 태그 `phase2b-1`). 사용자는 2026-09-28에 GitHub CI 없이 진행하기로 결정했고, 로컬 품질 검사 뒤 직접 배포하는 방식으로 결정 D12를 변경했다. 따라서 원격 CI를 비활성화하고, 기존 운영 확인과 로컬 품질 기록으로 단계 1 Quality Gate를 확인해 단계 1을 완료했다. 마지막으로 2C(데이터 연동)는 상세 계획 작성 뒤 구현 승인을 받았다. 2B 로컬 코드를 기반으로 구현하며, 2B 운영 완료 조건은 별도로 확인한다.
 
@@ -100,27 +103,33 @@ GPU 가격 개정의 계산·JSON·시나리오·목록 연결도 완료했다. 
 
 ### main 반영과 운영 확인(2026-09-29)
 
-사용자의 main 반영·push 요청으로 원격 main을 3f347a8까지 반영했다. 운영 배포 dpl_DX1Mf2DFpM2a7cnqETrLaSbvfCmT는 READY이며, 빌드가 Postgres 18에 0001~0007을 적용했다. 품질 명령 11개·단위와 통합 3,155개·공개 E2E 194개·실제 Clerk 플랫폼 E2E 33개를 다시 통과했다. 운영 상태 API의 DB·sin1·3f347a8과 공개 화면 6개·가격 조회 2개의 200을 확인했다.
+사용자의 main 반영·push 요청으로 원격 main을 3f347a8까지 반영했다. 운영 배포 dpl_DX1Mf2DFpM2a7cnqETrLaSbvfCmT는 READY이며, 빌드가 Postgres 18에 0001~0007을 적용했다. 품질 명령 11개·단위와 통합 테스트 3,155개·공개 E2E 194개·실제 Clerk 플랫폼 E2E 33개가 다시 통과했다. 운영 상태 API의 DB·sin1·3f347a8과 공개 화면 6개·가격 조회 2개의 200을 확인했다.
 
 Production에는 Clerk 공개 키·비밀 키·관리자 이메일 변수가 없으며, 보호 API는 503 PLATFORM_NOT_CONFIGURED다. Preview의 3개 변수를 Production에도 적용하는 별도 승인을 요청했고, 아직 외부 설정은 변경하지 않았다. 운영 인증·저장·승인·공개 링크·DB 유지·백업·사용자 검증과 태그는 미완료로 유지한다. 기존 feat/phase2b-platform과 작업 브랜치의 이력은 보존했다.
 
 ### 3.5 2C-H 요약 화면 정리와 GPU 하드웨어 비교(2026-09-29)
 
-사용자는 2026-09-29에 main 기준 화면을 UI/UX 관점과 기업 담당자 관점으로 검토하도록 요청했다. 검토 결과는 [AI 비용 대시보드 의사결정 점검](https://claude.ai/artifact/SdFArPDD1ZnBfSUNMshbfX)에 있으며, 요약 화면의 표시 4가지(UX1~UX4)와 하드웨어 비교 부재를 우선 과제로 정리했다. 사용자는 두 과제를 한 계획으로 작성하도록 선택했고, [2C-H 계획](plans/PLAN_phase2c-hardware-summary.md)을 승인했다. 따라서 2C-H를 2C 단계 2 이전에 수행하고, 2C 단계 5는 2C-H가 구현한 기반 위에서 자동 수집과 검토·발행 연결을 완성한다.
+사용자는 2026-09-29에 main 기준 화면을 UI/UX 관점과 기업 담당자 관점으로 검토하도록 요청했다. 검토 결과는 [AI 비용 대시보드 의사결정 점검](https://claude.ai/artifact/SdFArPDD1ZnBfSUNMshbfX)에 있다. 검토는 요약 화면의 표시 4가지(UX1~UX4)와 하드웨어 비교 부재를 우선 과제로 정리했다. 사용자는 과제 2개를 계획 1개로 작성하도록 선택했고, [2C-H 계획](plans/PLAN_phase2c-hardware-summary.md)을 승인했다. 따라서 2C-H를 2C 단계 2 이전에 수행하고, 2C 단계 5는 2C-H가 구현한 기반 위에서 자동 수집과 검토·발행 연결을 완성한다.
 
-사용자 결정은 D1~D4와 H1~H6이다. 예를 들어 하드웨어 비교는 2C 단계 5의 일부를 먼저 구현하고(D1), 업무 길이와 측정 길이가 다르면 가장 가까운 시나리오를 근사값으로 계산에 사용한다(D2). 또한 자체 운영 후보 모델은 InferenceX 측정 모델로 다시 선정하고(D3), 참고 추정가는 사용자가 명시적으로 선택할 때만 계산에 사용한다(D4, H4). 마지막으로 가격이 '검증 전'이면 결론을 '조건부'로 표시하고(H1), InferenceX 스냅숏은 번들 JSON으로 시작한다(H6).
+사용자 결정은 D1~D4와 H1~H7이다. 예를 들어 하드웨어 비교는 2C 단계 5의 일부를 먼저 구현하고(D1), 업무 길이와 측정 길이가 다르면, 가장 가까운 시나리오를 근사값으로 계산에 사용한다(D2). 또한 자체 운영 후보 모델은 InferenceX 측정 모델로 다시 선정하고(D3), 참고 추정가는 사용자가 명시적으로 선택할 때만 계산에 사용한다(D4, H4). 곡선 그래프는 ECharts(Apache-2.0)를 비교 화면에서만 동적으로 불러온다(H7). 마지막으로 가격이 '검증 전'이면, 결론을 '조건부'로 표시하고(H1), InferenceX 스냅숏은 번들 JSON으로 시작한다(H6).
 
-커밋 메시지 형식은 `<유형>: <한국어 설명>(2C-H<단계>단계 <하위 단계>)`이고, 운영 배포를 확인한 뒤 `phase2c-h<단계>` 태그를 추가한다. 2C 단계 1의 운영 Quality Gate와 Production 로그인 설정은 기존 절차로 계속 추적한다.
+커밋 메시지 형식은 `<유형>: <한국어 설명>(2C-H<단계>단계 <하위 단계>)`이다. 운영 배포를 확인한 뒤에는 `phase2c-h<단계>` 태그를 추가한다. 2C 단계 1의 운영 Quality Gate와 Production 로그인 설정은 기존 절차로 계속 추적한다.
 
-2C-H 단계 1~5는 로컬 Quality Gate(품질 명령 11개, 공개 E2E 211개, 플랫폼 E2E 33개)를 통과했고, 사용자 요청으로 원격 main을 8bfd2dc까지 반영했다. 운영 상태 API의 DB 정상·sin1·8bfd2dc, 공개 화면 7개(`/hardware` 포함)와 가격 조회 API 2개의 200, 운영 `/hardware`의 그래프 표시를 확인했다. 남은 작업은 태그 `phase2c-h1`~`phase2c-h5`(사용자 확인 필요), 단계 6(하드웨어 대안의 계산 적용), 단계 7(보고서·내보내기·문서와 운영 반영)이다. 단계 6은 시나리오 형식 4와 업무별 처리량을 추가하며, 형식 1·2·3의 계산 키와 결과를 바꾸지 않아야 한다.
+2026-09-29에 사용자 요청으로 작업 환경을 macOS로 이전했다. 원격 main(8bfd2dc)을 가져와 로컬 작업 브랜치를 다시 만들었고, 이후 2C-H의 로컬 구현을 단계 7-3까지 진행했다. 단계 7-1은 보고서, JSON, CSV에 하드웨어 대안의 측정 출처와 가격 출처를 기록했고, 7-2는 [벤치마크 스냅숏 갱신 절차](operations/benchmark-snapshot.md)와 문서 갱신을 마쳤다. 7-3은 증거, 코드, 문체의 3개 관점으로 전체를 재검토했고, 결함 8건(코드 7건, 증거 1건)을 테스트 우선으로 수정했으며, [2C-H 운영 반영 검토](operations/phase2c-h-release-review.md)를 작성했다. 운영 반영 검토는 운영 배포와의 차이(커밋 목록), 재검토 결과, 로컬 품질 근거, 사용자 확인 항목 5개, 운영 승인과 확인 순서, 태그 제안을 포함한다.
+
+단계 1~4는 로컬 Quality Gate를 통과했다. 단계 5는 플랫폼 E2E를 제외한 품질 명령 10개와 5개 해상도 캡처를 확인했고, 단계 6은 단계 5와 같은 항목에 더해 변이 시험 3개를 확인했다. 단계 7은 코드의 최종 커밋 cc01680을 기준으로 같은 품질 명령 10개(테스트 3,557개, 공개 E2E 220개)를 확인했고, 5개 해상도 캡처는 소스 코드가 같은 16732bc에서 확인했다. 캡처 검토에서 찾은 표시 결함 1건은 16732bc에서 수정했다. 반면 플랫폼 E2E는 macOS 작업 환경에 `.env.platform.local`(Clerk 개발 키와 테스트 사용자 이메일 5개)이 없으므로, 사용자가 파일을 준비한 뒤 실행한다. 따라서 단계 5~7의 Quality Gate는 플랫폼 E2E를 실행할 때까지 미완료로 유지한다.
+
+운영 상태 API는 반영 전인 2026-09-29에 commit 8bfd2dc를 반환했다. 따라서 반영 전의 운영에는 하드웨어 비교 화면이 있었지만, 단계 5-3의 수정 1건(측정점 정보 상자의 가격 출처와 운영점 값 행의 측정 출처), 단계 6의 하드웨어 대안 적용, 단계 7의 보고서·파일 기록과 7-3의 결함 수정은 없었다. 2C-H는 DB 마이그레이션을 추가하지 않았다. SC6의 병렬 구성 처리와 하드웨어 비교의 기본 가격 규칙은 2026-09-29에 사용자가 권장안을 선택했고, 4-0의 확정 후보 표와 가격 조사 대상은 같은 날 그대로 확정했다. 또한 사용자는 원격 main 8bfd2dc의 반영을 승인했다고 확인했고, 같은 날 플랫폼 E2E 전의 main 반영을 승인했다. 남은 작업은 운영 배포와 화면 확인의 기록, 플랫폼 E2E(사용자가 `.env.platform.local`을 준비한 뒤 실행), `phase2c-h1`~`phase2c-h7` 태그(별도 승인)다.
+
+8bfd2dc 반영 시점의 기록은 다음과 같다. 2C-H 단계 1~5는 Windows 환경에서 로컬 Quality Gate(품질 명령 11개, 공개 E2E 211개, 플랫폼 E2E 33개)를 통과했고, 사용자 요청으로 원격 main을 8bfd2dc까지 반영했다. 또한 운영 상태 API의 DB 정상·sin1·8bfd2dc, 공개 화면 7개(`/hardware` 포함)와 가격 조회 API 2개의 200, 운영 `/hardware`의 그래프 표시를 확인했다. 따라서 플랫폼 E2E 33개의 통과는 8bfd2dc 기준이며, 이후 단계 5-3 수정과 단계 6·7을 포함한 main에서는 플랫폼 E2E를 다시 실행해야 한다.
 
 ## 4. 작업 규칙
 
 ### 4.1 계획 문서와 진행 기록
 
-- 현재 원본 계획은 `docs/plans/PLAN_phase2c-hardware-summary.md`(2C-H)이고, 2C의 나머지 범위는 `docs/plans/PLAN_phase2c-data-integration.md`다. 두 파일을 직접 수정한다. 2B 기록은 `docs/plans/PLAN_phase2b-platform.md`에 보존한다.
+- 현재 원본 계획은 `docs/plans/PLAN_phase2c-hardware-summary.md`(2C-H)이고, 2C의 나머지 범위는 `docs/plans/PLAN_phase2c-data-integration.md`다. 2C-H 계획과 2C 계획 파일을 직접 수정한다. 2B 기록은 `docs/plans/PLAN_phase2b-platform.md`에 보존한다.
 - 하위 단계마다 RED에서 실패한 테스트 이름과 수를 기록한 뒤 구현한다. 또한 GREEN과 REFACTOR 뒤 품질 명령을 실행하고, 체크박스를 표시하며, Notes & Learnings의 단계 기록에 결과와 계획과 다르게 구현한 사항을 기록한다.
-- 하위 단계를 마칠 때마다 `codex/phase2c-data-integration`에 커밋한다. 커밋 메시지 형식은 `<유형>: <한국어 설명>(2C-<단계>단계 <하위 단계>)`다.
+- 하위 단계를 마칠 때마다 `codex/phase2c-data-integration`에 커밋한다. 커밋 메시지 형식은 `<유형>: <한국어 설명>(2C-<단계>단계 <하위 단계>)`이고, 2C-H 계획의 작업은 `(2C-H<단계>단계 <하위 단계>)`를 사용한다.
 - 단계를 마치면, 공통 품질 기준과 단계별 Quality Gate를 확인한다. 2B 단계 1은 main 반영 전에 증거(완료 표시와 기록의 근거), 코드(동작 오류와 보안), 문체의 3개 관점으로 재검토했고, 이후 단계도 같은 방식을 권장한다. 마지막으로 사용자 확인을 받아 main에 fast-forward로 반영하고, 운영 배포를 확인한 뒤 `phase2c-<단계>` 태그를 추가한다.
 
 ### 4.2 품질 명령
@@ -186,16 +195,16 @@ pnpm audit --prod
 | 항목          | 값                                                                                                                                                |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | GitHub 저장소 | `verydeeeeplearning/ai-cost-dashboard`(비공개), 기본 브랜치 `main`                                                                                |
-| 작업 브랜치   | `codex/phase2c-data-integration`(로컬 전용). 2B의 `feat/phase2b-platform`은 554163a에서 유지한다. push는 별도 승인을 기다린다                     |
+| 작업 브랜치   | `codex/phase2c-data-integration`. 원격 브랜치는 e6a36f3이고, 로컬 브랜치는 main의 8bfd2dc에서 다시 만들었다. 2B의 `feat/phase2b-platform`은 554163a에서 유지한다. push는 별도 승인을 기다린다 |
 | Vercel        | 팀 `verydeeeeplearnings-projects`, 프로젝트 `ai-cost-dashboard`, Hobby 요금제. main push는 운영 배포, 다른 브랜치 push는 미리보기 배포를 실행한다 |
 | 운영 주소     | https://ai-cost-dashboard-six.vercel.app, https://ai-cost-dashboard-verydeeeeplearnings-projects.vercel.app                                       |
 | 빌드와 함수   | 빌드 명령 `pnpm db:deploy && pnpm build`, 함수 지역 `sin1`(`vercel.json`), Vercel의 Node.js 24.x(로컬과 CI는 22)                                  |
 | 배포 보호     | Vercel 배포 보호 꺼짐(`ssoProtection: null`), Git fork 보호 켬                                                                                    |
 | Neon          | 리소스 `neon-erin-house`, 지역 `sin1`(`ap-southeast-1`), Free 요금제, Neon Auth 끔, Postgres 18, Production과 Preview에 연결                      |
 | 환경 변수     | Neon 변수 16개(Config 형식)와 `PLATFORM_REQUIRED=database`, Production과 Preview에만 등록                                                         |
-| Clerk         | 설치와 Development·Preview 연결 완료. Google OAuth와 이메일 인증 코드 사용, 시험 사용자 5명과 플랫폼 E2E 10개 확인. Production 키와 웹훅은 대기   |
-| CI            | 사용하지 않는다(2026-09-28 사용자 결정). 원격 CI 비활성화 완료, 작업 브랜치에서 CI 파일 제거. main의 파일 제거는 다음 반영 때 적용                |
-| 로컬 환경     | Windows 11, PowerShell과 Git Bash, Node.js 22.20.0, pnpm 10.29.2, Vercel CLI 60.1.3(로그인 완료), GitHub CLI(`gh`) 인증 완료                      |
+| Clerk         | 설치와 Development·Preview 연결 완료. Google OAuth와 이메일 인증 코드 사용, 시험 사용자 5명과 플랫폼 E2E 33개 확인(3f347a8 반영 시점). Production 키와 웹훅은 대기   |
+| CI            | 사용하지 않는다(2026-09-28 사용자 결정). 원격 CI 비활성화 완료, CI 파일은 작업 브랜치와 main(3f347a8 반영)에서 제거                |
+| 로컬 환경     | 2026-09-29부터 macOS(Darwin 25.5, zsh, Node.js 22.23.2, pnpm 10.29.2, GitHub CLI 설치, Vercel CLI 미설치)에서 작업한다. 이전 환경은 Windows 11, PowerShell과 Git Bash, Node.js 22.20.0, Vercel CLI 60.1.3이다 |
 
 ## 6. 자주 사용하는 명령
 
@@ -218,6 +227,12 @@ curl -s https://ai-cost-dashboard-six.vercel.app/api/health
 gh run list --limit 3
 ```
 
+InferenceX 벤치마크 스냅숏의 갱신 명령은 1개이고, 검토와 번들 등록 절차는 [벤치마크 스냅숏 갱신 절차](operations/benchmark-snapshot.md)에 있다.
+
+```bash
+pnpm benchmarks:snapshot
+```
+
 ## 7. 주의 사항
 
 - **작업 브랜치 push**: 다른 브랜치의 push는 미리보기 배포를 만들고, 빌드가 `db:deploy`를 실행한다. 따라서 Neon의 Preview 설정(3.1의 1)을 확인하기 전에는, 미리보기 배포가 운영 DB에 마이그레이션을 적용할 수 있다.
@@ -232,7 +247,11 @@ gh run list --limit 3
 - **PGlite 테스트**: Vitest `db` 프로젝트는 동시 실행 파일 2개, 테스트 제한 시간 30초를 사용한다. PGlite 인스턴스 생성에 1.8~4.9초가 필요하므로, 부하가 높으면, 제한 시간 초과가 발생할 수 있다.
 - **Neon 사용량**: `/api/health`는 인증 없이 요청마다 DB 질의를 실행한다. 따라서 주 1회 compute 사용 시간을 점검하고, 월 한도(100 CU-hour)의 70%를 초과하면, 계획의 위협 S8 대응을 적용한다.
 - **다른 제품 주소**: https://ai-cost-dashboard.vercel.app 은 AI Cost Dashboard와 관련 없는 다른 회사의 제품이다. 운영 확인에는 5절의 운영 주소만 사용한다.
+- **벤치마크 스냅숏 파일**: 배포한 스냅숏 파일과 `bundled-benchmarks.ts`의 불러오기 항목은 수정하거나 삭제하지 않는다. 형식 4 시나리오가 스냅숏 ID와 내용 해시를 고정하므로, 항목이 없으면, `UNKNOWN_SNAPSHOT`으로, 내용이 바뀌면, `SNAPSHOT_HASH_MISMATCH`로 저장 개정본의 재계산이 거부된다.
+- **macOS 셸**: macOS에는 `timeout` 명령이 없다. 또한 zsh는 `--include=*.ts` 같은 인자의 `*`를 파일 이름으로 확장하므로, 인자를 따옴표로 감싸거나 경로를 직접 지정한다.
 
 ## 8. Claude Code로 이어받는 경우
 
-Claude Code는 전역 규칙 `C:\Users\aquap\.claude\CLAUDE.md`와 저장소의 `CLAUDE.md`(`AGENTS.md`를 가져온다)를 자동으로 읽는다. 또한 프로젝트 메모리는 `C:\Users\aquap\.claude\projects\C--Users-aquap-Desktop-AI-Cost-Dashboard\memory\`에 있고, `MEMORY.md`가 색인이다. 서브에이전트를 사용하면, 결과를 파일로 받고, 에이전트 1개에 질문 1개를 배정하며, 결과가 누락되면, `C:\Users\aquap\.claude\tools\read_subagent_report.py`로 트랜스크립트에서 회수한다. 단계 1 재검토 보고서 3건은 이전 세션의 임시 폴더에만 있으므로, 계획 문서 Notes의 요약을 참고한다.
+Claude Code는 저장소의 `CLAUDE.md`(`AGENTS.md`를 가져온다)를 자동으로 읽는다. Windows 환경에서는 전역 규칙 `C:\Users\aquap\.claude\CLAUDE.md`도 읽고, 프로젝트 메모리는 `C:\Users\aquap\.claude\projects\C--Users-aquap-Desktop-AI-Cost-Dashboard\memory\`에 있으며, `MEMORY.md`가 색인이다. 반면 macOS 작업 환경에는 전역 규칙 파일이 없으므로, 문체 규칙은 4.5절의 요약을 따르고, 프로젝트 메모리는 `~/.claude/projects/-Users-second-brain-Desktop-ai-cost-dashboard/memory/`를 사용한다.
+
+서브에이전트를 사용하면, 결과를 파일로 받고, 에이전트 1개에 질문 1개를 배정한다. Windows 환경에서 결과가 누락되면, `C:\Users\aquap\.claude\tools\read_subagent_report.py`로 트랜스크립트에서 회수한다. 단계 1 재검토 보고서 3건은 이전 세션의 임시 폴더에만 있으므로, 계획 문서 Notes의 요약을 참고한다.

@@ -13,6 +13,7 @@ import type { ProjectTransactionalPorts } from './ports/unit-of-work'
 import type { StoredScenario, StoredRevision, RunInsert } from './ports/project-repositories'
 import type { RequestContext } from './request-context'
 import { revisionInputHash } from './revision-input-hash'
+import { hardwareSourcesOf, type HardwareSources } from '@/application/scenario/hardware-references'
 import { normalizeStoredScenarioInput } from '@/application/scenario/normalize-scenario-input'
 import { prepareScenario } from '@/application/scenario/prepare-scenario'
 import { quotaViolation, type QuotaName } from '@/domain/platform/quotas'
@@ -34,7 +35,8 @@ export interface PreparedRevisionInput {
   readonly client: RevisionInputRequest['client']
 }
 
-export interface RevisionWriterDependencies {
+/** 하드웨어 대안의 벤치마크 저장소(benchmarks, candidates)는 형식 4의 하드웨어 대안을 검사하고, 계산할 때 필요하다. */
+export interface RevisionWriterDependencies extends HardwareSources {
   readonly parser: ScenarioInputParser
   readonly hasher: Hasher
   readonly ids: IdGenerator
@@ -106,6 +108,7 @@ export class RevisionWriter {
       await prepareScenario(input, {
         referenceData: tx.referenceData,
         hasher: this.dependencies.hasher,
+        ...hardwareSourcesOf(this.dependencies),
       })
     } catch (error) {
       if (error instanceof ApplicationError && error.code === 'INVALID_SCENARIO')
@@ -166,6 +169,7 @@ export class RevisionWriter {
       timer: this.dependencies.timer,
       commitSha: this.dependencies.commitSha,
       reportBuilder: this.dependencies.reportBuilder,
+      ...hardwareSourcesOf(this.dependencies),
     }).execute({
       id: this.dependencies.ids.next(),
       organizationId: scenario.organizationId,

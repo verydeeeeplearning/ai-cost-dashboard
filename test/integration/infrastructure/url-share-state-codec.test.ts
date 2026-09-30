@@ -9,6 +9,7 @@ import {
   withWorkload,
 } from '../../support/application'
 import { captureError } from '../../support/capture-error'
+import { hardwareOptionInput, hardwareScenario } from '../../support/hardware-options'
 
 const codec = new UrlShareStateCodec()
 
@@ -214,7 +215,7 @@ describe('UrlShareStateCodec', () => {
 
   it.each<[string, unknown]>([
     ['공유 상태 버전', { ...state(), version: 2 }],
-    ['시나리오 버전', { ...state(), scenario: { ...syntheticScenario(), schemaVersion: 4 } }],
+    ['시나리오 버전', { ...state(), scenario: { ...syntheticScenario(), schemaVersion: 5 } }],
   ])('버전이 다르면 SHARE_STATE_VERSION_MISMATCH로 거부한다: %s', (_label, value) => {
     expect(errorCodeOf(encodeJson(value))).toBe('SHARE_STATE_VERSION_MISMATCH')
   })
@@ -274,6 +275,37 @@ describe('UrlShareStateCodec', () => {
     expect((error as ApplicationError).issues.map(({ path }) => path)).toEqual([
       'scenario.periods.0.employees',
     ])
+  })
+})
+
+describe('UrlShareStateCodec 형식 4', () => {
+  it('하드웨어 대안을 포함한 형식 4 시나리오를 왕복 복원한다', () => {
+    // Arrange
+    const original = state({ scenario: hardwareScenario() })
+
+    // Act
+    const decoded = codec.decode(codec.encode(original))
+
+    // Assert
+    expect(decoded).toEqual(original)
+  })
+
+  it('공유 문자열이 길이 한도를 넘으면, 해석할 수 없는 주소를 만들지 않고 SHARE_STATE_TOO_LONG으로 거부한다', () => {
+    // Arrange: 곡선 ID가 긴 하드웨어 대안 20개는 공유 문자열 한도 20,000자를 넘는다.
+    const curve = { curveId: 'c'.repeat(200), operatingPoint: '30' }
+    const options = Array.from({ length: 20 }, (_, index) =>
+      hardwareOptionInput({
+        optionId: `hw-b200-${index + 1}`,
+        workloads: { chat: curve, analysis: curve, agent: curve },
+      }),
+    )
+
+    // Act
+    const error = captureError(() => codec.encode(state({ scenario: hardwareScenario(options) })))
+
+    // Assert
+    expect(error).toBeInstanceOf(ApplicationError)
+    expect((error as ApplicationError).code).toBe('SHARE_STATE_TOO_LONG')
   })
 })
 

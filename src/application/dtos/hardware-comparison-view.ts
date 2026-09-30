@@ -4,15 +4,19 @@ import type {
   EvidenceDto,
   MoneyDto,
 } from '@/application/dtos/common'
-import type { QualityTier } from '@/application/dtos/scenario-input'
+import type {
+  QualityTier,
+  RentalPricingCondition,
+  ScenarioInput,
+} from '@/application/dtos/scenario-input'
 
-/** 하드웨어 1종의 조작 값이다. 값을 비우면 가격 선택 규칙과 곡선 선택 규칙의 기본값을 사용한다. */
+/** 하드웨어 1종의 조작 값이다. 값을 비우면, 가격 선택 규칙과 곡선 선택 규칙의 기본값을 사용한다. */
 export interface HardwareSettings {
-  /** 사용할 구성의 곡선 ID다. 지정하지 않으면 운영점에서 처리량이 가장 높은 구성의 곡선이다. */
+  /** 사용할 구성의 곡선 ID다. 지정하지 않으면, 운영점에서 처리량이 가장 높은 구성의 곡선이다. */
   readonly curveId?: string
-  /** 조직 견적(GPU 1개 시간당, 기준정보 통화)이다. 있으면 다른 가격보다 먼저 사용한다. */
+  /** 조직 견적(GPU 1개 시간당, 기준정보 통화)이다. 있으면, 다른 가격보다 먼저 사용한다. */
   readonly orgQuote?: string
-  /** 사용자가 고른 가격 목록 항목이다. */
+  /** 사용자가 선택한 가격 목록 항목이다. */
   readonly entryId?: string
   /** 공개 가격이 없을 때 참고 추정가를 사용한다(H4). */
   readonly useReference?: boolean
@@ -20,23 +24,23 @@ export interface HardwareSettings {
   readonly gpusPerUnit?: string
 }
 
-/** GPU 하드웨어 비교 화면의 조작 값이다. 값을 비우면 시나리오와 기준정보의 기본값을 사용한다. */
+/** GPU 하드웨어 비교 화면의 조작 값이다. 값을 비우면, 시나리오와 기준정보의 기본값을 사용한다. */
 export interface HardwareComparisonSettings {
-  /** 대상 업무다. 지정하지 않으면 마지막 기간의 사용량이 있는 첫 업무다. */
+  /** 대상 업무다. 지정하지 않으면, 마지막 기간의 사용량이 있는 첫 업무다. */
   readonly workloadId?: string
-  /** InferenceX 모델 키다. 지정하지 않으면 대상 업무의 요구 등급을 충족하는 첫 후보 모델이다. */
+  /** InferenceX 모델 키다. 지정하지 않으면, 대상 업무의 요구 등급을 충족하는 첫 후보 모델이다. */
   readonly modelKey?: string
-  /** 측정 시나리오 ID다. 지정하지 않으면 업무 길이에 가장 가까운 고정 길이 시나리오다. */
+  /** 측정 시나리오 ID다. 지정하지 않으면, 업무 길이에 가장 가까운 고정 길이 시나리오다. */
   readonly scenarioId?: string
-  /** 정밀도다. 지정하지 않으면 측정 하드웨어가 가장 많은 정밀도다. */
+  /** 정밀도다. 지정하지 않으면, 측정 하드웨어가 가장 많은 정밀도다. */
   readonly precision?: string
-  /** 운영점(사용자당 초당 토큰)이다. 지정하지 않으면 업무의 응답 속도 목표, 목표가 없으면 기본 운영점이다. */
+  /** 운영점(사용자당 초당 토큰)이다. 지정하지 않으면, 업무의 응답 속도 목표, 목표가 없으면, 기본 운영점이다. */
   readonly operatingPoint?: string
-  /** 월 토큰 사용량이다. 지정하지 않으면 대상 업무의 마지막 기간 사용량이다. */
+  /** 월 토큰 사용량이다. 지정하지 않으면, 대상 업무의 마지막 기간 사용량이다. */
   readonly monthlyTokens?: string
   readonly utilization?: string
   readonly headroomFactor?: string
-  /** 자체 운영의 월 운영 고정비다. 지정하지 않으면 기준정보의 운영 고정비다. */
+  /** 자체 운영의 월 운영 고정비다. 지정하지 않으면, 기준정보의 운영 고정비다. */
   readonly operatingCostPerMonth?: string
   /** 하드웨어 ID별 조작 값이다. */
   readonly hardware?: Readonly<Record<string, HardwareSettings>>
@@ -53,23 +57,23 @@ export interface HardwareWorkloadOptionDto {
   readonly name: string
   /** 마지막 기간의 월 토큰 사용량이다. */
   readonly monthlyTokens: string
-  /** 응답 속도 목표(사용자당 초당 토큰)다. 목표가 없으면 없다. */
+  /** 응답 속도 목표(사용자당 초당 토큰)다. 목표가 없으면, 없다. */
   readonly responseTarget?: string
 }
 
-/** 사용한 측정 시나리오와 업무 길이의 차이다. approximated이면 업무 길이와 측정 길이가 다른 근사값이다(D2). */
+/** 사용한 측정 시나리오와 업무 길이의 차이다. approximated이면, 업무 길이와 측정 길이가 다른 근사값이다(D2). */
 export interface MeasuredScenarioDto {
   readonly id: string
   readonly isl: number
   readonly osl: number
   readonly approximated: boolean
-  /** 로그 거리다. 0이면 같은 길이다. */
+  /** 로그 거리다. 0이면, 같은 길이다. */
   readonly distance: number
   readonly workload: { readonly inputTokens: string; readonly outputTokens: string }
   readonly selection: 'length_match' | 'input'
 }
 
-/** 곡선 측정점 1개와 지표 3개다. 비용 지표는 기준정보 통화(USD) 기준이고, 가격이 없으면 없다. */
+/** 곡선 측정점 1개와 지표 3개다. 비용 지표는 기준정보 통화(USD) 기준이고, 가격이 없으면, 없다. */
 export interface CurvePointDto {
   readonly interactivity: string
   readonly throughputPerGpu: string
@@ -114,7 +118,7 @@ export interface GpuPriceEntryDto {
   readonly note?: string
 }
 
-/** 계산에 사용한 가격이다. rule은 가격 선택 규칙이고, 항목에서 가져온 가격이면 entry가 있다. */
+/** 계산에 사용한 가격이다. rule은 가격 선택 규칙이고, 항목에서 가져온 가격이면, entry가 있다. */
 export interface AppliedGpuPriceDto {
   readonly rule: 'org_quote' | 'chosen_entry' | 'public_median' | 'reference_estimate'
   readonly source: 'org_quote' | 'public_list' | 'reference_estimate'
@@ -152,7 +156,7 @@ export interface HardwareRowDto {
   readonly gpusPerUnit: string
   /** curve는 공개 벤치마크 측정 곡선, estimate는 기준정보·시나리오의 추정 월 처리량이다. */
   readonly measurement: 'curve' | 'estimate'
-  /** estimate이면 GPU당 월 처리량(가동률 반영)과 처리량 출처다. */
+  /** estimate이면, GPU당 월 처리량(가동률 반영)과 처리량 출처다. */
   readonly estimate?: { readonly tokensPerGpuPerMonth: string; readonly source: string }
   readonly curve?: HardwareCurveDto
   /** 같은 조건의 구성별 곡선이다. 사용자가 구성을 바꿀 때 사용한다. */
@@ -162,14 +166,14 @@ export interface HardwareRowDto {
   readonly price?: AppliedGpuPriceDto
   readonly priceEntries: readonly GpuPriceEntryDto[]
   /**
-   * 참고 추정가 적용을 제공하면 true다. 참고 추정가 항목이 있고 공개 온디맨드 가격이 없을 때다. 공개 가격이 있으면
-   * 참고 추정가는 가격 항목(priceEntries)에서 직접 고른다.
+   * 참고 추정가 적용을 제공하면, true다. 참고 추정가 항목이 있고, 공개 온디맨드 가격이 없을 때다. 공개 가격이 있으면,
+   * 참고 추정가는 가격 항목(priceEntries)에서 직접 선택한다.
    */
   readonly referenceAvailable: boolean
   readonly operating: HardwareOperatingDto
 }
 
-/** 응답 속도 구간과 그 구간의 최저 비용 하드웨어다. 가격이 있는 측정 하드웨어가 없는 구간은 null이다. */
+/** 응답 속도 구간과 해당 구간의 최저 비용 하드웨어다. 가격이 있는 측정 하드웨어가 없는 구간은 null이다. */
 export interface EnvelopeSegmentDto {
   readonly hardwareId: string | null
   readonly from: string
@@ -224,6 +228,35 @@ export interface HardwareComparisonViewDto {
   readonly hardware: readonly HardwareRowDto[]
   readonly envelope: readonly EnvelopeSegmentDto[]
   readonly crossings: readonly CostCrossingDto[]
-  /** 같은 등급의 API 대안이 없으면 없다. */
+  /** 같은 등급의 API 대안이 없으면, 없다. */
   readonly apiBaseline?: ApiBaselineDto
+}
+
+/** 비교 화면의 하드웨어를 업무에 적용하는 요청이다. settings는 비교 화면의 현재 조작 값이다. */
+export interface ApplyHardwareRequest {
+  readonly hardwareId: string
+  readonly settings: HardwareComparisonSettings
+}
+
+/** 비교 화면의 하드웨어를 업무에 적용한 결과다. 화면은 scenario로 시나리오를 바꾸고, 다른 화면을 다시 계산한다. */
+export interface AppliedHardwareOptionDto {
+  readonly scenario: ScenarioInput
+  readonly optionId: string
+  /** 계산 모델의 대안 이름이다. 예를 들어 'NeoCloud GPU · B200'이다. */
+  readonly optionName: string
+  readonly workloadId: string
+  /**
+   * 시나리오에 저장한 운영점(사용자당 초당 토큰)이다. 대상 업무에 응답 속도 목표가 있으면, 화면의 운영점 대신 목표
+   * 응답 속도이고, operatingPointSource는 workload_target이다.
+   */
+  readonly operatingPoint: string
+  readonly operatingPointSource: HardwareComparisonViewDto['operatingPointSource']
+  /**
+   * 가격의 단가 조건이 시나리오의 단가 조건과 다르면, 단가 조건 2개다. 추천 조합과 절감 기회는 적용한 대안을 후보로
+   * 사용하지 않고, 적용한 대안을 단가 조건이 다른 GPU 임대 대안과 함께 선택하면, 요약은 결론 대신 비교만 표시한다.
+   */
+  readonly pricingConditionMismatch?: {
+    readonly price: RentalPricingCondition
+    readonly scenario: RentalPricingCondition
+  }
 }

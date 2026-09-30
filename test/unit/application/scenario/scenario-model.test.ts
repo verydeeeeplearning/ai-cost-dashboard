@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
-import { buildScenarioModel, isPriced } from '@/application/scenario/scenario-model'
+import {
+  buildScenarioModel,
+  isPriced,
+  type HardwareReferences,
+} from '@/application/scenario/scenario-model'
 import { required } from '@/application/scenario/required'
-import type { DeploymentOption } from '@/domain/entities/deployment-option'
+import type { DeploymentOption, GpuDeploymentOption } from '@/domain/entities/deployment-option'
 import {
   measuredCurve,
   releaseWithPurchaseOption,
@@ -17,6 +21,8 @@ import {
 } from '../../../support/application'
 import { d } from '../../../support/values'
 import { priceRevisionInput } from '../../../support/price-revision'
+import { comparisonSnapshot, syntheticCandidates } from '../../../support/benchmarks'
+import { hardwareOptionInput, hardwareScenario } from '../../../support/hardware-options'
 
 const demandOf = (
   model: ReturnType<typeof buildScenarioModel>,
@@ -591,5 +597,213 @@ describe('buildScenarioModel 업무별 사용자 수', () => {
 
     // Assert: 직원 1,000명 × 참여율 0.5
     expect(demandOf(model, 'chat').result.users.toString()).toBe('500')
+  })
+})
+
+describe('buildScenarioModel 하드웨어 대안', () => {
+  const references = (): HardwareReferences => ({
+    snapshots: [comparisonSnapshot()],
+    candidates: syntheticCandidates(),
+  })
+
+  /** chat 업무의 요청당 토큰을 측정 길이(1k/1k)와 같게 바꾼다. 따라서 chat 곡선은 근사값이 아니다. */
+  const exactChat = (input: ScenarioInput): ScenarioInput =>
+    withWorkload(input, 'chat', {
+      demand: { inputTokensPerRequest: '1024', outputTokensPerRequest: '1024' },
+    })
+
+  const gpuOf = (model: ReturnType<typeof buildScenarioModel>, optionId: string) => {
+    const option = optionOf(model, optionId)
+    if (option.kind !== 'gpu') {
+      throw new Error(`GPU 대안이 아니다: ${optionId}`)
+    }
+    return option
+  }
+
+  const curvePointsOf = (option: GpuDeploymentOption, workloadId: string) =>
+    option.capacity.measured?.workloads[workloadId]?.curve.points.map(
+      ({ interactivity, throughput }) => [interactivity.toString(), throughput.toString()],
+    )
+
+  /** comparisonSnapshot의 B200 MTP 1k/1k 곡선(응답 속도, GPU 1개의 초당 토큰)이다. */
+  const MTP_POINTS = [
+    ['25', '1500'],
+    ['50', '800'],
+    ['90', '300'],
+  ]
+
+  it('하드웨어 대안은 기준정보 대안 뒤에 두고, 업무별 곡선과 입력한 가격, 같은 호스팅 임대 대안의 비용 범위를 사용한다', () => {
+    // Act
+    const model = buildScenarioModel(hardwareScenario(), syntheticRelease(), {}, references())
+
+    // Assert
+    expect(model.options.map(({ id }) => id)).toEqual([
+      'api-basic',
+      'api-balanced',
+      'api-flagship',
+      'gpu-rental',
+      'gpu-instance',
+      'hw-b200',
+    ])
+    const option = gpuOf(model, 'hw-b200')
+    expect(option).toMatchObject({
+      name: 'NeoCloud GPU · B200',
+      hardwareId: 'b200',
+      hosting: 'neocloud',
+      qualityTier: 'balanced',
+      dataEnvironment: 'self_managed',
+      currency: 'USD',
+      recurringCosts: [],
+      bundledComponents: ['facility', 'maintenance'],
+    })
+    expect(option.acquisition).toEqual({
+      kind: 'rental',
+      pricingCondition: 'on_demand',
+      billingUnit: 'gpu_hour',
+      pricePerGpu: d('4'),
+      sourceRef: 'https://prices.example.com/lambda-b200',
+      priceSource: 'public_list',
+    })
+    expect(option.capacity.throughput).toBeUndefined()
+    expect(option.capacity.headroomFactor.toString()).toBe('1')
+    expect(option.capacity.headroomFactorSourceRef).toBe('Sheet!H1')
+    expect(option.capacity.gpusPerUnit.toString()).toBe('1')
+    expect(option.capacity.measured?.utilization.toString()).toBe('0.75')
+    expect(option.capacity.measured?.utilizationSourceRef).toBe('Sheet!U1')
+    expect(Object.keys(option.capacity.measured?.workloads ?? {})).toEqual(['chat', 'analysis'])
+    expect(curvePointsOf(option, 'chat')).toEqual(MTP_POINTS)
+    const chat = option.capacity.measured?.workloads.chat
+    expect(chat?.operatingPoint.toString()).toBe('30')
+    expect(chat?.approximated).toBe(true)
+    expect(chat?.sourceRef).toBe(
+      'SemiAnalysis InferenceX™ · inferencex-2026-09-29 · b200 sglang mtp fp8 · 1024/1024 · 2026-09-18',
+    )
+    expect(model.hardware).toEqual(references())
+  })
+
+  it('기존 A100 대안은 기존 공통 처리량을 사용하고, 업무별 곡선이 없다', () => {
+    // Act
+    const model = buildScenarioModel(hardwareScenario(), syntheticRelease(), {}, references())
+
+    // Assert
+    const rental = gpuOf(model, 'gpu-rental')
+    expect(rental.capacity.throughput?.tokensPerGpuPerMonth.toString()).toBe('1000000000')
+    expect(rental.capacity.measured).toBeUndefined()
+  })
+
+  it('업무 길이가 측정 길이와 같은 곡선은 근사값이 아니다', () => {
+    // Act
+    const model = buildScenarioModel(
+      exactChat(hardwareScenario()),
+      syntheticRelease(),
+      {},
+      references(),
+    )
+
+    // Assert
+    const workloads = gpuOf(model, 'hw-b200').capacity.measured?.workloads
+    expect(workloads?.chat?.approximated).toBe(false)
+    expect(workloads?.analysis?.approximated).toBe(true)
+  })
+
+  it.each([
+    ['0.5', '500000000', ['750', '400', '150']],
+    ['2', '2000000000', ['3000', '1600', '600']],
+  ])('처리량 민감도 %s배는 근사 곡선과 공통 처리량에만 적용한다', (factor, common, analysis) => {
+    // Act
+    const model = buildScenarioModel(
+      exactChat(hardwareScenario()),
+      syntheticRelease(),
+      { adjustment: { kind: 'throughput_multiplier', factor: d(factor) } },
+      references(),
+    )
+
+    // Assert
+    const option = gpuOf(model, 'hw-b200')
+    expect(curvePointsOf(option, 'chat')).toEqual(MTP_POINTS)
+    expect(curvePointsOf(option, 'analysis')?.map(([, throughput]) => throughput)).toEqual(analysis)
+    expect(gpuOf(model, 'gpu-rental').capacity.throughput?.tokensPerGpuPerMonth.toString()).toBe(
+      common,
+    )
+  })
+
+  it('처리량을 직접 지정해도, 하드웨어 대안의 곡선은 바꾸지 않는다', () => {
+    // Act
+    const model = buildScenarioModel(
+      hardwareScenario(),
+      syntheticRelease(),
+      { throughput: d('5000000000') },
+      references(),
+    )
+
+    // Assert
+    expect(curvePointsOf(gpuOf(model, 'hw-b200'), 'analysis')).toEqual(MTP_POINTS)
+    expect(gpuOf(model, 'gpu-rental').capacity.throughput?.tokensPerGpuPerMonth.toString()).toBe(
+      '5000000000',
+    )
+  })
+
+  it('호스팅과 하드웨어가 같은 대안이 여러 개이면, 이름에 순번을 붙이고, 호스팅별 임대 대안의 비용 범위를 사용한다', () => {
+    // Arrange
+    const quote = hardwareOptionInput({
+      optionId: 'hw-b200-quote',
+      price: { hourlyPerGpu: '3.5', source: 'org_quote', pricingCondition: 'reserved_1_year' },
+    })
+    const hyperscaler = hardwareOptionInput({ optionId: 'hw-b200-cloud', hosting: 'hyperscaler' })
+    const release = syntheticRelease({
+      options: syntheticRelease().options.map((option) =>
+        option.id === 'gpu-instance' ? { ...option, bundledComponents: ['maintenance'] } : option,
+      ),
+    })
+
+    // Act
+    const model = buildScenarioModel(
+      hardwareScenario([hardwareOptionInput(), quote, hyperscaler]),
+      release,
+      {},
+      references(),
+    )
+
+    // Assert
+    expect(model.options.slice(-3).map(({ name }) => name)).toEqual([
+      'NeoCloud GPU · B200',
+      'NeoCloud GPU · B200 (2)',
+      'Hyperscaler GPU · B200',
+    ])
+    expect(gpuOf(model, 'hw-b200-quote').acquisition).toEqual({
+      kind: 'rental',
+      pricingCondition: 'reserved_1_year',
+      billingUnit: 'gpu_hour',
+      pricePerGpu: d('3.5'),
+      sourceRef: 'user-input',
+      priceSource: 'org_quote',
+    })
+    expect(gpuOf(model, 'hw-b200-cloud').bundledComponents).toEqual(['maintenance'])
+  })
+
+  it('같은 호스팅의 임대 대안이 없으면, 반복 비용 없이 시설비와 유지보수비를 임대 가격에 포함한다', () => {
+    // Arrange
+    const release = syntheticRelease({
+      options: syntheticRelease().options.filter(({ id }) => id !== 'gpu-instance'),
+    })
+
+    // Act
+    const model = buildScenarioModel(
+      hardwareScenario([hardwareOptionInput({ hosting: 'hyperscaler' })]),
+      release,
+      {},
+      references(),
+    )
+
+    // Assert
+    const option = gpuOf(model, 'hw-b200')
+    expect(option.recurringCosts).toEqual([])
+    expect(option.bundledComponents).toEqual(['facility', 'maintenance'])
+  })
+
+  it('하드웨어 대안의 벤치마크 자료 없이 계산 모델을 만들면, 결함으로 거부한다', () => {
+    expect(() => buildScenarioModel(hardwareScenario(), syntheticRelease())).toThrow(
+      '검사를 통과한 입력에 없는 값이다',
+    )
   })
 })

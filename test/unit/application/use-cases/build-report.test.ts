@@ -10,6 +10,12 @@ import {
   SYNTHETIC_KRW_RATE,
   syntheticScenario,
 } from '../../../support/application'
+import {
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import { hardwareScenario } from '../../../support/hardware-options'
 
 function dependencies() {
   return { referenceData: new FakeReferenceDataRepository(), hasher: new FakeHasher() }
@@ -137,5 +143,26 @@ describe('BuildReport', () => {
     expect(Object.isFrozen(report)).toBe(true)
     expect(Object.isFrozen(report.currency)).toBe(true)
     expect(Object.isFrozen(report.currency.exchangeRate?.reference)).toBe(true)
+  })
+})
+
+describe('BuildReport 하드웨어 대안', () => {
+  it('하드웨어 대안의 측정 스냅숏은 이름, ID, 조회일과 함께 시나리오에 고정한 내용 해시를 반환한다', async () => {
+    // Act
+    const result = await new BuildReport({
+      ...dependencies(),
+      benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+      candidates: new FakeSelfHostCandidateRepository(),
+    }).execute(hardwareScenario())
+
+    // Assert
+    const snapshot = comparisonSnapshot()
+    const option = valueOf(result).overview.options.find(({ optionId }) => optionId === 'hw-b200')
+    expect(option?.hardwareOption?.snapshot).toEqual({
+      name: 'SemiAnalysis InferenceX™',
+      snapshotId: snapshot.snapshotId,
+      contentHash: snapshot.contentHash,
+      retrievedAt: snapshot.source.retrievedAt,
+    })
   })
 })

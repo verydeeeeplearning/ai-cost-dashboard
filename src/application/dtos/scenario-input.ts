@@ -1,12 +1,14 @@
 import type { RentalPricingCondition, ThroughputSource } from '@/domain/entities/deployment-option'
 import type { DataRequirement, DemandProfileField } from '@/domain/entities/workload'
 import type { ExperimentKind } from '@/domain/services/experiment'
+import type { GpuPriceSource } from '@/domain/services/hardware-comparison'
 import type { QualityTier } from '@/domain/value-objects/quality-tier'
 
 export type {
   DataRequirement,
   DemandProfileField,
   ExperimentKind,
+  GpuPriceSource,
   QualityTier,
   RentalPricingCondition,
   ThroughputSource,
@@ -17,8 +19,29 @@ export { RENTAL_PRICING_CONDITIONS, THROUGHPUT_SOURCES } from '@/domain/entities
 export { DATA_REQUIREMENTS, DEMAND_PROFILE_FIELDS } from '@/domain/entities/workload'
 export { EXPERIMENT_KINDS } from '@/domain/services/experiment'
 export { QUALITY_TIERS } from '@/domain/value-objects/quality-tier'
+export { GPU_PRICE_SOURCES } from '@/domain/services/hardware-comparison'
 
-export const SCENARIO_SCHEMA_VERSION = 3
+/** 읽고 쓰는 시나리오 입력의 최신 버전이다. 하드웨어 대안(형식 4)이 있는 시나리오가 사용한다. */
+export const SCENARIO_SCHEMA_VERSION = 4
+
+/**
+ * 하드웨어 대안이 없는 시나리오의 버전이다. 하드웨어 대안이 없는 형식 4는 형식 3과 계산 의미가 같으므로, 형식 3으로
+ * 저장하고, 계산 키를 만든다. 따라서 형식 1·2·3 시나리오의 계산 키와 결과 해시가 바뀌지 않는다.
+ */
+export const BASE_SCENARIO_SCHEMA_VERSION = 3
+
+export type ScenarioSchemaVersion =
+  typeof BASE_SCENARIO_SCHEMA_VERSION | typeof SCENARIO_SCHEMA_VERSION
+
+/** 하드웨어 대안의 호스팅 방식이다. 하드웨어 대안은 GPU 시간 단위의 임대이므로, 자체 구축(on_premise)은 없다. */
+export const HARDWARE_OPTION_HOSTINGS = Object.freeze(['hyperscaler', 'neocloud'] as const)
+export type HardwareOptionHosting = (typeof HARDWARE_OPTION_HOSTINGS)[number]
+
+/** 시나리오에 추가할 수 있는 하드웨어 대안의 최대 개수다. */
+export const MAX_HARDWARE_OPTIONS = 20
+
+/** 벤치마크 곡선 ID의 최대 길이다. 곡선 ID는 곡선 조건의 JSON 배열 문자열이다. */
+export const MAX_CURVE_ID_LENGTH = 200
 
 /** 예산 입력 방식이다. total은 전체 기간의 누적 예산, periods는 기간별 예산이다. */
 export const BUDGET_MODES = ['total', 'periods'] as const
@@ -167,11 +190,60 @@ export const EXPERIMENT_SETTING_KEYS = Object.freeze({
 } as const satisfies Record<ExperimentKind, keyof ExperimentSettingsInput>)
 
 /**
+ * 하드웨어 대안의 가격이다. 시간당 가격은 기준정보 통화의 GPU 1개 가격이며, 대안을 추가할 때의 가격을 고정한다.
+ * 가격 목록의 가격이 바뀌어도, 저장한 시나리오의 계산은 바뀌지 않는다.
+ */
+export interface HardwarePriceInput {
+  readonly hourlyPerGpu: string
+  readonly source: GpuPriceSource
+  /** 가격의 단가 조건이다. 가격 목록 항목의 조건이고, 조건이 없는 가격은 대안을 추가할 때 시나리오의 조건이다. */
+  readonly pricingCondition: RentalPricingCondition
+  /** 가격 목록 항목 ID다. 조직 견적은 없다. */
+  readonly entryId?: string
+  /** 가격의 출처 주소나 위치다. */
+  readonly sourceRef?: string
+  /** 가격의 조회일(YYYY-MM-DD) 또는 기준 월(YYYY-MM)이다. */
+  readonly asOf?: string
+}
+
+/** 하드웨어 대안을 업무 1개에 적용하는 곡선과 운영점이다. */
+export interface HardwareWorkloadCurveInput {
+  /** 스냅숏의 곡선 ID다. 업무 길이에 가장 가까운 측정 시나리오의 곡선이다. */
+  readonly curveId: string
+  /** 운영점(사용자당 초당 토큰)이다. 업무에 응답 속도 목표가 있으면, 목표를 사용한다. */
+  readonly operatingPoint: string
+}
+
+/**
+ * GPU 하드웨어 비교 화면에서 추가한 GPU 임대 대안이다(형식 4). 측정 곡선은 스냅숏 ID와 내용 해시로 고정하고, 계산할
+ * 때 같은 스냅숏에서 곡선을 읽는다.
+ */
+export interface HardwareOptionInput {
+  /** 대안 ID다. 기준정보 대안 ID와 다른 하드웨어 대안 ID와 겹치지 않는다. */
+  readonly optionId: string
+  /** 하드웨어 기본 키다. 예를 들어 b200이다. */
+  readonly hardwareId: string
+  readonly hosting: HardwareOptionHosting
+  /** InferenceX 모델 키다. 품질 등급은 자체 운영 후보 목록의 등급을 사용한다. */
+  readonly modelKey: string
+  readonly precision: string
+  readonly snapshotId: string
+  /** 스냅숏 내용 해시다. 계산할 때 읽은 스냅숏의 해시와 같아야 한다. */
+  readonly snapshotHash: string
+  /** 한 번에 임대하는 GPU 수다. */
+  readonly gpusPerUnit: string
+  readonly price: HardwarePriceInput
+  /** 업무 ID별 곡선과 운영점이다. 곡선이 없는 업무는 처리량을 산정하지 않는다. */
+  readonly workloads: Readonly<Record<string, HardwareWorkloadCurveInput>>
+}
+
+/**
  * 사용자가 편집하는 시나리오 입력이다. JSON으로 저장하고 공유하므로 수치는 10진 문자열로 보관한다.
  * 기준정보 릴리스의 기본값으로 모든 항목을 채운 뒤 사용자가 바꾼다.
  */
 export interface ScenarioInput {
-  readonly schemaVersion: typeof SCENARIO_SCHEMA_VERSION
+  /** 하드웨어 대안이 있으면, 4, 없으면, 3이다. */
+  readonly schemaVersion: ScenarioSchemaVersion
   readonly releaseId: string
   /** 업무 묶음(견적 방식) ID다. 기간과 업무는 이 묶음의 값을 사용한다. */
   readonly workloadSetId: string
@@ -198,4 +270,6 @@ export interface ScenarioInput {
   readonly exchangeRate?: string
   /** 최적화 실험 설정이다. 없으면 실험을 모두 끈 상태다. */
   readonly experiments?: ExperimentSettingsInput
+  /** GPU 하드웨어 비교에서 추가한 대안이다. 형식 4에만 있다. */
+  readonly hardwareOptions?: readonly HardwareOptionInput[]
 }

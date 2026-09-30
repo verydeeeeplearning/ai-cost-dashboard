@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { MAX_HARDWARE_OPTIONS, type ScenarioInput } from '@/application/dtos/scenario-input'
 import {
   decimalIssues,
   parseDecimal,
@@ -12,6 +12,7 @@ import {
   taskSetRelease,
   withWorkload,
 } from '../../../support/application'
+import { hardwareOptionInput, hardwareScenario } from '../../../support/hardware-options'
 import { d } from '../../../support/values'
 
 /** 타입이 허용하지 않는 값을 넣은 입력이다. 저장소나 공유 링크에서 읽은 입력을 흉내 낸다. */
@@ -28,7 +29,7 @@ describe('validateScenarioFields', () => {
   it.each<[string, ScenarioInput, [string, string][]]>([
     [
       '지원하지 않는 버전',
-      unchecked({ ...syntheticScenario(), schemaVersion: 4 }),
+      unchecked({ ...syntheticScenario(), schemaVersion: 5 }),
       [['schemaVersion', 'UNSUPPORTED_VERSION']],
     ],
     [
@@ -430,5 +431,112 @@ describe('validateScenarioFields 표시 통화', () => {
     ['표시 통화 없이 입력한 환율', { exchangeRate: '1400' }, [['exchangeRate', 'NOT_APPLICABLE']]],
   ])('사용자 입력 환율을 검사한다: %s', (_label, change, expected) => {
     expect(issuesOf(syntheticScenario(change))).toEqual(expected)
+  })
+})
+
+describe('validateScenarioFields 하드웨어 대안', () => {
+  const option = hardwareOptionInput()
+  const withOption = (overrides: Record<string, unknown>) =>
+    hardwareScenario([unchecked({ ...option, ...overrides }) as never])
+
+  it('형식 4의 하드웨어 대안은 오류가 없고, 선택 조합과 기준안에서 하드웨어 대안을 선택할 수 있다', () => {
+    // Arrange
+    const input = hardwareScenario([option], {
+      selection: { chat: 'hw-b200', analysis: 'hw-b200', agent: 'api-flagship' },
+      baselineSelection: { chat: 'api-basic', analysis: 'hw-b200', agent: 'api-flagship' },
+    })
+
+    // Assert
+    expect(issuesOf(input)).toEqual([])
+    expect(issuesOf(syntheticScenario({ schemaVersion: 4 }))).toEqual([])
+  })
+
+  it('형식 3에 하드웨어 대안이 있으면, 오류다', () => {
+    expect(issuesOf({ ...hardwareScenario(), schemaVersion: 3 })).toEqual([
+      ['hardwareOptions', 'UNSUPPORTED_VERSION'],
+    ])
+  })
+
+  it('하드웨어 대안 ID가 기준정보 대안 ID나 다른 하드웨어 대안 ID와 같으면, 오류다', () => {
+    // Arrange
+    const input = hardwareScenario([
+      option,
+      hardwareOptionInput({ optionId: 'gpu-rental' }),
+      hardwareOptionInput(),
+    ])
+
+    // Assert
+    expect(issuesOf(input)).toEqual([
+      ['hardwareOptions.gpu-rental.optionId', 'DUPLICATE_OPTION'],
+      ['hardwareOptions.hw-b200.optionId', 'DUPLICATE_OPTION'],
+    ])
+  })
+
+  it('하드웨어 대안이 20개를 넘으면, 대안 수 오류 1개만 반환한다', () => {
+    // Arrange: 저장과 공유의 입력 스키마와 같은 한도(20개)다.
+    const options = Array.from({ length: MAX_HARDWARE_OPTIONS + 1 }, (_, index) =>
+      hardwareOptionInput({ optionId: `hw-b200-${index + 1}` }),
+    )
+
+    // Assert
+    expect(MAX_HARDWARE_OPTIONS).toBe(20)
+    expect(issuesOf(hardwareScenario(options.slice(0, MAX_HARDWARE_OPTIONS)))).toEqual([])
+    expect(issuesOf(hardwareScenario(options))).toEqual([['hardwareOptions', 'TOO_MANY_OPTIONS']])
+  })
+
+  it.each<[string, Record<string, unknown>, [string, string][]]>([
+    [
+      '양수가 아닌 가격',
+      { price: { ...option.price, hourlyPerGpu: '0' } },
+      [['hardwareOptions.hw-b200.price.hourlyPerGpu', 'OUT_OF_RANGE']],
+    ],
+    [
+      '정수가 아닌 임대 단위',
+      { gpusPerUnit: '1.5' },
+      [['hardwareOptions.hw-b200.gpusPerUnit', 'NOT_INTEGER']],
+    ],
+    [
+      '정의되지 않은 단가 조건',
+      { price: { ...option.price, pricingCondition: 'weekly' } },
+      [['hardwareOptions.hw-b200.price.pricingCondition', 'INVALID_VALUE']],
+    ],
+    [
+      '정의되지 않은 호스팅과 가격 출처',
+      { hosting: 'on_premise', price: { ...option.price, source: 'guess' } },
+      [
+        ['hardwareOptions.hw-b200.hosting', 'INVALID_VALUE'],
+        ['hardwareOptions.hw-b200.price.source', 'INVALID_VALUE'],
+      ],
+    ],
+    [
+      '형식이 잘못된 스냅숏 해시',
+      { snapshotHash: 'not-a-hash' },
+      [['hardwareOptions.hw-b200.snapshotHash', 'INVALID_VALUE']],
+    ],
+    [
+      '곡선을 적용한 업무 없음',
+      { workloads: {} },
+      [['hardwareOptions.hw-b200.workloads', 'MISSING']],
+    ],
+    [
+      '기준정보에 없는 업무와 양수가 아닌 운영점',
+      {
+        workloads: {
+          unknown: option.workloads.chat,
+          chat: { ...option.workloads.chat, operatingPoint: '0' },
+        },
+      },
+      [
+        ['hardwareOptions.hw-b200.workloads.unknown', 'UNKNOWN_WORKLOAD'],
+        ['hardwareOptions.hw-b200.workloads.chat.operatingPoint', 'OUT_OF_RANGE'],
+      ],
+    ],
+    [
+      '빈 곡선 ID',
+      { workloads: { chat: { ...option.workloads.chat, curveId: '' } } },
+      [['hardwareOptions.hw-b200.workloads.chat.curveId', 'MISSING']],
+    ],
+  ])('하드웨어 대안의 입력 오류(%s)를 대안 ID 경로로 반환한다', (_, overrides, expected) => {
+    expect(issuesOf(withOption(overrides))).toEqual(expected)
   })
 })

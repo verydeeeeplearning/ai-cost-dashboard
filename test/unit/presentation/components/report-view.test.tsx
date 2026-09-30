@@ -5,6 +5,7 @@ import type { ReportDto } from '@/application/dtos/report'
 import { FORBIDDEN_EXPRESSIONS } from '@/domain/services/decision-statement'
 import { REPORT_SECTIONS, ReportView } from '@/presentation/components/report-view'
 import { syntheticScenario, throughputSensitiveRelease } from '../../../support/application'
+import { hardwareScenario } from '../../../support/hardware-options'
 import { reportFixture } from '../../../support/presentation'
 
 async function renderReport(scenario = syntheticScenario()) {
@@ -308,6 +309,57 @@ describe('ReportView', () => {
     for (const expression of FORBIDDEN_EXPRESSIONS) {
       expect(text).not.toContain(expression)
     }
+  })
+})
+
+describe('ReportView 하드웨어 대안', () => {
+  /** analysis 업무에 B200 대안을 선택한 형식 4 시나리오다. */
+  const selectedHardware = () =>
+    hardwareScenario(undefined, {
+      selection: { chat: 'api-basic', analysis: 'hw-b200', agent: 'api-flagship' },
+    })
+
+  it('계산 기준 절에 하드웨어 대안별 하드웨어, 가격과 가격 출처, 측정 출처와 스냅숏 해시, 업무별 측정 곡선을 표시한다', async () => {
+    // Act
+    await renderReport(selectedHardware())
+
+    // Assert
+    const basis = section('계산 기준')
+    const hardware = within(basis).getByRole('group', {
+      name: '하드웨어 대안: NeoCloud GPU · B200',
+    })
+    expect(hardware).toHaveTextContent('하드웨어와 호스팅B200 · NeoCloud · GPU 1개 단위 임대')
+    expect(hardware).toHaveTextContent('GPU 가격$4/GPU·시간 · 온디맨드')
+    expect(hardware).toHaveTextContent(
+      '가격 출처공개 임대 가격 · 2026-09-29 조회 · https://prices.example.com/lambda-b200',
+    )
+    expect(hardware).toHaveTextContent(
+      /측정 출처SemiAnalysis InferenceX™ · 스냅숏 inferencex-2026-09-29 · 2026-09-29 조회 · 해시 [0-9a-f]{12}/,
+    )
+    expect(hardware).toHaveTextContent('업무 chat 측정 곡선운영점 30토큰/초(비교 화면의 운영점)')
+    expect(hardware).toHaveTextContent('근사값: 측정 길이 1,024·1,024토큰과 업무 길이가 다르다')
+  })
+
+  it('결론이 달라지는 조건 절에 하드웨어 대안별 충족 여부와 측정 처리량을 요약 카드와 같은 문장으로 표시한다', async () => {
+    // Act
+    await renderReport(selectedHardware())
+
+    // Assert
+    const list = within(section('결론이 달라지는 조건')).getByRole('list', {
+      name: '하드웨어 대안별 전환 조건',
+    })
+    const [item] = within(list).getAllByRole('listitem')
+    expect(item).toHaveTextContent('NeoCloud GPU · B200')
+    expect(item).toHaveTextContent('측정 곡선의 처리량은 GPU당 월 2.68B 토큰(근사값)이다.')
+  })
+
+  it('하드웨어 대안이 없으면, 하드웨어 대안 항목과 목록을 표시하지 않는다', async () => {
+    // Act
+    await renderReport()
+
+    // Assert
+    expect(screen.queryByRole('group', { name: /^하드웨어 대안:/ })).toBeNull()
+    expect(screen.queryByRole('list', { name: '하드웨어 대안별 전환 조건' })).toBeNull()
   })
 })
 

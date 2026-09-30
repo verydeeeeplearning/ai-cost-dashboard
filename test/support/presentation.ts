@@ -29,6 +29,11 @@ import {
   syntheticRelease,
   syntheticScenario,
 } from './application'
+import {
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from './benchmarks'
 import { catalogRelease, FakeModelCatalogRepository } from './catalog'
 import { d } from './values'
 
@@ -37,15 +42,25 @@ function valueOf<T>(result: Result<T>): T {
   return result.value
 }
 
+/**
+ * 화면 DTO를 계산하는 의존성이다. 하드웨어 대안이 있는 시나리오도 계산하도록 합성 벤치마크 저장소를 함께 둔다.
+ * 하드웨어 대안이 없는 시나리오는 벤치마크 자료를 조회하지 않는다.
+ */
+function fixtureDependencies(release: ScopedRelease) {
+  return {
+    referenceData: new FakeReferenceDataRepository(release),
+    hasher: new FakeHasher(),
+    benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+    candidates: new FakeSelfHostCandidateRepository(),
+  }
+}
+
 /** 합성 기준정보로 계산한 화면 DTO다. 화면 컴포넌트 테스트에 사용한다. */
 export async function mixFixture(
   scenario: ScenarioInput = syntheticScenario(),
   release: ScopedRelease = syntheticRelease(),
 ) {
-  const dependencies = {
-    referenceData: new FakeReferenceDataRepository(release),
-    hasher: new FakeHasher(),
-  }
+  const dependencies = fixtureDependencies(release)
   const [overview, view] = await Promise.all([
     new CalculateScenario(dependencies).execute(scenario).then(valueOf),
     new BuildDeploymentMix(dependencies).execute(scenario).then(valueOf),
@@ -58,10 +73,7 @@ export async function summaryFixture(
   scenario: ScenarioInput = syntheticScenario(),
   release: ScopedRelease = syntheticRelease(),
 ) {
-  const dependencies = {
-    referenceData: new FakeReferenceDataRepository(release),
-    hasher: new FakeHasher(),
-  }
+  const dependencies = fixtureDependencies(release)
   const [overview, summary] = await Promise.all([
     new CalculateScenario(dependencies).execute(scenario).then(valueOf),
     new ComposeDecisionSummary(dependencies).execute(scenario).then(valueOf),
@@ -74,12 +86,7 @@ export async function reportFixture(
   scenario: ScenarioInput = syntheticScenario(),
   release: ScopedRelease = syntheticRelease(),
 ) {
-  const report = await new BuildReport({
-    referenceData: new FakeReferenceDataRepository(release),
-    hasher: new FakeHasher(),
-  })
-    .execute(scenario)
-    .then(valueOf)
+  const report = await new BuildReport(fixtureDependencies(release)).execute(scenario).then(valueOf)
   return { scenario, report }
 }
 
@@ -109,10 +116,7 @@ export async function crossoverFixture(
   scenario: ScenarioInput = syntheticScenario(),
   release: ScopedRelease = crossoverRelease(),
 ) {
-  const dependencies = {
-    referenceData: new FakeReferenceDataRepository(release),
-    hasher: new FakeHasher(),
-  }
+  const dependencies = fixtureDependencies(release)
   const [overview, view] = await Promise.all([
     new CalculateScenario(dependencies).execute(scenario).then(valueOf),
     new AnalyzeCrossover(dependencies).execute(scenario, settings).then(valueOf),

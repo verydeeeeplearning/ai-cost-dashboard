@@ -6,7 +6,7 @@ import { Decimal } from '@/domain/value-objects/decimal'
 import { gpuPriceCatalogSchema } from './gpu-price-catalog-schema'
 
 /**
- * 저장소에 포함한 GPU 가격 목록 JSON을 제공한다. 처음 읽을 때 구조와 항목 ID 중복을 검사하고, 위반하면
+ * 저장소에 포함한 GPU 가격 목록 JSON을 제공한다. 처음 읽을 때 구조와 항목 ID 중복을 검사하고, 위반하면,
  * REFERENCE_DATA_INVALID 오류로 거부한다. 파일을 불러오지 못한 요청은 결과를 보관하지 않는다.
  */
 export class JsonGpuPriceCatalogRepository implements GpuPriceCatalogRepository {

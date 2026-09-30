@@ -49,7 +49,7 @@ describe('JsonCandidateModelRepository', () => {
     expect((error as ApplicationError).code).toBe('REFERENCE_DATA_INVALID')
   })
 
-  it('파일을 불러오지 못하면 REFERENCE_DATA_UNAVAILABLE 오류로 거부하고, 다음 요청에서 다시 불러온다', async () => {
+  it('파일을 불러오지 못하면, REFERENCE_DATA_UNAVAILABLE 오류로 거부하고, 다음 요청에서 다시 불러온다', async () => {
     // Arrange
     const load = vi
       .fn<() => Promise<unknown>>()

@@ -18,7 +18,7 @@ import { calculatedCost, unknownCost } from '@/domain/value-objects/cost-value'
 import { createResponseTarget } from '@/domain/value-objects/response-target'
 import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
 import { tokenVolume } from '@/domain/value-objects/token-volume'
-import { apiOptionProps, gpuOptionProps } from '../../../support/builders'
+import { apiOptionProps, gpuOptionProps, hardwareOptionProps } from '../../../support/builders'
 import { captureError } from '../../../support/capture-error'
 import { d, usd } from '../../../support/values'
 
@@ -398,7 +398,7 @@ describe('apiMonthlyCostDetailAt', () => {
 
 describe('apiMonthlyCostDetailOf', () => {
   it('업무의 입력·출력 토큰량을 비중으로 환산하지 않고 그대로 사용한다', () => {
-    // Arrange: 입력 40M·출력 20M의 입력 비중은 0.666…이므로, 비중으로 환산하면 소수 12자리에서 반올림된다.
+    // Arrange: 입력 40M·출력 20M의 입력 비중은 0.666…이므로, 비중으로 환산하면, 소수 12자리에서 반올림된다.
     const volume = tokenVolume(d('40000000'), d('20000000'))
 
     // Act
@@ -586,6 +586,53 @@ describe('사용량 구성과 응답 속도 목표', () => {
     // Assert
     expect(error).toBeInstanceOf(InvalidInputError)
     expect((error as InvalidInputError).field).toBe('usageMix')
+  })
+})
+
+describe('하드웨어 대안의 업무별 곡선', () => {
+  /** chat(비중 3)과 batch(비중 1)의 사용량 구성이다. 응답 속도 목표가 없다. */
+  const usageMix: UsageComponent[] = [
+    { key: 'chat', weight: d('3') },
+    { key: 'batch', weight: d('1') },
+  ]
+
+  it('응답 속도 목표가 없어도, 월 사용량을 업무 비중으로 나눠 업무별 곡선으로 GPU 수를 산정한다', () => {
+    // Act: 운영점 40의 초당 800토큰은 가동률 1에서 GPU당 월 2,102,400,000토큰이다. chat은 6,307,200,000토큰으로
+    // 3개, batch는 2,102,400,000토큰으로 1개다.
+    const detail = selfHostMonthlyCostDetailAt(
+      createGpuOption(hardwareOptionProps()),
+      d('8409600000'),
+      usageMix,
+    )
+
+    // Assert: GPU 4개 × $4 × 730시간 = $11,680이다.
+    expect(detail.sizing?.status === 'calculated' && detail.sizing.requiredGpus.toString()).toBe(
+      '4',
+    )
+    expect(detail.sizing?.evidence.formulaId).toBe('capacity.gpu_count_by_workload_curve')
+    expect(detail.cost).toEqual(calculatedCost(usd('11680')))
+  })
+
+  it('처리량 임계값은 업무별 곡선 대신 모든 업무에 같은 처리량을 적용해 찾는다', () => {
+    // Arrange: 같은 가격과 여유율에 공통 처리량만 있는 대안이다.
+    const hardware = createGpuOption(hardwareOptionProps())
+    const flat = createGpuOption({
+      ...hardware,
+      capacity: {
+        headroomFactor: d('1'),
+        gpusPerUnit: d('1'),
+        throughput: { tokensPerGpuPerMonth: billions('2'), source: 'estimated' },
+      },
+    })
+    const search = (selfHost: typeof hardware) =>
+      findThroughputThreshold(thresholdInput({ selfHost, usageMix }))
+
+    // Act
+    const result = search(hardware)
+
+    // Assert
+    expect(result.status).toBe('found')
+    expect(result).toEqual(search(flat))
   })
 })
 

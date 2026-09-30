@@ -22,9 +22,9 @@ export type GpuHardwareProps = GpuHardware
 export interface HardwareCatalog {
   /** 목록 순서의 하드웨어다. */
   list(): readonly GpuHardware[]
-  /** 키를 정규화해 찾는다. 목록에 없으면 undefined다. */
+  /** 키를 정규화해 찾는다. 목록에 없으면, undefined다. */
   find(key: string): GpuHardware | undefined
-  /** 키를 정규화해 찾는다. 목록에 없으면 입력 오류다. */
+  /** 키를 정규화해 찾는다. 목록에 없으면, 입력 오류다. */
   require(key: string): GpuHardware
 }
 
@@ -42,7 +42,7 @@ export function normalizeHardwareKey(raw: string): string {
   return base
 }
 
-/** 하드웨어 목록을 만든다. 목록 자료는 인프라 계층이 주입하고, 기본 키가 겹치면 거부한다. */
+/** 하드웨어 목록을 만든다. 목록 자료는 인프라 계층이 주입하고, 기본 키가 겹치면, 거부한다. */
 export function createHardwareCatalog(items: readonly GpuHardwareProps[]): HardwareCatalog {
   const hardware = items.map(createGpuHardware)
   const byId = new Map<string, GpuHardware>()

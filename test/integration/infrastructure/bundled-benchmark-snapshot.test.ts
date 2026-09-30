@@ -10,6 +10,17 @@ import candidateModels from '@/infrastructure/reference-data/benchmarks/candidat
 import snapshotFile from '@/infrastructure/reference-data/benchmarks/2026-09-29-inferencex.json'
 import summaryFile from '@/infrastructure/reference-data/benchmarks/2026-09-29-inferencex-summary.json'
 
+/**
+ * 배포한 스냅숏의 ID와 내용 해시다. 형식 4 시나리오는 스냅숏 ID와 내용 해시를 고정하므로, 새 스냅숏을 추가한 뒤에도
+ * 배포한 스냅숏은 같은 ID와 내용 해시로 불러와야 한다. 새 스냅숏을 배포하면, 배포한 스냅숏 목록에 항목을 추가한다.
+ */
+const RELEASED_SNAPSHOTS = [
+  {
+    snapshotId: 'inferencex-2026-09-29',
+    contentHash: '535bb8fe6c298a720dc8bfe0e40b77f73ed4fb078d3b888c7d95b1c21096c126',
+  },
+]
+
 describe('번들 벤치마크 스냅숏', () => {
   it('최신 스냅숏은 후보 모델 4개의 곡선을 포함하고, 저장소 검사를 통과한다', async () => {
     // Act
@@ -64,4 +75,16 @@ describe('번들 벤치마크 스냅숏', () => {
     expect(summaryFile.contentHash).toBe(snapshotFile.contentHash)
     expect(JSON.stringify(summaryFile).length).toBeLessThan(4096)
   })
+
+  it.each(RELEASED_SNAPSHOTS)(
+    '배포한 스냅숏 $snapshotId 는 같은 ID와 내용 해시로 불러온다',
+    async ({ snapshotId, contentHash: released }) => {
+      // Act
+      const snapshot = await createBundledBenchmarkRepository().getSnapshot(snapshotId)
+
+      // Assert
+      expect(snapshot.snapshotId).toBe(snapshotId)
+      expect(snapshot.contentHash).toBe(released)
+    },
+  )
 })

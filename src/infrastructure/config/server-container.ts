@@ -9,6 +9,7 @@ import type {
   IdentityTransactionalPorts,
   UnitOfWork,
 } from '@/application/platform/ports/unit-of-work'
+import type { HardwareSources } from '@/application/scenario/hardware-references'
 import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import {
   parsePlatformConfig,
@@ -42,6 +43,11 @@ export interface ServerContainer {
     actorUserId: string,
   ) => CatalogRepositories | null
   readonly identity: (unitOfWork: UnitOfWork<IdentityTransactionalPorts>) => ServerIdentity
+  /**
+   * 하드웨어 대안(형식 4)의 번들 벤치마크 스냅숏과 자체 운영 후보 모델이다. 저장 개정본의 계산이 브라우저 앱과 같은
+   * 스냅숏을 사용하므로, 같은 입력은 같은 결과를 만든다.
+   */
+  readonly hardware: Required<HardwareSources>
 }
 
 export interface ServerIdentity {
@@ -92,6 +98,10 @@ export function createServerContainer(
   const config = parsed.ok ? parsed.config : UNCONFIGURED
   const executor = config.database === null ? null : (options.database ?? connect(config))
   const repositories = selectCatalogRepositories(executor)
+  const hardware = Object.freeze({
+    benchmarks: createBundledBenchmarkRepository(),
+    candidates: createBundledCandidateRepository(),
+  })
   const catalog: ServerCatalog | null =
     repositories === null
       ? null
@@ -102,14 +112,14 @@ export function createServerContainer(
           listModelCatalog: new ListModelCatalog({
             referenceData: repositories.referenceData,
             catalogs: repositories.modelCatalogs,
-            benchmarks: createBundledBenchmarkRepository(),
-            candidates: createBundledCandidateRepository(),
+            ...hardware,
           }),
         })
   const ids = new CryptoIdGenerator()
   return Object.freeze({
     config,
     catalog,
+    hardware,
     organizationCatalog: (organizationId: string, actorUserId: string) =>
       selectCatalogRepositories(executor, {
         kind: 'organization',

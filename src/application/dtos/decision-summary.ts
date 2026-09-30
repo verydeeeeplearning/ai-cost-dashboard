@@ -8,7 +8,7 @@ import type {
 } from '@/application/dtos/common'
 import type { ComparabilityDto } from '@/application/dtos/mix-view'
 import type { BudgetMode } from '@/application/dtos/scenario-input'
-import type { ThroughputDto } from '@/application/dtos/scenario-overview'
+import type { MeasuredThroughputDto, ThroughputDto } from '@/application/dtos/scenario-overview'
 
 export type DecisionQuestionTypeDto = 'budget' | 'deployment_mix' | 'savings'
 export type DecisionStatusDto = 'recommend' | 'conditional' | 'comparison_only'
@@ -84,6 +84,33 @@ export interface TippingPointDto {
   }>
 }
 
+/**
+ * 하드웨어 대안 1개의 전환 조건이다. 하드웨어 대안과 같은 등급의 API 대안의 조건을 모두 충족하고, 측정 곡선을 적용한
+ * 업무의 사용량(사용량이 있는 마지막 기간)에서, 입력한 가격으로 처리량 임계값을 구한다. 충족 여부는 측정 곡선으로
+ * 계산한 월 비용(운영 고정비 포함)이 같은 등급에서 가장 저렴한 API의 월 비용 이하인지다. 임계값은 탐색 단위의
+ * 배수이므로, 측정 처리량이 임계값보다 조금 낮아도, 월 비용이 API 이하일 수 있다.
+ */
+export interface HardwareTippingPointDto {
+  readonly optionId: string
+  readonly apiOptionId: string
+  readonly periodId: string
+  readonly monthlyTokens: string
+  /** 측정 곡선의 GPU당 월 처리량이다. 산정할 수 없으면, 없다. */
+  readonly measured?: MeasuredThroughputDto
+  /** 측정 곡선으로 계산한 자체 운영 월 비용이다. 운영 고정비를 포함한다. */
+  readonly selfHostCost: CostValueDto
+  readonly apiCost: CostValueDto
+  /** 자체 운영의 월 운영 고정비다. 임계값을 찾지 못한 사유(FIXED_COST_EXCEEDS)를 설명할 때 사용한다. */
+  readonly operatingCostPerMonth: CostValueDto
+  /** met은 월 비용이 API 이하, not_met은 API 초과, unknown은 월 비용을 산정하지 못한 상태다. */
+  readonly status: 'met' | 'not_met' | 'unknown'
+  readonly result: SearchResultDto<{
+    readonly tokensPerGpuPerMonth: string
+    readonly selfHostCost: MoneyDto
+    readonly apiCost: MoneyDto
+  }>
+}
+
 /** 단위 비용과 그 근거다. */
 export interface UnitCostDto {
   readonly cost: CostValueDto
@@ -123,7 +150,7 @@ export interface SummaryKpisDto {
 }
 
 /** 의사결정 요약 화면(시안 A)의 표시 데이터다. */
-/** 업무 하나의 선택 변경이다. */
+/** 업무 1개의 선택 변경이다. */
 export interface SelectionChangeDto {
   readonly workloadId: string
   readonly fromOptionId: string
@@ -131,13 +158,13 @@ export interface SelectionChangeDto {
 }
 
 /**
- * 조건을 충족하는 최저 비용 조합이다. 후보는 업무 조건을 충족하고 확인 필요 조건이 없는 대안이며, 공유 GPU 비용을
+ * 조건을 충족하는 최저 비용 조합이다. 후보는 업무 조건을 충족하고, 확인 필요 조건이 없는 대안이며, 공유 GPU 비용을
  * 포함한 조합 평가로 계산한다.
  */
 export interface RecommendedMixDto {
   readonly selection: readonly { readonly workloadId: string; readonly optionId: string }[]
   readonly total: MoneyDto
-  /** 추천 조합의 누적 금액 - 선택 조합의 누적 금액이다. 음수이면 추천 조합이 저렴하다. */
+  /** 추천 조합의 누적 금액 - 선택 조합의 누적 금액이다. 음수이면, 추천 조합이 저렴하다. */
   readonly differenceFromSelected: CostValueDto
   /** 선택 조합과 다른 업무다. 업무 순서를 따른다. */
   readonly changes: readonly SelectionChangeDto[]
@@ -145,7 +172,7 @@ export interface RecommendedMixDto {
   readonly method: 'exhaustive' | 'coordinate'
 }
 
-/** 업무 하나의 대안만 바꿨을 때의 누적 금액 감소액이다. */
+/** 업무 1개의 대안만 바꿨을 때의 누적 금액 감소액이다. */
 export interface SavingsOpportunityDto extends SelectionChangeDto {
   readonly reduction: MoneyDto
 }
@@ -167,8 +194,13 @@ export interface DecisionSummaryDto {
     readonly changeRate: RatioDto
   }
   readonly tippingPoint?: TippingPointDto
+  /**
+   * 하드웨어 대안별 전환 조건이다. 대안 순서를 따른다. 하드웨어 대안이 없는 시나리오는 없고, 같은 등급의 API 대안이
+   * 없거나 사용량이 없는 하드웨어 대안은 목록에서 제외한다.
+   */
+  readonly hardwareTippingPoints?: readonly HardwareTippingPointDto[]
   readonly assumptions: readonly AssumptionDto[]
-  /** 산정한 후보 조합이 없으면 없다. */
+  /** 산정한 후보 조합이 없으면, 없다. */
   readonly recommendedMix?: RecommendedMixDto
   /** 감소액이 큰 순서로 최대 5개다. */
   readonly savingsOpportunities: readonly SavingsOpportunityDto[]

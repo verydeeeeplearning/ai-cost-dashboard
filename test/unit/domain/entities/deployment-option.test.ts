@@ -103,7 +103,7 @@ describe('createApiOption', () => {
 })
 
 describe('createGpuOption', () => {
-  it('하드웨어 키가 있으면 기본 키로 정규화해 보관하고, 없으면 기존 대안처럼 동작한다', () => {
+  it('하드웨어 키가 있으면, 기본 키로 정규화해 보관하고, 없으면, 기존 대안처럼 동작한다', () => {
     // Act
     const withHardware = createGpuOption(gpuOptionProps({ hardwareId: 'H100_sxm' }))
     const legacy = createGpuOption(gpuOptionProps())

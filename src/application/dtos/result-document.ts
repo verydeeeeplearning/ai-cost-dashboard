@@ -5,7 +5,7 @@ import type {
   DecisionReasonDto,
   DecisionStatusDto,
 } from '@/application/dtos/decision-summary'
-import type { AppliedExchangeRateDto } from '@/application/dtos/report'
+import type { AppliedExchangeRateDto } from '@/application/dtos/result-currency'
 import type { BudgetMode, ScenarioInput, ThroughputSource } from '@/application/dtos/scenario-input'
 
 /** JSON 결과 문서의 형식 이름이다. 문서를 읽는 프로그램은 형식 이름과 버전으로 문서 구조를 확인한다. */
@@ -214,6 +214,77 @@ export interface ResultTippingPointDto {
   }
 }
 
+/** 하드웨어 대안을 업무 1개에 적용한 측정 곡선이다. */
+export interface ResultHardwareCurveDto {
+  readonly workloadId: string
+  readonly curveId: string
+  /** 계산에 사용한 운영점(사용자당 초당 토큰)이다. */
+  readonly operatingPoint: string
+  /** workload_target은 업무의 응답 속도 목표이고, input은 대안에 저장한 운영점이다. */
+  readonly operatingPointSource: 'workload_target' | 'input'
+  readonly range: { readonly min: string; readonly max: string }
+  /** 곡선의 측정 길이(요청당 입력·출력 토큰)다. */
+  readonly measuredLength: { readonly isl: number; readonly osl: number }
+  /** 업무 길이와 측정 길이가 달라 가장 가까운 측정 시나리오를 사용했으면, true다. */
+  readonly approximated: boolean
+  readonly measuredAt: string
+  readonly runUrl: string | null
+  /** 곡선의 출처 문구다. 스냅숏의 출처와 ID, 하드웨어 구성, 측정 길이, 측정일이다. */
+  readonly sourceRef: string
+}
+
+/** 하드웨어 대안 1개의 전환 조건이다. 저장 문서만으로 문장을 만들 수 있도록 API 대안의 이름을 함께 기록한다. */
+export interface ResultHardwareTippingPointDto {
+  readonly apiOptionId: string
+  readonly apiOptionName: string
+  readonly periodId: string
+  readonly monthlyTokens: string
+  /** 측정 곡선의 GPU당 월 처리량이다. 측정 범위 밖 운영점이 있어 산정하지 못했으면, null이다. */
+  readonly measured: {
+    readonly tokensPerGpuPerMonth: string
+    readonly approximated: boolean
+  } | null
+  readonly selfHostCost: ResultCostDto
+  readonly apiCost: ResultCostDto
+  readonly operatingCostPerMonth: ResultCostDto
+  readonly status: 'met' | 'not_met' | 'unknown'
+  readonly result: ResultTippingPointDto['result']
+}
+
+/**
+ * GPU 하드웨어 비교에서 추가한 대안의 하드웨어, 가격과 가격 출처, 측정 스냅숏, 업무별 측정 곡선, 전환 조건이다.
+ * 가격은 대안을 추가할 때 입력한 기준정보 통화의 GPU 1개 시간당 가격이다.
+ */
+export interface ResultHardwareOptionDto {
+  readonly optionId: string
+  readonly name: string
+  readonly hardwareId: string
+  readonly hardwareName: string
+  readonly vendor: 'nvidia' | 'amd'
+  readonly hosting: 'hyperscaler' | 'neocloud'
+  readonly modelKey: string
+  readonly modelName: string
+  readonly precision: string
+  readonly gpusPerUnit: string
+  readonly price: {
+    readonly hourlyPerGpu: ResultMoneyDto
+    readonly source: 'org_quote' | 'public_list' | 'reference_estimate'
+    readonly pricingCondition: string
+    readonly entryId: string | null
+    readonly sourceRef: string | null
+    readonly asOf: string | null
+  }
+  readonly snapshot: {
+    readonly name: string
+    readonly snapshotId: string
+    readonly contentHash: string
+    readonly retrievedAt: string
+  }
+  readonly workloads: readonly ResultHardwareCurveDto[]
+  /** 같은 등급의 API 대안이 없거나 측정 곡선을 적용한 업무의 사용량이 없으면, null이다. */
+  readonly tippingPoint: ResultHardwareTippingPointDto | null
+}
+
 /**
  * JSON 내보내기 문서(형식 버전 1)다. 보고서 읽기 모델의 결과를 옮기며, 선택하지 않은 속성도 생략하지 않고 null이나
  * 빈 배열로 기록한다. 계산 근거는 문서 크기를 줄이기 위해 포함하지 않는다. 대신 시나리오 입력, 기준정보 릴리스, 엔진
@@ -242,5 +313,10 @@ export interface ResultDocumentDto {
   readonly assumptions: readonly ResultAssumptionDto[]
   /** 자체 운영 전환 기준이다. 전환 기준을 계산할 GPU 대안과 같은 등급의 API 대안이 없으면 null이다. */
   readonly tippingPoint: ResultTippingPointDto | null
+  /**
+   * 하드웨어 대안(시나리오 형식 4)의 측정 자료와 출처다. 다른 속성과 달리 하드웨어 대안이 없으면, null로 기록하지 않고
+   * 생략한다. 형식 1·2·3 시나리오의 문서와 결과 해시를 바꾸지 않기 위해서다.
+   */
+  readonly hardware?: readonly ResultHardwareOptionDto[]
   readonly knownIssues: readonly KnownIssueDto[]
 }

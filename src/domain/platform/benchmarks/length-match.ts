@@ -20,21 +20,21 @@ export interface WorkloadLength {
 
 export interface ScenarioLengthMatch {
   readonly scenario: BenchmarkScenario
-  /** 업무 길이와 측정 길이의 로그 거리다. 0이면 같은 길이다. */
+  /** 업무 길이와 측정 길이의 로그 거리다. 0이면, 같은 길이다. */
   readonly distance: number
-  /** 거리가 0이 아니면 가장 가까운 시나리오의 측정값을 사용한 근사값이다(D2). */
+  /** 거리가 0이 아니면, 가장 가까운 시나리오의 측정값을 사용한 근사값이다(D2). */
   readonly approximated: boolean
   readonly workload: { readonly inputTokens: string; readonly outputTokens: string }
   readonly measured: { readonly isl: number; readonly osl: number }
 }
 
-/** 거리를 비교하는 허용 오차다. 소수 12자리 안에서 같으면 같은 거리로 본다. */
+/** 거리를 비교하는 허용 오차다. 소수 12자리 안에서 같으면, 같은 거리로 본다. */
 const DISTANCE_TOLERANCE = 1e-12
 
 /**
- * 업무 길이에 가장 가까운 고정 길이 시나리오를 고른다. 거리는 √(ln(입력/ISL)² + ln(출력/OSL)²)이며, 입력과 출력의
- * 비율 차이를 대칭으로 평가한다(K6). 거리가 허용 오차 안에서 같으면 활성 시나리오를, 그다음 목록 순서가 앞선
- * 시나리오를 선택한다. AgentX 시나리오는 길이가 없으므로 자동으로 선택하지 않는다. 고정 길이 시나리오가 없으면
+ * 업무 길이에 가장 가까운 고정 길이 시나리오를 선택한다. 거리는 √(ln(입력/ISL)² + ln(출력/OSL)²)이며, 입력과 출력의
+ * 비율 차이를 대칭으로 평가한다(K6). 거리가 허용 오차 안에서 같으면, 활성 시나리오를, 다음으로 목록 순서가 앞선
+ * 시나리오를 선택한다. AgentX 시나리오는 길이가 없으므로, 자동으로 선택하지 않는다. 고정 길이 시나리오가 없으면,
  * 결과가 없다.
  */
 export function matchScenarioLength(

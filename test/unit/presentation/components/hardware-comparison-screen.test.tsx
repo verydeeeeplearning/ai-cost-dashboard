@@ -1,7 +1,13 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
-import type { HardwareComparisonSettings } from '@/application/dtos/hardware-comparison-view'
+import type {
+  AppliedHardwareOptionDto,
+  HardwareComparisonSettings,
+} from '@/application/dtos/hardware-comparison-view'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { Result } from '@/application/errors'
+import { ApplyHardwareOption } from '@/application/use-cases/apply-hardware-option'
 import { CompareHardware } from '@/application/use-cases/compare-hardware'
 import {
   HardwareComparisonScreen,
@@ -12,8 +18,10 @@ import type { HardwareChartSpec } from '@/presentation/view-models/hardware-curv
 import {
   FakeHasher,
   FakeReferenceDataRepository,
+  RESPONSE_TARGET_50,
   syntheticRelease,
   syntheticScenario,
+  withWorkload,
 } from '../../../support/application'
 import {
   comparisonSnapshot,
@@ -136,7 +144,7 @@ describe('HardwareComparisonScreen 조건과 그래프', () => {
     await waitFor(() => expect(chart.last()?.metric).toBe('costPerMillion'))
   })
 
-  it('구간별 최저 비용 띠와 측정 출처를 그래프 아래에 표시하고, 화면 낭독기용 요약은 그래프의 설명으로 한 번만 둔다', async () => {
+  it('구간별 최저 비용 띠와 측정 출처를 그래프 아래에 표시하고, 화면 낭독기용 요약은 그래프의 설명으로 1회만 둔다', async () => {
     // Arrange
     setup()
 
@@ -153,7 +161,7 @@ describe('HardwareComparisonScreen 조건과 그래프', () => {
     ).toBeTruthy()
   })
 
-  it('그래프를 누른 위치를 운영점으로 사용하고 화면 상태에 기록한다', async () => {
+  it('그래프를 누른 위치를 운영점으로 사용하고, 화면 상태에 기록한다', async () => {
     // Arrange
     const { chart, calls, states } = setup()
     await waitFor(() => expect(chart.renders.length).toBeGreaterThan(0))
@@ -166,7 +174,7 @@ describe('HardwareComparisonScreen 조건과 그래프', () => {
     await waitFor(() => expect(states.at(-1)).toMatchObject({ settings: { operatingPoint: '45' } }))
   })
 
-  it('범례는 하드웨어별 단추이고, 키보드로 곡선을 숨기거나 다시 표시하며, 눌림 상태로 표시 여부를 알린다', async () => {
+  it('범례는 하드웨어별 버튼이고, 키보드로 곡선을 숨기거나 다시 표시하며, 눌림 상태로 표시 여부를 알린다', async () => {
     // Arrange
     const { chart, states, user } = setup()
     const legend = await screen.findByRole('group', { name: '그래프에 표시할 하드웨어' })
@@ -178,7 +186,7 @@ describe('HardwareComparisonScreen 조건과 그래프', () => {
     h100.focus()
     await user.keyboard('{Enter}')
 
-    // Assert: 단추 순서는 그래프 계열의 순서(하드웨어 목록 순서)와 같다.
+    // Assert: 버튼 순서는 그래프 계열의 순서(하드웨어 목록 순서)와 같다.
     expect(
       within(legend)
         .getAllByRole('button')
@@ -196,7 +204,7 @@ describe('HardwareComparisonScreen 조건과 그래프', () => {
     await waitFor(() => expect(hiddenOf('h100')).toBe(false))
   })
 
-  it('원래 크기 복원 단추는 그래프의 확대를 되돌린다', async () => {
+  it('원래 크기 복원 버튼은 그래프의 확대를 되돌린다', async () => {
     // Arrange
     const { chart, user } = setup()
     await waitFor(() => expect(chart.renders.length).toBeGreaterThan(0))
@@ -223,7 +231,7 @@ describe('HardwareComparisonScreen 운영점 값', () => {
     expect(within(b200).getByText('$44,800/월')).toBeTruthy()
   })
 
-  it('운영점을 바꾸면 값과 순서가 바뀌고, 측정 범위 밖 하드웨어는 값을 계산하지 않는다', async () => {
+  it('운영점을 바꾸면, 값과 순서가 바뀌고, 측정 범위 밖 하드웨어는 값을 계산하지 않는다', async () => {
     // Arrange
     const { user } = setup()
     const input = await screen.findByRole('spinbutton', { name: '운영점(토큰/초)' })
@@ -283,6 +291,37 @@ describe('HardwareComparisonScreen 운영점 값', () => {
     )
   })
 
+  it('운영점 값 행마다 처리량의 측정 출처를 가격 출처와 함께 표시하고, 측정일은 줄을 바꾸지 않는 별도 요소에 둔다', async () => {
+    // Arrange
+    setup({ settings: { operatingPoint: '30' } })
+    const fullText = (text: string) => (_: string, element: Element | null) =>
+      element?.textContent === text
+
+    // Assert
+    await screen.findByRole('region', { name: '운영점 30토큰/초에서 읽은 값' })
+    const items = within(valuesPanel()).getAllByRole('listitem')
+    const byId = (id: string) =>
+      items.find((item) => item.getAttribute('data-hardware') === id) as HTMLElement
+    expect(
+      within(byId('b200')).getByText(
+        fullText('측정 출처: SemiAnalysis InferenceX™ · 측정일 2026-09-18'),
+      ),
+    ).toBeTruthy()
+    expect(within(byId('b200')).getByText('측정일 2026-09-18').tagName).toBe('SPAN')
+    expect(
+      within(byId('h100')).getByText(
+        fullText('측정 출처: SemiAnalysis InferenceX™ · 측정일 2026-09-18'),
+      ),
+    ).toBeTruthy()
+    expect(
+      within(byId('a100')).getByText('처리량 출처: 추정값(공개 벤치마크 측정 없음)'),
+    ).toBeTruthy()
+    for (const item of items) {
+      expect(item.textContent).toMatch(/측정 출처|처리량 출처/)
+      expect(item.textContent).toMatch(/공개 임대 가격|조직 견적|참고 추정가|가격 설정에서/)
+    }
+  })
+
   it('같은 등급 API 대안의 월 비용을 비교 기준으로 표시한다', async () => {
     // Arrange
     setup()
@@ -295,7 +334,7 @@ describe('HardwareComparisonScreen 운영점 값', () => {
 })
 
 describe('HardwareComparisonScreen 그래프를 불러오지 못한 경우', () => {
-  it('대체 문구와 운영점 값 영역을 표시하고 화면 오류가 발생하지 않는다', async () => {
+  it('대체 문구와 운영점 값 영역을 표시하고, 화면 오류가 발생하지 않는다', async () => {
     // Arrange
     setup({ loader: () => Promise.reject(new Error('chunk load failed')) })
 
@@ -307,5 +346,203 @@ describe('HardwareComparisonScreen 그래프를 불러오지 못한 경우', () 
     ).toBeTruthy()
     expect(valuesPanel()).toBeTruthy()
     expect(rowNames()).toEqual(['b200', 'a100', 'h100'])
+  })
+})
+
+describe('HardwareComparisonScreen 조합에 적용', () => {
+  function dependencies() {
+    return {
+      referenceData: new FakeReferenceDataRepository(syntheticRelease()),
+      hasher: new FakeHasher(),
+      benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+      candidates: new FakeSelfHostCandidateRepository(),
+      prices: new FakeGpuPriceCatalogRepository(),
+    }
+  }
+
+  /** hold가 true인 동안 비교 요청은 release를 호출할 때까지 결과를 반환하지 않는다. */
+  interface CompareGate {
+    hold: boolean
+    release: () => void
+  }
+
+  function setupApply(
+    apply?: (
+      input: ScenarioInput,
+      request: { hardwareId: string; settings: HardwareComparisonSettings },
+    ) => Promise<Result<AppliedHardwareOptionDto>>,
+    options: { readonly scenario?: ScenarioInput; readonly gate?: CompareGate } = {},
+  ) {
+    const compare = new CompareHardware(dependencies())
+    const applyUseCase = new ApplyHardwareOption(dependencies())
+    const changes: ScenarioInput[] = []
+    const requests: { hardwareId: string; settings: HardwareComparisonSettings }[] = []
+    const { gate } = options
+    render(
+      <HardwareComparisonScreen
+        initialScenario={options.scenario ?? syntheticScenario()}
+        services={{
+          compareHardware: async (input, settings) => {
+            const result = await compare.execute(input, settings)
+            if (gate?.hold === true) {
+              await new Promise<void>((resolve) => {
+                gate.release = resolve
+              })
+            }
+            return result
+          },
+          applyHardwareOption: (input, request) => {
+            requests.push(request)
+            return apply === undefined
+              ? applyUseCase.execute(input, request)
+              : apply(input, request)
+          },
+        }}
+        initialState={{ settings: LARGE }}
+        chartLoader={fakeChart().loader}
+        onScenarioChange={(scenario) => changes.push(scenario)}
+        mixHrefFor={() => '/mix?s=applied'}
+      />,
+    )
+    return { changes, requests, user: userEvent.setup() }
+  }
+
+  const applyButton = (hardware: string) =>
+    screen.findByRole('button', { name: `${hardware} 하드웨어를 업무 chat 업무의 조합에 적용` })
+
+  it('가격이 있고, 운영점이 측정 범위 안인 측정 하드웨어에만 조합에 적용 버튼을 둔다', async () => {
+    // Arrange
+    setupApply()
+
+    // Assert
+    expect(await applyButton('B200')).toHaveTextContent('조합에 적용')
+    expect(await applyButton('H100')).toBeTruthy()
+    const a100 = within(valuesPanel())
+      .getAllByRole('listitem')
+      .find((item) => item.getAttribute('data-hardware') === 'a100')
+    expect(within(a100 as HTMLElement).queryByRole('button', { name: /조합에 적용/ })).toBeNull()
+  })
+
+  it('적용 버튼을 누르면, 현재 조작 값으로 적용하고, 바뀐 시나리오와 결과 문구, 조합 화면 링크를 표시한다', async () => {
+    // Arrange
+    const { changes, requests, user } = setupApply()
+
+    // Act
+    await user.click(await applyButton('B200'))
+
+    // Assert
+    const status = screen.getByRole('status', { name: '하드웨어 적용 결과' })
+    await waitFor(() =>
+      expect(status).toHaveTextContent(
+        'NeoCloud GPU · B200 대안을 업무 chat 업무에 적용했다. 운영점 30토큰/초, 가격, 임대 단위를 시나리오에 저장했다.',
+      ),
+    )
+    expect(requests).toEqual([{ hardwareId: 'b200', settings: LARGE }])
+    expect(changes.map(({ selection }) => selection.chat)).toEqual(['hw-b200'])
+    expect(within(status).getByRole('link', { name: '업무별 조합에서 확인' })).toHaveAttribute(
+      'href',
+      '/mix?s=applied',
+    )
+  })
+
+  it('응답 속도 목표가 있는 업무에 적용하면, 결과 문구에 화면의 운영점 대신 저장한 목표 응답 속도를 알린다', async () => {
+    // Arrange: 화면의 운영점은 30토큰/초이고, 업무 chat의 응답 속도 목표는 50토큰/초다.
+    const { requests, user } = setupApply(undefined, {
+      scenario: withWorkload(syntheticScenario(), 'chat', { responseTarget: RESPONSE_TARGET_50 }),
+    })
+
+    // Act
+    await user.click(await applyButton('B200'))
+
+    // Assert
+    await waitFor(() =>
+      expect(screen.getByRole('status', { name: '하드웨어 적용 결과' })).toHaveTextContent(
+        'NeoCloud GPU · B200 대안을 업무 chat 업무에 적용했다. 업무의 응답 속도 목표가 있으므로, 목표 응답 속도 50토큰/초를 운영점으로 저장했고, 가격과 임대 단위도 시나리오에 저장했다.',
+      ),
+    )
+    expect(requests).toEqual([{ hardwareId: 'b200', settings: LARGE }])
+  })
+
+  it('조작 값을 바꿔 다시 계산하는 동안에는 적용 버튼을 비활성으로 두고, 계산이 끝나면, 다시 활성으로 바꾼다', async () => {
+    // Arrange: 첫 계산이 끝난 뒤의 비교 요청은 release를 호출할 때까지 대기한다.
+    const gate: CompareGate = { hold: false, release: () => {} }
+    const { user } = setupApply(undefined, { gate })
+    expect(await applyButton('B200')).toBeEnabled()
+    gate.hold = true
+    const input = screen.getByRole('spinbutton', { name: '운영점(토큰/초)' })
+
+    // Act
+    await user.clear(input)
+    await user.type(input, '40')
+
+    // Assert
+    expect(await applyButton('B200')).toBeDisabled()
+    gate.hold = false
+    gate.release()
+    await waitFor(async () => expect(await applyButton('B200')).toBeEnabled())
+  })
+
+  it('가격의 단가 조건이 시나리오와 다르면, 적용 문구와 별도인 경고 안내로 추천 후보에서 제외되고, 비교만 표시될 수 있음을 알린다', async () => {
+    // Arrange: B200의 기본 가격(Lambda)은 온디맨드이고, 시나리오의 단가 조건은 1년 예약이다.
+    const { user } = setupApply()
+
+    // Act
+    await user.click(await applyButton('B200'))
+
+    // Assert: 안내는 적용 결과 영역 안에 있어, 화면 낭독기가 적용 문구와 함께 읽는다.
+    const status = screen.getByRole('status', { name: '하드웨어 적용 결과' })
+    const notice = await within(status).findByRole('note', { name: '단가 조건 안내' })
+    expect(notice).toHaveTextContent(
+      '가격의 단가 조건(온디맨드)이 시나리오의 단가 조건(1년 예약)과 다르다. 따라서 추천 조합과 절감 기회는 적용한 대안을 후보로 사용하지 않고, 적용한 대안을 단가 조건이 다른 GPU 임대 대안과 함께 선택하면, 요약은 결론 대신 비교만 표시한다. 같은 단가 조건의 가격 항목을 선택하거나 조직 견적을 입력하면, 단가 조건을 맞출 수 있다.',
+    )
+    expect(within(status).getByText(/대안을 업무 chat 업무에 적용했다/)).not.toHaveTextContent(
+      '단가 조건',
+    )
+  })
+
+  it('가격의 단가 조건이 시나리오와 같으면, 단가 조건 안내를 표시하지 않는다', async () => {
+    // Arrange: 조직 견적은 시나리오의 단가 조건을 사용한다.
+    const { user } = setupApply(async (input, request) =>
+      new ApplyHardwareOption(dependencies()).execute(input, {
+        ...request,
+        settings: { ...request.settings, hardware: { b200: { orgQuote: '3.5' } } },
+      }),
+    )
+
+    // Act
+    await user.click(await applyButton('B200'))
+
+    // Assert
+    const status = screen.getByRole('status', { name: '하드웨어 적용 결과' })
+    await waitFor(() => expect(status).toHaveTextContent('적용했다.'))
+    expect(status).not.toHaveTextContent('단가 조건')
+    expect(within(status).queryByRole('note')).toBeNull()
+  })
+
+  it('적용하지 못하면, 사유를 알리고, 시나리오를 바꾸지 않는다', async () => {
+    // Arrange
+    const { changes, user } = setupApply(async () => ({
+      ok: false,
+      error: {
+        code: 'INVALID_SCENARIO',
+        message: '시나리오 입력이 규칙을 벗어났다.',
+        issues: [
+          {
+            path: 'hardwareComparison.hardware.b200',
+            code: 'PRICE_REQUIRED',
+            message: '가격을 입력하거나 선택해야 적용할 수 있다',
+          },
+        ],
+      },
+    }))
+
+    // Act
+    await user.click(await applyButton('B200'))
+
+    // Assert
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      '조합에 적용하지 못했다: 가격을 입력하거나 선택해야 적용할 수 있다',
+    )
+    expect(changes).toEqual([])
   })
 })

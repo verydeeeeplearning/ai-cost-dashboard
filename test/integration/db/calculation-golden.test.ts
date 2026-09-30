@@ -17,10 +17,15 @@ import { DrizzleReferenceReleaseStore } from '@/infrastructure/db/repositories/r
 import { JsonResultExporter } from '@/infrastructure/export/json-result-exporter'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { BundledReferenceReleaseParser } from '@/infrastructure/parsers/reference-release-parser'
+import {
+  createBundledBenchmarkRepository,
+  createBundledCandidateRepository,
+} from '@/infrastructure/reference-data/bundled-benchmarks'
+import { JsonReferenceDataRepository } from '@/infrastructure/reference-data/json-reference-data-repository'
 import workbookCatalog from '@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json'
 import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
 import { createTestDatabase, type TestDatabase } from '../../support/db'
-import { PARITY_SCENARIOS } from '../../support/scenarios'
+import { hardwareParityScenario, PARITY_SCENARIOS } from '../../support/scenarios'
 
 const LEGACY_KEYS: Readonly<Record<string, string>> = {
   '전사 기본': 'run-963ec1fc0fe0b51f',
@@ -29,7 +34,7 @@ const LEGACY_KEYS: Readonly<Record<string, string>> = {
 /**
  * 엔진 1.2.0의 결과 문서에서 결론(decisions)을 제외하고, 계산 기록의 엔진 버전·입력 해시·실행 ID를 비운 문서의 해시다.
  * 1.3.0은 가격 검증 전 기준정보의 결론만 조건부로 바꾸므로, 금액과 근거는 1.2.0과 같아야 한다. 1.1.0과 1.2.0의 전체
- * 문서 동일성은 2C 1-2b의 고정 해시(커밋 ccc5900까지의 이 시험)로 확인했다.
+ * 문서 동일성은 2C 1-2b의 고정 해시(커밋 ccc5900까지의 calculation-golden.test.ts)로 확인했다.
  */
 const DECISION_FREE_HASHES_1_2_0: Readonly<Record<string, string>> = {
   '전사 기본': 'de8e4e22ed85ff947fed661379e7c641d799fd5a1b117039af941ee48581ac5f',
@@ -136,4 +141,45 @@ describe('서버 계산의 고정 결과와 브라우저 JSON 동일성', () => 
       ).toBe(DECISION_FREE_HASHES_1_2_0[name])
     },
   )
+
+  it('형식 4 하드웨어 대안 시나리오의 서버 결과는 같은 스냅숏으로 계산한 브라우저 JSON 문서와 같다', async () => {
+    const input = await hardwareParityScenario()
+    const hardware = {
+      benchmarks: createBundledBenchmarkRepository(),
+      candidates: createBundledCandidateRepository(),
+    }
+    const run = await new CalculateRevision({
+      referenceData,
+      catalogMetadata: metadata,
+      hasher,
+      timer: { nowMs: () => 0 },
+      ...hardware,
+    }).execute({
+      id: '00000000-0000-4000-8000-000000000702',
+      organizationId: '00000000-0000-4000-8000-000000000201',
+      revisionId: '00000000-0000-4000-8000-000000000602',
+      input,
+      requestedBy: '00000000-0000-4000-8000-000000000101',
+      requestId: 'request-golden-hardware',
+      createdAt: new Date('2026-09-29T00:00:00.000Z'),
+    })
+    // 브라우저 앱과 같이 번들 기준정보(JSON)와 번들 스냅숏으로 계산한다.
+    const exported = valueOrThrow(
+      await new ExportResultJson({
+        referenceData: new JsonReferenceDataRepository(
+          [workbookRelease],
+          workbookRelease.releaseId,
+        ),
+        hasher,
+        exporter: new JsonResultExporter(),
+        ...hardware,
+      }).execute(input),
+    )
+    const browserDocument = JSON.parse(exported.content)
+    expect(input.schemaVersion).toBe(4)
+    expect(run.status).toBe('completed')
+    expect(run.resultDocument).toEqual(browserDocument)
+    expect(run.calculationKey).toBe(browserDocument.record.runId)
+    expect(run.resultHash).toBe(await resultHashOf(browserDocument, hasher))
+  })
 })

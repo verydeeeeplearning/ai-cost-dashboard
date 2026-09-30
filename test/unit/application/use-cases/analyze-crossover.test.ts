@@ -15,6 +15,13 @@ import {
   withParticipation,
   withWorkload,
 } from '../../../support/application'
+import {
+  comparisonCurves,
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import { hardwareOptionInput, hardwareScenario } from '../../../support/hardware-options'
 
 const usd = (amount: string) => ({ status: 'calculated', value: { amount, currency: 'USD' } })
 
@@ -432,6 +439,101 @@ describe('AnalyzeCrossover 응답 속도 조건', () => {
     expect(withTarget.responseTargets).toEqual([{ workloadId: 'chat', interactivity: '50' }])
     expect(gpuCost(without)?.provisionedGpus).toBe('1')
     expect(gpuCost(withTarget)?.provisionedGpus).toBe('2')
+  })
+})
+
+describe('AnalyzeCrossover 하드웨어 대안', () => {
+  function hardwareUseCase() {
+    return new AnalyzeCrossover({
+      referenceData: new FakeReferenceDataRepository(),
+      hasher: new FakeHasher(),
+      benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+      candidates: new FakeSelfHostCandidateRepository(),
+    })
+  }
+
+  async function hardwareCrossoverOf(
+    settings: CrossoverSettings = {},
+    scenario = hardwareScenario(),
+  ): Promise<CrossoverViewDto> {
+    const result = await hardwareUseCase().execute(scenario, settings)
+    if (!result.ok) throw new Error(JSON.stringify(result.error))
+    return result.value
+  }
+
+  it('같은 등급의 API 대안이 있는 하드웨어 대안을 자체 운영 대안 선택지에 포함한다', async () => {
+    // Act
+    const view = await hardwareCrossoverOf()
+
+    // Assert
+    expect(view.selfHostOptionId).toBe('gpu-rental')
+    expect(view.selfHostCandidates).toEqual(['gpu-rental', 'gpu-instance', 'hw-b200'])
+    expect(view).not.toHaveProperty('measured')
+  })
+
+  it('하드웨어 대안을 선택하면, 업무별 측정 곡선으로 GPU 수를 산정하고, 측정 처리량을 반환한다', async () => {
+    // Act: 운영점 30의 처리량은 1,360토큰/초 × 3,600초 × 730시간 × 가동률 0.75 = GPU당 월 2,680,560,000토큰이다.
+    const view = await hardwareCrossoverOf({ selfHostOptionId: 'hw-b200' })
+
+    // Assert
+    expect(view).toMatchObject({
+      tier: 'balanced',
+      selfHostOptionId: 'hw-b200',
+      apiOptionIds: ['api-balanced'],
+      workloadIds: ['chat', 'analysis'],
+      monthlyTokens: '500000000',
+    })
+    expect(view.measured).toEqual({ tokensPerGpuPerMonth: '2680560000', approximated: true })
+    const hardware = view.costsAtUsage.find(({ optionId }) => optionId === 'hw-b200')
+    expect(hardware).toMatchObject({ cost: usd('3920'), provisionedGpus: '1' })
+    expect(hardware?.evidence[0]?.formulaId).toBe('capacity.gpu_count_by_workload_curve')
+  })
+
+  it('하드웨어 대안의 사용량은 측정 곡선을 적용한 업무만 포함한다', async () => {
+    // Arrange
+    const scenario = hardwareScenario([
+      hardwareOptionInput({
+        workloads: { analysis: { curveId: comparisonCurves.mtpB200.id, operatingPoint: '30' } },
+      }),
+    ])
+
+    // Act
+    const view = await hardwareCrossoverOf({ selfHostOptionId: 'hw-b200' }, scenario)
+
+    // Assert
+    expect(view.workloadIds).toEqual(['analysis'])
+    expect(view.usagePresets.map(({ monthlyTokens }) => monthlyTokens)).toEqual([
+      '50000000',
+      '100000000',
+    ])
+  })
+
+  it('처리량 조작 값은 하드웨어 대안의 GPU 수 산정과 측정 처리량을 바꾸지 않는다', async () => {
+    // Act
+    const [plain, adjusted] = await Promise.all([
+      hardwareCrossoverOf({ selfHostOptionId: 'hw-b200' }),
+      hardwareCrossoverOf({ selfHostOptionId: 'hw-b200', tokensPerGpuPerMonth: '100000000' }),
+    ])
+
+    // Assert
+    expect(adjusted.costsAtUsage).toEqual(plain.costsAtUsage)
+    expect(adjusted.measured).toEqual(plain.measured)
+  })
+
+  it('시나리오에 없는 대안을 지정하면, INVALID_SCENARIO로 반환한다', async () => {
+    // Act
+    const result = await hardwareUseCase().execute(hardwareScenario(), {
+      selfHostOptionId: 'hw-h100',
+    })
+
+    // Assert
+    expect(result).toMatchObject({
+      ok: false,
+      error: {
+        code: 'INVALID_SCENARIO',
+        issues: [{ path: 'crossover.selfHostOptionId', code: 'UNSUPPORTED_OPTION' }],
+      },
+    })
   })
 })
 

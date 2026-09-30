@@ -4,6 +4,7 @@ import {
   createThroughputCurve,
   maxInteractivityOf,
   throughputAt,
+  throughputWithinRange,
   validateThroughputCurve,
   type ThroughputPoint,
 } from '@/domain/value-objects/throughput-curve'
@@ -108,6 +109,22 @@ describe('throughputAt', () => {
     expect(throughputAt(single, d('40'))?.toString()).toBe('900')
     expect(throughputAt(single, d('20'))?.toString()).toBe('900')
     expect(throughputAt(single, d('41'))).toBeUndefined()
+  })
+})
+
+describe('throughputWithinRange', () => {
+  it('측정 범위 안의 응답 속도는 측정한 처리량을 반환하고, 측정점 사이는 선형 보간한다', () => {
+    expect(throughputWithinRange(curve(), d('10'))?.toString()).toBe('3000')
+    expect(throughputWithinRange(curve(), d('100'))?.toString()).toBe('600')
+    // Assert: 30은 10과 50의 중간이므로, 3,000과 1,800의 중간인 2,400이다.
+    expect(throughputWithinRange(curve(), d('30'))?.toString()).toBe('2400')
+  })
+
+  it.each([
+    ['가장 느린 측정점보다 느린 응답 속도', '9.5'],
+    ['가장 빠른 측정점보다 빠른 응답 속도', '100.5'],
+  ])('%s는 측정 범위 밖이므로, 처리량을 산정하지 않는다', (_, interactivity) => {
+    expect(throughputWithinRange(curve(), d(interactivity))).toBeUndefined()
   })
 })
 

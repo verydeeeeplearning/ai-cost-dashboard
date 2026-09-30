@@ -53,7 +53,7 @@ export interface CompareHardwareDependencies extends ScenarioDependencies {
 }
 
 /**
- * 응답 속도 목표가 없고 모든 측정 하드웨어의 공통 측정 범위도 없을 때의 운영점(사용자당 초당 토큰)이다. 검토 문서의
+ * 응답 속도 목표가 없고, 모든 측정 하드웨어의 공통 측정 범위도 없을 때의 운영점(사용자당 초당 토큰)이다. 검토 문서의
  * 예시 운영점이다.
  */
 export const DEFAULT_OPERATING_POINT = '30'
@@ -66,8 +66,8 @@ interface BenchmarkInputs {
 
 /**
  * GPU 하드웨어 비교 화면의 데이터를 만든다. 대상 업무의 길이에 가장 가까운 측정 시나리오와 정밀도로 하드웨어별 곡선을
- * 고르고, 운영점의 처리량으로 필요 GPU 수와 월 비용을 계산하며, 응답 속도 구간별 최저 비용 하드웨어와 같은 등급의 API
- * 비교 기준을 반환한다. 화면은 운영점을 옮길 때 이 유스케이스를 다시 실행한다.
+ * 선택하고, 운영점의 처리량으로 필요 GPU 수와 월 비용을 계산하며, 응답 속도 구간별 최저 비용 하드웨어와 같은 등급의 API
+ * 비교 기준을 반환한다. 화면은 운영점을 이동할 때 CompareHardware를 다시 실행한다.
  */
 export class CompareHardware {
   constructor(private readonly dependencies: CompareHardwareDependencies) {}
@@ -313,7 +313,7 @@ function operatingPointOf(
     : { operatingPoint: common, operatingPointSource: 'common_range' }
 }
 
-/** 측정 하드웨어가 가장 많은 정밀도다. 수가 같으면 사전 순서가 앞선 정밀도다. */
+/** 측정 하드웨어가 가장 많은 정밀도다. 수가 같으면, 사전 순서가 앞선 정밀도다. */
 function mostMeasuredPrecision(
   curves: readonly SnapshotCurve[],
   precisions: readonly string[],
@@ -350,7 +350,7 @@ function workloadOption({ workload, total }: WorkloadUsage): HardwareWorkloadOpt
 }
 
 /**
- * 월 사용량의 입력·출력 토큰이다. 사용량을 바꾸지 않았으면 업무의 수요를 그대로 사용하고, 바꿨으면 업무의 입력·출력
+ * 월 사용량의 입력·출력 토큰이다. 사용량을 바꾸지 않았으면, 업무의 수요를 그대로 사용하고, 바꿨으면, 업무의 입력·출력
  * 비율로 나눈다.
  */
 function volumeAt(usage: WorkloadUsage, monthlyTokens: Decimal): TokenVolume {
@@ -361,7 +361,7 @@ function volumeAt(usage: WorkloadUsage, monthlyTokens: Decimal): TokenVolume {
   return tokenVolume(input, monthlyTokens.minus(input))
 }
 
-/** 후보 모델과 같은 등급이고 대상 업무의 조건을 충족하는 API 대안 중 월 비용이 가장 낮은 대안이다. */
+/** 후보 모델과 같은 등급이고, 대상 업무의 조건을 충족하는 API 대안 중 월 비용이 가장 낮은 대안이다. */
 function apiBaselineOf(
   model: ScenarioModel,
   workload: Workload,

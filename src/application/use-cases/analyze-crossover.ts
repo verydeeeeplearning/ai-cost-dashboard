@@ -8,7 +8,7 @@ import {
   toThresholdResultDto,
   toUsageRankingDto,
 } from '@/application/mappers/search-dto'
-import { toThroughputDto } from '@/application/mappers/throughput-dto'
+import { toMeasuredThroughputDto, toThroughputDto } from '@/application/mappers/throughput-dto'
 import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import {
   cheapestApiAt,
@@ -16,6 +16,7 @@ import {
   crossoverBasisOf,
   crossoverOptionIssues,
   logSpacedTokens,
+  measuredThroughputAt,
   operatingCostsOf,
   type CrossoverBasis,
 } from '@/application/scenario/crossover-basis'
@@ -53,7 +54,12 @@ export class AnalyzeCrossover {
   ): Promise<Result<CrossoverViewDto>> {
     return runUseCase(async () => {
       const prepared = await prepareScenario(input, this.dependencies, {
-        validate: (release) => settingsIssues(settings, release),
+        validate: () => settingsIssues(settings),
+        validateModel: (model) =>
+          crossoverOptionIssues(
+            model,
+            settings.selfHostOptionId ?? model.release.defaults.crossover.selfHostOptionId,
+          ),
         extraInput: (release) => normalizedSettings(settings, release),
       })
       return crossoverView(prepared, settings)
@@ -61,17 +67,14 @@ export class AnalyzeCrossover {
   }
 }
 
-function settingsIssues(settings: CrossoverSettings, release: ScopedRelease): FieldIssue[] {
+/** 조작 값의 형식을 검사한다. 자체 운영 대안은 하드웨어 대안의 품질 등급이 필요하므로, 계산 모델로 검사한다. */
+function settingsIssues(settings: CrossoverSettings): FieldIssue[] {
   const decimal = (
     text: string | undefined,
     field: keyof CrossoverSettings,
     range: Parameters<typeof decimalIssues>[2],
   ) => (text === undefined ? [] : decimalIssues(text, `crossover.${field}`, range))
   return [
-    ...crossoverOptionIssues(
-      release,
-      settings.selfHostOptionId ?? release.defaults.crossover.selfHostOptionId,
-    ),
     ...decimal(settings.tokensPerGpuPerMonth, 'tokensPerGpuPerMonth', { min: MIN_THROUGHPUT }),
     ...decimal(settings.operatingCostPerMonth, 'operatingCostPerMonth', { min: Decimal.ZERO }),
     ...decimal(settings.monthlyTokens, 'monthlyTokens', { positive: true }),
@@ -106,9 +109,12 @@ function crossoverView(
   const model =
     settings.tokensPerGpuPerMonth === undefined
       ? scenarioModel
-      : buildScenarioModel(scenarioModel.input, release, {
-          throughput: Decimal.parse(settings.tokensPerGpuPerMonth),
-        })
+      : buildScenarioModel(
+          scenarioModel.input,
+          release,
+          { throughput: Decimal.parse(settings.tokensPerGpuPerMonth) },
+          scenarioModel.hardware,
+        )
   const basis = crossoverBasisOf(
     model,
     settings.selfHostOptionId ?? defaults.selfHostOptionId,
@@ -139,6 +145,7 @@ function crossoverView(
     defaults.chartPoints,
   )
   const thresholdApi = cheapestApiAt(basis, monthlyTokens)
+  const measured = measuredThroughputAt(basis)
   const atUsage: { readonly optionId: string; readonly detail: MonthlyCostDetail }[] = [
     ...apiOptions.map((api) => ({
       optionId: api.id,
@@ -153,8 +160,8 @@ function crossoverView(
     record,
     tier: selfHost.qualityTier,
     selfHostOptionId: selfHost.id,
-    selfHostCandidates: release.options
-      .filter(({ id }) => crossoverOptionIssues(release, id).length === 0)
+    selfHostCandidates: model.options
+      .filter(({ id }) => crossoverOptionIssues(model, id).length === 0)
       .map(({ id }) => id),
     apiOptionIds: apiOptions.map(({ id }) => id),
     workloadIds: [...basis.workloadIds],
@@ -175,6 +182,7 @@ function crossoverView(
       maxMonthlyTokens: defaults.maxMonthlyTokens.toString(),
     },
     throughput: toThroughputDto(model.throughput),
+    ...(measured === undefined ? {} : { measured: toMeasuredThroughputDto(measured) }),
     operatingCostPerMonth: display.cost(basis.operatingCostPerMonth),
     series: [
       ...apiOptions.map((api) => ({

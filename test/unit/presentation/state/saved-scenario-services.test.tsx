@@ -50,6 +50,20 @@ describe('개정본의 브라우저 주소와 탭 보관', () => {
     services.writeRevisionToUrl?.(f.revision.id, {})
     expect(window.location.search).toBe('')
   })
+  it('하드웨어 화면 주소에는 비교 조건(hw)을 유지하고, 시나리오 입력과 개정 인자를 기록한다', async () => {
+    const f = await platformProjectViews()
+    window.history.replaceState(null, '', '/hardware?hw=state')
+    const services = createScenarioStoreServices(false)
+    services.writeToUrl(f.revision.input, {})
+    const written = new URLSearchParams(window.location.search)
+    expect(written.get('hw')).toBe('state')
+    expect(written.has('s')).toBe(true)
+    services.writeRevisionToUrl?.(f.revision.id, {})
+    const revised = new URLSearchParams(window.location.search)
+    expect(revised.get('hw')).toBe('state')
+    expect(revised.get('rev')).toBe(f.revision.id)
+    expect(revised.has('s')).toBe(false)
+  })
   it('다른 계정은 같은 탭에 보관한 입력을 복원하지 않는다', async () => {
     const f = await platformProjectViews(),
       services = createScenarioStoreServices(true)

@@ -11,7 +11,7 @@ import {
 } from 'react'
 import { MAX_DECIMAL_TEXT_LENGTH, type ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ExchangeRateDto, ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
-import type { Result } from '@/application/errors'
+import { ApplicationError, type Result } from '@/application/errors'
 import type { ExportedFile } from '@/application/ports/result-exporter'
 import { COPY, PRICING_CONDITION_LABELS, UNIT_LABELS } from '@/presentation/copy'
 import {
@@ -581,9 +581,14 @@ function BarActions({
     let url: string
     try {
       url = buildShareUrl(scenario, view)
-    } catch {
+    } catch (error) {
       setShareUrl(undefined)
-      setMessage(copy.shareFailed)
+      // 하드웨어 대안을 여러 개 추가하면, 주소가 길어진다. 저장한 시나리오는 주소 대신 저장소의 ID로 공유한다.
+      setMessage(
+        error instanceof ApplicationError && error.code === 'SHARE_STATE_TOO_LONG'
+          ? copy.shareTooLong
+          : copy.shareFailed,
+      )
       return
     }
     setShareUrl(url)

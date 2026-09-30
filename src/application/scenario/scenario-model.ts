@@ -1,9 +1,17 @@
 import { USER_INPUT_SOURCE } from '@/application/dtos/common'
 import type {
+  HardwareOptionHosting,
+  HardwareOptionInput,
+  HardwareWorkloadCurveInput,
   ScenarioInput,
   ScenarioWorkloadInput,
   ThroughputSource,
 } from '@/application/dtos/scenario-input'
+import type {
+  BenchmarkHardware,
+  BenchmarkSnapshot,
+  SnapshotCurve,
+} from '@/application/reference-data/benchmark-snapshot'
 import type {
   ApiOptionTemplate,
   AssumptionAdjustment,
@@ -15,6 +23,7 @@ import type {
   SourcedValue,
   WorkloadTemplate,
 } from '@/application/reference-data/reference-release'
+import type { SelfHostCandidate } from '@/application/reference-data/self-host-candidate'
 import {
   createApiOption,
   createGpuOption,
@@ -22,12 +31,14 @@ import {
   READINESS_FIELDS,
   seatBillingOf,
   type DeploymentOption,
+  type GpuDeploymentOption,
   type GpuPurchase,
   type GpuRental,
   type OperationalReadiness,
   type RentalPricingCondition,
   type ResponseSpeed,
   type SeatSubscription,
+  type WorkloadCurve,
 } from '@/domain/entities/deployment-option'
 import {
   createWorkload,
@@ -36,6 +47,7 @@ import {
   type WorkloadDemandProfile,
 } from '@/domain/entities/workload'
 import { calculateDemand, type DemandField, type DemandResult } from '@/domain/services/demand'
+import type { CostComponent } from '@/domain/value-objects/cost-boundary'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { QUALITY_TIERS, type QualityTier } from '@/domain/value-objects/quality-tier'
 import { createResponseTarget } from '@/domain/value-objects/response-target'
@@ -84,8 +96,22 @@ export interface ScenarioWorkload {
 export interface ModelOptions {
   /** 민감도 분석에서 바꾸는 가정 하나다. */
   readonly adjustment?: AssumptionAdjustment
-  /** GPU당 월 처리량을 이 값으로 바꾼다. 사용자가 조작한 값이므로 추정값으로 표시한다. */
+  /**
+   * 기준정보 GPU 대안의 GPU당 월 처리량을 처리량 조작 값으로 바꾼다. 사용자가 조작한 값이므로, 추정값으로 표시한다.
+   * 하드웨어 대안은 업무별 측정 곡선을 사용하므로, 바꾸지 않는다.
+   */
   readonly throughput?: Decimal
+}
+
+/**
+ * 하드웨어 대안을 계산 모델로 만들 때 사용하는 벤치마크 자료다. 시나리오 준비(prepareScenario)가 스냅숏의 내용
+ * 해시와 곡선 조건을 검사한 뒤 전달한다.
+ */
+export interface HardwareReferences {
+  /** 하드웨어 대안이 참조하는 스냅숏이다. */
+  readonly snapshots: readonly BenchmarkSnapshot[]
+  /** 하드웨어 대안의 품질 등급을 정하는 자체 운영 후보 모델이다. */
+  readonly candidates: readonly SelfHostCandidate[]
 }
 
 /**
@@ -101,20 +127,37 @@ export interface ScenarioModel {
   readonly workloadsWithoutQualityCondition: readonly string[]
   readonly demands: readonly ScenarioDemand[]
   readonly throughput: ScenarioThroughput
+  /** 기준정보 대안 뒤에 하드웨어 대안을 입력 순서로 둔다. */
   readonly options: readonly DeploymentOption[]
+  /** 하드웨어 대안을 만든 벤치마크 자료다. 민감도 분석처럼 계산 모델을 다시 만들 때 같은 자료를 사용한다. */
+  readonly hardware?: HardwareReferences
 }
 
 const LOWEST_TIER = QUALITY_TIERS[0]
 
+/** 하드웨어 대안의 이름에 사용하는 호스팅 이름이다. 기준정보 GPU 대안의 이름 규칙('NeoCloud GPU · A100')을 따른다. */
+const HOSTING_NAMES: Readonly<Record<HardwareOptionHosting, string>> = Object.freeze({
+  hyperscaler: 'Hyperscaler',
+  neocloud: 'NeoCloud',
+})
+
+/** 클라우드 임대 가격에 포함되는 비용 요소다. 같은 호스팅의 임대 대안이 기준정보에 없을 때 사용한다. */
+const RENTAL_BUNDLED_COMPONENTS: readonly CostComponent[] = Object.freeze([
+  'facility',
+  'maintenance',
+])
+
 /**
  * 계산 모델을 만든다. 입력은 형식 검사(validateScenarioFields)를 통과해야 한다.
- * 모든 GPU 대안에 같은 처리량, 여유율, 단가 조건을 적용하고, 선택한 단가 조건의 단가가 없으면
- * 단가를 비워 두어 계산 엔진이 미산정으로 처리하게 한다.
+ * 기준정보의 GPU 대안에는 같은 처리량, 여유율, 단가 조건을 적용하고, 선택한 단가 조건의 단가가 없으면,
+ * 단가를 비워 두어 계산 엔진이 미산정으로 처리하게 한다. 반면 하드웨어 대안은 업무별 측정 곡선과 입력한 가격을
+ * 사용한다(hardwareOptionOf). 하드웨어 대안이 있으면, hardware에 벤치마크 자료를 전달해야 한다.
  */
 export function buildScenarioModel(
   input: ScenarioInput,
   release: ScopedRelease,
   options: ModelOptions = {},
+  hardware?: HardwareReferences,
 ): ScenarioModel {
   const { adjustment } = options
   const periods = release.periods.map((reference) => {
@@ -197,13 +240,228 @@ export function buildScenarioModel(
       ),
     ),
     throughput,
-    options: Object.freeze(
-      release.options.map((template) =>
+    options: Object.freeze([
+      ...release.options.map((template) =>
         optionOf(template, release, input.pricingCondition, throughput),
       ),
-    ),
+      ...hardwareOptionsOf(input.hardwareOptions ?? [], {
+        release,
+        hardware,
+        adjustment,
+        profileOf: (workloadId) =>
+          required(
+            workloads.find(({ template }) => template.id === workloadId),
+            `workloads.${workloadId}`,
+          ).profile,
+      }),
+    ]),
+    ...(hardware === undefined ? {} : { hardware }),
   }
   return Object.freeze(model)
+}
+
+/**
+ * 기준정보 대안만 단가 조건으로 만든다. 약정 조건 실험은 기준정보 단가표가 있는 대안만 새 단가 조건으로 바꾸므로,
+ * 입력한 단가 조건 1개의 가격만 있는 하드웨어 대안은 만들지 않는다.
+ */
+export function releaseOptionsAt(
+  input: ScenarioInput,
+  release: ScopedRelease,
+  pricingCondition: RentalPricingCondition,
+): readonly DeploymentOption[] {
+  const throughput = throughputOf(input, release, {})
+  return Object.freeze(
+    release.options.map((template) => optionOf(template, release, pricingCondition, throughput)),
+  )
+}
+
+interface HardwareContext {
+  readonly release: ScopedRelease
+  readonly hardware: HardwareReferences | undefined
+  readonly adjustment: AssumptionAdjustment | undefined
+  /** 업무의 수요 가정이다. 민감도 분석의 토큰 가정을 반영한 요청당 토큰으로 근사 여부를 정한다. */
+  readonly profileOf: (workloadId: string) => WorkloadDemandProfile
+}
+
+/** 하드웨어 대안 1개가 참조하는 스냅숏, 후보 모델, 하드웨어다. */
+export interface HardwareSource {
+  readonly snapshot: BenchmarkSnapshot
+  readonly candidate: SelfHostCandidate
+  readonly device: BenchmarkHardware
+}
+
+/**
+ * 하드웨어 대안을 입력 순서로 만든다. 이름은 호스팅과 하드웨어 이름이며('NeoCloud GPU · B200'), 같은 이름이 이미
+ * 있으면, 순번을 붙인다('NeoCloud GPU · B200 (2)').
+ */
+function hardwareOptionsOf(
+  inputs: readonly HardwareOptionInput[],
+  context: HardwareContext,
+): GpuDeploymentOption[] {
+  const counts = new Map<string, number>()
+  return inputs.map((item) => {
+    const source = hardwareSourceOf(item, context.hardware)
+    const name = `${HOSTING_NAMES[item.hosting]} GPU · ${source.device.name}`
+    const count = (counts.get(name) ?? 0) + 1
+    counts.set(name, count)
+    return hardwareOptionOf(item, source, count === 1 ? name : `${name} (${count})`, context)
+  })
+}
+
+/** 하드웨어 대안이 참조하는 스냅숏, 후보 모델, 하드웨어를 찾는다. 시나리오 준비가 참조를 검사한 뒤에 호출한다. */
+export function hardwareSourceOf(
+  item: HardwareOptionInput,
+  hardware: HardwareReferences | undefined,
+): HardwareSource {
+  const path = `hardwareOptions.${item.optionId}`
+  const snapshot = required(
+    hardware?.snapshots.find(({ snapshotId }) => snapshotId === item.snapshotId),
+    `${path}.snapshotId`,
+  )
+  return {
+    snapshot,
+    candidate: required(
+      hardware?.candidates.find(({ benchmarkModelKey }) => benchmarkModelKey === item.modelKey),
+      `${path}.modelKey`,
+    ),
+    device: required(
+      snapshot.hardware.find(({ id }) => id === item.hardwareId),
+      `${path}.hardwareId`,
+    ),
+  }
+}
+
+/**
+ * 하드웨어 대안 1개를 계산용 GPU 임대 대안으로 만든다. 품질 등급은 후보 모델의 등급이고, 처리 환경은 자체 관리
+ * 환경이다. 반복 비용, 가격 포함 요소, 운영 준비 조건은 기준정보에서 호스팅이 같은 GPU 임대 대안의 값을 사용하고,
+ * 그런 대안이 없으면, 반복 비용 없이 시설비와 유지보수비를 임대 가격에 포함한다. 여유율과 가동률은 기준정보의 GPU
+ * 산정 규칙이다. 가격은 입력한 GPU당 시간 단가이며, 조직 견적에 출처가 없으면, 사용자 입력으로 기록한다.
+ */
+function hardwareOptionOf(
+  item: HardwareOptionInput,
+  { snapshot, candidate }: HardwareSource,
+  name: string,
+  context: HardwareContext,
+): GpuDeploymentOption {
+  const { release } = context
+  const template = rentalTemplateOf(release, item.hosting)
+  const { headroomFactor, utilization } = release.gpuSizing
+  const { price } = item
+  const priceSourceRef =
+    price.sourceRef ?? (price.source === 'org_quote' ? USER_INPUT_SOURCE : undefined)
+  return createGpuOption({
+    id: item.optionId,
+    name,
+    hardwareId: item.hardwareId,
+    qualityTier: candidate.qualityTier,
+    dataEnvironment: 'self_managed',
+    currency: release.currency,
+    hosting: item.hosting,
+    recurringCosts:
+      template?.recurringCosts.map(({ component, basis, amount, sourceRef }) => ({
+        component,
+        basis,
+        amount,
+        sourceRef,
+      })) ?? [],
+    bundledComponents: template?.bundledComponents ?? RENTAL_BUNDLED_COMPONENTS,
+    ...(template === undefined ? {} : { readiness: readinessOf(template) }),
+    capacity: {
+      headroomFactor: headroomFactor.value,
+      ...(headroomFactor.sourceRef === undefined
+        ? {}
+        : { headroomFactorSourceRef: headroomFactor.sourceRef }),
+      gpusPerUnit: Decimal.parse(item.gpusPerUnit),
+      measured: {
+        workloads: Object.fromEntries(
+          Object.entries(item.workloads).map(([workloadId, selection]) => [
+            workloadId,
+            workloadCurveOf(selection, snapshot, context.profileOf(workloadId), context.adjustment),
+          ]),
+        ),
+        utilization: utilization.value,
+        ...(utilization.sourceRef === undefined
+          ? {}
+          : { utilizationSourceRef: utilization.sourceRef }),
+      },
+    },
+    acquisition: {
+      kind: 'rental',
+      pricingCondition: price.pricingCondition,
+      billingUnit: 'gpu_hour',
+      pricePerGpu: Decimal.parse(price.hourlyPerGpu),
+      ...(priceSourceRef === undefined ? {} : { sourceRef: priceSourceRef }),
+      priceSource: price.source,
+    },
+  })
+}
+
+/**
+ * 하드웨어 대안과 호스팅이 같은 기준정보의 GPU 임대 대안이다. 하드웨어 대안은 해당 GPU 임대 대안의 반복 비용,
+ * 가격 포함 요소, 운영 준비 조건을 사용한다. 같은 호스팅의 임대 대안이 없으면, 값이 없다.
+ */
+export function rentalTemplateOf(
+  release: ScopedRelease,
+  hosting: HardwareOptionHosting,
+): GpuOptionTemplate | undefined {
+  return release.options.find(
+    (option): option is GpuOptionTemplate =>
+      option.kind === 'gpu' && option.acquisition.kind === 'rental' && option.hosting === hosting,
+  )
+}
+
+/**
+ * 업무 1개의 측정 곡선이다. 업무의 요청당 입력·출력 토큰이 곡선의 측정 길이(ISL/OSL)와 다르면, 근사값이다(D2).
+ * 처리량 민감도의 배수는 근사 곡선에만 적용한다. 측정 길이와 같은 곡선은 측정값이므로, 바꾸지 않는다.
+ */
+function workloadCurveOf(
+  selection: HardwareWorkloadCurveInput,
+  snapshot: BenchmarkSnapshot,
+  profile: WorkloadDemandProfile,
+  adjustment: AssumptionAdjustment | undefined,
+): WorkloadCurve {
+  const source = required(
+    snapshot.curves.find(({ id }) => id === selection.curveId),
+    `curves.${selection.curveId}`,
+  )
+  const { isl, osl } = source.key
+  const approximated =
+    isl === null ||
+    osl === null ||
+    !profile.inputTokensPerRequest.equals(Decimal.fromInteger(isl)) ||
+    !profile.outputTokensPerRequest.equals(Decimal.fromInteger(osl))
+  const factor =
+    approximated && adjustment?.kind === 'throughput_multiplier' ? adjustment.factor : undefined
+  return {
+    curve: createThroughputCurve(
+      source.points.map(({ interactivity, throughput }) => ({
+        interactivity,
+        throughput: factor === undefined ? throughput : throughput.times(factor),
+      })),
+    ),
+    operatingPoint: Decimal.parse(selection.operatingPoint),
+    approximated,
+    sourceRef: curveSourceRefOf(snapshot, source),
+  }
+}
+
+/** 곡선의 출처 문구다. 스냅숏의 출처와 ID, 하드웨어 구성, 측정 길이(ISL/OSL), 측정일이다. */
+export function curveSourceRefOf(snapshot: BenchmarkSnapshot, curve: SnapshotCurve): string {
+  const { key } = curve
+  const configuration = [
+    key.hardwareId,
+    key.framework,
+    key.specDecoding,
+    key.precision,
+    ...(key.disaggregated ? ['disaggregated'] : []),
+  ].join(' ')
+  return [
+    snapshot.source.name,
+    snapshot.snapshotId,
+    configuration,
+    `${key.isl}/${key.osl}`,
+    key.date,
+  ].join(' · ')
 }
 
 /**

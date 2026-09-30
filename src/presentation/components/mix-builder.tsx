@@ -201,7 +201,14 @@ export function MixBuilder({
         />
       )}
       {conditionsOption === undefined ? null : (
-        <OptionConditionsDrawer option={conditionsOption} onClose={closeConditions} />
+        <OptionConditionsDrawer
+          option={conditionsOption}
+          onClose={closeConditions}
+          workloadName={(workloadId) =>
+            overview.workloads.find((workload) => workload.workloadId === workloadId)?.name ??
+            workloadId
+          }
+        />
       )}
     </div>
   )

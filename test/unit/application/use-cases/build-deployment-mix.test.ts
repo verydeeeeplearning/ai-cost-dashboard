@@ -16,6 +16,13 @@ import {
   withParticipation,
   withWorkload,
 } from '../../../support/application'
+import {
+  comparisonCurves,
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import { hardwareOptionInput, hardwareScenario } from '../../../support/hardware-options'
 import { d } from '../../../support/values'
 
 const usd = (amount: string) => ({ status: 'calculated', value: { amount, currency: 'USD' } })
@@ -492,6 +499,84 @@ describe('BuildDeploymentMix 응답 속도 조건', () => {
     expect(sizing?.inputs.find(({ name }) => name === 'throughputPerGpu:analysis')?.value).toBe(
       '600000000',
     )
+  })
+})
+
+describe('BuildDeploymentMix 하드웨어 대안', () => {
+  async function hardwareMixOf(scenario = hardwareScenario()): Promise<MixViewDto> {
+    const useCase = new BuildDeploymentMix({
+      referenceData: new FakeReferenceDataRepository(),
+      hasher: new FakeHasher(),
+      benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+      candidates: new FakeSelfHostCandidateRepository(),
+    })
+    const result = await useCase.execute(scenario)
+    if (!result.ok) throw new Error(JSON.stringify(result.error))
+    return result.value
+  }
+
+  it('하드웨어 대안의 칸은 업무별 측정 곡선으로 GPU 수를 산정하고, 입력한 가격으로 임대 비용을 계산한다', async () => {
+    // Act: 운영점 30의 처리량은 1,360토큰/초이므로, GPU 1개로 월 1억 토큰을 처리하고, 연 $4 × 730시간 × 12개월이다.
+    const view = await hardwareMixOf()
+
+    // Assert
+    expect(cellOf(view, 'analysis', 'hw-b200')).toMatchObject({
+      eligible: true,
+      selected: false,
+      cumulative: usd('70080'),
+      totalIfSelected: usd('88080'),
+      deltaIfSelected: usd('52560'),
+    })
+    expect(
+      cellOf(view, 'analysis', 'hw-b200')?.periods?.[0]?.evidence.map(({ formulaId }) => formulaId),
+    ).toEqual([
+      'demand.period_tokens',
+      'capacity.gpu_count_by_workload_curve',
+      'self_host.gpu_rent',
+      'shared.token_share_allocation',
+    ])
+  })
+
+  it('하드웨어 대안의 품질 등급보다 높은 등급을 요구하는 업무의 칸은 차단한다', async () => {
+    // Act
+    const view = await hardwareMixOf()
+
+    // Assert
+    expect(cellOf(view, 'agent', 'hw-b200')).toMatchObject({ eligible: false })
+  })
+
+  it('측정 곡선을 적용하지 않은 업무의 칸은 금액 없이 차단한다', async () => {
+    // Arrange
+    const scenario = hardwareScenario([
+      hardwareOptionInput({
+        workloads: { analysis: { curveId: comparisonCurves.mtpB200.id, operatingPoint: '30' } },
+      }),
+    ])
+
+    // Act
+    const view = await hardwareMixOf(scenario)
+
+    // Assert
+    expect(cellOf(view, 'chat', 'hw-b200')).toMatchObject({
+      eligible: false,
+      violations: [{ code: 'WORKLOAD_CURVE_MISSING', required: 'chat', offered: 'analysis' }],
+    })
+    expect(cellOf(view, 'chat', 'hw-b200')).not.toHaveProperty('cumulative')
+  })
+
+  it('하드웨어 대안을 선택한 업무는 조합 합계와 대안별 GPU 수에 포함한다', async () => {
+    // Act
+    const view = await hardwareMixOf(
+      hardwareScenario(undefined, {
+        selection: { chat: 'api-basic', analysis: 'hw-b200', agent: 'api-flagship' },
+      }),
+    )
+
+    // Assert
+    expect(view.selected.cumulative).toEqual(usd('88080'))
+    expect(
+      view.selected.periods[0]?.options.find(({ optionId }) => optionId === 'hw-b200'),
+    ).toMatchObject({ workloadIds: ['analysis'], cost: usd('35040'), activeGpus: '1' })
   })
 })
 

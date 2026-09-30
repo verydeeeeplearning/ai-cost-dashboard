@@ -505,7 +505,7 @@ describe('ListModelCatalog 자체 운영 후보', () => {
   })
 
   it('모델 목록은 스냅숏 전체를 불러오지 않고 스냅숏 요약만 조회한다', async () => {
-    // Arrange: 스냅숏 전체는 약 270KB이므로 하드웨어 비교 화면만 불러온다(Task 4.11).
+    // Arrange: 스냅숏 전체는 약 270KB이므로, 하드웨어 비교 화면만 불러온다(Task 4.11).
     const benchmarks = new FakeBenchmarkRepository()
     const getSnapshot = vi.spyOn(benchmarks, 'getSnapshot')
     const lister = new ListModelCatalog({
@@ -559,7 +559,7 @@ describe('ListModelCatalog 자체 운영 후보', () => {
     expect(result.value.models.find(({ id }) => id === 'alpha')?.benchmark?.hardwareCount).toBe(0)
   })
 
-  it('벤치마크 저장소가 없으면 후보 목록과 연결 정보를 반환하지 않는다', async () => {
+  it('벤치마크 저장소가 없으면, 후보 목록과 연결 정보를 반환하지 않는다', async () => {
     // Act
     const catalog = await catalogOf()
 

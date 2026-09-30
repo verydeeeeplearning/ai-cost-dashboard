@@ -1,10 +1,8 @@
 import type { FieldIssue } from '@/application/errors'
-import type {
-  RecurringCostTemplate,
-  ScopedRelease,
-} from '@/application/reference-data/reference-release'
+import type { RecurringCostTemplate } from '@/application/reference-data/reference-release'
 import {
   createGpuOption,
+  workloadCurveOf,
   type ApiDeploymentOption,
   type DeploymentOption,
   type GpuDeploymentOption,
@@ -12,6 +10,7 @@ import {
 } from '@/domain/entities/deployment-option'
 import { evaluateEligibility } from '@/domain/policies/eligibility'
 import { monthlyCostsAt, type UsageComponent } from '@/domain/services/crossover'
+import { measuredThroughputOf } from '@/domain/services/gpu-sizing'
 import { calculateRecurringComponents } from '@/domain/services/recurring-cost'
 import { rankByCost, sumCosts, type CostValue } from '@/domain/value-objects/cost-value'
 import { Decimal } from '@/domain/value-objects/decimal'
@@ -47,25 +46,34 @@ export interface CrossoverBasis {
   readonly operatingCostPerMonth: CostValue
 }
 
+/** 하드웨어 대안의 사용량 구성에서 측정 곡선의 GPU당 월 처리량과 근사 여부다. */
+export interface MeasuredThroughput {
+  /** 업무별 처리량의 토큰 가중 조화 평균이다. 조화 평균 처리량을 모든 업무에 적용하면, GPU 수가 같다. */
+  readonly tokensPerGpuPerMonth: Decimal
+  /** 사용량이 있는 업무 중 업무 길이와 측정 길이가 다른 곡선을 사용한 업무가 있으면, true다. */
+  readonly approximated: boolean
+}
+
 export const CROSSOVER_OPTION_PATH = 'crossover.selfHostOptionId'
 
-/** 전환 지점을 분석할 수 있는 대안인지 검사한다. GPU 임대 대안이고 같은 등급의 API 대안이 있어야 한다. */
-export function crossoverOptionIssues(release: ScopedRelease, optionId: string): FieldIssue[] {
-  const template = release.options.find(({ id }) => id === optionId)
-  if (template?.kind !== 'gpu' || template.acquisition.kind !== 'rental') {
+/**
+ * 전환 지점을 분석할 수 있는 대안인지 검사한다. 계산 모델의 GPU 임대 대안(하드웨어 대안 포함)이고, 같은 등급의 API
+ * 대안이 있어야 한다. 하드웨어 대안의 품질 등급은 후보 모델로 정하므로, 계산 모델로 검사한다.
+ */
+export function crossoverOptionIssues(model: ScenarioModel, optionId: string): FieldIssue[] {
+  const option = model.options.find(({ id }) => id === optionId)
+  if (option?.kind !== 'gpu' || option.acquisition.kind !== 'rental') {
     return [issue(CROSSOVER_OPTION_PATH, 'UNSUPPORTED_OPTION', 'GPU 임대 대안만 분석할 수 있다')]
   }
-  const hasPeer = release.options.some(
-    (option) => option.kind === 'api' && option.qualityTier === template.qualityTier,
-  )
-  return hasPeer
+  return peerApiOptions(model.options, option.qualityTier).length > 0
     ? []
     : [issue(CROSSOVER_OPTION_PATH, 'NO_API_OPTION', '같은 품질 등급의 API 대안이 없다')]
 }
 
 /**
  * 전환 지점 분석의 기준을 만든다. 사용량은 자체 운영 대안과 같은 등급의 API 대안의 조건을 모두 충족하는
- * 업무의 수요 합계다. 두 방식 중 하나만 쓸 수 있는 업무는 전환 판단의 대상이 아니기 때문이다.
+ * 업무의 수요 합계다. 자체 운영과 API 중 1개만 사용할 수 있는 업무는 전환 판단의 대상이 아니기 때문이다. 하드웨어
+ * 대안은 측정 곡선을 적용한 업무의 조건만 충족하므로, 사용량도 측정 곡선을 적용한 업무만 포함한다.
  * 조건을 충족하는 업무의 사용량이 모든 기간에 0이면 입력 토큰 비중을 정할 수 없으므로 값이 없다.
  */
 export function crossoverBasisOf(
@@ -140,6 +148,33 @@ export function crossoverBasisOf(
   return Object.freeze(basis)
 }
 
+/**
+ * 하드웨어 대안의 측정 곡선으로 사용량 구성 전체를 처리하는 GPU당 월 처리량과 근사 여부다. 처리량 임계값과 비교하는
+ * 현재 처리량이다. 공통 처리량 대안이거나, 사용량이 있는 업무의 처리량을 산정할 수 없으면, 값이 없다.
+ */
+export function measuredThroughputAt(basis: CrossoverBasis): MeasuredThroughput | undefined {
+  const { measured } = basis.selfHost.capacity
+  if (measured === undefined) {
+    return undefined
+  }
+  const tokensPerGpuPerMonth = measuredThroughputOf(
+    measured,
+    basis.usageMix.map(({ key, weight, responseTarget }) => ({
+      key,
+      monthlyTokens: weight,
+      ...(responseTarget === undefined ? {} : { responseTarget }),
+    })),
+  )
+  if (tokensPerGpuPerMonth === undefined) {
+    return undefined
+  }
+  const approximated = basis.usageMix.some(
+    ({ key, weight }) =>
+      weight.isPositive() && workloadCurveOf(measured, key)?.approximated === true,
+  )
+  return Object.freeze({ tokensPerGpuPerMonth, approximated })
+}
+
 function isRentalWithId(option: DeploymentOption, optionId: string): boolean {
   return option.id === optionId && option.kind === 'gpu' && option.acquisition.kind === 'rental'
 }
@@ -204,7 +239,7 @@ export function peerApiOptions(
   )
 }
 
-/** 계산 엔진의 비용이 가장 낮은 항목이다. 모든 비용이 미산정이면 첫 항목이고, 항목이 없으면 결과가 없다. */
+/** 계산 엔진의 비용이 가장 낮은 항목이다. 모든 비용이 미산정이면, 첫 항목이고, 항목이 없으면, 결과가 없다. */
 export function cheapestByCost<T>(
   items: readonly T[],
   costOf: (item: T) => CostValue,

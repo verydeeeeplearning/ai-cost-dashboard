@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest'
+import type { RentalPricingCondition } from '@/application/dtos/scenario-input'
 import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import { evaluateMix } from '@/application/scenario/mix-evaluation'
 import { prepareScenario } from '@/application/scenario/prepare-scenario'
-import { searchRecommendedMix } from '@/application/scenario/recommended-mix'
+import {
+  listSavingsOpportunities,
+  searchRecommendedMix,
+} from '@/application/scenario/recommended-mix'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { JsonReferenceDataRepository } from '@/infrastructure/reference-data/json-reference-data-repository'
@@ -14,6 +18,12 @@ import {
   syntheticRelease,
   syntheticScenario,
 } from '../../../support/application'
+import {
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import { hardwareOptionInput, hardwareScenario } from '../../../support/hardware-options'
 import { PARITY_SCENARIOS } from '../../../support/scenarios'
 import { d } from '../../../support/values'
 
@@ -28,7 +38,9 @@ async function modelOf(
   return model
 }
 
-/** API basic·balanced 단가를 입력 1.5, 출력 3으로 바꾼 릴리스다. GPU 1개를 두 업무가 함께 쓰면 API보다 저렴하다. */
+/**
+ * API basic·balanced 단가를 입력 1.5, 출력 3으로 바꾼 릴리스다. GPU 1개를 업무 2개가 함께 사용하면, API보다 저렴하다.
+ */
 function sharedGpuRelease(): ScopedRelease {
   const base = syntheticRelease()
   return syntheticRelease({
@@ -103,8 +115,9 @@ describe('searchRecommendedMix', () => {
     )
   })
 
-  it('공유 GPU를 두 업무가 함께 쓰는 조합은 업무별로 한 대안씩 바꿔서는 찾을 수 없어도 조합 평가로 찾는다', async () => {
-    // Arrange: 선택 조합 26,640에서 한 업무만 GPU로 바꾸면 27,960과 40,920으로 늘지만, 두 업무를 함께 바꾸면 24,720이다.
+  it('공유 GPU를 업무 2개가 함께 사용하는 조합은 업무별로 대안을 1개씩 바꿔서는 찾을 수 없어도, 조합 평가로 찾는다', async () => {
+    // Arrange: 선택 조합 26,640에서 업무 1개만 GPU로 바꾸면, 27,960과 40,920으로 늘지만,
+    // 업무 2개를 함께 바꾸면, 24,720이다.
     const model = await modelOf(
       syntheticScenario({
         selection: { chat: 'api-basic', analysis: 'api-balanced', agent: 'api-flagship' },
@@ -147,7 +160,7 @@ describe('searchRecommendedMix', () => {
     })
   })
 
-  it('합계가 같은 조합이 여러 개이면 선택 조합과 다른 업무가 적은 조합을 선택한다', async () => {
+  it('합계가 같은 조합이 여러 개이면, 선택 조합과 다른 업무가 적은 조합을 선택한다', async () => {
     // Arrange: chat 업무는 api-basic과 api-balanced의 금액이 같고, GPU는 단가가 높아 후보 중 가장 비싸다.
     const release = expensiveGpuRelease()
     const [keepBasic, keepBalanced] = await Promise.all([
@@ -178,8 +191,8 @@ describe('searchRecommendedMix', () => {
     expect(basic?.total.toString()).toBe(balanced?.total.toString())
   })
 
-  it('조합 수가 한도를 넘으면 업무 순서의 좌표 탐색을 개선이 없을 때까지 반복한다', async () => {
-    // Arrange: 전수 탐색의 최저 조합은 13,680이지만, 선택 조합(35,520)에서 한 업무씩 바꾸면 24,720에서 멈춘다.
+  it('조합 수가 한도를 넘으면, 업무 순서의 좌표 탐색을 개선이 없을 때까지 반복한다', async () => {
+    // Arrange: 전수 탐색의 최저 조합은 13,680이지만, 선택 조합(35,520)에서 업무를 1개씩 바꾸면, 24,720에서 멈춘다.
     const model = await modelOf()
 
     // Act
@@ -193,5 +206,59 @@ describe('searchRecommendedMix', () => {
       selection: { chat: 'gpu-rental', analysis: 'gpu-rental', agent: 'api-flagship' },
     })
     expect(coordinate?.total.toString()).toBe('24720 USD')
+  })
+})
+
+describe('searchRecommendedMix 하드웨어 대안의 단가 조건', () => {
+  /**
+   * 시간당 $0.01의 조직 견적으로 B200 대안을 추가한 시나리오의 계산 모델이다. 시나리오의 단가 조건은 1년 예약이고,
+   * 선택 조합의 analysis 업무는 같은 단가 조건의 GPU 임대(gpu-rental)를 사용한다.
+   */
+  async function hardwareModelOf(pricingCondition: RentalPricingCondition) {
+    const { model } = await prepareScenario(
+      hardwareScenario([
+        hardwareOptionInput({
+          price: { hourlyPerGpu: '0.01', source: 'org_quote', pricingCondition },
+        }),
+      ]),
+      {
+        referenceData: new FakeReferenceDataRepository(syntheticRelease()),
+        hasher: new FakeHasher(),
+        benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+        candidates: new FakeSelfHostCandidateRepository(),
+      },
+    )
+    return model
+  }
+
+  it('시나리오의 단가 조건과 다른 GPU 임대 대안은 추천 조합과 절감 기회의 후보에서 제외한다', async () => {
+    // Arrange: 온디맨드 가격의 하드웨어 대안은 가장 저렴하지만, 1년 예약 GPU 임대와 함께 선택하면, 비교할 수 없다.
+    const model = await hardwareModelOf('on_demand')
+
+    // Act
+    const recommendation = searchRecommendedMix(model)
+    const opportunities = listSavingsOpportunities(model, evaluateMix(model, model.input.selection))
+
+    // Assert
+    expect(Object.values(recommendation?.selection ?? {})).not.toContain('hw-b200')
+    expect(recommendation?.excluded).toContainEqual({
+      workloadId: 'analysis',
+      optionId: 'hw-b200',
+      reason: 'PRICING_CONDITION',
+    })
+    expect(opportunities.map(({ toOptionId }) => toOptionId)).not.toContain('hw-b200')
+  })
+
+  it('시나리오와 단가 조건이 같은 하드웨어 대안은 추천 조합과 절감 기회의 후보로 사용한다', async () => {
+    // Arrange
+    const model = await hardwareModelOf('reserved_1_year')
+
+    // Act
+    const recommendation = searchRecommendedMix(model)
+    const opportunities = listSavingsOpportunities(model, evaluateMix(model, model.input.selection))
+
+    // Assert
+    expect(recommendation?.selection.analysis).toBe('hw-b200')
+    expect(opportunities.map(({ toOptionId }) => toOptionId)).toContain('hw-b200')
   })
 })

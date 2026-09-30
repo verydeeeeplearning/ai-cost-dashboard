@@ -388,7 +388,10 @@ function optionMetaParts(option: OptionOverviewDto): string[] {
     condition === undefined || condition === 'purchase'
       ? COPY.matrix.purchase
       : (PRICING_CONDITION_LABELS[condition] ?? condition)
-  return [COPY.matrix.optionKind.gpu, pricing]
+  // 하드웨어 비교에서 추가한 대안은 공통 처리량 가정이 아니라 업무별 측정 곡선으로 계산한다.
+  return option.hardwareOption === undefined
+    ? [COPY.matrix.optionKind.gpu, pricing]
+    : [COPY.matrix.optionKind.gpu, pricing, COPY.matrix.measuredCurve]
 }
 
 function requirementLabel(workload: WorkloadOverviewDto): string {

@@ -94,7 +94,7 @@ export function storedStatements(document: ResultDocumentDto): readonly ReportSt
       difference: storedCostOf(document.comparison.difference),
       changeRate: ratio,
     },
-    // 저장 결과 문서에는 기준안의 이름 종류가 없으므로 일반 이름을 사용한다.
+    // 저장 결과 문서에는 기준안의 이름 종류가 없으므로, 일반 이름을 사용한다.
     baselineName: baselineName(undefined, (id) => id),
   }
   return document.decisions.map((decision) => {
@@ -132,7 +132,7 @@ export function storedStatements(document: ResultDocumentDto): readonly ReportSt
   })
 }
 
-function storedMoneyOf(money: ResultMoneyDto): MoneyDto {
+export function storedMoneyOf(money: ResultMoneyDto): MoneyDto {
   return {
     amount: money.amount,
     currency: money.currency,

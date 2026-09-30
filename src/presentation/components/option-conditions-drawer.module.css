@@ -30,17 +30,33 @@
   white-space: nowrap;
 }
 
+/* 줄을 바꿀 수 있는 값이다. 하드웨어 대안의 값처럼 긴 값이 원본 위치와 설명 열의 폭을 줄이지 않게 한다. */
+.wrappingValue {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 .unknown {
   color: var(--warn-ink);
   font-weight: 600;
   white-space: nowrap;
 }
 
+/*
+ * 원본 위치와 설명 칸이다. 칸(td)을 그리드로 바꾸면, 칸이 행 높이로 늘어나지 않아, 값이 여러 줄인 행에서 아래 테두리가
+ * 행의 경계와 어긋난다. 따라서 칸은 표 칸으로 두고, 칸 안의 항목만 줄로 나눈다.
+ */
 .source {
-  display: grid;
-  gap: 2px;
   color: var(--ink-2);
   font-size: 12.5px;
+}
+
+.source > * {
+  display: block;
+}
+
+.source > * + * {
+  margin-top: 2px;
 }
 
 .detail {

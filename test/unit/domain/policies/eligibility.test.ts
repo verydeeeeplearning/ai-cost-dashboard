@@ -3,6 +3,7 @@ import {
   createApiOption,
   createGpuOption,
   createSeatOption,
+  maxResponseSpeedOf,
 } from '@/domain/entities/deployment-option'
 import { createWorkload } from '@/domain/entities/workload'
 import { evaluateEligibility } from '@/domain/policies/eligibility'
@@ -11,6 +12,7 @@ import { createThroughputCurve } from '@/domain/value-objects/throughput-curve'
 import {
   apiOptionProps,
   gpuOptionProps,
+  hardwareOptionProps,
   seatOptionProps,
   workloadProps,
 } from '../../../support/builders'
@@ -267,6 +269,42 @@ describe('evaluateEligibility · 응답 속도 조건', () => {
     expect(eligibility).toEqual({
       eligible: false,
       violations: [{ code: 'TIER_INSUFFICIENT', required: 'flagship', offered: 'balanced' }],
+    })
+  })
+})
+
+describe('evaluateEligibility · 하드웨어 대안의 업무별 곡선', () => {
+  /** 출력 500토큰을 10초 안에 완료하는 목표다. 사용자당 초당 50토큰이 필요하다. */
+  const within10Seconds = (outputTokens: string) =>
+    createResponseTarget({ outputTokens: d(outputTokens), completionSeconds: d('10') })
+
+  it('업무 곡선의 가장 빠른 측정점이 목표 응답 속도보다 느리면, 차단하고, 목표 이상이면, 선택할 수 있다', () => {
+    // Arrange: chat과 batch의 곡선은 응답 속도 60까지 측정했다.
+    const option = createGpuOption(hardwareOptionProps())
+    const workload = (id: string, outputTokens: string) =>
+      createWorkload(workloadProps({ id, responseTarget: within10Seconds(outputTokens) }))
+
+    // Act & Assert
+    expect(evaluateEligibility(workload('chat', '700'), option)).toEqual({
+      eligible: false,
+      violations: [{ code: 'RESPONSE_SPEED_INSUFFICIENT', required: d('70'), offered: d('60') }],
+    })
+    expect(evaluateEligibility(workload('batch', '600'), option)).toEqual({ eligible: true })
+    expect(maxResponseSpeedOf(option, 'chat')).toEqual(d('60'))
+  })
+
+  it('측정 곡선을 적용하지 않은 업무에는 사용할 수 없고, 곡선을 적용한 업무를 함께 반환한다', () => {
+    // Arrange
+    const option = createGpuOption(hardwareOptionProps(['chat', 'batch']))
+    const workload = createWorkload(
+      workloadProps({ id: 'agent', responseTarget: within10Seconds('500') }),
+    )
+
+    // Act & Assert
+    expect(maxResponseSpeedOf(option, 'agent')).toBeUndefined()
+    expect(evaluateEligibility(workload, option)).toEqual({
+      eligible: false,
+      violations: [{ code: 'WORKLOAD_CURVE_MISSING', required: 'agent', offered: 'chat,batch' }],
     })
   })
 })

@@ -43,9 +43,9 @@ export interface BenchmarkHardware extends GpuHardware {
 export interface SnapshotCurve {
   readonly id: string
   readonly key: BenchmarkGroupKey
-  /** 측정에 사용한 서빙 이미지다. 이미지가 여러 개이면 없다. */
+  /** 측정에 사용한 서빙 이미지다. 이미지가 여러 개이면, 없다. */
   readonly image?: string
-  /** 측정 실행 링크다. 측정점의 실행 링크가 다르면 측정점마다 기록한다. */
+  /** 측정 실행 링크다. 측정점의 실행 링크가 다르면, 측정점마다 기록한다. */
   readonly runUrl?: string
   readonly points: readonly BenchmarkPoint[]
   /** 지배점이라 제외한 측정점 수다. */
@@ -75,7 +75,7 @@ export interface BenchmarkSnapshot {
 
 export interface CurveQuery {
   readonly model: string
-  /** 시나리오 ID다. 예를 들어 8k/1k다. 스냅숏에 없는 시나리오이면 결과가 없다. */
+  /** 시나리오 ID다. 예를 들어 8k/1k다. 스냅숏에 없는 시나리오이면, 결과가 없다. */
   readonly scenarioId?: string
   readonly precision?: string
   readonly hardwareId?: string
@@ -143,7 +143,7 @@ export interface BenchmarkModelSummary extends BenchmarkModel, ModelCoverage {}
 
 /**
  * 모델 목록 화면이 사용하는 스냅숏 요약이다. 스냅숏 전체(약 270KB)는 하드웨어 비교 화면만 불러오고, 모델 목록 화면은
- * 모델별 측정 범위와 출처만 담은 요약을 불러온다. contentHash는 요약을 만든 스냅숏의 내용 해시다.
+ * 모델별 측정 범위와 출처만 포함한 요약을 불러온다. contentHash는 요약을 만든 스냅숏의 내용 해시다.
  */
 export interface BenchmarkSummary {
   readonly snapshotId: string

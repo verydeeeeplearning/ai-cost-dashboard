@@ -27,7 +27,7 @@ function fakeFetch(...responses: (Response | Error)[]) {
   })
 }
 
-/** 시각과 대기를 흉내 낸다. 대기하면 시각이 그만큼 흐른다. */
+/** 시각과 대기를 흉내 낸다. 대기하면, 시각이 그만큼 흐른다. */
 function fakeTimer(start = Date.parse('2026-09-29T05:00:00Z')) {
   let now = start
   return {
@@ -46,7 +46,7 @@ function connector(fetch: FetchLike, timer = fakeTimer()) {
 }
 
 describe('InferenceXConnector 응답 검증', () => {
-  it('선택지, GPU 사양, 벤치마크 응답을 검증하고 조회 기록(주소, 상태, 응답 크기, 조회 시각, API 버전)을 반환한다', async () => {
+  it('선택지, GPU 사양, 벤치마크 응답을 검증하고, 조회 기록(주소, 상태, 응답 크기, 조회 시각, API 버전)을 반환한다', async () => {
     // Arrange
     const fetch = fakeFetch(json(options), json(gpuSpecs), json(benchmarks))
     const source = connector(fetch)
@@ -90,7 +90,7 @@ describe('InferenceXConnector 응답 검증', () => {
     ['hardware', 'hardware'],
     ['metrics', 'metrics'],
     ['benchmark_type', 'benchmark_type'],
-  ])('필수 필드 %s가 없으면 스키마 오류로 거부하고 위치를 알린다', async (field, path) => {
+  ])('필수 필드 %s가 없으면, 스키마 오류로 거부하고, 위치를 알린다', async (field, path) => {
     // Arrange
     const row = Object.fromEntries(
       Object.entries(benchmarks[0] ?? {}).filter(([key]) => key !== field),
@@ -120,7 +120,7 @@ describe('InferenceXConnector 응답 검증', () => {
 })
 
 describe('InferenceXConnector 응답 크기 한도', () => {
-  it('응답 길이 머리글이 5MiB를 넘으면 본문을 읽지 않고 거부한다', async () => {
+  it('응답 길이 머리글이 5MiB를 넘으면, 본문을 읽지 않고 거부한다', async () => {
     // Arrange
     const response = json(benchmarks, { headers: { 'content-length': String(5 * MIB + 1) } })
     const text = vi.spyOn(response, 'text')
@@ -136,7 +136,7 @@ describe('InferenceXConnector 응답 크기 한도', () => {
     expect(text).not.toHaveBeenCalled()
   })
 
-  it('응답 길이 머리글이 없어도 본문이 5MiB를 넘으면 거부한다', async () => {
+  it('응답 길이 머리글이 없어도, 본문이 5MiB를 넘으면, 거부한다', async () => {
     // Arrange
     const body = `[${' '.repeat(5 * MIB)}]`
 
@@ -166,7 +166,7 @@ describe('InferenceXConnector 오류와 재시도', () => {
     expect(fetch).toHaveBeenCalledTimes(1)
   })
 
-  it('500 응답은 최대 2회 재시도하고, 계속 실패하면 거부한다', async () => {
+  it('500 응답은 최대 2회 재시도하고, 계속 실패하면, 거부한다', async () => {
     // Arrange
     const fetch = fakeFetch(
       json({}, { status: 500 }),
@@ -184,7 +184,7 @@ describe('InferenceXConnector 오류와 재시도', () => {
     expect(fetch).toHaveBeenCalledTimes(3)
   })
 
-  it('네트워크 오류나 500 응답 뒤에 성공하면 결과를 반환한다', async () => {
+  it('네트워크 오류나 500 응답 뒤에 성공하면, 결과를 반환한다', async () => {
     // Arrange
     const fetch = fakeFetch(new TypeError('fetch failed'), json({}, { status: 503 }), json(options))
 
@@ -198,7 +198,7 @@ describe('InferenceXConnector 오류와 재시도', () => {
 })
 
 describe('InferenceXConnector 요청 방식', () => {
-  it('gzip 압축과 JSON 형식을 요청하고, 번들 검사에 쓰는 도구 식별 문자열을 보낸다', async () => {
+  it('gzip 압축과 JSON 형식을 요청하고, 번들 검사에 사용하는 도구 식별 문자열을 보낸다', async () => {
     // Arrange
     const fetch = fakeFetch(json(options))
 

@@ -1,7 +1,14 @@
-import { render, screen } from '@testing-library/react'
+import { cleanup, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { StoredReport } from '@/presentation/components/platform/stored-report'
+import { toResultDocument } from '@/application/mappers/result-document'
+import {
+  StoredReport,
+  StoredReportDocument,
+} from '@/presentation/components/platform/stored-report'
+import { ReportView } from '@/presentation/components/report-view'
+import { hardwareScenario } from '../../../support/hardware-options'
 import { platformProjectViews } from '../../../support/platform-project-views'
+import { reportFixture } from '../../../support/presentation'
 
 describe('저장한 보고서', () => {
   it('저장 문서의 금액과 계산 기준을 표시하고, 근거 버튼을 표시하지 않는다', async () => {
@@ -30,5 +37,45 @@ describe('저장한 보고서', () => {
       'href',
       `/api/calculations/${f.run.id}/export?format=json`,
     )
+  })
+})
+
+describe('저장한 보고서 하드웨어 대안', () => {
+  it('저장 보고서와 공개 링크는 브라우저 보고서와 같은 규칙으로 하드웨어 대안의 출처와 전환 조건을 표시한다', async () => {
+    // Arrange
+    const scenario = hardwareScenario(undefined, {
+      selection: { chat: 'api-basic', analysis: 'hw-b200', agent: 'api-flagship' },
+    })
+    const { report } = await reportFixture(scenario)
+    const hardwareText = () => ({
+      sources: screen.getByRole('group', { name: '하드웨어 대안: NeoCloud GPU · B200' })
+        .textContent,
+      tipping: screen.getByRole('list', { name: '하드웨어 대안별 전환 조건' }).textContent,
+    })
+    render(<ReportView report={report} />)
+    const browser = hardwareText()
+    cleanup()
+
+    // Act
+    render(
+      <StoredReportDocument
+        document={toResultDocument(report, scenario)}
+        record={{
+          calculationKey: report.record.runId,
+          engineVersion: report.record.engineVersion,
+          createdAt: '2026-09-29T00:00:00.000Z',
+          resultHash: null,
+        }}
+        publicView
+      />,
+    )
+
+    // Assert
+    expect(hardwareText()).toEqual(browser)
+    expect(
+      within(screen.getByRole('region', { name: '계산 기준' })).getByRole('group', {
+        name: '하드웨어 대안: NeoCloud GPU · B200',
+      }),
+    ).toBeInTheDocument()
   })
 })

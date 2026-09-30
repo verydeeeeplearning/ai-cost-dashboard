@@ -5,7 +5,7 @@ import type {
 import { HARDWARE_METRICS, type HardwareMetric } from './hardware-curve-chart'
 
 // GPU 하드웨어 비교 화면의 상태를 공유 주소의 값으로 바꾼다. 주소의 값은 사용자가 바꿀 수 있으므로, 읽을 때 형식이
-// 다른 값과 알 수 없는 필드를 버린다. 값의 의미(모델 키, 곡선 ID, 숫자 범위)는 유스케이스가 검사한다.
+// 다른 값과 알 수 없는 필드를 제거한다. 값의 의미(모델 키, 곡선 ID, 숫자 범위)는 유스케이스가 검사한다.
 
 /** 공유 주소에 기록하는 화면 상태다. */
 export interface HardwareScreenState {
@@ -14,7 +14,7 @@ export interface HardwareScreenState {
   readonly settings: HardwareComparisonSettings
 }
 
-/** 주소 값의 최대 길이다. 넘으면 무시한다. */
+/** 주소 값의 최대 길이다. 넘으면, 무시한다. */
 const MAX_LENGTH = 4000
 const MAX_TEXT = 200
 const MAX_HARDWARE = 20
@@ -38,7 +38,7 @@ const HARDWARE_TEXT_KEYS = [
   'gpusPerUnit',
 ] as const satisfies readonly (keyof HardwareSettings)[]
 
-/** 기본 상태이면 빈 문자열이다. */
+/** 기본 상태이면, 빈 문자열이다. */
 export function encodeHardwareState(state: HardwareScreenState): string {
   const body = {
     ...(state.metric === 'throughput' ? {} : { metric: state.metric }),

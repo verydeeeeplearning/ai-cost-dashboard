@@ -6,6 +6,7 @@ import {
   taskScenario,
   twoSetRepository,
 } from '../../../support/application'
+import { hardwareScenario } from '../../../support/hardware-options'
 
 const switcher = () => new SwitchWorkloadSet({ referenceData: twoSetRepository() })
 
@@ -69,6 +70,14 @@ describe('SwitchWorkloadSet', () => {
         },
       }),
     })
+  })
+
+  it('하드웨어 대안은 이전 묶음의 업무별 곡선이므로, 제거하고, 형식 3 시나리오로 바꾼다', async () => {
+    // Act
+    const result = await switcher().execute(hardwareScenario(), 'synthetic-tasks')
+
+    // Assert
+    expect(result).toEqual({ ok: true, value: taskScenario() })
   })
 
   it('원래 묶음으로 돌아가면 그 묶음의 기본값을 사용한다', async () => {

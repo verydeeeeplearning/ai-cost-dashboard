@@ -7,8 +7,8 @@ import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { ContextBar, type ContextBarServices } from '@/presentation/components/context-bar'
 import { NavRail } from '@/presentation/components/nav-rail'
 import type { ScenarioLibraryServices } from '@/presentation/components/scenario-library'
-import { useScenarioStore, viewOf } from '@/presentation/state/scenario-store'
-import { buildShareUrl, container, scenarioQuery } from './app-services'
+import { useScenarioStore } from '@/presentation/state/scenario-store'
+import { buildShareUrl, container, screenQuery } from './app-services'
 
 const barServices: ContextBarServices = {
   calculateScenario: (input: ScenarioInput) => container.calculateScenario.execute(input),
@@ -47,15 +47,7 @@ const ManagementNavRail = dynamic(
 export function NavRailClient({ authEnabled = false }: { readonly authEnabled?: boolean }) {
   const pathname = usePathname()
   const { state } = useScenarioStore()
-  const query = useMemo(
-    () =>
-      state.status === 'ready'
-        ? state.savedRevision
-          ? `?${new URLSearchParams({ rev: state.savedRevision.id, ...viewOf(state) })}`
-          : scenarioQuery(state.scenario, viewOf(state))
-        : '',
-    [state],
-  )
+  const query = useMemo(() => (state.status === 'ready' ? screenQuery(state) : ''), [state])
   const hrefFor = useCallback((path: string) => `${path}${query}`, [query])
   return authEnabled ? (
     <ManagementNavRail currentPath={pathname} hrefFor={hrefFor} />

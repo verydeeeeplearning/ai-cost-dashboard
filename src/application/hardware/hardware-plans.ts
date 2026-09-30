@@ -26,7 +26,7 @@ import {
 } from '@/domain/value-objects/throughput-curve'
 
 /**
- * 워크북 A100 대안의 하드웨어다. 공개 벤치마크에 A100 측정이 없으므로, 기준정보·시나리오의 추정 월 처리량으로 비교하고
+ * 워크북 A100 대안의 하드웨어다. 공개 벤치마크에 A100 측정이 없으므로, 기준정보·시나리오의 추정 월 처리량으로 비교하고,
  * 그래프에는 곡선을 표시하지 않는다.
  */
 const ESTIMATE_HARDWARE: GpuHardware = Object.freeze({
@@ -67,8 +67,8 @@ interface PlanInputs {
 }
 
 /**
- * 비교할 하드웨어별로 곡선, 가격, 임대 단위를 고른다. 측정 하드웨어는 스냅숏 순서이고, 추정 처리량의 A100을 마지막에
- * 둔다. 조작 값의 하드웨어, 곡선, 가격 항목, 임대 단위가 비교 대상에 없으면 INVALID_SCENARIO 오류로 거부한다.
+ * 비교할 하드웨어별로 곡선, 가격, 임대 단위를 선택한다. 측정 하드웨어는 스냅숏 순서이고, 추정 처리량의 A100을 마지막에
+ * 둔다. 조작 값의 하드웨어, 곡선, 가격 항목, 임대 단위가 비교 대상에 없으면, INVALID_SCENARIO 오류로 거부한다.
  */
 export function hardwarePlans(inputs: PlanInputs): HardwarePlan[] {
   const { snapshot, curves, catalog, match, operatingPoint, settings, estimate } = inputs
@@ -169,7 +169,9 @@ function priceSelectionOf(
   })
 }
 
-/** 임대 단위다. 사용자가 고른 단위는 하드웨어의 임대 단위 중 하나여야 하고, 고르지 않으면 가격에 맞는 기본 단위다. */
+/**
+ * 임대 단위다. 사용자가 선택한 단위는 하드웨어의 임대 단위 중 하나여야 하고, 선택하지 않으면, 가격에 맞는 기본 단위다.
+ */
 function rentalUnitOf(
   hardware: GpuHardware,
   setting: HardwareSettings,

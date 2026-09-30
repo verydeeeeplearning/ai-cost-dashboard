@@ -163,6 +163,7 @@ function reasonText(reason: DecisionReasonDto, context: StatementContext): strin
     case 'RESPONSE_SPEED_UNCONFIRMED':
       return reasons[reason.code](names(context.workloadName))
     case 'ESTIMATED_THROUGHPUT':
+    case 'THROUGHPUT_APPROXIMATED':
     case 'SEAT_USAGE_LIMIT':
       return reasons[reason.code](names(context.optionName))
     case 'NOT_COMPARABLE':

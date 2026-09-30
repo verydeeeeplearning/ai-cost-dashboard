@@ -1,5 +1,5 @@
 import {
-  SCENARIO_SCHEMA_VERSION,
+  BASE_SCENARIO_SCHEMA_VERSION,
   type ScenarioInput,
   type ScenarioWorkloadInput,
 } from '@/application/dtos/scenario-input'
@@ -13,7 +13,7 @@ import type { Decimal } from '@/domain/value-objects/decimal'
 /** 업무 묶음 하나를 적용한 기준정보의 기본값으로 모든 항목을 채운 시나리오를 만든다. */
 export function createDefaultScenario(release: ScopedRelease): ScenarioInput {
   return {
-    schemaVersion: SCENARIO_SCHEMA_VERSION,
+    schemaVersion: BASE_SCENARIO_SCHEMA_VERSION,
     releaseId: release.releaseId,
     workloadSetId: release.workloadSet.id,
     pricingCondition: release.defaults.pricingCondition,

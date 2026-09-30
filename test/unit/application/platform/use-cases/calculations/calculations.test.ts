@@ -7,6 +7,7 @@ import { ExportStoredRun } from '@/application/platform/use-cases/calculations/e
 import { ListCalculationFailures } from '@/application/platform/use-cases/calculations/list-calculation-failures'
 import { CsvResultExporter } from '@/infrastructure/export/csv-result-exporter'
 import { JsonResultExporter } from '@/infrastructure/export/json-result-exporter'
+import { hardwareScenario } from '../../../../../support/hardware-options'
 import {
   createProjectFakes,
   PROJECT_ORG,
@@ -55,6 +56,30 @@ describe('저장 계산 유스케이스 U38~U42', () => {
     expect((await f.exporter.execute(f.context, f.saved.run.id, 'csv')).content).toContain(
       '선택 조합 합계',
     )
+  })
+
+  it('형식 4 개정본을 다시 계산하면, 같은 스냅숏의 계산 키로 저장 때의 완료 실행을 재사용한다', async () => {
+    const f = createProjectFakes()
+    const scenario = f.seedScenario()
+    const saved = await f.unitOfWork.run(async (tx) =>
+      f.writer.write(
+        f.context,
+        scenario,
+        await f.writer.prepare({ input: hardwareScenario() }, tx),
+        tx,
+      ),
+    )
+    const calculate = new RunCalculation({
+      unitOfWork: f.unitOfWork,
+      hasher: f.hasher,
+      ids: f.ids,
+      timer: { nowMs: () => 0 },
+      benchmarks: f.benchmarks,
+      candidates: f.candidates,
+    })
+    const result = await calculate.execute(f.context, { scenarioRevisionId: saved.revision.id })
+    expect(saved.run.status).toBe('completed')
+    expect(result).toMatchObject({ reused: true, run: { id: saved.run.id } })
   })
 
   it('재계산 실패도 새 실행으로 기록하고, 입력 저장량과 개정 수는 유지한다', async () => {

@@ -17,6 +17,11 @@ interface CrossoverControlsProps {
   readonly selfHostOptionId: string
   /** 시나리오에 처리량 곡선이 있으면 true다. 분석 조건의 처리량 값은 곡선을 대체한다. */
   readonly scenarioHasCurve: boolean
+  /**
+   * 자체 운영 대안이 업무별 측정 곡선을 사용하는 하드웨어 대안이면, true다. 처리량 값은 적용하지 않으므로, 입력 칸을
+   * 잠그고, 측정 곡선의 처리량을 표시한다.
+   */
+  readonly measuredSelfHost?: boolean
   /** 선택한 월 사용량이다. 계산이 끝나기 전에도 막대가 바로 움직이도록 조작 값을 쓴다. */
   readonly monthlyTokens: string
   readonly throughputText: string
@@ -48,7 +53,14 @@ export function CrossoverControls(props: CrossoverControlsProps) {
   const throughputIssue = issueOf('tokensPerGpuPerMonth')
   const operatingIssue = issueOf('operatingCostPerMonth')
   const hasCurve = (view.throughput.curve?.length ?? 0) > 0
-  const curveState: CurveState = hasCurve ? 'applied' : props.scenarioHasCurve ? 'replaced' : 'none'
+  const measured = props.measuredSelfHost === true
+  const curveState: CurveState = measured
+    ? 'measured'
+    : hasCurve
+      ? 'applied'
+      : props.scenarioHasCurve
+        ? 'replaced'
+        : 'none'
   return (
     <section aria-label={copy.controls} className={styles.controls}>
       <div className={styles.fields}>
@@ -101,9 +113,16 @@ export function CrossoverControls(props: CrossoverControlsProps) {
         <TextControl
           id={ids.throughput}
           label={copy.throughputLabel}
-          hint={props.scenarioHasCurve ? copy.throughputHintWithCurve : copy.throughputHint}
+          hint={
+            measured
+              ? copy.throughputHintHardware
+              : props.scenarioHasCurve
+                ? copy.throughputHintWithCurve
+                : copy.throughputHint
+          }
           value={props.throughputText}
-          issue={throughputIssue}
+          issue={measured ? undefined : throughputIssue}
+          disabled={measured}
           onChange={props.onThroughputChange}
         />
         <div className={styles.control}>
@@ -137,9 +156,16 @@ export function CrossoverControls(props: CrossoverControlsProps) {
 
 /**
  * 분석에 사용한 처리량 곡선의 상태다. applied는 곡선을 사용했고, replaced는 시나리오의 곡선을 분석 조건의 처리량
- * 값이 대체했으며, none은 시나리오에 곡선이 없다.
+ * 값이 대체했으며, none은 시나리오에 곡선이 없다. measured는 하드웨어 대안의 업무별 측정 곡선을 사용했다.
  */
-type CurveState = 'applied' | 'replaced' | 'none'
+type CurveState = 'applied' | 'replaced' | 'none' | 'measured'
+
+const CURVE_STATE_HINTS: Readonly<Record<CurveState, string>> = {
+  applied: COPY.crossoverPage.responseTargetsHint,
+  measured: COPY.crossoverPage.responseTargetsMeasured,
+  replaced: COPY.crossoverPage.responseTargetsCurveReplaced,
+  none: COPY.crossoverPage.responseTargetsNoCurve,
+}
 
 /**
  * 응답 속도 목표 목록이다. 처리량 곡선을 사용하지 않았으면 목표 응답 속도를 GPU 수 산정에 반영하지 못했다고 알리고,
@@ -172,12 +198,12 @@ function ResponseTargets({
           </li>
         ))}
       </ul>
-      <span className={curveState === 'applied' ? styles.hint : styles.warning}>
-        {curveState === 'applied'
-          ? copy.responseTargetsHint
-          : curveState === 'replaced'
-            ? copy.responseTargetsCurveReplaced
-            : copy.responseTargetsNoCurve}
+      <span
+        className={
+          curveState === 'applied' || curveState === 'measured' ? styles.hint : styles.warning
+        }
+      >
+        {CURVE_STATE_HINTS[curveState]}
       </span>
     </>
   )
@@ -189,10 +215,12 @@ interface TextControlProps {
   readonly hint: string
   readonly value: string
   readonly issue: string | undefined
+  /** 값을 적용하지 않는 상태이면, 입력 칸을 잠근다. */
+  readonly disabled?: boolean
   readonly onChange: (text: string) => void
 }
 
-function TextControl({ id, label, hint, value, issue, onChange }: TextControlProps) {
+function TextControl({ id, label, hint, value, issue, disabled, onChange }: TextControlProps) {
   const hintId = `${id}-hint`
   const issueId = `${id}-issue`
   return (
@@ -205,6 +233,7 @@ function TextControl({ id, label, hint, value, issue, onChange }: TextControlPro
         value={value}
         aria-invalid={issue !== undefined}
         aria-describedby={issue === undefined ? hintId : `${issueId} ${hintId}`}
+        disabled={disabled}
         className={styles.input}
         onChange={(event) => onChange(event.target.value)}
       />

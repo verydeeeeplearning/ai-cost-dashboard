@@ -3,11 +3,12 @@ import type {
   HardwareComparisonViewDto,
   HardwareRowDto,
 } from '@/application/dtos/hardware-comparison-view'
-import { COPY } from '@/presentation/copy'
+import { ASSUMPTION_VALUE_LABELS, COPY } from '@/presentation/copy'
 import { compactNumber, formatMoneyFull, formatSpeed } from './format'
+import { gpuPriceSourceText } from './gpu-price-source'
 
 // GPU 하드웨어 비교 그래프의 설정이다. 그래프 라이브러리와 관계없는 형태로 만들고, 컴포넌트가 라이브러리 설정으로
-// 바꾼다. 따라서 라이브러리를 바꿔도 이 설정의 시험은 유지된다. 좌표는 화면 표시에만 쓰는 부동소수점이다.
+// 바꾼다. 따라서 라이브러리를 바꿔도, 그래프 설정의 시험은 유지된다. 좌표는 화면 표시에만 사용하는 부동소수점이다.
 
 export const HARDWARE_METRICS = Object.freeze([
   'throughput',
@@ -25,6 +26,9 @@ export interface PointTooltip {
   readonly concurrency: string
   readonly measuredAt: string
   readonly runUrl?: string
+  /** 비용 지표에 적용한 가격의 출처다. 가격이 없으면, 가격 입력이 필요하다는 문구다. */
+  readonly price: string
+  /** 측정 자료의 출처와 조회일이다. */
   readonly source: string
 }
 
@@ -39,11 +43,11 @@ export interface ChartSeriesSpec {
   readonly name: string
   /** 색 토큰 이름이다. 예를 들어 --series-3이다. */
   readonly color: string
-  /** NVIDIA는 실선, AMD는 점선이다. 색을 구분하기 어려워도 선 모양으로 공급사를 구분한다. */
+  /** NVIDIA는 실선, AMD는 점선이다. 색을 구분하기 어려워도, 선 모양으로 공급사를 구분한다. */
   readonly lineStyle: 'solid' | 'dashed'
   readonly hidden: boolean
   readonly approximated: boolean
-  /** 운영점이 측정 범위 밖이면 true다. */
+  /** 운영점이 측정 범위 밖이면, true다. */
   readonly outOfRange: boolean
   readonly range: { readonly min: number; readonly max: number }
   readonly points: readonly ChartPointSpec[]
@@ -112,7 +116,7 @@ const FRAMEWORK_NAMES: Readonly<Record<string, string>> = Object.freeze({
   'vllm-disagg': 'vLLM',
 })
 
-/** 측정 구성 문구다. 예를 들어 'SGLang · MTP · 분리 구성'이다. 추측 디코딩이 없으면 생략한다. */
+/** 측정 구성 문구다. 예를 들어 'SGLang · MTP · 분리 구성'이다. 추측 디코딩이 없으면, 생략한다. */
 export function curveConfigText(curve: {
   readonly framework: string
   readonly specDecoding: string
@@ -125,6 +129,41 @@ export function curveConfigText(curve: {
   ]
     .filter((part) => part !== '')
     .join(' · ')
+}
+
+/** 하드웨어 행에 적용한 가격의 출처 문구다. 가격이 없으면, 없다. */
+export function hardwarePriceSourceText(row: HardwareRowDto): string | undefined {
+  if (row.price === undefined) {
+    return undefined
+  }
+  const { entry } = row.price
+  return gpuPriceSourceText({
+    source: row.price.source,
+    ...(entry === undefined ? {} : { provider: entry.provider, asOf: entry.asOf }),
+  })
+}
+
+/** 하드웨어 행의 처리량 출처다. 화면은 측정일을 줄을 바꾸지 않는 요소로 표시한다. */
+export interface MeasurementSourceText {
+  readonly source: string
+  /** 곡선의 측정일 문구다. 곡선이 없으면, 없다. */
+  readonly measuredAt?: string
+}
+
+/**
+ * 하드웨어 행의 처리량 출처다. 곡선이 있으면, 측정 자료의 이름과 곡선의 측정일이고, 곡선이 없으면, 기준정보·시나리오의
+ * 처리량 종류(추정값, 측정값)다.
+ */
+export function hardwareMeasurementSource(
+  row: HardwareRowDto,
+  sourceName: string,
+): MeasurementSourceText {
+  const copy = COPY.hardwarePage
+  if (row.curve !== undefined) {
+    return { source: copy.measurementRow(sourceName), measuredAt: copy.measuredAt(row.curve.date) }
+  }
+  const kind = row.estimate?.source ?? 'estimated'
+  return { source: copy.estimateRow(ASSUMPTION_VALUE_LABELS[kind] ?? kind) }
 }
 
 const valueOf = (point: CurvePointDto, metric: HardwareMetric): string | undefined =>
@@ -158,6 +197,8 @@ export function hardwareChartSpec(
     row.curve.points.every((point) => valueOf(point, metric) !== undefined)
   const series = measured.filter(priced).map((row): ChartSeriesSpec => {
     const range = { min: Number(row.curve.range.min), max: Number(row.curve.range.max) }
+    const priceText = hardwarePriceSourceText(row)
+    const price = priceText === undefined ? copy.priceSourceNone : copy.priceSource(priceText)
     return {
       hardwareId: row.hardwareId,
       name: row.name,
@@ -181,6 +222,7 @@ export function hardwareChartSpec(
             concurrency: copy.concurrency(point.concurrency),
             measuredAt: copy.measuredAt(row.curve.date),
             ...(point.runUrl === undefined ? {} : { runUrl: point.runUrl }),
+            price,
             source: copy.measurementSource(view.source.name, view.source.retrievedAt),
           },
         }

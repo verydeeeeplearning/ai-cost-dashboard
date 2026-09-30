@@ -1,7 +1,18 @@
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { valueOrThrow } from '@/application/errors'
 import { createDefaultScenario } from '@/application/scenario/default-scenario'
 import { scopedReleaseOf } from '@/application/scenario/workload-set'
-import { parseReferenceRelease } from '@/infrastructure/reference-data/json-reference-data-repository'
+import { ApplyHardwareOption } from '@/application/use-cases/apply-hardware-option'
+import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
+import {
+  createBundledBenchmarkRepository,
+  createBundledCandidateRepository,
+  createBundledGpuPriceRepository,
+} from '@/infrastructure/reference-data/bundled-benchmarks'
+import {
+  JsonReferenceDataRepository,
+  parseReferenceRelease,
+} from '@/infrastructure/reference-data/json-reference-data-repository'
 import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
 
 const release = parseReferenceRelease(workbookRelease)
@@ -59,3 +70,18 @@ export const PARITY_SCENARIOS: readonly (readonly [string, ScenarioInput])[] = [
     },
   ],
 ]
+
+/**
+ * 형식 4 동일성 시험의 시나리오다. 전사 기본 시나리오의 리서치·의사결정 업무에 하드웨어 비교 화면의 B200(번들
+ * 스냅숏 inferencex-2026-09-29의 측정 곡선, 공개 온디맨드 가격의 중앙값)을 적용한다.
+ */
+export async function hardwareParityScenario(): Promise<ScenarioInput> {
+  const applied = await new ApplyHardwareOption({
+    referenceData: new JsonReferenceDataRepository([workbookRelease], workbookRelease.releaseId),
+    hasher: new Sha256Hasher(),
+    benchmarks: createBundledBenchmarkRepository(),
+    candidates: createBundledCandidateRepository(),
+    prices: createBundledGpuPriceRepository(),
+  }).execute(enterprise, { hardwareId: 'b200', settings: { workloadId: 'research' } })
+  return valueOrThrow(applied).scenario
+}

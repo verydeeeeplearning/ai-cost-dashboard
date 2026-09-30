@@ -10,6 +10,12 @@ import {
   syntheticScenario,
   withParticipation,
 } from '../../../support/application'
+import {
+  comparisonSnapshot,
+  FakeBenchmarkRepository,
+  FakeSelfHostCandidateRepository,
+} from '../../../support/benchmarks'
+import { hardwareOptionInput, hardwareScenario } from '../../../support/hardware-options'
 import { d } from '../../../support/values'
 
 class CapturingExporter implements ResultExporter {
@@ -177,5 +183,84 @@ describe('ExportResultCsv 표시 통화', () => {
       '46176000',
       'KRW',
     ])
+  })
+})
+
+describe('ExportResultCsv 하드웨어 대안', () => {
+  const curveSource =
+    'SemiAnalysis InferenceX™ · inferencex-2026-09-29 · b200 sglang mtp fp8 · 1024/1024 · 2026-09-18'
+
+  async function hardwareExportOf(scenario = hardwareScenario()) {
+    const exporter = new CapturingExporter()
+    const result = await new ExportResultCsv({
+      referenceData: new FakeReferenceDataRepository(),
+      hasher: new FakeHasher(),
+      benchmarks: new FakeBenchmarkRepository(comparisonSnapshot()),
+      candidates: new FakeSelfHostCandidateRepository(),
+      exporter,
+    }).execute(scenario)
+    if (!result.ok) throw new Error(JSON.stringify(result.error))
+    if (exporter.table === undefined) throw new Error('표를 내보내지 않았다')
+    return exporter.table
+  }
+
+  it('하드웨어 대안이 있으면, 측정 곡선, 스냅숏 해시, 근사값, 가격 출처 열을 추가하고, 하드웨어 대안을 선택한 업무 행에 값을 기록한다', async () => {
+    // Act
+    const table = await hardwareExportOf(
+      hardwareScenario(undefined, {
+        selection: { chat: 'api-basic', analysis: 'hw-b200', agent: 'api-flagship' },
+      }),
+    )
+
+    // Assert
+    expect(table.columns).toEqual([
+      ...EXPORT_COLUMNS,
+      '측정 곡선',
+      '스냅숏 해시',
+      '근사값',
+      '가격 출처',
+    ])
+    const analysis = table.rows.filter((row) => row[0] === '업무 analysis')
+    expect(analysis).toHaveLength(2)
+    for (const row of analysis) {
+      expect(row.slice(1, 2)).toEqual(['NeoCloud GPU · B200'])
+      expect(row.slice(-4)).toEqual([
+        curveSource,
+        comparisonSnapshot().contentHash,
+        'true',
+        'public_list(https://prices.example.com/lambda-b200, 2026-09-29)',
+      ])
+    }
+    const others = table.rows.filter((row) => row[0] !== '업무 analysis')
+    for (const row of others) {
+      expect(row.slice(-4)).toEqual(['', '', '', ''])
+    }
+  })
+
+  it('출처 주소와 조회일이 없는 조직 견적은 가격 출처 코드만 기록한다', async () => {
+    // Act
+    const table = await hardwareExportOf(
+      hardwareScenario(
+        [
+          hardwareOptionInput({
+            price: { hourlyPerGpu: '3.5', source: 'org_quote', pricingCondition: 'on_demand' },
+          }),
+        ],
+        { selection: { chat: 'hw-b200', analysis: 'api-balanced', agent: 'api-flagship' } },
+      ),
+    )
+
+    // Assert
+    const chat = table.rows.find((row) => row[0] === '업무 chat')
+    expect(chat?.at(-1)).toBe('org_quote')
+  })
+
+  it('하드웨어 대안이 없으면, 형식 1·2·3과 같은 열만 내보낸다', async () => {
+    // Act
+    const { table } = await exportOf()
+
+    // Assert
+    expect(table?.columns).toEqual([...EXPORT_COLUMNS])
+    expect(table?.rows.every((row) => row.length === EXPORT_COLUMNS.length)).toBe(true)
   })
 })

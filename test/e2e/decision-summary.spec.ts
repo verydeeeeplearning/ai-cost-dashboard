@@ -13,13 +13,13 @@ async function openSummary(page: Page, path = '/') {
 }
 
 test.describe('의사결정 요약 화면', () => {
-  test('탭 없이 결론과 추천 조합을 표시하고, 추천 조합을 적용하면 필요 예산이 줄고 조합 화면의 리서치 선택이 바뀐다', async ({
+  test('탭 없이 결론과 추천 조합을 표시하고, 추천 조합을 적용하면, 필요 예산이 줄고, 조합 화면의 리서치 선택이 바뀐다', async ({
     page,
   }) => {
     await openSummary(page)
     await expect(page.getByRole('tablist')).toHaveCount(0)
     await expect(headline(page)).toContainText(
-      '누적 예상 비용은 $1.74M이며 Closed API 전면 사용보다',
+      '누적 예상 비용은 $1.74M이며, Closed API 전면 사용보다',
     )
     const recommended = page.getByRole('region', { name: '추천 조합' })
     await expect(recommended).toContainText('선택 조합보다 $217K 절감')
@@ -44,7 +44,7 @@ test.describe('의사결정 요약 화면', () => {
     ).toHaveAttribute('aria-pressed', 'true')
   })
 
-  test('절감 기회 행의 적용 버튼을 키보드로 실행하면 해당 업무의 선택이 바뀐다', async ({
+  test('절감 기회 행의 적용 버튼을 키보드로 실행하면, 해당 업무의 선택이 바뀐다', async ({
     page,
   }) => {
     await openSummary(page)

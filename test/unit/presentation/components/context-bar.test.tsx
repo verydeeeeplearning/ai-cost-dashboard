@@ -278,6 +278,24 @@ describe('ContextBar', () => {
     expect(screen.queryByRole('textbox', { name: '공유 링크' })).not.toBeInTheDocument()
   })
 
+  it('공유 링크가 길이 한도를 넘으면, 시나리오를 저장한 뒤 공유하도록 안내한다', async () => {
+    // Arrange
+    renderBar(ready(), {
+      buildShareUrl: () => {
+        throw new ApplicationError('SHARE_STATE_TOO_LONG', '공유 문자열이 길이 한도를 넘었다.')
+      },
+    })
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: '공유 링크 만들기' }))
+
+    // Assert
+    expect(screen.getByRole('status', { name: '작업 상태' })).toHaveTextContent(
+      '공유 링크가 주소 길이 한도를 넘는다. 시나리오를 저장한 뒤 저장한 시나리오를 공유한다.',
+    )
+    expect(screen.queryByRole('textbox', { name: '공유 링크' })).not.toBeInTheDocument()
+  })
+
   it('작업 알림은 막대 아래 화면을 가리므로 8초 동안 표시한 뒤 지운다', () => {
     vi.useFakeTimers()
     try {

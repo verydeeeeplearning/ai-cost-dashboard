@@ -1,8 +1,11 @@
 'use client'
 
+import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { CostValueDto, MoneyDto } from '@/application/dtos/common'
 import type {
+  AppliedHardwareOptionDto,
+  ApplyHardwareRequest,
   HardwareComparisonSettings,
   HardwareComparisonViewDto,
   HardwareRowDto,
@@ -20,13 +23,15 @@ import {
   groupDigits,
   tierLabel,
 } from '@/presentation/view-models/format'
-import { gpuPriceSourceText } from '@/presentation/view-models/gpu-price-source'
 import {
   curveConfigText,
   HARDWARE_METRICS,
   hardwareChartSpec,
   hardwareColorToken,
+  hardwareMeasurementSource,
+  hardwarePriceSourceText,
   type HardwareMetric,
+  type MeasurementSourceText,
 } from '@/presentation/view-models/hardware-curve-chart'
 import type { HardwareScreenState } from '@/presentation/view-models/hardware-screen-state'
 import {
@@ -45,6 +50,11 @@ export interface HardwareComparisonServices {
     input: ScenarioInput,
     settings: HardwareComparisonSettings,
   ) => Promise<Result<HardwareComparisonViewDto>>
+  /** 하드웨어를 대상 업무에 적용한 시나리오를 만든다. 없으면, 조합에 적용 버튼을 표시하지 않는다. */
+  readonly applyHardwareOption?: (
+    input: ScenarioInput,
+    request: ApplyHardwareRequest,
+  ) => Promise<Result<AppliedHardwareOptionDto>>
 }
 
 export type { HardwareScreenState }
@@ -57,6 +67,10 @@ interface HardwareComparisonScreenProps {
   readonly onStateChange?: (state: HardwareScreenState) => void
   readonly chartLoader?: ChartLoader
   readonly onStartWithDefault?: () => void
+  /** 하드웨어를 조합에 적용해 바뀐 시나리오를 받는다. 없으면, 조합에 적용 버튼을 표시하지 않는다. */
+  readonly onScenarioChange?: (scenario: ScenarioInput) => void
+  /** 적용한 시나리오로 조합 화면을 여는 주소를 만든다. */
+  readonly mixHrefFor?: (scenario: ScenarioInput) => string
 }
 
 interface Request {
@@ -70,9 +84,22 @@ interface Outcome {
 }
 
 /**
+ * 조합에 적용한 결과다. 적용하면, 결과 문구와 조합 화면 주소를, 적용하지 못하면, 사유를 표시한다. 적용했지만, 가격의
+ * 단가 조건이 시나리오와 다르면, 안내(notice)를 결과 문구와 별도의 경고로 표시한다.
+ */
+type ApplyOutcome =
+  | {
+      readonly status: 'applied'
+      readonly text: string
+      readonly notice?: string
+      readonly href?: string
+    }
+  | { readonly status: 'failed'; readonly text: string }
+
+/**
  * GPU 하드웨어 비교 화면이다. 화면의 중심은 하드웨어별 처리량 곡선 그래프이고, 필요 GPU 수와 월 비용은 같은 패널에서
- * 그래프의 운영점에서 읽은 값으로만 표시한다(SC8). 조작 값이 바뀌면 유스케이스로 다시 계산하고, 계산 중이거나 입력
- * 오류가 있으면 이전 결과를 이전 입력 기준이라고 표시한다.
+ * 그래프의 운영점에서 읽은 값으로만 표시한다(SC8). 조작 값이 바뀌면, 유스케이스로 다시 계산하고, 계산 중이거나 입력
+ * 오류가 있으면, 이전 결과를 이전 입력 기준이라고 표시한다.
  */
 export function HardwareComparisonScreen({
   initialScenario,
@@ -81,6 +108,8 @@ export function HardwareComparisonScreen({
   onStateChange,
   chartLoader,
   onStartWithDefault,
+  onScenarioChange,
+  mixHrefFor,
 }: HardwareComparisonScreenProps) {
   const [settings, setSettings] = useState<HardwareComparisonSettings>(initialState?.settings ?? {})
   const [metric, setMetric] = useState<HardwareMetric>(initialState?.metric ?? 'throughput')
@@ -96,6 +125,8 @@ export function HardwareComparisonScreen({
   }>()
   const [outcome, setOutcome] = useState<Outcome>()
   const [evidenceId, setEvidenceId] = useState<string>()
+  const [applying, setApplying] = useState<string>()
+  const [applyOutcome, setApplyOutcome] = useState<ApplyOutcome>()
 
   useEffect(() => {
     let cancelled = false
@@ -160,6 +191,54 @@ export function HardwareComparisonScreen({
     [],
   )
   const closeEvidence = useCallback(() => setEvidenceId(undefined), [])
+  const applyHardware = services.applyHardwareOption
+  const apply = useCallback(
+    async (hardwareId: string, view: HardwareComparisonViewDto) => {
+      if (applyHardware === undefined || onScenarioChange === undefined) {
+        return
+      }
+      setApplying(hardwareId)
+      const result = await settle(applyHardware(initialScenario, { hardwareId, settings }))
+      setApplying(undefined)
+      if (!result.ok) {
+        const reason = result.error.issues[0]?.message ?? result.error.message
+        setApplyOutcome({ status: 'failed', text: COPY.hardwarePage.applyFailed(reason) })
+        return
+      }
+      const {
+        scenario,
+        optionName,
+        workloadId,
+        operatingPoint,
+        operatingPointSource,
+        pricingConditionMismatch,
+      } = result.value
+      onScenarioChange(scenario)
+      const workload = view.workloads.find(({ id }) => id === workloadId)?.name ?? workloadId
+      // 결과 문구의 운영점은 시나리오에 저장한 운영점이다. 업무에 응답 속도 목표가 있으면, 화면의 운영점과 다를 수 있다.
+      const applied =
+        operatingPointSource === 'workload_target'
+          ? COPY.hardwarePage.appliedAtTarget
+          : COPY.hardwarePage.applied
+      setApplyOutcome({
+        status: 'applied',
+        text: applied(optionName, workload, formatSpeed(operatingPoint)),
+        ...(pricingConditionMismatch === undefined
+          ? {}
+          : {
+              notice: COPY.hardwarePage.pricingConditionMismatch(
+                PRICING_CONDITION_LABELS[pricingConditionMismatch.price] ??
+                  pricingConditionMismatch.price,
+                PRICING_CONDITION_LABELS[pricingConditionMismatch.scenario] ??
+                  pricingConditionMismatch.scenario,
+              ),
+            }),
+        ...(mixHrefFor === undefined ? {} : { href: mixHrefFor(scenario) }),
+      })
+    },
+    [applyHardware, initialScenario, mixHrefFor, onScenarioChange, settings],
+  )
+  const canApply = applyHardware !== undefined && onScenarioChange !== undefined
   const copy = COPY.hardwarePage
   const error = outcome?.request === request ? outcome.error : undefined
   const calculating = outcome?.request !== request
@@ -392,14 +471,31 @@ export function HardwareComparisonScreen({
               ? copy.apiBaselineNone
               : copy.apiBaseline(view.apiBaseline.name, costText(view.apiBaseline.cost))}
           </p>
+          {canApply ? (
+            <ApplyResult outcome={applyOutcome} onDismiss={() => setApplyOutcome(undefined)} />
+          ) : null}
           <ul className={styles.rows}>
             {rows.map((row) => (
               <HardwareValueRow
                 key={row.hardwareId}
                 row={row}
+                measurementSource={hardwareMeasurementSource(row, view.source.name)}
                 setting={settings.hardware?.[row.hardwareId] ?? {}}
                 onChange={updateHardware}
                 onShowEvidence={setEvidenceId}
+                {...(canApply && isApplicable(row)
+                  ? {
+                      apply: {
+                        label: copy.applyLabel(
+                          row.name,
+                          view.workloads.find(({ id }) => id === view.workloadId)?.name ??
+                            view.workloadId,
+                        ),
+                        busy: applying !== undefined || calculating,
+                        onApply: () => void apply(row.hardwareId, view),
+                      },
+                    }
+                  : {})}
               />
             ))}
           </ul>
@@ -436,6 +532,64 @@ export function HardwareComparisonScreen({
   )
 }
 
+/**
+ * 조합에 적용할 수 있는 하드웨어다. 측정 곡선이 있고, 가격이 있으며, 운영점이 측정 범위 안이어야 한다. 추정 처리량
+ * 하드웨어(A100)는 기준정보 대안이 이미 있다.
+ */
+function isApplicable(row: HardwareRowDto): boolean {
+  return row.measurement === 'curve' && row.operating.status === 'calculated'
+}
+
+/**
+ * 조합에 적용한 결과다. 상태 영역은 항상 두어 화면 낭독기가 적용 결과를 읽게 하고, 적용하지 못한 사유는 경고로
+ * 표시한다. 조합 화면 링크는 문서를 다시 불러오지 않는 클라이언트 이동이므로, 주소에 기록하지 못한 시나리오도 유지한다.
+ */
+function ApplyResult({
+  outcome,
+  onDismiss,
+}: {
+  readonly outcome: ApplyOutcome | undefined
+  readonly onDismiss: () => void
+}) {
+  const copy = COPY.hardwarePage
+  return (
+    <>
+      <div role="status" aria-label={copy.applyStatus} className={styles.applyStatus}>
+        {outcome?.status === 'applied' ? (
+          <>
+            <p>
+              {outcome.text}
+              {outcome.href === undefined ? null : (
+                <>
+                  {' '}
+                  <Link href={outcome.href}>{copy.appliedLink}</Link>
+                </>
+              )}
+            </p>
+            {outcome.notice === undefined ? null : (
+              <p
+                role="note"
+                aria-label={copy.pricingConditionNotice}
+                className={styles.applyNotice}
+              >
+                {outcome.notice}
+              </p>
+            )}
+          </>
+        ) : null}
+      </div>
+      {outcome?.status === 'failed' ? (
+        <p role="alert" className={styles.applyError}>
+          {outcome.text}{' '}
+          <button type="button" className={styles.dismiss} onClick={onDismiss}>
+            {copy.applyDismiss}
+          </button>
+        </p>
+      ) : null}
+    </>
+  )
+}
+
 /** 월 비용이 낮은 순서다. 비용을 계산한 하드웨어, 가격 입력이 필요한 하드웨어, 측정 범위 밖 하드웨어의 순서다. */
 function orderedRows(rows: readonly HardwareRowDto[]): HardwareRowDto[] {
   const rank = (row: HardwareRowDto) =>
@@ -462,6 +616,8 @@ function operatingCost(row: HardwareRowDto): CostValueDto {
 
 interface HardwareValueRowProps {
   readonly row: HardwareRowDto
+  /** 처리량의 측정 출처다. */
+  readonly measurementSource: MeasurementSourceText
   readonly setting: HardwareSettings
   readonly onChange: (
     hardwareId: string,
@@ -469,10 +625,30 @@ interface HardwareValueRowProps {
     value: string | boolean | undefined,
   ) => void
   readonly onShowEvidence: (hardwareId: string) => void
+  /** 조합에 적용 버튼이다. 적용할 수 없는 하드웨어는 없다. */
+  readonly apply?: {
+    readonly label: string
+    /**
+     * 다른 적용을 처리하는 중이거나 바뀐 조작 값으로 다시 계산하는 중이면, true다. 다시 계산하는 동안 적용하면, 적용
+     * 요청은 새 조작 값을 사용하지만, 화면은 이전 계산의 값을 표시하므로, 적용을 막는다.
+     */
+    readonly busy: boolean
+    readonly onApply: () => void
+  }
 }
 
-/** 운영점 값 영역의 하드웨어 1종이다. 상태는 색과 함께 문구로 표시한다. */
-function HardwareValueRow({ row, setting, onChange, onShowEvidence }: HardwareValueRowProps) {
+/**
+ * 운영점 값 영역의 하드웨어 1종이다. 상태는 색과 함께 문구로 표시하고, 처리량의 측정 출처와 가격 출처를 행마다
+ * 표시한다. 적용할 수 있는 하드웨어는 조합에 적용 버튼을 둔다.
+ */
+function HardwareValueRow({
+  row,
+  measurementSource,
+  setting,
+  onChange,
+  onShowEvidence,
+  apply,
+}: HardwareValueRowProps) {
   const copy = COPY.hardwarePage
   const { operating } = row
   const [quoteDraft, setQuoteDraft] = useState<string>()
@@ -482,7 +658,6 @@ function HardwareValueRow({ row, setting, onChange, onShowEvidence }: HardwareVa
     operating.status === 'price_required' ? copy.chips.priceRequired : undefined,
     row.price?.source === 'reference_estimate' ? copy.chips.reference : undefined,
   ].filter((chip) => chip !== undefined)
-  const entry = row.price?.entry
   return (
     <li
       data-hardware={row.hardwareId}
@@ -533,13 +708,15 @@ function HardwareValueRow({ row, setting, onChange, onShowEvidence }: HardwareVa
           </span>
         )}
         <span>
-          {row.price === undefined
-            ? copy.noPrice
-            : gpuPriceSourceText({
-                source: row.price.source,
-                ...(entry === undefined ? {} : { provider: entry.provider, asOf: entry.asOf }),
-              })}
+          {measurementSource.source}
+          {measurementSource.measuredAt === undefined ? null : (
+            <>
+              {' · '}
+              <span className={styles.keepLine}>{measurementSource.measuredAt}</span>
+            </>
+          )}
         </span>
+        <span>{hardwarePriceSourceText(row) ?? copy.noPrice}</span>
       </p>
       <div className={styles.rowActions}>
         <button
@@ -550,6 +727,17 @@ function HardwareValueRow({ row, setting, onChange, onShowEvidence }: HardwareVa
         >
           {copy.evidenceShort}
         </button>
+        {apply === undefined ? null : (
+          <button
+            type="button"
+            className={styles.apply}
+            aria-label={apply.label}
+            disabled={apply.busy}
+            onClick={apply.onApply}
+          >
+            {copy.apply}
+          </button>
+        )}
         <details className={styles.settings}>
           <summary>{copy.priceSettings}</summary>
           {row.priceEntries.length === 0 ? null : (
@@ -701,12 +889,7 @@ function SourcesBlock({
         </p>
       ) : null}
       <p>
-        {row.price === undefined
-          ? copy.chips.priceRequired
-          : gpuPriceSourceText({
-              source: row.price.source,
-              ...(entry === undefined ? {} : { provider: entry.provider, asOf: entry.asOf }),
-            })}
+        {hardwarePriceSourceText(row) ?? copy.chips.priceRequired}
         {priceUrl === undefined ? null : (
           <>
             {' · '}
@@ -720,7 +903,7 @@ function SourcesBlock({
   )
 }
 
-/** 값 하나를 바꾼다. 값이 없으면 항목을 빼서 기본값으로 계산하게 한다. */
+/** 값 1개를 바꾼다. 값이 없으면, 항목을 제거해 기본값으로 계산하게 한다. */
 function withEntry<T extends object, K extends keyof T>(
   target: T,
   key: K,

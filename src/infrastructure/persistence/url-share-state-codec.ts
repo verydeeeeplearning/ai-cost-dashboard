@@ -30,13 +30,23 @@ const shareStateSchema = z.strictObject({
  * 해석할 수 없는 문자열은 기본값으로 대체하지 않고 오류로 거부한다.
  */
 export class UrlShareStateCodec implements ShareStateCodec {
-  /** 다시 해석할 수 없는 상태는 공유 문자열로 만들지 않고 SHARE_STATE_INVALID 오류로 거부한다. */
+  /**
+   * 다시 해석할 수 없는 상태는 공유 문자열로 만들지 않고 SHARE_STATE_INVALID 오류로 거부한다. 또한 공유 문자열이
+   * 길이 한도를 넘으면, 해석할 수 없는 주소를 만들지 않도록 SHARE_STATE_TOO_LONG 오류로 거부한다.
+   */
   encode(state: ShareState): string {
     const parsed = shareStateSchema.safeParse(state)
     if (!parsed.success) {
       throw invalid(issuesOf(parsed.error))
     }
-    return toBase64Url(JSON.stringify(state))
+    const encoded = toBase64Url(JSON.stringify(state))
+    if (encoded.length > MAX_ENCODED_LENGTH) {
+      throw new ApplicationError(
+        'SHARE_STATE_TOO_LONG',
+        `공유 문자열이 길이 한도(${MAX_ENCODED_LENGTH}자)를 넘었다.`,
+      )
+    }
+    return encoded
   }
 
   decode(text: string): ShareState {

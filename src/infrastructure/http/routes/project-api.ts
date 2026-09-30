@@ -4,6 +4,7 @@ import type { Hasher } from '@/application/ports/hasher'
 import type { DocumentExporter, ResultExporter } from '@/application/ports/result-exporter'
 import type { SaveResultDto } from '@/application/platform/dtos/projects'
 import type { ScenarioInputParser } from '@/application/platform/ports/scenario-input-parser'
+import type { HardwareSources } from '@/application/scenario/hardware-references'
 import type {
   ProjectTransactionalPorts,
   UnitOfWork,
@@ -78,7 +79,9 @@ export type ProjectApiRouteId =
   | 'E3'
   | 'E4'
   | 'E5'
-export interface ProjectApiDependencies extends MutationRouteDependencies<ProjectTransactionalPorts> {
+/** 하드웨어 대안의 벤치마크 저장소(benchmarks, candidates)는 형식 4 개정본을 저장하고, 계산할 때 필요하다. */
+export interface ProjectApiDependencies
+  extends MutationRouteDependencies<ProjectTransactionalPorts>, HardwareSources {
   readonly unitOfWork: UnitOfWork<ProjectTransactionalPorts>
   readonly ids: IdGenerator
   readonly hasher: Hasher

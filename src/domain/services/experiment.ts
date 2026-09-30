@@ -1,10 +1,12 @@
 import {
   createGpuOption,
   createSeatOption,
+  isHardwareOption,
   readinessOf,
   type DeploymentOption,
   type GpuCapacity,
   type GpuThroughput,
+  type MeasuredCapacity,
   type RentalPricingCondition,
 } from '@/domain/entities/deployment-option'
 import { createWorkload, type Workload } from '@/domain/entities/workload'
@@ -82,12 +84,13 @@ export interface BatchProcessingExperiment {
 
 /**
  * GPU 임대 대안과 좌석형 대안에 다른 단가 조건을 적용한다. 단가는 기준정보에 있으므로 새 단가 조건으로 만든 대안을
- * 받고, 그 대안의 임대 단가와 좌석 구독 조건만 가져온다.
+ * 받고, 새 대안의 임대 단가와 좌석 구독 조건만 가져온다. 하드웨어 비교에서 추가한 대안은 입력한 단가 조건 1개의
+ * 가격만 있으므로, 바꾸지 않는다.
  */
 export interface CommitmentExperiment {
   readonly kind: 'commitment'
   readonly pricingCondition: RentalPricingCondition
-  /** 새 단가 조건으로 만든 대안이다. 모든 GPU 임대 대안과 좌석형 대안을 포함해야 한다. */
+  /** 새 단가 조건으로 만든 대안이다. 하드웨어 대안을 제외한 모든 GPU 임대 대안과 좌석형 대안을 포함해야 한다. */
   readonly repricedOptions: readonly DeploymentOption[]
 }
 
@@ -359,6 +362,9 @@ function skipRuleOf(input: MixInput, target: ApplicabilityTarget): SkipRule {
       return (_workload, option) => {
         if (option.kind === 'api') {
           return skip('apiOption')
+        }
+        if (isHardwareOption(option)) {
+          return skip('hardwareOption')
         }
         return option.kind === 'gpu' && option.acquisition.kind === 'purchase'
           ? skip('purchaseOption')
@@ -637,7 +643,11 @@ function applyCommitment(state: ExperimentState, experiment: CommitmentExperimen
   const repriced = new Map(experiment.repricedOptions.map((option) => [option.id, option]))
   const options = state.input.options.map((option) => {
     const next = repriced.get(option.id)
-    if (option.kind === 'gpu' && option.acquisition.kind === 'rental') {
+    if (
+      option.kind === 'gpu' &&
+      option.acquisition.kind === 'rental' &&
+      !isHardwareOption(option)
+    ) {
       if (next?.kind !== 'gpu' || next.acquisition.kind !== 'rental') {
         throw missingRepriced(option.id)
       }
@@ -733,11 +743,11 @@ function requireUtilization(value: Decimal): void {
 
 /**
  * GPU 운영 조건을 적용한 용량이다. 여유율을 바꾸면 기준정보의 원본 위치 대신 실험의 출처를 기록하고, 가동률을 바꾸면
- * 처리량을 환산한다.
+ * 처리량을 환산한다. 업무별 측정 곡선은 월 처리량으로 바꿀 때 곱하는 가동률만 바꾼다.
  */
 function operatedCapacity(capacity: GpuCapacity, experiment: GpuOperationsExperiment): GpuCapacity {
   const { utilization, headroomFactor } = experiment
-  const { throughput, headroomFactorSourceRef, ...fixed } = capacity
+  const { throughput, measured, headroomFactorSourceRef, ...fixed } = capacity
   const sourceRef =
     headroomFactor === undefined ? headroomFactorSourceRef : experiment.headroomFactorSourceRef
   return {
@@ -750,6 +760,32 @@ function operatedCapacity(capacity: GpuCapacity, experiment: GpuOperationsExperi
           throughput:
             utilization === undefined ? throughput : scaledThroughput(throughput, utilization),
         }),
+    ...(measured === undefined
+      ? {}
+      : {
+          measured:
+            utilization === undefined ? measured : operatedMeasurement(measured, utilization),
+        }),
+  }
+}
+
+/**
+ * 업무별 측정 곡선은 측정값 그대로 두고, 곡선의 초당 토큰을 월 처리량으로 바꿀 때 곱하는 가동률을 목표 가동률로
+ * 바꾼다. 가동률의 원본 위치는 실험의 출처다. 목표 가동률이 기준 가동률과 같으면, 바꾸지 않는다.
+ */
+function operatedMeasurement(
+  measured: MeasuredCapacity,
+  utilization: NonNullable<GpuOperationsExperiment['utilization']>,
+): MeasuredCapacity {
+  if (utilization.target.equals(utilization.base)) {
+    return measured
+  }
+  return {
+    workloads: measured.workloads,
+    utilization: utilization.target,
+    ...(utilization.targetSourceRef === undefined
+      ? {}
+      : { utilizationSourceRef: utilization.targetSourceRef }),
   }
 }
 

@@ -2,7 +2,7 @@ import type { Decimal } from '@/domain/value-objects/decimal'
 import { normalizeHardwareKey } from '@/domain/value-objects/gpu-hardware'
 
 /**
- * 공개 벤치마크의 측정 행 하나다. InferenceX의 벤치마크 행을 인프라 계층이 이 형식으로 바꾼다. 처리량은 입력과
+ * 공개 벤치마크의 측정 행 1개다. InferenceX의 벤치마크 행을 인프라 계층이 BenchmarkRow 형식으로 바꾼다. 처리량은 입력과
  * 출력을 합한 물리 GPU 1개의 초당 토큰(tput_per_gpu)이고, 응답 속도는 사용자당 평균 초당 토큰(mean_intvty)이다.
  */
 export interface BenchmarkRow {
@@ -13,7 +13,7 @@ export interface BenchmarkRow {
   readonly precision: string
   /** 추측 디코딩 방식이다. 예를 들어 none, mtp다. */
   readonly specDecoding: string
-  /** 입력 처리(prefill)와 출력 처리(decode)를 다른 GPU에서 수행하는 구성이면 true다. */
+  /** 입력 처리(prefill)와 출력 처리(decode)를 다른 GPU에서 수행하는 구성이면, true다. */
   readonly disaggregated: boolean
   /** fixed는 입력·출력 길이가 고정된 시나리오, agentx는 에이전트 작업 시나리오다. */
   readonly benchmarkType: 'fixed' | 'agentx'
@@ -30,7 +30,7 @@ export interface BenchmarkRow {
   readonly runUrl?: string
 }
 
-/** 곡선을 구성하는 조건이다. 조건이 하나라도 다르면 같은 곡선으로 묶지 않는다(2C 결정 K12). */
+/** 곡선을 구성하는 조건이다. 조건이 하나라도 다르면, 같은 곡선으로 묶지 않는다(2C 결정 K12). */
 export interface BenchmarkGroupKey {
   readonly model: string
   readonly hardwareId: string
@@ -52,7 +52,7 @@ export interface BenchmarkPoint {
 }
 
 export interface BenchmarkGroup {
-  /** 그룹 키의 정규 문자열이다. 곡선과 시나리오 입력이 이 값으로 곡선을 참조한다. */
+  /** 그룹 키의 정규 문자열이다. 곡선과 시나리오 입력이 정규 문자열로 곡선을 참조한다. */
   readonly id: string
   readonly key: BenchmarkGroupKey
   /** 입력 순서의 측정점이다. 곡선 선택은 selectBenchmarkCurve가 수행한다. */

@@ -18,6 +18,8 @@ import {
   withParticipation,
   withWorkload,
 } from '../../../support/application'
+import { comparisonCurves } from '../../../support/benchmarks'
+import { hardwareOptionInput, hardwareScenario } from '../../../support/hardware-options'
 import { mixFixture } from '../../../support/presentation'
 import { d } from '../../../support/values'
 
@@ -390,6 +392,51 @@ describe('MixMatrix 좌석형 대안', () => {
  * 않고, 금액 근거를 안내한다. 계산 엔진은 배분 기준 값(토큰이나 사용자 수)의 합계가 0이면, 비중 대신 단독 업무 규칙이나
  * 균등 배분 규칙을 적용하고, 셀의 기간마다 규칙이 다를 수 있기 때문이다.
  */
+describe('MixMatrix 하드웨어 대안', () => {
+  /** analysis 업무에만 B200 측정 곡선을 적용하고, 선택한 조합이다. */
+  const hardwareFixture = () =>
+    mixFixture(
+      hardwareScenario(
+        [
+          hardwareOptionInput({
+            workloads: {
+              analysis: { curveId: comparisonCurves.mtpB200.id, operatingPoint: '30' },
+            },
+          }),
+        ],
+        { selection: { chat: 'api-basic', analysis: 'hw-b200', agent: 'api-flagship' } },
+      ),
+    )
+
+  it('하드웨어 대안의 열 머리글에 대안 유형, 입력한 가격의 단가 조건, 측정 곡선 표시를 붙인다', async () => {
+    // Act
+    await renderMatrix(await hardwareFixture())
+
+    // Assert
+    const header = within(table())
+      .getAllByRole('columnheader')
+      .find((cell) => cell.textContent?.includes('NeoCloud GPU · B200'))
+    expect(
+      [...(header?.querySelectorAll('[data-meta-part]') ?? [])].map((part) => part.textContent),
+    ).toEqual(['자체 운영', '온디맨드', '측정 곡선'])
+  })
+
+  it('측정 곡선을 적용하지 않은 업무의 칸은 사유와 함께 선택할 수 없다', async () => {
+    // Act
+    await renderMatrix(await hardwareFixture())
+    await userEvent.click(screen.getByRole('checkbox', { name: '우위 대안만 표시' }))
+
+    // Assert
+    const blocked = cellButton('업무 chat · NeoCloud GPU · B200')
+    expect(blocked).toBeDisabled()
+    expect(blocked).toHaveTextContent('해당 업무에 적용하지 않은 하드웨어')
+    expect(cellButton('업무 analysis · NeoCloud GPU · B200')).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+  })
+})
+
 describe('MixMatrix 배분값 표시와 설명', () => {
   it('GPU 셀의 배분값은 키보드와 낭독기 설명에 포함되고, 화면에도 설명한다', async () => {
     await renderMatrix()

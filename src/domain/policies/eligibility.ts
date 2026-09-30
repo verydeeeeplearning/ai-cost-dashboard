@@ -1,5 +1,6 @@
 import {
   maxResponseSpeedOf,
+  workloadCurveOf,
   type DataEnvironment,
   type DeploymentOption,
 } from '@/domain/entities/deployment-option'
@@ -40,8 +41,21 @@ export interface UsageModeViolation {
   readonly offered: UsageMode
 }
 
+/** 업무별 측정 곡선이 있는 대안(하드웨어 대안)은 곡선을 적용한 업무에만 사용한다. 다른 업무는 처리량 근거가 없다. */
+export interface WorkloadCurveViolation {
+  readonly code: typeof ELIGIBILITY_VIOLATION_CODES.workloadCurveMissing
+  /** 곡선이 필요한 업무 ID다. */
+  readonly required: string
+  /** 대안에 곡선을 적용한 업무 ID다. 쉼표로 구분한다. */
+  readonly offered: string
+}
+
 export type EligibilityViolation =
-  TierViolation | DataConstraintViolation | ResponseSpeedViolation | UsageModeViolation
+  | TierViolation
+  | DataConstraintViolation
+  | ResponseSpeedViolation
+  | UsageModeViolation
+  | WorkloadCurveViolation
 
 /** 응답 속도 목표가 있지만 대안의 응답 속도 자료가 없어 목표 충족 여부를 확인하지 못했다. */
 export interface ResponseSpeedUnconfirmed {
@@ -76,7 +90,7 @@ const SEAT_USAGE_MODE: UsageMode = 'interactive'
 /**
  * 배포 방식이 업무 조건을 충족하는지 판단한다. 요구 품질 등급 이상이어야 하고, 데이터 처리 조건이
  * 요구하는 처리 환경이어야 한다. 또한 응답 속도 목표가 있으면 대안의 최대 응답 속도가 목표 이상이어야 하고,
- * 좌석형 대안은 사람이 직접 사용하는 업무에만 적용한다.
+ * 좌석형 대안은 사람이 직접 사용하는 업무에만, 하드웨어 대안은 측정 곡선을 적용한 업무에만 적용한다.
  * 조건을 여러 개 위반하면 위반 사유를 모두 반환한다. 반면 대안의 응답 속도 근거가 없으면 차단하지 않고
  * 확인 필요로 반환한다. 또한 좌석형 대안은 요금제 사용량 한도 안에서 업무를 처리할 수 있는지 확인할 근거가 없으므로
  * 사용량 한도를 확인 필요로 반환한다.
@@ -99,7 +113,7 @@ export function evaluateEligibility(workload: Workload, option: DeploymentOption
     })
   }
   const target = workload.responseTarget
-  const offered = target === undefined ? undefined : maxResponseSpeedOf(option)
+  const offered = target === undefined ? undefined : maxResponseSpeedOf(option, workload.id)
   if (target !== undefined && offered !== undefined && offered.compare(target.interactivity) < 0) {
     violations.push({
       code: ELIGIBILITY_VIOLATION_CODES.responseSpeedInsufficient,
@@ -112,6 +126,14 @@ export function evaluateEligibility(workload: Workload, option: DeploymentOption
       code: ELIGIBILITY_VIOLATION_CODES.usageModeUnsupported,
       required: workload.usageMode,
       offered: SEAT_USAGE_MODE,
+    })
+  }
+  const measured = option.kind === 'gpu' ? option.capacity.measured : undefined
+  if (measured !== undefined && workloadCurveOf(measured, workload.id) === undefined) {
+    violations.push({
+      code: ELIGIBILITY_VIOLATION_CODES.workloadCurveMissing,
+      required: workload.id,
+      offered: Object.keys(measured.workloads).join(','),
     })
   }
   if (violations.length > 0) {

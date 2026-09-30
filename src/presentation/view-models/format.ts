@@ -141,6 +141,8 @@ export function violationText(violation: ViolationDto): string {
       return COPY.violations.responseSpeed(formatSpeed(violation.offered))
     case 'USAGE_MODE_UNSUPPORTED':
       return COPY.violations.usageMode
+    case 'WORKLOAD_CURVE_MISSING':
+      return COPY.violations.workloadCurveMissing
     default:
       return violation.code
   }

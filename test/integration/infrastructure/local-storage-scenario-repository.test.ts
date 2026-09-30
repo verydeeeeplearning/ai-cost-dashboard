@@ -5,6 +5,7 @@ import {
   type ScenarioStorage,
 } from '@/infrastructure/persistence/local-storage-scenario-repository'
 import { syntheticScenario, withoutWorkloadSet } from '../../support/application'
+import { hardwareScenario } from '../../support/hardware-options'
 
 /** 브라우저 저장소를 흉내 내는 메모리 저장소다. */
 class MemoryStorage implements ScenarioStorage {
@@ -132,6 +133,19 @@ describe('LocalStorageScenarioRepository', () => {
       ok: true,
       value: { ...legacy, scenario: { ...legacy.scenario, workloadSetId: 'enterprise' } },
     })
+  })
+
+  it('하드웨어 대안을 추가한 형식 4 시나리오를 저장하고, 같은 입력으로 읽는다', async () => {
+    // Arrange
+    const { repository } = repositoryWith()
+    const saved = { ...entry('plan-hw', '2026-09-29T10:00:00.000Z'), scenario: hardwareScenario() }
+
+    // Act
+    await repository.save(saved)
+    const loaded = await repository.get('plan-hw')
+
+    // Assert
+    expect(loaded).toEqual({ ok: true, value: saved })
   })
 
   it('저장소 키의 ID와 항목의 ID가 다르면 손상 항목으로 세어 목록에서 빼고, 조회하면 STORED_SCENARIO_INVALID 결과를 반환한다', async () => {
