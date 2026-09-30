@@ -87,6 +87,7 @@ describe('수집 저장소', () => {
       connectorType: 'manual_upload',
       parserVersion: 'price-file/1',
       enabled: true,
+      autoPublish: false,
     })
   })
 

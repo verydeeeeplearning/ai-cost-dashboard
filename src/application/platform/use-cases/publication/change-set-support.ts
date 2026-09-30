@@ -8,6 +8,7 @@ import type {
   ChangeSetRecord,
   ChangeSetRevisionRecord,
 } from '@/application/platform/ports/change-sets'
+import type { PublisherRef } from '@/application/platform/ports/catalog-publication-writer'
 import type { CatalogTransactionalPorts } from '@/application/platform/ports/unit-of-work'
 import type { RequestContext } from '@/application/platform/request-context'
 import type { FieldIssue } from '@/application/errors'
@@ -30,6 +31,18 @@ export function userIdOf(context: RequestContext): string {
   return context.actor.userId
 }
 
+/** 등급 A 변경을 자동 발행하는 시스템 정책의 요청인지다(2D 단계 5). */
+export function isAutoPublishPolicy(context: RequestContext): boolean {
+  return context.actor.kind === 'system' && context.actor.source === 'auto_publish_policy'
+}
+
+/** 승인·발행을 기록할 주체다. 사용자 또는 자동 발행 정책만 승인·발행할 수 있다. */
+export function publisherOf(context: RequestContext): PublisherRef {
+  if (context.actor.kind === 'user') return { kind: 'user', userId: context.actor.userId }
+  if (isAutoPublishPolicy(context)) return { kind: 'system', source: 'auto_publish_policy' }
+  throw new PlatformError('UNAUTHENTICATED')
+}
+
 /**
  * 가격 편집 권한을 확인한다. 공개 범위는 catalog.edit, 조직 범위는 contract.manage가 필요하다. 조직 구성원이 아니면
  * 존재를 알리지 않으므로 404다. hideFromUnauthorized이면 공개 초안처럼 권한 없는 사용자에게 존재를 숨긴다.
@@ -50,16 +63,23 @@ export function requireCatalogEditor(
   throw new PlatformError('FORBIDDEN')
 }
 
-/** 변경 세트를 읽고 편집 권한을 확인한다. 공개 초안은 가격 편집 권한이 없으면 404다. */
+/**
+ * 변경 세트를 읽고 편집 권한을 확인한다. 공개 초안은 가격 편집 권한이 없으면 404다. 자동 발행 정책은 공개 범위의
+ * 변경 세트만 다룰 수 있고, 조직 범위는 등급과 관계없이 403이다.
+ */
 export async function requireChangeSet(
   tx: CatalogTransactionalPorts,
   context: RequestContext,
   changeSetId: string,
   forUpdate: boolean,
 ): Promise<ChangeSetRecord> {
-  userIdOf(context)
+  if (!isAutoPublishPolicy(context)) userIdOf(context)
   const header = await tx.changeSets.findChangeSet(changeSetId, { forUpdate })
   if (header === null) throw new PlatformError('NOT_FOUND')
+  if (isAutoPublishPolicy(context)) {
+    if (header.scope.kind !== 'public') throw new PlatformError('FORBIDDEN')
+    return header
+  }
   requireCatalogEditor(context, header.scope, header.scope.kind === 'public')
   return header
 }
@@ -191,6 +211,7 @@ export function changeSetDto(
         : {
             id: approval.id,
             approverId: approval.approverId,
+            approverSource: approval.approverSource,
             acknowledgedWarnings: approval.acknowledgedWarnings,
             comment: approval.comment,
             approvedAt: approval.createdAt.toISOString(),

@@ -59,6 +59,8 @@ export interface IngestionSourceDto {
   readonly connectorType: string
   readonly parserVersion: string
   readonly enabled: boolean
+  /** 등급 A 변경의 자동 발행 허용이다. 기본값은 false다. */
+  readonly autoPublish: boolean
   readonly lastRun: {
     readonly id: string
     readonly status: IngestionRunRecord['status']

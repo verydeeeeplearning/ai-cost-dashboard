@@ -36,7 +36,7 @@ export const auditEvents = pgTable(
     ),
     check(
       'ck_audit_events_actor',
-      sql`(${table.actorKind} = 'user' and ${table.actorUserId} is not null and ${table.actorSource} is null) or (${table.actorKind} = 'system' and ${table.actorUserId} is null and ${table.actorSource} in ('clerk_webhook','reference_seed'))`,
+      sql`(${table.actorKind} = 'user' and ${table.actorUserId} is not null and ${table.actorSource} is null) or (${table.actorKind} = 'system' and ${table.actorUserId} is null and ${table.actorSource} in ('clerk_webhook','reference_seed','auto_publish_policy'))`,
     ),
     check(
       'ck_audit_events_reason',

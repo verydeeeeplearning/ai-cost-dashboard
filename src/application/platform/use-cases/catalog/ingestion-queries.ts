@@ -30,6 +30,7 @@ export class IngestionQueries {
         connectorType: source.connectorType,
         parserVersion: source.parserVersion,
         enabled: source.enabled,
+        autoPublish: source.autoPublish,
         lastRun:
           source.lastRun === null
             ? null

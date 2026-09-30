@@ -8,10 +8,11 @@ import { authorize } from '@/domain/platform/access/authorize'
 import { assertApprovable, assertExpectedRevision } from '@/domain/platform/publication/change-set'
 import {
   changeSetDto,
+  isAutoPublishPolicy,
   organizationIdOf,
+  publisherOf,
   requireChangeSet,
   requireCurrentRevision,
-  userIdOf,
 } from './change-set-support'
 import type { ChangeSetDependencies } from './create-change-set'
 
@@ -24,9 +25,13 @@ export interface ApproveChangeSetDependencies extends ChangeSetDependencies {
 
 /**
  * 발행 권한을 확인한다. 공개 가격은 catalog.publish, 조직 계약은 contract.manage가 필요하다. 공개 초안은 발행 권한이
- * 없는 사용자에게 존재를 알리지 않으므로 404다.
+ * 없는 사용자에게 존재를 알리지 않으므로 404다. 자동 발행 정책은 공개 가격만 승인·발행할 수 있다.
  */
 export function requirePublisher(context: RequestContext, header: ChangeSetRecord): void {
+  if (isAutoPublishPolicy(context)) {
+    if (header.scope.kind === 'public') return
+    throw new PlatformError('FORBIDDEN')
+  }
   const result = authorize(
     context.actor,
     header.scope.kind === 'public' ? 'catalog.publish' : 'contract.manage',
@@ -60,7 +65,9 @@ export class ApproveChangeSet {
     request: ApproveChangeSetRequest,
     tx: CatalogTransactionalPorts,
   ): Promise<ChangeSetDto> {
-    const approverId = userIdOf(context)
+    const publisher = publisherOf(context)
+    const approverId = publisher.kind === 'user' ? publisher.userId : null
+    const approverSource = publisher.kind === 'system' ? publisher.source : null
     const header = await requireChangeSet(tx, context, request.changeSetId, true)
     requirePublisher(context, header)
     assertExpectedRevision(header.currentRevisionId, request.expectedRevisionId)
@@ -82,6 +89,7 @@ export class ApproveChangeSet {
       header.status === 'approved' &&
       existing !== null &&
       existing.approverId === approverId &&
+      existing.approverSource === approverSource &&
       existing.contentHash === request.contentHash &&
       existing.validationHash === request.validationHash
     )
@@ -98,7 +106,7 @@ export class ApproveChangeSet {
       },
       request,
       authorIds: [header.createdBy, revision.createdBy],
-      approverId,
+      approverId: approverId ?? `system:${approverSource}`,
       requireSeparateApprover: this.dependencies.requireSeparateApprover,
     })
     const approval = {
@@ -106,6 +114,7 @@ export class ApproveChangeSet {
       changeSetRevisionId: revision.id,
       scope: header.scope,
       approverId,
+      approverSource,
       contentHash: revision.contentHash,
       validationHash: revision.validationHash!,
       acknowledgedWarnings: [...new Set(request.acknowledgedWarnings)].sort(),

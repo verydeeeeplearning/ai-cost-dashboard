@@ -93,7 +93,9 @@ export interface ChangeSetDto {
   /** 현재 개정의 승인이다. 새 개정을 만들면 null이 되고, 이전 승인은 기록으로만 남는다. */
   readonly approval: {
     readonly id: string
-    readonly approverId: string
+    readonly approverId: string | null
+    /** 시스템 정책이 승인했으면 정책 이름이다. */
+    readonly approverSource: 'auto_publish_policy' | null
     readonly acknowledgedWarnings: readonly string[]
     readonly comment: string | null
     readonly approvedAt: string

@@ -14,6 +14,8 @@ export interface CatalogSourceRecord {
   readonly connectorType: string
   readonly parserVersion: string
   readonly enabled: boolean
+  /** 등급 A 변경의 자동 발행 허용이다(2D 단계 5). 기본값은 false다. */
+  readonly autoPublish: boolean
 }
 
 /** 출처 목록의 행이다. 마지막 실행이 없으면 lastRun이 null이다. */
@@ -112,4 +114,6 @@ export interface IngestionRepository {
   /** 실행의 후보를 행 번호의 숫자 순서로 반환하고, 같은 행은 논리 키 순서로 정렬한다. */
   listCandidates(runId: string): Promise<readonly CandidateRecord[]>
   findCandidates(ids: readonly string[]): Promise<readonly CandidateRecord[]>
+  /** 후보를 만든 출처다. 같은 출처는 한 번만 반환한다. */
+  findCandidateSources(candidateIds: readonly string[]): Promise<readonly CatalogSourceRecord[]>
 }

@@ -120,12 +120,12 @@ export function priceChangeValueOf(revision: PriceRevision): PriceChangeValue {
   }
 }
 /**
- * 변경 등급 분류에 사용하는 가격 요약이다. 내용 키는 속성 순서와 관계없는 정규 문자열이고, 단위 키는 과금 항목,
- * 단위 수량, 통화, 과금 조건을 합친다.
+ * 변경 등급 분류에 사용하는 가격 요약이다. 내용 키는 원문 근거 ID를 제외한 정규 문자열이므로, 같은 가격을 새 원문에서
+ * 다시 확인한 후보는 변경 없음으로 분류한다. 단위 키는 과금 항목, 단위 수량, 통화, 과금 조건을 합친다.
  */
 export function priceSnapshotOf(value: PriceChangeValue): PriceSnapshot {
   return {
-    contentHash: stableJson(value),
+    contentHash: stableJson({ ...value, evidenceIds: undefined }),
     rate: value.rate,
     unitKey: stableJson([
       value.dimension,

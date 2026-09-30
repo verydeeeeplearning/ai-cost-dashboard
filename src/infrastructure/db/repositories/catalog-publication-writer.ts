@@ -3,6 +3,7 @@ import type {
   CatalogPublicationWriter,
   NewPublishedRelease,
   PublishedReleaseRecord,
+  PublisherRef,
   ReleaseHead,
 } from '@/application/platform/ports/catalog-publication-writer'
 import type { PriceRevision, ReferenceScope } from '@/domain/platform/catalog/price-revision'
@@ -14,6 +15,9 @@ const organizationOf = (scope: ReferenceScope) =>
   scope.kind === 'public' ? null : scope.organizationId
 const scopeOf = (organizationId: string | null): ReferenceScope =>
   organizationId === null ? { kind: 'public' } : { kind: 'organization', organizationId }
+const userOf = (publisher: PublisherRef) => (publisher.kind === 'user' ? publisher.userId : null)
+const sourceOf = (publisher: PublisherRef) =>
+  publisher.kind === 'system' ? publisher.source : null
 const uuidList = (ids: readonly string[]) =>
   ids.length === 0
     ? sql`'{}'::uuid[]`
@@ -64,16 +68,16 @@ export class DrizzleCatalogPublicationWriter implements CatalogPublicationWriter
 
   async insertPriceRevision(
     revision: PriceRevision,
-    createdBy: string,
+    createdBy: PublisherRef,
     createdAt: Date,
   ): Promise<void> {
     const { id, contentHash, ...payload } = revision
     const scopeKey = scopeKeyOf(revision.scope)
     const organizationId = organizationOf(revision.scope)
     await this.database.execute(sql`insert into reference_revisions
-      (id,scope,organization_id,scope_key,kind,logical_key,payload_version,payload,content_hash,evidence_ids,created_by,created_at)
+      (id,scope,organization_id,scope_key,kind,logical_key,payload_version,payload,content_hash,evidence_ids,created_by,created_by_source,created_at)
       values (${id},${revision.scope.kind},${organizationId},${scopeKey},'price',${revision.logicalKey},1,
-        ${JSON.stringify(payload)}::jsonb,${contentHash},${uuidList(revision.evidenceIds)},${createdBy},${createdAt})`)
+        ${JSON.stringify(payload)}::jsonb,${contentHash},${uuidList(revision.evidenceIds)},${userOf(createdBy)},${sourceOf(createdBy)},${createdAt})`)
     for (const evidenceId of revision.evidenceIds)
       await this.database.execute(sql`insert into reference_revision_evidence
         (revision_id,evidence_id,scope_key,organization_id)
@@ -102,11 +106,11 @@ export class DrizzleCatalogPublicationWriter implements CatalogPublicationWriter
     const document = JSON.stringify(manifest)
     await this.database.execute(sql`insert into catalog_release_manifests
       (release_id,scope_key,organization_id,base_public_release_id,contract_policy,source,change_set_revision_id,
-       approval_id,manifest,content_hash,published_by,published_at)
+       approval_id,manifest,content_hash,published_by,published_by_source,published_at)
       values (${release.releaseId},${scopeKey},${organizationId},${release.basePublicReleaseId},${release.contractPolicy},
         'publication',${release.changeSetRevisionId},${release.approvalId},${document}::jsonb,
         encode(sha256(convert_to(catalog_canonical_json(${document}::jsonb),'UTF8')),'hex'),
-        ${release.publishedBy},${release.publishedAt})`)
+        ${userOf(release.publishedBy)},${sourceOf(release.publishedBy)},${release.publishedAt})`)
     for (const item of release.items)
       await this.database
         .execute(sql`insert into catalog_release_items (release_id,revision_id,logical_key,scope_key)
@@ -117,7 +121,7 @@ export class DrizzleCatalogPublicationWriter implements CatalogPublicationWriter
     scope: ReferenceScope,
     releaseId: string,
     previous: ReleaseHead | null,
-    updatedBy: string,
+    updatedBy: string | null,
     updatedAt: Date,
   ): Promise<void> {
     if (previous === null) {

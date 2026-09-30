@@ -19,6 +19,7 @@ const source: IngestionSourceDto = {
   connectorType: 'manual_upload',
   parserVersion: 'price-file/1',
   enabled: true,
+  autoPublish: false,
   lastRun: {
     id: '00000000-0000-4000-8000-000000000801',
     status: 'failed',

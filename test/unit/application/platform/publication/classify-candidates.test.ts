@@ -73,6 +73,15 @@ describe('변경 세트 후보의 변경 등급 분류', () => {
     expect(result.policy).toEqual(DEFAULT_CHANGE_DETECTION_POLICY)
   })
 
+  it('가격이 같고 원문 근거만 새로 확인한 후보는 변경 없음으로 기록만 한다', () => {
+    // Act
+    const result = classify([upsert({ evidenceIds: ['evidence-reconfirmed'] })])
+
+    // Assert
+    expect(result.items[0]).toMatchObject({ kind: 'unchanged', grade: 'record' })
+    expect(result.automatic).toBe(false)
+  })
+
   it('사람이 사유를 적은 수동 보정은 원문 파서 결과가 아니므로 A로 분류하지 않는다', () => {
     expect(gradeOf([upsert({ rate: '2.1' }, KEY, '공지 오타 수정')])).toMatchObject({
       kind: 'small_price',

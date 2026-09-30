@@ -1,7 +1,11 @@
 import { recordAuditEvent } from '@/application/platform/audit-recorder'
 import { contentHash } from '@/application/platform/catalog/content-hash'
 import { PlatformError } from '@/application/platform/platform-errors'
-import type { ApprovalRecord, ChangeSetRecord } from '@/application/platform/ports/change-sets'
+import type {
+  ApprovalRecord,
+  ChangeSetRecord,
+  ChangeSetRevisionRecord,
+} from '@/application/platform/ports/change-sets'
 import type { ReleaseCompiler } from '@/application/platform/ports/release-compiler'
 import type { CatalogTransactionalPorts } from '@/application/platform/ports/unit-of-work'
 import type { RequestContext } from '@/application/platform/request-context'
@@ -11,9 +15,9 @@ import { assertPublishable } from '@/domain/platform/publication/release-pointer
 import { requirePublisher } from './approve-change-set'
 import {
   organizationIdOf,
+  publisherOf,
   requireChangeSet,
   requireCurrentRevision,
-  userIdOf,
 } from './change-set-support'
 import type { ChangeSetDependencies } from './create-change-set'
 import { buildNextPrices, editBaseReleaseIdOf, readEditBase } from './next-release'
@@ -145,7 +149,7 @@ export class PublishCatalogRelease {
     prepared: PreparedPublication,
     tx: CatalogTransactionalPorts,
   ): Promise<PublicationResultDto> {
-    const userId = userIdOf(context)
+    const publisher = publisherOf(context)
     const { request } = prepared
     const header = await requireChangeSet(tx, context, request.changeSetId, true)
     requirePublisher(context, header)
@@ -173,7 +177,7 @@ export class PublishCatalogRelease {
         approval.contentHash === revision.contentHash &&
         approval.validationHash === revision.validationHash,
       approverStillAuthorized:
-        approval !== null && (await this.approverAuthorized(tx, header, approval)),
+        approval !== null && (await this.approverAuthorized(tx, header, revision, approval)),
       currentHeadReleaseId: head?.currentReleaseId ?? null,
       expectedCurrentReleaseId: request.expectedCurrentReleaseId,
       editBaseReleaseId: editBaseReleaseIdOf(header),
@@ -187,7 +191,8 @@ export class PublishCatalogRelease {
       )
       if (existing !== null && existing !== price.id)
         throw new PlatformError('REVISION_CONFLICT', '같은 가격 개정이 먼저 저장되었다.')
-      if (existing === null) await tx.publications.insertPriceRevision(price, userId, context.now)
+      if (existing === null)
+        await tx.publications.insertPriceRevision(price, publisher, context.now)
     }
     await tx.publications.insertRelease({
       releaseId: prepared.releaseId,
@@ -205,10 +210,16 @@ export class PublishCatalogRelease {
       changeSetRevisionId: revision.id,
       approvalId: approval!.id,
       items: prepared.items,
-      publishedBy: userId,
+      publishedBy: publisher,
       publishedAt: context.now,
     })
-    await tx.publications.moveHead(header.scope, prepared.releaseId, head, userId, context.now)
+    await tx.publications.moveHead(
+      header.scope,
+      prepared.releaseId,
+      head,
+      publisher.kind === 'user' ? publisher.userId : null,
+      context.now,
+    )
     await tx.changeSets.updateHeader(header.id, {
       currentRevisionId: revision.id,
       status: 'published',
@@ -241,12 +252,22 @@ export class PublishCatalogRelease {
     }
   }
 
-  /** 승인자가 발행 시점에도 권한을 가지고 있는지 DB의 현재 역할로 확인한다. */
+  /**
+   * 승인자가 발행 시점에도 권한을 가지고 있는지 DB의 현재 역할로 확인한다. 자동 발행 정책의 승인은 후보를 만든 모든
+   * 출처가 사용 중이고 자동 발행을 계속 허용할 때만 유효하다.
+   */
   private async approverAuthorized(
     tx: CatalogTransactionalPorts,
     header: ChangeSetRecord,
+    revision: ChangeSetRevisionRecord,
     approval: ApprovalRecord,
   ): Promise<boolean> {
+    if (approval.approverSource === 'auto_publish_policy') {
+      if (header.scope.kind !== 'public') return false
+      const sources = await tx.ingestion.findCandidateSources(revision.candidateIds)
+      return sources.length > 0 && sources.every((source) => source.enabled && source.autoPublish)
+    }
+    if (approval.approverId === null) return false
     if (header.scope.kind === 'public')
       return (await tx.platformRoles.listByUser(approval.approverId)).some(
         (role) => role.role === 'price_publisher',

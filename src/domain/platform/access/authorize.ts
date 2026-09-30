@@ -17,7 +17,11 @@ export type Actor =
       readonly memberships: readonly ActiveMembership[]
       readonly platformRoles: readonly PlatformRole[]
     }
-  | { readonly kind: 'system'; readonly source: 'clerk_webhook' | 'reference_seed' }
+  | {
+      readonly kind: 'system'
+      /** auto_publish_policy는 등급 A 변경을 자동 발행하는 시스템 정책이다(2D 단계 5). */
+      readonly source: 'clerk_webhook' | 'reference_seed' | 'auto_publish_policy'
+    }
 
 export type AuthorizationResult =
   | { readonly allowed: true }

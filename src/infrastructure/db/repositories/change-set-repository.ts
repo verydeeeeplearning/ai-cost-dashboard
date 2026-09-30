@@ -211,8 +211,8 @@ export class DrizzleChangeSetRepository implements ChangeSetRepository {
 
   async insertApproval(approval: ApprovalRecord): Promise<void> {
     await this.database.execute(sql`insert into catalog_approvals
-      (id,change_set_revision_id,scope_key,approver_id,content_hash,validation_hash,acknowledged_warnings,comment,created_at)
-      values (${approval.id},${approval.changeSetRevisionId},${scopeKeyOf(approval.scope)},${approval.approverId},
+      (id,change_set_revision_id,scope_key,approver_id,approver_source,content_hash,validation_hash,acknowledged_warnings,comment,created_at)
+      values (${approval.id},${approval.changeSetRevisionId},${scopeKeyOf(approval.scope)},${approval.approverId},${approval.approverSource},
         ${approval.contentHash},${approval.validationHash},${JSON.stringify(approval.acknowledgedWarnings)}::jsonb,
         ${approval.comment},${approval.createdAt})`)
   }
@@ -228,7 +228,8 @@ export class DrizzleChangeSetRepository implements ChangeSetRepository {
           id: string
           change_set_revision_id: string
           organization_id: string | null
-          approver_id: string
+          approver_id: string | null
+          approver_source: ApprovalRecord['approverSource']
           content_hash: string
           validation_hash: string
           acknowledged_warnings: string[]
@@ -243,6 +244,7 @@ export class DrizzleChangeSetRepository implements ChangeSetRepository {
           changeSetRevisionId: row.change_set_revision_id,
           scope: scopeOf(row.organization_id),
           approverId: row.approver_id,
+          approverSource: row.approver_source,
           contentHash: row.content_hash,
           validationHash: row.validation_hash,
           acknowledgedWarnings: row.acknowledged_warnings,

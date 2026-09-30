@@ -91,7 +91,7 @@ export const referenceRevisions = pgTable(
     check('ck_reference_revisions_key', sql`char_length(${table.logicalKey}) between 1 and 200`),
     check(
       'ck_reference_revisions_creator',
-      sql`(${table.createdBy} is null) <> (${table.createdBySource} is null) and (${table.createdBySource} is null or ${table.createdBySource} in ('reference_seed','catalog_cron'))`,
+      sql`(${table.createdBy} is null) <> (${table.createdBySource} is null) and (${table.createdBySource} is null or ${table.createdBySource} in ('reference_seed','catalog_cron','auto_publish_policy'))`,
     ),
     check(
       'ck_reference_revisions_market',
@@ -127,6 +127,8 @@ export const catalogReleaseManifests = pgTable(
     manifest: jsonb('manifest').notNull(),
     contentHash: text('content_hash').notNull(),
     publishedBy: uuid('published_by').references(() => users.id, { onDelete: 'restrict' }),
+    /** 시스템 정책이 발행했으면 정책 이름이다(2D 단계 5). 사용자 발행이면 null이다. */
+    publishedBySource: text('published_by_source'),
     publishedAt: timestamp('published_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
@@ -146,7 +148,7 @@ export const catalogReleaseManifests = pgTable(
     ),
     check(
       'ck_catalog_release_manifests_source',
-      sql`(${table.source} = 'bootstrap' and ${table.changeSetRevisionId} is null and ${table.approvalId} is null and ${table.publishedBy} is null) or (${table.source} = 'publication' and ${table.changeSetRevisionId} is not null and ${table.approvalId} is not null and ${table.publishedBy} is not null)`,
+      sql`(${table.source} = 'bootstrap' and ${table.changeSetRevisionId} is null and ${table.approvalId} is null and ${table.publishedBy} is null and ${table.publishedBySource} is null) or (${table.source} = 'publication' and ${table.changeSetRevisionId} is not null and ${table.approvalId} is not null and ((${table.publishedBy} is not null and ${table.publishedBySource} is null) or (${table.publishedBy} is null and ${table.publishedBySource} = 'auto_publish_policy')))`,
     ),
     check('ck_catalog_release_manifests_hash', sql`${table.contentHash} ~ '^[a-f0-9]{64}$'`),
     check(
@@ -255,6 +257,8 @@ export const catalogSources = pgTable(
     targetFilter: jsonb('target_filter').notNull().default({}),
     parserVersion: text('parser_version').notNull(),
     enabled: boolean('enabled').notNull().default(false),
+    /** 등급 A 변경의 자동 발행 허용이다(2D 단계 5). 기본값은 끔이고, 공개 출처만 자동 발행에 사용한다. */
+    autoPublish: boolean('auto_publish').notNull().default(false),
     freshnessHours: integer('freshness_hours').notNull(),
     warningPolicy: jsonb('warning_policy').notNull().default({}),
     credentialRef: text('credential_ref'),
@@ -282,6 +286,10 @@ export const catalogSources = pgTable(
     check(
       'ck_catalog_sources_origin',
       sql`(${table.allowedOrigin} is null or ${table.allowedOrigin} ~ '^https://[^/?#@]+$') and (${table.allowedPath} is null or ${table.allowedPath} like '/%')`,
+    ),
+    check(
+      'ck_catalog_sources_auto_publish',
+      sql`not ${table.autoPublish} or ${table.organizationId} is null`,
     ),
     check(
       'ck_catalog_sources_credential',

@@ -83,7 +83,10 @@ export interface ApprovalRecord {
   readonly id: string
   readonly changeSetRevisionId: string
   readonly scope: ReferenceScope
-  readonly approverId: string
+  /** 사용자 승인이면 사용자 ID이고, 시스템 정책의 승인이면 null이다. */
+  readonly approverId: string | null
+  /** 시스템 정책의 승인이면 정책 이름이다(2D 단계 5). */
+  readonly approverSource: 'auto_publish_policy' | null
   readonly contentHash: string
   readonly validationHash: string
   readonly acknowledgedWarnings: readonly string[]

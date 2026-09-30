@@ -326,9 +326,9 @@ export const catalogApprovals = pgTable(
     id: uuid('id').primaryKey(),
     changeSetRevisionId: uuid('change_set_revision_id').notNull(),
     scopeKey: text('scope_key').notNull(),
-    approverId: uuid('approver_id')
-      .notNull()
-      .references(() => users.id, { onDelete: 'restrict' }),
+    approverId: uuid('approver_id').references(() => users.id, { onDelete: 'restrict' }),
+    /** 시스템 정책의 승인이면 정책 이름이다(2D 단계 5). 사용자 승인이면 null이다. */
+    approverSource: text('approver_source'),
     contentHash: text('content_hash').notNull(),
     validationHash: text('validation_hash').notNull(),
     acknowledgedWarnings: jsonb('acknowledged_warnings').notNull().default([]),
@@ -350,6 +350,10 @@ export const catalogApprovals = pgTable(
     check(
       'ck_catalog_approvals_hash',
       sql`${table.contentHash} ~ '^[a-f0-9]{64}$' and ${table.validationHash} ~ '^[a-f0-9]{64}$'`,
+    ),
+    check(
+      'ck_catalog_approvals_approver',
+      sql`(${table.approverId} is not null and ${table.approverSource} is null) or (${table.approverId} is null and ${table.approverSource} = 'auto_publish_policy')`,
     ),
     check(
       'ck_catalog_approvals_warnings',

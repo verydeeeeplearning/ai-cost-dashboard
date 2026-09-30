@@ -108,39 +108,54 @@ const candidateOf = (row: CandidateRow): CandidateRecord => ({
   state: row.state,
 })
 
+interface SourceRow {
+  id: string
+  kind: CatalogSourceRecord['kind']
+  organization_id: string | null
+  connector_type: string
+  parser_version: string
+  enabled: boolean
+  auto_publish: boolean
+}
+const sourceOf = (row: SourceRow): CatalogSourceRecord => ({
+  id: row.id,
+  kind: row.kind,
+  scope: scopeOf(row.organization_id),
+  connectorType: row.connector_type,
+  parserVersion: row.parser_version,
+  enabled: row.enabled,
+  autoPublish: row.auto_publish,
+})
+
 /** 수집 실행, 원문 근거, 후보의 DB 저장소다. 원문 바이트는 저장만 하고, 메타데이터 조회에서 읽지 않는다. */
 export class DrizzleIngestionRepository implements IngestionRepository {
   constructor(private readonly database: PlatformDatabase) {}
 
   async findSource(sourceId: string): Promise<CatalogSourceRecord | null> {
     const result = await this.database.execute(
-      sql`select id,kind,organization_id,connector_type,parser_version,enabled from catalog_sources where id=${sourceId}`,
+      sql`select id,kind,organization_id,connector_type,parser_version,enabled,auto_publish from catalog_sources where id=${sourceId}`,
     )
-    const row = result.rows[0] as
-      | {
-          id: string
-          kind: CatalogSourceRecord['kind']
-          organization_id: string | null
-          connector_type: string
-          parser_version: string
-          enabled: boolean
-        }
-      | undefined
-    return row === undefined
-      ? null
-      : {
-          id: row.id,
-          kind: row.kind,
-          scope: scopeOf(row.organization_id),
-          connectorType: row.connector_type,
-          parserVersion: row.parser_version,
-          enabled: row.enabled,
-        }
+    const row = result.rows[0] as SourceRow | undefined
+    return row === undefined ? null : sourceOf(row)
+  }
+
+  async findCandidateSources(
+    candidateIds: readonly string[],
+  ): Promise<readonly CatalogSourceRecord[]> {
+    if (candidateIds.length === 0) return []
+    const result = await this.database.execute(sql`select distinct s.id,s.kind,s.organization_id,
+        s.connector_type,s.parser_version,s.enabled,s.auto_publish
+      from staged_records r join catalog_sources s on s.id=r.source_id
+      where r.id in (${sql.join(
+        candidateIds.map((id) => sql`${id}`),
+        sql`, `,
+      )}) order by s.id`)
+    return result.rows.map((row) => sourceOf(row as unknown as SourceRow))
   }
 
   async listSources(scope: ReferenceScope): Promise<readonly CatalogSourceSummary[]> {
     const result = await this.database.execute(sql`select s.id, s.kind, s.organization_id,
-        s.connector_type, s.parser_version, s.enabled,
+        s.connector_type, s.parser_version, s.enabled, s.auto_publish,
         r.id as run_id, r.status as run_status, r.record_count, r.finished_at
       from catalog_sources s
       left join lateral (select id, status, record_count, finished_at from ingestion_runs
@@ -154,6 +169,7 @@ export class DrizzleIngestionRepository implements IngestionRepository {
         connector_type: string
         parser_version: string
         enabled: boolean
+        auto_publish: boolean
         run_id: string | null
         run_status: IngestionRunRecord['status'] | null
         record_count: number | null
@@ -166,6 +182,7 @@ export class DrizzleIngestionRepository implements IngestionRepository {
         connectorType: value.connector_type,
         parserVersion: value.parser_version,
         enabled: value.enabled,
+        autoPublish: value.auto_publish,
         lastRun:
           value.run_id === null
             ? null
