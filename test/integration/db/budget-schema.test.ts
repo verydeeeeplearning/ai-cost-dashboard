@@ -56,7 +56,13 @@ describe('승인 예산 스키마(마이그레이션 0005)', () => {
     "update budget_baselines set approval_reason = '바꾼 사유'",
   ])('%s는 불변 기록을 변경하지 못한다', async (sql) => {
     await insertBaseline(database)
-    await expect(database.client.query(sql)).rejects.toMatchObject({ code: '55000' })
+    // 0016부터 기간 대응(actual_period_mappings)이 승인 예산을 참조하므로, truncate는 트리거보다 먼저 외래키 참조
+    // 검사(0A000)에서 거부될 수 있다. 어느 쪽이든 불변 기록은 바뀌지 않는다.
+    const error = await database.client.query(sql).then(
+      () => null,
+      (cause: { code?: string }) => cause,
+    )
+    expect(['55000', '0A000']).toContain(error?.code)
   })
   it('철회한 예산을 승인 상태로 되돌릴 수 없다', async () => {
     await insertBaseline(database)

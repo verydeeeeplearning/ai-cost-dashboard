@@ -33,3 +33,11 @@ export {
 } from './ingestion'
 export { scheduledChecks } from './scheduled-checks'
 export { organizationFxPolicies } from './fx-policies'
+export {
+  billingConnections,
+  billingImports,
+  billingRecords,
+  billingDatasetHeads,
+  billingProjectMappings,
+  actualPeriodMappings,
+} from './billing'

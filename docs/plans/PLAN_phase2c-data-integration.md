@@ -2148,15 +2148,15 @@ DB 발행으로 이전할 때 번들 스냅숏을 고정한 형식 4 시나리�
 
 **RED**
 
-- [ ] Test 7.4: `test/integration/db/billing-schema.test.ts`·`billing-repository.test.ts`. 복합 조직 FK·확정 불변·중복 키·같은 범위 포인터·기간 정책·사용량·기존 데이터 유지가 실패한다.
+- [x] Test 7.4: `test/integration/db/billing-schema.test.ts`·`billing-repository.test.ts`. 복합 조직 FK·확정 불변·중복 키·같은 범위 포인터·기간 정책·사용량·기존 데이터 유지가 실패한다.
 
 **GREEN**
 
-- [ ] Task 7.5: 예정 0011, billing 저장소·트랜잭션 포트·한도를 추가하고, 이전 결과·계약·감사·링크에 영향을 주지 않는다.
+- [x] Task 7.5: 예정 0011, billing 저장소·트랜잭션 포트·한도를 추가하고, 이전 결과·계약·감사·링크에 영향을 주지 않는다.
 
 **REFACTOR**
 
-- [ ] Task 7.6: 원본·미리보기·확정·현재 포인터와 읽기 집계의 책임을 구분하고, 조직 범위 인덱스를 확인한다.
+- [x] Task 7.6: 원본·미리보기·확정·현재 포인터와 읽기 집계의 책임을 구분하고, 조직 범위 인덱스를 확인한다.
 
 #### 7-3 업로드 미리보기와 원문 보관
 
@@ -2849,3 +2849,6 @@ Overall: 68%(Test·Task 체크박스 113/166, 2026-09-30 갱신). 계획 작성�
 - 7-1 RED(Test 7.1): 실적 행 규칙(`actual-record.test.ts`), 공통 CSV 파서(`billing-csv-parser.test.ts`), 행 정규화(`normalize-billing-rows.test.ts`) 시험을 작성하고, 세 모듈이 없어 3개 파일이 실패하는 것을 확인했다.
 - 7-1 GREEN(Task 7.2): 도메인 `actual-record.ts`는 레코드 종류(cost/usage), 비용 종류(reported_cost/invoiced_cost/usage_estimate), 구성 요소(charge/tax/credit/refund), 집계 단위(day/month)와 행 규칙을 정의한다. 크레딧·환불은 0 이하, 사용 요금·세금은 0 이상이며, 기간은 [시작, 종료) UTC 날짜의 하루 또는 달력 한 달만 허용한다. 파서는 기존 `csv-tokenizer`(RFC 4180)를 재사용하고, 2MiB·5,000행 한도, 금지 열, 열 대응(columnMap)을 적용한다. 정규화는 1개 파일의 계정·레코드 종류·비용 종류·집계 단위·통화가 섞이면 파일 문제로 반환한다. 통화 혼합 금지는 계획에 없는 추가 규칙이며, 예산 비교를 통화별로 분리하지 않기 위한 결정이다.
 - 7-1 REFACTOR(Task 7.3): 필드 의미를 정리했다. 가격(단가)은 기준정보의 `rate`, 사용량은 원 단위의 `quantity`·`unit`, 실제 지출은 원통화의 `amount`·`currency`다. 빈 금액·수량은 `AMOUNT_REQUIRED`·`QUANTITY_REQUIRED`로 거부하고 정규화 결과는 null이므로, 미확인 값을 0으로 바꾸는 경로가 없다. 금액의 천 단위 쉼표는 허용하지 않는다(`AMOUNT_INVALID`).
+- 7-2 RED(Test 7.4): `billing-schema.test.ts`(다른 조직 배치 연결, 비용·사용량 필수 값, 배치·행 불변과 상태 전이, 포인터 대상, 매핑 기간 겹침)와 `billing-repository.test.ts`(CSV 출처 1회 생성, 조직 범위 조회, 행·배치 목록 cursor, 확정·반려와 포인터 전환)를 작성하고, 저장소 모듈이 없어 2개 파일이 실패하는 것을 확인했다.
+- 7-2 GREEN(Task 7.5): 마이그레이션 번호는 계획의 '예정 0011'이 아니라 0016(`0016_billing_and_actuals.sql`)이다. 테이블 6개(`billing_connections`, `billing_imports`, `billing_records`, `billing_dataset_heads`, `billing_project_mappings`, `actual_period_mappings`)와 트리거를 추가했다. drizzle-kit이 같은 파일 안에서 외래키를 고유 색인보다 먼저 만들어 42830 오류가 발생했으므로, 고유 색인 7개를 외래키 앞으로 옮겼다. 계획과 다른 점은 다음과 같다. 먼저 파일의 모든 행을 문제 코드와 함께 저장하고(`valid`, `included`), 집계는 포함한 정상 행만 읽는다. 다음으로 포인터는 날짜 범위(`range_start`, `range_end`)로 저장해 일별·월별 겹침을 한 조회로 찾는다. 마지막으로 매핑 기간의 겹침은 PGlite에 btree_gist가 없으므로 트리거로 검사한다. `DrizzleUnitOfWork`는 `BillingTransactionalPorts`(`billing` 포트)를 제공한다. 기존 시험 1개(`budget-schema.test.ts`의 truncate)는 기간 대응의 외래키 참조 때문에 오류 코드가 55000에서 0A000으로 바뀔 수 있으므로, 두 코드를 모두 거부로 인정하도록 고쳤다.
+- 7-2 REFACTOR(Task 7.6): 책임을 다음과 같이 구분했다. 원문은 `source_evidence`, 미리보기와 확정 상태는 `billing_imports`, 행은 `billing_records`, 현재 자료는 `billing_dataset_heads`, 읽기 집계는 7-8의 유스케이스가 담당한다. 조직 범위 조회는 `ux_billing_imports_org_id`, `ix_billing_imports_org_created`, `ix_billing_records_aggregate`(조직·배치·기간·구성 요소·통화)를 사용한다. 조직별 실적 저장 용량 20MiB 한도는 기존 조직 사용량 계산에 포함하지 않았고, 대신 조직당 100,000행 한도를 7-3의 가져오기에서 확인한다.
