@@ -113,6 +113,18 @@ const SOURCE_ENDPOINTS: Readonly<Record<string, SourceEndpoint>> = Object.freeze
     origin: 'https://api.sambanova.ai',
     pathPrefixes: Object.freeze(['/v1/models']),
   }),
+  'gemini-pricing-page': Object.freeze({
+    origin: 'https://ai.google.dev',
+    pathPrefixes: Object.freeze(['/gemini-api/docs/pricing.md.txt']),
+  }),
+  'xai-models-page': Object.freeze({
+    origin: 'https://docs.x.ai',
+    pathPrefixes: Object.freeze(['/developers/models.md']),
+  }),
+  'cloudflare-workers-ai-pricing': Object.freeze({
+    origin: 'https://developers.cloudflare.com',
+    pathPrefixes: Object.freeze(['/workers-ai/platform/pricing/index.md']),
+  }),
   'inferencex-benchmarks': Object.freeze({
     origin: INFERENCEX_ORIGIN,
     pathPrefixes: Object.freeze(['/api/v1/benchmarks']),

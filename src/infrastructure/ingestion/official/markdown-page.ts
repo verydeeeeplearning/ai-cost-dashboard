@@ -1,5 +1,6 @@
 import type { CandidateIssue } from '@/application/platform/ports/ingestion'
 import type { SourcePriceRow } from '@/application/platform/ports/reference-file-parser'
+import type { PriceMarketInput } from '@/domain/value-objects/vendor-price-key'
 import {
   SourceConnectorError,
   type SourcePageEvidence,
@@ -60,9 +61,11 @@ export function officialRow(input: {
   readonly location: string
   readonly values?: Readonly<Record<string, string>>
   readonly issues?: readonly CandidateIssue[]
+  readonly market?: PriceMarketInput
 }): Omit<SourcePriceRow, 'rowNumber'> {
   return {
     location: input.location,
+    ...(input.market === undefined ? {} : { market: input.market }),
     ...(input.issues === undefined || input.issues.length === 0
       ? {}
       : { sourceIssues: input.issues }),
@@ -80,11 +83,7 @@ export function officialRow(input: {
   }
 }
 
-export const UNIT_CHANGED: CandidateIssue = {
-  code: 'SOURCE_UNIT_CHANGED',
-  severity: 'blocking',
-  field: 'unitQuantity',
-}
+export { UNIT_CHANGED } from '../units/source-units'
 export const FOOTNOTE: CandidateIssue = {
   code: 'SOURCE_FOOTNOTE',
   severity: 'warning',

@@ -4,6 +4,9 @@ import type { SourcePage } from '@/application/platform/ports/source-connector'
 import { normalizePriceRow } from '@/application/platform/catalog/normalize-price-record'
 import { DeepInfraConnector } from '@/infrastructure/ingestion/inference/deepinfra-connector'
 import { NovitaConnector } from '@/infrastructure/ingestion/inference/novita-connector'
+import { CloudflarePricingConnector } from '@/infrastructure/ingestion/official/cloudflare-pricing-connector'
+import { GeminiPricingConnector } from '@/infrastructure/ingestion/official/gemini-pricing-connector'
+import { XaiModelsConnector } from '@/infrastructure/ingestion/official/xai-models-connector'
 import {
   CEREBRAS_MODELS,
   SAMBANOVA_MODELS,
@@ -186,5 +189,150 @@ describe('Cerebras·SambaNova 모델 목록(2D 7-2, Test 7.4)', () => {
       ['cache_read', '1', '0.00000006'],
     ])
     expect(rowOf(rows, 'MiniMax-M3', 'input_token')?.market).toEqual({ vendorChannel: 'direct' })
+  })
+})
+
+const markdownClient = (connectorType: string, body: string | Uint8Array) =>
+  contractClient(connectorType, () => ({ body, contentType: 'text/markdown; charset=utf-8' })).http
+/** 행 1개의 [문맥 시작, 문맥 끝, 적용 시작일, 적용 종료일, 단가]다. */
+const conditionsOf = (rows: Rows) =>
+  rows.map((row) => [
+    row.values.contextFrom,
+    row.values.contextUntil,
+    row.values.effectiveFrom,
+    row.values.effectiveUntil,
+    row.values.rate,
+  ])
+const select = (
+  rows: Rows,
+  modelId: string,
+  dimension: string,
+  filter: (row: Rows[number]) => boolean = () => true,
+) =>
+  rows.filter(
+    (row) => row.values.modelId === modelId && row.values.dimension === dimension && filter(row),
+  )
+const standard = (row: Rows[number]) =>
+  row.values.batch === '' && (row.market?.serviceTier ?? 'standard') === 'standard'
+const tierOf = (tier: string) => (row: Rows[number]) => row.market?.serviceTier === tier
+const ratesOf = (rows: Rows) => rows.map((row) => row.values.rate)
+
+describe('Google Gemini 가격 문서(2D 7-2, Test 7.4)', () => {
+  const text = () => fixture('gemini-pricing.md').toString('utf-8')
+  const page = (body: string = text()) =>
+    new GeminiPricingConnector(markdownClient('gemini-pricing-page', body)).fetchPage(null)
+
+  it('모델 절의 API 모델 ID와 100만 토큰 단가를 읽고, 문맥 길이 구간과 예정된 가격 변경을 조건으로 나눈다', async () => {
+    // Act
+    const { rows } = await page()
+
+    // Assert
+    expect(conditionsOf(select(rows, 'gemini-2.5-pro', 'input_token', standard))).toEqual([
+      ['', '200000', '', '', '1.25'],
+      ['200000', '', '', '', '2.50'],
+    ])
+    expect(conditionsOf(select(rows, 'gemini-3.8-flash', 'output_token', standard))).toEqual([
+      ['', '', '', '2027-01-01', '3.75'],
+      ['', '', '2027-01-01', '', '7.50'],
+    ])
+    expect(select(rows, 'gemini-3.8-flash', 'input_token', standard)[0]).toMatchObject({
+      market: { vendorChannel: 'direct', serviceTier: 'standard' },
+      values: { provider: 'Google', channel: 'native_api', unitQuantity: '1000000' },
+    })
+  })
+
+  it('배치는 배치 조건으로, 유연·우선 처리는 서비스 등급으로 구분하고, 캐시 보관료와 텍스트 외 입력 가격은 행을 만들지 않는다', async () => {
+    // Act
+    const { rows } = await page()
+
+    // Assert
+    expect(
+      ratesOf(select(rows, 'gemini-2.5-pro', 'input_token', (row) => row.values.batch === 'true')),
+    ).toEqual(['0.625', '1.25'])
+    expect(ratesOf(select(rows, 'gemini-2.5-pro', 'output_token', tierOf('flex')))).toEqual([
+      '5.00',
+      '7.50',
+    ])
+    expect(ratesOf(select(rows, 'gemini-2.5-pro', 'output_token', tierOf('priority')))).toEqual([
+      '18.00',
+      '27.00',
+    ])
+    expect(conditionsOf(select(rows, 'gemini-2.5-pro', 'cache_read', standard))).toEqual([
+      ['', '200000', '', '', '0.125'],
+      ['200000', '', '', '', '0.25'],
+    ])
+    expect(ratesOf(select(rows, 'gemini-3.5-flash-lite', 'input_token', standard))).toEqual([
+      '0.30',
+    ])
+  })
+
+  it('칸 수가 다른 표 행은 행을 만들지 않고 위치를 기록하며, 해석할 수 없는 가격 칸은 추정하지 않는다', async () => {
+    // Arrange: gemini-2.5-pro 표준 입력 행(888번째 줄)의 칸 하나를 지운다.
+    const lines = text().split('\n')
+    lines[887] = '| Input price | $1.25, prompts \\<= 200k tokens $2.50, prompts \\> 200k tokens |'
+
+    // Act
+    const broken = await page(lines.join('\n'))
+    const { rows, skipped } = await page()
+
+    // Assert: 293번째 줄은 텍스트 입력 가격이 없는 음성 입력 가격 칸이다.
+    expect(broken.skipped).toContainEqual({ location: 'L888', code: 'SOURCE_ROW_MALFORMED' })
+    expect(select(broken.rows, 'gemini-2.5-pro', 'input_token', standard)).toEqual([])
+    expect(broken.rows.length).toBe(rows.length - 2)
+    expect(skipped).toContainEqual({ location: 'L293', code: 'SOURCE_CELL_UNSUPPORTED' })
+  })
+
+  it('절 첫 줄에 모델 ID가 여러 개이면 같은 가격 표를 모든 ID에 기록한다', async () => {
+    // Act
+    const { rows } = await page()
+
+    // Assert
+    for (const modelId of ['gemini-3.1-pro-preview', 'gemini-3.1-pro-preview-customtools'])
+      expect(ratesOf(select(rows, modelId, 'input_token', standard))).toEqual(['2.00', '4.00'])
+  })
+})
+
+describe('xAI 모델 문서(2D 7-2, Test 7.4)', () => {
+  it('모델 칸의 프롬프트 길이 기준을 문맥 조건으로 기록한다', async () => {
+    // Act
+    const { rows } = await new XaiModelsConnector(
+      markdownClient('xai-models-page', fixture('xai-models.md')),
+    ).fetchPage(null)
+
+    // Assert
+    expect(conditionsOf(select(rows, 'grok-4.7', 'input_token'))).toEqual([
+      ['', '200000', '', '', '2.00'],
+      ['200000', '', '', '', '4.00'],
+    ])
+    expect(ratesOf(select(rows, 'grok-4.7', 'cache_read'))).toEqual(['0.50', '1.00'])
+    expect(select(rows, 'grok-4.7', 'output_token')[0]).toMatchObject({
+      market: { vendorChannel: 'direct' },
+      values: { provider: 'xAI', channel: 'native_api', unitQuantity: '1000000', rate: '6.00' },
+    })
+  })
+})
+
+describe('Cloudflare Workers AI 가격 문서(2D 7-2, Test 7.4)', () => {
+  it('LLM 표의 한 칸에 적힌 입력·캐시·출력 가격을 나누어 읽고, 다른 표의 모델은 읽지 않는다', async () => {
+    // Act
+    const { rows } = await new CloudflarePricingConnector(
+      markdownClient('cloudflare-workers-ai-pricing', fixture('cloudflare-pricing.md')),
+    ).fetchPage(null)
+
+    // Assert
+    expect(pricesOf(rows, '@cf/openai/gpt-oss-120b')).toEqual([
+      ['input_token', '1000000', '0.350'],
+      ['output_token', '1000000', '0.750'],
+    ])
+    expect(pricesOf(rows, '@cf/deepseek-ai/deepseek-v4-flash-0731')).toEqual([
+      ['input_token', '1000000', '0.440'],
+      ['cache_read', '1000000', '0.014'],
+      ['output_token', '1000000', '1.320'],
+    ])
+    expect(rowOf(rows, '@cf/openai/gpt-oss-120b', 'input_token')).toMatchObject({
+      market: { vendorChannel: 'direct' },
+      values: { provider: 'Cloudflare', channel: 'workers_ai' },
+    })
+    expect(rows.some((row) => row.values.modelId === '@cf/baai/bge-m3')).toBe(false)
   })
 })

@@ -122,6 +122,17 @@ describe('Markdown 표 해석(2C 4-4)', () => {
       brokenRows: [6],
     })
   })
+
+  it('표 제목보다 높은 수준의 가장 가까운 제목을 상위 제목으로 기록한다(2D 7-2)', () => {
+    // Act
+    const [graded, direct] = parseMarkdownTables(
+      '## Model A\n\n### Standard\n\n| A |\n| --- |\n| 1 |\n\n## Model B\n\n| A |\n| --- |\n| 2 |\n',
+    )
+
+    // Assert
+    expect(graded).toMatchObject({ heading: 'Standard', parentHeading: 'Model A' })
+    expect(direct).toMatchObject({ heading: 'Model B', parentHeading: null })
+  })
 })
 
 describe('Anthropic 공식 가격 문서 어댑터(2C 4-4)', () => {

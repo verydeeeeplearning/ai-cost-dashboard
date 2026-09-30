@@ -114,6 +114,9 @@ const SOURCE_CONNECTOR_LABELS: Readonly<Record<string, string>> = {
   'novita-models': 'Novita 모델 가격',
   'cerebras-models': 'Cerebras 모델 가격',
   'sambanova-models': 'SambaNova 모델 가격',
+  'gemini-pricing-page': 'Google Gemini 가격 문서',
+  'xai-models-page': 'xAI 모델 문서',
+  'cloudflare-workers-ai-pricing': 'Cloudflare Workers AI 가격 문서',
 }
 
 export function sourceLabel(connectorType: string): string {

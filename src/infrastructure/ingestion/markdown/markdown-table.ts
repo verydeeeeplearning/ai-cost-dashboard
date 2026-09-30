@@ -7,6 +7,8 @@ export interface MarkdownRow {
 export interface MarkdownTable {
   /** 표 바로 앞에 있는 가장 가까운 제목(#)의 글이다. 제목이 없으면 null이다. */
   readonly heading: string | null
+  /** 표 제목보다 높은 수준의 가장 가까운 제목이다. 예를 들어 '## 모델' 아래 '### 등급' 표의 '모델'이다. */
+  readonly parentHeading: string | null
   readonly headers: readonly string[]
   readonly rows: readonly MarkdownRow[]
   /** 머리글과 칸 수가 다른 행의 줄 번호다. 행을 추정해 채우지 않는다. */
@@ -41,12 +43,18 @@ function cellsOf(line: string): string[] {
 export function parseMarkdownTables(text: string): readonly MarkdownTable[] {
   const lines = text.split(/\r?\n/)
   const tables: MarkdownTable[] = []
+  // 수준별 가장 최근 제목이다. 높은 수준의 제목이 나오면 낮은 수준의 제목을 지운다.
+  const headings: (string | undefined)[] = []
   let heading: string | null = null
+  let level = 0
   for (let index = 0; index < lines.length; index += 1) {
     const line = lines[index]!
-    const title = /^#{1,6}\s+(.+?)\s*#*\s*$/.exec(line)
+    const title = /^(#{1,6})\s+(.+?)\s*#*\s*$/.exec(line)
     if (title !== null) {
-      heading = title[1]!
+      level = title[1]!.length
+      heading = title[2]!
+      headings.length = level
+      headings[level - 1] = heading
       continue
     }
     if (!line.trim().startsWith('|') || !SEPARATOR.test(lines[index + 1] ?? '')) continue
@@ -60,7 +68,10 @@ export function parseMarkdownTables(text: string): readonly MarkdownTable[] {
       else brokenRows.push(index + 1)
     }
     index -= 1
-    tables.push({ heading, headers, rows, brokenRows })
+    const parentHeading = headings
+      .slice(0, Math.max(level - 1, 0))
+      .findLast((text) => text !== undefined)
+    tables.push({ heading, parentHeading: parentHeading ?? null, headers, rows, brokenRows })
   }
   return tables
 }

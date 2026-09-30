@@ -16,7 +16,10 @@ import {
 } from './inference/token-price-list-connector'
 import { InferenceXSourceConnector } from './inferencex/inferencex-source-connector'
 import { AnthropicPricingConnector } from './official/anthropic-pricing-connector'
+import { CloudflarePricingConnector } from './official/cloudflare-pricing-connector'
+import { GeminiPricingConnector } from './official/gemini-pricing-connector'
 import { OpenAiPricingConnector } from './official/openai-pricing-connector'
+import { XaiModelsConnector } from './official/xai-models-connector'
 import { OpenRouterConnector } from './openrouter/openrouter-connector'
 import { sourceEndpointOf } from './source-registry'
 
@@ -107,6 +110,27 @@ const ENTRIES: readonly ConnectorEntry[] = Object.freeze([
     group: 'inference-api',
     transport: 'http',
     create: (client) => new TokenPriceListConnector(SAMBANOVA_MODELS, http(client)),
+  },
+  {
+    connectorType: 'gemini-pricing-page',
+    kind: 'price',
+    group: 'inference-api',
+    transport: 'http',
+    create: (client) => new GeminiPricingConnector(http(client)),
+  },
+  {
+    connectorType: 'xai-models-page',
+    kind: 'price',
+    group: 'inference-api',
+    transport: 'http',
+    create: (client) => new XaiModelsConnector(http(client)),
+  },
+  {
+    connectorType: 'cloudflare-workers-ai-pricing',
+    kind: 'price',
+    group: 'inference-api',
+    transport: 'http',
+    create: (client) => new CloudflarePricingConnector(http(client)),
   },
   {
     connectorType: 'inferencex-benchmarks',
