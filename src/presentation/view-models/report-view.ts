@@ -290,26 +290,45 @@ export interface ReportStatement {
 export const PRIMARY_QUESTION = 'deployment_mix'
 
 /**
- * 보고서 결론 절의 구성이다. 주 결론은 배포 방식 선택 1개이고, 나머지 질문은 같은 선택 조합의 수치를 반복하므로,
- * 질문 이름과 결론 문장만 관련 결론 목록에 표시한다. 비용 절감 기회는 추천 조합과의 차이이므로 '추가 절감 기회'로
- * 표시한다.
+ * 보고서 결론 절의 구성이다. 주 결론은 배포 방식 선택 1개다. 관련 결론 목록에는 필요 예산의 결론 문장과, 추천 조합이
+ * 선택 조합보다 낮을 때의 추가 절감 기회를 표시한다. 비용 절감 기회 질문의 결론은 주 결론과 같은 기준안 대비 수치를
+ * 반복하므로 표시하지 않는다.
  */
 export function reportConclusions(report: ReportDto): {
   readonly primary: ReportStatement | undefined
   readonly related: readonly { readonly questionType: string; readonly text: string }[]
 } {
+  const copy = COPY.reportPage
   const statements = reportStatements(report)
+  const budget = statements.find(({ questionType }) => questionType === 'budget')
+  const difference = report.summary.recommendedMix?.differenceFromSelected
+  const saving =
+    difference?.status === 'calculated' && Number(difference.value.amount) < 0
+      ? copy.recommendedSaving(
+          periodSpanLabel(report.overview.periods),
+          formatMoney({ ...difference.value, amount: difference.value.amount.replace(/^-/, '') }),
+        )
+      : undefined
   return {
     primary: statements.find(({ questionType }) => questionType === PRIMARY_QUESTION),
-    related: statements
-      .filter(({ questionType }) => questionType !== PRIMARY_QUESTION)
-      .map(({ questionType, question, text }) => ({
-        questionType,
-        text: COPY.reportPage.relatedConclusion(
-          COPY.reportPage.relatedQuestions[questionType] ?? question,
-          text.headline,
-        ),
-      })),
+    related: [
+      ...(budget === undefined
+        ? []
+        : [
+            {
+              questionType: budget.questionType,
+              text: copy.relatedConclusion(budget.question, budget.text.headline),
+            },
+          ]),
+      ...(saving === undefined
+        ? []
+        : [
+            {
+              questionType: 'recommended_mix',
+              text: copy.relatedConclusion(copy.recommendedSavingLabel, saving),
+            },
+          ]),
+    ],
   }
 }
 

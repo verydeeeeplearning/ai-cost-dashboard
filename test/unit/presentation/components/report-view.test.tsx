@@ -59,7 +59,7 @@ describe('ReportView', () => {
     expect(within(basis).getAllByRole('definition').at(7)).toHaveTextContent(report.record.runId)
   })
 
-  it('결론은 배포 방식 선택 1개로 표시하고, 필요 예산과 추가 절감 기회는 관련 결론 목록에 결론 문장만 표시한다', async () => {
+  it('결론은 배포 방식 선택 1개로 표시하고, 필요 예산과 추천 조합의 추가 절감 기회는 관련 결론 목록에 결론 문장만 표시한다', async () => {
     // Act
     await renderReport()
 
@@ -72,9 +72,8 @@ describe('ReportView', () => {
     ).toEqual(['배포 방식 선택'])
     const related = within(decisions).getByRole('list', { name: '관련 결론' })
     const items = within(related).getAllByRole('listitem')
-    expect(items).toHaveLength(2)
     expect(items[0]).toHaveTextContent(/^필요 예산: /)
-    expect(items[1]).toHaveTextContent(/^추가 절감 기회: /)
+    expect(related).not.toHaveTextContent('Closed API')
     const mix = within(decisions).getByRole('group', { name: '배포 방식 선택' })
     expect(mix).toHaveTextContent('결론')
     expect(mix).toHaveTextContent('기준안보다 $16.4K(86.2%) 높다.')

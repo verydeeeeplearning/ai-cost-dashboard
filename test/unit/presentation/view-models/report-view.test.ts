@@ -9,6 +9,7 @@ import {
 import {
   reportAssumptionRows,
   reportBasis,
+  reportConclusions,
   reportCostText,
   reportDeltaText,
   reportEvidence,
@@ -302,6 +303,55 @@ describe('reportWorkloadRows', () => {
       '미산정(단가 없음: GPU 단가)',
       '미산정(단가 없음: GPU 단가)',
     ])
+  })
+})
+
+describe('reportConclusions', () => {
+  it('주 결론은 배포 방식 선택이고, 관련 결론은 필요 예산과 추천 조합의 추가 절감 기회이며, 주 결론과 같은 수치를 반복하는 비용 절감 기회 결론은 제외한다', async () => {
+    // Arrange
+    const { report } = await reportFixture()
+    const withRecommendation: ReportDto = {
+      ...report,
+      summary: {
+        ...report.summary,
+        recommendedMix: {
+          selection: [],
+          total: { amount: '1527731.74', currency: 'USD' },
+          differenceFromSelected: {
+            status: 'calculated',
+            value: { amount: '-217000', currency: 'USD' },
+          },
+          changes: [],
+          method: 'exhaustive',
+        },
+      },
+    }
+
+    // Act
+    const { primary, related } = reportConclusions(withRecommendation)
+
+    // Assert
+    expect(primary?.questionType).toBe('deployment_mix')
+    expect(related.map(({ questionType }) => questionType)).toEqual(['budget', 'recommended_mix'])
+    expect(related[0]?.text).toMatch(/^필요 예산: /)
+    expect(related[1]?.text).toBe(
+      '추가 절감 기회: 추천 조합을 적용하면 1년차~2년차 누적 비용이 선택 조합보다 $217K 낮다.',
+    )
+  })
+
+  it('추천 조합이 없거나 선택 조합보다 낮지 않으면 추가 절감 기회를 표시하지 않는다', async () => {
+    // Arrange
+    const { report } = await reportFixture()
+    const withoutRecommendation: ReportDto = {
+      ...report,
+      summary: { ...report.summary, recommendedMix: undefined },
+    }
+
+    // Act
+    const { related } = reportConclusions(withoutRecommendation)
+
+    // Assert
+    expect(related.map(({ questionType }) => questionType)).toEqual(['budget'])
   })
 })
 

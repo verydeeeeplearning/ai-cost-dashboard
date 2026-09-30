@@ -1882,10 +1882,9 @@ export const COPY = {
     loading: '보고서를 만드는 중이다.',
     failed: (code: string, message: string) => `보고서를 만들 수 없다(${code}): ${message}`,
     relatedList: '관련 결론',
-    relatedQuestions: {
-      budget: '필요 예산',
-      savings: '추가 절감 기회',
-    } as Readonly<Record<string, string>>,
+    recommendedSavingLabel: '추가 절감 기회',
+    recommendedSaving: (span: string, amount: string) =>
+      `추천 조합을 적용하면 ${span} 누적 비용이 선택 조합보다 ${amount} 낮다.`,
     relatedConclusion: (question: string, headline: string) => `${question}: ${headline}`,
     actions: '보고서 작업',
     print: '인쇄',
