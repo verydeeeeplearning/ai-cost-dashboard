@@ -2176,15 +2176,15 @@ DB 발행으로 이전할 때 번들 스냅숏을 고정한 형식 4 시나리�
 
 **RED**
 
-- [ ] Test 7.10: `test/integration/db/billing-confirmation.test.ts`·`test/unit/application/platform/billing/confirm-import.test.ts`. 중복 CSV/API·월/일 grain·정정·선택 정상 행·현재 배치 충돌·감사 실패를 확인한다.
+- [x] Test 7.10: `test/integration/db/billing-confirmation.test.ts`·`test/unit/application/platform/billing/confirm-import.test.ts`. 중복 CSV/API·월/일 grain·정정·선택 정상 행·현재 배치 충돌·감사 실패를 확인한다.
 
 **GREEN**
 
-- [ ] Task 7.11: UC37~UC38·M7~M8을 추가한다. 완전한 날짜·범위의 포인터를 원자적으로 전환한다. 확인한 partial은 complete가 없는 범위에서만 부분 current이며, 기존 complete를 대체하지 않는다. 비용/사용량·보고/청구·월/일·겹친 7일 창을 이중 합산하지 않는다.
+- [x] Task 7.11: UC37~UC38·M7~M8을 추가한다. 완전한 날짜·범위의 포인터를 원자적으로 전환한다. 확인한 partial은 complete가 없는 범위에서만 부분 current이며, 기존 complete를 대체하지 않는다. 비용/사용량·보고/청구·월/일·겹친 7일 창을 이중 합산하지 않는다.
 
 **REFACTOR**
 
-- [ ] Task 7.12: 대체 확인·예상 import·내용 hash와 자료 범위 검사를 공유하고, 이전 확정 자료를 수정·삭제하지 않는다.
+- [x] Task 7.12: 대체 확인·예상 import·내용 hash와 자료 범위 검사를 공유하고, 이전 확정 자료를 수정·삭제하지 않는다.
 
 #### 7-5 공급업체 연결과 비밀 값
 
@@ -2855,3 +2855,6 @@ Overall: 68%(Test·Task 체크박스 113/166, 2026-09-30 갱신). 계획 작성�
 - 7-3 RED(Test 7.7): 계획의 단위 시험 대신 PGlite 통합 시험(`test/integration/application/platform/billing-import.test.ts`)으로 작성했다. 원문·해시·트랜잭션 원자성은 실제 DB에서 확인해야 하기 때문이다. 원문·해시·행 문제·합계·포인터 불변, 같은 원문의 중복 반환, 열 대응·섞인 파일·금지 열·공급업체 이름, 저장 중 실패의 전체 되돌림과 조직 행 한도, 권한(403·404)과 쪽 단위 조회를 확인한다. HTTP 시험(`billing-imports.test.ts`)도 함께 작성했고, 두 시험은 모듈이 없어 실패했다.
 - 7-3 GREEN(Task 7.8): `PrepareBillingImport`(UC35), `ReadBillingImport`·`ListBillingImports`(UC36)와 경로 M5(`POST /api/organizations/{id}/billing/imports`), M5L(같은 경로의 GET, 배치 목록), M6(`GET /api/billing/imports/{id}?cursor=`)을 추가했다. 파일 해석은 트랜잭션 밖에서 수행하고, 청구 CSV 출처(조직당 1개, 조직 행 잠금으로 생성), 수집 실행, 원문 근거, 배치, 행, 감사 기록(`billing.import_created`)을 한 트랜잭션에서 저장한다. 섞인 파일은 배치를 만들지 않고 422(`INVALID_IMPORT`)로 거부한다. 알 수 없는 본문 필드는 기존 경로와 같이 400이다.
 - 7-3 REFACTOR(Task 7.9): 금지 열(이메일·키·토큰 등)은 열 대응과 관계없이 파일 전체를 거부한다. 또한 선택 텍스트 열(external_project_id, workspace_id, model_id, dimension, note)의 값이 키 원문(sk-, sk-proj-, sk-ant-)이나 이메일로 보이면 값을 저장하지 않고 `SECRET_VALUE` 행 문제로 표시한다. 미리보기와 확정은 같은 정규화 결과(`billing_records`의 valid·issues)를 사용하므로, 서버 확정 검사가 화면과 다른 규칙을 적용하지 않는다.
+- 7-4 RED(Test 7.10): PGlite 통합 시험(`billing-confirmation.test.ts`)은 완전 확정과 날짜별 포인터, 행 문제의 전체 확정 거부와 정상 행만의 부분 확정, 겹친 기간의 대체 명시·예상 배치 변경·이전 배치 보존, 부분 자료의 완전 자료 대체 거부와 비용 종류별 자료 분리, 월별 자료의 일별 포인터 대체, 파일 해시 불일치·확정 뒤 재처리·반려 사유와 권한을 확인한다. HTTP 시험에는 M7의 멱등 재요청, 409 `ACTUAL_SOURCE_OVERLAP`의 현재 배치 ID, M8 반려를 추가했다. 두 시험은 유스케이스와 경로가 없어 실패했다.
+- 7-4 GREEN(Task 7.11): `ConfirmBillingImport`(UC37, M7)와 `RejectBillingImport`(UC38, M8)를 추가했다. 포인터는 포함한 행이 있는 기간(일별은 날짜, 월별은 달)마다 만들므로, 행이 없는 날은 포인터가 없고 7-8의 비교에서 자료 없음으로 구분한다. 계획의 M7 본문 `expectedCurrentImportId`(1개)는 `expectedCurrentImportIds`(배열)로 바꿨다. 새 배치의 기간이 여러 현재 배치와 겹칠 수 있기 때문이다. 겹침 확인은 자료 키(조직·공급업체·계정·레코드 종류·비용 종류)가 같으면 CSV와 API를 구분하지 않으므로, 같은 기간의 CSV와 API 자료는 대체를 명시하기 전까지 함께 사용하지 않는다. 비용 종류가 다른 자료는 자료 키가 달라 서로 대체하지 않으며, 7-8의 비교가 1개 비용 종류만 선택한다.
+- 7-4 REFACTOR(Task 7.12): 대체 규칙(예상 배치 비교, 대체 명시, 부분 자료 제한, generation 증가)을 도메인 순수 함수 `planDatasetReplacement`로 옮기고 단위 시험을 추가했다. 7-6의 API 동기화 확정도 같은 함수를 사용한다. 이전 배치와 행은 수정·삭제하지 않고 포인터만 바꾸며, DB 트리거가 이를 강제한다.

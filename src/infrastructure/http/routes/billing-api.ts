@@ -12,9 +12,12 @@ import {
   PrepareBillingImport,
   type PreparedBillingImport,
 } from '@/application/platform/use-cases/billing/prepare-billing-import'
+import { ConfirmBillingImport } from '@/application/platform/use-cases/billing/confirm-billing-import'
+import { requireBillingImport } from '@/application/platform/use-cases/billing/billing-import-detail'
 import {
   ListBillingImports,
   ReadBillingImport,
+  RejectBillingImport,
 } from '@/application/platform/use-cases/billing/read-billing-imports'
 import { requireOrganization } from '@/application/platform/use-cases/organizations/require-organization'
 import {
@@ -30,7 +33,7 @@ import {
   type RouteHandler,
 } from '@/infrastructure/http/route'
 
-export type BillingApiRouteId = 'M5' | 'M5L' | 'M6'
+export type BillingApiRouteId = 'M5' | 'M5L' | 'M6' | 'M7' | 'M8'
 
 export interface BillingApiDependencies extends MutationRouteDependencies<BillingTransactionalPorts> {
   readonly unitOfWork: UnitOfWork<BillingTransactionalPorts>
@@ -55,10 +58,17 @@ const cursorQuery = z.strictObject({
     .optional(),
 })
 const listQuery = z.strictObject({ cursor: z.string().max(200).optional() })
+const confirmBody = z.strictObject({
+  fileHash: z.string().max(64),
+  expectedCurrentImportIds: z.array(z.string().regex(UUID)).max(1000),
+  replace: z.boolean().optional(),
+  selectedRows: z.array(z.number().int().positive()).max(5000).optional(),
+})
+const rejectBody = z.strictObject({ reason: z.string().max(500) })
 
 /**
- * 조직 실적 배치 경로다(2C 7-3). M5는 CSV를 미리보기 배치로 등록하고(청구 관리 권한), M5L은 배치 목록, M6은 배치 상세와
- * 행을 cursor(마지막 행 번호) 다음부터 반환한다. 실적은 조직의 비공개 자료이므로 모든 응답은 캐시하지 않는다.
+ * 조직 실적 배치 경로다(2C 7-3·7-4). M5는 CSV를 미리보기 배치로 등록하고(청구 관리 권한), M5L은 배치 목록, M6은 배치 상세와
+ * 행을 cursor(마지막 행 번호) 다음부터 반환한다. M7은 배치를 확정해 현재 실적 포인터를 전환하고, M8은 반려한다. 실적은 조직의 비공개 자료이므로 모든 응답은 캐시하지 않는다.
  */
 export function createBillingApiRoutes(
   dependencies: BillingApiDependencies,
@@ -66,6 +76,8 @@ export function createBillingApiRoutes(
   const importer = new PrepareBillingImport({ ...dependencies, parser: new BillingCsvParser() })
   const reader = new ReadBillingImport(dependencies.unitOfWork)
   const lister = new ListBillingImports(dependencies.unitOfWork)
+  const confirmer = new ConfirmBillingImport(dependencies.unitOfWork)
+  const rejecter = new RejectBillingImport(dependencies.unitOfWork)
   const now = () => dependencies.requestNow?.() ?? new Date()
   const readContext = async (ctx: RouteContext): Promise<RequestContext> => {
     const actor = await dependencies.currentActor.current()
@@ -143,6 +155,51 @@ export function createBillingApiRoutes(
             headers: noStore,
           }
         },
+      },
+      dependencies,
+    ),
+    M7: defineMutationRoute<z.infer<typeof confirmBody>, BillingTransactionalPorts>(
+      {
+        method: 'POST',
+        route: '/api/billing/imports/:importId/confirm',
+        schema: confirmBody,
+        authorizeReplay: (ctx) =>
+          requireBillingImport(txOf(ctx), ctx, idParam(ctx, 'importId'), 'billing.manage'),
+        handle: async (ctx) => {
+          const { replace, selectedRows, ...rest } = ctx.body
+          return {
+            status: 200,
+            body: await confirmer.execute(
+              requestContext(ctx),
+              idParam(ctx, 'importId'),
+              {
+                ...rest,
+                ...(replace === undefined ? {} : { replace }),
+                ...(selectedRows === undefined ? {} : { selectedRows }),
+              },
+              ctx.transaction,
+            ),
+          }
+        },
+      },
+      dependencies,
+    ),
+    M8: defineMutationRoute<z.infer<typeof rejectBody>, BillingTransactionalPorts>(
+      {
+        method: 'POST',
+        route: '/api/billing/imports/:importId/reject',
+        schema: rejectBody,
+        authorizeReplay: (ctx) =>
+          requireBillingImport(txOf(ctx), ctx, idParam(ctx, 'importId'), 'billing.manage'),
+        handle: async (ctx) => ({
+          status: 200,
+          body: await rejecter.execute(
+            requestContext(ctx),
+            idParam(ctx, 'importId'),
+            ctx.body,
+            ctx.transaction,
+          ),
+        }),
       },
       dependencies,
     ),
