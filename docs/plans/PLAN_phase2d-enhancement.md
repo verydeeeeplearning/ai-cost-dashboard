@@ -1,0 +1,721 @@
+# Implementation Plan: 데이터 자동 반영, 공급업체별 가격, 모델 성능 비교와 화면 개선(2D)
+
+**Status**: In Progress(2026-09-30 승인, F1~F4 권장안 채택, 단계 1 대기)
+**Started**: 2026-09-30
+**Last Updated**: 2026-09-30
+**관련 계획**: [2C 데이터 연동](PLAN_phase2c-data-integration.md)의 수집·검토·발행 기반 위에서 동작하고, 2C의 결정 일부를 변경한다(변경 목록은 'Scope'의 '2C 계획에서 변경하는 결정'). [2C-H 요약 화면 정리와 GPU 하드웨어 비교](PLAN_phase2c-hardware-summary.md)의 하드웨어 비교 화면과 스냅숏 방식을 재사용한다.
+**검토 근거**: [AI 비용 대시보드 고도화 검토](https://claude.ai/artifact/YLEWZaSyGvuqF5TeZCgq7o)(2026-09-30, main 742cb40 기준, 버전 2)
+
+2026-09-30 사용자는 대시보드의 고도화 방향 3가지를 요청했다. 먼저 외부 정보가 계속 바뀌므로, 배치로 자료를 가져와 반영하고, 자료가 바뀌면 화면이 동적으로 맞춰지는 파이프라인이 필요하다. 다음으로 추론 서비스 기업, Neocloud, CSP의 가격이 서로 다르므로, 공급업체별 가격을 반영해 비교해야 하며, 자료를 안정적으로 가져올 수 있는지부터 점검해야 한다. 마지막으로 다른 관점에서 기능과 UI/UX의 개선점을 도출해야 한다. 또한 같은 날 모델 성능 지표(Intelligence per cost 등)를 비교하는 별도 화면을 추가로 제안했다. 조사 4건의 결과와 결정 항목 E1~E14는 검토 문서에 정리했고, 사용자는 권장안 전체를 채택했으며, 계획 형식으로 새 계획 문서(2D)를 선택했다.
+
+**CRITICAL INSTRUCTIONS**: 각 하위 단계와 단계를 다음 순서로 진행한다.
+
+1. 하위 단계마다 RED에서 실패하는 테스트를 작성하고, 실패한 이름, 수, 이유를 Notes & Learnings에 기록한다.
+2. GREEN에서 같은 테스트를 통과하는 최소 구현을 추가하고, REFACTOR에서 중복과 계층 의존을 정리한다.
+3. 하위 단계의 체크박스와 기록을 갱신하고, 작업 브랜치에 커밋한다. 커밋 메시지 형식은 `<유형>: <한국어 설명>(2D<단계>단계 <하위 단계>)`다.
+4. 단계를 마치면, AGENTS.md의 품질 명령 11개를 모두 실행하고, 건너뛴 테스트와 실패한 검사가 없는지 확인한다.
+5. 화면을 변경한 단계는 1920×1080, 2560×1440, 1440×900, 1536×864, 390×844의 캡처를 검토한다.
+6. 외부 자료를 사용한 단계는 조회일, 요청 주소, 응답 크기, 확인한 필드, 이용 조건의 확인 결과를 기록한다.
+7. 사용자 확인을 받아 main에 반영하고, 운영 배포를 확인한 뒤 `phase2d-<단계>` 태그를 추가한다.
+
+GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 push, 환경 변수 변경, 외부 서비스 키 등록은 AGENTS.md에 따라 명시적 승인을 받은 뒤 수행한다. 이 계획을 승인하는 행위만으로 위 외부 변경을 모두 승인한 것으로 해석하지 않는다.
+
+## Overview
+
+### Feature Description
+
+현재 공개 화면 6개와 하드웨어 비교 화면은 가격 릴리스, 모델 목록, InferenceX 스냅숏, GPU 가격 목록, 환율을 모두 번들 JSON에서 읽는다. 따라서 외부 자료가 바뀌면 커밋과 배포가 필요하다. 반면 2C 계획은 수집, 후보, 검증, 승인, 발행의 흐름과 DB 현재 버전 포인터를 설계했고, 단계 1에서 발행 DB 기반(0007)을 main에 반영했다. 2D 계획은 2C의 흐름을 유지하면서, 변경 등급에 따른 자동 발행, 여러 자료의 현재 버전을 묶은 응답, 열린 화면의 새 버전 알림, 출처 그룹별 예약 수집을 추가한다.
+
+또한 대시보드는 모델마다 단가 1개만 사용하므로, 같은 모델의 공급업체별 가격 차이를 보여 주지 못한다. 조사 결과, 추론 API는 키 없이 공식 경로로 수집할 수 있는 공급업체가 12곳이고, GPU 임대 가격은 OCI, Azure, AWS의 공식 API와 Neocloud 10곳의 JSON·정적 HTML로 수집할 수 있다. 따라서 2D 계획은 가격 항목에 공급업체, 양자화, 서비스 등급, 리전, 목록가·계약가 구분을 추가하고, 공급업체별 비교표와 가격 신선도를 표시한다. 집계기(OpenRouter, models.dev, LiteLLM, Shadeform)는 원본으로 사용하지 않고 교차 검증에만 사용한다.
+
+마지막으로 화면 검토에서 판단 오류로 이어질 수 있는 표시(결론 영향 '없음', 추정값 순위)와 첫 방문 안내, 승인용 요약의 부족을 확인했다. 또한 모델을 Basic, Balanced, Flagship의 3개 등급으로만 구분하므로, 등급의 근거가 화면에 없다. 따라서 2D 계획은 작은 화면 수정을 먼저 적용하고, Artificial Analysis 자료로 모델 성능 비교 화면을 추가하며, 첫 방문 안내와 임원 요약 1쪽을 제공한다.
+
+### Success Criteria
+
+- [ ] SC1: 요약 화면의 가정 표는 '배포 방식 결론 변경' 열과 필요 예산의 가정 범위를 표시하고, 하드웨어 비교의 추정값 대안은 측정값 순위와 분리된다(UX-3, UX-7).
+- [ ] SC2: 모델 성능 스냅숏은 서버 측 도구로만 수집하고, API 키는 브라우저 번들, 로그, 저장소에 포함되지 않으며, 모든 지표에 출처(Artificial Analysis 링크)와 조회일을 표시한다.
+- [ ] SC3: 모델 성능 비교 화면은 업무 기준 혼합 단가와 선택한 품질 지수의 산점도, 파레토 선, 선택 조합 모델 강조, 지표 표를 제공하고, 혼합 단가는 업무별 입력·출력 토큰 비율과 출력 토큰 배수로 계산한다.
+- [ ] SC4: 모델 대응표에 없는 모델은 성능 값을 추정하지 않고 '성능 자료 없음'으로 표시한다.
+- [ ] SC5: 첫 화면은 '예시 조직 기준' 표지와 내 조건 계산 안내를 표시하고, 임원 요약 1쪽은 결론, 필요 예산, 절감액, 조건부 사유, 확정에 필요한 항목, 가격 확인일을 A4 1쪽에 담는다.
+- [ ] SC6: 수집한 후보는 변경 등급(A, B, C, 구조 이상)으로 분류하고, 등급 A는 출처별 허용 설정이 있을 때만 자동 발행한다. 기본값은 자동 발행 끔이다.
+- [ ] SC7: 자동 발행도 기존 검증, 내용 해시, 원자 발행, 동시 발행 409, 철회 흐름을 그대로 사용하고, 승인자는 시스템 정책으로 기록한다. 조직 계약 가격은 자동 발행하지 않는다.
+- [ ] SC8: `/api/catalog/current`는 가격 릴리스, 성능 스냅숏, GPU 가격 목록, 환율 개정, 모델 성능 스냅숏의 ID를 함께 반환하고, 60초 CDN 캐시를 적용한다.
+- [ ] SC9: 열린 화면은 창 포커스 복귀와 10분 간격으로 현재 자료를 조회하고, ID가 바뀌면 새 버전 표지를 표시한다. 사용자가 선택할 때만 새 버전으로 전환하고, 입력을 자동으로 바꾸지 않는다.
+- [ ] SC10: 가격 항목은 공급업체, 채널, 양자화, 서비스 등급, 리전, 가격 종류(목록가, 계약가, 집계기 경유)를 구분하고, 조건이 다른 가격을 같은 비교 행으로 합치지 않는다.
+- [ ] SC11: 모델·가격 목록은 공급업체별 가격 비교표, 가격 확인일, 신선도 표지(30일 이내 최신, 31~90일 확인 필요, 90일 초과 오래됨)를 표시한다.
+- [ ] SC12: 추론 API 1차 출처 12곳과 GPU 1~3순위 출처 13곳의 커넥터가 같은 커넥터 계약을 구현하고, 저장한 응답 fixture로 단위 변환과 구조 검사를 시험한다.
+- [ ] SC13: 예약 수집은 출처 그룹별 작업 5개 내외로 나누고, 각 작업은 300초 안에서 실행하며, 일부 출처가 실패해도 마지막 발행 버전을 유지한다.
+- [ ] SC14: 집계기 값은 원본으로 발행하지 않는다. 1차 출처가 없는 공급업체는 집계기 2곳 이상이 일치할 때만 '집계기 기준 가격'으로 표시하고, OpenRouter 가격은 'OpenRouter 경유 가격'으로 표시한다.
+- [ ] SC15: 기존 공유 링크, 저장 개정본, 승인 예산, 보고서, 시나리오 형식 1~4의 계산 결과가 바뀌지 않고, 품질 명령 11개를 통과한다.
+
+### Scope
+
+| 구분 | 포함 | 제외(다른 계획에서 처리) |
+| --- | --- | --- |
+| 화면 즉시 수정 | UX-2, UX-3, UX-6, UX-7, UX-8, UX-11, UX-22, UX-27 | 모바일 재배치(UX-28, UX-30), 모델 설명 한국어화(UX-17) |
+| 모델 성능 | Artificial Analysis 스냅숏 도구, 모델 대응표, 성능 지표 계산, 모델 성능 비교 화면(N-11) | 조직 자체 품질 평가, 공급업체별 속도 측정 |
+| 첫 방문·승인 출력 | 예시 조직 표지와 안내(N-9), 용어 설명(UX-19), 조합 격자 간소화(UX-20), 실험 예시 값(UX-21), 임원 요약 1쪽(N-7), 발표 보기(UX-32), 글자 크기(UX-29) | PDF 파일 생성 서버, 이메일 발송 |
+| 자동 반영 | 변경 등급, 자동 발행 정책, 현재 자료 묶음, 새 버전 표지, 출처 그룹별 예약 수집 | 실시간 푸시(SSE, WebSocket), 워크플로 엔진 |
+| 공급업체별 가격 | 가격 차원 확장, 공급업체별 비교표(N-1), 신선도(N-2), 결론 영향 표시(N-4), 추론 API·GPU 임대 커넥터, 집계기 교차 검증 | 공급업체 계약가 자동 수집, 유료 가격 API(gpus.io) |
+| 2C에 남기는 범위 | 없음 | 수동 수집·검토·발행(2C 단계 2), HTTP 기준정보와 형식 5(2C 단계 3), 수집 실행·lease·Cron 인증(2C 단계 4), InferenceX DB 이전(2C 단계 5), 환율(2C 단계 6), 실적(2C 단계 7) |
+
+#### 2C 계획에서 변경하는 결정
+
+| 2C 항목 | 기존 내용 | 2D의 변경 | 근거 |
+| --- | --- | --- | --- |
+| K4, SC14, 범위 제외 '자동 가격 승인' | 수집은 후보만 만들고, 모든 발행은 사람이 승인한다 | 등급 A만 출처별 허용 설정이 있을 때 자동 발행한다. 기본값은 끔이다 | E1 |
+| D5, SC15, Task 4.18 | 하루 1회 예약 작업 1개 | 출처 그룹별 일일 작업 5개 내외 | E3 |
+| 저장 용량과 한도의 '일일 공개 출처 8개' | 등록 출처 8개, 동시 통신 2개 | 출처 25개 이상, 그룹별 예산으로 관리 | E4 |
+| 공급업체 범위 | OpenRouter, AWS, Azure, OpenAI·Anthropic 가격 페이지 | 추론 API 1차 12곳, GPU 1~3순위 13곳, 집계기 교차 검증 | E4, E5 |
+| 3-2의 현재 버전 응답 `no-store` | 캐시하지 않는다 | 현재 자료 묶음에 60초 CDN 캐시 | E10 |
+| 단계 순서 | 단계 5는 단계 4 뒤 | 단계 5는 단계 3 완료 뒤 단계 4와 병행할 수 있다 | E11 |
+| 하드웨어 비교 공유 주소(2C-H) | 스냅숏 ID를 기록하지 않고 최신 스냅숏으로 계산한다 | 스냅숏 ID를 기록하고, 최신 전환은 사용자가 선택한다(2C 단계 5에서 적용) | E12 |
+
+계획을 승인하면, 2C 계획의 Key Decisions, Success Criteria, 단계 4·5 절, Notes & Learnings에 위 변경을 기록하고, 2D 계획과 함께 커밋한다.
+
+### 확정한 사용자 결정(2026-09-30)
+
+사용자는 검토 문서의 결정 항목 E1~E14에서 권장안 전체를 채택했다. E6의 RunPod GraphQL은 약관의 자동 수집 제한 조항 때문에 제외한다.
+
+| ID | 결정 |
+| --- | --- |
+| E1 | 등급 A만 출처별 명시 허용으로 자동 발행하고, 기본값은 끔이다 |
+| E2 | 자동 발행은 변경 폭 5% 이하, 급변은 30% 이상, 한 실행의 A 변경이 20%를 넘으면 B로 올린다 |
+| E3 | 출처 그룹별 일일 예약 작업 5개 내외 |
+| E4 | 추론 API 1차 12곳과 GPU 1~3순위 13곳부터 연결하고, 나머지는 교차 검증과 수동 입력 |
+| E5 | 집계기는 교차 검증에만 사용하고, OpenRouter 가격은 'OpenRouter 경유 가격'으로 표시 |
+| E6 | Vast.ai, gpus.io, RunPod GraphQL은 사용하지 않는다 |
+| E7 | Artificial Analysis 키는 사용자가 계획 승인 뒤 발급한다. Together, Fireworks, Lambda, Google Cloud 키는 선택이다 |
+| E8 | CSP 목록가를 '목록가'로 구분하고, 기본 가격은 Neocloud와 CSP로 나눈 중앙값을 검토한다 |
+| E9 | 열린 화면은 포커스 복귀와 10분 간격으로 조회하고, 사용자가 선택할 때 전환한다 |
+| E10 | 현재 자료 응답에 60초 CDN 캐시를 적용한다 |
+| E11 | 2C 단계 5는 2C 단계 3 완료 뒤 2C 단계 4와 병행할 수 있다 |
+| E12 | 하드웨어 비교 공유 주소에 스냅숏 ID를 기록한다 |
+| E13 | 계획 형식은 새 계획 문서(2D)다. 화면 즉시 수정은 2C 단계 2 전에 진행한다 |
+| E14 | 모델 성능 비교 화면을 별도 화면으로 추가하고, 번들 스냅숏으로 먼저 구현한다 |
+
+### 승인에서 확정한 결정(2026-09-30)
+
+사용자는 2026-09-30에 계획을 승인하면서 F1~F4의 권장안을 선택했다.
+
+| ID | 결정할 내용 | 권장안 | 영향 |
+| --- | --- | --- | --- |
+| F1 | 작업 브랜치 | 2D 단계가 2C 단계 사이에 들어가므로, 기존 작업 브랜치 `codex/phase2c-data-integration`을 계속 사용한다 | 새 브랜치를 만들면 2C와 2D의 병합 순서를 따로 관리해야 한다 |
+| F2 | 모델 성능 스냅숏의 저장 위치 | InferenceX와 같이 1차는 번들 JSON(`src/infrastructure/reference-data/model-benchmarks/`)으로 저장한다. 다만 2-0에서 Data Platform Terms가 저장·공개 표시를 제한하면, DB 저장과 서버 응답으로 바꾼다 | 번들 저장은 갱신에 커밋과 배포가 필요하다. 단계 7에서 예약 수집으로 이전한다 |
+| F3 | 품질 등급 표시 방식 | 산점도에서 등급을 점 색으로 표시하고, 등급 경계선은 그리지 않는다. 같은 등급 안의 지수 차이와 등급 간 역전은 정보 표시로 알린다 | 등급 기준을 지수 구간으로 바꾸려면 별도 결정이 필요하다 |
+| F4 | 임원 요약 1쪽의 출력 방식 | 인쇄용 화면(`/report/brief`)과 브라우저 인쇄 기능을 사용한다. 서버 PDF 생성은 추가하지 않는다 | PDF 파일을 직접 내려받으려면 서버 렌더링 의존성이 필요하다 |
+
+## Architecture Decisions (Clean Architecture)
+
+### Layer Mapping for This Feature
+
+| Layer | Components | Responsibility |
+| --- | --- | --- |
+| Domain | `ModelQualityMetrics`, `workloadBlendedPrice`, `qualityPerCost`, `paretoFrontier`, `responseCompletionTime`, `ChangeClassification`, `ChangeDetectionPolicy`, `AutoPublishPolicy`, `PriceFreshness`, `VendorPriceKey`(공급업체·채널·양자화·서비스 등급·리전·가격 종류) | 성능 지표 계산, 변경 등급 판정, 자동 발행 조건, 신선도, 가격 비교 키 |
+| Application | `CompareModelPerformance`, `ModelPerformanceRepository` 포트, `ClassifyCandidates`, `AutoPublishChangeSet`, `ResolveCurrentDataBundle`, `CompareVendorPrices`, `SourceConnector` 계약, `SourceRegistry` 포트 | 성능 비교 DTO, 후보 분류와 시스템 발행, 현재 자료 묶음, 공급업체별 비교 |
+| Infrastructure | `ArtificialAnalysisConnector`(Node 전용), 성능 스냅숏 CLI, `JsonModelPerformanceRepository`, 추론 API·GPU 임대 커넥터, 집계기 교차 검증 어댑터, 출처 그룹별 Cron Route, `HttpCurrentDataRepository` | 외부 API 조회, 원문 검증, 번들 JSON과 DB 읽기, 예약 실행 |
+| Presentation | 모델 성능 비교 화면, 산점도(ECharts 동적 로드), 공급업체별 비교표, 신선도 표지, 새 버전 표지, 첫 방문 안내, 임원 요약, 화면 즉시 수정 항목 | 입력과 출력의 변환, 상태 표시, 출처 표시 |
+
+### 기존 코드의 연결 지점
+
+| 파일 | 현재 역할 | 이 계획의 변경 |
+| --- | --- | --- |
+| `src/presentation/components/assumption-list.tsx` | 확인이 필요한 가정 표 | 결론 영향 열 이름과 필요 예산 가정 범위(UX-3) |
+| `src/presentation/components/hardware-comparison-screen.tsx` | 하드웨어 조건, 곡선, 운영점 값 | 선택 상자 폭(UX-6), 추정값 대안 분리(UX-7), 결론 문장(UX-8) |
+| `src/presentation/components/crossover-chart.tsx` | 전환 지점 그래프 | 선 이름 겹침 해소(UX-11) |
+| `src/presentation/components/report-view.tsx` | 검토 보고서 | 결론 통합과 금액 반올림(UX-2), 임원 요약 1쪽(N-7) |
+| `src/app/layout.tsx`, `src/presentation/components/app-shell.tsx` | 앱 틀과 탐색 | 본문 바로가기(UX-27), 새 버전 표지 위치 |
+| `src/app/not-found.tsx`(신규) | 없음 | 한국어 404와 플랫폼 경로 안내(UX-22) |
+| `src/presentation/components/catalog-screen.tsx` | 모델·가격 목록 | 공급업체별 비교표, 신선도, 검색과 정렬(UX-13~15) |
+| `src/presentation/components/context-bar.tsx` | 머리글의 기준정보·가격 기준 | 가격 확인일, 새 버전 표지, 결론 영향 건수(N-4) |
+| `src/presentation/components/nav-rail.tsx`, `copy.ts` | 메뉴와 문구 | '모델 성능 비교' 메뉴와 문구 |
+| `src/infrastructure/config/container.ts`, `server-container.ts` | 브라우저·서버 구성 루트 | 성능 저장소, 현재 자료 저장소, 커넥터 등록부 |
+| `src/infrastructure/http/routes/catalog.ts` | 현재 버전과 릴리스 응답 | 현재 자료 묶음과 캐시 헤더 |
+| `src/infrastructure/db/schema/publication.ts` | 개정, manifest, 포인터, 출처 등록 | 변경 등급 열, 가격 차원 열, 자동 발행 기록(2C 단계 2의 0008 뒤 새 마이그레이션) |
+| `vercel.json` | 빌드 명령 | 출처 그룹별 예약 작업 |
+
+### Key Decisions
+
+| Decision | Rationale | Trade-offs |
+| --- | --- | --- |
+| L1 모델 성능은 품질 지수만 외부 자료를 쓰고, 가격은 대시보드 발행 가격을 쓴다 | Artificial Analysis 무료 API는 모델마다 대표 가격 1개만 제공한다. 발행 가격을 쓰면 같은 모델을 공급업체별 점으로 비교할 수 있다 | 모델 대응표(대시보드 모델 ID와 Artificial Analysis slug)를 관리해야 한다 |
+| L2 혼합 단가는 업무별 토큰 비율로 계산한다 | 고정 비율(3:1)은 업무마다 다른 입력·출력 비율을 반영하지 못한다 | 같은 모델도 업무에 따라 순위가 바뀌므로, 화면에 기준 업무를 표시한다 |
+| L3 성능 스냅숏은 서버 측 CLI로 수집하고 번들 JSON으로 저장한다(F2) | 키를 브라우저에 두지 않고, 문서가 응답 캐시를 요구한다. InferenceX와 같은 방식이다 | 갱신에 커밋과 배포가 필요하므로, 단계 7에서 예약 수집으로 옮긴다 |
+| L4 자동 발행은 기존 발행 유스케이스를 재사용한다 | 해시, 동시성, 원자성, 철회 규칙을 새로 만들지 않는다 | 시스템 승인자를 감사 기록에 추가해야 한다 |
+| L5 현재 자료 묶음 1개로 여러 자료의 ID를 반환한다 | 화면이 한 번의 조회로 새 버전 여부를 판단한다. 요청 수와 DB compute가 줄어든다 | 자료 종류가 늘면 응답 형식을 확장해야 한다 |
+| L6 새 버전은 표지로만 알리고 자동 전환하지 않는다 | 열린 입력과 계산 결과를 사용자 모르게 바꾸지 않는다(2C FL05) | 사용자가 전환해야 새 가격을 사용한다 |
+| L7 커넥터는 공급업체마다 1개 모듈이고, 등록부가 `connectorType`으로 선택한다 | 공급업체 추가가 도메인과 발행 흐름을 바꾸지 않는다. 사용자 입력으로 주소를 선택하지 않는다 | 공급업체마다 fixture와 단위 변환 시험이 필요하다 |
+| L8 집계기는 교차 검증 결과만 저장하고, 발행 후보를 만들지 않는다 | 집계기 값에는 계약가, 시간대 기본값, 오류값이 섞일 수 있다 | 1차 출처가 없는 공급업체는 '집계기 기준 가격'으로만 표시한다 |
+| L9 산점도는 기존 ECharts 의존성을 재사용하고, 성능 화면에서만 동적으로 불러온다 | 새 의존성을 추가하지 않고, 공개 초기 JS를 늘리지 않는다 | 산점도 모듈 등록으로 동적 청크 크기가 늘어나므로, 증가량을 기록한다 |
+
+### 전체 처리 흐름
+
+1. 관리자가 로컬에서 `pnpm models:snapshot`을 실행한다. 도구는 Artificial Analysis API를 서버 측에서 조회하고, 스키마를 검증한 뒤 번들 JSON과 요약을 생성한다. 관리자는 요약을 검토하고 커밋한다.
+2. 모델 성능 비교 화면은 성능 스냅숏, 모델 대응표, 발행 가격, 업무 조건으로 지표를 계산한다.
+3. 2C 단계 4의 수집 실행과 2D 단계 7의 커넥터가 출처 그룹별 예약 작업으로 후보를 만든다. 후보는 변경 등급으로 분류되고, 등급 A이면서 출처가 자동 발행을 허용하면 시스템 정책으로 발행되며, 나머지는 가격 발행자의 검토를 기다린다.
+4. 발행이 끝나면 현재 자료 묶음의 ID가 바뀐다. 새 화면은 새 ID를 사용하고, 열린 화면은 다음 조회에서 새 버전 표지를 표시한다.
+5. 저장 시나리오는 기존 2C 규칙대로 알림과 가격 전용 복제로만 새 자료를 사용한다.
+
+## Dependencies
+
+### Required Before Starting
+
+- [x] 사용자의 이 계획 승인과 F1~F4 결정(2026-09-30)
+- [x] 계획 승인 뒤 HANDOVER, AGENTS.md, 2C 계획의 Notes & Learnings에 2D 계획의 삽입과 변경 결정을 기록하고, 계획 문서와 함께 커밋한다
+- [ ] 작업 브랜치의 품질 명령 통과(시작 기록)
+- [ ] 단계 2 시작 전: 사용자의 Artificial Analysis 키 발급, Data Platform Terms 확인(2-0), `.env.local` 등록(키 값은 채팅과 커밋에 포함하지 않는다)
+- [ ] 단계 5 시작 전: 2C 단계 2 완료
+- [ ] 단계 6 시작 전: 2C 단계 3 완료
+- [ ] 단계 7 시작 전: 2C 단계 4의 4-1(안전한 HTTP), 4-5(실행·lease·재개), 4-6(Cron 인증) 완료, 예약 작업 추가의 사용자 승인
+
+### External Dependencies
+
+- Artificial Analysis API(`https://artificialanalysis.ai/api/v2/data/llms/models`, `x-api-key` 헤더, 하루 1,000회, 출처 링크 필수). 새 패키지는 추가하지 않고, Node의 `fetch`와 기존 `zod`를 사용한다.
+- 추론 API 1차 출처 12곳: AWS Price List(Bedrock 2개 오퍼), Azure Retail Prices, OCI 가격 API, DeepInfra·Novita·Cerebras·SambaNova 모델 목록 API, OpenAI·Anthropic·Google Gemini·xAI·Cloudflare 문서의 Markdown 변형.
+- GPU 1~3순위 출처 13곳: OCI, Azure, AWS(콘솔용 가격 파일), Verda, Vultr, CoreWeave, Nebius, Crusoe, DigitalOcean, Hyperstack, Hot Aisle, Google Cloud(HTML), RunPod 가격 페이지(HTML, GraphQL은 사용하지 않음).
+- 교차 검증: OpenRouter `/api/v1/models`와 엔드포인트 API, models.dev `api.json`, LiteLLM 가격 JSON(MIT), Shadeform 인스턴스 유형 API.
+- 기존 의존성 ECharts 6.1.0(산점도 모듈 추가 등록).
+
+## 도메인 규칙
+
+### 모델 성능 지표
+
+| 지표 | 계산 규칙 |
+| --- | --- |
+| 업무 기준 혼합 단가(USD/1M 토큰) | (입력 토큰 × 입력 단가 + 출력 토큰 × 출력 배수 × 출력 단가) ÷ (입력 토큰 + 출력 토큰 × 출력 배수) |
+| 요청 1건 비용 | 입력 토큰 × 입력 단가 + 출력 토큰 × 출력 배수 × 출력 단가 |
+| 품질 대비 비용 | 선택한 지수 ÷ 업무 기준 혼합 단가. 단가가 0이거나 미산정이면 계산하지 않는다 |
+| 응답 완료 시간 | 첫 토큰 지연 + 출력 토큰 × 출력 배수 ÷ 출력 속도. 속도 값이 없으면 계산하지 않는다 |
+| 자체 운영 품질 대비 비용 | 선택한 지수 ÷ 하드웨어 비교의 운영점 기준 1M 토큰 비용. 공개 가중치이면서 InferenceX 측정이 있는 모델만 계산한다 |
+| 파레토 선 | 혼합 단가가 더 낮으면서 지수가 더 높거나 같은 다른 점이 없는 점의 집합 |
+
+지수 값은 스냅숏의 원래 소수 값을 사용하고, 화면 표시용 반올림 값을 계산에 사용하지 않는다. 벤치마크 점수는 Artificial Analysis의 평가 결과이며 조직의 업무 품질과 다를 수 있으므로, 화면과 보고서에 이 제한을 표시한다.
+
+### 변경 등급
+
+| 변경 종류 | 판정 기준 | 등급 |
+| --- | --- | --- |
+| 변경 없음 | 정규 내용 해시가 같다 | 기록만 한다 |
+| 소폭 가격 변경 | 같은 단위와 조건, 변경 폭 5% 이하, 근거 원문과 파서 버전 정상 | A |
+| 성능 측정 추가 | 새 측정일의 곡선 추가, 기존 곡선 유지 | A |
+| 환율 새 영업일 값 | 같은 제공자와 기준일 규칙 | A |
+| 중간 가격 변경 | 5% 초과 30% 미만 | B |
+| 신규 SKU·모델 | 모델 대응이 정확하면 B, 없으면 보류 | B 또는 보류 |
+| 급변 | 30% 이상, 무료에서 유료, 유료에서 무료 | C |
+| 단위·조건·통화 변경 | 단위 해석 규칙이 다르거나 새 과금 조건 | C, 우회 불가 |
+| 사라짐 | 이전 항목이 응답에 없다. 연속 3회면 중단 후보 | C, 자동 삭제 금지 |
+| 이상치 | 같은 출처의 다른 리전·채널 중앙값 대비 3배 이상 또는 1/3 이하, 음수 | C |
+| 구조 이상 | 스키마 위반, 행 수 50% 이상 감소, 빈 응답 | 실행 실패, 후보 없음, 포인터 유지 |
+
+한 실행에서 A 변경이 전체 항목의 20%를 넘으면 모두 B로 올린다. 조직 범위 가격은 등급과 관계없이 자동 발행하지 않는다.
+
+### 공급업체별 가격 비교 키
+
+비교 행은 모델(또는 GPU), 공급업체, 채널(직판, CSP 관리형, 집계기 경유), 양자화, 서비스 등급(standard, batch, priority, flex), 리전, 가격 종류(목록가, 계약가, 집계기 기준)가 모두 같을 때만 합친다. GPU 가격은 GPU당 시간 가격으로 정규화하고, 인스턴스 가격은 GPU 수로 나누며, Azure 예약 가격은 기간 총액을 8,760시간 또는 26,280시간으로 나눈다. 정규화 전 원문 값과 단위는 근거에 보관한다.
+
+### 가격 신선도
+
+가격 확인일은 수집 또는 수동 확인의 조회일이다. 확인일로부터 30일 이내는 '최신', 31~90일은 '확인 필요', 90일 초과는 '오래됨'으로 표시한다. 선택 조합의 머리글은 사용한 가격 중 가장 오래된 확인일을 표시한다.
+
+## Test Strategy
+
+**TDD Principle**: 각 하위 단계는 실패하는 테스트를 먼저 작성하고, 같은 테스트를 통과하는 최소 구현을 추가한다.
+
+| Test Type | Coverage Target | Purpose |
+| --- | --- | --- |
+| Unit(도메인) | 90% 이상 | 성능 지표, 파레토 선, 변경 등급, 자동 발행 조건, 신선도, 가격 비교 키 |
+| Unit(애플리케이션) | 90% 이상 | 성능 비교, 후보 분류, 시스템 발행, 현재 자료 묶음, 공급업체별 비교 |
+| Integration | 어댑터 80% 이상 | Artificial Analysis와 커넥터 25곳의 응답 fixture 계약, 단위 변환, 구조 검사, 캐시 헤더 |
+| Component | 주요 상태 | 성능 화면, 비교표, 신선도·새 버전 표지, 첫 방문 안내, 임원 요약 |
+| E2E | 핵심 흐름 | 성능 화면에서 모델을 조합에 적용, 새 버전 표지와 전환, 공급업체 가격으로 계산 |
+
+고정값 시험은 조사에서 확인한 실제 값을 사용한다. 예를 들어 gpt-oss-120b의 DeepInfra 가격은 입력 $0.037, 출력 $0.17(USD/1M)이고, API 응답의 `cents_per_input_token`을 USD/1M으로 변환한 값과 같아야 한다. 또한 Azure Standard_ND96isr_H100_v5 eastus 온디맨드 $98.32/시간은 GPU당 $12.29/시간이어야 한다.
+
+## Implementation Phases
+
+### 단계 구성
+
+| 단계 | 이름 | 핵심 결과 | 수행 시점 | 예상 시간 |
+| :-: | --- | --- | --- | :-: |
+| 1 | 화면 판단 오류 수정과 기본 접근성 | UX-2, UX-3, UX-6, UX-7, UX-8, UX-11, UX-22, UX-27 | 2C 단계 2 전 | 6~9시간 |
+| 2 | 모델 성능 스냅숏과 지표 | Artificial Analysis 도구, 모델 대응표, 지표 계산 | 2C 단계 2 전 | 8~12시간 |
+| 3 | 모델 성능 비교 화면 | 산점도, 파레토 선, 지표 표, 조합 적용 | 2C 단계 2 전 | 10~14시간 |
+| 4 | 첫 방문 안내와 승인 출력 | N-9, UX-19~21, N-7, UX-32, UX-29 | 2C 단계 2 전 또는 병행 | 10~14시간 |
+| 5 | 변경 등급과 자동 발행 | 분류 규칙, 자동 발행 정책, 가격 차원 확장 | 2C 단계 2 뒤 | 10~14시간 |
+| 6 | 현재 자료 묶음과 가격 화면 | 새 버전 표지, 신선도, 공급업체별 비교표, 결론 영향 | 2C 단계 3 뒤 | 14~20시간 |
+| 7 | 공급업체 수집 확장과 예약 실행 | 커넥터 25곳, 교차 검증, 출처 그룹별 Cron, 성능 스냅숏 자동 수집 | 2C 단계 4 뒤 | 20~28시간 |
+
+예상 합계는 78~111시간이다. 전체 순서는 2D 단계 1~4, 2C 단계 2, 2D 단계 5, 2C 단계 3, 2D 단계 6, 2C 단계 4(단계 5 병행), 2D 단계 7, 2C 단계 6~7이다.
+
+---
+
+### Phase 1: 화면 판단 오류 수정과 기본 접근성
+
+**Goal**: 잘못된 판단으로 이어질 수 있는 표시와 기본 접근성 결함을 수정한다.
+**Status**: Pending
+
+#### 1-1 결론 영향 표시와 필요 예산 범위(UX-3)
+
+**RED**
+
+- [ ] Test 1.1: `test/unit/presentation/components/assumption-list.test.tsx`. 열 이름이 '배포 방식 결론 변경'이고, 변화 폭이 있는 가정도 결론이 바뀌지 않으면 '변경 없음'으로 표시해야 한다.
+- [ ] Test 1.2: `test/unit/presentation/components/kpi-strip.test.tsx`. 필요 예산 카드가 가정 범위(최소~최대)를 표시해야 한다. 범위는 기존 민감도 결과에서 계산한다.
+
+**GREEN**
+
+- [ ] Task 1.3: 가정 표의 열 이름과 문구, 필요 예산 카드의 범위 표시를 추가한다.
+
+**REFACTOR**
+
+- [ ] Task 1.4: 보고서의 같은 표와 문구를 같은 뷰 모델로 통일한다.
+
+#### 1-2 하드웨어 비교의 추정값 분리와 결론 문장(UX-6, UX-7, UX-8)
+
+**RED**
+
+- [ ] Test 1.5: `test/unit/presentation/components/hardware-comparison-screen.test.tsx`. 추정 처리량 대안은 측정값 목록의 순위에 포함되지 않고 '추정값 대안' 구역에 표시되어야 한다. 화면 상단에 같은 등급 API와 최저 GPU의 비교 문장이 표시되어야 한다.
+- [ ] Test 1.6: 같은 파일. 모델과 측정 길이의 선택 값 전체가 조건 요약 줄에 표시되어야 한다.
+
+**GREEN**
+
+- [ ] Task 1.7: 목록을 측정값과 추정값으로 나누고, 결론 문장과 조건 요약 줄을 추가한다. 선택 상자의 최소 폭을 조정한다.
+
+**REFACTOR**
+
+- [ ] Task 1.8: 결론 문장 구성을 `hardware-screen-state`의 뷰 모델로 이동한다.
+
+#### 1-3 보고서 결론 통합, 그래프 선 이름, 404, 본문 바로가기(UX-2, UX-11, UX-22, UX-27)
+
+**RED**
+
+- [ ] Test 1.9: `test/unit/presentation/components/report-view.test.tsx`. 결론은 1개이고, 추천 조합과의 차이는 '추가 절감 기회'로 구분되며, 요약 표 금액은 천 달러 단위로 반올림되어야 한다.
+- [ ] Test 1.10: `test/unit/presentation/components/crossover-chart.test.tsx`. 선 이름의 세로 간격이 최소 간격 이상이어야 한다.
+- [ ] Test 1.11: `test/unit/presentation/components/app-shell.test.tsx`와 E2E. 첫 Tab 초점이 '본문으로 이동' 링크이고, 알 수 없는 경로는 한국어 404와 요약 화면 이동 버튼을 표시해야 한다.
+
+**GREEN**
+
+- [ ] Task 1.12: 보고서 결론 구성, 선 이름 배치, `not-found.tsx`, 본문 바로가기를 추가한다.
+
+**REFACTOR**
+
+- [ ] Task 1.13: 금액 반올림 규칙을 `format` 뷰 모델의 옵션으로 통일한다.
+
+#### Quality Gate
+
+- [ ] 품질 명령 11개 통과, 5개 해상도 캡처 검토
+- [ ] 기존 공유 링크와 저장 보고서가 오류 없이 열린다
+- [ ] 키보드만으로 본문 첫 버튼까지 Tab 2회 이하로 도달한다
+
+**Rollback**: 1-1~1-3의 커밋을 되돌린다. 계산 결과와 저장 형식은 바뀌지 않는다.
+
+---
+
+### Phase 2: 모델 성능 스냅숏과 지표
+
+**Goal**: Artificial Analysis 자료를 출처와 함께 번들 스냅숏으로 준비하고, 성능 지표를 도메인 규칙으로 계산한다.
+**Status**: Pending
+**선행 조건**: 사용자의 키 발급과 2-0 확인
+
+#### 2-0 이용 조건과 모델 대응표 확인(사용자 확인)
+
+- [ ] Task 2.0a: 사용자가 Data Platform Terms에서 저장, 공개 화면 표시, 출처 표시 조건을 확인한다. 공개 표시를 제한하면 F2의 대안(DB 저장과 서버 응답)으로 바꾸고, 단계 3의 화면 범위를 다시 확인한다.
+- [ ] Task 2.0b: 현재 모델 목록 34개와 Artificial Analysis slug의 대응표 초안을 작성하고, 사용자 확인을 받는다. 대응하지 않는 모델은 '성능 자료 없음'으로 둔다.
+
+#### 2-1 조회 어댑터와 스냅숏 스키마
+
+**RED**
+
+- [ ] Test 2.1: `test/integration/infrastructure/ingestion/artificial-analysis-connector.test.ts`. 저장한 응답 fixture에서 지수 3개, 벤치마크 7개, 속도, 첫 토큰 지연, 대표 가격을 읽고, 키가 없으면 오류 코드를 반환하며, 키 값이 오류 문구와 로그에 포함되지 않아야 한다.
+- [ ] Test 2.2: `test/unit/infrastructure/reference-data/model-performance-snapshot-schema.test.ts`. 필수 필드 누락, 음수, 범위 밖 지수, 중복 slug를 거부해야 한다.
+
+**GREEN**
+
+- [ ] Task 2.3: `ArtificialAnalysisConnector`(Node 전용, `server-only`), zod 스키마, `pnpm models:snapshot` CLI를 추가한다. CLI는 스냅숏 JSON과 요약(모델 수, 제외 사유, 조회일)을 생성한다.
+
+**REFACTOR**
+
+- [ ] Task 2.4: InferenceX 스냅숏 도구와 공통인 원문 해시, 조회 기록, 파일 쓰기를 공통 모듈로 추출한다.
+
+#### 2-2 성능 저장소와 모델 대응
+
+**RED**
+
+- [ ] Test 2.5: `test/unit/infrastructure/reference-data/json-model-performance-repository.test.ts`. 스냅숏 ID로 조회하고, ID가 없으면 최신을 반환하며, 대응표에 없는 모델은 빈 값을 반환해야 한다.
+
+**GREEN**
+
+- [ ] Task 2.6: `ModelPerformanceRepository` 포트와 번들 저장소, 대응표 파일을 추가하고, 구성 루트에 등록한다.
+
+**REFACTOR**
+
+- [ ] Task 2.7: 스냅숏 불러오기 목록을 스냅숏 ID 문자열 키로 고정한다(2C-H 7-3의 규칙과 같다).
+
+#### 2-3 성능 지표 도메인 규칙
+
+**RED**
+
+- [ ] Test 2.8: `test/unit/domain/services/model-performance.test.ts`. 업무 기준 혼합 단가, 요청 1건 비용, 품질 대비 비용, 응답 완료 시간, 파레토 선을 고정값으로 검증한다. 단가 0, 미산정, 속도 없음은 계산하지 않아야 한다.
+
+**GREEN**
+
+- [ ] Task 2.9: `src/domain/services/model-performance.ts`에 계산 함수를 추가한다. `Decimal`을 사용하고 외부 패키지를 가져오지 않는다.
+
+**REFACTOR**
+
+- [ ] Task 2.10: 기존 요청 1건당 비용 계산과 공통 부분을 정리하고, 같은 입력에서 같은 값을 반환하는지 확인한다.
+
+#### Quality Gate
+
+- [ ] 품질 명령 11개 통과
+- [ ] 키 값이 저장소, 번들, 로그, 테스트 fixture에 없다
+- [ ] 스냅숏의 조회일, 요청 주소, 응답 크기, 확인한 필드를 기록했다
+
+**Rollback**: 스냅숏 파일과 2-1~2-3의 커밋을 되돌린다. 기존 계산은 성능 자료를 사용하지 않으므로 영향이 없다.
+
+---
+
+### Phase 3: 모델 성능 비교 화면
+
+**Goal**: 모델 성능과 비용을 한 화면에서 비교하고, 선택한 모델을 업무별 조합에 적용한다(N-11).
+**Status**: Pending
+
+#### 3-1 성능 비교 유스케이스
+
+**RED**
+
+- [ ] Test 3.1: `test/unit/application/use-cases/compare-model-performance.test.ts`. 업무를 선택하면 모델별(공급업체별 가격이 있으면 공급업체별) 점, 파레토 여부, 선택 조합 포함 여부, 등급, 성능 자료 없음 목록을 반환해야 한다. 등급 간 역전(낮은 등급 모델의 지수가 높은 등급 모델보다 높음)을 정보 항목으로 반환해야 한다.
+
+**GREEN**
+
+- [ ] Task 3.2: `CompareModelPerformance`와 DTO를 추가한다.
+
+**REFACTOR**
+
+- [ ] Task 3.3: 모델 목록 화면과 공통인 가격 해석을 공통 함수로 추출한다.
+
+#### 3-2 산점도와 화면
+
+**RED**
+
+- [ ] Test 3.4: `test/unit/presentation/view-models/model-scatter-chart.test.ts`. 축, 점, 파레토 선, 등급 색, 선택 모델 강조, 정보 상자(지표, 가격 출처, 성능 출처와 조회일)의 설정을 검증한다.
+- [ ] Test 3.5: `test/unit/presentation/components/model-performance-screen.test.tsx`. 업무와 지수 선택, 표 정렬과 필터(공개 가중치, 공급업체), 표 보기 전환, 출처 링크, 벤치마크 제한 문구를 검증한다.
+
+**GREEN**
+
+- [ ] Task 3.6: `/models` 화면, 메뉴, 산점도(ECharts 산점도 모듈 동적 로드), 지표 표를 추가한다.
+
+**REFACTOR**
+
+- [ ] Task 3.7: 하드웨어 곡선 그래프와 공통인 ECharts 연결 코드를 정리하고, 동적 청크 증가량을 기록한다.
+
+#### 3-3 조합 적용, 자체 운영 지표, 캡처와 E2E
+
+**RED**
+
+- [ ] Test 3.8: E2E `model-performance.spec.ts`. 모델을 선택해 '업무별 조합에 적용'을 누르면 조합 화면에 반영되고, 공유 링크로 화면 상태가 복원되어야 한다.
+- [ ] Test 3.9: 같은 유스케이스 시험. 공개 가중치 모델이면서 InferenceX 측정이 있으면 자체 운영 품질 대비 비용을 반환해야 한다.
+
+**GREEN**
+
+- [ ] Task 3.10: 조합 적용 연결, 자체 운영 지표(하드웨어 비교 서비스 재사용), 공유 상태를 추가한다.
+
+**REFACTOR**
+
+- [ ] Task 3.11: `pnpm check:static`에 성능 화면의 ECharts 표지를 추가해 공개 초기 JS에 포함되지 않는지 검사한다.
+
+#### Quality Gate
+
+- [ ] 품질 명령 11개 통과, 5개 해상도 캡처 검토
+- [ ] 그래프 라이브러리가 공개 초기 JS에 포함되지 않는다
+- [ ] 모든 지표에 출처와 조회일이 표시된다
+
+**Rollback**: `/models` 화면과 메뉴의 커밋을 되돌린다. 시나리오 형식은 바뀌지 않는다.
+
+---
+
+### Phase 4: 첫 방문 안내와 승인 출력
+
+**Goal**: 첫 방문자가 자기 조건으로 계산을 시작하고, 승인자가 1쪽 요약을 제출할 수 있게 한다.
+**Status**: Pending
+
+#### 4-1 예시 조직 표지, 조건 안내, 용어 설명(N-9, UX-18, UX-19)
+
+**RED**
+
+- [ ] Test 4.1: `test/unit/presentation/components/decision-summary-screen.test.tsx`. 기본 시나리오이면 '예시 조직 기준' 표지와 3단계 안내가 표시되고, 사용자 입력이 있으면 표시되지 않아야 한다.
+- [ ] Test 4.2: `test/unit/presentation/components/term-tooltip.test.tsx`. 용어에 마우스를 올리거나 초점을 주면 설명이 표시되고, 키보드로 닫을 수 있어야 한다.
+
+**GREEN**
+
+- [ ] Task 4.3: 표지, 안내, 용어 설명 구성 요소와 용어 사전(`copy.ts`)을 추가한다. 계산 실행 ID와 워크북 셀 주소는 근거 창과 보고서 부록으로 이동한다.
+
+**REFACTOR**
+
+- [ ] Task 4.4: 용어 문구를 화면별 문구와 분리해 1곳에서 관리한다.
+
+#### 4-2 조합 격자 간소화와 실험 예시 값(UX-20, UX-21)
+
+**RED**
+
+- [ ] Test 4.5: `test/unit/presentation/components/mix-matrix.test.tsx`. 칸의 기본 표시는 금액과 표지만이고, 행별 최저 칸이 강조되며, 조작 안내가 격자 위에 있어야 한다.
+- [ ] Test 4.6: `test/unit/presentation/components/experiments-screen.test.tsx`. '예시 값으로 계산'을 누르면 예시 값이 적용되고, 결과에 '예시 값' 표지가 표시되어야 한다.
+
+**GREEN**
+
+- [ ] Task 4.7: 격자 칸의 상세 문구를 선택 시 표시로 바꾸고, 실험 예시 값 적용 버튼을 추가한다.
+
+**REFACTOR**
+
+- [ ] Task 4.8: 예시 값의 원본을 실험 입력 스키마의 예시 값과 같은 곳에서 읽도록 정리한다.
+
+#### 4-3 임원 요약 1쪽, 발표 보기, 글자 크기(N-7, UX-32, UX-29)
+
+**RED**
+
+- [ ] Test 4.9: `test/unit/presentation/components/report-brief.test.tsx`. 결론, 필요 예산, 절감액, 조건부 사유, 확정에 필요한 항목, 가격 확인일을 표시하고, 인쇄 스타일에서 A4 1쪽 높이를 넘지 않아야 한다.
+- [ ] Test 4.10: 발표 보기에서 결론, 필요 예산, 절감액, 결론이 달라지는 조건 4개만 큰 글자로 표시해야 한다.
+
+**GREEN**
+
+- [ ] Task 4.11: `/report/brief` 화면과 인쇄 스타일, 발표 보기의 배치, 본문 최소 글자 크기 13px을 적용한다.
+
+**REFACTOR**
+
+- [ ] Task 4.12: 보고서와 임원 요약이 같은 보고서 읽기 모델을 사용하도록 정리한다.
+
+#### Quality Gate
+
+- [ ] 품질 명령 11개 통과, 5개 해상도 캡처와 인쇄 미리보기 캡처 검토
+- [ ] 기존 공유 링크, 저장 보고서, 공개 링크가 오류 없이 열린다
+
+**Rollback**: 4-1~4-3의 커밋을 되돌린다. 저장 형식은 바뀌지 않는다.
+
+---
+
+### Phase 5: 변경 등급과 자동 발행
+
+**Goal**: 수집 후보를 변경 등급으로 분류하고, 허용된 출처의 등급 A 변경을 시스템 정책으로 발행한다. 가격 항목의 비교 차원을 확장한다.
+**Status**: Pending
+**선행 조건**: 2C 단계 2 완료(변경 세트, 검증, 승인, 발행, 철회)
+
+#### 5-1 가격 비교 차원 확장
+
+**RED**
+
+- [ ] Test 5.1: `test/unit/domain/value-objects/vendor-price-key.test.ts`. 공급업체, 채널, 양자화, 서비스 등급, 리전, 가격 종류 중 하나라도 다르면 다른 키여야 하고, 기존 가격 개정은 기본 차원(직판, 표준, 목록가)으로 읽혀야 한다.
+- [ ] Test 5.2: DB 통합 시험. 새 마이그레이션이 기존 2B·2C 자료에 적용되고, 기존 릴리스의 내용 해시가 바뀌지 않아야 한다.
+
+**GREEN**
+
+- [ ] Task 5.3: `VendorPriceKey`와 가격 개정의 선택 차원 열, 마이그레이션을 추가한다.
+
+**REFACTOR**
+
+- [ ] Task 5.4: 가격 선택 규칙(`price-selection`)이 새 키를 사용하도록 정리한다.
+
+#### 5-2 변경 등급 분류
+
+**RED**
+
+- [ ] Test 5.5: `test/unit/domain/policies/change-classification.test.ts`. 도메인 규칙 표의 변경 종류 11개와 경계값(5%, 30%, 20%, 연속 3회, 3배)을 검증한다.
+
+**GREEN**
+
+- [ ] Task 5.6: `ChangeClassification`, `ChangeDetectionPolicy`, `ClassifyCandidates`를 추가하고, 2C의 검증 단계 뒤에 분류를 연결한다.
+
+**REFACTOR**
+
+- [ ] Task 5.7: 2C의 급변 경고(30%)를 같은 정책 값으로 통일한다.
+
+#### 5-3 자동 발행 정책과 기록
+
+**RED**
+
+- [ ] Test 5.8: `test/unit/application/use-cases/auto-publish-change-set.test.ts`. 출처 허용이 없거나, 등급 B·C가 섞이거나, 조직 범위이면 발행하지 않아야 한다. 발행하면 승인자는 시스템 정책이고, 내용 해시가 검증·승인·발행에서 같으며, 동시 발행은 409여야 한다.
+- [ ] Test 5.9: 같은 파일. 자동 발행 뒤 철회하면 이전 버전으로 복귀해야 한다.
+
+**GREEN**
+
+- [ ] Task 5.10: `AutoPublishPolicy`, `AutoPublishChangeSet`, 출처 설정의 `autoPublish`(기본 false), 감사 기록의 시스템 승인자를 추가한다.
+
+**REFACTOR**
+
+- [ ] Task 5.11: 2C 발행 유스케이스와 중복된 검사를 제거하고, 같은 유스케이스를 호출하도록 정리한다.
+
+#### Quality Gate
+
+- [ ] 품질 명령 11개 통과
+- [ ] 마이그레이션을 기존 자료에 적용하고, 롤백과 불변 조건을 확인했다
+- [ ] 자동 발행 기본값이 끔인지 운영 설정에서 확인했다
+
+**Rollback**: 5-1~5-3의 커밋을 되돌리고, 마이그레이션은 되돌림 스크립트로 열을 제거한다. 자동 발행 기록이 있으면 철회 뒤 되돌린다.
+
+---
+
+### Phase 6: 현재 자료 묶음과 가격 화면
+
+**Goal**: 발행한 자료를 배포 없이 화면에 반영하고, 새 버전과 가격 신선도, 공급업체별 가격을 표시한다.
+**Status**: Pending
+**선행 조건**: 2C 단계 3 완료(HTTP 기준정보, 형식 5, 가격 변경 알림)
+
+#### 6-1 현재 자료 묶음과 캐시
+
+**RED**
+
+- [ ] Test 6.1: `test/unit/application/use-cases/resolve-current-data-bundle.test.ts`. 가격 릴리스, 성능 스냅숏, GPU 가격 목록, 환율 개정, 모델 성능 스냅숏의 ID를 반환하고, DB 장애 때 실제 사용한 대체 버전을 표시해야 한다.
+- [ ] Test 6.2: HTTP 통합 시험. 응답 헤더가 `s-maxage=60`과 `stale-while-revalidate`를 포함해야 한다.
+
+**GREEN**
+
+- [ ] Task 6.3: `ResolveCurrentDataBundle`과 `/api/catalog/current` 응답 확장, `HttpCurrentDataRepository`를 추가한다.
+
+**REFACTOR**
+
+- [ ] Task 6.4: 2C의 현재 버전 해석과 중복된 코드를 정리한다.
+
+#### 6-2 새 버전 표지와 전환
+
+**RED**
+
+- [ ] Test 6.5: `test/unit/presentation/state/current-data-watch.test.tsx`. 창 포커스 복귀와 10분 간격에 조회하고, ID가 바뀌면 표지를 표시하며, 사용자가 전환을 선택할 때만 새 버전을 적용해야 한다. 입력은 자동으로 바뀌지 않아야 한다.
+
+**GREEN**
+
+- [ ] Task 6.6: 머리글의 새 버전 표지와 전환 확인 창(2C의 기존 창 재사용)을 추가한다.
+
+**REFACTOR**
+
+- [ ] Task 6.7: 조회 주기와 캐시 시간을 설정 값 1곳에서 관리한다.
+
+#### 6-3 신선도, 공급업체별 비교표, 결론 영향
+
+**RED**
+
+- [ ] Test 6.8: `test/unit/domain/services/price-freshness.test.ts`. 30일, 31일, 90일, 91일의 경계를 검증한다.
+- [ ] Test 6.9: `test/unit/application/use-cases/compare-vendor-prices.test.ts`. 같은 모델의 공급업체별 행을 비교 키로 구분하고, 최저가와 현재 계산 가격을 표시하며, 집계기 기준 가격을 구분해야 한다.
+- [ ] Test 6.10: `test/unit/presentation/components/context-bar.test.tsx`. 선택 조합에 영향을 주는 가격 변경 건수와 변경 전후 누적 비용, 결론 변경 여부를 표시해야 한다.
+
+**GREEN**
+
+- [ ] Task 6.11: `PriceFreshness`, `CompareVendorPrices`, 모델·가격 목록의 비교표·신선도·검색·정렬, 머리글의 결론 영향 표시를 추가한다. 비교표의 행에서 '이 공급업체 가격으로 계산'을 선택할 수 있다.
+
+**REFACTOR**
+
+- [ ] Task 6.12: 모델 성능 화면과 비교표가 같은 가격 해석을 사용하도록 정리한다.
+
+#### Quality Gate
+
+- [ ] 품질 명령 11개 통과, 5개 해상도 캡처 검토
+- [ ] 배포 없이 발행한 가격이 새 화면에 반영되고, 열린 화면에 표지가 표시되는 것을 미리보기 배포에서 확인했다
+- [ ] 저장 개정본과 공유 링크의 계산 결과가 바뀌지 않는다
+
+**Rollback**: 6-1~6-3의 커밋을 되돌린다. 응답 확장은 필드 추가이므로 기존 클라이언트가 계속 동작한다.
+
+---
+
+### Phase 7: 공급업체 수집 확장과 예약 실행
+
+**Goal**: 추론 API와 GPU 임대 가격을 공급업체별로 수집하고, 집계기로 교차 검증하며, 출처 그룹별 예약 작업으로 실행한다.
+**Status**: Pending
+**선행 조건**: 2C 단계 4의 4-1, 4-5, 4-6 완료, 예약 작업 추가의 사용자 승인
+
+#### 7-1 커넥터 계약과 등록부
+
+**RED**
+
+- [ ] Test 7.1: `test/unit/application/ports/source-connector-contract.test.ts`. 공통 계약 시험 틀이 `fetchPage`, `normalize`, `validateStructure`의 규칙(외부 통신만, 원문에 없는 값 생성 금지, 구조 실패 시 후보 없음)을 검증해야 한다.
+
+**GREEN**
+
+- [ ] Task 7.2: `SourceConnector` 계약, `SourceRegistry`, 공통 계약 시험 틀을 추가한다.
+
+**REFACTOR**
+
+- [ ] Task 7.3: 2C 단계 4의 OpenRouter·AWS·Azure·HTML 어댑터를 같은 계약으로 정리한다.
+
+#### 7-2 추론 API 1차 출처 12곳
+
+**RED**
+
+- [ ] Test 7.4: `test/integration/infrastructure/ingestion/inference-connectors.test.ts`. 공급업체마다 저장한 fixture로 단위 변환(센트/토큰, 0.0001 USD/1M 정수, 1K 토큰, USD/토큰 문자열), 서비스 등급, 양자화 변형, 깨진 Markdown 표의 행 수 검증을 시험한다.
+
+**GREEN**
+
+- [ ] Task 7.5: AWS Bedrock, Azure AI Foundry, OCI, DeepInfra, Novita, Cerebras, SambaNova, OpenAI, Anthropic, Google Gemini, xAI, Cloudflare 커넥터를 추가한다.
+
+**REFACTOR**
+
+- [ ] Task 7.6: Markdown 표 파서와 단위 변환을 공통 모듈로 추출한다.
+
+#### 7-3 GPU 임대 출처 13곳
+
+**RED**
+
+- [ ] Test 7.7: `test/integration/infrastructure/ingestion/gpu-rental-connectors.test.ts`. 인스턴스당 가격의 GPU 수 환산, Azure 예약 기간 총액의 시간 환산, 주문 불가 리전 표시(Vultr), 프로모션 표기, 'Contact sales' 제외, 목록가 표시를 시험한다.
+
+**GREEN**
+
+- [ ] Task 7.8: OCI, Azure, AWS, Verda, Vultr, CoreWeave, Nebius, Crusoe, DigitalOcean, Hyperstack, Hot Aisle, Google Cloud, RunPod(HTML) 커넥터를 추가하고, GPU 가격 목록을 DB 발행 흐름에 연결한다.
+
+**REFACTOR**
+
+- [ ] Task 7.9: 기본 가격 규칙(E8)을 Neocloud와 CSP로 나눈 중앙값으로 계산하는 선택을 가격 선택 규칙에 추가하고, 기존 규칙과의 차이를 기록한다. 기본값 변경은 사용자 확인 뒤 적용한다.
+
+#### 7-4 집계기 교차 검증, 성능 스냅숏 자동 수집, 예약 작업
+
+**RED**
+
+- [ ] Test 7.10: `test/unit/application/use-cases/cross-check-aggregators.test.ts`. 1차 값과 집계기 값의 차이가 20%를 넘으면 경고를 만들고, 1차 출처가 없는 공급업체는 집계기 2곳 이상이 일치할 때만 '집계기 기준 가격'을 만들며, 집계기 값으로 발행 후보를 만들지 않아야 한다.
+- [ ] Test 7.11: Cron Route 통합 시험. 출처 그룹별 작업이 인증, 일일 중복 방지, 300초 예산, 부분 실패 뒤 포인터 유지를 처리해야 한다.
+
+**GREEN**
+
+- [ ] Task 7.12: OpenRouter, models.dev, LiteLLM, Shadeform 교차 검증 어댑터, Artificial Analysis 예약 수집, `vercel.json`의 출처 그룹별 예약 작업을 추가한다.
+
+**REFACTOR**
+
+- [ ] Task 7.13: 출처 그룹과 시각 설정을 1곳에서 관리하고, 운영 절차 문서(`docs/operations/`)에 수집 실패 복구와 출처 추가 절차를 기록한다.
+
+#### Quality Gate
+
+- [ ] 품질 명령 11개 통과
+- [ ] 커넥터 25곳의 fixture 계약 시험이 통과한다
+- [ ] 미리보기 배포에서 예약 작업 1회를 수동 실행해 후보, 등급, 교차 검증 결과를 확인했다
+- [ ] Neon compute 사용량과 저장 용량을 측정해 기록했다
+
+**Rollback**: 예약 작업을 `vercel.json`에서 제거하고, 7-1~7-4의 커밋을 되돌린다. 발행한 자료는 철회로 이전 버전에 복귀한다.
+
+---
+
+## Risk Assessment
+
+| Risk | Probability | Impact | Mitigation |
+| --- | :-: | :-: | --- |
+| Artificial Analysis 약관이 공개 화면 표시나 저장을 제한한다 | Med | High | 2-0에서 먼저 확인하고, 제한이 있으면 DB 저장과 서버 응답으로 바꾸거나 화면 범위를 줄인다 |
+| 비공식 경로(AWS 콘솔용 파일, Verda API, Shadeform)가 예고 없이 바뀐다 | Med | Med | 구조 검사 실패를 '구조 이상'으로 처리하고 이전 값을 유지한다. 교차 검증으로 변경을 감지한다 |
+| HTML 파서가 페이지 개편 뒤 잘못된 값을 넣는다 | Med | High | 기대 GPU 목록, 값 범위, 행 수 검증을 적용하고, 등급 C 이상은 사람이 승인한다 |
+| 자동 발행이 잘못된 값을 발행한다 | Low | High | 등급 A와 출처 허용만 대상으로 하고, 대량 변경 규칙과 철회를 적용한다. 기본값은 끔이다 |
+| Neon Free 용량과 compute 한도를 넘는다 | Med | Med | 내용 해시가 같으면 원문을 다시 저장하지 않고, 60초 캐시를 적용하며, 단계 7에서 실측한다 |
+| 공급업체 약관의 자동 수집 조항이 확인되지 않았다 | Med | Med | 하루 1회 1~2요청으로 제한하고, 조항을 확인한 공급업체만 자동 수집 허용 목록에 둔다 |
+| 2C와 2D의 단계가 번갈아 진행되어 기록이 흩어진다 | Med | Low | 단계 구성 표의 전체 순서를 두 계획과 HANDOVER에 같은 내용으로 기록한다 |
+
+## Rollback Strategy
+
+각 단계의 Rollback 항목을 따른다. 공통 원칙은 다음과 같다. 먼저 저장 형식과 계산 결과를 바꾸지 않는 변경을 우선한다. 다음으로 DB 변경은 열 추가만 하고, 되돌림 스크립트를 함께 작성한다. 마지막으로 발행한 자료는 삭제하지 않고 철회로 이전 버전에 복귀한다.
+
+## Progress Tracking
+
+- Phase 1: 0%
+- Phase 2: 0%
+- Phase 3: 0%
+- Phase 4: 0%
+- Phase 5: 0%
+- Phase 6: 0%
+- Phase 7: 0%
+
+Overall: 0%(예상 시간 기준, 전체 78~111시간)
+
+## Notes & Learnings
+
+- 2026-09-30 계획 작성: 조사 4건(추론 API 가격, GPU 임대 가격, 파이프라인과 동적 반영, 관점별 UX 검토)과 Artificial Analysis API 문서 확인 결과를 근거로 작성했다. 사용자는 결정 항목 E1~E14의 권장안 전체와 새 계획 문서(2D) 형식을 선택했고, Artificial Analysis 키는 계획 승인 뒤 발급하기로 했다.
+- 2026-09-30 계획 승인: 사용자가 2D 계획과 F1~F4의 권장안을 승인했다. 따라서 작업 브랜치 `codex/phase2c-data-integration`을 계속 사용하고(F1), 2C 계획, HANDOVER, AGENTS.md에 2D 삽입과 변경 결정을 기록했다.
