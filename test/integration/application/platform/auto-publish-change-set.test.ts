@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { ChangeInput, ChangeSetDto } from '@/application/platform/dtos/change-sets'
 import type { RequestContext } from '@/application/platform/request-context'
@@ -172,6 +173,30 @@ describe('변경 등급 A의 자동 발행(2D 단계 5)', () => {
     firstReleaseId = await publishFirst()
   })
   afterEach(async () => fixture.database.close())
+
+  it('0010의 검사 조건은 2C의 사용자 승인·발행·감사 자료가 있는 DB에 다시 적용해도 통과한다', async () => {
+    // Arrange: 첫 수동 발행으로 사용자 승인, 발행, 가격 개정, 감사 기록이 있다
+    const statements = readFileSync('drizzle/0010_auto_publish_policy.sql', 'utf8')
+      .split('--> statement-breakpoint')
+      .map((statement) => statement.trim())
+      .filter((statement) => /^ALTER TABLE "\w+" ADD CONSTRAINT/.test(statement))
+    const counts = await fixture.database.client.query<{ approvals: number; manifests: number }>(
+      `select (select count(*)::int from catalog_approvals) as approvals,
+        (select count(*)::int from catalog_release_manifests where source='publication') as manifests`,
+    )
+
+    // Act: 검사 조건을 제거한 뒤 다시 추가하면 PostgreSQL이 기존 행을 모두 검사한다
+    for (const statement of statements) {
+      const [, table, name] = /^ALTER TABLE "(\w+)" ADD CONSTRAINT "(\w+)"/.exec(statement)!
+      await fixture.database.client.exec(
+        `ALTER TABLE "${table}" DROP CONSTRAINT "${name}"; ${statement}`,
+      )
+    }
+
+    // Assert
+    expect(statements).toHaveLength(5)
+    expect(counts.rows[0]).toEqual({ approvals: 1, manifests: 1 })
+  })
 
   it('출처의 자동 발행 기본값은 꺼져 있고, 허용하지 않은 출처의 A 변경은 발행하지 않는다', async () => {
     // Arrange
