@@ -797,7 +797,7 @@ export const COPY = {
         '기본 환율은 새 견적의 기본값이다. 따라서 기본 환율을 바꿔도 저장한 견적과 승인한 예산의 적용 환율은 바뀌지 않는다.',
       noDefault: '기본 환율이 없다. 새 견적은 기준정보 환율을 사용한다.',
       currentDefault: (label: string, note: string) => `현재 기본 환율은 ${label}이다.${note}`,
-      staleNote: ' 기준일이 7일보다 오래되었으므로, 최신 환율로 바꿀지 확인한다.',
+      staleNote: ' 기준일이 7일보다 오래되었으므로, 새 ECB 환율로 바꿀지 확인한다.',
       publicFailed: '공개 ECB 환율을 불러오지 못했다. 조직 수동 기준만 선택할 수 있다.',
       defaultLabel: '기본 환율',
       none: '기본 환율 없음(기준정보 환율)',
