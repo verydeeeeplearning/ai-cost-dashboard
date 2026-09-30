@@ -2,8 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import {
   defaultRentalUnit,
+  publicMediansByVendorType,
   referenceFallbackAvailable,
   selectHardwarePrice,
+  vendorTypeOf,
   type GpuPriceEntry,
 } from '@/domain/services/gpu-price-selection'
 import { captureError } from '../../../support/capture-error'
@@ -145,6 +147,82 @@ describe('selectHardwarePrice', () => {
 
     // Assert
     expect(error).toBeInstanceOf(InvalidInputError)
+  })
+})
+
+describe('공급업체 구분별 중앙값(2D 7-9, E8)', () => {
+  // CSP 온디맨드는 AWS 14, Azure 10, Google 12이고, Neocloud 온디맨드는 6, 7, 8, 9다.
+  const SPLIT: readonly GpuPriceEntry[] = [
+    entry({ id: 'aws', provider: 'AWS', hourlyPerGpu: d('14') }),
+    entry({ id: 'azure', provider: 'Microsoft Azure', hourlyPerGpu: d('10') }),
+    entry({ id: 'google', provider: 'Google Cloud', hourlyPerGpu: d('12') }),
+    entry({ id: 'n6', provider: 'Nebius', hourlyPerGpu: d('6') }),
+    entry({ id: 'n7', provider: 'Lambda', hourlyPerGpu: d('7') }),
+    entry({ id: 'n8', provider: 'Crusoe', hourlyPerGpu: d('8') }),
+    entry({ id: 'n9', provider: 'Verda', hourlyPerGpu: d('9') }),
+    entry({ id: 'marked', provider: 'Other', vendorType: 'csp', hourlyPerGpu: d('20') }),
+  ]
+
+  it('공급업체 구분은 항목의 구분을 먼저 사용하고, 없으면 공급업체 이름으로 판단한다', () => {
+    // Act and Assert
+    expect(vendorTypeOf({ provider: 'Oracle OCI' })).toBe('csp')
+    expect(vendorTypeOf({ provider: 'RunPod' })).toBe('neocloud')
+    expect(vendorTypeOf({ provider: 'RunPod', vendorType: 'csp' })).toBe('csp')
+  })
+
+  it('중앙값 범위를 지정하면 해당 구분의 공개 온디맨드 가격만으로 중앙값을 계산하고, 기본값은 전체다', () => {
+    // Act
+    const all = selectHardwarePrice(SPLIT, { hardwareId: 'b200', allowReference: false })
+    const csp = selectHardwarePrice(SPLIT, {
+      hardwareId: 'b200',
+      allowReference: false,
+      medianScope: 'csp',
+    })
+    const neocloud = selectHardwarePrice(SPLIT, {
+      hardwareId: 'b200',
+      allowReference: false,
+      medianScope: 'neocloud',
+    })
+
+    // Assert
+    expect(all?.entryId).toBe('n9')
+    expect(csp?.entryId).toBe('google')
+    expect(neocloud?.entryId).toBe('n7')
+  })
+
+  it('지정한 구분에 공개 온디맨드 가격이 없으면, 공개 가격이 없는 경우와 같이 처리한다', () => {
+    // Arrange
+    const neocloudOnly = [...ENTRIES]
+
+    // Act
+    const csp = selectHardwarePrice(neocloudOnly, {
+      hardwareId: 'b200',
+      allowReference: true,
+      medianScope: 'csp',
+    })
+    const withoutReference = selectHardwarePrice(neocloudOnly, {
+      hardwareId: 'b200',
+      allowReference: false,
+      medianScope: 'csp',
+    })
+
+    // Assert
+    expect(csp?.rule).toBe('reference_estimate')
+    expect(withoutReference).toBeUndefined()
+  })
+
+  it('하드웨어별 전체·CSP·Neocloud 중앙값 항목을 함께 계산한다', () => {
+    // Act
+    const medians = publicMediansByVendorType(SPLIT, 'b200')
+    const none = publicMediansByVendorType(SPLIT, 'mi355x')
+
+    // Assert
+    expect({
+      all: medians.all?.id,
+      csp: medians.csp?.id,
+      neocloud: medians.neocloud?.id,
+    }).toEqual({ all: 'n9', csp: 'google', neocloud: 'n7' })
+    expect(none).toEqual({ all: undefined, csp: undefined, neocloud: undefined })
   })
 })
 

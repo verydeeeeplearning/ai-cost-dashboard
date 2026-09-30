@@ -47,6 +47,7 @@ import {
   createBundledModelPerformanceRepository,
 } from '@/infrastructure/reference-data/bundled-benchmarks'
 import { HttpBenchmarkRepository } from '@/infrastructure/reference-data/http-benchmark-repository'
+import { HttpGpuPriceCatalogRepository } from '@/infrastructure/reference-data/http-gpu-price-catalog-repository'
 import {
   BundledCompanionData,
   BundledCurrentData,
@@ -136,7 +137,12 @@ export function createContainer(options: ContainerOptions = {}): Container {
   const candidates = createBundledCandidateRepository()
   // 하드웨어 대안이 있는 시나리오만 벤치마크 스냅숏을 불러온다. 하드웨어 대안이 없으면, 스냅숏을 조회하지 않는다.
   const dependencies = { referenceData, hasher: new Sha256Hasher(), benchmarks, candidates }
-  const prices = createBundledGpuPriceRepository()
+  const bundledPrices = createBundledGpuPriceRepository()
+  // HTTP 배포는 공개 발행 릴리스의 GPU 시간 가격으로 만든 가격 목록(K5)도 읽는다(2D 7-3).
+  const prices =
+    httpCurrent === null
+      ? bundledPrices
+      : new HttpGpuPriceCatalogRepository(fetchJson, httpCurrent, bundledPrices)
   const performance = createBundledModelPerformanceRepository()
   const bundledCurrent = new BundledCurrentData(bundledReleases, new BundledCompanionData())
   const scenarios = new LocalStorageScenarioRepository(
@@ -191,7 +197,7 @@ export function createContainer(options: ContainerOptions = {}): Container {
       fallback: {
         referenceData: bundledReleases,
         benchmarks: bundledBenchmarks,
-        gpuPrices: prices,
+        gpuPrices: bundledPrices,
         modelPerformance: performance,
       },
     }),

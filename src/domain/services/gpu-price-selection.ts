@@ -22,6 +22,24 @@ export interface GpuPriceEntry {
   readonly sourceRef: string
   readonly asOf: string
   readonly note?: string
+  /** 공급업체 구분이다. 생략하면 공급업체 이름으로 판단한다(vendorTypeOf). */
+  readonly vendorType?: GpuVendorType
+}
+
+/** 대형 클라우드(CSP)와 GPU 전문 클라우드(Neocloud)의 구분이다(E8). */
+export type GpuVendorType = 'csp' | 'neocloud'
+
+/** 대형 클라우드로 구분하는 공급업체 이름이다. */
+const CSP_PROVIDERS: ReadonlySet<string> = new Set([
+  'AWS',
+  'Microsoft Azure',
+  'Google Cloud',
+  'Oracle OCI',
+])
+
+/** 가격 항목의 공급업체 구분이다. 항목에 구분이 없으면 공급업체 이름으로 판단한다. */
+export function vendorTypeOf(entry: Pick<GpuPriceEntry, 'provider' | 'vendorType'>): GpuVendorType {
+  return entry.vendorType ?? (CSP_PROVIDERS.has(entry.provider) ? 'csp' : 'neocloud')
 }
 
 export interface HardwarePriceQuery {
@@ -32,7 +50,12 @@ export interface HardwarePriceQuery {
   readonly entryId?: string
   /** 사용자가 참고 추정가 적용을 선택했으면, true다(H4). */
   readonly allowReference: boolean
+  /** 중앙값을 계산하는 공급업체 범위다(E8). 생략하면 전체(all)다. */
+  readonly medianScope?: MedianScope
 }
+
+/** 공개 온디맨드 가격의 중앙값을 계산하는 공급업체 범위다. all은 CSP와 Neocloud를 함께 계산한다. */
+export type MedianScope = 'all' | GpuVendorType
 
 export type PriceRule = 'org_quote' | 'chosen_entry' | 'public_median' | 'reference_estimate'
 
@@ -46,7 +69,9 @@ export interface HardwarePriceSelection {
 /**
  * 하드웨어의 GPU 가격을 선택한다. 순서는 조직 견적, 사용자가 선택한 공개 가격 항목, 공개 온디맨드 가격의 중앙값 항목,
  * 참고 추정가(사용자가 허용한 경우만)다(D4, H4). 중앙값은 실제 공개 항목 1개를 가리키도록, 항목 수가 짝수이면, 중앙의
- * 항목 2개 중 낮은 쪽을 사용한다. 선택할 가격이 없으면, 결과가 없고, 화면은 '가격 입력 필요'로 표시한다.
+ * 항목 2개 중 낮은 쪽을 사용한다. 중앙값 범위(medianScope)를 CSP 또는 Neocloud로 지정하면, 해당 구분의 항목만으로
+ * 중앙값을 계산하고, 해당 구분에 항목이 없으면 공개 가격이 없는 경우와 같이 처리한다(E8). 선택할 가격이 없으면, 결과가
+ * 없고, 화면은 '가격 입력 필요'로 표시한다.
  */
 export function selectHardwarePrice(
   entries: readonly GpuPriceEntry[],
@@ -69,10 +94,7 @@ export function selectHardwarePrice(
     }
     return selectionOf('chosen_entry', chosen)
   }
-  const onDemand = publicOnDemandOf(entries, query.hardwareId).toSorted((left, right) =>
-    left.hourlyPerGpu.compare(right.hourlyPerGpu),
-  )
-  const median = onDemand[Math.floor((onDemand.length - 1) / 2)]
+  const median = publicMedianOf(entries, query.hardwareId, query.medianScope ?? 'all')
   if (median !== undefined) {
     return selectionOf('public_median', median)
   }
@@ -94,6 +116,32 @@ export function referenceFallbackAvailable(
     publicOnDemandOf(entries, hardwareId).length === 0 &&
     referenceOf(entries, hardwareId) !== undefined
   )
+}
+
+/**
+ * 하드웨어의 공개 온디맨드 가격 중앙값 항목을 전체, CSP, Neocloud 범위별로 계산한다(E8). 범위에 항목이 없으면
+ * undefined다. 기본 가격 규칙을 바꾸기 전에 범위별 차이를 비교하는 데 사용한다.
+ */
+export function publicMediansByVendorType(
+  entries: readonly GpuPriceEntry[],
+  hardwareId: string,
+): Readonly<Record<MedianScope, GpuPriceEntry | undefined>> {
+  return {
+    all: publicMedianOf(entries, hardwareId, 'all'),
+    csp: publicMedianOf(entries, hardwareId, 'csp'),
+    neocloud: publicMedianOf(entries, hardwareId, 'neocloud'),
+  }
+}
+
+function publicMedianOf(
+  entries: readonly GpuPriceEntry[],
+  hardwareId: string,
+  scope: MedianScope,
+): GpuPriceEntry | undefined {
+  const onDemand = publicOnDemandOf(entries, hardwareId)
+    .filter((entry) => scope === 'all' || vendorTypeOf(entry) === scope)
+    .toSorted((left, right) => left.hourlyPerGpu.compare(right.hourlyPerGpu))
+  return onDemand[Math.floor((onDemand.length - 1) / 2)]
 }
 
 function publicOnDemandOf(entries: readonly GpuPriceEntry[], hardwareId: string): GpuPriceEntry[] {

@@ -126,7 +126,7 @@ function entryOf(
         market: { vendorChannel: 'csp_managed', serviceTier: parts.serviceTier },
         ...(context === null ? { sourceIssues: [CONDITION_UNKNOWN] } : {}),
         values: priceRowValues({
-          provider: 'Oracle Cloud',
+          provider: 'Oracle OCI',
           channel: 'oci_generative_ai',
           modelId: parts.model,
           dimension: parts.dimension,

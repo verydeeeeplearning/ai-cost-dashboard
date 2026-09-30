@@ -55,7 +55,7 @@ describe('GPU 임대 공개 가격 커넥터(2D 7-3, Test 7.7)', () => {
     expect(offersOf(rows, 'mi355x')).toEqual([['', '', '8.6']])
     expect(rowOf(rows, 'h100')).toMatchObject({
       market: { vendorChannel: 'direct', priceKind: 'list' },
-      values: { provider: 'Oracle Cloud', channel: 'oci_compute', dimension: 'gpu_hour' },
+      values: { provider: 'Oracle OCI', channel: 'oci_compute', dimension: 'gpu_hour' },
     })
     expect(skipped.map(({ code }) => code)).toContain('PRICE_TYPE_NOT_SUPPORTED')
     expect(noBlocking(rows)).toBe(true)

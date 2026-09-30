@@ -508,7 +508,7 @@ describe('OCI Generative AI 가격 목록(2D 7-2, Test 7.4)', () => {
     ])
     expect(rowOf(rows, 'gpt-oss-120b', 'input_token')).toMatchObject({
       market: { vendorChannel: 'csp_managed' },
-      values: { provider: 'Oracle Cloud', channel: 'oci_generative_ai', currency: 'USD' },
+      values: { provider: 'Oracle OCI', channel: 'oci_generative_ai', currency: 'USD' },
     })
     expect(conditionsOf(select(rows, 'Gemini 2.5 Pro', 'input_token'))).toEqual([
       ['', '200000', '', '', '1.25'],

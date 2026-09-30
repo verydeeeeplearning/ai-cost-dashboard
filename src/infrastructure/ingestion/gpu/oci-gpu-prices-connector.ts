@@ -63,7 +63,7 @@ export class OciGpuPricesConnector implements SourceConnector {
       const partNumber = typeof item.partNumber === 'string' ? item.partNumber : ''
       offers.add(
         gpuRentalRow({
-          provider: 'Oracle Cloud',
+          provider: 'Oracle OCI',
           channel: 'oci_compute',
           hardwareId,
           product: partNumber,

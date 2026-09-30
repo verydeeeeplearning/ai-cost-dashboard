@@ -186,7 +186,7 @@ export function catalogManagementRoute(id: CatalogManagementRouteId): RouteHandl
 }
 
 let benchmarkRoutes: ReturnType<typeof createBenchmarkRoutes> | null = null
-/** 발행 성능 곡선의 조회·선택·스냅숏 경로(K1~K4)의 구성이다. DB가 없으면 경로가 503을 반환한다. */
+/** 발행 성능 곡선의 조회·선택·스냅숏 경로(K1~K4)와 GPU 가격 목록 경로(K5)의 구성이다. DB가 없으면 경로가 503을 반환한다. */
 export function benchmarkRoute(id: BenchmarkRouteId): RouteHandler {
   return (request, context) => {
     if (benchmarkRoutes === null) {
@@ -195,6 +195,7 @@ export function benchmarkRoute(id: BenchmarkRouteId): RouteHandler {
       benchmarkRoutes = createBenchmarkRoutes({
         routes: container.routes,
         snapshots: container.releaseBenchmarks ?? { document: unavailable },
+        gpuPrices: container.releaseGpuPrices ?? { document: unavailable },
         reader: database.ok
           ? new DbPublishedBenchmarkReader(database.db)
           : {

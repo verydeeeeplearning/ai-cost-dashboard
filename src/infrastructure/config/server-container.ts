@@ -32,6 +32,7 @@ import {
 } from '@/infrastructure/reference-data/bundled-benchmarks'
 import { BundledCompanionData } from '@/infrastructure/reference-data/current-data'
 import { ReleaseBenchmarkRepository } from '@/infrastructure/reference-data/release-benchmark-snapshots'
+import { ReleaseGpuPriceCatalogs } from '@/infrastructure/reference-data/release-gpu-price-catalogs'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
 
@@ -54,6 +55,8 @@ export interface ServerContainer {
   readonly hardware: Required<HardwareSources>
   /** 공개 발행 릴리스의 성능 스냅숏이다(K4). DB가 없으면 null이다. */
   readonly releaseBenchmarks: ReleaseBenchmarkRepository | null
+  /** 공개 발행 릴리스의 GPU 가격 목록이다(K5, 2D 7-3). DB가 없으면 null이다. */
+  readonly releaseGpuPrices: ReleaseGpuPriceCatalogs | null
 }
 
 export interface ServerIdentity {
@@ -111,6 +114,10 @@ export function createServerContainer(
           reader: repositories.publishedBenchmarks,
           hasher: new Sha256Hasher(),
         })
+  const releaseGpuPrices =
+    repositories === null
+      ? null
+      : new ReleaseGpuPriceCatalogs({ reader: repositories.publishedGpuPrices })
   const hardware = Object.freeze({
     benchmarks: releaseBenchmarks ?? createBundledBenchmarkRepository(),
     candidates: createBundledCandidateRepository(),
@@ -122,7 +129,10 @@ export function createServerContainer(
           ...repositories,
           getCurrentCatalog: new GetCurrentCatalog({
             ...repositories,
-            companions: new BundledCompanionData(() => releaseBenchmarks!.latestSnapshotId()),
+            companions: new BundledCompanionData(
+              () => releaseBenchmarks!.latestSnapshotId(),
+              () => releaseGpuPrices!.latestCatalogId(),
+            ),
           }),
           getCatalogRelease: new GetCatalogRelease(repositories),
           listModelCatalog: new ListModelCatalog({
@@ -137,6 +147,7 @@ export function createServerContainer(
     catalog,
     hardware,
     releaseBenchmarks,
+    releaseGpuPrices,
     organizationCatalog: (organizationId: string, actorUserId: string) =>
       selectCatalogRepositories(executor, {
         kind: 'organization',

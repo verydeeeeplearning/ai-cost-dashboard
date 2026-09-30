@@ -2,7 +2,7 @@
 
 **Status**: In Progress(2026-09-30 승인, F1~F4 권장안 채택. 단계 1~4 완료(운영 확인과 태그), 단계 5 구현 완료와 운영 DB 확인 대기, 단계 6 시작 전)
 **Started**: 2026-09-30
-**Last Updated**: 2026-09-30
+**Last Updated**: 2026-10-01
 **관련 계획**: [2C 데이터 연동](PLAN_phase2c-data-integration.md)의 수집·검토·발행 기반 위에서 동작하고, 2C의 결정 일부를 변경한다(변경 목록은 'Scope'의 '2C 계획에서 변경하는 결정'). [2C-H 요약 화면 정리와 GPU 하드웨어 비교](PLAN_phase2c-hardware-summary.md)의 하드웨어 비교 화면과 스냅숏 방식을 재사용한다.
 **검토 근거**: [AI 비용 대시보드 고도화 검토](https://claude.ai/artifact/YLEWZaSyGvuqF5TeZCgq7o)(2026-09-30, main 742cb40 기준, 버전 2)
 
@@ -656,15 +656,15 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 
 **RED**
 
-- [ ] Test 7.7: `test/integration/infrastructure/ingestion/gpu-rental-connectors.test.ts`. 인스턴스당 가격의 GPU 수 환산, Azure 예약 기간 총액의 시간 환산, 주문 불가 리전 표시(Vultr), 프로모션 표기, 'Contact sales' 제외, 목록가 표시를 시험한다.
+- [x] Test 7.7: `test/integration/infrastructure/ingestion/gpu-rental-connectors.test.ts`. 인스턴스당 가격의 GPU 수 환산, Azure 예약 기간 총액의 시간 환산, 주문 불가 리전 표시(Vultr), 프로모션 표기, 'Contact sales' 제외, 목록가 표시를 시험한다.
 
 **GREEN**
 
-- [ ] Task 7.8: OCI, Azure, AWS, Verda, Vultr, CoreWeave, Nebius, Crusoe, DigitalOcean, Hyperstack, Hot Aisle, Google Cloud, RunPod(HTML) 커넥터를 추가하고, GPU 가격 목록을 DB 발행 흐름에 연결한다.
+- [x] Task 7.8: OCI, Azure, AWS, Verda, Vultr, CoreWeave, Nebius, Crusoe, DigitalOcean, Hyperstack, Hot Aisle, Google Cloud, RunPod(HTML) 커넥터를 추가하고, GPU 가격 목록을 DB 발행 흐름에 연결한다.
 
 **REFACTOR**
 
-- [ ] Task 7.9: 기본 가격 규칙(E8)을 Neocloud와 CSP로 나눈 중앙값으로 계산하는 선택을 가격 선택 규칙에 추가하고, 기존 규칙과의 차이를 기록한다. 기본값 변경은 사용자 확인 뒤 적용한다.
+- [x] Task 7.9: 기본 가격 규칙(E8)을 Neocloud와 CSP로 나눈 중앙값으로 계산하는 선택을 가격 선택 규칙에 추가하고, 기존 규칙과의 차이를 기록한다. 기본값 변경은 사용자 확인 뒤 적용한다.
 
 #### 7-4 집계기 교차 검증, 성능 스냅숏 자동 수집, 예약 작업
 
@@ -805,3 +805,20 @@ Overall: 약 33%(예상 시간 기준, 단계 1~3의 26~37시간 / 전체 78~111
 - 2026-10-01 7-2 GREEN(Task 7.5): 커넥터 10곳을 추가했고, OpenAI와 Anthropic은 2C 4-4의 커넥터를 사용한다. 원문에 없는 값을 만들지 않는 원칙에 따라 3가지를 결정했다. 첫째, DeepInfra의 캐시·우선·유연 가격은 입력 가격에 곱하는 비율이므로 행을 만들지 않고 제외 사유(RATE_MULTIPLIER_NOT_SUPPORTED)만 기록한다. 둘째, 1토큰당 센트는 소수점만 옮겨 100만 토큰당 USD로 정확하게 환산하고, 공통 계약 시험 틀에 단위 환산 계수(unitScales)를 선언하게 했다. 셋째, 기준 토큰 수가 없는 문맥 표기(Azure ShortCo·LongCo, OCI Short Context)는 조건을 추정하지 않고 발행을 막는다(SOURCE_CONDITION_UNKNOWN). 또한 Azure AI Foundry의 미터 이름은 약어이므로 등록한 표지만 해석하고, 모든 행에 모델 대응 확인 경고(SOURCE_MODEL_NAME_ABBREVIATED)를 기록한다. Gemini 문서는 `pricing.md`가 HTML을 반환하므로 `pricing.md.txt`를 등록했고, 한 절에 모델 ID가 여러 개이면 같은 가격 표를 모든 ID에 기록한다. xAI 문서는 `docs/models.md`가 `developers/models.md`로 이동했으므로 이동한 주소를 등록했다.
 - 2026-10-01 7-2 실제 응답 전체 확인: 저장한 fixture 밖의 전체 응답(Azure Foundry eastus2 1페이지 1,000건, Bedrock us-east-1 1.4MB, OCI 650건)으로 커넥터를 실행해 3가지 결함을 찾아 고쳤다. 첫째, Bedrock Nova 모델은 교차 리전과 배치 표지가 사용 유형(usagetype)에만 있어 중복 행 50건이 발행을 막았다. 둘째, OCI의 'Grok 4.7 Priority'가 별도 모델로 기록됐다. 셋째, Azure의 실시간 음성 미터(예: gpt4omini-rt-aud1217)가 낱말 가운데의 표지 때문에 제외되지 않았다. 따라서 이 3건의 시험은 수정과 함께 작성해, 실패 실행을 따로 기록하지 않았다. 수정 뒤 전체 응답의 발행 차단은 Bedrock 0건, 문맥 기준이 없는 Azure 113건과 OCI 24건이다. Gemini 문서는 277행을 만들고, 음성·실시간 모델처럼 텍스트 가격이 없는 칸은 SOURCE_CELL_UNSUPPORTED로 제외한다.
 - 2026-10-01 7-2 REFACTOR(Task 7.6): 단위 변환(소수점 이동, 지수 표기 변환, 양자화 표기, UNIX 시각)을 `src/infrastructure/ingestion/units/source-units.ts`로, JSON 응답 1페이지 결과를 `source-rows.ts`의 `jsonSourcePage`로, Azure Retail Prices의 페이지 읽기를 `azure/azure-retail-page.ts`로 추출했다. Markdown 표 파서는 2C 4-4의 `markdown/markdown-table.ts`에 상위 제목(parentHeading)을 추가해 Gemini의 모델 절과 처리 등급 표를 함께 읽는다. 단위 변환과 상위 제목의 시험은 추출과 함께 작성했다.
+- 2026-10-01 7-3 GREEN(Task 7.8 커넥터): GPU 임대 공개 가격 커넥터 12곳(OCI, AWS EC2, Verda, Vultr, CoreWeave, Nebius, Crusoe, DigitalOcean, Hyperstack, Hot Aisle, RunPod, Google Cloud)을 추가했고, Azure는 7-1의 커넥터를 사용한다. HTML 가격 페이지는 `html/html-page.ts`의 공통 읽기를 사용하고, 근거는 화면에서 실행되지 않도록 text/plain으로 저장한다. 커넥터 시험은 커넥터별로 fixture와 함께 작성했으므로, Test 7.7의 실패 실행은 따로 기록하지 않았다. 확인한 사항은 4가지다. 첫째, CoreWeave 가격 페이지는 2026-10-01에 404를 반환했으므로, fixture는 2026-09-30에 저장한 원문을 사용한다. 둘째, Google Cloud 가격 페이지는 5.9MB이므로 출처별 응답 한도(maxBytes)를 8MiB로 설정했고, 페이지가 지역을 표기하지 않아 지역을 기록하지 않는다. 셋째, Hot Aisle의 베어메탈 가격은 같은 제품의 가상 머신 가격과 논리 키가 같아 중복으로 제외한다. 넷째, DigitalOcean의 취소선 가격은 행을 만들고 검토 경고(SOURCE_PRICE_STRUCK_THROUGH)를 기록한다.
+- 2026-10-01 7-3 GREEN(Task 7.8 발행 흐름): 발행 릴리스의 gpu_hour 가격을 하드웨어 화면의 GPU 가격 목록으로 바꾸는 경로를 추가했다. RED에서 변환 모듈이 없어 순수 함수 시험 8건과 저장소 시험 6건이 실패하는 것을 확인했다. 변환 규칙은 `src/application/reference-data/release-gpu-prices.ts`에 있다. 먼저 USD 목록가, 시간 과금, 온디맨드 또는 1개월·1년·3년 약정만 사용하고, 약정 선납액은 약정 기간(개월 × 730시간)으로 나눠 시간당 요금에 더한 뒤 GPU 수로 나눈다(Test 7.7의 Azure 예약 환산, 551,221 USD·12개월·GPU 8개는 GPU당 7.8656 USD). 다음으로 같은 공급업체·하드웨어·요금 조건의 가격이 여러 지역에 있으면 GPU당 가격이 가장 낮은 지역 1개를 사용하므로, 지역 수가 많은 공급업체가 중앙값에 과도하게 반영되지 않는다. 마지막으로 항목 ID는 번들 목록과 같은 '공급업체-하드웨어-요금 조건' 규칙이므로, 사용자가 선택한 번들 항목 ID를 발행 목록에서도 사용할 수 있다. 발행 목록은 번들 목록 중 발행 가격이 있는 공급업체의 공개 가격만 교체하고, 참고 추정가와 다른 공급업체의 가격은 유지한다. 서버는 현재 자료 묶음(A2)의 gpuPriceCatalogId를 `gpu-prices-release-<릴리스 ID>`로 반환하고, 새 경로 K5(`/api/gpu-prices/:catalogId`)가 목록 JSON을 장기 캐시로 제공한다. 브라우저의 HTTP 배포는 K5 목록을 사용하고, 현재 자료나 K5를 읽지 못하면 번들 목록을 사용한다. 적용 기간은 릴리스 발행일 기준으로 확인하므로, 같은 목록 ID는 항상 같은 내용이다.
+- 2026-10-01 7-3 발행 검증 결함: DB 발행 시험에서 gpu_hour 가격이 '등록되지 않은 모델(MODEL_UNKNOWN)'로 발행을 막는 것을 확인했다. GPU 임대·구매 가격은 모델 ID 자리에 하드웨어 ID를 기록하므로, 발행 검증 규칙이 gpu_hour, gpu_month, purchase 가격을 모델 목록으로 확인하지 않게 고치고, 검증 규칙 버전을 `price-validation/2`로 올렸다. 규칙 버전은 저장한 검증 결과가 어떤 규칙의 결과인지 구분하는 기록이며, 승인 조건은 바뀌지 않는다. 수정 전에 검증 시험 1건이 실패하는 것을 확인했다. 또한 OCI 커넥터 2곳의 공급업체 이름을 번들 목록과 같은 'Oracle OCI'로 바꿨다.
+- 2026-10-01 7-3 REFACTOR(Task 7.9): 가격 선택 규칙에 중앙값 범위(medianScope: all, csp, neocloud)를 추가했고, 기본값은 기존 규칙과 같은 전체(all)다. RED에서 범위 지정, 빈 범위의 처리, 범위별 중앙값 계산의 시험 3건이 실패하는 것을 확인했다. 공급업체 구분은 항목의 vendorType을 먼저 사용하고, 없으면 공급업체 이름(AWS, Microsoft Azure, Google Cloud, Oracle OCI는 CSP)으로 판단한다. 지정한 범위에 공개 온디맨드 가격이 없으면 공개 가격이 없는 경우와 같이 참고 추정가(허용한 경우) 또는 '가격 입력 필요'로 처리한다. 번들 목록(gpu-prices-2026-09)의 GPU 1개 시간당 중앙값(USD, 괄호는 항목 수)은 아래 표와 같다. 예를 들어 H100은 전체 4.41(13), CSP 11.06(5), Neocloud 3.90(8)이므로, CSP 중앙값은 전체 중앙값의 약 2.5배다. 반면 Neocloud 중앙값은 전체 중앙값과 같거나 3~12% 낮고, 항목이 1개인 GB200만 34% 낮다. 따라서 기본값을 Neocloud로 바꾸면 자체 운영 비용이 낮아지고, CSP로 바꾸면 크게 높아진다. 기본값 변경은 사용자 확인 뒤 적용한다.
+
+  | 하드웨어 | 전체 | CSP | Neocloud |
+  | --- | --- | --- | --- |
+  | A100 | 2.21(2) | 5.12(1) | 2.21(1) |
+  | B200 | 7.15(8) | 14.00(2) | 6.85(6) |
+  | B300 | 8.45(6) | 15.00(2) | 7.89(4) |
+  | GB200 | 16.00(3) | 16.00(2) | 10.50(1) |
+  | GB300 | 9.72(2) | 18.00(1) | 9.72(1) |
+  | H100 | 4.41(13) | 11.06(5) | 3.90(8) |
+  | H200 | 4.64(12) | 10.00(4) | 4.50(8) |
+  | MI300X | 3.39(6) | 6.00(2) | 2.99(4) |
+  | MI325X | 3.80(1) | 없음 | 3.80(1) |
+  | MI355X | 8.60(1) | 8.60(1) | 없음 |

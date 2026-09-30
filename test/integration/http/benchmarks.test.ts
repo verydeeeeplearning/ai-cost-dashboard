@@ -45,6 +45,7 @@ describe('발행 성능 곡선 조회·선택 API(K1~K3, 2C 5-6)', () => {
       routes: container.routes,
       reader,
       snapshots: new ReleaseBenchmarkRepository({ reader, hasher: new Sha256Hasher() }),
+      gpuPrices: { document: async () => null },
     })
   })
   afterEach(async () => fixture.database.close())

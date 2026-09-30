@@ -15,18 +15,25 @@ import { CURRENT_CATALOG_PATH, type JsonFetcher } from './http-reference-data'
 
 /**
  * 번들에 포함한 성능·GPU 가격·모델 성능 자료의 현재 ID다. 열린 화면이 주기적으로 조회하므로, 자료 파일을 내려받지 않고
- * ID 상수를 사용한다. 서버는 성능 스냅숏 ID를 발행 곡선 기준으로 정하는 함수(2C 5-7)를 전달한다.
+ * ID 상수를 사용한다. 서버는 성능 스냅숏 ID를 발행 곡선 기준으로 정하는 함수(2C 5-7)와 GPU 가격 목록 ID를 발행
+ * GPU 시간 가격 기준으로 정하는 함수(2D 7-3)를 전달한다.
  */
 export class BundledCompanionData implements CompanionDataRepository {
   constructor(
     private readonly benchmarkSnapshotId: () => Promise<string> = async () =>
       LATEST_BENCHMARK_SNAPSHOT_ID,
+    private readonly gpuPriceCatalogId: () => Promise<string> = async () =>
+      LATEST_GPU_PRICE_CATALOG_ID,
   ) {}
 
   async getCompanions(): Promise<CompanionDataIds> {
+    const [benchmarkSnapshotId, gpuPriceCatalogId] = await Promise.all([
+      this.benchmarkSnapshotId(),
+      this.gpuPriceCatalogId(),
+    ])
     return {
-      benchmarkSnapshotId: await this.benchmarkSnapshotId(),
-      gpuPriceCatalogId: LATEST_GPU_PRICE_CATALOG_ID,
+      benchmarkSnapshotId,
+      gpuPriceCatalogId,
       modelPerformanceSnapshotId: LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID,
     }
   }

@@ -12,7 +12,12 @@ import {
 import { Decimal } from '@/domain/value-objects/decimal'
 
 /** 검증 규칙의 버전이다. 규칙이 바뀌면 올려서, 저장한 검증 결과가 어떤 규칙의 결과인지 구분한다. */
-export const PRICE_VALIDATION_RULES_VERSION = 'price-validation/1'
+export const PRICE_VALIDATION_RULES_VERSION = 'price-validation/2'
+/**
+ * 하드웨어 ID를 모델 ID 자리에 기록하는 과금 항목이다(GPU 임대·구매). 모델 목록으로 확인하지 않는다(2D 7-3, 규칙
+ * 버전 2).
+ */
+const HARDWARE_DIMENSIONS: ReadonlySet<string> = new Set(['gpu_hour', 'gpu_month', 'purchase'])
 /** 변경 개정 1개에 담을 수 있는 최대 변경 수다(DB 제약과 같다). */
 export const MAX_PRICE_CHANGES = 1_000
 /** 가격 급변 경고의 기준(기존 금액 대비 30%)이다. 변경 등급 정책의 급변 기준과 같은 값을 사용한다. */
@@ -259,7 +264,11 @@ export function validatePriceChanges(input: PriceValidationInput): PriceValidati
       continue
     }
     const valid = checkValue(input, change, block)
-    if (value.modelId !== null && !input.knownModelIds.has(value.modelId))
+    if (
+      value.modelId !== null &&
+      !HARDWARE_DIMENSIONS.has(value.dimension) &&
+      !input.knownModelIds.has(value.modelId)
+    )
       block('MODEL_UNKNOWN', key)
     if (value.effectiveUntil !== null && value.effectiveUntil <= input.valuationDate)
       block('PRICE_EXPIRED', key)

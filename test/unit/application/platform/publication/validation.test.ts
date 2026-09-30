@@ -132,6 +132,22 @@ describe('가격 변경 검증', () => {
     )
   })
 
+  it('GPU 임대·구매 가격의 하드웨어 ID는 모델 목록으로 확인하지 않는다(2D 7-3)', () => {
+    // Arrange
+    const gpu = (dimension: PriceRevision['dimension'], key: string) =>
+      upsert({ modelId: 'h100', dimension, conditions: { gpusPerUnit: 8 } }, key)
+
+    // Act
+    const result = codes([
+      gpu('gpu_hour', 'aws_ec2:h100:gpu_hour'),
+      gpu('gpu_month', 'aws_ec2:h100:gpu_month'),
+      gpu('purchase', 'aws_ec2:h100:purchase'),
+    ])
+
+    // Assert
+    expect(result).not.toContain('blocking:MODEL_UNKNOWN')
+  })
+
   it('적용일이 지난 가격은 차단하고, 미래 적용일과 미확인 적용일은 경고한다', () => {
     // Act and Assert
     expect(
