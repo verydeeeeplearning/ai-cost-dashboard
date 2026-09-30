@@ -45,6 +45,12 @@ const expected: Readonly<Record<string, readonly [number, boolean]>> = {
   STORAGE_UNAVAILABLE: [503, true],
   EVIDENCE_UNAVAILABLE: [503, true],
   INVALID_IMPORT: [422, false],
+  INVALID_CHANGE_SET_TRANSITION: [409, false],
+  VALIDATION_REQUIRED: [409, false],
+  VALIDATION_BLOCKED: [422, false],
+  VALIDATION_STALE: [409, false],
+  WARNING_ACKNOWLEDGEMENT_REQUIRED: [422, false],
+  SEPARATE_APPROVER_REQUIRED: [403, false],
   IDENTITY_PROVIDER_UNAVAILABLE: [503, true],
 }
 

@@ -47,6 +47,24 @@ export const AUDIT_ACTION_SPECS = {
   'public_link.issued': spec('public_link', [], false, true),
   'public_link.revoked': spec('public_link', ['byAdmin'], true),
   'catalog_evidence.downloaded': spec('evidence', ['byteLength']),
+  'catalog.change_set_created': spec('catalog_change_set', [
+    'revisionNumber',
+    'changes',
+    'candidates',
+  ]),
+  'catalog.change_set_updated': spec('catalog_change_set', [
+    'revisionNumber',
+    'changes',
+    'candidates',
+  ]),
+  'catalog.validated': spec('catalog_change_set', ['revisionNumber', 'blocking', 'warnings']),
+  'catalog.submitted': spec('catalog_change_set', ['revisionNumber']),
+  'catalog.approved': spec('catalog_change_set', [
+    'revisionNumber',
+    'approvalId',
+    'acknowledgedWarnings',
+  ]),
+  'catalog.rejected': spec('catalog_change_set', ['revisionNumber', 'reason']),
   'reference_file.imported': spec('ingestion_run', [
     'sourceId',
     'candidates',

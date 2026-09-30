@@ -17,6 +17,12 @@ export type PlatformDomainErrorCode =
   | 'INVALID_BASELINE_TRANSITION'
   | 'MODEL_UNRESOLVED'
   | 'MODEL_AMBIGUOUS'
+  | 'INVALID_CHANGE_SET_TRANSITION'
+  | 'VALIDATION_REQUIRED'
+  | 'VALIDATION_BLOCKED'
+  | 'VALIDATION_STALE'
+  | 'WARNING_ACKNOWLEDGEMENT_REQUIRED'
+  | 'SEPARATE_APPROVER_REQUIRED'
 
 export class PlatformDomainError extends Error {
   readonly code: PlatformDomainErrorCode

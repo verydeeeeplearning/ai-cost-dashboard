@@ -21,6 +21,7 @@ import { DbCatalogMetadata } from './repositories/db-catalog-metadata'
 import { DrizzleActivityReader } from './repositories/activity-reader'
 import { DrizzleBudgetBaselineRepository } from './repositories/budget-baseline-repository'
 import { DrizzlePublicLinkRepository } from './repositories/public-link-repository'
+import { DrizzleChangeSetRepository } from './repositories/change-set-repository'
 import { DrizzleIngestionRepository } from './repositories/ingestion-repository'
 
 /** 한 업무의 조직 변경, 감사 기록, 멱등 완료를 같은 DB 트랜잭션에 묶는다. */
@@ -47,6 +48,7 @@ export class DrizzleUnitOfWork implements UnitOfWork<CatalogTransactionalPorts> 
         baselines: new DrizzleBudgetBaselineRepository(db),
         publicLinks: new DrizzlePublicLinkRepository(db, true),
         ingestion: new DrizzleIngestionRepository(db),
+        changeSets: new DrizzleChangeSetRepository(db),
         audit: new DrizzleAuditLog(db),
         activities: new DrizzleActivityReader(db),
         idempotency: new DrizzleIdempotencyStore(db),

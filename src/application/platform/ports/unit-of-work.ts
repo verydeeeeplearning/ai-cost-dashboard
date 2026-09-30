@@ -4,6 +4,7 @@ import type { WebhookEventStore } from './webhook-event-store'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
 import type { CatalogMetadataReader } from './catalog-metadata'
 import type { IngestionRepository } from './ingestion'
+import type { ChangeSetRepository } from './change-sets'
 import type { ActivityReader } from './activity-reader'
 import type { BudgetBaselineRepository } from './budget-baselines'
 import type { PublicLinkRepository } from './public-links'
@@ -55,6 +56,7 @@ export interface ProjectTransactionalPorts extends IdentityTransactionalPorts {
 /** 2C의 수집 실행, 원문 근거, 후보, 가격 검토·발행은 조직 자료·감사·멱등 기록과 같은 트랜잭션에서 바꾼다. */
 export interface CatalogTransactionalPorts extends ProjectTransactionalPorts {
   readonly ingestion: IngestionRepository
+  readonly changeSets: ChangeSetRepository
 }
 
 export interface UnitOfWork<TPorts extends TransactionalPorts = TransactionalPorts> {

@@ -61,6 +61,12 @@ export const AUDIT_ACTION_LABELS = {
   'public_link.revoked': '공개 링크 폐기',
   'catalog_evidence.downloaded': '원문 근거 내려받기',
   'reference_file.imported': '가격 파일 입력',
+  'catalog.change_set_created': '가격 변경 세트 생성',
+  'catalog.change_set_updated': '가격 변경 세트 수정',
+  'catalog.validated': '가격 변경 검증',
+  'catalog.submitted': '가격 변경 검토 요청',
+  'catalog.approved': '가격 변경 승인',
+  'catalog.rejected': '가격 변경 반려',
 } as const
 
 /** 미산정·적용 불가 사유 코드의 설명이다. */

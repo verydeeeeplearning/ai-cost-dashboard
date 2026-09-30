@@ -1,0 +1,254 @@
+import { ApplicationError, valueOrThrow } from '@/application/errors'
+import type { Hasher } from '@/application/ports/hasher'
+import { toResultDocument } from '@/application/mappers/result-document'
+import { resultSummaryOf } from '@/application/platform/calculation/result-summary'
+import type { ImpactSummary } from '@/application/platform/ports/change-sets'
+import type {
+  CompiledRelease,
+  CompileReleaseRequest,
+  CompileReleaseResult,
+  ImpactEstimator,
+  ReleaseCompiler,
+  ReleaseDocumentSource,
+} from '@/application/platform/ports/release-compiler'
+import {
+  pinnedPrices,
+  validateModelCatalogPrices,
+} from '@/application/reference-data/validate-model-catalog-prices'
+import type { ReferenceRelease } from '@/application/reference-data/reference-release'
+import { prepareScenario } from '@/application/scenario/prepare-scenario'
+import { reportOf } from '@/application/use-cases/build-report'
+import { CreateDefaultScenario } from '@/application/use-cases/create-default-scenario'
+import { DomainError } from '@/domain/errors/domain-error'
+import type { PriceRevision } from '@/domain/platform/catalog/price-revision'
+import { PlatformDomainError } from '@/domain/platform/platform-error'
+import { JsonModelCatalogRepository } from '@/infrastructure/reference-data/json-model-catalog-repository'
+import {
+  JsonReferenceDataRepository,
+  parseReferenceRelease,
+} from '@/infrastructure/reference-data/json-reference-data-repository'
+
+type JsonObject = Record<string, unknown>
+interface SelectionDocument {
+  readonly query: JsonObject
+  readonly revisions: readonly PriceRevision[]
+}
+
+/** 계산 가격 선택의 개정을 바꿀 때 기존 개정과 같아야 하는 식별 값이다. 금액·조건·적용일만 바꿀 수 있다. */
+const IDENTITY_FIELDS = [
+  'modelId',
+  'optionId',
+  'provider',
+  'channel',
+  'region',
+  'dimension',
+] as const satisfies readonly (keyof PriceRevision)[]
+
+/** 컴파일을 멈추고 사용자에게 보여 줄 사유다. */
+class CompileFailure extends Error {}
+
+function detailOf(error: unknown): string | null {
+  if (error instanceof CompileFailure) return error.message
+  if (error instanceof ApplicationError) {
+    const issues = error.issues
+      .slice(0, 3)
+      .map((issue) => `${issue.path}: ${issue.message}`)
+      .join('; ')
+    return issues === '' ? error.message : `${error.message} ${issues}`
+  }
+  if (error instanceof DomainError || error instanceof PlatformDomainError) return error.message
+  return null
+}
+
+async function catalogOf(releaseId: string, document: unknown) {
+  return new JsonModelCatalogRepository({ [releaseId]: async () => document }).getCatalog(releaseId)
+}
+
+/**
+ * 기반 릴리스의 원문에 다음 버전의 가격 항목을 반영해 형식 3 문서를 만든다. 배포 대안의 계산 가격 선택은 같은 논리
+ * 키의 새 개정으로 바꾸고, 기존 파서와 목록·계산 단가 일치 검사로 확인한다. 계산에 사용하는 항목을 빼면 실패한다.
+ */
+export class DocumentReleaseCompiler implements ReleaseCompiler {
+  constructor(private readonly source: ReleaseDocumentSource) {}
+
+  async knownModelIds(baseReleaseId: string): Promise<ReadonlySet<string>> {
+    const documents = await this.source.read(baseReleaseId)
+    if (documents === null) return new Set()
+    const catalog = await catalogOf(baseReleaseId, documents.modelCatalogDocument)
+    return new Set(catalog.models.map((model) => model.id))
+  }
+
+  async compile(request: CompileReleaseRequest): Promise<CompileReleaseResult> {
+    const documents = await this.source.read(request.baseReleaseId)
+    if (documents === null) return { ok: false, detail: '기반 버전을 읽을 수 없다.' }
+    try {
+      return { ok: true, release: await this.build(request, documents) }
+    } catch (error) {
+      const detail = detailOf(error)
+      if (detail === null) throw error
+      return { ok: false, detail }
+    }
+  }
+
+  private async build(
+    request: CompileReleaseRequest,
+    documents: { readonly releaseDocument: unknown; readonly modelCatalogDocument: unknown },
+  ): Promise<CompiledRelease> {
+    const base = documents.releaseDocument as JsonObject & { deploymentOptions: JsonObject[] }
+    const byKey = new Map(request.prices.map((price) => [price.logicalKey, price]))
+    const replaced = new Map<string, PriceRevision>()
+    const used = new Set<string>()
+    const deploymentOptions = base.deploymentOptions.map((option) => {
+      const selection = option.priceSelection as SelectionDocument | undefined
+      if (selection === undefined) return option
+      const revisions = selection.revisions.map((revision) => {
+        const next = byKey.get(revision.logicalKey)
+        if (next === undefined)
+          throw new CompileFailure(
+            `계산에 사용하는 가격 항목(${revision.logicalKey})을 다음 버전에서 뺄 수 없다.`,
+          )
+        for (const field of IDENTITY_FIELDS)
+          if (next[field] !== revision[field])
+            throw new CompileFailure(
+              `계산 가격(${revision.logicalKey})의 ${field} 값이 기존 개정과 다르다. 새 논리 키로 추가한다.`,
+            )
+        used.add(revision.logicalKey)
+        if (next.id !== revision.id) replaced.set(revision.id, next)
+        return next
+      })
+      // 공개 발행의 가격 조회에는 계약 정책이 없고, 조직 발행은 변경 세트의 계약 정책을 모든 조회에 고정한다.
+      const query: JsonObject = { ...selection.query, scope: request.scope }
+      if (request.contractPolicy === null) delete query.contractPolicy
+      else query.contractPolicy = request.contractPolicy
+      return { ...option, priceSelection: { query, revisions } }
+    })
+    const releaseDocument = {
+      ...base,
+      schemaVersion: 3,
+      releaseId: request.releaseId,
+      deploymentOptions,
+      publication: {
+        scope: request.scope,
+        basePublicReleaseId: request.basePublicReleaseId,
+        contractPolicy: request.contractPolicy,
+        referenceRevisionIds: request.prices.map((price) => price.id),
+      },
+    }
+    const release = parseReferenceRelease(releaseDocument)
+    const modelCatalogDocument = catalogWithRevisions(
+      documents.modelCatalogDocument as JsonObject,
+      request.releaseId,
+      replaced,
+      release,
+    )
+    const catalog = await catalogOf(request.releaseId, modelCatalogDocument)
+    if (catalog.schemaVersion === 2) validateModelCatalogPrices(release, catalog)
+    return {
+      releaseId: request.releaseId,
+      releaseDocument,
+      modelCatalogDocument,
+      usedLogicalKeys: [...used].sort(),
+    }
+  }
+}
+
+/**
+ * 모델 목록의 계산 가격 행이 바꾼 개정을 참조하면 새 개정 ID와 계산 단가로 바꾼다. 단가는 계산과 같은 정규화로
+ * 구하며, 과거 기록과 묶음 평균은 정보용 기록이므로 그대로 보존한다.
+ */
+function catalogWithRevisions(
+  catalog: JsonObject,
+  releaseId: string,
+  replaced: ReadonlyMap<string, PriceRevision>,
+  release: ReferenceRelease,
+): JsonObject {
+  const records = catalog.priceRecords as JsonObject[] | undefined
+  if (records === undefined) return { ...catalog, releaseId }
+  return {
+    ...catalog,
+    releaseId,
+    priceRecords: records.map((record) => {
+      const inputId = record.priceRevisionId as string
+      const outputId = record.outputPriceRevisionId as string
+      if (
+        record.recordPurpose !== 'calculation' ||
+        (!replaced.has(inputId) && !replaced.has(outputId))
+      )
+        return record
+      const nextInput = replaced.get(inputId)?.id ?? inputId
+      const nextOutput = replaced.get(outputId)?.id ?? outputId
+      const option = release.options.find((item) => item.id === record.optionId)
+      const pair =
+        option?.kind === 'api' && option.priceSelection !== undefined
+          ? pinnedPrices(option, nextInput, nextOutput)
+          : undefined
+      if (pair === undefined)
+        throw new CompileFailure(
+          `목록의 계산 가격(${String(record.modelName)})을 새 개정의 계산 단가로 특정할 수 없다.`,
+        )
+      return {
+        ...record,
+        priceRevisionId: nextInput,
+        outputPriceRevisionId: nextOutput,
+        inputPerMillion: pair.input.toString(),
+        outputPerMillion: pair.output.toString(),
+      }
+    }),
+  }
+}
+
+/**
+ * 기반 버전과 다음 버전으로 같은 기본 예시 시나리오를 계산해 누적 금액을 비교한다. 고객 프로젝트는 열지 않는다.
+ * 계산 가격 선택에 연결되지 않은 변경 항목이 있거나 금액을 계산하지 못하면 불완전한 영향이다.
+ */
+export class EngineImpactEstimator implements ImpactEstimator {
+  constructor(
+    private readonly source: ReleaseDocumentSource,
+    private readonly hasher: Hasher,
+  ) {}
+
+  async estimate(input: {
+    readonly baseReleaseId: string
+    readonly compiled: CompiledRelease
+    readonly changedLogicalKeys: readonly string[]
+  }): Promise<ImpactSummary> {
+    const used = new Set(input.compiled.usedLogicalKeys)
+    const uncoveredLogicalKeys = input.changedLogicalKeys.filter((key) => !used.has(key))
+    const base = await this.source.read(input.baseReleaseId)
+    const before =
+      base === null ? null : await this.cumulative(input.baseReleaseId, base.releaseDocument)
+    const after = await this.cumulative(input.compiled.releaseId, input.compiled.releaseDocument)
+    return {
+      complete:
+        uncoveredLogicalKeys.length === 0 && before?.amount != null && after?.amount != null,
+      scenarios: [
+        {
+          id: 'default',
+          label: '기본 예시 시나리오',
+          currency: after?.currency ?? before?.currency ?? '',
+          before: before?.amount ?? null,
+          after: after?.amount ?? null,
+        },
+      ],
+      uncoveredLogicalKeys,
+    }
+  }
+
+  private async cumulative(
+    releaseId: string,
+    document: unknown,
+  ): Promise<{ readonly amount: string | null; readonly currency: string } | null> {
+    try {
+      const referenceData = new JsonReferenceDataRepository([document], releaseId)
+      const scenario = valueOrThrow(
+        await new CreateDefaultScenario({ referenceData }).execute(releaseId),
+      )
+      const prepared = await prepareScenario(scenario, { referenceData, hasher: this.hasher })
+      const summary = resultSummaryOf(toResultDocument(reportOf(prepared), scenario))
+      return { amount: summary.cumulative.amount, currency: summary.calculationCurrency }
+    } catch (error) {
+      if (detailOf(error) === null) throw error
+      return null
+    }
+  }
+}

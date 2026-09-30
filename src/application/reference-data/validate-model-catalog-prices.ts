@@ -136,7 +136,11 @@ function allowedPrice(selection: PriceSelection, price: PriceRevision): boolean 
   )
 }
 
-function pinnedPrices(
+/**
+ * 대안의 계산 가격 선택에서 고정한 입력·출력 개정의 백만 토큰당 계산 단가(USD)다. 목록의 계산 가격 행과 실제 계산이
+ * 같은 정규화를 사용하도록, 목록 검사와 다음 버전 컴파일이 이 함수를 공유한다. 특정할 수 없으면 undefined다.
+ */
+export function pinnedPrices(
   option: ApiOptionTemplate,
   inputId: string | null | undefined,
   outputId: string | null | undefined,

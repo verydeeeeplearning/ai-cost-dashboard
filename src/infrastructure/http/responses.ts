@@ -174,6 +174,36 @@ export const ERROR_RESPONSES: Readonly<
     retryable: false,
     message: '파일을 읽을 수 없다. 오류 항목을 고친 뒤 다시 입력한다.',
   },
+  INVALID_CHANGE_SET_TRANSITION: {
+    status: 409,
+    retryable: false,
+    message: '현재 상태의 변경 세트에서는 요청한 동작을 수행할 수 없다.',
+  },
+  VALIDATION_REQUIRED: {
+    status: 409,
+    retryable: false,
+    message: '현재 개정을 먼저 검증해야 한다.',
+  },
+  VALIDATION_BLOCKED: {
+    status: 422,
+    retryable: false,
+    message: '발행을 막는 검증 문제를 먼저 해결해야 한다.',
+  },
+  VALIDATION_STALE: {
+    status: 409,
+    retryable: false,
+    message: '검증한 뒤 현재 가격 버전이 바뀌었다. 다시 검증한다.',
+  },
+  WARNING_ACKNOWLEDGEMENT_REQUIRED: {
+    status: 422,
+    retryable: false,
+    message: '모든 경고를 확인한 뒤 승인한다.',
+  },
+  SEPARATE_APPROVER_REQUIRED: {
+    status: 403,
+    retryable: false,
+    message: '작성자가 아닌 다른 사용자가 승인해야 한다.',
+  },
   EVIDENCE_UNAVAILABLE: {
     status: 503,
     retryable: true,

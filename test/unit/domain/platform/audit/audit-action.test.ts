@@ -36,6 +36,24 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
   'public_link.issued': { target: 'public_link', details: [] },
   'public_link.revoked': { target: 'public_link', details: ['byAdmin'] },
   'catalog_evidence.downloaded': { target: 'evidence', details: ['byteLength'] },
+  'catalog.change_set_created': {
+    target: 'catalog_change_set',
+    details: ['revisionNumber', 'changes', 'candidates'],
+  },
+  'catalog.change_set_updated': {
+    target: 'catalog_change_set',
+    details: ['revisionNumber', 'changes', 'candidates'],
+  },
+  'catalog.validated': {
+    target: 'catalog_change_set',
+    details: ['revisionNumber', 'blocking', 'warnings'],
+  },
+  'catalog.submitted': { target: 'catalog_change_set', details: ['revisionNumber'] },
+  'catalog.approved': {
+    target: 'catalog_change_set',
+    details: ['revisionNumber', 'approvalId', 'acknowledgedWarnings'],
+  },
+  'catalog.rejected': { target: 'catalog_change_set', details: ['revisionNumber', 'reason'] },
   'reference_file.imported': {
     target: 'ingestion_run',
     details: ['sourceId', 'candidates', 'blocking', 'warnings'],
