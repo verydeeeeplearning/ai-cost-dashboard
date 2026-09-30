@@ -1,6 +1,6 @@
 # AI Cost Dashboard 작업 인수인계
 
-**기준 시점**: 2026-09-29(한국 시간). 사용자 승인으로 2B 단계 2~7과 2C 단계 1의 코드를 main에 반영했다(3f347a8). 운영 배포는 READY이며, Postgres 18에 0001~0007을 적용했다. 이후 사용자 승인으로 원격 main에 2C-H 단계 5-3의 커밋 8bfd2dc까지 반영했다. 다음으로 2C-H 단계 7-3(전체 재검토, 결함 수정, 플랫폼 E2E를 제외한 Quality Gate, 운영 반영 검토 문서)과 사용자 확인 4건을 마쳤고, 2026-09-29 사용자 승인('main push하자')으로 플랫폼 E2E 전에 main에 반영했다. 운영 배포와 화면 확인 결과는 2C-H 계획의 Notes와 운영 반영 검토에 기록한다. Production의 Clerk·관리자 변수 등록과 운영 기능·사용자 검증은 남아 있다.
+**기준 시점**: 2026-09-30(한국 시간). 사용자 승인으로 2C 단계 3의 하위 단계 3-4까지 구현한 코드를 main에 반영했다(c033b64). 반영 범위는 2C 단계 2(수동 수집·검토·승인·발행·철회), 2D 단계 5(변경 등급과 자동 발행), 2C 단계 3의 3-1~3-4(참조 선택, HTTP 기준정보, 버전 선택, 가격 갱신 비교 규칙)이고, 마이그레이션 0008~0010을 포함한다. 현재 작업은 2C 단계 3의 하위 단계 3-5(저장 비교 DB와 API)이며, 다음 에이전트는 3.0절부터 읽는다.
 **작성 배경**: 사용자가 2B 계획의 남은 작업을 다른 에이전트가 이어받는다고 알렸다. 따라서 현재 상태, 남은 작업, 작업 규칙, 환경 정보, 주의 사항을 문서 1개에 정리한다.
 **원본 계획**: 현재 구현은 2C 단계 2 이전에 삽입한 [PLAN_phase2c-hardware-summary.md](plans/PLAN_phase2c-hardware-summary.md)(2C-H, 2026-09-29 승인)를 따른다. 2C의 나머지 범위는 [PLAN_phase2c-data-integration.md](plans/PLAN_phase2c-data-integration.md)를 따르고, 2B 완료·운영 기록은 [PLAN_phase2b-platform.md](plans/PLAN_phase2b-platform.md)를 따른다. 계획 문서와 인수인계 문서의 내용이 다르면, 계획 문서의 Notes & Learnings를 먼저 확인하고, 계획 문서와 인수인계 문서를 함께 수정한다.
 
@@ -39,6 +39,28 @@
 완료 항목은 계획 문서의 체크박스 수이고, 예상 시간은 계획 작성 시점의 추정치다. 단계 1은 플랫폼 설정 해석, DB 연결과 오류 분류, 마이그레이션 도구와 배포 절차, PGlite 통합 테스트 도구, 상태 확인 API(`/api/health`), 계층 규칙, `vercel.json`, CI 워크플로를 추가했다. 또한 main 반영 전에 증거, 코드, 문체의 3개 관점으로 재검토했고, 결함은 실패하는 테스트를 먼저 추가한 뒤 수정했다. 반영 직전의 품질 명령은 모두 통과했다(테스트 파일 147개, 테스트 2,146개, 문장 커버리지 98.68%, 분기 커버리지 91.95%, 공개 E2E 184개). 운영 배포에서는 빌드가 운영 DB에 `0000_foundation`을 적용했고(Postgres 18), `/api/health`가 `database: ok`, `region: sin1`, `commit: c59c7c5`를 반환했다.
 
 ## 3. 남은 작업과 처리 순서
+
+### 3.0 다음 에이전트의 시작점(2026-09-30)
+
+**전체 순서와 현재 위치**: 계획의 전체 순서는 2D 단계 1~4, 2C 단계 2, 2D 단계 5, 2C 단계 3, 2D 단계 6, 2C 단계 4(단계 5 병행), 2D 단계 7, 2C 단계 6~7이다. 이 중 2D 단계 1~5와 2C 단계 2의 로컬 구현을 마쳤고, 2C 단계 3은 3-1~3-4를 마쳤다. 따라서 다음 작업은 2C 단계 3의 3-5, 3-6, 3-7이고, 이어서 2D 단계 6, 2C 단계 4·5, 2D 단계 7, 2C 단계 6~7의 순서로 진행한다. 사용자는 2026-09-30에 '7단계까지 구현 끝내줘'로 위 순서의 연속 구현을 요청했다.
+
+| 계획 | 단계 | 상태 |
+| ---- | ---- | ---- |
+| 2C-H | 1~7 | 구현·로컬 Quality Gate 완료. 플랫폼 E2E 35개가 c033b64 기준으로 통과했다. 운영 화면 확인 뒤 태그를 추가한다 |
+| 2D | 1~4 | 구현·로컬 Quality Gate 완료. 운영 화면 확인 뒤 태그를 추가한다 |
+| 2C | 2 | 구현 완료(5293ee9에서 main 반영). 운영의 가격 관리 기능은 Production 로그인 설정 뒤 확인한다 |
+| 2D | 5 | 구현 완료. 운영 DB에서 `catalog_sources.auto_publish`의 기본값(false) 확인이 남았다 |
+| 2C | 3 | 3-1~3-4 완료. 3-5, 3-6, 3-7이 남았다 |
+| 2D | 6, 7 | 시작 전 |
+| 2C | 4~7 | 시작 전(단계 5는 2C-H가 번들 JSON으로 일부 구현했다) |
+
+**3-5의 설계 메모**: 계획의 '저장 비교와 성능' 절(UC21~UC23), J1~J4 API 표, 'comparisons'·'comparison_runs' 테이블 설명을 따른다. 다음 마이그레이션 번호는 0011이다(계획 문서는 0009로 적었으나, 0009·0010은 이미 사용했다). 비교 종류·비교 가능성·금액 차이는 3-4의 `src/domain/platform/comparisons/comparison.ts`를 사용하고, 실행의 가격 참조와 비교 기준은 `fork-with-new-prices.ts`의 `comparisonFactsOf`로 만든다. 요청 종류와 실제 변경이 다르면 `requestedKindIssues`의 KIND_MISMATCH로 422를 반환한다. 저장 결과는 불변이며, 조회할 때 다시 계산하지 않는다.
+
+**3-3·3-4에서 남긴 후속 작업**: 첫째, 로그인 기능이 있는 배포에서 문맥 막대의 `contractAccess`는 항상 signed_in이다. 로그인 세션 상태를 전달하는 작업은 3-6 화면 작업에서 함께 처리한다. 둘째, 기준정보 버전의 GPU 기본 처리량(gpuSizing) 변화는 비가격 fingerprint에 포함되지 않는다. 셋째, 운영의 `NEXT_PUBLIC_CATALOG_MODE` 전환(Task 3.21)은 아래 운영 기록을 확인한다.
+
+**품질 기록(c033b64)**: 품질 명령 11개가 통과했다. 테스트 파일 367개와 테스트 3,992개, 공개 E2E 236개, 플랫폼 E2E 35개를 확인했다. 첫 실행에서 `src/application`의 분기 커버리지가 89.79%로 기준(90%)에 미달해, 3-4의 가격 갱신 복제에 분기 테스트 4개를 추가하고 도달할 수 없는 분기를 제거했다. `pnpm audit --prod`는 알려진 취약점이 없다.
+
+**사용자 확인이 남은 작업**: Production의 Clerk 공개 키·비밀 키·관리자 이메일 등록은 사용자가 직접 수행한다. 따라서 2B 단계 2~7, 2C 단계 1~2, 2D 단계 5의 운영 기능 확인과 해당 태그는 Production 로그인 설정 뒤에 진행한다. 백업 주기·보관 위치, WAF 규칙 게시, 실제 Google 로그인, Windows 내레이터 확인도 3.3절대로 남아 있다.
 
 ### 3.1 단계 1의 남은 작업
 
@@ -204,7 +226,7 @@ pnpm audit --prod
 | 항목          | 값                                                                                                                                                |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | GitHub 저장소 | `verydeeeeplearning/ai-cost-dashboard`(비공개), 기본 브랜치 `main`                                                                                |
-| 작업 브랜치   | `codex/phase2c-data-integration`. 원격 브랜치는 e6a36f3이고, 로컬 브랜치는 main의 8bfd2dc에서 다시 만들었다. 2B의 `feat/phase2b-platform`은 554163a에서 유지한다. push는 별도 승인을 기다린다 |
+| 작업 브랜치   | `codex/phase2c-data-integration`. 로컬 브랜치는 main(c033b64)과 같은 커밋이다. 원격 작업 브랜치는 e6a36f3에 남아 있으며, 작업 브랜치 push는 미리보기 배포를 실행하므로 별도 승인을 받는다. 2B의 `feat/phase2b-platform`은 554163a에서 유지한다 |
 | Vercel        | 팀 `verydeeeeplearnings-projects`, 프로젝트 `ai-cost-dashboard`, Hobby 요금제. main push는 운영 배포, 다른 브랜치 push는 미리보기 배포를 실행한다 |
 | 운영 주소     | https://ai-cost-dashboard-six.vercel.app, https://ai-cost-dashboard-verydeeeeplearnings-projects.vercel.app                                       |
 | 빌드와 함수   | 빌드 명령 `pnpm db:deploy && pnpm build`, 함수 지역 `sin1`(`vercel.json`), Vercel의 Node.js 24.x(로컬과 CI는 22)                                  |
@@ -213,7 +235,7 @@ pnpm audit --prod
 | 환경 변수     | Neon 변수 16개(Config 형식)와 `PLATFORM_REQUIRED=database`, Production과 Preview에만 등록                                                         |
 | Clerk         | 설치와 Development·Preview 연결 완료. Google OAuth와 이메일 인증 코드 사용, 시험 사용자 5명과 플랫폼 E2E 33개 확인(3f347a8 반영 시점). Production 키와 웹훅은 대기   |
 | CI            | 사용하지 않는다(2026-09-28 사용자 결정). 원격 CI 비활성화 완료, CI 파일은 작업 브랜치와 main(3f347a8 반영)에서 제거                |
-| 로컬 환경     | 2026-09-29부터 macOS(Darwin 25.5, zsh, Node.js 22.23.2, pnpm 10.29.2, GitHub CLI 설치, Vercel CLI 미설치)에서 작업한다. 이전 환경은 Windows 11, PowerShell과 Git Bash, Node.js 22.20.0, Vercel CLI 60.1.3이다 |
+| 로컬 환경     | 2026-09-30의 작업은 Windows 11(PowerShell과 Git Bash, Node.js 22.20.0, Vercel CLI 60.1.3 인증 완료, GitHub CLI 설치)에서 수행했다. `.env.local`(Artificial Analysis 키 포함)과 `.env.platform.local`이 준비되어 있다. 2026-09-29에는 macOS(Darwin 25.5, zsh, Node.js 22.23.2)에서도 작업했다 |
 
 ## 6. 자주 사용하는 명령
 
