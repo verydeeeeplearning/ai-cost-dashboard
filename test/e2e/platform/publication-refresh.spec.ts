@@ -79,9 +79,9 @@ test('앱을 다시 빌드하지 않고 새 발행을 새 견적에 반영하고
       input: PARITY_SCENARIOS[0]![1],
     })
     const beforeRevision = stringField(before.revision, 'id')
+    // 발행 전에 연 화면은 발행 뒤에도 열어 둔다(2D 6-2).
     const initial = await newEstimate(browser, baseURL)
     await expect(versionSelect(initial.page)).toHaveValue(BASE)
-    await initial.close()
 
     // Act: 가격 파일을 입력하고, 검증·검토 요청·승인 뒤 발행한다.
     const imported = await ok(page, 'POST', '/api/ingestion/imports', {
@@ -124,6 +124,17 @@ test('앱을 다시 빌드하지 않고 새 발행을 새 견적에 반영하고
     })
     const releaseId = stringField(await ok(page, 'GET', '/api/catalog/current'), 'releaseId')
     expect(releaseId).toMatch(/^pub-/)
+
+    // Assert: 열린 화면은 창 포커스가 돌아올 때 새 버전 표지를 표시하고, 사용자가 선택할 때만 전환한다(2D 6-2).
+    await initial.page.evaluate(() => window.dispatchEvent(new Event('focus')))
+    const marker = bar(initial.page).getByRole('button', { name: /^새 버전으로 전환: / })
+    await expect(marker).toBeVisible()
+    await expect(versionSelect(initial.page)).toHaveValue(BASE)
+    await initial.page.screenshot({ path: 'captures/phase2d-6-2/new-version-marker-1920x1080.png' })
+    await marker.click()
+    await expect(versionSelect(initial.page)).toHaveValue(releaseId)
+    await expect(marker).toHaveCount(0)
+    await initial.close()
 
     // Assert: 같은 빌드의 새 견적은 새 현재 버전을 사용한다.
     const fresh = await newEstimate(browser, baseURL)

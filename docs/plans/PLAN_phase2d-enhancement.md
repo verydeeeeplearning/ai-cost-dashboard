@@ -582,15 +582,15 @@ GitHub CI는 사용하지 않는다. 작업 브랜치 push, main push, 태그 pu
 
 **RED**
 
-- [ ] Test 6.5: `test/unit/presentation/state/current-data-watch.test.tsx`. 창 포커스 복귀와 10분 간격에 조회하고, ID가 바뀌면 표지를 표시하며, 사용자가 전환을 선택할 때만 새 버전을 적용해야 한다. 입력은 자동으로 바뀌지 않아야 한다.
+- [x] Test 6.5: `test/unit/presentation/state/current-data-watch.test.tsx`. 창 포커스 복귀와 10분 간격에 조회하고, ID가 바뀌면 표지를 표시하며, 사용자가 전환을 선택할 때만 새 버전을 적용해야 한다. 입력은 자동으로 바뀌지 않아야 한다.
 
 **GREEN**
 
-- [ ] Task 6.6: 머리글의 새 버전 표지와 전환 확인 창(2C의 기존 창 재사용)을 추가한다.
+- [x] Task 6.6: 머리글의 새 버전 표지와 전환 확인 창(2C의 기존 창 재사용)을 추가한다.
 
 **REFACTOR**
 
-- [ ] Task 6.7: 조회 주기와 캐시 시간을 설정 값 1곳에서 관리한다.
+- [x] Task 6.7: 조회 주기와 캐시 시간을 설정 값 1곳에서 관리한다.
 
 #### 6-3 신선도, 공급업체별 비교표, 결론 영향
 
@@ -787,3 +787,7 @@ Overall: 약 33%(예상 시간 기준, 단계 1~3의 26~37시간 / 전체 78~111
 - 2026-09-30 6-1 RED: `resolve-current-data-bundle.test.ts`(4개)는 유스케이스 모듈이 없어 불러오기 단계에서 실패했고, `catalog.test.ts`의 A2 시험 1개는 캐시 머리글이 no-store여서 실패했다.
 - 2026-09-30 6-1 GREEN: `ResolveCurrentDataBundle`은 현재 자료 묶음(가격 릴리스, InferenceX 성능 스냅숏, GPU 가격 목록, 환율 개정, 모델 성능 스냅숏)의 ID를 반환한다. 환율은 가격 릴리스에 포함하므로 환율 개정 ID는 `release:<가격 릴리스 ID>`다. 현재 자료를 조회하지 못하면 번들 대체 버전의 ID를 반환하고, source=fallback과 사유 코드를 함께 표시한다. A2는 같은 포인터 조회에서 읽은 릴리스로 `data` 묶음을 추가하고, 로그인 토큰이 없는 요청은 `public, max-age=0, s-maxage=60, stale-while-revalidate=300`으로 공유 캐시에 보관한다. 따라서 새 발행은 최대 60초 뒤 새 견적에 반영된다. A4의 현재 모델 목록은 no-store를 유지한다. 성능·GPU 가격·모델 성능 자료는 아직 번들만 있으므로, 서버는 `BundledCompanionData`로 번들 ID를 반환하고, 2D 단계 7의 수집 자동화에서 DB 자료로 바꾼다. 브라우저 구성 루트는 http 방식에서 `HttpCurrentDataRepository`(A2)를, 번들 방식에서 `BundledCurrentData`를 사용한다.
 - 2026-09-30 6-1 REFACTOR(Task 6.4): 2C의 현재 버전 해석(`HttpReferenceData.getDefaultReleaseId`)과 새 어댑터가 같은 A2 경로 상수 `CURRENT_CATALOG_PATH`를 사용한다. 두 값은 A2의 같은 포인터 조회에서 만들므로 서로 다를 수 없고, 기본 버전 해석은 기존 응답(묶음 없는 A2)과의 호환을 위해 releaseId만 읽는다.
+- 2026-09-30 6-2 RED: `current-data-watch.test.tsx`(8개)는 감시 모듈이 없어 불러오기 단계에서 실패했다.
+- 2026-09-30 6-2 GREEN: `useCurrentDataWatch`는 첫 조회 결과를 기준으로 삼고, 창 포커스 복귀와 10분 간격으로 현재 자료를 다시 조회한다. ID가 바뀌면 문맥 막대의 버전 선택 옆에 '새 버전으로 전환: <버전 이름>' 단추를 표시하고 버전 목록을 다시 조회하며, 입력의 버전은 바꾸지 않는다. 사용자가 단추를 누르면 2C의 기존 버전 변경 절차(저장하지 않은 입력·재설정·계약 해제의 확인 창)로 전환한다. 조회에 실패하면 이전 자료를 유지한다. 이미 새 버전을 사용하는 입력에는 표지를 표시하지 않는다.
+- 2026-09-30 6-2 결함 수정: 발행 반영 E2E에 열린 화면의 표지 확인을 추가했더니 표지가 나타나지 않았다. A2의 `stale-while-revalidate`를 브라우저도 적용해 발행 직후 첫 재조회에 이전 응답을 사용했기 때문이다. 따라서 A2는 브라우저에 `public, no-cache`(매번 재검증)를, CDN에 `CDN-Cache-Control: public, s-maxage=60, stale-while-revalidate=300`을 지정한다. 로그인 토큰이 있는 요청은 no-store를 유지한다. 수정 뒤 E2E에서 열린 화면의 표지, 선택할 때만 적용되는 전환, 새 견적의 새 버전을 확인했다(`captures/phase2d-6-2`). 표지가 나타나면 1920px 문맥 막대가 2줄이 되지만, 새 발행이 있을 때만 표시하므로 정상 상태의 한 줄 기준은 유지한다.
+- 2026-09-30 6-2 REFACTOR(Task 6.7): 감시 주기(600초), CDN 공유 캐시(60초), 재검증 허용 시간(300초)을 `src/application/current-data-timing.ts` 한 곳에서 관리하고, 화면의 감시와 A2 머리글이 같은 값을 읽는다. 또한 번들 동반 자료의 GPU 가격 목록 ID를 상수(`LATEST_GPU_PRICE_CATALOG_ID`)로 바꿔, 열린 화면의 주기적 조회가 자료 파일을 내려받지 않게 했다. 통합 시험은 상수가 번들 파일의 ID와 같은지 확인한다.

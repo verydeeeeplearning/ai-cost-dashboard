@@ -5,25 +5,23 @@ import type {
   CurrentDataIds,
   CurrentDataRepository,
 } from '@/application/ports/current-data-repository'
-import type { GpuPriceCatalogRepository } from '@/application/ports/gpu-price-catalog-repository'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
 import {
   LATEST_BENCHMARK_SNAPSHOT_ID,
+  LATEST_GPU_PRICE_CATALOG_ID,
   LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID,
 } from './bundled-benchmarks'
 import { CURRENT_CATALOG_PATH, type JsonFetcher } from './http-reference-data'
 
 /**
- * 번들에 포함한 성능·GPU 가격·모델 성능 자료의 현재 ID다. 스냅숏 원문은 크므로 ID 상수를 사용하고, GPU 가격 목록은
- * 작은 파일이므로 목록의 ID를 읽는다.
+ * 번들에 포함한 성능·GPU 가격·모델 성능 자료의 현재 ID다. 열린 화면이 주기적으로 조회하므로, 자료 파일을 내려받지 않고
+ * ID 상수를 사용한다.
  */
 export class BundledCompanionData implements CompanionDataRepository {
-  constructor(private readonly gpuPrices: GpuPriceCatalogRepository) {}
-
   async getCompanions(): Promise<CompanionDataIds> {
     return {
       benchmarkSnapshotId: LATEST_BENCHMARK_SNAPSHOT_ID,
-      gpuPriceCatalogId: (await this.gpuPrices.getCatalog()).catalogId,
+      gpuPriceCatalogId: LATEST_GPU_PRICE_CATALOG_ID,
       modelPerformanceSnapshotId: LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID,
     }
   }

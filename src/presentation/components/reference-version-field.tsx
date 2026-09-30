@@ -6,8 +6,10 @@ import type {
   ReferenceVersionsDto,
 } from '@/application/dtos/reference-versions'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { CurrentDataBundleDto } from '@/application/dtos/current-data'
 import type { Result } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
+import { useCurrentDataWatch } from '@/presentation/state/current-data-watch'
 import {
   settle,
   withUnexpectedGuidance,
@@ -22,6 +24,8 @@ export interface ReferenceVersionServices {
     input: ScenarioInput,
     releaseId: string,
   ) => Promise<Result<ReferenceVersionChangeDto>>
+  /** 새 견적의 현재 자료 묶음이다. 있으면 새 발행을 감시해 전환 표지를 표시한다(2D 6-2). */
+  readonly currentData?: () => Promise<CurrentDataBundleDto>
 }
 
 /** 계약 가격 사용 가능 여부다. signed_out이면 계약 가격을 읽을 수 없다. */
@@ -91,7 +95,10 @@ export function ReferenceVersionField({
   const [listing, setListing] = useState<ScreenResult<ReferenceVersionsDto>>()
   const [pending, setPending] = useState<PendingChange>()
   const failure = useRef<number>(undefined)
+  const watch = useCurrentDataWatch(services.currentData)
+  const published = watch.changed ? watch.latest?.priceReleaseId : undefined
 
+  // 새 발행을 감지하면 버전 목록을 다시 조회해 새 버전의 이름과 상태를 표시한다. 입력의 버전은 바꾸지 않는다.
   useEffect(() => {
     let cancelled = false
     void settle(services.listVersions()).then((result) => {
@@ -100,7 +107,7 @@ export function ReferenceVersionField({
     return () => {
       cancelled = true
     }
-  }, [services])
+  }, [services, published])
 
   if (listing === undefined) return <Pending label={copy.release} />
 
@@ -187,6 +194,19 @@ export function ReferenceVersionField({
         <span id={`${id}-version-hint`} className={styles.srOnly}>
           {hint}
         </span>
+        {published === undefined || published === scenario.releaseId ? null : (
+          <button
+            type="button"
+            className={styles.button}
+            disabled={onScenarioChange === undefined}
+            onClick={() => {
+              watch.acknowledge()
+              void change(published)
+            }}
+          >
+            {copy.newVersionMarker(titleOf(published))}
+          </button>
+        )}
         {pending === undefined ? null : (
           <div
             role="group"

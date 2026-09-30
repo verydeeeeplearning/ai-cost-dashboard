@@ -29,7 +29,6 @@ import { UnconfiguredCurrentActor } from '@/infrastructure/http/unconfigured-cur
 import {
   createBundledBenchmarkRepository,
   createBundledCandidateRepository,
-  createBundledGpuPriceRepository,
 } from '@/infrastructure/reference-data/bundled-benchmarks'
 import { BundledCompanionData } from '@/infrastructure/reference-data/current-data'
 import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
@@ -111,7 +110,7 @@ export function createServerContainer(
           ...repositories,
           getCurrentCatalog: new GetCurrentCatalog({
             ...repositories,
-            companions: new BundledCompanionData(createBundledGpuPriceRepository()),
+            companions: new BundledCompanionData(),
           }),
           getCatalogRelease: new GetCatalogRelease(repositories),
           listModelCatalog: new ListModelCatalog({

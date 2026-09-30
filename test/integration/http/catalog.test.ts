@@ -60,8 +60,9 @@ describe('공개 기준정보 API(A2~A4)', () => {
     )
 
     expect(response.status).toBe(200)
-    expect(response.headers.get('cache-control')).toContain('s-maxage=60')
-    expect(response.headers.get('cache-control')).toContain('stale-while-revalidate')
+    expect(response.headers.get('cache-control')).toBe('public, no-cache')
+    expect(response.headers.get('cdn-cache-control')).toContain('s-maxage=60')
+    expect(response.headers.get('cdn-cache-control')).toContain('stale-while-revalidate')
     expect(response.body).toMatchObject({
       releaseId: RELEASE_ID,
       data: {

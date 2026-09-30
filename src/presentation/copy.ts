@@ -919,6 +919,8 @@ export const COPY = {
       cancel: '취소',
     },
     versionChanged: (title: string) => `기준정보 버전을 바꿨다: ${title}`,
+    /** 새 가격 버전이 발행되었을 때 문맥 막대에 표시하는 전환 단추다. 누를 때만 기존 확인 절차로 전환한다. */
+    newVersionMarker: (title: string) => `새 버전으로 전환: ${title}`,
     versionChangeFailed: (code: string) => `기준정보 버전을 바꾸지 못했다(${code}).`,
     displayCurrency: '표시 통화',
     displayCurrencyHint:

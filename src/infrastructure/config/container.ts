@@ -128,7 +128,7 @@ export function createContainer(options: ContainerOptions = {}): Container {
   const dependencies = { referenceData, hasher: new Sha256Hasher(), benchmarks, candidates }
   const prices = createBundledGpuPriceRepository()
   const performance = createBundledModelPerformanceRepository()
-  const bundledCurrent = new BundledCurrentData(bundledReleases, new BundledCompanionData(prices))
+  const bundledCurrent = new BundledCurrentData(bundledReleases, new BundledCompanionData())
   const scenarios = new LocalStorageScenarioRepository(
     options.storage ?? (() => globalThis.localStorage),
   )

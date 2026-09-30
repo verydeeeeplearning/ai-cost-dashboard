@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { createContainer } from '@/infrastructure/config/container'
-import { createBundledGpuPriceRepository } from '@/infrastructure/reference-data/bundled-benchmarks'
+import {
+  createBundledBenchmarkRepository,
+  createBundledGpuPriceRepository,
+  createBundledModelPerformanceRepository,
+} from '@/infrastructure/reference-data/bundled-benchmarks'
 import {
   BundledCompanionData,
   HttpCurrentDataRepository,
@@ -22,12 +26,21 @@ const answering =
   async () => ({ status, body })
 
 describe('현재 자료 묶음 어댑터(2D 6-1)', () => {
-  it('번들 동반 자료는 번들 스냅숏과 GPU 가격 목록의 ID를 반환한다', async () => {
+  it('번들 동반 자료는 번들 스냅숏과 GPU 가격 목록의 ID를 반환하고, ID 상수는 번들 파일의 ID와 같다', async () => {
     // Act
-    const ids = await new BundledCompanionData(createBundledGpuPriceRepository()).getCompanions()
+    const ids = await new BundledCompanionData().getCompanions()
 
     // Assert
     expect(ids).toEqual(BUNDLED)
+    expect((await createBundledGpuPriceRepository().getCatalog()).catalogId).toBe(
+      ids.gpuPriceCatalogId,
+    )
+    expect((await createBundledBenchmarkRepository().getSnapshot()).snapshotId).toBe(
+      ids.benchmarkSnapshotId,
+    )
+    expect((await createBundledModelPerformanceRepository().getSnapshot()).snapshotId).toBe(
+      ids.modelPerformanceSnapshotId,
+    )
   })
 
   it('번들 방식 구성은 번들 기본 버전으로 현재 자료 묶음을 만든다', async () => {
