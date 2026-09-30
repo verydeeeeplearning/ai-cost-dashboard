@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
+import type { CostValueDto } from '@/application/dtos/common'
+import type { DecisionSummaryDto } from '@/application/dtos/decision-summary'
 import { valueOrThrow } from '@/application/errors'
 import type { ScopedRelease } from '@/application/reference-data/reference-release'
-import { PreviewPriceImpact } from '@/application/use-cases/preview-price-impact'
+import { conclusionKey, PreviewPriceImpact } from '@/application/use-cases/preview-price-impact'
 import { Decimal } from '@/domain/value-objects/decimal'
 import {
   FakeHasher,
@@ -99,6 +101,47 @@ describe('가격 변경의 결론 영향(2D 6-3)', () => {
     // Assert
     expect(impact.discontinuedOptionIds).toEqual(['api-balanced'])
     expect(impact).toMatchObject({ comparable: false, after: null, conclusionChanged: null })
+  })
+
+  it('결론 키는 기준안 대비 방향(낮음·같음·높음·비교 불가)과 제시 조합, 권장 조합이 다를 때만 달라진다', () => {
+    // Arrange
+    const summary = (
+      difference: CostValueDto,
+      selection: readonly { workloadId: string; optionId: string }[] | null,
+      mix: string | null,
+    ) =>
+      ({
+        statements: [
+          {
+            questionType: 'savings',
+            status: 'decided',
+            ...(selection === null ? {} : { recommendation: { selection } }),
+          },
+        ],
+        savings: { difference },
+        ...(mix === null ? {} : { recommendedMix: { selection: [{ optionId: mix }] } }),
+      }) as unknown as DecisionSummaryDto
+    const money = (amount: string): CostValueDto => ({
+      status: 'calculated',
+      value: { amount, currency: 'USD' },
+    })
+    const unknown: CostValueDto = { status: 'unknown', reasonCode: 'X', missingFields: [] }
+    const pick = [{ workloadId: 'w1', optionId: 'api-basic' }]
+
+    // Act
+    const keys = [
+      conclusionKey(summary(money('-5'), pick, 'api-basic')),
+      conclusionKey(summary(money('-9'), pick, 'api-basic')),
+      conclusionKey(summary(money('0'), pick, 'api-basic')),
+      conclusionKey(summary(money('3'), pick, 'api-basic')),
+      conclusionKey(summary(unknown, pick, 'api-basic')),
+      conclusionKey(summary(money('-5'), null, 'api-basic')),
+      conclusionKey(summary(money('-5'), pick, null)),
+    ]
+
+    // Assert
+    expect(keys[0]).toBe(keys[1])
+    expect(new Set(keys).size).toBe(6)
   })
 
   it('없는 버전은 RELEASE_NOT_FOUND로 거부한다', async () => {

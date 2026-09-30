@@ -23,7 +23,7 @@ function savingsDirection(summary: DecisionSummaryDto): string {
  * 결론을 비교하는 키다. 결정 질문마다 결론 상태와 제시한 조합, 기준안 대비 방향, 권장 조합을 기록한다. 금액만 바뀌고 이
  * 항목이 같으면 결론은 바뀌지 않은 것이다.
  */
-function conclusionKey(summary: DecisionSummaryDto): string {
+export function conclusionKey(summary: DecisionSummaryDto): string {
   return JSON.stringify([
     summary.statements.map((statement) => [
       statement.questionType,

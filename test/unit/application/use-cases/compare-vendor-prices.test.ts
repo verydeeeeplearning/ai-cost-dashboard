@@ -204,6 +204,53 @@ describe('공급업체별 가격 비교(2D 6-3)', () => {
     expect(result.rows.some((row) => row.isCurrent)).toBe(false)
   })
 
+  it('확인일이 없는 단가는 가장 오래된 것으로 보고, 행의 모든 단가에 확인일이 없으면 신선도를 표시하지 않는다', () => {
+    // Arrange
+    const undated = [
+      price('e-in-old', 'Provider E', 'input_token', '0.3', { checkedOn: null }),
+      price('e-in', 'Provider E', 'input_token', '0.2', { checkedOn: null }),
+      price('e-out', 'Provider E', 'output_token', '0.6', { checkedOn: null }),
+      price('f-in', 'Provider F', 'input_token', '0.5', { checkedOn: '2026-09-20' }),
+      price('f-in-undated', 'Provider F', 'input_token', '0.1', { checkedOn: null }),
+    ]
+
+    // Act
+    const rows = compare(undated).rows
+
+    // Assert
+    expect(rows.find((row) => row.provider === 'Provider E')).toMatchObject({
+      inputPerMillion: '0.3',
+      checkedOn: null,
+      freshness: null,
+    })
+    expect(rows.find((row) => row.provider === 'Provider F')?.inputPerMillion).toBe('0.5')
+  })
+
+  it('OpenRouter가 아닌 집계 채널은 가격 종류를 그대로 표시하고, 혼합 단가가 없는 행끼리는 입력 순서를 유지한다', () => {
+    // Arrange
+    const channels = [
+      price('g-in', 'Reseller G', 'input_token', '0.2', {
+        market: { vendorChannel: 'aggregator' },
+      }),
+      price('g-out', 'Reseller G', 'output_token', '0.2', {
+        market: { vendorChannel: 'aggregator' },
+      }),
+      price('h-in', 'Provider H', 'input_token', '0.1'),
+      price('i-in', 'Provider I', 'input_token', '0.1'),
+    ]
+
+    // Act
+    const result = compare(channels, [])
+
+    // Assert
+    expect(result.rows.map((row) => [row.provider, row.label])).toEqual([
+      ['Reseller G', 'list'],
+      ['Provider H', 'list'],
+      ['Provider I', 'list'],
+    ])
+    expect(result.lowestKey).toBe(result.rows[0]!.key)
+  })
+
   it('단가가 없으면 빈 비교 결과다', () => {
     // Act
     const result = compare([])
