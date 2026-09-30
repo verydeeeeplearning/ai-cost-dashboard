@@ -37,6 +37,7 @@ import type { IngestionGroupSettings } from './ingestion-api'
 import { createBenchmarkRoutes, type BenchmarkRouteId } from './benchmarks-api'
 import { EnvBillingConnectionRegistry } from '@/infrastructure/billing/connection-registry'
 import { OpenAiBillingConnector } from '@/infrastructure/billing/openai-billing-connector'
+import { AnthropicBillingConnector } from '@/infrastructure/billing/anthropic-billing-connector'
 import {
   createBillingApiRoutes,
   type BillingApiDependencies,
@@ -149,6 +150,9 @@ function billingDependencies(): BillingApiDependencies {
     billingRegistry: registry,
     billingConnectors: {
       openai: new OpenAiBillingConnector({ credential: (alias) => registry.credential(alias) }),
+      anthropic: new AnthropicBillingConnector({
+        credential: (alias) => registry.credential(alias),
+      }),
     },
     ...(database.ok
       ? { idempotency: { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher } }

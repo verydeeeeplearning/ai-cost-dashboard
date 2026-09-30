@@ -1,4 +1,5 @@
 import 'server-only'
+import type { BillingApiPage } from '@/application/platform/ports/billing-connections'
 import {
   BILLING_FILE_FIELDS,
   type BillingFileField,
@@ -7,9 +8,12 @@ import {
 import { SourceConnectorError } from '@/application/platform/ports/source-connector'
 import {
   LosslessNumber,
+  SourceHttpClient,
   SourceHttpError,
   type AddressLookup,
   type FetchLike,
+  type SourceEndpoint,
+  type SourceResponse,
 } from '@/infrastructure/ingestion/http/source-http-client'
 
 /** 청구 API 어댑터의 공통 의존성이다. 키는 서버 등록부가 alias로 제공한다. */
@@ -113,3 +117,72 @@ export function arrayOf(value: unknown, what: string): readonly unknown[] {
 }
 
 export const optionalText = (value: unknown) => (typeof value === 'string' ? value : '')
+
+/** 서버 등록부에서 연결의 관리자 키를 읽는다. 키가 없으면 설정 없음 오류다. */
+export function requireBillingKey(options: BillingApiAdapterOptions, alias: string): string {
+  const key = options.credential(alias)
+  if (key === null)
+    throw new SourceConnectorError(
+      'SOURCE_NOT_CONFIGURED',
+      '청구 연결의 관리자 키가 서버에 설정되지 않았다.',
+      false,
+    )
+  return key
+}
+
+/** 공급업체 endpoint 1개의 요청 범위다. 키 머리글의 이름과 형식만 지정하고, 키는 임시 환경 변수로만 전달한다. */
+export interface BillingEndpoint {
+  readonly origin: string
+  readonly path: string
+  readonly credential: { readonly header: string; readonly scheme?: 'Bearer' }
+  readonly headers?: SourceEndpoint['headers']
+}
+
+/**
+ * 공급업체 JSON 1쪽을 요청한다. 등록한 origin과 경로만 요청하는 공통 HTTP 클라이언트를 사용하고, HTTP 실패는 키를
+ * 드러내지 않는 수집 오류로 바꾼다. 응답 본문이 객체가 아니면 구조 변경 오류다.
+ */
+export async function getBillingJson(
+  options: BillingApiAdapterOptions,
+  key: string,
+  endpoint: BillingEndpoint,
+  query: URLSearchParams,
+): Promise<{ readonly response: SourceResponse; readonly body: Record<string, unknown> }> {
+  const client = new SourceHttpClient(
+    {
+      origin: endpoint.origin,
+      pathPrefixes: [endpoint.path],
+      credential: { ...endpoint.credential, envVar: BILLING_KEY_ENV },
+      ...(endpoint.headers === undefined ? {} : { headers: endpoint.headers }),
+    },
+    {
+      env: { [BILLING_KEY_ENV]: key },
+      ...(options.fetch === undefined ? {} : { fetch: options.fetch }),
+      ...(options.lookup === undefined ? {} : { lookup: options.lookup }),
+      ...(options.now === undefined ? {} : { now: options.now }),
+    },
+  )
+  let fetched
+  try {
+    fetched = await client.getJson(`${endpoint.origin}${endpoint.path}?${query.toString()}`)
+  } catch (error) {
+    throw billingHttpError(error)
+  }
+  return { response: fetched.response, body: recordOf(fetched.body, '응답') }
+}
+
+/** 응답 원문과 공통 실적 행으로 수집 1쪽을 만든다. 다음 쪽은 has_more와 next_page가 모두 있을 때만 요청한다. */
+export function billingPage(
+  response: SourceResponse,
+  body: Record<string, unknown>,
+  rows: readonly RawBillingRow[],
+): BillingApiPage {
+  return {
+    evidenceUrl: response.evidenceUrl,
+    bytes: response.bytes,
+    observedAt: response.observedAt,
+    metadata: response.metadata,
+    rows,
+    nextPage: body.has_more === true && typeof body.next_page === 'string' ? body.next_page : null,
+  }
+}

@@ -5,18 +5,17 @@ import type {
   BillingApiRequest,
 } from '@/application/platform/ports/billing-connections'
 import type { RawBillingRow } from '@/application/platform/ports/billing-file-parser'
-import { SourceConnectorError } from '@/application/platform/ports/source-connector'
-import { SourceHttpClient } from '@/infrastructure/ingestion/http/source-http-client'
 import {
-  BILLING_KEY_ENV,
   arrayOf,
-  billingHttpError,
+  billingPage,
   billingRow,
   countText,
   dateOfUnix,
   decimalText,
+  getBillingJson,
   optionalText,
   recordOf,
+  requireBillingKey,
   structureChanged,
   unixOf,
   type BillingApiAdapterOptions,
@@ -57,28 +56,8 @@ export class OpenAiBillingConnector implements BillingApiConnector {
   constructor(private readonly options: BillingApiAdapterOptions) {}
 
   async fetchPage(request: BillingApiRequest): Promise<BillingApiPage> {
-    const key = this.options.credential(request.alias)
-    if (key === null)
-      throw new SourceConnectorError(
-        'SOURCE_NOT_CONFIGURED',
-        '청구 연결의 관리자 키가 서버에 설정되지 않았다.',
-        false,
-      )
+    const key = requireBillingKey(this.options, request.alias)
     const cost = request.recordKind === 'cost'
-    const path = cost ? COSTS_PATH : USAGE_PATH
-    const client = new SourceHttpClient(
-      {
-        origin: ORIGIN,
-        pathPrefixes: [path],
-        credential: { header: 'authorization', scheme: 'Bearer', envVar: BILLING_KEY_ENV },
-      },
-      {
-        env: { [BILLING_KEY_ENV]: key },
-        ...(this.options.fetch === undefined ? {} : { fetch: this.options.fetch }),
-        ...(this.options.lookup === undefined ? {} : { lookup: this.options.lookup }),
-        ...(this.options.now === undefined ? {} : { now: this.options.now }),
-      },
-    )
     const query = new URLSearchParams({
       start_time: String(unixOf(request.start)),
       end_time: String(unixOf(request.end)),
@@ -90,13 +69,16 @@ export class OpenAiBillingConnector implements BillingApiConnector {
     ))
       query.append('group_by', group)
     if (request.page !== null) query.set('page', request.page)
-    let fetched
-    try {
-      fetched = await client.getJson(`${ORIGIN}${path}?${query.toString()}`)
-    } catch (error) {
-      throw billingHttpError(error)
-    }
-    const body = recordOf(fetched.body, '응답')
+    const { response, body } = await getBillingJson(
+      this.options,
+      key,
+      {
+        origin: ORIGIN,
+        path: cost ? COSTS_PATH : USAGE_PATH,
+        credential: { header: 'authorization', scheme: 'Bearer' },
+      },
+      query,
+    )
     const buckets = arrayOf(body.data, '응답의 data')
     const rows: RawBillingRow[] = []
     for (const item of buckets) {
@@ -176,15 +158,6 @@ export class OpenAiBillingConnector implements BillingApiConnector {
         }
       }
     }
-    const next =
-      body.has_more === true && typeof body.next_page === 'string' ? body.next_page : null
-    return {
-      evidenceUrl: fetched.response.evidenceUrl,
-      bytes: fetched.response.bytes,
-      observedAt: fetched.response.observedAt,
-      metadata: fetched.response.metadata,
-      rows,
-      nextPage: next,
-    }
+    return billingPage(response, body, rows)
   }
 }
