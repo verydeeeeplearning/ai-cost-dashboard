@@ -74,7 +74,7 @@ test('가격 관리 목록·후보·변경 세트 상세를 해상도 5개에서
     await capture(page, 'data-change-sets-empty')
 
     await page.getByRole('tab', { name: '변경 후보' }).click()
-    await page.getByLabel('가격 파일(CSV 또는 JSON, 5MiB 이하)').setInputFiles({
+    await page.getByLabel('가격 파일(CSV 또는 JSON, 2MiB·5,000행 이하)').setInputFiles({
       name: `prices-${randomUUID()}.csv`,
       mimeType: 'text/csv',
       buffer: Buffer.from(`${PRICE_CSV}\n`),

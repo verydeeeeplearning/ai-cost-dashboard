@@ -125,6 +125,30 @@ export default defineConfig({
       dependencies: ['clerk-setup'],
       use: { ...devices['Desktop Chrome'] },
     },
+    {
+      // 공개 현재 버전을 바꾸므로, 다른 플랫폼 E2E가 모두 끝난 뒤 실행한다.
+      name: 'catalog-publication',
+      testMatch: /catalog-publication\.spec\.ts/,
+      dependencies: [
+        'clerk-setup',
+        'public-pages',
+        'invitations',
+        'authentication',
+        'projects',
+        'save-flow',
+        'organization-settings',
+        'platform-roles',
+        'budgets',
+        'experiments',
+        'public-links',
+        'imports',
+        'verification-captures',
+        'catalog-management',
+        'cross-organization',
+        'share-link-save',
+      ],
+      use: { ...devices['Desktop Chrome'] },
+    },
   ],
   webServer: [
     {

@@ -330,7 +330,7 @@ function CandidatePanel({
                 </option>
               ))}
             </select>
-            <label htmlFor={fileId}>가격 파일(CSV 또는 JSON, 5MiB 이하)</label>
+            <label htmlFor={fileId}>가격 파일(CSV 또는 JSON, 2MiB·5,000행 이하)</label>
             <input
               id={fileId}
               type="file"

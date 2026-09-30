@@ -167,7 +167,7 @@ describe('가격 관리 목록', () => {
     const file = new File(['provider,rate\n'], 'prices.csv', { type: 'text/csv' })
 
     // Act
-    fireEvent.change(screen.getByLabelText('가격 파일(CSV 또는 JSON, 5MiB 이하)'), {
+    fireEvent.change(screen.getByLabelText('가격 파일(CSV 또는 JSON, 2MiB·5,000행 이하)'), {
       target: { files: [file] },
     })
     fireEvent.click(screen.getByRole('button', { name: '파일 입력' }))

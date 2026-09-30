@@ -167,7 +167,7 @@ describe('가격 관리 API 연결', () => {
     fireEvent.click(await screen.findByRole('tab', { name: '변경 후보' }))
 
     // Act
-    fireEvent.change(screen.getByLabelText('가격 파일(CSV 또는 JSON, 5MiB 이하)'), {
+    fireEvent.change(screen.getByLabelText('가격 파일(CSV 또는 JSON, 2MiB·5,000행 이하)'), {
       target: { files: [new File(['a,b'], 'prices.csv', { type: 'text/csv' })] },
     })
     fireEvent.click(screen.getByRole('button', { name: '파일 입력' }))

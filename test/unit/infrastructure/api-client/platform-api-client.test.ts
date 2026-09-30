@@ -53,8 +53,11 @@ describe('플랫폼 API 클라이언트', () => {
       body: {},
     })
 
+    // 공개 조회 경로라도 쓰기 요청이면 토큰을 보낸다.
+    await client.request('/api/catalog/releases', { method: 'POST', body: {} })
+
     // Assert
-    expect(fetcher).toHaveBeenCalledTimes(5)
+    expect(fetcher).toHaveBeenCalledTimes(6)
     for (const [, options] of fetcher.mock.calls)
       expect((options as RequestInit).headers).toMatchObject({
         Authorization: 'Bearer session-token',
