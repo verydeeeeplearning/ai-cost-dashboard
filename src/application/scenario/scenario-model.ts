@@ -5,6 +5,7 @@ import type {
   HardwareWorkloadCurveInput,
   ScenarioInput,
   ScenarioWorkloadInput,
+  ThroughputSelectionInput,
   ThroughputSource,
 } from '@/application/dtos/scenario-input'
 import type {
@@ -248,6 +249,7 @@ export function buildScenarioModel(
         release,
         hardware,
         adjustment,
+        selections: input.references?.throughputSelections ?? [],
         profileOf: (workloadId) =>
           required(
             workloads.find(({ template }) => template.id === workloadId),
@@ -279,6 +281,8 @@ interface HardwareContext {
   readonly release: ScopedRelease
   readonly hardware: HardwareReferences | undefined
   readonly adjustment: AssumptionAdjustment | undefined
+  /** 형식 5의 성능 선택이다. 선택한 대안은 선택의 가동률을 사용한다(2C 5-4). */
+  readonly selections: readonly ThroughputSelectionInput[]
   /** 업무의 수요 가정이다. 민감도 분석의 토큰 가정을 반영한 요청당 토큰으로 근사 여부를 정한다. */
   readonly profileOf: (workloadId: string) => WorkloadDemandProfile
 }
@@ -345,7 +349,16 @@ function hardwareOptionOf(
 ): GpuDeploymentOption {
   const { release } = context
   const template = rentalTemplateOf(release, item.hosting)
-  const { headroomFactor, utilization } = release.gpuSizing
+  const { headroomFactor } = release.gpuSizing
+  // 형식 5의 성능 선택이 있으면 선택의 가동률을 사용한다. 대안의 선택은 모두 같은 가동률이다(referenceSelectionIssues).
+  const selected = context.selections.find(({ optionId }) => optionId === item.optionId)
+  const utilization =
+    selected === undefined
+      ? release.gpuSizing.utilization
+      : {
+          value: Decimal.parse(selected.utilization),
+          sourceRef: `benchmark-revision:${selected.revisionId}`,
+        }
   const { price } = item
   const priceSourceRef =
     price.sourceRef ?? (price.source === 'org_quote' ? USER_INPUT_SOURCE : undefined)

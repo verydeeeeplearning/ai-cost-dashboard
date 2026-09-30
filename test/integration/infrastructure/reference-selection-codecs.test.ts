@@ -185,8 +185,11 @@ describe('형식 5의 참조 선택과 구형 입력의 호환', () => {
         }),
       ),
     ).toEqual([
+      // 시나리오에 하드웨어 대안 gpu-a가 없으므로, 두 선택 모두 UNKNOWN_OPTION이다(2C 5-4).
+      'references.throughputSelections.gpu-a.chat:UNKNOWN_OPTION',
       'references.throughputSelections.gpu-a.chat:DUPLICATE_SELECTION',
       'references.throughputSelections.gpu-a.chat.utilization:OUT_OF_RANGE',
+      'references.throughputSelections.gpu-a.chat:UNKNOWN_OPTION',
     ])
     expect(codes({ ...syntheticScenario(), references: references() })).toEqual([
       'references:UNSUPPORTED_VERSION',

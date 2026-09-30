@@ -1972,15 +1972,15 @@ DB 발행으로 이전할 때 번들 스냅숏을 고정한 형식 4 시나리�
 
 **RED**
 
-- [ ] Test 5.19: `test/unit/domain/services/gpu-sizing.test.ts`·`test/unit/application/scenario/benchmark-loads.test.ts`. 월 수요가 각각 1,000토큰인 업무 2개에서 대안 A의 GPU당 월 처리량 1,000/500토큰은 GPU 3개, 대안 B의 2,000/1,000토큰은 GPU 2개다(여유율 1, 구성당 GPU 1개). 서로 다른 길이·곡선·응답 목표·누락 선택도 실제 GPU 수로 확인한다.
+- [x] Test 5.19: `test/unit/domain/services/gpu-sizing.test.ts`·`test/unit/application/scenario/benchmark-loads.test.ts`. 월 수요가 각각 1,000토큰인 업무 2개에서 대안 A의 GPU당 월 처리량 1,000/500토큰은 GPU 3개, 대안 B의 2,000/1,000토큰은 GPU 2개다(여유율 1, 구성당 GPU 1개). 서로 다른 길이·곡선·응답 목표·누락 선택도 실제 GPU 수로 확인한다.
 
 **GREEN**
 
-- [ ] Task 5.20: 기존 scenario-model·deployment-option·gpu-sizing의 GpuLoad와 mix·crossover·self-host-cost의 모든 호출자를 확장한다. 대안·업무별 곡선을 부하에 전달해 `Σ 수요 / 적용 처리량`을 계산하고, 같은 구성을 합친 뒤 여유율·단위 반올림을 1번 적용한다. 새 조합의 미선택은 legacy 공통값으로 자동 대체하지 않는다.
+- [x] Task 5.20: 기존 scenario-model·deployment-option·gpu-sizing의 GpuLoad와 mix·crossover·self-host-cost의 모든 호출자를 확장한다. 대안·업무별 곡선을 부하에 전달해 `Σ 수요 / 적용 처리량`을 계산하고, 같은 구성을 합친 뒤 여유율·단위 반올림을 1번 적용한다. 새 조합의 미선택은 legacy 공통값으로 자동 대체하지 않는다.
 
 **REFACTOR**
 
-- [ ] Task 5.21: summary·mix·crossover·experiments·report가 같은 실제 GPU 산정을 사용하게 한다. 브라우저·서버의 서로 같은 오답만 확인하지 않고, 기대 GPU 수·공유 배분·근거를 직접 확인한다.
+- [x] Task 5.21: summary·mix·crossover·experiments·report가 같은 실제 GPU 산정을 사용하게 한다. 브라우저·서버의 서로 같은 오답만 확인하지 않고, 기대 GPU 수·공유 배분·근거를 직접 확인한다.
 
 #### 5-5 GPU·모델 대응과 가격의 분리
 
@@ -2808,3 +2808,6 @@ Overall: 55%(Test·Task 체크박스 92/166, 2026-09-30 갱신). 계획 작성�
 - 5-7 RED(DB 이전): `test/integration/infrastructure/release-benchmark-snapshots.test.ts`(5개)와 `http-benchmark-repository.test.ts`(3개)는 릴리스 스냅숏 모듈과 브라우저 저장소가 없어 불러오기 단계에서 실패했다. `test/integration/http/benchmarks.test.ts`에 추가한 K4 시험과 서버 구성 시험은 K4 경로가 없고(handler is not a function), 현재 자료 묶음이 번들 스냅숏 ID를 반환해 실패했다.
 - 5-7 GREEN(DB 이전): 공개 릴리스의 성능 곡선은 스냅숏 ID `release-<릴리스 ID>`로 제공한다(`ReleaseBenchmarkRepository`). 스냅숏 JSON은 번들 스냅숏과 같은 형식이고, 모델, 하드웨어, 측정 시나리오, 출처 이름은 번들 최신 스냅숏을 사용한다. 곡선마다 발행 개정 ID(`revisionId`)를 기록하고, 모델·하드웨어 목록에 없는 곡선(예를 들어 MI350X)은 제외 사유로 남긴다. 곡선은 곡선 ID 순서이고, 내용 해시는 해시를 제외한 JSON의 SHA-256이며, 조회일은 릴리스의 발행 시각(번들 적재 릴리스는 적재 시각)이다. 발행 릴리스는 바뀌지 않으므로, 같은 릴리스 스냅숏은 새 수집 뒤에도 같은 곡선과 해시를 반환한다. 반면 번들 스냅숏 ID는 형식 4가 고정한 스냅숏과 해시를 그대로 반환한다.
 - 5-7 GREEN(연결): 서버 구성은 DB가 있으면 이 저장소를 저장 개정본 계산과 현재 자료 묶음(A2)에 사용한다. 최신 스냅숏은 곡선이 있는 공개 현재 버전이고, 곡선이 없으면 번들 최신 스냅숏이다. K4(`GET /api/benchmarks/snapshots/:snapshotId`)는 릴리스 스냅숏 JSON을 장기 캐시로 반환하고, 번들 스냅숏 ID와 없는 스냅숏은 404다. 브라우저는 HTTP 배포에서 `HttpBenchmarkRepository`로 릴리스 스냅숏을 K4에서 한 번 내려받고, 최신 스냅숏은 현재 자료 묶음의 ID를 사용한다. 현재 자료를 읽지 못하면 번들 최신 스냅숏을 사용하지만, 시나리오가 지정한 스냅숏은 대체하지 않는다. 스냅숏 JSON 스키마는 발행 스냅숏의 조회 기록(requests)이 비어 있을 수 있도록 최소 1개 조건을 제거했고, 번들 스냅숏의 내용 해시 시험은 바뀌지 않았다.
+- 5-4 기존 구현: Test 5.19(`gpu-sizing.test.ts`의 'GPU 3개/GPU 2개' 시험), Task 5.20(대안·업무별 곡선의 부하 전달과 `Σ 수요 / 적용 처리량`), Task 5.21(요약·조합·전환 지점·실험·보고서의 같은 산정)은 2C-H 6-2, 6-3, 7-1에서 구현하고 시험했다. 따라서 체크박스를 표시하고, 단계 5에서는 남은 범위(발행 성능 개정과 형식 5 참조 선택의 연결)만 추가했다.
+- 5-4 RED: `test/unit/application/scenario/throughput-selections.test.ts`(3개)는 선택한 가동률이 대안에 적용되지 않고, 다른 개정·번들 곡선·없는 대안·곡선 없는 업무·가동률 충돌을 거부하지 않아 실패했다.
+- 5-4 GREEN: 형식 5의 성능 선택(대안, 업무, 개정 ID, 가동률)은 하드웨어 대안이 고정한 스냅숏 곡선의 발행 개정 ID와 같아야 한다(REVISION_MISMATCH). 번들 스냅숏 곡선은 개정 ID가 없으므로 선택할 수 없다. 선택은 시나리오의 하드웨어 대안(UNKNOWN_OPTION)과 곡선을 고른 업무(UNKNOWN_WORKLOAD_CURVE)를 가리켜야 하고, 대안 1개의 선택은 같은 가동률을 사용한다(UTILIZATION_CONFLICT). 계산 엔진은 가동률을 대안 단위로 적용하기 때문이다. 선택한 대안은 기준정보의 GPU 가동률 대신 선택의 가동률을 사용하고, 근거에는 `benchmark-revision:<개정 ID>`를 출처로 기록한다. 선택하지 않은 대안과 형식 4 시나리오의 계산은 바뀌지 않는다. 기존 형식 5 검사 시험(`reference-selection-codecs.test.ts`)은 시나리오에 없는 대안 `gpu-a`를 선택하므로, 기대값에 UNKNOWN_OPTION을 추가했다.

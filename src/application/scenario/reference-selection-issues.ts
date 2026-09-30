@@ -23,7 +23,9 @@ function isCalendarDate(text: string): boolean {
 /**
  * 형식 5의 참조 선택을 검사한다(2C 단계 3). 실제 계산 스냅숏 ID(releaseId)는 공개 전용이면 공개 버전, 계약 선택이면
  * 계약 버전이어야 한다. 공개 전용 정책은 계약 버전을 가질 수 없고, 계약 정책은 계약 버전이 필요하다. 성능 선택은 대안·업무
- * 조합마다 1개이고, 가동률은 0보다 크고 1 이하다. 발행 여부와 계약의 기반 버전은 서버의 참조 해석이 확인한다.
+ * 조합마다 1개이고, 가동률은 0보다 크고 1 이하다. 또한 성능 선택은 하드웨어 대안의 곡선이 있는 업무를 가리켜야 하고,
+ * 대안 1개의 선택은 같은 가동률을 사용한다(2C 5-4). 발행 여부와 계약의 기반 버전은 서버의 참조 해석이 확인하고, 선택한
+ * 개정과 대안 곡선의 일치는 벤치마크 자료를 조회한 뒤 확인한다(loadHardwareReferences).
  */
 export function referenceSelectionIssues(input: ScenarioInput): FieldIssue[] {
   const references = input.references
@@ -65,6 +67,7 @@ export function referenceSelectionIssues(input: ScenarioInput): FieldIssue[] {
     issues.push(issue('references.valuationDate', 'INVALID_DATE', 'YYYY-MM-DD 날짜가 아니다'))
 
   const seen = new Set<string>()
+  const utilizations = new Map<string, string>()
   for (const selection of references.throughputSelections) {
     const path = `references.throughputSelections.${selection.optionId}.${selection.workloadId}`
     const key = `${selection.optionId}\u0000${selection.workloadId}`
@@ -77,6 +80,25 @@ export function referenceSelectionIssues(input: ScenarioInput): FieldIssue[] {
         max: Decimal.ONE,
       }),
     )
+    const option = input.hardwareOptions?.find(({ optionId }) => optionId === selection.optionId)
+    if (option === undefined) {
+      issues.push(issue(path, 'UNKNOWN_OPTION', '시나리오에 없는 하드웨어 대안이다'))
+      continue
+    }
+    if (!Object.hasOwn(option.workloads, selection.workloadId))
+      issues.push(
+        issue(path, 'UNKNOWN_WORKLOAD_CURVE', '하드웨어 대안에 곡선을 선택하지 않은 업무다'),
+      )
+    const utilization = utilizations.get(selection.optionId)
+    if (utilization === undefined) utilizations.set(selection.optionId, selection.utilization)
+    else if (utilization !== selection.utilization)
+      issues.push(
+        issue(
+          `${path}.utilization`,
+          'UTILIZATION_CONFLICT',
+          '하드웨어 대안 1개의 성능 선택은 같은 가동률을 사용한다',
+        ),
+      )
   }
   return issues
 }

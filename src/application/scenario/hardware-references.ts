@@ -61,8 +61,37 @@ export async function loadHardwareReferences(
   const found = snapshots.filter((snapshot) => snapshot !== undefined)
   return {
     references: { snapshots: found, candidates: candidateList },
-    issues: options.flatMap((option) => referenceIssues(option, found, candidateList)),
+    issues: [
+      ...options.flatMap((option) => referenceIssues(option, found, candidateList)),
+      ...selectionIssues(input, found),
+    ],
   }
+}
+
+/**
+ * 형식 5의 성능 선택이 하드웨어 대안의 곡선과 같은 발행 개정인지 확인한다(2C 5-4). 발행 릴리스 스냅숏의 곡선만 개정
+ * ID가 있으므로, 번들 스냅숏 곡선의 선택은 거부한다. 없는 대안·업무는 referenceSelectionIssues가 기록하므로 건너뛴다.
+ */
+function selectionIssues(
+  input: ScenarioInput,
+  snapshots: readonly BenchmarkSnapshot[],
+): FieldIssue[] {
+  return (input.references?.throughputSelections ?? []).flatMap((selection) => {
+    const option = input.hardwareOptions?.find(({ optionId }) => optionId === selection.optionId)
+    const workload = option?.workloads[selection.workloadId]
+    const snapshot = snapshots.find(({ snapshotId }) => snapshotId === option?.snapshotId)
+    if (option === undefined || workload === undefined || snapshot === undefined) return []
+    const curve = snapshot.curves.find(({ id }) => id === workload.curveId)
+    return curve === undefined || curve.revisionId === selection.revisionId
+      ? []
+      : [
+          issue(
+            `references.throughputSelections.${selection.optionId}.${selection.workloadId}.revisionId`,
+            'REVISION_MISMATCH',
+            '선택한 성능 개정이 하드웨어 대안의 발행 곡선과 다르다',
+          ),
+        ]
+  })
 }
 
 /** 스냅숏을 조회한다. 스냅숏이 없으면, 값이 없고, 나머지 오류는 그대로 던진다. */
