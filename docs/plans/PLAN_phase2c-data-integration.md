@@ -1694,15 +1694,15 @@ DB 원문 어댑터가 0008의 테이블을 사용하므로, 스키마를 먼저
 
 **RED**
 
-- [ ] Test 3.5: `test/integration/infrastructure/http-reference-data-repository.test.ts`·`test/integration/db/published-calculation-parity.test.ts`. 같은 버전·해시·가격으로 HTTP와 DB가 동일 계산하고, current를 계산 중 재조회하지 않는지 확인한다.
+- [x] Test 3.5: `test/integration/infrastructure/http-reference-data-repository.test.ts`·`test/integration/db/published-calculation-parity.test.ts`. 같은 버전·해시·가격으로 HTTP와 DB가 동일 계산하고, current를 계산 중 재조회하지 않는지 확인한다.
 
 **GREEN**
 
-- [ ] Task 3.6: 기존 저장소 포트를 구현하는 HTTP 어댑터, P2·P15·P16·UC02, 브라우저 구성의 http/bundled 선택을 추가한다. 원문 해시·범위·철회 상태를 검사한다.
+- [x] Task 3.6: 기존 저장소 포트를 구현하는 HTTP 어댑터, P2·P15·P16·UC02, 브라우저 구성의 http/bundled 선택을 추가한다. 원문 해시·범위·철회 상태를 검사한다.
 
 **REFACTOR**
 
-- [ ] Task 3.7: 번들·DB·HTTP의 파서·계산을 공유하고, 새 factory·계산 복제를 추가하지 않는다. 명시 버전의 다른 자료 대체와 캐시 누출을 제거한다.
+- [x] Task 3.7: 번들·DB·HTTP의 파서·계산을 공유하고, 새 factory·계산 복제를 추가하지 않는다. 명시 버전의 다른 자료 대체와 캐시 누출을 제거한다.
 
 #### 3-3 버전 선택·계약 선택·불러오기 상태
 
@@ -2718,3 +2718,8 @@ Overall: 14%(29/210). 계획 작성과 외부 공개 문서 조사는 구현 체
 - 3-1 제약: 조직 계약의 실제 컴파일은 기반 공개 버전의 모든 계산 대안에 가격 선택(priceSelection)이 있어야 한다. 현재 발행 버전은 가격 파일로 입력한 모델만 가격 선택이 있으므로, 계약 버전으로 끝까지 계산하는 시험은 만들 수 없다(2C 2-4 기록과 같은 원인). 따라서 DB 시험 `reference-resolution.test.ts`(8개)는 공개 전용 저장·계산·manifest, 계약의 참조 해석 결과, 기반·정책·조직 불일치, 없는 버전, 철회 규칙을 확인하고, 계약의 공개 링크 차단은 가짜 저장소의 공유 시험에서 확인한다. 공급업체 수집(단계 4·7)으로 모든 대안이 가격 선택을 가지면 계약 계산 시험을 추가한다.
 - 3-1 계획과 다른 점: Test 3.2의 HTTP 시험 파일은 만들지 않았다. 공유 문자열 차단은 코덱 시험, 공개 링크 차단은 유스케이스 시험, 403·409 응답은 오류 코드 표 시험, 다른 조직 선택은 DB 시험이 확인한다. 익명 계산은 기존 인증 시험이 거부를 확인한다.
 - 3-1 REFACTOR(Task 3.4, 호환 규칙): 기존 개정·결과 원문은 바꾸지 않는다. 형식 1~4는 계속 읽고, 참조 선택이 없는 새 저장은 형식 3·4로 저장하므로 계산 키와 개정 입력 해시가 바뀌지 않는다. 형식 5만 참조 선택을 해시에 포함하고, 순서만 다른 같은 입력은 같은 해시다. 공개 버전과 계약 버전의 참조 조회는 `ReleaseReferenceSources` 포트 하나로 모았고, 시험용 가짜 저장소처럼 포트가 없으면 공개 기준정보만 사용한다.
+- 3-2 RED: 어댑터 시험 `http-reference-data-repository.test.ts`(6개)는 모듈이 없어 불러오기 단계에서 실패했고, 경로 시험 3개(P2·P15·P16)는 처리 함수가 없어 실패했다. 구성 루트 시험은 http 방식에서 API를 호출하지 않아 실패했다. DB·HTTP 계산 동일성 시험 `published-calculation-parity.test.ts`(2개)는 어댑터 구현 뒤에 작성한 확인 시험이며 처음부터 통과했다.
+- 3-2 GREEN(UC02·P2·P15·P16): `ReadReleaseData`는 요청 범위로 고정한 발행 저장소에서 원문·모델 목록·manifest와 정규 해시를 읽는다. P2는 공개 버전만 반환하고 `public, max-age=31536000, immutable`로 캐시하며, 철회·현재 여부는 캐시하지 않는 P1·A2에서 확인한다. P15는 같은 조직의 계약 자료만 `private, no-store`로 반환하고, 공개 버전·다른 조직은 404다. P16은 현재 공개 버전(또는 지정한 공개 버전)을 기반으로 발행한 철회되지 않은 계약과 선택 가능한 정책을 반환하며, 다른 공개 버전의 계약을 섞지 않는다. 오류 응답은 기존 공통 처리대로 `no-store`다. P14 목록 항목에 계약 정책(`contractPolicy`)을 추가했다.
+- 3-2 GREEN(HTTP 어댑터): `HttpReferenceData`는 기존 저장소 포트(`ReferenceDataRepository`, `ModelCatalogRepository`)를 구현한다. 응답의 릴리스 ID와 원문·모델 목록의 정규 해시(DB와 같은 SHA-256)를 확인한 뒤 파싱하고, 범위·ID별 결과를 최대 32개까지 보관한다. 공개 자료에 없는 버전은 조직 문맥이 있을 때만 P15에서 읽는다. 조회 장애 때는 같은 ID의 번들만 대체하고, 다른 ID는 `REFERENCE_DATA_UNAVAILABLE`로 거부한다. 계산은 명시한 ID만 읽고 현재 버전(A2)을 조회하지 않으며, A2는 새 견적의 기본 버전을 정할 때만 조회한다.
+- 3-2 GREEN(구성 루트): 브라우저 구성 루트는 `NEXT_PUBLIC_CATALOG_MODE`가 http이면 HTTP 어댑터를, 설정하지 않으면 기존 번들을 사용한다. 번들은 http 방식에서도 같은 ID의 대체 자료로 남는다. 운영 전환(Task 3.21)은 Vercel 환경 변수 변경이므로 사용자 승인 뒤 진행한다.
+- 3-2 REFACTOR(Task 3.7): HTTP 어댑터는 번들 저장소와 같은 파서(`parseReferenceRelease`, `JsonModelCatalogRepository`)를 사용하고, 새 계산 경로를 만들지 않는다. 캐시 키에 범위(공개 또는 조직 ID)를 포함해 조직 변경 때 다른 조직의 계약 자료가 섞이지 않는다. DB와 HTTP 계산은 번들 호환 버전과 발행 버전 모두 같은 계산 키와 결과를 만든다.

@@ -14,6 +14,26 @@ async function defaultScenario(): Promise<ScenarioInput> {
 }
 
 describe('createContainer', () => {
+  it('기준정보 방식을 설정하지 않으면 번들을 사용하고, http 방식은 현재 공개 버전과 발행 자료를 API로 읽는다', async () => {
+    // Arrange
+    const calls: string[] = []
+    const fetchJson = async (path: string) => {
+      calls.push(path)
+      return { status: 503, body: { code: 'STORAGE_UNAVAILABLE' } }
+    }
+
+    // Act
+    const bundled = valueOf(await createContainer().createDefaultScenario.execute())
+    const http = valueOf(
+      await createContainer({ catalogMode: 'http', fetchJson }).createDefaultScenario.execute(),
+    )
+
+    // Assert: 조회 장애이면 같은 ID의 번들 기본값으로 새 견적을 시작한다
+    expect(bundled.releaseId).toBe('2026-06-workbook')
+    expect(http.releaseId).toBe('2026-06-workbook')
+    expect(calls).toEqual(['/api/catalog/current', '/api/catalog/releases/2026-06-workbook/data'])
+  })
+
   it('실제 기준정보의 기본 시나리오를 만들고 업무 수요를 계산한다', async () => {
     // Arrange
     const container = createContainer()

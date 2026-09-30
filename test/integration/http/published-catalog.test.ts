@@ -65,6 +65,78 @@ describe('공개 발행 목록과 조직 계약 목록(P1·P14)', () => {
     expect((await call('not-uuid')).status).toBe(404)
   })
 
+  it('P2는 공개 버전의 불변 원문·모델 목록·manifest와 해시를 익명에게 장기 캐시로 반환하고, 없는 버전은 404다', async () => {
+    // Arrange
+    f.setActor({ kind: 'anonymous' })
+    const call = (releaseId: string) =>
+      callRoute(routes.P2, f.request('/api/catalog/releases/' + releaseId + '/data'), {
+        releaseId,
+      })
+
+    // Act
+    const found = await call('2026-06-workbook')
+    const missing = await call('pub-20990101-missing')
+
+    // Assert
+    expect(found.status).toBe(200)
+    expect(found.headers.get('cache-control')).toBe('public, max-age=31536000, immutable')
+    expect(found.body).toMatchObject({
+      releaseId: '2026-06-workbook',
+      scope: { kind: 'public' },
+      releaseDocument: { releaseId: '2026-06-workbook' },
+      contentHashes: { release: expect.stringMatching(/^[0-9a-f]{64}$/) },
+    })
+    expect(missing.status).toBe(404)
+    expect(missing.headers.get('cache-control')).toBe('no-store')
+  })
+
+  it('P15는 같은 조직의 계약 자료만 반환하고, 공개 버전·다른 조직·익명은 거부한다', async () => {
+    // Arrange
+    const call = (organizationId: string, releaseId: string) =>
+      callRoute(
+        routes.P15,
+        f.request(`/api/organizations/${organizationId}/contracts/${releaseId}/data`),
+        { organizationId, releaseId },
+      )
+
+    // Act and Assert
+    f.setActor({ kind: 'anonymous' })
+    expect((await call(ORG_ID, '2026-06-workbook')).status).toBe(401)
+    await f.role('viewer')
+    const publicRelease = await call(ORG_ID, '2026-06-workbook')
+    expect(publicRelease.status).toBe(404)
+    expect(publicRelease.headers.get('cache-control')).toBe('no-store')
+    expect((await call(SECOND_ORG_ID, '2026-06-workbook')).status).toBe(404)
+  })
+
+  it('P16은 현재 공개 버전과 그 버전을 기반으로 선택할 수 있는 조직 계약·정책을 no-store로 반환한다', async () => {
+    // Arrange
+    await f.role('viewer')
+    const call = (organizationId: string, query = '') =>
+      callRoute(
+        routes.P16,
+        f.request(`/api/organizations/${organizationId}/catalog/current${query}`),
+        { organizationId },
+      )
+
+    // Act
+    const own = await call(ORG_ID)
+    const explicit = await call(ORG_ID, '?publicReleaseId=2026-06-workbook')
+
+    // Assert
+    expect(own.status).toBe(200)
+    expect(own.headers.get('cache-control')).toBe('private, no-store')
+    expect(own.body).toEqual({
+      publicRelease: expect.objectContaining({ releaseId: '2026-06-workbook' }),
+      currentContractReleaseId: null,
+      contracts: [],
+      policies: ['public_only'],
+    })
+    expect(explicit.body).toEqual(own.body)
+    expect((await call(ORG_ID, '?publicReleaseId=bad id')).status).toBe(422)
+    expect((await call(SECOND_ORG_ID)).status).toBe(404)
+  })
+
   it.each([
     '?limit=0',
     '?limit=101',

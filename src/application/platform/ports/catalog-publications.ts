@@ -5,6 +5,8 @@ export interface PublishedReleaseSummary {
   readonly releaseId: string
   readonly scope: ReferenceScope
   readonly basePublicReleaseId: string | null
+  /** 조직 계약의 정책이다. 공개 버전은 null이다. */
+  readonly contractPolicy: 'contract_required' | 'contract_then_public' | null
   readonly title: string
   readonly publishedAt: string
   readonly verification: 'unverified' | 'verified'

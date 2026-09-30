@@ -12,7 +12,10 @@ import {
 } from '@/presentation/state/scenario-store'
 
 /** 브라우저에서 사용하는 유스케이스와 어댑터다. 계산은 브라우저에서 실행한다. */
-export const container = createContainer()
+export const container = createContainer({
+  // 공개 빌드의 기준정보 방식이다. 설정하지 않으면 앱에 포함한 번들을 사용한다(2C 단계 3).
+  catalogMode: process.env.NEXT_PUBLIC_CATALOG_MODE === 'http' ? 'http' : 'bundled',
+})
 
 /** 주소의 시나리오 상태 파라미터 이름이다. */
 export const SCENARIO_PARAM = 's'

@@ -27,6 +27,11 @@ import {
   LocalStorageScenarioRepository,
   type ScenarioStorage,
 } from '@/infrastructure/persistence/local-storage-scenario-repository'
+import {
+  HttpReferenceData,
+  sameOriginJsonFetcher,
+  type JsonFetcher,
+} from '@/infrastructure/reference-data/http-reference-data'
 import { UrlShareStateCodec } from '@/infrastructure/persistence/url-share-state-codec'
 import { CryptoIdGenerator, SystemClock } from '@/infrastructure/system/system-services'
 import {
@@ -67,6 +72,13 @@ export interface Container {
 export interface ContainerOptions {
   /** 시나리오 저장소다. 지정하지 않으면 브라우저 저장소(localStorage)를 사용한다. */
   readonly storage?: () => ScenarioStorage
+  /**
+   * 기준정보 방식이다. bundled(기본값)는 앱에 포함한 번들을, http는 발행한 가격 버전을 API(A2·P1·P2)로 읽는다. http
+   * 방식도 조회 장애 때 같은 ID의 번들만 대체한다.
+   */
+  readonly catalogMode?: 'bundled' | 'http'
+  /** http 방식의 조회 함수다. 지정하지 않으면 같은 출처의 fetch를 사용한다. */
+  readonly fetchJson?: JsonFetcher
 }
 
 /**
@@ -76,16 +88,26 @@ export interface ContainerOptions {
  * 후보 목록, GPU 가격 목록, 모델 성능 스냅숏도 처음 조회할 때 불러온다.
  */
 export function createContainer(options: ContainerOptions = {}): Container {
-  const referenceData = new JsonReferenceDataRepository(
+  const bundledReleases = new JsonReferenceDataRepository(
     [workbookRelease],
     workbookRelease.releaseId,
   )
-  const catalogs = new JsonModelCatalogRepository({
+  const bundledCatalogs = new JsonModelCatalogRepository({
     [workbookRelease.releaseId]: () =>
       import('@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json').then(
         (module) => module.default,
       ),
   })
+  const published =
+    options.catalogMode === 'http'
+      ? new HttpReferenceData({
+          fetchJson: options.fetchJson ?? sameOriginJsonFetcher,
+          hasher: new Sha256Hasher(),
+          fallback: { referenceData: bundledReleases, catalogs: bundledCatalogs },
+        })
+      : null
+  const referenceData = published ?? bundledReleases
+  const catalogs = published ?? bundledCatalogs
   const benchmarks = createBundledBenchmarkRepository()
   const candidates = createBundledCandidateRepository()
   // 하드웨어 대안이 있는 시나리오만 벤치마크 스냅숏을 불러온다. 하드웨어 대안이 없으면, 스냅숏을 조회하지 않는다.

@@ -25,6 +25,7 @@ interface SummaryRow {
   scope: 'public' | 'organization'
   organization_id: string | null
   base_public_release_id: string | null
+  contract_policy: 'contract_required' | 'contract_then_public' | null
   title: string
   published_at: string
   cursor_time: string
@@ -84,7 +85,7 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
     const result = (await this.database.execute(sql`
       with available as (
         select r.id, r.scope, r.organization_id, r.title, r.verification, r.content_hash,
-          m.base_public_release_id, m.published_at, m.published_at::text as cursor_time,
+          m.base_public_release_id, m.contract_policy, m.published_at, m.published_at::text as cursor_time,
           h.current_release_id, w.reason as withdrawal_reason, w.withdrawn_at, w.replacement_release_id
         from reference_releases r join catalog_release_manifests m on m.release_id=r.id
         left join catalog_release_heads h on h.scope_key=r.scope_key
@@ -114,6 +115,7 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
             ? { kind: 'public' as const }
             : { kind: 'organization' as const, organizationId: item.organization_id! },
         basePublicReleaseId: item.base_public_release_id,
+        contractPolicy: item.contract_policy,
         title: item.title,
         publishedAt: new Date(item.published_at).toISOString(),
         verification: item.verification,
