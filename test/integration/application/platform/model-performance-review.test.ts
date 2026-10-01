@@ -13,6 +13,8 @@ import { createModelPerformanceReadRoutes } from '@/infrastructure/http/routes/m
 import { PublishedModelPerformanceRepository } from '@/infrastructure/reference-data/published-model-performance-repository'
 import { DrizzleModelPerformancePublicationStore } from '@/infrastructure/db/repositories/model-performance-publication-store'
 import { createServerContainer } from '@/infrastructure/config/server-container'
+import { ModelSourceHealth } from '@/application/platform/use-cases/catalog/model-source-health'
+import { createModelSourceHealthRoute } from '@/infrastructure/http/routes/model-source-health-api'
 import { createProjectHttpFixture } from '../../../support/project-http'
 import { USER_ID, ORG_ID, SECOND_ORG_ID } from '../../../support/platform-db'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
@@ -34,6 +36,48 @@ const context = {
 const hash = (value: unknown) => new Sha256Hasher().sha256Hex(canonicalJson(value))
 
 describe('성능 후보의 명시적 검토·원자 발행·철회', () => {
+  it('수집 상태 HTTP는 현재 관리 권한을 검사하고 범위 변경 질의와 권한 회수를 거부한다', async () => {
+    f.setActor(context.actor)
+    const handler = createModelSourceHealthRoute(f.deps)
+    const read = () =>
+      callRoute(handler, f.request('/api/catalog/sources/' + sourceId + '/health'), { sourceId })
+    const result = await read()
+    expect(result.status).toBe(200)
+    expect(result.headers.get('Cache-Control')).toBe('private, no-store')
+    expect(
+      await callRoute(
+        handler,
+        f.request('/api/catalog/sources/' + sourceId + '/health?scope=organization'),
+        { sourceId },
+      ),
+    ).toMatchObject({ status: 400 })
+    await f.database.client.query('delete from platform_roles where user_id=$1', [USER_ID])
+    expect(await read()).toMatchObject({ status: 403 })
+    f.setActor({ kind: 'anonymous' })
+    expect(await read()).toMatchObject({ status: 401 })
+  })
+  it('완전 성공·관측·발행 시점을 구분하고 등록 모델만 성능 연결률의 분모로 사용한다', async () => {
+    const before = await new ModelSourceHealth(f.deps.unitOfWork).execute(context, sourceId)
+    await publish()
+    const result = await new ModelSourceHealth(f.deps.unitOfWork).execute(context, sourceId)
+    expect(result.lastCompleteAt).not.toBeNull()
+    expect(result.lastObservedAt).not.toBeNull()
+    expect(result.publishedAt).toBe(context.now.toISOString())
+    expect(result.coverage.registeredModels).toBe(catalog.models.length)
+    expect(result.coverage.metrics).toEqual(
+      expect.arrayContaining([
+        { metricId: 'eci', models: 0 },
+        { metricId: 'gpqa_diamond', models: 1 },
+      ]),
+    )
+    expect(
+      result.models.find((row) => row.modelId === 'kimi-k2-5')?.performanceEvaluatedAt,
+    ).toBeNull()
+    expect(result.paths).toEqual([])
+    expect(result.models.map((row) => row.registeredAt)).toEqual(
+      before.models.map((row) => row.registeredAt),
+    )
+  })
   it('없는 지정 스냅숏은 404이며, 저장 범위와 성능 원문이 상충하면 내용을 반환하지 않는다', async () => {
     const missing = 'mperf-epoch-' + 'a'.repeat(64),
       published = await publish()

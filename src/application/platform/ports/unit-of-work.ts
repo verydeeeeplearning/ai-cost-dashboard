@@ -1,5 +1,6 @@
 import type { ActualsRepository } from './actuals'
 import type { ModelPerformancePublicationStore } from './model-performance-publications'
+import type { ModelSourceHealthReader } from './model-source-health'
 import type { AuditLog, AuditReader } from './audit-log'
 import type { IdempotencyStore } from './idempotency-store'
 import type { WebhookEventStore } from './webhook-event-store'
@@ -75,6 +76,7 @@ export interface FxTransactionalPorts extends IdentityTransactionalPorts {
 
 /** 2C의 수집 실행, 원문 근거, 후보, 가격 검토·발행은 조직 자료·감사·멱등 기록과 같은 트랜잭션에서 바꾼다. */
 export interface CatalogTransactionalPorts extends ProjectTransactionalPorts, FxTransactionalPorts {
+  readonly modelSourceHealth: ModelSourceHealthReader
   readonly modelPerformance: ModelPerformancePublicationStore
   readonly ingestion: IngestionRepository
   readonly fxRevisions: FxRevisionRepository

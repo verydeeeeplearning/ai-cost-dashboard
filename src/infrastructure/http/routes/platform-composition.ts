@@ -83,6 +83,7 @@ import { createModelPerformanceManagementRoutes } from './model-performance-mana
 import { CandidateModelPerformanceCompiler } from '@/infrastructure/publication/model-performance-compiler'
 import { createModelPerformanceReadRoutes } from './model-performance-api'
 import { ModelPerformanceReview } from '@/application/platform/use-cases/model-performance/review-model-performance'
+import { createModelSourceHealthRoute } from './model-source-health-api'
 
 let publishedCatalogRoutes: ReturnType<typeof createPublishedCatalogRoutes> | null = null
 export function publishedCatalogRoute(id: 'P1' | 'P2' | 'P14' | 'P15' | 'P16'): RouteHandler {
@@ -288,6 +289,13 @@ function identityDependencies() {
 }
 
 let catalogRoutes: ReturnType<typeof createCatalogManagementRoutes> | null = null
+let sourceHealth: RouteHandler | null = null
+export function modelSourceHealthRoute(): RouteHandler {
+  return (request, context) => {
+    sourceHealth ??= createModelSourceHealthRoute(catalogDependencies())
+    return sourceHealth(request, context)
+  }
+}
 let modelPerformanceReadRoutes: ReturnType<typeof createModelPerformanceReadRoutes> | null = null
 export function modelPerformanceReadRoute(
   id: keyof ReturnType<typeof createModelPerformanceReadRoutes>,
