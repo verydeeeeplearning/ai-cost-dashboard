@@ -306,7 +306,152 @@ describe('가격 발행과 철회(UC11~UC12)', () => {
     expect(await count('model_aliases')).toBe(before.aliases)
   })
 
-  it('모델 개정과 같은 대응을 함께 갱신해도 새 대응은 한 번만 저장한다', async () => {
+  it.each(['price', 'model', 'alias'] as const)(
+    '준비 뒤 같은 내용의 %s 개정이 다른 ID로 저장되면 충돌하고 현재 발행을 보존한다',
+    async (kind) => {
+      const approved = await approvedChangeSet(await modelChanges())
+      const prepared = await publisher().prepare(changeSetContext(), {
+        changeSetId: approved.id,
+        expectedRevisionId: approved.revision.id,
+        expectedCurrentReleaseId: BASE,
+      })
+      await fixture.deps().unitOfWork.run(async (tx) => {
+        if (kind === 'price') {
+          await tx.publications.insertPriceRevision(
+            { ...prepared.newRevisions[0]!, id: randomUUID() },
+            { kind: 'user', userId: USER_ID },
+            changeSetContext().now,
+          )
+          return
+        }
+        const model = prepared.modelIdentity.newModels[0]!
+        await tx.publications.insertModelRevision(
+          kind === 'model' ? { ...model, id: randomUUID() } : model,
+          USER_ID,
+          changeSetContext().now,
+        )
+        if (kind === 'alias')
+          await tx.publications.insertModelAlias(
+            { ...prepared.modelIdentity.newAliases[0]!, id: randomUUID() },
+            USER_ID,
+            changeSetContext().now,
+          )
+      })
+      const before = {
+        head: await head(),
+        audit: await count('audit_events'),
+        revisions: await count('reference_revisions'),
+      }
+      await expect(publisher().execute(changeSetContext(), prepared)).rejects.toMatchObject({
+        code: 'REVISION_CONFLICT',
+      })
+      expect(await head()).toEqual(before.head)
+      expect(await count('audit_events')).toBe(before.audit)
+      expect(await count('reference_revisions')).toBe(before.revisions)
+      expect(await count('reference_releases')).toBe(1)
+    },
+  )
+
+  it('등급·가격이 미확인인 모델만 발행할 수 있고 시스템 가격 정책에는 모델 발행을 허용하지 않는다', async () => {
+    const changes = await modelChanges()
+    const model = changes[0]!
+    if (model.kind !== 'upsert_model') throw new Error('모델 변경이 필요하다')
+    const approved = await approvedChangeSet([
+      {
+        ...model,
+        providerMappings: [],
+        model: { ...model.model, qualityTier: null, weights: null },
+      },
+    ])
+    const request = {
+      changeSetId: approved.id,
+      expectedRevisionId: approved.revision.id,
+      expectedCurrentReleaseId: BASE,
+    }
+    await expect(
+      publisher().prepare(
+        changeSetContext({ kind: 'system', source: 'auto_publish_policy' }),
+        request,
+      ),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+    const result = await publish(approved)
+    const data = await new DbCatalogPublicationRepository(fixture.database.db).readData(
+      result.releaseId,
+    )
+    expect(data.modelCatalogDocument).toMatchObject({
+      models: expect.arrayContaining([
+        expect.objectContaining({ id: 'new-model', qualityTier: null, weights: null }),
+      ]),
+    })
+    expect(
+      (data.releaseDocument as { deploymentOptions: { id: string }[] }).deploymentOptions.some(
+        ({ id }) => id === 'new-api',
+      ),
+    ).toBe(false)
+    expect(data.manifest.modelAliasIds).toEqual([])
+  })
+
+  it('발행 준비 전에 같은 내용의 모델 개정이 있으면 그 ID를 재사용해 대응을 연결한다', async () => {
+    const approved = await approvedChangeSet(await modelChanges())
+    const request = {
+      changeSetId: approved.id,
+      expectedRevisionId: approved.revision.id,
+      expectedCurrentReleaseId: BASE,
+    }
+    const draft = await publisher().prepare(changeSetContext(), request)
+    const model = { ...draft.modelIdentity.newModels[0]!, id: randomUUID() }
+    await fixture
+      .deps()
+      .unitOfWork.run((tx) =>
+        tx.publications.insertModelRevision(model, USER_ID, changeSetContext().now),
+      )
+    const prepared = await publisher().prepare(changeSetContext(), request)
+    const result = await publisher().execute(changeSetContext(), prepared)
+    const data = await new DbCatalogPublicationRepository(fixture.database.db).readData(
+      result.releaseId,
+    )
+    expect(data.manifest.modelRevisionIds).toEqual([model.id])
+    expect(
+      (await fixture.database.client.query('select model_revision_id from model_aliases')).rows,
+    ).toEqual([{ model_revision_id: model.id }])
+    expect(
+      (await fixture.database.client.query("select id from reference_revisions where kind='model'"))
+        .rows,
+    ).toEqual([{ id: model.id }])
+  })
+
+  it('검토한 신규 대안의 가격 유효기간이 발행 전에 끝나면 다시 검토하도록 거부한다', async () => {
+    const changes = (await modelChanges()).map((change) =>
+      change.kind === 'candidate'
+        ? { ...change, override: { ...change.override!, effectiveUntil: '2026-10-01' } }
+        : change,
+    )
+    const approved = await approvedChangeSet(changes)
+    const before = {
+      head: await head(),
+      revisions: await count('reference_revisions'),
+      audit: await count('audit_events'),
+    }
+    await expect(
+      publisher().prepare(
+        { ...changeSetContext(), now: new Date('2026-10-02T03:00:00Z') },
+        {
+          changeSetId: approved.id,
+          expectedRevisionId: approved.revision.id,
+          expectedCurrentReleaseId: BASE,
+        },
+      ),
+    ).rejects.toMatchObject({ code: 'VALIDATION_STALE' })
+    expect(await head()).toEqual(before.head)
+    expect(await count('reference_revisions')).toBe(before.revisions)
+    expect(await count('model_aliases')).toBe(0)
+    expect(await count('audit_events')).toBe(before.audit)
+  })
+
+  it.each([
+    ['변경한', true],
+    ['같은', false],
+  ] as const)('%s 모델 내용을 다시 검토해도 대응은 중복 저장하지 않는다', async (_, changed) => {
     const changes = await modelChanges()
     const first = await publish(await approvedChangeSet(changes))
     const model = changes[0]!
@@ -328,7 +473,7 @@ describe('가격 발행과 철회(UC11~UC12)', () => {
           {
             ...model,
             candidateId,
-            model: { ...model.model, lastVerifiedAt: '2026-10-01' },
+            model: changed ? { ...model.model, lastVerifiedAt: '2026-10-01' } : model.model,
             providerMappings: [{ ...model.providerMappings![0]!, candidateId: mappingCandidateId }],
           },
         ],
@@ -340,9 +485,11 @@ describe('가격 발행과 철회(UC11~UC12)', () => {
     const reader = new DbCatalogPublicationRepository(fixture.database.db)
     const before = await reader.readData(first.releaseId)
     const after = await reader.readData(second.releaseId)
-    expect(after.manifest.modelRevisionIds).not.toEqual(before.manifest.modelRevisionIds)
+    if (changed)
+      expect(after.manifest.modelRevisionIds).not.toEqual(before.manifest.modelRevisionIds)
+    else expect(after.manifest.modelRevisionIds).toEqual(before.manifest.modelRevisionIds)
     expect(after.manifest.modelAliasIds).toHaveLength(1)
-    expect(await count('model_aliases')).toBe(2)
+    expect(await count('model_aliases')).toBe(changed ? 2 : 1)
     expect((await reader.readData(first.releaseId)).contentHashes).toEqual(before.contentHashes)
   })
 
