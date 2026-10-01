@@ -1,5 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "pnpm db:deploy && pnpm build",
-  "regions": ["sin1"]
+  "regions": ["sin1"],
+  "crons": [
+    { "path": "/api/internal/ingestion/daily?group=exchange-rates", "schedule": "5 0 * * *" },
+    { "path": "/api/internal/ingestion/daily?group=inference-api", "schedule": "10 0 * * *" },
+    { "path": "/api/internal/ingestion/daily?group=gpu-rental", "schedule": "25 0 * * *" },
+    { "path": "/api/internal/ingestion/daily?group=aggregators", "schedule": "40 0 * * *" },
+    { "path": "/api/internal/ingestion/daily?group=benchmarks", "schedule": "55 0 * * *" }
+  ]
 }
