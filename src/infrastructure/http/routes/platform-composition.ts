@@ -79,6 +79,8 @@ import {
   EngineImpactEstimator,
 } from '@/infrastructure/publication/release-compiler'
 import type { CatalogTransactionalPorts } from '@/application/platform/ports/unit-of-work'
+import { createModelPerformanceManagementRoutes } from './model-performance-management-api'
+import { CandidateModelPerformanceCompiler } from '@/infrastructure/publication/model-performance-compiler'
 
 let publishedCatalogRoutes: ReturnType<typeof createPublishedCatalogRoutes> | null = null
 export function publishedCatalogRoute(id: 'P1' | 'P2' | 'P14' | 'P15' | 'P16'): RouteHandler {
@@ -284,6 +286,20 @@ function identityDependencies() {
 }
 
 let catalogRoutes: ReturnType<typeof createCatalogManagementRoutes> | null = null
+let modelPerformanceManagementRoutes: ReturnType<
+  typeof createModelPerformanceManagementRoutes
+> | null = null
+export function modelPerformanceManagementRoute(
+  id: keyof ReturnType<typeof createModelPerformanceManagementRoutes>,
+): RouteHandler {
+  return (request, context) => {
+    modelPerformanceManagementRoutes ??= createModelPerformanceManagementRoutes({
+      ...catalogDependencies(),
+      compiler: new CandidateModelPerformanceCompiler(),
+    })
+    return modelPerformanceManagementRoutes[id](request, context)
+  }
+}
 /** 가격 관리·근거·수동 입력 경로(P4~P13, P17~P19, I1, I3, I4)의 구성이다. */
 export function catalogManagementRoute(id: CatalogManagementRouteId): RouteHandler {
   return (request, context) => {

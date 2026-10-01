@@ -112,6 +112,7 @@ export class MemoryIngestion {
   private ports(): IngestionTransactionalPorts {
     const store = this as MemoryIngestion
     const ingestion: Partial<IngestionRepository> = {
+      listEvidence: async (runId) => store.evidence.filter((row) => row.runId === runId),
       modelMappings: async (_sourceId, releaseId) =>
         releaseId === null ? [] : [...store.modelMappings],
       findSource: async (id) => store.sources.get(id) ?? null,

@@ -42,6 +42,7 @@ export interface CatalogSourceSummary extends CatalogSourceRecord {
 }
 
 export interface IngestionRunRecord {
+  readonly cursor?: string | null
   /** 실행을 만들 때 고정한 대응 릴리스다. 없으면 현재 대응으로 자동 대체하지 않는다. */
   readonly modelMappingReleaseId?: string | null
   readonly id: string
@@ -75,6 +76,7 @@ export interface RunLease {
 
 /** 원문 근거의 메타데이터다. 원문 바이트는 포함하지 않는다. */
 export interface EvidenceRecord {
+  readonly safeResponseMetadata?: Readonly<Record<string, string | number>>
   readonly id: string
   readonly sourceId: string
   readonly runId: string
@@ -128,7 +130,7 @@ export interface IngestionRepository {
   /** 범위에 등록한 출처와 가장 최근 실행이다. */
   listSources(scope: ReferenceScope): Promise<readonly CatalogSourceSummary[]>
   findRunByDedupKey(dedupKey: string): Promise<IngestionRunRecord | null>
-  findRun(runId: string): Promise<IngestionRunRecord | null>
+  findRun(runId: string, forUpdate?: boolean): Promise<IngestionRunRecord | null>
   /**
    * 범위의 끝나지 않은 실행을 오래된 순서로 반환한다. pending, partial, lease가 만료한 running 실행이며, 일일 수집이
    * 오늘 실행보다 먼저 재개한다.
@@ -171,6 +173,8 @@ export interface IngestionRepository {
   ): Promise<readonly CandidateRecord[]>
   /** 실행의 후보를 행 번호의 숫자 순서로 반환하고, 같은 행은 논리 키 순서로 정렬한다. */
   listCandidates(runId: string): Promise<readonly CandidateRecord[]>
+  /** 완료 페이지와 불변 원문의 메타데이터다. */
+  listEvidence(runId: string): Promise<readonly EvidenceRecord[]>
   findCandidates(ids: readonly string[]): Promise<readonly CandidateRecord[]>
   /** 후보를 만든 출처다. 같은 출처는 한 번만 반환한다. */
   findCandidateSources(candidateIds: readonly string[]): Promise<readonly CatalogSourceRecord[]>

@@ -53,6 +53,7 @@ export class EpochPerformanceSourceConnector implements SourceConnector {
             releaseDate: row?.releaseDate ?? null,
             scores: epochScoresOf(name, data),
             sourceKey: 'epoch',
+            sourceRows: data.request.rows,
           },
         }
       })

@@ -26,22 +26,23 @@ export const EPOCH_CITATION =
   'Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai. Retrieved from ‘https://epoch.ai/benchmarks’ [online resource].'
 
 /** 스냅숏에 포함하는 지표와 Epoch AI 벤치마크 이름의 대응이다. ECI는 ECI 표에서 읽는다. */
-const METRICS: readonly (ModelPerformanceMetric & { readonly benchmark?: string })[] = [
-  { id: 'eci', name: 'ECI', kind: 'index' },
-  { id: 'gpqa_diamond', name: 'GPQA diamond', kind: 'accuracy', benchmark: 'GPQA diamond' },
-  {
-    id: 'swe_bench_verified',
-    name: 'SWE-Bench verified',
-    kind: 'accuracy',
-    benchmark: 'SWE-Bench verified',
-  },
-  {
-    id: 'otis_mock_aime',
-    name: 'OTIS Mock AIME 2024-2025',
-    kind: 'accuracy',
-    benchmark: 'OTIS Mock AIME 2024-2025',
-  },
-]
+export const EPOCH_METRICS: readonly (ModelPerformanceMetric & { readonly benchmark?: string })[] =
+  [
+    { id: 'eci', name: 'ECI', kind: 'index' },
+    { id: 'gpqa_diamond', name: 'GPQA diamond', kind: 'accuracy', benchmark: 'GPQA diamond' },
+    {
+      id: 'swe_bench_verified',
+      name: 'SWE-Bench verified',
+      kind: 'accuracy',
+      benchmark: 'SWE-Bench verified',
+    },
+    {
+      id: 'otis_mock_aime',
+      name: 'OTIS Mock AIME 2024-2025',
+      kind: 'accuracy',
+      benchmark: 'OTIS Mock AIME 2024-2025',
+    },
+  ]
 
 interface MappedSubject {
   readonly subject: ModelPerformanceSubject
@@ -102,7 +103,7 @@ export function buildModelPerformanceSnapshot(
       retrievedAt,
       request: data.request,
     },
-    metrics: METRICS.map(({ id, name, kind }) => ({ id, name, kind })),
+    metrics: EPOCH_METRICS.map(({ id, name, kind }) => ({ id, name, kind })),
     models,
     excluded,
   }
@@ -143,7 +144,7 @@ export function epochScoresOf(model: string, data: EpochBenchmarkData) {
         : { low: toDecimalText(row.eciLow), high: toDecimalText(row.eciHigh!) }),
     })
   }
-  for (const { id, benchmark } of METRICS) {
+  for (const { id, benchmark } of EPOCH_METRICS) {
     if (benchmark === undefined) continue
     const rows = data.benchmarks.filter(
       (item) => item.model === model && item.benchmark === benchmark,
@@ -233,7 +234,7 @@ export async function buildVersionedModelPerformanceSnapshot(
       licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
       citation: EPOCH_CITATION,
     },
-    metrics: METRICS.map(({ id, name, kind }) => ({ id, name, kind })),
+    metrics: EPOCH_METRICS.map(({ id, name, kind }) => ({ id, name, kind })),
     models,
     excluded: [],
     sourceExclusions,

@@ -14,6 +14,17 @@ const spec = (
 
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'model_performance.published': spec('model_performance_publication', [
+    'sourceId',
+    'runId',
+    'snapshotId',
+    'candidates',
+  ]),
+  'model_performance.withdrawn': spec('model_performance_publication', [
+    'sourceId',
+    'replacementPublicationId',
+    'movedHead',
+  ]),
   'organization.created': spec('organization', ['kind']),
   'organization.renamed': spec('organization'),
   'invitation.created': spec('invitation', ['roles']),

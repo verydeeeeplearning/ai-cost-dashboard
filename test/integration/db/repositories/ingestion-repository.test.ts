@@ -123,6 +123,24 @@ describe('수집 저장소', () => {
     ).toEqual([first[0]!.id])
   })
 
+  it('발행 검토에서 안전한 원문 메타데이터와 연속 페이지를 다시 읽는다', async () => {
+    const repository = new DrizzleIngestionRepository(database.db),
+      run = newRun()
+    await repository.insertRun(run)
+    const value = {
+      ...newEvidence(run.id),
+      safeResponseMetadata: { status: 200, etag: 'fixture-1' },
+    }
+    await repository.addEvidence(value)
+    expect(await repository.listEvidence(run.id)).toEqual([
+      expect.objectContaining({
+        runId: run.id,
+        pageIndex: 0,
+        safeResponseMetadata: value.safeResponseMetadata,
+      }),
+    ])
+  })
+
   it('후보 목록은 행 번호의 숫자 순서로 반환하고, 같은 행은 논리 키 순서로 정렬한다', async () => {
     // Arrange
     const repository = new DrizzleIngestionRepository(database.db)

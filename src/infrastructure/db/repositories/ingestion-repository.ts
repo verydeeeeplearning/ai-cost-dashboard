@@ -24,6 +24,7 @@ const scopeOf = (organizationId: string | null): ReferenceScope =>
   organizationId === null ? { kind: 'public' } : { kind: 'organization', organizationId }
 
 interface RunRow {
+  cursor: string | null
   model_mapping_release_id: string | null
   id: string
   source_id: string
@@ -41,6 +42,7 @@ interface RunRow {
   finished_at: Date | string | null
 }
 const runOf = (row: RunRow): IngestionRunRecord => ({
+  cursor: row.cursor,
   id: row.id,
   modelMappingReleaseId: row.model_mapping_release_id,
   sourceId: row.source_id,
@@ -59,6 +61,7 @@ const runOf = (row: RunRow): IngestionRunRecord => ({
 })
 
 interface EvidenceRow {
+  safe_response_metadata: Record<string, string | number>
   id: string
   source_id: string
   run_id: string
@@ -72,6 +75,9 @@ interface EvidenceRow {
   parser_version: string
 }
 const evidenceOf = (row: EvidenceRow): EvidenceRecord => ({
+  ...(Object.keys(row.safe_response_metadata).length > 0
+    ? { safeResponseMetadata: row.safe_response_metadata }
+    : {}),
   id: row.id,
   sourceId: row.source_id,
   runId: row.run_id,
@@ -84,7 +90,7 @@ const evidenceOf = (row: EvidenceRow): EvidenceRecord => ({
   observedAt: new Date(row.observed_at),
   parserVersion: row.parser_version,
 })
-const EVIDENCE_COLUMNS = sql`id,source_id,run_id,organization_id,source_url,page_index,raw_hash,byte_length,content_type,observed_at,parser_version`
+const EVIDENCE_COLUMNS = sql`id,source_id,run_id,organization_id,source_url,page_index,raw_hash,byte_length,content_type,observed_at,parser_version,safe_response_metadata`
 
 interface CandidateRow {
   id: string
@@ -255,8 +261,10 @@ export class DrizzleIngestionRepository implements IngestionRepository {
     return result.rows[0] ? runOf(result.rows[0] as unknown as RunRow) : null
   }
 
-  async findRun(runId: string): Promise<IngestionRunRecord | null> {
-    const result = await this.database.execute(sql`select * from ingestion_runs where id=${runId}`)
+  async findRun(runId: string, forUpdate = false): Promise<IngestionRunRecord | null> {
+    const result = await this.database.execute(
+      sql`select * from ingestion_runs where id=${runId} ${forUpdate ? sql`for update` : sql``}`,
+    )
     return result.rows[0] ? runOf(result.rows[0] as unknown as RunRow) : null
   }
 
@@ -380,6 +388,13 @@ export class DrizzleIngestionRepository implements IngestionRepository {
           c.row_location, c.logical_key, c.id`,
     )
     return result.rows.map((row) => candidateOf(row as unknown as CandidateRow))
+  }
+
+  async listEvidence(runId: string): Promise<readonly EvidenceRecord[]> {
+    const rows = await this.database.execute(
+      sql`select ${EVIDENCE_COLUMNS} from source_evidence where run_id=${runId} order by page_index,id`,
+    )
+    return rows.rows.map((row) => evidenceOf(row as unknown as EvidenceRow))
   }
 
   async findCandidates(ids: readonly string[]): Promise<readonly CandidateRecord[]> {

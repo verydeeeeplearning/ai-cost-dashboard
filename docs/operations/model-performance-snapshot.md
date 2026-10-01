@@ -13,4 +13,19 @@ pnpm models:snapshot --mapping <고정 대응 JSON 경로> --archive <보존한 
 
 내용 해시는 scope·출처 ID·파서 버전·ZIP 원문 해시·고정 모델/대응 개정·지표·평가 조건을 포함한다. 조회 시각·자신의 ID/해시·실행/후보/근거 ID는 제외한다. 따라서 같은 원문과 대응을 다른 날짜에 조회해도 같은 ID이며, 같은 날 원문이 바뀌면 새 ID다.
 
-ECI 없는 모델도 선택한 개별 벤치마크를 기록한다. 없는 지표·출시일은 생성하지 않으며, 미대응·지표 없음은 제외 사유로 남긴다. 범위 밖·모호한 대응, 잘못된 점수·신뢰 구간, 같은 지표의 상충하는 평가 조건은 검토해야 한다. 이 절차는 DW2-2의 로컬 생성이며 운영 발행·철회 경로는 DW2-3에서 연결한다.
+ECI 없는 모델도 선택한 개별 벤치마크를 기록한다. 없는 지표·출시일은 생성하지 않으며, 미대응·지표 없음은 제외 사유로 남긴다. 범위 밖·모호한 대응, 잘못된 점수·신뢰 구간, 같은 지표의 상충하는 평가 조건은 검토해야 한다. 로컬 파일 생성과 DB의 발행 검토는 별도 절차다.
+
+## 성능 후보를 검토하고 발행한다
+
+| 요청 | 경로                                                                                      | 확인할 내용                                                                                                                     |
+| ---- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| POST | `/api/catalog/model-performance/sources/{sourceId}/runs/{runId}/validate`                 | expectedHead, excluded(candidateId/reason), acknowledgedWarnings를 전달한다. 응답의 검증 해시와 경고를 검토한다.                |
+| POST | `/api/catalog/model-performance/sources/{sourceId}/runs/{runId}/publish`                  | 같은 본문에 validationHash와 reviewed=true를 추가하고, 모든 경고를 확인한다. 멱등 키를 유지한다.                                |
+| POST | `/api/catalog/model-performance/sources/{sourceId}/publications/{publicationId}/withdraw` | expectedHead, replacementPublicationId(null 허용), reason을 전달한다. 멱등 키를 유지한다.                                       |
+| GET  | `/api/catalog/model-performance/publications/{publicationId}`                             | 공개 과거 발행의 원문과 철회 상태를 조회한다. 조직 자료는 scope=organization과 organizationId를 지정하고, 현재 권한을 확인한다. |
+
+expectedHead는 최초 발행 전에는 null이며, 이후에는 publicationId(null 허용)와 generation이다. 완전 수집한 같은 실행과 파서·원문·고정 대응·후보 집합을 다시 검사하므로, 검토 뒤 후보나 현재 포인터가 바뀌면 다시 검증해야 한다. 미대응·지표 없음의 제외는 사유를 기록한다. 부분 수집과 잘못된 점수는 제외 처리로 통과시킬 수 없다.
+
+발행·철회·후보 상태·감사는 같은 트랜잭션으로 저장한다. 최초 발행을 철회하고 대체 자료가 없으면, 현재 포인터는 명시적인 null로 전환하고 generation을 증가시킨다. 과거 원문과 가격/계약 포인터는 보존한다. 동일 내용 재확인은 새 성능 발행을 생성하지 않는다. 공개 발행은 catalog.publish, 조직 관리는 contract.manage, 조직 조회는 project.read를 요구하며, 멱등 재전송도 현재 권한을 다시 확인한다.
+
+이 경로들은 로컬 구현 상태이며 운영 활성화는 별도 승인한다. 지정 스냅숏 조회와 현재 자료 DTO는 DW2-5, 관리 화면은 DW2-7에서 연결한다. 본문·응답에 출처 키를 포함하지 않는다.
