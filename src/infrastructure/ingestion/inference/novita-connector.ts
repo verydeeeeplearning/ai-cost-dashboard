@@ -19,10 +19,10 @@ import {
   shiftDecimal,
   UNIT_CHANGED,
 } from '../units/source-units'
-import { fetchModelList, requireFirstPage } from './model-list'
+import { fetchModelList, requireFirstPage, modelRowsOf } from './model-list'
 
 export const NOVITA_MODELS_URL = 'https://api.novita.ai/v3/openai/models'
-export const NOVITA_PARSER_VERSION = 'novita-models/1'
+export const NOVITA_PARSER_VERSION = 'novita-models/2'
 
 const DIMENSIONS: readonly (readonly [string, string])[] = [
   ['prompt', 'input_token'],
@@ -71,7 +71,7 @@ export class NovitaConnector implements SourceConnector {
 
   async fetchPage(cursor: string | null): Promise<SourcePage> {
     requireFirstPage(cursor, 'Novita')
-    const { response, models } = await fetchModelList(
+    const { response, models, listComplete } = await fetchModelList(
       this.http,
       NOVITA_MODELS_URL,
       'data',
@@ -100,7 +100,12 @@ export class NovitaConnector implements SourceConnector {
         else entries.push(entry)
       }
     })
-    return jsonSourcePage(response, entries, skipped)
+    const modelRows = modelRowsOf(models, 'id', 'Novita', 'novita', NOVITA_MODELS_URL)
+    return {
+      ...jsonSourcePage(response, entries, skipped),
+      modelRows,
+      listComplete: listComplete && modelRows.length === models.length,
+    }
   }
 
   /** 문맥 길이 구간이 있으면 구간별 가격을, 없으면 모델 가격을 반환한다. 구간 형식이 틀리면 null이다. */

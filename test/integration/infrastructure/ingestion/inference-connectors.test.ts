@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { SourcePage } from '@/application/platform/ports/source-connector'
+import type { SourceHttpClient } from '@/infrastructure/ingestion/http/source-http-client'
 import { normalizePriceRow } from '@/application/platform/catalog/normalize-price-record'
 import { AzureFoundryPricesConnector } from '@/infrastructure/ingestion/azure/azure-foundry-prices-connector'
 import { BedrockPriceListConnector } from '@/infrastructure/ingestion/aws/bedrock-price-list-connector'
@@ -30,6 +31,43 @@ const pricesOf = (rows: Rows, modelId: string) =>
     .map((row) => [row.values.dimension, row.values.unitQuantity, row.values.rate])
 const rowOf = (rows: Rows, modelId: string, dimension: string) =>
   rows.find((row) => row.values.modelId === modelId && row.values.dimension === dimension)
+
+describe('공식 공급업체 목록의 모델 발견(DW2-1)', () => {
+  it.each([
+    [
+      'deepinfra-models',
+      (http: SourceHttpClient) => new DeepInfraConnector(http),
+      [{ model_name: 'lab/new-model' }],
+    ],
+    [
+      'novita-models',
+      (http: SourceHttpClient) => new NovitaConnector(http),
+      { data: [{ id: 'lab/new-model', display_name: 'New Model', model_type: 'chat' }] },
+    ],
+    [
+      'cerebras-models',
+      (http: SourceHttpClient) => new TokenPriceListConnector(CEREBRAS_MODELS, http),
+      { data: [{ id: 'lab/new-model', name: 'New Model' }] },
+    ],
+    [
+      'sambanova-models',
+      (http: SourceHttpClient) => new TokenPriceListConnector(SAMBANOVA_MODELS, http),
+      { data: [{ id: 'lab/new-model' }] },
+    ],
+  ] as const)('%s의 공식 목록에서도 가격 없는 신규 모델을 발견한다', async (type, create, body) => {
+    const { http } = contractClient(type, () => ({
+      body: JSON.stringify(body),
+      contentType: 'application/json',
+    }))
+    const page = await create(http).fetchPage(null)
+    expect(page.modelRows).toHaveLength(1)
+    expect(page.modelRows![0]).toMatchObject({
+      providerModelId: 'lab/new-model',
+      payload: { listingPurpose: 'discovery' },
+    })
+    expect(page.rows).toEqual([])
+  })
+})
 
 describe('DeepInfra 모델 목록(2D 7-2, Test 7.4)', () => {
   const page = () =>

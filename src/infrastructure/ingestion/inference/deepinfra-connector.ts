@@ -18,10 +18,10 @@ import {
   shiftDecimal,
   utcDateOfSeconds,
 } from '../units/source-units'
-import { fetchModelList, requireFirstPage } from './model-list'
+import { fetchModelList, requireFirstPage, modelRowsOf } from './model-list'
 
 export const DEEPINFRA_MODELS_URL = 'https://api.deepinfra.com/models/list'
-export const DEEPINFRA_PARSER_VERSION = 'deepinfra-models/1'
+export const DEEPINFRA_PARSER_VERSION = 'deepinfra-models/2'
 
 /** 1토큰당 센트를 100만 토큰당 USD로 바꾸는 소수점 이동 자릿수다(× 10^6 ÷ 100). */
 const CENTS_PER_TOKEN_TO_USD_PER_MTOK = 4
@@ -53,7 +53,7 @@ export class DeepInfraConnector implements SourceConnector {
 
   async fetchPage(cursor: string | null): Promise<SourcePage> {
     requireFirstPage(cursor, 'DeepInfra')
-    const { response, models } = await fetchModelList(
+    const { response, models, listComplete } = await fetchModelList(
       this.http,
       DEEPINFRA_MODELS_URL,
       null,
@@ -120,6 +120,17 @@ export class DeepInfraConnector implements SourceConnector {
         })),
       })
     })
-    return jsonSourcePage(response, entries, skipped)
+    const modelRows = modelRowsOf(
+      models,
+      'model_name',
+      'DeepInfra',
+      'deepinfra',
+      DEEPINFRA_MODELS_URL,
+    )
+    return {
+      ...jsonSourcePage(response, entries, skipped),
+      modelRows,
+      listComplete: listComplete && modelRows.length === models.length,
+    }
   }
 }

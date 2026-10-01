@@ -31,6 +31,11 @@ export function sourceText(value: unknown): string {
   return typeof value === 'string' ? value : ''
 }
 
+/** 사양의 원문 숫자는 문자열로 보존하고, 다른 유형도 검증 단계가 누락과 구분하도록 전달한다. */
+export function sourceValue(value: unknown): unknown {
+  return value instanceof LosslessNumber ? value.raw : (value ?? null)
+}
+
 export function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
 }

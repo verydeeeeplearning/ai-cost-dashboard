@@ -10,11 +10,12 @@ import {
   priceRowValues,
   resolveDuplicates,
   sourceText,
+  sourceValue,
   type SourceEntry,
 } from '../source-rows'
 
 export const OPENROUTER_MODELS_URL = 'https://openrouter.ai/api/v1/models'
-export const OPENROUTER_PARSER_VERSION = 'openrouter-models/1'
+export const OPENROUTER_PARSER_VERSION = 'openrouter-models/2'
 
 /** OpenRouter 가격 필드와 과금 항목의 대응이다. 모든 값은 USD 기준 1토큰 또는 1요청의 가격 문자열이다. */
 const DIMENSIONS: Readonly<Record<string, string>> = {
@@ -70,15 +71,33 @@ export class OpenRouterConnector implements SourceConnector {
       )
 
     const entries: SourceEntry[] = []
+    const modelRows: NonNullable<SourcePage['modelRows']>[number][] = []
     const skipped: SkippedSourceItem[] = []
     data.forEach((model: unknown, index) => {
       const location = `data[${index}]`
-      if (
-        !isRecord(model) ||
-        typeof model.id !== 'string' ||
-        model.id === '' ||
-        !isRecord(model.pricing)
-      ) {
+      if (!isRecord(model) || typeof model.id !== 'string' || model.id === '') {
+        skipped.push({ location, code: 'SOURCE_ROW_MALFORMED' })
+        return
+      }
+      modelRows.push({
+        location,
+        providerModelId: model.id,
+        channel: 'openrouter',
+        region: null,
+        payload: {
+          name: sourceText(model.name) || null,
+          canonicalSlug: sourceText(model.canonical_slug) || null,
+          provider: model.id.split('/')[0] ?? null,
+          contextWindow: sourceValue(model.context_length),
+          maxOutput: isRecord(model.top_provider)
+            ? sourceValue(model.top_provider.max_completion_tokens)
+            : null,
+          listingCreatedAt: sourceText(model.created) || null,
+          sourceRef: `${OPENROUTER_MODELS_URL}#${model.id}`,
+          listingPurpose: 'discovery',
+        },
+      })
+      if (!isRecord(model.pricing)) {
         skipped.push({ location, code: 'SOURCE_ROW_MALFORMED' })
         return
       }
@@ -112,7 +131,13 @@ export class OpenRouterConnector implements SourceConnector {
     })
 
     const resolved = resolveDuplicates(entries)
+    const total = isRecord(body) ? body.total_count : undefined
+    const nextLink = isRecord(body) && isRecord(body.links) ? body.links.next : null
     return {
+      listComplete:
+        modelRows.length === data.length &&
+        (total === undefined || sourceText(total) === String(data.length)) &&
+        nextLink == null,
       evidence: {
         sourceUrl: response.evidenceUrl,
         contentType: 'application/json',
@@ -121,6 +146,7 @@ export class OpenRouterConnector implements SourceConnector {
         metadata: response.metadata,
       },
       rows: resolved.rows,
+      modelRows,
       skipped: [...skipped, ...resolved.skipped],
       nextCursor: null,
     }

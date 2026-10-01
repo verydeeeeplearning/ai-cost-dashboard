@@ -68,6 +68,65 @@ const valuesOf = (rows: Awaited<ReturnType<typeof rowsOf>>, modelId: string) =>
     .map((row) => [row.values.dimension, row.values.unitQuantity, row.values.rate])
 
 describe('OpenRouter 가격 어댑터(2C 4-2)', () => {
+  it('전체 행 수가 다르거나 다음 페이지가 있거나 ID 행을 읽지 못하면 완전 목록으로 표시하지 않는다', async () => {
+    const model = { id: 'lab/model', name: 'Model', pricing: { prompt: '1', completion: '2' } }
+    for (const body of [
+      { data: [model], total_count: 2 },
+      {
+        data: [model],
+        total_count: 1,
+        links: { next: 'https://openrouter.ai/api/v1/models?page=2' },
+      },
+      { data: [model, { id: null }], total_count: 2 },
+    ])
+      expect((await connector(body).connector.fetchPage(null)).listComplete).toBe(false)
+    expect(
+      (
+        await connector({
+          data: [model],
+          total_count: 1,
+          links: { next: null },
+        }).connector.fetchPage(null)
+      ).listComplete,
+    ).toBe(true)
+  })
+  it('가격 객체가 없거나 가격이 잘못돼도 원문 ID와 모델 메타데이터를 별도로 발견한다', async () => {
+    const result = await connector({
+      data: [
+        {
+          id: 'lab/new-version',
+          canonical_slug: 'lab/new-version-20261001',
+          name: 'New Version',
+          context_length: 128000,
+        },
+        {
+          id: 'lab/preview',
+          name: 'Preview',
+          pricing: { prompt: 'bad', completion: '0.1' },
+          context_length: 'many',
+        },
+      ],
+    }).connector.fetchPage(null)
+    expect(result.modelRows).toMatchObject([
+      {
+        providerModelId: 'lab/new-version',
+        channel: 'openrouter',
+        region: null,
+        location: 'data[0]',
+        payload: {
+          name: 'New Version',
+          canonicalSlug: 'lab/new-version-20261001',
+          contextWindow: '128000',
+        },
+      },
+      {
+        providerModelId: 'lab/preview',
+        location: 'data[1]',
+        payload: { name: 'Preview', contextWindow: 'many' },
+      },
+    ])
+    expect(result.rows.some((row) => row.values.rate === 'bad')).toBe(true)
+  })
   it('등록한 모델 목록 주소 1개를 요청하고, 원문 바이트와 근거 메타데이터를 반환하며, 다음 페이지가 없다', async () => {
     // Arrange
     const { fetch, connector: openRouter } = connector(MODELS)

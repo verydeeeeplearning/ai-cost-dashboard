@@ -38,6 +38,79 @@ const find = (
     .map(({ rate }) => rate)
 
 describe('집계기 수집 어댑터(2D 7-4, Task 7.12)', () => {
+  it('models.dev는 가격이 없는 모델도 발견하고 같은 원문 ID를 공급업체별 채널로 구분한다', async () => {
+    const raw = JSON.stringify({
+      first: {
+        name: 'First Provider',
+        models: {
+          shared: {
+            id: 'shared',
+            name: 'New Model',
+            limit: { context: 128000, output: 8192 },
+            open_weights: true,
+          },
+        },
+      },
+      second: {
+        name: 'Second Provider',
+        models: {
+          shared: {
+            id: 'shared',
+            name: 'New Model',
+            cost: { input: 'bad' },
+            limit: { context: 'many' },
+          },
+        },
+      },
+    })
+    const { http } = contractClient('models-dev-api', () => ({
+      body: raw,
+      contentType: 'application/json',
+    }))
+    const page = await new ModelsDevFeed(http).fetchPage(null)
+    expect(page.modelRows).toMatchObject([
+      {
+        providerModelId: 'shared',
+        channel: 'models-dev:first',
+        location: 'first.models.shared',
+        payload: {
+          name: 'New Model',
+          provider: 'First Provider',
+          contextWindow: '128000',
+          weights: 'open',
+          listingPurpose: 'supplement',
+        },
+      },
+      {
+        providerModelId: 'shared',
+        channel: 'models-dev:second',
+        location: 'second.models.shared',
+        payload: { name: 'New Model', contextWindow: 'many' },
+      },
+    ])
+    expect(new TextDecoder().decode(page.evidence.bytes)).toBe(raw)
+    expect(page.rows).toEqual([])
+    expect(page.nextCursor).toBeNull()
+  })
+
+  it('models.dev의 원문 모델을 해석하지 못한 항목이 있으면 다른 모델을 보존하고 일부 목록으로 표시한다', async () => {
+    const { http } = contractClient('models-dev-api', () => ({
+      body: JSON.stringify({
+        provider: {
+          models: { good: { name: 'Good Model', limit: { context: true } }, invalid: null },
+        },
+      }),
+      contentType: 'application/json',
+    }))
+    const page = await new ModelsDevFeed(http).fetchPage(null)
+    expect(page.modelRows).toHaveLength(1)
+    expect(page.modelRows![0]!.payload.contextWindow).toBe(true)
+    expect(page.listComplete).toBe(false)
+    expect(page.skipped).toContainEqual({
+      location: 'provider.models.invalid',
+      code: 'SOURCE_ROW_MALFORMED',
+    })
+  })
   it('models.dev는 공급업체별 100만 토큰당 기본 단가를 그대로 기록한다', async () => {
     // Act
     const { observations, urls } = await observationsOf(

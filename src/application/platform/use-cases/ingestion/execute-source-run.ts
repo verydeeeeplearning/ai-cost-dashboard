@@ -5,6 +5,7 @@ import { recordAuditEvent } from '@/application/platform/audit-recorder'
 import { contentHash } from '@/application/platform/catalog/content-hash'
 import { normalizeBenchmarkRows } from '@/application/platform/catalog/normalize-benchmark-rows'
 import { normalizeFxRows } from '@/application/platform/catalog/normalize-fx-rows'
+import { normalizeModelRows } from '@/application/platform/catalog/normalize-model-rows'
 import {
   normalizeMappedPriceRow,
   MODEL_PRICE_DIMENSIONS,
@@ -32,10 +33,7 @@ import type {
   UnitOfWork,
 } from '@/application/platform/ports/unit-of-work'
 import type { RequestContext } from '@/application/platform/request-context'
-import {
-  allowsZipEvidence,
-  MAX_SOURCE_EVIDENCE_BYTES,
-} from '@/domain/platform/catalog/source-evidence'
+import { allowsZipEvidence, sourceEvidenceLimit } from '@/domain/platform/catalog/source-evidence'
 
 /** 요청 1건이 수집에 사용하는 시간 예산(240초)이다. Vercel 함수 제한(300초) 안에서 상태 저장 시간을 남긴다. */
 export const INGESTION_TIME_BUDGET_MS = 240_000
@@ -136,7 +134,15 @@ export class ExecuteSourceRun {
       let page: SourcePage
       try {
         page = await connector.fetchPage(checkpoint.cursor)
-        if (page.evidence.bytes.byteLength > MAX_SOURCE_EVIDENCE_BYTES)
+        if (
+          page.evidence.bytes.byteLength >
+          sourceEvidenceLimit(
+            source.kind,
+            source.connectorType,
+            page.evidence.sourceUrl,
+            page.evidence.contentType,
+          )
+        )
           throw new SourceConnectorError(
             'SOURCE_RESPONSE_TOO_LARGE',
             '원문 보관 크기 한도를 초과했다.',
@@ -164,7 +170,8 @@ export class ExecuteSourceRun {
       }
       if (
         mappings === undefined &&
-        page.rows.some(({ values }) => MODEL_PRICE_DIMENSIONS.includes(values.dimension))
+        ((page.modelRows?.length ?? 0) > 0 ||
+          page.rows.some(({ values }) => MODEL_PRICE_DIMENSIONS.includes(values.dimension)))
       )
         mappings = await unitOfWork.run((tx) =>
           tx.ingestion.modelMappings(run.sourceId, run.modelMappingReleaseId ?? null, readContext),
@@ -216,6 +223,8 @@ export class ExecuteSourceRun {
         throw new PlatformError('INGESTION_RUN_IN_PROGRESS', undefined, { details: { runId } })
       lease = renewed
       checkpoint = next
+      if (page.listComplete === false)
+        return this.finish(context, run, lease, checkpoint, 'partial', 'SOURCE_LIST_INCOMPLETE')
       if (next.cursor === null)
         return this.finish(context, run, lease, checkpoint, 'completed', null)
     }
@@ -282,6 +291,12 @@ export class ExecuteSourceRun {
     mappings: readonly PublishedModelMapping[],
   ): Promise<readonly PreparedCandidate[]> {
     const normalized = [
+      ...normalizeModelRows(
+        page.modelRows ?? [],
+        run.sourceId,
+        mappings,
+        run.modelMappingReleaseId ?? null,
+      ),
       ...page.rows.map((row) => {
         const candidate = normalizeMappedPriceRow(
           row,
@@ -320,6 +335,13 @@ export class ExecuteSourceRun {
         candidate.kind === 'fx' && candidate.issues.every(({ severity }) => severity !== 'blocking')
       prepared.push({
         ...candidate,
+        ...(candidate.kind === 'model'
+          ? {
+              logicalKey:
+                'model:' +
+                (await contentHash({ identity: candidate.logicalKey }, this.dependencies.hasher)),
+            }
+          : {}),
         contentHash: await contentHash(
           { payload: candidate.payload, issues: candidate.issues },
           this.dependencies.hasher,

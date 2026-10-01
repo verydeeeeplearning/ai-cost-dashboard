@@ -58,6 +58,8 @@ export interface SourceFxRow {
 }
 
 export interface SourcePage {
+  /** 종료 커서라도 원문 목록의 누락·미지원 다음 페이지가 확인되면 false다. */
+  readonly listComplete?: boolean
   /** 검토 전의 정확한 원문 모델 정체성과 메타데이터다. 모델 ID·품질 등급을 추정하지 않는다. */
   readonly modelRows?: readonly {
     readonly location: string

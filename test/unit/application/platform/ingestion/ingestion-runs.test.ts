@@ -44,6 +44,16 @@ function setup(connector: FakeConnector | null = new FakeConnector(PAGES)) {
 }
 
 describe('수집 실행 생성(2C 4-5, UC15)', () => {
+  it('모델 목록 출처도 같은 날짜의 수집 실행을 재사용한다', async () => {
+    const { store, create } = setup()
+    store.sources.set(SOURCE.id, { ...SOURCE, kind: 'model' })
+    const request = { sourceId: SOURCE.id, slot: '2026-10-01', trigger: 'schedule' as const }
+    const first = await create.execute(CONTEXT, request)
+    expect(await create.execute(CONTEXT, request)).toMatchObject({
+      runId: first.runId,
+      duplicate: true,
+    })
+  })
   it('등록한 출처의 pending 실행을 만들고, 같은 멱등 키의 재요청은 같은 실행을 반환한다', async () => {
     // Arrange
     const { store, create } = setup()

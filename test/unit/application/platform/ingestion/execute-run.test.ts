@@ -33,6 +33,105 @@ function setup(connector: FakeConnector, clock = new ManualClock(), budgetMs = 2
 }
 
 describe('수집 실행과 페이지 체크포인트(2C 4-5, UC17)', () => {
+  it('페이지 커서가 끝나도 모델 목록이 일부면 후보를 보존하고 전체 수집 성공으로 표시하지 않는다', async () => {
+    const response = {
+      ...page(null, null, 0),
+      listComplete: false,
+      modelRows: [
+        {
+          providerModelId: 'lab/new-model',
+          channel: 'openrouter',
+          region: null,
+          location: 'data[0]',
+          payload: { name: 'New Model' },
+        },
+      ],
+    }
+    const { store, executor } = setup(new FakeConnector({ first: response }))
+    const result = await executor.execute(CONTEXT, 'run-1')
+    expect(result).toMatchObject({
+      status: 'partial',
+      lastErrorCode: 'SOURCE_LIST_INCOMPLETE',
+      recordCount: 1,
+    })
+    expect(store.candidates).toHaveLength(1)
+  })
+  it('등록한 models.dev 모델 출처의 전체 JSON은 5MiB를 넘어도 8MiB까지 그대로 보관한다', async () => {
+    const response = page(null, null, 0)
+    const bytes = new TextEncoder().encode(JSON.stringify({ padding: 'x'.repeat(5 * 1024 * 1024) }))
+    const { store, executor } = setup(
+      new FakeConnector({
+        first: {
+          ...response,
+          evidence: { ...response.evidence, bytes, sourceUrl: 'https://models.dev/api.json' },
+        },
+      }),
+    )
+    store.sources.set(SOURCE.id, { ...SOURCE, kind: 'model', connectorType: 'models-dev-api' })
+    const result = await executor.execute(CONTEXT, 'run-1')
+    expect(result.status).toBe('completed')
+    expect(store.evidence[0]!.byteLength).toBe(bytes.byteLength)
+  })
+  it('가격 없는 신규 모델도 원문 위치와 미대응 사유를 후보로 저장하고 검토를 대기한다', async () => {
+    const response = {
+      ...page(null, null, 0),
+      modelRows: [
+        {
+          providerModelId: 'lab/new-model',
+          channel: 'openrouter',
+          region: null,
+          location: 'data[0]',
+          payload: { name: 'New Model', contextWindow: 'many', maxOutput: null },
+        },
+      ],
+    }
+    const { store, executor } = setup(new FakeConnector({ first: response }))
+    const result = await executor.execute(CONTEXT, 'run-1')
+    expect(result).toMatchObject({ status: 'completed', pageCount: 1, recordCount: 1 })
+    expect(store.candidates[0]).toMatchObject({
+      kind: 'model',
+      state: 'pending',
+      rowLocation: 'data[0]',
+      payload: {
+        providerModelId: 'lab/new-model',
+        modelId: null,
+        mappingStatus: 'unresolved',
+        qualityTier: null,
+        weights: null,
+        contextWindow: null,
+      },
+      issues: expect.arrayContaining([
+        expect.objectContaining({ code: 'MODEL_UNRESOLVED' }),
+        expect.objectContaining({ code: 'MODEL_METADATA_INVALID', field: 'contextWindow' }),
+      ]),
+    })
+    expect(store.evidence).toHaveLength(1)
+  })
+
+  it('신규 모델을 저장한 다음 페이지가 실패하면 발견 후보를 보존하고 완전 수집으로 표시하지 않는다', async () => {
+    const first = {
+      ...page(null, 'next', 0),
+      modelRows: [
+        {
+          providerModelId: 'lab/new-model',
+          channel: 'openrouter',
+          region: null,
+          location: 'data[0]',
+          payload: { name: 'New Model' },
+        },
+      ],
+    }
+    const { store, executor } = setup(
+      new FakeConnector({
+        first,
+        next: new SourceConnectorError('SOURCE_RATE_LIMITED', '요청이 제한됐다.', true),
+      }),
+    )
+    const result = await executor.execute(CONTEXT, 'run-1')
+    expect(result).toMatchObject({ status: 'partial', pageCount: 1, recordCount: 1 })
+    expect(store.candidates).toHaveLength(1)
+    expect(store.candidates[0]!.payload.providerModelId).toBe('lab/new-model')
+  })
   it('Epoch로 등록하지 않은 출처의 ZIP 원문을 후보 저장 전에 거부한다', async () => {
     const response = page(null, null)
     const { store, executor } = setup(

@@ -45,6 +45,68 @@ describe('수집 실행의 lease와 페이지 체크포인트(2C 4-5)', () => {
   })
   afterEach(async () => database.close())
 
+  it('models.dev 모델 JSON의 8MiB 한도만 허용하고 다른 출처·주소·MIME에는 5MiB 한도를 유지한다', async () => {
+    const original = { sourceId, runId }
+    const run = (await repository.findRun(runId))!
+    sourceId = randomUUID()
+    runId = randomUUID()
+    await database.client.query(
+      `insert into catalog_sources (id,kind,scope_key,connector_type,parser_version,enabled,freshness_hours)
+      values ($1,'model','public','models-dev-api','models-dev-models/1',true,24)`,
+      [sourceId],
+    )
+    await repository.insertRun({
+      ...run,
+      id: runId,
+      sourceId,
+      parserVersion: 'models-dev-models/1',
+      dedupKey: 'manual:' + runId,
+    })
+    const bytes = new TextEncoder().encode(JSON.stringify({ padding: 'x'.repeat(5 * 1024 * 1024) }))
+    const input = {
+      ...evidence(0),
+      parserVersion: 'models-dev-models/1',
+      sourceUrl: 'https://models.dev/api.json',
+      contentType: 'application/json' as const,
+      bytes,
+      byteLength: bytes.byteLength,
+      rawHash: createHash('sha256').update(bytes).digest('hex'),
+    }
+    const added = await repository.addEvidence(input).catch(() => null)
+    expect(added).not.toBeNull()
+    if (added === null) return
+    expect(
+      (
+        await database.client.query(
+          'select byte_length,raw_hash from source_evidence where id=$1',
+          [added.id],
+        )
+      ).rows,
+    ).toEqual([{ byte_length: bytes.byteLength, raw_hash: input.rawHash }])
+    for (const override of [
+      { sourceUrl: 'https://models.dev/other.json' },
+      { contentType: 'text/plain' as const },
+      { bytes: new Uint8Array(8 * 1024 * 1024 + 1) },
+    ]) {
+      const value = { ...input, ...override, id: randomUUID(), pageIndex: 1 }
+      const normalized = {
+        ...value,
+        byteLength: value.bytes.byteLength,
+        rawHash: createHash('sha256').update(value.bytes).digest('hex'),
+      }
+      expect(
+        await repository
+          .addEvidence(normalized)
+          .catch((error: { cause?: { code?: string } }) => error.cause?.code),
+      ).toBe('23514')
+    }
+    expect(
+      await repository
+        .addEvidence({ ...input, ...original, id: randomUUID(), pageIndex: 1 })
+        .catch((error: { cause?: { code?: string } }) => error.cause?.code),
+    ).toBe('23514')
+  })
+
   const evidence = (pageIndex: number): NewEvidence => {
     const bytes = new TextEncoder().encode(`{"page":${pageIndex}}`)
     return {

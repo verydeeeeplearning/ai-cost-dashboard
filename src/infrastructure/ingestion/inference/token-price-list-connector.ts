@@ -12,7 +12,7 @@ import {
   jsonSourcePage,
 } from '../source-rows'
 import { isZeroDecimal, quantizationOf, shiftDecimal } from '../units/source-units'
-import { fetchModelList, requireFirstPage } from './model-list'
+import { fetchModelList, requireFirstPage, modelRowsOf } from './model-list'
 
 /** OpenAI 호환 모델 목록에 1토큰당 USD 가격 문자열을 싣는 공급업체다. */
 export interface TokenPriceList {
@@ -26,14 +26,14 @@ export const CEREBRAS_MODELS: TokenPriceList = Object.freeze({
   provider: 'Cerebras',
   channel: 'cerebras',
   url: 'https://api.cerebras.ai/public/v1/models',
-  parserVersion: 'cerebras-models/1',
+  parserVersion: 'cerebras-models/2',
 })
 
 export const SAMBANOVA_MODELS: TokenPriceList = Object.freeze({
   provider: 'SambaNova',
   channel: 'sambanova',
   url: 'https://api.sambanova.ai/v1/models',
-  parserVersion: 'sambanova-models/1',
+  parserVersion: 'sambanova-models/2',
 })
 
 const DIMENSIONS: readonly (readonly [string, string])[] = [
@@ -62,7 +62,12 @@ export class TokenPriceListConnector implements SourceConnector {
   async fetchPage(cursor: string | null): Promise<SourcePage> {
     const { provider, channel, url } = this.list
     requireFirstPage(cursor, provider)
-    const { response, models } = await fetchModelList(this.http, url, 'data', provider)
+    const { response, models, listComplete } = await fetchModelList(
+      this.http,
+      url,
+      'data',
+      provider,
+    )
     const entries: SourceEntry[] = []
     const skipped: SkippedSourceItem[] = []
     models.forEach((model: unknown, index) => {
@@ -115,6 +120,11 @@ export class TokenPriceListConnector implements SourceConnector {
           })),
       })
     })
-    return jsonSourcePage(response, entries, skipped)
+    const modelRows = modelRowsOf(models, 'id', provider, channel, url)
+    return {
+      ...jsonSourcePage(response, entries, skipped),
+      modelRows,
+      listComplete: listComplete && modelRows.length === models.length,
+    }
   }
 }

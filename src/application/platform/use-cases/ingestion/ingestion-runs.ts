@@ -23,10 +23,16 @@ export const RETRYABLE_INGESTION_ERRORS: readonly string[] = [
   'SOURCE_NETWORK_ERROR',
   'SOURCE_HTTP_ERROR',
   'TIME_BUDGET_EXCEEDED',
+  'SOURCE_LIST_INCOMPLETE',
 ]
 const MAX_DEDUP_KEY_LENGTH = 200
-/** 자동 수집하는 출처 종류다. 가격(2C 4), 공개 벤치마크 성능(2C 5), 환율(2C 6)이다. */
-const COLLECTABLE_KINDS: readonly CatalogSourceRecord['kind'][] = ['price', 'throughput', 'fx']
+/** 자동 수집하는 출처 종류다. 모델 발견(DW2), 가격(2C 4), 공개 벤치마크 성능(2C 5), 환율(2C 6)이다. */
+const COLLECTABLE_KINDS: readonly CatalogSourceRecord['kind'][] = [
+  'model',
+  'price',
+  'throughput',
+  'fx',
+]
 
 /**
  * 출처를 자동 수집할 수 없는 사유다. 수집할 수 있으면 null이다. 사용 중인 가격·성능 출처이고, 서버 등록부에 커넥터가
@@ -37,7 +43,7 @@ export function collectProblemOf(
   connectors: SourceConnectorResolver,
 ): string | null {
   if (!source.enabled || !COLLECTABLE_KINDS.includes(source.kind))
-    return '사용 중인 가격·성능·환율 출처만 수집한다.'
+    return '사용 중인 모델·가격·성능·환율 출처만 수집한다.'
   const connector = connectors.connectorFor(source)
   if (connector === null) return '자동 수집을 등록하지 않은 출처다.'
   if (connector.parserVersion !== source.parserVersion)

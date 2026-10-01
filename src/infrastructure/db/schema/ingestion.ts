@@ -136,7 +136,8 @@ export const sourceEvidence = pgTable(
     check('ck_source_evidence_hash', sql`${table.rawHash} ~ '^[a-f0-9]{64}$'`),
     check(
       'ck_source_evidence_bytes',
-      sql`${table.byteLength} between 0 and 5242880 and octet_length(${table.rawBytes}) = ${table.byteLength} and encode(sha256(${table.rawBytes}), 'hex') = ${table.rawHash}`,
+      // 절대 한도는 8MiB다. 5MiB를 넘는 원문은 models.dev 모델 JSON만 DB 트리거로 허용한다.
+      sql`${table.byteLength} between 0 and 8388608 and octet_length(${table.rawBytes}) = ${table.byteLength} and encode(sha256(${table.rawBytes}), 'hex') = ${table.rawHash}`,
     ),
     check(
       'ck_source_evidence_url',

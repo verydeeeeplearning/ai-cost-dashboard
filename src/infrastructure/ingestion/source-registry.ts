@@ -1,4 +1,5 @@
 import candidateModels from '../reference-data/benchmarks/candidate-models.json'
+import { MODELS_DEV_EVIDENCE_MAX_BYTES } from '@/domain/platform/catalog/source-evidence'
 import type { SourceEndpoint } from './http/source-http-client'
 
 export const AZURE_RETAIL_PRICES_ORIGIN = 'https://prices.azure.com'
@@ -191,7 +192,7 @@ const SOURCE_ENDPOINTS: Readonly<Record<string, SourceEndpoint>> = Object.freeze
     origin: 'https://cloud.google.com',
     pathPrefixes: Object.freeze(['/products/compute/pricing/accelerator-optimized']),
     // 가격 페이지가 약 6MB이므로 기본 한도(5MiB) 대신 8MiB를 적용한다.
-    maxBytes: 8 * 1024 * 1024,
+    maxBytes: MODELS_DEV_EVIDENCE_MAX_BYTES,
   }),
   'inferencex-benchmarks': Object.freeze({
     origin: INFERENCEX_ORIGIN,
@@ -202,7 +203,7 @@ const SOURCE_ENDPOINTS: Readonly<Record<string, SourceEndpoint>> = Object.freeze
     origin: 'https://api.frankfurter.dev',
     pathPrefixes: Object.freeze(['/v2/rates']),
   }),
-  // 집계기 교차 검증(2D 7-4)의 요청 범위다. 집계기 값은 발행 후보를 만들지 않는다.
+  // 집계기 교차 검증(2D 7-4)의 요청 범위다. models.dev는 모델 메타데이터 후보도 만들며 계산 가격 후보는 만들지 않는다.
   'models-dev-api': Object.freeze({
     origin: 'https://models.dev',
     pathPrefixes: Object.freeze(['/api.json']),
