@@ -51,6 +51,28 @@ function setup(
 }
 
 describe('일일 수집(2C 4-6, UC19)', () => {
+  it('조직용 무료 AA 성능만 예약 수집하며 조직 계약 가격을 시스템 권한으로 수집하지 않는다', async () => {
+    const { store, collection, connector } = setup()
+    const scope = { kind: 'organization' as const, organizationId: 'organization' }
+    store.sources.set('aa', {
+      ...SOURCE,
+      id: 'aa',
+      scope,
+      kind: 'model_performance',
+      connectorType: 'artificial-analysis-free',
+    })
+    store.sources.set('contract', { ...SOURCE, id: 'contract', scope })
+    const result = await collection.execute(CRON)
+    expect(result.runs.find((run) => run.sourceId === 'aa')).toMatchObject({
+      status: 'completed',
+      outcome: 'executed',
+    })
+    expect(result.runs.some((run) => run.sourceId === 'contract')).toBe(false)
+    const before = connector.calls.length
+    const again = await collection.execute(CRON)
+    expect(again.runs.find((run) => run.sourceId === 'aa')?.outcome).toBe('already_completed')
+    expect(connector.calls).toHaveLength(before)
+  })
   it('등록한 자동 수집 출처마다 UTC 날짜의 예약 실행을 만들고 수집한다', async () => {
     // Arrange
     const { store, collection } = setup()

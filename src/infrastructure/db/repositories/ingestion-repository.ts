@@ -173,13 +173,7 @@ export class DrizzleIngestionRepository implements IngestionRepository {
         )
         if (member.rows.length !== 1) throw new PlatformError('NOT_FOUND')
       }
-      const result = await this.database
-        .execute(sql`select a.id as "aliasId",a.source_id as "sourceId",a.provider_model_id as "providerModelId",a.channel,a.region,a.model_revision_id as "modelRevisionId",r.payload->>'id' as "modelId"
-        from model_aliases a join reference_revisions r on r.id=a.model_revision_id
-        where a.source_id=${sourceId} and a.id in(select jsonb_array_elements_text(${JSON.stringify(aliasIds)}::jsonb)::uuid)
-        and (r.scope_key='public' or r.scope_key=${scopeKeyOf(source.scope)}) order by a.id`)
-      if (result.rows.length !== aliasIds.length) throw new PlatformError('INTEGRITY_VIOLATION')
-      return result.rows as unknown as PublishedModelMapping[]
+      return this.selectedModelMappings(sourceId, source.scope, aliasIds)
     }
     if (releaseId === null) return []
     const data = await new DbCatalogPublicationRepository(this.database, context).readData(
@@ -214,6 +208,38 @@ export class DrizzleIngestionRepository implements IngestionRepository {
   }
   constructor(private readonly database: PlatformDatabase) {}
 
+  private async selectedModelMappings(
+    sourceId: string,
+    scope: ReferenceScope,
+    aliasIds: readonly string[],
+  ) {
+    const result = await this.database
+      .execute(sql`select a.id as "aliasId",a.source_id as "sourceId",a.provider_model_id as "providerModelId",a.channel,a.region,a.model_revision_id as "modelRevisionId",r.payload->>'id' as "modelId"
+      from model_aliases a join reference_revisions r on r.id=a.model_revision_id
+      where a.source_id=${sourceId} and a.id in(select jsonb_array_elements_text(${JSON.stringify(aliasIds)}::jsonb)::uuid)
+      and (r.scope_key='public' or r.scope_key=${scopeKeyOf(scope)}) order by a.id`)
+    if (result.rows.length !== aliasIds.length) throw new PlatformError('INTEGRITY_VIOLATION')
+    return result.rows as unknown as PublishedModelMapping[]
+  }
+  async scheduledModelMappings(runId: string) {
+    const run = await this.findRun(runId),
+      source = run === null ? null : await this.findSource(run.sourceId)
+    if (
+      run === null ||
+      source === null ||
+      run.trigger !== 'schedule' ||
+      run.scope.kind !== 'organization' ||
+      source.scope.kind !== 'organization' ||
+      run.scope.organizationId !== source.scope.organizationId ||
+      source.kind !== 'model_performance' ||
+      source.connectorType !== 'artificial-analysis-free' ||
+      !source.enabled ||
+      run.modelMappingAliasIds == null
+    )
+      throw new PlatformError('FORBIDDEN')
+    return this.selectedModelMappings(source.id, source.scope, run.modelMappingAliasIds)
+  }
+
   async findSource(sourceId: string, forUpdate = false): Promise<CatalogSourceRecord | null> {
     const result = await this.database.execute(
       sql`select id,kind,organization_id,connector_type,parser_version,enabled,auto_publish,model_mapping_alias_ids from catalog_sources where id=${sourceId} ${forUpdate ? sql`for update` : sql``}`,
@@ -243,7 +269,7 @@ export class DrizzleIngestionRepository implements IngestionRepository {
     return result.rows.map((row) => sourceOf(row as unknown as SourceRow))
   }
 
-  async listSources(scope: ReferenceScope): Promise<readonly CatalogSourceSummary[]> {
+  async listSources(scope: ReferenceScope | 'scheduled'): Promise<readonly CatalogSourceSummary[]> {
     const result = await this.database.execute(sql`select s.id, s.kind, s.organization_id,
         s.connector_type, s.parser_version, s.enabled, s.auto_publish,
         r.id as run_id, r.status as run_status, r.page_count, r.record_count, r.last_error_code,
@@ -253,7 +279,7 @@ export class DrizzleIngestionRepository implements IngestionRepository {
       from catalog_sources s
       left join lateral (select id, status, page_count, record_count, last_error_code, finished_at
         from ingestion_runs where source_id=s.id order by created_at desc, id desc limit 1) r on true
-      where s.scope_key=${scopeKeyOf(scope)} order by s.kind, s.connector_type, s.id`)
+      where ${scope === 'scheduled' ? sql`(s.scope_key='public' or (s.kind='model_performance' and s.connector_type='artificial-analysis-free'))` : sql`s.scope_key=${scopeKeyOf(scope)}`} order by s.kind, s.connector_type, s.id`)
     return result.rows.map((row) => {
       const value = row as {
         id: string
@@ -310,12 +336,12 @@ export class DrizzleIngestionRepository implements IngestionRepository {
   }
 
   async listUnfinishedRuns(
-    scope: ReferenceScope,
+    scope: ReferenceScope | 'scheduled',
     now: Date,
     limit: number,
   ): Promise<readonly IngestionRunRecord[]> {
     const result = await this.database.execute(sql`select * from ingestion_runs
-      where scope_key=${scopeKeyOf(scope)} and (status in ('pending','partial')
+      where ${scope === 'scheduled' ? sql`(scope_key='public' or source_id in(select id from catalog_sources where kind='model_performance' and connector_type='artificial-analysis-free'))` : sql`scope_key=${scopeKeyOf(scope)}`} and (status in ('pending','partial')
         or (status='running' and (lease_until is null or lease_until<=${now})))
       order by created_at, id limit ${limit}`)
     return result.rows.map((row) => runOf(row as unknown as RunRow))

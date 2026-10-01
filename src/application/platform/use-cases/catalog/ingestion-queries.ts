@@ -17,6 +17,7 @@ import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import { requireCatalogManager } from '../publication/catalog-queries'
 import { requireCatalogEditor } from '../publication/change-set-support'
 import { collectProblemOf, RETRYABLE_INGESTION_ERRORS } from '../ingestion/ingestion-runs'
+import { requireOrganization } from '../organizations/require-organization'
 
 /** 수집 실행(I2)과 같은 규칙으로 수집 가능 여부를 판단한다. 커넥터 목록이 없으면 수집할 수 없다. */
 function collectable(
@@ -49,34 +50,37 @@ export class IngestionQueries {
     scope: ReferenceScope,
   ): Promise<{ readonly items: readonly IngestionSourceDto[] }> {
     requireCatalogManager(context, scope)
-    return this.unitOfWork.run(async (tx) => ({
-      items: (await tx.ingestion.listSources(scope)).map((source) => {
-        const canCollect = collectable(source, this.connectors)
-        return {
-          id: source.id,
-          kind: source.kind,
-          scope: source.scope,
-          connectorType: source.connectorType,
-          parserVersion: source.parserVersion,
-          enabled: source.enabled,
-          autoPublish: source.autoPublish,
-          collectable: canCollect,
-          lastRun:
-            source.lastRun === null
-              ? null
-              : {
-                  id: source.lastRun.id,
-                  status: source.lastRun.status,
-                  pageCount: source.lastRun.pageCount,
-                  recordCount: source.lastRun.recordCount,
-                  heldCount: source.lastRun.heldCount,
-                  lastErrorCode: source.lastRun.lastErrorCode,
-                  resumable: canCollect && resumable(source.lastRun),
-                  finishedAt: source.lastRun.finishedAt?.toISOString() ?? null,
-                },
-        }
-      }),
-    }))
+    return this.unitOfWork.run(async (tx) => {
+      requireCatalogManager(await this.currentContext(tx, context, scope), scope)
+      return {
+        items: (await tx.ingestion.listSources(scope)).map((source) => {
+          const canCollect = collectable(source, this.connectors)
+          return {
+            id: source.id,
+            kind: source.kind,
+            scope: source.scope,
+            connectorType: source.connectorType,
+            parserVersion: source.parserVersion,
+            enabled: source.enabled,
+            autoPublish: source.autoPublish,
+            collectable: canCollect,
+            lastRun:
+              source.lastRun === null
+                ? null
+                : {
+                    id: source.lastRun.id,
+                    status: source.lastRun.status,
+                    pageCount: source.lastRun.pageCount,
+                    recordCount: source.lastRun.recordCount,
+                    heldCount: source.lastRun.heldCount,
+                    lastErrorCode: source.lastRun.lastErrorCode,
+                    resumable: canCollect && resumable(source.lastRun),
+                    finishedAt: source.lastRun.finishedAt?.toISOString() ?? null,
+                  },
+          }
+        }),
+      }
+    })
   }
 
   /** I4: 수집 실행과 후보를 행 순서로 반환한다. 공개 실행은 가격 편집 권한이 없으면 존재를 알리지 않는다. */
@@ -84,7 +88,11 @@ export class IngestionQueries {
     return this.unitOfWork.run(async (tx) => {
       const run = await tx.ingestion.findRun(runId)
       if (run === null) throw new PlatformError('NOT_FOUND')
-      requireCatalogEditor(context, run.scope, run.scope.kind === 'public')
+      requireCatalogEditor(
+        await this.currentContext(tx, context, run.scope),
+        run.scope,
+        run.scope.kind === 'public',
+      )
       const candidates = await tx.ingestion.listCandidates(run.id)
       return {
         id: run.id,
@@ -98,6 +106,7 @@ export class IngestionQueries {
         createdAt: run.createdAt.toISOString(),
         finishedAt: run.finishedAt?.toISOString() ?? null,
         candidates: candidates.map((candidate) => ({
+          kind: candidate.kind,
           id: candidate.id,
           logicalKey: candidate.logicalKey,
           rowLocation: candidate.rowLocation,
@@ -108,5 +117,25 @@ export class IngestionQueries {
         })),
       }
     })
+  }
+  private async currentContext(
+    tx: CatalogTransactionalPorts,
+    context: RequestContext,
+    scope: ReferenceScope,
+  ): Promise<RequestContext> {
+    if (context.actor.kind !== 'user') throw new PlatformError('UNAUTHENTICATED')
+    if (scope.kind === 'organization') {
+      await requireOrganization(tx, context, scope.organizationId, 'contract.manage')
+      return context
+    }
+    return {
+      ...context,
+      actor: {
+        ...context.actor,
+        platformRoles: (await tx.platformRoles.listByUser(context.actor.userId)).map(
+          (row) => row.role,
+        ),
+      },
+    }
   }
 }

@@ -115,6 +115,7 @@ export class MemoryIngestion {
       listEvidence: async (runId) => store.evidence.filter((row) => row.runId === runId),
       modelMappings: async (_sourceId, releaseId) =>
         releaseId === null ? [] : [...store.modelMappings],
+      scheduledModelMappings: async () => [...store.modelMappings],
       findSource: async (id) => store.sources.get(id) ?? null,
       listSources: async () =>
         [...store.sources.values()].map((source) => ({ ...source, lastRun: null })),

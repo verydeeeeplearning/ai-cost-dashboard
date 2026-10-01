@@ -8,6 +8,7 @@ import type { CatalogSourceRecord } from '@/application/platform/ports/ingestion
 import { PlatformError } from '@/application/platform/platform-errors'
 import { DbModelCatalogRepository } from './db-model-catalog-repository'
 import type { PlatformDatabase } from './platform-database'
+import { utcDateOfSeconds } from '@/infrastructure/ingestion/units/source-units'
 
 /** 완료·실패를 포함한 수집 이력과 모델을 처음 등록한 시점을 조회한다. */
 export class DbModelSourceHealthReader implements ModelSourceHealthReader {
@@ -39,7 +40,7 @@ export class DbModelSourceHealthReader implements ModelSourceHealthReader {
       .execute(sql`select r.id,r.status,r.cursor,r.last_error_code,r.finished_at,
       (select max(e.observed_at) from source_evidence e where e.run_id=r.id) as observed_at,
       (${source.kind === 'model' || source.kind === 'model_performance'} or exists(select 1 from staged_records listing join ingestion_runs original on original.id=listing.run_id where listing.source_id=r.source_id and original.parser_version=r.parser_version and listing.kind='model')) as has_model_listing,
-      coalesce((select jsonb_agg(jsonb_build_object('kind',c.kind,'providerModelId',c.payload->>'providerModelId','channel',c.payload->>'channel','region',c.payload->>'region','modelId',c.payload->>'modelId','state',c.state,'observedAt',e.observed_at,'evaluatedAt',coalesce(c.payload->>'evaluatedAt',jsonb_path_query_first(c.payload,'$.scores[*].conditions.evaluated_at') #>> '{}',jsonb_path_query_first(c.payload,'$.scores[*].conditions.evaluation_date') #>> '{}')))
+      coalesce((select jsonb_agg(jsonb_build_object('kind',c.kind,'providerModelId',c.payload->>'providerModelId','channel',c.payload->>'channel','region',c.payload->>'region','modelId',c.payload->>'modelId','state',c.state,'observedAt',e.observed_at,'sourceUrl',e.source_url,'listingDeprecated',c.payload->>'listingDeprecated','sourceRef',c.payload->>'sourceRef','evaluatedAt',coalesce(c.payload->>'evaluatedAt',jsonb_path_query_first(c.payload,'$.scores[*].conditions.evaluated_at') #>> '{}',jsonb_path_query_first(c.payload,'$.scores[*].conditions.evaluation_date') #>> '{}')))
         from staged_records c join source_evidence e on e.id=c.evidence_id where c.run_id=r.id), '[]'::jsonb) as observations
       from ingestion_runs r where r.source_id=${source.id} and r.scope_key=${key} order by r.created_at desc,r.id desc`)
     const runs: ModelSourceHistoryRun[] = result.rows.map((value) => {
@@ -51,7 +52,11 @@ export class DbModelSourceHealthReader implements ModelSourceHealthReader {
         finished_at: Date | string | null
         observed_at: Date | string | null
         has_model_listing: boolean
-        observations: ModelSourceHistoryRun['observations']
+        observations: readonly (ModelSourceHistoryRun['observations'][number] & {
+          sourceUrl: string | null
+          listingDeprecated: string | null
+          sourceRef: string | null
+        })[]
       }
       return {
         id: row.id,
@@ -61,10 +66,23 @@ export class DbModelSourceHealthReader implements ModelSourceHealthReader {
         finishedAt: row.finished_at === null ? null : new Date(row.finished_at).toISOString(),
         observedAt: row.observed_at === null ? null : new Date(row.observed_at).toISOString(),
         hasModelListing: row.has_model_listing,
-        observations: row.observations.map((item) => ({
-          ...item,
-          observedAt: new Date(item.observedAt).toISOString(),
-        })),
+        observations: row.observations.map(
+          ({ listingDeprecated, sourceRef, sourceUrl, ...item }) => {
+            const reviewedOfficial =
+              source.connectorType === 'deepinfra-models' &&
+              sourceUrl === 'https://api.deepinfra.com/models/list' &&
+              item.kind === 'model' &&
+              item.state === 'included' &&
+              sourceRef?.startsWith('https://api.deepinfra.com/models/list#') === true
+            const retirementAt = reviewedOfficial ? utcDateOfSeconds(listingDeprecated ?? '') : null
+            return {
+              ...item,
+              observedAt: new Date(item.observedAt).toISOString(),
+              retirementAt,
+              retirementSourceRef: retirementAt === null ? null : sourceRef,
+            }
+          },
+        ),
       }
     })
     return {

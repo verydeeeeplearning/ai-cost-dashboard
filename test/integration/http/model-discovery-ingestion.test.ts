@@ -7,7 +7,7 @@ import { DrizzleIngestionRepository } from '@/infrastructure/db/repositories/ing
 import { callRoute } from '../../support/http'
 import { ManualClock } from '../../support/ingestion-fakes'
 import { createProjectHttpFixture, HTTP_NOW } from '../../support/project-http'
-import { USER_ID } from '../../support/platform-db'
+import { USER_ID, ORG_ID } from '../../support/platform-db'
 
 describe('저장한 무료 원문에서 HTTP·DB까지 연결한 신규 모델 발견', () => {
   let f: Awaited<ReturnType<typeof createProjectHttpFixture>>
@@ -22,6 +22,108 @@ describe('저장한 무료 원문에서 HTTP·DB까지 연결한 신규 모델 �
     })
   })
   afterEach(async () => f.database.close())
+
+  it('무료 AA 조직 출처를 예약 수집하고 같은 날짜의 완료 실행을 재사용하며 계약 가격과 공개 포인터를 유지한다', async () => {
+    const sourceId = randomUUID(),
+      contractId = randomUUID()
+    await f.database.client.query(
+      `insert into catalog_sources (id,kind,scope_key,organization_id,connector_type,parser_version,enabled,freshness_hours)
+      values ($1,'model_performance',$3,$4,'artificial-analysis-free','artificial-analysis-free/1',true,24),($2,'price',$3,$4,'openrouter-models','openrouter-models/2',true,24)`,
+      [sourceId, contractId, 'org:' + ORG_ID, ORG_ID],
+    )
+    const before = (
+      await f.database.client.query(
+        'select current_release_id,generation from catalog_release_heads',
+      )
+    ).rows
+    let calls = 0
+    const routes = createIngestionRoutes({
+      ...f.deps,
+      clock: new ManualClock(HTTP_NOW.getTime()),
+      cron: { secret: 'fixture-cron-only', production: true, enabled: true },
+      connectors: new RegisteredSourceConnectors({
+        lookup: async () => ['20.1.1.1'],
+        now: () => HTTP_NOW,
+        env: { ARTIFICIAL_ANALYSIS_API_KEY: 'fixture-key-only' },
+        fetch: async () => {
+          calls++
+          return new Response(
+            JSON.stringify({
+              tier: 'free',
+              intelligence_index_version: 4.3,
+              pagination: { page: 1, page_size: 200, total_pages: 1, has_more: false },
+              data: [
+                {
+                  id: '10000000-0000-4000-8000-000000000001',
+                  name: '예약 수집 시험 모델',
+                  slug: 'fixture',
+                  release_date: null,
+                  model_creator: {
+                    id: '20000000-0000-4000-8000-000000000001',
+                    name: '시험 제작사',
+                  },
+                  evaluations: { artificial_analysis_intelligence_index: 42.7 },
+                  pricing: {},
+                  performance: {},
+                },
+              ],
+            }),
+          )
+        },
+      }),
+    })
+    const collect = () =>
+      callRoute(
+        routes.I6,
+        new Request('https://example.test/api/internal/ingestion/daily', {
+          headers: { Authorization: 'Bearer fixture-cron-only' },
+        }),
+      )
+    const first = await collect(),
+      again = await collect()
+    expect(first).toMatchObject({
+      status: 200,
+      body: { runs: [{ sourceId, status: 'completed', outcome: 'executed' }] },
+    })
+    expect(again).toMatchObject({
+      status: 200,
+      body: { runs: [{ sourceId, status: 'completed', outcome: 'already_completed' }] },
+    })
+    expect(calls).toBe(1)
+    const run = (
+      await f.database.client.query<{ id: string; model_mapping_alias_ids: string[] }>(
+        'select id,model_mapping_alias_ids from ingestion_runs where source_id=$1',
+        [sourceId],
+      )
+    ).rows[0]!
+    expect(run.model_mapping_alias_ids).toEqual([])
+    const candidates = await new DrizzleIngestionRepository(f.database.db).listCandidates(run.id)
+    expect(candidates.map((row) => row.kind).toSorted()).toEqual(['model', 'model_performance'])
+    expect(candidates.every((row) => row.state === 'pending')).toBe(true)
+    expect(candidates.find((row) => row.kind === 'model_performance')?.issues).toContainEqual(
+      expect.objectContaining({ code: 'MODEL_UNRESOLVED' }),
+    )
+    expect(
+      (
+        await f.database.client.query('select id from ingestion_runs where source_id=$1', [
+          contractId,
+        ])
+      ).rows,
+    ).toEqual([])
+    expect((await f.database.client.query('select * from model_performance_heads')).rows).toEqual(
+      [],
+    )
+    expect(
+      (
+        await f.database.client.query(
+          'select current_release_id,generation from catalog_release_heads',
+        )
+      ).rows,
+    ).toEqual(before)
+    await expect(
+      new DrizzleIngestionRepository(f.database.db).scheduledModelMappings(randomUUID()),
+    ).rejects.toMatchObject({ code: 'FORBIDDEN' })
+  })
 
   it('Epoch ZIP에서 모델 발견과 성능 후보를 각각 저장하고 가격 포인터를 변경하지 않는다', async () => {
     const bytes = readFileSync('test/support/epoch/benchmark-data-sample.zip')

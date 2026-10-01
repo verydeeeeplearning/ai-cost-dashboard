@@ -41,7 +41,7 @@ export default async function proxy(request: NextRequest, event: NextFetchEvent)
 export const config = {
   matcher: [
     '/api/((?!health(?:/|$)|catalog(?:/|$)|benchmarks(?:/|$)|internal(?:/|$)|shared-revision(?:/|$)|webhooks(?:/|$)).*)',
-    '/api/catalog/(change-sets|evidence|audit)(.*)',
+    '/api/catalog/(change-sets|evidence|audit|sources|model-performance)(.*)',
     '/api/catalog/releases/([^/]+)/withdraw',
   ],
 }

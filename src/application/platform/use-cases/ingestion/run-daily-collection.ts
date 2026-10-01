@@ -17,7 +17,7 @@ import {
   ingestionRunDto,
   type ExecuteSourceRun,
 } from './execute-source-run'
-import { collectProblemOf, type CreateIngestionRun } from './ingestion-runs'
+import { collectProblemOf, scheduledSource, type CreateIngestionRun } from './ingestion-runs'
 
 /** 일일 수집에서 동시에 진행하는 실행 수다. */
 export const DAILY_COLLECTION_CONCURRENCY = 2
@@ -70,16 +70,13 @@ export class RunDailyCollection {
       new Date(startedAt.getTime() + (this.dependencies.budgetMs ?? INGESTION_TIME_BUDGET_MS))
     const date = context.now.toISOString().slice(0, 10)
     const { sources, unfinished } = await unitOfWork.run(async (tx) => ({
-      sources: await tx.ingestion.listSources({ kind: 'public' }),
-      unfinished: await tx.ingestion.listUnfinishedRuns(
-        { kind: 'public' },
-        startedAt,
-        UNFINISHED_LIMIT,
-      ),
+      sources: await tx.ingestion.listSources('scheduled'),
+      unfinished: await tx.ingestion.listUnfinishedRuns('scheduled', startedAt, UNFINISHED_LIMIT),
     }))
     const include = options.include ?? (() => true)
     const collectable = sources.filter(
-      (source) => include(source) && collectProblemOf(source, connectors) === null,
+      (source) =>
+        scheduledSource(source) && include(source) && collectProblemOf(source, connectors) === null,
     )
     const collectableIds = new Set(collectable.map((source) => source.id))
     const queue: IngestionRunDto[] = unfinished

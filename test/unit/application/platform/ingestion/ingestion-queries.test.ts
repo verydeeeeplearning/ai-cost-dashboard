@@ -28,7 +28,15 @@ function queries(
 ): IngestionQueries {
   const unitOfWork = {
     run: async (work: (tx: CatalogTransactionalPorts) => Promise<unknown>) =>
-      work({ ingestion: { listSources: async () => sources } } as never),
+      work({
+        ingestion: { listSources: async () => sources },
+        platformRoles: {
+          listByUser: async () =>
+            CONTEXT.actor.kind === 'user'
+              ? CONTEXT.actor.platformRoles.map((role) => ({ role }))
+              : [],
+        },
+      } as never),
   } as UnitOfWork<CatalogTransactionalPorts>
   return new IngestionQueries(unitOfWork, connectors)
 }

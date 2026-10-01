@@ -68,6 +68,7 @@ function fixture(runs: readonly ModelSourceHistoryRun[]) {
     ingestion: { findSource: async () => source, modelMappings: async () => [] },
     platformRoles: { listByUser: async () => [{ role: 'price_publisher' }] },
     modelSourceHealth: { read },
+    publications: { releaseModelIdentities: async () => ({ models: [], aliases: [] }) },
     modelPerformance: { currentHeads: async () => [] },
   } as unknown as CatalogTransactionalPorts
   const unitOfWork: UnitOfWork<CatalogTransactionalPorts> = { run: async (work) => work(tx) }

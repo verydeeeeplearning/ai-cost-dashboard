@@ -63,8 +63,18 @@ const scopeKeyOf = (scope: ReferenceScope) =>
   scope.kind === 'public' ? 'public' : 'org:' + scope.organizationId.toLowerCase()
 
 /** 공개 출처는 가격 편집, 조직 출처는 계약 관리 권한이 필요하다. 조직 구성원이 아니면 출처의 존재를 알리지 않는다. */
-function requireCollectPermission(context: RequestContext, scope: ReferenceScope): void {
-  if (context.actor.kind === 'system') return
+export function scheduledSource(source: CatalogSourceRecord): boolean {
+  return (
+    source.scope.kind === 'public' ||
+    (source.kind === 'model_performance' && source.connectorType === 'artificial-analysis-free')
+  )
+}
+function requireCollectPermission(context: RequestContext, source: CatalogSourceRecord): void {
+  const scope = source.scope
+  if (context.actor.kind === 'system') {
+    if (context.actor.source === 'catalog_cron' && scheduledSource(source)) return
+    throw new PlatformError('FORBIDDEN')
+  }
   const permission = scope.kind === 'public' ? 'catalog.edit' : 'contract.manage'
   const result = authorize(context.actor, permission, scope)
   if (result.allowed) return
@@ -102,7 +112,13 @@ export class CreateIngestionRun {
     return unitOfWork.run(async (tx) => {
       const source = await tx.ingestion.findSource(request.sourceId)
       if (source === null) throw new PlatformError('NOT_FOUND')
-      requireCollectPermission(context, source.scope)
+      requireCollectPermission(context, source)
+      if (
+        context.actor.kind === 'system' &&
+        source.scope.kind === 'organization' &&
+        request.trigger !== 'schedule'
+      )
+        throw new PlatformError('FORBIDDEN')
       this.requireCollectable(source, connectors)
       const dedupKey = [
         request.trigger,
@@ -156,9 +172,10 @@ export class ResumeSourceRun {
     const run = await unitOfWork.run(async (tx) => {
       const found = await tx.ingestion.findRun(runId)
       if (found === null) throw new PlatformError('NOT_FOUND')
-      requireCollectPermission(context, found.scope)
-      if (found.status === 'completed') return found
       const source = await tx.ingestion.findSource(found.sourceId)
+      if (source === null) throw new PlatformError('NOT_FOUND')
+      requireCollectPermission(context, source)
+      if (found.status === 'completed') return found
       const connector = source === null ? null : connectors.connectorFor(source)
       const retryable =
         found.status !== 'failed' ||

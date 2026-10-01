@@ -103,6 +103,19 @@ export class ExecuteSourceRun {
       if (run.status === 'completed') return { run, checkpoint: null, source: null }
       const source = await tx.ingestion.findSource(run.sourceId)
       if (source === null) throw new PlatformError('INTEGRITY_VIOLATION')
+      if (
+        run.scope.kind === 'organization' &&
+        context.actor.kind !== 'user' &&
+        !(
+          context.actor.kind === 'system' &&
+          context.actor.source === 'catalog_cron' &&
+          run.trigger === 'schedule' &&
+          source.enabled &&
+          source.kind === 'model_performance' &&
+          source.connectorType === 'artificial-analysis-free'
+        )
+      )
+        throw new PlatformError('FORBIDDEN')
       const checkpoint = await tx.ingestion.acquireLease(runId, lease, this.now())
       if (checkpoint === null)
         throw new PlatformError('INGESTION_RUN_IN_PROGRESS', undefined, {
@@ -117,8 +130,10 @@ export class ExecuteSourceRun {
     const connector = connectors.connectorFor(source)
     if (connector === null || connector.parserVersion !== run.parserVersion)
       return this.finish(context, run, lease, checkpoint, 'failed', 'PARSER_CHANGED')
-    if (run.scope.kind === 'organization' && context.actor.kind !== 'user')
-      throw new PlatformError('FORBIDDEN')
+    const scheduledPrivate =
+      run.scope.kind === 'organization' &&
+      context.actor.kind === 'system' &&
+      context.actor.source === 'catalog_cron'
     const readContext =
       run.scope.kind === 'public'
         ? { kind: 'public' as const }
@@ -176,12 +191,14 @@ export class ExecuteSourceRun {
           page.rows.some(({ values }) => MODEL_PRICE_DIMENSIONS.includes(values.dimension)))
       )
         mappings = await unitOfWork.run((tx) =>
-          tx.ingestion.modelMappings(
-            run.sourceId,
-            run.modelMappingReleaseId ?? null,
-            readContext,
-            run.modelMappingAliasIds,
-          ),
+          scheduledPrivate
+            ? tx.ingestion.scheduledModelMappings(run.id)
+            : tx.ingestion.modelMappings(
+                run.sourceId,
+                run.modelMappingReleaseId ?? null,
+                readContext,
+                run.modelMappingAliasIds,
+              ),
         )
       const rawHash = await this.dependencies.hasher.sha256HexOfBytes(page.evidence.bytes)
       const prepared = await this.prepare(page, run, mappings ?? [], rawHash)

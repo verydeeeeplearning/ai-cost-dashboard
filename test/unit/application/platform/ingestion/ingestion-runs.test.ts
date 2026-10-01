@@ -81,7 +81,7 @@ describe('수집 실행 생성(2C 4-5, UC15)', () => {
     const { create } = setup()
     const system: RequestContext = {
       ...CONTEXT,
-      actor: { kind: 'system', source: 'reference_seed' },
+      actor: { kind: 'system', source: 'catalog_cron' },
     }
     const request = { sourceId: SOURCE.id, slot: '2026-09-30', trigger: 'schedule' as const }
 

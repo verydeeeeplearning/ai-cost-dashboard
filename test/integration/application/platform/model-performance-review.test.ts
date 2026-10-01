@@ -15,6 +15,7 @@ import { DrizzleModelPerformancePublicationStore } from '@/infrastructure/db/rep
 import { createServerContainer } from '@/infrastructure/config/server-container'
 import { ModelSourceHealth } from '@/application/platform/use-cases/catalog/model-source-health'
 import { createModelSourceHealthRoute } from '@/infrastructure/http/routes/model-source-health-api'
+import { IngestionQueries } from '@/application/platform/use-cases/catalog/ingestion-queries'
 import { createProjectHttpFixture } from '../../../support/project-http'
 import { USER_ID, ORG_ID, SECOND_ORG_ID } from '../../../support/platform-db'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
@@ -36,6 +37,94 @@ const context = {
 const hash = (value: unknown) => new Sha256Hasher().sha256Hex(canonicalJson(value))
 
 describe('성능 후보의 명시적 검토·원자 발행·철회', () => {
+  it('검토한 공식 제공 종료일만 해당 경로에 연결하고 다른 지역·미검토·다른 근거의 경로를 유지한다', async () => {
+    const officialSource = randomUUID(),
+      officialRun = randomUUID(),
+      evidence = randomUUID()
+    await f.database.client.query(
+      "insert into catalog_sources (id,kind,scope_key,connector_type,parser_version,enabled,freshness_hours) values ($1,'price','public','deepinfra-models','deepinfra-models/2',false,24)",
+      [officialSource],
+    )
+    await f.database.client.query(
+      `insert into ingestion_runs (id,source_id,scope_key,trigger,dedup_key,parser_version,status,page_count,record_count,finished_at,request_id,created_by) values ($1::uuid,$2,'public','manual',$1::text,'deepinfra-models/2','completed',1,4,$3,'retirement-test',$4)`,
+      [officialRun, officialSource, context.now, USER_ID],
+    )
+    await f.database.client.query(
+      `insert into source_evidence (id,source_id,run_id,scope_key,source_url,page_index,raw_hash,raw_bytes,byte_length,content_type,observed_at,parser_version) values ($1,$2,$3,'public','https://api.deepinfra.com/models/list',0,$4,$5,2,'application/json',$6,'deepinfra-models/2')`,
+      [
+        evidence,
+        officialSource,
+        officialRun,
+        await new Sha256Hasher().sha256Hex('{}'),
+        new TextEncoder().encode('{}'),
+        context.now,
+      ],
+    )
+    for (const [id, region, state, ref, deprecated] of [
+      [
+        'known',
+        'seoul',
+        'included',
+        'https://api.deepinfra.com/models/list#known',
+        String(new Date('2026-10-04T00:00:00Z').getTime() / 1000),
+      ],
+      ['known', 'tokyo', 'included', 'https://api.deepinfra.com/models/list#known', null],
+      ['pending', 'seoul', 'pending', 'https://api.deepinfra.com/models/list#pending', '1'],
+      ['other', 'seoul', 'included', 'https://example.test/other', '1'],
+    ] as const) {
+      const payload = {
+        providerModelId: id,
+        channel: 'deepinfra',
+        region,
+        modelId: 'kimi-k2-5',
+        listingDeprecated: deprecated,
+        sourceRef: ref,
+      }
+      await f.database.client.query(
+        `insert into staged_records (id,source_id,run_id,evidence_id,scope_key,kind,logical_key,content_hash,payload,issues,row_location,state) values ($1,$2,$3,$4,'public','model',$5,$6,$7::jsonb,'[]'::jsonb,'fixture', $8)`,
+        [
+          randomUUID(),
+          officialSource,
+          officialRun,
+          evidence,
+          id + ':' + region,
+          await hash({ payload, issues: [] }),
+          JSON.stringify(payload),
+          state,
+        ],
+      )
+    }
+    const health = await new ModelSourceHealth(f.deps.unitOfWork).execute(context, officialSource)
+    expect(
+      health.paths.find((row) => row.providerModelId === 'known' && row.region === 'seoul'),
+    ).toMatchObject({
+      status: 'retirement_announced',
+      retirementAt: '2026-10-04',
+      retirementSourceRef: 'https://api.deepinfra.com/models/list#known',
+    })
+    expect(
+      health.paths
+        .filter((row) => row.region === 'tokyo' || row.providerModelId !== 'known')
+        .every((row) => row.status === 'observed'),
+    ).toBe(true)
+    const ended = await new ModelSourceHealth(f.deps.unitOfWork).execute(
+      { ...context, now: new Date('2026-10-04T00:00:00Z') },
+      officialSource,
+    )
+    expect(
+      ended.paths.find((row) => row.providerModelId === 'known' && row.region === 'seoul')?.status,
+    ).toBe('retired')
+    expect(ended.models).toHaveLength(catalog.models.length)
+  })
+  it('후보 조회도 현재 관리 권한을 확인하고 모델과 성능 종류를 보존한다', async () => {
+    const queries = new IngestionQueries(f.deps.unitOfWork)
+    expect((await queries.getRun(context, runId)).candidates[0]?.kind).toBe('model_performance')
+    await f.database.client.query('delete from platform_roles where user_id=$1', [USER_ID])
+    await expect(queries.getRun(context, runId)).rejects.toMatchObject({ code: 'NOT_FOUND' })
+    await expect(queries.listSources(context, { kind: 'public' })).rejects.toMatchObject({
+      code: 'FORBIDDEN',
+    })
+  })
   it('수집 상태 HTTP는 현재 관리 권한을 검사하고 범위 변경 질의와 권한 회수를 거부한다', async () => {
     f.setActor(context.actor)
     const handler = createModelSourceHealthRoute(f.deps)

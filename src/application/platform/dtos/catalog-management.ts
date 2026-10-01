@@ -1,6 +1,7 @@
 import type { ChangeSetDto } from '@/application/platform/dtos/change-sets'
 import type {
   CandidateIssue,
+  CandidateKind,
   CatalogSourceRecord,
   IngestionRunRecord,
 } from '@/application/platform/ports/ingestion'
@@ -79,6 +80,8 @@ export interface IngestionSourceDto {
 }
 
 export interface IngestionCandidateDto {
+  /** 구형 클라이언트 fixture는 생략할 수 있다. 실제 I4는 후보 종류를 반환한다. */
+  readonly kind?: CandidateKind
   readonly id: string
   readonly logicalKey: string
   readonly rowLocation: string

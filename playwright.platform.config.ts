@@ -198,6 +198,13 @@ export default defineConfig({
       dependencies: ['clerk-setup', 'ingestion-recovery'],
       use: { ...devices['Desktop Chrome'] },
     },
+    {
+      // 모델과 성능을 발행하므로 기존 공개 가격·곡선의 발행 시험 뒤에 실행한다(DW2-7).
+      name: 'decision-data-management',
+      testMatch: /decision-data-management\.spec\.ts/,
+      dependencies: ['clerk-setup', 'benchmark-selection'],
+      use: { ...devices['Desktop Chrome'] },
+    },
   ],
   webServer: [
     {

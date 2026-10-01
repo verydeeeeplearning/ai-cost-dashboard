@@ -9,6 +9,7 @@ import type {
   IngestionSourceDto,
 } from '@/application/platform/dtos/catalog-management'
 import type { IngestionRunDto } from '@/application/platform/dtos/ingestion-run'
+import type { ModelSourceHealthDto } from '@/application/platform/use-cases/catalog/model-source-health'
 import type { PlatformApiClient } from '@/infrastructure/api-client/platform-api-client'
 import {
   CatalogManagement,
@@ -119,7 +120,9 @@ export function CatalogManagementClient() {
   const [data, setData] = useState<ScopeData | null>(null)
   const [error, setError] = useState<{ scopeId: string; message: string } | null>(null)
   const [version, setVersion] = useState(0)
-  const isPublisher = me?.platformRoles.includes('price_publisher') ?? false
+  const isPublisher =
+    me?.platformRoles.some((role) => role === 'price_publisher' || role === 'platform_admin') ??
+    false
   const contract =
     organization !== null && organization.permissions.includes('contract.manage')
       ? organization
@@ -172,6 +175,7 @@ export function CatalogManagementClient() {
         </div>
       ) : (
         <CatalogManagement
+          key={scopeId}
           scopes={scopes}
           scopeId={scopeId}
           onScopeChange={setScopeChoice}
@@ -181,6 +185,42 @@ export function CatalogManagementClient() {
           changeSets={current.changeSets}
           sources={current.sources}
           benchmarks={current.benchmarks}
+          onLoadSourceHealth={(sourceId) =>
+            api.request<ModelSourceHealthDto>(
+              `/api/catalog/sources/${encodeURIComponent(sourceId)}/health`,
+            )
+          }
+          performance={{
+            validate: ({ sourceId, runId, ...body }) =>
+              api.request(
+                `/api/catalog/model-performance/sources/${encodeURIComponent(sourceId)}/runs/${encodeURIComponent(runId)}/validate`,
+                { method: 'POST', body },
+              ),
+            publish: async ({ sourceId, runId, ...body }) => {
+              const result = await api.request<{ id: string; snapshotId: string }>(
+                `/api/catalog/model-performance/sources/${encodeURIComponent(sourceId)}/runs/${encodeURIComponent(runId)}/publish`,
+                { method: 'POST', body },
+              )
+              reload()
+              return result
+            },
+            mapping: async ({ sourceId, ...body }) => {
+              const result = await api.request(
+                `/api/catalog/model-performance/sources/${encodeURIComponent(sourceId)}/mappings`,
+                { method: 'POST', body },
+              )
+              reload()
+              return result
+            },
+            withdraw: async ({ sourceId, publicationId, ...body }) => {
+              const result = await api.request(
+                `/api/catalog/model-performance/sources/${encodeURIComponent(sourceId)}/publications/${encodeURIComponent(publicationId)}/withdraw`,
+                { method: 'POST', body },
+              )
+              reload()
+              return result
+            },
+          }}
           evidenceHref={(id) => `/api/catalog/evidence/${encodeURIComponent(id)}/file`}
           changeSetHref={changeSetPath}
           onImport={async (input) => {
@@ -217,7 +257,7 @@ export function CatalogManagementClient() {
               reload()
             }
           }}
-          onCreateChangeSet={async ({ candidateIds, note }) => {
+          onCreateChangeSet={async ({ candidateIds, note, changes }) => {
             const baseReleaseId = current.currentReleaseId ?? current.publicReleaseId
             if (baseReleaseId === null) return
             const created = await api.request<{ readonly id: string }>('/api/catalog/change-sets', {
@@ -227,7 +267,9 @@ export function CatalogManagementClient() {
                 baseReleaseId,
                 ...(scopeId === PUBLIC ? {} : { contractPolicy: 'contract_then_public' }),
                 ...(note === '' ? {} : { note }),
-                changes: candidateIds.map((candidateId) => ({ kind: 'candidate', candidateId })),
+                changes:
+                  changes ??
+                  candidateIds.map((candidateId) => ({ kind: 'candidate', candidateId })),
               },
             })
             router.push(changeSetPath(created.id))

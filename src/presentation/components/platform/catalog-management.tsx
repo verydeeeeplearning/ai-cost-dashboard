@@ -1,6 +1,14 @@
 'use client'
 import Link from 'next/link'
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
+import type { ChangeInput } from '@/application/platform/dtos/change-sets'
+import type { ModelSourceHealthDto } from '@/application/platform/use-cases/catalog/model-source-health'
+import {
+  ModelRegistrationForm,
+  PerformanceReviewPanel,
+  SourceHealthPanel,
+  type PerformanceManagement,
+} from './model-data-review'
 import type {
   ChangeSetSummaryDto,
   IngestionCandidateDto,
@@ -68,7 +76,10 @@ export interface CatalogManagementProps {
   readonly onCreateChangeSet: (input: {
     readonly candidateIds: readonly string[]
     readonly note: string
+    readonly changes?: readonly ChangeInput[]
   }) => Promise<void>
+  readonly onLoadSourceHealth?: (sourceId: string) => Promise<ModelSourceHealthDto>
+  readonly performance?: PerformanceManagement
   readonly onWithdraw: (input: {
     readonly releaseId: string
     readonly replacementReleaseId: string
@@ -169,20 +180,37 @@ export function CatalogManagement(props: CatalogManagementProps) {
           <ChangeSetList changeSets={props.changeSets} href={props.changeSetHref} />
         ) : null}
         {tab === 'candidates' ? (
-          <CandidatePanel
-            sources={props.sources}
-            run={run}
-            onRun={setRun}
-            onImport={props.onImport}
-            onCreateChangeSet={props.onCreateChangeSet}
-            canCreate={props.current !== null}
-          />
+          <>
+            <CandidatePanel
+              sources={props.sources}
+              run={run}
+              onRun={setRun}
+              onImport={props.onImport}
+              onCreateChangeSet={props.onCreateChangeSet}
+              canCreate={props.current !== null}
+            />
+            {run !== null &&
+            props.onLoadSourceHealth !== undefined &&
+            props.performance !== undefined &&
+            props.sources.some(
+              (source) => source.id === run.sourceId && source.kind === 'model_performance',
+            ) ? (
+              <ModelRunReview
+                key={run.id}
+                run={run}
+                load={props.onLoadSourceHealth}
+                service={props.performance}
+                canPublish={props.canPublish}
+              />
+            ) : null}
+          </>
         ) : null}
         {tab === 'sources' ? (
           <SourceList
             sources={props.sources}
             onStartRun={props.onStartRun}
             onResumeRun={props.onResumeRun}
+            onLoadHealth={props.onLoadSourceHealth}
             onOpenRun={async (runId) => {
               setRun(await props.onLoadRun(runId))
               setTab('candidates')
@@ -202,6 +230,61 @@ export function CatalogManagement(props: CatalogManagementProps) {
         ) : null}
       </div>
     </div>
+  )
+}
+
+function ModelRunReview({
+  run,
+  load,
+  service,
+  canPublish,
+}: {
+  readonly run: IngestionRunDetailDto
+  readonly load: NonNullable<CatalogManagementProps['onLoadSourceHealth']>
+  readonly service: PerformanceManagement
+  readonly canPublish: boolean
+}) {
+  const [health, setHealth] = useState<ModelSourceHealthDto | null>(null),
+    [error, setError] = useState<string | null>(null),
+    [version, setVersion] = useState(0)
+  useEffect(() => {
+    let active = true
+    void load(run.sourceId).then(
+      (value) => {
+        if (active) {
+          setError(null)
+          setHealth(value)
+        }
+      },
+      (cause) => {
+        if (active) setError(platformScreenError(cause).message)
+      },
+    )
+    return () => {
+      active = false
+    }
+  }, [load, run.sourceId, version])
+  if (error !== null)
+    return (
+      <div role="alert">
+        <p>{error}</p>
+        <button
+          type="button"
+          onClick={() => {
+            setError(null)
+            setVersion((value) => value + 1)
+          }}
+        >
+          모델 자료 조회 재시도
+        </button>
+      </div>
+    )
+  if (health === null) return <p role="status">모델 자료 확인 상태를 조회한다.</p>
+  return (
+    <>
+      <SourceHealthPanel health={health} />
+      <PerformanceReviewPanel run={run} health={health} service={service} canPublish={canPublish} />
+    </>
   )
 }
 
@@ -293,6 +376,8 @@ function CandidatePanel({
   const [pending, setPending] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
+  const [definition, setDefinition] = useState<IngestionCandidateDto | null>(null)
+
   async function importFile() {
     if (file === null || selectedSource === '' || pending) return
     setPending(true)
@@ -375,7 +460,10 @@ function CandidatePanel({
       ) : (
         <section className={styles.tableSection} aria-labelledby="catalog-candidates">
           <h2 id="catalog-candidates">
-            가격 후보 {run.candidates.length}개 ({RUN_STATUS_LABELS[run.status]}, {run.pageCount}
+            {run.candidates.some((row) => row.kind === 'model' || row.kind === 'model_performance')
+              ? '모델·가격·성능 후보'
+              : '가격 후보'}{' '}
+            {run.candidates.length}개 ({RUN_STATUS_LABELS[run.status]}, {run.pageCount}
             페이지, 보류 {run.candidates.filter(isHeld).length}개)
           </h2>
           {run.lastErrorCode !== null ? <p>중단 사유: {runErrorLabel(run.lastErrorCode)}</p> : null}
@@ -417,7 +505,14 @@ function CandidatePanel({
                     <td>
                       <code>{candidate.logicalKey}</code>
                     </td>
-                    <td>{candidatePrice(candidate)}</td>
+                    <td>
+                      {candidatePrice(candidate)}
+                      {candidate.kind === 'model' ? (
+                        <button type="button" onClick={() => setDefinition(candidate)}>
+                          모델 등록 검토
+                        </button>
+                      ) : null}
+                    </td>
                     <td>
                       {text(
                         isThroughputChange({ action: '', logicalKey: candidate.logicalKey })
@@ -431,6 +526,16 @@ function CandidatePanel({
               })}
             </tbody>
           </PlatformTable>
+          {definition !== null && run.candidates.some((row) => row.id === definition.id) ? (
+            <ModelRegistrationForm
+              key={definition.id}
+              candidate={definition}
+              enabled={canCreate}
+              onCreate={(change) =>
+                onCreateChangeSet({ candidateIds: [], note: note.trim(), changes: [change] })
+              }
+            />
+          ) : null}
           <div className={projectStyles.form}>
             <label htmlFor={noteId}>변경 세트 메모(선택)</label>
             <input
@@ -460,7 +565,11 @@ function isHeld(candidate: IngestionCandidateDto): boolean {
 }
 
 function isSelectable(candidate: IngestionCandidateDto): boolean {
-  return candidate.state === 'pending' && !isHeld(candidate)
+  return (
+    candidate.state === 'pending' &&
+    !isHeld(candidate) &&
+    (candidate.kind === undefined || candidate.kind === 'price' || candidate.kind === 'throughput')
+  )
 }
 
 function text(value: unknown): string | null {
@@ -470,6 +579,10 @@ function text(value: unknown): string | null {
 /** 가격 후보는 가격, 성능 곡선 후보는 측정점 수와 측정한 최대 응답 속도를 표시한다. */
 function candidatePrice(candidate: IngestionCandidateDto): string {
   const payload = candidate.payload
+  if (candidate.kind === 'model')
+    return `${text(payload.name) ?? text(payload.providerModelId) ?? '이름 미확인'} · ${text(payload.modelId) === null ? '등록·대응 검토 대기' : '대응 확인'}`
+  if (candidate.kind === 'model_performance')
+    return `모델 성능 · 지표 ${Array.isArray(payload.scores) ? payload.scores.length : 0}개`
   if (isThroughputChange({ action: '', logicalKey: candidate.logicalKey })) {
     const points = Array.isArray(payload.points) ? (payload.points as readonly unknown[]) : []
     const last = points.at(-1) as { readonly interactivity?: unknown } | undefined
@@ -504,15 +617,18 @@ function SourceList({
   onOpenRun,
   onStartRun,
   onResumeRun,
+  onLoadHealth,
 }: {
   readonly sources: readonly IngestionSourceDto[]
   readonly onOpenRun: (runId: string) => Promise<void>
   readonly onStartRun: CatalogManagementProps['onStartRun']
   readonly onResumeRun: CatalogManagementProps['onResumeRun']
+  readonly onLoadHealth: CatalogManagementProps['onLoadSourceHealth']
 }) {
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+  const [health, setHealth] = useState<ModelSourceHealthDto | null>(null)
   if (sources.length === 0)
     return <p>등록한 출처가 없다. 운영 담당자가 출처를 등록하면 수집 상태를 표시한다.</p>
   const act = (
@@ -527,7 +643,7 @@ function SourceList({
       .then((result) =>
         setNotice(
           [
-            `${sourceLabel(source.connectorType)} ${action} 결과: ${RUN_STATUS_LABELS[result.status]}`,
+            `${sourceLabel(source.connectorType)} ${'duplicate' in result && result.duplicate === true ? '기존 실행 재사용' : action + ' 결과'}: ${RUN_STATUS_LABELS[result.status]}`,
             `${result.pageCount}페이지`,
             `${result.recordCount}행`,
             ...(result.lastErrorCode === null ? [] : [runErrorLabel(result.lastErrorCode)]),
@@ -540,11 +656,12 @@ function SourceList({
   return (
     <>
       <p>
-        수집은 가격 후보만 만들고, 가격을 자동으로 발행하지 않는다. 일부 완료한 실행은 마지막으로
-        저장한 페이지 다음부터 재개한다.
+        수집은 모델·가격·성능 후보를 만든다. 모델과 성능은 검토 후 발행한다. 일부 완료한 실행은
+        마지막으로 저장한 페이지 다음부터 재개한다.
       </p>
       {error !== null ? <p role="alert">{error}</p> : null}
       {notice !== null ? <p role="status">{notice}</p> : null}
+      {health !== null ? <SourceHealthPanel health={health} /> : null}
       <PlatformTable label="출처와 수집 실행">
         <thead>
           <tr>
@@ -572,6 +689,25 @@ function SourceList({
                 <td>{run === null ? '-' : `${run.recordCount}행`}</td>
                 <td>
                   <div className={styles.rowActions}>
+                    {onLoadHealth !== undefined &&
+                    (source.kind === 'model' ||
+                      source.kind === 'model_performance' ||
+                      (source.kind === 'price' && source.collectable)) ? (
+                      <button
+                        type="button"
+                        disabled={busy}
+                        onClick={() => {
+                          setBusy(true)
+                          setError(null)
+                          void onLoadHealth(source.id)
+                            .then(setHealth)
+                            .catch((cause) => setError(platformScreenError(cause).message))
+                            .finally(() => setBusy(false))
+                        }}
+                      >
+                        자료 확인 상태
+                      </button>
+                    ) : null}
                     {run === null ? null : (
                       <button
                         type="button"

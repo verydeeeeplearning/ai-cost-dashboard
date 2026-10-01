@@ -78,15 +78,22 @@ async function approvedViaApi(
   })
 }
 
-async function importFile(page: Page, csv: string): Promise<void> {
+async function importFile(page: Page, csv: string): Promise<string> {
   await page.getByRole('tab', { name: '변경 후보' }).click()
   await page.getByLabel('가격 파일(CSV 또는 JSON, 2MiB·5,000행 이하)').setInputFiles({
     name: `prices-${randomUUID()}.csv`,
     mimeType: 'text/csv',
     buffer: Buffer.from(`${csv}\n`),
   })
+  const response = page.waitForResponse(
+    (value) =>
+      value.request().method() === 'POST' &&
+      new URL(value.url()).pathname === '/api/ingestion/imports',
+  )
   await page.getByRole('button', { name: '파일 입력' }).click()
+  const body = await (await response).json()
   await expect(page.getByRole('table', { name: '가격 후보' })).toBeVisible()
+  return stringField(body, 'runId')
 }
 
 test.setTimeout(420_000)
@@ -154,7 +161,7 @@ test('가격 파일의 입력·오류·보정부터 검증·승인·발행·철�
     ).toBeDisabled()
 
     // 2. 보정한 파일을 다시 입력하고, 정상 후보로 변경 세트를 만든다.
-    await importFile(page, CORRECTED_CSV)
+    const correctedRunId = await importFile(page, CORRECTED_CSV)
     const corrected = page.getByRole('table', { name: '가격 후보' })
     await expect(corrected.getByText('보류:', { exact: false })).toHaveCount(0)
     await page.getByRole('textbox', { name: '변경 세트 메모(선택)' }).fill('9월 공식 가격 반영')
@@ -176,14 +183,9 @@ test('가격 파일의 입력·오류·보정부터 검증·승인·발행·철�
     await page.screenshot({ path: resolve(directory, 'approved-1920x1080.png'), fullPage: true })
 
     // 4. 같은 후보로 다른 변경 세트 2개를 승인해 둔다. 하나는 동시 발행, 하나는 역할 회수를 확인한다.
-    const sources = record(
-      (await platformRequest(page, 'GET', '/api/ingestion/sources?scope=public')).body,
+    const run = record(
+      (await platformRequest(page, 'GET', `/api/ingestion/runs/${correctedRunId}`)).body,
     )
-    const runId = stringField(
-      record((sources.items as { lastRun: unknown }[]).find((item) => item.lastRun)!.lastRun),
-      'id',
-    )
-    const run = record((await platformRequest(page, 'GET', `/api/ingestion/runs/${runId}`)).body)
     const candidateIds = (run.candidates as { id: string }[]).map((candidate) => candidate.id)
     const competing = await approvedViaApi(page, second, candidateIds, '동시 발행 확인')
     const revoked = await approvedViaApi(page, second, candidateIds.slice(0, 1), '역할 회수 확인')

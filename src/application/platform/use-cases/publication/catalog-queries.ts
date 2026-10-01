@@ -28,6 +28,9 @@ const PAGE_LIMIT = 50
 
 /** 가격 관리 화면이 읽는 가격 발행·수집 감사 동작이다. 사용자·프로젝트 감사는 포함하지 않는다. */
 export const CATALOG_AUDIT_ACTIONS: readonly AuditAction[] = [
+  'model_performance.mapping_approved',
+  'model_performance.published',
+  'model_performance.withdrawn',
   'reference_file.imported',
   'ingestion.completed',
   'ingestion.partial',

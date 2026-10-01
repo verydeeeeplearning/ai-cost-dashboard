@@ -24,6 +24,11 @@ const STATUS_ORDER: Readonly<Record<ChangeSetStatus, number>> = {
 }
 
 const ISSUE_LABELS: Readonly<Record<string, string>> = {
+  MODEL_UNRESOLVED: '정확한 모델 대응을 검토해야 한다',
+  MODEL_AMBIGUOUS: '같은 제공 경로가 여러 모델을 가리킨다',
+  MODEL_PERFORMANCE_MISSING: '출처에 해당 모델의 성능 지표가 없다',
+  MODEL_METADATA_INVALID: '모델 사양의 원문을 확인해야 한다',
+  MODEL_NAME_MISSING: '원문 모델 이름을 확인해야 한다',
   TOO_MANY_CHANGES: '변경 수가 한도를 초과한다',
   CHANGE_DUPLICATE: '같은 가격 항목을 두 번 변경한다',
   REMOVE_TARGET_MISSING: '제외할 기존 가격이 없다',
@@ -107,6 +112,9 @@ const DIMENSION_LABELS: Readonly<Record<string, string>> = {
 
 /** 출처 커넥터의 화면 이름이다. 모르는 커넥터는 등록 이름을 그대로 표시한다. */
 const SOURCE_CONNECTOR_LABELS: Readonly<Record<string, string>> = {
+  'models-dev-api': 'models.dev 모델 목록',
+  'epoch-model-performance': 'Epoch 모델 성능',
+  'artificial-analysis-free': 'Artificial Analysis 무료 내부 자료',
   manual_upload: '파일 입력',
   'openrouter-models': 'OpenRouter 모델 가격',
   'azure-retail-prices': 'Azure 소매 가격',
@@ -143,6 +151,8 @@ export function sourceLabel(connectorType: string): string {
 
 /** 수집 실행의 실패·중단 사유와 담당자의 조치다. */
 const RUN_ERROR_LABELS: Readonly<Record<string, string>> = {
+  SOURCE_LIST_INCOMPLETE: '전체 모델 목록의 확인을 완료하지 못했다. 남은 페이지를 확인한다',
+  SOURCE_SENSITIVE_RESPONSE: '인증 정보가 포함된 응답을 보관하지 않았다. 출처 연결을 확인한다',
   TIME_BUDGET_EXCEEDED: '실행 시간 한도에 도달했다',
   SOURCE_TIMEOUT: '출처 응답 시간이 초과됐다',
   SOURCE_RATE_LIMITED: '출처의 요청 한도를 초과했다',
@@ -191,6 +201,8 @@ export function runResultLabel(
 
 /** 출처의 자료 종류 문구다. */
 export const SOURCE_KIND_LABELS: Readonly<Record<string, string>> = {
+  model: '모델 목록',
+  model_performance: '모델 성능',
   price: '가격',
   throughput: '처리량',
   fx: '환율',

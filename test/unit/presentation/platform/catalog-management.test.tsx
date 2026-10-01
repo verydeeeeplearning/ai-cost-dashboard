@@ -6,6 +6,7 @@ import type {
   IngestionSourceDto,
 } from '@/application/platform/dtos/catalog-management'
 import { PlatformApiError } from '@/infrastructure/api-client/platform-api-client'
+import type { ModelSourceHealthDto } from '@/application/platform/use-cases/catalog/model-source-health'
 import {
   CatalogManagement,
   type CatalogManagementProps,
@@ -132,6 +133,74 @@ function props(overrides: Partial<CatalogManagementProps> = {}): CatalogManageme
 }
 
 describe('가격 관리 목록', () => {
+  it('모델 자료 조회 실패를 표시하고 재시도 성공 뒤 성능 검토를 다시 연다', async () => {
+    const health = {
+      sourceId: SOURCE_ID,
+      modelReleaseId: 'release',
+      performanceHead: null,
+      lastObservedAt: null,
+      lastCompleteAt: null,
+      freshness: 'unconfirmed',
+      registrationsSincePreviousComplete: null,
+      registrationPending: 0,
+      coverage: { registeredModels: 0, priceModels: 0, metrics: [] },
+      models: [],
+      paths: [],
+      publishedAt: null,
+    } as unknown as ModelSourceHealthDto
+    const load = vi
+      .fn()
+      .mockRejectedValueOnce(new PlatformApiError(503, { code: 'STORAGE_UNAVAILABLE' }))
+      .mockResolvedValue(health)
+    render(
+      <CatalogManagement
+        {...props({
+          sources: [{ ...source, kind: 'model_performance' }],
+          onLoadSourceHealth: load,
+          performance: { validate: vi.fn(), publish: vi.fn(), mapping: vi.fn(), withdraw: vi.fn() },
+        })}
+      />,
+    )
+    fireEvent.click(screen.getByRole('tab', { name: '출처·수집' }))
+    fireEvent.click(screen.getByRole('button', { name: '후보 보기' }))
+    fireEvent.click(await screen.findByRole('button', { name: '모델 자료 조회 재시도' }))
+    expect(await screen.findByRole('region', { name: '모델 성능 검토' })).toBeVisible()
+    expect(load).toHaveBeenCalledTimes(2)
+  })
+  it('모델과 성능 후보를 가격 변경 세트의 기본 선택에서 제외하고 모델 등록 검토를 제공한다', async () => {
+    const p = props({
+      onLoadRun: vi.fn().mockResolvedValue({
+        ...run,
+        candidates: [
+          {
+            ...run.candidates[0]!,
+            kind: 'model',
+            payload: {
+              name: '신규 시험 모델',
+              company: 'Lab',
+              providerModelId: 'external',
+              channel: 'native',
+              region: null,
+            },
+          },
+          { ...run.candidates[1]!, kind: 'model_performance' },
+        ],
+      }),
+    })
+    render(<CatalogManagement {...p} />)
+    fireEvent.click(screen.getByRole('tab', { name: '출처·수집' }))
+    fireEvent.click(screen.getByRole('button', { name: '후보 보기' }))
+    await screen.findByText('모델 성능 · 지표 0개')
+    const checkboxes = screen.getAllByRole('checkbox')
+    expect(
+      checkboxes.every(
+        (input) => (input as HTMLInputElement).disabled && !(input as HTMLInputElement).checked,
+      ),
+    ).toBe(true)
+    fireEvent.click(screen.getByRole('button', { name: '모델 등록 검토' }))
+    expect(screen.getByLabelText('등록 모델 ID')).toBeVisible()
+    expect(p.onCreateChangeSet).not.toHaveBeenCalled()
+  })
   it('변경 세트가 없으면 파일 입력으로 시작하는 방법을 안내하고, 현황에 수집 실패 수를 표시한다', () => {
     // Act
     render(<CatalogManagement {...props()} />)

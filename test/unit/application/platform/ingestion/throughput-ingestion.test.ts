@@ -135,6 +135,7 @@ describe('성능 출처의 수집(2C 5-3)', () => {
       run: async (work: (tx: CatalogTransactionalPorts) => Promise<unknown>) =>
         work({
           ingestion: { listSources: async () => [{ ...THROUGHPUT_SOURCE, lastRun: null }] },
+          platformRoles: { listByUser: async () => [{ role: 'price_publisher' }] },
         } as never),
     } as UnitOfWork<CatalogTransactionalPorts>
     const queries = new IngestionQueries(unitOfWork, {

@@ -129,10 +129,12 @@ export interface IngestionRepository {
     context: CatalogReadContext,
     aliasIds?: readonly string[] | null,
   ): Promise<readonly PublishedModelMapping[]>
+  /** 예약한 조직 AA 실행에 고정된 대응만 읽는다. 사용자 조회와 가격 발행에 사용할 수 없다. */
+  scheduledModelMappings(runId: string): Promise<readonly PublishedModelMapping[]>
   findSource(sourceId: string, forUpdate?: boolean): Promise<CatalogSourceRecord | null>
   setModelMappingAliasIds(sourceId: string, aliasIds: readonly string[]): Promise<void>
   /** 범위에 등록한 출처와 가장 최근 실행이다. */
-  listSources(scope: ReferenceScope): Promise<readonly CatalogSourceSummary[]>
+  listSources(scope: ReferenceScope | 'scheduled'): Promise<readonly CatalogSourceSummary[]>
   findRunByDedupKey(dedupKey: string): Promise<IngestionRunRecord | null>
   findRun(runId: string, forUpdate?: boolean): Promise<IngestionRunRecord | null>
   /**
@@ -140,7 +142,7 @@ export interface IngestionRepository {
    * 오늘 실행보다 먼저 재개한다.
    */
   listUnfinishedRuns(
-    scope: ReferenceScope,
+    scope: ReferenceScope | 'scheduled',
     now: Date,
     limit: number,
   ): Promise<readonly IngestionRunRecord[]>

@@ -6,6 +6,21 @@ import {
 } from '@/domain/platform/catalog/model-data-health'
 
 describe('모델 목록의 신선도·공급 경로·자료 연결률', () => {
+  it('검토한 공식 제공 종료일은 해당 경로의 종료 예정·종료를 표시하고 단순 누락과 구분한다', () => {
+    const retirement = {
+      effectiveDate: '2026-10-04',
+      sourceRef: 'https://api.deepinfra.com/models/list#model',
+    }
+    expect(providerPathState(path, [], { ...retirement, today: '2026-10-03' })).toMatchObject({
+      status: 'retirement_announced',
+      retirementAt: '2026-10-04',
+    })
+    expect(providerPathState(path, [], { ...retirement, today: '2026-10-04' })).toMatchObject({
+      status: 'retired',
+      retirementAt: '2026-10-04',
+    })
+    expect(providerPathState(path, [])).toMatchObject({ status: 'unconfirmed' })
+  })
   it('일일 목록은 마지막 완전 성공 이후 48시간을 기준으로 지연을 표시한다', () => {
     const now = new Date('2026-10-03T00:00:00Z')
     expect(listingFreshness(null, now)).toBe('unconfirmed')

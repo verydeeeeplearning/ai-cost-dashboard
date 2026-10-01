@@ -127,6 +127,7 @@ export class ModelSourceHealth {
       const metrics = Array.isArray(performance?.payload.metrics)
         ? (performance.payload.metrics as { id: string }[])
         : []
+      const identities = await tx.publications.releaseModelIdentities(catalog.releaseId)
       const scores = models.flatMap((row) =>
         row.scores.map((score) => ({
           modelId: row.subject.catalogModelId ?? '',
@@ -143,6 +144,8 @@ export class ModelSourceHealth {
         .flatMap((row) => (row.modelId === undefined ? [] : [row.modelId]))
       return {
         sourceId,
+        modelReleaseId: catalog.releaseId,
+        performanceHead: heads.find((row) => row.sourceId === sourceId) ?? null,
         scope: source.scope,
         lastObservedAt: latestTime([
           ...observations.map((row) => row.observedAt),
@@ -174,6 +177,8 @@ export class ModelSourceHealth {
         ),
         models: catalog.models.map((row) => ({
           modelId: row.id,
+          name: row.name,
+          modelRevisionId: identities.models.find((model) => model.model.id === row.id)?.id ?? null,
           releasedAt: row.releasedAt ?? null,
           registeredAt: registeredAt[row.id] ?? null,
           firstObservedAt:
@@ -200,30 +205,56 @@ export class ModelSourceHealth {
               .map((item) => item.evaluatedAt!),
           ),
         })),
-        paths: [...paths.values()].map((path) => ({
-          ...path,
-          ...providerPathState(
-            path,
-            modelRuns
-              .filter((run) => run.finishedAt! >= path.firstObservedAt)
-              .map((run) => ({
-                ...run,
-                paths: run.observations
-                  .filter(
-                    (row) =>
-                      row.kind === 'model' && row.providerModelId !== null && row.channel !== null,
-                  )
-                  .map((row) => ({
-                    sourceId,
-                    providerModelId: row.providerModelId!,
-                    channel: row.channel!,
-                    region: row.region,
-                  })),
-              })),
-          ),
-        })),
+        paths: [...paths.values()].map((path) => {
+          const retirement = observations
+            .filter(
+              (row) =>
+                row.kind === 'model' &&
+                row.state === 'included' &&
+                row.providerModelId === path.providerModelId &&
+                row.channel === path.channel &&
+                row.region === path.region,
+            )
+            .toSorted((a, b) => b.observedAt.localeCompare(a.observedAt))[0]
+          return {
+            ...path,
+            aliasId:
+              mappings.find((mapping) => providerPathKey(mapping) === providerPathKey(path))
+                ?.aliasId ?? null,
+            ...providerPathState(
+              path,
+              modelRuns
+                .filter((run) => run.finishedAt! >= path.firstObservedAt)
+                .map((run) => ({
+                  ...run,
+                  paths: run.observations
+                    .filter(
+                      (row) =>
+                        row.kind === 'model' &&
+                        row.providerModelId !== null &&
+                        row.channel !== null,
+                    )
+                    .map((row) => ({
+                      sourceId,
+                      providerModelId: row.providerModelId!,
+                      channel: row.channel!,
+                      region: row.region,
+                    })),
+                })),
+              retirement?.retirementAt != null && retirement.retirementSourceRef != null
+                ? {
+                    effectiveDate: retirement.retirementAt,
+                    sourceRef: retirement.retirementSourceRef,
+                    today: context.now.toISOString().slice(0, 10),
+                  }
+                : undefined,
+            ),
+          }
+        }),
         publishedAt: performance?.publishedAt.toISOString() ?? null,
       }
     })
   }
 }
+
+export type ModelSourceHealthDto = Awaited<ReturnType<ModelSourceHealth['execute']>>

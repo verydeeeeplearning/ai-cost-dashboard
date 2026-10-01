@@ -10,6 +10,8 @@ export interface ModelSourceObservation {
   readonly state: string
   readonly observedAt: string
   readonly evaluatedAt: string | null
+  readonly retirementAt?: string | null
+  readonly retirementSourceRef?: string | null
 }
 export interface ModelSourceHistoryRun {
   readonly id: string

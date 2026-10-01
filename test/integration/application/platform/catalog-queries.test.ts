@@ -44,6 +44,10 @@ describe('가격 관리 조회(P4·P6·P19)', () => {
   // 변경 세트 51개를 한 번만 만들고, 모든 시험이 읽기만 수행한다.
   beforeAll(async () => {
     fixture = await createChangeSetFixture()
+    await fixture.database.client.query(
+      "insert into platform_roles (user_id,role,source) values ($1,'price_publisher','environment') on conflict do nothing",
+      [PUBLISHER.userId],
+    )
     const create = new CreateChangeSet(fixture.deps())
     const items: ChangeSetDto[] = []
     for (let index = 0; index < 51; index += 1)

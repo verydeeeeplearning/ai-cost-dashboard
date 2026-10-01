@@ -28,7 +28,22 @@ export function providerPathState(
     readonly lastErrorCode: string | null
     readonly paths: readonly ObservedProviderPath[]
   }[],
+  retirement?: {
+    readonly effectiveDate: string
+    readonly sourceRef: string
+    readonly today: string
+  },
 ) {
+  if (retirement !== undefined)
+    return {
+      status:
+        retirement.effectiveDate > retirement.today
+          ? ('retirement_announced' as const)
+          : ('retired' as const),
+      missingCompleteRuns: 0,
+      retirementAt: retirement.effectiveDate,
+      retirementSourceRef: retirement.sourceRef,
+    }
   let missingCompleteRuns = 0
   for (const run of runs) {
     if (run.status !== 'completed' || run.cursor !== null || run.lastErrorCode !== null) continue
