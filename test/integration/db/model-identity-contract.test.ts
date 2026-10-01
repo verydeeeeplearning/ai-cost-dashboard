@@ -4,8 +4,10 @@ import { PGlite } from '@electric-sql/pglite'
 import { drizzle } from 'drizzle-orm/pglite'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { canonicalJson } from '@/application/mappers/canonical-json'
+import type { ModelRegistration } from '@/domain/platform/publication/catalog-changes'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { DrizzleIngestionRepository } from '@/infrastructure/db/repositories/ingestion-repository'
+import { DrizzleCatalogPublicationWriter } from '@/infrastructure/db/repositories/catalog-publication-writer'
 import catalog from '@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json'
 import release from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
 import { createProjectHttpFixture } from '../../support/project-http'
@@ -227,5 +229,50 @@ describe('고정 모델 개정·조건별 대응의 DB 계약', () => {
     const internal = await seedEvidence(f.database.client, 'org:' + ORG_ID)
     const mapping = await alias('native_api', null, internal)
     await expect(publish([mapping.id])).rejects.toMatchObject({ code: '23514' })
+  })
+
+  it('서버 writer도 제출한 공개 범위 대신 실제 대응의 조직 출처를 확인한다', async () => {
+    const internal = await seedEvidence(f.database.client, 'org:' + ORG_ID)
+    const mapping = await alias('native_api', null, internal)
+    const writer = new DrizzleCatalogPublicationWriter(f.database.db)
+    const model = {
+      id: modelRevisionId,
+      scope: { kind: 'public' as const },
+      logicalKey: `model:${catalog.models[0]!.id}`,
+      model: catalog.models[0]! as ModelRegistration,
+      contentHash: await hash(catalog.models[0]),
+      evidenceIds: [evidence.evidenceId],
+    }
+    const before = await f.database.client.query('select id from reference_releases')
+    await expect(
+      writer
+        .insertRelease({
+          releaseId: 'invalid-scope',
+          scope: { kind: 'public' },
+          title: '범위 검사',
+          currency: 'USD',
+          priceAsOf: '2026-10',
+          verification: 'unverified',
+          releaseDocument: release,
+          releaseHash: await hash(release),
+          modelCatalogDocument: catalog,
+          catalogHash: await hash(catalog),
+          basePublicReleaseId: null,
+          contractPolicy: null,
+          changeSetRevisionId: randomUUID(),
+          approvalId: randomUUID(),
+          items: [{ revisionId: modelRevisionId, logicalKey: model.logicalKey }],
+          publishedBy: { kind: 'user', userId: USER_ID },
+          publishedAt: new Date(),
+          modelIdentity: {
+            models: [model],
+            aliases: [{ ...mapping, scope: { kind: 'public' }, contentHash: await hash(mapping) }],
+          },
+        })
+        .catch((error: { code?: string }) => error.code),
+    ).resolves.toBe('INTEGRITY_VIOLATION')
+    expect((await f.database.client.query('select id from reference_releases')).rows).toEqual(
+      before.rows,
+    )
   })
 })

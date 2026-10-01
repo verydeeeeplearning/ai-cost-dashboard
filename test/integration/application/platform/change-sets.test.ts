@@ -5,7 +5,6 @@ import { AppendChangeSetRevision } from '@/application/platform/use-cases/public
 import { CreateChangeSet } from '@/application/platform/use-cases/publication/create-change-set'
 import { SubmitChangeSet } from '@/application/platform/use-cases/publication/submit-change-set'
 import { ValidateChangeSet } from '@/application/platform/use-cases/publication/validate-change-set'
-import { PublishCatalogRelease } from '@/application/platform/use-cases/publication/publish-catalog-release'
 import {
   changeSetContext as context,
   createChangeSetFixture,
@@ -182,13 +181,6 @@ describe('변경 세트 생성·개정·검증·제출(UC05~UC08)', () => {
       },
     ])
     expect(created.revision.candidateCount).toBe(2)
-    await expect(
-      new PublishCatalogRelease({ ...deps(), compiler }).prepare(context(), {
-        changeSetId: created.id,
-        expectedRevisionId: created.revision.id,
-        expectedCurrentReleaseId: '2026-06-workbook',
-      }),
-    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
     const checked = await validate(created.id, created.revision.id)
     expect(checked.revision.validation!.blockingCount).toBe(0)
     expect(compiler.requests.at(-1)!.definitionChanges).toMatchObject([

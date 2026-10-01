@@ -1,4 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { randomUUID } from 'node:crypto'
+import { priceChangeValueOf } from '@/domain/platform/publication/price-changes'
+import { priceRevisionInput } from '../../support/price-revision'
 import type { ChangeInput, ChangeSetDto } from '@/application/platform/dtos/change-sets'
 import type {
   CatalogTransactionalPorts,
@@ -54,10 +57,11 @@ describe('가격 발행과 철회(UC11~UC12)', () => {
   async function approvedChangeSet(
     changes: readonly ChangeInput[] = [fixture.candidateInput(0), fixture.candidateInput(1)],
     approver: Actor = PUBLISHER,
+    baseReleaseId = BASE,
   ): Promise<ChangeSetDto> {
     const created = await new CreateChangeSet(fixture.deps()).execute(changeSetContext(), {
       scope: { kind: 'public' },
-      baseReleaseId: BASE,
+      baseReleaseId,
       note: '9월 공식 가격',
       changes,
     })
@@ -117,6 +121,230 @@ describe('가격 발행과 철회(UC11~UC12)', () => {
         `select count(*)::int as count from ${table}`,
       )
     ).rows[0]!.count
+
+  async function modelChanges(): Promise<readonly ChangeInput[]> {
+    const candidateId = randomUUID()
+    const model = {
+      id: 'new-model',
+      name: 'New Model',
+      company: 'Lab',
+      qualityTier: 'balanced' as const,
+      weights: 'closed' as const,
+      sourceRef: 'upload:prices.csv',
+    }
+    await fixture.database.client.query(
+      `insert into staged_records (id,source_id,run_id,evidence_id,scope_key,kind,logical_key,content_hash,payload,issues,row_location)
+      select $1,source_id,run_id,evidence_id,scope_key,'model','model:new-model',$2,$3::jsonb,'[]'::jsonb,'model:new-model' from staged_records where id=$4`,
+      [candidateId, 'e'.repeat(64), JSON.stringify(model), fixture.candidates[0]!.id],
+    )
+    const override = (dimension: 'input_token' | 'output_token') => {
+      const { evidenceIds, ...value } = priceChangeValueOf(
+        priceRevisionInput({
+          modelId: 'new-model',
+          optionId: 'new-api',
+          provider: 'Lab',
+          dimension,
+          rate: dimension === 'input_token' ? '1' : '4',
+        }),
+      )
+      expect(evidenceIds.length).toBeGreaterThan(0)
+      return value
+    }
+    return [
+      {
+        kind: 'upsert_model',
+        candidateId,
+        model,
+        providerMappings: [
+          {
+            candidateId: fixture.candidates[0]!.id,
+            providerModelId: 'gpt-5-4',
+            channel: 'native_api',
+            region: null,
+          },
+        ],
+      },
+      {
+        kind: 'upsert_api_option',
+        candidateId: fixture.candidates[0]!.id,
+        option: {
+          id: 'new-api',
+          name: 'New Model API',
+          modelId: 'new-model',
+          provider: 'Lab',
+          channel: 'native_api',
+          region: null,
+        },
+      },
+      {
+        kind: 'candidate',
+        candidateId: fixture.candidates[0]!.id,
+        override: override('input_token'),
+        reason: '모델 입력 가격을 검토했다',
+      },
+      {
+        kind: 'candidate',
+        candidateId: fixture.candidates[1]!.id,
+        override: override('output_token'),
+        reason: '모델 출력 가격을 검토했다',
+      },
+    ]
+  }
+
+  it('모델·대응·공급 대안·가격을 하나의 형식 2 manifest로 발행하고 정확한 개정으로 재조회한다', async () => {
+    const approved = await approvedChangeSet(await modelChanges())
+    const result = await publish(approved)
+    const data = await new DbCatalogPublicationRepository(fixture.database.db).readData(
+      result.releaseId,
+    )
+    expect(data.modelCatalogDocument).toMatchObject({
+      schemaVersion: 3,
+      models: expect.arrayContaining([expect.objectContaining({ id: 'new-model' })]),
+    })
+    expect(data.releaseDocument).toMatchObject({
+      deploymentOptions: expect.arrayContaining([
+        expect.objectContaining({ id: 'new-api', model: 'New Model' }),
+      ]),
+    })
+    expect(data.manifest).toMatchObject({
+      schemaVersion: 2,
+      modelRevisionIds: [expect.any(String)],
+      modelAliasIds: [expect.any(String)],
+    })
+    expect(await count('model_aliases')).toBe(1)
+    expect((await head()).current_release_id).toBe(result.releaseId)
+    expect(
+      (await new DbCatalogPublicationRepository(fixture.database.db).readData(BASE)).manifest
+        .schemaVersion,
+    ).toBe(1)
+  })
+
+  it('모델 목록 저장이 실패하면 새 모델·대응·가격·포인터·감사가 모두 롤백된다', async () => {
+    const approved = await approvedChangeSet(await modelChanges())
+    const before = {
+      head: await head(),
+      revisions: await count('reference_revisions'),
+      aliases: await count('model_aliases'),
+      audit: await count('audit_events'),
+    }
+    const failing: UnitOfWork<CatalogTransactionalPorts> = {
+      run: (work) =>
+        fixture.deps().unitOfWork.run((tx) =>
+          work({
+            ...tx,
+            publications: new Proxy(tx.publications, {
+              get(target, key) {
+                if (key === 'insertRelease')
+                  return async () => {
+                    throw new Error('모델 목록 저장 실패')
+                  }
+                const value = Reflect.get(target, key)
+                return typeof value === 'function' ? value.bind(target) : value
+              },
+            }),
+          }),
+        ),
+    }
+    await expect(publish(approved, BASE, PUBLISHER, failing)).rejects.toThrow('모델 목록 저장 실패')
+    expect(await head()).toEqual(before.head)
+    expect(await count('reference_revisions')).toBe(before.revisions)
+    expect(await count('model_aliases')).toBe(before.aliases)
+    expect(await count('audit_events')).toBe(before.audit)
+  })
+
+  it('다음 가격만의 발행도 고정 모델·대응을 유지하고 과거 릴리스를 바꾸지 않는다', async () => {
+    const first = await publish(await approvedChangeSet(await modelChanges()))
+    const reader = new DbCatalogPublicationRepository(fixture.database.db)
+    const before = await reader.readData(first.releaseId)
+    const candidateId = randomUUID()
+    await fixture.database.client.query(
+      `insert into staged_records (id,source_id,run_id,evidence_id,scope_key,kind,logical_key,content_hash,payload,issues,row_location)
+      select $1,source_id,run_id,evidence_id,scope_key,kind,logical_key,$2,payload,issues,'next-input' from staged_records where id=$3`,
+      [candidateId, '1'.repeat(64), fixture.candidates[0]!.id],
+    )
+    const { evidenceIds, ...override } = priceChangeValueOf(
+      priceRevisionInput({
+        modelId: 'new-model',
+        optionId: 'new-api',
+        provider: 'Lab',
+        dimension: 'input_token',
+        rate: '1.1',
+      }),
+    )
+    expect(evidenceIds.length).toBeGreaterThan(0)
+    const second = await publish(
+      await approvedChangeSet(
+        [{ kind: 'candidate', candidateId, override, reason: '입력 가격 변경 검토' }],
+        PUBLISHER,
+        first.releaseId,
+      ),
+      first.releaseId,
+    )
+    const after = await reader.readData(second.releaseId)
+    expect(after.manifest.modelRevisionIds).toEqual(before.manifest.modelRevisionIds)
+    expect(after.manifest.modelAliasIds).toEqual(before.manifest.modelAliasIds)
+    expect((await reader.readData(first.releaseId)).contentHashes).toEqual(before.contentHashes)
+  })
+
+  it('모델 발행 준비 뒤 다른 발행이 포인터를 변경하면 새 모델·대응을 부분 저장하지 않는다', async () => {
+    const definitions = await approvedChangeSet(await modelChanges())
+    const prepared = await publisher().prepare(changeSetContext(), {
+      changeSetId: definitions.id,
+      expectedRevisionId: definitions.revision.id,
+      expectedCurrentReleaseId: BASE,
+    })
+    const other = await approvedChangeSet([fixture.candidateInput(0), fixture.candidateInput(1)])
+    await publish(other)
+    const before = {
+      revisions: await count('reference_revisions'),
+      aliases: await count('model_aliases'),
+    }
+    await expect(publisher().execute(changeSetContext(), prepared)).rejects.toMatchObject({
+      code: 'BASE_RELEASE_CHANGED',
+    })
+    expect(await count('reference_revisions')).toBe(before.revisions)
+    expect(await count('model_aliases')).toBe(before.aliases)
+  })
+
+  it('모델 개정과 같은 대응을 함께 갱신해도 새 대응은 한 번만 저장한다', async () => {
+    const changes = await modelChanges()
+    const first = await publish(await approvedChangeSet(changes))
+    const model = changes[0]!
+    if (model.kind !== 'upsert_model') throw new Error('모델 변경이 필요하다')
+    const candidateId = randomUUID()
+    const mappingCandidateId = randomUUID()
+    for (const [id, original] of [
+      [candidateId, model.candidateId],
+      [mappingCandidateId, model.providerMappings![0]!.candidateId],
+    ])
+      await fixture.database.client.query(
+        `insert into staged_records (id,source_id,run_id,evidence_id,scope_key,kind,logical_key,content_hash,payload,issues,row_location)
+        select $1::uuid,source_id,run_id,evidence_id,scope_key,kind,logical_key,encode(sha256(convert_to($1::text,'UTF8')),'hex'),payload,issues,$1::text from staged_records where id=$2`,
+        [id, original],
+      )
+    const second = await publish(
+      await approvedChangeSet(
+        [
+          {
+            ...model,
+            candidateId,
+            model: { ...model.model, lastVerifiedAt: '2026-10-01' },
+            providerMappings: [{ ...model.providerMappings![0]!, candidateId: mappingCandidateId }],
+          },
+        ],
+        PUBLISHER,
+        first.releaseId,
+      ),
+      first.releaseId,
+    )
+    const reader = new DbCatalogPublicationRepository(fixture.database.db)
+    const before = await reader.readData(first.releaseId)
+    const after = await reader.readData(second.releaseId)
+    expect(after.manifest.modelRevisionIds).not.toEqual(before.manifest.modelRevisionIds)
+    expect(after.manifest.modelAliasIds).toHaveLength(1)
+    expect(await count('model_aliases')).toBe(2)
+    expect((await reader.readData(first.releaseId)).contentHashes).toEqual(before.contentHashes)
+  })
 
   it('승인한 변경 세트를 발행하면 항목 개정·릴리스·모델 목록·manifest·포인터를 함께 저장하고, 기존 읽기 검사를 통과한다', async () => {
     // Arrange

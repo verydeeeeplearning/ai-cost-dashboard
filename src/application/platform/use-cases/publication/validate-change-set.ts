@@ -31,7 +31,12 @@ import {
 } from './change-set-support'
 import type { ChangeSetDependencies } from './create-change-set'
 import { classifyCandidates } from './classify-candidates'
-import { buildNextPrices, buildNextThroughput, readEditBase } from './next-release'
+import {
+  buildNextPrices,
+  buildNextThroughput,
+  readEditBase,
+  buildNextModelIdentities,
+} from './next-release'
 
 export interface ValidateChangeSetDependencies extends ChangeSetDependencies {
   readonly compiler: ReleaseCompiler
@@ -65,7 +70,7 @@ export class ValidateChangeSet {
   constructor(private readonly dependencies: ValidateChangeSetDependencies) {}
 
   async prepare(context: RequestContext, command: ChangeSetCommand): Promise<PreparedValidation> {
-    const { header, revision, headReleaseId, base, next, throughput } =
+    const { header, revision, headReleaseId, base, next, throughput, modelIdentity } =
       await this.dependencies.unitOfWork.run(async (tx) => {
         const header = await requireChangeSet(tx, context, command.changeSetId, false)
         assertDraft(header)
@@ -76,6 +81,14 @@ export class ValidateChangeSet {
           header,
           revision,
           headReleaseId: await tx.changeSets.currentReleaseId(header.scope),
+          modelIdentity: await buildNextModelIdentities(
+            tx,
+            header,
+            definitionChangesOf(revision.changes).filter(
+              (change) => change.action === 'upsert_model',
+            ),
+            this.dependencies,
+          ),
           base,
           next: await buildNextPrices(
             tx,
@@ -99,7 +112,10 @@ export class ValidateChangeSet {
       base: base.prices,
       throughputBase: base.throughput,
       changes: revision.changes,
-      knownModelIds: await this.dependencies.compiler.knownModelIds(header.baseReleaseId),
+      knownModelIds: new Set([
+        ...(await this.dependencies.compiler.knownModelIds(header.baseReleaseId)),
+        ...modelIdentity.models.map((model) => model.model.id),
+      ]),
       valuationDate,
     })
     const issues: ValidationIssue[] = [...result.issues]
@@ -115,8 +131,13 @@ export class ValidateChangeSet {
         definitionChanges: definitionChangesOf(revision.changes),
         valuationDate,
         prices: next.prices,
+        modelIdentity,
+        inheritedDefinitionReleaseId: header.inheritedContractReleaseId,
         carriedRevisionIds: [
-          ...base.carried.map((item) => item.revisionId),
+          ...base.carried
+            .filter((item) => !item.logicalKey.startsWith('model:'))
+            .map((item) => item.revisionId),
+          ...modelIdentity.models.map((model) => model.id),
           ...throughput.revisions.map((item) => item.id),
         ],
       })

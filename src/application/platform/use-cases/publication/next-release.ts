@@ -9,6 +9,15 @@ import {
   type ThroughputRevision,
 } from '@/domain/platform/benchmarks/throughput-revision'
 import type { PriceRevision } from '@/domain/platform/catalog/price-revision'
+import type {
+  ModelUpsert,
+  ProviderMappingRegistration,
+} from '@/domain/platform/publication/catalog-changes'
+import type {
+  ModelIdentityReferences,
+  PublishedModelAlias,
+  PublishedModelRevision,
+} from '@/application/platform/ports/catalog-publication-writer'
 import { applyPriceChanges, type PriceChange } from '@/domain/platform/publication/price-changes'
 
 /** 변경 세트가 편집한 같은 범위의 기반 버전이다. 공개는 기반 버전, 조직은 이어받은 계약 버전(없으면 null)이다. */
@@ -109,4 +118,80 @@ export async function buildNextThroughput(
     if (existing === null) newRevisions.push(revision)
   }
   return { revisions, newRevisions }
+}
+
+export interface NextModelIdentities extends ModelIdentityReferences {
+  readonly newModels: readonly PublishedModelRevision[]
+  readonly newAliases: readonly PublishedModelAlias[]
+}
+
+/** 다음 발행의 모델·대응만 선택한다. 과거 개정·대응은 변경하지 않고 새 ID로 교체한다. */
+export async function buildNextModelIdentities(
+  tx: CatalogTransactionalPorts,
+  header: ChangeSetRecord,
+  changes: readonly ModelUpsert[],
+  dependencies: { readonly ids: IdGenerator; readonly hasher: Hasher },
+): Promise<NextModelIdentities> {
+  const base = await tx.publications.releaseModelIdentities(
+    header.inheritedContractReleaseId ?? header.baseReleaseId,
+  )
+  const models = new Map(base.models.map((model) => [model.model.id, model]))
+  const newModels: PublishedModelRevision[] = []
+  const newAliases: PublishedModelAlias[] = []
+  for (const change of changes) {
+    const hash = await contentHash(change.model, dependencies.hasher)
+    const previous = models.get(change.model.id)
+    if (previous?.contentHash === hash) continue
+    const existing = await tx.publications.findModelRevision(header.scope, change.logicalKey, hash)
+    const model = {
+      id: existing ?? dependencies.ids.next(),
+      scope: header.scope,
+      logicalKey: change.logicalKey,
+      model: change.model,
+      contentHash: hash,
+      evidenceIds: change.evidenceIds,
+    }
+    models.set(change.model.id, model)
+    if (existing === null) newModels.push(model)
+  }
+  const identityKey = (mapping: ProviderMappingRegistration) =>
+    JSON.stringify([mapping.sourceId, mapping.providerModelId, mapping.channel, mapping.region])
+  const aliases = new Map<string, PublishedModelAlias>()
+  const bind = async (
+    mapping: ProviderMappingRegistration,
+    model: PublishedModelRevision,
+    scope: PublishedModelAlias['scope'],
+  ) => {
+    if (aliases.get(identityKey(mapping))?.modelRevisionId === model.id) return
+    const existing = await tx.publications.findModelAlias(mapping, model.id)
+    const payload = {
+      sourceId: mapping.sourceId,
+      providerModelId: mapping.providerModelId,
+      channel: mapping.channel,
+      region: mapping.region,
+      modelRevisionId: model.id,
+      evidenceIds: mapping.evidenceIds,
+    }
+    const alias: PublishedModelAlias = existing ?? {
+      ...payload,
+      id: dependencies.ids.next(),
+      scope,
+      contentHash: await contentHash(payload, dependencies.hasher),
+    }
+    aliases.set(identityKey(mapping), alias)
+    if (existing === null) newAliases.push(alias)
+  }
+  for (const alias of base.aliases) {
+    const previous = base.models.find((model) => model.id === alias.modelRevisionId)
+    const current = previous === undefined ? undefined : models.get(previous.model.id)
+    if (current === undefined) continue
+    if (current.id === alias.modelRevisionId) aliases.set(identityKey(alias), alias)
+    else if (alias.scope.kind === 'organization' || current.scope.kind === 'public')
+      await bind(alias, current, alias.scope)
+  }
+  for (const change of changes) {
+    const model = models.get(change.model.id)!
+    for (const mapping of change.providerMappings ?? []) await bind(mapping, model, header.scope)
+  }
+  return { models: [...models.values()], aliases: [...aliases.values()], newModels, newAliases }
 }

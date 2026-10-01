@@ -100,12 +100,35 @@ export class DocumentReleaseCompiler implements ReleaseCompiler {
     request: CompileReleaseRequest,
     documents: { readonly releaseDocument: unknown; readonly modelCatalogDocument: unknown },
   ): Promise<CompiledRelease> {
-    const base = documents.releaseDocument as JsonObject & { deploymentOptions: JsonObject[] }
+    let base = documents.releaseDocument as JsonObject & { deploymentOptions: JsonObject[] }
     const definitions = request.definitionChanges ?? []
     const baseCatalog = documents.modelCatalogDocument as JsonObject
     const models = new Map(
       (baseCatalog.models as ModelRegistration[]).map((model) => [model.id, model]),
     )
+    let inheritedRecords: JsonObject[] = []
+    for (const revision of request.modelIdentity?.models ?? [])
+      models.set(revision.model.id, revision.model)
+    if (
+      request.inheritedDefinitionReleaseId != null &&
+      request.inheritedDefinitionReleaseId !== request.baseReleaseId
+    ) {
+      const inherited = await this.source.read(request.inheritedDefinitionReleaseId)
+      if (inherited === null) throw new CompileFailure('이전 계약의 공급 대안을 읽을 수 없다.')
+      const options = (inherited.releaseDocument as { deploymentOptions: JsonObject[] })
+        .deploymentOptions
+      const ids = new Set(base.deploymentOptions.map((option) => option.id))
+      inheritedRecords = (
+        (inherited.modelCatalogDocument as JsonObject).priceRecords as JsonObject[]
+      ).filter((record) => record.recordPurpose === 'calculation' && !ids.has(record.optionId))
+      base = {
+        ...base,
+        deploymentOptions: [
+          ...base.deploymentOptions,
+          ...options.filter((option) => !ids.has(option.id)),
+        ],
+      }
+    }
     const definedIds = new Set<string>()
     for (const change of definitions) {
       if (definedIds.has(change.logicalKey))
@@ -182,7 +205,7 @@ export class DocumentReleaseCompiler implements ReleaseCompiler {
     }
     const release = parseReferenceRelease(releaseDocument)
     const modelCatalogDocument = catalogWithRevisions(
-      definitions.length === 0
+      definitions.length === 0 && (request.modelIdentity?.models.length ?? 0) === 0
         ? baseCatalog
         : {
             ...baseCatalog,
@@ -195,6 +218,7 @@ export class DocumentReleaseCompiler implements ReleaseCompiler {
                   : record,
               ),
               ...addedRecords,
+              ...inheritedRecords,
             ],
           },
       request.releaseId,

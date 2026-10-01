@@ -252,6 +252,80 @@ describe('다음 버전 릴리스 컴파일', () => {
     expect(result.ok).toBe(false)
   })
 
+  it('새 공개 기반에서도 이전 계약의 모델·전용 API 대안·가격 기록을 보존한다', async () => {
+    const newInput = price({
+      id: randomUUID(),
+      logicalKey: 'contract-input',
+      modelId: 'new-model',
+      optionId: 'new-api',
+      provider: 'Lab',
+      rate: '1',
+    })
+    const newOutput = price({
+      id: randomUUID(),
+      logicalKey: 'contract-output',
+      modelId: 'new-model',
+      optionId: 'new-api',
+      provider: 'Lab',
+      dimension: 'output_token',
+      rate: '4',
+    })
+    const first = await compiler.compile(
+      request({
+        releaseId: 'contract-definitions',
+        prices: [newInput, newOutput],
+        definitionChanges: [newModel, newOption],
+        valuationDate: '2026-10-01',
+      }),
+    )
+    expect(first.ok).toBe(true)
+    if (!first.ok) return
+    const nextCompiler = new DocumentReleaseCompiler({
+      read: async (id) =>
+        id === 'contract-definitions'
+          ? {
+              releaseDocument: first.release.releaseDocument,
+              modelCatalogDocument: first.release.modelCatalogDocument,
+            }
+          : source.read(id),
+    })
+    const modelRevisionId = randomUUID()
+    const result = await nextCompiler.compile(
+      request({
+        prices: [newInput, newOutput],
+        inheritedDefinitionReleaseId: 'contract-definitions',
+        valuationDate: '2026-10-01',
+        carriedRevisionIds: [modelRevisionId],
+        modelIdentity: {
+          models: [
+            {
+              id: modelRevisionId,
+              scope: { kind: 'organization', organizationId: randomUUID() },
+              logicalKey: 'model:new-model',
+              model: newModel.model,
+              contentHash: 'a'.repeat(64),
+              evidenceIds: newModel.evidenceIds,
+            },
+          ],
+          aliases: [],
+        },
+      }),
+    )
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.release.releaseDocument).toMatchObject({
+      deploymentOptions: expect.arrayContaining([
+        expect.objectContaining({ id: 'new-api', model: 'New Model' }),
+      ]),
+    })
+    expect(result.release.modelCatalogDocument).toMatchObject({
+      models: expect.arrayContaining([newModel.model]),
+      priceRecords: expect.arrayContaining([
+        expect.objectContaining({ optionId: 'new-api', recordPurpose: 'calculation' }),
+      ]),
+    })
+  })
+
   it('기반 버전 모델 목록의 모델 ID를 반환하고, 없는 기반 버전은 빈 목록이다', async () => {
     // Act and Assert
     expect((await compiler.knownModelIds(release.releaseId)).has('gpt-5-4')).toBe(true)

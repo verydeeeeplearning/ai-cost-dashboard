@@ -1,6 +1,30 @@
 import type { ThroughputRevision } from '@/domain/platform/benchmarks/throughput-revision'
 import type { PriceRevision, ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import type { ContractPolicy } from './change-sets'
+import type {
+  ModelRegistration,
+  ProviderMappingRegistration,
+} from '@/domain/platform/publication/catalog-changes'
+
+export interface PublishedModelRevision {
+  readonly id: string
+  readonly scope: ReferenceScope
+  readonly logicalKey: string
+  readonly model: ModelRegistration
+  readonly contentHash: string
+  readonly evidenceIds: readonly string[]
+}
+export interface PublishedModelAlias extends ProviderMappingRegistration {
+  readonly id: string
+  /** 대응 자체의 범위는 원문 출처의 범위다. */
+  readonly scope: ReferenceScope
+  readonly modelRevisionId: string
+  readonly contentHash: string
+}
+export interface ModelIdentityReferences {
+  readonly models: readonly PublishedModelRevision[]
+  readonly aliases: readonly PublishedModelAlias[]
+}
 
 /** 가격 개정과 릴리스를 저장한 주체다. 사용자이거나 등급 A 변경의 자동 발행 정책이다(2D 단계 5). */
 export type PublisherRef =
@@ -22,6 +46,7 @@ export interface PublishedReleaseRecord {
 }
 
 export interface NewPublishedRelease {
+  readonly modelIdentity?: ModelIdentityReferences
   readonly releaseId: string
   readonly scope: ReferenceScope
   readonly title: string
@@ -47,6 +72,22 @@ export interface NewPublishedRelease {
  * 릴리스와 항목은 바꾸거나 삭제하지 않는다.
  */
 export interface CatalogPublicationWriter {
+  releaseModelIdentities(releaseId: string): Promise<ModelIdentityReferences>
+  findModelRevision(
+    scope: ReferenceScope,
+    logicalKey: string,
+    contentHash: string,
+  ): Promise<string | null>
+  findModelAlias(
+    mapping: ProviderMappingRegistration,
+    modelRevisionId: string,
+  ): Promise<PublishedModelAlias | null>
+  insertModelRevision(
+    model: PublishedModelRevision,
+    createdBy: string,
+    createdAt: Date,
+  ): Promise<void>
+  insertModelAlias(alias: PublishedModelAlias, approvedBy: string, approvedAt: Date): Promise<void>
   /** 범위의 현재 포인터를 잠그고 읽는다. 아직 없으면 null이다. */
   lockHead(scope: ReferenceScope): Promise<ReleaseHead | null>
   /** 같은 범위·논리 키·내용의 가격 개정이 있으면 그 ID를 반환한다. */

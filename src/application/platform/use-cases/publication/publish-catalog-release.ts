@@ -31,6 +31,8 @@ import {
   buildNextThroughput,
   editBaseReleaseIdOf,
   readEditBase,
+  buildNextModelIdentities,
+  type NextModelIdentities,
 } from './next-release'
 
 export interface PublishCatalogReleaseRequest {
@@ -57,6 +59,7 @@ export interface PublishCatalogReleaseDependencies extends ChangeSetDependencies
 
 /** 트랜잭션 밖에서 만든 다음 버전의 문서와 항목이다. 저장할 때 개정·승인·포인터를 다시 확인한다. */
 export interface PreparedPublication {
+  readonly modelIdentity: NextModelIdentities
   readonly request: PublishCatalogReleaseRequest
   readonly releaseId: string
   readonly title: string
@@ -112,15 +115,17 @@ export class PublishCatalogRelease {
         throughputChangesOf(revision.changes),
         this.dependencies,
       )
-      return { header, revision, base, next, throughput }
-    })
-    const { header, revision, base, next, throughput } = read
-    // DW1-5의 모델·대응 개정 원자 저장 전에는 선언한 새 필드를 누락한 발행을 허용하지 않는다.
-    if (definitionChangesOf(revision.changes).length > 0)
-      throw new PlatformError(
-        'VALIDATION_FAILED',
-        '모델·공급 경로 변경의 발행 기능이 아직 준비되지 않았다.',
+      const modelIdentity = await buildNextModelIdentities(
+        tx,
+        header,
+        definitionChangesOf(revision.changes).filter((change) => change.action === 'upsert_model'),
+        this.dependencies,
       )
+      return { header, revision, base, next, throughput, modelIdentity }
+    })
+    const { header, revision, base, next, throughput, modelIdentity } = read
+    if (context.actor.kind !== 'user' && definitionChangesOf(revision.changes).length > 0)
+      throw new PlatformError('FORBIDDEN')
     const releaseId = releaseIdOf(date, revision.id)
     const title = (header.note ?? `가격 발행 ${date}`).slice(0, MAX_TITLE_LENGTH)
     const compiled = await this.dependencies.compiler.compile({
@@ -133,9 +138,14 @@ export class PublishCatalogRelease {
       valuationDate: date,
       prices: next.prices,
       carriedRevisionIds: [
-        ...base.carried.map((item) => item.revisionId),
+        ...base.carried
+          .filter((item) => !item.logicalKey.startsWith('model:'))
+          .map((item) => item.revisionId),
+        ...modelIdentity.models.map((model) => model.id),
         ...throughput.revisions.map((item) => item.id),
       ],
+      modelIdentity,
+      inheritedDefinitionReleaseId: header.inheritedContractReleaseId,
       title,
       priceAsOf: date,
     })
@@ -160,13 +170,18 @@ export class PublishCatalogRelease {
       ),
       newRevisions: next.newRevisions,
       newThroughputRevisions: throughput.newRevisions,
+      modelIdentity,
       items: [
         ...next.prices.map((price) => ({ revisionId: price.id, logicalKey: price.logicalKey })),
         ...throughput.revisions.map((curve) => ({
           revisionId: curve.id,
           logicalKey: curve.logicalKey,
         })),
-        ...base.carried,
+        ...base.carried.filter((item) => !item.logicalKey.startsWith('model:')),
+        ...modelIdentity.models.map((model) => ({
+          revisionId: model.id,
+          logicalKey: model.logicalKey,
+        })),
       ],
     }
   }
@@ -241,6 +256,37 @@ export class PublishCatalogRelease {
       if (existing === null)
         await tx.publications.insertThroughputRevision(curve, publisher, context.now)
     }
+    if (
+      prepared.modelIdentity.newModels.length > 0 ||
+      prepared.modelIdentity.newAliases.length > 0
+    ) {
+      if (publisher.kind !== 'user') throw new PlatformError('FORBIDDEN')
+      for (const model of prepared.modelIdentity.newModels) {
+        const existing = await tx.publications.findModelRevision(
+          model.scope,
+          model.logicalKey,
+          model.contentHash,
+        )
+        if (existing !== null && existing !== model.id) throw new PlatformError('REVISION_CONFLICT')
+        if (existing === null)
+          await tx.publications.insertModelRevision(
+            model,
+            approval!.approverId ?? publisher.userId,
+            context.now,
+          )
+      }
+      for (const alias of prepared.modelIdentity.newAliases) {
+        const existing = await tx.publications.findModelAlias(alias, alias.modelRevisionId)
+        if (existing !== null && existing.id !== alias.id)
+          throw new PlatformError('REVISION_CONFLICT')
+        if (existing === null)
+          await tx.publications.insertModelAlias(
+            alias,
+            approval!.approverId ?? publisher.userId,
+            context.now,
+          )
+      }
+    }
     await tx.publications.insertRelease({
       releaseId: prepared.releaseId,
       scope: header.scope,
@@ -259,6 +305,9 @@ export class PublishCatalogRelease {
       items: prepared.items,
       publishedBy: publisher,
       publishedAt: context.now,
+      ...(prepared.modelIdentity.models.length === 0
+        ? {}
+        : { modelIdentity: prepared.modelIdentity }),
     })
     await tx.publications.moveHead(
       header.scope,
