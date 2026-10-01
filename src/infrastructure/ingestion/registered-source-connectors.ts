@@ -39,6 +39,7 @@ import { XaiModelsConnector } from './official/xai-models-connector'
 import { OpenRouterConnector } from './openrouter/openrouter-connector'
 import { sourceEndpointOf } from './source-registry'
 import { ModelsDevFeed } from './aggregators/models-dev-feed'
+import { EpochPerformanceSourceConnector } from './epoch/source-connector'
 
 /** 예약 수집의 출처 그룹이다. 그룹마다 예약 작업 1개가 실행한다(2D 7-4). */
 export type SourceGroup =
@@ -50,7 +51,7 @@ export type SourceGroup =
  */
 export interface RegisteredConnector {
   readonly connectorType: string
-  readonly kind: 'model' | 'price' | 'throughput' | 'fx'
+  readonly kind: 'model' | 'model_performance' | 'price' | 'throughput' | 'fx'
   readonly group: SourceGroup
   readonly transport: 'http' | 'sdk'
 }
@@ -66,6 +67,13 @@ const http = (client: SourceHttpClient | null): SourceHttpClient => {
 
 /** 수집 출처 등록부다. 커넥터 종류, 출처 그룹, 요청 방식, 생성 함수를 이 목록 1곳에서 관리한다. */
 const ENTRIES: readonly ConnectorEntry[] = Object.freeze([
+  {
+    connectorType: 'epoch-model-performance',
+    kind: 'model_performance',
+    group: 'benchmarks',
+    transport: 'http',
+    create: (client) => new EpochPerformanceSourceConnector(http(client)),
+  },
   {
     connectorType: 'models-dev-api',
     kind: 'model',

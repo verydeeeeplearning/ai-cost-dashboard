@@ -29,6 +29,7 @@ const MAX_DEDUP_KEY_LENGTH = 200
 /** 자동 수집하는 출처 종류다. 모델 발견(DW2), 가격(2C 4), 공개 벤치마크 성능(2C 5), 환율(2C 6)이다. */
 const COLLECTABLE_KINDS: readonly CatalogSourceRecord['kind'][] = [
   'model',
+  'model_performance',
   'price',
   'throughput',
   'fx',

@@ -1,4 +1,5 @@
 import type { Decimal } from '@/domain/value-objects/decimal'
+import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
 
 /**
  * 모델 성능 스냅숏이 제공하는 지표다. eci는 Epoch Capabilities Index(여러 벤치마크를 하나의 척도로 합친 지수)이고,
@@ -31,6 +32,7 @@ export type ModelPerformanceSubject =
 
 /** 지표 값이다. low와 high는 신뢰 구간이며, ECI에만 있다. */
 export interface ModelPerformanceScore {
+  readonly conditions?: Readonly<Record<string, string>>
   readonly metric: ModelPerformanceMetricId
   readonly value: Decimal
   readonly low?: Decimal
@@ -44,7 +46,9 @@ export interface ModelPerformanceRecord {
   readonly organization: string
   /** 출처의 가중치 공개 구분이다. 예를 들어 Open weights, Closed weights다. */
   readonly accessibility: string
-  readonly releaseDate: string
+  readonly releaseDate: string | null
+  readonly modelRevisionId?: string
+  readonly modelAliasId?: string
   readonly scores: readonly ModelPerformanceScore[]
 }
 
@@ -59,6 +63,11 @@ export interface ModelPerformanceExclusion {
 
 /** 성능 자료의 출처다. 화면은 citation과 license로 출처 표시 의무(CC BY 4.0)를 이행한다. */
 export interface ModelPerformanceSource {
+  readonly key?: string
+  readonly sourceId?: string
+  readonly scope?: ReferenceScope
+  readonly parserVersion?: string
+  readonly rawHash?: string
   readonly name: string
   readonly title: string
   readonly url: string
@@ -70,6 +79,8 @@ export interface ModelPerformanceSource {
 }
 
 export interface ModelPerformanceSnapshot {
+  readonly schemaVersion?: 2
+  readonly contentHash?: string
   readonly snapshotId: string
   readonly source: ModelPerformanceSource
   readonly metrics: readonly ModelPerformanceMetric[]

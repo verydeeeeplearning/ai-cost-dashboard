@@ -33,6 +33,78 @@ function setup(connector: FakeConnector, clock = new ManualClock(), budgetMs = 2
 }
 
 describe('수집 실행과 페이지 체크포인트(2C 4-5, UC17)', () => {
+  it('성능 행을 가격과 별도로 저장하고 고정 모델·대응·원문 해시를 연결한다', async () => {
+    const response = {
+      ...page(null, null, 0),
+      modelPerformanceRows: [
+        {
+          providerModelId: 'New Model',
+          channel: 'epoch',
+          region: null,
+          location: 'benchmark.csv[0]',
+          payload: {
+            name: 'New Model',
+            scores: [{ metric: 'gpqa_diamond', value: '0.8', conditions: { model_version: 'v1' } }],
+          },
+        },
+      ],
+    }
+    const { store, executor } = setup(new FakeConnector({ first: response }))
+    store.modelMappings = [
+      {
+        sourceId: SOURCE.id,
+        providerModelId: 'New Model',
+        channel: 'epoch',
+        region: null,
+        modelId: 'new-model',
+        modelRevisionId: 'model-revision',
+        aliasId: 'model-alias',
+      },
+    ]
+    store.runs.set('run-1', { ...store.run(), modelMappingReleaseId: 'fixed-model-release' })
+    const result = await executor.execute(CONTEXT, 'run-1')
+    expect(result.recordCount).toBe(1)
+    expect(store.candidates[0]).toMatchObject({
+      kind: 'model_performance',
+      state: 'pending',
+      payload: {
+        modelId: 'new-model',
+        modelRevisionId: 'model-revision',
+        modelAliasId: 'model-alias',
+        rawHash: expect.any(String),
+        parserVersion: 'fake/1',
+        scores: [{ metric: 'gpqa_diamond', value: '0.8', conditions: { model_version: 'v1' } }],
+      },
+    })
+    expect(store.candidates[0]!.issues).toEqual([])
+  })
+
+  it('미대응 성능과 잘못된 점수도 원문과 보류 사유를 유지하고 현재 자료를 바꾸지 않는다', async () => {
+    const response = {
+      ...page(null, null, 0),
+      modelPerformanceRows: [
+        {
+          providerModelId: 'Unknown Model',
+          channel: 'epoch',
+          region: null,
+          location: 'benchmark.csv[0]',
+          payload: {
+            name: 'Unknown Model',
+            scores: [{ metric: 'gpqa_diamond', value: '1.2', conditions: {} }],
+          },
+        },
+      ],
+    }
+    const { store, executor } = setup(new FakeConnector({ first: response }))
+    await executor.execute(CONTEXT, 'run-1')
+    expect(store.candidates[0]).toMatchObject({
+      kind: 'model_performance',
+      payload: { modelId: null },
+    })
+    expect(store.candidates[0]!.issues.map(({ code }) => code)).toEqual(
+      expect.arrayContaining(['MODEL_UNRESOLVED', 'MODEL_PERFORMANCE_INVALID']),
+    )
+  })
   it('페이지 커서가 끝나도 모델 목록이 일부면 후보를 보존하고 전체 수집 성공으로 표시하지 않는다', async () => {
     const response = {
       ...page(null, null, 0),

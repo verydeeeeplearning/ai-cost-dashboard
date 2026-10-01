@@ -23,6 +23,67 @@ describe('저장한 무료 원문에서 HTTP·DB까지 연결한 신규 모델 �
   })
   afterEach(async () => f.database.close())
 
+  it('Epoch ZIP에서 모델 발견과 성능 후보를 각각 저장하고 가격 포인터를 변경하지 않는다', async () => {
+    const bytes = readFileSync('test/support/epoch/benchmark-data-sample.zip')
+    const sourceId = randomUUID()
+    await f.database.client.query(
+      `insert into catalog_sources (id,kind,scope_key,connector_type,parser_version,enabled,freshness_hours)
+      values ($1,'model_performance','public','epoch-model-performance','epoch-model-performance/1',true,24)`,
+      [sourceId],
+    )
+    const before = (
+      await f.database.client.query(
+        'select current_release_id,generation from catalog_release_heads',
+      )
+    ).rows
+    const routes = createIngestionRoutes({
+      ...f.deps,
+      clock: new ManualClock(HTTP_NOW.getTime()),
+      cron: { secret: null, production: false, enabled: false },
+      connectors: new RegisteredSourceConnectors({
+        lookup: async () => ['93.184.216.34'],
+        now: () => HTTP_NOW,
+        fetch: async () =>
+          new Response(new Uint8Array(bytes), {
+            status: 200,
+            headers: { 'content-type': 'application/zip' },
+          }),
+      }),
+    })
+    const result = await callRoute(
+      routes.I2,
+      f.request('/api/ingestion/runs', 'POST', { sourceId }),
+    )
+    expect(result.status).toBe(201)
+    const runId = (result.body as { runId: string }).runId
+    const candidates = await new DrizzleIngestionRepository(f.database.db).listCandidates(runId)
+    expect(candidates.some((row) => row.kind === 'model')).toBe(true)
+    const performance = candidates.filter((row) => row.kind === 'model_performance')
+    expect(performance.length).toBeGreaterThan(0)
+    expect(
+      performance.every((row) => row.issues.some(({ code }) => code === 'MODEL_UNRESOLVED')),
+    ).toBe(true)
+    expect(
+      performance.every(
+        (row) => row.payload.rawHash === createHash('sha256').update(bytes).digest('hex'),
+      ),
+    ).toBe(true)
+    const raw = (
+      await f.database.client.query<{ raw_bytes: Uint8Array }>(
+        'select raw_bytes from source_evidence where run_id=$1',
+        [runId],
+      )
+    ).rows[0]!
+    expect(Buffer.from(raw.raw_bytes)).toEqual(bytes)
+    expect(
+      (
+        await f.database.client.query(
+          'select current_release_id,generation from catalog_release_heads',
+        )
+      ).rows,
+    ).toEqual(before)
+  })
+
   it.each([
     [
       'openrouter-models',

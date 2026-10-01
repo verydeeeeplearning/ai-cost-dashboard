@@ -6,6 +6,7 @@ import { contentHash } from '@/application/platform/catalog/content-hash'
 import { normalizeBenchmarkRows } from '@/application/platform/catalog/normalize-benchmark-rows'
 import { normalizeFxRows } from '@/application/platform/catalog/normalize-fx-rows'
 import { normalizeModelRows } from '@/application/platform/catalog/normalize-model-rows'
+import { normalizeModelPerformanceRows } from '@/application/platform/catalog/normalize-model-performance-rows'
 import {
   normalizeMappedPriceRow,
   MODEL_PRICE_DIMENSIONS,
@@ -171,13 +172,14 @@ export class ExecuteSourceRun {
       if (
         mappings === undefined &&
         ((page.modelRows?.length ?? 0) > 0 ||
+          (page.modelPerformanceRows?.length ?? 0) > 0 ||
           page.rows.some(({ values }) => MODEL_PRICE_DIMENSIONS.includes(values.dimension)))
       )
         mappings = await unitOfWork.run((tx) =>
           tx.ingestion.modelMappings(run.sourceId, run.modelMappingReleaseId ?? null, readContext),
         )
-      const prepared = await this.prepare(page, run, mappings ?? [])
       const rawHash = await this.dependencies.hasher.sha256HexOfBytes(page.evidence.bytes)
+      const prepared = await this.prepare(page, run, mappings ?? [], rawHash)
       const next: RunCheckpoint = {
         cursor: page.nextCursor,
         pageCount: checkpoint.pageCount + 1,
@@ -289,8 +291,10 @@ export class ExecuteSourceRun {
     page: SourcePage,
     run: IngestionRunRecord,
     mappings: readonly PublishedModelMapping[],
+    rawHash: string,
   ): Promise<readonly PreparedCandidate[]> {
     const normalized = [
+      ...normalizeModelPerformanceRows(page.modelPerformanceRows ?? [], run, mappings, rawHash),
       ...normalizeModelRows(
         page.modelRows ?? [],
         run.sourceId,
@@ -335,10 +339,11 @@ export class ExecuteSourceRun {
         candidate.kind === 'fx' && candidate.issues.every(({ severity }) => severity !== 'blocking')
       prepared.push({
         ...candidate,
-        ...(candidate.kind === 'model'
+        ...(candidate.kind === 'model' || candidate.kind === 'model_performance'
           ? {
               logicalKey:
-                'model:' +
+                candidate.kind +
+                ':' +
                 (await contentHash({ identity: candidate.logicalKey }, this.dependencies.hasher)),
             }
           : {}),

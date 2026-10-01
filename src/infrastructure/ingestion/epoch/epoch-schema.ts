@@ -24,6 +24,14 @@ export const eciRowSchema = z
     Organization: z.string(),
     'Accessibility group': z.string(),
   })
+  .superRefine((row, context) => {
+    if ((row.eci_ci_low === undefined) !== (row.eci_ci_high === undefined))
+      context.addIssue({
+        code: 'custom',
+        path: ['eci_ci_low'],
+        message: '신뢰 구간은 하한과 상한을 함께 기록해야 한다',
+      })
+  })
   .transform((row) => ({
     model: row.Model,
     displayName: row['Display name'],
@@ -40,11 +48,19 @@ export const eciRowSchema = z
 /** epoch_capabilities_index/processed_data_for_eci.csv의 행이다. 모델 이름은 ECI 표와 같은 Model 열을 사용한다. */
 export const benchmarkRowSchema = z
   .object({ Model: nonEmpty, benchmark: nonEmpty, performance: numberText })
+  .catchall(z.string())
   .transform((row) => ({
     model: row.Model,
     benchmark: row.benchmark,
     performance: row.performance,
+    conditions: Object.fromEntries(
+      Object.entries(row).filter(
+        ([key, value]) => !['Model', 'benchmark', 'performance'].includes(key) && value !== '',
+      ),
+    ),
   }))
 
 export type EpochEciRow = z.output<typeof eciRowSchema>
-export type EpochBenchmarkRow = z.output<typeof benchmarkRowSchema>
+export type EpochBenchmarkRow = Omit<z.output<typeof benchmarkRowSchema>, 'conditions'> & {
+  readonly conditions?: Readonly<Record<string, string>>
+}

@@ -6,9 +6,20 @@ import type {
 import { DECIMAL_SCALE } from '@/domain/value-objects/decimal'
 import type {
   ModelMappingDocument,
-  ModelPerformanceSnapshotDocument,
+  LegacyModelPerformanceSnapshotDocument,
 } from '@/infrastructure/reference-data/model-performance-snapshot-schema'
 import type { EpochBenchmarkData, EpochEciRow } from './connector'
+import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
+import type { PublishedModelMapping } from '@/application/platform/ports/ingestion'
+import { resolveProviderModel } from '@/domain/platform/catalog/model-mapping'
+import { PlatformDomainError } from '@/domain/platform/platform-error'
+import { canonicalJson } from '@/application/mappers/canonical-json'
+import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
+import {
+  versionedModelPerformanceSnapshotSchema,
+  type ModelPerformanceContentDocument,
+  type VersionedModelPerformanceSnapshotDocument,
+} from '@/infrastructure/reference-data/model-performance-snapshot-schema'
 
 /** Epoch AI가 지정한 출처 표시 문구다(benchmark_data.zip의 README.md). */
 export const EPOCH_CITATION =
@@ -45,7 +56,7 @@ interface MappedSubject {
 export function buildModelPerformanceSnapshot(
   data: EpochBenchmarkData,
   mapping: ModelMappingDocument,
-): ModelPerformanceSnapshotDocument {
+): LegacyModelPerformanceSnapshotDocument {
   const retrievedAt = data.request.retrievedAt.slice(0, 10)
   const eciByModel = new Map(data.eci.map((row) => [row.model, row]))
   const subjects: MappedSubject[] = [
@@ -59,8 +70,8 @@ export function buildModelPerformanceSnapshot(
       epochModel,
     })),
   ]
-  const models: ModelPerformanceSnapshotDocument['models'] = []
-  const excluded: ModelPerformanceSnapshotDocument['excluded'] = []
+  const models: LegacyModelPerformanceSnapshotDocument['models'] = []
+  const excluded: LegacyModelPerformanceSnapshotDocument['excluded'] = []
   for (const { subject, epochModel, note } of subjects) {
     const row = epochModel === null ? undefined : eciByModel.get(epochModel)
     if (epochModel === null) {
@@ -100,29 +111,144 @@ export function buildModelPerformanceSnapshot(
 function scoresOf(
   row: EpochEciRow,
   data: EpochBenchmarkData,
-): ModelPerformanceSnapshotDocument['models'][number]['scores'] {
-  const performance = new Map(
-    data.benchmarks
-      .filter(({ model }) => model === row.model)
-      .map(({ benchmark, performance: value }) => [benchmark, value]),
-  )
-  const scores: { metric: ModelPerformanceMetricId; value: string; low?: string; high?: string }[] =
-    [
-      {
-        metric: 'eci',
-        value: toDecimalText(row.eci),
-        ...(row.eciLow === undefined || row.eciHigh === undefined
-          ? {}
-          : { low: toDecimalText(row.eciLow), high: toDecimalText(row.eciHigh) }),
-      },
-    ]
+): LegacyModelPerformanceSnapshotDocument['models'][number]['scores'] {
+  return epochScoresOf(row.model, data).map(({ metric, value, low, high }) => ({
+    metric,
+    value,
+    ...(low === undefined || high === undefined ? {} : { low, high }),
+  }))
+}
+
+/** ECI 여부와 무관하게 지표를 각각 읽는다. 다른 조건의 중복 값을 임의로 선택하지 않는다. */
+export function epochScoresOf(model: string, data: EpochBenchmarkData) {
+  const eciRows = data.eci.filter((row) => row.model === model)
+  if (eciRows.length > 1) throw new Error('같은 원문 모델의 ECI 행이 중복되었다.')
+  const row = eciRows[0]
+  const scores: {
+    metric: ModelPerformanceMetricId
+    value: string
+    low?: string
+    high?: string
+    conditions: Record<string, string>
+  }[] = []
+  if (row !== undefined) {
+    if ((row.eciLow === undefined) !== (row.eciHigh === undefined))
+      throw new Error('ECI 신뢰 구간을 함께 확인해야 한다.')
+    scores.push({
+      metric: 'eci',
+      value: toDecimalText(row.eci),
+      conditions: {},
+      ...(row.eciLow === undefined
+        ? {}
+        : { low: toDecimalText(row.eciLow), high: toDecimalText(row.eciHigh!) }),
+    })
+  }
   for (const { id, benchmark } of METRICS) {
-    const value = benchmark === undefined ? undefined : performance.get(benchmark)
-    if (value !== undefined) {
-      scores.push({ metric: id, value: toDecimalText(value) })
-    }
+    if (benchmark === undefined) continue
+    const rows = data.benchmarks.filter(
+      (item) => item.model === model && item.benchmark === benchmark,
+    )
+    const values = new Map(
+      rows.map((item) => {
+        const score = {
+          metric: id,
+          value: toDecimalText(item.performance),
+          conditions: item.conditions ?? {},
+        }
+        return [canonicalJson(score), score] as const
+      }),
+    )
+    if (values.size > 1) throw new Error('같은 지표의 평가 조건이나 점수가 다르다.')
+    if (values.size === 1) scores.push([...values.values()][0]!)
   }
   return scores
+}
+
+export interface EpochSnapshotSettings {
+  readonly sourceId: string
+  readonly scope: ReferenceScope
+  readonly parserVersion: string
+  readonly mappings: readonly PublishedModelMapping[]
+}
+
+/** 승인한 고정 대응과 원문·파서·지표로 신규 형식 2를 만든다. 조회 시각은 내용 해시에서 제외한다. */
+export async function buildVersionedModelPerformanceSnapshot(
+  data: EpochBenchmarkData,
+  settings: EpochSnapshotSettings,
+): Promise<VersionedModelPerformanceSnapshotDocument> {
+  if (settings.mappings.some((mapping) => mapping.sourceId !== settings.sourceId))
+    throw new Error('다른 출처의 대응을 사용할 수 없다.')
+  const models: ModelPerformanceContentDocument['models'] = []
+  const sourceExclusions: ModelPerformanceContentDocument['sourceExclusions'] = []
+  const names = [
+    ...new Set([...data.eci.map((row) => row.model), ...data.benchmarks.map((row) => row.model)]),
+  ].sort()
+  for (const name of names) {
+    let modelId: string
+    try {
+      modelId = resolveProviderModel(
+        { sourceId: settings.sourceId, providerModelId: name, channel: 'epoch', region: null },
+        settings.mappings,
+      )
+    } catch (error) {
+      if (!(error instanceof PlatformDomainError) || error.code !== 'MODEL_UNRESOLVED') throw error
+      sourceExclusions.push({ providerModelId: name, reason: 'not_mapped' })
+      continue
+    }
+    const mapping = settings.mappings.find(
+      (item) => item.providerModelId === name && item.channel === 'epoch' && item.region === null,
+    )!
+    const scores = epochScoresOf(name, data)
+    if (scores.length === 0) {
+      sourceExclusions.push({ providerModelId: name, reason: 'metrics_missing' })
+      continue
+    }
+    const row = data.eci.find((item) => item.model === name)
+    models.push({
+      subject: { kind: 'catalog', catalogModelId: modelId },
+      sourceModel: name,
+      organization: row?.organization ?? '',
+      accessibility: row?.accessibility ?? '',
+      releaseDate: row?.releaseDate ?? null,
+      modelRevisionId: mapping.modelRevisionId,
+      modelAliasId: mapping.aliasId,
+      providerModelId: name,
+      channel: 'epoch',
+      region: null,
+      scores,
+    })
+  }
+  const content: ModelPerformanceContentDocument = {
+    schemaVersion: 2,
+    source: {
+      key: 'epoch',
+      sourceId: settings.sourceId,
+      scope: settings.scope,
+      parserVersion: settings.parserVersion,
+      rawHash: data.request.sha256,
+      name: 'Epoch AI',
+      title: 'Capabilities & benchmarking',
+      url: 'https://epoch.ai/benchmarks',
+      license: 'CC BY 4.0',
+      licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+      citation: EPOCH_CITATION,
+    },
+    metrics: METRICS.map(({ id, name, kind }) => ({ id, name, kind })),
+    models,
+    excluded: [],
+    sourceExclusions,
+  }
+  const contentHash = await new Sha256Hasher().sha256Hex(canonicalJson(content))
+  return versionedModelPerformanceSnapshotSchema.parse({
+    ...content,
+    contentHash,
+    snapshotId: 'mperf-epoch-' + contentHash,
+    source: {
+      ...content.source,
+      retrievedAt: data.request.retrievedAt.slice(0, 10),
+      request: data.request,
+    },
+  })
 }
 
 /**

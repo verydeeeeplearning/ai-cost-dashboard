@@ -98,30 +98,48 @@ export class EpochBenchmarkConnector {
 
   async getBenchmarkData(): Promise<EpochBenchmarkData> {
     const { status, archive } = await this.download()
+    return EpochBenchmarkConnector.parseArchive(archive, this.url, status, this.now())
+  }
+
+  /** CLI와 등록 출처 수집에서 같은 ZIP·CSV 검증을 사용한다. */
+  static parseArchive(
+    archive: Uint8Array,
+    url: string,
+    status: number,
+    observedAt: Date,
+  ): EpochBenchmarkData {
+    if (archive.byteLength > MAX_ARCHIVE_BYTES)
+      throw new EpochRequestError('원문 보관 한도를 초과했다.', url)
     let entries: ReadonlyMap<string, string>
     try {
       entries = readZipEntries(archive, [ECI_ENTRY, BENCHMARK_ENTRY])
     } catch (error) {
       if (error instanceof ZipFormatError) {
-        throw new EpochRequestError(`압축 파일을 읽을 수 없다: ${error.message}`, this.url)
+        throw new EpochRequestError(`압축 파일을 읽을 수 없다: ${error.message}`, url)
       }
       throw error
     }
-    const eci = this.parse(ECI_ENTRY, entries.get(ECI_ENTRY) ?? '', eciRowSchema)
-    const benchmarks = this.parse(
+    const eci = EpochBenchmarkConnector.parse(
+      ECI_ENTRY,
+      entries.get(ECI_ENTRY) ?? '',
+      eciRowSchema,
+      url,
+    )
+    const benchmarks = EpochBenchmarkConnector.parse(
       BENCHMARK_ENTRY,
       entries.get(BENCHMARK_ENTRY) ?? '',
       benchmarkRowSchema,
+      url,
     )
     return Object.freeze({
       archive,
       eci,
       benchmarks,
       request: Object.freeze({
-        url: this.url,
+        url,
         status,
         bytes: archive.length,
-        retrievedAt: this.now().toISOString(),
+        retrievedAt: observedAt.toISOString(),
         sha256: createHash('sha256').update(archive).digest('hex'),
         rows: Object.freeze({ eci: eci.length, benchmarks: benchmarks.length }),
       }),
@@ -153,13 +171,13 @@ export class EpochBenchmarkConnector {
     return { status: response.status, archive }
   }
 
-  private parse<T>(entry: string, text: string, schema: z.ZodType<T>): T[] {
+  private static parse<T>(entry: string, text: string, schema: z.ZodType<T>, url: string): T[] {
     const file = entry.split('/').at(-1) ?? entry
     let records: Record<string, string>[]
     try {
       records = parseCsvRecords(text)
     } catch (error) {
-      throw new EpochSchemaError('CSV를 읽을 수 없다.', this.url, [
+      throw new EpochSchemaError('CSV를 읽을 수 없다.', url, [
         { path: file, message: error instanceof Error ? error.message : String(error) },
       ])
     }
@@ -167,7 +185,7 @@ export class EpochBenchmarkConnector {
     if (!parsed.success) {
       throw new EpochSchemaError(
         'CSV가 스키마와 다르다.',
-        this.url,
+        url,
         parsed.error.issues.map((issue) => ({
           path: [file, ...issue.path.map(String)].join('.'),
           message: issue.message,

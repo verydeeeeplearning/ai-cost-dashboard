@@ -86,6 +86,10 @@ export const INFERENCEX_HARDWARE: readonly string[] = Object.freeze([
  * 파일에서만 정한다. 따라서 DB 행, 사용자 입력, 외부 응답은 요청 주소나 서버 환경 변수를 선택하지 못한다.
  */
 const SOURCE_ENDPOINTS: Readonly<Record<string, SourceEndpoint>> = Object.freeze({
+  'epoch-model-performance': Object.freeze({
+    origin: 'https://epoch.ai',
+    pathPrefixes: Object.freeze(['/data/benchmark_data.zip']),
+  }),
   'openrouter-models': Object.freeze({
     origin: 'https://openrouter.ai',
     pathPrefixes: Object.freeze(['/api/v1/models']),
@@ -192,7 +196,7 @@ const SOURCE_ENDPOINTS: Readonly<Record<string, SourceEndpoint>> = Object.freeze
     origin: 'https://cloud.google.com',
     pathPrefixes: Object.freeze(['/products/compute/pricing/accelerator-optimized']),
     // 가격 페이지가 약 6MB이므로 기본 한도(5MiB) 대신 8MiB를 적용한다.
-    maxBytes: MODELS_DEV_EVIDENCE_MAX_BYTES,
+    maxBytes: 8 * 1024 * 1024,
   }),
   'inferencex-benchmarks': Object.freeze({
     origin: INFERENCEX_ORIGIN,
@@ -208,7 +212,7 @@ const SOURCE_ENDPOINTS: Readonly<Record<string, SourceEndpoint>> = Object.freeze
     origin: 'https://models.dev',
     pathPrefixes: Object.freeze(['/api.json']),
     // 응답이 약 5.3MB이므로 기본 한도(5MiB) 대신 8MiB를 적용한다.
-    maxBytes: 8 * 1024 * 1024,
+    maxBytes: MODELS_DEV_EVIDENCE_MAX_BYTES,
   }),
   'litellm-prices': Object.freeze({
     origin: 'https://raw.githubusercontent.com',

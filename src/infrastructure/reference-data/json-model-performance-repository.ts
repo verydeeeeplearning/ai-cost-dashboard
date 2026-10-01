@@ -5,6 +5,9 @@ import type { ModelPerformanceSnapshot } from '@/application/reference-data/mode
 import { Decimal } from '@/domain/value-objects/decimal'
 import type { SnapshotLoaders } from './json-benchmark-repository'
 import { modelPerformanceSnapshotSchema } from './model-performance-snapshot-schema'
+import { canonicalJson } from '@/application/mappers/canonical-json'
+import { modelPerformanceContentOf } from '@/application/reference-data/model-performance-content'
+import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 
 /**
  * 저장소에 포함한 모델 성능 스냅숏 JSON을 제공한다. 처음 읽을 때 구조, 점수 범위, 신뢰 구간, 대상 중복을 검사하고,
@@ -70,6 +73,12 @@ async function readSnapshot(
     )
   }
   const { source, metrics, models, excluded } = parsed.data
+  if (
+    parsed.data.schemaVersion === 2 &&
+    (await new Sha256Hasher().sha256Hex(canonicalJson(modelPerformanceContentOf(parsed.data)))) !==
+      parsed.data.contentHash
+  )
+    throw new ApplicationError('REFERENCE_DATA_INVALID', '모델 성능의 정규 내용 해시가 다르다.')
   if (parsed.data.snapshotId !== snapshotId) {
     throw new ApplicationError(
       'REFERENCE_DATA_INVALID',
@@ -77,8 +86,20 @@ async function readSnapshot(
     )
   }
   return deepFreeze({
+    ...(parsed.data.schemaVersion === 2
+      ? { schemaVersion: 2 as const, contentHash: parsed.data.contentHash }
+      : {}),
     snapshotId,
     source: {
+      ...(parsed.data.schemaVersion === 2
+        ? {
+            key: parsed.data.source.key,
+            sourceId: parsed.data.source.sourceId,
+            scope: parsed.data.source.scope,
+            parserVersion: parsed.data.source.parserVersion,
+            rawHash: parsed.data.source.rawHash,
+          }
+        : {}),
       name: source.name,
       title: source.title,
       url: source.url,
@@ -90,12 +111,13 @@ async function readSnapshot(
     metrics,
     models: models.map((model) => ({
       ...model,
-      scores: model.scores.map(({ metric, value, low, high }) => ({
-        metric,
-        value: Decimal.parse(value),
-        ...(low === undefined || high === undefined
+      scores: model.scores.map((score) => ({
+        ...('conditions' in score ? { conditions: score.conditions } : {}),
+        metric: score.metric,
+        value: Decimal.parse(score.value),
+        ...(score.low === undefined || score.high === undefined
           ? {}
-          : { low: Decimal.parse(low), high: Decimal.parse(high) }),
+          : { low: Decimal.parse(score.low), high: Decimal.parse(score.high) }),
       })),
     })),
     excluded,
