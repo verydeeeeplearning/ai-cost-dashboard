@@ -14,6 +14,15 @@ const identity: ProviderModelIdentity = {
 const mapping: ProviderModelMapping = { ...identity, modelId: 'gpt-4-1' }
 
 describe('출처별 정확한 모델 대응', () => {
+  it('같은 모델 ID라도 서로 다른 고정 개정을 가리키면 모호한 대응으로 보류한다', () => {
+    expect(() =>
+      resolveProviderModel(identity, [
+        { ...mapping, modelRevisionId: 'model-revision-1' },
+        { ...mapping, modelRevisionId: 'model-revision-2' },
+      ]),
+    ).toThrow(expect.objectContaining({ code: 'MODEL_AMBIGUOUS' }))
+  })
+
   it('공급업체의 전체 ID와 출처·채널·리전이 일치한 모델만 반환한다', () => {
     expect(resolveProviderModel(identity, [mapping])).toBe('gpt-4-1')
   })

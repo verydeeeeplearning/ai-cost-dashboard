@@ -1,7 +1,7 @@
 # 최신 모델 기반 의사결정 흐름 구현 인수인계
 
 - 작성일: 2026-10-01, 한국 시간이다.
-- 상태: 2026-10-01 사용자 요청으로 구현을 시작했고, DW1-1·DW1-2의 모델 목록 형식 3·미확인 값 처리·신규 모델/공급 대안 변경 계약과 구형 회귀를 확인했다. 다음 작업은 DW1-3이며, 현재 진행과 검증은 실행 계획 16절을 따른다.
+- 상태: 2026-10-01 사용자 요청으로 구현을 시작했다. DW1-1·DW1-2를 커밋했고, DW1-3a의 고정 대응 읽기·수집 적용·manifest 형식 2·DB 계약을 검증했다. 다음 작업은 DW1-3b의 대응 등록·검토 입력이며, 현재 진행과 검증은 실행 계획 16절을 따른다.
 - 실행 계획 원본: [PLAN_decision-workflow.md](plans/PLAN_decision-workflow.md)다.
 - 제품 계약: [DESIGN.md](../DESIGN.md), [상세 설계](design/DESIGN_decision-workflow.md)다.
 - 저장소 기준: `C:\Users\aquap\Desktop\AI Cost Dashboard`, main `ea2d2b6`이다.

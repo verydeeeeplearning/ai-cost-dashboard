@@ -15,6 +15,7 @@ import { validateModelCatalogPrices } from '@/application/reference-data/validat
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { parseReferenceRelease } from '@/infrastructure/reference-data/json-reference-data-repository'
 import { JsonModelCatalogRepository } from '@/infrastructure/reference-data/json-model-catalog-repository'
+import { catalogManifestSchema } from '@/infrastructure/reference-data/catalog-manifest-schema'
 import type { SqlExecutor } from '@/infrastructure/db/database-health'
 import { catalogActorIsActive, catalogScopeFilter, catalogScopeKey } from './catalog-scope'
 import { decodePageCursor, encodePageCursor } from './page-cursor'
@@ -176,6 +177,8 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
     const fail = () => {
       throw new PlatformError('INTEGRITY_VIOLATION', '발행 원문과 항목 참조가 다르다.')
     }
+    const parsedManifest = catalogManifestSchema.safeParse(row.manifest)
+    if (!parsedManifest.success) fail()
     if (
       (await hash(row.content)) !== row.content_hash ||
       (await hash(row.catalog)) !== row.catalog_hash ||
@@ -204,6 +207,54 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
     const catalog = await new JsonModelCatalogRepository({
       [releaseId]: async () => row.catalog,
     }).getCatalog(releaseId)
+    if (parsedManifest.success && parsedManifest.data.schemaVersion === 2) {
+      const manifest = parsedManifest.data
+      const modelIds = new Set(manifest.modelRevisionIds)
+      for (const id of modelIds) {
+        const revision = row.revisions.find((item) => item.id === id)
+        const model = catalog.models.find((item) => item.id === revision?.payload.id)
+        if (
+          revision?.kind !== 'model' ||
+          model === undefined ||
+          canonicalJson(model) !== canonicalJson(revision.payload)
+        )
+          fail()
+      }
+      const rows = (await this.database.execute(sql`select a.*,s.scope_key as source_scope
+        from model_aliases a join catalog_sources s on s.id=a.source_id
+        where a.id in (select jsonb_array_elements_text(${JSON.stringify(manifest.modelAliasIds)}::jsonb)::uuid)`)) as {
+        rows: Record<string, unknown>[]
+      }
+      if (rows.rows.length !== manifest.modelAliasIds.length) fail()
+      for (const value of rows.rows) {
+        const alias = value as {
+          id: string
+          source_id: string
+          provider_model_id: string
+          channel: string | null
+          region: string | null
+          model_revision_id: string
+          evidence_ids: string[]
+          content_hash: string
+          source_scope: string
+        }
+        if (
+          alias.channel === null ||
+          !modelIds.has(alias.model_revision_id) ||
+          (alias.source_scope !== 'public' &&
+            alias.source_scope !== catalogScopeKey(this.context)) ||
+          (await hash({
+            sourceId: alias.source_id,
+            providerModelId: alias.provider_model_id,
+            channel: alias.channel,
+            region: alias.region,
+            modelRevisionId: alias.model_revision_id,
+            evidenceIds: alias.evidence_ids,
+          })) !== alias.content_hash
+        )
+          fail()
+      }
+    }
     validateModelCatalogPrices(release, catalog)
     if (release.publication !== undefined) {
       const publication = release.publication

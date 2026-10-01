@@ -47,6 +47,9 @@ export const ingestionRuns = pgTable(
     scheduledSlot: text('scheduled_slot'),
     dedupKey: text('dedup_key').notNull(),
     parserVersion: text('parser_version').notNull(),
+    modelMappingReleaseId: text('model_mapping_release_id').references(() => referenceReleases.id, {
+      onDelete: 'restrict',
+    }),
     status: text('status').notNull(),
     cursor: jsonb('cursor'),
     pageCount: integer('page_count').notNull().default(0),

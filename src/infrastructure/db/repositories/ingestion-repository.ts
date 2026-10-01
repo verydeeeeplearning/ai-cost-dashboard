@@ -9,7 +9,10 @@ import type {
   NewEvidence,
   RunCheckpoint,
   RunLease,
+  PublishedModelMapping,
 } from '@/application/platform/ports/ingestion'
+import type { CatalogReadContext } from '@/application/platform/ports/catalog-metadata'
+import { DbCatalogPublicationRepository } from './db-catalog-publication-repository'
 import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import type { PlatformDatabase } from './platform-database'
 
@@ -21,6 +24,7 @@ const scopeOf = (organizationId: string | null): ReferenceScope =>
   organizationId === null ? { kind: 'public' } : { kind: 'organization', organizationId }
 
 interface RunRow {
+  model_mapping_release_id: string | null
   id: string
   source_id: string
   organization_id: string | null
@@ -38,6 +42,7 @@ interface RunRow {
 }
 const runOf = (row: RunRow): IngestionRunRecord => ({
   id: row.id,
+  modelMappingReleaseId: row.model_mapping_release_id,
   sourceId: row.source_id,
   scope: scopeOf(row.organization_id),
   trigger: row.trigger,
@@ -131,6 +136,42 @@ const sourceOf = (row: SourceRow): CatalogSourceRecord => ({
 
 /** 수집 실행, 원문 근거, 후보의 DB 저장소다. 원문 바이트는 저장만 하고, 메타데이터 조회에서 읽지 않는다. */
 export class DrizzleIngestionRepository implements IngestionRepository {
+  async modelMappings(
+    sourceId: string,
+    releaseId: string | null,
+    context: CatalogReadContext,
+  ): Promise<readonly PublishedModelMapping[]> {
+    if (releaseId === null) return []
+    const data = await new DbCatalogPublicationRepository(this.database, context).readData(
+      releaseId,
+    )
+    if (data.manifest.schemaVersion !== 2) return []
+    const aliasIds = data.manifest.modelAliasIds as string[]
+    const result = await this.database
+      .execute(sql`select a.id,a.source_id,a.provider_model_id,a.channel,a.region,a.model_revision_id,r.payload->>'id' as model_id
+      from model_aliases a join reference_revisions r on r.id=a.model_revision_id
+      where a.source_id=${sourceId} and a.id in (select jsonb_array_elements_text(${JSON.stringify(aliasIds)}::jsonb)::uuid) order by a.id`)
+    return result.rows.map((value) => {
+      const row = value as {
+        id: string
+        source_id: string
+        provider_model_id: string
+        channel: string
+        region: string | null
+        model_revision_id: string
+        model_id: string
+      }
+      return {
+        aliasId: row.id,
+        sourceId: row.source_id,
+        providerModelId: row.provider_model_id,
+        channel: row.channel,
+        region: row.region,
+        modelRevisionId: row.model_revision_id,
+        modelId: row.model_id,
+      }
+    })
+  }
   constructor(private readonly database: PlatformDatabase) {}
 
   async findSource(sourceId: string): Promise<CatalogSourceRecord | null> {
@@ -233,9 +274,10 @@ export class DrizzleIngestionRepository implements IngestionRepository {
 
   async insertRun(run: Omit<IngestionRunRecord, 'createdAt' | 'finishedAt'>): Promise<void> {
     await this.database.execute(sql`insert into ingestion_runs
-      (id,source_id,scope_key,organization_id,trigger,dedup_key,parser_version,status,page_count,record_count,last_error_code,request_id,created_by)
+      (id,source_id,scope_key,organization_id,trigger,dedup_key,parser_version,status,page_count,record_count,last_error_code,request_id,created_by,model_mapping_release_id)
       values (${run.id},${run.sourceId},${scopeKeyOf(run.scope)},${organizationOf(run.scope)},${run.trigger},${run.dedupKey},
-        ${run.parserVersion},${run.status},${run.pageCount},${run.recordCount},${run.lastErrorCode},${run.requestId},${run.createdBy})`)
+        ${run.parserVersion},${run.status},${run.pageCount},${run.recordCount},${run.lastErrorCode},${run.requestId},${run.createdBy},
+        (select current_release_id from catalog_release_heads where scope_key=${scopeKeyOf(run.scope)}))`)
   }
 
   async acquireLease(runId: string, lease: RunLease, now: Date): Promise<RunCheckpoint | null> {

@@ -5,7 +5,10 @@ import { recordAuditEvent } from '@/application/platform/audit-recorder'
 import { contentHash } from '@/application/platform/catalog/content-hash'
 import { normalizeBenchmarkRows } from '@/application/platform/catalog/normalize-benchmark-rows'
 import { normalizeFxRows } from '@/application/platform/catalog/normalize-fx-rows'
-import { normalizePriceRow } from '@/application/platform/catalog/normalize-price-record'
+import {
+  normalizeMappedPriceRow,
+  MODEL_PRICE_DIMENSIONS,
+} from '@/application/platform/catalog/normalize-price-record'
 import type { IngestionRunDto } from '@/application/platform/dtos/ingestion-run'
 import type {
   FxRevisionCreator,
@@ -17,6 +20,7 @@ import type {
   IngestionRunRecord,
   RunCheckpoint,
   RunLease,
+  PublishedModelMapping,
 } from '@/application/platform/ports/ingestion'
 import {
   SourceConnectorError,
@@ -110,6 +114,17 @@ export class ExecuteSourceRun {
     const connector = connectors.connectorFor(source)
     if (connector === null || connector.parserVersion !== run.parserVersion)
       return this.finish(context, run, lease, checkpoint, 'failed', 'PARSER_CHANGED')
+    if (run.scope.kind === 'organization' && context.actor.kind !== 'user')
+      throw new PlatformError('FORBIDDEN')
+    const readContext =
+      run.scope.kind === 'public'
+        ? { kind: 'public' as const }
+        : {
+            kind: 'organization' as const,
+            organizationId: run.scope.organizationId,
+            actorUserId: context.actor.kind === 'user' ? context.actor.userId : '',
+          }
+    let mappings: readonly PublishedModelMapping[] | undefined
 
     for (;;) {
       if (this.now().getTime() + INGESTION_PAGE_RESERVE_MS > deadline)
@@ -128,7 +143,14 @@ export class ExecuteSourceRun {
           code,
         )
       }
-      const prepared = await this.prepare(page)
+      if (
+        mappings === undefined &&
+        page.rows.some(({ values }) => MODEL_PRICE_DIMENSIONS.includes(values.dimension))
+      )
+        mappings = await unitOfWork.run((tx) =>
+          tx.ingestion.modelMappings(run.sourceId, run.modelMappingReleaseId ?? null, readContext),
+        )
+      const prepared = await this.prepare(page, run, mappings ?? [])
       const rawHash = await this.dependencies.hasher.sha256HexOfBytes(page.evidence.bytes)
       const next: RunCheckpoint = {
         cursor: page.nextCursor,
@@ -235,10 +257,19 @@ export class ExecuteSourceRun {
    * 가격 행(UC46), 벤치마크 측정 행(UC27), 환율 행(UC28)을 정규화하고 내용 해시를 계산한다. 원문 위치가 없는 가격 행은
    * 행 번호를 위치로 사용한다. 환율 행의 기준일은 원문을 받은 날짜(UTC)보다 뒤일 수 없다.
    */
-  private async prepare(page: SourcePage): Promise<readonly PreparedCandidate[]> {
+  private async prepare(
+    page: SourcePage,
+    run: IngestionRunRecord,
+    mappings: readonly PublishedModelMapping[],
+  ): Promise<readonly PreparedCandidate[]> {
     const normalized = [
       ...page.rows.map((row) => {
-        const candidate = normalizePriceRow(row)
+        const candidate = normalizeMappedPriceRow(
+          row,
+          run.sourceId,
+          mappings,
+          run.modelMappingReleaseId ?? null,
+        )
         return {
           kind: 'price' as const,
           logicalKey: candidate.logicalKey,

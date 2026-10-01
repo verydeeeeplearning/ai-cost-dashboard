@@ -11,6 +11,7 @@ import {
   ManualClock,
   MemoryIngestion,
   PAGES,
+  page,
   SOURCE,
 } from '../../../../support/ingestion-fakes'
 
@@ -32,6 +33,69 @@ function setup(connector: FakeConnector, clock = new ManualClock(), budgetMs = 2
 }
 
 describe('수집 실행과 페이지 체크포인트(2C 4-5, UC17)', () => {
+  it('승인한 출처·외부 ID·채널·지역의 고정 개정을 실제 가격 후보에 적용한다', async () => {
+    const { store, executor } = setup(new FakeConnector({ first: page(null, null) }))
+    store.modelMappings = [
+      {
+        sourceId: SOURCE.id,
+        providerModelId: 'model-first[0]',
+        channel: 'fake',
+        region: null,
+        modelId: 'registered-model',
+        modelRevisionId: 'revision-1',
+        aliasId: 'alias-1',
+      },
+    ]
+    store.runs.set('run-1', { ...store.run(), modelMappingReleaseId: 'fixed-release' })
+    await executor.execute(CONTEXT, 'run-1')
+    expect(store.candidates[0]!.payload).toMatchObject({
+      modelId: 'registered-model',
+      providerModelId: 'model-first[0]',
+      modelRevisionId: 'revision-1',
+      modelAliasId: 'alias-1',
+    })
+    expect(store.candidates[0]!.issues.some(({ code }) => code === 'MODEL_UNRESOLVED')).toBe(false)
+  })
+
+  it('미대응 외부 ID는 원문과 사유를 유지하고 내부 모델로 사용하지 않는다', async () => {
+    const { store, executor } = setup(new FakeConnector({ first: page(null, null) }))
+    await executor.execute(CONTEXT, 'run-1')
+    expect(store.candidates[0]!.payload).toMatchObject({
+      modelId: '',
+      providerModelId: 'model-first[0]',
+    })
+    expect(store.candidates[0]!.issues).toContainEqual({
+      code: 'MODEL_UNRESOLVED',
+      severity: 'blocking',
+      field: 'modelId',
+    })
+  })
+
+  it('같은 모델 ID의 서로 다른 개정 대응은 후보에 모호성 사유를 보존한다', async () => {
+    const { store, executor } = setup(new FakeConnector({ first: page(null, null) }))
+    const mapping = {
+      sourceId: SOURCE.id,
+      providerModelId: 'model-first[0]',
+      channel: 'fake',
+      region: null,
+      modelId: 'registered-model',
+      modelRevisionId: 'revision-1',
+      aliasId: 'alias-1',
+    }
+    store.modelMappings = [
+      mapping,
+      { ...mapping, aliasId: 'alias-2', modelRevisionId: 'revision-2' },
+    ]
+    store.runs.set('run-1', { ...store.run(), modelMappingReleaseId: 'fixed-release' })
+    await executor.execute(CONTEXT, 'run-1')
+    expect(store.candidates[0]!.payload.modelId).toBe('')
+    expect(store.candidates[0]!.issues).toContainEqual({
+      code: 'MODEL_AMBIGUOUS',
+      severity: 'blocking',
+      field: 'modelId',
+    })
+  })
+
   it('페이지를 순서대로 수집하고, 페이지별 원문 근거·후보·커서를 확정한 뒤 completed로 종료한다', async () => {
     // Arrange
     const connector = new FakeConnector(PAGES)

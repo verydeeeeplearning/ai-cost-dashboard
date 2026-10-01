@@ -158,7 +158,7 @@ export const catalogReleaseManifests = pgTable(
     check('ck_catalog_release_manifests_hash', sql`${table.contentHash} ~ '^[a-f0-9]{64}$'`),
     check(
       'ck_catalog_release_manifests_document',
-      sql`jsonb_typeof(${table.manifest}) = 'object' and ${table.manifest} ?& array['schemaVersion','releaseHash','catalogHash','referenceRevisionIds'] and ${table.manifest}->>'schemaVersion' = '1' and jsonb_typeof(${table.manifest}->'referenceRevisionIds') = 'array'`,
+      sql`jsonb_typeof(${table.manifest}) = 'object' and ${table.manifest} ?& array['schemaVersion','releaseHash','catalogHash','referenceRevisionIds'] and jsonb_typeof(${table.manifest}->'referenceRevisionIds') = 'array' and (${table.manifest}->>'schemaVersion' = '1' or (${table.manifest}->>'schemaVersion' = '2' and ${table.manifest} ?& array['modelRevisionIds','modelAliasIds'] and jsonb_typeof(${table.manifest}->'modelRevisionIds') = 'array' and jsonb_typeof(${table.manifest}->'modelAliasIds') = 'array'))`,
     ),
   ],
 )
@@ -311,6 +311,13 @@ export const modelAliases = pgTable(
       .notNull()
       .references(() => catalogSources.id, { onDelete: 'restrict' }),
     providerModelId: text('provider_model_id').notNull(),
+    /** 기존 불변 대응에 추정 값을 입력하지 않고, 신규 대응만 조건과 원문 근거를 고정한다. */
+    channel: text('channel'),
+    region: text('region'),
+    evidenceIds: uuid('evidence_ids')
+      .array()
+      .notNull()
+      .default(sql`'{}'::uuid[]`),
     modelRevisionId: uuid('model_revision_id')
       .notNull()
       .references(() => referenceRevisions.id, { onDelete: 'restrict' }),
@@ -325,9 +332,15 @@ export const modelAliases = pgTable(
       table.sourceId,
       table.providerModelId,
       table.modelRevisionId,
+      sql`coalesce(${table.channel}, '')`,
+      sql`coalesce(${table.region}, '')`,
     ),
     index('ix_model_aliases_revision').on(table.modelRevisionId),
     check('ck_model_aliases_hash', sql`${table.contentHash} ~ '^[a-f0-9]{64}$'`),
+    check(
+      'ck_model_aliases_conditions',
+      sql`${table.channel} is null or (char_length(${table.channel}) between 1 and 200 and cardinality(${table.evidenceIds}) > 0 and (${table.region} is null or char_length(${table.region}) between 1 and 200))`,
+    ),
     check(
       'ck_model_aliases_external_id',
       sql`char_length(${table.providerModelId}) between 1 and 200`,

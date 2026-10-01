@@ -10,7 +10,9 @@ import {
   type PriceMarketInput,
 } from '@/domain/value-objects/vendor-price-key'
 import { isCurrencyCode } from '@/domain/value-objects/money'
-import type { CandidateIssue } from '@/application/platform/ports/ingestion'
+import type { CandidateIssue, PublishedModelMapping } from '@/application/platform/ports/ingestion'
+import { resolveProviderModel } from '@/domain/platform/catalog/model-mapping'
+import { PlatformDomainError } from '@/domain/platform/platform-error'
 import {
   PRICE_FILE_FIELDS,
   REQUIRED_PRICE_FILE_FIELDS,
@@ -21,6 +23,10 @@ import {
 
 /** 가격 후보의 내용이다. 문제가 없는 값은 정규 형식이고, 문제가 있는 값은 원래 문자열을 그대로 보존한다. */
 export interface PriceCandidatePayload {
+  readonly providerModelId?: string
+  readonly modelRevisionId?: string
+  readonly modelAliasId?: string
+  readonly modelMappingReleaseId?: string | null
   readonly provider: string
   readonly channel: string
   readonly modelId: string
@@ -37,6 +43,61 @@ export interface PriceCandidatePayload {
   readonly sourceRef: string | null
   /** 커넥터가 기록한 시장 차원의 원래 입력이다. 입력이 없으면 필드도 없다. */
   readonly market?: PriceMarketInput
+}
+
+/** 외부 추론 가격에만 고정 대응을 적용한다. GPU·좌석 상품과 수동 내부 ID 입력은 기존 정규화를 사용한다. */
+export const MODEL_PRICE_DIMENSIONS: readonly string[] = [
+  'input_token',
+  'output_token',
+  'cache_read',
+  'cache_write',
+  'request',
+]
+
+export function normalizeMappedPriceRow(
+  row: SourcePriceRow,
+  sourceId: string,
+  mappings: readonly PublishedModelMapping[],
+  releaseId: string | null,
+): NormalizedPriceCandidate {
+  const candidate = normalizePriceRow(row)
+  if (!MODEL_PRICE_DIMENSIONS.includes(candidate.payload.dimension)) return candidate
+  const providerModelId = candidate.payload.modelId
+  const identity = {
+    sourceId,
+    providerModelId,
+    channel: candidate.payload.channel,
+    region: candidate.payload.region,
+  }
+  const matching = mappings.filter(
+    (mapping) =>
+      mapping.sourceId === identity.sourceId &&
+      mapping.providerModelId === identity.providerModelId &&
+      mapping.channel === identity.channel &&
+      mapping.region === identity.region,
+  )
+  const original = { providerModelId, modelMappingReleaseId: releaseId }
+  try {
+    const modelId = resolveProviderModel(identity, matching)
+    const mapping = matching[0]!
+    return {
+      ...candidate,
+      payload: {
+        ...candidate.payload,
+        ...original,
+        modelId,
+        modelRevisionId: mapping.modelRevisionId,
+        modelAliasId: mapping.aliasId,
+      },
+    }
+  } catch (error) {
+    if (!(error instanceof PlatformDomainError)) throw error
+    return {
+      ...candidate,
+      payload: { ...candidate.payload, ...original, modelId: '' },
+      issues: [...candidate.issues, { code: error.code, severity: 'blocking', field: 'modelId' }],
+    }
+  }
 }
 
 export interface NormalizedPriceCandidate {

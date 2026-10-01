@@ -1,4 +1,11 @@
 import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
+import type { ProviderModelMapping } from '@/domain/platform/catalog/model-mapping'
+import type { CatalogReadContext } from './catalog-metadata'
+
+export interface PublishedModelMapping extends ProviderModelMapping {
+  readonly aliasId: string
+  readonly modelRevisionId: string
+}
 
 /** 수집 실행의 시작 방식이다. manual_import는 가격 관리자가 올린 파일이다. */
 export type IngestionTrigger = 'manual_import' | 'manual' | 'schedule' | 'resume'
@@ -33,6 +40,8 @@ export interface CatalogSourceSummary extends CatalogSourceRecord {
 }
 
 export interface IngestionRunRecord {
+  /** 실행을 만들 때 고정한 대응 릴리스다. 없으면 현재 대응으로 자동 대체하지 않는다. */
+  readonly modelMappingReleaseId?: string | null
   readonly id: string
   readonly sourceId: string
   readonly scope: ReferenceScope
@@ -106,6 +115,12 @@ export interface CandidateRecord {
 
 /** 수집 실행, 원문 근거, 후보를 저장한다. 원문과 후보는 수정하지 않고, 실행 진행 상태와 후보 상태만 바꾼다. */
 export interface IngestionRepository {
+  /** 지정 발행에 포함된 승인 대응만 읽는다. 과거 실행에 최신 대응을 소급하지 않는다. */
+  modelMappings(
+    sourceId: string,
+    releaseId: string | null,
+    context: CatalogReadContext,
+  ): Promise<readonly PublishedModelMapping[]>
   findSource(sourceId: string): Promise<CatalogSourceRecord | null>
   /** 범위에 등록한 출처와 가장 최근 실행이다. */
   listSources(scope: ReferenceScope): Promise<readonly CatalogSourceSummary[]>

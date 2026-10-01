@@ -8,6 +8,7 @@ import type {
   IngestionRunRecord,
   NewEvidence,
   RunLease,
+  PublishedModelMapping,
 } from '@/application/platform/ports/ingestion'
 import {
   PRICE_FILE_FIELDS,
@@ -49,6 +50,7 @@ export interface StoredRun extends IngestionRunRecord {
 
 /** 트랜잭션이 실패하면 변경을 되돌리는 메모리 저장소다. 열린 트랜잭션 수를 기록한다. */
 export class MemoryIngestion {
+  modelMappings: PublishedModelMapping[] = []
   runs = new Map<string, StoredRun>()
   evidence: EvidenceRecord[] = []
   candidates: CandidateRecord[] = []
@@ -110,6 +112,8 @@ export class MemoryIngestion {
   private ports(): IngestionTransactionalPorts {
     const store = this as MemoryIngestion
     const ingestion: Partial<IngestionRepository> = {
+      modelMappings: async (_sourceId, releaseId) =>
+        releaseId === null ? [] : [...store.modelMappings],
       findSource: async (id) => store.sources.get(id) ?? null,
       listSources: async () =>
         [...store.sources.values()].map((source) => ({ ...source, lastRun: null })),
