@@ -49,6 +49,16 @@ describe('PrivacyNotice', () => {
     ).toBeVisible()
   })
 
+  it('문의 절은 운영자 이메일을 메일 링크로 표시하고, 실적 자료의 보관 기간과 데이터 지역을 설명한다(2026-10-01)', () => {
+    render(<PrivacyNotice />)
+    const contact = screen.getByRole('link', { name: 'aquaphobian1@gmail.com' })
+    expect(contact).toHaveAttribute('href', 'mailto:aquaphobian1@gmail.com')
+    expect(screen.queryByText(/운영자 문의처를 확인 중이다/)).not.toBeInTheDocument()
+    expect(
+      screen.getByText(/실적 자료는 조직 관리자가 삭제를 요청할 때까지 보관한다/),
+    ).toBeVisible()
+  })
+
   it('쿠키 목록은 미연결 공개 화면의 로컬·운영 측정 결과와 같다', () => {
     expect(COOKIE_OBSERVATIONS.local).toEqual([])
     expect(COOKIE_OBSERVATIONS.production).toEqual([])

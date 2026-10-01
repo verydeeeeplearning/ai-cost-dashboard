@@ -84,7 +84,7 @@
 
 같은 날 등록하지 않은 출처 25곳을 로컬에서 1회씩 조회해 확인했다(`.omc/reviews/probe-sources.json`). 23곳은 응답과 구문 해석이 정상이었고, xAI는 404, Azure AI Foundry는 429(요청 한도), AWS Price List는 자격 증명 없음으로 실패했다. 선택 기준은 다음 4가지다. 먼저 발행한 가격이 현재 화면이나 계산에 반영되어야 한다. 다음으로 공급업체가 프로그램 조회용으로 공개한 가격 API여야 한다. 또한 자동 수집 약관이 불명확한 HTML 페이지는 제외한다. 마지막으로 번들 목록보다 적은 GPU만 반환해 기존 가격을 줄이는 출처는 보류한다.
 
-추론 API 출처 12곳은 등록하지 않았다. 기본 공개 버전의 API 대안에 가격 선택이 없으므로, 발행한 API 가격이 계산과 화면에 반영되지 않기 때문이다. 반면 매일 수백 개의 후보를 검토해야 하고 원문 저장 용량이 늘어난다. 따라서 가격 선택이 있는 공개 버전을 만든 뒤 등록한다. GPU 임대 출처는 공식 공개 가격 API가 있는 4곳(`azure-retail-prices`, `aws-ec2-on-demand-prices`, `oci-gpu-price-list`, `vultr-plans-metal`)을 자동 발행 끔으로 등록했고, `gpu-rental` 그룹을 1회 실행해 4곳 모두 완료(행 6·36·9·6개)를 확인했다. 발행한 GPU 가격은 공급업체별로 번들 목록의 공개 가격을 교체하므로, 하드웨어 비교와 자체 운영 비용에 반영된다. HTML 출처 8곳(Google Cloud, DigitalOcean, RunPod, Crusoe, Nebius, Hyperstack, CoreWeave, Hot Aisle)과 Verda는 약관 확인 뒤 등록하며, CoreWeave와 Hot Aisle은 번들보다 적은 행을 반환하므로 발행 전에 범위를 확인해야 한다.
+추론 API 출처 12곳은 등록하지 않았다. 기본 공개 버전의 API 대안에 가격 선택이 없으므로, 발행한 API 가격이 계산과 화면에 반영되지 않기 때문이다. 반면 매일 수백 개의 후보를 검토해야 하고 원문 저장 용량이 늘어난다. 따라서 가격 선택이 있는 공개 버전을 만든 뒤 등록한다. GPU 임대 출처는 공식 공개 가격 API가 있는 4곳(`azure-retail-prices`, `aws-ec2-on-demand-prices`, `oci-gpu-price-list`, `vultr-plans-metal`)을 자동 발행 끔으로 등록했고, `gpu-rental` 그룹을 1회 실행해 4곳 모두 완료(행 6·36·9·6개)를 확인했다. 발행한 GPU 가격은 공급업체별로 번들 목록의 공개 가격을 교체하므로, 하드웨어 비교와 자체 운영 비용에 반영된다. HTML 출처 6곳(Google Cloud, DigitalOcean, RunPod, Crusoe, Nebius, Hyperstack)과 Verda는 약관 확인 뒤 등록한다. 또한 사용자 결정으로 CoreWeave와 Hot Aisle을 자동 발행 끔으로 추가 등록했고, 1회 실행에서 행 4개와 1개를 확인했다. 두 출처는 번들보다 적은 행을 반환하므로, 발행하면 해당 공급업체의 번들 가격 일부가 목록에서 빠진다. 따라서 발행 전에 변경 세트에서 GPU 범위를 확인해야 한다. 운영자 연락처는 aquaphobian1@gmail.com으로 정했다.
 
 ## 되돌림
 

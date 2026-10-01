@@ -7,6 +7,9 @@ export const COOKIE_OBSERVATIONS = {
   production: [] as readonly string[],
 } as const
 
+/** 2026-10-01 사용자가 정한 운영자 문의 이메일이다. */
+const OPERATOR_CONTACT = 'aquaphobian1@gmail.com'
+
 /** 서비스가 현재 처리하는 정보와 로그인 기능 연결 뒤의 추가 처리를 구분해 안내한다. */
 export function PrivacyNotice() {
   return (
@@ -167,6 +170,10 @@ export function PrivacyNotice() {
           ID와 함께 남으며, 실적 자료의 영구 삭제는 조직 관리자의 요청을 확인한 뒤 운영자가
           처리한다.
         </p>
+        <p>
+          실적 자료는 조직 관리자가 삭제를 요청할 때까지 보관한다. 백업 사본은 아래 백업 규칙을
+          따르며, 데이터베이스와 API 함수의 지역은 싱가포르다.
+        </p>
       </section>
 
       <section aria-labelledby="privacy-backup">
@@ -185,7 +192,10 @@ export function PrivacyNotice() {
 
       <section aria-labelledby="privacy-contact">
         <h2 id="privacy-contact">문의</h2>
-        <p>운영자 문의처를 확인 중이다. 외부 이용 안내 전에 이 절을 갱신한다.</p>
+        <p>
+          개인정보 처리, 계정 삭제, 조직 자료의 삭제 요청은 운영자 이메일(
+          <a href={`mailto:${OPERATOR_CONTACT}`}>{OPERATOR_CONTACT}</a>)로 문의한다.
+        </p>
       </section>
     </div>
   )
