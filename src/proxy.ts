@@ -1,15 +1,36 @@
 import { clerkMiddleware } from '@clerk/nextjs/server'
 import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server'
 import { authorizedParties } from '@/infrastructure/auth/authorized-parties'
+import {
+  createUnexpectedErrorReporter,
+  diagnoseClerkKeys,
+} from '@/infrastructure/auth/clerk-key-diagnostics'
 
 const clerkProxy =
   process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY
     ? clerkMiddleware({ authorizedParties: authorizedParties(process.env) })
     : null
 
+/** Clerk 세션 확인의 예상하지 못한 오류를 키 값 없이 서버 로그에 기록한다. */
+const reportUnexpectedError = createUnexpectedErrorReporter(
+  () =>
+    diagnoseClerkKeys(
+      {
+        CLERK_SECRET_KEY: process.env.CLERK_SECRET_KEY,
+        NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
+      },
+      (url, init) => fetch(url, init),
+    ),
+  (label, detail) => console.error(label, detail),
+)
+
 /** 공개 경로는 Proxy에 들어오지 않고, 인증 미설정 시 보호 경로도 통과시켜 API가 503을 반환한다. */
-export default function proxy(request: NextRequest, event: NextFetchEvent) {
-  return clerkProxy === null ? NextResponse.next() : clerkProxy(request, event)
+export default async function proxy(request: NextRequest, event: NextFetchEvent) {
+  if (clerkProxy === null) return NextResponse.next()
+  const response = await clerkProxy(request, event)
+  if (response instanceof Response)
+    reportUnexpectedError(response, (promise) => event.waitUntil(promise))
+  return response
 }
 
 /**
