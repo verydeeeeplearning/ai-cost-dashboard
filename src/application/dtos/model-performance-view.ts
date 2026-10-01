@@ -52,8 +52,8 @@ export interface ModelPerformancePointDto {
   readonly modelId: string
   readonly name: string
   readonly company: string
-  readonly weights: ModelWeights
-  readonly qualityTier: QualityTier
+  readonly weights: ModelWeights | null
+  readonly qualityTier: QualityTier | null
   /** 성능 출처의 모델 이름이다. */
   readonly sourceModel: string
   readonly score: ModelPerformanceScoreDto

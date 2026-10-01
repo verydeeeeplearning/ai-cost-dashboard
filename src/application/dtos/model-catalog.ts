@@ -141,8 +141,8 @@ export interface CatalogModelDto {
   readonly id: string
   readonly name: string
   readonly company: string
-  readonly weights: ModelWeights
-  readonly qualityTier: QualityTier
+  readonly weights: ModelWeights | null
+  readonly qualityTier: QualityTier | null
   /** 원문 표기의 적합한 용도다. */
   readonly useCase?: string
   /** 원문 표기의 주요 기능이다. */
@@ -217,7 +217,7 @@ export interface UnlinkedNameDto {
 }
 
 export interface ModelCatalogDto {
-  readonly schemaVersion?: 2
+  readonly schemaVersion?: 2 | 3
   readonly release: CatalogReleaseDto
   readonly sourceNote: string
   /** 필터를 적용하기 전의 모델 수다. */

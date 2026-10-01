@@ -322,7 +322,10 @@ export function ModelPerformanceScreen({
               <tr key={point.modelId} data-selected={point.selected || undefined}>
                 <th scope="row">{point.name}</th>
                 <td>
-                  {point.company} · {COPY.catalogPage.weights[point.weights]}
+                  {point.company} ·{' '}
+                  {point.weights === null
+                    ? COPY.catalogPage.unconfirmedWeights
+                    : COPY.catalogPage.weights[point.weights]}
                 </td>
                 <td>{tierLabel(point.qualityTier)}</td>
                 <td className={styles.number}>

@@ -154,7 +154,7 @@ export class DocumentReleaseCompiler implements ReleaseCompiler {
       release,
     )
     const catalog = await catalogOf(request.releaseId, modelCatalogDocument)
-    if (catalog.schemaVersion === 2) validateModelCatalogPrices(release, catalog)
+    validateModelCatalogPrices(release, catalog)
     return {
       releaseId: request.releaseId,
       releaseDocument,

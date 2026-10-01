@@ -20,8 +20,8 @@ export interface CatalogModel {
   readonly id: string
   readonly name: string
   readonly company: string
-  readonly weights: ModelWeights
-  readonly qualityTier: QualityTier
+  readonly weights: ModelWeights | null
+  readonly qualityTier: QualityTier | null
   /** 원문 표기의 적합한 용도다. */
   readonly useCase?: string
   /** 원문 표기의 주요 기능이다. */
@@ -87,7 +87,7 @@ export interface CatalogNameNote {
 /** 기준정보 릴리스 하나의 모델 목록이다. */
 export interface ModelCatalog {
   /** 구형 형식 1은 이 필드를 추가하지 않고 기존 읽기 결과를 유지한다. */
-  readonly schemaVersion?: 2
+  readonly schemaVersion?: 2 | 3
   readonly releaseId: string
   readonly sourceNote: string
   readonly models: readonly CatalogModel[]

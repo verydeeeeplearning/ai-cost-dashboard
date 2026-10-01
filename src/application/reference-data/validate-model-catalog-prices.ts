@@ -16,7 +16,7 @@ import { hasUnsupportedApiConditions } from '@/domain/services/api-cost'
 
 /** 목록에 계산 가격으로 표시한 행은 실제 대안의 불변 입력·출력 개정과 금액이 같아야 한다. */
 export function validateModelCatalogPrices(release: ReferenceRelease, catalog: ModelCatalog): void {
-  if (catalog.schemaVersion !== 2) return
+  if (catalog.schemaVersion === undefined) return
   const index = ModelNameIndex.of(catalog.models, catalog.aliases)
   const identities = new Map<string, string>()
   const rawIdentities = new Map<string, string>()

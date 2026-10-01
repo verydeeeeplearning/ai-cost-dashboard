@@ -160,8 +160,8 @@ export function unconfirmedText(condition: UnconfirmedDto): string {
   }
 }
 
-export function tierLabel(tier: string): string {
-  return QUALITY_TIER_LABELS[tier] ?? tier
+export function tierLabel(tier: string | null): string {
+  return tier === null ? COPY.catalogPage.unclassifiedTier : (QUALITY_TIER_LABELS[tier] ?? tier)
 }
 
 /** 최상위 품질 등급이다. 이 등급을 요구하면 같은 등급만 조건을 충족한다. */

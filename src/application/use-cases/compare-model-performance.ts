@@ -117,6 +117,7 @@ export class CompareModelPerformance {
       }
       const selfHost = await this.selfHostOf(input, workload.id, scored)
       const meets = (item: ScoredModel) =>
+        item.model.qualityTier !== null &&
         meetsQualityTier(item.model.qualityTier, workload.requiredTier)
       const frontier = frontierOf(scored)
       const eligibleFrontier = frontierOf(scored.filter(meets))
@@ -320,7 +321,7 @@ function scoreModel(
       requestCost: money(requestCost(shape, rates)),
       ...(ratio === undefined ? {} : { qualityPerCost: ratio.toString() }),
       selected: context.selectedOptionId !== undefined && optionIds.has(context.selectedOptionId),
-      applicableOptions: applicableOptionsOf(optionIds, context),
+      applicableOptions: model.qualityTier === null ? [] : applicableOptionsOf(optionIds, context),
     },
   }
 }
@@ -361,19 +362,27 @@ function tierInversionsOf(ordered: readonly ScoredModel[]): TierInversionDto[] {
   const inversions: TierInversionDto[] = []
   for (const lower of ordered) {
     for (const higher of ordered) {
+      if (lower.model.qualityTier === null || higher.model.qualityTier === null) continue
       if (compareQualityTiers(lower.model.qualityTier, higher.model.qualityTier) >= 0) continue
       const lowerBound = lower.score.low ?? lower.score.value
       const upperBound = higher.score.high ?? higher.score.value
       if (lowerBound.compare(upperBound) > 0) {
-        inversions.push({ lowerTier: tierModelOf(lower), higherTier: tierModelOf(higher) })
+        inversions.push({
+          lowerTier: {
+            modelId: lower.model.id,
+            name: lower.model.name,
+            qualityTier: lower.model.qualityTier,
+          },
+          higherTier: {
+            modelId: higher.model.id,
+            name: higher.model.name,
+            qualityTier: higher.model.qualityTier,
+          },
+        })
       }
     }
   }
   return inversions
-}
-
-function tierModelOf({ model }: ScoredModel) {
-  return { modelId: model.id, name: model.name, qualityTier: model.qualityTier }
 }
 
 function shapeOf(workload: Workload): RequestShape {

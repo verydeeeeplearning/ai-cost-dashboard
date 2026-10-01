@@ -53,6 +53,20 @@ function deferred() {
 }
 
 describe('CatalogScreen 모델 목록', () => {
+  it('등급과 가중치 공개 여부가 미확인이면 그 상태를 표시한다', async () => {
+    const base = valueOrThrow(await catalogLister().execute({ releaseId: RELEASE_ID }))
+    setup(async () =>
+      success({
+        ...base,
+        schemaVersion: 3,
+        models: [{ ...base.models[0]!, qualityTier: null, weights: null }],
+      }),
+    )
+    const table = await modelTable()
+    expect(within(table).getByText('등급 미분류')).toBeInTheDocument()
+    expect(within(table).getByText(/가중치 공개 여부 미확인/)).toBeInTheDocument()
+  })
+
   it('대표 단가의 조건이 여러 개면 가격 자리에 조건 선택을 표시하고 기록 용도를 설명한다', async () => {
     const base = valueOrThrow(await catalogLister().execute({ releaseId: RELEASE_ID }))
     const { listPrice: _listPrice, ...alpha } = base.models[0]!

@@ -2010,6 +2010,8 @@ export const COPY = {
     weightsFilter: '공개 여부',
     channels: { api: 'API', gpu: 'GPU', seat: '좌석 구독' },
     weights: { open: '공개 가중치', closed: '비공개' },
+    unclassifiedTier: '등급 미분류',
+    unconfirmedWeights: '가중치 공개 여부 미확인',
     count: (shown: number, total: number) => `모델 ${total}개 중 ${shown}개 표시`,
     search: '모델 검색',
     sort: {

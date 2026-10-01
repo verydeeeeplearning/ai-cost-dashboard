@@ -204,7 +204,7 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
     const catalog = await new JsonModelCatalogRepository({
       [releaseId]: async () => row.catalog,
     }).getCatalog(releaseId)
-    if (catalog.schemaVersion === 2) validateModelCatalogPrices(release, catalog)
+    validateModelCatalogPrices(release, catalog)
     if (release.publication !== undefined) {
       const publication = release.publication
       const expectedScope =

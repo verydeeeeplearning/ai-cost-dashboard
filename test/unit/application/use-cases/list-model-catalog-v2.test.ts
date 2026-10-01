@@ -74,6 +74,24 @@ function list(catalog = modernCatalog(), release = modernRelease()) {
 }
 
 describe('형식 2 모델 목록의 실제 계산 가격', () => {
+  it('형식 3의 미확인 모델을 유지하고 정보용 묶음 평균을 대표 단가로 사용하지 않는다', async () => {
+    const base = modernCatalog()
+    const catalog = {
+      ...base,
+      schemaVersion: 3 as const,
+      models: base.models.map((model) => ({ ...model, qualityTier: null, weights: null })),
+    }
+    const result = valueOrThrow(await list(catalog))
+    expect(result.schemaVersion).toBe(3)
+    expect(result.models).toHaveLength(4)
+    expect(result.models.find(({ id }) => id === 'alpha')).toMatchObject({
+      qualityTier: null,
+      weights: null,
+      priceAgreement: 'consistent',
+      listPrice: { recordPurpose: 'calculation', inputPerMillion: { amount: '0.5' } },
+    })
+  })
+
   it('GPU 목록도 실제 구성 가격·약정·선납·과금 시간 개정을 사용한다', async () => {
     const base = modernRelease()
     const release = {

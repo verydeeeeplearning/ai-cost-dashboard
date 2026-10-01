@@ -23,7 +23,6 @@ export class BundledReferenceReleaseParser implements ReferenceReleaseParser {
   async parseCatalog(releaseId: string, raw: unknown, releaseDocument: unknown): Promise<void> {
     const repository = new JsonModelCatalogRepository({ [releaseId]: async () => raw })
     const catalog = await repository.getCatalog(releaseId)
-    if (catalog.schemaVersion === 2)
-      validateModelCatalogPrices(parseReferenceRelease(releaseDocument), catalog)
+    validateModelCatalogPrices(parseReferenceRelease(releaseDocument), catalog)
   }
 }

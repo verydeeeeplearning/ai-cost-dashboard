@@ -122,6 +122,19 @@ export const catalogDocumentSchema = z.discriminatedUnion('schemaVersion', [
     schemaVersion: z.literal(2),
     priceRecords: z.array(modernPriceRecord),
   }),
+  z.strictObject({
+    ...catalogBase,
+    schemaVersion: z.literal(3),
+    models: z
+      .array(
+        model.extend({
+          weights: model.shape.weights.nullable(),
+          qualityTier: qualityTier.nullable(),
+        }),
+      )
+      .min(1),
+    priceRecords: z.array(modernPriceRecord),
+  }),
 ])
 
 export type CatalogDocument = z.infer<typeof catalogDocumentSchema>

@@ -83,7 +83,7 @@ export function ModelScatterChart({ spec, loader = loadScatterRuntime }: ModelSc
       <ul aria-label={copy.legend} className={styles.legend}>
         {spec.tiers.map((tier) => (
           <li
-            key={tier.tier}
+            key={tier.tier ?? 'unclassified'}
             className={styles.legendItem}
             style={{ '--swatch': `var(${tier.color})` } as React.CSSProperties}
           >

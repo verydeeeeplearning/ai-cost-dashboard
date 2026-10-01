@@ -36,7 +36,7 @@ export interface ScatterPointSpec {
   readonly y: number
   readonly low?: number
   readonly high?: number
-  readonly tier: QualityTier
+  readonly tier: QualityTier | null
   readonly color: string
   readonly selected: boolean
   readonly onFrontier: boolean
@@ -50,7 +50,7 @@ export interface ModelScatterSpec {
   /** 파레토 선의 점을 혼합 단가 순서로 연결한 선이다. */
   readonly frontier: readonly { readonly x: number; readonly y: number }[]
   readonly tiers: readonly {
-    readonly tier: QualityTier
+    readonly tier: QualityTier | null
     readonly label: string
     readonly color: string
   }[]
@@ -75,7 +75,12 @@ export function modelScatterSpec(view: ModelPerformanceViewDto): ModelScatterSpe
       .filter(({ onFrontier }) => onFrontier)
       .map(({ x, y }) => ({ x, y }))
       .toSorted((left, right) => left.x - right.x),
-    tiers: TIERS.map((tier) => ({ tier, label: tierLabel(tier), color: TIER_COLORS[tier] })),
+    tiers: [
+      ...TIERS.map((tier) => ({ tier, label: tierLabel(tier), color: TIER_COLORS[tier] })),
+      ...(points.some(({ tier }) => tier === null)
+        ? [{ tier: null, label: tierLabel(null), color: '--muted' }]
+        : []),
+    ],
     summary: copy.summary(
       workload?.name ?? view.workloadId,
       view.points.length,
@@ -131,12 +136,17 @@ function pointSpec(
       ? {}
       : { low: Number(point.score.low), high: Number(point.score.high) }),
     tier: point.qualityTier,
-    color: TIER_COLORS[point.qualityTier],
+    color: point.qualityTier === null ? '--muted' : TIER_COLORS[point.qualityTier],
     selected: point.selected,
     onFrontier: point.onFrontier,
     tooltip: {
       model: copy.model(point.name, point.company),
-      tier: copy.tier(tierLabel(point.qualityTier), COPY.catalogPage.weights[point.weights]),
+      tier: copy.tier(
+        tierLabel(point.qualityTier),
+        point.weights === null
+          ? COPY.catalogPage.unconfirmedWeights
+          : COPY.catalogPage.weights[point.weights],
+      ),
       score: scoreText(metric, point.score),
       price: copy.price(
         formatMoneyFull(blended),

@@ -18,7 +18,11 @@ import {
   FakeGpuPriceCatalogRepository,
   FakeSelfHostCandidateRepository,
 } from '../../../support/benchmarks'
-import { catalogRelease, FakeModelCatalogRepository } from '../../../support/catalog'
+import {
+  catalogRelease,
+  FakeModelCatalogRepository,
+  syntheticCatalog,
+} from '../../../support/catalog'
 import { priceRevisionInput } from '../../../support/price-revision'
 import {
   FakeModelPerformanceRepository,
@@ -48,6 +52,36 @@ async function compare(
 const idsOf = (view: ModelPerformanceViewDto) => view.points.map(({ modelId }) => modelId)
 
 describe('CompareModelPerformance', () => {
+  it('미분류 모델의 지표는 표시하지만 요구 등급 충족과 적용 가능한 대안으로 표시하지 않는다', async () => {
+    const catalog = syntheticCatalog()
+    const result = await new CompareModelPerformance({
+      referenceData: new FakeReferenceDataRepository(catalogRelease()),
+      hasher: new FakeHasher(),
+      benchmarks: new FakeBenchmarkRepository(),
+      candidates: new FakeSelfHostCandidateRepository(),
+      catalogs: new FakeModelCatalogRepository([
+        {
+          ...catalog,
+          models: catalog.models.map((model) => ({ ...model, qualityTier: null, weights: null })),
+        },
+      ]),
+      performance: new FakeModelPerformanceRepository(syntheticPerformanceSnapshot()),
+    }).execute(syntheticScenario(), { workloadId: 'analysis' })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.value.points).toHaveLength(3)
+    expect(
+      result.value.points.every(
+        (point) =>
+          point.qualityTier === null &&
+          !point.meetsRequiredTier &&
+          !point.onEligibleFrontier &&
+          point.applicableOptions.length === 0,
+      ),
+    ).toBe(true)
+    expect(result.value.tierInversions).toEqual([])
+  })
+
   it('선택한 업무의 요청당 토큰으로 모델별 혼합 단가, 요청 1건 비용, 품질 대비 비용을 계산하고, 지수가 높은 순서로 반환한다', async () => {
     // Act
     const view = await compare()

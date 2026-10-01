@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+
 import type {
   ModelPerformancePointDto,
   ModelPerformanceViewDto,
@@ -76,6 +77,13 @@ function view(points: readonly ModelPerformancePointDto[]): ModelPerformanceView
 }
 
 describe('modelScatterSpec', () => {
+  it('미분류 모델은 중립 색과 미확인 문구로 표시한다', () => {
+    const spec = modelScatterSpec(view([point('new', { qualityTier: null, weights: null })]))
+    expect(spec.points[0]).toMatchObject({ tier: null, color: '--muted' })
+    expect(spec.points[0]!.tooltip.tier).toBe('등급 미분류 · 가중치 공개 여부 미확인')
+    expect(spec.tiers).toContainEqual({ tier: null, label: '등급 미분류', color: '--muted' })
+  })
+
   it('혼합 단가를 로그 척도 x축, 선택한 지수를 y축으로 두고, 모델마다 등급 색과 신뢰 구간을 가진 점을 만든다', () => {
     // Act
     const spec = modelScatterSpec(

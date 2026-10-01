@@ -225,7 +225,7 @@ export function CatalogScreen({
                   shownId={shown?.id}
                   onSelect={select}
                   tableRef={tableRef}
-                  modern={catalog.schemaVersion === 2}
+                  modern={catalog.schemaVersion !== undefined}
                 />
               )}
             </section>
@@ -347,7 +347,12 @@ function ModelTable({ models, shownId, onSelect, tableRef, modern }: ModelTableP
                     {model.name}
                   </button>
                   <span className={styles.sub}>
-                    {copy.table.companyLine(model.company, copy.weights[model.weights])}
+                    {copy.table.companyLine(
+                      model.company,
+                      model.weights === null
+                        ? copy.unconfirmedWeights
+                        : copy.weights[model.weights],
+                    )}
                   </span>
                 </th>
                 <td>{tierLabel(model.qualityTier)}</td>
@@ -419,7 +424,7 @@ function ModelDetail({
         <p className={styles.meta}>
           {copy.detail.meta(
             model.company,
-            copy.weights[model.weights],
+            model.weights === null ? copy.unconfirmedWeights : copy.weights[model.weights],
             tierLabel(model.qualityTier),
           )}
         </p>

@@ -69,7 +69,7 @@ async function readCatalog(releaseId: string, load: () => Promise<unknown>): Pro
   }
   try {
     const index = ModelNameIndex.of(document.models, document.aliases)
-    if (document.schemaVersion === 2) {
+    if (document.schemaVersion !== 1) {
       for (const record of document.priceRecords) {
         if (
           record.recordPurpose === 'calculation' &&
@@ -96,7 +96,7 @@ function invalidCatalog(
 
 function toModelCatalog(document: CatalogDocument): ModelCatalog {
   return {
-    ...(document.schemaVersion === 2 ? { schemaVersion: 2 as const } : {}),
+    ...(document.schemaVersion === 1 ? {} : { schemaVersion: document.schemaVersion }),
     releaseId: document.releaseId,
     sourceNote: document.sourceNote,
     models: document.models,

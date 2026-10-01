@@ -355,7 +355,7 @@ function catalogView(
           option,
           ref,
           money,
-          catalog.schemaVersion === 2,
+          catalog.schemaVersion !== undefined,
           index.resolve(name),
         )
       }
@@ -368,11 +368,11 @@ function catalogView(
       linked.get(model.id) ?? emptyModelRecords(),
       catalog.aliases,
       money,
-      catalog.schemaVersion === 2,
+      catalog.schemaVersion !== undefined,
     ),
   )
   return {
-    ...(catalog.schemaVersion === 2 ? { schemaVersion: 2 as const } : {}),
+    ...(catalog.schemaVersion === undefined ? {} : { schemaVersion: catalog.schemaVersion }),
     release: {
       releaseId: release.releaseId,
       title: release.title,
@@ -515,7 +515,7 @@ function unlinkedNameDto(
     name,
     ...(note === undefined ? {} : { note }),
     sourceRefs: [...records.sourceRefs],
-    tokenPrices: (catalog.schemaVersion === 2
+    tokenPrices: (catalog.schemaVersion !== undefined
       ? records.workbookPrices
       : sortedBySource(records.workbookPrices)
     ).map((record) => workbookPriceDto(record, money)),
