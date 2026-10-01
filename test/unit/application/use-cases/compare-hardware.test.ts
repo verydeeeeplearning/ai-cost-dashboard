@@ -446,6 +446,73 @@ describe('CompareHardware 가격과 구성 선택', () => {
   })
 })
 
+describe('CompareHardware 가격 지역(아시아 가격 4단계)', () => {
+  // 기본 범위 B200 중앙값은 Lambda 4이고, 아시아 범위는 AWS 도쿄 7, Azure 서울 9의 낮은 쪽 중앙값인 7이다. A100은
+  // 지역이 없는 CoreWeave 가격만 있으므로, 아시아 범위에는 공개 가격이 없다.
+  const asiaPrices = syntheticPriceCatalog([
+    ...syntheticPriceCatalog().entries,
+    { ...priceEntry('aws-b200-asia', 'b200', '7', '8', 'AWS'), region: 'ap-northeast-1' },
+    {
+      ...priceEntry('azure-b200-asia', 'b200', '9', '8', 'Microsoft Azure'),
+      region: 'koreacentral',
+    },
+  ])
+  const compareWith = async (settings: HardwareComparisonSettings) => {
+    const result = await createUseCase(snapshot, asiaPrices).execute(syntheticScenario(), settings)
+    if (!result.ok) throw new Error(JSON.stringify(result.error))
+    return result.value
+  }
+
+  it('가격 지역을 지정하지 않으면, 기본 범위 중앙값을 사용하고, 화면 값의 가격 지역은 default다', async () => {
+    // Act
+    const view = await compareWith(AT_30)
+
+    // Assert
+    expect(view.priceRegion).toBe('default')
+    expect(row(view, 'b200').price).toMatchObject({ rule: 'public_median', hourlyPerGpu: '4' })
+  })
+
+  it('가격 지역이 아시아이면, 아시아 지역 가격의 중앙값을 사용하고, 가격 항목에 지역과 도시를 표시한다', async () => {
+    // Act
+    const view = await compareWith({ ...AT_30, priceRegion: 'asia' })
+
+    // Assert
+    const b200 = row(view, 'b200')
+    expect(view.priceRegion).toBe('asia')
+    expect(b200.price).toMatchObject({
+      rule: 'public_median',
+      hourlyPerGpu: '7',
+      entry: { id: 'aws-b200-asia', region: 'ap-northeast-1', asiaCity: 'tokyo' },
+    })
+    expect(b200.gpusPerUnit).toBe('8')
+    expect(b200.priceEntries.find(({ id }) => id === 'azure-b200-asia')).toMatchObject({
+      region: 'koreacentral',
+      asiaCity: 'seoul',
+    })
+    expect(b200.priceEntries.find(({ id }) => id === 'lambda-b200')).not.toHaveProperty('region')
+  })
+
+  it('아시아 범위에 공개 가격이 없는 하드웨어는 가격 입력 필요로 표시한다', async () => {
+    // Act
+    const view = await compareWith({ ...AT_30, priceRegion: 'asia' })
+
+    // Assert
+    const a100 = row(view, 'a100')
+    expect(a100.price).toBeUndefined()
+    expect(a100.operating).toMatchObject({ status: 'price_required' })
+    expect(a100.referenceAvailable).toBe(false)
+  })
+
+  it('가격 지역이 다르면, 계산 기록의 입력 해시가 다르다', async () => {
+    // Act
+    const base = await compareWith({})
+    const asia = await compareWith({ priceRegion: 'asia' })
+
+    // Assert
+    expect(asia.record.inputHash).not.toBe(base.record.inputHash)
+  })
+})
+
 describe('CompareHardware 입력 검사', () => {
   it.each([
     [{ modelKey: 'unknown-bench' }, 'hardwareComparison.modelKey'],
@@ -462,6 +529,7 @@ describe('CompareHardware 입력 검사', () => {
       'hardwareComparison.hardware.b200.entryId',
     ],
     [{ hardware: { b200: { orgQuote: '-1' } } }, 'hardwareComparison.hardware.b200.orgQuote'],
+    [{ priceRegion: 'europe' }, 'hardwareComparison.priceRegion'],
   ] as const)('%j은 INVALID_SCENARIO 오류의 %s 경로로 거부한다', async (settings, path) => {
     // Act
     const { code, paths } = await issuesOf(settings)

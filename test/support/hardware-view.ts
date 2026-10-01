@@ -90,6 +90,7 @@ export function hardwareView(
       retrievedAt: '2026-09-29',
     },
     priceCatalog: { catalogId: 'gpu-prices-2026-09', sourceNote: '합성 가격 목록이다.' },
+    priceRegion: 'default',
     currency: 'USD',
     models: [
       { key: 'alpha-bench', name: 'Alpha-Bench', qualityTier: 'balanced' },

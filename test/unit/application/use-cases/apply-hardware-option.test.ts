@@ -285,6 +285,29 @@ describe('ApplyHardwareOption', () => {
     })
   })
 
+  it('가격 지역이 아시아이면, 아시아 범위 중앙값 가격을 시나리오에 고정한다(아시아 가격 4단계)', async () => {
+    // Arrange: 기본 범위 중앙값은 Lambda 4이고, 아시아 범위 중앙값은 AWS 도쿄 7이다.
+    const prices = syntheticPriceCatalog([
+      priceEntry('lambda-b200', 'b200', '4', '1', 'Lambda'),
+      { ...priceEntry('aws-b200-asia', 'b200', '7', '8', 'AWS'), region: 'ap-northeast-1' },
+    ])
+
+    // Act
+    const applied = await apply(
+      'b200',
+      { workloadId: 'analysis', priceRegion: 'asia' },
+      syntheticScenario(),
+      prices,
+    )
+
+    // Assert
+    expect(applied.hardwareOptions?.[0]).toMatchObject({
+      hosting: 'hyperscaler',
+      gpusPerUnit: '8',
+      price: { hourlyPerGpu: '7', source: 'public_list', entryId: 'aws-b200-asia' },
+    })
+  })
+
   it('하드웨어 대안이 20개인 시나리오에 조건이 다른 대안을 적용하면, 대안 수 한도로 거부한다', async () => {
     // Arrange: 가격만 다른 B200 대안 20개를 만든다. 저장과 공유의 입력 스키마는 21번째 대안을 거부한다.
     const first = await apply('b200', { workloadId: 'analysis' })

@@ -77,6 +77,25 @@ describe('hardware-screen-state', () => {
     })
   })
 
+  it('가격 지역은 아시아(asia)만 기록하고, 기본값과 알 수 없는 값은 제거한다(아시아 가격 4단계)', () => {
+    // Arrange
+    const encoded = encodeHardwareState({
+      metric: 'throughput',
+      hidden: [],
+      settings: { priceRegion: 'asia' },
+    })
+
+    // Act
+    const restored = decodeHardwareState(encoded)
+    const unknown = decodeHardwareState(JSON.stringify({ settings: { priceRegion: 'europe' } }))
+    const base = decodeHardwareState(JSON.stringify({ settings: { priceRegion: 'default' } }))
+
+    // Assert
+    expect(restored).toEqual({ settings: { priceRegion: 'asia' } })
+    expect(unknown).toEqual({})
+    expect(base).toEqual({})
+  })
+
   it('길이 한도(4,000자)를 넘는 문자열은 무시한다', () => {
     // Act
     const decoded = decodeHardwareState('a'.repeat(4001))

@@ -1,4 +1,8 @@
-import type { HardwareComparisonSettings } from '@/application/dtos/hardware-comparison-view'
+import {
+  PRICE_REGIONS,
+  type HardwareComparisonSettings,
+  type PriceRegionDto,
+} from '@/application/dtos/hardware-comparison-view'
 import type { FieldIssue } from '@/application/errors'
 import { normalizeDecimal, rejectIssues } from '@/application/scenario/prepare-scenario'
 import { decimalIssues, issue } from '@/application/scenario/scenario-validation'
@@ -21,11 +25,20 @@ export function settingIssues(settings: HardwareComparisonSettings): FieldIssue[
     ...decimal(settings.utilization, 'utilization', { positive: true, max: Decimal.ONE }),
     ...decimal(settings.headroomFactor, 'headroomFactor', { min: Decimal.ONE }),
     ...decimal(settings.operatingCostPerMonth, 'operatingCostPerMonth', { min: Decimal.ZERO }),
+    ...(settings.priceRegion === undefined || priceRegionOf(settings) !== undefined
+      ? []
+      : [issue(`${PATH}.priceRegion`, 'UNSUPPORTED_PRICE_REGION', '지원하지 않는 가격 지역이다')]),
     ...Object.entries(settings.hardware ?? {}).flatMap(([hardwareId, item]) => [
       ...decimal(item.orgQuote, `hardware.${hardwareId}.orgQuote`, { positive: true }),
       ...decimal(item.gpusPerUnit, `hardware.${hardwareId}.gpusPerUnit`, { positive: true }),
     ]),
   ]
+}
+
+/** 조작 값의 가격 지역이다. 지정하지 않으면 default이고, 허용 값이 아니면 undefined다. */
+export function priceRegionOf(settings: HardwareComparisonSettings): PriceRegionDto | undefined {
+  const value = settings.priceRegion ?? 'default'
+  return PRICE_REGIONS.find((region) => region === value)
 }
 
 /** 입력 해시에 넣을 조작 값이다. 숫자는 정규 형태로 바꾼다. */
@@ -39,6 +52,7 @@ export function normalizedSettings(settings: HardwareComparisonSettings) {
     utilization: decimal(settings.utilization),
     headroomFactor: decimal(settings.headroomFactor),
     operatingCostPerMonth: decimal(settings.operatingCostPerMonth),
+    priceRegion: settings.priceRegion === 'default' ? undefined : settings.priceRegion,
     hardware: Object.fromEntries(
       Object.entries(settings.hardware ?? {}).map(([hardwareId, item]) => [
         hardwareId,

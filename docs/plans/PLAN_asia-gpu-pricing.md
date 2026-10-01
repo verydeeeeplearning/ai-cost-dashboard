@@ -1,6 +1,6 @@
 # Implementation Plan: 아시아 지역 GPU 가격 기준
 
-**Status**: In Progress
+**Status**: 로컬 완료(main push와 운영 확인 대기)
 **Started**: 2026-10-01
 **Last Updated**: 2026-10-01
 
@@ -31,7 +31,7 @@ GPU 하드웨어 비교 화면의 기본 가격은 공개 온디맨드 가격의
 - [x] 번들 GPU 가격 목록에 AWS와 Azure의 아시아 지역 가격을 추가하고, 기존 항목에 지역을 기록한다.
 - [x] AWS EC2 수집기가 서울, 도쿄, 싱가포르 가격 파일을 수집하고, Azure 수집기가 도쿄(japaneast)를 수집한다.
 - [x] 발행 릴리스의 GPU 가격 목록이 아시아 지역 가격을 별도 항목(ID 접미어 `-asia`)으로 만든다.
-- [ ] 하드웨어 비교 화면에서 가격 지역을 선택할 수 있고, 선택 값이 공유 주소와 '대안으로 적용'에 반영된다.
+- [x] 하드웨어 비교 화면에서 가격 지역을 선택할 수 있고, 선택 값이 공유 주소와 '대안으로 적용'에 반영된다.
 
 ## Architecture Decisions (Clean Architecture)
 
@@ -194,38 +194,38 @@ GPU 하드웨어 비교 화면의 기본 가격은 공개 온디맨드 가격의
 ### Phase 4: 하드웨어 비교 화면의 가격 지역 선택
 
 **Goal**: 화면에서 가격 지역을 선택하고, 선택이 비교 계산, 공유 주소, 대안 적용에 반영된다.
-**Status**: Pending
+**Status**: Complete
 
 #### RED: Write Failing Tests First
 
-- [ ] Test 4.1: 조작 값 검증
+- [x] Test 4.1: 조작 값 검증
   - File(s): `test/unit/application/hardware/comparison-input.test.ts`
   - `priceRegion`은 `default` 또는 `asia`이고, 다른 값은 INVALID_SCENARIO로 거부한다.
-- [ ] Test 4.2: 하드웨어 비교 유스케이스
+- [x] Test 4.2: 하드웨어 비교 유스케이스
   - File(s): `test/unit/application/use-cases/compare-hardware.test.ts`
   - 아시아 범위이면, 가격 규칙이 아시아 중앙값 항목이고, 화면 DTO가 `priceRegion`과 항목의 `region`을 포함한다.
-- [ ] Test 4.3: 대안 적용이 아시아 중앙값 가격을 시나리오에 고정한다.
-- [ ] Test 4.4: 공유 주소가 `priceRegion`을 보존하고, 알 수 없는 값을 제거한다.
+- [x] Test 4.3: 대안 적용이 아시아 중앙값 가격을 시나리오에 고정한다.
+- [x] Test 4.4: 공유 주소가 `priceRegion`을 보존하고, 알 수 없는 값을 제거한다.
   - File(s): `test/unit/presentation/view-models/hardware-screen-state.test.ts`
-- [ ] Test 4.5: 화면 선택과 가격 항목 표시
+- [x] Test 4.5: 화면 선택과 가격 항목 표시
   - File(s): `test/unit/presentation/components/hardware-comparison-screen.test.tsx`, `test/e2e/hardware-comparison.spec.ts`
 
 #### GREEN: Implement to Make Tests Pass
 
-- [ ] Task 4.6: DTO, 검증, `hardware-plans.ts`, DTO 변환에 가격 지역을 반영한다.
-- [ ] Task 4.7: 화면 조건 영역에 '가격 지역' 선택을 추가하고, 가격 항목 선택지에 지역을 표시한다.
+- [x] Task 4.6: DTO, 검증, `hardware-plans.ts`, DTO 변환에 가격 지역을 반영한다.
+- [x] Task 4.7: 화면 조건 영역에 '가격 지역' 선택을 추가하고, 가격 항목 선택지에 지역을 표시한다.
 
 #### REFACTOR: Clean Up Code
 
-- [ ] Task 4.8: 문구와 화면 배치를 정리하고, 5개 해상도(2560x1440, 1920x1080, 1536x864, 1440x900, 390x844) 화면을 캡처한다.
+- [x] Task 4.8: 문구와 화면 배치를 정리하고, 5개 해상도(2560x1440, 1920x1080, 1536x864, 1440x900, 390x844) 화면을 캡처한다.
 
 #### Quality Gate
 
-- [ ] TDD compliance verified
-- [ ] 품질 명령 11개 통과
-- [ ] Clean Architecture: dependency rule respected
-- [ ] No security issues
-- [ ] 화면 캡처로 배치를 확인했다.
+- [x] TDD compliance verified
+- [x] 품질 명령 11개 통과
+- [x] Clean Architecture: dependency rule respected
+- [x] No security issues
+- [x] 화면 캡처로 배치를 확인했다.
 
 ## Risk Assessment
 
@@ -260,9 +260,9 @@ GPU 하드웨어 비교 화면의 기본 가격은 공개 온디맨드 가격의
 - Phase 1: 100%
 - Phase 2: 100%
 - Phase 3: 100%
-- Phase 4: 0%
+- Phase 4: 100%
 
-Overall: 75%
+Overall: 100%
 
 ## Notes & Learnings
 
@@ -278,3 +278,7 @@ Overall: 75%
 - Phase 3: 아시아 지역 파일은 등록 GPU 인스턴스가 없어도 행이 없는 정상 페이지다(`GpuOffers.page`의 `allowEmpty`). 미국 동부 파일은 기존과 같이 등록 GPU가 없으면 구조 변경으로 거부한다. 미국 동부 행의 출처 주소와 행 값은 바뀌지 않으므로, 기존 후보의 논리 키와 내용 해시도 바뀌지 않는다.
 - Phase 3: 시험 원문은 2026-10-01에 조회한 서울·도쿄·싱가포르 파일에서 GPU 인스턴스(p4·p5·p6)와 다른 인스턴스 3개만 남겼다(각 3~4KB). 원본 파일은 각 0.4~0.6MB다.
 - Phase 3: Azure 수집 지역에 japaneast를 추가했고, OCI 수집기는 행의 지역을 `global`로 기록한다. 세 수집기의 parserVersion은 바꾸지 않았으므로, 운영 DB의 출처 등록 값을 바꿀 필요가 없다. 품질 명령 11개가 통과했다(단위 4,684건, 공개 E2E 236건, 플랫폼 E2E 42건).
+- Phase 4(2026-10-01): 하드웨어 비교 조작 값에 `priceRegion`(default 또는 asia)을 추가했다. 유스케이스는 허용 값이 아니면 `UNSUPPORTED_PRICE_REGION`으로 거부하고, 입력 해시에서는 default를 생략한 값과 같게 정규화한다. 화면 DTO는 `priceRegion`과 가격 항목의 `region`, `asiaCity`를 반환하고, 참고 추정가 적용 여부도 선택한 지역 범위로 판단한다. 공유 주소는 asia만 기록한다.
+- Phase 4: 화면의 비교 조건에 '가격 지역' 선택(기본(미국 중심), 아시아(서울·도쿄·싱가포르))과 범위 설명 1줄을 추가했고, 가격 항목 선택지에 도시 이름을 표시한다. 조건 항목이 6개가 되어 1440 해상도에서 운영점 입력이 다음 줄로 넘어갔으므로, 조건 격자의 열 폭을 '160px 또는 폭의 1/6 중 큰 값'으로 바꿨다. 따라서 1440~2560 해상도에서 6개 항목이 한 줄에 배치되고, 2560에서는 선택 상자 문구가 잘리지 않는다. 1440·1536 해상도에서는 아시아 선택지 문구 끝이 잘리지만, 바로 아래 설명 줄이 도시 3곳을 표시한다. 390 해상도는 1열로 배치된다(`captures/asia-pricing`, gitignore 대상).
+- Phase 4: 단위 테스트(유스케이스 5개, 대안 적용 1개, 공유 주소 1개, 화면 1개)는 구현 전에 실패를 확인했다. 공개 E2E 1개는 화면 구현 뒤에 작성했다. 품질 명령 11개가 통과했다(단위 4,692건, 공개 E2E 237건, 플랫폼 E2E 42건).
+- 운영 반영 전 상태(2026-10-01): main 로컬 커밋이며 push하지 않았다. main push는 운영 배포를 실행하므로 사용자 확인이 필요하다. 배포 뒤에는 gpu-rental 예약 수집 1회 실행(`vercel crons run`)으로 AWS 아시아 3개 지역 행과 OCI `global` 행을 확인하고, `/settings/data`에서 후보를 검토해야 한다. 운영 DB의 출처 등록 값은 바꾸지 않는다.

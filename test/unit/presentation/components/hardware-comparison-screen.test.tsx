@@ -23,11 +23,14 @@ import {
   syntheticScenario,
   withWorkload,
 } from '../../../support/application'
+import type { GpuPriceCatalog } from '@/application/reference-data/gpu-price-catalog'
 import {
   comparisonSnapshot,
   FakeBenchmarkRepository,
   FakeGpuPriceCatalogRepository,
   FakeSelfHostCandidateRepository,
+  priceEntry,
+  syntheticPriceCatalog,
 } from '../../../support/benchmarks'
 
 /** 그래프 라이브러리 대신 그린 설정을 기록하고, 사용자가 그래프를 누른 것처럼 호출한다. */
@@ -69,6 +72,7 @@ function setup(
     readonly settings?: HardwareComparisonSettings
     readonly loader?: ChartLoader
     readonly snapshotId?: string
+    readonly prices?: GpuPriceCatalog
   } = {},
 ) {
   const useCase = new CompareHardware({
@@ -79,7 +83,7 @@ function setup(
       ...(options.snapshotId === undefined ? {} : { snapshotId: options.snapshotId }),
     }),
     candidates: new FakeSelfHostCandidateRepository(),
-    prices: new FakeGpuPriceCatalogRepository(),
+    prices: new FakeGpuPriceCatalogRepository(options.prices),
   })
   const calls: HardwareComparisonSettings[] = []
   const states: HardwareScreenState[] = []
@@ -318,6 +322,45 @@ describe('HardwareComparisonScreen 운영점 값', () => {
         within(byId('h100')).getByText('참고 추정가(SemiAnalysis) · 2026-09-29 조회'),
       ).toBeTruthy(),
     )
+  })
+
+  it('가격 지역을 아시아로 바꾸면, 조작 값으로 보내고, 아시아 범위 중앙값과 가격 항목의 도시를 표시한다(아시아 가격 4단계)', async () => {
+    // Arrange: 기본 범위 B200 중앙값은 Lambda $4이고, 아시아 범위 중앙값은 AWS 도쿄 $7이다.
+    const prices = syntheticPriceCatalog([
+      ...syntheticPriceCatalog().entries,
+      { ...priceEntry('aws-b200-asia', 'b200', '7', '8', 'AWS'), region: 'ap-northeast-1' },
+    ])
+    const { calls, user } = setup({ settings: { operatingPoint: '30' }, prices })
+    const conditions = await screen.findByRole('region', { name: '비교 조건' })
+    const select = within(conditions).getByLabelText('가격 지역')
+    expect(select).toHaveValue('default')
+    expect(within(conditions).getByText(/대부분 미국 지역 가격이다/)).toBeTruthy()
+    const b200 = () =>
+      within(valuesPanel())
+        .getAllByRole('listitem')
+        .find((item) => item.getAttribute('data-hardware') === 'b200') as HTMLElement
+
+    // Act
+    await user.selectOptions(select, 'asia')
+
+    // Assert
+    await waitFor(() => expect(calls.at(-1)?.priceRegion).toBe('asia'))
+    await waitFor(() =>
+      expect(within(b200()).getByText('공개 임대 가격 · AWS · 2026-09-29 조회')).toBeTruthy(),
+    )
+    expect(
+      within(conditions).getByText(/서울·도쿄·싱가포르 지역과 모든 지역 공통 가격/),
+    ).toBeTruthy()
+    const option = within(within(b200()).getByLabelText('B200 가격')).getByRole('option', {
+      name: /AWS/,
+    })
+    expect(option.textContent).toContain('도쿄')
+
+    // Act: 기본으로 되돌리면, 조작 값에서 가격 지역을 지운다.
+    await user.selectOptions(select, 'default')
+
+    // Assert
+    await waitFor(() => expect(calls.at(-1)).not.toHaveProperty('priceRegion'))
   })
 
   it('운영점 값 행마다 처리량의 측정 출처를 가격 출처와 함께 표시하고, 측정일은 줄을 바꾸지 않는 별도 요소에 둔다', async () => {

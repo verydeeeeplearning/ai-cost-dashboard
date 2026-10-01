@@ -10,6 +10,12 @@ import type {
   ScenarioInput,
 } from '@/application/dtos/scenario-input'
 
+/** 기본 가격의 가격 지역이다. default는 기존 가격 목록(대부분 미국 지역)이고, asia는 서울·도쿄·싱가포르다. */
+export type PriceRegionDto = 'default' | 'asia'
+
+/** 가격 지역 조작 값의 허용 값이다. */
+export const PRICE_REGIONS: readonly PriceRegionDto[] = Object.freeze(['default', 'asia'])
+
 /** 하드웨어 1종의 조작 값이다. 값을 비우면, 가격 선택 규칙과 곡선 선택 규칙의 기본값을 사용한다. */
 export interface HardwareSettings {
   /** 사용할 구성의 곡선 ID다. 지정하지 않으면, 운영점에서 처리량이 가장 높은 구성의 곡선이다. */
@@ -42,6 +48,11 @@ export interface HardwareComparisonSettings {
   readonly headroomFactor?: string
   /** 자체 운영의 월 운영 고정비다. 지정하지 않으면, 기준정보의 운영 고정비다. */
   readonly operatingCostPerMonth?: string
+  /**
+   * 기본 가격(공개 온디맨드 중앙값)을 계산하는 가격 지역이다. 지정하지 않으면, default(아시아 지역 가격을 제외한 기존
+   * 목록)이고, asia는 서울·도쿄·싱가포르 지역과 모든 지역 공통 가격이다. 공유 주소의 값이므로 문자열로 받고 검사한다.
+   */
+  readonly priceRegion?: string
   /** 하드웨어 ID별 조작 값이다. */
   readonly hardware?: Readonly<Record<string, HardwareSettings>>
 }
@@ -118,6 +129,10 @@ export interface GpuPriceEntryDto {
   readonly sourceRef: string
   readonly asOf: string
   readonly note?: string
+  /** 가격의 클라우드 지역 코드다. 모든 지역 공통 가격은 global이고, 지역을 공개하지 않은 가격은 없다. */
+  readonly region?: string
+  /** 지역이 아시아 가격 기준 도시(서울, 도쿄, 싱가포르)이면, 도시다. */
+  readonly asiaCity?: 'seoul' | 'tokyo' | 'singapore'
 }
 
 /** 계산에 사용한 가격이다. rule은 가격 선택 규칙이고, 항목에서 가져온 가격이면, entry가 있다. */
@@ -208,6 +223,8 @@ export interface HardwareComparisonViewDto {
     readonly retrievedAt: string
   }
   readonly priceCatalog: { readonly catalogId: string; readonly sourceNote: string }
+  /** 기본 가격을 계산한 가격 지역이다. */
+  readonly priceRegion: PriceRegionDto
   readonly currency: string
   readonly models: readonly BenchmarkModelOptionDto[]
   readonly model: BenchmarkModelOptionDto

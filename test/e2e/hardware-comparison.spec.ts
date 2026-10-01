@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
-// GPU 하드웨어 비교 화면의 조작을 번들 자료(InferenceX 스냅숏 inferencex-2026-09-29, GPU 가격 목록 2026-09)와 워크북
+// GPU 하드웨어 비교 화면의 조작을 번들 자료(InferenceX 스냅숏 inferencex-2026-09-29, GPU 가격 목록 2026-10)와 워크북
 // 기본 시나리오로 검증한다. 기본 조건은 생산성·운영 업무, Qwen-3.5, 1k/1k, FP8이고, 운영점은 모든 측정 하드웨어의
 // 측정 범위에 포함되는 가장 낮은 응답 속도(37토큰/초)다.
 
@@ -233,6 +233,34 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     await expect
       .poll(() => hardwareState(page).settings)
       .toMatchObject({ hardware: { b200: { entryId: 'semianalysis-b200-rental-estimate' } } })
+  })
+
+  test('가격 지역을 아시아로 바꾸면, 서울·도쿄·싱가포르와 지역 공통 가격의 중앙값으로 다시 계산하고, 공유 링크가 복원한다(아시아 가격 4단계)', async ({
+    page,
+  }) => {
+    await openHardware(page)
+    const conditions = page.getByRole('region', { name: '비교 조건' })
+    const b200 = row(page, 'b200')
+    await expect(b200).toContainText('공개 임대 가격 · Nebius')
+    await expect(conditions).toContainText('대부분 미국 지역 가격이다')
+
+    await conditions.getByLabel('가격 지역').selectOption('asia')
+
+    // B200의 아시아 범위 공개 온디맨드 가격은 OCI(지역 공통) 1건이다.
+    await expect(b200).toContainText('공개 임대 가격 · Oracle OCI')
+    await expect(conditions).toContainText('서울·도쿄·싱가포르 지역과 모든 지역 공통 가격(OCI)')
+    await expect.poll(() => hardwareState(page).settings).toMatchObject({ priceRegion: 'asia' })
+    await openPriceSettings(row(page, 'h100'))
+    await expect(row(page, 'h100').getByLabel('H100 가격')).toContainText(
+      'AWS p5.48xlarge (ap-northeast-1) · 도쿄',
+    )
+
+    await page.reload()
+    await expect(chart(page)).toBeVisible()
+    await expect(
+      page.getByRole('region', { name: '비교 조건' }).getByLabel('가격 지역'),
+    ).toHaveValue('asia')
+    await expect(row(page, 'b200')).toContainText('공개 임대 가격 · Oracle OCI')
   })
 
   test('근거 보기에서 운영점 값의 산식, 측정 실행 기록, 가격 출처, InferenceX 출처를 확인한다', async ({

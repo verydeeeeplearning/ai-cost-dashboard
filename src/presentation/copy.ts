@@ -1453,6 +1453,16 @@ export const COPY = {
     scenarioChosen: (input: string, output: string, id: string, approximated: boolean) =>
       `업무 길이 ${input}·${output}토큰, 측정 길이 ${id}${approximated ? ' · 근사값' : ''}`,
     precisionLabel: '정밀도',
+    priceRegionLabel: '가격 지역',
+    priceRegionOptions: {
+      default: '기본(미국 중심)',
+      asia: '아시아(서울·도쿄·싱가포르)',
+    },
+    priceRegionNote: {
+      default: '기본 가격은 가격 목록의 공개 온디맨드 중앙값이며, 대부분 미국 지역 가격이다.',
+      asia: '기본 가격은 서울·도쿄·싱가포르 지역과 모든 지역 공통 가격(OCI)의 공개 온디맨드 중앙값이다. 해당 가격이 없는 하드웨어는 가격을 입력해야 한다.',
+    },
+    asiaCities: { seoul: '서울', tokyo: '도쿄', singapore: '싱가포르' },
     operatingPointLabel: '운영점(토큰/초)',
     operatingPointSlider: '운영점 조절',
     operatingPointSource: {
@@ -1502,8 +1512,14 @@ export const COPY = {
     priceSettings: '가격과 임대 단위',
     priceLabel: (name: string) => `${name} 가격`,
     priceDefault: '가격 목록 기본값(공개 온디맨드 중앙값)',
-    priceOption: (provider: string, product: string, condition: string, hourly: string) =>
-      `${provider} ${product} · ${condition} · ${hourly}/GPU·시간`,
+    priceOption: (
+      provider: string,
+      product: string,
+      condition: string,
+      hourly: string,
+      city?: string,
+    ) =>
+      `${provider} ${product}${city === undefined ? '' : ` · ${city}`} · ${condition} · ${hourly}/GPU·시간`,
     orgQuoteLabel: (name: string) => `${name} 조직 견적(USD/GPU·시간)`,
     useReferenceLabel: (name: string) => `${name} 참고 추정가 적용`,
     rentalUnitLabel: (name: string) => `${name} 임대 단위`,

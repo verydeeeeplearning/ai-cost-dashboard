@@ -11,9 +11,11 @@ import { toEvidenceDto } from '@/application/mappers/domain-dto'
 import type { MoneyDisplay } from '@/application/mappers/money-display'
 import type { SnapshotCurve } from '@/application/reference-data/benchmark-snapshot'
 import {
+  asiaCityOf,
   referenceFallbackAvailable,
   type GpuPriceEntry,
   type HardwarePriceSelection,
+  type PriceRegionScope,
 } from '@/domain/services/gpu-price-selection'
 import type { HardwareResult, OperatingValue } from '@/domain/services/hardware-comparison'
 import { Money } from '@/domain/value-objects/money'
@@ -24,6 +26,7 @@ export function toHardwareRowDto(
   result: HardwareResult,
   display: MoneyDisplay,
   currency: string,
+  priceRegion: PriceRegionScope = 'default',
 ): HardwareRowDto {
   const { hardware, candidate, chosen, selection, entries } = plan
   const entry = entries.find(({ id }) => id === selection?.entryId)
@@ -51,7 +54,7 @@ export function toHardwareRowDto(
     approximated: result.approximated,
     ...(selection === undefined ? {} : { price: appliedPriceOf(selection, entry) }),
     priceEntries: entries.map(priceEntryOf),
-    referenceAvailable: referenceFallbackAvailable(entries, hardware.id),
+    referenceAvailable: referenceFallbackAvailable(entries, hardware.id, priceRegion),
     operating: operatingOf(result.operating, display, currency),
   }
 }
@@ -103,6 +106,7 @@ function curveOf(
 }
 
 function priceEntryOf(entry: GpuPriceEntry): GpuPriceEntryDto {
+  const asiaCity = entry.region === undefined ? undefined : asiaCityOf(entry.region)
   return {
     id: entry.id,
     provider: entry.provider,
@@ -114,6 +118,8 @@ function priceEntryOf(entry: GpuPriceEntry): GpuPriceEntryDto {
     sourceRef: entry.sourceRef,
     asOf: entry.asOf,
     ...(entry.note === undefined ? {} : { note: entry.note }),
+    ...(entry.region === undefined ? {} : { region: entry.region }),
+    ...(asiaCity === undefined ? {} : { asiaCity }),
   }
 }
 

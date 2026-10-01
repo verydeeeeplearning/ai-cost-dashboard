@@ -6,7 +6,12 @@ import type {
 } from '@/application/dtos/hardware-comparison-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { Result } from '@/application/errors'
-import { normalizedSettings, reject, settingIssues } from '@/application/hardware/comparison-input'
+import {
+  normalizedSettings,
+  priceRegionOf,
+  reject,
+  settingIssues,
+} from '@/application/hardware/comparison-input'
 import { hardwarePlans } from '@/application/hardware/hardware-plans'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
 import { toEvidenceDto } from '@/application/mappers/domain-dto'
@@ -190,6 +195,7 @@ function comparisonView(
   const operatingCost = operatingCostValue.value
   const curves = scenarioCurves.filter(({ key }) => key.precision === precision)
   const { operatingPoint, operatingPointSource } = operatingPointOf(settings, workload, curves)
+  const priceRegion = priceRegionOf(settings) ?? 'default'
   const plans = hardwarePlans({
     snapshot,
     curves,
@@ -233,6 +239,7 @@ function comparisonView(
       retrievedAt: snapshot.source.retrievedAt,
     },
     priceCatalog: { catalogId: catalog.catalogId, sourceNote: catalog.sourceNote },
+    priceRegion,
     currency: release.currency,
     models: models.map(modelOption),
     model: modelOption(candidate),
@@ -257,7 +264,13 @@ function comparisonView(
     headroomFactor: headroomFactor.toString(),
     operatingCostPerMonth: display.money(operatingCost),
     hardware: plans.map((plan, index) =>
-      toHardwareRowDto(plan, result.hardware[index] as HardwareResult, display, release.currency),
+      toHardwareRowDto(
+        plan,
+        result.hardware[index] as HardwareResult,
+        display,
+        release.currency,
+        priceRegion,
+      ),
     ),
     envelope: result.envelope.map(({ hardwareId, from, to }) => ({
       hardwareId,

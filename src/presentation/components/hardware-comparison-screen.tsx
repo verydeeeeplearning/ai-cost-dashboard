@@ -3,13 +3,14 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useId, useMemo, useState } from 'react'
 import type { CostValueDto, MoneyDto } from '@/application/dtos/common'
-import type {
-  AppliedHardwareOptionDto,
-  ApplyHardwareRequest,
-  HardwareComparisonSettings,
-  HardwareComparisonViewDto,
-  HardwareRowDto,
-  HardwareSettings,
+import {
+  PRICE_REGIONS,
+  type AppliedHardwareOptionDto,
+  type ApplyHardwareRequest,
+  type HardwareComparisonSettings,
+  type HardwareComparisonViewDto,
+  type HardwareRowDto,
+  type HardwareSettings,
 } from '@/application/dtos/hardware-comparison-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { Result } from '@/application/errors'
@@ -353,6 +354,24 @@ export function HardwareComparisonScreen({
             ))}
           </select>
         </label>
+        <label className={styles.field}>
+          <span>{copy.priceRegionLabel}</span>
+          <select
+            value={view.priceRegion}
+            onChange={(event) =>
+              updateSetting(
+                'priceRegion',
+                event.target.value === 'default' ? undefined : event.target.value,
+              )
+            }
+          >
+            {PRICE_REGIONS.map((region) => (
+              <option key={region} value={region}>
+                {copy.priceRegionOptions[region]}
+              </option>
+            ))}
+          </select>
+        </label>
         <div className={styles.pointField}>
           <label className={styles.field}>
             <span>{copy.operatingPointLabel}</span>
@@ -396,6 +415,7 @@ export function HardwareComparisonScreen({
             )}
           </p>
           <p>{copy.operatingPointSource[view.operatingPointSource]}</p>
+          <p>{copy.priceRegionNote[view.priceRegion]}</p>
           <p>
             {copy.usageLine(
               formatTokens(view.monthlyTokens),
@@ -811,7 +831,8 @@ function HardwareValueRow({
                         ? COPY.hardwarePage.chips.reference
                         : (PRICING_CONDITION_LABELS[item.pricingCondition] ??
                             item.pricingCondition),
-                      `$${item.hourlyPerGpu}`,
+                      `${item.hourlyPerGpu}`,
+                      item.asiaCity === undefined ? undefined : copy.asiaCities[item.asiaCity],
                     )}
                   </option>
                 ))}

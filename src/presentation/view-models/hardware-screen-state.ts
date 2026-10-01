@@ -75,6 +75,8 @@ function settingsOf(raw: Record<string, unknown>): HardwareComparisonSettings {
   const entries: [string, unknown][] = SETTING_KEYS.flatMap((key) =>
     isText(raw[key]) ? [[key, raw[key]] as [string, unknown]] : [],
   )
+  // 가격 지역은 기본값(default)이 아닌 허용 값(asia)만 기록한다.
+  if (raw.priceRegion === 'asia') entries.push(['priceRegion', 'asia'])
   if (isRecord(raw.hardware)) {
     const hardware = Object.entries(raw.hardware)
       .slice(0, MAX_HARDWARE)

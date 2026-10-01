@@ -2,7 +2,7 @@ import type {
   HardwareComparisonSettings,
   HardwareSettings,
 } from '@/application/dtos/hardware-comparison-view'
-import { reject } from '@/application/hardware/comparison-input'
+import { priceRegionOf, reject } from '@/application/hardware/comparison-input'
 import type {
   BenchmarkSnapshot,
   SnapshotCurve,
@@ -16,6 +16,7 @@ import {
   selectHardwarePrice,
   type GpuPriceEntry,
   type HardwarePriceSelection,
+  type PriceRegionScope,
 } from '@/domain/services/gpu-price-selection'
 import type { HardwareCandidate } from '@/domain/services/hardware-comparison'
 import { Decimal } from '@/domain/value-objects/decimal'
@@ -85,10 +86,11 @@ export function hardwarePlans(inputs: PlanInputs): HardwarePlan[] {
     (Object.hasOwn(settings.hardware ?? {}, hardwareId)
       ? settings.hardware?.[hardwareId]
       : undefined) ?? {}
+  const regionScope = priceRegionOf(settings) ?? 'default'
   const pricingOf = (hardware: GpuHardware) => {
     const setting = settingOf(hardware.id)
     const entries = catalog.entries.filter(({ hardwareId }) => hardwareId === hardware.id)
-    const selection = priceSelectionOf(hardware.id, setting, entries)
+    const selection = priceSelectionOf(hardware.id, setting, entries, regionScope)
     const gpusPerUnit = rentalUnitOf(hardware, setting, selection, entries)
     return { setting, entries, selection, gpusPerUnit }
   }
@@ -151,6 +153,7 @@ function priceSelectionOf(
   hardwareId: string,
   setting: HardwareSettings,
   entries: readonly GpuPriceEntry[],
+  regionScope: PriceRegionScope,
 ): HardwarePriceSelection | undefined {
   if (setting.entryId !== undefined && !entries.some(({ id }) => id === setting.entryId)) {
     reject(
@@ -166,6 +169,7 @@ function priceSelectionOf(
       : { orgQuote: { hourlyPerGpu: Decimal.parse(setting.orgQuote) } }),
     ...(setting.entryId === undefined ? {} : { entryId: setting.entryId }),
     allowReference: setting.useReference === true,
+    regionScope,
   })
 }
 

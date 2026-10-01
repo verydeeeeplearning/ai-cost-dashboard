@@ -17,7 +17,8 @@
 /* 비교 조건은 화면 위쪽의 띠다. 넓은 화면에서는 조건 항목과 읽은 값을 한 줄로 둔다. */
 .conditions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  /* 조건 6개(선택 5개와 운영점)가 넓은 화면에서 한 줄을 채우고, 좁은 화면에서는 160px 단위로 줄을 바꾼다. */
+  grid-template-columns: repeat(auto-fit, minmax(max(160px, calc((100% - 100px) / 6)), 1fr));
   gap: 14px 20px;
   align-items: end;
   padding: 16px 18px;

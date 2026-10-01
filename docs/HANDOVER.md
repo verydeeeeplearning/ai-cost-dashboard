@@ -58,6 +58,8 @@
 | 2C | 6 | 6-1~6-5 로컬 완료. 0015 운영 적용, 운영 DB의 환율 출처 등록, 예약 작업은 사용자 승인이 필요하다 |
 | 2C | 7 | 7-1~7-11 로컬 완료, 품질 명령 11개 통과(beeb35f, 플랫폼 E2E 42개), 변이 6개 검출, 실적 100,000행 조회 P95 507ms. 0016 운영 적용, 청구 등록부·관리자 키 등록, 실제 계정의 자료 대조(Task 7.32)는 사용자 승인이 필요하다 |
 
+**아시아 지역 GPU 가격 기준(2026-10-01, main에서 진행)**: 사용자 승인으로 [아시아 GPU 가격 계획](plans/PLAN_asia-gpu-pricing.md)의 4단계를 main에서 진행해 로컬 완료했다. 하드웨어 비교 화면에서 가격 지역(기본, 아시아(서울·도쿄·싱가포르))을 선택할 수 있고, 번들 GPU 가격 목록은 `gpu-prices-2026-10`(아시아 항목 16개 추가)이다. AWS EC2 수집기는 서울·도쿄·싱가포르 가격 파일을 지역별 페이지로 수집하고, Azure 수집기는 japaneast를 추가했으며, OCI 수집기는 지역을 `global`로 기록한다. 품질 명령 11개가 통과했다. 남은 작업은 main push(사용자 확인), gpu-rental 예약 수집 1회 실행과 후보 검토다. 커밋 메시지는 `(아시아 가격 <단계>단계)` 형식을 사용했다.
+
 **단계 5의 설계 메모**: 공개 발행 릴리스의 성능 곡선은 스냅숏 ID `release-<릴리스 ID>`로 제공한다(`src/infrastructure/reference-data/release-benchmark-snapshots.ts`, K4 `GET /api/benchmarks/snapshots/:snapshotId`). 서버 계산과 현재 자료 묶음은 곡선이 있는 공개 현재 버전의 스냅숏을 사용하고, 브라우저는 HTTP 배포에서 `HttpBenchmarkRepository`로 같은 스냅숏을 읽는다. 형식 5의 성능 선택은 하드웨어 대안 곡선의 발행 개정 ID와 같아야 하고, 선택한 가동률을 대안에 적용한다. 운영 절차는 `docs/operations/benchmark-snapshot.md`의 '발행 성능 곡선' 절에 있다. 또한 플랫폼 E2E의 로컬 PGlite 최대 연결 수를 3개로 늘렸다(작업자 2개와 서버 풀 1개).
 
 **3-5의 설계 메모**: 계획의 '저장 비교와 성능' 절(UC21~UC23), J1~J4 API 표, 'comparisons'·'comparison_runs' 테이블 설명을 따른다. 다음 마이그레이션 번호는 0011이다(계획 문서는 0009로 적었으나, 0009·0010은 이미 사용했다). 비교 종류·비교 가능성·금액 차이는 3-4의 `src/domain/platform/comparisons/comparison.ts`를 사용하고, 실행의 가격 참조와 비교 기준은 `use-cases/comparisons/comparison-mappers.ts`의 `comparisonFactsOf`로 만든다. 3-5는 2026-09-30에 로컬 커밋으로 완료했다. 요청 종류와 실제 변경이 다르면 `requestedKindIssues`의 KIND_MISMATCH로 422를 반환한다. 저장 결과는 불변이며, 조회할 때 다시 계산하지 않는다.
