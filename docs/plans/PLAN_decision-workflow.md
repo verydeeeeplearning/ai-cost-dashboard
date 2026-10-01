@@ -1,6 +1,6 @@
 # Implementation Plan: 최신 모델 기반 의사결정 흐름
 
-- 상태: 2026-10-01 사용자 요청으로 로컬 구현을 시작했다. DW1과 DW2의 로컬 구현과 품질 명령 11개, DW3-1의 로컬 구현·회귀를 마쳤다. 다음 작업은 DW3-2의 좁은 수요 기반 후보 비교다. 운영 반영·사용자 확인은 대기한다.
+- 상태: 2026-10-01 사용자 요청으로 로컬 구현을 시작했다. DW1과 DW2의 로컬 구현과 품질 명령 11개, DW3-1~DW3-2의 로컬 구현·회귀를 마쳤다. 다음 작업은 DW3-3의 업무·조건 화면과 참고 가정이다. 운영 반영·사용자 확인은 대기한다.
 - 작성일: 2026-10-01, 최종 갱신일: 2026-10-02, 한국 시간이다.
 - 계획 식별자: DW다. 기존 2C·2D·아시아 가격 계획의 완료 단계를 다시 부여하지 않는다.
 - 기준 코드: main `ea2d2b6`이다. 실행 에이전트는 착수 시 실제 HEAD와 작업 트리를 다시 기록한다.
@@ -387,10 +387,10 @@
 ### DW3-2 좁은 수요 기반 후보 비교
 
 - 선행: DW3-1이다. 근거·파일: E09, `model-performance-view.ts`, `CompareModelPerformance`, `scenario-validation.ts`, demand·requestCost·blendedPrice 계산이다.
-- [ ] RED: selection·baseline이 없는 유효 업무 입력이 후보 비용을 얻는 반례와 수요 없는 목록 탐색·응답 조건 오류를 만든다.
-- [ ] GREEN: 기준정보·대상 업무 수요·요구 조건·탐색 버전만 받는 후보 경로를 추가한다. 기존 `execute(ScenarioInput)`은 호환하고 수요·가격 계산을 공유한다.
-- [ ] REFACTOR: private 검증을 필요한 작은 공용 함수로 분리한다. 임시 selection·baseline이나 createDefaultScenario를 이용한 우회를 제거한다.
-- [ ] 검증·커밋: `compare-model-performance.test.ts`, `scenario-validation.test.ts`, 기존 prepare-scenario golden과 새 후보 입력 반례를 실행한다.
+- [x] RED: selection·baseline이 없는 유효 업무 입력이 후보 비용을 얻는 반례와 수요 없는 목록 탐색·응답 조건 오류를 만든다.
+- [x] GREEN: 기준정보·대상 업무 수요·요구 조건·탐색 버전만 받는 후보 경로를 추가한다. 기존 `execute(ScenarioInput)`은 호환하고 수요·가격 계산을 공유한다.
+- [x] REFACTOR: private 검증을 필요한 작은 공용 함수로 분리한다. 임시 selection·baseline이나 createDefaultScenario를 이용한 우회를 제거한다.
+- [x] 검증·커밋: `compare-model-performance.test.ts`, `scenario-validation.test.ts`, 기존 prepare-scenario golden과 새 후보 입력 반례를 실행한다.
 - 완료 조건: 수요만으로 요청당/기간별 참고 비용을 계산할 수 있고 전체 견적·절감률·승인 결과로 표시하지 않는다.
 
 ### DW3-3 업무·조건 화면과 참고 가정
@@ -1082,6 +1082,14 @@ REFACTOR: 정리한 범위, 재검증:
 - 공식 목록의 4개 가격 없음 반례도 모델 행이 없어 RED로 실패한 뒤 통과했다. 기존 공통 모델 목록 읽기에 메타데이터 생성을 추가했고 공식 목록 파서도 `/2`로 구분한다. 문맥/출력 한도의 의미를 확인하지 않은 max_tokens는 원문 사양으로만 보존하며 문맥 길이를 추정하지 않는다.
 - 검증: 원문 어댑터·정규화·실행·일일 수집·HTTP·페이지 체크포인트·기존 DB 업그레이드 19개 파일 168개 테스트가 통과했다. typecheck·lint·format:check·lint:arch·db:check도 통과했다. DW2 전체 게이트 11개와 관리 화면의 최종 검증은 DW2-7 뒤에 수행한다.
 - 다음 작업은 DW2-2의 지표별 Epoch 성능 후보와 정규 내용 해시다. AA·성능 발행/조회·신선도·관리 화면과 MD11의 성능까지 포함한 검증은 대기한다. 기존 운영 `/1` 출처를 `/2`로 자동 수정하지 않으며, 새 출처 등록/활성화는 운영 반영 검토에서 별도 승인한다.
+
+### DW3-2 구현 기록(2026-10-02)
+
+- 시작 HEAD는 `f16e9ae`다. RED에서 선택·기준 없는 후보 실행 경로의 누락과 잘못된 공급업체 선택을 대표 단가로 성공 처리하는 문제를 재현했다. 명시적인 수요 5개·기간/업무·응답 조건의 누락은 후보 비용을 만들지 않는다.
+- `CompareModelPerformance.executeCandidates`는 대상 업무의 `CandidateDemandInput`과 고정 탐색 설정을 받고 선택·기준 조합을 생성하지 않는다. 기존 execute와 점수·가격·요청 비용·파레토 계산을 공유한다. 실제 견적 실행 ID/해시·기준 비용·절감률을 반환하지 않고, workload_reference와 요청·월·기간 참고 비용으로 표시 범위를 구분한다. 품질 미설정은 null과 충족 미확인을 유지한다.
+- 기존 계산 모델의 기간·업무·수요를 `buildScenarioDemand`로 분리하여 양쪽에서 사용한다. API 대안의 기존 생성도 공유하고, 후보 조회에는 GPU/좌석 단가나 전체 시나리오를 임의 구성하지 않는다. 월 요청 수에 반복 배수가 이미 포함되므로 반복 없는 단위 요청 비용과 곱해 한 번만 적용한다. 후보 수요가 없어도 모델 목록의 독립 조회는 유지한다.
+- 잘못된 공급업체 선택은 기존 검증을 좁은 타입으로 재사용해 거부하며 임의 단가로 대체하지 않는다. 첫 계층 검사에서 type import의 수요 타입과 모델 검증이 순환하는 것을 확인해 타입을 기존 scenario DTO에 두었다. 기존 ScenarioInput 형식·엔진 버전·저장 해시·일반 실행의 자기 운영 비교는 보존했다.
+- 기존 검증·초안·계산 모델·후보 비교·prepare golden·DB golden/parity·발행 가격 계산의 8개 파일·165개 테스트와 typecheck·lint(경고 없음)·format:check·lint:arch가 통과했다. 신규 패키지·DB·홈 전환·운영 변경·push는 없다. 다음 작업은 DW3-3의 업무·조건 화면과 명시적인 참고값 적용이다. DW3 전체 품질 게이트는 후속 화면 연결 뒤 수행한다.
 
 ### DW3-1 구현 기록(2026-10-02)
 

@@ -4,6 +4,7 @@ import type {
   HardwareOptionInput,
   HardwareWorkloadCurveInput,
   ScenarioInput,
+  ScenarioDemandInput,
   ScenarioWorkloadInput,
   ThroughputSelectionInput,
   VendorPriceSelectionInput,
@@ -150,18 +151,12 @@ const RENTAL_BUNDLED_COMPONENTS: readonly CostComponent[] = Object.freeze([
   'maintenance',
 ])
 
-/**
- * 계산 모델을 만든다. 입력은 형식 검사(validateScenarioFields)를 통과해야 한다.
- * 기준정보의 GPU 대안에는 같은 처리량, 여유율, 단가 조건을 적용하고, 선택한 단가 조건의 단가가 없으면,
- * 단가를 비워 두어 계산 엔진이 미산정으로 처리하게 한다. 반면 하드웨어 대안은 업무별 측정 곡선과 입력한 가격을
- * 사용한다(hardwareOptionOf). 하드웨어 대안이 있으면, hardware에 벤치마크 자료를 전달해야 한다.
- */
-export function buildScenarioModel(
-  input: ScenarioInput,
+/** 검증한 업무·기간에서 수요만 만든다. 선택·기준 조합·배포 대안을 요구하지 않는다. */
+export function buildScenarioDemand(
+  input: ScenarioDemandInput,
   release: ScopedRelease,
   options: ModelOptions = {},
-  hardware?: HardwareReferences,
-): ScenarioModel {
+) {
   const { adjustment } = options
   const periods = release.periods.map((reference) => {
     const entered = Decimal.parse(
@@ -204,10 +199,7 @@ export function buildScenarioModel(
     })
     return { template, entry, profile, workload }
   })
-  const throughput = throughputOf(input, release, options)
-  const model: ScenarioModel = {
-    release,
-    input,
+  return Object.freeze({
     periods: Object.freeze(periods.map(({ period }) => period)),
     workloadEntries: Object.freeze(
       workloads.map(({ template, entry, workload }) =>
@@ -242,6 +234,23 @@ export function buildScenarioModel(
         }),
       ),
     ),
+  })
+}
+
+/** 기존 견적의 검증한 입력에서 수요와 배포 대안을 만든다. 하드웨어가 있으면 고정 자료를 전달한다. */
+export function buildScenarioModel(
+  input: ScenarioInput,
+  release: ScopedRelease,
+  options: ModelOptions = {},
+  hardware?: HardwareReferences,
+): ScenarioModel {
+  const { adjustment } = options
+  const demand = buildScenarioDemand(input, release, options)
+  const throughput = throughputOf(input, release, options)
+  const model: ScenarioModel = {
+    release,
+    input,
+    ...demand,
     throughput,
     options: Object.freeze([
       ...release.options.map((template) =>
@@ -254,9 +263,9 @@ export function buildScenarioModel(
         selections: input.references?.throughputSelections ?? [],
         profileOf: (workloadId) =>
           required(
-            workloads.find(({ template }) => template.id === workloadId),
+            demand.workloads.find((row) => row.id === workloadId),
             `workloads.${workloadId}`,
-          ).profile,
+          ).demandProfile,
       }),
     ]),
     ...(hardware === undefined ? {} : { hardware }),
@@ -660,14 +669,8 @@ function vendorPricesOf(input: ScenarioInput): readonly VendorPriceSelectionInpu
   return input.references?.vendorPriceSelections ?? []
 }
 
-function optionOf(
-  template: DeploymentOptionTemplate,
-  release: ScopedRelease,
-  pricingCondition: RentalPricingCondition,
-  throughput: ScenarioThroughput,
-  vendorPrices: readonly VendorPriceSelectionInput[],
-): DeploymentOption {
-  const base = {
+function optionBaseOf(template: DeploymentOptionTemplate, release: ScopedRelease) {
+  return {
     id: template.id,
     name: template.name,
     qualityTier: template.qualityTier,
@@ -682,37 +685,66 @@ function optionOf(
     bundledComponents: template.bundledComponents,
     readiness: readinessOf(template),
   }
-  if (template.kind === 'api') {
-    const { inputPerMillion, outputPerMillion, sourceRef, cache, batch } = template.pricing
-    const responseSpeed = responseSpeedOf(template.responseSpeed)
-    return createApiOption({
-      ...base,
-      channel: template.channel,
-      ...(template.priceSelection === undefined
+}
+
+function apiOptionOf(
+  template: ApiOptionTemplate,
+  release: ScopedRelease,
+  vendorPrices: readonly VendorPriceSelectionInput[],
+) {
+  const base = optionBaseOf(template, release)
+  const { inputPerMillion, outputPerMillion, sourceRef, cache, batch } = template.pricing
+  const responseSpeed = responseSpeedOf(template.responseSpeed)
+  return createApiOption({
+    ...base,
+    channel: template.channel,
+    ...(template.priceSelection === undefined
+      ? {}
+      : { priceSelection: withVendorPrice(template.priceSelection, template.id, vendorPrices) }),
+    pricing: {
+      inputPerMillion,
+      outputPerMillion,
+      sourceRef,
+      ...(cache === undefined
         ? {}
-        : { priceSelection: withVendorPrice(template.priceSelection, template.id, vendorPrices) }),
-      pricing: {
-        inputPerMillion,
-        outputPerMillion,
-        sourceRef,
-        ...(cache === undefined
-          ? {}
-          : {
-              cache: {
-                readPerMillion: cache.readPerMillion,
-                writePerMillion: cache.writePerMillion,
-                ...(cache.sourceRef === undefined ? {} : { sourceRef: cache.sourceRef }),
-              },
-            }),
-        ...(batch === undefined
-          ? {}
-          : {
-              batch: { ...batch },
-            }),
-      },
-      ...(responseSpeed === undefined ? {} : { responseSpeed }),
-    })
-  }
+        : {
+            cache: {
+              readPerMillion: cache.readPerMillion,
+              writePerMillion: cache.writePerMillion,
+              ...(cache.sourceRef === undefined ? {} : { sourceRef: cache.sourceRef }),
+            },
+          }),
+      ...(batch === undefined
+        ? {}
+        : {
+            batch: { ...batch },
+          }),
+    },
+    ...(responseSpeed === undefined ? {} : { responseSpeed }),
+  })
+}
+
+/** 후보 비교는 API 대안만 해석하며 GPU·좌석 단가 조건을 생성하지 않는다. */
+export function candidateApiOptions(
+  release: ScopedRelease,
+  vendorPrices: readonly VendorPriceSelectionInput[] = [],
+) {
+  return Object.freeze(
+    release.options
+      .filter((template): template is ApiOptionTemplate => template.kind === 'api')
+      .map((template) => apiOptionOf(template, release, vendorPrices)),
+  )
+}
+
+function optionOf(
+  template: DeploymentOptionTemplate,
+  release: ScopedRelease,
+  pricingCondition: RentalPricingCondition,
+  throughput: ScenarioThroughput,
+  vendorPrices: readonly VendorPriceSelectionInput[],
+): DeploymentOption {
+  if (template.kind === 'api') return apiOptionOf(template, release, vendorPrices)
+  const base = optionBaseOf(template, release)
   if (template.kind === 'seat') {
     return createSeatOption({
       ...base,

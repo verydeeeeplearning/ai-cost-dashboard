@@ -9,7 +9,7 @@ import type { FieldIssue } from '@/application/errors'
 import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import {
   issue,
-  validateScenarioDemand,
+  validateCandidateDemand,
   validateScenarioFields,
   type ScenarioDemandInput,
 } from './scenario-validation'
@@ -108,22 +108,7 @@ export function prepareDecisionDraft(
     workloads,
     ...(draft.references === undefined ? {} : { references: draft.references }),
   }
-  const issues = [
-    ...validateScenarioDemand(candidateInput, scope),
-    ...workloads.flatMap((row) =>
-      DEMAND_PROFILE_FIELDS.flatMap((field) =>
-        row.demand?.[field] === undefined || row.demand[field] === ''
-          ? [
-              issue(
-                `workloads.${row.workloadId}.demand.${field}`,
-                'MISSING',
-                '수요 가정을 입력하거나 참고값을 명시적으로 적용한다',
-              ),
-            ]
-          : [],
-      ),
-    ),
-  ]
+  const issues = validateCandidateDemand(candidateInput, scope)
   if (issues.length > 0) return { status: 'partial', issues }
   if (
     workloadId !== undefined ||

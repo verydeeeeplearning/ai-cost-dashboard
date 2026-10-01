@@ -23,7 +23,7 @@ export interface ModelPerformanceSettings {
 export interface ModelPerformanceWorkloadDto {
   readonly id: string
   readonly name: string
-  readonly requiredTier: QualityTier
+  readonly requiredTier: QualityTier | null
   readonly inputTokens: string
   readonly outputTokens: string
   readonly multiplier: string
@@ -62,6 +62,12 @@ export interface ModelPerformancePointDto {
   /** 업무 기준 혼합 단가(100만 토큰당)다. 업무의 요청당 토큰이 0이면 없다. */
   readonly blendedPricePerMillion?: MoneyDto
   readonly requestCost: MoneyDto
+  /** 대상 업무의 수요만으로 산정한 참고 비용이다. 전체 견적·기준 대비 절감액이 아니다. */
+  readonly periodCosts?: readonly {
+    readonly periodId: string
+    readonly monthlyCost: MoneyDto
+    readonly periodCost: MoneyDto
+  }[]
   /** 지수 ÷ 혼합 단가다. 혼합 단가가 0이거나 없으면 없다. */
   readonly qualityPerCost?: string
   readonly onFrontier: boolean
@@ -116,6 +122,7 @@ export interface TierInversionDto {
 }
 
 export interface ModelPerformanceViewDto {
+  readonly costBasis?: 'workload_reference'
   readonly source: ModelPerformanceSource & { readonly snapshotId: string }
   readonly price: {
     readonly releaseId: string

@@ -11,6 +11,11 @@ import type {
   TierInversionDto,
 } from '@/application/dtos/model-performance-view'
 import type { ScenarioInput, VendorPriceSelectionInput } from '@/application/dtos/scenario-input'
+import type { CandidateDemandInput } from '@/application/scenario/decision-draft'
+import { validateCandidateDemand } from '@/application/scenario/scenario-validation'
+import { vendorPriceSelectionIssues } from '@/application/scenario/vendor-price-selection'
+import { buildScenarioDemand, candidateApiOptions } from '@/application/scenario/scenario-model'
+import { scopeRelease } from '@/application/reference-data/scope-release'
 import { ApplicationError, type Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
 import type { GpuPriceCatalogRepository } from '@/application/ports/gpu-price-catalog-repository'
@@ -75,89 +80,180 @@ export class CompareModelPerformance {
     input: ScenarioInput,
     settings: ModelPerformanceSettings = {},
   ): Promise<Result<ModelPerformanceViewDto>> {
-    return runUseCase(async () => {
-      if (
-        settings.metric !== undefined &&
-        !MODEL_PERFORMANCE_METRIC_IDS.includes(settings.metric)
-      ) {
-        throw settingsError('metric', `모델 성능 지표가 아니다: ${String(settings.metric)}`)
-      }
-      const { weights } = settings
-      if (weights !== undefined && !MODEL_WEIGHTS.includes(weights)) {
-        throw settingsError('weights', `가중치 공개 조건이 아니다: ${String(weights)}`)
-      }
-      const [{ model: scenario, release }, catalog, snapshot] = await Promise.all([
-        prepareScenario(input, this.dependencies),
-        this.catalog(input.releaseId),
-        this.dependencies.performance.getSnapshot(settings.snapshotId),
-      ])
-      const metric =
-        settings.metric ??
-        snapshot.metrics.find((row) => row.id === 'eci')?.id ??
-        snapshot.metrics[0]?.id
-      if (metric === undefined || !snapshot.metrics.some((row) => row.id === metric))
-        throw settingsError('metric', '선택한 출처가 제공하는 지표가 아니다.')
-      const workload =
-        settings.workloadId === undefined
-          ? scenario.workloads[0]
-          : scenario.workloads.find(({ id }) => id === settings.workloadId)
-      if (workload === undefined) {
-        throw settingsError('workloadId', `시나리오에 없는 업무다: ${settings.workloadId ?? ''}`)
-      }
-      const selectedOptionId = input.selection[workload.id]
-      const shape = shapeOf(workload)
-      const scored: ScoredModel[] = []
-      const missing: ModelPerformanceMissingDto[] = []
-      for (const model of catalog.filter(
-        (item) => weights === undefined || item.weights === weights,
-      )) {
-        const result = scoreModel(model, snapshot, metric, shape, {
-          workload,
-          options: scenario.options,
-          selectedOptionId,
-          vendorSelections: input.references?.vendorPriceSelections ?? [],
-        })
-        if ('reason' in result) {
-          missing.push(result)
-        } else {
-          scored.push(result)
-        }
-      }
-      const selfHost = await this.selfHostOf(input, workload.id, scored)
-      const meets = (item: ScoredModel) =>
-        item.model.qualityTier !== null &&
-        meetsQualityTier(item.model.qualityTier, workload.requiredTier)
-      const frontier = frontierOf(scored)
-      const eligibleFrontier = frontierOf(scored.filter(meets))
-      const ordered = scored.toSorted(
-        (left, right) =>
-          right.score.value.compare(left.score.value) ||
-          (left.blended ?? Decimal.ZERO).compare(right.blended ?? Decimal.ZERO),
+    return runUseCase(() => this.compare({ kind: 'scenario', input }, settings))
+  }
+
+  executeCandidates(
+    input: CandidateDemandInput,
+    settings: ModelPerformanceSettings = {},
+  ): Promise<Result<ModelPerformanceViewDto>> {
+    return runUseCase(() => this.compare({ kind: 'candidate', input }, settings))
+  }
+
+  private async demand(input: CandidateDemandInput, settings: ModelPerformanceSettings) {
+    const whole = scopeRelease(
+      await this.dependencies.referenceData.getRelease(input.releaseId),
+      input.workloadSetId,
+    )
+    if (whole === undefined) throw settingsError('workloadSetId', '기준자료에 없는 견적 방식이다.')
+    const id = settings.workloadId ?? input.workloads[0]?.workloadId
+    const release = { ...whole, workloads: whole.workloads.filter((row) => row.id === id) }
+    if (release.workloads.length === 0) throw settingsError('workloadId', '기준자료에 없는 업무다.')
+    const target = { ...input, workloads: input.workloads.filter((row) => row.workloadId === id) }
+    const issues = [
+      ...validateCandidateDemand(target, release),
+      ...vendorPriceSelectionIssues(input, release),
+    ]
+    if (issues.length > 0)
+      throw new ApplicationError(
+        'INVALID_SCENARIO',
+        '후보 비교에 필요한 업무 수요를 확인한다.',
+        issues,
       )
-      return deepFreeze({
-        source: { ...snapshot.source, snapshotId: snapshot.snapshotId },
-        price: {
-          releaseId: release.releaseId,
-          title: release.title,
-          priceAsOf: release.priceAsOf,
-          currency: release.currency,
-        },
-        workloads: scenario.workloads.map(workloadDtoOf),
-        workloadId: workload.id,
-        metrics: snapshot.metrics,
-        metric,
-        ...(weights === undefined ? {} : { weights }),
-        ...(selectedOptionId === undefined ? {} : { selectedOptionId }),
-        points: ordered.map((item) => ({
-          ...item.point,
-          onFrontier: frontier.has(item.model.id),
-          meetsRequiredTier: meets(item),
-          onEligibleFrontier: eligibleFrontier.has(item.model.id),
-          ...(selfHost.has(item.model.id) ? { selfHost: selfHost.get(item.model.id) } : {}),
-        })),
-        missing,
-        tierInversions: tierInversionsOf(ordered),
+    const demand = buildScenarioDemand(target, release)
+    return {
+      release,
+      model: {
+        ...demand,
+        options: candidateApiOptions(release, input.references?.vendorPriceSelections),
+      },
+    }
+  }
+
+  private async compare(
+    request:
+      | { kind: 'scenario'; input: ScenarioInput }
+      | { kind: 'candidate'; input: CandidateDemandInput },
+    settings: ModelPerformanceSettings,
+  ): Promise<ModelPerformanceViewDto> {
+    const { input } = request
+    if (settings.metric !== undefined && !MODEL_PERFORMANCE_METRIC_IDS.includes(settings.metric)) {
+      throw settingsError('metric', `모델 성능 지표가 아니다: ${String(settings.metric)}`)
+    }
+    const { weights } = settings
+    if (weights !== undefined && !MODEL_WEIGHTS.includes(weights)) {
+      throw settingsError('weights', `가중치 공개 조건이 아니다: ${String(weights)}`)
+    }
+    const [{ model: scenario, release }, catalog, snapshot] = await Promise.all([
+      request.kind === 'scenario'
+        ? prepareScenario(request.input, this.dependencies)
+        : this.demand(request.input, settings),
+      this.catalog(input.releaseId),
+      this.dependencies.performance.getSnapshot(settings.snapshotId),
+    ])
+    const metric =
+      settings.metric ??
+      snapshot.metrics.find((row) => row.id === 'eci')?.id ??
+      snapshot.metrics[0]?.id
+    if (metric === undefined || !snapshot.metrics.some((row) => row.id === metric))
+      throw settingsError('metric', '선택한 출처가 제공하는 지표가 아니다.')
+    const workload =
+      settings.workloadId === undefined
+        ? scenario.workloads[0]
+        : scenario.workloads.find(({ id }) => id === settings.workloadId)
+    if (workload === undefined) {
+      throw settingsError('workloadId', `시나리오에 없는 업무다: ${settings.workloadId ?? ''}`)
+    }
+    const selectedOptionId =
+      request.kind === 'scenario' ? request.input.selection[workload.id] : undefined
+    const shape = shapeOf(workload)
+    const scored: ScoredModel[] = []
+    const missing: ModelPerformanceMissingDto[] = []
+    for (const model of catalog.filter(
+      (item) => weights === undefined || item.weights === weights,
+    )) {
+      const result = scoreModel(model, snapshot, metric, shape, {
+        workload,
+        options: scenario.options,
+        selectedOptionId,
+        vendorSelections: input.references?.vendorPriceSelections ?? [],
       })
+      if ('reason' in result) {
+        missing.push(result)
+      } else {
+        scored.push(result)
+      }
+    }
+    const selfHost =
+      request.kind === 'scenario'
+        ? await this.selfHostOf(request.input, workload.id, scored)
+        : new Map<string, SelfHostPerformanceDto>()
+    const requiredTier =
+      request.kind === 'candidate'
+        ? (request.input.workloads.find((row) => row.workloadId === workload.id)?.requiredTier ??
+          null)
+        : workload.requiredTier
+    const meets = (item: ScoredModel) =>
+      requiredTier !== null &&
+      item.model.qualityTier !== null &&
+      meetsQualityTier(item.model.qualityTier, requiredTier)
+    const frontier = frontierOf(scored)
+    const eligibleFrontier = frontierOf(scored.filter(meets))
+    const ordered = scored.toSorted(
+      (left, right) =>
+        right.score.value.compare(left.score.value) ||
+        (left.blended ?? Decimal.ZERO).compare(right.blended ?? Decimal.ZERO),
+    )
+    return deepFreeze({
+      ...(request.kind === 'candidate' ? { costBasis: 'workload_reference' as const } : {}),
+      source: { ...snapshot.source, snapshotId: snapshot.snapshotId },
+      price: {
+        releaseId: release.releaseId,
+        title: release.title,
+        priceAsOf: release.priceAsOf,
+        currency: release.currency,
+      },
+      workloads: scenario.workloads.map((row) => ({
+        ...workloadDtoOf(row),
+        ...(request.kind === 'candidate'
+          ? {
+              requiredTier:
+                request.input.workloads.find((entry) => entry.workloadId === row.id)
+                  ?.requiredTier ?? null,
+            }
+          : {}),
+      })),
+      workloadId: workload.id,
+      metrics: snapshot.metrics,
+      metric,
+      ...(weights === undefined ? {} : { weights }),
+      ...(selectedOptionId === undefined ? {} : { selectedOptionId }),
+      points: ordered.map((item) => ({
+        ...item.point,
+        ...(request.kind === 'candidate'
+          ? {
+              periodCosts: scenario.demands
+                .filter((row) => row.workloadId === workload.id)
+                .map((row) => {
+                  const unit = requestCost(
+                    { ...shape, multiplier: Decimal.ONE },
+                    {
+                      inputPerMillion: Decimal.parse(item.point.price.inputPerMillion.amount),
+                      outputPerMillion: Decimal.parse(item.point.price.outputPerMillion.amount),
+                    },
+                  )
+                  const currency = item.point.price.inputPerMillion.currency
+                  return {
+                    periodId: row.periodId,
+                    monthlyCost: {
+                      amount: unit.times(row.result.monthlyRequests).toString(),
+                      currency,
+                    },
+                    periodCost: {
+                      amount: unit.times(row.result.periodRequests).toString(),
+                      currency,
+                    },
+                  }
+                }),
+            }
+          : {}),
+        onFrontier: frontier.has(item.model.id),
+        meetsRequiredTier: meets(item),
+        onEligibleFrontier: eligibleFrontier.has(item.model.id),
+        ...(selfHost.has(item.model.id) ? { selfHost: selfHost.get(item.model.id) } : {}),
+      })),
+      missing,
+      tierInversions: tierInversionsOf(ordered),
     })
   }
 

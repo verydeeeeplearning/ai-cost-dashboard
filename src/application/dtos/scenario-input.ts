@@ -363,3 +363,9 @@ export interface ScenarioInput {
   /** 외부 참조 선택이다. 형식 5에만 있다. */
   readonly references?: ReferenceSelectionInput
 }
+
+/** 선택·기준 조합 없이 후보 비교에 사용하는 업무 수요다. */
+export type ScenarioDemandInput = Pick<
+  ScenarioInput,
+  'releaseId' | 'workloadSetId' | 'periods' | 'workloads'
+>

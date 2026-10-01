@@ -21,7 +21,7 @@ function apiSelectionOf(
  * 있어야 한다. 없는 대안, 가격 선택이 없는 대안, 대안에 없는 개정은 존재를 구분하지 않고 VENDOR_PRICE_NOT_FOUND다.
  */
 export function vendorPriceSelectionIssues(
-  input: ScenarioInput,
+  input: Pick<ScenarioInput, 'references'>,
   release: ScopedRelease,
 ): FieldIssue[] {
   const selections = input.references?.vendorPriceSelections ?? []

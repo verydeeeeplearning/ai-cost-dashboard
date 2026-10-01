@@ -6,6 +6,7 @@ import {
   SCENARIO_SCHEMA_VERSION,
   type ResponseTargetInput,
   type ScenarioInput,
+  type ScenarioDemandInput,
   type ScenarioWorkloadInput,
   type ThroughputCurvePointInput,
   type WorkloadDemandInput,
@@ -40,10 +41,7 @@ import type { ScenarioModel } from './scenario-model'
 export { decimalIssues, issue, parseDecimal } from './field-issues'
 
 type SelectionKey = 'selection' | 'baselineSelection'
-export type ScenarioDemandInput = Pick<
-  ScenarioInput,
-  'releaseId' | 'workloadSetId' | 'periods' | 'workloads'
->
+export type { ScenarioDemandInput } from '@/application/dtos/scenario-input'
 
 /** 선택 조합 없이 업무와 수요 조건만 검사한다. 기존 입력 검증의 규칙을 공유한다. */
 export function validateScenarioDemand(
@@ -59,6 +57,29 @@ export function validateScenarioDemand(
       : [issue('workloadSetId', 'WORKLOAD_SET_MISMATCH', '기준정보에 적용한 업무 묶음과 다르다')]),
     ...periodIssues(input, release),
     ...workloadIssues(input, release),
+  ]
+}
+
+/** 새 후보는 참고 숫자를 자동 적용하지 않고 필요한 수요 가정을 모두 확인한다. */
+export function validateCandidateDemand(
+  input: ScenarioDemandInput,
+  release: ScopedRelease,
+): FieldIssue[] {
+  return [
+    ...validateScenarioDemand(input, release),
+    ...input.workloads.flatMap((row) =>
+      DEMAND_PROFILE_FIELDS.flatMap((field) =>
+        row.demand?.[field] === undefined || row.demand[field] === ''
+          ? [
+              issue(
+                `workloads.${row.workloadId}.demand.${field}`,
+                'MISSING',
+                '수요 가정을 입력하거나 참고값을 명시적으로 적용한다',
+              ),
+            ]
+          : [],
+      ),
+    ),
   ]
 }
 

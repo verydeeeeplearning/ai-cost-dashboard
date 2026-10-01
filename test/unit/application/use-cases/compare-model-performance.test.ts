@@ -1,11 +1,13 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import type {
   ModelPerformanceSettings,
   ModelPerformanceViewDto,
 } from '@/application/dtos/model-performance-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { CandidateDemandInput } from '@/application/scenario/decision-draft'
 import { CompareHardware } from '@/application/use-cases/compare-hardware'
 import { CompareModelPerformance } from '@/application/use-cases/compare-model-performance'
+import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import { Decimal } from '@/domain/value-objects/decimal'
 import {
   FakeHasher,
@@ -52,6 +54,163 @@ async function compare(
 const idsOf = (view: ModelPerformanceViewDto) => view.points.map(({ modelId }) => modelId)
 
 describe('CompareModelPerformance', () => {
+  it('수요 없는 목록 탐색은 유지하고, 후보의 명시적인 0과 품질 미설정을 전체 견적이나 품질 충족으로 바꾸지 않는다', async () => {
+    const listing = await new ListModelCatalog({
+      referenceData: new FakeReferenceDataRepository(catalogRelease()),
+      catalogs: new FakeModelCatalogRepository(),
+    }).execute({ releaseId: 'synthetic-release' })
+    expect(listing.ok && listing.value.models.length).toBe(4)
+    const base = syntheticScenario(),
+      demand = {
+        requestsPerUserPerDay: '0',
+        inputTokensPerRequest: '0',
+        outputTokensPerRequest: '0',
+        multiplier: '1',
+        workingDaysPerMonth: '20',
+      }
+    const hasher = {
+      sha256Hex: vi.fn().mockRejectedValue(new Error('후보 비교는 견적 실행을 만들지 않는다')),
+    }
+    const service = new CompareModelPerformance({
+      referenceData: new FakeReferenceDataRepository(catalogRelease()),
+      hasher,
+      catalogs: new FakeModelCatalogRepository(),
+      performance: new FakeModelPerformanceRepository(syntheticPerformanceSnapshot()),
+    })
+    const result = await service.executeCandidates({
+      releaseId: base.releaseId,
+      workloadSetId: base.workloadSetId,
+      periods: base.periods,
+      workloads: [{ ...base.workloads[0]!, requiredTier: null, demand }],
+    })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.value.workloads[0]?.requiredTier).toBeNull()
+    expect(
+      result.value.points.every(
+        (row) =>
+          !row.meetsRequiredTier &&
+          row.requestCost.amount === '0' &&
+          row.periodCosts?.every(
+            (cost) => cost.monthlyCost.amount === '0' && cost.periodCost.amount === '0',
+          ),
+      ),
+    ).toBe(true)
+    expect(hasher.sha256Hex).not.toHaveBeenCalled()
+    expect(result.value).not.toHaveProperty('record')
+  })
+  it('선택·기준 조합 없는 업무 수요로 요청당·월·기간 참고 비용을 계산하며 반복 배수를 두 번 적용하지 않는다', async () => {
+    const base = syntheticScenario(),
+      workload = {
+        ...base.workloads.find((row) => row.workloadId === 'analysis')!,
+        participationRates: { Y1: '0.5', Y2: '0.5' },
+        demand: {
+          requestsPerUserPerDay: '2',
+          inputTokensPerRequest: '2000',
+          outputTokensPerRequest: '500',
+          multiplier: '2',
+          workingDaysPerMonth: '10',
+        },
+      }
+    const demand: CandidateDemandInput = {
+      releaseId: base.releaseId,
+      workloadSetId: base.workloadSetId,
+      periods: base.periods,
+      workloads: [workload],
+    }
+    const result = await comparer().executeCandidates(demand, { workloadId: 'analysis' })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    const alpha = result.value.points.find((row) => row.modelId === 'alpha')!
+    expect(result.value).toMatchObject({ costBasis: 'workload_reference', workloadId: 'analysis' })
+    expect(result.value).not.toHaveProperty('selectedOptionId')
+    expect(alpha).toMatchObject({
+      selected: false,
+      requestCost: { amount: '0.0007', currency: 'USD' },
+      periodCosts: [
+        {
+          periodId: 'Y1',
+          monthlyCost: { amount: '7', currency: 'USD' },
+          periodCost: { amount: '84', currency: 'USD' },
+        },
+        {
+          periodId: 'Y2',
+          monthlyCost: { amount: '14', currency: 'USD' },
+          periodCost: { amount: '168', currency: 'USD' },
+        },
+      ],
+    })
+    expect(result.value).not.toHaveProperty('baselineCost')
+    expect(result.value).not.toHaveProperty('savingsRate')
+    const legacy = await comparer().execute(
+      {
+        ...base,
+        workloads: base.workloads.map((row) => (row.workloadId === 'analysis' ? workload : row)),
+      },
+      { workloadId: 'analysis' },
+    )
+    expect(
+      legacy.ok && legacy.value.points.find((row) => row.modelId === 'alpha')?.requestCost,
+    ).toEqual(alpha.requestCost)
+  })
+  it('후보 수요에 빠진 가정·빈칸·응답 목표 한쪽 누락이 있으면 예시 수요를 사용하지 않는다', async () => {
+    const base = syntheticScenario(),
+      row = base.workloads[0]!
+    const input: CandidateDemandInput = {
+      releaseId: base.releaseId,
+      workloadSetId: base.workloadSetId,
+      periods: base.periods,
+      workloads: [row],
+    }
+    expect(await comparer().executeCandidates(input, { workloadId: row.workloadId })).toMatchObject(
+      { ok: false, error: { code: 'INVALID_SCENARIO' } },
+    )
+    const demand = {
+      requestsPerUserPerDay: '1',
+      inputTokensPerRequest: '100',
+      outputTokensPerRequest: '50',
+      multiplier: '1',
+      workingDaysPerMonth: '20',
+    }
+    expect(
+      await comparer().executeCandidates(
+        {
+          ...input,
+          workloads: [
+            { ...row, demand, responseTarget: { outputTokens: '50', completionSeconds: '' } },
+          ],
+        },
+        { workloadId: row.workloadId },
+      ),
+    ).toMatchObject({ ok: false, error: { code: 'INVALID_SCENARIO' } })
+    expect(
+      await comparer().executeCandidates(
+        { ...input, workloads: [{ ...row, demand }] },
+        { workloadId: 'outside' },
+      ),
+    ).toMatchObject({ ok: false, error: { code: 'INVALID_SCENARIO' } })
+    const invalidVendor = await comparer().executeCandidates({
+      ...input,
+      workloads: [{ ...row, demand }],
+      references: {
+        publicReleaseId: base.releaseId,
+        contractReleaseId: null,
+        contractPolicy: 'public_only',
+        valuationDate: '2026-10-01',
+        exchangeRateRevisionId: null,
+        throughputSelections: [],
+        vendorPriceSelections: [{ optionId: 'outside', priceRevisionId: 'outside' }],
+      },
+    })
+    expect(invalidVendor).toMatchObject({
+      ok: false,
+      error: {
+        issues: expect.arrayContaining([
+          expect.objectContaining({ code: 'VENDOR_PRICE_NOT_FOUND' }),
+        ]),
+      },
+    })
+  })
   it('지정한 과거 성능을 읽고 AA의 기본 지표를 ECI로 생성하지 않는다', async () => {
     const snapshot = syntheticPerformanceSnapshot({
       snapshotId: 'epoch-2026-10-01',
