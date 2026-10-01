@@ -177,7 +177,19 @@ const CASES: readonly (ConnectorContractCase & { readonly name: string })[] = [
     name: 'AWS EC2 온디맨드 가격',
     connectorType: 'aws-ec2-on-demand-prices',
     create: (http) => new AwsEc2OnDemandConnector(http),
-    responses: json(gpuFixture('aws-ec2-ondemand-us-east-1.json')),
+    // 미국 동부와 서울·도쿄·싱가포르 가격 파일을 페이지 1개씩 읽는다(아시아 가격 3단계).
+    responses: (url) => ({
+      body: gpuFixture(
+        url.includes('Seoul')
+          ? 'aws-ec2-ondemand-ap-northeast-2.json'
+          : url.includes('Tokyo')
+            ? 'aws-ec2-ondemand-ap-northeast-1.json'
+            : url.includes('Singapore')
+              ? 'aws-ec2-ondemand-ap-southeast-1.json'
+              : 'aws-ec2-ondemand-us-east-1.json',
+      ),
+      contentType: 'application/json',
+    }),
     broken: BROKEN_JSON,
   },
   {

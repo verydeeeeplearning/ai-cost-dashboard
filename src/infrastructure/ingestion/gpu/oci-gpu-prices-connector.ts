@@ -1,4 +1,5 @@
 import type { SourceConnector, SourcePage } from '@/application/platform/ports/source-connector'
+import { GLOBAL_PRICE_REGION } from '@/domain/services/gpu-price-selection'
 import type { SourceHttpClient } from '../http/source-http-client'
 import { fetchModelList, requireFirstPage } from '../inference/model-list'
 import { OCI_PRODUCTS_URL } from '../oci/oci-generative-ai-connector'
@@ -26,7 +27,8 @@ const OCI_GPUS: Readonly<Record<string, string>> = {
 
 /**
  * OCI 가격 목록의 GPU 시간당 가격을 읽는다(2D 7-3). 'Compute - GPU - H100' 형식의 제품만 읽고, NVIDIA AI Enterprise
- * 같은 소프트웨어 사용료와 Cloud@Customer 제품은 제외한다. 리전별 가격 차이는 원문에 없으므로 리전을 비워 둔다.
+ * 같은 소프트웨어 사용료와 Cloud@Customer 제품은 제외한다. OCI 공개 가격은 모든 상용 리전에 같으므로, 리전을 모든
+ * 지역 공통 가격(global)으로 기록한다(아시아 가격 3단계).
  */
 export class OciGpuPricesConnector implements SourceConnector {
   readonly parserVersion = OCI_GPU_PARSER_VERSION
@@ -69,6 +71,7 @@ export class OciGpuPricesConnector implements SourceConnector {
           product: partNumber,
           rate,
           term: 'on_demand',
+          region: GLOBAL_PRICE_REGION,
           sourceRef: `${OCI_PRODUCTS_URL}#${partNumber}`,
           location,
         }),

@@ -10,7 +10,12 @@ import {
   SourceHttpClient,
   type FetchLike,
 } from '@/infrastructure/ingestion/http/source-http-client'
-import { AZURE_GPU_SKUS, sourceEndpointOf } from '@/infrastructure/ingestion/source-registry'
+import { asiaCityOf } from '@/domain/services/gpu-price-selection'
+import {
+  AZURE_GPU_SKUS,
+  AZURE_REGIONS,
+  sourceEndpointOf,
+} from '@/infrastructure/ingestion/source-registry'
 
 const H100 = 'Standard_ND96isr_H100_v5'
 const BASE = 'https://prices.azure.com/api/retail/prices'
@@ -82,6 +87,21 @@ describe('Azure 가격 어댑터(2C 4-2)', () => {
     for (const sku of AZURE_GPU_SKUS) expect(filter).toContain(`armSkuName eq '${sku.armSkuName}'`)
     expect(filter).toContain("armRegionName eq 'koreacentral'")
     expect(azure.parserVersion).toBe(AZURE_PARSER_VERSION)
+  })
+
+  it('아시아 가격 기준 도시(서울·도쿄·싱가포르)의 Azure 지역을 모두 요청한다(아시아 가격 3단계)', async () => {
+    // Arrange
+    const { fetch, azure } = connector(page([item()]))
+
+    // Act
+    await azure.fetchPage(null)
+
+    // Assert
+    const filter = new URL(fetch.mock.calls[0]![0]).searchParams.get('$filter')!
+    const cities = AZURE_REGIONS.map(asiaCityOf).filter((city) => city !== undefined)
+    expect(new Set(cities)).toEqual(new Set(['seoul', 'tokyo', 'singapore']))
+    for (const region of ['koreacentral', 'japaneast', 'southeastasia'])
+      expect(filter).toContain(`armRegionName eq '${region}'`)
   })
 
   it('Consumption은 VM 1대의 시간당 가격이고, 등록한 GPU 수와 리전, 적용 시작일을 기록한다', async () => {

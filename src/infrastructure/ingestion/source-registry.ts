@@ -18,11 +18,15 @@ export const AZURE_GPU_SKUS: readonly AzureGpuSku[] = Object.freeze([
   { armSkuName: 'Standard_ND128isr_NDR_GB200_v6', hardwareId: 'gb200', gpusPerUnit: 4 },
 ])
 
-/** Azure에서 수집하는 리전이다. 기존 GPU 가격 목록의 리전과 한국·싱가포르 리전이다. */
+/**
+ * Azure에서 수집하는 리전이다. 기존 GPU 가격 목록의 리전과 아시아 가격 기준 도시(서울 koreacentral, 도쿄 japaneast,
+ * 싱가포르 southeastasia)의 리전이다.
+ */
 export const AZURE_REGIONS: readonly string[] = Object.freeze([
   'eastus',
   'eastus2',
   'koreacentral',
+  'japaneast',
   'southeastasia',
 ])
 

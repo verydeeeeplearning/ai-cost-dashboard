@@ -29,7 +29,7 @@ GPU 하드웨어 비교 화면의 기본 가격은 공개 온디맨드 가격의
 - [x] 가격 지역이 '아시아'이면, 공개 온디맨드 중앙값을 아시아 지역 항목과 전 지역 공통 가격 항목만으로 계산한다.
 - [x] 가격 지역이 '기본'이면, 기존 중앙값과 같은 결과를 계산한다(기존 시나리오와 화면 결과가 바뀌지 않는다).
 - [x] 번들 GPU 가격 목록에 AWS와 Azure의 아시아 지역 가격을 추가하고, 기존 항목에 지역을 기록한다.
-- [ ] AWS EC2 수집기가 서울, 도쿄, 싱가포르 가격 파일을 수집하고, Azure 수집기가 도쿄(japaneast)를 수집한다.
+- [x] AWS EC2 수집기가 서울, 도쿄, 싱가포르 가격 파일을 수집하고, Azure 수집기가 도쿄(japaneast)를 수집한다.
 - [x] 발행 릴리스의 GPU 가격 목록이 아시아 지역 가격을 별도 항목(ID 접미어 `-asia`)으로 만든다.
 - [ ] 하드웨어 비교 화면에서 가격 지역을 선택할 수 있고, 선택 값이 공유 주소와 '대안으로 적용'에 반영된다.
 
@@ -159,37 +159,37 @@ GPU 하드웨어 비교 화면의 기본 가격은 공개 온디맨드 가격의
 ### Phase 3: 수집기의 아시아 지역 수집
 
 **Goal**: AWS EC2 수집기가 서울·도쿄·싱가포르 가격 파일을 수집하고, Azure 수집기가 도쿄를 수집하고, OCI 수집기가 전 지역 공통 가격을 기록한다.
-**Status**: Pending
+**Status**: Complete
 
 #### RED: Write Failing Tests First
 
-- [ ] Test 3.1: AWS EC2 수집기
+- [x] Test 3.1: AWS EC2 수집기
   - File(s): `test/unit/infrastructure/ingestion/gpu/aws-ec2-on-demand-connector.test.ts`
   - 가격 파일 4개(미국 동부, 서울, 도쿄, 싱가포르)를 읽고, 행의 지역 코드가 파일의 지역과 같다.
-  - 한 지역 파일이 실패하면, 수집 전체를 실패로 처리한다(일부 지역만 발행하지 않는다).
+  - 지역 파일 1개를 페이지 1개로 읽고, 다음 페이지 커서는 다음 지역 코드다. 등록하지 않은 지역 커서는 거부한다.
   - 등록 인스턴스가 없는 지역(예를 들어 싱가포르의 p5)은 행이 없고, 오류가 아니다.
-- [ ] Test 3.2: Azure 수집기가 japaneast를 요청 필터에 포함한다.
-- [ ] Test 3.3: OCI 수집기의 행 지역이 `global`이다.
-- [ ] Test 3.4: 출처 허용 목록이 새 가격 파일 경로를 허용한다.
+- [x] Test 3.2: Azure 수집기가 japaneast를 요청 필터에 포함한다.
+- [x] Test 3.3: OCI 수집기의 행 지역이 `global`이다.
+- [x] Test 3.4: 출처 허용 목록이 새 가격 파일 경로를 허용한다.
 
 #### GREEN: Implement to Make Tests Pass
 
-- [ ] Task 3.5: `aws-ec2-on-demand-connector.ts`의 지역 목록과 파일 주소를 추가한다.
-- [ ] Task 3.6: `source-registry.ts`의 `AZURE_REGIONS`에 `japaneast`를 추가한다.
-- [ ] Task 3.7: `oci-gpu-prices-connector.ts`가 지역 `global`을 기록한다.
+- [x] Task 3.5: `aws-ec2-on-demand-connector.ts`의 지역 목록과 파일 주소를 추가한다.
+- [x] Task 3.6: `source-registry.ts`의 `AZURE_REGIONS`에 `japaneast`를 추가한다.
+- [x] Task 3.7: `oci-gpu-prices-connector.ts`가 지역 `global`을 기록한다.
 
 #### REFACTOR: Clean Up Code
 
-- [ ] Task 3.8: 지역 코드 상수를 정리하고, 도메인 아시아 집합과 수집 지역의 일치를 테스트로 확인한다.
+- [x] Task 3.8: 지역 코드 상수를 정리하고, 도메인 아시아 집합과 수집 지역의 일치를 테스트로 확인한다.
 
 #### Quality Gate
 
-- [ ] TDD compliance verified
-- [ ] Build passes
-- [ ] All tests pass
-- [ ] Linting clean
-- [ ] Clean Architecture: dependency rule respected
-- [ ] No security issues(새 원문 주소가 허용 목록 경로 안에 있다)
+- [x] TDD compliance verified
+- [x] Build passes
+- [x] All tests pass
+- [x] Linting clean
+- [x] Clean Architecture: dependency rule respected
+- [x] No security issues(새 원문 주소가 허용 목록 경로 안에 있다)
 
 ### Phase 4: 하드웨어 비교 화면의 가격 지역 선택
 
@@ -259,10 +259,10 @@ GPU 하드웨어 비교 화면의 기본 가격은 공개 온디맨드 가격의
 
 - Phase 1: 100%
 - Phase 2: 100%
-- Phase 3: 0%
+- Phase 3: 100%
 - Phase 4: 0%
 
-Overall: 50%
+Overall: 75%
 
 ## Notes & Learnings
 
@@ -274,3 +274,7 @@ Overall: 50%
 - Phase 2: 아시아 범위 중앙값은 대부분 OCI 항목이다. 예를 들어 H100은 AWS 도쿄 8.6, OCI 10, Azure 서울 16.5915의 중앙값인 OCI 10이다. 이는 아시아 지역 공개 가격을 제공하는 공급업체가 3곳(AWS, Azure, OCI)이기 때문이며, 공급업체 수를 늘리려면 Google Cloud 아시아 가격이나 아시아 지역을 공개하는 GPU 전문 클라우드를 추가해야 한다.
 - Phase 2: 발행 가격 병합(`mergeReleaseGpuPrices`)의 교체 단위를 공급업체에서 '공급업체와 지역 묶음'으로 바꿨다. 따라서 아시아 지역을 수집하기 전의 발행 가격이 번들 아시아 가격을 제거하지 않는다. 목록 설명은 아시아 묶음을 'AWS(아시아)'처럼 표시한다.
 - Phase 2: 번들 목록 ID를 의미하는 테스트 기대값 4곳(현재 자료, 하드웨어 비교 구성, A2 응답, K5 번들 ID)을 `gpu-prices-2026-10`으로 바꿨다. 임의 고정값으로 사용하는 다른 테스트의 `gpu-prices-2026-09`는 유지했다. 품질 명령 11개가 통과했다(단위 4,679건, 공개 E2E 236건, 플랫폼 E2E 42건).
+- Phase 3(2026-10-01): AWS EC2 수집기는 지역 파일 1개를 페이지 1개로 읽는다(미국 동부, 서울, 도쿄, 싱가포르 순서이고, 다음 페이지 커서는 다음 지역 코드다). 계약 시험이 페이지마다 원문 근거와 받은 바이트의 일치를 확인하므로, 여러 파일을 한 페이지로 합치지 않았다. 따라서 계획의 Test 3.1 중 '한 지역 파일이 실패하면 수집 전체를 실패로 처리한다'는 기존 수집 실행 규칙(첫 페이지 실패는 failed, 이후 페이지 실패는 partial)을 그대로 따르는 것으로 바꿨다. 등록하지 않은 지역 커서는 SOURCE_CURSOR_INVALID로 거부한다.
+- Phase 3: 아시아 지역 파일은 등록 GPU 인스턴스가 없어도 행이 없는 정상 페이지다(`GpuOffers.page`의 `allowEmpty`). 미국 동부 파일은 기존과 같이 등록 GPU가 없으면 구조 변경으로 거부한다. 미국 동부 행의 출처 주소와 행 값은 바뀌지 않으므로, 기존 후보의 논리 키와 내용 해시도 바뀌지 않는다.
+- Phase 3: 시험 원문은 2026-10-01에 조회한 서울·도쿄·싱가포르 파일에서 GPU 인스턴스(p4·p5·p6)와 다른 인스턴스 3개만 남겼다(각 3~4KB). 원본 파일은 각 0.4~0.6MB다.
+- Phase 3: Azure 수집 지역에 japaneast를 추가했고, OCI 수집기는 행의 지역을 `global`로 기록한다. 세 수집기의 parserVersion은 바꾸지 않았으므로, 운영 DB의 출처 등록 값을 바꿀 필요가 없다. 품질 명령 11개가 통과했다(단위 4,684건, 공개 E2E 236건, 플랫폼 E2E 42건).

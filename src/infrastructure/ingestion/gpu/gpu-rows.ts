@@ -146,9 +146,17 @@ export class GpuOffers {
     this.skipped.push({ location, code })
   }
 
-  /** 모은 제품으로 페이지 결과를 만든다. 등록 하드웨어의 가격이 하나도 없으면 구조 변경으로 거부한다. */
-  page(evidence: SourcePageEvidence, name: string, nextCursor: string | null = null): SourcePage {
-    if (this.entries.length === 0)
+  /**
+   * 모은 제품으로 페이지 결과를 만든다. 등록 하드웨어의 가격이 하나도 없으면 구조 변경으로 거부한다. 단, 출처가
+   * 지역별 페이지이고 해당 지역에 등록 하드웨어가 없을 수 있으면, allowEmpty로 행이 없는 페이지를 허용한다.
+   */
+  page(
+    evidence: SourcePageEvidence,
+    name: string,
+    nextCursor: string | null = null,
+    options: { readonly allowEmpty?: boolean } = {},
+  ): SourcePage {
+    if (this.entries.length === 0 && options.allowEmpty !== true)
       throw new SourceConnectorError(
         'SOURCE_STRUCTURE_CHANGED',
         `${name} 원문에서 등록한 GPU의 가격을 찾지 못했다.`,
