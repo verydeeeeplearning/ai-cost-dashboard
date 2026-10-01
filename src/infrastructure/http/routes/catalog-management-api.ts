@@ -140,6 +140,18 @@ const changeInput = z.discriminatedUnion('kind', [
     kind: z.literal('upsert_model'),
     candidateId: z.uuid(),
     model: catalogModelSchemaV3,
+    providerMappings: z
+      .array(
+        z.strictObject({
+          candidateId: z.uuid(),
+          providerModelId: text(200),
+          channel: text(200),
+          region: text(200).nullable(),
+        }),
+      )
+      .min(1)
+      .max(1_000)
+      .optional(),
     reason: text(500).optional(),
   }),
   z.strictObject({

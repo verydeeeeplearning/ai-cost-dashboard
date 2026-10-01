@@ -368,6 +368,28 @@ function ChangesTable({
                     원문 {index + 1}
                   </a>
                 ))}
+                {change.action === 'upsert_model' && change.providerMappings !== undefined ? (
+                  <ul aria-label={`${change.model.name}의 외부 대응`}>
+                    {change.providerMappings.map((mapping) => (
+                      <li
+                        key={JSON.stringify([
+                          mapping.sourceId,
+                          mapping.providerModelId,
+                          mapping.channel,
+                          mapping.region,
+                        ])}
+                      >
+                        {`${mapping.providerModelId} · ${mapping.channel} · ${mapping.region ?? '지역 구분 없음'}`}
+                        {' · '}
+                        {mapping.evidenceIds.map((id, index) => (
+                          <a key={id} href={evidenceHref(id)} download>
+                            원문 {index + 1}
+                          </a>
+                        ))}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </li>
             ))}
           </ul>

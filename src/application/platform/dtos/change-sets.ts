@@ -32,6 +32,12 @@ export type ChangeInput =
       readonly kind: 'upsert_model'
       readonly candidateId: string
       readonly model: ModelRegistration
+      readonly providerMappings?: readonly {
+        readonly candidateId: string
+        readonly providerModelId: string
+        readonly channel: string
+        readonly region: string | null
+      }[]
       readonly reason?: string
     }
   | {

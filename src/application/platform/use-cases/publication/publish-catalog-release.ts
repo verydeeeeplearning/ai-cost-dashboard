@@ -115,6 +115,12 @@ export class PublishCatalogRelease {
       return { header, revision, base, next, throughput }
     })
     const { header, revision, base, next, throughput } = read
+    // DW1-5의 모델·대응 개정 원자 저장 전에는 선언한 새 필드를 누락한 발행을 허용하지 않는다.
+    if (definitionChangesOf(revision.changes).length > 0)
+      throw new PlatformError(
+        'VALIDATION_FAILED',
+        '모델·공급 경로 변경의 발행 기능이 아직 준비되지 않았다.',
+      )
     const releaseId = releaseIdOf(date, revision.id)
     const title = (header.note ?? `가격 발행 ${date}`).slice(0, MAX_TITLE_LENGTH)
     const compiled = await this.dependencies.compiler.compile({

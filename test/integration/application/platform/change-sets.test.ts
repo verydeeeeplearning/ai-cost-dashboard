@@ -5,6 +5,7 @@ import { AppendChangeSetRevision } from '@/application/platform/use-cases/public
 import { CreateChangeSet } from '@/application/platform/use-cases/publication/create-change-set'
 import { SubmitChangeSet } from '@/application/platform/use-cases/publication/submit-change-set'
 import { ValidateChangeSet } from '@/application/platform/use-cases/publication/validate-change-set'
+import { PublishCatalogRelease } from '@/application/platform/use-cases/publication/publish-catalog-release'
 import {
   changeSetContext as context,
   createChangeSetFixture,
@@ -16,7 +17,7 @@ import {
 } from '../../../support/change-set-fixture'
 import type { TestDatabase } from '../../../support/db'
 import { ORG_ID, USER_ID } from '../../../support/platform-db'
-import { publishPublicRevision } from '../../../support/publication-db'
+import { publishPublicRevision, seedEvidence } from '../../../support/publication-db'
 import { priceChangeValueOf } from '@/domain/platform/publication/price-changes'
 import { priceRevisionInput } from '../../../support/price-revision'
 
@@ -118,6 +119,107 @@ describe('변경 세트 생성·개정·검증·제출(UC05~UC08)', () => {
       true,
     )
     expect(created.revision.candidateCount).toBe(3)
+  })
+
+  it('대응 등록은 후보의 출처·원문 ID·채널·지역과 근거를 고정하고 잘못된 변형을 거부한다', async () => {
+    const modelCandidateId = randomUUID()
+    const model = {
+      id: 'registered-model',
+      name: 'Registered Model',
+      company: 'Lab',
+      qualityTier: null,
+      weights: null,
+      sourceRef: 'upload:prices.csv',
+    }
+    await database.client.query(
+      `insert into staged_records (id,source_id,run_id,evidence_id,scope_key,kind,logical_key,content_hash,payload,issues,row_location)
+      select $1,source_id,run_id,evidence_id,scope_key,'model','model:registered-model',$2,$3::jsonb,'[]'::jsonb,'model:registered' from staged_records where id=$4`,
+      [modelCandidateId, 'f'.repeat(64), JSON.stringify(model), candidates[0]!.id],
+    )
+    const mapping = {
+      candidateId: candidates[0]!.id,
+      providerModelId: 'gpt-5-4',
+      channel: 'native_api',
+      region: null,
+    }
+    for (const override of [
+      { providerModelId: 'gpt-5-4-preview' },
+      { channel: 'openrouter' },
+      { region: 'us-east-1' },
+    ])
+      await expect(
+        create([
+          {
+            kind: 'upsert_model',
+            candidateId: modelCandidateId,
+            model,
+            providerMappings: [{ ...mapping, ...override }],
+          },
+        ]),
+      ).rejects.toMatchObject({
+        code: 'VALIDATION_FAILED',
+        fieldErrors: [expect.objectContaining({ code: 'MODEL_MAPPING_IDENTITY_MISMATCH' })],
+      })
+    const created = await create([
+      { kind: 'upsert_model', candidateId: modelCandidateId, model, providerMappings: [mapping] },
+    ])
+    const stored = await database.client.query<{
+      normalized_changes: { providerMappings: object[] }[]
+    }>('select normalized_changes from catalog_change_set_revisions where id=$1', [
+      created.revision.id,
+    ])
+    const source = await database.client.query<{ source_id: string }>(
+      'select source_id from staged_records where id=$1',
+      [candidates[0]!.id],
+    )
+    expect(stored.rows[0]!.normalized_changes[0]!.providerMappings).toEqual([
+      {
+        sourceId: source.rows[0]!.source_id,
+        providerModelId: 'gpt-5-4',
+        channel: 'native_api',
+        region: null,
+        evidenceIds: [candidates[0]!.evidence_id],
+      },
+    ])
+    expect(created.revision.candidateCount).toBe(2)
+    await expect(
+      new PublishCatalogRelease({ ...deps(), compiler }).prepare(context(), {
+        changeSetId: created.id,
+        expectedRevisionId: created.revision.id,
+        expectedCurrentReleaseId: '2026-06-workbook',
+      }),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+    const checked = await validate(created.id, created.revision.id)
+    expect(checked.revision.validation!.blockingCount).toBe(0)
+    expect(compiler.requests.at(-1)!.definitionChanges).toMatchObject([
+      { providerMappings: [{ sourceId: source.rows[0]!.source_id, providerModelId: 'gpt-5-4' }] },
+    ])
+    const internal = await seedEvidence(database.client, 'org:' + ORG_ID)
+    const privateCandidateId = randomUUID()
+    await database.client.query(
+      `insert into staged_records (id,source_id,run_id,evidence_id,scope_key,organization_id,kind,logical_key,content_hash,payload,issues,row_location)
+      values ($1,$2,$3,$4,$5,$6,'price','mapping:private',$7,$8::jsonb,'[]'::jsonb,'mapping:private')`,
+      [
+        privateCandidateId,
+        internal.sourceId,
+        internal.runId,
+        internal.evidenceId,
+        'org:' + ORG_ID,
+        ORG_ID,
+        '8'.repeat(64),
+        JSON.stringify({ providerModelId: 'gpt-5-4', channel: 'native_api', region: null }),
+      ],
+    )
+    await expect(
+      create([
+        {
+          kind: 'upsert_model',
+          candidateId: modelCandidateId,
+          model,
+          providerMappings: [{ ...mapping, candidateId: privateCandidateId }],
+        },
+      ]),
+    ).rejects.toMatchObject({ code: 'NOT_FOUND' })
   })
 
   it('대기 중인 후보로 초안 개정 1을 만들고, 후보 연결과 감사 기록을 함께 저장한다', async () => {

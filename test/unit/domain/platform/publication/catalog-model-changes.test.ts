@@ -82,6 +82,28 @@ describe('신규 모델·공급 대안의 변경 계약', () => {
     ).toEqual([])
   })
 
+  it('다른 모델이 같은 외부 정체성을 선언하면 자동 선택하지 않고 검증을 차단한다', () => {
+    const mapping = {
+      sourceId: 'source',
+      providerModelId: 'raw-model',
+      channel: 'native_api',
+      region: null,
+      evidenceIds: ['evidence'],
+    }
+    const result = validate([
+      { ...model, providerMappings: [mapping] },
+      {
+        ...model,
+        logicalKey: 'model:other-model',
+        model: { ...model.model, id: 'other-model', name: 'Other Model' },
+        providerMappings: [mapping],
+      },
+    ])
+    expect(result.issues).toContainEqual(
+      expect.objectContaining({ code: 'MODEL_MAPPING_AMBIGUOUS', severity: 'blocking' }),
+    )
+  })
+
   it.each([
     [model, { ...model }],
     [model, option, { ...option }],
@@ -92,6 +114,34 @@ describe('신규 모델·공급 대안의 변경 계약', () => {
     [{ ...model, model: { ...model.model, weights: 'unknown' } }],
     [{ ...model, model: { ...model.model, releasedAt: '2026-02-30' } }],
     [{ ...model, logicalKey: 'model:wrong' }],
+    [
+      {
+        ...model,
+        providerMappings: [
+          {
+            sourceId: 'source',
+            providerModelId: 'raw',
+            channel: 'native_api',
+            region: null,
+            evidenceIds: [],
+          },
+        ],
+      },
+    ],
+    [
+      {
+        ...model,
+        providerMappings: [
+          {
+            sourceId: 'source',
+            providerModelId: 'raw',
+            channel: '',
+            region: null,
+            evidenceIds: ['evidence'],
+          },
+        ],
+      },
+    ],
     [model, { ...option, option: { ...option.option, modelId: 'unknown' } }],
     [model, option, { ...price, price: { ...price.price, modelId: 'wrong-model' } }],
     [{ ...model, model: { ...model.model, qualityTier: null } }, option],

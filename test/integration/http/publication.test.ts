@@ -89,10 +89,29 @@ describe('가격 관리 API P4~P13·P19와 수동 입력 I1·I3·I4', () => {
     const created = await api('P5', '/api/catalog/change-sets', {}, 'POST', {
       scope: 'public',
       baseReleaseId: '2026-06-workbook',
-      changes: [{ kind: 'upsert_model', candidateId: modelCandidateId, model }],
+      changes: [
+        {
+          kind: 'upsert_model',
+          candidateId: modelCandidateId,
+          model,
+          providerMappings: [
+            { candidateId, providerModelId: 'gpt-5-4', channel: 'native_api', region: null },
+          ],
+        },
+      ],
     })
     expect(created.status).toBe(201)
     const body = created.body as { id: string; revision: { id: string } }
+    const detail = await api('P6', `/api/catalog/change-sets/${body.id}`, { changeSetId: body.id })
+    expect(detail.body).toMatchObject({
+      changes: [
+        {
+          providerMappings: [
+            { sourceId, providerModelId: 'gpt-5-4', channel: 'native_api', region: null },
+          ],
+        },
+      ],
+    })
     const checked = await api(
       'P8',
       `/api/catalog/change-sets/${body.id}/validate`,

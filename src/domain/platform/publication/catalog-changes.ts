@@ -20,6 +20,11 @@ import { requireIdentifier, requireText, requireOneOf } from '@/domain/shared/in
 import { parseQualityTier, type QualityTier } from '@/domain/value-objects/quality-tier'
 import { priceMarketOf, type PriceMarketInput } from '@/domain/value-objects/vendor-price-key'
 import { isCatalogDate } from '@/domain/platform/catalog/price-revision'
+import type { ProviderModelIdentity } from '@/domain/platform/catalog/model-mapping'
+
+export interface ProviderMappingRegistration extends ProviderModelIdentity {
+  readonly evidenceIds: readonly string[]
+}
 
 /** 검토한 모델의 정체성과 탐색용 정보다. 미확인 값은 null이며 계산 등급을 생성하지 않는다. */
 export interface ModelRegistration {
@@ -56,6 +61,7 @@ interface DefinitionUpsertBase {
 export interface ModelUpsert extends DefinitionUpsertBase {
   readonly action: 'upsert_model'
   readonly model: ModelRegistration
+  readonly providerMappings?: readonly ProviderMappingRegistration[]
 }
 export interface ApiOptionUpsert extends DefinitionUpsertBase {
   readonly action: 'upsert_api_option'
@@ -104,6 +110,7 @@ function validateDefinitions(
   const models = new Map<string, ModelRegistration>()
   const optionIds = new Set<string>()
   const modelIds = new Set(knownModelIds)
+  const identities = new Map<string, string>()
   const block = (code: string, logicalKey: string, detail?: string) =>
     issues.push({
       code,
@@ -134,6 +141,25 @@ function validateDefinitions(
           change.logicalKey,
         )
       } else modelIds.add(model.id)
+      for (const mapping of change.providerMappings ?? []) {
+        for (const field of ['sourceId', 'providerModelId', 'channel'] as const)
+          requireText(mapping[field], `mapping.${field}`)
+        if (mapping.region !== null) requireText(mapping.region, 'mapping.region')
+        if (mapping.evidenceIds.length === 0) block('EVIDENCE_MISSING', change.logicalKey)
+        const key = JSON.stringify([
+          mapping.sourceId,
+          mapping.providerModelId,
+          mapping.channel,
+          mapping.region,
+        ])
+        const owner = identities.get(key)
+        if (owner !== undefined)
+          block(
+            owner === model.id ? 'MODEL_MAPPING_DUPLICATE' : 'MODEL_MAPPING_AMBIGUOUS',
+            change.logicalKey,
+          )
+        identities.set(key, model.id)
+      }
     } catch (error) {
       if (!(error instanceof DomainError)) throw error
       block('MODEL_INVALID', change.logicalKey, error.message)

@@ -108,6 +108,15 @@ describe('가격 변경 세트 상세', () => {
                 candidateId: 'model-candidate',
                 reason: null,
                 evidenceIds: ['model-evidence'],
+                providerMappings: [
+                  {
+                    sourceId: 'source-1',
+                    providerModelId: 'raw-model-preview',
+                    channel: 'native_api',
+                    region: 'asia-northeast-1',
+                    evidenceIds: ['mapping-evidence'],
+                  },
+                ],
                 model: {
                   id: 'new-model',
                   name: 'New Model',
@@ -124,7 +133,10 @@ describe('가격 변경 세트 상세', () => {
     )
     expect(screen.getByRole('heading', { name: '모델·공급 경로 변경' })).toBeInTheDocument()
     expect(screen.getByText(/New Model · Lab · 등급 미분류/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: '원문 1' })).toHaveAttribute(
+    expect(
+      screen.getByText(/raw-model-preview · native_api · asia-northeast-1/),
+    ).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: '원문 1' })[0]).toHaveAttribute(
       'href',
       '/api/catalog/evidence/model-evidence/file',
     )

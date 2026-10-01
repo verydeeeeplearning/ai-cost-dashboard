@@ -151,7 +151,18 @@ export async function normalizeChangeInputs(
       { path: 'changes', code: 'DUPLICATE_CANDIDATE', message: '같은 후보를 두 번 선택했다.' },
     ])
   const candidateIds = [
-    ...new Set(inputs.flatMap((input) => (input.kind === 'remove' ? [] : [input.candidateId]))),
+    ...new Set(
+      inputs.flatMap((input) =>
+        input.kind === 'remove'
+          ? []
+          : [
+              input.candidateId,
+              ...(input.kind === 'upsert_model'
+                ? (input.providerMappings ?? []).map((mapping) => mapping.candidateId)
+                : []),
+            ],
+      ),
+    ),
   ]
   const found = new Map(
     (await tx.ingestion.findCandidates(candidateIds)).map((candidate) => [candidate.id, candidate]),
@@ -186,12 +197,52 @@ export async function normalizeChangeInputs(
           { path, code: 'REASON_REQUIRED', message: '보류한 원문을 검토한 사유를 입력한다.' },
         ])
       const shared = { candidateId: candidate.id, evidenceIds: [candidate.evidenceId], reason }
+      const providerMappings =
+        input.kind === 'upsert_model' && input.providerMappings !== undefined
+          ? input.providerMappings.map((mapping, mappingIndex) => {
+              const original = found.get(mapping.candidateId)
+              if (original === undefined || !sameScope(original.scope, scope))
+                throw new PlatformError('NOT_FOUND')
+              if (
+                (original.kind !== 'model' && original.kind !== 'price') ||
+                original.state !== 'pending'
+              )
+                throw invalid([
+                  {
+                    path: `${path}.providerMappings.${mappingIndex}`,
+                    code: 'CANDIDATE_NOT_PENDING',
+                    message: '대기 중인 모델·가격 후보의 원문 근거가 필요하다.',
+                  },
+                ])
+              const payload = original.payload
+              if (
+                (payload.providerModelId ?? payload.modelId) !== mapping.providerModelId ||
+                payload.channel !== mapping.channel ||
+                (payload.region ?? null) !== mapping.region
+              )
+                throw invalid([
+                  {
+                    path: `${path}.providerMappings.${mappingIndex}`,
+                    code: 'MODEL_MAPPING_IDENTITY_MISMATCH',
+                    message: '원문의 모델 ID·채널·지역이 대응 입력과 다르다.',
+                  },
+                ])
+              return {
+                sourceId: original.sourceId,
+                providerModelId: mapping.providerModelId,
+                channel: mapping.channel,
+                region: mapping.region,
+                evidenceIds: [original.evidenceId],
+              }
+            })
+          : undefined
       return input.kind === 'upsert_model'
         ? {
             ...shared,
             action: 'upsert_model',
             logicalKey: `model:${input.model.id}`,
             model: input.model,
+            ...(providerMappings === undefined ? {} : { providerMappings }),
           }
         : {
             ...shared,
