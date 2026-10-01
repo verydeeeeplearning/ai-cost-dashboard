@@ -13,7 +13,7 @@ import type { JsonFetcher } from '@/infrastructure/reference-data/http-reference
 
 const BUNDLED = {
   benchmarkSnapshotId: 'inferencex-2026-09-29',
-  gpuPriceCatalogId: 'gpu-prices-2026-09',
+  gpuPriceCatalogId: 'gpu-prices-2026-10',
   modelPerformanceSnapshotId: 'epoch-2026-09-30',
 }
 const PUBLISHED = {

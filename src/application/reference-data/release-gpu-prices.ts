@@ -1,6 +1,11 @@
 import type { GpuPriceCatalog } from '@/application/reference-data/gpu-price-catalog'
 import type { PriceRevision } from '@/domain/platform/catalog/price-revision'
-import { vendorTypeOf, type GpuPriceEntry } from '@/domain/services/gpu-price-selection'
+import {
+  asiaCityOf,
+  vendorTypeOf,
+  type GpuPriceEntry,
+  type PriceRegionScope,
+} from '@/domain/services/gpu-price-selection'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { HOURS_PER_MONTH } from '@/domain/value-objects/units'
 
@@ -39,9 +44,10 @@ interface Candidate {
  * 발행 릴리스의 가격 개정을 GPU 가격 목록 항목으로 바꾼다(2D 7-3). GPU 시간 가격 중 USD 목록가, 오늘 적용하는 가격,
  * 시간 단위 과금, 온디맨드 또는 1개월·1년·3년 약정만 사용한다. 약정 선납액은 약정 기간(개월 × 730시간)으로 나눠 시간당
  * 요금에 더하고, 인스턴스 가격은 GPU 수로 나눈다. 같은 공급업체·하드웨어·요금 조건의 가격이 여러 지역에 있으면, GPU당
- * 가격이 가장 낮은 지역 1개를 사용한다. 따라서 공급업체마다 요금 조건별로 항목이 1개이며, 중앙값 계산에서 지역 수가
- * 많은 공급업체의 비중이 커지지 않는다. 항목 ID는 번들 목록과 같은 '공급업체-하드웨어-요금 조건' 규칙이므로, 사용자가
- * 선택한 번들 항목 ID를 발행 목록에서도 사용할 수 있다.
+ * 가격이 가장 낮은 지역 1개를 사용한다. 단, 서울·도쿄·싱가포르 지역의 가격은 아시아 묶음으로 따로 고른다(아시아 가격
+ * 2단계). 따라서 공급업체마다 요금 조건과 지역 묶음별로 항목이 1개이며, 중앙값 계산에서 지역 수가 많은 공급업체의 비중이
+ * 커지지 않는다. 항목 ID는 번들 목록과 같은 '공급업체-하드웨어-요금 조건' 규칙이고 아시아 묶음은 '-asia'를 붙이므로,
+ * 사용자가 선택한 번들 항목 ID를 발행 목록에서도 사용할 수 있다.
  */
 export function gpuPriceEntriesOf(
   revisions: readonly PriceRevision[],
@@ -51,7 +57,12 @@ export function gpuPriceEntriesOf(
   for (const revision of revisions) {
     const candidate = candidateOf(revision, dates.today)
     if (candidate === null) continue
-    const id = entryIdOf(revision.provider, revision.modelId!, candidate.condition)
+    const id = entryIdOf(
+      revision.provider,
+      revision.modelId!,
+      candidate.condition,
+      regionGroupOf(revision.region ?? undefined),
+    )
     groups.set(id, [...(groups.get(id) ?? []), candidate])
   }
   return [...groups.entries()]
@@ -67,8 +78,9 @@ export interface ReleaseGpuPriceCatalogIdentity {
 }
 
 /**
- * 번들 GPU 가격 목록의 공개 가격을 발행 가격으로 교체한 목록이다(2D 7-3). 발행 가격이 있는 공급업체는 번들 공개 가격을
- * 모두 발행 가격으로 교체하고, 발행 가격이 없는 공급업체의 공개 가격과 참고 추정가는 유지한다. 발행 가격이 없으면
+ * 번들 GPU 가격 목록의 공개 가격을 발행 가격으로 교체한 목록이다(2D 7-3). 발행 가격이 있는 공급업체의 지역 묶음(기본,
+ * 아시아)은 번들 공개 가격을 모두 발행 가격으로 교체하고, 발행 가격이 없는 공급업체·지역 묶음의 공개 가격과 참고 추정가는
+ * 유지한다. 따라서 아시아 지역을 수집하기 전의 발행 가격이 번들 아시아 가격을 제거하지 않는다. 발행 가격이 없으면
  * null이다.
  */
 export function mergeReleaseGpuPrices(
@@ -77,10 +89,10 @@ export function mergeReleaseGpuPrices(
   identity: ReleaseGpuPriceCatalogIdentity,
 ): GpuPriceCatalog | null {
   if (released.length === 0) return null
-  const providers = [...new Set(released.map(({ provider }) => provider))].sort()
-  const replaced = new Set(providers)
+  const groups = [...new Set(released.map(providerGroupOf))].sort()
+  const replaced = new Set(groups)
   const kept = bundled.entries.filter(
-    (entry) => entry.source !== 'public_list' || !replaced.has(entry.provider),
+    (entry) => entry.source !== 'public_list' || !replaced.has(providerGroupOf(entry)),
   )
   const entries = [...kept, ...released].sort((left, right) =>
     left.id < right.id ? -1 : left.id > right.id ? 1 : 0,
@@ -88,7 +100,7 @@ export function mergeReleaseGpuPrices(
   const date = identity.publishedAt.slice(0, 10)
   return {
     catalogId: identity.catalogId,
-    sourceNote: `${bundled.sourceNote} 발행 릴리스 ${identity.releaseId}(${date})의 공개 GPU 가격 ${released.length}개로 ${providers.join(', ')}의 공개 가격을 교체했다.`,
+    sourceNote: `${bundled.sourceNote} 발행 릴리스 ${identity.releaseId}(${date})의 공개 GPU 가격 ${released.length}개로 ${groups.join(', ')}의 공개 가격을 교체했다.`,
     entries,
   }
 }
@@ -138,6 +150,7 @@ function entryOf(id: string, candidates: readonly Candidate[], asOf: string): Gp
     ? revision.optionId.slice(prefix.length)
     : revision.optionId
   const regions = new Set(candidates.map(({ revision: { region } }) => region)).size
+  const asia = regionGroupOf(revision.region ?? undefined) === 'asia'
   return {
     id,
     hardwareId: revision.modelId!,
@@ -152,9 +165,14 @@ function entryOf(id: string, candidates: readonly Candidate[], asOf: string): Gp
     note: [
       noteOf(revision, gpusPerUnit),
       ...(revision.region === null ? [] : [`지역은 ${revision.region}이다.`]),
-      ...(regions > 1 ? [`발행 가격 ${regions}개 지역 중 가장 낮은 가격이다.`] : []),
+      ...(regions > 1
+        ? [
+            `${asia ? '아시아(서울·도쿄·싱가포르) ' : ''}발행 가격 ${regions}개 지역 중 가장 낮은 가격이다.`,
+          ]
+        : []),
     ].join(' '),
     vendorType: vendorTypeOf(revision),
+    ...(revision.region === null ? {} : { region: revision.region }),
   }
 }
 
@@ -168,10 +186,25 @@ function noteOf(revision: PriceRevision, gpusPerUnit: Decimal): string {
     : `인스턴스 시간당 ${revision.rate} USD를 ${gpus}로 나눈 값이다.`
 }
 
-function entryIdOf(provider: string, hardwareId: string, condition: RentalCondition): string {
+/** 가격 지역의 묶음이다. 서울·도쿄·싱가포르 지역은 아시아 묶음이고, 다른 지역과 지역이 없는 가격은 기본 묶음이다. */
+function regionGroupOf(region: string | undefined): PriceRegionScope {
+  return region !== undefined && asiaCityOf(region) !== undefined ? 'asia' : 'default'
+}
+
+/** 번들 공개 가격을 교체하는 단위(공급업체와 지역 묶음)의 이름이다. 목록 설명에도 사용한다. */
+function providerGroupOf(entry: Pick<GpuPriceEntry, 'provider' | 'region'>): string {
+  return regionGroupOf(entry.region) === 'asia' ? `${entry.provider}(아시아)` : entry.provider
+}
+
+function entryIdOf(
+  provider: string,
+  hardwareId: string,
+  condition: RentalCondition,
+  group: PriceRegionScope,
+): string {
   const slug = provider
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
-  return `${slug}-${hardwareId}-${CONDITION_SLUG[condition]}`
+  return `${slug}-${hardwareId}-${CONDITION_SLUG[condition]}${group === 'asia' ? '-asia' : ''}`
 }

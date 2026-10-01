@@ -60,12 +60,12 @@ export function createBundledCandidateRepository(): JsonCandidateModelRepository
 }
 
 /** 번들에 포함한 GPU 가격 목록 ID다. 목록 파일을 바꾸면, 파일의 catalogId와 함께 바꾼다. */
-export const LATEST_GPU_PRICE_CATALOG_ID = 'gpu-prices-2026-09'
+export const LATEST_GPU_PRICE_CATALOG_ID = 'gpu-prices-2026-10'
 
 /** 번들 GPU 가격 목록 저장소를 만든다. 가격 목록도 처음 조회할 때 동적으로 불러온다. */
 export function createBundledGpuPriceRepository(): JsonGpuPriceCatalogRepository {
   return new JsonGpuPriceCatalogRepository(() =>
-    import('./gpu-prices/2026-09.json').then((module) => module.default),
+    import('./gpu-prices/2026-10.json').then((module) => module.default),
   )
 }
 

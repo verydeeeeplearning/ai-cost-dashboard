@@ -68,7 +68,7 @@ describe('공개 기준정보 API(A2~A4)', () => {
       data: {
         priceReleaseId: RELEASE_ID,
         benchmarkSnapshotId: 'inferencex-2026-09-29',
-        gpuPriceCatalogId: 'gpu-prices-2026-09',
+        gpuPriceCatalogId: 'gpu-prices-2026-10',
         modelPerformanceSnapshotId: 'epoch-2026-09-30',
         exchangeRateRevisionId: `release:${RELEASE_ID}`,
         source: 'published',

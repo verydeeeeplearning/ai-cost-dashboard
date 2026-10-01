@@ -84,14 +84,23 @@ describe('발행 릴리스의 GPU 가격 목록(2D 7-3)', () => {
     expect(gpuPriceCatalogSchema.safeParse(document).success).toBe(true)
     expect(catalog.catalogId).toBe(CATALOG)
     const aws = catalog.entries.filter(({ provider }) => provider === 'AWS')
+    // 발행 가격은 AWS 기본 묶음뿐이므로, 번들 AWS 아시아 가격은 유지한다(아시아 가격 2단계).
     expect(aws.map(({ id, hourlyPerGpu }) => `${id} ${hourlyPerGpu.toString()}`)).toEqual([
+      'aws-a100-on-demand-asia 4.1170575',
+      'aws-b300-on-demand-asia 26.1466875',
       'aws-h100-on-demand 6',
+      'aws-h100-on-demand-asia 8.6',
+      'aws-h200-on-demand-asia 9.89',
     ])
-    expect(aws[0]).toMatchObject({
+    expect(aws.find(({ id }) => id === 'aws-h100-on-demand')).toMatchObject({
       sourceRef: `price-revision:${awsH100.id}`,
       asOf: '2026-09-30',
       vendorType: 'csp',
+      region: 'us-east-1',
     })
+    expect(
+      (document?.entries ?? []).find(({ id }) => id === 'aws-h100-on-demand-asia'),
+    ).toMatchObject({ region: 'ap-northeast-1' })
     expect(catalog.entries.some(({ provider }) => provider === 'SemiAnalysis')).toBe(true)
     expect(catalog.entries.some(({ provider }) => provider === 'Lambda')).toBe(true)
     expect(

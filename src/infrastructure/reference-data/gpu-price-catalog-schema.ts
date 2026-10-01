@@ -27,6 +27,12 @@ const base = {
   note: text.optional(),
   /** 공급업체 구분(E8)이다. 생략하면 공급업체 이름으로 판단한다. */
   vendorType: z.enum(['csp', 'neocloud']).optional(),
+  /** 클라우드 지역 코드(예를 들어 ap-northeast-2, koreacentral)다. 모든 지역의 가격이 같으면 global이다. */
+  region: z
+    .string()
+    .max(40)
+    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, '소문자, 숫자, 하이픈으로 구성한 지역 코드여야 한다')
+    .optional(),
 }
 
 export const gpuPriceCatalogSchema = z.strictObject({

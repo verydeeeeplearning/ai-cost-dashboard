@@ -28,9 +28,9 @@ GPU 하드웨어 비교 화면의 기본 가격은 공개 온디맨드 가격의
 - [x] GPU 가격 항목이 지역(region)을 기록하고, 아시아 지역 집합(서울·도쿄·싱가포르)을 도메인 규칙으로 정의한다.
 - [x] 가격 지역이 '아시아'이면, 공개 온디맨드 중앙값을 아시아 지역 항목과 전 지역 공통 가격 항목만으로 계산한다.
 - [x] 가격 지역이 '기본'이면, 기존 중앙값과 같은 결과를 계산한다(기존 시나리오와 화면 결과가 바뀌지 않는다).
-- [ ] 번들 GPU 가격 목록에 AWS와 Azure의 아시아 지역 가격을 추가하고, 기존 항목에 지역을 기록한다.
+- [x] 번들 GPU 가격 목록에 AWS와 Azure의 아시아 지역 가격을 추가하고, 기존 항목에 지역을 기록한다.
 - [ ] AWS EC2 수집기가 서울, 도쿄, 싱가포르 가격 파일을 수집하고, Azure 수집기가 도쿄(japaneast)를 수집한다.
-- [ ] 발행 릴리스의 GPU 가격 목록이 아시아 지역 가격을 별도 항목(ID 접미어 `-asia`)으로 만든다.
+- [x] 발행 릴리스의 GPU 가격 목록이 아시아 지역 가격을 별도 항목(ID 접미어 `-asia`)으로 만든다.
 - [ ] 하드웨어 비교 화면에서 가격 지역을 선택할 수 있고, 선택 값이 공유 주소와 '대안으로 적용'에 반영된다.
 
 ## Architecture Decisions (Clean Architecture)
@@ -121,40 +121,40 @@ GPU 하드웨어 비교 화면의 기본 가격은 공개 온디맨드 가격의
 ### Phase 2: 가격 목록 형식과 번들 아시아 가격
 
 **Goal**: 가격 목록 형식에 지역을 추가하고, 번들 목록 `2026-10`에 아시아 가격을 추가한다. 발행 릴리스의 가격 목록도 아시아 항목을 만든다.
-**Status**: Pending
+**Status**: Complete
 
 #### RED: Write Failing Tests First
 
-- [ ] Test 2.1: 가격 목록 스키마가 `region`을 허용하고, 빈 문자열과 제어 문자를 거부한다.
+- [x] Test 2.1: 가격 목록 스키마가 `region`을 허용하고, 빈 문자열과 제어 문자를 거부한다.
   - File(s): `test/integration/infrastructure/gpu-price-catalog.test.ts`
-- [ ] Test 2.2: 번들 목록 `gpu-prices-2026-10`이 아시아 항목을 포함하고, 기존 항목 ID와 기본 범위 중앙값이 `2026-09`와 같다.
-- [ ] Test 2.3: 발행 가격의 지역 묶음
+- [x] Test 2.2: 번들 목록 `gpu-prices-2026-10`이 아시아 항목을 포함하고, 기존 항목 ID와 기본 범위 중앙값이 `2026-09`와 같다.
+- [x] Test 2.3: 발행 가격의 지역 묶음
   - File(s): `test/unit/application/reference-data/release-gpu-prices.test.ts`
   - 아시아 지역 가격 개정은 `-asia` 항목으로 묶고, 묶음 안에서 가장 낮은 지역 1개를 사용한다.
   - 기본 묶음은 아시아 지역 가격을 포함하지 않는다.
   - 항목의 `region`은 선택한 개정의 지역이고, 지역이 없는 개정은 `region`이 없다.
-- [ ] Test 2.4: 릴리스 목록 JSON 변환(`gpuPriceCatalogDocumentOf`)이 `region`을 보존한다.
+- [x] Test 2.4: 릴리스 목록 JSON 변환(`gpuPriceCatalogDocumentOf`)이 `region`을 보존한다.
 
 #### GREEN: Implement to Make Tests Pass
 
-- [ ] Task 2.5: `gpu-price-catalog-schema.ts`에 `region`을 추가한다.
-- [ ] Task 2.6: `gpu-prices/2026-10.json`을 추가하고 `bundled-benchmarks.ts`의 최신 목록 ID와 불러오기를 바꾼다.
+- [x] Task 2.5: `gpu-price-catalog-schema.ts`에 `region`을 추가한다.
+- [x] Task 2.6: `gpu-prices/2026-10.json`을 추가하고 `bundled-benchmarks.ts`의 최신 목록 ID와 불러오기를 바꾼다.
   - 기존 항목: AWS(us-east-1), Azure(eastus, eastus2), Google Cloud(us-central1), OCI(global)의 지역을 기록한다.
   - 아시아 항목: AWS H100·H200·B300·A100 온디맨드, Azure H100·H200·GB200·A100 온디맨드와 1년·3년 예약(2026-10-01 조회)이다.
-- [ ] Task 2.7: `release-gpu-prices.ts`의 묶음 키와 항목 ID에 지역 묶음을 반영한다.
+- [x] Task 2.7: `release-gpu-prices.ts`의 묶음 키와 항목 ID에 지역 묶음을 반영한다.
 
 #### REFACTOR: Clean Up Code
 
-- [ ] Task 2.8: 항목 메모 문구(지역, 최저가 지역 수)를 정리한다.
+- [x] Task 2.8: 항목 메모 문구(지역, 최저가 지역 수)를 정리한다.
 
 #### Quality Gate
 
-- [ ] TDD compliance verified
-- [ ] Build passes
-- [ ] All tests pass
-- [ ] Linting clean
-- [ ] Clean Architecture: dependency rule respected
-- [ ] 번들 목록의 기존 항목 가격이 바뀌지 않았다.
+- [x] TDD compliance verified
+- [x] Build passes
+- [x] All tests pass
+- [x] Linting clean
+- [x] Clean Architecture: dependency rule respected
+- [x] 번들 목록의 기존 항목 가격이 바뀌지 않았다.
 
 ### Phase 3: 수집기의 아시아 지역 수집
 
@@ -258,11 +258,11 @@ GPU 하드웨어 비교 화면의 기본 가격은 공개 온디맨드 가격의
 ## Progress Tracking
 
 - Phase 1: 100%
-- Phase 2: 0%
+- Phase 2: 100%
 - Phase 3: 0%
 - Phase 4: 0%
 
-Overall: 25%
+Overall: 50%
 
 ## Notes & Learnings
 
@@ -270,3 +270,7 @@ Overall: 25%
 - Google Cloud는 지역별 가격을 HTML 페이지에서만 공개하고, 번들 목록의 Google Cloud 가격은 us-central1이다. 따라서 이 작업에서는 Google Cloud의 아시아 가격을 추가하지 않고, 도메인 아시아 집합에만 지역 코드를 포함한다.
 - Phase 1(2026-10-01): 처음 작성한 테스트 값에서는 지역 범위를 무시하는 기존 구현도 기본 범위와 아시아 범위 테스트를 통과했다. 따라서 세 범위(기본, 아시아, 지역 구분 없음)의 중앙값이 각각 다르도록 값을 바꾼 뒤 RED(6건 실패)를 확인했다. 품질 명령 11개가 통과했다(단위 4,671건, 공개 E2E 236건, 플랫폼 E2E 42건).
 - 커밋 메시지는 `<유형>: <한국어 설명>(아시아 가격 <단계>단계)` 형식을 사용한다.
+- Phase 2(2026-10-01): 번들 목록 `gpu-prices-2026-10`은 2026-09 항목 84개에 지역을 기록하고(AWS, Azure, Google Cloud는 상품 이름의 지역, OCI는 `global`), 아시아 항목 16개(AWS 온디맨드 4개, Azure 4종의 온디맨드와 1년·3년 예약 12개)를 추가해 100개다. Azure 예약 가격은 기존 항목과 같이 예약 총액을 시간 수(12 또는 36 × 730)로 나눈 인스턴스 시간당 가격을 소수 4자리로 반올림한 뒤 GPU 수로 나누고 다시 소수 4자리로 반올림했다. 같은 계산으로 기존 eastus 예약 가격 3개(7.8656, 5.3953, 5.8152)를 재현해 규칙이 같음을 확인했다.
+- Phase 2: 아시아 범위 중앙값은 대부분 OCI 항목이다. 예를 들어 H100은 AWS 도쿄 8.6, OCI 10, Azure 서울 16.5915의 중앙값인 OCI 10이다. 이는 아시아 지역 공개 가격을 제공하는 공급업체가 3곳(AWS, Azure, OCI)이기 때문이며, 공급업체 수를 늘리려면 Google Cloud 아시아 가격이나 아시아 지역을 공개하는 GPU 전문 클라우드를 추가해야 한다.
+- Phase 2: 발행 가격 병합(`mergeReleaseGpuPrices`)의 교체 단위를 공급업체에서 '공급업체와 지역 묶음'으로 바꿨다. 따라서 아시아 지역을 수집하기 전의 발행 가격이 번들 아시아 가격을 제거하지 않는다. 목록 설명은 아시아 묶음을 'AWS(아시아)'처럼 표시한다.
+- Phase 2: 번들 목록 ID를 의미하는 테스트 기대값 4곳(현재 자료, 하드웨어 비교 구성, A2 응답, K5 번들 ID)을 `gpu-prices-2026-10`으로 바꿨다. 임의 고정값으로 사용하는 다른 테스트의 `gpu-prices-2026-09`는 유지했다. 품질 명령 11개가 통과했다(단위 4,679건, 공개 E2E 236건, 플랫폼 E2E 42건).

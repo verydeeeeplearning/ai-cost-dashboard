@@ -97,7 +97,7 @@ describe('GPU 시간 가격의 발행과 GPU 가격 목록(2D 7-3)', () => {
       catalogId,
     })
     const bundled = await callRoute(routes.K5, new Request(`${ORIGIN}/api/gpu-prices/x`), {
-      catalogId: 'gpu-prices-2026-09',
+      catalogId: 'gpu-prices-2026-10',
     })
     const malformed = await callRoute(routes.K5, new Request(`${ORIGIN}/api/gpu-prices/x`), {
       catalogId: 'Gpu/../x',

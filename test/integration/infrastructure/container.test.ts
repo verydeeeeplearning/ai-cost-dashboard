@@ -475,7 +475,7 @@ describe('createContainer 모델 목록', () => {
       precision: 'fp8',
       operatingPointSource: 'common_range',
       source: { name: 'SemiAnalysis InferenceX™', snapshotId: 'inferencex-2026-09-29' },
-      priceCatalog: { catalogId: 'gpu-prices-2026-09' },
+      priceCatalog: { catalogId: 'gpu-prices-2026-10' },
       apiBaseline: { optionId: 'open-api-balanced' },
     })
     expect(view.hardware.map(({ hardwareId }) => hardwareId)).toEqual([

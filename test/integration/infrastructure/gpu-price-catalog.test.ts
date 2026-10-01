@@ -1,11 +1,12 @@
 import { describe, expect, it, vi } from 'vitest'
 import { ApplicationError } from '@/application/errors'
-import { selectHardwarePrice } from '@/domain/services/gpu-price-selection'
+import { asiaCityOf, selectHardwarePrice } from '@/domain/services/gpu-price-selection'
 import {
   createBundledBenchmarkRepository,
   createBundledGpuPriceRepository,
 } from '@/infrastructure/reference-data/bundled-benchmarks'
-import priceFile from '@/infrastructure/reference-data/gpu-prices/2026-09.json'
+import previousFile from '@/infrastructure/reference-data/gpu-prices/2026-09.json'
+import priceFile from '@/infrastructure/reference-data/gpu-prices/2026-10.json'
 import { JsonGpuPriceCatalogRepository } from '@/infrastructure/reference-data/json-gpu-price-catalog-repository'
 
 const rejectionOf = (promise: Promise<unknown>) => promise.catch((error: unknown) => error)
@@ -23,8 +24,8 @@ describe('번들 GPU 가격 목록', () => {
     ])
 
     // Assert
-    expect(catalog.catalogId).toBe('gpu-prices-2026-09')
-    expect(catalog.entries).toHaveLength(84)
+    expect(catalog.catalogId).toBe('gpu-prices-2026-10')
+    expect(catalog.entries).toHaveLength(100)
     expect(catalog.entries.filter(({ sourceRef, asOf }) => !sourceRef || !asOf)).toEqual([])
     for (const hardware of snapshot.hardware) {
       const entries = catalog.entries.filter(({ hardwareId }) => hardwareId === hardware.id)
@@ -54,6 +55,78 @@ describe('번들 GPU 가격 목록', () => {
   })
 })
 
+describe('번들 GPU 가격 목록의 아시아 지역 가격(아시아 가격 2단계)', () => {
+  const HARDWARE = ['h100', 'h200', 'b200', 'b300', 'gb200', 'gb300', 'mi300x', 'mi325x', 'mi355x']
+
+  it('2026-09 목록의 항목은 ID와 가격이 같고, 기본 범위 중앙값도 같다', async () => {
+    // Arrange
+    const { entries } = await createBundledGpuPriceRepository().getCatalog()
+    const previous = await new JsonGpuPriceCatalogRepository(async () => previousFile).getCatalog()
+    const byId = new Map(entries.map((item) => [item.id, item]))
+
+    // Act
+    const changed = previous.entries.filter(
+      (item) => !byId.get(item.id)?.hourlyPerGpu.equals(item.hourlyPerGpu),
+    )
+    const medians = (list: typeof entries) =>
+      [...HARDWARE, 'a100'].map(
+        (hardwareId) => selectHardwarePrice(list, { hardwareId, allowReference: false })?.entryId,
+      )
+
+    // Assert
+    expect(changed).toEqual([])
+    expect(medians(entries)).toEqual(medians(previous.entries))
+  })
+
+  it('아시아 항목은 서울·도쿄·싱가포르 지역이고, 항목 ID는 -asia로 끝난다', async () => {
+    // Arrange
+    const { entries } = await createBundledGpuPriceRepository().getCatalog()
+
+    // Act
+    const asia = entries.filter(({ region }) => region !== undefined && asiaCityOf(region))
+
+    // Assert
+    expect(asia.map(({ id, region }) => `${id} ${region}`).sort()).toEqual([
+      'aws-a100-on-demand-asia ap-southeast-1',
+      'aws-b300-on-demand-asia ap-northeast-2',
+      'aws-h100-on-demand-asia ap-northeast-1',
+      'aws-h200-on-demand-asia ap-northeast-1',
+      'microsoft-azure-a100-on-demand-asia japaneast',
+      'microsoft-azure-a100-reserved-1-year-asia japaneast',
+      'microsoft-azure-a100-reserved-3-year-asia japaneast',
+      'microsoft-azure-gb200-on-demand-asia koreacentral',
+      'microsoft-azure-gb200-reserved-1-year-asia koreacentral',
+      'microsoft-azure-gb200-reserved-3-year-asia koreacentral',
+      'microsoft-azure-h100-on-demand-asia koreacentral',
+      'microsoft-azure-h100-reserved-1-year-asia koreacentral',
+      'microsoft-azure-h100-reserved-3-year-asia koreacentral',
+      'microsoft-azure-h200-on-demand-asia japaneast',
+      'microsoft-azure-h200-reserved-1-year-asia japaneast',
+      'microsoft-azure-h200-reserved-3-year-asia japaneast',
+    ])
+    expect(
+      entries.filter(({ provider }) => provider === 'Oracle OCI').map(({ region }) => region),
+    ).toEqual(Array(8).fill('global'))
+  })
+
+  it('아시아 범위 중앙값은 아시아 지역과 지역 공통(OCI) 가격으로 계산한다', async () => {
+    // Arrange
+    const { entries } = await createBundledGpuPriceRepository().getCatalog()
+
+    // Act
+    const asia = (hardwareId: string) =>
+      selectHardwarePrice(entries, { hardwareId, allowReference: false, regionScope: 'asia' })
+
+    // Assert: H100은 AWS 도쿄 8.6, OCI 10, Azure 서울 16.5915의 중앙값이고, A100은 AWS 싱가포르 4.1170575와 Azure
+    // 도쿄 5.939625 중 낮은 쪽이다. MI325X는 아시아 지역 공개 가격이 없다.
+    expect(asia('h100')?.entryId).toBe('oracle-oci-h100-on-demand')
+    expect(asia('a100')).toMatchObject({ entryId: 'aws-a100-on-demand-asia' })
+    expect(asia('a100')?.price.hourlyPerGpu.toString()).toBe('4.1170575')
+    expect(asia('b300')?.entryId).toBe('oracle-oci-b300-on-demand')
+    expect(asia('mi325x')).toBeUndefined()
+  })
+})
+
 describe('JsonGpuPriceCatalogRepository', () => {
   const first = priceFile.entries[0] as Entry
   const reference = priceFile.entries.find(({ source }) => source === 'reference_estimate') as Entry
@@ -76,6 +149,11 @@ describe('JsonGpuPriceCatalogRepository', () => {
     ],
     ['GPU 시간당 가격이 0이다', withEntries([{ ...first, hourlyPerGpu: '0' }])],
     ['임대 단위가 정수가 아니다', withEntries([{ ...first, gpusPerUnit: '1.5' }])],
+    ['지역이 빈 문자열이다', withEntries([{ ...first, region: '' }])],
+    [
+      '지역이 클라우드 지역 코드 형식이 아니다',
+      withEntries([{ ...first, region: 'Asia Pacific (Seoul)' }]),
+    ],
   ])('%s면 REFERENCE_DATA_INVALID 오류로 거부한다', async (_, document) => {
     // Act
     const error = await rejectionOf(
@@ -101,6 +179,6 @@ describe('JsonGpuPriceCatalogRepository', () => {
 
     // Assert
     expect((error as ApplicationError).code).toBe('REFERENCE_DATA_UNAVAILABLE')
-    expect(catalog.entries).toHaveLength(84)
+    expect(catalog.entries).toHaveLength(100)
   })
 })

@@ -62,6 +62,7 @@ describe('발행 가격의 GPU 가격 항목 변환(2D 7-3)', () => {
         asOf: '2026-09-30',
         note: '인스턴스 시간당 55.04 USD를 GPU 8개로 나눈 값이다. 지역은 us-east-1이다.',
         vendorType: 'csp',
+        region: 'us-east-1',
       },
     ])
   })
@@ -165,7 +166,7 @@ describe('발행 가격의 GPU 가격 항목 변환(2D 7-3)', () => {
     // Arrange
     const revisions = [
       revision({ id: 'east', region: 'us-east-1', rate: '55.04' }),
-      revision({ id: 'seoul', region: 'ap-northeast-2', rate: '70.00' }),
+      revision({ id: 'oregon', region: 'us-west-2', rate: '70.00' }),
       revision({ id: 'ohio', region: 'us-east-2', rate: '50.00' }),
     ]
 
@@ -175,6 +176,68 @@ describe('발행 가격의 GPU 가격 항목 변환(2D 7-3)', () => {
     // Assert
     expect(entries.map(({ sourceRef }) => sourceRef)).toEqual(['price-revision:ohio'])
     expect(entries[0]!.note).toContain('발행 가격 3개 지역 중 가장 낮은 가격이다')
+  })
+})
+
+describe('발행 가격의 아시아 지역 묶음(아시아 가격 2단계)', () => {
+  it('서울·도쿄·싱가포르 가격은 -asia 항목으로 묶고, 묶음마다 가장 낮은 지역 1개를 사용한다', () => {
+    // Arrange: 부산(koreasouth)은 아시아 가격 기준 도시가 아니므로 기본 묶음에 포함한다.
+    const revisions = [
+      revision({ id: 'east', region: 'us-east-1', rate: '55.04' }),
+      revision({ id: 'busan', region: 'koreasouth', rate: '40' }),
+      revision({ id: 'seoul', region: 'ap-northeast-2', rate: '75.9552' }),
+      revision({ id: 'tokyo', region: 'ap-northeast-1', rate: '68.8' }),
+    ]
+
+    // Act
+    const entries = gpuPriceEntriesOf(revisions, { today: TODAY, asOf: '2026-10-01' })
+
+    // Assert
+    expect(
+      entries.map(({ id, region, sourceRef, hourlyPerGpu, product }) => ({
+        id,
+        region,
+        sourceRef,
+        hourlyPerGpu: hourlyPerGpu.toString(),
+        product,
+      })),
+    ).toEqual([
+      {
+        id: 'aws-h100-on-demand',
+        region: 'koreasouth',
+        sourceRef: 'price-revision:busan',
+        hourlyPerGpu: '5',
+        product: 'p5.48xlarge (koreasouth)',
+      },
+      {
+        id: 'aws-h100-on-demand-asia',
+        region: 'ap-northeast-1',
+        sourceRef: 'price-revision:tokyo',
+        hourlyPerGpu: '8.6',
+        product: 'p5.48xlarge (ap-northeast-1)',
+      },
+    ])
+    expect(entries[1]!.note).toBe(
+      '인스턴스 시간당 68.8 USD를 GPU 8개로 나눈 값이다. 지역은 ap-northeast-1이다. 아시아(서울·도쿄·싱가포르) 발행 가격 2개 지역 중 가장 낮은 가격이다.',
+    )
+  })
+
+  it('지역이 없는 가격은 지역이 없는 기본 항목이고, 모든 지역 공통 가격(global)은 기본 항목이다', () => {
+    // Arrange
+    const revisions = [
+      revision({ id: 'none', provider: 'Lambda', channel: 'lambda', region: null }),
+      revision({ id: 'oci', provider: 'Oracle OCI', channel: 'oci', region: 'global' }),
+    ]
+
+    // Act
+    const entries = gpuPriceEntriesOf(revisions, { today: TODAY, asOf: '2026-10-01' })
+
+    // Assert
+    expect(entries.map(({ id, region }) => [id, region])).toEqual([
+      ['lambda-h100-on-demand', undefined],
+      ['oracle-oci-h100-on-demand', 'global'],
+    ])
+    expect(entries[0]).not.toHaveProperty('region')
   })
 })
 
@@ -254,6 +317,49 @@ describe('번들 GPU 가격 목록과 발행 가격의 병합(2D 7-3)', () => {
       'lambda-h100-on-demand https://example.com',
       'semianalysis-h100-rental-estimate https://example.com',
     ])
+  })
+
+  it('발행 가격은 같은 공급업체의 같은 지역 묶음(기본, 아시아)의 번들 공개 가격만 교체한다(아시아 가격 2단계)', () => {
+    // Arrange
+    const withAsia: GpuPriceCatalog = {
+      ...bundled,
+      entries: [
+        ...bundled.entries,
+        { ...bundledEntry('aws-h100-on-demand-asia', 'AWS'), region: 'ap-northeast-1' },
+        { ...bundledEntry('lambda-h100-on-demand-asia', 'Lambda'), region: 'ap-southeast-1' },
+      ],
+    }
+    const defaultOnly = gpuPriceEntriesOf([revision()], { today: TODAY, asOf: '2026-09-30' })
+    const asiaOnly = gpuPriceEntriesOf(
+      [revision({ id: 'tokyo', region: 'ap-northeast-1', rate: '68.8' })],
+      { today: TODAY, asOf: '2026-09-30' },
+    )
+    const identity = {
+      catalogId: 'gpu-prices-release-pub-1',
+      releaseId: 'pub-1',
+      publishedAt: '2026-09-30T01:00:00.000Z',
+    }
+
+    // Act
+    const mergedDefault = mergeReleaseGpuPrices(withAsia, defaultOnly, identity)
+    const mergedAsia = mergeReleaseGpuPrices(withAsia, asiaOnly, identity)
+
+    // Assert
+    expect(mergedDefault!.entries.map(({ id, sourceRef }) => `${id} ${sourceRef}`)).toEqual([
+      'aws-h100-on-demand price-revision:rev-1',
+      'aws-h100-on-demand-asia https://example.com',
+      'lambda-h100-on-demand https://example.com',
+      'lambda-h100-on-demand-asia https://example.com',
+      'semianalysis-h100-rental-estimate https://example.com',
+    ])
+    expect(mergedAsia!.entries.map(({ id, sourceRef }) => `${id} ${sourceRef}`)).toEqual([
+      'aws-h100-on-demand https://example.com',
+      'aws-h100-on-demand-asia price-revision:tokyo',
+      'lambda-h100-on-demand https://example.com',
+      'lambda-h100-on-demand-asia https://example.com',
+      'semianalysis-h100-rental-estimate https://example.com',
+    ])
+    expect(mergedAsia!.sourceNote).toContain('AWS(아시아)')
   })
 
   it('발행 가격이 없으면 null이다', () => {
