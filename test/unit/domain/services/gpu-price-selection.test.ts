@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import {
+  asiaCityOf,
   defaultRentalUnit,
+  inPriceRegionScope,
   publicMediansByVendorType,
   referenceFallbackAvailable,
   selectHardwarePrice,
@@ -223,6 +225,147 @@ describe('공급업체 구분별 중앙값(2D 7-9, E8)', () => {
       neocloud: medians.neocloud?.id,
     }).toEqual({ all: 'n9', csp: 'google', neocloud: 'n7' })
     expect(none).toEqual({ all: undefined, csp: undefined, neocloud: undefined })
+  })
+})
+
+describe('가격 지역 범위(아시아 가격 1단계)', () => {
+  // 기본 범위 온디맨드는 미국 지역 AWS 7, Azure 12, 지역 없음 9이고, 아시아 지역 온디맨드는 AWS 도쿄 3, Azure 서울 4,
+  // 지역 공통 OCI 10이다. 세 범위(기본, 아시아, 지역 구분 없음)의 중앙값은 각각 9, 4, 7로 다르다. 승인 범위 밖의 부산(koreasouth) 가격 5는 아시아 범위에 포함하지 않는다.
+  const REGIONAL: readonly GpuPriceEntry[] = [
+    entry({ id: 'aws', provider: 'AWS', region: 'us-east-1', hourlyPerGpu: d('7') }),
+    entry({ id: 'azure', provider: 'Microsoft Azure', region: 'eastus', hourlyPerGpu: d('12') }),
+    entry({ id: 'neocloud', provider: 'Nebius', hourlyPerGpu: d('9') }),
+    entry({ id: 'oci', provider: 'Oracle OCI', region: 'global', hourlyPerGpu: d('10') }),
+    entry({ id: 'aws-asia', provider: 'AWS', region: 'ap-northeast-1', hourlyPerGpu: d('3') }),
+    entry({
+      id: 'azure-asia',
+      provider: 'Microsoft Azure',
+      region: 'koreacentral',
+      hourlyPerGpu: d('4'),
+    }),
+    entry({ id: 'busan', provider: 'Microsoft Azure', region: 'koreasouth', hourlyPerGpu: d('5') }),
+    entry({
+      id: 'reference-b200',
+      source: 'reference_estimate',
+      provider: 'SemiAnalysis',
+      hourlyPerGpu: d('3.7'),
+      sourceRef: 'inferencex-2026-09-29',
+    }),
+  ]
+
+  it('서울·도쿄·싱가포르의 클라우드 지역 코드를 도시로 구분하고, 다른 지역은 구분하지 않는다', () => {
+    // Arrange
+    const seoul = ['ap-northeast-2', 'koreacentral', 'asia-northeast3', 'ap-seoul-1']
+    const tokyo = ['ap-northeast-1', 'japaneast', 'asia-northeast1', 'ap-tokyo-1']
+    const singapore = ['ap-southeast-1', 'southeastasia', 'asia-southeast1', 'ap-singapore-1']
+
+    // Act and Assert
+    expect(seoul.map(asiaCityOf)).toEqual(Array(4).fill('seoul'))
+    expect(tokyo.map(asiaCityOf)).toEqual(Array(4).fill('tokyo'))
+    expect(singapore.map(asiaCityOf)).toEqual(Array(4).fill('singapore'))
+    expect(['koreasouth', 'us-east-1', 'global', ''].map(asiaCityOf)).toEqual(
+      Array(4).fill(undefined),
+    )
+  })
+
+  it('아시아 범위는 아시아 지역과 지역 공통 항목이고, 기본 범위는 아시아 지역 항목만 제외한다', () => {
+    // Act
+    const asia = REGIONAL.filter((item) => inPriceRegionScope(item, 'asia')).map(({ id }) => id)
+    const base = REGIONAL.filter((item) => inPriceRegionScope(item, 'default')).map(({ id }) => id)
+
+    // Assert
+    expect(asia).toEqual(['oci', 'aws-asia', 'azure-asia'])
+    expect(base).toEqual(['aws', 'azure', 'neocloud', 'oci', 'busan', 'reference-b200'])
+  })
+
+  it('아시아 범위이면, 아시아 지역과 지역 공통 온디맨드 가격만으로 중앙값을 계산한다', () => {
+    // Act
+    const asia = selectHardwarePrice(REGIONAL, {
+      hardwareId: 'b200',
+      allowReference: false,
+      regionScope: 'asia',
+    })
+
+    // Assert: 3, 4, 10의 중앙값이다.
+    expect(asia).toMatchObject({ rule: 'public_median', entryId: 'azure-asia' })
+  })
+
+  it('기본 범위(생략 포함)이면, 아시아 지역 항목을 추가해도 기존 중앙값과 같다', () => {
+    // Arrange
+    const withoutAsia = REGIONAL.filter(({ id }) => id !== 'aws-asia' && id !== 'azure-asia')
+
+    // Act
+    const before = selectHardwarePrice(withoutAsia, { hardwareId: 'b200', allowReference: false })
+    const omitted = selectHardwarePrice(REGIONAL, { hardwareId: 'b200', allowReference: false })
+    const explicit = selectHardwarePrice(REGIONAL, {
+      hardwareId: 'b200',
+      allowReference: false,
+      regionScope: 'default',
+    })
+
+    // Assert: 5, 7, 9, 10, 12의 중앙값이다. 아시아 항목을 포함하면, 중앙값은 7이다.
+    expect([before?.entryId, omitted?.entryId, explicit?.entryId]).toEqual([
+      'neocloud',
+      'neocloud',
+      'neocloud',
+    ])
+  })
+
+  it('공급업체 구분 범위와 지역 범위를 함께 적용한다', () => {
+    // Act
+    const asiaNeocloud = selectHardwarePrice(REGIONAL, {
+      hardwareId: 'b200',
+      allowReference: false,
+      regionScope: 'asia',
+      medianScope: 'neocloud',
+    })
+    const baseCsp = selectHardwarePrice(REGIONAL, {
+      hardwareId: 'b200',
+      allowReference: false,
+      regionScope: 'default',
+      medianScope: 'csp',
+    })
+
+    // Assert: 아시아 범위에는 Neocloud 항목이 없고, 기본 범위 CSP는 5, 7, 10, 12다.
+    expect(asiaNeocloud).toBeUndefined()
+    expect(baseCsp?.entryId).toBe('aws')
+  })
+
+  it('아시아 범위에 공개 온디맨드 가격이 없으면, 공개 가격이 없는 경우와 같이 처리한다', () => {
+    // Arrange
+    const usOnly = REGIONAL.filter(({ region }) => region === undefined || region === 'us-east-1')
+
+    // Act
+    const withReference = selectHardwarePrice(usOnly, {
+      hardwareId: 'b200',
+      allowReference: true,
+      regionScope: 'asia',
+    })
+    const withoutReference = selectHardwarePrice(usOnly, {
+      hardwareId: 'b200',
+      allowReference: false,
+      regionScope: 'asia',
+    })
+
+    // Assert: 참고 추정가는 지역이 없지만, 지역 범위와 관계없이 사용한다.
+    expect(withReference?.rule).toBe('reference_estimate')
+    expect(withoutReference).toBeUndefined()
+    expect(referenceFallbackAvailable(usOnly, 'b200', 'asia')).toBe(true)
+    expect(referenceFallbackAvailable(usOnly, 'b200', 'default')).toBe(false)
+    expect(referenceFallbackAvailable(usOnly, 'b200')).toBe(false)
+  })
+
+  it('사용자가 선택한 항목은 지역 범위와 관계없이 사용한다', () => {
+    // Act
+    const chosen = selectHardwarePrice(REGIONAL, {
+      hardwareId: 'b200',
+      entryId: 'aws',
+      allowReference: false,
+      regionScope: 'asia',
+    })
+
+    // Assert
+    expect(chosen).toMatchObject({ rule: 'chosen_entry', entryId: 'aws' })
   })
 })
 
