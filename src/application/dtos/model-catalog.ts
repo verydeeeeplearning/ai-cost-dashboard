@@ -3,6 +3,7 @@ import type { QualityTier, RentalPricingCondition } from '@/application/dtos/sce
 import type { SeatBillingDto, SourcedTextDto } from '@/application/dtos/scenario-overview'
 import type {
   ModelMetricKind,
+  CatalogModel,
   ModelWeights,
   PriceRecordPurpose,
   PriceRecordSource,
@@ -137,7 +138,10 @@ export interface CatalogAliasDto {
   readonly note?: string
 }
 
-export interface CatalogModelDto {
+export interface CatalogModelDto extends Pick<
+  CatalogModel,
+  'releasedAt' | 'firstObservedAt' | 'lastVerifiedAt'
+> {
   readonly id: string
   readonly name: string
   readonly company: string

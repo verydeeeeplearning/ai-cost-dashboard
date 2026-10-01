@@ -1,5 +1,6 @@
 import type { PriceRevision, ReferenceScope } from '@/domain/platform/catalog/price-revision'
 import type { ContractPolicy, ImpactSummary } from './change-sets'
+import type { CatalogDefinitionChange } from '@/domain/platform/publication/catalog-changes'
 
 /** 기반 릴리스에 가격 항목을 반영해 만든 다음 버전의 문서다. 아직 저장하지 않은 초안이다. */
 export interface CompiledRelease {
@@ -27,6 +28,8 @@ export interface CompileReleaseRequest {
   readonly prices: readonly PriceRevision[]
   /** 기반에서 그대로 이어받는 가격 외 항목(예: bootstrap 호환 항목)의 개정 ID다. */
   readonly carriedRevisionIds?: readonly string[]
+  readonly definitionChanges?: readonly CatalogDefinitionChange[]
+  readonly valuationDate?: string
   /** 다음 버전의 이름과 가격 기준 시점이다. 없으면 기반 문서의 값을 사용한다. */
   readonly title?: string
   readonly priceAsOf?: string

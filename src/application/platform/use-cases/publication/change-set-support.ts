@@ -143,13 +143,16 @@ export async function normalizeChangeInputs(
   readonly changes: readonly CatalogChange[]
   readonly candidateIds: readonly string[]
 }> {
-  const candidateIds = inputs.flatMap((input) =>
-    input.kind === 'candidate' ? [input.candidateId] : [],
+  const selectedCandidateIds = inputs.flatMap((input) =>
+    input.kind === 'candidate' || input.kind === 'upsert_model' ? [input.candidateId] : [],
   )
-  if (new Set(candidateIds).size !== candidateIds.length)
+  if (new Set(selectedCandidateIds).size !== selectedCandidateIds.length)
     throw invalid([
       { path: 'changes', code: 'DUPLICATE_CANDIDATE', message: '같은 후보를 두 번 선택했다.' },
     ])
+  const candidateIds = [
+    ...new Set(inputs.flatMap((input) => (input.kind === 'remove' ? [] : [input.candidateId]))),
+  ]
   const found = new Map(
     (await tx.ingestion.findCandidates(candidateIds)).map((candidate) => [candidate.id, candidate]),
   )
@@ -164,6 +167,39 @@ export async function normalizeChangeInputs(
     const candidate = found.get(input.candidateId)
     if (candidate === undefined || !sameScope(candidate.scope, scope))
       throw new PlatformError('NOT_FOUND')
+    if (input.kind === 'upsert_model' || input.kind === 'upsert_api_option') {
+      const allowedKind =
+        input.kind === 'upsert_model'
+          ? candidate.kind === 'model'
+          : candidate.kind === 'price' || candidate.kind === 'model'
+      if (!allowedKind || candidate.state !== 'pending')
+        throw invalid([
+          {
+            path,
+            code: 'CANDIDATE_NOT_PENDING',
+            message: '대기 중인 모델·가격 후보의 원문 근거가 필요하다.',
+          },
+        ])
+      const reason = input.reason === undefined ? null : reasonOf(input.reason, `${path}.reason`)
+      if (candidate.issues.some(({ severity }) => severity === 'blocking') && reason === null)
+        throw invalid([
+          { path, code: 'REASON_REQUIRED', message: '보류한 원문을 검토한 사유를 입력한다.' },
+        ])
+      const shared = { candidateId: candidate.id, evidenceIds: [candidate.evidenceId], reason }
+      return input.kind === 'upsert_model'
+        ? {
+            ...shared,
+            action: 'upsert_model',
+            logicalKey: `model:${input.model.id}`,
+            model: input.model,
+          }
+        : {
+            ...shared,
+            action: 'upsert_api_option',
+            logicalKey: `api_option:${input.option.id}`,
+            option: input.option,
+          }
+    }
     if (
       (candidate.kind !== 'price' && candidate.kind !== 'throughput') ||
       candidate.state !== 'pending'

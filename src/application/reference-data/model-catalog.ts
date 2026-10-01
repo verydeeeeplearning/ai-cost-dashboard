@@ -1,5 +1,5 @@
 import type { Decimal } from '@/domain/value-objects/decimal'
-import type { QualityTier } from '@/domain/value-objects/quality-tier'
+import type { ModelRegistration } from '@/domain/platform/publication/catalog-changes'
 
 /** 모델 가중치의 공개 여부다. open은 공개 가중치, closed는 비공개 모델이다. */
 export type ModelWeights = 'open' | 'closed'
@@ -16,18 +16,7 @@ export type PriceRecordPurpose = 'calculation' | 'historical' | 'bundle_average'
 export type ModelMetricKind = 'context_window' | 'max_output' | 'speed' | 'benchmark'
 
 /** 모델 단가표의 모델이다. 모델 목록의 기준이며, 다른 시트의 기록은 이름으로 연결한다. */
-export interface CatalogModel {
-  readonly id: string
-  readonly name: string
-  readonly company: string
-  readonly weights: ModelWeights | null
-  readonly qualityTier: QualityTier | null
-  /** 원문 표기의 적합한 용도다. */
-  readonly useCase?: string
-  /** 원문 표기의 주요 기능이다. */
-  readonly capabilities?: string
-  readonly sourceRef: string
-}
+export type CatalogModel = ModelRegistration
 
 export interface CatalogAlias {
   readonly name: string

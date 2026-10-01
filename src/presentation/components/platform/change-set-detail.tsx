@@ -2,6 +2,7 @@
 import Link from 'next/link'
 import { useId, useState } from 'react'
 import type { ChangeSetDetailDto } from '@/application/platform/dtos/catalog-management'
+import { tierLabel } from '@/presentation/view-models/format'
 import { platformScreenError } from '@/presentation/platform/platform-error'
 import {
   changeRateLabel,
@@ -324,8 +325,11 @@ function ChangesTable({
   readonly evidenceHref: (evidenceId: string) => string
 }) {
   const items = changeSet.revision.validation?.items ?? null
-  const priceChanges = changeSet.changes.flatMap((change) =>
-    change.action === 'upsert_throughput' || isThroughputChange(change) ? [] : [change],
+  const priceChanges = changeSet.changes
+    .filter((change) => change.action === 'upsert' || change.action === 'remove')
+    .filter((change) => !isThroughputChange(change))
+  const definitions = changeSet.changes.filter(
+    (change) => change.action === 'upsert_model' || change.action === 'upsert_api_option',
   )
   const byKey = new Map(priceChanges.map((change) => [change.logicalKey, change]))
   const rows =
@@ -349,6 +353,26 @@ function ChangesTable({
   return (
     <section className={styles.tableSection} aria-labelledby="change-set-changes">
       <h2 id="change-set-changes">변경 전후 가격</h2>
+      {definitions.length === 0 ? null : (
+        <div>
+          <h3>모델·공급 경로 변경</h3>
+          <ul>
+            {definitions.map((change) => (
+              <li key={change.logicalKey}>
+                {change.action === 'upsert_model'
+                  ? `${change.model.name} · ${change.model.company} · ${tierLabel(change.model.qualityTier)}`
+                  : `${change.option.name} · ${change.option.provider} · ${change.option.modelId}`}
+                {' · '}
+                {change.evidenceIds.map((id, index) => (
+                  <a key={id} href={evidenceHref(id)} download>
+                    원문 {index + 1}
+                  </a>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       {items === null ? <p>검증 전이므로 변경 전 가격과 변경률은 검증 뒤 표시한다.</p> : null}
       <PlatformTable label="변경 전후 가격">
         <thead>

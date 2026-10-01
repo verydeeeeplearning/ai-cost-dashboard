@@ -51,6 +51,9 @@ import {
 import { WithdrawCatalogRelease } from '@/application/platform/use-cases/publication/withdraw-catalog-release'
 import type { Actor } from '@/domain/platform/access/authorize'
 import { PRICE_DIMENSIONS, type ReferenceScope } from '@/domain/platform/catalog/price-revision'
+import { catalogModelSchemaV3 } from '@/infrastructure/reference-data/catalog-schema'
+import { identifier } from '@/infrastructure/reference-data/value-schema'
+import { priceRevisionSchema } from '@/infrastructure/reference-data/price-selection-schema'
 import {
   defineMutationRoute,
   defineRoute,
@@ -133,6 +136,26 @@ const changeInput = z.discriminatedUnion('kind', [
     reason: text(500).optional(),
   }),
   z.strictObject({ kind: z.literal('remove'), logicalKey: text(200), reason: text(500) }),
+  z.strictObject({
+    kind: z.literal('upsert_model'),
+    candidateId: z.uuid(),
+    model: catalogModelSchemaV3,
+    reason: text(500).optional(),
+  }),
+  z.strictObject({
+    kind: z.literal('upsert_api_option'),
+    candidateId: z.uuid(),
+    reason: text(500).optional(),
+    option: z.strictObject({
+      id: identifier,
+      name: text(200),
+      modelId: identifier,
+      provider: text(200),
+      channel: text(200),
+      region: text(200).nullable(),
+      market: priceRevisionSchema.shape.market,
+    }),
+  }),
 ])
 const changes = z.array(changeInput).min(1).max(1_000)
 const schemas = {

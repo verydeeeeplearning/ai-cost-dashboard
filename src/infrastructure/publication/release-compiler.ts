@@ -19,6 +19,11 @@ import type { ReferenceRelease } from '@/application/reference-data/reference-re
 import { prepareScenario } from '@/application/scenario/prepare-scenario'
 import { reportOf } from '@/application/use-cases/build-report'
 import { sameMarket } from '@/domain/value-objects/vendor-price-key'
+import { resolvePrice, type PriceSelection } from '@/domain/platform/catalog/resolve-price'
+import type {
+  ModelRegistration,
+  ApiOptionUpsert,
+} from '@/domain/platform/publication/catalog-changes'
 import { CreateDefaultScenario } from '@/application/use-cases/create-default-scenario'
 import { DomainError } from '@/domain/errors/domain-error'
 import type { PriceRevision } from '@/domain/platform/catalog/price-revision'
@@ -96,6 +101,25 @@ export class DocumentReleaseCompiler implements ReleaseCompiler {
     documents: { readonly releaseDocument: unknown; readonly modelCatalogDocument: unknown },
   ): Promise<CompiledRelease> {
     const base = documents.releaseDocument as JsonObject & { deploymentOptions: JsonObject[] }
+    const definitions = request.definitionChanges ?? []
+    const baseCatalog = documents.modelCatalogDocument as JsonObject
+    const models = new Map(
+      (baseCatalog.models as ModelRegistration[]).map((model) => [model.id, model]),
+    )
+    const definedIds = new Set<string>()
+    for (const change of definitions) {
+      if (definedIds.has(change.logicalKey))
+        throw new CompileFailure('모델·공급 대안 ID가 중복되었다.')
+      definedIds.add(change.logicalKey)
+      if (change.action !== 'upsert_model') continue
+      const existing = models.get(change.model.id)
+      if (
+        existing !== undefined &&
+        (existing.name !== change.model.name || existing.company !== change.model.company)
+      )
+        throw new CompileFailure('기존 모델 ID에 다른 모델 정체성을 등록할 수 없다.')
+      models.set(change.model.id, change.model)
+    }
     const byKey = new Map(request.prices.map((price) => [price.logicalKey, price]))
     const replaced = new Map<string, PriceRevision>()
     const used = new Set<string>()
@@ -129,6 +153,16 @@ export class DocumentReleaseCompiler implements ReleaseCompiler {
       else query.contractPolicy = request.contractPolicy
       return { ...option, priceSelection: { query, revisions: [...revisions, ...vendorPrices] } }
     })
+    const addedRecords: JsonObject[] = []
+    for (const change of definitions) {
+      if (change.action !== 'upsert_api_option') continue
+      if (deploymentOptions.some(({ id }) => id === change.option.id))
+        throw new CompileFailure('기존 대안 ID를 신규 공급 대안에 재사용할 수 없다.')
+      const { option, record, revisions } = registeredApiOption(change, models, request)
+      deploymentOptions.push(option)
+      addedRecords.push(record)
+      for (const price of revisions) used.add(price.logicalKey)
+    }
     const releaseDocument = {
       ...base,
       schemaVersion: 3,
@@ -148,7 +182,21 @@ export class DocumentReleaseCompiler implements ReleaseCompiler {
     }
     const release = parseReferenceRelease(releaseDocument)
     const modelCatalogDocument = catalogWithRevisions(
-      documents.modelCatalogDocument as JsonObject,
+      definitions.length === 0
+        ? baseCatalog
+        : {
+            ...baseCatalog,
+            schemaVersion: 3,
+            models: [...models.values()],
+            priceRecords: [
+              ...(baseCatalog.priceRecords as JsonObject[]).map((record) =>
+                baseCatalog.schemaVersion === 1
+                  ? { ...record, recordPurpose: 'historical', priceRevisionId: null }
+                  : record,
+              ),
+              ...addedRecords,
+            ],
+          },
       request.releaseId,
       replaced,
       release,
@@ -162,6 +210,68 @@ export class DocumentReleaseCompiler implements ReleaseCompiler {
       usedLogicalKeys: [...used].sort(),
     }
   }
+}
+
+/** 신모델의 정확한 입력·출력 개정이 모두 확인된 공급 경로만 계산 대안으로 만든다. */
+function registeredApiOption(
+  change: ApiOptionUpsert,
+  models: ReadonlyMap<string, ModelRegistration>,
+  request: CompileReleaseRequest,
+) {
+  const model = models.get(change.option.modelId)
+  if (model === undefined || model.qualityTier === null || model.weights === null)
+    throw new CompileFailure('미등록·미분류 모델은 계산 대안으로 생성할 수 없다.')
+  const route = change.option
+  const revisions = request.prices.filter(
+    (price) =>
+      price.optionId === route.id &&
+      price.modelId === model.id &&
+      price.provider === route.provider &&
+      price.channel === route.channel &&
+      price.region === route.region &&
+      sameMarket(price.market, route.market),
+  )
+  const query: PriceSelection['query'] = {
+    scope: request.scope,
+    modelId: model.id,
+    optionId: route.id,
+    provider: route.provider,
+    channel: route.channel,
+    region: route.region,
+    valuationDate: request.valuationDate ?? request.priceAsOf ?? revisions[0]?.effectiveFrom ?? '',
+    ...(route.market === undefined ? {} : { market: route.market }),
+    ...(request.contractPolicy === null ? {} : { contractPolicy: request.contractPolicy }),
+  }
+  const input = resolvePrice({ ...query, dimension: 'input_token' }, revisions)
+  const output = resolvePrice({ ...query, dimension: 'output_token' }, revisions)
+  if (input.status !== 'resolved' || output.status !== 'resolved')
+    throw new CompileFailure('신규 공급 대안의 같은 조건 입력·출력 가격 개정을 확인해야 한다.')
+  const record = {
+    modelName: model.name,
+    source: 'published_price',
+    recordPurpose: 'calculation',
+    modelId: model.id,
+    optionId: route.id,
+    inputPerMillion: input.rateUsd.toString(),
+    outputPerMillion: output.rateUsd.toString(),
+    priceRevisionId: input.price.id,
+    outputPriceRevisionId: output.price.id,
+    sourceRef: input.price.evidenceIds.join(', '),
+  }
+  const option: JsonObject = {
+    id: route.id,
+    name: route.name,
+    kind: 'api',
+    model: model.name,
+    qualityTier: model.qualityTier,
+    dataEnvironment: 'provider_managed',
+    channel: model.weights,
+    recurringCosts: [],
+    bundledComponents: [],
+    pricing: {},
+    priceSelection: { query, revisions },
+  }
+  return { option, record, revisions }
 }
 
 /**

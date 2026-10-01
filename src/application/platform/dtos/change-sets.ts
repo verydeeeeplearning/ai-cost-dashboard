@@ -11,6 +11,10 @@ import type {
   ContractPolicy,
   ImpactSummary,
 } from '@/application/platform/ports/change-sets'
+import type {
+  ModelRegistration,
+  ApiOptionRegistration,
+} from '@/domain/platform/publication/catalog-changes'
 
 /**
  * 변경 입력이다. 후보는 그대로 사용하거나 수동 보정값(override)과 사유로 고칠 수 있으며, 어느 경우든 후보의 원문
@@ -24,6 +28,18 @@ export type ChangeInput =
       readonly reason?: string
     }
   | { readonly kind: 'remove'; readonly logicalKey: string; readonly reason: string }
+  | {
+      readonly kind: 'upsert_model'
+      readonly candidateId: string
+      readonly model: ModelRegistration
+      readonly reason?: string
+    }
+  | {
+      readonly kind: 'upsert_api_option'
+      readonly candidateId: string
+      readonly option: ApiOptionRegistration
+      readonly reason?: string
+    }
 
 export interface CreateChangeSetRequest {
   readonly scope: ReferenceScope

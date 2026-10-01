@@ -473,6 +473,9 @@ function modelDto(
     ...(model.useCase === undefined ? {} : { useCase: model.useCase }),
     ...(model.capabilities === undefined ? {} : { capabilities: model.capabilities }),
     sourceRef: model.sourceRef,
+    ...(model.releasedAt === undefined ? {} : { releasedAt: model.releasedAt }),
+    ...(model.firstObservedAt === undefined ? {} : { firstObservedAt: model.firstObservedAt }),
+    ...(model.lastVerifiedAt === undefined ? {} : { lastVerifiedAt: model.lastVerifiedAt }),
     aliases: aliases
       .filter(({ modelId }) => modelId === model.id)
       .map((alias) => ({ name: alias.name, ...sourceOf(alias) })),

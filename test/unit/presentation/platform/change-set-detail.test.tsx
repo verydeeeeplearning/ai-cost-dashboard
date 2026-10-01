@@ -96,6 +96,40 @@ function props(overrides: Partial<ChangeSetDetailProps> = {}): ChangeSetDetailPr
 const conflict = (code: string) => new PlatformApiError(409, { code, message: '충돌' })
 
 describe('가격 변경 세트 상세', () => {
+  it('신규 모델을 가격 행으로 해석하지 않고 미확인 등급과 원문 근거를 표시한다', () => {
+    render(
+      <ChangeSetDetail
+        {...props({
+          changeSet: changeSet({
+            changes: [
+              {
+                action: 'upsert_model',
+                logicalKey: 'model:new-model',
+                candidateId: 'model-candidate',
+                reason: null,
+                evidenceIds: ['model-evidence'],
+                model: {
+                  id: 'new-model',
+                  name: 'New Model',
+                  company: 'Lab',
+                  qualityTier: null,
+                  weights: null,
+                  sourceRef: 'https://example.com/models',
+                },
+              },
+            ],
+          }),
+        })}
+      />,
+    )
+    expect(screen.getByRole('heading', { name: '모델·공급 경로 변경' })).toBeInTheDocument()
+    expect(screen.getByText(/New Model · Lab · 등급 미분류/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '원문 1' })).toHaveAttribute(
+      'href',
+      '/api/catalog/evidence/model-evidence/file',
+    )
+  })
+
   it('성능 곡선 변경은 가격 표와 분리해 측정점 수, 최대 응답 속도, 원문 근거를 표시한다', () => {
     // Arrange
     const curveKey =

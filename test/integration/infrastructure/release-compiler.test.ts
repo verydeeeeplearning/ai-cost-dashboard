@@ -130,6 +130,128 @@ const request = (overrides: Partial<CompileReleaseRequest> = {}): CompileRelease
 const compiler = new DocumentReleaseCompiler(source)
 
 describe('다음 버전 릴리스 컴파일', () => {
+  const newModel = {
+    action: 'upsert_model' as const,
+    logicalKey: 'model:new-model',
+    candidateId: randomUUID(),
+    reason: null,
+    evidenceIds: [randomUUID()],
+    model: {
+      id: 'new-model',
+      name: 'New Model',
+      company: 'Lab',
+      qualityTier: 'balanced' as const,
+      weights: 'closed' as const,
+      sourceRef: 'https://example.com/models',
+    },
+  }
+  const newOption = {
+    action: 'upsert_api_option' as const,
+    logicalKey: 'api_option:new-api',
+    candidateId: randomUUID(),
+    reason: null,
+    evidenceIds: [randomUUID()],
+    option: {
+      id: 'new-api',
+      name: 'New Model API',
+      modelId: 'new-model',
+      provider: 'Lab',
+      channel: 'native_api',
+      region: null,
+    },
+  }
+
+  it('등급·가격이 없는 신규 모델만 형식 3 목록에 등록하고 계산 대안을 생성하지 않는다', async () => {
+    const result = await compiler.compile(
+      request({
+        prices: [],
+        carriedRevisionIds: [INPUT_ID],
+        definitionChanges: [
+          {
+            ...newModel,
+            model: { ...newModel.model, qualityTier: null, weights: null },
+          },
+        ],
+      }),
+    )
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.release.modelCatalogDocument).toMatchObject({
+      schemaVersion: 3,
+      models: expect.arrayContaining([{ ...newModel.model, qualityTier: null, weights: null }]),
+    })
+    expect((result.release.releaseDocument as typeof release).deploymentOptions).toHaveLength(
+      release.deploymentOptions.length,
+    )
+  })
+
+  it('신규 모델·공급 대안·입출력 가격을 같은 문서로 컴파일한다', async () => {
+    const newInput = price({
+      id: randomUUID(),
+      logicalKey: 'new-input',
+      modelId: 'new-model',
+      optionId: 'new-api',
+      provider: 'Lab',
+      rate: '1',
+    })
+    const newOutput = price({
+      id: randomUUID(),
+      logicalKey: 'new-output',
+      modelId: 'new-model',
+      optionId: 'new-api',
+      provider: 'Lab',
+      dimension: 'output_token',
+      rate: '4',
+    })
+    const result = await compiler.compile(
+      request({
+        prices: [newInput, newOutput],
+        definitionChanges: [newModel, newOption],
+        valuationDate: '2026-10-01',
+      }),
+    )
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.release.modelCatalogDocument).toMatchObject({
+      schemaVersion: 3,
+      models: expect.arrayContaining([newModel.model]),
+      priceRecords: expect.arrayContaining([
+        expect.objectContaining({
+          modelId: 'new-model',
+          optionId: 'new-api',
+          recordPurpose: 'calculation',
+          inputPerMillion: '1',
+          outputPerMillion: '4',
+          priceRevisionId: newInput.id,
+          outputPriceRevisionId: newOutput.id,
+        }),
+      ]),
+    })
+    expect(result.release.usedLogicalKeys).toEqual(['new-input', 'new-output'])
+    const doc = result.release.releaseDocument as {
+      deploymentOptions: {
+        id: string
+        model: string
+        priceSelection?: { query: { modelId: string }; revisions: PriceRevision[] }
+      }[]
+    }
+    expect(doc.deploymentOptions.find(({ id }) => id === 'new-api')).toMatchObject({
+      model: 'New Model',
+      priceSelection: { query: { modelId: 'new-model' }, revisions: [newInput, newOutput] },
+    })
+  })
+
+  it('기존 모델 ID에 다른 정체성을 등록하면 거부한다', async () => {
+    const result = await compiler.compile(
+      request({
+        definitionChanges: [
+          { ...newModel, model: { ...newModel.model, id: catalog.models[0]!.id } },
+        ],
+      }),
+    )
+    expect(result.ok).toBe(false)
+  })
+
   it('기반 버전 모델 목록의 모델 ID를 반환하고, 없는 기반 버전은 빈 목록이다', async () => {
     // Act and Assert
     expect((await compiler.knownModelIds(release.releaseId)).has('gpt-5-4')).toBe(true)

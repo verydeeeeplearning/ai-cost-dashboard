@@ -111,6 +111,15 @@ const catalogBase = {
   nameNotes: z.array(z.strictObject({ name: text, note: text })),
 }
 
+/** 신규 등록의 원문 근거와 확인 가능한 날짜다. 구형 목록에는 새 필드를 허용하지 않는다. */
+export const catalogModelSchemaV3 = model.extend({
+  weights: model.shape.weights.nullable(),
+  qualityTier: qualityTier.nullable(),
+  releasedAt: calendarDate.nullable().optional(),
+  firstObservedAt: calendarDate.optional(),
+  lastVerifiedAt: calendarDate.optional(),
+})
+
 export const catalogDocumentSchema = z.discriminatedUnion('schemaVersion', [
   z.strictObject({
     ...catalogBase,
@@ -125,14 +134,7 @@ export const catalogDocumentSchema = z.discriminatedUnion('schemaVersion', [
   z.strictObject({
     ...catalogBase,
     schemaVersion: z.literal(3),
-    models: z
-      .array(
-        model.extend({
-          weights: model.shape.weights.nullable(),
-          qualityTier: qualityTier.nullable(),
-        }),
-      )
-      .min(1),
+    models: z.array(catalogModelSchemaV3).min(1),
     priceRecords: z.array(modernPriceRecord),
   }),
 ])

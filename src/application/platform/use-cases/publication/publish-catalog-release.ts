@@ -11,7 +11,11 @@ import type { CatalogTransactionalPorts } from '@/application/platform/ports/uni
 import type { RequestContext } from '@/application/platform/request-context'
 import type { ThroughputRevision } from '@/domain/platform/benchmarks/throughput-revision'
 import type { PriceRevision, ReferenceScope } from '@/domain/platform/catalog/price-revision'
-import { priceChangesOf, throughputChangesOf } from '@/domain/platform/publication/catalog-changes'
+import {
+  priceChangesOf,
+  throughputChangesOf,
+  definitionChangesOf,
+} from '@/domain/platform/publication/catalog-changes'
 import { assertExpectedRevision } from '@/domain/platform/publication/change-set'
 import { assertPublishable } from '@/domain/platform/publication/release-pointer'
 import { requirePublisher } from './approve-change-set'
@@ -119,6 +123,8 @@ export class PublishCatalogRelease {
       scope: header.scope,
       basePublicReleaseId: header.basePublicReleaseId,
       contractPolicy: header.contractPolicy,
+      definitionChanges: definitionChangesOf(revision.changes),
+      valuationDate: date,
       prices: next.prices,
       carriedRevisionIds: [
         ...base.carried.map((item) => item.revisionId),

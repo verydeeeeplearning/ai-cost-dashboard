@@ -17,6 +17,8 @@ import {
 import type { TestDatabase } from '../../../support/db'
 import { ORG_ID, USER_ID } from '../../../support/platform-db'
 import { publishPublicRevision } from '../../../support/publication-db'
+import { priceChangeValueOf } from '@/domain/platform/publication/price-changes'
+import { priceRevisionInput } from '../../../support/price-revision'
 
 describe('변경 세트 생성·개정·검증·제출(UC05~UC08)', () => {
   let fixture: ChangeSetFixture
@@ -51,6 +53,72 @@ describe('변경 세트 생성·개정·검증·제출(UC05~UC08)', () => {
   }
   const submit = (changeSetId: string, expectedRevisionId: string) =>
     new SubmitChangeSet(deps()).execute(context(), { changeSetId, expectedRevisionId })
+
+  it('신규 모델·공급 대안·가격 후보를 함께 정규화하고 검증한 모델을 컴파일에 전달한다', async () => {
+    const modelCandidateId = randomUUID()
+    const model = {
+      id: 'new-model',
+      name: 'New Model',
+      company: 'Lab',
+      qualityTier: 'balanced' as const,
+      weights: 'closed' as const,
+      sourceRef: 'upload:prices.csv',
+    }
+    await database.client.query(
+      `insert into staged_records (id,source_id,run_id,evidence_id,scope_key,kind,logical_key,content_hash,payload,issues,row_location)
+      select $1,source_id,run_id,evidence_id,scope_key,'model','model:new-model',$2,$3::jsonb,'[]'::jsonb,'model:1' from staged_records where id=$4`,
+      [modelCandidateId, 'e'.repeat(64), JSON.stringify(model), candidates[0]!.id],
+    )
+    const priceOverride = (dimension: 'input_token' | 'output_token') => {
+      const { evidenceIds: _, ...override } = priceChangeValueOf(
+        priceRevisionInput({
+          modelId: 'new-model',
+          optionId: 'new-api',
+          provider: 'Lab',
+          dimension,
+        }),
+      )
+      expect(_).toHaveLength(1)
+      return override
+    }
+    const created = await create([
+      { kind: 'upsert_model', candidateId: modelCandidateId, model, reason: '모델 정체성 검토' },
+      {
+        kind: 'upsert_api_option',
+        candidateId: candidates[0]!.id,
+        option: {
+          id: 'new-api',
+          name: 'New Model API',
+          modelId: 'new-model',
+          provider: 'Lab',
+          channel: 'native_api',
+          region: null,
+        },
+      },
+      {
+        kind: 'candidate',
+        candidateId: candidates[0]!.id,
+        override: priceOverride('input_token'),
+        reason: '새 모델 입력 가격 대응',
+      },
+      {
+        kind: 'candidate',
+        candidateId: candidates[1]!.id,
+        override: priceOverride('output_token'),
+        reason: '새 모델 출력 가격 대응',
+      },
+    ])
+    const checked = await validate(created.id, created.revision.id)
+    expect(checked.revision.validation!.blockingCount).toBe(0)
+    expect(compiler.requests.at(-1)!.definitionChanges).toMatchObject([
+      { action: 'upsert_model', model },
+      { action: 'upsert_api_option', option: { id: 'new-api', modelId: 'new-model' } },
+    ])
+    expect(compiler.requests.at(-1)!.prices.every(({ modelId }) => modelId === 'new-model')).toBe(
+      true,
+    )
+    expect(created.revision.candidateCount).toBe(3)
+  })
 
   it('대기 중인 후보로 초안 개정 1을 만들고, 후보 연결과 감사 기록을 함께 저장한다', async () => {
     // Act

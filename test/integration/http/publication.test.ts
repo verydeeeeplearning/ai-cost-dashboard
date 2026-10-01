@@ -69,6 +69,41 @@ describe('가격 관리 API P4~P13·P19와 수동 입력 I1·I3·I4', () => {
     return { imported, run, created }
   }
 
+  it('모델 등록 요청을 HTTP 공용 스키마와 같은 원문 범위에서 검증한다', async () => {
+    const { run } = await importAndCreate()
+    const candidateId = (run.body as { candidates: { id: string }[] }).candidates[0]!.id
+    const modelCandidateId = randomUUID()
+    const model = {
+      id: 'new-model',
+      name: 'New Model',
+      company: 'Lab',
+      qualityTier: null,
+      weights: null,
+      sourceRef: 'upload:prices.csv',
+    }
+    await f.database.client.query(
+      `insert into staged_records (id,source_id,run_id,evidence_id,scope_key,kind,logical_key,content_hash,payload,issues,row_location)
+      select $1,source_id,run_id,evidence_id,scope_key,'model','model:new-model',$2,$3::jsonb,'[]'::jsonb,'model:1' from staged_records where id=$4`,
+      [modelCandidateId, 'd'.repeat(64), JSON.stringify(model), candidateId],
+    )
+    const created = await api('P5', '/api/catalog/change-sets', {}, 'POST', {
+      scope: 'public',
+      baseReleaseId: '2026-06-workbook',
+      changes: [{ kind: 'upsert_model', candidateId: modelCandidateId, model }],
+    })
+    expect(created.status).toBe(201)
+    const body = created.body as { id: string; revision: { id: string } }
+    const checked = await api(
+      'P8',
+      `/api/catalog/change-sets/${body.id}/validate`,
+      { changeSetId: body.id },
+      'POST',
+      { expectedRevisionId: body.revision.id },
+    )
+    expect(checked.status).toBe(200)
+    expect(checked.body).toMatchObject({ revision: { validation: { blockingCount: 0 } } })
+  })
+
   it('파일 입력부터 생성·검증·검토 요청·승인·발행·철회까지 API로 수행하고, 목록과 감사를 조회한다', async () => {
     // Arrange
     const { imported, run, created } = await importAndCreate()

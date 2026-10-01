@@ -18,6 +18,7 @@ import { PlatformDomainError } from '@/domain/platform/platform-error'
 import { assertExpectedRevision } from '@/domain/platform/publication/change-set'
 import {
   priceChangesOf,
+  definitionChangesOf,
   throughputChangesOf,
   validateCatalogChanges,
 } from '@/domain/platform/publication/catalog-changes'
@@ -111,6 +112,8 @@ export class ValidateChangeSet {
         scope: header.scope,
         basePublicReleaseId: header.basePublicReleaseId,
         contractPolicy: header.contractPolicy,
+        definitionChanges: definitionChangesOf(revision.changes),
+        valuationDate,
         prices: next.prices,
         carriedRevisionIds: [
           ...base.carried.map((item) => item.revisionId),
