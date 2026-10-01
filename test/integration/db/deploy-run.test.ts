@@ -115,8 +115,8 @@ describe('마이그레이션과 기준정보 적재 절차', () => {
       'select count(*)::int as count from model_catalogs',
     )
     expect(migrations.rows[0]?.count).toBe(expectedMigrations().length)
-    expect(releases.rows[0]?.count).toBe(1)
-    expect(catalogs.rows[0]?.count).toBe(1)
+    expect(releases.rows[0]?.count).toBe(2)
+    expect(catalogs.rows[0]?.count).toBe(2)
   })
 
   it('배포 절차를 두 번 실행하면, 두 번째는 변경이 없다', async () => {
@@ -227,7 +227,7 @@ describe('마이그레이션과 기준정보 적재 절차', () => {
     const rows = await client.query<{ count: number }>(
       'select count(*)::int as count from reference_releases',
     )
-    expect(rows.rows[0]?.count).toBe(1)
+    expect(rows.rows[0]?.count).toBe(2)
   })
 
   it('같은 릴리스 ID에 다른 내용이 있으면, 배포 절차가 실패 종료 코드를 반환한다', async () => {

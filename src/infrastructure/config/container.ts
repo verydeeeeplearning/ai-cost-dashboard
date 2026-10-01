@@ -57,6 +57,10 @@ import {
 import { JsonModelCatalogRepository } from '@/infrastructure/reference-data/json-model-catalog-repository'
 import { JsonReferenceDataRepository } from '@/infrastructure/reference-data/json-reference-data-repository'
 import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
+import {
+  loadModelSampleCatalog,
+  modelSampleRelease,
+} from '@/infrastructure/reference-data/bundled-model-sample'
 
 /** 화면이 사용하는 유스케이스와 어댑터다. */
 export interface Container {
@@ -111,10 +115,11 @@ export interface ContainerOptions {
  */
 export function createContainer(options: ContainerOptions = {}): Container {
   const bundledReleases = new JsonReferenceDataRepository(
-    [workbookRelease],
+    [workbookRelease, modelSampleRelease],
     workbookRelease.releaseId,
   )
   const bundledCatalogs = new JsonModelCatalogRepository({
+    [modelSampleRelease.releaseId]: loadModelSampleCatalog,
     [workbookRelease.releaseId]: () =>
       import('@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json').then(
         (module) => module.default,

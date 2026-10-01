@@ -10,6 +10,10 @@ import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { BundledReferenceReleaseParser } from '@/infrastructure/parsers/reference-release-parser'
 import workbookCatalog from '@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json'
 import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
+import {
+  loadModelSampleCatalog,
+  modelSampleRelease,
+} from '@/infrastructure/reference-data/bundled-model-sample'
 
 type DeployDatabase = NodePgDatabase | PgliteDatabase
 
@@ -21,15 +25,29 @@ export async function runDatabaseSetup(
 ): Promise<LoadReferenceReleaseResult> {
   await migrate()
   await verifyMigrations()
-  return valueOrThrow(
-    await new LoadReferenceRelease({
-      store: new DrizzleReferenceReleaseStore(database),
-      parser: new BundledReferenceReleaseParser(),
-      hasher: new Sha256Hasher(),
-    }).execute({
+  const loader = new LoadReferenceRelease({
+    store: new DrizzleReferenceReleaseStore(database),
+    parser: new BundledReferenceReleaseParser(),
+    hasher: new Sha256Hasher(),
+  })
+  const initial = valueOrThrow(
+    await loader.execute({
       releaseDocument: workbookRelease,
       catalogDocument: workbookCatalog,
       isDefault: true,
     }),
   )
+  const sample = valueOrThrow(
+    await loader.execute({
+      releaseDocument: modelSampleRelease,
+      catalogDocument: await loadModelSampleCatalog(),
+      isDefault: false,
+    }),
+  )
+  const added = initial.status === 'added' || sample.status === 'added'
+  return {
+    ...initial,
+    status: added ? 'added' : 'unchanged',
+    auditAction: added ? 'reference_release.loaded' : null,
+  }
 }
