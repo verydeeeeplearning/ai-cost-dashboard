@@ -144,7 +144,7 @@ export const sourceEvidence = pgTable(
     ),
     check(
       'ck_source_evidence_content_type',
-      sql`${table.contentType} in ('text/csv','application/json','text/plain','text/html')`,
+      sql`${table.contentType} in ('text/csv','application/json','text/plain','text/html','application/zip')`,
     ),
     check('ck_source_evidence_page', sql`${table.pageIndex} >= 0`),
     check(
@@ -199,7 +199,7 @@ export const stagedRecords = pgTable(
     scopeCheck('ck_staged_records_scope', table.scopeKey, table.organizationId),
     check(
       'ck_staged_records_kind',
-      sql`${table.kind} in ('model','price','infrastructure','throughput','fx')`,
+      sql`${table.kind} in ('model','model_performance','price','infrastructure','throughput','fx')`,
     ),
     check('ck_staged_records_hash', sql`${table.contentHash} ~ '^[a-f0-9]{64}$'`),
     check('ck_staged_records_key', sql`char_length(${table.logicalKey}) between 1 and 200`),

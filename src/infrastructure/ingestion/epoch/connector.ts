@@ -8,15 +8,19 @@ import {
   type EpochEciRow,
 } from './epoch-schema'
 import { readZipEntries, ZipFormatError } from './zip-reader'
+import {
+  EPOCH_ZIP_EVIDENCE_URL,
+  MAX_SOURCE_EVIDENCE_BYTES,
+} from '@/domain/platform/catalog/source-evidence'
 
 export type { EpochBenchmarkRow, EpochEciRow }
 
 /** Epoch AI 벤치마크 자료의 압축 파일 주소다. 인증이 없고, 자료는 CC BY 4.0으로 제공된다. */
-export const EPOCH_BENCHMARK_DATA_URL = 'https://epoch.ai/data/benchmark_data.zip'
+export const EPOCH_BENCHMARK_DATA_URL = EPOCH_ZIP_EVIDENCE_URL
 /** 요청에 보내는 도구 식별 문자열이다. 브라우저 번들 검사는 이 문자열로 조회 코드가 번들에 없는지 확인한다. */
 export const EPOCH_USER_AGENT = 'ai-cost-dashboard-model-snapshot/1'
-/** 압축 파일 크기 한도(20MiB)다. 2026-09-30 기준 파일 크기는 약 2.3MB다. */
-export const MAX_ARCHIVE_BYTES = 20 * 1024 * 1024
+/** 원문 근거의 보관 한도와 같은 압축 파일 크기 한도(5MiB)다. */
+export const MAX_ARCHIVE_BYTES = MAX_SOURCE_EVIDENCE_BYTES
 const ECI_ENTRY = 'epoch_capabilities_index/eci_scores.csv'
 const BENCHMARK_ENTRY = 'epoch_capabilities_index/processed_data_for_eci.csv'
 
@@ -40,6 +44,7 @@ export interface EpochRequestRecord {
 }
 
 export interface EpochBenchmarkData {
+  readonly archive: Uint8Array
   readonly eci: readonly EpochEciRow[]
   readonly benchmarks: readonly EpochBenchmarkRow[]
   readonly request: EpochRequestRecord
@@ -88,7 +93,7 @@ export class EpochBenchmarkConnector {
     this.fetch = options.fetch ?? ((url, init) => globalThis.fetch(url, init))
     this.url = options.url ?? EPOCH_BENCHMARK_DATA_URL
     this.now = options.now ?? (() => new Date())
-    this.maxArchiveBytes = options.maxArchiveBytes ?? MAX_ARCHIVE_BYTES
+    this.maxArchiveBytes = Math.min(options.maxArchiveBytes ?? MAX_ARCHIVE_BYTES, MAX_ARCHIVE_BYTES)
   }
 
   async getBenchmarkData(): Promise<EpochBenchmarkData> {
@@ -109,6 +114,7 @@ export class EpochBenchmarkConnector {
       benchmarkRowSchema,
     )
     return Object.freeze({
+      archive,
       eci,
       benchmarks,
       request: Object.freeze({

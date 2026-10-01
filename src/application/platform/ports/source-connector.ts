@@ -58,6 +58,22 @@ export interface SourceFxRow {
 }
 
 export interface SourcePage {
+  /** 검토 전의 정확한 원문 모델 정체성과 메타데이터다. 모델 ID·품질 등급을 추정하지 않는다. */
+  readonly modelRows?: readonly {
+    readonly location: string
+    readonly providerModelId: string
+    readonly channel: string
+    readonly region: string | null
+    readonly payload: Readonly<Record<string, unknown>>
+  }[]
+  /** 지표별 원문 성능 행이다. 대응·점수 검증은 애플리케이션에서 수행한다. */
+  readonly modelPerformanceRows?: readonly {
+    readonly location: string
+    readonly providerModelId: string
+    readonly channel: string
+    readonly region: string | null
+    readonly payload: Readonly<Record<string, unknown>>
+  }[]
   readonly evidence: SourcePageEvidence
   /** 정규화(UC46) 전의 가격 행이다. 커넥터는 원문에 있는 값만 넣고, 모델 대응이나 단가 환산을 추정하지 않는다. */
   readonly rows: readonly SourcePriceRow[]

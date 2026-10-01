@@ -1,10 +1,11 @@
 import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
+import type { CatalogSourceRecord } from '@/application/platform/ports/ingestion'
 
 /** 원문 근거의 안전한 요약이다. 원문 바이트, 응답 머리글 전체, 인증 정보는 포함하지 않는다. */
 export interface EvidenceSummaryDto {
   readonly id: string
   readonly scope: ReferenceScope
-  readonly sourceKind: 'price' | 'throughput' | 'fx' | 'billing_api' | 'billing_csv'
+  readonly sourceKind: CatalogSourceRecord['kind']
   readonly sourceUrl: string
   readonly rawHash: string
   readonly byteLength: number

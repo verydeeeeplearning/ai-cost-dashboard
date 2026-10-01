@@ -32,6 +32,10 @@ import type {
   UnitOfWork,
 } from '@/application/platform/ports/unit-of-work'
 import type { RequestContext } from '@/application/platform/request-context'
+import {
+  allowsZipEvidence,
+  MAX_SOURCE_EVIDENCE_BYTES,
+} from '@/domain/platform/catalog/source-evidence'
 
 /** 요청 1건이 수집에 사용하는 시간 예산(240초)이다. Vercel 함수 제한(300초) 안에서 상태 저장 시간을 남긴다. */
 export const INGESTION_TIME_BUDGET_MS = 240_000
@@ -132,6 +136,21 @@ export class ExecuteSourceRun {
       let page: SourcePage
       try {
         page = await connector.fetchPage(checkpoint.cursor)
+        if (page.evidence.bytes.byteLength > MAX_SOURCE_EVIDENCE_BYTES)
+          throw new SourceConnectorError(
+            'SOURCE_RESPONSE_TOO_LARGE',
+            '원문 보관 크기 한도를 초과했다.',
+            false,
+          )
+        if (
+          page.evidence.contentType === 'application/zip' &&
+          !allowsZipEvidence(source.kind, source.connectorType, page.evidence.sourceUrl)
+        )
+          throw new SourceConnectorError(
+            'SOURCE_ZIP_NOT_ALLOWED',
+            '허용하지 않은 출처의 ZIP 원문이다.',
+            false,
+          )
       } catch (error) {
         const code = error instanceof SourceConnectorError ? error.code : 'SOURCE_UNEXPECTED_ERROR'
         return this.finish(

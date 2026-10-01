@@ -81,7 +81,7 @@ export const referenceRevisions = pgTable(
     ),
     check(
       'ck_reference_revisions_kind',
-      sql`${table.kind} in ('model','price','infrastructure','throughput','fx')`,
+      sql`${table.kind} in ('model','model_performance','price','infrastructure','throughput','fx')`,
     ),
     check(
       'ck_reference_revisions_payload',
@@ -278,7 +278,7 @@ export const catalogSources = pgTable(
     ),
     check(
       'ck_catalog_sources_kind',
-      sql`${table.kind} in ('price','throughput','fx','billing_api','billing_csv') and (${table.kind} not in ('billing_api','billing_csv') or ${table.organizationId} is not null)`,
+      sql`${table.kind} in ('model','model_performance','price','throughput','fx','billing_api','billing_csv') and (${table.kind} not in ('billing_api','billing_csv') or ${table.organizationId} is not null)`,
     ),
     check(
       'ck_catalog_sources_versions',

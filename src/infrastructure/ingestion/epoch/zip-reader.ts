@@ -14,6 +14,7 @@ const FLAG_ENCRYPTED = 0x1
 const ZIP64_MARKER = 0xffffffff
 /** 항목 1개의 압축 해제 크기 기본 한도(64MiB)다. */
 const DEFAULT_MAX_ENTRY_BYTES = 64 * 1024 * 1024
+const MAX_ZIP_ENTRIES = 1_024
 
 /** 압축 파일의 구조가 잘못되었거나, 지정한 항목을 읽을 수 없음을 나타낸다. */
 export class ZipFormatError extends Error {
@@ -71,6 +72,7 @@ function centralEntries(archive: Uint8Array): CentralEntry[] {
   const view = new DataView(archive.buffer, archive.byteOffset, archive.byteLength)
   const end = findEndRecord(view)
   const count = view.getUint16(end + 10, true)
+  if (count > MAX_ZIP_ENTRIES) throw new ZipFormatError('압축 파일의 항목 수가 한도를 넘는다.')
   const directorySize = view.getUint32(end + 12, true)
   const directoryOffset = view.getUint32(end + 16, true)
   if (directoryOffset === ZIP64_MARKER || directoryOffset + directorySize > end) {

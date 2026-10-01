@@ -20,6 +20,7 @@ const EXTENSIONS: Readonly<Record<string, string>> = {
   'application/json': 'json',
   'text/plain': 'txt',
   'text/html': 'html',
+  'application/zip': 'zip',
 }
 
 function dtoOf(record: EvidenceSummaryRecord): EvidenceSummaryDto {

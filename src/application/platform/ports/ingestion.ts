@@ -10,13 +10,15 @@ export interface PublishedModelMapping extends ProviderModelMapping {
 /** 수집 실행의 시작 방식이다. manual_import는 가격 관리자가 올린 파일이다. */
 export type IngestionTrigger = 'manual_import' | 'manual' | 'schedule' | 'resume'
 export type IngestionRunStatus = 'pending' | 'running' | 'completed' | 'partial' | 'failed'
-export type CandidateKind = 'model' | 'price' | 'infrastructure' | 'throughput' | 'fx'
+export type CandidateKind =
+  'model' | 'model_performance' | 'price' | 'infrastructure' | 'throughput' | 'fx'
 export type CandidateState = 'pending' | 'included' | 'rejected'
 
 /** 등록한 출처다. 비밀 값과 임의 요청 주소는 없다. */
 export interface CatalogSourceRecord {
   readonly id: string
-  readonly kind: 'price' | 'throughput' | 'fx' | 'billing_api' | 'billing_csv'
+  readonly kind:
+    'model' | 'model_performance' | 'price' | 'throughput' | 'fx' | 'billing_api' | 'billing_csv'
   readonly scope: ReferenceScope
   readonly connectorType: string
   readonly parserVersion: string
@@ -81,7 +83,8 @@ export interface EvidenceRecord {
   readonly pageIndex: number
   readonly rawHash: string
   readonly byteLength: number
-  readonly contentType: 'text/csv' | 'application/json' | 'text/plain' | 'text/html'
+  readonly contentType:
+    'text/csv' | 'application/json' | 'text/plain' | 'text/html' | 'application/zip'
   readonly observedAt: Date
   readonly parserVersion: string
 }

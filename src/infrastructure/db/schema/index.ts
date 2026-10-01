@@ -32,6 +32,11 @@ export {
   referenceRevisionEvidence,
 } from './ingestion'
 export { scheduledChecks } from './scheduled-checks'
+export {
+  modelPerformancePublications,
+  modelPerformanceHeads,
+  modelPerformanceWithdrawals,
+} from './model-performance'
 export { organizationFxPolicies } from './fx-policies'
 export {
   billingConnections,

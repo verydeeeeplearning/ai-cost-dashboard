@@ -1,11 +1,12 @@
 import { lookup as dnsLookup } from 'node:dns/promises'
 import { isIP } from 'node:net'
 import { SourceConnectorError } from '@/application/platform/ports/source-connector'
+import { MAX_SOURCE_EVIDENCE_BYTES } from '@/domain/platform/catalog/source-evidence'
 
 /** 요청 1건의 제한 시간(20초)이다. 응답 머리글과 본문 읽기를 모두 포함한다. */
 export const SOURCE_REQUEST_TIMEOUT_MS = 20_000
 /** 응답 1건의 원문 크기 한도(5MiB)다. */
-export const SOURCE_MAX_RESPONSE_BYTES = 5 * 1024 * 1024
+export const SOURCE_MAX_RESPONSE_BYTES = MAX_SOURCE_EVIDENCE_BYTES
 const USER_AGENT = 'ai-cost-dashboard-price-ingestion/1'
 /**
  * 근거에 보관하는 응답 머리글과 메타데이터 키다. DB의 허용 키(status, contentType, etag, lastModified)와 같고, 쿠키,

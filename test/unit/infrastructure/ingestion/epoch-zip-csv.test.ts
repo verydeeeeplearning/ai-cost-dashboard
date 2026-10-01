@@ -8,6 +8,12 @@ const ECI = 'epoch_capabilities_index/eci_scores.csv'
 const PROCESSED = 'epoch_capabilities_index/processed_data_for_eci.csv'
 
 describe('readZipEntries', () => {
+  it('중앙 디렉터리 항목 수가 한도를 넘으면 압축을 해제하기 전에 거부한다', () => {
+    const archive = SAMPLE.slice()
+    const view = new DataView(archive.buffer)
+    view.setUint16(archive.length - 22 + 10, 1025, true)
+    expect(() => readZipEntries(archive, [ECI])).toThrow('항목 수')
+  })
   it('압축 파일에서 지정한 항목을 저장 방식과 deflate 방식 모두 UTF-8 문자열로 읽는다', () => {
     // Act
     const entries = readZipEntries(SAMPLE, [ECI, PROCESSED, 'README.md'])

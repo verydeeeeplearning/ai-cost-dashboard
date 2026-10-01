@@ -9,6 +9,7 @@ import type { EpochBenchmarkData } from '@/infrastructure/ingestion/epoch/connec
 import { modelPerformanceSnapshotSchema } from '@/infrastructure/reference-data/model-performance-snapshot-schema'
 
 const data: EpochBenchmarkData = {
+  archive: new Uint8Array(),
   eci: [
     {
       model: 'Kimi K2.5',

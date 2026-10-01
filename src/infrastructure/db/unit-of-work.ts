@@ -3,6 +3,7 @@ import type {
   UnitOfWork,
 } from '@/application/platform/ports/unit-of-work'
 import { DrizzleAuditLog } from './repositories/audit-log'
+import { DrizzleModelPerformancePublicationStore } from './repositories/model-performance-publication-store'
 import { DrizzleIdempotencyStore } from './repositories/idempotency-store'
 import { DrizzleInvitationRepository } from './repositories/invitation-repository'
 import { DrizzleMembershipRepository } from './repositories/membership-repository'
@@ -58,6 +59,7 @@ export class DrizzleUnitOfWork implements UnitOfWork<BillingTransactionalPorts> 
         comparisons: new DrizzleComparisonRepository(db),
         publicLinks: new DrizzlePublicLinkRepository(db, true),
         ingestion: new DrizzleIngestionRepository(db),
+        modelPerformance: new DrizzleModelPerformancePublicationStore(db),
         fxRevisions: new DrizzleFxRevisionStore(db),
         fxPolicies: new DrizzleFxPolicyStore(db),
         billing: new DrizzleBillingRepository(db),

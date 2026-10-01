@@ -33,6 +33,24 @@ function setup(connector: FakeConnector, clock = new ManualClock(), budgetMs = 2
 }
 
 describe('수집 실행과 페이지 체크포인트(2C 4-5, UC17)', () => {
+  it('Epoch로 등록하지 않은 출처의 ZIP 원문을 후보 저장 전에 거부한다', async () => {
+    const response = page(null, null)
+    const { store, executor } = setup(
+      new FakeConnector({
+        first: {
+          ...response,
+          evidence: {
+            ...response.evidence,
+            contentType: 'application/zip',
+            sourceUrl: 'https://epoch.ai/data/benchmark_data.zip',
+          },
+        },
+      }),
+    )
+    const result = await executor.execute(CONTEXT, 'run-1')
+    expect(result).toMatchObject({ status: 'failed', lastErrorCode: 'SOURCE_ZIP_NOT_ALLOWED' })
+    expect(store.evidence).toEqual([])
+  })
   it('승인한 출처·외부 ID·채널·지역의 고정 개정을 실제 가격 후보에 적용한다', async () => {
     const { store, executor } = setup(new FakeConnector({ first: page(null, null) }))
     store.modelMappings = [

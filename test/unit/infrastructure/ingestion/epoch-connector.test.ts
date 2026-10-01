@@ -7,6 +7,7 @@ import {
   EpochBenchmarkConnector,
   EpochRequestError,
   EpochSchemaError,
+  MAX_ARCHIVE_BYTES,
   type FetchLike,
 } from '@/infrastructure/ingestion/epoch/connector'
 import { rewriteZip } from '../../../support/epoch/rewrite-zip'
@@ -27,6 +28,11 @@ function connector(fetch: FetchLike, maxArchiveBytes?: number) {
 }
 
 describe('EpochBenchmarkConnector', () => {
+  it('원문 보관 한도 5MiB와 같은 한도를 적용하고 내려받은 ZIP 원문을 그대로 반환한다', async () => {
+    expect(MAX_ARCHIVE_BYTES).toBe(5 * 1024 * 1024)
+    const result = await connector(async () => zipResponse(SAMPLE)).getBenchmarkData()
+    expect(result.archive).toEqual(new Uint8Array(SAMPLE))
+  })
   it('벤치마크 압축 파일을 내려받아 ECI 표와 벤치마크 표를 검증하고, 조회 기록을 반환한다', async () => {
     // Arrange
     const fetch = vi.fn<FetchLike>(async () => zipResponse(SAMPLE))
