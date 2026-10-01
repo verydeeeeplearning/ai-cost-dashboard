@@ -759,6 +759,10 @@ export const COPY = {
   },
   gate: {
     loading: '시나리오를 불러오는 중이다.',
+    draft:
+      '업무 조건을 입력한 뒤 후보를 비교하고 선택·기준 조합을 설정한다. 계산 조건을 아직 준비하지 않았다.',
+    workloads: '업무·조건 입력',
+    example: '예시 보기',
     SHARE_STATE_INVALID:
       '공유 링크의 시나리오를 해석할 수 없다. 링크가 잘렸거나 바뀌었는지 확인한다.',
     SHARE_STATE_VERSION_MISMATCH:

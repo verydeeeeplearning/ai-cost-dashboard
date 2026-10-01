@@ -10,8 +10,51 @@ import {
   type ScenarioStoreServices,
 } from '@/presentation/state/scenario-store'
 import { syntheticScenario } from '../../../support/application'
+import { createDecisionDraft } from '@/application/scenario/decision-draft'
 
 const ready = (scenario: ScenarioInput): ScenarioLoadState => ({ status: 'ready', scenario })
+
+function DraftScreen() {
+  const store = useScenarioStore()
+  return (
+    <>
+      <p>
+        {store.state.status}:{store.dirty ? '편집 중' : '초기'}
+      </p>
+      <button onClick={() => store.startNewReview('release')}>새 검토</button>
+      <button
+        onClick={() =>
+          store.setDecisionDraft({ ...createDecisionDraft('release'), workloadSetId: 'set' })
+        }
+      >
+        일부 입력
+      </button>
+      <button onClick={store.startWithDefault}>예시 보기</button>
+    </>
+  )
+}
+
+describe('새 검토의 초안 저장 상태', () => {
+  it('빈 초안에서 시작하고 일부 입력을 ready 입력이나 주소의 시나리오로 저장하지 않는다', async () => {
+    const services = fakeServices({ status: 'draft', draft: createDecisionDraft('release') })
+    render(
+      <ScenarioStoreProvider services={services} locationKey="/workloads">
+        <DraftScreen />
+      </ScenarioStoreProvider>,
+    )
+    await screen.findByText('draft:초기')
+    await userEvent.click(screen.getByRole('button', { name: '일부 입력' }))
+    await screen.findByText('draft:편집 중')
+    expect(services.loadDefault).not.toHaveBeenCalled()
+    expect(services.writeToUrl).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByRole('button', { name: '새 검토' }))
+    await screen.findByText('draft:초기')
+    expect(services.loadDefault).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByRole('button', { name: '예시 보기' }))
+    await screen.findByText('ready:초기')
+    expect(services.loadDefault).toHaveBeenCalledOnce()
+  })
+})
 
 function fakeServices(initial: ScenarioLoadState = ready(syntheticScenario())) {
   return {

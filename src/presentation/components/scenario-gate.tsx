@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import Link from 'next/link'
 import { COPY } from '@/presentation/copy'
 import type { ReadyScenario, ScenarioLoadState } from '@/presentation/state/scenario-store'
 import type { ScreenErrorDto } from '@/presentation/view-models/screen-result'
@@ -21,6 +22,16 @@ export function ScenarioGate({ state, onStartWithDefault, children }: ScenarioGa
   if (state.status === 'ready') {
     return <>{children(state)}</>
   }
+  if (state.status === 'draft')
+    return (
+      <div className={styles.alert}>
+        <p role="status">{COPY.gate.draft}</p>
+        <Link href="/workloads">{COPY.gate.workloads}</Link>
+        <button type="button" className={styles.button} onClick={onStartWithDefault}>
+          {COPY.gate.example}
+        </button>
+      </div>
+    )
   const { code, message } = state.error
   const text =
     code === 'SHARE_STATE_INVALID' || code === 'SHARE_STATE_VERSION_MISMATCH'

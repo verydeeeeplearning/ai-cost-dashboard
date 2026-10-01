@@ -40,6 +40,27 @@ import type { ScenarioModel } from './scenario-model'
 export { decimalIssues, issue, parseDecimal } from './field-issues'
 
 type SelectionKey = 'selection' | 'baselineSelection'
+export type ScenarioDemandInput = Pick<
+  ScenarioInput,
+  'releaseId' | 'workloadSetId' | 'periods' | 'workloads'
+>
+
+/** 선택 조합 없이 업무와 수요 조건만 검사한다. 기존 입력 검증의 규칙을 공유한다. */
+export function validateScenarioDemand(
+  input: ScenarioDemandInput,
+  release: ScopedRelease,
+): FieldIssue[] {
+  return [
+    ...(input.releaseId === release.releaseId
+      ? []
+      : [issue('releaseId', 'RELEASE_MISMATCH', '업무 수요의 기준자료와 조회한 버전이 다르다')]),
+    ...(input.workloadSetId === release.workloadSet.id
+      ? []
+      : [issue('workloadSetId', 'WORKLOAD_SET_MISMATCH', '기준정보에 적용한 업무 묶음과 다르다')]),
+    ...periodIssues(input, release),
+    ...workloadIssues(input, release),
+  ]
+}
 
 /**
  * GPU당 월 처리량의 최솟값이다. 민감도 분석은 처리량에 배수를 곱하므로, 1토큰보다 작은 처리량은
@@ -105,7 +126,7 @@ export function validateSelections(model: ScenarioModel): FieldIssue[] {
 /** 기간 직원 수의 허용 범위다. */
 const EMPLOYEES_RANGE = { min: Decimal.ZERO }
 
-function periodIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[] {
+function periodIssues(input: Pick<ScenarioInput, 'periods'>, release: ScopedRelease): FieldIssue[] {
   const releaseIds = release.periods.map(({ periodId }) => periodId)
   return [
     ...release.periods.flatMap(({ periodId }) => {
@@ -123,7 +144,10 @@ function periodIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[
   ]
 }
 
-function workloadIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[] {
+function workloadIssues(
+  input: Pick<ScenarioInput, 'periods' | 'workloads'>,
+  release: ScopedRelease,
+): FieldIssue[] {
   const releaseIds = release.workloads.map(({ id }) => id)
   const periodIds = release.periods.map(({ periodId }) => periodId)
   const employees = validEmployees(input)
@@ -255,7 +279,7 @@ function employeeLimitIssues(
 }
 
 /** 형식과 범위 검사를 통과한 기간별 직원 수다. 오류가 있는 기간은 기간 입력 검사가 오류를 반환하므로 제외한다. */
-function validEmployees(input: ScenarioInput): ReadonlyMap<string, Decimal> {
+function validEmployees(input: Pick<ScenarioInput, 'periods'>): ReadonlyMap<string, Decimal> {
   return new Map(
     input.periods.flatMap(({ periodId, employees }): [string, Decimal][] => {
       const value = validDecimal(employees, EMPLOYEES_RANGE)

@@ -4,6 +4,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { CalculationFailure, ScenarioGate } from '@/presentation/components/scenario-gate'
 import type { ScenarioLoadState } from '@/presentation/state/scenario-store'
 import { syntheticScenario } from '../../../support/application'
+import { createDecisionDraft } from '@/application/scenario/decision-draft'
 
 function renderGate(state: ScenarioLoadState) {
   const onStartWithDefault = vi.fn()
@@ -20,6 +21,26 @@ const error = (
 ) => ({ status: 'error', error: { code, message: '설명', issues: [] } }) as const
 
 describe('ScenarioGate', () => {
+  it('빈 초안은 계산 화면을 호출하지 않고 업무 입력과 명시적인 예시 보기를 제공한다', async () => {
+    const calculate = vi.fn(),
+      example = vi.fn()
+    render(
+      <ScenarioGate
+        state={{ status: 'draft', draft: createDecisionDraft('release') }}
+        onStartWithDefault={example}
+      >
+        {calculate}
+      </ScenarioGate>,
+    )
+    expect(calculate).not.toHaveBeenCalled()
+    expect(screen.getByRole('link', { name: '업무·조건 입력' })).toHaveAttribute(
+      'href',
+      '/workloads',
+    )
+    expect(example).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByRole('button', { name: '예시 보기' }))
+    expect(example).toHaveBeenCalledOnce()
+  })
   it('시나리오를 준비하는 동안 상태를 알린다', () => {
     // Act
     renderGate({ status: 'loading' })

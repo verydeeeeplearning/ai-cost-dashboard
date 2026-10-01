@@ -156,7 +156,9 @@ export function createScenarioStoreServices(
         new URLSearchParams(window.location.search).get('save') === '1' ? pendingSave() : null
       if (pending) return { status: 'ready', scenario: pending.input, source: pending.source }
       const source = new URLSearchParams(window.location.search).has('s') ? 'share_link' : 'editor'
-      const initial = await loadInitialScenario(window.location.search)
+      const initial = await loadInitialScenario(window.location.search, {
+        empty: window.location.pathname === '/workloads',
+      })
       return initial.status === 'ready' ? { ...initial, source } : initial
     },
     loadDefault: loadDefaultScenario,

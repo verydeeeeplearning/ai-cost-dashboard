@@ -6,7 +6,7 @@ import {
   readConflictBackup,
   clearConflictBackup,
 } from '@/app/saved-scenario-services'
-import { buildShareUrl } from '@/app/app-services'
+import { buildShareUrl, container } from '@/app/app-services'
 import { platformProjectViews } from '../../../support/platform-project-views'
 beforeEach(() => {
   sessionStorage.clear()
@@ -17,6 +17,20 @@ beforeEach(() => {
   })
 })
 describe('개정본의 브라우저 주소와 탭 보관', () => {
+  it('주소·선택 없는 업무 입력 진입은 예시를 생성하지 않고 빈 초안으로 시작한다', async () => {
+    window.history.replaceState(null, '', '/workloads')
+    const example = vi.spyOn(container.createDefaultScenario, 'execute')
+    try {
+      const state = await createScenarioStoreServices(false).loadInitial()
+      expect(state).toMatchObject({
+        status: 'draft',
+        draft: { selection: {}, baselineSelection: null, periods: [], workloads: [] },
+      })
+      expect(example).not.toHaveBeenCalled()
+    } finally {
+      example.mockRestore()
+    }
+  })
   it('rev를 조회하고, 이동 주소에 입력 전체를 기록하지 않으며, 공유 주소는 s만 포함한다. 기존 주소의 결정 질문 값은 무시한다', async () => {
     const f = await platformProjectViews(),
       request = vi.fn(async () => f.revision)

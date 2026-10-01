@@ -12,6 +12,7 @@ import {
   type ReactNode,
 } from 'react'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { createDecisionDraft, type DecisionDraft } from '@/application/scenario/decision-draft'
 import type { RevisionDetailDto } from '@/application/platform/dtos/projects'
 import type { ViewMode } from '@/application/ports/share-state-codec'
 import { COPY } from '@/presentation/copy'
@@ -33,6 +34,7 @@ export interface ReadyScenario extends ScenarioView {
 
 export type ScenarioLoadState =
   | { readonly status: 'loading' }
+  | { readonly status: 'draft'; readonly draft: DecisionDraft }
   | ReadyScenario
   | { readonly status: 'error'; readonly error: ScreenErrorDto }
 
@@ -65,6 +67,8 @@ export interface ScenarioStoreServices {
 
 export interface ScenarioStore {
   readonly state: ScenarioLoadState
+  readonly startNewReview: (releaseId: string) => void
+  readonly setDecisionDraft: (draft: DecisionDraft) => void
   /**
    * 시나리오를 바꾸고 주소에 기록한다. 내용이 같은 시나리오이면 아무것도 하지 않는다. 객체 속성의 순서와 값이
    * undefined인 속성은 내용으로 비교하지 않는다.
@@ -226,7 +230,7 @@ export function ScenarioStoreProvider({
     const saved = load.status === 'ready' ? load.savedRevision : undefined
     if (load.status !== 'ready' || saved === undefined) {
       void Promise.resolve().then(() => {
-        if (!cancelled) setDirty(false)
+        if (!cancelled) setDirty(load.status === 'draft' && store.changes > 0)
       })
       return () => {
         cancelled = true
@@ -247,7 +251,27 @@ export function ScenarioStoreProvider({
     return () => {
       cancelled = true
     }
-  }, [store.load, services])
+  }, [store.load, store.changes, services])
+
+  const startNewReview = useCallback(
+    (releaseId: string) => {
+      loadSequence.current += 1
+      services.clearUrl()
+      setStore((current) => ({
+        load: { status: 'draft', draft: createDecisionDraft(releaseId) },
+        changes: 0,
+        resetKey: current.resetKey + 1,
+      }))
+    },
+    [services],
+  )
+  const setDecisionDraft = useCallback((draft: DecisionDraft) => {
+    setStore((current) =>
+      current.load.status !== 'draft' || sameContent(current.load.draft, draft)
+        ? current
+        : { ...current, load: { status: 'draft', draft }, changes: current.changes + 1 },
+    )
+  }, [])
 
   const setScenario = useCallback((scenario: ScenarioInput) => {
     setStore((current) =>
@@ -325,6 +349,8 @@ export function ScenarioStoreProvider({
   const value = useMemo<ScenarioStore>(
     () => ({
       state: store.load,
+      startNewReview,
+      setDecisionDraft,
       setScenario,
       setView,
       startWithDefault,
@@ -337,6 +363,8 @@ export function ScenarioStoreProvider({
     }),
     [
       store.load,
+      startNewReview,
+      setDecisionDraft,
       store.resetKey,
       dirty,
       adoptRevision,
