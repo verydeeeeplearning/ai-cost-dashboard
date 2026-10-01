@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import {
   MODEL_PERFORMANCE_METRIC_IDS,
+  EPOCH_MODEL_PERFORMANCE_METRIC_IDS,
   subjectKey,
 } from '@/application/reference-data/model-performance-snapshot'
 import { Decimal } from '@/domain/value-objects/decimal'
@@ -8,7 +9,7 @@ import { calendarDate, decimalString, identifier, text } from './value-schema'
 
 // 모델 성능 스냅숏 JSON(model-benchmarks/<조회일>-epoch.json)과 모델 대응표(model-mapping.json)의 스키마다.
 
-const metricId = z.enum(MODEL_PERFORMANCE_METRIC_IDS)
+const metricId = z.enum(EPOCH_MODEL_PERFORMANCE_METRIC_IDS)
 const subjectSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('catalog'), catalogModelId: identifier }),
   z.object({ kind: z.literal('self_host_candidate'), benchmarkModelKey: text }),
@@ -16,7 +17,7 @@ const subjectSchema = z.discriminatedUnion('kind', [
 
 const scoreSchema = z
   .object({
-    metric: metricId,
+    metric: z.enum(MODEL_PERFORMANCE_METRIC_IDS),
     value: decimalString,
     low: decimalString.optional(),
     high: decimalString.optional(),
@@ -42,7 +43,7 @@ const modelSchema = z.object({
   organization: z.string(),
   accessibility: z.string(),
   releaseDate: calendarDate,
-  scores: z.array(scoreSchema).min(1),
+  scores: z.array(scoreSchema.safeExtend({ metric: metricId })).min(1),
 })
 
 export const legacyModelPerformanceSnapshotSchema = z
@@ -136,10 +137,17 @@ const versionedModelSchema = modelSchema.extend({
   releaseDate: calendarDate.nullable(),
   modelRevisionId: z.uuid(),
   modelAliasId: z.uuid(),
+  sourceValues: z.record(z.string(), z.unknown()).optional(),
   providerModelId: text,
   channel: text,
   region: text.nullable(),
-  scores: z.array(scoreSchema.extend({ conditions: z.record(z.string(), z.string()) })).min(1),
+  scores: z
+    .array(
+      scoreSchema.extend({
+        conditions: z.record(z.string(), z.string()),
+      }),
+    )
+    .min(1),
 })
 export const modelPerformanceContentSchema = z.strictObject({
   schemaVersion: z.literal(2),
@@ -151,8 +159,18 @@ export const modelPerformanceContentSchema = z.strictObject({
       scope: scopeSchema,
       parserVersion: text,
       rawHash: hashSchema,
+      rawPageHashes: z
+        .array(z.strictObject({ pageIndex: z.number().int().nonnegative(), rawHash: hashSchema }))
+        .min(1)
+        .optional(),
     }),
-  metrics: legacyModelPerformanceSnapshotSchema.shape.metrics,
+  metrics: z
+    .array(
+      legacyModelPerformanceSnapshotSchema.shape.metrics.element.extend({
+        id: z.enum(MODEL_PERFORMANCE_METRIC_IDS),
+      }),
+    )
+    .min(1),
   models: z.array(versionedModelSchema),
   excluded: legacyModelPerformanceSnapshotSchema.shape.excluded,
   sourceExclusions: z.array(

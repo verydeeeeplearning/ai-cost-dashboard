@@ -85,6 +85,7 @@ export const AUDIT_ACTION_LABELS = {
   'catalog.published': '가격 버전 발행',
   'catalog.withdrawn': '가격 버전 철회',
   'model_performance.published': '모델 성능 발행',
+  'model_performance.mapping_approved': '성능 모델 대응 승인',
   'model_performance.withdrawn': '모델 성능 철회',
   'comparison.created': '저장 비교 생성',
 } as const

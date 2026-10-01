@@ -895,4 +895,235 @@ describe('성능 후보의 명시적 검토·원자 발행·철회', () => {
       ).status,
     ).toBe(401)
   })
+
+  it('조직 AA 대응을 계약 가격 없이 승인하고 새 실행에만 고정해 성능을 발행한다', async () => {
+    const sourceAA = randomUUID(),
+      firstRun = randomUUID(),
+      evidenceAA = randomUUID(),
+      candidateAA = randomUUID(),
+      scope = { kind: 'organization' as const, organizationId: ORG_ID },
+      scopeKey = 'org:' + ORG_ID
+    const origin = (
+      await f.database.client.query<{ payload: Record<string, string> }>(
+        'select payload from staged_records where id=$1',
+        [candidateId],
+      )
+    ).rows[0]!.payload
+    await f.database.client.query(
+      `insert into catalog_sources (id,kind,scope_key,organization_id,connector_type,parser_version,enabled,freshness_hours)
+      values ($1,'model_performance',$2,$3,'artificial-analysis-free','artificial-analysis-free/1',false,24)`,
+      [sourceAA, scopeKey, ORG_ID],
+    )
+    const newRun = (id: string) => ({
+      id,
+      sourceId: sourceAA,
+      scope,
+      trigger: 'manual' as const,
+      dedupKey: id,
+      parserVersion: 'artificial-analysis-free/1',
+      status: 'pending' as const,
+      pageCount: 0,
+      recordCount: 0,
+      lastErrorCode: null,
+      requestId: 'aa-fixed-mapping',
+      createdBy: USER_ID,
+    })
+    await f.deps.unitOfWork.run((tx) => tx.ingestion.insertRun(newRun(firstRun)))
+    expect(
+      (await f.deps.unitOfWork.run((tx) => tx.ingestion.findRun(firstRun)))?.modelMappingAliasIds,
+    ).toEqual([])
+    const rawHash = await new Sha256Hasher().sha256Hex('{}')
+    await f.database.client.query(
+      `insert into source_evidence (id,source_id,run_id,scope_key,organization_id,source_url,page_index,raw_hash,raw_bytes,byte_length,content_type,observed_at,parser_version)
+      values ($1,$2,$3,$4,$5,'https://artificialanalysis.ai/api/v2/language/models/free',0,$6,$7,2,'application/json',now(),'artificial-analysis-free/1')`,
+      [evidenceAA, sourceAA, firstRun, scopeKey, ORG_ID, rawHash, new TextEncoder().encode('{}')],
+    )
+    const providerModelId = '10000000-0000-4000-8000-000000000001'
+    const payload = {
+      name: '성능 시험 모델',
+      sourceModel: '성능 시험 모델',
+      sourceKey: 'artificial-analysis',
+      organization: '시험 공급업체',
+      accessibility: '',
+      releaseDate: null,
+      providerModelId,
+      channel: 'artificial-analysis',
+      region: null,
+      modelId: null,
+      modelRevisionId: null,
+      modelAliasId: null,
+      modelMappingReleaseId: null,
+      sourceId: sourceAA,
+      scope,
+      parserVersion: 'artificial-analysis-free/1',
+      rawHash,
+      intelligenceIndexVersion: '4.3',
+      scores: [
+        {
+          metric: 'artificial_analysis_intelligence_index',
+          value: '42.7',
+          conditions: { intelligence_index_version: '4.3' },
+        },
+      ],
+    }
+    const issues = [
+      { code: 'MODEL_UNRESOLVED', severity: 'blocking' as const, field: 'providerModelId' },
+    ]
+    await f.database.client.query(
+      `insert into staged_records (id,source_id,run_id,evidence_id,scope_key,organization_id,kind,logical_key,content_hash,payload,issues,row_location)
+      values ($1,$2,$3,$4,$5,$6,'model_performance','aa:fixture',$7,$8::jsonb,$9::jsonb,'aa:1')`,
+      [
+        candidateAA,
+        sourceAA,
+        firstRun,
+        evidenceAA,
+        scopeKey,
+        ORG_ID,
+        await hash({ payload, issues }),
+        JSON.stringify(payload),
+        JSON.stringify(issues),
+      ],
+    )
+    await f.database.client.query(
+      "update ingestion_runs set status='completed',page_count=1,record_count=1,finished_at=now() where id=$1",
+      [firstRun],
+    )
+    const orgContext = {
+      ...context,
+      actor: {
+        ...context.actor,
+        memberships: [{ organizationId: ORG_ID, roles: ['admin' as const] }],
+      },
+    }
+    const alias = await service().approveMapping(orgContext, {
+      sourceId: sourceAA,
+      candidateId: candidateAA,
+      modelReleaseId: origin.modelMappingReleaseId!,
+      modelRevisionId: origin.modelRevisionId!,
+      expectedAliasId: null,
+      reason: '공개 모델 개정과 평가 대상을 확인했다',
+    })
+    const newId = randomUUID()
+    await f.deps.unitOfWork.run((tx) => tx.ingestion.insertRun(newRun(newId)))
+    const observed = await f.deps.unitOfWork.run((tx) => tx.ingestion.findRun(newId))
+    expect(observed?.modelMappingAliasIds).toEqual([alias.id])
+    expect(
+      (await f.deps.unitOfWork.run((tx) => tx.ingestion.findRun(firstRun)))?.modelMappingAliasIds,
+    ).toEqual([])
+    expect(
+      (
+        await f.database.client.query(
+          'select current_release_id from catalog_release_heads where scope_key=$1',
+          [scopeKey],
+        )
+      ).rows,
+    ).toEqual([])
+    const newEvidence = randomUUID(),
+      newCandidate = randomUUID()
+    await f.database.client.query(
+      `insert into source_evidence (id,source_id,run_id,scope_key,organization_id,source_url,page_index,raw_hash,raw_bytes,byte_length,content_type,observed_at,parser_version)
+      select $1,source_id,$2,scope_key,organization_id,source_url,page_index,raw_hash,raw_bytes,byte_length,content_type,observed_at,parser_version from source_evidence where id=$3`,
+      [newEvidence, newId, evidenceAA],
+    )
+    const mapped = {
+      ...payload,
+      modelId: 'kimi-k2-5',
+      modelRevisionId: origin.modelRevisionId,
+      modelAliasId: alias.id,
+    }
+    await f.database.client.query(
+      `insert into staged_records (id,source_id,run_id,evidence_id,scope_key,organization_id,kind,logical_key,content_hash,payload,issues,row_location)
+      values ($1,$2,$3,$4,$5,$6,'model_performance','aa:fixture',$7,$8::jsonb,'[]'::jsonb,'aa:1')`,
+      [
+        newCandidate,
+        sourceAA,
+        newId,
+        newEvidence,
+        scopeKey,
+        ORG_ID,
+        await hash({ payload: mapped, issues: [] }),
+        JSON.stringify(mapped),
+      ],
+    )
+    await f.database.client.query(
+      "update ingestion_runs set status='completed',page_count=1,record_count=1,finished_at=now() where id=$1",
+      [newId],
+    )
+    const input = {
+      sourceId: sourceAA,
+      runId: newId,
+      expectedHead: null,
+      excluded: [],
+      acknowledgedWarnings: [],
+    }
+    const validation = await service().validate(orgContext, input)
+    const published = await service().publish(orgContext, {
+      ...input,
+      validationHash: validation.validationHash,
+      reviewed: true,
+    })
+    expect(published.snapshotId).toMatch(/^mperf-artificial-analysis-/)
+    expect(published.payload).toMatchObject({
+      source: { scope },
+      models: [{ modelAliasId: alias.id, scores: payload.scores }],
+    })
+    await expect(
+      f.database.client.query('update catalog_sources set model_mapping_alias_ids=$1 where id=$2', [
+        [origin.modelAliasId],
+        sourceAA,
+      ]),
+    ).rejects.toMatchObject({ code: '23514' })
+    await expect(
+      f.database.client.query('update ingestion_runs set model_mapping_alias_ids=$1 where id=$2', [
+        [],
+        newId,
+      ]),
+    ).rejects.toMatchObject({ code: 'P0001' })
+    const mappingRequest = {
+      candidateId: candidateAA,
+      modelReleaseId: origin.modelMappingReleaseId!,
+      modelRevisionId: origin.modelRevisionId!,
+      expectedAliasId: alias.id,
+      reason: '같은 모델 개정의 대응을 재확인했다',
+    }
+    await expect(
+      service().approveMapping(orgContext, {
+        ...mappingRequest,
+        sourceId: sourceAA,
+        expectedAliasId: null,
+      }),
+    ).rejects.toMatchObject({ code: 'REVISION_CONFLICT' })
+    await expect(
+      service().approveMapping(orgContext, { ...mappingRequest, sourceId: sourceAA, candidateId }),
+    ).rejects.toMatchObject({ code: 'NOT_FOUND' })
+    const handlers = routes(),
+      key = randomUUID(),
+      path = `/api/catalog/model-performance/sources/${sourceAA}/mappings`
+    const approved = await callRoute(
+      handlers.mapping,
+      f.request(path, 'POST', mappingRequest, key),
+      { sourceId: sourceAA },
+    )
+    expect(approved.status).toBe(200)
+    expect(approved.body).toMatchObject({ id: alias.id })
+    await f.database.client.query(
+      "update memberships set roles=array['viewer']::text[] where organization_id=$1 and user_id=$2",
+      [ORG_ID, USER_ID],
+    )
+    expect(
+      (
+        await callRoute(handlers.mapping, f.request(path, 'POST', mappingRequest, key), {
+          sourceId: sourceAA,
+        })
+      ).status,
+    ).toBe(403)
+    expect(
+      (
+        await f.database.client.query(
+          'select current_release_id from catalog_release_heads where scope_key=$1',
+          [scopeKey],
+        )
+      ).rows,
+    ).toEqual([])
+  })
 })

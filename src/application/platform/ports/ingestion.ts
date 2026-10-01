@@ -16,6 +16,7 @@ export type CandidateState = 'pending' | 'included' | 'rejected'
 
 /** 등록한 출처다. 비밀 값과 임의 요청 주소는 없다. */
 export interface CatalogSourceRecord {
+  readonly modelMappingAliasIds?: readonly string[] | null
   readonly id: string
   readonly kind:
     'model' | 'model_performance' | 'price' | 'throughput' | 'fx' | 'billing_api' | 'billing_csv'
@@ -42,6 +43,7 @@ export interface CatalogSourceSummary extends CatalogSourceRecord {
 }
 
 export interface IngestionRunRecord {
+  readonly modelMappingAliasIds?: readonly string[] | null
   readonly cursor?: string | null
   /** 실행을 만들 때 고정한 대응 릴리스다. 없으면 현재 대응으로 자동 대체하지 않는다. */
   readonly modelMappingReleaseId?: string | null
@@ -125,8 +127,10 @@ export interface IngestionRepository {
     sourceId: string,
     releaseId: string | null,
     context: CatalogReadContext,
+    aliasIds?: readonly string[] | null,
   ): Promise<readonly PublishedModelMapping[]>
-  findSource(sourceId: string): Promise<CatalogSourceRecord | null>
+  findSource(sourceId: string, forUpdate?: boolean): Promise<CatalogSourceRecord | null>
+  setModelMappingAliasIds(sourceId: string, aliasIds: readonly string[]): Promise<void>
   /** 범위에 등록한 출처와 가장 최근 실행이다. */
   listSources(scope: ReferenceScope): Promise<readonly CatalogSourceSummary[]>
   findRunByDedupKey(dedupKey: string): Promise<IngestionRunRecord | null>

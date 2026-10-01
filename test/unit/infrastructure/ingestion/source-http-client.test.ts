@@ -390,7 +390,7 @@ describe('10진 숫자 원문 보존(2C 4-1)', () => {
     expect(body).toEqual({ retailPrice: new LosslessNumber('0.00012') })
   })
 
-  it('JSON이 아니면 본문을 포함하지 않는 SOURCE_INVALID_JSON이다', async () => {
+  it('키가 포함된 본문은 JSON 파싱 전에 거부하고, 그 밖의 잘못된 JSON은 형식 오류다', async () => {
     // Arrange
     const fetch = vi.fn<FetchLike>(async () => json(`<html>${KEY}</html>`))
 
@@ -398,8 +398,11 @@ describe('10진 숫자 원문 보존(2C 4-1)', () => {
     const error = await failure(client(fetch).getJson(URL_OK))
 
     // Assert
-    expect(error.code).toBe('SOURCE_INVALID_JSON')
+    expect(error.code).toBe('SOURCE_SENSITIVE_RESPONSE')
     expect(error.message).not.toContain(KEY)
+    await expect(client(async () => json('not-json')).getJson(URL_OK)).rejects.toMatchObject({
+      code: 'SOURCE_INVALID_JSON',
+    })
   })
 })
 

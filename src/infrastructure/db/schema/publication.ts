@@ -257,6 +257,7 @@ export const catalogSources = pgTable(
     kind: text('kind').notNull(),
     ...scopeColumns(),
     connectorType: text('connector_type').notNull(),
+    modelMappingAliasIds: uuid('model_mapping_alias_ids').array(),
     allowedOrigin: text('allowed_origin'),
     allowedPath: text('allowed_path'),
     targetFilter: jsonb('target_filter').notNull().default({}),

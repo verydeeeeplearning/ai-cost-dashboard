@@ -176,7 +176,12 @@ export class ExecuteSourceRun {
           page.rows.some(({ values }) => MODEL_PRICE_DIMENSIONS.includes(values.dimension)))
       )
         mappings = await unitOfWork.run((tx) =>
-          tx.ingestion.modelMappings(run.sourceId, run.modelMappingReleaseId ?? null, readContext),
+          tx.ingestion.modelMappings(
+            run.sourceId,
+            run.modelMappingReleaseId ?? null,
+            readContext,
+            run.modelMappingAliasIds,
+          ),
         )
       const rawHash = await this.dependencies.hasher.sha256HexOfBytes(page.evidence.bytes)
       const prepared = await this.prepare(page, run, mappings ?? [], rawHash)

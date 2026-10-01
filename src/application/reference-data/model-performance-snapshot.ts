@@ -3,14 +3,43 @@ import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
 
 /**
  * 모델 성능 스냅숏이 제공하는 지표다. eci는 Epoch Capabilities Index(여러 벤치마크를 하나의 척도로 합친 지수)이고,
- * 나머지는 벤치마크 정답률(0~1)이다. gpqa_diamond는 대학원 수준 과학 추론, swe_bench_verified는 실제 저장소의
- * 코딩 과제, otis_mock_aime는 경시 수학 문제다.
+ * Epoch의 개별 벤치마크는 정답률(0~1)이다. gpqa_diamond는 대학원 수준 과학 추론, swe_bench_verified는 실제 저장소의
+ * 코딩 과제, otis_mock_aime는 경시 수학 문제다. AA의 무료 지수는 별도 척도로 표시한다.
  */
-export const MODEL_PERFORMANCE_METRIC_IDS = Object.freeze([
+export const EPOCH_MODEL_PERFORMANCE_METRIC_IDS = Object.freeze([
   'eci',
   'gpqa_diamond',
   'swe_bench_verified',
   'otis_mock_aime',
+] as const)
+
+/** AA 무료 지수다. ECI와 척도를 합치지 않고, 제공하지 않은 개별 평가 점수는 추가하지 않는다. */
+export const ARTIFICIAL_ANALYSIS_METRICS = Object.freeze([
+  { id: 'artificial_analysis_intelligence_index', name: 'AA Intelligence Index', kind: 'index' },
+  { id: 'artificial_analysis_coding_index', name: 'AA Coding Index', kind: 'index' },
+  { id: 'artificial_analysis_agentic_index', name: 'AA Agentic Index', kind: 'index' },
+  {
+    id: 'artificial_analysis_finance_and_accounting_index',
+    name: 'AA Finance & Accounting Index',
+    kind: 'index',
+  },
+  {
+    id: 'artificial_analysis_strategy_and_ops_index',
+    name: 'AA Strategy & Ops Index',
+    kind: 'index',
+  },
+  { id: 'artificial_analysis_legal_index', name: 'AA Legal Index', kind: 'index' },
+  {
+    id: 'artificial_analysis_healthcare_and_medical_index',
+    name: 'AA Healthcare & Medical Index',
+    kind: 'index',
+  },
+  { id: 'artificial_analysis_engineering_index', name: 'AA Engineering Index', kind: 'index' },
+  { id: 'artificial_analysis_economics_index', name: 'AA Economics Index', kind: 'index' },
+] as const)
+export const MODEL_PERFORMANCE_METRIC_IDS = Object.freeze([
+  ...EPOCH_MODEL_PERFORMANCE_METRIC_IDS,
+  ...ARTIFICIAL_ANALYSIS_METRICS.map((row) => row.id),
 ] as const)
 
 export type ModelPerformanceMetricId = (typeof MODEL_PERFORMANCE_METRIC_IDS)[number]

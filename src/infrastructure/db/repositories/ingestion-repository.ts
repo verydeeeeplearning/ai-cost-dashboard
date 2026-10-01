@@ -1,4 +1,5 @@
 import { sql } from 'drizzle-orm'
+import { PlatformError } from '@/application/platform/platform-errors'
 import type {
   CandidateRecord,
   CatalogSourceRecord,
@@ -24,6 +25,7 @@ const scopeOf = (organizationId: string | null): ReferenceScope =>
   organizationId === null ? { kind: 'public' } : { kind: 'organization', organizationId }
 
 interface RunRow {
+  model_mapping_alias_ids: string[] | null
   cursor: string | null
   model_mapping_release_id: string | null
   id: string
@@ -42,6 +44,9 @@ interface RunRow {
   finished_at: Date | string | null
 }
 const runOf = (row: RunRow): IngestionRunRecord => ({
+  ...(row.model_mapping_alias_ids === null
+    ? {}
+    : { modelMappingAliasIds: row.model_mapping_alias_ids }),
   cursor: row.cursor,
   id: row.id,
   modelMappingReleaseId: row.model_mapping_release_id,
@@ -122,6 +127,7 @@ const candidateOf = (row: CandidateRow): CandidateRecord => ({
 })
 
 interface SourceRow {
+  model_mapping_alias_ids?: string[] | null
   id: string
   kind: CatalogSourceRecord['kind']
   organization_id: string | null
@@ -131,6 +137,9 @@ interface SourceRow {
   auto_publish: boolean
 }
 const sourceOf = (row: SourceRow): CatalogSourceRecord => ({
+  ...(row.model_mapping_alias_ids == null
+    ? {}
+    : { modelMappingAliasIds: row.model_mapping_alias_ids }),
   id: row.id,
   kind: row.kind,
   scope: scopeOf(row.organization_id),
@@ -146,17 +155,42 @@ export class DrizzleIngestionRepository implements IngestionRepository {
     sourceId: string,
     releaseId: string | null,
     context: CatalogReadContext,
+    aliasIds?: readonly string[] | null,
   ): Promise<readonly PublishedModelMapping[]> {
+    if (aliasIds != null) {
+      const source = await this.findSource(sourceId)
+      if (source === null || source.kind !== 'model_performance')
+        throw new PlatformError('NOT_FOUND')
+      if (source.scope.kind === 'organization') {
+        if (
+          context.kind !== 'organization' ||
+          context.organizationId !== source.scope.organizationId ||
+          context.actorUserId === ''
+        )
+          throw new PlatformError('NOT_FOUND')
+        const member = await this.database.execute(
+          sql`select 1 from memberships where organization_id=${context.organizationId} and user_id=${context.actorUserId} and status='active'`,
+        )
+        if (member.rows.length !== 1) throw new PlatformError('NOT_FOUND')
+      }
+      const result = await this.database
+        .execute(sql`select a.id as "aliasId",a.source_id as "sourceId",a.provider_model_id as "providerModelId",a.channel,a.region,a.model_revision_id as "modelRevisionId",r.payload->>'id' as "modelId"
+        from model_aliases a join reference_revisions r on r.id=a.model_revision_id
+        where a.source_id=${sourceId} and a.id in(select jsonb_array_elements_text(${JSON.stringify(aliasIds)}::jsonb)::uuid)
+        and (r.scope_key='public' or r.scope_key=${scopeKeyOf(source.scope)}) order by a.id`)
+      if (result.rows.length !== aliasIds.length) throw new PlatformError('INTEGRITY_VIOLATION')
+      return result.rows as unknown as PublishedModelMapping[]
+    }
     if (releaseId === null) return []
     const data = await new DbCatalogPublicationRepository(this.database, context).readData(
       releaseId,
     )
     if (data.manifest.schemaVersion !== 2) return []
-    const aliasIds = data.manifest.modelAliasIds as string[]
+    const manifestAliasIds = data.manifest.modelAliasIds as string[]
     const result = await this.database
       .execute(sql`select a.id,a.source_id,a.provider_model_id,a.channel,a.region,a.model_revision_id,r.payload->>'id' as model_id
       from model_aliases a join reference_revisions r on r.id=a.model_revision_id
-      where a.source_id=${sourceId} and a.id in (select jsonb_array_elements_text(${JSON.stringify(aliasIds)}::jsonb)::uuid) order by a.id`)
+      where a.source_id=${sourceId} and a.id in (select jsonb_array_elements_text(${JSON.stringify(manifestAliasIds)}::jsonb)::uuid) order by a.id`)
     return result.rows.map((value) => {
       const row = value as {
         id: string
@@ -180,12 +214,19 @@ export class DrizzleIngestionRepository implements IngestionRepository {
   }
   constructor(private readonly database: PlatformDatabase) {}
 
-  async findSource(sourceId: string): Promise<CatalogSourceRecord | null> {
+  async findSource(sourceId: string, forUpdate = false): Promise<CatalogSourceRecord | null> {
     const result = await this.database.execute(
-      sql`select id,kind,organization_id,connector_type,parser_version,enabled,auto_publish from catalog_sources where id=${sourceId}`,
+      sql`select id,kind,organization_id,connector_type,parser_version,enabled,auto_publish,model_mapping_alias_ids from catalog_sources where id=${sourceId} ${forUpdate ? sql`for update` : sql``}`,
     )
     const row = result.rows[0] as SourceRow | undefined
     return row === undefined ? null : sourceOf(row)
+  }
+
+  async setModelMappingAliasIds(sourceId: string, aliasIds: readonly string[]): Promise<void> {
+    const result = await this.database.execute(
+      sql`update catalog_sources set model_mapping_alias_ids=array(select jsonb_array_elements_text(${JSON.stringify(aliasIds)}::jsonb)::uuid),updated_at=now() where id=${sourceId} and kind='model_performance' returning id`,
+    )
+    if (result.rows.length !== 1) throw new PlatformError('NOT_FOUND')
   }
 
   async findCandidateSources(
@@ -282,10 +323,11 @@ export class DrizzleIngestionRepository implements IngestionRepository {
 
   async insertRun(run: Omit<IngestionRunRecord, 'createdAt' | 'finishedAt'>): Promise<void> {
     await this.database.execute(sql`insert into ingestion_runs
-      (id,source_id,scope_key,organization_id,trigger,dedup_key,parser_version,status,page_count,record_count,last_error_code,request_id,created_by,model_mapping_release_id)
+      (id,source_id,scope_key,organization_id,trigger,dedup_key,parser_version,status,page_count,record_count,last_error_code,request_id,created_by,model_mapping_release_id,model_mapping_alias_ids)
       values (${run.id},${run.sourceId},${scopeKeyOf(run.scope)},${organizationOf(run.scope)},${run.trigger},${run.dedupKey},
         ${run.parserVersion},${run.status},${run.pageCount},${run.recordCount},${run.lastErrorCode},${run.requestId},${run.createdBy},
-        (select current_release_id from catalog_release_heads where scope_key=${scopeKeyOf(run.scope)}))`)
+        (select current_release_id from catalog_release_heads where scope_key=${scopeKeyOf(run.scope)}),
+        (select case when connector_type='artificial-analysis-free' then coalesce(model_mapping_alias_ids,'{}'::uuid[]) else model_mapping_alias_ids end from catalog_sources where id=${run.sourceId}))`)
   }
 
   async acquireLease(runId: string, lease: RunLease, now: Date): Promise<RunCheckpoint | null> {

@@ -46,6 +46,13 @@ const withdrawSchema = z.strictObject({
   replacementPublicationId: z.uuid().nullable(),
   reason: z.string().trim().min(1).max(500),
 })
+const mappingSchema = z.strictObject({
+  candidateId: z.uuid(),
+  modelReleaseId: z.string().min(1).max(200),
+  modelRevisionId: z.uuid(),
+  expectedAliasId: z.uuid().nullable(),
+  reason: z.string().trim().min(1).max(500),
+})
 const scopeSchema = z
   .strictObject({
     scope: z.enum(['public', 'organization']).default('public'),
@@ -76,6 +83,24 @@ export function createModelPerformanceManagementRoutes(deps: Dependencies) {
     (action: 'edit' | 'publish') => (ctx: MutationContext<unknown, CatalogTransactionalPorts>) =>
       service.authorizeSource(contextOf(ctx), param(ctx, 'sourceId'), action, ctx.transaction)
   return {
+    mapping: defineMutationRoute(
+      {
+        method: 'POST',
+        route: '/api/catalog/model-performance/sources/:sourceId/mappings',
+        schema: mappingSchema,
+        authorizeReplay: replay('edit'),
+        handle: async (ctx) => ({
+          status: 200,
+          headers: noStore,
+          body: await service.approveMapping(
+            contextOf(ctx),
+            { ...ctx.body, sourceId: param(ctx, 'sourceId') },
+            ctx.transaction,
+          ),
+        }),
+      },
+      deps,
+    ),
     validate: defineMutationRoute(
       {
         method: 'POST',

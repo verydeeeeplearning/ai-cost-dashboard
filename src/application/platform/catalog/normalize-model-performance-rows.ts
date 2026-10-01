@@ -6,6 +6,7 @@ import type {
 } from '@/application/platform/ports/ingestion'
 import { resolveProviderModel } from '@/domain/platform/catalog/model-mapping'
 import { PlatformDomainError } from '@/domain/platform/platform-error'
+import { ARTIFICIAL_ANALYSIS_METRICS } from '@/application/reference-data/model-performance-snapshot'
 import {
   modelPerformanceScoreIssues,
   type RawModelPerformanceScore,
@@ -44,6 +45,7 @@ export function normalizeModelPerformanceRows(
       ['gpqa_diamond', 'accuracy'],
       ['swe_bench_verified', 'accuracy'],
       ['otis_mock_aime', 'accuracy'],
+      ...ARTIFICIAL_ANALYSIS_METRICS.map((row) => [row.id, row.kind] as const),
     ])
     if (scores.length === 0)
       issues.push({ code: 'MODEL_PERFORMANCE_MISSING', severity: 'warning', field: 'scores' })

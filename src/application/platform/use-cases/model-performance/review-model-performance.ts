@@ -76,6 +76,138 @@ export class ModelPerformanceReview {
     })
   }
 
+  async approveMapping(
+    context: RequestContext,
+    request: {
+      sourceId: string
+      candidateId: string
+      modelReleaseId: string
+      modelRevisionId: string
+      expectedAliasId: string | null
+      reason: string
+    },
+    transaction?: CatalogTransactionalPorts | null,
+  ) {
+    return withIdentityTransaction(this.dependencies.unitOfWork, transaction, async (tx) => {
+      const source = await tx.ingestion.findSource(request.sourceId, true)
+      if (source === null || source.kind !== 'model_performance')
+        throw new PlatformError('NOT_FOUND')
+      await this.access(tx, context, source.scope, 'edit')
+      if (context.actor.kind !== 'user') throw new PlatformError('UNAUTHENTICATED')
+      const candidate = (await tx.ingestion.findCandidates([request.candidateId]))[0]
+      if (
+        candidate === undefined ||
+        candidate.sourceId !== source.id ||
+        !sameScope(candidate.scope, source.scope) ||
+        !['model', 'model_performance'].includes(candidate.kind) ||
+        candidate.state === 'rejected'
+      )
+        throw new PlatformError('NOT_FOUND')
+      if (
+        request.reason.trim().length === 0 ||
+        request.reason.length > 500 ||
+        candidate.issues.some(
+          (issue) => issue.severity === 'blocking' && issue.code !== 'MODEL_UNRESOLVED',
+        )
+      )
+        throw new PlatformError('VALIDATION_FAILED')
+      const release = await tx.publications.findPublishedRelease(request.modelReleaseId)
+      if (
+        release === null ||
+        (release.scope.kind !== 'public' && !sameScope(release.scope, source.scope)) ||
+        (await tx.publications.isWithdrawn(release.releaseId))
+      )
+        throw new PlatformError('NOT_FOUND')
+      const model = (await tx.publications.releaseModelIdentities(release.releaseId)).models.find(
+        (row) => row.id === request.modelRevisionId,
+      )
+      if (
+        model === undefined ||
+        (model.scope.kind !== 'public' && !sameScope(model.scope, source.scope))
+      )
+        throw new PlatformError('NOT_FOUND')
+      const value = candidate.payload
+      if (
+        (await contentHash(
+          { payload: candidate.payload, issues: candidate.issues },
+          this.dependencies.hasher,
+        )) !== candidate.contentHash ||
+        (await contentHash(model.model, this.dependencies.hasher)) !== model.contentHash
+      )
+        throw new PlatformError('INTEGRITY_VIOLATION')
+      if (
+        typeof value.providerModelId !== 'string' ||
+        typeof value.channel !== 'string' ||
+        (value.region !== null && typeof value.region !== 'string')
+      )
+        throw new PlatformError('VALIDATION_FAILED')
+      const readContext =
+        source.scope.kind === 'public'
+          ? { kind: 'public' as const }
+          : {
+              kind: 'organization' as const,
+              organizationId: source.scope.organizationId,
+              actorUserId: context.actor.userId,
+            }
+      const selected = await tx.ingestion.modelMappings(
+        source.id,
+        null,
+        readContext,
+        source.modelMappingAliasIds ?? [],
+      )
+      const current = selected.find(
+        (row) =>
+          row.providerModelId === value.providerModelId &&
+          row.channel === value.channel &&
+          row.region === value.region,
+      )
+      if ((current?.aliasId ?? null) !== request.expectedAliasId)
+        throw new PlatformError('REVISION_CONFLICT')
+      const mapping = {
+        sourceId: source.id,
+        providerModelId: value.providerModelId,
+        channel: value.channel,
+        region: value.region,
+        evidenceIds: [candidate.evidenceId],
+      }
+      const existing = await tx.publications.findModelAlias(mapping, model.id)
+      const alias = existing ?? {
+        ...mapping,
+        id: this.dependencies.ids.next(),
+        scope: source.scope,
+        modelRevisionId: model.id,
+        contentHash: await contentHash(
+          { ...mapping, modelRevisionId: model.id },
+          this.dependencies.hasher,
+        ),
+      }
+      if (existing === null)
+        await tx.publications.insertModelAlias(alias, context.actor.userId, context.now)
+      const next = selected
+        .filter((row) => row.aliasId !== current?.aliasId)
+        .map((row) => row.aliasId)
+      next.push(alias.id)
+      await tx.ingestion.setModelMappingAliasIds(source.id, next)
+      await recordAuditEvent(
+        context,
+        {
+          organizationId: organizationIdOf(source.scope),
+          action: 'model_performance.mapping_approved',
+          targetId: alias.id,
+          reason: request.reason.trim(),
+          details: {
+            sourceId: source.id,
+            candidateId: candidate.id,
+            modelRevisionId: model.id,
+            previousAliasId: current?.aliasId ?? '',
+          },
+        },
+        tx.audit,
+      )
+      return alias
+    })
+  }
+
   private async load(
     tx: CatalogTransactionalPorts,
     context: RequestContext,
@@ -143,6 +275,7 @@ export class ModelPerformanceReview {
       source.id,
       run.modelMappingReleaseId ?? null,
       readContext,
+      run.modelMappingAliasIds,
     )
     const warnings: string[] = []
     for (const row of candidates) {
@@ -202,6 +335,7 @@ export class ModelPerformanceReview {
       runId: run.id,
       parserVersion: run.parserVersion,
       modelMappingReleaseId: run.modelMappingReleaseId ?? null,
+      modelMappingAliasIds: run.modelMappingAliasIds ?? null,
       candidates: candidates
         .map((row) => ({ id: row.id, contentHash: row.contentHash }))
         .sort((a, b) => a.id.localeCompare(b.id, 'en')),

@@ -50,6 +50,7 @@ export type SourceHttpErrorCode =
   | 'SOURCE_HTTP_ERROR'
   | 'SOURCE_NETWORK_ERROR'
   | 'SOURCE_INVALID_JSON'
+  | 'SOURCE_SENSITIVE_RESPONSE'
 
 /**
  * 외부 출처 요청의 실패다. 메시지와 필드는 이 모듈이 만든 문장과 안전한 주소(origin과 경로)만 포함하고, 응답 본문,
@@ -169,8 +170,22 @@ export class SourceHttpClient {
     let text: string
     try {
       text = new TextDecoder('utf-8', { fatal: true }).decode(response.bytes)
-      return { response, body: parseLosslessJson(text) }
-    } catch {
+      const body = parseLosslessJson(text)
+      const secret =
+        this.endpoint.credential === undefined
+          ? undefined
+          : this.env[this.endpoint.credential.envVar]
+      if (secret && JSON.stringify(body).includes(secret))
+        throw new SourceHttpError(
+          'SOURCE_SENSITIVE_RESPONSE',
+          '응답에 인증 비밀 값이 포함되어 보관하지 않는다.',
+          safeUrl(response.url),
+          false,
+          response.status,
+        )
+      return { response, body }
+    } catch (error) {
+      if (error instanceof SourceHttpError) throw error
       throw new SourceHttpError(
         'SOURCE_INVALID_JSON',
         '응답이 올바른 JSON이 아니다.',
@@ -221,6 +236,17 @@ export class SourceHttpClient {
         throw tooLarge(this.maxBytes, safe)
       }
       const bytes = await this.readBody(response, controller.signal, safe)
+      if (
+        secrets.length > 0 &&
+        secrets.some((secret) => new TextDecoder().decode(bytes).includes(secret))
+      )
+        throw new SourceHttpError(
+          'SOURCE_SENSITIVE_RESPONSE',
+          '응답에 인증 비밀 값이 포함되어 보관하지 않는다.',
+          safe,
+          false,
+          response.status,
+        )
       return Object.freeze({
         url: target.href,
         evidenceUrl: safe,

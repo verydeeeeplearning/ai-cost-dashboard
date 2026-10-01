@@ -1,8 +1,4 @@
-import type {
-  ModelPerformanceMetric,
-  ModelPerformanceMetricId,
-  ModelPerformanceSubject,
-} from '@/application/reference-data/model-performance-snapshot'
+import type { ModelPerformanceSubject } from '@/application/reference-data/model-performance-snapshot'
 import { DECIMAL_SCALE } from '@/domain/value-objects/decimal'
 import type {
   ModelMappingDocument,
@@ -26,23 +22,24 @@ export const EPOCH_CITATION =
   'Epoch AI, ‘Capabilities & benchmarking’. Published online at epoch.ai. Retrieved from ‘https://epoch.ai/benchmarks’ [online resource].'
 
 /** 스냅숏에 포함하는 지표와 Epoch AI 벤치마크 이름의 대응이다. ECI는 ECI 표에서 읽는다. */
-export const EPOCH_METRICS: readonly (ModelPerformanceMetric & { readonly benchmark?: string })[] =
-  [
-    { id: 'eci', name: 'ECI', kind: 'index' },
-    { id: 'gpqa_diamond', name: 'GPQA diamond', kind: 'accuracy', benchmark: 'GPQA diamond' },
-    {
-      id: 'swe_bench_verified',
-      name: 'SWE-Bench verified',
-      kind: 'accuracy',
-      benchmark: 'SWE-Bench verified',
-    },
-    {
-      id: 'otis_mock_aime',
-      name: 'OTIS Mock AIME 2024-2025',
-      kind: 'accuracy',
-      benchmark: 'OTIS Mock AIME 2024-2025',
-    },
-  ]
+export const EPOCH_METRICS: readonly (LegacyModelPerformanceSnapshotDocument['metrics'][number] & {
+  readonly benchmark?: string
+})[] = [
+  { id: 'eci', name: 'ECI', kind: 'index' },
+  { id: 'gpqa_diamond', name: 'GPQA diamond', kind: 'accuracy', benchmark: 'GPQA diamond' },
+  {
+    id: 'swe_bench_verified',
+    name: 'SWE-Bench verified',
+    kind: 'accuracy',
+    benchmark: 'SWE-Bench verified',
+  },
+  {
+    id: 'otis_mock_aime',
+    name: 'OTIS Mock AIME 2024-2025',
+    kind: 'accuracy',
+    benchmark: 'OTIS Mock AIME 2024-2025',
+  },
+]
 
 interface MappedSubject {
   readonly subject: ModelPerformanceSubject
@@ -126,7 +123,7 @@ export function epochScoresOf(model: string, data: EpochBenchmarkData) {
   if (eciRows.length > 1) throw new Error('같은 원문 모델의 ECI 행이 중복되었다.')
   const row = eciRows[0]
   const scores: {
-    metric: ModelPerformanceMetricId
+    metric: LegacyModelPerformanceSnapshotDocument['metrics'][number]['id']
     value: string
     low?: string
     high?: string

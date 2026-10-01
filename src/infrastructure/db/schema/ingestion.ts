@@ -47,6 +47,7 @@ export const ingestionRuns = pgTable(
     scheduledSlot: text('scheduled_slot'),
     dedupKey: text('dedup_key').notNull(),
     parserVersion: text('parser_version').notNull(),
+    modelMappingAliasIds: uuid('model_mapping_alias_ids').array(),
     modelMappingReleaseId: text('model_mapping_release_id').references(() => referenceReleases.id, {
       onDelete: 'restrict',
     }),

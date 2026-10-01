@@ -86,6 +86,11 @@ export const INFERENCEX_HARDWARE: readonly string[] = Object.freeze([
  * 파일에서만 정한다. 따라서 DB 행, 사용자 입력, 외부 응답은 요청 주소나 서버 환경 변수를 선택하지 못한다.
  */
 const SOURCE_ENDPOINTS: Readonly<Record<string, SourceEndpoint>> = Object.freeze({
+  'artificial-analysis-free': Object.freeze({
+    origin: 'https://artificialanalysis.ai',
+    pathPrefixes: Object.freeze(['/api/v2/language/models/free']),
+    credential: Object.freeze({ header: 'x-api-key', envVar: 'ARTIFICIAL_ANALYSIS_API_KEY' }),
+  }),
   'epoch-model-performance': Object.freeze({
     origin: 'https://epoch.ai',
     pathPrefixes: Object.freeze(['/data/benchmark_data.zip']),

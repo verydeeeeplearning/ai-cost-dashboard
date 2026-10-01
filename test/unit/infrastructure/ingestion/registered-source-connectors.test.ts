@@ -53,7 +53,13 @@ describe('수집 출처 등록부(2D 7-1, Task 7.2)', () => {
     const incomplete = REGISTERED_CONNECTORS.filter(
       (entry) =>
         (entry.transport === 'http' && sourceEndpointOf(entry.connectorType) === null) ||
-        connectors.connectorFor({ ...source(entry.connectorType), kind: entry.kind }) === null,
+        connectors.connectorFor({
+          ...source(entry.connectorType),
+          kind: entry.kind,
+          ...(entry.connectorType === 'artificial-analysis-free'
+            ? { scope: { kind: 'organization', organizationId: 'org-1' } as const }
+            : {}),
+        }) === null,
     )
 
     // Assert
