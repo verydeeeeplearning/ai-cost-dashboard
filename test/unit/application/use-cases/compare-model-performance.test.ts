@@ -52,6 +52,36 @@ async function compare(
 const idsOf = (view: ModelPerformanceViewDto) => view.points.map(({ modelId }) => modelId)
 
 describe('CompareModelPerformance', () => {
+  it('지정한 과거 성능을 읽고 AA의 기본 지표를 ECI로 생성하지 않는다', async () => {
+    const snapshot = syntheticPerformanceSnapshot({
+      snapshotId: 'epoch-2026-10-01',
+      metrics: [
+        {
+          id: 'artificial_analysis_intelligence_index',
+          name: 'AA Intelligence Index',
+          kind: 'index',
+        },
+      ],
+      models: [],
+    })
+    const value = await comparer(snapshot).execute(syntheticScenario(), {
+      snapshotId: snapshot.snapshotId,
+    })
+    expect(value).toMatchObject({
+      ok: true,
+      value: {
+        source: { snapshotId: snapshot.snapshotId },
+        metric: 'artificial_analysis_intelligence_index',
+      },
+    })
+    const absent = await comparer(snapshot).execute(syntheticScenario(), {
+      snapshotId: 'epoch-2026-09-30',
+    })
+    expect(absent).toMatchObject({
+      ok: false,
+      error: { code: 'MODEL_PERFORMANCE_SNAPSHOT_NOT_FOUND' },
+    })
+  })
   it('미분류 모델의 지표는 표시하지만 요구 등급 충족과 적용 가능한 대안으로 표시하지 않는다', async () => {
     const catalog = syntheticCatalog()
     const result = await new CompareModelPerformance({

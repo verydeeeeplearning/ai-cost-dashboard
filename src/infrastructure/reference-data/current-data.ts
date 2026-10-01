@@ -24,17 +24,20 @@ export class BundledCompanionData implements CompanionDataRepository {
       LATEST_BENCHMARK_SNAPSHOT_ID,
     private readonly gpuPriceCatalogId: () => Promise<string> = async () =>
       LATEST_GPU_PRICE_CATALOG_ID,
+    private readonly modelPerformanceSnapshotId: () => Promise<string | null> = async () =>
+      LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID,
   ) {}
 
   async getCompanions(): Promise<CompanionDataIds> {
-    const [benchmarkSnapshotId, gpuPriceCatalogId] = await Promise.all([
+    const [benchmarkSnapshotId, gpuPriceCatalogId, modelPerformanceSnapshotId] = await Promise.all([
       this.benchmarkSnapshotId(),
       this.gpuPriceCatalogId(),
+      this.modelPerformanceSnapshotId(),
     ])
     return {
       benchmarkSnapshotId,
       gpuPriceCatalogId,
-      modelPerformanceSnapshotId: LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID,
+      modelPerformanceSnapshotId,
     }
   }
 }
@@ -72,7 +75,13 @@ export class HttpCurrentDataRepository implements CurrentDataRepository {
     if (response.status !== 200 || data === undefined || data === null)
       throw new ApplicationError('REFERENCE_DATA_UNAVAILABLE', '현재 자료를 불러오지 못했다.')
     const ids = Object.fromEntries(ID_FIELDS.map((field) => [field, data[field]]))
-    if (ID_FIELDS.some((field) => typeof ids[field] !== 'string' || ids[field] === ''))
+    if (
+      ID_FIELDS.some(
+        (field) =>
+          (field !== 'modelPerformanceSnapshotId' || ids[field] !== null) &&
+          (typeof ids[field] !== 'string' || ids[field] === ''),
+      )
+    )
       throw new ApplicationError('REFERENCE_DATA_UNAVAILABLE', '현재 자료의 형식이 다르다.')
     return ids as unknown as CurrentDataIds
   }

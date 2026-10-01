@@ -1,7 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useId, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useState, useRef } from 'react'
+import { CURRENT_DATA_POLL_MS } from '@/presentation/state/current-data-watch'
+import type { ModelPerformanceSource } from '@/application/reference-data/model-performance-snapshot'
 import type { ModelWeights } from '@/application/dtos/model-catalog'
 import type {
   ModelPerformancePointDto,
@@ -34,6 +36,7 @@ import { CalculationFailure } from './scenario-gate'
 
 /** 모델 성능 비교 화면이 사용하는 유스케이스다. 화면은 계산 규칙을 직접 호출하지 않는다. */
 export interface ModelPerformanceServices {
+  readonly currentSnapshotId?: (source: ModelPerformanceSource) => Promise<string | null>
   readonly compareModelPerformance: (
     input: ScenarioInput,
     settings: ModelPerformanceSettings,
@@ -102,6 +105,7 @@ export function ModelPerformanceScreen({
   mixHrefFor,
 }: ModelPerformanceScreenProps) {
   const copy = COPY.modelsPage
+  const pinnedSnapshotId = useRef(initialState?.settings?.snapshotId)
   const [settings, setSettings] = useState<ModelPerformanceSettings>(initialState?.settings ?? {})
   const [view, setView] = useState<ModelsView>(initialState?.view ?? 'chart')
   const [sort, setSort] = useState<ModelsSort>(initialState?.sort ?? 'score')
@@ -112,33 +116,70 @@ export function ModelPerformanceScreen({
   const [calculated, setCalculated] = useState<ModelPerformanceViewDto>()
   const [outcome, setOutcome] = useState<{ request: Request; error?: ScreenErrorDto }>()
   const [applied, setApplied] = useState<{ text: string; href?: string }>()
+  const [available, setAvailable] = useState<{ snapshotId: string; latestId: string | null }>()
   const workloadId = useId()
   const metricId = useId()
   const weightsId = useId()
 
   useEffect(() => {
     let cancelled = false
-    void settle(services.compareModelPerformance(request.scenario, request.settings)).then(
-      (result) => {
-        if (cancelled) {
-          return
-        }
-        if (result.ok) {
-          setCalculated(result.value)
-          setOutcome({ request })
-        } else {
-          setOutcome({ request, error: result.error })
-        }
-      },
-    )
+    const snapshotId = request.settings.snapshotId ?? pinnedSnapshotId.current
+    void settle(
+      services.compareModelPerformance(request.scenario, {
+        ...request.settings,
+        ...(snapshotId === undefined ? {} : { snapshotId }),
+      }),
+    ).then((result) => {
+      if (cancelled) {
+        return
+      }
+      if (result.ok) {
+        pinnedSnapshotId.current = result.value.source.snapshotId
+        setCalculated(result.value)
+        setOutcome({ request })
+      } else {
+        setOutcome({ request, error: result.error })
+      }
+    })
     return () => {
       cancelled = true
     }
   }, [request, services])
 
+  const source = calculated?.source,
+    currentSnapshotId = services.currentSnapshotId
   useEffect(() => {
-    onStateChange?.({ settings, view, sort })
-  }, [settings, view, sort, onStateChange])
+    if (source === undefined || currentSnapshotId === undefined) return
+    let active = true,
+      sequence = 0
+    const refresh = () => {
+      const requestId = ++sequence
+      currentSnapshotId(source).then(
+        (latestId) => {
+          if (active && requestId === sequence)
+            setAvailable({ snapshotId: source.snapshotId, latestId })
+        },
+        () => undefined,
+      )
+    }
+    refresh()
+    const timer = setInterval(refresh, CURRENT_DATA_POLL_MS)
+    window.addEventListener('focus', refresh)
+    return () => {
+      active = false
+      clearInterval(timer)
+      window.removeEventListener('focus', refresh)
+    }
+  }, [source, currentSnapshotId])
+
+  useEffect(() => {
+    const snapshotId = settings.snapshotId ?? calculated?.source.snapshotId
+    onStateChange?.({
+      settings: { ...settings, ...(snapshotId === undefined ? {} : { snapshotId }) },
+      view,
+      sort,
+    })
+  }, [settings, view, sort, onStateChange, calculated?.source.snapshotId])
 
   const spec = useMemo(
     () => (calculated === undefined ? undefined : modelScatterSpec(calculated)),
@@ -186,7 +227,21 @@ export function ModelPerformanceScreen({
   }
 
   return (
-    <div className={styles.screen}>
+    <div className={styles.screen} data-snapshot-id={calculated.source.snapshotId}>
+      {available?.snapshotId !== calculated.source.snapshotId ||
+      available.latestId === calculated.source.snapshotId ? null : available.latestId === null ? (
+        <p role="status">{copy.noCurrentPerformance}</p>
+      ) : (
+        <div className={styles.note}>
+          <p>{copy.newPerformance}</p>
+          <button type="button" onClick={() => update({ snapshotId: available.latestId! })}>
+            {copy.refreshPerformance}
+          </button>
+        </div>
+      )}
+      {calculated.source.withdrawal === undefined ? null : (
+        <p role="status">{copy.withdrawnPerformance(calculated.source.withdrawal.reason)}</p>
+      )}
       <section aria-label={copy.controls} className={styles.controls}>
         <div className={styles.field}>
           <label htmlFor={workloadId}>{copy.workload}</label>

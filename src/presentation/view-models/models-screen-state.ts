@@ -1,4 +1,5 @@
 import type { ModelWeights } from '@/application/dtos/model-catalog'
+import { MODEL_PERFORMANCE_METRIC_IDS } from '@/application/reference-data/model-performance-snapshot'
 import type {
   ModelPerformanceMetricId,
   ModelPerformanceSettings,
@@ -25,12 +26,7 @@ export interface ModelsScreenState {
   readonly sort: ModelsSort
 }
 
-const METRICS: readonly ModelPerformanceMetricId[] = [
-  'eci',
-  'gpqa_diamond',
-  'swe_bench_verified',
-  'otis_mock_aime',
-]
+const METRICS: readonly ModelPerformanceMetricId[] = MODEL_PERFORMANCE_METRIC_IDS
 const WEIGHTS: readonly ModelWeights[] = ['open', 'closed']
 const MAX_LENGTH = 1000
 const MAX_TEXT = 200
@@ -66,6 +62,11 @@ export function decodeModelsState(text: string): Partial<ModelsScreenState> {
   const metric = METRICS.find((item) => item === raw.metric)
   const weights = WEIGHTS.find((item) => item === raw.weights)
   const settings: ModelPerformanceSettings = {
+    ...(typeof raw.snapshotId === 'string' &&
+    raw.snapshotId.length <= 200 &&
+    /^(epoch-\d{4}-\d{2}-\d{2}|mperf-[a-z0-9-]+-[a-f0-9]{64})$/.test(raw.snapshotId)
+      ? { snapshotId: raw.snapshotId }
+      : {}),
     ...(workloadId === undefined ? {} : { workloadId }),
     ...(metric === undefined ? {} : { metric }),
     ...(weights === undefined ? {} : { weights }),

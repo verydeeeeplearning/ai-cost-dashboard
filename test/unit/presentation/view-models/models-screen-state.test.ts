@@ -5,6 +5,18 @@ import {
 } from '@/presentation/view-models/models-screen-state'
 
 describe('모델 성능 화면 상태', () => {
+  it('선택한 고정 성능 ID와 AA 지표를 주소에서 보존한다', () => {
+    const state = {
+      settings: {
+        snapshotId: 'mperf-artificial-analysis-' + 'a'.repeat(64),
+        metric: 'artificial_analysis_intelligence_index',
+      },
+      view: 'chart',
+      sort: 'score',
+    } as const
+    expect(decodeModelsState(encodeModelsState(state))).toEqual({ settings: state.settings })
+    expect(decodeModelsState(JSON.stringify({ settings: { snapshotId: 'other' } }))).toEqual({})
+  })
   it('기본 상태는 빈 문자열이고, 바꾼 값만 기록한 뒤 같은 상태로 읽는다', () => {
     // Arrange
     const state = {

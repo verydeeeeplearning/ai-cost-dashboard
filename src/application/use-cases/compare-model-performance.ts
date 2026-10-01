@@ -76,9 +76,11 @@ export class CompareModelPerformance {
     settings: ModelPerformanceSettings = {},
   ): Promise<Result<ModelPerformanceViewDto>> {
     return runUseCase(async () => {
-      const metric = settings.metric ?? 'eci'
-      if (!MODEL_PERFORMANCE_METRIC_IDS.includes(metric)) {
-        throw settingsError('metric', `모델 성능 지표가 아니다: ${String(metric)}`)
+      if (
+        settings.metric !== undefined &&
+        !MODEL_PERFORMANCE_METRIC_IDS.includes(settings.metric)
+      ) {
+        throw settingsError('metric', `모델 성능 지표가 아니다: ${String(settings.metric)}`)
       }
       const { weights } = settings
       if (weights !== undefined && !MODEL_WEIGHTS.includes(weights)) {
@@ -87,8 +89,14 @@ export class CompareModelPerformance {
       const [{ model: scenario, release }, catalog, snapshot] = await Promise.all([
         prepareScenario(input, this.dependencies),
         this.catalog(input.releaseId),
-        this.dependencies.performance.getSnapshot(),
+        this.dependencies.performance.getSnapshot(settings.snapshotId),
       ])
+      const metric =
+        settings.metric ??
+        snapshot.metrics.find((row) => row.id === 'eci')?.id ??
+        snapshot.metrics[0]?.id
+      if (metric === undefined || !snapshot.metrics.some((row) => row.id === metric))
+        throw settingsError('metric', '선택한 출처가 제공하는 지표가 아니다.')
       const workload =
         settings.workloadId === undefined
           ? scenario.workloads[0]

@@ -41,10 +41,12 @@ export function useCurrentDataWatch(
   useEffect(() => {
     if (load === undefined) return
     let active = true
+    let requestSequence = 0
     const refresh = () => {
+      const sequence = ++requestSequence
       load().then(
         (value) => {
-          if (!active) return
+          if (!active || sequence !== requestSequence) return
           setLatest(value)
           setBaseline((current) => current ?? value)
         },

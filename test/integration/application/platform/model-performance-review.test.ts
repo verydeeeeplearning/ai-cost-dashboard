@@ -9,6 +9,10 @@ import { ModelPerformanceReview } from '@/application/platform/use-cases/model-p
 import { CandidateModelPerformanceCompiler } from '@/infrastructure/publication/model-performance-compiler'
 import { createModelPerformanceManagementRoutes } from '@/infrastructure/http/routes/model-performance-management-api'
 import { callRoute } from '../../../support/http'
+import { createModelPerformanceReadRoutes } from '@/infrastructure/http/routes/model-performance-api'
+import { PublishedModelPerformanceRepository } from '@/infrastructure/reference-data/published-model-performance-repository'
+import { DrizzleModelPerformancePublicationStore } from '@/infrastructure/db/repositories/model-performance-publication-store'
+import { createServerContainer } from '@/infrastructure/config/server-container'
 import { createProjectHttpFixture } from '../../../support/project-http'
 import { USER_ID, ORG_ID, SECOND_ORG_ID } from '../../../support/platform-db'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
@@ -30,6 +34,39 @@ const context = {
 const hash = (value: unknown) => new Sha256Hasher().sha256Hex(canonicalJson(value))
 
 describe('성능 후보의 명시적 검토·원자 발행·철회', () => {
+  it('없는 지정 스냅숏은 404이며, 저장 범위와 성능 원문이 상충하면 내용을 반환하지 않는다', async () => {
+    const missing = 'mperf-epoch-' + 'a'.repeat(64),
+      published = await publish()
+    const corrupt = intercepted((tx) => ({
+      ...tx,
+      modelPerformance: Object.assign(Object.create(tx.modelPerformance), {
+        find: async () => ({
+          ...published,
+          payload: {
+            ...published.payload,
+            source: {
+              ...(published.payload.source as Record<string, unknown>),
+              scope: { kind: 'organization', organizationId: ORG_ID },
+            },
+          },
+        }),
+      }),
+    }))
+    const handlers = createModelPerformanceReadRoutes({ ...f.deps, review: corrupt })
+    const absent = await callRoute(
+      handlers.snapshot,
+      f.request('/api/model-performance/snapshots/' + missing),
+      { snapshotId: missing },
+    )
+    expect(absent.status).toBe(404)
+    const wrong = await callRoute(
+      handlers.snapshot,
+      f.request('/api/model-performance/snapshots/' + published.snapshotId),
+      { snapshotId: published.snapshotId },
+    )
+    expect(wrong.status).toBe(500)
+    expect(wrong.body).not.toHaveProperty('models')
+  })
   let f: Awaited<ReturnType<typeof createProjectHttpFixture>>
   let sourceId: string, runId: string, candidateId: string
   beforeEach(async () => {
@@ -279,6 +316,61 @@ describe('성능 후보의 명시적 검토·원자 발행·철회', () => {
         )
       ).rows,
     ).toEqual(before)
+  })
+
+  it('발행한 스냅숏 ID를 실제 HTTP와 서버 reader로 읽고 철회 상태는 캐시하지 않는다', async () => {
+    const published = await publish()
+    const handlers = createModelPerformanceReadRoutes({ ...f.deps, review: service() })
+    const path = `/api/model-performance/snapshots/${published.snapshotId}`,
+      params = { snapshotId: published.snapshotId }
+    const data = await callRoute(handlers.snapshot, f.request(path), params)
+    expect(data.status).toBe(200)
+    expect(data.headers.get('cache-control')).toContain('immutable')
+    expect(data.body).toMatchObject({
+      snapshotId: published.snapshotId,
+      contentHash: published.contentHash,
+      models: [{ modelRevisionId: expect.any(String) }],
+    })
+    const repository = new PublishedModelPerformanceRepository(
+      new DrizzleModelPerformancePublicationStore(f.database.db),
+    )
+    expect((await repository.getSnapshot(published.snapshotId)).snapshotId).toBe(
+      published.snapshotId,
+    )
+    expect(await repository.currentSnapshotId()).toBe(published.snapshotId)
+    const server = createServerContainer(
+      {
+        DATABASE_URL: 'postgresql://postgres@localhost:5433/postgres?sslmode=disable',
+        NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: 'pk_test_fixture',
+        CLERK_SECRET_KEY: 'sk_test_fixture',
+      },
+      { database: f.database.db, log: () => undefined },
+    )
+    expect(
+      (await server.catalog!.getCurrentCatalog.execute()).data?.modelPerformanceSnapshotId,
+    ).toBe(published.snapshotId)
+    expect((await server.modelPerformance.getSnapshot(published.snapshotId)).snapshotId).toBe(
+      published.snapshotId,
+    )
+    await service().withdraw(context, {
+      sourceId,
+      publicationId: published.id,
+      expectedHead: { publicationId: published.id, generation: 1 },
+      replacementPublicationId: null,
+      reason: '성능 원문을 확인한다',
+    })
+    expect(await repository.currentSnapshotId()).toBeNull()
+    expect(
+      (await server.catalog!.getCurrentCatalog.execute()).data?.modelPerformanceSnapshotId,
+    ).toBeNull()
+    const status = await callRoute(handlers.status, f.request(path + '/status'), params)
+    expect(status.headers.get('cache-control')).toContain('no-store')
+    expect(status.body).toMatchObject({
+      snapshotId: published.snapshotId,
+      current: false,
+      withdrawal: { reason: '성능 원문을 확인한다' },
+    })
+    expect((await callRoute(handlers.snapshot, f.request(path), params)).body).toEqual(data.body)
   })
 
   it('검토 뒤 후보가 추가되면 기존 검증 해시로 발행하지 않는다', async () => {
@@ -1067,6 +1159,32 @@ describe('성능 후보의 명시적 검토·원자 발행·철회', () => {
       source: { scope },
       models: [{ modelAliasId: alias.id, scores: payload.scores }],
     })
+    const reading = createModelPerformanceReadRoutes({ ...f.deps, review: service() }),
+      snapshotPath = `/api/model-performance/snapshots/${published.snapshotId}`,
+      snapshotParams = { snapshotId: published.snapshotId }
+    const read = await callRoute(reading.snapshot, f.request(snapshotPath), snapshotParams)
+    expect(read.status).toBe(200)
+    expect(read.headers.get('cache-control')).toBe('private, no-store')
+    expect(
+      (await callRoute(reading.current, f.request('/api/model-performance/current'))).body,
+    ).toMatchObject({ scope: { kind: 'public' }, heads: [] })
+    expect(
+      (
+        await callRoute(
+          reading.organizationCurrent,
+          f.request(`/api/organizations/${ORG_ID}/model-performance/current`),
+          { organizationId: ORG_ID },
+        )
+      ).body,
+    ).toMatchObject({ heads: [{ snapshotId: published.snapshotId }] })
+    f.setActor({ kind: 'anonymous' })
+    expect(
+      (await callRoute(reading.snapshot, f.request(snapshotPath), snapshotParams)).status,
+    ).toBe(401)
+    expect(
+      (await callRoute(reading.status, f.request(snapshotPath + '/status'), snapshotParams)).status,
+    ).toBe(401)
+    f.setActor(orgContext.actor)
     await expect(
       f.database.client.query('update catalog_sources set model_mapping_alias_ids=$1 where id=$2', [
         [origin.modelAliasId],

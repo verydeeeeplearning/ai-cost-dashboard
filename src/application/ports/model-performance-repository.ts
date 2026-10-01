@@ -1,6 +1,6 @@
 import type { ModelPerformanceSnapshot } from '@/application/reference-data/model-performance-snapshot'
 
-/** 공개 모델 성능 스냅숏을 조회한다. 조회한 스냅숏은 변경하지 않는다. */
+/** 현재 권한으로 성능 스냅숏을 조회한다. 조직 권한을 다시 검사하고, 불변 내용을 보존한다. */
 export interface ModelPerformanceRepository {
   /**
    * snapshotId가 없으면, 최신 스냅숏이다. 스냅숏이 없으면, MODEL_PERFORMANCE_SNAPSHOT_NOT_FOUND, 형식이 잘못되었으면,

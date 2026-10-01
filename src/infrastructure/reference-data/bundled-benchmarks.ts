@@ -86,6 +86,16 @@ export function loadLatestModelPerformanceDocument(): Promise<unknown> {
   return MODEL_PERFORMANCE_LOADERS[LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID]!()
 }
 
+/** 지정한 번들만 조회한다. 없는 ID는 최신 파일로 대체하지 않는다. */
+export async function loadBundledModelPerformanceDocument(
+  snapshotId: string,
+): Promise<unknown | null> {
+  const loader = Object.hasOwn(MODEL_PERFORMANCE_LOADERS, snapshotId)
+    ? MODEL_PERFORMANCE_LOADERS[snapshotId]
+    : undefined
+  return loader === undefined ? null : loader()
+}
+
 /** 번들 모델 성능 저장소를 만든다. 스냅숏(약 15KB)은 모델 성능 화면에서 처음 조회할 때 불러온다. */
 export function createBundledModelPerformanceRepository(): JsonModelPerformanceRepository {
   return new JsonModelPerformanceRepository(

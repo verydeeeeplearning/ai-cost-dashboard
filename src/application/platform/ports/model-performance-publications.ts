@@ -5,6 +5,12 @@ export interface ModelPerformanceHead {
   readonly generation: number
 }
 
+export interface CurrentModelPerformanceHead extends ModelPerformanceHead {
+  readonly sourceId: string
+  readonly connectorType: string
+  readonly snapshotId: string | null
+}
+
 export interface ModelPerformancePublication {
   readonly id: string
   readonly snapshotId: string
@@ -30,6 +36,10 @@ export interface ModelPerformancePublication {
 
 /** 성능 전용 저장 경계다. 가격·계약 릴리스의 현재 포인터를 사용하지 않는다. */
 export interface ModelPerformancePublicationStore {
+  locate(
+    snapshotId: string,
+  ): Promise<{ readonly publicationId: string; readonly scope: ReferenceScope } | null>
+  currentHeads(scope: ReferenceScope): Promise<readonly CurrentModelPerformanceHead[]>
   head(
     scope: ReferenceScope,
     sourceId: string,

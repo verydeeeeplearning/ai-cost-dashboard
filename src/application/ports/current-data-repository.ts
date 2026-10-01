@@ -2,7 +2,7 @@
 export interface CompanionDataIds {
   readonly benchmarkSnapshotId: string
   readonly gpuPriceCatalogId: string
-  readonly modelPerformanceSnapshotId: string
+  readonly modelPerformanceSnapshotId: string | null
 }
 
 /** 새 견적이 사용하는 현재 자료 묶음의 ID다. */

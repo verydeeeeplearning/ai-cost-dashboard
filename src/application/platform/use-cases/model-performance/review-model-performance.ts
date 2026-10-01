@@ -38,6 +38,32 @@ interface Dependencies {
 export class ModelPerformanceReview {
   constructor(private readonly dependencies: Dependencies) {}
 
+  locate(snapshotId: string) {
+    return this.dependencies.unitOfWork.run((tx) => tx.modelPerformance.locate(snapshotId))
+  }
+
+  async readSnapshot(context: RequestContext, snapshotId: string) {
+    return this.dependencies.unitOfWork.run(async (tx) => {
+      const found = await tx.modelPerformance.locate(snapshotId)
+      if (found === null) return null
+      await this.access(tx, context, found.scope, 'read')
+      const publication = await tx.modelPerformance.find(found.scope, found.publicationId)
+      if (publication === null) throw new PlatformError('INTEGRITY_VIOLATION')
+      const head = await tx.modelPerformance.head(found.scope, publication.sourceId)
+      return {
+        publication,
+        current: head?.publicationId === publication.id && publication.withdrawal === null,
+      }
+    })
+  }
+
+  async current(context: RequestContext, scope: ReferenceScope) {
+    return this.dependencies.unitOfWork.run(async (tx) => {
+      await this.access(tx, context, scope, 'read')
+      return tx.modelPerformance.currentHeads(scope)
+    })
+  }
+
   private async access(
     tx: CatalogTransactionalPorts,
     context: RequestContext,

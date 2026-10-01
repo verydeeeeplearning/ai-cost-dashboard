@@ -81,6 +81,8 @@ import {
 import type { CatalogTransactionalPorts } from '@/application/platform/ports/unit-of-work'
 import { createModelPerformanceManagementRoutes } from './model-performance-management-api'
 import { CandidateModelPerformanceCompiler } from '@/infrastructure/publication/model-performance-compiler'
+import { createModelPerformanceReadRoutes } from './model-performance-api'
+import { ModelPerformanceReview } from '@/application/platform/use-cases/model-performance/review-model-performance'
 
 let publishedCatalogRoutes: ReturnType<typeof createPublishedCatalogRoutes> | null = null
 export function publishedCatalogRoute(id: 'P1' | 'P2' | 'P14' | 'P15' | 'P16'): RouteHandler {
@@ -286,6 +288,24 @@ function identityDependencies() {
 }
 
 let catalogRoutes: ReturnType<typeof createCatalogManagementRoutes> | null = null
+let modelPerformanceReadRoutes: ReturnType<typeof createModelPerformanceReadRoutes> | null = null
+export function modelPerformanceReadRoute(
+  id: keyof ReturnType<typeof createModelPerformanceReadRoutes>,
+): RouteHandler {
+  return (request, context) => {
+    if (modelPerformanceReadRoutes === null) {
+      const deps = catalogDependencies()
+      modelPerformanceReadRoutes = createModelPerformanceReadRoutes({
+        ...deps,
+        review: new ModelPerformanceReview({
+          ...deps,
+          compiler: new CandidateModelPerformanceCompiler(),
+        }),
+      })
+    }
+    return modelPerformanceReadRoutes[id](request, context)
+  }
+}
 let modelPerformanceManagementRoutes: ReturnType<
   typeof createModelPerformanceManagementRoutes
 > | null = null

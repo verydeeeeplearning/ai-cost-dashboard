@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import type { ModelPerformanceSettings } from '@/application/dtos/model-performance-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { CompareModelPerformance } from '@/application/use-cases/compare-model-performance'
@@ -38,6 +38,7 @@ function setup(
   options: {
     readonly initialState?: Partial<ModelsScreenState>
     readonly loader?: ScatterChartLoader
+    readonly currentSnapshotId?: () => Promise<string | null>
   } = {},
 ) {
   const useCase = new CompareModelPerformance({
@@ -56,6 +57,9 @@ function setup(
     <ModelPerformanceScreen
       initialScenario={syntheticScenario()}
       services={{
+        ...(options.currentSnapshotId === undefined
+          ? {}
+          : { currentSnapshotId: options.currentSnapshotId }),
         compareModelPerformance: (input, settings) => {
           calls.push(settings)
           return useCase.execute(input, settings)
@@ -83,6 +87,29 @@ function rowNames(element: HTMLElement): string[] {
 }
 
 describe('ModelPerformanceScreen', () => {
+  it('현재 성능이 철회돼 없으면 이전 표시를 유지하고 다른 성능으로 자동 변경하지 않는다', async () => {
+    const { calls, scenarios } = setup({ currentSnapshotId: async () => null })
+    await table()
+    expect(
+      await screen.findByText('현재 발행 성능이 없다. 화면은 이전에 조회한 자료를 표시한다.'),
+    ).toBeVisible()
+    expect(screen.queryByRole('button', { name: '새 성능 자료 조회' })).toBeNull()
+    expect(calls).toHaveLength(1)
+    expect(scenarios).toEqual([])
+  })
+  it('성능 변경은 알림과 명시적 조회로만 반영하고 가격·조합 입력을 자동 변경하지 않는다', async () => {
+    const latest = vi.fn(async () => 'epoch-2026-10-01')
+    const { user, calls, scenarios } = setup({ currentSnapshotId: latest })
+    await table()
+    const button = await screen.findByRole('button', { name: '새 성능 자료 조회' })
+    expect(calls.some((row) => row.snapshotId === 'epoch-2026-10-01')).toBe(false)
+    expect(scenarios).toEqual([])
+    await user.click(button)
+    await waitFor(() =>
+      expect(calls.some((row) => row.snapshotId === 'epoch-2026-10-01')).toBe(true),
+    )
+    expect(scenarios).toEqual([])
+  })
   it('비교 조건, 결론 문장, 지수 순서의 표, 그래프 설정을 표시한다', async () => {
     // Act
     const { chart } = setup()
@@ -116,8 +143,16 @@ describe('ModelPerformanceScreen', () => {
         'Gamma',
       ]),
     )
-    expect(calls.at(-1)).toEqual({ workloadId: 'analysis', metric: 'gpqa_diamond' })
-    expect(states.at(-1)?.settings).toEqual({ workloadId: 'analysis', metric: 'gpqa_diamond' })
+    expect(calls.at(-1)).toEqual({
+      workloadId: 'analysis',
+      metric: 'gpqa_diamond',
+      snapshotId: 'epoch-2026-09-30',
+    })
+    expect(states.at(-1)?.settings).toEqual({
+      workloadId: 'analysis',
+      metric: 'gpqa_diamond',
+      snapshotId: 'epoch-2026-09-30',
+    })
     expect(screen.getByText('성능 자료 없음 2개')).toBeVisible()
     expect(screen.getByText('Beta: 선택한 지표의 점수가 없다')).toBeInTheDocument()
   })

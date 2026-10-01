@@ -29,6 +29,7 @@ function Probe({ load }: { readonly load: () => Promise<CurrentDataBundleDto> })
   return (
     <div>
       <span data-testid="latest">{watch.latest?.priceReleaseId ?? ''}</span>
+      <span data-testid="performance">{watch.latest?.modelPerformanceSnapshotId ?? '없음'}</span>
       <span data-testid="changed">{String(watch.changed)}</span>
       <button type="button" onClick={watch.acknowledge}>
         확인
@@ -54,6 +55,34 @@ afterEach(() => {
 })
 
 describe('현재 자료 감시(2D 6-2)', () => {
+  it('가격 ID가 같고 성능만 바뀌어도 알리며 늦게 도착한 이전 조회로 되돌리지 않는다', async () => {
+    let resolveOld!: (value: CurrentDataBundleDto) => void
+    const old = new Promise<CurrentDataBundleDto>((resolve) => {
+      resolveOld = resolve
+    })
+    const load = vi
+      .fn<() => Promise<CurrentDataBundleDto>>()
+      .mockResolvedValueOnce(bundle('release-1'))
+      .mockReturnValueOnce(old)
+      .mockResolvedValueOnce({
+        ...bundle('release-1'),
+        modelPerformanceSnapshotId: 'mperf-epoch-new',
+      })
+    render(<Probe load={load} />)
+    await waitFor(() =>
+      expect(screen.getByTestId('performance')).toHaveTextContent('epoch-2026-09-30'),
+    )
+    fireEvent.focus(window)
+    fireEvent.focus(window)
+    await waitFor(() =>
+      expect(screen.getByTestId('performance')).toHaveTextContent('mperf-epoch-new'),
+    )
+    await act(async () =>
+      resolveOld({ ...bundle('release-1'), modelPerformanceSnapshotId: 'mperf-epoch-old' }),
+    )
+    expect(screen.getByTestId('performance')).toHaveTextContent('mperf-epoch-new')
+    expect(screen.getByTestId('changed')).toHaveTextContent('true')
+  })
   it('처음 조회한 현재 자료를 기준으로 삼고, 표지를 표시하지 않는다', async () => {
     // Arrange
     const load = sequence('release-1')

@@ -12,6 +12,7 @@ export type { ModelPerformanceMetricId }
 
 /** 모델 성능 비교 화면의 조작 값이다. 없으면, 첫 업무와 ECI를 사용하고, 모든 모델을 비교한다. */
 export interface ModelPerformanceSettings {
+  readonly snapshotId?: string
   readonly workloadId?: string
   readonly metric?: ModelPerformanceMetricId
   /** 가중치 공개 조건이다. 지정하면 조건을 만족하는 모델만 비교한다. */

@@ -16,6 +16,7 @@ import {
 import { container, MODELS_PARAM, screenQuery } from '../app-services'
 
 const services: ModelPerformanceServices = {
+  currentSnapshotId: (source) => container.currentModelPerformance(source),
   compareModelPerformance: (input, settings) =>
     container.compareModelPerformance.execute(input, settings),
 }

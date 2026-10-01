@@ -28,4 +28,12 @@ expectedHead는 최초 발행 전에는 null이며, 이후에는 publicationId(n
 
 발행·철회·후보 상태·감사는 같은 트랜잭션으로 저장한다. 최초 발행을 철회하고 대체 자료가 없으면, 현재 포인터는 명시적인 null로 전환하고 generation을 증가시킨다. 과거 원문과 가격/계약 포인터는 보존한다. 동일 내용 재확인은 새 성능 발행을 생성하지 않는다. 공개 발행은 catalog.publish, 조직 관리는 contract.manage, 조직 조회는 project.read를 요구하며, 멱등 재전송도 현재 권한을 다시 확인한다.
 
-이 경로들은 로컬 구현 상태이며 운영 활성화는 별도 승인한다. 지정 스냅숏 조회와 현재 자료 DTO는 DW2-5, 관리 화면은 DW2-7에서 연결한다. 본문·응답에 출처 키를 포함하지 않는다.
+이 경로들은 로컬 구현 상태이며 운영 활성화는 별도 승인한다. 본문·응답에 출처 키를 포함하지 않는다. 관리 화면과 일일 수집의 전체 흐름은 DW2-7에서 연결한다.
+
+## 지정 성능과 현재 정보를 조회한다
+
+`GET /api/model-performance/snapshots/{snapshotId}`는 불변 원문이다. 공개 Epoch는 장기 immutable 캐시이고, 조직 자료는 실제 발행 scope와 현재 project.read를 확인하여 no-store로 반환한다. `GET /api/model-performance/snapshots/{snapshotId}/status`는 현재/철회 상태이며, 공개 자료도 캐시하지 않는다. 철회한 과거 원문은 그대로 조회할 수 있다.
+
+공개 현재 포인터 목록은 `/api/model-performance/current`, 조직 목록은 `/api/organizations/{organizationId}/model-performance/current`다. 공개 A2의 기본 성능은 최초 발행한 공개 Epoch 출처의 현재 ID이고, 그 head가 null이면 null을 유지한다. 다른 출처나 번들 최신값으로 자동 대체하지 않는다. 첫 성능 발행 전에는 기존 공개 번들 조회를 유지한다.
+
+HTTP reader는 권한/상태를 매번 확인하고, 공개 불변 내용만 최대 32개 보관한다. 조직 값은 요청마다 다시 읽고, 공개 캐시와 혼합하지 않는다. 비교 화면은 조회한 성능 ID를 탐색 설정과 주소에 고정하고, 새 자료 버튼을 선택할 때만 변경한다. 이 조회는 견적 입력·가격·저장 개정·승인 예산을 변경하지 않는다.

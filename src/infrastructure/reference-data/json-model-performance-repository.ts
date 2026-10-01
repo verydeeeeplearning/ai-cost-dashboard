@@ -60,6 +60,14 @@ async function readSnapshot(
       `모델 성능 스냅숏 파일을 불러오지 못했다: ${snapshotId}`,
     )
   }
+  return parseModelPerformanceSnapshot(snapshotId, content)
+}
+
+/** JSON·DB·HTTP는 같은 형식·ID·정규 내용 해시를 검증한다. */
+export async function parseModelPerformanceSnapshot(
+  snapshotId: string,
+  content: unknown,
+): Promise<ModelPerformanceSnapshot> {
   const parsed = modelPerformanceSnapshotSchema.safeParse(content)
   if (!parsed.success) {
     throw new ApplicationError(

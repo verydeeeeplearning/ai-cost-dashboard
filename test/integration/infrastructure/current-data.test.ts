@@ -73,6 +73,15 @@ describe('현재 자료 묶음 어댑터(2D 6-1)', () => {
     expect(paths).toEqual(['/api/catalog/current'])
   })
 
+  it('성능 현재 포인터의 명시적인 null은 번들 최신 성능으로 대체하지 않는다', async () => {
+    const current = { ...PUBLISHED, modelPerformanceSnapshotId: null }
+    const fetchJson = answering(200, { releaseId: current.priceReleaseId, data: current })
+    expect(await new HttpCurrentDataRepository(fetchJson).getCurrent()).toEqual(current)
+    expect(
+      await createContainer({ catalogMode: 'http', fetchJson }).resolveCurrentDataBundle.execute(),
+    ).toMatchObject({ modelPerformanceSnapshotId: null, source: 'published', fallbackReason: null })
+  })
+
   it.each([
     ['조회 실패 상태', answering(503, { code: 'STORAGE_UNAVAILABLE' })],
     ['묶음이 없는 이전 응답', answering(200, { releaseId: PUBLISHED.priceReleaseId })],

@@ -56,6 +56,10 @@ import {
 } from '@/infrastructure/reference-data/current-data'
 import { JsonModelCatalogRepository } from '@/infrastructure/reference-data/json-model-catalog-repository'
 import { JsonReferenceDataRepository } from '@/infrastructure/reference-data/json-reference-data-repository'
+import { HttpModelPerformanceRepository } from '@/infrastructure/reference-data/http-model-performance-repository'
+import type { ModelPerformanceSource } from '@/application/reference-data/model-performance-snapshot'
+import { ApplicationError } from '@/application/errors'
+import { LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID } from '@/infrastructure/reference-data/bundled-benchmarks'
 import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
 import {
   loadModelSampleCatalog,
@@ -64,6 +68,7 @@ import {
 
 /** 화면이 사용하는 유스케이스와 어댑터다. */
 export interface Container {
+  readonly currentModelPerformance: (source: ModelPerformanceSource) => Promise<string | null>
   /** 공개 환율 개정 조회다(2C 6-4). 기준정보를 HTTP로 읽는 배포만 제공하고, 번들 배포는 null이다. */
   readonly exchangeRates: HttpExchangeRateReader | null
   readonly createDefaultScenario: CreateDefaultScenario
@@ -151,12 +156,24 @@ export function createContainer(options: ContainerOptions = {}): Container {
     httpCurrent === null
       ? bundledPrices
       : new HttpGpuPriceCatalogRepository(fetchJson, httpCurrent, bundledPrices)
-  const performance = createBundledModelPerformanceRepository()
+  const bundledPerformance = createBundledModelPerformanceRepository()
+  const httpPerformance =
+    httpCurrent === null ? null : new HttpModelPerformanceRepository(fetchJson, httpCurrent)
+  const performance = httpPerformance ?? bundledPerformance
   const bundledCurrent = new BundledCurrentData(bundledReleases, new BundledCompanionData())
   const scenarios = new LocalStorageScenarioRepository(
     options.storage ?? (() => globalThis.localStorage),
   )
   return Object.freeze({
+    currentModelPerformance: async (source: ModelPerformanceSource) => {
+      if (httpPerformance !== null) return httpPerformance.currentSnapshotId(source)
+      if (source.scope?.kind === 'organization')
+        throw new ApplicationError(
+          'MODEL_PERFORMANCE_SNAPSHOT_NOT_FOUND',
+          '조직 성능은 발행 조회가 필요하다.',
+        )
+      return LATEST_MODEL_PERFORMANCE_SNAPSHOT_ID
+    },
     exchangeRates: httpCurrent === null ? null : new HttpExchangeRateReader(fetchJson),
     createDefaultScenario: new CreateDefaultScenario({ referenceData }),
     switchWorkloadSet: new SwitchWorkloadSet({ referenceData }),
@@ -207,7 +224,7 @@ export function createContainer(options: ContainerOptions = {}): Container {
         referenceData: bundledReleases,
         benchmarks: bundledBenchmarks,
         gpuPrices: bundledPrices,
-        modelPerformance: performance,
+        modelPerformance: bundledPerformance,
       },
     }),
     applyHardwareOption: new ApplyHardwareOption({ ...dependencies, prices }),

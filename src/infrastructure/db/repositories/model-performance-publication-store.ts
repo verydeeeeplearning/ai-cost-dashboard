@@ -43,6 +43,47 @@ interface PublicationRow {
 export class DrizzleModelPerformancePublicationStore implements ModelPerformancePublicationStore {
   constructor(private readonly database: PlatformDatabase) {}
 
+  async locate(snapshotId: string) {
+    const result = await this.database.execute(
+      sql`select id,organization_id from model_performance_publications where snapshot_id=${snapshotId}`,
+    )
+    if (result.rows.length > 1) throw new PlatformError('INTEGRITY_VIOLATION')
+    const row = result.rows[0] as { id: string; organization_id: string | null } | undefined
+    if (row === undefined) return null
+    return {
+      publicationId: row.id,
+      scope:
+        row.organization_id === null
+          ? { kind: 'public' as const }
+          : { kind: 'organization' as const, organizationId: row.organization_id },
+    }
+  }
+
+  async currentHeads(scope: ReferenceScope) {
+    const result = await this.database
+      .execute(sql`select h.source_id,s.connector_type,h.current_publication_id,h.generation,p.snapshot_id
+      from model_performance_heads h join catalog_sources s on s.id=h.source_id and s.scope_key=h.scope_key
+      left join model_performance_publications p on p.id=h.current_publication_id
+      where h.scope_key=${scopeKey(scope)}
+      order by (select min(first.published_at) from model_performance_publications first where first.scope_key=h.scope_key and first.source_id=h.source_id),h.source_id`)
+    return result.rows.map((value) => {
+      const row = value as {
+        source_id: string
+        connector_type: string
+        current_publication_id: string | null
+        generation: number
+        snapshot_id: string | null
+      }
+      return {
+        sourceId: row.source_id,
+        connectorType: row.connector_type,
+        publicationId: row.current_publication_id,
+        generation: Number(row.generation),
+        snapshotId: row.snapshot_id,
+      }
+    })
+  }
+
   async head(
     scope: ReferenceScope,
     sourceId: string,

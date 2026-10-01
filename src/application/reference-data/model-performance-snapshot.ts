@@ -92,6 +92,8 @@ export interface ModelPerformanceExclusion {
 
 /** 성능 자료의 출처다. 화면은 citation과 license로 출처 표시 의무(CC BY 4.0)를 이행한다. */
 export interface ModelPerformanceSource {
+  readonly current?: boolean
+  readonly withdrawal?: { readonly reason: string; readonly withdrawnAt: string }
   readonly key?: string
   readonly sourceId?: string
   readonly scope?: ReferenceScope

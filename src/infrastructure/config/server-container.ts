@@ -35,9 +35,15 @@ import { ReleaseBenchmarkRepository } from '@/infrastructure/reference-data/rele
 import { ReleaseGpuPriceCatalogs } from '@/infrastructure/reference-data/release-gpu-price-catalogs'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
+import type { ModelPerformanceRepository } from '@/application/ports/model-performance-repository'
+import { createBundledModelPerformanceRepository } from '@/infrastructure/reference-data/bundled-benchmarks'
+import { PublishedModelPerformanceRepository } from '@/infrastructure/reference-data/published-model-performance-repository'
+import { DrizzleModelPerformancePublicationStore } from '@/infrastructure/db/repositories/model-performance-publication-store'
+import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
 
 /** 서버의 유스케이스와 Route Handler 공통 처리 함수의 의존성이다. */
 export interface ServerContainer {
+  readonly modelPerformance: ModelPerformanceRepository
   readonly config: PlatformConfig
   readonly routes: RouteDependencies
   readonly getPlatformHealth: GetPlatformHealth
@@ -107,6 +113,12 @@ export function createServerContainer(
   const config = parsed.ok ? parsed.config : UNCONFIGURED
   const executor = config.database === null ? null : (options.database ?? connect(config))
   const repositories = selectCatalogRepositories(executor)
+  const publishedModelPerformance =
+    repositories === null
+      ? null
+      : new PublishedModelPerformanceRepository(
+          new DrizzleModelPerformancePublicationStore(executor as PlatformDatabase),
+        )
   const releaseBenchmarks =
     repositories === null
       ? null
@@ -132,6 +144,7 @@ export function createServerContainer(
             companions: new BundledCompanionData(
               () => releaseBenchmarks!.latestSnapshotId(),
               () => releaseGpuPrices!.latestCatalogId(),
+              () => publishedModelPerformance!.currentSnapshotId(),
             ),
           }),
           getCatalogRelease: new GetCatalogRelease(repositories),
@@ -148,6 +161,7 @@ export function createServerContainer(
     hardware,
     releaseBenchmarks,
     releaseGpuPrices,
+    modelPerformance: publishedModelPerformance ?? createBundledModelPerformanceRepository(),
     organizationCatalog: (organizationId: string, actorUserId: string) =>
       selectCatalogRepositories(executor, {
         kind: 'organization',

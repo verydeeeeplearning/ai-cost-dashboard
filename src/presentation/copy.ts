@@ -1904,6 +1904,12 @@ export const COPY = {
     termsLabel: '용어',
   },
   modelsPage: {
+    refreshPerformance: '새 성능 자료 조회',
+    newPerformance:
+      '새 성능 자료가 있다. 조회하면 성능 근거만 변경하며, 가격과 조합 입력은 유지한다.',
+    noCurrentPerformance: '현재 발행 성능이 없다. 화면은 이전에 조회한 자료를 표시한다.',
+    withdrawnPerformance: (reason: string) =>
+      `철회한 성능 자료다. 과거 근거로 표시한다. 사유: ${reason}`,
     title: '모델 성능 비교',
     description:
       '업무의 요청당 입력·출력 토큰으로 모델의 혼합 단가를 계산하고, 공개 벤치마크 지수와 함께 비교한다. 선택한 모델을 사용하는 API 대안을 업무별 조합에 적용할 수 있다.',
