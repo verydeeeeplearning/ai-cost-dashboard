@@ -40,7 +40,7 @@ export function BudgetPageClient({
     ),
     [selectedRun, setSelectedRun] = useState<string | null>(null)
   const [version, setVersion] = useState(0)
-  const target = JSON.stringify([ownerId, projectId, selectedBaseline, selectedRun])
+  const target = JSON.stringify([ownerId, projectId, selectedBaseline, selectedRun, version])
   const activeTarget = useRef<string | undefined>(undefined)
   useEffect(() => {
     activeTarget.current = target

@@ -26,6 +26,12 @@ test('부분 입력의 검토 홈은 비용 없이 6개 메뉴·계속 검토·�
   await example.close()
   await page.getByRole('link', { name: '업무·조건에서 계속 검토', exact: true }).click()
   await expect(page.getByRole('textbox', { name: /년차 직원 수/ }).first()).toHaveValue('123')
+  await page.reload()
+  await expect(page.getByRole('combobox', { name: '견적 방식', exact: true })).toHaveValue('')
+  await page.getByRole('combobox', { name: '견적 방식', exact: true }).selectOption('enterprise')
+  await expect(page.getByRole('textbox', { name: /년차 직원 수/ }).first()).toHaveValue('')
+  await expect(page.getByRole('combobox', { name: /기준자료 대안 선택$/ })).toHaveValue('')
+  expect(new URL(page.url()).searchParams.has('s')).toBe(false)
 })
 
 test('업무 하나의 수요만 입력한 초안은 선택·기준 없이 전체 모델 후보와 참고 비용을 비교한다', async ({

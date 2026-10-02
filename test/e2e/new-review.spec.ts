@@ -22,6 +22,7 @@ test('검토 홈에서 수요·API 적용·최초 기준·비용·브라우저 �
   expect(new URL(page.url()).searchParams.has('s')).toBe(false)
   await page.getByRole('link', { name: '업무·조건', exact: true }).click()
   const work = page.getByRole('combobox', { name: '대상 업무', exact: true })
+  await expect(work).toBeVisible()
   const ids = await work
     .locator('option')
     .evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value))

@@ -24,6 +24,7 @@ import {
 import { PlatformPageGate } from '@/app/platform-page-gate'
 
 interface ScenarioData {
+  readonly target: string
   readonly ownerId: string
   readonly project: ProjectDto
   readonly scenario: ScenarioDto
@@ -53,7 +54,7 @@ export function ScenarioPageClient({
     readonly baseline: ProjectDto['currentBaseline']
     readonly calculation: CalculationRunDto | null
   } | null>(null)
-  const target = JSON.stringify([ownerId, projectId, scenarioId, selectedRevisionId])
+  const target = JSON.stringify([ownerId, projectId, scenarioId, selectedRevisionId, refresh])
   const activeTarget = useRef<string | undefined>(undefined)
   useEffect(() => {
     activeTarget.current = target
@@ -91,7 +92,7 @@ export function ScenarioPageClient({
           ? await context.api.request<CalculationRunDto>(`/api/calculations/${runId}`)
           : null
         if (active) {
-          setData({ ownerId, project, scenario, revision, revisions, calculation, targets })
+          setData({ target, ownerId, project, scenario, revision, revisions, calculation, targets })
           setError(null)
           selectPlatformOrganization(project.organizationId)
         }
@@ -102,7 +103,7 @@ export function ScenarioPageClient({
     return () => {
       active = false
     }
-  }, [context.api, projectId, scenarioId, selectedRevisionId, ownerId, refresh])
+  }, [context.api, projectId, scenarioId, selectedRevisionId, ownerId, refresh, target])
   const organization = context.me?.organizations.find(
     (item) => item.id === data?.project.organizationId,
   )
@@ -115,6 +116,7 @@ export function ScenarioPageClient({
       error={error ?? context.error}
       loading={
         data === null ||
+        data.target !== target ||
         data.ownerId !== ownerId ||
         data.scenario.id !== scenarioId ||
         (selectedRevisionId !== undefined && data.revision.id !== selectedRevisionId)

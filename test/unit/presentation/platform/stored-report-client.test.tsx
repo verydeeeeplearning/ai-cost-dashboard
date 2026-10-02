@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { StoredReportClient } from '@/app/calculations/[runId]/report/stored-report-client'
 import { BudgetPageClient } from '@/app/projects/[projectId]/budget/budget-page-client'
+import { ScenarioPageClient } from '@/app/projects/[projectId]/scenarios/[scenarioId]/scenario-page-client'
 import { PlatformApiError } from '@/infrastructure/api-client/platform-api-client'
 import { platformProjectViews } from '../../../support/platform-project-views'
 import { platformBudgetViews } from '../../../support/platform-budget-views'
@@ -31,6 +32,7 @@ vi.mock('@/app/use-platform-organization', () => ({
     },
   }),
 }))
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }))
 beforeEach(() => {
   hooks.request.mockReset()
   hooks.ownerId = 'owner'
@@ -46,6 +48,73 @@ async function fixture() {
 }
 
 describe('고정 실행의 예산 승인', () => {
+  it.each(['고정 보고', '시나리오'] as const)(
+    '%s도 승인 충돌 뒤 지연 재조회에서 이전 승인 행동을 숨긴다',
+    async (screenName) => {
+      const f = await platformProjectViews()
+      hooks.organizationId = f.project.organizationId
+      let projectReads = 0
+      hooks.request.mockImplementation(async (path: string, options?: { method?: string }) => {
+        if (options?.method === 'POST')
+          throw new PlatformApiError(409, {
+            code: 'BASELINE_CONFLICT',
+            message: '기준 예산이 바뀌었다.',
+          })
+        if (path === `/api/projects/${f.project.id}`)
+          return ++projectReads === 1 ? f.project : new Promise(() => {})
+        if (path.endsWith('/report')) return f.storedReport
+        if (path === `/api/scenarios/${f.scenario.id}`)
+          return { ...f.scenario, projectId: f.project.id, latestRevision: { id: f.revision.id } }
+        if (path.includes('/revisions?')) return { items: [f.revision], nextCursor: null }
+        if (path.includes('/revisions/')) return f.revision
+        if (path.startsWith('/api/projects?')) return { items: [f.project], nextCursor: null }
+        if (path.includes('/public-links')) return { items: [], nextCursor: null }
+        return f.calculation
+      })
+      const user = userEvent.setup()
+      render(
+        screenName === '고정 보고' ? (
+          <StoredReportClient runId={f.run.id} />
+        ) : (
+          <ScenarioPageClient projectId={f.project.id} scenarioId={f.scenario.id} />
+        ),
+      )
+      const buttonName = screenName === '고정 보고' ? '이 실행으로 예산 승인' : '승인 예산으로 승인'
+      if (screenName === '시나리오')
+        await user.click(await screen.findByRole('tab', { name: '계산 기록' }))
+      await user.click(await screen.findByRole('button', { name: buttonName }))
+      await user.type(screen.getByRole('textbox', { name: '사유' }), '검토했다')
+      await user.click(screen.getByRole('button', { name: '승인하기' }))
+      await user.click(await screen.findByRole('button', { name: '현재 승인 확인' }))
+      expect(screen.queryByRole('button', { name: buttonName })).not.toBeInTheDocument()
+    },
+  )
+  it('승인 충돌 뒤 현재 승인을 다시 읽는 동안 이전 실행의 승인 버튼을 숨긴다', async () => {
+    const f = await platformBudgetViews()
+    hooks.organizationId = f.project.organizationId
+    let baselineReads = 0
+    hooks.request.mockImplementation(async (path: string, options?: { method?: string }) => {
+      if (options?.method === 'POST')
+        throw new PlatformApiError(409, {
+          code: 'BASELINE_CONFLICT',
+          message: '다른 사용자가 승인 예산을 먼저 변경했다.',
+        })
+      if (path.endsWith('/budget-baselines'))
+        return ++baselineReads === 1 ? f.baselines : new Promise(() => {})
+      if (path.includes('/comparison')) return f.comparison
+      if (path.includes('/revisions')) return { items: [], nextCursor: null }
+      return f.project
+    })
+    const user = userEvent.setup()
+    render(<BudgetPageClient projectId={f.project.id} />)
+    await user.click(await screen.findByRole('button', { name: '전망을 승인 예산으로 승인' }))
+    await user.type(screen.getByRole('textbox', { name: '사유' }), '검토했다')
+    await user.click(screen.getByRole('button', { name: '승인하기' }))
+    await user.click(await screen.findByRole('button', { name: '현재 승인 확인' }))
+    expect(
+      screen.queryByRole('button', { name: '전망을 승인 예산으로 승인' }),
+    ).not.toBeInTheDocument()
+  })
   it('다른 전망을 조회하는 동안 이전 실행의 승인 버튼을 유지하지 않는다', async () => {
     const f = await platformBudgetViews()
     hooks.organizationId = f.project.organizationId

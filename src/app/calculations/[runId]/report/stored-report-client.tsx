@@ -15,6 +15,7 @@ import { PlatformPageGate } from '@/app/platform-page-gate'
 export function StoredReportClient({ runId }: { readonly runId: string }) {
   const context = usePlatformOrganization()
   const [data, setData] = useState<{
+      readonly target: string
       readonly ownerId: string
       readonly report: StoredReportDto
       readonly project: ProjectDto
@@ -22,7 +23,8 @@ export function StoredReportClient({ runId }: { readonly runId: string }) {
     [error, setError] = useState<string | null>(null),
     [refresh, setRefresh] = useState(0)
   const ownerId = context.me?.user?.id
-  const target = JSON.stringify([ownerId, runId])
+  const identity = JSON.stringify([ownerId, runId])
+  const target = JSON.stringify([identity, refresh])
   const activeTarget = useRef<string | undefined>(undefined)
   const [approval, setApproval] = useState<{
     readonly target: string
@@ -43,7 +45,7 @@ export function StoredReportClient({ runId }: { readonly runId: string }) {
       .then(async (report) => {
         const project = await context.api.request<ProjectDto>(`/api/projects/${report.project.id}`)
         if (active) {
-          setData({ ownerId, report, project })
+          setData({ target, ownerId, report, project })
           setError(null)
         }
       })
@@ -53,7 +55,7 @@ export function StoredReportClient({ runId }: { readonly runId: string }) {
     return () => {
       active = false
     }
-  }, [context.api, runId, ownerId, refresh])
+  }, [context.api, runId, ownerId, refresh, target])
   const canApprove =
     context.me?.organizations
       .find((row) => row.id === data?.project.organizationId)
@@ -68,7 +70,12 @@ export function StoredReportClient({ runId }: { readonly runId: string }) {
       loaded={context.isLoaded}
       signedIn={context.isSignedIn}
       error={error ?? context.error}
-      loading={data?.ownerId !== ownerId || data === null || data.report.run.id !== runId}
+      loading={
+        data?.ownerId !== ownerId ||
+        data === null ||
+        data.report.run.id !== runId ||
+        data.target !== target
+      }
       onRetry={() => {
         setRefresh((value) => value + 1)
         context.reload()
@@ -94,7 +101,7 @@ export function StoredReportClient({ runId }: { readonly runId: string }) {
                 <p>승인하려면 예산 승인자 역할이 필요하다.</p>
               )}
               {approvable ? null : <p>미산정 비용을 확인한 뒤 완전한 실행을 승인한다.</p>}
-              {approved?.target === target ? (
+              {approved?.target === identity ? (
                 <>
                   <p role="status">이 실행을 승인 예산으로 저장했다.</p>
                   <Link href={`/projects/${data.project.id}/budget?baselineId=${approved.id}`}>
@@ -128,7 +135,7 @@ export function StoredReportClient({ runId }: { readonly runId: string }) {
                       },
                     )
                     if (activeTarget.current === target) {
-                      setApproved({ target, id: result.baseline.id })
+                      setApproved({ target: identity, id: result.baseline.id })
                       setRefresh((value) => value + 1)
                     }
                   }}

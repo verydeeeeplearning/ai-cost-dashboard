@@ -38,6 +38,7 @@ test('부분 초안에서 모델·GPU·아시아 가격을 검토하고 최초 �
   expect(new URL(page.url()).searchParams.has('s')).toBe(false)
   await page.getByRole('link', { name: '업무·조건에서 최초 기준 설정', exact: true }).click()
   const work = page.getByRole('combobox', { name: '대상 업무', exact: true })
+  await expect(work).toBeVisible()
   const ids = await work
     .locator('option')
     .evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value))
@@ -64,6 +65,22 @@ test('부분 초안에서 모델·GPU·아시아 가격을 검토하고 최초 �
   await expect(
     page.getByRole('columnheader', { name: new RegExp(`${hosting} GPU · B200`) }),
   ).toBeVisible()
+  await page.reload()
+  const restored = JSON.parse(
+    Buffer.from(new URL(page.url()).searchParams.get('s')!, 'base64url').toString(),
+  ).scenario
+  expect(restored).toEqual(scenario)
+  await page.getByRole('button', { name: '브라우저 저장·불러오기', exact: true }).click()
+  const library = page.getByRole('dialog', { name: '시나리오 저장·불러오기' })
+  await library.getByRole('textbox', { name: '시나리오 이름', exact: true }).fill('GPU 최초 검토안')
+  await library.getByRole('button', { name: '저장', exact: true }).click()
+  await expect(library.getByText("'GPU 최초 검토안' 시나리오를 저장했다.")).toBeVisible()
+  await library.getByRole('button', { name: '닫기', exact: true }).click()
+  await page.getByRole('link', { name: '검토·승인', exact: true }).click()
+  expect(
+    JSON.parse(Buffer.from(new URL(page.url()).searchParams.get('s')!, 'base64url').toString())
+      .scenario,
+  ).toEqual(scenario)
 })
 
 test('전체 GPU 적용에서 전환 지점으로 이동해 같은 업무와 API를 유지하고 임시 조작으로 입력을 바꾸지 않는다', async ({

@@ -178,4 +178,16 @@ test('수요 편집을 먼저 저장한 뒤 개선안을 채택하고 같은 실
   expect(content).toContain(
     `,${document.selected.cumulative.amount},${document.selected.cumulative.currency},`,
   )
+  await page.getByRole('link', { name: '이 예산의 실적 확인', exact: true }).click()
+  await expect(page.getByRole('combobox', { name: '승인 예산', exact: true })).toHaveValue(
+    stringField(baseline, 'id'),
+  )
+  await expect(page.getByRole('combobox', { name: '기간 날짜', exact: true })).toBeDisabled()
+  await expect(
+    page.getByText(
+      '1년차·2년차 같은 예산 기간은 실제 날짜가 아니다. 기간마다 실적과 비교할 시작일과 종료일을 지정한다. 종료일은 포함하지 않는다.',
+    ),
+  ).toBeVisible()
+  await expect(page.getByRole('region', { name: '실적 요약' })).toHaveCount(0)
+  expect(new URL(page.url()).searchParams.get('baselineId')).toBe(stringField(baseline, 'id'))
 })

@@ -21,6 +21,11 @@ import { resultTableFromDocument } from '@/application/platform/calculation/resu
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { d } from '../../../support/values'
 import { priceRevisionInput } from '../../../support/price-revision'
+import { createProjectFakes } from '../../../support/platform-project-fakes'
+import { GetStoredReport } from '@/application/platform/use-cases/calculations/get-stored-report'
+import { ExportStoredRun } from '@/application/platform/use-cases/calculations/export-stored-run'
+import { ApproveBudgetBaseline } from '@/application/platform/use-cases/budgets/approve-budget-baseline'
+import { JsonResultExporter } from '@/infrastructure/export/json-result-exporter'
 import {
   FakeReferenceDataRepository,
   syntheticScenario,
@@ -164,6 +169,41 @@ describe('채택 규칙의 원본 기반 공통 평가', () => {
         ).toContain(`,${expected},USD,`)
       }
     }
+    const f = createProjectFakes(['admin'], fixture)
+    const storedScenario = f.seedScenario()
+    const finalInput = { ...original, adoptedImprovements: batching }
+    const saved = await f.unitOfWork.run(async (tx) =>
+      f.writer.write(
+        f.context,
+        storedScenario,
+        await f.writer.prepare({ input: finalInput }, tx),
+        tx,
+      ),
+    )
+    expect(saved.run.status).toBe('completed')
+    const stored = await new GetStoredReport(f.unitOfWork).execute(f.context, saved.run.id)
+    expect(stored.resultDocument.selected.cumulative.amount).toBe('252')
+    const exporter = new ExportStoredRun({
+      unitOfWork: f.unitOfWork,
+      csv: new CsvResultExporter(),
+      json: new JsonResultExporter(),
+    })
+    expect(JSON.parse((await exporter.execute(f.context, saved.run.id, 'json')).content)).toEqual(
+      stored.resultDocument,
+    )
+    expect((await exporter.execute(f.context, saved.run.id, 'csv')).content).toContain(',252,USD,')
+    const approved = await new ApproveBudgetBaseline(f).execute(
+      f.context,
+      storedScenario.projectId,
+      {
+        runId: saved.run.id,
+        reason: '독립 결합 표본의 동일 실행을 검토했다',
+        expectedCurrentBaselineId: null,
+      },
+    )
+    expect(approved.baseline.run.id).toBe(saved.run.id)
+    expect(approved.baseline.snapshot.cumulative).toBe('252')
+    expect(approved.baseline.snapshot.display.cumulative).toBe('252')
     expect(original).toEqual(before)
   })
   it('같은 선택과 기준도 평가 역할을 구분하고 반복 계산에 문맥 축소를 한 번만 적용한다', async () => {

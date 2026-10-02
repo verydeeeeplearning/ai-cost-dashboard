@@ -58,6 +58,12 @@ test('편집자가 프로젝트와 기본 시나리오를 만들고, 개정 이�
   await page.getByRole('link', { name: '저장한 보고서 보기' }).click()
   await expect(page.getByText(/저장한 결과로 만든 보고서다/)).toBeVisible()
   await expect(page.getByRole('button', { name: /근거/ })).toHaveCount(0)
+  await page
+    .getByRole('navigation', { name: '화면' })
+    .getByRole('link', { name: '프로젝트', exact: true })
+    .click()
+  await expect(page).toHaveURL((url) => url.pathname === '/projects' && url.search === '')
+  await expect(page.getByRole('heading', { name: '프로젝트', exact: true })).toBeVisible()
 })
 
 test('조회자는 새 프로젝트 버튼 대신 권한 안내를 본다', async ({ page }) => {

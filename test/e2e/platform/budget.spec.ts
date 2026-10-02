@@ -9,7 +9,10 @@ import { platformRequest, record, signIn, signOut, stringField } from './platfor
 test.describe.configure({ mode: 'serial' })
 test.setTimeout(180_000)
 let organizationId: string, projectId: string, scenarioId: string, revisionId: string
-test('예산 승인자가 키보드로 승인하고, 변경 전망을 비교해 대체한 뒤 철회한다', async ({ page }) => {
+test('예산 승인자가 키보드로 승인하고, 동시 승인 충돌을 재검토한 뒤 변경 전망으로 대체·철회한다', async ({
+  page,
+  browser,
+}) => {
   await signIn(page, process.env.PLATFORM_TEST_OTHER_EDITOR_EMAIL!)
   const me = await platformRequest(page, 'GET', '/api/me')
   organizationId = randomUUID()
@@ -126,10 +129,49 @@ test('예산 승인자가 키보드로 승인하고, 변경 전망을 비교해 
   await expect(page.getByText(/직원 수/).first()).toBeVisible()
   await page.getByRole('button', { name: '전망을 승인 예산으로 승인' }).click()
   await page.getByRole('textbox', { name: '사유' }).fill('사용량 전망 반영')
+  const adminContext = await browser.newContext({ locale: 'ko-KR' })
+  const admin = await adminContext.newPage()
+  await signIn(admin, process.env.PLATFORM_TEST_OTHER_EDITOR_EMAIL!)
+  const external = await platformRequest(
+    admin,
+    'POST',
+    `/api/projects/${projectId}/budget-baselines`,
+    {
+      runId: stringField(record(saved.body).run, 'id'),
+      reason: '동시에 다른 검토자가 기존 실행을 승인했다',
+      expectedCurrentBaselineId: stringField(record(initial.body).current, 'id'),
+    },
+  )
+  expect(external.status).toBe(201)
+  const externalBaselineId = stringField(record(external.body).baseline, 'id')
+  await adminContext.close()
+  const conflictResponse = page.waitForResponse(
+    (response) =>
+      response.url().endsWith(`/api/projects/${projectId}/budget-baselines`) &&
+      response.request().method() === 'POST',
+  )
+  await page.getByRole('button', { name: '승인하기', exact: true }).click()
+  expect((await conflictResponse).status()).toBe(409)
+  await expect(page.getByRole('dialog').getByRole('alert')).toBeVisible()
+  expect(
+    stringField(
+      record(
+        (await platformRequest(page, 'GET', `/api/projects/${projectId}/budget-baselines`)).body,
+      ).current,
+      'id',
+    ),
+  ).toBe(externalBaselineId)
+  await page
+    .getByRole('dialog')
+    .getByRole('button', { name: '현재 승인 확인', exact: true })
+    .click()
+  await expect(page.getByText('사용량 가정 변경', { exact: true })).toBeVisible()
+  await page.getByRole('button', { name: '전망을 승인 예산으로 승인' }).click()
+  await page.getByRole('textbox', { name: '사유' }).fill('변경된 승인 예산을 다시 확인했다')
   await page.getByRole('button', { name: '승인하기', exact: true }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   await expect(
-    page.getByRole('table', { name: '승인 이력' }).getByText('대체', { exact: true }),
+    page.getByRole('table', { name: '승인 이력' }).getByText('대체', { exact: true }).first(),
   ).toBeVisible()
   await page.getByRole('button', { name: '승인 예산 철회', exact: true }).click()
   await page.getByRole('textbox', { name: '사유' }).fill('도입 일정 변경')
