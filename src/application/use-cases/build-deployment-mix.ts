@@ -64,7 +64,11 @@ export function buildMixView({ model, record, display }: PreparedScenario): MixV
     difference: display.cost(comparison.difference),
     changeRate: toRatioDto(comparison.changeRate),
     comparability: toComparabilityDto(
-      comparabilityOf(model, [selection, baselineSelection], record.inputHash),
+      comparabilityOf(
+        model,
+        [selected.application?.input.selection ?? selection, baselineSelection],
+        record.inputHash,
+      ),
     ),
   })
 }

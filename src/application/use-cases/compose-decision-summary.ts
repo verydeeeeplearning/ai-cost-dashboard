@@ -101,10 +101,20 @@ export function composeSummary({ model, record, display }: PreparedScenario): De
   const { selection, baselineSelection } = model.input
   const selected = evaluateMix(model, selection, 'selected')
   const baseline = evaluateMix(model, baselineSelection, 'baseline')
+  const processingSelection = selected.application?.input.selection ?? selection
+  const impacts = selected.application?.scopes.flatMap(({ impacts }) => impacts) ?? []
+  const originalWorkloadId = (id: string) =>
+    (Object.hasOwn(selected.application?.origins ?? {}, id)
+      ? selected.application?.origins[id]
+      : undefined) ?? id
   const comparison = compareWithBaseline(selected.cumulative, baseline.cumulative)
-  const comparability = comparabilityOf(model, [selection, baselineSelection], record.inputHash)
+  const comparability = comparabilityOf(
+    model,
+    [processingSelection, baselineSelection],
+    record.inputHash,
+  )
   const assessments = assessAssumptions(model, outcomeOf(model))
-  const sensitivity = throughputSensitivityOf(model, assessments)
+  const sensitivity = throughputSensitivityOf(model, assessments, selected)
   const statements = DECISION_QUESTION_TYPES.map((questionType) => {
     const comparesBaseline = questionType !== 'budget'
     const gate = evaluateDecisionGate({
@@ -114,18 +124,31 @@ export function composeSummary({ model, record, display }: PreparedScenario): De
       ],
       comparability: comparesBaseline
         ? comparability
-        : comparabilityOf(model, [selection], record.inputHash),
+        : comparabilityOf(model, [processingSelection], record.inputHash),
       workloadsWithoutQualityCondition: model.workloadsWithoutQualityCondition,
       throughputSensitiveOptions: comparesBaseline
         ? sensitivity.comparisonOptions
         : sensitivity.budgetOptions,
       approximatedThroughputOptions: approximatedOptionsIn(
         model,
-        comparesBaseline ? [selection, baselineSelection] : [selection],
+        comparesBaseline ? [processingSelection, baselineSelection] : [processingSelection],
+        selected.application?.origins,
       ),
-      responseSpeedUnconfirmed: responseSpeedUnconfirmedIn(
-        model,
-        comparesBaseline ? [selection, baselineSelection] : [selection],
+      responseSpeedUnconfirmed: [
+        ...responseSpeedUnconfirmedIn(
+          model,
+          comparesBaseline ? [processingSelection, baselineSelection] : [processingSelection],
+        ),
+        ...impacts.flatMap((impact) =>
+          impact.code === 'RESPONSE_SPEED_UNCONFIRMED'
+            ? [originalWorkloadId(impact.workloadId)]
+            : [],
+        ),
+      ],
+      qualityTierBelowRequired: impacts.flatMap((impact) =>
+        impact.code === 'QUALITY_TIER_BELOW_REQUIRED'
+          ? [originalWorkloadId(impact.workloadId)]
+          : [],
       ),
       seatSubscriptionOptions: optionIdsOfKind(
         model,
@@ -355,13 +378,25 @@ interface ThroughputSensitivity {
 function throughputSensitivityOf(
   model: ScenarioModel,
   assessments: readonly AssumptionAssessment[],
+  selected: MixEvaluation,
 ): ThroughputSensitivity {
+  const selection = selected.application?.input.selection ?? model.input.selection
+  const selectedIds = new Set(Object.values(selection))
+  const options = selected.application?.input.options ?? model.options
   const throughput =
-    model.throughput.source === 'estimated' ? throughputAssessmentOf(assessments) : undefined
+    model.throughput.source === 'estimated' ||
+    options.some(
+      (option) =>
+        selectedIds.has(option.id) &&
+        option.kind === 'gpu' &&
+        option.capacity.throughput?.source === 'estimated',
+    )
+      ? throughputAssessmentOf(assessments)
+      : undefined
   if (throughput === undefined) {
     return { budgetOptions: [], comparisonOptions: [], conditions: [] }
   }
-  const { selection, baselineSelection } = model.input
+  const { baselineSelection } = model.input
   const comparisonOptions = throughput.changesDecision
     ? commonThroughputOptionIds(model, [selection, baselineSelection])
     : []
@@ -419,16 +454,21 @@ function commonThroughputOptionIds(
  * 선택 조합에서 업무 길이와 측정 길이가 다른 곡선으로 GPU 수를 산정하는 하드웨어 대안이다. 대안을 선택한 업무의
  * 곡선만 확인하며, 대안 순서를 따른다.
  */
-function approximatedOptionsIn(model: ScenarioModel, selections: readonly Selection[]): string[] {
+function approximatedOptionsIn(
+  model: ScenarioModel,
+  selections: readonly Selection[],
+  origins: Readonly<Record<string, string>> = {},
+): string[] {
   return model.options
     .filter((option) =>
       selections.some((selection) =>
-        model.workloads.some(({ id }) => {
-          if (option.kind !== 'gpu' || selection[id] !== option.id) {
+        Object.entries(selection).some(([id, optionId]) => {
+          if (option.kind !== 'gpu' || optionId !== option.id) {
             return false
           }
           const { measured } = option.capacity
-          return measured !== undefined && workloadCurveOf(measured, id)?.approximated === true
+          const origin = (Object.hasOwn(origins, id) ? origins[id] : undefined) ?? id
+          return measured !== undefined && workloadCurveOf(measured, origin)?.approximated === true
         }),
       ),
     )

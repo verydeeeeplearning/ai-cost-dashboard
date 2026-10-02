@@ -29,6 +29,8 @@ export interface DecisionGateInput {
   readonly seatSubscriptionOptions: readonly string[]
   /** 가격을 공급업체 견적이나 공개 가격표로 검증하지 않은 기준정보 릴리스의 ID다. */
   readonly unverifiedPriceReleases: readonly string[]
+  /** 채택한 라우팅에서 일부 요청을 원래 요구 등급보다 낮은 모델로 처리하는 업무다. */
+  readonly qualityTierBelowRequired?: readonly string[]
 }
 
 /**
@@ -83,6 +85,10 @@ export function evaluateDecisionGate(input: DecisionGateInput): DecisionGate {
   }
   const conditions = [
     ...reasonIfAny(DECISION_GATE_REASON_CODES.priceUnverified, input.unverifiedPriceReleases),
+    ...reasonIfAny(
+      DECISION_GATE_REASON_CODES.qualityTierBelowRequired,
+      input.qualityTierBelowRequired ?? [],
+    ),
     ...reasonIfAny(
       DECISION_GATE_REASON_CODES.estimatedThroughput,
       input.throughputSensitiveOptions,

@@ -145,7 +145,7 @@ function trialOf(
     evaluation:
       adopted.length === 0
         ? evaluateMixInput(application.input)
-        : evaluateExperimentApplication(application, input.selection),
+        : evaluateExperimentApplication(application, input.selection, input.options),
   }
 }
 

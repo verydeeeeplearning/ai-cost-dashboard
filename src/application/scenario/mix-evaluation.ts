@@ -34,15 +34,28 @@ export function evaluateMix(
   )
   if (experiments.length === 0) return evaluateMixInput(input)
   const application = applyExperiments(input, experiments)
-  return evaluateExperimentApplication(application, selection)
+  return evaluateExperimentApplication(application, selection, input.options)
 }
 
 /** 원본에서 한 번 변환한 정책을 평가한다. 추가 미리보기도 같은 적용 불가 검사를 사용한다. */
 export function evaluateExperimentApplication(
   application: ExperimentApplication,
   selection: Selection,
+  originalOptions: MixInput['options'],
 ): MixEvaluation {
   const { input } = application
+  const measurementMissing = application.scopes
+    .filter(({ kind }) => kind === 'context_reduction')
+    .flatMap(({ applied }) =>
+      applied.flatMap((workloadId) => {
+        const option = originalOptions.find(({ id }) => id === input.selection[workloadId])
+        return option?.kind === 'gpu' &&
+          (option.capacity.measured !== undefined ||
+            option.capacity.throughput?.source === 'measured')
+          ? [`measurements.${workloadId}.changedContext`]
+          : []
+      }),
+    )
   const missing = application.scopes.flatMap((scope) =>
     scope.kind === 'commitment' || scope.kind === 'gpu_operations'
       ? scope.applied.length === 0
@@ -53,8 +66,13 @@ export function evaluateExperimentApplication(
             `adoptedImprovements.${scope.kind}.${(Object.hasOwn(application.origins, workloadId) ? application.origins[workloadId] : undefined) ?? workloadId}`,
         ),
   )
-  if (missing.length > 0) {
-    const cumulative = unknownCost('ADOPTED_IMPROVEMENT_NOT_APPLICABLE', missing)
+  if (missing.length > 0 || measurementMissing.length > 0) {
+    const cumulative = unknownCost(
+      measurementMissing.length > 0
+        ? 'MEASURED_CONTEXT_UNSUPPORTED'
+        : 'ADOPTED_IMPROVEMENT_NOT_APPLICABLE',
+      [...missing, ...measurementMissing],
+    )
     const periods = input.periods.map(({ periodId }) => ({
       periodId,
       options: [],

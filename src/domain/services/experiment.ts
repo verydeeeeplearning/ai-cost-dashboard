@@ -3,6 +3,7 @@ import {
   createSeatOption,
   isHardwareOption,
   readinessOf,
+  workloadCurveOf,
   type DeploymentOption,
   type GpuCapacity,
   type GpuThroughput,
@@ -343,7 +344,9 @@ function skipRuleOf(input: MixInput, target: ApplicabilityTarget): SkipRule {
         if (option.kind !== 'api') {
           return skip(option.kind === 'seat' ? 'seatOption' : 'gpuOption')
         }
-        return option.pricing.cache === undefined ? skip('noCachePricing') : undefined
+        return option.pricing.cache === undefined && option.priceSelection === undefined
+          ? skip('noCachePricing')
+          : undefined
       }
     case 'batch_processing':
       return (workload, option) => {
@@ -356,7 +359,9 @@ function skipRuleOf(input: MixInput, target: ApplicabilityTarget): SkipRule {
         if (option.kind !== 'api') {
           return skip(option.kind === 'seat' ? 'seatOption' : 'gpuOption')
         }
-        return option.pricing.batch === undefined ? skip('noBatchPricing') : undefined
+        return option.pricing.batch === undefined && option.priceSelection === undefined
+          ? skip('noBatchPricing')
+          : undefined
       }
     case 'commitment':
       return (_workload, option) => {
@@ -427,6 +432,27 @@ function applyModelRouting(
   const { input } = state
   const next: MixInput = {
     ...input,
+    options:
+      routed.kind !== 'gpu' || routed.capacity.measured === undefined
+        ? input.options
+        : input.options.map((option) => {
+            if (option.id !== routed.id) return option
+            const measured = routed.capacity.measured!
+            const aliases = pairs.flatMap(({ workload, routedId }) => {
+              const curve = workloadCurveOf(measured, workload.id)
+              return curve === undefined ? [] : [[routedId, curve] as const]
+            })
+            return createGpuOption({
+              ...routed,
+              capacity: {
+                ...routed.capacity,
+                measured: {
+                  ...measured,
+                  workloads: { ...measured.workloads, ...Object.fromEntries(aliases) },
+                },
+              },
+            })
+          }),
     workloads: Object.freeze(
       input.workloads.flatMap((workload) => {
         const routedId = splits.get(workload.id)
@@ -777,7 +803,7 @@ function operatedMeasurement(
   measured: MeasuredCapacity,
   utilization: NonNullable<GpuOperationsExperiment['utilization']>,
 ): MeasuredCapacity {
-  if (utilization.target.equals(utilization.base)) {
+  if (utilization.target.equals(measured.utilization)) {
     return measured
   }
   return {

@@ -66,6 +66,7 @@ export const DECISION_GATE_REASON_CODES = Object.freeze({
   responseSpeedUnconfirmed: 'RESPONSE_SPEED_UNCONFIRMED',
   seatUsageLimit: 'SEAT_USAGE_LIMIT',
   priceUnverified: 'PRICE_UNVERIFIED',
+  qualityTierBelowRequired: 'QUALITY_TIER_BELOW_REQUIRED',
 } as const)
 
 /**

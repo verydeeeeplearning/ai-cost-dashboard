@@ -17,6 +17,7 @@ import {
   type ScenarioDependencies,
 } from '@/application/scenario/prepare-scenario'
 import { engineVersionOf } from '@/application/engine-version'
+import { evaluateMix } from '@/application/scenario/mix-evaluation'
 
 export interface ImprovementProposal {
   readonly mode: 'adopt' | 'remove'
@@ -65,9 +66,29 @@ export class AdoptImprovements {
         ...original,
         ...(Object.keys(preview.rules).length === 0 ? {} : { adoptedImprovements: preview.rules }),
       }
-      return deepFreeze(
-        structuredClone({ ...changed, schemaVersion: scenarioSchemaVersionOf(changed) }),
-      )
+      const finalInput = { ...changed, schemaVersion: scenarioSchemaVersionOf(changed) }
+      if (request.mode === 'adopt') {
+        const prepared = await prepareScenario(finalInput, this.dependencies)
+        const evaluated = evaluateMix(prepared.model, finalInput.selection, 'selected')
+        if (evaluated.cumulative.status !== 'calculated') {
+          const cost = evaluated.cumulative
+          throw new ApplicationError(
+            'INVALID_SCENARIO',
+            '개선안의 가격·측정·적용 조건을 확인한 뒤 채택한다.',
+            [
+              {
+                path: 'adoptedImprovements',
+                code: cost.reasonCode,
+                message:
+                  cost.status === 'unknown'
+                    ? cost.missingFields.join(', ')
+                    : '현재 조건에 적용할 수 없다.',
+              },
+            ],
+          )
+        }
+      }
+      return deepFreeze(structuredClone(finalInput))
     })
   }
 
@@ -75,7 +96,7 @@ export class AdoptImprovements {
     input: ScenarioInput,
     proposal: ImprovementProposal,
   ): Promise<ImprovementPreview> {
-    // 원본의 참조·선택을 검사한다. 미리보기 금액은 일반 계산을 연결한 뒤 같은 평가에서 만든다.
+    // 원본의 참조·선택과 최종 규칙을 검사하고 채택 근거를 고정한다.
     const { adoptedImprovements, ...original } = input
     void adoptedImprovements
     const prepared = await prepareScenario(
