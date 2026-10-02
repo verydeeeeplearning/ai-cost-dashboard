@@ -123,6 +123,7 @@ const decisionEvidence = z.strictObject({
       selection,
       periodId: text,
       workloadId: text,
+      originalWorkloadId: text.optional(),
       optionId: text,
       modelId: text.nullable(),
       monthlyInputTokens: decimal,

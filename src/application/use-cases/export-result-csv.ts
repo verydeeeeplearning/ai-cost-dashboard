@@ -57,7 +57,7 @@ function resultTable(
   record: CalculationRecordDto,
   display: MoneyDisplay,
 ): ExportTable {
-  const selected = evaluateMix(model, model.input.selection)
+  const selected = evaluateMix(model, model.input.selection, 'selected')
   const hardware = hardwareSourcesOf(model)
   const fx = fxSourceOf(model.input)
   const fxCells = fx === undefined ? [] : fxExportCells(fx)
@@ -99,7 +99,7 @@ function resultTable(
       ...selected.result.periods.flatMap((period) => [
         ...period.workloads.map(({ workloadId, optionId, cost }) =>
           row(
-            workloadNameOf(model, workloadId),
+            workloadNameOf(model, selected.application?.origins[workloadId] ?? workloadId),
             optionNameOf(model, optionId),
             labelOf(period.periodId),
             cost,

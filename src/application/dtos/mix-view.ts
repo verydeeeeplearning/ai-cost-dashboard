@@ -118,6 +118,15 @@ export interface MixTotalsDto {
   readonly options: readonly MixOptionTotalDto[]
   /** 마지막 기간까지의 누적 금액이다. */
   readonly cumulative: CostValueDto
+  /** 채택 규칙을 적용한 실제 처리 수요다. 원본 업무와 파생 분기의 연결을 보존한다. */
+  readonly processingBranches?: readonly {
+    readonly periodId: string
+    readonly workloadId: string
+    readonly originalWorkloadId: string
+    readonly optionId: string
+    readonly monthlyInputTokens: string
+    readonly monthlyOutputTokens: string
+  }[]
 }
 
 export interface ComparabilityIssueDto {

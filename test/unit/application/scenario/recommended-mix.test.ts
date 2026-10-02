@@ -107,7 +107,7 @@ describe('searchRecommendedMix', () => {
       research: 'open-api-balanced',
     })
     expect(recommendation?.method).toBe('exhaustive')
-    const selected = evaluateMix(model, model.input.selection).cumulative
+    const selected = evaluateMix(model, model.input.selection, 'selected').cumulative
     if (recommendation === undefined || selected.status !== 'calculated')
       throw new Error('산정 실패')
     expect(recommendation.total.minus(selected.value).toString()).toBe(
@@ -135,7 +135,9 @@ describe('searchRecommendedMix', () => {
       agent: 'api-flagship',
     })
     expect(recommendation?.total.toString()).toBe('24720 USD')
-    expect(totalOf(evaluateMix(model, model.input.selection).cumulative)).toBe('26640 USD')
+    expect(totalOf(evaluateMix(model, model.input.selection, 'selected').cumulative)).toBe(
+      '26640 USD',
+    )
   })
 
   it('확인 필요 조건이 있는 대안과 금액을 산정하지 못한 대안은 후보에서 제외한다', async () => {
@@ -237,7 +239,10 @@ describe('searchRecommendedMix 하드웨어 대안의 단가 조건', () => {
 
     // Act
     const recommendation = searchRecommendedMix(model)
-    const opportunities = listSavingsOpportunities(model, evaluateMix(model, model.input.selection))
+    const opportunities = listSavingsOpportunities(
+      model,
+      evaluateMix(model, model.input.selection, 'selected'),
+    )
 
     // Assert
     expect(Object.values(recommendation?.selection ?? {})).not.toContain('hw-b200')
@@ -255,7 +260,10 @@ describe('searchRecommendedMix 하드웨어 대안의 단가 조건', () => {
 
     // Act
     const recommendation = searchRecommendedMix(model)
-    const opportunities = listSavingsOpportunities(model, evaluateMix(model, model.input.selection))
+    const opportunities = listSavingsOpportunities(
+      model,
+      evaluateMix(model, model.input.selection, 'selected'),
+    )
 
     // Assert
     expect(recommendation?.selection.analysis).toBe('hw-b200')

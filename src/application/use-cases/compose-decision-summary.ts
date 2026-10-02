@@ -99,8 +99,8 @@ export class ComposeDecisionSummary {
 /** 준비한 시나리오의 의사결정 요약을 만든다. 보고서도 이 함수로 요약을 만든다. */
 export function composeSummary({ model, record, display }: PreparedScenario): DecisionSummaryDto {
   const { selection, baselineSelection } = model.input
-  const selected = evaluateMix(model, selection)
-  const baseline = evaluateMix(model, baselineSelection)
+  const selected = evaluateMix(model, selection, 'selected')
+  const baseline = evaluateMix(model, baselineSelection, 'baseline')
   const comparison = compareWithBaseline(selected.cumulative, baseline.cumulative)
   const comparability = comparabilityOf(model, [selection, baselineSelection], record.inputHash)
   const assessments = assessAssumptions(model, outcomeOf(model))
@@ -335,7 +335,7 @@ function toBudgetVarianceDto(
 function workloadCosts(model: ScenarioModel, evaluation: MixEvaluation): SubjectCost[] {
   return model.workloads.map(({ id }) => ({
     subjectId: id,
-    cost: workloadCumulative(evaluation.result, id),
+    cost: workloadCumulative(evaluation.result, id, evaluation.application?.origins),
   }))
 }
 

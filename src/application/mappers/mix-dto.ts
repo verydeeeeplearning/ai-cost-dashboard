@@ -37,6 +37,22 @@ export function toMixTotalsDto(evaluation: MixEvaluation, display: MoneyDisplay)
     ),
     options: Object.freeze(selectedOptionTotals(result, display)),
     cumulative: display.cost(evaluation.cumulative),
+    ...(evaluation.application === undefined
+      ? {}
+      : {
+          processingBranches: evaluation.application.input.demands.map((demand) => ({
+            periodId: demand.periodId,
+            workloadId: demand.workloadId,
+            originalWorkloadId:
+              evaluation.application!.origins[demand.workloadId] ?? demand.workloadId,
+            optionId: required(
+              evaluation.application!.input.selection[demand.workloadId],
+              `selection.${demand.workloadId}`,
+            ),
+            monthlyInputTokens: demand.monthly.input.toString(),
+            monthlyOutputTokens: demand.monthly.output.toString(),
+          })),
+        }),
   })
 }
 

@@ -240,16 +240,16 @@ describe('형식 6 시나리오의 공통 저장·편집 계약', () => {
     }
   })
 
-  it('계산·접근 검증이 연결되기 전에는 형식 6을 구형 계산으로 숨기지 않고 거부한다', async () => {
+  it('고정 성능 근거를 조회하지 못하면 신규 입력에서 근거를 지워 계산하지 않고 거부한다', async () => {
     await expect(
-      prepareScenario(decisionInput(), {
+      prepareScenario(decisionInput({ apiOptions: [] }), {
         referenceData: new FakeReferenceDataRepository(),
         hasher,
       }),
     ).rejects.toMatchObject({
       code: 'INVALID_SCENARIO',
       issues: expect.arrayContaining([
-        expect.objectContaining({ code: 'UNSUPPORTED_DECISION_SEMANTICS' }),
+        expect.objectContaining({ code: 'MODEL_PERFORMANCE_REFERENCE_INVALID' }),
       ]),
     })
   })

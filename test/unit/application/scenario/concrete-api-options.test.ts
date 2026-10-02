@@ -29,8 +29,8 @@ describe('구체 API 대안과 원래 가격 소유자의 결합', () => {
       'api-balanced',
       'api-balanced',
     ])
-    const selected = evaluateMix(model, original.selection),
-      baseline = evaluateMix(model, original.baselineSelection)
+    const selected = evaluateMix(model, original.selection, 'selected'),
+      baseline = evaluateMix(model, original.baselineSelection, 'baseline')
     const amounts = (result: typeof selected) =>
       result.result.periods[0]!.workloads.map((row) => [
         row.workloadId,

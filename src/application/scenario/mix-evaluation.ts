@@ -4,7 +4,10 @@ import {
   type Comparability,
 } from '@/domain/policies/comparability'
 import { buildDeploymentMix, type MixInput, type MixResult } from '@/domain/services/mix'
-import { sumCosts, type CostValue } from '@/domain/value-objects/cost-value'
+import { sumCosts, unknownCost, type CostValue } from '@/domain/value-objects/cost-value'
+import { applyExperiments, type ExperimentApplication } from '@/domain/services/experiment'
+import { accumulateTco } from '@/domain/services/tco'
+import { assessAdoptedImprovements } from './adopted-improvements'
 import type { ScenarioModel } from './scenario-model'
 
 export type Selection = Readonly<Record<string, string>>
@@ -14,11 +17,52 @@ export interface MixEvaluation {
   readonly result: MixResult
   /** 모든 기간의 합계를 더한 누적 금액이다. 마지막 기간의 누적 TCO와 같다. */
   readonly cumulative: CostValue
+  /** 채택 규칙의 실제 처리 분기·변환 수요·적용 범위다. 저장 입력과 분리한다. */
+  readonly application?: ExperimentApplication
 }
 
 /** 선택 조합의 비용을 계산 엔진으로 계산한다. */
-export function evaluateMix(model: ScenarioModel, selection: Selection): MixEvaluation {
-  return evaluateMixInput(mixInputOf(model, selection))
+export function evaluateMix(
+  model: ScenarioModel,
+  selection: Selection,
+  role: 'selected' | 'baseline' | 'candidate',
+): MixEvaluation {
+  const input = mixInputOf(model, selection)
+  if (role === 'baseline') return evaluateMixInput(input)
+  const experiments = assessAdoptedImprovements(model.input, model.release, model.options).flatMap(
+    ({ experiment }) => (experiment === undefined ? [] : [experiment]),
+  )
+  if (experiments.length === 0) return evaluateMixInput(input)
+  const application = applyExperiments(input, experiments)
+  const missing = application.scopes.flatMap((scope) =>
+    scope.kind === 'commitment' || scope.kind === 'gpu_operations'
+      ? scope.applied.length === 0
+        ? [`adoptedImprovements.${scope.kind}`]
+        : []
+      : scope.skipped.map(
+          ({ workloadId }) =>
+            `adoptedImprovements.${scope.kind}.${application.origins[workloadId] ?? workloadId}`,
+        ),
+  )
+  if (missing.length > 0) {
+    const cumulative = unknownCost('ADOPTED_IMPROVEMENT_NOT_APPLICABLE', missing)
+    const periods = input.periods.map(({ periodId }) => ({
+      periodId,
+      options: [],
+      workloads: [],
+      total: cumulative,
+    }))
+    return Object.freeze({
+      selection,
+      application,
+      cumulative,
+      result: {
+        periods,
+        tco: accumulateTco(periods.map(({ periodId, total }) => ({ periodId, cost: total }))),
+      },
+    })
+  }
+  return Object.freeze({ ...evaluateMixInput(application.input), selection, application })
 }
 
 /**
@@ -33,7 +77,7 @@ export function evaluateSingleChange(
 ): MixEvaluation {
   return selected.selection[workloadId] === optionId
     ? selected
-    : evaluateMix(model, { ...selected.selection, [workloadId]: optionId })
+    : evaluateMix(model, { ...selected.selection, [workloadId]: optionId }, 'candidate')
 }
 
 /** 계산 모델과 선택 조합을 계산 엔진의 입력으로 바꾼다. */
@@ -69,14 +113,27 @@ export function evaluateMixInput(input: MixInput): MixEvaluation {
 }
 
 /** 업무 하나에 배분된 기간별 금액이다. 기간 순서를 따른다. */
-export function workloadPeriodCosts(result: MixResult, workloadId: string): CostValue[] {
-  return result.periods.flatMap(({ workloads }) =>
-    workloads.filter((item) => item.workloadId === workloadId).map(({ cost }) => cost),
-  )
+export function workloadPeriodCosts(
+  result: MixResult,
+  workloadId: string,
+  origins: Readonly<Record<string, string>> = {},
+): CostValue[] {
+  return result.periods.map(({ workloads }) => {
+    const costs = workloads
+      .filter((item) => item.workloadId === workloadId || origins[item.workloadId] === workloadId)
+      .map(({ cost }) => cost)
+    return costs.length === 0
+      ? unknownCost('WORKLOAD_COST_NOT_ESTIMATED', [workloadId])
+      : sumCosts(costs)
+  })
 }
 
-export function workloadCumulative(result: MixResult, workloadId: string): CostValue {
-  return sumCosts(workloadPeriodCosts(result, workloadId))
+export function workloadCumulative(
+  result: MixResult,
+  workloadId: string,
+  origins: Readonly<Record<string, string>> = {},
+): CostValue {
+  return sumCosts(workloadPeriodCosts(result, workloadId, origins))
 }
 
 /**

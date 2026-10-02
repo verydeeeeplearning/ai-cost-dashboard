@@ -240,7 +240,7 @@ function startingSelection(model: ScenarioModel, candidates: readonly Candidates
 }
 
 function score(model: ScenarioModel, selection: Selection): Scored | undefined {
-  const evaluation = evaluateMix(model, selection)
+  const evaluation = evaluateMix(model, selection, 'candidate')
   if (evaluation.cumulative.status !== 'calculated') {
     return undefined
   }

@@ -26,8 +26,8 @@ export interface AssumptionAssessment {
 
 /** 시나리오의 선택 조합과 기준안을 계산 엔진으로 계산해 우열을 정한다. */
 export function outcomeOf(model: ScenarioModel): AssumptionOutcome {
-  const selected = evaluateMix(model, model.input.selection).cumulative
-  const baseline = evaluateMix(model, model.input.baselineSelection).cumulative
+  const selected = evaluateMix(model, model.input.selection, 'selected').cumulative
+  const baseline = evaluateMix(model, model.input.baselineSelection, 'baseline').cumulative
   return Object.freeze({ total: selected, preference: preferenceOf(selected, baseline) })
 }
 

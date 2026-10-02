@@ -70,6 +70,8 @@ export interface ResultDecisionEvidenceDto {
     readonly selection: 'selected' | 'baseline'
     readonly periodId: string
     readonly workloadId: string
+    /** 라우팅된 업무의 원래 업무 ID다. 구형 결과에는 없다. */
+    readonly originalWorkloadId?: string
     readonly optionId: string
     readonly modelId: string | null
     readonly monthlyInputTokens: string

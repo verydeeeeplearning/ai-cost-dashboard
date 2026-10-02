@@ -31,6 +31,7 @@ import { buildScenarioModel, type ScenarioModel } from './scenario-model'
 import { normalizeScenarioBase } from './normalize-scenario-input'
 import { validateScenarioFields, validateSelections } from './scenario-validation'
 import { loadModelPerformanceReferences } from './model-performance-references'
+import { assessAdoptedImprovements } from './adopted-improvements'
 
 export { canonicalJson } from '@/application/mappers/canonical-json'
 export { normalizeDecimal } from './normalize-scenario-input'
@@ -81,14 +82,6 @@ export async function prepareScenario(
   dependencies: ScenarioDependencies,
   options: PrepareOptions = {},
 ): Promise<PreparedScenario> {
-  if (Object.values(input.adoptedImprovements ?? {}).some((rule) => rule?.enabled === true))
-    rejectIssues([
-      {
-        path: 'schemaVersion',
-        code: 'UNSUPPORTED_DECISION_SEMANTICS',
-        message: '채택 규칙의 공통 계산을 준비 중이다.',
-      },
-    ])
   const release = scopeOf(
     await dependencies.referenceData.getRelease(input.releaseId),
     input.workloadSetId,
@@ -99,6 +92,7 @@ export async function prepareScenario(
   rejectIssues(hardware?.issues ?? [])
   const model = buildScenarioModel(input, release, {}, hardware?.references)
   rejectIssues([...validateSelections(model), ...(options.validateModel?.(model) ?? [])])
+  assessAdoptedImprovements(input, release, model.options)
   const conversion = currencyConversionFor(input, release)
   const assumptions = calculationHashAssumptions(
     input,

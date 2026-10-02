@@ -43,29 +43,38 @@ describe('JSON 저장소와 DB 저장소의 계산 동일성', () => {
     await database.close()
   })
 
-  it.each(PARITY_SCENARIOS)(
-    '%s 시나리오의 계산 키, JSON 결과 문서, 결과 해시가 같다',
-    async (_name, input) => {
-      const jsonDependencies = { referenceData: jsonRepository, hasher }
-      const dbDependencies = { referenceData: dbRepository, hasher }
-      const [jsonOverview, dbOverview, jsonFile, dbFile] = await Promise.all([
-        new CalculateScenario(jsonDependencies).execute(input),
-        new CalculateScenario(dbDependencies).execute(input),
-        new ExportResultJson({ ...jsonDependencies, exporter: new JsonResultExporter() }).execute(
-          input,
-        ),
-        new ExportResultJson({ ...dbDependencies, exporter: new JsonResultExporter() }).execute(
-          input,
-        ),
-      ])
-      const jsonCalculation = valueOrThrow(jsonOverview)
-      const dbCalculation = valueOrThrow(dbOverview)
-      const jsonDocument = valueOrThrow(jsonFile).content
-      const dbDocument = valueOrThrow(dbFile).content
+  it.each([
+    ...PARITY_SCENARIOS,
+    [
+      '채택 문맥 축소',
+      {
+        ...PARITY_SCENARIOS[0]![1],
+        schemaVersion: 6 as const,
+        adoptedImprovements: {
+          contextReduction: { enabled: true, workloadIds: ['productivity'], reduction: '0.2' },
+        },
+      },
+    ] as const,
+  ])('%s 시나리오의 계산 키, JSON 결과 문서, 결과 해시가 같다', async (_name, input) => {
+    const jsonDependencies = { referenceData: jsonRepository, hasher }
+    const dbDependencies = { referenceData: dbRepository, hasher }
+    const [jsonOverview, dbOverview, jsonFile, dbFile] = await Promise.all([
+      new CalculateScenario(jsonDependencies).execute(input),
+      new CalculateScenario(dbDependencies).execute(input),
+      new ExportResultJson({ ...jsonDependencies, exporter: new JsonResultExporter() }).execute(
+        input,
+      ),
+      new ExportResultJson({ ...dbDependencies, exporter: new JsonResultExporter() }).execute(
+        input,
+      ),
+    ])
+    const jsonCalculation = valueOrThrow(jsonOverview)
+    const dbCalculation = valueOrThrow(dbOverview)
+    const jsonDocument = valueOrThrow(jsonFile).content
+    const dbDocument = valueOrThrow(dbFile).content
 
-      expect(dbCalculation.record.runId).toBe(jsonCalculation.record.runId)
-      expect(JSON.parse(dbDocument)).toEqual(JSON.parse(jsonDocument))
-      expect(await hasher.sha256Hex(dbDocument)).toBe(await hasher.sha256Hex(jsonDocument))
-    },
-  )
+    expect(dbCalculation.record.runId).toBe(jsonCalculation.record.runId)
+    expect(JSON.parse(dbDocument)).toEqual(JSON.parse(jsonDocument))
+    expect(await hasher.sha256Hex(dbDocument)).toBe(await hasher.sha256Hex(jsonDocument))
+  })
 })

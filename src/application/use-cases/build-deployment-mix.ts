@@ -35,7 +35,7 @@ import { evaluateEligibility, type UnconfirmedCondition } from '@/domain/policie
 import { compareWithBaseline } from '@/domain/services/baseline-comparison'
 import { judgeDominance } from '@/domain/services/dominance'
 import type { MixPeriodResult } from '@/domain/services/mix'
-import type { CostValue } from '@/domain/value-objects/cost-value'
+import { sumCosts, type CostValue } from '@/domain/value-objects/cost-value'
 
 /**
  * 업무별 조합 화면의 데이터를 만든다. 선택 조합과 기준안의 기간별 합계, 누적 금액, 차이를 계산하고,
@@ -52,8 +52,8 @@ export class BuildDeploymentMix {
 /** 준비한 시나리오의 업무별 조합을 만든다. 보고서도 이 함수로 조합을 만든다. */
 export function buildMixView({ model, record, display }: PreparedScenario): MixViewDto {
   const { selection, baselineSelection } = model.input
-  const selected = evaluateMix(model, selection)
-  const baseline = evaluateMix(model, baselineSelection)
+  const selected = evaluateMix(model, selection, 'selected')
+  const baseline = evaluateMix(model, baselineSelection, 'baseline')
   const comparison = compareWithBaseline(selected.cumulative, baseline.cumulative)
   return deepFreeze({
     record,
@@ -151,9 +151,11 @@ function mixCell(
     cell: {
       ...cell,
       periods: candidate.result.periods.flatMap((period) =>
-        cellPeriods(model, period, workload.id, display),
+        cellPeriods(model, period, workload.id, display, candidate.application?.origins),
       ),
-      cumulative: display.cost(workloadCumulative(candidate.result, workload.id)),
+      cumulative: display.cost(
+        workloadCumulative(candidate.result, workload.id, candidate.application?.origins),
+      ),
       totalIfSelected: display.cost(candidate.cumulative),
       deltaIfSelected: display.cost(
         compareWithBaseline(candidate.cumulative, selected.cumulative).difference,
@@ -169,21 +171,29 @@ function cellPeriods(
   period: MixPeriodResult,
   workloadId: string,
   display: MoneyDisplay,
+  origins: Readonly<Record<string, string>> = {},
 ): CellPeriodCostDto[] {
-  return period.workloads
-    .filter((item) => item.workloadId === workloadId)
-    .map((item) => ({
-      periodId: period.periodId,
-      cost: display.cost(item.cost),
-      evidence: [
-        ...model.demands
-          .filter(
-            (demand) => demand.workloadId === workloadId && demand.periodId === period.periodId,
-          )
-          .map((demand) => toEvidenceDto(demand.result.evidence)),
-        ...period.options
-          .filter((option) => option.optionId === item.optionId)
-          .flatMap((option) => workloadOptionEvidence(option, workloadId)),
-      ],
-    }))
+  const branches = period.workloads.filter(
+    (item) => item.workloadId === workloadId || origins[item.workloadId] === workloadId,
+  )
+  return branches.length === 0
+    ? [{ periodId: period.periodId, cost: display.cost(period.total), evidence: [] }]
+    : [
+        {
+          periodId: period.periodId,
+          cost: display.cost(sumCosts(branches.map(({ cost }) => cost))),
+          evidence: [
+            ...model.demands
+              .filter(
+                (demand) => demand.workloadId === workloadId && demand.periodId === period.periodId,
+              )
+              .map((demand) => toEvidenceDto(demand.result.evidence)),
+            ...branches.flatMap((branch) =>
+              period.options
+                .filter((option) => option.optionId === branch.optionId)
+                .flatMap((option) => workloadOptionEvidence(option, branch.workloadId)),
+            ),
+          ],
+        },
+      ]
 }

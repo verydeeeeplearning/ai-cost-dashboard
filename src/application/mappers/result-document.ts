@@ -176,36 +176,53 @@ export function toResultDecisionEvidence(
       ),
     ),
     processingBranches: selections.flatMap(([selection, mix]) =>
-      mix.periods.flatMap((period) =>
-        period.options.flatMap((item) =>
-          item.workloadIds.map((workloadId) => {
-            const demand = required(
-              prepared.model.demands.find(
-                (row) => row.workloadId === workloadId && row.periodId === period.periodId,
-              ),
-              `demands.${workloadId}.${period.periodId}`,
-            )
-            const option = options.get(item.optionId)
+      mix.processingBranches === undefined
+        ? mix.periods.flatMap((period) =>
+            period.options.flatMap((item) =>
+              item.workloadIds.map((workloadId) => {
+                const demand = required(
+                  prepared.model.demands.find(
+                    (row) => row.workloadId === workloadId && row.periodId === period.periodId,
+                  ),
+                  `demands.${workloadId}.${period.periodId}`,
+                )
+                const option = options.get(item.optionId)
+                const source = sources.get(
+                  option?.kind === 'api' ? (option.sourceOptionId ?? option.id) : item.optionId,
+                )
+                return {
+                  selection,
+                  periodId: period.periodId,
+                  workloadId,
+                  optionId: item.optionId,
+                  modelId:
+                    option?.kind === 'api'
+                      ? (option.modelId ??
+                        option.priceSelection?.query.modelId ??
+                        (source?.kind === 'api' ? (source.priceReferences?.modelId ?? null) : null))
+                      : null,
+                  monthlyInputTokens: demand.result.monthly.input.toString(),
+                  monthlyOutputTokens: demand.result.monthly.output.toString(),
+                }
+              }),
+            ),
+          )
+        : mix.processingBranches.map((branch) => {
+            const option = options.get(branch.optionId)
             const source = sources.get(
-              option?.kind === 'api' ? (option.sourceOptionId ?? option.id) : item.optionId,
+              option?.kind === 'api' ? (option.sourceOptionId ?? option.id) : branch.optionId,
             )
             return {
+              ...branch,
               selection,
-              periodId: period.periodId,
-              workloadId,
-              optionId: item.optionId,
               modelId:
                 option?.kind === 'api'
                   ? (option.modelId ??
                     option.priceSelection?.query.modelId ??
                     (source?.kind === 'api' ? (source.priceReferences?.modelId ?? null) : null))
                   : null,
-              monthlyInputTokens: demand.result.monthly.input.toString(),
-              monthlyOutputTokens: demand.result.monthly.output.toString(),
             }
           }),
-        ),
-      ),
     ),
     adoptedImprovements:
       normalizeStoredScenarioInput(prepared.model.input).adoptedImprovements ?? null,
