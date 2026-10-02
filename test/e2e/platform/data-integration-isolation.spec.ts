@@ -427,9 +427,24 @@ test('2C 보호 경로의 다른 조직 ID·혼합 참조·실적 조회자·역
       expect(response.status, id).toBe(403)
       expect(record(response.body).code, id).toBe('FORBIDDEN')
     }
+    const requested: string[] = []
+    viewerPage.on('request', (request) => {
+      const path = new URL(request.url()).pathname
+      if (path.startsWith('/api/')) requested.push(path)
+    })
     await viewerPage.goto(`/projects/${projectA}/actuals`)
-    await expect(viewerPage.getByRole('alert')).toBeVisible()
+    await expect(viewerPage.getByText(/실적을 보려면 예산 승인자/)).toBeVisible()
     await expect(viewerPage.getByRole('region', { name: '실적 요약' })).toHaveCount(0)
+    await viewerPage.getByRole('tab', { name: '모델·가격·조건 변경' }).click()
+    await expect(viewerPage.getByRole('heading', { name: '가격 변경 알림' })).toBeVisible()
+    expect(
+      requested.filter((path) =>
+        /\/billing\/|\/actual-periods$|\/actuals$|\/budget-baselines$/.test(path),
+      ),
+    ).toEqual([])
+    await expect(
+      viewerPage.getByRole('link', { name: '이 안의 모델 변경' }).first(),
+    ).toHaveAttribute('href', /\/models\?rev=/)
 
     // Act and Assert: 조직 수동 환율의 새 입력은 공개 링크로 공유하지 못하고, 공개 ECB 환율의 입력은 공유할 수 있다.
     const manualSaved = await saveScenario(

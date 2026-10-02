@@ -24,7 +24,10 @@ describe('NavRail', () => {
         'href',
         '/hardware?s=kept',
       )
-      expect(screen.getByRole('link', { name: '실적·변경' })).toHaveAttribute('href', '/projects')
+      expect(screen.getByRole('link', { name: '실적·변경' })).toHaveAttribute(
+        'href',
+        '/models?s=kept',
+      )
     },
   )
   it('플랫폼 관리자에게 조직 권한과 별도로 플랫폼 역할 관리 링크를 표시한다', () => {

@@ -244,4 +244,16 @@ test('실적 CSV를 미리보기·정상 행 확정·매핑한 뒤, 예산 기�
   const newCsv = await readFile((await (await newDownload).path())!, 'utf8')
   expect(newCsv).toContain(',20,')
   expect(newCsv).not.toContain(originalFingerprint)
+  const baselineId = stringField(record(approved.body).baseline, 'id')
+  const withdrawn = await platformRequest(
+    page,
+    'POST',
+    `/api/budget-baselines/${baselineId}/withdraw`,
+    { reason: '실적 이력 읽기 확인' },
+  )
+  expect(withdrawn.status).toBe(200)
+  await page.goto(`/projects/${projectId}/actuals?baselineId=${baselineId}`)
+  await expect(page.getByText(/철회한 예산은 읽기 전용/)).toBeVisible()
+  await expect(page.getByRole('region', { name: '실적 요약' })).toContainText('$20')
+  await expect(page.getByRole('button', { name: '새 기간 날짜 지정' })).toHaveCount(0)
 })

@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import type {
   ActualPeriodMappingListDto,
   ActualsSummaryDto,
@@ -18,6 +18,9 @@ import {
   usePlatformOrganization,
 } from '@/app/use-platform-organization'
 import { PlatformPageGate } from '@/app/platform-page-gate'
+import { PlatformTabs } from '@/presentation/components/platform/platform-tabs'
+import { PlatformApiError } from '@/infrastructure/api-client/platform-api-client'
+import { ProjectDetailClient } from '../project-detail-client'
 
 const BASELINE_STATUS = {
   approved: '현재 승인',
@@ -26,6 +29,7 @@ const BASELINE_STATUS = {
 } as const
 
 interface ActualsData {
+  readonly target: string
   readonly ownerId: string
   readonly project: ProjectDto
   readonly baselines: readonly ActualsBaselineOption[]
@@ -33,6 +37,7 @@ interface ActualsData {
   readonly periodMappings: ActualPeriodMappingListDto['items']
   readonly summary: ActualsSummaryDto | null
   readonly notice: string | null
+  readonly withdrawn: boolean
 }
 
 function baselineOption(baseline: BaselineDto): ActualsBaselineOption {
@@ -47,19 +52,71 @@ function baselineOption(baseline: BaselineDto): ActualsBaselineOption {
 
 /**
  * 프로젝트의 예산 대비 실적 화면을 API에 연결한다(2C 7-9). 승인 예산(F1)과 기간 대응(M11L)을 읽고, 선택한 조건의 실적(M12)을
- * 조회한다. 철회한 예산은 비교 대상에서 제외하며, 실적 읽기 권한이 없으면 API를 호출하지 않고 필요한 역할을 안내한다.
+ * 조회한다. 철회한 예산은 읽기 전용으로 유지하며, 실적 권한이 없으면 관련 자료를 요청하지 않고 필요한 역할을 안내한다.
  */
-export function ActualsPageClient({ projectId }: { readonly projectId: string }) {
+export function ActualsPageClient({
+  projectId,
+  initialBaselineId,
+}: {
+  readonly projectId: string
+  readonly initialBaselineId?: string
+}) {
+  const [tab, setTab] = useState<'actuals' | 'changes'>('actuals')
+  const panelId = useId()
+  return (
+    <>
+      <PlatformTabs
+        label="실적·변경"
+        items={[
+          { id: 'actuals', label: '예산 대비 실적' },
+          { id: 'changes', label: '모델·가격·조건 변경' },
+        ]}
+        selected={tab}
+        onSelect={setTab}
+        panelId={panelId}
+      />
+      <div id={panelId} role="tabpanel" aria-labelledby={`${panelId}-${tab}`}>
+        {tab === 'changes' ? (
+          <ProjectDetailClient projectId={projectId} />
+        ) : (
+          <ActualsPanel
+            projectId={projectId}
+            {...(initialBaselineId === undefined ? {} : { initialBaselineId })}
+          />
+        )}
+      </div>
+    </>
+  )
+}
+
+function ActualsPanel({
+  projectId,
+  initialBaselineId,
+}: {
+  readonly projectId: string
+  readonly initialBaselineId?: string
+}) {
   const context = usePlatformOrganization(),
     ownerId = context.me?.user?.id
   const [data, setData] = useState<ActualsData | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [wanted, setWanted] = useState<ActualsSelection>({
-    baselineId: null,
+    baselineId: initialBaselineId ?? null,
     periodMappingId: null,
     costKind: 'reported_cost',
   })
   const [version, setVersion] = useState(0)
+  const permissionKey = JSON.stringify(
+    context.me?.organizations.map(({ id, permissions }) => [id, [...permissions].sort()]),
+  )
+  const target = JSON.stringify([ownerId, projectId, wanted, permissionKey])
+  const activeTarget = useRef<string | undefined>(undefined)
+  useEffect(() => {
+    activeTarget.current = target
+    return () => {
+      activeTarget.current = undefined
+    }
+  }, [target])
   const reload = () => {
     setVersion((value) => value + 1)
     context.reload()
@@ -72,39 +129,53 @@ export function ActualsPageClient({ projectId }: { readonly projectId: string })
     let active = true
     const api = context.api
     void (async () => {
-      const [project, list] = await Promise.all([
-        api.request<ProjectDto>(`/api/projects/${projectId}`),
-        api.request<BaselineListDto>(`/api/projects/${projectId}/budget-baselines`),
-      ])
-      const usable = [...(list.current ? [list.current] : []), ...list.history].filter(
-        (item, index, all) =>
-          item.status !== 'withdrawn' && all.findIndex(({ id }) => id === item.id) === index,
-      )
-      const baselineId =
-        usable.find(({ id }) => id === wanted.baselineId)?.id ?? usable[0]?.id ?? null
+      const project = await api.request<ProjectDto>(`/api/projects/${projectId}`)
+      if (!active) return
       const base = {
+        target,
         ownerId,
         project,
-        baselines: usable.map(baselineOption),
+        baselines: [] as readonly ActualsBaselineOption[],
         periodMappings: [] as ActualPeriodMappingListDto['items'],
         summary: null,
+        withdrawn: false,
       }
       const canRead =
         context.me?.organizations
           .find((item) => item.id === project.organizationId)
           ?.permissions.includes('billing.read') ?? false
-      if (!canRead || baselineId === null) {
+      if (!canRead) {
         return {
           ...base,
-          selection: { ...wanted, baselineId, periodMappingId: null },
-          notice: canRead
-            ? null
-            : '실적을 보려면 예산 승인자 또는 관리자 역할이 필요하다. 조직 관리자에게 역할을 요청한다.',
+          selection: { ...wanted, periodMappingId: null },
+          notice:
+            '실적을 보려면 예산 승인자 또는 관리자 역할이 필요하다. 조직 관리자에게 역할을 요청한다.',
         }
       }
+      const list = await api.request<BaselineListDto>(`/api/projects/${projectId}/budget-baselines`)
+      if (!active) return
+      const usable = [...(list.current ? [list.current] : []), ...list.history].filter(
+        (item, index, all) => all.findIndex(({ id }) => id === item.id) === index,
+      )
+      const selected =
+        wanted.baselineId === null ? usable[0] : usable.find(({ id }) => id === wanted.baselineId)
+      if (wanted.baselineId !== null && selected === undefined)
+        throw new PlatformApiError(404, {
+          code: 'NOT_FOUND',
+          message: '선택한 승인 예산을 찾을 수 없다. 이력을 다시 확인한다.',
+        })
+      const baselineId = selected?.id ?? null
+      if (baselineId === null)
+        return {
+          ...base,
+          baselines: usable.map(baselineOption),
+          selection: { ...wanted, baselineId, periodMappingId: null },
+          notice: null,
+        }
       const mappings = await api.request<ActualPeriodMappingListDto>(
         `/api/projects/${projectId}/actual-periods?baselineId=${baselineId}`,
       )
+      if (!active) return
       const periodMappingId =
         mappings.items.find(({ id }) => id === wanted.periodMappingId)?.id ??
         mappings.items[0]?.id ??
@@ -117,14 +188,19 @@ export function ActualsPageClient({ projectId }: { readonly projectId: string })
             )
       return {
         ...base,
+        baselines: usable.map(baselineOption),
         periodMappings: mappings.items,
         summary,
         selection: { baselineId, periodMappingId, costKind: wanted.costKind },
-        notice: null,
+        notice:
+          selected?.status === 'withdrawn'
+            ? '철회한 예산은 읽기 전용으로 실적 이력을 확인한다. 기간 대응은 새로 만들지 않는다.'
+            : null,
+        withdrawn: selected?.status === 'withdrawn',
       }
     })()
       .then((next) => {
-        if (!active) return
+        if (!active || next === undefined) return
         setData(next)
         setError(null)
         selectPlatformOrganization(next.project.organizationId)
@@ -135,9 +211,9 @@ export function ActualsPageClient({ projectId }: { readonly projectId: string })
     return () => {
       active = false
     }
-    // context.me는 ownerId와 함께 바뀌므로 의존성에서 제외한다.
+    // 같은 계정의 역할 변경도 permissionKey로 다시 확인한다.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [context.api, ownerId, projectId, wanted, version])
+  }, [context.api, ownerId, projectId, wanted, version, permissionKey, target])
 
   const granted = data === null ? [] : permissions(data.project.organizationId)
   return (
@@ -147,7 +223,9 @@ export function ActualsPageClient({ projectId }: { readonly projectId: string })
       loaded={context.isLoaded}
       signedIn={context.isSignedIn}
       error={error ?? context.error}
-      loading={!data || data.ownerId !== ownerId || data.project.id !== projectId}
+      loading={
+        !data || data.ownerId !== ownerId || data.project.id !== projectId || data.target !== target
+      }
       onRetry={reload}
     >
       {data ? (
@@ -159,7 +237,11 @@ export function ActualsPageClient({ projectId }: { readonly projectId: string })
           periodMappings={data.periodMappings}
           summary={data.summary}
           error={data.notice}
-          canCreatePeriods={granted.includes('budget.approve') && granted.includes('billing.read')}
+          canCreatePeriods={
+            !data.withdrawn &&
+            granted.includes('budget.approve') &&
+            granted.includes('billing.read')
+          }
           onSelect={setWanted}
           onRetry={reload}
           onExport={(format, summary) =>
@@ -174,10 +256,12 @@ export function ActualsPageClient({ projectId }: { readonly projectId: string })
             )
           }
           onCreatePeriods={async (input) => {
+            if (activeTarget.current !== target) return
             const created = await context.api.request<{ id: string }>(
               `/api/projects/${projectId}/actual-periods`,
               { method: 'POST', body: input },
             )
+            if (activeTarget.current !== target) return
             setWanted({ ...data.selection, periodMappingId: created.id })
             reload()
           }}

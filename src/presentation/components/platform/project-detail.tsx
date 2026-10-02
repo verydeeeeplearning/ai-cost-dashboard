@@ -194,6 +194,9 @@ export function ProjectDetail(props: ProjectDetailProps) {
                   <td>
                     <div className={styles.actions}>
                       <Link href={`/?rev=${scenario.latestRevision.id}`}>대시보드에서 열기</Link>
+                      <Link href={`/models?rev=${scenario.latestRevision.id}`}>
+                        이 안의 모델 변경
+                      </Link>
                       <Link href={`/projects/${props.project.id}/scenarios/${scenario.id}`}>
                         개정 이력
                       </Link>

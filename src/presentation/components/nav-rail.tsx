@@ -118,7 +118,7 @@ export function NavRail({
                   href={
                     route.path === '/projects'
                       ? projectId === undefined
-                        ? '/projects'
+                        ? hrefFor('/models')
                         : `/projects/${encodeURIComponent(projectId)}/actuals`
                       : hrefFor(route.path)
                   }
