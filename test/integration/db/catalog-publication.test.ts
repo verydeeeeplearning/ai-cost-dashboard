@@ -21,6 +21,11 @@ import { HttpReferenceData } from '@/infrastructure/reference-data/http-referenc
 import { CreateProject } from '@/application/platform/use-cases/projects/create-project'
 import { CreateScenario } from '@/application/platform/use-cases/scenarios/create-scenario'
 import { RunCalculation } from '@/application/platform/use-cases/calculations/run-calculation'
+import { GetStoredReport } from '@/application/platform/use-cases/calculations/get-stored-report'
+import { ExportStoredRun } from '@/application/platform/use-cases/calculations/export-stored-run'
+import { ApproveBudgetBaseline } from '@/application/platform/use-cases/budgets/approve-budget-baseline'
+import { CsvResultExporter } from '@/infrastructure/export/csv-result-exporter'
+import { JsonResultExporter } from '@/infrastructure/export/json-result-exporter'
 import { RevisionWriter } from '@/application/platform/revision-writer'
 import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-input-parser'
 import { DrizzleRunRepository } from '@/infrastructure/db/repositories/run-repository'
@@ -232,7 +237,7 @@ describe('가격 발행과 철회(UC11~UC12)', () => {
     ).toBe(1)
   })
 
-  it('새 모델의 구체 가격은 HTTP·DB·개정 저장에서 모델 개정·엔진 2·결과 2를 보존한다', async () => {
+  it('새 모델의 구체 가격은 HTTP·DB·저장·고정 보고·파일·승인에서 모델 개정·엔진 2·결과 2를 보존한다', async () => {
     const result = await publish(await approvedChangeSet(await modelChanges()))
     const referenceData = new DbReferenceDataRepository(fixture.database.db)
     const data = await new DbCatalogPublicationRepository(fixture.database.db).readData(
@@ -294,6 +299,39 @@ describe('가격 발행과 철회(UC11~UC12)', () => {
       status: 'completed',
     })
     expect(run!.resultDocument).toEqual(browserDocument)
+    const stored = await new GetStoredReport(dependencies.unitOfWork).execute(
+      changeSetContext(),
+      saved.run.id,
+    )
+    expect(stored.resultDocument).toEqual(browserDocument)
+    const exporter = new ExportStoredRun({
+      ...dependencies,
+      csv: new CsvResultExporter(),
+      json: new JsonResultExporter(),
+    })
+    expect(
+      JSON.parse((await exporter.execute(changeSetContext(), saved.run.id, 'json')).content),
+    ).toEqual(browserDocument)
+    expect((await exporter.execute(changeSetContext(), saved.run.id, 'csv')).content).toContain(
+      `,${browserDocument.selected.cumulative.amount},${browserDocument.selected.cumulative.currency},`,
+    )
+    const approved = await new ApproveBudgetBaseline(dependencies).execute(
+      changeSetContext(),
+      project.id,
+      {
+        runId: saved.run.id,
+        reason: '신규 모델의 같은 고정 결과를 검토했다',
+        expectedCurrentBaselineId: null,
+      },
+    )
+    expect(approved.baseline.run.id).toBe(saved.run.id)
+    expect(approved.baseline.snapshot.cumulative).toBe(browserDocument.selected.cumulative.amount)
+    expect(approved.baseline.snapshot.calculationCurrency).toBe(
+      browserDocument.currency.calculation,
+    )
+    expect(approved.baseline.snapshot.display.currency).toBe(
+      browserDocument.selected.cumulative.currency,
+    )
     const runner = new RunCalculation({ ...dependencies, timer: { nowMs: () => 0 } })
     expect(
       await runner.execute(changeSetContext(), {

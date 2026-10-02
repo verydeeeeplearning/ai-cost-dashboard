@@ -104,6 +104,20 @@ describe('발행 모델 성능의 HTTP reader', () => {
     })
   })
 
+  it('현재 묶음이 가리킨 ID와 읽을 수 있는 성능 원문 ID가 다르면 대신 사용할 수 없다', async () => {
+    const readable = await document()
+    const advertisedId = 'mperf-epoch-' + 'a'.repeat(64)
+    const fetch = vi.fn<JsonFetcher>(async (path) => ({
+      status: 200,
+      body: path.endsWith('/status') ? meta(readable) : readable,
+    }))
+    const reader = new HttpModelPerformanceRepository(fetch, current(advertisedId))
+    await expect(reader.getSnapshot()).rejects.toMatchObject({ code: 'REFERENCE_DATA_INVALID' })
+    expect(fetch).toHaveBeenCalledExactlyOnceWith(
+      modelPerformanceSnapshotPath(advertisedId) + '/status',
+    )
+  })
+
   it('내용 해시·요청 ID·실제 scope가 다르면 파싱하거나 캐시하지 않는다', async () => {
     const doc = await document(),
       privateDoc = await document({

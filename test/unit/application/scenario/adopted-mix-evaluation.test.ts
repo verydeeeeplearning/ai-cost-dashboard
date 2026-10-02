@@ -12,12 +12,20 @@ import { buildMixView } from '@/application/use-cases/build-deployment-mix'
 import { composeSummary } from '@/application/use-cases/compose-decision-summary'
 import { reportOf } from '@/application/use-cases/build-report'
 import { toResultDocument } from '@/application/mappers/result-document'
-import { parseResultDocument } from '@/infrastructure/persistence/result-document-schema'
+import {
+  parseResultDocument,
+  resultDocumentSchema,
+} from '@/infrastructure/persistence/result-document-schema'
+import { CsvResultExporter } from '@/infrastructure/export/csv-result-exporter'
+import { resultTableFromDocument } from '@/application/platform/calculation/result-table'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
+import { d } from '../../../support/values'
+import { priceRevisionInput } from '../../../support/price-revision'
 import {
   FakeReferenceDataRepository,
   syntheticScenario,
   releaseWithDiscounts,
+  syntheticRelease,
 } from '../../../support/application'
 
 const dependencies = () => ({
@@ -40,6 +48,124 @@ const amount = (cost: ReturnType<typeof evaluateMix>['cumulative']) =>
 const usd = (value: string) => ({ status: 'calculated', value: { amount: value, currency: 'USD' } })
 
 describe('채택 규칙의 원본 기반 공통 평가', () => {
+  it('계획의 1400→720→504→252달러 표본을 실제 조합 가격으로 계산하고 반복 보고·JSON·CSV에 보존한다', async () => {
+    const release = syntheticRelease()
+    const fixture = {
+      ...release,
+      periods: [{ ...release.periods[0]!, months: { value: d('1') } }],
+      workloads: release.workloads.filter((workload) => workload.id === 'agent'),
+      options: release.options.map((option) => {
+        if (option.kind !== 'api' || !['api-basic', 'api-balanced'].includes(option.id))
+          return option
+        const modelId = option.id === 'api-basic' ? 'model-a' : 'model-b'
+        const rates = option.id === 'api-basic' ? ['10', '20', '1'] : ['2', '4', '0.2']
+        const batchRates = option.id === 'api-basic' ? ['5', '10', '0.5'] : ['1', '2', '0.1']
+        const query = {
+          scope: { kind: 'public' as const },
+          modelId,
+          optionId: option.id,
+          provider: 'Fixture',
+          channel: 'native_api',
+          region: null,
+          valuationDate: '2026-10-02',
+        }
+        return {
+          ...option,
+          qualityTier: option.id === 'api-basic' ? ('flagship' as const) : ('balanced' as const),
+          pricing: {
+            ...option.pricing,
+            inputPerMillion: d(rates[0]!),
+            outputPerMillion: d(rates[1]!),
+          },
+          priceSelection: {
+            query,
+            revisions: [false, true].flatMap((batch) =>
+              (['input_token', 'output_token', 'cache_read'] as const).map((dimension, index) =>
+                priceRevisionInput({
+                  scope: query.scope,
+                  modelId,
+                  optionId: option.id,
+                  provider: query.provider,
+                  channel: query.channel,
+                  region: query.region,
+                  id: `${option.id}-${dimension}-${batch}`,
+                  logicalKey: `${option.id}-${dimension}-${batch}`,
+                  dimension,
+                  unitQuantity: '1000000',
+                  rate: (batch ? batchRates : rates)[index]!,
+                  conditions: batch ? { batch: true } : {},
+                }),
+              ),
+            ),
+          },
+        }
+      }),
+    }
+    const original = input({
+      periods: [{ periodId: 'Y1', employees: '1000' }],
+      workloads: [
+        {
+          workloadId: 'agent',
+          requiredTier: 'basic',
+          dataRequirement: 'any',
+          participationRates: { Y1: '0.1' },
+          demand: { inputTokensPerRequest: '50000', outputTokensPerRequest: '10000' },
+        },
+      ],
+      selection: { agent: 'api-basic' },
+      baselineSelection: { agent: 'api-basic' },
+      adoptedImprovements: {},
+    })
+    const routing = {
+      modelRouting: {
+        enabled: true,
+        workloadIds: ['agent'],
+        topShare: '0.5',
+        routedOptionId: 'api-balanced',
+      },
+      contextReduction: { enabled: true, workloadIds: ['agent'], reduction: '0.2' },
+    }
+    const caching = {
+      ...routing,
+      promptCaching: { enabled: true, workloadIds: ['agent'], readShare: '0.5', writeShare: '0' },
+    }
+    const batching = {
+      ...caching,
+      batchProcessing: { enabled: true, workloadIds: ['agent'], share: '1' },
+    }
+    const before = structuredClone(original)
+    for (const [adoptedImprovements, expected] of [
+      [{}, '1400'],
+      [routing, '720'],
+      [caching, '504'],
+      [batching, '252'],
+    ] as const) {
+      const scenario = { ...original, adoptedImprovements }
+      for (let repeat = 0; repeat < 2; repeat++) {
+        const prepared = await prepareScenario(JSON.parse(JSON.stringify(scenario)), {
+          ...dependencies(),
+          referenceData: new FakeReferenceDataRepository(fixture),
+        })
+        const selected = evaluateMix(prepared.model, scenario.selection, 'selected')
+        expect(amount(selected.cumulative), JSON.stringify(selected.cumulative)).toBe(expected)
+        expect(
+          amount(evaluateMix(prepared.model, scenario.baselineSelection, 'baseline').cumulative),
+        ).toBe('1400')
+        expect(prepared.model.demands[0]?.result.monthly.input.toString()).toBe('100000000')
+        expect(prepared.model.demands[0]?.result.monthly.output.toString()).toBe('20000000')
+        expect(buildMixView(prepared).selected.cumulative).toEqual(usd(expected))
+        const document = toResultDocument(reportOf(prepared), scenario)
+        expect(document.selected.cumulative.amount).toBe(expected)
+        expect(document.workloads[0]?.cumulative.amount).toBe(expected)
+        expect(resultDocumentSchema.safeParse(document).error?.issues).toBeUndefined()
+        expect(parseResultDocument(JSON.parse(JSON.stringify(document)))).toEqual(document)
+        expect(
+          new CsvResultExporter().exportTable(resultTableFromDocument(document), 'sample').content,
+        ).toContain(`,${expected},USD,`)
+      }
+    }
+    expect(original).toEqual(before)
+  })
   it('같은 선택과 기준도 평가 역할을 구분하고 반복 계산에 문맥 축소를 한 번만 적용한다', async () => {
     const original = input()
     const before = structuredClone(original)

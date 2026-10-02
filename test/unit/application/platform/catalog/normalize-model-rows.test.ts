@@ -29,14 +29,20 @@ describe('신규 모델 발견 후보의 원문 정체성과 미확인 사양', 
     ).toBe(true)
   })
 
-  it('공급업체별 채널과 preview·날짜 버전의 원문 ID를 합치지 않는다', () => {
+  it('공급업체별 채널과 preview·날짜·latest·thinking 변형의 원문 ID를 합치지 않는다', () => {
     const rows = [
       row({}, 'models-dev:first'),
       row({}, 'models-dev:second'),
       { ...row(), providerModelId: 'lab/new-model-preview' },
       { ...row(), providerModelId: 'lab/new-model-20261001' },
+      { ...row(), providerModelId: 'lab/new-model-latest' },
+      { ...row(), providerModelId: 'lab/new-model-thinking' },
     ]
-    expect(normalizeModelRows(rows, 'source', [], null)).toHaveLength(4)
+    const candidates = normalizeModelRows(rows, 'source', [], null)
+    expect(candidates).toHaveLength(6)
+    expect(candidates.map((candidate) => candidate.payload.providerModelId)).toEqual(
+      rows.map((source) => source.providerModelId),
+    )
   })
 
   it('승인한 같은 조건의 고정 모델·대응만 연결하고 다른 채널이나 다중 개정이면 미대응·보류를 유지한다', () => {
