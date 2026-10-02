@@ -39,6 +39,10 @@ export interface VendorPriceChoice {
   readonly selections: readonly VendorPriceOptionDto[]
   readonly onSelect: (selections: readonly VendorPriceOptionDto[]) => void
   readonly onClear: (optionIds: readonly string[]) => void
+  readonly onModelSelect?: (modelId: string, selections: readonly VendorPriceOptionDto[]) => void
+  readonly onModelClear?: (modelId: string, optionIds: readonly string[]) => void
+  readonly singleOption?: boolean
+  readonly disabled?: boolean
 }
 
 /** 행의 선택 가능한 대안 중 하나라도 시나리오가 이 행의 개정을 선택했는지 확인한다. */
@@ -123,15 +127,30 @@ export function VendorPriceTable({
                         <button
                           type="button"
                           className={styles.rowAction}
+                          disabled={choice.disabled}
                           onClick={() => choice.onClear(options.map(({ optionId }) => optionId))}
                         >
                           {copy.reset}
                         </button>
+                      ) : choice.singleOption ? (
+                        options.map((option) => (
+                          <button
+                            key={option.optionId}
+                            type="button"
+                            className={styles.rowAction}
+                            disabled={choice.disabled}
+                            onClick={() => choice.onSelect([option])}
+                          >
+                            {copy.choose}
+                            {options.length > 1 ? ` (${option.optionId})` : ''}
+                          </button>
+                        ))
                       ) : (
                         <button
                           type="button"
                           className={styles.rowAction}
                           onClick={() => choice.onSelect(options)}
+                          disabled={choice.disabled}
                         >
                           {copy.choose}
                         </button>

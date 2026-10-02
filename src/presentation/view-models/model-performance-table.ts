@@ -56,6 +56,10 @@ export function modelPerformanceRows(
       aliases: model.aliases,
       ...(model.externalIds === undefined ? {} : { externalIds: model.externalIds }),
       reasons: model.reasons,
+      ...(model.modelRevisionId === undefined ? {} : { modelRevisionId: model.modelRevisionId }),
+      ...(model.applicableOptions === undefined
+        ? {}
+        : { applicableOptions: model.applicableOptions }),
       ...(model.score === undefined ? {} : { score: model.score }),
       ...(model.price === undefined ? {} : { price: model.price }),
       ...points.get(model.id),

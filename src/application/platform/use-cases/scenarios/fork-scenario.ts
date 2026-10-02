@@ -29,6 +29,8 @@ export interface ForkScenarioRequest {
   readonly referenceReleaseId?: string
   /** 가격 갱신 복제의 새 계약 가격 버전이다. 형식 5 시나리오만 지정할 수 있다. */
   readonly contractReleaseId?: string | null
+  /** 새 모델 비교의 편집 입력이다. 가격 갱신 복제에서 원본과 독립 검증한다. */
+  readonly comparisonInput?: unknown
 }
 
 /**
@@ -103,10 +105,11 @@ export class ForkScenario {
                 request.contractReleaseId ?? null,
               )
             : { ...sourceInput, releaseId: request.referenceReleaseId ?? source.referenceReleaseId }
-        assertForkPurpose(request.purpose, source.referenceReleaseId, input.releaseId)
+        if (request.comparisonInput !== undefined && request.purpose !== 'price_refresh')
+          throw new PlatformError('VALIDATION_FAILED')
         const prepared = await this.dependencies.writer.prepare(
           {
-            input,
+            input: request.comparisonInput === undefined ? input : request.comparisonInput,
             note: source.note,
             assumptions: source.assumptions as RevisionAssumptions,
           },
@@ -118,6 +121,14 @@ export class ForkScenario {
             keptReleaseId: request.purpose === 'price_refresh' ? null : source.referenceReleaseId,
           },
         )
+        assertForkPurpose(request.purpose, source.referenceReleaseId, prepared.input.releaseId)
+        if (
+          request.comparisonInput !== undefined &&
+          (request.referenceReleaseId !== prepared.input.releaseId ||
+            (request.contractReleaseId !== undefined &&
+              request.contractReleaseId !== (prepared.input.references?.contractReleaseId ?? null)))
+        )
+          throw new PlatformError('VALIDATION_FAILED')
         const scenario: StoredScenario = {
           id: this.dependencies.ids.next(),
           organizationId: source.organizationId,

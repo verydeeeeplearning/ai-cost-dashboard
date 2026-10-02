@@ -9,13 +9,16 @@ import { ListRevisions } from '@/application/platform/use-cases/scenarios/list-r
 import { ForkScenario } from '@/application/platform/use-cases/scenarios/fork-scenario'
 import { ArchiveScenario } from '@/application/platform/use-cases/scenarios/archive-scenario'
 import { RestoreScenario } from '@/application/platform/use-cases/scenarios/restore-scenario'
+import { ApplyApiCandidate } from '@/application/use-cases/apply-api-candidate'
+import { releaseWithPrices, price } from '../../../../../support/concrete-api'
+import { FakeReferenceDataRepository } from '../../../../../support/application'
 import {
   createProjectFakes,
   PROJECT_OTHER_ORG,
 } from '../../../../../support/platform-project-fakes'
 
-function setup() {
-  const f = createProjectFakes()
+function setup(release?: Parameters<typeof createProjectFakes>[1]) {
+  const f = createProjectFakes(['admin'], release)
   const project = f.seedProject()
   const create = new CreateScenario({ unitOfWork: f.unitOfWork, ids: f.ids, writer: f.writer })
   const save = new SaveRevision({ unitOfWork: f.unitOfWork, writer: f.writer })
@@ -24,6 +27,69 @@ function setup() {
 }
 
 describe('시나리오와 개정본 유스케이스', () => {
+  it('신모델 비교는 원래 개정·실행을 보존한 별도 시나리오로 저장하고 제출 금액은 받지 않는다', async () => {
+    const release = releaseWithPrices()
+    const next = {
+      ...release,
+      releaseId: 'next-release',
+      options: release.options.map((row) =>
+        row.kind === 'api' && row.id === 'api-balanced'
+          ? {
+              ...row,
+              priceSelection: {
+                ...row.priceSelection!,
+                revisions: [
+                  price('next-input', 'Groq', 'input_token', '0.02'),
+                  price('next-output', 'Groq', 'output_token', '0.1'),
+                ],
+              },
+            }
+          : row,
+      ),
+    }
+    const f = setup([release, next])
+    const saved = await f.create.execute(f.context, f.project.id, {
+      name: '원본',
+      input: f.input(),
+    })
+    const applied = await new ApplyApiCandidate({
+      hasher: f.hasher,
+      referenceData: new FakeReferenceDataRepository(release, next),
+    }).execute(saved.revision.input, {
+      workloadId: 'chat',
+      modelId: 'alpha',
+      sourceOptionId: 'api-balanced',
+      priceRevisionId: 'next-input',
+      releaseId: next.releaseId,
+      valuationDate: '2026-10-02',
+    })
+    if (!applied.ok) throw new Error('후보 적용 실패')
+    const originalRun = f.state.runs.find((row) => row.id === saved.run.id)
+    const result = await f.fork.execute(f.context, {
+      sourceRevisionId: saved.revision.id,
+      purpose: 'price_refresh',
+      name: '모델 비교',
+      referenceReleaseId: next.releaseId,
+      comparisonInput: applied.value.input,
+    })
+    expect(result.scenario.id).not.toBe(saved.scenario.id)
+    expect(result.scenario.forkedFrom).toMatchObject({ revisionId: saved.revision.id })
+    expect(result.revision.input).toEqual(applied.value.input)
+    expect(result.run.status).toBe('completed')
+    expect(f.state.runs.find((row) => row.id === saved.run.id)).toEqual(originalRun)
+    expect(f.state.scenarios.find((row) => row.id === saved.scenario.id)?.latestRevisionId).toBe(
+      saved.revision.id,
+    )
+    await expect(
+      f.fork.execute(f.context, {
+        sourceRevisionId: saved.revision.id,
+        purpose: 'copy',
+        name: '잘못된 비교',
+        referenceReleaseId: next.releaseId,
+        comparisonInput: applied.value.input,
+      }),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+  })
   it('보관과 복원 반복은 감사 기록을 늘리지 않고, 잘못된 목록 조건을 거부한다', async () => {
     const f = setup()
     const first = await f.create.execute(f.context, f.project.id, {

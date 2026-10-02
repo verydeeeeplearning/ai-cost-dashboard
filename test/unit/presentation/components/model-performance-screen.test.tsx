@@ -5,6 +5,10 @@ import type { ModelPerformanceSettings } from '@/application/dtos/model-performa
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { createDecisionDraft } from '@/application/scenario/decision-draft'
 import { CompareModelPerformance } from '@/application/use-cases/compare-model-performance'
+import { ApplyApiCandidate } from '@/application/use-cases/apply-api-candidate'
+import { releaseWithPrices } from '../../../support/concrete-api'
+import { syntheticCatalog } from '../../../support/catalog'
+import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import { ModelPerformanceScreen } from '@/presentation/components/model-performance-screen'
 import type { ScatterChartLoader } from '@/presentation/components/model-scatter-chart'
@@ -89,6 +93,111 @@ function rowNames(element: HTMLElement): string[] {
 }
 
 describe('ModelPerformanceScreen', () => {
+  it('새 비교안으로 이동한 뒤 이전 개정으로 조합 링크를 만들지 않는다', async () => {
+    const input = syntheticScenario()
+    const compare = new CompareModelPerformance({
+      referenceData: new FakeReferenceDataRepository(catalogRelease()),
+      hasher: new FakeHasher(),
+      catalogs: new FakeModelCatalogRepository(),
+      performance: new FakeModelPerformanceRepository(),
+    })
+    const result = await compare.execute(input, { workloadId: 'chat' })
+    if (!result.ok) throw new Error('비교 자료 준비 실패')
+    const value = {
+      ...result.value,
+      price: { ...result.value.price, releaseId: 'next-release' },
+      points: result.value.points.map((row) => ({
+        ...row,
+        applicableOptions:
+          row.modelId === 'alpha'
+            ? [{ optionId: 'api-balanced', modelId: 'alpha', name: '구체 가격' }]
+            : [],
+      })),
+    }
+    const changed = { ...input, releaseId: 'next-release' }
+    const onComparison = vi.fn(async () => {})
+    const oldHref = vi.fn(() => '/mix?rev=old-revision')
+    render(
+      <ModelPerformanceScreen
+        initialScenario={input}
+        services={{
+          compareModelPerformance: async () => ({ ok: true, value }),
+          applyApiCandidate: async () => ({
+            ok: true,
+            value: { input: changed, releaseChanged: true },
+          }),
+        }}
+        chartLoader={fakeChart().loader}
+        onScenarioChange={vi.fn()}
+        onComparisonChange={onComparison}
+        mixHrefFor={oldHref}
+      />,
+    )
+    await table()
+    await userEvent.click(screen.getByRole('button', { name: '구체 가격 적용' }))
+    await userEvent.click(await screen.findByRole('button', { name: '비교안 만들기' }))
+    await waitFor(() => expect(onComparison).toHaveBeenCalledWith(changed))
+    expect(oldHref).not.toHaveBeenCalled()
+  })
+  it('후보 추가는 입력을 바꾸지 않고 구체 공급 가격 적용과 기준 취소는 같은 검증 경로를 사용한다', async () => {
+    const base = releaseWithPrices()
+    const published = {
+      ...base,
+      options: base.options.map((row) =>
+        row.id === 'api-balanced' ? { ...row, model: 'Alpha' } : row,
+      ),
+    }
+    const deps = {
+      referenceData: new FakeReferenceDataRepository(published),
+      hasher: new Sha256Hasher(),
+    }
+    const compare = new CompareModelPerformance({
+      ...deps,
+      catalogs: new FakeModelCatalogRepository([syntheticCatalog({ schemaVersion: 3 })]),
+      performance: new FakeModelPerformanceRepository(),
+    })
+    const apply = new ApplyApiCandidate(deps)
+    const applyRequest = vi.fn(
+      (input: ScenarioInput, request: Parameters<ApplyApiCandidate['execute']>[1]) =>
+        apply.execute(input, request),
+    )
+    const changed = vi.fn()
+    const states: ModelsScreenState[] = []
+    render(
+      <ModelPerformanceScreen
+        initialScenario={syntheticScenario()}
+        initialState={{ settings: { workloadId: 'chat' } }}
+        services={{
+          compareModelPerformance: (input, settings) => compare.execute(input, settings),
+          applyApiCandidate: applyRequest,
+        }}
+        chartLoader={fakeChart().loader}
+        onScenarioChange={changed}
+        onStateChange={(state) => states.push(state)}
+      />,
+    )
+    const element = await table()
+    const alpha = within(element).getByRole('rowheader', { name: 'Alpha' }).closest('tr')!
+    await userEvent.click(within(alpha).getByRole('button', { name: '후보에 추가' }))
+    expect(changed).not.toHaveBeenCalled()
+    expect(states.at(-1)?.candidateIds).toEqual(['alpha'])
+    await userEvent.click(
+      within(alpha).getByRole('button', { name: 'Groq · native_api 기준으로 변경' }),
+    )
+    const confirm = await screen.findByRole('alertdialog', { name: '비교 기준 변경' })
+    expect(confirm).toHaveTextContent('변경 전')
+    await userEvent.click(within(confirm).getByRole('button', { name: '취소' }))
+    expect(changed).not.toHaveBeenCalled()
+    await userEvent.click(within(alpha).getByRole('button', { name: /Groq · native_api 적용/ }))
+    await waitFor(() => expect(changed).toHaveBeenCalledOnce())
+    const input = changed.mock.calls[0]![0] as ScenarioInput
+    expect(input.selection.analysis).toBe(syntheticScenario().selection.analysis)
+    expect(input.baselineSelection).toEqual(syntheticScenario().baselineSelection)
+    expect(input.references?.vendorPriceSelections).toEqual([
+      { optionId: input.selection.chat, priceRevisionId: 'groq-input' },
+    ])
+    expect(applyRequest).toHaveBeenCalledTimes(2)
+  })
   it('현재 성능이 없으면 발행 목록 탐색을 유지하지만 명시적으로 연 없는 성능 ID는 대체하지 않는다', async () => {
     const catalog = new ListModelCatalog({
       referenceData: new FakeReferenceDataRepository(catalogRelease()),

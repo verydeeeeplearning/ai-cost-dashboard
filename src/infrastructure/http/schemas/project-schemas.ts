@@ -45,6 +45,7 @@ export const projectSchemas = {
     targetProjectId: uuid.optional(),
     referenceReleaseId: z.string().optional(),
     contractReleaseId: z.string().nullable().optional(),
+    comparisonInput: z.unknown().optional(),
   }),
   createComparison: z.strictObject({
     projectId: uuid,

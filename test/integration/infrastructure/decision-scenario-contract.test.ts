@@ -24,7 +24,7 @@ const parser = new ScenarioInputParserAdapter()
 
 describe('형식 6 시나리오의 공통 저장·편집 계약', () => {
   it.each(['구체 API', '채택 규칙', '성능 근거', '모두'] as const)(
-    '%s 사용 입력은 JSON·HTTP 파서·주소·로컬 저장에서 같은 값으로 복원한다',
+    '%s 사용 입력은 JSON·HTTP·로컬 저장에서 복원하고 주소의 공개 근거 검사를 따른다',
     async (kind) => {
       const full = decisionInput()
       const input = decisionInput({
@@ -36,7 +36,14 @@ describe('형식 6 시나리오의 공통 저장·편집 계약', () => {
       expect(scenarioInputSchema.parse(JSON.parse(JSON.stringify(input)))).toEqual(input)
       expect(parser.parse(JSON.parse(JSON.stringify(input)))).toEqual(input)
       const codec = new UrlShareStateCodec()
-      expect(codec.decode(codec.encode({ version: 1, scenario: input })).scenario).toEqual(input)
+      if ((input.references?.modelPerformanceSelections?.length ?? 0) > 0) {
+        expect(() => codec.encode({ version: 1, scenario: input })).toThrow(
+          '범위를 확인하지 않은 내부 근거는 공개 주소로 공유할 수 없다.',
+        )
+        await expect(codec.encodePublic({ version: 1, scenario: input })).rejects.toThrow()
+      } else {
+        expect(codec.decode(codec.encode({ version: 1, scenario: input })).scenario).toEqual(input)
+      }
       const values = new Map<string, string>()
       const repository = new LocalStorageScenarioRepository(() => ({
         getItem: (key) => values.get(key) ?? null,

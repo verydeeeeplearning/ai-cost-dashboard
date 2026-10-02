@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { defineConfig, devices } from '@playwright/test'
 
-const PORT = 3100
+const PORT = process.env.DECISION_HTTP_E2E === '1' ? 3102 : 3100
 
 // 설치된 Playwright 브라우저와 버전이 다른 환경(예: 원격 실행 환경)에서는 미리 설치한 Chromium을 사용한다.
 const PRESET_CHROMIUM = '/opt/pw-browsers/chromium'
@@ -43,6 +43,7 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 240_000,
     env: {
+      ...(process.env.DECISION_HTTP_E2E === '1' ? { NEXT_PUBLIC_CATALOG_MODE: 'http' } : {}),
       NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: '',
       CLERK_SECRET_KEY: '',
       DATABASE_URL: '',

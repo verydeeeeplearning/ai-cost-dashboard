@@ -324,7 +324,10 @@ export function releaseOptionsAt(
 }
 
 /** 구체 대안은 원본 가격을 공유하되 계산 ID·공급업체 선택은 독립 보존한다. */
-function concreteApiOptionsOf(input: ScenarioInput, release: ScopedRelease) {
+export function concreteApiOptionsOf(
+  input: Pick<ScenarioInput, 'schemaVersion' | 'apiOptions' | 'hardwareOptions' | 'references'>,
+  release: ScopedRelease,
+) {
   const issues = apiOptionIssues(input, release)
   if (issues.length > 0)
     throw new ApplicationError('INVALID_SCENARIO', '구체 API 대안의 근거가 잘못되었다.', issues)
@@ -723,7 +726,9 @@ function baseThroughputOf(
 }
 
 /** 형식 5의 공급업체 가격 선택이다. 형식 1~4와 선택이 없는 입력은 빈 목록이다(2D 7-5). */
-function vendorPricesOf(input: ScenarioInput): readonly VendorPriceSelectionInput[] {
+function vendorPricesOf(
+  input: Pick<ScenarioInput, 'references'>,
+): readonly VendorPriceSelectionInput[] {
   return input.references?.vendorPriceSelections ?? []
 }
 
@@ -803,12 +808,14 @@ function apiOptionOf(
 export function candidateApiOptions(
   release: ScopedRelease,
   vendorPrices: readonly VendorPriceSelectionInput[] = [],
+  input?: Pick<ScenarioInput, 'apiOptions' | 'hardwareOptions' | 'references'>,
 ) {
-  return Object.freeze(
-    release.options
+  return Object.freeze([
+    ...release.options
       .filter((template): template is ApiOptionTemplate => template.kind === 'api')
       .map((template) => apiOptionOf(template, release, vendorPrices)),
-  )
+    ...(input === undefined ? [] : concreteApiOptionsOf({ ...input, schemaVersion: 6 }, release)),
+  ])
 }
 
 function optionOf(

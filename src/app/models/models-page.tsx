@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { DecisionDraft } from '@/application/scenario/decision-draft'
+import type { SaveResultDto } from '@/application/platform/dtos/projects'
+import { PlatformApiClient } from '@/infrastructure/api-client/platform-api-client'
+import { browserSessionToken } from '../saved-scenario-services'
 import {
   ModelPerformanceScreen,
   type ModelPerformanceServices,
@@ -17,6 +20,9 @@ import {
 import { container, MODELS_PARAM, screenQuery } from '../app-services'
 
 const services: ModelPerformanceServices = {
+  adoptPerformance: (input, selection, date) =>
+    container.applyApiCandidate.adoptPerformance(input, selection, date),
+  applyApiCandidate: (input, request) => container.applyApiCandidate.execute(input, request),
   catalog: { listModelCatalog: (query) => container.listModelCatalog.execute(query) },
   currentReleaseId: async () => (await container.resolveCurrentDataBundle.execute()).priceReleaseId,
   currentSnapshotId: (source) => container.currentModelPerformance(source),
@@ -24,6 +30,9 @@ const services: ModelPerformanceServices = {
     container.compareModelPerformance.execute(input, settings),
 }
 const draftServices: ModelPerformanceServices<DecisionDraft> = {
+  adoptPerformance: (input, selection, date) =>
+    container.applyApiCandidate.adoptPerformance(input, selection, date),
+  applyApiCandidate: (input, request) => container.applyApiCandidate.execute(input, request),
   catalog: services.catalog,
   currentReleaseId: services.currentReleaseId,
   currentSnapshotId: services.currentSnapshotId,
@@ -92,6 +101,8 @@ export function ModelsPage() {
         initialState={initialState}
         onStateChange={recordState}
         onStartWithDefault={startOver}
+        onScenarioChange={store.setDecisionDraft}
+        onComparisonChange={store.startComparison}
       />
     )
   return (
@@ -105,6 +116,27 @@ export function ModelsPage() {
           onStateChange={recordState}
           onStartWithDefault={startOver}
           onScenarioChange={store.setScenario}
+          onComparisonChange={async (scenario) => {
+            if (ready.savedRevision === undefined) {
+              store.startComparison(scenario)
+              return
+            }
+            const api = new PlatformApiClient({ getToken: browserSessionToken })
+            const saved = await api.request<SaveResultDto>(
+              `/api/scenarios/${ready.savedRevision.scenarioId}/fork`,
+              {
+                method: 'POST',
+                body: {
+                  sourceRevisionId: ready.savedRevision.id,
+                  purpose: 'price_refresh',
+                  name: `${ready.savedRevision.scenario.name} 모델 비교`.slice(0, 100),
+                  referenceReleaseId: scenario.releaseId,
+                  comparisonInput: scenario,
+                },
+              },
+            )
+            store.startComparison(saved.revision.input, saved.revision, ready.scenario)
+          }}
           mixHrefFor={(scenario) => mixHrefFor(ready, scenario)}
         />
       )}

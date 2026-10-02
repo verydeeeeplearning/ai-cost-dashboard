@@ -2,6 +2,7 @@
 
 import { usePathname } from 'next/navigation'
 import dynamic from 'next/dynamic'
+import Link from 'next/link'
 import { useCallback, useMemo } from 'react'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { OrganizationFxDto } from '@/application/platform/dtos/exchange-rates'
@@ -107,26 +108,40 @@ export function NavRailClient({ authEnabled = false }: { readonly authEnabled?: 
 
 /** 문맥 막대에 현재 시나리오, 시나리오 변경, 시나리오 불러오기, 유스케이스를 연결한다. */
 export function ContextBarClient({ authEnabled = false }: { readonly authEnabled?: boolean }) {
-  const { state, setScenario, replaceScenario, dirty } = useScenarioStore()
+  const { state, setScenario, replaceScenario, dirty, comparisonSource, restoreComparison } =
+    useScenarioStore()
   const barServices = useMemo(() => barServicesFor(authEnabled), [authEnabled])
   const library = useMemo(
     () => ({ services: libraryServices, onLoad: replaceScenario }),
     [replaceScenario],
   )
   return (
-    <ContextBar
-      state={state}
-      services={barServices}
-      onScenarioChange={setScenario}
-      buildShareUrl={buildShareUrl}
-      library={library}
-      unsavedChanges={dirty}
-      // 로그인 기능이 없는 배포는 계약 가격을 읽을 수 없다. 로그인 기능이 있으면 조직 자료 조회(P15)가 권한을 확인한다.
-      contractAccess={authEnabled ? 'signed_in' : 'signed_out'}
-      {...(authEnabled ? { accountArea: <AuthArea /> } : {})}
-      {...(authEnabled
-        ? { platform: { render: (record) => <PlatformScenarioControls client={record} /> } }
-        : {})}
-    />
+    <>
+      {comparisonSource === undefined ? null : (
+        <aside aria-label="별도 비교안">
+          <p>원래 입력을 보존한 비교안이다.</p>
+          <Link href={state.status === 'ready' ? `/mix${screenQuery(state)}` : '/workloads'}>
+            비교안 계속 검토
+          </Link>
+          <button type="button" onClick={restoreComparison}>
+            원래 검토로 돌아가기
+          </button>
+        </aside>
+      )}
+      <ContextBar
+        state={state}
+        services={barServices}
+        onScenarioChange={setScenario}
+        buildShareUrl={buildShareUrl}
+        library={library}
+        unsavedChanges={dirty}
+        // 로그인 기능이 없는 배포는 계약 가격을 읽을 수 없다. 로그인 기능이 있으면 조직 자료 조회(P15)가 권한을 확인한다.
+        contractAccess={authEnabled ? 'signed_in' : 'signed_out'}
+        {...(authEnabled ? { accountArea: <AuthArea /> } : {})}
+        {...(authEnabled
+          ? { platform: { render: (record) => <PlatformScenarioControls client={record} /> } }
+          : {})}
+      />
+    </>
   )
 }

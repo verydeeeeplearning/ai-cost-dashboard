@@ -37,6 +37,88 @@ function DraftScreen() {
 }
 
 describe('새 검토의 초안 저장 상태', () => {
+  it('저장 비교 응답을 기다리는 동안 바꾼 입력을 지연 응답으로 덮어쓰지 않는다', async () => {
+    let finish: (() => void) | undefined
+    const pending = new Promise<void>((resolve) => {
+      finish = resolve
+    })
+    function DelayedComparison() {
+      const store = useScenarioStore()
+      if (store.state.status !== 'ready') return <p>불러오는 중</p>
+      const origin = store.state.scenario
+      return (
+        <>
+          <p>{origin.releaseId}</p>
+          <button
+            onClick={() => {
+              void pending.then(() =>
+                store.startComparison(
+                  { ...origin, releaseId: 'late-comparison' },
+                  undefined,
+                  origin,
+                ),
+              )
+            }}
+          >
+            저장 비교 요청
+          </button>
+          <button onClick={() => store.setScenario({ ...origin, releaseId: 'edited-input' })}>
+            다른 입력 편집
+          </button>
+        </>
+      )
+    }
+    render(
+      <ScenarioStoreProvider services={fakeServices()} locationKey="/models">
+        <DelayedComparison />
+      </ScenarioStoreProvider>,
+    )
+    await screen.findByText('synthetic-release')
+    await userEvent.click(screen.getByRole('button', { name: '저장 비교 요청' }))
+    await userEvent.click(screen.getByRole('button', { name: '다른 입력 편집' }))
+    finish!()
+    await waitFor(() => expect(screen.getByText('edited-input')).toBeInTheDocument())
+    expect(screen.queryByText('late-comparison')).not.toBeInTheDocument()
+  })
+  it.each(['ready', 'draft'] as const)(
+    '서버 실행 없이 별도 로컬 비교를 열고 원래 입력을 복원한다: %s',
+    async (kind) => {
+      const original =
+        kind === 'ready'
+          ? ready(syntheticScenario())
+          : { status: 'draft' as const, draft: createDecisionDraft('synthetic-release') }
+      const services = fakeServices(original)
+      function Comparison() {
+        const store = useScenarioStore()
+        if (store.state.status !== 'ready' && store.state.status !== 'draft')
+          return <p>불러오는 중</p>
+        const input = store.state.status === 'ready' ? store.state.scenario : store.state.draft
+        return (
+          <>
+            <p>{input.releaseId}</p>
+            <p>{store.comparisonSource === undefined ? '원본 문맥' : '별도 비교 문맥'}</p>
+            <button onClick={() => store.startComparison({ ...input, releaseId: 'new-release' })}>
+              비교 열기
+            </button>
+            <button onClick={store.restoreComparison}>비교 닫기</button>
+          </>
+        )
+      }
+      render(
+        <ScenarioStoreProvider services={services} locationKey="/models">
+          <Comparison />
+        </ScenarioStoreProvider>,
+      )
+      await screen.findByText('synthetic-release')
+      await userEvent.click(screen.getByRole('button', { name: '비교 열기' }))
+      await screen.findByText('new-release')
+      expect(screen.getByText('별도 비교 문맥')).toBeInTheDocument()
+      await userEvent.click(screen.getByRole('button', { name: '비교 닫기' }))
+      await screen.findByText('synthetic-release')
+      expect(screen.getByText('원본 문맥')).toBeInTheDocument()
+      expect(services.loadDefault).not.toHaveBeenCalled()
+    },
+  )
   it('빈 초안에서 시작하고 일부 입력을 ready 입력이나 주소의 시나리오로 저장하지 않는다', async () => {
     const services = fakeServices({ status: 'draft', draft: createDecisionDraft('release') })
     render(

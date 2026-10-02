@@ -11,7 +11,7 @@ import { performanceOf } from '@/application/reference-data/model-performance-sn
 
 /** 지정한 자료만 조회한다. 범위·모델 개정·지표가 다르면 최신 자료로 대체하지 않는다. */
 export async function loadModelPerformanceReferences(
-  input: ScenarioInput,
+  input: Pick<ScenarioInput, 'references'>,
   dependencies: {
     readonly modelPerformance?: ModelPerformanceRepository
     readonly performanceContext?:

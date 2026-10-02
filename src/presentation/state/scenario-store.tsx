@@ -72,6 +72,13 @@ export interface ScenarioStoreServices {
 }
 
 export interface ScenarioStore {
+  readonly comparisonSource: ScenarioLoadState | undefined
+  readonly startComparison: (
+    input: ScenarioInput | DecisionDraft,
+    revision?: RevisionDetailDto,
+    expectedInput?: ScenarioInput | DecisionDraft,
+  ) => void
+  readonly restoreComparison: () => void
   readonly state: ScenarioLoadState
   readonly startNewReview: (releaseId: string) => void
   readonly setDecisionDraft: (draft: DecisionDraft) => void
@@ -100,6 +107,7 @@ export interface ScenarioStore {
 
 interface StoreState {
   readonly load: ScenarioLoadState
+  readonly comparisonSource?: ScenarioLoadState
   /** 사용자가 바꾼 횟수다. 값이 바뀌면 현재 상태를 주소에 기록한다. */
   readonly changes: number
   readonly resetKey: number
@@ -419,6 +427,50 @@ export function ScenarioStoreProvider({
     }))
   }, [])
 
+  const startComparison = useCallback(
+    (
+      input: ScenarioInput | DecisionDraft,
+      revision?: RevisionDetailDto,
+      expectedInput?: ScenarioInput | DecisionDraft,
+    ) => {
+      setStore((current) => {
+        const activeInput =
+          current.load.status === 'ready'
+            ? current.load.scenario
+            : current.load.status === 'draft'
+              ? current.load.draft
+              : undefined
+        if (expectedInput !== undefined && activeInput !== expectedInput) return current
+        return {
+          ...current,
+          comparisonSource: current.comparisonSource ?? current.load,
+          load:
+            'schemaVersion' in input
+              ? {
+                  status: 'ready',
+                  scenario: input,
+                  ...(revision === undefined ? {} : { savedRevision: revision }),
+                }
+              : { status: 'draft', draft: input },
+          changes: current.changes + 1,
+          resetKey: current.resetKey + 1,
+        }
+      })
+    },
+    [],
+  )
+  const restoreComparison = useCallback(() => {
+    setStore((current) =>
+      current.comparisonSource === undefined
+        ? current
+        : {
+            load: current.comparisonSource,
+            changes: current.changes + 1,
+            resetKey: current.resetKey + 1,
+          },
+    )
+  }, [])
+
   const adoptRevision = useCallback(
     (revision: RevisionDetailDto) => {
       loadSequence.current += 1
@@ -457,6 +509,9 @@ export function ScenarioStoreProvider({
   const value = useMemo<ScenarioStore>(
     () => ({
       state: store.load,
+      comparisonSource: store.comparisonSource,
+      startComparison,
+      restoreComparison,
       startNewReview,
       setDecisionDraft,
       setScenario,
@@ -471,6 +526,9 @@ export function ScenarioStoreProvider({
     }),
     [
       store.load,
+      store.comparisonSource,
+      startComparison,
+      restoreComparison,
       startNewReview,
       setDecisionDraft,
       store.resetKey,

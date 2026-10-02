@@ -373,6 +373,8 @@ export function createProjectApiRoutes(
           orgIds,
         )
         if (source === null || source.scenarioId !== id) throw new PlatformError('NOT_FOUND')
+        if (ctx.body.comparisonInput !== undefined)
+          return saveResponse(ctx, await fork.execute(requestContext(ctx), ctx.body, txOf(ctx)))
         if (ctx.body.purpose !== 'price_refresh') {
           if (ctx.body.contractReleaseId !== undefined)
             throw new PlatformError('VALIDATION_FAILED', '계약 가격은 가격 갱신 복제에만 지정한다.')

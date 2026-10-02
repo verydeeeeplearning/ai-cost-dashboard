@@ -49,10 +49,14 @@ export interface ModelPerformancePriceDto {
 export interface ApplicableOptionDto {
   readonly optionId: string
   readonly name: string
+  readonly modelId?: string
+  readonly priceRevisionId?: string
+  readonly price?: ModelPerformancePriceDto
 }
 
 export interface ModelPerformancePointDto {
   readonly modelId: string
+  readonly modelRevisionId?: string
   readonly name: string
   readonly company: string
   readonly weights: ModelWeights | null
@@ -117,8 +121,10 @@ export interface ModelPerformanceCandidateDto extends Pick<
   'id' | 'name' | 'company' | 'weights' | 'qualityTier' | 'aliases' | 'externalIds'
 > {
   readonly score?: ModelPerformanceScoreDto
+  readonly modelRevisionId?: string
   readonly price?: ModelPerformancePriceDto
   readonly reasons: readonly ModelPerformanceMissingDto['reason'][]
+  readonly applicableOptions?: readonly ApplicableOptionDto[]
 }
 
 export interface TierInversionModelDto {
@@ -146,7 +152,10 @@ export interface ModelPerformanceViewDto {
     readonly model: string
     readonly inCandidates: boolean
   }
-  readonly source: ModelPerformanceSource & { readonly snapshotId: string }
+  readonly source: ModelPerformanceSource & {
+    readonly snapshotId: string
+    readonly snapshotHash?: string
+  }
   readonly price: {
     readonly releaseId: string
     readonly title: string

@@ -5,6 +5,28 @@ import {
 } from '@/presentation/view-models/models-screen-state'
 
 describe('모델 성능 화면 상태', () => {
+  it('후보 목록을 보기 상태로만 복원하고 중복·잘못된 ID·개수 초과를 제거한다', () => {
+    const text = encodeModelsState({
+      settings: {},
+      view: 'chart',
+      sort: 'score',
+      candidateIds: ['alpha', 'beta'],
+    })
+    expect(decodeModelsState(text)).toEqual({ candidateIds: ['alpha', 'beta'] })
+    expect(
+      decodeModelsState(
+        JSON.stringify({
+          candidateIds: [
+            'alpha',
+            'alpha',
+            '../bad',
+            '',
+            ...Array.from({ length: 30 }, (_, index) => `candidate-${index}`),
+          ],
+        }),
+      ).candidateIds,
+    ).toHaveLength(20)
+  })
   it('탐색 자료 ID와 외부 모델 검색어를 복원하며 계산 입력과 분리한다', () => {
     const state = {
       settings: { explorationReleaseId: 'pub-new-models' },

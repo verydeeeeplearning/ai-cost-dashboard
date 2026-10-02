@@ -15,6 +15,7 @@ import { CompareHardware } from '@/application/use-cases/compare-hardware'
 import { CompareModelPerformance } from '@/application/use-cases/compare-model-performance'
 import { ReadDecisionWorkloads } from '@/application/use-cases/read-decision-workloads'
 import { SetDecisionBaseline } from '@/application/use-cases/set-decision-baseline'
+import { ApplyApiCandidate } from '@/application/use-cases/apply-api-candidate'
 import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import { ListScenarios } from '@/application/use-cases/list-scenarios'
 import { LoadScenario } from '@/application/use-cases/load-scenario'
@@ -70,6 +71,7 @@ import {
 
 /** 화면이 사용하는 유스케이스와 어댑터다. */
 export interface Container {
+  readonly applyApiCandidate: ApplyApiCandidate
   readonly currentModelPerformance: (source: ModelPerformanceSource) => Promise<string | null>
   /** 공개 환율 개정 조회다(2C 6-4). 기준정보를 HTTP로 읽는 배포만 제공하고, 번들 배포는 null이다. */
   readonly exchangeRates: HttpExchangeRateReader | null
@@ -192,6 +194,7 @@ export function createContainer(options: ContainerOptions = {}): Container {
     createDefaultScenario: new CreateDefaultScenario({ referenceData }),
     readDecisionWorkloads: new ReadDecisionWorkloads({ referenceData }),
     setDecisionBaseline: new SetDecisionBaseline(dependencies),
+    applyApiCandidate: new ApplyApiCandidate(dependencies),
     switchWorkloadSet: new SwitchWorkloadSet({ referenceData }),
     listReferenceVersions: new ListReferenceVersions({ referenceData }),
     changeReferenceVersion: new ChangeReferenceVersion({ referenceData }),

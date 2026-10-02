@@ -23,7 +23,8 @@ export type DecisionDraft = Omit<
 }
 
 /** 후보 비교에 필요한 수요다. 선택과 기준 조합을 만들지 않는다. */
-export type CandidateDemandInput = ScenarioDemandInput & Pick<ScenarioInput, 'references'>
+export type CandidateDemandInput = ScenarioDemandInput &
+  Pick<ScenarioInput, 'references' | 'apiOptions' | 'hardwareOptions'>
 
 export type DecisionDraftPreparation =
   | { readonly status: 'empty' | 'partial'; readonly issues: readonly FieldIssue[] }
@@ -105,6 +106,8 @@ export function prepareDecisionDraft(
     periods: draft.periods,
     workloads,
     ...(draft.references === undefined ? {} : { references: draft.references }),
+    ...(draft.apiOptions === undefined ? {} : { apiOptions: draft.apiOptions }),
+    ...(draft.hardwareOptions === undefined ? {} : { hardwareOptions: draft.hardwareOptions }),
   }
   const issues = validateCandidateDemand(candidateInput, scope)
   if (issues.length > 0) return { status: 'partial', issues }

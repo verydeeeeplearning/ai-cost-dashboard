@@ -5,7 +5,11 @@ import {
 } from '@/domain/entities/deployment-option'
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import { priceEvidenceInputs } from '@/domain/platform/catalog/price-evidence'
-import { resolvePrice, type PriceSelection } from '@/domain/platform/catalog/resolve-price'
+import {
+  resolvePrice,
+  type PriceSelection,
+  type PriceQuery,
+} from '@/domain/platform/catalog/resolve-price'
 import type { PriceDimension, PriceRevision } from '@/domain/platform/catalog/price-revision'
 import { requireBetween, requireNonNegative, requirePositive } from '@/domain/shared/input-guards'
 import { REASON_CODES } from '@/domain/shared/reason-codes'
@@ -289,6 +293,27 @@ export function calculateApiOptionCost(
   return Object.freeze(result)
 }
 
+/** 계산과 후보 적용이 같은 실제 요청 길이·과금 조건으로 가격을 조회한다. */
+export function apiPriceQuery(
+  selection: PriceSelection,
+  batch: boolean,
+  inputTokensPerRequest?: Decimal,
+  cacheTtlSeconds?: number,
+): Omit<PriceQuery, 'dimension'> {
+  const rawContext =
+    inputTokensPerRequest === undefined || !inputTokensPerRequest.isInteger()
+      ? undefined
+      : Number(inputTokensPerRequest.toString())
+  const contextTokens =
+    rawContext !== undefined && Number.isSafeInteger(rawContext) ? rawContext : undefined
+  return {
+    ...selection.query,
+    batch,
+    ...(contextTokens === undefined ? {} : { contextTokens }),
+    ...(cacheTtlSeconds === undefined ? {} : { cacheTtlSeconds }),
+  }
+}
+
 /** 항목별 개정을 선택한 뒤 같은 토큰 비용 산식으로 계산한다. 누락·미지원 조건은 항목별로 보존한다. */
 function calculateRevisionApiCost(usage: ApiUsage, selection: PriceSelection): CostCalculation {
   const billing = usage.billing ?? {
@@ -306,12 +331,6 @@ function calculateRevisionApiCost(usage: ApiUsage, selection: PriceSelection): C
     (!Number.isSafeInteger(cacheTtlSeconds) || cacheTtlSeconds <= 0)
   )
     throw new InvalidInputError('cacheTtlSeconds', '캐시 TTL은 0보다 큰 정수여야 한다.')
-  const rawContext =
-    inputTokensPerRequest === undefined || !inputTokensPerRequest.isInteger()
-      ? undefined
-      : Number(inputTokensPerRequest.toString())
-  const contextTokens =
-    rawContext !== undefined && Number.isSafeInteger(rawContext) ? rawContext : undefined
   const inputs: EvidenceInput[] = [
     evidenceInput('inputTokens', volume.input, 'tokens'),
     evidenceInput('outputTokens', volume.output, 'tokens'),
@@ -339,12 +358,7 @@ function calculateRevisionApiCost(usage: ApiUsage, selection: PriceSelection): C
   const requestPriceExists = candidates.some((price) => price.dimension === 'request')
   for (const batch of [false, true]) {
     const factor = batch ? billing.batchShare : Decimal.ONE.minus(billing.batchShare)
-    const query = {
-      ...selection.query,
-      batch,
-      ...(contextTokens === undefined ? {} : { contextTokens }),
-      ...(cacheTtlSeconds === undefined ? {} : { cacheTtlSeconds }),
-    }
+    const query = apiPriceQuery(selection, batch, inputTokensPerRequest, cacheTtlSeconds)
     const lines: readonly [PriceDimension, string, Decimal][] = [
       [
         'input_token',

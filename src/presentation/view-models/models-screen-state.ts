@@ -25,11 +25,12 @@ export interface ModelsScreenState {
   readonly view: ModelsView
   readonly sort: ModelsSort
   readonly search?: string
+  readonly candidateIds?: readonly string[]
 }
 
 const METRICS: readonly ModelPerformanceMetricId[] = MODEL_PERFORMANCE_METRIC_IDS
 const WEIGHTS: readonly ModelWeights[] = ['open', 'closed']
-const MAX_LENGTH = 1000
+const MAX_LENGTH = 4000
 const MAX_TEXT = 200
 
 /** 기본 상태이면, 빈 문자열이다. */
@@ -39,6 +40,7 @@ export function encodeModelsState(state: ModelsScreenState): string {
     ...(state.view === 'chart' ? {} : { view: state.view }),
     ...(state.sort === 'score' ? {} : { sort: state.sort }),
     ...(state.search ? { search: state.search } : {}),
+    ...(state.candidateIds?.length ? { candidateIds: state.candidateIds } : {}),
   }
   return Object.keys(body).length === 0 ? '' : JSON.stringify(body)
 }
@@ -81,6 +83,18 @@ export function decodeModelsState(text: string): Partial<ModelsScreenState> {
   const view = MODELS_VIEWS.find((item) => item === parsed.view)
   const sort = MODELS_SORTS.find((item) => item === parsed.sort)
   return {
+    ...(Array.isArray(parsed.candidateIds)
+      ? {
+          candidateIds: [
+            ...new Set(
+              parsed.candidateIds.filter(
+                (id): id is string =>
+                  typeof id === 'string' && id.length <= 128 && /^[A-Za-z0-9._-]+$/.test(id),
+              ),
+            ),
+          ].slice(0, 20),
+        }
+      : {}),
     ...(Object.keys(settings).length === 0 ? {} : { settings }),
     ...(view === undefined ? {} : { view }),
     ...(sort === undefined ? {} : { sort }),

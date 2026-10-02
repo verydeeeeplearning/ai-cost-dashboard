@@ -8,8 +8,16 @@ import type { ModelWeights } from '@/application/dtos/model-catalog'
 import type {
   ModelPerformanceSettings,
   ModelPerformanceViewDto,
+  ApplicableOptionDto,
 } from '@/application/dtos/model-performance-view'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type {
+  ApplyApiCandidateRequest,
+  ApiCandidateApplication,
+} from '@/application/use-cases/apply-api-candidate'
+import type {
+  ScenarioInput,
+  ModelPerformanceSelectionInput,
+} from '@/application/dtos/scenario-input'
 import type { DecisionDraft } from '@/application/scenario/decision-draft'
 import type { Result } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
@@ -38,9 +46,19 @@ import styles from './model-performance-screen.module.css'
 import { ModelScatterChart, type ScatterChartLoader } from './model-scatter-chart'
 import { CalculationFailure } from './scenario-gate'
 import { CatalogScreen, type CatalogServices } from './catalog-screen'
+import { ConfirmDialog } from './platform/confirm-dialog'
 
 /** 모델 성능 비교 화면이 사용하는 유스케이스다. 화면은 계산 규칙을 직접 호출하지 않는다. */
 export interface ModelPerformanceServices<T = ScenarioInput> {
+  readonly adoptPerformance?: (
+    input: T,
+    selection: ModelPerformanceSelectionInput,
+    valuationDate: string,
+  ) => Promise<Result<T>>
+  readonly applyApiCandidate?: (
+    input: T,
+    request: ApplyApiCandidateRequest,
+  ) => Promise<Result<ApiCandidateApplication<T>>>
   readonly catalog?: CatalogServices
   readonly currentReleaseId?: () => Promise<string>
   readonly currentSnapshotId?: (source: ModelPerformanceSource) => Promise<string | null>
@@ -60,6 +78,7 @@ interface ModelPerformanceScreenProps<T extends ScenarioInput | DecisionDraft> {
   readonly onStartWithDefault?: () => void
   /** 모델을 조합에 적용해 바뀐 시나리오를 받는다. 없으면, 적용 버튼을 표시하지 않는다. */
   readonly onScenarioChange?: (scenario: T) => void
+  readonly onComparisonChange?: (scenario: T) => void | Promise<void>
   /** 적용한 시나리오로 조합 화면을 여는 주소를 만든다. */
   readonly mixHrefFor?: (scenario: T) => string
 }
@@ -92,6 +111,7 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
   chartLoader,
   onStartWithDefault,
   onScenarioChange,
+  onComparisonChange,
   mixHrefFor,
 }: ModelPerformanceScreenProps<T>) {
   const copy = COPY.modelsPage
@@ -101,6 +121,20 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
   const [view, setView] = useState<ModelsView>(initialState?.view ?? 'chart')
   const [sort, setSort] = useState<ModelsSort>(initialState?.sort ?? 'score')
   const [search, setSearch] = useState(initialState?.search ?? '')
+  const [candidateIds, setCandidateIds] = useState<readonly string[]>(
+    initialState?.candidateIds ?? [],
+  )
+  const [application, setApplication] = useState<{
+    origin: T
+    value: ApiCandidateApplication<T>
+    kind: 'selection' | 'baseline'
+    name: string
+  }>()
+  const [applying, setApplying] = useState(false)
+  const currentInput = useRef(initialScenario)
+  useEffect(() => {
+    currentInput.current = initialScenario
+  }, [initialScenario])
   const request = useMemo<Request<T>>(
     () => ({ scenario: initialScenario, settings }),
     [initialScenario, settings],
@@ -195,8 +229,18 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
       view,
       sort,
       ...(search === '' ? {} : { search }),
+      ...(candidateIds.length === 0 ? {} : { candidateIds }),
     })
-  }, [settings, view, sort, search, onStateChange, calculated, services.currentReleaseId])
+  }, [
+    settings,
+    view,
+    sort,
+    search,
+    candidateIds,
+    onStateChange,
+    calculated,
+    services.currentReleaseId,
+  ])
 
   const rows = useMemo(
     () => (calculated === undefined ? [] : modelPerformanceRows(calculated, search, sort)),
@@ -247,8 +291,8 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
   const workload = calculated.workloads.find(({ id }) => id === calculated.workloadId)
   const applicationPending =
     onScenarioChange === undefined ||
-    calculated.catalogSchemaVersion === 3 ||
-    calculated.price.releaseId !== initialScenario.releaseId
+    (calculated.catalogSchemaVersion === 3 && services.applyApiCandidate === undefined) ||
+    calculated.costBasis === 'model_listing'
   const update = (patch: ModelPerformanceSettings) =>
     setSettings((current) => ({ ...current, ...patch }))
   const apply = (optionId: string, optionName: string) => {
@@ -270,6 +314,92 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
       text: copy.applied(workload?.name ?? calculated.workloadId, optionName),
       ...(mixHrefFor === undefined ? {} : { href: mixHrefFor(scenario) }),
     })
+  }
+
+  const commitApplication = async (value: ApiCandidateApplication<T>, name: string) => {
+    if (value.releaseChanged && onComparisonChange !== undefined) {
+      await onComparisonChange(value.input)
+      setApplication(undefined)
+      return
+    }
+    onScenarioChange?.(value.input)
+    setApplication(undefined)
+    setApplied({
+      text: copy.applied(workload?.name ?? calculated.workloadId ?? '', name),
+      ...(mixHrefFor === undefined ? {} : { href: mixHrefFor(value.input) }),
+    })
+  }
+  const applyCandidate = async (
+    option: ApplicableOptionDto,
+    kind: 'selection' | 'baseline' = 'selection',
+  ) => {
+    if (option.modelId === undefined) {
+      if (kind === 'selection') apply(option.optionId, option.name)
+      return
+    }
+    if (services.applyApiCandidate === undefined || calculated.workloadId === null || applying)
+      return
+    const origin = initialScenario
+    setApplying(true)
+    const result = await settle(
+      services.applyApiCandidate(origin, {
+        workloadId: calculated.workloadId,
+        modelId: option.modelId,
+        sourceOptionId: option.optionId,
+        ...(option.priceRevisionId === undefined
+          ? {}
+          : { priceRevisionId: option.priceRevisionId }),
+        releaseId: calculated.price.releaseId,
+        valuationDate: origin.references?.valuationDate ?? new Date().toISOString().slice(0, 10),
+        target: kind,
+      }),
+    )
+    setApplying(false)
+    if (currentInput.current !== origin) {
+      setApplied({ text: '입력이 바뀌었다. 현재 조건으로 후보를 다시 적용한다.' })
+      return
+    }
+    if (!result.ok) {
+      setApplied({ text: result.error.message })
+      return
+    }
+    if (result.value.releaseChanged || kind === 'baseline')
+      setApplication({ origin, value: result.value, kind, name: option.name })
+    else await commitApplication(result.value, option.name)
+  }
+  const adoptPerformance = async (modelId: string, modelRevisionId: string) => {
+    if (
+      services.adoptPerformance === undefined ||
+      calculated.source.snapshotHash === undefined ||
+      applying
+    )
+      return
+    const origin = initialScenario
+    setApplying(true)
+    const result = await settle(
+      services.adoptPerformance(
+        origin,
+        {
+          modelId,
+          modelRevisionId,
+          snapshotId: calculated.source.snapshotId,
+          snapshotHash: calculated.source.snapshotHash,
+          metricIds: [calculated.metric],
+        },
+        origin.references?.valuationDate ?? new Date().toISOString().slice(0, 10),
+      ),
+    )
+    setApplying(false)
+    if (currentInput.current !== origin) {
+      setApplied({ text: '입력이 바뀌었다. 현재 조건으로 근거를 다시 채택한다.' })
+      return
+    }
+    if (result.ok) {
+      onScenarioChange?.(result.value)
+      setApplied({
+        text: '선택한 고정 성능 근거를 채택했다. 같은 모델의 이전 근거는 현재 입력에서 교체한다.',
+      })
+    } else setApplied({ text: result.error.message })
   }
 
   return (
@@ -537,6 +667,33 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
                       )
                       .join(' · ')}
                   </span>
+                  <button
+                    type="button"
+                    className={styles.apply}
+                    disabled={candidateIds.length >= 20 && !candidateIds.includes(point.modelId)}
+                    onClick={() =>
+                      setCandidateIds((current) =>
+                        current.includes(point.modelId)
+                          ? current.filter((id) => id !== point.modelId)
+                          : [...current, point.modelId],
+                      )
+                    }
+                  >
+                    {candidateIds.includes(point.modelId) ? '후보에서 제거' : '후보에 추가'}
+                  </button>
+                  {services.adoptPerformance === undefined ||
+                  point.modelRevisionId === undefined ||
+                  calculated.source.snapshotHash === undefined ||
+                  calculated.source.withdrawal !== undefined ? null : (
+                    <button
+                      type="button"
+                      className={styles.apply}
+                      disabled={applying || onScenarioChange === undefined}
+                      onClick={() => void adoptPerformance(point.modelId, point.modelRevisionId!)}
+                    >
+                      성능 근거 채택
+                    </button>
+                  )}
                   {(point.applicableOptions?.length ?? 0) === 0 || applicationPending ? (
                     <span className={styles.muted}>
                       {applicationPending ? '가격·조건 검토 필요' : copy.table.notApplicable}
@@ -544,16 +701,38 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
                   ) : (
                     point.applicableOptions?.map((option) => (
                       <button
-                        key={option.optionId}
+                        key={`${option.optionId}:${option.priceRevisionId ?? ''}`}
                         type="button"
                         className={styles.apply}
-                        disabled={calculated.selectedOptionId === option.optionId}
-                        onClick={() => apply(option.optionId, option.name)}
+                        disabled={
+                          applying ||
+                          (option.modelId === undefined &&
+                            calculated.selectedOptionId === option.optionId)
+                        }
+                        onClick={() => void applyCandidate(option)}
                       >
                         {copy.table.apply(option.name)}
+                        {option.price === undefined
+                          ? ''
+                          : ` · 입력 ${formatMoneyFull(option.price.inputPerMillion)} / 출력 ${formatMoneyFull(option.price.outputPerMillion)} (100만 토큰)`}
                       </button>
                     ))
                   )}
+                  {applicationPending || initialScenario.baselineSelection === null
+                    ? null
+                    : point.applicableOptions
+                        ?.filter((option) => option.modelId !== undefined)
+                        .map((option) => (
+                          <button
+                            key={`baseline:${option.optionId}:${option.priceRevisionId ?? ''}`}
+                            type="button"
+                            className={styles.apply}
+                            disabled={applying}
+                            onClick={() => void applyCandidate(option, 'baseline')}
+                          >
+                            {option.name} 기준으로 변경
+                          </button>
+                        ))}
                 </td>
               </tr>
             ))}
@@ -562,6 +741,7 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
       </div>
 
       <div className={styles.notes}>
+        <p>검토 후보 {candidateIds.length}개다. 후보 추가는 계산과 기준 조합을 바꾸지 않는다.</p>
         {calculated.tierInversions.length === 0 ? null : (
           <section className={styles.note}>
             <h2>{copy.inversions.heading(calculated.tierInversions.length)}</h2>
@@ -609,6 +789,28 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
           <p className={styles.muted}>{copy.sources.limitation}</p>
         </section>
       </div>
+      {application === undefined ? null : (
+        <ConfirmDialog
+          title={
+            application.value.releaseChanged ? '새 기준자료로 비교안 만들기' : '비교 기준 변경'
+          }
+          message={`${application.value.releaseChanged ? '기준자료 전체의 가격·가정이 바뀔 수 있다. 원래 검토와 고정 실행을 보존한 비교안을 만든다.' : '대상 업무의 기준만 바꾸며 선택안과 다른 업무의 기준은 유지한다.'} ${application.value.beforeCost?.status === 'calculated' && application.value.afterCost?.status === 'calculated' ? `변경 전 ${formatMoneyFull(application.value.beforeCost.value)} → 변경 후 ${formatMoneyFull(application.value.afterCost.value)}다.` : '전체 금액은 필수 조건과 최초 기준 조합을 확인한 뒤 계산한다.'}`}
+          confirmLabel={application.value.releaseChanged ? '비교안 만들기' : '기준 변경'}
+          pending={applying}
+          onCancel={() => setApplication(undefined)}
+          onConfirm={() => {
+            if (application.origin !== initialScenario) {
+              setApplication(undefined)
+              setApplied({ text: '입력이 바뀌었다. 후보를 다시 적용한다.' })
+              return
+            }
+            setApplying(true)
+            void commitApplication(application.value, application.name)
+              .catch(() => setApplied({ text: '비교안을 만들지 못했다. 원래 입력을 유지한다.' }))
+              .finally(() => setApplying(false))
+          }}
+        />
+      )}
     </div>
   )
 }

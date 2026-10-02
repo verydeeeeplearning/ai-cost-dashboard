@@ -22,7 +22,10 @@ import {
   type DecisionDraft,
 } from '@/application/scenario/decision-draft'
 import { validateCandidateDemand } from '@/application/scenario/scenario-validation'
-import { vendorPriceSelectionIssues } from '@/application/scenario/vendor-price-selection'
+import {
+  vendorPriceSelectionIssues,
+  withVendorPrice,
+} from '@/application/scenario/vendor-price-selection'
 import { buildScenarioDemand, candidateApiOptions } from '@/application/scenario/scenario-model'
 import { scopeRelease } from '@/application/reference-data/scope-release'
 import { ApplicationError, type FieldIssue, type Result } from '@/application/errors'
@@ -45,6 +48,7 @@ import {
 import type { Workload } from '@/domain/entities/workload'
 import type { DeploymentOption } from '@/domain/entities/deployment-option'
 import { resolvePrice } from '@/domain/platform/catalog/resolve-price'
+import { apiPriceQuery } from '@/domain/services/api-cost'
 import { evaluateEligibility } from '@/domain/policies/eligibility'
 import {
   blendedPricePerMillion,
@@ -135,7 +139,15 @@ export class CompareModelPerformance {
       }))
       if (prepared?.status === 'demand-ready' || prepared?.status === 'ready')
         return deepFreeze({
-          ...(await this.compare({ kind: 'candidate', input: prepared.candidateInput }, settings)),
+          ...(await this.compare(
+            {
+              kind: 'candidate',
+              input: prepared.candidateInput,
+              selectedOptionId:
+                draft.selection[settings.workloadId ?? draft.workloads[0]?.workloadId ?? ''],
+            },
+            settings,
+          )),
           workloads,
         })
       return this.browse(draft, settings, prepared?.issues ?? [], workloads)
@@ -167,7 +179,11 @@ export class CompareModelPerformance {
       totalModels: catalog.totalModels,
       candidates,
       inputIssues,
-      source: { ...snapshot.source, snapshotId: snapshot.snapshotId },
+      source: {
+        ...snapshot.source,
+        snapshotId: snapshot.snapshotId,
+        ...(snapshot.contentHash === undefined ? {} : { snapshotHash: snapshot.contentHash }),
+      },
       price: catalogPrice(catalog),
       workloads,
       workloadId: settings.workloadId ?? draft.workloads[0]?.workloadId ?? null,
@@ -207,7 +223,7 @@ export class CompareModelPerformance {
       release,
       model: {
         ...demand,
-        options: candidateApiOptions(release, input.references?.vendorPriceSelections),
+        options: candidateApiOptions(release, input.references?.vendorPriceSelections, input),
       },
     }
   }
@@ -215,7 +231,7 @@ export class CompareModelPerformance {
   private async compare(
     request:
       | { kind: 'scenario'; input: ScenarioInput }
-      | { kind: 'candidate'; input: CandidateDemandInput },
+      | { kind: 'candidate'; input: CandidateDemandInput; selectedOptionId?: string },
     settings: ModelPerformanceSettings,
   ): Promise<ModelPerformanceViewDto> {
     const { input } = request
@@ -237,17 +253,37 @@ export class CompareModelPerformance {
       throw settingsError('workloadId', `시나리오에 없는 업무다: ${settings.workloadId ?? ''}`)
     }
     const selectedOptionId =
-      request.kind === 'scenario' ? request.input.selection[workload.id] : undefined
+      request.kind === 'scenario' ? request.input.selection[workload.id] : request.selectedOptionId
     const shape = shapeOf(workload)
     const sameRelease = catalog.release.releaseId === input.releaseId
+    const selectedBinding = input.apiOptions?.find((row) => row.id === selectedOptionId)
+    const selectedModel = catalog.models.find((row) => row.id === selectedBinding?.modelId)
+    const explored = sameRelease
+      ? release
+      : scopeRelease(
+          await this.dependencies.referenceData.getRelease(catalog.release.releaseId),
+          input.workloadSetId,
+        )
     const visible = catalog.models.filter(
       (item) => weights === undefined || item.weights === weights,
     )
     const context: ScoreContext = {
       workload,
-      options: sameRelease ? scenario.options : [],
+      options: sameRelease
+        ? scenario.options
+        : explored === undefined
+          ? []
+          : candidateApiOptions(explored),
       selectedOptionId,
       vendorSelections: sameRelease ? (input.references?.vendorPriceSelections ?? []) : [],
+      modern: catalog.schemaVersion === 3,
+      modelOwners: new Map(
+        explored?.options.flatMap((row) =>
+          row.kind === 'api' && row.priceReferences !== undefined
+            ? [[row.id, row.priceReferences.modelId] as const]
+            : [],
+        ),
+      ),
     }
     const candidates = visible.map((model) => candidateOf(model, snapshot, metric, context))
     const scored: ScoredModel[] = []
@@ -291,16 +327,26 @@ export class CompareModelPerformance {
             currentSelection: {
               optionId: selectedOptionId,
               name:
+                scenario.options.find((row) => row.id === selectedOptionId)?.name ??
                 release.options.find((row) => row.id === selectedOptionId)?.name ??
                 selectedOptionId,
               model:
-                release.options.find((row) => row.id === selectedOptionId)?.model ?? '현재 대안',
-              inCandidates: visible.some((row) =>
-                row.options.some((option) => option.id === selectedOptionId),
+                selectedModel?.name ??
+                selectedBinding?.modelId ??
+                release.options.find((row) => row.id === selectedOptionId)?.model ??
+                '현재 대안',
+              inCandidates: visible.some(
+                (row) =>
+                  row.id === selectedBinding?.modelId ||
+                  row.options.some((option) => option.id === selectedOptionId),
               ),
             },
           }),
-      source: { ...snapshot.source, snapshotId: snapshot.snapshotId },
+      source: {
+        ...snapshot.source,
+        snapshotId: snapshot.snapshotId,
+        ...(snapshot.contentHash === undefined ? {} : { snapshotHash: snapshot.contentHash }),
+      },
       price: catalogPrice(catalog),
       workloads: scenario.workloads.map((row) => ({
         ...workloadDtoOf(row),
@@ -420,6 +466,8 @@ interface ScoreContext {
   readonly selectedOptionId: string | undefined
   /** 시나리오의 공급업체 가격 선택이다(2D 7-5). */
   readonly vendorSelections: readonly VendorPriceSelectionInput[]
+  readonly modern: boolean
+  readonly modelOwners: ReadonlyMap<string, string>
 }
 
 /** 모델 점이 사용하는 100만 토큰당 입력·출력 단가와 근거다. */
@@ -476,6 +524,9 @@ function candidateOf(
   if (price === undefined) reasons.push('price_missing')
   return {
     id: model.id,
+    ...(performance?.modelRevisionId === undefined
+      ? {}
+      : { modelRevisionId: performance.modelRevisionId }),
     name: model.name,
     company: model.company,
     weights: model.weights,
@@ -483,6 +534,16 @@ function candidateOf(
     aliases: model.aliases,
     ...(model.externalIds === undefined ? {} : { externalIds: model.externalIds }),
     reasons,
+    ...(context === undefined
+      ? {}
+      : {
+          applicableOptions:
+            model.qualityTier === null
+              ? []
+              : context.modern
+                ? concreteChoicesOf(model.id, context)
+                : applicableOptionsOf(new Set(model.options.map((row) => row.id)), context),
+        }),
     ...(score === undefined
       ? {}
       : {
@@ -511,15 +572,38 @@ function candidateOf(
  */
 function modelPriceOf(model: CatalogModelDto, context: ScoreContext): ModelPrice | undefined {
   const modelOptionIds = new Set(model.options.map(({ id }) => id))
-  for (const option of context.options) {
+  const ordered = context.options.toSorted(
+    (a, b) => Number(b.id === context.selectedOptionId) - Number(a.id === context.selectedOptionId),
+  )
+  for (const option of ordered) {
     if (
       option.kind !== 'api' ||
-      !modelOptionIds.has(option.id) ||
-      !context.vendorSelections.some(({ optionId }) => optionId === option.id)
+      (!modelOptionIds.has(option.id) && option.modelId !== model.id) ||
+      (option.priceSelection !== undefined && option.priceSelection.query.modelId !== model.id) ||
+      (!context.vendorSelections.some(({ optionId }) => optionId === option.id) &&
+        !(option.modelId === model.id && option.id === context.selectedOptionId))
     )
       continue
-    if (option.priceSelection === undefined) return undefined
-    const { query, revisions } = option.priceSelection
+    if (option.priceSelection === undefined)
+      return option.pricing.inputPerMillion === undefined ||
+        option.pricing.outputPerMillion === undefined
+        ? undefined
+        : {
+            inputPerMillion: {
+              amount: option.pricing.inputPerMillion.toString(),
+              currency: option.currency,
+            },
+            outputPerMillion: {
+              amount: option.pricing.outputPerMillion.toString(),
+              currency: option.currency,
+            },
+          }
+    const { revisions } = option.priceSelection
+    const query = apiPriceQuery(
+      option.priceSelection,
+      false,
+      context.workload.demandProfile.inputTokensPerRequest,
+    )
     const input = resolvePrice({ ...query, dimension: 'input_token' }, revisions)
     const output = resolvePrice({ ...query, dimension: 'output_token' }, revisions)
     if (input.status !== 'resolved' || output.status !== 'resolved') return undefined
@@ -575,6 +659,9 @@ function scoreModel(
     blended,
     point: {
       modelId: model.id,
+      ...(performance.modelRevisionId === undefined
+        ? {}
+        : { modelRevisionId: performance.modelRevisionId }),
       name: model.name,
       company: model.company,
       weights: model.weights,
@@ -594,8 +681,21 @@ function scoreModel(
       ...(blended === undefined ? {} : { blendedPricePerMillion: money(blended) }),
       requestCost: money(requestCost(shape, rates)),
       ...(ratio === undefined ? {} : { qualityPerCost: ratio.toString() }),
-      selected: context.selectedOptionId !== undefined && optionIds.has(context.selectedOptionId),
-      applicableOptions: model.qualityTier === null ? [] : applicableOptionsOf(optionIds, context),
+      selected:
+        context.selectedOptionId !== undefined &&
+        (optionIds.has(context.selectedOptionId) ||
+          context.options.some(
+            (option) =>
+              option.kind === 'api' &&
+              option.id === context.selectedOptionId &&
+              option.modelId === model.id,
+          )),
+      applicableOptions:
+        model.qualityTier === null
+          ? []
+          : context.modern
+            ? concreteChoicesOf(model.id, context)
+            : applicableOptionsOf(optionIds, context),
     },
   }
 }
@@ -611,6 +711,75 @@ function frontierOf(scored: readonly ScoredModel[]): ReadonlySet<string> {
       ),
     ).map(({ id }) => id),
   )
+}
+
+/** 발행한 개별 모델의 실제 공급 경로만 제시한다. 묶음 가격이나 미산정 단가는 적용 후보가 아니다. */
+function concreteChoicesOf(modelId: string, context: ScoreContext): ApplicableOptionDto[] {
+  const choices = new Map<string, ApplicableOptionDto>()
+  for (const option of context.options) {
+    if (option.kind !== 'api' || !evaluateEligibility(context.workload, option).eligible) continue
+    const sourceOptionId = option.sourceOptionId ?? option.id
+    if (
+      (option.modelId ??
+        option.priceSelection?.query.modelId ??
+        context.modelOwners.get(sourceOptionId)) !== modelId
+    )
+      continue
+    if (option.priceSelection === undefined) {
+      if (
+        option.pricing.inputPerMillion === undefined ||
+        option.pricing.outputPerMillion === undefined
+      )
+        continue
+      choices.set(sourceOptionId, {
+        optionId: sourceOptionId,
+        modelId,
+        name: option.name,
+        price: {
+          inputPerMillion: {
+            amount: option.pricing.inputPerMillion.toString(),
+            currency: option.currency,
+          },
+          outputPerMillion: {
+            amount: option.pricing.outputPerMillion.toString(),
+            currency: option.currency,
+          },
+        },
+      })
+      continue
+    }
+    for (const revision of option.priceSelection.revisions) {
+      if (revision.dimension !== 'input_token') continue
+      const selected = withVendorPrice(option.priceSelection, option.id, [
+        { optionId: option.id, priceRevisionId: revision.id },
+      ])
+      const query = apiPriceQuery(
+        selected,
+        false,
+        context.workload.demandProfile.inputTokensPerRequest,
+      )
+      const input = resolvePrice({ ...query, dimension: 'input_token' }, selected.revisions)
+      const output = resolvePrice({ ...query, dimension: 'output_token' }, selected.revisions)
+      if (
+        input.status !== 'resolved' ||
+        output.status !== 'resolved' ||
+        input.price.id !== revision.id
+      )
+        continue
+      choices.set(`${sourceOptionId}:${revision.id}`, {
+        optionId: sourceOptionId,
+        modelId,
+        priceRevisionId: revision.id,
+        name: `${revision.provider} · ${revision.channel}${revision.region === null ? '' : ` · ${revision.region}`}`,
+        price: {
+          inputPerMillion: { amount: input.rateUsd.toString(), currency: 'USD' },
+          outputPerMillion: { amount: output.rateUsd.toString(), currency: 'USD' },
+          sourceRef: revision.id,
+        },
+      })
+    }
+  }
+  return [...choices.values()]
 }
 
 /** 업무 조건을 충족하는 API 대안 중 모델을 사용하는 대안이다. 시나리오의 대안 순서다. */

@@ -1,16 +1,13 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import type { ModelCatalogQuery } from '@/application/dtos/model-catalog'
 import { CatalogScreen, type CatalogServices } from '@/presentation/components/catalog-screen'
 import type { VendorPriceChoice } from '@/presentation/components/vendor-price-table'
 import { COPY } from '@/presentation/copy'
 import { useScenarioStore, viewOf } from '@/presentation/state/scenario-store'
-import {
-  vendorPriceSelectionsOf,
-  withoutVendorPriceSelections,
-  withVendorPriceSelections,
-} from '@/presentation/view-models/vendor-price-selection'
+import type { VendorPriceOptionDto } from '@/application/dtos/vendor-prices'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { container, scenarioHref } from '../app-services'
 
 const services: CatalogServices = {
@@ -25,7 +22,16 @@ const CROSSOVER_PATH = '/crossover'
  * 공급업체 가격을 현재 시나리오의 API 대안에 저장한다(2D 7-5).
  */
 export function CatalogPage() {
-  const { state, replaceScenario } = useScenarioStore()
+  const { state, setScenario, setDecisionDraft } = useScenarioStore()
+  const [workloadId, setWorkloadId] = useState('')
+  const [message, setMessage] = useState<string>()
+  const [pending, setPending] = useState(false)
+  const current = useRef(state)
+  useEffect(() => {
+    current.current = state
+  }, [state])
+  const input =
+    state.status === 'ready' ? state.scenario : state.status === 'draft' ? state.draft : undefined
   const crossoverHref = useMemo(
     () =>
       state.status === 'ready'
@@ -33,27 +39,98 @@ export function CatalogPage() {
         : CROSSOVER_PATH,
     [state],
   )
+  const apply = useCallback(
+    async (modelId: string, sourceOptionId: string, priceRevisionId?: string) => {
+      if (pending || input === undefined) return
+      if (workloadId === '') {
+        setMessage('공급 가격을 적용할 업무를 먼저 선택한다.')
+        return
+      }
+      const origin = state
+      setPending(true)
+      try {
+        const result = await container.applyApiCandidate.execute(input, {
+          modelId,
+          sourceOptionId,
+          workloadId,
+          ...(priceRevisionId === undefined ? {} : { priceRevisionId }),
+          releaseId: input.releaseId,
+          valuationDate: input.references?.valuationDate ?? new Date().toISOString().slice(0, 10),
+        })
+        if (current.current !== origin) {
+          setMessage('입력이 바뀌었다. 현재 조건에서 가격을 다시 선택한다.')
+          return
+        }
+        if (!result.ok) {
+          setMessage(result.error.message)
+          return
+        }
+        if (origin.status === 'ready') setScenario(result.value.input as ScenarioInput)
+        else setDecisionDraft(result.value.input)
+        setMessage('선택한 업무에 모델과 공급 가격을 적용했다. 다른 업무와 기준 조합은 유지한다.')
+      } catch {
+        setMessage('공급 가격을 적용하지 못했다. 조건을 다시 확인한다.')
+      } finally {
+        setPending(false)
+      }
+    },
+    [pending, input, workloadId, state, setScenario, setDecisionDraft],
+  )
   const vendorChoice = useMemo((): VendorPriceChoice | undefined => {
-    if (state.status !== 'ready') return undefined
-    const scenario = state.scenario
+    if (input === undefined) return undefined
+    const optionId = input.selection[workloadId]
+    const binding = input.apiOptions?.find((row) => row.id === optionId)
+    const selections = (input.references?.vendorPriceSelections ?? [])
+      .filter((row) => row.optionId === optionId)
+      .map((row) => ({ ...row, optionId: binding?.sourceOptionId ?? row.optionId }))
     return {
-      selections: vendorPriceSelectionsOf(scenario),
-      onSelect: (selections) =>
-        replaceScenario(
-          withVendorPriceSelections(scenario, selections, new Date().toISOString().slice(0, 10)),
-        ),
-      onClear: (optionIds) => replaceScenario(withoutVendorPriceSelections(scenario, optionIds)),
+      selections,
+      singleOption: true,
+      disabled: pending,
+      onSelect: () => undefined,
+      onClear: () => undefined,
+      onModelSelect: (modelId: string, choices: readonly VendorPriceOptionDto[]) => {
+        if (choices.length !== 1) {
+          setMessage('계산할 가격 원본을 하나 선택한다.')
+          return
+        }
+        void apply(modelId, choices[0]!.optionId, choices[0]!.priceRevisionId)
+      },
+      onModelClear: (modelId, optionIds) => {
+        const source = binding?.sourceOptionId ?? optionId
+        if (source !== undefined && optionIds.includes(source)) void apply(modelId, source)
+      },
     }
-  }, [state, replaceScenario])
+  }, [input, workloadId, pending, apply])
   if (state.status === 'loading') {
     return <p role="status">{COPY.gate.loading}</p>
   }
   return (
-    <CatalogScreen
-      services={services}
-      releaseId={state.status === 'ready' ? state.scenario.releaseId : undefined}
-      crossoverHref={crossoverHref}
-      {...(vendorChoice === undefined ? {} : { vendorChoice })}
-    />
+    <>
+      {input === undefined ? null : (
+        <label>
+          공급 가격 적용 업무
+          <select
+            value={workloadId}
+            disabled={pending}
+            onChange={(event) => setWorkloadId(event.target.value)}
+          >
+            <option value="">업무를 선택한다</option>
+            {input.workloads.map((row) => (
+              <option key={row.workloadId} value={row.workloadId}>
+                {row.workloadId}
+              </option>
+            ))}
+          </select>
+        </label>
+      )}
+      {message === undefined ? null : <p role="status">{message}</p>}
+      <CatalogScreen
+        services={services}
+        releaseId={input?.releaseId}
+        crossoverHref={crossoverHref}
+        vendorChoice={vendorChoice}
+      />
+    </>
   )
 }

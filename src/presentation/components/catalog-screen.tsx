@@ -518,7 +518,21 @@ function ModelDetail({
         {model.vendorPrices === undefined ? null : (
           <VendorPriceTable
             comparison={model.vendorPrices}
-            {...(vendorChoice === undefined ? {} : { choice: vendorChoice })}
+            {...(vendorChoice === undefined
+              ? {}
+              : {
+                  choice: {
+                    ...vendorChoice,
+                    onSelect: (selections) =>
+                      vendorChoice.onModelSelect === undefined
+                        ? vendorChoice.onSelect(selections)
+                        : vendorChoice.onModelSelect(model.id, selections),
+                    onClear: (ids) =>
+                      vendorChoice.onModelClear === undefined
+                        ? vendorChoice.onClear(ids)
+                        : vendorChoice.onModelClear(model.id, ids),
+                  },
+                })}
           />
         )}
       </div>

@@ -86,7 +86,10 @@ export function withVendorPrice(
 }
 
 /** 계산 ID를 발행 가격과 모델에 결합한다. 이름이나 묶음 참고 가격으로 연결하지 않는다. */
-export function apiOptionIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[] {
+export function apiOptionIssues(
+  input: Pick<ScenarioInput, 'schemaVersion' | 'apiOptions' | 'hardwareOptions'>,
+  release: ScopedRelease,
+): FieldIssue[] {
   const options = input.apiOptions ?? []
   if (options.length === 0) return []
   if (input.schemaVersion !== DECISION_SCENARIO_SCHEMA_VERSION)

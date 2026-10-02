@@ -57,18 +57,31 @@ export class ReadDecisionWorkloads {
       if (release === undefined)
         throw new ApplicationError('INVALID_SCENARIO', '기준자료에 없는 견적 방식이다.')
       const prepared = prepareDecisionDraft(draft, release)
+      const options = [
+        ...release.options.map(({ id, name, kind }) => ({ id, name, kind })),
+        ...(draft.apiOptions ?? []).map((row) => ({
+          id: row.id,
+          name: `${row.modelId} · 구체 API`,
+          kind: 'api',
+        })),
+        ...(draft.hardwareOptions ?? []).map((row) => ({
+          id: row.optionId,
+          name: `${row.modelKey} · ${row.hardwareId}`,
+          kind: 'gpu',
+        })),
+      ]
       return {
         ...base,
         emptyDraft: draftForWorkloadSet(draft, release),
         issues: prepared.issues,
-        options: release.options.map(({ id, name, kind }) => ({ id, name, kind })),
+        options,
         canSetBaseline:
           draft.baselineSelection === null &&
           draft.pricingCondition !== null &&
           (prepared.status === 'demand-ready' || prepared.status === 'ready') &&
           prepared.issues.length === 0 &&
           release.workloads.every((row) =>
-            release.options.some((option) => option.id === draft.selection[row.id]),
+            options.some((option) => option.id === draft.selection[row.id]),
           ),
         periods: release.periods.map((row) => ({
           periodId: row.periodId,

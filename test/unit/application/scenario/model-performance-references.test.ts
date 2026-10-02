@@ -3,6 +3,7 @@ import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { ModelPerformanceSnapshot } from '@/application/reference-data/model-performance-snapshot'
 import { prepareScenario } from '@/application/scenario/prepare-scenario'
 import { reportOf } from '@/application/use-cases/build-report'
+import { ApplyApiCandidate } from '@/application/use-cases/apply-api-candidate'
 import { toResultDocument } from '@/application/mappers/result-document'
 import { parseResultDocument } from '@/infrastructure/persistence/result-document-schema'
 import { UrlShareStateCodec } from '@/infrastructure/persistence/url-share-state-codec'
@@ -74,6 +75,25 @@ async function dependencies(value = snapshot()) {
 }
 
 describe('고정 모델 성능 근거', () => {
+  it('성능 채택 명령은 모델·가격·선택을 유지하고 검증한 참조만 입력에 기록한다', async () => {
+    const deps = await dependencies()
+    const original = syntheticScenario()
+    const result = await new ApplyApiCandidate(deps).adoptPerformance(
+      original,
+      input().references!.modelPerformanceSelections![0]!,
+      '2026-10-02',
+    )
+    expect(result.ok).toBe(true)
+    if (result.ok) {
+      expect(result.value.selection).toEqual(original.selection)
+      expect(result.value.baselineSelection).toEqual(original.baselineSelection)
+      expect(result.value.apiOptions).toBeUndefined()
+      expect(result.value.references?.modelPerformanceSelections).toEqual(
+        input().references!.modelPerformanceSelections,
+      )
+      expect(result.value.schemaVersion).toBe(6)
+    }
+  })
   it('현재 포인터가 달라져도 같은 지정 근거의 문서와 공개 주소 복원은 같다', async () => {
     const deps = await dependencies()
     const first = toResultDocument(reportOf(await prepareScenario(input(), deps)), input())
