@@ -35,7 +35,7 @@ async function newEstimate(browser: Browser, baseURL: string | undefined) {
   const context = await browser.newContext({ baseURL })
   const page = await context.newPage()
   await page.setViewportSize({ width: 1920, height: 1080 })
-  await page.goto('/')
+  await page.goto('/?example=1')
   return { page, close: () => context.close() }
 }
 

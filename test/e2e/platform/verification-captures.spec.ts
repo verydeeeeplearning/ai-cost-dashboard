@@ -44,6 +44,10 @@ test('공개 화면 6개와 새 관리 화면·창을 해상도 5개에서 확�
   const anonymous = await browser.newContext({ baseURL, locale: 'ko-KR' }),
     visitor = await anonymous.newPage()
   try {
+    await visitor.goto('/')
+    await expect(visitor.getByRole('heading', { name: '검토할 안을 선택한다' })).toBeVisible()
+    await expect(visitor.getByRole('group', { name: '필요 예산', exact: true })).toHaveCount(0)
+    await capture(visitor, 'review-home')
     for (const [name, path] of [
       ['summary', '/'],
       ['mix', '/mix'],
@@ -53,7 +57,7 @@ test('공개 화면 6개와 새 관리 화면·창을 해상도 5개에서 확�
       ['report', '/report'],
       ['privacy', '/privacy'],
     ]) {
-      await visitor.goto(path!)
+      await visitor.goto(path === '/privacy' ? path : `${path}?example=1`)
       await visitor.waitForFunction(
         () =>
           Boolean(document.querySelector('main')) &&

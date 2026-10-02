@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { ApplyApiCandidate } from '@/application/use-cases/apply-api-candidate'
 import { createDecisionDraft, draftForWorkloadSet } from '@/application/scenario/decision-draft'
 import { SetDecisionBaseline } from '@/application/use-cases/set-decision-baseline'
@@ -10,6 +10,7 @@ import { normalizeStoredScenarioInput } from '@/application/scenario/normalize-s
 import { FakeReferenceDataRepository, syntheticScenario } from '../../../support/application'
 import { releaseWithPrices, price } from '../../../support/concrete-api'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
+import { decisionDraft } from '../../../support/decision-input'
 
 function fixture() {
   const release = releaseWithPrices()
@@ -27,6 +28,119 @@ const request = {
 }
 
 describe('구체 API 후보의 업무 단위 적용', () => {
+  it.each([
+    '방식 미선택',
+    '없는 방식',
+    '없는 업무',
+    '기준 미설정',
+    '품질 미달',
+    '데이터 제약',
+  ] as const)('적용 조건이 부족하면 초안과 다른 선택을 유지하며 거부한다: %s', async (kind) => {
+    const f = fixture()
+    const draft = decisionDraft()
+    const input = {
+      ...draft,
+      workloadSetId:
+        kind === '방식 미선택' ? null : kind === '없는 방식' ? 'outside' : draft.workloadSetId,
+      workloads: draft.workloads.map((row) =>
+        row.workloadId !== request.workloadId
+          ? row
+          : {
+              ...row,
+              ...(kind === '품질 미달' ? { requiredTier: 'flagship' as const } : {}),
+              ...(kind === '데이터 제약' ? { dataRequirement: 'self_managed_only' as const } : {}),
+            },
+      ),
+    }
+    const before = structuredClone(input)
+    const result = await f.apply.execute(input, {
+      ...request,
+      ...(kind === '없는 업무' ? { workloadId: 'outside' } : {}),
+      ...(kind === '기준 미설정' ? { target: 'baseline' as const } : {}),
+    })
+    expect(result).toMatchObject({ ok: false, error: { code: 'INVALID_SCENARIO' } })
+    expect(input).toEqual(before)
+  })
+  it('공급 가격을 선택하지 않으면 원래 경로로 새 대안을 만들고 같은 기본 경로를 재사용한다', async () => {
+    const f = fixture()
+    const { priceRevisionId, ...defaultRequest } = request
+    void priceRevisionId
+    const first = await f.apply.execute(syntheticScenario(), defaultRequest)
+    expect(first.ok).toBe(true)
+    if (!first.ok) return
+    expect(first.value.input.references?.vendorPriceSelections).toEqual([])
+    const second = await f.apply.execute(first.value.input, defaultRequest)
+    expect(second.ok).toBe(true)
+    if (second.ok) {
+      expect(second.value.input.apiOptions).toHaveLength(1)
+      expect(second.value.input).toEqual(first.value.input)
+    }
+  })
+  it('선택한 공급 경로에 출력 가격이 없으면 입력 가격만으로 적용하지 않는다', async () => {
+    const release = releaseWithPrices([price('groq-input', 'Groq', 'input_token', '0.05')])
+    const result = await new ApplyApiCandidate({
+      referenceData: new FakeReferenceDataRepository(release),
+      hasher: new Sha256Hasher(),
+    }).execute(decisionDraft(), request)
+    expect(result).toMatchObject({
+      ok: false,
+      error: { code: 'INVALID_SCENARIO', message: '선택한 공급 경로의 입력·출력 가격을 확인한다.' },
+    })
+  })
+  it('철회한 신규 릴리스는 현재 입력을 보존하고 별도 비교 적용도 거부한다', async () => {
+    const f = fixture()
+    const next = { ...f.release, releaseId: 'withdrawn-release' }
+    const referenceData = new FakeReferenceDataRepository(f.release, next)
+    const rows = await referenceData.listReleases()
+    vi.spyOn(referenceData, 'listReleases').mockResolvedValue(
+      rows.map((row) =>
+        row.releaseId === next.releaseId
+          ? { ...row, withdrawal: { replacementReleaseId: f.release.releaseId } }
+          : row,
+      ),
+    )
+    const input = syntheticScenario()
+    const result = await new ApplyApiCandidate({ ...f.deps, referenceData }).execute(input, {
+      ...request,
+      releaseId: next.releaseId,
+    })
+    expect(result).toMatchObject({
+      ok: false,
+      error: { code: 'INVALID_SCENARIO', message: '철회한 기준자료로 새 비교안을 만들 수 없다.' },
+    })
+    expect(input).toEqual(syntheticScenario())
+  })
+  it('구체 모델의 고정 단가는 기본 경로로 적용하되 없는 공급 개정은 적용하지 않는다', async () => {
+    const f = fixture()
+    const fixed = {
+      ...f.release,
+      options: f.release.options.map((row) =>
+        row.id === request.sourceOptionId && row.kind === 'api'
+          ? {
+              ...row,
+              priceSelection: undefined,
+              priceReferences: {
+                modelId: request.modelId,
+                inputPriceRevisionId: 'fixed-input',
+                outputPriceRevisionId: 'fixed-output',
+              },
+            }
+          : row,
+      ),
+    }
+    const service = new ApplyApiCandidate({
+      ...f.deps,
+      referenceData: new FakeReferenceDataRepository(fixed),
+    })
+    const { priceRevisionId, ...defaultRequest } = request
+    void priceRevisionId
+    const applied = await service.execute(syntheticScenario(), defaultRequest)
+    expect(applied.ok).toBe(true)
+    expect(await service.execute(decisionDraft(), request)).toMatchObject({
+      ok: false,
+      error: { code: 'INVALID_SCENARIO', message: '공급 가격 개정이 없는 대안이다.' },
+    })
+  })
   it('부분 초안의 누락 수요를 발행 참고값으로 채워 적용하지 않는다', async () => {
     const f = fixture()
     const raw = syntheticScenario()

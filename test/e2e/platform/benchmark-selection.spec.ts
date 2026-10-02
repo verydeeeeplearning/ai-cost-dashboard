@@ -297,7 +297,8 @@ test('발행 곡선을 선택·저장·재조회하고, 새 수집 뒤에도 저
     // 2. 새 견적의 하드웨어 비교 화면은 발행 버전의 곡선을 사용한다.
     const viewer = await anonymous.newPage()
     await viewer.setViewportSize({ width: 1920, height: 1080 })
-    await viewer.goto('/hardware')
+    await viewer.goto('/hardware?example=1')
+    expect(new URL(viewer.url()).searchParams.get('example')).toBe('1')
     await expect(viewer.getByText(new RegExp(`공개 발행 버전 ${first}`))).toBeVisible({
       timeout: 60_000,
     })

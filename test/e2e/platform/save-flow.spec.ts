@@ -30,7 +30,7 @@ async function seed(page: Page) {
   revisionId = stringField(record(saved.body).revision, 'id')
 }
 test('방문자의 입력은 로그인 뒤 저장 창에 유지된다', async ({ page }) => {
-  await page.goto('/mix')
+  await page.goto('/mix?example=1')
   await page.getByLabel('1년차 직원 수', { exact: true }).fill('3210')
   await bar(page).getByRole('button', { name: '프로젝트에 저장' }).click()
   await expect(page).toHaveURL(/sign-in/)
@@ -61,6 +61,10 @@ test('개정본을 수정하고 새로 고친 뒤 저장하면, 개정 2가 된�
   await page.getByRole('button', { name: '저장', exact: true }).click()
   await expect(bar(page).getByText('· 개정 2', { exact: true })).toBeVisible()
   expect(new URL(page.url()).searchParams.has('s')).toBe(false)
+  await page
+    .getByRole('navigation', { name: '화면' })
+    .getByText('상세 화면', { exact: true })
+    .click()
   await expect(page.getByRole('link', { name: '전환 지점', exact: true })).toHaveAttribute(
     'href',
     /rev=/,
@@ -141,7 +145,7 @@ test('첫 저장 응답을 버린 뒤 재시도해도 시나리오는 1개만 �
     defaultCurrency: 'USD',
   })
   const id = stringField(created.body, 'id')
-  await page.goto('/mix')
+  await page.goto('/mix?example=1')
   await bar(page).getByRole('button', { name: '프로젝트에 저장' }).click()
   await page.getByRole('combobox', { name: '대상 프로젝트' }).selectOption(id)
   let lost = false
@@ -185,7 +189,9 @@ test('문맥 막대 상태 3개의 캡처와 높이에 따른 실험 효과 고�
           (id) => sessionStorage.removeItem(`ai-cost-dashboard:draft:${id}`),
           revisionId,
         )
-      await target.goto(kind === 'saved' ? `/experiments?rev=${revisionId}` : '/experiments')
+      await target.goto(
+        kind === 'saved' ? `/experiments?rev=${revisionId}` : '/experiments?example=1',
+      )
       await expect(target.getByRole('region', { name: '실험 설정' })).toBeVisible()
       await expect(
         bar(target).getByRole('button', {

@@ -7,6 +7,7 @@ import type {
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { CompareHardware } from '@/application/use-cases/compare-hardware'
 import { decisionDraft } from '../../../support/decision-input'
+import { input as concreteInput, releaseWithPrices } from '../../../support/concrete-api'
 import {
   FakeHasher,
   FakeReferenceDataRepository,
@@ -31,9 +32,13 @@ const oneK = { isl: 1024, osl: 1024 }
 const snapshot = comparisonSnapshot()
 const { plainB200, mtpB200 } = comparisonCurves
 
-function createUseCase(benchmarks = snapshot, prices = syntheticPriceCatalog()) {
+function createUseCase(
+  benchmarks = snapshot,
+  prices = syntheticPriceCatalog(),
+  release = syntheticRelease(),
+) {
   return new CompareHardware({
-    referenceData: new FakeReferenceDataRepository(syntheticRelease()),
+    referenceData: new FakeReferenceDataRepository(release),
     hasher: new FakeHasher(),
     benchmarks: new FakeBenchmarkRepository(benchmarks),
     candidates: new FakeSelfHostCandidateRepository(),
@@ -68,6 +73,43 @@ const usd = (amount: string) => ({ amount, currency: 'USD' })
 const AT_30 = { operatingPoint: '30' } as const
 
 describe('CompareHardware 기본 조건', () => {
+  it.each(['방식 미선택', '없는 방식', '없는 업무', '없는 API'] as const)(
+    '부분 초안의 누락·삭제된 비교 문맥을 거부한다: %s',
+    async (kind) => {
+      const draft = decisionDraft({
+        workloadSetId:
+          kind === '방식 미선택'
+            ? null
+            : kind === '없는 방식'
+              ? 'outside'
+              : decisionDraft().workloadSetId,
+      })
+      const result = await createUseCase().executeDraft(draft, {
+        workloadId: kind === '없는 업무' ? 'outside' : 'analysis',
+        modelKey: 'alpha-bench',
+        ...(kind === '없는 API' ? { apiOptionId: 'outside' } : {}),
+      })
+      expect(result).toMatchObject({ ok: false, error: { code: 'INVALID_SCENARIO' } })
+      expect(draft.baselineSelection).toBeNull()
+    },
+  )
+  it('현대 전체 입력에서도 명시 API 기준을 유지하며 GPU 선택을 다른 API로 대체하지 않는다', async () => {
+    const source = concreteInput()
+    const full = concreteInput({ selection: { ...source.selection, analysis: 'gpu-rental' } })
+    const service = createUseCase(snapshot, syntheticPriceCatalog(), releaseWithPrices())
+    const explicit = await service.execute(full, {
+      workloadId: 'analysis',
+      modelKey: 'alpha-bench',
+      apiOptionId: 'api-balanced',
+    })
+    expect(explicit).toMatchObject({
+      ok: true,
+      value: { apiBaseline: { optionId: 'api-balanced' } },
+    })
+    const missing = await service.execute(full, { workloadId: 'analysis', modelKey: 'alpha-bench' })
+    expect(missing.ok).toBe(true)
+    if (missing.ok) expect(missing.value.apiBaseline).toBeUndefined()
+  })
   it('선택한 API를 바꾼 뒤 이전 화면의 API ID를 유지한 비교를 거부한다', async () => {
     const result = await createUseCase().executeDraft(
       decisionDraft({ selection: { analysis: 'api-balanced' } }),

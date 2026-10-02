@@ -10,6 +10,7 @@ import { UrlShareStateCodec } from '@/infrastructure/persistence/url-share-state
 import { FakeReferenceDataRepository, syntheticScenario } from '../../../support/application'
 import { syntheticPerformanceSnapshot } from '../../../support/model-performance'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
+import { decisionDraft } from '../../../support/decision-input'
 
 const modelRevisionId = '11111111-1111-4111-8111-111111111111'
 const snapshotHash = 'a'.repeat(64)
@@ -75,6 +76,35 @@ async function dependencies(value = snapshot()) {
 }
 
 describe('고정 모델 성능 근거', () => {
+  it.each([null, 'outside'])(
+    '견적 방식이 없으면 성능 참조도 채택하지 않는다: %s',
+    async (workloadSetId) => {
+      const deps = await dependencies()
+      const result = await new ApplyApiCandidate(deps).adoptPerformance(
+        decisionDraft({ workloadSetId }),
+        input().references!.modelPerformanceSelections![0]!,
+        '2026-10-02',
+      )
+      expect(result).toMatchObject({ ok: false, error: { code: 'INVALID_SCENARIO' } })
+      expect(deps.modelPerformance.getSnapshot).not.toHaveBeenCalled()
+    },
+  )
+  it('부분 초안의 동일 모델 근거는 교체하고 기준이나 완전 입력을 만들지 않는다', async () => {
+    const deps = await dependencies()
+    const draft = decisionDraft({ references: input().references })
+    const before = structuredClone(draft)
+    const result = await new ApplyApiCandidate(deps).adoptPerformance(
+      draft,
+      input().references!.modelPerformanceSelections![0]!,
+      '2026-10-02',
+    )
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.value).not.toHaveProperty('schemaVersion')
+    expect(result.value.baselineSelection).toBeNull()
+    expect(result.value.references?.modelPerformanceSelections).toHaveLength(1)
+    expect(draft).toEqual(before)
+  })
   it('성능 채택 명령은 모델·가격·선택을 유지하고 검증한 참조만 입력에 기록한다', async () => {
     const deps = await dependencies()
     const original = syntheticScenario()
