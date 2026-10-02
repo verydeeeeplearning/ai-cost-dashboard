@@ -469,8 +469,7 @@ function candidateOf(
     (row) => row.subject.kind === 'catalog' && row.subject.catalogModelId === model.id,
   )
   const score = performance?.scores.find((row) => row.metric === metric)
-  const price =
-    context === undefined ? model.listPrice : (vendorPriceOf(model, context) ?? model.listPrice)
+  const price = context === undefined ? model.listPrice : modelPriceOf(model, context)
   const reasons: ModelPerformanceMissingDto['reason'][] = []
   if (performance === undefined) reasons.push(excluded?.reason ?? 'not_mapped')
   else if (score === undefined) reasons.push('metric_missing')
@@ -508,30 +507,29 @@ function candidateOf(
 
 /**
  * 시나리오가 공급업체 가격을 선택한 이 모델의 API 대안이 있으면, 계산 모델과 같은 조회 조건으로 해석한 USD 단가를
- * 반환한다(2D 7-5). 따라서 성능 화면과 비용 계산은 같은 공급업체 가격을 사용한다. 선택이 없거나 해석하지 못하면
- * undefined이고, 대표 단가를 사용한다.
+ * 반환한다(2D 7-5). 선택이 없으면 대표 단가를 사용하고, 선택한 가격을 해석하지 못하면 누락으로 남긴다.
  */
-function vendorPriceOf(model: CatalogModelDto, context: ScoreContext): ModelPrice | undefined {
+function modelPriceOf(model: CatalogModelDto, context: ScoreContext): ModelPrice | undefined {
   const modelOptionIds = new Set(model.options.map(({ id }) => id))
   for (const option of context.options) {
     if (
       option.kind !== 'api' ||
-      option.priceSelection === undefined ||
       !modelOptionIds.has(option.id) ||
       !context.vendorSelections.some(({ optionId }) => optionId === option.id)
     )
       continue
+    if (option.priceSelection === undefined) return undefined
     const { query, revisions } = option.priceSelection
     const input = resolvePrice({ ...query, dimension: 'input_token' }, revisions)
     const output = resolvePrice({ ...query, dimension: 'output_token' }, revisions)
-    if (input.status !== 'resolved' || output.status !== 'resolved') continue
+    if (input.status !== 'resolved' || output.status !== 'resolved') return undefined
     return {
       inputPerMillion: { amount: input.rateUsd.toString(), currency: 'USD' },
       outputPerMillion: { amount: output.rateUsd.toString(), currency: 'USD' },
       sourceRef: input.price.id,
     }
   }
-  return undefined
+  return model.listPrice
 }
 
 function scoreModel(
@@ -558,7 +556,7 @@ function scoreModel(
   if (score === undefined) {
     return { modelId: model.id, name: model.name, reason: 'metric_missing' }
   }
-  const price: ModelPrice | undefined = vendorPriceOf(model, context) ?? model.listPrice
+  const price = modelPriceOf(model, context)
   if (price === undefined) {
     return { modelId: model.id, name: model.name, reason: 'price_missing' }
   }

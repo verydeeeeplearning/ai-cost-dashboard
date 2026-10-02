@@ -162,6 +162,26 @@ function provider(services: ScenarioStoreServices, locationKey: string, children
 }
 
 describe('ScenarioStoreProvider', () => {
+  it('위치 관찰 전에 도착한 새 rev 주소는 이전 화면의 늦은 보기 기록으로 덮어쓰지 않는다', async () => {
+    const { platformProjectViews } = await import('../../../support/platform-project-views')
+    const f = await platformProjectViews()
+    const first = syntheticScenario()
+    window.history.replaceState(null, '', `/models?s=${encodeShareState(first)}`)
+    const request = vi.fn(async () => f.revision)
+    const services = createScenarioStoreServices(true, { request } as Parameters<
+      typeof createScenarioStoreServices
+    >[1])
+    const { rerender } = render(provider(services, 'first', <Screen name="도착" />))
+    await screen.findByText('도착: 직원 1000, 단가 reserved_1_year, 보기 없음')
+    window.history.replaceState(null, '', `/?rev=${f.revision.id}`)
+    await userEvent.click(screen.getByRole('button', { name: '보기 변경' }))
+    expect(new URLSearchParams(window.location.search).get('rev')).toBe(f.revision.id)
+    expect(new URLSearchParams(window.location.search).has('s')).toBe(false)
+    rerender(provider(services, 'arrived', <Screen name="도착" />))
+    await waitFor(() =>
+      expect(request).toHaveBeenCalledWith(`/api/scenario-revisions/${f.revision.id}`),
+    )
+  })
   it('느린 이전 주소의 응답은 먼저 복원한 새 주소를 덮어쓰지 않는다', async () => {
     let finish!: (state: ScenarioLoadState) => void
     const delayed = new Promise<ScenarioLoadState>((resolve) => {

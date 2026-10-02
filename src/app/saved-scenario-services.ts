@@ -49,17 +49,18 @@ function clerk(): BrowserClerk | undefined {
 function readView(): ScenarioView {
   const query = new URLSearchParams(window.location.search)
   const viewMode = query.get('viewMode')
-  if (viewMode === 'review' || viewMode === 'presentation') return { viewMode }
+  const example = query.get('example') === '1' ? { example: true } : {}
+  if (viewMode === 'review' || viewMode === 'presentation') return { viewMode, ...example }
   const shared = query.get('s')
   if (shared !== null) {
     try {
       const { viewMode: encodedView } = container.shareStateCodec.decode(shared)
-      return encodedView === undefined ? {} : { viewMode: encodedView }
+      return encodedView === undefined ? example : { viewMode: encodedView, ...example }
     } catch {
       return {}
     }
   }
-  return {}
+  return example
 }
 
 /** 개정본을 요청할 때만 Clerk 세션 준비를 기다리며, 방문자의 기본 계산은 즉시 시작한다. */
@@ -152,7 +153,9 @@ export function createScenarioStoreServices(
     url.searchParams.delete('s')
     url.searchParams.set('rev', id)
     url.searchParams.delete('viewMode')
-    for (const [key, value] of Object.entries(view)) url.searchParams.set(key, value)
+    url.searchParams.delete('example')
+    if (view.viewMode !== undefined) url.searchParams.set('viewMode', view.viewMode)
+    if (view.example) url.searchParams.set('example', '1')
     window.history.replaceState(window.history.state, '', url)
     window.dispatchEvent(new Event('ai-cost-dashboard:revision-url-changed'))
   }
@@ -203,6 +206,7 @@ export function createScenarioStoreServices(
       clearScenarioFromUrl()
       const url = new URL(window.location.href)
       url.searchParams.delete('rev')
+      url.searchParams.delete('example')
       window.history.replaceState(window.history.state, '', url)
     },
     inputHash: (input) => revisionInputHash(input, hasher),

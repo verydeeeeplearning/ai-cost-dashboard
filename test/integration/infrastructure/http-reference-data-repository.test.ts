@@ -28,7 +28,7 @@ async function releaseData(overrides: Record<string, unknown> = {}) {
     contentHashes: {
       release: await hashOf(workbookRelease),
       catalog: await hashOf(workbookCatalog),
-      manifest: 'c'.repeat(64),
+      manifest: await hashOf({ schemaVersion: 1 }),
     },
     ...overrides,
   }
@@ -65,7 +65,17 @@ describe('HTTP 기준정보 저장소(3-2)', () => {
     const modelAliases = [
       { modelId: workbookCatalog.models[0]!.id, providerModelId: 'provider/new-model-preview' },
     ]
-    const body = await releaseData({ modelAliases })
+    const manifest = { schemaVersion: 2 }
+    const original = await releaseData()
+    const body = await releaseData({
+      modelAliases,
+      manifest,
+      contentHashes: {
+        ...original.contentHashes,
+        manifest: await hashOf(manifest),
+        modelAliases: await hashOf(modelAliases),
+      },
+    })
     const repository = (data: unknown) =>
       new HttpReferenceData({
         fetchJson: fetcher({ [`/api/catalog/releases/${WORKBOOK}/data`]: ok(data) }).fetchJson,
@@ -75,10 +85,22 @@ describe('HTTP 기준정보 저장소(3-2)', () => {
     for (const invalid of [
       [{ modelId: 'outside', providerModelId: 'x' }],
       [{ modelId: modelAliases[0]!.modelId, providerModelId: 1 }],
+      [{ modelId: modelAliases[0]!.modelId, providerModelId: 'unapproved/external-id' }],
     ])
       expect(
         await codeOf(repository({ ...body, modelAliases: invalid }).getCatalog(WORKBOOK)),
       ).toBe('REFERENCE_DATA_INVALID')
+    expect(
+      await codeOf(repository({ ...body, manifest: { schemaVersion: 1 } }).getCatalog(WORKBOOK)),
+    ).toBe('REFERENCE_DATA_INVALID')
+    expect(
+      await codeOf(
+        repository({
+          ...body,
+          contentHashes: { ...body.contentHashes, modelAliases: undefined },
+        }).getCatalog(WORKBOOK),
+      ),
+    ).toBe('REFERENCE_DATA_INVALID')
   })
   it('P2의 원문을 검증해 번들과 같은 릴리스·모델 목록을 만들고, 같은 버전은 한 번만 조회한다', async () => {
     // Arrange

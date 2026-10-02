@@ -22,7 +22,33 @@ export const NAV_ROUTES: readonly {
   { path: '/report', label: COPY.nav.report, icon: 'report' },
 ]
 
+export const WORKFLOW_ROUTES = [
+  { path: '/', label: '검토 홈', icon: 'summary', paths: ['/'] },
+  { path: '/workloads', label: '업무·조건', icon: 'mix', paths: ['/workloads'] },
+  {
+    path: '/models',
+    label: '대안 비교',
+    icon: 'models',
+    paths: ['/models', '/catalog', '/hardware'],
+  },
+  {
+    path: '/mix',
+    label: '비용·개선',
+    icon: 'crossover',
+    paths: ['/mix', '/experiments', '/crossover'],
+  },
+  {
+    path: '/report/brief',
+    label: '검토·승인',
+    icon: 'report',
+    paths: ['/report', '/report/brief', '/calculations/'],
+  },
+  { path: '/projects', label: '실적·변경', icon: 'catalog', paths: ['/projects'] },
+] as const
+
 interface NavRailProps {
+  readonly workflow?: boolean
+  readonly projectId?: string
   readonly currentPath: string
   /** 화면 경로에 현재 시나리오 상태를 붙인 주소를 만든다. */
   readonly hrefFor: (path: string) => string
@@ -36,7 +62,13 @@ interface NavRailProps {
 }
 
 /** 왼쪽 이동 막대다. 현재 화면은 aria-current로 표시하고, 이동 링크는 현재 시나리오를 유지한다. */
-export function NavRail({ currentPath, hrefFor, management }: NavRailProps) {
+export function NavRail({
+  currentPath,
+  hrefFor,
+  management,
+  workflow = false,
+  projectId,
+}: NavRailProps) {
   const selectedOrganization = management?.organizations.find(
     (organization) => organization.id === management.currentOrganizationId,
   )
@@ -76,20 +108,70 @@ export function NavRail({ currentPath, hrefFor, management }: NavRailProps) {
           )}
         </div>
       ) : null}
-      <ul className={styles.list}>
-        {NAV_ROUTES.map((route) => (
-          <li key={route.path}>
-            <Link
-              href={hrefFor(route.path)}
-              className={styles.link}
-              aria-current={route.path === currentPath ? 'page' : undefined}
-            >
-              <RouteGlyph icon={route.icon} />
-              <span>{route.label}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {workflow ? (
+        <>
+          <ul className={styles.list} aria-label="검토 흐름">
+            {WORKFLOW_ROUTES.map((route) => (
+              <li key={route.path}>
+                <Link
+                  className={styles.link}
+                  href={
+                    route.path === '/projects'
+                      ? projectId === undefined
+                        ? '/projects'
+                        : `/projects/${encodeURIComponent(projectId)}/actuals`
+                      : hrefFor(route.path)
+                  }
+                  aria-current={
+                    route.paths.some(
+                      (path) =>
+                        currentPath === path ||
+                        (path !== '/' && path.endsWith('/') && currentPath.startsWith(path)) ||
+                        (path === '/projects' && currentPath.startsWith('/projects/')),
+                    )
+                      ? 'page'
+                      : undefined
+                  }
+                >
+                  <RouteGlyph icon={route.icon} />
+                  <span>{route.label}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <details className={styles.detailLinks}>
+            <summary>상세 화면</summary>
+            <ul className={styles.list}>
+              {NAV_ROUTES.filter((route) => route.path !== '/').map((route) => (
+                <li key={route.path}>
+                  <Link
+                    href={hrefFor(route.path)}
+                    className={styles.link}
+                    aria-current={route.path === currentPath ? 'page' : undefined}
+                  >
+                    {route.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </>
+      ) : (
+        <ul className={styles.list}>
+          {NAV_ROUTES.map((route) => (
+            <li key={route.path}>
+              <Link
+                href={hrefFor(route.path)}
+                className={styles.link}
+                aria-current={route.path === currentPath ? 'page' : undefined}
+              >
+                <RouteGlyph icon={route.icon} />
+                <span>{route.label}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
       {management?.isSignedIn ? (
         <div role="group" aria-label="저장과 승인" className={styles.management}>
           <span className={styles.groupTitle}>저장과 승인</span>

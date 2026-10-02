@@ -41,6 +41,7 @@ export async function loadInitialScenario(
   options: { readonly empty?: boolean } = {},
 ): Promise<InitialScenario> {
   const encoded = new URLSearchParams(search).get(SCENARIO_PARAM)
+  const example = new URLSearchParams(search).get('example') === '1'
   if (encoded !== null) {
     try {
       const { scenario, viewMode } = container.shareStateCodec.decode(encoded)
@@ -48,6 +49,7 @@ export async function loadInitialScenario(
         status: 'ready',
         scenario,
         ...(viewMode === undefined ? {} : { viewMode }),
+        ...(example ? { example: true } : {}),
       }
     } catch (error) {
       if (error instanceof ApplicationError) {
@@ -63,7 +65,8 @@ export async function loadInitialScenario(
     const current = await container.resolveCurrentDataBundle.execute()
     return { status: 'draft', draft: createDecisionDraft(current.priceReleaseId) }
   }
-  return loadDefaultScenario()
+  const state = await loadDefaultScenario()
+  return state.status === 'ready' && example ? { ...state, example: true } : state
 }
 
 export async function loadDefaultScenario(): Promise<InitialScenario> {
@@ -75,13 +78,18 @@ export async function loadDefaultScenario(): Promise<InitialScenario> {
 
 /** 화면 상태를 공유 문자열로 만든다. 공유 문자열로 만들 수 없는 상태이면 ApplicationError를 던진다. */
 export function encodeShareState(scenario: ScenarioInput, view: ScenarioView = {}): string {
-  return container.shareStateCodec.encode({ version: SHARE_STATE_VERSION, scenario, ...view })
+  return container.shareStateCodec.encode({
+    version: SHARE_STATE_VERSION,
+    scenario,
+    ...(view.viewMode === undefined ? {} : { viewMode: view.viewMode }),
+  })
 }
 
 /** 현재 화면 상태를 복원하는 공유 링크를 만든다. 화면별 상태 파라미터(예를 들어 hw)는 현재 주소의 값을 복사한다. */
 export function buildShareUrl(scenario: ScenarioInput, view: ScenarioView = {}): string {
   const url = new URL(window.location.href)
   const params = new URLSearchParams({ [SCENARIO_PARAM]: encodeShareState(scenario, view) })
+  if (view.example) params.set('example', '1')
   for (const name of SCREEN_STATE_PARAMS) {
     const value = url.searchParams.get(name)
     if (value !== null) {
@@ -98,7 +106,7 @@ export function buildShareUrl(scenario: ScenarioInput, view: ScenarioView = {}):
  */
 export function scenarioQuery(scenario: ScenarioInput, view: ScenarioView = {}): string {
   try {
-    return `?${new URLSearchParams({ [SCENARIO_PARAM]: encodeShareState(scenario, view) })}`
+    return `?${new URLSearchParams({ [SCENARIO_PARAM]: encodeShareState(scenario, view), ...(view.example ? { example: '1' } : {}) })}`
   } catch (error) {
     if (error instanceof ApplicationError) {
       return ''
@@ -114,7 +122,7 @@ export function scenarioQuery(scenario: ScenarioInput, view: ScenarioView = {}):
  */
 export function screenQuery(state: ReadyScenario): string {
   return state.savedRevision
-    ? `?${new URLSearchParams({ rev: state.savedRevision.id, ...viewOf(state) })}`
+    ? `?${new URLSearchParams({ rev: state.savedRevision.id, ...(state.viewMode === undefined ? {} : { viewMode: state.viewMode }), ...(state.example ? { example: '1' } : {}) })}`
     : scenarioQuery(state.scenario, viewOf(state))
 }
 
@@ -142,6 +150,8 @@ export function writeScenarioToUrl(scenario: ScenarioInput, view: ScenarioView =
   url.searchParams.set(SCENARIO_PARAM, encoded)
   url.searchParams.delete('rev')
   url.searchParams.delete('viewMode')
+  if (view.example) url.searchParams.set('example', '1')
+  else url.searchParams.delete('example')
   window.history.replaceState(window.history.state, '', url)
 }
 

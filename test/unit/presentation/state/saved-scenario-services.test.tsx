@@ -17,6 +17,17 @@ beforeEach(() => {
   })
 })
 describe('개정본의 브라우저 주소와 탭 보관', () => {
+  it('명시적으로 연 예시는 보기 표시를 유지하며 새로운 검토에서는 표시를 제거한다', async () => {
+    window.history.replaceState(null, '', '/?example=1')
+    const services = createScenarioStoreServices(false)
+    const state = await services.loadInitial()
+    expect(state).toMatchObject({ status: 'ready', example: true })
+    if (state.status !== 'ready') return
+    services.writeToUrl(state.scenario, { example: true })
+    expect(new URLSearchParams(window.location.search).get('example')).toBe('1')
+    services.clearUrl()
+    expect(new URLSearchParams(window.location.search).has('example')).toBe(false)
+  })
   it.each(['/models', '/workloads'])(
     '새 시나리오 경로 %s에서도 저장 개정과 보기 상태를 복원하고 기록한다',
     async (path) => {

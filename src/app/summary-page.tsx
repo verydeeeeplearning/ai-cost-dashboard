@@ -1,6 +1,8 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
+import { useRouter } from 'next/navigation'
+import { ReviewHome } from '@/presentation/components/review-home'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import {
   DecisionSummaryScreen,
@@ -19,6 +21,27 @@ const services: SummaryServices = {
 
 export function SummaryPage() {
   const store = useScenarioStore()
+  const router = useRouter()
+  const startSequence = useRef(0)
+  useEffect(
+    () => () => {
+      startSequence.current += 1
+    },
+    [store.resetKey],
+  )
+  if (store.state.status === 'draft')
+    return (
+      <ReviewHome
+        hasDraft={store.state.draft.workloadSetId !== null}
+        onStartNew={async () => {
+          const sequence = ++startSequence.current
+          const current = await container.resolveCurrentDataBundle.execute()
+          if (sequence !== startSequence.current) return
+          store.startNewReview(current.priceReleaseId)
+          router.push('/workloads')
+        }}
+      />
+    )
   return (
     <ScenarioGate state={store.state} onStartWithDefault={store.startWithDefault}>
       {(state) => (

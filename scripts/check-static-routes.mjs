@@ -7,6 +7,7 @@ const expected = [
   '/crossover',
   '/hardware',
   '/models',
+  '/workloads',
   '/experiments',
   '/catalog',
   '/report',

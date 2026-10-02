@@ -5,7 +5,7 @@ import type {
 } from '@/application/dtos/model-performance-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { CandidateDemandInput } from '@/application/scenario/decision-draft'
-import { createDecisionDraft } from '@/application/scenario/decision-draft'
+import { createDecisionDraft, draftForWorkloadSet } from '@/application/scenario/decision-draft'
 import { CompareHardware } from '@/application/use-cases/compare-hardware'
 import { CompareModelPerformance } from '@/application/use-cases/compare-model-performance'
 import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
@@ -55,6 +55,58 @@ async function compare(
 const idsOf = (view: ModelPerformanceViewDto) => view.points.map(({ modelId }) => modelId)
 
 describe('CompareModelPerformance', () => {
+  it('부분 초안은 비용 없는 목록이며 완료한 업무만 비교하고 다른 업무의 미입력과 이름은 유지한다', async () => {
+    const release = catalogRelease(),
+      empty = draftForWorkloadSet(createDecisionDraft(release.releaseId), release)
+    const partial = await comparer().executeDraft(empty)
+    expect(partial).toMatchObject({
+      ok: true,
+      value: { costBasis: 'model_listing', points: [], workloadId: 'chat' },
+    })
+    if (partial.ok) expect(partial.value.inputIssues!.length).toBeGreaterThan(0)
+    const base = syntheticScenario()
+    const draft = {
+      ...empty,
+      periods: base.periods,
+      workloads: [
+        {
+          ...base.workloads[0]!,
+          requiredTier: null,
+          demand: {
+            requestsPerUserPerDay: '1',
+            inputTokensPerRequest: '100',
+            outputTokensPerRequest: '50',
+            multiplier: '1',
+            workingDaysPerMonth: '20',
+          },
+        },
+        ...empty.workloads.slice(1),
+      ],
+    }
+    const result = await comparer().executeDraft(draft, { workloadId: 'chat' })
+    expect(result).toMatchObject({
+      ok: true,
+      value: { costBasis: 'workload_reference', workloadId: 'chat' },
+    })
+    if (!result.ok) return
+    expect(result.value.workloads.map((row) => row.name)).toEqual(
+      release.workloads.map((row) => row.name),
+    )
+    expect(result.value.workloads[1]?.inputTokens).toBe('')
+    expect(
+      result.value.points.every((row) => row.periodCosts!.length === release.periods.length),
+    ).toBe(true)
+    expect(draft.baselineSelection).toBeNull()
+    expect(draft.selection).toEqual({})
+    expect(await comparer().executeDraft(empty, { workloadId: 'outside' })).toMatchObject({
+      ok: false,
+      error: { code: 'INVALID_SCENARIO' },
+    })
+    expect(await comparer().executeDraft({ ...empty, workloadSetId: 'outside' })).toMatchObject({
+      ok: false,
+      error: { code: 'INVALID_SCENARIO' },
+    })
+  })
   it('빈 초안의 전체 후보에는 가격·선택 지표 누락 행을 남기고 요청 비용과 견적 실행을 만들지 않는다', async () => {
     const result = await comparer().executeDraft(createDecisionDraft('synthetic-release'), {
       metric: 'gpqa_diamond',
@@ -500,7 +552,7 @@ describe('CompareModelPerformance', () => {
       { workloadId: 'analysis' },
     )
 
-    // Groq 출력 단가가 없으면 선택한 공급업체 가격을 해석할 수 없으므로 대표 단가를 사용한다.
+    // Groq 출력 단가가 없으면 선택한 공급업체 가격을 해석할 수 없으므로 가격 누락으로 남긴다.
     const withoutGroqOutput = {
       ...release,
       options: release.options.map((option) =>
@@ -530,10 +582,23 @@ describe('CompareModelPerformance', () => {
       },
       blendedPricePerMillion: { amount: '0.08', currency: 'USD' },
     })
-    for (const result of [defaults, unresolved])
-      expect(alphaOf(result)).toMatchObject({
-        blendedPricePerMillion: { amount: '0.14', currency: 'USD' },
-      })
+    expect(alphaOf(defaults)).toMatchObject({
+      blendedPricePerMillion: { amount: '0.14', currency: 'USD' },
+    })
+    expect(alphaOf(unresolved)).toBeUndefined()
+    expect(unresolved.ok && unresolved.value.missing).toContainEqual({
+      modelId: 'alpha',
+      name: 'Alpha',
+      reason: 'price_missing',
+    })
+    expect(
+      unresolved.ok && unresolved.value.candidates?.find(({ id }) => id === 'alpha'),
+    ).toMatchObject({
+      reasons: ['price_missing'],
+    })
+    expect(
+      unresolved.ok && unresolved.value.candidates?.find(({ id }) => id === 'alpha'),
+    ).not.toHaveProperty('price')
   })
 
   it('성능 자료가 있어도 대표 단가가 없는 모델은 단가 없음으로 반환한다', async () => {

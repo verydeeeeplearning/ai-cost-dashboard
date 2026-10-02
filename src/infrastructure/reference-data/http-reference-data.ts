@@ -52,7 +52,13 @@ interface ReleaseDataBody {
   readonly releaseId?: unknown
   readonly releaseDocument?: unknown
   readonly modelCatalogDocument?: unknown
-  readonly contentHashes?: { readonly release?: unknown; readonly catalog?: unknown }
+  readonly manifest?: { readonly schemaVersion?: unknown }
+  readonly contentHashes?: {
+    readonly release?: unknown
+    readonly catalog?: unknown
+    readonly manifest?: unknown
+    readonly modelAliases?: unknown
+  }
 }
 
 /** P1 목록의 항목이다. 철회한 버전은 withdrawal에 대체 버전을 기록한다. */
@@ -177,7 +183,12 @@ export class HttpReferenceData implements ReferenceDataRepository, ModelCatalogR
     if (
       body?.releaseId !== releaseId ||
       body.contentHashes?.release !== (await this.hash(body.releaseDocument)) ||
-      body.contentHashes?.catalog !== (await this.hash(body.modelCatalogDocument))
+      body.contentHashes?.catalog !== (await this.hash(body.modelCatalogDocument)) ||
+      body.contentHashes?.manifest !== (await this.hash(body.manifest)) ||
+      (body.manifest?.schemaVersion === 2
+        ? !Array.isArray(body.modelAliases) ||
+          body.contentHashes?.modelAliases !== (await this.hash(body.modelAliases))
+        : body.modelAliases !== undefined)
     )
       throw invalid()
     const release = parseReferenceRelease(body.releaseDocument)

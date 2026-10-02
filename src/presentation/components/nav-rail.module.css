@@ -98,6 +98,13 @@
   stroke-linejoin: round;
 }
 
+.detailLinks summary {
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--muted);
+}
+
 /* 좁은 화면에서는 이동 막대를 본문 위의 가로 메뉴로 바꾼다. */
 @media (max-width: 1023px) {
   .rail {

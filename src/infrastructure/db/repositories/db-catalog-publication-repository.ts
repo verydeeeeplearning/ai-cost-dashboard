@@ -227,7 +227,10 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
         rows: Record<string, unknown>[]
       }
       if (rows.rows.length !== manifest.modelAliasIds.length) fail()
-      for (const value of rows.rows) {
+      const aliasesById = new Map(rows.rows.map((value) => [value.id, value]))
+      for (const aliasId of manifest.modelAliasIds) {
+        const value = aliasesById.get(aliasId)
+        if (value === undefined) fail()
         const alias = value as {
           id: string
           source_id: string
@@ -314,7 +317,9 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
       }
     } else if (row.source !== 'bootstrap') fail()
     return deepFreeze({
-      ...(modelAliases.length === 0 ? {} : { modelAliases }),
+      ...(parsedManifest.success && parsedManifest.data.schemaVersion === 2
+        ? { modelAliases }
+        : {}),
       releaseDocument: row.content,
       modelCatalogDocument: row.catalog,
       manifest: row.manifest,
@@ -322,6 +327,7 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
         release: row.content_hash,
         catalog: row.catalog_hash,
         manifest: row.manifest_hash,
+        modelAliases: await hash(modelAliases),
       },
     })
   }

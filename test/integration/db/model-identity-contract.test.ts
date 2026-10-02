@@ -9,6 +9,7 @@ import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { DrizzleIngestionRepository } from '@/infrastructure/db/repositories/ingestion-repository'
 import { DrizzleCatalogPublicationWriter } from '@/infrastructure/db/repositories/catalog-publication-writer'
 import { DbModelCatalogRepository } from '@/infrastructure/db/repositories/db-model-catalog-repository'
+import { DbCatalogPublicationRepository } from '@/infrastructure/db/repositories/db-catalog-publication-repository'
 import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import { DbReferenceDataRepository } from '@/infrastructure/db/repositories/db-reference-data-repository'
 import { visibleModels } from '@/presentation/view-models/catalog-list'
@@ -47,11 +48,12 @@ describe('고정 모델 개정·조건별 대응의 DB 계약', () => {
     region: string | null = null,
     origin = evidence,
     targetRevisionId = modelRevisionId,
+    providerModelId = 'raw-model-preview',
   ) {
     const id = randomUUID()
     const value = {
       sourceId: origin.sourceId,
-      providerModelId: 'raw-model-preview',
+      providerModelId,
       channel,
       region,
       modelRevisionId: targetRevisionId,
@@ -119,6 +121,21 @@ describe('고정 모델 개정·조건별 대응의 DB 계약', () => {
     await alias('openrouter')
     await alias('native_api', 'asia-northeast-1')
     await expect(alias()).rejects.toMatchObject({ code: '23505' })
+  })
+
+  it('고정 대응 표시 자료와 해시는 manifest 순서를 유지하고 빈 대응도 검증한다', async () => {
+    const first = await alias()
+    const second = await alias('openrouter', null, evidence, modelRevisionId, 'second-preview')
+    const reader = new DbCatalogPublicationRepository(f.database.db)
+    const read = await reader.readData(await publish([second.id, first.id]))
+    expect(read.modelAliases).toEqual([
+      { modelId: catalog.models[0]!.id, providerModelId: 'second-preview' },
+      { modelId: catalog.models[0]!.id, providerModelId: 'raw-model-preview' },
+    ])
+    expect(read.contentHashes.modelAliases).toBe(await hash(read.modelAliases))
+    const empty = await reader.readData(await publish([]))
+    expect(empty.modelAliases).toEqual([])
+    expect(empty.contentHashes.modelAliases).toBe(await hash([]))
   })
 
   it('0017 적용 전의 모델 대응 원문·해시·현재 포인터를 그대로 유지한다', async () => {

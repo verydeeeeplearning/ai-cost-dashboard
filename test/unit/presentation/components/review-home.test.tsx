@@ -1,0 +1,34 @@
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import { ReviewHome } from '@/presentation/components/review-home'
+
+describe('검토 홈의 시작 전 상태', () => {
+  it('비용 카드를 만들지 않고 신규·계속·고정 결과 선택과 별도 예시 진입을 제공한다', async () => {
+    const start = vi.fn(async () => {})
+    render(<ReviewHome hasDraft onStartNew={start} />)
+    expect(screen.queryByText(/\$0|100%|절감액/)).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '업무·조건에서 계속 검토' })).toHaveAttribute(
+      'href',
+      '/workloads',
+    )
+    expect(screen.getByRole('link', { name: '저장 결과 승인 검토' })).toHaveAttribute(
+      'href',
+      '/projects',
+    )
+    expect(screen.getByRole('link', { name: '예시 보기' })).toHaveAttribute('target', '_blank')
+    fireEvent.click(screen.getByRole('button', { name: '새 검토 시작' }))
+    await waitFor(() => expect(start).toHaveBeenCalledOnce())
+  })
+  it('새 검토 자료 조회 실패는 시작 성공으로 바꾸지 않고 현재 초안을 유지할 수 있게 알린다', async () => {
+    render(
+      <ReviewHome
+        hasDraft={false}
+        onStartNew={async () => {
+          throw new Error('조회 실패')
+        }}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: '새 검토 시작' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('현재 입력을 유지한다')
+  })
+})

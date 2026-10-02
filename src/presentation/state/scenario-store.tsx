@@ -21,6 +21,7 @@ import { UNEXPECTED_ERROR, type ScreenErrorDto } from '@/presentation/view-model
 /** 요약 화면의 보기 방식이다. 주소와 공유 링크에 시나리오와 함께 기록한다. */
 export interface ScenarioView {
   readonly viewMode?: ViewMode
+  readonly example?: boolean
 }
 
 /** 공유 링크나 기본값에서 복원한 화면 상태다. 보기 방식은 공유 링크에만 있다. */
@@ -80,7 +81,7 @@ export interface ScenarioStore {
    */
   readonly setScenario: (scenario: ScenarioInput) => void
   /** 보기 방식과 결정 질문을 바꾸고 주소에 기록한다. 값이 같으면 아무것도 하지 않는다. */
-  readonly setView: (view: Required<ScenarioView>) => void
+  readonly setView: (view: Required<Pick<ScenarioView, 'viewMode'>>) => void
   /** 주소의 시나리오를 지우고 기본 시나리오를 불러온다. */
   readonly startWithDefault: () => void
   /**
@@ -108,7 +109,10 @@ const ScenarioStoreContext = createContext<ScenarioStore | undefined>(undefined)
 
 /** 준비된 시나리오의 보기 상태만 모은다. 값이 없는 항목은 넣지 않는다. */
 export function viewOf(state: ReadyScenario): ScenarioView {
-  return state.viewMode === undefined ? {} : { viewMode: state.viewMode }
+  return {
+    ...(state.viewMode === undefined ? {} : { viewMode: state.viewMode }),
+    ...(state.example ? { example: true } : {}),
+  }
 }
 
 interface ScenarioStoreProviderProps {
@@ -135,11 +139,16 @@ export function ScenarioStoreProvider({
   const [dirty, setDirty] = useState(false)
   const loadSequence = useRef(0)
   const inputLocation = useRef<string | null>(null)
+  const pendingLocation = useRef<{
+    readonly key: string
+    readonly load?: ScenarioLoadState
+  } | null>(null)
 
   useEffect(() => {
     let cancelled = false
     const sequence = ++loadSequence.current
     inputLocation.current = services.readLocation?.().inputKey ?? null
+    pendingLocation.current = null
     void settleLoad(services.loadInitial()).then((load) => {
       if (!cancelled && sequence === loadSequence.current) {
         const saved = load.status === 'ready' ? load.savedRevision : undefined
@@ -162,7 +171,13 @@ export function ScenarioStoreProvider({
   }, [services])
 
   const writeCurrent = useEffectEvent(() => {
-    if (services.readLocation?.().readOnly) return
+    const arrival = services.readLocation?.()
+    if (
+      arrival?.readOnly ||
+      pendingLocation.current !== null ||
+      (arrival?.inputKey != null && arrival.inputKey !== inputLocation.current)
+    )
+      return
     const { load } = store
     if (load.status === 'ready') {
       if (load.savedRevision && services.writeRevisionToUrl)
@@ -175,6 +190,7 @@ export function ScenarioStoreProvider({
   const openRevision = useCallback(
     async (id: string) => {
       if (!services.loadRevision) return
+      pendingLocation.current = null
       const sequence = ++loadSequence.current
       setStore((current) => ({ ...current, load: { status: 'loading' }, changes: 0 }))
       try {
@@ -213,6 +229,7 @@ export function ScenarioStoreProvider({
     if (location !== undefined) {
       if (location.readOnly) return
       if (location.inputKey !== null && location.inputKey !== inputLocation.current) {
+        if (pendingLocation.current?.key === location.inputKey) return
         const previous = store.load
         if (
           previous.status === 'ready' &&
@@ -220,18 +237,21 @@ export function ScenarioStoreProvider({
           !sameContent(previous.scenario, previous.savedRevision.input)
         )
           services.saveDraft?.(previous.savedRevision.id, previous.scenario)
-        inputLocation.current = location.inputKey
+        const key = location.inputKey
+        pendingLocation.current = { key }
         const sequence = ++loadSequence.current
         setStore((current) => ({ ...current, load: { status: 'loading' }, changes: 0 }))
         void settleLoad(services.loadInitial()).then((load) => {
           if (sequence !== loadSequence.current) return
           const saved = load.status === 'ready' ? load.savedRevision : undefined
           const draft = saved === undefined ? null : services.readDraft?.(saved.id)
+          const restored =
+            draft && load.status === 'ready'
+              ? { ...load, scenario: draft, draftRestored: true }
+              : load
+          pendingLocation.current = { key, load: restored }
           setStore((current) => ({
-            load:
-              draft && load.status === 'ready'
-                ? { ...load, scenario: draft, draftRestored: true }
-                : load,
+            load: restored,
             changes: 0,
             resetKey: current.resetKey + 1,
           }))
@@ -239,10 +259,21 @@ export function ScenarioStoreProvider({
         return
       }
       if (location.inputKey !== null) {
-        if (store.load.status === 'ready' && store.load.viewMode !== location.view.viewMode) {
+        if (
+          store.load.status === 'ready' &&
+          (store.load.viewMode !== location.view.viewMode ||
+            store.load.example !== location.view.example)
+        ) {
           setStore((current) => {
             if (current.load.status !== 'ready') return current
-            return { ...current, load: { ...current.load, viewMode: location.view.viewMode } }
+            return {
+              ...current,
+              load: {
+                ...current.load,
+                viewMode: location.view.viewMode,
+                example: location.view.example,
+              },
+            }
           })
         }
         return
@@ -256,6 +287,14 @@ export function ScenarioStoreProvider({
     if (id && id !== current && services.loadRevision) void openRevision(id)
     else writeCurrent()
   })
+
+  useEffect(() => {
+    const pending = pendingLocation.current
+    if (pending?.load === store.load) {
+      inputLocation.current = pending.key
+      pendingLocation.current = null
+    }
+  }, [store.load])
 
   useEffect(() => {
     if (store.changes > 0) {
@@ -316,6 +355,7 @@ export function ScenarioStoreProvider({
   const startNewReview = useCallback(
     (releaseId: string) => {
       loadSequence.current += 1
+      pendingLocation.current = null
       services.clearUrl()
       setStore((current) => ({
         load: { status: 'draft', draft: createDecisionDraft(releaseId) },
@@ -341,7 +381,7 @@ export function ScenarioStoreProvider({
     )
   }, [])
 
-  const setView = useCallback((view: Required<ScenarioView>) => {
+  const setView = useCallback((view: Required<Pick<ScenarioView, 'viewMode'>>) => {
     setStore((current) =>
       current.load.status !== 'ready' || current.load.viewMode === view.viewMode
         ? current
@@ -351,16 +391,23 @@ export function ScenarioStoreProvider({
 
   const startWithDefault = useCallback(() => {
     const sequence = ++loadSequence.current
+    pendingLocation.current = null
     services.clearUrl()
     setStore((current) => ({ ...current, load: { status: 'loading' }, changes: 0 }))
     void settleLoad(services.loadDefault()).then((load) => {
       if (sequence === loadSequence.current)
-        setStore((current) => ({ ...current, load, changes: 0, resetKey: current.resetKey + 1 }))
+        setStore((current) => ({
+          ...current,
+          load: load.status === 'ready' ? { ...load, example: true } : load,
+          changes: 0,
+          resetKey: current.resetKey + 1,
+        }))
     })
   }, [services])
 
   const replaceScenario = useCallback((scenario: ScenarioInput) => {
     loadSequence.current += 1
+    pendingLocation.current = null
     setStore((current) => ({
       load: {
         status: 'ready',
@@ -375,6 +422,7 @@ export function ScenarioStoreProvider({
   const adoptRevision = useCallback(
     (revision: RevisionDetailDto) => {
       loadSequence.current += 1
+      pendingLocation.current = null
       setStore((current) => {
         if (current.load.status === 'ready' && current.load.savedRevision)
           services.clearDraft?.(current.load.savedRevision.id)

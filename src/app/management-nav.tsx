@@ -14,9 +14,11 @@ const ORGANIZATION_UPDATED = 'ai-cost-dashboard:organization-updated'
 export function ManagementNavRail({
   currentPath,
   hrefFor,
+  workflow = false,
 }: {
   readonly currentPath: string
   readonly hrefFor: (path: string) => string
+  readonly workflow?: boolean
 }) {
   const { isLoaded, isSignedIn, userId } = useAuth()
   const api = usePlatformApiClient()
@@ -69,6 +71,7 @@ export function ManagementNavRail({
     <NavRail
       currentPath={currentPath}
       hrefFor={hrefFor}
+      workflow={workflow}
       management={{
         isSignedIn: isSignedIn === true,
         platformRoles: me?.platformRoles ?? [],

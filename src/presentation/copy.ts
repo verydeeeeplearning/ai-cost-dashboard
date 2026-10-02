@@ -2014,7 +2014,7 @@ export const COPY = {
         not_mapped: '출처에 같은 이름의 모델이 없다',
         source_missing: '대응한 모델이 출처 자료에 없다',
         metric_missing: '선택한 지표의 점수가 없다',
-        price_missing: '대표 단가가 없다',
+        price_missing: '계산할 단가가 없다',
       } as Readonly<Record<string, string>>,
     },
     sources: {

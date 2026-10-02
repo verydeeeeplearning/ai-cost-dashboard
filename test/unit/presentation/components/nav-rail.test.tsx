@@ -3,6 +3,30 @@ import { describe, expect, it, vi } from 'vitest'
 import { NavRail } from '@/presentation/components/nav-rail'
 
 describe('NavRail', () => {
+  it.each(['/models', '/catalog', '/hardware'])(
+    '6개 메뉴에서 %s는 대안 비교 그룹에 속하고 기존 주소와 시나리오 문맥을 유지한다',
+    (currentPath) => {
+      render(<NavRail workflow currentPath={currentPath} hrefFor={(path) => `${path}?s=kept`} />)
+      const menu = screen.getByRole('list', { name: '검토 흐름' })
+      expect(within(menu).getAllByRole('listitem')).toHaveLength(6)
+      expect(within(menu).getByRole('link', { name: '대안 비교' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      )
+      expect(within(menu).getByRole('link', { name: '검토 홈' })).not.toHaveAttribute(
+        'aria-current',
+      )
+      expect(within(menu).getByRole('link', { name: '업무·조건' })).toHaveAttribute(
+        'href',
+        '/workloads?s=kept',
+      )
+      expect(screen.getByRole('link', { name: 'GPU 하드웨어 비교' })).toHaveAttribute(
+        'href',
+        '/hardware?s=kept',
+      )
+      expect(screen.getByRole('link', { name: '실적·변경' })).toHaveAttribute('href', '/projects')
+    },
+  )
   it('플랫폼 관리자에게 조직 권한과 별도로 플랫폼 역할 관리 링크를 표시한다', () => {
     render(
       <NavRail

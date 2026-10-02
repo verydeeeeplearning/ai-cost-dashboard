@@ -141,7 +141,11 @@ export function ContextBar({
     <header ref={barRef} aria-label={copy.label} className={styles.bar}>
       {ready === undefined ? (
         <p className={styles.placeholder}>
-          {state.status === 'loading' ? copy.loading : copy.unavailable}
+          {state.status === 'loading'
+            ? copy.loading
+            : state.status === 'draft'
+              ? `새 로컬 검토 · ${state.draft.workloadSetId === null ? '견적 방식 미선택' : '업무 조건 작성 중'} · ${unsavedChanges ? '저장하지 않은 입력' : '빈 초안'} · 기준 조합 미설정`
+              : copy.unavailable}
         </p>
       ) : (
         <ScenarioFacts
@@ -166,6 +170,11 @@ export function ContextBar({
           library={library}
           notices={notices}
         />
+      ) : null}
+      {ready?.example ? (
+        <p className={styles.placeholder}>
+          예시 자료다. 개인이나 조직의 실제 입력을 대신하지 않는다.
+        </p>
       ) : null}
       {accountArea === undefined ? null : (
         <div className={styles.accountArea} data-testid="account-area">

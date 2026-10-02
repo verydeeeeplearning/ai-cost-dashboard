@@ -36,6 +36,8 @@ export interface ReleaseData {
     readonly release: string
     readonly catalog: string
     readonly manifest: string
+    /** 검증한 고정 대응 목록의 해시다. 기존 발행 원문은 바꾸지 않는다. */
+    readonly modelAliases?: string
   }
 }
 

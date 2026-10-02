@@ -1,5 +1,31 @@
 import { test, expect } from '@playwright/test'
 
+test('부분 입력의 검토 홈은 비용 없이 6개 메뉴·계속 검토·별도 예시를 제공한다', async ({
+  page,
+}) => {
+  await page.goto('/workloads')
+  await page.getByRole('combobox', { name: '견적 방식', exact: true }).selectOption('enterprise')
+  await page
+    .getByRole('textbox', { name: /년차 직원 수/ })
+    .first()
+    .fill('123')
+  await page
+    .getByRole('navigation', { name: '화면' })
+    .getByRole('link', { name: '검토 홈', exact: true })
+    .click()
+  await expect(page.getByRole('heading', { name: '검토할 안을 선택한다' })).toBeVisible()
+  await expect(page.getByRole('list', { name: '검토 흐름' }).getByRole('listitem')).toHaveCount(6)
+  const popup = page.waitForEvent('popup')
+  await page.getByRole('link', { name: '예시 보기', exact: true }).click()
+  const example = await popup
+  await expect(
+    example.getByText('예시 자료다. 개인이나 조직의 실제 입력을 대신하지 않는다.'),
+  ).toBeVisible()
+  await example.close()
+  await page.getByRole('link', { name: '업무·조건에서 계속 검토', exact: true }).click()
+  await expect(page.getByRole('textbox', { name: /년차 직원 수/ }).first()).toHaveValue('123')
+})
+
 test('업무 하나의 수요만 입력한 초안은 선택·기준 없이 전체 모델 후보와 참고 비용을 비교한다', async ({
   page,
 }) => {
@@ -100,7 +126,7 @@ test('업무 입력은 빈칸에서 시작하고 참고값 일부만 적용하�
   await expect(
     page.getByRole('status').filter({ hasText: '월 수요: 계산 조건 입력 필요' }),
   ).toBeVisible()
-  await page.getByRole('link', { name: '검토 홈', exact: true }).click()
+  await page.getByRole('main').getByRole('link', { name: '검토 홈', exact: true }).click()
   await expect(page).toHaveURL(/\/$/)
   await page.goBack()
   await expect(page.getByRole('textbox', { name: /요청당 입력 토큰/ }).first()).toHaveValue('0')
