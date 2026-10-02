@@ -9,6 +9,35 @@ const failure = (code: string, status: number) =>
   )
 
 describe('플랫폼 API 클라이언트', () => {
+  it('파일도 같은 인증을 사용하고 JSON 오류와 첨부가 없는 성공은 다운로드하지 않는다', async () => {
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce(
+        new Response('값\r\n1', {
+          headers: {
+            'Content-Type': 'text/csv',
+            'Content-Disposition': 'attachment; filename="actuals.csv"',
+          },
+        }),
+      )
+      .mockResolvedValueOnce(failure('ACTUALS_DATA_CHANGED', 409))
+      .mockResolvedValueOnce(ok({ dataFingerprint: 'new-value' }))
+    const client = new PlatformApiClient({ getToken: async () => 'session-token', fetcher })
+    expect(await client.download('/api/projects/project/actuals?format=csv')).toEqual({
+      fileName: 'actuals.csv',
+      mimeType: 'text/csv',
+      content: '값\r\n1',
+    })
+    expect(fetcher.mock.calls[0]?.[1].headers).toMatchObject({
+      Authorization: 'Bearer session-token',
+    })
+    await expect(client.download('/api/projects/project/actuals?format=csv')).rejects.toMatchObject(
+      { code: 'ACTUALS_DATA_CHANGED', status: 409 },
+    )
+    await expect(client.download('/api/projects/project/actuals')).rejects.toMatchObject({
+      code: 'INTERNAL_ERROR',
+    })
+  })
   it('브라우저 fetch를 클라이언트 객체의 메서드로 호출하지 않는다', async () => {
     vi.stubGlobal('fetch', function (this: unknown) {
       if (this !== undefined && this !== globalThis) {

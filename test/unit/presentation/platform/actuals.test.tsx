@@ -1,6 +1,8 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { PlatformApiError } from '@/infrastructure/api-client/platform-api-client'
+import { downloadFile } from '@/presentation/components/download-file'
 import type { ActualsSummaryDto } from '@/application/platform/dtos/actuals'
 import {
   BudgetActualsScreen,
@@ -15,6 +17,10 @@ import {
   periodActuals,
   periodMapping,
 } from '../../../support/actuals'
+vi.mock('@/presentation/components/download-file', () => ({ downloadFile: vi.fn() }))
+beforeEach(() => {
+  vi.mocked(downloadFile).mockClear()
+})
 
 const BASELINE: ActualsBaselineOption = {
   id: ACTUALS_BASELINE_ID,
@@ -30,7 +36,12 @@ const BASELINE: ActualsBaselineOption = {
 function renderScreen(overrides: Partial<BudgetActualsScreenProps> = {}) {
   const onSelect = vi.fn()
   const onCreatePeriods = vi.fn(async () => undefined)
-  render(
+  const onExport = vi.fn(async () => ({
+    fileName: 'actuals.csv',
+    mimeType: 'text/csv',
+    content: '값',
+  }))
+  const rendered = render(
     <BudgetActualsScreen
       projectId={ACTUALS_PROJECT_ID}
       projectName="도입 검토"
@@ -45,16 +56,17 @@ function renderScreen(overrides: Partial<BudgetActualsScreenProps> = {}) {
       canCreatePeriods
       onSelect={onSelect}
       onCreatePeriods={onCreatePeriods}
+      onExport={onExport}
       {...overrides}
     />,
   )
-  return { onSelect, onCreatePeriods }
+  return { onSelect, onCreatePeriods, onExport, rendered }
 }
 
 describe('예산 대비 실적 화면(2C 7-9, Test 7.25)', () => {
-  it('요약에 같은 범위의 예산·실적·차이·증감률·미배분을 표시하고, 기간 표와 내려받기가 같은 선택을 사용한다', () => {
+  it('요약에 같은 범위의 예산·실적·차이·증감률·미배분을 표시하고, 기간 표와 내려받기가 같은 선택을 사용한다', async () => {
     // Act
-    renderScreen()
+    const { onExport } = renderScreen()
 
     // Assert
     const summary = screen.getByRole('region', { name: '실적 요약' })
@@ -70,15 +82,59 @@ describe('예산 대비 실적 화면(2C 7-9, Test 7.25)', () => {
     const row = within(table).getByRole('row', { name: /1년차/ })
     expect(within(row).getByText('완료')).toBeInTheDocument()
     expect(within(row).getByText('2026-07-01 ~ 2026-07-31')).toBeInTheDocument()
-    const query = `baselineId=${ACTUALS_BASELINE_ID}&periodMappingId=${ACTUALS_MAPPING_ID}&costKind=reported_cost`
-    expect(screen.getByRole('link', { name: 'CSV 내려받기' })).toHaveAttribute(
-      'href',
-      `/api/projects/${ACTUALS_PROJECT_ID}/actuals?${query}&format=csv`,
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: 'CSV 내려받기' }))
+    await user.click(screen.getByRole('button', { name: 'JSON 내려받기' }))
+    expect(onExport).toHaveBeenCalledWith(
+      'csv',
+      expect.objectContaining({
+        baselineId: ACTUALS_BASELINE_ID,
+        periodMappingId: ACTUALS_MAPPING_ID,
+        dataFingerprint: 'a'.repeat(64),
+      }),
     )
-    expect(screen.getByRole('link', { name: 'JSON 내려받기' })).toHaveAttribute(
-      'href',
-      `/api/projects/${ACTUALS_PROJECT_ID}/actuals?${query}&format=json`,
+    expect(onExport).toHaveBeenCalledWith(
+      'json',
+      expect.objectContaining({ dataFingerprint: 'a'.repeat(64) }),
     )
+  })
+
+  it('자료 변경은 오류 파일로 저장하지 않고 새 결과를 확인한 뒤 다시 요청하게 한다', async () => {
+    const onRetry = vi.fn()
+    const onExport = vi.fn(async () => {
+      throw new PlatformApiError(409, {
+        code: 'ACTUALS_DATA_CHANGED',
+        message: '실적 자료가 바뀌었다. 새 결과를 확인한다.',
+      })
+    })
+    renderScreen({ onExport, onRetry })
+    const user = userEvent.setup()
+    await user.click(screen.getByRole('button', { name: 'CSV 내려받기' }))
+    expect(await screen.findByRole('alert')).toHaveTextContent('실적 자료가 바뀌었다.')
+    expect(downloadFile).not.toHaveBeenCalled()
+    await user.click(screen.getByRole('button', { name: '새 실적 확인' }))
+    expect(onRetry).toHaveBeenCalledOnce()
+    expect(onExport).toHaveBeenCalledOnce()
+    expect(screen.getByRole('region', { name: '실적 요약' })).toHaveTextContent('$80')
+  })
+
+  it('화면을 해제한 뒤 도착한 이전 자료의 파일은 내려받지 않는다', async () => {
+    let finish: (file: { fileName: string; mimeType: string; content: string }) => void = () => {
+      throw new Error('요청이 없다')
+    }
+    const onExport = vi.fn(
+      () =>
+        new Promise<{ fileName: string; mimeType: string; content: string }>((resolve) => {
+          finish = resolve
+        }),
+    )
+    const { rendered } = renderScreen({ onExport })
+    await userEvent.setup().click(screen.getByRole('button', { name: 'CSV 내려받기' }))
+    rendered.unmount()
+    await act(async () => {
+      finish({ fileName: 'old.csv', mimeType: 'text/csv', content: '이전 값' })
+    })
+    expect(downloadFile).not.toHaveBeenCalled()
   })
 
   it('자료 없음·일부 자료·기간 중은 0원으로 표시하지 않고 상태와 사유를 표시하며, 합계 차이는 비교할 수 없음으로 표시한다', () => {

@@ -92,6 +92,7 @@ const COLUMNS = [
   '자료 ID',
   '완전성',
   '기준일',
+  '자료 지문',
 ] as const
 
 const moneyList = (items: readonly { readonly currency: string; readonly amount: string }[]) =>
@@ -162,6 +163,7 @@ export function actualsExportTable(summary: ActualsSummaryDto): ExportTable {
     common.importIds,
     common.completeness,
     common.asOf,
+    summary.dataFingerprint,
   ]
   const first = summary.periods[0]?.start ?? ''
   const last = summary.periods.at(-1)?.end ?? ''

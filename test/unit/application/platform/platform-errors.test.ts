@@ -25,6 +25,8 @@ const expected: Readonly<Record<string, readonly [number, boolean]>> = {
   BILLING_MAPPING_CONFLICT: [409, false],
   BILLING_CONNECTION_CONFLICT: [409, false],
   ACTUAL_SOURCE_OVERLAP: [409, false],
+  ACTUALS_DATA_CHANGED: [409, false],
+  ACTUALS_EXPORT_PRECONDITION_REQUIRED: [428, false],
   BILLING_SOURCE_UNAVAILABLE: [502, true],
   INVALID_BASELINE_TRANSITION: [409, false],
   PROJECT_ARCHIVED: [409, false],

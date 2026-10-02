@@ -161,6 +161,18 @@ export function ActualsPageClient({ projectId }: { readonly projectId: string })
           error={data.notice}
           canCreatePeriods={granted.includes('budget.approve') && granted.includes('billing.read')}
           onSelect={setWanted}
+          onRetry={reload}
+          onExport={(format, summary) =>
+            context.api.download(
+              `/api/projects/${projectId}/actuals?${new URLSearchParams({
+                baselineId: summary.baselineId,
+                periodMappingId: summary.periodMappingId,
+                costKind: summary.costKind,
+                format,
+                expectedFingerprint: summary.dataFingerprint,
+              })}`,
+            )
+          }
           onCreatePeriods={async (input) => {
             const created = await context.api.request<{ id: string }>(
               `/api/projects/${projectId}/actual-periods`,

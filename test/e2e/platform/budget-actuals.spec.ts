@@ -179,13 +179,69 @@ test('실적 CSV를 미리보기·정상 행 확정·매핑한 뒤, 예산 기�
   await captureAll(page, directory, 'budget-actuals', summary)
 
   // Act and Assert: CSV 내려받기는 같은 합계와 자료 기준을 기록한다.
-  const [download] = await Promise.all([
+  const [download, downloadedResponse] = await Promise.all([
     page.waitForEvent('download'),
-    page.getByRole('link', { name: 'CSV 내려받기' }).click(),
+    page.waitForResponse(
+      (response) => response.url().includes('/actuals?') && response.url().includes('format=csv'),
+    ),
+    page.getByRole('button', { name: 'CSV 내려받기' }).click(),
   ])
   const csv = (await readFile(await download.path())).toString('utf8').replace(/^﻿/, '')
   expect(csv.split(/\r?\n/)[0]).toContain('기간 ID,기간,시작일,종료일(제외),상태')
   expect(csv).toContain('12.5')
   expect(csv).toContain('미배분')
   expect(csv).toContain('USD 4')
+
+  const queried = new URL(downloadedResponse.url()).searchParams
+  const originalFingerprint = queried.get('expectedFingerprint')!
+  expect(originalFingerprint).toMatch(/^[a-f0-9]{64}$/)
+  queried.delete('format')
+  queried.delete('expectedFingerprint')
+  const viewed = await platformRequest(page, 'GET', `/api/projects/${projectId}/actuals?${queried}`)
+  const corrected = await platformRequest(
+    page,
+    'POST',
+    `/api/organizations/${organizationId}/billing/imports`,
+    {
+      provider: 'openai',
+      fileName: 'corrected.csv',
+      content: CSV.split('\n').slice(0, 3).join('\n').replace('12.5,USD', '20,USD'),
+    },
+  )
+  expect(corrected.status).toBe(201)
+  const replacement = record(record(corrected.body).import)
+  const confirmed = await platformRequest(
+    page,
+    'POST',
+    `/api/billing/imports/${stringField(replacement, 'id')}/confirm`,
+    {
+      fileHash: stringField(replacement, 'fileHash'),
+      replace: true,
+      expectedCurrentImportIds: record(viewed.body).importIds,
+    },
+  )
+  expect(confirmed.status).toBe(200)
+  let staleDownloaded = false
+  const trackDownload = () => {
+    staleDownloaded = true
+  }
+  page.on('download', trackDownload)
+  const staleResponse = page.waitForResponse(
+    (response) => response.url().includes('/actuals?') && response.url().includes('format=csv'),
+  )
+  await page.getByRole('button', { name: 'CSV 내려받기' }).click()
+  expect((await staleResponse).status()).toBe(409)
+  await expect(summary.getByRole('alert')).toContainText('실적 자료가 바뀌었다.')
+  expect(staleDownloaded).toBe(false)
+  await page.getByRole('button', { name: '새 실적 확인' }).click()
+  await expect(
+    page.getByRole('table', { name: '기간별 예산 대비 실적' }).getByRole('row').nth(1),
+  ).toContainText('$20')
+  expect(staleDownloaded).toBe(false)
+  page.off('download', trackDownload)
+  const newDownload = page.waitForEvent('download')
+  await page.getByRole('button', { name: 'CSV 내려받기' }).click()
+  const newCsv = await readFile((await (await newDownload).path())!, 'utf8')
+  expect(newCsv).toContain(',20,')
+  expect(newCsv).not.toContain(originalFingerprint)
 })

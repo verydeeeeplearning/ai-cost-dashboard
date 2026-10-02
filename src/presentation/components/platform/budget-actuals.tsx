@@ -1,7 +1,9 @@
 'use client'
 
 import Link from 'next/link'
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import type { ExportedFile } from '@/application/ports/result-exporter'
+import { downloadFile } from '../download-file'
 import {
   ACTUAL_BUDGET_AMOUNT_LABELS,
   ACTUAL_COMPONENT_ORDER as ACTUAL_COMPONENTS,
@@ -86,6 +88,8 @@ export interface BudgetActualsScreenProps {
   readonly canCreatePeriods: boolean
   readonly onSelect: (selection: ActualsSelection) => void
   readonly onCreatePeriods: (input: ActualPeriodsInput) => Promise<void>
+  readonly onExport?: (format: 'csv' | 'json', summary: ActualsSummaryDto) => Promise<ExportedFile>
+  readonly onRetry?: () => void
 }
 
 /** 실적 자료의 통화다. 공급업체 비용 API와 공통 CSV는 USD가 기본이므로, 환산 입력은 USD 기준이다. */
@@ -229,7 +233,12 @@ export function BudgetActualsScreen(props: BudgetActualsScreenProps) {
           ) : null}
           {props.loading ? <p role="status">실적을 불러오는 중이다.</p> : null}
           {props.summary !== null ? (
-            <Summary projectId={props.projectId} summary={props.summary} />
+            <Summary
+              key={`${props.projectId}:${props.summary.dataFingerprint}`}
+              summary={props.summary}
+              {...(props.onExport === undefined ? {} : { onExport: props.onExport })}
+              {...(props.onRetry === undefined ? {} : { onRetry: props.onRetry })}
+            />
           ) : null}
         </>
       )}
@@ -238,15 +247,39 @@ export function BudgetActualsScreen(props: BudgetActualsScreenProps) {
 }
 
 function Summary({
-  projectId,
   summary,
+  onExport,
+  onRetry,
 }: {
-  readonly projectId: string
   readonly summary: ActualsSummaryDto
-}) {
+} & Pick<BudgetActualsScreenProps, 'onExport' | 'onRetry'>) {
+  const [exporting, setExporting] = useState(false)
+  const [exportError, setExportError] = useState<string>()
+  const active = useRef(false)
+  const pending = useRef(false)
+  useEffect(() => {
+    active.current = true
+    return () => {
+      active.current = false
+    }
+  }, [])
+  const exportResult = async (format: 'csv' | 'json') => {
+    if (onExport === undefined || pending.current) return
+    pending.current = true
+    setExporting(true)
+    setExportError(undefined)
+    try {
+      const file = await onExport(format, summary)
+      if (active.current) downloadFile(file)
+    } catch (cause) {
+      if (active.current) setExportError(platformScreenError(cause).message)
+    } finally {
+      pending.current = false
+      if (active.current) setExporting(false)
+    }
+  }
   const currency = summary.budgetCurrency
   const notComparable = '비교할 수 없음'
-  const query = `baselineId=${summary.baselineId}&periodMappingId=${summary.periodMappingId}&costKind=${summary.costKind}`
   const rate = actualRateText(summary)
   const total = summary.total
   return (
@@ -302,12 +335,30 @@ function Summary({
             : `비교에 사용한 확정 배치: ${summary.importIds.join(', ')}`}
         </p>
         <div className={styles.downloads}>
-          <a href={`/api/projects/${projectId}/actuals?${query}&format=csv`} download>
+          <button
+            type="button"
+            disabled={exporting || onExport === undefined}
+            onClick={() => void exportResult('csv')}
+          >
             CSV 내려받기
-          </a>
-          <a href={`/api/projects/${projectId}/actuals?${query}&format=json`} download>
+          </button>
+          <button
+            type="button"
+            disabled={exporting || onExport === undefined}
+            onClick={() => void exportResult('json')}
+          >
             JSON 내려받기
-          </a>
+          </button>
+          {exportError === undefined ? null : (
+            <div role="alert">
+              <p>{exportError}</p>
+              {onRetry === undefined ? null : (
+                <button type="button" onClick={onRetry}>
+                  새 실적 확인
+                </button>
+              )}
+            </div>
+          )}
         </div>
       </section>
       <PlatformTable label="기간별 예산 대비 실적">

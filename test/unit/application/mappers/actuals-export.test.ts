@@ -62,6 +62,7 @@ describe('예산 대비 실적 내려받기 표(2C 7-9, Test 7.25)', () => {
     expect(rows[2]![column('차이')]).toBe('')
     expect(rows[3]![column('원통화 실적')]).toBe('USD 5')
     for (const row of rows) {
+      expect(row[column('자료 지문')]).toBe(summary.dataFingerprint)
       expect(row[column('예산 통화')]).toBe('KRW')
       expect(row[column('비용 종류')]).toBe('공급업체 보고 비용')
       expect(row[column('비용 범위')]).toBe('사용 요금, 크레딧 · 예산 전체와 같은 범위')

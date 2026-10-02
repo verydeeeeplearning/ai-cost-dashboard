@@ -21,9 +21,11 @@ describe('실적 매핑·기간 대응·예산 대비 실적 API M9~M12(2C 7-8, 
   let routes: ReturnType<typeof createBillingApiRoutes>
   let projectId: string
   let baseline: ApproveBaselineDto['baseline']
+  let queries: string[]
 
   beforeEach(async () => {
-    f = await createProjectHttpFixture()
+    queries = []
+    f = await createProjectHttpFixture((query) => queries.push(query))
     routes = createBillingApiRoutes(f.deps)
     projectId = (await f.project()).id
     const saved = await f.scenario(projectId)
@@ -169,9 +171,11 @@ describe('실적 매핑·기간 대응·예산 대비 실적 API M9~M12(2C 7-8, 
       conversionPolicy: { budgetAmounts: 'calculation', rate: null },
     })
     const query = `baselineId=${baseline.id}&periodMappingId=${(created.body as { id: string }).id}&costKind=reported_cost`
-    const download = async (format: string) => {
+    const download = async (format: string, expectedFingerprint?: string) => {
       const response = await routes.M12(
-        f.request(`/api/projects/${projectId}/actuals?${query}&format=${format}`),
+        f.request(
+          `/api/projects/${projectId}/actuals?${query}&format=${format}${expectedFingerprint === undefined ? '' : `&expectedFingerprint=${expectedFingerprint}`}`,
+        ),
         { params: Promise.resolve({ projectId }) },
       )
       return { response, text: await response.text() }
@@ -179,8 +183,18 @@ describe('실적 매핑·기간 대응·예산 대비 실적 API M9~M12(2C 7-8, 
 
     // Act
     const screen = await m12(query)
-    const csv = await download('csv')
-    const json = await download('json')
+    const fingerprint = (screen.body as { dataFingerprint: string }).dataFingerprint
+    const missing = await download('csv')
+    expect(missing.response.status).toBe(428)
+    expect(missing.response.headers.has('Content-Disposition')).toBe(false)
+    queries.length = 0
+    const csv = await download('csv', fingerprint)
+    expect(queries.filter((query) => query.includes('sum(r.amount)'))).toHaveLength(1)
+    const json = await download('json', fingerprint)
+    const stale = await download('csv', '0'.repeat(64))
+    expect(stale.response.status).toBe(409)
+    expect(stale.response.headers.has('Content-Disposition')).toBe(false)
+    expect((await download('json', 'invalid-fingerprint')).response.status).toBe(422)
     const bad = await download('xlsx')
 
     // Assert
@@ -196,6 +210,32 @@ describe('실적 매핑·기간 대응·예산 대비 실적 API M9~M12(2C 7-8, 
     expect(json.response.headers.get('Content-Disposition')).toMatch(/\.json"$/)
     expect(JSON.parse(json.text)).toEqual(screen.body)
     expect(bad.response.status).toBe(422)
+    const corrected = await callRoute(
+      routes.M5,
+      f.request(`/api/organizations/${ORG_ID}/billing/imports`, 'POST', {
+        provider: 'openai',
+        fileName: 'corrected.csv',
+        content: CSV.replace('12.5,USD', '20,USD'),
+      }),
+      { organizationId: ORG_ID },
+    )
+    const replacement = corrected.body as { import: { id: string; fileHash: string } }
+    expect(corrected.status).toBe(201)
+    const confirmed = await callRoute(
+      routes.M7,
+      f.request(`/api/billing/imports/${replacement.import.id}/confirm`, 'POST', {
+        fileHash: replacement.import.fileHash,
+        replace: true,
+        expectedCurrentImportIds: summary.importIds,
+      }),
+      { importId: replacement.import.id },
+    )
+    expect(confirmed.status).toBe(200)
+    expect((await download('json', fingerprint)).response.status).toBe(409)
+    const refreshed = await m12(query)
+    const refreshedFingerprint = (refreshed.body as { dataFingerprint: string }).dataFingerprint
+    expect(refreshedFingerprint).not.toBe(fingerprint)
+    expect((await download('json', refreshedFingerprint)).response.status).toBe(200)
   })
 
   it('알 수 없는 본문 필드는 400, 잘못된 값은 422이고, 예산 승인자는 실적을 읽지만 매핑을 관리하지 못하며, 편집자는 실적을 읽지 못한다', async () => {

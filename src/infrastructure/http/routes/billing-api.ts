@@ -175,6 +175,10 @@ const actualsQuery = z.strictObject({
   periodMappingId: z.string().regex(UUID),
   costKind: z.string().max(40),
   format: z.enum(['csv', 'json']).optional(),
+  expectedFingerprint: z
+    .string()
+    .regex(/^[a-f0-9]{64}$/)
+    .optional(),
 })
 const syncBody = z.strictObject({
   start: z.string().max(10),
@@ -498,13 +502,20 @@ export function createBillingApiRoutes(
         route: '/api/projects/:projectId/actuals',
         requires: ['database', 'auth'],
         handle: async (ctx) => {
-          const { baselineId, periodMappingId, costKind, format } = query(ctx, actualsQuery)
+          const { baselineId, periodMappingId, costKind, format, expectedFingerprint } = query(
+            ctx,
+            actualsQuery,
+          )
           const summary = await actuals.execute(await readContext(ctx), idParam(ctx, 'projectId'), {
             baselineId: baselineId.toLowerCase(),
             periodMappingId: periodMappingId.toLowerCase(),
             costKind,
           })
           if (format === undefined) return { status: 200, body: summary, headers: noStore }
+          if (expectedFingerprint === undefined)
+            throw new PlatformError('ACTUALS_EXPORT_PRECONDITION_REQUIRED')
+          if (expectedFingerprint !== summary.dataFingerprint)
+            throw new PlatformError('ACTUALS_DATA_CHANGED')
           // 내려받기 파일은 화면과 같은 DTO를 직렬화한다. CSV의 수식 보호는 CSV 어댑터가 적용한다.
           const file =
             format === 'csv'

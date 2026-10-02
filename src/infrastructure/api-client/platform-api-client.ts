@@ -1,4 +1,5 @@
 import type { FieldIssue } from '@/application/errors'
+import type { ExportedFile } from '@/application/ports/result-exporter'
 
 type Method = 'GET' | 'POST' | 'PATCH' | 'DELETE'
 
@@ -67,6 +68,27 @@ export class PlatformApiClient {
   }
 
   async request<T = unknown>(path: string, options: PlatformRequestOptions = {}): Promise<T> {
+    const response = await this.response(path, options)
+    return (await response.json().catch(() => null)) as T
+  }
+
+  /** 같은 인증·오류 처리를 사용하며 성공한 첨부 파일만 반환한다. */
+  async download(path: string): Promise<ExportedFile> {
+    const response = await this.response(path)
+    const fileName = response.headers.get('Content-Disposition')?.match(/filename="([^"]+)"/)?.[1]
+    if (!fileName)
+      throw new PlatformApiError(500, {
+        code: 'INTERNAL_ERROR',
+        message: '실적 파일을 받지 못했다. 새 화면을 확인한 뒤 다시 시도한다.',
+      })
+    return {
+      fileName,
+      mimeType: response.headers.get('Content-Type') ?? 'application/octet-stream',
+      content: await response.text(),
+    }
+  }
+
+  private async response(path: string, options: PlatformRequestOptions = {}): Promise<Response> {
     requireApiPath(path)
     const method = options.method ?? 'GET'
     // 공개 기준정보 조회(현재 버전·모델·버전 목록과 상세)만 토큰 없이 요청한다. 가격 관리·근거·감사·철회는 보호 API다.
@@ -94,8 +116,8 @@ export class PlatformApiClient {
         headers,
         ...(mutation ? { body: JSON.stringify(options.body ?? {}) } : {}),
       })
+      if (response.ok) return response
       const body: unknown = await response.json().catch(() => null)
-      if (response.ok) return body as T
       const error = toErrorResponse(body)
 
       if (!publicCatalog && response.status === 401 && !refreshed) {

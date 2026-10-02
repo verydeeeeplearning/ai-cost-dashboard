@@ -94,6 +94,16 @@ export const ERROR_RESPONSES: Readonly<
     retryable: false,
     message: '같은 기간의 실적이 이미 있다. 대체할 자료를 지정한다.',
   },
+  ACTUALS_DATA_CHANGED: {
+    status: 409,
+    retryable: false,
+    message: '실적 자료가 바뀌었다. 새 결과를 조회·확인한 뒤 다시 내려받는다.',
+  },
+  ACTUALS_EXPORT_PRECONDITION_REQUIRED: {
+    status: 428,
+    retryable: false,
+    message: '화면에서 확인한 실적 자료의 지문이 필요하다. 실적 화면을 조회한 뒤 내려받는다.',
+  },
   INVALID_BASELINE_TRANSITION: {
     status: 409,
     retryable: false,
