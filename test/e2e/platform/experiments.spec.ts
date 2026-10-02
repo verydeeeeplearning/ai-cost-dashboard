@@ -148,16 +148,27 @@ test('수요 편집을 먼저 저장한 뒤 개선안을 채택하고 같은 실
   expect(
     (await platformRequest(page, 'GET', `/api/calculations/${runId}/export?format=json`)).body,
   ).toEqual(document)
-  const approved = await platformRequest(
-    page,
-    'POST',
-    `/api/projects/${projectId}/budget-baselines`,
-    { runId, reason: '같은 채택 실행 검토', expectedCurrentBaselineId: null },
-  )
-  expect(approved.status).toBe(201)
-  const baseline = record(record(approved.body).baseline)
-  expect(record(baseline.snapshot).cumulative).toEqual(document.selected.cumulative.amount)
   await page.goto(`/calculations/${runId}/report`)
+  await page.getByRole('button', { name: '이 실행으로 예산 승인', exact: true }).click()
+  const approvalDialog = page.getByRole('dialog', { name: '승인 예산으로 승인' })
+  await expect(approvalDialog).toContainText(runId)
+  await approvalDialog.getByRole('textbox', { name: '사유' }).fill('같은 채택 실행 검토')
+  const approved = page.waitForResponse(
+    (value) =>
+      value.url().endsWith(`/api/projects/${projectId}/budget-baselines`) &&
+      value.request().method() === 'POST',
+  )
+  await approvalDialog.getByRole('button', { name: '승인하기', exact: true }).click()
+  const approvedResponse = await approved
+  expect(approvedResponse.status()).toBe(201)
+  const baseline = record(record(await approvedResponse.json()).baseline)
+  expect(record(baseline.snapshot).cumulative).toEqual(document.selected.cumulative.amount)
+  await expect(
+    page.getByRole('link', { name: '이 예산의 실적 확인', exact: true }),
+  ).toHaveAttribute(
+    'href',
+    `/projects/${projectId}/actuals?baselineId=${stringField(baseline, 'id')}`,
+  )
   await page.getByRole('button', { name: '전체 보고서 보기', exact: true }).click()
   await expect(page.getByRole('heading', { name: '채택한 개선 규칙' })).toBeVisible()
   const downloaded = page.waitForEvent('download')

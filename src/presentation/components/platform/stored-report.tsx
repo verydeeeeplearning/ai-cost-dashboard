@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { ResultCostDto, ResultDocumentDto } from '@/application/dtos/result-document'
 import type { StoredReportDto } from '@/application/platform/dtos/calculations'
 import {
@@ -32,9 +32,11 @@ import { ReportBrief } from '../report-brief'
 
 export function StoredReport({
   report,
+  approval,
   onPrint = () => window.print(),
 }: {
   readonly report: StoredReportDto
+  readonly approval?: ReactNode
   readonly onPrint?: () => void
 }) {
   const [full, setFull] = useState(false)
@@ -81,6 +83,7 @@ export function StoredReport({
             내부 검토 링크 복사
           </button>
           {notice === undefined ? null : <p role="status">{notice}</p>}
+          {approval}
           <Link href={`/api/calculations/${report.run.id}/export?format=json`}>JSON 내려받기</Link>
           <Link href={`/api/calculations/${report.run.id}/export?format=csv`}>CSV 내려받기</Link>
           <Link href={`/?rev=${report.revision.id}`}>대시보드에서 열기</Link>

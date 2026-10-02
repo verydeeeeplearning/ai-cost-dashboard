@@ -83,10 +83,15 @@ test('예산 승인자가 키보드로 승인하고, 변경 전망을 비교해 
   await page.keyboard.type('최초 도입 승인')
   await page.keyboard.press('Tab')
   await page.keyboard.press('Enter')
-  await expect(page).toHaveURL(`/projects/${projectId}/budget`)
+  await expect(page).toHaveURL(
+    new RegExp(`/projects/${projectId}/budget\\?baselineId=[0-9a-f-]{36}$`),
+  )
   await expect(page.getByRole('table', { name: '승인 예산과 전망' })).toBeVisible()
   const initial = await platformRequest(page, 'GET', `/api/projects/${projectId}/budget-baselines`)
   expect(stringField(record(initial.body).current, 'id')).toBeTruthy()
+  expect(new URL(page.url()).searchParams.get('baselineId')).toBe(
+    stringField(record(initial.body).current, 'id'),
+  )
   await signOut(page)
   await signIn(page, process.env.PLATFORM_TEST_EDITOR_EMAIL!)
   expect(

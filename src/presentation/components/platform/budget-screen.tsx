@@ -269,6 +269,15 @@ export function BudgetScreen(props: BudgetScreenProps) {
               ? `전망 개정 ${forecast?.revision.number}`
               : current?.scenario.name}
           </p>
+          {dialog === 'approve' && forecast ? (
+            <p>
+              실행 {forecast.id} · 계산 {formatLocalDateTime(forecast.createdAt)} · 가격 버전{' '}
+              {forecast.catalogReleaseId}
+              {forecast.summary
+                ? ` · ${forecast.summary.periods.map((row) => row.label).join('~')} · 표시 금액 ${storedCostText(forecast.summary.cumulative)} · 승인 계산 통화 ${forecast.summary.calculationCurrency}`
+                : ''}
+            </p>
+          ) : null}
           {current ? (
             <p>
               현재 승인 금액:{' '}

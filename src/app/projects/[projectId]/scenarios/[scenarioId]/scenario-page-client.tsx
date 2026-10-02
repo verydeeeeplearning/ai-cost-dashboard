@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import type {
   ProjectDto,
@@ -9,10 +9,13 @@ import type {
   SaveResultDto,
 } from '@/application/platform/dtos/projects'
 import type { CalculationRunDto } from '@/application/platform/dtos/calculations'
+import type { ApproveBaselineDto } from '@/application/platform/dtos/budgets'
 import { ScenarioPage } from '@/presentation/components/platform/scenario-page'
 import { RevisionPublicLinks } from '@/app/public-links-clients'
 import { BaselineReasonDialog } from '@/presentation/components/platform/baseline-reason-dialog'
 import { platformScreenError } from '@/presentation/platform/platform-error'
+import { storedCostText } from '@/presentation/view-models/stored-report-view'
+import { formatLocalDateTime } from '@/presentation/view-models/format'
 import { listAllPages } from '@/app/platform-pages'
 import {
   usePlatformOrganization,
@@ -44,7 +47,20 @@ export function ScenarioPageClient({
   const [data, setData] = useState<ScenarioData | null>(null),
     [error, setError] = useState<string | null>(null),
     [refresh, setRefresh] = useState(0)
-  const [approvalRunId, setApprovalRunId] = useState<string | null>(null)
+  const [approval, setApproval] = useState<{
+    readonly target: string
+    readonly runId: string
+    readonly baseline: ProjectDto['currentBaseline']
+    readonly calculation: CalculationRunDto | null
+  } | null>(null)
+  const target = JSON.stringify([ownerId, projectId, scenarioId, selectedRevisionId])
+  const activeTarget = useRef<string | undefined>(undefined)
+  useEffect(() => {
+    activeTarget.current = target
+    return () => {
+      activeTarget.current = undefined
+    }
+  }, [target])
   const path = `/projects/${projectId}/scenarios/${scenarioId}`
   const reload = () => {
     setRefresh((value) => value + 1)
@@ -97,7 +113,12 @@ export function ScenarioPageClient({
       loaded={context.isLoaded}
       signedIn={context.isSignedIn}
       error={error ?? context.error}
-      loading={data === null || data.ownerId !== ownerId || data.scenario.id !== scenarioId}
+      loading={
+        data === null ||
+        data.ownerId !== ownerId ||
+        data.scenario.id !== scenarioId ||
+        (selectedRevisionId !== undefined && data.revision.id !== selectedRevisionId)
+      }
       onRetry={reload}
     >
       {data ? (
@@ -122,7 +143,14 @@ export function ScenarioPageClient({
               )}
             />
           }
-          onApprove={setApprovalRunId}
+          onApprove={(runId) =>
+            setApproval({
+              target,
+              runId,
+              baseline: data.project.currentBaseline,
+              calculation: data.calculation,
+            })
+          }
           onSelectRevision={(id) => router.replace(`${path}?revision=${id}`, { scroll: false })}
           onRename={async (name) => {
             await context.api.request(`/api/scenarios/${scenarioId}`, {
@@ -161,31 +189,47 @@ export function ScenarioPageClient({
           }}
         />
       ) : null}
-      {approvalRunId && data ? (
+      {approval?.target === target && data && data.ownerId === ownerId ? (
         <BaselineReasonDialog
           mode="approve"
-          onClose={() => setApprovalRunId(null)}
+          onClose={() => {
+            if (activeTarget.current === target) setApproval(null)
+          }}
           onConflict={reload}
           onSubmit={async (reason, idempotencyKey) => {
-            await context.api.request(`/api/projects/${projectId}/budget-baselines`, {
-              method: 'POST',
-              idempotencyKey,
-              body: {
-                runId: approvalRunId,
-                reason,
-                expectedCurrentBaselineId: data.project.currentBaseline?.id ?? null,
+            if (activeTarget.current !== target) return
+            const approved = await context.api.request<ApproveBaselineDto>(
+              `/api/projects/${projectId}/budget-baselines`,
+              {
+                method: 'POST',
+                idempotencyKey,
+                body: {
+                  runId: approval.runId,
+                  reason,
+                  expectedCurrentBaselineId: approval.baseline?.id ?? null,
+                },
               },
-            })
-            router.push(`/projects/${projectId}/budget`)
+            )
+            if (activeTarget.current === target)
+              router.push(`/projects/${projectId}/budget?baselineId=${approved.baseline.id}`)
           }}
         >
           <p>
-            {data.scenario.name} · 개정 {data.revision.number}
+            {data.project.name} · {data.scenario.name} · 개정 {data.revision.number} · 실행{' '}
+            {approval.runId}
           </p>
-          {data.project.currentBaseline ? (
+          {approval.calculation ? (
             <p>
-              현재 승인 금액: {data.project.currentBaseline.cumulative}{' '}
-              {data.project.currentBaseline.currency}
+              계산 {formatLocalDateTime(approval.calculation.createdAt)} · 가격 기준{' '}
+              {approval.calculation.manifest.valuationDate} · 승인 대상 금액{' '}
+              {approval.calculation.summary
+                ? storedCostText(approval.calculation.summary.cumulative)
+                : '금액 미산정'}
+            </p>
+          ) : null}
+          {approval.baseline ? (
+            <p>
+              현재 승인 금액: {approval.baseline.cumulative} {approval.baseline.currency}
             </p>
           ) : (
             <p>현재 승인 예산이 없다.</p>

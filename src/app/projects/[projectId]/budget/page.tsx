@@ -5,9 +5,18 @@ import { BudgetPageClient } from './budget-page-client'
 export const metadata: Metadata = { robots: { index: false, follow: false } }
 export default async function BudgetPage({
   params,
+  searchParams,
 }: {
   readonly params: Promise<{ projectId: string }>
+  readonly searchParams: Promise<{ baselineId?: string }>
 }) {
   if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || !process.env.CLERK_SECRET_KEY) notFound()
-  return <BudgetPageClient projectId={(await params).projectId} />
+  const [{ projectId }, { baselineId }] = await Promise.all([params, searchParams])
+  return (
+    <BudgetPageClient
+      key={`${projectId}:${baselineId ?? ''}`}
+      projectId={projectId}
+      {...(baselineId === undefined ? {} : { initialBaselineId: baselineId })}
+    />
+  )
 }
