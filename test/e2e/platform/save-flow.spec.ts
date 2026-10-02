@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Page, type Locator } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import {
@@ -29,6 +29,153 @@ async function seed(page: Page) {
   scenarioId = stringField(record(saved.body).scenario, 'id')
   revisionId = stringField(record(saved.body).revision, 'id')
 }
+
+test('키보드만으로 수요 입력·후보 적용·개선 채택·프로젝트 저장·고정 실행 승인을 마친다', async ({
+  page,
+}) => {
+  test.setTimeout(180_000)
+  await signIn(page, process.env.PLATFORM_TEST_OTHER_EDITOR_EMAIL!)
+  const encoded = Buffer.from(
+    JSON.stringify({ version: 1, scenario: PARITY_SCENARIOS[0]![1] }),
+  ).toString('base64url')
+  await page.goto(`/workloads?s=${encoded}`)
+  let tabs = 0
+  const reach = async (target: Locator) => {
+    await expect(target).toBeVisible()
+    for (let index = 0; index < 240; index++) {
+      if (await target.evaluate((element) => element === document.activeElement)) return
+      await page.keyboard.press('Tab')
+      tabs++
+    }
+    throw new Error('Tab 순서로 대상에 도달하지 못했다.')
+  }
+  const activate = async (target: Locator) => {
+    await reach(target)
+    await page.keyboard.press('Enter')
+  }
+  const enter = async (target: Locator, text: string) => {
+    await reach(target)
+    await page.keyboard.press('Control+A')
+    await page.keyboard.type(text)
+  }
+  await enter(page.getByRole('textbox', { name: '1년차 직원 수', exact: true }).first(), '1234')
+  const nav = page.getByRole('navigation', { name: '화면' })
+  await activate(nav.getByRole('link', { name: '대안 비교', exact: true }))
+  await expect(page.getByRole('table', { name: '모델별 성능과 비용' })).toBeVisible()
+  await activate(
+    page
+      .getByRole('button', { name: /^.*API.*적용$/ })
+      .and(page.locator('button:not(:disabled)'))
+      .first(),
+  )
+  await expect(page.getByText(/업무.*적용했다/)).toBeVisible()
+  await activate(nav.getByText('상세 화면', { exact: true }))
+  await activate(nav.getByRole('link', { name: '비용 절감 실험', exact: true }))
+  const context = page.getByRole('region', { name: '컨텍스트 조정', exact: true })
+  await reach(context.getByRole('checkbox', { name: '컨텍스트 조정 실험 켜기' }))
+  await page.keyboard.press('Space')
+  await enter(context.getByRole('textbox', { name: '입력 토큰 감소율(%)' }), '20')
+  await activate(
+    page
+      .getByRole('region', { name: '개선안 채택', exact: true })
+      .getByRole('button', { name: '개선안 채택', exact: true }),
+  )
+  await expect(page.getByText('채택한 규칙을 원본 수요에 한 번 적용한 현재안이다.')).toBeVisible()
+  await activate(
+    page
+      .getByRole('banner', { name: '시나리오 정보' })
+      .getByRole('button', { name: '프로젝트에 저장', exact: true }),
+  )
+  const save = page.getByRole('dialog', { name: '프로젝트에 저장' })
+  await activate(save.getByRole('button', { name: '새 프로젝트 만들기', exact: true }))
+  await enter(
+    save.getByRole('textbox', { name: '프로젝트 이름', exact: true }),
+    '키보드 전체 검토 프로젝트',
+  )
+  await activate(save.getByRole('button', { name: '프로젝트 만들기', exact: true }))
+  await enter(
+    save.getByRole('textbox', { name: '시나리오 이름', exact: true }),
+    '키보드 채택 검토안',
+  )
+  const savedResponse = page.waitForResponse(
+    (response) =>
+      /\/api\/projects\/[^/]+\/scenarios$/.test(response.url()) &&
+      response.request().method() === 'POST',
+  )
+  await activate(save.getByRole('button', { name: '저장', exact: true }))
+  const saved = record(await (await savedResponse).json())
+  await expect(
+    page.getByRole('banner', { name: '시나리오 정보' }).getByText('저장됨', { exact: true }),
+  ).toBeVisible()
+  await activate(nav.getByRole('link', { name: '검토·승인', exact: true }))
+  await activate(page.getByRole('link', { name: '저장한 실행 검토', exact: true }))
+  await activate(page.getByRole('button', { name: '이 실행으로 예산 승인', exact: true }))
+  const approval = page.getByRole('dialog', { name: '승인 예산으로 승인' })
+  await expect(approval).toContainText(stringField(saved.run, 'id'))
+  await enter(
+    approval.getByRole('textbox', { name: '사유', exact: true }),
+    '키보드로 조건과 고정 결과를 검토했다',
+  )
+  const approvedResponse = page.waitForResponse(
+    (response) =>
+      response.url().endsWith('/budget-baselines') && response.request().method() === 'POST',
+  )
+  await activate(approval.getByRole('button', { name: '승인하기', exact: true }))
+  expect((await approvedResponse).status()).toBe(201)
+  await expect(page.getByRole('link', { name: '이 예산의 실적 확인', exact: true })).toBeVisible()
+  expect(tabs).toBeGreaterThan(0)
+  const directory = resolve('captures/decision-workflow/dw7-3/platform')
+  await mkdir(directory, { recursive: true })
+  const capture = async (name: string) => {
+    for (const colorScheme of ['light', 'dark'] as const) {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+      for (const [width, height] of [
+        [1920, 1080],
+        [2560, 1440],
+        [1440, 900],
+        [1536, 864],
+        [390, 844],
+      ] as const) {
+        await page.setViewportSize({ width, height })
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          ),
+        ).toBeLessThanOrEqual(0)
+        await page.screenshot({
+          path: resolve(directory, `${name}-${colorScheme}-${width}x${height}.png`),
+          fullPage: true,
+        })
+      }
+    }
+  }
+  await capture('stored-brief')
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.emulateMedia({ media: 'print' })
+  const pdf = await page.pdf({
+    path: resolve(directory, 'stored-brief.pdf'),
+    format: 'A4',
+    preferCSSPageSize: true,
+    printBackground: true,
+  })
+  expect(pdf.toString('latin1').match(/\/Type\s*\/Page(?!s)/g) ?? []).toHaveLength(1)
+  await expect(page.getByRole('complementary', { name: '보고서 작업' })).toBeHidden()
+  await page.emulateMedia({ media: 'screen' })
+  await activate(page.getByRole('button', { name: '전체 보고서 보기', exact: true }))
+  await page.emulateMedia({ media: 'print' })
+  await expect(page.getByRole('article', { name: '저장한 계산 보고서' })).toBeVisible()
+  await page.pdf({
+    path: resolve(directory, 'stored-full-report.pdf'),
+    format: 'A4',
+    preferCSSPageSize: true,
+    printBackground: true,
+  })
+  await expect(page.getByRole('complementary', { name: '보고서 작업' })).toBeHidden()
+  await page.emulateMedia({ media: 'screen' })
+  await activate(page.getByRole('link', { name: '이 예산의 실적 확인', exact: true }))
+  await expect(page.getByRole('combobox', { name: '승인 예산', exact: true })).toBeVisible()
+  await capture('actuals')
+})
 test('방문자의 입력은 로그인 뒤 저장 창에 유지된다', async ({ page }) => {
   await page.goto('/mix?example=1')
   await page.getByLabel('1년차 직원 수', { exact: true }).fill('3210')

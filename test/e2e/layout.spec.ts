@@ -1,11 +1,87 @@
 import { openExample } from '../support/example-page'
 import { expect, test, type Locator, type Page } from '@playwright/test'
+import { mkdir } from 'node:fs/promises'
+import { resolve } from 'node:path'
 
 const WIDE_VIEWPORTS = [
   { name: '1920×1080', width: 1920, height: 1080 },
   { name: '2560×1440', width: 2560, height: 1440 },
   { name: '1440×900', width: 1440, height: 900 },
 ] as const
+
+test('새 검토 흐름은 5해상도·2테마·동작 줄이기에서 가로 넘침과 제목 가림 없이 표시된다', async ({
+  page,
+}) => {
+  test.setTimeout(180_000)
+  const directory = resolve('captures/decision-workflow/dw7-3/local')
+  await mkdir(directory, { recursive: true })
+  const screens = [
+    ['home', '/', () => page.getByRole('heading', { name: '검토할 안을 선택한다', exact: true })],
+    [
+      'workloads',
+      '/workloads',
+      () => page.getByRole('heading', { name: '업무·조건', exact: true }),
+    ],
+    ['models', '/models', () => page.getByRole('table', { name: '모델별 성능과 비용' })],
+    [
+      'hardware',
+      '/hardware?example=1',
+      () => page.getByRole('region', { name: 'GPU 하드웨어 곡선' }),
+    ],
+    ['cost', '/mix?example=1', () => page.getByTestId('mix-results')],
+    [
+      'improvements',
+      '/experiments?example=1',
+      () => page.getByRole('region', { name: '실험 설정' }),
+    ],
+    ['brief', '/report/brief?example=1', () => page.getByRole('article', { name: '임원 요약' })],
+  ] as const
+  for (const colorScheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' })
+    for (const [width, height] of [
+      [1920, 1080],
+      [2560, 1440],
+      [1440, 900],
+      [1536, 864],
+      [390, 844],
+    ] as const) {
+      await page.setViewportSize({ width, height })
+      for (const [name, path, ready] of screens) {
+        await page.goto(path)
+        await expect(ready()).toBeVisible()
+        if (name === 'workloads') {
+          await page
+            .getByRole('combobox', { name: '견적 방식', exact: true })
+            .selectOption('enterprise')
+          await page
+            .getByRole('textbox', { name: /년차 직원 수/ })
+            .first()
+            .fill('123')
+        }
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+          ),
+          `${name} ${colorScheme} ${width}`,
+        ).toBeLessThanOrEqual(0)
+        const heading = page.getByRole('heading', { level: 1 }).first()
+        await expect(heading).toBeInViewport()
+        expect(
+          await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches),
+        ).toBe(true)
+        const button = page.getByRole('button').first()
+        if (await button.count())
+          expect(
+            await button.evaluate((element) => getComputedStyle(element).transitionDuration),
+          ).toBe('0s')
+        await page.screenshot({
+          path: resolve(directory, `${name}-${colorScheme}-${width}x${height}.png`),
+          fullPage: true,
+        })
+      }
+    }
+  }
+})
 
 const ROUTES: readonly { readonly path: string; readonly ready: (page: Page) => Locator }[] = [
   { path: '/', ready: (page) => page.getByRole('region', { name: '추천 조합' }) },
