@@ -362,15 +362,26 @@ function catalogView(
     }
   }
 
-  const models = catalog.models.map((model) =>
-    modelDto(
+  const externalIds = new Map<string, Set<string>>()
+  for (const alias of catalog.modelAliases ?? []) {
+    const values = externalIds.get(alias.modelId) ?? new Set<string>()
+    values.add(alias.providerModelId)
+    externalIds.set(alias.modelId, values)
+  }
+  const models = catalog.models.map((model) => ({
+    ...modelDto(
       model,
       linked.get(model.id) ?? emptyModelRecords(),
       catalog.aliases,
       money,
       catalog.schemaVersion !== undefined,
     ),
-  )
+    ...(catalog.modelAliases === undefined
+      ? {}
+      : {
+          externalIds: [...(externalIds.get(model.id) ?? [])],
+        }),
+  }))
   return {
     ...(catalog.schemaVersion === undefined ? {} : { schemaVersion: catalog.schemaVersion }),
     release: {

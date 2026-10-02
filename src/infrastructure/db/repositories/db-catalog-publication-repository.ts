@@ -207,6 +207,7 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
     const catalog = await new JsonModelCatalogRepository({
       [releaseId]: async () => row.catalog,
     }).getCatalog(releaseId)
+    const modelAliases: NonNullable<ReleaseData['modelAliases']>[number][] = []
     if (parsedManifest.success && parsedManifest.data.schemaVersion === 2) {
       const manifest = parsedManifest.data
       const modelIds = new Set(manifest.modelRevisionIds)
@@ -253,6 +254,11 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
           })) !== alias.content_hash
         )
           fail()
+        modelAliases.push({
+          modelId: row.revisions.find((revision) => revision.id === alias.model_revision_id)!
+            .payload.id as string,
+          providerModelId: alias.provider_model_id,
+        })
       }
     }
     validateModelCatalogPrices(release, catalog)
@@ -308,6 +314,7 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
       }
     } else if (row.source !== 'bootstrap') fail()
     return deepFreeze({
+      ...(modelAliases.length === 0 ? {} : { modelAliases }),
       releaseDocument: row.content,
       modelCatalogDocument: row.catalog,
       manifest: row.manifest,

@@ -5,6 +5,7 @@ import type {
 } from '@/application/dtos/model-performance-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { CandidateDemandInput } from '@/application/scenario/decision-draft'
+import { createDecisionDraft } from '@/application/scenario/decision-draft'
 import { CompareHardware } from '@/application/use-cases/compare-hardware'
 import { CompareModelPerformance } from '@/application/use-cases/compare-model-performance'
 import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
@@ -54,6 +55,89 @@ async function compare(
 const idsOf = (view: ModelPerformanceViewDto) => view.points.map(({ modelId }) => modelId)
 
 describe('CompareModelPerformance', () => {
+  it('빈 초안의 전체 후보에는 가격·선택 지표 누락 행을 남기고 요청 비용과 견적 실행을 만들지 않는다', async () => {
+    const result = await comparer().executeDraft(createDecisionDraft('synthetic-release'), {
+      metric: 'gpqa_diamond',
+    })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.value).toMatchObject({ costBasis: 'model_listing', workloadId: null, points: [] })
+    expect(result.value.candidates?.map((row) => row.id)).toEqual([
+      'alpha',
+      'beta',
+      'gamma',
+      'delta',
+    ])
+    expect(result.value.candidates?.find((row) => row.id === 'beta')).toMatchObject({
+      reasons: ['metric_missing'],
+      price: { inputPerMillion: { amount: '5' } },
+    })
+    expect(result.value.candidates?.find((row) => row.id === 'delta')?.reasons).toEqual([
+      'not_mapped',
+      'price_missing',
+    ])
+    expect(result.value).not.toHaveProperty('record')
+    expect(result.value.candidates?.some((row) => 'requestCost' in row)).toBe(false)
+  })
+  it('가격이 없는 후보도 실제 성능 점수를 보존하고 null 품질 조건과 필터 밖 현재 선택을 구분한다', async () => {
+    const snapshot = syntheticPerformanceSnapshot()
+    const delta = {
+      ...snapshot.models[0]!,
+      subject: { kind: 'catalog', catalogModelId: 'delta' } as const,
+    }
+    const result = await comparer({
+      ...snapshot,
+      models: [...snapshot.models, delta],
+      excluded: [],
+    }).execute(
+      syntheticScenario({
+        workloads: syntheticScenario().workloads.map((row) => ({ ...row, requiredTier: null })),
+      }),
+      { workloadId: 'analysis', weights: 'closed' },
+    )
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.value.candidates?.find((row) => row.id === 'delta')).toMatchObject({
+      score: { value: '140' },
+      reasons: ['price_missing'],
+    })
+    expect(result.value.points.every((row) => !row.meetsRequiredTier)).toBe(true)
+    expect(result.value.currentSelection).toMatchObject({
+      optionId: 'gpu-rental',
+      model: 'Alpha, Omega 7B',
+      inCandidates: false,
+    })
+  })
+  it('다른 탐색 릴리스의 모델과 가격은 견적 입력·선택·원래 기준자료를 바꾸지 않는다', async () => {
+    const original = catalogRelease(),
+      latest = { ...original, releaseId: 'latest-release', title: '최신 후보', options: [] }
+    const source = syntheticCatalog({
+      releaseId: latest.releaseId,
+      models: [syntheticCatalog().models[0]!],
+      aliases: [],
+    })
+    const service = new CompareModelPerformance({
+      referenceData: new FakeReferenceDataRepository(original, latest),
+      hasher: new FakeHasher(),
+      catalogs: { getCatalog: async () => source },
+      performance: new FakeModelPerformanceRepository(),
+    })
+    const input = syntheticScenario(),
+      before = JSON.stringify(input)
+    const result = await service.execute(input, {
+      workloadId: 'analysis',
+      explorationReleaseId: latest.releaseId,
+    })
+    if (!result.ok) throw new Error(JSON.stringify(result.error))
+    expect(result).toMatchObject({ ok: true })
+    expect(result.value).toMatchObject({
+      estimateReleaseId: input.releaseId,
+      price: { releaseId: latest.releaseId, title: latest.title },
+    })
+    expect(result.value.candidates?.map((row) => row.id)).toEqual(['alpha'])
+    expect(JSON.stringify(input)).toBe(before)
+    expect(result.value.points.every((row) => row.applicableOptions.length === 0)).toBe(true)
+  })
   it('수요 없는 목록 탐색은 유지하고, 후보의 명시적인 0과 품질 미설정을 전체 견적이나 품질 충족으로 바꾸지 않는다', async () => {
     const listing = await new ListModelCatalog({
       referenceData: new FakeReferenceDataRepository(catalogRelease()),

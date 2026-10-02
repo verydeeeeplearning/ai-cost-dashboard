@@ -1,5 +1,6 @@
 .screen {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   min-width: 0;
 }
@@ -28,7 +29,8 @@
   font-weight: 600;
 }
 
-.field select {
+.field select,
+.field input {
   width: 100%;
   min-width: 0;
   font: inherit;
@@ -156,6 +158,14 @@
   color: var(--muted);
 }
 
+.identifier {
+  display: block;
+  font-weight: normal;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 220px;
+}
+
 .sort {
   font: inherit;
   font-weight: 600;
@@ -213,7 +223,7 @@
 
 .notes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 16px;
   min-width: 0;
 }

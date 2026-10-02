@@ -28,6 +28,7 @@ export interface CatalogListQuery {
   readonly cursor?: string
 }
 export interface ReleaseData {
+  readonly modelAliases?: readonly { readonly modelId: string; readonly providerModelId: string }[]
   readonly releaseDocument: unknown
   readonly modelCatalogDocument: unknown
   readonly manifest: Readonly<Record<string, unknown>>

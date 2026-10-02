@@ -6,6 +6,27 @@ import { DomainError } from '@/domain/errors/domain-error'
 import { ModelNameIndex } from '@/domain/services/model-catalog'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { catalogDocumentSchema, type CatalogDocument } from './catalog-schema'
+import { z } from 'zod'
+
+/** 발행 manifest에 고정한 대응의 표시 자료다. 모델 이름 연결이나 계산 가격에는 사용하지 않는다. */
+export function withFrozenModelAliases(catalog: ModelCatalog, raw: unknown): ModelCatalog {
+  if (raw === undefined) return catalog
+  const parsed = z
+    .array(
+      z.strictObject({
+        modelId: z.string().min(1).max(64),
+        providerModelId: z.string().min(1).max(200),
+      }),
+    )
+    .safeParse(raw)
+  const modelIds = new Set(catalog.models.map((model) => model.id))
+  if (!parsed.success || parsed.data.some((alias) => !modelIds.has(alias.modelId)))
+    throw new ApplicationError(
+      'REFERENCE_DATA_INVALID',
+      '고정 대응의 모델 ID나 외부 ID가 잘못되었다.',
+    )
+  return deepFreeze({ ...catalog, modelAliases: parsed.data })
+}
 
 /** 릴리스 ID별 모델 목록 JSON을 읽는 함수다. 화면이 목록을 열 때만 JSON을 불러오도록 함수로 받는다. */
 export type CatalogLoaders = Readonly<Record<string, () => Promise<unknown>>>

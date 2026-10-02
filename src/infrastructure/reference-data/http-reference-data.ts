@@ -8,7 +8,10 @@ import type {
   ReferenceRelease,
   ReleaseSummary,
 } from '@/application/reference-data/reference-release'
-import { JsonModelCatalogRepository } from '@/infrastructure/reference-data/json-model-catalog-repository'
+import {
+  JsonModelCatalogRepository,
+  withFrozenModelAliases,
+} from '@/infrastructure/reference-data/json-model-catalog-repository'
 import { parseReferenceRelease } from '@/infrastructure/reference-data/json-reference-data-repository'
 
 /** 같은 출처의 API 경로를 GET으로 읽고 상태와 JSON 본문을 반환한다. 네트워크 오류는 예외로 전달한다. */
@@ -45,6 +48,7 @@ interface ReleaseEntry {
 }
 
 interface ReleaseDataBody {
+  readonly modelAliases?: unknown
   readonly releaseId?: unknown
   readonly releaseDocument?: unknown
   readonly modelCatalogDocument?: unknown
@@ -179,11 +183,14 @@ export class HttpReferenceData implements ReferenceDataRepository, ModelCatalogR
     const release = parseReferenceRelease(body.releaseDocument)
     if (release.releaseId !== releaseId) throw invalid()
     const raw = body.modelCatalogDocument
+    const catalog = new JsonModelCatalogRepository({ [releaseId]: async () => raw })
+      .getCatalog(releaseId)
+      .then((catalog) => withFrozenModelAliases(catalog, body.modelAliases))
+    // 릴리스만 조회해도 보류 중인 목록의 거부를 처리한다. 목록 조회에는 원래 실패를 전달한다.
+    void catalog.catch(() => {})
     return {
       release,
-      catalog: new JsonModelCatalogRepository({ [releaseId]: async () => raw }).getCatalog(
-        releaseId,
-      ),
+      catalog,
     }
   }
 

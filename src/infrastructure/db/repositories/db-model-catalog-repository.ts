@@ -4,7 +4,10 @@ import type { PgliteDatabase } from 'drizzle-orm/pglite'
 import { ApplicationError } from '@/application/errors'
 import type { ModelCatalogRepository } from '@/application/ports/model-catalog-repository'
 import type { ModelCatalog } from '@/application/reference-data/model-catalog'
-import { JsonModelCatalogRepository } from '@/infrastructure/reference-data/json-model-catalog-repository'
+import {
+  JsonModelCatalogRepository,
+  withFrozenModelAliases,
+} from '@/infrastructure/reference-data/json-model-catalog-repository'
 import type { CatalogReadContext } from '@/application/platform/ports/catalog-metadata'
 import { catalogScopeKey, catalogScopeFilter } from './catalog-scope'
 import { DbCatalogPublicationRepository } from './db-catalog-publication-repository'
@@ -15,6 +18,7 @@ interface CatalogRow {
   readonly content: unknown
   readonly content_hash: string
   readonly release_version: string
+  readonly identity_version: string | null
 }
 
 /** 2A 모델 목록 포트를 구현하며, 같은 내용 해시의 원문은 프로세스에서 한 번만 변환한다. */
@@ -33,7 +37,8 @@ export class DbModelCatalogRepository implements ModelCatalogRepository {
 
   async getCatalog(releaseId: string): Promise<ModelCatalog> {
     const result = await this.database.execute(sql`
-      select c.content, c.content_hash, r.content->>'schemaVersion' as release_version
+      select c.content, c.content_hash, r.content->>'schemaVersion' as release_version,
+        (select m.manifest->>'schemaVersion' from catalog_release_manifests m where m.release_id=r.id) as identity_version
         from model_catalogs c join reference_releases r on r.id=c.release_id
        where c.release_id = ${releaseId} and r.status='published' and ${catalogScopeFilter(this.context, 'r')}
     `)
@@ -41,7 +46,10 @@ export class DbModelCatalogRepository implements ModelCatalogRepository {
     if (row === undefined) {
       throw new ApplicationError('RELEASE_NOT_FOUND', `모델 목록이 없는 릴리스다: ${releaseId}`)
     }
-    if (row.release_version === '3') await this.publications.readData(releaseId)
+    const published =
+      row.release_version === '3' || row.identity_version === '2'
+        ? await this.publications.readData(releaseId)
+        : null
     const key = catalogScopeKey(this.context) + ':' + releaseId + ':' + row.content_hash
     const cached = this.parsedByHash.get(key)
     if (cached !== undefined) {
@@ -49,7 +57,9 @@ export class DbModelCatalogRepository implements ModelCatalogRepository {
     }
     const parsed = new JsonModelCatalogRepository({
       [releaseId]: async () => row.content,
-    }).getCatalog(releaseId)
+    })
+      .getCatalog(releaseId)
+      .then((catalog) => withFrozenModelAliases(catalog, published?.modelAliases))
     this.parsedByHash.set(key, parsed)
     try {
       return await parsed

@@ -1,5 +1,6 @@
 import type { MoneyDto } from '@/application/dtos/common'
-import type { ModelWeights } from '@/application/dtos/model-catalog'
+import type { CatalogModelDto, ModelWeights } from '@/application/dtos/model-catalog'
+import type { FieldIssue } from '@/application/errors'
 import type { QualityTier } from '@/application/dtos/scenario-input'
 import type {
   ModelPerformanceExclusionReason,
@@ -12,6 +13,7 @@ export type { ModelPerformanceMetricId }
 
 /** 모델 성능 비교 화면의 조작 값이다. 없으면, 첫 업무와 ECI를 사용하고, 모든 모델을 비교한다. */
 export interface ModelPerformanceSettings {
+  readonly explorationReleaseId?: string
   readonly snapshotId?: string
   readonly workloadId?: string
   readonly metric?: ModelPerformanceMetricId
@@ -109,6 +111,16 @@ export interface ModelPerformanceMissingDto {
   readonly note?: string
 }
 
+/** 전체 후보 행이다. 성능과 가격의 확인 여부를 독립 표시하며 없는 값을 비용 0으로 바꾸지 않는다. */
+export interface ModelPerformanceCandidateDto extends Pick<
+  CatalogModelDto,
+  'id' | 'name' | 'company' | 'weights' | 'qualityTier' | 'aliases' | 'externalIds'
+> {
+  readonly score?: ModelPerformanceScoreDto
+  readonly price?: ModelPerformancePriceDto
+  readonly reasons: readonly ModelPerformanceMissingDto['reason'][]
+}
+
 export interface TierInversionModelDto {
   readonly modelId: string
   readonly name: string
@@ -122,7 +134,18 @@ export interface TierInversionDto {
 }
 
 export interface ModelPerformanceViewDto {
-  readonly costBasis?: 'workload_reference'
+  readonly costBasis?: 'workload_reference' | 'model_listing'
+  readonly estimateReleaseId?: string
+  readonly catalogSchemaVersion?: 2 | 3
+  readonly totalModels?: number
+  readonly candidates?: readonly ModelPerformanceCandidateDto[]
+  readonly inputIssues?: readonly FieldIssue[]
+  readonly currentSelection?: {
+    readonly optionId: string
+    readonly name: string
+    readonly model: string
+    readonly inCandidates: boolean
+  }
   readonly source: ModelPerformanceSource & { readonly snapshotId: string }
   readonly price: {
     readonly releaseId: string
@@ -131,7 +154,7 @@ export interface ModelPerformanceViewDto {
     readonly currency: string
   }
   readonly workloads: readonly ModelPerformanceWorkloadDto[]
-  readonly workloadId: string
+  readonly workloadId: string | null
   readonly metrics: readonly ModelPerformanceMetric[]
   readonly metric: ModelPerformanceMetricId
   readonly weights?: ModelWeights

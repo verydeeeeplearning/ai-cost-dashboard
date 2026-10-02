@@ -434,6 +434,9 @@ function ModelDetail({
           </p>
         )}
         <p className={styles.ref}>{copy.detail.source(model.sourceRef)}</p>
+        {(model.externalIds?.length ?? 0) === 0 ? null : (
+          <p className={styles.ref}>발행 대응의 외부 ID: {model.externalIds!.join(', ')}</p>
+        )}
       </header>
       {model.useCase === undefined && model.capabilities === undefined ? null : (
         <dl className={styles.facts}>

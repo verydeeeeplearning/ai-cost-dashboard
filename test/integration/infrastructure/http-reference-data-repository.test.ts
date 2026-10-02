@@ -61,6 +61,25 @@ async function codeOf(promise: Promise<unknown>) {
 }
 
 describe('HTTP 기준정보 저장소(3-2)', () => {
+  it('발행 대응의 외부 ID는 표시 자료로 읽고 다른 모델 ID나 잘못된 형식은 거부한다', async () => {
+    const modelAliases = [
+      { modelId: workbookCatalog.models[0]!.id, providerModelId: 'provider/new-model-preview' },
+    ]
+    const body = await releaseData({ modelAliases })
+    const repository = (data: unknown) =>
+      new HttpReferenceData({
+        fetchJson: fetcher({ [`/api/catalog/releases/${WORKBOOK}/data`]: ok(data) }).fetchJson,
+        hasher,
+      })
+    expect((await repository(body).getCatalog(WORKBOOK)).modelAliases).toEqual(modelAliases)
+    for (const invalid of [
+      [{ modelId: 'outside', providerModelId: 'x' }],
+      [{ modelId: modelAliases[0]!.modelId, providerModelId: 1 }],
+    ])
+      expect(
+        await codeOf(repository({ ...body, modelAliases: invalid }).getCatalog(WORKBOOK)),
+      ).toBe('REFERENCE_DATA_INVALID')
+  })
   it('P2의 원문을 검증해 번들과 같은 릴리스·모델 목록을 만들고, 같은 버전은 한 번만 조회한다', async () => {
     // Arrange
     const { calls, fetchJson } = fetcher({

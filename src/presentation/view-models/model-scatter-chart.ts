@@ -64,9 +64,14 @@ export function modelScatterSpec(view: ModelPerformanceViewDto): ModelScatterSpe
   const metric = metricOf(view)
   const workload = view.workloads.find(({ id }) => id === view.workloadId)
   const points = view.points.flatMap((point) =>
-    point.blendedPricePerMillion === undefined ? [] : [pointSpec(view, metric, point)],
+    point.blendedPricePerMillion === undefined ||
+    Number(point.blendedPricePerMillion.amount) <= 0 ||
+    !Number.isFinite(Number(point.blendedPricePerMillion.amount)) ||
+    !Number.isFinite(Number(point.score.value))
+      ? []
+      : [pointSpec(view, metric, point)],
   )
-  const frontierNames = view.points.filter(({ onFrontier }) => onFrontier).map(({ name }) => name)
+  const frontierNames = points.filter(({ onFrontier }) => onFrontier).map(({ name }) => name)
   return {
     xAxis: { label: copy.xAxis, scale: 'log' },
     yAxis: { label: copy.metricLabels[metric.id] ?? metric.name },
@@ -82,8 +87,8 @@ export function modelScatterSpec(view: ModelPerformanceViewDto): ModelScatterSpe
         : []),
     ],
     summary: copy.summary(
-      workload?.name ?? view.workloadId,
-      view.points.length,
+      workload?.name ?? view.workloadId ?? '업무 조건 미입력',
+      points.length,
       frontierNames.length === 0 ? copy.noFrontier : frontierNames.join(', '),
     ),
   }
@@ -126,7 +131,7 @@ function pointSpec(
   point: ModelPerformancePointDto,
 ): ScatterPointSpec {
   const copy = COPY.modelsPage.tooltip
-  const blended = point.blendedPricePerMillion ?? { amount: '0', currency: view.price.currency }
+  const blended = point.blendedPricePerMillion!
   return {
     modelId: point.modelId,
     name: point.name,

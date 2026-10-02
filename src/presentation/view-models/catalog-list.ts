@@ -9,12 +9,19 @@ export const CATALOG_SORTS: readonly CatalogSort[] = Object.freeze([
   'input_price',
 ])
 
-function matches(model: CatalogModelDto, search: string): boolean {
+export function matchesModel(
+  model: Pick<CatalogModelDto, 'id' | 'name' | 'company' | 'aliases' | 'externalIds'>,
+  search: string,
+): boolean {
   const text = search.trim().toLocaleLowerCase('ko-KR')
   if (text === '') return true
-  return [model.name, model.company, ...model.aliases.map(({ name }) => name)].some((value) =>
-    value.toLocaleLowerCase('ko-KR').includes(text),
-  )
+  return [
+    model.id,
+    model.name,
+    model.company,
+    ...model.aliases.map(({ name }) => name),
+    ...(model.externalIds ?? []),
+  ].some((value) => value.toLocaleLowerCase('ko-KR').includes(text))
 }
 
 function inputPrice(model: CatalogModelDto): number {
@@ -32,7 +39,7 @@ export function visibleModels(
   search: string,
   sort: CatalogSort,
 ): readonly CatalogModelDto[] {
-  const found = models.filter((model) => matches(model, search))
+  const found = models.filter((model) => matchesModel(model, search))
   if (sort === 'name') return [...found].sort((a, b) => a.name.localeCompare(b.name, 'ko-KR'))
   if (sort === 'input_price') return [...found].sort((a, b) => inputPrice(a) - inputPrice(b))
   return found

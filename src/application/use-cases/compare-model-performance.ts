@@ -1,8 +1,13 @@
 import type { MoneyDto } from '@/application/dtos/common'
-import { MODEL_WEIGHTS, type CatalogModelDto } from '@/application/dtos/model-catalog'
+import {
+  MODEL_WEIGHTS,
+  type CatalogModelDto,
+  type ModelCatalogDto,
+} from '@/application/dtos/model-catalog'
 import type {
   ApplicableOptionDto,
   ModelPerformanceMissingDto,
+  ModelPerformanceCandidateDto,
   ModelPerformancePointDto,
   ModelPerformanceSettings,
   ModelPerformanceViewDto,
@@ -11,12 +16,16 @@ import type {
   TierInversionDto,
 } from '@/application/dtos/model-performance-view'
 import type { ScenarioInput, VendorPriceSelectionInput } from '@/application/dtos/scenario-input'
-import type { CandidateDemandInput } from '@/application/scenario/decision-draft'
+import {
+  prepareDecisionDraft,
+  type CandidateDemandInput,
+  type DecisionDraft,
+} from '@/application/scenario/decision-draft'
 import { validateCandidateDemand } from '@/application/scenario/scenario-validation'
 import { vendorPriceSelectionIssues } from '@/application/scenario/vendor-price-selection'
 import { buildScenarioDemand, candidateApiOptions } from '@/application/scenario/scenario-model'
 import { scopeRelease } from '@/application/reference-data/scope-release'
-import { ApplicationError, type Result } from '@/application/errors'
+import { ApplicationError, type FieldIssue, type Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
 import type { GpuPriceCatalogRepository } from '@/application/ports/gpu-price-catalog-repository'
 import type { ModelCatalogRepository } from '@/application/ports/model-catalog-repository'
@@ -90,6 +99,89 @@ export class CompareModelPerformance {
     return runUseCase(() => this.compare({ kind: 'candidate', input }, settings))
   }
 
+  executeDraft(
+    draft: DecisionDraft,
+    settings: ModelPerformanceSettings = {},
+  ): Promise<Result<ModelPerformanceViewDto>> {
+    return runUseCase(async () => {
+      const original = await this.dependencies.referenceData.getRelease(draft.releaseId)
+      const release =
+        draft.workloadSetId === null ? undefined : scopeRelease(original, draft.workloadSetId)
+      if (draft.workloadSetId !== null && release === undefined)
+        throw settingsError('workloadSetId', '기준자료에 없는 견적 방식이다.')
+      if (
+        release !== undefined &&
+        settings.workloadId !== undefined &&
+        !release.workloads.some((row) => row.id === settings.workloadId)
+      )
+        throw settingsError('workloadId', '기준자료에 없는 업무다.')
+      const prepared =
+        release === undefined
+          ? null
+          : prepareDecisionDraft(
+              draft,
+              release,
+              settings.workloadId ?? draft.workloads[0]?.workloadId,
+            )
+      const workloads = draft.workloads.map((row) => ({
+        id: row.workloadId,
+        name:
+          release?.workloads.find((template) => template.id === row.workloadId)?.name ??
+          row.workloadId,
+        requiredTier: row.requiredTier,
+        inputTokens: row.demand?.inputTokensPerRequest ?? '',
+        outputTokens: row.demand?.outputTokensPerRequest ?? '',
+        multiplier: row.demand?.multiplier ?? '',
+      }))
+      if (prepared?.status === 'demand-ready' || prepared?.status === 'ready')
+        return deepFreeze({
+          ...(await this.compare({ kind: 'candidate', input: prepared.candidateInput }, settings)),
+          workloads,
+        })
+      return this.browse(draft, settings, prepared?.issues ?? [], workloads)
+    })
+  }
+
+  private async browse(
+    draft: DecisionDraft,
+    settings: ModelPerformanceSettings,
+    inputIssues: readonly FieldIssue[],
+    workloads: readonly ModelPerformanceWorkloadDto[],
+  ): Promise<ModelPerformanceViewDto> {
+    validateSettings(settings)
+    const [catalog, snapshot] = await Promise.all([
+      this.catalog(settings.explorationReleaseId ?? draft.releaseId),
+      this.dependencies.performance.getSnapshot(settings.snapshotId),
+    ])
+    const metric = metricOfSnapshot(settings, snapshot)
+    const models = catalog.models.filter(
+      (row) => settings.weights === undefined || row.weights === settings.weights,
+    )
+    const candidates = models.map((row) => candidateOf(row, snapshot, metric))
+    return deepFreeze({
+      costBasis: 'model_listing',
+      estimateReleaseId: draft.releaseId,
+      ...(catalog.schemaVersion === undefined
+        ? {}
+        : { catalogSchemaVersion: catalog.schemaVersion }),
+      totalModels: catalog.totalModels,
+      candidates,
+      inputIssues,
+      source: { ...snapshot.source, snapshotId: snapshot.snapshotId },
+      price: catalogPrice(catalog),
+      workloads,
+      workloadId: settings.workloadId ?? draft.workloads[0]?.workloadId ?? null,
+      metrics: snapshot.metrics,
+      metric,
+      ...(settings.weights === undefined ? {} : { weights: settings.weights }),
+      points: [],
+      tierInversions: [],
+      missing: candidates
+        .filter((row) => row.reasons.length > 0)
+        .map((row) => ({ modelId: row.id, name: row.name, reason: row.reasons[0]! })),
+    })
+  }
+
   private async demand(input: CandidateDemandInput, settings: ModelPerformanceSettings) {
     const whole = scopeRelease(
       await this.dependencies.referenceData.getRelease(input.releaseId),
@@ -127,26 +219,16 @@ export class CompareModelPerformance {
     settings: ModelPerformanceSettings,
   ): Promise<ModelPerformanceViewDto> {
     const { input } = request
-    if (settings.metric !== undefined && !MODEL_PERFORMANCE_METRIC_IDS.includes(settings.metric)) {
-      throw settingsError('metric', `모델 성능 지표가 아니다: ${String(settings.metric)}`)
-    }
+    validateSettings(settings)
     const { weights } = settings
-    if (weights !== undefined && !MODEL_WEIGHTS.includes(weights)) {
-      throw settingsError('weights', `가중치 공개 조건이 아니다: ${String(weights)}`)
-    }
     const [{ model: scenario, release }, catalog, snapshot] = await Promise.all([
       request.kind === 'scenario'
         ? prepareScenario(request.input, this.dependencies)
         : this.demand(request.input, settings),
-      this.catalog(input.releaseId),
+      this.catalog(settings.explorationReleaseId ?? input.releaseId),
       this.dependencies.performance.getSnapshot(settings.snapshotId),
     ])
-    const metric =
-      settings.metric ??
-      snapshot.metrics.find((row) => row.id === 'eci')?.id ??
-      snapshot.metrics[0]?.id
-    if (metric === undefined || !snapshot.metrics.some((row) => row.id === metric))
-      throw settingsError('metric', '선택한 출처가 제공하는 지표가 아니다.')
+    const metric = metricOfSnapshot(settings, snapshot)
     const workload =
       settings.workloadId === undefined
         ? scenario.workloads[0]
@@ -157,17 +239,21 @@ export class CompareModelPerformance {
     const selectedOptionId =
       request.kind === 'scenario' ? request.input.selection[workload.id] : undefined
     const shape = shapeOf(workload)
+    const sameRelease = catalog.release.releaseId === input.releaseId
+    const visible = catalog.models.filter(
+      (item) => weights === undefined || item.weights === weights,
+    )
+    const context: ScoreContext = {
+      workload,
+      options: sameRelease ? scenario.options : [],
+      selectedOptionId,
+      vendorSelections: sameRelease ? (input.references?.vendorPriceSelections ?? []) : [],
+    }
+    const candidates = visible.map((model) => candidateOf(model, snapshot, metric, context))
     const scored: ScoredModel[] = []
     const missing: ModelPerformanceMissingDto[] = []
-    for (const model of catalog.filter(
-      (item) => weights === undefined || item.weights === weights,
-    )) {
-      const result = scoreModel(model, snapshot, metric, shape, {
-        workload,
-        options: scenario.options,
-        selectedOptionId,
-        vendorSelections: input.references?.vendorPriceSelections ?? [],
-      })
+    for (const model of visible) {
+      const result = scoreModel(model, snapshot, metric, shape, context)
       if ('reason' in result) {
         missing.push(result)
       } else {
@@ -175,14 +261,11 @@ export class CompareModelPerformance {
       }
     }
     const selfHost =
-      request.kind === 'scenario'
+      request.kind === 'scenario' && sameRelease
         ? await this.selfHostOf(request.input, workload.id, scored)
         : new Map<string, SelfHostPerformanceDto>()
     const requiredTier =
-      request.kind === 'candidate'
-        ? (request.input.workloads.find((row) => row.workloadId === workload.id)?.requiredTier ??
-          null)
-        : workload.requiredTier
+      request.input.workloads.find((row) => row.workloadId === workload.id)?.requiredTier ?? null
     const meets = (item: ScoredModel) =>
       requiredTier !== null &&
       item.model.qualityTier !== null &&
@@ -196,22 +279,34 @@ export class CompareModelPerformance {
     )
     return deepFreeze({
       ...(request.kind === 'candidate' ? { costBasis: 'workload_reference' as const } : {}),
+      estimateReleaseId: input.releaseId,
+      ...(catalog.schemaVersion === undefined
+        ? {}
+        : { catalogSchemaVersion: catalog.schemaVersion }),
+      totalModels: catalog.totalModels,
+      candidates,
+      ...(selectedOptionId === undefined
+        ? {}
+        : {
+            currentSelection: {
+              optionId: selectedOptionId,
+              name:
+                release.options.find((row) => row.id === selectedOptionId)?.name ??
+                selectedOptionId,
+              model:
+                release.options.find((row) => row.id === selectedOptionId)?.model ?? '현재 대안',
+              inCandidates: visible.some((row) =>
+                row.options.some((option) => option.id === selectedOptionId),
+              ),
+            },
+          }),
       source: { ...snapshot.source, snapshotId: snapshot.snapshotId },
-      price: {
-        releaseId: release.releaseId,
-        title: release.title,
-        priceAsOf: release.priceAsOf,
-        currency: release.currency,
-      },
+      price: catalogPrice(catalog),
       workloads: scenario.workloads.map((row) => ({
         ...workloadDtoOf(row),
-        ...(request.kind === 'candidate'
-          ? {
-              requiredTier:
-                request.input.workloads.find((entry) => entry.workloadId === row.id)
-                  ?.requiredTier ?? null,
-            }
-          : {}),
+        requiredTier:
+          request.input.workloads.find((entry) => entry.workloadId === row.id)?.requiredTier ??
+          null,
       })),
       workloadId: workload.id,
       metrics: snapshot.metrics,
@@ -310,12 +405,12 @@ export class CompareModelPerformance {
     return result
   }
 
-  private async catalog(releaseId: string): Promise<readonly CatalogModelDto[]> {
+  private async catalog(releaseId: string): Promise<ModelCatalogDto> {
     const result = await new ListModelCatalog(this.dependencies).execute({ releaseId })
     if (!result.ok) {
       throw new ApplicationError(result.error.code, result.error.message, result.error.issues)
     }
-    return result.value.models
+    return result.value
   }
 }
 
@@ -332,6 +427,83 @@ interface ModelPrice {
   readonly inputPerMillion: MoneyDto
   readonly outputPerMillion: MoneyDto
   readonly sourceRef?: string
+}
+
+function validateSettings(settings: ModelPerformanceSettings): void {
+  if (settings.metric !== undefined && !MODEL_PERFORMANCE_METRIC_IDS.includes(settings.metric))
+    throw settingsError('metric', `모델 성능 지표가 아니다: ${String(settings.metric)}`)
+  if (settings.weights !== undefined && !MODEL_WEIGHTS.includes(settings.weights))
+    throw settingsError('weights', `가중치 공개 조건이 아니다: ${String(settings.weights)}`)
+}
+
+function catalogPrice({ release }: ModelCatalogDto): ModelPerformanceViewDto['price'] {
+  return {
+    releaseId: release.releaseId,
+    title: release.title,
+    priceAsOf: release.priceAsOf,
+    currency: release.currency,
+  }
+}
+
+function metricOfSnapshot(
+  settings: ModelPerformanceSettings,
+  snapshot: ModelPerformanceSnapshot,
+): ModelPerformanceMetricId {
+  const metric =
+    settings.metric ??
+    snapshot.metrics.find((row) => row.id === 'eci')?.id ??
+    snapshot.metrics[0]?.id
+  if (metric === undefined || !snapshot.metrics.some((row) => row.id === metric))
+    throw settingsError('metric', '선택한 출처가 제공하는 지표가 아니다.')
+  return metric
+}
+
+function candidateOf(
+  model: CatalogModelDto,
+  snapshot: ModelPerformanceSnapshot,
+  metric: ModelPerformanceMetricId,
+  context?: ScoreContext,
+): ModelPerformanceCandidateDto {
+  const performance = performanceOf(snapshot, { kind: 'catalog', catalogModelId: model.id })
+  const excluded = snapshot.excluded.find(
+    (row) => row.subject.kind === 'catalog' && row.subject.catalogModelId === model.id,
+  )
+  const score = performance?.scores.find((row) => row.metric === metric)
+  const price =
+    context === undefined ? model.listPrice : (vendorPriceOf(model, context) ?? model.listPrice)
+  const reasons: ModelPerformanceMissingDto['reason'][] = []
+  if (performance === undefined) reasons.push(excluded?.reason ?? 'not_mapped')
+  else if (score === undefined) reasons.push('metric_missing')
+  if (price === undefined) reasons.push('price_missing')
+  return {
+    id: model.id,
+    name: model.name,
+    company: model.company,
+    weights: model.weights,
+    qualityTier: model.qualityTier,
+    aliases: model.aliases,
+    ...(model.externalIds === undefined ? {} : { externalIds: model.externalIds }),
+    reasons,
+    ...(score === undefined
+      ? {}
+      : {
+          score: {
+            value: score.value.toString(),
+            ...(score.low === undefined || score.high === undefined
+              ? {}
+              : { low: score.low.toString(), high: score.high.toString() }),
+          },
+        }),
+    ...(price === undefined
+      ? {}
+      : {
+          price: {
+            inputPerMillion: price.inputPerMillion,
+            outputPerMillion: price.outputPerMillion,
+            ...(price.sourceRef === undefined ? {} : { sourceRef: price.sourceRef }),
+          },
+        }),
+  }
 }
 
 /**

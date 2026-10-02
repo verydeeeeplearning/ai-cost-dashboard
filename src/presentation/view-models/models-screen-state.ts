@@ -24,6 +24,7 @@ export interface ModelsScreenState {
   readonly settings: ModelPerformanceSettings
   readonly view: ModelsView
   readonly sort: ModelsSort
+  readonly search?: string
 }
 
 const METRICS: readonly ModelPerformanceMetricId[] = MODEL_PERFORMANCE_METRIC_IDS
@@ -37,6 +38,7 @@ export function encodeModelsState(state: ModelsScreenState): string {
     ...(Object.keys(state.settings).length === 0 ? {} : { settings: state.settings }),
     ...(state.view === 'chart' ? {} : { view: state.view }),
     ...(state.sort === 'score' ? {} : { sort: state.sort }),
+    ...(state.search ? { search: state.search } : {}),
   }
   return Object.keys(body).length === 0 ? '' : JSON.stringify(body)
 }
@@ -62,6 +64,11 @@ export function decodeModelsState(text: string): Partial<ModelsScreenState> {
   const metric = METRICS.find((item) => item === raw.metric)
   const weights = WEIGHTS.find((item) => item === raw.weights)
   const settings: ModelPerformanceSettings = {
+    ...(typeof raw.explorationReleaseId === 'string' &&
+    raw.explorationReleaseId.length <= 128 &&
+    /^[A-Za-z0-9._-]+$/.test(raw.explorationReleaseId)
+      ? { explorationReleaseId: raw.explorationReleaseId }
+      : {}),
     ...(typeof raw.snapshotId === 'string' &&
     raw.snapshotId.length <= 200 &&
     /^(epoch-\d{4}-\d{2}-\d{2}|mperf-[a-z0-9-]+-[a-f0-9]{64})$/.test(raw.snapshotId)
@@ -77,6 +84,9 @@ export function decodeModelsState(text: string): Partial<ModelsScreenState> {
     ...(Object.keys(settings).length === 0 ? {} : { settings }),
     ...(view === undefined ? {} : { view }),
     ...(sort === undefined ? {} : { sort }),
+    ...(typeof parsed.search === 'string' && parsed.search.length <= MAX_TEXT
+      ? { search: parsed.search }
+      : {}),
   }
 }
 

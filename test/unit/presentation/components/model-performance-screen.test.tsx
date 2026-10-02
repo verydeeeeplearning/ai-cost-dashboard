@@ -3,7 +3,9 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type { ModelPerformanceSettings } from '@/application/dtos/model-performance-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { createDecisionDraft } from '@/application/scenario/decision-draft'
 import { CompareModelPerformance } from '@/application/use-cases/compare-model-performance'
+import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import { ModelPerformanceScreen } from '@/presentation/components/model-performance-screen'
 import type { ScatterChartLoader } from '@/presentation/components/model-scatter-chart'
 import type { ModelScatterSpec } from '@/presentation/view-models/model-scatter-chart'
@@ -87,6 +89,81 @@ function rowNames(element: HTMLElement): string[] {
 }
 
 describe('ModelPerformanceScreen', () => {
+  it('현재 성능이 없으면 발행 목록 탐색을 유지하지만 명시적으로 연 없는 성능 ID는 대체하지 않는다', async () => {
+    const catalog = new ListModelCatalog({
+      referenceData: new FakeReferenceDataRepository(catalogRelease()),
+      catalogs: new FakeModelCatalogRepository(),
+    })
+    const services = {
+      catalog: {
+        listModelCatalog: (query: Parameters<ListModelCatalog['execute']>[0]) =>
+          catalog.execute(query),
+      },
+      compareModelPerformance: async () => ({
+        ok: false as const,
+        error: {
+          code: 'MODEL_PERFORMANCE_SNAPSHOT_NOT_FOUND' as const,
+          message: '조회할 성능이 없다.',
+          issues: [],
+        },
+      }),
+    }
+    const draft = createDecisionDraft('synthetic-release')
+    const { unmount } = render(
+      <ModelPerformanceScreen initialScenario={draft} services={services} />,
+    )
+    expect(
+      await screen.findByText('현재 조회할 성능 자료가 없다. 발행 모델과 가격 목록을 확인한다.'),
+    ).toBeVisible()
+    expect(await screen.findByRole('button', { name: 'Delta' })).toBeVisible()
+    unmount()
+    render(
+      <ModelPerformanceScreen
+        initialScenario={draft}
+        services={services}
+        initialState={{ settings: { snapshotId: 'epoch-2026-01-01' } }}
+      />,
+    )
+    expect(await screen.findByText('조회할 성능이 없다.')).toBeVisible()
+    expect(screen.queryByRole('button', { name: 'Delta' })).not.toBeInTheDocument()
+  })
+  it('수요 없는 빈 초안은 전체 후보와 독립적인 점수·가격을 보여 주고 계산 입력·적용 버튼을 만들지 않는다', async () => {
+    const service = new CompareModelPerformance({
+      referenceData: new FakeReferenceDataRepository(catalogRelease()),
+      hasher: new FakeHasher(),
+      catalogs: new FakeModelCatalogRepository(),
+      performance: new FakeModelPerformanceRepository(),
+    })
+    render(
+      <ModelPerformanceScreen
+        initialScenario={createDecisionDraft('synthetic-release')}
+        services={{
+          compareModelPerformance: (draft, settings) => service.executeDraft(draft, settings),
+        }}
+        initialState={{ view: 'table' }}
+      />,
+    )
+    const body = await table()
+    expect(rowNames(body)).toEqual(['Beta', 'Gamma', 'Alpha', 'Delta'])
+    const delta = within(body).getByRole('row', { name: /^Delta / })
+    expect(delta).toHaveTextContent('성능 미확인')
+    expect(delta).toHaveTextContent('가격 미확인')
+    expect(delta).not.toHaveTextContent('$0.00')
+    expect(screen.getByRole('link', { name: '업무·조건 입력' })).toBeVisible()
+    expect(screen.queryByRole('button', { name: / 적용$/ })).not.toBeInTheDocument()
+    expect(screen.getByText(/그래프 0개 · 그래프 제외 4개/)).toBeVisible()
+  })
+  it('검색·정렬은 다시 계산하거나 입력을 바꾸지 않고 필터 밖 현재 선택을 별도로 유지한다', async () => {
+    const { user, calls, scenarios } = setup()
+    await table()
+    const count = calls.length
+    await user.type(screen.getByRole('searchbox', { name: '모델 검색' }), 'Vendor Beta')
+    expect(rowNames(await table())).toEqual(['Beta'])
+    expect(screen.getByText(/현재 선택:.*Alpha, Omega 7B.*목록 밖/)).toBeVisible()
+    await user.click(screen.getByRole('button', { name: '혼합 단가(100만 토큰당) 기준으로 정렬' }))
+    expect(calls).toHaveLength(count)
+    expect(scenarios).toEqual([])
+  })
   it('현재 성능이 철회돼 없으면 이전 표시를 유지하고 다른 성능으로 자동 변경하지 않는다', async () => {
     const { calls, scenarios } = setup({ currentSnapshotId: async () => null })
     await table()
@@ -116,7 +193,7 @@ describe('ModelPerformanceScreen', () => {
 
     // Assert
     const body = await table()
-    expect(rowNames(body)).toEqual(['Beta', 'Gamma', 'Alpha'])
+    expect(rowNames(body)).toEqual(['Beta', 'Gamma', 'Alpha', 'Delta'])
     expect(screen.getByLabelText('기준 업무')).toHaveValue('analysis')
     expect(screen.getByLabelText('성능 지표')).toHaveValue('eci')
     expect(screen.getByText('요청 1건: 입력 2,000토큰, 출력 500토큰, 반복 배수 1')).toBeVisible()
@@ -141,6 +218,8 @@ describe('ModelPerformanceScreen', () => {
       expect(rowNames(screen.getByRole('table', { name: '모델별 성능과 비용' }))).toEqual([
         'Alpha',
         'Gamma',
+        'Beta',
+        'Delta',
       ]),
     )
     expect(calls.at(-1)).toEqual({
@@ -166,7 +245,7 @@ describe('ModelPerformanceScreen', () => {
     await user.click(screen.getByRole('button', { name: '혼합 단가(100만 토큰당) 기준으로 정렬' }))
 
     // Assert
-    expect(rowNames(await table())).toEqual(['Gamma', 'Alpha', 'Beta'])
+    expect(rowNames(await table())).toEqual(['Gamma', 'Alpha', 'Beta', 'Delta'])
     expect(screen.getByRole('columnheader', { name: '혼합 단가(100만 토큰당)' })).toHaveAttribute(
       'aria-sort',
       'ascending',

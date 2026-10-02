@@ -153,6 +153,7 @@ export interface CatalogModelDto extends Pick<
   readonly capabilities?: string
   readonly sourceRef: string
   readonly aliases: readonly CatalogAliasDto[]
+  readonly externalIds?: readonly string[]
   /** 단가 행이 있는 공급 채널이다. api, gpu, seat 순서다. */
   readonly channels: readonly SupplyChannel[]
   /** 대표 단가다. 형식 1은 모델 단가표, 형식 2는 실제 계산 가격 개정에서 읽는다. */

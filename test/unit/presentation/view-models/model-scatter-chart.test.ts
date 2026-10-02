@@ -77,6 +77,19 @@ function view(points: readonly ModelPerformancePointDto[]): ModelPerformanceView
 }
 
 describe('modelScatterSpec', () => {
+  it('0·음수·비유한 비용과 점수는 로그 그래프에서 제외하고 표의 값은 바꾸지 않는다', () => {
+    const input = view([
+      point('valid'),
+      point('zero', { blendedPricePerMillion: usd('0'), onFrontier: true }),
+      point('negative', { blendedPricePerMillion: usd('-1') }),
+      point('overflow', { blendedPricePerMillion: usd('1e400') }),
+      point('missing-score', { score: { value: 'NaN' } }),
+    ])
+    const before = JSON.stringify(input)
+    expect(modelScatterSpec(input).points.map((row) => row.modelId)).toEqual(['valid'])
+    expect(modelScatterSpec(input).frontier).toEqual([])
+    expect(JSON.stringify(input)).toBe(before)
+  })
   it('미분류 모델은 중립 색과 미확인 문구로 표시한다', () => {
     const spec = modelScatterSpec(view([point('new', { qualityTier: null, weights: null })]))
     expect(spec.points[0]).toMatchObject({ tier: null, color: '--muted' })
@@ -154,7 +167,7 @@ describe('modelScatterSpec', () => {
 
     // Assert
     expect(spec.points.map(({ modelId }) => modelId)).toEqual(['beta'])
-    expect(spec.summary).toBe('분석 업무 기준으로 모델 2개를 비교했다. 파레토 선의 모델은 BETA다.')
+    expect(spec.summary).toBe('분석 업무 기준으로 모델 1개를 비교했다. 파레토 선의 모델은 BETA다.')
   })
 })
 

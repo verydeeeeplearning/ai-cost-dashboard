@@ -5,6 +5,27 @@ import {
 } from '@/presentation/view-models/models-screen-state'
 
 describe('모델 성능 화면 상태', () => {
+  it('탐색 자료 ID와 외부 모델 검색어를 복원하며 계산 입력과 분리한다', () => {
+    const state = {
+      settings: { explorationReleaseId: 'pub-new-models' },
+      view: 'table' as const,
+      sort: 'score' as const,
+      search: 'provider/new-model',
+    }
+    expect(decodeModelsState(encodeModelsState(state))).toEqual({
+      settings: state.settings,
+      view: 'table',
+      search: state.search,
+    })
+    expect(
+      decodeModelsState(
+        JSON.stringify({
+          settings: { explorationReleaseId: '../invalid' },
+          search: 'x'.repeat(201),
+        }),
+      ),
+    ).toEqual({})
+  })
   it('선택한 고정 성능 ID와 AA 지표를 주소에서 보존한다', () => {
     const state = {
       settings: {

@@ -6,11 +6,11 @@ import { CURRENT_DATA_POLL_MS } from '@/presentation/state/current-data-watch'
 import type { ModelPerformanceSource } from '@/application/reference-data/model-performance-snapshot'
 import type { ModelWeights } from '@/application/dtos/model-catalog'
 import type {
-  ModelPerformancePointDto,
   ModelPerformanceSettings,
   ModelPerformanceViewDto,
 } from '@/application/dtos/model-performance-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { DecisionDraft } from '@/application/scenario/decision-draft'
 import type { Result } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
 import { formatMoneyFull, groupDigits, tierLabel } from '@/presentation/view-models/format'
@@ -29,54 +29,44 @@ import {
   settle,
   type ScreenErrorDto,
 } from '@/presentation/view-models/screen-result'
-import { selfHostText } from '@/presentation/view-models/model-performance-table'
+import {
+  selfHostText,
+  modelPerformanceRows,
+  MODEL_PERFORMANCE_SORTERS as SORTERS,
+} from '@/presentation/view-models/model-performance-table'
 import styles from './model-performance-screen.module.css'
 import { ModelScatterChart, type ScatterChartLoader } from './model-scatter-chart'
 import { CalculationFailure } from './scenario-gate'
+import { CatalogScreen, type CatalogServices } from './catalog-screen'
 
 /** 모델 성능 비교 화면이 사용하는 유스케이스다. 화면은 계산 규칙을 직접 호출하지 않는다. */
-export interface ModelPerformanceServices {
+export interface ModelPerformanceServices<T = ScenarioInput> {
+  readonly catalog?: CatalogServices
+  readonly currentReleaseId?: () => Promise<string>
   readonly currentSnapshotId?: (source: ModelPerformanceSource) => Promise<string | null>
   readonly compareModelPerformance: (
-    input: ScenarioInput,
+    input: T,
     settings: ModelPerformanceSettings,
   ) => Promise<Result<ModelPerformanceViewDto>>
 }
 
-interface ModelPerformanceScreenProps {
-  readonly initialScenario: ScenarioInput
-  readonly services: ModelPerformanceServices
+interface ModelPerformanceScreenProps<T extends ScenarioInput | DecisionDraft> {
+  readonly initialScenario: T
+  readonly services: ModelPerformanceServices<T>
   readonly initialState?: Partial<ModelsScreenState>
   /** 화면 상태가 바뀔 때마다 호출한다. 페이지는 공유 주소에 기록한다. */
   readonly onStateChange?: (state: ModelsScreenState) => void
   readonly chartLoader?: ScatterChartLoader
   readonly onStartWithDefault?: () => void
   /** 모델을 조합에 적용해 바뀐 시나리오를 받는다. 없으면, 적용 버튼을 표시하지 않는다. */
-  readonly onScenarioChange?: (scenario: ScenarioInput) => void
+  readonly onScenarioChange?: (scenario: T) => void
   /** 적용한 시나리오로 조합 화면을 여는 주소를 만든다. */
-  readonly mixHrefFor?: (scenario: ScenarioInput) => string
+  readonly mixHrefFor?: (scenario: T) => string
 }
 
-interface Request {
-  readonly scenario: ScenarioInput
+interface Request<T> {
+  readonly scenario: T
   readonly settings: ModelPerformanceSettings
-}
-
-/** 정렬 기준별 비교 함수다. 지표와 품질 대비 비용은 높은 순서, 비용은 낮은 순서이며, 값이 없으면 뒤에 둔다. */
-const SORTERS: Readonly<
-  Record<ModelsSort, (left: ModelPerformancePointDto, right: ModelPerformancePointDto) => number>
-> = {
-  score: (left, right) => Number(right.score.value) - Number(left.score.value),
-  blended: (left, right) =>
-    amountOf(left.blendedPricePerMillion?.amount, Infinity) -
-    amountOf(right.blendedPricePerMillion?.amount, Infinity),
-  requestCost: (left, right) => Number(left.requestCost.amount) - Number(right.requestCost.amount),
-  qualityPerCost: (left, right) =>
-    amountOf(right.qualityPerCost, -Infinity) - amountOf(left.qualityPerCost, -Infinity),
-}
-
-function amountOf(value: string | undefined, fallback: number): number {
-  return value === undefined ? fallback : Number(value)
 }
 
 const SORT_DIRECTION: Readonly<Record<ModelsSort, 'ascending' | 'descending'>> = {
@@ -94,7 +84,7 @@ const INVERSION_LIMIT = 5
  * 비교하고, 모델을 사용하는 API 대안을 업무별 조합에 적용한다. 조작 값이 바뀌면, 유스케이스로 다시 계산하고, 계산
  * 중이거나 오류가 있으면, 이전 결과를 이전 입력 기준이라고 표시한다.
  */
-export function ModelPerformanceScreen({
+export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>({
   initialScenario,
   services,
   initialState,
@@ -103,18 +93,24 @@ export function ModelPerformanceScreen({
   onStartWithDefault,
   onScenarioChange,
   mixHrefFor,
-}: ModelPerformanceScreenProps) {
+}: ModelPerformanceScreenProps<T>) {
   const copy = COPY.modelsPage
   const pinnedSnapshotId = useRef(initialState?.settings?.snapshotId)
+  const pinnedReleaseId = useRef(initialState?.settings?.explorationReleaseId)
   const [settings, setSettings] = useState<ModelPerformanceSettings>(initialState?.settings ?? {})
   const [view, setView] = useState<ModelsView>(initialState?.view ?? 'chart')
   const [sort, setSort] = useState<ModelsSort>(initialState?.sort ?? 'score')
-  const request = useMemo<Request>(
+  const [search, setSearch] = useState(initialState?.search ?? '')
+  const request = useMemo<Request<T>>(
     () => ({ scenario: initialScenario, settings }),
     [initialScenario, settings],
   )
   const [calculated, setCalculated] = useState<ModelPerformanceViewDto>()
-  const [outcome, setOutcome] = useState<{ request: Request; error?: ScreenErrorDto }>()
+  const [outcome, setOutcome] = useState<{
+    request: Request<T>
+    error?: ScreenErrorDto
+    explorationReleaseId?: string
+  }>()
   const [applied, setApplied] = useState<{ text: string; href?: string }>()
   const [available, setAvailable] = useState<{ snapshotId: string; latestId: string | null }>()
   const workloadId = useId()
@@ -125,20 +121,34 @@ export function ModelPerformanceScreen({
     let cancelled = false
     const snapshotId = request.settings.snapshotId ?? pinnedSnapshotId.current
     void settle(
-      services.compareModelPerformance(request.scenario, {
-        ...request.settings,
-        ...(snapshotId === undefined ? {} : { snapshotId }),
-      }),
+      (async () => {
+        const explorationReleaseId =
+          request.settings.explorationReleaseId ??
+          pinnedReleaseId.current ??
+          (await services.currentReleaseId?.())
+        if (!cancelled && explorationReleaseId !== undefined)
+          pinnedReleaseId.current = explorationReleaseId
+        return services.compareModelPerformance(request.scenario, {
+          ...request.settings,
+          ...(explorationReleaseId === undefined ? {} : { explorationReleaseId }),
+          ...(snapshotId === undefined ? {} : { snapshotId }),
+        })
+      })(),
     ).then((result) => {
       if (cancelled) {
         return
       }
       if (result.ok) {
         pinnedSnapshotId.current = result.value.source.snapshotId
+        if (
+          services.currentReleaseId !== undefined ||
+          request.settings.explorationReleaseId !== undefined
+        )
+          pinnedReleaseId.current = result.value.price.releaseId
         setCalculated(result.value)
         setOutcome({ request })
       } else {
-        setOutcome({ request, error: result.error })
+        setOutcome({ request, error: result.error, explorationReleaseId: pinnedReleaseId.current })
       }
     })
     return () => {
@@ -175,23 +185,49 @@ export function ModelPerformanceScreen({
   useEffect(() => {
     const snapshotId = settings.snapshotId ?? calculated?.source.snapshotId
     onStateChange?.({
-      settings: { ...settings, ...(snapshotId === undefined ? {} : { snapshotId }) },
+      settings: {
+        ...settings,
+        ...(snapshotId === undefined ? {} : { snapshotId }),
+        ...(services.currentReleaseId === undefined || calculated === undefined
+          ? {}
+          : { explorationReleaseId: calculated.price.releaseId }),
+      },
       view,
       sort,
+      ...(search === '' ? {} : { search }),
     })
-  }, [settings, view, sort, onStateChange, calculated?.source.snapshotId])
+  }, [settings, view, sort, search, onStateChange, calculated, services.currentReleaseId])
 
-  const spec = useMemo(
-    () => (calculated === undefined ? undefined : modelScatterSpec(calculated)),
-    [calculated],
-  )
   const rows = useMemo(
-    () => (calculated === undefined ? [] : calculated.points.toSorted(SORTERS[sort])),
-    [calculated, sort],
+    () => (calculated === undefined ? [] : modelPerformanceRows(calculated, search, sort)),
+    [calculated, sort, search],
   )
+  const spec = useMemo(() => {
+    if (calculated === undefined) return undefined
+    const visible = new Set(rows.map((row) => row.modelId))
+    return modelScatterSpec({
+      ...calculated,
+      points: calculated.points.filter((point) => visible.has(point.modelId)),
+    })
+  }, [calculated, rows])
 
   if (calculated === undefined || spec === undefined) {
     if (outcome?.error !== undefined) {
+      if (
+        outcome.error.code === 'MODEL_PERFORMANCE_SNAPSHOT_NOT_FOUND' &&
+        request.settings.snapshotId === undefined &&
+        services.catalog !== undefined
+      )
+        return (
+          <>
+            <p role="status">현재 조회할 성능 자료가 없다. 발행 모델과 가격 목록을 확인한다.</p>
+            <CatalogScreen
+              services={services.catalog}
+              releaseId={outcome.explorationReleaseId ?? initialScenario.releaseId}
+              crossoverHref="/workloads"
+            />
+          </>
+        )
       return (
         <CalculationFailure
           text={outcome.error.message}
@@ -209,10 +245,20 @@ export function ModelPerformanceScreen({
   })
   const metric = metricOf(calculated)
   const workload = calculated.workloads.find(({ id }) => id === calculated.workloadId)
+  const applicationPending =
+    onScenarioChange === undefined ||
+    calculated.catalogSchemaVersion === 3 ||
+    calculated.price.releaseId !== initialScenario.releaseId
   const update = (patch: ModelPerformanceSettings) =>
     setSettings((current) => ({ ...current, ...patch }))
   const apply = (optionId: string, optionName: string) => {
-    if (onScenarioChange === undefined) {
+    if (
+      onScenarioChange === undefined ||
+      calculated.workloadId === null ||
+      calculated.costBasis === 'model_listing' ||
+      calculated.catalogSchemaVersion === 3 ||
+      calculated.price.releaseId !== initialScenario.releaseId
+    ) {
       return
     }
     const scenario = {
@@ -247,7 +293,7 @@ export function ModelPerformanceScreen({
           <label htmlFor={workloadId}>{copy.workload}</label>
           <select
             id={workloadId}
-            value={calculated.workloadId}
+            value={calculated.workloadId ?? ''}
             onChange={(event) => update({ workloadId: event.target.value })}
           >
             {calculated.workloads.map((item) => (
@@ -308,7 +354,16 @@ export function ModelPerformanceScreen({
             </label>
           ))}
         </fieldset>
-        {workload === undefined ? null : (
+        <label className={styles.field}>
+          모델 검색
+          <input
+            type="search"
+            value={search}
+            maxLength={200}
+            onChange={(event) => setSearch(event.target.value)}
+          />
+        </label>
+        {workload === undefined || calculated.costBasis === 'model_listing' ? null : (
           <p className={styles.shape}>
             {copy.workloadShape(
               groupDigits(workload.inputTokens),
@@ -325,8 +380,46 @@ export function ModelPerformanceScreen({
       </section>
 
       <section aria-label={COPY.hardwarePage.conclusion.label} className={styles.conclusion}>
-        <p>{conclusionOf(calculated)}</p>
+        <p>
+          {calculated.costBasis === 'model_listing'
+            ? '업무 수요를 입력하면 후보의 참고 비용을 비교할 수 있다.'
+            : conclusionOf(calculated)}
+        </p>
+        {calculated.costBasis === 'model_listing' ? (
+          <Link href="/workloads">업무·조건 입력</Link>
+        ) : null}
+        {calculated.costBasis === 'workload_reference' ? (
+          <p>대상 업무 수요의 참고 비용이다. 전체 견적 금액이나 기준 대비 절감액은 아니다.</p>
+        ) : null}
       </section>
+      <p>
+        견적 기준자료: {calculated.estimateReleaseId ?? initialScenario.releaseId} · 탐색 모델·가격:{' '}
+        {calculated.price.releaseId} · 성능: {calculated.source.snapshotId}
+      </p>
+      {calculated.price.releaseId !== initialScenario.releaseId ? (
+        <p role="status">탐색 자료와 현재 견적 버전이 다르다. 현재 견적과 선택은 유지한다.</p>
+      ) : null}
+      {(calculated.inputIssues?.length ?? 0) === 0 ? null : (
+        <p role="alert">
+          대상 업무 입력 {calculated.inputIssues!.length}개를 확인해야 참고 비용을 계산할 수 있다.{' '}
+          <Link href="/workloads">업무·조건 확인</Link>
+        </p>
+      )}
+      {calculated.currentSelection === undefined ? null : (
+        <p>
+          현재 선택: {calculated.currentSelection.name} · {calculated.currentSelection.model}
+          {calculated.currentSelection.inCandidates &&
+          (search.trim() === '' || rows.some((row) => row.selected))
+            ? ''
+            : ' · 현재 후보 필터나 탐색 목록 밖에 있다.'}
+        </p>
+      )}
+      <p role="status">
+        후보 표 {rows.length}개 · 검색·공개 조건 제외{' '}
+        {Math.max(0, (calculated.totalModels ?? rows.length) - rows.length)}개 · 그래프{' '}
+        {spec.points.length}개 · 그래프 제외 {rows.length - spec.points.length}개. 가격·성능·수요가
+        없거나 로그 축의 양수 조건을 충족하지 않은 행은 표에서 확인한다.
+      </p>
 
       {applied === undefined ? null : (
         <div role="status" className={styles.applied}>
@@ -350,6 +443,8 @@ export function ModelPerformanceScreen({
               <th scope="col">{copy.table.company}</th>
               <th scope="col">{copy.table.tier}</th>
               <SortHeader label={metric.name} sortKey="score" sort={sort} onSort={setSort} />
+              <th scope="col">입력 단가(100만 토큰당)</th>
+              <th scope="col">출력 단가(100만 토큰당)</th>
               <SortHeader
                 label={copy.table.blended}
                 sortKey="blended"
@@ -375,7 +470,12 @@ export function ModelPerformanceScreen({
           <tbody>
             {rows.map((point) => (
               <tr key={point.modelId} data-selected={point.selected || undefined}>
-                <th scope="row">{point.name}</th>
+                <th scope="row">
+                  {point.name}
+                  {(point.externalIds?.length ?? 0) === 0 ? null : (
+                    <small className={styles.identifier}>{point.externalIds!.join(', ')}</small>
+                  )}
+                </th>
                 <td>
                   {point.company} ·{' '}
                   {point.weights === null
@@ -384,19 +484,35 @@ export function ModelPerformanceScreen({
                 </td>
                 <td>{tierLabel(point.qualityTier)}</td>
                 <td className={styles.number}>
-                  {scoreValueText(metric, point.score.value)}
-                  {point.score.low === undefined || point.score.high === undefined ? null : (
+                  {point.score === undefined
+                    ? '성능 미확인'
+                    : scoreValueText(metric, point.score.value)}
+                  {point.score?.low === undefined || point.score.high === undefined ? null : (
                     <span className={styles.interval}>
                       {`${scoreValueText(metric, point.score.low)}~${scoreValueText(metric, point.score.high)}`}
                     </span>
                   )}
                 </td>
                 <td className={styles.number}>
+                  {point.price === undefined
+                    ? '가격 미확인'
+                    : formatMoneyFull(point.price.inputPerMillion)}
+                </td>
+                <td className={styles.number}>
+                  {point.price === undefined
+                    ? '가격 미확인'
+                    : formatMoneyFull(point.price.outputPerMillion)}
+                </td>
+                <td className={styles.number}>
                   {point.blendedPricePerMillion === undefined
-                    ? '-'
+                    ? '계산 조건 확인 필요'
                     : formatMoneyFull(point.blendedPricePerMillion)}
                 </td>
-                <td className={styles.number}>{formatMoneyFull(point.requestCost)}</td>
+                <td className={styles.number}>
+                  {point.requestCost === undefined
+                    ? '계산 조건 확인 필요'
+                    : formatMoneyFull(point.requestCost)}
+                </td>
                 <td className={styles.number}>
                   {point.qualityPerCost === undefined
                     ? '-'
@@ -412,10 +528,21 @@ export function ModelPerformanceScreen({
                       <span className={styles.badge}>{copy.table.selected}</span>
                     ) : null}
                   </div>
-                  {point.applicableOptions.length === 0 || onScenarioChange === undefined ? (
-                    <span className={styles.muted}>{copy.table.notApplicable}</span>
+                  <span className={styles.muted}>
+                    {point.reasons
+                      .map(
+                        (reason) =>
+                          copy.missing.reasons[reason as keyof typeof copy.missing.reasons] ??
+                          reason,
+                      )
+                      .join(' · ')}
+                  </span>
+                  {(point.applicableOptions?.length ?? 0) === 0 || applicationPending ? (
+                    <span className={styles.muted}>
+                      {applicationPending ? '가격·조건 검토 필요' : copy.table.notApplicable}
+                    </span>
                   ) : (
-                    point.applicableOptions.map((option) => (
+                    point.applicableOptions?.map((option) => (
                       <button
                         key={option.optionId}
                         type="button"
@@ -489,6 +616,8 @@ export function ModelPerformanceScreen({
 /** 요구 등급 이상 모델만으로 계산한 파레토 선의 모델 수와 혼합 단가가 가장 낮은 모델이다. */
 function conclusionOf(view: ModelPerformanceViewDto): string {
   const copy = COPY.modelsPage
+  if (view.workloads.find((row) => row.id === view.workloadId)?.requiredTier === null)
+    return '품질 조건을 설정하지 않아 요구 등급의 충족 여부를 판단하지 않는다.'
   const frontier = view.points.filter(
     (point) =>
       point.meetsRequiredTier &&

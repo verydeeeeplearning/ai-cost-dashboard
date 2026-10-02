@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { DecisionDraft } from '@/application/scenario/decision-draft'
 import {
   ModelPerformanceScreen,
   type ModelPerformanceServices,
@@ -16,9 +17,18 @@ import {
 import { container, MODELS_PARAM, screenQuery } from '../app-services'
 
 const services: ModelPerformanceServices = {
+  catalog: { listModelCatalog: (query) => container.listModelCatalog.execute(query) },
+  currentReleaseId: async () => (await container.resolveCurrentDataBundle.execute()).priceReleaseId,
   currentSnapshotId: (source) => container.currentModelPerformance(source),
   compareModelPerformance: (input, settings) =>
     container.compareModelPerformance.execute(input, settings),
+}
+const draftServices: ModelPerformanceServices<DecisionDraft> = {
+  catalog: services.catalog,
+  currentReleaseId: services.currentReleaseId,
+  currentSnapshotId: services.currentSnapshotId,
+  compareModelPerformance: (draft, settings) =>
+    container.compareModelPerformance.executeDraft(draft, settings),
 }
 
 /** 모델을 적용한 시나리오로 조합 화면을 여는 주소다. 이동 막대와 같은 규칙이다. */
@@ -73,6 +83,17 @@ export function ModelsPage() {
     setInitialState(NO_STATE)
     startWithDefault()
   }, [startWithDefault])
+  if (store.state.status === 'draft')
+    return (
+      <ModelPerformanceScreen
+        key={`${store.state.draft.workloadSetId}:${store.resetKey}:${arrival}`}
+        initialScenario={store.state.draft}
+        services={draftServices}
+        initialState={initialState}
+        onStateChange={recordState}
+        onStartWithDefault={startOver}
+      />
+    )
   return (
     <ScenarioGate state={store.state} onStartWithDefault={startOver}>
       {(ready) => (

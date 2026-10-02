@@ -8,6 +8,10 @@ import type { ModelRegistration } from '@/domain/platform/publication/catalog-ch
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { DrizzleIngestionRepository } from '@/infrastructure/db/repositories/ingestion-repository'
 import { DrizzleCatalogPublicationWriter } from '@/infrastructure/db/repositories/catalog-publication-writer'
+import { DbModelCatalogRepository } from '@/infrastructure/db/repositories/db-model-catalog-repository'
+import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
+import { DbReferenceDataRepository } from '@/infrastructure/db/repositories/db-reference-data-repository'
+import { visibleModels } from '@/presentation/view-models/catalog-list'
 import catalog from '@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json'
 import release from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
 import { createProjectHttpFixture } from '../../support/project-http'
@@ -163,6 +167,14 @@ describe('고정 모델 개정·조건별 대응의 DB 계약', () => {
   it('지정 릴리스에 고정한 승인 대응만 실제 저장소에서 조회한다', async () => {
     const first = await alias()
     const releaseId = await publish([first.id])
+    const view = await new ListModelCatalog({
+      referenceData: new DbReferenceDataRepository(f.database.db),
+      catalogs: new DbModelCatalogRepository(f.database.db),
+    }).execute({ releaseId })
+    if (!view.ok) throw new Error(JSON.stringify(view.error))
+    expect(
+      visibleModels(view.value.models, 'raw-model-preview', 'catalog').map((row) => row.id),
+    ).toEqual([catalog.models[0]!.id])
     const nextRevisionId = randomUUID()
     await f.database.client.query(
       `insert into reference_revisions (id,scope,scope_key,kind,logical_key,payload_version,payload,content_hash,evidence_ids,created_by)
