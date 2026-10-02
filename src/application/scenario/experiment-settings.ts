@@ -15,6 +15,10 @@ import {
 import type { FieldIssue } from '@/application/errors'
 import type { ScopedRelease } from '@/application/reference-data/reference-release'
 import {
+  RENTAL_PRICING_CONDITIONS,
+  type DeploymentOption,
+} from '@/domain/entities/deployment-option'
+import {
   EXPERIMENT_KINDS,
   type ApplicabilityTarget,
   type Experiment,
@@ -40,6 +44,7 @@ export interface ExperimentAssessment {
 interface AssessmentContext {
   readonly input: ScenarioInput
   readonly release: ScopedRelease
+  readonly options: readonly Pick<DeploymentOption, 'id' | 'kind'>[]
 }
 
 /** 입력 값 하나의 검사 결과다. 입력하지 않았거나 오류가 있으면 값이 없다. */
@@ -70,8 +75,9 @@ const HEADROOM: RatioRange = { min: Decimal.ONE }
 export function assessExperiments(
   input: ScenarioInput,
   release: ScopedRelease,
+  options: readonly Pick<DeploymentOption, 'id' | 'kind'>[] = release.options,
 ): readonly ExperimentAssessment[] {
-  const context: AssessmentContext = { input, release }
+  const context: AssessmentContext = { input, release, options }
   return Object.freeze(EXPERIMENT_KINDS.map((kind) => assessExperiment(kind, context)))
 }
 
@@ -97,7 +103,7 @@ function assessModelRouting(
   settings: ModelRoutingSettingsInput | undefined,
   context: AssessmentContext,
 ): ExperimentAssessment {
-  const option = context.release.options.find(({ id }) => id === settings?.routedOptionId)
+  const option = context.options.find(({ id }) => id === settings?.routedOptionId)
   const target: ApplicabilityTarget = {
     kind: 'model_routing',
     ...(option === undefined || option.kind === 'seat' ? {} : { routedOptionId: option.id }),
@@ -216,6 +222,9 @@ function assessCommitment(
   const { pricingCondition } = settings
   if (pricingCondition === '') {
     return notReady(target, [path], [])
+  }
+  if (!RENTAL_PRICING_CONDITIONS.includes(pricingCondition)) {
+    return notReady(target, [], [issue(path, 'INVALID_VALUE', '정의되지 않은 단가 조건이다')])
   }
   if (pricingCondition === context.input.pricingCondition) {
     return notReady(

@@ -175,7 +175,7 @@ export function normalizeStoredScenarioInput(input: ScenarioInput): ScenarioInpu
 }
 
 /** 비활성 규칙은 채택하지 않는다. 같은 규칙·업무·수치의 표기 순서는 의미를 바꾸지 않는다. */
-function normalizeAdoptedImprovements(
+export function normalizeAdoptedImprovements(
   settings: ExperimentSettingsInput | undefined,
 ): ExperimentSettingsInput | undefined {
   const active = Object.fromEntries(
