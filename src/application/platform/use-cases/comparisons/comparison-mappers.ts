@@ -9,6 +9,7 @@ import type {
 import type { StoredRun } from '@/application/platform/ports/project-repositories'
 import type { ResultSummary } from '@/application/platform/calculation/result-summary'
 import type { ComparisonBasis } from '@/domain/platform/calculations/calculation-run'
+import { comparisonSemanticsOf } from '@/application/platform/calculation/comparison-basis'
 import type {
   AmountDifference,
   RunAmounts,
@@ -34,6 +35,9 @@ export function comparisonFactsOf(run: StoredRun): RunComparisonFacts {
     status: run.status,
     completeness: run.completeness,
     basis: run.comparisonBasis as ComparisonBasis | null,
+    ...(run.resultDocument === null
+      ? {}
+      : { semantics: comparisonSemanticsOf(run.resultDocument.scenario) }),
     engineVersion: run.engineVersion,
     prices: {
       catalogReleaseId: run.catalogReleaseId,
@@ -48,6 +52,13 @@ export function fingerprintOf(run: StoredRun): ComparisonFingerprintDto {
   const facts = comparisonFactsOf(run)
   return {
     runId: run.id,
+    ...(facts.basis?.basisVersion === 2
+      ? {
+          basisVersion: 2 as const,
+          selectionHash: facts.basis.selectionHash ?? null,
+          priceHash: facts.basis.priceHash ?? null,
+        }
+      : {}),
     calculationKey: run.calculationKey,
     engineVersion: run.engineVersion,
     ...facts.prices,

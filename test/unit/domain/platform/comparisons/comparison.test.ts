@@ -40,6 +40,61 @@ const run = (overrides: Partial<RunComparisonFacts> = {}): RunComparisonFacts =>
 const usd = (amount: string) => calculatedCost(Money.of(Decimal.parse(amount), 'USD'))
 
 describe('저장 비교의 변경 종류(3-4)', () => {
+  it('근거 2는 수요·가정·선택·가격의 복합 변경을 각각 기록한다', () => {
+    const left = run({
+      basis: basis({ basisVersion: 2, selectionHash: 'selection-a', priceHash: 'price-a' }),
+    })
+    const right = run({
+      basis: basis({
+        basisVersion: 2,
+        selectionHash: 'selection-b',
+        priceHash: 'price-b',
+        demandHash: 'demand-b',
+        assumptionHash: 'assumption-b',
+      }),
+    })
+    expect(changeDimensionsOf(left, right)).toEqual(['price', 'selection', 'assumption'])
+    expect(comparisonKindOf(changeDimensionsOf(left, right))).toBe('mixed_change')
+    expect(requestedKindIssues('price_refresh', changeDimensionsOf(left, right))).toEqual([
+      expect.objectContaining({ code: 'KIND_MISMATCH' }),
+    ])
+  })
+
+  it('다른 버전의 해시만 남은 실행은 수요 변경으로 추정하지 않고 비교 제한을 기록한다', () => {
+    const left = run(),
+      right = run({
+        basis: basis({
+          basisVersion: 2,
+          assumptionHash: 'new-definition',
+          demandHash: 'new-demand-definition',
+        }),
+      })
+    expect(changeDimensionsOf(left, right)).toEqual([])
+    expect(comparabilityIssues(left, right)).toEqual(
+      expect.arrayContaining([expect.objectContaining({ code: 'BASIS_VERSION_MISMATCH' })]),
+    )
+  })
+
+  it('구형·신형의 공통 저장 사실이 있으면 해시 정의 차이는 변경으로 표시하지 않는다', () => {
+    const semantics = {
+      demand: 'same-demand',
+      selection: 'same-choice',
+      price: 'same-price',
+      assumption: 'same-assumptions',
+    }
+    const left = run({ semantics }),
+      right = run({
+        basis: basis({
+          basisVersion: 2,
+          assumptionHash: 'other-definition',
+          demandHash: 'other-definition',
+        }),
+        semantics,
+      })
+    expect(changeDimensionsOf(left, right)).toEqual([])
+    expect(comparabilityIssues(left, right)).toEqual([])
+  })
+
   it('공개 가격 버전만 다르면 가격 변경이고, 비교 종류는 price_refresh다', () => {
     // Act
     const dimensions = changeDimensionsOf(

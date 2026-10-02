@@ -1,6 +1,7 @@
 import type {
   CalculationRun,
   ComparisonBasis,
+  ComparisonSemantics,
 } from '@/domain/platform/calculations/calculation-run'
 import { compareWithBaseline, type BaselineComparison } from '@/domain/services/baseline-comparison'
 import type { CostValue } from '@/domain/value-objects/cost-value'
@@ -32,6 +33,7 @@ export interface PriceReferences {
 }
 
 export interface RunComparisonFacts extends Pick<CalculationRun, 'status' | 'completeness'> {
+  readonly semantics?: ComparisonSemantics
   readonly basis: ComparisonBasis | null
   readonly engineVersion: string
   readonly prices: PriceReferences
@@ -68,6 +70,31 @@ export function changeDimensionsOf(
   const left = baseline.basis,
     right = target.basis
   if (left !== null && right !== null) {
+    if (left.basisVersion === 2 || right.basisVersion === 2) {
+      const common = baseline.semantics !== undefined && target.semantics !== undefined
+      const sameVersion = (left.basisVersion ?? 1) === (right.basisVersion ?? 1)
+      if (common || sameVersion) {
+        const leftFacts = baseline.semantics,
+          rightFacts = target.semantics
+        const selectionChanged = common
+          ? leftFacts!.selection !== rightFacts!.selection
+          : left.selectionHash !== right.selectionHash
+        const priceChanged = common
+          ? leftFacts!.price !== rightFacts!.price
+          : left.priceHash !== right.priceHash
+        const assumptionChanged = common
+          ? leftFacts!.assumption !== rightFacts!.assumption ||
+            leftFacts!.demand !== rightFacts!.demand
+          : left.assumptionHash !== right.assumptionHash || left.demandHash !== right.demandHash
+        if (priceChanged && !dimensions.includes('price')) dimensions.push('price')
+        if (selectionChanged) dimensions.push('selection')
+        if (assumptionChanged) dimensions.push('assumption')
+        if ((!selectionChanged || assumptionChanged || priceChanged) && !sameCostScope(left, right))
+          dimensions.push('cost_scope')
+      }
+      if (baseline.engineVersion !== target.engineVersion) dimensions.push('engine')
+      return dimensions
+    }
     const assumptionChanged = left.assumptionHash !== right.assumptionHash
     const selectionOnly =
       assumptionChanged && left.demandHash !== undefined && left.demandHash === right.demandHash
@@ -127,6 +154,19 @@ export function comparabilityIssues(
   if (missing.length > 0) issues.push({ code: 'BASIS_MISSING', details: { runs: missing } })
   if (baseline.basis !== null && target.basis !== null)
     issues.push(...basisIssues(baseline.basis, target.basis))
+  if (
+    baseline.basis !== null &&
+    target.basis !== null &&
+    (baseline.basis.basisVersion ?? 1) !== (target.basis.basisVersion ?? 1) &&
+    (baseline.semantics === undefined || target.semantics === undefined)
+  )
+    issues.push({
+      code: 'BASIS_VERSION_MISMATCH',
+      details: {
+        baseline: baseline.basis.basisVersion ?? 1,
+        target: target.basis.basisVersion ?? 1,
+      },
+    })
   return issues
 }
 

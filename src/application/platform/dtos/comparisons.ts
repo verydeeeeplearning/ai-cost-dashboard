@@ -62,6 +62,9 @@ export interface ComparisonResultDto {
 
 /** 실행별 참조 fingerprint다. 가격·비가격·엔진 참조를 저장 시점의 값으로 고정한다. */
 export interface ComparisonFingerprintDto {
+  readonly basisVersion?: 2
+  readonly selectionHash?: string | null
+  readonly priceHash?: string | null
   readonly runId: string
   readonly calculationKey: string | null
   readonly engineVersion: string

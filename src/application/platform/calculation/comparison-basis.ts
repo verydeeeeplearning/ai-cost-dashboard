@@ -1,11 +1,15 @@
 import type { ReportDto } from '@/application/dtos/report'
-import { canonicalJson } from '@/application/mappers/canonical-json'
+import { canonicalJson, compareText } from '@/application/mappers/canonical-json'
 import type { Hasher } from '@/application/ports/hasher'
 import {
   calculationHashAssumptions,
   type PreparedScenario,
 } from '@/application/scenario/prepare-scenario'
 import type { ComparisonBasis } from '@/domain/platform/calculations/calculation-run'
+import type { ComparisonSemantics } from '@/domain/platform/calculations/calculation-run'
+import { DECISION_ENGINE_VERSION } from '@/application/engine-version'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { normalizeStoredScenarioInput } from '@/application/scenario/normalize-scenario-input'
 
 /** 객체에서 지정한 키를 뺀 사본이다. */
 function omit(value: object, keys: readonly string[]): Record<string, unknown> {
@@ -37,10 +41,24 @@ export async function comparisonBasisOf(
   const calculationInput = calculationHashAssumptions(input, prepared.conversion)
   const scenario = withoutPriceReferences(calculationInput.scenario)
   const demand = omit(scenario, ['selection', 'baselineSelection'])
-  const [assumptionHash, demandHash] = await Promise.all([
-    hasher.sha256Hex(canonicalJson({ scenario, extraInput: calculationInput.extraInput })),
-    hasher.sha256Hex(canonicalJson({ scenario: demand, extraInput: calculationInput.extraInput })),
-  ])
+  const modern = prepared.record.engineVersion === DECISION_ENGINE_VERSION
+  let assumptionHash: string, demandHash: string
+  let selectionHash: string | undefined, priceHash: string | undefined
+  if (modern) {
+    const facts = comparisonSemanticsOf(input)
+    ;[assumptionHash, demandHash, selectionHash, priceHash] = await Promise.all([
+      hasher.sha256Hex(facts.assumption),
+      hasher.sha256Hex(facts.demand),
+      hasher.sha256Hex(facts.selection),
+      hasher.sha256Hex(facts.price),
+    ])
+  } else
+    [assumptionHash, demandHash] = await Promise.all([
+      hasher.sha256Hex(canonicalJson({ scenario, extraInput: calculationInput.extraInput })),
+      hasher.sha256Hex(
+        canonicalJson({ scenario: demand, extraInput: calculationInput.extraInput }),
+      ),
+    ])
   const boundaries = new Map(
     report.overview.options.map((option) => [option.optionId, option.boundary]),
   )
@@ -51,6 +69,7 @@ export async function comparisonBasisOf(
     ]),
   )
   return {
+    ...(modern ? { basisVersion: 2 as const, selectionHash, priceHash } : {}),
     assumptionHash,
     demandHash,
     calculationCurrency: report.currency.calculation,
@@ -65,5 +84,91 @@ export async function comparisonBasisOf(
     pricingCondition: input.pricingCondition,
     selection: input.selection,
     costScope,
+  }
+}
+
+/** 저장한 원본 입력에서 확인한 사실만 사용한다. 없는 과거 가격·성능을 보충하지 않는다. */
+export function comparisonSemanticsOf(input: ScenarioInput): ComparisonSemantics {
+  const normalized = normalizeStoredScenarioInput(input)
+  const activeIds = new Set([
+    ...Object.values(input.selection),
+    ...Object.values(input.baselineSelection),
+  ])
+  const api = new Map(input.apiOptions?.map((row) => [row.id, row]))
+  const selections = (chosen: ScenarioInput['selection']) =>
+    Object.fromEntries(
+      Object.entries(chosen).map(([workloadId, optionId]) => [
+        workloadId,
+        {
+          optionId,
+          modelId: api.get(optionId)?.modelId ?? null,
+          sourceOptionId: api.get(optionId)?.sourceOptionId ?? optionId,
+        },
+      ]),
+    )
+  const hardware = (normalized.hardwareOptions ?? []).filter((row) => activeIds.has(row.optionId))
+  return {
+    demand: canonicalJson({
+      workloadSetId: input.workloadSetId,
+      periods: normalized.periods,
+      workloads: normalized.workloads.map((row) => ({
+        workloadId: row.workloadId,
+        participationRates: row.participationRates ?? null,
+        users: row.users ?? null,
+        demand: row.demand ?? null,
+      })),
+    }),
+    selection: canonicalJson({
+      selection: selections(input.selection),
+      baselineSelection: selections(input.baselineSelection),
+      hardwareModels: hardware.map(({ optionId, modelKey, precision, hosting, hardwareId }) => ({
+        optionId,
+        modelKey,
+        precision,
+        hosting,
+        hardwareId,
+      })),
+    }),
+    price: canonicalJson({
+      releaseId: input.releaseId,
+      publicReleaseId: input.references?.publicReleaseId ?? input.releaseId,
+      contractReleaseId: input.references?.contractReleaseId ?? null,
+      vendorPriceSelections:
+        normalized.references?.vendorPriceSelections
+          ?.filter((row) => activeIds.has(row.optionId))
+          .map((row) => ({
+            sourceOptionId: api.get(row.optionId)?.sourceOptionId ?? row.optionId,
+            priceRevisionId: row.priceRevisionId,
+          }))
+          .toSorted((left, right) => compareText(canonicalJson(left), canonicalJson(right))) ?? [],
+      hardwarePrices: hardware.map(({ optionId, price }) => ({ optionId, price })),
+    }),
+    assumption: canonicalJson({
+      pricingCondition: input.pricingCondition,
+      workloads: normalized.workloads.map(
+        ({ workloadId, requiredTier, dataRequirement, responseTarget }) => ({
+          workloadId,
+          requiredTier,
+          dataRequirement,
+          responseTarget: responseTarget ?? null,
+        }),
+      ),
+      throughput: normalized.throughput,
+      budget: normalized.budget,
+      displayCurrency: normalized.displayCurrency ?? null,
+      exchangeRate: normalized.exchangeRate ?? null,
+      adoptedImprovements: normalized.adoptedImprovements ?? null,
+      references:
+        normalized.references === undefined
+          ? null
+          : omit(normalized.references, [
+              'publicReleaseId',
+              'contractReleaseId',
+              'vendorPriceSelections',
+            ]),
+      hardware: hardware.map((row) =>
+        omit(row, ['price', 'optionId', 'modelKey', 'precision', 'hosting', 'hardwareId']),
+      ),
+    }),
   }
 }
