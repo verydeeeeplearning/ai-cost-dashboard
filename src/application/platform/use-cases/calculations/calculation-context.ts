@@ -60,5 +60,5 @@ export async function calculationRunDto(
 export function completedDocument(run: StoredRun): ResultDocumentDto {
   if (run.status !== 'completed' || run.resultDocument === null)
     throw new PlatformError('RUN_FAILED', undefined, { status: 409 })
-  return run.resultDocument as ResultDocumentDto
+  return run.resultDocument
 }

@@ -25,6 +25,7 @@ export function scopeRelease(
     verification: release.verification,
     sourceNote: release.sourceNote,
     ...(release.publication === undefined ? {} : { publication: release.publication }),
+    ...(release.modelRevisions === undefined ? {} : { modelRevisions: release.modelRevisions }),
     gpuSizing: release.gpuSizing,
     options: release.options,
     exchangeRates: release.exchangeRates,

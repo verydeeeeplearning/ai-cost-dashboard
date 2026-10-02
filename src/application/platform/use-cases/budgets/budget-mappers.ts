@@ -1,4 +1,4 @@
-import type { ResultCostDto, ResultDocumentDto } from '@/application/dtos/result-document'
+import type { ResultCostDto } from '@/application/dtos/result-document'
 import type { BaselineDto } from '@/application/platform/dtos/budgets'
 import type { StoredBudgetBaseline } from '@/application/platform/ports/budget-baselines'
 import type { StoredRun } from '@/application/platform/ports/project-repositories'
@@ -46,7 +46,7 @@ function calculationAmount(cost: ResultCostDto, currency: string): string | null
   return cost.currency === currency ? cost.amount : null
 }
 export function snapshotOfRun(run: StoredRun) {
-  const document = run.resultDocument as ResultDocumentDto | null
+  const document = run.resultDocument
   if (!document) throw new PlatformError('RUN_FAILED')
   const currency = document.currency.calculation,
     rate = document.currency.exchangeRate
@@ -107,8 +107,8 @@ export function namedComparisonNotes(
   baselineRun: StoredRun,
   forecastRun: StoredRun,
 ): readonly ComparisonIssue[] {
-  const before = baselineRun.resultDocument as ResultDocumentDto | null
-  const after = forecastRun.resultDocument as ResultDocumentDto | null
+  const before = baselineRun.resultDocument
+  const after = forecastRun.resultDocument
   return notes.map((note) => ({
     ...note,
     details: {

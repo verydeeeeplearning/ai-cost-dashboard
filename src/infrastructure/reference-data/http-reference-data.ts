@@ -1,5 +1,7 @@
 import { ApplicationError } from '@/application/errors'
+import { z } from 'zod'
 import { canonicalJson } from '@/application/mappers/canonical-json'
+import { deepFreeze } from '@/application/mappers/deep-freeze'
 import type { Hasher } from '@/application/ports/hasher'
 import type { ModelCatalogRepository } from '@/application/ports/model-catalog-repository'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
@@ -48,16 +50,18 @@ interface ReleaseEntry {
 }
 
 interface ReleaseDataBody {
+  readonly modelRevisions?: unknown
   readonly modelAliases?: unknown
   readonly releaseId?: unknown
   readonly releaseDocument?: unknown
   readonly modelCatalogDocument?: unknown
-  readonly manifest?: { readonly schemaVersion?: unknown }
+  readonly manifest?: { readonly schemaVersion?: unknown; readonly modelRevisionIds?: unknown }
   readonly contentHashes?: {
     readonly release?: unknown
     readonly catalog?: unknown
     readonly manifest?: unknown
     readonly modelAliases?: unknown
+    readonly modelRevisions?: unknown
   }
 }
 
@@ -191,7 +195,25 @@ export class HttpReferenceData implements ReferenceDataRepository, ModelCatalogR
         : body.modelAliases !== undefined)
     )
       throw invalid()
-    const release = parseReferenceRelease(body.releaseDocument)
+    const parsed = parseReferenceRelease(body.releaseDocument)
+    let release = parsed
+    if (body.manifest?.schemaVersion === 2) {
+      const models = z
+        .array(z.strictObject({ modelId: z.string().min(1).max(64), modelRevisionId: z.uuid() }))
+        .safeParse(body.modelRevisions)
+      const ids = body.manifest.modelRevisionIds
+      if (
+        !models.success ||
+        !Array.isArray(ids) ||
+        models.data.length !== ids.length ||
+        new Set(models.data.map((row) => row.modelId)).size !== models.data.length ||
+        new Set(models.data.map((row) => row.modelRevisionId)).size !== ids.length ||
+        models.data.some((row) => !ids.includes(row.modelRevisionId)) ||
+        body.contentHashes?.modelRevisions !== (await this.hash(body.modelRevisions))
+      )
+        throw invalid()
+      release = deepFreeze({ ...parsed, modelRevisions: models.data })
+    } else if (body.modelRevisions !== undefined) throw invalid()
     if (release.releaseId !== releaseId) throw invalid()
     const raw = body.modelCatalogDocument
     const catalog = new JsonModelCatalogRepository({ [releaseId]: async () => raw })

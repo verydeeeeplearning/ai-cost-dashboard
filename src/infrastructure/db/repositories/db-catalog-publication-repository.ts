@@ -208,6 +208,7 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
       [releaseId]: async () => row.catalog,
     }).getCatalog(releaseId)
     const modelAliases: NonNullable<ReleaseData['modelAliases']>[number][] = []
+    const modelRevisions: NonNullable<ReleaseData['modelRevisions']>[number][] = []
     if (parsedManifest.success && parsedManifest.data.schemaVersion === 2) {
       const manifest = parsedManifest.data
       const modelIds = new Set(manifest.modelRevisionIds)
@@ -220,6 +221,7 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
           canonicalJson(model) !== canonicalJson(revision.payload)
         )
           fail()
+        modelRevisions.push({ modelId: model!.id, modelRevisionId: id })
       }
       const rows = (await this.database.execute(sql`select a.*,s.scope_key as source_scope
         from model_aliases a join catalog_sources s on s.id=a.source_id
@@ -318,7 +320,7 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
     } else if (row.source !== 'bootstrap') fail()
     return deepFreeze({
       ...(parsedManifest.success && parsedManifest.data.schemaVersion === 2
-        ? { modelAliases }
+        ? { modelAliases, modelRevisions }
         : {}),
       releaseDocument: row.content,
       modelCatalogDocument: row.catalog,
@@ -328,6 +330,7 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
         catalog: row.catalog_hash,
         manifest: row.manifest_hash,
         modelAliases: await hash(modelAliases),
+        modelRevisions: await hash(modelRevisions),
       },
     })
   }

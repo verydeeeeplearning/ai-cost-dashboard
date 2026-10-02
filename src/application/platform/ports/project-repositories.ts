@@ -1,6 +1,7 @@
 import type { ProjectCurrency, ProjectStatus } from '@/domain/platform/projects/project'
 import type { ForkPurpose, ScenarioStatus } from '@/domain/platform/projects/scenario'
 import type { RevisionSource } from '@/domain/platform/projects/revision'
+import type { ResultDocumentDto } from '@/application/dtos/result-document'
 
 export interface CursorPage<T> {
   readonly items: readonly T[]
@@ -142,7 +143,7 @@ export interface StoredRun {
   readonly calculationKey: string | null
   readonly status: 'queued' | 'running' | 'completed' | 'failed'
   readonly completeness: 'complete' | 'incomplete' | null
-  readonly resultDocument: unknown | null
+  readonly resultDocument: ResultDocumentDto | null
   readonly createdAt: Date
   readonly manifest: unknown
   readonly engineVersion: string

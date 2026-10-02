@@ -279,6 +279,11 @@ export interface ReleasePublication {
 }
 
 interface ReleaseCommon {
+  /** 검증한 발행 manifest의 모델 개정이다. 원문과 구형 가격을 다시 쓰지 않는다. */
+  readonly modelRevisions?: readonly {
+    readonly modelId: string
+    readonly modelRevisionId: string
+  }[]
   readonly releaseId: string
   readonly title: string
   readonly currency: string

@@ -1,4 +1,6 @@
-import type { KnownIssueDto } from '@/application/dtos/common'
+import type { CostValueDto, EvidenceDto, KnownIssueDto } from '@/application/dtos/common'
+import type { PriceRevision } from '@/domain/platform/catalog/price-revision'
+import type { ExperimentSettingsInput } from '@/application/dtos/scenario-input'
 import type {
   DecisionConditionDto,
   DecisionQuestionTypeDto,
@@ -13,6 +15,46 @@ export const RESULT_DOCUMENT_FORMAT = 'ai-cost-dashboard/result'
 
 /** JSON 결과 문서의 형식 버전이다. 기존 속성의 의미를 바꾸거나 속성을 삭제하면 버전을 올린다. */
 export const RESULT_DOCUMENT_VERSION = 1
+export const DECISION_RESULT_DOCUMENT_VERSION = 2
+
+/** 실제 선택·기준 조합의 가격 개정과 비용 산출 근거다. 원래 가격 소유자 ID를 보존한다. */
+export interface ResultPriceApplicationDto {
+  readonly selection: 'selected' | 'baseline'
+  readonly periodId: string
+  readonly workloadId: string
+  readonly optionId: string
+  readonly sourceOptionId: string
+  readonly resolvedPrices: readonly PriceRevision[]
+  readonly staticPriceReferences: {
+    readonly modelId: string
+    readonly inputPriceRevisionId: string
+    readonly outputPriceRevisionId: string
+  } | null
+  readonly evidence: EvidenceDto
+  readonly costStatus: CostValueDto['status']
+}
+
+export interface ResultDecisionEvidenceDto {
+  readonly apiOptions: readonly {
+    readonly optionId: string
+    readonly modelId: string
+    readonly sourceOptionId: string
+    readonly modelRevisionId: string | null
+  }[]
+  readonly priceApplications: readonly ResultPriceApplicationDto[]
+  readonly processingBranches: readonly {
+    readonly selection: 'selected' | 'baseline'
+    readonly periodId: string
+    readonly workloadId: string
+    readonly optionId: string
+    readonly modelId: string | null
+    readonly monthlyInputTokens: string
+    readonly monthlyOutputTokens: string
+  }[]
+  readonly adoptedImprovements: ExperimentSettingsInput | null
+  /** 고정 성능 근거의 검증은 DW4-5에서 연결한다. 현재 새 쓰기는 거부한다. */
+  readonly modelPerformance: readonly never[]
+}
 
 /** 금액과 통화다. 금액은 자릿수를 잃지 않도록 10진 문자열로 기록한다. */
 export interface ResultAmountDto {
@@ -290,9 +332,8 @@ export interface ResultHardwareOptionDto {
  * 빈 배열로 기록한다. 계산 근거는 문서 크기를 줄이기 위해 포함하지 않는다. 대신 시나리오 입력, 기준정보 릴리스, 엔진
  * 버전을 기록하므로, 같은 입력을 같은 릴리스와 엔진 버전으로 다시 계산하면 같은 계산 실행 ID와 근거를 얻는다.
  */
-export interface ResultDocumentDto {
+interface ResultDocumentBase {
   readonly format: typeof RESULT_DOCUMENT_FORMAT
-  readonly version: typeof RESULT_DOCUMENT_VERSION
   readonly record: ResultRecordDto
   readonly currency: ResultCurrencyRecordDto
   /**
@@ -320,3 +361,10 @@ export interface ResultDocumentDto {
   readonly hardware?: readonly ResultHardwareOptionDto[]
   readonly knownIssues: readonly KnownIssueDto[]
 }
+
+export type ResultDocumentDto =
+  | (ResultDocumentBase & { readonly version: typeof RESULT_DOCUMENT_VERSION })
+  | (ResultDocumentBase & {
+      readonly version: typeof DECISION_RESULT_DOCUMENT_VERSION
+      readonly decisionEvidence: ResultDecisionEvidenceDto
+    })

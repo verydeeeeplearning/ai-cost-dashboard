@@ -12,6 +12,8 @@ import type { ReportDto } from '@/application/dtos/report'
 import {
   RESULT_DOCUMENT_FORMAT,
   RESULT_DOCUMENT_VERSION,
+  DECISION_RESULT_DOCUMENT_VERSION,
+  type ResultDecisionEvidenceDto,
   type ResultAmountDto,
   type ResultAssumptionDto,
   type ResultBudgetDto,
@@ -26,10 +28,17 @@ import {
   type ResultTippingPointDto,
   type ResultWorkloadDto,
 } from '@/application/dtos/result-document'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import {
+  DECISION_SCENARIO_SCHEMA_VERSION,
+  scenarioSchemaVersionOf,
+  type ScenarioInput,
+} from '@/application/dtos/scenario-input'
+import type { PreparedScenario } from '@/application/scenario/prepare-scenario'
+import { normalizeStoredScenarioInput } from '@/application/scenario/normalize-scenario-input'
 import type { WorkloadOverviewDto } from '@/application/dtos/scenario-overview'
 import { required } from '@/application/scenario/required'
 import { deepFreeze } from './deep-freeze'
+import { compareText } from './canonical-json'
 
 /**
  * 보고서 읽기 모델을 JSON 결과 문서로 옮긴다. 금액은 보고서와 같은 표시 통화이며, 산정하지 못한 금액은 null과
@@ -42,9 +51,8 @@ export function toResultDocument(report: ReportDto, scenario: ScenarioInput): Re
       overview.options.find((option) => option.optionId === optionId),
       `options.${optionId}`,
     ).name
-  return deepFreeze({
+  const document = {
     format: RESULT_DOCUMENT_FORMAT,
-    version: RESULT_DOCUMENT_VERSION,
     record: {
       runId: record.runId,
       inputHash: record.inputHash,
@@ -59,7 +67,13 @@ export function toResultDocument(report: ReportDto, scenario: ScenarioInput): Re
       display: currency.display,
       exchangeRate: currency.exchangeRate ?? null,
     },
-    scenario: JSON.parse(JSON.stringify(scenario)) as ScenarioInput,
+    scenario: JSON.parse(
+      JSON.stringify(
+        scenarioSchemaVersionOf(scenario) === DECISION_SCENARIO_SCHEMA_VERSION
+          ? normalizeStoredScenarioInput(scenario)
+          : scenario,
+      ),
+    ) as ScenarioInput,
     workloadSet: { id: overview.workloadSet.id, name: overview.workloadSet.name },
     periods: overview.periods.map(({ periodId, label, months, employees }) => ({
       periodId,
@@ -96,7 +110,106 @@ export function toResultDocument(report: ReportDto, scenario: ScenarioInput): Re
       detail,
       refs: [...refs],
     })),
-  })
+  } as const
+  return deepFreeze(
+    scenarioSchemaVersionOf(scenario) === DECISION_SCENARIO_SCHEMA_VERSION
+      ? {
+          ...document,
+          version: DECISION_RESULT_DOCUMENT_VERSION,
+          decisionEvidence: required(report.decisionEvidence, 'decisionEvidence'),
+        }
+      : { ...document, version: RESULT_DOCUMENT_VERSION },
+  )
+}
+
+/** 표시된 조합의 실제 비용 근거를 옮긴다. 가격을 다시 조회하거나 재평가하지 않는다. */
+export function toResultDecisionEvidence(
+  prepared: PreparedScenario,
+  report: ReportDto,
+): ResultDecisionEvidenceDto {
+  const options = new Map(prepared.model.options.map((row) => [row.id, row]))
+  const sources = new Map(prepared.release.options.map((row) => [row.id, row]))
+  const selections = [
+    ['selected', report.mix.selected],
+    ['baseline', report.mix.baseline],
+  ] as const
+  return {
+    apiOptions: (prepared.model.input.apiOptions ?? [])
+      .toSorted((left, right) => compareText(left.id, right.id))
+      .map((row) => ({
+        optionId: row.id,
+        modelId: row.modelId,
+        sourceOptionId: row.sourceOptionId,
+        modelRevisionId:
+          prepared.release.modelRevisions?.find((item) => item.modelId === row.modelId)
+            ?.modelRevisionId ?? null,
+      })),
+    priceApplications: selections.flatMap(([selection, mix]) =>
+      mix.periods.flatMap((period) =>
+        period.options.flatMap((item) => {
+          const option = options.get(item.optionId)
+          if (option?.kind !== 'api') return []
+          const sourceOptionId = option.sourceOptionId ?? option.id
+          const source = sources.get(sourceOptionId)
+          return item.directCosts.map((direct) => {
+            const priceIds = new Set(
+              direct.evidence.inputs
+                .filter((row) => row.name === 'priceRevisionId')
+                .map((row) => row.value),
+            )
+            return {
+              selection,
+              periodId: period.periodId,
+              workloadId: direct.workloadId,
+              optionId: option.id,
+              sourceOptionId,
+              resolvedPrices:
+                option.priceSelection?.revisions.filter((row) => priceIds.has(row.id)) ?? [],
+              staticPriceReferences:
+                source?.kind === 'api' ? (source.priceReferences ?? null) : null,
+              evidence: direct.evidence,
+              costStatus: direct.cost.status,
+            }
+          })
+        }),
+      ),
+    ),
+    processingBranches: selections.flatMap(([selection, mix]) =>
+      mix.periods.flatMap((period) =>
+        period.options.flatMap((item) =>
+          item.workloadIds.map((workloadId) => {
+            const demand = required(
+              prepared.model.demands.find(
+                (row) => row.workloadId === workloadId && row.periodId === period.periodId,
+              ),
+              `demands.${workloadId}.${period.periodId}`,
+            )
+            const option = options.get(item.optionId)
+            const source = sources.get(
+              option?.kind === 'api' ? (option.sourceOptionId ?? option.id) : item.optionId,
+            )
+            return {
+              selection,
+              periodId: period.periodId,
+              workloadId,
+              optionId: item.optionId,
+              modelId:
+                option?.kind === 'api'
+                  ? (option.modelId ??
+                    option.priceSelection?.query.modelId ??
+                    (source?.kind === 'api' ? (source.priceReferences?.modelId ?? null) : null))
+                  : null,
+              monthlyInputTokens: demand.result.monthly.input.toString(),
+              monthlyOutputTokens: demand.result.monthly.output.toString(),
+            }
+          }),
+        ),
+      ),
+    ),
+    adoptedImprovements:
+      normalizeStoredScenarioInput(prepared.model.input).adoptedImprovements ?? null,
+    modelPerformance: [],
+  }
 }
 
 /** 선택 칸과 기준안 칸은 입력 검사에서 업무 조건을 충족한 칸이므로 항상 금액이 있다. */

@@ -65,15 +65,17 @@ describe('HTTP 기준정보 저장소(3-2)', () => {
     const modelAliases = [
       { modelId: workbookCatalog.models[0]!.id, providerModelId: 'provider/new-model-preview' },
     ]
-    const manifest = { schemaVersion: 2 }
+    const manifest = { schemaVersion: 2, modelRevisionIds: [] }
     const original = await releaseData()
     const body = await releaseData({
       modelAliases,
+      modelRevisions: [],
       manifest,
       contentHashes: {
         ...original.contentHashes,
         manifest: await hashOf(manifest),
         modelAliases: await hashOf(modelAliases),
+        modelRevisions: await hashOf([]),
       },
     })
     const repository = (data: unknown) =>
@@ -102,6 +104,44 @@ describe('HTTP 기준정보 저장소(3-2)', () => {
       ),
     ).toBe('REFERENCE_DATA_INVALID')
   })
+  it('모델 개정 표시는 manifest의 ID와 payload 해시가 모두 맞을 때만 읽는다', async () => {
+    const modelRevisionId = '00000000-0000-4000-8000-000000000777'
+    const modelRevisions = [{ modelId: workbookCatalog.models[0]!.id, modelRevisionId }]
+    const manifest = { schemaVersion: 2, modelRevisionIds: [modelRevisionId] }
+    const original = await releaseData()
+    const body = await releaseData({
+      manifest,
+      modelAliases: [],
+      modelRevisions,
+      contentHashes: {
+        ...original.contentHashes,
+        manifest: await hashOf(manifest),
+        modelAliases: await hashOf([]),
+        modelRevisions: await hashOf(modelRevisions),
+      },
+    })
+    const repository = (data: unknown) =>
+      new HttpReferenceData({
+        fetchJson: fetcher({ [`/api/catalog/releases/${WORKBOOK}/data`]: ok(data) }).fetchJson,
+        hasher,
+      })
+    const release = await repository(body).getRelease(WORKBOOK)
+    expect(release.modelRevisions).toEqual(modelRevisions)
+    expect(Object.isFrozen(release.modelRevisions)).toBe(true)
+    expect(Object.isFrozen(release.modelRevisions![0])).toBe(true)
+    for (const invalid of [
+      { ...body, modelRevisions: [] },
+      {
+        ...body,
+        modelRevisions: [
+          { ...modelRevisions[0]!, modelRevisionId: '00000000-0000-4000-8000-000000000778' },
+        ],
+      },
+      { ...body, contentHashes: { ...body.contentHashes, modelRevisions: 'f'.repeat(64) } },
+    ])
+      expect(await codeOf(repository(invalid).getRelease(WORKBOOK))).toBe('REFERENCE_DATA_INVALID')
+  })
+
   it('P2의 원문을 검증해 번들과 같은 릴리스·모델 목록을 만들고, 같은 버전은 한 번만 조회한다', async () => {
     // Arrange
     const { calls, fetchJson } = fetcher({

@@ -1,5 +1,5 @@
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
-import { ENGINE_VERSION } from '@/application/engine-version'
+import { DECISION_ENGINE_VERSION, engineVersionOf } from '@/application/engine-version'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { toResultDocument } from '@/application/mappers/result-document'
 import type { Hasher } from '@/application/ports/hasher'
@@ -119,7 +119,7 @@ export class CalculateRevision {
       revisionId: request.revisionId,
       calculationKey: prepared?.record.runId ?? null,
       manifest,
-      engineVersion: prepared?.record.engineVersion ?? ENGINE_VERSION,
+      engineVersion: prepared?.record.engineVersion ?? engineVersionOf(request.input),
       engineArtifactHash: manifest.engineArtifactHash,
       catalogReleaseId: request.input.releaseId,
       inputHash,
@@ -145,7 +145,7 @@ function manifestOf(
     contractReleaseId: request.references?.contractReleaseId ?? null,
     resolvedReferenceRevisionIds:
       metadata === null ? [] : [`release:${releaseId}@${metadata.contentHash}`],
-    engineVersion: prepared?.record.engineVersion ?? ENGINE_VERSION,
+    engineVersion: prepared?.record.engineVersion ?? engineVersionOf(request.input),
     engineArtifactHash: commitSha?.trim() || 'development',
     exchangeRateRevisionId:
       prepared?.conversion === undefined || prepared === null
@@ -154,7 +154,11 @@ function manifestOf(
           (request.input.exchangeRate === undefined
             ? `release:${releaseId}#${prepared.conversion.rate.to}`
             : 'user-input')),
-    valuationDate: prepared?.record.priceAsOf ?? 'unavailable',
+    valuationDate:
+      engineVersionOf(request.input) === DECISION_ENGINE_VERSION &&
+      request.input.references !== undefined
+        ? request.input.references.valuationDate
+        : (prepared?.record.priceAsOf ?? 'unavailable'),
     projectionPolicy: 'constant_at_valuation',
     inputHash: prepared?.record.inputHash ?? null,
   }

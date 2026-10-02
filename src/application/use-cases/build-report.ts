@@ -1,8 +1,10 @@
 import type { ReportDto, ResultCurrencyDto } from '@/application/dtos/report'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { DECISION_ENGINE_VERSION } from '@/application/engine-version'
 import type { Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
 import { toResultHardwareOptions } from '@/application/mappers/result-hardware'
+import { toResultDecisionEvidence } from '@/application/mappers/result-document'
 import {
   prepareScenario,
   runUseCase,
@@ -35,13 +37,19 @@ export function reportOf(prepared: PreparedScenario): ReportDto {
   const overview = toScenarioOverview(prepared)
   const summary = composeSummary(prepared)
   const hardware = toResultHardwareOptions(overview, summary)
-  return deepFreeze({
+  const report: ReportDto = {
     record: prepared.record,
     currency: currencyOf(prepared),
     overview,
     summary,
     mix: buildMixView(prepared),
     ...(hardware === undefined ? {} : { hardware }),
+  }
+  return deepFreeze({
+    ...report,
+    ...(prepared.record.engineVersion === DECISION_ENGINE_VERSION
+      ? { decisionEvidence: toResultDecisionEvidence(prepared, report) }
+      : {}),
   })
 }
 

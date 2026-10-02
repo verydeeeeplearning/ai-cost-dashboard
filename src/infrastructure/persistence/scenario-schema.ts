@@ -68,7 +68,7 @@ const periodValues = z.record(identifier, decimalText)
 const experimentWorkloads = { enabled: z.boolean(), workloadIds: z.array(identifier).max(100) }
 
 /** 최적화 실험 설정이다. 켠 실험의 값은 유스케이스가 필드 경로와 함께 검사한다. */
-const experimentsSchema = z.strictObject({
+export const experimentsSchema = z.strictObject({
   modelRouting: z
     .strictObject({
       ...experimentWorkloads,

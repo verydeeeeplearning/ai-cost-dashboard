@@ -1,86 +1,13 @@
+import { input, releaseWithPrices, price, query } from '../../../support/concrete-api'
 import { describe, expect, it } from 'vitest'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { buildScenarioModel, releaseOptionsAt } from '@/application/scenario/scenario-model'
 import { evaluateMix } from '@/application/scenario/mix-evaluation'
 import { validateScenarioFields } from '@/application/scenario/scenario-validation'
 import { createApiOption } from '@/domain/entities/deployment-option'
 import { calculateApiOptionCost } from '@/domain/services/api-cost'
 import { tokenVolume } from '@/domain/value-objects/token-volume'
-import type { PriceRevision } from '@/domain/platform/catalog/price-revision'
 import { apiOptionProps } from '../../../support/builders'
-import { syntheticRelease, syntheticScenario } from '../../../support/application'
-import { priceRevisionInput } from '../../../support/price-revision'
 import { d } from '../../../support/values'
-
-const query = {
-  scope: { kind: 'public' as const },
-  modelId: 'alpha',
-  optionId: 'api-balanced',
-  provider: 'OpenAI',
-  channel: 'native_api',
-  region: null,
-  valuationDate: '2026-10-02',
-}
-const price = (
-  id: string,
-  provider: string,
-  dimension: PriceRevision['dimension'],
-  rate: string,
-  conditions: PriceRevision['conditions'] = {},
-) =>
-  priceRevisionInput({
-    ...query,
-    id,
-    provider,
-    dimension,
-    rate,
-    unitQuantity: '1000000',
-    conditions,
-  })
-function releaseWithPrices(
-  revisions = [
-    price('base-input', 'OpenAI', 'input_token', '1'),
-    price('base-output', 'OpenAI', 'output_token', '2'),
-    price('groq-input', 'Groq', 'input_token', '0.05'),
-    price('groq-output', 'Groq', 'output_token', '0.2'),
-  ],
-) {
-  const release = syntheticRelease()
-  return {
-    ...release,
-    options: release.options.map((row) =>
-      row.kind === 'api' && row.id === 'api-balanced'
-        ? { ...row, priceSelection: { query, revisions } }
-        : row,
-    ),
-  }
-}
-function input(overrides: Partial<ScenarioInput> = {}): ScenarioInput {
-  return syntheticScenario({
-    schemaVersion: 6,
-    apiOptions: [{ id: 'api-alpha-groq', modelId: 'alpha', sourceOptionId: 'api-balanced' }],
-    selection: {
-      ...syntheticScenario().selection,
-      chat: 'api-alpha-groq',
-      analysis: 'api-balanced',
-    },
-    baselineSelection: {
-      ...syntheticScenario().selection,
-      chat: 'api-balanced',
-      analysis: 'api-balanced',
-    },
-    references: {
-      publicReleaseId: 'synthetic-release',
-      contractReleaseId: null,
-      contractPolicy: 'public_only',
-      valuationDate: '2026-10-02',
-      exchangeRateRevisionId: null,
-      throughputSelections: [],
-      vendorPriceSelections: [{ optionId: 'api-alpha-groq', priceRevisionId: 'groq-input' }],
-    },
-    ...overrides,
-  })
-}
 
 describe('구체 API 대안과 원래 가격 소유자의 결합', () => {
   it('업무 A만 개별 가격으로 바꾸고 업무 B·기준 조합·원본 가격 ID는 유지한다', () => {
@@ -188,6 +115,10 @@ describe('구체 API 대안과 원래 가격 소유자의 결합', () => {
     ).toMatchObject({ modelId: 'alpha', sourceOptionId: 'api-balanced' })
     const datedInput = input({
       references: { ...input().references!, valuationDate: '2026-10-03' },
+    })
+    const datedModel = buildScenarioModel(datedInput, release)
+    expect(datedModel.options.find((row) => row.id === 'api-balanced')).toMatchObject({
+      priceSelection: { query: { valuationDate: '2026-10-03' } },
     })
     expect(
       buildScenarioModel(datedInput, release).options.find((row) => row.id === 'api-alpha-groq'),

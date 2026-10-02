@@ -1,4 +1,6 @@
 import { sql } from 'drizzle-orm'
+import { parseResultDocument } from '@/infrastructure/persistence/result-document-schema'
+import { PlatformError } from '@/application/platform/platform-errors'
 import type {
   RunInsert,
   RunRepository,
@@ -41,7 +43,7 @@ function toRun(row: RunRow): StoredRun {
     calculationKey: row.calculation_key,
     status: row.status,
     completeness: row.completeness,
-    resultDocument: row.result_document,
+    resultDocument: validatedDocument(row),
     createdAt: new Date(row.created_at),
     manifest: row.manifest,
     engineVersion: row.engine_version,
@@ -58,6 +60,20 @@ function toRun(row: RunRow): StoredRun {
     requestedBy: row.requested_by,
     requestId: row.request_id,
   }
+}
+
+/** 결과 원문과 실행 행의 버전·엔진·계산 키를 함께 검사한다. */
+function validatedDocument(row: RunRow) {
+  if (row.result_document === null) return null
+  const document = parseResultDocument(row.result_document)
+  if (
+    document.version !== row.result_schema_version ||
+    document.record.engineVersion !== row.engine_version ||
+    document.record.inputHash !== row.input_hash ||
+    document.record.runId !== row.calculation_key
+  )
+    throw new PlatformError('INTEGRITY_VIOLATION', '결과 문서와 실행 기록이 다르다.')
+  return document
 }
 
 export class DrizzleRunRepository implements RunRepository {

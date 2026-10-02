@@ -16,6 +16,19 @@ import { WithdrawCatalogRelease } from '@/application/platform/use-cases/publica
 import type { Actor } from '@/domain/platform/access/authorize'
 import { warningKeyOf } from '@/domain/platform/publication/change-set'
 import { DbCatalogPublicationRepository } from '@/infrastructure/db/repositories/db-catalog-publication-repository'
+import { DbReferenceDataRepository } from '@/infrastructure/db/repositories/db-reference-data-repository'
+import { HttpReferenceData } from '@/infrastructure/reference-data/http-reference-data'
+import { CreateProject } from '@/application/platform/use-cases/projects/create-project'
+import { CreateScenario } from '@/application/platform/use-cases/scenarios/create-scenario'
+import { RunCalculation } from '@/application/platform/use-cases/calculations/run-calculation'
+import { RevisionWriter } from '@/application/platform/revision-writer'
+import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-input-parser'
+import { DrizzleRunRepository } from '@/infrastructure/db/repositories/run-repository'
+import { BuildReport } from '@/application/use-cases/build-report'
+import { toResultDocument } from '@/application/mappers/result-document'
+import { canonicalJson } from '@/application/mappers/canonical-json'
+import { valueOrThrow } from '@/application/errors'
+import { PARITY_SCENARIOS } from '../../support/scenarios'
 import { DbReleaseDocumentSource } from '@/infrastructure/db/repositories/release-document-source'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import {
@@ -217,6 +230,83 @@ describe('가격 발행과 철회(UC11~UC12)', () => {
       (await new DbCatalogPublicationRepository(fixture.database.db).readData(BASE)).manifest
         .schemaVersion,
     ).toBe(1)
+  })
+
+  it('새 모델의 구체 가격은 HTTP·DB·개정 저장에서 모델 개정·엔진 2·결과 2를 보존한다', async () => {
+    const result = await publish(await approvedChangeSet(await modelChanges()))
+    const referenceData = new DbReferenceDataRepository(fixture.database.db)
+    const data = await new DbCatalogPublicationRepository(fixture.database.db).readData(
+      result.releaseId,
+    )
+    const modelRevisionId = (data.manifest.modelRevisionIds as string[])[0]!
+    expect(data.modelRevisions).toEqual([{ modelId: 'new-model', modelRevisionId }])
+    const http = new HttpReferenceData({
+      hasher: new Sha256Hasher(),
+      fetchJson: async () => ({ status: 200, body: { releaseId: result.releaseId, ...data } }),
+    })
+    const base = { ...PARITY_SCENARIOS[0]![1], releaseId: result.releaseId }
+    const workloadId = base.workloads.find((row) => row.requiredTier !== 'flagship')!.workloadId
+    const scenario = {
+      ...base,
+      schemaVersion: 6 as const,
+      apiOptions: [
+        { id: 'calculation-new-model', modelId: 'new-model', sourceOptionId: 'new-api' },
+      ],
+      selection: { ...base.selection, [workloadId]: 'calculation-new-model' },
+    }
+    const document = async (repository: typeof referenceData | typeof http) =>
+      toResultDocument(
+        valueOrThrow(
+          await new BuildReport({ referenceData: repository, hasher: new Sha256Hasher() }).execute(
+            scenario,
+          ),
+        ),
+        scenario,
+      )
+    const browserDocument = await document(http)
+    expect(canonicalJson(await document(referenceData))).toBe(canonicalJson(browserDocument))
+    expect(browserDocument).toMatchObject({
+      version: 2,
+      record: { engineVersion: '2.0.0' },
+      decisionEvidence: { apiOptions: [{ modelRevisionId }] },
+    })
+    const dependencies = fixture.deps()
+    const project = await new CreateProject(dependencies).execute(changeSetContext(), {
+      organizationId: PUBLISHER.memberships[0]!.organizationId,
+      name: '새 모델 검토',
+      defaultCurrency: 'USD',
+    })
+    const saved = await new CreateScenario({
+      ...dependencies,
+      writer: new RevisionWriter({
+        ...dependencies,
+        parser: new ScenarioInputParserAdapter(),
+        timer: { nowMs: () => 0 },
+      }),
+    }).execute(changeSetContext(), project.id, { name: '구체 모델 적용', input: scenario })
+    const run = await new DrizzleRunRepository(fixture.database.db).findInOrganizations(
+      saved.run.id,
+      [project.organizationId],
+    )
+    expect(run).toMatchObject({
+      engineVersion: '2.0.0',
+      resultSchemaVersion: 2,
+      status: 'completed',
+    })
+    expect(run!.resultDocument).toEqual(browserDocument)
+    const runner = new RunCalculation({ ...dependencies, timer: { nowMs: () => 0 } })
+    expect(
+      await runner.execute(changeSetContext(), {
+        scenarioRevisionId: saved.revision.id,
+        engineVersion: '2.0.0',
+      }),
+    ).toMatchObject({ reused: true, run: { id: saved.run.id } })
+    await expect(
+      runner.execute(changeSetContext(), {
+        scenarioRevisionId: saved.revision.id,
+        engineVersion: '1.3.0',
+      }),
+    ).rejects.toMatchObject({ code: 'ENGINE_VERSION_UNAVAILABLE' })
   })
 
   it('모델 목록 저장이 실패하면 새 모델·대응·가격·포인터·감사가 모두 롤백된다', async () => {

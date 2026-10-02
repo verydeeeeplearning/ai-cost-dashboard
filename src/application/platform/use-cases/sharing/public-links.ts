@@ -1,5 +1,4 @@
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
-import type { ResultDocumentDto } from '@/application/dtos/result-document'
 import type { IdGenerator } from '@/application/ports/id-generator'
 import type { Hasher } from '@/application/ports/hasher'
 import type {
@@ -238,7 +237,7 @@ export class ViewSharedRevision {
               completeness: run.completeness,
               engineVersion: run.engineVersion,
               manifest,
-              resultDocument: run.resultDocument as ResultDocumentDto | null,
+              resultDocument: run.resultDocument,
               resultHash: run.resultHash,
               createdAt: run.createdAt.toISOString(),
             }

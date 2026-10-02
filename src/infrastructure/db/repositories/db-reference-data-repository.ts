@@ -18,6 +18,7 @@ type ReleaseParser = (raw: unknown) => ReferenceRelease
 interface ReleaseRow {
   readonly content: unknown
   readonly content_hash: string
+  readonly identity_version: string | null
 }
 
 interface SummaryRow {
@@ -43,7 +44,8 @@ export class DbReferenceDataRepository implements ReferenceDataRepository {
 
   async getRelease(releaseId: string): Promise<ReferenceRelease> {
     const result = await this.database.execute(sql`
-      select r.content, r.content_hash
+      select r.content, r.content_hash,
+        (select m.manifest->>'schemaVersion' from catalog_release_manifests m where m.release_id=r.id) as identity_version
         from reference_releases r
        where r.id = ${releaseId} and r.status = 'published' and ${catalogScopeFilter(this.context, 'r')}
     `)
@@ -51,19 +53,24 @@ export class DbReferenceDataRepository implements ReferenceDataRepository {
     if (row === undefined) {
       throw new ApplicationError('RELEASE_NOT_FOUND', `기준정보 릴리스가 없다: ${releaseId}`)
     }
-    if (
-      row.content !== null &&
-      typeof row.content === 'object' &&
-      'schemaVersion' in row.content &&
-      row.content.schemaVersion === 3
-    )
-      await this.publications.readData(releaseId)
+    const published =
+      (row.content !== null &&
+        typeof row.content === 'object' &&
+        'schemaVersion' in row.content &&
+        row.content.schemaVersion === 3) ||
+      row.identity_version === '2'
+        ? await this.publications.readData(releaseId)
+        : null
     const key = catalogScopeKey(this.context) + ':' + releaseId + ':' + row.content_hash
     const cached = this.parsedByHash.get(key)
     if (cached !== undefined) {
       return cached
     }
-    const release = this.parse(row.content)
+    const parsed = this.parse(row.content)
+    const release =
+      published?.modelRevisions === undefined
+        ? parsed
+        : Object.freeze({ ...parsed, modelRevisions: published.modelRevisions })
     if (release.releaseId !== releaseId) {
       throw new ApplicationError('REFERENCE_DATA_INVALID', '저장한 릴리스 ID와 원문의 ID가 다르다.')
     }

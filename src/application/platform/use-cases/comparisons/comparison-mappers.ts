@@ -1,4 +1,5 @@
-import type { ResultCostDto, ResultDocumentDto } from '@/application/dtos/result-document'
+import type { ResultCostDto } from '@/application/dtos/result-document'
+import { completedDocument } from '../calculations/calculation-context'
 import { toCostValueDto, toRatioDto } from '@/application/mappers/domain-dto'
 import { costOf } from '@/application/mappers/result-document'
 import type {
@@ -90,7 +91,7 @@ export function runAmountsOf(run: StoredRun, currency: string): RunAmounts {
 
 /** 결과 문서의 업무별 선택 대안과 누적 금액이다. */
 export function workloadAmountsOf(run: StoredRun, currency: string): WorkloadAmount[] {
-  const document = run.resultDocument as ResultDocumentDto
+  const document = completedDocument(run)
   return document.workloads.map((workload) => ({
     workloadId: workload.workloadId,
     optionId: workload.optionId,

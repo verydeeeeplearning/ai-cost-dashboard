@@ -7,7 +7,7 @@ import { Client } from 'pg'
 import { PGlite } from '@electric-sql/pglite'
 import { z } from 'zod'
 import { canonicalJson } from '@/application/mappers/canonical-json'
-import type { ResultDocumentDto } from '@/application/dtos/result-document'
+import { parseResultDocument } from '@/infrastructure/persistence/result-document-schema'
 import { resultHashOf } from '@/application/platform/calculation/result-hash'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { parsePlatformConfig } from '@/infrastructure/config/platform-config'
@@ -269,7 +269,7 @@ export async function restoreBackup(file: Buffer, passphrase: string): Promise<B
     const hasher = new Sha256Hasher()
     for (const run of runs.rows) {
       if (
-        (await resultHashOf(run.result_document as ResultDocumentDto, hasher)) !== run.result_hash
+        (await resultHashOf(parseResultDocument(run.result_document), hasher)) !== run.result_hash
       )
         throw new Error('복원한 계산 결과 해시가 다르다.')
     }

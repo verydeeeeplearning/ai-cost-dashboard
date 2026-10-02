@@ -1,10 +1,6 @@
 import type { CalculationRecordDto } from '@/application/dtos/common'
-import {
-  DECISION_SCENARIO_SCHEMA_VERSION,
-  scenarioSchemaVersionOf,
-  type ScenarioInput,
-} from '@/application/dtos/scenario-input'
-import { ENGINE_VERSION } from '@/application/engine-version'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { engineVersionOf } from '@/application/engine-version'
 import {
   ApplicationError,
   failure,
@@ -75,7 +71,10 @@ export async function prepareScenario(
   dependencies: ScenarioDependencies,
   options: PrepareOptions = {},
 ): Promise<PreparedScenario> {
-  if (scenarioSchemaVersionOf(input) === DECISION_SCENARIO_SCHEMA_VERSION)
+  if (
+    Object.values(input.adoptedImprovements ?? {}).some((rule) => rule?.enabled === true) ||
+    (input.references?.modelPerformanceSelections?.length ?? 0) > 0
+  )
     rejectIssues([
       {
         path: 'schemaVersion',
@@ -98,9 +97,10 @@ export async function prepareScenario(
     conversion,
     options.extraInput?.(release) ?? null,
   )
+  const engineVersion = engineVersionOf(input)
   const inputHash = await dependencies.hasher.sha256Hex(
     canonicalJson({
-      engineVersion: ENGINE_VERSION,
+      engineVersion,
       releaseId: release.releaseId,
       ...assumptions,
     }),
@@ -111,7 +111,7 @@ export async function prepareScenario(
     releaseTitle: release.title,
     priceAsOf: release.priceAsOf,
     verification: release.verification,
-    engineVersion: ENGINE_VERSION,
+    engineVersion,
     inputHash,
     ...(conversion === undefined ? {} : { conversion: toEvidenceDto(conversion.evidence) }),
   }

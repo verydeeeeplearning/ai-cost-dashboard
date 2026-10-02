@@ -2,7 +2,10 @@ import type { CalculationRecordDto } from '@/application/dtos/common'
 import type { DecisionSummaryDto } from '@/application/dtos/decision-summary'
 import type { MixViewDto } from '@/application/dtos/mix-view'
 import type { ResultCurrencyDto } from '@/application/dtos/result-currency'
-import type { ResultHardwareOptionDto } from '@/application/dtos/result-document'
+import type {
+  ResultDecisionEvidenceDto,
+  ResultHardwareOptionDto,
+} from '@/application/dtos/result-document'
 import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
 
 // 결과 통화와 적용 환율은 JSON 결과 문서도 사용하므로, 별도 모듈에 두고, 기존 가져오기 경로를 유지한다.
@@ -23,4 +26,5 @@ export interface ReportDto {
    * 표시한다. 하드웨어 대안이 없으면, 없다.
    */
   readonly hardware?: readonly ResultHardwareOptionDto[]
+  readonly decisionEvidence?: ResultDecisionEvidenceDto
 }

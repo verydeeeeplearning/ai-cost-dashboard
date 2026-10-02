@@ -3,7 +3,7 @@ import {
   scopedReferenceData,
 } from '@/application/platform/calculation/resolve-calculation-references'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
-import { ENGINE_VERSION } from '@/application/engine-version'
+import { engineVersionOf } from '@/application/engine-version'
 import type { Hasher } from '@/application/ports/hasher'
 import type { IdGenerator } from '@/application/ports/id-generator'
 import {
@@ -57,7 +57,8 @@ export class RunCalculation {
           'calculation.run',
           true,
         )
-        if (request.engineVersion !== undefined && request.engineVersion !== ENGINE_VERSION)
+        const input = revision.input as ScenarioInput
+        if (request.engineVersion !== undefined && request.engineVersion !== engineVersionOf(input))
           throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
         if (request.releaseId !== undefined && request.releaseId !== revision.referenceReleaseId)
           throw new PlatformError(
@@ -67,7 +68,6 @@ export class RunCalculation {
           )
         const usage = await tx.usage.lockForUpdate(revision.organizationId)
         if (usage === null) throw new PlatformError('INTEGRITY_VIOLATION')
-        const input = revision.input as ScenarioInput
         // 저장한 개정본의 참조를 같은 ID로 다시 해석한다. 철회한 버전도 과거 입력의 재계산에는 사용할 수 있다.
         const references =
           tx.releaseReferences === undefined

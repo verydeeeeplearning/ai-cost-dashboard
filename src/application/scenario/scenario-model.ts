@@ -1,4 +1,9 @@
 import { USER_INPUT_SOURCE } from '@/application/dtos/common'
+import { compareText } from '@/application/mappers/canonical-json'
+import {
+  DECISION_SCENARIO_SCHEMA_VERSION,
+  scenarioSchemaVersionOf,
+} from '@/application/dtos/scenario-input'
 import type {
   ApiOptionInput,
   HardwareOptionHosting,
@@ -250,6 +255,10 @@ export function buildScenarioModel(
   const demand = buildScenarioDemand(input, release, options)
   const throughput = throughputOf(input, release, options)
   const apiOptions = concreteApiOptionsOf(input, release)
+  const valuationDate =
+    scenarioSchemaVersionOf(input) === DECISION_SCENARIO_SCHEMA_VERSION
+      ? input.references?.valuationDate
+      : undefined
   const model: ScenarioModel = {
     release,
     input,
@@ -257,7 +266,14 @@ export function buildScenarioModel(
     throughput,
     options: Object.freeze([
       ...release.options.map((template) =>
-        optionOf(template, release, input.pricingCondition, throughput, vendorPricesOf(input)),
+        optionOf(
+          template,
+          release,
+          input.pricingCondition,
+          throughput,
+          vendorPricesOf(input),
+          valuationDate,
+        ),
       ),
       ...apiOptions,
       ...hardwareOptionsOf(input.hardwareOptions ?? [], {
@@ -288,9 +304,20 @@ export function releaseOptionsAt(
 ): readonly DeploymentOption[] {
   const throughput = throughputOf(input, release, {})
   const apiOptions = concreteApiOptionsOf(input, release)
+  const valuationDate =
+    scenarioSchemaVersionOf(input) === DECISION_SCENARIO_SCHEMA_VERSION
+      ? input.references?.valuationDate
+      : undefined
   return Object.freeze([
     ...release.options.map((template) =>
-      optionOf(template, release, pricingCondition, throughput, vendorPricesOf(input)),
+      optionOf(
+        template,
+        release,
+        pricingCondition,
+        throughput,
+        vendorPricesOf(input),
+        valuationDate,
+      ),
     ),
     ...apiOptions,
   ])
@@ -301,22 +328,24 @@ function concreteApiOptionsOf(input: ScenarioInput, release: ScopedRelease) {
   const issues = apiOptionIssues(input, release)
   if (issues.length > 0)
     throw new ApplicationError('INVALID_SCENARIO', '구체 API 대안의 근거가 잘못되었다.', issues)
-  return (input.apiOptions ?? []).map((binding) => {
-    const source = required(
-      release.options.find(
-        (option): option is ApiOptionTemplate =>
-          option.kind === 'api' && option.id === binding.sourceOptionId,
-      ),
-      `apiOptions.${binding.id}.sourceOptionId`,
-    )
-    return apiOptionOf(
-      source,
-      release,
-      vendorPricesOf(input),
-      binding,
-      input.references?.valuationDate,
-    )
-  })
+  return (input.apiOptions ?? [])
+    .toSorted((left, right) => compareText(left.id, right.id))
+    .map((binding) => {
+      const source = required(
+        release.options.find(
+          (option): option is ApiOptionTemplate =>
+            option.kind === 'api' && option.id === binding.sourceOptionId,
+        ),
+        `apiOptions.${binding.id}.sourceOptionId`,
+      )
+      return apiOptionOf(
+        source,
+        release,
+        vendorPricesOf(input),
+        binding,
+        input.references?.valuationDate,
+      )
+    })
 }
 
 interface HardwareContext {
@@ -788,21 +817,27 @@ function optionOf(
   pricingCondition: RentalPricingCondition,
   throughput: ScenarioThroughput,
   vendorPrices: readonly VendorPriceSelectionInput[],
+  valuationDate?: string,
 ): DeploymentOption {
-  if (template.kind === 'api') return apiOptionOf(template, release, vendorPrices)
+  if (template.kind === 'api')
+    return apiOptionOf(template, release, vendorPrices, undefined, valuationDate)
   const base = optionBaseOf(template, release)
+  const priceSelection =
+    template.priceSelection === undefined
+      ? undefined
+      : withVendorPrice(template.priceSelection, template.id, [], valuationDate)
   if (template.kind === 'seat') {
     return createSeatOption({
       ...base,
       subscription: subscriptionOf(template, pricingCondition),
-      ...(template.priceSelection === undefined ? {} : { priceSelection: template.priceSelection }),
+      ...(priceSelection === undefined ? {} : { priceSelection }),
     })
   }
   const { curve } = throughput
   return createGpuOption({
     ...base,
     hosting: template.hosting,
-    ...(template.priceSelection === undefined ? {} : { priceSelection: template.priceSelection }),
+    ...(priceSelection === undefined ? {} : { priceSelection }),
     capacity: {
       headroomFactor: release.gpuSizing.headroomFactor.value,
       ...(release.gpuSizing.headroomFactor.sourceRef === undefined

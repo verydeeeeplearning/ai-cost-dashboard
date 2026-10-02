@@ -94,6 +94,22 @@ export function toScenarioOverview({
             optionOverview(template, option, pricingCondition, pricedIn(model, option)),
           ),
       ),
+      ...(model.input.apiOptions ?? []).map((item) => {
+        const template = required(
+          release.options.find(({ id }) => id === item.sourceOptionId),
+          `apiOptions.${item.id}.sourceOptionId`,
+        )
+        const option = required(
+          model.options.find(({ id }) => id === item.id),
+          `apiOptions.${item.id}`,
+        )
+        return optionOverview(
+          { ...template, id: option.id, name: option.name, model: item.modelId },
+          option,
+          pricingCondition,
+          pricedIn(model, option),
+        )
+      }),
       ...(model.input.hardwareOptions ?? []).map((item) => hardwareOptionOverview(model, item)),
     ],
     throughput: toThroughputDto(model.throughput),

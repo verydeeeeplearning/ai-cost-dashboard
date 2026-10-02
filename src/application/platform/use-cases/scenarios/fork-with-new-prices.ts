@@ -1,4 +1,5 @@
-import { ENGINE_VERSION } from '@/application/engine-version'
+import { engineVersionOf } from '@/application/engine-version'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type {
   PriceRefreshComparisonDto,
   PriceRefreshResultDto,
@@ -82,7 +83,11 @@ export class ForkWithNewPrices {
         ) ?? null
       // 원본 실행을 그대로 비교할 수 없으면, 원본 조건의 현재 엔진 실행을 비교 기준으로 만든다.
       const baseline =
-        sourceRun !== null && !requiresEngineBaseline(comparisonFactsOf(sourceRun), ENGINE_VERSION)
+        sourceRun !== null &&
+        !requiresEngineBaseline(
+          comparisonFactsOf(sourceRun),
+          engineVersionOf(source.input as ScenarioInput),
+        )
           ? sourceRun
           : await find(
               (

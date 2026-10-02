@@ -1,4 +1,13 @@
 import type { TestDatabase } from './db'
+import { valueOrThrow } from '@/application/errors'
+import { toResultDocument } from '@/application/mappers/result-document'
+import { BuildReport } from '@/application/use-cases/build-report'
+import {
+  FakeHasher,
+  FakeReferenceDataRepository,
+  syntheticRelease,
+  syntheticScenario,
+} from './application'
 import { ORG_ID, SECOND_ORG_ID, USER_ID, seedPlatformIdentity } from './platform-db'
 
 export const PROJECT_ID = '00000000-0000-4000-8000-000000000401'
@@ -55,6 +64,33 @@ export async function insertRun(
   calculationKey = 'run-aaaaaaaaaaaaaaaa',
 ): Promise<void> {
   const completed = status === 'completed'
+  const report = completed
+    ? valueOrThrow(
+        await new BuildReport({
+          referenceData: new FakeReferenceDataRepository(
+            syntheticRelease({ releaseId: 'release-one' }),
+          ),
+          hasher: new FakeHasher(),
+        }).execute(syntheticScenario({ releaseId: 'release-one' })),
+      )
+    : null
+  const original =
+    report === null
+      ? null
+      : toResultDocument(report, syntheticScenario({ releaseId: 'release-one' }))
+  const document =
+    original === null
+      ? null
+      : {
+          ...original,
+          record: {
+            ...original.record,
+            runId: calculationKey,
+            inputHash: 'c'.repeat(64),
+            engineVersion: '1.1.0',
+          },
+        }
+  const json = document === null ? null : JSON.stringify(document)
   await database.client.query(
     `insert into calculation_runs
       (id, organization_id, revision_id, calculation_key, calculation_kind, status, completeness,
@@ -70,12 +106,12 @@ export async function insertRun(
       REVISION_ID,
       status,
       completed ? 'complete' : null,
-      completed ? '{}' : null,
+      json,
       completed ? 1 : null,
       completed ? 'd'.repeat(64) : null,
       completed ? '{}' : null,
       completed ? '{}' : null,
-      completed ? 2 : null,
+      json === null ? null : new TextEncoder().encode(json).byteLength,
       status === 'failed' ? 'CALCULATION_ERROR' : null,
       USER_ID,
       calculationKey,
