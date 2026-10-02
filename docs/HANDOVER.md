@@ -1,24 +1,26 @@
 # AI Cost Dashboard 작업 인수인계
 
+**2026-10-03 최신 작업**: 최신 모델 기반 의사결정 흐름의 DW1~DW6 구현과 DW7 자동 통합·화면·보안 검증을 지정 브랜치 `codex/phase2c-data-integration`에서 마쳤다. 최종 제품 코드·시험 `d0e728e`의 품질 명령 11개, 498개 파일·5,180개 테스트·일반 E2E 249개·플랫폼 E2E 45개·고정 HTTP 2개가 통과했다. 실제 화면 낭독/사용자 인쇄/J01~J03 확인, 실제 AA 키, 운영 반영과 reader/writer 배포 조건은 대기다. 현재 시작점은 [DW 인수인계 4.3절](HANDOFF_decision-workflow.md#43-착수-시-실행할-첫-작업)과 [운영 검토](operations/decision-workflow-release-review.md)다. 아래의 2B·2C·2D 이력과 기존 운영 승인 기록은 보존한다.
+
 **기준 시점**: 2026-09-30(한국 시간). 사용자 승인으로 2C 단계 3의 하위 단계 3-4까지 구현한 코드를 main에 반영했다(c033b64). 반영 범위는 2C 단계 2(수동 수집·검토·승인·발행·철회), 2D 단계 5(변경 등급과 자동 발행), 2C 단계 3의 3-1~3-4(참조 선택, HTTP 기준정보, 버전 선택, 가격 갱신 비교 규칙)이고, 마이그레이션 0008~0010을 포함한다. 현재 작업은 2C 단계 3의 하위 단계 3-5(저장 비교 DB와 API)이며, 다음 에이전트는 3.0절부터 읽는다.
 **작성 배경**: 사용자가 2B 계획의 남은 작업을 다른 에이전트가 이어받는다고 알렸다. 따라서 현재 상태, 남은 작업, 작업 규칙, 환경 정보, 주의 사항을 문서 1개에 정리한다.
 **원본 계획**: 현재 구현은 2C 단계 2 이전에 삽입한 [PLAN_phase2c-hardware-summary.md](plans/PLAN_phase2c-hardware-summary.md)(2C-H, 2026-09-29 승인)를 따른다. 2C의 나머지 범위는 [PLAN_phase2c-data-integration.md](plans/PLAN_phase2c-data-integration.md)를 따르고, 2B 완료·운영 기록은 [PLAN_phase2b-platform.md](plans/PLAN_phase2b-platform.md)를 따른다. 계획 문서와 인수인계 문서의 내용이 다르면, 계획 문서의 Notes & Learnings를 먼저 확인하고, 계획 문서와 인수인계 문서를 함께 수정한다.
 
 ## 1. 먼저 읽을 문서
 
-| 순서 | 문서                                                                 | 확인할 내용                                                                                      |
-| :--: | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-|  1   | `docs/HANDOVER.md`                                                   | 현재 상태, 남은 작업, 사용자 확인이 필요한 작업                                                  |
-|  2   | `AGENTS.md`                                                          | 작업 규칙 요약(TDD, 품질 명령, 문체, 금지 작업)                                                  |
-|  3   | `docs/plans/PLAN_phase2b-platform.md`                                | 'Implementation Phases'의 단계 1 잔여 작업과 단계 2 이후 작업, 'Notes & Learnings'의 단계 1 기록 |
-|  4   | `docs/operations/platform-runbook.md`                                | 마이그레이션 규칙, 로컬 DB, 배포 절차, Neon 연동, 운영 확인 방법                                 |
-|  5   | `docs/plans/PLAN_phase2-roadmap.md`                                  | 2A, 2B, 2C의 범위와 의존 관계                                                                    |
-|  6   | `docs/plans/PLAN_phase2a-wide-dashboard.md`                          | 완료한 2A의 기록과 2B로 넘긴 항목                                                                |
-|  7   | `docs/plans/PLAN_phase2c-data-integration.md`                        | 가격·성능·환율·실적 연동의 상세 초안, 승인할 결정, 2B 운영 완료 조건                             |
-|  8   | `docs/plans/PLAN_phase2c-hardware-summary.md`                        | 현재 진행 중인 2C-H(요약 화면 정리와 GPU 하드웨어 비교)의 결정 D1~D4·H1~H7과 7단계               |
+| 순서 | 문서                                                                 | 확인할 내용                                                                                                    |
+| :--: | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+|  1   | `docs/HANDOVER.md`                                                   | 현재 상태, 남은 작업, 사용자 확인이 필요한 작업                                                                |
+|  2   | `AGENTS.md`                                                          | 작업 규칙 요약(TDD, 품질 명령, 문체, 금지 작업)                                                                |
+|  3   | `docs/plans/PLAN_phase2b-platform.md`                                | 'Implementation Phases'의 단계 1 잔여 작업과 단계 2 이후 작업, 'Notes & Learnings'의 단계 1 기록               |
+|  4   | `docs/operations/platform-runbook.md`                                | 마이그레이션 규칙, 로컬 DB, 배포 절차, Neon 연동, 운영 확인 방법                                               |
+|  5   | `docs/plans/PLAN_phase2-roadmap.md`                                  | 2A, 2B, 2C의 범위와 의존 관계                                                                                  |
+|  6   | `docs/plans/PLAN_phase2a-wide-dashboard.md`                          | 완료한 2A의 기록과 2B로 넘긴 항목                                                                              |
+|  7   | `docs/plans/PLAN_phase2c-data-integration.md`                        | 가격·성능·환율·실적 연동의 상세 초안, 승인할 결정, 2B 운영 완료 조건                                           |
+|  8   | `docs/plans/PLAN_phase2c-hardware-summary.md`                        | 현재 진행 중인 2C-H(요약 화면 정리와 GPU 하드웨어 비교)의 결정 D1~D4·H1~H7과 7단계                             |
 |  9   | `docs/plans/PLAN_phase2d-enhancement.md`                             | 2026-09-30 승인한 2D(데이터 자동 반영, 공급업체별 가격, 모델 성능 비교, 화면 개선)의 결정 E1~E14·F1~F4와 7단계 |
-|  10  | `docs/operations/benchmark-snapshot.md`                              | InferenceX 벤치마크 스냅숏의 갱신 명령, 검토 항목, 번들 등록, 이용 조건과 출처 표시              |
-| 참고 | `AI-Cost-Web-Plan.ko.md`, `AI-Cost-Module-Design.ko.md`, `DESIGN.md` | 서비스 구성안, 모듈 설계서(M01~M08), 화면 디자인 기준                                            |
+|  10  | `docs/operations/benchmark-snapshot.md`                              | InferenceX 벤치마크 스냅숏의 갱신 명령, 검토 항목, 번들 등록, 이용 조건과 출처 표시                            |
+| 참고 | `AI-Cost-Web-Plan.ko.md`, `AI-Cost-Module-Design.ko.md`, `DESIGN.md` | 서비스 구성안, 모듈 설계서(M01~M08), 화면 디자인 기준                                                          |
 
 ## 2. 현재 상태
 
@@ -42,21 +44,23 @@
 
 ### 3.0 다음 에이전트의 시작점(2026-09-30)
 
+2026-10-03의 최신 모델 의사결정 흐름은 [DW 인수인계](HANDOFF_decision-workflow.md)와 [DW 계획](plans/PLAN_decision-workflow.md)을 먼저 따른다. 아래의 이전 ‘push 전’ 일괄 문구는 과거 기록이며, 0011~0016의 실제 적용은 [2C 운영 기록](operations/phase2c-7-release-review.md), 이번 0017~0020의 미적용과 승인은 [DW 운영 검토](operations/decision-workflow-release-review.md)로 구분한다.
+
 **전체 순서와 현재 위치**: 계획의 전체 순서는 2D 단계 1~4, 2C 단계 2, 2D 단계 5, 2C 단계 3, 2D 단계 6, 2C 단계 4(단계 5 병행), 2D 단계 7, 2C 단계 6~7이다. 2026-10-01에 위 순서의 로컬 구현을 모두 마쳤다(2D 단계 1~7, 2C 단계 2~7). 마지막 커밋은 작업 브랜치의 로컬 커밋이며, e0cfb73 이후 push하지 않았다. 2D 단계 6에서 이관한 Task 6.11 일부와 6.12는 2D 7-5(공급업체 가격 선택)로 추가해 완료했다. 최종 상태에서 품질 명령 11개가 통과했다(단위·통합 458개 파일·4,663개, 공개 E2E 236개, 플랫폼 E2E 42개). 따라서 남은 작업은 모두 사용자 승인이 필요한 push, 운영 적용, 환경 변수, 실제 계정 확인, 태그다. main 반영 전의 확인 항목과 승인 순서는 [2C 단계 7 운영 반영 검토](operations/phase2c-7-release-review.md)에 있다. 사용자는 2026-09-30에 '7단계까지 구현 끝내줘'로 위 순서의 연속 구현을 요청했다.
 
-| 계획 | 단계 | 상태 |
-| ---- | ---- | ---- |
-| 2C-H | 1~7 | 완료. 플랫폼 E2E 35개 통과, 운영 확인, 태그 `phase2c-h1`~`phase2c-h7` push(2026-09-30) |
-| 2D | 1~4 | 완료. 운영 확인, 태그 `phase2d-1`~`phase2d-4` push(2026-09-30) |
-| 2C | 2 | 구현 완료(5293ee9에서 main 반영). 운영의 가격 관리 기능은 Production 로그인 설정 뒤 확인한다 |
-| 2D | 5 | 구현 완료, 0010 운영 적용 완료. 운영 DB에서 `catalog_sources.auto_publish`의 기본값(false) 확인과 태그가 남았다 |
-| 2C | 3 | 3-1~3-7 로컬 완료, 로컬 품질 명령 11개 통과. 운영 확인(Task 3.21 나머지)과 main 반영·태그가 남았다 |
-| 2D | 6 | 로컬 완료. main 반영과 운영 확인이 남았다 |
-| 2C | 4 | 4-1~4-7 로컬 완료, 로컬 품질 명령 11개 통과. AWS 실제 조회(Task 4.8, 4.21)와 예약 수집 적용(Task 4.18)은 사용자 승인이 필요하다 |
-| 2C | 5 | 5-1~5-7 로컬 완료(구현 체크박스 21개), 로컬 품질 명령 11개 통과(플랫폼 E2E 39개). 운영 DB의 성능 출처 등록과 예약 수집은 사용자 승인이 필요하다 |
-| 2D | 7 | 7-1~7-5 로컬 완료, 로컬 품질 명령 11개 통과. 공급업체 가격 선택은 기본 공개 버전에 가격 선택이 없어 운영 화면에 표시되지 않는다(계획 Notes의 7-5 제약). `vercel.json` 예약 작업, 0014 운영 적용, 미리보기 확인은 사용자 승인이 필요하다 |
-| 2C | 6 | 6-1~6-5 로컬 완료. 0015 운영 적용, 운영 DB의 환율 출처 등록, 예약 작업은 사용자 승인이 필요하다 |
-| 2C | 7 | 7-1~7-11 로컬 완료, 품질 명령 11개 통과(beeb35f, 플랫폼 E2E 42개), 변이 6개 검출, 실적 100,000행 조회 P95 507ms. 0016 운영 적용, 청구 등록부·관리자 키 등록, 실제 계정의 자료 대조(Task 7.32)는 사용자 승인이 필요하다 |
+| 계획 | 단계 | 상태                                                                                                                                                                                                                                    |
+| ---- | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2C-H | 1~7  | 완료. 플랫폼 E2E 35개 통과, 운영 확인, 태그 `phase2c-h1`~`phase2c-h7` push(2026-09-30)                                                                                                                                                  |
+| 2D   | 1~4  | 완료. 운영 확인, 태그 `phase2d-1`~`phase2d-4` push(2026-09-30)                                                                                                                                                                          |
+| 2C   | 2    | 구현 완료(5293ee9에서 main 반영). 운영의 가격 관리 기능은 Production 로그인 설정 뒤 확인한다                                                                                                                                            |
+| 2D   | 5    | 구현 완료, 0010 운영 적용 완료. 운영 DB에서 `catalog_sources.auto_publish`의 기본값(false) 확인과 태그가 남았다                                                                                                                         |
+| 2C   | 3    | 3-1~3-7 로컬 완료, 로컬 품질 명령 11개 통과. 운영 확인(Task 3.21 나머지)과 main 반영·태그가 남았다                                                                                                                                      |
+| 2D   | 6    | 로컬 완료. main 반영과 운영 확인이 남았다                                                                                                                                                                                               |
+| 2C   | 4    | 4-1~4-7 로컬 완료, 로컬 품질 명령 11개 통과. AWS 실제 조회(Task 4.8, 4.21)와 예약 수집 적용(Task 4.18)은 사용자 승인이 필요하다                                                                                                         |
+| 2C   | 5    | 5-1~5-7 로컬 완료(구현 체크박스 21개), 로컬 품질 명령 11개 통과(플랫폼 E2E 39개). 운영 DB의 성능 출처 등록과 예약 수집은 사용자 승인이 필요하다                                                                                         |
+| 2D   | 7    | 7-1~7-5 로컬 완료, 로컬 품질 명령 11개 통과. 공급업체 가격 선택은 기본 공개 버전에 가격 선택이 없어 운영 화면에 표시되지 않는다(계획 Notes의 7-5 제약). `vercel.json` 예약 작업, 0014 운영 적용, 미리보기 확인은 사용자 승인이 필요하다 |
+| 2C   | 6    | 6-1~6-5 로컬 완료. 0015 운영 적용, 운영 DB의 환율 출처 등록, 예약 작업은 사용자 승인이 필요하다                                                                                                                                         |
+| 2C   | 7    | 7-1~7-11 로컬 완료, 품질 명령 11개 통과(beeb35f, 플랫폼 E2E 42개), 변이 6개 검출, 실적 100,000행 조회 P95 507ms. 0016 운영 적용, 청구 등록부·관리자 키 등록, 실제 계정의 자료 대조(Task 7.32)는 사용자 승인이 필요하다                  |
 
 **아시아 지역 GPU 가격 기준(2026-10-01, main에서 진행)**: 사용자 승인으로 [아시아 GPU 가격 계획](plans/PLAN_asia-gpu-pricing.md)의 4단계를 main에서 진행해 로컬 완료했다. 하드웨어 비교 화면에서 가격 지역(기본, 아시아(서울·도쿄·싱가포르))을 선택할 수 있고, 번들 GPU 가격 목록은 `gpu-prices-2026-10`(아시아 항목 16개 추가)이다. AWS EC2 수집기는 서울·도쿄·싱가포르 가격 파일을 지역별 페이지로 수집하고, Azure 수집기는 japaneast를 추가했으며, OCI 수집기는 지역을 `global`로 기록한다. 품질 명령 11개가 통과했다. 2026-10-01 사용자 승인으로 main(e9eaa20)을 push했고 운영 배포를 확인했다. 같은 날 이전 코드로 실행한 수집 기록이 있어 예약 수집의 중복 방지 규칙으로 재실행되지 않았으므로, 운영 DB의 아시아 후보는 2026-10-02 00:25 UTC 정기 수집에서 생성된다(로컬 실제 원문 실행으로 수집기 동작은 확인했다). 남은 작업은 해당 수집 결과 확인과 `/settings/data`의 후보 검토다. 커밋 메시지는 `(아시아 가격 <단계>단계)` 형식을 사용했다.
 
@@ -235,18 +239,18 @@ pnpm audit --prod
 
 ## 5. 환경 정보
 
-| 항목          | 값                                                                                                                                                |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GitHub 저장소 | `verydeeeeplearning/ai-cost-dashboard`(비공개), 기본 브랜치 `main`                                                                                |
-| 작업 브랜치   | `codex/phase2c-data-integration`. 로컬 브랜치는 main(c033b64)과 같은 커밋이다. 원격 작업 브랜치는 e6a36f3에 남아 있으며, 작업 브랜치 push는 미리보기 배포를 실행하므로 별도 승인을 받는다. 2B의 `feat/phase2b-platform`은 554163a에서 유지한다 |
-| Vercel        | 팀 `verydeeeeplearnings-projects`, 프로젝트 `ai-cost-dashboard`, Hobby 요금제. main push는 운영 배포, 다른 브랜치 push는 미리보기 배포를 실행한다 |
-| 운영 주소     | https://ai-cost-dashboard-six.vercel.app, https://ai-cost-dashboard-verydeeeeplearnings-projects.vercel.app                                       |
-| 빌드와 함수   | 빌드 명령 `pnpm db:deploy && pnpm build`, 함수 지역 `sin1`(`vercel.json`), Vercel의 Node.js 24.x(로컬과 CI는 22)                                  |
-| 배포 보호     | Vercel 배포 보호 꺼짐(`ssoProtection: null`), Git fork 보호 켬                                                                                    |
-| Neon          | 리소스 `neon-erin-house`, 지역 `sin1`(`ap-southeast-1`), Free 요금제, Neon Auth 끔, Postgres 18, Production과 Preview에 연결                      |
-| 환경 변수     | Neon 변수 16개(Config 형식)와 `PLATFORM_REQUIRED=database`, Production과 Preview에만 등록                                                         |
-| Clerk         | 설치와 Development·Preview 연결 완료. Google OAuth와 이메일 인증 코드 사용, 시험 사용자 5명과 플랫폼 E2E 33개 확인(3f347a8 반영 시점). Production 키와 웹훅은 대기   |
-| CI            | 사용하지 않는다(2026-09-28 사용자 결정). 원격 CI 비활성화 완료, CI 파일은 작업 브랜치와 main(3f347a8 반영)에서 제거                |
+| 항목          | 값                                                                                                                                                                                                                                                                                           |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GitHub 저장소 | `verydeeeeplearning/ai-cost-dashboard`(비공개), 기본 브랜치 `main`                                                                                                                                                                                                                           |
+| 작업 브랜치   | `codex/phase2c-data-integration`. 로컬 브랜치는 main(c033b64)과 같은 커밋이다. 원격 작업 브랜치는 e6a36f3에 남아 있으며, 작업 브랜치 push는 미리보기 배포를 실행하므로 별도 승인을 받는다. 2B의 `feat/phase2b-platform`은 554163a에서 유지한다                                               |
+| Vercel        | 팀 `verydeeeeplearnings-projects`, 프로젝트 `ai-cost-dashboard`, Hobby 요금제. main push는 운영 배포, 다른 브랜치 push는 미리보기 배포를 실행한다                                                                                                                                            |
+| 운영 주소     | https://ai-cost-dashboard-six.vercel.app, https://ai-cost-dashboard-verydeeeeplearnings-projects.vercel.app                                                                                                                                                                                  |
+| 빌드와 함수   | 빌드 명령 `pnpm db:deploy && pnpm build`, 함수 지역 `sin1`(`vercel.json`), Vercel의 Node.js 24.x(로컬과 CI는 22)                                                                                                                                                                             |
+| 배포 보호     | Vercel 배포 보호 꺼짐(`ssoProtection: null`), Git fork 보호 켬                                                                                                                                                                                                                               |
+| Neon          | 리소스 `neon-erin-house`, 지역 `sin1`(`ap-southeast-1`), Free 요금제, Neon Auth 끔, Postgres 18, Production과 Preview에 연결                                                                                                                                                                 |
+| 환경 변수     | Neon 변수 16개(Config 형식)와 `PLATFORM_REQUIRED=database`, Production과 Preview에만 등록                                                                                                                                                                                                    |
+| Clerk         | 설치와 Development·Preview 연결 완료. Google OAuth와 이메일 인증 코드 사용, 시험 사용자 5명과 플랫폼 E2E 33개 확인(3f347a8 반영 시점). Production 키와 웹훅은 대기                                                                                                                           |
+| CI            | 사용하지 않는다(2026-09-28 사용자 결정). 원격 CI 비활성화 완료, CI 파일은 작업 브랜치와 main(3f347a8 반영)에서 제거                                                                                                                                                                          |
 | 로컬 환경     | 2026-09-30의 작업은 Windows 11(PowerShell과 Git Bash, Node.js 22.20.0, Vercel CLI 60.1.3 인증 완료, GitHub CLI 설치)에서 수행했다. `.env.local`(Artificial Analysis 키 포함)과 `.env.platform.local`이 준비되어 있다. 2026-09-29에는 macOS(Darwin 25.5, zsh, Node.js 22.23.2)에서도 작업했다 |
 
 ## 6. 자주 사용하는 명령
