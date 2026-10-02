@@ -372,7 +372,7 @@ export interface HardwareSource {
  * 하드웨어 대안을 입력 순서로 만든다. 이름은 호스팅과 하드웨어 이름이며('NeoCloud GPU · B200'), 같은 이름이 이미
  * 있으면, 순번을 붙인다('NeoCloud GPU · B200 (2)').
  */
-function hardwareOptionsOf(
+export function hardwareOptionsOf(
   inputs: readonly HardwareOptionInput[],
   context: HardwareContext,
 ): GpuDeploymentOption[] {
@@ -671,8 +671,8 @@ export function sourceOf(value: Decimal, reference: SourcedValue<Decimal>): stri
   return value.equals(reference.value) ? reference.sourceRef : USER_INPUT_SOURCE
 }
 
-function throughputOf(
-  input: ScenarioInput,
+export function throughputOf(
+  input: Pick<ScenarioInput, 'throughput'>,
   release: ScopedRelease,
   options: ModelOptions,
 ): ScenarioThroughput {
@@ -695,7 +695,7 @@ function throughputOf(
 }
 
 function baseThroughputOf(
-  input: ScenarioInput,
+  input: Pick<ScenarioInput, 'throughput'>,
   release: ScopedRelease,
   override: Decimal | undefined,
 ): ScenarioThroughput {

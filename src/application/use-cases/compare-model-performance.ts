@@ -359,6 +359,9 @@ export class CompareModelPerformance {
       metric,
       ...(weights === undefined ? {} : { weights }),
       ...(selectedOptionId === undefined ? {} : { selectedOptionId }),
+      ...(scenario.options.some((row) => row.kind === 'api' && row.id === selectedOptionId)
+        ? { selectedApiOptionId: selectedOptionId }
+        : {}),
       points: ordered.map((item) => ({
         ...item.point,
         ...(request.kind === 'candidate'
@@ -533,6 +536,7 @@ function candidateOf(
     qualityTier: model.qualityTier,
     aliases: model.aliases,
     ...(model.externalIds === undefined ? {} : { externalIds: model.externalIds }),
+    ...(model.benchmark === undefined ? {} : { benchmarkModelKey: model.benchmark.modelKey }),
     reasons,
     ...(context === undefined
       ? {}

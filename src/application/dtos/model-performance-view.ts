@@ -55,6 +55,7 @@ export interface ApplicableOptionDto {
 }
 
 export interface ModelPerformancePointDto {
+  readonly benchmarkModelKey?: string
   readonly modelId: string
   readonly modelRevisionId?: string
   readonly name: string
@@ -120,6 +121,7 @@ export interface ModelPerformanceCandidateDto extends Pick<
   CatalogModelDto,
   'id' | 'name' | 'company' | 'weights' | 'qualityTier' | 'aliases' | 'externalIds'
 > {
+  readonly benchmarkModelKey?: string
   readonly score?: ModelPerformanceScoreDto
   readonly modelRevisionId?: string
   readonly price?: ModelPerformancePriceDto
@@ -169,6 +171,7 @@ export interface ModelPerformanceViewDto {
   readonly weights?: ModelWeights
   /** 업무에 선택한 대안이다. */
   readonly selectedOptionId?: string
+  readonly selectedApiOptionId?: string
   /** 선택한 지표가 높은 순서다. 지표가 같으면 혼합 단가가 낮은 순서다. */
   readonly points: readonly ModelPerformancePointDto[]
   /** 모델 목록 순서다. */

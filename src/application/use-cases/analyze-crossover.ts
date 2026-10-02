@@ -59,6 +59,7 @@ export class AnalyzeCrossover {
           crossoverOptionIssues(
             model,
             settings.selfHostOptionId ?? model.release.defaults.crossover.selfHostOptionId,
+            settings.apiOptionId,
           ),
         extraInput: (release) => normalizedSettings(settings, release),
       })
@@ -89,6 +90,8 @@ function normalizedSettings(settings: CrossoverSettings, release: ScopedRelease)
   const decimal = (text: string | undefined) => (text === undefined ? null : normalizeDecimal(text))
   const { selfHostOptionId } = settings
   const normalized = {
+    ...(settings.apiOptionId === undefined ? {} : { apiOptionId: settings.apiOptionId }),
+    ...(settings.workloadId === undefined ? {} : { workloadId: settings.workloadId }),
     selfHostOptionId:
       selfHostOptionId === undefined ||
       selfHostOptionId === release.defaults.crossover.selfHostOptionId
@@ -124,6 +127,7 @@ function crossoverView(
         ? undefined
         : Decimal.parse(settings.operatingCostPerMonth),
     ),
+    settings,
   )
   if (basis === undefined) {
     throw new ApplicationError(

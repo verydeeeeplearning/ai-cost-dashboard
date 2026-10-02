@@ -25,7 +25,10 @@ export function hardwareOptionIds(input: ScenarioInput): string[] {
  * 대안 수 오류 1개만 반환하므로, 하드웨어 적용은 저장하거나 공유할 수 없는 시나리오를 만들지 않는다. 스냅숏에 곡선이
  * 있는지와 내용 해시가 같은지는 스냅숏을 읽을 때 검사한다.
  */
-export function hardwareOptionIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[] {
+export function hardwareOptionIssues(
+  input: Pick<ScenarioInput, 'schemaVersion' | 'hardwareOptions'>,
+  release: ScopedRelease,
+): FieldIssue[] {
   const options = input.hardwareOptions ?? []
   if (options.length === 0) {
     return []

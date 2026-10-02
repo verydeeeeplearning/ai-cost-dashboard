@@ -6,6 +6,7 @@ import type {
 } from '@/application/dtos/hardware-comparison-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { CompareHardware } from '@/application/use-cases/compare-hardware'
+import { decisionDraft } from '../../../support/decision-input'
 import {
   FakeHasher,
   FakeReferenceDataRepository,
@@ -67,6 +68,57 @@ const usd = (amount: string) => ({ amount, currency: 'USD' })
 const AT_30 = { operatingPoint: '30' } as const
 
 describe('CompareHardware 기본 조건', () => {
+  it('선택한 API를 바꾼 뒤 이전 화면의 API ID를 유지한 비교를 거부한다', async () => {
+    const result = await createUseCase().executeDraft(
+      decisionDraft({ selection: { analysis: 'api-balanced' } }),
+      { workloadId: 'analysis', modelKey: 'alpha-bench', apiOptionId: 'api-basic' },
+    )
+    expect(result).toMatchObject({
+      ok: false,
+      error: {
+        code: 'INVALID_SCENARIO',
+        issues: expect.arrayContaining([expect.objectContaining({ code: 'STALE_API_OPTION' })]),
+      },
+    })
+  })
+  it('최초 기준 전에도 명시한 업무·모델로 비교하고 현재 API 선택이 없으면 최저가로 대체하지 않는다', async () => {
+    const draft = decisionDraft()
+    const before = structuredClone(draft)
+    const result = await createUseCase().executeDraft(draft, {
+      workloadId: 'analysis',
+      modelKey: 'alpha-bench',
+      priceRegion: 'asia',
+    })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.value).toMatchObject({
+      workloadId: 'analysis',
+      model: { key: 'alpha-bench' },
+      priceRegion: 'asia',
+      costBasis: 'workload_reference',
+    })
+    expect(result.value.apiBaseline).toBeUndefined()
+    expect(draft).toEqual(before)
+    expect(draft.baselineSelection).toBeNull()
+  })
+  it('부분 초안은 업무와 모델의 명시 선택 및 수요를 요구한다', async () => {
+    for (const settings of [{}, { workloadId: 'analysis' }, { modelKey: 'alpha-bench' }]) {
+      const result = await createUseCase().executeDraft(decisionDraft(), settings)
+      expect(result.ok).toBe(false)
+    }
+    const draft = decisionDraft()
+    const result = await createUseCase().executeDraft(
+      { ...draft, workloads: draft.workloads.map((row) => ({ ...row, demand: {} })) },
+      { workloadId: 'analysis', modelKey: 'alpha-bench' },
+    )
+    expect(result).toMatchObject({
+      ok: false,
+      error: {
+        code: 'INVALID_SCENARIO',
+        issues: expect.arrayContaining([expect.objectContaining({ code: 'MISSING' })]),
+      },
+    })
+  })
   it('사용량이 있는 첫 업무, 요구 등급을 충족하는 첫 후보 모델, 가장 가까운 길이의 시나리오를 사용한다', async () => {
     // Act
     const view = await compare()

@@ -21,6 +21,9 @@ vi.mock('@/app/app-services', () => ({
   HARDWARE_PARAM: 'hw',
   screenQuery: () => '',
 }))
+vi.mock('next/navigation', () => ({
+  useSearchParams: () => new URLSearchParams(window.location.search),
+}))
 
 vi.mock('@/presentation/state/scenario-store', () => ({
   useScenarioStore: () => fake.store,

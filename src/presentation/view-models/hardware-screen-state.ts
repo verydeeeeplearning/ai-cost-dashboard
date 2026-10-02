@@ -20,6 +20,7 @@ const MAX_TEXT = 200
 const MAX_HARDWARE = 20
 
 const SETTING_KEYS = [
+  'apiOptionId',
   'workloadId',
   'modelKey',
   'scenarioId',

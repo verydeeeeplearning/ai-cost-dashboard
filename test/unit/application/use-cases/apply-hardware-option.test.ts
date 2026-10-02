@@ -7,6 +7,8 @@ import {
 } from '@/application/dtos/scenario-input'
 import { ApplyHardwareOption } from '@/application/use-cases/apply-hardware-option'
 import { BuildDeploymentMix } from '@/application/use-cases/build-deployment-mix'
+import { SetDecisionBaseline } from '@/application/use-cases/set-decision-baseline'
+import { decisionDraft } from '../../../support/decision-input'
 import {
   FakeHasher,
   FakeReferenceDataRepository,
@@ -67,6 +69,49 @@ const lambdaPrice = {
 }
 
 describe('ApplyHardwareOption', () => {
+  it('부분 초안에도 업무 품질 요구보다 낮은 측정 모델을 적용하지 않는다', async () => {
+    const draft = decisionDraft()
+    const result = await new ApplyHardwareOption(dependencies()).executeDraft(
+      {
+        ...draft,
+        workloads: draft.workloads.map((row) =>
+          row.workloadId === 'analysis' ? { ...row, requiredTier: 'flagship' } : row,
+        ),
+      },
+      { hardwareId: 'b200', settings: { workloadId: 'analysis', modelKey: 'alpha-bench' } },
+    )
+    expect(result).toMatchObject({
+      ok: false,
+      error: {
+        code: 'INVALID_SCENARIO',
+        issues: expect.arrayContaining([expect.objectContaining({ code: 'INELIGIBLE_OPTION' })]),
+      },
+    })
+  })
+  it('부분 초안에 같은 GPU 근거를 적용하고 최초 기준 설정 후 전체 계산에서도 곡선·운영점·가격을 유지한다', async () => {
+    const deps = dependencies()
+    const draft = decisionDraft({ selection: syntheticScenario().selection })
+    const before = structuredClone(draft)
+    const result = await new ApplyHardwareOption(deps).executeDraft(draft, {
+      hardwareId: 'b200',
+      settings: { workloadId: 'analysis', modelKey: 'alpha-bench', operatingPoint: '30' },
+    })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(draft).toEqual(before)
+    expect(result.value.scenario).not.toHaveProperty('schemaVersion')
+    expect(result.value.scenario.baselineSelection).toBeNull()
+    expect(result.value.scenario.selection).toEqual({
+      ...draft.selection,
+      analysis: result.value.optionId,
+    })
+    const baseline = await new SetDecisionBaseline(deps).execute(result.value.scenario)
+    expect(baseline.ok).toBe(true)
+    if (!baseline.ok) return
+    expect(baseline.value.hardwareOptions).toEqual(result.value.scenario.hardwareOptions)
+    expect(baseline.value.baselineSelection).toEqual(baseline.value.selection)
+    expect((await new BuildDeploymentMix(deps).execute(baseline.value)).ok).toBe(true)
+  })
   it('비교 화면의 하드웨어를 대상 업무에 적용하면, 형식 4의 하드웨어 대안을 추가하고, 대상 업무의 선택을 바꾼다', async () => {
     // Arrange
     const scenario = syntheticScenario()

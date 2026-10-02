@@ -60,12 +60,18 @@ export const CROSSOVER_OPTION_PATH = 'crossover.selfHostOptionId'
  * 전환 지점을 분석할 수 있는 대안인지 검사한다. 계산 모델의 GPU 임대 대안(하드웨어 대안 포함)이고, 같은 등급의 API
  * 대안이 있어야 한다. 하드웨어 대안의 품질 등급은 후보 모델로 정하므로, 계산 모델로 검사한다.
  */
-export function crossoverOptionIssues(model: ScenarioModel, optionId: string): FieldIssue[] {
+export function crossoverOptionIssues(
+  model: ScenarioModel,
+  optionId: string,
+  apiOptionId?: string,
+): FieldIssue[] {
   const option = model.options.find(({ id }) => id === optionId)
   if (option?.kind !== 'gpu' || option.acquisition.kind !== 'rental') {
     return [issue(CROSSOVER_OPTION_PATH, 'UNSUPPORTED_OPTION', 'GPU 임대 대안만 분석할 수 있다')]
   }
-  return peerApiOptions(model.options, option.qualityTier).length > 0
+  return peerApiOptions(model.options, option.qualityTier).some(
+    (api) => apiOptionId === undefined || api.id === apiOptionId,
+  )
     ? []
     : [issue(CROSSOVER_OPTION_PATH, 'NO_API_OPTION', '같은 품질 등급의 API 대안이 없다')]
 }
@@ -80,6 +86,7 @@ export function crossoverBasisOf(
   model: ScenarioModel,
   selfHostOptionId: string,
   operatingCosts: readonly RecurringCost[],
+  context: { readonly apiOptionId?: string; readonly workloadId?: string } = {},
 ): CrossoverBasis | undefined {
   const rental = required(
     model.options.find((option): option is GpuDeploymentOption =>
@@ -88,11 +95,14 @@ export function crossoverBasisOf(
     `options.${selfHostOptionId}`,
   )
   const selfHost = withOperatingCosts(rental, operatingCosts)
-  const apiOptions = peerApiOptions(model.options, selfHost.qualityTier)
+  const apiOptions = peerApiOptions(model.options, selfHost.qualityTier).filter(
+    (api) => context.apiOptionId === undefined || api.id === context.apiOptionId,
+  )
   // 자체 운영과 API 중 하나를 고를 수 있는 업무만 사용량에 포함한다.
   const workloadIds = model.workloads
     .filter(
       (workload) =>
+        (context.workloadId === undefined || workload.id === context.workloadId) &&
         evaluateEligibility(workload, selfHost).eligible &&
         apiOptions.some((api) => evaluateEligibility(workload, api).eligible),
     )

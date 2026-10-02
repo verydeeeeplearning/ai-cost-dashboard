@@ -32,6 +32,8 @@ export interface HardwareSettings {
 
 /** GPU 하드웨어 비교 화면의 조작 값이다. 값을 비우면, 시나리오와 기준정보의 기본값을 사용한다. */
 export interface HardwareComparisonSettings {
+  /** 사용자가 고른 구체 API 비교 기준이다. 자동 최저가 선택으로 대체하지 않는다. */
+  readonly apiOptionId?: string
   /** 대상 업무다. 지정하지 않으면, 마지막 기간의 사용량이 있는 첫 업무다. */
   readonly workloadId?: string
   /** InferenceX 모델 키다. 지정하지 않으면, 대상 업무의 요구 등급을 충족하는 첫 후보 모델이다. */
@@ -213,6 +215,7 @@ export interface ApiBaselineDto {
 }
 
 export interface HardwareComparisonViewDto {
+  readonly costBasis?: 'workload_reference'
   readonly record: CalculationRecordDto
   readonly source: {
     readonly name: string
@@ -258,8 +261,8 @@ export interface ApplyHardwareRequest {
 }
 
 /** 비교 화면의 하드웨어를 업무에 적용한 결과다. 화면은 scenario로 시나리오를 바꾸고, 다른 화면을 다시 계산한다. */
-export interface AppliedHardwareOptionDto {
-  readonly scenario: ScenarioInput
+export interface AppliedHardwareOptionDto<T = ScenarioInput> {
+  readonly scenario: T
   readonly optionId: string
   /** 계산 모델의 대안 이름이다. 예를 들어 'NeoCloud GPU · B200'이다. */
   readonly optionName: string

@@ -18,7 +18,7 @@ export const fxRevisionSourceRef = (revisionId: string) => `fx-revision:${revisi
  * 적용한다. 계산 중에 외부나 최신 환율을 조회하지 않는다. 입력 검사를 통과한 시나리오에만 사용한다.
  */
 export function currencyConversionFor(
-  input: ScenarioInput,
+  input: Pick<ScenarioInput, 'displayCurrency' | 'exchangeRate' | 'references'>,
   release: ScopedRelease,
 ): CurrencyConversion | undefined {
   const { displayCurrency, exchangeRate } = input

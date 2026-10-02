@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { DecisionDraft } from '@/application/scenario/decision-draft'
+import type { HardwareComparisonSettings } from '@/application/dtos/hardware-comparison-view'
+import { encodeHardwareState } from '@/presentation/view-models/hardware-screen-state'
 import type { SaveResultDto } from '@/application/platform/dtos/projects'
 import { PlatformApiClient } from '@/infrastructure/api-client/platform-api-client'
 import { browserSessionToken } from '../saved-scenario-services'
@@ -43,6 +45,11 @@ const draftServices: ModelPerformanceServices<DecisionDraft> = {
 /** 모델을 적용한 시나리오로 조합 화면을 여는 주소다. 이동 막대와 같은 규칙이다. */
 function mixHrefFor(ready: ReadyScenario, scenario: ScenarioInput): string {
   return `/mix${screenQuery({ ...ready, scenario })}`
+}
+function hardwareHref(settings: HardwareComparisonSettings, query = ''): string {
+  const params = new URLSearchParams(query)
+  params.set('hw', encodeHardwareState({ metric: 'throughput', hidden: [], settings }))
+  return `/hardware?${params}`
 }
 
 const NO_STATE: Partial<ModelsScreenState> = Object.freeze({})
@@ -103,6 +110,7 @@ export function ModelsPage() {
         onStartWithDefault={startOver}
         onScenarioChange={store.setDecisionDraft}
         onComparisonChange={store.startComparison}
+        hardwareHrefFor={hardwareHref}
       />
     )
   return (
@@ -138,6 +146,7 @@ export function ModelsPage() {
             store.startComparison(saved.revision.input, saved.revision, ready.scenario)
           }}
           mixHrefFor={(scenario) => mixHrefFor(ready, scenario)}
+          hardwareHrefFor={(settings) => hardwareHref(settings, screenQuery(ready))}
         />
       )}
     </ScenarioGate>

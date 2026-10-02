@@ -8,7 +8,13 @@ import type { RentalPricingCondition, ScenarioInput } from '@/application/dtos/s
 import { ApplicationError, type Result } from '@/application/errors'
 import { appliedHardwareOf, withHardwareOption } from '@/application/hardware/hardware-option-input'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
-import { prepareScenario, runUseCase } from '@/application/scenario/prepare-scenario'
+import { prepareScenario, rejectIssues, runUseCase } from '@/application/scenario/prepare-scenario'
+import type { DecisionDraft } from '@/application/scenario/decision-draft'
+import { scopeRelease } from '@/application/reference-data/scope-release'
+import { hardwareOptionIssues } from '@/application/scenario/hardware-option-issues'
+import { loadHardwareReferences } from '@/application/scenario/hardware-references'
+import { buildScenarioDemand, hardwareOptionsOf } from '@/application/scenario/scenario-model'
+import { evaluateEligibility } from '@/domain/policies/eligibility'
 import { required } from '@/application/scenario/required'
 import { CompareHardware, type CompareHardwareDependencies } from './compare-hardware'
 
@@ -21,6 +27,87 @@ export type { AppliedHardwareOptionDto, ApplyHardwareRequest }
  */
 export class ApplyHardwareOption {
   constructor(private readonly dependencies: CompareHardwareDependencies) {}
+
+  executeDraft(
+    input: DecisionDraft,
+    request: ApplyHardwareRequest,
+  ): Promise<Result<AppliedHardwareOptionDto<DecisionDraft>>> {
+    return runUseCase(async () => {
+      const view = await this.compareForApply(input, request.settings)
+      const original = await this.dependencies.referenceData.getRelease(input.releaseId)
+      const release =
+        input.workloadSetId === null ? undefined : scopeRelease(original, input.workloadSetId)
+      if (release === undefined)
+        throw new ApplicationError('INVALID_SCENARIO', '견적 방식을 선택한다.')
+      const applied = appliedHardwareOf(input, view, request.hardwareId)
+      const scenario = withHardwareOption(
+        input,
+        applied,
+        release.options.map(({ id }) => id),
+        release.gpuSizing.utilization.value.toString(),
+      )
+      rejectIssues(
+        hardwareOptionIssues(
+          { schemaVersion: 6, hardwareOptions: scenario.hardwareOptions },
+          release,
+        ),
+      )
+      const loaded = required(
+        await loadHardwareReferences(scenario, this.dependencies),
+        'hardwareOptions',
+      )
+      rejectIssues(loaded.issues)
+      const optionId = required(scenario.selection[applied.workloadId], 'selection')
+      const demand = buildScenarioDemand(
+        {
+          ...input,
+          workloadSetId: release.workloadSet.id,
+          workloads: input.workloads.filter((row) => row.workloadId === applied.workloadId),
+        },
+        { ...release, workloads: release.workloads.filter((row) => row.id === applied.workloadId) },
+      )
+      const workload = required(demand.workloads[0], 'workloadId')
+      const stored = required(
+        scenario.hardwareOptions?.find((row) => row.optionId === optionId),
+        'hardwareOptions',
+      )
+      const option = required(
+        hardwareOptionsOf([{ ...stored, workloads: { [workload.id]: applied.curve } }], {
+          release,
+          hardware: loaded.references,
+          adjustment: undefined,
+          selections: scenario.references?.throughputSelections ?? [],
+          profileOf: () => workload.demandProfile,
+        })[0],
+        'hardwareOptions',
+      )
+      if (!evaluateEligibility(workload, option).eligible)
+        throw new ApplicationError('INVALID_SCENARIO', 'GPU가 업무 조건을 충족하지 않는다.', [
+          {
+            path: `selection.${workload.id}`,
+            code: 'INELIGIBLE_OPTION',
+            message: '업무의 품질·데이터·응답 조건을 충족하는 GPU를 선택한다.',
+          },
+        ])
+      const row = required(
+        view.hardware.find((item) => item.hardwareId === request.hardwareId),
+        'hardware',
+      )
+      return deepFreeze({
+        scenario,
+        optionId,
+        optionName: `${applied.conditions.hosting === 'hyperscaler' ? 'Hyperscaler' : 'NeoCloud'} GPU · ${row.name}`,
+        workloadId: applied.workloadId,
+        operatingPoint: applied.curve.operatingPoint,
+        operatingPointSource: view.operatingPointSource,
+        ...(input.pricingCondition === null
+          ? {}
+          : pricingConditionMismatchOf(applied.conditions.price.pricingCondition, {
+              pricingCondition: input.pricingCondition,
+            })),
+      })
+    })
+  }
 
   execute(
     input: ScenarioInput,
@@ -59,7 +146,7 @@ export class ApplyHardwareOption {
    * 적용한 곡선과 운영점이 시나리오 계산과 같다.
    */
   private async compareForApply(
-    input: ScenarioInput,
+    input: ScenarioInput | DecisionDraft,
     settings: HardwareComparisonSettings,
   ): Promise<HardwareComparisonViewDto> {
     const view = await this.compare(input, settings)
@@ -73,10 +160,14 @@ export class ApplyHardwareOption {
   }
 
   private async compare(
-    input: ScenarioInput,
+    input: ScenarioInput | DecisionDraft,
     settings: HardwareComparisonSettings,
   ): Promise<HardwareComparisonViewDto> {
-    const compared = await new CompareHardware(this.dependencies).execute(input, settings)
+    const comparison = new CompareHardware(this.dependencies)
+    const compared =
+      'schemaVersion' in input
+        ? await comparison.execute(input as ScenarioInput, settings)
+        : await comparison.executeDraft(input, settings)
     if (!compared.ok) {
       const { code, message, issues } = compared.error
       throw new ApplicationError(code, message, issues)
@@ -91,7 +182,7 @@ export class ApplyHardwareOption {
  */
 function pricingConditionMismatchOf(
   price: RentalPricingCondition,
-  input: ScenarioInput,
+  input: Pick<ScenarioInput, 'pricingCondition'>,
 ): Pick<AppliedHardwareOptionDto, 'pricingConditionMismatch'> {
   return price === input.pricingCondition
     ? {}

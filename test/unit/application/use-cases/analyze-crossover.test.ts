@@ -45,6 +45,21 @@ async function crossoverOf(
 const noUsage = { Y1: '0', Y2: '0' }
 
 describe('AnalyzeCrossover', () => {
+  it('GPU 비교에서 명시한 업무·API를 유지하고 다른 업무나 더 싼 API로 바꾸지 않는다', async () => {
+    const release = syntheticRelease()
+    const source = release.options.find((row) => row.id === 'api-balanced')!
+    const changed = syntheticRelease({
+      options: [...release.options, { ...source, id: 'api-selected', name: '선택한 API' }],
+    })
+    const view = await crossoverOf(
+      { workloadId: 'analysis', apiOptionId: 'api-selected' },
+      syntheticScenario(),
+      changed,
+    )
+    expect(view.apiOptionIds).toEqual(['api-selected'])
+    expect(view.workloadIds).toEqual(['analysis'])
+    expect(view.monthlyTokens).toBe('100000000')
+  })
   it('자체 운영 대안과 같은 등급의 API 대안을 비교 대상으로 정한다', async () => {
     // Act
     const view = await crossoverOf()

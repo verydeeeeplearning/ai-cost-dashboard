@@ -93,6 +93,35 @@ function rowNames(element: HTMLElement): string[] {
 }
 
 describe('ModelPerformanceScreen', () => {
+  it('GPU를 선택한 업무에서 GPU 비교 링크에 하드웨어 ID를 API ID로 넘기지 않는다', async () => {
+    const input = syntheticScenario()
+    const compare = new CompareModelPerformance({
+      referenceData: new FakeReferenceDataRepository(catalogRelease()),
+      hasher: new FakeHasher(),
+      catalogs: new FakeModelCatalogRepository(),
+      performance: new FakeModelPerformanceRepository(),
+    })
+    const result = await compare.execute(input, { workloadId: 'analysis' })
+    if (!result.ok) throw new Error('비교 자료 준비 실패')
+    const value = {
+      ...result.value,
+      candidates: result.value.candidates?.map((row) => ({
+        ...row,
+        benchmarkModelKey: 'alpha-bench',
+      })),
+    }
+    const href = vi.fn(() => '/hardware')
+    render(
+      <ModelPerformanceScreen
+        initialScenario={input}
+        services={{ compareModelPerformance: async () => ({ ok: true, value }) }}
+        chartLoader={fakeChart().loader}
+        hardwareHrefFor={href}
+      />,
+    )
+    await screen.findAllByRole('link', { name: 'GPU로 비교' })
+    expect(href).toHaveBeenCalledWith({ workloadId: 'analysis', modelKey: 'alpha-bench' })
+  })
   it('새 비교안으로 이동한 뒤 이전 개정으로 조합 링크를 만들지 않는다', async () => {
     const input = syntheticScenario()
     const compare = new CompareModelPerformance({

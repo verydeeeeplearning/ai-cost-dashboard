@@ -5,6 +5,23 @@ import type {
   HardwareWorkloadOptionDto,
 } from '@/application/dtos/hardware-comparison-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { ApplicationError } from '@/application/errors'
+import type { DecisionDraft } from '@/application/scenario/decision-draft'
+import { canonicalJson } from '@/application/mappers/canonical-json'
+import { currencyConversionFor } from '@/application/scenario/display-currency'
+import { moneyDisplayOf } from '@/application/mappers/money-display'
+import { scopeRelease } from '@/application/reference-data/scope-release'
+import { vendorPriceSelectionIssues } from '@/application/scenario/vendor-price-selection'
+import {
+  buildScenarioDemand,
+  candidateApiOptions,
+  throughputOf,
+} from '@/application/scenario/scenario-model'
+import {
+  displayCurrencyIssues,
+  throughputIssues,
+  validateCandidateDemand,
+} from '@/application/scenario/scenario-validation'
 import type { Result } from '@/application/errors'
 import {
   normalizedSettings,
@@ -77,6 +94,86 @@ interface BenchmarkInputs {
 export class CompareHardware {
   constructor(private readonly dependencies: CompareHardwareDependencies) {}
 
+  executeDraft(
+    input: DecisionDraft,
+    settings: HardwareComparisonSettings = {},
+  ): Promise<Result<HardwareComparisonViewDto>> {
+    return runUseCase(async () => {
+      if (settings.workloadId === undefined)
+        reject('workloadId', 'MISSING', '비교할 업무를 선택한다')
+      if (settings.modelKey === undefined) reject('modelKey', 'MISSING', '측정할 모델을 선택한다')
+      const release =
+        input.workloadSetId === null
+          ? undefined
+          : scopeRelease(
+              await this.dependencies.referenceData.getRelease(input.releaseId),
+              input.workloadSetId,
+            )
+      if (release === undefined) reject('workloadSetId', 'MISSING', '견적 방식을 선택한다')
+      const scoped = {
+        ...release,
+        workloads: release.workloads.filter((row) => row.id === settings.workloadId),
+      }
+      const demandInput = {
+        ...input,
+        workloadSetId: release.workloadSet.id,
+        workloads: input.workloads.filter((row) => row.workloadId === settings.workloadId),
+      }
+      const issues = [
+        ...settingIssues(settings),
+        ...validateCandidateDemand(demandInput, scoped),
+        ...throughputIssues(input),
+        ...displayCurrencyIssues(input, scoped),
+        ...vendorPriceSelectionIssues(input, release),
+      ]
+      if (scoped.workloads.length === 0 || issues.length > 0)
+        throw new ApplicationError(
+          'INVALID_SCENARIO',
+          'GPU 비교에 필요한 업무·수요를 확인한다.',
+          issues,
+        )
+      const [snapshot, candidates, catalog] = await Promise.all([
+        this.dependencies.benchmarks.getSnapshot(),
+        this.dependencies.candidates.listCandidates(),
+        this.dependencies.prices.getCatalog(),
+      ])
+      const model = {
+        ...buildScenarioDemand(demandInput, scoped),
+        options: candidateApiOptions(release, input.references?.vendorPriceSelections, input),
+        throughput: throughputOf(input, release, {}),
+      }
+      const inputHash = await this.dependencies.hasher.sha256Hex(
+        canonicalJson({
+          input: demandInput,
+          settings: normalizedSettings(settings),
+          snapshotId: snapshot.snapshotId,
+          snapshotHash: snapshot.contentHash,
+          catalogId: catalog.catalogId,
+        }),
+      )
+      const view = comparisonView(
+        {
+          release: scoped,
+          model,
+          display: moneyDisplayOf(currencyConversionFor(input, release)?.rate),
+          record: {
+            runId: `candidate-${inputHash.slice(0, 16)}`,
+            inputHash,
+            engineVersion: '2.0.0',
+            releaseId: release.releaseId,
+            releaseTitle: release.title,
+            priceAsOf: release.priceAsOf,
+            verification: release.verification,
+          },
+        },
+        { snapshot, candidates, catalog },
+        settings,
+        selectedApiId(input, settings, model, settings.workloadId) ?? null,
+      )
+      return deepFreeze({ ...view, costBasis: 'workload_reference' as const })
+    })
+  }
+
   execute(
     input: ScenarioInput,
     settings: HardwareComparisonSettings = {},
@@ -97,7 +194,19 @@ export class CompareHardware {
           settings: normalizedSettings(settings),
         }),
       })
-      return comparisonView(prepared, { snapshot, candidates: candidateList, catalog }, settings)
+      return comparisonView(
+        prepared,
+        { snapshot, candidates: candidateList, catalog },
+        settings,
+        input.schemaVersion === 6 || settings.apiOptionId !== undefined
+          ? (selectedApiId(
+              input,
+              settings,
+              prepared.model,
+              settings.workloadId ?? prepared.model.workloads[0]?.id ?? '',
+            ) ?? null)
+          : undefined,
+      )
     })
   }
 }
@@ -109,7 +218,37 @@ interface WorkloadUsage {
   readonly total: Decimal
 }
 
-function workloadUsages(model: ScenarioModel): WorkloadUsage[] {
+type ComparisonModel = Pick<
+  ScenarioModel,
+  'periods' | 'workloads' | 'demands' | 'options' | 'throughput'
+>
+
+function selectedApiId(
+  input: Pick<ScenarioInput, 'selection'>,
+  settings: HardwareComparisonSettings,
+  model: ComparisonModel,
+  workloadId: string,
+): string | undefined {
+  const active = model.options.find(
+    (row) => row.kind === 'api' && row.id === input.selection[workloadId],
+  )
+  if (
+    active !== undefined &&
+    settings.apiOptionId !== undefined &&
+    active.id !== settings.apiOptionId
+  )
+    reject(
+      'apiOptionId',
+      'STALE_API_OPTION',
+      '현재 업무의 API 선택이 바뀌었다. 같은 입력으로 다시 비교한다',
+    )
+  const id = active?.id ?? settings.apiOptionId
+  if (id !== undefined && !model.options.some((row) => row.kind === 'api' && row.id === id))
+    reject('apiOptionId', 'UNKNOWN_API_OPTION', '현재 기준자료에 없는 API 비교 기준이다')
+  return id
+}
+
+function workloadUsages(model: ComparisonModel): WorkloadUsage[] {
   const last = model.periods.at(-1)
   return model.workloads.flatMap((workload) => {
     const demand = model.demands.find(
@@ -123,9 +262,12 @@ function workloadUsages(model: ScenarioModel): WorkloadUsage[] {
 }
 
 function comparisonView(
-  prepared: PreparedScenario,
+  prepared: Pick<PreparedScenario, 'release' | 'record' | 'display'> & {
+    readonly model: ComparisonModel
+  },
   { snapshot, candidates, catalog }: BenchmarkInputs,
   settings: HardwareComparisonSettings,
+  apiOptionId?: string | null,
 ): HardwareComparisonViewDto {
   const { release, model, record, display } = prepared
   const usages = workloadUsages(model)
@@ -228,6 +370,7 @@ function comparisonView(
     candidate,
     volumeAt(usage, monthlyTokens),
     display,
+    apiOptionId,
   )
   return deepFreeze({
     record,
@@ -376,11 +519,12 @@ function volumeAt(usage: WorkloadUsage, monthlyTokens: Decimal): TokenVolume {
 
 /** 후보 모델과 같은 등급이고, 대상 업무의 조건을 충족하는 API 대안 중 월 비용이 가장 낮은 대안이다. */
 function apiBaselineOf(
-  model: ScenarioModel,
+  model: ComparisonModel,
   workload: Workload,
   candidate: SelfHostCandidate,
   volume: TokenVolume,
   display: MoneyDisplay,
+  apiOptionId?: string | null,
 ): ApiBaselineDto | undefined {
   const { inputTokensPerRequest, outputTokensPerRequest } = workload.demandProfile
   const usage = {
@@ -390,6 +534,7 @@ function apiBaselineOf(
     requests: totalTokens(volume).dividedBy(inputTokensPerRequest.plus(outputTokensPerRequest)),
   }
   const details = peerApiOptions(model.options, candidate.qualityTier)
+    .filter((api) => apiOptionId === undefined || api.id === apiOptionId)
     .filter((api) => evaluateEligibility(workload, api).eligible)
     .map((api) => ({ api, detail: apiMonthlyCostDetailOf(api, [usage]) }))
   const best = cheapestByCost(details, ({ detail }) => detail.cost)

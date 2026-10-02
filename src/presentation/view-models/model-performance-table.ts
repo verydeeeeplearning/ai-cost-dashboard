@@ -55,6 +55,9 @@ export function modelPerformanceRows(
       qualityTier: model.qualityTier,
       aliases: model.aliases,
       ...(model.externalIds === undefined ? {} : { externalIds: model.externalIds }),
+      ...(model.benchmarkModelKey === undefined
+        ? {}
+        : { benchmarkModelKey: model.benchmarkModelKey }),
       reasons: model.reasons,
       ...(model.modelRevisionId === undefined ? {} : { modelRevisionId: model.modelRevisionId }),
       ...(model.applicableOptions === undefined

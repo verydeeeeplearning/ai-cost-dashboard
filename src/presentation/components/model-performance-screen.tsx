@@ -5,6 +5,7 @@ import { useEffect, useId, useMemo, useState, useRef } from 'react'
 import { CURRENT_DATA_POLL_MS } from '@/presentation/state/current-data-watch'
 import type { ModelPerformanceSource } from '@/application/reference-data/model-performance-snapshot'
 import type { ModelWeights } from '@/application/dtos/model-catalog'
+import type { HardwareComparisonSettings } from '@/application/dtos/hardware-comparison-view'
 import type {
   ModelPerformanceSettings,
   ModelPerformanceViewDto,
@@ -81,6 +82,7 @@ interface ModelPerformanceScreenProps<T extends ScenarioInput | DecisionDraft> {
   readonly onComparisonChange?: (scenario: T) => void | Promise<void>
   /** 적용한 시나리오로 조합 화면을 여는 주소를 만든다. */
   readonly mixHrefFor?: (scenario: T) => string
+  readonly hardwareHrefFor?: (settings: HardwareComparisonSettings) => string
 }
 
 interface Request<T> {
@@ -113,6 +115,7 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
   onScenarioChange,
   onComparisonChange,
   mixHrefFor,
+  hardwareHrefFor,
 }: ModelPerformanceScreenProps<T>) {
   const copy = COPY.modelsPage
   const pinnedSnapshotId = useRef(initialState?.settings?.snapshotId)
@@ -667,6 +670,21 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
                       )
                       .join(' · ')}
                   </span>
+                  {point.benchmarkModelKey === undefined ||
+                  calculated.workloadId == null ||
+                  hardwareHrefFor === undefined ? null : (
+                    <Link
+                      href={hardwareHrefFor({
+                        workloadId: calculated.workloadId,
+                        modelKey: point.benchmarkModelKey,
+                        ...(calculated.selectedApiOptionId === undefined
+                          ? {}
+                          : { apiOptionId: calculated.selectedApiOptionId }),
+                      })}
+                    >
+                      GPU로 비교
+                    </Link>
+                  )}
                   <button
                     type="button"
                     className={styles.apply}

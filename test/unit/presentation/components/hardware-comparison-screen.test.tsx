@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import type {
@@ -482,7 +482,7 @@ describe('HardwareComparisonScreen 조합에 적용', () => {
     const changes: ScenarioInput[] = []
     const requests: { hardwareId: string; settings: HardwareComparisonSettings }[] = []
     const { gate } = options
-    render(
+    const rendered = render(
       <HardwareComparisonScreen
         initialScenario={options.scenario ?? syntheticScenario()}
         services={{
@@ -508,11 +508,30 @@ describe('HardwareComparisonScreen 조합에 적용', () => {
         mixHrefFor={() => '/mix?s=applied'}
       />,
     )
-    return { changes, requests, user: userEvent.setup() }
+    return { ...rendered, changes, requests, user: userEvent.setup() }
   }
 
   const applyButton = (hardware: string) =>
     screen.findByRole('button', { name: `${hardware} 하드웨어를 업무 chat 업무의 조합에 적용` })
+
+  it('업무·모델 변경으로 화면이 해제된 뒤 이전 GPU 적용 응답을 저장하지 않는다', async () => {
+    let finish!: (result: Result<AppliedHardwareOptionDto>) => void
+    const pending = new Promise<Result<AppliedHardwareOptionDto>>((resolve) => {
+      finish = resolve
+    })
+    const { changes, user, unmount } = setupApply(async () => pending)
+    await user.click(await applyButton('B200'))
+    unmount()
+    const value = await new ApplyHardwareOption(dependencies()).execute(syntheticScenario(), {
+      hardwareId: 'b200',
+      settings: LARGE,
+    })
+    await act(async () => {
+      finish(value)
+      await pending
+    })
+    expect(changes).toEqual([])
+  })
 
   it('가격이 있고, 운영점이 측정 범위 안인 측정 하드웨어에만 조합에 적용 버튼을 둔다', async () => {
     // Arrange

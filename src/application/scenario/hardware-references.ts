@@ -39,7 +39,7 @@ export interface LoadedHardware {
  * 내용 해시가 입력과 다르거나, 후보 모델·하드웨어·곡선이 스냅숏과 맞지 않으면, 필드 경로와 함께 issues에 기록한다.
  */
 export async function loadHardwareReferences(
-  input: ScenarioInput,
+  input: Pick<ScenarioInput, 'hardwareOptions' | 'references'>,
   sources: HardwareSources,
 ): Promise<LoadedHardware | undefined> {
   const options = input.hardwareOptions ?? []
@@ -73,7 +73,7 @@ export async function loadHardwareReferences(
  * ID가 있으므로, 번들 스냅숏 곡선의 선택은 거부한다. 없는 대안·업무는 referenceSelectionIssues가 기록하므로 건너뛴다.
  */
 function selectionIssues(
-  input: ScenarioInput,
+  input: Pick<ScenarioInput, 'hardwareOptions' | 'references'>,
   snapshots: readonly BenchmarkSnapshot[],
 ): FieldIssue[] {
   return (input.references?.throughputSelections ?? []).flatMap((selection) => {

@@ -1,7 +1,12 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
+import { useSearchParams } from 'next/navigation'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { DecisionDraft } from '@/application/scenario/decision-draft'
+import type { SelfHostCandidateDto } from '@/application/dtos/model-catalog'
+import type { HardwareComparisonSettings } from '@/application/dtos/hardware-comparison-view'
+import Link from 'next/link'
 import {
   HardwareComparisonScreen,
   type HardwareComparisonServices,
@@ -18,6 +23,143 @@ import { container, HARDWARE_PARAM, screenQuery } from '../app-services'
 const services: HardwareComparisonServices = {
   compareHardware: (input, settings) => container.compareHardware.execute(input, settings),
   applyHardwareOption: (input, request) => container.applyHardwareOption.execute(input, request),
+}
+const draftServices: HardwareComparisonServices<DecisionDraft> = {
+  compareHardware: (input, settings) => container.compareHardware.executeDraft(input, settings),
+  applyHardwareOption: (input, request) =>
+    container.applyHardwareOption.executeDraft(input, request),
+}
+
+function DraftHardwarePage({
+  draft,
+  initialState,
+  onStateChange,
+  onChange,
+}: {
+  readonly draft: DecisionDraft
+  readonly initialState: Partial<HardwareScreenState>
+  readonly onStateChange: (state: HardwareScreenState) => void
+  readonly onChange: (draft: DecisionDraft) => void
+}) {
+  const [screenState, setScreenState] = useState<HardwareScreenState>({
+    metric: initialState.metric ?? 'throughput',
+    hidden: initialState.hidden ?? [],
+    settings: initialState.settings ?? {},
+  })
+  const settings = screenState.settings
+  const recordState = useCallback(
+    (state: HardwareScreenState) => {
+      setScreenState(state)
+      onStateChange(state)
+    },
+    [onStateChange],
+  )
+  const [choices, setChoices] = useState<{
+    workloads: readonly { id: string; name: string }[]
+    models: readonly SelfHostCandidateDto[]
+  }>()
+  const [error, setError] = useState<string>()
+  useEffect(() => {
+    let cancelled = false
+    void Promise.all([
+      container.readDecisionWorkloads.execute(draft),
+      container.listModelCatalog.execute({ releaseId: draft.releaseId }),
+    ])
+      .then(([workloads, catalog]) => {
+        if (cancelled) return
+        if (!workloads.ok || !catalog.ok) {
+          setError(
+            !workloads.ok ? workloads.error.message : catalog.ok ? '' : catalog.error.message,
+          )
+          return
+        }
+        setChoices({
+          workloads: workloads.value.workloads.map((row) => ({
+            id: row.workloadId,
+            name: row.name,
+          })),
+          models: (catalog.value.selfHostCandidates ?? []).filter(
+            (row) => row.hardwareIds.length > 0,
+          ),
+        })
+      })
+      .catch(() => {
+        if (!cancelled) setError('GPU 비교 자료를 불러오지 못했다.')
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [draft])
+  const select = (next: HardwareComparisonSettings) => {
+    recordState({ ...screenState, settings: next })
+  }
+  return (
+    <>
+      <p>
+        최초 기준을 만들기 전에 GPU를 비교할 업무와 측정 모델을 선택한다. 수요가 부족하면{' '}
+        <Link href="/workloads">업무·조건</Link>에서 입력한다.
+      </p>
+      {error === undefined ? null : <p role="alert">{error}</p>}
+      <label>
+        GPU 비교 업무
+        <select
+          value={settings.workloadId ?? ''}
+          onChange={(event) =>
+            select({
+              ...settings,
+              workloadId: event.target.value || undefined,
+              apiOptionId: undefined,
+            })
+          }
+        >
+          <option value="">업무 선택</option>
+          {choices?.workloads.map((row) => (
+            <option key={row.id} value={row.id}>
+              {row.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label>
+        GPU 측정 모델
+        <select
+          value={settings.modelKey ?? ''}
+          onChange={(event) => {
+            const {
+              hardware: _hardware,
+              precision: _precision,
+              scenarioId: _scenario,
+              ...rest
+            } = settings
+            void _hardware
+            void _precision
+            void _scenario
+            select({ ...rest, modelKey: event.target.value || undefined })
+          }}
+        >
+          <option value="">모델 선택</option>
+          {choices?.models.map((row) => (
+            <option key={row.benchmarkModelKey} value={row.benchmarkModelKey}>
+              {row.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      {settings.workloadId === undefined || settings.modelKey === undefined ? (
+        <p>업무와 모델을 명시적으로 선택하면 측정 곡선을 비교한다.</p>
+      ) : (
+        <HardwareComparisonScreen
+          key={`${settings.workloadId}:${settings.modelKey}`}
+          initialScenario={draft}
+          services={draftServices}
+          initialState={screenState}
+          onStateChange={recordState}
+          onScenarioChange={onChange}
+          mixHrefFor={() => '/workloads'}
+        />
+      )}
+    </>
+  )
 }
 
 /**
@@ -53,7 +195,10 @@ function writeState(state: HardwareScreenState): void {
 
 export function HardwarePage() {
   const store = useScenarioStore()
-  const [initialState, setInitialState] = useState(readState)
+  const searchParams = useSearchParams()
+  const [initialState, setInitialState] = useState(() =>
+    decodeHardwareState(searchParams.get(HARDWARE_PARAM) ?? ''),
+  )
   const [arrival, setArrival] = useState(0)
   useEffect(() => {
     const restore = () => {
@@ -78,6 +223,16 @@ export function HardwarePage() {
     setInitialState(NO_STATE)
     startWithDefault()
   }, [startWithDefault])
+  if (store.state.status === 'draft')
+    return (
+      <DraftHardwarePage
+        key={`${store.state.draft.workloadSetId}:${store.resetKey}:${arrival}`}
+        draft={store.state.draft}
+        initialState={initialState}
+        onStateChange={recordState}
+        onChange={store.setDecisionDraft}
+      />
+    )
   return (
     <ScenarioGate state={store.state} onStartWithDefault={startOver}>
       {(ready) => (
@@ -90,6 +245,13 @@ export function HardwarePage() {
           onStartWithDefault={startOver}
           onScenarioChange={store.setScenario}
           mixHrefFor={(scenario) => mixHrefFor(ready, scenario)}
+          crossoverHrefFor={(scenario, settings) => {
+            const query = new URLSearchParams(screenQuery({ ...ready, scenario }))
+            if (settings.selfHostOptionId !== undefined) query.set('gpu', settings.selfHostOptionId)
+            if (settings.apiOptionId !== undefined) query.set('api', settings.apiOptionId)
+            if (settings.workloadId !== undefined) query.set('workload', settings.workloadId)
+            return `/crossover?${query}`
+          }}
         />
       )}
     </ScenarioGate>

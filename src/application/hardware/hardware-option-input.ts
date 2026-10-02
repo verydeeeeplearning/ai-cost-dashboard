@@ -12,6 +12,7 @@ import {
   type ScenarioInput,
 } from '@/application/dtos/scenario-input'
 import { normalizeDecimal } from '@/application/scenario/prepare-scenario'
+import type { DecisionDraft } from '@/application/scenario/decision-draft'
 import { reject } from './comparison-input'
 
 // 비교 화면의 하드웨어 1종을 시나리오의 하드웨어 대안(형식 4)으로 바꾸는 규칙이다.
@@ -43,7 +44,7 @@ export interface AppliedHardware {
  * 거부한다. 운영점이 업무의 응답 속도 목표이면, 거부 사유도 응답 속도 목표를 알린다.
  */
 export function appliedHardwareOf(
-  input: ScenarioInput,
+  input: Pick<DecisionDraft, 'pricingCondition'>,
   view: HardwareComparisonViewDto,
   hardwareId: string,
 ): AppliedHardware {
@@ -97,12 +98,12 @@ export function appliedHardwareOf(
  * 적용한 곡선의 발행 개정으로 바꾼다(2C 5-6). 가동률은 같은 대안의 기존 선택 값을 사용하고, 없으면 기준정보의 GPU
  * 가동률(defaultUtilization)이다. 번들 스냅숏 곡선은 발행 개정이 없으므로, 같은 대안·업무의 선택을 제거한다.
  */
-export function withHardwareOption(
-  input: ScenarioInput,
+export function withHardwareOption<T extends ScenarioInput | DecisionDraft>(
+  input: T,
   { conditions, workloadId, curve, revisionId }: AppliedHardware,
   releaseOptionIds: readonly string[],
   defaultUtilization: string,
-): ScenarioInput {
+): T {
   const options = input.hardwareOptions ?? []
   const existing = options.find((option) => hasSameConditions(option, conditions))
   const optionId =
@@ -130,7 +131,9 @@ export function withHardwareOption(
     existingSelections.find((item) => item.optionId === optionId)?.utilization ?? defaultUtilization
   return {
     ...input,
-    schemaVersion: scenarioSchemaVersionOf({ ...input, hardwareOptions }),
+    ...('schemaVersion' in input
+      ? { schemaVersion: scenarioSchemaVersionOf({ ...input, hardwareOptions }) }
+      : {}),
     selection: { ...input.selection, [workloadId]: optionId },
     hardwareOptions,
     ...(references === undefined
@@ -156,13 +159,18 @@ function hostingOf(price: AppliedGpuPriceDto): HardwareOptionHosting {
 }
 
 /** 가격 항목의 단가 조건을 사용하고, 조건이 없는 가격(조직 견적, 참고 추정가)은 시나리오의 단가 조건을 사용한다. */
-function priceOf(input: ScenarioInput, price: AppliedGpuPriceDto): HardwarePriceInput {
+function priceOf(
+  input: Pick<DecisionDraft, 'pricingCondition'>,
+  price: AppliedGpuPriceDto,
+): HardwarePriceInput {
   const { entry } = price
   const condition = RENTAL_PRICING_CONDITIONS.find((item) => item === entry?.pricingCondition)
+  if (condition === undefined && input.pricingCondition === null)
+    reject('pricingCondition', 'MISSING', 'GPU 가격의 단가 조건을 선택한다')
   return {
     hourlyPerGpu: price.hourlyPerGpu,
     source: price.source,
-    pricingCondition: condition ?? input.pricingCondition,
+    pricingCondition: condition ?? input.pricingCondition!,
     ...(entry === undefined
       ? {}
       : { entryId: entry.id, sourceRef: entry.sourceRef, asOf: entry.asOf }),

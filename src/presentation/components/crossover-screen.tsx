@@ -41,6 +41,7 @@ export interface CrossoverServices {
 }
 
 interface CrossoverScreenProps {
+  readonly initialSettings?: CrossoverSettings
   readonly initialScenario: ScenarioInput
   readonly services: CrossoverServices
   /** 시나리오가 바뀔 때마다 호출한다. 측정값을 적용하면 시나리오의 처리량이 바뀐다. */
@@ -79,11 +80,15 @@ interface Drafts {
  */
 export function CrossoverScreen({
   initialScenario,
+  initialSettings,
   services,
   onScenarioChange,
   onStartWithDefault,
 }: CrossoverScreenProps) {
-  const [edited, setRequest] = useState<Request>({ scenario: initialScenario, settings: {} })
+  const [edited, setRequest] = useState<Request>({
+    scenario: initialScenario,
+    settings: initialSettings ?? {},
+  })
   // 표시 통화와 환율은 문맥 막대가 바꾸므로 저장소의 값을 사용한다. 분석 조작 값과 다른 입력은 화면의 값을 유지한다.
   const { displayCurrency, exchangeRate } = initialScenario
   const request = useMemo(() => {
@@ -180,6 +185,10 @@ export function CrossoverScreen({
         data-stale={calculated.request !== request}
         aria-busy={calculating}
       >
+        <p>
+          사용량·처리량·운영비 조작은 이 화면의 참고 분석에만 사용한다. 측정값 불러오기는 현재
+          입력의 처리량 근거를 바꾼다.
+        </p>
         <ThroughputSourceBanner
           throughput={view.throughput}
           {...(hardware === undefined

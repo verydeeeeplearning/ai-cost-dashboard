@@ -363,7 +363,7 @@ function responseTargetIssues(target: ResponseTargetInput | undefined, base: str
   ]
 }
 
-function throughputIssues(input: ScenarioInput): FieldIssue[] {
+export function throughputIssues(input: Pick<ScenarioInput, 'throughput'>): FieldIssue[] {
   const { throughput } = input
   if (throughput === undefined) {
     return []
@@ -470,7 +470,10 @@ function budgetIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[
  * 표시 통화는 기준정보 통화이거나 기준정보에 환율을 기록한 통화여야 한다. 사용자 입력 환율은 환산하는 표시 통화에만
  * 입력하며, 0보다 커야 한다.
  */
-function displayCurrencyIssues(input: ScenarioInput, release: ScopedRelease): FieldIssue[] {
+export function displayCurrencyIssues(
+  input: Pick<ScenarioInput, 'displayCurrency' | 'exchangeRate'>,
+  release: ScopedRelease,
+): FieldIssue[] {
   const { displayCurrency, exchangeRate } = input
   const known = [release.currency, ...release.exchangeRates.map(({ currency }) => currency)]
   const currencyIssues =

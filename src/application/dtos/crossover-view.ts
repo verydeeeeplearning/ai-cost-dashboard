@@ -10,6 +10,8 @@ import type { MeasuredThroughputDto, ThroughputDto } from '@/application/dtos/sc
 
 /** 전환 지점 화면의 조작 값이다. 값을 비우면 기준정보와 시나리오의 기본값을 사용한다. */
 export interface CrossoverSettings {
+  readonly workloadId?: string
+  readonly apiOptionId?: string
   readonly selfHostOptionId?: string
   /** GPU당 월 처리량(토큰)이다. 지정하면 추정값으로 계산한다. */
   readonly tokensPerGpuPerMonth?: string

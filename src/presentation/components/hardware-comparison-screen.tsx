@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useId, useMemo, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { CostValueDto, MoneyDto } from '@/application/dtos/common'
 import {
   PRICE_REGIONS,
@@ -13,6 +13,8 @@ import {
   type HardwareSettings,
 } from '@/application/dtos/hardware-comparison-view'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { DecisionDraft } from '@/application/scenario/decision-draft'
+import type { CrossoverSettings } from '@/application/dtos/crossover-view'
 import type { Result } from '@/application/errors'
 import { COPY, PRICING_CONDITION_LABELS } from '@/presentation/copy'
 import {
@@ -50,41 +52,42 @@ import { HardwareCurveChart, type ChartLoader } from './hardware-curve-chart'
 import { CalculationFailure } from './scenario-gate'
 
 /** 하드웨어 비교 화면이 사용하는 유스케이스다. 화면은 계산 규칙을 직접 호출하지 않는다. */
-export interface HardwareComparisonServices {
+export interface HardwareComparisonServices<T = ScenarioInput> {
   readonly compareHardware: (
-    input: ScenarioInput,
+    input: T,
     settings: HardwareComparisonSettings,
   ) => Promise<Result<HardwareComparisonViewDto>>
   /** 하드웨어를 대상 업무에 적용한 시나리오를 만든다. 없으면, 조합에 적용 버튼을 표시하지 않는다. */
   readonly applyHardwareOption?: (
-    input: ScenarioInput,
+    input: T,
     request: ApplyHardwareRequest,
-  ) => Promise<Result<AppliedHardwareOptionDto>>
+  ) => Promise<Result<AppliedHardwareOptionDto<T>>>
 }
 
 export type { HardwareScreenState }
 
-interface HardwareComparisonScreenProps {
-  readonly initialScenario: ScenarioInput
-  readonly services: HardwareComparisonServices
+interface HardwareComparisonScreenProps<T extends ScenarioInput | DecisionDraft> {
+  readonly initialScenario: T
+  readonly services: HardwareComparisonServices<T>
   readonly initialState?: Partial<HardwareScreenState>
   /** 화면 상태가 바뀔 때마다 호출한다. 페이지는 공유 주소에 기록한다. */
   readonly onStateChange?: (state: HardwareScreenState) => void
   readonly chartLoader?: ChartLoader
   readonly onStartWithDefault?: () => void
   /** 하드웨어를 조합에 적용해 바뀐 시나리오를 받는다. 없으면, 조합에 적용 버튼을 표시하지 않는다. */
-  readonly onScenarioChange?: (scenario: ScenarioInput) => void
+  readonly onScenarioChange?: (scenario: T) => void
   /** 적용한 시나리오로 조합 화면을 여는 주소를 만든다. */
-  readonly mixHrefFor?: (scenario: ScenarioInput) => string
+  readonly mixHrefFor?: (scenario: T) => string
+  readonly crossoverHrefFor?: (scenario: T, settings: CrossoverSettings) => string
 }
 
-interface Request {
-  readonly scenario: ScenarioInput
+interface Request<T> {
+  readonly scenario: T
   readonly settings: HardwareComparisonSettings
 }
 
-interface Outcome {
-  readonly request: Request
+interface Outcome<T> {
+  readonly request: Request<T>
   readonly error?: ScreenErrorDto
 }
 
@@ -98,6 +101,8 @@ type ApplyOutcome =
       readonly text: string
       readonly notice?: string
       readonly href?: string
+      readonly linkText?: string
+      readonly crossoverHref?: string
     }
   | { readonly status: 'failed'; readonly text: string }
 
@@ -106,7 +111,7 @@ type ApplyOutcome =
  * 그래프의 운영점에서 읽은 값으로만 표시한다(SC8). 조작 값이 바뀌면, 유스케이스로 다시 계산하고, 계산 중이거나 입력
  * 오류가 있으면, 이전 결과를 이전 입력 기준이라고 표시한다.
  */
-export function HardwareComparisonScreen({
+export function HardwareComparisonScreen<T extends ScenarioInput | DecisionDraft = ScenarioInput>({
   initialScenario,
   services,
   initialState,
@@ -115,7 +120,8 @@ export function HardwareComparisonScreen({
   onStartWithDefault,
   onScenarioChange,
   mixHrefFor,
-}: HardwareComparisonScreenProps) {
+  crossoverHrefFor,
+}: HardwareComparisonScreenProps<T>) {
   const [settings, setSettings] = useState<HardwareComparisonSettings>(initialState?.settings ?? {})
   const [metric, setMetric] = useState<HardwareMetric>(initialState?.metric ?? 'throughput')
   const [hidden, setHidden] = useState<readonly string[]>(initialState?.hidden ?? [])
@@ -124,11 +130,22 @@ export function HardwareComparisonScreen({
     () => ({ scenario: initialScenario, settings }),
     [initialScenario, settings],
   )
+  const currentRequest = useRef(request)
+  useEffect(() => {
+    currentRequest.current = request
+  }, [request])
+  const mounted = useRef(true)
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
   const [calculated, setCalculated] = useState<{
-    request: Request
+    request: Request<T>
     view: HardwareComparisonViewDto
   }>()
-  const [outcome, setOutcome] = useState<Outcome>()
+  const [outcome, setOutcome] = useState<Outcome<T>>()
   const [evidenceId, setEvidenceId] = useState<string>()
   const [applying, setApplying] = useState<string>()
   const [applyOutcome, setApplyOutcome] = useState<ApplyOutcome>()
@@ -204,8 +221,17 @@ export function HardwareComparisonScreen({
         return
       }
       setApplying(hardwareId)
+      const origin = request
       const result = await settle(applyHardware(initialScenario, { hardwareId, settings }))
+      if (!mounted.current) return
       setApplying(undefined)
+      if (currentRequest.current !== origin) {
+        setApplyOutcome({
+          status: 'failed',
+          text: '입력이나 비교 조건이 바뀌었다. 현재 조건으로 GPU를 다시 적용한다.',
+        })
+        return
+      }
       if (!result.ok) {
         const reason = result.error.issues[0]?.message ?? result.error.message
         setApplyOutcome({ status: 'failed', text: COPY.hardwarePage.applyFailed(reason) })
@@ -240,9 +266,27 @@ export function HardwareComparisonScreen({
               ),
             }),
         ...(mixHrefFor === undefined ? {} : { href: mixHrefFor(scenario) }),
+        ...('schemaVersion' in scenario ? {} : { linkText: '업무·조건에서 최초 기준 설정' }),
+        ...(crossoverHrefFor === undefined || view.apiBaseline === undefined
+          ? {}
+          : {
+              crossoverHref: crossoverHrefFor(scenario, {
+                selfHostOptionId: result.value.optionId,
+                workloadId,
+                apiOptionId: view.apiBaseline.optionId,
+              }),
+            }),
       })
     },
-    [applyHardware, initialScenario, mixHrefFor, onScenarioChange, settings],
+    [
+      applyHardware,
+      initialScenario,
+      mixHrefFor,
+      crossoverHrefFor,
+      onScenarioChange,
+      request,
+      settings,
+    ],
   )
   const canApply = applyHardware !== undefined && onScenarioChange !== undefined
   const copy = COPY.hardwarePage
@@ -272,6 +316,16 @@ export function HardwareComparisonScreen({
 
   return (
     <div className={styles.screen}>
+      <p>
+        GPU 비교 조작은 참고 분석에만 사용한다. ‘조합에 적용’은 대상 업무의 대안·측정
+        곡선·가격·운영점을 현재 입력에 반영한다.
+      </p>
+      {view.costBasis === undefined ? null : (
+        <p>
+          최초 기준 설정 전의 업무 참고 비용이다. 전체 검토 금액은 업무·조건에서 기준을 확인한 뒤
+          계산한다.
+        </p>
+      )}
       {error !== undefined && error.code !== 'INVALID_SCENARIO' ? (
         <p role="alert">{copy.failed(error.code, error.message)}</p>
       ) : null}
@@ -284,44 +338,48 @@ export function HardwareComparisonScreen({
         </section>
       )}
       <section aria-label={copy.conditions} className={styles.conditions}>
-        <label className={styles.field}>
-          <span>{copy.workloadLabel}</span>
-          <select
-            value={view.workloadId}
-            onChange={(event) => updateSetting('workloadId', event.target.value)}
-          >
-            {view.workloads.map((workload) => (
-              <option key={workload.id} value={workload.id}>
-                {copy.workloadOption(workload.name, formatTokens(workload.monthlyTokens))}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className={styles.field}>
-          <span>{copy.modelLabel}</span>
-          <select
-            value={view.model.key}
-            onChange={(event) => {
-              setSettings((current) =>
-                withEntry(
+        {'schemaVersion' in initialScenario ? (
+          <label className={styles.field}>
+            <span>{copy.workloadLabel}</span>
+            <select
+              value={view.workloadId}
+              onChange={(event) => updateSetting('workloadId', event.target.value)}
+            >
+              {view.workloads.map((workload) => (
+                <option key={workload.id} value={workload.id}>
+                  {copy.workloadOption(workload.name, formatTokens(workload.monthlyTokens))}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+        {'schemaVersion' in initialScenario ? (
+          <label className={styles.field}>
+            <span>{copy.modelLabel}</span>
+            <select
+              value={view.model.key}
+              onChange={(event) => {
+                setSettings((current) =>
                   withEntry(
-                    withEntry(current, 'modelKey', event.target.value),
-                    'precision',
+                    withEntry(
+                      withEntry(current, 'modelKey', event.target.value),
+                      'precision',
+                      undefined,
+                    ),
+                    'hardware',
                     undefined,
                   ),
-                  'hardware',
-                  undefined,
-                ),
-              )
-            }}
-          >
-            {view.models.map((model) => (
-              <option key={model.key} value={model.key}>
-                {copy.modelOption(model.name, tierLabel(model.qualityTier))}
-              </option>
-            ))}
-          </select>
-        </label>
+                )
+              }}
+            >
+              {view.models.map((model) => (
+                <option key={model.key} value={model.key}>
+                  {copy.modelOption(model.name, tierLabel(model.qualityTier))}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
         <label className={styles.field}>
           <span>{copy.scenarioLabel}</span>
           <select
@@ -630,7 +688,13 @@ function ApplyResult({
               {outcome.href === undefined ? null : (
                 <>
                   {' '}
-                  <Link href={outcome.href}>{copy.appliedLink}</Link>
+                  <Link href={outcome.href}>{outcome.linkText ?? copy.appliedLink}</Link>
+                </>
+              )}
+              {outcome.crossoverHref === undefined ? null : (
+                <>
+                  {' '}
+                  · <Link href={outcome.crossoverHref}>같은 업무·API로 전환 지점 확인</Link>
                 </>
               )}
             </p>
