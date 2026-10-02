@@ -68,6 +68,6 @@ export type ForecastComparisonDto = ForecastBaseDto &
   )
 export type OptimizationExperimentDto = SaveResultDto & {
   readonly experimentId: string
-  readonly status: 'calculated' | 'needs_input'
+  readonly status: 'calculated' | 'needs_input' | 'failed'
   readonly pendingInputs: readonly { readonly experiment: string; readonly reasonCode: string }[]
 }

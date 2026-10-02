@@ -14,6 +14,7 @@ import { assertQuota, type RevisionWriter } from '@/application/platform/revisio
 import { hardwareSourcesOf, type HardwareSources } from '@/application/scenario/hardware-references'
 import { prepareScenario } from '@/application/scenario/prepare-scenario'
 import { assessExperiments } from '@/application/scenario/experiment-settings'
+import { AdoptImprovements } from '@/application/use-cases/adopt-improvements'
 import { assertProjectWritable } from '@/domain/platform/projects/project'
 import { normalizeScenarioName } from '@/domain/platform/projects/scenario'
 import { withProjectTransaction } from '../projects/project-context'
@@ -21,11 +22,18 @@ import { saveResult } from '../projects/project-mappers'
 import { requireRevision } from '../calculations/calculation-context'
 import { requireUniqueName } from '../scenarios/scenario-context'
 
-export interface CreateExperimentRequest {
+export type CreateExperimentRequest = {
   readonly baseRevisionId: string
   readonly name: string
   readonly experiments: unknown
-}
+} & (
+  | { readonly mode?: 'preview' }
+  | {
+      readonly mode: 'adopt'
+      readonly expectedInputHash: string
+      readonly expectedPreviewHash: string
+    }
+)
 export class CreateOptimizationExperiment {
   constructor(
     private readonly dependencies: HardwareSources & {
@@ -60,9 +68,16 @@ export class CreateOptimizationExperiment {
         )
         const prepared = await this.dependencies.writer.prepare(
           {
-            input: { ...(source.input as ScenarioInput), experiments: request.experiments },
+            input:
+              request.mode === 'adopt'
+                ? {
+                    ...(source.input as ScenarioInput),
+                    schemaVersion: 6,
+                    adoptedImprovements: request.experiments,
+                  }
+                : { ...(source.input as ScenarioInput), experiments: request.experiments },
             assumptions: source.assumptions as RevisionAssumptions,
-            note: '실험 설정 저장',
+            note: request.mode === 'adopt' ? '개선안 채택' : '실험 설정 저장',
           },
           tx,
           {
@@ -71,16 +86,45 @@ export class CreateOptimizationExperiment {
             keptReleaseId: source.referenceReleaseId,
           },
         )
-        const calculation = await prepareScenario(prepared.input, {
+        const dependencies = {
           referenceData: this.dependencies.writer.referenceDataFor(prepared, tx),
           hasher: this.dependencies.hasher,
           ...hardwareSourcesOf(this.dependencies),
-        })
-        const assessments = assessExperiments(prepared.input, calculation.release)
+          modelPerformance: tx.modelPerformanceSnapshots,
+          ...(context.actor.kind === 'user'
+            ? {
+                performanceContext: {
+                  organizationId: project.organizationId,
+                  actorUserId: context.actor.userId,
+                },
+              }
+            : {}),
+        }
+        if (request.mode === 'adopt') {
+          const adopted = await new AdoptImprovements(dependencies).execute(
+            source.input as ScenarioInput,
+            {
+              mode: 'adopt',
+              rules: prepared.input.adoptedImprovements ?? {},
+              inputHash: request.expectedInputHash,
+              previewHash: request.expectedPreviewHash,
+            },
+          )
+          if (!adopted.ok)
+            throw new PlatformError('INVALID_SCENARIO', adopted.error.message, {
+              fieldErrors: adopted.error.issues,
+            })
+        }
+        const calculation = await prepareScenario(prepared.input, dependencies)
+        const assessments = assessExperiments(
+          prepared.input,
+          calculation.release,
+          calculation.model.options,
+        )
         const invalid = assessments.flatMap((item) =>
           item.status === 'invalid' ? item.issues : [],
         )
-        if (invalid.length)
+        if (request.mode !== 'adopt' && invalid.length)
           throw new PlatformError('INVALID_SCENARIO', undefined, { fieldErrors: invalid })
         const scenario = {
           id: this.dependencies.ids.next(),
@@ -119,13 +163,18 @@ export class CreateOptimizationExperiment {
           },
           tx.audit,
         )
-        const pendingInputs = assessments
+        const pendingInputs = (request.mode === 'adopt' ? [] : assessments)
           .filter((item) => item.status === 'needs_input')
           .map((item) => ({ experiment: item.kind, reasonCode: 'MISSING_INPUT' }))
         return {
           ...(await saveResult(tx, saved)),
           experimentId: scenario.id,
-          status: pendingInputs.length ? 'needs_input' : 'calculated',
+          status:
+            saved.run.status === 'failed'
+              ? 'failed'
+              : pendingInputs.length
+                ? 'needs_input'
+                : 'calculated',
           pendingInputs,
         }
       },

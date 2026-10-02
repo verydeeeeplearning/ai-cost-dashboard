@@ -6,6 +6,11 @@ import { callRoute } from '../../support/http'
 import type { ApproveBaselineDto } from '@/application/platform/dtos/budgets'
 import { HTTP_INPUT } from '../../support/project-http'
 import { PARITY_SCENARIOS } from '../../support/scenarios'
+import { AdoptImprovements } from '@/application/use-cases/adopt-improvements'
+import { valueOrThrow } from '@/application/errors'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { OptimizationExperimentDto } from '@/application/platform/dtos/budgets'
+import type { StoredReportDto } from '@/application/platform/dtos/calculations'
 
 describe('승인 예산 API F1~F5', () => {
   let f: Awaited<ReturnType<typeof createProjectHttpFixture>>
@@ -13,6 +18,109 @@ describe('승인 예산 API F1~F5', () => {
     f = await createProjectHttpFixture()
   })
   afterEach(async () => f.database.close())
+  async function adoptionRequest(baseRevisionId: string) {
+    const detail = await f.call('D14', `/api/scenario-revisions/${baseRevisionId}`, {
+      revisionId: baseRevisionId,
+    })
+    const input = (detail.body as { input: ScenarioInput }).input
+    const rules = {
+      contextReduction: { enabled: true, workloadIds: ['productivity'], reduction: '0.2' },
+    }
+    const preview = await f.deps.unitOfWork.run(async (tx) =>
+      valueOrThrow(
+        await new AdoptImprovements({
+          referenceData: tx.referenceData,
+          hasher: f.deps.hasher,
+        }).preview(input, { mode: 'adopt', rules }),
+      ),
+    )
+    return {
+      baseRevisionId,
+      name: '서버 개선 채택',
+      experiments: rules,
+      mode: 'adopt' as const,
+      expectedInputHash: preview.inputHash,
+      expectedPreviewHash: preview.previewHash,
+    }
+  }
+
+  it('명시 채택 요청의 중복은 같은 개정과 실행을 반환하고 권한 회수 뒤에는 재응답하지 않는다', async () => {
+    const project = await f.project()
+    const saved = await f.scenario(project.id)
+    await f.role('editor')
+    const body = await adoptionRequest(saved.revision.id)
+    const routes = createBudgetApiRoutes(f.deps)
+    const key = randomUUID()
+    const send = () =>
+      callRoute(routes.F5, f.request('/api/optimization-experiments', 'POST', body, key))
+    const first = await send()
+    expect(first.status).toBe(201)
+    const adopted = first.body as OptimizationExperimentDto
+    const revision = await f.call('D14', `/api/scenario-revisions/${adopted.revision.id}`, {
+      revisionId: adopted.revision.id,
+    })
+    expect(revision.body).toMatchObject({
+      input: { schemaVersion: 6, adoptedImprovements: body.experiments },
+    })
+    const stored = (
+      await f.call('E3', `/api/calculations/${adopted.run.id}/report`, { runId: adopted.run.id })
+    ).body as StoredReportDto
+    const original = (
+      await f.call('E3', `/api/calculations/${saved.run.id}/report`, { runId: saved.run.id })
+    ).body as StoredReportDto
+    expect(stored.resultDocument.version).toBe(2)
+    expect(stored.resultDocument.scenario.adoptedImprovements).toEqual(body.experiments)
+    expect(stored.resultDocument.selected.cumulative).not.toEqual(
+      original.resultDocument.selected.cumulative,
+    )
+    expect(stored.resultDocument.baseline).toEqual(original.resultDocument.baseline)
+    const replay = await send()
+    expect(replay.status).toBe(201)
+    expect(replay.body).toEqual(first.body)
+    expect(
+      (
+        await callRoute(
+          routes.F5,
+          f.request('/api/optimization-experiments', 'POST', { ...body, name: '다른 채택' }, key),
+        )
+      ).status,
+    ).toBe(409)
+    await f.role('viewer')
+    expect((await send()).status).toBe(403)
+  })
+
+  it.each(['원본 해시 누락', '미리보기 해시 누락', '조작된 해시', '변경된 규칙'] as const)(
+    '명시 채택의 기대 근거를 서버에서 검사한다: %s',
+    async (change) => {
+      const project = await f.project()
+      const saved = await f.scenario(project.id)
+      const body = await adoptionRequest(saved.revision.id)
+      const { expectedInputHash, expectedPreviewHash, ...rest } = body
+      const request =
+        change === '원본 해시 누락'
+          ? { ...rest, expectedPreviewHash }
+          : change === '미리보기 해시 누락'
+            ? { ...rest, expectedInputHash }
+            : change === '조작된 해시'
+              ? { ...body, expectedPreviewHash: '0'.repeat(64) }
+              : {
+                  ...body,
+                  experiments: {
+                    contextReduction: { ...body.experiments.contextReduction, reduction: '0.3' },
+                  },
+                }
+      const result = await callRoute(
+        createBudgetApiRoutes(f.deps).F5,
+        f.request('/api/optimization-experiments', 'POST', request),
+      )
+      expect(result.status).toBe(422)
+      expect(
+        (await f.call('D7', `/api/projects/${project.id}/scenarios`, { projectId: project.id }))
+          .body,
+      ).toMatchObject({ items: [expect.objectContaining({ id: saved.scenario.id })] })
+    },
+  )
+
   it('원화 표시 승인 금액을 고정하고, 표시 통화가 달라도 계산 통화로 비교한다', async () => {
     const project = await f.project(),
       routes = createBudgetApiRoutes(f.deps)
