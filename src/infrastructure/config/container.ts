@@ -13,6 +13,7 @@ import { ExportResultJson } from '@/application/use-cases/export-result-json'
 import { ImportThroughputMeasurements } from '@/application/use-cases/import-throughput-measurements'
 import { CompareHardware } from '@/application/use-cases/compare-hardware'
 import { CompareModelPerformance } from '@/application/use-cases/compare-model-performance'
+import { ReadDecisionWorkloads } from '@/application/use-cases/read-decision-workloads'
 import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import { ListScenarios } from '@/application/use-cases/list-scenarios'
 import { LoadScenario } from '@/application/use-cases/load-scenario'
@@ -91,6 +92,7 @@ export interface Container {
   readonly listModelCatalog: ListModelCatalog
   readonly compareHardware: CompareHardware
   readonly compareModelPerformance: CompareModelPerformance
+  readonly readDecisionWorkloads: ReadDecisionWorkloads
   /** 새 견적의 현재 자료 묶음이다. http 방식은 A2를, 번들 방식은 번들 기본 버전을 사용한다(2D 6-1). */
   readonly resolveCurrentDataBundle: ResolveCurrentDataBundle
   /** 새 가격 버전으로 바꿨을 때의 결론 영향이다(2D 6-3). */
@@ -176,6 +178,7 @@ export function createContainer(options: ContainerOptions = {}): Container {
     },
     exchangeRates: httpCurrent === null ? null : new HttpExchangeRateReader(fetchJson),
     createDefaultScenario: new CreateDefaultScenario({ referenceData }),
+    readDecisionWorkloads: new ReadDecisionWorkloads({ referenceData }),
     switchWorkloadSet: new SwitchWorkloadSet({ referenceData }),
     listReferenceVersions: new ListReferenceVersions({ referenceData }),
     changeReferenceVersion: new ChangeReferenceVersion({ referenceData }),

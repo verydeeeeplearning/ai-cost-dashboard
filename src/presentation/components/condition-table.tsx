@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState, type ReactNode } from 'react'
+import { Children, isValidElement, useId, useState, type ReactNode } from 'react'
 import type { FieldIssue } from '@/application/errors'
 import {
   DATA_REQUIREMENTS,
@@ -27,12 +27,18 @@ import styles from './condition-table.module.css'
 import { Panel } from './dashboard-grid'
 import { ScrollRegion } from './scroll-region'
 
-interface ConditionTableProps {
-  readonly scenario: ScenarioInput
+export type ConditionInput = Pick<ScenarioInput, 'periods' | 'workloads'> & {
+  readonly pricingCondition: ScenarioInput['pricingCondition'] | null
+}
+export type ConditionOverview = Pick<ScenarioOverviewDto, 'periods' | 'workloads'>
+interface ConditionTableProps<T extends ConditionInput> {
+  readonly scenario: T
   /** 업무 이름, 기간 이름, 기준정보 기본값, 월 토큰 수요를 표시하는 데 사용한다. */
-  readonly overview: ScenarioOverviewDto
+  readonly overview: ConditionOverview
   readonly issues: readonly FieldIssue[]
-  readonly onChange: (scenario: ScenarioInput) => void
+  readonly onChange: (scenario: T) => void
+  readonly draft?: boolean
+  readonly layout?: 'workload' | 'table'
 }
 
 interface ControlProps {
@@ -93,7 +99,14 @@ function audienceGroupOf(workloads: readonly WorkloadOverviewDto[]): string {
  * 응답 속도 목표, 월 토큰 수요를 한 행에 표시한다. 기준정보와 다른 수요 가정은 사용자 입력으로 강조하고 기준값으로
  * 되돌릴 수 있다. 모든 입력은 10진 문자열로 전달하고, 형식과 범위는 유스케이스가 필드 경로와 함께 검사한다.
  */
-export function ConditionTable({ scenario, overview, issues, onChange }: ConditionTableProps) {
+export function ConditionTable<T extends ConditionInput>({
+  scenario,
+  overview,
+  issues,
+  onChange,
+  draft = false,
+  layout = 'table',
+}: ConditionTableProps<T>) {
   const baseId = useId()
   const headingId = `${baseId}-heading`
   const [percentDrafts, setPercentDrafts] = useState<Readonly<Record<string, string>>>({})
@@ -102,7 +115,7 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
     path: string,
     label: string,
     control: (props: ControlProps) => ReactNode,
-    { visibleLabel = false, note, action }: FieldOptions = {},
+    { visibleLabel = layout === 'workload', note, action }: FieldOptions = {},
   ) => {
     renderedPaths.add(path)
     const issue = issues.find((item) => item.path === path)
@@ -163,7 +176,7 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
           <select
             {...props}
             className={styles.input}
-            value={scenario.pricingCondition}
+            value={scenario.pricingCondition ?? ''}
             onChange={(event) => {
               const pricingCondition = allowed(RENTAL_PRICING_CONDITIONS, event.target.value)
               if (pricingCondition !== undefined) {
@@ -171,6 +184,7 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
               }
             }}
           >
+            {draft ? <option value="">단가 조건 미선택</option> : null}
             {RENTAL_PRICING_CONDITIONS.map((value) => (
               <option key={value} value={value}>
                 {PRICING_CONDITION_LABELS[value] ?? value}
@@ -236,30 +250,34 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
           data-user-input={userInput}
           inputMode="decimal"
           maxLength={MAX_DECIMAL_TEXT_LENGTH}
-          value={entered ?? defaultValue}
+          value={entered ?? (draft ? '' : defaultValue)}
           onChange={(event) => {
             const text = event.target.value
-            change(text === defaultValue ? undefined : text)
+            change(!draft && text === defaultValue ? undefined : text)
           }}
         />
       ),
-      userInput
+      userInput || draft
         ? {
             note: (
               <>
-                <span className={styles.srOnly}>{COPY.conditions.userInput}</span>{' '}
-                {COPY.conditions.defaultValue(groupDigits(defaultValue))}
+                {!draft ? (
+                  <span className={styles.srOnly}>{COPY.conditions.userInput} </span>
+                ) : null}{' '}
+                {draft
+                  ? `참고값 ${groupDigits(defaultValue)}`
+                  : COPY.conditions.defaultValue(groupDigits(defaultValue))}
               </>
             ),
             action: (
               <button
                 type="button"
                 className={styles.reset}
-                aria-label={COPY.conditions.reset(label)}
-                title={COPY.conditions.reset(label)}
-                onClick={() => change(undefined)}
+                aria-label={draft ? `${label} 참고값 적용` : COPY.conditions.reset(label)}
+                title={draft ? `${label} 참고값 적용` : COPY.conditions.reset(label)}
+                onClick={() => change(draft ? defaultValue : undefined)}
               >
-                <span aria-hidden="true">↺</span>
+                <span aria-hidden="true">{draft ? '적용' : '↺'}</span>
               </button>
             ),
           }
@@ -314,7 +332,7 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
       return null
     }
     const base = `workloads.${workload.workloadId}`
-    return (
+    const row = (
       <tr key={workload.workloadId}>
         <th scope="row" className={styles.workload} title={workload.description}>
           {workload.name}
@@ -453,6 +471,52 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
         })}
       </tr>
     )
+    if (layout === 'table') return row
+    // ponytail: 표의 고정 열 순서를 재사용한다. 입력 열이 추가되면 이 구획의 범위도 함께 갱신한다.
+    const cells = Children.toArray(row.props.children)
+      .slice(1)
+      .map((cell) => (isValidElement<{ children: ReactNode }>(cell) ? cell.props.children : null))
+    const audienceEnd = 2 + overview.periods.length,
+      demandEnd = audienceEnd + DEMAND_PROFILE_FIELDS.length,
+      responseEnd = demandEnd + RESPONSE_TARGET_FIELDS.length
+    return (
+      <section
+        key={workload.workloadId}
+        className={styles.workloadSections}
+        aria-label={`${workload.name} 업무 조건`}
+      >
+        <h3>{workload.name}</h3>
+        <fieldset>
+          <legend>1. 사용자와 사용량</legend>
+          {cells.slice(2, demandEnd)}
+        </fieldset>
+        <fieldset>
+          <legend>2. 품질·데이터·속도</legend>
+          {cells.slice(0, 2)}
+          {cells.slice(demandEnd, responseEnd)}
+        </fieldset>
+        <details>
+          <summary>3. 가정 근거</summary>
+          <p>
+            참고값은 선택한 항목에만 적용한다. 직접 입력한 값과 출처의 참고값을 구분하여 검토한다.
+          </p>
+          {DEMAND_PROFILE_FIELDS.map((field) => (
+            <p key={field}>
+              {COPY.conditions.demandFields[field]}: {workload.demandProfile[field].defaultValue} ·{' '}
+              {workload.demandProfile[field].sourceRef ?? '기준자료 참고값'}
+            </p>
+          ))}
+        </details>
+        <p>
+          월 수요:{' '}
+          {workload.demand.length === 0
+            ? '계산 조건 입력 필요'
+            : workload.demand
+                .map((value) => `${value.periodId}: ${compactNumber(value.monthlyTotalTokens)}`)
+                .join(' · ')}
+        </p>
+      </section>
+    )
   })
 
   const otherIssues = issues.filter((issue) => !renderedPaths.has(issue.path))
@@ -476,51 +540,55 @@ export function ConditionTable({ scenario, overview, issues, onChange }: Conditi
           </ul>
         </div>
       )}
-      <ScrollRegion
-        label={COPY.scrollRegion.table(COPY.conditions.caption)}
-        className={styles.tableWrap}
-      >
-        <table className={styles.table}>
-          <caption className={styles.srOnly}>{COPY.conditions.caption}</caption>
-          <thead>
-            <tr>
-              <th rowSpan={2}>{COPY.conditions.workloadColumn}</th>
-              <th rowSpan={2}>{COPY.conditions.requiredTier}</th>
-              <th rowSpan={2}>{COPY.conditions.dataRequirement}</th>
-              <th colSpan={periodCount} className={styles.group}>
-                {audienceGroupOf(overview.workloads)}
-              </th>
-              <th colSpan={DEMAND_PROFILE_FIELDS.length} className={styles.group}>
-                {COPY.conditions.demandGroup}
-              </th>
-              <th colSpan={RESPONSE_TARGET_FIELDS.length} className={styles.group}>
-                {COPY.conditions.responseTargetGroup}
-              </th>
-              <th colSpan={periodCount} className={styles.group}>
-                {COPY.conditions.monthlyTokensGroup}
-              </th>
-            </tr>
-            <tr>
-              {overview.periods.map((period) => (
-                <th key={`rate-${period.periodId}`}>{period.label}</th>
-              ))}
-              {DEMAND_PROFILE_FIELDS.map((key) => (
-                <th key={key}>{COPY.conditions.demandFields[key]}</th>
-              ))}
-              {RESPONSE_TARGET_FIELDS.map((key) => (
-                <th key={`target-${key}`}>{COPY.conditions.responseTargetHeaders[key]}</th>
-              ))}
-              {overview.periods.map((period) => (
-                <th key={`tokens-${period.periodId}`} className={styles.tokensHeader}>
-                  {period.label}
+      {layout === 'workload' ? (
+        rows
+      ) : (
+        <ScrollRegion
+          label={COPY.scrollRegion.table(COPY.conditions.caption)}
+          className={styles.tableWrap}
+        >
+          <table className={styles.table}>
+            <caption className={styles.srOnly}>{COPY.conditions.caption}</caption>
+            <thead>
+              <tr>
+                <th rowSpan={2}>{COPY.conditions.workloadColumn}</th>
+                <th rowSpan={2}>{COPY.conditions.requiredTier}</th>
+                <th rowSpan={2}>{COPY.conditions.dataRequirement}</th>
+                <th colSpan={periodCount} className={styles.group}>
+                  {audienceGroupOf(overview.workloads)}
                 </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>{rows}</tbody>
-        </table>
-      </ScrollRegion>
-      <p className={styles.hint}>{COPY.conditions.hint}</p>
+                <th colSpan={DEMAND_PROFILE_FIELDS.length} className={styles.group}>
+                  {COPY.conditions.demandGroup}
+                </th>
+                <th colSpan={RESPONSE_TARGET_FIELDS.length} className={styles.group}>
+                  {COPY.conditions.responseTargetGroup}
+                </th>
+                <th colSpan={periodCount} className={styles.group}>
+                  {COPY.conditions.monthlyTokensGroup}
+                </th>
+              </tr>
+              <tr>
+                {overview.periods.map((period) => (
+                  <th key={`rate-${period.periodId}`}>{period.label}</th>
+                ))}
+                {DEMAND_PROFILE_FIELDS.map((key) => (
+                  <th key={key}>{COPY.conditions.demandFields[key]}</th>
+                ))}
+                {RESPONSE_TARGET_FIELDS.map((key) => (
+                  <th key={`target-${key}`}>{COPY.conditions.responseTargetHeaders[key]}</th>
+                ))}
+                {overview.periods.map((period) => (
+                  <th key={`tokens-${period.periodId}`} className={styles.tokensHeader}>
+                    {period.label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>{rows}</tbody>
+          </table>
+        </ScrollRegion>
+      )}
+      <p className={styles.hint}>{draft ? COPY.workloads.assumptionHint : COPY.conditions.hint}</p>
     </Panel>
   )
 }
@@ -571,7 +639,7 @@ function rangeText(path: string): string {
 }
 
 /** 입력 항목에 연결할 수 없는 오류의 대상 이름이다. 선택 오류는 업무 이름으로 표시한다. */
-function issueSubject(path: string, overview: ScenarioOverviewDto): string {
+function issueSubject(path: string, overview: ConditionOverview): string {
   const [key = '', workloadId = ''] = path.split('.')
   const workload = overview.workloads.find((item) => item.workloadId === workloadId)
   if (workload === undefined) {

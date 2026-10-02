@@ -5,6 +5,18 @@
   align-items: start;
   gap: 12px 24px;
 }
+.workloadSections fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  border: 1px solid var(--line);
+  margin: 16px 0;
+  padding: 16px;
+  min-width: 0;
+}
+.workloadSections .input {
+  max-width: 100%;
+}
 
 .heading {
   margin: 0;
@@ -134,6 +146,7 @@ input.input {
   padding: 8px 12px;
   font-size: 13px;
   color: var(--crit-ink);
+  overflow-wrap: anywhere;
 }
 
 .alert ul {

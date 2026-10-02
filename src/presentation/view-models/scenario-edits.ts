@@ -76,12 +76,12 @@ export function withDisplaySettings(
  * 업무 하나의 수요 가정 항목을 바꾼 새 시나리오를 만든다. 값이 없으면 항목을 빼서 기준정보 값으로 계산하게 하고,
  * 남은 항목이 없으면 수요 가정 입력을 뺀다. 다른 업무와 원래 시나리오는 바꾸지 않는다.
  */
-export function withDemandValue(
-  scenario: ScenarioInput,
+export function withDemandValue<T extends Pick<ScenarioInput, 'workloads'>>(
+  scenario: T,
   workloadId: string,
   field: DemandProfileField,
   value: string | undefined,
-): ScenarioInput {
+): T {
   return withWorkloadEntry(scenario, workloadId, (entry) => withDemand(entry, field, value))
 }
 
@@ -89,12 +89,12 @@ export function withDemandValue(
  * 업무 하나의 응답 속도 목표 항목을 바꾼 새 시나리오를 만든다. 입력하지 않은 항목은 빈 값으로 두고,
  * 두 항목이 모두 비면 응답 속도 목표를 뺀다. 다른 업무와 원래 시나리오는 바꾸지 않는다.
  */
-export function withResponseTarget(
-  scenario: ScenarioInput,
+export function withResponseTarget<T extends Pick<ScenarioInput, 'workloads'>>(
+  scenario: T,
   workloadId: string,
   field: keyof ResponseTargetInput,
   value: string,
-): ScenarioInput {
+): T {
   return withWorkloadEntry(scenario, workloadId, (entry) => {
     const target: ResponseTargetInput = {
       outputTokens: entry.responseTarget?.outputTokens ?? '',
@@ -108,11 +108,11 @@ export function withResponseTarget(
   })
 }
 
-function withWorkloadEntry(
-  scenario: ScenarioInput,
+function withWorkloadEntry<T extends Pick<ScenarioInput, 'workloads'>>(
+  scenario: T,
   workloadId: string,
   change: (entry: ScenarioWorkloadInput) => ScenarioWorkloadInput,
-): ScenarioInput {
+): T {
   return {
     ...scenario,
     workloads: scenario.workloads.map((entry) =>

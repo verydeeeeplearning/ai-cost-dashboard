@@ -775,6 +775,25 @@ export const COPY = {
       '기본 시나리오로 다시 시작할 수 있다. 이 시나리오에서 바꾼 입력은 적용되지 않는다.',
     issue: (message: string, path: string) => `${message} (${path})`,
   },
+  workloads: {
+    title: '업무·조건',
+    assumptionHint:
+      '입력 칸의 숫자만 수요에 사용한다. 참고값은 선택한 필드의 적용 버튼으로 채운다. 응답 속도 목표는 두 값을 함께 입력하고, 두 칸을 비우면 조건을 확인하지 않는다.',
+    intro:
+      '사용자와 사용량, 품질·데이터·속도, 가정 근거를 차례로 확인한다. 빈칸은 예시나 0으로 계산하지 않는다.',
+    workloadView: '업무 보기',
+    tableView: '표 보기',
+    mode: '견적 방식',
+    chooseMode: '방식 선택',
+    chooseWorkload: '대상 업무',
+    check: '필수 입력 확인',
+    compare: '조건으로 후보 비교',
+    home: '검토 홈',
+    readFailed: '업무 기준자료를 불러오지 못했다.',
+    retry: '자료 조회 재시도',
+    loading: '업무 기준자료를 불러오는 중이다.',
+    missing: '월 수요: 계산 조건 입력 필요',
+  },
   nav: {
     label: '화면',
     management: '관리',
