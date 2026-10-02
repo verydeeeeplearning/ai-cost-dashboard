@@ -29,6 +29,7 @@ describe('공개 링크 관리', () => {
     fireEvent.click(screen.getByRole('button', { name: '공개 링크 발급' }))
     expect(screen.getByRole('button', { name: '발급하기' })).toBeDisabled()
     expect(screen.getByText(/링크를 아는 사람은 로그인 없이/)).toBeInTheDocument()
+    expect(screen.getByText(/입력 이름·메모는 자동으로 익명화하지 않는다/)).toBeInTheDocument()
     fireEvent.click(screen.getByRole('checkbox', { name: '공개 범위를 확인했다' }))
     fireEvent.click(screen.getByRole('button', { name: '발급하기' }))
     expect(await screen.findByRole('textbox', { name: '공개 링크 주소' })).toHaveValue(

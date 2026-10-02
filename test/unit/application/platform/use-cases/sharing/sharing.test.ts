@@ -10,6 +10,7 @@ import {
 import { createProjectFakes } from '../../../../../support/platform-project-fakes'
 import { JsonResultExporter } from '@/infrastructure/export/json-result-exporter'
 import { CsvResultExporter } from '@/infrastructure/export/csv-result-exporter'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
 
 async function setup(roles: readonly ('admin' | 'editor')[] = ['admin']) {
   const f = createProjectFakes(roles),
@@ -26,6 +27,65 @@ async function setup(roles: readonly ('admin' | 'editor')[] = ['admin']) {
   return { ...deps, saved, issue: new IssuePublicLink(deps), view: new ViewSharedRevision(deps) }
 }
 describe('공개 링크 유스케이스 U48~U53', () => {
+  it.each(['계약', '조직 환율', '미확인 성능'] as const)(
+    '이전에 발급한 링크도 현재 저장 참조가 내부 자료이면 조회와 파일을 거부한다: %s',
+    async (kind) => {
+      const f = await setup()
+      const issued = await f.issue.execute(
+        f.context,
+        f.saved.revision.id,
+        true,
+        'https://example.test',
+      )
+      const revision = f.state.revisions[0]!
+      f.state.revisions[0] = {
+        ...revision,
+        input: {
+          ...(revision.input as ScenarioInput),
+          schemaVersion: 6,
+          references: {
+            publicReleaseId: revision.referenceReleaseId,
+            contractReleaseId: kind === '계약' ? 'internal-contract' : null,
+            contractPolicy: kind === '계약' ? 'contract_required' : 'public_only',
+            valuationDate: '2026-10-02',
+            exchangeRateRevisionId: null,
+            throughputSelections: [],
+            ...(kind === '조직 환율'
+              ? {
+                  exchangeRate: {
+                    rate: '1400',
+                    asOf: '2026-10-02',
+                    provider: 'organization' as const,
+                  },
+                }
+              : {}),
+            ...(kind === '미확인 성능'
+              ? {
+                  modelPerformanceSelections: [
+                    {
+                      modelId: 'private-model',
+                      modelRevisionId: 'private-revision',
+                      snapshotId: 'private-snapshot',
+                      snapshotHash: 'a'.repeat(64),
+                      metricIds: ['aa_intelligence_index'] as const,
+                    },
+                  ],
+                }
+              : {}),
+          },
+        },
+      }
+      await expect(f.view.execute(issued.token!)).rejects.toMatchObject({
+        code: 'PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN',
+      })
+      const exporter = new ExportSharedRevision({ ...f, view: f.view })
+      for (const format of ['json', 'csv'] as const)
+        await expect(exporter.execute(issued.token!, format)).rejects.toMatchObject({
+          code: 'PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN',
+        })
+      expect(f.state.publicLinks).toHaveLength(1)
+    },
+  )
   it('발급 응답에만 원문과 주소가 있고, 저장소에는 해시만 있다', async () => {
     const f = await setup()
     const result = await f.issue.execute(
