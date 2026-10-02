@@ -246,6 +246,25 @@ describe('승인 예산 유스케이스 U43~U47', () => {
       }),
     ).rejects.toMatchObject({ code: 'SCENARIO_NAME_TAKEN' })
   })
+  it('모드를 생략한 유효한 실험 저장은 미리보기만 보관하고 일반 실행과 승인 금액을 바꾸지 않는다', async () => {
+    const f = await setup()
+    const approved = await f.approve.execute(f.context, f.scenario.projectId, f.request)
+    const original = structuredClone(f.state.revisions[0])
+    const result = await new CreateOptimizationExperiment(f).execute(f.context, {
+      baseRevisionId: f.saved.revision.id,
+      name: '미채택 문맥 미리보기',
+      experiments: { contextReduction: { enabled: true, workloadIds: ['chat'], reduction: '0.2' } },
+    })
+    const revision = f.state.revisions.find((row) => row.id === result.revision.id)
+    const run = f.state.runs.find((row) => row.id === result.run.id)
+    expect(revision?.input).toMatchObject({
+      experiments: { contextReduction: { reduction: '0.2' } },
+    })
+    expect(Object(revision?.input).adoptedImprovements).toBeUndefined()
+    expect(run?.resultSummary).toEqual(f.state.runs[0]?.resultSummary)
+    expect(f.state.revisions[0]).toEqual(original)
+    expect(f.state.baselines[0]?.id).toBe(approved.baseline.id)
+  })
   it('형식 4 개정본에서 만든 실험 시나리오도 같은 스냅숏으로 실험 설정을 검사하고, 계산한다', async () => {
     const f = createProjectFakes(),
       scenario = f.seedScenario()

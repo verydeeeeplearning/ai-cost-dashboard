@@ -44,7 +44,9 @@ export function toMixTotalsDto(evaluation: MixEvaluation, display: MoneyDisplay)
             periodId: demand.periodId,
             workloadId: demand.workloadId,
             originalWorkloadId:
-              evaluation.application!.origins[demand.workloadId] ?? demand.workloadId,
+              (Object.hasOwn(evaluation.application!.origins, demand.workloadId)
+                ? evaluation.application!.origins[demand.workloadId]
+                : undefined) ?? demand.workloadId,
             optionId: required(
               evaluation.application!.input.selection[demand.workloadId],
               `selection.${demand.workloadId}`,

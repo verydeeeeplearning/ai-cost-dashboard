@@ -24,8 +24,11 @@ import {
   type ExperimentAssessment,
 } from '@/application/scenario/experiment-settings'
 import {
+  evaluateMix,
+  evaluateExperimentApplication,
   evaluateMixInput,
   mixInputOf,
+  workloadCumulative,
   type MixEvaluation,
 } from '@/application/scenario/mix-evaluation'
 import {
@@ -34,6 +37,7 @@ import {
   type PreparedScenario,
   type ScenarioDependencies,
 } from '@/application/scenario/prepare-scenario'
+import { assessAdoptedImprovements } from '@/application/scenario/adopted-improvements'
 import { compareWithBaseline } from '@/domain/services/baseline-comparison'
 import {
   applyExperiments,
@@ -48,7 +52,7 @@ import {
 } from '@/domain/services/experiment'
 import type { MixInput, MixResult } from '@/domain/services/mix'
 import { EXPERIMENT_IMPACT_CODES } from '@/domain/shared/reason-codes'
-import { sumCosts, type CostValue } from '@/domain/value-objects/cost-value'
+import { sumCosts } from '@/domain/value-objects/cost-value'
 import type { Decimal } from '@/domain/value-objects/decimal'
 
 /**
@@ -62,9 +66,13 @@ export class RunOptimizationExperiments {
   execute(input: ScenarioInput): Promise<Result<ExperimentsViewDto>> {
     return runUseCase(async () => {
       const prepared = await prepareScenario(input, this.dependencies, {
-        extraInput: (release) => experimentsExtraInput(assessExperiments(input, release)),
+        extraInput: (release, model) =>
+          experimentsExtraInput(assessExperiments(input, release, model.options)),
       })
-      return buildExperimentsView(prepared, assessExperiments(input, prepared.release))
+      return buildExperimentsView(
+        prepared,
+        assessExperiments(input, prepared.release, prepared.model.options),
+      )
     })
   }
 }
@@ -80,27 +88,40 @@ function buildExperimentsView(
   assessments: readonly ExperimentAssessment[],
 ): ExperimentsViewDto {
   const baseInput = mixInputOf(model, model.input.selection)
-  const base = evaluateMixInput(baseInput)
+  const base = evaluateMix(model, model.input.selection, 'selected')
+  const baseline = evaluateMix(model, model.input.baselineSelection, 'baseline')
+  const adopted = assessAdoptedImprovements(model.input, release, model.options).flatMap(
+    ({ experiment }) => (experiment === undefined ? [] : [experiment]),
+  )
   const ready = assessments.flatMap(({ experiment }) =>
     experiment === undefined ? [] : [experiment],
   )
   const trials = new Map<ExperimentKind, Trial>(
-    ready.map((experiment) => [experiment.kind, trialOf(baseInput, [experiment])]),
+    ready.map((experiment) => [experiment.kind, trialOf(baseInput, [experiment], adopted)]),
   )
-  const combined = ready.length === 0 ? undefined : trialOf(baseInput, ready)
+  const combined = ready.length === 0 ? undefined : trialOf(baseInput, ready, adopted)
   // 결합 결과는 모델 구성 실험으로 나눈 요청에도 다른 실험을 적용하므로, 적용 가능 여부도 나눈 요청을 함께 판단한다.
-  const routing = ready.find(
+  const routing = [...ready, ...adopted].find(
     (experiment): experiment is ModelRoutingExperiment => experiment.kind === 'model_routing',
   )
   return deepFreeze({
     record,
     base: totalsOf(base, display),
+    baseline: totalsOf(baseline, display),
     experiments: assessments.map((assessment) =>
-      resultOf(assessment, baseInput, base, trials.get(assessment.kind), display, routing),
+      resultOf(
+        assessment,
+        baseInput,
+        base,
+        trials.get(assessment.kind),
+        display,
+        routing,
+        baseline,
+      ),
     ),
     ...(combined === undefined
       ? {}
-      : { combined: combinedOf(combined, ready, [...trials.values()], base, display) }),
+      : { combined: combinedOf(combined, ready, [...trials.values()], base, display, baseline) }),
     workloads: model.workloads.map(({ id }) => workloadOf(id, base, trials, combined, display)),
     gpuBase: {
       utilization: sourcedDto(release.gpuSizing.utilization),
@@ -109,9 +130,23 @@ function buildExperimentsView(
   })
 }
 
-function trialOf(input: MixInput, experiments: readonly Experiment[]): Trial {
-  const application = applyExperiments(input, experiments)
-  return { application, evaluation: evaluateMixInput(application.input) }
+function trialOf(
+  input: MixInput,
+  experiments: readonly Experiment[],
+  adopted: readonly Experiment[],
+): Trial {
+  const final = [
+    ...adopted.filter(({ kind }) => !experiments.some((proposal) => proposal.kind === kind)),
+    ...experiments,
+  ]
+  const application = applyExperiments(input, final)
+  return {
+    application,
+    evaluation:
+      adopted.length === 0
+        ? evaluateMixInput(application.input)
+        : evaluateExperimentApplication(application, input.selection),
+  }
 }
 
 function resultOf(
@@ -121,6 +156,7 @@ function resultOf(
   trial: Trial | undefined,
   display: MoneyDisplay,
   routing: ModelRoutingExperiment | undefined,
+  baseline: MixEvaluation,
 ): ExperimentResultDto {
   return {
     kind: assessment.kind,
@@ -134,7 +170,7 @@ function resultOf(
         ...(routedOnly === undefined ? {} : { routedOnly }),
       }),
     ),
-    ...(trial === undefined ? {} : { outcome: outcomeOf(trial, base, display) }),
+    ...(trial === undefined ? {} : { outcome: outcomeOf(trial, base, display, baseline) }),
   }
 }
 
@@ -143,13 +179,21 @@ function totalsOf(evaluation: MixEvaluation, display: MoneyDisplay): ExperimentT
   return toMixTotalsDto(evaluation, display)
 }
 
-function outcomeOf(trial: Trial, base: MixEvaluation, display: MoneyDisplay): ExperimentOutcomeDto {
+function outcomeOf(
+  trial: Trial,
+  base: MixEvaluation,
+  display: MoneyDisplay,
+  baseline: MixEvaluation,
+): ExperimentOutcomeDto {
   const comparison = compareWithBaseline(trial.evaluation.cumulative, base.cumulative)
+  const originalComparison = compareWithBaseline(trial.evaluation.cumulative, baseline.cumulative)
   const { origins, scopes } = trial.application
   return {
     ...totalsOf(trial.evaluation, display),
     difference: display.cost(comparison.difference),
     changeRate: toRatioDto(comparison.changeRate),
+    baselineDifference: display.cost(originalComparison.difference),
+    baselineChangeRate: toRatioDto(originalComparison.changeRate),
     scopes: scopes.map((scope) => scopeDto(scope, origins)),
   }
 }
@@ -164,12 +208,13 @@ function combinedOf(
   individual: readonly Trial[],
   base: MixEvaluation,
   display: MoneyDisplay,
+  baseline: MixEvaluation,
 ): CombinedExperimentDto {
   const differenceOf = (trial: Trial) =>
     compareWithBaseline(trial.evaluation.cumulative, base.cumulative).difference
   const sumOfIndividual = sumCosts(individual.map(differenceOf))
   return {
-    ...outcomeOf(combined, base, display),
+    ...outcomeOf(combined, base, display, baseline),
     kinds: experiments.map(({ kind }) => kind),
     sumOfIndividual: display.cost(sumOfIndividual),
     overlap: display.cost(compareWithBaseline(differenceOf(combined), sumOfIndividual).difference),
@@ -183,12 +228,19 @@ function workloadOf(
   combined: Trial | undefined,
   display: MoneyDisplay,
 ): ExperimentWorkloadDto {
-  const baseCost = workloadTotal(base.result, [workloadId])
+  const baseCost = workloadCumulative(base.result, workloadId, base.application?.origins)
+  const baseRoutedIds = Object.entries(base.application?.origins ?? {})
+    .filter(([, origin]) => origin === workloadId)
+    .map(([id]) => id)
   const costOf = (trial: Trial) => {
     const routedIds = Object.entries(trial.application.origins)
       .filter(([, origin]) => origin === workloadId)
       .map(([routedId]) => routedId)
-    const cumulative = workloadTotal(trial.evaluation.result, [workloadId, ...routedIds])
+    const cumulative = workloadCumulative(
+      trial.evaluation.result,
+      workloadId,
+      trial.application.origins,
+    )
     return {
       cumulative: display.cost(cumulative),
       difference: display.cost(compareWithBaseline(cumulative, baseCost).difference),
@@ -198,24 +250,10 @@ function workloadOf(
   return {
     workloadId,
     base: display.cost(baseCost),
-    basePeriods: workloadPeriods(base.result, workloadId, [], display),
+    basePeriods: workloadPeriods(base.result, workloadId, baseRoutedIds, display),
     experiments: [...trials].map(([kind, trial]) => ({ kind, ...costOf(trial) })),
     ...(combined === undefined ? {} : { combined: costOf(combined) }),
   }
-}
-
-/**
- * 업무 하나의 누적 금액이다. 모델 구성 실험으로 나눈 요청의 금액은 원래 업무에 합산하므로 workloadIds에 원래 업무와
- * 나눈 요청을 함께 전달한다. 기준 열과 실험 열에 같은 규칙을 적용해야 차이가 맞는다.
- */
-function workloadTotal(result: MixResult, workloadIds: readonly string[]): CostValue {
-  return sumCosts(
-    result.periods.flatMap((period) =>
-      period.workloads
-        .filter((entry) => workloadIds.includes(entry.workloadId))
-        .map(({ cost }) => cost),
-    ),
-  )
 }
 
 /**

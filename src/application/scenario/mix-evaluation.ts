@@ -34,6 +34,15 @@ export function evaluateMix(
   )
   if (experiments.length === 0) return evaluateMixInput(input)
   const application = applyExperiments(input, experiments)
+  return evaluateExperimentApplication(application, selection)
+}
+
+/** 원본에서 한 번 변환한 정책을 평가한다. 추가 미리보기도 같은 적용 불가 검사를 사용한다. */
+export function evaluateExperimentApplication(
+  application: ExperimentApplication,
+  selection: Selection,
+): MixEvaluation {
+  const { input } = application
   const missing = application.scopes.flatMap((scope) =>
     scope.kind === 'commitment' || scope.kind === 'gpu_operations'
       ? scope.applied.length === 0
@@ -41,7 +50,7 @@ export function evaluateMix(
         : []
       : scope.skipped.map(
           ({ workloadId }) =>
-            `adoptedImprovements.${scope.kind}.${application.origins[workloadId] ?? workloadId}`,
+            `adoptedImprovements.${scope.kind}.${(Object.hasOwn(application.origins, workloadId) ? application.origins[workloadId] : undefined) ?? workloadId}`,
         ),
   )
   if (missing.length > 0) {

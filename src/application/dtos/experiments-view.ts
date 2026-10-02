@@ -77,9 +77,12 @@ export interface ExperimentScopeDto {
 
 /** 실험을 적용한 복사본의 계산 결과다. */
 export interface ExperimentOutcomeDto extends ExperimentTotalsDto {
-  /** 실험 결과 − 기준 시나리오다. 음수이면 비용이 줄었다. */
+  /** 제안 결과 − 현재 채택안이다. 음수이면 비용이 줄었다. */
   readonly difference: CostValueDto
   readonly changeRate: RatioDto
+  /** 원래 기준안 대비 전체 차이다. 현재안 대비 추가 차이와 구분한다. */
+  readonly baselineDifference?: CostValueDto
+  readonly baselineChangeRate?: RatioDto
   /** 적용한 실험별 적용 범위다. 적용 순서를 따른다. */
   readonly scopes: readonly ExperimentScopeDto[]
 }
@@ -169,6 +172,8 @@ export interface GpuOperationsBaseDto {
 export interface ExperimentsViewDto {
   readonly record: CalculationRecordDto
   readonly base: ExperimentTotalsDto
+  /** 채택 규칙을 적용하지 않은 원래 기준안이다. */
+  readonly baseline?: ExperimentTotalsDto
   /** 실험 6종의 상태와 결과다. 적용 순서를 따른다. */
   readonly experiments: readonly ExperimentResultDto[]
   /** 계산할 수 있는 실험이 하나 이상이면 모두 함께 적용한 결과다. */

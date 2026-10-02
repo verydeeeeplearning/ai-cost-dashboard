@@ -99,7 +99,12 @@ function resultTable(
       ...selected.result.periods.flatMap((period) => [
         ...period.workloads.map(({ workloadId, optionId, cost }) =>
           row(
-            workloadNameOf(model, selected.application?.origins[workloadId] ?? workloadId),
+            workloadNameOf(
+              model,
+              (Object.hasOwn(selected.application?.origins ?? {}, workloadId)
+                ? selected.application?.origins[workloadId]
+                : undefined) ?? workloadId,
+            ),
             optionNameOf(model, optionId),
             labelOf(period.periodId),
             cost,

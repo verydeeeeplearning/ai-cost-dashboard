@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi, type Mock } from 'vitest'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
@@ -55,6 +55,48 @@ function setup(
 const lastScenario = (mock: Mock) => mock.mock.calls.at(-1)?.[0] as ScenarioInput
 
 describe('ExperimentsScreen', () => {
+  it('추가 미리보기의 늦은 응답이 새 조작값과 현재 채택안을 덮어쓰지 않는다', async () => {
+    const original = syntheticScenario({
+      schemaVersion: 6,
+      adoptedImprovements: {
+        contextReduction: { enabled: true, workloadIds: ['chat'], reduction: '0.2' },
+      },
+      experiments: { contextReduction: { enabled: true, workloadIds: ['chat'], reduction: '0.3' } },
+    })
+    const run = new RunOptimizationExperiments({
+      referenceData: new FakeReferenceDataRepository(releaseWithDiscounts()),
+      hasher: new FakeHasher(),
+    })
+    let delayed = false
+    let finish: () => void = () => {
+      throw new Error('지연 요청이 없다')
+    }
+    const { user, onScenarioChange } = setup(original, {
+      runExperiments: async (input) => {
+        const result = await run.execute(input)
+        if (input.experiments?.contextReduction?.enabled !== false || delayed) return result
+        delayed = true
+        return new Promise((resolve) => {
+          finish = () => resolve(result)
+        })
+      },
+    })
+    const toggle = await screen.findByRole('checkbox', { name: '컨텍스트 조정 실험 켜기' })
+    const card = screen.getByRole('region', { name: '컨텍스트 조정' })
+    await waitFor(() => expect(within(card).getByText('계산함')).toBeInTheDocument())
+    await user.click(toggle)
+    await waitFor(() => expect(delayed).toBe(true))
+    await user.click(toggle)
+    await waitFor(() => expect(within(card).getByText('계산함')).toBeInTheDocument())
+    await act(async () => {
+      finish()
+    })
+    expect(toggle).toBeChecked()
+    expect(within(card).getByText('계산함')).toBeInTheDocument()
+    expect(lastScenario(onScenarioChange).adoptedImprovements).toEqual(original.adoptedImprovements)
+    expect(lastScenario(onScenarioChange).experiments).toEqual(original.experiments)
+  })
+
   it('근거 버튼이 있는 업무 행 머리글은 업무 이름만 읽는다', async () => {
     setup()
     const table = await screen.findByRole('table', { name: '업무별 실험 효과' })

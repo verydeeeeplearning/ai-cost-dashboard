@@ -68,7 +68,7 @@ export interface PrepareOptions {
    * 유스케이스별 추가 입력의 정규 형태다. 검사를 통과한 뒤 호출하며, 결과를 입력 해시에 포함한다.
    * 추가 입력이 계산을 바꾸지 않으면 null을 반환해 다른 화면과 같은 계산 실행 ID를 사용하게 한다.
    */
-  readonly extraInput?: (release: ScopedRelease) => unknown
+  readonly extraInput?: (release: ScopedRelease, model: ScenarioModel) => unknown
 }
 
 /**
@@ -97,7 +97,7 @@ export async function prepareScenario(
   const assumptions = calculationHashAssumptions(
     input,
     conversion,
-    options.extraInput?.(release) ?? null,
+    options.extraInput?.(release, model) ?? null,
   )
   const engineVersion = engineVersionOf(input)
   const inputHash = await dependencies.hasher.sha256Hex(
