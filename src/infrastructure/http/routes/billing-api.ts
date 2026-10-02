@@ -214,7 +214,7 @@ export function createBillingApiRoutes(
   const createMapping = new CreateBillingMapping(dependencies)
   const createPeriods = new CreateActualPeriodMapping(dependencies)
   const listPeriods = new ListActualPeriodMappings(dependencies.unitOfWork)
-  const actuals = new GetBudgetActuals(dependencies.unitOfWork)
+  const actuals = new GetBudgetActuals(dependencies.unitOfWork, dependencies.hasher)
   const now = () => dependencies.requestNow?.() ?? new Date()
   const readContext = async (ctx: RouteContext): Promise<RequestContext> => {
     const actor = await dependencies.currentActor.current()

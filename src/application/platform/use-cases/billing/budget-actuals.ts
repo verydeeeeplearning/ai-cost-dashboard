@@ -33,6 +33,7 @@ import {
 } from '@/domain/platform/billing/budget-actuals'
 import { isCurrencyCode } from '@/domain/value-objects/money'
 import { Decimal } from '@/domain/value-objects/decimal'
+import { canonicalJson } from '@/application/mappers/canonical-json'
 
 /** 프로젝트당 기간 대응 수의 초기 한도다. */
 export const MAX_PROJECT_PERIOD_MAPPINGS = 100
@@ -321,7 +322,10 @@ export interface GetBudgetActualsInput {
  * 사용하고 합산하지 않는다.
  */
 export class GetBudgetActuals {
-  constructor(private readonly unitOfWork: UnitOfWork<BillingTransactionalPorts>) {}
+  constructor(
+    private readonly unitOfWork: UnitOfWork<BillingTransactionalPorts>,
+    private readonly hasher: ByteHasher,
+  ) {}
 
   async execute(
     context: RequestContext,
@@ -372,7 +376,7 @@ export class GetBudgetActuals {
         lines,
         estimated: costKind === 'usage_estimate',
       })
-      return {
+      const summary = {
         ...result,
         projectId: project.id,
         baselineId: baseline.id,
@@ -383,6 +387,46 @@ export class GetBudgetActuals {
         conversionPolicy: mapping.conversionPolicy,
         asOf: today,
       }
+      const rowsOf = (rows: readonly unknown[]) => rows.map(canonicalJson).toSorted()
+      const dataFingerprint = await this.hasher.sha256HexOfBytes(
+        new TextEncoder().encode(
+          canonicalJson({
+            version: 1,
+            organizationId,
+            baseline: {
+              id: baseline.id,
+              runId: baseline.runId,
+              status: baseline.status,
+              snapshot: baseline.snapshot,
+            },
+            periodMapping: {
+              id: mapping.id,
+              contentHash: mapping.contentHash,
+              periods: mapping.periods,
+              costScope: mapping.costScope,
+              conversionPolicy: mapping.conversionPolicy,
+            },
+            // 조회한 매핑의 실제 버전·적용 날짜를 사용하고 조회 시각·작성자 정보는 제외한다.
+            mappings: rowsOf(
+              rules.map((rule) => ({
+                id: rule.id,
+                version: rule.version,
+                provider: rule.provider,
+                externalAccountId: rule.externalAccountId,
+                dimensionType: rule.dimensionType,
+                dimensionId: rule.dimensionId,
+                projectId: rule.projectId,
+                validFrom: rule.validFrom,
+                validUntil: rule.validUntil,
+              })),
+            ),
+            coverage: rowsOf(coverage),
+            lines: rowsOf(lines),
+            summary,
+          }),
+        ),
+      )
+      return { ...summary, dataFingerprint }
     })
   }
 }

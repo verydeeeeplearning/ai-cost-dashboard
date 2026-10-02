@@ -36,6 +36,7 @@ export function actualsSummary(overrides: Partial<ActualsSummaryDto> = {}): Actu
     costScope: { components: ['charge', 'credit'], coverage: 'full' },
     conversionPolicy: { budgetAmounts: 'calculation', rate: null },
     asOf: '2026-10-01',
+    dataFingerprint: 'a'.repeat(64),
     periods: [periodActuals()],
     total: { budget: '100', converted: '80', difference: '-20', changeRate: '-0.2', reasons: [] },
     unallocated: [{ currency: 'USD', amount: '5' }],

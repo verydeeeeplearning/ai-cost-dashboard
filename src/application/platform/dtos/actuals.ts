@@ -58,6 +58,8 @@ export interface ActualPeriodMappingListDto {
 
 /** M12 응답이다. 기간별 결과와 합계는 도메인 비교 결과를 그대로 사용한다. */
 export interface ActualsSummaryDto extends BudgetActualsResult {
+  /** 같은 읽기 스냅숏의 배치·매핑·기간·예산·환산 정책·결과를 확인하는 서버 지문이다. */
+  readonly dataFingerprint: string
   readonly projectId: string
   readonly baselineId: string
   readonly periodMappingId: string

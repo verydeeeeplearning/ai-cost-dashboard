@@ -1,5 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import type { RequestContext } from '@/application/platform/request-context'
+import type {
+  BillingTransactionalPorts,
+  UnitOfWork,
+} from '@/application/platform/ports/unit-of-work'
+import type { ActualsRepository } from '@/application/platform/ports/actuals'
 import {
   CreateActualPeriodMapping,
   GetBudgetActuals,
@@ -120,6 +125,126 @@ describe('실적 배분·기간 대응·예산 대비 실적(2C 7-8, Test 7.22)'
     unitOfWork = new DrizzleUnitOfWork(database.db)
   })
   afterEach(async () => database.close())
+
+  it.each(['배치', '금액', '매핑', '기간', '환율', '범위', '예산', '순서'] as const)(
+    '같은 행 ID라도 금액과 근거의 변경을 지문으로 구분하며 순서는 정규화한다: %s',
+    async (change) => {
+      await confirmCsv([row(1, '10', 'proj_a'), row(2, '30', 'proj_a')])
+      await createMapping({ ...MAPPING, expectedMappingVersion: 0 })
+      const periods = await createPeriods(PERIODS)
+      const input = {
+        baselineId: BASELINE_ID,
+        periodMappingId: periods.id,
+        costKind: 'reported_cost',
+      }
+      const original = await new GetBudgetActuals(unitOfWork, hasher).execute(
+        context(),
+        PROJECT_ID,
+        input,
+      )
+      // DB의 불변 행은 바꾸지 않고 읽은 자료 1개만 바꿔 ID만 해시하는 구현을 탐지한다.
+      const changed: UnitOfWork<BillingTransactionalPorts> = {
+        run: (work) =>
+          unitOfWork.run(async (tx) =>
+            work({
+              ...tx,
+              actuals: new Proxy(tx.actuals, {
+                get(target, key) {
+                  if (key === 'findPeriodMapping')
+                    return async (...args: Parameters<ActualsRepository['findPeriodMapping']>) => {
+                      const value = await target.findPeriodMapping(...args)
+                      if (value === null) return value
+                      if (change === '기간')
+                        return {
+                          ...value,
+                          periods: [{ ...value.periods[0]!, start: '2026-09-02' }],
+                        }
+                      if (change === '환율')
+                        return {
+                          ...value,
+                          conversionPolicy: {
+                            ...value.conversionPolicy,
+                            rate: { from: 'EUR', to: 'USD', rate: '1.1', asOf: '2026-09-01' },
+                          },
+                        }
+                      if (change === '범위')
+                        return {
+                          ...value,
+                          costScope: { components: ['charge'], coverage: 'partial' },
+                        }
+                      return value
+                    }
+                  if (key === 'listMappings')
+                    return async (...args: Parameters<ActualsRepository['listMappings']>) => {
+                      const values = await target.listMappings(...args)
+                      return change === '매핑'
+                        ? values.map((value) => ({ ...value, version: value.version + 1 }))
+                        : change === '순서'
+                          ? values.toReversed()
+                          : values
+                    }
+                  if (key === 'listCostCoverage')
+                    return async (...args: Parameters<ActualsRepository['listCostCoverage']>) => {
+                      const values = await target.listCostCoverage(...args)
+                      return change === '배치'
+                        ? values.map((value) => ({
+                            ...value,
+                            importId: '00000000-0000-4000-8000-000000009999',
+                          }))
+                        : change === '순서'
+                          ? values.toReversed()
+                          : values
+                    }
+                  if (key === 'listCostLines')
+                    return async (...args: Parameters<ActualsRepository['listCostLines']>) => {
+                      const values = await target.listCostLines(...args)
+                      return change === '금액'
+                        ? values.map((value) => ({ ...value, amount: '99' }))
+                        : change === '순서'
+                          ? values.toReversed()
+                          : values
+                    }
+                  const value = Reflect.get(target, key)
+                  return typeof value === 'function' ? value.bind(target) : value
+                },
+              }),
+              baselines: new Proxy(tx.baselines, {
+                get(target, key) {
+                  if (key === 'findInOrganizations')
+                    return async (...args: Parameters<typeof target.findInOrganizations>) => {
+                      const value = await target.findInOrganizations(...args)
+                      return change === '예산' && value !== null
+                        ? {
+                            ...value,
+                            snapshot: {
+                              ...value.snapshot,
+                              cumulative: '101',
+                              periods: value.snapshot.periods.map((period) => ({
+                                ...period,
+                                amount: '101',
+                              })),
+                            },
+                          }
+                        : value
+                    }
+                  const value = Reflect.get(target, key)
+                  return typeof value === 'function' ? value.bind(target) : value
+                },
+              }),
+            }),
+          ),
+      }
+      const next = await new GetBudgetActuals(changed, hasher).execute(
+        { ...context(), now: new Date('2026-10-01T18:00:00Z') },
+        PROJECT_ID,
+        input,
+      )
+      if (change === '순서') expect(next.dataFingerprint).toBe(original.dataFingerprint)
+      else expect(next.dataFingerprint).not.toBe(original.dataFingerprint)
+      expect(next.baselineId).toBe(original.baselineId)
+      expect(next.periodMappingId).toBe(original.periodMappingId)
+    },
+  )
 
   it('정확한 외부 차원만 조직 프로젝트에 매핑하고, 버전·기간 겹침·다른 조직 프로젝트를 거부하며, 미배분 차원을 금액과 함께 보여준다', async () => {
     // Arrange
@@ -244,7 +369,7 @@ describe('실적 배분·기간 대응·예산 대비 실적(2C 7-8, Test 7.22)'
       conversionPolicy: { budgetAmounts: 'display', rate: null },
     })
     const read = (periodMappingId: string, costKind = 'reported_cost') =>
-      new GetBudgetActuals(unitOfWork).execute(context(), PROJECT_ID, {
+      new GetBudgetActuals(unitOfWork, hasher).execute(context(), PROJECT_ID, {
         baselineId: BASELINE_ID,
         periodMappingId,
         costKind,
@@ -252,11 +377,13 @@ describe('실적 배분·기간 대응·예산 대비 실적(2C 7-8, Test 7.22)'
 
     // Act
     const summary = await read(periods.id)
+    expect(summary).toHaveProperty('dataFingerprint', expect.stringMatching(/^[a-f0-9]{64}$/))
+    expect(await read(periods.id)).toHaveProperty('dataFingerprint', summary.dataFingerprint)
     const krw = await read(display.id)
     const invoiced = await read(periods.id, 'invoiced_cost')
     const badKind = await rejected(read(periods.id, 'usage'))
     const foreign = await rejected(
-      new GetBudgetActuals(unitOfWork).execute(
+      new GetBudgetActuals(unitOfWork, hasher).execute(
         context({ ...ADMIN, userId: SECOND_USER_ID }),
         PROJECT_ID,
         { baselineId: BASELINE_ID, periodMappingId: periods.id, costKind: 'reported_cost' },
