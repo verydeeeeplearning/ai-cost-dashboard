@@ -8,12 +8,14 @@ import {
   type DecisionDraft,
 } from '@/application/scenario/decision-draft'
 import { ReadDecisionWorkloads } from '@/application/use-cases/read-decision-workloads'
+import { SetDecisionBaseline } from '@/application/use-cases/set-decision-baseline'
 import {
   FakeReferenceDataRepository,
   syntheticRelease,
   twoSetRepository,
   TASK_SET,
   syntheticScenario,
+  FakeHasher,
 } from '../../../support/application'
 
 const release = syntheticRelease()
@@ -40,6 +42,51 @@ function Harness({
   )
 }
 describe('업무·조건의 빈 초안 입력', () => {
+  it('모든 선택이 있어도 기준은 자동 생성하지 않고 확인을 취소하면 초안을 보존한다', async () => {
+    const input = syntheticScenario(),
+      onReady = vi.fn()
+    const initial: DecisionDraft = {
+      ...createDecisionDraft(release.releaseId),
+      workloadSetId: input.workloadSetId,
+      pricingCondition: input.pricingCondition,
+      periods: input.periods,
+      selection: input.selection,
+      workloads: input.workloads.map((row) => ({
+        ...row,
+        demand: Object.fromEntries(
+          Object.entries(
+            release.workloads.find((template) => template.id === row.workloadId)!.demandProfile,
+          ).map(([key, value]) => [key, value.value.toString()]),
+        ),
+      })),
+    }
+    const setBaseline = vi.fn((draft: DecisionDraft) =>
+      new SetDecisionBaseline({
+        referenceData: new FakeReferenceDataRepository(release),
+        hasher: new FakeHasher(),
+      }).execute(draft),
+    )
+    render(
+      <WorkloadsScreen
+        draft={initial}
+        services={{ read: (draft) => reader.execute(draft), setBaseline }}
+        onChange={vi.fn()}
+        onReady={onReady}
+      />,
+    )
+    const button = await screen.findByRole('button', { name: '최초 기준 조합 설정' })
+    await waitFor(() => expect(button).toBeEnabled())
+    expect(setBaseline).not.toHaveBeenCalled()
+    fireEvent.click(button)
+    fireEvent.click(screen.getByRole('button', { name: '취소' }))
+    expect(setBaseline).not.toHaveBeenCalled()
+    expect(initial.baselineSelection).toBeNull()
+    fireEvent.click(button)
+    fireEvent.click(screen.getByRole('button', { name: '현재 선택을 기준으로 설정' }))
+    await waitFor(() => expect(onReady).toHaveBeenCalledOnce())
+    expect(onReady.mock.calls[0]![0].baselineSelection).toEqual(input.selection)
+    expect(initial.baselineSelection).toBeNull()
+  })
   it('선택한 업무 수요가 준비되면 기준 조합 없이 후보 링크를 제공하고 응답 목표 오류가 생기면 닫는다', async () => {
     const input = syntheticScenario()
     const initial: DecisionDraft = {

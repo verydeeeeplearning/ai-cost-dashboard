@@ -5,6 +5,7 @@ test('업무 하나의 수요만 입력한 초안은 선택·기준 없이 전�
 }) => {
   await page.goto('/workloads')
   await page.getByRole('combobox', { name: '견적 방식', exact: true }).selectOption('enterprise')
+  await expect(page.getByRole('textbox', { name: /년차 직원 수/ }).first()).toBeVisible()
   for (const field of await page.getByRole('textbox', { name: /년차 직원 수/ }).all())
     await field.fill('100')
   for (const field of await page.getByRole('textbox', { name: /참여율\(%\)/ }).all())
@@ -21,6 +22,44 @@ test('업무 하나의 수요만 입력한 초안은 선택·기준 없이 전�
   await expect(page.getByRole('button', { name: / 적용$/ })).toHaveCount(0)
   await page.goBack()
   await expect(page.getByRole('textbox', { name: /년차 직원 수/ }).first()).toHaveValue('100')
+})
+
+test('모든 업무의 선택을 마쳐도 기준은 미설정이며 확인한 뒤에만 전체 입력을 주소에 기록한다', async ({
+  page,
+}) => {
+  await page.goto('/workloads')
+  await page.getByRole('combobox', { name: '견적 방식', exact: true }).selectOption('enterprise')
+  await page.getByRole('button', { name: '표 보기', exact: true }).click()
+  await page.getByRole('combobox', { name: '단가 조건', exact: true }).selectOption('on_demand')
+  for (const field of await page.getByRole('textbox', { name: /년차 직원 수/ }).all())
+    await field.fill('100')
+  for (const field of await page.getByRole('textbox', { name: /참여율\(%\)/ }).all())
+    await field.fill('50')
+  for (const button of await page.getByRole('button', { name: /참고값 적용$/ }).all())
+    await button.click()
+  await page.getByRole('button', { name: '업무 보기', exact: true }).click()
+  const work = page.getByRole('combobox', { name: '대상 업무', exact: true })
+  const ids = await work
+    .locator('option')
+    .evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value))
+  for (const id of ids) {
+    await work.selectOption(id)
+    const select = page.getByRole('combobox', { name: /기준자료 대안 선택$/ })
+    const option = await select.locator('option').nth(1).getAttribute('value')
+    await select.selectOption(option!)
+  }
+  await expect(page.getByText(/기준 조합: 미설정/)).toBeVisible()
+  const baseline = page.getByRole('button', { name: '최초 기준 조합 설정', exact: true })
+  await expect(baseline).toBeEnabled()
+  expect(new URL(page.url()).searchParams.has('s')).toBe(false)
+  await baseline.click()
+  await page.getByRole('button', { name: '취소', exact: true }).click()
+  await expect(page.getByText(/기준 조합: 미설정/)).toBeVisible()
+  expect(new URL(page.url()).searchParams.has('s')).toBe(false)
+  await baseline.click()
+  await page.getByRole('button', { name: '현재 선택을 기준으로 설정', exact: true }).click()
+  await expect.poll(() => new URL(page.url()).searchParams.has('s')).toBe(true)
+  await expect(page.getByText(/기준 조합: 미설정/)).toHaveCount(0)
 })
 
 test('업무 입력은 빈칸에서 시작하고 참고값 일부만 적용하며 표 보기와 모바일에서도 값을 유지한다', async ({

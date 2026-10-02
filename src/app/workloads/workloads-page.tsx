@@ -10,6 +10,7 @@ import { ScenarioGate } from '@/presentation/components/scenario-gate'
 import { container } from '../app-services'
 const services: WorkloadServices = {
   read: (draft) => container.readDecisionWorkloads.execute(draft),
+  setBaseline: (draft) => container.setDecisionBaseline.execute(draft),
 }
 
 export function WorkloadsPage() {
@@ -21,6 +22,7 @@ export function WorkloadsPage() {
         draft={store.state.draft}
         services={services}
         onChange={store.setDecisionDraft}
+        onReady={store.replaceScenario}
       />
     )
   return (

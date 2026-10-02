@@ -1,7 +1,8 @@
 'use client'
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
-import type { Result } from '@/application/errors'
+import { useEffect, useId, useRef, useState } from 'react'
+import type { FieldIssue, Result } from '@/application/errors'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { DecisionDraft } from '@/application/scenario/decision-draft'
 import type { DecisionWorkloadsDto } from '@/application/use-cases/read-decision-workloads'
 import { ConditionTable } from './condition-table'
@@ -12,15 +13,18 @@ import styles from './workloads-screen.module.css'
 
 export interface WorkloadServices {
   read(draft: DecisionDraft): Promise<Result<DecisionWorkloadsDto>>
+  setBaseline?(draft: DecisionDraft): Promise<Result<ScenarioInput>>
 }
 export function WorkloadsScreen({
   draft,
   services,
   onChange,
+  onReady,
 }: {
   readonly draft: DecisionDraft
   readonly services: WorkloadServices
   readonly onChange: (draft: DecisionDraft) => void
+  readonly onReady?: (input: ScenarioInput) => void
 }) {
   const [data, setData] = useState<DecisionWorkloadsDto | null>(null),
     [checkedDraft, setCheckedDraft] = useState<DecisionDraft | null>(null),
@@ -31,7 +35,17 @@ export function WorkloadsScreen({
     [mode, setMode] = useState<string | null>(null),
     [pending, setPending] = useState(false),
     [version, setVersion] = useState(0)
+  const [baselineConfirm, setBaselineConfirm] = useState(false)
+  const [baselineIssues, setBaselineIssues] = useState<readonly FieldIssue[]>([])
   const root = useRef<HTMLDivElement>(null)
+  const choiceErrorId = useId()
+  const operation = useRef(0)
+  useEffect(
+    () => () => {
+      operation.current += 1
+    },
+    [],
+  )
   useEffect(() => {
     let active = true
     void services.read(draft).then(
@@ -55,13 +69,18 @@ export function WorkloadsScreen({
     data?.releaseId === draft.releaseId && data.workloadSetId === draft.workloadSetId ? data : null
   const selected =
     current?.workloads.find((row) => row.workloadId === choice) ?? current?.workloads[0]
+  const choiceIssue = baselineIssues.find(
+    (issue) => issue.path === `selection.${selected?.workloadId}`,
+  )
   const candidateReady =
     checkedDraft === draft && selected !== undefined && selected.demand.length > 0
   const changeMode = async (id: string) => {
+    const requestId = ++operation.current
     setPending(true)
     setError(null)
     try {
       const result = await services.read({ ...draft, workloadSetId: id })
+      if (requestId !== operation.current) return
       if (!result.ok) {
         setError(result.error.message)
         return
@@ -71,9 +90,9 @@ export function WorkloadsScreen({
       setShowErrors(false)
       setMode(null)
     } catch {
-      setError('견적 방식의 기준자료를 불러오지 못했다.')
+      if (requestId === operation.current) setError('견적 방식의 기준자료를 불러오지 못했다.')
     } finally {
-      setPending(false)
+      if (requestId === operation.current) setPending(false)
     }
   }
   const check = () => {
@@ -81,6 +100,33 @@ export function WorkloadsScreen({
     requestAnimationFrame(() =>
       root.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(),
     )
+  }
+  const setBaseline = async () => {
+    if (services.setBaseline === undefined || onReady === undefined) return
+    const requestId = ++operation.current
+    setPending(true)
+    setError(null)
+    try {
+      const result = await services.setBaseline(draft)
+      if (requestId !== operation.current) return
+      if (result.ok) onReady(result.value)
+      else {
+        setError(result.error.message)
+        setBaselineIssues(result.error.issues)
+        setShowErrors(true)
+        requestAnimationFrame(() =>
+          root.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(),
+        )
+      }
+    } catch {
+      if (requestId === operation.current)
+        setError('기준 조합을 설정하지 못했다. 현재 초안을 유지한다.')
+    } finally {
+      if (requestId === operation.current) {
+        setPending(false)
+        setBaselineConfirm(false)
+      }
+    }
   }
   const compare =
     selected === undefined
@@ -175,9 +221,59 @@ export function WorkloadsScreen({
                   workloads:
                     view === 'workload' && selected !== undefined ? [selected] : current.workloads,
                 }}
-                issues={showErrors ? current.issues : []}
+                issues={showErrors ? [...current.issues, ...baselineIssues] : []}
                 onChange={onChange}
               />
+              {selected === undefined ? null : (
+                <label>
+                  {selected.name} 기준자료 대안 선택
+                  <select
+                    value={draft.selection[selected.workloadId] ?? ''}
+                    disabled={pending}
+                    aria-invalid={choiceIssue !== undefined}
+                    aria-describedby={choiceIssue === undefined ? undefined : choiceErrorId}
+                    onChange={(event) => {
+                      setBaselineIssues([])
+                      const selection = { ...draft.selection }
+                      if (event.target.value === '') delete selection[selected.workloadId]
+                      else selection[selected.workloadId] = event.target.value
+                      onChange({ ...draft, selection })
+                    }}
+                  >
+                    <option value="">대안 미선택</option>
+                    {current.options.map((option) => (
+                      <option key={option.id} value={option.id}>
+                        {option.name}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {choiceIssue === undefined ? null : (
+                <p id={choiceErrorId} role="alert">
+                  {choiceIssue.message}
+                </p>
+              )}
+              <p>
+                기준 조합: {draft.baselineSelection === null ? '미설정' : '설정됨'}. 최초 기준 설정
+                전에는 기준 대비 차액·절감률을 표시하지 않는다. 고정된 과거 실행과 승인 예산은
+                별도로 검토한다.
+              </p>
+              {!current.canSetBaseline ? (
+                <p>
+                  모든 업무의 수요·단가 조건·기준자료 대안을 선택하면 최초 기준 설정을 요청할 수
+                  있다.
+                </p>
+              ) : null}
+              {services.setBaseline === undefined || onReady === undefined ? null : (
+                <button
+                  type="button"
+                  disabled={pending || checkedDraft !== draft || !current.canSetBaseline}
+                  onClick={() => setBaselineConfirm(true)}
+                >
+                  최초 기준 조합 설정
+                </button>
+              )}
               <p role="status">
                 {candidateReady
                   ? `${selected.name}의 입력 수요를 확인했다. 후보의 참고 비용을 비교할 수 있다.`
@@ -205,6 +301,16 @@ export function WorkloadsScreen({
           pending={pending}
           onCancel={() => setMode(null)}
           onConfirm={() => void changeMode(mode)}
+        />
+      ) : null}
+      {baselineConfirm ? (
+        <ConfirmDialog
+          title="최초 기준 조합 설정"
+          message="모든 업무의 현재 선택을 기준 조합으로 복사하고 수요·가격 조건·대안 적격성을 확인한다. 기준 조합은 현재 수요와 조건으로 다시 계산하며 고정된 과거 실행이나 승인 예산을 복사하지 않는다."
+          confirmLabel="현재 선택을 기준으로 설정"
+          pending={pending}
+          onCancel={() => setBaselineConfirm(false)}
+          onConfirm={() => void setBaseline()}
         />
       ) : null}
     </div>

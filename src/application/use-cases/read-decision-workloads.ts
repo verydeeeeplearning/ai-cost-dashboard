@@ -23,6 +23,8 @@ export interface DecisionWorkloadsDto {
   readonly workloads: readonly WorkloadOverviewDto[]
   readonly emptyDraft: DecisionDraft
   readonly issues: readonly FieldIssue[]
+  readonly options: readonly { readonly id: string; readonly name: string; readonly kind: string }[]
+  readonly canSetBaseline: boolean
 }
 
 /** 초안의 참고값과 확인한 업무 수요만 조회한다. 일반 견적 계산이나 예시 생성은 호출하지 않는다. */
@@ -42,7 +44,15 @@ export class ReadDecisionWorkloads {
         workloadSetId: draft.workloadSetId,
       }
       if (draft.workloadSetId === null)
-        return { ...base, periods: [], workloads: [], emptyDraft: draft, issues: [] }
+        return {
+          ...base,
+          periods: [],
+          workloads: [],
+          emptyDraft: draft,
+          issues: [],
+          options: [],
+          canSetBaseline: false,
+        }
       const release = scopeRelease(original, draft.workloadSetId)
       if (release === undefined)
         throw new ApplicationError('INVALID_SCENARIO', '기준자료에 없는 견적 방식이다.')
@@ -51,6 +61,15 @@ export class ReadDecisionWorkloads {
         ...base,
         emptyDraft: draftForWorkloadSet(draft, release),
         issues: prepared.issues,
+        options: release.options.map(({ id, name, kind }) => ({ id, name, kind })),
+        canSetBaseline:
+          draft.baselineSelection === null &&
+          draft.pricingCondition !== null &&
+          (prepared.status === 'demand-ready' || prepared.status === 'ready') &&
+          prepared.issues.length === 0 &&
+          release.workloads.every((row) =>
+            release.options.some((option) => option.id === draft.selection[row.id]),
+          ),
         periods: release.periods.map((row) => ({
           periodId: row.periodId,
           label: row.label,
