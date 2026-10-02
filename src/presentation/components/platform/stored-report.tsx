@@ -25,6 +25,7 @@ import {
 import { PlatformTable } from './platform-table'
 import reportStyles from '../report-view.module.css'
 import styles from './platform-projects.module.css'
+import { DecisionPolicyEvidence } from '../decision-policy-evidence'
 
 export function StoredReport({
   report,
@@ -197,6 +198,16 @@ export function StoredReportDocument({
             ))}
           </tbody>
         </PlatformTable>
+        <DecisionPolicyEvidence
+          evidence={document.version === 2 ? document.decisionEvidence : undefined}
+          workloadName={(id) => document.workloads.find((row) => row.workloadId === id)?.name ?? id}
+          optionName={(id) =>
+            [...document.selected.options, ...document.baseline.options].find(
+              (row) => row.optionId === id,
+            )?.name ?? id
+          }
+          periodLabel={(id) => document.periods.find((row) => row.periodId === id)?.label ?? id}
+        />
       </ReportSection>
       <ReportSection id="report-conditions">
         {tipping === null ? (

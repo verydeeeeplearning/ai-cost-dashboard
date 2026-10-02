@@ -22,6 +22,12 @@ export function ReportBrief({ brief }: { readonly brief: ReportBriefView }) {
           {copy.priceAsOf(brief.priceAsOf)} · {copy.runId(brief.runId)}
         </p>
       </header>
+      {brief.adoptedImprovements === undefined ? null : (
+        <p className={styles.note}>
+          채택한 개선 규칙: {brief.adoptedImprovements.join(' · ')}. 원본 수요에 한 번 적용한
+          금액이다. 처리 분기는 상세 보고서에서 확인한다.
+        </p>
+      )}
       <Block title={sections.conclusion} className={styles.conclusion}>
         {brief.conclusion === undefined ? null : (
           <>

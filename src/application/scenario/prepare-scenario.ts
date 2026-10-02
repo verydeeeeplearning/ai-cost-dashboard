@@ -1,6 +1,6 @@
 import type { CalculationRecordDto } from '@/application/dtos/common'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
-import { engineVersionOf } from '@/application/engine-version'
+import { engineVersionOf, DECISION_ENGINE_VERSION } from '@/application/engine-version'
 import {
   ApplicationError,
   failure,
@@ -57,6 +57,8 @@ export interface PreparedScenario {
 }
 
 export interface PrepareOptions {
+  /** 채택용 미리보기는 원래 입력 형식과 관계없이 신규 정책 엔진으로 평가한다. 저장 입력은 바꾸지 않는다. */
+  readonly engineVersion?: typeof DECISION_ENGINE_VERSION
   /** 유스케이스별 추가 입력의 검사다. 시나리오 입력과 같은 기준정보 릴리스로 검사한다. */
   readonly validate?: (release: ScopedRelease) => readonly FieldIssue[]
   /**
@@ -99,7 +101,7 @@ export async function prepareScenario(
     conversion,
     options.extraInput?.(release, model) ?? null,
   )
-  const engineVersion = engineVersionOf(input)
+  const engineVersion = options.engineVersion ?? engineVersionOf(input)
   const inputHash = await dependencies.hasher.sha256Hex(
     canonicalJson({
       engineVersion,

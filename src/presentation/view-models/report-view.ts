@@ -1,5 +1,6 @@
 import type { CostValueDto, MoneyDto, RatioDto } from '@/application/dtos/common'
 import type { ReportDto, ResultCurrencyDto } from '@/application/dtos/report'
+import { EXPERIMENT_SETTING_KEYS, type ExperimentKind } from '@/application/dtos/scenario-input'
 import { COPY, PRICING_CONDITION_LABELS } from '@/presentation/copy'
 import { assumptionDecisionOf } from './assumption-decision'
 import {
@@ -27,7 +28,7 @@ import { cellEvidence, type TotalsEvidenceView } from './totals-evidence'
  * 결론과 핵심 지표를 만드는 데 필요한 보고서 자료다. 요약 화면의 발표 보기도 같은 자료(요약과 시나리오 개요)로 임원 요약을
  * 만든다.
  */
-export type ReportSource = Pick<ReportDto, 'summary' | 'overview'>
+export type ReportSource = Pick<ReportDto, 'summary' | 'overview' | 'decisionEvidence'>
 
 /** 이름과 값의 쌍이다. 계산 기준과 핵심 지표 목록에 사용한다. */
 export interface ReportItem {
@@ -284,7 +285,14 @@ export function reportWorkloadRows(report: ReportDto): readonly ReportWorkloadRo
     return {
       workloadId: workload.workloadId,
       name: workload.name,
-      option: optionName(selected?.optionId),
+      option:
+        new Set(
+          mix.selected.processingBranches
+            ?.filter((branch) => branch.originalWorkloadId === workload.workloadId)
+            .map((branch) => branch.optionId),
+        ).size > 1
+          ? '여러 처리 경로'
+          : optionName(selected?.optionId),
       baselineOption: optionName(baseline?.optionId),
       periods: overview.periods.map(({ periodId }) => {
         const cost = selected?.periods?.find((period) => period.periodId === periodId)?.cost
@@ -410,6 +418,7 @@ export interface ReportBriefView {
   readonly toConfirm: readonly string[]
   readonly priceAsOf: string
   readonly runId: string
+  readonly adoptedImprovements?: readonly string[]
 }
 
 /**
@@ -471,5 +480,12 @@ export function reportBrief(report: ReportSource): ReportBriefView {
       ),
     priceAsOf: summary.record.priceAsOf,
     runId: summary.record.runId,
+    ...(report.decisionEvidence?.adoptedImprovements == null
+      ? {}
+      : {
+          adoptedImprovements: Object.entries(EXPERIMENT_SETTING_KEYS)
+            .filter(([, key]) => report.decisionEvidence!.adoptedImprovements?.[key]?.enabled)
+            .map(([kind]) => COPY.experiments.names[kind as ExperimentKind] ?? '개선 규칙'),
+        }),
   }
 }

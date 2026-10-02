@@ -5,7 +5,11 @@ import type {
   RatioDto,
 } from '@/application/dtos/common'
 import type { MixTotalsDto } from '@/application/dtos/mix-view'
-import type { ExperimentKind, QualityTier } from '@/application/dtos/scenario-input'
+import type {
+  ExperimentKind,
+  QualityTier,
+  ImprovementPreview,
+} from '@/application/dtos/scenario-input'
 import type { FieldIssue } from '@/application/errors'
 import type { EXPERIMENT_IMPACT_CODES } from '@/domain/shared/reason-codes'
 
@@ -181,4 +185,6 @@ export interface ExperimentsViewDto {
   /** 업무별 금액이다. 업무 순서를 따른다. */
   readonly workloads: readonly ExperimentWorkloadDto[]
   readonly gpuBase: GpuOperationsBaseDto
+  /** 실제 채택용 정책 평가를 통과한 최종 규칙과 고정 근거다. */
+  readonly adoption?: ImprovementPreview
 }

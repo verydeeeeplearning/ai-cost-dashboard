@@ -3,6 +3,7 @@ import type { ExperimentSettingsInput, ScenarioInput } from '@/application/dtos/
 import { valueOrThrow } from '@/application/errors'
 import { BuildReport } from '@/application/use-cases/build-report'
 import { RunOptimizationExperiments } from '@/application/use-cases/run-optimization-experiments'
+import { AdoptImprovements } from '@/application/use-cases/adopt-improvements'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import {
   FakeReferenceDataRepository,
@@ -32,6 +33,47 @@ function input(experiments?: ExperimentSettingsInput): ScenarioInput {
 }
 
 describe('현재 채택안 위의 추가 미리보기', () => {
+  it('채택용 미리보기는 신규 정책 엔진과 고정 근거를 사용하고 실제 채택 보고의 금액과 같다', async () => {
+    const original = syntheticScenario({ experiments: reduction('0.2') })
+    const deps = dependencies()
+    const view = valueOrThrow(
+      await new RunOptimizationExperiments(deps).execute(original, { adoption: true }),
+    )
+    expect(view.record.engineVersion).toBe('2.0.0')
+    expect(view.adoption).toBeDefined()
+    if (view.adoption === undefined) throw new Error('채택 근거가 없다')
+    const adopted = valueOrThrow(
+      await new AdoptImprovements(deps).execute(original, { mode: 'adopt', ...view.adoption }),
+    )
+    expect(
+      valueOrThrow(await new BuildReport(deps).execute(adopted)).summary.budget.cumulative,
+    ).toEqual(view.combined?.cumulative)
+    expect(original.schemaVersion).toBe(3)
+    expect(original.adoptedImprovements).toBeUndefined()
+  })
+
+  it('기존 미채택 미리보기는 유지하고 채택용 미리보기의 측정 미지원은 채택 근거를 만들지 않는다', async () => {
+    const raw = syntheticScenario()
+    const original = {
+      ...raw,
+      selection: { ...raw.baselineSelection, chat: 'gpu-rental' },
+      throughput: {
+        tokensPerGpuPerMonth: '50000000',
+        source: 'measured' as const,
+        sourceRef: '고정 측정',
+        asOf: '2026-10-02',
+      },
+      experiments: reduction('0.2'),
+    }
+    const service = new RunOptimizationExperiments(dependencies())
+    expect(valueOrThrow(await service.execute(original)).combined?.cumulative.status).toBe(
+      'calculated',
+    )
+    const decision = valueOrThrow(await service.execute(original, { adoption: true }))
+    expect(decision.combined?.cumulative.status).toBe('unknown')
+    expect(decision.adoption).toBeUndefined()
+  })
+
   it('업무 ID가 프로토타입 속성과 같아도 처리 분기의 원래 업무를 문자열로 보존한다', async () => {
     const rename = (id: string) => (id === 'chat' ? 'constructor' : id)
     const raw = input()

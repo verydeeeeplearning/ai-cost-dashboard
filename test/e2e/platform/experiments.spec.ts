@@ -9,6 +9,8 @@ import {
   signIn,
   stringField,
 } from './platform-test-helpers'
+import type { ResultDocumentDto } from '@/application/dtos/result-document'
+import { readFile } from 'node:fs/promises'
 
 test('저장한 개정본의 실험을 복제하면, 원본 개정과 입력은 유지한다', async ({ page }) => {
   await signIn(page, process.env.PLATFORM_TEST_OTHER_EDITOR_EMAIL!)
@@ -72,4 +74,96 @@ test('저장한 개정본의 실험을 복제하면, 원본 개정과 입력은 
       }),
     ]),
   })
+})
+
+test('수요 편집을 먼저 저장한 뒤 개선안을 채택하고 같은 실행의 보고·파일·승인 금액을 확인한다', async ({
+  page,
+}) => {
+  test.setTimeout(90_000)
+  await signIn(page, process.env.PLATFORM_TEST_OTHER_EDITOR_EMAIL!)
+  const organizationId = await firstOrganizationId(page)
+  const project = await platformRequest(page, 'POST', '/api/projects', {
+    organizationId,
+    name: '개선 채택 시험',
+    defaultCurrency: 'USD',
+  })
+  const projectId = stringField(project.body, 'id')
+  const seeded = await platformRequest(page, 'POST', `/api/projects/${projectId}/scenarios`, {
+    name: '개선 원본',
+    input: PARITY_SCENARIOS[0]![1],
+  })
+  const revisionId = stringField(record(seeded.body).revision, 'id')
+  const scenarioId = stringField(record(seeded.body).scenario, 'id')
+  const original = (await platformRequest(page, 'GET', `/api/scenario-revisions/${revisionId}`))
+    .body
+  await page.goto(`/mix?rev=${revisionId}`)
+  await page.getByLabel('1년차 직원 수', { exact: true }).fill('7000')
+  const navigation = page.getByRole('navigation', { name: '화면' })
+  await navigation.getByText('상세 화면', { exact: true }).click()
+  await navigation.getByRole('link', { name: '비용 절감 실험', exact: true }).click()
+  const card = page.getByRole('region', { name: '컨텍스트 조정', exact: true })
+  await card.getByRole('checkbox', { name: '컨텍스트 조정 실험 켜기' }).check()
+  await card.getByRole('textbox', { name: '입력 토큰 감소율(%)' }).fill('20')
+  const adopt = page.getByRole('button', { name: '수정 내용 저장 후 개선안 채택', exact: true })
+  await expect(adopt).toBeEnabled()
+  await adopt.click()
+  const dialog = page.getByRole('dialog', { name: '개선안 채택' })
+  await dialog.getByRole('textbox', { name: '비교안 이름', exact: true }).fill('채택한 문맥안')
+  const response = page.waitForResponse(
+    (value) =>
+      value.url().endsWith('/api/optimization-experiments') && value.request().method() === 'POST',
+  )
+  await dialog.getByRole('button', { name: '개선안 채택', exact: true }).click()
+  const saved = record(await (await response).json())
+  const runId = stringField(saved.run, 'id')
+  const adoptedRevisionId = stringField(saved.revision, 'id')
+  await expect(page.getByRole('heading', { name: '채택한 문맥안', exact: true })).toBeVisible()
+  expect(
+    (await platformRequest(page, 'GET', `/api/scenario-revisions/${revisionId}`)).body,
+  ).toEqual(original)
+  const originalScenario = record(
+    (await platformRequest(page, 'GET', `/api/scenarios/${scenarioId}`)).body,
+  )
+  expect(record(originalScenario.latestRevision).number).toBe(2)
+  const edited = record(
+    (
+      await platformRequest(
+        page,
+        'GET',
+        `/api/scenario-revisions/${stringField(originalScenario.latestRevision, 'id')}`,
+      )
+    ).body,
+  )
+  const adopted = record(
+    (await platformRequest(page, 'GET', `/api/scenario-revisions/${adoptedRevisionId}`)).body,
+  )
+  expect(record(adopted.input).periods).toEqual(record(edited.input).periods)
+  expect(record(adopted.input).baselineSelection).toEqual(record(edited.input).baselineSelection)
+  const report = record(
+    (await platformRequest(page, 'GET', `/api/calculations/${runId}/report`)).body,
+  )
+  const document = report.resultDocument as ResultDocumentDto
+  expect(document.version).toBe(2)
+  expect(document.scenario.adoptedImprovements?.contextReduction?.reduction).toBe('0.2')
+  expect(
+    (await platformRequest(page, 'GET', `/api/calculations/${runId}/export?format=json`)).body,
+  ).toEqual(document)
+  const approved = await platformRequest(
+    page,
+    'POST',
+    `/api/projects/${projectId}/budget-baselines`,
+    { runId, reason: '같은 채택 실행 검토', expectedCurrentBaselineId: null },
+  )
+  expect(approved.status).toBe(201)
+  const baseline = record(record(approved.body).baseline)
+  expect(record(baseline.snapshot).cumulative).toEqual(document.selected.cumulative.amount)
+  await page.goto(`/calculations/${runId}/report`)
+  await expect(page.getByRole('heading', { name: '채택한 개선 규칙' })).toBeVisible()
+  const downloaded = page.waitForEvent('download')
+  await page.getByRole('link', { name: 'CSV 내려받기', exact: true }).click()
+  const csv = await downloaded
+  const content = await readFile((await csv.path())!, 'utf8')
+  expect(content).toContain(
+    `,${document.selected.cumulative.amount},${document.selected.cumulative.currency},`,
+  )
 })

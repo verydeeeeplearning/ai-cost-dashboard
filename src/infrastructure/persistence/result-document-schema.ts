@@ -9,6 +9,7 @@ import { experimentsSchema, scenarioInputSchema } from './scenario-schema'
 import { MODEL_PERFORMANCE_METRIC_IDS } from '@/application/reference-data/model-performance-snapshot'
 import { modelPerformanceScoreIssues } from '@/domain/platform/benchmarks/model-performance-score'
 import { canonicalJson } from '@/application/mappers/canonical-json'
+import { normalizeStoredScenarioInput } from '@/application/scenario/normalize-scenario-input'
 
 const text = z.string()
 const decimal = text.refine((value) => {
@@ -20,6 +21,10 @@ const decimal = text.refine((value) => {
   }
 }, '10진 문자열이 아니다.')
 const currency = text.regex(/^[A-Z]{3}$/)
+const nonNegativeDecimal = decimal.pipe(text.refine((value) => !Decimal.parse(value).isNegative()))
+const share = nonNegativeDecimal.pipe(
+  text.refine((value) => Decimal.parse(value).compare(Decimal.ONE) <= 0),
+)
 const strings = z.array(text)
 const amount = z.strictObject({ amount: decimal, currency })
 const money = amount.extend({ original: amount.nullable() })
@@ -124,6 +129,9 @@ const decisionEvidence = z.strictObject({
       periodId: text,
       workloadId: text,
       originalWorkloadId: text.optional(),
+      monthlyRequests: nonNegativeDecimal.nullable().optional(),
+      requestShare: share.nullable().optional(),
+      cost: cost.optional(),
       optionId: text,
       modelId: text.nullable(),
       monthlyInputTokens: decimal,
@@ -373,6 +381,26 @@ export function parseResultDocument(raw: unknown): ResultDocumentDto {
   )
     throw new PlatformError('INTEGRITY_VIOLATION', '저장 결과의 입력·엔진·형식이 다르다.')
   if (document.version === 2) {
+    if (
+      canonicalJson(document.decisionEvidence.adoptedImprovements) !==
+      canonicalJson(normalizeStoredScenarioInput(document.scenario).adoptedImprovements ?? null)
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION', '저장 결과의 채택 규칙과 입력이 다르다.')
+    if (
+      document.decisionEvidence.processingBranches.some(
+        (branch) =>
+          !document.workloads.some(
+            (workload) => workload.workloadId === (branch.originalWorkloadId ?? branch.workloadId),
+          ) ||
+          !document.periods.some((period) => period.periodId === branch.periodId) ||
+          (branch.cost?.status === 'calculated' &&
+            branch.cost.currency !== document.currency.display),
+      )
+    )
+      throw new PlatformError(
+        'INTEGRITY_VIOLATION',
+        '처리 분기의 업무·기간·표시 통화가 저장 결과와 다르다.',
+      )
     const performance = document.scenario.references?.modelPerformanceSelections ?? []
     if (
       performance.length !== document.decisionEvidence.modelPerformance.length ||

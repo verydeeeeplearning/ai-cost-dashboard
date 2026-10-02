@@ -11,7 +11,8 @@ import type {
   ExperimentWorkloadPeriodDto,
   ExperimentWorkloadRefDto,
 } from '@/application/dtos/experiments-view'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { EXPERIMENT_SETTING_KEYS, type ScenarioInput } from '@/application/dtos/scenario-input'
+import { DECISION_ENGINE_VERSION } from '@/application/engine-version'
 import type { Result } from '@/application/errors'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
 import { toRatioDto } from '@/application/mappers/domain-dto'
@@ -37,7 +38,10 @@ import {
   type PreparedScenario,
   type ScenarioDependencies,
 } from '@/application/scenario/prepare-scenario'
-import { assessAdoptedImprovements } from '@/application/scenario/adopted-improvements'
+import {
+  assessAdoptedImprovements,
+  improvementPreviewOf,
+} from '@/application/scenario/adopted-improvements'
 import { compareWithBaseline } from '@/domain/services/baseline-comparison'
 import {
   applyExperiments,
@@ -63,16 +67,43 @@ import type { Decimal } from '@/domain/value-objects/decimal'
 export class RunOptimizationExperiments {
   constructor(private readonly dependencies: ScenarioDependencies) {}
 
-  execute(input: ScenarioInput): Promise<Result<ExperimentsViewDto>> {
+  execute(
+    input: ScenarioInput,
+    options: { readonly adoption?: boolean } = {},
+  ): Promise<Result<ExperimentsViewDto>> {
     return runUseCase(async () => {
       const prepared = await prepareScenario(input, this.dependencies, {
+        ...(options.adoption ? { engineVersion: DECISION_ENGINE_VERSION } : {}),
         extraInput: (release, model) =>
           experimentsExtraInput(assessExperiments(input, release, model.options)),
       })
-      return buildExperimentsView(
-        prepared,
-        assessExperiments(input, prepared.release, prepared.model.options),
+      const assessments = assessExperiments(input, prepared.release, prepared.model.options)
+      const view = buildExperimentsView(prepared, assessments, options.adoption === true)
+      if (
+        !options.adoption ||
+        view.combined?.cumulative.status !== 'calculated' ||
+        assessments.some(({ status }) => status === 'invalid' || status === 'needs_input')
       )
+        return view
+      const rules = {
+        ...input.adoptedImprovements,
+        ...Object.fromEntries(
+          assessments
+            .filter(({ status }) => status === 'ready')
+            .map(({ kind }) => [
+              EXPERIMENT_SETTING_KEYS[kind],
+              input.experiments![EXPERIMENT_SETTING_KEYS[kind]]!,
+            ]),
+        ),
+      }
+      return deepFreeze({
+        ...view,
+        adoption: await improvementPreviewOf(
+          input,
+          { mode: 'adopt', rules },
+          this.dependencies.hasher,
+        ),
+      })
     })
   }
 }
@@ -86,6 +117,7 @@ interface Trial {
 function buildExperimentsView(
   { model, record, display, release }: PreparedScenario,
   assessments: readonly ExperimentAssessment[],
+  adoption: boolean,
 ): ExperimentsViewDto {
   const baseInput = mixInputOf(model, model.input.selection)
   const base = evaluateMix(model, model.input.selection, 'selected')
@@ -97,9 +129,12 @@ function buildExperimentsView(
     experiment === undefined ? [] : [experiment],
   )
   const trials = new Map<ExperimentKind, Trial>(
-    ready.map((experiment) => [experiment.kind, trialOf(baseInput, [experiment], adopted)]),
+    ready.map((experiment) => [
+      experiment.kind,
+      trialOf(baseInput, [experiment], adopted, adoption),
+    ]),
   )
-  const combined = ready.length === 0 ? undefined : trialOf(baseInput, ready, adopted)
+  const combined = ready.length === 0 ? undefined : trialOf(baseInput, ready, adopted, adoption)
   // 결합 결과는 모델 구성 실험으로 나눈 요청에도 다른 실험을 적용하므로, 적용 가능 여부도 나눈 요청을 함께 판단한다.
   const routing = [...ready, ...adopted].find(
     (experiment): experiment is ModelRoutingExperiment => experiment.kind === 'model_routing',
@@ -134,6 +169,7 @@ function trialOf(
   input: MixInput,
   experiments: readonly Experiment[],
   adopted: readonly Experiment[],
+  adoption: boolean,
 ): Trial {
   const final = [
     ...adopted.filter(({ kind }) => !experiments.some((proposal) => proposal.kind === kind)),
@@ -143,7 +179,7 @@ function trialOf(
   return {
     application,
     evaluation:
-      adopted.length === 0
+      adopted.length === 0 && !adoption
         ? evaluateMixInput(application.input)
         : evaluateExperimentApplication(application, input.selection, input.options),
   }

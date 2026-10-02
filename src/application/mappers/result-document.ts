@@ -214,6 +214,7 @@ export function toResultDecisionEvidence(
             )
             return {
               ...branch,
+              cost: costOf(branch.cost),
               selection,
               modelId:
                 option?.kind === 'api'
@@ -249,7 +250,14 @@ function workloadOf(
     workloadId: workload.workloadId,
     name: workload.name,
     optionId: selected.optionId,
-    optionName: optionNameOf(selected.optionId),
+    optionName:
+      new Set(
+        mix.selected.processingBranches
+          ?.filter((branch) => branch.originalWorkloadId === workload.workloadId)
+          .map((branch) => branch.optionId),
+      ).size > 1
+        ? '여러 처리 경로'
+        : optionNameOf(selected.optionId),
     baselineOptionId: baseline.optionId,
     baselineOptionName: optionNameOf(baseline.optionId),
     periods: required(selected.periods, `cells.${workload.workloadId}.periods`).map(

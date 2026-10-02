@@ -76,6 +76,10 @@ export interface ResultDecisionEvidenceDto {
     readonly modelId: string | null
     readonly monthlyInputTokens: string
     readonly monthlyOutputTokens: string
+    /** 이후 추가한 처리 분기 근거다. 이전 결과 문서는 값을 보충하지 않는다. */
+    readonly monthlyRequests?: string | null
+    readonly requestShare?: string | null
+    readonly cost?: ResultCostDto
   }[]
   readonly adoptedImprovements: ExperimentSettingsInput | null
   readonly modelPerformance: readonly ResultModelPerformanceDto[]

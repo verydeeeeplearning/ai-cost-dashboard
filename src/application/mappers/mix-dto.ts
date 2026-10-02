@@ -11,6 +11,7 @@ import { required } from '@/application/scenario/required'
 import type { MixOptionPeriod, MixResult } from '@/domain/services/mix'
 import { COST_COMPONENTS } from '@/domain/value-objects/cost-boundary'
 import { sumCosts } from '@/domain/value-objects/cost-value'
+import { Decimal } from '@/domain/value-objects/decimal'
 import { toEvidenceDto } from './domain-dto'
 import type { MoneyDisplay } from './money-display'
 
@@ -40,20 +41,43 @@ export function toMixTotalsDto(evaluation: MixEvaluation, display: MoneyDisplay)
     ...(evaluation.application === undefined
       ? {}
       : {
-          processingBranches: evaluation.application.input.demands.map((demand) => ({
-            periodId: demand.periodId,
-            workloadId: demand.workloadId,
-            originalWorkloadId:
-              (Object.hasOwn(evaluation.application!.origins, demand.workloadId)
-                ? evaluation.application!.origins[demand.workloadId]
-                : undefined) ?? demand.workloadId,
-            optionId: required(
-              evaluation.application!.input.selection[demand.workloadId],
-              `selection.${demand.workloadId}`,
-            ),
-            monthlyInputTokens: demand.monthly.input.toString(),
-            monthlyOutputTokens: demand.monthly.output.toString(),
-          })),
+          processingBranches: evaluation.application.input.demands.map((demand) => {
+            const application = evaluation.application!
+            const originOf = (id: string) =>
+              (Object.hasOwn(application.origins, id) ? application.origins[id] : undefined) ?? id
+            const originalWorkloadId = originOf(demand.workloadId)
+            const requests = application.input.demands
+              .filter(
+                (row) =>
+                  row.periodId === demand.periodId &&
+                  originOf(row.workloadId) === originalWorkloadId,
+              )
+              .reduce((total, row) => total.plus(row.monthlyRequests ?? Decimal.ZERO), Decimal.ZERO)
+            const period = required(
+              result.periods.find((row) => row.periodId === demand.periodId),
+              `periods.${demand.periodId}`,
+            )
+            return {
+              periodId: demand.periodId,
+              workloadId: demand.workloadId,
+              originalWorkloadId,
+              optionId: required(
+                evaluation.application!.input.selection[demand.workloadId],
+                `selection.${demand.workloadId}`,
+              ),
+              monthlyInputTokens: demand.monthly.input.toString(),
+              monthlyOutputTokens: demand.monthly.output.toString(),
+              monthlyRequests: demand.monthlyRequests?.toString() ?? null,
+              requestShare:
+                demand.monthlyRequests === undefined || requests.isZero()
+                  ? null
+                  : demand.monthlyRequests.dividedBy(requests).toString(),
+              cost: display.cost(
+                period.workloads.find((row) => row.workloadId === demand.workloadId)?.cost ??
+                  period.total,
+              ),
+            }
+          }),
         }),
   })
 }

@@ -1,5 +1,8 @@
 import type { CalculationRecordDto, CostValueDto } from '@/application/dtos/common'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import { scenarioSchemaVersionOf, type ScenarioInput } from '@/application/dtos/scenario-input'
+import { toResultDocument } from '@/application/mappers/result-document'
+import { resultTableFromDocument } from '@/application/platform/calculation/result-table'
+import { reportOf } from './build-report'
 import type { Result } from '@/application/errors'
 import type { MoneyDisplay } from '@/application/mappers/money-display'
 import type { ExportTable, ExportedFile, ResultExporter } from '@/application/ports/result-exporter'
@@ -42,9 +45,12 @@ export class ExportResultCsv {
 
   execute(input: ScenarioInput): Promise<Result<ExportedFile>> {
     return runUseCase(async () => {
-      const { model, record, display } = await prepareScenario(input, this.dependencies)
+      const prepared = await prepareScenario(input, this.dependencies)
+      const { model, record, display } = prepared
       return this.dependencies.exporter.exportTable(
-        resultTable(model, record, display),
+        scenarioSchemaVersionOf(input) === 6
+          ? resultTableFromDocument(toResultDocument(reportOf(prepared), input))
+          : resultTable(model, record, display),
         `ai-cost-${record.runId}`,
       )
     })

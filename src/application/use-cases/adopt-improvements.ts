@@ -1,37 +1,28 @@
 import {
   scenarioSchemaVersionOf,
-  type ExperimentSettingsInput,
   type ScenarioInput,
+  type ImprovementProposal,
+  type ImprovementPreview,
+  type AdoptImprovementsRequest,
 } from '@/application/dtos/scenario-input'
 import { ApplicationError, type Result } from '@/application/errors'
-import { canonicalJson } from '@/application/mappers/canonical-json'
 import { deepFreeze } from '@/application/mappers/deep-freeze'
-import { assessAdoptedImprovements } from '@/application/scenario/adopted-improvements'
 import {
-  normalizeAdoptedImprovements,
-  normalizeRevisionInput,
-} from '@/application/scenario/normalize-scenario-input'
+  assessAdoptedImprovements,
+  improvementPreviewOf,
+} from '@/application/scenario/adopted-improvements'
 import {
   prepareScenario,
   runUseCase,
   type ScenarioDependencies,
 } from '@/application/scenario/prepare-scenario'
-import { engineVersionOf } from '@/application/engine-version'
 import { evaluateMix } from '@/application/scenario/mix-evaluation'
 
-export interface ImprovementProposal {
-  readonly mode: 'adopt' | 'remove'
-  readonly rules: ExperimentSettingsInput
-}
-export interface ImprovementPreview {
-  readonly rules: ExperimentSettingsInput
-  readonly inputHash: string
-  readonly previewHash: string
-}
-export interface AdoptImprovementsRequest extends ImprovementProposal {
-  readonly inputHash: string
-  readonly previewHash: string
-}
+export type {
+  ImprovementProposal,
+  ImprovementPreview,
+  AdoptImprovementsRequest,
+} from '@/application/dtos/scenario-input'
 
 /** 최종 규칙을 원본에 기록한다. 변환한 수요나 클라이언트 금액은 저장하지 않는다. */
 export class AdoptImprovements {
@@ -108,30 +99,6 @@ export class AdoptImprovements {
       prepared.release,
       prepared.model.options,
     )
-    const rules = normalizeAdoptedImprovements(proposal.rules) ?? {}
-    if (
-      (proposal.mode === 'adopt' && Object.keys(rules).length === 0) ||
-      (proposal.mode === 'remove' && Object.keys(rules).length > 0)
-    ) {
-      throw new ApplicationError(
-        'INVALID_SCENARIO',
-        proposal.mode === 'adopt'
-          ? '채택할 개선 규칙을 입력한다.'
-          : '제거할 때는 빈 최종 규칙을 전달한다.',
-      )
-    }
-    const { experiments, ...basis } = normalizeRevisionInput(input)
-    void experiments
-    const inputHash = await this.dependencies.hasher.sha256Hex(canonicalJson(basis))
-    const finalInput = { ...original, adoptedImprovements: rules }
-    const previewHash = await this.dependencies.hasher.sha256Hex(
-      canonicalJson({
-        inputHash,
-        rules,
-        mode: proposal.mode,
-        engineVersion: engineVersionOf(finalInput),
-      }),
-    )
-    return deepFreeze({ rules, inputHash, previewHash })
+    return improvementPreviewOf(input, proposal, this.dependencies.hasher)
   }
 }

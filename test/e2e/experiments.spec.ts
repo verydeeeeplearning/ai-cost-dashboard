@@ -1,5 +1,6 @@
 import { openExample } from '../support/example-page'
 import { expect, test, type Page } from '@playwright/test'
+import { readFile } from 'node:fs/promises'
 
 const settings = (page: Page) => page.getByRole('region', { name: '실험 설정' })
 const card = (page: Page, name: string) => settings(page).getByRole('region', { name })
@@ -16,6 +17,60 @@ async function openExperiments(page: Page) {
 }
 
 test.describe('비용 절감 실험 화면', () => {
+  test('문맥 개선을 채택한 뒤 새로 고침·브라우저 저장·보고·JSON/CSV가 같은 금액을 사용한다', async ({
+    page,
+  }) => {
+    await openExperiments(page)
+    const before = JSON.parse(
+      Buffer.from(new URL(page.url()).searchParams.get('s')!, 'base64url').toString(),
+    ).scenario
+    await card(page, '컨텍스트 조정')
+      .getByRole('checkbox', { name: '컨텍스트 조정 실험 켜기' })
+      .check()
+    await card(page, '컨텍스트 조정')
+      .getByRole('textbox', { name: '입력 토큰 감소율(%)' })
+      .fill('20')
+    const adopt = page
+      .getByRole('region', { name: '개선안 채택' })
+      .getByRole('button', { name: '개선안 채택', exact: true })
+    await expect(adopt).toBeEnabled()
+    await adopt.click()
+    await expect(page.getByText('채택한 규칙을 원본 수요에 한 번 적용한 현재안이다.')).toBeVisible()
+    await page.reload()
+    await expect(page.getByText('채택한 규칙을 원본 수요에 한 번 적용한 현재안이다.')).toBeVisible()
+    const adopted = JSON.parse(
+      Buffer.from(new URL(page.url()).searchParams.get('s')!, 'base64url').toString(),
+    ).scenario
+    expect(adopted.periods).toEqual(before.periods)
+    expect(adopted.workloads).toEqual(before.workloads)
+    expect(adopted.baselineSelection).toEqual(before.baselineSelection)
+    expect(adopted.adoptedImprovements.contextReduction.reduction).toBe('0.2')
+    await page.getByRole('button', { name: '브라우저 저장·불러오기', exact: true }).click()
+    const library = page.getByRole('dialog', { name: '시나리오 저장·불러오기' })
+    await library
+      .getByRole('textbox', { name: '시나리오 이름', exact: true })
+      .fill('채택한 문맥 비교안')
+    await library.getByRole('button', { name: '저장', exact: true }).click()
+    await expect(library.getByText("'채택한 문맥 비교안' 시나리오를 저장했다.")).toBeVisible()
+    await library.getByRole('button', { name: '닫기', exact: true }).click()
+    await page.getByRole('link', { name: '검토·승인', exact: true }).click()
+    await page.getByRole('link', { name: '전체 보고서 보기', exact: true }).click()
+    await expect(page.getByRole('heading', { name: '채택한 개선 규칙' })).toBeVisible()
+    const jsonDownload = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'JSON 내보내기', exact: true }).click()
+    const json = await jsonDownload
+    const document = JSON.parse(await readFile((await json.path())!, 'utf8'))
+    const csvDownload = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'CSV 내보내기', exact: true }).click()
+    const csv = await csvDownload
+    const content = await readFile((await csv.path())!, 'utf8')
+    expect(document.version).toBe(2)
+    expect(document.scenario.adoptedImprovements).toEqual(adopted.adoptedImprovements)
+    expect(content).toContain(
+      `,${document.selected.cumulative.amount},${document.selected.cumulative.currency},`,
+    )
+  })
+
   test('실험 6종을 꺼진 상태로 표시하고, 기본 조합에 캐시 단가가 없으면 캐시 사용 실험을 적용할 업무가 없다고 표시한다', async ({
     page,
   }) => {

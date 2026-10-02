@@ -1,4 +1,8 @@
-import type { ResultCostDto, ResultDocumentDto } from '@/application/dtos/result-document'
+import type {
+  ResultCostDto,
+  ResultDocumentDto,
+  ResultDecisionEvidenceDto,
+} from '@/application/dtos/result-document'
 import type { ExportTable } from '@/application/ports/result-exporter'
 import {
   EXPORT_COLUMNS,
@@ -30,6 +34,9 @@ export function resultTableFromDocument(document: ResultDocumentDto): ExportTabl
   const { hardware } = document
   const fx = fxSourceOf(document)
   const fxCells = fx === undefined ? [] : fxExportCells(fx)
+  const decision = document.version === 2 ? document.decisionEvidence : undefined
+  const policy = decision?.adoptedImprovements != null
+  const names = [...document.selected.options, ...document.baseline.options]
   const hardwareCells = (workload?: { readonly workloadId: string; readonly optionId: string }) =>
     hardware === undefined
       ? []
@@ -43,6 +50,7 @@ export function resultTableFromDocument(document: ResultDocumentDto): ExportTabl
     label: string,
     cost: ResultCostDto,
     workload?: { readonly workloadId: string; readonly optionId: string },
+    branch?: ResultDecisionEvidenceDto['processingBranches'][number],
   ) => [
     name,
     option,
@@ -57,28 +65,98 @@ export function resultTableFromDocument(document: ResultDocumentDto): ExportTabl
     document.record.runId,
     ...hardwareCells(workload),
     ...fxCells,
+    ...(policy
+      ? [
+          branch?.workloadId ?? '',
+          branch?.modelId ?? '',
+          branch?.requestShare ?? '',
+          branch?.monthlyRequests ?? '',
+          branch?.monthlyInputTokens ?? '',
+          branch?.monthlyOutputTokens ?? '',
+          JSON.stringify(decision.adoptedImprovements),
+          branch === undefined
+            ? ''
+            : decision.priceApplications
+                .filter(
+                  (item) =>
+                    item.selection === 'selected' &&
+                    item.periodId === branch.periodId &&
+                    item.workloadId === branch.workloadId &&
+                    item.optionId === branch.optionId,
+                )
+                .flatMap((item) => [
+                  ...item.resolvedPrices.map((price) => price.id),
+                  ...(item.staticPriceReferences === null
+                    ? []
+                    : [
+                        item.staticPriceReferences.inputPriceRevisionId,
+                        item.staticPriceReferences.outputPriceRevisionId,
+                      ]),
+                ])
+                .join(' | '),
+        ]
+      : []),
   ]
   const labels = document.periods.map((period) => period.label)
   return {
-    columns:
-      hardware === undefined && fx === undefined
-        ? EXPORT_COLUMNS
-        : [
-            ...EXPORT_COLUMNS,
-            ...(hardware === undefined ? [] : HARDWARE_EXPORT_COLUMNS),
-            ...(fx === undefined ? [] : FX_EXPORT_COLUMNS),
-          ],
+    columns: [
+      ...EXPORT_COLUMNS,
+      ...(hardware === undefined ? [] : HARDWARE_EXPORT_COLUMNS),
+      ...(fx === undefined ? [] : FX_EXPORT_COLUMNS),
+      ...(policy
+        ? [
+            '처리 분기',
+            '모델 ID',
+            '요청 비중',
+            '월 요청 수',
+            '월 입력 토큰',
+            '월 출력 토큰',
+            '채택 규칙',
+            '가격 근거',
+          ]
+        : []),
+    ],
     rows: [
       ...document.selected.periods.flatMap((period) => {
         const label =
           document.periods.find((item) => item.periodId === period.periodId)?.label ??
           period.periodId
         return [
-          ...document.workloads.map((workload) => {
-            const cost = workload.periods.find((item) => item.periodId === period.periodId)?.cost
-            if (cost === undefined) throw new Error('저장 결과 문서에 업무 기간 비용이 없다.')
-            return row(workload.name, workload.optionName, label, cost, workload)
-          }),
+          ...(policy
+            ? decision.processingBranches
+                .filter(
+                  (branch) =>
+                    branch.selection === 'selected' && branch.periodId === period.periodId,
+                )
+                .map((branch) => {
+                  const origin = branch.originalWorkloadId ?? branch.workloadId
+                  const workload = document.workloads.find((item) => item.workloadId === origin)
+                  const cost: ResultCostDto = branch.cost ?? {
+                    status: 'unknown',
+                    amount: null,
+                    currency: null,
+                    original: null,
+                    reasonCode: 'BRANCH_COST_NOT_PRESERVED',
+                    missingFields: ['processingBranches.cost'],
+                    knownPartial: null,
+                  }
+                  return row(
+                    workload?.name ?? origin,
+                    names.find((item) => item.optionId === branch.optionId)?.name ??
+                      branch.optionId,
+                    label,
+                    cost,
+                    { workloadId: origin, optionId: branch.optionId },
+                    branch,
+                  )
+                })
+            : document.workloads.map((workload) => {
+                const cost = workload.periods.find(
+                  (item) => item.periodId === period.periodId,
+                )?.cost
+                if (cost === undefined) throw new Error('저장 결과 문서에 업무 기간 비용이 없다.')
+                return row(workload.name, workload.optionName, label, cost, workload)
+              })),
           row('선택 조합 합계', '', label, period.total),
         ]
       }),

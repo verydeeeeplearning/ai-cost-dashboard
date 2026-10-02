@@ -126,6 +126,9 @@ export interface MixTotalsDto {
     readonly optionId: string
     readonly monthlyInputTokens: string
     readonly monthlyOutputTokens: string
+    readonly monthlyRequests: string | null
+    readonly requestShare: string | null
+    readonly cost: CostValueDto
   }[]
 }
 

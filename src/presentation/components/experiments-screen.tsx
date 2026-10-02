@@ -1,8 +1,13 @@
 'use client'
 
-import { useCallback, useEffect, useId, useMemo, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { ExperimentResultDto, ExperimentsViewDto } from '@/application/dtos/experiments-view'
-import { EXPERIMENT_SETTING_KEYS, type ScenarioInput } from '@/application/dtos/scenario-input'
+import {
+  EXPERIMENT_SETTING_KEYS,
+  type ScenarioInput,
+  type ImprovementPreview,
+} from '@/application/dtos/scenario-input'
+import { adoptedImprovementLines } from '@/presentation/view-models/adopted-improvements'
 import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
 import type { Result } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
@@ -17,7 +22,6 @@ import {
 } from '@/presentation/view-models/experiment-evidence'
 import { impactText, selectable } from '@/presentation/view-models/experiment-text'
 import { periodRangeLabel, periodSpanLabel } from '@/presentation/view-models/format'
-import { withDisplaySettings } from '@/presentation/view-models/scenario-edits'
 import {
   recalculationStatus,
   settle,
@@ -31,6 +35,7 @@ import { ExperimentTotals } from './experiment-totals'
 import { ExperimentWorkloadTable } from './experiment-workload-table'
 import styles from './experiments-screen.module.css'
 import { CalculationFailure } from './scenario-gate'
+import { CostValueCell } from './cost-value-cell'
 
 /** 비용 절감 실험 화면이 사용하는 유스케이스다. 화면은 계산 엔진을 직접 호출하지 않는다. */
 export interface ExperimentsServices {
@@ -45,6 +50,12 @@ interface ExperimentsScreenProps {
   readonly onScenarioChange?: (scenario: ScenarioInput) => void
   /** 처음 계산이 실패했을 때 기본 시나리오로 다시 시작한다. */
   readonly onStartWithDefault?: () => void
+  readonly onPreviewChange?: (input: ScenarioInput, view: ExperimentsViewDto) => void
+  readonly onAdopt?: (
+    input: ScenarioInput,
+    preview: ImprovementPreview,
+    isCurrent: () => boolean,
+  ) => Promise<void>
 }
 
 interface Calculated {
@@ -74,17 +85,31 @@ export function ExperimentsScreen({
   services,
   onScenarioChange,
   onStartWithDefault,
+  onPreviewChange,
+  onAdopt,
 }: ExperimentsScreenProps) {
   const [edited, setEdited] = useState<ScenarioInput>(initialScenario)
-  // 표시 통화와 환율은 문맥 막대가 바꾸므로 저장소의 값을 사용한다. 실험 설정은 화면의 값을 유지한다.
-  const { displayCurrency, exchangeRate } = initialScenario
+  // 원본 조건은 저장소의 최신 입력을 사용하고, 조작 중인 실험 설정만 화면에서 유지한다.
   const scenario = useMemo(
-    () => withDisplaySettings(edited, displayCurrency, exchangeRate),
-    [edited, displayCurrency, exchangeRate],
+    () => ({ ...initialScenario, experiments: edited.experiments }),
+    [initialScenario, edited.experiments],
   )
   const [calculated, setCalculated] = useState<Calculated>()
   const [outcome, setOutcome] = useState<Outcome>()
   const [evidenceTarget, setEvidenceTarget] = useState<ExperimentEvidenceTarget>()
+  const [adoptingInput, setAdoptingInput] = useState<ScenarioInput>()
+  const adopting = adoptingInput === scenario
+  const [adoptionError, setAdoptionError] = useState<{
+    readonly input: ScenarioInput
+    readonly message: string
+  }>()
+  const currentInput = useRef<ScenarioInput | undefined>(scenario)
+  useEffect(() => {
+    currentInput.current = scenario
+    return () => {
+      currentInput.current = undefined
+    }
+  }, [scenario])
   const closeEvidence = useCallback(() => setEvidenceTarget(undefined), [])
   const settingsId = useId()
   const effectsId = useId()
@@ -118,6 +143,9 @@ export function ExperimentsScreen({
   useEffect(() => {
     onScenarioChange?.(scenario)
   }, [scenario, onScenarioChange])
+  useEffect(() => {
+    if (calculated?.scenario === scenario) onPreviewChange?.(scenario, calculated.view)
+  }, [calculated, scenario, onPreviewChange])
 
   const copy = COPY.experimentsPage
   const error = outcome?.scenario === scenario ? outcome.error : undefined
@@ -162,6 +190,63 @@ export function ExperimentsScreen({
       <div className={styles.totals} data-stale={stale}>
         <ExperimentTotals view={view} rangeLabel={rangeLabel} onShowEvidence={setEvidenceTarget} />
       </div>
+      <section aria-label="개선안 채택">
+        <p>
+          {scenario.adoptedImprovements === undefined
+            ? '아직 채택한 규칙이 없다. 미리보기는 현재 견적을 바꾸지 않는다.'
+            : '채택한 규칙을 원본 수요에 한 번 적용한 현재안이다.'}
+        </p>
+        {scenario.adoptedImprovements === undefined ? null : (
+          <ul>
+            {adoptedImprovementLines(scenario.adoptedImprovements, workloadName, optionName).map(
+              (line) => (
+                <li key={line}>{line}</li>
+              ),
+            )}
+          </ul>
+        )}
+        {view.combined?.baselineDifference === undefined ? null : (
+          <p>
+            원래 기준안 대비 전체 차이:{' '}
+            <CostValueCell cost={view.combined.baselineDifference} signed /> · 현재안 대비 추가
+            차이: <CostValueCell cost={view.combined.difference} signed />
+          </p>
+        )}
+        {onAdopt === undefined ? null : (
+          <button
+            type="button"
+            disabled={stale || adopting || view.adoption === undefined}
+            onClick={() => {
+              if (view.adoption === undefined || stale || adopting) return
+              const expectedInput = scenario
+              setAdoptingInput(expectedInput)
+              setAdoptionError(undefined)
+              void onAdopt(
+                expectedInput,
+                view.adoption,
+                () => currentInput.current === expectedInput,
+              )
+                .catch((cause: unknown) => {
+                  if (currentInput.current === expectedInput)
+                    setAdoptionError({
+                      input: expectedInput,
+                      message: cause instanceof Error ? cause.message : '개선안을 채택하지 못했다.',
+                    })
+                })
+                .finally(() => {
+                  if (currentInput.current !== undefined)
+                    setAdoptingInput((current) => (current === expectedInput ? undefined : current))
+                })
+            }}
+          >
+            개선안 채택
+          </button>
+        )}
+        {view.combined?.cumulative.status === 'unknown' ? (
+          <p>가격·측정·적용 조건을 확인한 뒤 개선안을 채택한다.</p>
+        ) : null}
+        {adoptionError?.input === scenario ? <p role="alert">{adoptionError.message}</p> : null}
+      </section>
       <div className={styles.results}>
         <div className={styles.board}>
           <section aria-labelledby={settingsId} className={styles.settings} data-area="settings">

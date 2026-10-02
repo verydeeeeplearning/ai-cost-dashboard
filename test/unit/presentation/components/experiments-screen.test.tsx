@@ -1,7 +1,9 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi, type Mock } from 'vitest'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { ScenarioInput, ImprovementPreview } from '@/application/dtos/scenario-input'
+import { AdoptImprovements } from '@/application/use-cases/adopt-improvements'
+import { valueOrThrow } from '@/application/errors'
 import { ApplicationError, failure } from '@/application/errors'
 import { CalculateScenario } from '@/application/use-cases/calculate-scenario'
 import { RunOptimizationExperiments } from '@/application/use-cases/run-optimization-experiments'
@@ -30,6 +32,11 @@ function setup(
   referenceData: FakeReferenceDataRepository = new FakeReferenceDataRepository(
     releaseWithDiscounts(),
   ),
+  onAdopt?: (
+    input: ScenarioInput,
+    preview: ImprovementPreview,
+    isCurrent: () => boolean,
+  ) => Promise<void>,
 ) {
   const dependencies = { referenceData, hasher: new FakeHasher() }
   const calculate = new CalculateScenario(dependencies)
@@ -47,6 +54,7 @@ function setup(
       services={services}
       onScenarioChange={onScenarioChange}
       onStartWithDefault={onStartWithDefault}
+      {...(onAdopt === undefined ? {} : { onAdopt })}
     />,
   )
   return { onScenarioChange, onStartWithDefault, user: userEvent.setup() }
@@ -55,6 +63,177 @@ function setup(
 const lastScenario = (mock: Mock) => mock.mock.calls.at(-1)?.[0] as ScenarioInput
 
 describe('ExperimentsScreen', () => {
+  it('문맥 막대에서 원본 수요가 바뀌면 현재 실험 조작값을 유지하면서 새 수요로 미리보기를 계산한다', async () => {
+    const original = syntheticScenario({
+      experiments: { contextReduction: { enabled: true, workloadIds: ['chat'], reduction: '0.2' } },
+    })
+    const deps = { referenceData: new FakeReferenceDataRepository(), hasher: new FakeHasher() }
+    const calculate = new CalculateScenario(deps)
+    const run = new RunOptimizationExperiments(deps)
+    const onScenarioChange = vi.fn()
+    const services = {
+      calculateScenario: (input: ScenarioInput) => calculate.execute(input),
+      runExperiments: vi.fn((input: ScenarioInput) => run.execute(input, { adoption: true })),
+    }
+    const rendered = render(
+      <ExperimentsScreen
+        initialScenario={original}
+        services={services}
+        onScenarioChange={onScenarioChange}
+      />,
+    )
+    await screen.findByRole('region', { name: '실험 결과 요약' })
+    const changed = {
+      ...original,
+      periods: original.periods.map((row) => ({
+        ...row,
+        employees: String(Number(row.employees) * 2),
+      })),
+    }
+    rendered.rerender(
+      <ExperimentsScreen
+        initialScenario={changed}
+        services={services}
+        onScenarioChange={onScenarioChange}
+      />,
+    )
+    await waitFor(() => expect(lastScenario(onScenarioChange).periods).toEqual(changed.periods))
+    expect(lastScenario(onScenarioChange).experiments).toEqual(original.experiments)
+    await waitFor(() =>
+      expect(services.runExperiments.mock.calls.at(-1)?.[0].periods).toEqual(changed.periods),
+    )
+  })
+
+  it('계산된 미리보기의 고정 근거로만 명시 채택을 요청하며 원본을 미리 바꾸지 않는다', async () => {
+    const original = syntheticScenario({
+      experiments: { contextReduction: { enabled: true, workloadIds: ['chat'], reduction: '0.2' } },
+    })
+    const deps = {
+      referenceData: new FakeReferenceDataRepository(releaseWithDiscounts()),
+      hasher: new FakeHasher(),
+    }
+    const run = new RunOptimizationExperiments(deps)
+    const adopt = vi.fn(async (input: ScenarioInput, binding: ImprovementPreview) => {
+      valueOrThrow(await new AdoptImprovements(deps).execute(input, { mode: 'adopt', ...binding }))
+    })
+    const { user, onScenarioChange } = setup(
+      original,
+      { runExperiments: (input) => run.execute(input, { adoption: true }) },
+      deps.referenceData,
+      adopt,
+    )
+    const button = await screen.findByRole('button', { name: '개선안 채택' })
+    await waitFor(() => expect(button).toBeEnabled())
+    expect(lastScenario(onScenarioChange).adoptedImprovements).toBeUndefined()
+    await user.click(button)
+    await waitFor(() => expect(adopt).toHaveBeenCalledOnce())
+    expect(adopt).toHaveBeenCalledWith(
+      expect.objectContaining({ workloads: original.workloads }),
+      expect.objectContaining({
+        rules: original.experiments,
+        inputHash: expect.any(String),
+        previewHash: expect.any(String),
+      }),
+      expect.any(Function),
+    )
+    expect(original.adoptedImprovements).toBeUndefined()
+  })
+
+  it('채택할 수 없는 측정 문맥은 금액 대신 조건 확인을 안내하고 채택을 막는다', async () => {
+    const raw = syntheticScenario()
+    const original = {
+      ...raw,
+      selection: { ...raw.baselineSelection, chat: 'gpu-rental' },
+      throughput: {
+        tokensPerGpuPerMonth: '50000000',
+        source: 'measured' as const,
+        sourceRef: '측정',
+        asOf: '2026-10-02',
+      },
+      experiments: { contextReduction: { enabled: true, workloadIds: ['chat'], reduction: '0.2' } },
+    }
+    const deps = { referenceData: new FakeReferenceDataRepository(), hasher: new FakeHasher() }
+    const run = new RunOptimizationExperiments(deps)
+    setup(
+      original,
+      { runExperiments: (input) => run.execute(input, { adoption: true }) },
+      deps.referenceData,
+      vi.fn(),
+    )
+    expect(await screen.findByRole('button', { name: '개선안 채택' })).toBeDisabled()
+    expect(
+      screen.getByText('가격·측정·적용 조건을 확인한 뒤 개선안을 채택한다.'),
+    ).toBeInTheDocument()
+  })
+
+  it('채택 중 입력을 바꾸면 늦게 도착한 실패가 새 입력의 오류로 표시되지 않는다', async () => {
+    const original = syntheticScenario({
+      experiments: { contextReduction: { enabled: true, workloadIds: ['chat'], reduction: '0.2' } },
+    })
+    const deps = { referenceData: new FakeReferenceDataRepository(), hasher: new FakeHasher() }
+    const run = new RunOptimizationExperiments(deps)
+    let fail: (error: Error) => void = () => {
+      throw new Error('요청이 없다')
+    }
+    const adopt = vi.fn(
+      () =>
+        new Promise<void>((_resolve, reject) => {
+          fail = reject
+        }),
+    )
+    const { user } = setup(
+      original,
+      { runExperiments: (input) => run.execute(input, { adoption: true }) },
+      deps.referenceData,
+      adopt,
+    )
+    const button = await screen.findByRole('button', { name: '개선안 채택' })
+    await waitFor(() => expect(button).toBeEnabled())
+    await user.click(button)
+    await user.click(screen.getByRole('checkbox', { name: '컨텍스트 조정 실험 켜기' }))
+    await act(async () => {
+      fail(new Error('이전 입력의 채택 실패'))
+    })
+    expect(screen.queryByText('이전 입력의 채택 실패')).not.toBeInTheDocument()
+  })
+
+  it('채택 중 화면을 해제하면 늦게 도착한 성공이 현재 입력을 바꾸지 않는다', async () => {
+    const original = syntheticScenario({
+      experiments: { contextReduction: { enabled: true, workloadIds: ['chat'], reduction: '0.2' } },
+    })
+    const deps = { referenceData: new FakeReferenceDataRepository(), hasher: new FakeHasher() }
+    const run = new RunOptimizationExperiments(deps)
+    const commit = vi.fn()
+    const active = vi.fn()
+    let finish = () => {}
+    const pending = new Promise<void>((resolve) => {
+      finish = resolve
+    })
+    const rendered = render(
+      <ExperimentsScreen
+        initialScenario={original}
+        services={{
+          calculateScenario: (input) => new CalculateScenario(deps).execute(input),
+          runExperiments: (input) => run.execute(input, { adoption: true }),
+        }}
+        onAdopt={async (_input, _preview, isCurrent) => {
+          active(isCurrent)
+          await pending
+          if (isCurrent()) commit()
+        }}
+      />,
+    )
+    const button = await screen.findByRole('button', { name: '개선안 채택' })
+    await waitFor(() => expect(button).toBeEnabled())
+    await userEvent.setup().click(button)
+    expect(active).toHaveBeenCalledWith(expect.any(Function))
+    rendered.unmount()
+    await act(async () => {
+      finish()
+    })
+    expect(commit).not.toHaveBeenCalled()
+  })
+
   it('추가 미리보기의 늦은 응답이 새 조작값과 현재 채택안을 덮어쓰지 않는다', async () => {
     const original = syntheticScenario({
       schemaVersion: 6,

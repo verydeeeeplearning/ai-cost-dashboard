@@ -24,6 +24,7 @@ import { ComparabilityChecklist } from './comparability-checklist'
 import { EvidenceButton } from './evidence-button'
 import styles from './report-view.module.css'
 import { ScrollRegion } from './scroll-region'
+import { DecisionPolicyEvidence } from './decision-policy-evidence'
 
 const SECTIONS = COPY.reportPage.sections
 
@@ -133,6 +134,12 @@ export function ReportView({ report, onShowEvidence }: ReportViewProps) {
 
       <ReportSection id="report-workloads">
         <WorkloadTable report={report} onShowEvidence={onShowEvidence} />
+        <DecisionPolicyEvidence
+          evidence={report.decisionEvidence}
+          workloadName={(id) => overview.workloads.find((row) => row.workloadId === id)?.name ?? id}
+          optionName={optionName}
+          periodLabel={periodLabel}
+        />
       </ReportSection>
 
       <ReportSection id="report-conditions">

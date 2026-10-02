@@ -1,5 +1,7 @@
 'use client'
 import dynamic from 'next/dynamic'
+import { useCallback, useState } from 'react'
+import type { ExperimentsViewDto } from '@/application/dtos/experiments-view'
 
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import {
@@ -12,7 +14,8 @@ import { container } from '../app-services'
 
 const services: ExperimentsServices = {
   calculateScenario: (input: ScenarioInput) => container.calculateScenario.execute(input),
-  runExperiments: (input: ScenarioInput) => container.runOptimizationExperiments.execute(input),
+  runExperiments: (input: ScenarioInput) =>
+    container.runOptimizationExperiments.execute(input, { adoption: true }),
 }
 
 const ExperimentSaveControls = dynamic(
@@ -22,6 +25,14 @@ const ExperimentSaveControls = dynamic(
 
 export function ExperimentsPage({ authEnabled = false }: { readonly authEnabled?: boolean }) {
   const store = useScenarioStore()
+  const [preview, setPreview] = useState<{
+    readonly input: ScenarioInput
+    readonly view: ExperimentsViewDto
+  }>()
+  const recordPreview = useCallback(
+    (input: ScenarioInput, view: ExperimentsViewDto) => setPreview({ input, view }),
+    [],
+  )
   return (
     <ScenarioGate state={store.state} onStartWithDefault={store.startWithDefault}>
       {({ scenario }) => (
@@ -33,8 +44,25 @@ export function ExperimentsPage({ authEnabled = false }: { readonly authEnabled?
             services={services}
             onScenarioChange={store.setScenario}
             onStartWithDefault={store.startWithDefault}
+            onPreviewChange={recordPreview}
+            {...(store.state.status !== 'ready' || store.state.savedRevision !== undefined
+              ? {}
+              : {
+                  onAdopt: async (input, binding, isCurrent) => {
+                    const expected =
+                      store.state.status === 'ready' ? store.state.scenario : undefined
+                    if (expected === undefined) return
+                    const applied = await container.adoptImprovements.execute(input, {
+                      mode: 'adopt',
+                      ...binding,
+                    })
+                    if (!applied.ok) throw new Error(applied.error.message)
+                    if (!isCurrent()) return
+                    store.startComparison(applied.value, undefined, expected)
+                  },
+                })}
           />
-          {authEnabled ? <ExperimentSaveControls /> : null}
+          {authEnabled ? <ExperimentSaveControls preview={preview} /> : null}
         </>
       )}
     </ScenarioGate>

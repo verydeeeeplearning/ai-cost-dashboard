@@ -20,6 +20,7 @@ import { ListModelCatalog } from '@/application/use-cases/list-model-catalog'
 import { ListScenarios } from '@/application/use-cases/list-scenarios'
 import { LoadScenario } from '@/application/use-cases/load-scenario'
 import { RunOptimizationExperiments } from '@/application/use-cases/run-optimization-experiments'
+import { AdoptImprovements } from '@/application/use-cases/adopt-improvements'
 import { PreviewPriceImpact } from '@/application/use-cases/preview-price-impact'
 import { ResolveCurrentDataBundle } from '@/application/use-cases/resolve-current-data-bundle'
 import { SaveScenario } from '@/application/use-cases/save-scenario'
@@ -84,6 +85,7 @@ export interface Container {
   readonly composeDecisionSummary: ComposeDecisionSummary
   readonly analyzeCrossover: AnalyzeCrossover
   readonly runOptimizationExperiments: RunOptimizationExperiments
+  readonly adoptImprovements: AdoptImprovements
   readonly saveScenario: SaveScenario
   readonly listScenarios: ListScenarios
   readonly loadScenario: LoadScenario
@@ -203,6 +205,7 @@ export function createContainer(options: ContainerOptions = {}): Container {
     composeDecisionSummary: new ComposeDecisionSummary(dependencies),
     analyzeCrossover: new AnalyzeCrossover(dependencies),
     runOptimizationExperiments: new RunOptimizationExperiments(dependencies),
+    adoptImprovements: new AdoptImprovements(dependencies),
     saveScenario: new SaveScenario({
       ...dependencies,
       scenarios,

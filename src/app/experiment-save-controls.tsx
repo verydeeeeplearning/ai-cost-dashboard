@@ -1,7 +1,11 @@
 'use client'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import type { ProjectDto } from '@/application/platform/dtos/projects'
+import type { ProjectDto, SaveResultDto } from '@/application/platform/dtos/projects'
+import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { ExperimentsViewDto } from '@/application/dtos/experiments-view'
+import { canonicalJson } from '@/application/mappers/canonical-json'
+import { PlatformApiError } from '@/infrastructure/api-client/platform-api-client'
 import type { OptimizationExperimentDto } from '@/application/platform/dtos/budgets'
 import { diffScenarioInputs } from '@/domain/platform/projects/scenario-input-diff'
 import { SideDrawer } from '@/presentation/components/side-drawer'
@@ -11,7 +15,11 @@ import { usePlatformOrganization } from './use-platform-organization'
 import styles from '@/presentation/components/platform/platform-projects.module.css'
 
 /** 현재 저장 개정의 실험 설정을 복제 시나리오에 저장한다. */
-export function ExperimentSaveControls() {
+export function ExperimentSaveControls({
+  preview,
+}: {
+  readonly preview?: { readonly input: ScenarioInput; readonly view: ExperimentsViewDto }
+} = {}) {
   const store = useScenarioStore(),
     context = usePlatformOrganization(),
     router = useRouter()
@@ -22,6 +30,15 @@ export function ExperimentSaveControls() {
     [name, setName] = useState('실험 시나리오'),
     [pending, setPending] = useState(false),
     [error, setError] = useState<string | null>(null)
+  const [mode, setMode] = useState<'preview' | 'adopt'>('preview')
+  const [savedNotice, setSavedNotice] = useState<string>()
+  const currentOperation = useRef<{
+    readonly ownerId: string | undefined
+    readonly input: string
+  } | null>(null)
+  const lastRequest = useRef<{ readonly signature: string; readonly key: string } | undefined>(
+    undefined,
+  )
   const ownerId = context.me?.user?.id,
     projectId = revision?.projectId
   useEffect(() => {
@@ -54,6 +71,20 @@ export function ExperimentSaveControls() {
         )
       : false
   const enabled = Boolean(revision && current?.status === 'active' && canWrite && !otherChanges)
+  const inputKey = ready === undefined ? '' : canonicalJson(ready.scenario)
+  useEffect(() => {
+    currentOperation.current = { ownerId, input: inputKey }
+    return () => {
+      currentOperation.current = null
+    }
+  }, [ownerId, inputKey])
+  const canAdopt = Boolean(
+    revision &&
+    current?.status === 'active' &&
+    canWrite &&
+    preview?.view.adoption !== undefined &&
+    canonicalJson(preview.input) === inputKey,
+  )
   return (
     <section className={styles.page} aria-label="실험 시나리오 저장">
       <div className={styles.actions}>
@@ -61,11 +92,23 @@ export function ExperimentSaveControls() {
           type="button"
           disabled={!enabled || pending}
           onClick={() => {
+            setMode('preview')
             setOpen(true)
             setError(null)
           }}
         >
           실험 시나리오로 저장
+        </button>
+        <button
+          type="button"
+          disabled={!canAdopt || pending}
+          onClick={() => {
+            setMode('adopt')
+            setOpen(true)
+            setError(null)
+          }}
+        >
+          {otherChanges ? '수정 내용 저장 후 개선안 채택' : '개선안 채택'}
         </button>
       </div>
       <p>
@@ -78,9 +121,10 @@ export function ExperimentSaveControls() {
               : '기준 개정본의 입력과 승인 예산을 유지하고, 실험 설정을 새 시나리오로 복제한다.'}
       </p>
       {!open && error ? <p role="alert">{error}</p> : null}
+      {savedNotice === undefined ? null : <p role="status">{savedNotice}</p>}
       {open ? (
         <SideDrawer
-          title="실험 시나리오로 저장"
+          title={mode === 'adopt' ? '개선안 채택' : '실험 시나리오로 저장'}
           onClose={() => {
             if (!pending) setOpen(false)
           }}
@@ -89,30 +133,93 @@ export function ExperimentSaveControls() {
             className={styles.form}
             onSubmit={(event) => {
               event.preventDefault()
-              if (!enabled || !revision || !ready || pending) return
+              if (!(mode === 'adopt' ? canAdopt : enabled) || !revision || !ready || pending) return
               setPending(true)
               setError(null)
-              void context.api
-                .request<OptimizationExperimentDto>('/api/optimization-experiments', {
-                  method: 'POST',
-                  body: {
-                    baseRevisionId: revision.id,
-                    name,
-                    experiments: ready.scenario.experiments ?? {},
-                  },
-                })
-                .then((saved) => {
-                  router.push(
-                    `/projects/${saved.scenario.projectId}/scenarios/${saved.scenario.id}`,
+              const allowedInputs = [inputKey]
+              const isCurrent = () =>
+                currentOperation.current?.ownerId === ownerId &&
+                currentOperation.current !== null &&
+                allowedInputs.includes(currentOperation.current.input)
+              const request = async <T,>(path: string, body: unknown): Promise<T> => {
+                const signature = canonicalJson({ ownerId, path, body })
+                if (lastRequest.current?.signature !== signature)
+                  lastRequest.current = { signature, key: crypto.randomUUID() }
+                const key = lastRequest.current.key
+                const send = () => {
+                  if (!isCurrent())
+                    throw new Error('현재 입력이나 계정이 바뀌었다. 개선안을 다시 검토한다.')
+                  return context.api.request<T>(path, { method: 'POST', body, idempotencyKey: key })
+                }
+                try {
+                  return await send()
+                } catch (cause) {
+                  if (
+                    cause instanceof TypeError ||
+                    (cause instanceof PlatformApiError && cause.retryable)
                   )
+                    return send()
+                  throw cause
+                }
+              }
+              void (async () => {
+                let base = revision
+                if (mode === 'adopt' && otherChanges) {
+                  const saved = await request<SaveResultDto>(
+                    `/api/scenarios/${revision.scenarioId}/revisions`,
+                    {
+                      expectedRevisionId: revision.id,
+                      input: ready.scenario,
+                      note: '개선안 채택 전 수정 내용 저장',
+                    },
+                  )
+                  if (!isCurrent()) return
+                  base = saved.revision
+                  allowedInputs.push(canonicalJson(base.input))
+                  setSavedNotice(
+                    `개정 ${base.number}에 수정 내용을 저장했다. 채택이 실패하면 채택만 다시 시도한다.`,
+                  )
+                  store.adoptRevision(base)
+                }
+                const binding = mode === 'adopt' ? preview!.view.adoption! : undefined
+                const saved = await request<OptimizationExperimentDto>(
+                  '/api/optimization-experiments',
+                  {
+                    baseRevisionId: base.id,
+                    name,
+                    experiments:
+                      mode === 'adopt' ? binding!.rules : (ready.scenario.experiments ?? {}),
+                    ...(binding === undefined
+                      ? {}
+                      : {
+                          mode: 'adopt',
+                          expectedInputHash: binding.inputHash,
+                          expectedPreviewHash: binding.previewHash,
+                        }),
+                  },
+                )
+                if (!isCurrent()) return
+                if (saved.run.status === 'failed') {
+                  setSavedNotice(
+                    `개정 ${saved.revision.number}을 저장했지만 계산이 실패했다. 저장한 실행에서 실패 상태를 확인한다.`,
+                  )
+                  setOpen(false)
+                  return
+                }
+                store.startComparison(saved.revision.input, saved.revision)
+                router.push(`/projects/${saved.scenario.projectId}/scenarios/${saved.scenario.id}`)
+              })()
+                .catch((cause: unknown) => {
+                  if (isCurrent()) setError(platformScreenError(cause).message)
                 })
-                .catch((cause: unknown) => setError(platformScreenError(cause).message))
-                .finally(() => setPending(false))
+                .finally(() => {
+                  if (currentOperation.current !== null) setPending(false)
+                })
             }}
           >
             <p>기준 개정 {revision?.number}을 복제한다.</p>
             <label>
-              실험 시나리오 이름
+              {mode === 'adopt' ? '비교안 이름' : '실험 시나리오 이름'}
               <input
                 required
                 maxLength={100}
@@ -123,7 +230,7 @@ export function ExperimentSaveControls() {
             </label>
             {error ? <p role="alert">{error}</p> : null}
             <button type="submit" disabled={pending || !name.trim()}>
-              실험 저장
+              {mode === 'adopt' ? '개선안 채택' : '실험 저장'}
             </button>
           </form>
         </SideDrawer>

@@ -277,6 +277,20 @@ export interface ExperimentSettingsInput {
   readonly gpuOperations?: GpuOperationsSettingsInput
 }
 
+export interface ImprovementProposal {
+  readonly mode: 'adopt' | 'remove'
+  readonly rules: ExperimentSettingsInput
+}
+export interface ImprovementPreview {
+  readonly rules: ExperimentSettingsInput
+  readonly inputHash: string
+  readonly previewHash: string
+}
+export interface AdoptImprovementsRequest extends ImprovementProposal {
+  readonly inputHash: string
+  readonly previewHash: string
+}
+
 /** 실험 종류별 설정 항목의 이름이다. 오류 경로는 'experiments.<항목 이름>.<필드>' 형식이다. */
 export const EXPERIMENT_SETTING_KEYS = Object.freeze({
   model_routing: 'modelRouting',
