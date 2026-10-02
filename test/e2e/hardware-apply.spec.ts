@@ -1,3 +1,4 @@
+import { openExample } from '../support/example-page'
 import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 
@@ -9,12 +10,16 @@ const chart = (page: Page) => page.locator('[role="img"][data-status="ready"]')
 const values = (page: Page, point: number) =>
   page.getByRole('region', { name: `운영점 ${point}토큰/초에서 읽은 값` })
 const row = (page: Page, hardwareId: string) => page.locator(`li[data-hardware="${hardwareId}"]`)
-const navigate = (page: Page, name: string) =>
-  page.getByRole('navigation', { name: '화면' }).getByRole('link', { name }).click()
+const navigate = async (page: Page, name: string) => {
+  const nav = page.getByRole('navigation', { name: '화면' })
+  const link = nav.getByRole('link', { name })
+  if (!(await link.isVisible())) await nav.getByText('상세 화면', { exact: true }).click()
+  await link.click()
+}
 
 async function applyB200ToResearch(page: Page) {
   await page.setViewportSize({ width: 1920, height: 1080 })
-  await page.goto('/hardware')
+  await openExample(page, '/hardware')
   await expect(chart(page)).toBeVisible()
   await page.getByLabel('대상 업무').selectOption('research')
   await expect(values(page, 47)).toBeVisible()

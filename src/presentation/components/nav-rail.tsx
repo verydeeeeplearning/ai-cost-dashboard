@@ -142,7 +142,7 @@ export function NavRail({
           <details className={styles.detailLinks}>
             <summary>상세 화면</summary>
             <ul className={styles.list}>
-              {NAV_ROUTES.filter((route) => route.path !== '/').map((route) => (
+              {NAV_ROUTES.map((route) => (
                 <li key={route.path}>
                   <Link
                     href={hrefFor(route.path)}

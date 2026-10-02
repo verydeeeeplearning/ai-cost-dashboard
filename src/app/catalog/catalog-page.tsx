@@ -108,21 +108,23 @@ export function CatalogPage() {
   return (
     <>
       {input === undefined ? null : (
-        <label>
-          공급 가격 적용 업무
-          <select
-            value={workloadId}
-            disabled={pending}
-            onChange={(event) => setWorkloadId(event.target.value)}
-          >
-            <option value="">업무를 선택한다</option>
-            {input.workloads.map((row) => (
-              <option key={row.workloadId} value={row.workloadId}>
-                {row.workloadId}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div>
+          <label>
+            공급 가격 적용 업무
+            <select
+              value={workloadId}
+              disabled={pending}
+              onChange={(event) => setWorkloadId(event.target.value)}
+            >
+              <option value="">업무를 선택한다</option>
+              {input.workloads.map((row) => (
+                <option key={row.workloadId} value={row.workloadId}>
+                  {row.workloadId}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       )}
       {message === undefined ? null : <p role="status">{message}</p>}
       <CatalogScreen

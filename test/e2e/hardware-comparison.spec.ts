@@ -1,3 +1,4 @@
+import { openExample } from '../support/example-page'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
 // GPU 하드웨어 비교 화면의 조작을 번들 자료(InferenceX 스냅숏 inferencex-2026-09-29, GPU 가격 목록 2026-10)와 워크북
@@ -19,7 +20,7 @@ const legendButton = (page: Page, name: string) =>
 
 async function openHardware(page: Page, path = '/hardware') {
   await page.setViewportSize({ width: 1920, height: 1080 })
-  await page.goto(path)
+  await openExample(page, path)
   await expect(chart(page)).toBeVisible()
 }
 
@@ -74,7 +75,7 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1920, height: 1080 })
-    await page.goto('/')
+    await openExample(page, '/')
     await page
       .getByRole('navigation', { name: '화면' })
       .getByRole('link', { name: 'GPU 하드웨어 비교' })
@@ -349,7 +350,7 @@ test.describe('GPU 하드웨어 비교 화면', () => {
       },
     })
     await page.setViewportSize({ width: 1920, height: 1080 })
-    await page.goto(`/hardware?hw=${encodeURIComponent(stale)}`)
+    await openExample(page, `/hardware?hw=${encodeURIComponent(stale)}`)
     const failure = page.getByRole('alert').filter({ hasText: '하드웨어 비교를 계산할 수 없다' })
     await expect(failure).toContainText('하드웨어의 같은 조건 곡선이 아니다')
 

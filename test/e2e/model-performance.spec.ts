@@ -1,3 +1,4 @@
+import { openExample } from '../support/example-page'
 import { expect, test, type Page } from '@playwright/test'
 
 // 모델 성능 비교 화면을 번들 자료(Epoch AI 스냅숏 epoch-2026-09-30, 기준정보 2026-06 워크북)와 기본 시나리오로
@@ -16,7 +17,7 @@ test.describe('모델 성능 비교', () => {
       view: 'table',
       sort: 'blended',
     })
-    await page.goto(`/models?mp=${encodeURIComponent(first)}`)
+    await openExample(page, `/models?mp=${encodeURIComponent(first)}`)
     await expect(page.getByLabel('성능 지표')).toHaveValue('gpqa_diamond')
     const second = JSON.stringify({ settings: { metric: 'eci' }, view: 'table', sort: 'score' })
     await page.evaluate((value) => {
@@ -38,7 +39,7 @@ test.describe('모델 성능 비교', () => {
   }) => {
     // Arrange
     await page.setViewportSize({ width: 1920, height: 1080 })
-    await page.goto('/models')
+    await openExample(page, '/models')
     await expect(table(page)).toBeVisible()
     await expect(page.locator('[role="img"][data-status="ready"]')).toBeVisible()
 
@@ -69,7 +70,7 @@ test.describe('모델 성능 비교', () => {
     })
 
     // Act
-    await page.goto(`/models?mp=${encodeURIComponent(state)}`)
+    await openExample(page, `/models?mp=${encodeURIComponent(state)}`)
 
     // Assert
     await expect(table(page)).toBeVisible()

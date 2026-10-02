@@ -185,10 +185,6 @@ export function CrossoverScreen({
         data-stale={calculated.request !== request}
         aria-busy={calculating}
       >
-        <p>
-          사용량·처리량·운영비 조작은 이 화면의 참고 분석에만 사용한다. 측정값 불러오기는 현재
-          입력의 처리량 근거를 바꾼다.
-        </p>
         <ThroughputSourceBanner
           throughput={view.throughput}
           {...(hardware === undefined
@@ -200,6 +196,10 @@ export function CrossoverScreen({
                 },
               })}
         />
+        <p className={styles.scopeNote}>
+          사용량·처리량·운영비 조작은 이 화면의 참고 분석에만 사용한다. 측정값 불러오기는 현재
+          입력의 처리량 근거를 바꾼다.
+        </p>
         <div className={styles.board}>
           <div className={styles.controls} data-area="controls">
             <CrossoverControls

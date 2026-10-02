@@ -1,7 +1,7 @@
 # 최신 모델 기반 의사결정 흐름 구현 인수인계
 
 - 작성일: 2026-10-01, 한국 시간이다.
-- 상태: DW1~DW3의 로컬 구현과 각 단계 품질 명령 11개, DW4-1~DW4-7의 입력·가격·결과·성능·후보 적용·GPU 문맥 유지를 마쳤다. DW3은 4,937개 테스트·화면 E2E 243개·플랫폼 E2E 43개가 통과했다. DW4-7은 application/화면/주소/golden 194개·기존 GPU/전환 지점 E2E 26개·신규 초안/문맥 E2E 2개와 빠른 품질 명령 4개가 통과했고 `gpt-6.1-sol` 독립 검토는 APPROVE·CLEAR다. 다음 작업은 DW4-8의 최초 검토 전체 흐름과 기본 홈 전환이다. 운영 반영·사용자 확인과 실제 AA 키 smoke test는 대기한다.
+- 상태: 2026-10-02 사용자 요청으로 일시중지했다. DW1~DW3과 DW4-1~DW4-7의 로컬 구현을 마쳤고 DW4-8의 빈 홈·6개 메뉴·최초 검토 여정을 구현했다. 최신 전체 테스트 5,033개·일반 E2E 247개는 통과했다. application 분기 커버리지 89.72%(기준 90%), 플랫폼 save-flow 실패 1건과 10개 미실행이 남아 DW4-8은 미완료다. 독립 검토는 `gpt-6.1-sol` APPROVE·CLEAR다. 재개 시 아래 4.3의 재개 지점과 계획의 DW4-8 중간 기록을 따른다. DW5~DW7·운영 반영·사용자 확인·실제 AA 키 smoke test는 대기한다.
 - 실행 계획 원본: [PLAN_decision-workflow.md](plans/PLAN_decision-workflow.md)다.
 - 제품 계약: [DESIGN.md](../DESIGN.md), [상세 설계](design/DESIGN_decision-workflow.md)다.
 - 저장소 기준: `C:\Users\aquap\Desktop\AI Cost Dashboard`, main `ea2d2b6`이다.
@@ -76,6 +76,8 @@
 | DW7  | 전체 회귀·권한·사용자 여정·화면·운영 준비다.          | 검증 증거와 구체적인 운영 적용 검토를 제공한다.       |
 
 ### 4.3 착수 시 실행할 첫 작업
+
+2026-10-02 일시중지 후 재개 지점은 DW4-8의 잔여 검증이다. 빈 홈과 첫 검토 여정은 구현됐다. application 분기 커버리지 89.72%를 실제 실패 조건 시험으로 보강하고, `test/e2e/platform/save-flow.spec.ts:32`의 빈 홈 진입 준비를 확인한다. 플랫폼 E2E 10개 미실행·고정 HTTP E2E·최종 build를 포함한 품질 게이트를 마친 뒤 DW4-8의 남은 체크와 커밋을 기록하고 DW5로 넘어간다. 자세한 명령·로그·통과 수는 [계획의 DW4-8 중간 기록](plans/PLAN_decision-workflow.md)에 있다. 사용자 지시 전에는 작업을 재개하지 않는다.
 
 1. 현재 경로·HEAD·작업 트리·브랜치를 확인한다. 계획 작성 당시 브랜치는 main이며 지정 작업 브랜치 `codex/phase2c-data-integration`도 존재한다.
 2. 미커밋 DESIGN.md와 `docs/design/`, 이번 계획·이관 파일을 보존한다. 다른 에이전트의 변경이 생겼으면 소유 범위를 구분한다.

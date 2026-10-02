@@ -1,10 +1,11 @@
+import { openExample } from '../support/example-page'
 import { expect, test, type Page } from '@playwright/test'
 
 const table = (page: Page) => page.getByRole('table', { name: '모델 목록' })
 const count = (page: Page) => page.getByRole('status').filter({ hasText: /^모델 \d+개 중/ })
 
 async function openCatalog(page: Page) {
-  await page.goto('/')
+  await openExample(page, '/')
   await page
     .getByRole('navigation', { name: '화면' })
     .getByRole('link', { name: '모델·가격 목록' })
@@ -36,7 +37,7 @@ test.describe('모델·가격 목록 화면', () => {
         await route.fulfill({ response, body })
       },
     )
-    await page.goto('/catalog')
+    await openExample(page, '/catalog')
     const retry = page.getByRole('button', { name: '다시 불러오기' })
     await expect(retry).toBeVisible()
 
@@ -159,7 +160,7 @@ test.describe('모델·가격 목록 화면', () => {
     const catalogLoaded = async () =>
       (await Promise.all(scripts)).some((body) => body.includes(catalogText))
 
-    await page.goto('/')
+    await openExample(page, '/')
     await expect(page.getByRole('heading', { level: 1, name: '의사결정 요약' })).toBeVisible()
     const catalogLink = page
       .getByRole('navigation', { name: '화면' })

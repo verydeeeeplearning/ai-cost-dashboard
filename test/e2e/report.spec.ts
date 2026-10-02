@@ -1,3 +1,4 @@
+import { openExample } from '../support/example-page'
 import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 
@@ -15,7 +16,7 @@ const SHEET_WIDTH = 210 * MM
 const PRINT_WIDTH = Math.floor(182 * MM)
 
 async function openReport(page: Page, path = '/report') {
-  await page.goto(path)
+  await openExample(page, path)
   await expect(page.getByRole('heading', { level: 1, name: '비용 검토 보고서' })).toBeVisible()
 }
 
@@ -24,7 +25,7 @@ async function openReport(page: Page, path = '/report') {
  * 음수가 되어, 기간별 비용 표가 8열이 되고 열이 가장 넓어지는 조합이다.
  */
 async function openReportWithPeriodBudgetsInKrw(page: Page) {
-  await page.goto('/')
+  await openExample(page, '/')
   await expect(page.getByRole('heading', { level: 1, name: '의사결정 요약' })).toBeVisible()
   await page.getByRole('button', { name: '예산 입력' }).click()
   const editor = page.getByRole('form', { name: '예산 입력' })
@@ -75,7 +76,7 @@ test.describe('검토 보고서 화면', () => {
   test('이동 막대에서 보고서로 이동하면 요약 화면과 같은 계산 실행 ID와 결론 문장을 표시한다', async ({
     page,
   }) => {
-    await page.goto('/')
+    await openExample(page, '/')
     await expect(page.getByRole('region', { name: '추천 조합' })).toBeVisible()
     const record = await barRunId(page).textContent()
     const headline = await page
@@ -182,7 +183,7 @@ test.describe('검토 보고서 화면', () => {
   test('보고서가 아닌 화면을 인쇄하면 문맥 막대의 계산 기록을 인쇄하고, 작업 버튼과 이동 막대는 인쇄하지 않는다', async ({
     page,
   }) => {
-    await page.goto('/')
+    await openExample(page, '/')
     await expect(page.getByRole('heading', { level: 1, name: '의사결정 요약' })).toBeVisible()
     const bar = page.getByRole('banner', { name: '시나리오 정보' })
     await expect(barRunId(page)).toBeVisible()

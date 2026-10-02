@@ -1,10 +1,11 @@
+import { openExample } from '../support/example-page'
 import { mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { expect, test } from '@playwright/test'
 
 test('요약 재계산 실패의 현재 표시와 흐림 표시를 비교용으로 캡처한다', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1080 })
-  await page.goto('/')
+  await openExample(page, '/')
   await expect(page.getByRole('region', { name: '결론', exact: true }).locator('h3')).toBeVisible()
   await page.evaluate(() => {
     const encode = TextEncoder.prototype.encode
@@ -31,7 +32,7 @@ test('2560×1440에서 오류가 세로 스크롤 막대를 추가해도 입력 
   page,
 }) => {
   await page.setViewportSize({ width: 2560, height: 1440 })
-  await page.goto('/mix')
+  await openExample(page, '/mix')
   await page.addStyleTag({ content: '::-webkit-scrollbar { width: 17px; height: 17px; }' })
   const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
   await expect(table).toBeVisible()
@@ -94,7 +95,7 @@ test('스크롤 막대 공간을 확보한 공개 화면 6개를 해상도 5개�
       ['catalog', '/catalog'],
       ['report', '/report'],
     ]) {
-      await page.goto(path!)
+      await openExample(page, path!)
       await page.addStyleTag({ content: '::-webkit-scrollbar { width: 17px; height: 17px; }' })
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       await page.waitForFunction(

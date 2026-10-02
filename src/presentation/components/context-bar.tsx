@@ -171,11 +171,6 @@ export function ContextBar({
           notices={notices}
         />
       ) : null}
-      {ready?.example ? (
-        <p className={styles.placeholder}>
-          예시 자료다. 개인이나 조직의 실제 입력을 대신하지 않는다.
-        </p>
-      ) : null}
       {accountArea === undefined ? null : (
         <div className={styles.accountArea} data-testid="account-area">
           {accountArea}
@@ -273,7 +268,23 @@ function ScenarioFacts({
         {...(services.exchangeRates === undefined ? {} : { exchangeRates: services.exchangeRates })}
         {...(onScenarioChange === undefined ? {} : { onScenarioChange })}
       />
-      <Fact label={copy.runId} value={runText} mono={current?.ok === true} />
+      <Fact
+        label={
+          state.example ? (
+            <span
+              role="note"
+              aria-label="예시 자료다. 개인이나 조직의 실제 입력을 대신하지 않는다."
+              title="예시 자료다. 개인이나 조직의 실제 입력을 대신하지 않는다."
+            >
+              예시 실행
+            </span>
+          ) : (
+            copy.runId
+          )
+        }
+        value={runText}
+        mono={current?.ok === true}
+      />
     </dl>
   )
 }
@@ -283,7 +294,7 @@ function Fact({
   value,
   mono = false,
 }: {
-  readonly label: string
+  readonly label: ReactNode
   readonly value: string
   readonly mono?: boolean
 }) {

@@ -1,3 +1,4 @@
+import { openExample } from '../support/example-page'
 import { expect, test, type Page } from '@playwright/test'
 
 const cell = (page: Page, label: string) =>
@@ -6,7 +7,7 @@ const cell = (page: Page, label: string) =>
   })
 
 async function openMix(page: Page) {
-  await page.goto('/mix')
+  await openExample(page, '/mix')
   await expect(page.getByRole('table', { name: '업무별 배포 방식 조합' })).toBeVisible()
 }
 
@@ -158,7 +159,7 @@ test.describe('업무별 배포 방식 조합 화면', () => {
     page,
   }) => {
     // 전환 지점 화면에서 NeoCloud GPU · A100에 최대 응답 속도 50 토큰/초의 처리량 곡선을 적용한다.
-    await page.goto('/crossover')
+    await openExample(page, '/crossover')
     await expect(page.getByRole('region', { name: '비교 결과' })).toBeVisible()
     const csv = [
       '모델,하드웨어,응답 속도,GPU당 처리량,출처,측정일',

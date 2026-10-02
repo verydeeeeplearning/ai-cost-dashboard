@@ -1,3 +1,4 @@
+import { openExample } from '../support/example-page'
 import { expect, test, type Locator, type Page } from '@playwright/test'
 
 const WIDE_VIEWPORTS = [
@@ -88,7 +89,7 @@ test.describe('넓은 화면 공통 틀', () => {
         page,
       }) => {
         await page.setViewportSize({ width: viewport.width, height: viewport.height })
-        await page.goto(route.path)
+        await openExample(page, route.path)
         await expect(route.ready(page)).toBeVisible()
         await expect(page.getByRole('navigation', { name: '화면' })).toBeVisible()
         await expect(page.getByRole('banner', { name: '시나리오 정보' })).toBeVisible()
@@ -120,7 +121,7 @@ test.describe('좁은 화면', () => {
   for (const route of ROUTES) {
     test(`390×844 ${route.path}: 가로 넘침이 없고 이동 메뉴가 보인다`, async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 })
-      await page.goto(route.path)
+      await openExample(page, route.path)
       await expect(route.ready(page)).toBeVisible()
       await expect(page.getByRole('navigation', { name: '화면' })).toBeVisible()
 
@@ -136,7 +137,7 @@ test.describe('요약 화면 배치', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1920, height: 1080 })
-    await page.goto('/')
+    await openExample(page, '/')
     await expect(page.getByRole('region', { name: '핵심 지표' })).toBeVisible()
     await expect(
       page.getByRole('region', { name: '결론', exact: true }).locator('h3'),
@@ -177,7 +178,7 @@ test.describe('조합 화면 배치', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1920, height: 1080 })
-    await page.goto('/mix')
+    await openExample(page, '/mix')
     await expect(page.getByRole('table', { name: '업무별 배포 방식 조합' })).toBeVisible()
     await expect(page.getByTestId('selected-total')).toBeVisible()
 
@@ -220,7 +221,7 @@ test.describe('조합 화면 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/mix')
+      await openExample(page, '/mix')
       const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
       await expect(table).toBeVisible()
 
@@ -240,7 +241,7 @@ test.describe('조합 화면 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/mix')
+      await openExample(page, '/mix')
       const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
       await expect(table).toBeVisible()
 
@@ -271,7 +272,7 @@ test.describe('조합 화면 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/mix')
+      await openExample(page, '/mix')
       const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
       await expect(table).toBeVisible()
 
@@ -301,7 +302,7 @@ test.describe('조합 화면 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/mix')
+      await openExample(page, '/mix')
       const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
       await expect(table).toBeVisible()
 
@@ -329,7 +330,7 @@ test.describe('조합 화면 배치', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1366, height: 768 })
-    await page.goto('/mix')
+    await openExample(page, '/mix')
     const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
     await expect(table).toBeVisible()
 
@@ -360,7 +361,7 @@ test.describe('조합 화면 배치', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1366, height: 768 })
-    await page.goto('/mix')
+    await openExample(page, '/mix')
     const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
     await expect(table).toBeVisible()
 
@@ -402,7 +403,7 @@ test.describe('조합 화면 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/mix')
+      await openExample(page, '/mix')
       const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
       await expect(table).toBeVisible()
       const controlLefts = () =>
@@ -457,7 +458,7 @@ test.describe('조합 화면 배치', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1920, height: 1080 })
-    await page.goto('/mix')
+    await openExample(page, '/mix')
     const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
     await table.getByLabel('생산성·운영 응답 출력 토큰', { exact: true }).fill('100000')
     await table.getByLabel('생산성·운영 응답 완료 시간(초)', { exact: true }).fill('0.0001')
@@ -489,7 +490,7 @@ test.describe('조합 화면 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/mix')
+      await openExample(page, '/mix')
       await expect(page.getByRole('status').filter({ hasText: '숨겼다' })).toBeVisible()
 
       const hint = await page.getByText(/^선택 시 합계가 같거나 낮고/).evaluate((node) => {
@@ -526,7 +527,7 @@ test.describe('스크롤 막대가 본문 폭을 차지하는 환경의 조건 �
   /** 1440×900 조합 화면에 17px 세로 스크롤 막대를 적용하고, 조건 표를 반환한다. */
   async function conditionTableWithScrollbar(page: Page) {
     await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto('/mix')
+    await openExample(page, '/mix')
     const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
     await expect(table).toBeVisible()
     // 운영체제와 관계없이 넓은 스크롤 막대(17px)를 적용한다.
@@ -590,7 +591,7 @@ test.describe('카드 안 문단의 글자 규칙', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1920, height: 1080 })
-    await page.goto('/mix')
+    await openExample(page, '/mix')
     const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
     await table.getByLabel('생산성·운영 배수', { exact: true }).fill('1.3')
     await table.getByLabel('데이터 분석 배수', { exact: true }).fill('-1')
@@ -621,7 +622,7 @@ test.describe('카드 안 문단의 글자 규칙', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1920, height: 1080 })
-    await page.goto('/')
+    await openExample(page, '/')
     const note = page.getByText(/^가정을 낮음 값과 높음 값으로 바꿔/)
     await expect(note).toBeVisible()
 
@@ -635,7 +636,7 @@ test.describe('카드 안 문단의 글자 규칙', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1920, height: 1080 })
-    await page.goto('/')
+    await openExample(page, '/')
     const paragraph = page
       .getByRole('region', { name: '결론이 달라지는 조건' })
       .locator('p:not([class])')
@@ -747,7 +748,7 @@ test.describe('문맥 막대 배치', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1920, height: 1080 })
-    await page.goto('/')
+    await openExample(page, '/')
     const bar = page.getByRole('banner', { name: '시나리오 정보' })
     await bar.getByRole('combobox', { name: '표시 통화' }).selectOption('KRW')
     const rate = bar.getByRole('textbox', { name: '환율 (KRW/USD)' })
@@ -784,7 +785,7 @@ test.describe('환율 입력 오류의 배치', () => {
       page,
     }) => {
       await page.setViewportSize({ width, height: 900 })
-      await page.goto('/')
+      await openExample(page, '/')
       const bar = page.getByRole('banner', { name: '시나리오 정보' })
       await bar.getByRole('combobox', { name: '표시 통화' }).selectOption('KRW')
       const rate = bar.getByRole('textbox', { name: '환율 (KRW/USD)' })
@@ -825,7 +826,7 @@ test.describe('환율 입력 오류의 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/')
+      await openExample(page, '/')
       const bar = page.getByRole('banner', { name: '시나리오 정보' })
       await bar.getByRole('combobox', { name: '표시 통화' }).selectOption('KRW')
       const rate = bar.getByRole('textbox', { name: '환율 (KRW/USD)' })
@@ -885,7 +886,7 @@ test.describe('환율 입력 오류의 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/')
+      await openExample(page, '/')
       const bar = page.getByRole('banner', { name: '시나리오 정보' })
       await bar.getByRole('combobox', { name: '표시 통화' }).selectOption('KRW')
       const rate = bar.getByRole('textbox', { name: '환율 (KRW/USD)' })
@@ -924,7 +925,7 @@ test.describe('환율 입력 오류의 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/')
+      await openExample(page, '/')
       const bar = page.getByRole('banner', { name: '시나리오 정보' })
       await bar.getByRole('combobox', { name: '표시 통화' }).selectOption('KRW')
       const rate = bar.getByRole('textbox', { name: '환율 (KRW/USD)' })
@@ -948,7 +949,7 @@ test.describe('환율 입력 오류의 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/')
+      await openExample(page, '/')
       const bar = page.getByRole('banner', { name: '시나리오 정보' })
       await bar.getByRole('combobox', { name: '표시 통화' }).selectOption('KRW')
       const rate = bar.getByRole('textbox', { name: '환율 (KRW/USD)' })
@@ -972,7 +973,7 @@ test.describe('조합 표 가로 스크롤', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/mix')
+      await openExample(page, '/mix')
       await page
         .getByRole('combobox', { name: '견적 방식' })
         .selectOption({ label: '업무 단위 견적' })
@@ -1012,7 +1013,7 @@ test.describe('조합 표 가로 스크롤', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/mix')
+      await openExample(page, '/mix')
       await page
         .getByRole('combobox', { name: '견적 방식' })
         .selectOption({ label: '업무 단위 견적' })
@@ -1052,7 +1053,7 @@ test.describe('조합 표 가로 스크롤', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/mix')
+      await openExample(page, '/mix')
       await page
         .getByRole('combobox', { name: '견적 방식' })
         .selectOption({ label: '업무 단위 견적' })
@@ -1136,7 +1137,7 @@ test.describe('전환 지점 화면 배치', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1920, height: 1080 })
-    await page.goto('/crossover')
+    await openExample(page, '/crossover')
     await expect(page.getByRole('region', { name: '비교 결과' })).toBeVisible()
 
     const layout = await crossoverAreas(page)
@@ -1160,7 +1161,7 @@ test.describe('전환 지점 화면 배치', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto('/crossover')
+    await openExample(page, '/crossover')
     const verdict = page.getByRole('region', { name: '비교 결과' })
     await expect(verdict).toBeVisible()
 
@@ -1216,7 +1217,7 @@ test.describe('비용 절감 실험 화면 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/experiments')
+      await openExample(page, '/experiments')
       await expect(page.getByRole('region', { name: '실험 효과', exact: true })).toBeVisible()
 
       const layout = await experimentsAreas(page)
@@ -1238,7 +1239,7 @@ test.describe('비용 절감 실험 화면 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/experiments')
+      await openExample(page, '/experiments')
       const settings = page.getByRole('region', { name: '실험 설정' })
       for (const name of ['모델 구성', '컨텍스트 조정', '캐시 사용', '배치 처리', '약정 조건']) {
         await settings.getByRole('checkbox', { name: `${name} 실험 켜기` }).check()
@@ -1265,7 +1266,7 @@ test.describe('비용 절감 실험 화면 배치', () => {
 
   test('390×844에서 실험 설정 다음에 실험 효과를 둔다', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/experiments')
+    await openExample(page, '/experiments')
     await expect(page.getByRole('region', { name: '실험 효과', exact: true })).toBeAttached()
 
     const layout = await experimentsAreas(page)
@@ -1278,7 +1279,7 @@ test.describe('비용 절감 실험 화면 배치', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1920, height: 1080 })
-    await page.goto('/experiments')
+    await openExample(page, '/experiments')
     const table = page.getByRole('table', { name: '업무별 실험 효과' })
     await expect(table).toHaveAttribute('data-compact', 'true')
 
@@ -1297,7 +1298,7 @@ test.describe('비용 절감 실험 화면 배치', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/experiments')
+    await openExample(page, '/experiments')
     const settings = page.getByRole('region', { name: '실험 설정' })
     const card = (name: string) => settings.getByRole('region', { name })
     for (const name of ['모델 구성', '컨텍스트 조정', '약정 조건', 'GPU 운영 조건']) {
@@ -1357,7 +1358,7 @@ test.describe('모델·가격 목록 화면 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/catalog')
+      await openExample(page, '/catalog')
       const list = page.getByRole('table', { name: '모델 목록' })
       await list.getByRole('button', { name: 'Nemotron 3 Ultra' }).click()
       const detail = page.getByRole('region', { name: 'Nemotron 3 Ultra' })
@@ -1405,7 +1406,7 @@ test.describe('모델·가격 목록 화면 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/catalog')
+      await openExample(page, '/catalog')
       const list = page.getByRole('table', { name: '모델 목록' })
       await expect(list).toBeVisible()
       const detail = page.getByRole('region', { name: 'Claude Haiku 4.5' })
@@ -1462,7 +1463,7 @@ test.describe('모델·가격 목록 화면 배치', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 2560, height: 1440 })
-    await page.goto('/catalog')
+    await openExample(page, '/catalog')
     await page
       .getByRole('table', { name: '모델 목록' })
       .getByRole('button', { name: 'Nemotron 3 Ultra' })
@@ -1495,7 +1496,7 @@ test.describe('모델·가격 목록 화면 배치', () => {
     // 결과 영역이 1,080px보다 좁아 모델 상세는 목록 아래에 오고 폭이 약 1,000px이다. 두 열 배치는 결과 영역이 아니라
     // 모델 상세 자신의 폭으로 정하므로, 한 열의 표에서 기록과 단가 사이가 지나치게 벌어지지 않는다.
     await page.setViewportSize({ width: 1280, height: 800 })
-    await page.goto('/catalog')
+    await openExample(page, '/catalog')
     const list = page.getByRole('table', { name: '모델 목록' })
     await list.getByRole('button', { name: 'Nemotron 3 Ultra' }).click()
     const detail = page.getByRole('region', { name: 'Nemotron 3 Ultra' })
@@ -1524,7 +1525,7 @@ test.describe('모델·가격 목록 화면 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/catalog')
+      await openExample(page, '/catalog')
       await page
         .getByRole('table', { name: '모델 목록' })
         .getByRole('button', { name: 'Nemotron 3 Ultra' })
@@ -1561,7 +1562,7 @@ test.describe('모델·가격 목록 화면 배치', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/catalog')
+    await openExample(page, '/catalog')
     const list = page.getByRole('table', { name: '모델 목록' })
     await list.getByRole('button', { name: 'Nemotron 3 Ultra' }).click()
     const detail = page.getByRole('region', { name: 'Nemotron 3 Ultra' })
@@ -1587,7 +1588,7 @@ test.describe('모델·가격 목록 화면 배치', () => {
 test.describe('시나리오 저장·불러오기 배치', () => {
   test('1920×1080에서 저장·불러오기 버튼을 추가해도 문맥 막대는 한 줄이다', async ({ page }) => {
     await page.setViewportSize({ width: 1920, height: 1080 })
-    await page.goto('/')
+    await openExample(page, '/')
     const bar = page.getByRole('banner', { name: '시나리오 정보' })
     await expect(bar.getByRole('button', { name: '브라우저 저장·불러오기' })).toBeVisible()
     await expect(bar).not.toContainText('계산하는 중')
@@ -1608,7 +1609,7 @@ test.describe('시나리오 저장·불러오기 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/')
+      await openExample(page, '/')
       const bar = page.getByRole('banner', { name: '시나리오 정보' })
       await bar.getByRole('button', { name: '브라우저 저장·불러오기' }).click()
       const dialog = page.getByRole('dialog', { name: '시나리오 저장·불러오기' })
@@ -1645,7 +1646,7 @@ test.describe('시나리오 저장·불러오기 배치', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1920, height: 1080 })
-    await page.goto('/')
+    await openExample(page, '/')
     const bar = page.getByRole('banner', { name: '시나리오 정보' })
     await expect(bar).not.toContainText('계산하는 중')
 
@@ -1669,7 +1670,7 @@ test.describe('시나리오 저장·불러오기 배치', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/experiments')
+      await openExample(page, '/experiments')
       const bar = page.getByRole('banner', { name: '시나리오 정보' })
       await bar.getByRole('button', { name: '공유 링크 만들기' }).click()
       await expect(bar.getByRole('status', { name: '작업 상태' })).not.toBeEmpty()
@@ -1691,7 +1692,7 @@ test.describe('시나리오 저장·불러오기 배치', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
-    await page.goto('/experiments')
+    await openExample(page, '/experiments')
     const bar = page.getByRole('banner', { name: '시나리오 정보' })
     await expect(bar).not.toContainText('계산하는 중')
     // 예를 들어 브라우저 확대나 긴 기준정보 이름으로 막대가 여러 줄이 된 경우를 막대의 아래 여백으로 재현한다.
@@ -1712,7 +1713,7 @@ test.describe('시나리오 저장·불러오기 배치', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/')
+    await openExample(page, '/')
     const name = 'A'.repeat(100)
     const bar = page.getByRole('banner', { name: '시나리오 정보' })
     const dialog = page.getByRole('dialog', { name: '시나리오 저장·불러오기' })
@@ -1768,7 +1769,7 @@ test.describe('시나리오 저장·불러오기 배치', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1024, height: 768 })
-    await page.goto('/')
+    await openExample(page, '/')
     const bar = page.getByRole('banner', { name: '시나리오 정보' })
     await expect(bar).not.toContainText('계산하는 중')
     await bar.getByRole('button', { name: '공유 링크 만들기' }).click()
@@ -1818,7 +1819,7 @@ test.describe('조합 화면 합계 패널 고정', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/mix')
+      await openExample(page, '/mix')
       await expect(page.getByTestId('selected-total')).toBeVisible()
       const summary = page.locator('[data-area="mix-summary"]')
       await expect(summary).toHaveCSS('position', 'sticky')
@@ -1886,7 +1887,7 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
       page,
     }) => {
       await page.setViewportSize({ width: 390, height: 844 })
-      await page.goto(target.path)
+      await openExample(page, target.path)
       await expect(page.getByRole('heading', { level: 1, name: target.ready })).toBeVisible()
       const region = page.getByRole('region', { name: target.region })
       await expect(region).toHaveAttribute('tabindex', '0')
@@ -1912,7 +1913,7 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/')
+    await openExample(page, '/')
     await expect(page.getByRole('heading', { level: 1, name: '의사결정 요약' })).toBeVisible()
     await expect(page.getByRole('region', { name: '기간별 예상 비용 표' })).toHaveAttribute(
       'tabindex',
@@ -1930,7 +1931,7 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/')
+    await openExample(page, '/')
     await expect(page.getByRole('heading', { level: 1, name: '의사결정 요약' })).toBeVisible()
     const region = page.getByRole('region', { name: '확인이 필요한 가정 표' })
     await expect(region).toHaveAttribute('tabindex', '0')
@@ -1945,7 +1946,7 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/crossover')
+    await openExample(page, '/crossover')
     await expect(page.getByRole('heading', { name: '사용량별 전환 지점' })).toBeVisible()
     const chart = page.getByRole('region', { name: '월 토큰 사용량에 따른 대안별 월 비용 차트' })
     await expect(chart).toHaveCount(0)
@@ -1966,7 +1967,7 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/catalog')
+    await openExample(page, '/catalog')
     await expect(page.getByRole('table', { name: '모델 목록' })).toBeVisible()
     await expect(
       page.getByRole('region', { name: '모델에 연결하지 않은 이름 표' }),
@@ -1991,7 +1992,7 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
       page,
     }) => {
       await page.setViewportSize(viewport)
-      await page.goto('/mix')
+      await openExample(page, '/mix')
       const region = page.getByRole('region', { name: '업무 조건과 수요 가정 표' })
       await expect(region).toHaveAttribute('tabindex', '0')
 
@@ -2023,11 +2024,11 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
       await expect.poll(() => region.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0)
     }
 
-    await page.goto('/report')
+    await openExample(page, '/report')
     await expect(page.getByRole('heading', { level: 1, name: '비용 검토 보고서' })).toBeVisible()
     await scrolls('업무별 선택 표')
 
-    await page.goto('/experiments')
+    await openExample(page, '/experiments')
     await expect(page.getByRole('heading', { level: 1, name: '비용 절감 실험' })).toBeVisible()
     const settings = page.getByRole('region', { name: '실험 설정' })
     await settings.getByRole('checkbox', { name: '약정 조건 실험 켜기' }).check()
@@ -2068,7 +2069,7 @@ test.describe('기본 접근성과 오류 화면', () => {
   test('첫 Tab 초점은 본문으로 이동 링크이고, 링크를 누르면 다음 Tab에서 본문 첫 버튼에 도달한다', async ({
     page,
   }) => {
-    await page.goto('/')
+    await openExample(page, '/', false)
     await expect(page.getByRole('region', { name: '추천 조합' })).toBeVisible()
 
     await page.keyboard.press('Tab')
@@ -2085,7 +2086,7 @@ test.describe('기본 접근성과 오류 화면', () => {
   })
 
   test('없는 경로는 한국어 안내와 의사결정 요약 이동 링크를 표시한다', async ({ page }) => {
-    const response = await page.goto('/no-such-screen')
+    const response = await openExample(page, '/no-such-screen')
 
     expect(response?.status()).toBe(404)
     await expect(

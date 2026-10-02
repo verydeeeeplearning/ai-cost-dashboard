@@ -52,13 +52,10 @@ const SCREEN_STATE_PARAMS = [HARDWARE_PARAM, MODELS_PARAM] as const
 export type InitialScenario = ScenarioLoadState
 
 /**
- * 첫 시나리오를 정한다. 주소에 시나리오 상태가 있으면 복원하고, 없으면 기본 시나리오를 만든다.
+ * 주소의 입력을 복원한다. 입력이 없으면 빈 검토를 만들고 명시한 예시만 기본 시나리오로 연다.
  * 손상된 상태는 기본값으로 대체하지 않고 오류로 알린다.
  */
-export async function loadInitialScenario(
-  search: string,
-  options: { readonly empty?: boolean } = {},
-): Promise<InitialScenario> {
+export async function loadInitialScenario(search: string): Promise<InitialScenario> {
   const encoded = new URLSearchParams(search).get(SCENARIO_PARAM)
   const example = new URLSearchParams(search).get('example') === '1'
   if (encoded !== null) {
@@ -80,7 +77,7 @@ export async function loadInitialScenario(
       throw error
     }
   }
-  if (options.empty) {
+  if (!example) {
     const current = await container.resolveCurrentDataBundle.execute()
     return { status: 'draft', draft: createDecisionDraft(current.priceReleaseId) }
   }

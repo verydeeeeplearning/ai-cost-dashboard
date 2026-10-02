@@ -53,6 +53,7 @@ export function toResultDocument(report: ReportDto, scenario: ScenarioInput): Re
     ).name
   const document = {
     format: RESULT_DOCUMENT_FORMAT,
+    version: RESULT_DOCUMENT_VERSION,
     record: {
       runId: record.runId,
       inputHash: record.inputHash,

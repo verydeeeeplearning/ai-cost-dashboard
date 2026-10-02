@@ -52,7 +52,7 @@ function settleLoad(pending: Promise<ScenarioLoadState>): Promise<ScenarioLoadSt
 
 /** 저장소가 사용하는 주소 입출력이다. Presentation 계층은 브라우저 주소를 직접 다루지 않는다. */
 export interface ScenarioStoreServices {
-  /** 주소의 시나리오를 복원한다. 주소에 시나리오가 없으면 기본 시나리오를 만든다. */
+  /** 주소의 입력을 복원한다. 입력이 없으면 빈 검토를 만들고 명시 선택한 예시를 구분한다. */
   readonly loadInitial: () => Promise<ScenarioLoadState>
   readonly loadDefault: () => Promise<ScenarioLoadState>
   readonly writeToUrl: (scenario: ScenarioInput, view: ScenarioView) => void

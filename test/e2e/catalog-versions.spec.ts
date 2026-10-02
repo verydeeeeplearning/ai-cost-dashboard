@@ -1,3 +1,4 @@
+import { openExample } from '../support/example-page'
 import { expect, test, type Page } from '@playwright/test'
 
 const bar = (page: Page) => page.getByRole('banner', { name: '시나리오 정보' })
@@ -17,7 +18,7 @@ test.describe('기준정보 버전 선택(3-3)', () => {
     await page.setViewportSize({ width: 1920, height: 1080 })
 
     // Act
-    await page.goto('/')
+    await openExample(page, '/')
 
     // Assert
     await expect(versionSelect(page)).toHaveValue('2026-06-workbook')
@@ -36,7 +37,7 @@ test.describe('기준정보 버전 선택(3-3)', () => {
     await page.setViewportSize({ width: 1920, height: 1080 })
 
     // Act
-    await page.goto('/')
+    await openExample(page, '/')
     await expect(versionStatus(page)).toHaveAttribute('data-version-status', 'current')
 
     // Assert: 막대 높이는 기본 높이(한 줄)를 넘지 않고, 정상 상태의 '현재 버전' 표시는 화면에 나타나지 않는다.

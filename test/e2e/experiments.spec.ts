@@ -1,3 +1,4 @@
+import { openExample } from '../support/example-page'
 import { expect, test, type Page } from '@playwright/test'
 
 const settings = (page: Page) => page.getByRole('region', { name: '실험 설정' })
@@ -5,7 +6,7 @@ const card = (page: Page, name: string) => settings(page).getByRole('region', { 
 const totals = (page: Page) => page.getByRole('region', { name: '실험 결과 요약' })
 
 async function openExperiments(page: Page) {
-  await page.goto('/')
+  await openExample(page, '/')
   await page
     .getByRole('navigation', { name: '화면' })
     .getByRole('link', { name: '비용 절감 실험' })

@@ -1,3 +1,4 @@
+import { openExample } from '../support/example-page'
 import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 
@@ -8,7 +9,7 @@ const runId = (page: Page) =>
   page.getByRole('banner', { name: '시나리오 정보' }).getByText(/^run-[0-9a-f]{16}$/)
 
 async function openSummary(page: Page, path = '/') {
-  await page.goto(path)
+  await openExample(page, path)
   await expect(page.getByRole('region', { name: '추천 조합' })).toBeVisible()
 }
 
@@ -101,7 +102,7 @@ test.describe('의사결정 요약 화면', () => {
     page,
     context,
   }) => {
-    await page.goto('/mix')
+    await openExample(page, '/mix')
     await page.getByRole('button', { name: /^리서치·의사결정 · Open API · Balanced:/ }).click()
     await expect(
       page.getByRole('button', { name: /^리서치·의사결정 · Open API · Balanced:/ }),
@@ -144,7 +145,7 @@ test.describe('의사결정 요약 화면', () => {
   })
 
   test('손상된 공유 링크는 기본값으로 대체하지 않고 사유를 알린다', async ({ page }) => {
-    await page.goto('/?s=broken$$')
+    await openExample(page, '/?s=broken$$')
 
     // Next.js의 경로 안내 요소도 alert 역할이므로 본문에서 찾는다.
     await expect(page.getByRole('main').getByRole('alert')).toContainText(

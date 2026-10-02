@@ -1,3 +1,4 @@
+import { openExample } from '../support/example-page'
 import { writeFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 
@@ -5,7 +6,7 @@ const verdict = (page: Page) => page.getByRole('region', { name: '비교 결과'
 const banner = (page: Page) => page.getByRole('note', { name: '처리량 출처' })
 
 async function openCrossover(page: Page) {
-  await page.goto('/')
+  await openExample(page, '/')
   await page
     .getByRole('navigation', { name: '화면' })
     .getByRole('link', { name: '전환 지점' })

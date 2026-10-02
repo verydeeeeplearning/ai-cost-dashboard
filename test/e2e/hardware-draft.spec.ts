@@ -59,7 +59,7 @@ test('부분 초안에서 모델·GPU·아시아 가격을 검토하고 최초 �
   expect(hardware.modelKey).toBe(context.modelKey)
   expect(hardware.price.entryId).toBeTruthy()
   expect(hardware.workloads[context.workloadId].curveId).toBeTruthy()
-  await page.getByRole('link', { name: '업무별 조합', exact: true }).click()
+  await page.getByRole('link', { name: '비용·개선', exact: true }).click()
   const hosting = hardware.hosting === 'hyperscaler' ? 'Hyperscaler' : 'NeoCloud'
   await expect(
     page.getByRole('columnheader', { name: new RegExp(`${hosting} GPU · B200`) }),

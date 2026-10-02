@@ -86,16 +86,12 @@ export function NavRailClient({ authEnabled = false }: { readonly authEnabled?: 
   const query = useMemo(() => (state.status === 'ready' ? screenQuery(state) : ''), [state])
   const hrefFor = useCallback((path: string) => `${path}${query}`, [query])
   return authEnabled ? (
-    <ManagementNavRail
-      currentPath={pathname}
-      hrefFor={hrefFor}
-      workflow={state.status === 'draft'}
-    />
+    <ManagementNavRail currentPath={pathname} hrefFor={hrefFor} workflow />
   ) : (
     <NavRail
       currentPath={pathname}
       hrefFor={hrefFor}
-      workflow={state.status === 'draft'}
+      workflow
       management={{
         isSignedIn: false,
         organizations: [],

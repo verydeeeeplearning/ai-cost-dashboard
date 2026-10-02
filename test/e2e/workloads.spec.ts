@@ -19,7 +19,9 @@ test('부분 입력의 검토 홈은 비용 없이 6개 메뉴·계속 검토·�
   await page.getByRole('link', { name: '예시 보기', exact: true }).click()
   const example = await popup
   await expect(
-    example.getByText('예시 자료다. 개인이나 조직의 실제 입력을 대신하지 않는다.'),
+    example.getByRole('note', {
+      name: '예시 자료다. 개인이나 조직의 실제 입력을 대신하지 않는다.',
+    }),
   ).toBeVisible()
   await example.close()
   await page.getByRole('link', { name: '업무·조건에서 계속 검토', exact: true }).click()
@@ -45,9 +47,12 @@ test('업무 하나의 수요만 입력한 초안은 선택·기준 없이 전�
   ).toBeVisible()
   await expect(page.getByText(/품질 조건을 설정하지 않아/)).toBeVisible()
   await expect(page.getByText(/후보 표.*그래프 제외/)).toBeVisible()
-  await expect(page.getByRole('button', { name: / 적용$/ })).toHaveCount(0)
+  await expect(page.getByRole('button', { name: / 적용$/ }).first()).toBeEnabled()
+  expect(new URL(page.url()).searchParams.has('s')).toBe(false)
   await page.goBack()
   await expect(page.getByRole('textbox', { name: /년차 직원 수/ }).first()).toHaveValue('100')
+  await expect(page.getByRole('combobox', { name: /기준자료 대안 선택$/ })).toHaveValue('')
+  await expect(page.getByText(/기준 조합: 미설정/)).toBeVisible()
 })
 
 test('모든 업무의 선택을 마쳐도 기준은 미설정이며 확인한 뒤에만 전체 입력을 주소에 기록한다', async ({
