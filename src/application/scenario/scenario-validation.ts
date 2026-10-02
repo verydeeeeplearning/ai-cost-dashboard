@@ -36,7 +36,7 @@ import { MAX_DAYS_PER_MONTH } from '@/domain/value-objects/units'
 import { decimalIssues, issue, oneOf, parseDecimal } from './field-issues'
 import { hardwareOptionIds, hardwareOptionIssues } from './hardware-option-issues'
 import { referenceSelectionIssues } from './reference-selection-issues'
-import { vendorPriceSelectionIssues } from './vendor-price-selection'
+import { apiOptionIssues, vendorPriceSelectionIssues } from './vendor-price-selection'
 import type { ScenarioModel } from './scenario-model'
 
 export { decimalIssues, issue, parseDecimal } from './field-issues'
@@ -120,6 +120,7 @@ export function validateScenarioFields(input: ScenarioInput, release: ScopedRele
     ...budgetIssues(input, release),
     ...displayCurrencyIssues(input, release),
     ...hardwareOptionIssues(input, release),
+    ...apiOptionIssues(input, release),
     ...referenceSelectionIssues(input),
     ...vendorPriceSelectionIssues(input, release),
     ...selectionShapeIssues(input, release, 'selection'),
@@ -501,7 +502,11 @@ function selectionShapeIssues(
 ): FieldIssue[] {
   const selection = input[key]
   const workloadIds = release.workloads.map(({ id }) => id)
-  const optionIds = [...release.options.map(({ id }) => id), ...hardwareOptionIds(input)]
+  const optionIds = [
+    ...release.options.map(({ id }) => id),
+    ...hardwareOptionIds(input),
+    ...(input.apiOptions ?? []).map(({ id }) => id),
+  ]
   return [
     ...workloadIds.flatMap((workloadId) => {
       const optionId = Object.hasOwn(selection, workloadId) ? selection[workloadId] : undefined

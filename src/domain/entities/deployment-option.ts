@@ -268,6 +268,9 @@ export interface ResponseSpeed {
 
 export interface ApiDeploymentOption extends DeploymentOptionBase {
   readonly kind: 'api'
+  /** 구체 API 대안의 고정 모델과 가격 원본 소유자다. 구형 대안에는 없다. */
+  readonly modelId?: string
+  readonly sourceOptionId?: string
   /** 조건별 개정이 있으면 기존 정적 단가 대신 그 개정만 계산에 사용한다. */
   readonly priceSelection?: PriceSelection
   readonly channel: ApiChannel
@@ -319,8 +322,16 @@ export function createApiOption(props: ApiOptionProps): ApiDeploymentOption {
   const base = validateBase(props, { allowsGpuBasis: false })
   requireOneOf(props.channel, API_CHANNELS, 'channel')
   validateTokenPricing(props.pricing)
+  if (props.sourceOptionId !== undefined || props.modelId !== undefined) {
+    requireIdentifier(props.sourceOptionId ?? '', 'sourceOptionId')
+    requireIdentifier(props.modelId ?? '', 'modelId')
+  }
   if (props.priceSelection !== undefined)
-    validatePriceSelectionOwner(props.priceSelection, props.id)
+    validatePriceSelectionOwner(
+      props.priceSelection,
+      props.sourceOptionId ?? props.id,
+      props.modelId,
+    )
   if (props.priceSelection !== undefined && props.currency !== 'USD')
     throw new InvalidInputError('currency', '가격 개정의 계산 통화는 USD여야 한다.')
   const { responseSpeed } = props

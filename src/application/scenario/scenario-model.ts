@@ -1,5 +1,6 @@
 import { USER_INPUT_SOURCE } from '@/application/dtos/common'
 import type {
+  ApiOptionInput,
   HardwareOptionHosting,
   HardwareOptionInput,
   HardwareWorkloadCurveInput,
@@ -10,7 +11,8 @@ import type {
   VendorPriceSelectionInput,
   ThroughputSource,
 } from '@/application/dtos/scenario-input'
-import { withVendorPrice } from './vendor-price-selection'
+import { apiOptionIssues, withVendorPrice } from './vendor-price-selection'
+import { ApplicationError } from '@/application/errors'
 import type {
   BenchmarkHardware,
   BenchmarkSnapshot,
@@ -247,6 +249,7 @@ export function buildScenarioModel(
   const { adjustment } = options
   const demand = buildScenarioDemand(input, release, options)
   const throughput = throughputOf(input, release, options)
+  const apiOptions = concreteApiOptionsOf(input, release)
   const model: ScenarioModel = {
     release,
     input,
@@ -256,6 +259,7 @@ export function buildScenarioModel(
       ...release.options.map((template) =>
         optionOf(template, release, input.pricingCondition, throughput, vendorPricesOf(input)),
       ),
+      ...apiOptions,
       ...hardwareOptionsOf(input.hardwareOptions ?? [], {
         release,
         hardware,
@@ -283,11 +287,36 @@ export function releaseOptionsAt(
   pricingCondition: RentalPricingCondition,
 ): readonly DeploymentOption[] {
   const throughput = throughputOf(input, release, {})
-  return Object.freeze(
-    release.options.map((template) =>
+  const apiOptions = concreteApiOptionsOf(input, release)
+  return Object.freeze([
+    ...release.options.map((template) =>
       optionOf(template, release, pricingCondition, throughput, vendorPricesOf(input)),
     ),
-  )
+    ...apiOptions,
+  ])
+}
+
+/** 구체 대안은 원본 가격을 공유하되 계산 ID·공급업체 선택은 독립 보존한다. */
+function concreteApiOptionsOf(input: ScenarioInput, release: ScopedRelease) {
+  const issues = apiOptionIssues(input, release)
+  if (issues.length > 0)
+    throw new ApplicationError('INVALID_SCENARIO', '구체 API 대안의 근거가 잘못되었다.', issues)
+  return (input.apiOptions ?? []).map((binding) => {
+    const source = required(
+      release.options.find(
+        (option): option is ApiOptionTemplate =>
+          option.kind === 'api' && option.id === binding.sourceOptionId,
+      ),
+      `apiOptions.${binding.id}.sourceOptionId`,
+    )
+    return apiOptionOf(
+      source,
+      release,
+      vendorPricesOf(input),
+      binding,
+      input.references?.valuationDate,
+    )
+  })
 }
 
 interface HardwareContext {
@@ -691,16 +720,33 @@ function apiOptionOf(
   template: ApiOptionTemplate,
   release: ScopedRelease,
   vendorPrices: readonly VendorPriceSelectionInput[],
+  binding?: ApiOptionInput,
+  valuationDate?: string,
 ) {
   const base = optionBaseOf(template, release)
   const { inputPerMillion, outputPerMillion, sourceRef, cache, batch } = template.pricing
   const responseSpeed = responseSpeedOf(template.responseSpeed)
   return createApiOption({
     ...base,
+    ...(binding === undefined
+      ? {}
+      : {
+          id: binding.id,
+          modelId: binding.modelId,
+          sourceOptionId: binding.sourceOptionId,
+          name: `${template.name} · ${binding.modelId}`,
+        }),
     channel: template.channel,
     ...(template.priceSelection === undefined
       ? {}
-      : { priceSelection: withVendorPrice(template.priceSelection, template.id, vendorPrices) }),
+      : {
+          priceSelection: withVendorPrice(
+            template.priceSelection,
+            binding?.id ?? template.id,
+            vendorPrices,
+            valuationDate,
+          ),
+        }),
     pricing: {
       inputPerMillion,
       outputPerMillion,

@@ -92,14 +92,21 @@ export function priceSelectionOf(selection: PriceSelection): PriceSelection {
 }
 
 /** 한 대안의 고정 선택에 다른 대안의 조회나 후보를 섞을 수 없다. */
-export function validatePriceSelectionOwner(selection: PriceSelection, optionId: string): void {
+export function validatePriceSelectionOwner(
+  selection: PriceSelection,
+  optionId: string,
+  modelId?: string,
+): void {
   if (
     selection.query.optionId !== optionId ||
-    selection.revisions.some((price) => price.optionId !== optionId)
+    selection.revisions.some((price) => price.optionId !== optionId) ||
+    (modelId !== undefined &&
+      (selection.query.modelId !== modelId ||
+        selection.revisions.some((price) => price.modelId !== modelId)))
   )
     throw new PlatformDomainError(
       'VALIDATION_FAILED',
-      '가격 선택의 대안 ID와 계산 대안 ID가 다르다.',
+      '가격 선택의 모델 또는 원본 소유자가 대안의 참조와 다르다.',
     )
 }
 
