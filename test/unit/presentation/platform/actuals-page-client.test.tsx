@@ -35,6 +35,7 @@ vi.mock('@/app/projects/[projectId]/project-detail-client', () => ({
 }))
 beforeEach(() => {
   hooks.request.mockReset()
+  hooks.api.download.mockReset()
   hooks.ownerId = 'owner'
   hooks.permissions = ['project.read', 'scenario.write']
 })
@@ -52,6 +53,44 @@ async function fixture() {
 }
 
 describe('실적과 모델 변경의 권한·선택 분리', () => {
+  it.each([503, 403])(
+    '같은 조건 재조회 실패는 이전 결과를 표시하되 권한 오류의 금액은 숨긴다: %s',
+    async (status) => {
+      const f = await fixture()
+      hooks.permissions = ['project.read', 'billing.read']
+      let failed = false
+      hooks.request.mockImplementation(async (path: string) => {
+        if (path.endsWith('/budget-baselines')) return f.baselines
+        if (path.includes('/actual-periods'))
+          return { items: [periodMapping({ baselineId: f.approved.baseline.id })] }
+        if (path.includes('/actuals?')) {
+          if (failed)
+            throw new PlatformApiError(status, {
+              code: status === 403 ? 'INTERNAL_ERROR' : 'STORAGE_UNAVAILABLE',
+              message: '조회 실패다.',
+            })
+          return actualsSummary({ baselineId: f.approved.baseline.id })
+        }
+        return f.project
+      })
+      hooks.api.download.mockRejectedValue(
+        new PlatformApiError(409, { code: 'ACTUALS_DATA_CHANGED', message: '자료 변경이다.' }),
+      )
+      render(<ActualsPageClient projectId={f.project.id} />)
+      await screen.findByRole('region', { name: '실적 요약' })
+      await f.user.click(screen.getByRole('button', { name: 'CSV 내려받기' }))
+      await screen.findByText('자료 변경이다.')
+      failed = true
+      await f.user.click(screen.getByRole('button', { name: '새 실적 확인' }))
+      if (status === 503) {
+        await screen.findByText(/이전 조회 결과.*2026-10-01/)
+        expect(screen.getByRole('region', { name: '실적 요약' })).toHaveTextContent('$80')
+      } else {
+        await screen.findByText('조회 실패다.')
+        expect(screen.queryByRole('region', { name: '실적 요약' })).not.toBeInTheDocument()
+      }
+    },
+  )
   it('실적 조회 실패 뒤에도 모델 변경을 열고 청구 자료를 다시 요청하지 않는다', async () => {
     const f = await fixture()
     hooks.permissions = ['project.read', 'billing.read']

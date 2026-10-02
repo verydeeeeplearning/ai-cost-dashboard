@@ -2266,7 +2266,12 @@ export const COPY = {
       },
       noReasons: '조건부 사유가 없다.',
       noConditions: '결론이 달라지는 조건이 없다.',
-      noConfirm: '결론을 바꾸는 가정이 없어 추가로 확인할 항목이 없다.',
+      noConfirm: '현재 보고서에 기록한 추가 확인 항목이 없다.',
+      priceConfirmation: '가격 근거가 미검증이다. 공급업체·조건·가격 확인일을 확인한다.',
+      unknownConfirmation: (label: string, cost: string) =>
+        `${label}: ${cost}. 입력·가격·성능 근거를 확인한다.`,
+      moreConfirm: (count: number) =>
+        `그 밖의 확인 항목 ${count}개는 전체 보고서의 조건·가정에서 확인한다.`,
       priceAsOf: (date: string) => `가격 확인일 ${date}`,
       runId: (runId: string) => `계산 실행 ID ${runId}`,
       assumptionChanges: (label: string) =>

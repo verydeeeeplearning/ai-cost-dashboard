@@ -6,7 +6,7 @@ import type {
 } from '@/application/dtos/result-document'
 import {
   BRIEF_CONDITION_LIMIT,
-  BRIEF_CONFIRM_LIMIT,
+  briefConfirmItems,
   PRIMARY_QUESTION,
   type ReportBriefView,
   type ReportItem,
@@ -172,15 +172,29 @@ export function storedReportBrief(document: ResultDocumentDto): ReportBriefView 
           .map((row) => copy.assumptionChanges(row.label)),
       ]),
     ].slice(0, BRIEF_CONDITION_LIMIT),
-    toConfirm: uncertain
-      .slice(0, BRIEF_CONFIRM_LIMIT)
-      .map((row) =>
+    toConfirm: briefConfirmItems(
+      document.record.verification,
+      [
+        ...storedStatements(document).flatMap(({ text }) => [...text.reasons, ...text.conditions]),
+        ...(document.selected.cumulative.status === 'calculated'
+          ? []
+          : [
+              copy.unknownConfirmation('선택안 비용', storedCostText(document.selected.cumulative)),
+            ]),
+        ...(document.baseline.cumulative.status === 'calculated'
+          ? []
+          : [
+              copy.unknownConfirmation('기준안 비용', storedCostText(document.baseline.cumulative)),
+            ]),
+      ],
+      uncertain.map((row) =>
         copy.confirmItem(
           row.label,
           COPY.assumptions.decisions[assumptionDecisionOf(row)],
           storedCostText(row.swing),
         ),
       ),
+    ),
     priceAsOf: document.record.priceAsOf,
     runId: document.record.runId,
     ...(document.version !== 2 || document.decisionEvidence.adoptedImprovements === null

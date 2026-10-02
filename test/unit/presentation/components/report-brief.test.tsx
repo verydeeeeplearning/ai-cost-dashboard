@@ -5,15 +5,78 @@ import {
   reportBrief,
   reportCostText,
   reportStatements,
+  briefConfirmItems,
 } from '@/presentation/view-models/report-view'
 import { syntheticScenario, throughputSensitiveRelease } from '../../../support/application'
 import { reportFixture } from '../../../support/presentation'
+import { toResultDocument } from '@/application/mappers/result-document'
+import { storedReportBrief } from '@/presentation/view-models/stored-report-view'
 
 /** 임원 요약의 이름 있는 절(region)이다. */
 const block = (name: string) =>
   within(screen.getByRole('article', { name: '임원 요약' })).getByRole('region', { name })
 
 describe('reportBrief', () => {
+  it('선택안 예산을 계산했어도 절감 판단에 남은 기준안 성능 조건을 현재·저장 요약에 표시한다', async () => {
+    const { report, scenario } = await reportFixture()
+    const changed = {
+      ...report,
+      record: { ...report.record, verification: 'verified' as const },
+      summary: {
+        ...report.summary,
+        record: { ...report.summary.record, verification: 'verified' as const },
+        assumptions: [],
+        statements: report.summary.statements.map((statement) => ({
+          ...statement,
+          status:
+            statement.questionType === 'savings'
+              ? ('conditional' as const)
+              : ('recommend' as const),
+          conditions: [],
+          reasons:
+            statement.questionType === 'savings'
+              ? [{ code: 'RESPONSE_SPEED_UNCONFIRMED', subjects: ['chat'] }]
+              : [],
+        })),
+      },
+    }
+    expect(changed.summary.budget.cumulative.status).toBe('calculated')
+    expect(changed.summary.savings.baselineCumulative.status).toBe('calculated')
+    expect(reportBrief(changed).toConfirm.some((text) => text.includes('응답 속도'))).toBe(true)
+    expect(
+      storedReportBrief(toResultDocument(changed, scenario)).toConfirm.some((text) =>
+        text.includes('응답 속도'),
+      ),
+    ).toBe(true)
+  })
+  it('확인 항목이 1쪽의 한도를 넘으면 남은 항목 수와 전체 근거를 안내한다', () => {
+    const items = briefConfirmItems(
+      'verified',
+      ['가격', '입력', '품질', '속도', '캐시', '범위'],
+      ['수요', '환율'],
+    )
+    expect(items).toHaveLength(5)
+    expect(items.at(-1)).toContain('확인 항목 4개')
+    expect(items.at(-1)).toContain('전체 보고서')
+  })
+  it('민감도 확인이 없어도 미검증 가격은 현재·저장 요약의 확인 목록에서 빠지지 않는다', async () => {
+    const { report, scenario } = await reportFixture()
+    const changed = {
+      ...report,
+      record: { ...report.record, verification: 'unverified' as const },
+      summary: {
+        ...report.summary,
+        record: { ...report.summary.record, verification: 'unverified' as const },
+        assumptions: [],
+      },
+    }
+    const current = reportBrief(changed)
+    const stored = storedReportBrief(toResultDocument(changed, scenario))
+    expect(current.toConfirm.some((text) => text.includes('가격 근거'))).toBe(true)
+    expect(stored.toConfirm.some((text) => text.includes('가격 근거'))).toBe(true)
+    render(<ReportBrief brief={current} />)
+    expect(block('확정에 필요한 항목')).not.toHaveTextContent('추가로 확인할 항목이 없다')
+  })
   it('보고서와 같은 결론 문장과 핵심 지표 금액으로 임원 요약을 만든다', async () => {
     // Arrange
     const { report } = await reportFixture()
@@ -48,7 +111,7 @@ describe('reportBrief', () => {
     expect(brief.conditions[0]).toMatch(/다\.$/)
   })
 
-  it('확정에 필요한 항목은 결론을 바꾸거나 우열을 판단할 수 없는 가정이다', async () => {
+  it('민감도 확인은 가격·성능 조건과 합치며 항목이 많으면 전체 보고를 안내한다', async () => {
     // Arrange
     const { report } = await reportFixture()
 
@@ -59,10 +122,14 @@ describe('reportBrief', () => {
     const expected = report.summary.assumptions.filter(
       (assumption) => assumption.changesDecision || assumption.base.preferred === 'undetermined',
     )
-    expect(brief.toConfirm).toHaveLength(Math.min(expected.length, 5))
-    brief.toConfirm.forEach((item, index) => {
-      expect(item).toContain(expected[index]!.label)
-    })
+    expect(brief.toConfirm.length).toBeLessThanOrEqual(5)
+    expect(
+      expected.every(
+        (item) =>
+          brief.toConfirm.some((text) => text.includes(item.label)) ||
+          brief.toConfirm.some((text) => text.includes('전체 보고서')),
+      ),
+    ).toBe(true)
   })
 })
 
@@ -99,7 +166,7 @@ describe('ReportBrief', () => {
     // Assert
     expect(block('조건부 사유')).toHaveTextContent('조건부 사유가 없다.')
     expect(block('확정에 필요한 항목')).toHaveTextContent(
-      '결론을 바꾸는 가정이 없어 추가로 확인할 항목이 없다.',
+      '현재 보고서에 기록한 추가 확인 항목이 없다.',
     )
   })
 })

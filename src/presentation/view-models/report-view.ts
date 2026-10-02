@@ -400,6 +400,28 @@ export const BRIEF_CONDITION_LIMIT = 4
 /** 임원 요약에 표시하는 확정에 필요한 항목의 최대 개수다. */
 export const BRIEF_CONFIRM_LIMIT = 5
 
+/** 가격·입력·조건·성능·민감도의 확인 사항을 합치며 1쪽 밖의 항목도 안내한다. */
+export function briefConfirmItems(
+  verification: 'verified' | 'unverified',
+  checks: readonly string[],
+  assumptions: readonly string[],
+): readonly string[] {
+  const copy = COPY.reportPage.brief
+  const items = [
+    ...new Set([
+      ...(verification === 'verified' ? [] : [copy.priceConfirmation]),
+      ...checks,
+      ...assumptions,
+    ]),
+  ]
+  return items.length <= BRIEF_CONFIRM_LIMIT
+    ? items
+    : [
+        ...items.slice(0, BRIEF_CONFIRM_LIMIT - 1),
+        copy.moreConfirm(items.length - BRIEF_CONFIRM_LIMIT + 1),
+      ]
+}
+
 /**
  * 임원 요약 1쪽과 요약 화면의 발표 보기가 표시하는 내용이다. 결론 문장과 금액은 보고서와 같은 읽기 모델에서 만든다.
  */
@@ -414,7 +436,7 @@ export interface ReportBriefView {
   readonly reasons: readonly string[]
   /** 결론이 달라지는 조건이다. 전환 기준, 결론의 조건, 결론을 바꾸는 가정의 순서로 최대 4개다. */
   readonly conditions: readonly string[]
-  /** 확정에 필요한 항목이다. 결론을 바꾸거나 우열을 판단할 수 없는 가정을 변화 폭 순서로 최대 5개 표시한다. */
+  /** 입력·가격·성능·미산정·민감도의 확인 항목이다. 한도를 넘으면 마지막 항목에서 전체 근거를 안내한다. */
   readonly toConfirm: readonly string[]
   readonly priceAsOf: string
   readonly runId: string
@@ -469,15 +491,30 @@ export function reportBrief(report: ReportSource): ReportBriefView {
     savings: savingsItem(report, itemOf('difference').label),
     reasons: conclusion?.text.reasons ?? [],
     conditions: [...new Set(conditions)].slice(0, BRIEF_CONDITION_LIMIT),
-    toConfirm: uncertain
-      .slice(0, BRIEF_CONFIRM_LIMIT)
-      .map((assumption) =>
+    toConfirm: briefConfirmItems(
+      summary.record.verification,
+      [
+        ...reportStatements(report).flatMap(({ text }) => [...text.reasons, ...text.conditions]),
+        ...(summary.budget.cumulative.status === 'calculated'
+          ? []
+          : [copy.unknownConfirmation('선택안 비용', reportCostText(summary.budget.cumulative))]),
+        ...(summary.savings.baselineCumulative.status === 'calculated'
+          ? []
+          : [
+              copy.unknownConfirmation(
+                '기준안 비용',
+                reportCostText(summary.savings.baselineCumulative),
+              ),
+            ]),
+      ],
+      uncertain.map((assumption) =>
         copy.confirmItem(
           assumption.label,
           COPY.assumptions.decisions[assumptionDecisionOf(assumption)],
           reportCostText(assumption.swing, 'compact'),
         ),
       ),
+    ),
     priceAsOf: summary.record.priceAsOf,
     runId: summary.record.runId,
     ...(report.decisionEvidence?.adoptedImprovements == null

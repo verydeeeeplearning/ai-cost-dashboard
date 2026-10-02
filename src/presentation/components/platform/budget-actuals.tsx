@@ -84,6 +84,9 @@ export interface BudgetActualsScreenProps {
   readonly summary: ActualsSummaryDto | null
   readonly loading?: boolean
   readonly error?: string | null
+  readonly notice?: string | null
+  readonly canRead?: boolean
+  readonly canManageBilling?: boolean
   /** 예산 승인과 실적 읽기 권한이 모두 있으면 true다. */
   readonly canCreatePeriods: boolean
   readonly onSelect: (selection: ActualsSelection) => void
@@ -155,7 +158,10 @@ export function BudgetActualsScreen(props: BudgetActualsScreenProps) {
         <Link href={`/projects/${props.projectId}`}>프로젝트로 돌아가기</Link>
       </header>
       {props.error ? <p role="alert">{props.error}</p> : null}
-      {props.baselines.length === 0 ? (
+      {props.notice ? <p role="status">{props.notice}</p> : null}
+      {props.canRead === false ? (
+        <p>실적 조회 권한을 확인한 뒤 자료를 비교한다. 모델·가격 변경은 별도 탭에서 검토한다.</p>
+      ) : props.baselines.length === 0 ? (
         <section className={projectStyles.panel}>
           <h2>승인 예산 없음</h2>
           <p>
@@ -238,6 +244,7 @@ export function BudgetActualsScreen(props: BudgetActualsScreenProps) {
               summary={props.summary}
               {...(props.onExport === undefined ? {} : { onExport: props.onExport })}
               {...(props.onRetry === undefined ? {} : { onRetry: props.onRetry })}
+              canManageBilling={props.canManageBilling ?? false}
             />
           ) : null}
         </>
@@ -250,8 +257,10 @@ function Summary({
   summary,
   onExport,
   onRetry,
+  canManageBilling,
 }: {
   readonly summary: ActualsSummaryDto
+  readonly canManageBilling: boolean
 } & Pick<BudgetActualsScreenProps, 'onExport' | 'onRetry'>) {
   const [exporting, setExporting] = useState(false)
   const [exportError, setExportError] = useState<string>()
@@ -282,6 +291,9 @@ function Summary({
   const notComparable = '비교할 수 없음'
   const rate = actualRateText(summary)
   const total = summary.total
+  const actualUnavailable = summary.periods.some((period) => period.actuals.length > 0)
+    ? '환산 확인 필요'
+    : '자료 없음'
   return (
     <>
       <section className={projectStyles.panel} aria-label="실적 요약">
@@ -293,7 +305,7 @@ function Summary({
           </p>
           <p className={styles.metric}>
             <span>실적(예산 통화)</span>
-            <strong>{money(total.converted, currency) ?? '자료 없음'}</strong>
+            <strong>{money(total.converted, currency) ?? actualUnavailable}</strong>
           </p>
           <p className={styles.metric}>
             <span>차이(실적 - 예산)</span>
@@ -334,6 +346,18 @@ function Summary({
             ? '비교에 사용한 확정 배치가 없다.'
             : `비교에 사용한 확정 배치: ${summary.importIds.join(', ')}`}
         </p>
+        <p className={styles.basis}>
+          실적 차이는 원인 확인이 필요하다. 단가·사용량·비용 범위의 근거를 함께 검토한다.
+        </p>
+        {summary.total.reasons.includes('NO_MAPPING') || summary.unallocated.length > 0 ? (
+          <p className={styles.basis}>
+            {canManageBilling ? (
+              <Link href="/settings/organization">실적 원문·프로젝트 매핑 확인</Link>
+            ) : (
+              '미배분·프로젝트 매핑은 실적 자료 관리자에게 확인을 요청한다.'
+            )}
+          </p>
+        ) : null}
         <div className={styles.downloads}>
           <button
             type="button"

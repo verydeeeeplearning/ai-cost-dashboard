@@ -11,7 +11,10 @@ import {
   type ActualsBaselineOption,
   type ActualsSelection,
 } from '@/presentation/components/platform/budget-actuals'
-import { platformScreenError } from '@/presentation/platform/platform-error'
+import {
+  platformScreenError,
+  type PlatformScreenError,
+} from '@/presentation/platform/platform-error'
 import { formatLocalDateTime } from '@/presentation/view-models/format'
 import {
   selectPlatformOrganization,
@@ -99,7 +102,9 @@ function ActualsPanel({
   const context = usePlatformOrganization(),
     ownerId = context.me?.user?.id
   const [data, setData] = useState<ActualsData | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<(PlatformScreenError & { readonly status?: number }) | null>(
+    null,
+  )
   const [wanted, setWanted] = useState<ActualsSelection>({
     baselineId: initialBaselineId ?? null,
     periodMappingId: null,
@@ -206,7 +211,11 @@ function ActualsPanel({
         selectPlatformOrganization(next.project.organizationId)
       })
       .catch((cause: unknown) => {
-        if (active) setError(platformScreenError(cause).message)
+        if (active)
+          setError({
+            ...platformScreenError(cause),
+            ...(cause instanceof PlatformApiError ? { status: cause.status } : {}),
+          })
       })
     return () => {
       active = false
@@ -216,13 +225,20 @@ function ActualsPanel({
   }, [context.api, ownerId, projectId, wanted, version, permissionKey, target])
 
   const granted = data === null ? [] : permissions(data.project.organizationId)
+  const preservePrevious =
+    data?.target === target &&
+    data.ownerId === ownerId &&
+    error !== null &&
+    context.error == null &&
+    ![401, 403, 404].includes(error.status ?? 0) &&
+    !['UNAUTHENTICATED', 'FORBIDDEN', 'NOT_FOUND'].includes(error.code)
   return (
     <PlatformPageGate
       title="예산 대비 실적"
       path={`/projects/${projectId}/actuals`}
       loaded={context.isLoaded}
       signedIn={context.isSignedIn}
-      error={error ?? context.error}
+      error={preservePrevious ? null : (error?.message ?? context.error)}
       loading={
         !data || data.ownerId !== ownerId || data.project.id !== projectId || data.target !== target
       }
@@ -236,7 +252,14 @@ function ActualsPanel({
           selection={data.selection}
           periodMappings={data.periodMappings}
           summary={data.summary}
-          error={data.notice}
+          notice={data.notice}
+          error={
+            preservePrevious
+              ? `이전 조회 결과(UTC 기준일 ${data.summary?.asOf ?? '미기록'})를 유지했다. ${error.message}`
+              : null
+          }
+          canRead={granted.includes('billing.read')}
+          canManageBilling={granted.includes('billing.manage')}
           canCreatePeriods={
             !data.withdrawn &&
             granted.includes('budget.approve') &&

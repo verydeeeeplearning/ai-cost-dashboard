@@ -64,6 +64,44 @@ function renderScreen(overrides: Partial<BudgetActualsScreenProps> = {}) {
 }
 
 describe('예산 대비 실적 화면(2C 7-9, Test 7.25)', () => {
+  it('조회 권한이 없으면 승인 없음이라고 단정하거나 전달된 이전 금액을 표시하지 않는다', () => {
+    renderScreen({ canRead: false, notice: '실적 조회 권한이 필요하다.' })
+    expect(screen.queryByRole('heading', { name: '승인 예산 없음' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: '실적 요약' })).not.toBeInTheDocument()
+    expect(screen.getByRole('status')).toHaveTextContent('실적 조회 권한이 필요하다.')
+  })
+
+  it('원통화 자료가 있지만 환산을 못하면 자료 없음과 구분한다', () => {
+    const summary = actualsSummary({
+      periods: [
+        periodActuals({ converted: null, difference: null, reasons: ['CURRENCY_MISMATCH'] }),
+      ],
+      total: {
+        budget: '100',
+        converted: null,
+        difference: null,
+        changeRate: null,
+        reasons: ['CURRENCY_MISMATCH'],
+      },
+    })
+    renderScreen({ summary })
+    expect(screen.getByRole('region', { name: '실적 요약' })).toHaveTextContent('환산 확인 필요')
+    expect(screen.getByRole('region', { name: '실적 요약' })).not.toHaveTextContent('자료 없음')
+  })
+
+  it.each([true, false])(
+    '실적 차액의 원인은 확인 대상으로 남기고 매핑 담당 행동을 구분한다: %s',
+    (canManageBilling) => {
+      renderScreen({ canManageBilling })
+      expect(screen.getByText(/실적 차이는 원인 확인이 필요하다/)).toBeInTheDocument()
+      if (canManageBilling)
+        expect(screen.getByRole('link', { name: '실적 원문·프로젝트 매핑 확인' })).toHaveAttribute(
+          'href',
+          '/settings/organization',
+        )
+      else expect(screen.getByText(/실적 자료 관리자에게 확인을 요청한다/)).toBeInTheDocument()
+    },
+  )
   it('요약에 같은 범위의 예산·실적·차이·증감률·미배분을 표시하고, 기간 표와 내려받기가 같은 선택을 사용한다', async () => {
     // Act
     const { onExport } = renderScreen()
