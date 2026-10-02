@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import {
   HardwareComparisonScreen,
@@ -54,6 +54,15 @@ function writeState(state: HardwareScreenState): void {
 export function HardwarePage() {
   const store = useScenarioStore()
   const [initialState, setInitialState] = useState(readState)
+  const [arrival, setArrival] = useState(0)
+  useEffect(() => {
+    const restore = () => {
+      setInitialState(readState())
+      setArrival((value) => value + 1)
+    }
+    window.addEventListener('popstate', restore)
+    return () => window.removeEventListener('popstate', restore)
+  }, [])
   // 주소에서 읽은 화면 상태는 처음 만든 비교 화면에만 적용한다. 라이브러리에서 다른 시나리오나 개정본을 열면, 비교
   // 화면을 다시 만드는데, 처음 읽은 화면 상태를 다시 적용하면, 업무 묶음이 다른 시나리오는 계산하지 못하고, 업무
   // 묶음이 같아도, 비교 조건이 처음 연 시점으로 되돌아간다. 따라서 비교 화면이 화면 상태를 기록하면, 주소에서 읽은
@@ -73,7 +82,7 @@ export function HardwarePage() {
     <ScenarioGate state={store.state} onStartWithDefault={startOver}>
       {(ready) => (
         <HardwareComparisonScreen
-          key={`${ready.scenario.workloadSetId}:${store.resetKey}`}
+          key={`${ready.scenario.workloadSetId}:${store.resetKey}:${arrival}`}
           initialScenario={ready.scenario}
           services={services}
           initialState={initialState}

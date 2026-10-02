@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { act, render } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { HardwarePage } from '@/app/hardware/hardware-page'
@@ -78,6 +78,25 @@ beforeEach(() => {
 })
 
 describe('HardwarePage 주소의 비교 조건', () => {
+  it('같은 경로의 뒤로 가기는 도착 hw 상태를 복원하고 시나리오를 편집하지 않는다', () => {
+    openStore(syntheticScenario(), 0)
+    render(<HardwarePage />)
+    const arrived: HardwareScreenState = {
+      metric: 'throughput',
+      hidden: ['h100'],
+      settings: { operatingPoint: '30', priceRegion: 'asia' },
+    }
+    act(() => {
+      window.history.replaceState(
+        null,
+        '',
+        `/hardware?${new URLSearchParams({ hw: encodeHardwareState(arrived) })}`,
+      )
+      window.dispatchEvent(new PopStateEvent('popstate'))
+    })
+    expect(fake.mounts).toEqual([SHARED_STATE, arrived])
+    expect(fake.store).toMatchObject({ resetKey: 0, state: { scenario: syntheticScenario() } })
+  })
   it.each<[string, ScenarioInput]>([
     ['업무 묶음이 다른 시나리오', taskScenario()],
     ['업무 묶음이 같은 시나리오', syntheticScenario({ pricingCondition: 'on_demand' })],

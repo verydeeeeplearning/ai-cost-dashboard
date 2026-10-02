@@ -1,7 +1,7 @@
 'use client'
 
-import { usePathname } from 'next/navigation'
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { usePathname, useSearchParams } from 'next/navigation'
+import { Suspense, useEffect, useMemo, useState, type ReactNode } from 'react'
 import {
   ScenarioStoreProvider,
   type ScenarioStoreServices,
@@ -21,10 +21,25 @@ export function ScenarioStoreClient({
     () => createScenarioStoreServices(authEnabled),
     [authEnabled],
   )
-  const [revisionKey, setRevisionKey] = useState('')
+  const [queryKey, setQueryKey] = useState('')
+  return (
+    <>
+      <Suspense fallback={null}>
+        <LocationObserver onChange={setQueryKey} />
+      </Suspense>
+      <ScenarioStoreProvider services={services} locationKey={`${pathname}:${queryKey}`}>
+        {children}
+      </ScenarioStoreProvider>
+    </>
+  )
+}
+
+/** 검색 인자만 Suspense 안에서 읽어 기존 화면의 정적 렌더링을 유지한다. */
+function LocationObserver({ onChange }: { readonly onChange: (query: string) => void }) {
+  const pathname = usePathname(),
+    search = useSearchParams().toString()
   useEffect(() => {
-    const update = () =>
-      setRevisionKey(new URLSearchParams(window.location.search).get('rev') ?? '')
+    const update = () => onChange(window.location.search)
     void Promise.resolve().then(update)
     window.addEventListener('popstate', update)
     window.addEventListener('ai-cost-dashboard:revision-url-changed', update)
@@ -32,10 +47,6 @@ export function ScenarioStoreClient({
       window.removeEventListener('popstate', update)
       window.removeEventListener('ai-cost-dashboard:revision-url-changed', update)
     }
-  }, [pathname])
-  return (
-    <ScenarioStoreProvider services={services} locationKey={`${pathname}:${revisionKey}`}>
-      {children}
-    </ScenarioStoreProvider>
-  )
+  }, [pathname, search, onChange])
+  return null
 }

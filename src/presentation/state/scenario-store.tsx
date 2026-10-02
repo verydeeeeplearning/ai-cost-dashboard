@@ -63,6 +63,11 @@ export interface ScenarioStoreServices {
   readonly clearDraft?: (id: string) => void
   readonly readRevisionId?: () => string | null
   readonly loadRevision?: (id: string) => Promise<RevisionDetailDto>
+  readonly readLocation?: () => {
+    readonly inputKey: string | null
+    readonly view: ScenarioView
+    readonly readOnly: boolean
+  }
 }
 
 export interface ScenarioStore {
@@ -129,10 +134,12 @@ export function ScenarioStoreProvider({
   })
   const [dirty, setDirty] = useState(false)
   const loadSequence = useRef(0)
+  const inputLocation = useRef<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
     const sequence = ++loadSequence.current
+    inputLocation.current = services.readLocation?.().inputKey ?? null
     void settleLoad(services.loadInitial()).then((load) => {
       if (!cancelled && sequence === loadSequence.current) {
         const saved = load.status === 'ready' ? load.savedRevision : undefined
@@ -155,11 +162,13 @@ export function ScenarioStoreProvider({
   }, [services])
 
   const writeCurrent = useEffectEvent(() => {
+    if (services.readLocation?.().readOnly) return
     const { load } = store
     if (load.status === 'ready') {
       if (load.savedRevision && services.writeRevisionToUrl)
         services.writeRevisionToUrl(load.savedRevision.id, viewOf(load))
       else services.writeToUrl(load.scenario, viewOf(load))
+      inputLocation.current = services.readLocation?.().inputKey ?? null
     }
   })
 
@@ -200,6 +209,47 @@ export function ScenarioStoreProvider({
     [services],
   )
   const syncLocation = useEffectEvent(() => {
+    const location = services.readLocation?.()
+    if (location !== undefined) {
+      if (location.readOnly) return
+      if (location.inputKey !== null && location.inputKey !== inputLocation.current) {
+        const previous = store.load
+        if (
+          previous.status === 'ready' &&
+          previous.savedRevision &&
+          !sameContent(previous.scenario, previous.savedRevision.input)
+        )
+          services.saveDraft?.(previous.savedRevision.id, previous.scenario)
+        inputLocation.current = location.inputKey
+        const sequence = ++loadSequence.current
+        setStore((current) => ({ ...current, load: { status: 'loading' }, changes: 0 }))
+        void settleLoad(services.loadInitial()).then((load) => {
+          if (sequence !== loadSequence.current) return
+          const saved = load.status === 'ready' ? load.savedRevision : undefined
+          const draft = saved === undefined ? null : services.readDraft?.(saved.id)
+          setStore((current) => ({
+            load:
+              draft && load.status === 'ready'
+                ? { ...load, scenario: draft, draftRestored: true }
+                : load,
+            changes: 0,
+            resetKey: current.resetKey + 1,
+          }))
+        })
+        return
+      }
+      if (location.inputKey !== null) {
+        if (store.load.status === 'ready' && store.load.viewMode !== location.view.viewMode) {
+          setStore((current) => {
+            if (current.load.status !== 'ready') return current
+            return { ...current, load: { ...current.load, viewMode: location.view.viewMode } }
+          })
+        }
+        return
+      }
+      if (store.load.status !== 'loading') writeCurrent()
+      return
+    }
     if (store.load.status === 'loading') return
     const id = services.readRevisionId?.()
     const current = store.load.status === 'ready' ? store.load.savedRevision?.id : undefined
@@ -213,7 +263,7 @@ export function ScenarioStoreProvider({
     }
   }, [store.changes])
 
-  // 뒤로 가기처럼 이전 주소로 옮긴 경우에도 주소가 현재 시나리오를 가리키도록 다시 기록한다.
+  // 도착 주소의 입력을 먼저 복원한다. 식별자가 없는 화면 이동은 같은 탭 입력을 유지한다.
   useEffect(() => {
     let active = true
     void Promise.resolve().then(() => {
@@ -223,6 +273,16 @@ export function ScenarioStoreProvider({
       active = false
     }
   }, [locationKey])
+
+  useEffect(() => {
+    if (store.load.status !== 'draft' || store.changes === 0) return
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault()
+      event.returnValue = ''
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [store.load.status, store.changes])
 
   useEffect(() => {
     let cancelled = false

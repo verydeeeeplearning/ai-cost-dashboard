@@ -15,6 +15,7 @@ import type {
 } from '@/presentation/state/scenario-store'
 import {
   loadDefaultScenario,
+  container,
   loadInitialScenario,
   writeScenarioToUrl,
   clearScenarioFromUrl,
@@ -28,6 +29,8 @@ const SCENARIO_ROUTES = new Set([
   '/mix',
   '/crossover',
   '/hardware',
+  '/models',
+  '/workloads',
   '/experiments',
   '/catalog',
   '/report',
@@ -46,7 +49,17 @@ function clerk(): BrowserClerk | undefined {
 function readView(): ScenarioView {
   const query = new URLSearchParams(window.location.search)
   const viewMode = query.get('viewMode')
-  return viewMode === 'review' || viewMode === 'presentation' ? { viewMode } : {}
+  if (viewMode === 'review' || viewMode === 'presentation') return { viewMode }
+  const shared = query.get('s')
+  if (shared !== null) {
+    try {
+      const { viewMode: encodedView } = container.shareStateCodec.decode(shared)
+      return encodedView === undefined ? {} : { viewMode: encodedView }
+    } catch {
+      return {}
+    }
+  }
+  return {}
 }
 
 /** 개정본을 요청할 때만 Clerk 세션 준비를 기다리며, 방문자의 기본 계산은 즉시 시작한다. */
@@ -113,6 +126,22 @@ export function createScenarioStoreServices(
   const api = injectedApi ?? new PlatformApiClient({ getToken: browserSessionToken })
   const hasher = new Sha256Hasher()
   const revisionId = () => new URLSearchParams(window.location.search).get('rev')
+  const readLocation = () => {
+    const query = new URLSearchParams(window.location.search),
+      id = query.get('rev'),
+      share = query.get('s')
+    return {
+      inputKey: id
+        ? `rev:${id}`
+        : share !== null
+          ? `s:${share}`
+          : query.get('save') === '1'
+            ? 'pending-save'
+            : null,
+      view: readView(),
+      readOnly: !SCENARIO_ROUTES.has(window.location.pathname),
+    }
+  }
   const loadRevision = async (id: string): Promise<RevisionDetailDto> => {
     if (!authEnabled) throw new PlatformApiError(503, { code: 'PLATFORM_NOT_CONFIGURED' })
     return api.request<RevisionDetailDto>(`/api/scenario-revisions/${id}`)
@@ -122,6 +151,7 @@ export function createScenarioStoreServices(
     const url = new URL(window.location.href)
     url.searchParams.delete('s')
     url.searchParams.set('rev', id)
+    url.searchParams.delete('viewMode')
     for (const [key, value] of Object.entries(view)) url.searchParams.set(key, value)
     window.history.replaceState(window.history.state, '', url)
     window.dispatchEvent(new Event('ai-cost-dashboard:revision-url-changed'))
@@ -168,6 +198,7 @@ export function createScenarioStoreServices(
     writeRevisionToUrl,
     loadRevision,
     readRevisionId: revisionId,
+    readLocation,
     clearUrl: () => {
       clearScenarioFromUrl()
       const url = new URL(window.location.href)

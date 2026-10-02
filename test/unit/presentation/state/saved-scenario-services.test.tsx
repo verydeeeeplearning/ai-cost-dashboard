@@ -17,6 +17,42 @@ beforeEach(() => {
   })
 })
 describe('개정본의 브라우저 주소와 탭 보관', () => {
+  it.each(['/models', '/workloads'])(
+    '새 시나리오 경로 %s에서도 저장 개정과 보기 상태를 복원하고 기록한다',
+    async (path) => {
+      const f = await platformProjectViews(),
+        request = vi.fn(async () => f.revision)
+      window.history.replaceState(
+        null,
+        '',
+        `${path}?rev=${f.revision.id}&viewMode=review&mp=keep&hw=keep`,
+      )
+      const services = createScenarioStoreServices(true, { request } as Parameters<
+        typeof createScenarioStoreServices
+      >[1])
+      expect(await services.loadInitial()).toMatchObject({
+        status: 'ready',
+        savedRevision: { id: f.revision.id },
+        viewMode: 'review',
+      })
+      services.writeRevisionToUrl?.(f.revision.id, { viewMode: 'presentation' })
+      expect(new URLSearchParams(window.location.search).get('viewMode')).toBe('presentation')
+      services.clearUrl()
+      services.writeToUrl(f.revision.input, {})
+      expect(new URLSearchParams(window.location.search).has('s')).toBe(true)
+      expect(new URLSearchParams(window.location.search).get('mp')).toBe('keep')
+    },
+  )
+  it('고정 실행 주소에는 작성 중 입력을 기록하지 않는다', async () => {
+    const f = await platformProjectViews()
+    window.history.replaceState(null, '', `/runs/fixed?rev=${f.revision.id}&s=invalid`)
+    const services = createScenarioStoreServices(true)
+    services.writeToUrl(f.revision.input, {})
+    services.writeRevisionToUrl?.(f.revision.id, {})
+    expect(window.location.pathname + window.location.search).toBe(
+      `/runs/fixed?rev=${f.revision.id}&s=invalid`,
+    )
+  })
   it('주소·선택 없는 업무 입력 진입은 예시를 생성하지 않고 빈 초안으로 시작한다', async () => {
     window.history.replaceState(null, '', '/workloads')
     const example = vi.spyOn(container.createDefaultScenario, 'execute')

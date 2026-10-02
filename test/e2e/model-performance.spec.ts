@@ -10,6 +10,29 @@ const modelRow = (page: Page, name: string) =>
     .filter({ has: page.getByRole('rowheader', { name, exact: true }) })
 
 test.describe('모델 성능 비교', () => {
+  test('같은 경로의 뒤로 가기와 앞으로 가기는 mp의 지표·보기·정렬을 복원한다', async ({ page }) => {
+    const first = JSON.stringify({
+      settings: { metric: 'gpqa_diamond', weights: 'open' },
+      view: 'table',
+      sort: 'blended',
+    })
+    await page.goto(`/models?mp=${encodeURIComponent(first)}`)
+    await expect(page.getByLabel('성능 지표')).toHaveValue('gpqa_diamond')
+    const second = JSON.stringify({ settings: { metric: 'eci' }, view: 'table', sort: 'score' })
+    await page.evaluate((value) => {
+      const url = new URL(location.href)
+      url.searchParams.set('mp', value)
+      history.pushState(history.state, '', url)
+      dispatchEvent(new PopStateEvent('popstate'))
+    }, second)
+    await expect(page.getByLabel('성능 지표')).toHaveValue('eci')
+    await page.goBack()
+    await expect(page.getByLabel('성능 지표')).toHaveValue('gpqa_diamond')
+    await expect(page.getByLabel('공개 여부')).toHaveValue('open')
+    await expect(page.getByRole('radio', { name: '표', exact: true })).toBeChecked()
+    await page.goForward()
+    await expect(page.getByLabel('성능 지표')).toHaveValue('eci')
+  })
   test('모델을 사용하는 API 대안을 적용하면, 업무별 조합 화면에서 해당 업무의 선택이 바뀐다', async ({
     page,
   }) => {

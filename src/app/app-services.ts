@@ -140,6 +140,8 @@ export function writeScenarioToUrl(scenario: ScenarioInput, view: ScenarioView =
   }
   const url = new URL(window.location.href)
   url.searchParams.set(SCENARIO_PARAM, encoded)
+  url.searchParams.delete('rev')
+  url.searchParams.delete('viewMode')
   window.history.replaceState(window.history.state, '', url)
 }
 

@@ -11,6 +11,8 @@ import {
 } from '@/presentation/state/scenario-store'
 import { syntheticScenario } from '../../../support/application'
 import { createDecisionDraft } from '@/application/scenario/decision-draft'
+import { createScenarioStoreServices } from '@/app/saved-scenario-services'
+import { encodeShareState } from '@/app/app-services'
 
 const ready = (scenario: ScenarioInput): ScenarioLoadState => ({ status: 'ready', scenario })
 
@@ -45,6 +47,9 @@ describe('새 검토의 초안 저장 상태', () => {
     await screen.findByText('draft:초기')
     await userEvent.click(screen.getByRole('button', { name: '일부 입력' }))
     await screen.findByText('draft:편집 중')
+    const unload = new Event('beforeunload', { cancelable: true })
+    window.dispatchEvent(unload)
+    expect(unload.defaultPrevented).toBe(true)
     expect(services.loadDefault).not.toHaveBeenCalled()
     expect(services.writeToUrl).not.toHaveBeenCalled()
     await userEvent.click(screen.getByRole('button', { name: '새 검토' }))
@@ -157,6 +162,89 @@ function provider(services: ScenarioStoreServices, locationKey: string, children
 }
 
 describe('ScenarioStoreProvider', () => {
+  it('느린 이전 주소의 응답은 먼저 복원한 새 주소를 덮어쓰지 않는다', async () => {
+    let finish!: (state: ScenarioLoadState) => void
+    const delayed = new Promise<ScenarioLoadState>((resolve) => {
+      finish = resolve
+    })
+    let key = 'first'
+    const second = syntheticScenario({ pricingCondition: 'on_demand' })
+    const services: ScenarioStoreServices = {
+      ...fakeServices(),
+      loadInitial: vi.fn().mockReturnValueOnce(delayed).mockResolvedValue(ready(second)),
+      readLocation: () => ({ inputKey: key, view: {}, readOnly: false }),
+    }
+    const { rerender } = render(provider(services, 'first', <Screen name="도착" />))
+    key = 'second'
+    rerender(provider(services, 'second', <Screen name="도착" />))
+    await screen.findByText('도착: 직원 1000, 단가 on_demand, 보기 없음')
+    finish(ready(syntheticScenario()))
+    await waitFor(() =>
+      expect(screen.getByText('도착: 직원 1000, 단가 on_demand, 보기 없음')).toBeInTheDocument(),
+    )
+  })
+  it('보기 상태만 바뀌는 공유 주소 이동은 s의 보기 방식을 유지한다', async () => {
+    const input = syntheticScenario(),
+      encoded = encodeShareState(input, { viewMode: 'presentation' })
+    window.history.replaceState(null, '', `/models?s=${encoded}`)
+    const services = createScenarioStoreServices(false)
+    const { rerender } = render(provider(services, 'first', <Screen name="모델" />))
+    await screen.findByText('모델: 직원 1000, 단가 reserved_1_year, 보기 presentation')
+    window.history.replaceState(null, '', `/models?s=${encoded}&mp=view`)
+    rerender(provider(services, 'view-only', <Screen name="모델" />))
+    await waitFor(() =>
+      expect(
+        screen.getByText('모델: 직원 1000, 단가 reserved_1_year, 보기 presentation'),
+      ).toBeInTheDocument(),
+    )
+  })
+  it('같은 경로의 도착 s 입력을 먼저 복원하고 뒤로 가기의 보기 조건은 입력과 분리한다', async () => {
+    const first = syntheticScenario(),
+      second = syntheticScenario({ pricingCondition: 'on_demand' })
+    window.history.replaceState(null, '', `/models?s=${encodeShareState(first)}`)
+    const services = createScenarioStoreServices(false)
+    const { rerender } = render(provider(services, 'first', <Screen name="모델" />))
+    await screen.findByText('모델: 직원 1000, 단가 reserved_1_year, 보기 없음')
+    window.history.replaceState(null, '', `/models?s=${encodeShareState(second)}&mp=second`)
+    rerender(provider(services, 'second', <Screen name="모델" />))
+    await screen.findByText('모델: 직원 1000, 단가 on_demand, 보기 없음')
+    expect(new URLSearchParams(window.location.search).get('mp')).toBe('second')
+    window.history.replaceState(null, '', `/models?s=${encodeShareState(second)}&mp=first&hw=first`)
+    rerender(provider(services, 'view-only', <Screen name="모델" />))
+    await waitFor(() => expect(new URLSearchParams(window.location.search).get('mp')).toBe('first'))
+    expect(screen.getByText('모델: 직원 1000, 단가 on_demand, 보기 없음')).toBeInTheDocument()
+    window.history.replaceState(null, '', '/models?s=broken')
+    rerender(provider(services, 'broken', <Screen name="모델" />))
+    await screen.findByText('모델: error')
+    expect(new URLSearchParams(window.location.search).get('s')).toBe('broken')
+  })
+  it('다른 저장 개정의 도착 주소를 열고 그 개정에 속한 변경만 복원하며 고정 실행은 탭 입력을 유지한다', async () => {
+    const { platformProjectViews } = await import('../../../support/platform-project-views')
+    const f = await platformProjectViews(),
+      second = { ...f.revision, id: 'second-revision' }
+    const secondDraft = {
+      ...second.input,
+      periods: second.input.periods.map((row) => ({ ...row, employees: '333' })),
+    }
+    const request = vi.fn(async (path: string) => (path.endsWith(second.id) ? second : f.revision))
+    window.history.replaceState(null, '', `/models?rev=${f.revision.id}`)
+    const services = createScenarioStoreServices(true, { request } as Parameters<
+      typeof createScenarioStoreServices
+    >[1])
+    services.saveDraft?.(second.id, secondDraft)
+    const { rerender } = render(provider(services, 'first', <Screen name="모델" />))
+    await screen.findByText(new RegExp('모델: 직원'))
+    window.history.replaceState(null, '', `/models?rev=${second.id}&viewMode=review`)
+    rerender(provider(services, 'second', <Screen name="모델" />))
+    await screen.findByText('모델: 직원 333, 단가 reserved_1_year, 보기 review')
+    expect(new URLSearchParams(window.location.search).get('rev')).toBe(second.id)
+    window.history.replaceState(null, '', '/runs/fixed?s=broken')
+    rerender(provider(services, 'fixed', <Screen name="모델" />))
+    expect(
+      screen.getByText('모델: 직원 333, 단가 reserved_1_year, 보기 review'),
+    ).toBeInTheDocument()
+    expect(new URLSearchParams(window.location.search).get('s')).toBe('broken')
+  })
   it('주소의 시나리오를 한 번 복원하고, 화면을 옮겨도 다시 복원하지 않는다', async () => {
     // Arrange
     const services = fakeServices()

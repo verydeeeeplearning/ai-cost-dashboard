@@ -52,6 +52,24 @@ async function symbolCenters(page: Page): Promise<(readonly [number, number])[]>
 }
 
 test.describe('GPU 하드웨어 비교 화면', () => {
+  test('뒤로 가기와 앞으로 가기는 도착 주소의 GPU 운영점을 복원한다', async ({ page }) => {
+    await openHardware(
+      page,
+      `/hardware?${new URLSearchParams({ hw: JSON.stringify({ settings: { operatingPoint: '40' } }) })}`,
+    )
+    await expect(values(page, 40)).toBeVisible()
+    await page.evaluate(() => {
+      const url = new URL(location.href)
+      url.searchParams.set('hw', JSON.stringify({ settings: { operatingPoint: '50' } }))
+      history.pushState(history.state, '', url)
+      dispatchEvent(new PopStateEvent('popstate'))
+    })
+    await expect(values(page, 50)).toBeVisible()
+    await page.goBack()
+    await expect(values(page, 40)).toBeVisible()
+    await page.goForward()
+    await expect(values(page, 50)).toBeVisible()
+  })
   test('메뉴에서 이동하면, 곡선 그래프와 운영점 값을 패널 1개에 표시하고, 같은 등급 API 기준을 함께 표시한다', async ({
     page,
   }) => {

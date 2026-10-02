@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import {
   ModelPerformanceScreen,
@@ -55,6 +55,15 @@ function writeState(state: ModelsScreenState): void {
 export function ModelsPage() {
   const store = useScenarioStore()
   const [initialState, setInitialState] = useState(readState)
+  const [arrival, setArrival] = useState(0)
+  useEffect(() => {
+    const restore = () => {
+      setInitialState(readState())
+      setArrival((value) => value + 1)
+    }
+    window.addEventListener('popstate', restore)
+    return () => window.removeEventListener('popstate', restore)
+  }, [])
   const recordState = useCallback((state: ModelsScreenState) => {
     writeState(state)
     setInitialState(NO_STATE)
@@ -68,7 +77,7 @@ export function ModelsPage() {
     <ScenarioGate state={store.state} onStartWithDefault={startOver}>
       {(ready) => (
         <ModelPerformanceScreen
-          key={`${ready.scenario.workloadSetId}:${store.resetKey}`}
+          key={`${ready.scenario.workloadSetId}:${store.resetKey}:${arrival}`}
           initialScenario={ready.scenario}
           services={services}
           initialState={initialState}

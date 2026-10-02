@@ -38,4 +38,11 @@ test('업무 입력은 빈칸에서 시작하고 참고값 일부만 적용하�
   await expect(
     page.getByRole('status').filter({ hasText: '월 수요: 계산 조건 입력 필요' }),
   ).toBeVisible()
+  await page.getByRole('link', { name: '검토 홈', exact: true }).click()
+  await page.goBack()
+  await expect(page.getByRole('textbox', { name: /요청당 입력 토큰/ }).first()).toHaveValue('0')
+  await expect(page.getByText(/새로고침하거나 탭을 닫으면 잃을 수/)).toBeVisible()
+  page.on('dialog', (dialog) => dialog.accept())
+  await page.reload()
+  await expect(page.getByRole('combobox', { name: '견적 방식', exact: true })).toHaveValue('')
 })

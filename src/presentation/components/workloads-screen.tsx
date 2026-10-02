@@ -91,6 +91,10 @@ export function WorkloadsScreen({
       <header>
         <h1>{COPY.workloads.title}</h1>
         <p>{COPY.workloads.intro}</p>
+        <p>
+          신규 부분 입력은 이 탭의 화면 이동 중 유지된다. 새로고침하거나 탭을 닫으면 잃을 수 있으며
+          재진입은 빈 입력으로 시작한다.
+        </p>
       </header>
       {error !== null ? (
         <div role="alert">
