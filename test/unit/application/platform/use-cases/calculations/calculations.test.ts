@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ENGINE_VERSION } from '@/application/engine-version'
 import { RunCalculation } from '@/application/platform/use-cases/calculations/run-calculation'
+import { SaveRevision } from '@/application/platform/use-cases/scenarios/save-revision'
 import { GetCalculationRun } from '@/application/platform/use-cases/calculations/get-calculation-run'
 import { GetStoredReport } from '@/application/platform/use-cases/calculations/get-stored-report'
 import { ExportStoredRun } from '@/application/platform/use-cases/calculations/export-stored-run'
@@ -36,6 +37,25 @@ async function setup() {
 }
 
 describe('저장 계산 유스케이스 U38~U42', () => {
+  it('새 개정과 실행이 추가돼도 이전 실행의 보고와 파일은 같은 저장 문서다', async () => {
+    const f = await setup()
+    const before = await f.report.execute(f.context, f.saved.run.id)
+    const json = await f.exporter.execute(f.context, f.saved.run.id, 'json')
+    const next = await new SaveRevision(f).execute(f.context, f.saved.scenario.id, {
+      expectedRevisionId: f.saved.revision.id,
+      input: {
+        ...f.input(),
+        periods: f.input().periods.map((row) => ({ ...row, employees: '7000' })),
+      },
+    })
+    expect(next.run.id).not.toBe(f.saved.run.id)
+    expect(next.revision.number).toBe(2)
+    f.state.runs.push({ ...f.state.runs[0]!, id: f.ids.next() })
+    expect((await f.report.execute(f.context, f.saved.run.id)).resultDocument).toEqual(
+      before.resultDocument,
+    )
+    expect(await f.exporter.execute(f.context, f.saved.run.id, 'json')).toEqual(json)
+  })
   it('완료 기록의 읽기와 내보내기는 기준정보 저장소를 호출하지 않는다', async () => {
     const f = await setup()
     const run = f.unitOfWork.run.bind(f.unitOfWork)

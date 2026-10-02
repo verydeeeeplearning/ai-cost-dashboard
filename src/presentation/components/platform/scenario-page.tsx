@@ -192,6 +192,9 @@ export function ScenarioPage(props: ScenarioPageProps) {
                     {revision.run?.summary
                       ? storedCostText(revision.run.summary.cumulative)
                       : '결과 없음'}
+                    {revision.run?.status === 'completed' ? (
+                      <Link href={`/calculations/${revision.run.id}/report`}>이 실행 검토</Link>
+                    ) : null}
                   </td>
                 </tr>
               ))}
@@ -261,6 +264,22 @@ export function ScenarioPage(props: ScenarioPageProps) {
                   </dd>
                 </div>
               </dl>
+            ) : null}
+            {tab === 'calculation' && props.revision.runs.length > 1 ? (
+              <ul aria-label="개정의 저장 실행">
+                {props.revision.runs.map((savedRun) => (
+                  <li key={savedRun.id}>
+                    {savedRun.status === 'completed' ? (
+                      <Link href={`/calculations/${savedRun.id}/report`}>
+                        {savedRun.calculationKey ?? savedRun.id} ·{' '}
+                        {formatLocalDateTime(savedRun.createdAt)}
+                      </Link>
+                    ) : (
+                      <RunStatus run={savedRun} />
+                    )}
+                  </li>
+                ))}
+              </ul>
             ) : null}
             {tab === 'calculation' ? (
               run === null ? (

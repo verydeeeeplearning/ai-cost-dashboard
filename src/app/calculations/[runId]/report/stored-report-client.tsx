@@ -40,13 +40,13 @@ export function StoredReportClient({ runId }: { readonly runId: string }) {
       loaded={context.isLoaded}
       signedIn={context.isSignedIn}
       error={error ?? context.error}
-      loading={data?.ownerId !== ownerId || data === null}
+      loading={data?.ownerId !== ownerId || data === null || data.report.run.id !== runId}
       onRetry={() => {
         setRefresh((value) => value + 1)
         context.reload()
       }}
     >
-      {data ? <StoredReport report={data.report} /> : null}
+      {data ? <StoredReport key={data.report.run.id} report={data.report} /> : null}
     </PlatformPageGate>
   )
 }

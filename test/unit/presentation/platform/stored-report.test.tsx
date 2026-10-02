@@ -1,5 +1,6 @@
 import { cleanup, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
+import userEvent from '@testing-library/user-event'
 import { toResultDocument } from '@/application/mappers/result-document'
 import {
   StoredReport,
@@ -11,6 +12,24 @@ import { platformProjectViews } from '../../../support/platform-project-views'
 import { reportFixture } from '../../../support/presentation'
 
 describe('저장한 보고서', () => {
+  it('고정 실행은 같은 저장 금액의 임원 요약으로 시작하고 내부 링크와 전체 보고를 제공한다', async () => {
+    const f = await platformProjectViews()
+    const user = userEvent.setup()
+    const clipboard = vi.spyOn(navigator.clipboard, 'writeText')
+    render(<StoredReport report={f.storedReport} />)
+    expect(screen.getByRole('heading', { name: '임원 요약' })).toBeInTheDocument()
+    expect(screen.getByText(/저장한 실행의 결과/)).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: '내부 검토 링크 복사' }))
+    expect(clipboard).toHaveBeenCalledWith(
+      `${window.location.origin}/calculations/${f.run.id}/report`,
+    )
+    await user.click(screen.getByRole('button', { name: '전체 보고서 보기' }))
+    expect(screen.getByRole('heading', { name: '저장한 계산 보고서' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'JSON 내려받기' })).toHaveAttribute(
+      'href',
+      `/api/calculations/${f.run.id}/export?format=json`,
+    )
+  })
   it('저장 문서의 금액과 계산 기준을 표시하고, 근거 버튼을 표시하지 않는다', async () => {
     const f = await platformProjectViews()
     const document = {
@@ -28,6 +47,7 @@ describe('저장한 보고서', () => {
     render(
       <StoredReport report={{ ...f.storedReport, resultDocument: document }} onPrint={vi.fn()} />,
     )
+    await userEvent.click(screen.getByRole('button', { name: '전체 보고서 보기' }))
     expect(screen.getByText(/저장한 결과로 만든 보고서다/)).toBeInTheDocument()
     expect(screen.getByText('당시 성능 근거 미보존')).toBeInTheDocument()
     expect(screen.getAllByText(/987,654/).length).toBeGreaterThan(0)

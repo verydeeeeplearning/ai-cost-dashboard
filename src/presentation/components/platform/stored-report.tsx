@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import { useState } from 'react'
 import type { ResultCostDto, ResultDocumentDto } from '@/application/dtos/result-document'
 import type { StoredReportDto } from '@/application/platform/dtos/calculations'
 import {
@@ -7,6 +8,7 @@ import {
   storedStatements,
   storedCostOf,
   storedCostText,
+  storedReportBrief,
 } from '@/presentation/view-models/stored-report-view'
 import { COPY } from '@/presentation/copy'
 import { assumptionDecisionOf } from '@/presentation/view-models/assumption-decision'
@@ -26,6 +28,7 @@ import { PlatformTable } from './platform-table'
 import reportStyles from '../report-view.module.css'
 import styles from './platform-projects.module.css'
 import { DecisionPolicyEvidence } from '../decision-policy-evidence'
+import { ReportBrief } from '../report-brief'
 
 export function StoredReport({
   report,
@@ -34,6 +37,8 @@ export function StoredReport({
   readonly report: StoredReportDto
   readonly onPrint?: () => void
 }) {
+  const [full, setFull] = useState(false)
+  const [notice, setNotice] = useState<string>()
   return (
     <div className={styles.page}>
       <header className={styles.header}>
@@ -43,16 +48,45 @@ export function StoredReport({
           {report.project.name} · {report.scenario.name} · 개정 {report.revision.number}
         </Link>
       </header>
+      <p>
+        저장한 실행의 결과다. 개정 {report.revision.number} · 실행 {report.run.id} · 엔진{' '}
+        {report.run.engineVersion}. 새 입력 검토는 별도로 연다.
+      </p>
       <div className={styles.report}>
-        <StoredReportDocument document={report.resultDocument} record={report.run} />
+        {full ? (
+          <StoredReportDocument document={report.resultDocument} record={report.run} />
+        ) : (
+          <ReportBrief brief={storedReportBrief(report.resultDocument)} />
+        )}
         <aside className={`${styles.panel} ${styles.reportTools}`} aria-label="보고서 작업">
           <h2>보고서 작업</h2>
+          <button type="button" onClick={() => setFull((value) => !value)}>
+            {full ? '임원 요약 보기' : '전체 보고서 보기'}
+          </button>
           <button type="button" onClick={onPrint}>
             인쇄
           </button>
+          <button
+            type="button"
+            onClick={() =>
+              void navigator.clipboard
+                .writeText(`${window.location.origin}/calculations/${report.run.id}/report`)
+                .then(
+                  () =>
+                    setNotice('내부 검토 링크를 복사했다. 접근 권한이 있는 사용자에게 전달한다.'),
+                  () => setNotice('링크를 복사하지 못했다. 다시 시도한다.'),
+                )
+            }
+          >
+            내부 검토 링크 복사
+          </button>
+          {notice === undefined ? null : <p role="status">{notice}</p>}
           <Link href={`/api/calculations/${report.run.id}/export?format=json`}>JSON 내려받기</Link>
           <Link href={`/api/calculations/${report.run.id}/export?format=csv`}>CSV 내려받기</Link>
           <Link href={`/?rev=${report.revision.id}`}>대시보드에서 열기</Link>
+          {full ? null : (
+            <p>저장한 결과로 만든 보고서다. 대시보드에서 연 입력은 별도로 검토한다.</p>
+          )}
           <p>
             {report.project.name} · {report.scenario.name} · 개정 {report.revision.number}
           </p>

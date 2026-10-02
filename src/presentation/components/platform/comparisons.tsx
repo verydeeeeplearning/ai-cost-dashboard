@@ -401,8 +401,13 @@ export function ComparisonDetailView({ comparison }: { readonly comparison: Comp
                   <tr key={run.runId}>
                     <th scope="row">{run.isBaseline ? '기준' : '대상'}</th>
                     <td>
-                      <Link href={`/projects/${comparison.projectId}/scenarios/${run.scenarioId}`}>
+                      <Link href={`/calculations/${run.runId}/report`}>
                         {run.scenarioName} 개정 {run.revisionNumber}
+                      </Link>
+                      <Link
+                        href={`/projects/${comparison.projectId}/scenarios/${run.scenarioId}?revision=${run.revisionId}`}
+                      >
+                        개정 이력
                       </Link>
                     </td>
                     <td>{fingerprint?.engineVersion ?? '없음'}</td>

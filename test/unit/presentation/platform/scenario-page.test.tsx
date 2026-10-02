@@ -5,6 +5,36 @@ import { ScenarioPage } from '@/presentation/components/platform/scenario-page'
 import { platformProjectViews } from '../../../support/platform-project-views'
 
 describe('시나리오 개정 이력', () => {
+  it('같은 개정에 여러 실행이 있으면 각각 고정 보고서로 이동한다', async () => {
+    const f = await platformProjectViews()
+    const older = { ...f.revision.runs[0]!, id: 'older-run', calculationKey: '이전 계산' }
+    render(
+      <ScenarioPage
+        project={f.project}
+        scenario={f.scenario}
+        revisions={[f.revision]}
+        revision={{ ...f.revision, runs: [f.revision.runs[0]!, older] }}
+        calculation={f.calculation}
+        canWrite
+        canApprove
+        onSelectRevision={vi.fn()}
+        onRename={vi.fn(async () => undefined)}
+        onFork={vi.fn(async () => undefined)}
+        onArchive={vi.fn(async () => undefined)}
+        onRestore={vi.fn(async () => undefined)}
+        onRecalculate={vi.fn(async () => undefined)}
+      />,
+    )
+    await userEvent.click(screen.getByRole('tab', { name: '계산 기록' }))
+    expect(screen.getByRole('link', { name: /이전 계산/ })).toHaveAttribute(
+      'href',
+      '/calculations/older-run/report',
+    )
+    expect(screen.getByRole('link', { name: '저장한 보고서 보기' })).toHaveAttribute(
+      'href',
+      `/calculations/${f.run.id}/report`,
+    )
+  })
   it('위아래 화살표와 Enter로 개정을 선택하고, 호출자가 주소에 선택을 반영할 수 있다', async () => {
     const f = await platformProjectViews()
     const select = vi.fn((id: string) => window.history.replaceState(null, '', `?revision=${id}`))

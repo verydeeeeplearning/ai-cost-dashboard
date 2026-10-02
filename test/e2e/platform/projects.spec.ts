@@ -162,6 +162,8 @@ test('새 화면 4개는 해상도 5개에서 문서 가로 넘침 없이 표시
     await page.setViewportSize({ width: width!, height: height! })
     for (const route of routes) {
       await page.goto(route.path)
+      if (route.path.includes('/calculations/'))
+        await page.getByRole('button', { name: '전체 보고서 보기', exact: true }).click()
       await expect(page.getByRole('table', { name: route.ready, exact: true })).toBeVisible()
       const overflow = await page.evaluate(
         () =>

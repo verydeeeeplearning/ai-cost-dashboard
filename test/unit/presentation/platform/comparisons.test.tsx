@@ -458,6 +458,17 @@ describe('저장 비교 목록(3-6)', () => {
 })
 
 describe('저장 비교 상세(3-6)', () => {
+  it('비교 행은 최신 시나리오 대신 저장한 실행의 보고서를 연다', () => {
+    render(<ComparisonDetailView comparison={detail()} />)
+    const table = screen.getByRole('table', { name: '비교 실행' })
+    expect(within(table).getByRole('link', { name: '전사 기본안 개정 1' })).toHaveAttribute(
+      'href',
+      `/calculations/${BASE_RUN}/report`,
+    )
+    expect(
+      within(table).getByRole('link', { name: '전사 기본안 (새 가격) 개정 1' }),
+    ).toHaveAttribute('href', `/calculations/${TARGET_RUN}/report`)
+  })
   it('기준·대상 실행과 같은 조건·다른 조건, 가격 효과를 표시한다', () => {
     // Act
     render(<ComparisonDetailView comparison={detail()} />)

@@ -4,13 +4,22 @@ import type {
   ResultDocumentDto,
   ResultMoneyDto,
 } from '@/application/dtos/result-document'
-import type { ReportItem, ReportStatement } from './report-view'
+import {
+  BRIEF_CONDITION_LIMIT,
+  BRIEF_CONFIRM_LIMIT,
+  PRIMARY_QUESTION,
+  type ReportBriefView,
+  type ReportItem,
+  type ReportStatement,
+} from './report-view'
 import type { DecisionStatementDto } from '@/application/dtos/decision-summary'
 import type { RatioDto } from '@/application/dtos/common'
 import { COPY } from '@/presentation/copy'
 import { baselineName } from './baseline-name'
 import { statementText, type StatementContext } from './statement-text'
-import { formatMoneyFull, costStatusLabel, reasonText } from './format'
+import { formatMoneyFull, costStatusLabel, reasonText, periodSpanLabel } from './format'
+import { assumptionDecisionOf } from './assumption-decision'
+import { adoptedImprovementLines } from './adopted-improvements'
 
 /** 저장 문서의 표시 금액을 2A의 공통 금액 표시 형식으로 옮긴다. */
 export function storedCostOf(cost: ResultCostDto): CostValueDto {
@@ -137,5 +146,51 @@ export function storedMoneyOf(money: ResultMoneyDto): MoneyDto {
     amount: money.amount,
     currency: money.currency,
     ...(money.original === null ? {} : { original: money.original }),
+  }
+}
+
+/** 임원 요약도 같은 저장 문서의 금액과 당시 판단만 표시한다. */
+export function storedReportBrief(document: ResultDocumentDto): ReportBriefView {
+  const conclusion = storedStatements(document).find((row) => row.questionType === PRIMARY_QUESTION)
+  const copy = COPY.reportPage.brief
+  const names = [...document.selected.options, ...document.baseline.options]
+  const uncertain = document.assumptions.filter((row) => assumptionDecisionOf(row) !== 'keeps')
+  return {
+    subtitle: COPY.reportPage.subtitle(
+      document.workloadSet.name,
+      periodSpanLabel(document.periods),
+    ),
+    conclusion,
+    budget: { label: '선택 조합 누적 비용', value: storedCostText(document.selected.cumulative) },
+    savings: { label: '기준안 대비 차이', value: storedCostText(document.comparison.difference) },
+    reasons: conclusion?.text.reasons ?? [],
+    conditions: [
+      ...new Set([
+        ...(conclusion?.text.conditions ?? []),
+        ...document.assumptions
+          .filter((row) => row.changesDecision)
+          .map((row) => copy.assumptionChanges(row.label)),
+      ]),
+    ].slice(0, BRIEF_CONDITION_LIMIT),
+    toConfirm: uncertain
+      .slice(0, BRIEF_CONFIRM_LIMIT)
+      .map((row) =>
+        copy.confirmItem(
+          row.label,
+          COPY.assumptions.decisions[assumptionDecisionOf(row)],
+          storedCostText(row.swing),
+        ),
+      ),
+    priceAsOf: document.record.priceAsOf,
+    runId: document.record.runId,
+    ...(document.version !== 2 || document.decisionEvidence.adoptedImprovements === null
+      ? {}
+      : {
+          adoptedImprovements: adoptedImprovementLines(
+            document.decisionEvidence.adoptedImprovements,
+            (id) => document.workloads.find((row) => row.workloadId === id)?.name ?? id,
+            (id) => names.find((row) => row.optionId === id)?.name ?? id,
+          ),
+        }),
   }
 }

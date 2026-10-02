@@ -158,6 +158,7 @@ test('수요 편집을 먼저 저장한 뒤 개선안을 채택하고 같은 실
   const baseline = record(record(approved.body).baseline)
   expect(record(baseline.snapshot).cumulative).toEqual(document.selected.cumulative.amount)
   await page.goto(`/calculations/${runId}/report`)
+  await page.getByRole('button', { name: '전체 보고서 보기', exact: true }).click()
   await expect(page.getByRole('heading', { name: '채택한 개선 규칙' })).toBeVisible()
   const downloaded = page.waitForEvent('download')
   await page.getByRole('link', { name: 'CSV 내려받기', exact: true }).click()

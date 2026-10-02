@@ -49,6 +49,7 @@ test('저장 비교를 만들고 다시 조회하며, 종류 위반과 다른 �
   expect(project.status).toBe(201)
   const projectId = stringField(project.body, 'id')
   const input = PARITY_SCENARIOS[0]![1]
+  let baseline: { scenarioId: string; revisionId: string; runId: string } | undefined
   for (const [name, scenarioInput] of [
     ['기준 가정', input],
     [
@@ -62,6 +63,12 @@ test('저장 비교를 만들고 다시 조회하며, 종류 위반과 다른 �
     })
     expect(saved.status).toBe(201)
     expect(stringField(record(saved.body).run, 'completeness')).toBe('complete')
+    if (name === '기준 가정')
+      baseline = {
+        scenarioId: stringField(record(saved.body).scenario, 'id'),
+        revisionId: stringField(record(saved.body).revision, 'id'),
+        runId: stringField(record(saved.body).run, 'id'),
+      }
   }
 
   // Act and Assert: 프로젝트 상세의 가격 변경 알림과 저장 비교 링크
@@ -124,6 +131,39 @@ test('저장 비교를 만들고 다시 조회하며, 종류 위반과 다른 �
     })
   }
   await page.setViewportSize({ width: 1920, height: 1080 })
+  if (baseline === undefined) throw new Error('기준 실행이 없다')
+  const fixed = await platformRequest(
+    page,
+    'GET',
+    `/api/calculations/${baseline.runId}/export?format=json`,
+  )
+  const next = await platformRequest(
+    page,
+    'POST',
+    `/api/scenarios/${baseline.scenarioId}/revisions`,
+    {
+      expectedRevisionId: baseline.revisionId,
+      input: {
+        ...input,
+        periods: input.periods.map((period) => ({ ...period, employees: '7000' })),
+      },
+    },
+  )
+  expect(next.status).toBe(201)
+  await page
+    .getByRole('table', { name: '비교 실행' })
+    .getByRole('link', { name: '기준 가정 개정 1', exact: true })
+    .click()
+  await expect(page).toHaveURL(`/calculations/${baseline.runId}/report`)
+  await expect(page.getByRole('heading', { name: '임원 요약', exact: true })).toBeVisible()
+  await expect(page.getByText(/저장한 실행의 결과다/)).toContainText(baseline.runId)
+  expect(
+    (await platformRequest(page, 'GET', `/api/calculations/${baseline.runId}/export?format=json`))
+      .body,
+  ).toEqual(fixed.body)
+  await page.reload()
+  await expect(page).toHaveURL(`/calculations/${baseline.runId}/report`)
+  await expect(page.getByRole('heading', { name: '임원 요약', exact: true })).toBeVisible()
   await page.goto(`/projects/${projectId}/comparisons`)
   await expect(page.getByRole('link', { name: '가정 확대 비교' })).toBeVisible()
   await page.screenshot({ path: resolve(directory, 'comparison-list-1920x1080.png') })
