@@ -57,7 +57,7 @@ describe('scenarioInputSchema 형식 4', () => {
     // Assert
     expect(parsed).toMatchObject({ schemaVersion: 3, workloadSetId: 'enterprise' })
     expect(parsed).not.toHaveProperty('hardwareOptions')
-    expect(SUPPORTED_SCENARIO_VERSIONS).toEqual([1, 2, 3, 4, 5])
+    expect(SUPPORTED_SCENARIO_VERSIONS).toEqual([1, 2, 3, 4, 5, 6])
   })
 
   it('형식 3에 하드웨어 대안이 있으면, 거부한다', () => {

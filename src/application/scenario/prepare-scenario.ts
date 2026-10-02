@@ -1,5 +1,9 @@
 import type { CalculationRecordDto } from '@/application/dtos/common'
-import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import {
+  DECISION_SCENARIO_SCHEMA_VERSION,
+  scenarioSchemaVersionOf,
+  type ScenarioInput,
+} from '@/application/dtos/scenario-input'
 import { ENGINE_VERSION } from '@/application/engine-version'
 import {
   ApplicationError,
@@ -71,6 +75,14 @@ export async function prepareScenario(
   dependencies: ScenarioDependencies,
   options: PrepareOptions = {},
 ): Promise<PreparedScenario> {
+  if (scenarioSchemaVersionOf(input) === DECISION_SCENARIO_SCHEMA_VERSION)
+    rejectIssues([
+      {
+        path: 'schemaVersion',
+        code: 'UNSUPPORTED_DECISION_SEMANTICS',
+        message: '구체 모델·채택 규칙·성능 근거의 계산과 접근 검증을 준비 중이다.',
+      },
+    ])
   const release = scopeOf(
     await dependencies.referenceData.getRelease(input.releaseId),
     input.workloadSetId,

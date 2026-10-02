@@ -1,21 +1,26 @@
 import { z } from 'zod'
 import {
   BASE_SCENARIO_SCHEMA_VERSION,
+  DECISION_SCENARIO_SCHEMA_VERSION,
   FX_SELECTION_PROVIDERS,
   GPU_PRICE_SOURCES,
   HARDWARE_OPTION_HOSTINGS,
   MAX_CURVE_ID_LENGTH,
   MAX_DECIMAL_TEXT_LENGTH,
   MAX_HARDWARE_OPTIONS,
+  MAX_API_OPTIONS,
+  MAX_MODEL_PERFORMANCE_SELECTIONS,
   MAX_VENDOR_PRICE_SELECTIONS,
   MAX_THROUGHPUT_CURVE_POINTS,
   REFERENCE_CONTRACT_POLICIES,
   REFERENCE_SCENARIO_SCHEMA_VERSION,
   SCENARIO_SCHEMA_VERSION,
+  scenarioSchemaVersionOf,
   type ExperimentSettingsInput,
   type HardwareOptionInput,
   type ScenarioInput,
 } from '@/application/dtos/scenario-input'
+import { MODEL_PERFORMANCE_METRIC_IDS } from '@/application/reference-data/model-performance-snapshot'
 import { RENTAL_PRICING_CONDITIONS, THROUGHPUT_SOURCES } from '@/domain/entities/deployment-option'
 import { DATA_REQUIREMENTS, type DemandProfileField } from '@/domain/entities/workload'
 import { QUALITY_TIERS } from '@/domain/value-objects/quality-tier'
@@ -239,6 +244,70 @@ const scenarioV5Schema = z.strictObject({
   references: referencesSchema,
 })
 
+const modelPerformanceSelectionSchema = z.strictObject({
+  modelId: identifier,
+  modelRevisionId: referenceId,
+  snapshotId: referenceId,
+  snapshotHash: z.string().regex(/^[0-9a-f]{64}$/),
+  metricIds: z
+    .array(z.enum(MODEL_PERFORMANCE_METRIC_IDS))
+    .min(1)
+    .max(MODEL_PERFORMANCE_METRIC_IDS.length)
+    .refine((ids) => new Set(ids).size === ids.length, '같은 지표를 두 번 채택했다.'),
+})
+const decisionReferencesSchema = referencesSchema.extend({
+  modelPerformanceSelections: z
+    .array(modelPerformanceSelectionSchema)
+    .max(MAX_MODEL_PERFORMANCE_SELECTIONS)
+    .refine(
+      (rows) =>
+        new Set(rows.map((row) => `${row.modelId}\u0000${row.snapshotId}`)).size === rows.length,
+      '같은 모델·스냅숏 근거를 두 번 채택했다.',
+    )
+    .optional(),
+})
+const scenarioV6Schema = z
+  .strictObject({
+    schemaVersion: z.literal(DECISION_SCENARIO_SCHEMA_VERSION),
+    ...currentFields,
+    hardwareOptions: z.array(hardwareOptionSchema).max(MAX_HARDWARE_OPTIONS).optional(),
+    references: decisionReferencesSchema.optional(),
+    apiOptions: z
+      .array(z.strictObject({ id: identifier, modelId: identifier, sourceOptionId: identifier }))
+      .max(MAX_API_OPTIONS)
+      .refine(
+        (rows) => new Set(rows.map((row) => row.id)).size === rows.length,
+        '계산 대안 ID가 중복되었다.',
+      )
+      .optional(),
+    adoptedImprovements: experimentsSchema.optional(),
+  })
+  .superRefine((input, context) => {
+    const hardwareIds = new Set(input.hardwareOptions?.map((row) => row.optionId))
+    for (const [index, row] of (input.apiOptions ?? []).entries()) {
+      if (hardwareIds.has(row.id))
+        context.addIssue({
+          code: 'custom',
+          path: ['apiOptions', index, 'id'],
+          message: '하드웨어 대안과 같은 계산 ID다.',
+        })
+    }
+    const workloadIds = new Set(input.workloads.map((row) => row.workloadId))
+    for (const [key, rule] of Object.entries(input.adoptedImprovements ?? {})) {
+      if (
+        rule !== undefined &&
+        'workloadIds' in rule &&
+        (new Set(rule.workloadIds).size !== rule.workloadIds.length ||
+          rule.workloadIds.some((id) => !workloadIds.has(id)))
+      )
+        context.addIssue({
+          code: 'custom',
+          path: ['adoptedImprovements', key, 'workloadIds'],
+          message: '채택할 업무가 없거나 중복되었다.',
+        })
+    }
+  })
+
 /**
  * 버전 1과 2의 시나리오가 사용하는 업무 묶음이다. 두 버전은 업무 묶음이 하나인 릴리스에서 만들었고, 그 묶음은
  * 업무 묶음을 추가한 뒤 '전사 도입 계획'(enterprise)이 되었다.
@@ -252,6 +321,7 @@ export const SUPPORTED_SCENARIO_VERSIONS: readonly number[] = [
   BASE_SCENARIO_SCHEMA_VERSION,
   SCENARIO_SCHEMA_VERSION,
   REFERENCE_SCENARIO_SCHEMA_VERSION,
+  DECISION_SCENARIO_SCHEMA_VERSION,
 ]
 
 /**
@@ -268,6 +338,7 @@ export const scenarioInputSchema = z
     scenarioV3Schema,
     scenarioV4Schema,
     scenarioV5Schema,
+    scenarioV6Schema,
   ])
   .transform((scenario): ScenarioInput => {
     switch (scenario.schemaVersion) {
@@ -289,6 +360,28 @@ export const scenarioInputSchema = z
       case REFERENCE_SCENARIO_SCHEMA_VERSION: {
         const { hardwareOptions, ...base } = scenario
         return hardwareOptions === undefined || hardwareOptions.length === 0 ? base : scenario
+      }
+      case DECISION_SCENARIO_SCHEMA_VERSION: {
+        const { apiOptions, adoptedImprovements, references, hardwareOptions, ...base } = scenario
+        const active = Object.fromEntries(
+          Object.entries(adoptedImprovements ?? {}).filter(([, rule]) => rule?.enabled === true),
+        )
+        const { modelPerformanceSelections, ...referenceBase } = references ?? {}
+        const cleaned = {
+          ...base,
+          ...(apiOptions?.length ? { apiOptions } : {}),
+          ...(Object.keys(active).length ? { adoptedImprovements: active } : {}),
+          ...(hardwareOptions?.length ? { hardwareOptions } : {}),
+          ...(references === undefined
+            ? {}
+            : {
+                references: {
+                  ...referenceBase,
+                  ...(modelPerformanceSelections?.length ? { modelPerformanceSelections } : {}),
+                } as ScenarioInput['references'],
+              }),
+        }
+        return { ...cleaned, schemaVersion: scenarioSchemaVersionOf(cleaned) }
       }
     }
   })

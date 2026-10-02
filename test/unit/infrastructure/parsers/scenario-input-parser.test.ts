@@ -6,7 +6,7 @@ import { hardwareScenario } from '../../../support/hardware-options'
 describe('플랫폼 시나리오 구조 변환', () => {
   const parser = new ScenarioInputParserAdapter()
   it('지원하지 않는 버전은 UNSUPPORTED_SCHEMA_VERSION이다', () => {
-    expect(() => parser.parse({ ...syntheticScenario(), schemaVersion: 6 })).toThrow(
+    expect(() => parser.parse({ ...syntheticScenario(), schemaVersion: 7 })).toThrow(
       expect.objectContaining({ code: 'UNSUPPORTED_SCHEMA_VERSION' }),
     )
   })

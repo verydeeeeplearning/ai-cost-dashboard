@@ -29,7 +29,7 @@ describe('validateScenarioFields', () => {
   it.each<[string, ScenarioInput, [string, string][]]>([
     [
       '지원하지 않는 버전',
-      unchecked({ ...syntheticScenario(), schemaVersion: 6 }),
+      unchecked({ ...syntheticScenario(), schemaVersion: 7 }),
       [['schemaVersion', 'UNSUPPORTED_VERSION']],
     ],
     [

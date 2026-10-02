@@ -35,7 +35,7 @@ export function hardwareOptionIssues(input: ScenarioInput, release: ScopedReleas
       issue(
         'hardwareOptions',
         'UNSUPPORTED_VERSION',
-        '하드웨어 대안은 형식 4·5에서만 입력할 수 있다',
+        '하드웨어 대안은 형식 4~6에서 입력할 수 있다',
       ),
     ]
   }

@@ -1,7 +1,5 @@
 import {
-  BASE_SCENARIO_SCHEMA_VERSION,
-  REFERENCE_SCENARIO_SCHEMA_VERSION,
-  SCENARIO_SCHEMA_VERSION,
+  scenarioSchemaVersionOf,
   DEMAND_PROFILE_FIELDS,
   type ScenarioInput,
 } from '@/application/dtos/scenario-input'
@@ -121,12 +119,7 @@ export function prepareDecisionDraft(
     workloadSetId: draft.workloadSetId,
     pricingCondition: draft.pricingCondition,
     baselineSelection: draft.baselineSelection,
-    schemaVersion:
-      draft.references !== undefined
-        ? REFERENCE_SCENARIO_SCHEMA_VERSION
-        : (draft.hardwareOptions?.length ?? 0) > 0
-          ? SCENARIO_SCHEMA_VERSION
-          : BASE_SCENARIO_SCHEMA_VERSION,
+    schemaVersion: scenarioSchemaVersionOf(draft),
   }
   const completeIssues = validateScenarioFields(input, release)
   return completeIssues.length > 0

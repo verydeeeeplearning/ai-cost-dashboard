@@ -1,11 +1,9 @@
 import {
-  BASE_SCENARIO_SCHEMA_VERSION,
-  REFERENCE_SCENARIO_SCHEMA_VERSION,
-  SCENARIO_SCHEMA_VERSION,
+  scenarioSchemaVersionOf,
+  type ExperimentSettingsInput,
   type HardwareOptionInput,
   type ReferenceSelectionInput,
   type ScenarioInput,
-  type ScenarioSchemaVersion,
 } from '@/application/dtos/scenario-input'
 import { compareText } from '@/application/mappers/canonical-json'
 import { Decimal } from '@/domain/value-objects/decimal'
@@ -18,12 +16,8 @@ import { Decimal } from '@/domain/value-objects/decimal'
  */
 export function normalizeScenarioBase(input: ScenarioInput) {
   const hardwareOptions = input.hardwareOptions ?? []
-  const schemaVersion: ScenarioSchemaVersion =
-    input.references !== undefined
-      ? REFERENCE_SCENARIO_SCHEMA_VERSION
-      : hardwareOptions.length === 0
-        ? BASE_SCENARIO_SCHEMA_VERSION
-        : SCENARIO_SCHEMA_VERSION
+  const schemaVersion = scenarioSchemaVersionOf(input)
+  const adoptedImprovements = normalizeAdoptedImprovements(input.adoptedImprovements)
   return {
     schemaVersion,
     releaseId: input.releaseId,
@@ -63,6 +57,14 @@ export function normalizeScenarioBase(input: ScenarioInput) {
     ...(input.references === undefined
       ? {}
       : { references: normalizeReferences(input.references) }),
+    ...((input.apiOptions?.length ?? 0) === 0
+      ? {}
+      : {
+          apiOptions: input
+            .apiOptions!.map(({ id, modelId, sourceOptionId }) => ({ id, modelId, sourceOptionId }))
+            .toSorted((left, right) => compareKey(left.id, right.id)),
+        }),
+    ...(adoptedImprovements === undefined ? {} : { adoptedImprovements }),
   }
 }
 
@@ -111,6 +113,20 @@ function normalizeReferences(references: ReferenceSelectionInput): ReferenceSele
                 compareKey(left.priceRevisionId, right.priceRevisionId),
             ),
         }),
+    ...((references.modelPerformanceSelections?.length ?? 0) === 0
+      ? {}
+      : {
+          modelPerformanceSelections: references
+            .modelPerformanceSelections!.map((row) => ({
+              ...row,
+              metricIds: row.metricIds.toSorted(compareKey),
+            }))
+            .toSorted(
+              (left, right) =>
+                compareKey(left.modelId, right.modelId) ||
+                compareKey(left.snapshotId, right.snapshotId),
+            ),
+        }),
   }
 }
 
@@ -156,6 +172,25 @@ export function normalizeStoredScenarioInput(input: ScenarioInput): ScenarioInpu
     ...(exchangeRate === null ? {} : { exchangeRate }),
     ...(experiments === null ? {} : { experiments }),
   }
+}
+
+/** 비활성 규칙은 채택하지 않는다. 같은 규칙·업무·수치의 표기 순서는 의미를 바꾸지 않는다. */
+function normalizeAdoptedImprovements(
+  settings: ExperimentSettingsInput | undefined,
+): ExperimentSettingsInput | undefined {
+  const active = Object.fromEntries(
+    Object.entries(settings ?? {}).filter(([, rule]) => rule?.enabled === true),
+  )
+  if (Object.keys(active).length === 0) return undefined
+  const normalized = normalizeExperiments(active)!
+  return Object.fromEntries(
+    Object.entries(normalized).map(([key, rule]) => [
+      key,
+      'workloadIds' in rule
+        ? { ...rule, workloadIds: rule.workloadIds.toSorted(compareKey) }
+        : rule,
+    ]),
+  )
 }
 
 function normalizeExperiments(experiments: ScenarioInput['experiments']) {

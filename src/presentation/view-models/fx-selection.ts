@@ -1,6 +1,6 @@
 import {
   FX_SELECTION_PROVIDERS,
-  REFERENCE_SCENARIO_SCHEMA_VERSION,
+  scenarioSchemaVersionOf,
   type FxSelectionProvider,
   type ReferenceSelectionInput,
   type ScenarioInput,
@@ -58,7 +58,7 @@ export function withFxRevision(
   }
   return {
     ...withScenarioField(scenario, 'exchangeRate', undefined),
-    schemaVersion: REFERENCE_SCENARIO_SCHEMA_VERSION,
+    schemaVersion: scenarioSchemaVersionOf({ ...scenario, references: base }),
     references: {
       ...base,
       exchangeRateRevisionId: revision.revisionId,

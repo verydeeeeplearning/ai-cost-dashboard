@@ -3,9 +3,8 @@ import type {
   HardwareComparisonViewDto,
 } from '@/application/dtos/hardware-comparison-view'
 import {
-  REFERENCE_SCENARIO_SCHEMA_VERSION,
   RENTAL_PRICING_CONDITIONS,
-  SCENARIO_SCHEMA_VERSION,
+  scenarioSchemaVersionOf,
   type HardwareOptionHosting,
   type HardwareOptionInput,
   type HardwarePriceInput,
@@ -110,6 +109,7 @@ export function withHardwareOption(
     existing?.optionId ??
     nextOptionId(conditions.hardwareId, [
       ...releaseOptionIds,
+      ...(input.apiOptions ?? []).map((option) => option.id),
       ...options.map((option) => option.optionId),
     ])
   const hardwareOptions =
@@ -130,8 +130,7 @@ export function withHardwareOption(
     existingSelections.find((item) => item.optionId === optionId)?.utilization ?? defaultUtilization
   return {
     ...input,
-    schemaVersion:
-      references === undefined ? SCENARIO_SCHEMA_VERSION : REFERENCE_SCENARIO_SCHEMA_VERSION,
+    schemaVersion: scenarioSchemaVersionOf({ ...input, hardwareOptions }),
     selection: { ...input.selection, [workloadId]: optionId },
     hardwareOptions,
     ...(references === undefined

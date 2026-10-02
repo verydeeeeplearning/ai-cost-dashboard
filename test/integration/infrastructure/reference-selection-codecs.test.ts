@@ -47,12 +47,12 @@ const codes = (input: ScenarioInput) =>
 const codec = new UrlShareStateCodec()
 
 describe('형식 5의 참조 선택과 구형 입력의 호환', () => {
-  it('지원 버전은 1~5이고, 알 수 없는 버전은 명시 오류다', () => {
+  it('지원 버전은 1~6이고, 알 수 없는 버전은 명시 오류다', () => {
     // Act
-    const unknown = scenarioInputSchema.safeParse({ ...syntheticScenario(), schemaVersion: 6 })
+    const unknown = scenarioInputSchema.safeParse({ ...syntheticScenario(), schemaVersion: 7 })
 
     // Assert
-    expect(SUPPORTED_SCENARIO_VERSIONS).toEqual([1, 2, 3, 4, 5])
+    expect(SUPPORTED_SCENARIO_VERSIONS).toEqual([1, 2, 3, 4, 5, 6])
     expect(unknown.success).toBe(false)
   })
 

@@ -3,6 +3,7 @@ import type { DataRequirement, DemandProfileField } from '@/domain/entities/work
 import type { ExperimentKind } from '@/domain/services/experiment'
 import type { GpuPriceSource } from '@/domain/services/hardware-comparison'
 import type { QualityTier } from '@/domain/value-objects/quality-tier'
+import type { ModelPerformanceMetricId } from '@/application/reference-data/model-performance-snapshot'
 
 export type {
   DataRequirement,
@@ -21,7 +22,7 @@ export { EXPERIMENT_KINDS } from '@/domain/services/experiment'
 export { QUALITY_TIERS } from '@/domain/value-objects/quality-tier'
 export { GPU_PRICE_SOURCES } from '@/domain/services/hardware-comparison'
 
-/** 읽고 쓰는 시나리오 입력의 최신 버전이다. 하드웨어 대안(형식 4)이 있는 시나리오가 사용한다. */
+/** 하드웨어 대안이 있고 외부 참조·새 의사결정 필드가 없는 입력의 버전이다. */
 export const SCENARIO_SCHEMA_VERSION = 4
 
 /**
@@ -36,10 +37,33 @@ export const BASE_SCENARIO_SCHEMA_VERSION = 3
  */
 export const REFERENCE_SCENARIO_SCHEMA_VERSION = 5
 
+/** 구체 API 대안·채택 규칙·고정 모델 성능 근거를 사용하는 입력의 버전이다. */
+export const DECISION_SCENARIO_SCHEMA_VERSION = 6
+
 export type ScenarioSchemaVersion =
   | typeof BASE_SCENARIO_SCHEMA_VERSION
   | typeof SCENARIO_SCHEMA_VERSION
   | typeof REFERENCE_SCENARIO_SCHEMA_VERSION
+  | typeof DECISION_SCENARIO_SCHEMA_VERSION
+
+/** 계산 대안 ID와 발행 가격의 원래 소유자를 구분한다. */
+export interface ApiOptionInput {
+  readonly id: string
+  readonly modelId: string
+  readonly sourceOptionId: string
+}
+
+/** 채택한 성능 근거다. 범위·출처·권한은 고정 발행 자료에서 확인한다. */
+export interface ModelPerformanceSelectionInput {
+  readonly modelId: string
+  readonly modelRevisionId: string
+  readonly snapshotId: string
+  readonly snapshotHash: string
+  readonly metricIds: readonly ModelPerformanceMetricId[]
+}
+
+export const MAX_API_OPTIONS = 50
+export const MAX_MODEL_PERFORMANCE_SELECTIONS = 200
 
 /**
  * 가격 버전 선택 정책이다. public_only는 공개 가격만, contract_required는 계약 가격만, contract_then_public은 계약에
@@ -104,6 +128,7 @@ export interface ReferenceSelectionInput {
   readonly throughputSelections: readonly ThroughputSelectionInput[]
   /** 대안별 공급업체 가격 선택이다. 생략하거나 비우면 모든 대안이 발행한 기본 가격을 사용한다. */
   readonly vendorPriceSelections?: readonly VendorPriceSelectionInput[]
+  readonly modelPerformanceSelections?: readonly ModelPerformanceSelectionInput[]
 }
 
 /** 하드웨어 대안의 호스팅 방식이다. 하드웨어 대안은 GPU 시간 단위의 임대이므로, 자체 구축(on_premise)은 없다. */
@@ -330,7 +355,7 @@ export interface HardwareOptionInput {
  * 기준정보 릴리스의 기본값으로 모든 항목을 채운 뒤 사용자가 바꾼다.
  */
 export interface ScenarioInput {
-  /** 참조 선택이 있으면 5이고, 없으면 하드웨어 대안이 있을 때 4, 없을 때 3이다. */
+  /** 새 의사결정 필드를 사용하면 6, 참조 선택이 있으면 5, 하드웨어 대안이 있으면 4, 나머지는 3이다. */
   readonly schemaVersion: ScenarioSchemaVersion
   readonly releaseId: string
   /** 업무 묶음(견적 방식) ID다. 기간과 업무는 이 묶음의 값을 사용한다. */
@@ -358,10 +383,33 @@ export interface ScenarioInput {
   readonly exchangeRate?: string
   /** 최적화 실험 설정이다. 없으면 실험을 모두 끈 상태다. */
   readonly experiments?: ExperimentSettingsInput
-  /** GPU 하드웨어 비교에서 추가한 대안이다. 형식 4·5에만 있다. */
+  /** GPU 하드웨어 비교에서 추가한 대안이다. 형식 4~6에 있다. */
   readonly hardwareOptions?: readonly HardwareOptionInput[]
-  /** 외부 참조 선택이다. 형식 5에만 있다. */
+  /** 외부 참조 선택이다. 형식 5·6에 있다. */
   readonly references?: ReferenceSelectionInput
+  readonly apiOptions?: readonly ApiOptionInput[]
+  /** 원본 입력에 적용할 최종 활성 규칙이다. 미리보기 experiments와 구분한다. */
+  readonly adoptedImprovements?: ExperimentSettingsInput
+}
+
+/** 새 필드를 비워 두면 구형 입력의 의미와 해시를 유지한다. 편집·초안 전환·정규화가 함께 사용한다. */
+export function scenarioSchemaVersionOf(
+  input: Pick<
+    ScenarioInput,
+    'apiOptions' | 'adoptedImprovements' | 'references' | 'hardwareOptions'
+  >,
+): ScenarioSchemaVersion {
+  if (
+    (input.apiOptions?.length ?? 0) > 0 ||
+    Object.values(input.adoptedImprovements ?? {}).some((rule) => rule?.enabled === true) ||
+    (input.references?.modelPerformanceSelections?.length ?? 0) > 0
+  )
+    return DECISION_SCENARIO_SCHEMA_VERSION
+  return input.references !== undefined
+    ? REFERENCE_SCENARIO_SCHEMA_VERSION
+    : (input.hardwareOptions?.length ?? 0) > 0
+      ? SCENARIO_SCHEMA_VERSION
+      : BASE_SCENARIO_SCHEMA_VERSION
 }
 
 /** 선택·기준 조합 없이 후보 비교에 사용하는 업무 수요다. */

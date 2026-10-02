@@ -1,5 +1,6 @@
 import {
   FX_SELECTION_PROVIDERS,
+  DECISION_SCENARIO_SCHEMA_VERSION,
   REFERENCE_CONTRACT_POLICIES,
   REFERENCE_SCENARIO_SCHEMA_VERSION,
   type ScenarioInput,
@@ -77,12 +78,17 @@ function fxSelectionIssues(input: ScenarioInput): FieldIssue[] {
  */
 export function referenceSelectionIssues(input: ScenarioInput): FieldIssue[] {
   const references = input.references
-  if (input.schemaVersion !== REFERENCE_SCENARIO_SCHEMA_VERSION)
+  if (
+    input.schemaVersion !== REFERENCE_SCENARIO_SCHEMA_VERSION &&
+    input.schemaVersion !== DECISION_SCENARIO_SCHEMA_VERSION
+  )
     return references === undefined
       ? []
-      : [issue('references', 'UNSUPPORTED_VERSION', '참조 선택은 형식 5에서만 입력할 수 있다')]
+      : [issue('references', 'UNSUPPORTED_VERSION', '참조 선택은 형식 5·6에서 입력할 수 있다')]
   if (references === undefined)
-    return [issue('references', 'REQUIRED', '형식 5에는 참조 선택이 필요하다')]
+    return input.schemaVersion === DECISION_SCENARIO_SCHEMA_VERSION
+      ? []
+      : [issue('references', 'REQUIRED', '형식 5에는 참조 선택이 필요하다')]
 
   const issues: FieldIssue[] = []
   if (!oneOf(references.contractPolicy, REFERENCE_CONTRACT_POLICIES))

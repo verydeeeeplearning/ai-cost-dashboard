@@ -1,5 +1,5 @@
 import {
-  REFERENCE_SCENARIO_SCHEMA_VERSION,
+  scenarioSchemaVersionOf,
   type ReferenceSelectionInput,
   type ScenarioInput,
   type VendorPriceSelectionInput,
@@ -32,7 +32,7 @@ export function withVendorPriceSelections(
   const replaced = new Set(selections.map(({ optionId }) => optionId))
   return {
     ...scenario,
-    schemaVersion: REFERENCE_SCENARIO_SCHEMA_VERSION,
+    schemaVersion: scenarioSchemaVersionOf({ ...scenario, references: base }),
     references: {
       ...base,
       vendorPriceSelections: [

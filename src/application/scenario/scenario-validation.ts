@@ -1,5 +1,6 @@
 import {
   BASE_SCENARIO_SCHEMA_VERSION,
+  DECISION_SCENARIO_SCHEMA_VERSION,
   REFERENCE_SCENARIO_SCHEMA_VERSION,
   BUDGET_MODES,
   MAX_THROUGHPUT_CURVE_POINTS,
@@ -97,7 +98,8 @@ export function validateScenarioFields(input: ScenarioInput, release: ScopedRele
   return [
     ...(input.schemaVersion === BASE_SCENARIO_SCHEMA_VERSION ||
     input.schemaVersion === SCENARIO_SCHEMA_VERSION ||
-    input.schemaVersion === REFERENCE_SCENARIO_SCHEMA_VERSION
+    input.schemaVersion === REFERENCE_SCENARIO_SCHEMA_VERSION ||
+    input.schemaVersion === DECISION_SCENARIO_SCHEMA_VERSION
       ? []
       : [issue('schemaVersion', 'UNSUPPORTED_VERSION', '지원하지 않는 시나리오 버전이다')]),
     ...(input.workloadSetId === release.workloadSet.id
