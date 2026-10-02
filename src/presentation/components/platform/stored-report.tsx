@@ -20,6 +20,7 @@ import {
   hasHardwareTipping,
   ItemList,
   ReportSection,
+  PerformanceSources,
 } from '../report-view'
 import { PlatformTable } from './platform-table'
 import reportStyles from '../report-view.module.css'
@@ -293,6 +294,9 @@ export function StoredReportDocument({
       <ReportSection id="report-basis">
         <ItemList items={view.basis} className={reportStyles.basis} onShowEvidence={undefined} />
         <HardwareSources entries={hardware} />
+        <PerformanceSources
+          rows={document.version === 2 ? document.decisionEvidence.modelPerformance : undefined}
+        />
       </ReportSection>
       <ReportSection id="report-issues">
         {document.knownIssues.length === 0 ? (

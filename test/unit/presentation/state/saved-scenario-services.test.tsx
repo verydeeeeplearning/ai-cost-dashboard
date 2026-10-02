@@ -99,7 +99,7 @@ describe('개정본의 브라우저 주소와 탭 보관', () => {
     expect(request).toHaveBeenCalledWith(`/api/scenario-revisions/${f.revision.id}`)
     services.writeRevisionToUrl?.(f.revision.id, { viewMode: 'review' })
     expect(new URLSearchParams(window.location.search).has('s')).toBe(false)
-    const share = new URL(buildShareUrl(f.revision.input))
+    const share = new URL(await buildShareUrl(f.revision.input))
     expect(share.searchParams.has('s')).toBe(true)
     expect(share.searchParams.has('rev')).toBe(false)
   })

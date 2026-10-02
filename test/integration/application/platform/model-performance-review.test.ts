@@ -16,7 +16,10 @@ import { createServerContainer } from '@/infrastructure/config/server-container'
 import { ModelSourceHealth } from '@/application/platform/use-cases/catalog/model-source-health'
 import { createModelSourceHealthRoute } from '@/infrastructure/http/routes/model-source-health-api'
 import { IngestionQueries } from '@/application/platform/use-cases/catalog/ingestion-queries'
-import { createProjectHttpFixture } from '../../../support/project-http'
+import { createProjectHttpFixture, HTTP_INPUT } from '../../../support/project-http'
+import { createPublicLinkApiRoutes } from '@/infrastructure/http/routes/public-link-api'
+import type { SaveResultDto } from '@/application/platform/dtos/projects'
+import { DrizzleRunRepository } from '@/infrastructure/db/repositories/run-repository'
 import { USER_ID, ORG_ID, SECOND_ORG_ID } from '../../../support/platform-db'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { canonicalJson } from '@/application/mappers/canonical-json'
@@ -1292,6 +1295,88 @@ describe('성능 후보의 명시적 검토·원자 발행·철회', () => {
       source: { scope },
       models: [{ modelAliasId: alias.id, scores: payload.scores }],
     })
+    const project = await f.project()
+    const scenarioInput = {
+      ...HTTP_INPUT,
+      schemaVersion: 6,
+      releaseId: origin.modelMappingReleaseId!,
+      references: {
+        publicReleaseId: origin.modelMappingReleaseId!,
+        contractReleaseId: null,
+        contractPolicy: 'public_only',
+        valuationDate: '2026-10-02',
+        exchangeRateRevisionId: null,
+        throughputSelections: [],
+        modelPerformanceSelections: [
+          {
+            modelId: origin.modelId!,
+            modelRevisionId: origin.modelRevisionId!,
+            snapshotId: published.snapshotId,
+            snapshotHash: published.contentHash,
+            metricIds: ['artificial_analysis_intelligence_index'],
+          },
+        ],
+      },
+    }
+    const savedResponse = await f.call(
+      'D8',
+      `/api/projects/${project.id}/scenarios`,
+      { projectId: project.id },
+      'POST',
+      { name: '내부 성능 근거', input: scenarioInput },
+    )
+    expect(savedResponse.status).toBe(201)
+    const saved = savedResponse.body as SaveResultDto
+    const runs = await new DrizzleRunRepository(f.database.db).listByRevision(
+      ORG_ID,
+      saved.revision.id,
+    )
+    expect(runs[0]?.resultDocument).toMatchObject({
+      version: 2,
+      decisionEvidence: {
+        modelPerformance: [
+          {
+            scope,
+            sourceModel: '성능 시험 모델',
+            scores: payload.scores.map((score) => ({ ...score, low: null, high: null })),
+          },
+        ],
+      },
+    })
+    const sharing = createPublicLinkApiRoutes({
+      ...f.deps,
+      tokens: { randomToken: async () => 'P'.repeat(43) },
+    })
+    const sharePath = `/api/scenario-revisions/${saved.revision.id}/public-links`
+    expect(
+      (
+        await callRoute(sharing.G2, f.request(sharePath, 'POST', { acknowledged: true }), {
+          revisionId: saved.revision.id,
+        })
+      ).status,
+    ).toBe(403)
+    // 발급 검사를 우회한 과거 링크도 조회와 두 파일 경로에서 내부 근거를 노출하지 않는다.
+    const token = 'Q'.repeat(43)
+    await f.database.client.query(
+      'insert into public_links (id,organization_id,revision_id,token_hash,created_by) values ($1,$2,$3,$4,$5)',
+      [randomUUID(), ORG_ID, saved.revision.id, await new Sha256Hasher().sha256Hex(token), USER_ID],
+    )
+    const publicRequest = (path: string) =>
+      new Request('https://example.test' + path, { headers: { 'X-Share-Token': token } })
+    expect((await callRoute(sharing.G5, publicRequest('/api/shared-revision'))).status).toBe(403)
+    for (const format of ['json', 'csv'])
+      expect(
+        (await callRoute(sharing.G6, publicRequest(`/api/shared-revision/export?format=${format}`)))
+          .status,
+      ).toBe(403)
+    await expect(
+      f.deps.unitOfWork.run((tx) =>
+        tx.modelPerformanceSnapshots!.getSnapshot(published.snapshotId, {
+          organizationId: SECOND_ORG_ID,
+          actorUserId: USER_ID,
+        }),
+      ),
+    ).rejects.toMatchObject({ code: 'MODEL_PERFORMANCE_SNAPSHOT_NOT_FOUND' })
     const reading = createModelPerformanceReadRoutes({ ...f.deps, review: service() }),
       snapshotPath = `/api/model-performance/snapshots/${published.snapshotId}`,
       snapshotParams = { snapshotId: published.snapshotId }
@@ -1376,5 +1461,20 @@ describe('성능 후보의 명시적 검토·원자 발행·철회', () => {
         )
       ).rows,
     ).toEqual([])
+    const readInternal = () =>
+      f.deps.unitOfWork.run((tx) =>
+        tx.modelPerformanceSnapshots!.getSnapshot(published.snapshotId, {
+          organizationId: ORG_ID,
+          actorUserId: USER_ID,
+        }),
+      )
+    await expect(readInternal()).resolves.toMatchObject({ snapshotId: published.snapshotId })
+    await f.database.client.query(
+      'update users set deleted_at=now(),email=null,display_name=null where id=$1',
+      [USER_ID],
+    )
+    await expect(readInternal()).rejects.toMatchObject({
+      code: 'MODEL_PERFORMANCE_SNAPSHOT_NOT_FOUND',
+    })
   })
 })

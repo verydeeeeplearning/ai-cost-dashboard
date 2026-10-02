@@ -29,6 +29,7 @@ describe('저장한 보고서', () => {
       <StoredReport report={{ ...f.storedReport, resultDocument: document }} onPrint={vi.fn()} />,
     )
     expect(screen.getByText(/저장한 결과로 만든 보고서다/)).toBeInTheDocument()
+    expect(screen.getByText('당시 성능 근거 미보존')).toBeInTheDocument()
     expect(screen.getAllByText(/987,654/).length).toBeGreaterThan(0)
     expect(screen.queryByRole('button', { name: /근거/ })).not.toBeInTheDocument()
     for (const name of ['결론', '핵심 지표', '기간별 비용', '업무별 선택', '확인이 필요한 가정'])

@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from 'react'
 import type { ReportDto } from '@/application/dtos/report'
+import type { ResultModelPerformanceDto } from '@/application/dtos/result-document'
 import { COPY } from '@/presentation/copy'
 import { periodSpanLabel } from '@/presentation/view-models/format'
 import {
@@ -172,6 +173,7 @@ export function ReportView({ report, onShowEvidence }: ReportViewProps) {
       <ReportSection id="report-basis">
         <ItemList items={reportBasis(report)} className={styles.basis} onShowEvidence={undefined} />
         <HardwareSources entries={hardware} />
+        <PerformanceSources rows={report.decisionEvidence?.modelPerformance} />
       </ReportSection>
 
       <ReportSection id="report-issues">
@@ -196,6 +198,49 @@ export function ReportView({ report, onShowEvidence }: ReportViewProps) {
         <p className={styles.source}>{copy.source(overview.sourceNote)}</p>
       </footer>
     </article>
+  )
+}
+
+/** 저장한 성능 근거만 표시한다. 과거에 없는 지표를 최신 자료로 보충하지 않는다. */
+export function PerformanceSources({
+  rows,
+}: {
+  readonly rows: readonly ResultModelPerformanceDto[] | undefined
+}) {
+  return (
+    <div className={styles.hardware}>
+      <h3 className={styles.subheading}>채택한 모델 성능 근거</h3>
+      {rows === undefined ? (
+        <p>당시 성능 근거 미보존</p>
+      ) : rows.length === 0 ? (
+        <p>채택한 성능 근거가 없다.</p>
+      ) : (
+        <ul>
+          {rows.map((row) => (
+            <li key={`${row.modelId}:${row.snapshotId}`}>
+              <p>
+                <strong>{row.sourceModel}</strong> ·{' '}
+                {row.scope.kind === 'public' ? '공개 자료' : '조직 내부 자료'}
+              </p>
+              <p>
+                {row.scores
+                  .map(
+                    (score) =>
+                      `${row.metrics.find((metric) => metric.id === score.metric)?.name ?? score.metric}: ${score.value}${score.low === null ? '' : ` (${score.low}~${score.high})`}`,
+                  )
+                  .join(' · ')}
+              </p>
+              <p>
+                {row.source.citation} · {row.source.license} · 조회 {row.source.retrievedAt}
+              </p>
+              <p className={styles.source}>
+                고정 스냅숏 {row.snapshotId} · 모델 개정 {row.modelRevisionId}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   )
 }
 

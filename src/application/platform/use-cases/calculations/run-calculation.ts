@@ -87,6 +87,15 @@ export class RunCalculation {
           key = (
             await prepareScenario(input, {
               referenceData: scoped.referenceData,
+              modelPerformance: tx.modelPerformanceSnapshots,
+              ...(context.actor.kind === 'user'
+                ? {
+                    performanceContext: {
+                      organizationId: revision.organizationId,
+                      actorUserId: context.actor.userId,
+                    },
+                  }
+                : {}),
               hasher: this.dependencies.hasher,
               ...hardwareSourcesOf(this.dependencies),
             })
@@ -106,6 +115,11 @@ export class RunCalculation {
         const run = await new CalculateRevision({
           ...this.dependencies,
           ...scoped,
+          modelPerformance: tx.modelPerformanceSnapshots,
+          performanceContext: {
+            organizationId: revision.organizationId,
+            actorUserId: context.actor.userId,
+          },
         }).execute({
           id: this.dependencies.ids.next(),
           organizationId: revision.organizationId,

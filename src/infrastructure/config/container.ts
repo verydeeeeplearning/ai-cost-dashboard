@@ -114,6 +114,9 @@ export interface ContainerOptions {
   readonly catalogMode?: 'bundled' | 'http'
   /** http 방식의 조회 함수다. 지정하지 않으면 같은 출처의 fetch를 사용한다. */
   readonly fetchJson?: JsonFetcher
+  /** 현재 탭의 조직 문맥이다. 실제 권한은 HTTP reader가 요청마다 검사한다. */
+  readonly performanceContext?: () =>
+    { readonly organizationId: string; readonly actorUserId: string } | undefined
 }
 
 /**
@@ -153,7 +156,6 @@ export function createContainer(options: ContainerOptions = {}): Container {
     httpCurrent === null ? bundledBenchmarks : new HttpBenchmarkRepository(fetchJson, httpCurrent)
   const candidates = createBundledCandidateRepository()
   // 하드웨어 대안이 있는 시나리오만 벤치마크 스냅숏을 불러온다. 하드웨어 대안이 없으면, 스냅숏을 조회하지 않는다.
-  const dependencies = { referenceData, hasher: new Sha256Hasher(), benchmarks, candidates }
   const bundledPrices = createBundledGpuPriceRepository()
   // HTTP 배포는 공개 발행 릴리스의 GPU 시간 가격으로 만든 가격 목록(K5)도 읽는다(2D 7-3).
   const prices =
@@ -164,6 +166,14 @@ export function createContainer(options: ContainerOptions = {}): Container {
   const httpPerformance =
     httpCurrent === null ? null : new HttpModelPerformanceRepository(fetchJson, httpCurrent)
   const performance = httpPerformance ?? bundledPerformance
+  const dependencies = {
+    referenceData,
+    hasher: new Sha256Hasher(),
+    benchmarks,
+    candidates,
+    modelPerformance: performance,
+    performanceContext: options.performanceContext,
+  }
   const bundledCurrent = new BundledCurrentData(bundledReleases, new BundledCompanionData())
   const scenarios = new LocalStorageScenarioRepository(
     options.storage ?? (() => globalThis.localStorage),
@@ -234,7 +244,7 @@ export function createContainer(options: ContainerOptions = {}): Container {
       },
     }),
     applyHardwareOption: new ApplyHardwareOption({ ...dependencies, prices }),
-    shareStateCodec: new UrlShareStateCodec(),
+    shareStateCodec: new UrlShareStateCodec(performance),
     scenarioRepository: scenarios,
   })
 }

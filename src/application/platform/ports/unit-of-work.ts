@@ -1,4 +1,5 @@
 import type { ActualsRepository } from './actuals'
+import type { ModelPerformanceRepository } from '@/application/ports/model-performance-repository'
 import type { ModelPerformancePublicationStore } from './model-performance-publications'
 import type { ModelSourceHealthReader } from './model-source-health'
 import type { AuditLog, AuditReader } from './audit-log'
@@ -54,6 +55,7 @@ export interface IdentityTransactionalPorts extends TransactionalPorts {
 export interface ProjectTransactionalPorts extends IdentityTransactionalPorts {
   readonly referenceData: ReferenceDataRepository
   readonly catalogMetadata: CatalogMetadataReader
+  readonly modelPerformanceSnapshots?: ModelPerformanceRepository
   /**
    * 형식 5의 공개·계약 참조를 해석하고, 해석한 범위의 기준정보를 읽는다(2C 단계 3). 없으면(시험용 가짜 저장소) 공개
    * 기준정보만 사용한다.

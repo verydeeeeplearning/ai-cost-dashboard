@@ -33,6 +33,7 @@ import { DrizzleFxPolicyStore } from './repositories/fx-policy-store'
 import { DrizzleBillingRepository } from './repositories/billing-repository'
 import { DrizzleBillingConnectionRepository } from './repositories/billing-connection-repository'
 import { DrizzleActualsRepository } from './repositories/actuals-repository'
+import { PublishedModelPerformanceRepository } from '@/infrastructure/reference-data/published-model-performance-repository'
 
 /** 한 업무의 조직 변경, 감사 기록, 멱등 완료를 같은 DB 트랜잭션에 묶는다. */
 export class DrizzleUnitOfWork implements UnitOfWork<BillingTransactionalPorts> {
@@ -46,6 +47,11 @@ export class DrizzleUnitOfWork implements UnitOfWork<BillingTransactionalPorts> 
         users: new DrizzleUserRepository(db, true),
         referenceData: new DbReferenceDataRepository(db),
         catalogMetadata: new DbCatalogMetadata(db),
+        modelPerformanceSnapshots: new PublishedModelPerformanceRepository(
+          new DrizzleModelPerformancePublicationStore(db),
+          new DrizzleMembershipRepository(db),
+          new DrizzleUserRepository(db),
+        ),
         releaseReferences: new DbReleaseReferences(db),
         organizations: new DrizzleOrganizationRepository(db, true),
         memberships: new DrizzleMembershipRepository(db),

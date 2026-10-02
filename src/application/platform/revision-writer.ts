@@ -41,7 +41,7 @@ export interface RevisionReferenceScope {
 
 type ReferencePorts = Pick<
   ProjectTransactionalPorts,
-  'referenceData' | 'catalogMetadata' | 'releaseReferences'
+  'referenceData' | 'catalogMetadata' | 'releaseReferences' | 'modelPerformanceSnapshots'
 >
 
 export interface PreparedRevisionInput {
@@ -127,7 +127,12 @@ export class RevisionWriter {
             },
             tx.releaseReferences,
           )
-    await this.validate(normalized, scopedReferenceData(tx, references).referenceData)
+    await this.validate(
+      normalized,
+      scopedReferenceData(tx, references).referenceData,
+      tx.modelPerformanceSnapshots,
+      scope,
+    )
     return {
       ...metadata,
       input: normalized,
@@ -146,11 +151,22 @@ export class RevisionWriter {
   private async validate(
     input: ScenarioInput,
     referenceData: ProjectTransactionalPorts['referenceData'],
+    modelPerformance?: ProjectTransactionalPorts['modelPerformanceSnapshots'],
+    scope?: RevisionReferenceScope | null,
   ): Promise<void> {
     try {
       await prepareScenario(input, {
         referenceData,
         hasher: this.dependencies.hasher,
+        modelPerformance,
+        ...(scope?.actorUserId == null
+          ? {}
+          : {
+              performanceContext: {
+                organizationId: scope.organizationId,
+                actorUserId: scope.actorUserId,
+              },
+            }),
         ...hardwareSourcesOf(this.dependencies),
       })
     } catch (error) {
@@ -207,6 +223,8 @@ export class RevisionWriter {
     }
     const run = await new CalculateRevision({
       ...scopedReferenceData(tx, prepared.references),
+      modelPerformance: tx.modelPerformanceSnapshots,
+      performanceContext: { organizationId: scenario.organizationId, actorUserId: userId },
       hasher: this.dependencies.hasher,
       timer: this.dependencies.timer,
       commitSha: this.dependencies.commitSha,

@@ -6,6 +6,9 @@ import { PlatformError } from '@/application/platform/platform-errors'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { priceRevisionSchema } from '@/infrastructure/reference-data/price-selection-schema'
 import { experimentsSchema, scenarioInputSchema } from './scenario-schema'
+import { MODEL_PERFORMANCE_METRIC_IDS } from '@/application/reference-data/model-performance-snapshot'
+import { modelPerformanceScoreIssues } from '@/domain/platform/benchmarks/model-performance-score'
+import { canonicalJson } from '@/application/mappers/canonical-json'
 
 const text = z.string()
 const decimal = text.refine((value) => {
@@ -127,7 +130,54 @@ const decisionEvidence = z.strictObject({
     }),
   ),
   adoptedImprovements: experimentsSchema.nullable(),
-  modelPerformance: z.array(z.never()),
+  modelPerformance: z.array(
+    z.strictObject({
+      modelId: text,
+      modelRevisionId: z.uuid(),
+      snapshotId: text,
+      snapshotHash: text.regex(/^[a-f0-9]{64}$/),
+      scope: z.discriminatedUnion('kind', [
+        z.strictObject({ kind: z.literal('public') }),
+        z.strictObject({ kind: z.literal('organization'), organizationId: z.uuid() }),
+      ]),
+      source: z.strictObject({
+        name: text,
+        title: text,
+        url: text,
+        license: text,
+        licenseUrl: text,
+        citation: text,
+        retrievedAt: text,
+        key: text.optional(),
+        sourceId: z.uuid().optional(),
+        scope: z
+          .discriminatedUnion('kind', [
+            z.strictObject({ kind: z.literal('public') }),
+            z.strictObject({ kind: z.literal('organization'), organizationId: z.uuid() }),
+          ])
+          .optional(),
+        parserVersion: text.optional(),
+        rawHash: text.optional(),
+      }),
+      sourceModel: text,
+      metrics: z.array(
+        z.strictObject({
+          id: z.enum(MODEL_PERFORMANCE_METRIC_IDS),
+          name: text,
+          kind: z.enum(['index', 'accuracy']),
+        }),
+      ),
+      scores: z.array(
+        z.strictObject({
+          metric: text,
+          value: decimal,
+          low: decimal.nullable(),
+          high: decimal.nullable(),
+          conditions: z.record(text, text).nullable(),
+        }),
+      ),
+    }),
+  ),
 })
 const hardware = z.strictObject({
   optionId: text,
@@ -322,6 +372,40 @@ export function parseResultDocument(raw: unknown): ResultDocumentDto {
   )
     throw new PlatformError('INTEGRITY_VIOLATION', '저장 결과의 입력·엔진·형식이 다르다.')
   if (document.version === 2) {
+    const performance = document.scenario.references?.modelPerformanceSelections ?? []
+    if (
+      performance.length !== document.decisionEvidence.modelPerformance.length ||
+      document.decisionEvidence.modelPerformance.some((row) => {
+        const ref = performance.find(
+          (item) => item.modelId === row.modelId && item.snapshotId === row.snapshotId,
+        )
+        return (
+          ref === undefined ||
+          ref.modelRevisionId !== row.modelRevisionId ||
+          ref.snapshotHash !== row.snapshotHash ||
+          canonicalJson(row.scope) !== canonicalJson(row.source.scope) ||
+          row.scores.length !== ref.metricIds.length ||
+          row.metrics.length !== ref.metricIds.length ||
+          new Set(row.metrics.map((metric) => metric.id)).size !== row.metrics.length ||
+          modelPerformanceScoreIssues(
+            row.scores.map((score) => ({
+              metric: score.metric,
+              value: score.value,
+              ...(score.low === null ? {} : { low: score.low }),
+              ...(score.high === null ? {} : { high: score.high }),
+            })),
+            new Map(row.metrics.map((metric) => [metric.id, metric.kind])),
+          ).length > 0 ||
+          new Set(row.scores.map((score) => score.metric)).size !== row.scores.length ||
+          ref.metricIds.some(
+            (id) =>
+              !row.scores.some((score) => score.metric === id) ||
+              !row.metrics.some((metric) => metric.id === id),
+          )
+        )
+      })
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION', '저장 성능 근거와 입력 참조가 다르다.')
     const bindings = new Map(document.scenario.apiOptions?.map((row) => [row.id, row]))
     const branches = new Map(
       document.decisionEvidence.processingBranches.map((row) => [

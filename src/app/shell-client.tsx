@@ -10,19 +10,9 @@ import { ContextBar, type ContextBarServices } from '@/presentation/components/c
 import { NavRail } from '@/presentation/components/nav-rail'
 import type { ScenarioLibraryServices } from '@/presentation/components/scenario-library'
 import { useScenarioStore } from '@/presentation/state/scenario-store'
-import { buildShareUrl, container, screenQuery } from './app-services'
+import { buildShareUrl, container, screenQuery, currentOrganizationId } from './app-services'
 import { fxOptionsLoader } from './fx-options'
 import { browserSessionToken } from './saved-scenario-services'
-
-const CURRENT_ORGANIZATION = 'ai-cost-dashboard:current-organization'
-
-function currentOrganizationId(): string | null {
-  try {
-    return localStorage.getItem(CURRENT_ORGANIZATION)
-  } catch {
-    return null
-  }
-}
 
 const baseServices: Omit<ContextBarServices, 'exchangeRates'> = {
   calculateScenario: (input: ScenarioInput) => container.calculateScenario.execute(input),

@@ -12,6 +12,11 @@ import {
   loadBundledModelPerformanceDocument,
 } from './bundled-benchmarks'
 import { parseModelPerformanceSnapshot } from './json-model-performance-repository'
+import type {
+  MembershipRepository,
+  UserRepository,
+} from '@/application/platform/ports/repositories'
+import { authorize } from '@/domain/platform/access/authorize'
 
 /** 불변 내용과 발행 때 보존한 조회 근거로 JSON 원문을 복원한다. 가변 철회 상태는 별도로 조회한다. */
 export function modelPerformanceDocumentOf(publication: ModelPerformancePublication) {
@@ -41,7 +46,11 @@ export function modelPerformanceDocumentOf(publication: ModelPerformancePublicat
 
 /** 공개 성능의 서버 reader다. 현재 없음은 유지하고, 최초 공개 Epoch 출처의 현재 포인터를 사용한다. */
 export class PublishedModelPerformanceRepository implements ModelPerformanceRepository {
-  constructor(private readonly publications: ModelPerformancePublicationStore) {}
+  constructor(
+    private readonly publications: ModelPerformancePublicationStore,
+    private readonly memberships?: MembershipRepository,
+    private readonly users?: UserRepository,
+  ) {}
 
   async currentSnapshotId(): Promise<string | null> {
     const first = (await this.publications.currentHeads({ kind: 'public' })).find(
@@ -52,7 +61,10 @@ export class PublishedModelPerformanceRepository implements ModelPerformanceRepo
     return first.snapshotId
   }
 
-  async getSnapshot(snapshotId?: string) {
+  async getSnapshot(
+    snapshotId?: string,
+    context?: { readonly organizationId: string; readonly actorUserId: string },
+  ) {
     const id = snapshotId ?? (await this.currentSnapshotId())
     if (id === null)
       throw new ApplicationError(
@@ -61,11 +73,35 @@ export class PublishedModelPerformanceRepository implements ModelPerformanceRepo
       )
     const found = await this.publications.locate(id)
     if (found !== null) {
-      if (found.scope.kind !== 'public')
-        throw new ApplicationError(
-          'MODEL_PERFORMANCE_SNAPSHOT_NOT_FOUND',
-          '공개 성능 스냅숏이 없다.',
+      if (found.scope.kind === 'organization') {
+        const organizationId = found.scope.organizationId
+        const membership =
+          context?.organizationId.toLowerCase() === organizationId.toLowerCase()
+            ? await this.memberships?.findActive(organizationId, context.actorUserId)
+            : null
+        const user = context === undefined ? null : await this.users?.findById(context.actorUserId)
+        if (
+          membership == null ||
+          user == null ||
+          user.deletedAt !== null ||
+          context === undefined ||
+          !authorize(
+            {
+              kind: 'user',
+              userId: context.actorUserId,
+              verifiedEmail: null,
+              memberships: [{ organizationId, roles: membership.roles }],
+              platformRoles: [],
+            },
+            'project.read',
+            found.scope,
+          ).allowed
         )
+          throw new ApplicationError(
+            'MODEL_PERFORMANCE_SNAPSHOT_NOT_FOUND',
+            '성능 자료가 없거나 현재 권한으로 읽을 수 없다.',
+          )
+      }
       const publication = await this.publications.find(found.scope, found.publicationId)
       if (publication === null)
         throw new ApplicationError('REFERENCE_DATA_INVALID', '고정한 성능 발행이 없다.')

@@ -208,7 +208,7 @@ export function toResultDecisionEvidence(
     ),
     adoptedImprovements:
       normalizeStoredScenarioInput(prepared.model.input).adoptedImprovements ?? null,
-    modelPerformance: [],
+    modelPerformance: prepared.modelPerformance ?? [],
   }
 }
 

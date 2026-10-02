@@ -71,7 +71,7 @@ interface ContextBarProps {
   /** 견적 방식을 바꾼 시나리오를 저장소에 기록한다. 없으면 견적 방식을 바꿀 수 없다. */
   readonly onScenarioChange?: (scenario: ScenarioInput) => void
   /** 시나리오와 보기 상태를 복원하는 공유 링크를 만든다. 만들 수 없으면 예외를 던진다. */
-  readonly buildShareUrl: (scenario: ScenarioInput, view: ScenarioView) => string
+  readonly buildShareUrl: (scenario: ScenarioInput, view: ScenarioView) => string | Promise<string>
   readonly download?: (file: ExportedFile) => void
   /** 저장한 시나리오를 다루는 기능이다. 없으면 시나리오 저장·불러오기 버튼을 표시하지 않는다. */
   readonly library?: ScenarioLibraryConnection
@@ -610,7 +610,7 @@ interface BarActionsProps {
   /** 현재 시나리오다. 없으면 공유 링크와 CSV 내보내기를 표시하지 않는다. */
   readonly ready: ReadyScenario | undefined
   readonly services: ContextBarServices
-  readonly buildShareUrl: (scenario: ScenarioInput, view: ScenarioView) => string
+  readonly buildShareUrl: (scenario: ScenarioInput, view: ScenarioView) => string | Promise<string>
   readonly download: (file: ExportedFile) => void
   readonly library: ScenarioLibraryConnection | undefined
   /** 작업 알림이다. 견적 방식 칸의 전환 실패 알림도 같은 영역에 표시한다. */
@@ -643,14 +643,16 @@ function BarActions({
   const share = async (scenario: ScenarioInput, view: ScenarioView) => {
     let url: string
     try {
-      url = buildShareUrl(scenario, view)
+      url = await buildShareUrl(scenario, view)
     } catch (error) {
       setShareUrl(undefined)
       // 하드웨어 대안을 여러 개 추가하면, 주소가 길어진다. 저장한 시나리오는 주소 대신 저장소의 ID로 공유한다.
       setMessage(
         error instanceof ApplicationError && error.code === 'SHARE_STATE_TOO_LONG'
           ? copy.shareTooLong
-          : copy.shareFailed,
+          : error instanceof ApplicationError
+            ? error.message
+            : copy.shareFailed,
       )
       return
     }

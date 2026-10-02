@@ -297,6 +297,22 @@ describe('ContextBar', () => {
     expect(screen.queryByRole('textbox', { name: '공유 링크' })).not.toBeInTheDocument()
   })
 
+  it('내부 근거의 공개 차단 사유를 주소 길이 안내로 바꾸지 않는다', async () => {
+    renderBar(ready(), {
+      buildShareUrl: async () => {
+        throw new ApplicationError(
+          'SHARE_STATE_PRIVATE_REFERENCE_BLOCKED',
+          '내부 성능 근거는 공개 주소로 공유할 수 없다.',
+        )
+      },
+    })
+    await userEvent.click(screen.getByRole('button', { name: '공유 링크 만들기' }))
+    expect(screen.getByRole('status', { name: '작업 상태' })).toHaveTextContent(
+      '내부 성능 근거는 공개 주소로 공유할 수 없다.',
+    )
+    expect(screen.queryByRole('textbox', { name: '공유 링크' })).not.toBeInTheDocument()
+  })
+
   it('작업 알림은 막대 아래 화면을 가리므로 8초 동안 표시한 뒤 지운다', () => {
     vi.useFakeTimers()
     try {

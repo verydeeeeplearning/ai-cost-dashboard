@@ -16,7 +16,26 @@ import {
 export const container = createContainer({
   // 공개 빌드의 기준정보 방식이다. 설정하지 않으면 앱에 포함한 번들을 사용한다(2C 단계 3).
   catalogMode: process.env.NEXT_PUBLIC_CATALOG_MODE === 'http' ? 'http' : 'bundled',
+  performanceContext: () => {
+    const organizationId = currentOrganizationId()
+    const actorUserId =
+      typeof window === 'undefined'
+        ? undefined
+        : (window as unknown as { Clerk?: { user?: { id: string } } }).Clerk?.user?.id
+    return organizationId === null || actorUserId === undefined
+      ? undefined
+      : { organizationId, actorUserId }
+  },
 })
+
+/** 다른 조직으로 전환하면 다음 계산에서 새 문맥을 읽는다. 권한 증명으로 사용하지 않는다. */
+export function currentOrganizationId(): string | null {
+  try {
+    return localStorage.getItem('ai-cost-dashboard:current-organization')
+  } catch {
+    return null
+  }
+}
 
 /** 주소의 시나리오 상태 파라미터 이름이다. */
 export const SCENARIO_PARAM = 's'
@@ -44,7 +63,7 @@ export async function loadInitialScenario(
   const example = new URLSearchParams(search).get('example') === '1'
   if (encoded !== null) {
     try {
-      const { scenario, viewMode } = container.shareStateCodec.decode(encoded)
+      const { scenario, viewMode } = await container.shareStateCodec.decodePublic(encoded)
       return {
         status: 'ready',
         scenario,
@@ -86,9 +105,18 @@ export function encodeShareState(scenario: ScenarioInput, view: ScenarioView = {
 }
 
 /** 현재 화면 상태를 복원하는 공유 링크를 만든다. 화면별 상태 파라미터(예를 들어 hw)는 현재 주소의 값을 복사한다. */
-export function buildShareUrl(scenario: ScenarioInput, view: ScenarioView = {}): string {
+export async function buildShareUrl(
+  scenario: ScenarioInput,
+  view: ScenarioView = {},
+): Promise<string> {
   const url = new URL(window.location.href)
-  const params = new URLSearchParams({ [SCENARIO_PARAM]: encodeShareState(scenario, view) })
+  const params = new URLSearchParams({
+    [SCENARIO_PARAM]: await container.shareStateCodec.encodePublic({
+      version: SHARE_STATE_VERSION,
+      scenario,
+      ...(view.viewMode === undefined ? {} : { viewMode: view.viewMode }),
+    }),
+  })
   if (view.example) params.set('example', '1')
   for (const name of SCREEN_STATE_PARAMS) {
     const value = url.searchParams.get(name)

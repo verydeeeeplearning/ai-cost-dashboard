@@ -1,6 +1,11 @@
 import type { CostValueDto, EvidenceDto, KnownIssueDto } from '@/application/dtos/common'
 import type { PriceRevision } from '@/domain/platform/catalog/price-revision'
 import type { ExperimentSettingsInput } from '@/application/dtos/scenario-input'
+import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
+import type {
+  ModelPerformanceMetric,
+  ModelPerformanceSource,
+} from '@/application/reference-data/model-performance-snapshot'
 import type {
   DecisionConditionDto,
   DecisionQuestionTypeDto,
@@ -34,6 +39,25 @@ export interface ResultPriceApplicationDto {
   readonly costStatus: CostValueDto['status']
 }
 
+/** 채택할 때 확인한 고정 성능 근거다. 현재 포인터를 다시 읽지 않는다. */
+export interface ResultModelPerformanceDto {
+  readonly modelId: string
+  readonly modelRevisionId: string
+  readonly snapshotId: string
+  readonly snapshotHash: string
+  readonly scope: ReferenceScope
+  readonly source: Omit<ModelPerformanceSource, 'current' | 'withdrawal'>
+  readonly sourceModel: string
+  readonly scores: readonly {
+    readonly metric: string
+    readonly value: string
+    readonly low: string | null
+    readonly high: string | null
+    readonly conditions: Readonly<Record<string, string>> | null
+  }[]
+  readonly metrics: readonly ModelPerformanceMetric[]
+}
+
 export interface ResultDecisionEvidenceDto {
   readonly apiOptions: readonly {
     readonly optionId: string
@@ -52,8 +76,7 @@ export interface ResultDecisionEvidenceDto {
     readonly monthlyOutputTokens: string
   }[]
   readonly adoptedImprovements: ExperimentSettingsInput | null
-  /** 고정 성능 근거의 검증은 DW4-5에서 연결한다. 현재 새 쓰기는 거부한다. */
-  readonly modelPerformance: readonly never[]
+  readonly modelPerformance: readonly ResultModelPerformanceDto[]
 }
 
 /** 금액과 통화다. 금액은 자릿수를 잃지 않도록 10진 문자열로 기록한다. */

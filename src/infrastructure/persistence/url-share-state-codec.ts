@@ -1,5 +1,7 @@
 import { z } from 'zod'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
+import type { ModelPerformanceRepository } from '@/application/ports/model-performance-repository'
+import { loadModelPerformanceReferences } from '@/application/scenario/model-performance-references'
 import { ApplicationError, type FieldIssue } from '@/application/errors'
 import {
   SHARE_STATE_VERSION,
@@ -31,16 +33,47 @@ const shareStateSchema = z.strictObject({
  * 해석할 수 없는 문자열은 기본값으로 대체하지 않고 오류로 거부한다.
  */
 export class UrlShareStateCodec implements ShareStateCodec {
+  constructor(private readonly modelPerformance?: ModelPerformanceRepository) {}
+
+  async encodePublic(state: ShareState): Promise<string> {
+    this.validate(state, true)
+    await loadModelPerformanceReferences(
+      state.scenario,
+      { modelPerformance: this.modelPerformance },
+      undefined,
+      true,
+    )
+    return this.serialize(state)
+  }
+
+  async decodePublic(text: string): Promise<ShareState> {
+    const state = this.read(text, true)
+    await loadModelPerformanceReferences(
+      state.scenario,
+      { modelPerformance: this.modelPerformance },
+      undefined,
+      true,
+    )
+    return state
+  }
   /**
    * 다시 해석할 수 없는 상태는 공유 문자열로 만들지 않고 SHARE_STATE_INVALID 오류로 거부한다. 또한 공유 문자열이
    * 길이 한도를 넘으면, 해석할 수 없는 주소를 만들지 않도록 SHARE_STATE_TOO_LONG 오류로 거부한다.
    */
   encode(state: ShareState): string {
+    this.validate(state)
+    return this.serialize(state)
+  }
+
+  private validate(state: ShareState, verified = false): void {
     const parsed = shareStateSchema.safeParse(state)
     if (!parsed.success) {
       throw invalid(issuesOf(parsed.error))
     }
-    rejectContract(parsed.data.scenario)
+    rejectPrivateReference(parsed.data.scenario, verified)
+  }
+
+  private serialize(state: ShareState): string {
     const encoded = toBase64Url(JSON.stringify(state))
     if (encoded.length > MAX_ENCODED_LENGTH) {
       throw new ApplicationError(
@@ -52,6 +85,10 @@ export class UrlShareStateCodec implements ShareStateCodec {
   }
 
   decode(text: string): ShareState {
+    return this.read(text)
+  }
+
+  private read(text: string, verified = false): ShareState {
     const json = parseJson(text)
     if (versionMismatch(json)) {
       throw new ApplicationError(
@@ -64,17 +101,25 @@ export class UrlShareStateCodec implements ShareStateCodec {
       throw invalid(issuesOf(parsed.error))
     }
     const { version, scenario, viewMode } = parsed.data
-    rejectContract(scenario)
+    rejectPrivateReference(scenario, verified)
     return { version, scenario, ...(viewMode === undefined ? {} : { viewMode }) }
   }
 }
 
 /** 조직 계약 가격을 포함한 입력은 공개 주소로 공유하지 않는다(D9). 조직 안의 보고서와 보호 파일만 허용한다. */
-function rejectContract(scenario: ScenarioInput): void {
+function rejectPrivateReference(scenario: ScenarioInput, verified: boolean): void {
   if (scenario.references?.contractReleaseId != null)
     throw new ApplicationError(
       'SHARE_STATE_CONTRACT_BLOCKED',
       '조직 계약 가격을 포함한 입력은 공유 링크로 만들 수 없다.',
+    )
+  if (
+    scenario.references?.exchangeRate?.provider === 'organization' ||
+    (!verified && (scenario.references?.modelPerformanceSelections?.length ?? 0) > 0)
+  )
+    throw new ApplicationError(
+      'SHARE_STATE_PRIVATE_REFERENCE_BLOCKED',
+      '범위를 확인하지 않은 내부 근거는 공개 주소로 공유할 수 없다.',
     )
 }
 

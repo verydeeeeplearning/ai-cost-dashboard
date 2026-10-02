@@ -12,6 +12,11 @@ import { toEvidenceDto } from '@/application/mappers/domain-dto'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { moneyDisplayOf, type MoneyDisplay } from '@/application/mappers/money-display'
 import type { Hasher } from '@/application/ports/hasher'
+import type {
+  ModelPerformanceRepository,
+  ModelPerformanceReadContext,
+} from '@/application/ports/model-performance-repository'
+import type { ResultModelPerformanceDto } from '@/application/dtos/result-document'
 import type { ReferenceDataRepository } from '@/application/ports/reference-data-repository'
 import type {
   ReferenceRelease,
@@ -25,6 +30,7 @@ import { loadHardwareReferences, type HardwareSources } from './hardware-referen
 import { buildScenarioModel, type ScenarioModel } from './scenario-model'
 import { normalizeScenarioBase } from './normalize-scenario-input'
 import { validateScenarioFields, validateSelections } from './scenario-validation'
+import { loadModelPerformanceReferences } from './model-performance-references'
 
 export { canonicalJson } from '@/application/mappers/canonical-json'
 export { normalizeDecimal } from './normalize-scenario-input'
@@ -33,6 +39,9 @@ export { normalizeDecimal } from './normalize-scenario-input'
 export interface ScenarioDependencies extends HardwareSources {
   readonly referenceData: ReferenceDataRepository
   readonly hasher: Hasher
+  readonly modelPerformance?: ModelPerformanceRepository
+  readonly performanceContext?:
+    ModelPerformanceReadContext | (() => ModelPerformanceReadContext | undefined)
 }
 
 export interface PreparedScenario {
@@ -41,6 +50,7 @@ export interface PreparedScenario {
   readonly record: CalculationRecordDto
   /** 결과 금액을 시나리오의 표시 통화로 바꾸는 매퍼다. 결과 DTO의 금액은 모두 이 매퍼로 만든다. */
   readonly display: MoneyDisplay
+  readonly modelPerformance?: readonly ResultModelPerformanceDto[]
   /** 표시 통화 환산이다. 표시 통화가 기준정보 통화와 같으면 없다. */
   readonly conversion?: CurrencyConversion
 }
@@ -71,15 +81,12 @@ export async function prepareScenario(
   dependencies: ScenarioDependencies,
   options: PrepareOptions = {},
 ): Promise<PreparedScenario> {
-  if (
-    Object.values(input.adoptedImprovements ?? {}).some((rule) => rule?.enabled === true) ||
-    (input.references?.modelPerformanceSelections?.length ?? 0) > 0
-  )
+  if (Object.values(input.adoptedImprovements ?? {}).some((rule) => rule?.enabled === true))
     rejectIssues([
       {
         path: 'schemaVersion',
         code: 'UNSUPPORTED_DECISION_SEMANTICS',
-        message: '구체 모델·채택 규칙·성능 근거의 계산과 접근 검증을 준비 중이다.',
+        message: '채택 규칙의 공통 계산을 준비 중이다.',
       },
     ])
   const release = scopeOf(
@@ -87,6 +94,7 @@ export async function prepareScenario(
     input.workloadSetId,
   )
   rejectIssues([...validateScenarioFields(input, release), ...(options.validate?.(release) ?? [])])
+  const modelPerformance = await loadModelPerformanceReferences(input, dependencies, release)
   const hardware = await loadHardwareReferences(input, dependencies)
   rejectIssues(hardware?.issues ?? [])
   const model = buildScenarioModel(input, release, {}, hardware?.references)
@@ -120,6 +128,7 @@ export async function prepareScenario(
     model,
     record: Object.freeze(record),
     display: moneyDisplayOf(conversion?.rate),
+    ...(modelPerformance.length === 0 ? {} : { modelPerformance }),
     ...(conversion === undefined ? {} : { conversion }),
   })
 }

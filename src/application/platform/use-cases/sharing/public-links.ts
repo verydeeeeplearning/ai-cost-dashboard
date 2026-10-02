@@ -29,6 +29,7 @@ import { requireRevision } from '../calculations/calculation-context'
 import { withProjectTransaction } from '../projects/project-context'
 import { projectUserRef } from '../projects/project-mappers'
 import { requireOrganization } from '../organizations/require-organization'
+import { loadModelPerformanceReferences } from '@/application/scenario/model-performance-references'
 
 type Uow = UnitOfWork<ProjectTransactionalPorts>
 interface IssueDependencies {
@@ -36,6 +37,26 @@ interface IssueDependencies {
   readonly ids: IdGenerator
   readonly hasher: Hasher
   readonly tokens: TokenGenerator
+}
+
+/** 발급 뒤에도 현재 발행 범위를 재검사한다. 내부 원문과 파생 점수는 공개 응답 전에 거부한다. */
+async function requirePublicReferences(tx: ProjectTransactionalPorts, raw: unknown): Promise<void> {
+  const input = raw as ScenarioInput
+  if (
+    input.references?.contractReleaseId != null ||
+    input.references?.exchangeRate?.provider === 'organization'
+  )
+    throw new PlatformError('PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN')
+  try {
+    await loadModelPerformanceReferences(
+      input,
+      { modelPerformance: tx.modelPerformanceSnapshots },
+      undefined,
+      true,
+    )
+  } catch {
+    throw new PlatformError('PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN')
+  }
 }
 export async function publicLinkDto(
   tx: ProjectTransactionalPorts,
@@ -79,19 +100,7 @@ export class IssuePublicLink {
     return withProjectTransaction(this.d.unitOfWork, transaction, context, true, async (tx) => {
       if (acknowledged !== true) throw new PlatformError('VALIDATION_FAILED')
       const { revision } = await requireRevision(tx, context, revisionId, 'public_link.issue', true)
-      // 조직 계약 가격(D9)이나 조직 수동 환율을 포함한 개정본은 공개 링크를 발급하지 않는다. 두 참조는 해당 조직만 조회할 수
-      // 있는 자료이기 때문이다. 조직 안의 보고서와 보호 파일은 허용한다.
-      const input = revision.input as {
-        readonly references?: {
-          readonly contractReleaseId: string | null
-          readonly exchangeRate?: { readonly provider: string }
-        }
-      }
-      if (
-        input.references?.contractReleaseId != null ||
-        input.references?.exchangeRate?.provider === 'organization'
-      )
-        throw new PlatformError('PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN')
+      await requirePublicReferences(tx, revision.input)
       const described = await tx.releaseReferences?.describe(revision.referenceReleaseId)
       if (described?.scope === 'organization')
         throw new PlatformError('PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN')
@@ -209,6 +218,7 @@ export class ViewSharedRevision {
         link.organizationId,
       ])
       if (!revision) throw new PlatformError('PUBLIC_LINK_NOT_FOUND')
+      await requirePublicReferences(tx, revision.input)
       const scenario = await tx.scenarios.findInOrganizations(revision.scenarioId, [
         link.organizationId,
       ])
@@ -216,6 +226,19 @@ export class ViewSharedRevision {
       const runs = await tx.runs.listByRevision(link.organizationId, revision.id)
       const run = runs.find((item) => item.status === 'completed') ?? runs[0]
       const release = await tx.referenceData.getRelease(revision.referenceReleaseId)
+      const described = await tx.releaseReferences?.describe(revision.referenceReleaseId)
+      if (
+        described?.scope === 'organization' ||
+        (await tx.catalogMetadata.get(revision.referenceReleaseId))?.scope !== 'public'
+      )
+        throw new PlatformError('PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN')
+      if (
+        run?.resultDocument?.version === 2 &&
+        run.resultDocument.decisionEvidence.modelPerformance.some(
+          (row) => row.scope.kind !== 'public',
+        )
+      )
+        throw new PlatformError('PRIVATE_REFERENCE_PUBLICATION_FORBIDDEN')
       const { scenarioRevisionId: _privateId, ...manifest } =
         (run?.manifest as CalculationManifest) ?? ({} as CalculationManifest)
       void _privateId
