@@ -21,7 +21,7 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
 
   async function seed(
     id: string,
-    variant: 'ids' | 'kind' | 'price' | 'fx' | null = null,
+    variant: 'ids' | 'kind' | 'price' | 'fx' | 'model-space' | 'model-raw-difference' | null = null,
     publication: { readonly linkEvidence?: boolean; readonly approvalId?: string } = {},
   ) {
     const item = (
@@ -38,6 +38,8 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
     const hasher = new Sha256Hasher()
     const hash = (value: unknown) => hasher.sha256Hex(canonicalJson(value))
     const fxId = randomUUID()
+    const modelRevisionId = randomUUID()
+    const modelVariant = variant === 'model-space' || variant === 'model-raw-difference'
     const { evidenceId } = await seedEvidence(f.database.client)
     const approved = await seedApprovedRevision(f.database.client)
     const fxPayload = { from: 'USD', to: 'KRW', rate: '1500', asOf: '2026-09-28', provider: 'ECB' }
@@ -59,6 +61,7 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
     const storedPrice = { ...price, contentHash: await hash(payload) }
     const priced = variant === 'price' || variant === 'fx'
     const actualIds = priced ? [price.id, ...(variant === 'fx' ? [fxId] : [])] : [item.revision_id]
+    if (modelVariant) actualIds.push(modelRevisionId)
     const document = {
       ...release,
       schemaVersion: 3,
@@ -113,7 +116,7 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
         ...catalog.models,
         {
           id: 'model-test',
-          name: 'Model test',
+          name: variant === 'model-space' ? 'Model test ' : 'Model test',
           company: 'provider-test',
           weights: 'closed',
           qualityTier: 'basic',
@@ -122,7 +125,8 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
       ],
     }
     const manifest = {
-      schemaVersion: 1,
+      schemaVersion: modelVariant ? 2 : 1,
+      ...(modelVariant ? { modelRevisionIds: [modelRevisionId], modelAliasIds: [] } : {}),
       releaseHash: await hash(document),
       catalogHash: await hash(models),
       referenceRevisionIds: actualIds,
@@ -131,6 +135,16 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
       source: 'publication',
     }
     await f.database.client.transaction(async (tx) => {
+      if (modelVariant) {
+        const modelPayload = { ...models.models.at(-1)!, name: 'Model test ' }
+        await tx.query(
+          `insert into reference_revisions
+          (id,scope,scope_key,kind,logical_key,payload_version,payload,content_hash,evidence_ids,created_by)
+          values ($1,'public','public','model','model:model-test',1,$2::jsonb,$3,$4::uuid[],$5)`,
+          [modelRevisionId, modelPayload, await hash(modelPayload), [evidenceId], USER_ID],
+        )
+        await linkEvidence(tx, modelRevisionId, [evidenceId])
+      }
       if (priced) {
         await tx.query(
           `insert into reference_revisions
@@ -186,9 +200,30 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
           "insert into catalog_release_items (release_id,revision_id,logical_key,scope_key) values ($1,$2,'fx:USD:KRW','public')",
           [id, fxId],
         )
+      if (modelVariant)
+        await tx.query(
+          "insert into catalog_release_items (release_id,revision_id,logical_key,scope_key) values ($1,$2,'model:model-test','public')",
+          [id, modelRevisionId],
+        )
     })
     return { document, models, manifest }
   }
+
+  it('같은 원문 모델 이름의 끝 공백은 무결성을 유지하고 화면 모델만 정규화한다', async () => {
+    const id = 'model-space-release'
+    const seeded = await seed(id, 'model-space')
+    const data = await new DbCatalogPublicationRepository(f.database.db).readData(id)
+    expect(data.modelCatalogDocument).toEqual(seeded.models)
+    const parsed = await new DbModelCatalogRepository(f.database.db).getCatalog(id)
+    expect(parsed.models.find((model) => model.id === 'model-test')?.name).toBe('Model test')
+  })
+
+  it('정규화한 이름이 같아도 모델 목록과 고정 모델 개정의 원문이 다르면 거부한다', async () => {
+    await seed('model-different-raw', 'model-raw-difference')
+    await expect(
+      new DbCatalogPublicationRepository(f.database.db).readData('model-different-raw'),
+    ).rejects.toMatchObject({ code: 'INTEGRITY_VIOLATION' })
+  })
 
   it('정상 발행은 가격 항목의 근거 연결과 같은 개정의 승인이 있어야 하고, 없으면 원문도 저장하지 않는다', async () => {
     // Arrange

@@ -49,4 +49,14 @@ Epoch의 270개 후보를 정확한 모델 개정에 대응하고 새 고정 대
 
 등록·발행·포인터·태그 결과를 확인한 뒤 이 절을 갱신한다. 검증할 대상은 최신 모델 조회·공개 Epoch 기본 선택·AA 조직 권한·새 출처의 일일 수집 설정·기존 GPU/환율·불변 과거 자료다. 운영 적용 후 코드 기록과 실제 데이터 전환의 식별자를 함께 보관한다.
 
+수집 저장 보완은 main `9a90437`과 운영 배포 `dpl_933vCA8gRYuF7sP1iw5UsnoDmXMK`의 READY·48초 빌드를 확인했다. 기존 0000~0020 기록을 유지했고 새 마이그레이션은 없다. 실제 수집 4개를 완료한 뒤 공개 모델 릴리스 `pub-20261003-17d90f159597`, `pub-20261003-0f3485d2ece7`을 발행해 generation 5까지 전환했다.
+
+전환 후 공개 API의 읽기 검증에서 모델 이름 3개 끝 공백 때문에 500 INTEGRITY_VIOLATION을 확인했다. 저장 원문과 모델 개정·원문 해시·manifest 참조·alias 해시는 모두 일치했지만, 표시용 catalog 파서의 trim 결과와 raw 모델 개정을 비교한 것이 원인이었다. 같은 리허설 DB에서 읽기 오류와 정확한 3개 name 차이를 재현했다. 원문이나 해시를 수정하지 않고, 검증된 raw 모델 정의끼리 비교하는 reader 보완을 진행한다.
+
+2026-10-03T01:58:10.520Z에 기존 포인터 `pub-20261001-c2d5b53fb1d4`로 기대 현재 값·generation·발행 권한을 확인해 임시 복구했고 generation은 6이다. 공개 현재 API의 200 복구를 확인했으며 새 발행과 기존 원문은 철회·삭제·변경하지 않았다. reader 보완·읽기/보안/회귀 검증·배포 후 같은 새 모델 릴리스를 재검증해 전환한다. 실제 이력은 `.data/dw-data-production-integrity.log`, `.data/dw-data-production-pointer-recovery.log`와 운영 state JSON에 기록한다.
+
+reader는 전체 원문 해시·schema 검사 후 raw catalog 모델과 raw 개정을 비교하도록 수정했다. 화면·계산에는 기존 parsed catalog를 사용하며 hash·scope·manifest 참조·alias·가격·환율 검사는 유지한다. 같은 원문 끝 공백의 RED 1개 실패를 재현했고, 같은 trim 결과라도 다른 raw 정의는 계속 거부한다. 관련 DB 3개 파일·36개, 타입·파일 lint와 gpt-6.1-sol 독립 검토 APPROVE를 확인했다. 수정한 코드로 로컬과 운영의 동일 712개 모델·개정 693개 릴리스 읽기를 모두 통과했으며 배포한 데이터나 해시는 수정하지 않았다. 추가 원본 시험은 `test/integration/db/catalog-publication-read.test.ts`다.
+
+reader 보완 소스에서도 품질 명령 11개를 모두 다시 통과했다. 498개 파일·5,184개와 일반 E2E 249개·플랫폼 E2E 45개·고정 HTTP 2개이며 문장 92.71%·분기 86.41%·함수 92.46%·줄 94.03%다. `.data/dw-data-reader-gate-*.log`, `.data/dw-data-reader-fixed.log`, `.data/dw-data-production-reader-fixed.log`에 보존한다.
+
 릴리스 태그 이름은 `decision-workflow-2026-10-03`을 사용한다. 이 태그는 이번 코드·데이터 운영 반영을 표시하며 보류한 실제 화면 낭독·인쇄·사용자 확인을 완료로 간주하지 않는다. 기존 phase2c/phase2d 태그는 이동하거나 재사용하지 않는다.

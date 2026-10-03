@@ -15,6 +15,7 @@ import { validateModelCatalogPrices } from '@/application/reference-data/validat
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { parseReferenceRelease } from '@/infrastructure/reference-data/json-reference-data-repository'
 import { JsonModelCatalogRepository } from '@/infrastructure/reference-data/json-model-catalog-repository'
+import type { CatalogDocument } from '@/infrastructure/reference-data/catalog-schema'
 import { catalogManifestSchema } from '@/infrastructure/reference-data/catalog-manifest-schema'
 import type { SqlExecutor } from '@/infrastructure/db/database-health'
 import { catalogActorIsActive, catalogScopeFilter, catalogScopeKey } from './catalog-scope'
@@ -214,7 +215,10 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
       const modelIds = new Set(manifest.modelRevisionIds)
       for (const id of modelIds) {
         const revision = row.revisions.find((item) => item.id === id)
-        const model = catalog.models.find((item) => item.id === revision?.payload.id)
+        // 전체 원문 해시와 스키마는 검사했다. trim한 표시 값 대신 고정한 원문 정의끼리 대조한다.
+        const model = (row.catalog as CatalogDocument).models.find(
+          (item) => item.id === revision?.payload.id,
+        )
         if (
           revision?.kind !== 'model' ||
           model === undefined ||
