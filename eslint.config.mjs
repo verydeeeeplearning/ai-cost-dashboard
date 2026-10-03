@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     rules: { 'react/no-danger': 'error' },
   },
   globalIgnores([
+    '.data/**',
     '.next/**',
     '.next-platform/**',
     '.playwright-cli/**',

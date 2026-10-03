@@ -1,5 +1,6 @@
 """등록한 HTML 가격표를 Scrapling으로 수집하는 서버 전용 함수다."""
 
+import gzip
 import hmac
 import ipaddress
 import json
@@ -10,6 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from curl_cffi import CurlError
 from scrapling.fetchers import Fetcher
 
 SOURCES = json.loads(
@@ -19,6 +21,7 @@ SOURCES = json.loads(
     ).read_text(encoding="utf-8")
 )
 REQUEST_MAX_BYTES = 512
+WIRE_MAX_BYTES = 4 * 1024 * 1024
 ALLOWED_HEADERS = {"content-type", "etag", "last-modified", "retry-after"}
 USER_AGENT = "AI-Cost-Dashboard/1.0 (+public-price-ingestion)"
 # 원문·내부 요청 정보를 라이브러리 로그에 기록하지 않는다.
@@ -96,7 +99,7 @@ def collect(payload, authorization, env, *, fetch=None):
         }
         # 실패 응답의 원문은 근거로 보관하지 않는다. 상태와 Retry-After만 기존 실행기에 전달한다.
         return page.status, headers, bytes(body) if 200 <= page.status < 300 else b""
-    except Exception:
+    except (CurlError, OSError, ValueError, RuntimeError):
         return error(
             413 if exceeded else 502,
             "SOURCE_RESPONSE_TOO_LARGE" if exceeded else "SOURCE_TRANSPORT_FAILED",
@@ -131,6 +134,14 @@ class handler(BaseHTTPRequestHandler):
         self.respond(*error(405, "METHOD_NOT_ALLOWED"))
 
     def respond(self, status, headers, body):
+        # Python 함수의 응답 크기를 줄이고, Next.js fetch가 해제한 원문을 기존 파서로 전달한다.
+        # 원문 한도는 collect와 SourceHttpClient가 각각 검사한다.
+        if 200 <= status < 300 and body:
+            body = gzip.compress(body, mtime=0)
+            if len(body) > WIRE_MAX_BYTES:
+                status, headers, body = error(413, "SOURCE_RESPONSE_TOO_LARGE")
+            else:
+                headers = {**headers, "content-encoding": "gzip"}
         self.send_response(status)
         for key, value in headers.items():
             self.send_header(key, value)

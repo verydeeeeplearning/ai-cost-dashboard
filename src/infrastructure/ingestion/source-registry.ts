@@ -1,4 +1,5 @@
 import candidateModels from '../reference-data/benchmarks/candidate-models.json'
+import htmlSources from './html/sources.json'
 import { MODELS_DEV_EVIDENCE_MAX_BYTES } from '@/domain/platform/catalog/source-evidence'
 import type { SourceEndpoint } from './http/source-http-client'
 
@@ -169,40 +170,19 @@ const SOURCE_ENDPOINTS: Readonly<Record<string, SourceEndpoint>> = Object.freeze
     origin: 'https://api.vultr.com',
     pathPrefixes: Object.freeze(['/v2/plans-metal']),
   }),
-  'coreweave-pricing-page': Object.freeze({
-    origin: 'https://www.coreweave.com',
-    pathPrefixes: Object.freeze(['/pricing']),
-  }),
-  'nebius-pricing-page': Object.freeze({
-    origin: 'https://nebius.com',
-    pathPrefixes: Object.freeze(['/prices']),
-  }),
-  'crusoe-pricing-page': Object.freeze({
-    origin: 'https://www.crusoe.ai',
-    pathPrefixes: Object.freeze(['/cloud/pricing']),
-  }),
-  'digitalocean-gpu-pricing-page': Object.freeze({
-    origin: 'https://www.digitalocean.com',
-    pathPrefixes: Object.freeze(['/pricing/gpu-droplets']),
-  }),
-  'hyperstack-pricing-page': Object.freeze({
-    origin: 'https://www.hyperstack.cloud',
-    pathPrefixes: Object.freeze(['/gpu-pricing']),
-  }),
-  'hot-aisle-pricing-page': Object.freeze({
-    origin: 'https://hotaisle.xyz',
-    pathPrefixes: Object.freeze(['/pricing']),
-  }),
-  'runpod-pricing-page': Object.freeze({
-    origin: 'https://www.runpod.io',
-    pathPrefixes: Object.freeze(['/pricing']),
-  }),
-  'google-cloud-gpu-pricing-page': Object.freeze({
-    origin: 'https://cloud.google.com',
-    pathPrefixes: Object.freeze(['/products/compute/pricing/accelerator-optimized']),
-    // 가격 페이지가 약 6MB이므로 기본 한도(5MiB) 대신 8MiB를 적용한다.
-    maxBytes: 8 * 1024 * 1024,
-  }),
+  ...Object.fromEntries(
+    Object.entries(htmlSources).map(([key, source]) => {
+      const url = new URL(source.url)
+      return [
+        key,
+        Object.freeze({
+          origin: url.origin,
+          pathPrefixes: Object.freeze([url.pathname]),
+          maxBytes: source.maxBytes,
+        }),
+      ]
+    }),
+  ),
   'inferencex-benchmarks': Object.freeze({
     origin: INFERENCEX_ORIGIN,
     pathPrefixes: Object.freeze(['/api/v1/benchmarks']),

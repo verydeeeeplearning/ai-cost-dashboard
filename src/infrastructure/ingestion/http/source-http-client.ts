@@ -41,6 +41,7 @@ export interface SourceEndpoint {
 }
 
 export type SourceHttpErrorCode =
+  | 'SCRAPLING_NOT_CONFIGURED'
   | 'SOURCE_URL_NOT_ALLOWED'
   | 'SOURCE_NOT_CONFIGURED'
   | 'SOURCE_REDIRECT_BLOCKED'
@@ -213,7 +214,8 @@ export class SourceHttpClient {
           redirect: 'manual',
           signal: controller.signal,
         })
-      } catch {
+      } catch (error) {
+        if (error instanceof SourceHttpError) throw error
         throw transportError(controller.signal.aborted, safe)
       }
       if (response.type === 'opaqueredirect' || (response.status >= 300 && response.status < 400)) {

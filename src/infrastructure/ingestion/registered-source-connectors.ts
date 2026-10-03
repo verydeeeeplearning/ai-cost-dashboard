@@ -41,6 +41,7 @@ import { sourceEndpointOf } from './source-registry'
 import { ModelsDevFeed } from './aggregators/models-dev-feed'
 import { EpochPerformanceSourceConnector } from './epoch/source-connector'
 import { ArtificialAnalysisFreeConnector } from './artificial-analysis/free-connector'
+import { createScraplingFetch, htmlSourceOf } from './html/scrapling-fetch'
 
 /** 예약 수집의 출처 그룹이다. 그룹마다 예약 작업 1개가 실행한다(2D 7-4). */
 export type SourceGroup =
@@ -318,6 +319,12 @@ export class RegisteredSourceConnectors implements SourceConnectorResolver {
     if (entry === undefined) return null
     if (entry.transport === 'sdk') return entry.create(null)
     const endpoint = sourceEndpointOf(entry.connectorType)
-    return endpoint === null ? null : entry.create(new SourceHttpClient(endpoint, this.options))
+    if (endpoint === null) return null
+    const fetch =
+      this.options.fetch ??
+      (htmlSourceOf(entry.connectorType) === null
+        ? undefined
+        : createScraplingFetch(entry.connectorType, this.options.env))
+    return entry.create(new SourceHttpClient(endpoint, { ...this.options, fetch }))
   }
 }

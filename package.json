@@ -20,6 +20,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:scraping": "uv run --with scrapling[fetchers]==0.4.15 python -m unittest discover -s test/python -v",
     "test:e2e": "playwright test",
     "test:e2e:platform": "playwright test --config playwright.platform.config.ts",
     "screens": "node scripts/capture-screens.mjs",
