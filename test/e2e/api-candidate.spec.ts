@@ -8,6 +8,9 @@ import {
 import { createDefaultScenario } from '@/application/scenario/default-scenario'
 import { scopedReleaseOf } from '@/application/scenario/workload-set'
 import { parseReferenceRelease } from '@/infrastructure/reference-data/json-reference-data-repository'
+import { createHash } from 'node:crypto'
+import { canonicalJson } from '@/application/mappers/canonical-json'
+import { priceRevisionInput } from '../support/price-revision'
 
 test.skip(
   process.env.DECISION_HTTP_E2E !== '1',
@@ -39,6 +42,105 @@ async function fixture(page: Page) {
   })
   return f
 }
+
+test('미분류 최신 모델의 수집 가격은 목록과 비교에 표시하고 적용일·계산 가격을 추정하지 않는다', async ({
+  page,
+}) => {
+  const f = await fixture(page)
+  const hash = (value: unknown) => createHash('sha256').update(canonicalJson(value)).digest('hex')
+  const observations = (['input_token', 'output_token'] as const).map((dimension, index) => {
+    const original = priceRevisionInput({
+      id: `55555555-5555-4555-8555-${String(index + 1).padStart(12, '0')}`,
+      modelId: BROWSER_MODEL_ID,
+      provider: 'OpenRouter',
+      channel: 'openrouter',
+      dimension,
+      rate: index === 0 ? '0.000002' : '0.00001',
+      effectiveFrom: null,
+      effectiveDateStatus: 'unknown',
+    })
+    const { id: _id, contentHash: _hash, ...payload } = original
+    return {
+      price: { ...original, contentHash: hash(payload) },
+      evidence: [
+        {
+          id: 'evidence-one',
+          sourceUrl: 'https://openrouter.ai/api/v1/models',
+          observedAt: '2026-10-03T00:46:56.882Z',
+          rawHash: 'b'.repeat(64),
+        },
+      ],
+    }
+  })
+  const document = { releaseId: f.releaseId, scope: { kind: 'public' }, observations }
+  const prices = { ...document, contentHash: hash(document) }
+  const referenceRevisionIds = [
+    f.data.modelRevisions[0]!.modelRevisionId,
+    ...observations.map((row) => row.price.id),
+  ]
+  const manifest = { ...f.data.manifest, referenceRevisionIds }
+  const releaseDocument = {
+    ...f.data.releaseDocument,
+    deploymentOptions: f.data.releaseDocument.deploymentOptions.filter(
+      (row) => row.id !== 'browser-api-source',
+    ),
+    publication: { ...f.data.releaseDocument.publication, referenceRevisionIds },
+  }
+  const modelCatalogDocument = {
+    ...f.data.modelCatalogDocument,
+    models: f.data.modelCatalogDocument.models.map((model) =>
+      model.id === BROWSER_MODEL_ID ? { ...model, qualityTier: null, weights: null } : model,
+    ),
+  }
+  const data = {
+    ...f.data,
+    manifest,
+    releaseDocument,
+    modelCatalogDocument,
+    contentHashes: {
+      ...f.data.contentHashes,
+      manifest: hash(manifest),
+      release: hash(releaseDocument),
+      catalog: hash(modelCatalogDocument),
+    },
+  }
+  await page.route('**/api/catalog/**', async (route) => {
+    const path = new URL(route.request().url()).pathname
+    await route.fulfill({
+      json: path.endsWith('/prices')
+        ? prices
+        : path.endsWith('/data')
+          ? data
+          : path === '/api/catalog/current'
+            ? f.current
+            : { items: [{ releaseId: f.releaseId }] },
+    })
+  })
+  await page.goto('/catalog')
+  const row = page
+    .getByRole('table', { name: '모델 목록' })
+    .getByRole('row')
+    .filter({ hasText: 'Browser Alpha' })
+  await expect(row).toContainText('$2')
+  await expect(row).toContainText('$10')
+  await expect(row).toContainText('수집 가격')
+  await expect(row).not.toContainText('기록 없음')
+  await row.getByRole('button', { name: 'Browser Alpha' }).click()
+  const detail = page.getByRole('region', { name: 'Browser Alpha' })
+  await expect(detail).toContainText('OpenRouter')
+  await expect(detail).toContainText('가격 적용일 미확인')
+  await expect(detail).toContainText('견적 자동 적용 제외')
+  await expect(detail).toContainText('https://openrouter.ai/api/v1/models')
+  await page.getByRole('link', { name: '대안 비교', exact: true }).click()
+  const performance = page
+    .getByRole('table', { name: '모델별 성능과 비용' })
+    .getByRole('row')
+    .filter({ has: page.getByRole('rowheader', { name: 'Browser Alpha', exact: true }) })
+  await expect(performance).toContainText('$2')
+  await expect(performance).toContainText('$10')
+  await expect(performance).toContainText('수집 가격')
+  await expect(performance).toContainText('계산 조건 확인 필요')
+})
 
 test('개별 공급 가격·기준 변경 취소·고정 성능 채택이 보고서와 결과 2에 일치한다', async ({
   page,

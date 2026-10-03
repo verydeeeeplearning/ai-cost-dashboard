@@ -53,6 +53,40 @@ function deferred() {
 }
 
 describe('CatalogScreen 모델 목록', () => {
+  it('수집 단가만 있는 최신 모델은 없음 대신 수집 가격과 계산 미확정을 표시한다', async () => {
+    const base = valueOrThrow(await catalogLister().execute())
+    const original = base.models[0]!
+    const { listPrice: _listPrice, ...unpriced } = original
+    void _listPrice
+    const model = {
+      ...unpriced,
+      qualityTier: null,
+      tokenPrices: [],
+      priceAgreement: 'none' as const,
+      observedPrices: [
+        {
+          provider: 'OpenRouter',
+          channel: 'openrouter',
+          region: null,
+          conditions: {},
+          effectiveFrom: null,
+          effectiveUntil: null,
+          effectiveDateStatus: 'unknown' as const,
+          observedAt: '2026-10-03T00:46:56.882Z',
+          sourceUrls: ['https://openrouter.ai/api/v1/models'],
+          priceRevisionIds: ['input-revision', 'output-revision'],
+          inputPerMillion: { amount: '2', currency: 'USD' },
+          outputPerMillion: { amount: '10', currency: 'USD' },
+        },
+      ],
+    }
+    setup(async () => success({ ...base, models: [model] }))
+    const row = within(await modelTable()).getByRole('row', { name: new RegExp(original.name) })
+    expect(row).toHaveTextContent('$2')
+    expect(row).toHaveTextContent('$10')
+    expect(row).toHaveTextContent('수집 가격')
+    expect(row).not.toHaveTextContent('기록 없음')
+  })
   it('등급과 가중치 공개 여부가 미확인이면 그 상태를 표시한다', async () => {
     const base = valueOrThrow(await catalogLister().execute({ releaseId: RELEASE_ID }))
     setup(async () =>

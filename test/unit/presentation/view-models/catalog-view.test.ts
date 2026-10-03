@@ -9,8 +9,69 @@ import {
   tokenPriceText,
 } from '@/presentation/view-models/catalog-view'
 import { catalogFixture } from '../../../support/presentation'
+import { visibleModels } from '@/presentation/view-models/catalog-list'
+import type { ObservedModelPriceDto } from '@/application/dtos/model-catalog'
 
 const usd = (amount: string) => ({ amount, currency: 'USD' })
+
+describe('화면에 표시한 입력 단가의 정렬', () => {
+  const observed = (amount: string): ObservedModelPriceDto => ({
+    provider: 'OpenRouter',
+    channel: 'openrouter',
+    region: null,
+    conditions: {},
+    inputPerMillion: usd(amount),
+    outputPerMillion: usd('10'),
+    priceRevisionIds: ['one'],
+    sourceUrls: ['https://openrouter.ai/api/v1/models'],
+    observedAt: '2026-10-03T00:46:56Z',
+    effectiveFrom: null,
+    effectiveUntil: null,
+    effectiveDateStatus: 'unknown',
+  })
+  it('수집 가격 0·5·10을 화면 단가로 정렬하고 미확인·복수 경로는 마지막에 둔다', async () => {
+    const { listPrice: _price, ...base } = (await catalogFixture()).models[0]!
+    const models = [
+      { ...base, id: 'high', observedPrices: [observed('10')] },
+      { ...base, id: 'missing' },
+      { ...base, id: 'ambiguous', observedPrices: [observed('1'), observed('2')] },
+      { ...base, id: 'batch', observedPrices: [observed('5')] },
+      { ...base, id: 'free', observedPrices: [observed('0')] },
+    ]
+    expect(visibleModels(models, '', 'input_price').map((model) => model.id)).toEqual([
+      'free',
+      'batch',
+      'high',
+      'missing',
+      'ambiguous',
+    ])
+    expect(models.map((model) => model.id)).toEqual([
+      'high',
+      'missing',
+      'ambiguous',
+      'batch',
+      'free',
+    ])
+  })
+  it('가격 선택이 필요한 모델은 수집 가격을 임의로 선택해 정렬하지 않는다', async () => {
+    const { listPrice: _price, ...base } = (await catalogFixture()).models[0]!
+    expect(
+      visibleModels(
+        [
+          {
+            ...base,
+            id: 'selection',
+            priceSelectionRequired: true,
+            observedPrices: [observed('0')],
+          },
+          { ...base, id: 'visible', observedPrices: [observed('5')] },
+        ],
+        '',
+        'input_price',
+      ).map((model) => model.id),
+    ).toEqual(['visible', 'selection'])
+  })
+})
 
 describe('formatUnitPrice', () => {
   it.each<[string, string]>([

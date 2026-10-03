@@ -89,7 +89,12 @@ describe('무료 원본 신모델 표본의 지정 버전 조회', () => {
     expect((await reader.readData(ORIGINAL)).contentHashes).toEqual(old.contentHashes)
     const http = new HttpReferenceData({
       hasher: new Sha256Hasher(),
-      fetchJson: async () => ({ status: 200, body: { releaseId: ID, ...sample } }),
+      fetchJson: async (path) => ({
+        status: 200,
+        body: path.endsWith('/prices')
+          ? await reader.readPriceObservations(ID)
+          : { releaseId: ID, ...sample },
+      }),
     })
     expect((await http.getRelease(ID)).releaseId).toBe(ID)
     expect((await http.getCatalog(ID)).models).toHaveLength(36)

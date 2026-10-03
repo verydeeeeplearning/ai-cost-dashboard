@@ -6,6 +6,7 @@ import type {
   ReleaseData,
 } from '@/application/platform/ports/catalog-publications'
 import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
+import type { PublishedPriceObservationData } from '@/application/reference-data/price-observations'
 
 const RELEASE_ID = /^[A-Za-z0-9._-]{1,128}$/
 
@@ -55,6 +56,18 @@ export interface OrganizationCatalogCurrentDto {
   }[]
   /** 선택한 공개 버전에서 사용할 수 있는 정책이다. 공개 전용은 항상 포함한다. */
   readonly policies: readonly ('public_only' | 'contract_required' | 'contract_then_public')[]
+}
+
+/** 기존 불변 원문을 바꾸지 않고 발행에 고정한 수집 가격을 조회한다. */
+export class ReadReleasePrices {
+  constructor(private readonly publications: CatalogPublicationReader) {}
+
+  async execute(releaseId: string): Promise<PublishedPriceObservationData> {
+    if (!RELEASE_ID.test(releaseId)) throw new PlatformError('RELEASE_NOT_FOUND')
+    if (this.publications.readPriceObservations === undefined)
+      throw new PlatformError('STORAGE_UNAVAILABLE')
+    return this.publications.readPriceObservations(releaseId).catch(notFound)
+  }
 }
 
 /**

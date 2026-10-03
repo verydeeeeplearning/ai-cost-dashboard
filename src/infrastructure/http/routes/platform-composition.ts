@@ -86,7 +86,9 @@ import { ModelPerformanceReview } from '@/application/platform/use-cases/model-p
 import { createModelSourceHealthRoute } from './model-source-health-api'
 
 let publishedCatalogRoutes: ReturnType<typeof createPublishedCatalogRoutes> | null = null
-export function publishedCatalogRoute(id: 'P1' | 'P2' | 'P14' | 'P15' | 'P16'): RouteHandler {
+export function publishedCatalogRoute(
+  id: 'P1' | 'P2' | 'P14' | 'P15' | 'P16' | 'P17' | 'P18',
+): RouteHandler {
   return (request, context) => {
     publishedCatalogRoutes ??= createPublishedCatalogRoutes(
       getServerContainer(),

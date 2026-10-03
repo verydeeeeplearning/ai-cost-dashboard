@@ -1,7 +1,7 @@
 # 의사결정 흐름 운영 반영 검토
 
-- 기준일: 2026-10-03이다. 작업 브랜치는 `codex/phase2c-data-integration`이다.
-- 상태: DW1~DW6 구현·DW7 자동 검증을 마쳤고 빈 그래프·실적 메뉴·분석 도구를 보완한 최신 제품 코드 `20dcdd4`의 공통 품질 명령 11개·5,194개 시험과 main 운영 READY를 확인했다. 사용자 승인으로 0017~0020 적용에 이어 AA 무료 실제 호출·새 출처 4개·현재 모델 712개·공개 Epoch 270개·조직 AA 46개의 운영 전환을 마쳤다. 데이터 반영 태그 `decision-workflow-2026-10-03`은 기존 `8b6fef7`을 보존한다. QA07~QA09는 사용자 요청으로 보류하며 아래 최초 main push 시점의 별도 승인 대기 문구는 당시 이력이다. 최신 결과는 [데이터 운영 기록](decision-workflow-data-activation.md)을 따른다.
+- 기준일: 2026-10-03이다. 지정 브랜치는 `codex/phase2c-data-integration`이며 사용 가이드 작업을 보존하기 위한 수집 가격 수정은 별도 `codex/model-price-display` worktree에서 진행했다.
+- 상태: DW1~DW6 구현·DW7 자동 검증을 마쳤고 최신 제품 코드 `667b32a`의 공통 품질 명령 11개·5,204개 시험과 main 운영 READY를 확인했다. 수집 가격 표시에 이어 [전체 브라우저 점검](browser-functional-audit-2026-10-03.md)의 정렬·로그인·아이콘 결함 3개를 보완했다. 사용자 승인으로 0017~0020 적용에 이어 AA 무료 실제 호출·새 출처 4개·현재 모델 712개·공개 Epoch 270개·조직 AA 46개의 운영 전환을 마쳤다. 데이터 반영 태그 `decision-workflow-2026-10-03`은 기존 `8b6fef7`을 보존한다. QA07~QA09는 사용자 요청으로 보류하며 아래 최초 main push 시점의 별도 승인 대기 문구는 당시 이력이다. 최신 결과는 [데이터 운영 기록](decision-workflow-data-activation.md)을 따른다.
 - 원본: [실행 계획](../plans/PLAN_decision-workflow.md), [수용 기준별 증거](decision-workflow-acceptance.md), [인수인계](../HANDOFF_decision-workflow.md)다. 기존 [2C 단계 7 운영 기록](phase2c-7-release-review.md)의 이미 적용한 0011~0016과 이번 추가 변경을 구분한다.
 
 ## 변경과 영향
@@ -110,6 +110,12 @@ DW6 전체 검사는 498개 파일·5,175개, 일반 E2E 248개·인증 44개·H
 공개 화면 11개와 카탈로그/성능/건강 상태 API는 200이고, 익명 프로젝트·조직 API는 401이었다. Chromium의 검토 홈·업무·모델·GPU 화면 4개에서 제목·가로 넘침·클라이언트 오류를 확인했고, 오류 0개와 캡처 4개를 기록했다. 검토 홈과 모델 캡처도 직접 확인했다. 운영 계정의 저장/승인/실적 자료를 생성하지 않았으며 실제 화면 낭독·사용자 인쇄/J01~J03·AA 호출은 계속 대기한다.
 
 증거는 `.data/dw-main-{pre-db,post-db,pre-catalog,post-catalog,http,browser,deployments}.json`, `.data/dw-main-build.log`와 `captures/decision-workflow/production/`에 보관한다. 수동 확인이 남아 있으므로 DW7 전체 완료로 표시하지 않는다. GitHub CI를 추가하거나 사용하지 않았다.
+
+## 2026-10-03 최신 모델의 수집 가격 표시 보완
+
+main `df87670`은 발행 자료에 이미 고정한 가격을 별도 P17·P18 조회로 읽고, 모델 목록·비교 표에 '수집 가격'과 출처·관측 시각·적용일 미확정 상태를 표시한다. 실제 계산 대표 단가와 대안 등록·가격/성능 현재 포인터는 변경하지 않는다. 기존 불변 P2·P15 원문도 수정하지 않았다. 공통 품질 11개, 500개 파일·5,202개 시험, 일반 E2E 251개·플랫폼 E2E 46개·HTTP 브라우저 3개가 통과했다. 플랫폼 외부 인증 시험의 제한은 90초이며 첫 실패와 재검증을 계획 Notes에 남겼다.
+
+운영 배포 `dpl_BJMZX1frwRp1o2tyqb1uQTYwz9Yy`는 READY다. HTTP 22개와 실제 모델 3종의 목록·근거 및 모델 비교를 확인했으며 건강 상태·generation 8·모델 712개·발행 가격 1,351개·계산 대안 13개를 유지한다. 증거와 사용 가이드 작업 격리는 [데이터 운영 기록](decision-workflow-data-activation.md)의 마지막 항목을 따른다. QA07~QA09의 사용자 보류와 기존 태그는 유지한다.
 
 ## 2026-10-03 최신 데이터의 후속 승인과 결과
 

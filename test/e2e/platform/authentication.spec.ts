@@ -9,6 +9,7 @@ test('로그인 화면은 Google OAuth와 이메일 입력을 제공한다', asy
   await expect(page.getByRole('heading', { name: '로그인', exact: true })).toBeVisible()
   await expect(page.getByRole('button', { name: /Google/ })).toBeVisible()
   await expect(page.getByRole('textbox', { name: /이메일|Email/i })).toBeVisible()
+  await expect(page.getByRole('main')).toHaveCount(1)
 })
 
 test('실제 Clerk 세션으로 계정을 준비하고, 로그아웃 뒤 보호 API는 401이다', async ({ page }) => {

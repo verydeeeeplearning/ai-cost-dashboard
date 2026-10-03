@@ -13,6 +13,33 @@ import { COPY, PRICING_CONDITION_LABELS, SEAT_BILLING_LABELS } from '@/presentat
 
 const copy = COPY.catalogPage
 
+/** 표에 숫자로 표시하는 단가다. 복수 경로·선택 필요 상태에서 가격을 임의로 결정하지 않는다. */
+export function displayedTokenPriceMoney(
+  model: Pick<CatalogModelDto, 'listPrice' | 'observedPrices' | 'priceSelectionRequired'>,
+  dimension: 'inputPerMillion' | 'outputPerMillion',
+): MoneyDto | undefined {
+  if (model.listPrice !== undefined) return model.listPrice[dimension]
+  if (model.priceSelectionRequired || model.observedPrices?.length !== 1) return undefined
+  return model.observedPrices[0]?.[dimension]
+}
+
+/** 목록의 표시 단가다. 수집 값은 계산 대표 단가를 변경하지 않고 표시한다. */
+export function displayTokenPrice(
+  model: Pick<CatalogModelDto, 'listPrice' | 'observedPrices' | 'priceSelectionRequired'>,
+  dimension: 'inputPerMillion' | 'outputPerMillion',
+): { readonly text: string; readonly observed: boolean } {
+  if (model.listPrice !== undefined)
+    return { text: formatUnitPrice(model.listPrice[dimension]), observed: false }
+  if (model.priceSelectionRequired) return { text: copy.table.selectPrice, observed: false }
+  const observations = model.observedPrices ?? []
+  if (observations.length > 1) return { text: '공급 경로별 확인', observed: true }
+  const amount = displayedTokenPriceMoney(model, dimension)
+  return {
+    text: amount === undefined ? copy.table.noPrice : formatUnitPrice(amount),
+    observed: observations.length > 0,
+  }
+}
+
 /** 모델 상세의 채널별 단가 비교 표의 행 하나다. details는 기록 이름 아래에 작게 표시하는 설명이다. */
 export interface ChannelPriceRow {
   readonly key: string
@@ -61,6 +88,8 @@ export function channelLabel(channel: SupplyChannel): string {
 
 /** 형식 1은 워크북 기록, 형식 2는 같은 계산 가격 개정 기록의 일치 여부를 요약한다. */
 export function agreementText(model: CatalogModelDto): string {
+  if (model.priceAgreement === 'none' && (model.observedPrices?.length ?? 0) > 0)
+    return `수집 가격 ${model.observedPrices!.length}개 · 계산 조건 미확인`
   const count = priceRecordCount(model)
   switch (model.priceAgreement) {
     case 'none':
@@ -91,6 +120,35 @@ export function metricLabel(metric: ModelMetricDto): string {
 /** 모델 상세의 채널별 단가 비교 표의 행이다. API, GPU, 좌석 구독 순서다. */
 export function channelPriceRows(model: CatalogModelDto): ChannelPriceRow[] {
   return [
+    ...(model.observedPrices ?? []).map((price, index) => ({
+      key: `observed-${index}`,
+      channel: channelLabel('api'),
+      record: `${price.provider} · ${price.channel}`,
+      details: [
+        '수집 가격 · 견적 자동 적용 제외',
+        price.observedAt === null
+          ? '확인 시각 미확인'
+          : '확인 시각: ' +
+            new Intl.DateTimeFormat('ko-KR', {
+              dateStyle: 'short',
+              timeStyle: 'short',
+              timeZone: 'Asia/Seoul',
+            }).format(new Date(price.observedAt)),
+        price.effectiveDateStatus === 'unknown'
+          ? '가격 적용일 미확인'
+          : `적용 기간: ${price.effectiveFrom}~${price.effectiveUntil ?? '종료일 미확인'}`,
+        ...(price.conditions.batch ? ['배치 조건'] : []),
+        ...(price.conditions.contextTokens === undefined
+          ? []
+          : [
+              `문맥 조건: ${price.conditions.contextTokens.from}~${price.conditions.contextTokens.until ?? '상한 없음'} 토큰`,
+            ]),
+        ...(price.region === null ? [] : [`지역: ${price.region}`]),
+        ...price.sourceUrls,
+      ],
+      price: `입력 ${price.inputPerMillion === undefined ? '미확인' : formatUnitPrice(price.inputPerMillion)} · 출력 ${price.outputPerMillion === undefined ? '미확인' : formatUnitPrice(price.outputPerMillion)}`,
+      unit: copy.price.tokenUnit,
+    })),
     ...model.tokenPrices.map((price, index) => tokenRow(model, price, index)),
     ...model.gpuPrices.map((price, index) => gpuRow(model, price, index)),
     ...model.seatPrices.map((price, index) => seatRow(model, price, index)),

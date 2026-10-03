@@ -527,6 +527,7 @@ function candidateOf(
   if (price === undefined) reasons.push('price_missing')
   return {
     id: model.id,
+    ...(model.observedPrices === undefined ? {} : { observedPrices: model.observedPrices }),
     ...(performance?.modelRevisionId === undefined
       ? {}
       : { modelRevisionId: performance.modelRevisionId }),

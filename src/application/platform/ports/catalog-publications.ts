@@ -1,4 +1,5 @@
 import type { ReferenceScope } from '@/domain/platform/catalog/price-revision'
+import type { PublishedPriceObservationData } from '@/application/reference-data/price-observations'
 import type { CursorPage } from './project-repositories'
 
 export interface PublishedReleaseSummary {
@@ -50,4 +51,5 @@ export interface ReleaseData {
 export interface CatalogPublicationReader {
   list(query: CatalogListQuery): Promise<PublishedCatalogPage>
   readData(releaseId: string): Promise<ReleaseData>
+  readPriceObservations?(releaseId: string): Promise<PublishedPriceObservationData>
 }

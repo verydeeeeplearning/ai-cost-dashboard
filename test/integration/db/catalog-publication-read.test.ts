@@ -21,7 +21,15 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
 
   async function seed(
     id: string,
-    variant: 'ids' | 'kind' | 'price' | 'fx' | 'model-space' | 'model-raw-difference' | null = null,
+    variant:
+      | 'ids'
+      | 'kind'
+      | 'price'
+      | 'observation'
+      | 'fx'
+      | 'model-space'
+      | 'model-raw-difference'
+      | null = null,
     publication: { readonly linkEvidence?: boolean; readonly approvalId?: string } = {},
   ) {
     const item = (
@@ -54,12 +62,15 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
       currency: variant === 'fx' ? 'KRW' : 'USD',
       conversionFxRevisionId: variant === 'fx' ? fxId : null,
       evidenceIds: [evidenceId],
+      ...(variant === 'observation'
+        ? { effectiveFrom: null, effectiveDateStatus: 'unknown' as const }
+        : {}),
     })
     const payload = Object.fromEntries(
       Object.entries(price).filter(([key]) => key !== 'id' && key !== 'contentHash'),
     )
     const storedPrice = { ...price, contentHash: await hash(payload) }
-    const priced = variant === 'price' || variant === 'fx'
+    const priced = variant === 'price' || variant === 'fx' || variant === 'observation'
     const actualIds = priced ? [price.id, ...(variant === 'fx' ? [fxId] : [])] : [item.revision_id]
     if (modelVariant) actualIds.push(modelRevisionId)
     const document = {
@@ -73,7 +84,7 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
         referenceRevisionIds: variant === 'ids' ? [randomUUID()] : actualIds,
       },
       deploymentOptions: release.deploymentOptions.map((original) =>
-        (variant !== 'kind' && !priced) || original.id !== option.id
+        variant === 'observation' || (variant !== 'kind' && !priced) || original.id !== option.id
           ? original
           : {
               ...original,
@@ -216,6 +227,39 @@ describe('신규 발행 원문과 실제 연결 항목의 대조', () => {
     expect(data.modelCatalogDocument).toEqual(seeded.models)
     const parsed = await new DbModelCatalogRepository(f.database.db).getCatalog(id)
     expect(parsed.models.find((model) => model.id === 'model-test')?.name).toBe('Model test')
+  })
+
+  it('계산 대안에 쓰지 않은 가격 개정도 고정 근거와 읽고 적용일을 추정하지 않는다', async () => {
+    const seeded = await seed('observed-price-release', 'observation')
+    const data = await new DbCatalogPublicationRepository(f.database.db).readPriceObservations(
+      'observed-price-release',
+    )
+    expect(data.observations).toHaveLength(1)
+    expect(data.observations[0]?.price).toMatchObject({
+      modelId: 'model-test',
+      rate: '2',
+      effectiveFrom: null,
+      effectiveDateStatus: 'unknown',
+    })
+    expect(data.observations[0]?.evidence).toEqual([
+      expect.objectContaining({
+        id: expect.any(String),
+        sourceUrl: expect.any(String),
+        observedAt: expect.stringMatching(/^\d{4}-/),
+        rawHash: expect.stringMatching(/^[a-f0-9]{64}$/),
+      }),
+    ])
+    expect(seeded.manifest.referenceRevisionIds).toContain(data.observations[0]?.price.id)
+    const parsed = await new DbModelCatalogRepository(f.database.db).getCatalog(
+      'observed-price-release',
+    )
+    expect(parsed.priceObservations).toEqual(data.observations)
+    expect(seeded.document.deploymentOptions.some((option) => 'priceSelection' in option)).toBe(
+      false,
+    )
+    await expect(
+      new DbCatalogPublicationRepository(f.database.db).readPriceObservations('missing'),
+    ).rejects.toMatchObject({ code: 'RELEASE_NOT_FOUND' })
   })
 
   it('정규화한 이름이 같아도 모델 목록과 고정 모델 개정의 원문이 다르면 거부한다', async () => {

@@ -3,6 +3,7 @@ import { z } from 'zod'
 import {
   ReadOrganizationCatalogCurrent,
   ReadReleaseData,
+  ReadReleasePrices,
 } from '@/application/platform/catalog/read-release-data'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { requireOrganization } from '@/application/platform/use-cases/organizations/require-organization'
@@ -49,7 +50,7 @@ export function createPublishedCatalogRoutes(
     readonly currentActor: CurrentActorPort
     readonly unitOfWork: UnitOfWork<IdentityTransactionalPorts>
   },
-): Readonly<Record<'P1' | 'P2' | 'P14' | 'P15' | 'P16', RouteHandler>> {
+): Readonly<Record<'P1' | 'P2' | 'P14' | 'P15' | 'P16' | 'P17' | 'P18', RouteHandler>> {
   /** 활성 구성원 자격(contract.read)을 확인하고, 요청 조직과 행위자로 고정한 저장소를 반환한다. */
   async function organizationCatalog(ctx: RouteContext) {
     const actor = await identity.currentActor.current()
@@ -76,6 +77,42 @@ export function createPublishedCatalogRoutes(
     typeof ctx.params.releaseId === 'string' ? ctx.params.releaseId : ''
 
   return {
+    P17: defineRoute(
+      {
+        method: 'GET',
+        route: '/api/catalog/releases/:releaseId/prices',
+        requires: ['database'],
+        handle: async (ctx) => {
+          if (container.catalog === null) throw new PlatformError('STORAGE_UNAVAILABLE')
+          if (new URL(ctx.request.url).search) throw new PlatformError('VALIDATION_FAILED')
+          return {
+            status: 200,
+            body: await new ReadReleasePrices(container.catalog.publications).execute(
+              releaseIdOf(ctx),
+            ),
+            headers: { 'Cache-Control': IMMUTABLE },
+          }
+        },
+      },
+      container.routes,
+    ),
+    P18: defineRoute(
+      {
+        method: 'GET',
+        route: '/api/organizations/:organizationId/contracts/:releaseId/prices',
+        requires: ['database', 'auth'],
+        handle: async (ctx) => {
+          const { catalog } = await organizationCatalog(ctx)
+          if (new URL(ctx.request.url).search) throw new PlatformError('VALIDATION_FAILED')
+          return {
+            status: 200,
+            body: await new ReadReleasePrices(catalog.publications).execute(releaseIdOf(ctx)),
+            headers: { 'Cache-Control': 'private, no-store' },
+          }
+        },
+      },
+      container.routes,
+    ),
     P1: defineRoute(
       {
         method: 'GET',

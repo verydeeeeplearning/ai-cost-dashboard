@@ -22,6 +22,30 @@ describe('공개 발행 목록과 조직 계약 목록(P1·P14)', () => {
   })
   afterEach(async () => f?.database.close())
 
+  it('수집 가격 조회는 공개 자료만 장기 캐시하며 조직 경로는 구성원 자격을 요구한다', async () => {
+    f.setActor({ kind: 'anonymous' })
+    const result = await callRoute(
+      routes.P17,
+      f.request('/api/catalog/releases/2026-06-workbook/prices'),
+      { releaseId: '2026-06-workbook' },
+    )
+    expect(result.status).toBe(200)
+    expect(result.headers.get('cache-control')).toBe('public, max-age=31536000, immutable')
+    expect(result.body).toMatchObject({
+      releaseId: '2026-06-workbook',
+      scope: { kind: 'public' },
+      observations: expect.any(Array),
+      contentHash: expect.stringMatching(/^[a-f0-9]{64}$/),
+    })
+    const privateResult = await callRoute(
+      routes.P18,
+      f.request(`/api/organizations/${ORG_ID}/contracts/2026-06-workbook/prices`),
+      { organizationId: ORG_ID, releaseId: '2026-06-workbook' },
+    )
+    expect(privateResult.status).toBe(401)
+    expect(privateResult.headers.get('cache-control')).toBe('no-store')
+  })
+
   it('P1은 익명 조회를 허용하며 현재 버전의 상태를 no-store로 반환한다', async () => {
     f.setActor({ kind: 'anonymous' })
     const result = await callRoute(routes.P1, f.request('/api/catalog/releases'))

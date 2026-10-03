@@ -1,4 +1,5 @@
 import type { MoneyDto } from '@/application/dtos/common'
+import type { PriceConditions } from '@/domain/platform/catalog/price-revision'
 import type { QualityTier, RentalPricingCondition } from '@/application/dtos/scenario-input'
 import type { SeatBillingDto, SourcedTextDto } from '@/application/dtos/scenario-overview'
 import type {
@@ -142,6 +143,7 @@ export interface CatalogModelDto extends Pick<
   CatalogModel,
   'releasedAt' | 'firstObservedAt' | 'lastVerifiedAt'
 > {
+  readonly observedPrices?: readonly ObservedModelPriceDto[]
   readonly id: string
   readonly name: string
   readonly company: string
@@ -177,6 +179,22 @@ export interface CatalogModelDto extends Pick<
   readonly benchmark?: CatalogModelBenchmarkDto
   /** 발행 자료의 가격 개정에 비교할 공급업체 단가가 있으면, 공급업체별 가격 비교다(2D 6-3). */
   readonly vendorPrices?: VendorPriceComparisonDto
+}
+
+/** 수집한 단가의 표시 근거다. 적용일·분류 미확정 값을 계산 가격으로 승격하지 않는다. */
+export interface ObservedModelPriceDto {
+  readonly provider: string
+  readonly channel: string
+  readonly region: string | null
+  readonly conditions: PriceConditions
+  readonly inputPerMillion?: MoneyDto
+  readonly outputPerMillion?: MoneyDto
+  readonly priceRevisionIds: readonly string[]
+  readonly sourceUrls: readonly string[]
+  readonly observedAt: string | null
+  readonly effectiveFrom: string | null
+  readonly effectiveUntil: string | null
+  readonly effectiveDateStatus: 'confirmed' | 'unknown'
 }
 
 export interface CatalogModelBenchmarkDto {

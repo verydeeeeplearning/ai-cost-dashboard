@@ -4,6 +4,7 @@ import type {
   SelfHostPerformanceDto,
 } from '@/application/dtos/model-performance-view'
 import type { CatalogAliasDto } from '@/application/dtos/model-catalog'
+import type { ObservedModelPriceDto } from '@/application/dtos/model-catalog'
 import type { ModelsSort } from './models-screen-state'
 import { matchesModel } from './catalog-list'
 import { COPY } from '@/presentation/copy'
@@ -17,6 +18,7 @@ export type ModelPerformanceTableRow = Pick<
     readonly aliases: readonly CatalogAliasDto[]
     readonly externalIds?: readonly string[]
     readonly reasons: readonly string[]
+    readonly observedPrices?: readonly ObservedModelPriceDto[]
   }
 
 export const MODEL_PERFORMANCE_SORTERS: Readonly<
@@ -59,6 +61,7 @@ export function modelPerformanceRows(
         ? {}
         : { benchmarkModelKey: model.benchmarkModelKey }),
       reasons: model.reasons,
+      ...(model.observedPrices === undefined ? {} : { observedPrices: model.observedPrices }),
       ...(model.modelRevisionId === undefined ? {} : { modelRevisionId: model.modelRevisionId }),
       ...(model.applicableOptions === undefined
         ? {}

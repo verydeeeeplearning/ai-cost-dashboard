@@ -21,6 +21,12 @@ import type { SqlExecutor } from '@/infrastructure/db/database-health'
 import { catalogActorIsActive, catalogScopeFilter, catalogScopeKey } from './catalog-scope'
 import { decodePageCursor, encodePageCursor } from './page-cursor'
 import { Decimal } from '@/domain/value-objects/decimal'
+import { priceRevisionOf } from '@/domain/platform/catalog/price-revision'
+import { priceRevisionSchema } from '@/infrastructure/reference-data/price-selection-schema'
+import type {
+  PublishedPriceObservationData,
+  PriceObservation,
+} from '@/application/reference-data/price-observations'
 
 interface SummaryRow {
   id: string
@@ -337,5 +343,73 @@ export class DbCatalogPublicationRepository implements CatalogPublicationReader 
         modelRevisions: await hash(modelRevisions),
       },
     })
+  }
+
+  async readPriceObservations(releaseId: string): Promise<PublishedPriceObservationData> {
+    const data = await this.readData(releaseId)
+    const ids = data.manifest.referenceRevisionIds as readonly string[]
+    const result = (await this.database.execute(sql`
+      select v.id,v.scope_key,v.logical_key,v.payload,v.content_hash,
+        coalesce((select jsonb_agg(jsonb_build_object('id',e.id,'sourceUrl',e.source_url,
+          'observedAt',e.observed_at,'rawHash',e.raw_hash) order by e.id)
+          from source_evidence e where e.scope_key=v.scope_key
+          and e.id::text in (select jsonb_array_elements_text(v.payload->'evidenceIds'))),'[]'::jsonb) as evidence
+      from catalog_release_items i join reference_revisions v on v.id=i.revision_id
+      join reference_releases r on r.id=i.release_id
+      where i.release_id=${releaseId} and v.kind='price' and r.status='published'
+        and ${catalogScopeFilter(this.context, 'r')} order by v.id
+    `)) as { rows: Record<string, unknown>[] }
+    const hasher = new Sha256Hasher()
+    const hash = (value: unknown) => hasher.sha256Hex(canonicalJson(value))
+    const observations: PriceObservation[] = []
+    for (const raw of result.rows) {
+      const row = raw as {
+        id: string
+        scope_key: string
+        logical_key: string
+        payload: Record<string, unknown>
+        content_hash: string
+        evidence: PriceObservation['evidence']
+      }
+      const parsed = priceRevisionSchema.safeParse({
+        ...row.payload,
+        id: row.id,
+        contentHash: row.content_hash,
+      })
+      if (
+        !parsed.success ||
+        !ids.includes(row.id) ||
+        (await hash(row.payload)) !== row.content_hash
+      )
+        throw new PlatformError('INTEGRITY_VIOLATION', '수집 가격 원문과 발행 참조가 다르다.')
+      const price = parsed.data
+      if (
+        price.logicalKey !== row.logical_key ||
+        row.scope_key !==
+          (price.scope.kind === 'public'
+            ? 'public'
+            : 'org:' + price.scope.organizationId.toLowerCase()) ||
+        (row.scope_key !== 'public' && row.scope_key !== catalogScopeKey(this.context))
+      )
+        throw new PlatformError('INTEGRITY_VIOLATION', '수집 가격의 범위가 다르다.')
+      try {
+        priceRevisionOf(price)
+      } catch {
+        throw new PlatformError('INTEGRITY_VIOLATION', '수집 가격의 형식이 올바르지 않다.')
+      }
+      observations.push({
+        price,
+        evidence: row.evidence.map((evidence) => ({
+          ...evidence,
+          observedAt: new Date(evidence.observedAt).toISOString(),
+        })),
+      })
+    }
+    const scope =
+      this.context.kind === 'public'
+        ? { kind: 'public' as const }
+        : { kind: 'organization' as const, organizationId: this.context.organizationId }
+    const document = { releaseId, scope, observations }
+    return deepFreeze({ ...document, contentHash: await hash(document) })
   }
 }
