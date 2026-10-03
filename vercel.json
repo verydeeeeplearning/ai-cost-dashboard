@@ -2,6 +2,13 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "pnpm db:deploy && pnpm build",
   "regions": ["sin1"],
+  "functions": {
+    "api/internal/scraping.py": {
+      "maxDuration": 30,
+      "includeFiles": "src/infrastructure/ingestion/html/sources.json",
+      "excludeFiles": "{node_modules/**,.next/**,.next-platform/**,.data/**,.pglite/**,.vercel/**,.git/**,backups/**,test/**,docs/**,sources/**,coverage/**,captures/**,output/**,playwright-report/**,test-results*/**}"
+    }
+  },
   "crons": [
     { "path": "/api/internal/ingestion/daily?group=exchange-rates", "schedule": "5 0 * * *" },
     { "path": "/api/internal/ingestion/daily?group=inference-api", "schedule": "10 0 * * *" },
