@@ -1,7 +1,7 @@
 # 의사결정 흐름 운영 반영 검토
 
 - 기준일: 2026-10-03이다. 작업 브랜치는 `codex/phase2c-data-integration`이다.
-- 상태: DW1~DW6 구현·DW7 자동 검증을 마쳤고 최신 제품 코드 `ab9c0ee`의 공통 품질 명령 11개·5,184개 시험과 main 운영 READY를 확인했다. 사용자 승인으로 0017~0020 적용에 이어 AA 무료 실제 호출·새 출처 4개·현재 모델 712개·공개 Epoch 270개·조직 AA 46개의 운영 전환을 마쳤다. 릴리스 태그는 `decision-workflow-2026-10-03`을 사용한다. QA07~QA09는 사용자 요청으로 보류하며 아래 최초 main push 시점의 별도 승인 대기 문구는 당시 이력이다. 최신 결과는 [데이터 운영 기록](decision-workflow-data-activation.md)을 따른다.
+- 상태: DW1~DW6 구현·DW7 자동 검증을 마쳤고 빈 그래프를 보완한 최신 제품 코드 `410509c`의 공통 품질 명령 11개·5,186개 시험과 main 운영 READY를 확인했다. 사용자 승인으로 0017~0020 적용에 이어 AA 무료 실제 호출·새 출처 4개·현재 모델 712개·공개 Epoch 270개·조직 AA 46개의 운영 전환을 마쳤다. 데이터 반영 태그 `decision-workflow-2026-10-03`은 기존 `8b6fef7`을 보존한다. QA07~QA09는 사용자 요청으로 보류하며 아래 최초 main push 시점의 별도 승인 대기 문구는 당시 이력이다. 최신 결과는 [데이터 운영 기록](decision-workflow-data-activation.md)을 따른다.
 - 원본: [실행 계획](../plans/PLAN_decision-workflow.md), [수용 기준별 증거](decision-workflow-acceptance.md), [인수인계](../HANDOFF_decision-workflow.md)다. 기존 [2C 단계 7 운영 기록](phase2c-7-release-review.md)의 이미 적용한 0011~0016과 이번 추가 변경을 구분한다.
 
 ## 변경과 영향
@@ -117,4 +117,6 @@ DW6 전체 검사는 498개 파일·5,175개, 일반 E2E 248개·인증 44개·H
 
 최신 제품 코드 `ab9c0ee`와 운영 배포 `dpl_BZTswseQzfnCqCpRfU9mcUCQFRDR`는 READY다. 공개 현재 카탈로그는 `pub-20261003-68ea22a8adec`, generation 8이며 모델 712개다. 공개 Epoch 270개와 조직 AA 정확 대응 46개를 각각 generation 1로 전환했다. 운영 HTTP 24개·Chromium 4개 화면·DB 읽기 보존 대조를 통과했고, 원문 이름의 끝 공백에 따른 읽기 오류·임시 정상 포인터 복구·호환 reader 수정·같은 새 자료 재전환 이력을 [데이터 운영 기록](decision-workflow-data-activation.md)에 남겼다. 원문이나 과거 해시를 수정하지 않았다.
 
-최종 기록 커밋의 main 배포 확인 뒤 새 태그 `decision-workflow-2026-10-03`을 부여한다. 이 태그는 코드와 최신 데이터 운영 반영의 식별자이며 보류한 QA07~QA09의 실제 수용 확인을 완료로 표시하지 않는다.
+최종 데이터 기록 `8b6fef7`의 main 배포 확인 뒤 새 태그 `decision-workflow-2026-10-03`을 발행·push했고 원격 대상을 대조했다. 이 태그는 당시 코드와 최신 데이터 운영 반영의 식별자이며 보류한 QA07~QA09의 실제 수용 확인을 완료로 표시하지 않는다.
+
+이후 사용자 화면의 빈 그래프를 재현해 main `410509c`에서 점 0개의 축 대신 수요·가격/성능·필터의 이유와 다음 행동을 표시하도록 보완했다. 같은 코드의 공통 품질 명령 11개·5,186개 시험·일반 E2E 250개·플랫폼 E2E 45개·고정 HTTP 2개와 운영 READY·HTTP 24개·실제 GPQA 입력 안내를 확인했다. 기존 데이터 발행·포인터·환경·태그는 보존했으며 최신 UI 기록은 [데이터 운영 기록](decision-workflow-data-activation.md)의 후속 보완을 따른다.

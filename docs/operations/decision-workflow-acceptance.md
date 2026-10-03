@@ -1,11 +1,13 @@
 # 의사결정 흐름 수용 기준 검증
 
-- 기준일: 2026-10-03이다. DW7-1 시작 HEAD는 `7dfc794`, 최신 검증한 제품 코드·시험은 `ab9c0ee`다. 이후 기록 커밋은 제품 코드를 바꾸지 않는다.
+- 기준일: 2026-10-03이다. DW7-1 시작 HEAD는 `7dfc794`, 최신 검증한 제품 코드·시험은 `410509c`다. 이후 기록 커밋은 제품 코드를 바꾸지 않는다.
 - 원본: [실행 계획 12절](../plans/PLAN_decision-workflow.md#12-설계-수용-기준의-작업테스트-매핑), [상세 설계](../design/DESIGN_decision-workflow.md)다.
 - 범위: UX 12개·CA 16개·SV 14개·QA 9개·MD 24개, 합계 75개다. 자동 시험과 실제 사용자·운영 확인은 별도로 기록한다.
 - 본표의 최종 상태는 전체 커버리지·일반/인증 E2E와 DW7의 독립 계산·사용자 여정·화면 검증을 합친 자동 증거다. 실제 AA 무료 호출·운영 활성화/발행을 완료했다. QA07·QA08·QA09는 2026-10-03 사용자 요청으로 보류하며 실제 사용자 확인을 자동 시험으로 대체하지 않는다.
 
 ## 재현 명령과 자료
+
+최신 빈 그래프 보완의 V10·E10·P10·H10은 `.data/dw-graph-{coverage,e2e,platform,http-e2e}.log`다. 498개 파일·5,186개 시험, 일반 E2E 250개, 플랫폼 E2E 45개와 고정 HTTP 2개를 통과했으며 공통 품질 명령 11개도 통과했다. `test/unit/presentation/components/model-performance-screen.test.tsx`의 입력 부족·검색 복원·양수 단가 부족 반례와 `test/e2e/model-performance.spec.ts`의 GPQA 빈 초안을 확인했다. `output/playwright/dw-graph-{empty,ready,production}.png`에서 입력 안내·실제 산점도·운영 안내를 직접 확인했다. 수요·가격·성능의 누락을 0이나 예시로 대체하지 않는다. 아래 V9 등은 앞선 코드의 단계별 증거로 보존한다.
 
 최신 실행 V9·E9·P9·H9는 제품 코드 `ab9c0ee`의 `.data/dw-data-reader-gate-{coverage,e2e,platform,http-e2e}.log`다. 각각 498개 파일·5,184개 시험, 일반 E2E 249개, 플랫폼 E2E 45개와 고정 HTTP 2개를 통과했다. 공통 품질 명령 11개도 같은 코드에서 통과했다. 실제 무료 수집·검토 발행과 운영 HTTP 24개·브라우저 4개 화면·DB 읽기 보존 대조는 [데이터 운영 기록](decision-workflow-data-activation.md)과 `.data/dw-data-final-{db,http,browser}.json`을 따른다. 아래 V8 등은 변경 전의 단계별 증거로 보존한다.
 

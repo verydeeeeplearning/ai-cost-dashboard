@@ -1,7 +1,7 @@
 # 최신 모델 기반 의사결정 흐름 구현 인수인계
 
 - 작성일: 2026-10-01, 한국 시간이다.
-- 상태: 2026-10-03에 DW1~DW6 구현·DW7 자동 검증과 최신 데이터의 운영 반영을 마쳤다. 최신 제품 코드 `ab9c0ee`의 품질 명령 11개와 498개 파일·5,184개 테스트·일반 E2E 249개·플랫폼 E2E 45개·고정 HTTP 2개가 통과했고 main 운영 READY다. 모델 712개, 공개 Epoch 270개와 조직 AA 46개를 현재 자료로 전환했다. 태그는 `decision-workflow-2026-10-03`을 사용한다. QA07~QA09는 사용자 요청으로 보류했으므로 DW7 전체 수용 완료로 표시하지 않는다. 다음 시작점은 4.3절과 [데이터 운영 기록](operations/decision-workflow-data-activation.md)이다.
+- 상태: 2026-10-03에 DW1~DW6 구현·DW7 자동 검증과 최신 데이터의 운영 반영을 마쳤다. 빈 그래프 안내를 보완한 최신 제품 코드 `410509c`의 품질 명령 11개와 498개 파일·5,186개 테스트·일반 E2E 250개·플랫폼 E2E 45개·고정 HTTP 2개가 통과했고 main 운영 READY다. 모델 712개, 공개 Epoch 270개와 조직 AA 46개를 현재 자료로 전환했다. 데이터 반영 태그 `decision-workflow-2026-10-03`의 대상 `8b6fef7`은 보존한다. QA07~QA09는 사용자 요청으로 보류했으므로 DW7 전체 수용 완료로 표시하지 않는다. 다음 시작점은 4.3절과 [데이터 운영 기록](operations/decision-workflow-data-activation.md)이다.
 - 실행 계획 원본: [PLAN_decision-workflow.md](plans/PLAN_decision-workflow.md)다.
 - 제품 계약: [DESIGN.md](../DESIGN.md), [상세 설계](design/DESIGN_decision-workflow.md)다.
 - 초기 계획 작성 기준: `C:\Users\aquap\Desktop\AI Cost Dashboard`, 당시 main `ea2d2b6`이다. 현재 브랜치·검증 상태는 4.3절을 따른다.
@@ -80,9 +80,9 @@
 
 최종 자동 검증과 소유 기준은 [75개 증거표](operations/decision-workflow-acceptance.md), 적용 대상·영향·복구는 [운영 검토](operations/decision-workflow-release-review.md)다. 구현을 DW1부터 다시 시작하지 않는다.
 
-1. 현재 HEAD·브랜치·작업 트리를 확인한다. 구현 브랜치는 `codex/phase2c-data-integration`이며 최신 검증 제품 코드는 `ab9c0ee`다. 지정 브랜치에서 기록을 커밋하고 main에 fast-forward·push했다. 최신 기록 커밋은 제품 코드를 바꾸지 않으며 태그 `decision-workflow-2026-10-03`의 실제 대상은 Git에서 확인한다. 다른 작업자의 변경을 초기화하지 않는다.
+1. 현재 HEAD·브랜치·작업 트리를 확인한다. 구현 브랜치는 `codex/phase2c-data-integration`이며 최신 검증 제품 코드는 `410509c`다. 지정 브랜치에서 기록을 커밋하고 main에 fast-forward·push했다. 최신 기록 커밋은 제품 코드를 바꾸지 않으며 데이터 반영 태그 `decision-workflow-2026-10-03`은 기존 `8b6fef7`을 보존한다. 다른 작업자의 변경을 초기화하지 않는다.
 2. DW7-3의 실제 화면 낭독(QA07), 사용자 인쇄(QA08), J01~J03 사용자 검토(QA09)는 사용자 요청으로 보류했다. 자동 90개 화면 캡처·Tab 전체 여정·PDF를 실제 사용자 확인으로 대체하지 않으며 다시 진행하라는 요청 전에는 선행 조건으로 두지 않는다.
-3. 기존 캡처/PDF는 `captures/decision-workflow/dw7-3/`에 있다. 최신 전체 품질 로그는 `.data/dw-data-reader-gate-*.log`, 실제 운영 검증은 `.data/dw-data-final-{db,http,browser}.json`과 `captures/decision-workflow/production/`에 있다. 일반 E2E 외 조건부 HTTP 2개도 별도 통과했다. 운영 DB를 테스트 대상으로 사용하지 않았다.
+3. 기존 캡처/PDF는 `captures/decision-workflow/dw7-3/`에 있다. 빈 그래프 안내 보완의 최신 품질 로그는 `.data/dw-graph-*.log`, 데이터 운영 검증은 `.data/dw-data-final-{db,http,browser}.json`과 `captures/decision-workflow/production/`에 있다. `output/playwright/dw-graph-{empty,ready,production}.png`에서 입력 없는 안내와 유효한 점의 실제 산점도를 구분한다. 일반 E2E 외 조건부 HTTP 2개도 별도 통과했다. 운영 DB를 테스트 대상으로 사용하지 않았다.
 4. 실제 변경 migration은 `0017_model_identity_contract`, `0018_model_performance_publication`, `0019_model_discovery_evidence`, `0020_performance_model_mappings` 네 개다. 기존 0016과 계획 작성 당시 번호를 혼동하지 않는다. 새 reader/writer·개정/결과·public/organization scope를 보존한다.
 5. 실제 AA 무료 4페이지·689개 모델의 조회와 Production sensitive 키 등록을 마쳤다. 공개 Epoch 270개·조직 AA 46개를 발행했고 AA 643개는 정확 대응 근거가 없어 제외했다. 새 출처 4개는 enabled=true·auto_publish=false이며 기존 예약 그룹을 사용한다. 원문·출처 UUID·발행/포인터는 데이터 운영 기록과 `.data/dw-data-production-state.json`을 따른다. 새 키나 계정을 만들거나 미대응 모델을 유사 이름으로 합치지 않는다.
 6. reader/writer는 사용자 main push 요청에 따라 함께 배포됐다. 기술적 쓰기 중지 스위치는 없으며 사용 동결을 수행했다고 기록하지 않는다. 운영 확인 결과와 새 형식 저장 후 호환 복구 규칙은 운영 검토를 따른다.
