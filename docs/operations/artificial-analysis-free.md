@@ -1,8 +1,8 @@
 # AA 무료 자료를 조직 내부에서 수집한다
 
-2026-10-02에 [최신 Data API 문서](https://artificialanalysis.ai/data-api/docs)와 [무료 내부 이용 범위](https://artificialanalysis.ai/data-api)를 확인했다. 등록부는 `/api/v2/language/models/free`만 호출하고, 현재 무료 경로의 페이지 처리와 제공 필드를 사용한다. 공식 안내의 무료 호출 한도는 하루 100회이며, 서버에서 하루 1회 수집하는 기존 예산을 유지한다. 실제 키를 읽거나 인증한 smoke test를 실행하지 않았다.
+2026-10-03에 [최신 Data API 문서](https://artificialanalysis.ai/data-api/docs)와 [무료 내부 이용 범위](https://artificialanalysis.ai/data-api)를 재확인하고 실제 무료 호출을 통과했다. 등록부는 `/api/v2/language/models/free`만 호출하고, 현재 무료 경로의 페이지 처리와 제공 필드를 사용한다. 공식 안내의 무료 호출 한도는 하루 100회이며, 서버에서 하루 1회 수집하는 기존 예산을 유지한다. 실제 결과는 무료 tier·4페이지(200+200+200+89)·689개 모델과 지수 버전 4.3이다.
 
-서버 환경 변수는 `ARTIFICIAL_ANALYSIS_API_KEY`다. 브라우저·DB 출처 행·응답·로그·원문 근거에 키를 포함하지 않는다. 키가 없으면 `SOURCE_NOT_CONFIGURED`를 반환하고, 다른 Epoch 출처는 계속 사용할 수 있다. 키·계정·이용 조건의 준비와 운영 enabled·예약 설정은 별도 승인 범위다.
+서버 환경 변수는 `ARTIFICIAL_ANALYSIS_API_KEY`다. 검증한 기존 키를 사용자 승인으로 Production에 sensitive 유형으로 등록했고 운영 배포를 확인했다. 브라우저·DB 출처 행·응답·로그·원문 근거에 키를 포함하지 않는다. 키가 없으면 `SOURCE_NOT_CONFIGURED`를 반환하고, 다른 Epoch 출처는 계속 사용할 수 있다. 새 계정·유료 이용·Preview/Development 변수 변경은 진행하지 않았다.
 
 AA 출처는 조직 범위의 `model_performance`, connectorType `artificial-analysis-free`, parserVersion `artificial-analysis-free/1`로만 등록한다. 공개 또는 가격 출처에 연결하지 않으며, DB도 공개 AA 등록을 거부한다. 원문·후보·스냅숏은 해당 조직의 자료이고, 조회는 `project.read`, 대응 승인·성능 발행은 `contract.manage`를 확인한다. 현재 구성원 권한을 다시 확인하며, 내부 HTTP 응답은 no-store다.
 
@@ -12,7 +12,7 @@ AA 출처는 조직 범위의 `model_performance`, connectorType `artificial-ana
 
 이 승인에는 조직 계약 가격과 가격 현재 포인터가 필요하지 않다. 선택한 대응 ID 집합을 출처에 보관하고, 새 수집 실행은 그 집합을 고정한다. 이미 수집한 실행에는 새 대응을 소급 적용하지 않으며, 해당 실행의 대응 ID 집합은 DB에서 변경을 금지한다. 따라서 대응을 승인한 뒤 새 실행으로 수집하고, 같은 검증 내용과 경고를 확인하여 성능을 발행한다.
 
-로컬 마이그레이션 `0020_performance_model_mappings`는 출처와 실행에 대응 ID 배열을 추가한다. 기존 가격/계약 manifest와 포인터 제약은 유지하고, 출처·범위가 다른 대응과 같은 조건의 중복 대응을 거부한다. 이전 실행과 기존 스냅숏의 바이트·해시는 변환하지 않는다. 운영 DB에 이 마이그레이션을 적용하지 않았다.
+마이그레이션 `0020_performance_model_mappings`는 출처와 실행에 대응 ID 배열을 추가한다. 기존 가격/계약 manifest와 포인터 제약은 유지하고, 출처·범위가 다른 대응과 같은 조건의 중복 대응을 거부한다. 이전 실행과 기존 스냅숏의 바이트·해시는 변환하지 않는다. 2026-10-03 main 배포에서 운영 DB 적용·저장소 해시 대조를 확인했다.
 
 ## 제공한 값과 누락한 값을 구분한다
 
@@ -26,4 +26,4 @@ AA 출처는 조직 범위의 `model_performance`, connectorType `artificial-ana
 
 예약 수집은 기존 benchmarks 그룹과 같은 UTC 날짜의 실행을 사용한다. 등록·enabled가 된 조직 AA 성능 출처만 조직 예약 수집에 포함하고, 계약 가격은 포함하지 않는다. 시스템은 해당 실행에 고정한 대응 배열만 읽으며 사용자 조회나 발행 권한을 얻지 않는다. 같은 날짜에 완료한 실행은 already_completed로 반환하고 다시 요청하지 않는다. 날짜별 보고와 실제 AA 수집은 별도 결과로 기록한다.
 
-실제 무료 키 smoke test, 출처 enabled·예약 활성화와 운영 확인은 대기한다. 로컬 시험은 합성 키와 보존한 출처 fixture를 사용하고 유료 요청을 실행하지 않는다.
+실제 무료 호출·출처 `7875ef54-87c9-4e39-bb9e-15ed4288aaf7`의 enabled=true·auto_publish=false 등록을 마쳤다. 기존 benchmarks 예약 그룹을 사용하고 예약 설정은 변경하지 않았다. 이름·제공사·평가 변형이 정확히 일치한 46개를 승인한 새 고정 대응 실행에서 발행했으며 근거가 부족한 643개는 사유를 남겨 제외했다. 조직 현재 발행은 `1396ac9f-5fff-4a97-ae8c-897fa5254c69`, generation 1이다. 공개로 발행하지 않았고 운영 원문·상태·조직 현재 API의 익명 접근은 401임을 확인했다. [데이터 운영 기록](decision-workflow-data-activation.md)에 원문·발행 식별자와 검증 결과를 보존한다.

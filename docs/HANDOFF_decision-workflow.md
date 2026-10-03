@@ -1,12 +1,12 @@
 # 최신 모델 기반 의사결정 흐름 구현 인수인계
 
 - 작성일: 2026-10-01, 한국 시간이다.
-- 상태: 2026-10-03에 DW1~DW6 구현과 DW7 자동 통합·화면·보안 검증을 마치고, 사용자 승인으로 main `20d64b1`을 push해 운영 READY·0017~0020 적용·기존 출처/포인터 유지를 확인했다. 최종 제품 코드·시험 `d0e728e`의 품질 명령 11개와 498개 파일·5,180개 테스트·일반 E2E 249개·플랫폼 E2E 45개·고정 HTTP 2개가 통과했다. 실제 화면 낭독·사용자 인쇄/J01~J03 확인·실제 AA·새 출처/포인터·태그는 대기다. DW7 전체 완료로 표시하지 않는다. 다음은 아래 4.3절과 운영 검토의 남은 항목이다.
+- 상태: 2026-10-03에 DW1~DW6 구현·DW7 자동 검증과 최신 데이터의 운영 반영을 마쳤다. 최신 제품 코드 `ab9c0ee`의 품질 명령 11개와 498개 파일·5,184개 테스트·일반 E2E 249개·플랫폼 E2E 45개·고정 HTTP 2개가 통과했고 main 운영 READY다. 모델 712개, 공개 Epoch 270개와 조직 AA 46개를 현재 자료로 전환했다. 태그는 `decision-workflow-2026-10-03`을 사용한다. QA07~QA09는 사용자 요청으로 보류했으므로 DW7 전체 수용 완료로 표시하지 않는다. 다음 시작점은 4.3절과 [데이터 운영 기록](operations/decision-workflow-data-activation.md)이다.
 - 실행 계획 원본: [PLAN_decision-workflow.md](plans/PLAN_decision-workflow.md)다.
 - 제품 계약: [DESIGN.md](../DESIGN.md), [상세 설계](design/DESIGN_decision-workflow.md)다.
 - 초기 계획 작성 기준: `C:\Users\aquap\Desktop\AI Cost Dashboard`, 당시 main `ea2d2b6`이다. 현재 브랜치·검증 상태는 4.3절을 따른다.
 - 계획 규모: 7개 단계·46개 하위 작업·수용 기준 75개다. 데이터·계산·UI 교차 검토와 문서 검사를 완료했다.
-- 최신 승인: 2026-10-03 사용자가 'Main push 해줘'로 main 반영/push와 Git 연동 운영 배포·0017~0020 적용을 요청했다. 아래 4.3절의 과거 승인 대기 기록보다 이 요청을 우선한다. 적용 결과와 남은 수동 확인은 [운영 검토](operations/decision-workflow-release-review.md)에 기록한다. 작업 브랜치 push·출처/포인터/설정 변경·태그는 승인 범위에 포함하지 않는다.
+- 최신 승인: 2026-10-03 main push 요청에 이어 실제 AA 무료 호출·새 출처 등록/활성화/발행·현재 자료 전환·릴리스 태그를 요청했다. AA Production 키 등록과 필요한 수정·기록의 main push를 진행한다. 실제 화면 낭독·인쇄·사용자 여정은 '이건 넘기고 다음꺼 진행하자'로 보류했다. 아래 이전 승인 대기 이력보다 이 지시를 우선하며 작업 브랜치 push·기존 태그 이동·다른 환경/예약 변경은 포함하지 않는다.
 
 ## 1. 요청과 승인 범위
 
@@ -80,13 +80,13 @@
 
 최종 자동 검증과 소유 기준은 [75개 증거표](operations/decision-workflow-acceptance.md), 적용 대상·영향·복구는 [운영 검토](operations/decision-workflow-release-review.md)다. 구현을 DW1부터 다시 시작하지 않는다.
 
-1. 현재 HEAD·브랜치·작업 트리를 확인한다. 구현 브랜치는 `codex/phase2c-data-integration`이며 검증한 제품 코드·시험은 `d0e728e`다. 사용자 승인으로 기존 main `0051c80`부터 `20d64b1`까지 fast-forward·push하고 운영 확인을 마쳤다. 이후 문서 커밋은 제품 코드를 바꾸지 않는다. 다른 작업자의 변경을 초기화하지 않는다.
-2. 계획과 증거표의 미완료 항목을 확인한다. DW7-3의 실제 화면 낭독(QA07), 사용자 인쇄(QA08), J01~J03 사용자 검토(QA09)는 대기다. 자동 90개 화면 캡처·Tab 전체 여정·PDF를 수동 확인으로 대체하지 않는다.
-3. 캡처/PDF는 `captures/decision-workflow/dw7-3/`, 전체 로그는 `.data/dw7-final-*.log`에 있다. 일반 E2E 249개 외 조건부 HTTP 2개는 `dw7-final-http-e2e.log`에서 별도 통과했다. 운영 DB를 테스트 대상으로 사용하지 않았다.
+1. 현재 HEAD·브랜치·작업 트리를 확인한다. 구현 브랜치는 `codex/phase2c-data-integration`이며 최신 검증 제품 코드는 `ab9c0ee`다. 지정 브랜치에서 기록을 커밋하고 main에 fast-forward·push했다. 최신 기록 커밋은 제품 코드를 바꾸지 않으며 태그 `decision-workflow-2026-10-03`의 실제 대상은 Git에서 확인한다. 다른 작업자의 변경을 초기화하지 않는다.
+2. DW7-3의 실제 화면 낭독(QA07), 사용자 인쇄(QA08), J01~J03 사용자 검토(QA09)는 사용자 요청으로 보류했다. 자동 90개 화면 캡처·Tab 전체 여정·PDF를 실제 사용자 확인으로 대체하지 않으며 다시 진행하라는 요청 전에는 선행 조건으로 두지 않는다.
+3. 기존 캡처/PDF는 `captures/decision-workflow/dw7-3/`에 있다. 최신 전체 품질 로그는 `.data/dw-data-reader-gate-*.log`, 실제 운영 검증은 `.data/dw-data-final-{db,http,browser}.json`과 `captures/decision-workflow/production/`에 있다. 일반 E2E 외 조건부 HTTP 2개도 별도 통과했다. 운영 DB를 테스트 대상으로 사용하지 않았다.
 4. 실제 변경 migration은 `0017_model_identity_contract`, `0018_model_performance_publication`, `0019_model_discovery_evidence`, `0020_performance_model_mappings` 네 개다. 기존 0016과 계획 작성 당시 번호를 혼동하지 않는다. 새 reader/writer·개정/결과·public/organization scope를 보존한다.
-5. 실제 AA 무료 자격·키·조직 범위·승인 대응·최소 호출 결과를 확인한다. 아직 실제 AA 호출은 하지 않았다. OpenRouter/models.dev/Epoch의 무료 실측은 `.data/dw7-4-free-source-probe.log`에 안전한 메타데이터만 있다.
+5. 실제 AA 무료 4페이지·689개 모델의 조회와 Production sensitive 키 등록을 마쳤다. 공개 Epoch 270개·조직 AA 46개를 발행했고 AA 643개는 정확 대응 근거가 없어 제외했다. 새 출처 4개는 enabled=true·auto_publish=false이며 기존 예약 그룹을 사용한다. 원문·출처 UUID·발행/포인터는 데이터 운영 기록과 `.data/dw-data-production-state.json`을 따른다. 새 키나 계정을 만들거나 미대응 모델을 유사 이름으로 합치지 않는다.
 6. reader/writer는 사용자 main push 요청에 따라 함께 배포됐다. 기술적 쓰기 중지 스위치는 없으며 사용 동결을 수행했다고 기록하지 않는다. 운영 확인 결과와 새 형식 저장 후 호환 복구 규칙은 운영 검토를 따른다.
-7. main push와 배포의 0017~0020 적용은 사용자 승인으로 완료했다. 작업 브랜치 push·Vercel 설정/예약·출처 활성화·포인터·태그는 별도 승인 대기다. 새 형식이 저장된 뒤 구형 reader/writer로 단순 복원하거나 저장 결과/승인/원문을 삭제하지 않는다.
+7. main 운영 반영·0017~0020 적용·새 출처 활성화·현재 자료 전환을 완료했다. 최종 공개 카탈로그는 `pub-20261003-68ea22a8adec`, generation 8과 모델 712개다. 정확 가격의 적용일·등급 분류와 AA 추가 대응은 자료가 확인된 뒤 검토할 후속 작업이며 신규 모델 자동 승인은 포함하지 않는다. 새 형식이 저장된 뒤 구형 reader/writer로 단순 복원하거나 저장 결과/승인/원문을 삭제하지 않는다.
 8. 승인/실제 확인 결과를 계획·운영 검토에 기록한다. 새 결함은 반례 RED→GREEN→회귀→커밋으로 처리한다. 제품 코드가 바뀌지 않은 문서 확인만을 이유로 이미 통과한 전체 검사를 반복하지 않는다.
 
 ### 4.4 특히 혼동하기 쉬운 계약
