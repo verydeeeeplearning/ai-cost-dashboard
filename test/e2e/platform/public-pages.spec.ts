@@ -4,6 +4,22 @@ import { expect, test } from '@playwright/test'
 /** 로그인 없이 읽는 공개 기준정보 API다. 현재 버전(A2), 버전 목록(P1), 버전 원문(P2)이다. */
 const PUBLIC_CATALOG = /^\/api\/catalog\/(current|releases(\/[^/]+\/data)?)$/
 
+test('프로젝트 없는 방문자의 실적 메뉴는 프로젝트 선택과 로그인 안내를 연다', async ({ page }) => {
+  await setupClerkTestingToken({ page })
+  await page.goto('/models')
+  const link = page
+    .getByRole('navigation', { name: '화면' })
+    .getByRole('link', { name: '실적·변경' })
+  await expect(link).toHaveAttribute('href', '/projects')
+  await link.click()
+  await expect(page).toHaveURL(/\/projects$/)
+  await expect(page.getByRole('heading', { name: '프로젝트', exact: true })).toBeVisible()
+  await expect(page.getByText(/프로젝트를 보려면, 로그인한다/)).toBeVisible()
+  await expect(
+    page.locator('main').getByRole('link', { name: '로그인', exact: true }),
+  ).toHaveAttribute('href', '/sign-in?redirect_url=%2Fprojects')
+})
+
 test('방문자의 공개 조회 화면은 로그인이 필요한 플랫폼 API를 요청하지 않는다', async ({ page }) => {
   await setupClerkTestingToken({ page })
   const apiRequests: string[] = []

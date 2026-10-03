@@ -85,13 +85,24 @@ export function NavRailClient({ authEnabled = false }: { readonly authEnabled?: 
   const { state } = useScenarioStore()
   const query = useMemo(() => (state.status === 'ready' ? screenQuery(state) : ''), [state])
   const hrefFor = useCallback((path: string) => `${path}${query}`, [query])
+  const projectId =
+    pathname.match(/^\/projects\/([^/]+)(?:\/|$)/)?.[1] ??
+    (pathname === '/projects' || state.status !== 'ready'
+      ? undefined
+      : state.savedRevision?.projectId)
   return authEnabled ? (
-    <ManagementNavRail currentPath={pathname} hrefFor={hrefFor} workflow />
+    <ManagementNavRail
+      currentPath={pathname}
+      hrefFor={hrefFor}
+      workflow
+      {...(projectId === undefined ? {} : { projectId })}
+    />
   ) : (
     <NavRail
       currentPath={pathname}
       hrefFor={hrefFor}
       workflow
+      {...(projectId === undefined ? {} : { projectId })}
       management={{
         isSignedIn: false,
         organizations: [],

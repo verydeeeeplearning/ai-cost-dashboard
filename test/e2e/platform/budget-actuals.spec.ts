@@ -153,7 +153,13 @@ test('실적 CSV를 미리보기·정상 행 확정·매핑한 뒤, 예산 기�
   await captureAll(page, directory, 'billing-tab', panel)
 
   // Act: 예산 대비 실적 화면에서 예산 기간마다 날짜를 지정한다.
-  await page.goto(`/projects/${projectId}/actuals`)
+  await page.goto(`/projects/${projectId}`)
+  const actualsLink = page
+    .getByRole('navigation', { name: '화면' })
+    .getByRole('link', { name: '실적·변경' })
+  await expect(actualsLink).toHaveAttribute('href', `/projects/${projectId}/actuals`)
+  await actualsLink.click()
+  await expect(page).toHaveURL(new RegExp(`/projects/${projectId}/actuals$`))
   await expect(page.getByText(/1년차·2년차 같은 예산 기간은 실제 날짜가 아니다/)).toBeVisible()
   const starts = page.getByLabel(/ 시작일$/)
   const ends = page.getByLabel(/ 종료일\(제외\)$/)

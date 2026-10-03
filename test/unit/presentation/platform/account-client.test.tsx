@@ -112,6 +112,21 @@ describe('AccountClient', () => {
 })
 
 describe('ManagementNavRail', () => {
+  it('전달받은 프로젝트 문맥을 실적 메뉴에 연결한다', () => {
+    mocks.request.mockResolvedValue(me)
+    render(
+      <ManagementNavRail
+        workflow
+        projectId="selected-project"
+        currentPath="/models"
+        hrefFor={(path) => `${path}?rev=stored-revision`}
+      />,
+    )
+    expect(screen.getByRole('link', { name: '실적·변경' })).toHaveAttribute(
+      'href',
+      '/projects/selected-project/actuals',
+    )
+  })
   it('계정 전환 중에는 이전 관리자의 역할 링크와 조직 이름을 표시하지 않는다', async () => {
     mocks.request.mockResolvedValue({ ...me, platformRoles: ['platform_admin'] })
     const view = render(<ManagementNavRail currentPath="/account" hrefFor={(path) => path} />)

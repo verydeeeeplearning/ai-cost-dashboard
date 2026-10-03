@@ -24,12 +24,24 @@ describe('NavRail', () => {
         'href',
         '/hardware?s=kept',
       )
-      expect(screen.getByRole('link', { name: '실적·변경' })).toHaveAttribute(
-        'href',
-        '/models?s=kept',
-      )
+      expect(screen.getByRole('link', { name: '실적·변경' })).toHaveAttribute('href', '/projects')
     },
   )
+  it('실적·변경은 선택한 프로젝트의 실적 경로를 사용하고 공개 시나리오 주소를 추가하지 않는다', () => {
+    const hrefFor = vi.fn((path: string) => `${path}?s=private-input`)
+    render(
+      <NavRail
+        workflow
+        currentPath="/projects/project-one/actuals"
+        projectId="project-one"
+        hrefFor={hrefFor}
+      />,
+    )
+    const link = screen.getByRole('link', { name: '실적·변경' })
+    expect(link).toHaveAttribute('href', '/projects/project-one/actuals')
+    expect(link).toHaveAttribute('aria-current', 'page')
+    expect(hrefFor).not.toHaveBeenCalledWith('/projects')
+  })
   it('플랫폼 관리자에게 조직 권한과 별도로 플랫폼 역할 관리 링크를 표시한다', () => {
     render(
       <NavRail

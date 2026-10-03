@@ -15,10 +15,12 @@ export function ManagementNavRail({
   currentPath,
   hrefFor,
   workflow = false,
+  projectId,
 }: {
   readonly currentPath: string
   readonly hrefFor: (path: string) => string
   readonly workflow?: boolean
+  readonly projectId?: string
 }) {
   const { isLoaded, isSignedIn, userId } = useAuth()
   const api = usePlatformApiClient()
@@ -72,6 +74,7 @@ export function ManagementNavRail({
       currentPath={currentPath}
       hrefFor={hrefFor}
       workflow={workflow}
+      {...(projectId === undefined ? {} : { projectId })}
       management={{
         isSignedIn: isSignedIn === true,
         platformRoles: me?.platformRoles ?? [],
