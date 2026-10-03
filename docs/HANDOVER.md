@@ -1,6 +1,6 @@
 # AI Cost Dashboard 작업 인수인계
 
-**2026-10-03 최신 승인**: 사용자가 'Main push 해줘'로 검증한 DW 구현의 main 반영/push와 이에 따른 운영 배포·0017~0020 적용을 요청했다. 적용 결과는 [DW 운영 검토](operations/decision-workflow-release-review.md)의 최신 기록을 따른다. 아래의 운영 승인 대기 문구는 이 요청 전의 기록이다. 실제 화면 낭독·사용자 인쇄/J01~J03 확인·실제 AA·새 출처/포인터/환경/태그는 별도 대기한다.
+**2026-10-03 최신 운영 결과**: 사용자 'Main push 해줘' 승인으로 검증한 DW 구현을 main `20d64b1`에 반영·push하고, 운영 READY와 0017~0020 적용 기록·해시 대조를 확인했다. 배포 전 암호화 백업·격리 복원을 통과했고, 기존 출처 8개·카탈로그 generation 3과 포인터를 유지했다. 공개 화면 11개·보호 API·브라우저 화면 4개도 확인했다. 적용 결과는 [DW 운영 검토](operations/decision-workflow-release-review.md)의 최신 기록을 따른다. 실제 화면 낭독·사용자 인쇄/J01~J03·실제 AA·새 출처/포인터/환경/태그는 별도 대기하며 아래의 운영 승인 대기 문구는 이 요청 전의 기록이다.
 
 **2026-10-03 최신 작업**: 최신 모델 기반 의사결정 흐름의 DW1~DW6 구현과 DW7 자동 통합·화면·보안 검증을 지정 브랜치 `codex/phase2c-data-integration`에서 마쳤다. 최종 제품 코드·시험 `d0e728e`의 품질 명령 11개, 498개 파일·5,180개 테스트·일반 E2E 249개·플랫폼 E2E 45개·고정 HTTP 2개가 통과했다. 실제 화면 낭독/사용자 인쇄/J01~J03 확인, 실제 AA 키, 운영 반영과 reader/writer 배포 조건은 대기다. 현재 시작점은 [DW 인수인계 4.3절](HANDOFF_decision-workflow.md#43-착수-시-실행할-첫-작업)과 [운영 검토](operations/decision-workflow-release-review.md)다. 아래의 2B·2C·2D 이력과 기존 운영 승인 기록은 보존한다.
 

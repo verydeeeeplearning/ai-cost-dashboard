@@ -52,7 +52,7 @@ DW6 전체 검사는 498개 파일·5,175개, 일반 E2E 248개·인증 44개·H
 | 0019 | `drizzle/0019_model_discovery_evidence.sql`      | 원문 저장 상한은 8MiB이며 등록한 models.dev JSON만 5MiB 초과를 허용하는 트리거다. 다른 원문은 5MiB다. |
 | 0020 | `drizzle/0020_performance_model_mappings.sql`    | 출처/실행의 선택 대응 ID, 설정 불변 예외와 대응 범위 검증, AA 조직 성능 출처 제약이다.                |
 
-0017·0020은 기존 제약/트리거도 바꾸므로 새 테이블 추가만으로 설명하지 않는다. 기존 행과 해시를 재작성하지 않는다. 로컬 upgrade·불변·schema drift 시험과 `pnpm db:check`를 확인하고 운영 적용 직전에 기존 백업/복구 절차로 승인한 백업을 확보한다. 운영 DB의 실제 적용 목록은 이번 작업에서 조회하지 않았다. 적용 후 migration 기록·건강 상태·기존 저장 실행과 가격/성능 포인터를 확인한다.
+0017·0020은 기존 제약/트리거도 바꾸므로 새 테이블 추가만으로 설명하지 않는다. 기존 행과 해시를 재작성하지 않는다. 로컬 upgrade·불변·schema drift 시험과 `pnpm db:check`를 확인했고, 아래 2026-10-03 운영 기록에서 백업·격리 복원과 0017~0020 적용·해시 대조를 확인했다. 운영에는 기존 저장 실행과 승인 예산 행이 없으므로 실제 저장·승인 여정은 자동 시험 근거와 사용자 확인 대기를 구분한다.
 
 ## 무료 출처와 포인터 변경안
 
@@ -100,3 +100,13 @@ DW6 전체 검사는 498개 파일·5,175개, 일반 E2E 248개·인증 44개·H
 배포 전 운영 건강 상태는 database=ok·auth=configured·region=sin1·commit=0051c80이었다. 운영 DB는 Postgres 18과 마이그레이션 0000~0016의 적용 기록 17개를 확인했다. 공개 카탈로그는 `pub-20261001-c2d5b53fb1d4`, generation 3이다. 운영 출처 8개의 행 해시와 기존 포인터 해시는 `.data/dw-main-pre-db.json`에 기록했다. 비밀 값과 원문은 출력하거나 커밋하지 않는다.
 
 배포 전 백업 `backups/decision-workflow-pre-main-2026-10-03.aicdb`를 생성하고, 별도 메모리 PGlite에 복원해 행 수·내용 해시·제약 대조를 통과했다. 파일 SHA-256은 `2d45b0b7aea73b8371f0fcdc25746c677d2f57067259f5abe10086c369b7a2d9`이며 `.data/dw-main-backup.log`에 verified=true를 기록했다. 기존 백업 모듈과 [PostgreSQL Windows 안내](https://www.postgresql.org/download/windows/)의 EDB 휴대용 Postgres 18 클라이언트를 사용했다. Windows 클라이언트의 CA 경로를 Node의 신뢰 인증서 파일로 지정했으며 TLS verify-full을 유지했다. 백업 암호는 `%LOCALAPPDATA%/AI Cost Dashboard/backup-keys/decision-workflow-2026-10-03.dpapi`에 현재 Windows 사용자 DPAPI로 보호하고, 백업과 별도로 보관한다. 복원에는 같은 Windows 계정의 보호 암호가 필요하며 암호 값과 DB 주소를 기록하지 않는다.
+
+## 2026-10-03 운영 적용 결과
+
+검증한 작업 브랜치를 main에 fast-forward로 병합하고, `0051c80`에서 `20d64b1`로 push했다. Git 연동 운영 배포 `dpl_44dNTpoACvRWBg8VxvP8nWYnWzbh`는 READY이며 빌드 시간은 1분 59초였다. [운영 서비스](https://ai-cost-dashboard-six.vercel.app)의 건강 상태는 database=ok·auth=configured·region=sin1·commit=20d64b1이었다. 이후 문서 기록 커밋은 같은 제품 코드·시험·마이그레이션을 유지한다.
+
+빌드에서 0017~0020을 적용하고, 직접 읽기 전용 조회로 0000~0020의 적용 기록 21개를 저장소 해시와 대조해 불일치 0개를 확인했다. 기존 공개 가격 릴리스·generation 3·내용 해시와 GPU/InferenceX/성능/환율 참조를 유지했다. 기존 청구/카탈로그 포인터와 출처 8개의 기존 열 행 해시가 배포 전과 같았다. 0020에서 추가한 대응 ID 열은 기존 행 해시 대조에서 제외했으며 새 성능 포인터는 0개다. 출처 등록/활성화·포인터 전환·Vercel 환경/예약 변경·작업 브랜치/태그 push는 수행하지 않았다.
+
+공개 화면 11개와 카탈로그/성능/건강 상태 API는 200이고, 익명 프로젝트·조직 API는 401이었다. Chromium의 검토 홈·업무·모델·GPU 화면 4개에서 제목·가로 넘침·클라이언트 오류를 확인했고, 오류 0개와 캡처 4개를 기록했다. 검토 홈과 모델 캡처도 직접 확인했다. 운영 계정의 저장/승인/실적 자료를 생성하지 않았으며 실제 화면 낭독·사용자 인쇄/J01~J03·AA 호출은 계속 대기한다.
+
+증거는 `.data/dw-main-{pre-db,post-db,pre-catalog,post-catalog,http,browser,deployments}.json`, `.data/dw-main-build.log`와 `captures/decision-workflow/production/`에 보관한다. 수동 확인이 남아 있으므로 DW7 전체 완료로 표시하지 않는다. GitHub CI를 추가하거나 사용하지 않았다.

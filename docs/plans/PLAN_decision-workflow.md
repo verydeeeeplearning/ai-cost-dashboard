@@ -1087,6 +1087,8 @@ REFACTOR: 정리한 범위, 재검증:
 
 ### DW7-5 최종 품질·운영 검토 기록(2026-10-03)
 
+- 운영 적용 결과: 사용자 main push 승인 후 암호화 백업·격리 복원을 확인하고, main `20d64b1`을 push했다. Git 연동 운영 배포는 READY이며 0017~0020과 전체 적용 기록 21개의 해시 대조를 통과했다. 운영 건강 상태 database=ok·auth=configured·region=sin1, 기존 출처 8개·generation 3·가격/성능/환율/GPU/InferenceX 참조 유지, 공개 화면 11개·익명 보호 API 2개·브라우저 4개를 확인했다. 구체적인 SHA·배포 ID·증거·복구는 [운영 검토](../operations/decision-workflow-release-review.md)의 최신 기록을 따른다. 실제 수동 확인·AA·출처/포인터·설정/태그는 계속 대기하므로 DW7 전체 완료로 표시하지 않는다.
+
 - 최신 승인: 최종 검증 결과 안내 후 사용자가 'Main push 해줘'로 main 반영/push와 Git 연동 운영 배포·0017~0020 적용을 요청했다. 따라서 아래의 운영 push 승인 대기 기록은 이 요청 전의 상태다. 이전의 미리보기 선행·동결 창 확인 순서를 추가 승인 조건으로 적용하지 않으며, reader/writer는 함께 배포된다. 실제 수동 확인·AA·작업 브랜치 push·환경/출처/포인터/태그는 계속 대기한다. 적용 결과는 [운영 검토](../operations/decision-workflow-release-review.md)에 기록한다.
 
 - 최종 제품 코드·시험 SHA는 `d0e728e`, 검증 중 기록 커밋은 `22c5f18`이다. 이후 문서 변경만 있으며 source/test/package/migration을 바꾸지 않았다. 현재 로컬 main `0051c80`의 포함 검사도 통과했다. 계획 작성 시 main `ea2d2b6`과 현재 상태를 구분한다.
