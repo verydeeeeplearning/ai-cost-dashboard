@@ -1,6 +1,6 @@
 # HTML 가격표 수집의 Scrapling 전환 계획
 
-**Status**: 로컬 구현·통합 품질 검사를 완료했고, 2026-10-03 사용자 승인으로 main push와 운영 배포 확인을 진행한다.
+**Status**: 2026-10-03 사용자 승인으로 main push·Production READY·공개 응답과 Python 인증 차단을 확인했다. 실제 인증 수집·발행 확인은 남아 있다.
 **Started**: 2026-10-03
 **Last Updated**: 2026-10-03
 
@@ -54,3 +54,5 @@
 - 2026-10-03, 7-8: 공통 품질 명령 11개가 모두 통과했다. 커버리지 시험은 500개 파일·5,205개이며 문장 92.70%·분기 86.44%·함수 92.46%·줄 94.02%다. 일반 E2E 251개와 플랫폼 E2E 46개가 통과했고, 일반 E2E의 기존 고정 HTTP 2개는 기존 실행 조건대로 제외했다. Next.js 빌드·정적 화면 10개·클라이언트 비밀 검사·DB 드리프트·계층 검사를 통과했다. `pnpm audit --prod`와 Linux Python 의존성 22개의 pip-audit에서 알려진 취약점이 없었다. 명령별 증거는 `.data/scrapling-{typecheck,lint,format,arch,db-check,coverage,e2e,platform-e2e,static,build,audit,python,python-audit}.log`에 보존한다.
 - 2026-10-03, 7-8: [운영 절차](../operations/scrapling-ingestion.md)에 로컬 실행·Vercel Python 구성·인증·크기·복구·운영 확인 5개를 기록했다. main·작업 브랜치 push, Vercel 설정 변경, 운영 공급업체 조회·수집·발행은 실행하지 않았다. 구현 커밋은 지정 브랜치의 7-6 `36b2a2e`, 7-7 `51d8add`이며, 운영 반영과 실제 수집을 확인하기 전에는 단계 전체 완료로 표시하지 않는다.
 - 2026-10-03 main 반영 승인: 사용자가 'main에 push해줘'로 운영 반영을 승인했다. 원격 main의 가격 표시·로그인·아이콘 보완 `de8e26a`를 충돌 없이 통합하고, 공통 품질 명령 11개와 Python 시험 10개를 다시 통과했다. 일반 E2E 252개와 플랫폼 E2E 46개이며 일반 E2E의 기존 고정 HTTP 3개는 실행 조건대로 제외했다. 커버리지는 문장 92.68%·분기 86.36%·함수 92.47%·줄 94.02%다. 원격에서 추가한 시험의 기존 미사용 변수 lint 경고 7개는 오류 0개와 구분한다. 통합 증거는 `.data/scrapling-merge-*.log`에 보존한다. 기존 사용 가이드의 커밋도 보존하며, 작업 브랜치·태그 push와 환경/예약/자료 발행 변경은 이번 main push에 포함하지 않는다.
+- 2026-10-03 운영 반영: 통합 코드 `e404658`을 main에 push했고, 배포 `dpl_CAGgq2juia4u7ZWYFxfNKTWYF6XD`의 Production READY(58.676초)를 확인했다. 통합 커버리지 시험은 501개 파일·5,215개다. 공개 HTTP 9개가 200이고, 건강 상태는 database=ok·auth=configured·sin1·e404658이다. 모델 712개와 기존 현재 가격·GPU·환율·Epoch 포인터를 유지했다. Python 함수의 인증 없는 POST는 401·private, no-store이며 배포의 error 로그는 0개다. 저장소는 비공개이고 작업 트리는 깨끗했다.
+- 2026-10-03 실제 수집의 미확인: Vercel Production sensitive 변수는 내려받을 때 `[SENSITIVE]` 대체 값을 사용한다. 최초 직접 조회 도구가 이 대체 값을 사용해 401을 받았으며 제품 수집 실패·RED로 처리하지 않는다. 프로젝트의 `.env.local`과 `.env.platform.local`에는 실제 CRON_SECRET이 없으므로, 실제 인증 수집은 통과로 표시하지 않는다. 운영 키·예약·출처·현재 자료·DB를 변경하지 않았다. `.data/scrapling-production-probe.json`과 배포 JSON·오류 로그에 확인 범위를 보존한다. main push 승인은 실행했으며 운영 수집·발행·태그 확인이 남았으므로 단계 전체 완료는 유지하지 않는다.
