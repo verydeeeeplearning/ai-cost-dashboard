@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { CandidateRecord, NewEvidence } from '@/application/platform/ports/ingestion'
 import { DrizzleIngestionRepository } from '@/infrastructure/db/repositories/ingestion-repository'
 import { DrizzleUnitOfWork } from '@/infrastructure/db/unit-of-work'
@@ -121,6 +121,52 @@ describe('수집 저장소', () => {
     expect(
       (await repository.findCandidates([first[0]!.id, randomUUID()])).map((item) => item.id),
     ).toEqual([first[0]!.id])
+  })
+
+  it('후보 501개의 저장은 제한한 묶음으로 수행하고 충돌 상태·입력 순서·묶음 사이 중복을 보존한다', async () => {
+    const repository = new DrizzleIngestionRepository(database.db)
+    const run = newRun()
+    await repository.insertRun(run)
+    const evidence = await repository.addEvidence(newEvidence(run.id))
+    const existing = newCandidate(run.id, evidence.id, 'existing')
+    await repository.addCandidates([existing])
+    await database.client.query("update staged_records set state='rejected' where id=$1", [
+      existing.id,
+    ])
+    const candidates = Array.from({ length: 501 }, (_, index) =>
+      newCandidate(run.id, evidence.id, `item-${index}`),
+    )
+    candidates[249] = { ...candidates[1]!, id: randomUUID() }
+    candidates[250] = { ...candidates[0]!, id: randomUUID() }
+    candidates[500] = { ...existing, id: randomUUID() }
+    const execute = vi.spyOn(database.db, 'execute')
+    const stored = await repository.addCandidates(candidates)
+    expect(execute.mock.calls.length).toBeLessThanOrEqual(4)
+    execute.mockRestore()
+    expect(stored.map((row) => row.logicalKey)).toEqual(candidates.map((row) => row.logicalKey))
+    expect(stored[250]).toEqual(stored[0])
+    expect(stored[249]).toEqual(stored[1])
+    expect(stored[500]).toMatchObject({ id: existing.id, state: 'rejected' })
+    expect(await repository.listCandidates(run.id)).toHaveLength(499)
+    const emptyExecute = vi.spyOn(database.db, 'execute')
+    expect(await repository.addCandidates([])).toEqual([])
+    expect(emptyExecute).not.toHaveBeenCalled()
+    emptyExecute.mockRestore()
+  })
+
+  it('다음 후보 묶음의 저장이 실패하면 같은 작업 단위의 앞선 후보도 남기지 않는다', async () => {
+    const repository = new DrizzleIngestionRepository(database.db)
+    const run = newRun()
+    await repository.insertRun(run)
+    const evidence = await repository.addEvidence(newEvidence(run.id))
+    const candidates = Array.from({ length: 501 }, (_, index) =>
+      newCandidate(run.id, evidence.id, `atomic-${index}`),
+    )
+    candidates[500] = { ...candidates[500]!, evidenceId: randomUUID() }
+    await expect(
+      new DrizzleUnitOfWork(database.db).run((tx) => tx.ingestion.addCandidates(candidates)),
+    ).rejects.toThrow()
+    expect(await repository.listCandidates(run.id)).toEqual([])
   })
 
   it('발행 검토에서 안전한 원문 메타데이터와 연속 페이지를 다시 읽는다', async () => {

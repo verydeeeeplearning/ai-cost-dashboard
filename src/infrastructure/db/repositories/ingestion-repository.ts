@@ -423,26 +423,64 @@ export class DrizzleIngestionRepository implements IngestionRepository {
   async addCandidates(
     candidates: readonly Omit<CandidateRecord, 'state'>[],
   ): Promise<readonly CandidateRecord[]> {
-    const stored: CandidateRecord[] = []
-    for (const candidate of candidates) {
-      const scopeKey = scopeKeyOf(candidate.scope)
+    const keyOf = (candidate: Omit<CandidateRecord, 'state'>) =>
+      JSON.stringify([
+        scopeKeyOf(candidate.scope),
+        candidate.sourceId.toLowerCase(),
+        candidate.runId.toLowerCase(),
+        candidate.kind,
+        candidate.logicalKey,
+        candidate.contentHash,
+      ])
+    const stored = new Map<string, CandidateRecord>()
+    for (let offset = 0; offset < candidates.length; offset += 250) {
+      const values = candidates.slice(offset, offset + 250).map(
+        (candidate) => sql`(
+        ${candidate.id},${candidate.sourceId},${candidate.runId},${candidate.evidenceId},${scopeKeyOf(candidate.scope)},
+        ${organizationOf(candidate.scope)},${candidate.kind},${candidate.logicalKey},${candidate.contentHash},
+        ${JSON.stringify(candidate.payload)}::jsonb,${JSON.stringify(candidate.issues)}::jsonb,${candidate.rowLocation})`,
+      )
       const inserted = await this.database.execute(sql`insert into staged_records
         (id,source_id,run_id,evidence_id,scope_key,organization_id,kind,logical_key,content_hash,payload,issues,row_location)
-        values (${candidate.id},${candidate.sourceId},${candidate.runId},${candidate.evidenceId},${scopeKey},
-          ${organizationOf(candidate.scope)},${candidate.kind},${candidate.logicalKey},${candidate.contentHash},
-          ${JSON.stringify(candidate.payload)}::jsonb,${JSON.stringify(candidate.issues)}::jsonb,${candidate.rowLocation})
+        values ${sql.join(values, sql`, `)}
         on conflict (scope_key,source_id,run_id,kind,logical_key,content_hash) do nothing
         returning *`)
-      const row =
-        inserted.rows[0] ??
-        (
-          await this.database.execute(sql`select * from staged_records where scope_key=${scopeKey}
-            and source_id=${candidate.sourceId} and run_id=${candidate.runId} and kind=${candidate.kind}
-            and logical_key=${candidate.logicalKey} and content_hash=${candidate.contentHash}`)
-        ).rows[0]
-      stored.push(candidateOf(row as unknown as CandidateRow))
+      for (const row of inserted.rows) {
+        const candidate = candidateOf(row as unknown as CandidateRow)
+        stored.set(keyOf(candidate), candidate)
+      }
     }
-    return stored
+    const missing = [
+      ...new Map(
+        candidates
+          .filter((candidate) => !stored.has(keyOf(candidate)))
+          .map((candidate) => [keyOf(candidate), candidate]),
+      ).values(),
+    ]
+    if (missing.length > 0) {
+      const keys = missing.map((candidate) => ({
+        scope_key: scopeKeyOf(candidate.scope),
+        source_id: candidate.sourceId,
+        run_id: candidate.runId,
+        kind: candidate.kind,
+        logical_key: candidate.logicalKey,
+        content_hash: candidate.contentHash,
+      }))
+      const existing = await this.database.execute(sql`select c.* from staged_records c
+        join jsonb_to_recordset(${JSON.stringify(keys)}::jsonb)
+          as k(scope_key text,source_id uuid,run_id uuid,kind text,logical_key text,content_hash text)
+        on c.scope_key=k.scope_key and c.source_id=k.source_id and c.run_id=k.run_id
+          and c.kind::text=k.kind and c.logical_key=k.logical_key and c.content_hash=k.content_hash`)
+      for (const row of existing.rows) {
+        const candidate = candidateOf(row as unknown as CandidateRow)
+        stored.set(keyOf(candidate), candidate)
+      }
+    }
+    return candidates.map((candidate) => {
+      const row = stored.get(keyOf(candidate))
+      if (row === undefined) throw new PlatformError('INTEGRITY_VIOLATION')
+      return row
+    })
   }
 
   async listCandidates(runId: string): Promise<readonly CandidateRecord[]> {
