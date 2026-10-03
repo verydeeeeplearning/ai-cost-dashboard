@@ -1,7 +1,7 @@
 # 의사결정 흐름 운영 반영 검토
 
-- 기준일: 2026-10-03이다. 작업 브랜치는 `codex/phase2c-data-integration`이다.
-- 상태: DW1~DW6 구현·DW7 자동 검증을 마쳤고 빈 그래프·실적 메뉴·분석 도구를 보완한 최신 제품 코드 `20dcdd4`의 공통 품질 명령 11개·5,194개 시험과 main 운영 READY를 확인했다. 사용자 승인으로 0017~0020 적용에 이어 AA 무료 실제 호출·새 출처 4개·현재 모델 712개·공개 Epoch 270개·조직 AA 46개의 운영 전환을 마쳤다. 데이터 반영 태그 `decision-workflow-2026-10-03`은 기존 `8b6fef7`을 보존한다. QA07~QA09는 사용자 요청으로 보류하며 아래 최초 main push 시점의 별도 승인 대기 문구는 당시 이력이다. 최신 결과는 [데이터 운영 기록](decision-workflow-data-activation.md)을 따른다.
+- 기준일: 2026-10-03이다. 지정 브랜치는 `codex/phase2c-data-integration`이며 사용 가이드 작업을 보존하기 위한 수집 가격 수정은 별도 `codex/model-price-display` worktree에서 진행했다.
+- 상태: DW1~DW6 구현·DW7 자동 검증을 마쳤고 빈 그래프·실적 메뉴·분석 도구·수집 가격 표시를 보완한 최신 제품 코드 `df87670`의 공통 품질 명령 11개·5,202개 시험과 main 운영 READY를 확인했다. 사용자 승인으로 0017~0020 적용에 이어 AA 무료 실제 호출·새 출처 4개·현재 모델 712개·공개 Epoch 270개·조직 AA 46개의 운영 전환을 마쳤다. 데이터 반영 태그 `decision-workflow-2026-10-03`은 기존 `8b6fef7`을 보존한다. QA07~QA09는 사용자 요청으로 보류하며 아래 최초 main push 시점의 별도 승인 대기 문구는 당시 이력이다. 최신 결과는 [데이터 운영 기록](decision-workflow-data-activation.md)을 따른다.
 - 원본: [실행 계획](../plans/PLAN_decision-workflow.md), [수용 기준별 증거](decision-workflow-acceptance.md), [인수인계](../HANDOFF_decision-workflow.md)다. 기존 [2C 단계 7 운영 기록](phase2c-7-release-review.md)의 이미 적용한 0011~0016과 이번 추가 변경을 구분한다.
 
 ## 변경과 영향
