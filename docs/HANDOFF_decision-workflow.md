@@ -1,7 +1,7 @@
 # 최신 모델 기반 의사결정 흐름 구현 인수인계
 
 - 작성일: 2026-10-01, 한국 시간이다.
-- 상태: 2026-10-03에 DW1~DW6 구현·DW7 자동 검증과 최신 데이터의 운영 반영을 마쳤다. 빈 그래프·실적 메뉴·분석 도구·수집 가격 표시를 보완한 최신 제품 코드 `df87670`의 품질 명령 11개와 500개 파일·5,202개 테스트·일반 E2E 251개·플랫폼 E2E 46개·고정 HTTP 3개가 통과했고 main 운영 READY다. 모델 712개, 공개 Epoch 270개와 조직 AA 46개를 현재 자료로 전환했다. 데이터 반영 태그 `decision-workflow-2026-10-03`의 대상 `8b6fef7`은 보존한다. QA07~QA09는 사용자 요청으로 보류했으므로 DW7 전체 수용 완료로 표시하지 않는다. 다음 시작점은 4.3절과 [데이터 운영 기록](operations/decision-workflow-data-activation.md)이다.
+- 상태: 2026-10-03에 DW1~DW6 구현·DW7 자동 검증과 최신 데이터의 운영 반영을 마쳤다. 최신 제품 코드 `667b32a`는 수집 가격 표시에 이어 전체 브라우저 기능 점검의 정렬·로그인·아이콘을 보완했다. 품질 명령 11개와 500개 파일·5,204개 테스트·일반 E2E 252개·플랫폼 E2E 46개·고정 HTTP 3개가 통과했고 main 운영 READY다. 모델 712개, 공개 Epoch 270개와 조직 AA 46개를 현재 자료로 전환했다. 데이터 반영 태그 `decision-workflow-2026-10-03`의 대상 `8b6fef7`은 보존한다. QA07~QA09는 사용자 요청으로 보류했으므로 DW7 전체 수용 완료로 표시하지 않는다. 다음 시작점은 4.3절과 [브라우저 기능 점검](operations/browser-functional-audit-2026-10-03.md)·[데이터 운영 기록](operations/decision-workflow-data-activation.md)이다.
 - 최신 가격 표시: main `df87670`에서 계산 대안에 쓰지 않은 발행 가격을 별도 조회해 목록·모델 비교에 '수집 가격'으로 표시했다. 공통 품질 11개·500개 파일·5,202개 시험·일반 E2E 251개·플랫폼 E2E 46개·고정 HTTP 3개와 운영 READY·HTTP 22개·실제 모델 화면을 확인했다. 가격 적용일·등급·견적 적용 자격은 추정하지 않는다. 기존 `20dcdd4`는 앞선 메뉴 보완의 제품 코드다. 사용 가이드 작업의 지정 브랜치를 보존하려고 별도 `codex/model-price-display` worktree에서 origin/main 기준으로 가격 수정만 push했다.
 - 실행 계획 원본: [PLAN_decision-workflow.md](plans/PLAN_decision-workflow.md)다.
 - 제품 계약: [DESIGN.md](../DESIGN.md), [상세 설계](design/DESIGN_decision-workflow.md)다.
