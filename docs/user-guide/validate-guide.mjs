@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 const directory = dirname(fileURLToPath(import.meta.url))
 const guide = JSON.parse(readFileSync(resolve(directory, 'guide-manifest.json'), 'utf8'))
-const html = readFileSync(resolve(directory, 'index.html'), 'utf8')
+const html = readFileSync(resolve(directory, 'AI_비용_대시보드_사용_가이드.html'), 'utf8')
 assert.equal(guide.chapters.length, 8, '장 8개를 제공해야 한다.')
 assert.equal(guide.screenshots.length, 24, '촬영 화면 24개를 제공해야 한다.')
 assert.equal(guide.diagrams.length, 6, '도식 6개를 제공해야 한다.')
