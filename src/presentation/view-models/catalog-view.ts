@@ -13,6 +13,16 @@ import { COPY, PRICING_CONDITION_LABELS, SEAT_BILLING_LABELS } from '@/presentat
 
 const copy = COPY.catalogPage
 
+/** 표에 숫자로 표시하는 단가다. 복수 경로·선택 필요 상태에서 가격을 임의로 결정하지 않는다. */
+export function displayedTokenPriceMoney(
+  model: Pick<CatalogModelDto, 'listPrice' | 'observedPrices' | 'priceSelectionRequired'>,
+  dimension: 'inputPerMillion' | 'outputPerMillion',
+): MoneyDto | undefined {
+  if (model.listPrice !== undefined) return model.listPrice[dimension]
+  if (model.priceSelectionRequired || model.observedPrices?.length !== 1) return undefined
+  return model.observedPrices[0]?.[dimension]
+}
+
 /** 목록의 표시 단가다. 수집 값은 계산 대표 단가를 변경하지 않고 표시한다. */
 export function displayTokenPrice(
   model: Pick<CatalogModelDto, 'listPrice' | 'observedPrices' | 'priceSelectionRequired'>,
@@ -23,7 +33,7 @@ export function displayTokenPrice(
   if (model.priceSelectionRequired) return { text: copy.table.selectPrice, observed: false }
   const observations = model.observedPrices ?? []
   if (observations.length > 1) return { text: '공급 경로별 확인', observed: true }
-  const amount = observations[0]?.[dimension]
+  const amount = displayedTokenPriceMoney(model, dimension)
   return {
     text: amount === undefined ? copy.table.noPrice : formatUnitPrice(amount),
     observed: observations.length > 0,

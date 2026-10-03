@@ -16,8 +16,10 @@ export default async function SignInPage({
     typeof search.redirect_url === 'string' ? search.redirect_url : null,
   )
   return (
-    <main className={styles.page}>
-      <h1 className={styles.title}>로그인</h1>
+    <section className={styles.page} aria-labelledby="sign-in-title">
+      <h1 id="sign-in-title" className={styles.title}>
+        로그인
+      </h1>
       <SignIn
         routing="hash"
         forceRedirectUrl={destination}
@@ -26,6 +28,6 @@ export default async function SignInPage({
           elements: { rootBox: { width: '100%', maxWidth: '420px' }, cardBox: { width: '100%' } },
         }}
       />
-    </main>
+    </section>
   )
 }
