@@ -1,7 +1,7 @@
 # 의사결정 흐름 운영 반영 검토
 
 - 기준일: 2026-10-03이다. 작업 브랜치는 `codex/phase2c-data-integration`이다.
-- 상태: DW1~DW6 구현·단계별 품질 검사를 마쳤고 DW7의 통합·화면·보안 검증을 수행했다. 최종 동일 제품 코드·시험 d0e728e에서 품질 명령 11개가 통과했다. 이후 기록 커밋은 제품 코드를 바꾸지 않는다. push·운영 DB·설정·출처·포인터·태그를 변경하지 않았다.
+- 상태: DW1~DW6 구현·단계별 품질 검사를 마쳤고 DW7의 통합·화면·보안 검증을 수행했다. 최종 동일 제품 코드·시험 d0e728e에서 품질 명령 11개가 통과했다. 이후 기록 커밋은 제품 코드를 바꾸지 않는다. 2026-10-03 사용자가 'Main push 해줘'로 main 반영·push와 이에 따른 운영 배포·0017~0020 적용을 승인했다. 아래의 수동 확인과 별도 외부 변경은 계속 대기한다.
 - 원본: [실행 계획](../plans/PLAN_decision-workflow.md), [수용 기준별 증거](decision-workflow-acceptance.md), [인수인계](../HANDOFF_decision-workflow.md)다. 기존 [2C 단계 7 운영 기록](phase2c-7-release-review.md)의 이미 적용한 0011~0016과 이번 추가 변경을 구분한다.
 
 ## 변경과 영향
@@ -89,6 +89,14 @@ DW6 전체 검사는 498개 파일·5,175개, 일반 E2E 248개·인증 44개·H
 | QA08 인쇄      | `captures/decision-workflow/dw7-3/platform/stored-brief.pdf`와 `stored-full-report.pdf`의 실제 열기/인쇄 확인이다. 자동 A4/렌더링은 통과, 사용자 확인은 대기한다. |
 | QA09 J01~J03   | 빈 API/GPU 견적·고정 실행/개선/충돌·자료 부족/수정 실적에서 재입력·잘못된 적용·다음 행동의 혼동을 확인한다. 자동 여정 통과, 실제 사용자 결과는 대기한다.          |
 | 실제 AA        | 사용자가 무료 자격·키를 준비하고 해당 조직/승인 대응·최소 1회 호출을 확인한다. 키 값은 문서/채팅에 남기지 않는다.                                                 |
-| 외부 변경      | 작업 브랜치 push, main 반영/push, 운영 DB/환경/예약, 출처/포인터, 태그는 각각 명시 승인이 필요하다. 현재 미실행이다.                                              |
+| 외부 변경      | main 반영/push와 배포의 0017~0020 적용은 2026-10-03 승인했다. 작업 브랜치 push, 환경/예약 변경, 출처/포인터 전환, 태그는 별도 승인 대기다.                      |
 
 로컬 재현은 `pnpm dev`의 공개/브라우저 흐름과 준비한 로컬 DB·시험 인증의 `pnpm dev:platform`을 사용한다. 운영 DB를 수동 확인용 시험 대상으로 바꾸지 않는다. 고정 시험 프로젝트/실행은 E2E의 임시 DB에 있으므로 종료 후 재현할 때 여정 시험을 다시 실행한다. 캡처/PDF·명령·통과 로그는 저장소의 무시된 `captures/`, `.data/`, `coverage/`, `test-results/`, `test-results-platform/`에 보존하며 배포하지 않는다.
+
+## 2026-10-03 main push 승인 기록
+
+사용자가 최종 로컬 검증과 운영 확인 대기 안내 후 'Main push 해줘'로 운영 반영을 요청했다. 따라서 작업 브랜치의 검증한 코드를 main에 병합하고, Git 연동 운영 배포와 DB 적용을 진행한다. 이전의 미리보기 선행·동결 창 확인 순서를 추가 승인 조건으로 적용하지 않는다. reader/writer는 함께 배포되며 기술적 쓰기 동결을 수행했다고 기록하지 않는다. QA07·QA08·QA09, 실제 AA 호출, 새 출처 활성화와 현재 자료 전환, 태그는 이 요청으로 완료되거나 승인된 항목이 아니다.
+
+배포 전 운영 건강 상태는 database=ok·auth=configured·region=sin1·commit=0051c80이었다. 운영 DB는 Postgres 18과 마이그레이션 0000~0016의 적용 기록 17개를 확인했다. 공개 카탈로그는 `pub-20261001-c2d5b53fb1d4`, generation 3이다. 운영 출처 8개의 행 해시와 기존 포인터 해시는 `.data/dw-main-pre-db.json`에 기록했다. 비밀 값과 원문은 출력하거나 커밋하지 않는다.
+
+배포 전 백업 `backups/decision-workflow-pre-main-2026-10-03.aicdb`를 생성하고, 별도 메모리 PGlite에 복원해 행 수·내용 해시·제약 대조를 통과했다. 파일 SHA-256은 `2d45b0b7aea73b8371f0fcdc25746c677d2f57067259f5abe10086c369b7a2d9`이며 `.data/dw-main-backup.log`에 verified=true를 기록했다. 기존 백업 모듈과 [PostgreSQL Windows 안내](https://www.postgresql.org/download/windows/)의 EDB 휴대용 Postgres 18 클라이언트를 사용했다. Windows 클라이언트의 CA 경로를 Node의 신뢰 인증서 파일로 지정했으며 TLS verify-full을 유지했다. 백업 암호는 `%LOCALAPPDATA%/AI Cost Dashboard/backup-keys/decision-workflow-2026-10-03.dpapi`에 현재 Windows 사용자 DPAPI로 보호하고, 백업과 별도로 보관한다. 복원에는 같은 Windows 계정의 보호 암호가 필요하며 암호 값과 DB 주소를 기록하지 않는다.

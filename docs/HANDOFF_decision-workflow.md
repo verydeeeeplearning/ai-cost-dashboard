@@ -6,6 +6,7 @@
 - 제품 계약: [DESIGN.md](../DESIGN.md), [상세 설계](design/DESIGN_decision-workflow.md)다.
 - 초기 계획 작성 기준: `C:\Users\aquap\Desktop\AI Cost Dashboard`, 당시 main `ea2d2b6`이다. 현재 브랜치·검증 상태는 4.3절을 따른다.
 - 계획 규모: 7개 단계·46개 하위 작업·수용 기준 75개다. 데이터·계산·UI 교차 검토와 문서 검사를 완료했다.
+- 최신 승인: 2026-10-03 사용자가 'Main push 해줘'로 main 반영/push와 Git 연동 운영 배포·0017~0020 적용을 요청했다. 아래 4.3절의 과거 승인 대기 기록보다 이 요청을 우선한다. 적용 결과와 남은 수동 확인은 [운영 검토](operations/decision-workflow-release-review.md)에 기록한다. 작업 브랜치 push·출처/포인터/설정 변경·태그는 승인 범위에 포함하지 않는다.
 
 ## 1. 요청과 승인 범위
 

@@ -1087,6 +1087,8 @@ REFACTOR: 정리한 범위, 재검증:
 
 ### DW7-5 최종 품질·운영 검토 기록(2026-10-03)
 
+- 최신 승인: 최종 검증 결과 안내 후 사용자가 'Main push 해줘'로 main 반영/push와 Git 연동 운영 배포·0017~0020 적용을 요청했다. 따라서 아래의 운영 push 승인 대기 기록은 이 요청 전의 상태다. 이전의 미리보기 선행·동결 창 확인 순서를 추가 승인 조건으로 적용하지 않으며, reader/writer는 함께 배포된다. 실제 수동 확인·AA·작업 브랜치 push·환경/출처/포인터/태그는 계속 대기한다. 적용 결과는 [운영 검토](../operations/decision-workflow-release-review.md)에 기록한다.
+
 - 최종 제품 코드·시험 SHA는 `d0e728e`, 검증 중 기록 커밋은 `22c5f18`이다. 이후 문서 변경만 있으며 source/test/package/migration을 바꾸지 않았다. 현재 로컬 main `0051c80`의 포함 검사도 통과했다. 계획 작성 시 main `ea2d2b6`과 현재 상태를 구분한다.
 - 최종 동일 상태의 품질 명령 11개가 모두 통과했다. 커버리지는 498개 파일·5,180개, 전체 문장 92.70%·분기 86.41%·함수 92.45%·줄 94.02%이며 계층별 분기는 domain 96.41%·application 90.31%·infrastructure 84.24%·presentation 79.60%로 기존 기준을 통과했다. 일반 E2E 249개·플랫폼 E2E 45개·고정 HTTP 2개가 통과했다. 일반 구성에서 조건부 HTTP 2개는 skip이며 별도 HTTP 실행으로 확인했다. 보안 취약점은 `pnpm audit --prod`에서 발견되지 않았다. GitHub CI는 사용하지 않았다.
 - `.data/dw7-final-{typecheck,lint,format-check,lint-arch,db-check,coverage,e2e,platform,check-static,build,audit,http-e2e}.log`에 명령별 로그를 보존한다. 정적 조회 화면 10개와 초기 JS의 번들/그래프 제외, 클라이언트의 서버 비밀 값/변수 경계도 통과했다. `.env.platform.local`의 기존 인증 준비와 매 실행 초기화한 로컬 DB를 사용했다. 운영 DB를 시험에 사용하지 않았다.
