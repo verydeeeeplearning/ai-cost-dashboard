@@ -23,6 +23,7 @@ import {
   metricLabel,
   tokenPriceText,
   priceRecordCount,
+  displayTokenPrice,
 } from '@/presentation/view-models/catalog-view'
 import { tierLabel } from '@/presentation/view-models/format'
 import { settle, type ScreenErrorDto } from '@/presentation/view-models/screen-result'
@@ -357,18 +358,16 @@ function ModelTable({ models, shownId, onSelect, tableRef, modern }: ModelTableP
                 </th>
                 <td>{tierLabel(model.qualityTier)}</td>
                 <td className={styles.number}>
-                  {model.listPrice === undefined
-                    ? model.priceSelectionRequired
-                      ? copy.table.selectPrice
-                      : copy.table.noPrice
-                    : formatUnitPrice(model.listPrice.inputPerMillion)}
+                  {displayTokenPrice(model, 'inputPerMillion').text}
+                  {displayTokenPrice(model, 'inputPerMillion').observed ? (
+                    <small className={styles.sub}>수집 가격</small>
+                  ) : null}
                 </td>
                 <td className={styles.number}>
-                  {model.listPrice === undefined
-                    ? model.priceSelectionRequired
-                      ? copy.table.selectPrice
-                      : copy.table.noPrice
-                    : formatUnitPrice(model.listPrice.outputPerMillion)}
+                  {displayTokenPrice(model, 'outputPerMillion').text}
+                  {displayTokenPrice(model, 'outputPerMillion').observed ? (
+                    <small className={styles.sub}>수집 가격</small>
+                  ) : null}
                 </td>
                 <td>
                   <span className={styles.chips}>

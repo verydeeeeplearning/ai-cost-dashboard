@@ -2,6 +2,7 @@ import type { MoneyDto } from '@/application/dtos/common'
 import type { CatalogModelDto, ModelWeights } from '@/application/dtos/model-catalog'
 import type { FieldIssue } from '@/application/errors'
 import type { QualityTier } from '@/application/dtos/scenario-input'
+import type { ObservedModelPriceDto } from './model-catalog'
 import type {
   ModelPerformanceExclusionReason,
   ModelPerformanceMetric,
@@ -121,6 +122,7 @@ export interface ModelPerformanceCandidateDto extends Pick<
   CatalogModelDto,
   'id' | 'name' | 'company' | 'weights' | 'qualityTier' | 'aliases' | 'externalIds'
 > {
+  readonly observedPrices?: readonly ObservedModelPriceDto[]
   readonly benchmarkModelKey?: string
   readonly score?: ModelPerformanceScoreDto
   readonly modelRevisionId?: string

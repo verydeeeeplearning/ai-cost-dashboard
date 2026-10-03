@@ -6,6 +6,7 @@ import {
   type GpuPriceDto,
   type ModelCatalogDto,
   type ModelCatalogQuery,
+  type ObservedModelPriceDto,
   type ModelMetricDto,
   type ModelProfileDto,
   type SelfHostCandidateDto,
@@ -43,6 +44,7 @@ import { runUseCase } from '@/application/scenario/prepare-scenario'
 import type { VendorPriceComparisonDto } from '@/application/dtos/vendor-prices'
 import { CompareVendorPrices, type VendorPriceInput } from './compare-vendor-prices'
 import { validateModelCatalogPrices } from '@/application/reference-data/validate-model-catalog-prices'
+import { observedModelPrices } from './observed-model-prices'
 import { ModelNameIndex, priceAgreementOf } from '@/domain/services/model-catalog'
 import { Decimal } from '@/domain/value-objects/decimal'
 import { resolvePrice } from '@/domain/platform/catalog/resolve-price'
@@ -375,6 +377,7 @@ function catalogView(
       catalog.aliases,
       money,
       catalog.schemaVersion !== undefined,
+      observedModelPrices(catalog.priceObservations ?? [], model.id),
     ),
     ...(catalog.modelAliases === undefined
       ? {}
@@ -451,6 +454,7 @@ function modelDto(
   aliases: readonly CatalogAlias[],
   money: ToMoney,
   modern: boolean,
+  observedPrices: readonly ObservedModelPriceDto[],
 ): CatalogModelDto {
   const workbookPrices = (
     modern ? records.workbookPrices : sortedBySource(records.workbookPrices)
@@ -471,7 +475,7 @@ function modelDto(
     : workbookPrices.find(({ source }) => source === 'model_price_sheet')
   const tokenPrices = [...workbookPrices, ...records.optionTokenPrices]
   const rows: Readonly<Record<SupplyChannel, number>> = {
-    api: workbookPrices.length + records.optionTokenPrices.length,
+    api: workbookPrices.length + records.optionTokenPrices.length + observedPrices.length,
     gpu: records.gpuPrices.length,
     seat: records.seatPrices.length,
   }
@@ -502,6 +506,7 @@ function modelDto(
       ? calculationPriceAgreement(tokenPrices)
       : priceAgreementOf(records.workbookPrices),
     tokenPrices,
+    ...(observedPrices.length === 0 ? {} : { observedPrices }),
     gpuPrices: records.gpuPrices,
     seatPrices: records.seatPrices,
     options: records.options,

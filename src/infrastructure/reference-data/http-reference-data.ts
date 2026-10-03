@@ -15,6 +15,7 @@ import {
   withFrozenModelAliases,
 } from '@/infrastructure/reference-data/json-model-catalog-repository'
 import { parseReferenceRelease } from '@/infrastructure/reference-data/json-reference-data-repository'
+import { parsePriceObservations } from './price-observation-schema'
 
 /** 같은 출처의 API 경로를 GET으로 읽고 상태와 JSON 본문을 반환한다. 네트워크 오류는 예외로 전달한다. */
 export type JsonFetcher = (
@@ -46,7 +47,7 @@ export interface HttpReferenceDataOptions {
 
 interface ReleaseEntry {
   readonly release: ReferenceRelease
-  readonly catalog: Promise<ModelCatalog>
+  readonly catalog: () => Promise<ModelCatalog>
 }
 
 interface ReleaseDataBody {
@@ -55,7 +56,11 @@ interface ReleaseDataBody {
   readonly releaseId?: unknown
   readonly releaseDocument?: unknown
   readonly modelCatalogDocument?: unknown
-  readonly manifest?: { readonly schemaVersion?: unknown; readonly modelRevisionIds?: unknown }
+  readonly manifest?: {
+    readonly schemaVersion?: unknown
+    readonly modelRevisionIds?: unknown
+    readonly referenceRevisionIds?: unknown
+  }
   readonly contentHashes?: {
     readonly release?: unknown
     readonly catalog?: unknown
@@ -102,9 +107,7 @@ export class HttpReferenceData implements ReferenceDataRepository, ModelCatalogR
 
   async getCatalog(releaseId: string): Promise<ModelCatalog> {
     try {
-      return await (
-        await this.entry(releaseId)
-      ).catalog
+      return await (await this.entry(releaseId)).catalog()
     } catch (error) {
       if (!isUnavailable(error) || this.options.fallback === undefined) throw error
       return this.fallbackOrThrow(() => this.options.fallback!.catalogs.getCatalog(releaseId))
@@ -219,11 +222,38 @@ export class HttpReferenceData implements ReferenceDataRepository, ModelCatalogR
     const catalog = new JsonModelCatalogRepository({ [releaseId]: async () => raw })
       .getCatalog(releaseId)
       .then((catalog) => withFrozenModelAliases(catalog, body.modelAliases))
+    let enriched: Promise<ModelCatalog> | undefined
+    const observedCatalog = () =>
+      (enriched ??= catalog
+        .then(async (frozen) => {
+          // 예전 배포의 원문에는 가격 개정 참조가 없으며, 기존 목록을 그대로 읽는다.
+          if (!Array.isArray(body.manifest?.referenceRevisionIds)) return frozen
+          const scope = release.publication?.scope ?? { kind: 'public' as const }
+          const path =
+            scope.kind === 'public'
+              ? `/api/catalog/releases/${encoded}/prices`
+              : `/api/organizations/${encodeURIComponent(scope.organizationId)}/contracts/${encoded}/prices`
+          const prices = await this.fetch(path)
+          if (prices.status === 404) return frozen
+          if (prices.status !== 200) throw unavailable()
+          const data = await parsePriceObservations(
+            prices.body,
+            releaseId,
+            scope,
+            body.manifest.referenceRevisionIds,
+            this.options.hasher,
+          )
+          return deepFreeze({ ...frozen, priceObservations: data.observations })
+        })
+        .catch((error) => {
+          enriched = undefined
+          throw error
+        }))
     // 릴리스만 조회해도 보류 중인 목록의 거부를 처리한다. 목록 조회에는 원래 실패를 전달한다.
     void catalog.catch(() => {})
     return {
       release,
-      catalog,
+      catalog: observedCatalog,
     }
   }
 

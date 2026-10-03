@@ -1,5 +1,6 @@
 import type { Decimal } from '@/domain/value-objects/decimal'
 import type { ModelRegistration } from '@/domain/platform/publication/catalog-changes'
+import type { PriceObservation } from './price-observations'
 
 /** 모델 가중치의 공개 여부다. open은 공개 가중치, closed는 비공개 모델이다. */
 export type ModelWeights = 'open' | 'closed'
@@ -75,6 +76,7 @@ export interface CatalogNameNote {
 
 /** 기준정보 릴리스 하나의 모델 목록이다. */
 export interface ModelCatalog {
+  readonly priceObservations?: readonly PriceObservation[]
   readonly modelAliases?: readonly { readonly modelId: string; readonly providerModelId: string }[]
   /** 구형 형식 1은 이 필드를 추가하지 않고 기존 읽기 결과를 유지한다. */
   readonly schemaVersion?: 2 | 3

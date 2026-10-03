@@ -12,6 +12,7 @@ import { JsonReferenceDataRepository } from '@/infrastructure/reference-data/jso
 import workbookCatalog from '@/infrastructure/reference-data/catalogs/2026-06-workbook-models.json'
 import workbookRelease from '@/infrastructure/reference-data/releases/2026-06-workbook.json'
 import { PARITY_SCENARIOS } from '../../support/scenarios'
+import { priceRevisionInput } from '../../support/price-revision'
 
 const WORKBOOK = workbookRelease.releaseId
 const hasher = new Sha256Hasher()
@@ -61,6 +62,80 @@ async function codeOf(promise: Promise<unknown>) {
 }
 
 describe('HTTP 기준정보 저장소(3-2)', () => {
+  it('계산 자료 조회는 수집 가격을 요청하지 않고, 목록 가격의 일시 장애는 같은 발행으로 재시도한다', async () => {
+    const manifest = { schemaVersion: 1, referenceRevisionIds: [] }
+    const original = await releaseData()
+    const data = await releaseData({
+      manifest,
+      contentHashes: { ...original.contentHashes, manifest: await hashOf(manifest) },
+    })
+    const document = { releaseId: WORKBOOK, scope: { kind: 'public' }, observations: [] }
+    const prices = { ...document, contentHash: await hashOf(document) }
+    let attempts = 0
+    const repository = new HttpReferenceData({
+      hasher,
+      fetchJson: async (path) =>
+        path.endsWith('/data')
+          ? { status: 200, body: data }
+          : ++attempts === 1
+            ? { status: 503, body: {} }
+            : { status: 200, body: prices },
+    })
+    await repository.getRelease(WORKBOOK)
+    expect(attempts).toBe(0)
+    expect(await codeOf(repository.getCatalog(WORKBOOK))).toBe('REFERENCE_DATA_UNAVAILABLE')
+    expect((await repository.getCatalog(WORKBOOK)).priceObservations).toEqual([])
+    expect(attempts).toBe(2)
+  })
+  it('기존 불변 원문과 별도로 수집 가격을 읽고 원문 해시·범위·발행 참조를 검사한다', async () => {
+    const id = '00000000-0000-4000-8000-000000000779'
+    const revision = priceRevisionInput({
+      id,
+      modelId: workbookCatalog.models[0]!.id,
+      rate: '0.000002',
+      effectiveFrom: null,
+      effectiveDateStatus: 'unknown',
+    })
+    const { id: _id, contentHash: _hash, ...payload } = revision
+    const price = { ...revision, contentHash: await hashOf(payload) }
+    const document = {
+      releaseId: WORKBOOK,
+      scope: { kind: 'public' },
+      observations: [{ price, evidence: [] }],
+    }
+    const prices = { ...document, contentHash: await hashOf(document) }
+    const manifest = { schemaVersion: 1, referenceRevisionIds: [id] }
+    const original = await releaseData()
+    const data = await releaseData({
+      manifest,
+      contentHashes: { ...original.contentHashes, manifest: await hashOf(manifest) },
+    })
+    const repo = (body: unknown) =>
+      new HttpReferenceData({
+        fetchJson: fetcher({
+          [`/api/catalog/releases/${WORKBOOK}/data`]: ok(data),
+          [`/api/catalog/releases/${WORKBOOK}/prices`]: ok(body),
+        }).fetchJson,
+        hasher,
+      })
+    const catalog = await repo(prices).getCatalog(WORKBOOK)
+    expect(catalog.priceObservations?.[0]?.price).toMatchObject({
+      id,
+      rate: '0.000002',
+      effectiveDateStatus: 'unknown',
+    })
+    const modified = {
+      ...document,
+      observations: [{ price: { ...price, rate: '999' }, evidence: [] }],
+    }
+    const foreign = { ...document, scope: { kind: 'organization', organizationId: 'other' } }
+    for (const body of [
+      { ...prices, contentHash: 'f'.repeat(64) },
+      { ...modified, contentHash: await hashOf(modified) },
+      { ...foreign, contentHash: await hashOf(foreign) },
+    ])
+      expect(await codeOf(repo(body).getCatalog(WORKBOOK))).toBe('REFERENCE_DATA_INVALID')
+  })
   it('발행 대응의 외부 ID는 표시 자료로 읽고 다른 모델 ID나 잘못된 형식은 거부한다', async () => {
     const modelAliases = [
       { modelId: workbookCatalog.models[0]!.id, providerModelId: 'provider/new-model-preview' },

@@ -1,8 +1,8 @@
 import { clerk, setupClerkTestingToken } from '@clerk/testing/playwright'
 import { expect, test } from '@playwright/test'
 
-/** 로그인 없이 읽는 공개 기준정보 API다. 현재 버전(A2), 버전 목록(P1), 버전 원문(P2)이다. */
-const PUBLIC_CATALOG = /^\/api\/catalog\/(current|releases(\/[^/]+\/data)?)$/
+/** 로그인 없이 읽는 현재 버전·목록·불변 원문과 수집 가격 API다(A2·P1·P2·P17). */
+const PUBLIC_CATALOG = /^\/api\/catalog\/(current|releases(\/[^/]+\/(data|prices))?)$/
 
 test('프로젝트 없는 방문자의 실적 메뉴는 프로젝트 선택과 로그인 안내를 연다', async ({ page }) => {
   await setupClerkTestingToken({ page })
@@ -27,7 +27,7 @@ test('방문자의 공개 조회 화면은 로그인이 필요한 플랫폼 API�
   page.on('request', (request) => {
     const url = new URL(request.url())
     if (url.origin !== 'http://localhost:3200' || !url.pathname.startsWith('/api/')) return
-    // http 기준정보 방식(2C-3단계 3-7)은 공개 기준정보 API(A2, P1, P2)를 로그인 토큰 없이 조회한다.
+    // 공개 기준정보와 수집 가격은 로그인 토큰 없이 조회한다.
     if (PUBLIC_CATALOG.test(url.pathname))
       catalogRequests.push({
         path: url.pathname,

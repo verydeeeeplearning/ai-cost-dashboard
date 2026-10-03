@@ -2,6 +2,7 @@ import { sql } from 'drizzle-orm'
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres'
 import type { PgliteDatabase } from 'drizzle-orm/pglite'
 import { ApplicationError } from '@/application/errors'
+import { deepFreeze } from '@/application/mappers/deep-freeze'
 import type { ModelCatalogRepository } from '@/application/ports/model-catalog-repository'
 import type { ModelCatalog } from '@/application/reference-data/model-catalog'
 import {
@@ -59,7 +60,17 @@ export class DbModelCatalogRepository implements ModelCatalogRepository {
       [releaseId]: async () => row.content,
     })
       .getCatalog(releaseId)
-      .then((catalog) => withFrozenModelAliases(catalog, published?.modelAliases))
+      .then(async (catalog) =>
+        deepFreeze({
+          ...withFrozenModelAliases(catalog, published?.modelAliases),
+          ...(published === null
+            ? {}
+            : {
+                priceObservations: (await this.publications.readPriceObservations(releaseId))
+                  .observations,
+              }),
+        }),
+      )
     this.parsedByHash.set(key, parsed)
     try {
       return await parsed

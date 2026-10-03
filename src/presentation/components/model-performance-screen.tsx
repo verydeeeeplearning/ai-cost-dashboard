@@ -22,6 +22,7 @@ import type {
 import type { DecisionDraft } from '@/application/scenario/decision-draft'
 import type { Result } from '@/application/errors'
 import { COPY } from '@/presentation/copy'
+import { displayTokenPrice } from '@/presentation/view-models/catalog-view'
 import { formatMoneyFull, groupDigits, tierLabel } from '@/presentation/view-models/format'
 import {
   metricOf,
@@ -662,13 +663,29 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
                 </td>
                 <td className={styles.number}>
                   {point.price === undefined
-                    ? '가격 미확인'
+                    ? (point.observedPrices?.length ?? 0) === 0
+                      ? '가격 미확인'
+                      : displayTokenPrice(
+                          { observedPrices: point.observedPrices },
+                          'inputPerMillion',
+                        ).text
                     : formatMoneyFull(point.price.inputPerMillion)}
+                  {point.price === undefined && (point.observedPrices?.length ?? 0) > 0 ? (
+                    <small className={styles.interval}>수집 가격</small>
+                  ) : null}
                 </td>
                 <td className={styles.number}>
                   {point.price === undefined
-                    ? '가격 미확인'
+                    ? (point.observedPrices?.length ?? 0) === 0
+                      ? '가격 미확인'
+                      : displayTokenPrice(
+                          { observedPrices: point.observedPrices },
+                          'outputPerMillion',
+                        ).text
                     : formatMoneyFull(point.price.outputPerMillion)}
+                  {point.price === undefined && (point.observedPrices?.length ?? 0) > 0 ? (
+                    <small className={styles.interval}>수집 가격</small>
+                  ) : null}
                 </td>
                 <td className={styles.number}>
                   {point.blendedPricePerMillion === undefined

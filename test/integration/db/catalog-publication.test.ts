@@ -247,7 +247,14 @@ describe('가격 발행과 철회(UC11~UC12)', () => {
     expect(data.modelRevisions).toEqual([{ modelId: 'new-model', modelRevisionId }])
     const http = new HttpReferenceData({
       hasher: new Sha256Hasher(),
-      fetchJson: async () => ({ status: 200, body: { releaseId: result.releaseId, ...data } }),
+      fetchJson: async (path) => ({
+        status: 200,
+        body: path.endsWith('/prices')
+          ? await new DbCatalogPublicationRepository(fixture.database.db).readPriceObservations(
+              result.releaseId,
+            )
+          : { releaseId: result.releaseId, ...data },
+      }),
     })
     const base = { ...PARITY_SCENARIOS[0]![1], releaseId: result.releaseId }
     const workloadId = base.workloads.find((row) => row.requiredTier !== 'flagship')!.workloadId
