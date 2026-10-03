@@ -13,7 +13,7 @@ const row = (page: Page, hardwareId: string) => page.locator(`li[data-hardware="
 const navigate = async (page: Page, name: string) => {
   const nav = page.getByRole('navigation', { name: '화면' })
   const link = nav.getByRole('link', { name })
-  if (!(await link.isVisible())) await nav.getByText('상세 화면', { exact: true }).click()
+  if (!(await link.isVisible())) await nav.getByText('분석 도구', { exact: true }).click()
   await link.click()
 }
 
@@ -57,7 +57,7 @@ test.describe('하드웨어 대안 적용', () => {
         .getByText('해당 업무에 적용하지 않은 하드웨어'),
     ).toBeVisible()
 
-    await navigate(page, '의사결정 요약')
+    await navigate(page, '검토 홈')
 
     await expect(
       page.getByRole('region', { name: '핵심 지표' }).getByRole('group', { name: '필요 예산' }),
@@ -95,7 +95,7 @@ test.describe('하드웨어 대안 적용', () => {
 
     await page.reload()
     await expect(chart(page)).toBeVisible()
-    await navigate(page, '업무별 조합')
+    await navigate(page, '비용·개선')
 
     await expect(page.getByRole('columnheader', { name: /NeoCloud GPU · B200/ })).toContainText(
       '측정 곡선',
@@ -106,7 +106,7 @@ test.describe('하드웨어 대안 적용', () => {
     page,
   }) => {
     await applyB200ToResearch(page)
-    await navigate(page, '의사결정 요약')
+    await navigate(page, '검토 홈')
 
     const card = page.getByRole('region', { name: '결론이 달라지는 조건' })
     const hardware = card.getByRole('list', { name: '하드웨어 대안별 전환 조건' })

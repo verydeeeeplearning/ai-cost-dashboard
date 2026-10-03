@@ -7,6 +7,6 @@ export async function openExample(page: Page, path: string, expandDetails = true
     url.searchParams.set('example', '1')
   const response = await page.goto(`${url.pathname}${url.search}${url.hash}`)
   const nav = page.getByRole('navigation', { name: '화면' })
-  if (expandDetails) await nav.getByText('상세 화면', { exact: true }).click()
+  if (expandDetails) await nav.getByText('분석 도구', { exact: true }).click()
   return response
 }

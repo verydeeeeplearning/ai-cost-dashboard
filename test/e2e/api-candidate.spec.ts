@@ -75,7 +75,7 @@ test('개별 공급 가격·기준 변경 취소·고정 성능 채택이 보고
   await expect(page.getByText(/선택한 고정 성능 근거를 채택했다/)).toBeVisible()
   await page
     .getByRole('navigation', { name: '화면' })
-    .getByText('상세 화면', { exact: true })
+    .getByText('분석 도구', { exact: true })
     .click()
   await page.getByRole('link', { name: '검토 보고서', exact: true }).click()
   await expect(page.getByText('채택한 모델 성능 근거')).toBeVisible()

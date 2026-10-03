@@ -3,6 +3,27 @@ import { describe, expect, it, vi } from 'vitest'
 import { NavRail } from '@/presentation/components/nav-rail'
 
 describe('NavRail', () => {
+  it('분석 도구에는 주 메뉴와 다른 경로만 표시하고 추가 기능의 시나리오 문맥을 유지한다', () => {
+    render(<NavRail workflow currentPath="/hardware" hrefFor={(path) => `${path}?s=kept`} />)
+    expect(screen.queryByText('상세 화면', { exact: true })).toBeNull()
+    expect(screen.getByText('분석 도구', { exact: true })).toBeVisible()
+    const tools = screen.getByRole('list', { name: '분석 도구' })
+    const links = within(tools).getAllByRole('link')
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/crossover?s=kept',
+      '/hardware?s=kept',
+      '/experiments?s=kept',
+      '/catalog?s=kept',
+      '/report?s=kept',
+    ])
+    expect(within(tools).queryByRole('link', { name: '의사결정 요약' })).toBeNull()
+    expect(within(tools).queryByRole('link', { name: '업무별 조합' })).toBeNull()
+    expect(within(tools).queryByRole('link', { name: '모델 성능 비교' })).toBeNull()
+    expect(within(tools).getByRole('link', { name: 'GPU 하드웨어 비교' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    )
+  })
   it.each(['/models', '/catalog', '/hardware'])(
     '6개 메뉴에서 %s는 대안 비교 그룹에 속하고 기존 주소와 시나리오 문맥을 유지한다',
     (currentPath) => {

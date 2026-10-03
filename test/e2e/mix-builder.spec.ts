@@ -177,7 +177,7 @@ test.describe('업무별 배포 방식 조합 화면', () => {
       .click()
     await page
       .getByRole('navigation', { name: '화면' })
-      .getByRole('link', { name: '업무별 조합' })
+      .getByRole('link', { name: '비용·개선' })
       .click()
     await expect(page.getByRole('table', { name: '업무별 배포 방식 조합' })).toBeVisible()
 

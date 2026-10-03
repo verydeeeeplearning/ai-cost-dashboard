@@ -99,7 +99,7 @@ test('수요 편집을 먼저 저장한 뒤 개선안을 채택하고 같은 실
   await page.goto(`/mix?rev=${revisionId}`)
   await page.getByLabel('1년차 직원 수', { exact: true }).fill('7000')
   const navigation = page.getByRole('navigation', { name: '화면' })
-  await navigation.getByText('상세 화면', { exact: true }).click()
+  await navigation.getByText('분석 도구', { exact: true }).click()
   await navigation.getByRole('link', { name: '비용 절감 실험', exact: true }).click()
   const card = page.getByRole('region', { name: '컨텍스트 조정', exact: true })
   await card.getByRole('checkbox', { name: '컨텍스트 조정 실험 켜기' }).check()

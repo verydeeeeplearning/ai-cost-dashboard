@@ -800,6 +800,7 @@ export const COPY = {
   },
   nav: {
     label: '화면',
+    analysisTools: '분석 도구',
     management: '관리',
     currentOrganization: '현재 조직',
     organizationSettings: '조직 설정',

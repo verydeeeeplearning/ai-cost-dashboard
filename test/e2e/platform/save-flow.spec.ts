@@ -69,7 +69,7 @@ test('키보드만으로 수요 입력·후보 적용·개선 채택·프로젝�
       .first(),
   )
   await expect(page.getByText(/업무.*적용했다/)).toBeVisible()
-  await activate(nav.getByText('상세 화면', { exact: true }))
+  await activate(nav.getByText('분석 도구', { exact: true }))
   await activate(nav.getByRole('link', { name: '비용 절감 실험', exact: true }))
   const context = page.getByRole('region', { name: '컨텍스트 조정', exact: true })
   await reach(context.getByRole('checkbox', { name: '컨텍스트 조정 실험 켜기' }))
@@ -210,7 +210,7 @@ test('개정본을 수정하고 새로 고친 뒤 저장하면, 개정 2가 된�
   expect(new URL(page.url()).searchParams.has('s')).toBe(false)
   await page
     .getByRole('navigation', { name: '화면' })
-    .getByText('상세 화면', { exact: true })
+    .getByText('분석 도구', { exact: true })
     .click()
   await expect(page.getByRole('link', { name: '전환 지점', exact: true })).toHaveAttribute(
     'href',

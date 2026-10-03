@@ -38,7 +38,7 @@ test.describe('의사결정 요약 화면', () => {
     await expect(recommended).toContainText('현재 선택 조합이 조건을 충족하는 최저 비용 조합이다.')
     await page
       .getByRole('navigation', { name: '화면' })
-      .getByRole('link', { name: '업무별 조합' })
+      .getByRole('link', { name: '비용·개선' })
       .click()
     await expect(
       page.getByRole('button', { name: /^리서치·의사결정 · Open API · Balanced:/ }),
@@ -109,7 +109,7 @@ test.describe('의사결정 요약 화면', () => {
     ).toHaveAttribute('aria-pressed', 'true')
     await page
       .getByRole('navigation', { name: '화면' })
-      .getByRole('link', { name: '의사결정 요약' })
+      .getByRole('link', { name: '검토 홈' })
       .click()
     await expect(page.getByRole('region', { name: '추천 조합' })).toBeVisible()
     await page.getByRole('button', { name: '발표 보기' }).click()

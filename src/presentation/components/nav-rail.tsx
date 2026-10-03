@@ -46,6 +46,10 @@ export const WORKFLOW_ROUTES = [
   { path: '/projects', label: '실적·변경', icon: 'catalog', paths: ['/projects'] },
 ] as const
 
+const ANALYSIS_ROUTES = NAV_ROUTES.filter(
+  (route) => !WORKFLOW_ROUTES.some((workflowRoute) => workflowRoute.path === route.path),
+)
+
 interface NavRailProps {
   readonly workflow?: boolean
   readonly projectId?: string
@@ -140,9 +144,9 @@ export function NavRail({
             ))}
           </ul>
           <details className={styles.detailLinks}>
-            <summary>상세 화면</summary>
-            <ul className={styles.list}>
-              {NAV_ROUTES.map((route) => (
+            <summary>{COPY.nav.analysisTools}</summary>
+            <ul className={styles.list} aria-label={COPY.nav.analysisTools}>
+              {ANALYSIS_ROUTES.map((route) => (
                 <li key={route.path}>
                   <Link
                     href={hrefFor(route.path)}
