@@ -2,7 +2,10 @@
 
 import importlib.util
 import json
+import threading
 import unittest
+from http.client import HTTPConnection
+from http.server import ThreadingHTTPServer
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -19,6 +22,27 @@ PUBLIC_DNS = [(2, 1, 6, "", ("20.50.2.1", 443))]
 
 
 class ScrapingTest(unittest.TestCase):
+    def test_HTTP_인증이_없으면_본문_검증_전에_401을_반환한다(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), scraping.handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with (
+                patch.dict(scraping.os.environ, {"CRON_SECRET": TOKEN}),
+                patch.object(scraping.Fetcher, "get") as fetch,
+            ):
+                connection = HTTPConnection("127.0.0.1", server.server_port, timeout=3)
+                connection.request("POST", "/api/internal/scraping", body=b"")
+                response = connection.getresponse()
+                self.assertEqual(response.status, 401)
+                self.assertNotIn(TOKEN.encode(), response.read())
+                connection.close()
+                fetch.assert_not_called()
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=2)
+
     def call(self, source="coreweave-pricing-page", token=TOKEN, fetch=None):
         return scraping.collect(
             json.dumps({"source": source}).encode(),

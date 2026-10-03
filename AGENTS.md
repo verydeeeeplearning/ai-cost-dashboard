@@ -35,6 +35,7 @@ pnpm audit --prod
 
 ## 설계 규칙
 
+- 2026-10-03 사용자 결정에 따라 웹 스크래핑은 Scrapling을 사용하고, 기존 HTML 가격표 수집기 8개도 Python 수집 함수로 전환한다. JSON/API·SDK·공개 파일 수집은 기존 경로를 사용한다. [전환 계획](docs/plans/PLAN_scrapling-integration.md)과 [운영 절차](docs/operations/scrapling-ingestion.md)를 따른다.
 - 의존 방향은 바깥 계층에서 안쪽 계층(도메인)으로만 향한다. 도메인(`src/domain`)은 외부 패키지를 가져오지 않고, 애플리케이션(`src/application`)은 포트에만 의존하며, 어댑터와 구성 루트는 `src/infrastructure`에 있다.
 - DB 패키지(`drizzle-orm`, `pg`, PGlite, `@vercel/functions`)는 `src/infrastructure/db/`에서만 가져오고, `pnpm lint:arch`가 계층 규칙을 검사한다.
 - 서버 전용 모듈은 `server-only`를 가져오고, 서버 구성 루트는 `src/infrastructure/config/server-container.ts`다.

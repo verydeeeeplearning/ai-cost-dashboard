@@ -1,5 +1,7 @@
 # 최신 모델 기반 의사결정 흐름 구현 인수인계
 
+- 후속 작업: 2026-10-03 사용자 요청의 기존 HTML 가격표 Scrapling 전환은 [별도 계획](plans/PLAN_scrapling-integration.md)에서 로컬 구현·품질 검사를 완료했다. 최신 작업은 HANDOVER 상단을 먼저 읽고, 기존 DW 승인과 이번 변경의 운영 승인을 구분한다.
+
 - 작성일: 2026-10-01, 한국 시간이다.
 - 상태: 2026-10-03에 DW1~DW6 구현·DW7 자동 검증과 최신 데이터의 운영 반영을 마쳤다. 빈 그래프·실적 메뉴·분석 도구를 보완한 최신 제품 코드 `20dcdd4`의 품질 명령 11개와 499개 파일·5,194개 테스트·일반 E2E 251개·플랫폼 E2E 46개·고정 HTTP 2개가 통과했고 main 운영 READY다. 모델 712개, 공개 Epoch 270개와 조직 AA 46개를 현재 자료로 전환했다. 데이터 반영 태그 `decision-workflow-2026-10-03`의 대상 `8b6fef7`은 보존한다. QA07~QA09는 사용자 요청으로 보류했으므로 DW7 전체 수용 완료로 표시하지 않는다. 다음 시작점은 4.3절과 [데이터 운영 기록](operations/decision-workflow-data-activation.md)이다.
 - 실행 계획 원본: [PLAN_decision-workflow.md](plans/PLAN_decision-workflow.md)다.

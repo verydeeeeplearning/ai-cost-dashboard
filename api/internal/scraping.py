@@ -36,13 +36,20 @@ def error(status, code):
     )
 
 
-def collect(payload, authorization, env, *, fetch=None):
-    """출처 키를 인증하고, 원문과 허용 헤더만 반환한다."""
+def authorization_error(authorization, env):
     secret = env.get("CRON_SECRET", "")
     if not secret:
         return error(503, "SCRAPLING_NOT_CONFIGURED")
     if not hmac.compare_digest(authorization.encode(), ("Bearer " + secret).encode()):
         return error(401, "UNAUTHORIZED")
+    return None
+
+
+def collect(payload, authorization, env, *, fetch=None):
+    """출처 키를 인증하고, 원문과 허용 헤더만 반환한다."""
+    rejected = authorization_error(authorization, env)
+    if rejected is not None:
+        return rejected
     if len(payload) > REQUEST_MAX_BYTES:
         return error(413, "REQUEST_TOO_LARGE")
     try:
@@ -110,6 +117,12 @@ class handler(BaseHTTPRequestHandler):
     """Vercel Python Runtime과 로컬 HTTP 서버의 진입점이다."""
 
     def do_POST(self):
+        rejected = authorization_error(
+            self.headers.get("authorization", ""), os.environ
+        )
+        if rejected is not None:
+            self.respond(*rejected)
+            return
         try:
             length = int(self.headers.get("content-length", "0"))
         except ValueError:
