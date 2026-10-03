@@ -272,13 +272,15 @@ describe('ModelPerformanceScreen', () => {
       catalogs: new FakeModelCatalogRepository(),
       performance: new FakeModelPerformanceRepository(),
     })
+    const chart = fakeChart()
+    const loader = vi.fn(chart.loader)
     render(
       <ModelPerformanceScreen
         initialScenario={createDecisionDraft('synthetic-release')}
         services={{
           compareModelPerformance: (draft, settings) => service.executeDraft(draft, settings),
         }}
-        initialState={{ view: 'table' }}
+        chartLoader={loader}
       />,
     )
     const body = await table()
@@ -290,6 +292,67 @@ describe('ModelPerformanceScreen', () => {
     expect(screen.getByRole('link', { name: '업무·조건 입력' })).toBeVisible()
     expect(screen.queryByRole('button', { name: / 적용$/ })).not.toBeInTheDocument()
     expect(screen.getByText(/그래프 0개 · 그래프 제외 4개/)).toBeVisible()
+    expect(screen.getByRole('region', { name: '그래프 표시 조건' })).toHaveTextContent(
+      '업무의 요청당 입력·출력 토큰이 없어 혼합 단가를 계산할 수 없다.',
+    )
+    expect(screen.getByRole('link', { name: '업무 수요 입력' })).toHaveAttribute(
+      'href',
+      '/workloads',
+    )
+    expect(screen.queryByRole('img', { name: '모델별 혼합 단가와 성능 지표 산점도' })).toBeNull()
+    expect(loader).not.toHaveBeenCalled()
+  })
+  it('검색 결과가 없으면 빈 좌표축 대신 이유를 표시하고 검색 초기화 뒤 같은 그래프를 복원한다', async () => {
+    const { user, calls, scenarios, chart } = setup()
+    await table()
+    await waitFor(() => expect(chart.renders.at(-1)?.points).toHaveLength(3))
+    const count = calls.length
+    await user.type(screen.getByRole('searchbox', { name: '모델 검색' }), '없는 모델')
+    expect(screen.getByRole('region', { name: '그래프 표시 조건' })).toHaveTextContent(
+      '검색·공개 조건에 맞는 모델이 없다.',
+    )
+    expect(screen.queryByRole('img', { name: '모델별 혼합 단가와 성능 지표 산점도' })).toBeNull()
+    await user.click(screen.getByRole('button', { name: '검색·공개 조건 초기화' }))
+    await screen.findByRole('img', { name: '모델별 혼합 단가와 성능 지표 산점도' })
+    await waitFor(() => expect(chart.renders.at(-1)?.points).toHaveLength(3))
+    expect(screen.queryByRole('region', { name: '그래프 표시 조건' })).toBeNull()
+    expect(calls).toHaveLength(count)
+    expect(scenarios).toEqual([])
+  })
+  it('로그 축에 놓을 양수 단가가 없으면 자료 부족 안내와 표 전환을 제공한다', async () => {
+    const input = syntheticScenario()
+    const compare = new CompareModelPerformance({
+      referenceData: new FakeReferenceDataRepository(catalogRelease()),
+      hasher: new FakeHasher(),
+      catalogs: new FakeModelCatalogRepository(),
+      performance: new FakeModelPerformanceRepository(),
+    })
+    const result = await compare.execute(input, { workloadId: 'analysis' })
+    if (!result.ok) throw new Error('비교 자료 준비 실패')
+    const value = {
+      ...result.value,
+      points: result.value.points.map((point) => ({
+        ...point,
+        blendedPricePerMillion: { amount: '0', currency: 'USD' },
+      })),
+    }
+    const loader = vi.fn(fakeChart().loader)
+    render(
+      <ModelPerformanceScreen
+        initialScenario={input}
+        services={{ compareModelPerformance: async () => ({ ok: true, value }) }}
+        chartLoader={loader}
+      />,
+    )
+    await table()
+    expect(screen.getByRole('region', { name: '그래프 표시 조건' })).toHaveTextContent(
+      '양수의 혼합 단가와 선택한 성능 지표를 함께 제공한 모델이 없다.',
+    )
+    expect(loader).not.toHaveBeenCalled()
+    await userEvent.click(screen.getByRole('button', { name: '표로 보기' }))
+    expect(screen.getByRole('radio', { name: '표' })).toBeChecked()
+    expect(screen.queryByRole('region', { name: '그래프 표시 조건' })).toBeNull()
+    expect(await table()).toBeVisible()
   })
   it('검색·정렬은 다시 계산하거나 입력을 바꾸지 않고 필터 밖 현재 선택을 별도로 유지한다', async () => {
     const { user, calls, scenarios } = setup()

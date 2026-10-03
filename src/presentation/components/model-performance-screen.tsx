@@ -561,12 +561,46 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
         </div>
       )}
 
-      {view === 'chart' ? (
+      {view !== 'chart' ? null : spec.points.length === 0 ? (
+        <section className={styles.chartEmpty} aria-label={copy.chartEmpty.label}>
+          <h2>{copy.chartEmpty.title}</h2>
+          <p>
+            {rows.length === 0
+              ? copy.chartEmpty.filtered
+              : calculated.costBasis === 'model_listing'
+                ? copy.chartEmpty.demand
+                : copy.chartEmpty.values}
+          </p>
+          <div className={styles.emptyActions}>
+            {rows.length === 0 ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearch('')
+                  if (settings.weights !== undefined)
+                    setSettings((current) => {
+                      const { weights: _weights, ...rest } = current
+                      void _weights
+                      return rest
+                    })
+                }}
+              >
+                {copy.chartEmpty.resetFilters}
+              </button>
+            ) : calculated.costBasis === 'model_listing' ? (
+              <Link href="/workloads">{copy.chartEmpty.enterDemand}</Link>
+            ) : null}
+            <button type="button" onClick={() => setView('table')}>
+              {copy.chartEmpty.showTable}
+            </button>
+          </div>
+        </section>
+      ) : (
         <ModelScatterChart
           spec={spec}
           {...(chartLoader === undefined ? {} : { loader: chartLoader })}
         />
-      ) : null}
+      )}
 
       <div className={styles.tableFrame}>
         <table aria-label={copy.table.label} className={styles.table}>

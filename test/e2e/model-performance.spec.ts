@@ -11,6 +11,30 @@ const modelRow = (page: Page, name: string) =>
     .filter({ has: page.getByRole('rowheader', { name, exact: true }) })
 
 test.describe('모델 성능 비교', () => {
+  test('수요 없는 초안에서 GPQA를 선택하면 빈 그래프 대신 입력 안내와 후보 표를 표시한다', async ({
+    page,
+  }) => {
+    await page.goto('/models')
+    await expect(table(page)).toBeVisible()
+    await page.getByLabel('성능 지표', { exact: true }).selectOption('gpqa_diamond')
+    const empty = page.getByRole('region', { name: '그래프 표시 조건' })
+    await expect(empty).toContainText(
+      '업무의 요청당 입력·출력 토큰이 없어 혼합 단가를 계산할 수 없다.',
+    )
+    await expect(empty.getByRole('link', { name: '업무 수요 입력' })).toHaveAttribute(
+      'href',
+      '/workloads',
+    )
+    await expect(
+      page.getByRole('img', { name: '모델별 혼합 단가와 성능 지표 산점도' }),
+    ).toHaveCount(0)
+    await expect(table(page).getByRole('row')).not.toHaveCount(1)
+    await page.screenshot({ path: 'output/playwright/dw-graph-empty.png' })
+    await empty.getByRole('button', { name: '표로 보기' }).click()
+    await expect(page.getByRole('radio', { name: '표', exact: true })).toBeChecked()
+    await expect(empty).toHaveCount(0)
+    await expect(table(page)).toBeVisible()
+  })
   test('같은 경로의 뒤로 가기와 앞으로 가기는 mp의 지표·보기·정렬을 복원한다', async ({ page }) => {
     const first = JSON.stringify({
       settings: { metric: 'gpqa_diamond', weights: 'open' },
@@ -42,6 +66,9 @@ test.describe('모델 성능 비교', () => {
     await openExample(page, '/models')
     await expect(table(page)).toBeVisible()
     await expect(page.locator('[role="img"][data-status="ready"]')).toBeVisible()
+    const chart = page.getByRole('img', { name: '모델별 혼합 단가와 성능 지표 산점도' })
+    await expect(chart.locator('svg')).toBeVisible()
+    await chart.screenshot({ path: 'output/playwright/dw-graph-ready.png' })
 
     // Act
     await modelRow(page, 'Claude Sonnet 4.6')
