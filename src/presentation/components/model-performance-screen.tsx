@@ -721,6 +721,38 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
                       )
                       .join(' · ')}
                   </span>
+                  {point.application === undefined ? (
+                    calculated.costBasis === 'model_listing' ? (
+                      <p>{copy.application.listing}</p>
+                    ) : null
+                  ) : (
+                    <div className={styles.application}>
+                      <p>{copy.application.status[point.application.status]}</p>
+                      <details>
+                        <summary>{copy.application.heading}</summary>
+                        {point.application.reasons.map((reason) => (
+                          <div key={reason}>
+                            <p>{copy.application.reasons[reason]}</p>
+                            <p className={styles.muted}>{copy.application.actions[reason]}</p>
+                          </div>
+                        ))}
+                        {point.application.routes.map((route, index) => (
+                          <div key={`${route.optionId}:${route.priceRevisionId ?? ''}:${index}`}>
+                            <p>
+                              {route.name} · {copy.application.status[route.status]}
+                            </p>
+                            {route.reasons.map((reason) => (
+                              <div key={reason}>
+                                <p>{copy.application.reasons[reason]}</p>
+                                <p className={styles.muted}>{copy.application.actions[reason]}</p>
+                              </div>
+                            ))}
+                          </div>
+                        ))}
+                        <p>{copy.application.next[point.application.status]}</p>
+                      </details>
+                    </div>
+                  )}
                   {point.benchmarkModelKey === undefined ||
                   calculated.workloadId == null ||
                   hardwareHrefFor === undefined ? null : (

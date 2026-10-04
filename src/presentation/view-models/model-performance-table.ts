@@ -1,5 +1,6 @@
 import type {
   ModelPerformancePointDto,
+  ApiApplicationDto,
   ModelPerformanceViewDto,
   SelfHostPerformanceDto,
 } from '@/application/dtos/model-performance-view'
@@ -17,6 +18,7 @@ export type ModelPerformanceTableRow = Pick<
   Partial<ModelPerformancePointDto> & {
     readonly aliases: readonly CatalogAliasDto[]
     readonly externalIds?: readonly string[]
+    readonly application?: ApiApplicationDto
     readonly reasons: readonly string[]
     readonly observedPrices?: readonly ObservedModelPriceDto[]
   }
@@ -61,6 +63,7 @@ export function modelPerformanceRows(
         ? {}
         : { benchmarkModelKey: model.benchmarkModelKey }),
       reasons: model.reasons,
+      ...(model.application === undefined ? {} : { application: model.application }),
       ...(model.observedPrices === undefined ? {} : { observedPrices: model.observedPrices }),
       ...(model.modelRevisionId === undefined ? {} : { modelRevisionId: model.modelRevisionId }),
       ...(model.applicableOptions === undefined

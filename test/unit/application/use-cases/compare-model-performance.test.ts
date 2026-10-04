@@ -26,6 +26,7 @@ import {
   FakeModelCatalogRepository,
   syntheticCatalog,
 } from '../../../support/catalog'
+import { releaseWithPrices, price, input as concreteInput } from '../../../support/concrete-api'
 import { priceRevisionInput } from '../../../support/price-revision'
 import {
   FakeModelPerformanceRepository,
@@ -55,6 +56,219 @@ async function compare(
 const idsOf = (view: ModelPerformanceViewDto) => view.points.map(({ modelId }) => modelId)
 
 describe('CompareModelPerformance', () => {
+  it.each([
+    ['정상 가격', {}, 'applicable', []],
+    [
+      '적용일 미확인',
+      { effectiveFrom: null, effectiveDateStatus: 'unknown' as const },
+      'evidence_needed',
+      ['PRICE_EFFECTIVE_DATE_UNKNOWN'],
+    ],
+    [
+      '컨텍스트 조건 미충족',
+      { conditions: { contextTokens: { from: 1000000, until: null } } },
+      'evidence_needed',
+      ['PRICE_MISSING'],
+    ],
+  ])('%s 경로의 상태는 실제 가격 해석 결과와 일치한다', async (_name, changes, status, reasons) => {
+    const base = releaseWithPrices([
+      price('base-input', 'OpenAI', 'input_token', '1'),
+      { ...price('base-output', 'OpenAI', 'output_token', '2'), ...changes },
+    ])
+    const release = {
+      ...base,
+      options: base.options.map((row) =>
+        row.id === 'api-balanced' ? { ...row, model: 'Alpha' } : row,
+      ),
+    }
+    const service = new CompareModelPerformance({
+      referenceData: new FakeReferenceDataRepository(release),
+      hasher: new FakeHasher(),
+      catalogs: new FakeModelCatalogRepository([syntheticCatalog({ schemaVersion: 3 })]),
+      performance: new FakeModelPerformanceRepository(),
+    })
+    const input = syntheticScenario(),
+      before = structuredClone(input)
+    const result = await service.execute(input, { workloadId: 'chat' })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    const row = result.value.candidates?.find(({ id }) => id === 'alpha')
+    expect(row?.application).toMatchObject({ status, routes: [{ status, reasons }] })
+    expect(row?.applicableOptions?.length).toBe(status === 'applicable' ? 1 : 0)
+    expect(input).toEqual(before)
+  })
+
+  it('가능한 공급 경로가 있으면 다른 경로의 가격 누락으로 전체를 차단하지 않는다', async () => {
+    const base = releaseWithPrices([
+      price('base-input', 'OpenAI', 'input_token', '1'),
+      price('base-output', 'OpenAI', 'output_token', '2'),
+      price('groq-input', 'Groq', 'input_token', '0.05'),
+    ])
+    const release = {
+      ...base,
+      options: base.options.map((row) =>
+        row.id === 'api-balanced' ? { ...row, model: 'Alpha', responseSpeed: undefined } : row,
+      ),
+    }
+    const service = new CompareModelPerformance({
+      referenceData: new FakeReferenceDataRepository(release),
+      hasher: new FakeHasher(),
+      catalogs: new FakeModelCatalogRepository([syntheticCatalog({ schemaVersion: 3 })]),
+      performance: new FakeModelPerformanceRepository(),
+    })
+    const result = await service.execute(syntheticScenario(), { workloadId: 'chat' })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    const row = result.value.candidates?.find(({ id }) => id === 'alpha')
+    expect(row?.application?.status).toBe('applicable')
+    expect(row?.application?.routes).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ priceRevisionId: 'base-input', status: 'applicable' }),
+        expect.objectContaining({
+          priceRevisionId: 'groq-input',
+          status: 'evidence_needed',
+          reasons: ['PRICE_MISSING'],
+        }),
+      ]),
+    )
+    expect(row?.applicableOptions).toHaveLength(1)
+  })
+
+  it('업무 조건의 복수 위반을 보존하고 미검사 가격 사유를 만들지 않는다', async () => {
+    const input = syntheticScenario({
+      baselineSelection: { ...syntheticScenario().baselineSelection!, analysis: 'gpu-rental' },
+      workloads: syntheticScenario().workloads.map((row) => ({
+        ...row,
+        dataRequirement:
+          row.workloadId === 'analysis' ? ('self_managed_only' as const) : row.dataRequirement,
+      })),
+    })
+    const result = await comparer().execute(input, { workloadId: 'analysis' })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.value.candidates?.find(({ id }) => id === 'gamma')).toMatchObject({
+      application: {
+        status: 'blocked',
+        routes: [{ reasons: ['TIER_INSUFFICIENT', 'DATA_CONSTRAINT'] }],
+      },
+    })
+    expect(result.value.candidates?.find(({ id }) => id === 'alpha')).toMatchObject({
+      application: {
+        status: 'blocked',
+        routes: [{ reasons: ['DATA_CONSTRAINT'] }],
+      },
+    })
+  })
+
+  it('응답 속도 근거가 없어도 적용 가능 상태를 유지하고 확인할 조건만 표시한다', async () => {
+    const scenario = syntheticScenario({
+      workloads: syntheticScenario().workloads.map((row) =>
+        row.workloadId === 'chat'
+          ? { ...row, responseTarget: { outputTokens: '20', completionSeconds: '2' } }
+          : row,
+      ),
+    })
+    const view = await compare({ workloadId: 'chat' }, scenario)
+    expect(view.candidates?.find(({ id }) => id === 'alpha')).toMatchObject({
+      application: {
+        status: 'applicable',
+        routes: [{ status: 'applicable', reasons: ['RESPONSE_SPEED_UNCONFIRMED'] }],
+      },
+      applicableOptions: [{ optionId: 'api-balanced', name: 'API api-balanced' }],
+    })
+  })
+
+  it('이미 선택한 구체 대안과 원본 공급 경로가 같으면 설명을 중복 표시하지 않는다', async () => {
+    const base = releaseWithPrices()
+    const release = {
+      ...base,
+      options: base.options.map((row) =>
+        row.id === 'api-balanced' ? { ...row, model: 'Alpha' } : row,
+      ),
+    }
+    const service = new CompareModelPerformance({
+      referenceData: new FakeReferenceDataRepository(release),
+      hasher: new FakeHasher(),
+      catalogs: new FakeModelCatalogRepository([syntheticCatalog({ schemaVersion: 3 })]),
+      performance: new FakeModelPerformanceRepository(),
+    })
+    const result = await service.execute(concreteInput(), { workloadId: 'chat' })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    const candidate = result.value.candidates?.find(({ id }) => id === 'alpha')
+    expect(candidate?.application?.routes).toHaveLength(2)
+    expect(candidate?.applicableOptions).toHaveLength(2)
+  })
+
+  it.each([
+    ['업무 조건 불충족', false, 'agent', 'blocked', ['TIER_INSUFFICIENT']],
+    ['입력 가격 근거 부족', true, 'chat', 'evidence_needed', ['PRICE_MISSING']],
+  ])(
+    '%s에서도 원본과 구체 대안의 표시 이름 차이로 같은 설명을 중복하지 않는다',
+    async (_name, missingInput, workloadId, status, reasons) => {
+      const base = missingInput
+        ? releaseWithPrices([price('base-output', 'OpenAI', 'output_token', '2')])
+        : releaseWithPrices()
+      const release = {
+        ...base,
+        options: base.options.map((row) =>
+          row.id === 'api-balanced' ? { ...row, model: 'Alpha' } : row,
+        ),
+      }
+      const service = new CompareModelPerformance({
+        referenceData: new FakeReferenceDataRepository(release),
+        hasher: new FakeHasher(),
+        catalogs: new FakeModelCatalogRepository([syntheticCatalog({ schemaVersion: 3 })]),
+        performance: new FakeModelPerformanceRepository(),
+      })
+      const original = concreteInput()
+      const input = missingInput
+        ? concreteInput({ references: { ...original.references!, vendorPriceSelections: [] } })
+        : original
+      const before = structuredClone(input)
+      const result = await service.execute(input, { workloadId })
+      expect(result.ok).toBe(true)
+      if (!result.ok) return
+      const candidate = result.value.candidates?.find(({ id }) => id === 'alpha')
+      expect(candidate?.application).toMatchObject({
+        status,
+        routes: [{ optionId: 'api-balanced', status, reasons }],
+      })
+      expect(candidate?.application?.routes).toHaveLength(1)
+      expect(candidate?.applicableOptions).toEqual([])
+      expect(input).toEqual(before)
+    },
+  )
+
+  it('근거 부족 사유가 같아도 서로 다른 공급 가격 개정의 설명은 보존한다', async () => {
+    const base = releaseWithPrices([
+      price('base-input', 'OpenAI', 'input_token', '1'),
+      price('groq-input', 'Groq', 'input_token', '0.05'),
+    ])
+    const release = {
+      ...base,
+      options: base.options.map((row) =>
+        row.id === 'api-balanced' ? { ...row, model: 'Alpha' } : row,
+      ),
+    }
+    const service = new CompareModelPerformance({
+      referenceData: new FakeReferenceDataRepository(release),
+      hasher: new FakeHasher(),
+      catalogs: new FakeModelCatalogRepository([syntheticCatalog({ schemaVersion: 3 })]),
+      performance: new FakeModelPerformanceRepository(),
+    })
+    const result = await service.execute(concreteInput(), { workloadId: 'chat' })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    const candidate = result.value.candidates?.find(({ id }) => id === 'alpha')
+    expect(candidate?.application?.routes).toMatchObject([
+      { priceRevisionId: 'base-input', status: 'evidence_needed', reasons: ['PRICE_MISSING'] },
+      { priceRevisionId: 'groq-input', status: 'evidence_needed', reasons: ['PRICE_MISSING'] },
+    ])
+    expect(candidate?.application?.routes).toHaveLength(2)
+    expect(candidate?.applicableOptions).toEqual([])
+  })
+
   it('부분 초안은 비용 없는 목록이며 완료한 업무만 비교하고 다른 업무의 미입력과 이름은 유지한다', async () => {
     const release = catalogRelease(),
       empty = draftForWorkloadSet(createDecisionDraft(release.releaseId), release)
@@ -129,6 +343,7 @@ describe('CompareModelPerformance', () => {
       'price_missing',
     ])
     expect(result.value).not.toHaveProperty('record')
+    expect(result.value.candidates?.every((row) => row.application === undefined)).toBe(true)
     expect(result.value.candidates?.some((row) => 'requestCost' in row)).toBe(false)
   })
   it('가격이 없는 후보도 실제 성능 점수를 보존하고 null 품질 조건과 필터 밖 현재 선택을 구분한다', async () => {
@@ -405,6 +620,13 @@ describe('CompareModelPerformance', () => {
       ),
     ).toBe(true)
     expect(result.value.tierInversions).toEqual([])
+    expect(result.value.candidates?.find((row) => row.id === 'alpha')).toMatchObject({
+      application: {
+        status: 'evidence_needed',
+        reasons: ['QUALITY_TIER_UNCLASSIFIED'],
+        routes: [{ status: 'evidence_needed', reasons: ['QUALITY_TIER_UNCLASSIFIED'] }],
+      },
+    })
   })
 
   it('선택한 업무의 요청당 토큰으로 모델별 혼합 단가, 요청 1건 비용, 품질 대비 비용을 계산하고, 지수가 높은 순서로 반환한다', async () => {
@@ -470,6 +692,18 @@ describe('CompareModelPerformance', () => {
     ])
     // Gamma의 대안(api-basic)은 Basic 등급이므로 Balanced 업무 조건을 충족하지 않는다.
     expect(byId.get('gamma')?.applicableOptions).toEqual([])
+    expect(view.candidates?.find((row) => row.id === 'gamma')).toMatchObject({
+      application: {
+        status: 'blocked',
+        routes: [{ optionId: 'api-basic', reasons: ['TIER_INSUFFICIENT'] }],
+      },
+    })
+    expect(view.candidates?.find((row) => row.id === 'alpha')).toMatchObject({
+      application: { status: 'applicable' },
+    })
+    expect(view.candidates?.find((row) => row.id === 'delta')).toMatchObject({
+      application: { status: 'evidence_needed', reasons: ['API_SUPPLY_MISSING'] },
+    })
   })
 
   it('대응하지 않은 모델, 선택한 지표가 없는 모델, 단가가 없는 모델을 사유와 함께 성능 자료 없음 목록에 반환한다', async () => {

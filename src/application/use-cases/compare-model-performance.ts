@@ -6,6 +6,9 @@ import {
 } from '@/application/dtos/model-catalog'
 import type {
   ApplicableOptionDto,
+  ApiApplicationDto,
+  ApiApplicationRouteDto,
+  ApiApplicationReason,
   ModelPerformanceMissingDto,
   ModelPerformanceCandidateDto,
   ModelPerformancePointDto,
@@ -288,8 +291,15 @@ export class CompareModelPerformance {
     const candidates = visible.map((model) => candidateOf(model, snapshot, metric, context))
     const scored: ScoredModel[] = []
     const missing: ModelPerformanceMissingDto[] = []
-    for (const model of visible) {
-      const result = scoreModel(model, snapshot, metric, shape, context)
+    for (const [index, model] of visible.entries()) {
+      const result = scoreModel(
+        model,
+        snapshot,
+        metric,
+        shape,
+        context,
+        candidates[index]!.applicableOptions ?? [],
+      )
       if ('reason' in result) {
         missing.push(result)
       } else {
@@ -542,12 +552,7 @@ function candidateOf(
     ...(context === undefined
       ? {}
       : {
-          applicableOptions:
-            model.qualityTier === null
-              ? []
-              : context.modern
-                ? concreteChoicesOf(model.id, context)
-                : applicableOptionsOf(new Set(model.options.map((row) => row.id)), context),
+          ...applicationOf(model, context),
         }),
     ...(score === undefined
       ? {}
@@ -627,6 +632,7 @@ function scoreModel(
   metric: ModelPerformanceMetricId,
   shape: RequestShape,
   context: ScoreContext,
+  applicableOptions: readonly ApplicableOptionDto[],
 ): ScoredModel | ModelPerformanceMissingDto {
   const subject = { kind: 'catalog', catalogModelId: model.id } as const
   const performance = performanceOf(snapshot, subject)
@@ -695,12 +701,7 @@ function scoreModel(
               option.id === context.selectedOptionId &&
               option.modelId === model.id,
           )),
-      applicableOptions:
-        model.qualityTier === null
-          ? []
-          : context.modern
-            ? concreteChoicesOf(model.id, context)
-            : applicableOptionsOf(optionIds, context),
+      applicableOptions,
     },
   }
 }
@@ -718,43 +719,79 @@ function frontierOf(scored: readonly ScoredModel[]): ReadonlySet<string> {
   )
 }
 
-/** 발행한 개별 모델의 실제 공급 경로만 제시한다. 묶음 가격이나 미산정 단가는 적용 후보가 아니다. */
-function concreteChoicesOf(modelId: string, context: ScoreContext): ApplicableOptionDto[] {
+/** 선택 목록과 설명을 같은 업무 조건·가격 판정에서 생성한다. */
+function applicationOf(
+  model: CatalogModelDto,
+  context: ScoreContext,
+): { applicableOptions: ApplicableOptionDto[]; application: ApiApplicationDto } {
   const choices = new Map<string, ApplicableOptionDto>()
+  const routes: ApiApplicationRouteDto[] = []
+  const modelOptionIds = new Set(model.options.map(({ id }) => id))
   for (const option of context.options) {
-    if (option.kind !== 'api' || !evaluateEligibility(context.workload, option).eligible) continue
+    if (option.kind !== 'api') continue
     const sourceOptionId = option.sourceOptionId ?? option.id
-    if (
-      (option.modelId ??
-        option.priceSelection?.query.modelId ??
-        context.modelOwners.get(sourceOptionId)) !== modelId
-    )
-      continue
-    if (option.priceSelection === undefined) {
-      if (
-        option.pricing.inputPerMillion === undefined ||
-        option.pricing.outputPerMillion === undefined
-      )
-        continue
-      choices.set(sourceOptionId, {
+    const owner =
+      option.modelId ??
+      option.priceSelection?.query.modelId ??
+      context.modelOwners.get(sourceOptionId)
+    if (context.modern ? owner !== model.id : !modelOptionIds.has(option.id)) continue
+    const eligibility = evaluateEligibility(context.workload, option)
+    const name = option.name
+    if (!eligibility.eligible) {
+      routes.push({
         optionId: sourceOptionId,
-        modelId,
-        name: option.name,
-        price: {
-          inputPerMillion: {
-            amount: option.pricing.inputPerMillion.toString(),
-            currency: option.currency,
-          },
-          outputPerMillion: {
-            amount: option.pricing.outputPerMillion.toString(),
-            currency: option.currency,
-          },
-        },
+        name,
+        status: 'blocked',
+        reasons: eligibility.violations.map(({ code }) => code),
       })
       continue
     }
-    for (const revision of option.priceSelection.revisions) {
-      if (revision.dimension !== 'input_token') continue
+    const unconfirmed = eligibility.unconfirmed?.map(({ code }) => code) ?? []
+    // 구형 목록은 기존의 업무 적격성만 사용하고 가격 판정을 추가하지 않는다.
+    if (!context.modern || option.priceSelection === undefined) {
+      const priceMissing =
+        context.modern &&
+        (option.pricing.inputPerMillion === undefined ||
+          option.pricing.outputPerMillion === undefined)
+      routes.push({
+        optionId: sourceOptionId,
+        name,
+        status: priceMissing ? 'evidence_needed' : 'applicable',
+        reasons: priceMissing ? ['PRICE_MISSING'] : unconfirmed,
+      })
+      if (!priceMissing)
+        choices.set(context.modern ? sourceOptionId : option.id, {
+          optionId: context.modern ? sourceOptionId : option.id,
+          name,
+          ...(context.modern
+            ? {
+                modelId: model.id,
+                price: {
+                  inputPerMillion: {
+                    amount: option.pricing.inputPerMillion!.toString(),
+                    currency: option.currency,
+                  },
+                  outputPerMillion: {
+                    amount: option.pricing.outputPerMillion!.toString(),
+                    currency: option.currency,
+                  },
+                },
+              }
+            : {}),
+        })
+      continue
+    }
+    const inputs = option.priceSelection.revisions.filter(
+      ({ dimension }) => dimension === 'input_token',
+    )
+    if (inputs.length === 0)
+      routes.push({
+        optionId: sourceOptionId,
+        name,
+        status: 'evidence_needed',
+        reasons: ['PRICE_MISSING'],
+      })
+    for (const revision of inputs) {
       const selected = withVendorPrice(option.priceSelection, option.id, [
         { optionId: option.id, priceRevisionId: revision.id },
       ])
@@ -765,6 +802,18 @@ function concreteChoicesOf(modelId: string, context: ScoreContext): ApplicableOp
       )
       const input = resolvePrice({ ...query, dimension: 'input_token' }, selected.revisions)
       const output = resolvePrice({ ...query, dimension: 'output_token' }, selected.revisions)
+      const routeName = `${revision.provider} · ${revision.channel}${revision.region === null ? '' : ` · ${revision.region}`}`
+      const reasons: ApiApplicationReason[] = []
+      if (input.status !== 'resolved') reasons.push(input.code)
+      else if (input.price.id !== revision.id) reasons.push('PRICE_SELECTION_MISMATCH')
+      if (output.status !== 'resolved') reasons.push(output.code)
+      routes.push({
+        optionId: sourceOptionId,
+        priceRevisionId: revision.id,
+        name: routeName,
+        status: reasons.length > 0 ? 'evidence_needed' : 'applicable',
+        reasons: reasons.length > 0 ? [...new Set(reasons)] : unconfirmed,
+      })
       if (
         input.status !== 'resolved' ||
         output.status !== 'resolved' ||
@@ -773,9 +822,9 @@ function concreteChoicesOf(modelId: string, context: ScoreContext): ApplicableOp
         continue
       choices.set(`${sourceOptionId}:${revision.id}`, {
         optionId: sourceOptionId,
-        modelId,
+        modelId: model.id,
         priceRevisionId: revision.id,
-        name: `${revision.provider} · ${revision.channel}${revision.region === null ? '' : ` · ${revision.region}`}`,
+        name: routeName,
         price: {
           inputPerMillion: { amount: input.rateUsd.toString(), currency: 'USD' },
           outputPerMillion: { amount: output.rateUsd.toString(), currency: 'USD' },
@@ -784,22 +833,43 @@ function concreteChoicesOf(modelId: string, context: ScoreContext): ApplicableOp
       })
     }
   }
-  return [...choices.values()]
-}
-
-/** 업무 조건을 충족하는 API 대안 중 모델을 사용하는 대안이다. 시나리오의 대안 순서다. */
-function applicableOptionsOf(
-  optionIds: ReadonlySet<string>,
-  { workload, options }: ScoreContext,
-): ApplicableOptionDto[] {
-  return options
-    .filter(
-      (option) =>
-        option.kind === 'api' &&
-        optionIds.has(option.id) &&
-        evaluateEligibility(workload, option).eligible,
-    )
-    .map(({ id, name }) => ({ optionId: id, name }))
+  // 원본 공급 대안과 이미 선택한 구체 대안이 같은 판정을 반환하면 설명은 1번만 표시한다.
+  const routesByMeaning = new Map<string, ApiApplicationRouteDto>()
+  for (const route of routes) {
+    const key = JSON.stringify([
+      route.optionId,
+      route.priceRevisionId ?? null,
+      route.status,
+      [...new Set(route.reasons)].sort(),
+    ])
+    if (!routesByMeaning.has(key)) routesByMeaning.set(key, route)
+  }
+  const uniqueRoutes = [...routesByMeaning.values()]
+  const reasons: ApiApplicationReason[] = [
+    ...(model.qualityTier === null ? ['QUALITY_TIER_UNCLASSIFIED' as const] : []),
+    ...(routes.length === 0 ? ['API_SUPPLY_MISSING' as const] : []),
+  ]
+  const applicableOptions = model.qualityTier === null ? [] : [...choices.values()]
+  return {
+    applicableOptions,
+    application: {
+      status:
+        applicableOptions.length > 0
+          ? 'applicable'
+          : reasons.length > 0 || routes.some(({ status }) => status === 'evidence_needed')
+            ? 'evidence_needed'
+            : 'blocked',
+      reasons,
+      routes:
+        model.qualityTier === null
+          ? uniqueRoutes.map((route) => ({
+              ...route,
+              status: route.status === 'applicable' ? ('evidence_needed' as const) : route.status,
+              reasons: [...route.reasons, 'QUALITY_TIER_UNCLASSIFIED' as const],
+            }))
+          : uniqueRoutes,
+    },
+  }
 }
 
 /**

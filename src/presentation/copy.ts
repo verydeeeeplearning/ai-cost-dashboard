@@ -2017,6 +2017,62 @@ export const COPY = {
       notApplicable: '적용할 API 대안 없음',
       apply: (option: string) => `${option} 적용`,
     },
+    application: {
+      heading: 'API 적용 근거',
+      status: {
+        applicable: '적용 가능',
+        evidence_needed: '근거 확인 필요',
+        blocked: '현재 업무 조건 불충족',
+      },
+      reasons: {
+        QUALITY_TIER_UNCLASSIFIED: '모델 품질 등급 미분류',
+        API_SUPPLY_MISSING: '연결된 API 공급 대안 없음',
+        TIER_INSUFFICIENT: '요구 품질 등급 미충족',
+        DATA_CONSTRAINT: '업무의 데이터 처리 조건 미충족',
+        RESPONSE_SPEED_INSUFFICIENT: '목표 응답 속도 미충족',
+        USAGE_MODE_UNSUPPORTED: '업무 사용 방식 미지원',
+        WORKLOAD_CURVE_MISSING: '업무별 측정 곡선 없음',
+        RESPONSE_SPEED_UNCONFIRMED: '응답 속도 근거 확인 필요',
+        SEAT_USAGE_LIMIT: '사용량 한도 확인 필요',
+        PRICE_MISSING: '선택 조건의 입력 또는 출력 단가 없음',
+        PRICE_AMBIGUOUS: '선택 조건에 맞는 가격이 여러 개다',
+        PRICE_CONDITION_UNSUPPORTED: '선택한 가격 조건 미지원',
+        PRICE_EFFECTIVE_DATE_UNKNOWN: '가격 적용일 미확인',
+        FX_REQUIRED: '가격 환산 근거 확인 필요',
+        PRICE_SELECTION_MISMATCH: '선택한 입력 가격과 실제 적용 가격이 다르다',
+      },
+      actions: {
+        QUALITY_TIER_UNCLASSIFIED: '자료 관리자에게 이 모델의 품질 등급 근거를 확인한다.',
+        API_SUPPLY_MISSING:
+          '자료 관리자에게 이 모델을 제공하는 API 공급 경로와 계산용 가격이 등록되어 있는지 확인한다.',
+        TIER_INSUFFICIENT:
+          '업무의 요구 등급을 확인하고, 요구 등급을 충족하는 다른 모델을 검토한다.',
+        DATA_CONSTRAINT:
+          '업무의 데이터 처리 조건을 확인하고, 조건을 충족하는 공급 경로를 검토한다.',
+        RESPONSE_SPEED_INSUFFICIENT:
+          '업무의 목표 응답 속도를 확인하고, 목표를 충족하는 다른 공급 경로를 검토한다.',
+        USAGE_MODE_UNSUPPORTED: '업무의 사용 방식에 맞는 다른 대안을 검토한다.',
+        WORKLOAD_CURVE_MISSING: '해당 업무에 적용할 측정 자료를 확인한다.',
+        RESPONSE_SPEED_UNCONFIRMED:
+          '선택은 가능하지만 목표 응답 속도를 충족하는지 공급업체 근거를 확인한다.',
+        SEAT_USAGE_LIMIT: '선택은 가능하지만 요금제의 사용량 한도를 확인한다.',
+        PRICE_MISSING: '자료 관리자에게 현재 조건으로 사용할 입력·출력 단가를 확인한다.',
+        PRICE_AMBIGUOUS: '자료 관리자에게 같은 조건의 가격 중 사용할 가격을 확인한다.',
+        PRICE_CONDITION_UNSUPPORTED:
+          '공급업체 가격 조건과 현재 업무 조건을 자료 관리자에게 확인한다.',
+        PRICE_EFFECTIVE_DATE_UNKNOWN: '자료 관리자에게 이 가격을 사용할 수 있는 기간을 확인한다.',
+        FX_REQUIRED: '자료 관리자에게 가격 통화의 환율 근거를 확인한다.',
+        PRICE_SELECTION_MISMATCH:
+          '자료 관리자에게 선택한 가격과 적용할 가격이 일치하는지 확인한다.',
+      },
+      next: {
+        applicable: '적용할 공급 경로를 선택한 뒤 업무별 조합에서 비용을 확인한다.',
+        evidence_needed:
+          '미확정 등급·공급 대안·가격 근거를 자료 관리자에게 확인한다. 수집 가격은 견적에 자동 적용하지 않는다.',
+        blocked: '업무 조건과 공급 경로의 조건을 비교해 다른 대안을 검토한다.',
+      },
+      listing: '업무 수요와 요구 조건을 입력하면 API 적용 여부를 확인한다.',
+    },
     applied: (workload: string, option: string) =>
       `${workload} 업무에 ${option}를 적용했다. 업무별 조합 화면에서 비용을 다시 확인해야 한다.`,
     openMix: '업무별 조합에서 확인',
