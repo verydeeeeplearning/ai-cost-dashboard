@@ -8,6 +8,10 @@
   },
   "packageManager": "pnpm@10.29.2",
   "scripts": {
+    "graft": "node scripts/graft.mjs",
+    "graft:build": "node scripts/graft.mjs build",
+    "graft:check": "node scripts/graft.mjs check",
+    "graft:map": "node scripts/graft.mjs map",
     "dev": "next dev",
     "dev:platform": "node --env-file=.env.platform.local node_modules/next/dist/bin/next dev",
     "build": "next build",
@@ -54,6 +58,7 @@
     "@electric-sql/pglite": "0.5.8",
     "@electric-sql/pglite-socket": "0.2.11",
     "@electric-sql/pglite-tools": "0.4.8",
+    "@nanonets/graft": "0.21.1",
     "@playwright/test": "1.63.0",
     "@testing-library/jest-dom": "7.0.1",
     "@testing-library/react": "16.3.3",
@@ -80,6 +85,9 @@
   "pnpm": {
     "onlyBuiltDependencies": [
       "unrs-resolver"
-    ]
+    ],
+    "patchedDependencies": {
+      "@nanonets/graft@0.21.1": "patches/@nanonets__graft@0.21.1.patch"
+    }
   }
 }

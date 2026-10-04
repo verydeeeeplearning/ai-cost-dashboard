@@ -1,0 +1,50 @@
+diff --git a/dist/graph/extract.js b/dist/graph/extract.js
+index ef21b606f58cda5be0717a5c7dcda1f860d3da8a..27ef67ce2711ed382bdebe422a27f9e2b4437a7c 100644
+--- a/dist/graph/extract.js
++++ b/dist/graph/extract.js	
+@@ -9,12 +9,8 @@
+ import Parser from "tree-sitter";
+ import TypeScript from "tree-sitter-typescript";
+ import Python from "tree-sitter-python";
+-import Go from "tree-sitter-go";
+-import R from "tree-sitter-r";
+-import Java from "tree-sitter-java";
+-import Kotlin from "tree-sitter-kotlin";
+-import Swift from "tree-sitter-swift";
+-import PHP from "tree-sitter-php";
++import { createRequire } from "node:module";
++const require = createRequire(import.meta.url);
+ import { basename } from "node:path";
+ import { contentHash } from "../util/id.js";
+ import { collectBindings, goReceiverVarOf, resolveRecvType } from "./bindings.js";
+@@ -248,12 +244,12 @@ const GRAMMARS = {
+     typescript: TypeScript.typescript,
+     tsx: TypeScript.tsx,
+     python: Python,
+-    go: Go,
+-    r: R,
+-    java: Java,
+-    kotlin: Kotlin,
+-    swift: Swift,
+-    php: PHP.php,
++    get go() { return require("tree-sitter-go"); },
++    get r() { return require("tree-sitter-r"); },
++    get java() { return require("tree-sitter-java"); },
++    get kotlin() { return require("tree-sitter-kotlin"); },
++    get swift() { return require("tree-sitter-swift"); },
++    get php() { return require("tree-sitter-php").php; },
+ };
+ /** tree-sitter's string `parse()` fails with "Invalid argument" on any input
+  * ≥ 32 KB, which silently drops large files — often the most important ones (a
+diff --git a/dist/upkeep-run.js b/dist/upkeep-run.js
+index 86e85cf06ee9f1b03a2761a304f34a89c45fb07c..d106294276e8a6b71054ebeefb1cad1a40efce73 100644
+--- a/dist/upkeep-run.js
++++ b/dist/upkeep-run.js	
+@@ -42,6 +42,7 @@ function rewriteWiring(repo, hosts, opts) {
+  *   spawn a fetch. Hooks run under a hard timeout and must stay off the network.
+  */
+ export function runUpkeep(repo, current, opts = {}) {
++    if (process.env.GRAFT_NO_UPKEEP === "1") return { lines: [] };
+     const lines = [];
+     try {
+         const refreshed = reconcileWiring(repo, current, { rewrite: rewriteWiring });
