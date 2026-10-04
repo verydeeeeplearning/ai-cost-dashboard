@@ -56,6 +56,8 @@ RED는 2개 파일의 실패 3개·통과 35개를 확인했다. 최초 GREEN은
 
 ## 원격 검토
 
-[Draft PR #1](https://github.com/verydeeeeplearning/ai-cost-dashboard/pull/1)을 생성했다. 제품 변경 SHA는 `6dd691a0f00fb9ca184183d60aca454b7eb06b82`이며 원격 새 브랜치 `codex/model-api-application-explanation`과 일치했다. PR은 OPEN·Draft이고 대상은 main이다. 생성 직후 Vercel 상태는 PENDING, Preview Comments는 SUCCESS이며 GitHub Actions CI는 추가하지 않았다. 이 기록 뒤 문서만의 후속 커밋을 push하며 최종 원격 SHA·미리보기 결과는 PR에서 확인한다.
+[Draft PR #1](https://github.com/verydeeeeplearning/ai-cost-dashboard/pull/1)을 유지한다. 최초 제품 변경 SHA는 `6dd691a0f00fb9ca184183d60aca454b7eb06b82`, 독립 검토 후속 수정과 최종 검증의 제품 SHA는 `c3480df2d63b38b010c2e4f447af96205913bc87`다. 후속 결과는 501개 파일·5,226개 시험, 집중 50개, 전체 공개 E2E 257개 통과·기존 실패 1개·기존 조건부 미실행 3개이며, 플랫폼 E2E는 인증 환경 부재로 실행 전 중단했다. 원격 대상은 `codex/model-api-application-explanation`, PR은 OPEN·Draft이고 대상은 main이다.
+
+앞선 원격 `5f4b2588ead923e542a0c34fb2b6d3d6cbadb5ee`의 Vercel·Preview Comments SUCCESS를 확인했다. 후속 제품과 이 SHA 기록만의 문서 커밋을 같은 PR 브랜치에 push한다. 최종 원격 head와 해당 Vercel 상태는 PR에서 확인하며 GitHub Actions CI는 추가하지 않았다.
 
 main은 `69c46c8`, 기존 원격 작업 브랜치는 `f43f626`을 보존했다. 병합·자동 병합·운영 승격·태그 push는 실행하지 않았다.
