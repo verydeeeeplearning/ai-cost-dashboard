@@ -200,6 +200,75 @@ describe('CompareModelPerformance', () => {
     expect(candidate?.applicableOptions).toHaveLength(2)
   })
 
+  it.each([
+    ['업무 조건 불충족', false, 'agent', 'blocked', ['TIER_INSUFFICIENT']],
+    ['입력 가격 근거 부족', true, 'chat', 'evidence_needed', ['PRICE_MISSING']],
+  ])(
+    '%s에서도 원본과 구체 대안의 표시 이름 차이로 같은 설명을 중복하지 않는다',
+    async (_name, missingInput, workloadId, status, reasons) => {
+      const base = missingInput
+        ? releaseWithPrices([price('base-output', 'OpenAI', 'output_token', '2')])
+        : releaseWithPrices()
+      const release = {
+        ...base,
+        options: base.options.map((row) =>
+          row.id === 'api-balanced' ? { ...row, model: 'Alpha' } : row,
+        ),
+      }
+      const service = new CompareModelPerformance({
+        referenceData: new FakeReferenceDataRepository(release),
+        hasher: new FakeHasher(),
+        catalogs: new FakeModelCatalogRepository([syntheticCatalog({ schemaVersion: 3 })]),
+        performance: new FakeModelPerformanceRepository(),
+      })
+      const original = concreteInput()
+      const input = missingInput
+        ? concreteInput({ references: { ...original.references!, vendorPriceSelections: [] } })
+        : original
+      const before = structuredClone(input)
+      const result = await service.execute(input, { workloadId })
+      expect(result.ok).toBe(true)
+      if (!result.ok) return
+      const candidate = result.value.candidates?.find(({ id }) => id === 'alpha')
+      expect(candidate?.application).toMatchObject({
+        status,
+        routes: [{ optionId: 'api-balanced', status, reasons }],
+      })
+      expect(candidate?.application?.routes).toHaveLength(1)
+      expect(candidate?.applicableOptions).toEqual([])
+      expect(input).toEqual(before)
+    },
+  )
+
+  it('근거 부족 사유가 같아도 서로 다른 공급 가격 개정의 설명은 보존한다', async () => {
+    const base = releaseWithPrices([
+      price('base-input', 'OpenAI', 'input_token', '1'),
+      price('groq-input', 'Groq', 'input_token', '0.05'),
+    ])
+    const release = {
+      ...base,
+      options: base.options.map((row) =>
+        row.id === 'api-balanced' ? { ...row, model: 'Alpha' } : row,
+      ),
+    }
+    const service = new CompareModelPerformance({
+      referenceData: new FakeReferenceDataRepository(release),
+      hasher: new FakeHasher(),
+      catalogs: new FakeModelCatalogRepository([syntheticCatalog({ schemaVersion: 3 })]),
+      performance: new FakeModelPerformanceRepository(),
+    })
+    const result = await service.execute(concreteInput(), { workloadId: 'chat' })
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    const candidate = result.value.candidates?.find(({ id }) => id === 'alpha')
+    expect(candidate?.application?.routes).toMatchObject([
+      { priceRevisionId: 'base-input', status: 'evidence_needed', reasons: ['PRICE_MISSING'] },
+      { priceRevisionId: 'groq-input', status: 'evidence_needed', reasons: ['PRICE_MISSING'] },
+    ])
+    expect(candidate?.application?.routes).toHaveLength(2)
+    expect(candidate?.applicableOptions).toEqual([])
+  })
+
   it('부분 초안은 비용 없는 목록이며 완료한 업무만 비교하고 다른 업무의 미입력과 이름은 유지한다', async () => {
     const release = catalogRelease(),
       empty = draftForWorkloadSet(createDecisionDraft(release.releaseId), release)

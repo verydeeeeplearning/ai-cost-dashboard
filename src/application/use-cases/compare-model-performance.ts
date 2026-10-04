@@ -834,7 +834,17 @@ function applicationOf(
     }
   }
   // 원본 공급 대안과 이미 선택한 구체 대안이 같은 판정을 반환하면 설명은 1번만 표시한다.
-  const uniqueRoutes = [...new Map(routes.map((route) => [JSON.stringify(route), route])).values()]
+  const routesByMeaning = new Map<string, ApiApplicationRouteDto>()
+  for (const route of routes) {
+    const key = JSON.stringify([
+      route.optionId,
+      route.priceRevisionId ?? null,
+      route.status,
+      [...new Set(route.reasons)].sort(),
+    ])
+    if (!routesByMeaning.has(key)) routesByMeaning.set(key, route)
+  }
+  const uniqueRoutes = [...routesByMeaning.values()]
   const reasons: ApiApplicationReason[] = [
     ...(model.qualityTier === null ? ['QUALITY_TIER_UNCLASSIFIED' as const] : []),
     ...(routes.length === 0 ? ['API_SUPPLY_MISSING' as const] : []),
