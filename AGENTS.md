@@ -53,6 +53,8 @@ pnpm audit --prod
 
 ## Graft 코드 탐색
 
+같은 날 후속 요청으로 이미 설치한 전역 Graft를 이 저장소의 `.codex/config.toml`에 MCP 서버로 연결했다. MCP 도구가 제공되면 `graft_repo_map`, `graft_find_code`, `graft_file_api`, `graft_trace_calls`, `graft_find_all`, `graft_check_freshness`를 사용한다. 현재 채팅에 MCP 도구가 없으면 아래 `pnpm graft` 명령을 사용하며, 기존 로컬 의존성과 패치는 대체 실행 경로로 유지한다. 컴퓨터별 연결 설정은 커밋하지 않는다.
+
 2026-10-04 사용자 요청으로 [Graft](https://github.com/trailhq/Graft) 0.21.1을 로컬 개발 도구에 추가했다. [적용 계획](docs/plans/PLAN_graft-integration.md)과 [사용 절차](docs/operations/graft-code-navigation.md)를 따른다. 계획·운영 문서와 실제 소스가 판단의 원본이며, 그래프는 코드 탐색을 보조한다.
 
 - 코드 구조를 확인할 때 `pnpm graft:map`을 실행하고, 식별자를 알면 `pnpm graft ask "getServerContainer" --source --limit 3`처럼 조회한다.

@@ -1,5 +1,7 @@
 # AI Cost Dashboard 작업 인수인계
 
+**2026-10-04 전역 Graft 연결**: 후속 사용자 요청으로 기존 전역 Graft 0.21.1을 본 저장소의 `.codex/config.toml` MCP 서버로 연결했다. `codex mcp get graft --json`의 enabled=true와 실제 전역 MCP 도구 6개·검색·호출 관계를 확인했다. 전역 추출기에도 입력 범위를 지정했고, 임시 코드 추가·제거의 자동 갱신 뒤 최종 코드 1,547개·범위 밖 파일 0개를 확인했다. 컴퓨터별 연결 파일은 Git·Vercel에서 제외하며 사용자 전역 설정·설치·hook과 제품 코드는 변경하지 않았다. 기존 `pnpm graft`는 로컬 대체 경로로 유지하고, 현재 채팅에 새 MCP 도구가 제공된 것으로 표시하지 않는다. 상세 절차와 증거는 [적용 계획](plans/PLAN_graft-integration.md)의 7-12와 [사용 절차](operations/graft-code-navigation.md)를 따른다.
+
 **2026-10-04 Graft 코드 탐색**: 사용자 요청으로 Graft 0.21.1의 로컬 적용과 검증을 마쳤다. 지정 작업 브랜치에서 고정 의존성·Windows 파서 지연 로딩 패치·입력 범위를 제한한 `pnpm graft` 명령을 추가했다. 구조 그래프는 API 키 없이 생성하며, 비활성 보관 자료·비밀 파일·초기 자료는 제외한다. 실제 코드 1,547개 분석과 검색·호출 관계·편집 후 갱신·로컬 MCP 도구 6개 응답을 확인했고, 공통 품질 명령 11개·502개 파일·5,217개 시험·일반 E2E 252개·플랫폼 E2E 46개가 통과했다. [적용 계획](plans/PLAN_graft-integration.md)과 [사용 절차](operations/graft-code-navigation.md)를 따른다. 기존 정리 작업은 보존하며 push·운영 설정 변경은 실행하지 않았다.
 
 **2026-10-03 Scrapling 전환**: 사용자가 웹 스크래핑에 Scrapling을 사용하고 기존 HTML 가격표 수집도 전환하도록 요청했다. Python 함수와 HTML 수집기 8개의 연결을 구현했고, 사용자 main push 승인 뒤 원격 main `de8e26a`를 통합한 `e404658`을 운영에 반영했다. 통합 품질 명령 11개·501개 파일·5,215개 시험·일반 E2E 252개·플랫폼 E2E 46개·Python 10개 시험이 통과했다. 배포 `dpl_CAGgq2juia4u7ZWYFxfNKTWYF6XD`는 READY이고, 공개 HTTP 9개·모델 712개·기존 자료·DB·Python 인증 없는 요청의 401을 확인했다. Vercel sensitive 키는 다운로드 대체 값만 제공하며 기존 로컬 파일에도 실제 CRON_SECRET이 없어, 실제 인증 수집·발행은 미확인으로 남긴다. [전환 계획](plans/PLAN_scrapling-integration.md)과 [운영 절차](operations/scrapling-ingestion.md)를 먼저 확인한다. 작업 브랜치·태그 push와 환경/예약/출처/자료 변경은 실행하지 않았다.
