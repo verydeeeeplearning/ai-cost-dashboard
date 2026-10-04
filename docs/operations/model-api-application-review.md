@@ -50,4 +50,6 @@ RED는 2개 파일의 실패 3개·통과 35개를 확인했다. 최초 GREEN은
 
 ## 원격 검토
 
-Draft PR·원격 SHA와 기존 자동 미리보기의 상태는 PR 생성 뒤 기록한다. 기존 원격 작업 브랜치, main과 태그를 변경하지 않는다.
+[Draft PR #1](https://github.com/verydeeeeplearning/ai-cost-dashboard/pull/1)을 생성했다. 제품 변경 SHA는 `6dd691a0f00fb9ca184183d60aca454b7eb06b82`이며 원격 새 브랜치 `codex/model-api-application-explanation`과 일치했다. PR은 OPEN·Draft이고 대상은 main이다. 생성 직후 Vercel 상태는 PENDING, Preview Comments는 SUCCESS이며 GitHub Actions CI는 추가하지 않았다. 이 기록 뒤 문서만의 후속 커밋을 push하며 최종 원격 SHA·미리보기 결과는 PR에서 확인한다.
+
+main은 `69c46c8`, 기존 원격 작업 브랜치는 `f43f626`을 보존했다. 병합·자동 병합·운영 승격·태그 push는 실행하지 않았다.
