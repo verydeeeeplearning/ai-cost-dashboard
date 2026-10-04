@@ -50,3 +50,14 @@ pnpm audit --prod
 ## 한국어 문체
 
 문서, 주석, 커밋 메시지, 테스트 이름은 사용자의 한국어 문체 규칙(`C:\Users\aquap\.claude\CLAUDE.md`)을 따른다. 인수인계 문서의 4.5절은 핵심 규칙 8가지를 요약한다. 규칙 파일이 없는 macOS 환경에서는 4.5절의 요약을 따른다.
+
+## Graft 코드 탐색
+
+2026-10-04 사용자 요청으로 [Graft](https://github.com/trailhq/Graft) 0.21.1을 로컬 개발 도구에 추가했다. [적용 계획](docs/plans/PLAN_graft-integration.md)과 [사용 절차](docs/operations/graft-code-navigation.md)를 따른다. 계획·운영 문서와 실제 소스가 판단의 원본이며, 그래프는 코드 탐색을 보조한다.
+
+- 코드 구조를 확인할 때 `pnpm graft:map`을 실행하고, 식별자를 알면 `pnpm graft ask "getServerContainer" --source --limit 3`처럼 조회한다.
+- 파일의 API는 `pnpm graft skeleton src/infrastructure/config/server-container.ts`, 호출 관계는 `pnpm graft callers getServerContainer --depth 2`로 확인한다. 추론한 호출 관계와 실제 타입 검증 결과를 구분한다.
+- 모든 일치를 확인하려면 `pnpm graft grep "getServerContainer" --fixed`를 사용한다. 순위 검색의 상위 결과를 전체 결과로 취급하지 않는다. 문서·JSON·SQL·CSS 등 그래프 밖 자료는 `rg`로 검색한다.
+- 새 checkout의 첫 조회는 그래프를 생성하고, 이후 조회는 편집한 코드를 자동으로 반영한다. 대규모 변경 뒤에는 `pnpm graft:build`, 현재 상태만 검사하려면 `pnpm graft:check`를 실행한다. 검사 자체는 그래프를 갱신하지 않는다.
+- 입력은 `src`, `test`, `scripts`, `api`와 지정한 루트 실행 설정으로 제한한다. `_DELETE_REVIEW/`, 비밀 파일, 초기 추출 자료는 입력에 포함하지 않으며, `graft/`와 `.graft/`는 커밋하지 않는다.
+- 저장소의 `pnpm graft` 명령을 사용한다. 원본 `graft init`은 전역 설정·hook을 변경할 수 있으므로 실행하지 않는다. 현재 적용은 API 키·LLM 요약·Trail 연결 없이 사용하고, 사용 통계·자동 유지 관리·환경 파일 읽기를 중지한다.
