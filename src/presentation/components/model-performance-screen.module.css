@@ -275,3 +275,30 @@
   margin: 0 0 6px;
   padding-left: 18px;
 }
+
+.application {
+  max-width: 280px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.application p {
+  margin: 4px 0;
+}
+
+.application summary {
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.application summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.application details[open] {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}

@@ -46,6 +46,39 @@ export interface ModelPerformancePriceDto {
   readonly sourceRef?: string
 }
 
+/** 기존 적용 판정에서 확인한 사유다. 성능 지표의 누락과 별도로 표시한다. */
+export type ApiApplicationReason =
+  | 'QUALITY_TIER_UNCLASSIFIED'
+  | 'API_SUPPLY_MISSING'
+  | 'TIER_INSUFFICIENT'
+  | 'DATA_CONSTRAINT'
+  | 'RESPONSE_SPEED_INSUFFICIENT'
+  | 'USAGE_MODE_UNSUPPORTED'
+  | 'WORKLOAD_CURVE_MISSING'
+  | 'RESPONSE_SPEED_UNCONFIRMED'
+  | 'SEAT_USAGE_LIMIT'
+  | 'PRICE_MISSING'
+  | 'PRICE_AMBIGUOUS'
+  | 'PRICE_CONDITION_UNSUPPORTED'
+  | 'PRICE_EFFECTIVE_DATE_UNKNOWN'
+  | 'FX_REQUIRED'
+  | 'PRICE_SELECTION_MISMATCH'
+
+export interface ApiApplicationRouteDto {
+  readonly optionId: string
+  readonly name: string
+  readonly priceRevisionId?: string
+  readonly status: 'applicable' | 'evidence_needed' | 'blocked'
+  readonly reasons: readonly ApiApplicationReason[]
+}
+
+/** 1개 이상 경로가 가능하면 전체 상태는 적용 가능이다. 미확인 조건은 차단 사유가 아니다. */
+export interface ApiApplicationDto {
+  readonly status: ApiApplicationRouteDto['status']
+  readonly reasons: readonly ApiApplicationReason[]
+  readonly routes: readonly ApiApplicationRouteDto[]
+}
+
 /** 모델을 업무에 적용할 수 있는 API 대안이다. */
 export interface ApplicableOptionDto {
   readonly optionId: string
@@ -128,6 +161,7 @@ export interface ModelPerformanceCandidateDto extends Pick<
   readonly modelRevisionId?: string
   readonly price?: ModelPerformancePriceDto
   readonly reasons: readonly ModelPerformanceMissingDto['reason'][]
+  readonly application?: ApiApplicationDto
   readonly applicableOptions?: readonly ApplicableOptionDto[]
 }
 

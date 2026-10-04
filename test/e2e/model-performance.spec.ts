@@ -11,6 +11,71 @@ const modelRow = (page: Page, name: string) =>
     .filter({ has: page.getByRole('rowheader', { name, exact: true }) })
 
 test.describe('모델 성능 비교', () => {
+  for (const [width, height] of [
+    [1920, 1080],
+    [2560, 1440],
+    [1440, 900],
+    [1536, 864],
+    [390, 844],
+  ]) {
+    test(`API 적용 근거를 반복 열고 닫아도 선택과 주소를 유지한다(${width}×${height})`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: width!, height: height! })
+      await openExample(page, '/models')
+      const row = modelRow(page, 'Claude Sonnet 4.6')
+      await expect(row).toContainText('적용 가능')
+      const address = page.url()
+      const details = row
+        .locator('details')
+        .filter({ has: page.getByText('API 적용 근거', { exact: true }) })
+      const summary = details.locator('summary')
+      for (let count = 0; count < 2; count++) {
+        await summary.click()
+        await expect(details).toHaveAttribute('open', '')
+        await expect(details).toContainText(
+          '적용할 공급 경로를 선택한 뒤 업무별 조합에서 비용을 확인한다.',
+        )
+        await summary.click()
+        await expect(details).not.toHaveAttribute('open', '')
+      }
+      await summary.click()
+      expect(page.url()).toBe(address)
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+        true,
+      )
+      await row.scrollIntoViewIfNeeded()
+      await page.screenshot({
+        path: `output/playwright/api-application-${width}.png`,
+        fullPage: false,
+      })
+    })
+  }
+
+  test('공급 대안 부재와 업무 조건 불충족의 다음 확인 행동을 구분한다', async ({ page }) => {
+    await page.setViewportSize({ width: 1920, height: 1080 })
+    await openExample(page, '/models')
+    const missing = modelRow(page, 'Gemini 3.1 Pro')
+    await missing.getByText('API 적용 근거', { exact: true }).click()
+    await expect(missing).toContainText('연결된 API 공급 대안 없음')
+    await expect(missing).toContainText(
+      '자료 관리자에게 이 모델을 제공하는 API 공급 경로와 계산용 가격이 등록되어 있는지 확인한다.',
+    )
+    await missing.screenshot({ path: 'output/playwright/api-application-supply-missing.png' })
+    await page.getByLabel('기준 업무', { exact: true }).selectOption('agentic')
+    const blocked = modelRow(page, 'Claude Sonnet 4.6')
+    await expect(blocked).toContainText('현재 업무 조건 불충족')
+    await blocked.getByText('API 적용 근거', { exact: true }).click()
+    await expect(blocked).toContainText('요구 품질 등급 미충족')
+    await expect(blocked).toContainText(
+      '업무의 요구 등급을 확인하고, 요구 등급을 충족하는 다른 모델을 검토한다.',
+    )
+    await expect(
+      blocked.getByRole('button', { name: 'Closed API · Balanced 적용', exact: true }),
+    ).toHaveCount(0)
+    await blocked.screenshot({ path: 'output/playwright/api-application-blocked.png' })
+  })
+
   test('수요 없는 초안에서 GPQA를 선택하면 빈 그래프 대신 입력 안내와 후보 표를 표시한다', async ({
     page,
   }) => {

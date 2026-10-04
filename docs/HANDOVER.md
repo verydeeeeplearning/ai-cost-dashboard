@@ -1,5 +1,7 @@
 # AI Cost Dashboard 작업 인수인계
 
+**2026-10-05 모델 API 적용 설명**: 사용자 승인으로 `/models`의 후보별 적용 상태·경로별 실제 사유·다음 확인 행동을 구현하고 로컬 검증을 수행했다. [후속 계획](plans/PLAN_model-api-application.md)과 [검토 기록](operations/model-api-application-review.md)을 따른다. 계산 결과는 원래 커밋과 5개 합성 조건에서 일치한다. 기존 모바일 실험 근거 창의 E2E 실패와 플랫폼 인증 환경 부재를 별도로 기록하며 전체 Quality Gate·main 반영·운영 배포는 미완료로 유지한다.
+
 **2026-10-03 Scrapling 전환**: 사용자가 웹 스크래핑에 Scrapling을 사용하고 기존 HTML 가격표 수집도 전환하도록 요청했다. Python 함수와 HTML 수집기 8개의 연결을 구현했고, 사용자 main push 승인 뒤 원격 main `de8e26a`를 통합한 `e404658`을 운영에 반영했다. 통합 품질 명령 11개·501개 파일·5,215개 시험·일반 E2E 252개·플랫폼 E2E 46개·Python 10개 시험이 통과했다. 배포 `dpl_CAGgq2juia4u7ZWYFxfNKTWYF6XD`는 READY이고, 공개 HTTP 9개·모델 712개·기존 자료·DB·Python 인증 없는 요청의 401을 확인했다. Vercel sensitive 키는 다운로드 대체 값만 제공하며 기존 로컬 파일에도 실제 CRON_SECRET이 없어, 실제 인증 수집·발행은 미확인으로 남긴다. [전환 계획](plans/PLAN_scrapling-integration.md)과 [운영 절차](operations/scrapling-ingestion.md)를 먼저 확인한다. 작업 브랜치·태그 push와 환경/예약/출처/자료 변경은 실행하지 않았다.
 
 **2026-10-03 최신 운영 결과**: 사용자 승인으로 DW 구현과 최신 데이터의 main 운영 반영을 마쳤다. 빈 그래프·실적 메뉴·분석 도구를 보완한 제품 코드 `20dcdd4`는 READY이며 데이터 반영의 0000~0020 적용 기록 21개를 유지한다. 새 출처 4개와 AA Production sensitive 키를 등록했고 모델 712개·공개 Epoch 270개·조직 AA 46개를 현재 자료로 전환했다. 공개 카탈로그는 `pub-20261003-68ea22a8adec`, generation 8이다. HTTP 24개·브라우저 4개 화면과 기존 계산/GPU/환율·출처 8개·과거 원문 보존을 확인했다. 데이터 반영 태그 `decision-workflow-2026-10-03`은 기존 `8b6fef7`을 보존하며 [데이터 운영 기록](operations/decision-workflow-data-activation.md)을 따른다. 실제 화면 낭독·사용자 인쇄/J01~J03은 사용자 요청으로 보류했고 아래의 과거 승인 대기 문구보다 최신 기록을 우선한다.

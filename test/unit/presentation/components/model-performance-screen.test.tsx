@@ -93,6 +93,27 @@ function rowNames(element: HTMLElement): string[] {
 }
 
 describe('ModelPerformanceScreen', () => {
+  it('API 적용 상태와 업무 조건 사유를 펼쳐도 시나리오를 변경하지 않는다', async () => {
+    const { user, scenarios } = setup()
+    const grid = await table()
+    const gamma = within(grid)
+      .getAllByRole('row')
+      .find((row) => row.textContent?.includes('Gamma'))!
+    expect(within(gamma).getByText('현재 업무 조건 불충족')).toBeInTheDocument()
+    await user.click(within(gamma).getByText('API 적용 근거'))
+    expect(within(gamma).getByText('요구 품질 등급 미충족')).toBeInTheDocument()
+    expect(
+      within(gamma).getByText(
+        '업무의 요구 등급을 확인하고, 요구 등급을 충족하는 다른 모델을 검토한다.',
+      ),
+    ).toBeVisible()
+    await user.click(within(gamma).getByText('API 적용 근거'))
+    expect(gamma.querySelector('details')).not.toHaveAttribute('open')
+    await user.click(within(gamma).getByText('API 적용 근거'))
+    expect(gamma.querySelector('details')).toHaveAttribute('open')
+    expect(scenarios).toEqual([])
+  })
+
   it('GPU를 선택한 업무에서 GPU 비교 링크에 하드웨어 ID를 API ID로 넘기지 않는다', async () => {
     const input = syntheticScenario()
     const compare = new CompareModelPerformance({
