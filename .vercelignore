@@ -1,3 +1,50 @@
-# 로컬 코드 탐색 캐시를 배포하지 않는다.
+# 로컬 코드 탐색 캐시와 기존 Git 제외 정책을 유지한다.
+# dependencies
+node_modules/
+
+# next.js
+.next/
+.next-platform/
+out/
+next-env.d.ts
+
+# testing
+coverage/
+captures/
+playwright-report/
+test-results/
+test-results-platform/
+blob-report/
+
+# typescript
+*.tsbuildinfo
+
+# local tool state
+# 코드 탐색 캐시와 비활성 검토 자료는 커밋하지 않는다.
 graft/
 .graft/
+_DELETE_REVIEW/
+.pglite/
+playwright/.clerk/
+.omc/
+.claude/
+.vercel/
+.playwright-mcp/
+.playwright-cli/
+output/playwright/
+backups/
+.data/
+
+# os and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# env
+.env*
+!.env.example
+
+# python
+__pycache__/
+*.pyc

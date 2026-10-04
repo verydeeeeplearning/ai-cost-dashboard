@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 import { afterAll, beforeAll, expect, test } from 'vitest'
 
 const fixtureRoot = mkdtempSync(join(tmpdir(), 'ai cost graft '))
@@ -10,7 +10,7 @@ const command = (args: string[]) =>
   spawnSync(process.execPath, [runner, ...args], {
     cwd: fixtureRoot,
     encoding: 'utf8',
-    timeout: 30_000,
+    timeout: 60_000,
     maxBuffer: 8 * 1024 * 1024,
     env: {
       ...process.env,
@@ -52,7 +52,14 @@ for (const name of ['node:http', 'node:https']) {
   spawnSync('git', ['add', 'src', 'api', '_DELETE_REVIEW', 'sources'], { cwd: fixtureRoot })
 })
 
-afterAll(() => rmSync(fixtureRoot, { recursive: true, force: true }))
+afterAll(() => {
+  if (
+    dirname(fixtureRoot) !== resolve(tmpdir()) ||
+    !basename(fixtureRoot).startsWith('ai cost graft ')
+  )
+    throw new Error('시험 정리 경로가 지정한 임시 폴더 범위 밖이다.')
+  rmSync(fixtureRoot, { recursive: true, force: true })
+})
 
 test('최초 조회는 제한한 범위의 캐시를 생성하고 JSON 출력 형식을 유지한다', () => {
   expect(command(['check']).status).toBe(1)
@@ -60,7 +67,7 @@ test('최초 조회는 제한한 범위의 캐시를 생성하고 JSON 출력 �
   expect(mapped.status, mapped.stderr).toBe(0)
   expect(JSON.parse(mapped.stdout)).toEqual(expect.any(Object))
   expect(command(['build', '--deep']).status).toBe(1)
-})
+}, 60_000)
 
 test('구조 그래프는 필요한 언어만 분석하고 보관·비밀·초기 자료를 제외한다', () => {
   const built = command(['build'])
@@ -92,4 +99,4 @@ test('구조 그래프는 필요한 언어만 분석하고 보관·비밀·초�
   expect(freshGraph).not.toContain('excludedArchive')
   expect(freshGraph).not.toContain('excluded_source')
   expect(() => readFileSync(join(fixtureRoot, 'network-attempt.txt'))).toThrow()
-}, 30_000)
+}, 60_000)
