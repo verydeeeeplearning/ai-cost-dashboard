@@ -29,7 +29,11 @@
   align-items: start;
 }
 
-@container experiments-results (min-width: 1080px) {
+/*
+ * 이동 막대를 포함한 1366px 화면에서도 결과 영역은 약 1,070px이므로, 2열 배치의 기준을 1,040px로 둔다. 이때 실험 설정
+ * 열(480px)과 실험 효과 열(약 560px)을 나란히 표시할 수 있다.
+ */
+@container experiments-results (min-width: 1040px) {
   .board {
     grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
   }

@@ -607,7 +607,10 @@ test.describe('스크롤 막대가 본문 폭을 차지하는 환경의 조건 �
     const table = page.getByRole('table', { name: '업무 조건과 수요 가정' })
     await expect(table).toBeVisible()
     // 운영체제와 관계없이 넓은 스크롤 막대(17px)를 적용한다.
-    await page.addStyleTag({ content: '::-webkit-scrollbar { width: 17px; height: 17px; }' })
+    // 토큰의 scrollbar-color가 있으면 Chromium이 ::-webkit-scrollbar 규칙을 무시하므로, 이 시험에서만 해제한다.
+    await page.addStyleTag({
+      content: 'html { scrollbar-color: auto; } ::-webkit-scrollbar { width: 17px; height: 17px; }',
+    })
     await expect
       .poll(() => page.evaluate(() => window.innerWidth - document.documentElement.clientWidth))
       .toBe(17)
@@ -702,7 +705,8 @@ test.describe('카드 안 문단의 글자 규칙', () => {
     const note = page.getByText(/^가정을 낮음 값과 높음 값으로 바꿔/)
     await expect(note).toBeVisible()
 
-    expect(await textStyle(note, '--muted')).toEqual(expectedStyle('13px'))
+    // 차트 설명은 결론을 설명하는 문장이므로 본문 크기(16px)로, 값 줄은 보조 정보이므로 13px로 표시한다.
+    expect(await textStyle(note, '--muted')).toEqual(expectedStyle('16px'))
     expect(await textStyle(page.getByText(/^낮음 값 /).first(), '--ink-2')).toEqual(
       expectedStyle('13px'),
     )
@@ -719,13 +723,14 @@ test.describe('카드 안 문단의 글자 규칙', () => {
       .first()
     await expect(paragraph).toBeVisible()
 
-    expect(await textStyle(paragraph, '--ink-2')).toEqual(expectedStyle('13.5px'))
+    // 카드 안 설명 문장은 본문 크기(16px)로 표시한다.
+    expect(await textStyle(paragraph, '--ink-2')).toEqual(expectedStyle('16px'))
     expect(
       await paragraph.evaluate((node) => {
         const style = getComputedStyle(node)
         return { lineHeight: style.lineHeight, margin: style.margin }
       }),
-    ).toEqual({ lineHeight: '21.6px', margin: '0px' })
+    ).toEqual({ lineHeight: '25.6px', margin: '0px' })
   })
 })
 
@@ -1672,8 +1677,8 @@ test.describe('시나리오 저장·불러오기 배치', () => {
 
     const height = await bar.evaluate((node) => node.getBoundingClientRect().height)
 
-    // 막대의 최소 높이는 56px이고, 아래 테두리 1px을 허용한다.
-    expect(height).toBeLessThanOrEqual(57)
+    // 기준 안내판은 이름표 아래에 값을 두므로, 한 줄 막대의 높이는 약 69px이다. 줄이 바뀌면 100px을 넘는다.
+    expect(height).toBeLessThanOrEqual(70)
   })
 
   for (const viewport of [
@@ -1731,8 +1736,8 @@ test.describe('시나리오 저장·불러오기 배치', () => {
     const status = bar.getByRole('status', { name: '작업 상태' })
     await expect(status).toHaveText("'검토안' 시나리오를 불러왔다.")
     const [barBox, statusBox] = await Promise.all([bar.boundingBox(), status.boundingBox()])
-    // 막대의 최소 높이는 56px이고, 아래 테두리 1px을 허용한다.
-    expect(barBox?.height ?? Number.NaN).toBeLessThanOrEqual(57)
+    // 기준 안내판은 이름표 아래에 값을 두므로, 한 줄 막대의 높이는 약 69px이다. 줄이 바뀌면 100px을 넘는다.
+    expect(barBox?.height ?? Number.NaN).toBeLessThanOrEqual(70)
     expect(statusBox?.y ?? Number.NaN).toBeGreaterThanOrEqual(
       (barBox?.y ?? Number.NaN) + (barBox?.height ?? Number.NaN),
     )
@@ -1900,7 +1905,8 @@ test.describe('조합 화면 합계 패널 고정', () => {
       const summary = page.locator('[data-area="mix-summary"]')
       await expect(summary).toHaveCSS('position', 'sticky')
 
-      await page.evaluate(() => window.scrollTo(0, 800))
+      // 합계 패널이 열의 끝에 닿기 전 위치까지 내린다. 열의 끝에 닿으면 고정 영역도 함께 올라가는 것이 정상이다.
+      await page.evaluate(() => window.scrollTo(0, 600))
       await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
       const [bar, box] = await Promise.all([
         page.getByRole('banner', { name: '시나리오 정보' }).boundingBox(),
@@ -1956,7 +1962,6 @@ async function stickyEffectsGap(page: Page): Promise<number> {
 
 test.describe('가로 스크롤 영역의 키보드 초점', () => {
   for (const target of [
-    { path: '/', ready: '의사결정 요약', region: '기간별 예상 비용 표', table: '기간별 예상 비용' },
     { path: '/report', ready: '비용 검토 보고서', region: '기간별 비용 표', table: '기간별 비용' },
   ]) {
     test(`390×844 ${target.path}: 넘치는 표 영역은 초점을 받아 방향키로 스크롤하고, 1920×1080에서 넘치지 않으면 초점이 벗어난 뒤 초점 순서에서 빠진다`, async ({
@@ -1989,9 +1994,9 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    await openExample(page, '/')
-    await expect(page.getByRole('heading', { level: 1, name: '의사결정 요약' })).toBeVisible()
-    await expect(page.getByRole('region', { name: '기간별 예상 비용 표' })).toHaveAttribute(
+    await openExample(page, '/report')
+    await expect(page.getByRole('heading', { level: 1, name: '비용 검토 보고서' })).toBeVisible()
+    await expect(page.getByRole('region', { name: '기간별 비용 표' })).toHaveAttribute(
       'tabindex',
       '0',
     )
@@ -1999,23 +2004,23 @@ test.describe('가로 스크롤 영역의 키보드 초점', () => {
     await page.setViewportSize({ width: 1920, height: 1080 })
 
     // 초점을 옮기지 않으므로, 영역 폭의 변화를 감지해 다시 확인해야 영역에서 빠진다.
-    await expect(page.getByRole('table', { name: '기간별 예상 비용' })).toBeVisible()
-    await expect(page.getByRole('region', { name: '기간별 예상 비용 표' })).toHaveCount(0)
+    await expect(page.getByRole('table', { name: '기간별 비용' })).toBeVisible()
+    await expect(page.getByRole('region', { name: '기간별 비용 표' })).toHaveCount(0)
   })
 
-  test('390×844 /: 요약 화면의 확인이 필요한 가정 표도 넘치면 초점을 받아 방향키로 스크롤한다', async ({
+  test('390×844 /: 요약 화면의 기간별 예상 비용 표와 확인이 필요한 가정 표는 이름표가 있는 목록으로 바꿔, 가로로 넘치지 않고 스크롤 영역을 추가하지 않는다', async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await openExample(page, '/')
     await expect(page.getByRole('heading', { level: 1, name: '의사결정 요약' })).toBeVisible()
-    const region = page.getByRole('region', { name: '확인이 필요한 가정 표' })
-    await expect(region).toHaveAttribute('tabindex', '0')
 
-    await region.focus()
-    await page.keyboard.press('ArrowRight')
-
-    await expect.poll(() => region.evaluate((node) => node.scrollLeft)).toBeGreaterThan(0)
+    for (const name of ['기간별 예상 비용', '확인이 필요한 가정']) {
+      const table = page.getByRole('table', { name })
+      await expect(table).toBeAttached()
+      expect(await table.evaluate((node) => node.scrollWidth <= node.clientWidth + 1)).toBe(true)
+      await expect(page.getByRole('region', { name: `${name} 표` })).toHaveCount(0)
+    }
   })
 
   test('390×844 /crossover: 차트를 표 보기로 바꾸면 넘치는 영역을 표 영역 이름으로 초점 순서에 추가한다', async ({

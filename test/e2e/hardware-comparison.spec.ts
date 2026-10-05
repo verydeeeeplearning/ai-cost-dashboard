@@ -192,6 +192,8 @@ test.describe('GPU 하드웨어 비교 화면', () => {
     page,
   }) => {
     await openHardware(page)
+    // 그래프 아래쪽은 첫 화면 밖에 있으므로, 화면 안의 측정점에 마우스를 올리도록 그래프를 화면 가운데로 옮긴다.
+    await chart(page).evaluate((node) => node.scrollIntoView({ block: 'center' }))
     const symbols = await symbolCenters(page)
     expect(symbols.length).toBeGreaterThan(10)
     const [x, y] = symbols[Math.floor(symbols.length / 2)] ?? [0, 0]

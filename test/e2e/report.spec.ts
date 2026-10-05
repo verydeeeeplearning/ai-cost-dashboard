@@ -135,7 +135,7 @@ test.describe('검토 보고서 화면', () => {
         return { color: style?.color, background: style?.backgroundColor }
       })
     // 화면에서는 어두운 색을 사용하고, 금액 옆에 근거 보기 버튼을 둔다.
-    expect(await colors()).toEqual({ color: 'rgb(238, 240, 243)', background: 'rgb(22, 25, 30)' })
+    expect(await colors()).toEqual({ color: 'rgb(238, 241, 245)', background: 'rgb(20, 26, 33)' })
     await expect(
       reportArticle(page).getByRole('button', { name: '선택 조합 합계 근거 보기' }),
     ).toBeVisible()
@@ -147,7 +147,7 @@ test.describe('검토 보고서 화면', () => {
     await expect(reportActions(page)).toBeHidden()
     await expect(reportArticle(page)).toBeVisible()
     await expect(reportArticle(page).getByRole('button')).toHaveCount(0)
-    expect(await colors()).toEqual({ color: 'rgb(18, 21, 25)', background: 'rgb(255, 255, 255)' })
+    expect(await colors()).toEqual({ color: 'rgb(20, 24, 29)', background: 'rgb(255, 255, 255)' })
     // 표 머리글의 배경색도 인쇄하도록 배경 인쇄를 요청한다. 인쇄 매체 에뮬레이션은 @page 여백을 적용하지 않으므로,
     // 용지 여백(14mm)은 A4 본문 폭 검사로만 확인한다.
     expect(

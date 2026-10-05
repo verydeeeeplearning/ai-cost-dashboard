@@ -42,7 +42,8 @@ test.describe('기준정보 버전 선택(3-3)', () => {
 
     // Assert: 막대 높이는 기본 높이(한 줄)를 넘지 않고, 정상 상태의 '현재 버전' 표시는 화면에 나타나지 않는다.
     const box = await bar(page).boundingBox()
-    expect(box?.height ?? Number.NaN).toBeLessThanOrEqual(57)
+    // 기준 안내판은 이름표 아래에 값을 두므로, 한 줄 막대의 높이는 약 69px이다.
+    expect(box?.height ?? Number.NaN).toBeLessThanOrEqual(70)
     await expect(versionStatus(page)).toHaveText('현재 버전')
     expect((await versionStatus(page).boundingBox())?.width ?? 0).toBeLessThanOrEqual(1)
   })
