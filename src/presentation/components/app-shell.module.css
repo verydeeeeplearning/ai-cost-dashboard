@@ -4,11 +4,10 @@
   min-height: 100vh;
 }
 
-/* 이동 막대 열은 문서 끝까지 이어지고, 막대 자체는 화면 위쪽에 고정한다. 경계선은 막대의 테두리와 같은 위치다. */
+/* 이동 막대 열은 문서 끝까지 같은 남색으로 이어지고, 막대 자체는 화면 위쪽에 고정한다. */
 .navColumn {
   min-width: 0;
-  background: var(--surface);
-  box-shadow: inset -1px 0 0 var(--line);
+  background: var(--rail);
 }
 
 .nav {
@@ -27,17 +26,13 @@
 .main {
   flex: 1;
   min-width: 0;
-  padding: 18px var(--page-gutter) 64px;
+  padding: 28px var(--page-gutter) 72px;
 }
 
 /* 좁은 화면에서는 이동 막대를 본문 위에 둔다. */
 @media (max-width: 1023px) {
   .shell {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .navColumn {
-    box-shadow: none;
   }
 
   .nav {

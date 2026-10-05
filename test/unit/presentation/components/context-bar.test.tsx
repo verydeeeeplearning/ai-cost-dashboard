@@ -137,6 +137,25 @@ describe('ContextBar', () => {
       } else expect(within(bar()).getByRole('button', { name: '프로젝트에 저장' })).toBeVisible()
     },
   )
+  it('지금 보는 기준과 저장·공유 행동을 별도 묶음으로 표시한다', async () => {
+    // Arrange
+    renderBar()
+
+    // Act
+    const basis = screen.getByTestId('context-basis')
+    const actions = screen.getByTestId('context-actions')
+
+    // Assert
+    expect(await within(basis).findByText('단가 조건')).toBeVisible()
+    expect(within(actions).getByRole('button', { name: '공유 링크 만들기' })).toBeVisible()
+    expect(basis).not.toContainElement(
+      within(actions).getByRole('button', { name: '공유 링크 만들기' }),
+    )
+  })
+  it('시나리오를 준비하기 전에도 기준 묶음에 현재 초안 상태를 표시한다', () => {
+    renderBar({ status: 'loading' })
+    expect(screen.getByTestId('context-basis')).toBeVisible()
+  })
   it('계정 영역을 전달받으면, 시나리오 준비 상태와 관계없이 표시한다', () => {
     renderBar({ status: 'loading' }, { accountArea: <button type="button">로그인</button> })
     expect(within(bar()).getByRole('button', { name: '로그인' })).toBeInTheDocument()

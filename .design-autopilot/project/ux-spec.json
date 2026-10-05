@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.2",
+  "patterns": ["의사결정 대시보드", "비교와 선택", "검토와 승인", "단계형 작성 흐름"],
+  "task_flows": [
+    {
+      "task": "업무 조건에 맞는 모델과 공급 방식을 고른다",
+      "steps": [
+        {"step": "검토 시작", "screen": "home-start", "shows": ["3단계 시작 안내", "새 검토 시작", "저장한 안 열기", "예시 보기"], "action": "새 검토 시작", "success": "업무·조건 화면으로 이동한다", "failure": "기준정보를 불러오지 못하면 오류 문구와 다시 시도 버튼을 표시한다"},
+        {"step": "업무·조건 입력", "screen": "workloads", "shows": ["업무별 수요·품질 등급·데이터 조건 표"], "action": "후보 비교로 이동", "success": "입력이 유지된 채 대안 비교 화면이 열린다", "failure": "필드 옆에 입력 오류를 표시하고 입력값을 보존한다"},
+        {"step": "후보 비교", "screen": "models", "shows": ["성능 지표와 혼합 단가 그래프", "후보 표"], "action": "후보에 추가", "success": "업무별 조합에 후보가 반영된다", "failure": "계산 조건이 부족하면 필요한 입력과 이동 링크를 표시한다"},
+        {"step": "조합 선택", "screen": "mix", "shows": ["업무 × 배포 방식 행렬", "선택 조합 합계"], "action": "칸 선택", "success": "선택 조합 합계가 다시 계산된다", "failure": "미산정 칸은 이유와 함께 선택 불가로 표시한다"}
+      ]
+    },
+    {
+      "task": "대안별 예상 비용과 기준안 대비 차이를 비교한다",
+      "steps": [
+        {"step": "결론 확인", "screen": "home-summary", "shows": ["조건부 결론 문장", "필요 예산", "기준안 대비 차이", "결론이 달라지는 조건", "가격 검증 상태"], "action": "근거 보기", "success": "근거 패널에 산식·출처·버전이 열린다", "failure": "계산 실패 시 원인과 기본 시나리오로 다시 시작 버튼을 표시한다"},
+        {"step": "민감도 확인", "screen": "home-summary", "shows": ["기간별 비용 차트와 표", "가정별 누적 비용 범위"], "action": "차트/표 전환", "success": "같은 값을 표로 확인한다", "failure": "자료 없음과 0을 구분해 표시한다"}
+      ]
+    },
+    {
+      "task": "고정된 계산 결과로 예산 승인 근거와 미확인 조건을 확인한다",
+      "steps": [
+        {"step": "임원 요약 확인", "screen": "report-brief", "shows": ["결론", "필요 예산", "절감액", "조건부 사유", "확정에 필요한 항목", "계산 실행 ID"], "action": "인쇄 또는 전체 보고서 보기", "success": "A4 1쪽 인쇄 또는 전체 보고서가 열린다", "failure": "저장하지 않은 편집값은 미리보기로 표시하고 승인 대상과 구분한다"}
+      ]
+    }
+  ],
+  "screens": [
+    {"id": "shell", "purpose": "모든 화면에서 현재 단계와 지금 보는 기준을 알려 준다", "primary_action": "단계 이동", "content_priority": ["제품명", "6단계 검토 흐름과 현재 위치", "지금 보는 기준(기준정보·견적 방식·가격 상태·단가 조건·통화)", "저장·공유·내보내기", "분석 도구", "관리"], "states": ["default", "example", "draft", "saved-revision", "signed-out"], "testids": ["nav-flow", "context-bar", "context-basis", "context-actions"], "mobile_rule": "1024px 미만에서 메뉴는 본문 위 가로 단계 표시로, 문맥 막대는 기준 요약 1줄과 펼치기 버튼으로 줄인다"},
+    {"id": "home-start", "purpose": "새 검토를 시작하거나 저장한 안을 연다", "primary_action": "새 검토 시작", "content_priority": ["검토 흐름 3단계 설명", "새 검토 시작", "기존안 재검토·저장 결과 승인 검토", "예시 보기"], "states": ["default", "has-draft", "loading", "error"], "testids": ["review-start"], "mobile_rule": "단계 설명을 세로로 쌓고 주 버튼을 첫 화면에 둔다"},
+    {"id": "home-summary", "purpose": "선택 조합의 결론, 필요 예산, 결론이 달라지는 조건을 한 화면에서 판단한다", "primary_action": "근거 보기", "content_priority": ["예시·검증 전 상태 표시", "조건부 결론 문장", "핵심 지표(필요 예산·기준안 대비·1인당·요청당·예산 대비)", "결론이 달라지는 조건과 비교 조건 점검", "추천 조합과 절감 기회", "기간별 비용·가정별 범위 차트", "기간별 표와 확인이 필요한 가정"], "states": ["loading", "error", "example", "default", "budget-missing", "price-unverified"], "testids": ["decision-conclusion", "decision-kpis", "decision-conditions"], "mobile_rule": "결론과 필요 예산을 먼저 두고 지표는 2열, 차트와 표는 1열로 쌓는다. 표는 표 영역 안에서만 가로 스크롤한다"},
+    {"id": "workloads", "purpose": "업무별 수요와 품질·데이터 조건을 입력한다", "primary_action": "후보 비교로 이동", "content_priority": ["업무 목록과 조건", "기간별 직원 수", "입력 오류"], "states": ["empty", "default", "error"], "testids": ["workload-table"], "mobile_rule": "업무마다 입력 묶음을 세로로 쌓는다"},
+    {"id": "models", "purpose": "성능 지표와 비용으로 모델 후보를 비교한다", "primary_action": "후보에 추가", "content_priority": ["필터", "그래프 또는 표", "자료 기준일", "제외된 후보 수와 이유"], "states": ["loading", "default", "cannot-plot", "empty-search"], "testids": ["model-candidates"], "mobile_rule": "그래프 아래에 표를 두고 표는 핵심 열만 고정한다"},
+    {"id": "catalog", "purpose": "모델·가격 목록과 출처를 확인한다", "primary_action": "근거 보기", "content_priority": ["목록", "출처·확인일"], "states": ["default", "empty"], "testids": [], "mobile_rule": "표 영역 안에서 가로 스크롤"},
+    {"id": "hardware", "purpose": "GPU 하드웨어별 처리량과 비용 곡선을 비교한다", "primary_action": "조합에 적용", "content_priority": ["한 문장 결론", "측정 조건", "곡선 그래프", "운영점에서 읽은 값"], "states": ["default", "no-measurement"], "testids": [], "mobile_rule": "그래프 아래에 읽은 값 목록"},
+    {"id": "mix", "purpose": "업무별 배포 방식을 선택하고 합계를 확인한다", "primary_action": "칸 선택", "content_priority": ["행렬", "선택 조합 합계", "계산 조건"], "states": ["not-ready", "default"], "testids": [], "mobile_rule": "업무별 카드 목록으로 바꾸고 합계를 위에 둔다"},
+    {"id": "crossover", "purpose": "사용량에 따른 대안별 비용 전환 지점을 확인한다", "primary_action": "조건 변경", "content_priority": ["전환 지점 결론", "차트", "순위"], "states": ["not-ready", "default"], "testids": [], "mobile_rule": "차트 아래 순위"},
+    {"id": "experiments", "purpose": "비용 절감 개선안을 미리보기하고 채택한다", "primary_action": "개선안 채택", "content_priority": ["개선 효과 합계", "개선안 카드", "업무별 표"], "states": ["not-ready", "default"], "testids": [], "mobile_rule": "카드 1열"},
+    {"id": "report-brief", "purpose": "임원 요약으로 승인 대상·금액·조건을 확인한다", "primary_action": "인쇄", "content_priority": ["결론", "필요 예산·절감액", "조건부 사유", "확정에 필요한 항목", "실행 ID"], "states": ["preview", "fixed-run"], "testids": ["brief-sheet"], "mobile_rule": "용지 폭을 화면 폭에 맞춘다"},
+    {"id": "report", "purpose": "전체 보고서를 확인하고 인쇄한다", "primary_action": "인쇄", "content_priority": ["요약", "상세 표", "가정", "근거"], "states": ["preview", "fixed-run"], "testids": [], "mobile_rule": "용지 폭을 화면 폭에 맞춘다"},
+    {"id": "platform", "purpose": "프로젝트·시나리오·예산·실적·설정을 관리한다(로그인 필요)", "primary_action": "프로젝트 열기", "content_priority": ["목록", "상태", "행동"], "states": ["signed-out", "no-permission", "empty", "default"], "testids": [], "mobile_rule": "목록 1열"}
+  ],
+  "copy": {
+    "speech_level": "기존 제품 문구의 평서체(~다)를 유지한다. 기존 COPY 용어를 바꾸지 않는다",
+    "key_labels": {"start": "새 검토 시작", "example": "예시 보기", "evidence": "근거", "print": "인쇄", "apply": "추천 조합 적용"}
+  },
+  "data": {"fixtures": "기존 예시 시나리오(/mix의 '예시 보기', 주소의 s 매개변수와 example=1). 기준정보 2026-06-workbook", "extreme_cases": ["긴 모델명(Alibaba Cloud · 비공개, Nemotron 3 Super 외 2개)", "큰 금액($13.9M, 9자리 원화)", "0건 검색 결과", "미산정·자료 없음 칸", "원화 표시 통화"]},
+  "mocked": ["로그인(Clerk)과 서버 저장은 로컬 검사에서 로그아웃 상태로 확인한다", "운영 DB 자료"]
+}

@@ -140,7 +140,7 @@ export function ContextBar({
   return (
     <header ref={barRef} aria-label={copy.label} className={styles.bar}>
       {ready === undefined ? (
-        <p className={styles.placeholder}>
+        <p className={styles.placeholder} data-testid="context-basis">
           {state.status === 'loading'
             ? copy.loading
             : state.status === 'draft'
@@ -230,7 +230,7 @@ function ScenarioFacts({
         : COPY.record.unverified
 
   return (
-    <dl className={styles.facts}>
+    <dl className={styles.facts} data-testid="context-basis">
       {services.referenceVersions === undefined ? (
         <Fact label={copy.release} value={record?.releaseTitle ?? copy.pending} />
       ) : (
@@ -703,7 +703,7 @@ function BarActions({
   }
 
   return (
-    <div className={styles.actions} onKeyDown={onKeyDown}>
+    <div className={styles.actions} onKeyDown={onKeyDown} data-testid="context-actions">
       {library === undefined ? null : (
         <button
           type="button"

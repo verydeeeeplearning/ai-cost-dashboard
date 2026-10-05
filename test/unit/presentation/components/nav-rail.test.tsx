@@ -287,4 +287,39 @@ describe('NavRail', () => {
     // Assert
     expect(screen.queryByRole('link', { name: '가격 관리' })).not.toBeInTheDocument()
   })
+  it('검토 흐름을 노선으로 표시하고, 현재 단계 앞뒤를 지나온 단계와 남은 단계로 구분한다', () => {
+    // Arrange
+    render(<NavRail workflow currentPath="/mix" hrefFor={(path) => path} />)
+
+    // Act
+    const flow = screen.getByTestId('nav-flow')
+    const links = within(screen.getByRole('list', { name: '검토 흐름' })).getAllByRole('link')
+
+    // Assert
+    expect(flow).toContainElement(links[0] ?? null)
+    expect(links.map((link) => link.getAttribute('data-state'))).toEqual([
+      'done',
+      'done',
+      'done',
+      'current',
+      'next',
+      'next',
+    ])
+    expect(links[3]).toHaveAttribute('aria-current', 'page')
+    // 단계 번호는 노선 표시에만 사용하고, 링크 이름은 기존 메뉴 이름을 유지한다.
+    expect(links.map((link) => link.textContent)).toEqual([
+      '1검토 홈',
+      '2업무·조건',
+      '3대안 비교',
+      '4비용·개선',
+      '5검토·승인',
+      '6실적·변경',
+    ])
+    expect(screen.getByRole('link', { name: '비용·개선' })).toBe(links[3])
+  })
+  it('검토 흐름 밖의 화면에서는 모든 단계를 남은 단계로 표시한다', () => {
+    render(<NavRail workflow currentPath="/privacy" hrefFor={(path) => path} />)
+    const links = within(screen.getByRole('list', { name: '검토 흐름' })).getAllByRole('link')
+    expect(new Set(links.map((link) => link.getAttribute('data-state')))).toEqual(new Set(['next']))
+  })
 })

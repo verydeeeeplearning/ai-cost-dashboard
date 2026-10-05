@@ -114,35 +114,7 @@ export function NavRail({
       ) : null}
       {workflow ? (
         <>
-          <ul className={styles.list} aria-label="검토 흐름">
-            {WORKFLOW_ROUTES.map((route) => (
-              <li key={route.path}>
-                <Link
-                  className={styles.link}
-                  href={
-                    route.path === '/projects'
-                      ? projectId === undefined
-                        ? '/projects'
-                        : `/projects/${encodeURIComponent(projectId)}/actuals`
-                      : hrefFor(route.path)
-                  }
-                  aria-current={
-                    route.paths.some(
-                      (path) =>
-                        currentPath === path ||
-                        (path !== '/' && path.endsWith('/') && currentPath.startsWith(path)) ||
-                        (path === '/projects' && currentPath.startsWith('/projects/')),
-                    )
-                      ? 'page'
-                      : undefined
-                  }
-                >
-                  <RouteGlyph icon={route.icon} />
-                  <span>{route.label}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <WorkflowRoute currentPath={currentPath} hrefFor={hrefFor} projectId={projectId} />
           <details className={styles.detailLinks}>
             <summary>{COPY.nav.analysisTools}</summary>
             <ul className={styles.list} aria-label={COPY.nav.analysisTools}>
@@ -236,6 +208,66 @@ export function NavRail({
         </div>
       ) : null}
     </nav>
+  )
+}
+
+type StationState = 'done' | 'current' | 'next'
+
+/** 경로가 검토 흐름 단계에 속하는지 판단한다. 하위 경로(계산 실행, 프로젝트 상세)도 같은 단계로 본다. */
+function routeMatches(route: (typeof WORKFLOW_ROUTES)[number], currentPath: string): boolean {
+  return route.paths.some(
+    (path) =>
+      currentPath === path ||
+      (path !== '/' && path.endsWith('/') && currentPath.startsWith(path)) ||
+      (path === '/projects' && currentPath.startsWith('/projects/')),
+  )
+}
+
+/**
+ * 6단계 검토 흐름을 세로 노선으로 표시한다. 현재 단계는 aria-current와 큰 역 표시로 알리고, 앞 단계는 지나온 단계,
+ * 뒤 단계는 남은 단계로 구분한다. 단계 번호는 보조 기술에 숨기므로 링크 이름은 메뉴 이름과 같다.
+ */
+function WorkflowRoute({
+  currentPath,
+  hrefFor,
+  projectId,
+}: {
+  readonly currentPath: string
+  readonly hrefFor: (path: string) => string
+  readonly projectId: string | undefined
+}) {
+  const currentIndex = WORKFLOW_ROUTES.findIndex((route) => routeMatches(route, currentPath))
+  const stateAt = (index: number): StationState =>
+    currentIndex < 0 || index > currentIndex ? 'next' : index === currentIndex ? 'current' : 'done'
+  return (
+    <div className={styles.flow} data-testid="nav-flow">
+      <ul className={styles.route} aria-label="검토 흐름">
+        {WORKFLOW_ROUTES.map((route, index) => {
+          const state = stateAt(index)
+          return (
+            <li key={route.path} className={styles.stop} data-state={state}>
+              <Link
+                className={styles.station}
+                data-state={state}
+                href={
+                  route.path === '/projects'
+                    ? projectId === undefined
+                      ? '/projects'
+                      : `/projects/${encodeURIComponent(projectId)}/actuals`
+                    : hrefFor(route.path)
+                }
+                aria-current={state === 'current' ? 'page' : undefined}
+              >
+                <span className={styles.marker} aria-hidden="true">
+                  {index + 1}
+                </span>
+                <span className={styles.stationName}>{route.label}</span>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
   )
 }
 

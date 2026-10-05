@@ -1,33 +1,37 @@
+/* 왼쪽 메뉴는 깊은 남색 판이다. 검토 흐름은 세로 노선으로, 분석 도구와 관리 링크는 노선 아래의 목록으로 표시한다. */
 .rail {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 22px;
   height: 100%;
-  padding: 16px 12px;
-  background: var(--surface);
-  border-right: 1px solid var(--line);
+  padding: 22px 16px 18px;
+  overflow-y: auto;
+  background: var(--rail);
+  color: var(--on-rail);
+  scrollbar-color: var(--rail-line) transparent;
 }
 
 .brand {
-  padding: 4px 10px 0;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.4;
+  padding: 2px 8px 0;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .organization {
   display: grid;
-  gap: 5px;
+  gap: 6px;
   min-width: 0;
-  padding: 0 10px;
-  color: var(--ink-2);
-  font-size: 13px;
+  padding: 0 8px;
+  color: var(--rail-muted);
+  font-size: var(--text-sm);
 }
 
 .organization strong {
   overflow: hidden;
-  color: var(--ink);
-  font-size: 13px;
+  color: var(--on-rail);
+  font-size: var(--text-md);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -35,28 +39,123 @@
 .organization select {
   width: 100%;
   min-width: 0;
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--surface);
-  color: var(--ink);
+  min-height: 36px;
+  padding: 6px 8px;
+  border: 1px solid var(--rail-line);
+  border-radius: var(--radius-sm);
+  background: var(--rail-2);
+  color: var(--on-rail);
   font: inherit;
+  font-size: var(--text-md);
 }
 
-.management {
-  margin-top: auto;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
+/* 검토 노선이다. 역 사이의 선은 각 역의 아래쪽 선분으로 그리며, 지나온 구간은 밝은 노선 색으로 칠한다. */
+.flow {
+  padding: 4px 0;
 }
 
-.groupTitle {
-  display: block;
-  padding: 0 10px 6px;
-  color: var(--muted);
-  font-size: 13px;
+.route {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop {
+  position: relative;
+}
+
+.stop:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 34px;
+  bottom: -10px;
+  left: 25px;
+  width: 4px;
+  border-radius: 2px;
+  background: var(--rail-line);
+}
+
+.stop[data-state='done']::after {
+  background: var(--rail-route);
+}
+
+.station {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 6px 10px 6px 12px;
+  border-radius: var(--card-radius);
+  color: var(--rail-muted);
+  font-size: var(--text-base);
   font-weight: 600;
+  text-decoration: none;
 }
 
+.marker {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--rail-line);
+  border-radius: 50%;
+  background: var(--rail);
+  color: var(--rail-muted);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.station[data-state='done'] {
+  color: var(--on-rail);
+}
+
+.station[data-state='done'] .marker {
+  border-color: var(--rail-route);
+  background: var(--rail-route);
+  color: var(--rail);
+}
+
+.station[data-state='current'] {
+  background: var(--rail-2);
+  color: var(--on-rail);
+  font-weight: 800;
+}
+
+.station[data-state='current'] .marker {
+  border: 4px solid var(--on-rail);
+  background: var(--accent);
+  color: var(--on-rail);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--rail-route) 35%, transparent);
+}
+
+.stationName {
+  min-width: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .station:hover {
+    background: var(--rail-2);
+    color: var(--on-rail);
+  }
+
+  .link:hover {
+    background: var(--rail-2);
+    color: var(--on-rail);
+  }
+}
+
+.station:focus-visible,
+.link:focus-visible,
+.detailLinks summary:focus-visible {
+  outline-color: var(--rail-route);
+}
+
+/* 분석 도구와 관리 링크다. 노선보다 작은 글자로 구분한다. */
 .list {
   display: grid;
   gap: 2px;
@@ -69,22 +168,18 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 10px;
-  border-radius: 8px;
-  color: var(--ink-2);
-  font-size: 14px;
+  min-height: 36px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--rail-muted);
+  font-size: var(--text-md);
   text-decoration: none;
 }
 
-.link:hover {
-  background: var(--surface-2);
-  color: var(--ink);
-}
-
 .link[aria-current='page'] {
-  background: var(--accent-weak);
-  color: var(--accent-ink);
-  font-weight: 600;
+  background: var(--rail-2);
+  color: var(--on-rail);
+  font-weight: 700;
 }
 
 .glyph {
@@ -98,35 +193,119 @@
   stroke-linejoin: round;
 }
 
-.detailLinks summary {
-  padding: 8px 10px;
-  cursor: pointer;
-  font-size: 13px;
-  color: var(--muted);
+.detailLinks {
+  padding-top: 14px;
+  border-top: 1px solid var(--rail-line);
 }
 
-/* 좁은 화면에서는 이동 막대를 본문 위의 가로 메뉴로 바꾼다. */
+.detailLinks summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--on-rail);
+  cursor: pointer;
+  font-size: var(--text-md);
+  font-weight: 700;
+  list-style: none;
+}
+
+.detailLinks summary::-webkit-details-marker {
+  display: none;
+}
+
+.detailLinks summary::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: rotate(-45deg);
+  transition: transform 160ms var(--ease-out);
+}
+
+.detailLinks[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.detailLinks[open] summary {
+  margin-bottom: 4px;
+}
+
+.management {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--rail-line);
+}
+
+.groupTitle {
+  display: block;
+  padding: 0 10px 6px;
+  color: var(--rail-muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+/* 좁은 화면에서는 메뉴를 본문 위의 가로 판으로 바꾸고, 노선은 가로 역 목록으로 표시한다. */
 @media (max-width: 1023px) {
   .rail {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 6px 16px;
+    gap: 10px 16px;
     height: auto;
-    padding: 10px var(--page-gutter);
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
+    padding: 12px var(--page-gutter);
+    overflow: visible;
   }
 
   .brand {
+    flex: 1 1 100%;
     padding: 0;
+    font-size: var(--text-base);
   }
 
   .organization {
     padding: 0;
   }
 
+  .flow {
+    flex: 1 1 100%;
+    padding: 0;
+  }
+
+  .route {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .stop::after,
+  .stop:not(:last-child)::after {
+    content: none;
+  }
+
+  .station {
+    gap: 8px;
+    min-height: 44px;
+    padding: 6px 10px 6px 6px;
+    font-size: var(--text-md);
+  }
+
+  .marker {
+    width: 26px;
+    height: 26px;
+    border-width: 2px;
+    font-size: var(--text-xs);
+  }
+
+  .station[data-state='current'] .marker {
+    border-width: 3px;
+    box-shadow: none;
+  }
+
+  .detailLinks,
   .management {
     margin-top: 0;
     padding-top: 0;
@@ -138,7 +317,8 @@
     flex-wrap: wrap;
   }
 
-  .link {
-    padding: 5px 10px;
+  .link,
+  .detailLinks summary {
+    min-height: 44px;
   }
 }
