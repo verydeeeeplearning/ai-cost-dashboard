@@ -14,6 +14,7 @@ import { withScenarioField } from '@/presentation/view-models/scenario-edits'
 import { settle, type ScreenErrorDto } from '@/presentation/view-models/screen-result'
 import { reportBrief } from '@/presentation/view-models/report-view'
 import { uncertaintyNoteOf } from '@/presentation/view-models/assumption-range'
+import { withSelectionChanges } from '@/presentation/view-models/summary-basis'
 import { statementContextOf } from '@/presentation/view-models/statement-text'
 import {
   summaryEvidence,
@@ -171,13 +172,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
                 ? formatMoney(summary.budget.cumulative.value)
                 : COPY.summaryPage.unknownTotal,
           })
-          onScenarioChange({
-            ...scenario,
-            selection: {
-              ...scenario.selection,
-              ...Object.fromEntries(changes.map((item) => [item.workloadId, item.toOptionId])),
-            },
-          })
+          onScenarioChange(withSelectionChanges(scenario, changes))
         }
 
   // 다시 계산하지 못하면 이전 입력 기준 결과를 그대로 두므로, 결과가 현재 입력 기준이 아니라는 사실을 알린다.

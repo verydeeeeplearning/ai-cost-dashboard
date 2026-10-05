@@ -10,6 +10,7 @@ import { costStatusLabel, formatMagnitude, formatMoney } from '@/presentation/vi
 import { Panel } from './dashboard-grid'
 import styles from './recommended-mix-panel.module.css'
 import summaryCard from './summary-card.module.css'
+import { cheaperDifferenceOf } from '@/presentation/view-models/summary-basis'
 
 interface Names {
   readonly workloadName: (workloadId: string) => string
@@ -200,12 +201,11 @@ function wholeReduction(recommendedMix: RecommendedMixDto | undefined): MoneyDto
 export function recommendationNote(
   recommendedMix: RecommendedMixDto | undefined,
 ): string | undefined {
-  if (recommendedMix === undefined || recommendedMix.changes.length === 0) return undefined
-  const difference = recommendedMix.differenceFromSelected
-  if (difference.status !== 'calculated' || Number(difference.value.amount) >= 0) return undefined
+  const difference = cheaperDifferenceOf(recommendedMix)
+  if (recommendedMix === undefined || difference === undefined) return undefined
   return COPY.recommendedMix.reconcile(
     formatMoney(recommendedMix.total),
-    formatMagnitude(difference.value),
+    formatMagnitude(difference),
   )
 }
 

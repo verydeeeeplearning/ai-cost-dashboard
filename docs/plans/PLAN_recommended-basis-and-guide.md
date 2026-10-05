@@ -101,21 +101,21 @@ Quality Gate를 건너뛰거나 실패한 상태로 다음 단계에 진행하�
 ### 2단계: 계산 기준 결정 규칙
 
 **Goal**: 추천 조합 기준을 사용할지 결정하고, 추천 조합의 시나리오를 만드는 순수 함수를 추가한다.
-**Status**: Pending
+**Status**: Complete
 
 #### RED
 
-- [ ] 시험 2.1: 추천 조합이 없거나, 변경이 없거나, 차이가 0 이상이거나, 미산정이면 선택 조합 기준이다.
-- [ ] 시험 2.2: 추천 조합이 더 저렴하면 추천 조합 기준이고, 시나리오의 선택만 추천 조합으로 바꾼다.
+- [x] 시험 2.1: 추천 조합이 없거나, 변경이 없거나, 차이가 0 이상이거나, 미산정이면 선택 조합 기준이다.
+- [x] 시험 2.2: 추천 조합이 더 저렴하면 추천 조합 기준이고, 시나리오의 선택만 추천 조합으로 바꾼다.
   - File(s): `test/unit/presentation/view-models/summary-basis.test.ts`
 
 #### GREEN
 
-- [ ] 작업 2.3: `src/presentation/view-models/summary-basis.ts`를 구현한다.
+- [x] 작업 2.3: `src/presentation/view-models/summary-basis.ts`를 구현한다.
 
 #### REFACTOR
 
-- [ ] 작업 2.4: 기존 `recommendationNote`와 중복되는 조건을 이 함수로 통일한다.
+- [x] 작업 2.4: 기존 `recommendationNote`와 중복되는 조건을 이 함수로 통일한다.
 
 ### 3단계: 요약 화면의 추천 조합 기준 표시
 
@@ -202,14 +202,14 @@ Quality Gate를 건너뛰거나 실패한 상태로 다음 단계에 진행하�
 ## Progress Tracking
 
 - 1단계: 100%
-- 2단계: 0%
+- 2단계: 100%
 - 3단계: 0%
 - 4단계: 0%
 - 5단계: 0%
 - 6단계: 0%
 - 7단계: 0%
 
-전체: 14%
+전체: 29%
 
 ## Notes & Learnings
 
