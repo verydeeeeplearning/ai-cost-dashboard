@@ -1,9 +1,9 @@
+/* 제목 바로 오른쪽에 단가 조건과 기간별 직원 수를 둔다. 양 끝으로 벌리면 제목과 입력 사이가 넓게 비어 연결이 끊긴다. */
 .head {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: start;
-  gap: 12px 24px;
+  gap: 12px 48px;
 }
 .workloadSections fieldset {
   display: grid;
@@ -18,9 +18,24 @@
   max-width: 100%;
 }
 
+/* 판 제목이다. 요약 화면의 판 제목과 같은 크기와 파란 점을 사용한다. */
 .heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
-  font-size: var(--text-base);
+  font-size: var(--text-lg);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.heading::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .globals {
@@ -79,6 +94,16 @@ input.input {
 .input[data-user-input='true'] {
   border-color: var(--accent);
   background: var(--accent-weak);
+}
+
+/* 저장한 기준값과 다른 값을 입력한 칸은 변경 값 고리로 표시한다. 신규 초안의 빈 칸은 고리를 표시하지 않는다. */
+.input[data-user-input='true']:not([data-draft]) {
+  box-shadow: var(--changed-ring);
+}
+
+/* 변경 값 고리와 초점 표시가 겹치지 않도록, 고리가 있는 칸의 초점 표시는 고리 바깥에 둔다. */
+.input[data-user-input='true']:not([data-draft]):focus-visible {
+  outline-offset: 5px;
 }
 
 .input[aria-invalid='true'] {

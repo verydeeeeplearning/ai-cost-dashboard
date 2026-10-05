@@ -4,6 +4,23 @@
   gap: var(--grid-gap);
 }
 
+/* 묶은 행은 행 전체가 판 하나이고, 칸 사이는 행 바탕의 1px 선으로 나눈다. */
+.joined {
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--line);
+  box-shadow: var(--shadow-1);
+}
+
+.row.joined > * {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--surface);
+}
+
 @media (max-width: 1279px) {
   .row {
     grid-template-columns: minmax(0, 1fr);

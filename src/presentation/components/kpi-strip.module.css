@@ -1,11 +1,27 @@
 /*
- * 핵심 지표 띠다. 첫 칸(필요 예산)은 결론 판 바로 아래에서 가장 먼저 읽는 금액이므로 강조 바탕과 큰 숫자로 표시한다.
- * 금액은 표 숫자(tabular-nums)로 정렬하고, 증감은 색과 함께 부호와 문구로 구분한다.
+ * 핵심 지표 띠다. 띠 전체를 판 하나로 두고, 칸 사이는 1px 선으로 나눈다. 넓은 화면에서는 12열 격자를 3·2·2·2·3열로
+ * 나누어 세 번째 칸의 오른쪽 선이 위쪽 결론 판(7열)과 조건 판(5열)의 경계에 맞도록 한다. 첫 칸(필요 예산)은 결론 판
+ * 바로 아래에서 가장 먼저 읽는 금액이므로 강조 바탕과 큰 숫자로 표시한다. 금액은 표 숫자(tabular-nums)로 정렬하고,
+ * 증감은 색과 함께 부호와 문구로 구분한다.
  */
 .strip {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr));
-  gap: var(--grid-gap);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--line);
+  box-shadow: var(--shadow-1);
+}
+
+.strip > .tile {
+  grid-column: span 2;
+}
+
+.strip > .tile:first-child,
+.strip > .tile:last-child {
+  grid-column: span 3;
 }
 
 .tile {
@@ -20,10 +36,26 @@
   box-shadow: var(--shadow-1);
 }
 
+/* 띠 안의 칸은 판의 테두리와 그림자를 띠에 맡긴다. */
+.strip .tile {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
 .tile[data-emphasis] {
   border-color: transparent;
   background: var(--accent-weak);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.strip .tile[data-emphasis] {
+  box-shadow: none;
+}
+
+/* 값을 산정하지 못한 칸(예를 들어 예산 미입력)은 문구에 더해 빗금으로 표시한다. */
+.tile[data-missing] {
+  background-image: var(--hatch);
 }
 
 .label {
@@ -103,6 +135,12 @@
 @media (max-width: 1279px) {
   .strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .strip > .tile,
+  .strip > .tile:first-child,
+  .strip > .tile:last-child {
+    grid-column: auto;
   }
 }
 

@@ -160,13 +160,15 @@ export function ExperimentCard(props: ExperimentCardProps) {
       data-stale={stale}
     >
       <div className={styles.header}>
-        <input
-          type="checkbox"
-          className={styles.toggle}
-          checked={enabled}
-          aria-label={copy.toggle(name)}
-          onChange={(event) => onToggle(event.target.checked)}
-        />
+        <label className={styles.toggleTarget}>
+          <input
+            type="checkbox"
+            className={styles.toggle}
+            checked={enabled}
+            aria-label={copy.toggle(name)}
+            onChange={(event) => onToggle(event.target.checked)}
+          />
+        </label>
         <h3 id={nameId} className={styles.name}>
           {name}
         </h3>

@@ -242,7 +242,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
           onCancel={() => setEditingBudget(false)}
         />
       ) : null}
-      <DashboardRow columns={[1, 1]}>
+      <DashboardRow columns={[7, 5]} joined>
         <RecommendedMixPanel
           recommendedMix={summary.recommendedMix}
           rangeLabel={range}
@@ -258,26 +258,28 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
           optionName={context.optionName}
         />
       </DashboardRow>
-      <DashboardRow columns={[7, 5]}>
-        <Panel>
-          <PeriodCostChart
-            view={mix}
-            periods={overview.periods}
-            optionName={context.optionName}
-            budgets={budgets}
-            onShowEvidence={(periodId) => setEvidenceTarget({ periodId })}
-          />
-        </Panel>
-        <Panel>
-          <SensitivityChart assumptions={summary.assumptions} base={summary.budget.cumulative} />
-        </Panel>
-      </DashboardRow>
-      <PeriodTable
-        summary={summary}
-        periodLabel={periodLabel}
-        onShowEvidence={() => setEvidenceTarget('selected')}
-      />
-      <AssumptionList assumptions={summary.assumptions} />
+      <div className={styles.ledger}>
+        <DashboardRow columns={[7, 5]}>
+          <Panel>
+            <PeriodCostChart
+              view={mix}
+              periods={overview.periods}
+              optionName={context.optionName}
+              budgets={budgets}
+              onShowEvidence={(periodId) => setEvidenceTarget({ periodId })}
+            />
+          </Panel>
+          <Panel>
+            <SensitivityChart assumptions={summary.assumptions} base={summary.budget.cumulative} />
+          </Panel>
+        </DashboardRow>
+        <PeriodTable
+          summary={summary}
+          periodLabel={periodLabel}
+          onShowEvidence={() => setEvidenceTarget('selected')}
+        />
+        <AssumptionList assumptions={summary.assumptions} />
+      </div>
       {evidenceTarget === undefined ? null : (
         <EvidenceDrawer
           {...summaryEvidence(summary, mix, evidenceTarget, {
@@ -334,27 +336,27 @@ function PeriodTable({
             {summary.budget.periods.map((period) => (
               <tr key={period.periodId}>
                 <th scope="row">{periodLabel(period.periodId)}</th>
-                <td>
+                <td data-label={copy.periodCostColumn}>
                   <CostValueCell cost={period.total} compact />
                 </td>
-                <td>
+                <td data-label={copy.cumulativeColumn}>
                   <CostValueCell cost={period.cumulative} compact />
                 </td>
-                <td>
+                <td data-label={copy.perUserColumn}>
                   <CostValueCell cost={period.costPerUserPerMonth.cost} compact />
                 </td>
-                <td>
+                <td data-label={copy.perRequestColumn}>
                   <CostValueCell cost={period.costPerRequest.cost} compact />
                 </td>
                 {hasBudget ? (
-                  <td>
+                  <td data-label={copy.budgetColumn}>
                     {period.budgetVariance === undefined ? null : (
                       <MoneyAmount money={period.budgetVariance.budget} />
                     )}
                   </td>
                 ) : null}
                 {hasBudget ? (
-                  <td>
+                  <td data-label={copy.budgetVarianceColumn}>
                     {period.budgetVariance === undefined ? null : (
                       <CostValueCell cost={period.budgetVariance.variance} compact signed />
                     )}

@@ -13,10 +13,24 @@
   gap: 8px;
 }
 
+/* 구역 제목이다. 판 제목(summary-card의 .label)과 같은 파란 점과 크기를 사용한다. */
 .title {
-  font-size: var(--text-md);
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-lg);
+  font-weight: 800;
+  letter-spacing: -0.01em;
   color: var(--ink);
+}
+
+.title::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .toggle {

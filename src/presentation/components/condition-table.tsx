@@ -248,6 +248,7 @@ export function ConditionTable<T extends ConditionInput>({
           className={styles.input}
           data-size={COMPACT_DEMAND_FIELDS.has(key) ? COMPACT : undefined}
           data-user-input={userInput}
+          data-draft={draft || undefined}
           inputMode="decimal"
           maxLength={MAX_DECIMAL_TEXT_LENGTH}
           value={entered ?? (draft ? '' : defaultValue)}

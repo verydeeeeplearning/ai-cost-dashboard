@@ -24,6 +24,7 @@ import { matrixColumns, modelSummary } from '@/presentation/view-models/mix-matr
 import { CostValueCell } from './cost-value-cell'
 import { EvidenceButton } from './evidence-button'
 import styles from './mix-matrix.module.css'
+import { StatusIcon } from './status-icon'
 
 interface MixMatrixProps {
   readonly workloads: readonly WorkloadOverviewDto[]
@@ -310,7 +311,7 @@ function MatrixCell({
         </span>
         {missingComponents.length === 0 ? null : (
           <span className={styles.warning}>
-            <span aria-hidden="true">▲ </span>
+            <StatusIcon kind="warn" />
             {COPY.matrix.missingComponents(
               missingComponents.map((item) => COMPONENT_LABELS[item] ?? item).join('·'),
             )}
@@ -318,7 +319,7 @@ function MatrixCell({
         )}
         {warnings.map((text) => (
           <span key={text} className={styles.warning}>
-            <span aria-hidden="true">▲ </span>
+            <StatusIcon kind="warn" />
             {text}
           </span>
         ))}

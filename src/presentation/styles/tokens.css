@@ -63,6 +63,14 @@ html {
   /* 미산정·조건 충돌처럼 값을 비교할 수 없는 칸은 색에 더해 빗금으로 표시한다. */
   --hatch-ink: rgb(83 91 102 / 22%);
   --hatch: repeating-linear-gradient(135deg, var(--hatch-ink) 0 1px, transparent 1px 7px);
+  /* 사용자가 저장한 기준값과 다르게 입력한 값은 강조색 고리로 표시한다. */
+  --changed-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent);
+  /* 선택 상자의 펼침 표시다. 글자 색(--muted)과 같은 색의 1.6px 선으로 그린다. */
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23535b66' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  /* 색 원 위에 그리는 흰 상태 기호다. 상태 기호 컴포넌트(status-icon)와 같은 모양과 선 굵기를 사용한다. */
+  --icon-ok-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.4 8.4 6.6 11.4 12.6 4.8' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --icon-warn-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 3.6v5.6 M8 12.2v.1' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  --icon-fail-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.8 4.8 11.2 11.2 M11.2 4.8 4.8 11.2' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
   /* 본문 글꼴은 저장소에 포함한 Pretendard(src/app/fonts, SIL OFL)이며, 불러오지 못하면 설치된 한국어 글꼴을 사용한다. */
   --font-sans:
     var(--font-pretendard, 'Pretendard Variable'), 'Pretendard', 'Apple SD Gothic Neo',
@@ -165,6 +173,7 @@ html {
     --rail-line: #24426a;
     --rail-route: #6aa7ff;
     --hatch-ink: rgb(162 171 183 / 22%);
+    --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23a2abb7' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
     --shadow-1: 0 1px 2px rgb(0 0 0 / 30%);
     --shadow-2: 0 6px 20px rgb(0 0 0 / 40%);
   }
@@ -216,6 +225,84 @@ a {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
   border-radius: 4px;
+}
+
+/*
+ * 선택 상자는 브라우저 기본 펼침 표시 대신 팔레트의 펼침 표시를 사용한다. 화면마다 지정한 여백보다 우선해야 하므로
+ * 특이도를 높이고, 오른쪽 여백과 펼침 표시만 지정한다. 바탕색과 테두리는 각 화면의 규칙을 따른다.
+ */
+:root select:not([multiple]):not([size]) {
+  appearance: none;
+  padding-right: 30px;
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 12px;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+
+/*
+ * 누르는 영역의 최소 크기다. 정밀 포인터 화면에서는 24px, 휴대폰 너비에서는 44px 이상으로 둔다. :where()로 특이도를
+ * 0으로 두므로, 화면마다 더 크게 지정한 규칙이 우선한다. 표 안의 링크(예를 들어 모델 이름)는 줄 안의 글자이지만 단독으로
+ * 누르는 대상이므로 같은 기준을 적용한다.
+ */
+:where(
+  button,
+  select,
+  summary,
+  input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='range'])
+) {
+  min-height: 24px;
+}
+
+:where(button) {
+  min-width: 24px;
+}
+
+:where(input[type='range']) {
+  min-height: 24px;
+}
+
+:where(td, th) :where(a) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+@media (max-width: 720px) {
+  /* 화면마다 지정한 작은 최소 높이보다 우선하도록, 휴대폰 너비의 규칙은 특이도를 높인다. */
+  :root:root
+    :is(
+      button,
+      select,
+      summary,
+      input:not([type='checkbox'], [type='radio'], [type='hidden'], [type='range'])
+    ) {
+    min-height: 44px;
+  }
+
+  :root:root :is(button) {
+    min-width: 44px;
+  }
+
+  :root:root :is(input[type='checkbox'], input[type='radio']) {
+    width: 24px;
+    height: 24px;
+  }
+
+  :root:root :is(input[type='range']) {
+    min-height: 44px;
+  }
+
+  :where(td, th) :where(a) {
+    min-height: 44px;
+  }
 }
 
 /*

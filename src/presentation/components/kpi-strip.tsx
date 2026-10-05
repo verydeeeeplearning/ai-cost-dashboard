@@ -92,6 +92,7 @@ export function KpiStrip({
       {variance === undefined ? (
         <KpiTile
           label={copy.budget}
+          missing
           value={<span className={styles.missing}>{copy.budgetMissing}</span>}
           note={copy.budgetMissingNote}
           actions={[
@@ -132,6 +133,8 @@ export interface KpiTileProps {
   readonly tone?: Tone
   /** 화면에서 가장 먼저 읽을 지표다(예: 필요 예산). 같은 띠의 다른 지표보다 크게 표시한다. */
   readonly emphasis?: boolean
+  /** 값을 산정하지 못한 지표다(예: 예산 미입력). 문구에 더해 빗금으로 표시한다. */
+  readonly missing?: boolean
 }
 
 export function KpiTile({
@@ -141,6 +144,7 @@ export function KpiTile({
   actions,
   tone = 'neutral',
   emphasis = false,
+  missing = false,
 }: KpiTileProps) {
   const labelId = useId()
   const visibleActions = actions.filter((action) => action !== null)
@@ -151,6 +155,7 @@ export function KpiTile({
       className={styles.tile}
       data-tone={tone}
       data-emphasis={emphasis || undefined}
+      data-missing={missing || undefined}
     >
       <p id={labelId} className={styles.label}>
         {label}

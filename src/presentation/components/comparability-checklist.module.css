@@ -31,19 +31,26 @@
   margin-top: 1px;
 }
 
+.item::before {
+  content: '';
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 14px 14px;
+}
+
 .item[data-state='ok']::before {
-  content: '✓';
-  background: var(--good);
+  background-color: var(--good);
+  background-image: var(--icon-ok-on);
 }
 
 .item[data-state='warn']::before {
-  content: '!';
-  background: var(--warn);
+  background-color: var(--warn);
+  background-image: var(--icon-warn-on);
 }
 
 .item[data-state='fail']::before {
-  content: '✕';
-  background: var(--crit);
+  background-color: var(--crit);
+  background-image: var(--icon-fail-on);
 }
 
 .text {

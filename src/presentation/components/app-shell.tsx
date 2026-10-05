@@ -7,6 +7,8 @@ interface AppShellProps {
   readonly nav: ReactNode
   /** 본문 위의 문맥 막대다. */
   readonly bar: ReactNode
+  /** 본문 끝의 다음 단계 링크다. */
+  readonly next?: ReactNode
   readonly children: ReactNode
 }
 
@@ -17,7 +19,7 @@ interface AppShellProps {
 /** 본문 바로가기 링크가 가리키는 main 영역의 ID다. */
 const MAIN_ID = 'main-content'
 
-export function AppShell({ nav, bar, children }: AppShellProps) {
+export function AppShell({ nav, bar, next, children }: AppShellProps) {
   return (
     <div className={styles.shell}>
       <a href={`#${MAIN_ID}`} className={styles.skipLink}>
@@ -30,6 +32,7 @@ export function AppShell({ nav, bar, children }: AppShellProps) {
         {bar}
         <main id={MAIN_ID} tabIndex={-1} className={styles.main}>
           {children}
+          {next}
         </main>
       </div>
     </div>

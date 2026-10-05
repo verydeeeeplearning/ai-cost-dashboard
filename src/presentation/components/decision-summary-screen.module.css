@@ -132,3 +132,82 @@
     padding: 20px;
   }
 }
+
+/*
+ * 결론과 추천 조합 아래의 근거 영역이다. 차트, 가정별 범위, 기간별 표, 확인이 필요한 가정을 같은 무게의 흰 판으로
+ * 나열하지 않고, 회청색 바탕 위에 굵은 윗선으로 나눈 구역으로 표시한다. 따라서 위쪽 판(결론, 지표, 추천 조합)과
+ * 근거 구역의 위계가 구분된다.
+ */
+.ledger {
+  display: grid;
+  gap: 36px;
+  padding-top: 12px;
+}
+
+.screen .ledger > :not([data-layout-row]),
+.screen .ledger > [data-layout-row] > * {
+  padding: 18px 0 0;
+  border: 0;
+  border-top: 2px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.screen .ledger > [data-layout-row] {
+  column-gap: 40px;
+}
+
+/*
+ * 휴대폰 너비에서는 표를 가로로 스크롤하지 않고 행마다 쌓는다. 각 값 앞에 열 이름(data-label)을 붙이므로 금액 열이
+ * 화면 밖에 숨지 않는다. 열 머리글은 보조 기술에만 남긴다.
+ */
+@media (max-width: 640px) {
+  .periods thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .periods,
+  .periods tbody,
+  .periods tr {
+    display: block;
+    width: 100%;
+  }
+
+  .periods tr {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .periods tbody th,
+  .periods td {
+    display: grid;
+    grid-template-columns: minmax(0, 9em) minmax(0, 1fr);
+    gap: 8px;
+    padding: 3px 0;
+    border: 0;
+    text-align: left;
+  }
+
+  .periods tbody th {
+    display: block;
+    font-size: var(--text-base);
+  }
+
+  .periods td::before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-weight: 600;
+  }
+}
+
+/* 휴대폰 너비에서는 손가락으로 누르는 링크의 높이를 44px 이상으로 둔다. */
+@media (max-width: 720px) {
+  .link {
+    min-height: 44px;
+  }
+}

@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { NavRail } from '@/presentation/components/nav-rail'
+import { NavRail, NextStepLink } from '@/presentation/components/nav-rail'
 
 describe('NavRail', () => {
   it('분석 도구에는 주 메뉴와 다른 경로만 표시하고 추가 기능의 시나리오 문맥을 유지한다', () => {
@@ -321,5 +321,53 @@ describe('NavRail', () => {
     render(<NavRail workflow currentPath="/privacy" hrefFor={(path) => path} />)
     const links = within(screen.getByRole('list', { name: '검토 흐름' })).getAllByRole('link')
     expect(new Set(links.map((link) => link.getAttribute('data-state')))).toEqual(new Set(['next']))
+  })
+})
+
+describe('NextStepLink', () => {
+  const hrefFor = (path: string) => `${path}?s=kept`
+
+  it('검토 흐름 단계의 화면 끝에 다음 단계 이름과 번호를 표시하고, 시나리오 문맥을 유지한 주소로 연결한다', () => {
+    // Act
+    render(<NextStepLink currentPath="/workloads" hrefFor={hrefFor} />)
+
+    // Assert
+    const link = screen.getByRole('link', { name: '다음 단계: 대안 비교' })
+    expect(link).toHaveAttribute('href', '/models?s=kept')
+    expect(link).toHaveTextContent('3')
+  })
+
+  it('단계에 속한 하위 화면에서도 같은 단계의 다음 단계로 연결한다', () => {
+    // Act
+    render(<NextStepLink currentPath="/catalog" hrefFor={hrefFor} />)
+
+    // Assert
+    expect(screen.getByRole('link', { name: '다음 단계: 비용·개선' })).toHaveAttribute(
+      'href',
+      '/mix?s=kept',
+    )
+  })
+
+  it('검토·승인 다음 단계인 실적·변경은 프로젝트 실적 화면으로 연결한다', () => {
+    // Act
+    render(<NextStepLink currentPath="/report/brief" hrefFor={hrefFor} projectId="p 1" />)
+
+    // Assert
+    expect(screen.getByRole('link', { name: '다음 단계: 실적·변경' })).toHaveAttribute(
+      'href',
+      '/projects/p%201/actuals',
+    )
+  })
+
+  it('마지막 단계와 검토 흐름 밖의 화면에서는 표시하지 않는다', () => {
+    // Act
+    const { container: last } = render(<NextStepLink currentPath="/projects" hrefFor={hrefFor} />)
+    const { container: outside } = render(
+      <NextStepLink currentPath="/settings/data" hrefFor={hrefFor} />,
+    )
+
+    // Assert
+    expect(last).toBeEmptyDOMElement()
+    expect(outside).toBeEmptyDOMElement()
   })
 })

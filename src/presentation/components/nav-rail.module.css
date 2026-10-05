@@ -1,4 +1,4 @@
-/* 왼쪽 메뉴는 깊은 남색 판이다. 검토 흐름은 세로 노선으로, 분석 도구와 관리 링크는 노선 아래의 목록으로 표시한다. */
+/* 왼쪽 메뉴는 깊은 남색 판이다. 검토 흐름은 세로 단계 목록으로, 분석 도구와 관리 링크는 단계 목록 아래의 목록으로 표시한다. */
 .rail {
   display: flex;
   flex-direction: column;
@@ -49,7 +49,7 @@
   font-size: var(--text-md);
 }
 
-/* 검토 노선이다. 역 사이의 선은 각 역의 아래쪽 선분으로 그리며, 지나온 구간은 밝은 노선 색으로 칠한다. */
+/* 검토 단계 목록이다. 단계 사이의 연결선은 각 단계의 아래쪽 선분으로 그리며, 완료한 구간은 밝은 파랑으로 칠한다. */
 .flow {
   padding: 4px 0;
 }
@@ -155,7 +155,7 @@
   outline-color: var(--rail-route);
 }
 
-/* 분석 도구와 관리 링크다. 노선보다 작은 글자로 구분한다. */
+/* 분석 도구와 관리 링크다. 검토 단계보다 작은 글자로 구분한다. */
 .list {
   display: grid;
   gap: 2px;
@@ -248,7 +248,7 @@
   font-weight: 700;
 }
 
-/* 좁은 화면에서는 메뉴를 본문 위의 가로 판으로 바꾸고, 노선은 가로 역 목록으로 표시한다. */
+/* 좁은 화면에서는 메뉴를 본문 위의 가로 판으로 바꾸고, 검토 단계는 가로 목록으로 표시한다. */
 @media (max-width: 1023px) {
   .rail {
     flex-direction: row;
@@ -332,5 +332,76 @@
   .link,
   .detailLinks summary {
     min-height: 44px;
+  }
+}
+
+/*
+ * 단계 화면 끝의 다음 단계 링크다. 본문 오른쪽 끝에 두고, 왼쪽 메뉴의 남은 단계와 같은 번호 표시를 사용한다.
+ * 본문 바탕 위에 놓이므로 메뉴 색이 아니라 본문 색을 사용한다.
+ */
+.nextStep {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.nextLink {
+  display: inline-grid;
+  gap: 2px;
+  min-width: 240px;
+  padding: 12px 20px 14px;
+  border-radius: var(--card-radius);
+  background: var(--rail);
+  color: var(--on-rail);
+  text-decoration: none;
+  box-shadow: var(--shadow-1);
+  transition:
+    background-color 160ms var(--ease-out),
+    transform var(--duration-press) var(--ease-out);
+}
+
+.nextLink:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nextLink:hover {
+    background: var(--rail-2);
+  }
+}
+
+.nextCaption {
+  color: var(--rail-muted);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.nextName {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.nextMarker {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 3px solid var(--rail-route);
+  border-radius: 50%;
+  color: var(--on-rail);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+@media (max-width: 720px) {
+  .nextLink {
+    width: 100%;
+    min-width: 0;
   }
 }

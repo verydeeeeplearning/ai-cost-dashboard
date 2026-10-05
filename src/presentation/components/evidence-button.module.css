@@ -19,3 +19,12 @@
     color: var(--accent-ink);
   }
 }
+
+/* 휴대폰 너비에서는 손가락으로 누를 수 있도록 높이와 너비를 44px 이상으로 둔다. */
+@media (max-width: 720px) {
+  .button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 4px 12px;
+  }
+}

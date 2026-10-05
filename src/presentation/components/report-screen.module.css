@@ -118,6 +118,9 @@ a.secondary {
 }
 
 .contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--ink-2);
   text-decoration: none;
 }
@@ -167,5 +170,13 @@ a.secondary {
 
   .actions {
     display: none;
+  }
+}
+
+/* 휴대폰 너비에서는 손가락으로 누르는 링크의 높이를 44px 이상으로 둔다. */
+@media (max-width: 720px) {
+  a.secondary,
+  .contents a {
+    min-height: 44px;
   }
 }

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { useId, useState } from 'react'
 import styles from './review-home.module.css'
 
-/** 새 검토의 순서다. 왼쪽 메뉴의 검토 노선과 같은 단계 이름을 사용한다. */
+/** 새 검토의 순서다. 왼쪽 메뉴의 검토 단계와 같은 단계 이름을 사용한다. */
 const STEPS = [
   { name: '업무·조건', text: '업무별 수요, 품질 등급, 데이터 조건을 입력한다.' },
   {

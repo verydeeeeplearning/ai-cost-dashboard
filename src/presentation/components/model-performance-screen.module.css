@@ -77,6 +77,14 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  min-height: 28px;
+  cursor: pointer;
+}
+
+.viewToggle input {
+  width: 24px;
+  height: 24px;
+  margin: 0;
 }
 
 .shape,
@@ -129,6 +137,12 @@
   font-weight: 800;
   line-height: 1.45;
   color: var(--on-rail);
+}
+
+/* 남색 결론 판 위의 링크는 본문 링크 색 대신 밝은 파랑을 사용해 명암비 4.5:1 이상을 유지한다. */
+.conclusion a {
+  color: var(--rail-route);
+  font-weight: 700;
 }
 
 .applied {
@@ -325,4 +339,13 @@
 .note ul {
   margin: 0 0 6px;
   padding-left: 18px;
+}
+
+/* 휴대폰 너비에서는 손가락으로 누르는 링크의 높이를 44px 이상으로 둔다. */
+@media (max-width: 720px) {
+  .conclusion a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }

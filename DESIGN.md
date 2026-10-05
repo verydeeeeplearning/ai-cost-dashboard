@@ -1,9 +1,215 @@
+---
+name: AI 비용 의사결정 대시보드
+description: 6단계 검토 흐름의 현재 단계와 결론, 필요 예산, 근거를 함께 보여 주는 내부 비용 검토 도구
+colors:
+  bg: "#f2f4f7"
+  surface: "#ffffff"
+  surface-2: "#f5f7fa"
+  surface-3: "#e9edf2"
+  ink: "#14181d"
+  ink-2: "#3a424d"
+  muted: "#535b66"
+  line: "#d9dee5"
+  line-strong: "#b9c1cc"
+  accent: "#0052a4"
+  accent-weak: "#e6eef8"
+  accent-ink: "#003f80"
+  on-accent: "#ffffff"
+  good: "#00a84d"
+  good-ink: "#00703a"
+  good-weak: "#e3f5eb"
+  warn: "#ef7c1c"
+  warn-ink: "#9a4a00"
+  warn-weak: "#fdf0e3"
+  crit: "#d4003b"
+  crit-ink: "#b8002f"
+  crit-weak: "#fbe6ec"
+  rail: "#0b2a4f"
+  rail-2: "#123761"
+  on-rail: "#ffffff"
+  rail-muted: "#a9bbd3"
+  rail-line: "#2f527c"
+  rail-route: "#5aa9ff"
+  rail-warn: "#ffb35c"
+  hatch-ink: "rgb(83 91 102 / 22%)"
+  series-1: "#0052a4"
+  series-2: "#00a84d"
+  series-3: "#d96a0e"
+  series-4: "#0094c8"
+  series-5: "#996cac"
+  series-6: "#e6186c"
+  series-7: "#747f00"
+  series-8: "#0c8e72"
+  series-9: "#958650"
+  series-10: "#6b7280"
+typography:
+  conclusion:
+    fontFamily: "Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, system-ui, sans-serif"
+    fontSize: "clamp(22px, 1.6vw, 30px)"
+    fontWeight: 800
+    lineHeight: 1.4
+    letterSpacing: "-0.015em"
+  kpi-figure:
+    fontFamily: "Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, system-ui, sans-serif"
+    fontSize: "36px"
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+    fontFeature: "'tnum' 1"
+  headline:
+    fontFamily: "Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 800
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
+  figure:
+    fontFamily: "Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, system-ui, sans-serif"
+    fontSize: "28px"
+    fontWeight: 800
+    lineHeight: 1.2
+    letterSpacing: "-0.01em"
+    fontFeature: "'tnum' 1"
+  title:
+    fontFamily: "Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 800
+    letterSpacing: "-0.01em"
+  body:
+    fontFamily: "Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.6
+    fontFeature: "'tnum' 1"
+  body-sm:
+    fontFamily: "Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: 1.6
+  label:
+    fontFamily: "Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 700
+  caption:
+    fontFamily: "Pretendard Variable, Pretendard, Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
+    lineHeight: 1.4
+  mono:
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+    fontSize: "13px"
+    fontWeight: 500
+rounded:
+  sm: "6px"
+  card: "10px"
+  pill: "999px"
+  circle: "50%"
+spacing:
+  page-gutter: "36px"
+  page-gutter-md: "24px"
+  page-gutter-sm: "20px"
+  page-gutter-xs: "16px"
+  grid-gap: "20px"
+  grid-gap-md: "16px"
+  card-padding: "18px 20px"
+  nav-width: "232px"
+  bar-height: "60px"
+components:
+  nav-rail:
+    backgroundColor: "{colors.rail}"
+    textColor: "{colors.rail-muted}"
+    width: "{spacing.nav-width}"
+    padding: "22px 16px 18px"
+  nav-station:
+    textColor: "{colors.rail-muted}"
+    typography: "{typography.body}"
+    rounded: "{rounded.card}"
+    height: "48px"
+    padding: "6px 10px 6px 12px"
+  nav-station-current:
+    backgroundColor: "{colors.rail-2}"
+    textColor: "{colors.on-rail}"
+  nav-marker-done:
+    backgroundColor: "{colors.rail-route}"
+    textColor: "{colors.rail}"
+    rounded: "{rounded.circle}"
+    size: "30px"
+  nav-marker-current:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.on-rail}"
+    rounded: "{rounded.circle}"
+    size: "30px"
+  context-bar:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    height: "{spacing.bar-height}"
+  conclusion-panel:
+    backgroundColor: "{colors.rail}"
+    textColor: "{colors.on-rail}"
+    rounded: "{rounded.card}"
+    padding: "28px 32px 30px"
+  conclusion-status:
+    backgroundColor: "{colors.accent-weak}"
+    textColor: "{colors.accent-ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "3px 11px"
+  card:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.card}"
+    padding: "{spacing.card-padding}"
+  kpi-tile:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    padding: "{spacing.card-padding}"
+  kpi-tile-emphasis:
+    backgroundColor: "{colors.accent-weak}"
+    textColor: "{colors.accent-ink}"
+    typography: "{typography.kpi-figure}"
+  evidence-button:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.sm}"
+    padding: "1px 8px"
+  evidence-button-hover:
+    textColor: "{colors.accent-ink}"
+  kpi-action:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.accent-ink}"
+    rounded: "{rounded.sm}"
+    height: "30px"
+    padding: "3px 11px"
+  next-step-link:
+    backgroundColor: "{colors.rail}"
+    textColor: "{colors.on-rail}"
+    typography: "{typography.title}"
+    rounded: "{rounded.card}"
+    width: "240px"
+    padding: "12px 20px 14px"
+  next-step-link-hover:
+    backgroundColor: "{colors.rail-2}"
+  input:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "4px 6px"
+  input-changed:
+    backgroundColor: "{colors.accent-weak}"
+    textColor: "{colors.ink}"
+  page-header-toggle:
+    backgroundColor: "{colors.surface}"
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.pill}"
+    height: "30px"
+    padding: "3px 12px"
+---
+
 # AI Cost Dashboard Design
 
 ## Source of truth
 
-- Status: Draft. 2026-10-01 사용자 요청에 따른 변경 설계다. 제품 코드의 구현 승인을 의미하지 않는다.
-- Last refreshed: 2026-10-01
+- Status: Draft. 2026-10-01 사용자 요청에 따른 변경 설계다. 제품 코드의 구현 승인을 의미하지 않는다. 2026-10-05에 시각 체계 절(Overview~Do's and Don'ts)을 구현한 코드 기준으로 기록했다.
+- Last refreshed: 2026-10-05
 - Primary product surfaces: 업무·수요 정의, 모델·공급 대안 비교, 비용·개선 검토, 선택안 저장·예산 승인, 실적·변경 재검토.
 - 상세 명세: [의사결정 흐름 변경 설계](docs/design/DESIGN_decision-workflow.md). 화면, 입력, 행동, 상태, 계산 일치, 권한, 호환성과 검증 기준은 이 문서를 따른다.
 - 구현 이관: [실행 계획](docs/plans/PLAN_decision-workflow.md)과 [에이전트 인수인계](docs/HANDOFF_decision-workflow.md)를 따른다. 단계·테스트·완료 증거를 구체화한 문서이며, 작성 자체가 제품 구현이나 운영 반영 완료를 의미하지 않는다.
@@ -11,6 +217,7 @@
 - 확인 기준: 앞선 브라우저 검토는 main `27d6eaa`의 로컬 번들 화면이고, 최초 설계의 소스 확인은 `85fce0f`다. 모델 최신화 후속 조사는 `ea2d2b6`까지의 코드를 확인했다. 2026-10-01에 OpenRouter·models.dev·Epoch 공개 응답도 조회했다. 운영 DB의 실제 모델 목록과 예약 작업 실행 여부는 이번 조사에서 확인하지 않았다.
 - 모델 최신화 상세: [상세 설계 19절](docs/design/DESIGN_decision-workflow.md#19-모델-최신화와-지속-갱신)을 따른다. 현재 고정 목록 34개와 성능 대응표의 한계를 해소하며, 신규 모델 발견·등록·성능 연결·가격 연결·화면 반영을 각각 검증한다.
 - Evidence reviewed: 현재 화면과 상태 저장소, ScenarioInput, 플랫폼 저장·계산·승인 경로, 디자인 토큰, HANDOVER, 2B·2C·2C-H·2D 계획, 아시아 GPU 가격 계획이다. 상세 설계의 근거 표에 파일을 기록한다.
+- 시각 체계의 원본: `src/presentation/styles/tokens.css`의 토큰과 공통 틀 컴포넌트(`nav-rail`, `app-shell`, `context-bar`, `page-header`, `summary-card`, `dashboard-grid`, `kpi-strip`, `status-icon`, `decision-card`, `decision-summary-screen`)의 CSS다. 문서의 값과 코드가 다르면 코드를 기준으로 이 문서를 고친다. 기계 판독용 보조 자료는 `.impeccable/design.json`이다.
 - 문서 우선순위: 사용자 지시 → 본 문서의 확정 조건 → 상세 설계의 제안이다. 기존 계획의 승인·완료·운영 기록을 소급해서 변경하지 않는다.
 - 원본 문서의 역할: Deloitte 관련 원문과 원본 엑셀은 참고자료다. 원본의 화면·분류·가격·기업 규모를 제품의 고정 요구사항으로 해석하지 않는다.
 
@@ -19,7 +226,7 @@
 - Personality: 비용과 조건을 설명할 수 있는 차분한 내부 업무 도구다.
 - Trust signals: 대상, 기준안, 기간·통화·비용 범위, 자료 확인일, 가정·측정의 구분, 저장·승인 상태를 표시한다.
 - Avoid: 근거 없는 종합 점수, 보장하는 투자 수익, 확보하지 않은 공급 용량, 추정 절감액의 실적 표현, 확인되지 않은 법률·보안 적합 판정.
-- 제품명: 기존 ‘AI 비용 의사결정 대시보드’를 유지한다. 새 로고·브랜드·디자인 시스템은 이번 범위에서 만들지 않는다.
+- 제품명: 기존 ‘AI 비용 의사결정 대시보드’를 유지한다. 새 로고는 만들지 않는다. 시각 체계는 2026-10 디자인 개편(디자인 1~5단계)에서 교체했으며, 아래 Overview~Do's and Don'ts 절이 현재 체계를 기록한다.
 
 ## Product goals
 
@@ -84,17 +291,171 @@
 
 Tradeoffs: 신규 사용자는 입력을 먼저 확인하고, 숙련 사용자는 기존 표와 상세 경로로 바로 이동한다. 기능을 한 화면에 모으는 대신 화면 간 문맥을 유지한다. 근거 없는 단일 품질·위험 점수를 만들지 않는다.
 
-## Visual language
+## Overview
 
-- Color: `src/presentation/styles/tokens.css`의 중립 배경과 보라색 선택 강조를 유지한다. 상태는 문구·기호를 함께 표시한다.
-- Typography: 기존 한국어 시스템 글꼴 계열과 숫자용 monospace를 유지한다. 본문 15px·줄 높이 1.6을 기본으로 한다.
-- Spacing/layout rhythm: 기존 208px 내비게이션, 32px 기본 여백, 20px 간격, 340px 요약 영역을 재사용한다.
-- Shape/radius/elevation: 기존 12px 카드 모서리를 유지한다. 반복 항목은 표와 구획으로 정리한다.
-- Motion: 계산·저장 상태 변경을 알리고, 금액의 의미를 흐리는 숫자 애니메이션을 추가하지 않는다.
-- Imagery/iconography: 기존 기호를 재사용한다. 장식 이미지·공급업체 로고 추가는 범위에 포함하지 않는다.
-- Theme: 시스템의 밝은·어두운 테마와 인쇄용 밝은 배경을 유지한다.
+**Creative North Star: "단계 표시형 검토 화면"**
+
+이 시각 체계는 6단계 검토 흐름에서 사용자가 현재 어느 단계에 있는지, 다음 단계가 무엇인지를 항상 표시한다. 디자인 참고 자료는 서울 지하철 노선도와 역 안내 표지이며, 참고한 요소는 깊은 남색 판, 원형 단계 표시, 둥근 굵은 연결선, 굵은 한글 이름표다. 따라서 왼쪽 메뉴는 6개 단계를 세로 목록과 연결선으로 표시하고, 완료한 구간은 밝은 파랑으로 칠한다. 반면 단계 표시 원과 연결선은 왼쪽 메뉴와 다음 단계 링크에만 사용하고, 본문의 장식으로 확장하지 않는다.
+
+본문은 결론과 근거의 위계를 구분한다. 먼저 본문 첫 행의 남색 결론 패널(7열)과 조건 패널(5열)이 결론 문장, 업무별 선택, 결론이 달라지는 조건을 표시한다. 다음으로 핵심 지표 영역이 필요 예산을 가장 큰 숫자로 표시한다. 마지막으로 차트, 가정별 범위, 기간별 표는 흰 카드가 아니라 회청색 바탕 위의 굵은 윗선으로 나눈 근거 구역에 둔다. 같은 무게의 흰 카드를 반복해서 나열하는 배치는 사용하지 않는다.
+
+정보 밀도는 1920×1080 회의 화면을 기준으로 정한다. 금액은 표 숫자로 정렬하고, 상태는 색, 기호, 문구를 함께 사용한다. 또한 값을 산정하지 못한 칸은 빗금으로, 저장한 기준값과 다르게 입력한 칸은 강조색 고리로 표시한다.
+
+**Key Characteristics:**
+- 깊은 남색 왼쪽 메뉴(232px)와 6개 단계 표시 원, 현재 단계의 흰 테두리 원
+- 흰 본문 판과 옅은 회청색 바탕, 선택 강조색 파랑 1개
+- 12열 격자에 맞춘 7/5 첫 행과 3·2·2·2·3 핵심 지표 영역
+- 굵은 윗선(2px)으로 나눈 근거 구역
+- 색, SVG 기호, 문구를 함께 사용하는 상태 표시, 빗금과 변경 값 고리
+- Pretendard Variable 단일 글꼴과 표 숫자
+
+## Colors
+
+색 구성은 회청색 중립색, 깊은 남색 메뉴 색, 선택 강조색 파랑 1개, 상태색 3종, 그래프 계열색 10개로 이루어진다. 밝은 테마, 어두운 테마, 인쇄의 3가지 값 묶음이 있으며, 앞부분의 토큰 값은 밝은 테마 기준이다. 어두운 테마는 `prefers-color-scheme: dark`에서 `data-theme='light'`가 아닌 경우에 적용하고, 인쇄는 어두운 설정에서도 밝은 테마 값과 흰 바탕을 사용한다. 두 테마와 인쇄의 전체 값은 `.impeccable/design.json`의 `colorMeta`와 `tokens.css`에 있다.
+
+### Primary
+- **선택 강조 파랑** (`accent`): 선택한 칸, 현재 단계 원의 채움, 카드 제목 앞의 점, 초점 표시, 변경 값 고리, 체크박스와 캐럿에 사용한다. 연한 바탕(`accent-weak`)은 필요 예산 칸과 선택한 칸에, 진한 글자색(`accent-ink`)은 링크와 강조 숫자에 사용한다.
+
+### Secondary
+- **메뉴 남색** (`rail`, `rail-2`): 왼쪽 메뉴, 결론 패널, 다음 단계 링크의 바탕이다. `rail-2`는 현재 단계 항목과 hover 바탕이다. 메뉴 글자(`on-rail`, `rail-muted`)는 메뉴 바탕 위에서 명암비 7:1 이상이다.
+- **완료 구간 파랑** (`rail-route`): 완료한 단계의 원과 연결선, 메뉴 안 초점 표시, 다음 단계 링크의 번호 원 테두리에 사용한다. 남색 바탕 위에서만 사용한다.
+- **남색 위 경고 글자** (`rail-warn`): 결론 패널 안의 조건부 결론 표지와 조건 문구에 사용한다.
+
+### Tertiary
+- **상태색** (`good`, `warn`, `crit`와 각 `-ink`, `-weak`): 충족·감소, 확인 필요, 불충족·증가를 표시한다. 글자에는 `-ink` 값을, 바탕에는 `-weak` 값을 사용하며, 항상 기호와 문구를 함께 표시한다.
+- **그래프 계열색** (`series-1`~`series-10`): 흰 바탕 위에서 3:1 이상이다. 일반 그래프는 1~5번을 사용하고, 하드웨어 10종을 비교하는 그래프만 6~10번을 추가로 사용한다.
+
+### Neutral
+- **회청색 바탕** (`bg`): 페이지 바탕이며, 근거 구역은 이 바탕 위에 카드 없이 놓인다.
+- **흰 판** (`surface`), **옅은 판** (`surface-2`, `surface-3`): 카드, 문맥 막대, 입력 칸과 비활성 칸의 바탕이다.
+- **글자색** (`ink`, `ink-2`, `muted`): 본문, 보조 문구, 이름표다. `muted`는 모든 바탕 위에서 4.5:1 이상이다.
+- **선** (`line`, `line-strong`): 카드 테두리와 표 행 구분선은 `line`, 표 머리 아래선과 입력 테두리는 `line-strong`을 사용한다.
+- **빗금색** (`hatch-ink`): 135도 1px 선과 7px 간격의 빗금(`--hatch`)을 만든다.
+
+### Named Rules
+**The One Accent Rule.** 선택 강조색은 파랑 1개다. 그래프 계열색을 선택 표시나 버튼에 사용하지 않는다.
+
+**The Navy Means Frame Rule.** 남색 판은 왼쪽 메뉴, 결론 패널, 다음 단계 링크에만 사용한다. 남색 판 안에서는 `--ink`, `--ink-2`, `--warn-ink` 같은 글자 토큰을 남색용 값으로 다시 지정해 사용한다.
+
+**The Color Is Never Alone Rule.** 상태는 색과 함께 SVG 기호와 문구로 구분한다. 비교할 수 없는 칸은 빗금을 추가한다.
+
+## Typography
+
+**Display Font:** Pretendard Variable (자체 제공, `src/app/fonts`, SIL OFL; 대체 글꼴은 Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, system-ui)
+**Body Font:** 같은 Pretendard Variable
+**Label/Mono Font:** ui-monospace 계열. 실행 ID와 출처 식별자에만 사용한다.
+
+**Character:** 글꼴 1개를 굵기 차이(400·600·700·800)로 구분한다. 본문 전체에 표 숫자(`'tnum' 1`)를 적용해 금액 열의 자리를 맞추고, `word-break: keep-all`로 한국어 낱말을 나누지 않는다.
+
+### Hierarchy
+- **Conclusion** (800, `clamp(22px, 1.6vw, 30px)`, 1.4): 결론 패널의 결론 문장이다. 본문에서 가장 큰 글자이며, 최대 폭은 34em이다.
+- **KPI figure** (800, 36px, 1.2): 핵심 지표 영역의 필요 예산 칸에만 사용한다.
+- **Headline** (800, 28px, 1.25, -0.02em): 화면 제목이다. 480px 이하에서는 22px로 줄인다. 다른 핵심 지표 칸의 금액도 같은 28px을 사용한다.
+- **Title** (800, 18px, -0.01em): 카드와 근거 구역의 제목이다. 앞에 10px 강조색 점을 둔다. 결론 패널의 업무별 배포 방식과 다음 단계 링크의 단계 이름도 18px 800이다.
+- **Body** (400, 16px, 1.6): 기본 본문이다. 화면 설명은 72ch 이하로 둔다.
+- **Body small** (400, 14px, 1.6): 카드 안 문단, 표, 입력 이름이다.
+- **Label** (700, 13px): 핵심 지표 이름, 표 머리, 상태 표지, 버튼 문구다.
+- **Caption** (600, 12px, 1.4): 문맥 막대의 항목 이름처럼 가장 작은 이름표다.
+
+### Named Rules
+**The Title Above Label Rule.** 카드·구역 제목(18px 800)은 입력 이름과 표 머리(13~14px)보다 한 단계 이상 커야 한다. 제목과 입력 이름을 같은 크기로 두지 않는다.
+
+**The Mono For Identifiers Rule.** 고정폭 글꼴은 실행 ID와 출처 식별자에만 사용한다. 금액과 수량은 본문 글꼴의 표 숫자로 표시한다.
+
+## Layout
+
+공통 틀은 2열이다. 왼쪽 메뉴 열(232px)은 문서 끝까지 남색으로 이어지고, 메뉴는 화면 위쪽에 고정한다. 오른쪽 열은 위쪽에 고정한 문맥 막대(최소 60px)와 본문으로 구성한다. 문맥 막대의 실제 높이는 `use-bar-offset.ts`가 측정해 `--bar-offset`에 반영하므로, 막대 아래에 고정하는 영역은 이 값을 사용해야 한다.
+
+본문은 12열 격자를 기준으로 정렬한다. 예를 들어 검토 홈의 첫 행은 결론 패널 7열과 조건 패널 5열이며, 바로 아래 핵심 지표 영역은 3·2·2·2·3열로 나누어 세 번째 칸의 오른쪽 경계가 7/5 경계와 일치한다. 또한 근거 구역은 36px 간격으로 쌓고, 구역 안의 2열 배치는 40px 열 간격을 사용한다. 본문 여백은 위 28px, 좌우 `page-gutter`, 아래 72px이다.
+
+반응형 값은 토큰으로 변경한다. 먼저 1439px 이하에서는 좌우 여백을 24px, 격자 간격을 16px로 줄인다. 다음으로 1279px 이하에서는 7/5 첫 행과 2열 행을 1열로 바꾸고, 핵심 지표 영역을 3열로 바꾼다. 또한 1023px 이하에서는 왼쪽 메뉴를 본문 위의 가로 영역으로 옮기고, 단계는 연결선 없는 가로 목록으로 표시하며, 좌우 여백은 20px이다. 마지막으로 720px 이하에서는 핵심 지표 영역을 2열로, 480px 이하에서는 1열로 바꾸고 좌우 여백을 16px로 줄인다.
+
+640px 이하에서는 기간별 표와 가정 표를 가로로 스크롤하지 않고, 행마다 열 이름(`data-label`)을 붙여 세로로 쌓는다. 따라서 금액 열이 화면 밖에 숨지 않는다. 인쇄에서는 왼쪽 메뉴를 숨기고, 본문은 A4 용지와 14mm 여백 안의 전체 폭을 사용한다. 세로 스크롤 막대가 나타나도 입력 칸의 가로 위치가 변하지 않도록 `scrollbar-gutter: stable`을 적용한다.
+
+검증 해상도는 1920×1080, 2560×1440, 1440×900, 1536×864, 390×844다. 데스크톱의 작성·검토를 우선하고, 모바일에서는 결과 확인과 기본 입력·행동을 제공한다. 1024px 미만에서는 업무 영역과 현재 단계를 먼저 표시하고, 390px에서는 주 행동과 상태를 가로 스크롤 없이 확인할 수 있어야 한다. 임원 요약의 인쇄는 A4 1쪽을 검증하고, 중요한 미확인 조건을 공간 때문에 삭제하지 않는다.
+
+## Elevation & Depth
+
+이 체계는 평면 판과 옅은 그림자를 함께 사용한다. 대부분의 판은 1px 테두리와 매우 옅은 남색 그림자(`--shadow-1`)를 사용하고, 결론 패널과 일부 화면의 주요 판만 한 단계 진한 그림자(`--shadow-2`)를 사용한다. 근거 구역은 그림자와 테두리 없이 굵은 윗선만 사용하므로, 판과 구역의 위계가 그림자 유무로 구분된다. 인쇄에서는 두 그림자를 모두 제거한다.
+
+### Shadow Vocabulary
+- **기본 판** (`box-shadow: 0 1px 2px rgb(11 42 79 / 6%), 0 1px 3px rgb(11 42 79 / 4%)`): 카드, 핵심 지표 영역, 문맥 막대, 다음 단계 링크에 사용한다.
+- **주요 판** (`box-shadow: 0 4px 16px rgb(11 42 79 / 10%), 0 1px 3px rgb(11 42 79 / 6%)`): 결론 패널처럼 화면에서 가장 먼저 읽는 판에만 사용한다.
+- 어두운 테마에서는 각각 `0 1px 2px rgb(0 0 0 / 30%)`, `0 6px 20px rgb(0 0 0 / 40%)`를 사용한다.
+
+### Named Rules
+**The Ledger Below Rule.** 결론, 핵심 지표, 추천 조합 아래의 근거 영역(차트, 범위, 표)은 카드 테두리와 그림자를 제거하고 2px `ink` 윗선으로 나눈다.
+
+## Shapes
+
+모서리는 3단계다. 카드, 패널, 핵심 지표 영역, 메뉴의 단계 항목, 다음 단계 링크는 10px(`card`), 입력 칸, 선택 상자, 근거 버튼, 작은 링크는 6px(`sm`), 결론 상태 표지와 화면 설명 버튼은 완전한 둥근 모양(`pill`)을 사용한다. 단계 표시 원은 원형이며, 메뉴의 단계 사이 연결선은 4px 폭과 2px 둥근 끝을 사용한다.
+
+묶은 행은 행 전체를 판 하나로 두고, 칸 사이를 행 바탕의 1px 선(`gap: 1px`, 바탕 `line`)으로 나눈다. 예를 들어 핵심 지표 영역과 추천 조합·절감 기회 패널이 이 방식을 사용한다. 따라서 칸마다 모서리와 그림자를 반복하지 않는다.
 
 ## Components
+
+### Navigation (왼쪽 단계 메뉴)
+- **Style:** 남색(`rail`) 바탕, 안쪽 여백 22px 16px 18px, 항목 간격 22px이다. 위에서부터 제품명(18px 800), 조직 선택, 6개 검토 단계, 접을 수 있는 '분석 도구' 목록, 아래쪽의 관리 링크 순서로 배치한다.
+- **단계 항목:** 최소 높이 48px, 16px 600이다. 30px 원 안에 단계 번호를 표시하고, 원 사이는 4px 연결선으로 잇는다.
+- **States:** 남은 단계는 `rail-line` 테두리 원과 `rail-muted` 글자다. 완료한 단계는 `rail-route`로 채운 원과 `rail-route` 연결선이다. 현재 단계는 `rail-2` 바탕과 800 굵기이며, 원은 4px 흰 테두리, `accent` 채움, 35% `rail-route` 바깥 테두리를 사용한다. hover는 `rail-2` 바탕이고, 초점 표시는 `rail-route` 색이다.
+- **보조 목록:** 분석 도구와 관리 링크는 14px, 최소 높이 36px, 16px 선 아이콘(1.4 선 굵기)이다. 현재 링크는 `rail-2` 바탕과 700 굵기다.
+- **Mobile:** 1023px 이하에서는 가로 영역이 되고, 단계는 26px 원과 최소 44px 높이의 가로 목록이다. 연결선과 현재 단계의 바깥 테두리는 표시하지 않는다.
+
+### Context bar (기준 정보 막대)
+- 흰 바탕, 아래 1px 선, 기본 그림자, 화면 위쪽 고정이다. 왼쪽은 기준정보, 견적 방식, 가격 상태, 단가 조건, 통화, 실행 ID 항목이며, 각 항목은 12px 이름표 아래 14px 700 값을 두고 1px 세로선으로 나눈다. 실행 ID는 고정폭 13px 500이다. 오른쪽은 저장·공유·내보내기 버튼 묶음이다.
+
+### Page header
+- 화면 제목(28px 800)과 화면 설명 버튼을 한 줄에 둔다. 설명 버튼은 둥근 모양, 최소 높이 30px, 13px 600이며, 연 상태는 `accent-weak` 바탕이다. 연 설명은 제목 아래 72ch 이하 한 단으로 표시한다.
+
+### Conclusion panel (결론 패널)
+- **Style:** 남색 바탕, 10px 모서리, 28px 32px 30px 여백, 주요 판 그림자다. 720px 이하에서는 여백을 20px로 줄인다.
+- **내용:** 위에서부터 결론 상태 표지, 결론 문장, 업무별 선택 2열 목록, 조건 목록을 둔다. 업무별 선택 목록은 위아래 1px 선 사이에 업무 이름(13px 600)과 배포 방식(18px 800)을 둔다.
+- **결론 상태 표지:** 둥근 표지, 13px 700이다. 확정 결론은 `accent-weak` 바탕, 조건부 결론은 투명 바탕과 경고 글자색 테두리, 비교 전용은 `surface-2` 바탕이다. 이 표지는 데이터 상태를 표시하며, 장식용 소제목이 아니다.
+
+### Cards / Containers
+- **Corner Style:** 10px.
+- **Background:** 흰 판(`surface`).
+- **Shadow Strategy:** 기본 판 그림자.
+- **Border:** 1px `line`.
+- **Internal Padding:** 18px 20px, 내부 요소 간격 8px.
+- **제목:** 18px 800 제목 앞에 10px `accent` 채운 점을 둔다. 채운 점은 제목 표시에만 사용하고, 빈 고리는 사용하지 않는다.
+- **하위 구획:** 위 1px 선과 10px 위 여백으로 구분한다.
+
+### KPI strip (핵심 지표 영역)
+- 12열 격자의 판 하나이며, 칸은 3·2·2·2·3열이고 1px 선으로 나눈다. 칸은 13px 700 이름, 28px 800 금액, 13px 설명, 행동 버튼 순서로 쌓는다.
+- 첫 칸(필요 예산)은 `accent-weak` 바탕, `accent-ink` 글자, 36px 금액으로 강조한다. 산정하지 못한 칸(예를 들어 예산 미입력)은 22px 700 `muted` 문구와 빗금 바탕을 사용한다. 증감은 `good-ink`와 `crit-ink`에 부호와 문구를 함께 표시한다.
+- 행동 버튼은 1px `accent` 테두리, 흰 바탕, 6px 모서리, 최소 높이 30px(720px 이하 44px)이다.
+
+### Evidence button (근거 버튼)
+- 각 금액 옆에 두는 주 행동이다. 1px `line-strong` 테두리, 흰 바탕, `ink-2` 글자, 13px, 6px 모서리이며, hover에서 테두리와 글자가 강조색으로 바뀐다. 720px 이하에서는 최소 44×44px이다.
+
+### Inputs / Fields
+- **Style:** 1px `line-strong` 테두리, 흰 바탕, 6px 모서리, 13px 표 숫자다. 칸보다 긴 값은 말줄임표로 표시한다.
+- **Select:** 브라우저 기본 표시 대신 `muted` 색 1.6px 선의 펼침 표시(`--select-chevron`)를 오른쪽 10px에 둔다. 체크박스와 라디오는 `accent-color: accent`다.
+- **사용자 입력:** 사용자가 입력한 칸은 `accent` 테두리와 `accent-weak` 바탕이다. 저장한 기준값과 다른 칸은 변경 값 고리(`--changed-ring`: 2px `surface` 간격과 2px `accent` 고리)를 추가하고, 칸 아래에 기준값과 되돌리기 버튼을 표시한다. 신규 초안의 빈 칸에는 고리를 표시하지 않는다.
+- **Focus:** 3px `accent` 외곽선과 2px 간격이다. 변경 값 고리가 있는 칸은 외곽선 간격을 5px로 늘려 두 표시가 겹치지 않게 한다.
+- **Error:** `aria-invalid` 칸은 `crit` 테두리를 사용하고, 오류 문구를 입력과 연결한다.
+
+### Status icon (상태 기호)
+- 16×16 SVG 5종(확인 필요 삼각형, 미산정 원 안 물음표, 적용 불가 원 안 가로선, 충족 체크, 불충족 X)이다. 선 굵기 1.75, 둥근 끝, 글자 높이(1em)이며, 색은 글자색을 따른다. 기호 옆 문구가 같은 뜻을 전달하므로 보조 기술에는 숨긴다.
+- 색 원 위에 흰 기호를 그릴 때는 같은 모양의 `--icon-ok-on`, `--icon-warn-on`, `--icon-fail-on`을 사용한다.
+
+### Comparison cell states (비교 칸 상태)
+- 선택한 칸은 2px `accent` 테두리, `accent-weak` 바탕, '선택함' 문구다. 미산정 칸은 점선 테두리, 빗금, '미산정' 문구다. 조건 불충족 칸은 `surface-2` 바탕, 빗금, `muted` 글자, 사유 문구다. 우위를 잃은 칸은 점선 테두리와 '우위 아님' 문구다.
+
+### Ledger sections (근거 구역)
+- 차트, 가정별 범위, 기간별 표, 확인이 필요한 가정은 카드 없이 회청색 바탕에 둔다. 각 구역은 2px `ink` 윗선, 18px 위 여백, 18px 800 제목을 사용한다. 표는 10px 12px 칸 여백, 1px `line` 행 구분선, 13px 700 `muted` 머리를 사용하고, 금액 열은 오른쪽 정렬이다.
+- 막대와 범위의 길이는 금액 비율과 일치해야 한다.
+
+### Next step link (다음 단계 링크)
+- 각 단계 화면의 끝에 1px 윗선을 두고 오른쪽에 배치한다. 남색 바탕, 10px 모서리, 최소 폭 240px, 12px 20px 14px 여백, 기본 판 그림자다. 13px 700 `rail-muted` 안내 문구 아래에 30px 번호 원(3px `rail-route` 테두리)과 18px 800 단계 이름을 둔다. hover는 `rail-2` 바탕이고, 720px 이하에서는 전체 폭이다.
+
+### Motion and press
+- 누를 수 있는 버튼은 160ms(`--duration-press`) 동안 `scale(0.97)`로 줄어들고, 다음 단계 링크는 `scale(0.98)`을 사용한다. 곡선은 `cubic-bezier(0.23, 1, 0.32, 1)`(`--ease-out`)이다.
+- 색과 테두리 변화는 160ms다. 금액 숫자에는 애니메이션을 적용하지 않는다.
+- `prefers-reduced-motion: reduce`에서는 모든 전환과 애니메이션을 끈다.
+
+### 기능 변경 방향 (2026-10-01 설계)
 
 | 기존 구성 요소                       | 변경 방향                                                           |
 | ------------------------------------ | ------------------------------------------------------------------- |
@@ -110,7 +471,29 @@ Tradeoffs: 신규 사용자는 입력을 먼저 확인하고, 숙련 사용자�
 | BudgetActuals                        | 자료·기간·매핑의 준비 상태와 권한에 맞는 행동을 표시한다.           |
 | SideDrawer                           | 금액·조건·출처·버전·적용 범위의 근거 패널로 재사용한다.             |
 
-새 디자인 시스템과 범용 워크플로 엔진을 만들지 않는다. 신규 빈 초안, 선택안 검토와 공통 문맥 등 기존 조합으로 부족한 부분만 추가한다. 화면 상태는 presentation에 두고, 금액 계산과 승인 규칙은 기존 계층에 둔다.
+범용 워크플로 엔진을 만들지 않는다. 신규 빈 초안, 선택안 검토와 공통 문맥 등 기존 조합으로 부족한 부분만 추가한다. 화면 상태는 presentation에 두고, 금액 계산과 승인 규칙은 기존 계층에 둔다. 새 화면은 위의 공통 구성 요소와 토큰을 사용해야 한다.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** 카드와 금액 열을 12열 격자에 맞춘다. 예를 들어 첫 행은 7/5, 핵심 지표 영역은 3·2·2·2·3이다.
+- **Do** 결론, 핵심 지표, 추천 조합 아래의 근거 영역은 카드 없이 2px `ink` 윗선 구역으로 표시한다.
+- **Do** 카드·구역 제목은 18px 800과 10px `accent` 채운 점으로 표시한다.
+- **Do** 산정하지 못한 값과 조건 충돌은 문구와 빗금(`--hatch`)을 함께 사용한다.
+- **Do** 저장한 기준값과 다른 입력은 `--changed-ring`으로 표시하고, 기준값과 되돌리기 버튼을 함께 표시한다.
+- **Do** 상태는 `StatusIcon`의 SVG 기호, 색, 문구를 함께 사용한다.
+- **Do** 각 단계 화면의 끝에 다음 단계 링크를 둔다.
+- **Do** 모바일(720px 이하)에서 누를 수 있는 요소는 44px 이상으로 둔다.
+
+### Don't:
+- **Don't** 같은 무게의 흰 카드를 반복해서 나열해 결론과 근거의 위계를 없애지 않는다.
+- **Don't** 단계 표시 원과 연결선을 왼쪽 메뉴와 다음 단계 링크 밖의 장식으로 사용하지 않는다.
+- **Don't** 빈 고리를 제목 표시로 사용하지 않는다. 빈 고리는 현재 단계 원과 변경 값 표시에만 사용한다.
+- **Don't** ▲, !, ? 같은 유니코드 문자를 상태 기호로 사용하지 않는다.
+- **Don't** 그래프 계열색을 선택 강조로 사용하지 않는다. 선택 강조는 `accent` 하나다.
+- **Don't** 금액과 수량에 고정폭 글꼴을 사용하지 않는다.
+- **Don't** 금액 숫자에 증가 애니메이션을 적용하지 않는다.
+- **Don't** 장식 이미지와 공급업체 로고를 추가하지 않는다.
 
 ## Accessibility
 
@@ -120,16 +503,7 @@ Tradeoffs: 신규 사용자는 입력을 먼저 확인하고, 숙련 사용자�
 - Screen-reader semantics: 표 제목·헤더·행 이름을 제공한다. 최신 계산의 완료·실패를 알리고, 필드 오류를 입력과 연결한다.
 - Reduced motion and sensory considerations: 기존 reduced-motion 규칙을 유지한다. 주요 정보와 행동을 hover 없이 제공한다.
 - 비교표와 그래프: 고정 영역이 입력·포커스·오류를 가리지 않게 하며, 그래프의 판단 정보를 표 또는 문장으로도 제공한다.
-
-## Responsive behavior
-
-- Supported devices: 데스크톱 작성·검토를 우선하고, 모바일에서 결과 확인과 기본 입력·행동을 제공한다.
-- 검증 해상도: 1920×1080, 2560×1440, 1440×900, 1536×864, 390×844다.
-- 1440px 이상: 비교 본문과 요약 영역을 함께 표시할 수 있다. 고정 영역은 문맥 막대의 실제 높이를 반영한다.
-- 1024~1439px: 요약을 상단 접이식 영역 또는 본문 뒤에 배치해 비교 열의 읽기 폭을 확보한다.
-- 1024px 미만: 업무 영역과 현재 단계가 먼저 보이게 한다. 전체 기술 메뉴를 여러 줄로 나열하지 않는다.
-- 390px: 입력은 세로로 배열한다. 불가피한 가로 스크롤은 해당 표 안에만 두고, 주 행동과 상태는 가로 스크롤 없이 확인한다.
-- 인쇄: 임원 요약은 A4 1쪽을 검증하고, 생략한 상세 근거는 전체 보고서로 연결한다. 중요한 미확인 조건을 공간 때문에 삭제하지 않는다.
+- 시각 표시: 초점 표시는 3px `accent` 외곽선이며, 남색 메뉴 안에서는 `rail-route` 색을 사용한다. 본문 바로가기는 초점을 받을 때만 표시한다(WCAG 2.4.1). 상태 기호는 보조 기술에 숨기고, 옆 문구가 같은 뜻을 전달한다.
 
 ## Interaction states
 
@@ -141,6 +515,7 @@ Tradeoffs: 신규 사용자는 입력을 먼저 확인하고, 숙련 사용자�
 - 모델 자료: 신규 발견·등록 검토·발행, 가격·성능 준비 상태, 공급 경로의 제공·종료 상태를 구분한다. 신규 모델, 점수 없음, 가격 없음, 매핑 보류와 자료 갱신 실패를 같은 상태로 합치지 않는다.
 - Slow network: 늦게 도착한 이전 계산이 최신 결과를 덮어쓰지 않게 한다. 서버 쓰기는 기존 멱등·충돌 처리를 유지한다.
 - 상태 상세: [상세 설계](docs/design/DESIGN_decision-workflow.md)의 상태·행동 계약을 따른다.
+- 시각 표시: 위 상태는 Components 절의 표시를 사용한다. 예를 들어 미산정·적용 불가는 빗금과 상태 기호, 변경한 입력은 변경 값 고리, 선택은 2px `accent` 테두리, 비활성 비교 칸은 `surface-2` 바탕과 `muted` 글자를 사용한다. hover 효과는 `(hover: hover) and (pointer: fine)` 환경에만 적용한다.
 
 ## Content voice
 
@@ -153,7 +528,7 @@ Tradeoffs: 신규 사용자는 입력을 먼저 확인하고, 숙련 사용자�
 
 ## Implementation constraints
 
-- Framework/styling system: 현재 Next.js 16·React·CSS Modules·ECharts를 유지한다. 새 패키지를 선행 조건으로 두지 않는다.
+- Framework/styling system: 현재 Next.js 16·React·CSS Modules·ECharts를 유지한다. 새 패키지를 선행 조건으로 두지 않는다. 글꼴은 `next/font/local`로 저장소의 Pretendard Variable(v1.3.9)을 제공한다.
 - Architecture: 도메인은 외부 패키지를 가져오지 않고 애플리케이션은 포트에 의존한다. DB 패키지는 기존 DB 경계에 둔다.
 - Calculation: 기존 순수 계산 엔진을 재사용한다. 개별 모델 선택과 채택한 개선안은 같은 계산 경로로 요약·보고·승인에 반영한다.
 - Data: 무료 외부 자료와 사내 입력을 사용한다. AA를 상용 재배포 조건 때문에 제외하지 않으며, 무료 제공 범위 밖의 자료를 필수 입력으로 두지 않는다.
@@ -170,8 +545,10 @@ Tradeoffs: 신규 사용자는 입력을 먼저 확인하고, 숙련 사용자�
 - [ ] 사용자 검토: 신규 검토에서 전사·업무 단위를 동등하게 제시하는 초안이 적합한지 확인한다.
 - [ ] 구현 전 확인: 무료 자료에서 개별 모델·공급업체·지역·요금 조건을 연결할 수 있는 범위를 표본으로 확인한다. 없는 가격을 임의 값으로 채우지 않는다.
 - [ ] 사용자 검증: 최초 기준안 작성, 변경 설명, 승인 대상 확인의 실제 소요 시간과 혼동 지점을 측정한다.
+- [ ] 화면 검토: 디자인 개편 마감 검토는 캡처한 6개 화면만 확인했다. 나머지 23개 화면이 이 문서의 시각 체계와 일치하는지 확인한다.
 
 ## Change record
 
 - 2026-10-01: 내부용·무료 데이터 조건을 반영했다. 현재 구현을 기준으로 페르소나, 메뉴 6개, 상태·계산 일치, 컴포넌트, 접근성·호환성 기준을 갱신했다. 상세 설계는 제안이며 제품 구현은 별도 작업이다.
 - 2026-10-01 후속: 고정 모델 목록과 성능·발행 연결의 누락을 확인했다. 무료 출처의 신규 모델을 실증하고, 모델 최신화를 선행 범위 R00으로 추가했다. 후보 탐색과 고정 견적의 분리, 자료별 최신성, 지속 갱신과 호환성 기준을 상세 설계 19절에 기록했다.
+- 2026-10-05: 디자인 개편(디자인 1~5단계)의 구현 코드를 기준으로 시각 체계를 기록했다. 기존 Visual language 절을 Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components, Do's and Don'ts 절로 교체했고, 토큰을 문서 앞부분과 `.impeccable/design.json`에 기록했다. 또한 Responsive behavior 절의 내용은 Layout 절로 옮겼으며, 제품·페르소나·정보 구조·접근성·문구·의사결정 흐름의 내용은 유지했다.

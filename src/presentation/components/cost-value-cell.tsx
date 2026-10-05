@@ -8,12 +8,14 @@ import {
   reasonText,
 } from '@/presentation/view-models/format'
 import styles from './cost-value-cell.module.css'
+import { StatusIcon, type StatusIconKind } from './status-icon'
 
-/** 상태마다 색 외에 다른 기호를 함께 표시한다. */
-const STATUS_ICONS: Readonly<Record<CostValueDto['status'], string>> = {
-  calculated: '$',
-  unknown: '?',
-  not_applicable: '–',
+/** 산정하지 못한 상태마다 색 외에 다른 기호를 함께 표시한다. 산정한 값은 금액 자체가 표시이므로 기호를 두지 않는다. */
+const STATUS_ICONS: Readonly<
+  Record<Exclude<CostValueDto['status'], 'calculated'>, StatusIconKind>
+> = {
+  unknown: 'unknown',
+  not_applicable: 'na',
 }
 
 interface CostValueCellProps {
@@ -26,11 +28,6 @@ interface CostValueCellProps {
 
 /** 비용 값을 상태에 맞게 표시한다. 미산정과 적용 불가는 금액 없이 사유와 함께 표시한다. */
 export function CostValueCell({ cost, compact = false, signed = false }: CostValueCellProps) {
-  const icon = (
-    <span className={styles.icon} data-icon aria-hidden="true">
-      {STATUS_ICONS[cost.status]}
-    </span>
-  )
   if (cost.status === 'calculated') {
     return (
       <span className={styles.value} data-status={cost.status}>
@@ -38,6 +35,11 @@ export function CostValueCell({ cost, compact = false, signed = false }: CostVal
       </span>
     )
   }
+  const icon = (
+    <span className={styles.icon} data-icon={STATUS_ICONS[cost.status]} aria-hidden="true">
+      <StatusIcon kind={STATUS_ICONS[cost.status]} />
+    </span>
+  )
   const reason = reasonText(cost)
   const partial = cost.status === 'unknown' ? cost.knownPartial : undefined
   return (

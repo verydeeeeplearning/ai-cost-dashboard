@@ -5,8 +5,11 @@ import { CostValueCell, MoneyAmount } from '@/presentation/components/cost-value
 
 const usd = (amount: string) => ({ amount, currency: 'USD' })
 
+/** 상태 기호의 종류다. 기호는 글자가 아니라 SVG 그림이므로, 종류는 data-icon 값으로 확인한다. */
 function iconOf(container: HTMLElement): string | null | undefined {
-  return container.querySelector('[data-icon]')?.textContent
+  const icon = container.querySelector('[data-icon]')
+  if (icon !== null) expect(icon.querySelector('svg')).not.toBeNull()
+  return icon?.getAttribute('data-icon')
 }
 
 describe('CostValueCell', () => {

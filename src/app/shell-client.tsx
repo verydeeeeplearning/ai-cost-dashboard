@@ -8,7 +8,7 @@ import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { OrganizationFxDto } from '@/application/platform/dtos/exchange-rates'
 import { PlatformApiClient } from '@/infrastructure/api-client/platform-api-client'
 import { ContextBar, type ContextBarServices } from '@/presentation/components/context-bar'
-import { NavRail } from '@/presentation/components/nav-rail'
+import { NavRail, NextStepLink } from '@/presentation/components/nav-rail'
 import type { ScenarioLibraryServices } from '@/presentation/components/scenario-library'
 import { useScenarioStore } from '@/presentation/state/scenario-store'
 import { buildShareUrl, container, screenQuery, currentOrganizationId } from './app-services'
@@ -80,7 +80,8 @@ const ManagementNavRail = dynamic(
 )
 
 /** 이동 막대의 링크에 현재 시나리오와 보기 상태를 붙인다. */
-export function NavRailClient({ authEnabled = false }: { readonly authEnabled?: boolean }) {
+/** 이동 링크가 함께 쓰는 현재 경로, 시나리오 문맥을 붙인 주소, 현재 프로젝트다. */
+function useRouteContext() {
   const pathname = usePathname()
   const { state } = useScenarioStore()
   const query = useMemo(() => (state.status === 'ready' ? screenQuery(state) : ''), [state])
@@ -90,6 +91,11 @@ export function NavRailClient({ authEnabled = false }: { readonly authEnabled?: 
     (pathname === '/projects' || state.status !== 'ready'
       ? undefined
       : state.savedRevision?.projectId)
+  return { pathname, hrefFor, projectId }
+}
+
+export function NavRailClient({ authEnabled = false }: { readonly authEnabled?: boolean }) {
+  const { pathname, hrefFor, projectId } = useRouteContext()
   return authEnabled ? (
     <ManagementNavRail
       currentPath={pathname}
@@ -109,6 +115,18 @@ export function NavRailClient({ authEnabled = false }: { readonly authEnabled?: 
         currentOrganizationId: null,
         onSelectOrganization: () => undefined,
       }}
+    />
+  )
+}
+
+/** 검토 흐름 단계 화면의 끝에 다음 단계 링크를 표시한다. */
+export function NextStepClient() {
+  const { pathname, hrefFor, projectId } = useRouteContext()
+  return (
+    <NextStepLink
+      currentPath={pathname}
+      hrefFor={hrefFor}
+      {...(projectId === undefined ? {} : { projectId })}
     />
   )
 }

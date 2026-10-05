@@ -53,11 +53,23 @@ export function AssumptionList({
                 {assumptions.map((assumption) => (
                   <tr key={assumption.assumptionId}>
                     <th scope="row">{assumption.label}</th>
-                    <td className={styles.note}>{assumption.note}</td>
-                    <td className={styles.number}>{costText(assumption.low.total)}</td>
-                    <td className={styles.number}>{costText(assumption.high.total)}</td>
-                    <td className={styles.number}>{costText(assumption.swing)}</td>
-                    <td data-changes={assumption.changesDecision} className={styles.decision}>
+                    <td className={styles.note} data-label={copy.noteColumn}>
+                      {assumption.note}
+                    </td>
+                    <td className={styles.number} data-label={copy.lowColumn}>
+                      {costText(assumption.low.total)}
+                    </td>
+                    <td className={styles.number} data-label={copy.highColumn}>
+                      {costText(assumption.high.total)}
+                    </td>
+                    <td className={styles.number} data-label={copy.swingColumn}>
+                      {costText(assumption.swing)}
+                    </td>
+                    <td
+                      data-changes={assumption.changesDecision}
+                      className={styles.decision}
+                      data-label={copy.decisionColumn}
+                    >
                       {copy.decisions[assumptionDecisionOf(assumption)]}
                     </td>
                   </tr>

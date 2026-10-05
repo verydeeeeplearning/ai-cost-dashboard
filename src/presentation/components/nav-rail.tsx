@@ -213,6 +213,53 @@ export function NavRail({
 
 type StationState = 'done' | 'current' | 'next'
 
+/** 단계의 이동 주소다. 실적·변경 단계는 현재 프로젝트가 있으면 그 프로젝트의 실적 화면으로 연결한다. */
+function stationHref(
+  route: (typeof WORKFLOW_ROUTES)[number],
+  hrefFor: (path: string) => string,
+  projectId: string | undefined,
+): string {
+  if (route.path !== '/projects') return hrefFor(route.path)
+  return projectId === undefined
+    ? '/projects'
+    : `/projects/${encodeURIComponent(projectId)}/actuals`
+}
+
+/**
+ * 검토 흐름 단계 화면의 끝에 두는 다음 단계 링크다. 왼쪽 메뉴와 같은 단계 번호와 이름을 표시하며, 마지막 단계와
+ * 검토 흐름 밖의 화면(분석 도구, 관리)에서는 표시하지 않는다.
+ */
+export function NextStepLink({
+  currentPath,
+  hrefFor,
+  projectId,
+}: {
+  readonly currentPath: string
+  readonly hrefFor: (path: string) => string
+  readonly projectId?: string
+}) {
+  const currentIndex = WORKFLOW_ROUTES.findIndex((route) => routeMatches(route, currentPath))
+  const next = currentIndex < 0 ? undefined : WORKFLOW_ROUTES[currentIndex + 1]
+  if (next === undefined) return null
+  return (
+    <nav aria-label="다음 단계" className={styles.nextStep}>
+      <Link
+        className={styles.nextLink}
+        href={stationHref(next, hrefFor, projectId)}
+        aria-label={`다음 단계: ${next.label}`}
+      >
+        <span className={styles.nextCaption}>다음 단계</span>
+        <span className={styles.nextName}>
+          <span className={styles.nextMarker} aria-hidden="true">
+            {currentIndex + 2}
+          </span>
+          {next.label}
+        </span>
+      </Link>
+    </nav>
+  )
+}
+
 /** 경로가 검토 흐름 단계에 속하는지 판단한다. 하위 경로(계산 실행, 프로젝트 상세)도 같은 단계로 본다. */
 function routeMatches(route: (typeof WORKFLOW_ROUTES)[number], currentPath: string): boolean {
   return route.paths.some(
@@ -224,7 +271,7 @@ function routeMatches(route: (typeof WORKFLOW_ROUTES)[number], currentPath: stri
 }
 
 /**
- * 6단계 검토 흐름을 세로 노선으로 표시한다. 현재 단계는 aria-current와 큰 역 표시로 알리고, 앞 단계는 지나온 단계,
+ * 6단계 검토 흐름을 세로 단계 목록으로 표시한다. 현재 단계는 aria-current와 큰 번호 표시로 알리고, 앞 단계는 완료한 단계,
  * 뒤 단계는 남은 단계로 구분한다. 단계 번호는 보조 기술에 숨기므로 링크 이름은 메뉴 이름과 같다.
  */
 function WorkflowRoute({
@@ -249,13 +296,7 @@ function WorkflowRoute({
               <Link
                 className={styles.station}
                 data-state={state}
-                href={
-                  route.path === '/projects'
-                    ? projectId === undefined
-                      ? '/projects'
-                      : `/projects/${encodeURIComponent(projectId)}/actuals`
-                    : hrefFor(route.path)
-                }
+                href={stationHref(route, hrefFor, projectId)}
                 aria-current={state === 'current' ? 'page' : undefined}
               >
                 <span className={styles.marker} aria-hidden="true">

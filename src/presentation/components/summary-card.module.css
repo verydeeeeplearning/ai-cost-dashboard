@@ -22,12 +22,28 @@
   line-height: 1.6;
 }
 
+/*
+ * 판과 구역의 제목이다. 강조색(--accent) 점을 앞에 두고, 입력 이름(14px)보다 한 단계 큰 18px로
+ * 표시해 제목과 입력 이름을 구분한다.
+ */
 .label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
-  font-size: var(--text-md);
+  font-size: var(--text-lg);
   color: var(--ink);
   font-weight: 800;
-  letter-spacing: -0.005em;
+  letter-spacing: -0.01em;
+}
+
+.label::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .card .value {

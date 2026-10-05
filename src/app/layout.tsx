@@ -7,7 +7,7 @@ import { AppShell } from '@/presentation/components/app-shell'
 import { COPY } from '@/presentation/copy'
 import '@/presentation/styles/tokens.css'
 import { ScenarioStoreClient } from './scenario-store-client'
-import { ContextBarClient, NavRailClient } from './shell-client'
+import { ContextBarClient, NavRailClient, NextStepClient } from './shell-client'
 
 /** 화면 글꼴이다. 공식 배포본(orioncactus/pretendard v1.3.9)을 저장소에 포함해 같은 출처에서 제공한다. */
 const pretendard = localFont({
@@ -31,6 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <AppShell
         nav={<NavRailClient authEnabled={authEnabled} />}
         bar={<ContextBarClient authEnabled={authEnabled} />}
+        next={<NextStepClient />}
       >
         {children}
       </AppShell>

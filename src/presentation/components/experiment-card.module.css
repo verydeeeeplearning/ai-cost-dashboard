@@ -21,10 +21,32 @@
   min-width: 0;
 }
 
+/*
+ * 실험 켜기 확인란을 감싸는 누르는 영역이다. 확인란 주변을 눌러도 확인란이 바뀌며, 휴대폰 너비에서는 44px로 넓힌다.
+ * 바깥 여백을 음수로 두어 머리 줄의 배치는 바꾸지 않는다.
+ */
+.toggleTarget {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  margin: -4px;
+  cursor: pointer;
+}
+
+@media (max-width: 720px) {
+  .toggleTarget {
+    width: 44px;
+    height: 44px;
+    margin: -10px;
+  }
+}
+
 .toggle {
   flex: none;
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
   margin: 0;
   accent-color: var(--accent);
   cursor: pointer;
