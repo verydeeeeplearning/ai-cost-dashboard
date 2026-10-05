@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { ReviewHome } from '@/presentation/components/review-home'
 
@@ -30,5 +30,25 @@ describe('검토 홈의 시작 전 상태', () => {
     )
     fireEvent.click(screen.getByRole('button', { name: '새 검토 시작' }))
     expect(await screen.findByRole('alert')).toHaveTextContent('현재 입력을 유지한다')
+  })
+  it('시작 화면은 검토 순서 3단계와 시작·재검토·승인 검토·예시 진입을 한 영역에 모은다', () => {
+    // Arrange
+    render(<ReviewHome hasDraft={false} onStartNew={vi.fn(async () => {})} />)
+
+    // Act
+    const start = screen.getByTestId('review-start')
+
+    // Assert
+    const steps = within(start).getByRole('list', { name: '검토 순서' })
+    expect(within(steps).getAllByRole('listitem')).toHaveLength(3)
+    expect(within(start).getByRole('button', { name: '새 검토 시작' })).toBeEnabled()
+    expect(within(start).getByRole('link', { name: '기존안 재검토' })).toHaveAttribute(
+      'href',
+      '/projects',
+    )
+    expect(within(start).getByRole('link', { name: '예시 보기' })).toHaveAttribute(
+      'href',
+      '/?example=1',
+    )
   })
 })

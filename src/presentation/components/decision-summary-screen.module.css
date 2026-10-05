@@ -20,24 +20,53 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding-bottom: 6px;
 }
 
 .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
   font: inherit;
-  font-size: 13px;
-  padding: 5px 12px;
-  border-radius: 8px;
+  font-size: var(--text-md);
+  font-weight: 600;
+  padding: 5px 14px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink);
   text-decoration: none;
 }
 
-/* 결론 칸 안에서 결론 카드와 결론 표시 조건 점검을 나란히 둔다. 발표 보기는 결론만 보여준다. */
-.answer {
+/*
+ * 첫 행이다. 왼쪽 7열은 결론 판, 오른쪽 5열은 결론이 달라지는 조건과 비교 조건 점검이다. 결론 판은 왼쪽 메뉴와 같은 남색
+ * 안내판으로 표시하고, 판 안에서는 글자 색 토큰을 안내판용 값으로 바꿔 결론 카드의 색을 맞춘다.
+ */
+.lead {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--grid-gap);
+  align-items: stretch;
+}
+
+.conclusion {
+  --ink: var(--on-rail);
+  --ink-2: var(--rail-muted);
+  --warn-ink: var(--rail-warn);
+  --surface-2: var(--rail-2);
+  --line-strong: var(--rail-line);
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  padding: 28px 32px 30px;
+  border-radius: var(--card-radius);
+  background: var(--rail);
+  color: var(--on-rail);
+  box-shadow: var(--shadow-2);
+}
+
+.conditions {
+  display: grid;
+  grid-template-rows: auto 1fr;
   gap: var(--grid-gap);
   min-width: 0;
 }
@@ -57,21 +86,30 @@
 .periods {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
+  font-size: var(--text-md);
 }
 
 .periods th,
 .periods td {
-  padding: 7px 10px;
+  padding: 10px 12px;
   border-bottom: 1px solid var(--line);
-  text-align: left;
+  text-align: right;
   white-space: nowrap;
 }
 
+.periods th:first-child {
+  text-align: left;
+}
+
 .periods thead th {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: var(--text-sm);
+  font-weight: 700;
   color: var(--muted);
+  border-bottom-color: var(--line-strong);
+}
+
+.periods tbody tr:last-child > * {
+  border-bottom: 0;
 }
 
 .srOnly {
@@ -83,8 +121,14 @@
   white-space: nowrap;
 }
 
-@media (max-width: 860px) {
-  .answer {
+@media (max-width: 1279px) {
+  .lead {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .conclusion {
+    padding: 20px;
   }
 }

@@ -194,6 +194,38 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
       {summary.exampleOrganization ? (
         <ExampleNotice {...(props.editHref === undefined ? {} : { editHref: props.editHref })} />
       ) : null}
+      {toolbar}
+      <div className={styles.lead}>
+        <section
+          aria-label={COPY.summaryPage.answerLabel}
+          className={styles.conclusion}
+          data-testid="decision-conclusion"
+        >
+          {statement === undefined ? null : (
+            <DecisionCard statement={statement} context={context} />
+          )}
+        </section>
+        <div className={styles.conditions} data-testid="decision-conditions">
+          {statement === undefined ? null : (
+            <ComparabilityChecklist
+              comparability={summary.comparability}
+              statement={statement}
+              workloadsWithoutQualityCondition={summary.workloadsWithoutQualityCondition}
+              workloads={overview.workloads}
+              options={overview.options}
+              record={summary.record}
+            />
+          )}
+          <TippingPointCard
+            {...(summary.tippingPoint === undefined ? {} : { tippingPoint: summary.tippingPoint })}
+            {...(summary.hardwareTippingPoints === undefined
+              ? {}
+              : { hardware: summary.hardwareTippingPoints })}
+            optionName={context.optionName}
+            periodLabel={periodLabel}
+          />
+        </div>
+      </div>
       <KpiStrip
         summary={summary}
         rangeLabel={span}
@@ -210,34 +242,6 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
           onCancel={() => setEditingBudget(false)}
         />
       ) : null}
-      {toolbar}
-      <DashboardRow columns={[3, 1]}>
-        <section aria-label={COPY.summaryPage.answerLabel} className={styles.answer}>
-          {statement === undefined ? null : (
-            <>
-              <Panel>
-                <DecisionCard statement={statement} context={context} />
-              </Panel>
-              <ComparabilityChecklist
-                comparability={summary.comparability}
-                statement={statement}
-                workloadsWithoutQualityCondition={summary.workloadsWithoutQualityCondition}
-                workloads={overview.workloads}
-                options={overview.options}
-                record={summary.record}
-              />
-            </>
-          )}
-        </section>
-        <TippingPointCard
-          {...(summary.tippingPoint === undefined ? {} : { tippingPoint: summary.tippingPoint })}
-          {...(summary.hardwareTippingPoints === undefined
-            ? {}
-            : { hardware: summary.hardwareTippingPoints })}
-          optionName={context.optionName}
-          periodLabel={periodLabel}
-        />
-      </DashboardRow>
       <DashboardRow columns={[1, 1]}>
         <RecommendedMixPanel
           recommendedMix={summary.recommendedMix}

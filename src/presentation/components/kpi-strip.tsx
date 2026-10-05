@@ -52,9 +52,15 @@ export function KpiStrip({
   const { savings, kpis } = summary
   const variance = kpis.budgetVariance
   return (
-    <section aria-label={copy.label} className={styles.strip} data-layout-row>
+    <section
+      aria-label={copy.label}
+      className={styles.strip}
+      data-layout-row
+      data-testid="decision-kpis"
+    >
       <KpiTile
         label={copy.requiredBudget}
+        emphasis
         value={<CostValueCell cost={summary.budget.cumulative} compact />}
         note={requiredBudgetNote(rangeLabel, summary)}
         actions={[evidence('selected', COPY.totalsEvidence.selectedButton)]}
@@ -124,13 +130,28 @@ export interface KpiTileProps {
   readonly note: string
   readonly actions: readonly ReactNode[]
   readonly tone?: Tone
+  /** 화면에서 가장 먼저 읽을 지표다(예: 필요 예산). 같은 띠의 다른 지표보다 크게 표시한다. */
+  readonly emphasis?: boolean
 }
 
-export function KpiTile({ label, value, note, actions, tone = 'neutral' }: KpiTileProps) {
+export function KpiTile({
+  label,
+  value,
+  note,
+  actions,
+  tone = 'neutral',
+  emphasis = false,
+}: KpiTileProps) {
   const labelId = useId()
   const visibleActions = actions.filter((action) => action !== null)
   return (
-    <div role="group" aria-labelledby={labelId} className={styles.tile} data-tone={tone}>
+    <div
+      role="group"
+      aria-labelledby={labelId}
+      className={styles.tile}
+      data-tone={tone}
+      data-emphasis={emphasis || undefined}
+    >
       <p id={labelId} className={styles.label}>
         {label}
       </p>

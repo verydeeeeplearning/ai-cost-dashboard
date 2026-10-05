@@ -27,7 +27,9 @@ export function DecisionCard({ statement, context }: DecisionCardProps) {
       {text.selection.length === 0 ? null : (
         <ul className={styles.selection} aria-label={COPY.summaryPage.selectionList}>
           {text.selection.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item}>
+              <SelectionItem text={item} />
+            </li>
           ))}
         </ul>
       )}
@@ -46,5 +48,17 @@ export function DecisionCard({ statement, context }: DecisionCardProps) {
         </ul>
       )}
     </article>
+  )
+}
+
+/** 업무별 선택 '업무: 배포 방식'을 업무 이름과 배포 방식으로 나눠 표시한다. 읽는 문장은 원문과 같다. */
+function SelectionItem({ text }: { readonly text: string }) {
+  const index = text.indexOf(': ')
+  if (index < 0) return <>{text}</>
+  return (
+    <>
+      <span className={styles.workload}>{text.slice(0, index + 1)}</span>{' '}
+      <strong className={styles.option}>{text.slice(index + 2)}</strong>
+    </>
   )
 }

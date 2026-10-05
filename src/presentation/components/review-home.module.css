@@ -1,30 +1,234 @@
+/*
+ * 새 검토의 시작 화면이다. 넓은 화면에서는 왼쪽 7열에 검토 순서와 새 검토 시작, 오른쪽 5열에 저장한 안 열기를 둔다.
+ * 검토 순서는 왼쪽 메뉴의 노선과 같은 역 표시로 그린다.
+ */
 .home {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--grid-gap);
+  align-items: start;
+}
+
+.start,
+.saved {
+  display: grid;
   gap: 18px;
+  padding: 28px 32px;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
 }
-.home h2 {
+
+.heading {
   margin: 0;
-  font-size: 18px;
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
-.home p {
+
+.lead {
+  margin: 0;
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--text-base);
 }
-.actions {
+
+/* 검토 순서는 가로 노선이다. 역 사이의 선은 각 단계의 위쪽 선분으로 그린다. */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  gap: 6px;
+  padding-right: 20px;
+}
+
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 34px;
+  right: 0;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line-strong);
+}
+
+.stepMarker {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent-ink);
+  font-size: var(--text-md);
+  font-weight: 800;
+}
+
+.step:first-child .stepMarker {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.stepName {
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.stepText {
+  color: var(--ink-2);
+  font-size: var(--text-md);
+  line-height: 1.55;
+}
+
+.primary {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 18px;
+  gap: 12px 20px;
 }
-.home a {
-  color: var(--accent-ink);
-}
-.actions button {
-  color: var(--ink);
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 8px;
-  padding: 8px 12px;
+
+.startButton {
+  min-height: 48px;
+  padding: 10px 26px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
   font: inherit;
+  font-size: var(--text-base);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.startButton:disabled {
+  background: var(--surface-3);
+  color: var(--muted);
+  cursor: progress;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .startButton:not(:disabled):hover {
+    background: var(--accent-ink);
+  }
+}
+
+.secondaryLink {
+  font-weight: 700;
+}
+
+.note {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-md);
+}
+
+.alert {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--crit-weak);
+  color: var(--crit-ink);
+  font-size: var(--text-md);
+  font-weight: 600;
+}
+
+.savedLinks {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.savedLinks li {
+  display: grid;
+  gap: 2px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.savedLinks li:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.savedLink {
+  width: fit-content;
+  font-size: var(--text-lg);
+  font-weight: 800;
+}
+
+.savedText {
+  color: var(--ink-2);
+  font-size: var(--text-md);
+}
+
+.example {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: var(--text-md);
+}
+
+.example a {
+  font-weight: 700;
+}
+
+@media (max-width: 1279px) {
+  .home {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .start,
+  .saved {
+    padding: 20px;
+  }
+
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .step {
+    grid-template-columns: 34px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    padding-right: 0;
+  }
+
+  .step:not(:last-child)::after {
+    content: none;
+  }
+
+  .stepMarker {
+    grid-row: 1 / span 2;
+  }
+
+  .startButton {
+    width: 100%;
+  }
+
+  .savedLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }

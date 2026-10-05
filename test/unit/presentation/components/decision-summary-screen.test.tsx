@@ -336,20 +336,29 @@ describe('DecisionSummaryScreen', () => {
     expect(screen.queryByRole('button', { name: /근거 보기$/ })).not.toBeInTheDocument()
   })
 
-  it('핵심 지표를 결론과 추천 조합보다 먼저 표시한다', async () => {
+  it('결론 판과 조건 판을 첫 행에, 핵심 지표를 그 아래에, 추천 조합을 다음에 표시한다', async () => {
     // Act
     await renderScreen()
 
     // Assert
-    const kpis = screen.getByRole('region', { name: '핵심 지표' })
-    const answer = screen.getByRole('region', { name: '결론' })
+    const conclusion = screen.getByTestId('decision-conclusion')
+    const conditions = screen.getByTestId('decision-conditions')
+    const kpis = screen.getByTestId('decision-kpis')
     const recommended = screen.getByRole('region', { name: '추천 조합' })
-    expect(kpis.compareDocumentPosition(answer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(within(conclusion).getByRole('heading', { level: 3 })).toHaveTextContent(
+      '업무별로 선택한 배포 방식 조합',
+    )
     expect(
-      answer.compareDocumentPosition(recommended) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy()
+      within(conditions).getByRole('list', { name: '선택 조합의 비교 조건' }),
+    ).toBeInTheDocument()
+    expect(within(conditions).getByText('결론이 달라지는 조건')).toBeInTheDocument()
+    expect(kpis).toBe(screen.getByRole('region', { name: '핵심 지표' }))
+    const following = (a: Element, b: Element) =>
+      Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
+    expect(following(conclusion, conditions)).toBe(true)
+    expect(following(conditions, kpis)).toBe(true)
+    expect(following(kpis, recommended)).toBe(true)
   })
-
   it('예산을 입력하면 예산을 포함한 시나리오로 바꾼다', async () => {
     // Arrange
     const user = userEvent.setup()

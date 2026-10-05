@@ -98,20 +98,20 @@
 ### 2단계: 검토 홈(시작 화면과 의사결정 요약)
 
 **Goal**: 시작 화면과 결론 우선 요약 화면을 구현한다.
-**Status**: Pending
+**Status**: Complete
 
 #### RED
 
-- [ ] 시험 2.1: 시작 화면(`review-start`)이 3단계 안내, 새 검토 시작, 기존안 재검토, 저장 결과 승인 검토, 예시 보기를 제공한다.
-- [ ] 시험 2.2: 요약 화면이 결론(`decision-conclusion`), 핵심 지표(`decision-kpis`), 조건(`decision-conditions`)을 이 순서로 표시한다.
+- [x] 시험 2.1: 시작 화면(`review-start`)이 3단계 안내, 새 검토 시작, 기존안 재검토, 저장 결과 승인 검토, 예시 보기를 제공한다.
+- [x] 시험 2.2: 요약 화면이 결론(`decision-conclusion`)과 조건(`decision-conditions`)을 첫 행에, 핵심 지표(`decision-kpis`)를 그 아래에 표시한다.
 
 #### GREEN
 
-- [ ] 작업 2.3: `review-home`, `decision-summary-screen`, `decision-card`, `kpi-strip`, `tipping-point-card`, `comparability-checklist`, `recommended-mix-panel`, 차트 2종을 새 배치로 바꾼다.
+- [x] 작업 2.3: `review-home`, `decision-summary-screen`, `decision-card`, `kpi-strip`, `tipping-point-card`, `comparability-checklist`, `recommended-mix-panel`, 차트 2종을 새 배치로 바꾼다.
 
 #### REFACTOR
 
-- [ ] 작업 2.4: 발표 보기와 검토 보기의 공통 배치를 정리한다.
+- [x] 작업 2.4: 발표 보기와 검토 보기의 공통 배치를 정리한다.
 
 ### 3단계: 업무·조건과 대안 비교
 
@@ -201,16 +201,18 @@
 ## Progress Tracking
 
 - 1단계: 100%
-- 2단계: 0%
+- 2단계: 100%
 - 3단계: 0%
 - 4단계: 0%
 - 5단계: 0%
 - 6단계: 0%
 
-전체: 17%
+전체: 33%
 
 ## Notes & Learnings
 
 - 2026-10-05: 저장소 용량 때문에 Design Autopilot의 폴더 복사 스냅숏 대신 git 커밋 기준점을 사용한다.
 - 2026-10-05: 1단계에서 노선 메뉴, 기준 안내판, 페이지 머리, 새 토큰, Pretendard 글꼴을 적용했다. 단위 시험 5,221건과 정적 검사가 통과했다. 개발 서버는 127.0.0.1의 개발 자원 요청을 차단하므로, 화면 캡처는 localhost 주소로 실행한다.
+- 2026-10-05: 2단계에서 기존 시험 '핵심 지표를 결론보다 먼저 표시한다'를 '결론·조건 판 다음에 핵심 지표'로 바꿨다. 사용자가 확인한 화면 구성(결론 문장과 핵심 금액 → 조건 → 근거)을 따른 변경이다. 필요 예산은 결론 판에 중복해 넣지 않고, 결론 판 바로 아래 지표 띠의 첫 칸을 강조해 표시한다.
+- 2026-10-05: 금액·수량 표시는 고정폭 글꼴 대신 본문 글꼴의 표 숫자(`--font-num`)를 사용한다. 고정폭 글꼴은 실행 ID와 출처 식별자에만 사용한다.
 - 2026-10-05: 이미지 생성 도구가 없어 Impeccable의 코드 우선 경로(code-led)로 구현한다.

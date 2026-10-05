@@ -1,49 +1,88 @@
+/* 결론 카드다. 결론 문장은 본문에서 가장 큰 글자이며, 업무별 선택과 조건은 문장 아래 목록으로 둔다. */
 .card {
   display: grid;
-  gap: 10px;
+  gap: 14px;
   align-content: start;
 }
 
 .status {
-  font-size: 13px;
-  border-radius: 6px;
-  padding: 2px 9px;
   width: fit-content;
+  padding: 3px 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 700;
   color: var(--accent-ink);
   background: var(--accent-weak);
 }
 
 .status[data-status='conditional'] {
   color: var(--warn-ink);
-  background: var(--surface-2);
-  border: 1px solid var(--warn);
+  background: transparent;
+  border-color: var(--warn-ink);
 }
 
 .status[data-status='comparison_only'] {
   color: var(--ink-2);
   background: var(--surface-2);
-  border: 1px solid var(--line-strong);
+  border-color: var(--line-strong);
 }
 
 .headline {
+  max-width: 34em;
   margin: 0;
-  font-size: clamp(18px, 2.2vw, 22px);
-  line-height: 1.5;
-  font-weight: 600;
+  font-size: clamp(22px, 1.6vw, 30px);
+  line-height: 1.4;
+  font-weight: 800;
+  letter-spacing: -0.015em;
   text-wrap: pretty;
 }
 
 .selection,
 .conditions,
 .reasons {
-  margin: 0;
-  padding-left: 18px;
   display: grid;
-  gap: 4px;
-  font-size: 14px;
+  gap: 6px;
+  margin: 0;
+  padding-left: 20px;
+  font-size: var(--text-base);
   color: var(--ink-2);
+}
+
+/* 업무별 선택은 2열 목록이다. 업무 이름을 작은 글자로, 배포 방식을 굵은 글자로 둔다. */
+.selection {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 28px;
+  margin: 6px 0;
+  padding: 16px 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  list-style: none;
+}
+
+.selection li {
+  display: grid;
+  gap: 2px;
+}
+
+.workload {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.option {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--ink);
 }
 
 .conditions {
   color: var(--warn-ink);
+}
+
+@media (max-width: 720px) {
+  .selection {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
