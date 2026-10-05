@@ -114,6 +114,6 @@ describe('summaryEvidence', () => {
     const result = summaryEvidence(summary, view, 'selected', labels)
 
     // Assert
-    expect(result.title).toBe(COPY.totalsEvidence.selectedTitle)
+    expect(result.title).toBe(COPY.totalsEvidence.selectedTitle())
   })
 })

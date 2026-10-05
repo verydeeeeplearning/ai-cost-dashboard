@@ -19,6 +19,8 @@ import {
   FakeSelfHostCandidateRepository,
 } from '../../../support/benchmarks'
 import { hardwareScenario } from '../../../support/hardware-options'
+import { formatMagnitude, formatMoney } from '@/presentation/view-models/format'
+import { recommendedBasisOf } from '@/presentation/view-models/summary-basis'
 
 function services(): SummaryServices {
   const dependencies = {
@@ -62,7 +64,7 @@ describe('DecisionSummaryScreen', () => {
 
     // Assert
     expect(screen.queryByRole('tablist')).not.toBeInTheDocument()
-    expect(headline()).toContain('업무별로 선택한 배포 방식 조합')
+    expect(headline()).toMatch(/^추천 조합의 /)
     const recommended = screen.getByRole('region', { name: '추천 조합' })
     expect(recommended).toHaveTextContent('$13.7K')
     expect(recommended).toHaveTextContent('선택 조합보다 $21.8K 절감')
@@ -76,7 +78,7 @@ describe('DecisionSummaryScreen', () => {
     expect(within(opportunities).getAllByRole('listitem')[1]).toHaveTextContent(
       '업무 analysis: GPU 임대 → API api-balanced$16.4K 절감',
     )
-    expect(screen.getByRole('list', { name: '선택 조합의 비교 조건' })).toBeInTheDocument()
+    expect(screen.getByRole('list', { name: '추천 조합의 비교 조건' })).toBeInTheDocument()
     expect(screen.getByText('결론이 달라지는 조건')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: '검토 보기' })).toHaveAttribute(
       'aria-pressed',
@@ -85,9 +87,12 @@ describe('DecisionSummaryScreen', () => {
     expect(onStateChange).toHaveBeenLastCalledWith({ viewMode: 'review' })
   })
 
-  it('결론 판에 추천 조합과의 관계를 한 줄로 표시하고, 결론과 필요 예산이 선택 조합 기준임을 밝힌다', async () => {
-    // Act
+  it('선택 조합 기준으로 보면, 결론 판에 추천 조합과의 관계를 한 줄로 표시하고, 결론과 필요 예산이 선택 조합 기준임을 밝힌다', async () => {
+    // Arrange
     await renderScreen()
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: '선택 조합 기준으로 보기' }))
 
     // Assert
     expect(screen.getByRole('region', { name: /^결론$/ })).toHaveTextContent(
@@ -196,11 +201,11 @@ describe('DecisionSummaryScreen', () => {
     await userEvent.click(screen.getByRole('button', { name: '발표 보기' }))
 
     // Assert
-    expect(screen.queryByRole('list', { name: '선택 조합의 비교 조건' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('list', { name: '추천 조합의 비교 조건' })).not.toBeInTheDocument()
     expect(screen.queryByRole('table', { name: '확인이 필요한 가정' })).not.toBeInTheDocument()
     expect(onStateChange).toHaveBeenLastCalledWith({ viewMode: 'presentation' })
     await userEvent.click(screen.getByRole('button', { name: '검토 보기' }))
-    expect(screen.getByRole('list', { name: '선택 조합의 비교 조건' })).toBeInTheDocument()
+    expect(screen.getByRole('list', { name: '추천 조합의 비교 조건' })).toBeInTheDocument()
     expect(screen.getByRole('table', { name: '확인이 필요한 가정' })).toBeInTheDocument()
   })
 
@@ -336,7 +341,7 @@ describe('DecisionSummaryScreen', () => {
     expect(
       within(periods).getByRole('columnheader', { name: '요청 1건당 비용' }),
     ).toBeInTheDocument()
-    expect(within(periods).getAllByRole('row')[1]).toHaveTextContent('$1.23')
+    expect(within(periods).getAllByRole('row')[1]).toHaveTextContent('$0.38')
   })
 
   it('기준안 대비 카드와 기간별 비용 표에서 합계의 근거 보기를 연다', async () => {
@@ -349,18 +354,18 @@ describe('DecisionSummaryScreen', () => {
 
     // Assert
     const difference = screen.getByRole('dialog', { name: '기준안 대비 차이 근거' })
-    expect(difference).toHaveTextContent('차이 = 선택 조합 누적 금액 − 기준안 누적 금액')
+    expect(difference).toHaveTextContent('차이 = 추천 조합 누적 금액 − 기준안 누적 금액')
     await user.click(within(difference).getByRole('button', { name: '닫기' }))
 
     // Act
-    await user.click(screen.getByRole('button', { name: '선택 조합 기간별 비용 근거 보기' }))
+    await user.click(screen.getByRole('button', { name: '추천 조합 기간별 비용 근거 보기' }))
 
     // Assert
     expect(
-      within(screen.getByRole('dialog', { name: '선택 조합 합계 근거' })).getByText(
-        '1년차 · GPU 임대',
+      within(screen.getByRole('dialog', { name: '추천 조합 합계 근거' })).getAllByText(
+        '1년차 · API api-balanced',
       ),
-    ).toBeInTheDocument()
+    ).not.toHaveLength(0)
   })
 
   it('발표 보기에서는 합계 근거 버튼을 숨긴다', async () => {
@@ -416,11 +421,9 @@ describe('DecisionSummaryScreen', () => {
     const conditions = screen.getByTestId('decision-conditions')
     const kpis = screen.getByTestId('decision-kpis')
     const recommended = screen.getByRole('region', { name: '추천 조합' })
-    expect(within(conclusion).getByRole('heading', { level: 3 })).toHaveTextContent(
-      '업무별로 선택한 배포 방식 조합',
-    )
+    expect(within(conclusion).getByRole('heading', { level: 3 })).toHaveTextContent(/^추천 조합의 /)
     expect(
-      within(conditions).getByRole('list', { name: '선택 조합의 비교 조건' }),
+      within(conditions).getByRole('list', { name: '추천 조합의 비교 조건' }),
     ).toBeInTheDocument()
     expect(within(conditions).getByText('결론이 달라지는 조건')).toBeInTheDocument()
     expect(kpis).toBe(screen.getByRole('region', { name: '핵심 지표' }))
@@ -471,7 +474,7 @@ describe('DecisionSummaryScreen', () => {
     expect(within(table).getByRole('columnheader', { name: '예산 대비' })).toBeInTheDocument()
     expect(within(table).getAllByRole('row')[1]).toHaveTextContent('$15K')
     expect(within(table).getByTitle('$20,000')).toHaveTextContent('$20K')
-    expect(within(table).getAllByRole('row')[2]).toHaveTextContent('+$760')
+    expect(within(table).getAllByRole('row')[2]).toHaveTextContent('-$10.9K')
     expect(field).toHaveValue('15000')
     expect(onScenarioChange).toHaveBeenCalledWith(syntheticScenario())
     expect(onScenarioChange.mock.calls[0]?.[0]).not.toHaveProperty('budget')
@@ -499,11 +502,11 @@ describe('DecisionSummaryScreen', () => {
     await renderScreen()
 
     // Act
-    await user.click(screen.getByRole('button', { name: '1년차 선택 조합 비용 근거 보기' }))
+    await user.click(screen.getByRole('button', { name: '1년차 추천 조합 비용 근거 보기' }))
 
     // Assert
-    const dialog = screen.getByRole('dialog', { name: '1년차 선택 조합 비용 근거' })
-    expect(within(dialog).getByText('1년차 · GPU 임대')).toBeInTheDocument()
+    const dialog = screen.getByRole('dialog', { name: '1년차 추천 조합 비용 근거' })
+    expect(within(dialog).getAllByText('1년차 · API api-balanced')).not.toHaveLength(0)
     expect(within(dialog).queryByText(/^2년차/)).not.toBeInTheDocument()
   })
 })
@@ -583,5 +586,116 @@ describe('DecisionSummaryScreen 발표 보기', () => {
 
     // Assert
     expect(requestFullscreen).toHaveBeenCalledOnce()
+  })
+})
+
+/** 선택 조합의 요약과 추천 조합 기준의 계산 입력이다. 시험의 기대 금액을 같은 유스케이스로 계산한다. */
+async function selectedAndBasis(scenario = syntheticScenario()) {
+  const selected = await services().composeDecisionSummary(scenario)
+  if (!selected.ok) throw new Error('선택 조합 요약을 계산하지 못했다.')
+  const basis = recommendedBasisOf(scenario, selected.value.recommendedMix)
+  if (basis === undefined) throw new Error('시험 시나리오에 더 저렴한 추천 조합이 없다.')
+  return { selected: selected.value, basis }
+}
+
+describe('DecisionSummaryScreen 추천 조합 기준', () => {
+  it('추천 조합이 더 저렴하면, 결론과 필요 예산을 추천 조합의 계산 결과로 표시한다', async () => {
+    // Arrange
+    const { selected } = await selectedAndBasis()
+    const recommendedTotal = formatMoney(selected.recommendedMix!.total)
+
+    // Act
+    await renderScreen()
+
+    // Assert
+    expect(await screen.findByText(/^추천 조합의 /)).toBeInTheDocument()
+    expect(headline()).toContain(recommendedTotal)
+    expect(screen.getByRole('region', { name: '핵심 지표' })).toHaveTextContent(recommendedTotal)
+  })
+
+  it('기준 안내는 현재 선택 조합의 누적 비용과 추천 조합과의 차이를 표시한다', async () => {
+    // Arrange
+    const { selected, basis } = await selectedAndBasis()
+
+    // Act
+    await renderScreen()
+
+    // Assert
+    const notice = await screen.findByTestId('summary-basis')
+    expect(notice).toHaveTextContent('추천 조합 기준으로 표시한다')
+    if (selected.budget.cumulative.status !== 'calculated') throw new Error('선택 조합 미산정')
+    expect(notice).toHaveTextContent(formatMoney(selected.budget.cumulative.value))
+    expect(notice).toHaveTextContent(formatMagnitude(basis.difference))
+  })
+
+  it('추천 조합으로 확정하면 시나리오 선택을 추천 조합으로 바꾸고, 되돌릴 수 있다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    const onScenarioChange = vi.fn()
+    const { basis } = await selectedAndBasis()
+    await renderScreen({ onScenarioChange })
+
+    // Act
+    await user.click(await screen.findByRole('button', { name: '추천 조합으로 확정' }))
+
+    // Assert
+    expect(onScenarioChange).toHaveBeenCalledWith(basis.scenario)
+    await user.click(screen.getByRole('button', { name: '이전 선택으로 되돌리기' }))
+    expect(onScenarioChange).toHaveBeenLastCalledWith(syntheticScenario())
+  })
+
+  it('선택 조합 기준으로 보기를 선택하면 선택 조합의 결론으로 바꾸고, 다시 추천 조합 기준으로 돌아갈 수 있다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    await renderScreen()
+    await screen.findByText(/^추천 조합의 /)
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '선택 조합 기준으로 보기' }))
+
+    // Assert
+    expect(headline()).toMatch(/^업무별로 선택한 배포 방식 조합의 /)
+    expect(screen.getByTestId('summary-basis')).toHaveTextContent(
+      '현재 선택 조합 기준으로 표시한다',
+    )
+    await user.click(screen.getByRole('button', { name: '추천 조합 기준으로 보기' }))
+    expect(headline()).toMatch(/^추천 조합의 /)
+  })
+
+  it('선택 조합이 추천 조합과 같으면 기준 안내 없이 선택 조합 기준으로 표시한다', async () => {
+    // Arrange
+    const { basis } = await selectedAndBasis()
+
+    // Act
+    await renderScreen({ scenario: basis.scenario })
+
+    // Assert
+    expect(headline()).toMatch(/^업무별로 선택한 배포 방식 조합의 /)
+    expect(screen.getByTestId('summary-basis')).toBeEmptyDOMElement()
+  })
+
+  it('발표 보기는 추천 조합 기준이라는 사실과 현재 선택 조합의 누적 비용을 표시한다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    await renderScreen()
+    await screen.findByText(/^추천 조합의 /)
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '발표 보기' }))
+
+    // Assert
+    expect(screen.getByTestId('presentation-basis')).toHaveTextContent('추천 조합 기준')
+    expect(screen.getByText(/^추천 조합 누적 비용\(/)).toBeInTheDocument()
+    expect(screen.queryByText(/^선택 조합 누적 비용\(/)).not.toBeInTheDocument()
+  })
+
+  it('가정 표의 변화 폭 설명은 추천 조합 기준이면 추천 조합 누적 금액을 주어로 사용한다', async () => {
+    // Act
+    await renderScreen()
+
+    // Assert
+    const table = screen.getByRole('region', { name: '확인이 필요한 가정' })
+    expect(table).toHaveTextContent('다시 계산한 추천 조합 누적 금액 중')
+    expect(table).not.toHaveTextContent('다시 계산한 선택 조합 누적 금액 중')
   })
 })

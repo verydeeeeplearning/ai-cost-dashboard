@@ -17,10 +17,18 @@
   gap: 16px;
 }
 
-/* 조합 적용 알림은 보기 전환 버튼 왼쪽의 빈 영역에 표시해, 알림이 나타나도 결론의 위치가 바뀌지 않게 한다. */
-.applied {
+/*
+ * 계산 기준 안내와 조합 적용 알림은 보기 전환 버튼 왼쪽의 빈 영역에 표시해, 알림이 나타나도 결론의 위치가 바뀌지
+ * 않게 한다.
+ */
+.notices {
   flex: 1 1 auto;
   min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.notice {
   margin: 0;
   font-size: var(--text-base);
   color: var(--ink-2);

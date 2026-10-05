@@ -15,8 +15,11 @@ import summaryCard from './summary-card.module.css'
  */
 export function AssumptionList({
   assumptions,
+  subject,
 }: {
   readonly assumptions: readonly AssumptionDto[]
+  /** 변화 폭 설명의 주어다. 지정하지 않으면 '선택 조합'을 사용한다. */
+  readonly subject?: string
 }) {
   const headingId = useId()
   const copy = COPY.assumptions
@@ -29,7 +32,7 @@ export function AssumptionList({
         <p>{copy.empty}</p>
       ) : (
         <>
-          <p className={summaryCard.formula}>{copy.formula}</p>
+          <p className={summaryCard.formula}>{copy.formula(subject)}</p>
           <ScrollRegion label={COPY.scrollRegion.table(copy.label)} className={styles.scroll}>
             <table className={styles.table}>
               <caption className={styles.srOnly}>{copy.label}</caption>

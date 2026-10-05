@@ -127,7 +127,7 @@ export function MixSummary({ view, options, workloads, periods, onShowEvidence }
 }
 
 const EVIDENCE_BUTTON_LABELS: Readonly<Record<TotalsTarget, string>> = {
-  selected: COPY.totalsEvidence.selectedButton,
+  selected: COPY.totalsEvidence.selectedButton(),
   baseline: COPY.totalsEvidence.baselineButton,
   difference: COPY.totalsEvidence.differenceButton,
 }

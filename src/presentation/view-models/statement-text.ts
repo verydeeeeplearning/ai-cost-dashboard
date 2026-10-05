@@ -29,6 +29,8 @@ export interface StatementContext {
   >
   /** 기준안의 표시 이름이다. 예를 들어 'Closed API 전면 사용'이다. */
   readonly baselineName: string
+  /** 결론 문장의 주어다. 지정하지 않으면 '업무별로 선택한 배포 방식 조합'이다. */
+  readonly subject?: string
 }
 
 /** 화면에 표시할 결론이다. 문장은 구조화된 결론 항목과 규칙 템플릿으로 만들고 LLM을 사용하지 않는다. */
@@ -98,7 +100,7 @@ function recommendationHeadline(
   if (baseline === undefined) {
     return questionType === 'savings'
       ? COPY.statement.savingsUnknown(range)
-      : COPY.statement.mix(range, total)
+      : COPY.statement.mix(range, total, context.subject)
   }
   const amount = Number(baseline.difference.amount)
   const difference = formatMagnitude(baseline.difference)
@@ -112,6 +114,7 @@ function recommendationHeadline(
       difference,
       rate,
       amount < 0 ? COPY.statement.lower : COPY.statement.higher,
+      context.subject,
     )
   }
   if (amount === 0) {

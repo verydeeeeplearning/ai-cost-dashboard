@@ -9,7 +9,14 @@ import styles from './presentation-summary.module.css'
  * 요약 화면의 발표 보기다(UX-32). 결론, 필요 예산, 절감액, 결론이 달라지는 조건 4개 이하를 큰 글자로 표시하고, 전체 화면
  * 버튼으로 발표 요약만 화면 전체에 표시한다. 내용은 임원 요약과 같은 읽기 모델에서 만든다.
  */
-export function PresentationSummary({ brief }: { readonly brief: ReportBriefView }) {
+export function PresentationSummary({
+  brief,
+  basisNote,
+}: {
+  readonly brief: ReportBriefView
+  /** 요약 화면의 계산 기준 안내다. 추천 조합 기준으로 표시할 때만 지정한다. */
+  readonly basisNote?: string
+}) {
   const labelId = useId()
   const slide = useRef<HTMLElement>(null)
   const copy = COPY.summaryPage.presentation
@@ -37,6 +44,11 @@ export function PresentationSummary({ brief }: { readonly brief: ReportBriefView
         <div className={styles.conclusion}>
           <span className={styles.status}>{brief.conclusion.text.status}</span>
           <h2 className={styles.headline}>{brief.conclusion.text.headline}</h2>
+          {basisNote === undefined ? null : (
+            <p className={styles.basis} data-testid="presentation-basis">
+              {basisNote}
+            </p>
+          )}
           <p className={styles.caveat} data-testid="presentation-caveat">
             {[
               COPY.reportPage.brief.priceAsOf(brief.priceAsOf),

@@ -31,6 +31,8 @@ interface PeriodCostChartProps {
   readonly onShowEvidence?: (periodId: string) => void
   /** 지정하면 이 너비로 그린다. 지정하지 않으면 차트 영역의 너비를 잰다. */
   readonly width?: number
+  /** 조합 금액의 주어다. 지정하지 않으면 '선택 조합'을 사용한다. 요약 화면은 추천 조합 기준이면 '추천 조합'을 지정한다. */
+  readonly subject?: string
 }
 
 /**
@@ -44,18 +46,20 @@ export function PeriodCostChart({
   budgets = [],
   onShowEvidence,
   width,
+  subject,
 }: PeriodCostChartProps) {
   const [mode, setMode] = useState<'chart' | 'table'>('chart')
   const [boxRef, measured] = useElementWidth()
   const model = periodCostChartModel(view, periods, budgets, width ?? measured ?? DEFAULT_WIDTH)
   const copy = COPY.periodChart
+  const title = copy.title(subject)
   const keyboardScroll = useKeyboardScroll(boxRef)
   const color = (optionId: string) =>
     `var(--series-${(Math.max(model.optionIds.indexOf(optionId), 0) % SERIES_COLORS) + 1})`
   return (
     <figure className={styles.figure}>
       <figcaption className={styles.caption}>
-        <h3 className={styles.title}>{copy.title}</h3>
+        <h3 className={styles.title}>{title}</h3>
         <span role="group" aria-label={COPY.chart.viewToggle} className={styles.toggle}>
           {(['chart', 'table'] as const).map((item) => (
             <button
@@ -91,7 +95,7 @@ export function PeriodCostChart({
       <div
         ref={boxRef}
         className={styles.box}
-        {...keyboardScrollProps(keyboardScroll, COPY.scrollRegion[mode](copy.title))}
+        {...keyboardScrollProps(keyboardScroll, COPY.scrollRegion[mode](title))}
       >
         {mode === 'chart' ? (
           <ChartView
@@ -100,6 +104,7 @@ export function PeriodCostChart({
             color={color}
             optionName={optionName}
             onShowEvidence={onShowEvidence}
+            subject={subject}
           />
         ) : (
           <TableView
@@ -108,6 +113,7 @@ export function PeriodCostChart({
             hasBudget={budgets.length > 0}
             optionName={optionName}
             onShowEvidence={onShowEvidence}
+            subject={subject}
           />
         )}
       </div>
@@ -121,14 +127,15 @@ interface ChartViewProps {
   readonly color: (optionId: string) => string
   readonly optionName: (optionId: string) => string
   readonly onShowEvidence: ((periodId: string) => void) | undefined
+  readonly subject: string | undefined
 }
 
-function ChartView({ model, range, color, optionName, onShowEvidence }: ChartViewProps) {
+function ChartView({ model, range, color, optionName, onShowEvidence, subject }: ChartViewProps) {
   const { plot } = model
   return (
     <svg
       role="group"
-      aria-label={COPY.periodChart.description(range)}
+      aria-label={COPY.periodChart.description(range, subject)}
       viewBox={`0 0 ${model.width} ${model.height}`}
       width={model.width}
       height={model.height}
@@ -158,6 +165,7 @@ function ChartView({ model, range, color, optionName, onShowEvidence }: ChartVie
           color={color}
           optionName={optionName}
           onShowEvidence={onShowEvidence}
+          subject={subject}
         />
       ))}
     </svg>
@@ -170,9 +178,10 @@ interface BarProps {
   readonly color: (optionId: string) => string
   readonly optionName: (optionId: string) => string
   readonly onShowEvidence: ((periodId: string) => void) | undefined
+  readonly subject: string | undefined
 }
 
-function Bar({ bar, plotBottom, color, optionName, onShowEvidence }: BarProps) {
+function Bar({ bar, plotBottom, color, optionName, onShowEvidence, subject }: BarProps) {
   const copy = COPY.periodChart
   const open = () => onShowEvidence?.(bar.periodId)
   const onKeyDown = (event: KeyboardEvent<SVGGElement>) => {
@@ -187,7 +196,7 @@ function Bar({ bar, plotBottom, color, optionName, onShowEvidence }: BarProps) {
       : {
           role: 'button',
           tabIndex: 0,
-          'aria-label': copy.evidenceButton(bar.label),
+          'aria-label': copy.evidenceButton(bar.label, subject),
           onClick: open,
           onKeyDown,
           className: styles.barButton,
@@ -252,13 +261,21 @@ interface TableViewProps {
   readonly hasBudget: boolean
   readonly optionName: (optionId: string) => string
   readonly onShowEvidence: ((periodId: string) => void) | undefined
+  readonly subject: string | undefined
 }
 
-function TableView({ model, view, hasBudget, optionName, onShowEvidence }: TableViewProps) {
+function TableView({
+  model,
+  view,
+  hasBudget,
+  optionName,
+  onShowEvidence,
+  subject,
+}: TableViewProps) {
   const copy = COPY.periodChart
   return (
     <table className={styles.table}>
-      <caption className={styles.srOnly}>{copy.tableCaption}</caption>
+      <caption className={styles.srOnly}>{copy.tableCaption(subject)}</caption>
       <thead>
         <tr>
           <th scope="col">{copy.periodColumn}</th>
@@ -267,7 +284,7 @@ function TableView({ model, view, hasBudget, optionName, onShowEvidence }: Table
               {optionName(optionId)}
             </th>
           ))}
-          <th scope="col">{copy.totalColumn}</th>
+          <th scope="col">{copy.totalColumn(subject)}</th>
           <th scope="col">{copy.baselineColumn}</th>
           {hasBudget ? <th scope="col">{copy.budgetColumn}</th> : null}
           {onShowEvidence === undefined ? null : <th scope="col">{copy.evidenceColumn}</th>}
@@ -305,7 +322,7 @@ function TableView({ model, view, hasBudget, optionName, onShowEvidence }: Table
               {onShowEvidence === undefined ? null : (
                 <td>
                   <EvidenceButton
-                    label={copy.evidenceButton(bar.label)}
+                    label={copy.evidenceButton(bar.label, subject)}
                     onClick={() => onShowEvidence(bar.periodId)}
                   />
                 </td>

@@ -503,6 +503,12 @@ export const ASSUMPTION_VALUE_LABELS: Readonly<Record<string, string>> = {
   nearest_scenario: '업무 길이에 가장 가까운 측정 길이(근사값)',
 }
 
+/** 금액 표시의 기본 주어다. 요약 화면은 추천 조합 기준으로 계산하면 '추천 조합'을 사용한다. */
+const SELECTED_MIX = '선택 조합'
+
+/** 결론 문장의 기본 주어다. 금액 표시의 주어(SELECTED_MIX)보다 길게 쓴다. */
+const SELECTED_MIX_STATEMENT = '업무별로 선택한 배포 방식 조합'
+
 export const COPY = {
   appTitle: 'AI 비용 의사결정 대시보드',
   appDescription: '업무별 조건을 충족하는 AI 배포 방식을 비교하고, 비용 근거를 확인한다.',
@@ -940,21 +946,24 @@ export const COPY = {
     remove: '예산 삭제',
     cancel: '취소',
   },
+  // 기간별 비용 차트, 가정별 범위, 비교 조건, 합계 근거의 주어는 기본으로 선택 조합이다. 요약 화면이 추천 조합 기준으로
+  // 계산하면 '추천 조합'을 사용한다.
   periodChart: {
-    title: '기간별 선택 조합 비용',
-    description: (range: string) =>
-      `${range} 기간별 선택 조합 비용 차트다. 막대는 선택한 배포 방식별 비용을 쌓은 값이고, 막대 위에 선택 조합 합계와 기준안 합계를 표시한다.`,
+    title: (subject = SELECTED_MIX) => `기간별 ${subject} 비용`,
+    description: (range: string, subject = SELECTED_MIX) =>
+      `${range} 기간별 ${subject} 비용 차트다. 막대는 배포 방식별 비용을 쌓은 값이고, 막대 위에 ${subject} 합계와 기준안 합계를 표시한다.`,
     segment: (period: string, option: string, amount: string) => `${period} · ${option} ${amount}`,
     baseline: (amount: string) => `기준안 ${amount}`,
     baselineUnknown: '기준안 미산정',
     incomplete: '미산정 포함',
     budget: '예산',
     budgetMarker: (period: string, amount: string) => `${period} 예산 ${amount}`,
-    evidenceButton: (period: string) => `${period} 선택 조합 비용 근거 보기`,
-    evidenceTitle: (period: string) => `${period} 선택 조합 비용 근거`,
-    tableCaption: '기간별 선택 조합 비용 구성',
+    evidenceButton: (period: string, subject = SELECTED_MIX) =>
+      `${period} ${subject} 비용 근거 보기`,
+    evidenceTitle: (period: string, subject = SELECTED_MIX) => `${period} ${subject} 비용 근거`,
+    tableCaption: (subject = SELECTED_MIX) => `기간별 ${subject} 비용 구성`,
     periodColumn: '기간',
-    totalColumn: '선택 조합 합계',
+    totalColumn: (subject = SELECTED_MIX) => `${subject} 합계`,
     baselineColumn: '기준안 합계',
     budgetColumn: '예산',
     evidenceColumn: '근거',
@@ -962,7 +971,8 @@ export const COPY = {
   },
   sensitivity: {
     title: '가정별 누적 비용 범위',
-    note: '가정을 낮음 값과 높음 값으로 바꿔 다시 계산한 선택 조합 누적 금액이다. 세로선은 기준 가정의 금액이다.',
+    note: (subject = SELECTED_MIX) =>
+      `가정을 낮음 값과 높음 값으로 바꿔 다시 계산한 ${subject} 누적 금액이다. 세로선은 기준 가정의 금액이다.`,
     low: '낮음 값',
     high: '높음 값',
     base: '기준 가정',
@@ -1131,8 +1141,9 @@ export const COPY = {
       comparison_only: '비교 결과',
     } as Readonly<Record<string, string>>,
     budget: (range: string, total: string) => `선택 조합의 ${range} 예상 비용은 ${total}이다.`,
-    mix: (range: string, total: string) =>
-      `업무별로 선택한 배포 방식 조합의 ${range} 예상 비용은 ${total}이다.`,
+    /** 결론 문장의 주어는 기본으로 선택 조합이다. 요약 화면이 추천 조합 기준으로 계산하면 '추천 조합'을 사용한다. */
+    mix: (range: string, total: string, subject = SELECTED_MIX_STATEMENT) =>
+      `${subject}의 ${range} 예상 비용은 ${total}이다.`,
     mixWithBaseline: (
       range: string,
       total: string,
@@ -1140,8 +1151,9 @@ export const COPY = {
       difference: string,
       rate: string,
       direction: string,
+      subject = SELECTED_MIX_STATEMENT,
     ) =>
-      `업무별로 선택한 배포 방식 조합의 ${range} 예상 비용은 ${total}이며, ${baseline}보다 ${difference}(${rate}) ${direction}.`,
+      `${subject}의 ${range} 예상 비용은 ${total}이며, ${baseline}보다 ${difference}(${rate}) ${direction}.`,
     savingsLower: (range: string, baseline: string, difference: string, rate: string) =>
       `선택 조합은 ${baseline}보다 ${range} 예상 비용이 ${difference}(${rate}) 낮다.`,
     savingsHigher: (range: string, baseline: string, difference: string, rate: string) =>
@@ -1210,6 +1222,22 @@ export const COPY = {
     noOpportunities: '업무 1개의 대안만 바꿔 비용을 줄일 수 있는 변경이 없다.',
   },
   summaryPage: {
+    /**
+     * 요약 화면의 계산 기준 안내다. 추천 조합이 선택 조합보다 저렴하면 추천 조합 기준으로 계산하고, 보고서·저장·승인은
+     * 확정한 선택 조합 기준이라는 사실을 함께 안내한다.
+     */
+    basis: {
+      recommendedSubject: '추천 조합',
+      recommended: (selectedTotal: string, difference: string) =>
+        `추천 조합 기준으로 표시한다. 현재 선택 조합은 ${selectedTotal}로 ${difference} 높고, 보고서·승인은 확정한 선택 기준이다.`,
+      selected: (recommendedTotal: string, difference: string) =>
+        `현재 선택 조합 기준으로 표시한다. 추천 조합은 ${recommendedTotal}로 ${difference} 낮다.`,
+      confirm: '추천 조합으로 확정',
+      showSelected: '선택 조합 기준으로 보기',
+      showRecommended: '추천 조합 기준으로 보기',
+      presentation: (selectedTotal: string, difference: string) =>
+        `추천 조합 기준 · 현재 선택 조합 ${selectedTotal}(${difference} 높음)`,
+    },
     applied: (total: string) => `업무별 선택을 바꿨다. 바꾸기 전 누적 비용은 ${total}이다.`,
     undo: '이전 선택으로 되돌리기',
     unknownTotal: '미산정',
@@ -1251,7 +1279,7 @@ export const COPY = {
     failed: (code: string, message: string) => `요약을 계산할 수 없다(${code}): ${message}`,
   },
   checklist: {
-    label: '선택 조합의 비교 조건',
+    label: (subject = SELECTED_MIX) => `${subject}의 비교 조건`,
     state: { ok: '통과', warn: '주의', fail: '불일치' },
     price: (priceAsOf: string, verification: string) => `가격 기준 ${priceAsOf} · ${verification}`,
     priceIssue: '공급업체 견적이나 공개 가격표로 가격을 확인해야 한다.',
@@ -1298,17 +1326,17 @@ export const COPY = {
     },
   },
   totalsEvidence: {
-    selectedTitle: '선택 조합 합계 근거',
+    selectedTitle: (subject = SELECTED_MIX) => `${subject} 합계 근거`,
     baselineTitle: '기준안 합계 근거',
     differenceTitle: '기준안 대비 차이 근거',
-    differenceNote: '차이 = 선택 조합 누적 금액 − 기준안 누적 금액',
+    differenceNote: (subject = SELECTED_MIX) => `차이 = ${subject} 누적 금액 − 기준안 누적 금액`,
     optionPeriod: (period: string, option: string) => `${period} · ${option}`,
-    selectedCumulative: (range: string) => `선택 조합 ${range}`,
+    selectedCumulative: (range: string, subject = SELECTED_MIX) => `${subject} ${range}`,
     baselineCumulative: (range: string) => `기준안 ${range}`,
-    selectedButton: '선택 조합 합계 근거 보기',
+    selectedButton: (subject = SELECTED_MIX) => `${subject} 합계 근거 보기`,
     baselineButton: '기준안 합계 근거 보기',
     differenceButton: '기준안 대비 차이 근거 보기',
-    periodsButton: '선택 조합 기간별 비용 근거 보기',
+    periodsButton: (subject = SELECTED_MIX) => `${subject} 기간별 비용 근거 보기`,
   },
   experimentEvidence: {
     baseTitle: '기준 시나리오 합계 근거',
@@ -1353,8 +1381,8 @@ export const COPY = {
     swingColumn: '변화 폭',
     decisionColumn: '배포 방식 결론 변경',
     decisions: { changes: '변경', keeps: '변경 없음', undetermined: '판단할 수 없음' },
-    formula:
-      '변화 폭은 가정을 낮음, 기준, 높음 값으로 바꿔 다시 계산한 선택 조합 누적 금액 중 가장 큰 값과 가장 작은 값의 차이다.',
+    formula: (subject = SELECTED_MIX) =>
+      `변화 폭은 가정을 낮음, 기준, 높음 값으로 바꿔 다시 계산한 ${subject} 누적 금액 중 가장 큰 값과 가장 작은 값의 차이다.`,
     source: (ref: string) => `원본 위치 ${ref}`,
     swing: (amount: string) => `변화 폭 ${amount}`,
     range: (low: string, high: string) => `낮음 ${low} · 높음 ${high}`,
@@ -2379,7 +2407,7 @@ export const COPY = {
         `${currency}, ${rate}(사용자 입력 환율). 기준정보 환율은 ${reference}(기준일 ${asOf}, 원본 위치 ${sourceRef})다.`,
     },
     kpis: {
-      selected: (span: string) => `선택 조합 누적 비용(${span})`,
+      selected: (span: string, subject = SELECTED_MIX) => `${subject} 누적 비용(${span})`,
       baseline: (baseline: string, span: string) => `${baseline} 누적 비용(${span})`,
       difference: (baseline: string) => `${baseline} 대비 차이`,
       differenceValue: (amount: string, rate: string) => `${amount}(${rate})`,

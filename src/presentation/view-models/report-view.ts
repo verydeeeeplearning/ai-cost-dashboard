@@ -30,7 +30,10 @@ import { uncertaintyNoteOf } from './assumption-range'
  * 결론과 핵심 지표를 만드는 데 필요한 보고서 자료다. 요약 화면의 발표 보기도 같은 자료(요약과 시나리오 개요)로 임원 요약을
  * 만든다.
  */
-export type ReportSource = Pick<ReportDto, 'summary' | 'overview' | 'decisionEvidence'>
+export type ReportSource = Pick<ReportDto, 'summary' | 'overview' | 'decisionEvidence'> & {
+  /** 결론 문장의 주어다. 요약 화면의 발표 보기가 추천 조합 기준으로 표시하면 '추천 조합'을 지정한다. */
+  readonly subject?: string
+}
 
 /** 이름과 값의 쌍이다. 계산 기준과 핵심 지표 목록에 사용한다. */
 export interface ReportItem {
@@ -170,9 +173,9 @@ export function reportKpis(report: ReportSource): readonly ReportItem[] {
   const { baselineName } = statementContextOf(summary, overview)
   return [
     {
-      label: copy.selected(span),
+      label: copy.selected(span, report.subject),
       value: reportCostText(summary.budget.cumulative, 'compact'),
-      evidence: { target: 'selected', label: totals.selectedButton },
+      evidence: { target: 'selected', label: totals.selectedButton(report.subject) },
     },
     {
       label: copy.baseline(baselineName, span),
@@ -361,7 +364,10 @@ export function reportConclusions(report: ReportSource): {
 }
 
 export function reportStatements(report: ReportSource): readonly ReportStatement[] {
-  const context = statementContextOf(report.summary, report.overview)
+  const context = {
+    ...statementContextOf(report.summary, report.overview),
+    ...(report.subject === undefined ? {} : { subject: report.subject }),
+  }
   return report.summary.statements.map((statement) => ({
     questionType: statement.questionType,
     question: COPY.summaryPage.questions[statement.questionType] ?? statement.questionType,

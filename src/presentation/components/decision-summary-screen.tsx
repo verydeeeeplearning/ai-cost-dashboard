@@ -9,12 +9,25 @@ import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
 import type { Result } from '@/application/errors'
 import type { ViewMode } from '@/application/ports/share-state-codec'
 import { COPY } from '@/presentation/copy'
-import { formatMoney, periodRangeLabel, periodSpanLabel } from '@/presentation/view-models/format'
+import {
+  formatMagnitude,
+  formatMoney,
+  periodRangeLabel,
+  periodSpanLabel,
+} from '@/presentation/view-models/format'
 import { withScenarioField } from '@/presentation/view-models/scenario-edits'
-import { settle, type ScreenErrorDto } from '@/presentation/view-models/screen-result'
+import {
+  settle,
+  type ScreenErrorDto,
+  type ScreenResult,
+} from '@/presentation/view-models/screen-result'
 import { reportBrief } from '@/presentation/view-models/report-view'
 import { uncertaintyNoteOf } from '@/presentation/view-models/assumption-range'
-import { withSelectionChanges } from '@/presentation/view-models/summary-basis'
+import {
+  recommendedBasisOf,
+  withSelectionChanges,
+  type RecommendedBasis,
+} from '@/presentation/view-models/summary-basis'
 import { statementContextOf } from '@/presentation/view-models/statement-text'
 import {
   summaryEvidence,
@@ -73,10 +86,55 @@ interface DecisionSummaryScreenProps {
   readonly onStartWithDefault?: () => void
 }
 
-interface Loaded {
+/** 시나리오 1개의 개요, 요약, 조합 결과다. */
+interface Calculated {
   readonly overview: ScenarioOverviewDto
   readonly summary: DecisionSummaryDto
   readonly mix: MixViewDto
+}
+
+/**
+ * 요약 화면의 계산 결과다. 선택 조합의 결과는 항상 있고, 추천 조합이 선택 조합보다 저렴하면 추천 조합 기준의 결과와
+ * 계산 입력이 함께 있다.
+ */
+interface Loaded {
+  readonly selected: Calculated
+  readonly recommended?: Calculated & { readonly basis: RecommendedBasis }
+}
+
+/** 시나리오 1개를 계산한다. 유스케이스가 예외를 던져도 계산 중 상태에 남지 않도록 실패 결과로 바꾼다. */
+async function calculate(
+  services: SummaryServices,
+  scenario: ScenarioInput,
+): Promise<ScreenResult<Calculated>> {
+  const [overview, summary, mix] = await Promise.all([
+    settle(services.calculateScenario(scenario)),
+    settle(services.composeDecisionSummary(scenario)),
+    settle(services.buildDeploymentMix(scenario)),
+  ])
+  if (!overview.ok) return overview
+  if (!summary.ok) return summary
+  if (!mix.ok) return mix
+  return { ok: true, value: { overview: overview.value, summary: summary.value, mix: mix.value } }
+}
+
+/** 추천 조합이 더 저렴하면 추천 조합 기준으로 다시 계산한다. 추천 조합이 없거나 계산에 실패하면 반환하지 않는다. */
+async function calculateRecommended(
+  services: SummaryServices,
+  scenario: ScenarioInput,
+  selected: Calculated,
+): Promise<Loaded['recommended']> {
+  const basis = recommendedBasisOf(scenario, selected.summary.recommendedMix)
+  if (basis === undefined) return undefined
+  const result = await calculate(services, basis.scenario)
+  return result.ok ? { ...result.value, basis } : undefined
+}
+
+/** 누적 비용의 표시 문자열이다. 산정하지 못하면 산정 불가 문구를 사용한다. */
+function cumulativeText(summary: DecisionSummaryDto): string {
+  return summary.budget.cumulative.status === 'calculated'
+    ? formatMoney(summary.budget.cumulative.value)
+    : COPY.summaryPage.unknownTotal
 }
 
 /**
@@ -90,6 +148,8 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
   const [error, setError] = useState<ScreenErrorDto>()
   const [viewMode, setViewMode] = useState<ViewMode>(props.initialViewMode ?? 'review')
   const [evidenceTarget, setEvidenceTarget] = useState<SummaryEvidenceTarget>()
+  // 추천 조합 기준 결과가 있을 때 선택 조합 기준 보기를 선택했는지 여부다. 주소와 저장 형식에는 기록하지 않는다.
+  const [showSelected, setShowSelected] = useState(false)
   const [editingBudget, setEditingBudget] = useState(false)
   // 추천 조합이나 절감 기회를 적용하기 전의 시나리오와 누적 비용이다. 되돌리기에 사용한다.
   const [applied, setApplied] = useState<{
@@ -100,23 +160,20 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
 
   useEffect(() => {
     let cancelled = false
-    // 유스케이스가 예외를 던져도 계산 중 상태에 남지 않도록 실패 결과로 바꾼다.
-    void Promise.all([
-      settle(services.calculateScenario(scenario)),
-      settle(services.composeDecisionSummary(scenario)),
-      settle(services.buildDeploymentMix(scenario)),
-    ]).then(([overview, summary, mix]) => {
-      if (cancelled) {
+    // 먼저 선택 조합을 계산하고, 추천 조합이 더 저렴하면 추천 조합의 시나리오로 한 번 더 계산한다. 추천 조합 계산이
+    // 실패하면 선택 조합 기준으로 표시한다.
+    void (async () => {
+      const selected = await calculate(services, scenario)
+      if (cancelled) return
+      if (!selected.ok) {
+        setError(selected.error)
         return
       }
-      if (overview.ok && summary.ok && mix.ok) {
-        setLoaded({ overview: overview.value, summary: summary.value, mix: mix.value })
-        setError(undefined)
-        return
-      }
-      const failed = [overview, summary, mix].find((result) => !result.ok)
-      setError(failed?.ok === false ? failed.error : undefined)
-    })
+      const recommended = await calculateRecommended(services, scenario, selected.value)
+      if (cancelled) return
+      setLoaded({ selected: selected.value, ...(recommended === undefined ? {} : { recommended }) })
+      setError(undefined)
+    })()
     return () => {
       cancelled = true
     }
@@ -138,7 +195,14 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
     )
   }
 
-  const { overview, summary, mix } = loaded
+  const { selected, recommended } = loaded
+  // 추천 조합이 더 저렴하면 결론, 필요 예산, 핵심 지표, 차트, 표, 근거를 추천 조합 기준으로 표시한다. 추천 조합과
+  // 절감 기회 패널은 현재 선택 조합과의 차이를 설명하므로 선택 조합 기준 결과를 사용한다.
+  const shownRecommended = showSelected ? undefined : recommended
+  const { overview, summary, mix } = shownRecommended ?? selected
+  // 문구의 주어를 전달하는 속성이다. 선택 조합 기준이면 각 문구의 기본 주어(선택 조합)를 사용한다.
+  const subjectProp =
+    shownRecommended === undefined ? {} : { subject: COPY.summaryPage.basis.recommendedSubject }
   // 요약 화면은 배포 방식 선택의 결론 1개를 표시한다. 질문 3개의 결론은 보고서와 JSON 호환을 위해 DTO에 유지한다.
   const statement = summary.statements.find((item) => item.questionType === 'deployment_mix')
   // 결론 판 아래쪽 설명이다. 가정 범위와 추천 조합의 관계를 한 문단으로 묶어, 핵심 지표가 첫 화면 안에 남게 한다.
@@ -146,7 +210,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
     uncertaintyNoteOf(summary.assumptions),
     recommendationNote(summary.recommendedMix),
   ].filter((note): note is string => note !== undefined)
-  const context = statementContextOf(summary, overview)
+  const context = { ...statementContextOf(summary, overview), ...subjectProp }
   const range = periodRangeLabel(overview.periods)
   const periodLabel = (periodId: string) =>
     overview.periods.find((item) => item.periodId === periodId)?.label ?? periodId
@@ -165,13 +229,8 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
     onScenarioChange === undefined
       ? undefined
       : (changes: readonly SelectionChangeDto[]) => {
-          setApplied({
-            previous: scenario,
-            total:
-              summary.budget.cumulative.status === 'calculated'
-                ? formatMoney(summary.budget.cumulative.value)
-                : COPY.summaryPage.unknownTotal,
-          })
+          setApplied({ previous: scenario, total: cumulativeText(selected.summary) })
+          setShowSelected(false)
           onScenarioChange(withSelectionChanges(scenario, changes))
         }
 
@@ -184,24 +243,33 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
     )
   const toolbar = (
     <div className={styles.toolbar}>
-      {/* 조합을 적용한 결과를 알리는 영역이다. 화면 낭독기가 변경을 읽도록 내용이 없어도 영역을 유지한다. */}
-      <p role="status" className={styles.applied} data-testid="selection-applied">
-        {applied === undefined ? null : (
-          <>
-            {COPY.summaryPage.applied(applied.total)}{' '}
-            <button
-              type="button"
-              className={styles.undo}
-              onClick={() => {
-                onScenarioChange?.(applied.previous)
-                setApplied(undefined)
-              }}
-            >
-              {COPY.summaryPage.undo}
-            </button>
-          </>
-        )}
-      </p>
+      <div className={styles.notices}>
+        <BasisNotice
+          selected={selected.summary}
+          recommended={recommended}
+          showSelected={showSelected}
+          onToggle={() => setShowSelected((value) => !value)}
+          {...(applySelection === undefined ? {} : { onConfirm: applySelection })}
+        />
+        {/* 조합을 적용한 결과를 알리는 영역이다. 화면 낭독기가 변경을 읽도록 내용이 없어도 영역을 유지한다. */}
+        <p role="status" className={styles.notice} data-testid="selection-applied">
+          {applied === undefined ? null : (
+            <>
+              {COPY.summaryPage.applied(applied.total)}{' '}
+              <button
+                type="button"
+                className={styles.undo}
+                onClick={() => {
+                  onScenarioChange?.(applied.previous)
+                  setApplied(undefined)
+                }}
+              >
+                {COPY.summaryPage.undo}
+              </button>
+            </>
+          )}
+        </p>
+      </div>
       <div className={styles.controls}>
         <ViewModeToggle value={viewMode} onChange={setViewMode} />
         {props.editHref === undefined ? null : (
@@ -219,7 +287,17 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
       <div className={styles.screen} data-view-mode={viewMode}>
         {failure}
         {toolbar}
-        <PresentationSummary brief={reportBrief({ summary, overview })} />
+        <PresentationSummary
+          brief={reportBrief({ summary, overview, ...subjectProp })}
+          {...(shownRecommended === undefined
+            ? {}
+            : {
+                basisNote: COPY.summaryPage.basis.presentation(
+                  cumulativeText(selected.summary),
+                  formatMagnitude(shownRecommended.basis.difference),
+                ),
+              })}
+        />
       </div>
     )
   }
@@ -252,6 +330,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
               workloads={overview.workloads}
               options={overview.options}
               record={summary.record}
+              {...subjectProp}
             />
           )}
           <TippingPointCard
@@ -270,6 +349,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
         baselineName={context.baselineName}
         onShowEvidence={setEvidenceTarget}
         onEditBudget={canEditBudget ? () => setEditingBudget(true) : undefined}
+        {...subjectProp}
       />
       {editingBudget ? (
         <BudgetEditor
@@ -283,15 +363,15 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
       <h2 className={styles.srOnly}>{COPY.summaryPage.sections.alternatives}</h2>
       <DashboardRow columns={[7, 5]} joined>
         <RecommendedMixPanel
-          recommendedMix={summary.recommendedMix}
+          recommendedMix={selected.summary.recommendedMix}
           rangeLabel={range}
           onApply={applySelection}
           workloadName={context.workloadName}
           optionName={context.optionName}
         />
         <SavingsOpportunityList
-          recommendedMix={summary.recommendedMix}
-          opportunities={summary.savingsOpportunities}
+          recommendedMix={selected.summary.recommendedMix}
+          opportunities={selected.summary.savingsOpportunities}
           onApply={applySelection}
           workloadName={context.workloadName}
           optionName={context.optionName}
@@ -307,26 +387,33 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
               optionName={context.optionName}
               budgets={budgets}
               onShowEvidence={(periodId) => setEvidenceTarget({ periodId })}
+              {...subjectProp}
             />
           </Panel>
           <Panel>
-            <SensitivityChart assumptions={summary.assumptions} base={summary.budget.cumulative} />
+            <SensitivityChart
+              assumptions={summary.assumptions}
+              base={summary.budget.cumulative}
+              {...subjectProp}
+            />
           </Panel>
         </DashboardRow>
         <PeriodTable
           summary={summary}
           periodLabel={periodLabel}
           onShowEvidence={() => setEvidenceTarget('selected')}
+          {...subjectProp}
         />
-        <AssumptionList assumptions={summary.assumptions} />
+        <AssumptionList assumptions={summary.assumptions} {...subjectProp} />
       </div>
       {evidenceTarget === undefined ? null : (
         <EvidenceDrawer
           {...summaryEvidence(summary, mix, evidenceTarget, {
             period: periodLabel,
             option: context.optionName,
-            range: periodRangeLabel(overview.periods),
+            range,
             span,
+            ...subjectProp,
           })}
           record={mix.record}
           names={evidenceSubjectNames(overview)}
@@ -337,15 +424,66 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
   )
 }
 
+/**
+ * 요약 화면의 계산 기준 안내다. 추천 조합 기준 결과가 있을 때만 내용을 표시하고, 추천 조합 확정 버튼과 기준 전환 버튼을
+ * 제공한다. 화면 낭독기가 기준 전환을 읽도록 내용이 없어도 영역을 유지한다.
+ */
+function BasisNotice({
+  selected,
+  recommended,
+  showSelected,
+  onToggle,
+  onConfirm,
+}: {
+  readonly selected: DecisionSummaryDto
+  readonly recommended: Loaded['recommended']
+  readonly showSelected: boolean
+  readonly onToggle: () => void
+  readonly onConfirm?: (changes: readonly SelectionChangeDto[]) => void
+}) {
+  const copy = COPY.summaryPage.basis
+  return (
+    <p role="status" className={styles.notice} data-testid="summary-basis">
+      {recommended === undefined ? null : (
+        <>
+          {showSelected
+            ? copy.selected(
+                cumulativeText(recommended.summary),
+                formatMagnitude(recommended.basis.difference),
+              )
+            : copy.recommended(
+                cumulativeText(selected),
+                formatMagnitude(recommended.basis.difference),
+              )}
+          {showSelected || onConfirm === undefined ? null : (
+            <button
+              type="button"
+              className={styles.undo}
+              onClick={() => onConfirm(recommended.basis.changes)}
+            >
+              {copy.confirm}
+            </button>
+          )}
+          <button type="button" className={styles.undo} onClick={onToggle}>
+            {showSelected ? copy.showRecommended : copy.showSelected}
+          </button>
+        </>
+      )}
+    </p>
+  )
+}
+
 /** 기간별 금액, 누적 금액, 단위 비용, 기간별 예산 대비 차이의 표다. */
 function PeriodTable({
   summary,
   periodLabel,
   onShowEvidence,
+  subject,
 }: {
   readonly summary: DecisionSummaryDto
   readonly periodLabel: (periodId: string) => string
   readonly onShowEvidence: () => void
+  readonly subject?: string
 }) {
   const headingId = useId()
   const copy = COPY.summaryPage
@@ -356,7 +494,10 @@ function PeriodTable({
         <h3 id={headingId} className={summaryCard.label}>
           {copy.periodsTable}
         </h3>
-        <EvidenceButton label={COPY.totalsEvidence.periodsButton} onClick={onShowEvidence} />
+        <EvidenceButton
+          label={COPY.totalsEvidence.periodsButton(subject)}
+          onClick={onShowEvidence}
+        />
       </div>
       <ScrollRegion label={COPY.scrollRegion.table(copy.periodsTable)} className={styles.scroll}>
         <table className={styles.periods}>

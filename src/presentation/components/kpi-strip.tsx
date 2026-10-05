@@ -26,6 +26,8 @@ interface KpiStripProps {
   readonly onShowEvidence?: ((target: KpiEvidenceTarget) => void) | undefined
   /** 지정하면 예산 지표에 예산 입력 버튼을 둔다. */
   readonly onEditBudget?: (() => void) | undefined
+  /** 조합 금액의 주어다. 지정하지 않으면 '선택 조합'을 사용한다. 요약 화면은 추천 조합 기준이면 '추천 조합'을 지정한다. */
+  readonly subject?: string
 }
 
 /**
@@ -38,6 +40,7 @@ export function KpiStrip({
   baselineName,
   onShowEvidence,
   onEditBudget,
+  subject,
 }: KpiStripProps) {
   const copy = COPY.kpi
   const evidence = (target: KpiEvidenceTarget, label: string, text?: string) =>
@@ -64,7 +67,7 @@ export function KpiStrip({
         value={<CostValueCell cost={summary.budget.cumulative} compact />}
         note={requiredBudgetNote(rangeLabel, summary)}
         extra={<BudgetRange summary={summary} />}
-        actions={[evidence('selected', COPY.totalsEvidence.selectedButton)]}
+        actions={[evidence('selected', COPY.totalsEvidence.selectedButton(subject))]}
       />
       <KpiTile
         label={copy.savings(baselineName)}

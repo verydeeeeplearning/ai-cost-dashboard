@@ -25,6 +25,8 @@ export interface TotalsLabels {
   readonly option: (optionId: string) => string
   /** 누적 기간 표기다. 예를 들어 '1년차~3년차 누적'이다. */
   readonly range: string
+  /** 조합 금액의 주어다. 지정하지 않으면 '선택 조합'을 사용한다. */
+  readonly subject?: string
 }
 
 /**
@@ -40,9 +42,9 @@ export function totalsEvidence(
   if (target === 'difference') {
     return {
       title: copy.differenceTitle,
-      note: copy.differenceNote,
+      note: copy.differenceNote(labels.subject),
       sections: [
-        cumulativeSection(view.selected, copy.selectedCumulative(labels.range)),
+        cumulativeSection(view.selected, copy.selectedCumulative(labels.range, labels.subject)),
         cumulativeSection(view.baseline, copy.baselineCumulative(labels.range)),
       ],
     }
@@ -50,10 +52,10 @@ export function totalsEvidence(
   const totals = target === 'selected' ? view.selected : view.baseline
   const cumulativeHeading =
     target === 'selected'
-      ? copy.selectedCumulative(labels.range)
+      ? copy.selectedCumulative(labels.range, labels.subject)
       : copy.baselineCumulative(labels.range)
   return {
-    title: target === 'selected' ? copy.selectedTitle : copy.baselineTitle,
+    title: target === 'selected' ? copy.selectedTitle(labels.subject) : copy.baselineTitle,
     sections: totalsSections(totals, labels, cumulativeHeading),
   }
 }
@@ -91,7 +93,7 @@ export function periodEvidence(
   const period = view.selected.periods.find((item) => item.periodId === periodId)
   const label = labels.period(periodId)
   return {
-    title: COPY.periodChart.evidenceTitle(label),
+    title: COPY.periodChart.evidenceTitle(label, labels.subject),
     sections: (period?.options ?? []).map((option) => ({
       heading: COPY.totalsEvidence.optionPeriod(label, labels.option(option.optionId)),
       cost: option.cost,

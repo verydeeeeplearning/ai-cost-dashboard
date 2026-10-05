@@ -127,7 +127,7 @@ export function ReportView({ report, onShowEvidence }: ReportViewProps) {
         {onShowEvidence === undefined ? null : (
           <p className={styles.tools}>
             <EvidenceButton
-              label={COPY.totalsEvidence.periodsButton}
+              label={COPY.totalsEvidence.periodsButton()}
               onClick={() => onShowEvidence('selected')}
             />
           </p>

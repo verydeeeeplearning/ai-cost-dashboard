@@ -8,13 +8,15 @@ interface SensitivityChartProps {
   readonly assumptions: readonly AssumptionDto[]
   /** 기준 가정의 선택 조합 누적 금액이다. 막대의 기준선이다. */
   readonly base: CostValueDto
+  /** 조합 금액의 주어다. 지정하지 않으면 '선택 조합'을 사용한다. 요약 화면은 추천 조합 기준이면 '추천 조합'을 지정한다. */
+  readonly subject?: string
 }
 
 /**
  * 가정별 영향 차트다. 가정마다 낮음 값과 높음 값을 적용한 누적 금액을 기준 금액의 양쪽 막대로 그리고,
  * 변화 폭이 큰 가정부터 나열한다. 금액이 미산정인 가정은 막대 대신 미산정으로 표시하고 마지막에 둔다.
  */
-export function SensitivityChart({ assumptions, base }: SensitivityChartProps) {
+export function SensitivityChart({ assumptions, base, subject }: SensitivityChartProps) {
   const copy = COPY.sensitivity
   const sorted = sortBySwing(assumptions)
   const scale = scaleOf(sorted, base)
@@ -37,7 +39,7 @@ export function SensitivityChart({ assumptions, base }: SensitivityChartProps) {
           </li>
         </ul>
       </figcaption>
-      <p className={styles.note}>{copy.note}</p>
+      <p className={styles.note}>{copy.note(subject)}</p>
       {sorted.length === 0 ? (
         <p className={styles.note}>{COPY.assumptions.empty}</p>
       ) : (
