@@ -224,8 +224,9 @@ test('환율을 선택해 저장한 견적은 새 개정 뒤에도 적용 환율
   const bar = page.getByRole('banner', { name: '시나리오 정보' })
   const fx = bar.getByRole('combobox', { name: '환율 기준' })
   await expect(fx).toHaveValue(`fx:${latest}`)
+  // 기준일은 고정 값이므로, 실행일이 기준일에서 7일을 넘으면 화면은 '(7일 초과)'를 함께 표시한다.
   await expect(fx.locator('option').nth(1)).toHaveText(
-    '조직 기본 환율 · 조직 수동 기준 · 1 USD = 1,400 KRW · 기준일 2026-09-27',
+    /^조직 기본 환율 · 조직 수동 기준 · 1 USD = 1,400 KRW · 기준일 2026-09-27(\(7일 초과\))?$/,
   )
   await expect(
     bar.getByText(/이 견적의 적용 환율은 1 USD = 1,355.4 KRW\(2026-09-30\)/),
