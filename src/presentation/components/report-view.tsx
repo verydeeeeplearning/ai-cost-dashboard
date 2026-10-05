@@ -83,6 +83,9 @@ export function ReportView({ report, onShowEvidence }: ReportViewProps) {
   return (
     <article aria-labelledby={titleId} className={styles.sheet} data-print-document="report">
       <header className={styles.header}>
+        {summary.exampleOrganization ? (
+          <span className={styles.example}>{COPY.exampleNotice.badge}</span>
+        ) : null}
         <h1 id={titleId} className={styles.title}>
           {copy.title}
         </h1>

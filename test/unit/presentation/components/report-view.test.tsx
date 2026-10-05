@@ -401,4 +401,15 @@ describe('ReportView 근거 보기', () => {
       [{ workloadId: 'analysis' }],
     ])
   })
+  it('예시 조직으로 계산한 보고서는 용지 머리에 예시 표시를 둔다', async () => {
+    // Arrange
+    const { report } = await reportFixture()
+    const example = { ...report, summary: { ...report.summary, exampleOrganization: true } }
+
+    // Act
+    render(<ReportView report={example} />)
+
+    // Assert
+    expect(within(screen.getByRole('article')).getByText('예시 조직 기준')).toBeInTheDocument()
+  })
 })

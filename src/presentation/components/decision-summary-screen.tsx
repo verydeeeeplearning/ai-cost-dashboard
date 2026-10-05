@@ -9,7 +9,7 @@ import type { ScenarioOverviewDto } from '@/application/dtos/scenario-overview'
 import type { Result } from '@/application/errors'
 import type { ViewMode } from '@/application/ports/share-state-codec'
 import { COPY } from '@/presentation/copy'
-import { periodRangeLabel, periodSpanLabel } from '@/presentation/view-models/format'
+import { formatMoney, periodRangeLabel, periodSpanLabel } from '@/presentation/view-models/format'
 import { withScenarioField } from '@/presentation/view-models/scenario-edits'
 import { settle, type ScreenErrorDto } from '@/presentation/view-models/screen-result'
 import { reportBrief } from '@/presentation/view-models/report-view'
@@ -90,6 +90,11 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
   const [viewMode, setViewMode] = useState<ViewMode>(props.initialViewMode ?? 'review')
   const [evidenceTarget, setEvidenceTarget] = useState<SummaryEvidenceTarget>()
   const [editingBudget, setEditingBudget] = useState(false)
+  // 추천 조합이나 절감 기회를 적용하기 전의 시나리오와 누적 비용이다. 되돌리기에 사용한다.
+  const [applied, setApplied] = useState<{
+    readonly previous: ScenarioInput
+    readonly total: string
+  }>()
   const closeEvidence = useCallback(() => setEvidenceTarget(undefined), [])
 
   useEffect(() => {
@@ -158,7 +163,14 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
   const applySelection =
     onScenarioChange === undefined
       ? undefined
-      : (changes: readonly SelectionChangeDto[]) =>
+      : (changes: readonly SelectionChangeDto[]) => {
+          setApplied({
+            previous: scenario,
+            total:
+              summary.budget.cumulative.status === 'calculated'
+                ? formatMoney(summary.budget.cumulative.value)
+                : COPY.summaryPage.unknownTotal,
+          })
           onScenarioChange({
             ...scenario,
             selection: {
@@ -166,6 +178,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
               ...Object.fromEntries(changes.map((item) => [item.workloadId, item.toOptionId])),
             },
           })
+        }
 
   // 다시 계산하지 못하면 이전 입력 기준 결과를 그대로 두므로, 결과가 현재 입력 기준이 아니라는 사실을 알린다.
   const failure =
@@ -176,6 +189,24 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
     )
   const toolbar = (
     <div className={styles.toolbar}>
+      {/* 조합을 적용한 결과를 알리는 영역이다. 화면 낭독기가 변경을 읽도록 내용이 없어도 영역을 유지한다. */}
+      <p role="status" className={styles.applied} data-testid="selection-applied">
+        {applied === undefined ? null : (
+          <>
+            {COPY.summaryPage.applied(applied.total)}{' '}
+            <button
+              type="button"
+              className={styles.undo}
+              onClick={() => {
+                onScenarioChange?.(applied.previous)
+                setApplied(undefined)
+              }}
+            >
+              {COPY.summaryPage.undo}
+            </button>
+          </>
+        )}
+      </p>
       <div className={styles.controls}>
         <ViewModeToggle value={viewMode} onChange={setViewMode} />
         {props.editHref === undefined ? null : (

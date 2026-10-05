@@ -24,6 +24,17 @@
   border-bottom: 2px solid var(--ink);
 }
 
+/* 예시 조직 조건으로 계산한 보고서의 표시다. 인쇄한 용지에서도 실제 조직의 결과와 구분되도록 제목 위에 둔다. */
+.example {
+  justify-self: start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
 .title {
   margin: 0;
   font-size: var(--text-2xl);

@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useState, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import type { PeriodDto } from '@/application/dtos/common'
 import type { BudgetInput, BudgetMode } from '@/application/dtos/scenario-input'
 import { COPY } from '@/presentation/copy'
@@ -28,6 +28,13 @@ export function BudgetEditor({ budget, periods, currency, onApply, onCancel }: B
     budget?.mode === 'periods' ? budget.periods : {},
   )
   const [submitted, setSubmitted] = useState(false)
+  const form = useRef<HTMLFormElement>(null)
+  // 편집 영역은 핵심 지표 아래에 열리므로, 처음 열 때 첫 금액 칸으로 초점과 스크롤을 옮긴다.
+  useEffect(() => {
+    const first = form.current?.querySelector<HTMLInputElement>('input:not([type="radio"])')
+    first?.focus()
+    first?.scrollIntoView?.({ block: 'center' })
+  }, [])
 
   const fields =
     mode === 'total'
@@ -69,7 +76,7 @@ export function BudgetEditor({ budget, periods, currency, onApply, onCancel }: B
   }
 
   return (
-    <form aria-label={copy.label} className={styles.editor} onSubmit={submit} noValidate>
+    <form ref={form} aria-label={copy.label} className={styles.editor} onSubmit={submit} noValidate>
       <fieldset className={styles.modes}>
         <legend className={styles.legend}>{copy.mode}</legend>
         {(['total', 'periods'] as const).map((item) => (

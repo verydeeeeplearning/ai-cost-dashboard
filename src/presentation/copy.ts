@@ -1210,6 +1210,9 @@ export const COPY = {
     noOpportunities: '업무 1개의 대안만 바꿔 비용을 줄일 수 있는 변경이 없다.',
   },
   summaryPage: {
+    applied: (total: string) => `업무별 선택을 바꿨다. 바꾸기 전 누적 비용은 ${total}이다.`,
+    undo: '이전 선택으로 되돌리기',
+    unknownTotal: '미산정',
     title: '의사결정 요약',
     description:
       '선택 조합의 결론, 추천 조합과 절감 기회, 결론이 달라지는 조건, 비교 조건 점검 결과, 확인이 필요한 가정을 한 화면에 보여준다. 결론은 결론 표시 조건을 충족할 때만 표시한다.',

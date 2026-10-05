@@ -124,6 +124,35 @@ describe('DecisionSummaryScreen', () => {
     )
   })
 
+  it('추천 조합을 적용하면 바꾸기 전 금액과 함께 변경을 알리고, 이전 선택으로 되돌릴 수 있다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    const onScenarioChange = vi.fn()
+    await renderScreen({ onScenarioChange })
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '추천 조합 적용' }))
+
+    // Assert
+    expect(screen.getByTestId('selection-applied')).toHaveTextContent(
+      /바꾸기 전 누적 비용은 \S+이다/,
+    )
+    await user.click(screen.getByRole('button', { name: '이전 선택으로 되돌리기' }))
+    expect(onScenarioChange).toHaveBeenLastCalledWith(syntheticScenario())
+  })
+
+  it('예산 입력을 열면 입력 칸으로 초점을 옮긴다', async () => {
+    // Arrange
+    const user = userEvent.setup()
+    await renderScreen({ onScenarioChange: vi.fn() })
+
+    // Act
+    await user.click(screen.getByRole('button', { name: '예산 입력' }))
+
+    // Assert
+    expect(screen.getByLabelText('누적 예산(USD)')).toHaveFocus()
+  })
+
   it('추천 조합의 변경이 1개이면, 같은 변경의 절감 기회 행만 표시하고, 전체 적용 행을 중복해 표시하지 않는다', async () => {
     // Arrange: chat을 이미 API api-balanced로 선택했으므로, 추천 조합은 analysis 1개만 바꾼다.
     await renderScreen({
