@@ -4,6 +4,8 @@ import { expect, test, type Page } from '@playwright/test'
 
 const headline = (page: Page) =>
   page.getByRole('region', { name: '결론', exact: true }).locator('h3')
+/** 도구 줄의 계산 기준 안내다. 추천 조합 기준이면 현재 선택 조합의 누적 비용과 차이를 표시한다. */
+const basisNotice = (page: Page) => page.getByTestId('summary-basis')
 /** 문맥 막대에 표시한 현재 시나리오의 계산 실행 ID다. */
 const runId = (page: Page) =>
   page.getByRole('banner', { name: '시나리오 정보' }).getByText(/^run-[0-9a-f]{16}$/)
@@ -14,14 +16,15 @@ async function openSummary(page: Page, path = '/') {
 }
 
 test.describe('의사결정 요약 화면', () => {
-  test('탭 없이 결론과 추천 조합을 표시하고, 추천 조합을 적용하면, 필요 예산이 줄고, 조합 화면의 리서치 선택이 바뀐다', async ({
+  test('탭 없이 추천 조합 기준의 결론과 필요 예산을 표시하고, 선택 조합 기준으로 전환할 수 있으며, 추천 조합을 적용하면 선택 조합 기준 결론으로 바뀌고 조합 화면의 리서치 선택이 바뀐다', async ({
     page,
   }) => {
     await openSummary(page)
     await expect(page.getByRole('tablist')).toHaveCount(0)
     await expect(headline(page)).toContainText(
-      '누적 예상 비용은 $1.74M이며, Closed API 전면 사용보다',
+      '추천 조합의 1년차~3년차 누적 예상 비용은 $1.53M이며, Closed API 전면 사용보다',
     )
+    await expect(basisNotice(page)).toContainText('현재 선택 조합은 $1.74M로 $217K 높고')
     const recommended = page.getByRole('region', { name: '추천 조합' })
     await expect(recommended).toContainText('선택 조합보다 $217K 절감')
     await expect(recommended.getByRole('list', { name: '바뀌는 업무' })).toHaveText(
@@ -30,11 +33,24 @@ test.describe('의사결정 요약 화면', () => {
     const budget = page.getByRole('region', { name: '핵심 지표' }).getByRole('group', {
       name: '필요 예산',
     })
+    await expect(budget).toContainText('$1.53M')
+
+    await basisNotice(page).getByRole('button', { name: '선택 조합 기준으로 보기' }).click()
+
     await expect(budget).toContainText('$1.74M')
+    await expect(headline(page)).toContainText(
+      '업무별로 선택한 배포 방식 조합의 1년차~3년차 누적 예상 비용은 $1.74M이며',
+    )
+    await basisNotice(page).getByRole('button', { name: '추천 조합 기준으로 보기' }).click()
+    await expect(budget).toContainText('$1.53M')
 
     await recommended.getByRole('button', { name: '추천 조합 적용' }).click()
 
+    await expect(headline(page)).toContainText(
+      '업무별로 선택한 배포 방식 조합의 1년차~3년차 누적 예상 비용은 $1.53M이며',
+    )
     await expect(budget).toContainText('$1.53M')
+    await expect(basisNotice(page)).toBeEmpty()
     await expect(recommended).toContainText('현재 선택 조합이 조건을 충족하는 최저 비용 조합이다.')
     await page
       .getByRole('navigation', { name: '화면' })
@@ -84,7 +100,8 @@ test.describe('의사결정 요약 화면', () => {
       await openSummary(page, `${link.pathname}${link.search}`)
 
       await expect(page.getByRole('tablist')).toHaveCount(0)
-      await expect(headline(page)).toContainText('누적 예상 비용은 $1.74M')
+      await expect(headline(page)).toContainText('누적 예상 비용은 $1.53M')
+      await expect(basisNotice(page)).toContainText('현재 선택 조합은 $1.74M')
     })
   }
 
@@ -94,7 +111,7 @@ test.describe('의사결정 요약 화면', () => {
 
     await page.getByRole('button', { name: '발표 보기' }).click()
 
-    await expect(page.getByRole('list', { name: '선택 조합의 비교 조건' })).toBeHidden()
+    await expect(page.getByRole('list', { name: '추천 조합의 비교 조건' })).toBeHidden()
     await expect(runId(page)).toHaveText(record ?? '')
   })
 
@@ -163,11 +180,13 @@ test.describe('의사결정 요약 화면', () => {
     await page.getByRole('button', { name: '기준안 대비 차이 근거 보기' }).click()
 
     const difference = page.getByRole('dialog', { name: '기준안 대비 차이 근거' })
-    await expect(difference).toContainText('차이 = 선택 조합 누적 금액 − 기준안 누적 금액')
-    await expect(difference).toContainText('선택 조합 1년차~3년차 누적')
+    await expect(difference).toContainText('차이 = 추천 조합 누적 금액 − 기준안 누적 금액')
+    await expect(difference).toContainText('추천 조합 1년차~3년차 누적')
     await expect(difference).toContainText('기준안 1년차~3년차 누적')
     await page.keyboard.press('Escape')
 
+    // 자체 운영(GPU) 근거는 현재 선택 조합에 있으므로 선택 조합 기준으로 전환해 확인한다.
+    await basisNotice(page).getByRole('button', { name: '선택 조합 기준으로 보기' }).click()
     await page.getByRole('button', { name: '선택 조합 합계 근거 보기' }).click()
 
     const selected = page.getByRole('dialog', { name: '선택 조합 합계 근거' })
@@ -182,7 +201,7 @@ test.describe('의사결정 요약 화면', () => {
     const bar = page.getByRole('banner', { name: '시나리오 정보' })
     await bar.getByRole('combobox', { name: '표시 통화' }).selectOption('KRW')
 
-    await expect(headline(page)).toContainText('누적 예상 비용은 ₩23.6억이며')
+    await expect(headline(page)).toContainText('누적 예상 비용은 ₩20.7억이며')
     await page.getByRole('button', { name: '직원 1인당 월 비용 근거 보기' }).click()
     const step = page.getByRole('dialog').getByRole('region', { name: '표시 통화 환산' })
     await expect(step).toContainText('1,355.05원/달러')
@@ -195,7 +214,7 @@ test.describe('의사결정 요약 화면', () => {
     const rate = bar.getByRole('textbox', { name: '환율 (KRW/USD)' })
     await rate.fill('1,400')
     await rate.press('Enter')
-    await expect(headline(page)).toContainText('누적 예상 비용은 ₩24.4억이며')
+    await expect(headline(page)).toContainText('누적 예상 비용은 ₩21.4억이며')
     await expect(rate).toBeFocused()
     await expect(rate).toHaveValue('1400')
   })

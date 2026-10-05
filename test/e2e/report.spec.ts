@@ -79,6 +79,11 @@ test.describe('검토 보고서 화면', () => {
     await openExample(page, '/')
     await expect(page.getByRole('region', { name: '추천 조합' })).toBeVisible()
     const record = await barRunId(page).textContent()
+    // 보고서는 확정한 선택 조합 기준이므로, 요약 화면도 선택 조합 기준으로 전환해 결론을 비교한다.
+    await page
+      .getByTestId('summary-basis')
+      .getByRole('button', { name: '선택 조합 기준으로 보기' })
+      .click()
     const headline = await page
       .getByRole('region', { name: '결론', exact: true })
       .locator('h3')
@@ -92,6 +97,31 @@ test.describe('검토 보고서 화면', () => {
     await expect(page).toHaveURL(/\/report\?s=/)
     await expect(reportArticle(page)).toBeVisible()
     await expect(page.getByRole('region', { name: '계산 기준' })).toContainText(record ?? '')
+    await expect(page.getByRole('group', { name: '배포 방식 선택' })).toContainText(headline ?? '')
+    await expect(barRunId(page)).toHaveText(record ?? '')
+  })
+
+  test('요약 화면에서 추천 조합으로 확정하면 보고서가 요약 화면과 같은 결론 문장과 필요 예산을 표시한다', async ({
+    page,
+  }) => {
+    await openExample(page, '/')
+    const basis = page.getByTestId('summary-basis')
+    await expect(basis).toContainText('추천 조합 기준으로 표시한다')
+    const conclusion = page.getByRole('region', { name: '결론', exact: true }).locator('h3')
+
+    await basis.getByRole('button', { name: '추천 조합으로 확정' }).click()
+
+    await expect(basis).toBeEmpty()
+    await expect(conclusion).toContainText('업무별로 선택한 배포 방식 조합의')
+    await expect(conclusion).toContainText('$1.53M')
+    const headline = await conclusion.textContent()
+    const record = await barRunId(page).textContent()
+    await page
+      .getByRole('navigation', { name: '화면' })
+      .getByRole('link', { name: '검토 보고서' })
+      .click()
+
+    await expect(reportArticle(page)).toBeVisible()
     await expect(page.getByRole('group', { name: '배포 방식 선택' })).toContainText(headline ?? '')
     await expect(barRunId(page)).toHaveText(record ?? '')
   })

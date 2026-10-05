@@ -111,7 +111,8 @@ test.describe('시나리오 저장·불러오기', () => {
     const yearOnePreset = page
       .getByRole('group', { name: '연차 사용량' })
       .getByRole('button', { name: /^1년차 / })
-    const summaryHeadline = page.getByRole('region', { name: '결론', exact: true }).locator('h3')
+    // 요약 화면은 추천 조합 기준으로 표시하므로, 불러온 선택 조합의 금액은 계산 기준 안내에서 확인한다.
+    const summarySelected = page.getByTestId('summary-basis')
     const experimentsBase = page
       .getByRole('region', { name: '실험 결과 요약' })
       .getByText(/^\$[\d.]+M$/)
@@ -138,9 +139,9 @@ test.describe('시나리오 저장·불러오기', () => {
     await expect(page.getByTestId('selected-total')).toHaveText('$1.79M')
 
     await nav.getByRole('link', { name: '검토 홈' }).click()
-    await expect(summaryHeadline).toContainText('$1.79M')
+    await expect(summarySelected).toContainText('현재 선택 조합은 $1.79M')
     await loadSaved()
-    await expect(summaryHeadline).toContainText('$1.71M')
+    await expect(summarySelected).toContainText('현재 선택 조합은 $1.71M')
 
     await nav.getByRole('link', { name: '비용·개선' }).click()
     await employees.fill('9000')

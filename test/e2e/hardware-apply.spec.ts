@@ -59,9 +59,11 @@ test.describe('하드웨어 대안 적용', () => {
 
     await navigate(page, '검토 홈')
 
+    // 추천 조합이 더 저렴하므로 필요 예산은 추천 조합 기준이고, 현재 선택 조합의 금액은 기준 안내에 표시한다.
     await expect(
       page.getByRole('region', { name: '핵심 지표' }).getByRole('group', { name: '필요 예산' }),
-    ).toContainText('$1.56M')
+    ).toContainText('$1.53M')
+    await expect(page.getByTestId('summary-basis')).toContainText('현재 선택 조합은 $1.56M')
     const recommended = page.getByRole('region', { name: '추천 조합' })
     await expect(recommended.getByRole('list', { name: '바뀌는 업무' })).toHaveText(
       '리서치·의사결정: NeoCloud GPU · B200 → Open API · Balanced',
