@@ -6,7 +6,7 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .table th,
@@ -18,7 +18,7 @@
 }
 
 .table thead th {
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--muted);
   white-space: nowrap;

@@ -144,10 +144,10 @@
   margin: 0;
   padding: 6px 10px;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   box-shadow: 0 4px 12px rgb(0 0 0 / 8%);
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.5;
   color: var(--ink-2);
   overflow-wrap: anywhere;
@@ -208,17 +208,17 @@
   gap: 4px;
   flex: 1;
   min-width: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--ink-2);
 }
 
 .shareInput {
   font: inherit;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-sm);
   width: 100%;
   padding: 6px 8px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line-strong);
   background: var(--surface-2);
   color: var(--ink);
@@ -226,9 +226,9 @@
 
 .close {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-sm);
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink-2);
@@ -289,14 +289,14 @@
 
 .fxNote {
   flex-basis: 100%;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
 .rateError {
   flex-basis: 100%;
   contain: inline-size;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--warn-ink);
 }
@@ -312,7 +312,7 @@
     max-width: calc(100vw - 2 * var(--page-gutter));
     padding: 4px 8px;
     border: 1px solid var(--warn-ink);
-    border-radius: 6px;
+    border-radius: var(--radius-sm);
     background: var(--surface);
   }
 
@@ -328,7 +328,7 @@
 }
 
 .rateLabel {
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--muted);
   white-space: nowrap;
@@ -336,12 +336,12 @@
 
 .rateInput {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   width: 9ch;
   padding: 2px 6px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink);
@@ -357,7 +357,7 @@
  */
 .rateTag {
   display: inline-grid;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--muted);
   white-space: nowrap;
@@ -403,7 +403,7 @@
 }
 
 .versionStatus {
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 500;
   color: var(--muted);
   white-space: nowrap;
@@ -438,7 +438,7 @@
 
 .versionConfirmText {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.5;
   color: var(--ink-2);
 }

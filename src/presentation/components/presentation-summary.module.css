@@ -7,6 +7,7 @@
   padding: clamp(20px, 2.6vw, 48px);
   border: 1px solid var(--line);
   border-radius: var(--card-radius);
+  box-shadow: var(--shadow-1);
   background: var(--surface);
 }
 
@@ -28,7 +29,7 @@
 
 .label {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--muted);
 }
@@ -36,17 +37,19 @@
 .fullscreen {
   padding: 6px 14px;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--text-md);
   font-weight: 600;
   cursor: pointer;
 }
 
-.fullscreen:hover {
-  background: var(--surface-2);
+@media (hover: hover) and (pointer: fine) {
+  .fullscreen:hover {
+    background: var(--surface-2);
+  }
 }
 
 .fullscreen:focus-visible {
@@ -68,7 +71,7 @@
   padding: 2px 12px;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  font-size: 15px;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--ink-2);
 }

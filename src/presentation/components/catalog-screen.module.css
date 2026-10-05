@@ -54,8 +54,10 @@
   border-right: 0;
 }
 
-.segment:hover {
-  background: var(--surface-2);
+@media (hover: hover) and (pointer: fine) {
+  .segment:hover {
+    background: var(--surface-2);
+  }
 }
 
 .segment[aria-pressed='true'] {
@@ -534,6 +536,8 @@
   white-space: nowrap;
 }
 
-.rowAction:hover {
-  background: var(--accent-weak);
+@media (hover: hover) and (pointer: fine) {
+  .rowAction:hover {
+    background: var(--accent-weak);
+  }
 }

@@ -155,6 +155,23 @@ describe('ReportBrief', () => {
     expect(article).toHaveTextContent(report.record.runId)
   })
 
+  it('임원 요약 용지(brief-sheet)는 결론, 필요 예산, 절감액을 앞에 두고 확인 항목을 뒤에 둔다', async () => {
+    // Arrange
+    const { report } = await reportFixture()
+
+    // Act
+    render(<ReportBrief brief={reportBrief(report)} />)
+
+    // Assert
+    const sheet = screen.getByTestId('brief-sheet')
+    expect(sheet).toBe(screen.getByRole('article', { name: '임원 요약' }))
+    const names = within(sheet)
+      .getAllByRole('region')
+      .map((region) => region.getAttribute('aria-label') ?? region.querySelector('h2')?.textContent)
+    expect(names.slice(0, 3)).toEqual(['결론', '필요 예산', '절감액'])
+    expect(names.indexOf('확정에 필요한 항목')).toBeGreaterThan(2)
+  })
+
   it('조건부 사유나 확정에 필요한 항목이 없으면 없다고 표시한다', async () => {
     // Arrange
     const { report } = await reportFixture()

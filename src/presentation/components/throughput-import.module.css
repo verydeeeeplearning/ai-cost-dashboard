@@ -59,8 +59,10 @@
   color: var(--ink);
 }
 
-.fileInput:hover + .fileButton {
-  background: var(--surface-2);
+@media (hover: hover) and (pointer: fine) {
+  .fileInput:hover + .fileButton {
+    background: var(--surface-2);
+  }
 }
 
 .fileInput:focus-visible + .fileButton {

@@ -417,8 +417,10 @@
   cursor: pointer;
 }
 
-.apply:hover:not(:disabled) {
-  background: var(--accent-weak);
+@media (hover: hover) and (pointer: fine) {
+  .apply:hover:not(:disabled) {
+    background: var(--accent-weak);
+  }
 }
 
 .apply:disabled {

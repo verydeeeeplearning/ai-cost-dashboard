@@ -20,7 +20,7 @@
 .legend {
   float: left;
   margin-right: 12px;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--muted);
 }
@@ -29,7 +29,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13.5px;
+  font-size: var(--text-md);
 }
 
 .fields {
@@ -45,16 +45,16 @@
 }
 
 .fieldLabel {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--ink-2);
 }
 
 .input {
   font: inherit;
   font-family: var(--font-num);
-  font-size: 13.5px;
+  font-size: var(--text-md);
   padding: 6px 8px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink);
@@ -65,7 +65,7 @@
 }
 
 .error {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--crit-ink);
 }
 
@@ -78,9 +78,9 @@
 .primary,
 .button {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-sm);
   padding: 6px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink);

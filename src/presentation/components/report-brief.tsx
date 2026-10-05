@@ -12,7 +12,12 @@ export function ReportBrief({ brief }: { readonly brief: ReportBriefView }) {
   const copy = COPY.reportPage.brief
   const { sections } = copy
   return (
-    <article aria-labelledby={titleId} className={styles.sheet} data-print-document="brief">
+    <article
+      aria-labelledby={titleId}
+      className={styles.sheet}
+      data-print-document="brief"
+      data-testid="brief-sheet"
+    >
       <header className={styles.header}>
         <h1 id={titleId} className={styles.title}>
           {copy.title}

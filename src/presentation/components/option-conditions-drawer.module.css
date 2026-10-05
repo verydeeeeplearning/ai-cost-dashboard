@@ -1,7 +1,7 @@
 .table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .table th,
@@ -13,7 +13,7 @@
 }
 
 .table thead th {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
   font-weight: 600;
 }
@@ -48,7 +48,7 @@
  */
 .source {
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .source > * {
@@ -81,7 +81,7 @@
 
 .note {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
   line-height: 1.6;
 }

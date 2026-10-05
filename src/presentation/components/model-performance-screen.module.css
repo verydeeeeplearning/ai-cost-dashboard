@@ -102,6 +102,7 @@
   padding: 20px;
   border: 1px solid var(--line);
   border-radius: var(--card-radius);
+  box-shadow: var(--shadow-1);
   background: var(--surface);
 }
 
@@ -208,7 +209,7 @@
 }
 
 .selfHost {
-  font-size: 13px;
+  font-size: var(--text-sm);
   min-width: 160px;
 }
 

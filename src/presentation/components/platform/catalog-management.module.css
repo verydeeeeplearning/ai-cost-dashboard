@@ -1,13 +1,13 @@
 .scope {
   display: grid;
   gap: 4px;
-  font-size: 14px;
+  font-size: var(--text-md);
 }
 .scope select {
   min-width: 220px;
   padding: 6px 8px;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
@@ -21,22 +21,22 @@
 .summary > div {
   padding: 12px 14px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
 }
 .summary dt {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 .summary dd {
   margin: 4px 0 0;
-  font-size: 18px;
+  font-size: var(--text-lg);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 .summary dd.subtle {
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 400;
 }
 .stack {
@@ -51,7 +51,7 @@
 }
 .tableSection h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: var(--text-lg);
 }
 .tableSection p {
   margin: 0;
@@ -68,7 +68,7 @@
   gap: 16px;
   padding: 16px;
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
 }
 .facts {
@@ -90,11 +90,11 @@
 }
 .actions h2 {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--text-base);
 }
 .actions p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--text-md);
 }
 /* 탭 영역이 표의 최소 폭만큼 넓어지지 않도록, 넓은 표는 표 영역 안에서 가로로 스크롤한다. */
 .panel {
@@ -136,13 +136,13 @@
 .filters label {
   display: grid;
   gap: 4px;
-  font-size: 14px;
+  font-size: var(--text-md);
 }
 .filters select {
   min-width: 160px;
   padding: 6px 8px;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
@@ -150,5 +150,5 @@
 .filters p {
   margin: 0;
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: var(--text-md);
 }

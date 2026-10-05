@@ -1,9 +1,9 @@
 .notice {
   margin: 0;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.55;
   color: var(--ink-2);
 }
@@ -17,7 +17,7 @@
 
 .heading {
   margin: 0;
-  font-size: 14.5px;
+  font-size: var(--text-md);
   font-weight: 700;
 }
 
@@ -28,14 +28,14 @@
 
 .note {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.55;
   color: var(--muted);
 }
 
 .warning {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.55;
   font-weight: 600;
   color: var(--warn-ink);
@@ -47,7 +47,7 @@
 }
 
 .label {
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -61,9 +61,9 @@
   flex: 1;
   min-width: 0;
   font: inherit;
-  font-size: 13.5px;
+  font-size: var(--text-md);
   padding: 6px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink);
@@ -75,7 +75,7 @@
 
 .error {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--warn-ink);
 }
@@ -84,9 +84,9 @@
 .secondary,
 .danger {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-sm);
   padding: 5px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -104,8 +104,10 @@
   color: var(--ink);
 }
 
-.secondary:hover {
-  background: var(--surface-2);
+@media (hover: hover) and (pointer: fine) {
+  .secondary:hover {
+    background: var(--surface-2);
+  }
 }
 
 .secondary[aria-expanded='true'] {
@@ -124,14 +126,14 @@
   gap: 8px;
   padding: 10px 12px;
   border: 1px solid var(--warn-ink);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
 }
 
 /* 확인 문구와 알림에는 시나리오 이름이 들어가므로, 공백 없는 긴 이름도 창 폭 안에서 줄을 바꾼다. */
 .confirmText {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.55;
   color: var(--ink);
   overflow-wrap: anywhere;
@@ -145,7 +147,7 @@
 
 .message {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--ink-2);
   overflow-wrap: anywhere;
 }
@@ -184,14 +186,14 @@
 }
 
 .entryName {
-  font-size: 13.5px;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--ink);
   overflow-wrap: anywhere;
 }
 
 .entryTime {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }

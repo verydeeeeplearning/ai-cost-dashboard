@@ -312,6 +312,18 @@
     border-top: 0;
   }
 
+  /* 좁은 화면에서는 묶음 이름과 링크를 한 줄에 두어, 분석 도구 단추와 같은 높이에 정렬한다. */
+  .management {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 8px;
+  }
+
+  .groupTitle {
+    padding: 0 0 0 10px;
+  }
+
   .list {
     display: flex;
     flex-wrap: wrap;

@@ -13,7 +13,9 @@
   vertical-align: middle;
 }
 
-.button:hover {
-  border-color: var(--accent);
-  color: var(--accent-ink);
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
 }

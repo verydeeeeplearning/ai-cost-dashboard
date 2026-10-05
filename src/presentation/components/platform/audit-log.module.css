@@ -8,7 +8,7 @@
 
 .page h1 {
   margin: 0;
-  font-size: 28px;
+  font-size: var(--text-2xl);
 }
 
 .page header p {
@@ -31,7 +31,7 @@
   display: grid;
   gap: 6px;
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .filters input,
@@ -39,7 +39,7 @@
   min-height: 34px;
   padding: 5px 8px;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
@@ -48,7 +48,7 @@
 .page button {
   padding: 7px 10px;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink);
   font: inherit;
@@ -67,7 +67,7 @@
 .page table code {
   display: block;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-sm);
   overflow-wrap: anywhere;
 }
 

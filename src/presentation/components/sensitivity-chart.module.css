@@ -15,7 +15,7 @@
 }
 
 .title {
-  font-size: 14px;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--ink);
 }
@@ -27,7 +27,7 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--ink-2);
 }
 
@@ -63,7 +63,7 @@
 
 .note {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -94,7 +94,7 @@
 
 .name {
   margin: 0;
-  font-size: 13.5px;
+  font-size: var(--text-md);
   font-weight: 600;
   line-height: 1.35;
 }
@@ -104,7 +104,7 @@
   padding: 1px 8px;
   border-radius: 999px;
   border: 1px solid var(--warn);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--warn-ink);
 }
@@ -139,7 +139,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--warn-ink);
 }
@@ -147,7 +147,7 @@
 .values {
   grid-area: values;
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }

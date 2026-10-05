@@ -20,7 +20,7 @@
 
 .dialog h2 {
   margin: 0 0 12px;
-  font-size: 19px;
+  font-size: var(--text-lg);
 }
 
 .dialog p {
@@ -37,7 +37,7 @@
 .actions button {
   padding: 8px 12px;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink);
   font: inherit;

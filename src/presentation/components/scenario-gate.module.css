@@ -15,19 +15,19 @@
 .issues {
   margin: 0;
   padding-left: 20px;
-  font-size: 13.5px;
+  font-size: var(--text-md);
 }
 
 .alert .hint {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
 .button {
   font: inherit;
-  font-size: 13.5px;
+  font-size: var(--text-md);
   padding: 6px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--accent);
   background: var(--accent);
   color: var(--on-accent);

@@ -1,5 +1,6 @@
 /*
- * 보고서 화면이다. 보고서는 A4 용지 폭으로 가운데에 두고, 넓은 화면에서는 보고서 오른쪽에 작업 영역을 고정한다.
+ * 보고서 화면이다. 보고서는 A4 용지 폭으로 두고, 넓은 화면에서는 다른 화면과 같이 본문 왼쪽 여백에 맞춘 뒤 보고서
+ * 오른쪽에 작업 영역을 고정한다.
  * 작업 영역과 보고서를 나란히 둘 폭이 없으면 작업 영역을 보고서 위에 둔다.
  */
 .screen {
@@ -26,11 +27,12 @@
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--card-radius);
+  box-shadow: var(--shadow-1);
 }
 
 .title {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 700;
   color: var(--ink-2);
 }
@@ -44,9 +46,9 @@
 .primary,
 .secondary {
   font: inherit;
-  font-size: 14px;
+  font-size: var(--text-md);
   padding: 6px 16px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   cursor: pointer;
   white-space: nowrap;
 }
@@ -70,8 +72,10 @@ a.secondary {
   text-decoration: none;
 }
 
-.secondary:hover {
-  background: var(--surface-2);
+@media (hover: hover) and (pointer: fine) {
+  .secondary:hover {
+    background: var(--surface-2);
+  }
 }
 
 .secondary[aria-disabled='true'] {
@@ -82,7 +86,7 @@ a.secondary {
 
 .status {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--ink-2);
   overflow-wrap: anywhere;
 }
@@ -92,7 +96,7 @@ a.secondary {
   padding-left: 16px;
   display: grid;
   gap: 4px;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.55;
   color: var(--muted);
 }
@@ -110,7 +114,7 @@ a.secondary {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 14px;
-  font-size: 13.5px;
+  font-size: var(--text-md);
 }
 
 .contents a {
@@ -118,9 +122,11 @@ a.secondary {
   text-decoration: none;
 }
 
-.contents a:hover {
-  color: var(--accent-ink);
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .contents a:hover {
+    color: var(--accent-ink);
+    text-decoration: underline;
+  }
 }
 
 /* 보고서(210mm)와 작업 영역(288px)을 나란히 둘 폭이 있으면 작업 영역을 보고서 오른쪽의 문맥 막대 아래에 고정한다. */
@@ -128,6 +134,7 @@ a.secondary {
   .layout {
     grid-template-columns: minmax(0, 210mm) 288px;
     grid-template-areas: 'document actions';
+    justify-content: start;
     align-items: start;
     gap: 24px;
   }
