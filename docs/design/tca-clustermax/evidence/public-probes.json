@@ -1,0 +1,2558 @@
+[
+  {
+    "id": "inferencex-openapi",
+    "url": "https://inferencex.semianalysis.com/api/openapi.json",
+    "httpStatus": 200,
+    "retrievedAt": "2026-10-05T16:16:57.933230+00:00",
+    "bytes": 301705,
+    "sha256": "3e1c02a4d06e4a8d64c1b6499713bde0afabae767f373ec295d819ff49a6847b",
+    "topLevelKeys": [
+      "openapi",
+      "info",
+      "servers",
+      "externalDocs",
+      "tags",
+      "paths",
+      "components"
+    ],
+    "kind": "public_response_observed",
+    "apiVersion": "1.0.0",
+    "operations": [
+      {
+        "path": "/api/v1/views/options",
+        "summary": "Discover every views-API option domain",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "format",
+            "required": false,
+            "default": "json"
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/inference",
+        "summary": "Get the main inference chart view",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "allPoints",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "best",
+            "required": false,
+            "default": true
+          },
+          {
+            "name": "date",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "dates",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "deployment",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "end",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "format",
+            "required": false,
+            "default": "json"
+          },
+          {
+            "name": "frameworks",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "gpus",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "metric",
+            "required": false,
+            "default": "y_tokensPerDollarH"
+          },
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "optimal",
+            "required": false,
+            "default": true
+          },
+          {
+            "name": "percentile",
+            "required": false,
+            "default": "p90"
+          },
+          {
+            "name": "power",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "precisions",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "priceSource",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "runId",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "sequence",
+            "required": false,
+            "default": "8k/1k"
+          },
+          {
+            "name": "spec",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "start",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "tcoBasis",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "unofficialrun",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "userCosts",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "userPowers",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "vendors",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "xmetric",
+            "required": false,
+            "default": "p90_ttft"
+          },
+          {
+            "name": "xmode",
+            "required": false,
+            "default": "interactivity"
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/historical",
+        "summary": "Get the historical trends view",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "deployment",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "end",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "extendToDate",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "format",
+            "required": false,
+            "default": "json"
+          },
+          {
+            "name": "frameworks",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "gpus",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "metric",
+            "required": false,
+            "default": "y_tokensPerDollarH"
+          },
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "precisions",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "priceSource",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "sequence",
+            "required": false,
+            "default": "8k/1k"
+          },
+          {
+            "name": "start",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "target",
+            "required": false,
+            "default": 35
+          },
+          {
+            "name": "tcoBasis",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "vendors",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/calculator",
+        "summary": "Interpolated calculator operating points",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "costProvider",
+            "required": false,
+            "default": "costh"
+          },
+          {
+            "name": "costType",
+            "required": false,
+            "default": "total"
+          },
+          {
+            "name": "costcap",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "date",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "format",
+            "required": false,
+            "default": "json"
+          },
+          {
+            "name": "gpus",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "hideSkuAboveConfigLimit",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "mode",
+            "required": false,
+            "default": "interactivity-to-throughput"
+          },
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "mw",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "percentile",
+            "required": false,
+            "default": "p90"
+          },
+          {
+            "name": "precisions",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "runId",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "sequence",
+            "required": false,
+            "default": "8k/1k"
+          },
+          {
+            "name": "target",
+            "required": false,
+            "default": 35
+          },
+          {
+            "name": "tcoBasis",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "unofficialrun",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/fleet",
+        "summary": "Fleet lifecycle economics",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "cache",
+            "required": false,
+            "default": 10
+          },
+          {
+            "name": "costProvider",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "costType",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "format",
+            "required": false,
+            "default": "json"
+          },
+          {
+            "name": "gpus",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "horizon",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "metric",
+            "required": false,
+            "default": "margin"
+          },
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "mtbi",
+            "required": false,
+            "default": 24
+          },
+          {
+            "name": "mw",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "oprice",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "percentile",
+            "required": false,
+            "default": "p90"
+          },
+          {
+            "name": "precisions",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "price",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "ramp",
+            "required": false,
+            "default": 0.5
+          },
+          {
+            "name": "recovery",
+            "required": false,
+            "default": 12
+          },
+          {
+            "name": "sequence",
+            "required": false,
+            "default": "8k/1k"
+          },
+          {
+            "name": "target",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "tcoBasis",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/evaluation",
+        "summary": "Get the evaluation chart view",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "unofficialrun",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "benchmark",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "date",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "format",
+            "required": false,
+            "default": "json"
+          },
+          {
+            "name": "gpus",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "precisions",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/reliability",
+        "summary": "Get the reliability chart view",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "asOf",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "format",
+            "required": false,
+            "default": "json"
+          },
+          {
+            "name": "gpus",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "range",
+            "required": false,
+            "default": "last-3-months"
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/gpu-specs",
+        "summary": "Get the GPU specs view",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "format",
+            "required": false,
+            "default": "json"
+          },
+          {
+            "name": "metric",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/overview",
+        "summary": "Get the overview cost matrix view",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "compare",
+            "required": false,
+            "default": "hardware"
+          },
+          {
+            "name": "engine",
+            "required": false,
+            "default": "community"
+          },
+          {
+            "name": "format",
+            "required": false,
+            "default": "json"
+          },
+          {
+            "name": "hwrows",
+            "required": false,
+            "default": "all"
+          },
+          {
+            "name": "models",
+            "required": false,
+            "default": "default"
+          },
+          {
+            "name": "ref",
+            "required": false,
+            "default": "b200"
+          },
+          {
+            "name": "rows",
+            "required": false,
+            "default": "all"
+          },
+          {
+            "name": "tier",
+            "required": false,
+            "default": 50
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/rankings",
+        "summary": "Get GPU ranking views",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "format",
+            "required": false,
+            "default": "json"
+          },
+          {
+            "name": "kind",
+            "required": false,
+            "default": "cheapest-gpu"
+          },
+          {
+            "name": "model",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "scenario",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/compare",
+        "summary": "Get a GPU pair comparison view",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "format",
+            "required": false,
+            "default": "json"
+          },
+          {
+            "name": "gpus",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "model",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "scenario",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "slug",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "tiers",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "variant",
+            "required": false,
+            "default": "default"
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/first-token",
+        "summary": "First-token winners",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "caps",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "costProvider",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "costType",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "date",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "gpus",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "minInteractivity",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "percentile",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "precisions",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "runId",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "sequence",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "tcoBasis",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "unofficialrun",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/cache-reuse",
+        "summary": "Cache-reuse curves",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "config",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "date",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "gpus",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "percentile",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "precisions",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "recipe",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "runId",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "sequence",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "tcoBasis",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "unofficialrun",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/profit-estimator",
+        "summary": "Profit per chip-hour",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "cacheHitMode",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "cachedInputPrice",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "costProvider",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "customCosts",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "date",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "dates",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "end",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "gpus",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "inputPrice",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "labCut",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "outputPrice",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "percentile",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "powerBasis",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "precisions",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "priceSource",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "runId",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "sequence",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "start",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "target",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "tcoBasis",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "unofficialrun",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "utilization",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/profit-estimator-per-gigawatt",
+        "summary": "Profit per gigawatt-year",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "cacheHitMode",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "cachedInputPrice",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "costProvider",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "customCosts",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "date",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "dates",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "end",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "gpus",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "inputPrice",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "labCut",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "outputPrice",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "percentile",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "powerBasis",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "precisions",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "priceSource",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "runId",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "sequence",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "start",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "target",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "tcoBasis",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "unofficialrun",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "utilization",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/collectivex",
+        "summary": "CollectiveX EP, KV and swap views",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "activeSeries",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "kvSeries",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "swapSeries",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "backend",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "epSize",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "kvOp",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "kvX",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "kvY",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "modes",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "operation",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "overlapIsl",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "pageTokens",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "percentile",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "phase",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "precision",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "runs",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "sku",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "suite",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "swapDirection",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "swapLayout",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "swapMetric",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "swapPercentile",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "version",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "yAxis",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/submissions",
+        "summary": "Submission table and weekly volume",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "direction",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "lines",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "mode",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "onChangeOnly",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "search",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/current-inferencex-image",
+        "summary": "Current serving images",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "asOf",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "frameworks",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "hardware",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "model",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "nodeType",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "precision",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "sequence",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "spec",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/gpu-metrics",
+        "summary": "Live GPU metrics and statistics",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "artifact",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "chartView",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "corrXMetric",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "corrYMetric",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "direction",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "downsample",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "gpus",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "metric",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "runId",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/views/video",
+        "summary": "Published video evidence and tradeoffs",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "artifact",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "cell",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "compare",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "costs",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "gpuBasis",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "page",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "phase",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "run",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "selected",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "slot",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "source",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "view",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "workload",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "xAxis",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "yAxis",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/pareto",
+        "summary": "Read Pareto frontier and hinterland",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "rawModel",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "sequence",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "xMetric",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "yMetric",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "xDirection",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "yDirection",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "hardware",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "framework",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "precision",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "date",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "exact",
+            "required": false,
+            "default": false
+          },
+          {
+            "name": "runId",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "exactRun",
+            "required": false,
+            "default": false
+          },
+          {
+            "name": "powerValid",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/availability",
+        "summary": "List available benchmark configurations",
+        "stability": "stable",
+        "parameters": []
+      },
+      {
+        "path": "/api/v1/benchmarks",
+        "summary": "Read benchmark results",
+        "stability": "stable",
+        "parameters": [
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "date",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "exact",
+            "required": false,
+            "default": false
+          },
+          {
+            "name": "runId",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "exactRun",
+            "required": false,
+            "default": false
+          },
+          {
+            "name": "view",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "sequence",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "powerValid",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/benchmarks/history",
+        "summary": "Read benchmark history",
+        "stability": "stable",
+        "parameters": [
+          {
+            "name": "model",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "isl",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "osl",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "benchmarkType",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "view",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/workflow-info",
+        "summary": "Read workflow provenance",
+        "stability": "stable",
+        "parameters": [
+          {
+            "name": "date",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "benchmarkType",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/evaluations",
+        "summary": "List evaluation aggregates",
+        "stability": "stable",
+        "parameters": []
+      },
+      {
+        "path": "/api/v1/reliability",
+        "summary": "List benchmark reliability",
+        "stability": "stable",
+        "parameters": []
+      },
+      {
+        "path": "/api/v1/tco-feed",
+        "summary": "Compute a TCO feed",
+        "stability": "stable",
+        "parameters": [
+          {
+            "name": "model",
+            "required": false,
+            "default": "dsv4"
+          },
+          {
+            "name": "workloads",
+            "required": false,
+            "default": "1024x1024,8192x1024"
+          },
+          {
+            "name": "tiers",
+            "required": false,
+            "default": "30,50,75,100"
+          },
+          {
+            "name": "date",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "format",
+            "required": false,
+            "default": "json"
+          },
+          {
+            "name": "view",
+            "required": false,
+            "default": "points"
+          },
+          {
+            "name": "weights",
+            "required": false,
+            "default": "0.35,0.4,0.2,0.05"
+          },
+          {
+            "name": "workload_weights",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "alpha",
+            "required": false,
+            "default": 0.25
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/submissions",
+        "summary": "Read submission coverage",
+        "stability": "stable",
+        "parameters": []
+      },
+      {
+        "path": "/api/v1/framework-releases",
+        "summary": "Read latest framework releases",
+        "stability": "stable",
+        "parameters": []
+      },
+      {
+        "path": "/api/v1/latest-images",
+        "summary": "Read latest runtime images",
+        "stability": "stable",
+        "parameters": []
+      },
+      {
+        "path": "/api/v1/datasets",
+        "summary": "List ingested datasets",
+        "stability": "stable",
+        "parameters": []
+      },
+      {
+        "path": "/api/v1/datasets/{slug}",
+        "summary": "Read dataset details",
+        "stability": "stable",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/datasets/{slug}/conversations",
+        "summary": "List dataset conversations",
+        "stability": "stable",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "search",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "default": 50
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "default": 0
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "default": "tokens"
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/datasets/{slug}/conversations/{convId}",
+        "summary": "Read a conversation structure",
+        "stability": "stable",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "convId",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/collectivex/latest",
+        "summary": "Read the latest CollectiveX dataset",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "version",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/collectivex/runs",
+        "summary": "List CollectiveX runs",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "version",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/collectivex/runs/{runId}",
+        "summary": "Read a CollectiveX run",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "runId",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "version",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/agentic-aggregates",
+        "summary": "Read agentic aggregate percentiles",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "ids",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/benchmark-siblings",
+        "summary": "Read sibling benchmark points",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/derived-agentic-metrics",
+        "summary": "Read derived agentic metrics",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "ids",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/request-timeline",
+        "summary": "Read a request timeline",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/server-log",
+        "summary": "Read a benchmark server log",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "file",
+            "required": false,
+            "default": null
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "default": 0
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "default": 65536
+          },
+          {
+            "name": "download",
+            "required": false,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/server-log-search",
+        "summary": "Search complete benchmark logs",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "q",
+            "required": true,
+            "default": null
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "default": 50
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/server-log-files",
+        "summary": "List stored benchmark log files",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/log-availability",
+        "summary": "Check server-log availability",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "ids",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/trace-availability",
+        "summary": "Check trace availability",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "ids",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/trace-histograms",
+        "summary": "Read trace histograms",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "ids",
+            "required": true,
+            "default": null
+          }
+        ]
+      },
+      {
+        "path": "/api/v1/trace-server-metrics",
+        "summary": "Read trace server metrics",
+        "stability": "beta",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "default": null
+          }
+        ]
+      }
+    ],
+    "localArtifact": {
+      "file": "inferencex-openapi-observed.json",
+      "representation": "parsed_json_reserialization",
+      "fileSha256": "a3700f3afda62f2bc7edcb2e1dd0431fe849cd75696514f5552fcc04924882dc",
+      "rawResponseBytesPersisted": false,
+      "note": "sha256 on receipt is decoded response payload hash; fileSha256 is the separately serialized local JSON hash."
+    }
+  },
+  {
+    "id": "inferencex-options",
+    "url": "https://inferencex.semianalysis.com/api/v1/views/options",
+    "httpStatus": 200,
+    "retrievedAt": "2026-10-05T16:16:59.607871+00:00",
+    "bytes": 16178,
+    "sha256": "4962556a2987015f27c81868d10bf785812f8b724f780f17ed26160703e40e8f",
+    "topLevelKeys": [
+      "view",
+      "apiVersion",
+      "params",
+      "models",
+      "sequences",
+      "precisions",
+      "hardware",
+      "frameworks",
+      "specMethods",
+      "percentiles",
+      "xAxisModes",
+      "scaleModes",
+      "metrics",
+      "quickFilters",
+      "reliabilityRanges",
+      "overview",
+      "calculator",
+      "fleet",
+      "defaults"
+    ],
+    "kind": "public_response_observed",
+    "counts": {
+      "models": 15,
+      "sequences": 4,
+      "precisions": 5,
+      "hardware": 13,
+      "frameworks": 14,
+      "specMethods": 2,
+      "percentiles": 2,
+      "xAxisModes": 4,
+      "scaleModes": 3,
+      "metrics": 39,
+      "reliabilityRanges": 5
+    },
+    "models": [
+      {
+        "name": "DeepSeek-V4-Pro",
+        "dbKeys": [
+          "dsv4"
+        ],
+        "category": "default",
+        "releaseDate": "2026-04-24",
+        "compareSlug": "deepseek-v4"
+      },
+      {
+        "name": "DeepSeek-V4.1-Flash",
+        "dbKeys": [
+          "dsv41flash"
+        ],
+        "category": "default",
+        "releaseDate": "2026-09-10",
+        "compareSlug": "deepseek-v41-flash"
+      },
+      {
+        "name": "Kimi-K3",
+        "dbKeys": [
+          "kimik3"
+        ],
+        "category": "default",
+        "releaseDate": "2026-07-27",
+        "compareSlug": "kimi-k3"
+      },
+      {
+        "name": "Kimi-K2.5",
+        "dbKeys": [
+          "kimik2.5",
+          "kimik2.6",
+          "kimik2.7-code"
+        ],
+        "category": "deprecated",
+        "releaseDate": "2026-01-27",
+        "compareSlug": "kimi-k26"
+      },
+      {
+        "name": "MiniMax-M3",
+        "dbKeys": [
+          "minimaxm3"
+        ],
+        "category": "default",
+        "releaseDate": "2026-06-07",
+        "compareSlug": "minimax-m3"
+      },
+      {
+        "name": "DeepSeek-R1-0528",
+        "dbKeys": [
+          "dsr1"
+        ],
+        "category": "maintenance",
+        "releaseDate": "2025-05-28",
+        "compareSlug": "deepseek-r1"
+      },
+      {
+        "name": "GLM-5",
+        "dbKeys": [
+          "glm5",
+          "glm5.1"
+        ],
+        "category": "deprecated",
+        "releaseDate": "2026-02-13",
+        "compareSlug": "glm-5-1"
+      },
+      {
+        "name": "GLM-5.2",
+        "dbKeys": [
+          "glm5.2",
+          "glm5.3"
+        ],
+        "category": "default",
+        "releaseDate": "2026-06-13",
+        "compareSlug": "glm-5-3"
+      },
+      {
+        "name": "Qwen-3.5-397B-A17B",
+        "dbKeys": [
+          "qwen3.5"
+        ],
+        "category": "default",
+        "releaseDate": "2026-02-16",
+        "compareSlug": "qwen-3-5"
+      },
+      {
+        "name": "Qwen3.8-Flash-Next",
+        "dbKeys": [
+          "qwen3.8next"
+        ],
+        "category": "default",
+        "releaseDate": "2026-08-26",
+        "compareSlug": "qwen-3-8-flash-next"
+      },
+      {
+        "name": "Qwen3.8-27B",
+        "dbKeys": [
+          "qwen3.827b"
+        ],
+        "category": "experimental",
+        "releaseDate": "2026-08-05",
+        "compareSlug": "qwen-3-8-27b"
+      },
+      {
+        "name": "Qwen3.8-27B-Eager",
+        "dbKeys": [
+          "qwen3.827beager"
+        ],
+        "category": "experimental",
+        "releaseDate": "2026-08-05",
+        "compareSlug": "qwen-3-8-27b-eager"
+      },
+      {
+        "name": "gpt-oss-120b",
+        "dbKeys": [
+          "gptoss120b"
+        ],
+        "category": "deprecated",
+        "releaseDate": "2025-08-05",
+        "compareSlug": "gptoss-120b"
+      },
+      {
+        "name": "MiniMax-M2.5",
+        "dbKeys": [
+          "minimaxm2.5",
+          "minimaxm2.7"
+        ],
+        "category": "deprecated",
+        "releaseDate": "2026-02-12",
+        "compareSlug": "minimax-m27"
+      },
+      {
+        "name": "Llama-3.3-70B-Instruct-FP8",
+        "dbKeys": [
+          "llama70b"
+        ],
+        "category": "deprecated",
+        "releaseDate": "2024-12-06",
+        "compareSlug": "llama-3-3-70b"
+      }
+    ]
+  },
+  {
+    "id": "inferencex-availability",
+    "url": "https://inferencex.semianalysis.com/api/v1/availability",
+    "error": "'utf-8' codec can't decode byte 0x8b in position 1: invalid start byte",
+    "kind": "request_failed"
+  },
+  {
+    "id": "clustermax-minimum-versions",
+    "url": "https://www.clustermax.ai/minimum-versions.json",
+    "httpStatus": 200,
+    "retrievedAt": "2026-10-05T16:17:02.347028+00:00",
+    "bytes": 34320,
+    "sha256": "b085e739b933ad98d0261606f55a268aa5de32cbac1d7ceba9ef6c54abdd3f12",
+    "topLevelKeys": [
+      "components",
+      "generated",
+      "gracePeriodDays",
+      "maxAgeDays",
+      "schemaVersion"
+    ],
+    "kind": "public_response_observed",
+    "metadata": {
+      "generated": "2026-08-27T10:33:28Z",
+      "gracePeriodDays": 3,
+      "maxAgeDays": 10,
+      "schemaVersion": 1
+    },
+    "counts": {
+      "components": 12
+    }
+  },
+  {
+    "id": "inferencex-availability-decoded",
+    "url": "https://inferencex.semianalysis.com/api/v1/availability",
+    "httpStatus": 200,
+    "retrievedAt": "2026-10-05T16:17:58.729238+00:00",
+    "wireBytes": 28225,
+    "decodedBytes": 1262531,
+    "sha256": "bc98c59a7ae6a9a3cba2d8b84fb16e33fc12b989ce985511d00f739b41718d20",
+    "kind": "public_response_observed",
+    "topLevelKeys": [
+      "array"
+    ],
+    "rows": 6799,
+    "sampleKeys": [
+      "model",
+      "isl",
+      "osl",
+      "precision",
+      "hardware",
+      "framework",
+      "spec_method",
+      "disagg",
+      "benchmark_type",
+      "date"
+    ],
+    "firstRow": {
+      "model": "dsr1",
+      "isl": 1024,
+      "osl": 1024,
+      "precision": "fp4",
+      "hardware": "b200",
+      "framework": "sglang",
+      "spec_method": "none",
+      "disagg": false,
+      "benchmark_type": "single_turn",
+      "date": "2025-09-29"
+    }
+  },
+  {
+    "id": "inferencex-benchmark-sample",
+    "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4-Pro&sequence=8k%2F1k&powerValid=strictV2",
+    "httpStatus": 200,
+    "retrievedAt": "2026-10-05T16:18:00.726550+00:00",
+    "wireBytes": 85780,
+    "decodedBytes": 483861,
+    "sha256": "3730567ea9bdc39d8a2f060f39f57a54739ee796aee5763a8b42bb3733672a7b",
+    "kind": "public_response_observed",
+    "topLevelKeys": [
+      "array"
+    ],
+    "rows": 154,
+    "sampleKeys": [
+      "id",
+      "hardware",
+      "framework",
+      "model",
+      "precision",
+      "spec_method",
+      "disagg",
+      "is_multinode",
+      "prefill_tp",
+      "prefill_ep",
+      "prefill_dp_attention",
+      "prefill_num_workers",
+      "decode_tp",
+      "decode_ep",
+      "decode_dp_attention",
+      "decode_num_workers",
+      "num_prefill_gpu",
+      "num_decode_gpu",
+      "benchmark_type",
+      "offload_mode",
+      "isl",
+      "osl",
+      "conc",
+      "image",
+      "recipe_fingerprint",
+      "metrics",
+      "workers",
+      "power_invalid_reasons",
+      "power_audit",
+      "date",
+      "workflow_run_id",
+      "run_started_at",
+      "run_url",
+      "curve_date",
+      "curve_workflow_run_id",
+      "curve_run_started_at"
+    ],
+    "firstRow": {
+      "id": "443441",
+      "hardware": "b300",
+      "framework": "sglang",
+      "model": "dsv4",
+      "precision": "fp4",
+      "spec_method": "mtp",
+      "disagg": false,
+      "is_multinode": false,
+      "prefill_tp": 8,
+      "prefill_ep": 1,
+      "prefill_dp_attention": false,
+      "prefill_num_workers": 0,
+      "decode_tp": 8,
+      "decode_ep": 1,
+      "decode_dp_attention": false,
+      "decode_num_workers": 0,
+      "num_prefill_gpu": 8,
+      "num_decode_gpu": 8,
+      "benchmark_type": "agentic_traces",
+      "offload_mode": "off",
+      "isl": null,
+      "osl": null,
+      "conc": 1,
+      "image": "lmsysorg/sglang:dev-cu13-nightly-09242@sha256:c47bbe7448050608b4e08669c742df4835a45a95bf6b19f2c4e51a7f6609e9d5",
+      "recipe_fingerprint": "8fdb17dcde9f0aab5314ed79c62eee66b3df45e05576944f0f0e6e3ff9d6e8ee",
+      "metrics": {
+        "pp": 1,
+        "p75_itl": 0.00482,
+        "p75_qps": 0,
+        "p90_itl": 0.00503,
+        "p90_qps": 0,
+        "p95_itl": 0.00539,
+        "p95_qps": 1,
+        "std_itl": 0.00055,
+        "std_qps": 0.25167,
+        "dcp_size": 1,
+        "mean_itl": 0.00482,
+        "mean_qps": 0.06539,
+        "p75_e2el": 13.03367,
+        "p75_tpot": 0.00482,
+        "p75_ttft": 1.03458,
+        "p90_e2el": 23.62946,
+        "p90_tpot": 0.00503,
+        "p90_ttft": 2.36476,
+        "p95_e2el": 32.56815,
+        "p95_tpot": 0.00538,
+        "p95_ttft": 2.88502,
+        "pcp_size": 1,
+        "std_e2el": 11.95044,
+        "std_tpot": 0.00055,
+        "std_ttft": 1.08082,
+        "mean_e2el": 9.73575,
+        "mean_tpot": 0.00482,
+        "mean_ttft": 1.05651,
+        "median_itl": 0.00473,
+        "median_qps": 0,
+        "p75_intvty": 207.4688796680498,
+        "p90_intvty": 198.80715705765408,
+        "p95_intvty": 185.5287569573284,
+        "std_intvty": 15.3467,
+        "avg_power_w": 369.76,
+        "mean_intvty": 207.4688796680498,
+        "median_e2el": 4.77463,
+        "median_tpot": 0.00473,
+        "median_ttft": 0.84472,
+        "p75_power_w": 440.576,
+        "p90_power_w": 447.696,
+        "power_valid": 1,
+        "offload_mode": "off",
+        "tput_per_gpu": 1955.93501,
+        "kv_offloading": "none",
+        "median_intvty": 211.41649048625794,
+        "input_tput_tps": 15528.45463,
+        "total_tput_tps": 15647.48011,
+        "output_tput_tps": 119.02548,
+        "duration_seconds": 3603.95109,
+        "p75_input_tokens": 371627,
+        "p90_input_tokens": 406453.5,
+        "p95_input_tokens": 436497.25,
+        "std_input_tokens": 138882.10888,
+        "mean_input_tokens": 237134.70763,
+        "input_tput_per_gpu": 1941.05683,
+        "total_gpu_energy_j": 10660817.506,
+        "median_input_tokens": 227617,
+        "output_tput_per_gpu": 14.87818,
+        "total_prompt_tokens": 55963791,
+        "kv_cache_pool_tokens": 97748992,
+        "allocated_cpu_dram_gb": 0,
+        "avg_total_gpu_power_w": 2958.084,
+        "p75_full_response_itl": 0.00482,
+        "p75_total_gpu_power_w": 3524.606,
+        "p90_full_response_itl": 0.00503,
+        "p90_total_gpu_power_w": 3581.565,
+        "p95_full_response_itl": 0.00539,
+        "std_full_response_itl": 0.00055,
+        "gpu_kv_cache_usage_pct": 0.04,
+        "joules_per_input_token": 0.190495,
+        "joules_per_total_token": 0.189046,
+        "mean_full_response_itl": 0.00482,
+        "joules_per_output_token": 24.852592,
+        "total_generation_tokens": 428962,
+        "median_full_response_itl": 0.00473,
+        "p75_full_response_intvty": 207.46335,
+        "p75_output_tokens_actual": 2521.75,
+        "p90_full_response_intvty": 198.76874,
+        "p90_output_tokens_actual": 4820.5,
+        "p95_full_response_intvty": 185.68288,
+        "p95_output_tokens_actual": 6506.25,
+        "std_full_response_intvty": 15.3467,
+        "std_output_tokens_actual": 2508.31955,
+        "total_requests_completed": 236,
+        "mean_full_response_intvty": 207.63052,
+        "mean_output_tokens_actual": 1817.63559,
+        "server_gpu_cache_hit_rate": 0.9639787183035582,
+        "p75_output_tokens_expected": 2763,
+        "p90_output_tokens_expected": 5284,
+        "p95_output_tokens_expected": 6909.5,
+        "std_output_tokens_expected": 2831.42548,
+        "theoretical_cache_hit_rate": 0.97667,
+        "joules_per_successful_query": 45172.955533,
+        "mean_output_tokens_expected": 2019.12288,
+        "median_full_response_intvty": 211.31003,
+        "median_output_tokens_actual": 746.5,
+        "power_metric_schema_version": 2,
+        "median_output_tokens_expected": 791
+      },
+      "workers": null,
+      "power_invalid_reasons": null,
+      "power_audit": null,
+      "date": "2026-09-29",
+      "workflow_run_id": "2570",
+      "run_started_at": "2026-09-29 05:34:26+00",
+      "run_url": "https://github.com/SemiAnalysisAI/InferenceX/actions/runs/36463674051/attempts/1",
+      "curve_date": "2026-09-29",
+      "curve_workflow_run_id": "2570",
+      "curve_run_started_at": "2026-09-29 05:34:26+00"
+    },
+    "metricsAvailable": [
+      "allocated_cpu_dram_gb",
+      "avg_power_w",
+      "avg_total_gpu_power_w",
+      "dcp_size",
+      "decode_avg_power_w",
+      "decode_dcp_size",
+      "decode_gpu_energy_j",
+      "decode_joules_per_output_token",
+      "decode_pcp_size",
+      "decode_pp",
+      "duration_seconds",
+      "gpu_kv_cache_usage_pct",
+      "input_tput_per_gpu",
+      "input_tput_tps",
+      "joules_per_input_token",
+      "joules_per_output_token",
+      "joules_per_successful_query",
+      "joules_per_total_token",
+      "kv_cache_pool_tokens",
+      "kv_offload_backend",
+      "kv_offloading",
+      "kv_p2p_transfer",
+      "mean_e2el",
+      "mean_full_response_intvty",
+      "mean_full_response_itl",
+      "mean_input_tokens",
+      "mean_intvty",
+      "mean_itl",
+      "mean_output_tokens_actual",
+      "mean_output_tokens_expected",
+      "mean_qps",
+      "mean_tpot",
+      "mean_ttft",
+      "median_e2el",
+      "median_full_response_intvty",
+      "median_full_response_itl",
+      "median_input_tokens",
+      "median_intvty",
+      "median_itl",
+      "median_output_tokens_actual",
+      "median_output_tokens_expected",
+      "median_qps",
+      "median_tpot",
+      "median_ttft",
+      "offload_mode",
+      "output_tput_per_gpu",
+      "output_tput_tps",
+      "p75_e2el",
+      "p75_full_response_intvty",
+      "p75_full_response_itl",
+      "p75_input_tokens",
+      "p75_intvty",
+      "p75_itl",
+      "p75_output_tokens_actual",
+      "p75_output_tokens_expected",
+      "p75_power_w",
+      "p75_qps",
+      "p75_total_gpu_power_w",
+      "p75_tpot",
+      "p75_ttft",
+      "p90_e2el",
+      "p90_full_response_intvty",
+      "p90_full_response_itl",
+      "p90_input_tokens",
+      "p90_intvty",
+      "p90_itl",
+      "p90_output_tokens_actual",
+      "p90_output_tokens_expected",
+      "p90_power_w",
+      "p90_qps",
+      "p90_total_gpu_power_w",
+      "p90_tpot",
+      "p90_ttft",
+      "p95_e2el",
+      "p95_full_response_intvty",
+      "p95_full_response_itl",
+      "p95_input_tokens",
+      "p95_intvty",
+      "p95_itl",
+      "p95_output_tokens_actual",
+      "p95_output_tokens_expected",
+      "p95_qps",
+      "p95_tpot",
+      "p95_ttft",
+      "p99.9_e2el",
+      "p99.9_intvty",
+      "p99.9_itl",
+      "p99.9_tpot",
+      "p99.9_ttft",
+      "p99_e2el",
+      "p99_intvty",
+      "p99_itl",
+      "p99_tpot",
+      "p99_ttft",
+      "pcp_size",
+      "power_metric_schema_version",
+      "power_valid",
+      "pp",
+      "prefill_avg_power_w",
+      "prefill_dcp_size",
+      "prefill_gpu_energy_j",
+      "prefill_joules_per_input_token",
+      "prefill_pcp_size",
+      "prefill_pp",
+      "router_name",
+      "router_version",
+      "server_cpu_cache_hit_rate",
+      "server_external_cache_hit_rate",
+      "server_gpu_cache_hit_rate",
+      "std_e2el",
+      "std_full_response_intvty",
+      "std_full_response_itl",
+      "std_input_tokens",
+      "std_intvty",
+      "std_itl",
+      "std_output_tokens_actual",
+      "std_output_tokens_expected",
+      "std_qps",
+      "std_tpot",
+      "std_ttft",
+      "theoretical_cache_hit_rate",
+      "total_generation_tokens",
+      "total_gpu_energy_j",
+      "total_prompt_tokens",
+      "total_requests_completed",
+      "total_tput_tps",
+      "tput_per_gpu"
+    ],
+    "measurementDates": [
+      "2026-08-26",
+      "2026-09-01",
+      "2026-09-03",
+      "2026-09-09",
+      "2026-09-10",
+      "2026-09-16",
+      "2026-09-19",
+      "2026-09-24",
+      "2026-09-28",
+      "2026-09-29",
+      "2026-10-01"
+    ],
+    "rawModelKeys": [
+      "dsv4"
+    ],
+    "localArtifact": {
+      "file": "benchmark-sample-observed.json",
+      "representation": "parsed_json_reserialization",
+      "fileSha256": "9345db1698d444e30ec9a422d6a62394ed47b906066c295933acb66a150d9eef",
+      "rawResponseBytesPersisted": false,
+      "note": "sha256 on receipt is decoded response payload hash; fileSha256 is the separately serialized local JSON hash."
+    }
+  },
+  {
+    "id": "inferencex-reliability",
+    "url": "https://inferencex.semianalysis.com/api/v1/reliability",
+    "httpStatus": 200,
+    "retrievedAt": "2026-10-05T16:18:02.672188+00:00",
+    "wireBytes": 18142,
+    "decodedBytes": 407820,
+    "sha256": "5c485ce2c4324144563147d4584c3ff3a3307834c1f310d44aadf4785d602805",
+    "kind": "public_response_observed",
+    "topLevelKeys": [
+      "array"
+    ],
+    "rows": 6221,
+    "sampleKeys": [
+      "hardware",
+      "date",
+      "n_success",
+      "total"
+    ],
+    "firstRow": {
+      "hardware": "b200",
+      "date": "2026-07-09",
+      "n_success": 0,
+      "total": 0
+    }
+  }
+]

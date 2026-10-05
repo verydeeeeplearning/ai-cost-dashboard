@@ -1,0 +1,37 @@
+{
+  "requestRows": 154,
+  "localFilter": {
+    "model": "dsv4",
+    "benchmark_type": "single_turn",
+    "isl": 8192,
+    "osl": 1024,
+    "power_valid": 1,
+    "power_metric_schema_version": 2
+  },
+  "selectedRows": 64,
+  "hardware": [
+    "b200",
+    "mi355x"
+  ],
+  "dates": [
+    "2026-08-26",
+    "2026-09-01",
+    "2026-09-03",
+    "2026-09-09"
+  ],
+  "availableMetricCounts": {
+    "p99_ttft": 64,
+    "p99_itl": 64,
+    "avg_power_w": 64,
+    "joules_per_output_token": 64,
+    "total_requests_completed": 0,
+    "mean_qps": 0,
+    "mean_intvty": 64,
+    "tput_per_gpu": 64
+  },
+  "excludedRows": 90,
+  "notes": [
+    "sequence query ignored without view=calculator; local filters required",
+    "No provider region mapping or internal outcome quality inferred"
+  ]
+}

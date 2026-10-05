@@ -1,0 +1,148 @@
+{
+  "verifiedDateKST": "2026-10-06",
+  "kind": "design_arithmetic_and_document_validation",
+  "productTestsRun": false,
+  "checksPassed": 23,
+  "acceptanceCriteriaDefined": 76,
+  "checks": [
+    {
+      "check": "TCA first-month cash in million KRW",
+      "result": "82"
+    },
+    {
+      "check": "TCA monthly period cost in million KRW",
+      "result": "54.5"
+    },
+    {
+      "check": "Known subtotal without unknown education cost",
+      "result": "54.0"
+    },
+    {
+      "check": "Allocation and unallocated conservation",
+      "result": "2.0"
+    },
+    {
+      "check": "Provider A cash",
+      "result": "99440"
+    },
+    {
+      "check": "Provider B cash",
+      "result": "124972.0"
+    },
+    {
+      "check": "Provider A reference-equivalent useful GPU-hours",
+      "result": "21864.9600"
+    },
+    {
+      "check": "Provider B reference-equivalent useful GPU-hours",
+      "result": "29760.6400"
+    },
+    {
+      "check": "Assumed cost per accepted outcome",
+      "result": "1.25E+3"
+    },
+    {
+      "check": "Alternative cost per accepted outcome rounded",
+      "result": "1157.89"
+    },
+    {
+      "check": "Joint acceptance lower bound",
+      "result": "0.85"
+    },
+    {
+      "check": "Joint acceptance upper bound",
+      "result": "0.9"
+    },
+    {
+      "check": "Training loss without spare GPU-hours",
+      "result": "307.2"
+    },
+    {
+      "check": "Training loss with sufficient spare GPU-hours",
+      "result": "51.2"
+    },
+    {
+      "check": "Cost variance decomposition",
+      "result": "15.0"
+    },
+    {
+      "check": "Avoid duplicate review deduction",
+      "result": "5"
+    },
+    {
+      "check": "Broken local document links",
+      "result": "0"
+    },
+    {
+      "check": "Unique acceptance IDs",
+      "result": "76"
+    },
+    {
+      "check": "One-to-one acceptance traceability",
+      "result": "['A01', 'A02', 'A03', 'A04', 'A05', 'A06', 'A07', 'A08', 'A09', 'A10', 'C01', 'C02', 'C03', 'C04', 'C05', 'C06', 'C07', 'C08', 'C09', 'C10', 'G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G15', 'G16', 'P01', 'P02', 'P03', 'P04', 'P05', 'P06', 'P07', 'P08', 'T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07', 'T08', 'T09', 'T10', 'T11', 'T12', 'U01', 'U02', 'U03', 'U04', 'U05', 'U06', 'V01', 'V02', 'V03', 'V04', 'V05', 'V06', 'V07', 'V08', 'V09', 'V10', 'V11', 'V12', 'V13', 'V14']"
+    },
+    {
+      "check": "Traceability current-code paths exist",
+      "result": "True"
+    },
+    {
+      "check": "Persisted research artifact hashes",
+      "result": "True"
+    },
+    {
+      "check": "Observed sample exact-filter count",
+      "result": "64"
+    },
+    {
+      "check": "Observed sample excluded count",
+      "result": "90"
+    }
+  ],
+  "documents": [
+    {
+      "path": "docs/design/DESIGN_tca-clustermax.md",
+      "sha256": "29644a992b435e2c0f44b048a3c2785e3e5005a0210169de0b9279d4020de66a",
+      "lines": 142
+    },
+    {
+      "path": "docs/design/tca-clustermax/01-data-and-evidence.md",
+      "sha256": "989027d16d0774767ad28ce4eba54e645d171f2db039f7a8a601b80ceae05f00",
+      "lines": 164
+    },
+    {
+      "path": "docs/design/tca-clustermax/02-tca-ledger.md",
+      "sha256": "462770fa9c8b5849f5a057d4be396d138b51a214fdfdbc4ccb05d65a2e8649e9",
+      "lines": 182
+    },
+    {
+      "path": "docs/design/tca-clustermax/03-provider-comparison.md",
+      "sha256": "9ac003b7f2438c9af326da728f0674e519abc7aa294b63efc1c65e45ad83d36b",
+      "lines": 158
+    },
+    {
+      "path": "docs/design/tca-clustermax/04-goodput-and-outcomes.md",
+      "sha256": "c15d5930022827f564b8866b9900d6265e02fd681ef68b3da8ae5ebecfcc2307",
+      "lines": 187
+    },
+    {
+      "path": "docs/design/tca-clustermax/05-actuals-and-value.md",
+      "sha256": "263f1e71ae4b38dc590205dc0d6f9b768ce2926fcd45d80a1ac3266f75275e0f",
+      "lines": 201
+    },
+    {
+      "path": "docs/design/tca-clustermax/06-contracts-and-verification.md",
+      "sha256": "d46d9e725ca822da2435563679b509ce96cf15d932cc3c36736997d9cdf94182",
+      "lines": 399
+    },
+    {
+      "path": "docs/design/tca-clustermax/07-uiux-design.md",
+      "sha256": "ad1f33023856f1679bcbaa66139136674a654600c04df979d6e42f57db63accd",
+      "lines": 145
+    },
+    {
+      "path": "docs/design/tca-clustermax/REVIEW.md",
+      "sha256": "055ad83773143674fd753f8873cda00a182c1f010c7b133a790bcd006c704b54",
+      "lines": 26
+    }
+  ]
+}
