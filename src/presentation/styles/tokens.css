@@ -52,6 +52,9 @@ html {
   --series-10: #6b7280;
   /* 검토 노선 메뉴의 색이다. 메뉴 글자는 메뉴 바탕 위에서 명암비 7:1 이상이다. */
   --rail: #0b2a4f;
+  /* 결론 판의 바탕과 위쪽 띠다. 어두운 테마에서는 페이지 바탕과 구분되도록 바탕을 밝히고 띠를 표시한다. */
+  --conclusion-bg: var(--rail);
+  --conclusion-edge: transparent;
   --rail-2: #123761;
   --on-rail: #ffffff;
   --rail-muted: #a9bbd3;
@@ -167,6 +170,8 @@ html {
     --series-9: #cfc08a;
     --series-10: #9aa1ab;
     --rail: #071a33;
+    --conclusion-bg: #11335e;
+    --conclusion-edge: var(--rail-route);
     --rail-2: #0d2647;
     --on-rail: #ffffff;
     --rail-muted: #8ea3c0;

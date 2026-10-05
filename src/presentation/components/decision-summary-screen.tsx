@@ -13,6 +13,7 @@ import { periodRangeLabel, periodSpanLabel } from '@/presentation/view-models/fo
 import { withScenarioField } from '@/presentation/view-models/scenario-edits'
 import { settle, type ScreenErrorDto } from '@/presentation/view-models/screen-result'
 import { reportBrief } from '@/presentation/view-models/report-view'
+import { uncertaintyNoteOf } from '@/presentation/view-models/assumption-range'
 import { statementContextOf } from '@/presentation/view-models/statement-text'
 import {
   summaryEvidence,
@@ -134,7 +135,11 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
   const { overview, summary, mix } = loaded
   // 요약 화면은 배포 방식 선택의 결론 1개를 표시한다. 질문 3개의 결론은 보고서와 JSON 호환을 위해 DTO에 유지한다.
   const statement = summary.statements.find((item) => item.questionType === 'deployment_mix')
-  const reconcile = recommendationNote(summary.recommendedMix)
+  // 결론 판 아래쪽 설명이다. 가정 범위와 추천 조합의 관계를 한 문단으로 묶어, 핵심 지표가 첫 화면 안에 남게 한다.
+  const notes = [
+    uncertaintyNoteOf(summary.assumptions),
+    recommendationNote(summary.recommendedMix),
+  ].filter((note): note is string => note !== undefined)
   const context = statementContextOf(summary, overview)
   const range = periodRangeLabel(overview.periods)
   const periodLabel = (periodId: string) =>
@@ -210,7 +215,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
           {statement === undefined ? null : (
             <DecisionCard statement={statement} context={context} />
           )}
-          {reconcile === undefined ? null : <p className={styles.reconcile}>{reconcile}</p>}
+          {notes.length === 0 ? null : <p className={styles.reconcile}>{notes.join(' ')}</p>}
         </section>
         <div className={styles.conditions} data-testid="decision-conditions">
           {statement === undefined ? null : (

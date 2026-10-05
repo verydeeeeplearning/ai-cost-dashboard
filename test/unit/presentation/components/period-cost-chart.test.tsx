@@ -187,4 +187,11 @@ describe('키보드 스크롤 영역', () => {
       screen.queryByRole('region', { name: '기간별 선택 조합 비용 차트' }),
     ).not.toBeInTheDocument()
   })
+  it('그래프 제목을 3단계 제목으로 표시해, 제목 탐색으로 그래프에 이동할 수 있다', async () => {
+    // Act
+    await renderChart()
+
+    // Assert
+    expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent('기간별 선택 조합 비용')
+  })
 })

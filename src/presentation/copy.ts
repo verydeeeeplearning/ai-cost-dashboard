@@ -895,6 +895,8 @@ export const COPY = {
     requiredBudget: '필요 예산',
     requiredBudgetNote: (range: string) => `${range} 누적 전망`,
     assumptionRange: (low: string, high: string) => `가정 범위 ${low}~${high}`,
+    uncertainty: (low: string, high: string, driver: string | undefined) =>
+      `가정을 바꾸면 누적 비용은 최소 ${low}, 최대 ${high}로 달라진다.${driver === undefined ? '' : ` 범위를 가장 크게 바꾸는 가정은 '${driver}'이다.`}`,
     rangeDriver: (label: string) => `범위를 가장 크게 바꾸는 가정: ${label}`,
     savings: (baseline: string) => `${baseline} 대비`,
     saved: (amount: string) => `${amount} 절감`,

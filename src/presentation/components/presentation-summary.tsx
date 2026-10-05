@@ -31,6 +31,15 @@ export function PresentationSummary({ brief }: { readonly brief: ReportBriefView
         <div className={styles.conclusion}>
           <span className={styles.status}>{brief.conclusion.text.status}</span>
           <h2 className={styles.headline}>{brief.conclusion.text.headline}</h2>
+          <p className={styles.caveat} data-testid="presentation-caveat">
+            {[
+              COPY.reportPage.brief.priceAsOf(brief.priceAsOf),
+              brief.priceStatus,
+              brief.uncertainty,
+            ]
+              .filter((part) => part !== undefined)
+              .join(' · ')}
+          </p>
         </div>
       )}
       <div className={styles.figures}>

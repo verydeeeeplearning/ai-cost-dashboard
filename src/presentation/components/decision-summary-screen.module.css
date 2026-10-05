@@ -57,11 +57,13 @@
   display: grid;
   align-content: start;
   min-width: 0;
-  padding: 28px 32px 30px;
+  padding: 24px 32px;
   border-radius: var(--card-radius);
-  background: var(--rail);
+  background: var(--conclusion-bg);
   color: var(--on-rail);
-  box-shadow: var(--shadow-2);
+  box-shadow:
+    inset 0 3px 0 var(--conclusion-edge),
+    var(--shadow-2);
 }
 
 .conditions {
@@ -214,8 +216,8 @@
 
 /* 결론 판 아래쪽의 추천 조합 안내다. 결론 문장과 구분되도록 위쪽에 1px 선을 두고 보조 글자색을 사용한다. */
 .reconcile {
-  margin: 4px 0 0;
-  padding-top: 14px;
+  margin: 0;
+  padding-top: 12px;
   border-top: 1px solid var(--rail-line);
   color: var(--rail-muted);
   font-size: var(--text-base);

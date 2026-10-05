@@ -22,6 +22,7 @@ import {
 } from './summary-evidence'
 import { tippingPointText } from './tipping-text'
 import { cellEvidence, type TotalsEvidenceView } from './totals-evidence'
+import { uncertaintyNoteOf } from './assumption-range'
 
 // 인쇄용 보고서의 표시 데이터다. 보고서는 문서로 읽으므로 금액을 줄이지 않고 전체 금액으로 표기한다.
 
@@ -444,6 +445,8 @@ export interface ReportBriefView {
   readonly priceStatus?: string
   /** 예시 조직 조건으로 계산한 요약이면, true다. */
   readonly example?: boolean
+  /** 가정 범위와 범위를 가장 크게 바꾸는 가정의 문장이다. 발표 보기에서 결론 아래에 표시한다. */
+  readonly uncertainty?: string
   readonly runId: string
   readonly adoptedImprovements?: readonly string[]
 }
@@ -527,6 +530,7 @@ export function reportBrief(report: ReportSource): ReportBriefView {
     priceStatus:
       summary.record.verification === 'verified' ? COPY.record.verified : COPY.record.unverified,
     example: summary.exampleOrganization,
+    ...optionalUncertainty(uncertaintyNoteOf(summary.assumptions)),
     runId: summary.record.runId,
     ...(report.decisionEvidence?.adoptedImprovements == null
       ? {}
@@ -536,4 +540,8 @@ export function reportBrief(report: ReportSource): ReportBriefView {
             .map(([kind]) => COPY.experiments.names[kind as ExperimentKind] ?? '개선 규칙'),
         }),
   }
+}
+
+function optionalUncertainty(uncertainty: string | undefined): { readonly uncertainty?: string } {
+  return uncertainty === undefined ? {} : { uncertainty }
 }

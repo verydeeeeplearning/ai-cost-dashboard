@@ -55,7 +55,7 @@ export function PeriodCostChart({
   return (
     <figure className={styles.figure}>
       <figcaption className={styles.caption}>
-        <span className={styles.title}>{copy.title}</span>
+        <h3 className={styles.title}>{copy.title}</h3>
         <span role="group" aria-label={COPY.chart.viewToggle} className={styles.toggle}>
           {(['chart', 'table'] as const).map((item) => (
             <button

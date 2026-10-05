@@ -21,7 +21,7 @@ export function SensitivityChart({ assumptions, base }: SensitivityChartProps) {
   return (
     <figure className={styles.figure}>
       <figcaption className={styles.caption}>
-        <span className={styles.title}>{copy.title}</span>
+        <h3 className={styles.title}>{copy.title}</h3>
         <ul aria-label={COPY.chart.legend} className={styles.legend}>
           <li>
             <span className={styles.swatch} data-legend="low" aria-hidden="true" />

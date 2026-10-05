@@ -346,6 +346,29 @@ describe('DecisionSummaryScreen', () => {
     expect(screen.queryByRole('button', { name: /근거 보기$/ })).not.toBeInTheDocument()
   })
 
+  it('결론 영역에 가정에 따른 누적 비용 범위와 범위를 가장 크게 바꾸는 가정을 표시한다', async () => {
+    // Act
+    await renderScreen()
+
+    // Assert
+    const conclusion = screen.getByRole('region', { name: '결론' })
+    expect(conclusion).toHaveTextContent(/가정을 바꾸면 누적 비용은 최소 \S+, 최대 \S+로 달라진다/)
+    expect(conclusion).toHaveTextContent(/범위를 가장 크게 바꾸는 가정은 '.+'이다/)
+  })
+
+  it('발표 보기는 결론 아래에 가격 검증 상태와 가정 범위를 함께 표시한다', async () => {
+    // Arrange
+    await renderScreen()
+
+    // Act
+    await userEvent.click(screen.getByRole('button', { name: '발표 보기' }))
+
+    // Assert
+    const caveat = screen.getByTestId('presentation-caveat')
+    expect(caveat).toHaveTextContent(/검증 전|가격 확인/)
+    expect(caveat).toHaveTextContent(/가정을 바꾸면 누적 비용은 최소/)
+  })
+
   it('제목 탐색이 단계를 건너뛰지 않도록, 결론·대안·근거 영역마다 2단계 제목을 둔다', async () => {
     // Act
     await renderScreen()

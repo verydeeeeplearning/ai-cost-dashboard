@@ -1,7 +1,7 @@
 /* 결론 카드다. 결론 문장은 본문에서 가장 큰 글자이며, 업무별 선택과 조건은 문장 아래 목록으로 둔다. */
 .card {
   display: grid;
-  gap: 14px;
+  gap: 12px;
   align-content: start;
 }
 
@@ -52,9 +52,9 @@
 /* 업무별 선택은 2열 목록이다. 업무 이름을 작은 글자로, 배포 방식을 굵은 글자로 둔다. */
 .selection {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 28px;
-  margin: 6px 0;
-  padding: 16px 0;
+  gap: 10px 28px;
+  margin: 0;
+  padding: 12px 0;
   border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line-strong);
   list-style: none;

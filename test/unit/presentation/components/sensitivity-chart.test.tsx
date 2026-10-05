@@ -102,4 +102,11 @@ describe('SensitivityChart', () => {
     // Assert
     expect(screen.getByText('기준정보에 가정 범위가 없다.')).toBeInTheDocument()
   })
+  it('그래프 제목을 3단계 제목으로 표시해, 가정 행의 4단계 제목이 단계를 건너뛰지 않는다', () => {
+    // Act
+    render(<SensitivityChart base={usd('100')} assumptions={[]} />)
+
+    // Assert
+    expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent('가정별 누적 비용 범위')
+  })
 })

@@ -2,7 +2,7 @@ import { useId, type ReactNode } from 'react'
 import type { CostValueDto, MoneyDto, RatioDto } from '@/application/dtos/common'
 import type { DecisionSummaryDto } from '@/application/dtos/decision-summary'
 import { COPY } from '@/presentation/copy'
-import { assumptionRangeOf } from '@/presentation/view-models/assumption-range'
+import { assumptionRangeOf, widestAssumptionOf } from '@/presentation/view-models/assumption-range'
 import {
   changeRateText,
   costStatusLabel,
@@ -221,7 +221,7 @@ function BudgetRange({ summary }: { readonly summary: DecisionSummaryDto }) {
     high = Number(range.high.amount)
   const share = high > low ? (Number(point.value.amount) - low) / (high - low) : 0
   const position = `${Math.round(Math.min(Math.max(share, 0), 1) * 1000) / 10}%`
-  const driver = widestAssumption(summary.assumptions)
+  const driver = widestAssumptionOf(summary.assumptions)
   return (
     <div className={styles.range}>
       <div className={styles.rangeBar} data-testid="budget-range" aria-hidden="true">
@@ -236,17 +236,6 @@ function BudgetRange({ summary }: { readonly summary: DecisionSummaryDto }) {
       )}
     </div>
   )
-}
-
-/** 낮은 값과 높은 값의 차이(변화 폭)가 가장 큰 가정의 이름이다. */
-function widestAssumption(assumptions: DecisionSummaryDto['assumptions']): string | undefined {
-  let widest: { readonly label: string; readonly swing: number } | undefined
-  for (const assumption of assumptions) {
-    if (assumption.swing.status !== 'calculated') continue
-    const swing = Number(assumption.swing.value.amount)
-    if (widest === undefined || swing > widest.swing) widest = { label: assumption.label, swing }
-  }
-  return widest?.label
 }
 
 function requiredBudgetNote(rangeLabel: string, summary: DecisionSummaryDto): string {
