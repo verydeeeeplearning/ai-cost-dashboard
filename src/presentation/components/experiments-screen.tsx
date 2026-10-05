@@ -190,8 +190,8 @@ export function ExperimentsScreen({
       <div className={styles.totals} data-stale={stale}>
         <ExperimentTotals view={view} rangeLabel={rangeLabel} onShowEvidence={setEvidenceTarget} />
       </div>
-      <section aria-label="개선안 채택">
-        <p>
+      <section aria-label="개선안 채택" className={styles.adoption}>
+        <p className={styles.adoptionStatus}>
           {scenario.adoptedImprovements === undefined
             ? '아직 채택한 규칙이 없다. 미리보기는 현재 견적을 바꾸지 않는다.'
             : '채택한 규칙을 원본 수요에 한 번 적용한 현재안이다.'}
@@ -215,6 +215,7 @@ export function ExperimentsScreen({
         {onAdopt === undefined ? null : (
           <button
             type="button"
+            className={styles.adopt}
             disabled={stale || adopting || view.adoption === undefined}
             onClick={() => {
               if (view.adoption === undefined || stale || adopting) return

@@ -6,7 +6,7 @@
 
 .heading {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
   font-weight: 600;
 }
@@ -26,8 +26,8 @@
   align-items: center;
   padding: 8px 12px;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  font-size: 13.5px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-md);
   line-height: 1.45;
   background: var(--surface);
 }
@@ -46,12 +46,12 @@
 .name small {
   display: block;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .tag,
 .excluded {
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   margin-left: 6px;
 }

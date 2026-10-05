@@ -6,6 +6,7 @@
   padding: 14px 16px;
   border: 1px solid var(--line);
   border-radius: var(--card-radius);
+  box-shadow: var(--shadow-1);
   background: var(--surface);
 }
 
@@ -33,7 +34,7 @@
   flex: 1;
   min-width: 0;
   margin: 0;
-  font-size: 14.5px;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--ink);
 }
@@ -43,7 +44,7 @@
   padding: 1px 9px;
   border-radius: 999px;
   background: var(--surface-2);
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.5;
   color: var(--muted);
 }
@@ -65,7 +66,7 @@
 
 .description {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -91,7 +92,7 @@
 }
 
 .label {
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -102,10 +103,10 @@
   min-width: 0;
   padding: 5px 8px;
   border: 1px solid var(--line-strong);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--ink);
 }
 
@@ -125,14 +126,14 @@
 
 .note {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.5;
   color: var(--muted);
 }
 
 .error {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.5;
   color: var(--crit-ink);
 }
@@ -149,7 +150,7 @@
 .legend {
   margin-bottom: 6px;
   padding: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -168,7 +169,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px 8px;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .check {
@@ -205,13 +206,13 @@
 }
 
 .reason {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
 .missing {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--accent-ink);
 }
 
@@ -219,9 +220,9 @@
   display: grid;
   gap: 6px;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -253,7 +254,7 @@
   border-radius: 999px;
   background: var(--surface-2);
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -263,17 +264,19 @@
   justify-self: start;
   padding: 6px 12px;
   border: 1px solid var(--accent);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--accent);
   font: inherit;
-  font-size: 13.5px;
+  font-size: var(--text-md);
   font-weight: 600;
   cursor: pointer;
 }
 
-.exampleButton:hover {
-  background: var(--surface-2);
+@media (hover: hover) and (pointer: fine) {
+  .exampleButton:hover {
+    background: var(--surface-2);
+  }
 }
 
 .exampleButton:focus-visible {
@@ -282,7 +285,7 @@
 }
 
 .outcomeLine {
-  font-size: 14px;
+  font-size: var(--text-md);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
@@ -302,7 +305,7 @@
 }
 
 .subTitle {
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -312,7 +315,7 @@
   gap: 2px;
   margin: 0;
   padding-left: 18px;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 /* 계산 결과가 편집 중인 설정보다 이전 입력 기준이면 상태와 결과를 흐리게 표시한다. 입력 칸은 흐리게 하지 않는다. */

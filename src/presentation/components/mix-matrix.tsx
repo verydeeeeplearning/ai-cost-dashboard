@@ -222,6 +222,15 @@ export function MixMatrix(props: MixMatrixProps) {
   )
 }
 
+/**
+ * 선택할 수 있는 칸의 상태 표지다. 화면은 이 표지로 선택 테두리와 미산정 빗금을 구분하고, 같은 뜻을 칸의 문구로도
+ * 표시한다. 선택한 칸의 표지는 금액 상태보다 우선한다.
+ */
+function cellState(selected: boolean, status: string): 'selected' | 'unpriced' | 'available' {
+  if (selected) return 'selected'
+  return status === 'calculated' ? 'available' : 'unpriced'
+}
+
 interface MatrixCellProps {
   readonly cell: MixCellDto
   readonly workload: WorkloadOverviewDto
@@ -254,6 +263,7 @@ function MatrixCell({
       <button
         type="button"
         className={styles.cell}
+        data-state="blocked"
         disabled
         aria-label={`${label}: ${COPY.matrix.blocked}, ${reasons}`}
       >
@@ -263,7 +273,7 @@ function MatrixCell({
   }
   if (dominantOnly && !cell.shownWhenDominantOnly) {
     return (
-      <div className={styles.dominated}>
+      <div className={styles.dominated} data-state="dominated">
         <span className={styles.dominatedTitle}>{COPY.matrix.notDominant}</span>
         {betterOption === undefined ? null : (
           <span className={styles.sub}>{COPY.matrix.betterOption(betterOption)}</span>
@@ -290,6 +300,7 @@ function MatrixCell({
         className={styles.cell}
         aria-pressed={cell.selected}
         aria-label={`${label}: ${spoken.join(', ')}`}
+        data-state={cellState(cell.selected, cell.cumulative.status)}
         aria-describedby={showAllocation ? allocationId : undefined}
         data-row-lowest={rowLowest || undefined}
         onClick={() => handlers.onSelect(cell.workloadId, cell.optionId)}

@@ -6,7 +6,7 @@
 }
 
 .difference {
-  font-size: 14px;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -20,17 +20,17 @@
   padding-left: 18px;
   display: grid;
   gap: 2px;
-  font-size: 13.5px;
+  font-size: var(--text-md);
   color: var(--ink);
 }
 
 .apply {
   justify-self: start;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   padding: 6px 14px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--accent);
   background: var(--accent);
   color: var(--on-accent);
@@ -38,7 +38,7 @@
 }
 
 .note {
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .opportunities {
@@ -55,7 +55,7 @@
   gap: 12px;
   padding: 7px 0;
   border-bottom: 1px solid var(--line);
-  font-size: 13.5px;
+  font-size: var(--text-md);
 }
 
 .opportunity:first-child {
@@ -75,9 +75,9 @@
 
 .rowApply {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-sm);
   padding: 3px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink);

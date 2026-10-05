@@ -86,14 +86,14 @@
 
 .heading {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--ink);
 }
 
 .hint {
   margin: -6px 0 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -114,7 +114,7 @@
   padding: 2px 10px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--warn) 12%, var(--surface));
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--warn-ink);
 }
 
@@ -127,7 +127,7 @@
 
 .subheading {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--ink);
 }
@@ -137,7 +137,7 @@
   gap: 4px;
   margin: 0;
   padding-left: 18px;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -147,21 +147,66 @@
   padding: 0 6px;
   border-radius: 4px;
   background: var(--surface-2);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--ink-2);
 }
 
+/* 개선안 채택 묶음이다. 채택 상태 문장, 채택한 규칙 목록, 채택 버튼을 한 판에 둔다. */
+.adoption {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding: 18px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--card-radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+}
+
+.adoption p,
+.adoption ul {
+  margin: 0;
+}
+
+.adoptionStatus {
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.adopt {
+  min-height: 40px;
+  padding: 8px 18px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.adopt:disabled {
+  background: var(--surface-3);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+@media (max-width: 720px) {
+  .adopt {
+    min-height: 44px;
+  }
+}
+
 .note {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
 .record {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
   overflow-wrap: anywhere;
 }

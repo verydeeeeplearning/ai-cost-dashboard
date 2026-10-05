@@ -295,6 +295,40 @@ describe('MixMatrix', () => {
   })
 })
 
+describe('MixMatrix 칸 상태 표지', () => {
+  it('선택 불가·미산정·선택 칸은 색 외에 문구를 유지하고, 상태 표지(data-state)로 패턴을 구분한다', async () => {
+    // Act
+    await renderMatrix()
+
+    // Assert
+    const blocked = cellButton('업무 agent · GPU 임대')
+    expect(blocked).toHaveAttribute('data-state', 'blocked')
+    expect(blocked).toHaveTextContent('모델 등급 부족(Balanced)')
+    const unpriced = cellButton('업무 analysis · GPU 인스턴스')
+    expect(unpriced).toHaveAttribute('data-state', 'unpriced')
+    expect(unpriced).toHaveTextContent('미산정')
+    const selected = cellButton('업무 analysis · GPU 임대')
+    expect(selected).toHaveAttribute('data-state', 'selected')
+    expect(selected).toHaveTextContent('선택함')
+    expect(cellButton('업무 analysis · API api-balanced')).toHaveAttribute(
+      'data-state',
+      'available',
+    )
+  })
+
+  it('우위를 잃은 칸은 우위 아님 문구와 상태 표지를 함께 표시한다', async () => {
+    // Act
+    await renderMatrix()
+
+    // Assert
+    const dominated = within(table())
+      .getAllByText('우위 아님')
+      .map((title) => title.parentElement)
+    expect(dominated.length).toBeGreaterThan(0)
+    for (const slot of dominated) expect(slot).toHaveAttribute('data-state', 'dominated')
+  })
+})
+
 describe('MixMatrix 응답 속도 조건', () => {
   it('응답 속도를 확인하지 못한 칸은 확인 필요를 표시한다', async () => {
     // Arrange

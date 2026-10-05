@@ -14,14 +14,14 @@
 }
 
 .title {
-  font-size: 14px;
+  font-size: var(--text-md);
   font-weight: 600;
   color: var(--ink);
 }
 
 .description {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -30,12 +30,12 @@
   display: inline-flex;
   overflow: hidden;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
 }
 
 .toggleButton {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-sm);
   padding: 3px 12px;
   border: 0;
   background: var(--surface);
@@ -62,8 +62,8 @@
   margin: 0;
   padding: 24px 16px;
   border: 1px dashed var(--line-strong);
-  border-radius: 8px;
-  font-size: 13.5px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-md);
   color: var(--muted);
   text-align: center;
 }
@@ -78,7 +78,7 @@
 
 .svg text {
   fill: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .grid {
@@ -93,14 +93,14 @@
 
 .svg .rowLabel {
   fill: var(--ink);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
 .svg .value {
   fill: var(--ink);
   font-family: var(--font-num);
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
 }
 
@@ -141,9 +141,9 @@
 .overlap {
   margin: 0;
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
-  font-size: 13px;
+  font-size: var(--text-sm);
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -156,7 +156,7 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .table th,
@@ -179,7 +179,7 @@
 }
 
 .table thead th {
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--muted);
 }

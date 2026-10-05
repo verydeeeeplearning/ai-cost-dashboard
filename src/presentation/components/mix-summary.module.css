@@ -5,7 +5,8 @@
 
 .heading {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-lg);
+  font-weight: 800;
 }
 
 /* 합계마다 이름을 첫 줄에, 금액과 근거 버튼을 둘째 줄에 둔다. */
@@ -25,12 +26,14 @@
 
 .label {
   grid-column: 1 / -1;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
 .total {
-  font-size: 26px;
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .delta {
@@ -42,18 +45,18 @@
 
 .amount {
   font-family: var(--font-num);
-  font-size: 16px;
+  font-size: var(--text-base);
   font-weight: 600;
 }
 
 .rate {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--ink-2);
 }
 
 .caption {
   text-align: left;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
   padding-bottom: 4px;
 }
@@ -61,7 +64,7 @@
 .periods {
   border-collapse: collapse;
   width: 100%;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .periods th,
@@ -92,7 +95,7 @@
     'workloads workloads';
   gap: 0 10px;
   align-items: baseline;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .composition li > :last-child {
@@ -107,7 +110,7 @@
 .optionWorkloads {
   grid-area: workloads;
   color: var(--muted);
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .check {
@@ -115,7 +118,7 @@
   border-radius: 10px;
   padding: 10px 14px;
   background: var(--surface-2);
-  font-size: 13.5px;
+  font-size: var(--text-md);
 }
 
 .check[data-comparable='false'] {
