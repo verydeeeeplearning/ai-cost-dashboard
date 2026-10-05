@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { WorkloadsScreen } from '@/presentation/components/workloads-screen'
@@ -192,5 +192,15 @@ describe('업무·조건의 빈 초안 입력', () => {
     fireEvent.click(screen.getByRole('button', { name: '표 보기' }))
     expect(screen.getByLabelText('업무 chat 1인당 일 요청 수')).toHaveValue('0')
     expect(change).toHaveBeenCalledTimes(count)
+  })
+  it('견적 방식 선택과 업무 입력 표를 하나의 업무 입력 영역에 둔다', async () => {
+    // Arrange
+    render(<Harness />)
+
+    // Act
+    const area = await screen.findByTestId('workload-table')
+
+    // Assert
+    expect(within(area).getByRole('combobox', { name: '견적 방식' })).toBeInTheDocument()
   })
 })

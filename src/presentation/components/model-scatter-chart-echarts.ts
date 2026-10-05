@@ -14,12 +14,12 @@ function themeColors(element: HTMLElement): ThemeColors {
   const token = (name: string, fallback: string) => style.getPropertyValue(name).trim() || fallback
   return {
     resolve: (name: string) => token(name, '#6b7280'),
-    ink: token('--ink', '#121519'),
-    ink2: token('--ink-2', '#444b56'),
-    muted: token('--muted', '#5f6670'),
-    line: token('--line', '#dcdfe4'),
+    ink: token('--ink', '#14181d'),
+    ink2: token('--ink-2', '#3a424d'),
+    muted: token('--muted', '#535b66'),
+    line: token('--line', '#d9dee5'),
     surface: token('--surface', '#ffffff'),
-    accent: token('--accent', '#5847d6'),
+    accent: token('--accent', '#0052a4'),
   }
 }
 

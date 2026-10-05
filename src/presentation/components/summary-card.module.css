@@ -63,13 +63,13 @@
 }
 
 .card .formula {
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
 .source {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -91,7 +91,7 @@
 
 /* 충족 여부는 색과 함께 문구로 구분한다. */
 .status {
-  font-size: 13px;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--muted);
 }

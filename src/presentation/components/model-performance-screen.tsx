@@ -603,7 +603,7 @@ export function ModelPerformanceScreen<T extends ScenarioInput | DecisionDraft>(
         />
       )}
 
-      <div className={styles.tableFrame}>
+      <div className={styles.tableFrame} data-testid="model-candidates">
         <table aria-label={copy.table.label} className={styles.table}>
           <thead>
             <tr>

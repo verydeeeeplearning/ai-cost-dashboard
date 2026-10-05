@@ -265,6 +265,30 @@ describe('ModelPerformanceScreen', () => {
     expect(await screen.findByText('조회할 성능이 없다.')).toBeVisible()
     expect(screen.queryByRole('button', { name: 'Delta' })).not.toBeInTheDocument()
   })
+  it('모델 후보 표를 후보 영역으로 표시한다', async () => {
+    // Arrange
+    const service = new CompareModelPerformance({
+      referenceData: new FakeReferenceDataRepository(catalogRelease()),
+      hasher: new FakeHasher(),
+      catalogs: new FakeModelCatalogRepository(),
+      performance: new FakeModelPerformanceRepository(),
+    })
+    render(
+      <ModelPerformanceScreen
+        initialScenario={createDecisionDraft('synthetic-release')}
+        services={{
+          compareModelPerformance: (draft, settings) => service.executeDraft(draft, settings),
+        }}
+        chartLoader={fakeChart().loader}
+      />,
+    )
+
+    // Act
+    const candidates = await screen.findByTestId('model-candidates')
+
+    // Assert
+    expect(candidates).toContainElement(await table())
+  })
   it('수요 없는 빈 초안은 전체 후보와 독립적인 점수·가격을 보여 주고 계산 입력·적용 버튼을 만들지 않는다', async () => {
     const service = new CompareModelPerformance({
       referenceData: new FakeReferenceDataRepository(catalogRelease()),

@@ -2,13 +2,13 @@
   display: inline-grid;
   grid-auto-flow: column;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
 }
 
 .button {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-sm);
   padding: 6px 14px;
   border: 0;
   border-right: 1px solid var(--line);

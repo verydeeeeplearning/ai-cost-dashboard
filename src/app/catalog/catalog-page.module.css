@@ -1,0 +1,33 @@
+/* 공급 가격을 적용할 업무 선택이다. 목록 필터 판 위에 이름표와 선택 상자를 한 줄로 둔다. */
+.target {
+  margin-bottom: 14px;
+}
+
+.field {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.field select {
+  min-height: 38px;
+  min-width: 220px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+}
+
+.message {
+  margin: 0 0 14px;
+  font-size: var(--text-md);
+  font-weight: 600;
+}

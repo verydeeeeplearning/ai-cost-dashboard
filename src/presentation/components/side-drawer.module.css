@@ -29,14 +29,14 @@
 
 .title {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--text-lg);
 }
 
 .close {
   font: inherit;
-  font-size: 13px;
+  font-size: var(--text-sm);
   padding: 4px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink);

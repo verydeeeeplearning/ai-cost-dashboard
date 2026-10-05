@@ -9,6 +9,7 @@ import { useScenarioStore, viewOf } from '@/presentation/state/scenario-store'
 import type { VendorPriceOptionDto } from '@/application/dtos/vendor-prices'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import { container, scenarioHref } from '../app-services'
+import styles from './catalog-page.module.css'
 
 const services: CatalogServices = {
   listModelCatalog: (query: ModelCatalogQuery) => container.listModelCatalog.execute(query),
@@ -108,8 +109,8 @@ export function CatalogPage() {
   return (
     <>
       {input === undefined ? null : (
-        <div>
-          <label>
+        <div className={styles.target}>
+          <label className={styles.field}>
             공급 가격 적용 업무
             <select
               value={workloadId}
@@ -126,7 +127,11 @@ export function CatalogPage() {
           </label>
         </div>
       )}
-      {message === undefined ? null : <p role="status">{message}</p>}
+      {message === undefined ? null : (
+        <p role="status" className={styles.message}>
+          {message}
+        </p>
+      )}
       <CatalogScreen
         services={services}
         releaseId={input?.releaseId}

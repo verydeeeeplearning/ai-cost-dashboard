@@ -10,7 +10,7 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 
 .evidence {
@@ -20,19 +20,19 @@
 
 .formulaTitle {
   margin: 0;
-  font-size: 13.5px;
+  font-size: var(--text-md);
 }
 
 .formula {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--ink-2);
 }
 
 .inputs {
   border-collapse: collapse;
   width: 100%;
-  font-size: 13px;
+  font-size: var(--text-sm);
 }
 
 .inputs th,
@@ -81,13 +81,13 @@
 .assumptions {
   margin: 0;
   padding-left: 18px;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--ink-2);
 }
 
 .rounding {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--ink-2);
 }
 
@@ -102,7 +102,7 @@
 
 .note {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--ink-2);
   font-family: var(--font-mono);
 }

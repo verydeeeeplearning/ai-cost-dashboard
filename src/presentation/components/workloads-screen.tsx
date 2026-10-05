@@ -134,16 +134,16 @@ export function WorkloadsScreen({
       : `/models?${new URLSearchParams({ mp: encodeModelsState({ settings: { workloadId: selected.workloadId }, view: 'table', sort: 'score' }) })}`
   return (
     <div className={styles.page} ref={root}>
-      <header>
-        <h1>{COPY.workloads.title}</h1>
-        <p>{COPY.workloads.intro}</p>
-        <p>
+      <header className={styles.header}>
+        <h1 className={styles.title}>{COPY.workloads.title}</h1>
+        <p className={styles.lead}>{COPY.workloads.intro}</p>
+        <p className={styles.note}>
           신규 부분 입력은 이 탭의 화면 이동 중 유지된다. 새로고침하거나 탭을 닫으면 잃을 수 있으며
           재진입은 빈 입력으로 시작한다.
         </p>
       </header>
       {error !== null ? (
-        <div role="alert">
+        <div role="alert" className={styles.alert}>
           <p>{error}</p>
           <button onClick={() => setVersion((value) => value + 1)}>자료 조회 재시도</button>
         </div>
@@ -151,12 +151,12 @@ export function WorkloadsScreen({
       {current === null ? (
         <p role="status">업무 기준자료를 불러오는 중이다.</p>
       ) : (
-        <>
-          <p>
+        <section className={styles.panel} data-testid="workload-table" aria-label="업무 입력">
+          <p className={styles.note}>
             기준자료: {current.title} · {current.releaseId}. 기간의 이름과 개월 수를 그대로
             사용한다.
           </p>
-          <label>
+          <label className={styles.field}>
             견적 방식
             <select
               value={draft.workloadSetId ?? ''}
@@ -180,7 +180,7 @@ export function WorkloadsScreen({
             <p>전사 도입 계획 또는 업무 단위의 견적 방식을 명시적으로 선택한다.</p>
           ) : (
             <>
-              <div className={styles.actions}>
+              <div className={styles.segmented}>
                 <button
                   type="button"
                   aria-pressed={view === 'workload'}
@@ -197,7 +197,7 @@ export function WorkloadsScreen({
                 </button>
               </div>
               {view === 'workload' ? (
-                <label>
+                <label className={styles.field}>
                   대상 업무
                   <select
                     value={selected?.workloadId ?? ''}
@@ -225,7 +225,7 @@ export function WorkloadsScreen({
                 onChange={onChange}
               />
               {selected === undefined ? null : (
-                <label>
+                <label className={styles.field}>
                   {selected.name} 기준자료 대안 선택
                   <select
                     value={draft.selection[selected.workloadId] ?? ''}
@@ -254,13 +254,13 @@ export function WorkloadsScreen({
                   {choiceIssue.message}
                 </p>
               )}
-              <p>
+              <p className={styles.note}>
                 기준 조합: {draft.baselineSelection === null ? '미설정' : '설정됨'}. 최초 기준 설정
                 전에는 기준 대비 차액·절감률을 표시하지 않는다. 고정된 과거 실행과 승인 예산은
                 별도로 검토한다.
               </p>
               {!current.canSetBaseline ? (
-                <p>
+                <p className={styles.note}>
                   모든 업무의 수요·단가 조건·기준자료 대안을 선택하면 최초 기준 설정을 요청할 수
                   있다.
                 </p>
@@ -268,30 +268,33 @@ export function WorkloadsScreen({
               {services.setBaseline === undefined || onReady === undefined ? null : (
                 <button
                   type="button"
+                  className={styles.secondary}
                   disabled={pending || checkedDraft !== draft || !current.canSetBaseline}
                   onClick={() => setBaselineConfirm(true)}
                 >
                   최초 기준 조합 설정
                 </button>
               )}
-              <p role="status">
+              <p role="status" className={styles.status}>
                 {candidateReady
                   ? `${selected.name}의 입력 수요를 확인했다. 후보의 참고 비용을 비교할 수 있다.`
                   : '월 수요: 계산 조건 입력 필요'}
               </p>
-              <div className={styles.actions}>
+              <div className={styles.footer}>
                 <Link href="/">검토 홈</Link>
                 {candidateReady ? (
-                  <Link href={compare}>조건으로 후보 비교</Link>
+                  <Link className={styles.next} href={compare}>
+                    조건으로 후보 비교
+                  </Link>
                 ) : (
-                  <button type="button" onClick={check}>
+                  <button type="button" className={styles.next} onClick={check}>
                     필수 입력 확인
                   </button>
                 )}
               </div>
             </>
           )}
-        </>
+        </section>
       )}
       {mode !== null ? (
         <ConfirmDialog

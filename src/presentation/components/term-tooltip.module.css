@@ -5,7 +5,7 @@
 
 .button {
   font: inherit;
-  font-size: 13.5px;
+  font-size: var(--text-md);
   padding: 1px 8px;
   border: 1px dashed var(--line-strong);
   border-radius: 999px;
@@ -28,10 +28,10 @@
   max-width: min(320px, 80vw);
   padding: 8px 10px;
   border: 1px solid var(--line-strong);
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   color: var(--ink);
-  font-size: 13.5px;
+  font-size: var(--text-md);
   line-height: 1.5;
   box-shadow: 0 6px 18px rgb(0 0 0 / 14%);
 }

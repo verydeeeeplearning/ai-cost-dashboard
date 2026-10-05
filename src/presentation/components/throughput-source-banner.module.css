@@ -7,7 +7,7 @@
   border-radius: 10px;
   border: 1px solid var(--line);
   background: var(--surface);
-  font-size: 13.5px;
+  font-size: var(--text-md);
   line-height: 1.6;
   color: var(--ink-2);
 }
@@ -32,7 +32,7 @@
   display: grid;
   place-items: center;
   font-weight: 700;
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--on-accent);
   background: var(--accent);
 }
@@ -48,6 +48,6 @@
 
 .source {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
