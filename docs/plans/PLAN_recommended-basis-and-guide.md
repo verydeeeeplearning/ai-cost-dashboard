@@ -83,20 +83,20 @@ Quality Gate를 건너뛰거나 실패한 상태로 다음 단계에 진행하�
 ### 1단계: 발표 보기 예시 표시
 
 **Goal**: 발표 보기에 '예시 조직 기준'과 계산 기준을 표시한다.
-**Status**: Pending
+**Status**: Complete
 
 #### RED
 
-- [ ] 시험 1.1: 예시 조직 요약의 발표 보기에 '예시 조직 기준'이 표시된다.
+- [x] 시험 1.1: 예시 조직 요약의 발표 보기에 '예시 조직 기준'이 표시된다.
   - File(s): `test/unit/presentation/components/decision-summary-screen.test.tsx`
 
 #### GREEN
 
-- [ ] 작업 1.2: `presentation-summary.tsx`에 `brief.example` 표시를 추가한다.
+- [x] 작업 1.2: `presentation-summary.tsx`에 `brief.example` 표시를 추가한다.
 
 #### REFACTOR
 
-- [ ] 작업 1.3: 임원 요약·보고서와 같은 표지 스타일을 사용한다.
+- [x] 작업 1.3: 임원 요약·보고서와 같은 표지 스타일을 사용한다.
 
 ### 2단계: 계산 기준 결정 규칙
 
@@ -201,7 +201,7 @@ Quality Gate를 건너뛰거나 실패한 상태로 다음 단계에 진행하�
 
 ## Progress Tracking
 
-- 1단계: 0%
+- 1단계: 100%
 - 2단계: 0%
 - 3단계: 0%
 - 4단계: 0%
@@ -209,7 +209,7 @@ Quality Gate를 건너뛰거나 실패한 상태로 다음 단계에 진행하�
 - 6단계: 0%
 - 7단계: 0%
 
-전체: 0%
+전체: 14%
 
 ## Notes & Learnings
 

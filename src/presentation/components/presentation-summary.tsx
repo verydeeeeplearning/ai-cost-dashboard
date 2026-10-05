@@ -20,9 +20,15 @@ export function PresentationSummary({ brief }: { readonly brief: ReportBriefView
   return (
     <section ref={slide} aria-labelledby={labelId} className={styles.slide}>
       <div className={styles.top}>
-        <p id={labelId} className={styles.label}>
-          {copy.label}
-        </p>
+        <div className={styles.heading}>
+          <p id={labelId} className={styles.label}>
+            {copy.label}
+          </p>
+          {/* 회의 화면에 띄워도 예시 금액을 조직의 예상 비용으로 읽지 않도록 예시 표시를 둔다. */}
+          {brief.example === true ? (
+            <span className={styles.example}>{COPY.exampleNotice.badge}</span>
+          ) : null}
+        </div>
         <button type="button" className={styles.fullscreen} onClick={openFullscreen}>
           {copy.fullscreen}
         </button>
