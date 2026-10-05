@@ -19,12 +19,17 @@ export function ReportBrief({ brief }: { readonly brief: ReportBriefView }) {
       data-testid="brief-sheet"
     >
       <header className={styles.header}>
+        {brief.example === true ? (
+          <span className={styles.example}>{COPY.exampleNotice.badge}</span>
+        ) : null}
         <h1 id={titleId} className={styles.title}>
           {copy.title}
         </h1>
         <p className={styles.subtitle}>{brief.subtitle}</p>
         <p className={styles.meta}>
-          {copy.priceAsOf(brief.priceAsOf)} · {copy.runId(brief.runId)}
+          {copy.priceAsOf(brief.priceAsOf)}
+          {brief.priceStatus === undefined ? null : ` · ${brief.priceStatus}`} ·{' '}
+          {copy.runId(brief.runId)}
         </p>
       </header>
       {brief.adoptedImprovements === undefined ? null : (

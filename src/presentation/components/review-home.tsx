@@ -74,8 +74,10 @@ export function ReviewHome({
           ) : null}
         </div>
         <p className={styles.note}>
-          신규·부분 입력에는 개인화된 비용 합계와 절감률을 표시하지 않는다. 새 검토를 시작하면 현재
-          초안의 입력을 비운다. 입력을 이어가려면 계속 검토를 선택한다.
+          신규·부분 입력에는 개인화된 비용 합계와 절감률을 표시하지 않는다.
+          {hasDraft
+            ? ' 새 검토를 시작하면 현재 초안의 입력을 비운다. 입력을 이어가려면 업무·조건에서 계속 검토를 선택한다.'
+            : null}
         </p>
         {error ? (
           <p role="alert" className={styles.alert}>

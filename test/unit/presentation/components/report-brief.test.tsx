@@ -49,6 +49,20 @@ describe('reportBrief', () => {
       ),
     ).toBe(true)
   })
+  it('절감액은 요약 화면과 같이 부호 대신 절감·증가 문구로 표시한다', async () => {
+    // Arrange
+    const { report, scenario } = await reportFixture()
+
+    // Act
+    const current = reportBrief(report).savings.value
+    const stored = storedReportBrief(toResultDocument(report, scenario)).savings.value
+
+    // Assert
+    for (const value of [current, stored]) {
+      expect(value).not.toMatch(/^[-+]/)
+      expect(value).toMatch(/절감$|증가$|차이 없음$/)
+    }
+  })
   it('확인 항목이 1쪽의 한도를 넘으면 남은 항목 수와 전체 근거를 안내한다', () => {
     const items = briefConfirmItems(
       'verified',
@@ -170,6 +184,25 @@ describe('ReportBrief', () => {
       .map((region) => region.getAttribute('aria-label') ?? region.querySelector('h2')?.textContent)
     expect(names.slice(0, 3)).toEqual(['결론', '필요 예산', '절감액'])
     expect(names.indexOf('확정에 필요한 항목')).toBeGreaterThan(2)
+  })
+
+  it('예시 조직으로 계산한 요약은 용지 머리에 예시 표시를, 가격 확인일 옆에 검증 상태를 표시한다', async () => {
+    // Arrange
+    const { report } = await reportFixture()
+    const example = {
+      ...report,
+      summary: { ...report.summary, exampleOrganization: true },
+    }
+
+    // Act
+    render(<ReportBrief brief={reportBrief(example)} />)
+
+    // Assert
+    const sheet = screen.getByTestId('brief-sheet')
+    expect(within(sheet).getByText('예시 조직 기준')).toBeInTheDocument()
+    expect(sheet).toHaveTextContent(
+      `가격 확인일 ${report.record.priceAsOf} · ${report.summary.record.verification === 'verified' ? '가격 확인' : '검증 전'}`,
+    )
   })
 
   it('조건부 사유나 확정에 필요한 항목이 없으면 없다고 표시한다', async () => {

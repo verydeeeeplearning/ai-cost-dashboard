@@ -122,6 +122,9 @@ export function NavRailClient({ authEnabled = false }: { readonly authEnabled?: 
 /** 검토 흐름 단계 화면의 끝에 다음 단계 링크를 표시한다. */
 export function NextStepClient() {
   const { pathname, hrefFor, projectId } = useRouteContext()
+  const { state } = useScenarioStore()
+  // 검토 홈 시작 화면은 '새 검토 시작'이 주요 행동이므로, 다음 단계 연결을 함께 표시하지 않는다.
+  if (pathname === '/' && state.status === 'draft') return null
   return (
     <NextStepLink
       currentPath={pathname}

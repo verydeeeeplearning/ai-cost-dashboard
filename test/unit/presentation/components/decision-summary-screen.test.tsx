@@ -85,6 +85,16 @@ describe('DecisionSummaryScreen', () => {
     expect(onStateChange).toHaveBeenLastCalledWith({ viewMode: 'review' })
   })
 
+  it('결론 판에 추천 조합과의 관계를 한 줄로 표시하고, 결론과 필요 예산이 선택 조합 기준임을 밝힌다', async () => {
+    // Act
+    await renderScreen()
+
+    // Assert
+    expect(screen.getByRole('region', { name: /^결론$/ })).toHaveTextContent(
+      '추천 조합을 적용하면 $13.7K로, 선택 조합보다 $21.8K 낮다. 위 결론과 필요 예산은 선택 조합 기준이다.',
+    )
+  })
+
   it('하드웨어 대안이 있으면, 결론이 달라지는 조건 카드에 하드웨어 대안별 충족 여부와 측정 처리량을 표시한다', async () => {
     // Act
     await renderScreen({ scenario: hardwareScenario() })
@@ -334,6 +344,15 @@ describe('DecisionSummaryScreen', () => {
 
     // Assert
     expect(screen.queryByRole('button', { name: /근거 보기$/ })).not.toBeInTheDocument()
+  })
+
+  it('제목 탐색이 단계를 건너뛰지 않도록, 결론·대안·근거 영역마다 2단계 제목을 둔다', async () => {
+    // Act
+    await renderScreen()
+
+    // Assert
+    const headings = screen.getAllByRole('heading', { level: 2 }).map((node) => node.textContent)
+    expect(headings).toEqual(['결론과 확인 조건', '개선 대안', '기간별 비용과 가정'])
   })
 
   it('결론 판과 조건 판을 첫 행에, 핵심 지표를 그 아래에, 추천 조합을 다음에 표시한다', async () => {

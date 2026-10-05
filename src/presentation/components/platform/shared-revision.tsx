@@ -1,4 +1,5 @@
 'use client'
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { SharedRevisionDto } from '@/application/platform/dtos/sharing'
 import { StoredReportDocument } from './stored-report'
@@ -24,6 +25,10 @@ export function SharedRevision({
       <div className={styles.page}>
         <h1>공개 개정본</h1>
         <p role="alert">링크를 열 수 없다. 링크가 폐기되었거나 주소가 잘못되었다.</p>
+        <p>
+          링크를 보낸 사람에게 새 링크를 요청할 수 있다. 또는 <Link href="/">검토 홈</Link>에서 새
+          검토를 시작할 수 있다.
+        </p>
       </div>
     )
   if (!revision)

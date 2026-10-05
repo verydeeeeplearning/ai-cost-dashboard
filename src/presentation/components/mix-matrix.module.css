@@ -380,11 +380,21 @@
     padding: 4px 10px;
   }
 
+  /*
+   * 휴대폰 너비의 칸은 폭이 좁아 금액과 근거 버튼을 한 줄에 둘 수 없다. 따라서 근거 버튼을 칸의 오른쪽 아래로 옮기고,
+   * 칸 아래쪽에 버튼 높이만큼 여백을 두어 금액이 버튼에 가려지지 않게 한다.
+   */
   .amount {
-    padding-right: 52px;
+    padding-right: 0;
+  }
+
+  .cell {
+    padding-bottom: 54px;
   }
 
   .cellGroup .evidenceSlot {
+    top: auto;
+    bottom: 5px;
     min-width: 44px;
     min-height: 44px;
   }

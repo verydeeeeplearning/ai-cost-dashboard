@@ -193,6 +193,22 @@ function wholeReduction(recommendedMix: RecommendedMixDto | undefined): MoneyDto
   return difference.value
 }
 
+/**
+ * 결론 판에 두는 추천 조합 안내다. 추천 조합이 선택 조합과 다르고 더 낮을 때만 금액 차이와 함께, 결론과 필요 예산이
+ * 선택 조합 기준임을 밝힌다. 따라서 승인자는 결론 금액과 추천 조합 금액의 관계를 한 문장으로 확인할 수 있다.
+ */
+export function recommendationNote(
+  recommendedMix: RecommendedMixDto | undefined,
+): string | undefined {
+  if (recommendedMix === undefined || recommendedMix.changes.length === 0) return undefined
+  const difference = recommendedMix.differenceFromSelected
+  if (difference.status !== 'calculated' || Number(difference.value.amount) >= 0) return undefined
+  return COPY.recommendedMix.reconcile(
+    formatMoney(recommendedMix.total),
+    formatMagnitude(difference.value),
+  )
+}
+
 function differenceText(recommendedMix: RecommendedMixDto): string {
   const copy = COPY.recommendedMix
   const difference = recommendedMix.differenceFromSelected

@@ -9,4 +9,9 @@ describe('공개 개정본 보기', () => {
       '링크를 열 수 없다. 링크가 폐기되었거나 주소가 잘못되었다.',
     )
   })
+  it('공개 오류 화면은 새 링크 요청과 검토 홈 이동을 다음 행동으로 안내한다', () => {
+    render(<SharedRevision revision={null} error />)
+    expect(screen.getByText(/링크를 보낸 사람에게 새 링크를 요청/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '검토 홈' })).toHaveAttribute('href', '/')
+  })
 })

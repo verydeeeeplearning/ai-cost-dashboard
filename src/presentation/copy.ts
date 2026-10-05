@@ -895,6 +895,7 @@ export const COPY = {
     requiredBudget: '필요 예산',
     requiredBudgetNote: (range: string) => `${range} 누적 전망`,
     assumptionRange: (low: string, high: string) => `가정 범위 ${low}~${high}`,
+    rangeDriver: (label: string) => `범위를 가장 크게 바꾸는 가정: ${label}`,
     savings: (baseline: string) => `${baseline} 대비`,
     saved: (amount: string) => `${amount} 절감`,
     increased: (amount: string) => `${amount} 증가`,
@@ -1187,6 +1188,8 @@ export const COPY = {
       `업무 조건을 충족하고, 확인이 필요한 조건이 없는 대안 중 ${range} 비용이 가장 낮은 조합이다.`,
     none: '금액을 산정할 수 있는 후보 조합이 없어 추천 조합을 계산하지 못했다.',
     lower: (amount: string) => `선택 조합보다 ${amount} 절감`,
+    reconcile: (total: string, amount: string) =>
+      `추천 조합을 적용하면 ${total}로, 선택 조합보다 ${amount} 낮다. 위 결론과 필요 예산은 선택 조합 기준이다.`,
     higher: (amount: string) => `선택 조합보다 ${amount} 증가`,
     same: '선택 조합과 같음',
     differenceUnknown: (status: string) => `선택 조합과 비교할 수 없음(${status})`,
@@ -1209,6 +1212,12 @@ export const COPY = {
     description:
       '선택 조합의 결론, 추천 조합과 절감 기회, 결론이 달라지는 조건, 비교 조건 점검 결과, 확인이 필요한 가정을 한 화면에 보여준다. 결론은 결론 표시 조건을 충족할 때만 표시한다.',
     answerLabel: '결론',
+    /** 화면 낭독기의 제목 탐색에 사용하는 영역 제목이다. 화면에는 표시하지 않는다. */
+    sections: {
+      answer: '결론과 확인 조건',
+      alternatives: '개선 대안',
+      evidence: '기간별 비용과 가정',
+    },
     questions: {
       budget: '필요 예산',
       deployment_mix: '배포 방식 선택',

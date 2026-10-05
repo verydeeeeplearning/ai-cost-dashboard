@@ -32,7 +32,11 @@ import { evidenceSubjectNames } from '@/presentation/view-models/evidence-subjec
 import { PresentationSummary } from './presentation-summary'
 import { KpiStrip } from './kpi-strip'
 import { PeriodCostChart } from './period-cost-chart'
-import { RecommendedMixPanel, SavingsOpportunityList } from './recommended-mix-panel'
+import {
+  RecommendedMixPanel,
+  SavingsOpportunityList,
+  recommendationNote,
+} from './recommended-mix-panel'
 import { CalculationFailure } from './scenario-gate'
 import { ScrollRegion } from './scroll-region'
 import { SensitivityChart } from './sensitivity-chart'
@@ -130,6 +134,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
   const { overview, summary, mix } = loaded
   // 요약 화면은 배포 방식 선택의 결론 1개를 표시한다. 질문 3개의 결론은 보고서와 JSON 호환을 위해 DTO에 유지한다.
   const statement = summary.statements.find((item) => item.questionType === 'deployment_mix')
+  const reconcile = recommendationNote(summary.recommendedMix)
   const context = statementContextOf(summary, overview)
   const range = periodRangeLabel(overview.periods)
   const periodLabel = (periodId: string) =>
@@ -195,6 +200,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
         <ExampleNotice {...(props.editHref === undefined ? {} : { editHref: props.editHref })} />
       ) : null}
       {toolbar}
+      <h2 className={styles.srOnly}>{COPY.summaryPage.sections.answer}</h2>
       <div className={styles.lead}>
         <section
           aria-label={COPY.summaryPage.answerLabel}
@@ -204,6 +210,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
           {statement === undefined ? null : (
             <DecisionCard statement={statement} context={context} />
           )}
+          {reconcile === undefined ? null : <p className={styles.reconcile}>{reconcile}</p>}
         </section>
         <div className={styles.conditions} data-testid="decision-conditions">
           {statement === undefined ? null : (
@@ -242,6 +249,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
           onCancel={() => setEditingBudget(false)}
         />
       ) : null}
+      <h2 className={styles.srOnly}>{COPY.summaryPage.sections.alternatives}</h2>
       <DashboardRow columns={[7, 5]} joined>
         <RecommendedMixPanel
           recommendedMix={summary.recommendedMix}
@@ -258,6 +266,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
           optionName={context.optionName}
         />
       </DashboardRow>
+      <h2 className={styles.srOnly}>{COPY.summaryPage.sections.evidence}</h2>
       <div className={styles.ledger}>
         <DashboardRow columns={[7, 5]}>
           <Panel>

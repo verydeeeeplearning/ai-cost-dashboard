@@ -63,9 +63,10 @@
   background: var(--series-1);
 }
 
+/* 높음 값은 비용이 늘어나는 방향일 수 있으므로, 절감과 정상을 뜻하는 녹색 대신 중립 회색으로 표시한다. */
 .swatch[data-legend='high'],
 .bar[data-side='high'] {
-  background: var(--series-2);
+  background: var(--series-10);
 }
 
 .baseSwatch {
@@ -77,7 +78,7 @@
 
 .note {
   margin: 0;
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--muted);
 }
 
@@ -108,7 +109,7 @@
 
 .name {
   margin: 0;
-  font-size: var(--text-md);
+  font-size: var(--text-base);
   font-weight: 600;
   line-height: 1.35;
 }

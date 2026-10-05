@@ -51,4 +51,19 @@ describe('검토 홈의 시작 전 상태', () => {
       '/?example=1',
     )
   })
+  it('작성 중인 초안이 없으면, 표시하지 않는 계속 검토 버튼을 안내하지 않는다', () => {
+    // Arrange
+    const { rerender } = render(<ReviewHome hasDraft={false} onStartNew={vi.fn(async () => {})} />)
+
+    // Assert
+    expect(screen.getByTestId('review-start')).not.toHaveTextContent('계속 검토를 선택한다')
+
+    // Act
+    rerender(<ReviewHome hasDraft onStartNew={vi.fn(async () => {})} />)
+
+    // Assert
+    expect(screen.getByTestId('review-start')).toHaveTextContent(
+      '업무·조건에서 계속 검토를 선택한다',
+    )
+  })
 })

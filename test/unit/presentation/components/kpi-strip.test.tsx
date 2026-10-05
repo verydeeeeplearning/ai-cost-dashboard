@@ -80,6 +80,49 @@ describe('KpiStrip', () => {
     expect(tile('필요 예산')).toHaveTextContent('가정 범위 $890K~$8.37M')
   })
 
+  it('필요 예산 카드에 가정 범위를 막대로 표시하고, 범위를 가장 크게 바꾸는 가정을 적는다', async () => {
+    // Arrange
+    const { summary } = await summaryFixture()
+    const outcome = (amount: string) => ({
+      total: { status: 'calculated' as const, value: { amount, currency: 'USD' } },
+      preferred: 'selection' as const,
+    })
+    const withRange: DecisionSummaryDto = {
+      ...summary,
+      assumptions: [
+        {
+          assumptionId: 'headcount',
+          label: '직원 수',
+          note: '',
+          low: outcome('890000'),
+          base: outcome('1744731.74'),
+          high: outcome('2620000'),
+          swing: { status: 'calculated', value: { amount: '1730000', currency: 'USD' } },
+          changesDecision: false,
+        },
+        {
+          assumptionId: 'tokens',
+          label: '에이전트 업무의 요청당 토큰',
+          note: '',
+          low: outcome('1740000'),
+          base: outcome('1744731.74'),
+          high: outcome('8370000'),
+          swing: { status: 'calculated', value: { amount: '6630000', currency: 'USD' } },
+          changesDecision: false,
+        },
+      ],
+    }
+
+    // Act
+    await renderStrip(withRange)
+
+    // Assert
+    expect(within(tile('필요 예산')).getByTestId('budget-range')).toBeInTheDocument()
+    expect(tile('필요 예산')).toHaveTextContent(
+      '범위를 가장 크게 바꾸는 가정: 에이전트 업무의 요청당 토큰',
+    )
+  })
+
   it('가정 범위를 계산할 수 없으면 필요 예산 카드에 범위를 표시하지 않는다', async () => {
     // Arrange
     const { summary } = await summaryFixture()

@@ -11,6 +11,7 @@ import {
   groupDigits,
   periodSpanLabel,
   reasonText,
+  savingsText,
 } from './format'
 import { statementContextOf, statementText, type StatementText } from './statement-text'
 import {
@@ -439,6 +440,10 @@ export interface ReportBriefView {
   /** 입력·가격·성능·미산정·민감도의 확인 항목이다. 한도를 넘으면 마지막 항목에서 전체 근거를 안내한다. */
   readonly toConfirm: readonly string[]
   readonly priceAsOf: string
+  /** 가격 검증 상태의 표시 문구다. 예를 들어 '검증 전'이다. */
+  readonly priceStatus?: string
+  /** 예시 조직 조건으로 계산한 요약이면, true다. */
+  readonly example?: boolean
   readonly runId: string
   readonly adoptedImprovements?: readonly string[]
 }
@@ -449,7 +454,10 @@ export interface ReportBriefView {
  */
 function savingsItem({ summary }: ReportSource, label: string): ReportItem {
   const { difference, changeRate } = summary.savings
-  const value = reportDeltaText(difference, 'compact')
+  const value =
+    difference.status === 'calculated'
+      ? savingsText(difference.value)
+      : reportDeltaText(difference, 'compact')
   return difference.status === 'calculated'
     ? { label: `${label} · ${changeRateText(changeRate)}`, value }
     : { label, value }
@@ -516,6 +524,9 @@ export function reportBrief(report: ReportSource): ReportBriefView {
       ),
     ),
     priceAsOf: summary.record.priceAsOf,
+    priceStatus:
+      summary.record.verification === 'verified' ? COPY.record.verified : COPY.record.unverified,
+    example: summary.exampleOrganization,
     runId: summary.record.runId,
     ...(report.decisionEvidence?.adoptedImprovements == null
       ? {}

@@ -89,6 +89,17 @@ export function formatMagnitude(money: MoneyDto): string {
   return formatMoney({ ...money, amount: money.amount.replace(/^-/, '') })
 }
 
+/**
+ * 기준안 대비 차이의 표시 문구다. 부호 대신 '절감', '증가', '차이 없음'으로 방향을 표시해, 요약 화면과 임원 요약이 같은
+ * 값을 같은 문구로 표시한다.
+ */
+export function savingsText(difference: MoneyDto): string {
+  const amount = Number(difference.amount)
+  if (amount === 0) return COPY.kpi.noDifference
+  const magnitude = formatMagnitude(difference)
+  return amount < 0 ? COPY.kpi.saved(magnitude) : COPY.kpi.increased(magnitude)
+}
+
 export function formatDelta(money: MoneyDto): string {
   const value = Number(money.amount)
   return value > 0 ? `+${formatMoney(money)}` : formatMoney(money)

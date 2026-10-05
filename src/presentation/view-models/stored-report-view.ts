@@ -17,7 +17,13 @@ import type { RatioDto } from '@/application/dtos/common'
 import { COPY } from '@/presentation/copy'
 import { baselineName } from './baseline-name'
 import { statementText, type StatementContext } from './statement-text'
-import { formatMoneyFull, costStatusLabel, reasonText, periodSpanLabel } from './format'
+import {
+  formatMoneyFull,
+  costStatusLabel,
+  reasonText,
+  periodSpanLabel,
+  savingsText,
+} from './format'
 import { assumptionDecisionOf } from './assumption-decision'
 import { adoptedImprovementLines } from './adopted-improvements'
 
@@ -46,6 +52,12 @@ export function storedCostText(cost: ResultCostDto): string {
   return value.status === 'calculated'
     ? formatMoneyFull(value.value)
     : `${costStatusLabel(value.status)}: ${reasonText(value)}`
+}
+
+/** 저장한 기준안 대비 차이의 표시 문구다. 산정한 차이는 부호 대신 절감·증가 문구로 표시한다. */
+function storedSavingsText(cost: ResultCostDto): string {
+  const value = storedCostOf(cost)
+  return value.status === 'calculated' ? savingsText(value.value) : storedCostText(cost)
 }
 
 /** 보고서의 표시 데이터는 저장 문서에서만 만들며, 계산 유스케이스를 호출하지 않는다. */
@@ -162,7 +174,10 @@ export function storedReportBrief(document: ResultDocumentDto): ReportBriefView 
     ),
     conclusion,
     budget: { label: '선택 조합 누적 비용', value: storedCostText(document.selected.cumulative) },
-    savings: { label: '기준안 대비 차이', value: storedCostText(document.comparison.difference) },
+    savings: {
+      label: '기준안 대비 차이',
+      value: storedSavingsText(document.comparison.difference),
+    },
     reasons: conclusion?.text.reasons ?? [],
     conditions: [
       ...new Set([
@@ -196,6 +211,8 @@ export function storedReportBrief(document: ResultDocumentDto): ReportBriefView 
       ),
     ),
     priceAsOf: document.record.priceAsOf,
+    priceStatus:
+      document.record.verification === 'verified' ? COPY.record.verified : COPY.record.unverified,
     runId: document.record.runId,
     ...(document.version !== 2 || document.decisionEvidence.adoptedImprovements === null
       ? {}

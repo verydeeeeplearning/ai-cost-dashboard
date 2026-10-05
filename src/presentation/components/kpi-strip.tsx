@@ -8,8 +8,8 @@ import {
   costStatusLabel,
   directionText,
   formatDelta,
-  formatMagnitude,
   formatMoney,
+  savingsText,
 } from '@/presentation/view-models/format'
 import type { KpiEvidenceTarget } from '@/presentation/view-models/summary-evidence'
 import { CostValueCell } from './cost-value-cell'
@@ -63,6 +63,7 @@ export function KpiStrip({
         emphasis
         value={<CostValueCell cost={summary.budget.cumulative} compact />}
         note={requiredBudgetNote(rangeLabel, summary)}
+        extra={<BudgetRange summary={summary} />}
         actions={[evidence('selected', COPY.totalsEvidence.selectedButton)]}
       />
       <KpiTile
@@ -135,6 +136,8 @@ export interface KpiTileProps {
   readonly emphasis?: boolean
   /** 값을 산정하지 못한 지표다(예: 예산 미입력). 문구에 더해 빗금으로 표시한다. */
   readonly missing?: boolean
+  /** 설명 아래에 두는 보조 표시다(예: 필요 예산의 가정 범위 막대). */
+  readonly extra?: ReactNode
 }
 
 export function KpiTile({
@@ -145,6 +148,7 @@ export function KpiTile({
   tone = 'neutral',
   emphasis = false,
   missing = false,
+  extra,
 }: KpiTileProps) {
   const labelId = useId()
   const visibleActions = actions.filter((action) => action !== null)
@@ -162,6 +166,7 @@ export function KpiTile({
       </p>
       <div className={styles.value}>{value}</div>
       <p className={styles.note}>{note}</p>
+      {extra}
       {visibleActions.length === 0 ? null : <div className={styles.actions}>{visibleActions}</div>}
     </div>
   )
@@ -181,15 +186,7 @@ function SavingsValue({ cost }: { readonly cost: CostValueDto }) {
   if (cost.status !== 'calculated') {
     return <CostValueCell cost={cost} compact />
   }
-  const amount = Number(cost.value.amount)
-  const magnitude = formatMagnitude(cost.value)
-  const text =
-    amount === 0
-      ? COPY.kpi.noDifference
-      : amount < 0
-        ? COPY.kpi.saved(magnitude)
-        : COPY.kpi.increased(magnitude)
-  return <span className={styles.amount}>{text}</span>
+  return <span className={styles.amount}>{savingsText(cost.value)}</span>
 }
 
 export function toneOf(cost: CostValueDto): Tone {
@@ -212,6 +209,46 @@ function budgetNote(budget: MoneyDto, rate: RatioDto): string {
 }
 
 /** 필요 예산 설명이다. 가정 범위를 계산할 수 있으면 누적 전망 뒤에 범위를 함께 표시한다. */
+/**
+ * 필요 예산의 가정 범위 막대다. 범위의 낮은 값과 높은 값 사이에서 필요 예산의 위치를 표시하고, 범위를 가장 크게 바꾸는
+ * 가정을 적는다. 낮은 값과 높은 값은 카드 설명에 문장으로 있으므로, 막대는 보조 기술에 숨긴다.
+ */
+function BudgetRange({ summary }: { readonly summary: DecisionSummaryDto }) {
+  const range = assumptionRangeOf(summary.assumptions)
+  const point = summary.budget.cumulative
+  if (range === undefined || point.status !== 'calculated') return null
+  const low = Number(range.low.amount),
+    high = Number(range.high.amount)
+  const share = high > low ? (Number(point.value.amount) - low) / (high - low) : 0
+  const position = `${Math.round(Math.min(Math.max(share, 0), 1) * 1000) / 10}%`
+  const driver = widestAssumption(summary.assumptions)
+  return (
+    <div className={styles.range}>
+      <div className={styles.rangeBar} data-testid="budget-range" aria-hidden="true">
+        <span className={styles.rangeMarker} style={{ left: position }} />
+      </div>
+      <div className={styles.rangeEnds} aria-hidden="true">
+        <span>{formatMoney(range.low)}</span>
+        <span>{formatMoney(range.high)}</span>
+      </div>
+      {driver === undefined ? null : (
+        <p className={styles.rangeDriver}>{COPY.kpi.rangeDriver(driver)}</p>
+      )}
+    </div>
+  )
+}
+
+/** 낮은 값과 높은 값의 차이(변화 폭)가 가장 큰 가정의 이름이다. */
+function widestAssumption(assumptions: DecisionSummaryDto['assumptions']): string | undefined {
+  let widest: { readonly label: string; readonly swing: number } | undefined
+  for (const assumption of assumptions) {
+    if (assumption.swing.status !== 'calculated') continue
+    const swing = Number(assumption.swing.value.amount)
+    if (widest === undefined || swing > widest.swing) widest = { label: assumption.label, swing }
+  }
+  return widest?.label
+}
+
 function requiredBudgetNote(rangeLabel: string, summary: DecisionSummaryDto): string {
   const note = COPY.kpi.requiredBudgetNote(rangeLabel)
   const range = assumptionRangeOf(summary.assumptions)
