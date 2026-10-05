@@ -6,6 +6,8 @@ const headline = (page: Page) =>
   page.getByRole('region', { name: '결론', exact: true }).locator('h3')
 /** 도구 줄의 계산 기준 안내다. 추천 조합 기준이면 현재 선택 조합의 누적 비용과 차이를 표시한다. */
 const basisNotice = (page: Page) => page.getByTestId('summary-basis')
+/** 표시 기준 분할 버튼이다. 시나리오를 바꾸지 않고 요약 화면의 계산 기준만 바꾼다. */
+const basisToggle = (page: Page) => page.getByRole('group', { name: '표시 기준' })
 /** 문맥 막대에 표시한 현재 시나리오의 계산 실행 ID다. */
 const runId = (page: Page) =>
   page.getByRole('banner', { name: '시나리오 정보' }).getByText(/^run-[0-9a-f]{16}$/)
@@ -24,7 +26,9 @@ test.describe('의사결정 요약 화면', () => {
     await expect(headline(page)).toContainText(
       '추천 조합의 1년차~3년차 누적 예상 비용은 $1.53M이며, Closed API 전면 사용보다',
     )
-    await expect(basisNotice(page)).toContainText('현재 선택 조합은 $1.74M로 $217K 높고')
+    await expect(basisNotice(page)).toContainText(
+      '보고서·승인 기준인 현재 선택 조합은 $1.74M로 $217K 높다',
+    )
     const recommended = page.getByRole('region', { name: '추천 조합' })
     await expect(recommended).toContainText('선택 조합보다 $217K 절감')
     await expect(recommended.getByRole('list', { name: '바뀌는 업무' })).toHaveText(
@@ -35,16 +39,16 @@ test.describe('의사결정 요약 화면', () => {
     })
     await expect(budget).toContainText('$1.53M')
 
-    await basisNotice(page).getByRole('button', { name: '선택 조합 기준으로 보기' }).click()
+    await basisToggle(page).getByRole('button', { name: '선택 조합', exact: true }).click()
 
     await expect(budget).toContainText('$1.74M')
     await expect(headline(page)).toContainText(
       '업무별로 선택한 배포 방식 조합의 1년차~3년차 누적 예상 비용은 $1.74M이며',
     )
-    await basisNotice(page).getByRole('button', { name: '추천 조합 기준으로 보기' }).click()
+    await basisToggle(page).getByRole('button', { name: '추천 조합', exact: true }).click()
     await expect(budget).toContainText('$1.53M')
 
-    await recommended.getByRole('button', { name: '추천 조합 적용' }).click()
+    await recommended.getByRole('button', { name: '추천 조합으로 바꾸기' }).click()
 
     await expect(headline(page)).toContainText(
       '업무별로 선택한 배포 방식 조합의 1년차~3년차 누적 예상 비용은 $1.53M이며',
@@ -186,7 +190,7 @@ test.describe('의사결정 요약 화면', () => {
     await page.keyboard.press('Escape')
 
     // 자체 운영(GPU) 근거는 현재 선택 조합에 있으므로 선택 조합 기준으로 전환해 확인한다.
-    await basisNotice(page).getByRole('button', { name: '선택 조합 기준으로 보기' }).click()
+    await basisToggle(page).getByRole('button', { name: '선택 조합', exact: true }).click()
     await page.getByRole('button', { name: '선택 조합 합계 근거 보기' }).click()
 
     const selected = page.getByRole('dialog', { name: '선택 조합 합계 근거' })

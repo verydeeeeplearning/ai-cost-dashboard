@@ -24,15 +24,41 @@
   color: var(--ink-2);
 }
 
+/*
+ * 막대 끝의 묶음이다. 저장·공유 행동, 프로젝트 저장, 계정 영역을 순서대로 두고 오른쪽에 정렬한다. 묶음이 기준 안내판과
+ * 한 줄에 들어가지 않으면 묶음 전체가 다음 줄로 내려가고, 묶음 안에서 줄이 바뀌어도 오른쪽 정렬을 유지한다.
+ */
+.trail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.trail:empty {
+  display: none;
+}
+
+/* 묶음 안의 버튼 묶음은 자동 여백을 두지 않는다. 줄이 바뀌어도 묶음 사이 간격은 8px로 같다. */
+.trail > .actions {
+  margin-left: 0;
+}
+
+/*
+ * 계정 영역은 묶음의 마지막에 둔다. 폭을 고정해 로그인 전후(Clerk 로드 전후)의 크기가 같게 하고, 로그인 버튼(56px)과
+ * 사용자 버튼이 모두 들어가는 가장 작은 폭으로 두어 앞 버튼과의 간격이 넓어지지 않게 한다.
+ */
 .accountArea {
   position: relative;
   display: flex;
-  flex: 0 0 96px;
+  flex: 0 0 64px;
   align-items: center;
   justify-content: flex-end;
-  width: 96px;
+  width: 64px;
   min-height: 32px;
-  margin-left: auto;
 }
 
 /*
@@ -458,6 +484,11 @@
   .bar {
     gap: 8px 16px;
     padding-block: 8px;
+  }
+
+  /* 막대 끝의 묶음은 전체 폭을 사용해, 저장·공유 버튼 묶음의 가로 스크롤 영역이 화면 폭에 맞게 한다. */
+  .trail {
+    flex: 1 1 100%;
   }
 
   /* 프로젝트 저장 버튼 묶음도 같은 클래스를 사용하므로, 저장·공유 버튼 묶음만 한 줄 스크롤로 바꾼다. */

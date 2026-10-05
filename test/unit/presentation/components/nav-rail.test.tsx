@@ -177,6 +177,30 @@ describe('NavRail', () => {
     )
   })
 
+  it('로그인하지 않으면 관리 묶음 제목 없이 개인정보 처리 안내 링크만 표시한다', () => {
+    // Act
+    render(
+      <NavRail
+        currentPath="/"
+        hrefFor={(path) => path}
+        management={{
+          isSignedIn: false,
+          organizations: [],
+          currentOrganizationId: null,
+          onSelectOrganization: vi.fn(),
+        }}
+      />,
+    )
+
+    // Assert
+    expect(screen.queryByRole('group', { name: '관리' })).not.toBeInTheDocument()
+    expect(screen.queryByText('관리', { exact: true })).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: '개인정보 처리 안내' })).toHaveAttribute(
+      'href',
+      '/privacy',
+    )
+  })
+
   it('로그인한 사용자에게 관리 묶음과 현재 조직 선택을 표시한다', () => {
     const onSelectOrganization = vi.fn()
     render(

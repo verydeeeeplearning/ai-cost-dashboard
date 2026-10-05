@@ -22,7 +22,6 @@ import {
   type ScreenResult,
 } from '@/presentation/view-models/screen-result'
 import { reportBrief } from '@/presentation/view-models/report-view'
-import { uncertaintyNoteOf } from '@/presentation/view-models/assumption-range'
 import {
   recommendedBasisOf,
   withSelectionChanges,
@@ -40,6 +39,7 @@ import { CostValueCell, MoneyAmount } from './cost-value-cell'
 import { DashboardRow, Panel } from './dashboard-grid'
 import { DecisionCard } from './decision-card'
 import styles from './decision-summary-screen.module.css'
+import toggleStyles from './view-mode-toggle.module.css'
 import { EvidenceButton } from './evidence-button'
 import { EvidenceDrawer } from './evidence-drawer'
 import { ExampleNotice } from './example-notice'
@@ -151,10 +151,11 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
   // 추천 조합 기준 결과가 있을 때 선택 조합 기준 보기를 선택했는지 여부다. 주소와 저장 형식에는 기록하지 않는다.
   const [showSelected, setShowSelected] = useState(false)
   const [editingBudget, setEditingBudget] = useState(false)
-  // 추천 조합이나 절감 기회를 적용하기 전의 시나리오와 누적 비용이다. 되돌리기에 사용한다.
+  // 추천 조합이나 절감 기회를 적용하기 전의 시나리오, 누적 비용, 표시 기준이다. 되돌리기에 사용한다.
   const [applied, setApplied] = useState<{
     readonly previous: ScenarioInput
     readonly total: string
+    readonly showSelected: boolean
   }>()
   const closeEvidence = useCallback(() => setEvidenceTarget(undefined), [])
 
@@ -200,16 +201,15 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
   // 절감 기회 패널은 현재 선택 조합과의 차이를 설명하므로 선택 조합 기준 결과를 사용한다.
   const shownRecommended = showSelected ? undefined : recommended
   const { overview, summary, mix } = shownRecommended ?? selected
+  // 보고서·승인 기준인 현재 선택 조합의 누적 비용 문구다.
+  const selectedTotal = cumulativeText(selected.summary)
   // 문구의 주어를 전달하는 속성이다. 선택 조합 기준이면 각 문구의 기본 주어(선택 조합)를 사용한다.
   const subjectProp =
     shownRecommended === undefined ? {} : { subject: COPY.summaryPage.basis.recommendedSubject }
   // 요약 화면은 배포 방식 선택의 결론 1개를 표시한다. 질문 3개의 결론은 보고서와 JSON 호환을 위해 DTO에 유지한다.
   const statement = summary.statements.find((item) => item.questionType === 'deployment_mix')
-  // 결론 판 아래쪽 설명이다. 가정 범위와 추천 조합의 관계를 한 문단으로 묶어, 핵심 지표가 첫 화면 안에 남게 한다.
-  const notes = [
-    uncertaintyNoteOf(summary.assumptions),
-    recommendationNote(summary.recommendedMix),
-  ].filter((note): note is string => note !== undefined)
+  // 결론 판 아래쪽의 추천 조합 설명이다. 가정 범위는 핵심 지표의 필요 예산 칸에 표시하므로 결론 판에 반복하지 않는다.
+  const recommendation = recommendationNote(summary.recommendedMix)
   const context = { ...statementContextOf(summary, overview), ...subjectProp }
   const range = periodRangeLabel(overview.periods)
   const periodLabel = (periodId: string) =>
@@ -229,7 +229,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
     onScenarioChange === undefined
       ? undefined
       : (changes: readonly SelectionChangeDto[]) => {
-          setApplied({ previous: scenario, total: cumulativeText(selected.summary) })
+          setApplied({ previous: scenario, total: selectedTotal, showSelected })
           setShowSelected(false)
           onScenarioChange(withSelectionChanges(scenario, changes))
         }
@@ -244,13 +244,14 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
   const toolbar = (
     <div className={styles.toolbar}>
       <div className={styles.notices}>
-        <BasisNotice
-          selected={selected.summary}
-          recommended={recommended}
-          showSelected={showSelected}
-          onToggle={() => setShowSelected((value) => !value)}
-          {...(applySelection === undefined ? {} : { onConfirm: applySelection })}
-        />
+        {/* 발표 보기에서는 기준 안내를 표시하지 않는다. 기준은 발표 요약의 기준 문장으로 알린다. */}
+        {viewMode === 'presentation' ? null : (
+          <BasisNotice
+            selected={selected.summary}
+            recommended={recommended}
+            showSelected={showSelected}
+          />
+        )}
         {/* 조합을 적용한 결과를 알리는 영역이다. 화면 낭독기가 변경을 읽도록 내용이 없어도 영역을 유지한다. */}
         <p role="status" className={styles.notice} data-testid="selection-applied">
           {applied === undefined ? null : (
@@ -261,6 +262,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
                 className={styles.undo}
                 onClick={() => {
                   onScenarioChange?.(applied.previous)
+                  setShowSelected(applied.showSelected)
                   setApplied(undefined)
                 }}
               >
@@ -271,6 +273,9 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
         </p>
       </div>
       <div className={styles.controls}>
+        {recommended === undefined || viewMode === 'presentation' ? null : (
+          <BasisToggle showSelected={showSelected} onChange={setShowSelected} />
+        )}
         <ViewModeToggle value={viewMode} onChange={setViewMode} />
         {props.editHref === undefined ? null : (
           <Link className={styles.link} href={props.editHref}>
@@ -281,7 +286,8 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
     </div>
   )
 
-  // 발표 보기는 결론, 필요 예산, 절감액, 결론이 달라지는 조건만 큰 글자로 표시한다(UX-32).
+  // 발표 보기는 결론, 승인 대상, 필요 예산과 가정 범위, 기준안 대비 예상 비용 차이, 결론이 달라지는 조건만 큰 글자로
+  // 표시한다(UX-32). 추천 조합 기준이면 승인 기준(현재 선택 조합)의 금액과 실행 ID를 함께 표시한다.
   if (viewMode === 'presentation') {
     return (
       <div className={styles.screen} data-view-mode={viewMode}>
@@ -293,9 +299,10 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
             ? {}
             : {
                 basisNote: COPY.summaryPage.basis.presentation(
-                  cumulativeText(selected.summary),
+                  selectedTotal,
                   formatMagnitude(shownRecommended.basis.difference),
                 ),
+                approval: { total: selectedTotal, runId: selected.summary.record.runId },
               })}
         />
       </div>
@@ -319,7 +326,9 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
           {statement === undefined ? null : (
             <DecisionCard statement={statement} context={context} />
           )}
-          {notes.length === 0 ? null : <p className={styles.reconcile}>{notes.join(' ')}</p>}
+          {recommendation === undefined ? null : (
+            <p className={styles.reconcile}>{recommendation}</p>
+          )}
         </section>
         <div className={styles.conditions} data-testid="decision-conditions">
           {statement === undefined ? null : (
@@ -330,6 +339,7 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
               workloads={overview.workloads}
               options={overview.options}
               record={summary.record}
+              groupPassed
               {...subjectProp}
             />
           )}
@@ -425,51 +435,69 @@ export function DecisionSummaryScreen(props: DecisionSummaryScreenProps) {
 }
 
 /**
- * 요약 화면의 계산 기준 안내다. 추천 조합 기준 결과가 있을 때만 내용을 표시하고, 추천 조합 확정 버튼과 기준 전환 버튼을
- * 제공한다. 화면 낭독기가 기준 전환을 읽도록 내용이 없어도 영역을 유지한다.
+ * 요약 화면의 계산 기준 안내다. 추천 조합 기준 결과가 있을 때만 내용을 표시하고, 기준 전환은 도구 줄의 표시 기준 분할
+ * 버튼이 맡는다. 화면 낭독기가 기준 전환을 읽도록 내용이 없어도 영역을 유지한다.
  */
 function BasisNotice({
   selected,
   recommended,
   showSelected,
-  onToggle,
-  onConfirm,
 }: {
   readonly selected: DecisionSummaryDto
   readonly recommended: Loaded['recommended']
   readonly showSelected: boolean
-  readonly onToggle: () => void
-  readonly onConfirm?: (changes: readonly SelectionChangeDto[]) => void
+}) {
+  return (
+    <p role="status" className={`${styles.notice} ${styles.basis}`} data-testid="summary-basis">
+      {basisNoticeText(selected, recommended, showSelected)}
+    </p>
+  )
+}
+
+/** 계산 기준 안내 문구다. 추천 조합 기준 결과가 없으면 문구를 만들지 않는다. */
+function basisNoticeText(
+  selected: DecisionSummaryDto,
+  recommended: Loaded['recommended'],
+  showSelected: boolean,
+): string | null {
+  if (recommended === undefined) return null
+  const copy = COPY.summaryPage.basis
+  const difference = formatMagnitude(recommended.basis.difference)
+  return showSelected
+    ? copy.selected(cumulativeText(recommended.summary), difference)
+    : copy.recommended(cumulativeText(selected), difference)
+}
+
+/**
+ * 요약 화면의 표시 기준 분할 버튼이다. 시나리오를 바꾸지 않는 보기 전환이므로 검토·발표 보기 전환과 같은 형식을
+ * 사용하고, 시나리오를 바꾸는 '추천 조합으로 바꾸기'와 구분한다.
+ */
+function BasisToggle({
+  showSelected,
+  onChange,
+}: {
+  readonly showSelected: boolean
+  readonly onChange: (showSelected: boolean) => void
 }) {
   const copy = COPY.summaryPage.basis
+  const options = [
+    { selected: false, label: copy.recommendedOption },
+    { selected: true, label: copy.selectedOption },
+  ] as const
   return (
-    <p role="status" className={styles.notice} data-testid="summary-basis">
-      {recommended === undefined ? null : (
-        <>
-          {showSelected
-            ? copy.selected(
-                cumulativeText(recommended.summary),
-                formatMagnitude(recommended.basis.difference),
-              )
-            : copy.recommended(
-                cumulativeText(selected),
-                formatMagnitude(recommended.basis.difference),
-              )}
-          {showSelected || onConfirm === undefined ? null : (
-            <button
-              type="button"
-              className={styles.undo}
-              onClick={() => onConfirm(recommended.basis.changes)}
-            >
-              {copy.confirm}
-            </button>
-          )}
-          <button type="button" className={styles.undo} onClick={onToggle}>
-            {showSelected ? copy.showRecommended : copy.showSelected}
-          </button>
-        </>
-      )}
-    </p>
+    <div role="group" aria-label={copy.toggleLabel} className={toggleStyles.group}>
+      {options.map((option) => (
+        <button
+          key={option.label}
+          type="button"
+          className={toggleStyles.button}
+          aria-pressed={showSelected === option.selected}
+          onClick={() => onChange(option.selected)}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
   )
 }
 

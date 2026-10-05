@@ -114,10 +114,65 @@
   font-weight: 700;
 }
 
-.figures {
+/* 승인 대상, 필요 예산과 범위, 결론이 달라지는 조건의 3구역이다. 좁은 화면에서는 세로로 쌓는다. */
+.zones {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 16px clamp(20px, 2.4vw, 40px);
+  align-items: start;
+}
+
+.zone {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  align-content: start;
+}
+
+.targets {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(16px, 1.25vw, 24px);
+  line-height: 1.45;
+}
+
+.workload {
+  color: var(--muted);
+}
+
+/* 승인 기준 금액이다. 추천 조합의 필요 예산과 같은 크기로 병기해, 회의에서 두 금액을 구분할 수 있게 한다. */
+.approval {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.range {
+  margin: 0;
+  font-size: clamp(15px, 1.1vw, 20px);
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+/* 기준안 대비 차이는 실적과 연결하지 않은 예상 비용 차이이므로, 필요 예산보다 작은 보조 값으로 표시한다. */
+.difference {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.differenceValue {
+  margin: 0;
+  font-size: clamp(18px, 1.5vw, 28px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .figure {
@@ -149,11 +204,6 @@
   margin: 0;
   font-size: clamp(13px, 0.9vw, 16px);
   color: var(--muted);
-}
-
-.conditions {
-  display: grid;
-  gap: 8px;
 }
 
 .list {

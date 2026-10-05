@@ -152,6 +152,23 @@ describe('ContextBar', () => {
       within(actions).getByRole('button', { name: '공유 링크 만들기' }),
     )
   })
+  it('저장·공유 행동, 프로젝트 저장, 계정 영역을 막대 끝의 한 묶음에 두고, 계정 영역을 묶음의 마지막에 둔다', () => {
+    // Arrange
+    renderBar(ready(), {
+      accountArea: <button type="button">로그인</button>,
+      platform: { render: () => <button type="button">프로젝트에 저장</button> },
+    })
+
+    // Act
+    const trail = screen.getByTestId('context-trail')
+    const elements = [...trail.querySelectorAll('button')].map((button) => button.textContent)
+
+    // Assert
+    expect(bar().lastElementChild).toBe(trail)
+    expect(trail).toContainElement(screen.getByTestId('context-actions'))
+    expect(trail.lastElementChild).toBe(screen.getByTestId('account-area'))
+    expect(elements.indexOf('로그인')).toBeGreaterThan(elements.indexOf('프로젝트에 저장'))
+  })
   it('시나리오를 준비하기 전에도 기준 묶음에 현재 초안 상태를 표시한다', () => {
     renderBar({ status: 'loading' })
     expect(screen.getByTestId('context-basis')).toBeVisible()

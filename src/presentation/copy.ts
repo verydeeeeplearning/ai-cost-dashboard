@@ -899,10 +899,10 @@ export const COPY = {
   kpi: {
     label: '핵심 지표',
     requiredBudget: '필요 예산',
+    /** 요약 화면이 추천 조합 기준으로 계산하면 필요 예산 칸에 계산 기준과 미확정 상태를 표시한다. */
+    basisTag: (subject: string) => `${subject} 기준 · 미확정`,
     requiredBudgetNote: (range: string) => `${range} 누적 전망`,
     assumptionRange: (low: string, high: string) => `가정 범위 ${low}~${high}`,
-    uncertainty: (low: string, high: string, driver: string | undefined) =>
-      `가정을 바꾸면 누적 비용은 최소 ${low}, 최대 ${high}로 달라진다.${driver === undefined ? '' : ` 범위를 가장 크게 바꾸는 가정은 '${driver}'이다.`}`,
     rangeDriver: (label: string) => `범위를 가장 크게 바꾸는 가정: ${label}`,
     savings: (baseline: string) => `${baseline} 대비`,
     saved: (amount: string) => `${amount} 절감`,
@@ -1210,7 +1210,7 @@ export const COPY = {
     alreadyLowest: '현재 선택 조합이 조건을 충족하는 최저 비용 조합이다.',
     changesLabel: '바뀌는 업무',
     change: (workload: string, from: string, to: string) => `${workload}: ${from} → ${to}`,
-    apply: '추천 조합 적용',
+    apply: '추천 조합으로 바꾸기',
     applyWhole: '적용: 추천 조합 전체',
     applyRow: '적용',
     applyOne: (workload: string, option: string) => `적용: ${workload} ${option}로 변경`,
@@ -1229,21 +1229,23 @@ export const COPY = {
     basis: {
       recommendedSubject: '추천 조합',
       recommended: (selectedTotal: string, difference: string) =>
-        `추천 조합 기준으로 표시한다. 현재 선택 조합은 ${selectedTotal}로 ${difference} 높고, 보고서·승인은 확정한 선택 기준이다.`,
+        `추천 조합 기준으로 표시한다(미확정). 보고서·승인 기준인 현재 선택 조합은 ${selectedTotal}로 ${difference} 높다.`,
       selected: (recommendedTotal: string, difference: string) =>
         `현재 선택 조합 기준으로 표시한다. 추천 조합은 ${recommendedTotal}로 ${difference} 낮다.`,
-      confirm: '추천 조합으로 확정',
-      showSelected: '선택 조합 기준으로 보기',
-      showRecommended: '추천 조합 기준으로 보기',
+      // 표시 기준은 시나리오를 바꾸지 않는 보기 전환이므로, 검토·발표 보기와 같은 분할 버튼으로 표시한다.
+      toggleLabel: '표시 기준',
+      recommendedOption: '추천 조합',
+      selectedOption: '선택 조합',
       presentation: (selectedTotal: string, difference: string) =>
-        `추천 조합 기준 · 현재 선택 조합 ${selectedTotal}(${difference} 높음)`,
+        `추천 조합 기준(미확정) · 승인 기준인 현재 선택 조합 ${selectedTotal}(${difference} 높음)`,
     },
-    applied: (total: string) => `업무별 선택을 바꿨다. 바꾸기 전 누적 비용은 ${total}이다.`,
+    applied: (total: string) =>
+      `업무별 선택을 바꿨다. 아직 저장하지 않았다. 바꾸기 전 누적 비용은 ${total}이다.`,
     undo: '이전 선택으로 되돌리기',
     unknownTotal: '미산정',
     title: '의사결정 요약',
     description:
-      '선택 조합의 결론, 추천 조합과 절감 기회, 결론이 달라지는 조건, 비교 조건 점검 결과, 확인이 필요한 가정을 한 화면에 보여준다. 결론은 결론 표시 조건을 충족할 때만 표시한다.',
+      '결론, 추천 조합과 절감 기회, 결론이 달라지는 조건, 비교 조건 점검 결과, 확인이 필요한 가정을 한 화면에 보여준다. 추천 조합이 선택 조합보다 저렴하면 추천 조합 기준(미확정)으로 표시하고, 표시 기준 버튼으로 선택 조합 기준으로 바꿀 수 있다. 보고서와 승인은 선택 조합 기준이다. 결론은 결론 표시 조건을 충족할 때만 표시한다.',
     answerLabel: '결론',
     /** 화면 낭독기의 제목 탐색에 사용하는 영역 제목이다. 화면에는 표시하지 않는다. */
     sections: {
@@ -1261,6 +1263,12 @@ export const COPY = {
     presentation: {
       label: '발표 요약',
       fullscreen: '전체 화면',
+      // 발표 보기는 승인 대상, 금액과 범위, 확정 전 조건의 3구역으로 구성한다.
+      targets: '승인 대상',
+      recommendedTargets: '추천 조합(미확정)',
+      approval: '승인 기준(현재 선택 조합)',
+      runId: (runId: string) => `계산 실행 ${runId}`,
+      difference: '기준안 대비 예상 비용 차이',
     },
     selectionList: '업무별 선택',
     conditionsList: '결론이 유지되는 조건',
@@ -1280,6 +1288,7 @@ export const COPY = {
   },
   checklist: {
     label: (subject = SELECTED_MIX) => `${subject}의 비교 조건`,
+    passedGroup: (count: number) => `통과 ${count}개`,
     state: { ok: '통과', warn: '주의', fail: '불일치' },
     price: (priceAsOf: string, verification: string) => `가격 기준 ${priceAsOf} · ${verification}`,
     priceIssue: '공급업체 견적이나 공개 가격표로 가격을 확인해야 한다.',

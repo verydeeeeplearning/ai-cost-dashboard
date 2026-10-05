@@ -1,7 +1,5 @@
 import type { MoneyDto } from '@/application/dtos/common'
 import type { AssumptionDto } from '@/application/dtos/decision-summary'
-import { COPY } from '@/presentation/copy'
-import { formatMoney } from './format'
 
 /** 확인이 필요한 가정을 바꿨을 때 선택 조합 누적 금액이 움직이는 범위다. */
 export interface AssumptionRange {
@@ -36,18 +34,4 @@ export function widestAssumptionOf(assumptions: readonly AssumptionDto[]): strin
     if (widest === undefined || swing > widest.swing) widest = { label: assumption.label, swing }
   }
   return widest?.label
-}
-
-/**
- * 결론과 발표 보기에 표시하는 불확실성 문장이다. 가정 범위와 범위를 가장 크게 바꾸는 가정을 함께 적는다. 범위를
- * 계산하지 못하면 문장을 만들지 않는다.
- */
-export function uncertaintyNoteOf(assumptions: readonly AssumptionDto[]): string | undefined {
-  const range = assumptionRangeOf(assumptions)
-  if (range === undefined) return undefined
-  return COPY.kpi.uncertainty(
-    formatMoney(range.low),
-    formatMoney(range.high),
-    widestAssumptionOf(assumptions),
-  )
 }

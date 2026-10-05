@@ -69,6 +69,18 @@
   color: var(--accent-ink);
 }
 
+/* 계산 기준 표시다. 승인 기준과 다른 금액임을 이름표 바로 아래에서 알린다. */
+.tag {
+  justify-self: start;
+  margin: 0;
+  padding: 1px 8px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--accent-ink);
+}
+
 .value {
   min-width: 0;
   font-size: var(--text-2xl);
@@ -97,6 +109,10 @@
 
 .tile[data-tone='higher'] .amount {
   color: var(--crit-ink);
+}
+
+.tile[data-quiet] .amount {
+  color: var(--ink);
 }
 
 .missing {

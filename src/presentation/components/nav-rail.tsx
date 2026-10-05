@@ -160,7 +160,22 @@ export function NavRail({
           </ul>
         </div>
       ) : null}
-      {management !== undefined ? (
+      {/*
+       * 관리 기능(조직 설정, 감사 기록, 가격 관리, 내 계정)은 모두 로그인이 필요하다. 따라서 로그인하지 않으면 '관리'
+       * 제목 없이 개인정보 처리 안내 링크만 표시해, 관리할 대상이 없는 제목이 버튼처럼 보이지 않게 한다.
+       */}
+      {management?.isSignedIn === false ? (
+        <div className={styles.management}>
+          <ul className={styles.list}>
+            <li>
+              <ManagementLink path="/privacy" currentPath={currentPath}>
+                {COPY.nav.privacy}
+              </ManagementLink>
+            </li>
+          </ul>
+        </div>
+      ) : null}
+      {management?.isSignedIn ? (
         <div role="group" aria-label={COPY.nav.management} className={styles.management}>
           <span className={styles.groupTitle}>{COPY.nav.management}</span>
           <ul className={styles.list}>
@@ -185,14 +200,12 @@ export function NavRail({
                 </ManagementLink>
               </li>
             ) : null}
-            {management.isSignedIn ? (
-              <li>
-                <ManagementLink path="/account" currentPath={currentPath}>
-                  {COPY.nav.account}
-                </ManagementLink>
-              </li>
-            ) : null}
-            {management.isSignedIn && management.platformRoles?.includes('platform_admin') ? (
+            <li>
+              <ManagementLink path="/account" currentPath={currentPath}>
+                {COPY.nav.account}
+              </ManagementLink>
+            </li>
+            {management.platformRoles?.includes('platform_admin') ? (
               <li>
                 <ManagementLink path="/settings/platform" currentPath={currentPath}>
                   플랫폼 역할 관리

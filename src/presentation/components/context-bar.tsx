@@ -159,31 +159,37 @@ export function ContextBar({
           {...(onScenarioChange === undefined ? {} : { onScenarioChange })}
         />
       )}
-      {showActions ? (
-        // 오류 상태에서 저장한 시나리오를 불러와도 같은 버튼 영역을 유지해, 불러온 결과 알림과 이름을 이어서 표시한다.
-        <BarActions
-          key="actions"
-          ready={ready}
-          services={services}
-          buildShareUrl={buildShareUrl}
-          download={download ?? downloadFile}
-          library={library}
-          notices={notices}
-        />
-      ) : null}
-      {accountArea === undefined ? null : (
-        <div className={styles.accountArea} data-testid="account-area">
-          {accountArea}
-        </div>
-      )}
-      {platform?.render(
-        calculated !== undefined && calculated.scenario === scenario && calculated.result.ok
-          ? {
-              calculationKey: calculated.result.value.record.runId,
-              engineVersion: calculated.result.value.record.engineVersion,
-            }
-          : undefined,
-      )}
+      {/*
+       * 저장·공유 행동, 프로젝트 저장, 계정 영역은 막대 끝의 한 묶음으로 둔다. 따라서 화면 폭 때문에 줄이 바뀌어도 계정
+       * 영역은 묶음의 오른쪽 끝에 남고, 다른 묶음 사이나 줄 중간에 따로 표시되지 않는다.
+       */}
+      <div className={styles.trail} data-testid="context-trail">
+        {showActions ? (
+          // 오류 상태에서 저장한 시나리오를 불러와도 같은 버튼 영역을 유지해, 불러온 결과 알림과 이름을 이어서 표시한다.
+          <BarActions
+            key="actions"
+            ready={ready}
+            services={services}
+            buildShareUrl={buildShareUrl}
+            download={download ?? downloadFile}
+            library={library}
+            notices={notices}
+          />
+        ) : null}
+        {platform?.render(
+          calculated !== undefined && calculated.scenario === scenario && calculated.result.ok
+            ? {
+                calculationKey: calculated.result.value.record.runId,
+                engineVersion: calculated.result.value.record.engineVersion,
+              }
+            : undefined,
+        )}
+        {accountArea === undefined ? null : (
+          <div className={styles.accountArea} data-testid="account-area">
+            {accountArea}
+          </div>
+        )}
+      </div>
     </header>
   )
 }

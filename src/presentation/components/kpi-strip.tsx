@@ -63,6 +63,7 @@ export function KpiStrip({
     >
       <KpiTile
         label={copy.requiredBudget}
+        {...(subject === undefined ? {} : { tag: copy.basisTag(subject) })}
         emphasis
         value={<CostValueCell cost={summary.budget.cumulative} compact />}
         note={requiredBudgetNote(rangeLabel, summary)}
@@ -73,6 +74,7 @@ export function KpiStrip({
         label={copy.savings(baselineName)}
         value={<SavingsValue cost={savings.difference} />}
         tone={toneOf(savings.difference)}
+        quiet
         note={`${changeRateText(savings.changeRate)} · ${copy.baselineAmount(
           costText(savings.baselineCumulative),
         )}`}
@@ -141,6 +143,13 @@ export interface KpiTileProps {
   readonly missing?: boolean
   /** 설명 아래에 두는 보조 표시다(예: 필요 예산의 가정 범위 막대). */
   readonly extra?: ReactNode
+  /** 이름표 아래에 표시하는 계산 기준이다. 예를 들어 '추천 조합 기준 · 미확정'이다. */
+  readonly tag?: string
+  /**
+   * 실적과 연결하지 않은 예상 차이처럼 성과로 읽히면 안 되는 값이다. 방향(tone)은 기록하지만 금액을 색으로 강조하지
+   * 않는다.
+   */
+  readonly quiet?: boolean
 }
 
 export function KpiTile({
@@ -152,6 +161,8 @@ export function KpiTile({
   emphasis = false,
   missing = false,
   extra,
+  tag,
+  quiet = false,
 }: KpiTileProps) {
   const labelId = useId()
   const visibleActions = actions.filter((action) => action !== null)
@@ -163,10 +174,12 @@ export function KpiTile({
       data-tone={tone}
       data-emphasis={emphasis || undefined}
       data-missing={missing || undefined}
+      data-quiet={quiet || undefined}
     >
       <p id={labelId} className={styles.label}>
         {label}
       </p>
+      {tag === undefined ? null : <p className={styles.tag}>{tag}</p>}
       <div className={styles.value}>{value}</div>
       <p className={styles.note}>{note}</p>
       {extra}
