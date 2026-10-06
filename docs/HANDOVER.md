@@ -1,5 +1,7 @@
 # AI Cost Dashboard 작업 인수인계
 
+**2026-10-07 판매 전 합성 시연 데이터 기준**: 사용자 요청으로 [시연 데이터 설계](design/DEMO_enterprise-ai-economics.md)를 작성하고 [로드맵](plans/ROADMAP_enterprise-ai-economics.md) 2절에 연결했습니다. 공개 기준정보와 합성 고객 자료를 구분하고, 한 업무의 사용량·호출·토큰·검수 공수를 연결한 기본·불리·미확인 조건과 R1~R5 확장을 정리했습니다. 숫자는 합성 가정이며 고객 효과·업계 대표성을 입증하지 않습니다. 데이터 파일·앱 연결·운영 반영은 미착수입니다.
+
 **2026-10-07 Enterprise 고객 가치 검증 기준**: 사용자 요청으로 [로드맵](plans/ROADMAP_enterprise-ai-economics.md) 2절과 8절에 첫 고객 안건, 예비 견적 검토서, 최소 입력, 기존 Excel·공급자 계산기와의 비교 및 진행·보류·재선정 조건을 추가했습니다. [공개 데이터 조사](research/PUBLIC_DATA_enterprise-ai-economics.md) 8절은 첫 안건에 필요한 자료를 우선하고, 57개 출처군 전체 연결을 선행 조건으로 두지 않습니다. 실제 고객 인터뷰·효과·도입 의향은 아직 검증되지 않았습니다. 기존 TC1~TC7의 범위와 기술 착수는 유지하며 실제 고객 검증을 병행합니다.
 
 **2026-10-07 공개 데이터 조사 반영**: [공개 데이터 조사](research/PUBLIC_DATA_enterprise-ai-economics.md)에 57개 출처군의 필드·접근·이용 조건·실제 확인 범위를 정리하고, [Enterprise 로드맵](plans/ROADMAP_enterprise-ai-economics.md) 5절과 9절에 단계별 활용·조직 자료·확보 순서를 연결했습니다. 모델·인프라 외 SaaS·지원·임금·전력·직무·평가·공시·공공 구매·거시 자료를 포함합니다. 직접 응답·첫 페이지·metadata·인증 API 명세를 구분하며, FRED 저장 조건 등 미해결 항목은 보류합니다. 신규 제품 커넥터·운영 수집·발행·계산 기본값은 변경하지 않았습니다.
