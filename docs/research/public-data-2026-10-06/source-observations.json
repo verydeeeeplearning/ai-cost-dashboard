@@ -1,0 +1,270 @@
+{
+  "researchWindowKst": "2026-10-06",
+  "compiledDateKst": "2026-10-07",
+  "scope": "Read-only public GET observations; raw source bodies were not saved; not production ingestion or licensing approval.",
+  "operations": {
+    "checkedAtUtc": null,
+    "checkedDateKst": "2026-10-06",
+    "method": "GET",
+    "authenticated": false,
+    "maxReadBytes": 8000000,
+    "timeoutSeconds": 25,
+    "paginationFollowed": false,
+    "observations": [
+      {
+        "sourceId": "O04",
+        "url": "https://openrouter.ai/api/v1/models",
+        "status": 200,
+        "bytes": 773851,
+        "sha256": "dd2923179b0b49bbad1b8cf2f99f6c60e5a49beca46cf49f9f1a0c9ff95cdc2c",
+        "observedRows": 465,
+        "rootFields": ["data", "total_count", "links"],
+        "sampleFields": [
+          "id",
+          "canonical_slug",
+          "hugging_face_id",
+          "created",
+          "context_length",
+          "architecture",
+          "pricing",
+          "top_provider",
+          "per_request_limits",
+          "supported_parameters",
+          "expiration_date"
+        ],
+        "scope": "Returned page only; next-link value not recorded."
+      },
+      {
+        "sourceId": "O05",
+        "url": "https://models.dev/api.json",
+        "status": 200,
+        "bytes": 5318161,
+        "sha256": "6fd5c7f06dd7fcfdc255308e1385850fce7108a371aea3bc97c2fca3fb40d5fd",
+        "scope": "Provider-keyed object; no full model/provider counts or pagination assessment."
+      },
+      {
+        "sourceId": "O13",
+        "url": "https://prices.azure.com/api/retail/prices",
+        "status": 200,
+        "bytes": 593644,
+        "sha256": "ecf22e1223104c15b27d11260c332eb21e18923f5174e78e65aecee6fd5d33fa",
+        "observedRows": 1000,
+        "rootFields": [
+          "BillingCurrency",
+          "CustomerEntityId",
+          "CustomerEntityType",
+          "Items",
+          "NextPageLink",
+          "Count"
+        ],
+        "sampleFields": [
+          "currencyCode",
+          "tierMinimumUnits",
+          "retailPrice",
+          "unitPrice",
+          "armRegionName",
+          "effectiveStartDate",
+          "meterId",
+          "skuId",
+          "serviceFamily",
+          "unitOfMeasure",
+          "type",
+          "armSkuName"
+        ],
+        "scope": "First page only."
+      },
+      {
+        "sourceId": "O12",
+        "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/index.json",
+        "status": 200,
+        "bytes": 90629,
+        "sha256": "35f85286b2ab36c88d69e5d269c40d62342ba71af1a203255601d74515f7018d",
+        "rootFields": ["formatVersion", "disclaimer", "publicationDate", "offers"],
+        "lastModifiedHeader": "Tue, 06 Oct 2026 14:47:47 GMT",
+        "scope": "Service index, not SKU prices."
+      },
+      {
+        "sourceId": "O08",
+        "url": "https://inferencex.semianalysis.com/api/openapi.json",
+        "status": 200,
+        "bytes": 301705,
+        "sha256": "3e1c02a4d06e4a8d64c1b6499713bde0afabae767f373ec295d819ff49a6847b",
+        "rootFields": ["openapi", "info", "servers", "externalDocs", "tags", "paths", "components"],
+        "scope": "API schema."
+      },
+      {
+        "sourceId": "O09",
+        "url": "https://www.clustermax.ai/minimum-versions.json",
+        "status": 200,
+        "bytes": 34320,
+        "sha256": "b085e739b933ad98d0261606f55a268aa5de32cbac1d7ceba9ef6c54abdd3f12",
+        "rootFields": ["components", "generated", "gracePeriodDays", "maxAgeDays", "schemaVersion"],
+        "scope": "Audit version requirements, not provider rating dataset; freshness not validated here."
+      },
+      {
+        "sourceId": "O10",
+        "url": "https://huggingface.co/api/models?limit=1",
+        "status": 200,
+        "bytes": 618,
+        "sha256": "c3bc799d6b74932cdbd20cc986edd22b36bfa212f5f6d166e0b56bc8282b52b4",
+        "observedRows": 1,
+        "sampleFields": [
+          "id",
+          "likes",
+          "trendingScore",
+          "private",
+          "downloads",
+          "tags",
+          "pipeline_tag",
+          "library_name",
+          "createdAt",
+          "modelId"
+        ],
+        "scope": "One public metadata row; no weights or gated files."
+      },
+      {
+        "sourceId": "O08",
+        "url": "https://inferencex.semianalysis.com/api/v1/benchmarks?model=DeepSeek-V4-Pro&sequence=8k%2F1k&powerValid=strictV2",
+        "status": 200,
+        "bytes": 483861,
+        "sha256": "3730567ea9bdc39d8a2f060f39f57a54739ee796aee5763a8b42bb3733672a7b",
+        "observedRows": 154,
+        "sampleFields": [
+          "id",
+          "hardware",
+          "framework",
+          "model",
+          "precision",
+          "spec_method",
+          "disagg",
+          "is_multinode",
+          "prefill_tp",
+          "decode_tp",
+          "num_prefill_gpu",
+          "num_decode_gpu",
+          "isl",
+          "osl",
+          "conc",
+          "image",
+          "recipe_fingerprint",
+          "metrics",
+          "workers",
+          "power_invalid_reasons",
+          "power_audit",
+          "date"
+        ],
+        "scope": "Returned array; sequence filter not validated and no local filtering performed."
+      },
+      {
+        "sourceId": "O06",
+        "url": "https://epoch.ai/data/ml_hardware.csv",
+        "status": 200,
+        "bytes": 98058,
+        "sha256": "aeb80ac5f29b971fba531ed19d11bf6bda5adcc0239d6dc9fcf3e6558653db81",
+        "observedRows": 178,
+        "sampleFields": [
+          "Hardware name",
+          "Manufacturer",
+          "Type",
+          "Release date",
+          "Release price (USD)",
+          "Tensor-FP16/BF16 performance (FLOP/s)",
+          "Memory (bytes)",
+          "Memory bandwidth (byte/s)",
+          "Intranode bandwidth (byte/s)",
+          "Internode bandwidth (bit/s)",
+          "TDP (W)",
+          "Link to datasheet",
+          "Source for the price",
+          "Last modified"
+        ],
+        "scope": "CSV returned rows; not a current procurement quote."
+      },
+      {
+        "sourceId": "O18",
+        "url": "https://status.openai.com/api/v2/summary.json",
+        "status": 200,
+        "bytes": 5297,
+        "sha256": "ec6c30dde271251a89dd0850c66c696de91f818121d0af6a2cee301d367dfec9",
+        "rootFields": ["page", "status", "components"],
+        "observedComponents": 25,
+        "scope": "Current aggregate status only; no incident history."
+      }
+    ]
+  },
+  "finance": {
+    "method": "GET",
+    "authenticated": false,
+    "observations": [
+      {
+        "sourceId": "F06",
+        "url": "https://api.worldbank.org/v2/country/KOR/indicator/NY.GDP.MKTP.CD?date=2024&format=json&per_page=1",
+        "status": 200,
+        "checkedAtUtc": "2026-10-06T14:52:40Z",
+        "observedRows": 1,
+        "page": 1,
+        "pages": 1,
+        "total": 1,
+        "sourceIdInResponse": 2,
+        "lastupdated": "2026-07-13",
+        "sampleFields": [
+          "indicator",
+          "country",
+          "countryiso3code",
+          "date",
+          "value",
+          "unit",
+          "obs_status",
+          "decimal"
+        ],
+        "scope": "KOR, 2024, current USD GDP indicator; row unit empty; metadata required."
+      },
+      {
+        "sourceId": "F04",
+        "url": "https://data-api.ecb.europa.eu/service/data/EXR/D.USD.EUR.SP00.A?endPeriod=2026-10-06&lastNObservations=1&format=csvdata",
+        "status": 200,
+        "checkedAtUtc": "2026-10-06T14:52:41Z",
+        "observedRows": 1,
+        "sampleFields": [
+          "KEY",
+          "FREQ",
+          "CURRENCY",
+          "CURRENCY_DENOM",
+          "TIME_PERIOD",
+          "OBS_VALUE",
+          "OBS_STATUS",
+          "UNIT",
+          "UNIT_MULT"
+        ],
+        "scope": "USD per EUR, date 2026-10-06, one observation; not KRW/USD."
+      },
+      {
+        "sourceId": "F08",
+        "url": "https://www.data.go.kr/catalog/15129471/openapi.json",
+        "status": 200,
+        "checkedAtUtc": "2026-10-06T14:52:41Z",
+        "sampleFields": ["name", "description", "license", "dateModified", "encodingFormat"],
+        "licenseObserved": "이용허락범위 제한 없음",
+        "dateModifiedObserved": "2026-08-10",
+        "scope": "Catalog metadata only; no product prices or stock observed."
+      }
+    ]
+  },
+  "labor": {
+    "sourceId": "L04",
+    "checkedDateKst": "2026-10-06",
+    "checkedAtUtc": null,
+    "method": "GET",
+    "url": "https://api.bls.gov/publicAPI/v1/timeseries/data/CES0500000003?startyear=2026&endyear=2026",
+    "authenticated": false,
+    "status": null,
+    "apiStatus": "REQUEST_SUCCEEDED",
+    "observedSeriesId": "CES0500000003",
+    "observedReturnedCount": 33,
+    "observedFirstYear": "2026",
+    "observedFirstPeriodName": "September",
+    "observedFirstValue": "37.81",
+    "scope": "First observation and returned count only; year filter not verified; HTTP status and UTC not recorded; OEWS files not inspected."
+  },
+  "parentStatusEvidence": "status-probes.json"
+}

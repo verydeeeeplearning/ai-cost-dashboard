@@ -1,0 +1,52 @@
+{
+  "researchDateKst": "2026-10-06",
+  "purpose": "Public source access and schema observation; not production ingestion.",
+  "rawBodySaved": false,
+  "results": [
+    {
+      "url": "https://www.githubstatus.com/api/v2/summary.json",
+      "checkedAtUtc": "2026-10-06T14:54:14.551Z",
+      "authenticated": false,
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 4310,
+      "sha256": "2557b922e7be0814a61f03064ae4b5fb218525382e8a7252fd1e17f129568c46",
+      "rootFields": ["page", "components", "incidents", "scheduled_maintenances", "status"],
+      "pageUpdatedAt": "2026-10-06T14:26:42.465Z",
+      "componentCount": 12,
+      "incidentCount": 0,
+      "incidentFields": [],
+      "limitations": ["Current response only; not full incident history or tenant availability."]
+    },
+    {
+      "url": "https://www.githubstatus.com/api/v2/incidents.json",
+      "checkedAtUtc": "2026-10-06T14:54:14.814Z",
+      "authenticated": false,
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "bytes": 281178,
+      "sha256": "d7e1228969f560ed9f13dbf3b441affe04e5c018c86d0be70dbf283eabc33b48",
+      "rootFields": ["page", "incidents"],
+      "pageUpdatedAt": "2026-10-06T14:26:42.465Z",
+      "componentCount": null,
+      "incidentCount": 50,
+      "incidentFields": [
+        "id",
+        "name",
+        "status",
+        "created_at",
+        "updated_at",
+        "monitoring_at",
+        "resolved_at",
+        "impact",
+        "shortlink",
+        "started_at",
+        "page_id",
+        "incident_updates",
+        "components",
+        "reminder_intervals"
+      ],
+      "limitations": ["Current response only; not full incident history or tenant availability."]
+    }
+  ]
+}
