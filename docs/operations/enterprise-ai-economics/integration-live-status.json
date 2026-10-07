@@ -1,6 +1,6 @@
 {
-  "updatedUtc": "2026-10-07T21:33:05.193109+00:00",
-  "head": "5979653a1efaa182f590f62e62d47967664fc749",
+  "updatedUtc": "2026-10-07T21:59:25.532037+00:00",
+  "head": "d367d566d0f443f9a2e8aa7719015431cd2169f2",
   "lastCompletedCommand": {
     "endUtc": "2026-10-07T21:30:39.5546405Z",
     "command": "NEXT_DIST_DIR=.next/p01-stored-integration pnpm build",
@@ -18,46 +18,39 @@
     "infrastructureBranches": 12,
     "domainPass": true
   },
-  "activeWork": "PF-Q4/P01 7 PASS, type/lint/arch/static/build PASS; finalizing raw artifacts/current decision delivery; whole goal remains",
+  "activeWork": "55/180 exact-oracle audit and durable export contract; no active integration test/build exec at update",
   "sourceThreadSendingToolExposed": false,
   "customerIntegration": "deferred",
   "coverageRepeated": false,
-  "independentLeafBaseline": "35f28ba273defc577cb948b596393f8a83a9c3c6",
+  "independentLeafBaseline": "d367d566d0f443f9a2e8aa7719015431cd2169f2",
   "nativeBranchLocations": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\integration-full-35f28ba\\coverage-analysis.json",
   "independentTasks": [
     {
-      "owner": "E04/E05 existing investments worker",
-      "baseline": "35f28ba273defc577cb948b596393f8a83a9c3c6",
-      "source": "src/application/enterprise/use-cases/{investments,investment-plans,investment-comparisons}.ts",
-      "uncoveredBranches": [66, 42, 27],
-      "allowedChanges": "owning new test files/support/reports only; source/common unchanged"
+      "owner": "existing observations worker, assigned by parent",
+      "baseline": "d367d566d0f443f9a2e8aa7719015431cd2169f2",
+      "allowedChanges": "new owning tests/fixtures/reports only",
+      "scope": "observation/actual/economic/operating/demand/redeployment application"
     },
     {
-      "owner": "E03 existing workload/decision worker",
-      "baseline": "35f28ba273defc577cb948b596393f8a83a9c3c6",
-      "source": "src/application/enterprise/use-cases/{decisions,workload-mappings,enterprise-operations}.ts",
-      "uncoveredBranches": [46, 29, 18],
-      "allowedChanges": "owning new test files/support/reports only; source/common unchanged"
-    },
-    {
-      "owner": "E06 existing observations worker",
-      "baseline": "35f28ba273defc577cb948b596393f8a83a9c3c6",
-      "source": "src/application/enterprise/use-cases/{observations,evaluate-economic-value}.ts",
-      "uncoveredBranches": [21, 12],
-      "allowedChanges": "owning new test files/support/reports only; source/common unchanged"
+      "owner": "existing evidence worker, assigned by parent",
+      "baseline": "d367d566d0f443f9a2e8aa7719015431cd2169f2",
+      "allowedChanges": "new owning tests/fixtures/reports only",
+      "scope": "evidence/access/audit application and infrastructure"
     }
   ],
   "commonReportDelivery": "9db83483564074ad9eef7c7ed452693f62e8003f",
   "reportWorkerNext": {
     "baseline": "9db83483564074ad9eef7c7ed452693f62e8003f",
     "allowed": "own leaf receipt/share ports/usecase/HTTP/unnumbered DDL/tests/report; integration owns0037/schema/journal/backup/UoW/audit/composition",
-    "blocked": "none for leaf contract work; preserve existing auth and current rights"
+    "blocked": "none for leaf contract work; preserve existing auth and current rights",
+    "assignment": "contract prepared; command/adapter implementation pending"
   },
   "uiWorkerNext": {
     "baseline": "9db83483564074ad9eef7c7ed452693f62e8003f",
     "allowed": "own reviews client/panel/P01/S09 browser/helper factory wiring",
     "contract": "reviews-common-integration/README.md",
-    "binaryTransport": "enterprise-ui-server.ts response.text must forward original arrayBuffer bytes for PDF; root has not edited UI helper"
+    "binaryTransport": "enterprise-ui-server.ts response.text must forward original arrayBuffer bytes for PDF; root has not edited UI helper",
+    "assignment": "prepared contract only; no new assignment inferred"
   },
   "currentDecisionDelivery": "5979653a1efaa182f590f62e62d47967664fc749"
 }
