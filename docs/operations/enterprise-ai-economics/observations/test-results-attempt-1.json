@@ -1,0 +1,968 @@
+{
+  "numTotalTestSuites": 22,
+  "numPassedTestSuites": 20,
+  "numFailedTestSuites": 2,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 76,
+  "numPassedTests": 75,
+  "numFailedTests": 1,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1791371388888,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["관측 HTTP factory 실제 DB·멱등"],
+          "fullName": "관측 HTTP factory 실제 DB·멱등 실적 읽기 없는 editor의 비민감 가치 초안은 저장·반복 응답이 동일하다",
+          "status": "passed",
+          "title": "실적 읽기 없는 editor의 비민감 가치 초안은 저장·반복 응답이 동일하다",
+          "duration": 5297.199699999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 HTTP factory 실제 DB·멱등"],
+          "fullName": "관측 HTTP factory 실제 DB·멱등 반복 preview는 같은 응답이며 권리 회수 후 replay는403이다",
+          "status": "failed",
+          "title": "반복 preview는 같은 응답이며 권리 회수 후 replay는403이다",
+          "duration": 858.2808000000005,
+          "failureMessages": [
+            "AssertionError: expected 200 to be 403 // Object.is equality\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations/test/integration/http/enterprise-observations.test.ts:148:25\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+          ],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 HTTP factory 실제 DB·멱등"],
+          "fullName": "관측 HTTP factory 실제 DB·멱등 미리보기 이후 DB 권한 회수는 confirm을 차단한다",
+          "status": "passed",
+          "title": "미리보기 이후 DB 권한 회수는 confirm을 차단한다",
+          "duration": 762.4935000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 HTTP factory 실제 DB·멱등"],
+          "fullName": "관측 HTTP factory 실제 DB·멱등 추가 body 필드·중복 query·Same-Origin 위반은 거부한다",
+          "status": "passed",
+          "title": "추가 body 필드·중복 query·Same-Origin 위반은 거부한다",
+          "duration": 695.4217000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 HTTP factory 실제 DB·멱등"],
+          "fullName": "관측 HTTP factory 실제 DB·멱등 GET 읽기는 private no-store이며 감사/자료 변경이 없다",
+          "status": "passed",
+          "title": "GET 읽기는 private no-store이며 감사/자료 변경이 없다",
+          "duration": 763.5455000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 HTTP factory 실제 DB·멱등"],
+          "fullName": "관측 HTTP factory 실제 DB·멱등 감사 실패가 HTTP에서도 rollback되며 민감 원문을 로그로 내보내지 않는다",
+          "status": "passed",
+          "title": "감사 실패가 HTTP에서도 rollback되며 민감 원문을 로그로 내보내지 않는다",
+          "duration": 936.0736000000015,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1791371391581,
+      "endTime": 1791371400894.0735,
+      "status": "failed",
+      "message": "",
+      "name": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations/test/integration/http/enterprise-observations.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["측정·결과 정의의 typed 저장"],
+          "fullName": "측정·결과 정의의 typed 저장 고정 결과 정의와 요구 조건을 왕복하고 타 조직·모드 조회는 반환하지 않는다",
+          "status": "passed",
+          "title": "고정 결과 정의와 요구 조건을 왕복하고 타 조직·모드 조회는 반환하지 않는다",
+          "duration": 4634.7494,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["측정·결과 정의의 typed 저장"],
+          "fullName": "측정·결과 정의의 typed 저장 active 업무는 실제 같은 조직·모드·서비스의 완성된 결과와 요구 조건만 참조한다",
+          "status": "passed",
+          "title": "active 업무는 실제 같은 조직·모드·서비스의 완성된 결과와 요구 조건만 참조한다",
+          "duration": 791.0549999999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["측정·결과 정의의 typed 저장"],
+          "fullName": "측정·결과 정의의 typed 저장 실제 raw bytes hash와 권리를 확인하며 같은 원문·매핑 미리보기는 ID를 재사용한다",
+          "status": "passed",
+          "title": "실제 raw bytes hash와 권리를 확인하며 같은 원문·매핑 미리보기는 ID를 재사용한다",
+          "duration": 814.3344999999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["측정·결과 정의의 typed 저장"],
+          "fullName": "측정·결과 정의의 typed 저장 확정은 preview를 우회하지 않고 검증 hash·매핑·generation을 재검사한다",
+          "status": "passed",
+          "title": "확정은 preview를 우회하지 않고 검증 hash·매핑·generation을 재검사한다",
+          "duration": 781.5358000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["측정·결과 정의의 typed 저장"],
+          "fullName": "측정·결과 정의의 typed 저장 허용한 과거 저장 조건도 현재 이용권에서 회수되면 확정을 거부한다",
+          "status": "passed",
+          "title": "허용한 과거 저장 조건도 현재 이용권에서 회수되면 확정을 거부한다",
+          "duration": 626.3910999999989,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["측정·결과 정의의 typed 저장"],
+          "fullName": "측정·결과 정의의 typed 저장 명시적 대체는 새 head만 변경하고 과거 개정·원문을 보존한다",
+          "status": "passed",
+          "title": "명시적 대체는 새 head만 변경하고 과거 개정·원문을 보존한다",
+          "duration": 861.0411000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["측정·결과 정의의 typed 저장"],
+          "fullName": "측정·결과 정의의 typed 저장 읽기 저장소는 원문·정의·확정 쓰기를 실행하지 않는다",
+          "status": "passed",
+          "title": "읽기 저장소는 원문·정의·확정 쓰기를 실행하지 않는다",
+          "duration": 848.7752999999993,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1791371401964,
+      "endTime": 1791371411322.7754,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations/test/integration/db/enterprise/measurement-repository.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["고정 원장·관측·가치에서 Economic1 실제 저장"],
+          "fullName": "고정 원장·관측·가치에서 Economic1 실제 저장 V14 가치 반려·명시 신호·새 평가 연결 뒤에도 과거 고정 결과는 불변이다",
+          "status": "passed",
+          "title": "V14 가치 반려·명시 신호·새 평가 연결 뒤에도 과거 고정 결과는 불변이다",
+          "duration": 5457.8832,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["고정 원장·관측·가치에서 Economic1 실제 저장"],
+          "fullName": "고정 원장·관측·가치에서 Economic1 실제 저장 독립 oracle 비용5450만·순편익550만·가정ROI0.55와 고정 manifest를 저장한다",
+          "status": "passed",
+          "title": "독립 oracle 비용5450만·순편익550만·가정ROI0.55와 고정 manifest를 저장한다",
+          "duration": 1937.5608999999995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["고정 원장·관측·가치에서 Economic1 실제 저장"],
+          "fullName": "고정 원장·관측·가치에서 Economic1 실제 저장 자료가 없는 가치는 미확인이고 다른 기간/업무 평가 결합을 차단한다",
+          "status": "passed",
+          "title": "자료가 없는 가치는 미확인이고 다른 기간/업무 평가 결합을 차단한다",
+          "duration": 1674.2420000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["고정 원장·관측·가치에서 Economic1 실제 저장"],
+          "fullName": "고정 원장·관측·가치에서 Economic1 실제 저장 중복 value revision 입력을 차단하고 감사 실패 시 실행 저장을 rollback한다",
+          "status": "passed",
+          "title": "중복 value revision 입력을 차단하고 감사 실패 시 실행 저장을 rollback한다",
+          "duration": 1743.573699999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1791371406742,
+      "endTime": 1791371417555.5737,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations/test/integration/db/enterprise/observation-economic-evaluation.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["비용 청구와 분리된 합성 매출 저장"],
+          "fullName": "비용 청구와 분리된 합성 매출 저장 매출 preview/validate/confirm과 할인·환불 후1500만원을 보존한다",
+          "status": "passed",
+          "title": "매출 preview/validate/confirm과 할인·환불 후1500만원을 보존한다",
+          "duration": 5681.570900000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["비용 청구와 분리된 합성 매출 저장"],
+          "fullName": "비용 청구와 분리된 합성 매출 저장 권리회수·stale confirm·원문 수정 및 다른 기간 매출 결합을 거부한다",
+          "status": "passed",
+          "title": "권리회수·stale confirm·원문 수정 및 다른 기간 매출 결합을 거부한다",
+          "duration": 766.6437000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["비용 청구와 분리된 합성 매출 저장"],
+          "fullName": "비용 청구와 분리된 합성 매출 저장 비용 청구 JSON은 매출로 수입할 수 없다",
+          "status": "passed",
+          "title": "비용 청구 JSON은 매출로 수입할 수 없다",
+          "duration": 727.3993,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["비용 청구와 분리된 합성 매출 저장"],
+          "fullName": "비용 청구와 분리된 합성 매출 저장 일반 revise로 확정 dataset을 우회할 수 없다",
+          "status": "passed",
+          "title": "일반 revise로 확정 dataset을 우회할 수 없다",
+          "duration": 808.7150999999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["비용 청구와 분리된 합성 매출 저장"],
+          "fullName": "비용 청구와 분리된 합성 매출 저장 상품 preview는 가정 매출1500만원을 실매출로 승격하지 않고 정의·기간을 대응한다",
+          "status": "passed",
+          "title": "상품 preview는 가정 매출1500만원을 실매출로 승격하지 않고 정의·기간을 대응한다",
+          "duration": 780.2715000000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["비용 청구와 분리된 합성 매출 저장"],
+          "fullName": "비용 청구와 분리된 합성 매출 저장 매출 반려는 불변 원문을 유지하고 이후 확정을 거부한다",
+          "status": "passed",
+          "title": "매출 반려는 불변 원문을 유지하고 이후 확정을 거부한다",
+          "duration": 752.7712999999985,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1791371412477,
+      "endTime": 1791371421994.7712,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations/test/integration/db/enterprise/observation-revenue.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["합성 관측의 실제 격리 DB 저장"],
+          "fullName": "합성 관측의 실제 격리 DB 저장 미리보기 재수입은 동일 ID이며 실적은 미확정이다",
+          "status": "passed",
+          "title": "미리보기 재수입은 동일 ID이며 실적은 미확정이다",
+          "duration": 5258.0957,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["합성 관측의 실제 격리 DB 저장"],
+          "fullName": "합성 관측의 실제 격리 DB 저장 확정·대체는 새 개정이며 과거 해시·원문은 보존한다",
+          "status": "passed",
+          "title": "확정·대체는 새 개정이며 과거 해시·원문은 보존한다",
+          "duration": 953.6666000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["합성 관측의 실제 격리 DB 저장"],
+          "fullName": "합성 관측의 실제 격리 DB 저장 권리 회수·stale generation·재확정을 차단한다",
+          "status": "passed",
+          "title": "권리 회수·stale generation·재확정을 차단한다",
+          "duration": 824.4901,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["합성 관측의 실제 격리 DB 저장"],
+          "fullName": "합성 관측의 실제 격리 DB 저장 감사 실패 시 수입·head가 rollback된다",
+          "status": "passed",
+          "title": "감사 실패 시 수입·head가 rollback된다",
+          "duration": 677.4719000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["합성 관측의 실제 격리 DB 저장"],
+          "fullName": "합성 관측의 실제 격리 DB 저장 open cohort와 부분범위의 완료 분모는 unknown이다",
+          "status": "passed",
+          "title": "open cohort와 부분범위의 완료 분모는 unknown이다",
+          "duration": 778.9829000000009,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["합성 관측의 실제 격리 DB 저장"],
+          "fullName": "합성 관측의 실제 격리 DB 저장 관측 head CAS·불변 DB trigger·조직/mode 격리를 확인한다",
+          "status": "passed",
+          "title": "관측 head CAS·불변 DB trigger·조직/mode 격리를 확인한다",
+          "duration": 985.8886000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["합성 관측의 실제 격리 DB 저장"],
+          "fullName": "합성 관측의 실제 격리 DB 저장 같은 조건/대상/원인 신호는 한 번 기록하고 해결은 새 평가가 필요하다",
+          "status": "passed",
+          "title": "같은 조건/대상/원인 신호는 한 번 기록하고 해결은 새 평가가 필요하다",
+          "duration": 1004.7836000000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["합성 관측의 실제 격리 DB 저장"],
+          "fullName": "합성 관측의 실제 격리 DB 저장 비민감 가치 초안은 분리되고 합성 finance 확정은 거부된다",
+          "status": "passed",
+          "title": "비민감 가치 초안은 분리되고 합성 finance 확정은 거부된다",
+          "duration": 993.1930999999986,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["합성 관측의 실제 격리 DB 저장"],
+          "fullName": "합성 관측의 실제 격리 DB 저장 저장 payload와 typed 행 대사로 tamper를 거부한다",
+          "status": "passed",
+          "title": "저장 payload와 typed 행 대사로 tamper를 거부한다",
+          "duration": 852.6324999999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["합성 관측의 실제 격리 DB 저장"],
+          "fullName": "합성 관측의 실제 격리 DB 저장 합성 CSV160000/154800분을 원문 hash와 실제 DB dataset에 보존한다",
+          "status": "passed",
+          "title": "합성 CSV160000/154800분을 원문 hash와 실제 DB dataset에 보존한다",
+          "duration": 739.0547000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["합성 관측의 실제 격리 DB 저장"],
+          "fullName": "합성 관측의 실제 격리 DB 저장 공동 품질 관측의 주변 통과율을 곱하지 않는다",
+          "status": "passed",
+          "title": "공동 품질 관측의 주변 통과율을 곱하지 않는다",
+          "duration": 923.8042999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1791371391580,
+      "endTime": 1791371405572.8042,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations/test/integration/db/enterprise/observation-workflows.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["결과 정의와 측정의 의미"],
+          "fullName": "결과 정의와 측정의 의미 공수의 원단위와 미확인은 보존하며 시간·분을 변환 정책 없이 섞지 않는다",
+          "status": "passed",
+          "title": "공수의 원단위와 미확인은 보존하며 시간·분을 변환 정책 없이 섞지 않는다",
+          "duration": 27.053099999999972,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["결과 정의와 측정의 의미"],
+          "fullName": "결과 정의와 측정의 의미 코호트는 기간 밖의 후속 완료도 명시 관측 종료까지 추적하지만 월 운영과 섞지 않는다",
+          "status": "passed",
+          "title": "코호트는 기간 밖의 후속 완료도 명시 관측 종료까지 추적하지만 월 운영과 섞지 않는다",
+          "duration": 1.3071999999999662,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["결과 정의와 측정의 의미"],
+          "fullName": "결과 정의와 측정의 의미 완성된 결과 정의와 같은 조직·서비스·개정을 참조한 요구 조건을 허용한다",
+          "status": "passed",
+          "title": "완성된 결과 정의와 같은 조직·서비스·개정을 참조한 요구 조건을 허용한다",
+          "duration": 0.9227000000000771,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["결과 정의와 측정의 의미"],
+          "fullName": "결과 정의와 측정의 의미 타 조직·mode·서비스·정의와 다른 기간·모집단 요구 조건을 거부한다",
+          "status": "passed",
+          "title": "타 조직·mode·서비스·정의와 다른 기간·모집단 요구 조건을 거부한다",
+          "duration": 1.799799999999891,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["결과 정의와 측정의 의미"],
+          "fullName": "결과 정의와 측정의 의미 재시도 3회도 마지막 판정의 고유 업무 결과 1건만 집계한다",
+          "status": "passed",
+          "title": "재시도 3회도 마지막 판정의 고유 업무 결과 1건만 집계한다",
+          "duration": 0.9216000000000122,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["결과 정의와 측정의 의미"],
+          "fullName": "결과 정의와 측정의 의미 quality와 SLO 주변 통과율만으로 동시 성공을 생성하지 않는다",
+          "status": "passed",
+          "title": "quality와 SLO 주변 통과율만으로 동시 성공을 생성하지 않는다",
+          "duration": 0.7010000000000218,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["결과 정의와 측정의 의미"],
+          "fullName": "결과 정의와 측정의 의미 초안 채택은 최종 추론 품질 분모와 분리한다",
+          "status": "passed",
+          "title": "초안 채택은 최종 추론 품질 분모와 분리한다",
+          "duration": 1.1072000000000344,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["결과 정의와 측정의 의미"],
+          "fullName": "결과 정의와 측정의 의미 미완결·미확인과 완료된 0건을 구분한다",
+          "status": "passed",
+          "title": "미완결·미확인과 완료된 0건을 구분한다",
+          "duration": 1.5238999999999123,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["결과 정의와 측정의 의미"],
+          "fullName": "결과 정의와 측정의 의미 합성 원천과 가정 자료를 관측으로 승격하지 않는다",
+          "status": "passed",
+          "title": "합성 원천과 가정 자료를 관측으로 승격하지 않는다",
+          "duration": 1.5995000000000346,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["결과 정의와 측정의 의미"],
+          "fullName": "결과 정의와 측정의 의미 같은 원문행과 같은 업무 시도를 중복 등록하거나 다른 정의·단위를 섞을 수 없다",
+          "status": "passed",
+          "title": "같은 원문행과 같은 업무 시도를 중복 등록하거나 다른 정의·단위를 섞을 수 없다",
+          "duration": 2.836300000000051,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1791371389569,
+      "endTime": 1791371389609.8362,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations/test/unit/domain/enterprise/measurement.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["원 청구 의미를 보존하는 관측 adapter"],
+          "fullName": "원 청구 의미를 보존하는 관측 adapter 음수 credit·비용종류·원열·UTC 월을 보존한다",
+          "status": "passed",
+          "title": "음수 credit·비용종류·원열·UTC 월을 보존한다",
+          "duration": 5.396500000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["원 청구 의미를 보존하는 관측 adapter"],
+          "fullName": "원 청구 의미를 보존하는 관측 adapter 매출 유형·양수 credit·비용과 사용량 혼합은 거부한다",
+          "status": "passed",
+          "title": "매출 유형·양수 credit·비용과 사용량 혼합은 거부한다",
+          "duration": 2.133800000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1791371389440,
+      "endTime": 1791371389447.1338,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations/test/unit/domain/enterprise/observation-billing.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["상품 단위·구간·지원·품질 가정"],
+          "fullName": "상품 단위·구간·지원·품질 가정 구간 경계100/101과 한도 차단을 독립 식으로 대조한다",
+          "status": "passed",
+          "title": "구간 경계100/101과 한도 차단을 독립 식으로 대조한다",
+          "duration": 28.721499999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["상품 단위·구간·지원·품질 가정"],
+          "fullName": "상품 단위·구간·지원·품질 가정 같은 지원비를 이중 차감하지 않고 미포함 지원비는 한 번 차감한다",
+          "status": "passed",
+          "title": "같은 지원비를 이중 차감하지 않고 미포함 지원비는 한 번 차감한다",
+          "duration": 0.8635999999999626,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["상품 단위·구간·지원·품질 가정"],
+          "fullName": "상품 단위·구간·지원·품질 가정 credit을 유효완료와 자동 동일시하지 않는다",
+          "status": "passed",
+          "title": "credit을 유효완료와 자동 동일시하지 않는다",
+          "duration": 0.6899000000000228,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["상품 단위·구간·지원·품질 가정"],
+          "fullName": "상품 단위·구간·지원·품질 가정 미확인 품질·미완전 원가·구간 순서·ROI 영 분모를 제한한다",
+          "status": "passed",
+          "title": "미확인 품질·미완전 원가·구간 순서·ROI 영 분모를 제한한다",
+          "duration": 1.8303000000000225,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1791371389461,
+      "endTime": 1791371389492.8303,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations/test/unit/domain/enterprise/observation-commercial-tiers.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 V01 전체100과 부분20에서 전체절감80을 만들지 않는다",
+          "status": "passed",
+          "title": "V01 전체100과 부분20에서 전체절감80을 만들지 않는다",
+          "duration": 24.555000000000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 V02 API25와20의 제한 차이는 -5다",
+          "status": "passed",
+          "title": "V02 API25와20의 제한 차이는 -5다",
+          "duration": 2.02819999999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 V03 같은 사건의 표현을 더하지 않는다",
+          "status": "passed",
+          "title": "V03 같은 사건의 표현을 더하지 않는다",
+          "duration": 0.6374999999999886,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 부분기간과 UTC/현지월·통화·인식기준 혼합을 보류한다",
+          "status": "passed",
+          "title": "부분기간과 UTC/현지월·통화·인식기준 혼합을 보류한다",
+          "duration": 1.8319999999999936,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 V04 요인20-12+5.4와 잔차1.6은15다",
+          "status": "passed",
+          "title": "V04 요인20-12+5.4와 잔차1.6은15다",
+          "duration": 0.6740999999999531,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 V05 유효하지 않은 중간 반사실은 미산정이다",
+          "status": "passed",
+          "title": "V05 유효하지 않은 중간 반사실은 미산정이다",
+          "duration": 0.4702000000000339,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 EE-DATA-07 160000/154800분 차이는5200분으로 보존한다",
+          "status": "passed",
+          "title": "EE-DATA-07 160000/154800분 차이는5200분으로 보존한다",
+          "duration": 0.5802000000000476,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 V07 동일 검수 add-back으로8-5+2=5를 계산한다",
+          "status": "passed",
+          "title": "V07 동일 검수 add-back으로8-5+2=5를 계산한다",
+          "duration": 2.1099000000000387,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 V08 다른 기간·원장 초과·누적 초과 add-back을 거부한다",
+          "status": "passed",
+          "title": "V08 다른 기간·원장 초과·누적 초과 add-back을 거부한다",
+          "duration": 2.9862999999999715,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 V08 다른 원장 사건·기간과 여러 주장의 누적 add-back을 거부한다",
+          "status": "passed",
+          "title": "V08 다른 원장 사건·기간과 여러 주장의 누적 add-back을 거부한다",
+          "duration": 2.9809999999999945,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 V09 대응 미확인은 합산 보류, 대표 확인은10이다",
+          "status": "passed",
+          "title": "V09 대응 미확인은 합산 보류, 대표 확인은10이다",
+          "duration": 1.9031999999999698,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 V10 다른 경제적 의미를 합산하지 않는다",
+          "status": "passed",
+          "title": "V10 다른 경제적 의미를 합산하지 않는다",
+          "duration": 0.8774000000000228,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 V12 0 이하 투자분모에는 비율이 없다",
+          "status": "passed",
+          "title": "V12 0 이하 투자분모에는 비율이 없다",
+          "duration": 0.45699999999999363,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 V13 예산승인·합성자료로 finance_confirmed를 만들지 않는다",
+          "status": "passed",
+          "title": "V13 예산승인·합성자료로 finance_confirmed를 만들지 않는다",
+          "duration": 0.7699000000000069,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 EE-MODEL-13 자료부족은 미충족과 다르다",
+          "status": "passed",
+          "title": "EE-MODEL-13 자료부족은 미충족과 다르다",
+          "duration": 0.9230000000000018,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 기한·임계값·근거 조건과 신호 전이를 판정한다",
+          "status": "passed",
+          "title": "기한·임계값·근거 조건과 신호 전이를 판정한다",
+          "duration": 0.3738999999999919,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 EE-CALC-19 30000건600원/900만원은300원·1800만원·900만원이다",
+          "status": "passed",
+          "title": "EE-CALC-19 30000건600원/900만원은300원·1800만원·900만원이다",
+          "duration": 0.7812999999999874,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["관측 경제성 독립 산술"],
+          "fullName": "관측 경제성 독립 산술 불명 수요·경쟁가격과 지원비 중복을 막는다",
+          "status": "passed",
+          "title": "불명 수요·경쟁가격과 지원비 중복을 막는다",
+          "duration": 0.31799999999998363,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1791371389490,
+      "endTime": 1791371389536.318,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations/test/unit/domain/enterprise/observation-economics.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Economic1 엄격 reader"],
+          "fullName": "Economic1 엄격 reader 고정 manifest/결과 hash와 엔진·정책을 왕복한다",
+          "status": "passed",
+          "title": "고정 manifest/결과 hash와 엔진·정책을 왕복한다",
+          "duration": 34.45069999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Economic1 엄격 reader"],
+          "fullName": "Economic1 엄격 reader 엔진 fallback·알 수 없는 필드·변조된 값·manifest를 거부한다",
+          "status": "passed",
+          "title": "엔진 fallback·알 수 없는 필드·변조된 값·manifest를 거부한다",
+          "duration": 3.672700000000077,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["Economic1 엄격 reader"],
+          "fullName": "Economic1 엄격 reader 미산정을 0으로 채운 결과를 재해시해도 거부한다",
+          "status": "passed",
+          "title": "미산정을 0으로 채운 결과를 재해시해도 거부한다",
+          "duration": 0.9260000000000446,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1791371389606,
+      "endTime": 1791371389644.926,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations/test/unit/infrastructure/enterprise/economic-reader.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["엄격 관측 CSV 수입"],
+          "fullName": "엄격 관측 CSV 수입 160000/154800 원량과 두 phase를 보존한다",
+          "status": "passed",
+          "title": "160000/154800 원량과 두 phase를 보존한다",
+          "duration": 32.419200000000046,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["엄격 관측 CSV 수입"],
+          "fullName": "엄격 관측 CSV 수입 수식 행을 실행하지 않고 행 오류로 보존한다",
+          "status": "passed",
+          "title": "수식 행을 실행하지 않고 행 오류로 보존한다",
+          "duration": 0.848700000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["엄격 관측 CSV 수입"],
+          "fullName": "엄격 관측 CSV 수입 필수 열·잘못된 자료 종류·파일 한도·압축을 거부한다",
+          "status": "passed",
+          "title": "필수 열·잘못된 자료 종류·파일 한도·압축을 거부한다",
+          "duration": 6.249500000000012,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["엄격 관측 CSV 수입"],
+          "fullName": "엄격 관측 CSV 수입 RFC4180 인용 쉼표·줄바꿈을 보존하고 잘못 닫힌 인용을 거부한다",
+          "status": "passed",
+          "title": "RFC4180 인용 쉼표·줄바꿈을 보존하고 잘못 닫힌 인용을 거부한다",
+          "duration": 0.7418999999999869,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["엄격 관측 CSV 수입"],
+          "fullName": "엄격 관측 CSV 수입 문서 지시문을 숫자나 정책으로 해석하지 않는다",
+          "status": "passed",
+          "title": "문서 지시문을 숫자나 정책으로 해석하지 않는다",
+          "duration": 1.2577999999999747,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1791371389618,
+      "endTime": 1791371389660.2578,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations/test/unit/infrastructure/enterprise/observation-parser.test.ts"
+    }
+  ]
+}

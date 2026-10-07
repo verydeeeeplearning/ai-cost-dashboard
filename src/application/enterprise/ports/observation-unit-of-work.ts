@@ -1,0 +1,45 @@
+import type { EnterpriseReadPorts, EnterpriseTransactionalPorts } from './enterprise-unit-of-work'
+import type { UnitOfWork } from '@/application/platform/ports/unit-of-work'
+import type { EnterpriseObservationRepository } from './observation-repository'
+import type { EnterpriseScope } from '@/domain/enterprise/context'
+import type { EnterpriseSourceRightsRevision } from '@/domain/enterprise/source-rights'
+import type { ReviewCondition, evaluateReviewCondition } from '@/domain/enterprise/review-condition'
+import type { RequestContext } from '@/application/platform/request-context'
+export type ReviewConditionInput = Omit<Parameters<typeof evaluateReviewCondition>[1], 'now'>
+/** 어댑터는 source ID의 조직·mode 소유권과 현재 권리 head를 대사합니다. 호출자 제공 과거 rights를 신뢰하지 않습니다. */
+export interface ObservationSourceRightsReader {
+  current(scope: EnterpriseScope, sourceRevisionId: string): Promise<EnterpriseSourceRightsRevision>
+}
+export interface ObservationReferenceReader {
+  /** 현재 접근과 대상 범위를 검사한 typed 판단 자료만 반환합니다. 미연결·자료 부족은 빈 자료로 남깁니다. */
+  reviewData?(
+    context: RequestContext,
+    scope: EnterpriseScope,
+    serviceId: string,
+    targetRevisionId: string,
+    condition: ReviewCondition,
+  ): Promise<ReviewConditionInput>
+  require(
+    scope: EnterpriseScope,
+    serviceId: string,
+    kind: 'target_revision' | 'evaluation_run' | 'value_evidence',
+    revisionId: string,
+  ): Promise<void>
+}
+export interface ObservationReadPorts extends EnterpriseReadPorts {
+  readonly observations: Pick<
+    EnterpriseObservationRepository,
+    'getRevision' | 'current' | 'findSignal' | 'getRevenueImport'
+  >
+  readonly observationRights: ObservationSourceRightsReader
+  readonly observationReferences: ObservationReferenceReader
+}
+export interface ObservationTransactionalPorts extends EnterpriseTransactionalPorts {
+  readonly observations: EnterpriseObservationRepository
+  readonly observationRights: ObservationSourceRightsReader
+  readonly observationReferences: ObservationReferenceReader
+}
+export interface EnterpriseObservationUnitOfWork extends UnitOfWork<ObservationTransactionalPorts> {
+  readSnapshot<T>(work: (tx: ObservationReadPorts) => Promise<T>): Promise<T>
+  writeSnapshot<T>(work: (tx: ObservationTransactionalPorts) => Promise<T>): Promise<T>
+}

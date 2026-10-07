@@ -1,0 +1,42 @@
+[
+  {
+    "name": "typecheck",
+    "command": "pnpm typecheck",
+    "started": "2026-10-07T11:26:06.1109047Z",
+    "ended": "2026-10-07T11:26:18.8526045Z",
+    "exitCode": 0,
+    "status": "pass"
+  },
+  {
+    "name": "owning-tests",
+    "command": "pnpm exec vitest run test/unit/domain/enterprise/observation-economics.test.ts test/unit/domain/enterprise/observation-billing.test.ts test/unit/domain/enterprise/observation-commercial-tiers.test.ts test/unit/domain/enterprise/measurement.test.ts test/unit/infrastructure/enterprise/observation-parser.test.ts test/unit/infrastructure/enterprise/economic-reader.test.ts test/integration/db/enterprise/observation-workflows.test.ts test/integration/db/enterprise/observation-revenue.test.ts test/integration/db/enterprise/observation-economic-evaluation.test.ts test/integration/db/enterprise/measurement-repository.test.ts test/integration/http/enterprise-observations.test.ts --reporter=default --reporter=json --outputFile=docs/operations/enterprise-ai-economics/observations/test-results.json",
+    "started": "2026-10-07T11:26:18.9042459Z",
+    "ended": "2026-10-07T11:26:53.621305Z",
+    "exitCode": 0,
+    "status": "pass"
+  },
+  {
+    "name": "scoped-eslint",
+    "command": "node node_modules/eslint/bin/eslint.js src/application/enterprise/dtos/economic-evaluation.ts src/application/enterprise/dtos/observations.ts src/application/enterprise/observation-audit.ts src/application/enterprise/ports/measurement-parser.ts src/application/enterprise/ports/observation-repository.ts src/application/enterprise/ports/observation-unit-of-work.ts src/application/enterprise/ports/revenue-import-repository.ts src/application/enterprise/ports/revenue-parser.ts src/application/enterprise/use-cases/evaluate-economic-value.ts src/application/enterprise/use-cases/observations.ts src/domain/enterprise/actuals-comparison.ts src/domain/enterprise/billing-observation-adapter.ts src/domain/enterprise/economic-evaluation.ts src/domain/enterprise/observation-record.ts src/domain/enterprise/product-unit-economics.ts src/domain/enterprise/realized-value.ts src/domain/enterprise/revenue-dataset.ts src/domain/enterprise/review-condition.ts src/domain/enterprise/service-commercial-plan.ts src/infrastructure/db/repositories/enterprise-measurement-repository.ts src/infrastructure/db/repositories/enterprise-observation-repository.ts src/infrastructure/db/schema/enterprise-observations.ts src/infrastructure/enterprise/measurement-parser.ts src/infrastructure/enterprise/revenue-parser.ts src/infrastructure/http/routes/enterprise-observations-api.ts src/infrastructure/persistence/economic-evaluation-schema.ts src/infrastructure/persistence/enterprise-observation-schema.ts src/infrastructure/persistence/revenue-import-schema.ts test/integration/db/enterprise/observation-economic-evaluation.test.ts test/integration/db/enterprise/observation-revenue.test.ts test/integration/db/enterprise/observation-workflows.test.ts test/integration/http/enterprise-observations.test.ts test/support/enterprise-observations.ts test/unit/domain/enterprise/observation-billing.test.ts test/unit/domain/enterprise/observation-commercial-tiers.test.ts test/unit/domain/enterprise/observation-economics.test.ts test/unit/infrastructure/enterprise/economic-reader.test.ts test/unit/infrastructure/enterprise/observation-parser.test.ts --max-warnings=0",
+    "started": "2026-10-07T11:26:53.6703164Z",
+    "ended": "2026-10-07T11:27:04.1584117Z",
+    "exitCode": 0,
+    "status": "pass"
+  },
+  {
+    "name": "lint-arch",
+    "command": "pnpm lint:arch",
+    "started": "2026-10-07T11:27:04.1618887Z",
+    "ended": "2026-10-07T11:27:14.3696183Z",
+    "exitCode": 0,
+    "status": "pass"
+  },
+  {
+    "name": "scoped-prettier",
+    "command": "pnpm exec prettier --check docs/operations/enterprise-ai-economics/observations/quality-attempt-1.json docs/operations/enterprise-ai-economics/observations/quality.json docs/operations/enterprise-ai-economics/observations/test-results-attempt-1.json docs/operations/enterprise-ai-economics/observations/test-results.json docs/operations/enterprise-ai-economics/observations/windows-observations-report.md src/application/enterprise/dtos/economic-evaluation.ts src/application/enterprise/dtos/observations.ts src/application/enterprise/observation-audit.ts src/application/enterprise/ports/measurement-parser.ts src/application/enterprise/ports/observation-repository.ts src/application/enterprise/ports/observation-unit-of-work.ts src/application/enterprise/ports/revenue-import-repository.ts src/application/enterprise/ports/revenue-parser.ts src/application/enterprise/use-cases/evaluate-economic-value.ts src/application/enterprise/use-cases/observations.ts src/domain/enterprise/actuals-comparison.ts src/domain/enterprise/billing-observation-adapter.ts src/domain/enterprise/economic-evaluation.ts src/domain/enterprise/observation-record.ts src/domain/enterprise/product-unit-economics.ts src/domain/enterprise/realized-value.ts src/domain/enterprise/revenue-dataset.ts src/domain/enterprise/review-condition.ts src/domain/enterprise/service-commercial-plan.ts src/infrastructure/db/repositories/enterprise-measurement-repository.ts src/infrastructure/db/repositories/enterprise-observation-repository.ts src/infrastructure/db/schema/enterprise-observations.ts src/infrastructure/enterprise/measurement-parser.ts src/infrastructure/enterprise/revenue-parser.ts src/infrastructure/http/routes/enterprise-observations-api.ts src/infrastructure/persistence/economic-evaluation-schema.ts src/infrastructure/persistence/enterprise-observation-schema.ts src/infrastructure/persistence/revenue-import-schema.ts test/integration/db/enterprise/observation-economic-evaluation.test.ts test/integration/db/enterprise/observation-revenue.test.ts test/integration/db/enterprise/observation-workflows.test.ts test/integration/http/enterprise-observations.test.ts test/support/enterprise-observations.ts test/unit/domain/enterprise/observation-billing.test.ts test/unit/domain/enterprise/observation-commercial-tiers.test.ts test/unit/domain/enterprise/observation-economics.test.ts test/unit/infrastructure/enterprise/economic-reader.test.ts test/unit/infrastructure/enterprise/observation-parser.test.ts",
+    "started": "2026-10-07T11:32:54.0140242Z",
+    "ended": "2026-10-07T11:32:55.7584385Z",
+    "exitCode": 0,
+    "status": "pass"
+  }
+]

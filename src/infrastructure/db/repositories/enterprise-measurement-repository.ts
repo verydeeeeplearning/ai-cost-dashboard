@@ -1,6 +1,11 @@
 import 'server-only'
 import { createHash } from 'node:crypto'
 import { sql } from 'drizzle-orm'
+import {
+  EnterpriseMeasurementParser,
+  MEASUREMENT_CSV_VERSION,
+  MEASUREMENT_JSON_VERSION,
+} from '@/infrastructure/enterprise/measurement-parser'
 import type {
   EnterpriseMeasurementRepository,
   MeasurementConfirmation,
@@ -28,7 +33,6 @@ import {
 } from '@/domain/enterprise/source-rights'
 import {
   enterpriseMeasurementRevisionHash,
-  enterpriseMeasurementSchema,
   measurementDatasetRevisionSchema,
   measurementImportSchema,
   measurementValidationHash,
@@ -184,18 +188,24 @@ export class DrizzleEnterpriseMeasurementRepository implements EnterpriseMeasure
       throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
     if (value.capture.storageLocation !== `measurement-import:${value.id}`)
       throw new PlatformError('INVALID_IMPORT')
-    if (value.parserVersion !== 'enterprise-measurement-json/1')
-      throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
-    if (value.capture.mimeType !== 'application/json' || value.capture.encoding !== 'utf-8')
+    const expectedMime =
+      value.parserVersion === MEASUREMENT_CSV_VERSION
+        ? 'text/csv'
+        : value.parserVersion === MEASUREMENT_JSON_VERSION
+          ? 'application/json'
+          : null
+    if (expectedMime === null) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+    if (value.capture.mimeType !== expectedMime || value.capture.encoding !== 'utf-8')
       throw new PlatformError('UNSUPPORTED_MEDIA_TYPE')
-    let rows: unknown
-    try {
-      rows = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(rawBytes))
-    } catch {
-      throw new PlatformError('INVALID_IMPORT')
-    }
-    const normalized = enterpriseMeasurementSchema.array().max(10000).safeParse(rows)
-    if (!normalized.success || canonicalJson(normalized.data) !== canonicalJson(value.records))
+    const normalized = new EnterpriseMeasurementParser().parse(
+      rawBytes,
+      value.measurementKind,
+      value.parserVersion,
+    )
+    if (
+      canonicalJson(normalized.records) !== canonicalJson(value.records) ||
+      canonicalJson(normalized.errors) !== canonicalJson(value.errors)
+    )
       throw new PlatformError('INVALID_IMPORT')
     const definition = await this.getOutcomeDefinition(value, value.definitionRevisionId)
     if (definition === null) throw new PlatformError('NOT_FOUND')
@@ -246,16 +256,20 @@ export class DrizzleEnterpriseMeasurementRepository implements EnterpriseMeasure
       enterpriseMeasurementRevisionHash(value.rights) !== value.rights.payloadHash
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
-    if (value.parserVersion !== 'enterprise-measurement-json/1')
-      throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
-    let rawRecords: unknown
+    let normalized: ReturnType<EnterpriseMeasurementParser['parse']>
     try {
-      rawRecords = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
+      normalized = new EnterpriseMeasurementParser().parse(
+        bytes,
+        value.measurementKind,
+        value.parserVersion,
+      )
     } catch {
       throw new PlatformError('INTEGRITY_VIOLATION')
     }
-    const normalized = enterpriseMeasurementSchema.array().max(10000).safeParse(rawRecords)
-    if (!normalized.success || canonicalJson(normalized.data) !== canonicalJson(value.records))
+    if (
+      canonicalJson(normalized.records) !== canonicalJson(value.records) ||
+      canonicalJson(normalized.errors) !== canonicalJson(value.errors)
+    )
       throw new PlatformError('INTEGRITY_VIOLATION')
     const definition = await this.getOutcomeDefinition(scope, value.definitionRevisionId)
     if (definition === null) throw new PlatformError('INTEGRITY_VIOLATION')
