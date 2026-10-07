@@ -8,7 +8,11 @@ import {
   type EnterpriseEvidenceContext,
 } from '@/domain/enterprise/evidence-source'
 import { enterpriseRevisionHash } from '../revision-hash'
-import type { EnterpriseEvidenceUnitOfWork } from '../ports/evidence-unit-of-work'
+import { evidenceCommand } from '../evidence-command'
+import type {
+  EnterpriseEvidenceWriteContext,
+  EnterpriseEvidenceUnitOfWork,
+} from '../ports/evidence-unit-of-work'
 
 export type ApplicabilityReviewInput = Pick<
   EnterpriseApplicabilityRevision,
@@ -34,8 +38,9 @@ export class RecordEnterpriseApplicability {
     actor: Actor,
     context: EnterpriseEvidenceContext,
     input: ApplicabilityReviewInput,
+    tx?: EnterpriseEvidenceWriteContext,
   ): Promise<EnterpriseApplicabilityRevision> {
-    return this.deps.uow.run(async (tx) => {
+    return evidenceCommand(this.deps, tx, async (tx) => {
       const current = await tx.evidenceAccess.requireEvidenceWrite(actor, context),
         now = this.deps.clock.now()
       const revision: EnterpriseApplicabilityRevision = {

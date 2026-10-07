@@ -172,7 +172,7 @@ export function resolveEnterpriseLineage(
     for (const dependency of node.dependencies) {
       assertHash(dependency.payloadHash, 'payloadHash')
       assertHash(dependency.applicabilityHash, 'applicabilityHash')
-      getNode(dependency.ref, dependency)
+
       if (dependency.relationship === 'derived_from') {
         if (
           dependency.ref.scope === 'organization' &&
@@ -183,6 +183,10 @@ export function resolveEnterpriseLineage(
             '다른 조직의 내부 감사 관계를 참조할 수 없습니다.',
           )
         }
+        assertEnterpriseEvidenceRef(
+          dependency.ref,
+          dependency.ref.scope === 'organization' ? dependency.ref : scope,
+        )
         auditRelations.push(
           Object.freeze({
             from: Object.freeze({ ...ref }),
@@ -196,6 +200,7 @@ export function resolveEnterpriseLineage(
       }
       if (dependency.relationship !== 'input')
         throw new InvalidInputError('relationship', '계보 관계가 유효하지 않습니다.')
+      getNode(dependency.ref, dependency)
       inputCount += 1
       syntheticDependency = visit(dependency.ref) || syntheticDependency
     }

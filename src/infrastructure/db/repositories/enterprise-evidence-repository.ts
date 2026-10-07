@@ -409,6 +409,25 @@ export class DrizzleEnterpriseEvidenceRepository implements EnterpriseEvidenceRe
     )
     return true
   }
+  async getSourceState(
+    context: EnterpriseEvidenceContext,
+    revisionId: string,
+  ): Promise<EnterpriseSourceStateRevision | null> {
+    const result = await this.get(
+      'enterprise_evidence_source_states',
+      context,
+      revisionId,
+      enterpriseSourceStateSchema,
+    )
+    if (result === null) return null
+    if (
+      !same(result.row.source_revision_id, result.value.sourceRevisionId) ||
+      result.row.state !== result.value.state ||
+      !nullable(result.row.replacement_revision_id, result.value.replacementRevisionId)
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    return result.value
+  }
   async saveSourceState(
     context: EnterpriseEvidenceContext,
     input: Parameters<EnterpriseEvidenceRepository['saveSourceState']>[1],

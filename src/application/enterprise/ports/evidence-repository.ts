@@ -57,6 +57,10 @@ export interface EnterpriseEvidenceRepository extends EnterpriseCurrentRightsRea
       readonly expectedGeneration: number
     },
   ): Promise<boolean>
+  getSourceState(
+    context: EnterpriseEvidenceContext,
+    revisionId: string,
+  ): Promise<EnterpriseSourceStateRevision | null>
   saveSourceState(
     context: EnterpriseEvidenceContext,
     input: {

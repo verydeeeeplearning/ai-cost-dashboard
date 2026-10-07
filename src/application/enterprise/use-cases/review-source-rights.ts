@@ -9,7 +9,11 @@ import {
   type EnterpriseSourceRightsRevision,
 } from '@/domain/enterprise/source-rights'
 import { enterpriseRevisionHash } from '../revision-hash'
-import type { EnterpriseEvidenceUnitOfWork } from '../ports/evidence-unit-of-work'
+import { evidenceCommand } from '../evidence-command'
+import type {
+  EnterpriseEvidenceWriteContext,
+  EnterpriseEvidenceUnitOfWork,
+} from '../ports/evidence-unit-of-work'
 
 export type EvidenceRightsReviewInput = Pick<
   EnterpriseSourceRightsRevision,
@@ -30,8 +34,9 @@ export class ReviewEnterpriseSourceRights {
     sourceRevisionId: string,
     input: EvidenceRightsReviewInput,
     expected: { revisionId: string | null; generation: number },
+    tx?: EnterpriseEvidenceWriteContext,
   ): Promise<EnterpriseSourceRightsRevision> {
-    return this.deps.uow.run(async (tx) => {
+    return evidenceCommand(this.deps, tx, async (tx) => {
       const current = await tx.evidenceAccess.requireEvidenceWrite(actor, context),
         source = await tx.evidence.getSourceRevision(context, sourceRevisionId),
         control = await tx.evidence.getSourceControl(context, sourceRevisionId)
