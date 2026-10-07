@@ -89,6 +89,7 @@ canonical 입력에는 계산에 영향을 주는 개정·정책·단위·Decima
 | `/resources`, `/resources/{id}/revisions`                             | GET/POST, POST | 공유 자원·용량·원천 비용·사용 개정                                   |
 | `/commercial-contracts`, `/commercial-contracts/{id}/revisions`       | GET/POST, POST | 권한 있는 계약 조회·개정                                             |
 | `/commercial-contracts/{id}/consumptions`                             | POST           | 사용량·약정 잔액·근거 개정                                           |
+| `/capital-plans`, `/capital-plans/{id}/revisions`                     | GET/POST, POST | 구매·임대·사용 기간·잔존 가치·현금/기간 원가 정책의 별도 계획 개정   |
 | `/portfolios`, `/portfolios/{id}/revisions`                           | GET/POST, POST | 제약·후보·사용자 조합 개정                                           |
 | `/portfolios/{id}/evaluations`                                        | POST           | 고정 조합의 합계·제약·중복 검사                                      |
 | `/portfolio-evaluations/{id}`                                         | GET            | 고정 평가·제한 상태                                                  |
@@ -112,6 +113,10 @@ canonical 입력에는 계산에 영향을 주는 개정·정책·단위·Decima
 과거 실행에서 이동한 화면은 해당 실행이 참조한 revisionId를 사용합니다. 최신 head가 달라졌으면 최신 보기 링크를 별도로 제공하고 조용히 교체하지 않습니다. 목록·상세·개정 조회 모두 현재 조직·자료 권한을 검사하며 원문 공개 범위와 해시 불변성을 동시에 유지합니다. 부모에 속하지 않는 revisionId는 거부합니다.
 
 매출 배치의 `/revenue-imports/{id}` GET은 미리보기·진단·처리 상태를, `/confirm` POST는 기대 generation을 검사한 확정을, `/replace` POST는 새 배치와의 명시적 대체를 제공합니다. 이 하위 경로도 조직 Enterprise 접두사를 사용하며 측정 배치와 같은 불변·멱등·권한 규칙을 적용합니다.
+
+자본 계획의 `/capital-plans/{id}` GET과 `/capital-plans/{id}/revisions/{revisionId}` GET은 현재 계획 또는 지정한 고정 개정을 반환합니다. 가정 계획은 enterprise 권한, 실제 계약·내부 원가 참조는 해당 자료의 읽기 권한을 추가로 검사합니다. 자본 계획 작성은 계약 체결이나 법정 회계 처리의 확정이 아닙니다.
+
+S10의 공통 수입 화면도 자료군별 기존 경로를 유지합니다. 청구는 `/api/organizations/{id}/billing/imports`와 `/api/billing/imports/{id}/confirm`, 결과·공수·장애 측정은 TC의 `/api/organizations/{id}/measurement-imports`와 `/api/measurement-imports/{id}/confirm`, 매출은 위 Enterprise revenue-imports 경로입니다. 앞의 `/api/` 전체 경로에 Enterprise 접두사를 중복 적용하지 않습니다. 같은 폼을 사용한다는 이유로 모든 자료를 범용 `/imports` API나 청구 행에 넣지 않습니다.
 
 쓰기 요청은 `Idempotency-Key`와 `expectedRevisionId` 또는 `expectedGeneration`을 받습니다. 초기 생성은 기대 head가 없음을 명시합니다. 잘못된 추가 필드를 무시하지 않고 거부합니다. 평가 요청 예시는 아래와 같습니다. ID 문자열은 읽기용 자리표시자이며 실제 요청은 UUID를 검사합니다.
 
