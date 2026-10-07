@@ -20,7 +20,9 @@ import {
   serviceWorkloadBindingSchema,
   serviceWorkloadBindingRevisionSchema,
 } from '@/infrastructure/persistence/business-service-schema'
-import { scenarioInputSchema } from '@/infrastructure/persistence/scenario-schema'
+import { assertWorkloadSplitMatches } from '@/domain/enterprise/workload-mapping'
+import { DrizzleWorkloadSplitPolicyRepository } from './workload-split-policy-repository'
+import { fixedWorkloadScenarioInput } from './workload-mapping-support'
 import type { PlatformDatabase } from './platform-database'
 import { DrizzleEnterpriseMeasurementRepository } from './enterprise-measurement-repository'
 
@@ -242,11 +244,8 @@ export class DrizzleBusinessServiceRepository implements BusinessServiceReposito
       where r.id=${value.scenarioRevisionId} and r.organization_id=${value.organizationId} and s.project_id=${value.projectId}`)
     const row = result.rows[0]
     if (row === undefined) throw new PlatformError('NOT_FOUND')
-    const input = scenarioInputSchema.safeParse(row.input)
-    if (
-      !input.success ||
-      !input.data.workloads.some((workload) => workload.workloadId === value.templateWorkloadId)
-    )
+    const input = fixedWorkloadScenarioInput(row.input, row.input_hash)
+    if (!input.workloads.some((workload) => workload.workloadId === value.templateWorkloadId))
       throw new PlatformError('VALIDATION_FAILED')
     await this.database.execute(
       sql`insert into project_workloads (id,organization_id,project_id,data_mode) values (${value.projectWorkloadId},${value.organizationId},${value.projectId},${value.dataMode}) on conflict (id) do nothing`,
@@ -286,11 +285,14 @@ export class DrizzleBusinessServiceRepository implements BusinessServiceReposito
     scenarioRevisionId: string,
   ): Promise<ExistingProjectWorkload | null> {
     const result = await this.database
-      .execute(sql`select m.*,r.input_hash from project_workload_mappings m join scenario_revisions r on r.organization_id=m.organization_id and r.id=m.scenario_revision_id
+      .execute(sql`select m.*,r.input,r.input_hash from project_workload_mappings m join scenario_revisions r on r.organization_id=m.organization_id and r.id=m.scenario_revision_id
       where m.organization_id=${scope.organizationId} and m.data_mode=${scope.dataMode} and m.project_workload_id=${projectWorkloadId} and m.scenario_revision_id=${scenarioRevisionId}`)
     const row = result.rows[0]
     if (row === undefined) return null
     if (row.source_input_hash !== row.input_hash) throw new PlatformError('INTEGRITY_VIOLATION')
+    const input = fixedWorkloadScenarioInput(row.input, row.input_hash)
+    if (!input.workloads.some((w) => w.workloadId === row.template_workload_id))
+      throw new PlatformError('INTEGRITY_VIOLATION')
     return existingProjectWorkloadSchema.parse({
       organizationId: row.organization_id,
       dataMode: row.data_mode,
@@ -356,11 +358,15 @@ export class DrizzleBusinessServiceRepository implements BusinessServiceReposito
     assertServiceWorkloadBindingRevision(revision, source)
     if (computeServiceWorkloadBindingHash(revision) !== revision.payloadHash)
       throw new PlatformError('INTEGRITY_VIOLATION')
-    if (revision.splitPolicyRevisionId !== null)
-      throw new PlatformError(
-        'UNSUPPORTED_SCHEMA_VERSION',
-        '분할 정책 개정의 검증 저장소가 준비되지 않았습니다.',
-      )
+    if (revision.splitPolicyRevisionId !== null) {
+      const policy = await new DrizzleWorkloadSplitPolicyRepository(
+        this.database,
+        false,
+        this,
+      ).getRevision(scope, revision.splitPolicyRevisionId)
+      if (policy === null) throw new PlatformError('NOT_FOUND')
+      assertWorkloadSplitMatches(policy, revision, source)
+    }
     for (const allocation of revision.allocations) {
       const service = await this.getRevision(scope, allocation.serviceRevisionId)
       if (service === null || !sameId(service.entityId, allocation.serviceId))
@@ -404,6 +410,19 @@ export class DrizzleBusinessServiceRepository implements BusinessServiceReposito
       assertServiceWorkloadBindingRevision(revision, source)
     } catch {
       throw new PlatformError('INTEGRITY_VIOLATION')
+    }
+    if (revision.splitPolicyRevisionId !== null) {
+      const policy = await new DrizzleWorkloadSplitPolicyRepository(
+        this.database,
+        false,
+        this,
+      ).getRevision(scope, revision.splitPolicyRevisionId)
+      if (policy === null) throw new PlatformError('INTEGRITY_VIOLATION')
+      try {
+        assertWorkloadSplitMatches(policy, revision, source)
+      } catch {
+        throw new PlatformError('INTEGRITY_VIOLATION')
+      }
     }
     const allocations = await this.database.execute(
       sql`select organization_id,data_mode,service_id,service_revision_id,quantity,share from service_workload_allocations where binding_revision_id=${revision.id} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode} order by service_id`,
