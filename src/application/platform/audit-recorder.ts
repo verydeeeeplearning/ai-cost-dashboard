@@ -1,7 +1,12 @@
 import { PlatformError } from './platform-errors'
 import type { RequestContext } from './request-context'
 import type { AuditLog, NewAuditEvent } from './ports/audit-log'
-import { AUDIT_ACTION_SPECS, type AuditAction } from '@/domain/platform/audit/audit-action'
+import {
+  AUDIT_ACTION_SPECS,
+  isValidEnterpriseAuditDetails,
+  isValidEnterpriseAuditReferences,
+  type AuditAction,
+} from '@/domain/platform/audit/audit-action'
 
 export interface AuditRecordInput {
   readonly organizationId: string | null
@@ -10,6 +15,7 @@ export interface AuditRecordInput {
   readonly details: NewAuditEvent['details']
   readonly beforeRevisionId?: string | null
   readonly afterRevisionId?: string | null
+  /** 전사 감사는 서버 사유 코드만 기록합니다. 결정의 자연어 사유는 별도 권한을 가진 결정 객체에 저장합니다. */
   readonly reason?: string | null
 }
 
@@ -25,6 +31,13 @@ export async function recordAuditEvent(
     throw new PlatformError('UNAUTHENTICATED')
   }
   const specification = AUDIT_ACTION_SPECS[input.action]
+  if (
+    specification === undefined ||
+    !isValidEnterpriseAuditDetails(input.action, input.details) ||
+    !isValidEnterpriseAuditReferences(input.action, input)
+  ) {
+    throw new PlatformError('VALIDATION_FAILED', '감사 기록의 details 항목이 올바르지 않습니다.')
+  }
   const actualKeys = Object.keys(input.details).sort()
   const expectedKeys = [...specification.details].sort()
   if (

@@ -29,6 +29,17 @@ export const ORGANIZATION_ROLE_DESCRIPTIONS = {
 } as const
 
 export const AUDIT_ACTION_LABELS = {
+  'enterprise.service.created': '전사 업무 생성',
+  'enterprise.service.revised': '전사 업무 개정',
+  'enterprise.decision_evaluated': '안건 평가 저장',
+  'enterprise.decision_recorded': '안건 선택 기록',
+  'enterprise.portfolio_authorized': '투자 한도 승인',
+  'enterprise.portfolio_budget_linked': '투자 한도와 프로젝트 예산 연결',
+  'enterprise.revenue_import_previewed': '매출 수입 미리보기',
+  'enterprise.revenue_import_confirmed': '매출 자료 확정',
+  'enterprise.revenue_import_replaced': '매출 자료 대체',
+  'enterprise.evaluation_exported': '고정 평가 내보내기',
+  'enterprise.contract_consumption_revised': '계약 사용량 개정',
   'organization.created': '조직 생성',
   'organization.renamed': '조직 이름 변경',
   'invitation.created': '초대 생성',

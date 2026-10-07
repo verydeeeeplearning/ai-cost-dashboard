@@ -67,6 +67,17 @@ const expected: Readonly<Record<string, readonly [number, boolean]>> = {
   IDENTITY_PROVIDER_UNAVAILABLE: [503, true],
   INGESTION_RUN_IN_PROGRESS: [409, true],
   INGESTION_NOT_RESUMABLE: [409, false],
+  SERVICE_BINDING_AMBIGUOUS: [422, false],
+  DATA_MODE_MISMATCH: [422, false],
+  COMPARISON_SCOPE_MISMATCH: [422, false],
+  SOURCE_EVENT_DOUBLE_COUNT: [422, false],
+  RESOURCE_UNIT_MISMATCH: [422, false],
+  CONTRACT_TERMS_INCOMPLETE: [422, false],
+  DEPENDENCY_CYCLE: [422, false],
+  PORTFOLIO_CONSTRAINT_VIOLATED: [422, false],
+  STALE_REVISION: [409, false],
+  FINGERPRINT_CHANGED: [409, false],
+  EVIDENCE_ACCESS_REVOKED: [403, false],
 }
 
 describe('플랫폼 오류 코드', () => {

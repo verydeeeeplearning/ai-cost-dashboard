@@ -18,6 +18,99 @@ const context: RequestContext = {
 }
 
 describe('감사 기록 작성', () => {
+  it.each([
+    { targetId: '민감한 계약 원문' },
+    { afterRevisionId: '5000000' },
+    { afterRevisionId: null },
+    { reason: '민감한 계약 원문' },
+  ])('전사 감사의 대상·개정·사유에 임의 본문을 기록하지 않는다: %j', async (change) => {
+    const events: NewAuditEvent[] = []
+    await expect(
+      recordAuditEvent(
+        context,
+        {
+          organizationId: 'org-1',
+          action: 'enterprise.service.created',
+          targetId: '11111111-1111-4111-8111-111111111111',
+          afterRevisionId: '22222222-2222-4222-8222-222222222222',
+          details: {
+            revisionId: '22222222-2222-4222-8222-222222222222',
+            generation: 1,
+            dataMode: 'customer',
+          },
+          ...change,
+        },
+        {
+          append: async (event) => {
+            events.push(event)
+          },
+        },
+      ),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+    expect(events).toEqual([])
+  })
+
+  it('전사 감사에는 서버가 생성한 ID·상태·개정만 기록한다', async () => {
+    const events: NewAuditEvent[] = []
+    await recordAuditEvent(
+      context,
+      {
+        organizationId: 'org-1',
+        action: 'enterprise.service.created',
+        targetId: '11111111-1111-4111-8111-111111111111',
+        afterRevisionId: '22222222-2222-4222-8222-222222222222',
+        details: {
+          revisionId: '22222222-2222-4222-8222-222222222222',
+          generation: 1,
+          dataMode: 'customer',
+        },
+      },
+      {
+        append: async (event) => {
+          events.push(event)
+        },
+      },
+    )
+    expect(events).toHaveLength(1)
+  })
+
+  it.each([
+    { revisionId: { privateAmount: '5000000' }, generation: 1, dataMode: 'customer' },
+    { revisionId: '5000000', generation: 1, dataMode: 'customer' },
+    {
+      revisionId: '22222222-2222-4222-8222-222222222222',
+      generation: '5000000',
+      dataMode: 'customer',
+    },
+    { revisionId: '22222222-2222-4222-8222-222222222222', generation: 1, dataMode: 'private note' },
+    {
+      revisionId: '22222222-2222-4222-8222-222222222222',
+      generation: 1,
+      dataMode: 'customer',
+      amount: '5000000',
+    },
+  ])('허용된 감사 키에도 임의 객체·금액·본문을 기록하지 않는다: %j', async (details) => {
+    const events: NewAuditEvent[] = []
+    await expect(
+      recordAuditEvent(
+        context,
+        {
+          organizationId: 'org-1',
+          action: 'enterprise.service.created',
+          targetId: '11111111-1111-4111-8111-111111111111',
+          afterRevisionId: '22222222-2222-4222-8222-222222222222',
+          details: details as unknown as NewAuditEvent['details'],
+        },
+        {
+          append: async (event) => {
+            events.push(event)
+          },
+        },
+      ),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+    expect(events).toEqual([])
+  })
+
   it('행위자, 요청 ID, 시각을 채운다', async () => {
     const events: NewAuditEvent[] = []
     await recordAuditEvent(

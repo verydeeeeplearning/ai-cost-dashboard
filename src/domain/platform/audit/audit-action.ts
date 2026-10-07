@@ -14,6 +14,66 @@ const spec = (
 
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'enterprise.service.created': spec(
+    'enterprise_service',
+    ['revisionId', 'generation', 'dataMode'],
+    false,
+    true,
+  ),
+  'enterprise.service.revised': spec('enterprise_service', ['fields', 'generation'], true, true),
+  'enterprise.decision_evaluated': spec('decision_evaluation', [
+    'runId',
+    'inputHash',
+    'resultHash',
+    'schemaVersion',
+    'restrictionCodes',
+  ]),
+  'enterprise.decision_recorded': spec('decision_record', [
+    'evaluationRunId',
+    'alternativeId',
+    'recordId',
+  ]),
+  'enterprise.portfolio_authorized': spec('portfolio_authorization', [
+    'evaluationRunId',
+    'authorizationId',
+    'fingerprint',
+  ]),
+  'enterprise.portfolio_budget_linked': spec('portfolio_budget_link', [
+    'authorizationId',
+    'baselineId',
+    'linkId',
+    'periodMappingRevisionId',
+  ]),
+  'enterprise.revenue_import_previewed': spec('revenue_import', [
+    'importId',
+    'rows',
+    'errors',
+    'sourceHash',
+  ]),
+  'enterprise.revenue_import_confirmed': spec(
+    'revenue_import',
+    ['importId', 'datasetRevisionId', 'validationHash', 'generation'],
+    false,
+    true,
+  ),
+  'enterprise.revenue_import_replaced': spec(
+    'revenue_import',
+    ['previousDatasetRevisionId', 'datasetRevisionId', 'generation'],
+    true,
+    true,
+  ),
+  'enterprise.evaluation_exported': spec('enterprise_evaluation', [
+    'runId',
+    'format',
+    'projectionPolicyVersion',
+    'fingerprint',
+  ]),
+  'enterprise.contract_consumption_revised': spec(
+    'contract_consumption',
+    ['contractRevisionId', 'consumptionRevisionId', 'generation'],
+    true,
+    true,
+  ),
   'model_performance.mapping_approved': spec('model_alias', [
     'sourceId',
     'candidateId',
@@ -145,3 +205,143 @@ export type AuditAction = keyof typeof AUDIT_ACTION_SPECS
 export const AUDIT_ACTIONS: readonly AuditAction[] = Object.freeze(
   Object.keys(AUDIT_ACTION_SPECS) as AuditAction[],
 )
+
+const uuid = (value: unknown): boolean =>
+  typeof value === 'string' &&
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value)
+const hash = (value: unknown): boolean => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value)
+const count = (value: unknown): boolean =>
+  typeof value === 'number' && Number.isSafeInteger(value) && value >= 0
+const generation = (value: unknown): boolean => count(value) && (value as number) >= 1
+const token = (value: unknown): boolean =>
+  typeof value === 'string' && /^[A-Za-z][A-Za-z0-9._:-]{0,79}$/.test(value)
+const fields = (value: unknown): boolean =>
+  Array.isArray(value) &&
+  value.length <= 100 &&
+  value.every(
+    (item) =>
+      typeof item === 'string' &&
+      [
+        'name',
+        'purpose',
+        'ownerRole',
+        'consumerScope',
+        'organizationalUnitId',
+        'effectivePeriod',
+        'ownerRoleId',
+        'projectWorkloadRevisionIds',
+        'operatingModelRevisionId',
+        'outcomeDefinitionRevisionId',
+        'serviceWorkloadBindingRevisionIds',
+        'commercialPlanRevisionId',
+        'evidenceRefs',
+      ].includes(item),
+  )
+const codes = (value: unknown): boolean =>
+  Array.isArray(value) &&
+  value.length <= 100 &&
+  value.every((item) => typeof item === 'string' && /^[A-Z][A-Z0-9_]{0,79}$/.test(item))
+
+const ENTERPRISE_AUDIT_DETAILS = {
+  'enterprise.service.created': {
+    revisionId: uuid,
+    generation,
+    dataMode: (value: unknown) => value === 'demo' || value === 'customer',
+  },
+  'enterprise.service.revised': { fields, generation },
+  'enterprise.decision_evaluated': {
+    runId: uuid,
+    inputHash: hash,
+    resultHash: hash,
+    schemaVersion: generation,
+    restrictionCodes: codes,
+  },
+  'enterprise.decision_recorded': { evaluationRunId: uuid, alternativeId: uuid, recordId: uuid },
+  'enterprise.portfolio_authorized': {
+    evaluationRunId: uuid,
+    authorizationId: uuid,
+    fingerprint: hash,
+  },
+  'enterprise.portfolio_budget_linked': {
+    authorizationId: uuid,
+    baselineId: uuid,
+    linkId: uuid,
+    periodMappingRevisionId: uuid,
+  },
+  'enterprise.revenue_import_previewed': {
+    importId: uuid,
+    rows: count,
+    errors: count,
+    sourceHash: hash,
+  },
+  'enterprise.revenue_import_confirmed': {
+    importId: uuid,
+    datasetRevisionId: uuid,
+    validationHash: hash,
+    generation,
+  },
+  'enterprise.revenue_import_replaced': {
+    previousDatasetRevisionId: uuid,
+    datasetRevisionId: uuid,
+    generation,
+  },
+  'enterprise.evaluation_exported': {
+    runId: uuid,
+    format: (value: unknown) => ['json', 'csv', 'pdf'].includes(value as string),
+    projectionPolicyVersion: token,
+    fingerprint: hash,
+  },
+  'enterprise.contract_consumption_revised': {
+    contractRevisionId: uuid,
+    consumptionRevisionId: uuid,
+    generation,
+  },
+} as const satisfies Readonly<
+  Record<
+    Extract<AuditAction, `enterprise.${string}`>,
+    Readonly<Record<string, (value: unknown) => boolean>>
+  >
+>
+
+/** 전사 감사 대상과 개정은 UUID이며 사유는 본문 대신 서버가 정한 코드입니다. */
+export function isValidEnterpriseAuditReferences(
+  action: AuditAction,
+  input: {
+    readonly targetId: string
+    readonly beforeRevisionId?: string | null
+    readonly afterRevisionId?: string | null
+    readonly reason?: string | null
+  },
+): boolean {
+  if (!action.startsWith('enterprise.')) return true
+  const specification = AUDIT_ACTION_SPECS[action]
+  const before = input.beforeRevisionId ?? null
+  const after = input.afterRevisionId ?? null
+  return (
+    uuid(input.targetId) &&
+    (specification.beforeRevision ? uuid(before) : before === null || uuid(before)) &&
+    (specification.afterRevision ? uuid(after) : after === null || uuid(after)) &&
+    (input.reason === undefined ||
+      input.reason === null ||
+      (typeof input.reason === 'string' && /^[A-Z][A-Z0-9_]{0,79}$/.test(input.reason)))
+  )
+}
+
+/** 전사 감사의 서버 생성 ID·수치·열거형만 허용하며 객체와 임의 원문을 거부합니다. */
+export function isValidEnterpriseAuditDetails(action: AuditAction, details: unknown): boolean {
+  if (!action.startsWith('enterprise.')) return true
+  const validators = ENTERPRISE_AUDIT_DETAILS[action as keyof typeof ENTERPRISE_AUDIT_DETAILS]
+  if (
+    validators === undefined ||
+    details === null ||
+    typeof details !== 'object' ||
+    Array.isArray(details)
+  )
+    return false
+  const entries = Object.entries(validators)
+  const record = details as Readonly<Record<string, unknown>>
+  return (
+    Object.keys(record).length === entries.length &&
+    entries.every(([key, validate]) => Object.hasOwn(record, key) && validate(record[key]))
+  )
+}

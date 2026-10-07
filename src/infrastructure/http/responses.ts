@@ -8,6 +8,61 @@ export const ERROR_RESPONSES: Readonly<
     { readonly status: number; readonly retryable: boolean; readonly message: string }
   >
 > = Object.freeze({
+  SERVICE_BINDING_AMBIGUOUS: {
+    status: 422,
+    retryable: false,
+    message: '업무 대응 범위가 중복됩니다. 기간이나 명시적 분할을 확인합니다.',
+  },
+  DATA_MODE_MISMATCH: {
+    status: 422,
+    retryable: false,
+    message: '다른 자료 모드의 내부 개정을 참조할 수 없습니다.',
+  },
+  COMPARISON_SCOPE_MISMATCH: {
+    status: 422,
+    retryable: false,
+    message: '비교할 업무·기간·품질·단위의 범위를 확인해야 합니다.',
+  },
+  SOURCE_EVENT_DOUBLE_COUNT: {
+    status: 422,
+    retryable: false,
+    message: '같은 원천 비용이나 편익이 중복 반영되었습니다.',
+  },
+  RESOURCE_UNIT_MISMATCH: {
+    status: 422,
+    retryable: false,
+    message: '공유 자원의 수요·용량 단위와 기간이 일치하지 않습니다.',
+  },
+  CONTRACT_TERMS_INCOMPLETE: {
+    status: 422,
+    retryable: false,
+    message: '의무 계산에 필요한 계약 조건을 확인해야 합니다.',
+  },
+  DEPENDENCY_CYCLE: {
+    status: 422,
+    retryable: false,
+    message: '실행 또는 투자 선행 관계에 순환 참조가 있습니다.',
+  },
+  PORTFOLIO_CONSTRAINT_VIOLATED: {
+    status: 422,
+    retryable: false,
+    message: '선택 조합이 기간별 투자 제약을 초과합니다.',
+  },
+  STALE_REVISION: {
+    status: 409,
+    retryable: false,
+    message: '다른 사용자가 현재 개정을 변경했습니다. 새 상태를 확인합니다.',
+  },
+  FINGERPRINT_CHANGED: {
+    status: 409,
+    retryable: false,
+    message: '화면에서 확인한 실행과 요청 대상이 다릅니다. 고정 실행을 다시 선택합니다.',
+  },
+  EVIDENCE_ACCESS_REVOKED: {
+    status: 403,
+    retryable: false,
+    message: '참조 자료를 현재 이용할 수 없습니다. 허용된 범위를 다시 확인합니다.',
+  },
   MALFORMED_REQUEST: {
     status: 400,
     retryable: false,

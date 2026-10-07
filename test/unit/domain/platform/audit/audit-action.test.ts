@@ -2,6 +2,47 @@ import { describe, expect, it } from 'vitest'
 import { AUDIT_ACTION_SPECS } from '@/domain/platform/audit/audit-action'
 
 const expected: Readonly<Record<string, { target: string; details: readonly string[] }>> = {
+  'enterprise.service.created': {
+    target: 'enterprise_service',
+    details: ['revisionId', 'generation', 'dataMode'],
+  },
+  'enterprise.service.revised': { target: 'enterprise_service', details: ['fields', 'generation'] },
+  'enterprise.decision_evaluated': {
+    target: 'decision_evaluation',
+    details: ['runId', 'inputHash', 'resultHash', 'schemaVersion', 'restrictionCodes'],
+  },
+  'enterprise.decision_recorded': {
+    target: 'decision_record',
+    details: ['evaluationRunId', 'alternativeId', 'recordId'],
+  },
+  'enterprise.portfolio_authorized': {
+    target: 'portfolio_authorization',
+    details: ['evaluationRunId', 'authorizationId', 'fingerprint'],
+  },
+  'enterprise.portfolio_budget_linked': {
+    target: 'portfolio_budget_link',
+    details: ['authorizationId', 'baselineId', 'linkId', 'periodMappingRevisionId'],
+  },
+  'enterprise.revenue_import_previewed': {
+    target: 'revenue_import',
+    details: ['importId', 'rows', 'errors', 'sourceHash'],
+  },
+  'enterprise.revenue_import_confirmed': {
+    target: 'revenue_import',
+    details: ['importId', 'datasetRevisionId', 'validationHash', 'generation'],
+  },
+  'enterprise.revenue_import_replaced': {
+    target: 'revenue_import',
+    details: ['previousDatasetRevisionId', 'datasetRevisionId', 'generation'],
+  },
+  'enterprise.evaluation_exported': {
+    target: 'enterprise_evaluation',
+    details: ['runId', 'format', 'projectionPolicyVersion', 'fingerprint'],
+  },
+  'enterprise.contract_consumption_revised': {
+    target: 'contract_consumption',
+    details: ['contractRevisionId', 'consumptionRevisionId', 'generation'],
+  },
   'model_performance.mapping_approved': {
     target: 'model_alias',
     details: ['sourceId', 'candidateId', 'modelRevisionId', 'previousAliasId'],
@@ -137,6 +178,11 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
 }
 
 const revisions: Readonly<Record<string, readonly [boolean, boolean]>> = {
+  'enterprise.service.created': [false, true],
+  'enterprise.service.revised': [true, true],
+  'enterprise.revenue_import_confirmed': [false, true],
+  'enterprise.revenue_import_replaced': [true, true],
+  'enterprise.contract_consumption_revised': [true, true],
   'scenario.created': [false, true],
   'scenario.forked': [true, true],
   'scenario.archived': [true, false],
