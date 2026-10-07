@@ -1,11 +1,11 @@
 {
-  "updatedUtc": "2026-10-07T21:14:33.917036+00:00",
-  "head": "9db83483564074ad9eef7c7ed452693f62e8003f",
+  "updatedUtc": "2026-10-07T21:33:05.193109+00:00",
+  "head": "5979653a1efaa182f590f62e62d47967664fc749",
   "lastCompletedCommand": {
-    "exit": 0,
-    "endUtc": "2026-10-07T21:11:42.5651187Z",
-    "command": "pnpm typecheck",
-    "startUtc": "2026-10-07T21:11:27.2736483Z"
+    "endUtc": "2026-10-07T21:30:39.5546405Z",
+    "command": "NEXT_DIST_DIR=.next/p01-stored-integration pnpm build",
+    "startUtc": "2026-10-07T21:29:32.1758032Z",
+    "exit": 0
   },
   "wholeTests": {
     "filesPassed": 664,
@@ -18,7 +18,7 @@
     "infrastructureBranches": 12,
     "domainPass": true
   },
-  "activeWork": "Current decision9+4 PASS; full type/lint/arch PASS; preparing common delivery commit and P01 canonical stored-report proof",
+  "activeWork": "PF-Q4/P01 7 PASS, type/lint/arch/static/build PASS; finalizing raw artifacts/current decision delivery; whole goal remains",
   "sourceThreadSendingToolExposed": false,
   "customerIntegration": "deferred",
   "coverageRepeated": false,
@@ -58,5 +58,6 @@
     "allowed": "own reviews client/panel/P01/S09 browser/helper factory wiring",
     "contract": "reviews-common-integration/README.md",
     "binaryTransport": "enterprise-ui-server.ts response.text must forward original arrayBuffer bytes for PDF; root has not edited UI helper"
-  }
+  },
+  "currentDecisionDelivery": "5979653a1efaa182f590f62e62d47967664fc749"
 }

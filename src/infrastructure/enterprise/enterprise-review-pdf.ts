@@ -66,6 +66,7 @@ function reviewSummary(report: EnterpriseReviewReport): readonly (readonly [stri
             ? '제약 위반'
             : '미확인',
       ],
+      ['품질·기술', '품질·기술 실측 미확인 · 계획 판단은 고정 문서의 제약을 확인하세요.'],
       ['승인·실행', '고정 검토와 선택·승인·지급·구매 실행은 별도 기록입니다.'],
     ]
   }
@@ -131,7 +132,7 @@ export function enterpriseReviewPdfHtml(report: EnterpriseReviewReport): string 
     values
       .map(([name, value]) => `<dt>${escapeHtml(name)}</dt><dd>${escapeHtml(value)}</dd>`)
       .join('')
-  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'"><title>${escapeHtml(report.name)}</title><style>@page{size:A4;margin:15mm}body{font:13px 'Malgun Gothic','Arial',sans-serif;color:#15212a}h1{font-size:22px}dt{font-weight:bold;margin-top:8px}dd{margin-left:0;overflow-wrap:anywhere}pre{font:11px 'Malgun Gothic',monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}h2{break-after:avoid}p{line-height:1.6}</style></head><body><main><h1>${escapeHtml(report.name)}</h1><p>당시 고정 입력과 현재 허용된 자료만 표시합니다. 합성 시연을 실제 계약·지급·실현 성과로 표시하지 않습니다.</p><h2>검토 결과</h2><dl>${fields(reviewSummary(report))}</dl><h2>고정 기준</h2><dl>${fields(entries)}</dl><h2>고정 문서·출처·가정</h2><pre>${escapeHtml(JSON.stringify(report.document ?? { restrictions: report.restrictions, maskedFields: report.outputPolicy.maskedFields }, null, 2))}</pre><h2>검토 위치</h2><pre>${escapeHtml(JSON.stringify(report.returnPosition, null, 2))}</pre></main></body></html>`
+  return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'"><title>${escapeHtml(report.name)}</title><style>@page{size:A4;margin:15mm}body{font:13px 'Malgun Gothic','Arial',sans-serif;color:#15212a}h1{font-size:22px}dt{font-weight:bold;margin-top:8px}dd{margin-left:0;overflow-wrap:anywhere}pre{font:11px 'Malgun Gothic',monospace;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}h2{break-after:avoid}p{line-height:1.6}</style></head><body><main><h1>${escapeHtml(report.name)}</h1><p>당시 고정 입력과 현재 허용된 자료만 표시합니다. 합성 시연을 실제 계약·지급·실현 성과로 표시하지 않습니다.</p><h2>검토 결과</h2><dl>${fields(reviewSummary(report))}</dl><h2>고정 기준</h2><dl>${fields(entries)}</dl><h2>연결한 고정 입력</h2><pre>${escapeHtml(JSON.stringify(report.engineRefs, null, 2))}</pre><h2>고정 문서·출처·가정</h2><pre>${escapeHtml(JSON.stringify(report.document ?? { restrictions: report.restrictions, maskedFields: report.outputPolicy.maskedFields }, null, 2))}</pre><h2>검토 위치</h2><pre>${escapeHtml(JSON.stringify(report.returnPosition, null, 2))}</pre></main></body></html>`
 }
 
 /** 기존 로컬 Chromium에서 A4 bytes를 만든다. 외부 요청·스크립트는 실행하지 않는다. */

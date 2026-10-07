@@ -1,0 +1,100 @@
+{
+  "baseHead": "5979653",
+  "scope": "synthetic demo; actual formal migrations/production UoW/HTTP freeze/Chromium PDF",
+  "passed": 7,
+  "commands": [
+    {
+      "metadata": "rendering-red-command.json",
+      "startUtc": "2026-10-07T21:23:41.6363937Z",
+      "endUtc": "2026-10-07T21:24:04.1201107Z",
+      "command": "vitest PF-Q4 product rendering RED",
+      "exit": 1
+    },
+    {
+      "metadata": "green-command.json",
+      "endUtc": "2026-10-07T21:26:35.5418942Z",
+      "exit": 0,
+      "command": "vitest actual PF-Q4 stored P01 and four-format PDF/rights regression",
+      "startUtc": "2026-10-07T21:25:57.2796722Z"
+    },
+    {
+      "metadata": "typecheck-command.json",
+      "startUtc": "2026-10-07T21:26:51.4382239Z",
+      "endUtc": "2026-10-07T21:27:03.7414289Z",
+      "command": "pnpm typecheck",
+      "exit": 0
+    },
+    {
+      "metadata": "lint-command.json",
+      "exit": 0,
+      "startUtc": "2026-10-07T21:26:49.7994349Z",
+      "command": "eslint PF-Q4/PDF three files max-warnings0",
+      "endUtc": "2026-10-07T21:26:56.6487858Z"
+    },
+    {
+      "metadata": "architecture-command.json",
+      "startUtc": "2026-10-07T21:29:35.2101565Z",
+      "endUtc": "2026-10-07T21:29:53.6197341Z",
+      "exit": 0,
+      "command": "pnpm lint:arch"
+    },
+    {
+      "metadata": "static-command.json",
+      "endUtc": "2026-10-07T21:29:58.9060421Z",
+      "exit": 0,
+      "command": "pnpm check:static"
+    },
+    {
+      "metadata": "build-command.json",
+      "endUtc": "2026-10-07T21:30:39.5546405Z",
+      "command": "NEXT_DIST_DIR=.next/p01-stored-integration pnpm build",
+      "startUtc": "2026-10-07T21:29:32.1758032Z",
+      "exit": 0
+    },
+    {
+      "metadata": "whole-format-command.json",
+      "startUtc": "2026-10-07T21:36:41.2119947Z",
+      "endUtc": "2026-10-07T21:37:29.7000874Z",
+      "command": "pnpm format:check",
+      "exit": 0
+    }
+  ],
+  "nativeLocalEvidence": [
+    {
+      "localPath": ".data/pf-q4-verification/red.log",
+      "bytes": 4231,
+      "sha256": "f304f5560bf11ad99a196eb9a3d8f44ca867fe1dfed5fa921d1fff24b94a69ca"
+    },
+    {
+      "localPath": ".data/pf-q4-verification/product-red.log",
+      "bytes": 1724,
+      "sha256": "1efcf781c5b7e233f54849ec240655080408fd9236e60aa39b8e3fa1aa828fe6"
+    },
+    {
+      "localPath": ".data/pf-q4-verification/rendering-red.log",
+      "bytes": 9013,
+      "sha256": "4a9f12c5551d40fd6a77b4a5c42b0ae83faeb93d0dd83759576e1dc8dc4f15e6"
+    },
+    {
+      "localPath": ".data/pf-q4-verification/rendering-red-tests.json",
+      "bytes": 2199,
+      "sha256": "f584c44f2f1e61e20026c9102fa1ea126f1ad27fa4ba6369e34ca12852a78dfd"
+    },
+    {
+      "localPath": ".data/pf-q4-verification/green.log",
+      "bytes": 1547,
+      "sha256": "9a35e8966234accd7daa141de0dfacd1dd2409d0af5676ec52555aca90c296a6"
+    },
+    {
+      "localPath": ".data/pf-q4-verification/green-tests.json",
+      "bytes": 4265,
+      "sha256": "bca45932a365ee96838abbd6e4b9067781a9dc4b06f88b736ac731d7210d69eb"
+    },
+    {
+      "localPath": ".data/pf-q4-verification/build.log",
+      "bytes": 16950,
+      "sha256": "a81e597dcae0f22eae3123ff45278b8826bb10dcc618f3fcb0ec23c5e4779a21"
+    }
+  ],
+  "graft": "PASS parsed3/2217;2214cached"
+}

@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "mode": "synthetic demo + actual formal migrations/production UoW/Chromium PDF",
+  "sourceBase": "5979653",
+  "records": [
+    {
+      "label": "original",
+      "sourceDirectory": ".data/pf-q4-fixed-report/8945b1b2-d21e-47f1-8d49-0c03d5dd0c8c",
+      "runId": "acd32262-2777-4dc6-a2b1-bdedbd19a26c",
+      "fingerprint": "f941216ed92eba6d6ea831372e273b1c4016613da84bd91b2dc5e3e25b022cbb",
+      "inputHash": "b67c7ceb9257571a3614720ff004a8d5cb5a3604eb08c5733884c5117742538d",
+      "resultHash": "d4dc0ea68dc2648fa43d9889cb1d969792ec54fc2a5f1d4082919170d05dd2e0",
+      "projectionHash": "2daa07fc299d5e945f5e4d9d02c60b5bcc17d29503aec989863228c6c898e15c",
+      "engineRefs": [
+        {
+          "kind": "portfolio",
+          "runId": "acd32262-2777-4dc6-a2b1-bdedbd19a26c",
+          "revisionId": "024bfcce-d974-4808-8470-04ed1a2a13c2",
+          "format": "ai-cost-dashboard/portfolio-evaluation",
+          "version": 1,
+          "engineVersion": "enterprise-portfolio-1.0.0",
+          "inputHash": "b67c7ceb9257571a3614720ff004a8d5cb5a3604eb08c5733884c5117742538d",
+          "resultHash": "d4dc0ea68dc2648fa43d9889cb1d969792ec54fc2a5f1d4082919170d05dd2e0",
+          "fingerprint": "f941216ed92eba6d6ea831372e273b1c4016613da84bd91b2dc5e3e25b022cbb",
+          "fingerprintBasis": "document_fingerprint"
+        },
+        {
+          "kind": "decision",
+          "runId": "ff743021-4cf7-8066-8667-30b7d8036e19",
+          "revisionId": "aae6ce83-bcc4-85ff-844c-762a61fdf9c7",
+          "format": "ai-cost-dashboard/decision-evaluation",
+          "version": 1,
+          "engineVersion": "enterprise-decision-1.0.0",
+          "inputHash": "3ebb32ac2bfc395182156c6280f6cf657f08c5e9a1dec261af05767b660baddb",
+          "resultHash": "9d861fd41325498293fdbb2b1dfbe7603a8aa40ca2b9e7f5d394ea43b9471f47",
+          "fingerprint": "b5a8ce8d2f46276c8a9a283359cd6bbdb0ef8ae170363f1a656e022e93ec9475",
+          "fingerprintBasis": "document_fingerprint"
+        },
+        {
+          "kind": "decision",
+          "runId": "b5f30cb5-dfe6-8cb2-8f96-d4fcecf7160e",
+          "revisionId": "b172e3d5-2747-827c-84cf-555916b0e426",
+          "format": "ai-cost-dashboard/decision-evaluation",
+          "version": 1,
+          "engineVersion": "enterprise-decision-1.0.0",
+          "inputHash": "6ced726ae9692a613106a0becd641c747546486244a0a4c45ad0b65fe7e9d4b5",
+          "resultHash": "7d6540e14ddc24961120905815b5a8ca54bedb0e9312a5102f4eecdd9bc66b8c",
+          "fingerprint": "79513ac0728752b167247d3bc559257d3771e0a281d760dc5569ba250bb4e747",
+          "fingerprintBasis": "document_fingerprint"
+        },
+        {
+          "kind": "decision",
+          "runId": "dd6d338a-1bd5-834b-8d42-5075dafd3728",
+          "revisionId": "2fca5291-3097-8a69-848d-2ed778de8214",
+          "format": "ai-cost-dashboard/decision-evaluation",
+          "version": 1,
+          "engineVersion": "enterprise-decision-1.0.0",
+          "inputHash": "00b171976f4be7340a3e30f509bb7be565b41f96e246c0c9904bd015cccd2ace",
+          "resultHash": "5eba325a248d47a7442579b73b15cdee1bda2a71dbb293913dcbb05ea4349f01",
+          "fingerprint": "5b7f6a537dbb55ee9d449244803e656d787c37b96f8d9e7dadd065fe2a36fb7a",
+          "fingerprintBasis": "document_fingerprint"
+        }
+      ],
+      "cash": {
+        "status": "calculated",
+        "value": {
+          "amount": "10000000",
+          "currency": "KRW"
+        }
+      },
+      "humanMinutesByRole": {
+        "engineer": "7800"
+      },
+      "state": "unknown",
+      "pages": 6,
+      "a4": {
+        "width": 594.9599609375,
+        "height": 841.9199829101562
+      },
+      "files": [
+        {
+          "path": "evidence/original.pdf",
+          "bytes": 90344,
+          "sha256": "0f3bf762756ff3173c8fd09f3ed7e7413955005889b93fc0a4f579e3988f9198"
+        },
+        {
+          "path": "evidence/original-page1.png",
+          "bytes": 91931,
+          "sha256": "5fcdda01a4f04f1a465ff634692836c28088dd13fb58a01ac2a83d3ba587ee09"
+        },
+        {
+          "path": "evidence/original-report.json",
+          "bytes": 12640,
+          "sha256": "f073b2e148ff9ed84a4757419490bedfd58a0d3b54a4676efba8a980eadd9509"
+        },
+        {
+          "path": "evidence/original-parsed.json",
+          "bytes": 13384,
+          "sha256": "024a4c07b62403aac21d39d206132ac6ed24226f58095266f506dad41b76676b"
+        }
+      ]
+    },
+    {
+      "label": "after-head-revision",
+      "sourceDirectory": ".data/pf-q4-fixed-report/37552688-a764-4ce3-8f40-07ba55b5b430",
+      "runId": "f8d2a726-02ef-4b13-9897-cec84687fe98",
+      "fingerprint": "88395bf1749ffd9c9c10732d00a49f18d2d678d33e12986803c26d86488ad3a8",
+      "inputHash": "d8de0e8a021f6c5fca5fef2fb58b46cdd0f703a170e85822bef199cac9b3fca4",
+      "resultHash": "f5e31aff86160a4bded0fd837f5b61dca61d19dd589d1bfbcce630de02d2db54",
+      "projectionHash": "e9fa33572d43c4a264febf629a414c6e14a3eddc0e64728625ce308b2f66f349",
+      "engineRefs": [
+        {
+          "kind": "portfolio",
+          "runId": "f8d2a726-02ef-4b13-9897-cec84687fe98",
+          "revisionId": "ea66d40b-1a35-4ce4-b7f5-57d7d8a0c863",
+          "format": "ai-cost-dashboard/portfolio-evaluation",
+          "version": 1,
+          "engineVersion": "enterprise-portfolio-1.0.0",
+          "inputHash": "d8de0e8a021f6c5fca5fef2fb58b46cdd0f703a170e85822bef199cac9b3fca4",
+          "resultHash": "f5e31aff86160a4bded0fd837f5b61dca61d19dd589d1bfbcce630de02d2db54",
+          "fingerprint": "88395bf1749ffd9c9c10732d00a49f18d2d678d33e12986803c26d86488ad3a8",
+          "fingerprintBasis": "document_fingerprint"
+        },
+        {
+          "kind": "decision",
+          "runId": "b7b4971c-93b3-829a-83c7-050e0a100c3f",
+          "revisionId": "7a57393b-32e5-8519-8b3a-4e1c5153eb83",
+          "format": "ai-cost-dashboard/decision-evaluation",
+          "version": 1,
+          "engineVersion": "enterprise-decision-1.0.0",
+          "inputHash": "ee0308fc877a48a48646fdc254ff3d6c27d8cbf1dc99bedf3162ee1658174a2f",
+          "resultHash": "8b298e48228f231b6bea34ab27de8bde870088a94f6bc67972ecacf275d4086f",
+          "fingerprint": "1040e336ea937bf792be9b29df94ca6257d4ff87393faee38550302d1cff8070",
+          "fingerprintBasis": "document_fingerprint"
+        },
+        {
+          "kind": "decision",
+          "runId": "7fffa451-6602-8c5a-8b02-858ddc6407b1",
+          "revisionId": "ad0630e5-684b-855c-8225-28e38fd297f8",
+          "format": "ai-cost-dashboard/decision-evaluation",
+          "version": 1,
+          "engineVersion": "enterprise-decision-1.0.0",
+          "inputHash": "f5c29970b76568835e510e9ec982b5b6eae86da21bd851e2225263e5b23366e2",
+          "resultHash": "130116a840516e2efd4c6c194d904109f6fd75b5e4e93aef55d4b677b902a21b",
+          "fingerprint": "b1ca82d5721e2a698bfb780d25957bdb73cbbdaa4afc8f083a7c967c714e174e",
+          "fingerprintBasis": "document_fingerprint"
+        },
+        {
+          "kind": "decision",
+          "runId": "1feb310e-3485-84e0-8eff-979e50158bc2",
+          "revisionId": "147b38ae-662d-870a-88fe-fb11124bc9b7",
+          "format": "ai-cost-dashboard/decision-evaluation",
+          "version": 1,
+          "engineVersion": "enterprise-decision-1.0.0",
+          "inputHash": "8c94cbd77691a15490c95f67d6935187b4da875787dc1cd317084eb5c07cc7a0",
+          "resultHash": "973433a869123558d0b42091ab5ca79314376ad4cb2e2dee84480965bd89b4a7",
+          "fingerprint": "190dcec0fb6f71f732fb256fa9d3df70c5f061fdafa1e07275fd4debf0750de9",
+          "fingerprintBasis": "document_fingerprint"
+        }
+      ],
+      "cash": {
+        "status": "calculated",
+        "value": {
+          "amount": "10000000",
+          "currency": "KRW"
+        }
+      },
+      "humanMinutesByRole": {
+        "engineer": "7800"
+      },
+      "state": "unknown",
+      "pages": 6,
+      "a4": {
+        "width": 594.9599609375,
+        "height": 841.9199829101562
+      },
+      "files": [
+        {
+          "path": "evidence/after-head-revision.pdf",
+          "bytes": 90467,
+          "sha256": "e7e1d54a4f818ca0fc3a5a86558bf37cc8a7b0ae89874eabc4693c3735ed217b"
+        },
+        {
+          "path": "evidence/after-head-revision-page1.png",
+          "bytes": 91768,
+          "sha256": "61caad6baa9f45542b82693b5ee2f836f176ce17d81006a9e92b94a547662bc4"
+        },
+        {
+          "path": "evidence/after-head-revision-report.json",
+          "bytes": 12640,
+          "sha256": "8fc77174edf144184d238b037bde942b4d48b0dc5f3283790f478f5728cdb233"
+        },
+        {
+          "path": "evidence/after-head-revision-parsed.json",
+          "bytes": 13384,
+          "sha256": "93bbb9e1641560a94a104dc923f5ae78cf0530ac373ae31a09d28f5e08bec1c7"
+        }
+      ]
+    }
+  ]
+}

@@ -246,3 +246,8 @@ E05-6 407f73ad→a5d9eef를반영한뒤별도production읽기UoW·프로세스HM
 ## 2026-10-07 21:12 UTC 현재 투자 선택 재방문 GET
 
 strict저장repository의getCurrentDecision을읽기Pick/same-tx binding에추가하고현재선택GET/factory/1Next경로를연결했다. 현재identity·고정평가·원천교집합과새snapshot현재권리를확인한뒤record/null을반환하며GET은선택·승인·예약·감사·멱등을작성하지않는다. 신규4+기존HTTP/DB5=9시험 PASS(21:08:12.973~21:08:31.093UTC),fixture교정뒤신규4재확인/전체type/소유lint0warning/arch1516·7625 PASS다. 실제membership회수는staleactor가있어도fresh읽기404이며과거문서는불변이다. [정확GET/원본RED·GREEN](portfolio-current-decision/README.md)을연결한다. S08/S09재방문브라우저·P01·전체coverage/180판정은후속이다.
+
+
+## 2026-10-07 21:26 UTC PF-Q4 actual 저장 실행과 출력 P01
+
+별도3업무/3안건/3고정평가와조합을정식PGlite에저장하고actualHTTP freeze→production read UoW→actualChromium PDF로A+C+S현금1000만원·7800분/130시간·품질미확인·승인전상태를확인했다. 현재A+S정정뒤같은과거report/document/hash불변이며선택/승인/예산은0건이다. PDF실측미확인표시·고정입력목록제품RED를수리하고canonical2+기존actualPDF5=7시험 PASS(21:25:57~21:26:35UTC37.38초)/전체type/소유lint0경고를확인했다. [두실제6pagePDF·PNG·nativeJSON8개rawSHA](pf-q4-p01-server/README.md)를보존한다. 이P01은출력화면ID이며기존TC P01공급후보identity수용기준과다르다. U05서버범위보강과S08/S09실제다운로드·복귀/전체180/실고객판정은구분한다.
