@@ -10,7 +10,7 @@ export default defineConfig({
     ['json', { outputFile: resolve('output/enterprise-ui-server/browser-results.json') }],
   ],
   use: {
-    baseURL: 'http://127.0.0.1:3188',
+    baseURL: `http://127.0.0.1:${process.env.ENTERPRISE_UI_SERVER_PORT ?? '3188'}`,
     locale: 'ko-KR',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',

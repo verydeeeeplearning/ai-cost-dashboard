@@ -27,7 +27,8 @@ import {
 import styles from '@/presentation/enterprise/screens.module.css'
 import { EnterpriseShell } from '@/presentation/enterprise/enterprise-shell'
 const localSession = async () =>
-  window.location.hostname === '127.0.0.1' && window.location.port === '3188'
+  window.location.hostname === '127.0.0.1' &&
+  window.location.port === (process.env.NEXT_PUBLIC_ENTERPRISE_SYNTHETIC_PORT ?? '3188')
     ? 'synthetic-session'
     : null
 const api = new PlatformApiClient({ getToken: localSession }),
@@ -106,7 +107,7 @@ export function ServerDemoClient() {
       if (!active) return
       void task(async (signal) => {
         if ((await localSession()) === null)
-          throw new Error('이 합성 검증 공간은 전용 localhost:3188 시험 서버에서 실행합니다.')
+          throw new Error('이 합성 검증 공간은 지정한 전용 localhost 시험 서버에서 실행합니다.')
         const response = await fetch('/__ui-fixture/bootstrap', { signal, cache: 'no-store' })
         if (!response.ok) throw new Error('합성 서버 fixture가 준비되지 않았습니다.')
         const data = (await response.json()) as SyntheticServerBootstrap

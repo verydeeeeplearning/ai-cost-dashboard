@@ -2,6 +2,7 @@ import { test, expect, type APIRequestContext, type Page } from '@playwright/tes
 import { randomUUID } from 'node:crypto'
 import { readFile, mkdir, writeFile } from 'node:fs/promises'
 const headers = { Authorization: 'Bearer synthetic-session' },
+  syntheticOrigin = `http://127.0.0.1:${process.env.ENTERPRISE_UI_SERVER_PORT ?? '3188'}`,
   root = '/enterprise/synthetic-server',
   org = '00000000-0000-4000-8000-000000000201',
   base = `/api/organizations/${org}/enterprise`
@@ -154,7 +155,7 @@ test('TC cached 전체 CSV는 서버 current 역할을 다시 확인하고 지�
     runId = s.initialRunId
   await ready(page, root + '?tcaRun=' + runId)
   const mismatch = await request.post(`${base}/tca-evaluations/${runId}/export`, {
-    headers: { ...headers, Origin: 'http://127.0.0.1:3188' },
+    headers: { ...headers, Origin: syntheticOrigin },
     data: { dataMode: 'demo', expectedFingerprint: 'f'.repeat(64), projection: 'full' },
   })
   expect(mismatch.status()).toBe(409)
@@ -169,20 +170,20 @@ test('TC process 회수 성공 replay의 계약403 확인', async ({ request }) 
   const s = await stats(request)
   const scenario = s.bootstrap.scenario,
     fresh = await request.post(`${base}/tca-evaluations/preview`, {
-      headers: { ...headers, Origin: 'http://127.0.0.1:3188' },
+      headers: { ...headers, Origin: syntheticOrigin },
       data: { scenario },
     })
   expect(fresh.status()).toBe(200)
   const key = 'ui-tca-process-replay-' + Date.now(),
     body = { scenario, previewFingerprint: (await fresh.json()).fingerprint }
   const saved = await request.post(`${base}/tca-evaluations`, {
-    headers: { ...headers, Origin: 'http://127.0.0.1:3188', 'Idempotency-Key': key },
+    headers: { ...headers, Origin: syntheticOrigin, 'Idempotency-Key': key },
     data: body,
   })
   expect(saved.status()).toBe(201)
   await control(request, { permissions: { process: 'denied' } })
   const replay = await request.post(`${base}/tca-evaluations`, {
-    headers: { ...headers, Origin: 'http://127.0.0.1:3188', 'Idempotency-Key': key },
+    headers: { ...headers, Origin: syntheticOrigin, 'Idempotency-Key': key },
     data: body,
   })
   await mkdir('output/enterprise-ui-server/evidence', { recursive: true })
@@ -386,7 +387,7 @@ test('TC withdrawn 과거 고정 조회와 비회원404', async ({ page, request
   )
   await expect(page.getByTestId('tca-fingerprint')).toHaveText(fp)
   const file = await request.post(`${base}/tca-evaluations/${runId}/export`, {
-    headers: { ...headers, Origin: 'http://127.0.0.1:3188' },
+    headers: { ...headers, Origin: syntheticOrigin },
     data: { dataMode: 'demo', expectedFingerprint: fp, projection: 'full' },
   })
   expect(file.status()).toBe(200)

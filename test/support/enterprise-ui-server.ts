@@ -20,12 +20,16 @@ import type { RouteHandler } from '@/infrastructure/http/route'
 import type { SyntheticServerBootstrap } from '@/application/enterprise/dtos/synthetic-server'
 import { USER_ID, ORG_ID } from './platform-db'
 async function main() {
+  const port = Number(process.env.ENTERPRISE_UI_SERVER_PORT ?? '3188')
+  if (!Number.isInteger(port) || port < 1024 || port > 65535)
+    throw new Error('합성 서버 포트 범위가 유효하지 않습니다.')
+  process.env.NEXT_PUBLIC_ENTERPRISE_SYNTHETIC_PORT = String(port)
   const fixture = await createUiServerFixture(),
     cost = await fixture.seedLedger()
   const unitOfWork = new DrizzleEnterpriseUnitOfWork(fixture.database.db),
     currentAccess = new DrizzleEnterpriseCurrentAccessReader(fixture.database.db)
   const parsed = parsePlatformConfig({
-    DATABASE_URL: 'postgresql://postgres@localhost:3188/postgres?sslmode=disable',
+    DATABASE_URL: `postgresql://postgres@localhost:${port}/postgres?sslmode=disable`,
     NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: 'pk_test_fixture',
     CLERK_SECRET_KEY: 'sk_test_fixture',
   })
@@ -134,7 +138,7 @@ async function main() {
     ['POST', 'contract-transition-previews', 'contractTransitionPreview', []],
     ['POST', 'investment-cash-flow-previews', 'investmentCashFlowPreview', []],
   ]
-  const application = next({ dev: true, hostname: '127.0.0.1', port: 3188 })
+  const application = next({ dev: true, hostname: '127.0.0.1', port })
   await application.prepare()
   const handle = application.getRequestHandler()
   let failure = false
@@ -147,7 +151,7 @@ async function main() {
     ).rows[0]
   const server = createServer(async (req, res) => {
     try {
-      const url = new URL(req.url!, 'http://127.0.0.1:3188')
+      const url = new URL(req.url!, `http://127.0.0.1:${port}`)
       if (url.pathname === '/__ui-fixture/bootstrap') {
         res.setHeader('Cache-Control', 'private, no-store')
         res.setHeader('Content-Type', 'application/json')
@@ -269,8 +273,8 @@ async function main() {
       res.end('SYNTHETIC_FIXTURE_FAILURE')
     }
   })
-  server.listen(3188, '127.0.0.1', () =>
-    console.log('UI synthetic HTTP/DB server http://127.0.0.1:3188'),
+  server.listen(port, '127.0.0.1', () =>
+    console.log(`UI synthetic HTTP/DB server http://127.0.0.1:${port}`),
   )
   const close = async () => {
     await mkdir('output/enterprise-ui-server', { recursive: true })

@@ -184,3 +184,8 @@ UI 서버시험의process회수422를 정확403으로 요구해RED를재현하�
 ### 2026-10-07 매핑 최종 leaf·10Next·독립production 검증
 
 최종636128d→0253a0b와b7e90d0→a748514를반영하고별도same-tx UoW/단일감사mapper/멱등/composition/10Next경로를연결했습니다. 고정binding은정책identity+revision ref를반환합니다. 강한0034위HTTP21/common3/parser3=27시험/type/lint/arch가통과했습니다. worker독립13file68시험은정식135tables/journal/snapshot/복합FK/정책·binding·감사암호화restore와자기일치손상거부를확인했고ownfixture의fallbackDDL을제거했습니다. [서버통합보고서](workload-mapping-server-integration.md)는type로확인한thinNext와actual PGlite/mock identity·고객보류를구분합니다. S02/S03브라우저·PG두session·전체제품180판정은후속입니다.
+
+
+### 2026-10-07 실제 서버 Chromium9여정 GREEN
+
+통합04f130f에서제전용3183/fresh disk PGlite로9/9Chromium PASS(15:16:02.215UTC,28.86초)를확인했습니다. TCprocess회수replay403·지문409·현재역할/read금액mask·실적정정/과거개정·Economic권리복권·503/감사rollback같은키·withdrawpast/비회원404가통과했습니다. 합성서버/화면/시험Origin의명시포트를일치시켰고원래same-origin보호를유지했습니다. [브라우저증거](ui-integration/README.md)에23rawbytes자료/manifest와이전TC제품RED·포트/Origin시험RED를구분하여보존했습니다. UIclient/panel12·매핑27·production4시험도PASS이고180전체제품인수/실고객·운영/Clerk로그인은미검증입니다.
