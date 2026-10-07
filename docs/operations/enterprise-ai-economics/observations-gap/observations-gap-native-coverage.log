@@ -1,0 +1,1032 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations-gap
+      Coverage enabled with v8
+
+ ✓ |db| test/integration/db/enterprise/observations-gap-application.test.ts (35 tests) 6326ms
+ ✓ |db| test/integration/db/observations-gap-actual-periods.test.ts (17 tests) 5486ms
+   ✓ observations-gap: 실적 기간 대응의 경계 입력과 저장 한도 (17)
+     ✓ 100개까지 기간 대응을 저장하고 101번째는 quota 오류로 보존한다 1163ms
+ ✓ |node| test/unit/application/enterprise/observations-gap-demo-commands.test.ts (46 tests) 44ms
+
+ Test Files  3 passed (3)
+      Tests  98 passed (98)
+   Start at  07:13:12
+   Duration  23.66s (tests 68%, transform 19%, import 12%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations-gap/.data/observations-gap/test-results.json
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   14.21 |    10.18 |   14.13 |   14.94 |
+ src               |       0 |        0 |       0 |       0 |
+  proxy.ts         |       0 |        0 |       0 |       0 | 10-41
+ src/application   |   43.75 |    42.85 |      50 |      50 |
+  ...ata-timing.ts |       0 |      100 |     100 |       0 | 5
+  ...ne-version.ts |      80 |       50 |     100 |     100 | 17-18
+  errors.ts        |      30 |    33.33 |      40 |   33.33 | 34-37,57,71
+ ...plication/dtos |   79.31 |       70 |   33.33 |   79.31 |
+  current-data.ts  |       0 |        0 |       0 |       0 | 17
+  model-catalog.ts |       0 |      100 |     100 |       0 | 24-25
+  ...ario-input.ts |      90 |    82.35 |      50 |      90 | 418-421
+  ...io-library.ts |       0 |      100 |     100 |       0 | 4
+ ...ion/enterprise |   33.79 |    33.44 |   30.66 |    34.8 |
+  access.ts        |   53.57 |    59.37 |    87.5 |   57.69 | ...,71,86,122-129
+  capabilities.ts  |      80 |    66.66 |     100 |     100 | 35
+  ...get-access.ts |       0 |        0 |       0 |       0 | 8-122
+  ...-economics.ts |   76.19 |    68.11 |      75 |   75.67 | 143-196,280,284
+  ...ent-panels.ts |       0 |        0 |       0 |       0 | 10-108
+  ...servations.ts |   90.52 |    83.67 |     100 |   90.21 | ...17,154,179,204
+  demo-planning.ts |   95.71 |    85.48 |     100 |   95.16 | 64,217,268
+  ...-portfolio.ts |      10 |        0 |    3.33 |   10.52 | 65-274
+  demo-review.ts   |       0 |        0 |       0 |       0 | 25-430
+  ...creen-data.ts |    7.69 |      100 |   16.66 |    9.09 | 22-115
+  ...-tc-detail.ts |   15.78 |        0 |       0 |   16.66 | 38,51-207
+  ...nce-access.ts |       0 |        0 |       0 |       0 | 8-20
+  ...ce-command.ts |       0 |        0 |       0 |       0 | 18-31
+  ...o-fixtures.ts |       0 |        0 |       0 |       0 | 3-104
+  ...t-manifest.ts |       0 |        0 |       0 |       0 | 36-140
+ ...nterprise/dtos |   40.74 |    45.83 |      60 |   47.61 |
+  ...se-reviews.ts |       0 |      100 |     100 |       0 | 7-29
+  ...tment-json.ts |       0 |        0 |       0 |       0 | 5-12
+  ...ng-records.ts |   76.92 |    78.57 |     100 |      90 | 28
+ ...rprise/mappers |       0 |        0 |       0 |       0 |
+  alternative.ts   |       0 |        0 |       0 |       0 | 10-40
+  ...er-screens.ts |       0 |        0 |       0 |       0 | 10-90
+ ...terprise/ports |      50 |      100 |      50 |      50 |
+  ...repository.ts |       0 |      100 |       0 |       0 | 73-77
+ ...rise/use-cases |    9.65 |     8.73 |   12.25 |    9.69 |
+  ...ence-state.ts |       0 |        0 |       0 |       0 | 25-96
+  ...mer-review.ts |       0 |        0 |       0 |       0 | 10-41
+  decisions.ts     |       0 |        0 |       0 |       0 | 72-1097
+  ...operations.ts |   74.82 |    78.99 |   81.25 |   75.19 | ...83-508,540-571
+  ...e-decision.ts |       0 |        0 |       0 |       0 | 20-62
+  ...omic-value.ts |       0 |        0 |       0 |       0 | 31-277
+  ...-portfolio.ts |       0 |        0 |       0 |       0 | 23-125
+  ...lio-review.ts |       0 |        0 |       0 |       0 | 23-197
+  ...omparisons.ts |       0 |        0 |       0 |       0 | 30-425
+  ...ment-plans.ts |       0 |        0 |       0 |       0 | 52-472
+  investments.ts   |       0 |        0 |       0 |       0 | 83-1675
+  ...se-reviews.ts |       0 |        0 |       0 |       0 | 32-272
+  ...d-evidence.ts |       0 |        0 |       0 |       0 | 42-129
+  observations.ts  |   16.72 |     4.81 |    27.9 |   17.24 | ...1008,1026-1078
+  ...ence-state.ts |       0 |        0 |       0 |       0 | 31-145
+  ...licability.ts |       0 |      100 |       0 |       0 | 30-72
+  ...d-evidence.ts |       0 |        0 |       0 |       0 | 35-108
+  ...extraction.ts |       0 |        0 |       0 |       0 | 10-28
+  ...servations.ts |       0 |        0 |       0 |       0 | 11-33
+  ...-reference.ts |       0 |        0 |       0 |       0 | 14-31
+  ...rce-rights.ts |       0 |        0 |       0 |       0 | 24-89
+  ...e-evidence.ts |       0 |        0 |       0 |       0 | 40-165
+  ...e-outcomes.ts |   95.65 |    90.69 |     100 |   97.56 | 158
+  services.ts      |   20.54 |    27.86 |   33.33 |   22.05 | ...02-208,224-237
+  ...d-mappings.ts |       0 |        0 |       0 |       0 | 56-639
+ ...ation/hardware |     3.7 |        0 |       0 |    4.25 |
+  ...ison-input.ts |    7.14 |        0 |       0 |    7.69 | 17-68
+  ...tion-input.ts |    4.25 |        0 |       0 |    4.87 | 51-206
+  ...ware-plans.ts |    2.12 |        0 |       0 |     2.5 | 75-197
+ ...cation/mappers |    41.6 |    23.29 |   46.25 |   42.51 |
+  ...als-export.ts |       0 |        0 |       0 |       0 | 16-174
+  domain-dto.ts    |     100 |     87.5 |     100 |     100 | 32
+  ...rt-columns.ts |   23.07 |        0 |       0 |   27.27 | 49-57,85
+  ...arison-dto.ts |       0 |        0 |       0 |       0 | 31-149
+  ...option-dto.ts |       0 |        0 |       0 |       0 | 28-84
+  mix-dto.ts       |   72.34 |    39.47 |   73.33 |   72.72 | 45-76,195-204
+  money-display.ts |   55.55 |       50 |      60 |    62.5 | 29-31
+  ...t-document.ts |   48.19 |    24.21 |   50.94 |   48.71 | ...37-347,429-439
+  ...t-hardware.ts |   22.22 |     8.33 |      20 |   23.52 | 31-95
+  search-dto.ts    |   36.36 |     37.5 |   33.33 |   36.36 | 21-24,61-68
+  ...ughput-dto.ts |   33.33 |       50 |   33.33 |   33.33 | 14-23
+ ...ation/platform |    63.5 |    55.24 |   80.76 |    66.4 |
+  access-guard.ts  |      65 |    43.75 |     100 |   63.15 | 29,38,42,64-72
+  ...t-recorder.ts |   71.42 |    76.92 |      75 |   71.42 | 31,39,49-52
+  idempotency.ts   |   40.54 |    15.38 |      75 |   45.45 | ...,73-86,105-120
+  ...ion-writer.ts |   69.64 |    57.81 |      70 |   73.58 | ...56,288-291,297
+ ...atform/billing |       0 |        0 |       0 |       0 |
+  ...lling-rows.ts |       0 |        0 |       0 |       0 | 60-185
+ ...rm/calculation |   43.42 |    21.67 |   38.88 |   44.52 |
+  ...e-revision.ts |      85 |    52.94 |      80 |      85 | 65,88-99
+  ...ison-basis.ts |   48.78 |    13.95 |   38.09 |   48.64 | 27,48-49,92-170
+  ...references.ts |    46.8 |    35.18 |   66.66 |   48.83 | ...05,119-140,166
+  ...lt-summary.ts |     100 |       50 |     100 |     100 | 23
+  result-table.ts  |       0 |        0 |       0 |       0 | 18-158
+ ...atform/catalog |    2.89 |     1.23 |    4.76 |    3.33 |
+  ...ggregators.ts |       0 |        0 |       0 |       0 | 4-250
+  ...og-release.ts |       0 |        0 |       0 |       0 | 9-21
+  ...nt-catalog.ts |       0 |        0 |       0 |       0 | 11-33
+  ...ce-release.ts |   66.66 |     23.8 |      75 |   66.66 | 65-66,82-95
+  ...hmark-rows.ts |       0 |        0 |       0 |       0 | 18-138
+  ...ze-fx-rows.ts |       0 |        0 |       0 |       0 | 7-95
+  ...mance-rows.ts |       0 |        0 |       0 |       0 | 22-63
+  ...model-rows.ts |       0 |        0 |       0 |       0 | 15-95
+  ...ice-record.ts |       0 |        0 |       0 |       0 | 49-312
+  ...ed-catalog.ts |       0 |        0 |       0 |       0 | 10-15
+  ...lease-data.ts |       0 |        0 |       0 |       0 | 11-115
+ .../platform/dtos |       0 |      100 |       0 |       0 |
+  activity.ts      |       0 |      100 |     100 |       0 | 6
+  catalog.ts       |       0 |      100 |       0 |       0 | 44-84
+  me.ts            |       0 |      100 |     100 |       0 | 27
+ ...platform/ports |       0 |      100 |       0 |       0 |
+  ...onnections.ts |       0 |      100 |     100 |       0 | 4
+  ...ile-parser.ts |       0 |      100 |     100 |       0 | 5-28
+  ...ile-parser.ts |       0 |      100 |     100 |       0 | 5-27
+  ...-connector.ts |       0 |      100 |       0 |       0 | 11-16
+ ...ses/benchmarks |       0 |        0 |       0 |       0 |
+  ...rk-queries.ts |       0 |        0 |       0 |       0 | 21-131
+ ...-cases/billing |    14.8 |    20.42 |    13.7 |   15.33 |
+  ...onnections.ts |       0 |        0 |       0 |       0 | 21-263
+  ...ort-detail.ts |       0 |        0 |       0 |       0 | 18-121
+  ...port-store.ts |       0 |        0 |       0 |       0 | 27-249
+  ...g-mappings.ts |       0 |        0 |       0 |       0 | 23-171
+  ...et-actuals.ts |   66.97 |    81.69 |   60.71 |      69 | ...08,336,350-429
+  ...ing-import.ts |       0 |        0 |       0 |       0 | 25-154
+  ...ing-import.ts |       0 |        0 |       0 |       0 | 24-182
+  ...ng-imports.ts |       0 |        0 |       0 |       0 | 19-107
+  ...ng-records.ts |       0 |        0 |       0 |       0 | 29-281
+ ...-cases/budgets |       0 |        0 |       0 |       0 |
+  ...t-baseline.ts |       0 |        0 |       0 |       0 | 27-119
+  ...et-context.ts |       0 |        0 |       0 |       0 | 14-19
+  ...et-mappers.ts |       0 |        0 |       0 |       0 | 17-125
+  ...e-forecast.ts |       0 |        0 |       0 |       0 | 21-86
+  ...experiment.ts |       0 |        0 |       0 |       0 | 39-169
+  ...-baselines.ts |       0 |        0 |       0 |       0 | 11-19
+  ...t-baseline.ts |       0 |        0 |       0 |       0 | 15-49
+ ...s/calculations |    7.04 |        0 |   22.72 |    7.69 |
+  ...on-context.ts |       0 |        0 |       0 |       0 | 20-63
+  ...stored-run.ts |    12.5 |        0 |   33.33 |   14.28 | 25-35
+  ...lation-run.ts |      25 |      100 |   33.33 |      25 | 13-15
+  ...red-report.ts |      25 |      100 |   33.33 |      25 | 14-16
+  ...n-failures.ts |    7.69 |        0 |      25 |    7.69 | 21-46
+  ...alculation.ts |     3.7 |        0 |   33.33 |    4.16 | 47-136
+ ...-cases/catalog |       0 |        0 |       0 |       0 |
+  ...rence-file.ts |       0 |        0 |       0 |       0 | 48-256
+  ...on-queries.ts |       0 |        0 |       0 |       0 | 27-136
+  ...rce-health.ts |       0 |        0 |       0 |       0 | 19-237
+  read-evidence.ts |       0 |        0 |       0 |       0 | 18-99
+  ...ck-queries.ts |       0 |        0 |       0 |       0 | 9-40
+ ...es/comparisons |    5.34 |        0 |   10.52 |    6.14 |
+  ...on-mappers.ts |       0 |        0 |       0 |       0 | 30-114
+  ...comparison.ts |    6.25 |        0 |    7.69 |     7.5 | 52,75-176
+  ...ce-updates.ts |    5.12 |        0 |      20 |    5.71 | 21-28,40-86
+  ...omparisons.ts |    6.89 |        0 |   16.66 |    7.69 | ...,77-89,109-123
+ ...m/use-cases/fx |       0 |        0 |       0 |       0 |
+  ...ange-rates.ts |       0 |        0 |       0 |       0 | 21-298
+ ...e-cases/health |       0 |        0 |       0 |       0 |
+  ...orm-health.ts |       0 |        0 |       0 |       0 | 5-41
+ ...cases/identity |       0 |        0 |       0 |       0 |
+  ...rrent-user.ts |       0 |        0 |       0 |       0 | 18-163
+  ...rrent-user.ts |       0 |        0 |       0 |       0 | 13-28
+  ...er-deleted.ts |       0 |        0 |       0 |       0 | 18-113
+  ...er-updated.ts |       0 |        0 |       0 |       0 | 17-32
+  read-me.ts       |       0 |        0 |       0 |       0 | 12-23
+ ...-cases/imports |       0 |        0 |       0 |       0 |
+  ...-scenarios.ts |       0 |        0 |       0 |       0 | 34-198
+ ...ases/ingestion |       0 |        0 |       0 |       0 |
+  ...source-run.ts |       0 |        0 |       0 |       0 | 40-421
+  ...stion-runs.ts |       0 |        0 |       0 |       0 | 20-206
+  ...collection.ts |       0 |        0 |       0 |       0 | 23-123
+  ...led-checks.ts |       0 |        0 |       0 |       0 | 19-193
+ ...el-performance |       0 |        0 |       0 |       0 |
+  ...erformance.ts |       0 |        0 |       0 |       0 | 39-591
+ .../organizations |    5.71 |     5.55 |    5.88 |    6.16 |
+  ...invitation.ts |       0 |        0 |       0 |       0 | 18-82
+  ...mber-roles.ts |       0 |        0 |       0 |       0 | 16-49
+  ...invitation.ts |       0 |        0 |       0 |       0 | 22-105
+  ...invitation.ts |       0 |        0 |       0 |       0 | 18-62
+  ...ation-view.ts |       0 |        0 |       0 |       0 | 11-16
+  ...dit-events.ts |       0 |        0 |       0 |       0 | 18-116
+  list-members.ts  |       0 |        0 |       0 |       0 | 24-40
+  ...nvitations.ts |       0 |        0 |       0 |       0 | 13-24
+  ...anizations.ts |       0 |        0 |       0 |       0 | 12-17
+  ...nvitations.ts |       0 |        0 |       0 |       0 | 14-27
+  ...-summaries.ts |       0 |        0 |       0 |       0 | 10-31
+  remove-member.ts |       0 |        0 |       0 |       0 | 14-47
+  ...ganization.ts |       0 |        0 |       0 |       0 | 16-45
+  ...ganization.ts |   77.77 |     64.7 |     100 |   92.85 | 30
+  ...invitation.ts |       0 |        0 |       0 |       0 | 15-44
+  ...tion-email.ts |       0 |        0 |       0 |       0 | 17-29
+  ...ransaction.ts |       0 |        0 |       0 |       0 | 12
+ ...platform-roles |       0 |        0 |       0 |       0 |
+  roles.ts         |       0 |        0 |       0 |       0 | 28-173
+ ...cases/projects |    43.8 |    38.46 |   55.88 |   48.42 |
+  ...ve-project.ts |      10 |        0 |   33.33 |   11.11 | 20-42
+  ...te-project.ts |   84.61 |       70 |     100 |   84.61 | 45,51
+  get-project.ts   |   33.33 |      100 |   33.33 |   33.33 | 13-14
+  list-projects.ts |    8.33 |        0 |      25 |      10 | 23-40
+  ...ct-context.ts |   60.86 |    39.39 |   66.66 |   73.68 | 52-64
+  ...ct-mappers.ts |      80 |     60.6 |     100 |   88.88 | 116,150
+  ...re-project.ts |   11.11 |        0 |   33.33 |    12.5 | 15-35
+  ...te-project.ts |    6.66 |        0 |      20 |    6.66 | 32-68
+ ...es/publication |       0 |        0 |       0 |       0 |
+  ...t-revision.ts |       0 |        0 |       0 |       0 | 28-98
+  ...change-set.ts |       0 |        0 |       0 |       0 | 19-144
+  ...change-set.ts |       0 |        0 |       0 |       0 | 43-128
+  ...og-queries.ts |       0 |        0 |       0 |       0 | 27-182
+  ...et-support.ts |       0 |        0 |       0 |       0 | 21-327
+  ...candidates.ts |       0 |        0 |       0 |       0 | 27-114
+  ...change-set.ts |       0 |        0 |       0 |       0 | 33-185
+  next-release.ts  |       0 |        0 |       0 |       0 | 25-196
+  ...og-release.ts |       0 |        0 |       0 |       0 | 79-375
+  ...change-set.ts |       0 |        0 |       0 |       0 | 16-71
+  ...change-set.ts |       0 |        0 |       0 |       0 | 19-59
+  ...change-set.ts |       0 |        0 |       0 |       0 | 57-242
+  ...og-release.ts |       0 |        0 |       0 |       0 | 25-127
+ ...ases/scenarios |   14.89 |      5.3 |   30.43 |   16.18 |
+  ...e-scenario.ts |    8.33 |        0 |   33.33 |    9.09 | 21-47
+  ...e-scenario.ts |   94.11 |     62.5 |     100 |   94.11 | 57
+  fork-scenario.ts |     2.7 |        0 |      20 |    2.77 | 45-50,71-169
+  ...new-prices.ts |    3.57 |        0 |    12.5 |       4 | 51-123
+  get-revision.ts  |    7.14 |        0 |   16.66 |    8.33 | 16-38
+  get-scenario.ts  |   33.33 |      100 |   33.33 |   33.33 | 14-15
+  ...-revisions.ts |   11.11 |      100 |   33.33 |    12.5 | 18-29
+  ...-scenarios.ts |    9.09 |        0 |   33.33 |      10 | 24-42
+  ...e-scenario.ts |    8.33 |      100 |   33.33 |    8.33 | 22-41
+  ...e-scenario.ts |    8.33 |        0 |   33.33 |    9.09 | 16-47
+  save-revision.ts |    4.54 |        0 |   33.33 |    5.26 | 36-92
+  ...io-context.ts |   18.18 |    11.11 |   33.33 |   22.22 | 16-25
+ ...-cases/sharing |       0 |        0 |       0 |       0 |
+  public-links.ts  |       0 |        0 |       0 |       0 | 44-286
+ ...lication/ports |       0 |      100 |     100 |       0 |
+  ...tate-codec.ts |       0 |      100 |     100 |       0 | 3
+  ...ent-parser.ts |       0 |      100 |     100 |       0 | 2
+ ...reference-data |    7.96 |     3.15 |    12.5 |    8.09 |
+  ...k-snapshot.ts |       0 |        0 |       0 |       0 | 92-162
+  ...ce-content.ts |       0 |      100 |       0 |       0 | 9-17
+  ...e-snapshot.ts |      50 |        0 |      25 |   57.14 | 124-135
+  price-changes.ts |       0 |        0 |       0 |       0 | 7-35
+  ...ce-release.ts |     100 |       50 |     100 |     100 | 74
+  ...gpu-prices.ts |       0 |        0 |       0 |       0 | 15-209
+  scope-release.ts |   81.81 |     62.5 |   83.33 |      80 | 18,63
+  ...log-prices.ts |    2.29 |     0.99 |    6.25 |     1.4 | 20-181
+ ...ation/scenario |   46.14 |    31.78 |   51.97 |   46.86 |
+  ...provements.ts |    40.9 |    26.66 |   16.66 |    40.9 | ...36,42,50,60-83
+  ...assessment.ts |   56.66 |    33.33 |      75 |   55.55 | 87-122
+  ...over-basis.ts |   68.11 |    57.14 |   79.48 |   67.21 | ...04,220,278-286
+  ...sion-draft.ts |       0 |        0 |       0 |       0 | 44-128
+  ...y-currency.ts |      50 |    41.66 |   33.33 |   54.54 | 28,31-40
+  ...ganization.ts |    92.3 |       90 |     100 |    92.3 | 54
+  ...t-settings.ts |   33.33 |    14.41 |   31.42 |   35.04 | ...73-341,363-458
+  field-issues.ts  |   66.66 |    68.75 |      75 |   66.66 | 9,17,28,31,35
+  ...ion-issues.ts |   15.62 |    16.66 |      20 |   17.24 | 36-125
+  ...references.ts |    8.51 |    11.11 |   10.52 |   10.25 | 49-160
+  ...evaluation.ts |   60.78 |    39.02 |   67.85 |      60 | 36-92,174
+  ...references.ts |   16.21 |     9.75 |    8.33 |   17.14 | 34-106,110
+  ...ario-input.ts |   47.05 |    33.73 |   41.66 |   44.68 | ...81-289,295-300
+  ...e-scenario.ts |   69.69 |    56.25 |    87.5 |   69.69 | 136,155-173,178
+  ...mended-mix.ts |   73.56 |    58.82 |   85.71 |   73.25 | ...57,208-237,265
+  ...ion-issues.ts |    6.34 |     7.01 |      25 |    6.77 | 16-69,88-158
+  required.ts      |   66.66 |       50 |     100 |   66.66 | 7
+  ...ario-model.ts |   60.34 |    45.55 |   55.71 |   59.76 | ...16,873,950-966
+  ...validation.ts |      56 |    30.17 |   55.93 |   55.35 | ...86,511,517,526
+  ...-selection.ts |   15.94 |     8.62 |   14.28 |   17.54 | ...95-103,107-157
+  workload-set.ts  |      80 |     37.5 |     100 |      80 | 16
+ ...pplication/tca |    0.99 |        0 |       0 |    1.09 |
+  evaluate-tca.ts  |       0 |        0 |       0 |       0 | 35-224
+  evaluations.ts   |       0 |        0 |       0 |       0 | 24-348
+  ...nce-access.ts |    2.43 |        0 |       0 |     2.7 | 12-108
+  ...d-evidence.ts |       0 |        0 |       0 |       0 | 21-72
+  ...r-commands.ts |       0 |        0 |       0 |       0 | 55-370
+  ...ice-source.ts |       0 |        0 |       0 |       0 | 38-91
+ ...tion/use-cases |   14.46 |    11.52 |   18.24 |   14.88 |
+  ...provements.ts |       0 |        0 |       0 |       0 | 29-102
+  ...-crossover.ts |       0 |        0 |       0 |       0 | 49-258
+  ...-candidate.ts |       0 |        0 |       0 |       0 | 46-222
+  ...are-option.ts |       0 |        0 |       0 |       0 | 29-187
+  ...oyment-mix.ts |    92.3 |       92 |    87.5 |   94.44 | 45-48
+  build-report.ts  |      75 |    41.66 |   83.33 |   73.33 | 64-69
+  ...e-scenario.ts |   70.83 |    76.56 |   67.64 |   70.42 | ...72,300,365-382
+  ...e-hardware.ts |    0.76 |        0 |       0 |    0.81 | 95-544
+  ...erformance.ts |       0 |        0 |       0 |       0 | 90-854
+  ...dor-prices.ts |       0 |        0 |       0 |       0 | 38-124
+  ...on-summary.ts |      75 |       60 |   73.13 |   75.57 | ...53,608-611,638
+  ...t-scenario.ts |       0 |        0 |       0 |       0 | 13-21
+  ...e-scenario.ts |       0 |      100 |       0 |       0 | 6-9
+  ...result-csv.ts |       0 |        0 |       0 |       0 | 32-194
+  ...esult-json.ts |       0 |      100 |       0 |       0 | 21-26
+  ...asurements.ts |       0 |        0 |       0 |       0 | 30-245
+  ...el-catalog.ts |       0 |        0 |       0 |       0 | 55-773
+  ...-scenarios.ts |       0 |      100 |       0 |       0 | 8-14
+  load-scenario.ts |       0 |      100 |       0 |       0 | 19-25
+  ...del-prices.ts |       0 |        0 |       0 |       0 | 11-67
+  ...ice-impact.ts |       0 |        0 |       0 |       0 | 16-69
+  ...-workloads.ts |       0 |        0 |       0 |       0 | 32-134
+  ...e-versions.ts |       0 |        0 |       0 |       0 | 20-81
+  ...ata-bundle.ts |       0 |        0 |       0 |       0 | 26-40
+  ...xperiments.ts |       0 |        0 |       0 |       0 | 68-374
+  save-scenario.ts |       0 |        0 |       0 |       0 | 28-71
+  ...n-baseline.ts |       0 |        0 |       0 |       0 | 14-49
+  ...rkload-set.ts |       0 |        0 |       0 |       0 | 16-36
+ ...ain/enterprise |   29.85 |    24.19 |   31.48 |   30.77 |
+  ...comparison.ts |       0 |        0 |       0 |       0 | 29-113
+  alternative.ts   |   62.26 |    46.93 |   66.66 |   62.62 | ...62,266,282,288
+  ...on-adapter.ts |       0 |        0 |       0 |       0 | 15-18
+  ...tment-link.ts |       0 |        0 |       0 |       0 | 46-201
+  ...ss-service.ts |    75.6 |     62.5 |     100 |      75 | ...72,75-77,94,99
+  ...h-schedule.ts |       0 |        0 |       0 |       0 | 28-76
+  capital-plan.ts  |       0 |        0 |       0 |       0 | 37-103
+  ...l-contract.ts |       0 |        0 |       0 |       0 | 32-90
+  context.ts       |   69.87 |    64.44 |      90 |   69.87 | ...31,240,249,255
+  ...h-schedule.ts |    80.7 |    68.29 |     100 |   83.33 | ...71,143-144,148
+  ...onsumption.ts |       0 |        0 |       0 |       0 | 43-205
+  decision-case.ts |   40.57 |    24.56 |   57.14 |   41.79 | ...42,251,257-278
+  ...evaluation.ts |   71.69 |    53.28 |   95.45 |   72.16 | ...04,306,317-318
+  demand-policy.ts |   81.81 |    60.86 |     100 |   81.81 | 48,54
+  ...unt-factor.ts |   23.46 |    17.64 |      30 |   27.05 | ...-84,97,103-198
+  ...nce-source.ts |    67.6 |    45.33 |   88.88 |   69.23 | ...90,215,225,236
+  ...-cash-flow.ts |       0 |        0 |       0 |       0 | 47-155
+  ...-revisions.ts |       0 |        0 |       0 |       0 | 27-70
+  lineage.ts       |       0 |        0 |       0 |       0 | 18-277
+  ...nt-dataset.ts |   61.03 |    63.72 |      60 |   61.03 | ...55,261,267-269
+  ...ent-record.ts |   26.92 |     13.2 |      50 |   26.92 | ...50,156-159,162
+  measurement.ts   |       0 |        0 |       0 |       0 | 27-109
+  ...ion-record.ts |       0 |        0 |       0 |       0 | 32-75
+  ...ting-model.ts |   66.66 |    53.24 |      75 |    69.3 | ...08,224,233,242
+  ...-revisions.ts |   61.11 |    38.88 |      50 |    64.7 | ...30-132,137-157
+  ...ating-time.ts |   93.54 |       60 |     100 |   93.33 | 53,133
+  ...definition.ts |   77.77 |    79.16 |     100 |   76.47 | 46,51,54,74
+  ...horization.ts |       0 |        0 |       0 |       0 | 44-92
+  ...evaluation.ts |    0.56 |        0 |       0 |     0.6 | 90-493
+  portfolio.ts     |    1.25 |        0 |       0 |    1.35 | 70-183
+  ...-economics.ts |       0 |        0 |       0 |       0 | 5-58
+  ...ne-mapping.ts |       0 |        0 |       0 |       0 | 26-44
+  ...bservation.ts |       0 |        0 |       0 |       0 | 15-105
+  ...ized-value.ts |       0 |        0 |       0 |       0 | 29-131
+  ...yment-plan.ts |   84.44 |    77.27 |     100 |   84.09 | ...,96,99,113,123
+  ...n-revision.ts |       0 |        0 |       0 |       0 | 19-38
+  ...allocation.ts |       0 |        0 |       0 |       0 | 13-84
+  resource-pool.ts |       0 |        0 |       0 |       0 | 40-228
+  ...ue-dataset.ts |       0 |        0 |       0 |       0 | 43-132
+  ...-condition.ts |       0 |        0 |       0 |       0 | 38-112
+  revision.ts      |   53.33 |    74.07 |      75 |   53.33 | ...5,69,77,83-102
+  sensitivity.ts   |       0 |        0 |       0 |       0 | 63-174
+  ...rcial-plan.ts |       0 |        0 |       0 |       0 | 47-97
+  ...ad-binding.ts |   79.54 |    54.54 |     100 |   79.06 | ...09,117,122,127
+  source-rights.ts |   58.02 |    53.26 |      75 |   60.86 | ...03,222,245-250
+  ...ad-mapping.ts |    3.84 |        0 |       0 |    4.16 | 35-105
+  ...equirement.ts |      75 |    81.25 |     100 |      75 | 51,61,68,71,78
+ ...omain/entities |   73.33 |    49.46 |   85.29 |   73.78 |
+  ...ent-option.ts |   70.98 |    49.45 |   84.37 |   71.42 | ...30,773,779,795
+  workload.ts      |     100 |       50 |     100 |     100 | 71
+ src/domain/errors |   26.66 |        0 |   22.22 |   26.66 |
+  domain-error.ts  |   26.66 |        0 |   22.22 |   26.66 | 26-36,48-93
+ ...domain/goodput |       0 |        0 |       0 |       0 |
+  ...y-boundary.ts |       0 |        0 |       0 |       0 | 24-120
+  joint-rate.ts    |       0 |        0 |       0 |       0 | 22-76
+  throughput.ts    |       0 |        0 |       0 |       0 | 5-105
+  ...g-progress.ts |       0 |        0 |       0 |       0 | 26-137
+  validation.ts    |       0 |        0 |       0 |       0 | 6-23
+ ...omain/platform |      50 |       75 |      50 |      50 |
+  ...form-error.ts |       0 |      100 |       0 |       0 | 33-35
+  quotas.ts        |      80 |       75 |     100 |      80 | 29
+ ...latform/access |   78.26 |    41.66 |   83.33 |      80 |
+  authorize.ts     |   63.63 |       40 |      75 |   66.66 | 43,50,56
+  ...permission.ts |    87.5 |       50 |     100 |   85.71 | 136
+ ...platform/audit |   76.05 |     57.5 |   51.51 |   73.84 |
+  audit-action.ts  |   76.05 |     57.5 |   51.51 |   73.84 | ...98,515-548,598
+ ...orm/benchmarks |    0.55 |        0 |       0 |    0.58 |
+  ...mark-group.ts |       0 |        0 |       0 |       0 | 79-131
+  curve-choice.ts  |       0 |        0 |       0 |       0 | 26-87
+  length-match.ts  |    6.66 |        0 |       0 |    6.66 | 44-67
+  ...ance-score.ts |       0 |        0 |       0 |       0 | 16-47
+  ...t-revision.ts |       0 |        0 |       0 |       0 | 8-294
+  ...-selection.ts |       0 |        0 |       0 |       0 | 9-83
+ ...atform/billing |   14.08 |     4.81 |    3.38 |   17.25 |
+  actual-record.ts |   11.94 |        0 |       0 |   14.54 | 49-58,63-130
+  ...ing-values.ts |   76.92 |    83.33 |   33.33 |     100 | 14
+  ...et-actuals.ts |   12.32 |     6.04 |    3.57 |   15.65 | ...-50,53,163-356
+  ...eplacement.ts |       0 |        0 |       0 |       0 | 39-62
+  ...ct-mapping.ts |   10.52 |        0 |       0 |   12.12 | 38-122
+ ...atform/budgets |   17.91 |    17.14 |   26.08 |   19.35 |
+  approval.ts      |      50 |       50 |     100 |      50 | 7,9
+  ...e-snapshot.ts |   76.92 |    76.92 |     100 |   76.92 | 47,56,65
+  ...t-baseline.ts |       0 |        0 |       0 |       0 | 24-48
+  ...comparison.ts |       0 |        0 |       0 |       0 | 57-159
+ ...m/calculations |     100 |    83.33 |     100 |     100 |
+  completeness.ts  |     100 |    83.33 |     100 |     100 | 13
+ ...atform/catalog |    1.57 |     0.92 |    1.92 |    1.76 |
+  ...ata-health.ts |       0 |        0 |       0 |       0 | 7-77
+  model-mapping.ts |       0 |        0 |       0 |       0 | 19-32
+  ...e-evidence.ts |       0 |        0 |       0 |       0 | 9-45
+  ...e-revision.ts |    3.92 |     2.67 |    7.14 |    4.44 | 74-89,97-260
+  ...-gpu-price.ts |       0 |        0 |       0 |       0 | 12-54
+  resolve-price.ts |       0 |        0 |       0 |       0 | 68-285
+  ...e-evidence.ts |       0 |        0 |       0 |       0 | 2-24
+ ...rm/comparisons |       2 |        0 |       0 |    2.43 |
+  comparability.ts |       0 |        0 |       0 |       0 | 11-63
+  comparison.ts    |    2.53 |        0 |       0 |    3.12 | 51-267
+ .../organizations |       0 |        0 |       0 |       0 |
+  invitation.ts    |       0 |        0 |       0 |       0 | 6-99
+  membership.ts    |       0 |        0 |       0 |       0 | 16-102
+  organization.ts  |       0 |        0 |       0 |       0 | 13-43
+ ...tform/projects |   20.93 |    22.22 |   26.66 |   21.95 |
+  project.ts       |      50 |       75 |      50 |      50 | 25,33-46
+  ...input-diff.ts |       0 |        0 |       0 |       0 | 12-45
+  scenario.ts      |   29.41 |    22.22 |   28.57 |   29.41 | 33-35,42,58-91
+ ...rm/publication |       0 |        0 |       0 |       0 |
+  ...og-changes.ts |       0 |        0 |       0 |       0 | 73-268
+  change-set.ts    |       0 |        0 |       0 |       0 | 24-130
+  price-changes.ts |       0 |        0 |       0 |       0 | 15-364
+  ...se-pointer.ts |       0 |        0 |       0 |       0 | 27-77
+ ...atform/sharing |       0 |        0 |       0 |       0 |
+  public-link.ts   |       0 |        0 |       0 |       0 | 11
+ ...omain/policies |   36.64 |    27.27 |   56.41 |   42.45 |
+  ...ish-policy.ts |       0 |        0 |       0 |       0 | 2-47
+  ...sification.ts |       0 |        0 |       0 |       0 | 45-187
+  comparability.ts |    90.9 |    71.42 |    87.5 |   94.44 | 140
+  decision-gate.ts |   72.72 |       60 |   71.42 |   72.72 | 68-75,84
+  eligibility.ts   |   86.95 |    69.69 |     100 |   86.95 | 109,118,133
+ ...omain/services |    37.8 |    20.05 |   45.04 |   38.22 |
+  api-cost.ts      |   18.82 |     3.59 |   29.41 |      20 | ...04-452,467,470
+  ...comparison.ts |    90.9 |       75 |     100 |    90.9 | 44
+  baseline-kind.ts |     100 |     87.5 |     100 |     100 | 28
+  ...comparison.ts |       0 |        0 |       0 |       0 | 27-59
+  crossover.ts     |   48.92 |    34.84 |    57.5 |    48.9 | ...04,534,540-545
+  ...conversion.ts |       0 |        0 |       0 |       0 | 35-47
+  ...-statement.ts |   92.85 |       70 |     100 |   92.85 | 88
+  demand.ts        |   88.23 |       50 |     100 |   88.23 | 97-98
+  experiment.ts    |    0.82 |        0 |       0 |     0.9 | 230-949
+  ...-selection.ts |    7.14 |        0 |       0 |    7.89 | 47,74-257
+  gpu-sizing.ts    |    36.5 |    17.85 |    42.5 |   37.16 | ...33,462,477-483
+  ...comparison.ts |     0.9 |        0 |       0 |       1 | 140-476
+  mix.ts           |    90.4 |    62.79 |   94.73 |   90.09 | ...96,299,327,527
+  model-catalog.ts |      56 |    21.42 |      50 |      56 | 29,35,42,51-76
+  ...erformance.ts |       0 |        0 |       0 |       0 | 36-115
+  ...-freshness.ts |       0 |        0 |       0 |       0 | 6-38
+  ...rring-cost.ts |   76.19 |    26.66 |     100 |   76.19 | 44,111-117,143
+  seat-cost.ts     |      90 |       64 |     100 |   89.47 | 99,113
+  ...-host-cost.ts |   43.51 |    32.65 |   58.33 |   46.07 | ...85,427,546-547
+  sensitivity.ts   |   73.07 |       60 |   86.66 |   68.18 | 66-75
+  ...astructure.ts |   84.09 |    68.42 |   82.35 |   87.17 | 157-162,177
+  throughput.ts    |       0 |      100 |       0 |       0 | 25-47
+  unit-cost.ts     |   66.66 |       40 |      80 |   66.66 | 29-37,79,85-87
+ src/domain/shared |   82.22 |       70 |     100 |   81.81 |
+  input-guards.ts  |   52.94 |       60 |     100 |   52.94 | ...31,40,47,53,63
+  ...ng-reasons.ts |     100 |       75 |     100 |     100 | 18
+ src/domain/tca    |     9.8 |     7.45 |      12 |   10.59 |
+  ...y-revision.ts |     2.7 |        0 |       0 |    2.77 | 59-131
+  cost-ledger.ts   |       0 |        0 |       0 |       0 | 59-219
+  cost-line.ts     |    3.03 |     1.04 |      20 |    3.22 | 89-212
+  decomposition.ts |    1.13 |        0 |       0 |    1.28 | 28-219
+  ...sion-graph.ts |       0 |        0 |       0 |       0 | 6-43
+  recognition.ts   |   37.11 |    31.25 |   41.66 |   41.66 | ...88,190,192-194
+ .../value-objects |   57.32 |    46.23 |   66.32 |   57.32 |
+  cost-boundary.ts |   81.81 |    83.33 |      75 |      80 | 22,31
+  cost-value.ts    |   80.39 |    71.42 |   81.25 |   82.97 | ...20,150-154,159
+  decimal.ts       |   92.64 |    81.63 |   95.23 |   92.64 | 45,64,122,141,168
+  evidence.ts      |   82.35 |       80 |     100 |   81.25 | 63,66,70
+  exchange-rate.ts |       0 |        0 |       0 |       0 | 20-49
+  gpu-hardware.ts  |    6.45 |        0 |       0 |    6.66 | 38-86
+  money.ts         |   86.36 |    66.66 |   92.85 |   86.36 | 25,70,75
+  ...-condition.ts |       0 |        0 |       0 |       0 | 4-22
+  quality-tier.ts  |      90 |    83.33 |     100 |      90 | 15
+  ...nse-target.ts |   22.22 |      100 |       0 |   22.22 | 27-37
+  ...hput-curve.ts |    2.63 |        0 |       0 |    2.63 | 20-116
+  ...-price-key.ts |   22.22 |        0 |       0 |   22.22 | 44-109
+ ...ure/api-client |       0 |        0 |       0 |       0 |
+  ...api-client.ts |       0 |        0 |       0 |       0 | 15-71
+  ...api-client.ts |       0 |        0 |       0 |       0 | 21-169
+  ...api-client.ts |       0 |        0 |       0 |       0 | 25-165
+  ...api-client.ts |       0 |      100 |       0 |       0 | 17-126
+  ...api-client.ts |       0 |        0 |       0 |       0 | 9-42
+  ...api-client.ts |       0 |        0 |       0 |       0 | 16-110
+  ...prise-path.ts |       0 |        0 |       0 |       0 | 3-17
+  ...ile-client.ts |       0 |        0 |       0 |       0 | 5-42
+  ...api-client.ts |       0 |      100 |       0 |       0 | 12-34
+  ...api-client.ts |       0 |        0 |       0 |       0 | 14-71
+  ...api-client.ts |       0 |        0 |       0 |       0 | 9-117
+  ...prise-wire.ts |       0 |        0 |       0 |       0 | 17-22
+  ...api-client.ts |       0 |        0 |       0 |       0 | 16-167
+  ...api-client.ts |       0 |        0 |       0 |       0 | 40-164
+ ...structure/auth |       0 |        0 |       0 |       0 |
+  ...ed-parties.ts |       0 |        0 |       0 |       0 | 5-29
+  ...rent-actor.ts |       0 |        0 |       0 |       0 | 13-39
+  ...y-provider.ts |       0 |        0 |       0 |       0 | 12-23
+  ...iagnostics.ts |       0 |        0 |       0 |       0 | 3-135
+  clerk-webhook.ts |       0 |        0 |       0 |       0 | 21-100
+ ...ucture/billing |       0 |        0 |       0 |       0 |
+  ...-connector.ts |       0 |        0 |       0 |       0 | 25-207
+  ...pi-support.ts |       0 |        0 |       0 |       0 | 29-199
+  ...n-registry.ts |       0 |        0 |       0 |       0 | 9-79
+  ...-connector.ts |       0 |        0 |       0 |       0 | 24-161
+ ...ructure/config |   29.53 |    23.02 |      20 |   30.76 |
+  container.ts     |       0 |        0 |       0 |       0 | 133-193
+  ...orm-config.ts |   48.35 |    43.83 |   38.09 |   50.57 | ...27-238,248-263
+  ...-container.ts |       0 |        0 |       0 |       0 | 91-220
+ ...rastructure/db |   15.82 |     4.77 |   18.05 |   17.18 |
+  backup.ts        |       0 |        0 |       0 |       0 | 30-395
+  client.ts        |       0 |        0 |       0 |       0 | 35-72
+  ...ase-health.ts |       0 |      100 |       0 |       0 | 14-27
+  deploy-run.ts    |       0 |        0 |       0 |       0 | 26-48
+  deploy.ts        |       0 |        0 |       0 |       0 | 22-128
+  ...it-of-work.ts |   21.76 |      9.7 |    42.1 |   24.42 | ...,65,74-289,341
+  ...it-of-work.ts |    87.5 |       50 |   71.42 |   93.33 | 65
+  ...it-of-work.ts |       0 |      100 |       0 |       0 | 14-21
+  ...it-of-work.ts |   96.55 |      100 |   88.88 |   96.55 | 190
+  ...it-of-work.ts |       0 |        0 |       0 |       0 | 19-58
+  errors.ts        |   11.86 |        0 |       0 |   12.28 | 10-11,85-208
+  migrate.ts       |   27.27 |       20 |      25 |   33.33 | 34-51,71
+  pool.ts          |       0 |        0 |       0 |       0 | 10-60
+ ...b/repositories |   18.38 |    14.24 |   21.24 |   19.88 |
+  ...ity-reader.ts |    4.54 |        0 |      25 |    5.88 | 27-79
+  ...repository.ts |   34.14 |       20 |   33.33 |   35.13 | ...12-196,240-294
+  audit-log.ts     |   21.05 |       10 |      40 |      25 | 30,66-91
+  ...repository.ts |   16.66 |        0 |    6.66 |   18.18 | 33,63-142
+  ...repository.ts |    11.9 |        0 |    2.77 |   13.69 | 28,34-178,210-451
+  ...repository.ts |    62.5 |    63.63 |    62.5 |   66.66 | 53-65,94-97
+  ...repository.ts |   47.73 |    41.05 |   51.35 |   52.29 | ...68,373,391-481
+  ...ion-writer.ts |    8.79 |        0 |    2.63 |     9.3 | ...9,31-34,59-382
+  ...positories.ts |       0 |        0 |       0 |       0 | 38-47
+  catalog-scope.ts |      50 |    33.33 |   66.66 |      50 | 9-10,21
+  ...repository.ts |   14.28 |        0 |       4 |   15.68 | ...,88-91,102-290
+  ...repository.ts |    4.76 |        0 |    12.5 |    5.26 | 42-60,77-145
+  ...g-metadata.ts |      50 |       40 |   66.66 |   54.54 | 40,52-60
+  ...repository.ts |    2.36 |     0.77 |    5.55 |     2.7 | 79-413
+  ...ence-store.ts |   11.76 |        0 |       0 |   13.33 | 28,30-33,53-122
+  ...repository.ts |       0 |        0 |       0 |       0 | 27-79
+  ...repository.ts |   58.62 |    63.15 |      40 |   58.62 | 54,67,75,82-109
+  ...repository.ts |    2.76 |      0.4 |    2.22 |    3.12 | 39,47-510
+  ...get-reader.ts |    1.36 |        0 |    3.44 |    1.52 | 42-79,91-393
+  ...et-storage.ts |    4.87 |        0 |       0 |     5.4 | 16-112
+  ...repository.ts |    1.93 |     0.44 |    2.63 |    2.21 | 78-606
+  ...repository.ts |    5.33 |     1.66 |    6.25 |    5.79 | 42-224
+  ...ess-reader.ts |   74.19 |    63.33 |     100 |   88.46 | 48,73,80
+  ...repository.ts |     4.5 |     1.08 |    4.76 |    5.05 | 32-254
+  ...ess-reader.ts |      10 |     6.66 |   33.33 |   11.76 | 20-51
+  ...repository.ts |    58.3 |    47.64 |   87.17 |   63.17 | ...91-896,947-979
+  ...nce-reader.ts |    3.84 |        0 |    4.76 |    4.34 | 45-308
+  ...repository.ts |    4.12 |     1.31 |    6.25 |    4.44 | 45-302
+  ...repository.ts |   65.23 |    64.48 |   85.18 |   70.49 | ...43,451,467-503
+  ...repository.ts |    4.62 |     0.97 |   11.11 |    4.43 | 26,33-267,275-396
+  ...repository.ts |   43.17 |    30.74 |      50 |   46.34 | ...68,574,583-584
+  ...repository.ts |    1.47 |     0.64 |    2.63 |    1.62 | 67-539
+  ...repository.ts |    1.14 |     0.58 |    2.94 |    1.24 | 64-544
+  ...iew-reader.ts |       0 |        0 |       0 |       0 | 37-625
+  ...licy-store.ts |    5.26 |        0 |      20 |    5.55 | 23-72
+  ...sion-store.ts |   13.88 |        0 |    9.09 |    14.7 | ...7,43-46,59-114
+  ...ency-store.ts |   43.75 |       25 |      50 |   42.85 | 21,53-72,94
+  ...repository.ts |    7.37 |        0 |    2.38 |    8.82 | ...60-198,216-514
+  ...ry-support.ts |    8.33 |        0 |       0 |    9.09 | 30,34-144
+  ...repository.ts |    4.16 |        0 |    8.33 |    4.34 | 22,38-128
+  ...repository.ts |   22.72 |       25 |   23.07 |   22.72 | 29-54,67-118
+  ...tion-store.ts |    8.33 |        0 |    6.66 |    8.88 | 15,17,19,47-223
+  ...lth-reader.ts |    5.26 |        0 |      20 |    5.55 | 17-94
+  ...repository.ts |   70.58 |    55.55 |    62.5 |      75 | 31,55-61,68
+  ...repository.ts |   61.53 |    42.85 |   66.66 |   66.66 | 31-43
+  page-cursor.ts   |    5.88 |        0 |       0 |    5.88 | 5-20,28-45
+  ...repository.ts |   16.66 |      100 |      20 |   16.66 | 18,31-57
+  ...repository.ts |   57.14 |       24 |   72.72 |      64 | 95-119
+  ...repository.ts |    8.33 |     3.22 |      10 |    8.69 | 22,39-100
+  ...ark-reader.ts |       0 |        0 |       0 |       0 | 16-91
+  ...ice-reader.ts |       0 |        0 |       0 |       0 | 8-54
+  ...ease-store.ts |   92.85 |       50 |     100 |   92.85 | 63
+  ...ent-source.ts |       0 |        0 |       0 |       0 | 7-15
+  ...references.ts |   46.15 |    16.66 |   66.66 |      50 | 46-61
+  ...repository.ts |   54.54 |    13.33 |   77.77 |   57.14 | 52-56,96-106
+  ...repository.ts |      56 |    37.93 |   77.77 |   60.86 | ...22-129,144-153
+  ...repository.ts |   54.83 |    28.12 |   72.72 |   60.71 | 90,133-160
+  ...heck-store.ts |       0 |        0 |       0 |       0 | 17-56
+  ...repository.ts |    5.71 |     1.56 |   11.11 |    6.06 | 31,41-180
+  ...-reference.ts |    5.55 |        0 |       0 |    6.25 | 17-56
+  ...-reference.ts |       0 |        0 |       0 |       0 | 18-50
+  ...repository.ts |    2.13 |     0.38 |    2.94 |    2.46 | 45-541
+  ...repository.ts |   14.28 |     23.4 |      25 |    17.5 | 33,43-144
+  ...vent-store.ts |   33.33 |      100 |      50 |   33.33 | 12-21
+  ...repository.ts |       0 |        0 |       0 |       0 | 28-267
+  ...ng-support.ts |   64.28 |    53.84 |      40 |   66.66 | 11,14,19,21
+  ...repository.ts |       0 |        0 |       0 |       0 | 30-202
+ ...ture/db/schema |       0 |        0 |       0 |       0 |
+  audit.ts         |       0 |      100 |       0 |       0 | 6-26
+  billing.ts       |       0 |      100 |       0 |       0 | 24-367
+  budgets.ts       |       0 |      100 |       0 |       0 | 18-42
+  comparisons.ts   |       0 |      100 |       0 |       0 | 23-80
+  ...se-context.ts |       0 |      100 |       0 |       0 | 17-72
+  ...on-targets.ts |       0 |      100 |       0 |       0 | 19-98
+  ...-decisions.ts |       0 |      100 |       0 |       0 | 22-538
+  ...e-evidence.ts |       0 |        0 |       0 |       0 | 21-369
+  ...ment-plans.ts |       0 |        0 |       0 |       0 | 22-176
+  ...nvestments.ts |       0 |      100 |       0 |       0 | 44-912
+  ...asurements.ts |       0 |      100 |       0 |       0 | 18-315
+  ...servations.ts |       0 |      100 |       0 |       0 | 19-299
+  ...operations.ts |       0 |      100 |       0 |       0 | 20-183
+  ...ad-mapping.ts |       0 |      100 |       0 |       0 | 19-225
+  ...ad-sources.ts |       0 |      100 |       0 |       0 | 15-52
+  ...-workloads.ts |       0 |      100 |       0 |       0 | 23-160
+  fx-policies.ts   |       0 |      100 |       0 |       0 | 11-25
+  idempotency.ts   |       0 |      100 |       0 |       0 | 14-29
+  identity.ts      |       0 |      100 |       0 |       0 | 14-137
+  ingestion.ts     |       0 |      100 |       0 |       0 | 21-410
+  ...erformance.ts |       0 |      100 |       0 |       0 | 19-138
+  projects.ts      |       0 |      100 |       0 |       0 | 18-187
+  publication.ts   |       0 |      100 |       0 |       0 | 20-331
+  reference.ts     |       0 |      100 |       0 |       0 | 15-99
+  ...led-checks.ts |       0 |      100 |       0 |       0 | 8-16
+  sharing.ts       |       0 |      100 |       0 |       0 | 15-29
+  ...valuations.ts |       0 |      100 |       0 |       0 | 17-40
+  tca-ledger.ts    |       0 |      100 |       0 |       0 | 20-321
+  usage.ts         |       0 |      100 |       0 |       0 | 5-15
+  webhooks.ts      |       0 |      100 |       0 |       0 | 4-11
+ ...ure/enterprise |    7.31 |     2.99 |    9.75 |    8.19 |
+  ...nce-reader.ts |       0 |        0 |       0 |       0 | 12-129
+  ...extraction.ts |       0 |        0 |       0 |       0 | 14-87
+  ...iew-cursor.ts |       0 |        0 |       0 |       0 | 7-35
+  ...review-pdf.ts |       0 |        0 |       0 |       0 | 9-171
+  ...ion-reader.ts |       0 |        0 |       0 |       0 | 10-57
+  ...ent-parser.ts |   12.61 |     8.51 |      25 |   13.82 | ...30,135,138-199
+  ...t-recorder.ts |      75 |      100 |     100 |      75 | 31
+  ...t-recorder.ts |      75 |      100 |     100 |      75 | 15
+  ...nue-parser.ts |    2.85 |        0 |       0 |    3.22 | 23-67
+ ...ructure/export |   46.66 |        0 |       0 |      50 |
+  ...t-exporter.ts |   45.45 |        0 |       0 |      50 | 16-28
+  file-name.ts     |      50 |      100 |       0 |      50 | 5
+  ...t-exporter.ts |      50 |      100 |       0 |      50 | 13
+ ...ucture/hashing |   96.29 |      100 |   81.81 |   95.91 |
+  ...256-hasher.ts |       0 |      100 |       0 |       0 | 8-12
+ ...structure/http |   60.13 |    35.86 |   61.53 |   62.14 |
+  origin.ts        |   66.66 |       75 |     100 |   66.66 | 7
+  request-body.ts  |   79.31 |    66.66 |     100 |   81.48 | 16,20,30-31,44
+  responses.ts     |      50 |     6.66 |   33.33 |      50 | 380-381,423-431
+  route.ts         |   56.31 |    34.23 |      65 |   58.76 | ...42-344,355-455
+  ...rent-actor.ts |       0 |      100 |       0 |       0 | 9
+ ...re/http/routes |    2.51 |     0.74 |    1.78 |    2.73 |
+  ...hmarks-api.ts |       0 |        0 |       0 |       0 | 24-156
+  billing-api.ts   |       0 |        0 |       0 |       0 | 88-562
+  budget-api.ts    |       0 |        0 |       0 |       0 | 25-139
+  ...gement-api.ts |       0 |        0 |       0 |       0 | 103-547
+  catalog.ts       |       0 |        0 |       0 |       0 | 13-98
+  ...omposition.ts |       0 |        0 |       0 |       0 | 54-300
+  ...isions-api.ts |       0 |        0 |       0 |       0 | 41-462
+  ...idence-api.ts |       0 |        0 |       0 |       0 | 67-497
+  ...risons-api.ts |       0 |      100 |       0 |       0 | 14-138
+  ...-plans-api.ts |       0 |        0 |       0 |       0 | 18-228
+  ...tments-api.ts |       0 |        0 |       0 |       0 | 47-920
+  ...ations-api.ts |       0 |        0 |       0 |       0 | 30-557
+  ...ations-api.ts |       0 |        0 |       0 |       0 | 38-294
+  ...ew-pdf-api.ts |       0 |        0 |       0 |       0 | 23-77
+  ...eviews-api.ts |       0 |        0 |       0 |       0 | 29-183
+  ...tcomes-api.ts |       0 |        0 |       0 |       0 | 18-99
+  ...rvices-api.ts |       0 |        0 |       0 |       0 | 36-230
+  ...se-tca-api.ts |       0 |        0 |       0 |       0 | 20-131
+  ...edgers-api.ts |       0 |        0 |       0 |       0 | 19-150
+  ...apping-api.ts |       0 |        0 |       0 |       0 | 33-254
+  ...e-rate-api.ts |       0 |        0 |       0 |       0 | 31-170
+  health.ts        |       0 |      100 |       0 |       0 | 6-10
+  import-api.ts    |       0 |        0 |       0 |       0 | 14-53
+  ingestion-api.ts |       0 |        0 |       0 |       0 | 64-164
+  ...rmance-api.ts |       0 |        0 |       0 |       0 | 17-147
+  ...gement-api.ts |       0 |        0 |       0 |       0 | 28-188
+  ...health-api.ts |       0 |        0 |       0 |       0 | 16-27
+  ...zation-api.ts |       0 |        0 |       0 |       0 | 54-586
+  ...omposition.ts |       0 |        0 |       0 |       0 | 88-461
+  ...m-role-api.ts |       0 |        0 |       0 |       0 | 27-107
+  project-api.ts   |   37.79 |    14.58 |   20.75 |   39.83 | ...93-501,514-523
+  ...c-link-api.ts |       0 |        0 |       0 |       0 | 29-163
+  ...ed-catalog.ts |       0 |        0 |       0 |       0 | 19-199
+ ...e/http/schemas |   53.84 |      100 |       0 |   53.84 |
+  ...et-schemas.ts |       0 |      100 |       0 |       0 | 3-11
+ ...ructure/import |       0 |        0 |       0 |       0 |
+  ...csv-parser.ts |       0 |        0 |       0 |       0 | 15-138
+  csv-tokenizer.ts |       0 |        0 |       0 |       0 | 9-81
+  ...ile-parser.ts |       0 |        0 |       0 |       0 | 16-210
+  ...csv-parser.ts |       0 |        0 |       0 |       0 | 14-159
+ ...ture/ingestion |       0 |        0 |       0 |       0 |
+  ...connectors.ts |       0 |        0 |       0 |       0 | 65-328
+  ...led-groups.ts |       0 |        0 |       0 |       0 | 11-56
+  ...e-registry.ts |       0 |        0 |       0 |       0 | 6-215
+  source-rows.ts   |       0 |        0 |       0 |       0 | 21-104
+ ...on/aggregators |       0 |        0 |       0 |       0 |
+  ...gator-rows.ts |       0 |        0 |       0 |       0 | 11-54
+  ...rices-feed.ts |       0 |        0 |       0 |       0 | 8-45
+  ...s-dev-feed.ts |       0 |        0 |       0 |       0 | 13-123
+  ...odels-feed.ts |       0 |        0 |       0 |       0 | 15-44
+  ...types-feed.ts |       0 |        0 |       0 |       0 | 9-48
+ ...icial-analysis |       0 |        0 |       0 |       0 |
+  connector.ts     |       0 |        0 |       0 |       0 | 9-98
+  cross-check.ts   |       0 |        0 |       0 |       0 | 19-32
+  ...-connector.ts |       0 |        0 |       0 |       0 | 14-145
+ .../ingestion/aws |       0 |        0 |       0 |       0 |
+  ...-connector.ts |       0 |        0 |       0 |       0 | 23-322
+  ...-connector.ts |       0 |        0 |       0 |       0 | 18-134
+  ...ing-client.ts |       0 |        0 |       0 |       0 | 10-17
+ ...ngestion/azure |       0 |        0 |       0 |       0 |
+  ...-connector.ts |       0 |        0 |       0 |       0 | 20-217
+  ...-connector.ts |       0 |        0 |       0 |       0 | 18-111
+  ...etail-page.ts |       0 |        0 |       0 |       0 | 6-52
+ ...ngestion/epoch |       0 |        0 |       0 |       0 |
+  ...d-snapshot.ts |       0 |        0 |       0 |       0 | 22-299
+  connector.ts     |       0 |        0 |       0 |       0 | 19-195
+  csv.ts           |       0 |        0 |       0 |       0 | 6-70
+  epoch-schema.ts  |       0 |        0 |       0 |       0 | 7-58
+  ...-connector.ts |       0 |        0 |       0 |       0 | 17-91
+  zip-reader.ts    |       0 |        0 |       0 |       0 | 6-163
+ ...e/ingestion/fx |       0 |        0 |       0 |       0 |
+  ...-connector.ts |       0 |        0 |       0 |       0 | 11-97
+ .../ingestion/gpu |       0 |        0 |       0 |       0 |
+  ...-connector.ts |       0 |        0 |       0 |       0 | 12-107
+  ...-connector.ts |       0 |        0 |       0 |       0 | 7-61
+  ...-connector.ts |       0 |        0 |       0 |       0 | 7-69
+  ...-connector.ts |       0 |        0 |       0 |       0 | 7-63
+  ...-connector.ts |       0 |        0 |       0 |       0 | 8-79
+  gpu-rows.ts      |       0 |        0 |       0 |       0 | 13-177
+  ...-connector.ts |       0 |        0 |       0 |       0 | 7-46
+  ...-connector.ts |       0 |        0 |       0 |       0 | 7-56
+  ...-connector.ts |       0 |        0 |       0 |       0 | 7-89
+  ...-connector.ts |       0 |        0 |       0 |       0 | 10-80
+  ...-connector.ts |       0 |        0 |       0 |       0 | 7-50
+  ...-connector.ts |       0 |        0 |       0 |       0 | 8-66
+  ...-connector.ts |       0 |        0 |       0 |       0 | 8-66
+ ...ingestion/html |       0 |        0 |       0 |       0 |
+  html-page.ts     |       0 |        0 |       0 |       0 | 15-102
+  ...ling-fetch.ts |       0 |        0 |       0 |       0 | 5-62
+ ...ingestion/http |       0 |        0 |       0 |       0 |
+  ...ttp-client.ts |       0 |        0 |       0 |       0 | 7-445
+ ...tion/inference |       0 |        0 |       0 |       0 |
+  ...-connector.ts |       0 |        0 |       0 |       0 | 23-130
+  model-list.ts    |       0 |        0 |       0 |       0 | 16-77
+  ...-connector.ts |       0 |        0 |       0 |       0 | 24-179
+  ...-connector.ts |       0 |        0 |       0 |       0 | 25-124
+ ...ion/inferencex |       0 |        0 |       0 |       0 |
+  ...hmark-rows.ts |       0 |        0 |       0 |       0 | 7-65
+  ...d-snapshot.ts |       0 |        0 |       0 |       0 | 22-235
+  connector.ts     |       0 |        0 |       0 |       0 | 14-210
+  ...cex-schema.ts |       0 |      100 |     100 |       0 | 6-49
+  ...-connector.ts |       0 |        0 |       0 |       0 | 18-75
+ ...stion/markdown |       0 |        0 |       0 |       0 |
+  ...down-table.ts |       0 |        0 |       0 |       0 | 18-90
+ .../ingestion/oci |       0 |        0 |       0 |       0 |
+  ...-connector.ts |       0 |        0 |       0 |       0 | 19-120
+ ...stion/official |       0 |        0 |       0 |       0 |
+  ...-connector.ts |       0 |        0 |       0 |       0 | 20-134
+  ...-connector.ts |       0 |        0 |       0 |       0 | 13-96
+  ...-connector.ts |       0 |        0 |       0 |       0 | 13-262
+  markdown-page.ts |       0 |        0 |       0 |       0 | 16-87
+  ...-connector.ts |       0 |        0 |       0 |       0 | 19-140
+  ...-connector.ts |       0 |        0 |       0 |       0 | 19-108
+ ...ion/openrouter |       0 |        0 |       0 |       0 |
+  ...-connector.ts |       0 |        0 |       0 |       0 | 17-136
+ ...ngestion/units |   16.12 |        0 |       0 |   19.23 |
+  source-units.ts  |   16.12 |        0 |       0 |   19.23 | 14-36,46-51,70-77
+ ...ucture/parsers |      80 |    72.72 |     100 |   78.57 |
+  ...ase-parser.ts |   88.88 |       50 |     100 |    87.5 | 15
+  ...put-parser.ts |   66.66 |    77.77 |     100 |   66.66 | 19,31
+ ...re/persistence |    32.5 |     5.31 |   16.83 |    34.3 |
+  ...repository.ts |       0 |        0 |       0 |       0 | 25-202
+  ...repository.ts |       0 |        0 |       0 |       0 | 20-188
+  ...ice-schema.ts |   92.85 |        0 |     100 |   92.85 | 28
+  ...ase-schema.ts |   33.33 |        0 |    6.66 |   36.36 | ...77,145,292-313
+  ...get-schema.ts |    6.66 |        0 |       0 |    8.33 | 19-51
+  ...ion-schema.ts |   14.81 |        0 |       0 |   16.66 | 71-108
+  ...ext-schema.ts |    82.6 |        0 |      50 |   86.36 | 26,72,100
+  ...t-registry.ts |    6.66 |        0 |       0 |    7.69 | 52-68
+  ...ion-schema.ts |   33.33 |        0 |       0 |    37.5 | 104-133
+  ...nce-schema.ts |   84.84 |       55 |     100 |   83.87 | 29,64,121,123,193
+  ...lan-schema.ts |   76.92 |      100 |      50 |   76.92 | 64-67
+  ...ent-schema.ts |   57.89 |        0 |   11.11 |   61.11 | ...,47-50,279-299
+  ...ent-schema.ts |      96 |        0 |     100 |      96 | 26
+  ...ion-schema.ts |      60 |        0 |       0 |      60 | 53-56,173-176
+  ...ing-schema.ts |   86.36 |        0 |   33.33 |   86.36 | 85-90,205
+  ...ion-schema.ts |   41.66 |        0 |       0 |   41.66 | 25,101-116
+  ...iew-schema.ts |       0 |        0 |       0 |       0 | 15-175
+  ...ing-schema.ts |   54.54 |        0 |       0 |   54.54 | 29-32,63-65
+  ...repository.ts |       0 |        0 |       0 |       0 | 15-130
+  ...ent-schema.ts |   47.22 |    20.73 |   18.18 |   49.27 | ...75,382,384-465
+  ...ort-schema.ts |      20 |      100 |       0 |      20 | 43-50
+  ...rio-schema.ts |   56.52 |     4.76 |      20 |   60.93 | ...47,355-390,401
+  ...ger-schema.ts |   31.03 |        0 |      10 |   31.03 | ...,80-89,206-235
+  ...ult-schema.ts |   26.66 |        0 |       0 |   29.62 | ...02-106,117-163
+  ...rio-schema.ts |   23.07 |        0 |       0 |      25 | 36-62
+  ...tate-codec.ts |       0 |        0 |       0 |       0 | 20-172
+ ...re/publication |       0 |        0 |       0 |       0 |
+  ...e-compiler.ts |       0 |        0 |       0 |       0 | 17-159
+  ...e-compiler.ts |       0 |        0 |       0 |       0 | 44-429
+ ...reference-data |   28.34 |    20.73 |   33.64 |    29.1 |
+  ...benchmarks.ts |      25 |        0 |       0 |      25 | ...9,67-69,81-101
+  ...del-sample.ts |       0 |      100 |       0 |       0 | 5-24
+  ...est-schema.ts |      80 |      100 |       0 |      80 | 6
+  ...log-schema.ts |   93.33 |      100 |      50 |   92.85 | 55
+  current-data.ts  |       0 |        0 |       0 |       0 | 23-86
+  ...log-schema.ts |      80 |      100 |       0 |     100 |
+  ...repository.ts |       0 |        0 |       0 |       0 | 18-70
+  ...ate-reader.ts |       0 |        0 |       0 |       0 | 6-33
+  ...repository.ts |       0 |        0 |       0 |       0 | 11-55
+  ...repository.ts |       0 |        0 |       0 |       0 | 14-104
+  ...rence-data.ts |       0 |        0 |       0 |       0 | 26-274
+  ...repository.ts |       0 |        0 |       0 |       0 | 41-273
+  ...repository.ts |       0 |        0 |       0 |       0 | 14-63
+  ...repository.ts |       0 |        0 |       0 |       0 | 15-63
+  ...repository.ts |   47.82 |    22.58 |   45.45 |   51.16 | ...,89,94-106,115
+  ...repository.ts |       0 |        0 |       0 |       0 | 18-122
+  ...repository.ts |   70.69 |    55.87 |   82.35 |   69.53 | ...1,735,791,1018
+  ...hot-schema.ts |   19.71 |        0 |       0 |   21.21 | ...36,277,295-298
+  ...ion-schema.ts |       0 |        0 |       0 |       0 | 10-77
+  ...ion-schema.ts |      50 |        0 |       0 |   52.94 | 16,112-131
+  ...repository.ts |    6.97 |        0 |      20 |    7.31 | 23-39,56-138
+  ...-snapshots.ts |       0 |        0 |       0 |       0 | 22-222
+  ...e-catalogs.ts |       0 |        0 |       0 |       0 | 12-102
+  schema.ts        |   95.45 |      100 |   66.66 |   95.45 | 74
+ ...ructure/system |       0 |        0 |       0 |       0 |
+  ...-generator.ts |       0 |      100 |       0 |       0 | 7
+  ...m-services.ts |       0 |        0 |       0 |       0 | 7-35
+ ...astructure/tca |    12.5 |        0 |       0 |   13.33 |
+  ...t-registry.ts |    12.5 |        0 |       0 |   13.33 | 18-54
+ src/presentation  |       0 |        0 |       0 |       0 |
+  copy.ts          |       0 |        0 |       0 |       0 | 3-2509
+ ...ion/components |       0 |        0 |       0 |       0 |
+  app-shell.tsx    |       0 |      100 |       0 |       0 | 20-23
+  ...tion-list.tsx |       0 |        0 |       0 |       0 | 24-90
+  ...et-editor.tsx |       0 |        0 |       0 |       0 | 1-162
+  ...og-screen.tsx |       0 |        0 |       0 |       0 | 1-681
+  ...checklist.tsx |       0 |        0 |       0 |       0 | 22-45
+  ...ion-table.tsx |       0 |        0 |       0 |       0 | 1-649
+  context-bar.tsx  |       0 |        0 |       0 |       0 | 1-772
+  ...alue-cell.tsx |       0 |        0 |       0 |       0 | 16-67
+  ...ver-chart.tsx |       0 |        0 |       0 |       0 | 1-245
+  ...-controls.tsx |       0 |        0 |       0 |       0 | 42-238
+  ...r-ranking.tsx |       0 |        0 |       0 |       0 | 23-57
+  ...er-screen.tsx |       0 |        0 |       0 |       0 | 1-325
+  ...oard-grid.tsx |       0 |        0 |       0 |       0 | 18-40
+  ...sion-card.tsx |       0 |        0 |       0 |       0 | 16-58
+  ...-evidence.tsx |       0 |        0 |       0 |       0 | 22-67
+  ...ry-screen.tsx |       0 |        0 |       0 |       0 | 1-546
+  download-file.ts |       0 |      100 |       0 |       0 | 5-12
+  ...ce-button.tsx |       0 |        0 |       0 |       0 | 16
+  ...ce-drawer.tsx |       0 |        0 |       0 |       0 | 1-252
+  ...le-notice.tsx |       0 |        0 |       0 |       0 | 6-42
+  ...ment-card.tsx |       0 |        0 |       0 |       0 | 1-540
+  ...ect-chart.tsx |       0 |        0 |       0 |       0 | 1-266
+  ...nt-totals.tsx |       0 |        0 |       0 |       0 | 30-98
+  ...oad-table.tsx |       0 |        0 |       0 |       0 | 27-99
+  ...ts-screen.tsx |       0 |        0 |       0 |       0 | 1-361
+  fx-selector.tsx  |       0 |        0 |       0 |       0 | 1-162
+  ...on-screen.tsx |       0 |        0 |       0 |       0 | 1-1046
+  ...rt-echarts.ts |       0 |        0 |       0 |       0 | 17-69
+  ...art-option.ts |       0 |        0 |       0 |       0 | 24-167
+  ...rve-chart.tsx |       0 |        0 |       0 |       0 | 1-118
+  kpi-strip.tsx    |       0 |        0 |       0 |       0 | 46-266
+  mix-builder.tsx  |       0 |        0 |       0 |       0 | 1-233
+  mix-matrix.tsx   |       0 |        0 |       0 |       0 | 1-466
+  mix-summary.tsx  |       0 |        0 |       0 |       0 | 23-158
+  ...ce-screen.tsx |       0 |        0 |       0 |       0 | 1-926
+  ...rt-echarts.ts |       0 |        0 |       0 |       0 | 10-40
+  ...art-option.ts |       0 |        0 |       0 |       0 | 12-82
+  ...ter-chart.tsx |       0 |        0 |       0 |       0 | 1-85
+  nav-rail.tsx     |       0 |        0 |       0 |       0 | 14-356
+  ...nd-screen.tsx |       0 |      100 |       0 |       0 | 8
+  ...ns-drawer.tsx |       0 |        0 |       0 |       0 | 1-396
+  page-header.tsx  |       0 |        0 |       0 |       0 | 1-25
+  ...ost-chart.tsx |       0 |        0 |       0 |       0 | 1-326
+  ...n-summary.tsx |       0 |        0 |       0 |       0 | 1-130
+  ...mix-panel.tsx |       0 |        0 |       0 |       0 | 39-228
+  record-line.tsx  |       0 |        0 |       0 |       0 | 8-9
+  ...ion-field.tsx |       0 |        0 |       0 |       0 | 1-303
+  report-brief.tsx |       0 |        0 |       0 |       0 | 11-106
+  ...rt-screen.tsx |       0 |        0 |       0 |       0 | 1-279
+  report-view.tsx  |       0 |        0 |       0 |       0 | 29-619
+  review-home.tsx  |       0 |        0 |       0 |       0 | 1-66
+  ...ario-gate.tsx |       0 |        0 |       0 |       0 | 19-70
+  ...o-library.tsx |       0 |        0 |       0 |       0 | 1-555
+  ...ll-region.tsx |       0 |        0 |       0 |       0 | 1-130
+  ...ity-chart.tsx |       0 |        0 |       0 |       0 | 21-140
+  side-drawer.tsx  |       0 |        0 |       0 |       0 | 1-141
+  status-icon.tsx  |       0 |        0 |       0 |       0 | 7-27
+  term-tooltip.tsx |       0 |        0 |       0 |       0 | 1-31
+  ...ut-import.tsx |       0 |        0 |       0 |       0 | 1-362
+  ...ce-banner.tsx |       0 |        0 |       0 |       0 | 21-75
+  ...oint-card.tsx |       0 |        0 |       0 |       0 | 25-61
+  ...bar-offset.ts |       0 |        0 |       0 |       0 | 1-28
+  ...ment-width.ts |       0 |        0 |       0 |       0 | 1-39
+  ...ice-table.tsx |       0 |        0 |       0 |       0 | 15-152
+  ...de-toggle.tsx |       0 |      100 |       0 |       0 | 5-22
+  ...ds-screen.tsx |       0 |        0 |       0 |       0 | 1-316
+ ...nents/platform |       0 |        0 |       0 |       0 |
+  ...nt-screen.tsx |       0 |        0 |       0 |       0 | 1-254
+  audit-log.tsx    |       0 |        0 |       0 |       0 | 1-171
+  ...on-dialog.tsx |       0 |        0 |       0 |       0 | 1-75
+  ...t-actuals.tsx |       0 |        0 |       0 |       0 | 1-615
+  ...et-screen.tsx |       0 |        0 |       0 |       0 | 1-368
+  ...-failures.tsx |       0 |        0 |       0 |       0 | 12-26
+  ...anagement.tsx |       0 |        0 |       0 |       0 | 1-1007
+  ...et-detail.tsx |       0 |        0 |       0 |       0 | 1-738
+  ...unt-table.tsx |       0 |        0 |       0 |       0 | 26-39
+  comparisons.tsx  |       0 |        0 |       0 |       0 | 1-456
+  ...rm-dialog.tsx |       0 |        0 |       0 |       0 | 1-58
+  fork-dialog.tsx  |       0 |        0 |       0 |       0 | 1-90
+  ...rt-dialog.tsx |       0 |        0 |       0 |       0 | 1-148
+  ...ta-review.tsx |       0 |        0 |       0 |       0 | 41-484
+  ...n-billing.tsx |       0 |        0 |       0 |       0 | 1-681
+  ...nge-rates.tsx |       0 |        0 |       0 |       0 | 1-189
+  ...-settings.tsx |       0 |        0 |       0 |       0 | 1-466
+  ...orm-roles.tsx |       0 |        0 |       0 |       0 | 1-180
+  ...orm-table.tsx |       0 |      100 |       0 |       0 | 13
+  ...form-tabs.tsx |       0 |        0 |       0 |       0 | 1-49
+  ...cy-notice.tsx |       0 |      100 |       0 |       0 | 5-15
+  ...ct-detail.tsx |       0 |        0 |       0 |       0 | 1-306
+  project-form.tsx |       0 |        0 |       0 |       0 | 1-64
+  project-list.tsx |       0 |        0 |       0 |       0 | 1-139
+  ...nks-panel.tsx |       0 |        0 |       0 |       0 | 1-198
+  run-status.tsx   |       0 |        0 |       0 |       0 | 5
+  save-dialogs.tsx |       0 |        0 |       0 |       0 | 1-191
+  ...o-context.tsx |       0 |        0 |       0 |       0 | 1-31
+  ...ario-page.tsx |       0 |        0 |       0 |       0 | 1-441
+  ...-revision.tsx |       0 |        0 |       0 |       0 | 1-115
+  ...ed-report.tsx |       0 |        0 |       0 |       0 | 1-355
+ ...ion/enterprise |       0 |        0 |       0 |       0 |
+  ...ls-screen.tsx |       0 |        0 |       0 |       0 | 1-364
+  ...on-screen.tsx |       0 |        0 |       0 |       0 | 1-126
+  ...ct-screen.tsx |       0 |        0 |       0 |       0 | 1-115
+  ...ion-panel.tsx |       0 |        0 |       0 |       0 | 1-194
+  ...cy-editor.tsx |       0 |        0 |       0 |       0 | 1-175
+  ...cs-screen.tsx |       0 |        0 |       0 |       0 | 1-94
+  ...ise-shell.tsx |       0 |        0 |       0 |       0 | 1-284
+  ...ise-state.tsx |       0 |        0 |       0 |       0 | 1-26
+  ...ew-report.tsx |       0 |        0 |       0 |       0 | 1-27
+  ...-examples.tsx |       0 |        0 |       0 |       0 | 1-16
+  ...ns-screen.tsx |       0 |        0 |       0 |       0 | 1-97
+  ...ew-screen.tsx |       0 |        0 |       0 |       0 | 1-252
+  ...io-screen.tsx |       0 |        0 |       0 |       0 | 1-498
+  ...nue-panel.tsx |       0 |        0 |       0 |       0 | 1-154
+  ...ct-screen.tsx |       0 |        0 |       0 |       0 | 1-144
+  ...an-editor.tsx |       0 |        0 |       0 |       0 | 1-272
+  ...ce-screen.tsx |       0 |        0 |       0 |       0 | 1-144
+  ...ew-screen.tsx |       0 |        0 |       0 |       0 | 1-217
+  ...en-dialog.tsx |       0 |        0 |       0 |       0 | 1-47
+  ...rimitives.tsx |       0 |        0 |       0 |       0 | 1-155
+  ...ent-panel.tsx |       0 |        0 |       0 |       0 | 1-197
+  ...tca-panel.tsx |       0 |        0 |       0 |       0 | 1-168
+  ...ce-screen.tsx |       0 |        0 |       0 |       0 | 1-145
+  ...ail-panel.tsx |       0 |        0 |       0 |       0 | 1-399
+  ...-feedback.tsx |       0 |        0 |       0 |       0 | 1-22
+ ...ation/platform |       0 |        0 |       0 |       0 |
+  ...form-error.ts |       0 |        0 |       0 |       0 | 16-66
+  redirect.ts      |       0 |        0 |       0 |       0 | 1-19
+ ...entation/state |       0 |        0 |       0 |       0 |
+  ...ata-watch.tsx |       0 |        0 |       0 |       0 | 1-67
+  ...rio-store.tsx |       0 |        0 |       0 |       0 | 1-587
+ ...on/view-models |       0 |        0 |       0 |       0 |
+  ...provements.ts |       0 |        0 |       0 |       0 | 11-20
+  ...n-decision.ts |       0 |        0 |       0 |       0 | 15-18
+  ...tion-range.ts |       0 |        0 |       0 |       0 | 17-36
+  baseline-name.ts |       0 |        0 |       0 |       0 | 13-23
+  catalog-list.ts  |       0 |        0 |       0 |       0 | 7-45
+  ...management.ts |       0 |        0 |       0 |       0 | 9-286
+  catalog-view.ts  |       0 |        0 |       0 |       0 | 21-250
+  ...ged-fields.ts |       0 |        0 |       0 |       0 | 3-21
+  ...ity-checks.ts |       0 |        0 |       0 |       0 | 30-95
+  ...son-labels.ts |       0 |        0 |       0 |       0 | 10-66
+  ...over-chart.ts |       0 |        0 |       0 |       0 | 74-363
+  ...sover-text.ts |       0 |        0 |       0 |       0 | 30-180
+  decimal-text.ts  |       0 |        0 |       0 |       0 | 1-27
+  ...ject-names.ts |       0 |        0 |       0 |       0 | 10-30
+  ...ment-edits.ts |       0 |        0 |       0 |       0 | 28-107
+  ...fect-chart.ts |       0 |        0 |       0 |       0 | 10-217
+  ...t-evidence.ts |       0 |        0 |       0 |       0 | 38-163
+  ...iment-text.ts |       0 |        0 |       0 |       0 | 17-120
+  format.ts        |       0 |        0 |       0 |       0 | 13-237
+  fx-selection.ts  |       0 |        0 |       0 |       0 | 12-82
+  ...ice-source.ts |       0 |        0 |       0 |       0 | 15-22
+  ...conclusion.ts |       0 |        0 |       0 |       0 | 16-52
+  ...urve-chart.ts |       0 |        0 |       0 |       0 | 13-267
+  ...are-report.ts |       0 |        0 |       0 |       0 | 36-156
+  ...reen-state.ts |       0 |        0 |       0 |       0 | 18-108
+  mix-matrix.ts    |       0 |        0 |       0 |       0 | 14-56
+  ...ance-table.ts |       0 |        0 |       0 |       0 | 29-83
+  ...tter-chart.ts |       0 |        0 |       0 |       0 | 14-135
+  ...reen-state.ts |       0 |        0 |       0 |       0 | 11-108
+  percent.ts       |       0 |        0 |       0 |       0 | 11-38
+  ...cost-chart.ts |       0 |        0 |       0 |       0 | 7-167
+  ...nput-label.ts |       0 |        0 |       0 |       0 | 3-21
+  report-view.ts   |       0 |        0 |       0 |       0 | 64-556
+  ...ario-edits.ts |       0 |        0 |       0 |       0 | 21-145
+  screen-result.ts |       0 |        0 |       0 |       0 | 8-57
+  ...ement-text.ts |       0 |        0 |       0 |       0 | 50-177
+  ...eport-view.ts |       0 |        0 |       0 |       0 | 32-223
+  summary-basis.ts |       0 |        0 |       0 |       0 | 20-52
+  ...y-evidence.ts |       0 |        0 |       0 |       0 | 31-93
+  tipping-text.ts  |       0 |        0 |       0 |       0 | 20-122
+  token-units.ts   |       0 |        0 |       0 |       0 | 5-15
+  ...s-evidence.ts |       0 |        0 |       0 |       0 | 42-146
+  user-label.ts    |       0 |        0 |       0 |       0 | 6
+  ...-selection.ts |       0 |        0 |       0 |       0 | 12-58
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 14.21% ( 5303/37312 )
+Branches     : 10.18% ( 3306/32453 )
+Functions    : 14.13% ( 1486/10514 )
+Lines        : 14.94% ( 5083/34018 )
+================================================================================
+ERROR: Coverage for lines (29.58%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for functions (34.74%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for statements (28.4%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for branches (19.56%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for lines (16.62%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for functions (21.09%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for statements (15.98%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for branches (12.92%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for lines (14.17%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for functions (12.64%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for statements (13.18%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for branches (9.21%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for lines (0%) does not meet "src/presentation/**" threshold (70%)
+ERROR: Coverage for functions (0%) does not meet "src/presentation/**" threshold (70%)
+ERROR: Coverage for statements (0%) does not meet "src/presentation/**" threshold (70%)
+ERROR: Coverage for branches (0%) does not meet "src/presentation/**" threshold (70%)
