@@ -1,0 +1,59 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations-cross
+
+ ✓ |db| test/integration/db/enterprise/observation-economic-evaluation.test.ts (4 tests) 10145ms
+   ✓ 고정 원장·관측·가치에서 Economic1 실제 저장 (4)
+     ✓ V14 가치 반려·명시 신호·새 평가 연결 뒤에도 과거 고정 결과는 불변이다 6178ms
+     ✓ 독립 oracle 비용5450만·순편익550만·가정ROI0.55와 고정 manifest를 저장한다 1481ms
+     ✓ 자료가 없는 가치는 미확인이고 다른 기간/업무 평가 결합을 차단한다 1228ms
+     ✓ 중복 value revision 입력을 차단하고 감사 실패 시 실행 저장을 rollback한다 1256ms
+stderr | test/integration/http/enterprise/observation-cross-workflows.test.ts > E06 실제 E02·관측 UoW·등록 감사 HTTP 교차검증 > Economic1은 실제 ledger·dataset·value junction을 고정하며 정상 백업을 엄격 복원한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/http/enterprise/observation-cross-workflows.test.ts > E06 실제 E02·관측 UoW·등록 감사 HTTP 교차검증 > 변조 engine는 고정 reader와 실제 백업 복원에서 fallback 없이 실패한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/http/enterprise/observation-cross-workflows.test.ts > E06 실제 E02·관측 UoW·등록 감사 HTTP 교차검증 > 변조 value_hash는 고정 reader와 실제 백업 복원에서 fallback 없이 실패한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ✓ |db| test/integration/http/enterprise/observation-cross-workflows.test.ts (17 tests) 151865ms
+   ✓ E06 실제 E02·관측 UoW·등록 감사 HTTP 교차검증 (17)
+     ✓ measurement 확정·재방문·정정·동일키 반복과 stale CAS를 실제 감사와 대사한다 9286ms
+     ✓ 확정 직전 실제 E02 process 권리 회수는 저장을 거부하고 다른 조직 원천을 찾지 못한다 7880ms
+     ✓ 등록 audit_events의 실제 SQL 실패는 업무·감사·멱등을 함께 rollback한다 8807ms
+     ✓ Economic1은 실제 ledger·dataset·value junction을 고정하며 정상 백업을 엄격 복원한다 14940ms
+     ✓ 최신 value 반려는 과거 claim을 지정한 새 경제성을 미확인으로 만들고 과거 고정을 보존한다 8949ms
+     ✓ 같은 효과의 두 representative는 unknown이며 제외 개정의 고정 선택으로 중복 편익을 막는다 9474ms
+     ✓ Economic1 현재 process 권리·withdrawn 상태와 과거 read 권리 축을 구분한다 10482ms
+     ✓ 현재 E02 process 권리 회수 뒤 Economic1 동일키 재전송을 거부하고 저장 응답은 보존한다 8436ms
+     ✓ 변조 engine는 고정 reader와 실제 백업 복원에서 fallback 없이 실패한다 10644ms
+     ✓ 변조 value_hash는 고정 reader와 실제 백업 복원에서 fallback 없이 실패한다 11236ms
+     ✓ manual·deadline GET은 쓰지 않으며 명시 signal 반복 클릭은 한 원인으로 고정한다 7048ms
+     ✓ 실제 E02 corrected 상태를 evidence_event GET에 반영하고 signal을 자동 저장하지 않는다 7300ms
+     ✓ 실제 E02 rejected 상태를 evidence_event GET에 반영하고 signal을 자동 저장하지 않는다 6388ms
+     ✓ 실제 E02 withdrawn 상태를 evidence_event GET에 반영하고 signal을 자동 저장하지 않는다 7741ms
+     ✓ metric reader는 실제 확정 outcome 1을 사용하고 다른 단위·기간과 unsupported 지표를 미확인으로 둔다 8575ms
+     ✓ 독립 revenue CSV 정규화·확정·재방문·같은키 반복은 비용과 분리되고 합성 매출로 남는다 7732ms
+     ✓ 현재 membership 회수는 실제 권리·근거가 남아도 value GET과 멱등 replay를 거부한다 6941ms
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  22:27:52
+   Duration  154.49s (tests 97%, transform 2%, import 1%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations-cross/docs/operations/enterprise-ai-economics/observations-cross/replay-green-results.json

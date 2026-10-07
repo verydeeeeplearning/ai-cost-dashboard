@@ -373,22 +373,41 @@ describe('E06 실제 E02·관측 UoW·등록 감사 HTTP 교차검증', () => {
     const successful = await http(f.routes.economicEvaluate, b.body, {}, saved.key)
     expect(passed<EconomicEvaluationRevision>(successful)).toEqual(saved.revision)
     const stored = () =>
-      f.database.client.query(
+      f.database.client.query<{ status: string; response_status: number; response_body: string }>(
         `select status,response_status,response_body::text from idempotency_keys where actor_user_id=$1 and key=$2`,
         [USER_ID, saved.key],
       )
     const fixedResponse = (await stored()).rows
+    expect(fixedResponse).toEqual([
+      { status: 'completed', response_status: 201, response_body: expect.any(String) },
+    ])
+    expect(JSON.parse(String(fixedResponse[0]!.response_body))).toEqual(saved.revision)
+    const unchangedJsonb = async () => {
+      const checked = await f.database.client.query<{
+        body_equal: boolean
+        status: string
+        response_status: number
+      }>(
+        'select response_body=$3::jsonb as body_equal,status,response_status from idempotency_keys where actor_user_id=$1 and key=$2',
+        [USER_ID, saved.key, fixedResponse[0]!.response_body],
+      )
+      expect(checked.rows).toEqual([
+        { body_equal: true, status: 'completed', response_status: 201 },
+      ])
+    }
     await f.reviseRights({ process: 'denied' })
     const before = await totals()
     const replay = await http(f.routes.economicEvaluate, b.body, {}, saved.key)
     expect(replay).toMatchObject({ status: 403, body: { code: 'EVIDENCE_ACCESS_REVOKED' } })
     expect(await totals()).toEqual(before)
     expect((await stored()).rows).toEqual(fixedResponse)
+    await unchangedJsonb()
     const historical = passed<ObservationViewDto>(
       await http(f.routes.economicRead, undefined, { runId: saved.revision.id }),
       200,
     )
     expect(historical.revision).toEqual(saved.revision)
+    await unchangedJsonb()
     await f.reviseRights({ process: 'allowed' })
     expect(
       passed<EconomicEvaluationRevision>(
@@ -396,6 +415,7 @@ describe('E06 실제 E02·관측 UoW·등록 감사 HTTP 교차검증', () => {
       ),
     ).toEqual(saved.revision)
     expect((await stored()).rows).toEqual(fixedResponse)
+    await unchangedJsonb()
   })
   it.each(['engine', 'value_hash'] as const)(
     '변조 %s는 고정 reader와 실제 백업 복원에서 fallback 없이 실패한다',

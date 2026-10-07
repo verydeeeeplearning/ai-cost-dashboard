@@ -1,0 +1,44 @@
+[
+  {
+    "command": "pnpm exec vitest run test/integration/http/enterprise/observation-cross-workflows.test.ts test/integration/db/enterprise/observation-economic-evaluation.test.ts --reporter=default --reporter=json --outputFile=docs/operations/enterprise-ai-economics/observations-cross/replay-green-results.json",
+    "started": "2026-10-07T13:27:51.5011929Z",
+    "ended": "2026-10-07T13:30:27.0168019Z",
+    "exitCode": 0,
+    "status": "pass"
+  },
+  {
+    "command": "pnpm exec vitest run test/integration/http/enterprise/observation-cross-workflows.test.ts -t '현재 E02 process 권리 회수 뒤 Economic1 동일키 재전송을 거부하고 저장 응답은 보존한다' --reporter=default --reporter=json --outputFile=docs/operations/enterprise-ai-economics/observations-cross/replay-green-focused-results.json",
+    "started": "2026-10-07T13:32:48.3932947Z",
+    "ended": "2026-10-07T13:32:57.4768172Z",
+    "exitCode": 0,
+    "status": "pass"
+  },
+  {
+    "command": "pnpm typecheck",
+    "started": "2026-10-07T13:32:39.3070819Z",
+    "ended": "2026-10-07T13:32:48.37909Z",
+    "exitCode": 0,
+    "status": "pass"
+  },
+  {
+    "command": "pnpm exec eslint src/application/enterprise/use-cases/evaluate-economic-value.ts src/infrastructure/http/routes/enterprise-observations-api.ts test/support/enterprise-observation-cross.ts test/integration/http/enterprise/observation-cross-workflows.test.ts --max-warnings=0",
+    "started": "2026-10-07T13:34:28.8357439Z",
+    "ended": "2026-10-07T13:34:34.5644558Z",
+    "exitCode": 0,
+    "status": "pass"
+  },
+  {
+    "command": "pnpm lint:arch",
+    "started": "2026-10-07T13:28:51.0529026Z",
+    "ended": "2026-10-07T13:29:07.6781173Z",
+    "exitCode": 0,
+    "status": "pass"
+  },
+  {
+    "command": "pnpm exec prettier --check test/integration/http/enterprise/observation-cross-workflows.test.ts docs/operations/enterprise-ai-economics/observations-cross/economic-replay-independent-green.md docs/operations/enterprise-ai-economics/observations-cross/replay-green-arch-result.json docs/operations/enterprise-ai-economics/observations-cross/replay-green-eslint-result.json docs/operations/enterprise-ai-economics/observations-cross/replay-green-focused-result.json docs/operations/enterprise-ai-economics/observations-cross/replay-green-focused-results.json docs/operations/enterprise-ai-economics/observations-cross/replay-green-owning-result.json docs/operations/enterprise-ai-economics/observations-cross/replay-green-quality.json docs/operations/enterprise-ai-economics/observations-cross/replay-green-results.json docs/operations/enterprise-ai-economics/observations-cross/replay-green-typecheck-attempt-1-result.json docs/operations/enterprise-ai-economics/observations-cross/replay-green-typecheck-result.json src/application/enterprise/use-cases/evaluate-economic-value.ts src/infrastructure/http/routes/enterprise-observations-api.ts test/support/enterprise-observation-cross.ts",
+    "started": "2026-10-07T13:40:11.5632652Z",
+    "ended": "2026-10-07T13:40:12.6867033Z",
+    "exitCode": 0,
+    "status": "pass"
+  }
+]
