@@ -1,0 +1,67 @@
+{
+  "format": "ai-cost-dashboard/evidence-coverage-commands",
+  "version": 1,
+  "baselineHead": "0f52c30720a098eda584eca8d0d5b0bd3dc47d28",
+  "latestOwnerDependency": "dee41cd6f2b8f0cebbf7abd286f64260b6c6fcf5",
+  "localDependencyCommit": "780eec1",
+  "commands": {
+    "before": "pnpm exec vitest run test/unit/domain/enterprise/source-rights.test.ts test/unit/domain/enterprise/lineage.test.ts test/unit/domain/enterprise/context.test.ts test/unit/domain/enterprise/revision.test.ts test/unit/application/enterprise/evidence-lifecycle.test.ts test/unit/application/enterprise/evidence-fixed-view.test.ts test/unit/application/enterprise/evidence-review.test.ts test/unit/infrastructure/persistence/enterprise-evidence-schema.test.ts test/integration/db/enterprise/evidence-repository.test.ts test/integration/db/enterprise/evidence-lifecycle.test.ts test/integration/db/enterprise/evidence-recording.test.ts test/unit/application/tca/evaluate-tca.test.ts test/integration/db/tca-evaluation-repository.test.ts test/integration/db/tca-ledger-repository.test.ts test/integration/http/enterprise-tca.test.ts --coverage --coverage.reporter=json --coverage.reporter=json-summary --coverage.reporter=text --coverage.reportsDirectory=docs/operations/enterprise-ai-economics/evidence-coverage/before --coverage.include=src/domain/enterprise/source-rights.ts --coverage.include=src/domain/enterprise/evidence-source.ts --coverage.include=src/domain/enterprise/lineage.ts --coverage.include=src/application/enterprise/evidence-access.ts --coverage.include=src/application/enterprise/evidence-command.ts --coverage.include=src/application/enterprise/use-cases/change-evidence-state.ts --coverage.include=src/application/enterprise/use-cases/read-evidence-state.ts --coverage.include=src/application/enterprise/use-cases/record-evidence.ts --coverage.include=src/application/enterprise/use-cases/review-source-rights.ts --coverage.include=src/application/enterprise/use-cases/revise-evidence.ts --coverage.include=src/application/tca/evidence-access.ts --coverage.include=src/application/tca/fixed-evidence.ts --coverage.include=src/application/tca/evaluate-tca.ts --coverage.include=src/application/tca/evaluations.ts --coverage.include=src/infrastructure/db/repositories/enterprise-evidence-access-reader.ts --coverage.include=src/infrastructure/db/repositories/enterprise-evidence-repository.ts --coverage.include=src/infrastructure/db/repositories/tca-evaluation-repository.ts --coverage.include=src/infrastructure/persistence/enterprise-evidence-schema.ts",
+    "after": "pnpm exec vitest run test/unit/domain/enterprise/source-rights.test.ts test/unit/domain/enterprise/lineage.test.ts test/unit/domain/enterprise/context.test.ts test/unit/domain/enterprise/revision.test.ts test/unit/application/enterprise/evidence-lifecycle.test.ts test/unit/application/enterprise/evidence-fixed-view.test.ts test/unit/application/enterprise/evidence-review.test.ts test/unit/infrastructure/persistence/enterprise-evidence-schema.test.ts test/integration/db/enterprise/evidence-repository.test.ts test/integration/db/enterprise/evidence-lifecycle.test.ts test/integration/db/enterprise/evidence-recording.test.ts test/unit/application/tca/evaluate-tca.test.ts test/integration/db/tca-evaluation-repository.test.ts test/integration/db/tca-ledger-repository.test.ts test/integration/http/enterprise-tca.test.ts test/unit/domain/enterprise/evidence-rights-boundaries.test.ts test/unit/application/enterprise/evidence-rights-guards.test.ts test/unit/application/enterprise/evidence-command-conflicts.test.ts test/unit/infrastructure/persistence/evidence-retention-boundaries.test.ts test/integration/db/enterprise/evidence-rights-coverage.test.ts --coverage --coverage.reporter=json --coverage.reporter=json-summary --coverage.reporter=text --coverage.reportsDirectory=docs/operations/enterprise-ai-economics/evidence-coverage/after --coverage.include=src/domain/enterprise/source-rights.ts --coverage.include=src/domain/enterprise/evidence-source.ts --coverage.include=src/domain/enterprise/lineage.ts --coverage.include=src/application/enterprise/evidence-access.ts --coverage.include=src/application/enterprise/evidence-command.ts --coverage.include=src/application/enterprise/use-cases/change-evidence-state.ts --coverage.include=src/application/enterprise/use-cases/read-evidence-state.ts --coverage.include=src/application/enterprise/use-cases/record-evidence.ts --coverage.include=src/application/enterprise/use-cases/review-source-rights.ts --coverage.include=src/application/enterprise/use-cases/revise-evidence.ts --coverage.include=src/application/tca/evidence-access.ts --coverage.include=src/application/tca/fixed-evidence.ts --coverage.include=src/application/tca/evaluate-tca.ts --coverage.include=src/application/tca/evaluations.ts --coverage.include=src/infrastructure/db/repositories/enterprise-evidence-access-reader.ts --coverage.include=src/infrastructure/db/repositories/enterprise-evidence-repository.ts --coverage.include=src/infrastructure/db/repositories/tca-evaluation-repository.ts --coverage.include=src/infrastructure/persistence/enterprise-evidence-schema.ts",
+    "latestRegression": "pnpm exec vitest run test/unit/domain/enterprise/source-rights.test.ts test/unit/domain/enterprise/lineage.test.ts test/unit/domain/enterprise/context.test.ts test/unit/domain/enterprise/revision.test.ts test/unit/application/enterprise/evidence-lifecycle.test.ts test/unit/application/enterprise/evidence-fixed-view.test.ts test/unit/application/enterprise/evidence-review.test.ts test/unit/infrastructure/persistence/enterprise-evidence-schema.test.ts test/integration/db/enterprise/evidence-repository.test.ts test/integration/db/enterprise/evidence-lifecycle.test.ts test/integration/db/enterprise/evidence-recording.test.ts test/unit/application/tca/evaluate-tca.test.ts test/integration/db/tca-evaluation-repository.test.ts test/integration/db/tca-ledger-repository.test.ts test/integration/http/enterprise-tca.test.ts test/unit/domain/enterprise/evidence-rights-boundaries.test.ts test/unit/application/enterprise/evidence-rights-guards.test.ts test/unit/application/enterprise/evidence-command-conflicts.test.ts test/unit/infrastructure/persistence/evidence-retention-boundaries.test.ts test/integration/db/enterprise/evidence-rights-coverage.test.ts --reporter=default --reporter=json --outputFile=docs/operations/enterprise-ai-economics/evidence-coverage/latest-regression.json",
+    "typecheck": "pnpm typecheck",
+    "lint": "pnpm exec eslint test/unit/domain/enterprise/evidence-rights-boundaries.test.ts test/unit/application/enterprise/evidence-rights-guards.test.ts test/unit/application/enterprise/evidence-command-conflicts.test.ts test/unit/infrastructure/persistence/evidence-retention-boundaries.test.ts test/integration/db/enterprise/evidence-rights-coverage.test.ts test/support/enterprise-evidence-coverage.ts",
+    "architecture": "pnpm lint:arch"
+  },
+  "existingTestFiles": [
+    "test/unit/domain/enterprise/source-rights.test.ts",
+    "test/unit/domain/enterprise/lineage.test.ts",
+    "test/unit/domain/enterprise/context.test.ts",
+    "test/unit/domain/enterprise/revision.test.ts",
+    "test/unit/application/enterprise/evidence-lifecycle.test.ts",
+    "test/unit/application/enterprise/evidence-fixed-view.test.ts",
+    "test/unit/application/enterprise/evidence-review.test.ts",
+    "test/unit/infrastructure/persistence/enterprise-evidence-schema.test.ts",
+    "test/integration/db/enterprise/evidence-repository.test.ts",
+    "test/integration/db/enterprise/evidence-lifecycle.test.ts",
+    "test/integration/db/enterprise/evidence-recording.test.ts",
+    "test/unit/application/tca/evaluate-tca.test.ts",
+    "test/integration/db/tca-evaluation-repository.test.ts",
+    "test/integration/db/tca-ledger-repository.test.ts",
+    "test/integration/http/enterprise-tca.test.ts"
+  ],
+  "newTestFiles": [
+    "test/unit/domain/enterprise/evidence-rights-boundaries.test.ts",
+    "test/unit/application/enterprise/evidence-rights-guards.test.ts",
+    "test/unit/application/enterprise/evidence-command-conflicts.test.ts",
+    "test/unit/infrastructure/persistence/evidence-retention-boundaries.test.ts",
+    "test/integration/db/enterprise/evidence-rights-coverage.test.ts"
+  ],
+  "coverageIncludes": [
+    "src/domain/enterprise/source-rights.ts",
+    "src/domain/enterprise/evidence-source.ts",
+    "src/domain/enterprise/lineage.ts",
+    "src/application/enterprise/evidence-access.ts",
+    "src/application/enterprise/evidence-command.ts",
+    "src/application/enterprise/use-cases/change-evidence-state.ts",
+    "src/application/enterprise/use-cases/read-evidence-state.ts",
+    "src/application/enterprise/use-cases/record-evidence.ts",
+    "src/application/enterprise/use-cases/review-source-rights.ts",
+    "src/application/enterprise/use-cases/revise-evidence.ts",
+    "src/application/tca/evidence-access.ts",
+    "src/application/tca/fixed-evidence.ts",
+    "src/application/tca/evaluate-tca.ts",
+    "src/application/tca/evaluations.ts",
+    "src/infrastructure/db/repositories/enterprise-evidence-access-reader.ts",
+    "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+    "src/infrastructure/db/repositories/tca-evaluation-repository.ts",
+    "src/infrastructure/persistence/enterprise-evidence-schema.ts"
+  ],
+  "fixtureBoundary": {
+    "unitPorts": "typed test doubles",
+    "integration": "actual disk PGlite + migration + Drizzle UoW/repositories/idempotency/audit",
+    "customerData": "local synthetic fixture only",
+    "public": "no fetched public materials or product public fixed catalog altered",
+    "databaseRoot": ".data/evidence-coverage"
+  },
+  "rawJsonPostprocessing": "Append .raw to coverage-final.json, coverage-summary.json, and latest-regression.json before branch-delta.mjs"
+}

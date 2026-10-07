@@ -1,0 +1,5990 @@
+{
+  "format": "ai-cost-dashboard/evidence-coverage-delta",
+  "version": 1,
+  "baselineHead": "0f52c30720a098eda584eca8d0d5b0bd3dc47d28",
+  "scope": "E02 및 고정 TC 18개 소스, 같은 15개 기존 시험에 신규 5개 파일만 추가한 비교",
+  "globalCoverageGate": "UNRUN: 통합 전체 저장소 재실행 필요",
+  "identicalBranchMaps": true,
+  "sourceHashBasis": "git show baselineHead:file; 엔진 보관 수리 전 coverage 원문에 대응",
+  "before": {
+    "exitCode": 1,
+    "filesPassed": 15,
+    "testsPassed": 151,
+    "durationSeconds": 71.09,
+    "coverage": {
+      "lines": {
+        "total": 1024,
+        "covered": 894,
+        "skipped": 0,
+        "pct": 87.3
+      },
+      "statements": {
+        "total": 1123,
+        "covered": 938,
+        "skipped": 0,
+        "pct": 83.52
+      },
+      "functions": {
+        "total": 147,
+        "covered": 144,
+        "skipped": 0,
+        "pct": 97.95
+      },
+      "branches": {
+        "total": 1172,
+        "covered": 896,
+        "skipped": 0,
+        "pct": 76.45
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    }
+  },
+  "after": {
+    "exitCode": 0,
+    "filesPassed": 20,
+    "testsPassed": 283,
+    "newTestsPassed": 132,
+    "durationSeconds": 149.83,
+    "coverage": {
+      "lines": {
+        "total": 1024,
+        "covered": 966,
+        "skipped": 0,
+        "pct": 94.33
+      },
+      "statements": {
+        "total": 1123,
+        "covered": 1039,
+        "skipped": 0,
+        "pct": 92.52
+      },
+      "functions": {
+        "total": 147,
+        "covered": 145,
+        "skipped": 0,
+        "pct": 98.63
+      },
+      "branches": {
+        "total": 1172,
+        "covered": 1049,
+        "skipped": 0,
+        "pct": 89.5
+      },
+      "branchesTrue": {
+        "total": 0,
+        "covered": 0,
+        "skipped": 0,
+        "pct": 100
+      }
+    }
+  },
+  "configuredThresholdsChanged": false,
+  "newlyCoveredBranches": 153,
+  "lostCoverageBranches": 0,
+  "fullBaseline": {
+    "baselineHead": "0f52c30720a098eda584eca8d0d5b0bd3dc47d28",
+    "rawSummarySha256": "cbd14b615c17a2474167ec46a0e64de512525f533f8c069063e6655e196ac117",
+    "scopes": {
+      "domain": {
+        "statements": {
+          "total": 6441,
+          "covered": 6019,
+          "pct": 93.44822232572582,
+          "threshold": 90,
+          "additionalCoveredRequired": 0
+        },
+        "branches": {
+          "total": 6024,
+          "covered": 5387,
+          "pct": 89.42563081009295,
+          "threshold": 90,
+          "additionalCoveredRequired": 35
+        },
+        "functions": {
+          "total": 1317,
+          "covered": 1297,
+          "pct": 98.48139711465451,
+          "threshold": 90,
+          "additionalCoveredRequired": 0
+        },
+        "lines": {
+          "total": 5924,
+          "covered": 5555,
+          "pct": 93.7711006076975,
+          "threshold": 90,
+          "additionalCoveredRequired": 0
+        }
+      },
+      "application": {
+        "statements": {
+          "total": 10066,
+          "covered": 9348,
+          "pct": 92.86707728988675,
+          "threshold": 90,
+          "additionalCoveredRequired": 0
+        },
+        "branches": {
+          "total": 8807,
+          "covered": 7597,
+          "pct": 86.26092880663109,
+          "threshold": 90,
+          "additionalCoveredRequired": 330
+        },
+        "functions": {
+          "total": 2789,
+          "covered": 2731,
+          "pct": 97.9204015776264,
+          "threshold": 90,
+          "additionalCoveredRequired": 0
+        },
+        "lines": {
+          "total": 9161,
+          "covered": 8701,
+          "pct": 94.97871411417968,
+          "threshold": 90,
+          "additionalCoveredRequired": 0
+        }
+      },
+      "infrastructure": {
+        "statements": {
+          "total": 13130,
+          "covered": 11201,
+          "pct": 85.30845392231531,
+          "threshold": 80,
+          "additionalCoveredRequired": 0
+        },
+        "branches": {
+          "total": 9795,
+          "covered": 7784,
+          "pct": 79.4691168963757,
+          "threshold": 80,
+          "additionalCoveredRequired": 52
+        },
+        "functions": {
+          "total": 3273,
+          "covered": 2735,
+          "pct": 83.56248090436908,
+          "threshold": 80,
+          "additionalCoveredRequired": 0
+        },
+        "lines": {
+          "total": 11851,
+          "covered": 10433,
+          "pct": 88.03476499873429,
+          "threshold": 80,
+          "additionalCoveredRequired": 0
+        }
+      },
+      "presentation": {
+        "statements": {
+          "total": 6739,
+          "covered": 5883,
+          "pct": 87.29781866745807,
+          "threshold": 70,
+          "additionalCoveredRequired": 0
+        },
+        "branches": {
+          "total": 7015,
+          "covered": 5449,
+          "pct": 77.67640769779045,
+          "threshold": 70,
+          "additionalCoveredRequired": 0
+        },
+        "functions": {
+          "total": 2955,
+          "covered": 2515,
+          "pct": 85.10998307952623,
+          "threshold": 70,
+          "additionalCoveredRequired": 0
+        },
+        "lines": {
+          "total": 6239,
+          "covered": 5493,
+          "pct": 88.04295560185928,
+          "threshold": 70,
+          "additionalCoveredRequired": 0
+        }
+      }
+    }
+  },
+  "scopes": {
+    "application": {
+      "before": {
+        "statements": {
+          "total": 428,
+          "covered": 361,
+          "pct": 84.34
+        },
+        "branches": {
+          "total": 403,
+          "covered": 298,
+          "pct": 73.94
+        },
+        "functions": {
+          "total": 58,
+          "covered": 57,
+          "pct": 98.27
+        },
+        "lines": {
+          "total": 393,
+          "covered": 347,
+          "pct": 88.29
+        }
+      },
+      "after": {
+        "statements": {
+          "total": 428,
+          "covered": 411,
+          "pct": 96.02
+        },
+        "branches": {
+          "total": 403,
+          "covered": 377,
+          "pct": 93.54
+        },
+        "functions": {
+          "total": 58,
+          "covered": 57,
+          "pct": 98.27
+        },
+        "lines": {
+          "total": 393,
+          "covered": 383,
+          "pct": 97.45
+        }
+      },
+      "newlyCoveredBranches": 79
+    },
+    "domain": {
+      "before": {
+        "statements": {
+          "total": 241,
+          "covered": 216,
+          "pct": 89.62
+        },
+        "branches": {
+          "total": 246,
+          "covered": 202,
+          "pct": 82.11
+        },
+        "functions": {
+          "total": 29,
+          "covered": 28,
+          "pct": 96.55
+        },
+        "lines": {
+          "total": 221,
+          "covered": 199,
+          "pct": 90.04
+        }
+      },
+      "after": {
+        "statements": {
+          "total": 241,
+          "covered": 239,
+          "pct": 99.17
+        },
+        "branches": {
+          "total": 246,
+          "covered": 245,
+          "pct": 99.59
+        },
+        "functions": {
+          "total": 29,
+          "covered": 28,
+          "pct": 96.55
+        },
+        "lines": {
+          "total": 221,
+          "covered": 221,
+          "pct": 100
+        }
+      },
+      "newlyCoveredBranches": 43
+    },
+    "infrastructure": {
+      "before": {
+        "statements": {
+          "total": 454,
+          "covered": 361,
+          "pct": 79.51
+        },
+        "branches": {
+          "total": 523,
+          "covered": 396,
+          "pct": 75.71
+        },
+        "functions": {
+          "total": 60,
+          "covered": 59,
+          "pct": 98.33
+        },
+        "lines": {
+          "total": 410,
+          "covered": 348,
+          "pct": 84.87
+        }
+      },
+      "after": {
+        "statements": {
+          "total": 454,
+          "covered": 389,
+          "pct": 85.68
+        },
+        "branches": {
+          "total": 523,
+          "covered": 427,
+          "pct": 81.64
+        },
+        "functions": {
+          "total": 60,
+          "covered": 60,
+          "pct": 100
+        },
+        "lines": {
+          "total": 410,
+          "covered": 362,
+          "pct": 88.29
+        }
+      },
+      "newlyCoveredBranches": 31
+    }
+  },
+  "artifactsSha256": {
+    "before/coverage-final.json.raw": "f957f4aa3804cade8afd3186ccb1401da5de0eec9951ae1820500fe947a6c854",
+    "before/coverage-summary.json.raw": "95df63d2d14e3e910c6eba63cb826178258f5d761cf8af5f5106f03d75cb02e6",
+    "after/coverage-final.json.raw": "09b1dd6699217d24f0ec468726a6b0d689883657d00eddfe4519e89c587df796",
+    "after/coverage-summary.json.raw": "5467e56a69600d270c78d969c44c7ca4d2c64369c37f53b56219852ad46e8c00"
+  },
+  "files": [
+    {
+      "file": "src/application/enterprise/evidence-access.ts",
+      "sourceSha256": "9a978a29c9900c2f06eb2a7c8a3884c906db3761d55336a2b9918a2689e57f1b",
+      "before": {
+        "lines": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 5,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 80
+        },
+        "branches": {
+          "total": 8,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 50
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 8,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 62.5
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 8,
+        "covered": 5,
+        "skipped": 0,
+        "pct": 62.5
+      },
+      "newlyCoveredBranches": 1
+    },
+    {
+      "file": "src/application/enterprise/evidence-command.ts",
+      "sourceSha256": "481c89695e144a1c1082ab18c8315003b2b1579171bc99acd38ead5bc2939ca5",
+      "before": {
+        "lines": {
+          "total": 4,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 75
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 5,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 80
+        },
+        "branches": {
+          "total": 9,
+          "covered": 8,
+          "skipped": 0,
+          "pct": 88.88
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 9,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 9,
+        "covered": 8,
+        "skipped": 0,
+        "pct": 88.88
+      },
+      "newlyCoveredBranches": 1
+    },
+    {
+      "file": "src/application/enterprise/use-cases/change-evidence-state.ts",
+      "sourceSha256": "80a82ca0673ae577129aa073e897fb924ca56ebbe81430eb1165d13098abd20d",
+      "before": {
+        "lines": {
+          "total": 28,
+          "covered": 21,
+          "skipped": 0,
+          "pct": 75
+        },
+        "functions": {
+          "total": 3,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 29,
+          "covered": 21,
+          "skipped": 0,
+          "pct": 72.41
+        },
+        "branches": {
+          "total": 32,
+          "covered": 17,
+          "skipped": 0,
+          "pct": 53.12
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 28,
+          "covered": 28,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 3,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 29,
+          "covered": 29,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 32,
+          "covered": 31,
+          "skipped": 0,
+          "pct": 96.87
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 32,
+        "covered": 17,
+        "skipped": 0,
+        "pct": 53.12
+      },
+      "newlyCoveredBranches": 14
+    },
+    {
+      "file": "src/application/enterprise/use-cases/read-evidence-state.ts",
+      "sourceSha256": "58fa14082c6b6a2ec52c6141e28d13dd1c0c2744155d4c1e531435641a0f8ee3",
+      "before": {
+        "lines": {
+          "total": 38,
+          "covered": 34,
+          "skipped": 0,
+          "pct": 89.47
+        },
+        "functions": {
+          "total": 6,
+          "covered": 6,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 40,
+          "covered": 35,
+          "skipped": 0,
+          "pct": 87.5
+        },
+        "branches": {
+          "total": 45,
+          "covered": 34,
+          "skipped": 0,
+          "pct": 75.55
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 38,
+          "covered": 38,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 6,
+          "covered": 6,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 40,
+          "covered": 40,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 45,
+          "covered": 45,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 45,
+        "covered": 34,
+        "skipped": 0,
+        "pct": 75.55
+      },
+      "newlyCoveredBranches": 11
+    },
+    {
+      "file": "src/application/enterprise/use-cases/record-evidence.ts",
+      "sourceSha256": "3bb5204524ef0787de04cab10db06c9b56df1223d829fbe7c9f18e5922f20b9c",
+      "before": {
+        "lines": {
+          "total": 24,
+          "covered": 22,
+          "skipped": 0,
+          "pct": 91.66
+        },
+        "functions": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 26,
+          "covered": 23,
+          "skipped": 0,
+          "pct": 88.46
+        },
+        "branches": {
+          "total": 13,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 76.92
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 24,
+          "covered": 24,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 26,
+          "covered": 26,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 13,
+          "covered": 13,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 13,
+        "covered": 10,
+        "skipped": 0,
+        "pct": 76.92
+      },
+      "newlyCoveredBranches": 3
+    },
+    {
+      "file": "src/application/enterprise/use-cases/review-source-rights.ts",
+      "sourceSha256": "b625add23dd539cb2d5723601f67460530b5c3b5f0178433e27cb3c4596d644b",
+      "before": {
+        "lines": {
+          "total": 18,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 83.33
+        },
+        "functions": {
+          "total": 3,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 19,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 78.94
+        },
+        "branches": {
+          "total": 18,
+          "covered": 14,
+          "skipped": 0,
+          "pct": 77.77
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 18,
+          "covered": 18,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 3,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 19,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 18,
+          "covered": 18,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 18,
+        "covered": 14,
+        "skipped": 0,
+        "pct": 77.77
+      },
+      "newlyCoveredBranches": 4
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "sourceSha256": "cf6e2e07567acfb7ee563ee37aee22043e6bb40ce5ab186fc48fb5bc96cb17d9",
+      "before": {
+        "lines": {
+          "total": 44,
+          "covered": 35,
+          "skipped": 0,
+          "pct": 79.54
+        },
+        "functions": {
+          "total": 3,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 47,
+          "covered": 36,
+          "skipped": 0,
+          "pct": 76.59
+        },
+        "branches": {
+          "total": 59,
+          "covered": 42,
+          "skipped": 0,
+          "pct": 71.18
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 44,
+          "covered": 44,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 3,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 47,
+          "covered": 47,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 59,
+          "covered": 59,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 59,
+        "covered": 49,
+        "skipped": 0,
+        "pct": 83.05
+      },
+      "newlyCoveredBranches": 17
+    },
+    {
+      "file": "src/application/tca/evaluate-tca.ts",
+      "sourceSha256": "1ebac8c9f0ae11c975af8f8a1c315b9790397726496b2b66836584f042f73c11",
+      "before": {
+        "lines": {
+          "total": 75,
+          "covered": 71,
+          "skipped": 0,
+          "pct": 94.66
+        },
+        "functions": {
+          "total": 9,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 85,
+          "covered": 77,
+          "skipped": 0,
+          "pct": 90.58
+        },
+        "branches": {
+          "total": 86,
+          "covered": 78,
+          "skipped": 0,
+          "pct": 90.69
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 75,
+          "covered": 71,
+          "skipped": 0,
+          "pct": 94.66
+        },
+        "functions": {
+          "total": 9,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 85,
+          "covered": 79,
+          "skipped": 0,
+          "pct": 92.94
+        },
+        "branches": {
+          "total": 86,
+          "covered": 80,
+          "skipped": 0,
+          "pct": 93.02
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 86,
+        "covered": 78,
+        "skipped": 0,
+        "pct": 90.69
+      },
+      "newlyCoveredBranches": 2
+    },
+    {
+      "file": "src/application/tca/evaluations.ts",
+      "sourceSha256": "0a2b787aa7eb179f29f3075fcfedd814140e3d7d450e2c8afdc7f745f87ce15a",
+      "before": {
+        "lines": {
+          "total": 106,
+          "covered": 100,
+          "skipped": 0,
+          "pct": 94.33
+        },
+        "functions": {
+          "total": 20,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 95
+        },
+        "statements": {
+          "total": 115,
+          "covered": 104,
+          "skipped": 0,
+          "pct": 90.43
+        },
+        "branches": {
+          "total": 66,
+          "covered": 50,
+          "skipped": 0,
+          "pct": 75.75
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 106,
+          "covered": 100,
+          "skipped": 0,
+          "pct": 94.33
+        },
+        "functions": {
+          "total": 20,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 95
+        },
+        "statements": {
+          "total": 115,
+          "covered": 104,
+          "skipped": 0,
+          "pct": 90.43
+        },
+        "branches": {
+          "total": 66,
+          "covered": 50,
+          "skipped": 0,
+          "pct": 75.75
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 66,
+        "covered": 50,
+        "skipped": 0,
+        "pct": 75.75
+      },
+      "newlyCoveredBranches": 0
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "sourceSha256": "46ce0b4423f81ae8d83f5bbba8b1b9feb84219acdd1f56c8b85f37cc7af4ed12",
+      "before": {
+        "lines": {
+          "total": 37,
+          "covered": 29,
+          "skipped": 0,
+          "pct": 78.37
+        },
+        "functions": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 41,
+          "covered": 29,
+          "skipped": 0,
+          "pct": 70.73
+        },
+        "branches": {
+          "total": 41,
+          "covered": 21,
+          "skipped": 0,
+          "pct": 51.21
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 37,
+          "covered": 37,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 41,
+          "covered": 41,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 41,
+          "covered": 41,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 41,
+        "covered": 23,
+        "skipped": 0,
+        "pct": 56.09
+      },
+      "newlyCoveredBranches": 20
+    },
+    {
+      "file": "src/application/tca/fixed-evidence.ts",
+      "sourceSha256": "7c0a93bb5d871945c1c0b9723584a0060b9ea5dcf68c8e81d5d6e8d105506b8c",
+      "before": {
+        "lines": {
+          "total": 15,
+          "covered": 13,
+          "skipped": 0,
+          "pct": 86.66
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 16,
+          "covered": 13,
+          "skipped": 0,
+          "pct": 81.25
+        },
+        "branches": {
+          "total": 26,
+          "covered": 20,
+          "skipped": 0,
+          "pct": 76.92
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 16,
+          "covered": 16,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 26,
+          "covered": 26,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 26,
+        "covered": 20,
+        "skipped": 0,
+        "pct": 76.92
+      },
+      "newlyCoveredBranches": 6
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "sourceSha256": "b9a6b3ffe3a75dc9033a1c5b65d764c699a3298c32120d4c6214e83a05be97ac",
+      "before": {
+        "lines": {
+          "total": 65,
+          "covered": 52,
+          "skipped": 0,
+          "pct": 80
+        },
+        "functions": {
+          "total": 9,
+          "covered": 8,
+          "skipped": 0,
+          "pct": 88.88
+        },
+        "statements": {
+          "total": 71,
+          "covered": 56,
+          "skipped": 0,
+          "pct": 78.87
+        },
+        "branches": {
+          "total": 75,
+          "covered": 45,
+          "skipped": 0,
+          "pct": 60
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 65,
+          "covered": 65,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 9,
+          "covered": 8,
+          "skipped": 0,
+          "pct": 88.88
+        },
+        "statements": {
+          "total": 71,
+          "covered": 69,
+          "skipped": 0,
+          "pct": 97.18
+        },
+        "branches": {
+          "total": 75,
+          "covered": 74,
+          "skipped": 0,
+          "pct": 98.66
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 75,
+        "covered": 46,
+        "skipped": 0,
+        "pct": 61.33
+      },
+      "newlyCoveredBranches": 29
+    },
+    {
+      "file": "src/domain/enterprise/lineage.ts",
+      "sourceSha256": "356a16a49da1178e40b50eed1283fe539c77dd7ba63f915c216fbf1722273035",
+      "before": {
+        "lines": {
+          "total": 87,
+          "covered": 82,
+          "skipped": 0,
+          "pct": 94.25
+        },
+        "functions": {
+          "total": 12,
+          "covered": 12,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 89,
+          "covered": 84,
+          "skipped": 0,
+          "pct": 94.38
+        },
+        "branches": {
+          "total": 79,
+          "covered": 73,
+          "skipped": 0,
+          "pct": 92.4
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 87,
+          "covered": 87,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 12,
+          "covered": 12,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 89,
+          "covered": 89,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 79,
+          "covered": 79,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 79,
+        "covered": 73,
+        "skipped": 0,
+        "pct": 92.4
+      },
+      "newlyCoveredBranches": 6
+    },
+    {
+      "file": "src/domain/enterprise/source-rights.ts",
+      "sourceSha256": "6d002f16356349a3b62d4009f8505a0a99b754705738ab0187b624ef0c9ed772",
+      "before": {
+        "lines": {
+          "total": 69,
+          "covered": 65,
+          "skipped": 0,
+          "pct": 94.2
+        },
+        "functions": {
+          "total": 8,
+          "covered": 8,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 81,
+          "covered": 76,
+          "skipped": 0,
+          "pct": 93.82
+        },
+        "branches": {
+          "total": 92,
+          "covered": 84,
+          "skipped": 0,
+          "pct": 91.3
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 69,
+          "covered": 69,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 8,
+          "covered": 8,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 81,
+          "covered": 81,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 92,
+          "covered": 92,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 92,
+        "covered": 84,
+        "skipped": 0,
+        "pct": 91.3
+      },
+      "newlyCoveredBranches": 8
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-access-reader.ts",
+      "sourceSha256": "90f284268f64647451ea6a6d4a2e5bd3a81ee4efcc405d48eedd6964a7dfafb8",
+      "before": {
+        "lines": {
+          "total": 17,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 88.23
+        },
+        "functions": {
+          "total": 3,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 66.66
+        },
+        "statements": {
+          "total": 20,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 75
+        },
+        "branches": {
+          "total": 15,
+          "covered": 11,
+          "skipped": 0,
+          "pct": 73.33
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 17,
+          "covered": 17,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 3,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 20,
+          "covered": 20,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 15,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 100
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 15,
+        "covered": 11,
+        "skipped": 0,
+        "pct": 73.33
+      },
+      "newlyCoveredBranches": 4
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "sourceSha256": "c110ed3486d7de4ec0fdfa21d29739dd28405fd0a33302e11ca5bde1ee88b11d",
+      "before": {
+        "lines": {
+          "total": 296,
+          "covered": 247,
+          "skipped": 0,
+          "pct": 83.44
+        },
+        "functions": {
+          "total": 39,
+          "covered": 39,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 331,
+          "covered": 256,
+          "skipped": 0,
+          "pct": 77.34
+        },
+        "branches": {
+          "total": 424,
+          "covered": 321,
+          "skipped": 0,
+          "pct": 75.7
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 296,
+          "covered": 253,
+          "skipped": 0,
+          "pct": 85.47
+        },
+        "functions": {
+          "total": 39,
+          "covered": 39,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 331,
+          "covered": 272,
+          "skipped": 0,
+          "pct": 82.17
+        },
+        "branches": {
+          "total": 424,
+          "covered": 341,
+          "skipped": 0,
+          "pct": 80.42
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 424,
+        "covered": 334,
+        "skipped": 0,
+        "pct": 78.77
+      },
+      "newlyCoveredBranches": 20
+    },
+    {
+      "file": "src/infrastructure/db/repositories/tca-evaluation-repository.ts",
+      "sourceSha256": "87035fbc78b984b6abf0edf0558819ccdbc5db998c0b618e363a175607888515",
+      "before": {
+        "lines": {
+          "total": 66,
+          "covered": 60,
+          "skipped": 0,
+          "pct": 90.9
+        },
+        "functions": {
+          "total": 9,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 70,
+          "covered": 62,
+          "skipped": 0,
+          "pct": 88.57
+        },
+        "branches": {
+          "total": 64,
+          "covered": 50,
+          "skipped": 0,
+          "pct": 78.12
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 66,
+          "covered": 61,
+          "skipped": 0,
+          "pct": 92.42
+        },
+        "functions": {
+          "total": 9,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 70,
+          "covered": 64,
+          "skipped": 0,
+          "pct": 91.42
+        },
+        "branches": {
+          "total": 64,
+          "covered": 52,
+          "skipped": 0,
+          "pct": 81.25
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 64,
+        "covered": 51,
+        "skipped": 0,
+        "pct": 79.68
+      },
+      "newlyCoveredBranches": 2
+    },
+    {
+      "file": "src/infrastructure/persistence/enterprise-evidence-schema.ts",
+      "sourceSha256": "b4be5015fd4b49f017441c06ecc46005788ed6b104416b2ab54bee75c770c74f",
+      "before": {
+        "lines": {
+          "total": 31,
+          "covered": 26,
+          "skipped": 0,
+          "pct": 83.87
+        },
+        "functions": {
+          "total": 9,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 33,
+          "covered": 28,
+          "skipped": 0,
+          "pct": 84.84
+        },
+        "branches": {
+          "total": 20,
+          "covered": 14,
+          "skipped": 0,
+          "pct": 70
+        }
+      },
+      "after": {
+        "lines": {
+          "total": 31,
+          "covered": 31,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 9,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 33,
+          "covered": 33,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 20,
+          "covered": 19,
+          "skipped": 0,
+          "pct": 95
+        }
+      },
+      "fullBaselineBranches": {
+        "total": 20,
+        "covered": 14,
+        "skipped": 0,
+        "pct": 70
+      },
+      "newlyCoveredBranches": 5
+    }
+  ],
+  "branches": [
+    {
+      "file": "src/application/enterprise/evidence-access.ts",
+      "branchId": "0",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 8,
+      "branchLocation": {
+        "start": {
+          "line": 8,
+          "column": 2
+        },
+        "end": {
+          "line": 8,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 8,
+          "column": 2
+        },
+        "end": {
+          "line": 8,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "  if (context.scope === 'public') return { kind: 'public' }"
+    },
+    {
+      "file": "src/application/enterprise/evidence-command.ts",
+      "branchId": "0",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 18,
+      "branchLocation": {
+        "start": {
+          "line": 18,
+          "column": 2
+        },
+        "end": {
+          "line": 23,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 18,
+          "column": 2
+        },
+        "end": {
+          "line": 23,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 3,
+      "source": "  if ("
+    },
+    {
+      "file": "src/application/enterprise/use-cases/change-evidence-state.ts",
+      "branchId": "0",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 39,
+      "branchLocation": {
+        "start": {
+          "line": 39,
+          "column": 6
+        },
+        "end": {
+          "line": 43,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 39,
+          "column": 6
+        },
+        "end": {
+          "line": 43,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "      if ("
+    },
+    {
+      "file": "src/application/enterprise/use-cases/change-evidence-state.ts",
+      "branchId": "2",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 45,
+      "branchLocation": {
+        "start": {
+          "line": 45,
+          "column": 6
+        },
+        "end": {
+          "line": 45,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 45,
+          "column": 6
+        },
+        "end": {
+          "line": 45,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (control === null) throw new PlatformError('NOT_FOUND')"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/change-evidence-state.ts",
+      "branchId": "5",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 51,
+      "branchLocation": {
+        "start": {
+          "line": 51,
+          "column": 6
+        },
+        "end": {
+          "line": 52,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 51,
+          "column": 6
+        },
+        "end": {
+          "line": 52,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "      if (['withdrawn', 'superseded'].includes(control.state) && input.state === 'available')"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/change-evidence-state.ts",
+      "branchId": "6",
+      "outcomeIndex": 1,
+      "type": "binary-expr",
+      "line": 51,
+      "branchLocation": {
+        "start": {
+          "line": 51,
+          "column": 10
+        },
+        "end": {
+          "line": 51,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 51,
+          "column": 65
+        },
+        "end": {
+          "line": 51,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "      if (['withdrawn', 'superseded'].includes(control.state) && input.state === 'available')"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/change-evidence-state.ts",
+      "branchId": "7",
+      "outcomeIndex": 0,
+      "type": "cond-expr",
+      "line": 54,
+      "branchLocation": {
+        "start": {
+          "line": 54,
+          "column": 8
+        },
+        "end": {
+          "line": 56,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 55,
+          "column": 12
+        },
+        "end": {
+          "line": 55,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "        expected.revisionId === null"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/change-evidence-state.ts",
+      "branchId": "8",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 57,
+      "branchLocation": {
+        "start": {
+          "line": 57,
+          "column": 6
+        },
+        "end": {
+          "line": 58,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 57,
+          "column": 6
+        },
+        "end": {
+          "line": 58,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (expected.revisionId !== null && prior === null)"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/change-evidence-state.ts",
+      "branchId": "10",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 60,
+      "branchLocation": {
+        "start": {
+          "line": 60,
+          "column": 6
+        },
+        "end": {
+          "line": 67,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 60,
+          "column": 6
+        },
+        "end": {
+          "line": 67,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 5,
+      "source": "      if (input.state === 'available') {"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/change-evidence-state.ts",
+      "branchId": "11",
+      "outcomeIndex": 0,
+      "type": "cond-expr",
+      "line": 62,
+      "branchLocation": {
+        "start": {
+          "line": 62,
+          "column": 10
+        },
+        "end": {
+          "line": 64,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 63,
+          "column": 14
+        },
+        "end": {
+          "line": 63,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "          control.currentRightsRevisionId === null"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/change-evidence-state.ts",
+      "branchId": "11",
+      "outcomeIndex": 1,
+      "type": "cond-expr",
+      "line": 62,
+      "branchLocation": {
+        "start": {
+          "line": 62,
+          "column": 10
+        },
+        "end": {
+          "line": 64,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 64,
+          "column": 14
+        },
+        "end": {
+          "line": 64,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 3,
+      "source": "          control.currentRightsRevisionId === null"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/change-evidence-state.ts",
+      "branchId": "12",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 65,
+      "branchLocation": {
+        "start": {
+          "line": 65,
+          "column": 8
+        },
+        "end": {
+          "line": 66,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 65,
+          "column": 8
+        },
+        "end": {
+          "line": 66,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 4,
+      "source": "        if (rights === null || !decideEnterpriseSourceUse(rights, 'read', now).allowed)"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/change-evidence-state.ts",
+      "branchId": "13",
+      "outcomeIndex": 0,
+      "type": "binary-expr",
+      "line": 65,
+      "branchLocation": {
+        "start": {
+          "line": 65,
+          "column": 12
+        },
+        "end": {
+          "line": 65,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 65,
+          "column": 12
+        },
+        "end": {
+          "line": 65,
+          "column": 31
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 3,
+      "source": "        if (rights === null || !decideEnterpriseSourceUse(rights, 'read', now).allowed)"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/change-evidence-state.ts",
+      "branchId": "13",
+      "outcomeIndex": 1,
+      "type": "binary-expr",
+      "line": 65,
+      "branchLocation": {
+        "start": {
+          "line": 65,
+          "column": 12
+        },
+        "end": {
+          "line": 65,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 65,
+          "column": 31
+        },
+        "end": {
+          "line": 65,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "        if (rights === null || !decideEnterpriseSourceUse(rights, 'read', now).allowed)"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/change-evidence-state.ts",
+      "branchId": "14",
+      "outcomeIndex": 1,
+      "type": "binary-expr",
+      "line": 70,
+      "branchLocation": {
+        "start": {
+          "line": 70,
+          "column": 18
+        },
+        "end": {
+          "line": 70,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 70,
+          "column": 37
+        },
+        "end": {
+          "line": 70,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        entityId: prior?.entityId ?? this.deps.ids.next(),"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/change-evidence-state.ts",
+      "branchId": "15",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 88,
+      "branchLocation": {
+        "start": {
+          "line": 88,
+          "column": 6
+        },
+        "end": {
+          "line": 95,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 88,
+          "column": 6
+        },
+        "end": {
+          "line": 95,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if ("
+    },
+    {
+      "file": "src/application/enterprise/use-cases/read-evidence-state.ts",
+      "branchId": "0",
+      "outcomeIndex": 0,
+      "type": "cond-expr",
+      "line": 48,
+      "branchLocation": {
+        "start": {
+          "line": 48,
+          "column": 6
+        },
+        "end": {
+          "line": 50,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 49,
+          "column": 10
+        },
+        "end": {
+          "line": 49,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      query.ref.scope === 'public'"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/read-evidence-state.ts",
+      "branchId": "1",
+      "outcomeIndex": 0,
+      "type": "cond-expr",
+      "line": 61,
+      "branchLocation": {
+        "start": {
+          "line": 61,
+          "column": 8
+        },
+        "end": {
+          "line": 63,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 62,
+          "column": 12
+        },
+        "end": {
+          "line": 62,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        query.applicabilityScope === 'public'"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/read-evidence-state.ts",
+      "branchId": "3",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 72,
+      "branchLocation": {
+        "start": {
+          "line": 72,
+          "column": 6
+        },
+        "end": {
+          "line": 73,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 72,
+          "column": 6
+        },
+        "end": {
+          "line": 73,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (value.evidence.provenance.sourceKind !== query.ref.dataType)"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/read-evidence-state.ts",
+      "branchId": "4",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 81,
+      "branchLocation": {
+        "start": {
+          "line": 81,
+          "column": 8
+        },
+        "end": {
+          "line": 81,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 81,
+          "column": 8
+        },
+        "end": {
+          "line": 81,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        if (control === null) throw new PlatformError('INTEGRITY_VIOLATION')"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/read-evidence-state.ts",
+      "branchId": "5",
+      "outcomeIndex": 0,
+      "type": "cond-expr",
+      "line": 83,
+      "branchLocation": {
+        "start": {
+          "line": 83,
+          "column": 10
+        },
+        "end": {
+          "line": 88,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 84,
+          "column": 14
+        },
+        "end": {
+          "line": 84,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "          control.currentRightsRevisionId === null"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/read-evidence-state.ts",
+      "branchId": "6",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 89,
+      "branchLocation": {
+        "start": {
+          "line": 89,
+          "column": 8
+        },
+        "end": {
+          "line": 90,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 89,
+          "column": 8
+        },
+        "end": {
+          "line": 90,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        if (control.currentRightsRevisionId !== null && rights === null)"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/read-evidence-state.ts",
+      "branchId": "9",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 95,
+      "branchLocation": {
+        "start": {
+          "line": 95,
+          "column": 8
+        },
+        "end": {
+          "line": 96,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 95,
+          "column": 8
+        },
+        "end": {
+          "line": 96,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        if (control.currentStateRevisionId !== null && state === null)"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/read-evidence-state.ts",
+      "branchId": "11",
+      "outcomeIndex": 0,
+      "type": "cond-expr",
+      "line": 100,
+      "branchLocation": {
+        "start": {
+          "line": 100,
+          "column": 12
+        },
+        "end": {
+          "line": 102,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 101,
+          "column": 16
+        },
+        "end": {
+          "line": 101,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 6,
+      "source": "            rights === null"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/read-evidence-state.ts",
+      "branchId": "12",
+      "outcomeIndex": 1,
+      "type": "binary-expr",
+      "line": 107,
+      "branchLocation": {
+        "start": {
+          "line": 107,
+          "column": 28
+        },
+        "end": {
+          "line": 107,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 107,
+          "column": 42
+        },
+        "end": {
+          "line": 107,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "          rightsRevisionId: rights?.id ?? null,"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/read-evidence-state.ts",
+      "branchId": "16",
+      "outcomeIndex": 1,
+      "type": "cond-expr",
+      "line": 117,
+      "branchLocation": {
+        "start": {
+          "line": 117,
+          "column": 16
+        },
+        "end": {
+          "line": 119,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 119,
+          "column": 18
+        },
+        "end": {
+          "line": 119,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "              : fixed.capture.capture.mode === 'stored'"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/read-evidence-state.ts",
+      "branchId": "19",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 126,
+      "branchLocation": {
+        "start": {
+          "line": 126,
+          "column": 6
+        },
+        "end": {
+          "line": 130,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 126,
+          "column": 6
+        },
+        "end": {
+          "line": 130,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 5,
+      "source": "      if ("
+    },
+    {
+      "file": "src/application/enterprise/use-cases/record-evidence.ts",
+      "branchId": "1",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 50,
+      "branchLocation": {
+        "start": {
+          "line": 50,
+          "column": 6
+        },
+        "end": {
+          "line": 50,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 50,
+          "column": 6
+        },
+        "end": {
+          "line": 50,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "      if (source === null || control === null) throw new PlatformError('NOT_FOUND')"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/record-evidence.ts",
+      "branchId": "3",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 51,
+      "branchLocation": {
+        "start": {
+          "line": 51,
+          "column": 6
+        },
+        "end": {
+          "line": 52,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 51,
+          "column": 6
+        },
+        "end": {
+          "line": 52,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (control.currentRightsRevisionId !== input.rightsRevisionId)"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/record-evidence.ts",
+      "branchId": "4",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 53,
+      "branchLocation": {
+        "start": {
+          "line": 53,
+          "column": 6
+        },
+        "end": {
+          "line": 54,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 53,
+          "column": 6
+        },
+        "end": {
+          "line": 54,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (input.capture.sourceLocation !== source.sourceLocation)"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/review-source-rights.ts",
+      "branchId": "0",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 43,
+      "branchLocation": {
+        "start": {
+          "line": 43,
+          "column": 6
+        },
+        "end": {
+          "line": 43,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 43,
+          "column": 6
+        },
+        "end": {
+          "line": 43,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "      if (source === null || control === null) throw new PlatformError('NOT_FOUND')"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/review-source-rights.ts",
+      "branchId": "2",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 44,
+      "branchLocation": {
+        "start": {
+          "line": 44,
+          "column": 6
+        },
+        "end": {
+          "line": 48,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 44,
+          "column": 6
+        },
+        "end": {
+          "line": 48,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "      if ("
+    },
+    {
+      "file": "src/application/enterprise/use-cases/review-source-rights.ts",
+      "branchId": "5",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 53,
+      "branchLocation": {
+        "start": {
+          "line": 53,
+          "column": 6
+        },
+        "end": {
+          "line": 54,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 53,
+          "column": 6
+        },
+        "end": {
+          "line": 54,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (expected.revisionId !== null && prior === null)"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/review-source-rights.ts",
+      "branchId": "8",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 81,
+      "branchLocation": {
+        "start": {
+          "line": 81,
+          "column": 6
+        },
+        "end": {
+          "line": 88,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 81,
+          "column": 6
+        },
+        "end": {
+          "line": 88,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if ("
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "0",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 54,
+      "branchLocation": {
+        "start": {
+          "line": 54,
+          "column": 6
+        },
+        "end": {
+          "line": 54,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (input.sourceId !== null) assertEnterpriseUuid(input.sourceId, 'sourceId')"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "1",
+      "outcomeIndex": 0,
+      "type": "cond-expr",
+      "line": 56,
+      "branchLocation": {
+        "start": {
+          "line": 56,
+          "column": 8
+        },
+        "end": {
+          "line": 56,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 56,
+          "column": 34
+        },
+        "end": {
+          "line": 56,
+          "column": 41
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        input.sourceId === null ? null : await ports.evidence.getSource(context, input.sourceId)"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "2",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 57,
+      "branchLocation": {
+        "start": {
+          "line": 57,
+          "column": 6
+        },
+        "end": {
+          "line": 57,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 57,
+          "column": 6
+        },
+        "end": {
+          "line": 57,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (input.sourceId !== null && identity === null) throw new PlatformError('NOT_FOUND')"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "6",
+      "outcomeIndex": 1,
+      "type": "binary-expr",
+      "line": 59,
+      "branchLocation": {
+        "start": {
+          "line": 59,
+          "column": 9
+        },
+        "end": {
+          "line": 59,
+          "column": 40
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 59,
+          "column": 33
+        },
+        "end": {
+          "line": 59,
+          "column": 40
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        (identity?.generation ?? 0) !== input.expected.generation ||"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "7",
+      "outcomeIndex": 1,
+      "type": "binary-expr",
+      "line": 60,
+      "branchLocation": {
+        "start": {
+          "line": 60,
+          "column": 9
+        },
+        "end": {
+          "line": 60,
+          "column": 50
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 60,
+          "column": 40
+        },
+        "end": {
+          "line": 60,
+          "column": 50
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        (identity?.currentRevisionId ?? null) !== input.expected.revisionId"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "8",
+      "outcomeIndex": 0,
+      "type": "cond-expr",
+      "line": 64,
+      "branchLocation": {
+        "start": {
+          "line": 64,
+          "column": 8
+        },
+        "end": {
+          "line": 66,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 65,
+          "column": 12
+        },
+        "end": {
+          "line": 65,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        input.expected.revisionId === null"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "9",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 67,
+      "branchLocation": {
+        "start": {
+          "line": 67,
+          "column": 6
+        },
+        "end": {
+          "line": 68,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 67,
+          "column": 6
+        },
+        "end": {
+          "line": 68,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (input.expected.revisionId !== null && previous === null)"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "11",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 69,
+      "branchLocation": {
+        "start": {
+          "line": 69,
+          "column": 6
+        },
+        "end": {
+          "line": 70,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 69,
+          "column": 6
+        },
+        "end": {
+          "line": 70,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if ((previous === null) !== (input.correction === null))"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "12",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 71,
+      "branchLocation": {
+        "start": {
+          "line": 71,
+          "column": 6
+        },
+        "end": {
+          "line": 72,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 71,
+          "column": 6
+        },
+        "end": {
+          "line": 72,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (previous !== null && previous.sourceKind !== input.fields.sourceKind)"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "14",
+      "outcomeIndex": 1,
+      "type": "binary-expr",
+      "line": 74,
+      "branchLocation": {
+        "start": {
+          "line": 74,
+          "column": 19
+        },
+        "end": {
+          "line": 74,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 74,
+          "column": 35
+        },
+        "end": {
+          "line": 74,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        sourceId = identity?.id ?? this.deps.ids.next()"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "17",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 98,
+      "branchLocation": {
+        "start": {
+          "line": 98,
+          "column": 8
+        },
+        "end": {
+          "line": 99,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 98,
+          "column": 8
+        },
+        "end": {
+          "line": 99,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        if (!/^[A-Z][A-Z0-9_]{0,99}$/.test(correction.reasonCode))"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "18",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 101,
+      "branchLocation": {
+        "start": {
+          "line": 101,
+          "column": 8
+        },
+        "end": {
+          "line": 101,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 101,
+          "column": 8
+        },
+        "end": {
+          "line": 101,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        if (control === null) throw new PlatformError('INTEGRITY_VIOLATION')"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "19",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 102,
+      "branchLocation": {
+        "start": {
+          "line": 102,
+          "column": 8
+        },
+        "end": {
+          "line": 106,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 102,
+          "column": 8
+        },
+        "end": {
+          "line": 106,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "        if ("
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "22",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 111,
+      "branchLocation": {
+        "start": {
+          "line": 111,
+          "column": 8
+        },
+        "end": {
+          "line": 112,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 111,
+          "column": 8
+        },
+        "end": {
+          "line": 112,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        if (correction.expected.revisionId !== null && prior === null)"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "25",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 137,
+      "branchLocation": {
+        "start": {
+          "line": 137,
+          "column": 6
+        },
+        "end": {
+          "line": 146,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 137,
+          "column": 6
+        },
+        "end": {
+          "line": 146,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (identity === null)"
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "26",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 147,
+      "branchLocation": {
+        "start": {
+          "line": 147,
+          "column": 6
+        },
+        "end": {
+          "line": 154,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 147,
+          "column": 6
+        },
+        "end": {
+          "line": 154,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if ("
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "branchId": "27",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 155,
+      "branchLocation": {
+        "start": {
+          "line": 155,
+          "column": 6
+        },
+        "end": {
+          "line": 164,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 155,
+          "column": 6
+        },
+        "end": {
+          "line": 164,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if ("
+    },
+    {
+      "file": "src/application/tca/evaluate-tca.ts",
+      "branchId": "11",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 103,
+      "branchLocation": {
+        "start": {
+          "line": 103,
+          "column": 6
+        },
+        "end": {
+          "line": 103,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 103,
+          "column": 6
+        },
+        "end": {
+          "line": 103,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (used.has(fixed)) throw new PlatformError('INTEGRITY_VIOLATION')"
+    },
+    {
+      "file": "src/application/tca/evaluate-tca.ts",
+      "branchId": "15",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 149,
+      "branchLocation": {
+        "start": {
+          "line": 149,
+          "column": 2
+        },
+        "end": {
+          "line": 149,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 149,
+          "column": 2
+        },
+        "end": {
+          "line": 149,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "  if (used.size !== fixedBindings.length) throw new PlatformError('INTEGRITY_VIOLATION')"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "0",
+      "outcomeIndex": 0,
+      "type": "cond-expr",
+      "line": 12,
+      "branchLocation": {
+        "start": {
+          "line": 12,
+          "column": 2
+        },
+        "end": {
+          "line": 18,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 13,
+          "column": 6
+        },
+        "end": {
+          "line": 13,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "  source === 'organization_invoice'"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "1",
+      "outcomeIndex": 1,
+      "type": "cond-expr",
+      "line": 14,
+      "branchLocation": {
+        "start": {
+          "line": 14,
+          "column": 6
+        },
+        "end": {
+          "line": 18,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 16,
+          "column": 8
+        },
+        "end": {
+          "line": 18,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "    : source === 'labor_record' || source === 'telemetry'"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "3",
+      "outcomeIndex": 0,
+      "type": "cond-expr",
+      "line": 16,
+      "branchLocation": {
+        "start": {
+          "line": 16,
+          "column": 8
+        },
+        "end": {
+          "line": 18,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 17,
+          "column": 10
+        },
+        "end": {
+          "line": 17,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      : source === 'commercial_contract'"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "3",
+      "outcomeIndex": 1,
+      "type": "cond-expr",
+      "line": 16,
+      "branchLocation": {
+        "start": {
+          "line": 16,
+          "column": 8
+        },
+        "end": {
+          "line": 18,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 18,
+          "column": 10
+        },
+        "end": {
+          "line": 18,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      : source === 'commercial_contract'"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "4",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 27,
+      "branchLocation": {
+        "start": {
+          "line": 27,
+          "column": 2
+        },
+        "end": {
+          "line": 44,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 27,
+          "column": 2
+        },
+        "end": {
+          "line": 44,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 4,
+      "source": "  if (boundary.fxPolicyRevisionId !== null) {"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "5",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 29,
+      "branchLocation": {
+        "start": {
+          "line": 29,
+          "column": 4
+        },
+        "end": {
+          "line": 29,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 29,
+          "column": 4
+        },
+        "end": {
+          "line": 29,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (fx === undefined) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "5",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 29,
+      "branchLocation": {
+        "start": {
+          "line": 29,
+          "column": 4
+        },
+        "end": {
+          "line": 29,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 3,
+      "source": "    if (fx === undefined) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "6",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 30,
+      "branchLocation": {
+        "start": {
+          "line": 30,
+          "column": 4
+        },
+        "end": {
+          "line": 30,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 30,
+          "column": 4
+        },
+        "end": {
+          "line": 30,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (fx === null) throw new PlatformError('INTEGRITY_VIOLATION')"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "6",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 30,
+      "branchLocation": {
+        "start": {
+          "line": 30,
+          "column": 4
+        },
+        "end": {
+          "line": 30,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "    if (fx === null) throw new PlatformError('INTEGRITY_VIOLATION')"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "7",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 31,
+      "branchLocation": {
+        "start": {
+          "line": 31,
+          "column": 4
+        },
+        "end": {
+          "line": 43,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 31,
+          "column": 4
+        },
+        "end": {
+          "line": 43,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (fx.scope === 'organization')"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "7",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 31,
+      "branchLocation": {
+        "start": {
+          "line": 31,
+          "column": 4
+        },
+        "end": {
+          "line": 43,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (fx.scope === 'organization')"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "8",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 49,
+      "branchLocation": {
+        "start": {
+          "line": 49,
+          "column": 4
+        },
+        "end": {
+          "line": 61,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (source.context.scope === 'organization')"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "10",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 72,
+      "branchLocation": {
+        "start": {
+          "line": 72,
+          "column": 8
+        },
+        "end": {
+          "line": 72,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 72,
+          "column": 8
+        },
+        "end": {
+          "line": 72,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "        if (!(error instanceof PlatformError) || error.code !== 'VALIDATION_BLOCKED') throw error"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "12",
+      "outcomeIndex": 1,
+      "type": "cond-expr",
+      "line": 74,
+      "branchLocation": {
+        "start": {
+          "line": 74,
+          "column": 23
+        },
+        "end": {
+          "line": 76,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 76,
+          "column": 12
+        },
+        "end": {
+          "line": 76,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "        const rights = control?.currentRightsRevisionId"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "13",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 77,
+      "branchLocation": {
+        "start": {
+          "line": 77,
+          "column": 8
+        },
+        "end": {
+          "line": 78,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 77,
+          "column": 8
+        },
+        "end": {
+          "line": 78,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        if (control?.state === 'access_restricted')"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "14",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 79,
+      "branchLocation": {
+        "start": {
+          "line": 79,
+          "column": 8
+        },
+        "end": {
+          "line": 90,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        if (rights !== null) {"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "15",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 83,
+      "branchLocation": {
+        "start": {
+          "line": 83,
+          "column": 10
+        },
+        "end": {
+          "line": 88,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 4,
+      "source": "          if ("
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "16",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 89,
+      "branchLocation": {
+        "start": {
+          "line": 89,
+          "column": 10
+        },
+        "end": {
+          "line": 89,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 89,
+          "column": 10
+        },
+        "end": {
+          "line": 89,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 3,
+      "source": "          if (denied.length > 0) throw new PlatformError('VALIDATION_REQUIRED')"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "16",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 89,
+      "branchLocation": {
+        "start": {
+          "line": 89,
+          "column": 10
+        },
+        "end": {
+          "line": 89,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "          if (denied.length > 0) throw new PlatformError('VALIDATION_REQUIRED')"
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "branchId": "17",
+      "outcomeIndex": 1,
+      "type": "cond-expr",
+      "line": 96,
+      "branchLocation": {
+        "start": {
+          "line": 96,
+          "column": 21
+        },
+        "end": {
+          "line": 98,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 98,
+          "column": 10
+        },
+        "end": {
+          "line": 98,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      const rights = control?.currentRightsRevisionId"
+    },
+    {
+      "file": "src/application/tca/fixed-evidence.ts",
+      "branchId": "0",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 24,
+      "branchLocation": {
+        "start": {
+          "line": 24,
+          "column": 6
+        },
+        "end": {
+          "line": 28,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 24,
+          "column": 6
+        },
+        "end": {
+          "line": 28,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (boundary.target.type !== 'service')"
+    },
+    {
+      "file": "src/application/tca/fixed-evidence.ts",
+      "branchId": "1",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 29,
+      "branchLocation": {
+        "start": {
+          "line": 29,
+          "column": 6
+        },
+        "end": {
+          "line": 33,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 29,
+          "column": 6
+        },
+        "end": {
+          "line": 33,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "      if ("
+    },
+    {
+      "file": "src/application/tca/fixed-evidence.ts",
+      "branchId": "4",
+      "outcomeIndex": 0,
+      "type": "cond-expr",
+      "line": 41,
+      "branchLocation": {
+        "start": {
+          "line": 41,
+          "column": 9
+        },
+        "end": {
+          "line": 48,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 42,
+          "column": 12
+        },
+        "end": {
+          "line": 47,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "        (ref.scope === 'public'"
+    },
+    {
+      "file": "src/application/tca/fixed-evidence.ts",
+      "branchId": "5",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 55,
+      "branchLocation": {
+        "start": {
+          "line": 55,
+          "column": 6
+        },
+        "end": {
+          "line": 55,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 55,
+          "column": 6
+        },
+        "end": {
+          "line": 55,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (binding === null) throw new PlatformError('NOT_FOUND')"
+    },
+    {
+      "file": "src/application/tca/fixed-evidence.ts",
+      "branchId": "7",
+      "outcomeIndex": 8,
+      "type": "binary-expr",
+      "line": 57,
+      "branchLocation": {
+        "start": {
+          "line": 57,
+          "column": 8
+        },
+        "end": {
+          "line": 64,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 63,
+          "column": 51
+        },
+        "end": {
+          "line": 63,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "        binding.evidence.context.scope !== ref.scope ||"
+    },
+    {
+      "file": "src/application/tca/fixed-evidence.ts",
+      "branchId": "7",
+      "outcomeIndex": 10,
+      "type": "binary-expr",
+      "line": 57,
+      "branchLocation": {
+        "start": {
+          "line": 57,
+          "column": 8
+        },
+        "end": {
+          "line": 64,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 64,
+          "column": 50
+        },
+        "end": {
+          "line": 64,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        binding.evidence.context.scope !== ref.scope ||"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "1",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 29,
+      "branchLocation": {
+        "start": {
+          "line": 29,
+          "column": 2
+        },
+        "end": {
+          "line": 30,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 29,
+          "column": 2
+        },
+        "end": {
+          "line": 30,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "  if (context.scope !== 'public' && context.scope !== 'organization')"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "3",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 32,
+      "branchLocation": {
+        "start": {
+          "line": 32,
+          "column": 2
+        },
+        "end": {
+          "line": 40,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 32,
+          "column": 2
+        },
+        "end": {
+          "line": 40,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "  if ("
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "5",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 46,
+      "branchLocation": {
+        "start": {
+          "line": 46,
+          "column": 2
+        },
+        "end": {
+          "line": 47,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 46,
+          "column": 2
+        },
+        "end": {
+          "line": 47,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "  if (enterpriseEvidenceScopeKey(a) !== enterpriseEvidenceScopeKey(b))"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "9",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 55,
+      "branchLocation": {
+        "start": {
+          "line": 55,
+          "column": 2
+        },
+        "end": {
+          "line": 55,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 3,
+      "source": "  if (/^(upload|document):[A-Za-z0-9._:-]{1,200}$/.test(value)) return"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "10",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 147,
+      "branchLocation": {
+        "start": {
+          "line": 147,
+          "column": 2
+        },
+        "end": {
+          "line": 148,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 147,
+          "column": 2
+        },
+        "end": {
+          "line": 148,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "  if (typeof value !== 'string' || !value.trim() || value.length > 4000)"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "12",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 158,
+      "branchLocation": {
+        "start": {
+          "line": 158,
+          "column": 2
+        },
+        "end": {
+          "line": 158,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "  if (value.sourceUnit !== null) text(value.sourceUnit, 'sourceUnit')"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "14",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 161,
+      "branchLocation": {
+        "start": {
+          "line": 161,
+          "column": 4
+        },
+        "end": {
+          "line": 165,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 161,
+          "column": 4
+        },
+        "end": {
+          "line": 165,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "    if (value.context.scope !== 'public' || value.accessMethod !== 'existing_catalog')"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "16",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 167,
+      "branchLocation": {
+        "start": {
+          "line": 167,
+          "column": 2
+        },
+        "end": {
+          "line": 171,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 167,
+          "column": 2
+        },
+        "end": {
+          "line": 171,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "  if ((value.catalogSourceId !== null) !== (value.accessMethod === 'existing_catalog'))"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "18",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 181,
+      "branchLocation": {
+        "start": {
+          "line": 181,
+          "column": 4
+        },
+        "end": {
+          "line": 182,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 181,
+          "column": 4
+        },
+        "end": {
+          "line": 182,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (value.context.scope !== 'public')"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "19",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 184,
+      "branchLocation": {
+        "start": {
+          "line": 184,
+          "column": 2
+        },
+        "end": {
+          "line": 188,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 184,
+          "column": 2
+        },
+        "end": {
+          "line": 188,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 3,
+      "source": "  if ("
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "20",
+      "outcomeIndex": 1,
+      "type": "binary-expr",
+      "line": 185,
+      "branchLocation": {
+        "start": {
+          "line": 185,
+          "column": 4
+        },
+        "end": {
+          "line": 186,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 186,
+          "column": 5
+        },
+        "end": {
+          "line": 186,
+          "column": 30
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 6,
+      "source": "    value.obtainedBy === 'measured' &&"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "20",
+      "outcomeIndex": 2,
+      "type": "binary-expr",
+      "line": 185,
+      "branchLocation": {
+        "start": {
+          "line": 185,
+          "column": 4
+        },
+        "end": {
+          "line": 186,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 186,
+          "column": 30
+        },
+        "end": {
+          "line": 186,
+          "column": 59
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 5,
+      "source": "    value.obtainedBy === 'measured' &&"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "20",
+      "outcomeIndex": 3,
+      "type": "binary-expr",
+      "line": 185,
+      "branchLocation": {
+        "start": {
+          "line": 185,
+          "column": 4
+        },
+        "end": {
+          "line": 186,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 186,
+          "column": 59
+        },
+        "end": {
+          "line": 186,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 4,
+      "source": "    value.obtainedBy === 'measured' &&"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "21",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 189,
+      "branchLocation": {
+        "start": {
+          "line": 189,
+          "column": 2
+        },
+        "end": {
+          "line": 190,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 189,
+          "column": 2
+        },
+        "end": {
+          "line": 190,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "  if (value.completeness === 'partial' && value.missingScope === null)"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "22",
+      "outcomeIndex": 1,
+      "type": "binary-expr",
+      "line": 189,
+      "branchLocation": {
+        "start": {
+          "line": 189,
+          "column": 6
+        },
+        "end": {
+          "line": 189,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 189,
+          "column": 42
+        },
+        "end": {
+          "line": 189,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "  if (value.completeness === 'partial' && value.missingScope === null)"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "24",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 212,
+      "branchLocation": {
+        "start": {
+          "line": 212,
+          "column": 2
+        },
+        "end": {
+          "line": 213,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 12,
+      "source": "  if (value.evidenceContext.scope === 'organization')"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "25",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 214,
+      "branchLocation": {
+        "start": {
+          "line": 214,
+          "column": 2
+        },
+        "end": {
+          "line": 215,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 214,
+          "column": 2
+        },
+        "end": {
+          "line": 215,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "  if (value.context.scope === 'public' && value.target.type !== 'catalog_reference')"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "26",
+      "outcomeIndex": 1,
+      "type": "binary-expr",
+      "line": 214,
+      "branchLocation": {
+        "start": {
+          "line": 214,
+          "column": 6
+        },
+        "end": {
+          "line": 214,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 214,
+          "column": 42
+        },
+        "end": {
+          "line": 214,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 4,
+      "source": "  if (value.context.scope === 'public' && value.target.type !== 'catalog_reference')"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "27",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 216,
+      "branchLocation": {
+        "start": {
+          "line": 216,
+          "column": 2
+        },
+        "end": {
+          "line": 217,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 3,
+      "source": "  if (value.target.type !== 'catalog_reference')"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "28",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 218,
+      "branchLocation": {
+        "start": {
+          "line": 218,
+          "column": 2
+        },
+        "end": {
+          "line": 228,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 218,
+          "column": 2
+        },
+        "end": {
+          "line": 228,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 4,
+      "source": "  if ("
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "29",
+      "outcomeIndex": 1,
+      "type": "binary-expr",
+      "line": 219,
+      "branchLocation": {
+        "start": {
+          "line": 219,
+          "column": 4
+        },
+        "end": {
+          "line": 223,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 220,
+          "column": 5
+        },
+        "end": {
+          "line": 220,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 5,
+      "source": "    value.reviewedAs === 'executed_customer_contract' &&"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "29",
+      "outcomeIndex": 2,
+      "type": "binary-expr",
+      "line": 219,
+      "branchLocation": {
+        "start": {
+          "line": 219,
+          "column": 4
+        },
+        "end": {
+          "line": 223,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 221,
+          "column": 6
+        },
+        "end": {
+          "line": 221,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 4,
+      "source": "    value.reviewedAs === 'executed_customer_contract' &&"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "29",
+      "outcomeIndex": 3,
+      "type": "binary-expr",
+      "line": 219,
+      "branchLocation": {
+        "start": {
+          "line": 219,
+          "column": 4
+        },
+        "end": {
+          "line": 223,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 222,
+          "column": 6
+        },
+        "end": {
+          "line": 222,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 3,
+      "source": "    value.reviewedAs === 'executed_customer_contract' &&"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "29",
+      "outcomeIndex": 4,
+      "type": "binary-expr",
+      "line": 219,
+      "branchLocation": {
+        "start": {
+          "line": 219,
+          "column": 4
+        },
+        "end": {
+          "line": 223,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 223,
+          "column": 6
+        },
+        "end": {
+          "line": 223,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "    value.reviewedAs === 'executed_customer_contract' &&"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "30",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 229,
+      "branchLocation": {
+        "start": {
+          "line": 229,
+          "column": 2
+        },
+        "end": {
+          "line": 239,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 229,
+          "column": 2
+        },
+        "end": {
+          "line": 239,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 4,
+      "source": "  if ("
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "31",
+      "outcomeIndex": 1,
+      "type": "binary-expr",
+      "line": 230,
+      "branchLocation": {
+        "start": {
+          "line": 230,
+          "column": 4
+        },
+        "end": {
+          "line": 234,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 231,
+          "column": 5
+        },
+        "end": {
+          "line": 231,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 5,
+      "source": "    value.reviewedAs === 'observed_resource_usage' &&"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "31",
+      "outcomeIndex": 2,
+      "type": "binary-expr",
+      "line": 230,
+      "branchLocation": {
+        "start": {
+          "line": 230,
+          "column": 4
+        },
+        "end": {
+          "line": 234,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 232,
+          "column": 6
+        },
+        "end": {
+          "line": 232,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 4,
+      "source": "    value.reviewedAs === 'observed_resource_usage' &&"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "31",
+      "outcomeIndex": 3,
+      "type": "binary-expr",
+      "line": 230,
+      "branchLocation": {
+        "start": {
+          "line": 230,
+          "column": 4
+        },
+        "end": {
+          "line": 234,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 233,
+          "column": 6
+        },
+        "end": {
+          "line": 233,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 3,
+      "source": "    value.reviewedAs === 'observed_resource_usage' &&"
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "branchId": "31",
+      "outcomeIndex": 4,
+      "type": "binary-expr",
+      "line": 230,
+      "branchLocation": {
+        "start": {
+          "line": 230,
+          "column": 4
+        },
+        "end": {
+          "line": 234,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 234,
+          "column": 6
+        },
+        "end": {
+          "line": 234,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "    value.reviewedAs === 'observed_resource_usage' &&"
+    },
+    {
+      "file": "src/domain/enterprise/lineage.ts",
+      "branchId": "4",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 72,
+      "branchLocation": {
+        "start": {
+          "line": 72,
+          "column": 2
+        },
+        "end": {
+          "line": 74,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 72,
+          "column": 2
+        },
+        "end": {
+          "line": 74,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "  if (typeof value !== 'string' || !/^[a-f0-9]{64}$/.test(value)) {"
+    },
+    {
+      "file": "src/domain/enterprise/lineage.ts",
+      "branchId": "18",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 163,
+      "branchLocation": {
+        "start": {
+          "line": 163,
+          "column": 4
+        },
+        "end": {
+          "line": 164,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 163,
+          "column": 4
+        },
+        "end": {
+          "line": 164,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (!ENTERPRISE_LINEAGE_STAGES.includes(node.stage))"
+    },
+    {
+      "file": "src/domain/enterprise/lineage.ts",
+      "branchId": "19",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 166,
+      "branchLocation": {
+        "start": {
+          "line": 166,
+          "column": 4
+        },
+        "end": {
+          "line": 168,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 166,
+          "column": 4
+        },
+        "end": {
+          "line": 168,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (node.provenance.sourceKind !== node.ref.dataType) {"
+    },
+    {
+      "file": "src/domain/enterprise/lineage.ts",
+      "branchId": "21",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 177,
+      "branchLocation": {
+        "start": {
+          "line": 177,
+          "column": 8
+        },
+        "end": {
+          "line": 185,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 177,
+          "column": 8
+        },
+        "end": {
+          "line": 185,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        if ("
+    },
+    {
+      "file": "src/domain/enterprise/lineage.ts",
+      "branchId": "23",
+      "outcomeIndex": 1,
+      "type": "cond-expr",
+      "line": 188,
+      "branchLocation": {
+        "start": {
+          "line": 188,
+          "column": 10
+        },
+        "end": {
+          "line": 188,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 188,
+          "column": 69
+        },
+        "end": {
+          "line": 188,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "          dependency.ref.scope === 'organization' ? dependency.ref : scope,"
+    },
+    {
+      "file": "src/domain/enterprise/lineage.ts",
+      "branchId": "24",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 201,
+      "branchLocation": {
+        "start": {
+          "line": 201,
+          "column": 6
+        },
+        "end": {
+          "line": 202,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 201,
+          "column": 6
+        },
+        "end": {
+          "line": 202,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (dependency.relationship !== 'input')"
+    },
+    {
+      "file": "src/domain/enterprise/source-rights.ts",
+      "branchId": "0",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 37,
+      "branchLocation": {
+        "start": {
+          "line": 37,
+          "column": 2
+        },
+        "end": {
+          "line": 39,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 37,
+          "column": 2
+        },
+        "end": {
+          "line": 39,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 3,
+      "source": "  if (typeof value !== 'string' || value.trim().length === 0 || value.length > 4000) {"
+    },
+    {
+      "file": "src/domain/enterprise/source-rights.ts",
+      "branchId": "2",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 44,
+      "branchLocation": {
+        "start": {
+          "line": 44,
+          "column": 2
+        },
+        "end": {
+          "line": 46,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 44,
+          "column": 2
+        },
+        "end": {
+          "line": 46,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "  if (!ENTERPRISE_SOURCE_KINDS.includes(rights.sourceKind)) {"
+    },
+    {
+      "file": "src/domain/enterprise/source-rights.ts",
+      "branchId": "15",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 99,
+      "branchLocation": {
+        "start": {
+          "line": 99,
+          "column": 2
+        },
+        "end": {
+          "line": 101,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 99,
+          "column": 2
+        },
+        "end": {
+          "line": 101,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "  if (!ENTERPRISE_SOURCE_USES.includes(use)) {"
+    },
+    {
+      "file": "src/domain/enterprise/source-rights.ts",
+      "branchId": "29",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 178,
+      "branchLocation": {
+        "start": {
+          "line": 178,
+          "column": 2
+        },
+        "end": {
+          "line": 179,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 178,
+          "column": 2
+        },
+        "end": {
+          "line": 179,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "  if (capture.mode !== 'stored')"
+    },
+    {
+      "file": "src/domain/enterprise/source-rights.ts",
+      "branchId": "32",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 188,
+      "branchLocation": {
+        "start": {
+          "line": 188,
+          "column": 2
+        },
+        "end": {
+          "line": 188,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "  if (capture.encoding !== null) assertText(capture.encoding, 'encoding')"
+    },
+    {
+      "file": "src/domain/enterprise/source-rights.ts",
+      "branchId": "40",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 247,
+      "branchLocation": {
+        "start": {
+          "line": 247,
+          "column": 2
+        },
+        "end": {
+          "line": 247,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "  if (current.withdrawn) constraints.push('withdrawn')"
+    },
+    {
+      "file": "src/domain/enterprise/source-rights.ts",
+      "branchId": "41",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 248,
+      "branchLocation": {
+        "start": {
+          "line": 248,
+          "column": 2
+        },
+        "end": {
+          "line": 248,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "  if (!current.accessAllowed) constraints.push('access_restricted')"
+    },
+    {
+      "file": "src/domain/enterprise/source-rights.ts",
+      "branchId": "42",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 249,
+      "branchLocation": {
+        "start": {
+          "line": 249,
+          "column": 2
+        },
+        "end": {
+          "line": 249,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 249,
+          "column": 2
+        },
+        "end": {
+          "line": 249,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "  if (!rightsDecision.allowed) constraints.push(rightsDecision.reason)"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-access-reader.ts",
+      "branchId": "1",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 20,
+      "branchLocation": {
+        "start": {
+          "line": 20,
+          "column": 4
+        },
+        "end": {
+          "line": 21,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 20,
+          "column": 4
+        },
+        "end": {
+          "line": 21,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (!this.inWriteTransaction)"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-access-reader.ts",
+      "branchId": "4",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 40,
+      "branchLocation": {
+        "start": {
+          "line": 40,
+          "column": 4
+        },
+        "end": {
+          "line": 40,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 40,
+          "column": 4
+        },
+        "end": {
+          "line": 40,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (actor.kind !== 'user') throw new PlatformError('UNAUTHENTICATED')"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-access-reader.ts",
+      "branchId": "5",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 45,
+      "branchLocation": {
+        "start": {
+          "line": 45,
+          "column": 4
+        },
+        "end": {
+          "line": 45,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 45,
+          "column": 4
+        },
+        "end": {
+          "line": 45,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "    if (user === undefined || user.deleted_at !== null) throw new PlatformError('UNAUTHENTICATED')"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-access-reader.ts",
+      "branchId": "7",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 49,
+      "branchLocation": {
+        "start": {
+          "line": 49,
+          "column": 4
+        },
+        "end": {
+          "line": 50,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (!roles.rows.some((row) => row.role === 'price_publisher'))"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "3",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 59,
+      "branchLocation": {
+        "start": {
+          "line": 59,
+          "column": 4
+        },
+        "end": {
+          "line": 60,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 59,
+          "column": 4
+        },
+        "end": {
+          "line": 60,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (!this.inWriteTransaction)"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "29",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 250,
+      "branchLocation": {
+        "start": {
+          "line": 250,
+          "column": 4
+        },
+        "end": {
+          "line": 250,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 250,
+          "column": 4
+        },
+        "end": {
+          "line": 250,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "    if (result === null) return null"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "39",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 310,
+      "branchLocation": {
+        "start": {
+          "line": 310,
+          "column": 4
+        },
+        "end": {
+          "line": 310,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 310,
+          "column": 4
+        },
+        "end": {
+          "line": 310,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "    if (result === null) return null"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "44",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 330,
+      "branchLocation": {
+        "start": {
+          "line": 330,
+          "column": 4
+        },
+        "end": {
+          "line": 330,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 330,
+          "column": 4
+        },
+        "end": {
+          "line": 330,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "    if (row === undefined) return null"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "60",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 422,
+      "branchLocation": {
+        "start": {
+          "line": 422,
+          "column": 4
+        },
+        "end": {
+          "line": 422,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 422,
+          "column": 4
+        },
+        "end": {
+          "line": 422,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (result === null) return null"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "72",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 483,
+      "branchLocation": {
+        "start": {
+          "line": 483,
+          "column": 4
+        },
+        "end": {
+          "line": 483,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 483,
+          "column": 4
+        },
+        "end": {
+          "line": 483,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (uses.length === 0) throw new PlatformError('VALIDATION_FAILED')"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "73",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 485,
+      "branchLocation": {
+        "start": {
+          "line": 485,
+          "column": 4
+        },
+        "end": {
+          "line": 485,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 485,
+          "column": 4
+        },
+        "end": {
+          "line": 485,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (control === null) throw new PlatformError('NOT_FOUND')"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "88",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 542,
+      "branchLocation": {
+        "start": {
+          "line": 542,
+          "column": 8
+        },
+        "end": {
+          "line": 547,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 542,
+          "column": 8
+        },
+        "end": {
+          "line": 547,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        if ("
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "97",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 585,
+      "branchLocation": {
+        "start": {
+          "line": 585,
+          "column": 11
+        },
+        "end": {
+          "line": 585,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 585,
+          "column": 11
+        },
+        "end": {
+          "line": 585,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    } else if (rawBytes !== null) throw new PlatformError('VALIDATION_FAILED')"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "100",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 625,
+      "branchLocation": {
+        "start": {
+          "line": 625,
+          "column": 4
+        },
+        "end": {
+          "line": 625,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 625,
+          "column": 4
+        },
+        "end": {
+          "line": 625,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (result === null) return null"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "109",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 662,
+      "branchLocation": {
+        "start": {
+          "line": 662,
+          "column": 4
+        },
+        "end": {
+          "line": 662,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 662,
+          "column": 4
+        },
+        "end": {
+          "line": 662,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (value.storage.kind === 'none') return null"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "123",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 716,
+      "branchLocation": {
+        "start": {
+          "line": 716,
+          "column": 4
+        },
+        "end": {
+          "line": 716,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 716,
+          "column": 4
+        },
+        "end": {
+          "line": 716,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if (result === null) return null"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "133",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 759,
+      "branchLocation": {
+        "start": {
+          "line": 759,
+          "column": 6
+        },
+        "end": {
+          "line": 771,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 759,
+          "column": 6
+        },
+        "end": {
+          "line": 771,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if ("
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "157",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 886,
+      "branchLocation": {
+        "start": {
+          "line": 886,
+          "column": 4
+        },
+        "end": {
+          "line": 903,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 886,
+          "column": 4
+        },
+        "end": {
+          "line": 903,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "    if ("
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "158",
+      "outcomeIndex": 1,
+      "type": "binary-expr",
+      "line": 887,
+      "branchLocation": {
+        "start": {
+          "line": 887,
+          "column": 6
+        },
+        "end": {
+          "line": 889,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 888,
+          "column": 6
+        },
+        "end": {
+          "line": 888,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      dependencies.capture.capture.mode === 'link_only' &&"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "158",
+      "outcomeIndex": 2,
+      "type": "binary-expr",
+      "line": 887,
+      "branchLocation": {
+        "start": {
+          "line": 887,
+          "column": 6
+        },
+        "end": {
+          "line": 889,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 889,
+          "column": 6
+        },
+        "end": {
+          "line": 889,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      dependencies.capture.capture.mode === 'link_only' &&"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "159",
+      "outcomeIndex": 1,
+      "type": "if",
+      "line": 892,
+      "branchLocation": {
+        "start": {
+          "line": 892,
+          "column": 6
+        },
+        "end": {
+          "line": 896,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {},
+        "end": {}
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if ("
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "160",
+      "outcomeIndex": 0,
+      "type": "binary-expr",
+      "line": 893,
+      "branchLocation": {
+        "start": {
+          "line": 893,
+          "column": 8
+        },
+        "end": {
+          "line": 894,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 893,
+          "column": 8
+        },
+        "end": {
+          "line": 893,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        control === null ||"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "160",
+      "outcomeIndex": 1,
+      "type": "binary-expr",
+      "line": 893,
+      "branchLocation": {
+        "start": {
+          "line": 893,
+          "column": 8
+        },
+        "end": {
+          "line": 894,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 894,
+          "column": 8
+        },
+        "end": {
+          "line": 894,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "        control === null ||"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "167",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 956,
+      "branchLocation": {
+        "start": {
+          "line": 956,
+          "column": 4
+        },
+        "end": {
+          "line": 960,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 956,
+          "column": 4
+        },
+        "end": {
+          "line": 960,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "    if ("
+    },
+    {
+      "file": "src/infrastructure/db/repositories/tca-evaluation-repository.ts",
+      "branchId": "9",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 75,
+      "branchLocation": {
+        "start": {
+          "line": 75,
+          "column": 6
+        },
+        "end": {
+          "line": 75,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 75,
+          "column": 6
+        },
+        "end": {
+          "line": 75,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (pin === undefined) throw new PlatformError('INTEGRITY_VIOLATION')"
+    },
+    {
+      "file": "src/infrastructure/db/repositories/tca-evaluation-repository.ts",
+      "branchId": "10",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 80,
+      "branchLocation": {
+        "start": {
+          "line": 80,
+          "column": 6
+        },
+        "end": {
+          "line": 81,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 80,
+          "column": 6
+        },
+        "end": {
+          "line": 81,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "      if (processingRights === null || processingRights.payloadHash !== pin.processingRights.hash)"
+    },
+    {
+      "file": "src/infrastructure/persistence/enterprise-evidence-schema.ts",
+      "branchId": "0",
+      "outcomeIndex": 0,
+      "type": "cond-expr",
+      "line": 31,
+      "branchLocation": {
+        "start": {
+          "line": 31,
+          "column": 17
+        },
+        "end": {
+          "line": 31,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 31,
+          "column": 42
+        },
+        "end": {
+          "line": 31,
+          "column": 58
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 8,
+      "source": "        message: error instanceof Error ? error.message : '유효하지 않은 근거입니다.',"
+    },
+    {
+      "file": "src/infrastructure/persistence/enterprise-evidence-schema.ts",
+      "branchId": "1",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 60,
+      "branchLocation": {
+        "start": {
+          "line": 60,
+          "column": 6
+        },
+        "end": {
+          "line": 64,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 60,
+          "column": 6
+        },
+        "end": {
+          "line": 64,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 3,
+      "source": "      if ("
+    },
+    {
+      "file": "src/infrastructure/persistence/enterprise-evidence-schema.ts",
+      "branchId": "5",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 120,
+      "branchLocation": {
+        "start": {
+          "line": 120,
+          "column": 6
+        },
+        "end": {
+          "line": 121,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 120,
+          "column": 6
+        },
+        "end": {
+          "line": 121,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "      if ((value.capture.mode === 'link_only') !== (value.storage.kind === 'none'))"
+    },
+    {
+      "file": "src/infrastructure/persistence/enterprise-evidence-schema.ts",
+      "branchId": "6",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 122,
+      "branchLocation": {
+        "start": {
+          "line": 122,
+          "column": 6
+        },
+        "end": {
+          "line": 123,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 122,
+          "column": 6
+        },
+        "end": {
+          "line": 123,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 1,
+      "source": "      if (value.storage.kind === 'catalog' && value.context.scope !== 'public')"
+    },
+    {
+      "file": "src/infrastructure/persistence/enterprise-evidence-schema.ts",
+      "branchId": "8",
+      "outcomeIndex": 0,
+      "type": "if",
+      "line": 189,
+      "branchLocation": {
+        "start": {
+          "line": 189,
+          "column": 6
+        },
+        "end": {
+          "line": 193,
+          "column": null
+        }
+      },
+      "outcomeLocation": {
+        "start": {
+          "line": 189,
+          "column": 6
+        },
+        "end": {
+          "line": 193,
+          "column": null
+        }
+      },
+      "beforeHits": 0,
+      "afterHits": 2,
+      "source": "      if ("
+    }
+  ]
+}

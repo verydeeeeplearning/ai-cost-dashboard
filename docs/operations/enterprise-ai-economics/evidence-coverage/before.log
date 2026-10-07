@@ -1,0 +1,54 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-coverage
+      Coverage enabled with v8
+
+
+ Test Files  15 passed (15)
+      Tests  151 passed (151)
+   Start at  03:19:17
+   Duration  71.09s (tests 91%, import 5%, transform 4%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   83.52 |    76.45 |   97.95 |    87.3 |
+ ...ion/enterprise |      80 |    70.58 |     100 |    87.5 |
+  ...nce-access.ts |      80 |       50 |     100 |     100 | 8-14
+  ...ce-command.ts |      80 |    88.88 |     100 |      75 | 23
+ ...rise/use-cases |   80.74 |    70.05 |     100 |   83.55 |
+  ...ence-state.ts |   72.41 |    53.12 |     100 |      75 | 43,52,58,62-66,95
+  ...ence-state.ts |    87.5 |    75.55 |     100 |   89.47 | 73,90,96,130
+  ...d-evidence.ts |   88.46 |    76.92 |     100 |   91.66 | 52,54
+  ...rce-rights.ts |   78.94 |    77.77 |     100 |   83.33 | 48,54,88
+  ...e-evidence.ts |   76.59 |    71.18 |     100 |   79.54 | ...12,138,154,164
+ application/tca   |   86.77 |    77.16 |   97.14 |   91.41 |
+  evaluate-tca.ts  |   90.58 |    90.69 |     100 |   94.66 | 79,164,184,190
+  evaluations.ts   |   90.43 |    75.75 |      95 |   94.33 | ...94,203,263,283
+  ...nce-access.ts |   70.73 |    51.21 |     100 |   78.37 | 28-32,78,89-91
+  ...d-evidence.ts |   81.25 |    76.92 |     100 |   86.66 | 25,33
+ domain/enterprise |   89.62 |    82.11 |   96.55 |   90.04 |
+  ...nce-source.ts |   78.87 |       60 |   88.88 |      80 | ...90,215,225,236
+  lineage.ts       |   94.38 |     92.4 |     100 |   94.25 | ...64,167,181,202
+  source-rights.ts |   93.82 |     91.3 |     100 |    94.2 | 38,45,100,179
+ ...b/repositories |   79.09 |    75.94 |   98.03 |   84.96 |
+  ...ess-reader.ts |      75 |    73.33 |   66.66 |   88.23 | 21,51
+  ...repository.ts |   77.34 |     75.7 |     100 |   83.44 | ...91-896,960,977
+  ...repository.ts |   88.57 |    78.12 |     100 |    90.9 | ...-65,81,134,163
+ ...re/persistence |   84.84 |       70 |     100 |   83.87 |
+  ...nce-schema.ts |   84.84 |       70 |     100 |   83.87 | 29,64,121,123,193
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 83.52% ( 938/1123 )
+Branches     : 76.45% ( 896/1172 )
+Functions    : 97.95% ( 144/147 )
+Lines        : 87.3% ( 894/1024 )
+================================================================================
+ERROR: Coverage for statements (89.62%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for branches (82.11%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for lines (88.29%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for statements (84.34%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for branches (73.94%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for statements (79.51%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for branches (75.71%) does not meet "src/infrastructure/**" threshold (80%)

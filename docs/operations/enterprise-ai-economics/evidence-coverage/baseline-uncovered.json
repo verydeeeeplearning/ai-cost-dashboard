@@ -1,0 +1,1419 @@
+{
+  "baselineHead": "0f52c30720a098eda584eca8d0d5b0bd3dc47d28",
+  "summarySha256": "cbd14b615c17a2474167ec46a0e64de512525f533f8c069063e6655e196ac117",
+  "htmlGeneratedAt": "2026-10-07T16:48:47.528Z",
+  "source": "integration coverage HTML and json-summary; HTML source lines preserve the tested baseline despite owner uncommitted archive work",
+  "files": [
+    {
+      "file": "src/domain/enterprise/source-rights.ts",
+      "baseline": {
+        "lines": {
+          "total": 69,
+          "covered": 65,
+          "skipped": 0,
+          "pct": 94.2
+        },
+        "functions": {
+          "total": 8,
+          "covered": 8,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 81,
+          "covered": 76,
+          "skipped": 0,
+          "pct": 93.82
+        },
+        "branches": {
+          "total": 92,
+          "covered": 84,
+          "skipped": 0,
+          "pct": 91.3
+        }
+      },
+      "missingBranches": [
+        {
+          "line": 37,
+          "markers": 1,
+          "source": "  if (typeof value !== 'string' || value.trim().length === 0 || value.length > 4000) {"
+        },
+        {
+          "line": 44,
+          "markers": 1,
+          "source": "  if (!ENTERPRISE_SOURCE_KINDS.includes(rights.sourceKind)) {"
+        },
+        {
+          "line": 99,
+          "markers": 1,
+          "source": "  if (!ENTERPRISE_SOURCE_USES.includes(use)) {"
+        },
+        {
+          "line": 178,
+          "markers": 1,
+          "source": "  if (capture.mode !== 'stored')"
+        },
+        {
+          "line": 188,
+          "markers": 1,
+          "source": "  if (capture.encoding !== null) assertText(capture.encoding, 'encoding')"
+        },
+        {
+          "line": 247,
+          "markers": 1,
+          "source": "  if (current.withdrawn) constraints.push('withdrawn')"
+        },
+        {
+          "line": 248,
+          "markers": 1,
+          "source": "  if (!current.accessAllowed) constraints.push('access_restricted')"
+        },
+        {
+          "line": 249,
+          "markers": 1,
+          "source": "  if (!rightsDecision.allowed) constraints.push(rightsDecision.reason)"
+        }
+      ]
+    },
+    {
+      "file": "src/domain/enterprise/evidence-source.ts",
+      "baseline": {
+        "lines": {
+          "total": 65,
+          "covered": 52,
+          "skipped": 0,
+          "pct": 80
+        },
+        "functions": {
+          "total": 9,
+          "covered": 8,
+          "skipped": 0,
+          "pct": 88.88
+        },
+        "statements": {
+          "total": 71,
+          "covered": 56,
+          "skipped": 0,
+          "pct": 78.87
+        },
+        "branches": {
+          "total": 75,
+          "covered": 46,
+          "skipped": 0,
+          "pct": 61.33
+        }
+      },
+      "missingBranches": [
+        {
+          "line": 29,
+          "markers": 1,
+          "source": "  if (context.scope !== 'public' && context.scope !== 'organization')"
+        },
+        {
+          "line": 32,
+          "markers": 1,
+          "source": "  if ("
+        },
+        {
+          "line": 46,
+          "markers": 1,
+          "source": "  if (enterpriseEvidenceScopeKey(a) !== enterpriseEvidenceScopeKey(b))"
+        },
+        {
+          "line": 52,
+          "markers": 1,
+          "source": "    if (!url.hostname) throw new InvalidInputError('location', '원문 위치가 필요합니다.')"
+        },
+        {
+          "line": 55,
+          "markers": 1,
+          "source": "  if (/^(upload|document):[A-Za-z0-9._:-]{1,200}$/.test(value)) return"
+        },
+        {
+          "line": 147,
+          "markers": 1,
+          "source": "  if (typeof value !== 'string' || !value.trim() || value.length > 4000)"
+        },
+        {
+          "line": 161,
+          "markers": 1,
+          "source": "    if (value.context.scope !== 'public' || value.accessMethod !== 'existing_catalog')"
+        },
+        {
+          "line": 167,
+          "markers": 1,
+          "source": "  if ((value.catalogSourceId !== null) !== (value.accessMethod === 'existing_catalog'))"
+        },
+        {
+          "line": 181,
+          "markers": 1,
+          "source": "    if (value.context.scope !== 'public')"
+        },
+        {
+          "line": 184,
+          "markers": 1,
+          "source": "  if ("
+        },
+        {
+          "line": 186,
+          "markers": 3,
+          "source": "    (value.method === null || value.population === null || value.measurementBoundary === null)"
+        },
+        {
+          "line": 189,
+          "markers": 2,
+          "source": "  if (value.completeness === 'partial' && value.missingScope === null)"
+        },
+        {
+          "line": 212,
+          "markers": 1,
+          "source": "  if (value.evidenceContext.scope === 'organization')"
+        },
+        {
+          "line": 214,
+          "markers": 2,
+          "source": "  if (value.context.scope === 'public' && value.target.type !== 'catalog_reference')"
+        },
+        {
+          "line": 216,
+          "markers": 1,
+          "source": "  if (value.target.type !== 'catalog_reference')"
+        },
+        {
+          "line": 218,
+          "markers": 1,
+          "source": "  if ("
+        },
+        {
+          "line": 220,
+          "markers": 1,
+          "source": "    (value.context.scope !== 'organization' ||"
+        },
+        {
+          "line": 221,
+          "markers": 1,
+          "source": "      value.context.dataMode !== 'customer' ||"
+        },
+        {
+          "line": 222,
+          "markers": 1,
+          "source": "      value.target.type !== 'commercial_contract' ||"
+        },
+        {
+          "line": 223,
+          "markers": 1,
+          "source": "      value.status !== 'exact')"
+        },
+        {
+          "line": 229,
+          "markers": 1,
+          "source": "  if ("
+        },
+        {
+          "line": 231,
+          "markers": 1,
+          "source": "    (value.context.scope !== 'organization' ||"
+        },
+        {
+          "line": 232,
+          "markers": 1,
+          "source": "      value.context.dataMode !== 'customer' ||"
+        },
+        {
+          "line": 233,
+          "markers": 1,
+          "source": "      value.target.type !== 'resource_pool' ||"
+        },
+        {
+          "line": 234,
+          "markers": 1,
+          "source": "      value.status !== 'exact')"
+        }
+      ]
+    },
+    {
+      "file": "src/domain/enterprise/lineage.ts",
+      "baseline": {
+        "lines": {
+          "total": 87,
+          "covered": 82,
+          "skipped": 0,
+          "pct": 94.25
+        },
+        "functions": {
+          "total": 12,
+          "covered": 12,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 89,
+          "covered": 84,
+          "skipped": 0,
+          "pct": 94.38
+        },
+        "branches": {
+          "total": 79,
+          "covered": 73,
+          "skipped": 0,
+          "pct": 92.4
+        }
+      },
+      "missingBranches": [
+        {
+          "line": 72,
+          "markers": 1,
+          "source": "  if (typeof value !== 'string' || !/^[a-f0-9]{64}$/.test(value)) {"
+        },
+        {
+          "line": 163,
+          "markers": 1,
+          "source": "    if (!ENTERPRISE_LINEAGE_STAGES.includes(node.stage))"
+        },
+        {
+          "line": 166,
+          "markers": 1,
+          "source": "    if (node.provenance.sourceKind !== node.ref.dataType) {"
+        },
+        {
+          "line": 177,
+          "markers": 1,
+          "source": "        if ("
+        },
+        {
+          "line": 188,
+          "markers": 1,
+          "source": "          dependency.ref.scope === 'organization' ? dependency.ref : scope,"
+        },
+        {
+          "line": 201,
+          "markers": 1,
+          "source": "      if (dependency.relationship !== 'input')"
+        }
+      ]
+    },
+    {
+      "file": "src/application/enterprise/evidence-access.ts",
+      "baseline": {
+        "lines": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "branches": {
+          "total": 8,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 62.5
+        }
+      },
+      "missingBranches": [
+        {
+          "line": 11,
+          "markers": 1,
+          "source": "      ? 'billing'"
+        },
+        {
+          "line": 13,
+          "markers": 1,
+          "source": "        ? 'commercial_contract'"
+        },
+        {
+          "line": 16,
+          "markers": 1,
+          "source": "          : 'organization_reference'"
+        }
+      ]
+    },
+    {
+      "file": "src/application/enterprise/evidence-command.ts",
+      "baseline": {
+        "lines": {
+          "total": 4,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 75
+        },
+        "functions": {
+          "total": 2,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 5,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 80
+        },
+        "branches": {
+          "total": 9,
+          "covered": 8,
+          "skipped": 0,
+          "pct": 88.88
+        }
+      },
+      "missingBranches": [
+        {
+          "line": 18,
+          "markers": 1,
+          "source": "  if ("
+        }
+      ]
+    },
+    {
+      "file": "src/application/enterprise/use-cases/change-evidence-state.ts",
+      "baseline": {
+        "lines": {
+          "total": 28,
+          "covered": 21,
+          "skipped": 0,
+          "pct": 75
+        },
+        "functions": {
+          "total": 3,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 29,
+          "covered": 21,
+          "skipped": 0,
+          "pct": 72.41
+        },
+        "branches": {
+          "total": 32,
+          "covered": 17,
+          "skipped": 0,
+          "pct": 53.12
+        }
+      },
+      "missingBranches": [
+        {
+          "line": 39,
+          "markers": 1,
+          "source": "      if ("
+        },
+        {
+          "line": 45,
+          "markers": 1,
+          "source": "      if (control === null) throw new PlatformError('NOT_FOUND')"
+        },
+        {
+          "line": 51,
+          "markers": 2,
+          "source": "      if (['withdrawn', 'superseded'].includes(control.state) && input.state === 'available')"
+        },
+        {
+          "line": 55,
+          "markers": 1,
+          "source": "          ? null"
+        },
+        {
+          "line": 57,
+          "markers": 1,
+          "source": "      if (expected.revisionId !== null && prior === null)"
+        },
+        {
+          "line": 60,
+          "markers": 1,
+          "source": "      if (input.state === 'available') {"
+        },
+        {
+          "line": 70,
+          "markers": 1,
+          "source": "        entityId: prior?.entityId ?? this.deps.ids.next(),"
+        },
+        {
+          "line": 88,
+          "markers": 1,
+          "source": "      if ("
+        }
+      ]
+    },
+    {
+      "file": "src/application/enterprise/use-cases/read-evidence-state.ts",
+      "baseline": {
+        "lines": {
+          "total": 38,
+          "covered": 34,
+          "skipped": 0,
+          "pct": 89.47
+        },
+        "functions": {
+          "total": 6,
+          "covered": 6,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 40,
+          "covered": 35,
+          "skipped": 0,
+          "pct": 87.5
+        },
+        "branches": {
+          "total": 45,
+          "covered": 34,
+          "skipped": 0,
+          "pct": 75.55
+        }
+      },
+      "missingBranches": [
+        {
+          "line": 49,
+          "markers": 1,
+          "source": "        ? { scope: 'public' as const }"
+        },
+        {
+          "line": 62,
+          "markers": 1,
+          "source": "          ? { scope: 'public' as const }"
+        },
+        {
+          "line": 72,
+          "markers": 1,
+          "source": "      if (value.evidence.provenance.sourceKind !== query.ref.dataType)"
+        },
+        {
+          "line": 81,
+          "markers": 1,
+          "source": "        if (control === null) throw new PlatformError('INTEGRITY_VIOLATION')"
+        },
+        {
+          "line": 84,
+          "markers": 1,
+          "source": "            ? null"
+        },
+        {
+          "line": 89,
+          "markers": 1,
+          "source": "        if (control.currentRightsRevisionId !== null && rights === null)"
+        },
+        {
+          "line": 95,
+          "markers": 1,
+          "source": "        if (control.currentStateRevisionId !== null && state === null)"
+        },
+        {
+          "line": 101,
+          "markers": 1,
+          "source": "              ? { allowed: false, reason: 'unconfirmed' }"
+        },
+        {
+          "line": 107,
+          "markers": 1,
+          "source": "          rightsRevisionId: rights?.id ?? null,"
+        },
+        {
+          "line": 119,
+          "markers": 1,
+          "source": "                : 'link_only',"
+        },
+        {
+          "line": 126,
+          "markers": 1,
+          "source": "      if ("
+        }
+      ]
+    },
+    {
+      "file": "src/application/enterprise/use-cases/record-evidence.ts",
+      "baseline": {
+        "lines": {
+          "total": 24,
+          "covered": 22,
+          "skipped": 0,
+          "pct": 91.66
+        },
+        "functions": {
+          "total": 4,
+          "covered": 4,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 26,
+          "covered": 23,
+          "skipped": 0,
+          "pct": 88.46
+        },
+        "branches": {
+          "total": 13,
+          "covered": 10,
+          "skipped": 0,
+          "pct": 76.92
+        }
+      },
+      "missingBranches": [
+        {
+          "line": 50,
+          "markers": 1,
+          "source": "      if (source === null || control === null) throw new PlatformError('NOT_FOUND')"
+        },
+        {
+          "line": 51,
+          "markers": 1,
+          "source": "      if (control.currentRightsRevisionId !== input.rightsRevisionId)"
+        },
+        {
+          "line": 53,
+          "markers": 1,
+          "source": "      if (input.capture.sourceLocation !== source.sourceLocation)"
+        }
+      ]
+    },
+    {
+      "file": "src/application/enterprise/use-cases/review-source-rights.ts",
+      "baseline": {
+        "lines": {
+          "total": 18,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 83.33
+        },
+        "functions": {
+          "total": 3,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 19,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 78.94
+        },
+        "branches": {
+          "total": 18,
+          "covered": 14,
+          "skipped": 0,
+          "pct": 77.77
+        }
+      },
+      "missingBranches": [
+        {
+          "line": 43,
+          "markers": 1,
+          "source": "      if (source === null || control === null) throw new PlatformError('NOT_FOUND')"
+        },
+        {
+          "line": 44,
+          "markers": 1,
+          "source": "      if ("
+        },
+        {
+          "line": 53,
+          "markers": 1,
+          "source": "      if (expected.revisionId !== null && prior === null)"
+        },
+        {
+          "line": 81,
+          "markers": 1,
+          "source": "      if ("
+        }
+      ]
+    },
+    {
+      "file": "src/application/enterprise/use-cases/revise-evidence.ts",
+      "baseline": {
+        "lines": {
+          "total": 44,
+          "covered": 36,
+          "skipped": 0,
+          "pct": 81.81
+        },
+        "functions": {
+          "total": 3,
+          "covered": 3,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 47,
+          "covered": 37,
+          "skipped": 0,
+          "pct": 78.72
+        },
+        "branches": {
+          "total": 59,
+          "covered": 49,
+          "skipped": 0,
+          "pct": 83.05
+        }
+      },
+      "missingBranches": [
+        {
+          "line": 57,
+          "markers": 1,
+          "source": "      if (input.sourceId !== null && identity === null) throw new PlatformError('NOT_FOUND')"
+        },
+        {
+          "line": 67,
+          "markers": 1,
+          "source": "      if (input.expected.revisionId !== null && previous === null)"
+        },
+        {
+          "line": 69,
+          "markers": 1,
+          "source": "      if ((previous === null) !== (input.correction === null))"
+        },
+        {
+          "line": 71,
+          "markers": 1,
+          "source": "      if (previous !== null && previous.sourceKind !== input.fields.sourceKind)"
+        },
+        {
+          "line": 98,
+          "markers": 1,
+          "source": "        if (!/^[A-Z][A-Z0-9_]{0,99}$/.test(correction.reasonCode))"
+        },
+        {
+          "line": 101,
+          "markers": 1,
+          "source": "        if (control === null) throw new PlatformError('INTEGRITY_VIOLATION')"
+        },
+        {
+          "line": 102,
+          "markers": 1,
+          "source": "        if ("
+        },
+        {
+          "line": 111,
+          "markers": 1,
+          "source": "        if (correction.expected.revisionId !== null && prior === null)"
+        },
+        {
+          "line": 147,
+          "markers": 1,
+          "source": "      if ("
+        },
+        {
+          "line": 155,
+          "markers": 1,
+          "source": "      if ("
+        }
+      ]
+    },
+    {
+      "file": "src/application/tca/evidence-access.ts",
+      "baseline": {
+        "lines": {
+          "total": 37,
+          "covered": 29,
+          "skipped": 0,
+          "pct": 78.37
+        },
+        "functions": {
+          "total": 5,
+          "covered": 5,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 41,
+          "covered": 29,
+          "skipped": 0,
+          "pct": 70.73
+        },
+        "branches": {
+          "total": 41,
+          "covered": 23,
+          "skipped": 0,
+          "pct": 56.09
+        }
+      },
+      "missingBranches": [
+        {
+          "line": 13,
+          "markers": 1,
+          "source": "    ? 'billing'"
+        },
+        {
+          "line": 17,
+          "markers": 1,
+          "source": "        ? 'commercial_contract'"
+        },
+        {
+          "line": 27,
+          "markers": 1,
+          "source": "  if (boundary.fxPolicyRevisionId !== null) {"
+        },
+        {
+          "line": 49,
+          "markers": 1,
+          "source": "    if (source.context.scope === 'organization')"
+        },
+        {
+          "line": 72,
+          "markers": 1,
+          "source": "        if (!(error instanceof PlatformError) || error.code !== 'VALIDATION_BLOCKED') throw error"
+        },
+        {
+          "line": 76,
+          "markers": 1,
+          "source": "          : null"
+        },
+        {
+          "line": 77,
+          "markers": 1,
+          "source": "        if (control?.state === 'access_restricted')"
+        },
+        {
+          "line": 79,
+          "markers": 1,
+          "source": "        if (rights !== null) {"
+        },
+        {
+          "line": 83,
+          "markers": 1,
+          "source": "          if ("
+        },
+        {
+          "line": 98,
+          "markers": 1,
+          "source": "        : null"
+        }
+      ]
+    },
+    {
+      "file": "src/application/tca/fixed-evidence.ts",
+      "baseline": {
+        "lines": {
+          "total": 15,
+          "covered": 13,
+          "skipped": 0,
+          "pct": 86.66
+        },
+        "functions": {
+          "total": 1,
+          "covered": 1,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 16,
+          "covered": 13,
+          "skipped": 0,
+          "pct": 81.25
+        },
+        "branches": {
+          "total": 26,
+          "covered": 20,
+          "skipped": 0,
+          "pct": 76.92
+        }
+      },
+      "missingBranches": [
+        {
+          "line": 24,
+          "markers": 1,
+          "source": "      if (boundary.target.type !== 'service')"
+        },
+        {
+          "line": 29,
+          "markers": 1,
+          "source": "      if ("
+        },
+        {
+          "line": 42,
+          "markers": 1,
+          "source": "          ? await evidence.readFixedEvidenceBinding("
+        },
+        {
+          "line": 55,
+          "markers": 1,
+          "source": "      if (binding === null) throw new PlatformError('NOT_FOUND')"
+        },
+        {
+          "line": 63,
+          "markers": 1,
+          "source": "        (line.origin === 'public_rate_estimate' && ref.scope !== 'public') ||"
+        },
+        {
+          "line": 64,
+          "markers": 1,
+          "source": "        (line.origin === 'organization_record' && ref.scope !== 'organization')"
+        }
+      ]
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-access-reader.ts",
+      "baseline": {
+        "lines": {
+          "total": 17,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 88.23
+        },
+        "functions": {
+          "total": 3,
+          "covered": 2,
+          "skipped": 0,
+          "pct": 66.66
+        },
+        "statements": {
+          "total": 20,
+          "covered": 15,
+          "skipped": 0,
+          "pct": 75
+        },
+        "branches": {
+          "total": 15,
+          "covered": 11,
+          "skipped": 0,
+          "pct": 73.33
+        }
+      },
+      "missingBranches": [
+        {
+          "line": 20,
+          "markers": 1,
+          "source": "    if (!this.inWriteTransaction)"
+        },
+        {
+          "line": 40,
+          "markers": 1,
+          "source": "    if (actor.kind !== 'user') throw new PlatformError('UNAUTHENTICATED')"
+        },
+        {
+          "line": 45,
+          "markers": 1,
+          "source": "    if (user === undefined || user.deleted_at !== null) throw new PlatformError('UNAUTHENTICATED')"
+        },
+        {
+          "line": 49,
+          "markers": 1,
+          "source": "    if (!roles.rows.some((row) => row.role === 'price_publisher'))"
+        }
+      ]
+    },
+    {
+      "file": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "baseline": {
+        "lines": {
+          "total": 296,
+          "covered": 248,
+          "skipped": 0,
+          "pct": 83.78
+        },
+        "functions": {
+          "total": 39,
+          "covered": 39,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 331,
+          "covered": 260,
+          "skipped": 0,
+          "pct": 78.54
+        },
+        "branches": {
+          "total": 424,
+          "covered": 334,
+          "skipped": 0,
+          "pct": 78.77
+        }
+      },
+      "missingBranches": [
+        {
+          "line": 59,
+          "markers": 1,
+          "source": "    if (!this.inWriteTransaction)"
+        },
+        {
+          "line": 75,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 106,
+          "markers": 1,
+          "source": "    if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')"
+        },
+        {
+          "line": 111,
+          "markers": 1,
+          "source": "    if (enterpriseEvidenceRevisionHash(value) !== value.payloadHash)"
+        },
+        {
+          "line": 124,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 185,
+          "markers": 1,
+          "source": "    if (value.generation !== 0 || value.currentRevisionId !== null)"
+        },
+        {
+          "line": 209,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 217,
+          "markers": 1,
+          "source": "      if ("
+        },
+        {
+          "line": 233,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 251,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 269,
+          "markers": 1,
+          "source": "    if (row === undefined) throw new PlatformError('NOT_FOUND')"
+        },
+        {
+          "line": 277,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 310,
+          "markers": 1,
+          "source": "    if (result === null) return null"
+        },
+        {
+          "line": 312,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 344,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 385,
+          "markers": 1,
+          "source": "    if (control === null) throw new PlatformError('NOT_FOUND')"
+        },
+        {
+          "line": 393,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 422,
+          "markers": 1,
+          "source": "    if (result === null) return null"
+        },
+        {
+          "line": 423,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 437,
+          "markers": 1,
+          "source": "    if (control === null) throw new PlatformError('NOT_FOUND')"
+        },
+        {
+          "line": 438,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 445,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 449,
+          "markers": 1,
+          "source": "        ['available', 'unconfirmed'].includes(value.state))"
+        },
+        {
+          "line": 455,
+          "markers": 1,
+          "source": "      if ("
+        },
+        {
+          "line": 483,
+          "markers": 1,
+          "source": "    if (uses.length === 0) throw new PlatformError('VALIDATION_FAILED')"
+        },
+        {
+          "line": 485,
+          "markers": 1,
+          "source": "    if (control === null) throw new PlatformError('NOT_FOUND')"
+        },
+        {
+          "line": 486,
+          "markers": 1,
+          "source": "    if (control.state !== 'available' && !(allowDraft && control.state === 'unconfirmed'))"
+        },
+        {
+          "line": 490,
+          "markers": 1,
+          "source": "    if (control.currentRightsRevisionId === null) throw new PlatformError('VALIDATION_REQUIRED')"
+        },
+        {
+          "line": 492,
+          "markers": 1,
+          "source": "    if (rights === null) throw new PlatformError('INTEGRITY_VIOLATION')"
+        },
+        {
+          "line": 515,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 540,
+          "markers": 1,
+          "source": "      if (!same(current.id, rights.id)) throw new PlatformError('VALIDATION_BLOCKED')"
+        },
+        {
+          "line": 542,
+          "markers": 1,
+          "source": "        if ("
+        },
+        {
+          "line": 561,
+          "markers": 1,
+          "source": "        if (existing === undefined) throw new PlatformError('INTEGRITY_VIOLATION')"
+        },
+        {
+          "line": 564,
+          "markers": 1,
+          "source": "        if ("
+        },
+        {
+          "line": 574,
+          "markers": 1,
+          "source": "        if ("
+        },
+        {
+          "line": 584,
+          "markers": 1,
+          "source": "      } else throw new PlatformError('VALIDATION_FAILED')"
+        },
+        {
+          "line": 585,
+          "markers": 1,
+          "source": "    } else if (rawBytes !== null) throw new PlatformError('VALIDATION_FAILED')"
+        },
+        {
+          "line": 625,
+          "markers": 1,
+          "source": "    if (result === null) return null"
+        },
+        {
+          "line": 629,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 644,
+          "markers": 1,
+          "source": "      if ("
+        },
+        {
+          "line": 650,
+          "markers": 1,
+          "source": "    } else if ("
+        },
+        {
+          "line": 662,
+          "markers": 1,
+          "source": "    if (value.storage.kind === 'none') return null"
+        },
+        {
+          "line": 664,
+          "markers": 1,
+          "source": "      if ("
+        },
+        {
+          "line": 675,
+          "markers": 1,
+          "source": "      if (file === null) return null"
+        },
+        {
+          "line": 676,
+          "markers": 1,
+          "source": "      if ("
+        },
+        {
+          "line": 688,
+          "markers": 1,
+          "source": "    if (row.catalog_evidence_id !== null || row.catalog_scope_key !== null)"
+        },
+        {
+          "line": 690,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 699,
+          "markers": 1,
+          "source": "    if (body === undefined) return null"
+        },
+        {
+          "line": 701,
+          "markers": 1,
+          "source": "    if (body.raw_bytes_hash !== hash(bytes) || body.byte_length !== bytes.byteLength)"
+        },
+        {
+          "line": 716,
+          "markers": 1,
+          "source": "    if (result === null) return null"
+        },
+        {
+          "line": 725,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 735,
+          "markers": 1,
+          "source": "      if (capture.storage.kind !== 'catalog' || value.context.scope !== 'public')"
+        },
+        {
+          "line": 743,
+          "markers": 1,
+          "source": "      if ("
+        },
+        {
+          "line": 757,
+          "markers": 1,
+          "source": "    if (value.captureRevisionId === value.id) throw new PlatformError('VALIDATION_FAILED')"
+        },
+        {
+          "line": 759,
+          "markers": 1,
+          "source": "      if ("
+        },
+        {
+          "line": 816,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 832,
+          "markers": 1,
+          "source": "    if (target.type === 'catalog_reference') {"
+        },
+        {
+          "line": 839,
+          "markers": 1,
+          "source": "      if (context.scope !== 'organization') throw new PlatformError('VALIDATION_FAILED')"
+        },
+        {
+          "line": 845,
+          "markers": 1,
+          "source": "              : 'enterprise_resource_pool_revisions',"
+        },
+        {
+          "line": 850,
+          "markers": 1,
+          "source": "      if ("
+        },
+        {
+          "line": 859,
+          "markers": 1,
+          "source": "    if (evidence === null) throw new PlatformError('NOT_FOUND')"
+        },
+        {
+          "line": 861,
+          "markers": 1,
+          "source": "    if (value.reviewedAs !== 'general_reference') {"
+        },
+        {
+          "line": 880,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 886,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 888,
+          "markers": 1,
+          "source": "      value.reviewedAs === 'general_reference' &&"
+        },
+        {
+          "line": 889,
+          "markers": 1,
+          "source": "      ['unknown', 'not_applicable'].includes(value.status)"
+        },
+        {
+          "line": 928,
+          "markers": 1,
+          "source": "        target.type === 'catalog_reference' ? null : target.entityId,"
+        },
+        {
+          "line": 936,
+          "markers": 1,
+          "source": "        target.type === 'catalog_reference' ? target.revisionId : null,"
+        },
+        {
+          "line": 937,
+          "markers": 1,
+          "source": "        target.type === 'catalog_reference' ? 'public' : null,"
+        },
+        {
+          "line": 956,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 961,
+          "markers": 1,
+          "source": "    if ("
+        },
+        {
+          "line": 967,
+          "markers": 1,
+          "source": "        target.type === 'catalog_reference' ? null : target.entityId,"
+        }
+      ]
+    },
+    {
+      "file": "src/infrastructure/db/repositories/tca-evaluation-repository.ts",
+      "baseline": {
+        "lines": {
+          "total": 66,
+          "covered": 61,
+          "skipped": 0,
+          "pct": 92.42
+        },
+        "functions": {
+          "total": 9,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 70,
+          "covered": 63,
+          "skipped": 0,
+          "pct": 90
+        },
+        "branches": {
+          "total": 64,
+          "covered": 51,
+          "skipped": 0,
+          "pct": 79.68
+        }
+      },
+      "missingBranches": [
+        {
+          "line": 46,
+          "markers": 1,
+          "source": "    if (document.format !== 'ai-cost-dashboard/result' || document.version !== 3)"
+        },
+        {
+          "line": 53,
+          "markers": 1,
+          "source": "    if (boundary === null || ledger === null) throw new PlatformError('INTEGRITY_VIOLATION')"
+        },
+        {
+          "line": 57,
+          "markers": 1,
+          "source": "        : await new DrizzleEnterpriseMeasurementRepository(this.database).getOutcomeDefinition("
+        },
+        {
+          "line": 75,
+          "markers": 1,
+          "source": "      if (pin === undefined) throw new PlatformError('INTEGRITY_VIOLATION')"
+        },
+        {
+          "line": 80,
+          "markers": 1,
+          "source": "      if (processingRights === null || processingRights.payloadHash !== pin.processingRights.hash)"
+        },
+        {
+          "line": 118,
+          "markers": 1,
+          "source": "          ? { scope: 'public' as const }"
+        },
+        {
+          "line": 144,
+          "markers": 1,
+          "source": "      dataMode: row.data_mode === 'demo' ? 'demo' : 'customer',"
+        },
+        {
+          "line": 151,
+          "markers": 1,
+          "source": "    if ("
+        }
+      ]
+    },
+    {
+      "file": "src/infrastructure/persistence/enterprise-evidence-schema.ts",
+      "baseline": {
+        "lines": {
+          "total": 31,
+          "covered": 26,
+          "skipped": 0,
+          "pct": 83.87
+        },
+        "functions": {
+          "total": 9,
+          "covered": 9,
+          "skipped": 0,
+          "pct": 100
+        },
+        "statements": {
+          "total": 33,
+          "covered": 28,
+          "skipped": 0,
+          "pct": 84.84
+        },
+        "branches": {
+          "total": 20,
+          "covered": 14,
+          "skipped": 0,
+          "pct": 70
+        }
+      },
+      "missingBranches": [
+        {
+          "line": 60,
+          "markers": 1,
+          "source": "      if ("
+        },
+        {
+          "line": 120,
+          "markers": 1,
+          "source": "      if ((value.capture.mode === 'link_only') !== (value.storage.kind === 'none'))"
+        },
+        {
+          "line": 122,
+          "markers": 1,
+          "source": "      if (value.storage.kind === 'catalog' && value.context.scope !== 'public')"
+        },
+        {
+          "line": 189,
+          "markers": 1,
+          "source": "      if ("
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "format": "ai-cost-dashboard/evidence-coverage-verification",
+  "version": 1,
+  "recordedAt": "2026-10-07T18:41:00.623Z",
+  "coverageBaselineHead": "0f52c30720a098eda584eca8d0d5b0bd3dc47d28",
+  "ownerDependency": "dee41cd6f2b8f0cebbf7abd286f64260b6c6fcf5",
+  "localDependencyCommit": "780eec1",
+  "runtime": {
+    "node": "v22.20.0",
+    "pnpm": "10.29.2",
+    "vitest": "5.0.2",
+    "environment": "Windows PowerShell, dedicated worktree"
+  },
+  "latestOwningRegression": {
+    "exitCode": 0,
+    "fileCount": 20,
+    "passed": 285,
+    "failed": 0,
+    "skipped": 0,
+    "durationSeconds": 139.03,
+    "rawReport": "latest-regression.json.raw",
+    "sha256": "6161a93be3e970a902f97ec2e4a8b28d2f3d42579e8ca9d59c6eb367ef44b881",
+    "files": [
+      {
+        "file": "test/integration/db/tca-evaluation-repository.test.ts",
+        "passed": 5,
+        "failed": 0
+      },
+      {
+        "file": "test/integration/db/tca-ledger-repository.test.ts",
+        "passed": 12,
+        "failed": 0
+      },
+      {
+        "file": "test/integration/http/enterprise-tca.test.ts",
+        "passed": 6,
+        "failed": 0
+      },
+      {
+        "file": "test/integration/db/enterprise/evidence-lifecycle.test.ts",
+        "passed": 4,
+        "failed": 0
+      },
+      {
+        "file": "test/integration/db/enterprise/evidence-recording.test.ts",
+        "passed": 3,
+        "failed": 0
+      },
+      {
+        "file": "test/integration/db/enterprise/evidence-repository.test.ts",
+        "passed": 10,
+        "failed": 0
+      },
+      {
+        "file": "test/integration/db/enterprise/evidence-rights-coverage.test.ts",
+        "passed": 35,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/application/enterprise/evidence-command-conflicts.test.ts",
+        "passed": 29,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/application/enterprise/evidence-fixed-view.test.ts",
+        "passed": 7,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/application/enterprise/evidence-lifecycle.test.ts",
+        "passed": 4,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/application/enterprise/evidence-review.test.ts",
+        "passed": 3,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/application/enterprise/evidence-rights-guards.test.ts",
+        "passed": 39,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/application/tca/evaluate-tca.test.ts",
+        "passed": 11,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/infrastructure/persistence/enterprise-evidence-schema.test.ts",
+        "passed": 3,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/infrastructure/persistence/evidence-retention-boundaries.test.ts",
+        "passed": 7,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/domain/enterprise/context.test.ts",
+        "passed": 33,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/domain/enterprise/evidence-rights-boundaries.test.ts",
+        "passed": 22,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/domain/enterprise/lineage.test.ts",
+        "passed": 16,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/domain/enterprise/revision.test.ts",
+        "passed": 21,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/domain/enterprise/source-rights.test.ts",
+        "passed": 15,
+        "failed": 0
+      }
+    ],
+    "newFiles": [
+      {
+        "file": "test/integration/db/enterprise/evidence-rights-coverage.test.ts",
+        "passed": 35,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/application/enterprise/evidence-command-conflicts.test.ts",
+        "passed": 29,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/application/enterprise/evidence-rights-guards.test.ts",
+        "passed": 39,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/infrastructure/persistence/evidence-retention-boundaries.test.ts",
+        "passed": 7,
+        "failed": 0
+      },
+      {
+        "file": "test/unit/domain/enterprise/evidence-rights-boundaries.test.ts",
+        "passed": 22,
+        "failed": 0
+      }
+    ],
+    "newTestsPassed": 132
+  },
+  "checks": {
+    "typecheck": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": "pnpm typecheck"
+    },
+    "eslint": {
+      "status": "PASS",
+      "exitCode": 0,
+      "scope": [
+        "test/unit/domain/enterprise/evidence-rights-boundaries.test.ts",
+        "test/unit/application/enterprise/evidence-rights-guards.test.ts",
+        "test/unit/application/enterprise/evidence-command-conflicts.test.ts",
+        "test/unit/infrastructure/persistence/evidence-retention-boundaries.test.ts",
+        "test/integration/db/enterprise/evidence-rights-coverage.test.ts",
+        "test/support/enterprise-evidence-coverage.ts"
+      ],
+      "reportScript": "branch-delta.mjs PASS"
+    },
+    "architecture": {
+      "status": "PASS",
+      "exitCode": 0,
+      "command": "pnpm lint:arch",
+      "modules": 1470,
+      "dependencies": 7334,
+      "violations": 0
+    },
+    "globalCoverage": {
+      "status": "UNRUN",
+      "reason": "integration whole-repository run required"
+    },
+    "customerConnectors": {
+      "status": "UNRUN",
+      "reason": "synthetic local fixture only"
+    },
+    "format": {
+      "status": "PASS",
+      "exitCode": 0,
+      "scope": "6 TS files plus authored mjs/json reports; raw native JSON retained"
+    }
+  },
+  "newTestSha256": {
+    "test/unit/domain/enterprise/evidence-rights-boundaries.test.ts": "520f74d93b8e96e4e1c3f13046bdf36292a11a446230417295e4e10e5302299d",
+    "test/unit/application/enterprise/evidence-rights-guards.test.ts": "d9c8279f404080e040f1cd1478f44d7f820afcfeb98ef318d971be4a41970ee3",
+    "test/unit/application/enterprise/evidence-command-conflicts.test.ts": "1b25f7bc6d703a87f74f0966c3e361c045ed99d126d9a596ec3d8d36619a16b4",
+    "test/unit/infrastructure/persistence/evidence-retention-boundaries.test.ts": "2d482890eb542f1247705a1d2207bff5160aa848be0c162521b219ca528f9cac",
+    "test/integration/db/enterprise/evidence-rights-coverage.test.ts": "c86f9cabdcb838059a9b823429dfd0c4699d64039d4b2a9ad15ba785df22d434",
+    "test/support/enterprise-evidence-coverage.ts": "61f15635ac504b3b1873fe239b842a243603acbaa0fdbc2072a1b6149809ebeb"
+  },
+  "rawJsonHandling": "native bytes preserved in .json.raw; no formatter/exclude/threshold config change"
+}
