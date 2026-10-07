@@ -1,0 +1,83 @@
+{
+  "baselineHead": "0f52c30720a098eda584eca8d0d5b0bd3dc47d28",
+  "branch": "codex/windows-enterprise-observations-coverage",
+  "worktree": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-observations-coverage",
+  "createdAt": "2026-10-07T18:52:06.809Z",
+  "tests": {
+    "total": 105,
+    "passed": 105,
+    "failed": 0,
+    "pending": 0
+  },
+  "coverageRun": {
+    "started": "2026-10-07T18:34:57.1853969Z",
+    "finished": "2026-10-07T18:43:39.3988179Z",
+    "exitCode": 1
+  },
+  "minimumAdditionalCoveredByLayer": {
+    "application": 32,
+    "infrastructure": 14,
+    "domain": 38
+  },
+  "thresholdConfigSha256": "2f086eaa31279dad5b5eebbe654a5be295e05d156f23fd83fbef5c132ec1d0b2",
+  "owningTestSourceSha256": {
+    "test/support/enterprise-observations-coverage.ts": "58d65f8c1b3eb275655ea6357f61fed6341a9f939e28304927dd9e0ee3714b8a",
+    "test/support/enterprise-observations-coverage-actions.ts": "3b07d5c73902520d6b5527a25465128af759b73caade2dd2100e1cc8a64a585a",
+    "test/integration/db/enterprise/observation-commercial-coverage.test.ts": "cdb909c1769ff6d71d01a12db4c53489f88aee74308d7500c5cf40459bae68ec",
+    "test/integration/db/enterprise/observation-economic-coverage.test.ts": "73605d33c978105d36bb3ae7b25647044699f440423238f383dd34609992f92b",
+    "test/integration/db/enterprise/observation-references-coverage.test.ts": "37ed778094aaec227efe0290540364b1d792c8cd2ea2d533996901544c16946d",
+    "test/unit/domain/enterprise/observation-input-coverage.test.ts": "79f7a62e6e462b6b4256c47ce8c6806a68db7e23b410680d350b5f0f5008c0e4"
+  },
+  "commands": [
+    {
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "logs/typecheck.log",
+      "logSha256": "e53eb7c8841529435121716c4b3cc85ec1598d8cadd49eb525d9a3c9dcf8bf1a"
+    },
+    {
+      "command": "pnpm exec eslint test/support/enterprise-observations-coverage.ts test/support/enterprise-observations-coverage-actions.ts test/integration/db/enterprise/observation-commercial-coverage.test.ts test/integration/db/enterprise/observation-economic-coverage.test.ts test/integration/db/enterprise/observation-references-coverage.test.ts test/unit/domain/enterprise/observation-input-coverage.test.ts",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "logs/scoped-lint.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "pnpm lint:arch",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "logs/architecture.log",
+      "logSha256": "58b1d5a168d90e56324a2e7af40a0f2c52facf3626cb9cc54b5c5861a5837210"
+    },
+    {
+      "command": "pnpm exec prettier --check test/support/enterprise-observations-coverage.ts test/support/enterprise-observations-coverage-actions.ts test/integration/db/enterprise/observation-commercial-coverage.test.ts test/integration/db/enterprise/observation-economic-coverage.test.ts test/integration/db/enterprise/observation-references-coverage.test.ts test/unit/domain/enterprise/observation-input-coverage.test.ts docs/operations/enterprise-ai-economics/observations-coverage/collect-coverage-evidence.cjs docs/operations/enterprise-ai-economics/observations-coverage/README.md",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "logs/scoped-format.log",
+      "logSha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    {
+      "command": "pnpm test test/integration/db/enterprise/observation-commercial-coverage.test.ts test/integration/db/enterprise/observation-economic-coverage.test.ts test/integration/db/enterprise/observation-references-coverage.test.ts test/unit/domain/enterprise/observation-input-coverage.test.ts --maxWorkers=1 --coverage --coverage.reportOnFailure --coverage.reporter=json --coverage.reporter=json-summary --coverage.reportsDirectory=.data/observations-coverage/coverage --reporter=json --reporter=dot --outputFile=C:/Users/aquap/AppData/Local/Temp/observations-coverage-confirmed-tests.json",
+      "exitCode": 1,
+      "status": "105 tests PASS; unchanged whole-source thresholds FAIL for subset",
+      "log": "logs/owning-coverage.log",
+      "logSha256": "c28d76d106771eedd917167db61397ad5e2efba29b7cd4443530ae057b6c1432"
+    },
+    {
+      "command": "node docs/operations/enterprise-ai-economics/observations-coverage/collect-coverage-evidence.cjs",
+      "exitCode": 0,
+      "status": "PASS",
+      "log": "logs/evidence-collection.log",
+      "logSha256": "e3402690578705be74d4d57a669c6f2b2589acd38694d9d5f8f9859fd7b0e49f"
+    }
+  ],
+  "unrun": [
+    "merged full-regression coverage gate",
+    "browser acceptance",
+    "native PostgreSQL concurrent row locks",
+    "customer systems/authentication/data acceptance",
+    "production deployment"
+  ],
+  "dataClassification": "synthetic demo/customer fixtures; actual PGlite/Drizzle production UoW, membership/current access, SQL, audit and idempotency; synthetic HTTP actor"
+}

@@ -1,0 +1,142 @@
+{
+  "baselineHead": "0f52c30720a098eda584eca8d0d5b0bd3dc47d28",
+  "command": "pnpm test:coverage -- --reporter=dot",
+  "exitCode": 1,
+  "files": {
+    "passed": 646,
+    "skipped": 1,
+    "failed": 0,
+    "total": 647
+  },
+  "tests": {
+    "passed": 6395,
+    "skipped": 2,
+    "failed": 0,
+    "total": 6397
+  },
+  "scopes": {
+    "domain": {
+      "statements": {
+        "total": 6441,
+        "covered": 6019,
+        "pct": 93.44822232572582,
+        "threshold": 90,
+        "additionalCoveredRequired": 0
+      },
+      "branches": {
+        "total": 6024,
+        "covered": 5387,
+        "pct": 89.42563081009295,
+        "threshold": 90,
+        "additionalCoveredRequired": 35
+      },
+      "functions": {
+        "total": 1317,
+        "covered": 1297,
+        "pct": 98.48139711465451,
+        "threshold": 90,
+        "additionalCoveredRequired": 0
+      },
+      "lines": {
+        "total": 5924,
+        "covered": 5555,
+        "pct": 93.7711006076975,
+        "threshold": 90,
+        "additionalCoveredRequired": 0
+      }
+    },
+    "application": {
+      "statements": {
+        "total": 10066,
+        "covered": 9348,
+        "pct": 92.86707728988675,
+        "threshold": 90,
+        "additionalCoveredRequired": 0
+      },
+      "branches": {
+        "total": 8807,
+        "covered": 7597,
+        "pct": 86.26092880663109,
+        "threshold": 90,
+        "additionalCoveredRequired": 330
+      },
+      "functions": {
+        "total": 2789,
+        "covered": 2731,
+        "pct": 97.9204015776264,
+        "threshold": 90,
+        "additionalCoveredRequired": 0
+      },
+      "lines": {
+        "total": 9161,
+        "covered": 8701,
+        "pct": 94.97871411417968,
+        "threshold": 90,
+        "additionalCoveredRequired": 0
+      }
+    },
+    "infrastructure": {
+      "statements": {
+        "total": 13130,
+        "covered": 11201,
+        "pct": 85.30845392231531,
+        "threshold": 80,
+        "additionalCoveredRequired": 0
+      },
+      "branches": {
+        "total": 9795,
+        "covered": 7784,
+        "pct": 79.4691168963757,
+        "threshold": 80,
+        "additionalCoveredRequired": 52
+      },
+      "functions": {
+        "total": 3273,
+        "covered": 2735,
+        "pct": 83.56248090436908,
+        "threshold": 80,
+        "additionalCoveredRequired": 0
+      },
+      "lines": {
+        "total": 11851,
+        "covered": 10433,
+        "pct": 88.03476499873429,
+        "threshold": 80,
+        "additionalCoveredRequired": 0
+      }
+    },
+    "presentation": {
+      "statements": {
+        "total": 6739,
+        "covered": 5883,
+        "pct": 87.29781866745807,
+        "threshold": 70,
+        "additionalCoveredRequired": 0
+      },
+      "branches": {
+        "total": 7015,
+        "covered": 5449,
+        "pct": 77.67640769779045,
+        "threshold": 70,
+        "additionalCoveredRequired": 0
+      },
+      "functions": {
+        "total": 2955,
+        "covered": 2515,
+        "pct": 85.10998307952623,
+        "threshold": 70,
+        "additionalCoveredRequired": 0
+      },
+      "lines": {
+        "total": 6239,
+        "covered": 5493,
+        "pct": 88.04295560185928,
+        "threshold": 70,
+        "additionalCoveredRequired": 0
+      }
+    }
+  },
+  "rawCoverageSummarySha256": "cbd14b615c17a2474167ec46a0e64de512525f533f8c069063e6655e196ac117",
+  "thresholdsSource": "vitest.config.mts",
+  "thresholdsSourceSha256": "2f086eaa31279dad5b5eebbe654a5be295e05d156f23fd83fbef5c132ec1d0b2"
+}

@@ -1,0 +1,33 @@
+
+> ai-cost-dashboard@0.1.0 test C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-observations-coverage
+> vitest run "test/integration/db/enterprise/observation-commercial-coverage.test.ts" "test/integration/db/enterprise/observation-economic-coverage.test.ts" "test/integration/db/enterprise/observation-references-coverage.test.ts" "test/unit/domain/enterprise/observation-input-coverage.test.ts" "--maxWorkers=1" "--coverage" "--coverage.reportOnFailure" "--coverage.reporter=json" "--coverage.reporter=json-summary" "--coverage.reportsDirectory=.data/observations-coverage/coverage" "--reporter=json" "--reporter=dot" "--outputFile=C:/Users/aquap/AppData/Local/Temp/observations-coverage-confirmed-tests.json"
+
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations-coverage
+      Coverage enabled with v8
+
+·········································································································
+
+ Test Files  4 passed (4)
+      Tests  105 passed (105)
+   Start at  03:34:58
+   Duration  520.59s (tests 99%)
+
+JSON report written to C:/Users/aquap/AppData/Local/Temp/observations-coverage-confirmed-tests.json
+ERROR: Coverage for lines (15.76%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for functions (11.99%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for statements (15.3%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for branches (14.16%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for lines (4.6%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for functions (2.86%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for statements (4.34%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for branches (4.53%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for lines (11.82%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for functions (7.64%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for statements (11.06%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for branches (10.05%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for lines (0%) does not meet "src/presentation/**" threshold (70%)
+ERROR: Coverage for functions (0%) does not meet "src/presentation/**" threshold (70%)
+ERROR: Coverage for statements (0%) does not meet "src/presentation/**" threshold (70%)
+ERROR: Coverage for branches (0%) does not meet "src/presentation/**" threshold (70%)
+ ELIFECYCLE  Test failed. See above for more details.
