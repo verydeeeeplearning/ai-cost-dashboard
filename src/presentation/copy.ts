@@ -29,6 +29,21 @@ export const ORGANIZATION_ROLE_DESCRIPTIONS = {
 } as const
 
 export const AUDIT_ACTION_LABELS = {
+  'enterprise.resource_pool_revised': '공유 자원 개정',
+  'enterprise.resource_usage_revised': '자원 사용 개정',
+  'enterprise.resource_allocation_revised': '자원 배부 개정',
+  'enterprise.commercial_contract_revised': '구매 계약 개정',
+  'enterprise.capital_plan_revised': '자본 계획 개정',
+  'enterprise.portfolio_revised': '투자 조합 개정',
+  'enterprise.portfolio_evaluated': '투자 조합 평가 저장',
+  'enterprise.portfolio_decided': '투자 조합 선택 기록',
+  'enterprise.portfolio_budget_reserved': '투자 예산 예약',
+  'enterprise.portfolio_budget_released': '투자 예산 예약 해제',
+  'enterprise.evidence.source_created': '근거 출처 등록',
+  'enterprise.evidence.source_revised': '근거 출처 개정',
+  'enterprise.evidence.state_changed': '근거 상태 변경',
+  'enterprise.evidence.rights_reviewed': '근거 이용 권리 확인',
+  'enterprise.evidence.applicability_recorded': '근거 적용 범위 기록',
   'enterprise.decision_case.created': '안건 생성',
   'enterprise.decision_case.revised': '안건 개정',
   'enterprise.service.created': '전사 업무 생성',

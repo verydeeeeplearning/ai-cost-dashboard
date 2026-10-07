@@ -9,9 +9,27 @@ import type { EnterpriseEvaluationRepository } from './enterprise-evaluation-rep
 import type { EnterpriseFixedReferenceReader } from './fixed-reference-reader'
 import type { EnterpriseMeasurementRepository } from './measurement-repository'
 import type { CostLedgerRepository } from '@/application/tca/ports/cost-ledger-repository'
+import type {
+  EnterpriseInvestmentReadPorts,
+  EnterpriseInvestmentWritePorts,
+} from './investment-unit-of-work'
+import type { EnterpriseEvidenceRepository } from './evidence-repository'
+import type { EnterpriseEvidenceWriteContext } from './evidence-unit-of-work'
 
 /** 읽기 snapshot에는 감사·멱등 완료·개정 저장 포트를 제공하지 않는다. */
-export interface EnterpriseReadPorts {
+export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
+  readonly evidence: Pick<
+    EnterpriseEvidenceRepository,
+    | 'getSource'
+    | 'getSourceRevision'
+    | 'getSourceControl'
+    | 'getRightsRevision'
+    | 'getCapture'
+    | 'getEvidence'
+    | 'readFixedEvidenceBinding'
+    | 'readCaptureBytes'
+    | 'requireCurrentRights'
+  >
   readonly costLedgers: Pick<
     CostLedgerRepository,
     'getLedger' | 'getBoundaryRevision' | 'getCostLineRevision' | 'getLedgerRevision'
@@ -52,7 +70,8 @@ export interface EnterpriseReadPorts {
   >
 }
 
-export interface EnterpriseTransactionalPorts extends TransactionalPorts {
+export interface EnterpriseTransactionalPorts
+  extends TransactionalPorts, EnterpriseInvestmentWritePorts, EnterpriseEvidenceWriteContext {
   readonly costLedgers: CostLedgerRepository
   readonly fixedReferences: EnterpriseFixedReferenceReader
   readonly measurements: EnterpriseMeasurementRepository

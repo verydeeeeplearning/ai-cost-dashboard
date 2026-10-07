@@ -1,0 +1,50 @@
+{
+  "sourceHead": "0e69175216f334994b85529536b16b333a681824",
+  "isolatedBaseline": "8fdb09c38ae216f3b85b9940222d51fd349cbd36",
+  "taskCount": 55,
+  "criterionCount": 180,
+  "planHashes": {
+    "01-integration-contracts.md": "265ae1a44cb641f9b953dfe1fa5b33e44696cd0e453fcee96649b949dbe777e1",
+    "02-work-packages.md": "875bfba37cdeafbe9db152ddd676b8f555f35f298d067532edef00ac7714ded4",
+    "03-screen-implementation.md": "7c02e7f2dd8af55471ebd8c24bff2a8a7fe75b6ef97aa8f49e0c8c60c019797d",
+    "04-verification-and-delivery.md": "14eddedb62e5cf9499bf1328057f0c0485bdde1862a1de5de02c3e76a09ab24a",
+    "05-current-delivery-scope.md": "591a6b88c845764007d57d45198dcbdf1012466d36cdcfc33917f3023026657b",
+    "acceptance-delivery-map.csv": "6bad0729963b5d076f3ca24871d0589fbebefeb09d54cb03b830959ff16d7e23",
+    "acceptance-task-map.csv": "d4508f6282a93ae9859c675cd7dd60476480a48c42b75dc24bd067605ca33fcd",
+    "execution-ledger.csv": "9f05a9d28176f68e257db9ad5edbc2741f32a6dce3cf11a593c2e773bce49bd8",
+    "README.md": "5aec9069dbf38ba01926cb398bf746b670f0562c9e497521738137e205230e36",
+    "tc-work-package-map.csv": "55cd0246170bae311387a705298cd5698b815576300057b611432d069eedac05"
+  },
+  "sourceManifest": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\windows-baseline-manifest.json",
+  "workerBase": "8fdb09c38ae216f3b85b9940222d51fd349cbd36",
+  "workers": [
+    {
+      "bundle": "evidence",
+      "worktree": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence",
+      "branch": "codex/windows-enterprise-evidence",
+      "port": 3181,
+      "databaseDirectory": ".data/evidence"
+    },
+    {
+      "bundle": "investments",
+      "worktree": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-investments",
+      "branch": "codex/windows-enterprise-investments",
+      "port": 3182,
+      "databaseDirectory": ".data/investments"
+    },
+    {
+      "bundle": "observations",
+      "worktree": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-observations",
+      "branch": "codex/windows-enterprise-observations",
+      "port": 3183,
+      "databaseDirectory": ".data/observations"
+    },
+    {
+      "bundle": "ui",
+      "worktree": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui",
+      "branch": "codex/windows-enterprise-ui",
+      "port": 3184,
+      "databaseDirectory": ".data/ui"
+    }
+  ]
+}

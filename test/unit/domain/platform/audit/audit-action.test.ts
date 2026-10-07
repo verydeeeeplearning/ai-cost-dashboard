@@ -2,6 +2,58 @@ import { describe, expect, it } from 'vitest'
 import { AUDIT_ACTION_SPECS } from '@/domain/platform/audit/audit-action'
 
 const expected: Readonly<Record<string, { target: string; details: readonly string[] }>> = {
+  'enterprise.decision_case.created': {
+    target: 'decision_case',
+    details: ['revisionId', 'generation', 'dataMode'],
+  },
+  'enterprise.decision_case.revised': {
+    target: 'decision_case',
+    details: ['revisionId', 'generation', 'dataMode'],
+  },
+  ...Object.fromEntries(
+    [
+      'resource_pool',
+      'resource_usage',
+      'resource_allocation',
+      'commercial_contract',
+      'capital_plan',
+      'portfolio',
+    ].map((target) => [
+      `enterprise.${target}_revised`,
+      { target, details: ['revisionId', 'generation', 'dataMode'] },
+    ]),
+  ),
+  ...Object.fromEntries(
+    [
+      'source_created',
+      'source_revised',
+      'state_changed',
+      'rights_reviewed',
+      'applicability_recorded',
+    ].map((action) => [
+      `enterprise.evidence.${action}`,
+      {
+        target: 'enterprise_evidence',
+        details: ['revisionId', 'generation', 'dataMode', 'reasonCode'],
+      },
+    ]),
+  ),
+  'enterprise.portfolio_evaluated': {
+    target: 'portfolio_evaluation',
+    details: ['runId', 'inputHash', 'resultHash', 'schemaVersion', 'restrictionCodes'],
+  },
+  'enterprise.portfolio_decided': {
+    target: 'portfolio_decision',
+    details: ['evaluationRunId', 'recordId', 'fingerprint'],
+  },
+  'enterprise.portfolio_budget_reserved': {
+    target: 'portfolio_budget_link',
+    details: ['authorizationId', 'linkId', 'allocationId'],
+  },
+  'enterprise.portfolio_budget_released': {
+    target: 'portfolio_budget_link',
+    details: ['authorizationId', 'linkId', 'allocationId'],
+  },
   'enterprise.service.created': {
     target: 'enterprise_service',
     details: ['revisionId', 'generation', 'dataMode'],
@@ -178,6 +230,27 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
 }
 
 const revisions: Readonly<Record<string, readonly [boolean, boolean]>> = {
+  'enterprise.decision_case.created': [false, true],
+  'enterprise.decision_case.revised': [true, true],
+  ...Object.fromEntries(
+    [
+      'resource_pool',
+      'resource_usage',
+      'resource_allocation',
+      'commercial_contract',
+      'capital_plan',
+      'portfolio',
+    ].map((target) => [`enterprise.${target}_revised`, [false, true] as const]),
+  ),
+  ...Object.fromEntries(
+    [
+      'source_created',
+      'source_revised',
+      'state_changed',
+      'rights_reviewed',
+      'applicability_recorded',
+    ].map((action) => [`enterprise.evidence.${action}`, [false, true] as const]),
+  ),
   'enterprise.service.created': [false, true],
   'enterprise.service.revised': [true, true],
   'enterprise.revenue_import_confirmed': [false, true],

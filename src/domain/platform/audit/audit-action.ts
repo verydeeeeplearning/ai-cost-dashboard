@@ -12,8 +12,46 @@ const spec = (
   afterRevision = false,
 ): AuditActionSpecification => ({ target, details, beforeRevision, afterRevision })
 
+const revisionSpec = (target: string): AuditActionSpecification =>
+  spec(target, ['revisionId', 'generation', 'dataMode'], false, true)
+const evidenceSpec = (): AuditActionSpecification =>
+  spec('enterprise_evidence', ['revisionId', 'generation', 'dataMode', 'reasonCode'], false, true)
+
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'enterprise.resource_pool_revised': revisionSpec('resource_pool'),
+  'enterprise.resource_usage_revised': revisionSpec('resource_usage'),
+  'enterprise.resource_allocation_revised': revisionSpec('resource_allocation'),
+  'enterprise.commercial_contract_revised': revisionSpec('commercial_contract'),
+  'enterprise.capital_plan_revised': revisionSpec('capital_plan'),
+  'enterprise.portfolio_revised': revisionSpec('portfolio'),
+  'enterprise.evidence.source_created': evidenceSpec(),
+  'enterprise.evidence.source_revised': evidenceSpec(),
+  'enterprise.evidence.state_changed': evidenceSpec(),
+  'enterprise.evidence.rights_reviewed': evidenceSpec(),
+  'enterprise.evidence.applicability_recorded': evidenceSpec(),
+  'enterprise.portfolio_evaluated': spec('portfolio_evaluation', [
+    'runId',
+    'inputHash',
+    'resultHash',
+    'schemaVersion',
+    'restrictionCodes',
+  ]),
+  'enterprise.portfolio_decided': spec('portfolio_decision', [
+    'evaluationRunId',
+    'recordId',
+    'fingerprint',
+  ]),
+  'enterprise.portfolio_budget_reserved': spec('portfolio_budget_link', [
+    'authorizationId',
+    'linkId',
+    'allocationId',
+  ]),
+  'enterprise.portfolio_budget_released': spec('portfolio_budget_link', [
+    'authorizationId',
+    'linkId',
+    'allocationId',
+  ]),
   'enterprise.decision_case.created': spec(
     'decision_case',
     ['revisionId', 'generation', 'dataMode'],
@@ -253,8 +291,43 @@ const codes = (value: unknown): boolean =>
   Array.isArray(value) &&
   value.length <= 100 &&
   value.every((item) => typeof item === 'string' && /^[A-Z][A-Z0-9_]{0,79}$/.test(item))
+const reasonCode = (value: unknown): boolean =>
+  typeof value === 'string' && /^[A-Z][A-Z0-9_]{0,79}$/.test(value)
+const revisionDetails = {
+  revisionId: uuid,
+  generation,
+  dataMode: (value: unknown) => value === 'demo' || value === 'customer',
+}
+const evidenceDetails = {
+  ...revisionDetails,
+  dataMode: (value: unknown) => value === 'public' || value === 'demo' || value === 'customer',
+  reasonCode,
+}
+const evaluationDetails = {
+  runId: uuid,
+  inputHash: hash,
+  resultHash: hash,
+  schemaVersion: generation,
+  restrictionCodes: codes,
+}
+const reservationDetails = { authorizationId: uuid, linkId: uuid, allocationId: uuid }
 
 const ENTERPRISE_AUDIT_DETAILS = {
+  'enterprise.resource_pool_revised': revisionDetails,
+  'enterprise.resource_usage_revised': revisionDetails,
+  'enterprise.resource_allocation_revised': revisionDetails,
+  'enterprise.commercial_contract_revised': revisionDetails,
+  'enterprise.capital_plan_revised': revisionDetails,
+  'enterprise.portfolio_revised': revisionDetails,
+  'enterprise.evidence.source_created': evidenceDetails,
+  'enterprise.evidence.source_revised': evidenceDetails,
+  'enterprise.evidence.state_changed': evidenceDetails,
+  'enterprise.evidence.rights_reviewed': evidenceDetails,
+  'enterprise.evidence.applicability_recorded': evidenceDetails,
+  'enterprise.portfolio_evaluated': evaluationDetails,
+  'enterprise.portfolio_decided': { evaluationRunId: uuid, recordId: uuid, fingerprint: hash },
+  'enterprise.portfolio_budget_reserved': reservationDetails,
+  'enterprise.portfolio_budget_released': reservationDetails,
   'enterprise.decision_case.created': {
     revisionId: uuid,
     generation,
@@ -292,7 +365,7 @@ const ENTERPRISE_AUDIT_DETAILS = {
     authorizationId: uuid,
     baselineId: uuid,
     linkId: uuid,
-    periodMappingRevisionId: uuid,
+    periodMappingRevisionId: (value: unknown) => value === null || uuid(value),
   },
   'enterprise.revenue_import_previewed': {
     importId: uuid,
