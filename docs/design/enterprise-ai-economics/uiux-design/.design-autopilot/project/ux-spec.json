@@ -1,6 +1,6 @@
 {
   "schema_version": "0.2",
-  "status": "confirmed_structure_visual_direction_pending",
+  "status": "confirmed_structure_and_constraints_first_direction",
   "patterns": [
     "목록과 상세",
     "검토와 승인",
@@ -15,10 +15,7 @@
         {
           "step": "투자 묶음 열기",
           "screen": "overview",
-          "shows": [
-            "검토할 묶음",
-            "기한·자료 상태"
-          ],
+          "shows": ["검토할 묶음", "기한·자료 상태"],
           "action": "투자 검토 열기",
           "success": "같은 범위의 투자 후보와 선택 조합이 열린다",
           "failure": "자료 없음·권한 없음 구분"
@@ -26,11 +23,7 @@
         {
           "step": "후보 선택과 조합 비교",
           "screen": "portfolio",
-          "shows": [
-            "현재 조합",
-            "예산·역할별 인력",
-            "공통 기반"
-          ],
+          "shows": ["현재 조합", "예산·역할별 인력", "공통 기반"],
           "action": "후보 선택·제외 또는 저장 조합 비교",
           "success": "선택에 맞게 제약과 차이가 재계산된다",
           "failure": "초과·누락·기간 불일치 설명"
@@ -43,10 +36,7 @@
         {
           "step": "위반 또는 후보 열기",
           "screen": "portfolio",
-          "shows": [
-            "원인 후보",
-            "영향 기간·단위"
-          ],
+          "shows": ["원인 후보", "영향 기간·단위"],
           "action": "제약 항목 또는 후보 선택",
           "success": "같은 문맥의 상세가 열린다",
           "failure": "민감 값 없이 권한 안내"
@@ -54,10 +44,7 @@
         {
           "step": "근거 조회와 복귀",
           "screen": "economics",
-          "shows": [
-            "산식",
-            "원천·가정·기준일"
-          ],
+          "shows": ["산식", "원천·가정·기준일"],
           "action": "근거 열기·닫기",
           "success": "선택과 편집값을 보존하고 원래 위치로 돌아간다",
           "failure": "자료 미입수·철회·권한 회수"
@@ -70,11 +57,7 @@
         {
           "step": "검토안 고정",
           "screen": "portfolio",
-          "shows": [
-            "검토 범위",
-            "미확인",
-            "현재 편집값"
-          ],
+          "shows": ["검토 범위", "미확인", "현재 편집값"],
           "action": "검토안 고정",
           "success": "고정 결과와 새 편집값이 구분된다",
           "failure": "충돌·저장 실패 시 편집 보존"
@@ -82,11 +65,7 @@
         {
           "step": "조합 선택 기록",
           "screen": "review",
-          "shows": [
-            "고정 조합",
-            "선택 이유",
-            "독립 승인 유형"
-          ],
+          "shows": ["고정 조합", "선택 이유", "독립 승인 유형"],
           "action": "조합 선택 이유 기록",
           "success": "포트폴리오 선택만 기록하고 개별 안건·승인·계약 상태는 바뀌지 않는다",
           "failure": "필수 사유·권한·stale 검증"
@@ -99,11 +78,7 @@
       "id": "overview",
       "purpose": "검토할 투자 묶음과 재검토 안건을 찾습니다.",
       "primary_action": "투자 검토 열기",
-      "content_priority": [
-        "검토 기한과 대상",
-        "미완료 행동",
-        "자료 부족"
-      ],
+      "content_priority": ["검토 기한과 대상", "미완료 행동", "자료 부족"],
       "states": [
         "loading",
         "empty",
@@ -117,11 +92,7 @@
         "stale-reference",
         "revision-conflict"
       ],
-      "testids": [
-        "portfolio-list",
-        "open-portfolio",
-        "review-signals"
-      ],
+      "testids": ["portfolio-list", "open-portfolio", "review-signals"],
       "mobile_rule": "요약 목록에서 투자 묶음을 열고 뒤로 가면 필터와 선택 위치를 복원합니다."
     },
     {
@@ -173,12 +144,7 @@
       "id": "decision",
       "purpose": "후보 안건의 기준안과 대안을 같은 범위로 비교합니다.",
       "primary_action": "비교안 미리보기",
-      "content_priority": [
-        "질문과 기준안",
-        "대안 비교",
-        "차이와 미확인",
-        "다음 확인"
-      ],
+      "content_priority": ["질문과 기준안", "대안 비교", "차이와 미확인", "다음 확인"],
       "states": [
         "loading",
         "empty",
@@ -192,11 +158,7 @@
         "stale-reference",
         "revision-conflict"
       ],
-      "testids": [
-        "decision-workspace",
-        "alternative-table",
-        "return-to-portfolio"
-      ],
+      "testids": ["decision-workspace", "alternative-table", "return-to-portfolio"],
       "mobile_rule": "기준안과 선택 대안 두 열을 비교하고 다른 대안은 명시적으로 바꿉니다."
     },
     {
@@ -235,11 +197,7 @@
       "id": "service",
       "purpose": "투자 대상 업무의 완료 단위와 운영 책임을 확인합니다.",
       "primary_action": "업무 안건 열기",
-      "content_priority": [
-        "업무 목적·책임",
-        "결과 정의",
-        "현재 운영과 연결 안건"
-      ],
+      "content_priority": ["업무 목적·책임", "결과 정의", "현재 운영과 연결 안건"],
       "states": [
         "loading",
         "empty",
@@ -253,10 +211,7 @@
         "stale-reference",
         "revision-conflict"
       ],
-      "testids": [
-        "service-detail",
-        "service-decisions"
-      ],
+      "testids": ["service-detail", "service-decisions"],
       "mobile_rule": "업무 요약과 안건 목록을 순서대로 제공합니다."
     },
     {
@@ -282,22 +237,14 @@
         "stale-reference",
         "revision-conflict"
       ],
-      "testids": [
-        "operating-steps",
-        "demand-policy",
-        "redeployment-plan"
-      ],
+      "testids": ["operating-steps", "demand-policy", "redeployment-plan"],
       "mobile_rule": "단계를 행 상세로 편집하고 도식 없이 같은 작업을 완료할 수 있습니다."
     },
     {
       "id": "resources",
       "purpose": "공유 자원과 배부·회피 비용의 차이를 확인합니다.",
       "primary_action": "영향 비교",
-      "content_priority": [
-        "원천 비용·용량",
-        "소비 업무·배부",
-        "미배분·증분 영향"
-      ],
+      "content_priority": ["원천 비용·용량", "소비 업무·배부", "미배분·증분 영향"],
       "states": [
         "loading",
         "empty",
@@ -311,22 +258,14 @@
         "stale-reference",
         "revision-conflict"
       ],
-      "testids": [
-        "resource-pools",
-        "allocation-table",
-        "organization-impact"
-      ],
+      "testids": ["resource-pools", "allocation-table", "organization-impact"],
       "mobile_rule": "자원 목록에서 하나를 선택하고 업무별 부담을 확인합니다."
     },
     {
       "id": "contracts",
       "purpose": "계약의 잔여 의무와 전환 시점별 현금을 비교합니다.",
       "primary_action": "전환 시점 비교",
-      "content_priority": [
-        "효력·통보·갱신",
-        "현금·원가·잔여 의무",
-        "전환 비용과 조건"
-      ],
+      "content_priority": ["효력·통보·갱신", "현금·원가·잔여 의무", "전환 비용과 조건"],
       "states": [
         "loading",
         "empty",
@@ -340,23 +279,14 @@
         "stale-reference",
         "revision-conflict"
       ],
-      "testids": [
-        "contract-detail",
-        "switch-date",
-        "cash-schedule"
-      ],
+      "testids": ["contract-detail", "switch-date", "cash-schedule"],
       "mobile_rule": "계약 요약 다음에 시점 선택·기간별 표·근거를 제공합니다."
     },
     {
       "id": "review",
       "purpose": "같은 고정 조합으로 선택 이유와 승인 범위를 확인합니다.",
       "primary_action": "조합 선택 이유 기록",
-      "content_priority": [
-        "고정 대상",
-        "조합과 조건",
-        "선택 이유",
-        "독립 승인 유형"
-      ],
+      "content_priority": ["고정 대상", "조합과 조건", "선택 이유", "독립 승인 유형"],
       "states": [
         "loading",
         "empty",
@@ -403,24 +333,14 @@
         "stale-reference",
         "revision-conflict"
       ],
-      "testids": [
-        "actuals-workspace",
-        "measurement-plan",
-        "review-condition",
-        "missing-data"
-      ],
+      "testids": ["actuals-workspace", "measurement-plan", "review-condition", "missing-data"],
       "mobile_rule": "자료 종류별 탭과 상태를 유지하고 원문은 별도 화면에서 조회합니다."
     },
     {
       "id": "commercial",
       "purpose": "고객군별 제공 조건과 예상 원가·매출을 비교합니다.",
       "primary_action": "제공 조건 비교",
-      "content_priority": [
-        "고객군·단위",
-        "가격·한도·지원",
-        "원가와 수요 가정",
-        "미확인"
-      ],
+      "content_priority": ["고객군·단위", "가격·한도·지원", "원가와 수요 가정", "미확인"],
       "states": [
         "loading",
         "empty",
@@ -434,11 +354,7 @@
         "stale-reference",
         "revision-conflict"
       ],
-      "testids": [
-        "commercial-plan",
-        "customer-segment",
-        "revenue-assumptions"
-      ],
+      "testids": ["commercial-plan", "customer-segment", "revenue-assumptions"],
       "mobile_rule": "고객군과 제공 조건을 먼저 선택하고 결과 표를 행 상세로 읽습니다."
     }
   ],

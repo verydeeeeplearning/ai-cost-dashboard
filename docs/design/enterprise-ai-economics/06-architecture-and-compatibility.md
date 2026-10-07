@@ -132,20 +132,22 @@ canonical 입력에는 계산에 영향을 주는 개정·정책·단위·Decima
 
 기존 viewer·editor·budget_approver·admin과 플랫폼 역할을 유지합니다. 기존 TC의 measurement 2개·value 3개 권한도 유지합니다. 다음 신규 Permission을 `ROLE_PERMISSIONS`와 `PlatformAction`에 명시적으로 추가하는 기본안을 제안하며 개인별 grant 테이블은 신설하지 않습니다.
 
-| Permission 제안   | 기본 역할                              | 허용 범위                                                              |
-| ----------------- | -------------------------------------- | ---------------------------------------------------------------------- |
-| enterprise.read   | viewer, editor, budget_approver, admin | 조직 내 비민감 업무·안건·자원·투자 요약                                |
-| enterprise.write  | editor, admin                          | 업무·안건·대안·가정·계획 개정. 실제 내부 자료의 확정 권한과 별도       |
-| decision.record   | editor, budget_approver, admin         | 안건 선택·후속 기록. 비용·투자 승인 권한 아님                          |
-| resource.manage   | admin                                  | 실제 공유 자원·사용·원천 비용 대응 관리. 청구 자료는 billing 권한 추가 |
-| contract.read     | budget_approver, admin                 | 계약 조건·지급·해지·관련 파생값 상세                                   |
-| contract.manage   | admin                                  | 계약·실사용 조건의 검토·개정                                           |
-| portfolio.write   | editor, admin                          | 후보·가정·제약·선택 조합 편집. 민감 입력 조회는 각 자료 권한 추가      |
-| portfolio.approve | budget_approver, admin                 | 고정 포트폴리오의 투자 한도 승인                                       |
+| Permission 제안            | 기본 역할                              | 허용 범위                                                              |
+| -------------------------- | -------------------------------------- | ---------------------------------------------------------------------- |
+| enterprise.read            | viewer, editor, budget_approver, admin | 조직 내 비민감 업무·안건·자원·투자 요약                                |
+| enterprise.write           | editor, admin                          | 업무·안건·대안·가정·계획 개정. 실제 내부 자료의 확정 권한과 별도       |
+| decision.record            | editor, budget_approver, admin         | 안건 선택·후속 기록. 비용·투자 승인 권한 아님                          |
+| resource.manage            | admin                                  | 실제 공유 자원·사용·원천 비용 대응 관리. 청구 자료는 billing 권한 추가 |
+| commercial_contract.read   | budget_approver, admin                 | 상업 계약 조건·지급·해지·관련 파생값 상세                              |
+| commercial_contract.manage | admin                                  | 상업 계약·실사용 조건의 검토·개정                                      |
+| portfolio.write            | editor, admin                          | 후보·가정·제약·선택 조합 편집. 민감 입력 조회는 각 자료 권한 추가      |
+| portfolio.approve          | budget_approver, admin                 | 고정 포트폴리오의 투자 한도 승인                                       |
 
 플랫폼 운영자·가격 발행자는 조직 내부 접근을 자동으로 얻지 않습니다. 기존 역할 구성이 실제 구매·운영 담당자의 최소 권한을 표현하지 못한다면 조직 도입 전 역할 정책을 별도 확장해야 합니다. 이를 숨기기 위해 editor에게 계약 원문 조회를 허용하지 않습니다.
 
-평가 생성·읽기·내보내기는 enterprise.read와 **사용한 모든 내부 자료 권한의 교집합**을 검사합니다. 청구에는 billing.read, 측정에는 measurement.read, 가치에는 value.read, 계약에는 contract.read가 추가됩니다. editor의 가상 계약 계획은 기업 실계약과 별도 가정이며 실제 계약 문서나 내부 조건을 입력 우회로 읽을 수 없습니다.
+기존 `contract.read` 행동과 `contract.manage` 권한은 조직 가격 카탈로그 경로에서 사용하므로 의미를 보존합니다. 실제 구매 계약에는 위의 `commercial_contract.*`를 사용합니다. 가격 조회 권한이 실제 지급·해지 자료의 접근으로 확대되지 않도록 별도 반례를 검증합니다.
+
+평가 생성·읽기·내보내기는 enterprise.read와 **사용한 모든 내부 자료 권한의 교집합**을 검사합니다. 청구에는 billing.read, 측정에는 measurement.read, 가치에는 value.read, 상업 계약에는 commercial_contract.read가 추가됩니다. editor의 가상 계약 계획은 기업 실계약과 별도 가정이며 실제 계약 문서나 내부 조건을 입력 우회로 읽을 수 없습니다.
 
 안건 요약에는 민감한 금액·비율·순위·파생 결론을 제외한 상태·필요 역할만 제공할 수 있습니다. 허용되지 않은 입력으로부터 만든 '저렴함' 표시도 민감 파생값일 수 있습니다. 서버가 허용 필드 목록으로 응답하고 클라이언트에서 숨기는 방식에 의존하지 않습니다.
 
