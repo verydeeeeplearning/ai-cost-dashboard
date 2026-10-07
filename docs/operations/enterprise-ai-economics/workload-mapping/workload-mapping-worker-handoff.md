@@ -63,7 +63,7 @@ RED: 신규 domain import가 없는 상태의 0시험 suite 실패를 확인한 
 
 [fixture manifest](workload-mapping-fixture-manifest.json)와 [수용 기준별 판정](workload-mapping-acceptance.csv)에 actual adapter/synthetic data/pass/unrun을 분리했다. 요청/응답은 실제 Request/Response HTTP factory와 같은 tx PGlite 저장소를 사용했다. 운영 Next composition·실로그인·실고객 관측을 검증했다는 뜻은 아니다.
 
-## 남은 의존성
+## 최초 leaf의 남은 의존성 (아래 후속 검증에서 갱신)
 
 통합 담당의 production 별도 same-tx UoW,0034/index/strict backup 및 Next/composition 등록 확인을 기다린다. S02 실제 브라우저 저장/재방문/정정/반복/취소/뒤로/모바일은 UI 담당 소유다. EE-FLOW-01의 안건별 과거 실행 전체는 E03-2/E03-7/E07-2 증거가 필요하다. 독립 PostgreSQL 다중 연결 경합, 전체180 기준/전체 Quality Gate, 운영·고객 효과 검증은 미실행이다. 전용3189 서버나 파일 DB는 시작하지 않았고 다른 worktree/process/DB를 변경·종료하지 않았다.
 
@@ -92,3 +92,15 @@ RED: 신규 domain import가 없는 상태의 0시험 suite 실패를 확인한 
 - `test/support/workload-mapping-fixtures.ts`
 - `test/unit/domain/enterprise/workload-mapping.test.ts`
 - `test/unit/infrastructure/enterprise/workload-mapping-schema.test.ts`
+
+## 공통 연결 후속 교차검증
+
+2026-10-07 UTC 15:01 이후 부모 요청으로 공통 `38bc120d65753f43bd1424eee57cbce37d891f6f`를 전용 worktree에 `8cdd1c0`으로 반영했다. 충돌이나 추가 선행이 없었고 기존 `636128d`와 최초 증거를 보존했다. 공통 소스는 직접 수정하지 않았다.
+
+owning fixture의 별도 UoW 조립을 운영 `DrizzleWorkloadMappingUnitOfWork`로 교체하고 번호 없는 fixture DDL 실행을 제거했다. 실제 migration DB에 `workload_split_policies`가 없으면 시험을 실패시킨다. 0034 및 모든 적용 journal의 SHA-256·시각을 대사했고 실제 public 135table 목록을 최신 Drizzle snapshot과 정확히 비교했다. 고정 scenario head의 `(scenario_id, scenario_head_revision_id)` 복합 FK도 확인했다. 후속 migration이 추가되면 전체 journal과 최신 snapshot을 대사하도록 시험을 구성했다.
+
+운영 UoW 기반 기존 owning30/common3 + 신규 owning4 + 관련31 = **13파일68시험 PASS**. 등록·분할 정책·binding·3감사를 HTTP로 저장한 실제 DB의 암호화 백업을 복원했고 call-through spy로 등록/정책/binding strict reader가 실행된 것을 확인했다. 격리 시험 DB에서만 immutable UPDATE 보호를 잠시 내려 자기일치 해시의 미등록 payload 필드를 만든 뒤 보호를 복구했다. 정상 dump와 행/제약 snapshot을 통과한 두 손상 백업(등록/정책)은 strict reader에서 `INTEGRITY_VIOLATION`으로 거부됐다.
+
+전체 typecheck, owning20TS ESLint warning0/Prettier, lint:arch 1440modules/7195dependencies, db:check **135table/no drift**, 전용 문서 형식 검사를 실행했다. 정확한 명령과 원문 증거는 [후속 검증 보고서](workload-mapping-production-cross-check.md)와 [수용 증거](workload-mapping-acceptance.csv)에 기록한다. 최초131table/독립DDL 증거를 이번135table 증거로 소급하지 않는다.
+
+현재 남은 의존성은 Next/composition10경로, S02 실제 브라우저, EE-FLOW-01 전체 안건 이력, 독립 PostgreSQL 경합, 실제 고객·운영이다. 공통 UoW/0034/strict backup의 전용 교차검증은 완료했다. 외부 시스템·운영DB·원본/다른 worktree를 변경하지 않았다.

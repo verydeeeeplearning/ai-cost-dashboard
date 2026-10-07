@@ -33,5 +33,19 @@
   "sourcePinning": "Each test pins actual server UUID scenario revision, current head, full input hash; no template-name auto-link",
   "evidence": "test/support/workload-mapping-evidence.ts actual typed source/rights/capture/evidence/service applicability, estimated synthetic telemetry",
   "claimBasis": "declared_assumption; syntheticDependency=true forced on demo/customer registrations",
-  "constraints": "no external source fetch, model API, live customer credentials, operating DB, server process, push/merge/deploy"
+  "constraints": "no external source fetch, model API, live customer credentials, operating DB, server process, push/merge/deploy",
+  "productionCrossCheck": {
+    "commonCommit": "38bc120d65753f43bd1424eee57cbce37d891f6f",
+    "localCommonCommit": "8cdd1c0",
+    "unitOfWork": "DrizzleWorkloadMappingUnitOfWork",
+    "migrationTag": "0034_enterprise-workload-mapping",
+    "migrationSha256": "002ee0d3c97f8a857f6ebe01bcff55d169628c8062c76de78af8371060cf0bd8",
+    "migrationJournalWhen": 1791383269573,
+    "actualPublicTables": 135,
+    "fixtureDdlExecuted": false,
+    "storage": "isolated in-memory PGlite migrated through real journal",
+    "strictRestore": "actual encrypted dump; registration/policy/binding call-through readers; self-consistent registration and policy unknown-field payloads rejected",
+    "corruptionScope": "only isolated test DB, immutable UPDATE trigger restored before dump; no shared DB or common source mutation",
+    "owningTest": "test/integration/db/enterprise/workload-mapping-production-cross-check.test.ts"
+  }
 }
