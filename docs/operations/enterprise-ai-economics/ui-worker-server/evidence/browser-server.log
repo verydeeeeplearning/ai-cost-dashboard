@@ -1,0 +1,47 @@
+
+Running 9 tests using 1 worker
+
+  ok 1 test\e2e\enterprise-ui-server\server.spec.ts:69:5 › TC 실제 HTTP·DB 저장·취소·반복 클릭·재방문·CSV와 화면 고정 지문 (8.6s)
+  ok 2 test\e2e\enterprise-ui-server\server.spec.ts:120:5 › TC 현재 역할·read 회수 금액 제거와 제한 메타 CSV (3.3s)
+  ok 3 test\e2e\enterprise-ui-server\server.spec.ts:149:5 › TC cached 전체 CSV는 서버 current 역할을 다시 확인하고 지문 불일치는409 (1.9s)
+  x  4 test\e2e\enterprise-ui-server\server.spec.ts:168:5 › TC process 회수 성공 replay의 계약403 확인 (762ms)
+  ok 5 test\e2e\enterprise-ui-server\server.spec.ts:195:5 › 실적 실제 preview·validate·cancel·confirm·CAS 정정과 과거 개정 보존 (2.8s)
+  ok 6 test\e2e\enterprise-ui-server\server.spec.ts:251:5 › Economic1 동일 명령 replay·process 회수403·복원 후 고정 동일 결과 (4.3s)
+  ok 7 test\e2e\enterprise-ui-server\server.spec.ts:297:5 › 서버503·감사실패 rollback 뒤 같은 키 재시도와 입력 보존 (3.3s)
+  ok 8 test\e2e\enterprise-ui-server\server.spec.ts:328:5 › 실적 current read403은 화면 결과를 제거하고 복원 후 같은 개정을 다시 읽는다 (1.5s)
+  ok 9 test\e2e\enterprise-ui-server\server.spec.ts:358:5 › TC withdrawn 과거 고정 조회와 비회원404 (4.2s)
+
+
+  1) test\e2e\enterprise-ui-server\server.spec.ts:168:5 › TC process 회수 성공 replay의 계약403 확인 ────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 403
+    Received: 422
+
+      191 |     JSON.stringify({ status: replay.status(), response: await replay.json(), key, body }, null, 2),
+      192 |   )
+    > 193 |   expect(replay.status()).toBe(403)
+          |                           ^
+      194 | })
+      195 | test('실적 실제 preview·validate·cancel·confirm·CAS 정정과 과거 개정 보존', async ({
+      196 |   page,
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-server\test\e2e\enterprise-ui-server\server.spec.ts:193:27
+
+    Error Context: output\enterprise-ui-server\browser\server-TC-process-회수-성공-replay의-계약403-확인\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    output\enterprise-ui-server\browser\server-TC-process-회수-성공-replay의-계약403-확인\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-server\browser\server-TC-process-회수-성공-replay의-계약403-확인\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    test\e2e\enterprise-ui-server\server.spec.ts:168:5 › TC process 회수 성공 replay의 계약403 확인 ─────────
+  8 passed (33.1s)
+(node:63476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:70944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

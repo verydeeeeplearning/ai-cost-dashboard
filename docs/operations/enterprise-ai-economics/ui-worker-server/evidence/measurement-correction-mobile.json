@@ -1,0 +1,655 @@
+{
+  "counts": {
+    "tca": 3,
+    "imports": 2,
+    "datasets": 2,
+    "economic": 0,
+    "audit": 12,
+    "completed_keys": 8
+  },
+  "journal": [
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview",
+      "query": "",
+      "status": 200,
+      "key": "0b5a9394-903e-4feb-952b-a53517d455d2",
+      "bodyHash": "293e124a3c4c667ad4700feebfdf77c722e084ef7cc2416dddbee0258ade076e",
+      "responseHash": "104e412655f803d5517b52ac12dc097782a62fc8944a9ea0ef1c1a6a47d6b25f",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "2c975c58-ddc1-4579-9eca-a4556c0d5b5e"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations",
+      "query": "",
+      "status": 201,
+      "key": "e66fd675-d2b5-4f71-97cf-40624616062d",
+      "bodyHash": "aa676a1cab4465a84c466b420036b272cf7877da5ffb987c095d243d0c7e0580",
+      "responseHash": "ed72fcea3fe1e13ebb7cbd6934d03f299718a613edf46ac728dae67a1dcfae53",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "cc34933f-a5d1-494c-b845-e1e7811827c8"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/32156fba-9440-46b0-86ec-ffa27970101f",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "a9ec66a35d3be5f2bf12ffdbba26020b77a8a7ff93451e1dd8f2828551ef67cc",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "7ec85b63-df6e-408a-bc0b-b62ef0c06fa2"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/32156fba-9440-46b0-86ec-ffa27970101f",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "a9ec66a35d3be5f2bf12ffdbba26020b77a8a7ff93451e1dd8f2828551ef67cc",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "785d149a-cf4c-49b5-bfc6-d9c391bcdbd4"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/32156fba-9440-46b0-86ec-ffa27970101f/export",
+      "query": "",
+      "status": 200,
+      "key": null,
+      "bodyHash": "4a50aa2cfa39cf9d9eff3a8494bd23d02d9b4e6bb12e866ddd08bf6961103421",
+      "responseHash": "bb5d02f1930bcafde35f9a2e6cd3f73cec16197a6467a01a98e6f5e2f82a98bc",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-disposition": "attachment; filename=\"tca-32156fba-9440-46b0-86ec-ffa27970101f.csv\"",
+        "content-type": "text/csv; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "444736f6-5786-4d3a-84f1-ea9aa0080801"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/32156fba-9440-46b0-86ec-ffa27970101f",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "a9ec66a35d3be5f2bf12ffdbba26020b77a8a7ff93451e1dd8f2828551ef67cc",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "55cb1bb8-7c2b-4514-b2ae-8db0a5085f7e"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/32156fba-9440-46b0-86ec-ffa27970101f",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "a9ec66a35d3be5f2bf12ffdbba26020b77a8a7ff93451e1dd8f2828551ef67cc",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "7c76e667-17b2-4375-a6c8-dd4db3e39d62"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/32afe6ce-6439-4fe3-b7f0-d247749b4792",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "1deae67a88ab9f3ec4c635b4f469e4441358a5ebab82afb699a842ed934f7539",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "198c1b89-939d-4acb-937c-68370ccc83b2"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/32afe6ce-6439-4fe3-b7f0-d247749b4792",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "43947865a36e2f0056e1841ada4644e9847fe979c9aae725fd6d0e8ac2c98ec9",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "4d2ecc65-a0fd-4fe6-80a8-260b4e50835c"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/32afe6ce-6439-4fe3-b7f0-d247749b4792/export",
+      "query": "",
+      "status": 200,
+      "key": null,
+      "bodyHash": "6e3d4bbb77104d4df5bb07050abea2ab0335e6547c3130d7d192751f701c91e5",
+      "responseHash": "e52d5340ad829bd1a924ff2a1e4262a7d72273c64742b4649f71cd2721286b6c",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-disposition": "attachment; filename=\"tca-32afe6ce-6439-4fe3-b7f0-d247749b4792.csv\"",
+        "content-type": "text/csv; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "2f2bfe11-4c90-423d-844c-9430f448aa4d"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/32afe6ce-6439-4fe3-b7f0-d247749b4792",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "4acb31c3cd294f0d0a2ed93ccda69eac226613e1391b0079dc55787351f543e4",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "a8faf247-dcb5-4ba0-80c7-813575c61b3f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/32afe6ce-6439-4fe3-b7f0-d247749b4792",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "1deae67a88ab9f3ec4c635b4f469e4441358a5ebab82afb699a842ed934f7539",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "615e4ec0-5b14-425f-8c90-1de74af75534"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/32afe6ce-6439-4fe3-b7f0-d247749b4792",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "1deae67a88ab9f3ec4c635b4f469e4441358a5ebab82afb699a842ed934f7539",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "e1e754b6-9211-4eb6-aa29-c7a584d048c4"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/32afe6ce-6439-4fe3-b7f0-d247749b4792/export",
+      "query": "",
+      "status": 409,
+      "key": null,
+      "bodyHash": "a10065300d389775b617d3be32a7355f8cc68880977a8d90dcdc38832b125c5b",
+      "responseHash": "a936dff085da26fb4d4438dfa3fa0ce7539147d858838ac00e541cd0432ae747",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "659652c1-bc2a-4953-8956-af2a53d2b872"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/32afe6ce-6439-4fe3-b7f0-d247749b4792/export",
+      "query": "",
+      "status": 403,
+      "key": null,
+      "bodyHash": "1c70d9ac5d97fdcd981b9ae63d1b70a1e9f65f9e75ba698a74971de0efc3bf88",
+      "responseHash": "1cf1b703ebd02fe1f11db712716589fac363207cbc664db290b5a29501150078",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "0dd3f2cb-6fab-4841-a385-0bb344266571"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations/preview",
+      "query": "",
+      "status": 200,
+      "key": null,
+      "bodyHash": "76322346926e6af90d9eb84fd6c7a30ef62977b5dd58861822e2d382af676f99",
+      "responseHash": "d0a4285b3a4d51d0afd3959e698bc6d6a2656778b93ab5dca8a2299a01870b16",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "84422088-2c20-4789-a071-3e27b5bf5130"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations",
+      "query": "",
+      "status": 201,
+      "key": "ui-tca-process-replay-1791382729989",
+      "bodyHash": "6ea1c564106300d18d238be82cd774bc92d6375cdf4e8251a797b88d157b3347",
+      "responseHash": "dcb2e9c6689fd5fc96c2f58ad49e2fcb9f3e485e059bacda8f76a415a130f4d9",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "37b2dfb1-e984-40f6-90c7-1c6d8348abb5"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-evaluations",
+      "query": "",
+      "status": 422,
+      "key": "ui-tca-process-replay-1791382729989",
+      "bodyHash": "6ea1c564106300d18d238be82cd774bc92d6375cdf4e8251a797b88d157b3347",
+      "responseHash": "b1a45d9862e7e49b057a367241c02ad18a9f17c2af3c153e9b933dfb02572651",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "db7f68e4-4a86-4f39-821e-060c4ec3cbb3"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-imports",
+      "query": "",
+      "status": 201,
+      "key": "3c8a6e02-f237-44c1-b526-8c3a0b0abf3b",
+      "bodyHash": "c04b4bad970b6abb1138af1dab37d1891cee0005271f7f986d35acd5096e0d21",
+      "responseHash": "f8bce7550d00c1ef16118cccbc917079eeb39634438bcb59e2986186913c80f8",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "d8848b27-9b39-481d-81ef-4740660d5834"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-imports/60bb67af-e670-4cc6-b69d-ba1dc216edb7/validate",
+      "query": "",
+      "status": 200,
+      "key": "20e3190b-abe8-4c33-8049-0ef26430b9e7",
+      "bodyHash": "3578b27a8d1e9e1b6e8527296c9aa527829ecbe642d3dd2be949be208c0ffe2c",
+      "responseHash": "8901926a6cfdb84eca34fae534e05bc8cb64908c6e2f39dbc007712e53f85ead",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "2e7241e2-808a-414e-a436-766ee7607803"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-imports/60bb67af-e670-4cc6-b69d-ba1dc216edb7",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "ea639293dc0c472416b68a942de0cf63e12045dc2ab0435b98d0a41484037390",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "04f273e6-1a48-4b2b-a3f9-7e3796a0c750"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-imports/60bb67af-e670-4cc6-b69d-ba1dc216edb7/confirm",
+      "query": "",
+      "status": 201,
+      "key": "d16284b2-353f-4b58-8230-5581dd83cad1",
+      "bodyHash": "66c31aabf218ed7e9858a3de22e81435bc9a8e0567c1120e346a7b9917b33246",
+      "responseHash": "2c7b0e1eeb69ff884d2f7f2b477318e0da86f6e6d657acbd4e6fd04a85dea8cc",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "eb4a624d-f47a-43b0-80db-ad27d050b5b3"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-datasets/d39a06c0-6d4b-412f-9b02-64b5c91ed55c",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "7bbd7829b87574d5ada8354de4343fe97fbdbc262ffef4e2f9a7c472c3ed397d",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "44e85e3b-cb17-45d3-b438-93c509b0fee6"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-imports/60bb67af-e670-4cc6-b69d-ba1dc216edb7",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "6b796519ed98959e0d01cc0abc2f3e32a4d94669ca3334f9b74ddd98ffa0650c",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "d400c6b8-f0a9-4e1c-880f-e8eb8bec4fb8"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-datasets/d39a06c0-6d4b-412f-9b02-64b5c91ed55c",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "7bbd7829b87574d5ada8354de4343fe97fbdbc262ffef4e2f9a7c472c3ed397d",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "3de9ae44-4a9a-421d-92c3-e328bd06f8a6"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-imports",
+      "query": "",
+      "status": 201,
+      "key": "4d68db16-3829-4cf9-bb6c-b5455a129c46",
+      "bodyHash": "1c692ee198c4caea9ef2757f48fb102405ed2941d49248afd4e0ff920640290c",
+      "responseHash": "0fa0c23f53403e4bc86299fe3bf0912d47ac3e880504c234cad148d48a55b6a0",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "306a4b0e-b1a1-4438-8b5e-71cb7e26eb25"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-imports/b51f865c-2055-4d20-b14a-26c8da9b1e50/validate",
+      "query": "",
+      "status": 200,
+      "key": "559edd2c-5fbe-415f-b809-53c6f3514126",
+      "bodyHash": "3578b27a8d1e9e1b6e8527296c9aa527829ecbe642d3dd2be949be208c0ffe2c",
+      "responseHash": "388bff3c9a9740c79a82edf515bb723f0e6415e2df27fbc1ffe14cbf060c6676",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "ab3abbde-4794-409d-a57b-95fc9fffd52f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-imports/b51f865c-2055-4d20-b14a-26c8da9b1e50",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "5f7afc8135e35891bf5c607660e2ba364993b09e93d06e3719602d98891a0f58",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "fa4dcd7f-f862-4d1b-8d74-025f5ca91e07"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-imports/b51f865c-2055-4d20-b14a-26c8da9b1e50/confirm",
+      "query": "",
+      "status": 201,
+      "key": "9f30e2bd-2984-455d-a201-4a4162b96b5c",
+      "bodyHash": "ea2af8551bb79392ed2ed78cf3755ab27ee2825db27024b7bfefdc5f1f61e5b5",
+      "responseHash": "cc0ea79886b800e55dbcd44221556849205d317c16a13c25cbe6e779618718bd",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "e9fd4523-ba33-4eb1-ab54-528dea01f597"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-datasets/aaf76c50-c904-4838-86cc-df66b86d7522",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "ac1ba4a16d44cd779bdb009095d22baa68d6007d6360a22705dc6102ec34c4ef",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "536fb875-2263-4796-97f2-a510faf97afe"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-imports/b51f865c-2055-4d20-b14a-26c8da9b1e50",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "e3b966d73f0262d72d40b2335aa5611cb520574d8b4c8699fda966f1595477bc",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "8b340034-6958-4a87-b532-d4bcb2eaa2df"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-datasets/aaf76c50-c904-4838-86cc-df66b86d7522",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "ac1ba4a16d44cd779bdb009095d22baa68d6007d6360a22705dc6102ec34c4ef",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "c28e38f3-da94-4de3-835c-ad85abce8030"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-datasets/d39a06c0-6d4b-412f-9b02-64b5c91ed55c",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "7bbd7829b87574d5ada8354de4343fe97fbdbc262ffef4e2f9a7c472c3ed397d",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "ad684540-e1cd-4780-95cd-899c5b9f46e8"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-imports/b51f865c-2055-4d20-b14a-26c8da9b1e50",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "e3b966d73f0262d72d40b2335aa5611cb520574d8b4c8699fda966f1595477bc",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "d2b056f8-64f5-41ee-baa0-88681b0e8b6b"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/measurement-datasets/aaf76c50-c904-4838-86cc-df66b86d7522",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "ac1ba4a16d44cd779bdb009095d22baa68d6007d6360a22705dc6102ec34c4ef",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "302e403e-6b8c-43ac-b784-29d29908b37c"
+      }
+    }
+  ],
+  "logs": [
+    "{\"requestId\":\"2c975c58-ddc1-4579-9eca-a4556c0d5b5e\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations/preview\",\"status\":200,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"cc34933f-a5d1-494c-b845-e1e7811827c8\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"7ec85b63-df6e-408a-bc0b-b62ef0c06fa2\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"785d149a-cf4c-49b5-bfc6-d9c391bcdbd4\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"444736f6-5786-4d3a-84f1-ea9aa0080801\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations/:runId/export\",\"status\":200,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"55cb1bb8-7c2b-4514-b2ae-8db0a5085f7e\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"7c76e667-17b2-4375-a6c8-dd4db3e39d62\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"198c1b89-939d-4acb-937c-68370ccc83b2\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"4d2ecc65-a0fd-4fe6-80a8-260b4e50835c\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"2f2bfe11-4c90-423d-844c-9430f448aa4d\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations/:runId/export\",\"status\":200,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"a8faf247-dcb5-4ba0-80c7-813575c61b3f\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"615e4ec0-5b14-425f-8c90-1de74af75534\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"e1e754b6-9211-4eb6-aa29-c7a584d048c4\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"659652c1-bc2a-4953-8956-af2a53d2b872\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations/:runId/export\",\"status\":409,\"durationMs\":0,\"errorCode\":\"FINGERPRINT_CHANGED\",\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"0dd3f2cb-6fab-4841-a385-0bb344266571\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations/:runId/export\",\"status\":403,\"durationMs\":0,\"errorCode\":\"FORBIDDEN\",\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"84422088-2c20-4789-a071-3e27b5bf5130\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations/preview\",\"status\":200,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"37b2dfb1-e984-40f6-90c7-1c6d8348abb5\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"db7f68e4-4a86-4f39-821e-060c4ec3cbb3\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/tca-evaluations\",\"status\":422,\"durationMs\":0,\"errorCode\":\"VALIDATION_BLOCKED\",\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"d8848b27-9b39-481d-81ef-4740660d5834\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-imports\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"2e7241e2-808a-414e-a436-766ee7607803\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-imports/:importId/validate\",\"status\":200,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"04f273e6-1a48-4b2b-a3f9-7e3796a0c750\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-imports/:importId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"eb4a624d-f47a-43b0-80db-ad27d050b5b3\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-imports/:importId/confirm\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"44e85e3b-cb17-45d3-b438-93c509b0fee6\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-datasets/:revisionId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"d400c6b8-f0a9-4e1c-880f-e8eb8bec4fb8\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-imports/:importId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"3de9ae44-4a9a-421d-92c3-e328bd06f8a6\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-datasets/:revisionId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"306a4b0e-b1a1-4438-8b5e-71cb7e26eb25\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-imports\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"ab3abbde-4794-409d-a57b-95fc9fffd52f\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-imports/:importId/validate\",\"status\":200,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"fa4dcd7f-f862-4d1b-8d74-025f5ca91e07\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-imports/:importId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"e9fd4523-ba33-4eb1-ab54-528dea01f597\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-imports/:importId/confirm\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"536fb875-2263-4796-97f2-a510faf97afe\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-datasets/:revisionId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"8b340034-6958-4a87-b532-d4bcb2eaa2df\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-imports/:importId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"c28e38f3-da94-4de3-835c-ad85abce8030\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-datasets/:revisionId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"ad684540-e1cd-4780-95cd-899c5b9f46e8\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-datasets/:revisionId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"d2b056f8-64f5-41ee-baa0-88681b0e8b6b\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-imports/:importId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"302e403e-6b8c-43ac-b784-29d29908b37c\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/measurement-datasets/:revisionId\",\"status\":200,\"durationMs\":0}"
+  ],
+  "initialRunId": "32afe6ce-6439-4fe3-b7f0-d247749b4792",
+  "bootstrap": {
+    "scenario": {
+      "schemaVersion": 7,
+      "releaseId": "synthetic-release",
+      "pricingCondition": "reserved_1_year",
+      "periods": [
+        {
+          "periodId": "Y1",
+          "employees": "1000"
+        },
+        {
+          "periodId": "Y2",
+          "employees": "2000"
+        }
+      ],
+      "selection": {
+        "chat": "api-basic",
+        "analysis": "gpu-rental",
+        "agent": "api-flagship"
+      },
+      "baselineSelection": {
+        "chat": "api-basic",
+        "analysis": "api-balanced",
+        "agent": "api-flagship"
+      },
+      "workloadSetId": "synthetic-set",
+      "workloads": [
+        {
+          "workloadId": "chat",
+          "requiredTier": "basic",
+          "dataRequirement": "any",
+          "participationRates": {
+            "Y1": "0.5",
+            "Y2": "0.5"
+          }
+        },
+        {
+          "workloadId": "analysis",
+          "requiredTier": "balanced",
+          "dataRequirement": "any",
+          "participationRates": {
+            "Y1": "0.2",
+            "Y2": "0.2"
+          }
+        },
+        {
+          "workloadId": "agent",
+          "requiredTier": "flagship",
+          "dataRequirement": "any",
+          "participationRates": {
+            "Y1": "0.1",
+            "Y2": "0.1"
+          }
+        }
+      ],
+      "tca": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "boundaryRevisionId": "00000000-0000-4000-8000-000000000003",
+        "boundaryHash": "5c48ba8919dd640ede2109352b4796075b50c7a110fd38c7105ec6d880fc7d04",
+        "ledgerRevisionId": "00000000-0000-4000-8000-000000000004",
+        "ledgerHash": "351f7f7c3aff557d0853855e459244419bdd8e59c16e6547a84ba49f08f48af0",
+        "policyVersion": "tca-recognition/1",
+        "outcomeDefinitionRevisionId": null,
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "SYNTHETIC_PLANNING"
+        }
+      }
+    },
+    "serviceId": "00000000-0000-4000-8000-000000001001",
+    "costLedgerRevisionId": "00000000-0000-4000-8000-000000000004",
+    "valueRevisionIds": [
+      "103b3a52-a8db-4d40-b0bc-1f0ec6b4d218"
+    ],
+    "measurement": {
+      "fields": {
+        "serviceId": "00000000-0000-4000-8000-000000001001",
+        "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+        "measurementKind": "outcome",
+        "sourceRevisionId": "00000000-0000-4000-8000-000000002102",
+        "mappingRevisionId": "05131b31-644c-4a9d-918b-85d06eb002e5",
+        "parserVersion": "enterprise-measurement-json/1",
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-11-01T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "populationId": "cohort-1",
+        "unit": "item",
+        "cohort": {
+          "cohortId": "cohort-1",
+          "basis": "cohort_complete",
+          "closed": true,
+          "observedUntil": "2026-11-01T00:00:00.000Z",
+          "expectedPopulationCount": "1"
+        },
+        "datumBasis": "assumed",
+        "provenance": {
+          "sourceKind": "telemetry",
+          "syntheticDependency": true
+        },
+        "completeness": {
+          "kind": "complete"
+        }
+      },
+      "sourceText": "[{\"kind\":\"outcome\",\"evaluationStage\":\"joint_quality_slo\",\"sourceRecordKey\":\"cross-0\",\"serviceId\":\"00000000-0000-4000-8000-000000001001\",\"definitionRevisionId\":\"00000000-0000-4000-8000-000000001002\",\"populationId\":\"cohort-1\",\"period\":{\"start\":\"2026-10-01T00:00:00.000Z\",\"end\":\"2026-11-01T00:00:00.000Z\",\"timeZone\":\"UTC\"},\"occurredAt\":\"2026-10-31T00:00:00.000Z\",\"outcomeId\":\"cross-0\",\"attemptNo\":1,\"status\":\"accepted\",\"qualityPassed\":true,\"sloPassed\":true,\"jointBasis\":\"direct_joint\",\"acceptedDraft\":false}]",
+      "sourceLocation": "upload:ui-server-synthetic"
+    }
+  },
+  "dataDirectory": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-server\\.data\\ui-server\\f14c26fc-1857-4c78-b4bc-f6ba5fcf8f12"
+}

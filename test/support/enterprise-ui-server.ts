@@ -1,0 +1,296 @@
+import { createServer } from 'node:http'
+import { randomUUID } from 'node:crypto'
+import { writeFile, mkdir } from 'node:fs/promises'
+import next from 'next'
+import { createUiServerFixture, crossContext, crossScope } from './enterprise-ui-server-fixture'
+import { syntheticScenario } from './application'
+import { TcaEvaluations } from '@/application/tca/evaluations'
+import { Observations } from '@/application/enterprise/use-cases/observations'
+import { enterpriseCapabilities } from '@/application/enterprise/capabilities'
+import { DrizzleEnterpriseUnitOfWork } from '@/infrastructure/db/enterprise-unit-of-work'
+import { DrizzleEnterpriseCurrentAccessReader } from '@/infrastructure/db/repositories/enterprise-current-access-reader'
+import { DrizzleIdempotencyStore } from '@/infrastructure/db/repositories/idempotency-store'
+import { parsePlatformConfig } from '@/infrastructure/config/platform-config'
+import { createEnterpriseTcaRoutes } from '@/infrastructure/http/routes/enterprise-tca-api'
+import { createEnterpriseObservationRoutes } from '@/infrastructure/http/routes/enterprise-observations-api'
+import { createEnterpriseInvestmentRoutes } from '@/infrastructure/http/routes/enterprise-investments-api'
+import { createEnterpriseInvestmentComparisonRoutes } from '@/infrastructure/http/routes/enterprise-investment-comparisons-api'
+import { parseTcaScenarioInput } from '@/infrastructure/persistence/tca-scenario-schema'
+import type { RouteHandler } from '@/infrastructure/http/route'
+import type { SyntheticServerBootstrap } from '@/application/enterprise/dtos/synthetic-server'
+import { USER_ID, ORG_ID } from './platform-db'
+async function main() {
+  const fixture = await createUiServerFixture(),
+    cost = await fixture.seedLedger()
+  const unitOfWork = new DrizzleEnterpriseUnitOfWork(fixture.database.db),
+    currentAccess = new DrizzleEnterpriseCurrentAccessReader(fixture.database.db)
+  const parsed = parsePlatformConfig({
+    DATABASE_URL: 'postgresql://postgres@localhost:3188/postgres?sslmode=disable',
+    NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: 'pk_test_fixture',
+    CLERK_SECRET_KEY: 'sk_test_fixture',
+  })
+  if (!parsed.ok) throw new Error('합성 config 오류')
+  const logs: string[] = []
+  const deps = {
+    ...fixture.dependencies,
+    config: parsed.config,
+    requestId: randomUUID,
+    now: () => 0,
+    requestNow: () => crossContext.now,
+    currentActor: { current: async () => crossContext.actor },
+    log: (event: string) => {
+      logs.push(event)
+      if (JSON.parse(event).status >= 500) console.error(event)
+    },
+    unitOfWork,
+    currentAccess,
+    capabilities: enterpriseCapabilities({
+      tca: true,
+      services: true,
+      decisions: true,
+      decision_evaluations: true,
+      resources: true,
+      commercial_contracts: true,
+      portfolios: true,
+      measurements: true,
+      values: true,
+      revenue: true,
+    }),
+    idempotency: {
+      unitOfWork,
+      store: new DrizzleIdempotencyStore(fixture.database.db),
+      hasher: fixture.dependencies.hasher,
+    },
+  }
+  const routes = {
+    ...createEnterpriseTcaRoutes(deps),
+    ...createEnterpriseInvestmentRoutes(deps),
+    ...createEnterpriseInvestmentComparisonRoutes(deps),
+    ...createEnterpriseObservationRoutes({
+      ...deps,
+      unitOfWork: fixture.unitOfWork,
+      idempotency: { ...deps.idempotency, unitOfWork: fixture.unitOfWork },
+    }),
+  }
+  const scenario = parseTcaScenarioInput({
+    ...syntheticScenario(),
+    schemaVersion: 7,
+    tca: {
+      ...crossScope,
+      boundaryRevisionId: cost.boundary.id,
+      boundaryHash: cost.boundary.payloadHash,
+      ledgerRevisionId: cost.ledger.id,
+      ledgerHash: cost.ledger.payloadHash,
+      policyVersion: 'tca-recognition/1',
+      outcomeDefinitionRevisionId: null,
+      outcome: { status: 'unknown', reasonCode: 'SYNTHETIC_PLANNING' },
+    },
+  })
+  const preview = await new TcaEvaluations(deps).preview(crossContext, scenario)
+  const initialTca = await unitOfWork.writeSnapshot((tx) =>
+    new TcaEvaluations(deps).freeze(
+      crossContext,
+      { scenario, previewFingerprint: preview.fingerprint },
+      tx,
+    ),
+  )
+  const value = await new Observations(fixture.dependencies).revise(crossContext, {
+    scope: crossScope,
+    fields: fixture.valueFields(),
+    expectedRevisionId: null,
+    expectedGeneration: 0,
+  })
+  const bootstrap: SyntheticServerBootstrap = {
+    scenario,
+    serviceId: fixture.service.entityId,
+    costLedgerRevisionId: cost.ledger.id,
+    valueRevisionIds: [value.revision.id],
+    measurement: {
+      fields: fixture.measurementFields(),
+      sourceText: fixture.measurementText(),
+      sourceLocation: 'upload:ui-server-synthetic',
+    },
+  }
+  const entries: readonly [string, string, keyof typeof routes, string[]][] = [
+    ['POST', 'tca-evaluations/preview', 'tcaPreview', []],
+    ['POST', 'tca-evaluations', 'tcaFreeze', []],
+    ['GET', 'tca-evaluations/([^/]+)', 'tcaRead', ['runId']],
+    ['POST', 'tca-evaluations/([^/]+)/export', 'tcaExport', ['runId']],
+    ['POST', 'measurement-imports', 'measurementPreview', []],
+    ['GET', 'measurement-imports/([^/]+)', 'measurementRead', ['importId']],
+    ['POST', 'measurement-imports/([^/]+)/validate', 'measurementValidate', ['importId']],
+    ['POST', 'measurement-imports/([^/]+)/confirm', 'measurementConfirm', ['importId']],
+    ['POST', 'measurement-imports/([^/]+)/reject', 'measurementReject', ['importId']],
+    ['GET', 'measurement-datasets/([^/]+)', 'datasetRead', ['revisionId']],
+    ['POST', 'economic-evaluations', 'economicEvaluate', []],
+    ['GET', 'economic-evaluations/([^/]+)', 'economicRead', ['runId']],
+    ['POST', 'resource-pools', 'resourceCreate', []],
+    ['GET', 'resource-pools/([^/]+)', 'resourceRead', ['resourceId']],
+    ['POST', 'resource-pools/([^/]+)/revisions', 'resourceRevise', ['resourceId']],
+    ['POST', 'commercial-contracts', 'contractCreate', []],
+    ['GET', 'commercial-contracts/([^/]+)', 'contractRead', ['contractId']],
+    ['POST', 'commercial-contracts/([^/]+)/revisions', 'contractRevise', ['contractId']],
+    ['POST', 'resource-change-previews', 'resourceChangePreview', []],
+    ['POST', 'contract-transition-previews', 'contractTransitionPreview', []],
+    ['POST', 'investment-cash-flow-previews', 'investmentCashFlowPreview', []],
+  ]
+  const application = next({ dev: true, hostname: '127.0.0.1', port: 3188 })
+  await application.prepare()
+  const handle = application.getRequestHandler()
+  let failure = false
+  const journal: unknown[] = []
+  const stats = async () =>
+    (
+      await fixture.database.client.query(
+        `select (select count(*)::int from tca_evaluations) tca,(select count(*)::int from measurement_imports) imports,(select count(*)::int from measurement_dataset_revisions) datasets,(select count(*)::int from observation_revisions where record_kind='economic_evaluation') economic,(select count(*)::int from audit_events) audit,(select count(*)::int from idempotency_keys where status='completed') completed_keys`,
+      )
+    ).rows[0]
+  const server = createServer(async (req, res) => {
+    try {
+      const url = new URL(req.url!, 'http://127.0.0.1:3188')
+      if (url.pathname === '/__ui-fixture/bootstrap') {
+        res.setHeader('Cache-Control', 'private, no-store')
+        res.setHeader('Content-Type', 'application/json')
+        res.end(JSON.stringify({ ...bootstrap, initialRunId: initialTca.id }))
+        return
+      }
+      if (url.pathname.startsWith('/__ui-fixture/')) {
+        if (req.headers.authorization !== 'Bearer synthetic-session') {
+          res.statusCode = 401
+          res.end()
+          return
+        }
+        if (url.pathname === '/__ui-fixture/stats') {
+          res.setHeader('Content-Type', 'application/json')
+          res.end(
+            JSON.stringify({
+              counts: await stats(),
+              journal,
+              logs,
+              initialRunId: initialTca.id,
+              bootstrap,
+              dataDirectory: fixture.dataDirectory,
+            }),
+          )
+          return
+        }
+        let text = ''
+        for await (const chunk of req) text += String(chunk)
+        const input = JSON.parse(text || '{}')
+        if (url.pathname === '/__ui-fixture/control') {
+          if (input.permissions) await fixture.reviseRights(input.permissions)
+          if (input.state)
+            await fixture.reviseState({ state: input.state, reasonCode: 'UI_SYNTHETIC_STATE' })
+          if (input.role)
+            await fixture.database.client.query(
+              'update memberships set roles=$1::text[] where organization_id=$2 and user_id=$3',
+              [[input.role], ORG_ID, USER_ID],
+            )
+          if (input.memberStatus)
+            await fixture.database.client.query(
+              "update memberships set status=$1,removed_at=case when $1='removed' then now() else null end where organization_id=$2 and user_id=$3",
+              [input.memberStatus, ORG_ID, USER_ID],
+            )
+          if (input.failure !== undefined) failure = input.failure
+          if (input.auditFailure === true)
+            await fixture.database.client.exec(
+              `create function ui_reject_audit() returns trigger language plpgsql as $$ begin raise exception 'synthetic audit failure'; end $$; create trigger ui_reject_audit before insert on audit_events for each row execute function ui_reject_audit()`,
+            )
+          if (input.auditFailure === false)
+            await fixture.database.client.exec(
+              'drop trigger if exists ui_reject_audit on audit_events; drop function if exists ui_reject_audit()',
+            )
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify(await stats()))
+          return
+        }
+        res.statusCode = 404
+        res.end()
+        return
+      }
+      const match = url.pathname.match(/^\/api\/organizations\/([^/]+)\/enterprise\/(.+)$/)
+      if (match) {
+        if (req.headers.authorization !== 'Bearer synthetic-session') {
+          res.statusCode = 401
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ code: 'UNAUTHENTICATED' }))
+          return
+        }
+        const entry = entries.find(
+          ([method, path]) => method === req.method && new RegExp(`^${path}$`).test(match[2]!),
+        )
+        if (!entry) {
+          res.statusCode = 404
+          res.end()
+          return
+        }
+        const found = match[2]!.match(new RegExp(`^${entry[1]}$`))!,
+          params: Record<string, string> = { organizationId: match[1]! }
+        entry[3].forEach((key, index) => (params[key] = found[index + 1]!))
+        let body = ''
+        for await (const chunk of req) body += String(chunk)
+        if (failure) {
+          res.statusCode = 503
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify({ code: 'SYNTHETIC_SERVER_FAILURE', retryable: true }))
+          return
+        }
+        const headers = new Headers()
+        for (const [key, value] of Object.entries(req.headers))
+          if (typeof value === 'string') headers.set(key, value)
+        const request = new Request(url, {
+            method: req.method,
+            headers,
+            ...(body ? { body } : {}),
+          }),
+          response = await (routes[entry[2]] as RouteHandler)(request, {
+            params: Promise.resolve(params),
+          })
+        const responseBody = await response.text()
+        journal.push({
+          method: req.method,
+          path: url.pathname,
+          query: url.search,
+          status: response.status,
+          key: req.headers['idempotency-key'] ?? null,
+          bodyHash: await deps.hasher.sha256Hex(body),
+          responseHash: await deps.hasher.sha256Hex(responseBody),
+          headers: Object.fromEntries(response.headers),
+        })
+        res.statusCode = response.status
+        response.headers.forEach((value, key) => res.setHeader(key, value))
+        res.end(responseBody)
+        return
+      }
+      await handle(req, res)
+    } catch (error) {
+      console.error(error)
+      res.statusCode = 500
+      res.end('SYNTHETIC_FIXTURE_FAILURE')
+    }
+  })
+  server.listen(3188, '127.0.0.1', () =>
+    console.log('UI synthetic HTTP/DB server http://127.0.0.1:3188'),
+  )
+  const close = async () => {
+    await mkdir('output/enterprise-ui-server', { recursive: true })
+    await writeFile(
+      'output/enterprise-ui-server/server-journal.json',
+      JSON.stringify(
+        { journal, counts: await stats(), dataDirectory: fixture.dataDirectory },
+        null,
+        2,
+      ),
+    )
+    server.close()
+    await fixture.close()
+    await application.close()
+    process.exit(0)
+  }
+  process.on('SIGINT', () => void close())
+  process.on('SIGTERM', () => void close())
+}
+void main().catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})

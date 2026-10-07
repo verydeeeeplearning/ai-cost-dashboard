@@ -1,0 +1,66 @@
+{
+  "executionId": "UI-WIN-20261007-server-r3",
+  "baseline": "a6d35e6c039c0c316928844defcf4602f690766d",
+  "commonEconomicRepairCommit": "772b4b444ab93cbd723989c3672880afa5a8f882",
+  "branch": "codex/windows-enterprise-ui-server",
+  "port": 3188,
+  "databaseRoot": ".data/ui-server",
+  "owningTests": {
+    "status": "pass",
+    "files": 21,
+    "tests": 103,
+    "newTests": 12,
+    "preservedUiTests": 91
+  },
+  "demoBrowser": {
+    "status": "pass",
+    "tests": 18,
+    "screens": 11,
+    "viewports": [1920, 2560, 1440, 1536, 390, 320, 768],
+    "zoom": "actualChrome200%"
+  },
+  "serverBrowser": {
+    "status": "fail",
+    "pass": 8,
+    "fail": 1,
+    "skipped": 0,
+    "reason": "TC process replay returns422 VALIDATION_BLOCKED; strictcontract403"
+  },
+  "typecheck": {
+    "status": "pass",
+    "ownedCodeFiles": 20
+  },
+  "eslint": {
+    "status": "pass",
+    "ownedCodeFiles": 20
+  },
+  "format": {
+    "status": "pass",
+    "sourceCodeFiles": 20
+  },
+  "architecture": {
+    "status": "pass",
+    "modules": 1417,
+    "dependencies": 7069,
+    "violations": 0
+  },
+  "directHttpRegression": {
+    "status": "pass",
+    "files": 5,
+    "tests": 20,
+    "scope": "own3clients+existingTC/observationHTTP; before final UI refinements",
+    "legacyFixtureLocation": ".data/evidence-cross in own checkout; no other worker DB modified"
+  },
+  "graft": {
+    "status": "pass",
+    "layer": "wiring graph; deep not requested"
+  },
+  "customerConnection": "unrun_on_hold",
+  "official180LedgerChanged": false,
+  "criterionCounts": {
+    "pass": 12,
+    "fail": 0,
+    "unrun": 168
+  },
+  "fileExportDurableReplay": "unrun_idempotencyExempt"
+}

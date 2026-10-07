@@ -1,0 +1,18 @@
+flow,status,evidence_mode,evidence,remaining
+TC 실제 HTTP·DB 저장·취소·반복 클릭·재방문·CSV와 화면 고정 지문,pass,synthetic_inputs_actual_Chromium_HTTP_production_UoW_PGlite,evidence/browser-results.json; evidence/browser-server.log; evidence/final-server-stats.json,local vertical slice; actual customer/Clerk/production composition unrun
+TC 현재 역할·read 회수 금액 제거와 제한 메타 CSV,pass,synthetic_inputs_actual_Chromium_HTTP_production_UoW_PGlite,evidence/browser-results.json; evidence/browser-server.log; evidence/final-server-stats.json,local vertical slice; actual customer/Clerk/production composition unrun
+TC cached 전체 CSV는 서버 current 역할을 다시 확인하고 지문 불일치는409,pass,synthetic_inputs_actual_Chromium_HTTP_production_UoW_PGlite,evidence/browser-results.json; evidence/browser-server.log; evidence/final-server-stats.json,local vertical slice; actual customer/Clerk/production composition unrun
+TC process 회수 성공 replay의 계약403 확인,fail,synthetic_inputs_actual_Chromium_HTTP_production_UoW_PGlite,evidence/browser-results.json; evidence/browser-server.log; evidence/final-server-stats.json,TC403 contract mismatch
+실적 실제 preview·validate·cancel·confirm·CAS 정정과 과거 개정 보존,pass,synthetic_inputs_actual_Chromium_HTTP_production_UoW_PGlite,evidence/browser-results.json; evidence/browser-server.log; evidence/final-server-stats.json,local vertical slice; actual customer/Clerk/production composition unrun
+Economic1 동일 명령 replay·process 회수403·복원 후 고정 동일 결과,pass,synthetic_inputs_actual_Chromium_HTTP_production_UoW_PGlite,evidence/browser-results.json; evidence/browser-server.log; evidence/final-server-stats.json,local vertical slice; actual customer/Clerk/production composition unrun
+서버503·감사실패 rollback 뒤 같은 키 재시도와 입력 보존,pass,synthetic_inputs_actual_Chromium_HTTP_production_UoW_PGlite,evidence/browser-results.json; evidence/browser-server.log; evidence/final-server-stats.json,local vertical slice; actual customer/Clerk/production composition unrun
+실적 current read403은 화면 결과를 제거하고 복원 후 같은 개정을 다시 읽는다,pass,synthetic_inputs_actual_Chromium_HTTP_production_UoW_PGlite,evidence/browser-results.json; evidence/browser-server.log; evidence/final-server-stats.json,local vertical slice; actual customer/Clerk/production composition unrun
+TC withdrawn 과거 고정 조회와 비회원404,pass,synthetic_inputs_actual_Chromium_HTTP_production_UoW_PGlite,evidence/browser-results.json; evidence/browser-server.log; evidence/final-server-stats.json,local vertical slice; actual customer/Clerk/production composition unrun
+기존11화면 전체 서버 저장 연결,unrun,unrun,contract-blockers.md,공통 projection/composition; 별도synthetic-server 화면으로TC/실적/경제성연결
+S03 service outcome/requirement 활성화,unrun,unrun,contract-blockers.md,770df04공통typed파일선택반영
+S05 운영모델·수요·재투입 actualserver UI,unrun,unrun,contract-blockers.md,f2d561a/bf0cd78최종공통leaf선택반영
+S06/S07/S08/S09 investment actualserver UI,unrun,unrun,contract-blockers.md,공통unknown JSON projection을구체typedDTO로확정
+서버 P01/PDF 보고,unrun,unrun,contract-blockers.md,데모P01 실제브라우저PDF만검증; 서버TC화면/CSV국소일치
+TC engine artifact5ec3cdf,unrun,unrun,contract-blockers.md,공통manifest/hash새version선택반영
+durable file replay,unrun,unrun,contract-blockers.md,export idempotencyExempt; 시험으로확대하지않음
+고객 연결·운영DB·실승인·배포,unrun,unrun,contract-blockers.md,current delivery scope보류

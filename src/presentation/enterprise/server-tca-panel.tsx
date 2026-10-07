@@ -1,0 +1,183 @@
+'use client'
+import { useState } from 'react'
+import type { ResultDocument3, ScenarioInput7 } from '@/application/tca/documents'
+import type { TcaEvaluationView } from '@/application/tca/evaluations'
+import type { ExportedFile } from '@/application/ports/result-exporter'
+import { ScreenAction, ScreenPanel, ScreenNotice, ScreenTable } from './screen-primitives'
+import styles from './screens.module.css'
+import { ScreenDialog } from './screen-dialog'
+export interface ServerTcaActions {
+  readonly preview: (scenario: ScenarioInput7) => Promise<void>
+  readonly invalidatePreview: () => void
+  readonly freeze: (scenario: ScenarioInput7, document: ResultDocument3) => Promise<void>
+  readonly read: (runId: string) => Promise<void>
+  readonly exportCsv: (projection: 'full' | 'restricted') => Promise<void>
+}
+export function ServerTcaPanel({
+  initial,
+  view,
+  file,
+  busy,
+  actions,
+  preview,
+}: {
+  readonly initial: ScenarioInput7
+  readonly view: TcaEvaluationView | null
+  readonly file: ExportedFile | null
+  readonly busy: boolean
+  readonly preview: ResultDocument3 | null
+  readonly actions: ServerTcaActions
+}) {
+  const [label, setLabel] = useState(initial.workloadSetId),
+    [confirm, setConfirm] = useState(false),
+    [runId, setRunId] = useState('')
+  const scenario = { ...initial, workloadSetId: label },
+    current = preview?.scenario.workloadSetId === label
+  const cost = (value: ResultDocument3['result']['total']) =>
+    value.status === 'calculated'
+      ? `${value.value.amount} ${value.value.currency}`
+      : value.status === 'unknown'
+        ? `미산정 · ${value.reasonCode}${value.knownPartial ? ` · 확인 부분 ${value.knownPartial.amount} ${value.knownPartial.currency}` : ''}`
+        : `해당 없음 · ${value.reasonCode}`
+  return (
+    <ScreenPanel title="서버 고정 TC 검토">
+      <ScreenNotice title="합성 입력 · 실제 로컬 HTTP·DB 저장">
+        고정 원장과 근거 개정을 서버에서 확인합니다. 고객 청구·실제 절감액으로 해석하지 않습니다.
+      </ScreenNotice>
+      <label className={styles.form}>
+        TC 검토 이름
+        <input
+          value={label}
+          onChange={(e) => {
+            setLabel(e.target.value)
+            actions.invalidatePreview()
+          }}
+        />
+      </label>
+      <div className={styles.actions}>
+        <ScreenAction
+          unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
+          unavailable={busy || !label.trim()}
+          onClick={() => {
+            actions.invalidatePreview()
+            void actions.preview(scenario).catch(() => {})
+          }}
+        >
+          서버 TC 미리보기
+        </ScreenAction>
+        <ScreenAction
+          unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
+          unavailable={busy || !current}
+          onClick={() => setConfirm(true)}
+        >
+          서버 TC 고정 저장
+        </ScreenAction>
+      </div>
+      {preview && (
+        <p>
+          저장 전 미리보기 · 지문 {preview.fingerprint} · {cost(preview.result.total)} · DB 고정 전
+        </p>
+      )}
+      <ScreenDialog
+        open={confirm}
+        title="서버 TC 고정 저장 확인"
+        onCancel={() => setConfirm(false)}
+      >
+        <p>현재 미리보기와 같은 고정 원장 개정으로 저장합니다.</p>
+        <ScreenAction onClick={() => setConfirm(false)}>고정 취소</ScreenAction>
+        <ScreenAction
+          unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
+          unavailable={busy || !current}
+          onClick={() => {
+            setConfirm(false)
+            if (preview) void actions.freeze(scenario, preview).catch(() => {})
+          }}
+        >
+          고정 저장 확인
+        </ScreenAction>
+      </ScreenDialog>
+      <label className={styles.form}>
+        저장 TC 실행 ID
+        <input value={runId} onChange={(e) => setRunId(e.target.value)} />
+      </label>
+      <ScreenAction
+        unavailable={busy || !runId}
+        onClick={() => void actions.read(runId).catch(() => {})}
+      >
+        서버 TC 실행 조회
+      </ScreenAction>
+      {view && (
+        <section aria-label="서버 고정 TC 결과">
+          <p>
+            서버 실행 {view.runId} · Input7 / Result3 · 고정 지문{' '}
+            <span data-testid="tca-fingerprint">{view.fingerprint}</span>
+          </p>
+          {view.access === 'restricted' || view.document === null ? (
+            <ScreenNotice warning title="현재 접근 제한">
+              금액·원문·근거는 반환되지 않았습니다. {view.restrictionCodes.join(', ')}
+            </ScreenNotice>
+          ) : (
+            <>
+              <p>
+                검토 {view.document.scenario.workloadSetId} · 총비용{' '}
+                {cost(view.document.result.total)}
+              </p>
+              <ScreenTable
+                label="서버 고정 TC 비용 행"
+                headings={['고정 행', '비용', '총비용 포함']}
+              >
+                {view.document.result.rows.map((row) => (
+                  <tr key={row.lineRevisionId}>
+                    <th scope="row">{row.lineRevisionId}</th>
+                    <td>{cost(row.cost)}</td>
+                    <td>{row.includedInTotal ? '포함' : '제외'}</td>
+                  </tr>
+                ))}
+              </ScreenTable>
+              {view.sourceWarnings.map((w) => (
+                <ScreenNotice key={w.sourceRevisionId} warning title={`원천 상태 ${w.state}`}>
+                  고정 근거 {w.sourceRevisionId}. 과거 결과의 현재 read 권한을 확인했습니다.
+                </ScreenNotice>
+              ))}
+            </>
+          )}
+          <div className={styles.actions}>
+            <ScreenAction
+              unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
+              unavailable={busy || view.access !== 'available'}
+              onClick={() => void actions.exportCsv('full').catch(() => {})}
+            >
+              서버 전체 CSV 받기
+            </ScreenAction>
+            <ScreenAction
+              unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
+              unavailable={busy}
+              onClick={() => void actions.exportCsv('restricted').catch(() => {})}
+            >
+              서버 제한 메타 CSV 받기
+            </ScreenAction>
+            <ScreenAction
+              unavailableReason="입력·이전 단계와 현재 처리 상태를 확인해 주세요."
+              unavailable={busy}
+              onClick={() => void actions.read(view.runId).catch(() => {})}
+            >
+              현재 권한으로 TC 다시 조회
+            </ScreenAction>
+          </div>
+        </section>
+      )}
+      {file && (
+        <section aria-label="서버 CSV 확인">
+          <p>{file.fileName} · 서버가 현재 read·보고 이용 권리를 다시 확인한 파일</p>
+          <textarea
+            aria-label="서버 CSV 본문"
+            readOnly
+            value={file.content}
+            rows={8}
+            className={styles.form}
+          />
+        </section>
+      )}
+    </ScreenPanel>
+  )
+}
