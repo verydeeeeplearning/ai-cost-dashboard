@@ -86,6 +86,12 @@ export const AUDIT_ACTION_SPECS = {
     'fingerprint',
     'schemaVersion',
   ]),
+  'enterprise.cost_ledger_revised': spec(
+    'cost_ledger',
+    ['revisionId', 'generation', 'dataMode', 'boundaryRevisionId', 'lineCount'],
+    false,
+    true,
+  ),
   'enterprise.baseline_mapping_revised': spec(
     'baseline_mapping',
     ['baselineId', 'projectId', 'revisionId', 'generation'],
@@ -453,6 +459,11 @@ const ENTERPRISE_AUDIT_DETAILS = {
     resultHash: hash,
     fingerprint: hash,
     schemaVersion: (value: unknown) => value === 3,
+  },
+  'enterprise.cost_ledger_revised': {
+    ...revisionDetails,
+    boundaryRevisionId: uuid,
+    lineCount: count,
   },
   'enterprise.baseline_mapping_revised': {
     baselineId: uuid,

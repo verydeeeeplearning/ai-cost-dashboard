@@ -60,6 +60,10 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
     target: 'tca_evaluation',
     details: ['runId', 'inputHash', 'resultHash', 'fingerprint', 'schemaVersion'],
   },
+  'enterprise.cost_ledger_revised': {
+    target: 'cost_ledger',
+    details: ['revisionId', 'generation', 'dataMode', 'boundaryRevisionId', 'lineCount'],
+  },
   'enterprise.baseline_mapping_revised': {
     target: 'baseline_mapping',
     details: ['baselineId', 'projectId', 'revisionId', 'generation'],
@@ -310,6 +314,7 @@ const revisions: Readonly<Record<string, readonly [boolean, boolean]>> = {
     ].map((action) => [`enterprise.${action}`, [false, true] as const]),
   ),
   'enterprise.measurement.replaced': [true, true],
+  'enterprise.cost_ledger_revised': [false, true],
   'enterprise.baseline_mapping_revised': [false, true],
   'enterprise.decision_case.created': [false, true],
   'enterprise.decision_case.revised': [true, true],

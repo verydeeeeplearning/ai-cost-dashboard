@@ -219,3 +219,7 @@ baseline34f6020 실제HTTP에서 resource/contract/portfolio viewer조회200·ed
 source identity 변경 전a57의49개 원문+독립bundleSHA7985770...를append-only보관하고 finite exact registry로 연결했다. old골든전체JSON과 실제SQL의oldartifact 복원/새쓰기 거부/문서·해시·지문 불변을 검증했다. current95fe 또는archiveda57만 허용하며 미등록조합과 자체일치 archive 위조도 거부한다. [보관 엔진 증거](tca-engine-artifact.md)에 날짜/원가/현재권한/CSV/FX/lineage/Portfolio 및 생산 build 검증을 기록한다. SQL 이행과 운영 DB, 고객 연결은 변경하지 않았다. 전체55/180제품판정은 유지한다.
 
 최종95fe production build 후 동일 서버 경로의 actual Chromium9/9도 PASS(17:41:07.581UTC,39.311초)다. fresh disk PGlite·합성 demo·mock identity에서 TC/Economic 고정 조회·현재권한·CSV·측정 정정·감사 rollback·같은 키 재시도를 검증했다. [23개 원본 byte 증거](performance/server-browser-manifest.json)를 고정했으며 전11화면 서버 연결/Clerk/실고객 판정은 미실행으로 유지한다. 자기3183 서버만 종료했다.
+
+## 2026-10-07 TC 시연 원장 편집·정정 API
+
+기존 정식 원장에 수동 demo 비용의 생성/조회/정정3Next 경로를 연결했다. 서버가 ID·개정·hash·원천 사건을 만들고 manual_assumption/assumed/syntheticDependency:true를 고정한다. 원장·경계·행·head·감사·멱등 완료는 같은 transaction이며 현재 source read/process·조직/모드·CAS·포함 관계·0/unknown을 대사한다. 500만 원 실행 저장 후600만 원 원장 정정에도 기존 실행의 SQL JSONB text/inputHash/resultHash/fingerprint를 보존했다. 편집HTTP9+감사37=46시험, 기존 TC HTTP6/원장9, 전체타입·소유lint·arch1475/7360·static 현재95fe/보관a57 및 생산build는PASS다. [정확 편집 DTO와 검증 범위](tca-ledger-editor.md)를 기록했다. 실제 S04 브라우저 연결·자동 engine/billing 투영·공유 배부·orgFX분류·180전체 수용은 미완성이며 capability·고객 수입·기존 fail-closed guard는 유지한다. SQL과 migration 번호는 추가하지 않았다.

@@ -48,6 +48,40 @@ function revisionInput(action: string, change: Partial<AuditRecordInput> = {}): 
 }
 
 describe('투자·근거 감사 입력 경계', () => {
+  it('원장 첫 개정은 before null을 허용하고 민감한 금액·잘못된 행수·after 누락을 거부한다', async () => {
+    const events: NewAuditEvent[] = []
+    const input: AuditRecordInput = {
+      organizationId: targetId,
+      action: 'enterprise.cost_ledger_revised',
+      targetId,
+      beforeRevisionId: null,
+      afterRevisionId: revisionId,
+      details: {
+        revisionId,
+        generation: 1,
+        dataMode: 'demo',
+        boundaryRevisionId: targetId,
+        lineCount: 0,
+      },
+    }
+    const log = {
+      append: async (event: NewAuditEvent) => {
+        events.push(event)
+      },
+    }
+    await recordAuditEvent(context, input, log)
+    for (const invalid of [
+      { ...input, afterRevisionId: null },
+      { ...input, details: { ...input.details, amount: '5000000' } },
+      { ...input, details: { ...input.details, lineCount: -1 } },
+      { ...input, details: { ...input.details, lineCount: 0.5 } },
+    ])
+      await expect(recordAuditEvent(context, invalid, log)).rejects.toMatchObject({
+        code: 'VALIDATION_FAILED',
+      })
+    expect(events).toHaveLength(1)
+    expect(events[0]).toMatchObject({ beforeRevisionId: null, afterRevisionId: revisionId })
+  })
   it('고정 baseline 분류 개정은 원문 없이 현재 세대와 선택 이전 개정을 감사한다', async () => {
     const events: NewAuditEvent[] = []
     const input: AuditRecordInput = {

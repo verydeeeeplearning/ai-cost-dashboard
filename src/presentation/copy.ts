@@ -46,6 +46,7 @@ export const AUDIT_ACTION_LABELS = {
   'enterprise.observation.revised': '관측 개정',
   'enterprise.observation.evaluated': '관측 경제성 평가',
   'enterprise.tca_evaluated': 'TC 고정 평가 저장',
+  'enterprise.cost_ledger_revised': 'TC 비용 원장 개정',
   'enterprise.baseline_mapping_revised': '고정 예산 분류 개정',
   'enterprise.resource_pool_revised': '공유 자원 개정',
   'enterprise.resource_usage_revised': '자원 사용 개정',
