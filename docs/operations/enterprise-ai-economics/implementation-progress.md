@@ -133,3 +133,11 @@ worker의 실제 diskDB 교차12시험이 통합에서 PASS했습니다. evidenc
 운영 모델·수요 정책·재투입 계획 개정과 재투입 단계 사건의 공통 감사 4개를 등록했습니다. 최초 before:null과 후속 개정을 허용하고 after 개정은 필수입니다. 서비스/개정/event UUID, 양의 generation, demo/customer 및 planned/assignment_confirmed/executed/observed만 허용합니다. 원문·금액·임의 단계는 거부합니다. operations capability와 서버 writer flag는 기본 비활성입니다. 감사 국소5개와 기존 감사42개, typecheck와 변경 lint가 통과했습니다. 운영 실제 저장/실행 증거/API/화면 여정은 별도 leaf 및 통합 검증으로 남습니다.
 
 운영 leaf 계약975afbd를769e030으로 반영했습니다. 별도 공통 Operating UoW는 원천·감사·멱등을 동일 transaction에 결합하고 read Pick에 writer를 노출하지 않습니다. numbered0033과131table snapshot/journal/index를 연결하고 서비스·측정·부모/운영 개정·이전 사건·calculation run 조직의 복합FK와 불변/truncate 보호를 대사했습니다. 계산 run은 실제 운영 실행 증거로 승격하지 않습니다. 공통 저장/감사 rollback/암호화 격리 복원2개와 owning4개가 통과했으며 typecheck/db:check/소유 lint/arch1404modules7008deps도 통과했습니다. 원천과 금액은 합성 fixture이며 실제 실행 reader는 기본null입니다. usecase·HTTP·화면 연결은 후속입니다.
+
+### 2026-10-07 TC HTTP·현재 출력 권리 및 진행표 갱신
+
+TC 입력7의 미리보기·고정 저장·현재 제한 projection 조회·명시 CSV를 같은 계약으로 연결했습니다. 실제 고정 근거의 업무 적용 대상을 사용하며 신규 처리에는 현재 read/process/internal_report와 source 상태를 검사합니다. 과거 조회는 현재 read만 확인하여 process 회수와 철회가 기록을 다시 계산하거나 덮어쓰지 않습니다. 응답 직전 새 snapshot에서 역할·권리를 재확인하고 금액·입력은 전체 자료 권한의 교집합이 없으면 반환하지 않습니다. GET은 원장을 변경하지 않습니다.
+
+CSV는 expectedFingerprint와 full/restricted 선택을 필수로 받습니다. 상세 출력이 제한됐을 때 다른 범위 파일을 조용히 만들지 않습니다. full은 현재 내부 보고 이용권도 확인하고 감사에는 선택한 출력 정책과 fingerprint만 남깁니다. 운영 writer는 기본 비활성이며 신형 TC 저장은 구형 calculation_runs를 사용하지 않습니다. 실제 migrated disk PGlite HTTP6개와 기존 TC10개/DB3개=3파일19시험, typecheck/소유 lint/format/arch1409modules7023deps가 통과했습니다. 자료·actor runtime은 합성 fixture입니다. 파일 멱등 참조 adapter·공개 공유·P01/11화면 서버 대사·독립 PostgreSQL session 경쟁은 남습니다.
+
+[55개 현재 진행표](windows-task-dependencies.csv)는 최초 배정 상태에서 갱신했습니다. verified1은 Windows 기준선 검증이며 implemented27은 국소 소스 구현, in_progress27은 추가 코딩 또는 통합 작업입니다. 각 항목의 남은 API/reader/facade/UI/검증 범위를 별도 열에 기록했습니다. 이 수는 전체 기능 인수 완료 수가 아닙니다. [180개 증거표](integration-criterion-results.csv)는 leaf PASS76/UNRUN104이고 제품 판정은 모두UNRUN입니다. 실제 경로를 확인한 보고·시험 증거와 출처/fixture 경계를 연결하고 설명 문자열을 파일 경로로 취급하지 않습니다. TC/evidence 및 제한 CSV의 server_scope_status는 PARTIAL_PASS이며 해당 국소 범위가 전체 기준을 대신하지 않습니다.

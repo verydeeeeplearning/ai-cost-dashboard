@@ -31,6 +31,7 @@ import { EnterpriseMeasurementParser } from '@/infrastructure/enterprise/measure
 import { EnterpriseRevenueParser } from '@/infrastructure/enterprise/revenue-parser'
 import { recordEnterpriseObservationAudit } from '@/infrastructure/enterprise/observation-audit-recorder'
 import type { EnterpriseObservationUnitOfWork } from '@/application/enterprise/ports/observation-unit-of-work'
+import { createEnterpriseTcaRoutes } from './enterprise-tca-api'
 
 export function enterpriseDependencies() {
   const container = getServerContainer()
@@ -95,6 +96,15 @@ export function enterpriseObservationDependencies() {
   }
 }
 let observationRoutes: ReturnType<typeof createEnterpriseObservationRoutes> | null = null
+let tcaRoutes: ReturnType<typeof createEnterpriseTcaRoutes> | null = null
+export function enterpriseTcaRoute(
+  id: keyof ReturnType<typeof createEnterpriseTcaRoutes>,
+): RouteHandler {
+  return (request, context) => {
+    tcaRoutes ??= createEnterpriseTcaRoutes(enterpriseDependencies())
+    return tcaRoutes[id](request, context)
+  }
+}
 export function enterpriseObservationRoute(
   id: keyof ReturnType<typeof createEnterpriseObservationRoutes>,
 ): RouteHandler {

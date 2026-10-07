@@ -1,0 +1,351 @@
+import type { Hasher } from '@/application/ports/hasher'
+import type { IdGenerator } from '@/application/ports/id-generator'
+import type { RequestContext } from '@/application/platform/request-context'
+import { PlatformError } from '@/application/platform/platform-errors'
+import { recordAuditEvent } from '@/application/platform/audit-recorder'
+import {
+  assertEnterpriseWriterEnabled,
+  type EnterpriseCapabilities,
+} from '@/application/enterprise/capabilities'
+import type { EnterpriseDataReference } from '@/application/enterprise/access'
+import type {
+  EnterpriseReadPorts,
+  EnterpriseTransactionalPorts,
+  EnterpriseUnitOfWork,
+} from '@/application/enterprise/ports/enterprise-unit-of-work'
+import type { EnterpriseCurrentReadAccessReader } from '@/application/enterprise/ports/current-access-reader'
+import type { EnterpriseScope } from '@/domain/enterprise/context'
+import { decideEnterpriseSourceUse } from '@/domain/enterprise/source-rights'
+import type { ResultDocument3, ScenarioInput7 } from './documents'
+import type { TcaEvaluationRecord } from './ports/tca-evaluation-repository'
+import { evaluateTca } from './evaluate-tca'
+import { enterpriseDataKindForSource, requireTcaEvidenceAccess } from './evidence-access'
+
+export const TCA_PROJECTION_POLICY = 'enterprise-tca-1'
+export interface TcaEvaluationView extends EnterpriseScope {
+  readonly runId: string
+  readonly createdAt: string
+  readonly fingerprint: string
+  readonly schemaVersion: 3
+  readonly projectionPolicyVersion: typeof TCA_PROJECTION_POLICY
+  readonly access: 'available' | 'restricted'
+  readonly restrictionCodes: readonly string[]
+  readonly document: ResultDocument3 | null
+  readonly sourceWarnings: readonly { readonly sourceRevisionId: string; readonly state: string }[]
+}
+export interface TcaEvaluationDependencies {
+  readonly unitOfWork: EnterpriseUnitOfWork
+  readonly hasher: Hasher
+  readonly ids: IdGenerator
+  readonly capabilities: EnterpriseCapabilities
+  readonly currentAccess: EnterpriseCurrentReadAccessReader
+}
+const restricted = (error: unknown): error is PlatformError =>
+  error instanceof PlatformError && ['FORBIDDEN', 'EVIDENCE_ACCESS_REVOKED'].includes(error.code)
+
+/** 고정 원장은 재계산에 사용하고 현재 역할·이용권은 신규 처리와 응답 시점에 확인한다. */
+export class TcaEvaluations {
+  constructor(private readonly dependencies: TcaEvaluationDependencies) {}
+  private request(
+    context: RequestContext,
+    scope: EnterpriseScope,
+    action: 'enterprise.read' | 'enterprise.write',
+    references: readonly EnterpriseDataReference[] = [],
+  ) {
+    return { actor: context.actor, organizationId: scope.organizationId, action, references }
+  }
+  private async fixed(
+    tx: EnterpriseReadPorts,
+    context: RequestContext,
+    scenario: ScenarioInput7,
+    purpose: 'read' | 'process',
+  ) {
+    const scope = scenario.tca
+    const boundary = await tx.costLedgers.getBoundaryRevision(scope, scope.boundaryRevisionId)
+    const ledger = await tx.costLedgers.getLedgerRevision(scope, scope.ledgerRevisionId)
+    if (boundary === null || ledger === null) throw new PlatformError('NOT_FOUND')
+    const definition =
+      scope.outcomeDefinitionRevisionId === null
+        ? null
+        : await tx.measurements.getOutcomeDefinition(scope, scope.outcomeDefinitionRevisionId)
+    const evidenceBindings = await requireTcaEvidenceAccess(
+      tx,
+      context,
+      boundary,
+      ledger.lines,
+      purpose,
+    )
+    const references: EnterpriseDataReference[] = []
+    for (const line of ledger.lines)
+      if (line.origin === 'organization_record')
+        references.push({
+          kind: 'organization',
+          organizationId: scope.organizationId,
+          dataKind: enterpriseDataKindForSource(line.provenance.sourceKind),
+        })
+    for (const fixed of evidenceBindings)
+      if (fixed.binding.source.context.scope === 'organization')
+        references.push({
+          kind: 'organization',
+          organizationId: scope.organizationId,
+          dataKind: enterpriseDataKindForSource(fixed.binding.source.sourceKind),
+        })
+    if (definition !== null)
+      references.push({
+        kind: 'organization',
+        organizationId: scope.organizationId,
+        dataKind: 'measurement',
+      })
+    await tx.currentAccess.requireReadAccess(
+      this.request(context, scope, 'enterprise.read', references),
+    )
+    return { boundary, ledger, definition, evidenceBindings, references }
+  }
+  async authorizeReplay(
+    context: RequestContext,
+    scenario: ScenarioInput7,
+    tx: EnterpriseTransactionalPorts,
+  ) {
+    assertEnterpriseWriterEnabled(this.dependencies.capabilities, 'tca')
+    await tx.currentAccess.requireWriteAccess(
+      this.request(context, scenario.tca, 'enterprise.write'),
+    )
+    const fixed = await this.fixed(tx, context, scenario, 'process')
+    return tx.currentAccess.requireWriteAccess(
+      this.request(context, scenario.tca, 'enterprise.write', fixed.references),
+    )
+  }
+  async preview(context: RequestContext, scenario: ScenarioInput7) {
+    const document = await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+      await tx.currentAccess.requireReadAccess(
+        this.request(context, scenario.tca, 'enterprise.read'),
+      )
+      const fixed = await this.fixed(tx, context, scenario, 'process')
+      return evaluateTca({ input: scenario, ...fixed }, this.dependencies.hasher)
+    })
+    await this.dependencies.currentAccess.requireReadAccess(
+      this.request(context, scenario.tca, 'enterprise.read'),
+    )
+    await this.dependencies.unitOfWork.readSnapshot((tx) =>
+      this.fixed(tx, context, scenario, 'process'),
+    )
+    return document
+  }
+  async freeze(
+    context: RequestContext,
+    input: { readonly scenario: ScenarioInput7; readonly previewFingerprint: string },
+    tx: EnterpriseTransactionalPorts,
+  ): Promise<TcaEvaluationRecord> {
+    const actor = await this.authorizeReplay(context, input.scenario, tx)
+    const fixed = await this.fixed(tx, context, input.scenario, 'process')
+    const document = await evaluateTca(
+      { input: input.scenario, ...fixed },
+      this.dependencies.hasher,
+    )
+    if (document.fingerprint !== input.previewFingerprint) throw new PlatformError('STALE_REVISION')
+    const existing = await tx.tcaEvaluations.findByInputHash(input.scenario.tca, document.inputHash)
+    if (existing !== null) return existing
+    const record: TcaEvaluationRecord = {
+      organizationId: input.scenario.tca.organizationId,
+      dataMode: input.scenario.tca.dataMode,
+      id: this.dependencies.ids.next(),
+      createdBy: actor.userId,
+      createdAt: context.now.toISOString(),
+      document,
+    }
+    await tx.tcaEvaluations.insert(record)
+    try {
+      await recordAuditEvent(
+        { ...context, actor },
+        {
+          organizationId: record.organizationId,
+          action: 'enterprise.tca_evaluated',
+          targetId: record.id,
+          details: {
+            runId: record.id,
+            inputHash: document.inputHash,
+            resultHash: document.resultHash,
+            fingerprint: document.fingerprint,
+            schemaVersion: 3,
+          },
+        },
+        tx.audit,
+      )
+    } catch {
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    }
+    return record
+  }
+  private async project(
+    tx: EnterpriseReadPorts,
+    context: RequestContext,
+    record: TcaEvaluationRecord,
+  ): Promise<TcaEvaluationView> {
+    await tx.currentAccess.requireReadAccess(this.request(context, record, 'enterprise.read'))
+    const metadata = {
+      organizationId: record.organizationId,
+      dataMode: record.dataMode,
+      runId: record.id,
+      createdAt: record.createdAt,
+      fingerprint: record.document.fingerprint,
+      schemaVersion: 3 as const,
+      projectionPolicyVersion: TCA_PROJECTION_POLICY as typeof TCA_PROJECTION_POLICY,
+    }
+    try {
+      const fixed = await this.fixed(tx, context, record.document.scenario, 'read')
+      const sourceWarnings: { sourceRevisionId: string; state: string }[] = []
+      for (const evidence of fixed.evidenceBindings) {
+        const source = evidence.binding.source
+        const control = await tx.evidence.getSourceControl(source.context, source.id)
+        if (
+          control &&
+          control.state !== 'available' &&
+          !sourceWarnings.some((w) => w.sourceRevisionId === source.id)
+        )
+          sourceWarnings.push({ sourceRevisionId: source.id, state: control.state })
+      }
+      return {
+        ...metadata,
+        access: 'available',
+        restrictionCodes: [],
+        document: record.document,
+        sourceWarnings,
+      }
+    } catch (error) {
+      if (!restricted(error)) throw error
+      return {
+        ...metadata,
+        access: 'restricted',
+        restrictionCodes: [error.code],
+        document: null,
+        sourceWarnings: [],
+      }
+    }
+  }
+  async read(
+    context: RequestContext,
+    scope: EnterpriseScope,
+    runId: string,
+  ): Promise<TcaEvaluationView> {
+    const record = await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+      await tx.currentAccess.requireReadAccess(this.request(context, scope, 'enterprise.read'))
+      const value = await tx.tcaEvaluations.getById(scope, runId)
+      if (value === null) throw new PlatformError('NOT_FOUND')
+      return value
+    })
+    await this.dependencies.currentAccess.requireReadAccess(
+      this.request(context, scope, 'enterprise.read'),
+    )
+    return this.dependencies.unitOfWork.readSnapshot((tx) => this.project(tx, context, record))
+  }
+  async exportCsv(
+    context: RequestContext,
+    scope: EnterpriseScope,
+    input: {
+      readonly runId: string
+      readonly expectedFingerprint: string
+      readonly projection: 'full' | 'restricted'
+    },
+  ) {
+    const view = await this.read(context, scope, input.runId)
+    if (view.fingerprint !== input.expectedFingerprint)
+      throw new PlatformError('FINGERPRINT_CHANGED')
+    if (input.projection === 'full' && view.access !== 'available')
+      throw new PlatformError('FORBIDDEN')
+    await this.dependencies.unitOfWork.writeSnapshot(async (tx) => {
+      const actor = await tx.currentAccess.requireWriteAccess(
+        this.request(context, scope, 'enterprise.read'),
+      )
+      const record = await tx.tcaEvaluations.getById(scope, input.runId)
+      if (!record) throw new PlatformError('NOT_FOUND')
+      const fresh = await this.project(tx, context, record)
+      if (input.projection === 'full' && fresh.access !== 'available')
+        throw new PlatformError('FORBIDDEN')
+      if (input.projection === 'full') await this.requireReportRights(tx, context, record)
+      await recordAuditEvent(
+        { ...context, actor },
+        {
+          organizationId: scope.organizationId,
+          action: 'enterprise.evaluation_exported',
+          targetId: input.runId,
+          details: {
+            runId: input.runId,
+            format: 'csv',
+            projectionPolicyVersion: `${TCA_PROJECTION_POLICY}-${input.projection}`,
+            fingerprint: view.fingerprint,
+          },
+        },
+        tx.audit,
+      )
+    })
+    const fresh = await this.read(context, scope, input.runId)
+    if (input.projection === 'full' && fresh.access !== 'available')
+      throw new PlatformError('FORBIDDEN')
+    if (input.projection === 'full')
+      await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+        const record = await tx.tcaEvaluations.getById(scope, input.runId)
+        if (!record) throw new PlatformError('NOT_FOUND')
+        await this.requireReportRights(tx, context, record)
+      })
+    const cell = (value: string) =>
+      '"' + (/^[=+\-@\t\r]/.test(value) ? "'" + value : value).replaceAll('"', '""') + '"'
+    const rows: string[][] = [
+      [
+        'runId',
+        'fingerprint',
+        'projectionPolicyVersion',
+        'projection',
+        'dataMode',
+        'syntheticDependency',
+        'lineRevisionId',
+        'status',
+        'amount',
+        'currency',
+        'reasonCode',
+      ],
+    ]
+    const prefix = [
+      fresh.runId,
+      fresh.fingerprint,
+      `${fresh.projectionPolicyVersion}-${input.projection}`,
+      input.projection,
+      fresh.dataMode,
+    ]
+    if (input.projection === 'restricted')
+      rows.push([...prefix, '', '', 'restricted', '', '', 'ACCESS_RESTRICTED'])
+    else
+      for (const row of fresh.document!.result.rows)
+        rows.push([
+          ...prefix,
+          String(fresh.document!.result.syntheticDependency),
+          row.lineRevisionId,
+          row.cost.status,
+          row.cost.status === 'calculated' ? row.cost.value.amount : '',
+          row.cost.status === 'calculated' ? row.cost.value.currency : '',
+          row.cost.status === 'calculated' ? '' : row.cost.reasonCode,
+        ])
+    return {
+      filename: `tca-${fresh.runId}.csv`,
+      content: '\uFEFF' + rows.map((row) => row.map(cell).join(',')).join('\r\n') + '\r\n',
+    }
+  }
+  private async requireReportRights(
+    tx: EnterpriseReadPorts,
+    context: RequestContext,
+    record: TcaEvaluationRecord,
+  ) {
+    const fixed = await this.fixed(tx, context, record.document.scenario, 'read')
+    for (const entry of fixed.evidenceBindings) {
+      const source = entry.binding.source
+      const control = await tx.evidence.getSourceControl(source.context, source.id)
+      const rights = control?.currentRightsRevisionId
+        ? await tx.evidence.getRightsRevision(source.context, control.currentRightsRevisionId)
+        : null
+      if (
+        !rights ||
+        !decideEnterpriseSourceUse(rights, 'internal_report', context.now.toISOString()).allowed
+      )
+        throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+    }
+  }
+}
