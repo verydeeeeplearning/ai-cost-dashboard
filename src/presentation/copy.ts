@@ -40,6 +40,7 @@ export const AUDIT_ACTION_LABELS = {
   'enterprise.portfolio_budget_reserved': '투자 예산 예약',
   'enterprise.portfolio_budget_released': '투자 예산 예약 해제',
   'enterprise.evidence.source_created': '근거 출처 등록',
+  'enterprise.evidence.recorded': '근거 고정 저장',
   'enterprise.evidence.source_revised': '근거 출처 개정',
   'enterprise.evidence.state_changed': '근거 상태 변경',
   'enterprise.evidence.rights_reviewed': '근거 이용 권리 확인',

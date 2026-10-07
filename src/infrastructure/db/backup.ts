@@ -17,6 +17,7 @@ import { DrizzleDecisionCaseRepository } from './repositories/decision-case-repo
 import { DrizzleEnterpriseEvaluationRepository } from './repositories/enterprise-evaluation-repository'
 import { DrizzleEnterpriseMeasurementRepository } from './repositories/enterprise-measurement-repository'
 import { DrizzleCostLedgerRepository } from './repositories/tca-ledger-repository'
+import { DrizzleEnterpriseInvestmentPlanRepository } from './repositories/enterprise-investment-plan-repository'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 
 const MAGIC = Buffer.from('ACDBBACK1')
@@ -257,6 +258,7 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
   const evaluations = new DrizzleEnterpriseEvaluationRepository(db)
   const measurements = new DrizzleEnterpriseMeasurementRepository(db)
   const costLedgers = new DrizzleCostLedgerRepository(db)
+  const investmentPlans = new DrizzleEnterpriseInvestmentPlanRepository(db)
   const readers: readonly [string, (scope: EnterpriseScope, id: string) => Promise<unknown>][] = [
     ['business_service_revisions', (scope, id) => services.getRevision(scope, id)],
     [
@@ -277,6 +279,14 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
     ['tca_boundary_revisions', (scope, id) => costLedgers.getBoundaryRevision(scope, id)],
     ['tca_cost_line_revisions', (scope, id) => costLedgers.getCostLineRevision(scope, id)],
     ['tca_ledger_revisions', (scope, id) => costLedgers.getLedgerRevision(scope, id)],
+    [
+      'enterprise_capital_plan_revisions',
+      (scope, id) => investmentPlans.getCapitalRevision(scope, id),
+    ],
+    [
+      'enterprise_contract_consumption_revisions',
+      (scope, id) => investmentPlans.getConsumptionRevision(scope, id),
+    ],
   ]
   for (const [table, read] of readers) {
     if (!snapshot.tables.some((item) => item.schema === 'public' && item.name === table)) continue

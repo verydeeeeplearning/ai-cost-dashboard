@@ -130,3 +130,10 @@ export {
   enterpriseEvidenceRevisions,
   enterpriseApplicabilityRevisions,
 } from './enterprise-evidence'
+export {
+  enterpriseCapitalPlans,
+  enterpriseContractConsumptions,
+  enterpriseCapitalPlanRevisions,
+  enterpriseContractConsumptionRevisions,
+  enterpriseContractConsumptionEventClaims,
+} from './enterprise-investment-plans'

@@ -60,6 +60,10 @@ NPV는 BigInt 유리수와 결정적인 구간 계산으로 산출합니다. 기
 
 ### 2026-10-07 Windows 격리 기준선과 공통 계약
 
+소비·자본 워커의 leaf checkpoint `0918b18`을 통합했습니다. `investmentPlans`의 네 조회와 쓰기 포트를 공통 snapshot에 연결하고, 복원 reader에도 소비·자본 고정 개정을 추가했습니다. 신규 `0029_enterprise_investment_plans.sql`은 로컬 추가 이행이며 원본 DB에 적용하지 않았습니다. 원장 identity·같은 계약/조직/자료 모드의 복합 FK, 불변 사건 claim과 head trigger를 유지했습니다. fixture의 다중 SQL 문장은 Drizzle statement-breakpoint로 분리한 뒤 새 PGlite DB에 적용하고 공통 UoW 5개 시험을 통과했습니다. `enterprise.evidence.recorded` 감사도 동일한 제한 계약으로 등록했습니다.
+
+HTTP 4xx 뒤 일부 업무 행이 남을 수 있다는 워커의 초기 우려는 `executeIdempotently`의 기존 `RejectedResponse` guard를 확인한 뒤 철회했습니다. 이 guard는 업무 transaction을 되돌린 뒤 4xx 멱등 응답만 별도 저장합니다. 이 확인을 새 결함 수정으로 기록하지 않으며 저장소 422 반례를 워커가 추가 검증합니다.
+
 Windows 원본 HEAD `0e69175216f334994b85529536b16b333a681824`과 사용자 미커밋 파일을 격리 복제본의 `8fdb09c38ae216f3b85b9940222d51fd349cbd36`에 보존했습니다. 원본 HEAD·dirty 목록은 작업 전후 동일합니다. 55개 작업의 정확한 의존성과 네 워커의 소유권·별도 worktree·포트는 [Windows 병렬 실행](windows-parallel-execution.md), [작업 의존성](windows-task-dependencies.csv), [기준선](windows-execution-baseline.json)에 기록했습니다. 환경파일·운영 데이터·기존 빌드 디렉터리는 복사하지 않았습니다.
 
 공통 전사 UoW에 자원·배부·구매 계약·투자 조합·예산 연결·근거 포트를 연결했습니다. 읽기 snapshot은 명시적인 조회 메서드만 노출하고 쓰기 snapshot은 같은 transaction에서 감사·멱등과 업무 개정을 처리합니다. 자원·조합·근거를 저장한 뒤 실패하면 모두 되돌아가며, 성공하면 같은 조직·자료 모드로 함께 저장되는 PGlite 검증을 통과했습니다. 독립 PostgreSQL 연결의 경쟁 검증과 운영 저장 활성화 완료를 뜻하지 않습니다.

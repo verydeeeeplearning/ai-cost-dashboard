@@ -4,9 +4,14 @@ import type { CommercialContractRepository } from './commercial-contract-reposit
 import type { PortfolioRepository } from './portfolio-repository'
 import type { PortfolioBudgetLinkRepository } from './portfolio-budget-link-repository'
 import type { ProjectBaselineMappingRepository } from './project-baseline-mapping-repository'
+import type { InvestmentPlanRepository } from './investment-plan-repository'
 
 /** 읽기는 변경·행 잠금을 노출하지 않고 고정된 조직·자료 범위를 받는다. */
 export interface EnterpriseInvestmentReadPorts {
+  readonly investmentPlans: Pick<
+    InvestmentPlanRepository,
+    'getCapitalPlan' | 'getConsumption' | 'getCapitalRevision' | 'getConsumptionRevision'
+  >
   readonly resources: Pick<
     ResourcePoolRepository,
     'getById' | 'getRevision' | 'getUsageRevision' | 'getUsageSource' | 'getContractRevision'
@@ -31,6 +36,7 @@ export interface EnterpriseInvestmentReadPorts {
 }
 
 export interface EnterpriseInvestmentWritePorts {
+  readonly investmentPlans: InvestmentPlanRepository
   readonly resources: ResourcePoolRepository
   readonly allocations: ResourceAllocationRepository
   readonly commercialContracts: CommercialContractRepository

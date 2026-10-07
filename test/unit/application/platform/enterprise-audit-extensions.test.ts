@@ -12,6 +12,7 @@ const context: RequestContext = {
 }
 const evidence = [
   'source_created',
+  'recorded',
   'source_revised',
   'state_changed',
   'rights_reviewed',

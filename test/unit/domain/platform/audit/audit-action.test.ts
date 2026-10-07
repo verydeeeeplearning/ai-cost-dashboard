@@ -26,6 +26,7 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
   ...Object.fromEntries(
     [
       'source_created',
+      'recorded',
       'source_revised',
       'state_changed',
       'rights_reviewed',
@@ -245,6 +246,7 @@ const revisions: Readonly<Record<string, readonly [boolean, boolean]>> = {
   ...Object.fromEntries(
     [
       'source_created',
+      'recorded',
       'source_revised',
       'state_changed',
       'rights_reviewed',

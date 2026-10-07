@@ -21,6 +21,7 @@ import { DrizzleEnterprisePortfolioRepository } from './repositories/enterprise-
 import { DrizzleEnterpriseBudgetLinkRepository } from './repositories/enterprise-budget-link-repository'
 import { DrizzleEnterpriseEvidenceRepository } from './repositories/enterprise-evidence-repository'
 import { DrizzleEnterpriseEvidenceAccessReader } from './repositories/enterprise-evidence-access-reader'
+import { DrizzleEnterpriseInvestmentPlanRepository } from './repositories/enterprise-investment-plan-repository'
 
 /** 평가 입력·결과·감사·멱등 완료를 같은 쓰기 snapshot에서 처리한다. */
 export class DrizzleEnterpriseUnitOfWork implements EnterpriseUnitOfWork {
@@ -37,11 +38,22 @@ export class DrizzleEnterpriseUnitOfWork implements EnterpriseUnitOfWork {
       const measurements = new DrizzleEnterpriseMeasurementRepository(db)
       const costLedgers = new DrizzleCostLedgerRepository(db)
       const resources = new DrizzleEnterpriseResourceRepository(db)
-      const commercialContracts = new DrizzleEnterpriseCommercialContractRepository(db)
       const portfolios = new DrizzleEnterprisePortfolioRepository(db)
       const evidence = new DrizzleEnterpriseEvidenceRepository(db)
+      const commercialContracts = new DrizzleEnterpriseCommercialContractRepository(
+        db,
+        false,
+        evidence,
+      )
+      const investmentPlans = new DrizzleEnterpriseInvestmentPlanRepository(db, false, evidence)
       const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, false, evidence)
       return work({
+        investmentPlans: {
+          getCapitalPlan: investmentPlans.getCapitalPlan.bind(investmentPlans),
+          getConsumption: investmentPlans.getConsumption.bind(investmentPlans),
+          getCapitalRevision: investmentPlans.getCapitalRevision.bind(investmentPlans),
+          getConsumptionRevision: investmentPlans.getConsumptionRevision.bind(investmentPlans),
+        },
         resources: {
           getById: resources.getById.bind(resources),
           getRevision: resources.getRevision.bind(resources),
@@ -131,9 +143,10 @@ export class DrizzleEnterpriseUnitOfWork implements EnterpriseUnitOfWork {
       const evidence = new DrizzleEnterpriseEvidenceRepository(db, true)
       const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, true, evidence)
       return work({
+        investmentPlans: new DrizzleEnterpriseInvestmentPlanRepository(db, true, evidence),
         resources,
         allocations: resources,
-        commercialContracts: new DrizzleEnterpriseCommercialContractRepository(db, true),
+        commercialContracts: new DrizzleEnterpriseCommercialContractRepository(db, true, evidence),
         portfolios: new DrizzleEnterprisePortfolioRepository(db, true),
         budgetLinks,
         baselineMappings: budgetLinks,

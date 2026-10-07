@@ -34,6 +34,7 @@ describe('전사 투자·근거의 공통 snapshot 연결', () => {
         'portfolios',
         'budgetLinks',
         'baselineMappings',
+        'investmentPlans',
         'evidence',
       ]) {
         expect(tx).toHaveProperty(key)
@@ -47,6 +48,8 @@ describe('전사 투자·근거의 공통 snapshot 연결', () => {
       expect('evidenceAccess' in tx).toBe(false)
       expect(await tx.resources.getById(scope, randomUUID())).toBeNull()
       expect(await tx.portfolios.getById(scope, randomUUID())).toBeNull()
+      expect(await tx.investmentPlans.getCapitalPlan(scope, randomUUID())).toBeNull()
+      expect(await tx.investmentPlans.getConsumption(scope, randomUUID())).toBeNull()
       expect(await tx.evidence.getSource(evidenceContext, evidenceIdentity.id)).toBeNull()
     })
   })
