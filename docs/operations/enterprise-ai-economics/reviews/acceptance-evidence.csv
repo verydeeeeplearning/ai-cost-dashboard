@@ -1,0 +1,26 @@
+task_or_criterion,check,status,mode,evidence,test_or_dependency
+E05-6,scope_filter,PASS,actual,"org/mode/period/target/status/literal search, altered cursor filter422",HTTP 기간·scope·SQL문자열·cursor 회귀
+E05-6,cursor_stable_seek,PASS,actual+test_key,동일 시각 실행 key C 정렬; scope/mode/actor/filter/sort/만료/서명/unknown field 거부,HTTP stable key·filter·서명변조 시험; unit HMAC
+E05-6,derived_read_states,PASS,actual,fixed/current head와 선택·보류·검증요청·revision_changed·draft/restricted를 파생,HTTP it.each selected/deferred/validation_requested 및 head/권한 회귀
+E05-6,get_write_zero,PASS,actual,readonly repeatable-read; 저장 평가·결정·승인·예산·신호·감사·idempotency 동일; mutation SQL0,HTTP 고정 문서 GET 전후 snapshot·query log
+E05-6,portfolio1_decision1_fixed,PASS,actual+synthetic_business,stored ID/native fingerprint/inputHash/resultHash/engine refs/doc 동일,HTTP 첫 고정 보고·strict metadata 반례
+E05-6,tc3_economic1_fixed,PASS,actual+synthetic_business,actual typed ledger/evidence/measurement/value/evaluator 저장과 read; Economic1 payload hash 기준 명시,HTTP TC3/Economic1 고정 실행·hash
+E05-6,latest_head_not_replacement,PASS,actual,새 portfolio revision 뒤 옛 doc/fingerprint 보존 및 revision_changed,HTTP 새 portfolio head 회귀
+E05-6,current_db_role,PASS,actual,stale admin actor보다 현재 viewer 역할을 우선하고 원문·숫자·비율·순위 제거,HTTP 현재 DB 회수·응답 전 snapshot hook
+E05-6,current_source_rights,PASS,actual,read/internal_report/state 권리 회수는 full403; permitted/restricted는 문서 제거,HTTP 원천 read/report/state 회수 및 TC3/Economic1
+E05-6,historical_process_scope,PASS,actual,process만 거부하면 과거 read/internal_report 결과 보존,HTTP 신규 process 소급 금지
+E05-6,inverse_derivation_mask,PASS,actual,document·total·difference·rank·ratio·cost·value·constraints·source_details 전부 mask; canary913725 없음,HTTP viewer 및 원천 회수 JSON/CSV
+E05-6,restricted_name_search,PASS,actual,계약 이름 mask와 허용 projection 이후 검색으로 존재 추정 차단,HTTP 역할 제한 계약 이름·검색
+E05-6,fingerprint_contract,PASS,actual,missing422/mismatch409/cross org-mode-kind404; raw original fingerprint 별도 projectionHash,HTTP fingerprint·범위·strict output 대사
+E05-6,csv_safe_fixed,PASS,actual,explicit full/restricted; BOM/quote/CRLF; =+@- 및 공백/control prefix; normal0 보존,HTTP CSV와 unit 8셀 시험
+E05-6,private_response,PASS,actual,"private,no-store/nosniff; 고정 UUID filename; print CSP/HTML escaping",HTTP JSON/CSV/print response
+E05-6,return_position_contract,PASS,actual,same org/mode/period/selection/filter/path; external/other-org/.. 경로422,HTTP 반환 위치·기간 검증
+E05-6,resource_contract_list,PASS,actual+synthetic_business,current typed resource/contract head 조회; 합성 계약 capture/rights/applicability graph 저장,HTTP 자원·계약 목록
+E05-6,synthetic_boundary,PASS,actual+synthetic_business,customer-mode fixture도 합성 의존 표시; legacy public synthetic 선언은 실제 capture로 승격하지 않음,HTTP customer mode와 declared synthetic 계약
+E05-6,pdf_rejection_boundary,PASS,actual_rights+mock_renderer_clock,adapter없음/HTMLbytes 거부; renderer 중 role 회수·source expiry에 bytes 미반환,HTTP PDF 반례; 실제 PDF bytes 완료는 아님
+E05-6,authorized_budget_linked_read_positive,UNRUN,not_run,읽기 derivation 구현; 이 worker의 실제 승인·budget_linked 양성 조합은 미실행,통합 수용 회귀 필요; 기존 승인/예산 시험 결과로 확대하지 않음
+E05-6,production_composition_next_hmac,UNRUN,not_run,same tx facade/Pick 계약과4handlers 제공; 실제 server/container/Next/HMAC key 주입은 통합 소유,common-contract-proposal.md
+E05-6,real_pdf_artifact,UNRUN,not_run,render port만 제공; 실제 PDF renderer/bytes/viewer 미검증,HTML print 또는 mock latency를 PDF 완료로 세지 않음
+E05-6,durable_export_share,UNRUN,proposal_only,미실행 unnumbered SQL; audit/idempotency/UoW/migration번호와 share 권리 계약 대기,durable-export-proposal.sql
+EE-UX-01(aux),browser_return_and_mobile,UNRUN,not_run,returnPosition backend 계약만 검증; 실제 browser 저장·재방문·뒤로가기·mobile/P01 흐름은 UI 담당,전사/상세 브라우저 인수로 확대하지 않음
+E05-6,real_customer_acceptance,UNRUN,not_run,실고객 연결·credentials·모델호출·배포·외부발송 없음,합성 고객mode를 고객 인수로 세지 않음

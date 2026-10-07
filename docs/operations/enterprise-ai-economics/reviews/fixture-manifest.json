@@ -1,0 +1,78 @@
+{
+  "task": "E05-6",
+  "baseline": "a355e3fbeedf35f1656df817c528307e97612ead",
+  "branch": "codex/windows-enterprise-reviews",
+  "verifiedAtUtc": "2026-10-07T19:30:57Z",
+  "database": {
+    "adapter": "actual PGlite",
+    "storage": "memory",
+    "migrations": "actual createTestDatabase; baseline through0034,135tables",
+    "fileDatabaseStarted": false,
+    "reservedPort": 3192,
+    "reservedDataDirectory": ".data/reviews"
+  },
+  "actualAdapters": [
+    "DrizzleEnterpriseUnitOfWork",
+    "DrizzleEnterpriseObservationUnitOfWork",
+    "createEnterpriseReadPorts",
+    "DrizzleEnterpriseReviewReader",
+    "DrizzleEnterpriseCurrentAccessReader",
+    "DrizzleEnterpriseEvidenceRepository",
+    "DrizzleEnterpriseObservationRepository",
+    "typed ledger/measurement/portfolio/decision repositories",
+    "evaluateTca",
+    "EvaluateEconomicValue",
+    "Observations",
+    "EnterpriseInvestments",
+    "EnterpriseDecisions",
+    "Sha256Hasher",
+    "HmacEnterpriseReviewCursor",
+    "createEnterpriseReviewRoutes"
+  ],
+  "mockInputs": [
+    "test actor/config (no real credentials)",
+    "static32byte HMAC test key",
+    "synthetic invoice/contract bytes",
+    "manual assumed business costs/outcomes/value claims",
+    "demo/customer fixture mode",
+    "PDF timing-only renderer and clock"
+  ],
+  "publicFixedFiles": [
+    {
+      "path": "src/infrastructure/reference-data/catalogs/2026-06-workbook-models.json",
+      "sha256": "85b5bf681f1c36840aad58fbefc5384bc8a13f7ebaeb174071c5163841675741"
+    },
+    {
+      "path": "src/infrastructure/reference-data/releases/2026-06-workbook.json",
+      "sha256": "68caabe8809562c11b4dcec7852f9c78508e99414d837744fe2c45f04cb86754"
+    }
+  ],
+  "publicReferenceMethod": "unchanged bundled workbook files loaded by actual LoadReferenceRelease/BundledReferenceReleaseParser via createProjectHttpFixture; no virtual replacement",
+  "checks": {
+    "owningTests": {
+      "files": 2,
+      "passed": 34,
+      "failed": 0,
+      "command": "node node_modules/vitest/vitest.mjs run test/unit/application/enterprise/enterprise-reviews.test.ts test/integration/http/enterprise/enterprise-reviews-api.test.ts",
+      "seconds": 83.84
+    },
+    "typecheck": "PASS",
+    "scopedEslint12Files": "PASS; max-warnings0",
+    "prettier12Files": "PASS",
+    "lintArch": "PASS;1466modules7322dependencies",
+    "dbCheck": "PASS;135tables/no schema changes",
+    "graftMap": "PASS"
+  },
+  "acceptance": {
+    "pass": 19,
+    "fail": 0,
+    "unrun": 6,
+    "countBasis": "worker evidence checks; not official180-criteria completion",
+    "primaryCriteriaForTask": [],
+    "auxiliaryCriterion": "EE-UX-01; browser flow UNRUN"
+  },
+  "pdfActual": false,
+  "durableExportActual": false,
+  "productionNextActual": false,
+  "realCustomerAcceptance": false
+}
