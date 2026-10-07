@@ -8,7 +8,10 @@ import {
   DemoWorkspaceError,
   type DemoWorkspaceRepository,
 } from '@/application/enterprise/ports/demo-workspace-repository'
-import { validateDemoWorkspaceCommand } from '@/application/enterprise/demo-observations'
+import {
+  validateDemoWorkspaceCommand,
+  validateDemoWorkspaceHistory,
+} from '@/application/enterprise/demo-observations'
 import {
   BrowserDemoHasher,
   type DemoBrowserLock,
@@ -36,7 +39,7 @@ export class BrowserDemoWorkspaceRepository implements DemoWorkspaceRepository {
     }
   }
   async read(scope: DemoWorkspaceScope): Promise<DemoWorkspaceState> {
-    if (!['B-CASH', 'P-PRODUCT'].includes(scope))
+    if (!['B-CASH', 'P-PRODUCT', 'OPS-MONTH', 'CONTRACT-TRANSITION', 'TC-DETAIL'].includes(scope))
       throw new DemoWorkspaceError('UNSUPPORTED_SCOPE', '합성 범위만 읽을 수 있습니다.')
     let raw: string | null
     try {
@@ -102,6 +105,7 @@ export class BrowserDemoWorkspaceRepository implements DemoWorkspaceRepository {
         ids.add(document.id)
         operations.add(document.operationId)
       }
+      validateDemoWorkspaceHistory(state.documents.map((d) => d.command))
       return structuredClone(state)
     } catch {
       throw new DemoWorkspaceError(
@@ -156,6 +160,7 @@ export class BrowserDemoWorkspaceRepository implements DemoWorkspaceRepository {
         )
       )
         throw new DemoWorkspaceError('INVALID_INPUT', '확정된 합성 자료를 먼저 선택해 주세요.')
+      validateDemoWorkspaceHistory([...current.documents.map((d) => d.command), command])
       const body = {
         id: crypto.randomUUID(),
         operationId,

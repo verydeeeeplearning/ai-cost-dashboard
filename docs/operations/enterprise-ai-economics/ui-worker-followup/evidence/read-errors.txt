@@ -1,0 +1,11 @@
+읽기 경로 확인 오류이며 구현 환경은 변경하지 않았다. 모두 같은 enterprise-ui worktree 안에서 실제 파일을 확인해 정정했다.
+Get-Content: Cannot find path 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui\src\domain\enterprise\quantity.ts' because it does not exist.
+실제 계약: src/domain/enterprise/context.ts
+Get-Content: Cannot find path 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui\test\unit\domain\tca\cost-ledger.test.ts' because it does not exist.
+실제 시험: test/unit/domain/tca/ledger.test.ts 및 ledger-fixture.ts
+Get-Content: Cannot find path 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui\src\infrastructure\reference-data\browser-benchmark-repository.ts' because it does not exist.
+실제 저장소: bundled-benchmarks.ts 및 json-benchmark-repository.ts
+Get-Content: Cannot find path 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui\docs\design\tca-clustermax\acceptance.csv' because it does not exist.
+실제 기준표: docs/design/tca-clustermax/acceptance-traceability.csv
+Python stdout cp949 오류: UnicodeEncodeError: 'cp949' codec can't encode character '\u2212' in position 2932: illegal multibyte sequence
+해당 도구 셸의 PYTHONIOENCODING=utf-8와 Console UTF8 출력 설정으로 읽기를 다시 수행했다. 전역 설정을 변경하지 않았다.

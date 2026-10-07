@@ -11,6 +11,7 @@ export function useDemoWorkspace(scope: DemoWorkspaceScope): DemoWorkspaceFeedba
   const [repository] = useState(() => new BrowserDemoWorkspaceRepository()),
     [state, setState] = useState<DemoWorkspaceState | null>(null),
     [loading, setLoading] = useState(true),
+    [initialized, setInitialized] = useState(false),
     [saving, setSaving] = useState(false),
     [error, setError] = useState(''),
     [message, setMessage] = useState('')
@@ -41,12 +42,14 @@ export function useDemoWorkspace(scope: DemoWorkspaceScope): DemoWorkspaceFeedba
           setState(next)
           setError('')
           setLoading(false)
+          setInitialized(true)
         }
       })
       .catch((caught) => {
         if (active.current) {
           setError(caught instanceof Error ? caught.message : '시연 기록 조회 실패')
           setLoading(false)
+          setInitialized(true)
         }
       })
     return () => {
@@ -84,5 +87,5 @@ export function useDemoWorkspace(scope: DemoWorkspaceScope): DemoWorkspaceFeedba
       if (active.current) setSaving(false)
     }
   }
-  return { state, loading, saving, error, message, save, reload }
+  return { state, initialized, loading, saving, error, message, save, reload }
 }

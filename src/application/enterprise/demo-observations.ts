@@ -1,3 +1,5 @@
+import { previewDemoTcCost } from './demo-tc-detail'
+import { previewDemoTransition, previewDemoDemand, previewDemoRedeployment } from './demo-planning'
 import { Decimal } from '@/domain/value-objects/decimal'
 import type {
   DemoActualsKind,
@@ -77,7 +79,7 @@ export function validateDemoWorkspaceCommand(
   const fail = (text: string): never => {
     throw new DemoWorkspaceError('INVALID_INPUT', text)
   }
-  if (!['B-CASH', 'P-PRODUCT'].includes(scope))
+  if (!['B-CASH', 'P-PRODUCT', 'OPS-MONTH', 'CONTRACT-TRANSITION', 'TC-DETAIL'].includes(scope))
     throw new DemoWorkspaceError('UNSUPPORTED_SCOPE', '합성 시연 범위만 저장할 수 있습니다.')
   const exactKeys = (value: object, keys: readonly string[]) => {
     if (
@@ -86,7 +88,67 @@ export function validateDemoWorkspaceCommand(
     )
       fail('허용되지 않은 시연 입력 필드가 있습니다.')
   }
-  if (command.kind === 'actuals') {
+  const allowed = {
+    'B-CASH': ['actuals', 'measurement-plan', 'follow-up'],
+    'P-PRODUCT': ['actuals', 'product', 'follow-up'],
+    'OPS-MONTH': ['demand-policy', 'redeployment-event'],
+    'CONTRACT-TRANSITION': ['contract-transition'],
+    'TC-DETAIL': ['tc-review'],
+  }
+  if (!allowed[scope].includes(command.kind))
+    throw new DemoWorkspaceError('UNSUPPORTED_SCOPE', '명령과 별도 합성 저장 범위가 다릅니다.')
+  if (command.kind === 'tc-review') {
+    exactKeys(command, ['kind', 'data'])
+    exactKeys(command.data, ['preview', 'providerId', 'snapshotId'])
+    exactKeys(command.data.preview.fields, [
+      'basis',
+      'labor',
+      'training',
+      'requests',
+      'jointPercent',
+      'retryPercent',
+    ])
+    if (
+      !['DEMO-A', 'DEMO-B'].includes(command.data.providerId) ||
+      command.data.snapshotId !== 'inferencex-2026-09-29' ||
+      JSON.stringify(command.data.preview) !==
+        JSON.stringify(previewDemoTcCost(command.data.preview.fields))
+    )
+      fail('동일한 합성 TC 미리보기·후보·공개 고정 참조가 필요합니다.')
+  } else if (command.kind === 'contract-transition') {
+    exactKeys(command, ['kind', 'data'])
+    exactKeys(command.data.fields, [
+      'transitionMonth',
+      'termination',
+      'renewal',
+      'cancellationFee',
+      'overlap',
+    ])
+    const preview = previewDemoTransition(command.data.fields)
+    if (preview.status !== 'ready' || JSON.stringify(command.data) !== JSON.stringify(preview))
+      fail('조건을 확인한 합성 전환 미리보기를 먼저 생성해 주세요.')
+  } else if (command.kind === 'demand-policy') {
+    exactKeys(command, ['kind', 'data'])
+    exactKeys(command.data.fields, ['requested', 'limit', 'disposition', 'alternativeQuality'])
+    if (JSON.stringify(command.data) !== JSON.stringify(previewDemoDemand(command.data.fields)))
+      fail('수요 보존식을 검증한 미리보기가 필요합니다.')
+  } else if (command.kind === 'redeployment-event') {
+    exactKeys(command, ['kind', 'data'])
+    exactKeys(command.data, [
+      'id',
+      'sourceService',
+      'targetService',
+      'roleId',
+      'ownerRole',
+      'completionRule',
+      'minutes',
+      'stage',
+      'previousEventId',
+      'evidenceRevisionId',
+      'syntheticObservation',
+    ])
+    if (command.data.stage === 'planned') previewDemoRedeployment([command.data])
+  } else if (command.kind === 'actuals') {
     exactKeys(command, ['kind', 'data', 'supersedesId', 'reason'])
     if ((command.data.measurementKind === 'revenue') !== (scope === 'P-PRODUCT'))
       throw new DemoWorkspaceError(
@@ -140,4 +202,9 @@ export function validateDemoWorkspaceCommand(
     if (!command.data.reason.trim() || command.data.reason.length > 1000)
       fail('후속 검토 이유를 입력해 주세요.')
   } else fail('지원하지 않는 합성 명령입니다.')
+}
+
+export function validateDemoWorkspaceHistory(commands: readonly DemoWorkspaceCommand[]): void {
+  const events = commands.flatMap((c) => (c.kind === 'redeployment-event' ? [c.data] : []))
+  previewDemoRedeployment(events)
 }

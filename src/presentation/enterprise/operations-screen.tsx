@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import type { OperationsScreenDto } from '@/application/enterprise/dtos/demo-screens'
 import {
   ScreenPanel,
@@ -24,9 +24,13 @@ export function OperationsScreen({
   dto,
   onPreview,
   error,
+  demandPanel,
+  redeploymentPanel,
 }: {
   readonly dto: OperationsScreenDto
   readonly onPreview: (values: OperationsFields) => void
+  readonly demandPanel?: ReactNode
+  readonly redeploymentPanel?: ReactNode
   readonly error?: string
 }) {
   const [values, setValues] = useState<OperationsFields>({
@@ -153,38 +157,17 @@ export function OperationsScreen({
             <p>채택 후 수정과 미채택 직접 처리는 상호배타 분기입니다.</p>
           </>
         ) : tab === '수요 정책' ? (
-          <>
+          (demandPanel ?? (
             <ScreenNotice title="수요 한도·초과 처리 정책 미확인">
-              거부·대기·대체와 미처리의 품질 영향을 담당자가 확인해야 합니다.
+              별도 정책 미리보기 연결이 필요합니다.
             </ScreenNotice>
-            <label className={styles.form}>
-              초과 처리 검토
-              <select>
-                <option>미확인</option>
-                <option>거부 검토</option>
-                <option>대기 검토</option>
-                <option>대체 검토</option>
-              </select>
-            </label>
-          </>
+          ))
         ) : (
-          <>
+          (redeploymentPanel ?? (
             <ScreenNotice title="재투입 계획 · 실행 미확인">
-              확보 시간의 출발 업무·대상 업무·역할·기간·책임·완료 기준을 별도로 확인합니다. 실제
-              가치로 승격하지 않습니다.
+              출발·대상·역할·기간의 저장 연결이 필요합니다.
             </ScreenNotice>
-            <div className={styles.form}>
-              <label>
-                대상 업무 초안
-                <input placeholder="재투입할 업무를 입력하세요" />
-              </label>
-              <label>
-                책임 역할 초안
-                <input placeholder="담당 역할을 입력하세요" />
-              </label>
-            </div>
-            <ScreenAction unavailable>재투입 계획 저장 · 서버 미연결</ScreenAction>
-          </>
+          ))
         )}
         <div className={styles.actions}>
           <ScreenLink href={paths.service}>업무 상세로 돌아가기</ScreenLink>

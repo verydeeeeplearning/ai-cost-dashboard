@@ -1,6 +1,18 @@
 'use client'
 
 import { useState } from 'react'
+import { DemoTcDetailClient } from './demo-tc-detail-client'
+import {
+  DEFAULT_DEMAND,
+  DEFAULT_TRANSITION,
+  previewDemoDemand,
+  previewDemoTransition,
+  previewDemoRedeployment,
+} from '@/application/enterprise/demo-planning'
+import { DemandPolicyEditor } from '@/presentation/enterprise/demand-policy-editor'
+import { RedeploymentPlanEditor } from '@/presentation/enterprise/redeployment-plan-editor'
+import { ContractTransitionPanel } from '@/presentation/enterprise/contract-transition-panel'
+import { WorkspaceFeedback } from '@/presentation/enterprise/workspace-feedback'
 import { createDemoInvestmentPanels } from '@/application/enterprise/demo-investment-panels'
 import { ProductRevenuePanel } from '@/presentation/enterprise/product-revenue-panel'
 import { InvestmentExamples } from '@/presentation/enterprise/investment-examples'
@@ -86,10 +98,12 @@ export function DemoEconomicsClient() {
       action={{ label: '계약 근거 열기', href: paths.contract }}
     >
       <EconomicsScreen dto={dto} />
+      <DemoTcDetailClient />
     </EnterpriseShell>
   )
 }
 export function DemoOperationsClient() {
+  const store = useDemoWorkspace('OPS-MONTH')
   const [dto, setDto] = useState(createDemoOperations),
     [error, setError] = useState('')
   return (
@@ -102,6 +116,24 @@ export function DemoOperationsClient() {
       <OperationsScreen
         dto={dto}
         error={error}
+        demandPanel={
+          store.initialized === false ? (
+            <WorkspaceFeedback store={store} />
+          ) : (
+            <DemandPolicyEditor
+              store={store}
+              initial={DEFAULT_DEMAND}
+              onPreview={previewDemoDemand}
+            />
+          )
+        }
+        redeploymentPanel={
+          store.initialized === false ? (
+            <WorkspaceFeedback store={store} />
+          ) : (
+            <RedeploymentPlanEditor store={store} onPreview={previewDemoRedeployment} />
+          )
+        }
         onPreview={(values) => {
           try {
             setDto(createDemoOperations(values))
@@ -132,6 +164,7 @@ export function DemoResourceClient() {
   )
 }
 export function DemoContractClient() {
+  const store = useDemoWorkspace('CONTRACT-TRANSITION')
   const [dto] = useState(() => ({
     ...createDemoCashPlan(),
     context: demoScreenContext(
@@ -149,6 +182,15 @@ export function DemoContractClient() {
       action={{ label: '비용 명세', href: paths.economics }}
     >
       <ContractScreen dto={dto} />
+      {store.initialized === false ? (
+        <WorkspaceFeedback store={store} />
+      ) : (
+        <ContractTransitionPanel
+          store={store}
+          initial={DEFAULT_TRANSITION}
+          onPreview={previewDemoTransition}
+        />
+      )}
       <InvestmentExamples dto={createDemoInvestmentPanels()} />
     </EnterpriseShell>
   )

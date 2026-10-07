@@ -1,4 +1,11 @@
-export type DemoWorkspaceScope = 'B-CASH' | 'P-PRODUCT'
+import type { DemoTcPreview } from './demo-tc-detail'
+import type {
+  DemoDemandPreview,
+  DemoTransitionPreview,
+  DemoRedeploymentEvent,
+} from './demo-planning'
+export type DemoWorkspaceScope =
+  'B-CASH' | 'P-PRODUCT' | 'OPS-MONTH' | 'CONTRACT-TRANSITION' | 'TC-DETAIL'
 export type DemoActualsKind = 'billing' | 'labor' | 'quality' | 'revenue'
 export interface DemoActualsPreview {
   readonly measurementKind: DemoActualsKind
@@ -23,6 +30,17 @@ export interface DemoProductConditions {
   readonly quality: string
 }
 export type DemoWorkspaceCommand =
+  | {
+      readonly kind: 'tc-review'
+      readonly data: {
+        readonly preview: DemoTcPreview
+        readonly providerId: 'DEMO-A' | 'DEMO-B'
+        readonly snapshotId: 'inferencex-2026-09-29'
+      }
+    }
+  | { readonly kind: 'contract-transition'; readonly data: DemoTransitionPreview }
+  | { readonly kind: 'demand-policy'; readonly data: DemoDemandPreview }
+  | { readonly kind: 'redeployment-event'; readonly data: DemoRedeploymentEvent }
   | {
       readonly kind: 'actuals'
       readonly data: DemoActualsPreview
@@ -55,6 +73,7 @@ export interface DemoWorkspaceState {
 }
 export interface DemoWorkspaceFeedback {
   readonly state: DemoWorkspaceState | null
+  readonly initialized?: boolean
   readonly loading: boolean
   readonly saving: boolean
   readonly error: string

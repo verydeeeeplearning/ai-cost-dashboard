@@ -1,0 +1,13 @@
+실제 도구 출력에서 복사한 RED 기록. 아래 원본 당시 모듈은 아직 생성되지 않았다.
+2026-10-07 19:42:04 · demo-planning.test.ts · exit 1
+Error: Cannot find package '@/application/enterprise/demo-planning' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui/test/unit/application/enterprise/demo-planning.test.ts
+Test Files 1 failed (1); Tests no tests
+2026-10-07 19:43:35 · 최소 구현 중 반례 · exit 1
+TypeError: event.amount.negated is not a function
+Test Files 1 failed (1); Tests 1 failed | 4 passed (5)
+Money.zero('KRW').minus(event.amount)로 도메인 Money 계약에 맞게 수정했다.
+2026-10-07 19:49:04 · demo-tc-detail.test.ts · exit 1
+Error: Cannot find package '@/application/enterprise/demo-tc-detail' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui/test/unit/application/enterprise/demo-tc-detail.test.ts
+Test Files 1 failed (1); Tests no tests
+GREEN: planning+observations 8시험 pass; TC 3시험 pass; 최종 owning 17파일91시험 pass.
+추가 시험/품질 수정 기록: 계약의 현금/원가 동일값 두 항목 때문에 단일 DOM 조회 실패를 getAllByText(...).toHaveLength(2)로 정정했다. TestingLibrary ByRoleOptions에서 지원하지 않는 exact 옵션을 제거하고 Prettier를 재실행했다. 최종 checks는 모두 exit0이다.

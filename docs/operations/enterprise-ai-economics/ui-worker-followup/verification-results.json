@@ -1,0 +1,60 @@
+{
+  "runId": "UI-WIN-20261007-r2",
+  "worktree": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui",
+  "branch": "codex/windows-enterprise-ui",
+  "baseline": "8fdb09c38ae216f3b85b9940222d51fd349cbd36",
+  "parentCommit": "d0b41dc85c02994848d30d0b0cd26958bedf0caa",
+  "dataMode": "demo",
+  "customerIntegration": "deferred",
+  "checks": {
+    "owning": {
+      "exit": 0,
+      "files": 17,
+      "tests": 91,
+      "evidence": "evidence/owning-tests.log"
+    },
+    "browser": {
+      "exit": 0,
+      "tests": 18,
+      "evidence": "evidence/browser-results.json",
+      "browser": "actual Chromium",
+      "port": 3184
+    },
+    "eslint": {
+      "exit": 0,
+      "scope": "changed UI/demo/test files"
+    },
+    "prettier": {
+      "exit": 0,
+      "scope": "changed UI/demo/test files"
+    },
+    "typecheck": {
+      "exit": 0
+    },
+    "lintArch": {
+      "exit": 0,
+      "modules": 1251,
+      "dependencies": 6273
+    },
+    "gitDiffCheck": {
+      "exit": 0
+    }
+  },
+  "acceptanceUiOnly": {
+    "total": 180,
+    "pass": 12,
+    "fail": 0,
+    "unrun": 168,
+    "newPass": ["EE-UX-08", "EE-UX-13", "EE-UX-14"]
+  },
+  "unrun": [
+    "server API/DB matching",
+    "current permissions and field projection",
+    "withdrawal",
+    "server CSV/export",
+    "shared Input7/Result3 integration",
+    "customer evidence/real observation",
+    "actual operating policy/assignment",
+    "deploy/push/merge"
+  ]
+}
