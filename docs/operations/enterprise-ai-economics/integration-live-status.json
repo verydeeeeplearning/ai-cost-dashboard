@@ -1,0 +1,50 @@
+{
+  "updatedUtc": "2026-10-07T20:48:29.9416569Z",
+  "head": "35f28ba273defc577cb948b596393f8a83a9c3c6",
+  "lastCompletedCommand": {
+    "startUtc": "2026-10-07T20:47:20.4698767Z",
+    "endUtc": "2026-10-07T20:48:29.9416569Z",
+    "exit": 0,
+    "command": "NEXT_DIST_DIR=.next/review-pdf-integration pnpm build"
+  },
+  "wholeTests": {
+    "filesPassed": 664,
+    "passed": 6738,
+    "skipped": 2,
+    "failed": 0
+  },
+  "coverageDeficit": {
+    "applicationBranches": 180,
+    "infrastructureBranches": 12,
+    "domainPass": true
+  },
+  "activeWork": "Common report contract/evidence finalization and commit; actual PDF/UoW 39 PASS, build/static/type/scopedlint/arch/Graft PASS",
+  "sourceThreadSendingToolExposed": false,
+  "customerIntegration": "deferred",
+  "coverageRepeated": false,
+  "independentLeafBaseline": "35f28ba273defc577cb948b596393f8a83a9c3c6",
+  "nativeBranchLocations": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-integration\\.data\\integration-full-35f28ba\\coverage-analysis.json",
+  "independentTasks": [
+    {
+      "owner": "E04/E05 existing investments worker",
+      "baseline": "35f28ba273defc577cb948b596393f8a83a9c3c6",
+      "source": "src/application/enterprise/use-cases/{investments,investment-plans,investment-comparisons}.ts",
+      "uncoveredBranches": [66, 42, 27],
+      "allowedChanges": "owning new test files/support/reports only; source/common unchanged"
+    },
+    {
+      "owner": "E03 existing workload/decision worker",
+      "baseline": "35f28ba273defc577cb948b596393f8a83a9c3c6",
+      "source": "src/application/enterprise/use-cases/{decisions,workload-mappings,enterprise-operations}.ts",
+      "uncoveredBranches": [46, 29, 18],
+      "allowedChanges": "owning new test files/support/reports only; source/common unchanged"
+    },
+    {
+      "owner": "E06 existing observations worker",
+      "baseline": "35f28ba273defc577cb948b596393f8a83a9c3c6",
+      "source": "src/application/enterprise/use-cases/{observations,evaluate-economic-value}.ts",
+      "uncoveredBranches": [21, 12],
+      "allowedChanges": "owning new test files/support/reports only; source/common unchanged"
+    }
+  ]
+}

@@ -26,7 +26,10 @@ export function reviewCsvCell(value: string) {
 function safeReturn(c: EnterpriseReviewReportRequest, period: EnterpriseReviewReport['period']) {
   const prefix = `/enterprise/${c.scope.organizationId}`,
     path = c.returnPath ?? `${prefix}/reviews`
+  const demoScreenReturn =
+    c.scope.dataMode === 'demo' && path === '/enterprise/synthetic-server/screens/reviews'
   if (
+    !demoScreenReturn &&
     !new RegExp(
       `^${prefix}/(?:reviews|portfolios|decision-cases|services)(?:/[a-f0-9-]{36})?$`,
     ).test(path)

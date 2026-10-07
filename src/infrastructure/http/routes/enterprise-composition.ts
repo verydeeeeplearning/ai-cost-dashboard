@@ -1,3 +1,10 @@
+import { randomBytes } from 'node:crypto'
+import type { EnterpriseReviewUnitOfWork } from '@/application/enterprise/ports/enterprise-review-reader'
+import { DrizzleEnterpriseReviewUnitOfWork } from '@/infrastructure/db/enterprise-review-unit-of-work'
+import { HmacEnterpriseReviewCursor } from '@/infrastructure/enterprise/enterprise-review-cursor'
+import { ChromiumEnterpriseReviewPdfRenderer } from '@/infrastructure/enterprise/enterprise-review-pdf'
+import { createEnterpriseReviewRoutes } from './enterprise-reviews-api'
+import { createEnterpriseReviewPdfRoutes } from './enterprise-review-pdf-api'
 import 'server-only'
 import { createWorkloadMappingRoutes } from './enterprise-workload-mapping-api'
 import { recordWorkloadMappingAudit } from '@/application/enterprise/use-cases/workload-mappings'
@@ -256,5 +263,40 @@ export function enterpriseWorkloadMappingRoute(
   return (request, context) => {
     workloadMappingRoutes ??= createWorkloadMappingRoutes(enterpriseWorkloadMappingDependencies())
     return workloadMappingRoutes[id](request, context)
+  }
+}
+
+let reviewCursorSigner: HmacEnterpriseReviewCursor | null = null
+export function enterpriseReviewDependencies() {
+  const common = enterpriseDependencies()
+  const database = getDatabase(getServerContainer().config)
+  const unavailable = async (): Promise<never> => {
+    throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+  }
+  const unitOfWork: EnterpriseReviewUnitOfWork = database.ok
+    ? new DrizzleEnterpriseReviewUnitOfWork(database.db)
+    : { readSnapshot: unavailable }
+  // 로컬 프로세스의 요청 무결성 키다. 새 자격 증명·지속 접근은 만들지 않는다.
+  reviewCursorSigner ??= new HmacEnterpriseReviewCursor(randomBytes(32), 'process-v1')
+  return {
+    ...common,
+    unitOfWork,
+    cursorSigner: reviewCursorSigner,
+    authorizationNow: () => new Date(),
+    pdfRenderer: new ChromiumEnterpriseReviewPdfRenderer(),
+  }
+}
+let reviewRoutes: ReturnType<typeof createEnterpriseReviewRoutes> | null = null
+let reviewPdfRoutes: ReturnType<typeof createEnterpriseReviewPdfRoutes> | null = null
+export function enterpriseReviewRoute(
+  id: keyof ReturnType<typeof createEnterpriseReviewRoutes> | 'pdf',
+): RouteHandler {
+  return (request, context) => {
+    if (id === 'pdf') {
+      reviewPdfRoutes ??= createEnterpriseReviewPdfRoutes(enterpriseReviewDependencies())
+      return reviewPdfRoutes.pdf(request, context)
+    }
+    reviewRoutes ??= createEnterpriseReviewRoutes(enterpriseReviewDependencies())
+    return reviewRoutes[id](request, context)
   }
 }

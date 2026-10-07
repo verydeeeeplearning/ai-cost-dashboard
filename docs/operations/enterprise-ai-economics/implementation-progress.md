@@ -229,3 +229,15 @@ source identity 변경 전a57의49개 원문+독립bundleSHA7985770...를append-
 E02 worker9217b65→통합6ff9d15는132신규시험을 현 통합에서PASS(18:48:49UTC,98.31초)했다. E06 worker167daa9→통합ca25a87은105신규시험을 현 통합에서PASS(19:13:22~19:18:45UTC,322.45초)했다. 모두 mock 자료+실제 로컬DB/HTTP/등록 감사 경계이며 국소coverage를 전역threshold 통과로 바꾸지 않는다. UI 최종58d1013→통합321476e의119개 경로를 원본 blob과 대사했다. API client7시험과 전체타입 PASS이며 owner 실제33브라우저+mobile1 및11화면 서버 결과를 보존했다. 83개 artifact는47개 텍스트의 CRLF→LF SHA,36개 PNG/PDF raw SHA/size,41개 JSON parse가 PASS다. 통합의 전체 브라우저 재실행과 전체180 판정은 별도다.
 
 공개 단가 자동 원천을 원장POST의optional publicRates에 연결했다. 저장한 catalog/evidence/applicability/reference ID에서 서버가 단가·수량 곱·원통화·분모·계획 라벨을 해석한다. 실제6.88USD×720=4953.6USD 합성 계획의 HTTP 저장·TC freeze·strict 복원/manifest와9000USD 위조 거부,권리process 회수403/과거read200을 검증했다. 효력·조건 미확인은 knownPartial을 보존하고 가정 수량을 고객 관측으로 승격하지 않는다. source95fe/보관a57 및 SQL 이행은 바뀌지 않았다. [검증 범위와 원본 bytes](source-price/verification.json)를 연결한다. 전체lint는0오류/58경고로 PASS다. 서식은 첫13파일 및 최종UI native44파일 RED를 보존한 뒤 작성 소스는 포맷하고 native 증거만 좁게 제외했다. E06 rawJSON6의 Git bytes/SHA256과 UI83개 manifest 정책은 별도 검증하며 전체format 재검사는 PASS다. 엔진/billing 투영·공유 배부·조직FX·E05-6/0037·전체gate·180판정은 이어 진행한다.
+
+
+## 2026-10-07 20:16 UTC 전체 회귀와 보고 조립 진행
+
+기준35f28ba를 변경하지 않고19:53:03~20:16:35UTC 실행한 전체 V8 coverage는664파일·6738시험 PASS/2skip/실패0,1406.42초다. 명령exit1은 application branches8015/9105=88.0286%(추가180개)와 infrastructure8154/10207=79.8864%(추가12개) 때문이다. Domain5494/6032=91.0809% 및 다른 기준은PASS이며 threshold는낮추지않았다. [원본 집계·native분기·정확명령](full-regression/coverage-after-leafs/README.md)을보존했다. JSON success:true를 coverage통과로바꾸지않으며 시험수를55기능/180수용완료로환산하지않는다.
+
+E05-6 407f73ad→a5d9eef를반영한뒤별도production읽기UoW·프로세스HMAC·5개thinNextGET·실제ChromiumA4PDF를조립중이다.20:20:20UTC 신규인수의missing-module RED를실제로확인했고기존cache Playwright1.63.0을offline runtime등록한다. 외부요청/스크립트는차단하고PDF생성뒤새snapshot현재권리를재확인한다. 실제PDF양성/회수반례는실행전이며HTML/mock bytes로완료하지않는다. [현재시각·HEAD·명령상태](integration-live-status.json)에송신도구미노출과독립후속기준선도기록했다. CUSTOMER-01~05·운영·push/merge/배포는보류유지다.
+
+
+## 2026-10-07 20:48 UTC 고정 보고 생산 조립·실제 PDF GREEN
+
+별도 production read UoW·같은 tx 고정 reader/current access·프로세스 요청 HMAC·5thinNextGET·실제ChromiumA4 PDF를 연결했다. 신규5+기존34=39시험 PASS(20:36:47.963~20:38:06.493UTC)이며4종저장문서→actualPDF→한국어/run/fingerprint/A4 parser, 렌더링뒤권리회수403/원본문서불변,restricted금액mask,GET감사·멱등무변경을검증했다. demo의실제검토위치return만정확허용하고customer-mode합성return은422다. 타입/소유lint0warning/arch1515·7624/static현재95fe·보관a57/Graft2213cards/생산build(20:47:20~20:48:29UTC) PASS다. [정확계약·39시험·4PDF raw hash](reviews-common-integration/README.md)를연결한다. 원본tsconfig를보존했고offlinePlaywrightruntime등록은download0/scripts0이다. durable출력0037/로컬공유/current decisionGET/실제S09·P01브라우저·canonical승인예산양성·전체coverage180판정은이어진행한다. 전체회귀6738PASS를커버리지통과나55기능완료로환산하지않는다.

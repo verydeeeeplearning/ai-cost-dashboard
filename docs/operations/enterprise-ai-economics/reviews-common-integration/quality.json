@@ -1,0 +1,123 @@
+{
+  "baseHead": "35f28ba273defc577cb948b596393f8a83a9c3c6",
+  "scope": "synthetic demo; actual local PGlite production UoW and Chromium PDF; no customer/production access",
+  "tests": {
+    "files": 3,
+    "passed": 39,
+    "failed": 0
+  },
+  "commands": [
+    {
+      "metadata": "corrected-command.json",
+      "exit": 0,
+      "endUtc": "2026-10-07T20:38:06.4927408Z",
+      "command": "vitest actual four-format PDF/production UoW/current rights/return + E05 regressions",
+      "startUtc": "2026-10-07T20:36:47.9625753Z"
+    },
+    {
+      "metadata": "typecheck-corrected-command.json",
+      "startUtc": "2026-10-07T20:36:51.5085954Z",
+      "endUtc": "2026-10-07T20:37:04.0605927Z",
+      "command": "pnpm typecheck",
+      "exit": 0
+    },
+    {
+      "metadata": "scoped-eslint-command.json",
+      "startUtc": "2026-10-07T20:36:47.0360703Z",
+      "endUtc": "2026-10-07T20:36:55.8624328Z",
+      "exit": 0,
+      "command": "eslint reviewed source/fixture max-warnings0"
+    },
+    {
+      "metadata": "architecture-command.json",
+      "endUtc": "2026-10-07T20:32:08.6380244Z",
+      "command": "pnpm lint:arch",
+      "exit": 0,
+      "startUtc": "2026-10-07T20:31:56.5761102Z"
+    },
+    {
+      "metadata": "build-command.json",
+      "startUtc": "2026-10-07T20:47:20.4698767Z",
+      "endUtc": "2026-10-07T20:48:29.9416569Z",
+      "exit": 0,
+      "command": "NEXT_DIST_DIR=.next/review-pdf-integration pnpm build"
+    },
+    {
+      "metadata": "static-command.json",
+      "endUtc": "2026-10-07T20:47:25.2832304Z",
+      "startUtc": "2026-10-07T20:47:20.6150393Z",
+      "command": "pnpm check:static",
+      "exit": 0
+    },
+    {
+      "metadata": "graft-command.json",
+      "endUtc": "2026-10-07T20:47:29.1645448Z",
+      "command": "pnpm graft:build",
+      "startUtc": "2026-10-07T20:47:18.9682926Z",
+      "exit": 0
+    },
+    {
+      "metadata": "whole-lint-command.json",
+      "endUtc": "2026-10-07T21:00:26.8432996Z",
+      "exit": 0,
+      "command": "pnpm lint",
+      "startUtc": "2026-10-07T20:59:33.8118864Z"
+    },
+    {
+      "metadata": "whole-format-corrected-command.json",
+      "startUtc": "2026-10-07T21:02:05.4767026Z",
+      "command": "pnpm format:check",
+      "exit": 0,
+      "endUtc": "2026-10-07T21:02:52.5213197Z"
+    }
+  ],
+  "nativeLocalEvidence": [
+    {
+      "localPath": ".data/reviews-common-verification/corrected.log",
+      "bytes": 4321,
+      "sha256": "951b97ee9b989dbcdf0c1ab85a15fdbb2ae6275270601fd5d18ace4b4aeb4017"
+    },
+    {
+      "localPath": ".data/reviews-common-verification/corrected-tests.json",
+      "bytes": 18962,
+      "sha256": "ec42aab46bb4807ee62168be3a92143d778e006efd1bd2d70d28adc79bca7334"
+    },
+    {
+      "localPath": ".data/reviews-common-verification/red.log",
+      "bytes": 143,
+      "sha256": "8372c53b48cd22e2d7d54242f04a0dbc3728e4bd61af36368975169190716ea6"
+    },
+    {
+      "localPath": ".data/reviews-common-verification/red-tests.json",
+      "bytes": 954,
+      "sha256": "41eb7ac688289114f8cf8c1662584c9e38321994360700e0226c9eb4129fa3db"
+    },
+    {
+      "localPath": ".data/reviews-common-verification/build.log",
+      "bytes": 16852,
+      "sha256": "c4bcfaaf12c317f7fc42fefd8965e78ef698cb2342e0bac82546d48432b56d0b"
+    },
+    {
+      "localPath": ".data/reviews-common-verification/static.log",
+      "bytes": 747,
+      "sha256": "35c856c5cce2ed7d452d57da8e25e816ebe58add9a44f52de65940291be41784"
+    },
+    {
+      "localPath": ".data/reviews-common-verification/graft.log",
+      "bytes": 156478,
+      "sha256": "2efb1f212abda159e9e001b4d028e343a900404aae7704aa3daa249c7e0c1301"
+    }
+  ],
+  "remaining": [
+    "durable export receipt / 0037 / explicit local share policy",
+    "synthetic server transport binary forwarding and S09/P01 browser wiring",
+    "current portfolio decision GET",
+    "canonical P01 authorized/budget-linked positive fixture and whole journeys",
+    "whole coverage application/infrastructure branch thresholds"
+  ],
+  "wholeLint": {
+    "errors": 0,
+    "warnings": 58,
+    "exit": 0
+  }
+}
