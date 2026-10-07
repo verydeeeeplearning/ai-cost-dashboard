@@ -56,10 +56,10 @@ describe('운영 typed 저장소와 SQL 계약', () => {
         'update enterprise_operating_revisions set payload_hash=$1 where id=$2',
         ['f'.repeat(64), revision.id],
       ),
-    ).rejects.toThrow('immutable')
+    ).rejects.toThrow(/immutable/i)
     await expect(
       f.database.client.exec('truncate enterprise_operating_revisions cascade'),
-    ).rejects.toThrow('immutable')
+    ).rejects.toThrow(/immutable/i)
   })
   it('가짜 서비스 참조를 저장하지 못하며 transaction 밖 writer를 허용하지 않는다', async () => {
     f = await createOperatingFixture()

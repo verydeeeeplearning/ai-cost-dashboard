@@ -131,3 +131,5 @@ worker의 실제 diskDB 교차12시험이 통합에서 PASS했습니다. evidenc
 ### 2026-10-07 운영 leaf 선행 감사 계약
 
 운영 모델·수요 정책·재투입 계획 개정과 재투입 단계 사건의 공통 감사 4개를 등록했습니다. 최초 before:null과 후속 개정을 허용하고 after 개정은 필수입니다. 서비스/개정/event UUID, 양의 generation, demo/customer 및 planned/assignment_confirmed/executed/observed만 허용합니다. 원문·금액·임의 단계는 거부합니다. operations capability와 서버 writer flag는 기본 비활성입니다. 감사 국소5개와 기존 감사42개, typecheck와 변경 lint가 통과했습니다. 운영 실제 저장/실행 증거/API/화면 여정은 별도 leaf 및 통합 검증으로 남습니다.
+
+운영 leaf 계약975afbd를769e030으로 반영했습니다. 별도 공통 Operating UoW는 원천·감사·멱등을 동일 transaction에 결합하고 read Pick에 writer를 노출하지 않습니다. numbered0033과131table snapshot/journal/index를 연결하고 서비스·측정·부모/운영 개정·이전 사건·calculation run 조직의 복합FK와 불변/truncate 보호를 대사했습니다. 계산 run은 실제 운영 실행 증거로 승격하지 않습니다. 공통 저장/감사 rollback/암호화 격리 복원2개와 owning4개가 통과했으며 typecheck/db:check/소유 lint/arch1404modules7008deps도 통과했습니다. 원천과 금액은 합성 fixture이며 실제 실행 reader는 기본null입니다. usecase·HTTP·화면 연결은 후속입니다.

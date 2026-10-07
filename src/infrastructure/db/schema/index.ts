@@ -145,3 +145,8 @@ export {
   observationRevenueImports,
   observationEconomicValueRevisions,
 } from './enterprise-observations'
+export {
+  enterpriseOperatingRecords,
+  enterpriseOperatingRevisions,
+  enterpriseRedeploymentEvents,
+} from './enterprise-operations'

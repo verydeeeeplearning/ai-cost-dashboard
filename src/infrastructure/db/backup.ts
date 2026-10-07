@@ -22,6 +22,7 @@ import { DrizzleEnterpriseInvestmentPlanRepository } from './repositories/enterp
 import type { EnterpriseScope } from '@/domain/enterprise/context'
 import { DrizzleEnterpriseObservationRepository } from './repositories/enterprise-observation-repository'
 import type { ObservationKind } from '@/domain/enterprise/observation-record'
+import { DrizzleEnterpriseOperatingRepository } from './repositories/enterprise-operating-repository'
 
 const MAGIC = Buffer.from('ACDBBACK1')
 const MAX_SQL_BYTES = 512 * 1024 * 1024
@@ -264,7 +265,9 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
   const observations = new DrizzleEnterpriseObservationRepository(db)
   const costLedgers = new DrizzleCostLedgerRepository(db)
   const investmentPlans = new DrizzleEnterpriseInvestmentPlanRepository(db)
+  const operations = new DrizzleEnterpriseOperatingRepository(db)
   const readers: readonly [string, (scope: EnterpriseScope, id: string) => Promise<unknown>][] = [
+    ['enterprise_operating_revisions', (scope, id) => operations.getRevision(scope, id)],
     ['business_service_revisions', (scope, id) => services.getRevision(scope, id)],
     [
       'service_workload_binding_revisions',

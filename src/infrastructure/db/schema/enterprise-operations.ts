@@ -11,6 +11,7 @@ import {
   index,
   check,
   foreignKey,
+  type PgTableExtraConfigValue,
 } from 'drizzle-orm/pg-core'
 import { organizations, users } from './identity'
 import { businessServices, businessServiceRevisions } from './enterprise-context'
@@ -35,7 +36,7 @@ export const enterpriseOperatingRecords = pgTable(
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
     archivedAt: timestamp('archived_at', { withTimezone: true }),
   },
-  (t) => [
+  (t): PgTableExtraConfigValue[] => [
     uniqueIndex('ux_operating_scope').on(t.organizationId, t.dataMode, t.id),
     uniqueIndex('ux_operating_owner').on(t.organizationId, t.dataMode, t.id, t.serviceId, t.kind),
     index('ix_operating_service_updated').on(
@@ -47,6 +48,21 @@ export const enterpriseOperatingRecords = pgTable(
     ),
     check('ck_operating_mode', sql`${t.dataMode} in ('demo','customer')`),
     check('ck_operating_head', sql`(${t.currentRevisionId} is null)=(${t.generation}=0)`),
+    check('ck_operating_generation', sql`${t.generation}>=0 and ${t.updatedAt}>=${t.createdAt}`),
+    check(
+      'ck_operating_kind',
+      sql`${t.kind} in ('operating_model','demand_policy','redeployment_plan')`,
+    ),
+    foreignKey({
+      name: 'fk_operating_head',
+      columns: [t.organizationId, t.dataMode, t.id, t.currentRevisionId],
+      foreignColumns: [
+        enterpriseOperatingRevisions.organizationId,
+        enterpriseOperatingRevisions.dataMode,
+        enterpriseOperatingRevisions.entityId,
+        enterpriseOperatingRevisions.id,
+      ],
+    }),
     foreignKey({
       columns: [t.organizationId, t.serviceId, t.dataMode],
       foreignColumns: [
@@ -79,7 +95,7 @@ export const enterpriseOperatingRevisions = pgTable(
       .references(() => users.id),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
-  (t) => [
+  (t): PgTableExtraConfigValue[] => [
     uniqueIndex('ux_operating_revision_scope').on(t.organizationId, t.dataMode, t.entityId, t.id),
     uniqueIndex('ux_operating_revision_service').on(
       t.organizationId,
@@ -122,6 +138,24 @@ export const enterpriseOperatingRevisions = pgTable(
       ],
     }),
     check('ck_operating_revision_parent', sql`(${t.revisionNo}=1)=(${t.parentRevisionId} is null)`),
+    check(
+      'ck_operating_revision_header',
+      sql`${t.revisionNo}>=1 and ${t.schemaVersion}=1 and ${t.id}<>${t.entityId} and ${t.id} is distinct from ${t.parentRevisionId} and jsonb_typeof(${t.payload})='object'`,
+    ),
+    check(
+      'ck_operating_revision_model',
+      sql`(${t.kind}='operating_model')=(${t.operatingRevisionId} is null)`,
+    ),
+    foreignKey({
+      name: 'fk_operating_parent',
+      columns: [t.organizationId, t.dataMode, t.entityId, t.parentRevisionId],
+      foreignColumns: [t.organizationId, t.dataMode, t.entityId, t.id],
+    }),
+    foreignKey({
+      name: 'fk_operating_model',
+      columns: [t.organizationId, t.dataMode, t.operatingRevisionId, t.serviceId],
+      foreignColumns: [t.organizationId, t.dataMode, t.id, t.serviceId],
+    }),
     check('ck_operating_hash', sql`${t.payloadHash} ~ '^[a-f0-9]{64}$'`),
   ],
 )
@@ -140,7 +174,7 @@ export const enterpriseRedeploymentEvents = pgTable(
     minutes: numeric('minutes').notNull(),
     stage: text('stage').notNull(),
     previousEventId: uuid('previous_event_id'),
-    calculationRunId: uuid('calculation_run_id').references(() => calculationRuns.id),
+    calculationRunId: uuid('calculation_run_id'),
     operationalExecutionRevisionId: uuid('operational_execution_revision_id'),
     laborDatasetRevisionId: uuid('labor_dataset_revision_id'),
     claimBasis: text('claim_basis').notNull(),
@@ -177,5 +211,35 @@ export const enterpriseRedeploymentEvents = pgTable(
       ],
     }),
     check('ck_redeployment_minutes', sql`${t.minutes}>=0`),
+    check(
+      'ck_redeployment_tokens',
+      sql`length(${t.capacitySourceId})>0 and length(${t.roleId})>0 and jsonb_typeof(${t.payload})='object'`,
+    ),
+    check(
+      'ck_redeployment_stage',
+      sql`${t.stage} in ('planned','assignment_confirmed','executed','observed') and (${t.stage}='planned')=(${t.previousEventId} is null)`,
+    ),
+    check(
+      'ck_redeployment_claim',
+      sql`${t.claimBasis} in ('planned','synthetic','actual') and (${t.claimBasis}<>'actual' or (${t.dataMode}='customer' and ${t.stage}='observed' and ${t.operationalExecutionRevisionId} is not null and ${t.laborDatasetRevisionId} is not null))`,
+    ),
+    check(
+      'ck_redeployment_execution',
+      sql`${t.stage} not in ('executed','observed') or ((${t.calculationRunId} is null)<>(${t.operationalExecutionRevisionId} is null))`,
+    ),
+    check(
+      'ck_redeployment_observed',
+      sql`${t.stage}<>'observed' or ${t.laborDatasetRevisionId} is not null`,
+    ),
+    foreignKey({
+      name: 'fk_redeployment_previous',
+      columns: [t.organizationId, t.dataMode, t.planId, t.previousEventId],
+      foreignColumns: [t.organizationId, t.dataMode, t.planId, t.id],
+    }),
+    foreignKey({
+      name: 'fk_redeployment_calculation_run',
+      columns: [t.organizationId, t.calculationRunId],
+      foreignColumns: [calculationRuns.organizationId, calculationRuns.id],
+    }),
   ],
 )
