@@ -49,6 +49,28 @@ describe('E02와 실제 원장·TC Result3 고정 기록의 교차검증', () =>
     const saved = await f.saveRecords(true)
     const before = await f.snapshot()
     expect(saved.record.document.version).toBe(3)
+    expect(saved.record.document.inputManifest.evidenceBindings).toEqual([
+      {
+        lineRevisionId: saved.line.id,
+        ref: f.query.ref,
+        source: {
+          id: f.source.id,
+          hash: f.source.payloadHash,
+          schemaVersion: f.source.sourceSchemaVersion,
+        },
+        capture: {
+          id: f.capture.id,
+          hash: f.capture.payloadHash,
+          mode: 'stored',
+          rawBytesHash: f.bytesHash,
+          capturedAt: f.capture.capture.capturedAt,
+        },
+        evidence: { id: f.evidence.id, hash: f.evidence.payloadHash, referenceRevisionId: null },
+        captureRights: { id: evidenceRights.id, hash: evidenceRights.payloadHash },
+        processingRights: { id: evidenceRights.id, hash: evidenceRights.payloadHash },
+        applicability: { id: f.applicability.id, hash: f.applicability.payloadHash },
+      },
+    ])
     expect(saved.record.document.result.total).toEqual({
       status: 'calculated',
       value: { amount: '5000000', currency: 'KRW' },
@@ -56,6 +78,7 @@ describe('E02와 실제 원장·TC Result3 고정 기록의 교차검증', () =>
     expect(before.restoredValues.ledger?.lines[0]?.evidence).toEqual([f.query.ref])
     expect(before.restoredValues.binding?.capture.capture.rawBytesHash).toBe(f.bytesHash)
     expect(before.restoredValues.binding?.rights.id).toBe(evidenceRights.id)
+    await f.advanceLedgerHead()
     await correction()
     const after = await f.snapshot()
     expect(after.raw).toBe(before.raw)
@@ -63,6 +86,66 @@ describe('E02와 실제 원장·TC Result3 고정 기록의 교차검증', () =>
     expect(await f.readView()).toMatchObject({
       current: { state: 'superseded', newAdoptionAllowed: false },
     })
+  })
+
+  it.each(['withdraw', 'read', 'process', 'expired'] as const)(
+    'STRICT: 연결된 과거 TC를 복원하면서 %s 이후 다른 inputHash의 신규 실행 저장을 거부한다',
+    async (restriction) => {
+      const saved = await f.saveRecords(true)
+      const candidate = await f.prepareCandidate(
+        restriction === 'expired' ? '2026-10-07T02:00:00Z' : EVIDENCE_TIME,
+      )
+      expect(candidate.document.inputHash).not.toBe(saved.record.document.inputHash)
+      const before = await f.snapshot()
+      if (restriction === 'withdraw')
+        await new ChangeEnterpriseEvidenceState(f.deps).execute(
+          f.actor,
+          f.context,
+          f.source.id,
+          { state: 'withdrawn', reasonCode: 'CROSS_WITHDRAWN' },
+          { revisionId: f.state.id, generation: 1 },
+        )
+      else if (restriction === 'expired')
+        await reviewRights('allowed', 'allowed', '2026-10-07T01:00:00Z')
+      else
+        await reviewRights(
+          restriction === 'read' ? 'denied' : 'allowed',
+          restriction === 'process' ? 'denied' : 'allowed',
+        )
+      await expect(
+        f.uow.writeSnapshot((tx) => tx.tcaEvaluations.insert(candidate)),
+      ).rejects.toMatchObject({ code: 'VALIDATION_BLOCKED' })
+      const after = await f.snapshot()
+      expect(after.raw).toBe(before.raw)
+      expect(after.restored).toBe(before.restored)
+      expect((await f.database.client.query('select id from tca_evaluations')).rows).toHaveLength(1)
+    },
+  )
+
+  it('STRICT: 처리 권리 head 교체는 과거 capture rights를 보존하고 오래된 새 실행만 거부한다', async () => {
+    const saved = await f.saveRecords(true)
+    const before = await f.snapshot()
+    const staleCandidate = await f.prepareCandidate()
+    const rights = await reviewRights('allowed', 'allowed')
+    await expect(
+      f.uow.writeSnapshot((tx) => tx.tcaEvaluations.insert(staleCandidate)),
+    ).rejects.toMatchObject({ code: 'STALE_REVISION' })
+    const after = await f.snapshot()
+    expect(after.raw).toBe(before.raw)
+    expect(after.restored).toBe(before.restored)
+    const fresh = await f.prepareCandidate()
+    expect(fresh.document.inputHash).not.toBe(staleCandidate.document.inputHash)
+    expect(fresh.document.inputManifest.evidenceBindings[0]).toMatchObject({
+      captureRights: { id: evidenceRights.id, hash: evidenceRights.payloadHash },
+      processingRights: { id: rights.id, hash: rights.payloadHash },
+    })
+    await f.uow.writeSnapshot((tx) => tx.tcaEvaluations.insert(fresh))
+    expect(
+      await f.uow.readSnapshot((tx) => tx.tcaEvaluations.getById(f.scope, fresh.id)),
+    ).toMatchObject({ document: fresh.document })
+    expect(
+      await f.uow.readSnapshot((tx) => tx.tcaEvaluations.getById(f.scope, saved.record.id)),
+    ).toMatchObject({ document: saved.record.document })
   })
 
   it('CONTROL: 근거 미연결 원장·실제 500만 원 TC 기록과 별도 binding은 양쪽 head 변경 뒤 불변이다', async () => {

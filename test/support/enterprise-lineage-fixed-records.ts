@@ -5,6 +5,7 @@ import { PGlite } from '@electric-sql/pglite'
 import { drizzle } from 'drizzle-orm/pglite'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { evaluateTca } from '@/application/tca/evaluate-tca'
+import { readTcaEvidenceBindings } from '@/application/tca/fixed-evidence'
 import { DrizzleEnterpriseUnitOfWork } from '@/infrastructure/db/enterprise-unit-of-work'
 import { DrizzleEnterpriseCurrentAccessReader } from '@/infrastructure/db/repositories/enterprise-current-access-reader'
 import { computeTcaRevisionHash } from '@/infrastructure/persistence/tca-ledger-schema'
@@ -73,6 +74,25 @@ export async function createEnterpriseLineageFixedRecords() {
   const ledgerValue = { ...source.ledger, ...base.scope, createdBy: USER_ID, lines: [line] }
   const ledger = { ...ledgerValue, payloadHash: computeTcaRevisionHash(ledgerValue) }
   let savedRecordId: string | null = null
+  let savedDocument: Awaited<ReturnType<typeof evaluateTca>> | null = null
+  let activeLine: CostLineRevision = line
+  let activeLedger: CostLedgerRevision = ledger
+  async function currentBindings(value: CostLedgerRevision) {
+    return uow.readSnapshot(async (tx) => {
+      const bindings = await readTcaEvidenceBindings(tx.evidence, boundary, value.lines)
+      return Promise.all(
+        bindings.map(async (fixed) => ({
+          ...fixed,
+          processingRights: await tx.evidence.requireCurrentRights(
+            fixed.binding.source.context,
+            fixed.binding.source.id,
+            ['read', 'process', 'internal_report'],
+            deps.clock.now(),
+          ),
+        })),
+      )
+    })
+  }
   async function saveRecords(linked: boolean) {
     const adoptedLineValue: CostLineRevision = {
       ...line,
@@ -98,8 +118,9 @@ export async function createEnterpriseLineageFixedRecords() {
         outcome: { status: 'unknown', reasonCode: 'OUTCOME_UNCONFIRMED' },
       },
     })
+    const evidenceBindings = await currentBindings(adoptedLedger)
     const document = await evaluateTca(
-      { input: scenario, boundary, ledger: adoptedLedger },
+      { input: scenario, boundary, ledger: adoptedLedger, evidenceBindings },
       deps.hasher,
     )
     const record = {
@@ -132,7 +153,26 @@ export async function createEnterpriseLineageFixedRecords() {
       await tx.tcaEvaluations.insert(record)
     })
     savedRecordId = record.id
+    savedDocument = document
+    activeLine = adoptedLine
+    activeLedger = adoptedLedger
     return { boundary, line: adoptedLine, ledger: adoptedLedger, record }
+  }
+  async function prepareCandidate(at = EVIDENCE_TIME) {
+    if (savedDocument === null) throw new Error('먼저 실제 고정 기록을 저장해야 함')
+    const scenario = parseTcaScenarioInput({
+      ...savedDocument.scenario,
+      tca: {
+        ...savedDocument.scenario.tca,
+        outcome: { status: 'unknown', reasonCode: 'CROSS_NEW_EXECUTION' },
+      },
+    })
+    const evidenceBindings = await currentBindings(activeLedger)
+    const document = await evaluateTca(
+      { input: scenario, boundary, ledger: activeLedger, evidenceBindings },
+      deps.hasher,
+    )
+    return { ...base.scope, id: randomUUID(), createdBy: USER_ID, createdAt: at, document }
   }
   /** 불변 문서의 JSONB text와 서버의 strict 복원 값을 함께 비교한다. */
   async function snapshot() {
@@ -168,7 +208,7 @@ export async function createEnterpriseLineageFixedRecords() {
   async function advanceLedgerHead() {
     const at = '2026-10-07T00:01:00Z'
     const value: CostLineRevision = {
-      ...line,
+      ...activeLine,
       id: id(8901),
       revisionNo: 2,
       parentRevisionId: line.id,
@@ -177,7 +217,7 @@ export async function createEnterpriseLineageFixedRecords() {
     }
     const nextLine = { ...value, payloadHash: computeTcaRevisionHash(value) }
     const revisionValue: CostLedgerRevision = {
-      ...ledger,
+      ...activeLedger,
       id: id(8902),
       revisionNo: 2,
       parentRevisionId: ledger.id,
@@ -226,6 +266,7 @@ export async function createEnterpriseLineageFixedRecords() {
     snapshot,
     advanceLedgerHead,
     readView,
+    prepareCandidate,
     evidenceRecordInput,
     captureCount,
     evidenceBytes,
