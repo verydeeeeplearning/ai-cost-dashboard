@@ -251,3 +251,7 @@ strict저장repository의getCurrentDecision을읽기Pick/same-tx binding에추�
 ## 2026-10-07 21:26 UTC PF-Q4 actual 저장 실행과 출력 P01
 
 별도3업무/3안건/3고정평가와조합을정식PGlite에저장하고actualHTTP freeze→production read UoW→actualChromium PDF로A+C+S현금1000만원·7800분/130시간·품질미확인·승인전상태를확인했다. 현재A+S정정뒤같은과거report/document/hash불변이며선택/승인/예산은0건이다. PDF실측미확인표시·고정입력목록제품RED를수리하고canonical2+기존actualPDF5=7시험 PASS(21:25:57~21:26:35UTC37.38초)/전체type/소유lint0경고를확인했다. [두실제6pagePDF·PNG·nativeJSON8개rawSHA](pf-q4-p01-server/README.md)를보존한다. 이P01은출력화면ID이며기존TC P01공급후보identity수용기준과다르다. U05서버범위보강과S08/S09실제다운로드·복귀/전체180/실고객판정은구분한다.
+
+## 현재 범위 55/180 재판정 · 2026-10-07T22:07:22.147889+00:00
+
+공통 영속 출력 포트 bf010bd 타입/소유 lint PASS. 실제 native 결과와 원문 oracle를 직접 대조하여 50 local PASS/130 PARTIAL_PASS로 기록했다. 모든180 원본ID/순서/oracle·실제 증거경로,55 원본ID/선행/완료의존성 보존을 검사했다. P01 서버의 Git committed raw PDF/PNG/JSON8개 SHA256/size 대사 PASS. 이는 새 전체회귀나 전체납품 완료가 아니다. app88.0286/infra79.8864 coverage gate RED 유지, 부모 배정 두 owning test worker의 후속commit을 기다리며 자동 원천 bridge·영속 출력·브라우저 동일고정값 대사를 계속한다. [행별 현재 판정](acceptance-current-review/README.md)을 따른다.
