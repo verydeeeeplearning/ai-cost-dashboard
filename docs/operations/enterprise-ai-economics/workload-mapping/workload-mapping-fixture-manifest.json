@@ -1,0 +1,37 @@
+{
+  "fixtureId": "WORKLOAD-MAPPING-2026-10-07",
+  "scopeIds": ["mapping-demo", "mapping-customer-synthetic", "mapping-second-organization"],
+  "organizationId": "00000000-0000-4000-8000-000000000201",
+  "otherOrganizationId": "00000000-0000-4000-8000-000000000202",
+  "actorUserId": "00000000-0000-4000-8000-000000000101",
+  "dataModes": ["demo", "customer"],
+  "dataClass": "synthetic_fixture; fixed bundled public workbook calculation inputs",
+  "period": {
+    "start": "2026-10-01T00:00:00.000Z",
+    "end": "2026-11-01T00:00:00.000Z",
+    "timeZone": "Asia/Seoul"
+  },
+  "populationId": "declared-cohort",
+  "unit": "request",
+  "sourceQuantity": "100",
+  "expectedAllocations": [
+    {
+      "quantity": "60",
+      "share": "0.6"
+    },
+    {
+      "quantity": "30",
+      "share": "0.3"
+    }
+  ],
+  "unallocated": {
+    "quantity": "10",
+    "share": "0.1"
+  },
+  "oracle": "100 = 60 + 30 + 10; 1 = 0.6 + 0.3 + 0.1; independent literal expectations",
+  "sourceScenario": "test/support/project-http.ts HTTP_INPUT (PARITY_SCENARIOS[0]); actual platform save + local core calculation",
+  "sourcePinning": "Each test pins actual server UUID scenario revision, current head, full input hash; no template-name auto-link",
+  "evidence": "test/support/workload-mapping-evidence.ts actual typed source/rights/capture/evidence/service applicability, estimated synthetic telemetry",
+  "claimBasis": "declared_assumption; syntheticDependency=true forced on demo/customer registrations",
+  "constraints": "no external source fetch, model API, live customer credentials, operating DB, server process, push/merge/deploy"
+}

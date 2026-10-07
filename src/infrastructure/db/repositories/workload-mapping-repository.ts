@@ -145,6 +145,10 @@ export class DrizzleWorkloadMappingRepository implements WorkloadMappingReposito
       source.templateWorkloadId !== r.templateWorkloadId
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
+    const head = await this.database.execute(
+      sql`select id from scenario_revisions where organization_id=${r.organizationId} and scenario_id=${r.scenarioId} and id=${r.scenarioHeadRevisionId}`,
+    )
+    if (head.rows.length !== 1) throw new PlatformError('INTEGRITY_VIOLATION')
     return r
   }
   async saveRegistration(input: Parameters<WorkloadMappingRepository['saveRegistration']>[0]) {
@@ -222,6 +226,10 @@ export class DrizzleWorkloadMappingRepository implements WorkloadMappingReposito
       if (
         !b ||
         b.applicability.target.type !== 'business_service' ||
+        enterpriseEvidenceScopeKey(b.evidence.context) !==
+          enterpriseEvidenceScopeKey(
+            ref.scope === 'public' ? { scope: 'public' } : { scope: 'organization', ...scope },
+          ) ||
         !['exact', 'compatible'].includes(b.applicability.status) ||
         b.evidence.provenance.sourceKind !== ref.dataType
       )

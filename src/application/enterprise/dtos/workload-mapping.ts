@@ -37,6 +37,7 @@ export type WorkloadSplitFields = Omit<WorkloadBindingFields, 'splitPolicyRevisi
   readonly reason: string
 }
 export interface WorkloadBindingView {
+  readonly splitPolicy: { readonly entityId: string; readonly revisionId: string } | null
   readonly binding: ServiceWorkloadBinding
   readonly revision: ServiceWorkloadBindingRevision
   readonly quantityBasis: 'declared_assumption' | 'legacy_declared'

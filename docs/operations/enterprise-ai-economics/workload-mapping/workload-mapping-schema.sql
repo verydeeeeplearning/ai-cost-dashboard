@@ -82,3 +82,19 @@ DO $$ DECLARE t text; BEGIN
 END $$;
 --> statement-breakpoint
 CREATE TRIGGER workload_split_policy_no_delete BEFORE DELETE ON workload_split_policies FOR EACH ROW EXECUTE FUNCTION protect_enterprise_revision();
+
+--> statement-breakpoint
+CREATE FUNCTION validate_workload_split_identity() RETURNS trigger LANGUAGE plpgsql AS $$ DECLARE r workload_split_policy_revisions; BEGIN
+ IF TG_OP='INSERT' THEN
+  IF NEW.generation<>0 OR NEW.current_revision_id IS NOT NULL THEN RAISE EXCEPTION 'workload split identity must start empty'; END IF;
+ ELSE
+  IF NEW.id<>OLD.id OR NEW.organization_id<>OLD.organization_id OR NEW.data_mode<>OLD.data_mode OR NEW.project_id<>OLD.project_id OR NEW.project_workload_id<>OLD.project_workload_id OR NEW.scenario_revision_id<>OLD.scenario_revision_id OR NEW.created_by<>OLD.created_by OR NEW.created_at<>OLD.created_at THEN RAISE EXCEPTION 'workload split identity scope is immutable'; END IF;
+  IF NEW.current_revision_id IS DISTINCT FROM OLD.current_revision_id OR NEW.generation<>OLD.generation THEN
+   SELECT * INTO r FROM workload_split_policy_revisions WHERE organization_id=NEW.organization_id AND data_mode=NEW.data_mode AND policy_id=NEW.id AND id=NEW.current_revision_id;
+   IF r.id IS NULL OR NEW.generation<>OLD.generation+1 OR r.revision_no<>NEW.generation OR r.parent_revision_id IS DISTINCT FROM OLD.current_revision_id OR r.created_at<>NEW.updated_at THEN RAISE EXCEPTION 'invalid workload split head'; END IF;
+  END IF;
+ END IF;
+ RETURN NEW;
+END $$;
+--> statement-breakpoint
+CREATE TRIGGER workload_split_identity BEFORE INSERT OR UPDATE ON workload_split_policies FOR EACH ROW EXECUTE FUNCTION validate_workload_split_identity();

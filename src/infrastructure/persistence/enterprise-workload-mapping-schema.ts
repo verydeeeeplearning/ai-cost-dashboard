@@ -59,7 +59,7 @@ export const workloadBindingFieldsSchema = z.strictObject({
 export const workloadSplitFieldsSchema = workloadBindingFieldsSchema
   .omit({ splitPolicyRevisionId: true })
   .extend({ reason: z.string().trim().min(1).max(2000) })
-export function workloadMappingHash(value: { payloadHash: string }) {
+export function workloadMappingHash<T extends { payloadHash: string }>(value: T) {
   return createHash('sha256')
     .update(
       canonicalJson(Object.fromEntries(Object.entries(value).filter(([k]) => k !== 'payloadHash'))),

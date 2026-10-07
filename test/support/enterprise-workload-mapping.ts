@@ -1,3 +1,4 @@
+import { recordWorkloadMappingAudit } from '@/application/enterprise/use-cases/workload-mappings'
 import { readFile } from 'node:fs/promises'
 import { sql } from 'drizzle-orm'
 import type {
@@ -60,7 +61,10 @@ export function mappingUnitOfWork(
       }),
   }
 }
-export async function createWorkloadMappingFixture(onQuery?: (query: string) => void) {
+export async function createWorkloadMappingFixture(
+  onQuery?: (query: string) => void,
+  dataMode: 'demo' | 'customer' = 'demo',
+) {
   const f = await createProjectHttpFixture(onQuery),
     now = new Date('2026-10-07T00:00:00.000Z')
   const presence = await f.database.client.query<{ name: string | null }>(
@@ -74,7 +78,7 @@ export async function createWorkloadMappingFixture(onQuery?: (query: string) => 
       ),
     )
   const unitOfWork = mappingUnitOfWork(f.database.db, () => now.toISOString()),
-    scope = { organizationId: ORG_ID, dataMode: 'demo' as const },
+    scope = { organizationId: ORG_ID, dataMode },
     context = { actor: await f.deps.currentActor.current(), requestId: 'mapping-fixture', now }
   const serviceCommands = new BusinessServices({
     ...f.deps,
@@ -95,5 +99,25 @@ export async function createWorkloadMappingFixture(onQuery?: (query: string) => 
   ])
   const project = await f.project(),
     saved = await f.scenario(project.id)
-  return { ...f, unitOfWork, scope, context, services, project, saved }
+  return {
+    ...f,
+    newProject: f.project,
+    serviceCommands,
+    serviceFields: fields,
+    projectDeps: f.deps,
+    unitOfWork,
+    scope,
+    context,
+    services,
+    project,
+    saved,
+    deps: {
+      ...f.deps,
+      requestNow: () => now,
+      unitOfWork,
+      idempotency: { ...f.deps.idempotency, unitOfWork },
+      capabilities: enterpriseCapabilities({ workload_mappings: true }),
+      audit: recordWorkloadMappingAudit,
+    },
+  }
 }
