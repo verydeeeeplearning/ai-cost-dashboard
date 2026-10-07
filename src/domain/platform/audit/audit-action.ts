@@ -16,6 +16,8 @@ const revisionSpec = (target: string): AuditActionSpecification =>
   spec(target, ['revisionId', 'generation', 'dataMode'], false, true)
 const evidenceSpec = (): AuditActionSpecification =>
   spec('enterprise_evidence', ['revisionId', 'generation', 'dataMode', 'reasonCode'], false, true)
+const operatingSpec = (target: string): AuditActionSpecification =>
+  spec(target, ['serviceId', 'revisionId', 'generation', 'dataMode'], false, true)
 
 const observationSpec = (afterRevision = false, beforeRevision = false) =>
   spec(
@@ -27,6 +29,15 @@ const observationSpec = (afterRevision = false, beforeRevision = false) =>
 
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'enterprise.operating_model_revised': operatingSpec('operating_model'),
+  'enterprise.demand_policy_revised': operatingSpec('demand_policy'),
+  'enterprise.redeployment_plan_revised': operatingSpec('redeployment_plan'),
+  'enterprise.redeployment_event_recorded': spec(
+    'redeployment_plan',
+    ['serviceId', 'revisionId', 'generation', 'dataMode', 'eventId', 'stage'],
+    false,
+    true,
+  ),
   'enterprise.measurement.previewed': observationSpec(),
   'enterprise.measurement.validated': observationSpec(),
   'enterprise.measurement.rejected': observationSpec(),
@@ -362,6 +373,16 @@ const observationDetails = {
 }
 
 const ENTERPRISE_AUDIT_DETAILS = {
+  'enterprise.operating_model_revised': { ...revisionDetails, serviceId: uuid },
+  'enterprise.demand_policy_revised': { ...revisionDetails, serviceId: uuid },
+  'enterprise.redeployment_plan_revised': { ...revisionDetails, serviceId: uuid },
+  'enterprise.redeployment_event_recorded': {
+    ...revisionDetails,
+    serviceId: uuid,
+    eventId: uuid,
+    stage: (value: unknown) =>
+      ['planned', 'assignment_confirmed', 'executed', 'observed'].includes(value as string),
+  },
   'enterprise.measurement.previewed': { ...observationDetails, generation: count },
   'enterprise.measurement.validated': observationDetails,
   'enterprise.measurement.rejected': observationDetails,

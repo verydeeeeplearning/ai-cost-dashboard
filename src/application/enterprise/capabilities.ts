@@ -11,6 +11,7 @@ export const ENTERPRISE_FEATURES = [
   'values',
   'revenue',
   'tca',
+  'operations',
 ] as const
 export type EnterpriseFeature = (typeof ENTERPRISE_FEATURES)[number]
 export type EnterpriseCapabilities = Readonly<Record<EnterpriseFeature, boolean>>

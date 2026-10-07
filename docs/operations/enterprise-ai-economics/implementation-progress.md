@@ -127,3 +127,7 @@ worker의 실제 diskDB 교차12시험이 통합에서 PASS했습니다. evidenc
 투자/계약/포트폴리오/예산/소비/자본/비교와 관측/매출/Economic1의55개 leaf handler를 Next 경로로 등록했습니다. 이 수는 작업 완료 수가 아닙니다. writer 설정은 명시적 flag이며 기본 비활성입니다. 유한 문서 dispatcher는 구형 결과1~2 reader를 보존하고 TC3/Decision1/Portfolio1/Economic1을 정확한 reader로 연결합니다. 관측·매출의 strict reader도 로컬 복원에 연결했습니다.
 
 실제 common 관측 HTTP/DB·암호화 로컬 복원7개, 기존 관측 HTTP6개, Economic1/매출10개 = 4파일23시험이 통과했습니다. 유한 dispatcher·TC 복원·common 관측의3파일11시험, 기존 백업/관측4파일20시험, typecheck/owning lint/arch1395modules6947deps가 통과했습니다. 공통 시험은 실제 저장·감사·멱등·현재 DB 역할/권리·복원이며 문서 내용과 원천은 명시적 합성 fixture입니다. 실제 고객 연결, 독립 PostgreSQL session 경합, 관측의 전체 Economic1 서버 여정/11화면 연결 및 전체180 기준은 후속 교차검증입니다.
+
+### 2026-10-07 운영 leaf 선행 감사 계약
+
+운영 모델·수요 정책·재투입 계획 개정과 재투입 단계 사건의 공통 감사 4개를 등록했습니다. 최초 before:null과 후속 개정을 허용하고 after 개정은 필수입니다. 서비스/개정/event UUID, 양의 generation, demo/customer 및 planned/assignment_confirmed/executed/observed만 허용합니다. 원문·금액·임의 단계는 거부합니다. operations capability와 서버 writer flag는 기본 비활성입니다. 감사 국소5개와 기존 감사42개, typecheck와 변경 lint가 통과했습니다. 운영 실제 저장/실행 증거/API/화면 여정은 별도 leaf 및 통합 검증으로 남습니다.
