@@ -38,6 +38,37 @@ export {
   modelPerformanceWithdrawals,
 } from './model-performance'
 export { organizationFxPolicies } from './fx-policies'
+export { businessServices, businessServiceRevisions } from './enterprise-context'
+export {
+  outcomeDefinitionRevisions,
+  workloadRequirementRevisions,
+  businessServiceOutcomeDefinitions,
+  businessServiceRequirements,
+  measurementImports,
+  measurementDatasets,
+  measurementDatasetRevisions,
+} from './enterprise-measurements'
+export {
+  decisionCases,
+  decisionCaseRevisions,
+  decisionAlternativeIdentities,
+  decisionAlternativeRevisions,
+  decisionCaseAlternativeRefs,
+  decisionCaseServiceTargets,
+  decisionAlternativeComponents,
+  decisionAlternativeCostRefs,
+  decisionRunClassificationRefs,
+  enterpriseDecisionEvaluations,
+  enterpriseDecisionEvaluationAlternatives,
+  enterpriseDecisionRecords,
+} from './enterprise-decisions'
+export {
+  projectWorkloads,
+  projectWorkloadMappings,
+  serviceWorkloadBindings,
+  serviceWorkloadBindingRevisions,
+  serviceWorkloadAllocations,
+} from './enterprise-workloads'
 export {
   billingConnections,
   billingImports,
@@ -46,3 +77,12 @@ export {
   billingProjectMappings,
   actualPeriodMappings,
 } from './billing'
+export {
+  tcaLedgers,
+  tcaBoundaryRevisions,
+  tcaBoundaryWorkloads,
+  tcaCostLineRevisions,
+  tcaCostLineWorkloads,
+  tcaLedgerRevisions,
+  tcaLedgerLines,
+} from './tca-ledger'

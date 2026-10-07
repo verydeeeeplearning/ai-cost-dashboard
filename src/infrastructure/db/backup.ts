@@ -5,12 +5,19 @@ import { spawn } from 'node:child_process'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { Client } from 'pg'
 import { PGlite } from '@electric-sql/pglite'
+import { drizzle } from 'drizzle-orm/pglite'
 import { z } from 'zod'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { parseResultDocument } from '@/infrastructure/persistence/result-document-schema'
 import { resultHashOf } from '@/application/platform/calculation/result-hash'
 import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
 import { parsePlatformConfig } from '@/infrastructure/config/platform-config'
+import { DrizzleBusinessServiceRepository } from './repositories/business-service-repository'
+import { DrizzleDecisionCaseRepository } from './repositories/decision-case-repository'
+import { DrizzleEnterpriseEvaluationRepository } from './repositories/enterprise-evaluation-repository'
+import { DrizzleEnterpriseMeasurementRepository } from './repositories/enterprise-measurement-repository'
+import { DrizzleCostLedgerRepository } from './repositories/tca-ledger-repository'
+import type { EnterpriseScope } from '@/domain/enterprise/context'
 
 const MAGIC = Buffer.from('ACDBBACK1')
 const MAX_SQL_BYTES = 512 * 1024 * 1024
@@ -242,6 +249,52 @@ async function verifyBillingEvidence(pg: PGlite): Promise<void> {
   }
 }
 
+/** 행 대사에 더해 신규 형식의 strict reader와 내부 해시·typed 참조도 검사한다. */
+async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): Promise<void> {
+  const db = drizzle({ client: pg })
+  const services = new DrizzleBusinessServiceRepository(db)
+  const cases = new DrizzleDecisionCaseRepository(db)
+  const evaluations = new DrizzleEnterpriseEvaluationRepository(db)
+  const measurements = new DrizzleEnterpriseMeasurementRepository(db)
+  const costLedgers = new DrizzleCostLedgerRepository(db)
+  const readers: readonly [string, (scope: EnterpriseScope, id: string) => Promise<unknown>][] = [
+    ['business_service_revisions', (scope, id) => services.getRevision(scope, id)],
+    [
+      'service_workload_binding_revisions',
+      (scope, id) => services.getWorkloadBindingRevision(scope, id),
+    ],
+    ['enterprise_decision_case_revisions', (scope, id) => cases.getRevision(scope, id)],
+    [
+      'enterprise_decision_alternative_revisions',
+      (scope, id) => cases.getAlternativeRevision(scope, id),
+    ],
+    ['enterprise_decision_evaluations', (scope, id) => evaluations.getById(scope, id)],
+    ['enterprise_decision_records', (scope, id) => evaluations.getDecisionRecord(scope, id)],
+    ['outcome_definition_revisions', (scope, id) => measurements.getOutcomeDefinition(scope, id)],
+    ['workload_requirement_revisions', (scope, id) => measurements.getRequirement(scope, id)],
+    ['measurement_imports', (scope, id) => measurements.getImport(scope, id)],
+    ['measurement_dataset_revisions', (scope, id) => measurements.getDatasetRevision(scope, id)],
+    ['tca_boundary_revisions', (scope, id) => costLedgers.getBoundaryRevision(scope, id)],
+    ['tca_cost_line_revisions', (scope, id) => costLedgers.getCostLineRevision(scope, id)],
+    ['tca_ledger_revisions', (scope, id) => costLedgers.getLedgerRevision(scope, id)],
+  ]
+  for (const [table, read] of readers) {
+    if (!snapshot.tables.some((item) => item.schema === 'public' && item.name === table)) continue
+    const rows = await pg.query<{
+      id: string
+      organization_id: string
+      data_mode: 'demo' | 'customer'
+    }>(`select id,organization_id,data_mode from ${table}`)
+    for (const row of rows.rows) {
+      if (
+        (await read({ organizationId: row.organization_id, dataMode: row.data_mode }, row.id)) ===
+        null
+      )
+        throw new Error('복원한 전사 개정을 읽을 수 없다.')
+    }
+  }
+}
+
 /** 원본 연결 없이 새 메모리 DB에 복원하며, SQL이나 사용자 행을 출력하지 않는다. */
 export async function restoreBackup(file: Buffer, passphrase: string): Promise<BackupSnapshot> {
   const payload = decryptBackup(file, passphrase)
@@ -256,6 +309,7 @@ export async function restoreBackup(file: Buffer, passphrase: string): Promise<B
     const restored = await snapshotOf(read)
     if (canonicalJson(restored) !== canonicalJson(payload.snapshot))
       throw new Error('복원한 행·내용 해시·제약이 백업과 다르다.')
+    await verifyEnterpriseDocuments(pg, restored)
     if (
       !restored.tables.some(
         (table) => table.schema === 'public' && table.name === 'calculation_runs',

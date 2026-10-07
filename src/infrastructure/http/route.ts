@@ -10,6 +10,7 @@ import {
   type PlatformErrorCode,
 } from '@/application/platform/platform-errors'
 import { PlatformDomainError } from '@/domain/platform/platform-error'
+import { DomainError, InvalidInputError } from '@/domain/errors/domain-error'
 import type { Actor } from '@/domain/platform/access/authorize'
 import type { PlatformComponent, PlatformConfig } from '@/infrastructure/config/platform-config'
 import {
@@ -393,6 +394,25 @@ function toFailure(error: unknown): Failure {
   }
   if (error instanceof PlatformDomainError) {
     return { code: error.code, status: null, options: {}, errorName: null, db: null }
+  }
+  if (error instanceof DomainError && error.code !== 'DIVISION_BY_ZERO') {
+    const fieldErrors =
+      error instanceof InvalidInputError && /^[A-Za-z][A-Za-z0-9_.[\]-]{0,199}$/.test(error.field)
+        ? [
+            {
+              path: error.field,
+              code: error.code,
+              message: '입력 값의 범위·단위·참조 관계를 확인합니다.',
+            },
+          ]
+        : []
+    return {
+      code: 'VALIDATION_FAILED',
+      status: null,
+      options: { fieldErrors },
+      errorName: null,
+      db: null,
+    }
   }
   if (error instanceof ApplicationError) {
     switch (error.code) {

@@ -1,0 +1,236 @@
+import 'server-only'
+import { createHash } from 'node:crypto'
+import { z } from 'zod'
+import { canonicalJson } from '@/application/mappers/canonical-json'
+import type { CostLedgerIdentity } from '@/application/tca/ports/cost-ledger-repository'
+import {
+  assertEnterpriseScope,
+  assertEnterpriseTimestamp,
+  assertEnterpriseUuid,
+} from '@/domain/enterprise/context'
+import { assertEnterpriseRevision } from '@/domain/enterprise/revision'
+import {
+  assertCostBoundaryRevision,
+  TCA_CATEGORIES,
+  type CostBoundaryRevision,
+} from '@/domain/tca/cost-boundary-revision'
+import { assertCostLineRevision, type CostLineRevision } from '@/domain/tca/cost-line'
+import type { CostLedgerRevision } from '@/domain/tca/cost-ledger'
+import { calculatedCost, unknownCost, notApplicableCost } from '@/domain/value-objects/cost-value'
+import { Decimal } from '@/domain/value-objects/decimal'
+import { Money, isCurrencyCode } from '@/domain/value-objects/money'
+import {
+  enterpriseScopeSchema,
+  enterpriseRevisionSchema,
+  enterpriseUuidSchema,
+  enterprisePeriodSchema,
+  enterpriseDecimalSchema,
+  enterpriseCostValueSchema,
+  enterpriseEvidenceRefSchema,
+  enterpriseProvenanceSchema,
+} from './enterprise-context-schema'
+
+function check<T>(assertion: (value: T) => void) {
+  return (value: T, ctx: z.RefinementCtx): void => {
+    try {
+      assertion(value)
+    } catch (error) {
+      ctx.addIssue({
+        code: 'custom',
+        message: error instanceof Error ? error.message : '유효하지 않은 비용 자료입니다.',
+      })
+    }
+  }
+}
+const metadata = {
+  ...enterpriseRevisionSchema.shape,
+  ...enterpriseScopeSchema.shape,
+  schemaVersion: z.literal(1),
+}
+const moneySchema = z.strictObject({
+  amount: enterpriseDecimalSchema,
+  currency: z.string().refine(isCurrencyCode),
+})
+const money = (value: z.infer<typeof moneySchema>) =>
+  Money.of(Decimal.parse(value.amount), value.currency)
+const costSchema = enterpriseCostValueSchema.transform((value) =>
+  value.status === 'calculated'
+    ? calculatedCost(money(value.value))
+    : value.status === 'unknown'
+      ? unknownCost(
+          value.reasonCode,
+          value.missingFields,
+          value.knownPartial === undefined ? undefined : money(value.knownPartial),
+        )
+      : notApplicableCost(value.reasonCode),
+)
+
+export const costLedgerIdentitySchema = z
+  .strictObject({
+    ...enterpriseScopeSchema.shape,
+    id: enterpriseUuidSchema,
+    currentRevisionId: enterpriseUuidSchema.nullable(),
+    generation: z.number().int().nonnegative(),
+    createdAt: z.string(),
+    updatedAt: z.string(),
+    createdBy: enterpriseUuidSchema,
+  })
+  .superRefine(
+    check((value: CostLedgerIdentity) => {
+      assertEnterpriseScope(value)
+      assertEnterpriseUuid(value.id)
+      assertEnterpriseTimestamp(value.createdAt, 'createdAt')
+      assertEnterpriseTimestamp(value.updatedAt, 'updatedAt')
+      assertEnterpriseUuid(value.createdBy)
+      if (
+        (value.currentRevisionId === null) !== (value.generation === 0) ||
+        Date.parse(value.updatedAt) < Date.parse(value.createdAt)
+      )
+        throw new Error('원장 head와 생성·갱신 시각이 일치해야 합니다.')
+    }),
+  )
+
+export const costBoundaryRevisionSchema = z
+  .strictObject({
+    ...metadata,
+    target: z.discriminatedUnion('type', [
+      z.strictObject({
+        type: z.literal('service'),
+        serviceId: enterpriseUuidSchema,
+        serviceRevisionId: enterpriseUuidSchema,
+      }),
+      z.strictObject({
+        type: z.literal('project'),
+        projectId: enterpriseUuidSchema,
+        workloadIds: z.array(enterpriseUuidSchema).max(10000),
+      }),
+    ]),
+    period: enterprisePeriodSchema,
+    reportingCurrency: z.string().refine(isCurrencyCode),
+    recognitionBasis: z.enum(['nominal_cash', 'period_cost']),
+    taxonomyVersion: z.literal('tca-taxonomy/1'),
+    taxPolicy: z.enum(['exclude', 'include_nonrecoverable', 'reported']),
+    fxPolicyRevisionId: enterpriseUuidSchema.nullable(),
+    allocationPolicyRevisionId: enterpriseUuidSchema.nullable(),
+    categoryScope: z
+      .array(
+        z.strictObject({
+          categoryId: z.enum(TCA_CATEGORIES),
+          status: z.enum(['included', 'excluded', 'not_applicable', 'unknown']),
+          reason: z.string().max(2000).nullable(),
+          ownerRole: z.string().min(1).max(200),
+        }),
+      )
+      .max(TCA_CATEGORIES.length),
+    expectedInputs: z
+      .array(
+        z.strictObject({
+          key: z.string().min(1).max(200),
+          categoryId: z.enum(TCA_CATEGORIES),
+          required: z.boolean(),
+        }),
+      )
+      .max(10000),
+  })
+  .superRefine(check(assertCostBoundaryRevision))
+
+export const costLineRevisionSchema = z
+  .strictObject({
+    ...metadata,
+    boundaryRevisionId: enterpriseUuidSchema,
+    economicEventId: enterpriseUuidSchema,
+    sourceLineKey: z.string().min(1).max(200),
+    categoryId: z.enum(TCA_CATEGORIES),
+    legacyComponent: z.enum(['compute', 'software', 'facility', 'personnel', 'maintenance']),
+    tags: z.array(z.string().min(1).max(2000)).max(1000),
+    origin: z.enum([
+      'engine_projection',
+      'public_rate_estimate',
+      'organization_record',
+      'manual_assumption',
+    ]),
+    provenance: enterpriseProvenanceSchema,
+    evidenceLevel: z.enum(['observed', 'reported', 'reference', 'assumed', 'mixed']),
+    chargeType: z.enum(['charge', 'tax', 'credit', 'refund', 'adjustment']),
+    originalAmount: costSchema,
+    fx: z
+      .strictObject({
+        revisionId: enterpriseUuidSchema,
+        fromCurrency: z.string().refine(isCurrencyCode),
+        toCurrency: z.string().refine(isCurrencyCode),
+        rate: enterpriseDecimalSchema,
+      })
+      .nullable(),
+    quantity: z
+      .strictObject({ value: enterpriseDecimalSchema, unit: z.string().min(1).max(200) })
+      .nullable(),
+    rate: moneySchema.transform(money).nullable(),
+    rateUnitQuantity: enterpriseDecimalSchema.nullable(),
+    servicePeriod: enterprisePeriodSchema,
+    cashDate: z.string().nullable(),
+    recognitionPolicy: z.enum(['as_reported', 'calendar_days', 'equal_months']),
+    recurrence: z.enum(['one_time', 'recurring', 'metered']),
+    inclusion: z.enum([
+      'separate',
+      'included_in_other',
+      'allocation_decomposition',
+      'excluded',
+      'unresolved',
+    ]),
+    includedInLineId: enterpriseUuidSchema.nullable(),
+    scope: z.discriminatedUnion('kind', [
+      z.strictObject({ kind: z.literal('unallocated') }),
+      z.strictObject({
+        kind: z.literal('direct_workload'),
+        projectWorkloadId: enterpriseUuidSchema,
+      }),
+      z.strictObject({
+        kind: z.literal('shared_pool'),
+        resourceId: enterpriseUuidSchema,
+        resourceRevisionId: enterpriseUuidSchema,
+      }),
+    ]),
+    ownerRole: z.string().min(1).max(200),
+    taxRecoverable: z.boolean().nullable(),
+    evidence: z.array(enterpriseEvidenceRefSchema).max(1000),
+    assumptions: z.array(z.string().min(1).max(2000)).max(1000),
+  })
+  .superRefine(check(assertCostLineRevision))
+
+export const costLedgerRevisionSchema = z
+  .strictObject({
+    ...metadata,
+    boundaryRevisionId: enterpriseUuidSchema,
+    lines: z.array(costLineRevisionSchema).max(10000),
+  })
+  .superRefine(check((value: CostLedgerRevision) => assertEnterpriseRevision(value)))
+
+export type TcaRevision = CostBoundaryRevision | CostLineRevision | CostLedgerRevision
+
+/** Money와 Decimal은 JSON의 10진 문자열 형식으로 저장하며 추가 속성은 엄격 파서가 거부한다. */
+export function toTcaRevisionPayload(revision: TcaRevision): Record<string, unknown> {
+  return JSON.parse(JSON.stringify(revision)) as Record<string, unknown>
+}
+
+/** payloadHash만 제외한 typed payload다. 배열·원천 Decimal 문자열의 순서와 의미를 보존한다. */
+export function computeTcaRevisionHash(revision: TcaRevision): string {
+  const wire = toTcaRevisionPayload(revision)
+  const parsed =
+    'target' in wire
+      ? costBoundaryRevisionSchema.parse(wire)
+      : 'lines' in wire
+        ? costLedgerRevisionSchema.parse(wire)
+        : costLineRevisionSchema.parse(wire)
+  const payload = Object.fromEntries(
+    Object.entries(toTcaRevisionPayload(parsed)).filter(([key]) => key !== 'payloadHash'),
+  )
+  return createHash('sha256').update(canonicalJson(payload)).digest('hex')
+}
+
+/** 도메인의 Money 값은 저장 형식으로 변환한 뒤 엄격하게 파싱한다. */
+export function parseTcaRevision<T extends TcaRevision>(
+  value: T,
+  schema: { parse: (input: unknown) => T },
+): T {
+  return schema.parse(toTcaRevisionPayload(value))
+}

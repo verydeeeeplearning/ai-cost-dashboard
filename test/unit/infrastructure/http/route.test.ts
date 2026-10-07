@@ -3,6 +3,11 @@ import { describe, expect, it, vi } from 'vitest'
 import { ApplicationError } from '@/application/errors'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { PlatformDomainError } from '@/domain/platform/platform-error'
+import {
+  InvalidInputError,
+  InvalidDecimalError,
+  DivisionByZeroError,
+} from '@/domain/errors/domain-error'
 import { parsePlatformConfig, type PlatformConfig } from '@/infrastructure/config/platform-config'
 import { defineRoute, type RouteDefinition } from '@/infrastructure/http/route'
 import { callRoute } from '../../../support/http'
@@ -65,6 +70,30 @@ const request = (init?: RequestInit, url = 'http://localhost:3000/api/probe/1') 
   new Request(url, init)
 
 describe('defineRoute', () => {
+  it.each([
+    new InvalidInputError('period.end', '비공개 비용 원문'),
+    new InvalidDecimalError('비공개 비용 원문'),
+  ])('경제성 입력 규칙 위반은 내부 원문 없는 422로 응답한다: %s', async (error) => {
+    const { handler, lines } = setup({
+      handle: async () => {
+        throw error
+      },
+    })
+    const response = await callRoute(handler, request(), { id: '1' })
+    expect(response).toMatchObject({ status: 422, body: { code: 'VALIDATION_FAILED' } })
+    expect(JSON.stringify({ body: response.body, lines })).not.toContain('비공개 비용 원문')
+  })
+  it('예상하지 못한 0 나누기는 입력 오류로 숨기지 않는다', async () => {
+    const { handler } = setup({
+      handle: async () => {
+        throw new DivisionByZeroError()
+      },
+    })
+    expect(await callRoute(handler, request(), { id: '1' })).toMatchObject({
+      status: 500,
+      body: { code: 'INTERNAL_ERROR' },
+    })
+  })
   it.each(['MODEL_UNRESOLVED', 'MODEL_AMBIGUOUS'] as const)(
     '모델 대응 오류 %s 값을 422로 반환하며, 내부 대응과 원문을 노출하지 않는다',
     async (code) => {

@@ -1,0 +1,402 @@
+import 'server-only'
+import { sql } from 'drizzle-orm'
+import type {
+  CostLedgerIdentity,
+  CostLedgerRepository,
+} from '@/application/tca/ports/cost-ledger-repository'
+import { canonicalJson } from '@/application/mappers/canonical-json'
+import { PlatformError } from '@/application/platform/platform-errors'
+import { assertSameEnterpriseScope, type EnterpriseScope } from '@/domain/enterprise/context'
+import type { EnterpriseRevision } from '@/domain/enterprise/revision'
+import type { CostBoundaryRevision } from '@/domain/tca/cost-boundary-revision'
+import { knownLineAmount, type CostLineRevision } from '@/domain/tca/cost-line'
+import { evaluateCostLedger, type CostLedgerRevision } from '@/domain/tca/cost-ledger'
+import { costInclusionGraph } from '@/domain/tca/inclusion-graph'
+import {
+  costBoundaryRevisionSchema,
+  costLineRevisionSchema,
+  costLedgerRevisionSchema,
+  costLedgerIdentitySchema,
+  computeTcaRevisionHash,
+  parseTcaRevision,
+  toTcaRevisionPayload,
+  type TcaRevision,
+} from '@/infrastructure/persistence/tca-ledger-schema'
+import type { PlatformDatabase } from './platform-database'
+import { DrizzleBusinessServiceRepository } from './business-service-repository'
+
+type Row = Record<string, unknown>
+const same = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b).toLowerCase()
+const nullable = (a: unknown, b: unknown) => (a === null || b === null ? a === b : same(a, b))
+const time = (a: unknown) => new Date(a as string | Date).getTime()
+
+/** 현재 권한은 서버 유스케이스가 검사한다. 저장소는 고정 자료의 정합성과 트랜잭션을 검사한다. */
+export class DrizzleCostLedgerRepository implements CostLedgerRepository {
+  constructor(
+    private readonly database: PlatformDatabase,
+    private readonly inWriteTransaction = false,
+  ) {}
+  private write() {
+    if (!this.inWriteTransaction)
+      throw new Error('비용 원장 쓰기는 쓰기 트랜잭션에서만 사용할 수 있습니다.')
+  }
+  private hash(value: TcaRevision) {
+    if (computeTcaRevisionHash(value) !== value.payloadHash)
+      throw new PlatformError('INTEGRITY_VIOLATION')
+  }
+  private verified(row: Row, value: TcaRevision) {
+    this.hash(value)
+    if (
+      !same(row.id, value.id) ||
+      !same(row.entity_id, value.entityId) ||
+      !same(row.organization_id, value.organizationId) ||
+      row.data_mode !== value.dataMode ||
+      row.revision_no !== value.revisionNo ||
+      !nullable(row.parent_revision_id, value.parentRevisionId) ||
+      row.schema_version !== value.schemaVersion ||
+      row.payload_hash !== value.payloadHash ||
+      !same(row.created_by, value.createdBy) ||
+      time(row.created_at) !== Date.parse(value.createdAt) ||
+      canonicalJson(row.payload) !== canonicalJson(toTcaRevisionPayload(value))
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+  }
+  private unsupportedBoundary(value: CostBoundaryRevision, writing: boolean) {
+    if (value.fxPolicyRevisionId !== null || value.allocationPolicyRevisionId !== null)
+      throw new PlatformError(
+        writing ? 'UNSUPPORTED_SCHEMA_VERSION' : 'INTEGRITY_VIOLATION',
+        '고정 환산·배부 정책의 검증 저장소가 연결되지 않았습니다.',
+      )
+  }
+  private unsupportedLine(value: CostLineRevision, writing: boolean) {
+    if (
+      value.fx !== null ||
+      value.scope.kind === 'shared_pool' ||
+      value.evidence.length !== 0 ||
+      value.origin !== 'manual_assumption'
+    )
+      throw new PlatformError(
+        writing ? 'UNSUPPORTED_SCHEMA_VERSION' : 'INTEGRITY_VIOLATION',
+        '가격·청구·원천 근거와 공유 자원의 고정 참조 검증이 아직 지원되지 않습니다.',
+      )
+  }
+  private async parent(
+    table: 'tca_boundary_revisions' | 'tca_cost_line_revisions',
+    value: EnterpriseRevision & EnterpriseScope,
+  ) {
+    if (value.parentRevisionId === null) return
+    const result = await this.database.execute(
+      sql`select revision_no,created_at from ${sql.identifier(table)} where id=${value.parentRevisionId} and entity_id=${value.entityId} and organization_id=${value.organizationId} and data_mode=${value.dataMode}`,
+    )
+    const prior = result.rows[0]
+    if (
+      prior === undefined ||
+      prior.revision_no !== value.revisionNo - 1 ||
+      time(prior.created_at) > Date.parse(value.createdAt)
+    )
+      throw new PlatformError('VALIDATION_FAILED')
+  }
+  async insertLedger(ledger: CostLedgerIdentity): Promise<void> {
+    this.write()
+    const value = costLedgerIdentitySchema.parse(ledger)
+    if (value.generation !== 0 || value.currentRevisionId !== null)
+      throw new PlatformError('VALIDATION_FAILED')
+    await this.database.execute(
+      sql`insert into tca_ledgers(id,organization_id,data_mode,current_revision_id,generation,created_by,created_at,updated_at) values(${value.id},${value.organizationId},${value.dataMode},null,0,${value.createdBy},${new Date(value.createdAt)},${new Date(value.updatedAt)})`,
+    )
+  }
+  async getLedger(scope: EnterpriseScope, ledgerId: string): Promise<CostLedgerIdentity | null> {
+    const result = await this.database.execute(
+        sql`select * from tca_ledgers where id=${ledgerId} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode}`,
+      ),
+      row = result.rows[0]
+    if (row === undefined) return null
+    const parsed = costLedgerIdentitySchema.safeParse({
+      id: row.id,
+      organizationId: row.organization_id,
+      dataMode: row.data_mode,
+      currentRevisionId: row.current_revision_id,
+      generation: row.generation,
+      createdAt: new Date(row.created_at as Date).toISOString(),
+      updatedAt: new Date(row.updated_at as Date).toISOString(),
+      createdBy: row.created_by,
+    })
+    if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
+    if (parsed.data.currentRevisionId !== null) {
+      const head = await this.database.execute(
+        sql`select entity_id,revision_no from tca_ledger_revisions where id=${parsed.data.currentRevisionId} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode}`,
+      )
+      if (
+        !same(head.rows[0]?.entity_id, ledgerId) ||
+        head.rows[0]?.revision_no !== parsed.data.generation
+      )
+        throw new PlatformError('INTEGRITY_VIOLATION')
+    }
+    return parsed.data
+  }
+  private async boundaryReferences(value: CostBoundaryRevision, writing: boolean) {
+    this.unsupportedBoundary(value, writing)
+    const failure = () => new PlatformError(writing ? 'NOT_FOUND' : 'INTEGRITY_VIOLATION')
+    if (value.target.type === 'service') {
+      const service = await new DrizzleBusinessServiceRepository(this.database).getRevision(
+        value,
+        value.target.serviceRevisionId,
+      )
+      if (service === null || !same(service.entityId, value.target.serviceId)) throw failure()
+    } else {
+      const project = await this.database.execute(
+        sql`select id from projects where id=${value.target.projectId} and organization_id=${value.organizationId}`,
+      )
+      if (project.rows.length !== 1) throw failure()
+      if (writing)
+        for (const id of value.target.workloadIds) {
+          const found = await this.database.execute(
+            sql`select id from project_workloads where id=${id} and organization_id=${value.organizationId} and data_mode=${value.dataMode} and project_id=${value.target.projectId}`,
+          )
+          if (found.rows.length !== 1) throw failure()
+        }
+      else {
+        const links = await this.database.execute(
+          sql`select project_workload_id,position from tca_boundary_workloads where boundary_revision_id=${value.id} and organization_id=${value.organizationId} and data_mode=${value.dataMode} and project_id=${value.target.projectId} order by position`,
+        )
+        if (
+          links.rows.length !== value.target.workloadIds.length ||
+          links.rows.some(
+            (row, index) =>
+              row.position !== index ||
+              !same(
+                row.project_workload_id,
+                value.target.type === 'project' ? value.target.workloadIds[index] : undefined,
+              ),
+          )
+        )
+          throw failure()
+      }
+    }
+  }
+  async insertBoundaryRevision(revision: CostBoundaryRevision): Promise<void> {
+    this.write()
+    const value = parseTcaRevision(revision, costBoundaryRevisionSchema)
+    this.hash(value)
+    await this.boundaryReferences(value, true)
+    await this.parent('tca_boundary_revisions', value)
+    const target = value.target
+    await this.database.execute(
+      sql`insert into tca_boundary_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,target_type,project_id,service_id,service_revision_id,period_start,period_end,time_zone,reporting_currency,recognition_basis,tax_policy,fx_policy_revision_id,allocation_policy_revision_id) values(${value.id},${value.organizationId},${value.dataMode},${value.entityId},${value.revisionNo},${value.parentRevisionId},1,${value.payloadHash},${JSON.stringify(toTcaRevisionPayload(value))}::jsonb,${value.createdBy},${new Date(value.createdAt)},${target.type},${target.type === 'project' ? target.projectId : null},${target.type === 'service' ? target.serviceId : null},${target.type === 'service' ? target.serviceRevisionId : null},${new Date(value.period.start)},${new Date(value.period.end)},${value.period.timeZone},${value.reportingCurrency},${value.recognitionBasis},${value.taxPolicy},null,null)`,
+    )
+    if (target.type === 'project')
+      for (const [position, id] of target.workloadIds.entries())
+        await this.database.execute(
+          sql`insert into tca_boundary_workloads(organization_id,data_mode,boundary_revision_id,project_id,project_workload_id,position) values(${value.organizationId},${value.dataMode},${value.id},${target.projectId},${id},${position})`,
+        )
+  }
+  async getBoundaryRevision(
+    scope: EnterpriseScope,
+    revisionId: string,
+  ): Promise<CostBoundaryRevision | null> {
+    const result = await this.database.execute(
+        sql`select * from tca_boundary_revisions where id=${revisionId} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode}`,
+      ),
+      row = result.rows[0]
+    if (row === undefined) return null
+    const parsed = costBoundaryRevisionSchema.safeParse(row.payload)
+    if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
+    const value = parsed.data
+    this.verified(row, value)
+    if (
+      row.target_type !== value.target.type ||
+      !nullable(row.project_id, value.target.type === 'project' ? value.target.projectId : null) ||
+      !nullable(row.service_id, value.target.type === 'service' ? value.target.serviceId : null) ||
+      !nullable(
+        row.service_revision_id,
+        value.target.type === 'service' ? value.target.serviceRevisionId : null,
+      ) ||
+      time(row.period_start) !== Date.parse(value.period.start) ||
+      time(row.period_end) !== Date.parse(value.period.end) ||
+      row.time_zone !== value.period.timeZone ||
+      row.reporting_currency !== value.reportingCurrency ||
+      row.recognition_basis !== value.recognitionBasis ||
+      row.tax_policy !== value.taxPolicy ||
+      row.fx_policy_revision_id !== null ||
+      row.allocation_policy_revision_id !== null
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    await this.boundaryReferences(value, false)
+    return value
+  }
+  async insertCostLineRevision(revision: CostLineRevision): Promise<void> {
+    this.write()
+    const value = parseTcaRevision(revision, costLineRevisionSchema)
+    this.hash(value)
+    this.unsupportedLine(value, true)
+    await this.parent('tca_cost_line_revisions', value)
+    const boundary = await this.getBoundaryRevision(value, value.boundaryRevisionId)
+    if (boundary === null) throw new PlatformError('NOT_FOUND')
+    let projectId: string | null = null
+    if (value.scope.kind === 'direct_workload') {
+      const source = await this.database.execute(
+        sql`select project_id from project_workloads where id=${value.scope.projectWorkloadId} and organization_id=${value.organizationId} and data_mode=${value.dataMode}`,
+      )
+      if (source.rows.length !== 1) throw new PlatformError('NOT_FOUND')
+      projectId = String(source.rows[0]!.project_id)
+      if (
+        boundary.target.type === 'project' &&
+        (!same(projectId, boundary.target.projectId) ||
+          (boundary.target.workloadIds.length > 0 &&
+            !boundary.target.workloadIds.some((id) =>
+              same(
+                id,
+                value.scope.kind === 'direct_workload' ? value.scope.projectWorkloadId : null,
+              ),
+            )))
+      )
+        throw new PlatformError('COMPARISON_SCOPE_MISMATCH')
+    }
+    const known = knownLineAmount(value.originalAmount)
+    await this.database.execute(
+      sql`insert into tca_cost_line_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,boundary_revision_id,economic_event_id,source_line_key,category_id,inclusion,included_in_line_id,amount_state,original_amount,original_currency) values(${value.id},${value.organizationId},${value.dataMode},${value.entityId},${value.revisionNo},${value.parentRevisionId},1,${value.payloadHash},${JSON.stringify(toTcaRevisionPayload(value))}::jsonb,${value.createdBy},${new Date(value.createdAt)},${value.boundaryRevisionId},${value.economicEventId},${value.sourceLineKey},${value.categoryId},${value.inclusion},${value.includedInLineId},${value.originalAmount.status},${known?.amount.toString() ?? null},${known?.currency ?? null})`,
+    )
+    if (value.scope.kind === 'direct_workload')
+      await this.database.execute(
+        sql`insert into tca_cost_line_workloads(organization_id,data_mode,boundary_revision_id,line_revision_id,project_id,project_workload_id) values(${value.organizationId},${value.dataMode},${value.boundaryRevisionId},${value.id},${projectId},${value.scope.projectWorkloadId})`,
+      )
+  }
+  private line(row: Row): CostLineRevision {
+    const parsed = costLineRevisionSchema.safeParse(row.payload)
+    if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
+    const value = parsed.data
+    this.verified(row, value)
+    this.unsupportedLine(value, false)
+    const known = knownLineAmount(value.originalAmount)
+    if (
+      !same(row.boundary_revision_id, value.boundaryRevisionId) ||
+      !same(row.economic_event_id, value.economicEventId) ||
+      row.source_line_key !== value.sourceLineKey ||
+      row.category_id !== value.categoryId ||
+      row.inclusion !== value.inclusion ||
+      !nullable(row.included_in_line_id, value.includedInLineId) ||
+      row.amount_state !== value.originalAmount.status ||
+      row.original_amount !== (known?.amount.toString() ?? null) ||
+      row.original_currency !== (known?.currency ?? null) ||
+      !nullable(
+        row.link_workload_id,
+        value.scope.kind === 'direct_workload' ? value.scope.projectWorkloadId : null,
+      )
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    return value
+  }
+  async getCostLineRevision(
+    scope: EnterpriseScope,
+    revisionId: string,
+  ): Promise<CostLineRevision | null> {
+    const result = await this.database.execute(
+      sql`select l.*,w.project_workload_id as link_workload_id from tca_cost_line_revisions l left join tca_cost_line_workloads w on w.line_revision_id=l.id where l.id=${revisionId} and l.organization_id=${scope.organizationId} and l.data_mode=${scope.dataMode}`,
+    )
+    return result.rows[0] === undefined ? null : this.line(result.rows[0])
+  }
+  async saveLedgerRevision(
+    scope: EnterpriseScope,
+    input: Parameters<CostLedgerRepository['saveLedgerRevision']>[1],
+  ): Promise<boolean> {
+    this.write()
+    const result = await this.database.execute(
+        sql`select * from tca_ledgers where id=${input.revision.entityId} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode} for update`,
+      ),
+      row = result.rows[0]
+    if (row === undefined) throw new PlatformError('NOT_FOUND')
+    if (
+      row.generation !== input.expectedGeneration ||
+      !nullable(row.current_revision_id, input.expectedRevisionId)
+    )
+      return false
+    const value = parseTcaRevision(input.revision, costLedgerRevisionSchema)
+    assertSameEnterpriseScope(scope, value)
+    this.hash(value)
+    if (
+      value.revisionNo !== input.expectedGeneration + 1 ||
+      !nullable(value.parentRevisionId, input.expectedRevisionId) ||
+      Date.parse(value.createdAt) < time(row.updated_at)
+    )
+      throw new PlatformError('VALIDATION_FAILED')
+    const boundary = await this.getBoundaryRevision(scope, value.boundaryRevisionId)
+    if (boundary === null) throw new PlatformError('NOT_FOUND')
+    evaluateCostLedger(boundary, value)
+    if (value.lines.length > 0) {
+      const persisted = await this.database.execute(
+        sql`select l.*,w.project_workload_id as link_workload_id from tca_cost_line_revisions l left join tca_cost_line_workloads w on w.line_revision_id=l.id where l.organization_id=${scope.organizationId} and l.data_mode=${scope.dataMode} and l.boundary_revision_id=${boundary.id} and l.id in (${sql.join(
+          value.lines.map((line) => sql`${line.id}::uuid`),
+          sql`,`,
+        )})`,
+      )
+      const byId = new Map(
+        persisted.rows.map((row) => {
+          const fixed = this.line(row)
+          return [fixed.id.toLowerCase(), fixed] as const
+        }),
+      )
+      for (const line of value.lines) {
+        const stored = byId.get(line.id.toLowerCase())
+        if (stored === undefined) throw new PlatformError('NOT_FOUND')
+        if (
+          canonicalJson(toTcaRevisionPayload(stored)) !== canonicalJson(toTcaRevisionPayload(line))
+        )
+          throw new PlatformError('INTEGRITY_VIOLATION')
+      }
+    }
+    await this.database.execute(
+      sql`insert into tca_ledger_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,boundary_revision_id) values(${value.id},${value.organizationId},${value.dataMode},${value.entityId},${value.revisionNo},${value.parentRevisionId},1,${value.payloadHash},${JSON.stringify(toTcaRevisionPayload(value))}::jsonb,${value.createdBy},${new Date(value.createdAt)},${value.boundaryRevisionId})`,
+    )
+    const positions = new Map(value.lines.map((line, index) => [line.id.toLowerCase(), index]))
+    for (const line of costInclusionGraph(value.lines).ordered)
+      await this.database.execute(
+        sql`insert into tca_ledger_lines(organization_id,data_mode,ledger_revision_id,boundary_revision_id,line_revision_id,line_entity_id,parent_line_entity_id,source_line_key,economic_event_id,inclusion,position) values(${value.organizationId},${value.dataMode},${value.id},${value.boundaryRevisionId},${line.id},${line.entityId},${line.includedInLineId},${line.sourceLineKey},${line.economicEventId},${line.inclusion},${positions.get(line.id.toLowerCase())!})`,
+      )
+    await this.database.execute(
+      sql`update tca_ledgers set current_revision_id=${value.id},generation=${value.revisionNo},updated_at=${new Date(value.createdAt)} where id=${value.entityId} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode}`,
+    )
+    return true
+  }
+  async getLedgerRevision(
+    scope: EnterpriseScope,
+    revisionId: string,
+  ): Promise<CostLedgerRevision | null> {
+    const result = await this.database.execute(
+        sql`select * from tca_ledger_revisions where id=${revisionId} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode}`,
+      ),
+      row = result.rows[0]
+    if (row === undefined) return null
+    const parsed = costLedgerRevisionSchema.safeParse(row.payload)
+    if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
+    const value = parsed.data
+    this.verified(row, value)
+    if (!same(row.boundary_revision_id, value.boundaryRevisionId))
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    const members = await this.database.execute(
+      sql`select l.*,w.project_workload_id as link_workload_id,m.position,m.line_entity_id,m.parent_line_entity_id,m.source_line_key as member_source,m.economic_event_id as member_event,m.inclusion as member_inclusion from tca_ledger_lines m join tca_cost_line_revisions l on l.id=m.line_revision_id left join tca_cost_line_workloads w on w.line_revision_id=l.id where m.ledger_revision_id=${revisionId} and m.organization_id=${scope.organizationId} and m.data_mode=${scope.dataMode} order by m.position`,
+    )
+    if (members.rows.length !== value.lines.length) throw new PlatformError('INTEGRITY_VIOLATION')
+    for (const [index, member] of members.rows.entries()) {
+      const line = this.line(member)
+      if (
+        member.position !== index ||
+        !same(member.line_entity_id, line.entityId) ||
+        !nullable(member.parent_line_entity_id, line.includedInLineId) ||
+        member.member_source !== line.sourceLineKey ||
+        !same(member.member_event, line.economicEventId) ||
+        member.member_inclusion !== line.inclusion ||
+        canonicalJson(toTcaRevisionPayload(line)) !==
+          canonicalJson(toTcaRevisionPayload(value.lines[index]!))
+      )
+        throw new PlatformError('INTEGRITY_VIOLATION')
+    }
+    const boundary = await this.getBoundaryRevision(scope, value.boundaryRevisionId)
+    if (boundary === null) throw new PlatformError('INTEGRITY_VIOLATION')
+    try {
+      evaluateCostLedger(boundary, value)
+    } catch {
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    }
+    return value
+  }
+}

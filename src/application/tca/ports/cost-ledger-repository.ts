@@ -1,0 +1,36 @@
+import type { EnterpriseScope } from '@/domain/enterprise/context'
+import type { CostBoundaryRevision } from '@/domain/tca/cost-boundary-revision'
+import type { CostLineRevision } from '@/domain/tca/cost-line'
+import type { CostLedgerRevision } from '@/domain/tca/cost-ledger'
+
+export interface CostLedgerIdentity extends EnterpriseScope {
+  readonly id: string
+  readonly currentRevisionId: string | null
+  readonly generation: number
+  readonly createdAt: string
+  readonly updatedAt: string
+  readonly createdBy: string
+}
+
+/** 현재 사용자·멤버십 권한은 서버 유스케이스가 같은 transaction 안에서 검사한다. */
+export interface CostLedgerRepository {
+  insertLedger(ledger: CostLedgerIdentity): Promise<void>
+  insertBoundaryRevision(revision: CostBoundaryRevision): Promise<void>
+  insertCostLineRevision(revision: CostLineRevision): Promise<void>
+  getLedger(scope: EnterpriseScope, ledgerId: string): Promise<CostLedgerIdentity | null>
+  getBoundaryRevision(
+    scope: EnterpriseScope,
+    revisionId: string,
+  ): Promise<CostBoundaryRevision | null>
+  getCostLineRevision(scope: EnterpriseScope, revisionId: string): Promise<CostLineRevision | null>
+  getLedgerRevision(scope: EnterpriseScope, revisionId: string): Promise<CostLedgerRevision | null>
+  /** 행과 경계는 고정 개정으로 미리 저장한다. CAS false이면 원장 개정·연결 행을 저장하지 않는다. */
+  saveLedgerRevision(
+    scope: EnterpriseScope,
+    input: {
+      readonly revision: CostLedgerRevision
+      readonly expectedRevisionId: string | null
+      readonly expectedGeneration: number
+    },
+  ): Promise<boolean>
+}

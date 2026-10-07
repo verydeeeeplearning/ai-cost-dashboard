@@ -1,4 +1,8 @@
 import 'server-only'
+import {
+  enterpriseCapabilities,
+  type EnterpriseCapabilities,
+} from '@/application/enterprise/capabilities'
 import { GetCatalogRelease } from '@/application/platform/catalog/get-catalog-release'
 import { GetCurrentCatalog } from '@/application/platform/catalog/get-current-catalog'
 import { GetPlatformHealth } from '@/application/platform/use-cases/health/get-platform-health'
@@ -209,4 +213,13 @@ let serverContainer: ServerContainer | null = null
 export function getServerContainer(): ServerContainer {
   serverContainer ??= createServerContainer(process.env)
   return serverContainer
+}
+
+/** 저장 허용은 자료군별로 명시한다. 읽기와 구형 계산 경로의 동작은 이 설정과 독립적이다. */
+export function getEnterpriseCapabilities(): EnterpriseCapabilities {
+  return enterpriseCapabilities({
+    services: process.env.ENTERPRISE_SERVICE_WRITES_ENABLED === 'true',
+    decisions: process.env.ENTERPRISE_DECISION_WRITES_ENABLED === 'true',
+    decision_evaluations: process.env.ENTERPRISE_EVALUATION_WRITES_ENABLED === 'true',
+  })
 }

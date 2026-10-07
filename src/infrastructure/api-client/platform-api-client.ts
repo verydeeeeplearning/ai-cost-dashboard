@@ -8,6 +8,8 @@ export interface PlatformRequestOptions {
   readonly body?: unknown
   /** 사용자 동작에서 만든 키를 재시도에도 그대로 사용할 수 있다. */
   readonly idempotencyKey?: string
+  /** 조직·대상 전환 때 이미 시작한 조회와 토큰 재시도를 함께 취소한다. */
+  readonly signal?: AbortSignal
 }
 
 export interface PlatformApiClientDependencies {
@@ -69,12 +71,17 @@ export class PlatformApiClient {
 
   async request<T = unknown>(path: string, options: PlatformRequestOptions = {}): Promise<T> {
     const response = await this.response(path, options)
-    return (await response.json().catch(() => null)) as T
+    const body = await response.json().catch(() => null)
+    options.signal?.throwIfAborted()
+    return body as T
   }
 
   /** 같은 인증·오류 처리를 사용하며 성공한 첨부 파일만 반환한다. */
-  async download(path: string): Promise<ExportedFile> {
-    const response = await this.response(path)
+  async download(
+    path: string,
+    options: Pick<PlatformRequestOptions, 'signal'> = {},
+  ): Promise<ExportedFile> {
+    const response = await this.response(path, options)
     const fileName = response.headers.get('Content-Disposition')?.match(/filename="([^"]+)"/)?.[1]
     if (!fileName)
       throw new PlatformApiError(500, {
@@ -90,6 +97,7 @@ export class PlatformApiClient {
 
   private async response(path: string, options: PlatformRequestOptions = {}): Promise<Response> {
     requireApiPath(path)
+    options.signal?.throwIfAborted()
     const method = options.method ?? 'GET'
     // 공개 기준정보 조회(현재 버전·모델·버전 목록과 상세)만 토큰 없이 요청한다. 가격 관리·근거·감사·철회는 보호 API다.
     const publicCatalog =
@@ -106,6 +114,7 @@ export class PlatformApiClient {
     const fetcher = this.fetcher
 
     for (;;) {
+      options.signal?.throwIfAborted()
       const headers: Record<string, string> = {}
       if (token !== null) headers.Authorization = `Bearer ${token}`
       if (mutation) headers['Content-Type'] = 'application/json'
@@ -114,6 +123,7 @@ export class PlatformApiClient {
         method,
         credentials: 'same-origin',
         headers,
+        ...(options.signal === undefined ? {} : { signal: options.signal }),
         ...(mutation ? { body: JSON.stringify(options.body ?? {}) } : {}),
       })
       if (response.ok) return response
@@ -127,7 +137,11 @@ export class PlatformApiClient {
       }
       if (!publicCatalog && !bootstrap && !provisioned && error?.code === 'ACCOUNT_NOT_READY') {
         provisioned = true
-        await this.request('/api/me', { method: 'POST', body: {} })
+        await this.request('/api/me', {
+          method: 'POST',
+          body: {},
+          ...(options.signal === undefined ? {} : { signal: options.signal }),
+        })
         token = await this.dependencies.getToken({ skipCache: true })
         if (token !== null) continue
       }

@@ -1,0 +1,99 @@
+import type { EnterpriseCostValueDto } from './context'
+import type {
+  DecisionCase,
+  DecisionCaseRevision,
+  DecisionConstraint,
+  DecisionTarget,
+} from '@/domain/enterprise/decision-case'
+import type {
+  AlternativeRevision,
+  FixedEvaluationRunRef,
+  OutcomeDenominator,
+} from '@/domain/enterprise/alternative'
+import type {
+  EnterpriseEvidenceRef,
+  EnterprisePeriod,
+  EnterpriseRecognitionBasis,
+} from '@/domain/enterprise/context'
+import type { DecisionEvaluationDocument } from './decision-evaluation'
+
+export type DecisionTargetInputDto =
+  | Omit<Extract<DecisionTarget, { readonly type: 'service' }>, 'organizationId' | 'dataMode'>
+  | Omit<Extract<DecisionTarget, { readonly type: 'resource' }>, 'organizationId' | 'dataMode'>
+  | Omit<Extract<DecisionTarget, { readonly type: 'contract' }>, 'organizationId' | 'dataMode'>
+  | Omit<Extract<DecisionTarget, { readonly type: 'portfolio' }>, 'organizationId' | 'dataMode'>
+
+export interface DecisionCostLineInputDto {
+  readonly economicEventKey: string
+  readonly sourceLineKey: string
+  readonly recognitionBasis: EnterpriseRecognitionBasis
+  readonly period: EnterprisePeriod
+  readonly inclusion: 'included' | 'excluded' | 'unknown'
+  readonly exclusionReason: string | null
+  readonly includedInEconomicEventKey: string | null
+  readonly cost: EnterpriseCostValueDto
+}
+export interface DecisionComponentInputDto {
+  readonly target: DecisionTargetInputDto | null
+  readonly execution: FixedEvaluationRunRef | null
+  readonly period: EnterprisePeriod
+  readonly humanMinutes: string | null
+  readonly costLines: readonly DecisionCostLineInputDto[]
+}
+export type DecisionOutcomeInputDto =
+  | Omit<Extract<OutcomeDenominator, { readonly status: 'calculated' }>, 'confidence'>
+  | Exclude<OutcomeDenominator, { readonly status: 'calculated' }>
+
+export interface DecisionCandidateInputDto {
+  readonly key: string
+  readonly alternativeId?: string
+  readonly name: string
+  readonly changeType: AlternativeRevision['changeType']
+  readonly period: EnterprisePeriod
+  readonly costCoverage: AlternativeRevision['costCoverage']
+  readonly missingCostFields: readonly string[]
+  readonly qualityRatio: string | null
+  readonly outcome: DecisionOutcomeInputDto
+  readonly components: readonly DecisionComponentInputDto[]
+  readonly assumptions: AlternativeRevision['assumptions']
+  readonly evidence: readonly EnterpriseEvidenceRef[]
+}
+
+export interface DecisionCaseFieldsDto {
+  readonly name: string
+  readonly purpose: string
+  readonly decisionType: DecisionCaseRevision['decisionType']
+  readonly ownerRole: string
+  readonly targets: readonly DecisionTargetInputDto[]
+  readonly period: EnterprisePeriod
+  readonly currency: string
+  readonly costBasis: DecisionCaseRevision['costBasis']
+  readonly outcomeDefinitionRevisionId: string | null
+  readonly requirementRevisionId: string | null
+  readonly costBoundaryRevisionId: string | null
+  readonly deadline: string | null
+  readonly reviewPolicyRevisionId: string | null
+  readonly constraints: readonly DecisionConstraint[]
+  readonly baselineKey: string
+  readonly candidates: readonly DecisionCandidateInputDto[]
+}
+
+export type AlternativeRevisionDto = Omit<AlternativeRevision, 'components'> & {
+  readonly components: readonly (Omit<AlternativeRevision['components'][number], 'costLines'> & {
+    readonly costLines: readonly (Omit<
+      AlternativeRevision['components'][number]['costLines'][number],
+      'cost'
+    > & { readonly cost: EnterpriseCostValueDto })[]
+  })[]
+}
+export interface DecisionCaseViewDto {
+  readonly decisionCase: DecisionCase
+  readonly revision: DecisionCaseRevision
+  readonly alternatives: readonly AlternativeRevisionDto[]
+  readonly currentDecisionRecordId: string | null
+}
+export interface DecisionPreviewDto {
+  readonly caseRevisionId: string
+  readonly previewFingerprint: string
+  readonly document: DecisionEvaluationDocument
+}

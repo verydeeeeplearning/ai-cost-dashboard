@@ -7,7 +7,13 @@ import {
   type PlatformAction,
 } from '@/domain/platform/access/required-permission'
 
-export type EnterpriseDataKind = 'billing' | 'measurement' | 'value' | 'commercial_contract'
+export type EnterpriseDataKind =
+  | 'billing'
+  | 'measurement'
+  | 'value'
+  | 'commercial_contract'
+  | 'price_contract'
+  | 'organization_reference'
 
 /** 공개 참조에는 조직 내부 자료나 그 파생값을 포함하지 않습니다. */
 export type EnterpriseDataReference =
@@ -23,7 +29,9 @@ const DATA_READ_PERMISSIONS = {
   measurement: 'measurement.read',
   value: 'value.read',
   commercial_contract: 'commercial_contract.read',
-} as const satisfies Readonly<Record<EnterpriseDataKind, Permission>>
+} as const satisfies Readonly<
+  Record<Exclude<EnterpriseDataKind, 'price_contract' | 'organization_reference'>, Permission>
+>
 
 function meetsOrganizationRequirement(
   requirement: PermissionRequirement,
@@ -69,7 +77,10 @@ function accessError(
     !meetsOrganizationRequirement(requiredPermission(action), allowed) ||
     !references.every(
       (reference) =>
-        reference.kind === 'public' || allowed(DATA_READ_PERMISSIONS[reference.dataKind]),
+        reference.kind === 'public' ||
+        (reference.dataKind === 'price_contract' || reference.dataKind === 'organization_reference'
+          ? meetsOrganizationRequirement(requiredPermission('contract.read'), allowed)
+          : allowed(DATA_READ_PERMISSIONS[reference.dataKind])),
     )
   ) {
     return new PlatformError('FORBIDDEN')

@@ -14,6 +14,18 @@ const spec = (
 
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'enterprise.decision_case.created': spec(
+    'decision_case',
+    ['revisionId', 'generation', 'dataMode'],
+    false,
+    true,
+  ),
+  'enterprise.decision_case.revised': spec(
+    'decision_case',
+    ['revisionId', 'generation', 'dataMode'],
+    true,
+    true,
+  ),
   'enterprise.service.created': spec(
     'enterprise_service',
     ['revisionId', 'generation', 'dataMode'],
@@ -243,6 +255,16 @@ const codes = (value: unknown): boolean =>
   value.every((item) => typeof item === 'string' && /^[A-Z][A-Z0-9_]{0,79}$/.test(item))
 
 const ENTERPRISE_AUDIT_DETAILS = {
+  'enterprise.decision_case.created': {
+    revisionId: uuid,
+    generation,
+    dataMode: (value: unknown) => value === 'demo' || value === 'customer',
+  },
+  'enterprise.decision_case.revised': {
+    revisionId: uuid,
+    generation,
+    dataMode: (value: unknown) => value === 'demo' || value === 'customer',
+  },
   'enterprise.service.created': {
     revisionId: uuid,
     generation,
@@ -256,7 +278,11 @@ const ENTERPRISE_AUDIT_DETAILS = {
     schemaVersion: generation,
     restrictionCodes: codes,
   },
-  'enterprise.decision_recorded': { evaluationRunId: uuid, alternativeId: uuid, recordId: uuid },
+  'enterprise.decision_recorded': {
+    evaluationRunId: uuid,
+    alternativeId: (value: unknown) => value === null || uuid(value),
+    recordId: uuid,
+  },
   'enterprise.portfolio_authorized': {
     evaluationRunId: uuid,
     authorizationId: uuid,

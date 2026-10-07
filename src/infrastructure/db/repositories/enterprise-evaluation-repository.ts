@@ -1,0 +1,256 @@
+import 'server-only'
+import { sql } from 'drizzle-orm'
+import type {
+  EnterpriseEvaluationRepository,
+  StoredDecisionEvaluation,
+} from '@/application/enterprise/ports/enterprise-evaluation-repository'
+import { canonicalJson } from '@/application/mappers/canonical-json'
+import { PlatformError } from '@/application/platform/platform-errors'
+import { assertDecisionRecord, type DecisionRecord } from '@/domain/enterprise/decision-case'
+import {
+  assertEnterpriseScope,
+  assertEnterpriseTimestamp,
+  assertEnterpriseUuid,
+  type EnterpriseScope,
+} from '@/domain/enterprise/context'
+import { parseEnterpriseDecisionEvaluationDocument } from '@/infrastructure/persistence/enterprise-evaluation-schema'
+import { decisionRecordSchema } from '@/infrastructure/persistence/decision-case-schema'
+import type { PlatformDatabase } from './platform-database'
+import { DrizzleDecisionCaseRepository } from './decision-case-repository'
+
+type Row = Record<string, unknown>
+const iso = (value: unknown) => new Date(value as Date | string).toISOString()
+const sameId = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b).toLowerCase()
+const optionalId = (a: unknown, b: unknown) => (a === null || b === null ? a === b : sameId(a, b))
+
+export class DrizzleEnterpriseEvaluationRepository implements EnterpriseEvaluationRepository {
+  constructor(
+    private readonly database: PlatformDatabase,
+    private readonly inWriteTransaction = false,
+  ) {}
+  private write(): void {
+    if (!this.inWriteTransaction)
+      throw new Error('평가·선택 기록은 쓰기 트랜잭션 안에서만 저장할 수 있습니다.')
+  }
+  private async validateReferences(record: StoredDecisionEvaluation): Promise<void> {
+    const document = record.document
+    const manifest = document.result.inputManifest
+    if (
+      !sameId(record.organizationId, document.result.organizationId) ||
+      record.dataMode !== document.result.dataMode ||
+      !sameId(record.caseRevisionId, manifest.caseRevisionId)
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    const cases = new DrizzleDecisionCaseRepository(this.database)
+    const caseValue = await cases.getRevision(record, record.caseRevisionId)
+    if (
+      caseValue === null ||
+      caseValue.payloadHash !== manifest.casePayloadHash ||
+      !optionalId(
+        caseValue.baselineAlternativeRevisionId,
+        manifest.baselineAlternativeRevisionId,
+      ) ||
+      !optionalId(caseValue.outcomeDefinitionRevisionId, manifest.outcomeDefinitionRevisionId) ||
+      !optionalId(caseValue.requirementRevisionId, manifest.requirementRevisionId) ||
+      !optionalId(caseValue.costBoundaryRevisionId, manifest.costBoundaryRevisionId) ||
+      !optionalId(caseValue.reviewPolicyRevisionId, manifest.reviewPolicyRevisionId) ||
+      caseValue.alternativeRevisionIds.length !== manifest.alternativeRevisions.length ||
+      caseValue.alternativeRevisionIds.some(
+        (id, index) => !sameId(id, manifest.alternativeRevisions[index]?.id),
+      )
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    let syntheticDependency = false
+    for (const ref of manifest.alternativeRevisions) {
+      const alternative = await cases.getAlternativeRevision(record, ref.id)
+      if (
+        !alternative ||
+        alternative.payloadHash !== ref.payloadHash ||
+        !sameId(alternative.caseRevisionId, record.caseRevisionId)
+      )
+        throw new PlatformError('INTEGRITY_VIOLATION')
+      const components = alternative.components.map((component) => ({
+        id: component.id,
+        target: component.target,
+        execution: component.execution,
+        economicEventIds: [
+          ...new Set(component.costLines.map((line) => line.economicEventId)),
+        ].sort(),
+      }))
+      if (canonicalJson(components) !== canonicalJson(ref.components))
+        throw new PlatformError('INTEGRITY_VIOLATION')
+      syntheticDependency ||= alternative.syntheticDependency
+    }
+    if (syntheticDependency !== document.result.syntheticDependency)
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    for (const result of document.result.alternativeResults) {
+      for (const cost of [...Object.values(result.costs), result.totalCost, result.unitCost]) {
+        const amount =
+          cost.status === 'calculated'
+            ? cost.value
+            : cost.status === 'unknown'
+              ? cost.knownPartial
+              : undefined
+        if (amount !== undefined && amount.currency !== caseValue.currency)
+          throw new PlatformError('INTEGRITY_VIOLATION')
+      }
+    }
+  }
+  async insert(record: StoredDecisionEvaluation): Promise<void> {
+    this.write()
+    assertEnterpriseScope(record)
+    assertEnterpriseUuid(record.id, 'id')
+    assertEnterpriseUuid(record.caseRevisionId, 'caseRevisionId')
+    assertEnterpriseUuid(record.createdBy, 'createdBy')
+    assertEnterpriseTimestamp(record.createdAt, 'createdAt')
+    const value = {
+      ...record,
+      document: parseEnterpriseDecisionEvaluationDocument(record.document),
+    }
+    await this.validateReferences(value)
+    const document = value.document
+    await this.database.execute(
+      sql`insert into enterprise_decision_evaluations (id,organization_id,data_mode,case_revision_id,baseline_alternative_revision_id,format,version,engine_version,fingerprint,input_manifest_hash,result_hash,payload,created_at,created_by) values (${value.id},${value.organizationId},${value.dataMode},${value.caseRevisionId},${document.result.inputManifest.baselineAlternativeRevisionId},${document.format},${document.version},${document.engineVersion},${document.fingerprint},${document.inputManifestHash},${document.resultHash},${JSON.stringify(document)}::jsonb,${new Date(value.createdAt)},${value.createdBy})`,
+    )
+    for (const alternative of document.result.inputManifest.alternativeRevisions)
+      await this.database.execute(
+        sql`insert into enterprise_decision_evaluation_alternatives (organization_id,data_mode,evaluation_run_id,case_revision_id,alternative_revision_id) values (${value.organizationId},${value.dataMode},${value.id},${value.caseRevisionId},${alternative.id})`,
+      )
+  }
+  private async read(row: Row): Promise<StoredDecisionEvaluation> {
+    const document = parseEnterpriseDecisionEvaluationDocument(row.payload)
+    if (
+      row.format !== document.format ||
+      row.version !== document.version ||
+      row.engine_version !== document.engineVersion ||
+      row.fingerprint !== document.fingerprint ||
+      row.input_manifest_hash !== document.inputManifestHash ||
+      row.result_hash !== document.resultHash ||
+      !sameId(
+        row.baseline_alternative_revision_id,
+        document.result.inputManifest.baselineAlternativeRevisionId,
+      )
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    const value: StoredDecisionEvaluation = {
+      id: String(row.id),
+      organizationId: String(row.organization_id),
+      dataMode: document.result.dataMode,
+      caseRevisionId: String(row.case_revision_id),
+      document,
+      createdAt: iso(row.created_at),
+      createdBy: String(row.created_by),
+    }
+    if (row.data_mode !== value.dataMode) throw new PlatformError('INTEGRITY_VIOLATION')
+    assertEnterpriseScope(value)
+    assertEnterpriseUuid(value.id, 'id')
+    assertEnterpriseUuid(value.createdBy, 'createdBy')
+    await this.validateReferences(value)
+    const alternatives = await this.database.execute(
+      sql`select alternative_revision_id from enterprise_decision_evaluation_alternatives where evaluation_run_id=${value.id} and organization_id=${value.organizationId} and data_mode=${value.dataMode} and case_revision_id=${value.caseRevisionId} order by alternative_revision_id`,
+    )
+    const expected = document.result.inputManifest.alternativeRevisions
+      .map((ref) => ref.id.toLowerCase())
+      .sort()
+    if (
+      canonicalJson(
+        alternatives.rows.map((ref) => String(ref.alternative_revision_id).toLowerCase()),
+      ) !== canonicalJson(expected)
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    return value
+  }
+  async getById(scope: EnterpriseScope, id: string): Promise<StoredDecisionEvaluation | null> {
+    const result = await this.database.execute(
+      sql`select * from enterprise_decision_evaluations where id=${id} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode}`,
+    )
+    return result.rows[0] === undefined ? null : this.read(result.rows[0])
+  }
+  async listByCaseRevision(
+    scope: EnterpriseScope,
+    caseRevisionId: string,
+    limit: number,
+  ): Promise<readonly StoredDecisionEvaluation[]> {
+    if (!Number.isSafeInteger(limit) || limit < 1 || limit > 100)
+      throw new PlatformError('VALIDATION_FAILED')
+    const result = await this.database.execute(
+      sql`select * from enterprise_decision_evaluations where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and case_revision_id=${caseRevisionId} order by created_at desc,id desc limit ${limit}`,
+    )
+    return Promise.all(result.rows.map((row) => this.read(row)))
+  }
+  async appendDecisionRecord(
+    record: DecisionRecord,
+    expectedCurrentDecisionRecordId: string | null,
+  ): Promise<void> {
+    this.write()
+    const value = decisionRecordSchema.parse(record)
+    const evaluation = await this.getById(value, value.evaluationRunId)
+    if (!evaluation) throw new PlatformError('NOT_FOUND')
+    const owner = await this.database.execute(
+      sql`select c.case_id from enterprise_decision_case_revisions c join enterprise_decision_cases i on i.id=c.case_id and i.organization_id=c.organization_id and i.data_mode=c.data_mode where c.id=${value.caseRevisionId} and c.organization_id=${value.organizationId} and c.data_mode=${value.dataMode} for update of i`,
+    )
+    if (!owner.rows[0]) throw new PlatformError('NOT_FOUND')
+    const previous = await this.getCurrentDecisionRecord(value, String(owner.rows[0].case_id))
+    if (!optionalId(previous?.id ?? null, expectedCurrentDecisionRecordId))
+      throw new PlatformError('STALE_REVISION')
+    if (!optionalId(value.supersedesRecordId, expectedCurrentDecisionRecordId))
+      throw new PlatformError('VALIDATION_FAILED')
+    assertDecisionRecord(value, {
+      ...evaluation,
+      evaluationRunId: evaluation.id,
+      alternativeRevisionIds: evaluation.document.result.inputManifest.alternativeRevisions.map(
+        (ref) => ref.id,
+      ),
+    })
+    await this.database.execute(
+      sql`insert into enterprise_decision_records (id,organization_id,data_mode,case_revision_id,evaluation_run_id,selection_type,selected_alternative_revision_id,supersedes_record_id,payload,recorded_at,recorded_by) values (${value.id},${value.organizationId},${value.dataMode},${value.caseRevisionId},${value.evaluationRunId},${value.selectionType},${value.selectedAlternativeRevisionId},${value.supersedesRecordId},${JSON.stringify(value)}::jsonb,${new Date(value.recordedAt)},${value.recordedBy})`,
+    )
+  }
+  async getCurrentDecisionRecord(
+    scope: EnterpriseScope,
+    caseId: string,
+  ): Promise<DecisionRecord | null> {
+    const result = await this.database.execute(
+      sql`select r.id from enterprise_decision_records r join enterprise_decision_case_revisions c on c.id=r.case_revision_id and c.organization_id=r.organization_id and c.data_mode=r.data_mode where c.case_id=${caseId} and r.organization_id=${scope.organizationId} and r.data_mode=${scope.dataMode} and not exists (select 1 from enterprise_decision_records next where next.supersedes_record_id=r.id) limit 2`,
+    )
+    if (result.rows.length > 1) throw new PlatformError('INTEGRITY_VIOLATION')
+    return result.rows[0] ? this.getDecisionRecord(scope, String(result.rows[0].id)) : null
+  }
+  async getDecisionRecord(scope: EnterpriseScope, id: string): Promise<DecisionRecord | null> {
+    const result = await this.database.execute(
+      sql`select * from enterprise_decision_records where id=${id} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode}`,
+    )
+    const row = result.rows[0]
+    if (!row) return null
+    const parsed = decisionRecordSchema.safeParse(row.payload)
+    if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
+    const value = parsed.data
+    if (
+      !sameId(row.id, value.id) ||
+      !sameId(row.organization_id, value.organizationId) ||
+      row.data_mode !== value.dataMode ||
+      !sameId(row.case_revision_id, value.caseRevisionId) ||
+      !sameId(row.evaluation_run_id, value.evaluationRunId) ||
+      row.selection_type !== value.selectionType ||
+      !optionalId(row.selected_alternative_revision_id, value.selectedAlternativeRevisionId) ||
+      !optionalId(row.supersedes_record_id, value.supersedesRecordId) ||
+      !sameId(row.recorded_by, value.recordedBy) ||
+      Date.parse(iso(row.recorded_at)) !== Date.parse(value.recordedAt)
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    const evaluation = await this.getById(scope, value.evaluationRunId)
+    if (!evaluation) throw new PlatformError('INTEGRITY_VIOLATION')
+    try {
+      assertDecisionRecord(value, {
+        ...evaluation,
+        evaluationRunId: evaluation.id,
+        alternativeRevisionIds: evaluation.document.result.inputManifest.alternativeRevisions.map(
+          (ref) => ref.id,
+        ),
+      })
+    } catch {
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    }
+    return value
+  }
+}

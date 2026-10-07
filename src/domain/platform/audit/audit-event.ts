@@ -15,6 +15,6 @@ export interface AuditEvent {
   readonly beforeRevisionId: string | null
   readonly afterRevisionId: string | null
   readonly reason: string | null
-  readonly details: Readonly<Record<string, string | number | boolean | readonly string[]>>
+  readonly details: Readonly<Record<string, string | number | boolean | readonly string[] | null>>
   readonly occurredAt: Date
 }

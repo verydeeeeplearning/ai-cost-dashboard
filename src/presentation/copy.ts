@@ -29,6 +29,8 @@ export const ORGANIZATION_ROLE_DESCRIPTIONS = {
 } as const
 
 export const AUDIT_ACTION_LABELS = {
+  'enterprise.decision_case.created': '안건 생성',
+  'enterprise.decision_case.revised': '안건 개정',
   'enterprise.service.created': '전사 업무 생성',
   'enterprise.service.revised': '전사 업무 개정',
   'enterprise.decision_evaluated': '안건 평가 저장',

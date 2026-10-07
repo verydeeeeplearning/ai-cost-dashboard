@@ -9,6 +9,34 @@ const failure = (code: string, status: number) =>
   )
 
 describe('플랫폼 API 클라이언트', () => {
+  it('조직 전환으로 취소한 요청은 토큰 갱신 뒤 다시 보내지 않는다', async () => {
+    const controller = new AbortController()
+    const fetcher = vi.fn().mockResolvedValue(failure('UNAUTHENTICATED', 401))
+    const getToken = vi
+      .fn()
+      .mockResolvedValueOnce('old-token')
+      .mockImplementationOnce(async () => {
+        controller.abort()
+        return 'new-token'
+      })
+    const client = new PlatformApiClient({ getToken, fetcher })
+    await expect(
+      client.request('/api/organizations', { signal: controller.signal }),
+    ).rejects.toMatchObject({ name: 'AbortError' })
+    expect(fetcher).toHaveBeenCalledTimes(1)
+    expect(fetcher.mock.calls[0]?.[1].signal).toBe(controller.signal)
+  })
+
+  it('다운로드 시작 전에 취소하면 보호 요청을 보내지 않는다', async () => {
+    const controller = new AbortController()
+    controller.abort()
+    const fetcher = vi.fn()
+    const client = new PlatformApiClient({ getToken: async () => 'token', fetcher })
+    await expect(
+      client.download('/api/projects/project/actuals?format=csv', { signal: controller.signal }),
+    ).rejects.toMatchObject({ name: 'AbortError' })
+    expect(fetcher).not.toHaveBeenCalled()
+  })
   it('파일도 같은 인증을 사용하고 JSON 오류와 첨부가 없는 성공은 다운로드하지 않는다', async () => {
     const fetcher = vi
       .fn()

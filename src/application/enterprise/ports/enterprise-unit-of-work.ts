@@ -1,0 +1,68 @@
+import type { TransactionalPorts, UnitOfWork } from '@/application/platform/ports/unit-of-work'
+import type {
+  EnterpriseCurrentReadAccessReader,
+  EnterpriseCurrentWriteAccessReader,
+} from './current-access-reader'
+import type { BusinessServiceRepository } from './business-service-repository'
+import type { DecisionCaseRepository } from './decision-case-repository'
+import type { EnterpriseEvaluationRepository } from './enterprise-evaluation-repository'
+import type { EnterpriseFixedReferenceReader } from './fixed-reference-reader'
+import type { EnterpriseMeasurementRepository } from './measurement-repository'
+import type { CostLedgerRepository } from '@/application/tca/ports/cost-ledger-repository'
+
+/** 읽기 snapshot에는 감사·멱등 완료·개정 저장 포트를 제공하지 않는다. */
+export interface EnterpriseReadPorts {
+  readonly costLedgers: Pick<
+    CostLedgerRepository,
+    'getLedger' | 'getBoundaryRevision' | 'getCostLineRevision' | 'getLedgerRevision'
+  >
+  readonly fixedReferences: EnterpriseFixedReferenceReader
+  readonly measurements: Pick<
+    EnterpriseMeasurementRepository,
+    | 'getOutcomeDefinition'
+    | 'getRequirement'
+    | 'getImport'
+    | 'getDatasetRevision'
+    | 'currentDataset'
+  >
+  readonly cases: Pick<
+    DecisionCaseRepository,
+    | 'list'
+    | 'getById'
+    | 'getRevision'
+    | 'listRevisions'
+    | 'getAlternativeRevision'
+    | 'listAlternativeRevisions'
+  >
+  readonly evaluations: Pick<
+    EnterpriseEvaluationRepository,
+    'getById' | 'listByCaseRevision' | 'getDecisionRecord' | 'getCurrentDecisionRecord'
+  >
+  readonly currentAccess: EnterpriseCurrentReadAccessReader
+  readonly services: Pick<
+    BusinessServiceRepository,
+    | 'getById'
+    | 'list'
+    | 'getRevision'
+    | 'listRevisions'
+    | 'getProjectWorkload'
+    | 'getWorkloadBindings'
+    | 'getWorkloadBindingRevision'
+    | 'listWorkloadBindingRevisions'
+  >
+}
+
+export interface EnterpriseTransactionalPorts extends TransactionalPorts {
+  readonly costLedgers: CostLedgerRepository
+  readonly fixedReferences: EnterpriseFixedReferenceReader
+  readonly measurements: EnterpriseMeasurementRepository
+  readonly cases: DecisionCaseRepository
+  readonly evaluations: EnterpriseEvaluationRepository
+  readonly currentAccess: EnterpriseCurrentWriteAccessReader
+  readonly services: BusinessServiceRepository
+}
+
+export interface EnterpriseUnitOfWork extends UnitOfWork<EnterpriseTransactionalPorts> {
+  readSnapshot<T>(work: (tx: EnterpriseReadPorts) => Promise<T>): Promise<T>
+  writeSnapshot<T>(work: (tx: EnterpriseTransactionalPorts) => Promise<T>): Promise<T>
+}
