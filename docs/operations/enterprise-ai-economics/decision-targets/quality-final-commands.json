@@ -1,0 +1,26 @@
+[
+  {
+    "exitCode": 0,
+    "finishedAtUtc": "2026-10-07T14:47:46.0930841Z",
+    "startedAtUtc": "2026-10-07T14:47:37.7164574Z",
+    "command": "pnpm typecheck"
+  },
+  {
+    "exitCode": 0,
+    "finishedAtUtc": "2026-10-07T14:47:53.0047660Z",
+    "startedAtUtc": "2026-10-07T14:47:46.0942546Z",
+    "command": "pnpm exec eslint --max-warnings=0 src/application/enterprise/ports/decision-target-reader.ts src/infrastructure/persistence/decision-target-schema.ts src/infrastructure/db/repositories/decision-target-storage.ts src/infrastructure/db/repositories/decision-target-reader.ts src/infrastructure/db/repositories/decision-case-repository.ts src/infrastructure/db/schema/enterprise-decision-targets.ts test/support/enterprise-decision-targets.ts test/integration/db/enterprise/decision-target-repository.test.ts"
+  },
+  {
+    "exitCode": 0,
+    "finishedAtUtc": "2026-10-07T14:47:59.5021459Z",
+    "startedAtUtc": "2026-10-07T14:47:53.0048556Z",
+    "command": "pnpm lint:arch"
+  },
+  {
+    "exitCode": 0,
+    "finishedAtUtc": "2026-10-07T14:48:00.3561013Z",
+    "startedAtUtc": "2026-10-07T14:47:59.5022056Z",
+    "command": "pnpm exec prettier --check src/application/enterprise/ports/decision-target-reader.ts src/infrastructure/persistence/decision-target-schema.ts src/infrastructure/db/repositories/decision-target-storage.ts src/infrastructure/db/repositories/decision-target-reader.ts src/infrastructure/db/repositories/decision-case-repository.ts src/infrastructure/db/schema/enterprise-decision-targets.ts test/support/enterprise-decision-targets.ts test/integration/db/enterprise/decision-target-repository.test.ts docs/operations/enterprise-ai-economics/decision-targets/integration-contract.md"
+  }
+]

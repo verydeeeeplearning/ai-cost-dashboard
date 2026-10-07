@@ -1,0 +1,79 @@
+{
+  "numTotalTestSuites": 2,
+  "numPassedTestSuites": 0,
+  "numFailedTestSuites": 2,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 3,
+  "numPassedTests": 0,
+  "numFailedTests": 3,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1791382920758,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 resource의 고정 개정을 안건과 대안 구성에 저장한다",
+          "status": "failed",
+          "title": "resource의 고정 개정을 안건과 대안 구성에 저장한다",
+          "duration": 3303.9449999999997,
+          "failureMessages": [
+            "PlatformError: 대상·정의·정책의 typed 저장소가 준비되지 않았습니다.\n    at DrizzleDecisionCaseRepository.saveRevision (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/src/infrastructure/db/repositories/decision-case-repository.ts:282:13)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/test/support/enterprise-decision-targets.ts:80:7\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744"
+          ],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 contract의 고정 개정을 안건과 대안 구성에 저장한다",
+          "status": "failed",
+          "title": "contract의 고정 개정을 안건과 대안 구성에 저장한다",
+          "duration": 740.9189999999999,
+          "failureMessages": [
+            "PlatformError: 대상·정의·정책의 typed 저장소가 준비되지 않았습니다.\n    at DrizzleDecisionCaseRepository.saveRevision (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/src/infrastructure/db/repositories/decision-case-repository.ts:282:13)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/test/support/enterprise-decision-targets.ts:80:7\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744"
+          ],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 portfolio의 고정 개정을 안건과 대안 구성에 저장한다",
+          "status": "failed",
+          "title": "portfolio의 고정 개정을 안건과 대안 구성에 저장한다",
+          "duration": 722.3569000000007,
+          "failureMessages": [
+            "PlatformError: 대상·정의·정책의 typed 저장소가 준비되지 않았습니다.\n    at DrizzleDecisionCaseRepository.saveRevision (C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/src/infrastructure/db/repositories/decision-case-repository.ts:282:13)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/test/support/enterprise-decision-targets.ts:80:7\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-JDT7TZ73.js:8:1744"
+          ],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1791382924443,
+      "endTime": 1791382929210.357,
+      "status": "failed",
+      "message": "",
+      "name": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/test/integration/db/enterprise/decision-target-repository.test.ts"
+    }
+  ]
+}

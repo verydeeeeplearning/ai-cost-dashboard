@@ -1,0 +1,7 @@
+{
+  "purpose": "test labels only; each target/currency/period/timezone matrix explicitly named",
+  "finishedAtUtc": "2026-10-07T14:48:49.4465798Z",
+  "startedAtUtc": "2026-10-07T14:48:34.8347026Z",
+  "exitCode": 0,
+  "command": "pnpm exec vitest run test/integration/db/enterprise/decision-target-repository.test.ts -t 'resource /|contract /|portfolio /' --reporter=default --reporter=json --outputFile=docs/operations/enterprise-ai-economics/decision-targets/named-matrix-results.json"
+}

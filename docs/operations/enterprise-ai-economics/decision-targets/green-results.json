@@ -1,0 +1,434 @@
+{
+  "numTotalTestSuites": 6,
+  "numPassedTestSuites": 4,
+  "numFailedTestSuites": 2,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 34,
+  "numPassedTests": 33,
+  "numFailedTests": 1,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1791383742475,
+  "success": false,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["안건·대안·고정 평가 저장소"],
+          "fullName": "안건·대안·고정 평가 저장소 미완성 품질 요구를 확정된 평가 조건으로 선택하지 않는다",
+          "status": "passed",
+          "title": "미완성 품질 요구를 확정된 평가 조건으로 선택하지 않는다",
+          "duration": 4548.1639,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["안건·대안·고정 평가 저장소"],
+          "fullName": "안건·대안·고정 평가 저장소 같은 업무·조직·모드·기간의 고정 정의·요구·비용 경계를 안건과 대안에 저장한다",
+          "status": "passed",
+          "title": "같은 업무·조직·모드·기간의 고정 정의·요구·비용 경계를 안건과 대안에 저장한다",
+          "duration": 1000.1796000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["안건·대안·고정 평가 저장소"],
+          "fullName": "안건·대안·고정 평가 저장소 없는 고정 요구 참조는 identity와 개정을 함께 되돌린다",
+          "status": "passed",
+          "title": "없는 고정 요구 참조는 identity와 개정을 함께 되돌린다",
+          "duration": 754.2966000000006,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["안건·대안·고정 평가 저장소"],
+          "fullName": "안건·대안·고정 평가 저장소 정의·요구 참조가 안건의 기간과 다르면 고정 저장을 거부한다",
+          "status": "passed",
+          "title": "정의·요구 참조가 안건의 기간과 다르면 고정 저장을 거부한다",
+          "duration": 794.4046000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["안건·대안·고정 평가 저장소"],
+          "fullName": "안건·대안·고정 평가 저장소 순환된 안건·기준안·대안을 같은 transaction에 저장하고 scope별로 읽는다",
+          "status": "passed",
+          "title": "순환된 안건·기준안·대안을 같은 transaction에 저장하고 scope별로 읽는다",
+          "duration": 813.2272000000012,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["안건·대안·고정 평가 저장소"],
+          "fullName": "안건·대안·고정 평가 저장소 기준안 개정이 없는 transaction은 commit 때 실패하고 안건·head·후보를 모두 되돌린다",
+          "status": "passed",
+          "title": "기준안 개정이 없는 transaction은 commit 때 실패하고 안건·head·후보를 모두 되돌린다",
+          "duration": 784.5930000000008,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["안건·대안·고정 평가 저장소"],
+          "fullName": "안건·대안·고정 평가 저장소 기대 head 충돌에서 개정을 만들지 않으며 고정 개정의 UPDATE·DELETE를 거부한다",
+          "status": "passed",
+          "title": "기대 head 충돌에서 개정을 만들지 않으며 고정 개정의 UPDATE·DELETE를 거부한다",
+          "duration": 852.6703999999991,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["안건·대안·고정 평가 저장소"],
+          "fullName": "안건·대안·고정 평가 저장소 현재 typed저장소가 없는 자원 대상과 잘못된 payload hash를 거부한다",
+          "status": "failed",
+          "title": "현재 typed저장소가 없는 자원 대상과 잘못된 payload hash를 거부한다",
+          "duration": 752.1254000000008,
+          "failureMessages": [
+            "Error: expected PlatformError: NOT_FOUND { …(5) } to match object { code: 'UNSUPPORTED_SCHEMA_VERSION' }\n(5 matching properties omitted from actual)\n    at _Assertion.__VITEST_REJECTS__ (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/index.DGdajAO2.js:2464:33)\n    at _Assertion.propertyGetter (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/node_modules/.pnpm/chai@6.2.2/node_modules/chai/index.js:1570:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/node_modules/.pnpm/chai@6.2.2/node_modules/chai/index.js:1659:22)\n    at C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/test/integration/db/enterprise/decision-repositories.test.ts:372:6\n    at file:///C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/node_modules/.pnpm/vitest@5.0.2_@types+node@22_b9a5e795832a359cf237bc24fe3722bf/node_modules/vitest/dist/chunks/run.C5UmxDPh.js:2783:20"
+          ],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["안건·대안·고정 평가 저장소"],
+          "fullName": "안건·대안·고정 평가 저장소 보호 trigger를 우회한 시험 변조도 저장 원문·typed관계 대사에서 거부한다",
+          "status": "passed",
+          "title": "보호 trigger를 우회한 시험 변조도 저장 원문·typed관계 대사에서 거부한다",
+          "duration": 821.866,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["안건·대안·고정 평가 저장소"],
+          "fullName": "안건·대안·고정 평가 저장소 고정 문서·입력 참조·선택 사건을 저장하며 평가를 선택으로 자동 승격하지 않는다",
+          "status": "passed",
+          "title": "고정 문서·입력 참조·선택 사건을 저장하며 평가를 선택으로 자동 승격하지 않는다",
+          "duration": 952.0007999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["안건·대안·고정 평가 저장소"],
+          "fullName": "안건·대안·고정 평가 저장소 새 head 이후에도 이전 평가의 고정 개정과 fingerprint를 유지한다",
+          "status": "passed",
+          "title": "새 head 이후에도 이전 평가의 고정 개정과 fingerprint를 유지한다",
+          "duration": 840.7543000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["안건·대안·고정 평가 저장소"],
+          "fullName": "안건·대안·고정 평가 저장소 고정 평가 문서의 내용 변조는 hash·행 대사에서 거부한다",
+          "status": "passed",
+          "title": "고정 평가 문서의 내용 변조는 hash·행 대사에서 거부한다",
+          "duration": 795.3621000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1791383744298,
+      "endTime": 1791383758009.362,
+      "status": "failed",
+      "message": "",
+      "name": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/test/integration/db/enterprise/decision-repositories.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 resource의 고정 개정을 안건과 대안 구성에 저장한다",
+          "status": "passed",
+          "title": "resource의 고정 개정을 안건과 대안 구성에 저장한다",
+          "duration": 5189.621799999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 contract의 고정 개정을 안건과 대안 구성에 저장한다",
+          "status": "passed",
+          "title": "contract의 고정 개정을 안건과 대안 구성에 저장한다",
+          "duration": 1314.8346000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 portfolio의 고정 개정을 안건과 대안 구성에 저장한다",
+          "status": "passed",
+          "title": "portfolio의 고정 개정을 안건과 대안 구성에 저장한다",
+          "duration": 1358.3765000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 service와 세 외부 유형을 함께 저장하고 기존 service JSON을 보존한다",
+          "status": "passed",
+          "title": "service와 세 외부 유형을 함께 저장하고 기존 service JSON을 보존한다",
+          "duration": 1338.5542000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 resource 고정 reader는 타 조직·다른 mode·다른 entity를 찾지 않는다",
+          "status": "passed",
+          "title": "resource 고정 reader는 타 조직·다른 mode·다른 entity를 찾지 않는다",
+          "duration": 1074.6408999999985,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 contract 고정 reader는 타 조직·다른 mode·다른 entity를 찾지 않는다",
+          "status": "passed",
+          "title": "contract 고정 reader는 타 조직·다른 mode·다른 entity를 찾지 않는다",
+          "duration": 1134.9143999999997,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 portfolio 고정 reader는 타 조직·다른 mode·다른 entity를 찾지 않는다",
+          "status": "passed",
+          "title": "portfolio 고정 reader는 타 조직·다른 mode·다른 entity를 찾지 않는다",
+          "duration": 1166.829999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 외부 대상과 다른 currency는 안건·대안·head를 함께 되돌린다",
+          "status": "passed",
+          "title": "외부 대상과 다른 currency는 안건·대안·head를 함께 되돌린다",
+          "duration": 1118.8423000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 외부 대상과 다른 period는 안건·대안·head를 함께 되돌린다",
+          "status": "passed",
+          "title": "외부 대상과 다른 period는 안건·대안·head를 함께 되돌린다",
+          "duration": 962.1135000000031,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 외부 대상과 다른 timezone는 안건·대안·head를 함께 되돌린다",
+          "status": "passed",
+          "title": "외부 대상과 다른 timezone는 안건·대안·head를 함께 되돌린다",
+          "duration": 964.7909,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 대안 구성은 안건의 정확한 target entity와 고정 revision을 사용한다",
+          "status": "passed",
+          "title": "대안 구성은 안건의 정확한 target entity와 고정 revision을 사용한다",
+          "duration": 1059.890800000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 대상 head가 새 통화 개정으로 이동해도 과거 안건은 고정 개정을 읽는다",
+          "status": "passed",
+          "title": "대상 head가 새 통화 개정으로 이동해도 과거 안건은 고정 개정을 읽는다",
+          "duration": 1022.3955999999998,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 strict typed 링크 parser는 유형 중복·미지원 필드·빠진 개정을 거부한다",
+          "status": "passed",
+          "title": "strict typed 링크 parser는 유형 중복·미지원 필드·빠진 개정을 거부한다",
+          "duration": 902.5820000000022,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 raw SQL이 외부 대상 타입·entity/FK·JSON·중복 유형을 위조하지 못한다",
+          "status": "passed",
+          "title": "raw SQL이 외부 대상 타입·entity/FK·JSON·중복 유형을 위조하지 못한다",
+          "duration": 953.7704000000012,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 enterprise_decision_case_external_targets의 update·delete·truncate를 SQL에서 거부한다",
+          "status": "passed",
+          "title": "enterprise_decision_case_external_targets의 update·delete·truncate를 SQL에서 거부한다",
+          "duration": 983.6625000000022,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 enterprise_decision_component_external_targets의 update·delete·truncate를 SQL에서 거부한다",
+          "status": "passed",
+          "title": "enterprise_decision_component_external_targets의 update·delete·truncate를 SQL에서 거부한다",
+          "duration": 903.2568000000028,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 SQL insert도 다른 통화의 외부 대상과 빠진 typed 링크를 commit할 수 없다",
+          "status": "passed",
+          "title": "SQL insert도 다른 통화의 외부 대상과 빠진 typed 링크를 commit할 수 없다",
+          "duration": 779.811099999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 payload와 hash를 함께 위조해도 typed 고정 링크가 다르면 read를 거부한다",
+          "status": "passed",
+          "title": "payload와 hash를 함께 위조해도 typed 고정 링크가 다르면 read를 거부한다",
+          "duration": 802.4756000000016,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 portfolio choice→고정 안건→같은 portfolio 대상의 재귀 순환을 제한한다",
+          "status": "passed",
+          "title": "portfolio choice→고정 안건→같은 portfolio 대상의 재귀 순환을 제한한다",
+          "duration": 890.0593999999983,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["service 외 고정 안건 대상의 실제 DB 저장"],
+          "fullName": "service 외 고정 안건 대상의 실제 DB 저장 전용 파일 DB를 닫고 다시 열어도 고정 안건·대안·외부 대상을 재현한다",
+          "status": "passed",
+          "title": "전용 파일 DB를 닫고 다시 열어도 고정 안건·대안·외부 대상을 재현한다",
+          "duration": 4072.4572000000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1791383747126,
+      "endTime": 1791383775121.4573,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/test/integration/db/enterprise/decision-target-repository.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["조합 고정 평가·선택·승인 DB"],
+          "fullName": "조합 고정 평가·선택·승인 DB 고정 원본을 검증해 평가를 저장하고 선택·승인은 독립 append 사건으로 보존한다",
+          "status": "passed",
+          "title": "고정 원본을 검증해 평가를 저장하고 선택·승인은 독립 append 사건으로 보존한다",
+          "duration": 4900.0527,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        },
+        {
+          "ancestorTitles": ["조합 고정 평가·선택·승인 DB"],
+          "fullName": "조합 고정 평가·선택·승인 DB 해시를 고친 위조 평가도 실제 원본 재계산과 다르면 저장하지 않는다",
+          "status": "passed",
+          "title": "해시를 고친 위조 평가도 실제 원본 재계산과 다르면 저장하지 않는다",
+          "duration": 1191.8566,
+          "failureMessages": [],
+          "meta": {},
+          "tags": [],
+          "benchmarks": []
+        }
+      ],
+      "startTime": 1791383759090,
+      "endTime": 1791383765181.8567,
+      "status": "passed",
+      "message": "",
+      "name": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-decision-targets/test/integration/db/enterprise/investment-portfolios.test.ts"
+    }
+  ]
+}

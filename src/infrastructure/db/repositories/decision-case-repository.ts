@@ -16,7 +16,17 @@ import {
   serializeAlternativeRevision,
 } from '@/infrastructure/persistence/decision-case-schema'
 import { DrizzleEnterpriseFixedReferenceReader } from './enterprise-fixed-reference-reader'
-import { DrizzleBusinessServiceRepository } from './business-service-repository'
+import {
+  DrizzleDecisionTargetReader,
+  assertExternalTargetCompatibility,
+} from './decision-target-reader'
+import {
+  assertCaseTargetRows,
+  assertExternalTargetStorageReady,
+  assertComponentExternalTargetRows,
+  insertCaseExternalTarget,
+  insertComponentExternalTarget,
+} from './decision-target-storage'
 import { DrizzleEnterpriseMeasurementRepository } from './enterprise-measurement-repository'
 import { DrizzleCostLedgerRepository } from './tca-ledger-repository'
 import type { PlatformDatabase } from './platform-database'
@@ -219,17 +229,8 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
       )
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
-    const targets = await this.database.execute(
-      sql`select service_id,service_revision_id from enterprise_decision_case_service_targets where case_revision_id=${value.id} and organization_id=${value.organizationId} and data_mode=${value.dataMode} order by service_id`,
-    )
-    const expected = value.targets
-      .map((target) => {
-        if (target.type !== 'service') throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
-        return { service_id: target.serviceId, service_revision_id: target.serviceRevisionId }
-      })
-      .toSorted((a, b) => a.service_id.localeCompare(b.service_id))
-    if (canonicalJson(targets.rows) !== canonicalJson(expected))
-      throw new PlatformError('INTEGRITY_VIOLATION')
+    await assertCaseTargetRows(this.database, value, value.id, value.targets)
+    await this.validateTargets(value, value.targets, value.period, value.currency, false)
     await this.policyReferences(value, value.targets, false)
     return value
   }
@@ -278,18 +279,7 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
       throw new PlatformError('VALIDATION_FAILED')
     if (computeDecisionCaseRevisionHash(value) !== value.payloadHash)
       throw new PlatformError('INTEGRITY_VIOLATION')
-    if (value.targets.some((target) => target.type !== 'service'))
-      throw new PlatformError(
-        'UNSUPPORTED_SCHEMA_VERSION',
-        '대상·정의·정책의 typed 저장소가 준비되지 않았습니다.',
-      )
-    const services = new DrizzleBusinessServiceRepository(this.database)
-    for (const target of value.targets) {
-      if (target.type !== 'service') throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
-      const ref = await services.getRevision(scope, target.serviceRevisionId)
-      if (!ref || !sameScope(scope, target) || !sameId(ref.entityId, target.serviceId))
-        throw new PlatformError('NOT_FOUND')
-    }
+    await this.validateTargets(scope, value.targets, value.period, value.currency, true)
     await this.policyReferences(value, value.targets, true)
     await this.database.execute(
       sql`insert into enterprise_decision_case_revisions (id,organization_id,case_id,data_mode,revision_no,parent_revision_id,schema_version,payload_hash,name,state,baseline_alternative_revision_id,outcome_definition_revision_id,requirement_revision_id,cost_boundary_revision_id,review_policy_revision_id,period_start,period_end,time_zone,currency,cost_basis,deadline,payload,created_at,created_by) values (${value.id},${scope.organizationId},${value.entityId},${scope.dataMode},${value.revisionNo},${value.parentRevisionId},${value.schemaVersion},${value.payloadHash},${value.name},${value.state},${value.baselineAlternativeRevisionId},${value.outcomeDefinitionRevisionId},${value.requirementRevisionId},${value.costBoundaryRevisionId},${value.reviewPolicyRevisionId},${new Date(value.period.start)},${new Date(value.period.end)},${value.period.timeZone},${value.currency},${value.costBasis},${value.deadline === null ? null : new Date(value.deadline)},${JSON.stringify(value)}::jsonb,${new Date(value.createdAt)},${value.createdBy})`,
@@ -303,32 +293,45 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
         await this.database.execute(
           sql`insert into enterprise_decision_case_service_targets (organization_id,case_revision_id,data_mode,service_id,service_revision_id) values (${scope.organizationId},${value.id},${scope.dataMode},${target.serviceId},${target.serviceRevisionId})`,
         )
+    for (const target of value.targets)
+      if (target.type !== 'service')
+        await insertCaseExternalTarget(this.database, scope, value.id, target)
     await this.database.execute(
       sql`update enterprise_decision_cases set current_revision_id=${value.id},generation=generation+1,updated_at=${new Date(value.createdAt)} where id=${input.caseId} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode}`,
     )
     return true
+  }
+  private async validateTargets(
+    scope: EnterpriseScope,
+    targets: DecisionCaseRevision['targets'],
+    period: DecisionCaseRevision['period'],
+    currency: string,
+    writing: boolean,
+  ): Promise<void> {
+    if (targets.some((target) => target.type !== 'service'))
+      await assertExternalTargetStorageReady(this.database)
+    const reader = new DrizzleDecisionTargetReader(this.database)
+    for (const target of targets) {
+      try {
+        const ref = await reader.readRevision(scope, target)
+        if (!ref) throw new PlatformError('NOT_FOUND')
+        assertExternalTargetCompatibility(ref, period, currency)
+      } catch (error) {
+        if (!writing) throw new PlatformError('INTEGRITY_VIOLATION')
+        throw error
+      }
+    }
   }
   private async validateComponentRefs(
     scope: EnterpriseScope,
     value: AlternativeRevision,
     caseValue: DecisionCaseRevision,
   ): Promise<void> {
-    const services = new DrizzleBusinessServiceRepository(this.database)
     for (const component of value.components) {
       const target = component.target
       if (target !== null) {
-        if (target.type !== 'service') throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
-        const service = await services.getRevision(scope, target.serviceRevisionId)
-        if (
-          !service ||
-          !sameId(service.entityId, target.serviceId) ||
-          !caseValue.targets.some(
-            (ref) =>
-              ref.type === 'service' &&
-              sameId(ref.serviceId, target.serviceId) &&
-              sameId(ref.serviceRevisionId, target.serviceRevisionId),
-          )
-        )
+        await this.validateTargets(scope, [target], value.period, value.currency, true)
+        if (!caseValue.targets.some((ref) => canonicalJson(ref) === canonicalJson(target)))
           throw new PlatformError('NOT_FOUND')
       }
       const run = component.execution
@@ -387,6 +390,8 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
       await this.database.execute(
         sql`insert into enterprise_decision_alternative_components (organization_id,alternative_revision_id,data_mode,id,service_id,service_revision_id,execution_kind,calculation_run_id,scenario_revision_id,execution_result_hash) values (${scope.organizationId},${value.id},${scope.dataMode},${component.id},${target?.type === 'service' ? target.serviceId : null},${target?.type === 'service' ? target.serviceRevisionId : null},${execution?.kind ?? null},${execution?.kind === 'calculation_run' ? execution.calculationRunId : null},${execution?.kind === 'calculation_run' ? execution.scenarioRevisionId : null},${execution?.resultHash ?? null})`,
       )
+      if (target !== null && target.type !== 'service')
+        await insertComponentExternalTarget(this.database, scope, value.id, component.id, target)
       if (execution?.kind === 'calculation_run')
         for (const id of execution.classificationBindingRevisionIds ?? [])
           await this.database.execute(
@@ -438,6 +443,7 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
       .toSorted((a, b) => a.id.localeCompare(b.id))
     if (canonicalJson(components.rows) !== canonicalJson(expected))
       throw new PlatformError('INTEGRITY_VIOLATION')
+    await assertComponentExternalTargetRows(this.database, value)
     const classifications = await this.database.execute(
       sql`select component_id,binding_revision_id from enterprise_decision_run_classification_refs where alternative_revision_id=${value.id} and organization_id=${value.organizationId} and data_mode=${value.dataMode} order by component_id,binding_revision_id`,
     )
