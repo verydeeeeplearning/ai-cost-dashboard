@@ -1,0 +1,117 @@
+import 'server-only'
+import { createHash } from 'node:crypto'
+import { z } from 'zod'
+import { canonicalJson } from '@/application/mappers/canonical-json'
+import {
+  TCA_ENGINE_VERSION,
+  TCA_POLICY_VERSION,
+  type ResultDocument3,
+} from '@/application/tca/documents'
+import { PlatformError } from '@/application/platform/platform-errors'
+import { normalizeTcaScenario } from '@/application/tca/evaluate-tca'
+import { enterpriseCostValueSchema, enterpriseUuidSchema } from './enterprise-context-schema'
+import { parseTcaScenarioInput, tcaOutcomeSchema } from './tca-scenario-schema'
+
+const hash = z.string().regex(/^[a-f0-9]{64}$/)
+const fields = z.array(z.string().min(1).max(200)).max(10000)
+const manifest = z.strictObject({
+  scenarioHash: hash,
+  boundaryRevisionId: enterpriseUuidSchema,
+  boundaryHash: hash,
+  ledgerRevisionId: enterpriseUuidSchema,
+  ledgerHash: hash,
+  costLineRevisions: z.array(z.strictObject({ id: enterpriseUuidSchema, hash })).max(10000),
+  policyVersion: z.literal(TCA_POLICY_VERSION),
+})
+const resultSchema = z
+  .strictObject({
+    total: enterpriseCostValueSchema,
+    recognitionBasis: z.enum(['nominal_cash', 'period_cost']),
+    rows: z
+      .array(
+        z.strictObject({
+          lineRevisionId: enterpriseUuidSchema,
+          sourceLineKey: z.string().min(1).max(200),
+          economicEventId: enterpriseUuidSchema,
+          cost: enterpriseCostValueSchema,
+          includedInTotal: z.boolean(),
+        }),
+      )
+      .max(10000),
+    completeness: z.strictObject({
+      status: z.enum(['complete', 'partial']),
+      requiredCount: z.number().int().nonnegative(),
+      resolvedCount: z.number().int().nonnegative(),
+      missingFields: fields,
+    }),
+    syntheticDependency: z.boolean(),
+    evidenceLevels: z
+      .array(z.enum(['observed', 'reported', 'reference', 'assumed', 'mixed']))
+      .max(5),
+    excludedCategories: fields,
+    unallocated: enterpriseCostValueSchema,
+    claimEligibility: z.strictObject({
+      boundaryTotal: z.boolean(),
+      realizedSavings: z.literal(false),
+    }),
+    unitCost: enterpriseCostValueSchema,
+    outcome: tcaOutcomeSchema,
+  })
+  .superRefine((result, context) => {
+    if (
+      result.completeness.resolvedCount > result.completeness.requiredCount ||
+      (result.completeness.status === 'complete') !==
+        (result.completeness.missingFields.length === 0) ||
+      (result.claimEligibility.boundaryTotal &&
+        (result.total.status !== 'calculated' || result.completeness.status !== 'complete'))
+    )
+      context.addIssue({ code: 'custom', message: '완결성과 허용 비용 결론이 일치해야 합니다.' })
+  })
+export const tcaResultDocumentSchema = z.strictObject({
+  format: z.literal('ai-cost-dashboard/result'),
+  version: z.literal(3),
+  engineVersion: z.literal(TCA_ENGINE_VERSION),
+  policyVersion: z.literal(TCA_POLICY_VERSION),
+  scenario: z.unknown().transform((value, context) => {
+    try {
+      return parseTcaScenarioInput(value)
+    } catch {
+      context.addIssue({ code: 'custom', message: '고정 TC 입력7이 유효해야 합니다.' })
+      return z.NEVER
+    }
+  }),
+  inputManifest: manifest,
+  inputHash: hash,
+  resultHash: hash,
+  fingerprint: hash,
+  result: resultSchema,
+})
+const sha = (value: unknown) => createHash('sha256').update(canonicalJson(value)).digest('hex')
+export function parseTcaResultDocument(raw: unknown): ResultDocument3 {
+  const parsed = tcaResultDocumentSchema.safeParse(raw)
+  if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')
+  const document = parsed.data
+  const refs = document.inputManifest.costLineRevisions
+  const plan = document.scenario.tca
+  if (
+    sha(normalizeTcaScenario(document.scenario)) !== document.inputManifest.scenarioHash ||
+    plan.boundaryRevisionId !== document.inputManifest.boundaryRevisionId ||
+    plan.boundaryHash !== document.inputManifest.boundaryHash ||
+    plan.ledgerRevisionId !== document.inputManifest.ledgerRevisionId ||
+    plan.ledgerHash !== document.inputManifest.ledgerHash ||
+    canonicalJson(plan.outcome) !== canonicalJson(document.result.outcome) ||
+    new Set(refs.map((ref) => ref.id)).size !== refs.length ||
+    refs.length !== document.result.rows.length ||
+    refs.some((ref, index) => ref.id !== document.result.rows[index]?.lineRevisionId) ||
+    sha(document.inputManifest) !== document.inputHash ||
+    sha(document.result) !== document.resultHash ||
+    sha({
+      engineVersion: document.engineVersion,
+      policyVersion: document.policyVersion,
+      inputHash: document.inputHash,
+      resultHash: document.resultHash,
+    }) !== document.fingerprint
+  )
+    throw new PlatformError('INTEGRITY_VIOLATION')
+  return document
+}
