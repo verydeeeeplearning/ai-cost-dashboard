@@ -1,0 +1,51 @@
+import type { EnterpriseScope } from '@/domain/enterprise/context'
+import type {
+  BudgetCommitmentLink,
+  FixedProjectBaselineRef,
+} from '@/domain/enterprise/budget-commitment-link'
+import type { PortfolioAuthorizationRecord } from '@/domain/enterprise/portfolio-authorization'
+
+/** 두 잠금과 링크 CAS·감사·멱등 완료를 같은 write transaction에서 실행해야 합니다. */
+export interface PortfolioBudgetLinkRepository {
+  lockCurrentAuthorization(
+    scope: EnterpriseScope,
+    portfolioId: string,
+  ): Promise<PortfolioAuthorizationRecord | null>
+  lockCurrentAllocationLink(
+    scope: EnterpriseScope,
+    allocationId: string,
+  ): Promise<BudgetCommitmentLink | null>
+  readFixedApprovedBaseline(
+    scope: EnterpriseScope,
+    baselineId: string,
+  ): Promise<FixedProjectBaselineRef | null>
+  /** 기존 budget 승인과 같은 프로젝트 잠금을 사용해 현재 승인 여부의 경쟁을 차단합니다. */
+  lockCurrentApprovedBaseline(
+    scope: EnterpriseScope,
+    projectId: string,
+  ): Promise<FixedProjectBaselineRef | null>
+  listAuthorizationLinks(
+    scope: EnterpriseScope,
+    authorizationId: string,
+  ): Promise<readonly BudgetCommitmentLink[]>
+  /** 현재 승인/링크와 한도 합계를 잠금 상태에서 재검사하며 실패하면 어떤 링크도 저장하지 않습니다. */
+  replaceCurrentLink(
+    scope: EnterpriseScope,
+    input: {
+      readonly expectedAuthorizationId: string
+      readonly expectedCurrentLinkId: string | null
+      readonly next: BudgetCommitmentLink
+      readonly superseded: BudgetCommitmentLink | null
+    },
+  ): Promise<boolean>
+  /** 기존 배정의 CAS·새 자식 head 추가·총액 보존을 한 transaction에서 검사합니다. */
+  splitCurrentAllocation(
+    scope: EnterpriseScope,
+    input: {
+      readonly expectedAuthorizationId: string
+      readonly expectedCurrentLinkId: string
+      readonly superseded: BudgetCommitmentLink
+      readonly next: readonly BudgetCommitmentLink[]
+    },
+  ): Promise<boolean>
+}
