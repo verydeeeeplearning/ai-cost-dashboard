@@ -1,24 +1,24 @@
 {
-  "startUtc": "2026-10-07T22:13:11.0200495Z",
-  "endUtc": "2026-10-07T22:13:36.4523557Z",
+  "startUtc": "2026-10-07T22:38:24.9944396Z",
+  "endUtc": "2026-10-07T22:39:04.9059297Z",
   "exit": 1,
   "state": "completed",
   "workerBase": "d367d566d0f443f9a2e8aa7719015431cd2169f2",
   "baselineNativeSource": "35f28ba273defc577cb948b596393f8a83a9c3c6",
-  "command": "pnpm exec vitest run test/unit/application/enterprise/observations-gap-demo-commands.test.ts test/integration/db/enterprise/observations-gap-application.test.ts test/integration/db/observations-gap-actual-periods.test.ts --maxWorkers=1 --coverage --coverage.reportOnFailure --coverage.reporter=text --coverage.reporter=json-summary --coverage.reporter=json --coverage.reportsDirectory=.data/observations-gap/coverage --reporter=default --reporter=json --outputFile=.data/observations-gap/test-results.json",
+  "command": "pnpm exec vitest run test/unit/application/enterprise/observations-gap-demo-commands.test.ts test/integration/db/enterprise/observations-gap-application.test.ts test/integration/db/observations-gap-actual-periods.test.ts test/integration/db/enterprise/observations-gap-economic-provenance.test.ts test/unit/application/enterprise/observations-gap-throughput-dates.test.ts --maxWorkers=1 --coverage --coverage.reportOnFailure --coverage.reporter=text --coverage.reporter=json-summary --coverage.reporter=json --coverage.reportsDirectory=.data/observations-gap/coverage --reporter=default --reporter=json --outputFile=.data/observations-gap/test-results.json",
   "thresholdsChanged": false,
   "includeChanged": false,
   "excludeChanged": false,
   "tests": {
     "status": "PASS",
-    "passed": 98,
+    "passed": 110,
     "failed": 0,
     "skipped": 0
   },
   "globalCoverage": {
     "status": "FAIL",
-    "reason": "Owning 3-file run includes all product sources with original global thresholds."
+    "reason": "Owning 5-file run includes all product sources with original global thresholds."
   },
-  "rawTestSha256": "0d4669806ce9583c678a768e18d68757428d6f828177f8782d399e1791b4041c",
-  "nativeAfterSha256": "6439039d57b60639f38458869494423f4c5afbe9051739174ee67a0d41a8c111"
+  "rawTestSha256": "e3ebcc182410a57b0a50a2210561519e9bf8ab072ff851f437020d475dd98628",
+  "nativeAfterSha256": "057216e81f59db8b2378d3ae3cae881fd3900829edddef52e484f02897fed4e7"
 }

@@ -3,11 +3,14 @@
   "newTestFiles": [
     "test/unit/application/enterprise/observations-gap-demo-commands.test.ts",
     "test/integration/db/enterprise/observations-gap-application.test.ts",
-    "test/integration/db/observations-gap-actual-periods.test.ts"
+    "test/integration/db/observations-gap-actual-periods.test.ts",
+    "test/integration/db/enterprise/observations-gap-economic-provenance.test.ts",
+    "test/unit/application/enterprise/observations-gap-throughput-dates.test.ts"
   ],
+  "newFixtureFiles": ["test/support/observations-gap-economic-fixture.ts"],
   "tests": {
     "status": "PASS",
-    "passed": 98,
+    "passed": 110,
     "failed": 0,
     "skipped": 0
   },
@@ -52,8 +55,8 @@
   "implementation": "actual production repositories/current-access/registered audit/UoW in isolated PGlite clones",
   "additionalNativeSlots": {
     "domain": 0,
-    "application": 86,
-    "infrastructure": 5,
+    "application": 97,
+    "infrastructure": 6,
     "presentation": 0
   },
   "manifest": [
@@ -70,8 +73,20 @@
       "sha256OfLFText": "362e72633d0777c86a551dd7bc50c9b95f24b78271e0d59ec6f00db177e5b05e"
     },
     {
+      "file": "test/integration/db/enterprise/observations-gap-economic-provenance.test.ts",
+      "sha256OfLFText": "95b76472ebb804bf4b27e4d289915aab177df1f5b569d0e86def162ae69ae10e"
+    },
+    {
+      "file": "test/unit/application/enterprise/observations-gap-throughput-dates.test.ts",
+      "sha256OfLFText": "443db25262fcdf921dc93b116ed63cc9ff303eb2363e99262d580053880e4a16"
+    },
+    {
+      "file": "test/support/observations-gap-economic-fixture.ts",
+      "sha256OfLFText": "5660484552d0cfeba821038b639ede3fd612329b3ddf90427694041eedd749c3"
+    },
+    {
       "file": "docs/operations/enterprise-ai-economics/observations-gap/observations-gap-analyze.mjs",
-      "sha256OfLFText": "a7262d2682237c2dbaf749ae9a61ad388d12d64e7482ba9bca13ba4dd44decb6"
+      "sha256OfLFText": "3de1169d710ea742b8c640c794fc97bc23b3ec69b751ff145d5fd18de4974cc7"
     },
     {
       "file": "docs/operations/enterprise-ai-economics/observations-gap/observations-gap-arch.log",
@@ -79,15 +94,15 @@
     },
     {
       "file": "docs/operations/enterprise-ai-economics/observations-gap/observations-gap-baseline-native.json",
-      "sha256OfLFText": "ffaf43f4ace952c8f8ed832b100d3f2cf4b42aea37c9be7c9a37ff272cdd1bdc"
+      "sha256OfLFText": "10c8f26b65408986629dbf8a9cb025bd8538196fa9ef1d7908d10117e457cd5a"
     },
     {
       "file": "docs/operations/enterprise-ai-economics/observations-gap/observations-gap-branch-proof.json",
-      "sha256OfLFText": "fde7a127a44ce7ba811e9bef7a550830d7ad0b780ae99fcfb073316a16edde3e"
+      "sha256OfLFText": "dc5883cb81a6add98d6ac260e0102161d236cefd4adf8f8908774ede5467c348"
     },
     {
       "file": "docs/operations/enterprise-ai-economics/observations-gap/observations-gap-command.json",
-      "sha256OfLFText": "9cdabc45b080834d271a569cb7a9d7f08875ce4d826b6f754bca2e1b3d0e17c3"
+      "sha256OfLFText": "d4f50f3c8c55cc3b9e63a34f260d7bf9452fa5d24943831bc8a86f8dded250af"
     },
     {
       "file": "docs/operations/enterprise-ai-economics/observations-gap/observations-gap-eslint.log",
@@ -99,23 +114,27 @@
     },
     {
       "file": "docs/operations/enterprise-ai-economics/observations-gap/observations-gap-log-sources.json",
-      "sha256OfLFText": "0d73e279691da946ae4b7e4023043bc53209f8da35de3316591ee56c77f80949"
+      "sha256OfLFText": "3bdd601c92ba319c77c54d418606198c3753fe89c71871b9e227b670d8180b6a"
     },
     {
       "file": "docs/operations/enterprise-ai-economics/observations-gap/observations-gap-native-coverage.log",
-      "sha256OfLFText": "e6ea4a28cab4d8386b2f5ab54392397ac59d87aca3dc1190f202572471cb65ee"
+      "sha256OfLFText": "3bba5f10ec9ecae91960f02c0ee489ecb0da38f5fdd97ce2f7036219e50f2492"
     },
     {
       "file": "docs/operations/enterprise-ai-economics/observations-gap/observations-gap-owning-native.json",
-      "sha256OfLFText": "21c223e567ee2af18b0fec697d52987a76e53b6cb556dae230e1dccb4f755135"
+      "sha256OfLFText": "180c9219ee39f1021f03f46cf5c62d90972933ed97b6248bc0e940090956e7fe"
+    },
+    {
+      "file": "docs/operations/enterprise-ai-economics/observations-gap/observations-gap-remaining-application.json",
+      "sha256OfLFText": "8e2694ee7ca64a113e4c6454c3057779aef0034b763746f12581771c8fbb64b0"
     },
     {
       "file": "docs/operations/enterprise-ai-economics/observations-gap/observations-gap-report.md",
-      "sha256OfLFText": "69e84037b42eab5ab03448e2cc9ea4f0e5efe46f0546fb5c6803786c8f7c22d9"
+      "sha256OfLFText": "d485e5d2d9f4c29a9d2e18ed05323ced864cedb6137cfea3b954c33d380f5cb4"
     },
     {
       "file": "docs/operations/enterprise-ai-economics/observations-gap/observations-gap-test-results.json",
-      "sha256OfLFText": "c8001062090e823a2cb6c0f822ad509893d5f25718d4e3407674c86142c0bc31"
+      "sha256OfLFText": "68a7763ca6ec73aca059856af1aaa5ac1c6abd7a0a3ea968320af27206735265"
     },
     {
       "file": "docs/operations/enterprise-ai-economics/observations-gap/observations-gap-typecheck.log",

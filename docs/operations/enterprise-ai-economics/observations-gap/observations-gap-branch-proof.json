@@ -10,7 +10,7 @@
   },
   "after": {
     "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-observations-gap\\.data\\observations-gap\\coverage\\coverage-final.json",
-    "sha256": "6439039d57b60639f38458869494423f4c5afbe9051739174ee67a0d41a8c111"
+    "sha256": "057216e81f59db8b2378d3ae3cae881fd3900829edddef52e484f02897fed4e7"
   },
   "baselineSummary": {
     "domain": {
@@ -44,22 +44,22 @@
   },
   "minimumAdditionalRecordedSlots": {
     "domain": 0,
-    "application": 86,
-    "infrastructure": 5,
+    "application": 97,
+    "infrastructure": 6,
     "presentation": 0
   },
   "inference": {
     "application": {
       "baselineCovered": 8015,
       "baselineTotal": 9105,
-      "additional": 86,
-      "remainingTo90IfOnlyTheseChanges": 94
+      "additional": 97,
+      "remainingTo90IfOnlyTheseChanges": 83
     },
     "infrastructure": {
       "baselineCovered": 8154,
       "baselineTotal": 10207,
-      "additional": 5,
-      "remainingTo80IfOnlyTheseChanges": 7
+      "additional": 6,
+      "remainingTo80IfOnlyTheseChanges": 6
     },
     "status": "INFERENCE_ONLY_FULL_REGRESSION_UNRUN",
     "note": "동일 source blob·native branchMap·arm의 union 하한이다. 최신 전체 회귀 결과나 분모 동일성의 보장이 아니다."
@@ -93,6 +93,18 @@
     {
       "file": "test/integration/db/observations-gap-actual-periods.test.ts",
       "sha256": "362e72633d0777c86a551dd7bc50c9b95f24b78271e0d59ec6f00db177e5b05e"
+    },
+    {
+      "file": "test/integration/db/enterprise/observations-gap-economic-provenance.test.ts",
+      "sha256": "95b76472ebb804bf4b27e4d289915aab177df1f5b569d0e86def162ae69ae10e"
+    },
+    {
+      "file": "test/unit/application/enterprise/observations-gap-throughput-dates.test.ts",
+      "sha256": "443db25262fcdf921dc93b116ed63cc9ff303eb2363e99262d580053880e4a16"
+    },
+    {
+      "file": "test/support/observations-gap-economic-fixture.ts",
+      "sha256": "5660484552d0cfeba821038b639ede3fd612329b3ddf90427694041eedd749c3"
     }
   ],
   "files": [
@@ -2225,10 +2237,402 @@
       ]
     },
     {
+      "file": "src/application/enterprise/use-cases/evaluate-economic-value.ts",
+      "baselineBlob": "d309bc5d179e3ab332fbebf7c8e9fb0fa467e823",
+      "workerBlob": "d309bc5d179e3ab332fbebf7c8e9fb0fa467e823",
+      "count": 7,
+      "slots": [
+        {
+          "branchId": "21",
+          "arm": 1,
+          "type": "binary-expr",
+          "loc": {
+            "start": {
+              "line": 184,
+              "column": 10
+            },
+            "end": {
+              "line": 187,
+              "column": null
+            }
+          },
+          "armLocation": {
+            "start": {
+              "line": 185,
+              "column": 10
+            },
+            "end": {
+              "line": 185,
+              "column": null
+            }
+          },
+          "beforeHits": 0,
+          "afterHits": 5,
+          "status": "PASS"
+        },
+        {
+          "branchId": "21",
+          "arm": 2,
+          "type": "binary-expr",
+          "loc": {
+            "start": {
+              "line": 184,
+              "column": 10
+            },
+            "end": {
+              "line": 187,
+              "column": null
+            }
+          },
+          "armLocation": {
+            "start": {
+              "line": 186,
+              "column": 10
+            },
+            "end": {
+              "line": 186,
+              "column": null
+            }
+          },
+          "beforeHits": 0,
+          "afterHits": 4,
+          "status": "PASS"
+        },
+        {
+          "branchId": "21",
+          "arm": 3,
+          "type": "binary-expr",
+          "loc": {
+            "start": {
+              "line": 184,
+              "column": 10
+            },
+            "end": {
+              "line": 187,
+              "column": null
+            }
+          },
+          "armLocation": {
+            "start": {
+              "line": 187,
+              "column": 10
+            },
+            "end": {
+              "line": 187,
+              "column": null
+            }
+          },
+          "beforeHits": 0,
+          "afterHits": 3,
+          "status": "PASS"
+        },
+        {
+          "branchId": "24",
+          "arm": 1,
+          "type": "binary-expr",
+          "loc": {
+            "start": {
+              "line": 196,
+              "column": 17
+            },
+            "end": {
+              "line": 196,
+              "column": null
+            }
+          },
+          "armLocation": {
+            "start": {
+              "line": 196,
+              "column": 64
+            },
+            "end": {
+              "line": 196,
+              "column": null
+            }
+          },
+          "beforeHits": 0,
+          "afterHits": 1,
+          "status": "PASS"
+        },
+        {
+          "branchId": "32",
+          "arm": 1,
+          "type": "cond-expr",
+          "loc": {
+            "start": {
+              "line": 212,
+              "column": 16
+            },
+            "end": {
+              "line": 216,
+              "column": null
+            }
+          },
+          "armLocation": {
+            "start": {
+              "line": 216,
+              "column": 18
+            },
+            "end": {
+              "line": 216,
+              "column": null
+            }
+          },
+          "beforeHits": 0,
+          "afterHits": 2,
+          "status": "PASS"
+        },
+        {
+          "branchId": "33",
+          "arm": 1,
+          "type": "binary-expr",
+          "loc": {
+            "start": {
+              "line": 212,
+              "column": 16
+            },
+            "end": {
+              "line": 214,
+              "column": null
+            }
+          },
+          "armLocation": {
+            "start": {
+              "line": 213,
+              "column": 16
+            },
+            "end": {
+              "line": 213,
+              "column": null
+            }
+          },
+          "beforeHits": 0,
+          "afterHits": 3,
+          "status": "PASS"
+        },
+        {
+          "branchId": "33",
+          "arm": 2,
+          "type": "binary-expr",
+          "loc": {
+            "start": {
+              "line": 212,
+              "column": 16
+            },
+            "end": {
+              "line": 214,
+              "column": null
+            }
+          },
+          "armLocation": {
+            "start": {
+              "line": 214,
+              "column": 16
+            },
+            "end": {
+              "line": 214,
+              "column": null
+            }
+          },
+          "beforeHits": 0,
+          "afterHits": 2,
+          "status": "PASS"
+        }
+      ],
+      "remainingOriginalZeroSlots": [
+        {
+          "branchId": "2",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 65,
+                "column": 4
+              },
+              "end": {
+                "line": 65,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 65,
+                  "column": 4
+                },
+                "end": {
+                  "line": 65,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 65
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "4",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 81,
+                "column": 4
+              },
+              "end": {
+                "line": 81,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 81,
+                  "column": 4
+                },
+                "end": {
+                  "line": 81,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 81
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "12",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 104,
+                "column": 6
+              },
+              "end": {
+                "line": 105,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 104,
+                  "column": 6
+                },
+                "end": {
+                  "line": 105,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 104
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "18",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 154,
+                "column": 26
+              },
+              "end": {
+                "line": 154,
+                "column": null
+              }
+            },
+            "type": "cond-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 154,
+                  "column": 61
+                },
+                "end": {
+                  "line": 154,
+                  "column": 96
+                }
+              },
+              {
+                "start": {
+                  "line": 154,
+                  "column": 96
+                },
+                "end": {
+                  "line": 154,
+                  "column": null
+                }
+              }
+            ],
+            "line": 154
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "39",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 255,
+                "column": 6
+              },
+              "end": {
+                "line": 256,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 255,
+                  "column": 6
+                },
+                "end": {
+                  "line": 256,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 255
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        }
+      ]
+    },
+    {
       "file": "src/application/enterprise/use-cases/observations.ts",
       "baselineBlob": "b5f613d2115ad0da8b75279cb9a5dedbdb26f153",
       "workerBlob": "b5f613d2115ad0da8b75279cb9a5dedbdb26f153",
-      "count": 5,
+      "count": 6,
       "slots": [
         {
           "branchId": "9",
@@ -2331,6 +2735,34 @@
           "status": "PASS"
         },
         {
+          "branchId": "63",
+          "arm": 4,
+          "type": "binary-expr",
+          "loc": {
+            "start": {
+              "line": 601,
+              "column": 8
+            },
+            "end": {
+              "line": 603,
+              "column": null
+            }
+          },
+          "armLocation": {
+            "start": {
+              "line": 603,
+              "column": 58
+            },
+            "end": {
+              "line": 603,
+              "column": null
+            }
+          },
+          "beforeHits": 0,
+          "afterHits": 5,
+          "status": "PASS"
+        },
+        {
           "branchId": "110",
           "arm": 0,
           "type": "if",
@@ -2428,78 +2860,6 @@
               }
             ],
             "line": 571
-          },
-          "owningHits": 0,
-          "status": "UNRUN_NATIVE_SLOT"
-        },
-        {
-          "branchId": "63",
-          "arm": 4,
-          "map": {
-            "loc": {
-              "start": {
-                "line": 601,
-                "column": 8
-              },
-              "end": {
-                "line": 603,
-                "column": null
-              }
-            },
-            "type": "binary-expr",
-            "locations": [
-              {
-                "start": {
-                  "line": 601,
-                  "column": 8
-                },
-                "end": {
-                  "line": 601,
-                  "column": null
-                }
-              },
-              {
-                "start": {
-                  "line": 602,
-                  "column": 9
-                },
-                "end": {
-                  "line": 602,
-                  "column": 46
-                }
-              },
-              {
-                "start": {
-                  "line": 602,
-                  "column": 46
-                },
-                "end": {
-                  "line": 602,
-                  "column": null
-                }
-              },
-              {
-                "start": {
-                  "line": 603,
-                  "column": 9
-                },
-                "end": {
-                  "line": 603,
-                  "column": 58
-                }
-              },
-              {
-                "start": {
-                  "line": 603,
-                  "column": 58
-                },
-                "end": {
-                  "line": 603,
-                  "column": null
-                }
-              }
-            ],
-            "line": 601
           },
           "owningHits": 0,
           "status": "UNRUN_NATIVE_SLOT"
@@ -3808,6 +4168,1830 @@
               }
             ],
             "line": 369
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        }
+      ]
+    },
+    {
+      "file": "src/application/use-cases/import-throughput-measurements.ts",
+      "baselineBlob": "10d74008a9d382b3344ec8479e08dddac8ea2844",
+      "workerBlob": "10d74008a9d382b3344ec8479e08dddac8ea2844",
+      "count": 3,
+      "slots": [
+        {
+          "branchId": "9",
+          "arm": 0,
+          "type": "cond-expr",
+          "loc": {
+            "start": {
+              "line": 198,
+              "column": 37
+            },
+            "end": {
+              "line": 198,
+              "column": 67
+            }
+          },
+          "armLocation": {
+            "start": {
+              "line": 198,
+              "column": 53
+            },
+            "end": {
+              "line": 198,
+              "column": 60
+            }
+          },
+          "beforeHits": 0,
+          "afterHits": 1,
+          "status": "PASS"
+        },
+        {
+          "branchId": "16",
+          "arm": 1,
+          "type": "binary-expr",
+          "loc": {
+            "start": {
+              "line": 243,
+              "column": 16
+            },
+            "end": {
+              "line": 243,
+              "column": null
+            }
+          },
+          "armLocation": {
+            "start": {
+              "line": 243,
+              "column": 34
+            },
+            "end": {
+              "line": 243,
+              "column": 55
+            }
+          },
+          "beforeHits": 0,
+          "afterHits": 3,
+          "status": "PASS"
+        },
+        {
+          "branchId": "17",
+          "arm": 0,
+          "type": "cond-expr",
+          "loc": {
+            "start": {
+              "line": 244,
+              "column": 20
+            },
+            "end": {
+              "line": 244,
+              "column": 36
+            }
+          },
+          "armLocation": {
+            "start": {
+              "line": 244,
+              "column": 27
+            },
+            "end": {
+              "line": 244,
+              "column": 32
+            }
+          },
+          "beforeHits": 0,
+          "afterHits": 2,
+          "status": "PASS"
+        }
+      ],
+      "remainingOriginalZeroSlots": [
+        {
+          "branchId": "15",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 239,
+                "column": 2
+              },
+              "end": {
+                "line": 241,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 239,
+                  "column": 2
+                },
+                "end": {
+                  "line": 241,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 239
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        }
+      ]
+    },
+    {
+      "file": "src/infrastructure/db/enterprise-observation-unit-of-work.ts",
+      "baselineBlob": "378b9534a3cdc0d6a4e07c4efa66bc92014315ee",
+      "workerBlob": "378b9534a3cdc0d6a4e07c4efa66bc92014315ee",
+      "count": 1,
+      "slots": [
+        {
+          "branchId": "1",
+          "arm": 0,
+          "type": "cond-expr",
+          "loc": {
+            "start": {
+              "line": 33,
+              "column": 6
+            },
+            "end": {
+              "line": 37,
+              "column": null
+            }
+          },
+          "armLocation": {
+            "start": {
+              "line": 34,
+              "column": 8
+            },
+            "end": {
+              "line": 34,
+              "column": null
+            }
+          },
+          "beforeHits": 0,
+          "afterHits": 16,
+          "status": "PASS"
+        }
+      ],
+      "remainingOriginalZeroSlots": [
+        {
+          "branchId": "3",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 35,
+                "column": 8
+              },
+              "end": {
+                "line": 37,
+                "column": null
+              }
+            },
+            "type": "cond-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 36,
+                  "column": 10
+                },
+                "end": {
+                  "line": 36,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 37,
+                  "column": 10
+                },
+                "end": {
+                  "line": 37,
+                  "column": null
+                }
+              }
+            ],
+            "line": 35
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "7",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 48,
+                "column": 4
+              },
+              "end": {
+                "line": 48,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 48,
+                  "column": 4
+                },
+                "end": {
+                  "line": 48,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 48
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "10",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 55,
+                "column": 4
+              },
+              "end": {
+                "line": 56,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 55,
+                  "column": 4
+                },
+                "end": {
+                  "line": 56,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 55
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "21",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 123,
+                "column": 6
+              },
+              "end": {
+                "line": 132,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 123,
+                  "column": 6
+                },
+                "end": {
+                  "line": 132,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 123
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "22",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 128,
+                "column": 8
+              },
+              "end": {
+                "line": 129,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 128,
+                  "column": 8
+                },
+                "end": {
+                  "line": 129,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 128
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "22",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 128,
+                "column": 8
+              },
+              "end": {
+                "line": 129,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 128,
+                  "column": 8
+                },
+                "end": {
+                  "line": 129,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 128
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "23",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 128,
+                "column": 12
+              },
+              "end": {
+                "line": 128,
+                "column": null
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 128,
+                  "column": 12
+                },
+                "end": {
+                  "line": 128,
+                  "column": 51
+                }
+              },
+              {
+                "start": {
+                  "line": 128,
+                  "column": 51
+                },
+                "end": {
+                  "line": 128,
+                  "column": null
+                }
+              }
+            ],
+            "line": 128
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "23",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 128,
+                "column": 12
+              },
+              "end": {
+                "line": 128,
+                "column": null
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 128,
+                  "column": 12
+                },
+                "end": {
+                  "line": 128,
+                  "column": 51
+                }
+              },
+              {
+                "start": {
+                  "line": 128,
+                  "column": 51
+                },
+                "end": {
+                  "line": 128,
+                  "column": null
+                }
+              }
+            ],
+            "line": 128
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "26",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 141,
+                "column": 6
+              },
+              "end": {
+                "line": 154,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 141,
+                  "column": 6
+                },
+                "end": {
+                  "line": 154,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 141
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "27",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 143,
+                "column": 8
+              },
+              "end": {
+                "line": 150,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 143,
+                  "column": 8
+                },
+                "end": {
+                  "line": 150,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 143
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "27",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 143,
+                "column": 8
+              },
+              "end": {
+                "line": 150,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 143,
+                  "column": 8
+                },
+                "end": {
+                  "line": 150,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 143
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "28",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 144,
+                "column": 10
+              },
+              "end": {
+                "line": 148,
+                "column": null
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 144,
+                  "column": 10
+                },
+                "end": {
+                  "line": 144,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 145,
+                  "column": 10
+                },
+                "end": {
+                  "line": 145,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 146,
+                  "column": 10
+                },
+                "end": {
+                  "line": 148,
+                  "column": null
+                }
+              }
+            ],
+            "line": 144
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "28",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 144,
+                "column": 10
+              },
+              "end": {
+                "line": 148,
+                "column": null
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 144,
+                  "column": 10
+                },
+                "end": {
+                  "line": 144,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 145,
+                  "column": 10
+                },
+                "end": {
+                  "line": 145,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 146,
+                  "column": 10
+                },
+                "end": {
+                  "line": 148,
+                  "column": null
+                }
+              }
+            ],
+            "line": 144
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "28",
+          "arm": 2,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 144,
+                "column": 10
+              },
+              "end": {
+                "line": 148,
+                "column": null
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 144,
+                  "column": 10
+                },
+                "end": {
+                  "line": 144,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 145,
+                  "column": 10
+                },
+                "end": {
+                  "line": 145,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 146,
+                  "column": 10
+                },
+                "end": {
+                  "line": 148,
+                  "column": null
+                }
+              }
+            ],
+            "line": 144
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "29",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 147,
+                "column": 24
+              },
+              "end": {
+                "line": 147,
+                "column": null
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 147,
+                  "column": 24
+                },
+                "end": {
+                  "line": 147,
+                  "column": 53
+                }
+              },
+              {
+                "start": {
+                  "line": 147,
+                  "column": 53
+                },
+                "end": {
+                  "line": 147,
+                  "column": null
+                }
+              }
+            ],
+            "line": 147
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "29",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 147,
+                "column": 24
+              },
+              "end": {
+                "line": 147,
+                "column": null
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 147,
+                  "column": 24
+                },
+                "end": {
+                  "line": 147,
+                  "column": 53
+                }
+              },
+              {
+                "start": {
+                  "line": 147,
+                  "column": 53
+                },
+                "end": {
+                  "line": 147,
+                  "column": null
+                }
+              }
+            ],
+            "line": 147
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "33",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 164,
+                "column": 6
+              },
+              "end": {
+                "line": 173,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 164,
+                  "column": 6
+                },
+                "end": {
+                  "line": 173,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 164
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "34",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 165,
+                "column": 8
+              },
+              "end": {
+                "line": 171,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 165,
+                  "column": 8
+                },
+                "end": {
+                  "line": 171,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 165
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "34",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 165,
+                "column": 8
+              },
+              "end": {
+                "line": 171,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 165,
+                  "column": 8
+                },
+                "end": {
+                  "line": 171,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 165
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "35",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 166,
+                "column": 10
+              },
+              "end": {
+                "line": 169,
+                "column": null
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 166,
+                  "column": 10
+                },
+                "end": {
+                  "line": 166,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 167,
+                  "column": 10
+                },
+                "end": {
+                  "line": 169,
+                  "column": null
+                }
+              }
+            ],
+            "line": 166
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "35",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 166,
+                "column": 10
+              },
+              "end": {
+                "line": 169,
+                "column": null
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 166,
+                  "column": 10
+                },
+                "end": {
+                  "line": 166,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 167,
+                  "column": 10
+                },
+                "end": {
+                  "line": 169,
+                  "column": null
+                }
+              }
+            ],
+            "line": 166
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "36",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 168,
+                "column": 24
+              },
+              "end": {
+                "line": 168,
+                "column": null
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 168,
+                  "column": 24
+                },
+                "end": {
+                  "line": 168,
+                  "column": 53
+                }
+              },
+              {
+                "start": {
+                  "line": 168,
+                  "column": 53
+                },
+                "end": {
+                  "line": 168,
+                  "column": null
+                }
+              }
+            ],
+            "line": 168
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "36",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 168,
+                "column": 24
+              },
+              "end": {
+                "line": 168,
+                "column": null
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 168,
+                  "column": 24
+                },
+                "end": {
+                  "line": 168,
+                  "column": 53
+                }
+              },
+              {
+                "start": {
+                  "line": 168,
+                  "column": 53
+                },
+                "end": {
+                  "line": 168,
+                  "column": null
+                }
+              }
+            ],
+            "line": 168
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "37",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 175,
+                "column": 6
+              },
+              "end": {
+                "line": 184,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 175,
+                  "column": 6
+                },
+                "end": {
+                  "line": 184,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 175
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "38",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 177,
+                "column": 8
+              },
+              "end": {
+                "line": 182,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 177,
+                  "column": 8
+                },
+                "end": {
+                  "line": 182,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 177
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "38",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 177,
+                "column": 8
+              },
+              "end": {
+                "line": 182,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 177,
+                  "column": 8
+                },
+                "end": {
+                  "line": 182,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 177
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "39",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 178,
+                "column": 10
+              },
+              "end": {
+                "line": 180,
+                "column": null
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 178,
+                  "column": 10
+                },
+                "end": {
+                  "line": 178,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 179,
+                  "column": 10
+                },
+                "end": {
+                  "line": 179,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 180,
+                  "column": 10
+                },
+                "end": {
+                  "line": 180,
+                  "column": null
+                }
+              }
+            ],
+            "line": 178
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "39",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 178,
+                "column": 10
+              },
+              "end": {
+                "line": 180,
+                "column": null
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 178,
+                  "column": 10
+                },
+                "end": {
+                  "line": 178,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 179,
+                  "column": 10
+                },
+                "end": {
+                  "line": 179,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 180,
+                  "column": 10
+                },
+                "end": {
+                  "line": 180,
+                  "column": null
+                }
+              }
+            ],
+            "line": 178
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "39",
+          "arm": 2,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 178,
+                "column": 10
+              },
+              "end": {
+                "line": 180,
+                "column": null
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 178,
+                  "column": 10
+                },
+                "end": {
+                  "line": 178,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 179,
+                  "column": 10
+                },
+                "end": {
+                  "line": 179,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 180,
+                  "column": 10
+                },
+                "end": {
+                  "line": 180,
+                  "column": null
+                }
+              }
+            ],
+            "line": 178
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "40",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 180,
+                "column": 39
+              },
+              "end": {
+                "line": 180,
+                "column": 98
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 180,
+                  "column": 39
+                },
+                "end": {
+                  "line": 180,
+                  "column": 68
+                }
+              },
+              {
+                "start": {
+                  "line": 180,
+                  "column": 68
+                },
+                "end": {
+                  "line": 180,
+                  "column": 98
+                }
+              }
+            ],
+            "line": 180
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "40",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 180,
+                "column": 39
+              },
+              "end": {
+                "line": 180,
+                "column": 98
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 180,
+                  "column": 39
+                },
+                "end": {
+                  "line": 180,
+                  "column": 68
+                }
+              },
+              {
+                "start": {
+                  "line": 180,
+                  "column": 68
+                },
+                "end": {
+                  "line": 180,
+                  "column": 98
+                }
+              }
+            ],
+            "line": 180
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "43",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 191,
+                "column": 6
+              },
+              "end": {
+                "line": 191,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 191,
+                  "column": 6
+                },
+                "end": {
+                  "line": 191,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 191
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "45",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 199,
+                "column": 6
+              },
+              "end": {
+                "line": 204,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 199,
+                  "column": 6
+                },
+                "end": {
+                  "line": 204,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 199
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "47",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 209,
+                "column": 7
+              },
+              "end": {
+                "line": 209,
+                "column": null
+              }
+            },
+            "type": "cond-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 209,
+                  "column": 36
+                },
+                "end": {
+                  "line": 209,
+                  "column": 92
+                }
+              },
+              {
+                "start": {
+                  "line": 209,
+                  "column": 92
+                },
+                "end": {
+                  "line": 209,
+                  "column": null
+                }
+              }
+            ],
+            "line": 209
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "50",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 224,
+                "column": 21
+              },
+              "end": {
+                "line": 229,
+                "column": null
+              }
+            },
+            "type": "cond-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 225,
+                  "column": 10
+                },
+                "end": {
+                  "line": 228,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 229,
+                  "column": 10
+                },
+                "end": {
+                  "line": 229,
+                  "column": null
+                }
+              }
+            ],
+            "line": 224
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "51",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 230,
+                "column": 6
+              },
+              "end": {
+                "line": 235,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 230,
+                  "column": 6
+                },
+                "end": {
+                  "line": 235,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 230
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "54",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 248,
+                "column": 9
+              },
+              "end": {
+                "line": 249,
+                "column": null
+              }
+            },
+            "type": "binary-expr",
+            "locations": [
+              {
+                "start": {
+                  "line": 248,
+                  "column": 9
+                },
+                "end": {
+                  "line": 248,
+                  "column": null
+                }
+              },
+              {
+                "start": {
+                  "line": 249,
+                  "column": 9
+                },
+                "end": {
+                  "line": 249,
+                  "column": null
+                }
+              }
+            ],
+            "line": 248
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "55",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 250,
+                "column": 6
+              },
+              "end": {
+                "line": 250,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 250,
+                  "column": 6
+                },
+                "end": {
+                  "line": 250,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 250
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "55",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 250,
+                "column": 6
+              },
+              "end": {
+                "line": 250,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 250,
+                  "column": 6
+                },
+                "end": {
+                  "line": 250,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 250
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "58",
+          "arm": 1,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 257,
+                "column": 6
+              },
+              "end": {
+                "line": 263,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 257,
+                  "column": 6
+                },
+                "end": {
+                  "line": 263,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 257
+          },
+          "owningHits": 0,
+          "status": "UNRUN_NATIVE_SLOT"
+        },
+        {
+          "branchId": "64",
+          "arm": 0,
+          "map": {
+            "loc": {
+              "start": {
+                "line": 276,
+                "column": 6
+              },
+              "end": {
+                "line": 276,
+                "column": null
+              }
+            },
+            "type": "if",
+            "locations": [
+              {
+                "start": {
+                  "line": 276,
+                  "column": 6
+                },
+                "end": {
+                  "line": 276,
+                  "column": null
+                }
+              },
+              {
+                "start": {},
+                "end": {}
+              }
+            ],
+            "line": 276
           },
           "owningHits": 0,
           "status": "UNRUN_NATIVE_SLOT"

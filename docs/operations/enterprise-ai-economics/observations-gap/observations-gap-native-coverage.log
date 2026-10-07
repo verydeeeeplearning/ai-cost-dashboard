@@ -2,23 +2,31 @@
  RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations-gap
       Coverage enabled with v8
 
- ✓ |db| test/integration/db/enterprise/observations-gap-application.test.ts (35 tests) 6326ms
- ✓ |db| test/integration/db/observations-gap-actual-periods.test.ts (17 tests) 5486ms
+ ✓ |db| test/integration/db/enterprise/observations-gap-economic-provenance.test.ts (5 tests) 8405ms
+   ✓ observations-gap: Economic1 typed 메타데이터 전파와 전체 금액 미입수 (5)
+     ✓ 비용만 합성의 전달 flag를 정확히 고정하고 draft를 재무 확정으로 바꾸지 않는다 791ms
+     ✓ 측정만 합성의 전달 flag를 정확히 고정하고 draft를 재무 확정으로 바꾸지 않는다 567ms
+     ✓ 가치만 합성의 전달 flag를 정확히 고정하고 draft를 재무 확정으로 바꾸지 않는다 527ms
+     ✓ 각 입력은 고객 계약 enum의 전달 flag를 정확히 고정하고 draft를 재무 확정으로 바꾸지 않는다 548ms
+     ✓ 모든 원가 금액이 없으면 knownPartial=null을 보존하고 ROI를 산출하지 않는다 415ms
+ ✓ |db| test/integration/db/enterprise/observations-gap-application.test.ts (35 tests) 8599ms
+ ✓ |db| test/integration/db/observations-gap-actual-periods.test.ts (17 tests) 5870ms
    ✓ observations-gap: 실적 기간 대응의 경계 입력과 저장 한도 (17)
-     ✓ 100개까지 기간 대응을 저장하고 101번째는 quota 오류로 보존한다 1163ms
- ✓ |node| test/unit/application/enterprise/observations-gap-demo-commands.test.ts (46 tests) 44ms
+     ✓ 100개까지 기간 대응을 저장하고 101번째는 quota 오류로 보존한다 1389ms
+ ✓ |node| test/unit/application/enterprise/observations-gap-demo-commands.test.ts (46 tests) 43ms
+ ✓ |node| test/unit/application/enterprise/observations-gap-throughput-dates.test.ts (7 tests) 12ms
 
- Test Files  3 passed (3)
-      Tests  98 passed (98)
-   Start at  07:13:12
-   Duration  23.66s (tests 68%, transform 19%, import 12%)
+ Test Files  5 passed (5)
+      Tests  110 passed (110)
+   Start at  07:38:26
+   Duration  38.25s (tests 72%, transform 16%, import 12%)
 
 JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations-gap/.data/observations-gap/test-results.json
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
 -------------------|---------|----------|---------|---------|-------------------
-All files          |   14.21 |    10.18 |   14.13 |   14.94 |
+All files          |   16.56 |    12.58 |   15.66 |    17.4 |
  src               |       0 |        0 |       0 |       0 |
   proxy.ts         |       0 |        0 |       0 |       0 | 10-41
  src/application   |   43.75 |    42.85 |      50 |      50 |
@@ -55,13 +63,13 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   ...er-screens.ts |       0 |        0 |       0 |       0 | 10-90
  ...terprise/ports |      50 |      100 |      50 |      50 |
   ...repository.ts |       0 |      100 |       0 |       0 | 73-77
- ...rise/use-cases |    9.65 |     8.73 |   12.25 |    9.69 |
+ ...rise/use-cases |   16.31 |    16.65 |   18.38 |   16.83 |
   ...ence-state.ts |       0 |        0 |       0 |       0 | 25-96
   ...mer-review.ts |       0 |        0 |       0 |       0 | 10-41
   decisions.ts     |       0 |        0 |       0 |       0 | 72-1097
   ...operations.ts |   74.82 |    78.99 |   81.25 |   75.19 | ...83-508,540-571
   ...e-decision.ts |       0 |        0 |       0 |       0 | 20-62
-  ...omic-value.ts |       0 |        0 |       0 |       0 | 31-277
+  ...omic-value.ts |   83.58 |    82.22 |    90.9 |    87.5 | ...02,105,256,273
   ...-portfolio.ts |       0 |        0 |       0 |       0 | 23-125
   ...lio-review.ts |       0 |        0 |       0 |       0 | 23-197
   ...omparisons.ts |       0 |        0 |       0 |       0 | 30-425
@@ -69,7 +77,7 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   investments.ts   |       0 |        0 |       0 |       0 | 83-1675
   ...se-reviews.ts |       0 |        0 |       0 |       0 | 32-272
   ...d-evidence.ts |       0 |        0 |       0 |       0 | 42-129
-  observations.ts  |   16.72 |     4.81 |    27.9 |   17.24 | ...1008,1026-1078
+  observations.ts  |   48.39 |    34.13 |   62.79 |   51.34 | ...1008,1026-1078
   ...ence-state.ts |       0 |        0 |       0 |       0 | 31-145
   ...licability.ts |       0 |      100 |       0 |       0 | 30-72
   ...d-evidence.ts |       0 |        0 |       0 |       0 | 35-108
@@ -246,9 +254,8 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   ...io-context.ts |   18.18 |    11.11 |   33.33 |   22.22 | 16-25
  ...-cases/sharing |       0 |        0 |       0 |       0 |
   public-links.ts  |       0 |        0 |       0 |       0 | 44-286
- ...lication/ports |       0 |      100 |     100 |       0 |
+ ...lication/ports |      50 |      100 |     100 |      50 |
   ...tate-codec.ts |       0 |      100 |     100 |       0 | 3
-  ...ent-parser.ts |       0 |      100 |     100 |       0 | 2
  ...reference-data |    7.96 |     3.15 |    12.5 |    8.09 |
   ...k-snapshot.ts |       0 |        0 |       0 |       0 | 92-162
   ...ce-content.ts |       0 |      100 |       0 |       0 | 9-17
@@ -258,7 +265,7 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   ...gpu-prices.ts |       0 |        0 |       0 |       0 | 15-209
   scope-release.ts |   81.81 |     62.5 |   83.33 |      80 | 18,63
   ...log-prices.ts |    2.29 |     0.99 |    6.25 |     1.4 | 20-181
- ...ation/scenario |   46.14 |    31.78 |   51.97 |   46.86 |
+ ...ation/scenario |   46.14 |    31.88 |   51.97 |   46.86 |
   ...provements.ts |    40.9 |    26.66 |   16.66 |    40.9 | ...36,42,50,60-83
   ...assessment.ts |   56.66 |    33.33 |      75 |   55.55 | 87-122
   ...over-basis.ts |   68.11 |    57.14 |   79.48 |   67.21 | ...04,220,278-286
@@ -266,7 +273,7 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   ...y-currency.ts |      50 |    41.66 |   33.33 |   54.54 | 28,31-40
   ...ganization.ts |    92.3 |       90 |     100 |    92.3 | 54
   ...t-settings.ts |   33.33 |    14.41 |   31.42 |   35.04 | ...73-341,363-458
-  field-issues.ts  |   66.66 |    68.75 |      75 |   66.66 | 9,17,28,31,35
+  field-issues.ts  |   66.66 |       75 |      75 |   66.66 | 9,17,28,31,35
   ...ion-issues.ts |   15.62 |    16.66 |      20 |   17.24 | 36-125
   ...references.ts |    8.51 |    11.11 |   10.52 |   10.25 | 49-160
   ...evaluation.ts |   60.78 |    39.02 |   67.85 |      60 | 36-92,174
@@ -280,14 +287,14 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   ...validation.ts |      56 |    30.17 |   55.93 |   55.35 | ...86,511,517,526
   ...-selection.ts |   15.94 |     8.62 |   14.28 |   17.54 | ...95-103,107-157
   workload-set.ts  |      80 |     37.5 |     100 |      80 | 16
- ...pplication/tca |    0.99 |        0 |       0 |    1.09 |
+ ...pplication/tca |    2.97 |     0.28 |     3.5 |    3.27 |
   evaluate-tca.ts  |       0 |        0 |       0 |       0 | 35-224
   evaluations.ts   |       0 |        0 |       0 |       0 | 24-348
-  ...nce-access.ts |    2.43 |        0 |       0 |     2.7 | 12-108
-  ...d-evidence.ts |       0 |        0 |       0 |       0 | 21-72
+  ...nce-access.ts |   12.19 |     2.43 |      20 |   13.51 | 12,28-32,48-105
+  ...d-evidence.ts |      25 |        0 |     100 |   26.66 | 24-70
   ...r-commands.ts |       0 |        0 |       0 |       0 | 55-370
   ...ice-source.ts |       0 |        0 |       0 |       0 | 38-91
- ...tion/use-cases |   14.46 |    11.52 |   18.24 |   14.88 |
+ ...tion/use-cases |    18.7 |    13.99 |   21.04 |   19.38 |
   ...provements.ts |       0 |        0 |       0 |       0 | 29-102
   ...-crossover.ts |       0 |        0 |       0 |       0 | 49-258
   ...-candidate.ts |       0 |        0 |       0 |       0 | 46-222
@@ -303,7 +310,7 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   ...e-scenario.ts |       0 |      100 |       0 |       0 | 6-9
   ...result-csv.ts |       0 |        0 |       0 |       0 | 32-194
   ...esult-json.ts |       0 |      100 |       0 |       0 | 21-26
-  ...asurements.ts |       0 |        0 |       0 |       0 | 30-245
+  ...asurements.ts |   86.95 |       80 |   78.94 |   88.05 | ...91,214,218,240
   ...el-catalog.ts |       0 |        0 |       0 |       0 | 55-773
   ...-scenarios.ts |       0 |      100 |       0 |       0 | 8-14
   load-scenario.ts |       0 |      100 |       0 |       0 | 19-25
@@ -316,8 +323,8 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   save-scenario.ts |       0 |        0 |       0 |       0 | 28-71
   ...n-baseline.ts |       0 |        0 |       0 |       0 | 14-49
   ...rkload-set.ts |       0 |        0 |       0 |       0 | 16-36
- ...ain/enterprise |   29.85 |    24.19 |   31.48 |   30.77 |
-  ...comparison.ts |       0 |        0 |       0 |       0 | 29-113
+ ...ain/enterprise |   33.29 |    27.92 |    35.8 |   34.28 |
+  ...comparison.ts |   14.28 |    27.02 |   28.57 |   17.64 | 49-113
   alternative.ts   |   62.26 |    46.93 |   66.66 |   62.62 | ...62,266,282,288
   ...on-adapter.ts |       0 |        0 |       0 |       0 | 15-18
   ...tment-link.ts |       0 |        0 |       0 |       0 | 46-201
@@ -325,21 +332,21 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   ...h-schedule.ts |       0 |        0 |       0 |       0 | 28-76
   capital-plan.ts  |       0 |        0 |       0 |       0 | 37-103
   ...l-contract.ts |       0 |        0 |       0 |       0 | 32-90
-  context.ts       |   69.87 |    64.44 |      90 |   69.87 | ...31,240,249,255
+  context.ts       |   74.69 |       70 |     100 |   74.69 | ...29,240,249,255
   ...h-schedule.ts |    80.7 |    68.29 |     100 |   83.33 | ...71,143-144,148
   ...onsumption.ts |       0 |        0 |       0 |       0 | 43-205
   decision-case.ts |   40.57 |    24.56 |   57.14 |   41.79 | ...42,251,257-278
   ...evaluation.ts |   71.69 |    53.28 |   95.45 |   72.16 | ...04,306,317-318
   demand-policy.ts |   81.81 |    60.86 |     100 |   81.81 | 48,54
-  ...unt-factor.ts |   23.46 |    17.64 |      30 |   27.05 | ...-84,97,103-198
+  ...unt-factor.ts |   24.48 |    17.64 |      40 |   28.23 | ...,78,97,103-198
   ...nce-source.ts |    67.6 |    45.33 |   88.88 |   69.23 | ...90,215,225,236
   ...-cash-flow.ts |       0 |        0 |       0 |       0 | 47-155
   ...-revisions.ts |       0 |        0 |       0 |       0 | 27-70
   lineage.ts       |       0 |        0 |       0 |       0 | 18-277
-  ...nt-dataset.ts |   61.03 |    63.72 |      60 |   61.03 | ...55,261,267-269
-  ...ent-record.ts |   26.92 |     13.2 |      50 |   26.92 | ...50,156-159,162
-  measurement.ts   |       0 |        0 |       0 |       0 | 27-109
-  ...ion-record.ts |       0 |        0 |       0 |       0 | 32-75
+  ...nt-dataset.ts |   64.93 |     69.6 |      60 |   64.93 | ...55,261,267-269
+  ...ent-record.ts |   38.46 |    30.18 |      50 |   38.46 | ...50,156-159,162
+  measurement.ts   |   48.97 |       48 |     100 |      50 | ...95,103,105,107
+  ...ion-record.ts |   30.76 |       30 |     100 |      32 | 42,48-75
   ...ting-model.ts |   66.66 |    53.24 |      75 |    69.3 | ...08,224,233,242
   ...-revisions.ts |   61.11 |    38.88 |      50 |    64.7 | ...30-132,137-157
   ...ating-time.ts |   93.54 |       60 |     100 |   93.33 | 53,133
@@ -350,7 +357,7 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   ...-economics.ts |       0 |        0 |       0 |       0 | 5-58
   ...ne-mapping.ts |       0 |        0 |       0 |       0 | 26-44
   ...bservation.ts |       0 |        0 |       0 |       0 | 15-105
-  ...ized-value.ts |       0 |        0 |       0 |       0 | 29-131
+  ...ized-value.ts |   54.09 |    41.17 |      70 |   57.69 | ...95-109,127,130
   ...yment-plan.ts |   84.44 |    77.27 |     100 |   84.09 | ...,96,99,113,123
   ...n-revision.ts |       0 |        0 |       0 |       0 | 19-38
   ...allocation.ts |       0 |        0 |       0 |       0 | 13-84
@@ -381,15 +388,15 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
  ...latform/access |   78.26 |    41.66 |   83.33 |      80 |
   authorize.ts     |   63.63 |       40 |      75 |   66.66 | 43,50,56
   ...permission.ts |    87.5 |       50 |     100 |   85.71 | 136
- ...platform/audit |   76.05 |     57.5 |   51.51 |   73.84 |
-  audit-action.ts  |   76.05 |     57.5 |   51.51 |   73.84 | ...98,515-548,598
- ...orm/benchmarks |    0.55 |        0 |       0 |    0.58 |
+ ...platform/audit |   78.87 |    58.75 |   57.57 |   76.92 |
+  audit-action.ts  |   78.87 |    58.75 |   57.57 |   76.92 | ...98,515-548,598
+ ...orm/benchmarks |    6.07 |     3.07 |    5.88 |    6.43 |
   ...mark-group.ts |       0 |        0 |       0 |       0 | 79-131
   curve-choice.ts  |       0 |        0 |       0 |       0 | 26-87
   length-match.ts  |    6.66 |        0 |       0 |    6.66 | 44-67
   ...ance-score.ts |       0 |        0 |       0 |       0 | 16-47
   ...t-revision.ts |       0 |        0 |       0 |       0 | 8-294
-  ...-selection.ts |       0 |        0 |       0 |       0 | 9-83
+  ...-selection.ts |   47.61 |    44.44 |   28.57 |   52.63 | 37,63-83
  ...atform/billing |   14.08 |     4.81 |    3.38 |   17.25 |
   actual-record.ts |   11.94 |        0 |       0 |   14.54 | 49-58,63-130
   ...ing-values.ts |   76.92 |    83.33 |   33.33 |     100 | 14
@@ -435,7 +442,7 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   comparability.ts |    90.9 |    71.42 |    87.5 |   94.44 | 140
   decision-gate.ts |   72.72 |       60 |   71.42 |   72.72 | 68-75,84
   eligibility.ts   |   86.95 |    69.69 |     100 |   86.95 | 109,118,133
- ...omain/services |    37.8 |    20.05 |   45.04 |   38.22 |
+ ...omain/services |   38.27 |    20.05 |   45.29 |   38.73 |
   api-cost.ts      |   18.82 |     3.59 |   29.41 |      20 | ...04-452,467,470
   ...comparison.ts |    90.9 |       75 |     100 |    90.9 | 44
   baseline-kind.ts |     100 |     87.5 |     100 |     100 | 28
@@ -457,22 +464,21 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   ...-host-cost.ts |   43.51 |    32.65 |   58.33 |   46.07 | ...85,427,546-547
   sensitivity.ts   |   73.07 |       60 |   86.66 |   68.18 | 66-75
   ...astructure.ts |   84.09 |    68.42 |   82.35 |   87.17 | 157-162,177
-  throughput.ts    |       0 |      100 |       0 |       0 | 25-47
   unit-cost.ts     |   66.66 |       40 |      80 |   66.66 | 29-37,79,85-87
  src/domain/shared |   82.22 |       70 |     100 |   81.81 |
   input-guards.ts  |   52.94 |       60 |     100 |   52.94 | ...31,40,47,53,63
   ...ng-reasons.ts |     100 |       75 |     100 |     100 | 18
- src/domain/tca    |     9.8 |     7.45 |      12 |   10.59 |
-  ...y-revision.ts |     2.7 |        0 |       0 |    2.77 | 59-131
-  cost-ledger.ts   |       0 |        0 |       0 |       0 | 59-219
-  cost-line.ts     |    3.03 |     1.04 |      20 |    3.22 | 89-212
-  decomposition.ts |    1.13 |        0 |       0 |    1.28 | 28-219
-  ...sion-graph.ts |       0 |        0 |       0 |       0 | 6-43
-  recognition.ts   |   37.11 |    31.25 |   41.66 |   41.66 | ...88,190,192-194
- .../value-objects |   57.32 |    46.23 |   66.32 |   57.32 |
+ src/domain/tca    |   57.35 |       50 |      66 |    57.6 |
+  ...y-revision.ts |   56.75 |    72.09 |     100 |   58.33 | ...04,109,121,131
+  cost-ledger.ts   |   77.01 |    63.01 |   86.66 |   74.35 | ...82,185,192,219
+  cost-line.ts     |    60.6 |    65.62 |      60 |   61.29 | ...01,208,210-212
+  decomposition.ts |   18.18 |     8.88 |      20 |   19.23 | ...73-178,180-206
+  ...sion-graph.ts |   78.78 |    61.11 |     100 |   76.66 | 10,20,22,30-32,42
+  recognition.ts   |   65.97 |    51.04 |   91.66 |   67.85 | ...88,190,192-194
+ .../value-objects |   57.63 |    46.23 |   67.34 |   57.64 |
   cost-boundary.ts |   81.81 |    83.33 |      75 |      80 | 22,31
   cost-value.ts    |   80.39 |    71.42 |   81.25 |   82.97 | ...20,150-154,159
-  decimal.ts       |   92.64 |    81.63 |   95.23 |   92.64 | 45,64,122,141,168
+  decimal.ts       |   94.11 |    81.63 |     100 |   94.11 | 45,64,122,168
   evidence.ts      |   82.35 |       80 |     100 |   81.25 | 63,66,70
   exchange-rate.ts |       0 |        0 |       0 |       0 | 20-49
   gpu-hardware.ts  |    6.45 |        0 |       0 |    6.66 | 38-86
@@ -512,13 +518,13 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   container.ts     |       0 |        0 |       0 |       0 | 133-193
   ...orm-config.ts |   48.35 |    43.83 |   38.09 |   50.57 | ...27-238,248-263
   ...-container.ts |       0 |        0 |       0 |       0 | 91-220
- ...rastructure/db |   15.82 |     4.77 |   18.05 |   17.18 |
+ ...rastructure/db |    20.5 |    13.05 |   21.52 |   22.26 |
   backup.ts        |       0 |        0 |       0 |       0 | 30-395
   client.ts        |       0 |        0 |       0 |       0 | 35-72
   ...ase-health.ts |       0 |      100 |       0 |       0 | 14-27
   deploy-run.ts    |       0 |        0 |       0 |       0 | 26-48
   deploy.ts        |       0 |        0 |       0 |       0 | 22-128
-  ...it-of-work.ts |   21.76 |      9.7 |    42.1 |   24.42 | ...,65,74-289,341
+  ...it-of-work.ts |   39.45 |     29.1 |   68.42 |   44.27 | ...05,235-289,341
   ...it-of-work.ts |    87.5 |       50 |   71.42 |   93.33 | 65
   ...it-of-work.ts |       0 |      100 |       0 |       0 | 14-21
   ...it-of-work.ts |   96.55 |      100 |   88.88 |   96.55 | 190
@@ -526,7 +532,7 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   errors.ts        |   11.86 |        0 |       0 |   12.28 | 10-11,85-208
   migrate.ts       |   27.27 |       20 |      25 |   33.33 | 34-51,71
   pool.ts          |       0 |        0 |       0 |       0 | 10-60
- ...b/repositories |   18.38 |    14.24 |   21.24 |   19.88 |
+ ...b/repositories |   22.88 |    19.37 |   24.47 |   24.71 |
   ...ity-reader.ts |    4.54 |        0 |      25 |    5.88 | 27-79
   ...repository.ts |   34.14 |       20 |   33.33 |   35.13 | ...12-196,240-294
   audit-log.ts     |   21.05 |       10 |      40 |      25 | 30,66-91
@@ -552,11 +558,11 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   ...ess-reader.ts |   74.19 |    63.33 |     100 |   88.46 | 48,73,80
   ...repository.ts |     4.5 |     1.08 |    4.76 |    5.05 | 32-254
   ...ess-reader.ts |      10 |     6.66 |   33.33 |   11.76 | 20-51
-  ...repository.ts |    58.3 |    47.64 |   87.17 |   63.17 | ...91-896,947-979
+  ...repository.ts |   60.72 |    51.65 |   89.74 |   65.87 | ...91-896,960,977
   ...nce-reader.ts |    3.84 |        0 |    4.76 |    4.34 | 45-308
   ...repository.ts |    4.12 |     1.31 |    6.25 |    4.44 | 45-302
-  ...repository.ts |   65.23 |    64.48 |   85.18 |   70.49 | ...43,451,467-503
-  ...repository.ts |    4.62 |     0.97 |   11.11 |    4.43 | 26,33-267,275-396
+  ...repository.ts |    71.9 |    70.09 |   88.88 |   77.59 | ...85,491,499-503
+  ...repository.ts |   42.19 |     43.9 |   55.55 |   44.93 | ...75-383,393-394
   ...repository.ts |   43.17 |    30.74 |      50 |   46.34 | ...68,574,583-584
   ...repository.ts |    1.47 |     0.64 |    2.63 |    1.62 | 67-539
   ...repository.ts |    1.14 |     0.58 |    2.94 |    1.24 | 64-544
@@ -588,7 +594,7 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   ...repository.ts |    5.71 |     1.56 |   11.11 |    6.06 | 31,41-180
   ...-reference.ts |    5.55 |        0 |       0 |    6.25 | 17-56
   ...-reference.ts |       0 |        0 |       0 |       0 | 18-50
-  ...repository.ts |    2.13 |     0.38 |    2.94 |    2.46 | 45-541
+  ...repository.ts |   54.27 |    43.07 |   67.64 |    59.6 | ...84,514,531,539
   ...repository.ts |   14.28 |     23.4 |      25 |    17.5 | 33,43-144
   ...vent-store.ts |   33.33 |      100 |      50 |   33.33 | 12-21
   ...repository.ts |       0 |        0 |       0 |       0 | 28-267
@@ -683,11 +689,11 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   ...ed-catalog.ts |       0 |        0 |       0 |       0 | 19-199
  ...e/http/schemas |   53.84 |      100 |       0 |   53.84 |
   ...et-schemas.ts |       0 |      100 |       0 |       0 | 3-11
- ...ructure/import |       0 |        0 |       0 |       0 |
+ ...ructure/import |   28.86 |    23.77 |   34.54 |   30.38 |
   ...csv-parser.ts |       0 |        0 |       0 |       0 | 15-138
-  csv-tokenizer.ts |       0 |        0 |       0 |       0 | 9-81
+  csv-tokenizer.ts |   63.46 |    42.85 |   83.33 |   65.95 | 9-15,50-62,65
   ...ile-parser.ts |       0 |        0 |       0 |       0 | 16-210
-  ...csv-parser.ts |       0 |        0 |       0 |       0 | 14-159
+  ...csv-parser.ts |   79.68 |    55.88 |    87.5 |      80 | ...22,135,147-159
  ...ture/ingestion |       0 |        0 |       0 |       0 |
   ...connectors.ts |       0 |        0 |       0 |       0 | 65-328
   ...led-groups.ts |       0 |        0 |       0 |       0 | 11-56
@@ -768,13 +774,13 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
  ...ucture/parsers |      80 |    72.72 |     100 |   78.57 |
   ...ase-parser.ts |   88.88 |       50 |     100 |    87.5 | 15
   ...put-parser.ts |   66.66 |    77.77 |     100 |   66.66 | 19,31
- ...re/persistence |    32.5 |     5.31 |   16.83 |    34.3 |
+ ...re/persistence |   36.77 |    10.81 |   23.26 |   38.58 |
   ...repository.ts |       0 |        0 |       0 |       0 | 25-202
   ...repository.ts |       0 |        0 |       0 |       0 | 20-188
   ...ice-schema.ts |   92.85 |        0 |     100 |   92.85 | 28
   ...ase-schema.ts |   33.33 |        0 |    6.66 |   36.36 | ...77,145,292-313
   ...get-schema.ts |    6.66 |        0 |       0 |    8.33 | 19-51
-  ...ion-schema.ts |   14.81 |        0 |       0 |   16.66 | 71-108
+  ...ion-schema.ts |   74.07 |    70.37 |     100 |      75 | ...9,91,93,95,106
   ...ext-schema.ts |    82.6 |        0 |      50 |   86.36 | 26,72,100
   ...t-registry.ts |    6.66 |        0 |       0 |    7.69 | 52-68
   ...ion-schema.ts |   33.33 |        0 |       0 |    37.5 | 104-133
@@ -782,7 +788,7 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   ...lan-schema.ts |   76.92 |      100 |      50 |   76.92 | 64-67
   ...ent-schema.ts |   57.89 |        0 |   11.11 |   61.11 | ...,47-50,279-299
   ...ent-schema.ts |      96 |        0 |     100 |      96 | 26
-  ...ion-schema.ts |      60 |        0 |       0 |      60 | 53-56,173-176
+  ...ion-schema.ts |   73.33 |        0 |      50 |   73.33 | 53-56,176
   ...ing-schema.ts |   86.36 |        0 |   33.33 |   86.36 | 85-90,205
   ...ion-schema.ts |   41.66 |        0 |       0 |   41.66 | 25,101-116
   ...iew-schema.ts |       0 |        0 |       0 |       0 | 15-175
@@ -791,14 +797,14 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   ...ent-schema.ts |   47.22 |    20.73 |   18.18 |   49.27 | ...75,382,384-465
   ...ort-schema.ts |      20 |      100 |       0 |      20 | 43-50
   ...rio-schema.ts |   56.52 |     4.76 |      20 |   60.93 | ...47,355-390,401
-  ...ger-schema.ts |   31.03 |        0 |      10 |   31.03 | ...,80-89,206-235
+  ...ger-schema.ts |    93.1 |       75 |     100 |    93.1 | 38,89
   ...ult-schema.ts |   26.66 |        0 |       0 |   29.62 | ...02-106,117-163
   ...rio-schema.ts |   23.07 |        0 |       0 |      25 | 36-62
   ...tate-codec.ts |       0 |        0 |       0 |       0 | 20-172
  ...re/publication |       0 |        0 |       0 |       0 |
   ...e-compiler.ts |       0 |        0 |       0 |       0 | 17-159
   ...e-compiler.ts |       0 |        0 |       0 |       0 | 44-429
- ...reference-data |   28.34 |    20.73 |   33.64 |    29.1 |
+ ...reference-data |   29.46 |    21.11 |   34.59 |   30.31 |
   ...benchmarks.ts |      25 |        0 |       0 |      25 | ...9,67-69,81-101
   ...del-sample.ts |       0 |      100 |       0 |       0 | 5-24
   ...est-schema.ts |      80 |      100 |       0 |      80 | 6
@@ -815,7 +821,7 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
   ...repository.ts |       0 |        0 |       0 |       0 | 15-63
   ...repository.ts |   47.82 |    22.58 |   45.45 |   51.16 | ...,89,94-106,115
   ...repository.ts |       0 |        0 |       0 |       0 | 18-122
-  ...repository.ts |   70.69 |    55.87 |   82.35 |   69.53 | ...1,735,791,1018
+  ...repository.ts |   75.09 |    56.93 |   84.87 |   74.21 | ...1,735,791,1018
   ...hot-schema.ts |   19.71 |        0 |       0 |   21.21 | ...36,277,295-298
   ...ion-schema.ts |       0 |        0 |       0 |       0 | 10-77
   ...ion-schema.ts |      50 |        0 |       0 |   52.94 | 16,112-131
@@ -1009,23 +1015,23 @@ All files          |   14.21 |    10.18 |   14.13 |   14.94 |
 -------------------|---------|----------|---------|---------|-------------------
 
 =============================== Coverage summary ===============================
-Statements   : 14.21% ( 5303/37312 )
-Branches     : 10.18% ( 3306/32453 )
-Functions    : 14.13% ( 1486/10514 )
-Lines        : 14.94% ( 5083/34018 )
+Statements   : 16.56% ( 6182/37312 )
+Branches     : 12.58% ( 4084/32453 )
+Functions    : 15.66% ( 1647/10514 )
+Lines        : 17.4% ( 5921/34018 )
 ================================================================================
-ERROR: Coverage for lines (29.58%) does not meet "src/domain/**" threshold (90%)
-ERROR: Coverage for functions (34.74%) does not meet "src/domain/**" threshold (90%)
-ERROR: Coverage for statements (28.4%) does not meet "src/domain/**" threshold (90%)
-ERROR: Coverage for branches (19.56%) does not meet "src/domain/**" threshold (90%)
-ERROR: Coverage for lines (16.62%) does not meet "src/application/**" threshold (90%)
-ERROR: Coverage for functions (21.09%) does not meet "src/application/**" threshold (90%)
-ERROR: Coverage for statements (15.98%) does not meet "src/application/**" threshold (90%)
-ERROR: Coverage for branches (12.92%) does not meet "src/application/**" threshold (90%)
-ERROR: Coverage for lines (14.17%) does not meet "src/infrastructure/**" threshold (80%)
-ERROR: Coverage for functions (12.64%) does not meet "src/infrastructure/**" threshold (80%)
-ERROR: Coverage for statements (13.18%) does not meet "src/infrastructure/**" threshold (80%)
-ERROR: Coverage for branches (9.21%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for lines (34.18%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for functions (38.31%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for statements (33.01%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for branches (24.12%) does not meet "src/domain/**" threshold (90%)
+ERROR: Coverage for lines (18.87%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for functions (22.57%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for statements (18.04%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for branches (14.91%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for lines (17.01%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for functions (14.76%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for statements (15.86%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for branches (12.35%) does not meet "src/infrastructure/**" threshold (80%)
 ERROR: Coverage for lines (0%) does not meet "src/presentation/**" threshold (70%)
 ERROR: Coverage for functions (0%) does not meet "src/presentation/**" threshold (70%)
 ERROR: Coverage for statements (0%) does not meet "src/presentation/**" threshold (70%)

@@ -105,13 +105,56 @@ const results = JSON.parse(testRaw)
 if (
   !results.success ||
   results.numFailedTests !== 0 ||
-  results.numPassedTests !== 98 ||
+  results.numPassedTests !== 110 ||
   results.numPendingTests !== 0
 )
   throw new Error('최종 owning 시험이 모두 통과하지 않았습니다.')
 const output = (name, value) =>
   writeFileSync(resolve(reportDir, name), JSON.stringify(value, null, 2) + '\n')
 mkdirSync(reportDir, { recursive: true })
+
+const ownedApplication =
+  /^src\/application\/(?:enterprise\/(?:demo-(?:economics|observations|planning)|use-cases\/(?:enterprise-operations|observations|service-outcomes|evaluate-economic-value))|platform\/use-cases\/billing\/budget-actuals|mappers\/actuals-export|use-cases\/import-throughput-measurements)\.ts$/
+const remainingApplication = []
+for (const [file, b] of before) {
+  if (!ownedApplication.test(file)) continue
+  const a = after.get(file)
+  if (!a || changed.has(file)) continue
+  const slots = []
+  for (const [id, arms] of Object.entries(b.b)) {
+    const sameMap = canonical(b.branchMap[id]) === canonical(a.branchMap[id])
+    arms.forEach((hits, arm) => {
+      if (hits !== 0 || (sameMap && (a.b[id]?.[arm] ?? 0) > 0)) return
+      slots.push({
+        branchId: id,
+        arm,
+        type: b.branchMap[id].type,
+        loc: b.branchMap[id].loc,
+        armLocation: b.branchMap[id].locations[arm],
+        beforeHits: 0,
+        owningHits: a.b[id]?.[arm] ?? 0,
+        status: sameMap ? 'UNRUN_NATIVE_SLOT' : 'UNRUN_MAPPING_CHANGED',
+      })
+    })
+  }
+  if (slots.length)
+    remainingApplication.push({
+      file,
+      baselineBlob: git('rev-parse', baseline + ':' + file),
+      workerBlob: git('rev-parse', workerBase + ':' + file),
+      count: slots.length,
+      slots,
+    })
+}
+output('observations-gap-remaining-application.json', {
+  baseline,
+  workerBase,
+  scope:
+    'Owned observations/actuals/economics/operations application files only; full global deficits are not inferred from this subset.',
+  count: remainingApplication.reduce((n, f) => n + f.count, 0),
+  files: remainingApplication,
+})
+
 output('observations-gap-baseline-native.json', beforeExcerpt)
 output('observations-gap-owning-native.json', afterExcerpt)
 const baselineGroups = JSON.parse(
@@ -130,6 +173,8 @@ const testFiles = [
   'test/unit/application/enterprise/observations-gap-demo-commands.test.ts',
   'test/integration/db/enterprise/observations-gap-application.test.ts',
   'test/integration/db/observations-gap-actual-periods.test.ts',
+  'test/integration/db/enterprise/observations-gap-economic-provenance.test.ts',
+  'test/unit/application/enterprise/observations-gap-throughput-dates.test.ts',
 ]
 output('observations-gap-branch-proof.json', {
   format: 'observations-gap/native-branch-proof',
@@ -160,7 +205,10 @@ output('observations-gap-branch-proof.json', {
     note: '동일 source blob·native branchMap·arm의 union 하한이다. 최신 전체 회귀 결과나 분모 동일성의 보장이 아니다.',
   },
   sourceFilesChangedBetweenBaselines: [...changed].filter(Boolean),
-  testSources: testFiles.map((file) => ({ file, sha256: sha(readFileSync(resolve(root, file))) })),
+  testSources: [...testFiles, 'test/support/observations-gap-economic-fixture.ts'].map((file) => ({
+    file,
+    sha256: sha(readFileSync(resolve(root, file))),
+  })),
   files,
 })
 const { coverageMap: omittedCoverageMap, ...testReport } = results
@@ -194,7 +242,7 @@ output('observations-gap-command.json', {
   },
   globalCoverage: {
     status: 'FAIL',
-    reason: 'Owning 3-file run includes all product sources with original global thresholds.',
+    reason: 'Owning 5-file run includes all product sources with original global thresholds.',
   },
   rawTestSha256: sha(testRaw),
   nativeAfterSha256: sha(afterRaw),

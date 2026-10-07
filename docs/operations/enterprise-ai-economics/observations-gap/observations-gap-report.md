@@ -1,8 +1,8 @@
 # observations-gap 분기 보강 결과
 
-요청한 d367d566d0f443f9a2e8aa7719015431cd2169f2에서 만든 별도 worktree와 codex/windows-enterprise-observations-gap 브랜치에서 새 시험 3파일, 98개를 추가했습니다. 최종 owning 실행은 98 PASS / 0 FAIL / 0 SKIP입니다. 제품·공통 fixture·기존 시험·설정·lock 파일과 공유 진행 보고서는 변경하지 않았습니다.
+요청한 d367d566d0f443f9a2e8aa7719015431cd2169f2에서 만든 별도 worktree와 codex/windows-enterprise-observations-gap 브랜치에서 새 시험 5파일·전용 fixture 1파일, 110개를 추가했습니다. 최종 owning 실행은 110 PASS / 0 FAIL / 0 SKIP입니다. 제품·공통 fixture·기존 시험·설정·lock 파일과 공유 진행 보고서는 변경하지 않았습니다.
 
-기존 전체 native coverage의 미실행 슬롯 중 **application 86개, infrastructure 5개**가 새 실행에서 실제 hit를 기록했습니다. domain·presentation의 추가 슬롯은 0개입니다. 전체 임계값을 적용한 owning coverage의 종료 코드는 **1 / FAIL**이며, 최신 전체 회귀는 **UNRUN**입니다.
+기존 전체 native coverage의 미실행 슬롯 중 **application 97개, infrastructure 6개**가 새 실행에서 실제 hit를 기록했습니다. domain·presentation의 추가 슬롯은 0개입니다. 전체 임계값을 적용한 owning coverage의 종료 코드는 **1 / FAIL**이며, 최신 전체 회귀는 **UNRUN**입니다.
 
 ## 기준선과 대조 방법
 
@@ -10,9 +10,9 @@
 
 [원문 branch 증거](observations-gap-branch-proof.json)는 source Git blob이 같고, native branchMap의 type·loc·locations 전체가 같으며, 같은 branchId/arm이 beforeHits=0 → afterHits>0인 경우만 추가 분기로 인정합니다. 임계값·include·exclude를 변경하지 않았습니다. 예전 coverage 폴더나 HTML 표시를 native hit의 대체 근거로 사용하지 않았습니다.
 
-native 전체 기준선 SHA-256은 d2ab6d307e3da18fe6f669d9594b5d3d9c0f932a43b73b9acea47b41a02cca81입니다. [기준선 발췌](observations-gap-baseline-native.json), [owning 발췌](observations-gap-owning-native.json)에 10개 해당 파일의 branchMap+b를 보존했습니다. V8 provider는 5.0.2, Node는 22.20.0, pnpm은 10.29.2입니다.
+native 전체 기준선 SHA-256은 d2ab6d307e3da18fe6f669d9594b5d3d9c0f932a43b73b9acea47b41a02cca81입니다. [기준선 발췌](observations-gap-baseline-native.json), [owning 발췌](observations-gap-owning-native.json)에 13개 해당 파일의 branchMap+b를 보존했습니다. V8 provider는 5.0.2, Node는 22.20.0, pnpm은 10.29.2입니다.
 
-전체 기준선과 worker 기준선 사이에는 다른 통합 변경과 lock 변경이 있습니다. 추가 실행을 인정한 10개 제품 파일의 Git blob은 모두 동일합니다. 전체 분모가 같고 이 추가만 합쳤다고 가정하면 application 부족 94개, infrastructure 부족 7개가 남습니다. 이는 native union의 하한에서 계산한 추론이며 **현재 전체 회귀 결과가 아닙니다.** 다른 작업자의 결과와 겹칠 수 있으므로 통합에서 실제 전체 실행으로 판정해야 합니다.
+전체 기준선과 worker 기준선 사이에는 다른 통합 변경과 lock 변경이 있습니다. 추가 실행을 인정한 13개 제품 파일의 Git blob은 모두 동일합니다. 전체 분모가 같고 이 추가만 합쳤다고 가정하면 application 부족 83개, infrastructure 부족 6개가 남습니다. 이는 native union의 하한에서 계산한 추론이며 **현재 전체 회귀 결과가 아닙니다.** 다른 작업자의 결과와 겹칠 수 있으므로 통합에서 실제 전체 실행으로 판정해야 합니다.
 
 ## 새 분기와 시험
 
@@ -22,9 +22,12 @@ native 전체 기준선 SHA-256은 d2ab6d307e3da18fe6f669d9594b5d3d9c0f932a43b73
 | demo-planning.ts | 9 | 취소 가능한 합성 계약의 해지 수수료, 재투입 사건 상한·책임·완료 기준·출발 업무·계획 근거·이전 사건 연결 |
 | demo-economics.ts | 1 | 완료 0의 매출 0과 단위원가 unknown, 순 공수 동일·증가 표시 |
 | enterprise-operations.ts | 12 | 직접 UoW 쓰기, 없는/다른 종류의 원천·identity, 일반 수정으로 재투입 사건 덮어쓰기 금지, 재배치 단계별 근거·claim, stale generation, 민감도 검증 보류, 감사 callback 누락 |
-| observations.ts | 5 | 없는 측정 수입, 거절 CAS 실패/성공, 재거절, 없는 매출 수입 확정 거절 |
+| observations.ts | 6 | 없는 측정 수입, 거절 CAS 실패/성공, 재거절, 없는 매출 수입 확정 거절 |
 | service-outcomes.ts | 9 | 요구 조건 저장·정정·과거 개정 읽기·등록 감사, 없는 업무/정의/부모, 다른 업무의 개정 읽기 거절 |
 | budget-actuals.ts | 13 | 구성요소·범위·예산 종류·환산 가정 검증, 없는/철회 예산, 비인증/없는 사용자, 기간 대응 충돌·조회, 100개 저장/101번째 quota |
+| evaluate-economic-value.ts | 7 | 비용·측정·가치 각각의 typed synthetic 전파, 고객 계약 payload의 assumed basis, 전액 미입수의 knownPartial=null·ROI 보류 |
+| import-throughput-measurements.ts | 3 | 실제 CSV parser의 윤년과 최신 관측일, 공개 고정 기준정보 번들 유지 |
+| enterprise-observation-unit-of-work.ts | 1 | 고객 enum의 근거 sourceKind를 현재 권한 projection으로 검증 |
 | actuals-repository.ts | 1 | 없는 기간 대응 반환 |
 | enterprise-measurement-repository.ts | 3 | 측정 수입 거절의 generation·상태 CAS |
 | user-repository.ts | 1 | 현재 DB에 없는 사용자 읽기 |
@@ -39,10 +42,10 @@ native 전체 기준선 SHA-256은 d2ab6d307e3da18fe6f669d9594b5d3d9c0f932a43b73
 
 | 검증 | 상태 | 근거 |
 | --- | --- | --- |
-| 새 owning 시험 3파일·98개 | PASS | [시험 JSON 발췌](observations-gap-test-results.json), [정확한 명령·시간·exit](observations-gap-command.json) |
+| 새 owning 시험 5파일·110개 | PASS | [시험 JSON 발췌](observations-gap-test-results.json), [정확한 명령·시간·exit](observations-gap-command.json) |
 | 전체 typecheck | PASS | [로그](observations-gap-typecheck.log) |
 | lint:arch | PASS | [로그](observations-gap-arch.log), 1516모듈·7625의존성 위반 0 |
-| 새 TS 3파일 scoped eslint | PASS | [로그](observations-gap-eslint.log) |
+| 새 TS 6파일 scoped eslint | PASS | [로그](observations-gap-eslint.log) |
 | 새 시험·보고서 format | PASS | [로그](observations-gap-format.log) |
 | owning coverage의 원래 전체 임계값 | FAIL | [로그](observations-gap-native-coverage.log), 전체 source를 포함한 부분 실행 |
 | 최신 전체 회귀·전체 coverage gate | UNRUN | 통합 실행 필요 |
@@ -55,7 +58,7 @@ E06-1/2/4/6 및 운영 노동·수요·재배치의 기존 구현에 새 반례�
 
 ## 남은 검증과 통합 의존성
 
-[분기 증거](observations-gap-branch-proof.json)의 remainingOriginalZeroSlots는 이번 native 실행에서 닫히지 않은 슬롯을 UNRUN_NATIVE_SLOT로 기록합니다. Economic1의 새로운 고정 source integrity·synthetic 전파·저장 CAS 분기는 이번 새 시험에서 보강하지 않았습니다. 기존 경제성 시험의 성공을 새 branch hit로 계산하지 않았습니다.
+[분기 증거](observations-gap-branch-proof.json)의 remainingOriginalZeroSlots는 이번 native 실행에서 닫히지 않은 슬롯을 UNRUN_NATIVE_SLOT로 기록합니다. Economic1의 typed synthetic 전파·전체 금액 미입수를 새 시험에서 보강했습니다. 남은 Economic1 슬롯은 branchId/arm 2/0(65행), 4/0(81행), 12/0(104행), 18/1(154행), 39/0(255행)이며 고정 source integrity·계산된 행 filter의 fallback·저장 CAS입니다. 기존 경제성 시험의 성공을 새 branch hit로 계산하지 않았습니다.
 
 상품 범위 guard·지원되지 않는 최종 명령 arm처럼 선행 allowed-scope/kind 검증으로 차단되는 경로, 문자열 split의 첫 칸 fallback, 고정 계약의 알려진 비용을 unknown으로 바꾸는 경로를 위해 JS 전역이나 repository 결과를 조작하지 않았습니다. 동일 transaction에서 보호되는 고정 참조·CAS 경로도 강제 성공/실패 mock으로 채우지 않았습니다. 해당 슬롯을 통과로 바꾸려면 실제 도달 가능성이나 정확한 application port 계약에 따른 별도 의미 있는 시험이 필요합니다.
 
@@ -64,3 +67,13 @@ E06-1/2/4/6 및 운영 노동·수요·재배치의 기존 구현에 새 반례�
 시험 JSON의 coverageMap은 별도 native 증거와 중복되어 발췌 파일에서만 생략했습니다. 원문은 .data/observations-gap/test-results.json에 보존하고 원문 SHA-256과 경로를 발췌·명령 JSON에 기록했습니다. 시험별 이름·상태·기대 결과·시간과 실제 native branchMap+b를 보존합니다.
 
 텍스트 로그는 UTF-8 LF·줄끝 공백·마지막 줄바꿈을 정규화했습니다. observations-gap-log-sources.json에 정규화 전 원문과 제출본의 SHA-256을 각각 보존했습니다.
+
+## 추가 요청 이후 고정한 결과
+
+경제성 시험 5개와 실제 처리량 CSV 날짜 시험 7개를 더해 110개가 모두 통과했습니다. Economic1은 원가 54,500,000원·가치 초안 60,000,000원 → 순편익 가정 5,500,000원·투자 가정 10,000,000원 대비 0.55를 고정 저장·재조회·엄격 parser로 재현합니다. 비용만/측정만/가치만 합성인 세 경우의 전파와 각 flag=false인 고객 계약 payload의 논리 분기를 구분합니다. 모든 물리적 자료는 mock이고 가치 상태는 draft·basis=assumed로 유지합니다. 사용자 입력 가정과 합성 자료를 재무 확정이나 실제 고객 효과로 승격한 결과가 아닙니다.
+
+원가 금액 전액 미입수에서는 amount=null·knownPartial=null·COST_INCOMPLETE·ROI 보류를 고정합니다. 포함 비용 행은 같은 경제적 사건을 보존합니다. 실제 CSV parser는 2024/2000년 2월 29일을 허용하고 2100년 2월 29일과 없는 달을 행 오류로 반환합니다. frontier의 나중 관측일도 갱신합니다. 공개 고정 기준정보는 2026-06-workbook 번들 원문을 그대로 사용했습니다.
+
+[정확한 잔여 application 파일·슬롯](observations-gap-remaining-application.json)은 담당 영역의 원래 미실행 branchId/arm/전체 loc·armLocation·owning hit를 보존합니다. 총 40개입니다: demo-economics 2, demo-observations 3, demo-planning 1, enterprise-operations 6, evaluate-economic-value 5, observations 15, service-outcomes 3, actuals-export 2, budget-actuals 2, import-throughput-measurements 1. 이는 담당 파일 잔여이며 전역 부족 180개와 같은 집합이나 분모가 아닙니다. 일부 empty-location else arm은 정상 동작 시험이 통과해도 native hit가 0이어서 PASS로 계산하지 않았습니다.
+
+추가된 시험: [경제성 provenance](../../../../test/integration/db/enterprise/observations-gap-economic-provenance.test.ts), [실제 CSV 날짜](../../../../test/unit/application/enterprise/observations-gap-throughput-dates.test.ts), [전용 경제성 fixture](../../../../test/support/observations-gap-economic-fixture.ts).
