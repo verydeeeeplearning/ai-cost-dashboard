@@ -23,6 +23,7 @@ import { DrizzleEnterpriseEvidenceRepository } from './repositories/enterprise-e
 import { DrizzleEnterpriseEvidenceAccessReader } from './repositories/enterprise-evidence-access-reader'
 import { DrizzleEnterpriseInvestmentPlanRepository } from './repositories/enterprise-investment-plan-repository'
 import { DrizzleTcaEvaluationRepository } from './repositories/tca-evaluation-repository'
+import { DrizzleDecisionTargetReader } from './repositories/decision-target-reader'
 
 /** 호출자가 연 transaction에 포트를 결합한다. 이 함수는 새 transaction을 열지 않는다. */
 export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadPorts {
@@ -40,6 +41,7 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
   const investmentPlans = new DrizzleEnterpriseInvestmentPlanRepository(db, false, evidence)
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, false, evidence)
   return {
+    decisionTargets: new DrizzleDecisionTargetReader(db),
     tcaEvaluations: {
       getById: tcaEvaluations.getById.bind(tcaEvaluations),
       findByInputHash: tcaEvaluations.findByInputHash.bind(tcaEvaluations),
@@ -138,6 +140,7 @@ export function createEnterpriseTransactionalPorts(
   const evidence = new DrizzleEnterpriseEvidenceRepository(db, true)
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, true, evidence)
   return {
+    decisionTargets: new DrizzleDecisionTargetReader(db),
     tcaEvaluations: new DrizzleTcaEvaluationRepository(db, true),
     investmentPlans: new DrizzleEnterpriseInvestmentPlanRepository(db, true, evidence),
     resources,

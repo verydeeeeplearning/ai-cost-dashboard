@@ -334,7 +334,7 @@ describe('안건·대안·고정 평가 저장소', () => {
     ).toEqual([{ count: 1 }])
   })
 
-  it('현재 typed저장소가 없는 자원 대상과 잘못된 payload hash를 거부한다', async () => {
+  it('미등록 자원 대상과 잘못된 payload hash를 거부한다', async () => {
     const data = await save()
     await expect(
       database.db.transaction(async (tx) => {
@@ -369,7 +369,7 @@ describe('안건·대안·고정 평가 저장소', () => {
           expectedGeneration: 1,
         })
       }),
-    ).rejects.toMatchObject({ code: 'UNSUPPORTED_SCHEMA_VERSION' })
+    ).rejects.toMatchObject({ code: 'NOT_FOUND' })
   })
 
   it('보호 trigger를 우회한 시험 변조도 저장 원문·typed관계 대사에서 거부한다', async () => {

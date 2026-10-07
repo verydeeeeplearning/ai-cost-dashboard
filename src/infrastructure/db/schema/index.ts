@@ -156,3 +156,7 @@ export {
   workloadSplitPolicyRevisions,
   workloadSplitAllocations,
 } from './enterprise-workload-mapping'
+export {
+  decisionCaseExternalTargets,
+  decisionComponentExternalTargets,
+} from './enterprise-decision-targets'

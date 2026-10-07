@@ -189,3 +189,7 @@ UI 서버시험의process회수422를 정확403으로 요구해RED를재현하�
 ### 2026-10-07 실제 서버 Chromium9여정 GREEN
 
 통합04f130f에서제전용3183/fresh disk PGlite로9/9Chromium PASS(15:16:02.215UTC,28.86초)를확인했습니다. TCprocess회수replay403·지문409·현재역할/read금액mask·실적정정/과거개정·Economic권리복권·503/감사rollback같은키·withdrawpast/비회원404가통과했습니다. 합성서버/화면/시험Origin의명시포트를일치시켰고원래same-origin보호를유지했습니다. [브라우저증거](ui-integration/README.md)에23rawbytes자료/manifest와이전TC제품RED·포트/Origin시험RED를구분하여보존했습니다. UIclient/panel12·매핑27·production4시험도PASS이고180전체제품인수/실고객·운영/Clerk로그인은미검증입니다.
+
+## 2026-10-07 고정 안건 대상 정식 저장 연결
+
+E03-2 leaf 872cfd1(통합 dfb33e5)을 반영했다. 0035에 두 외부 대상 table·복합 FK·불변/완전성 guard를 등록하고 137-table snapshot/journal을 생성했다. common read/write builder의 decisionTargets는 같은 tx의 strict 고정 reader이다. service JSON과 과거 고정 참조는 보존한다. 국소 증거와 현재권한/API/브라우저·전체 수용 판정은 decision-target-common-integration.md에서 구분한다. 고객/운영 연동은 보류한다.

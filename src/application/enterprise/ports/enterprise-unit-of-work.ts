@@ -16,9 +16,11 @@ import type {
 } from './investment-unit-of-work'
 import type { EnterpriseEvidenceRepository } from './evidence-repository'
 import type { EnterpriseEvidenceWriteContext } from './evidence-unit-of-work'
+import type { DecisionTargetReader } from './decision-target-reader'
 
 /** 읽기 snapshot에는 감사·멱등 완료·개정 저장 포트를 제공하지 않는다. */
 export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
+  readonly decisionTargets?: DecisionTargetReader
   readonly tcaEvaluations: Pick<TcaEvaluationRepository, 'getById' | 'findByInputHash'>
   readonly evidence: Pick<
     EnterpriseEvidenceRepository,
@@ -75,6 +77,7 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
 
 export interface EnterpriseTransactionalPorts
   extends TransactionalPorts, EnterpriseInvestmentWritePorts, EnterpriseEvidenceWriteContext {
+  readonly decisionTargets?: DecisionTargetReader
   readonly tcaEvaluations: TcaEvaluationRepository
   readonly costLedgers: CostLedgerRepository
   readonly fixedReferences: EnterpriseFixedReferenceReader
