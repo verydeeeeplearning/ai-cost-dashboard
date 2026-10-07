@@ -76,6 +76,8 @@ export const AUDIT_ACTION_LABELS = {
   'enterprise.revenue_import_confirmed': '매출 자료 확정',
   'enterprise.revenue_import_replaced': '매출 자료 대체',
   'enterprise.evaluation_exported': '고정 평가 내보내기',
+  'enterprise.review_export_shared': '인증된 고정 출력 참조 생성',
+  'enterprise.review_export_share_revoked': '고정 출력 참조 취소',
   'enterprise.contract_consumption_revised': '계약 사용량 개정',
   'organization.created': '조직 생성',
   'organization.renamed': '조직 이름 변경',

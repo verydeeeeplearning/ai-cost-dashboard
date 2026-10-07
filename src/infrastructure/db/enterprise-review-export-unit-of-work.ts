@@ -12,6 +12,7 @@ import {
 import { DrizzleEnterpriseObservationRepository } from './repositories/enterprise-observation-repository'
 import { DrizzleEnterpriseReviewReader } from './repositories/enterprise-review-reader'
 import { DrizzleEnterpriseReviewExportRepository } from './repositories/enterprise-review-export-repository'
+import { DrizzleEnterpriseReviewShareRepository } from './repositories/enterprise-review-share-repository'
 import type { PlatformDatabase } from './repositories/platform-database'
 
 /** 외부 렌더링과 분리한 receipt·artifact·감사·멱등의 동일 transaction 조립이다. */
@@ -28,12 +29,17 @@ export class DrizzleEnterpriseReviewExportUnitOfWork implements EnterpriseReview
           new DrizzleEnterpriseObservationRepository(db),
         )
       const repository = new DrizzleEnterpriseReviewExportRepository(db, false, reader)
+      const shares = new DrizzleEnterpriseReviewShareRepository(db)
       return work({
         currentAccess: common.currentAccess,
         enterpriseReviews: reader,
         reviewExports: {
           getById: repository.getById.bind(repository),
           getByCommand: repository.getByCommand.bind(repository),
+        },
+        reviewShares: {
+          getById: shares.getById.bind(shares),
+          getByCommand: shares.getByCommand.bind(shares),
         },
       })
     })
@@ -52,6 +58,7 @@ export class DrizzleEnterpriseReviewExportUnitOfWork implements EnterpriseReview
         currentAccess: common.currentAccess,
         enterpriseReviews: reader,
         reviewExports: new DrizzleEnterpriseReviewExportRepository(db, true, reader),
+        reviewShares: new DrizzleEnterpriseReviewShareRepository(db, true),
         audit: common.audit,
         idempotency: common.idempotency,
       })

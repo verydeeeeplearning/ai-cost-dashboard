@@ -1,0 +1,45 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/http/enterprise/review-shares-api.test.ts > 현재 인증만 사용한 로컬 출력 참조와 불변 취소 > 참조와 취소 사건을 실제 암호화 restore하고 자기일치 미등록필드 손상을 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ❯ |db| test/integration/http/enterprise/review-shares-api.test.ts (7 tests | 1 failed) 31916ms
+   ❯ 현재 인증만 사용한 로컬 출력 참조와 불변 취소 (7)
+     ✓ 정식 저장 출력만 참조하며 GET·반복 명령은 권한 grant나 새 사건을 만들지 않는다 8999ms
+     ✓ 취소는 단일 불변 사건이며 재전송 뒤에도 원래 receipt·파일·평가는 그대로다 2802ms
+     ✓ 원천 권리 회수와 역할 회수는 URL을 알아도 금액과 성공 replay를 차단한다 4021ms
+     ✓ 다른 조직·mode·중복 query·위조 hash·외부 수신처·추가 필드를 거부한다 3297ms
+     ✓ 다른 현재 사용자·익명·비활성 writer·취소된 생성 replay를 거부하며 미완료 명령은 사건0이다 3471ms
+     ✓ 같은 등록 감사의 실패는 생성과 취소를 원자 rollback하고 같은 key 재시도를 허용한다 3253ms
+     × 참조와 취소 사건을 실제 암호화 restore하고 자기일치 미등록필드 손상을 거부한다 6070ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/review-shares-api.test.ts > 현재 인증만 사용한 로컬 출력 참조와 불변 취소 > 참조와 취소 사건을 실제 암호화 restore하고 자기일치 미등록필드 손상을 거부한다
+error: transaction read-write mode must be set before any query
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  08:07:51
+   Duration  37.21s (tests 86%, transform 9%, import 4%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/review-share-verification/green2-results.json

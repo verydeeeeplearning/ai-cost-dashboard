@@ -1,12 +1,12 @@
 {
-  "updatedUtc": "2026-10-07T22:45:44.312590+00:00",
-  "head": "bee0cba391576c8671376ec5710be1d863c55a29",
+  "updatedUtc": "2026-10-07T23:23:04.723697+00:00",
+  "head": "67d350fb6e62fa9898d7fa9010862173c1f0ddc3",
   "lastCompletedCommand": {
-    "endUtc": "2026-10-07T22:38:46.3758679Z",
-    "startUtc": "2026-10-07T22:37:27.6690144Z",
     "exit": 0,
-    "tsconfigBackup": "C:\\Users\\aquap\\AppData\\Local\\Temp\\enterprise-review-export-tsconfig-before-build.json",
-    "command": "NEXT_DIST_DIR=.next/review-export-durable pnpm build"
+    "endUtc": "2026-10-07T23:16:21.3391149Z",
+    "command": "NEXT_DIST_DIR=.next/review-share-local pnpm build",
+    "tsconfigBackup": "C:\\Users\\aquap\\AppData\\Local\\Temp\\enterprise-review-share-tsconfig-before-build.json",
+    "startUtc": "2026-10-07T23:14:53.4730077Z"
   },
   "wholeTests": {
     "filesPassed": 664,
@@ -19,7 +19,7 @@
     "infrastructureBranches": 12,
     "domainPass": true
   },
-  "activeWork": "durable export source/test/proof integration commit preparation; no active test/build exec",
+  "activeWork": "Local share0038 commit preparation; latest whole coverage next",
   "sourceThreadSendingToolExposed": false,
   "customerIntegration": "deferred",
   "coverageRepeated": false,
@@ -44,23 +44,23 @@
     "baseline": "9db83483564074ad9eef7c7ed452693f62e8003f",
     "allowed": "own leaf receipt/share ports/usecase/HTTP/unnumbered DDL/tests/report; integration owns0037/schema/journal/backup/UoW/audit/composition",
     "blocked": "none for leaf contract work; preserve existing auth and current rights",
-    "assignment": "existing read/PDF leaf preserved; common owner implemented durable export; local share follow-up pending"
+    "assignment": "common owner implemented0037/0038; UI follows exact separate API contract"
   },
   "uiWorkerNext": {
-    "baseline": "pending durable integration commit",
-    "allowed": "own reviews client/panel/P01/S09 browser/helper factory wiring",
+    "baseline": "67d350fb6e62fa9898d7fa9010862173c1f0ddc3",
+    "allowed": "review client/panel/P01/S09 browser + helper original binary forwarding; no common/share API edits",
     "contract": "durable-review-exports/api-contract.md",
     "binaryTransport": "enterprise-ui-server.ts response.text must forward original arrayBuffer bytes for PDF; root has not edited UI helper",
-    "assignment": "prepared contract only; no new assignment inferred"
+    "assignment": "Existing UI worker assigned by parent, separate enterprise-ui-exports worktree"
   },
   "currentDecisionDelivery": "5979653a1efaa182f590f62e62d47967664fc749",
   "durableExports": {
     "localTestsPassed": 42,
-    "tables": 139,
+    "tables": 141,
     "buildPass": true,
     "proof": "durable-review-exports/README.md",
     "uiNewEndpointBrowser": "UNRUN",
-    "localShareRevocation": "UNRUN",
+    "localShareRevocation": "0038 local HTTP8 PASS; browser UNRUN",
     "newWholeCoverage": "UNRUN"
   },
   "evidenceGap": {
@@ -78,5 +78,20 @@
     "workingChangesPreserved": true,
     "staticCompletedExit": 0,
     "blocker": null
+  },
+  "observationsGap": {
+    "worker": "e84f5f5bf92ec1dad0c64d92bf59665f211f1a96 ->119ac99bdcf8d4fe2e014b7ba6885acd9070cbfc",
+    "integration": "022117f ->67d350fb6e62fa9898d7fa9010862173c1f0ddc3",
+    "owningTests": 110,
+    "coverageDeltaPastDenominator": {
+      "application": 97,
+      "infrastructure": 6
+    },
+    "wholeLatestGate": "UNRUN"
+  },
+  "acceptance": {
+    "localExactOraclePass": 50,
+    "partialPass": 130,
+    "customer": "CUSTOMER-01~05 deferred; mock gaps remain actionable"
   }
 }

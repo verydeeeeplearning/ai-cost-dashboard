@@ -2,6 +2,7 @@ import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type { TransactionalPorts, UnitOfWork } from '@/application/platform/ports/unit-of-work'
 import type { EnterpriseCurrentWriteAccessReader } from './current-access-reader'
 import type { EnterpriseReviewReadPorts, EnterpriseReviewReader } from './enterprise-review-reader'
+import type { EnterpriseReviewShareRepository } from './enterprise-review-share'
 import type {
   EnterpriseReviewFixedRef,
   EnterpriseReviewReport,
@@ -56,11 +57,13 @@ export interface EnterpriseReviewExportRepository {
 }
 export interface EnterpriseReviewExportReadPorts extends EnterpriseReviewReadPorts {
   readonly reviewExports: Pick<EnterpriseReviewExportRepository, 'getById' | 'getByCommand'>
+  readonly reviewShares: Pick<EnterpriseReviewShareRepository, 'getById' | 'getByCommand'>
 }
 export interface EnterpriseReviewExportWritePorts extends TransactionalPorts {
   readonly currentAccess: EnterpriseCurrentWriteAccessReader
   readonly enterpriseReviews: EnterpriseReviewReader
   readonly reviewExports: EnterpriseReviewExportRepository
+  readonly reviewShares: EnterpriseReviewShareRepository
 }
 /** renderer는 transaction 밖에서 작업하고 저장 직전 같은 tx에서 고정·현재 권리를 재검사한다. */
 export interface EnterpriseReviewExportUnitOfWork extends UnitOfWork<EnterpriseReviewExportWritePorts> {

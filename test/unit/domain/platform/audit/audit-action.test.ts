@@ -2,6 +2,14 @@ import { describe, expect, it } from 'vitest'
 import { AUDIT_ACTION_SPECS } from '@/domain/platform/audit/audit-action'
 
 const expected: Readonly<Record<string, { target: string; details: readonly string[] }>> = {
+  'enterprise.review_export_shared': {
+    target: 'enterprise_review_share',
+    details: ['shareId', 'exportId', 'eventId', 'fingerprint'],
+  },
+  'enterprise.review_export_share_revoked': {
+    target: 'enterprise_review_share',
+    details: ['shareId', 'exportId', 'eventId', 'fingerprint'],
+  },
   'enterprise.project_workload_registered': {
     target: 'project_workload',
     details: ['projectId', 'projectWorkloadId', 'scenarioRevisionId', 'revisionId', 'dataMode'],

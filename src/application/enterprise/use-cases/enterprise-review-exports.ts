@@ -16,6 +16,7 @@ import {
   type EnterpriseReviewExportReceipt,
   type EnterpriseReviewExportUnitOfWork,
   type EnterpriseReviewExportWritePorts,
+  type EnterpriseReviewExportReadPorts,
   type StoredEnterpriseReviewExport,
 } from '../ports/enterprise-review-export'
 import type {
@@ -242,17 +243,11 @@ export class EnterpriseReviewExports {
     c: RequestContext,
     scope: EnterpriseScope,
     id: string,
+    transaction?: EnterpriseReviewExportReadPorts,
   ): Promise<StoredEnterpriseReviewExport> {
     assertEnterpriseScope(scope)
     assertEnterpriseUuid(id)
-    await this.dependencies.unitOfWork.readSnapshot((tx) =>
-      tx.currentAccess.requireReadAccess({
-        actor: c.actor,
-        organizationId: scope.organizationId,
-        action: 'enterprise.read',
-      }),
-    )
-    return this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+    const work = async (tx: EnterpriseReviewExportReadPorts) => {
       await tx.currentAccess.requireReadAccess({
         actor: c.actor,
         organizationId: scope.organizationId,
@@ -262,6 +257,15 @@ export class EnterpriseReviewExports {
       if (!stored) throw new PlatformError('NOT_FOUND')
       await this.currentStored(c, tx, stored)
       return stored
-    })
+    }
+    if (transaction) return work(transaction)
+    await this.dependencies.unitOfWork.readSnapshot((tx) =>
+      tx.currentAccess.requireReadAccess({
+        actor: c.actor,
+        organizationId: scope.organizationId,
+        action: 'enterprise.read',
+      }),
+    )
+    return this.dependencies.unitOfWork.readSnapshot(work)
   }
 }

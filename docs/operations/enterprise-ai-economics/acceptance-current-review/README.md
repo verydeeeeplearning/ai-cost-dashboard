@@ -8,4 +8,4 @@
 
 [55 작업 단계](../windows-task-dependencies.csv)는 원래 ID·의존성을 유지하고 현재 mock 구현·국소 통합 및 남은 일을 구분했다. 모든 작업의 전체 인수 완료를 선언하지 않는다. 보고 화면 P01과 TC 공급자 수용 기준 P01은 다른 이름 공간이다. 실제 Chromium A4는 U05 국소 증거이며 공급자 기준 P01의 증거로 전용하지 않는다.
 
-현재 큰 공백은 engine/billing/shared-pool/조직 FX 자동 원장 bridge, billing 범위/반사실 facade, 복합 후속 대상 reader, 영속 export/local share와 현재권리 download, 새 고정 report/current 선택의 실제 S09/P01 브라우저 대사다. J01~J10 전체 oracle·모든 종류 복원·cold/DB/HTTP/실제20후보 성능·최종 coverage/quality도 남아 있다. 부모 배정 두 coverage 워커의 로컬 커밋을 받은 뒤 소유 파일만 통합한다.
+현재 큰 공백은 engine/billing/shared-pool/조직 FX 자동 원장 bridge, billing 범위/반사실 facade, 복합 후속 대상 reader, 새 고정 report/current 선택의 실제 S09/P01 브라우저 대사다. 영속 export0037/local share0038/현재권리 download는 actual local DB/HTTP/backup 국소 PASS로 갱신했으며 전체 UI oracle가 남아 있다. J01~J10 전체 oracle·모든 종류 복원·cold/DB/HTTP/실제20후보 성능·최종 coverage/quality도 남아 있다. 부모 배정 두 coverage 워커의 owning 후속 커밋은67d350f까지 모두 통합했다. 최신 whole gate를 별도로 실행해 판정한다.

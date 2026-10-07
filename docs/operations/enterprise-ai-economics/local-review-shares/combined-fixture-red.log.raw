@@ -1,0 +1,94 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > 네 typed 고정 형식과 원본 CSV를 정식0037·production UoW·암호화 backup strict reader로 복원한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > 전체행·payload·파일hash가 자기일치해도 extra_receipt_field 손상을 실제 strict backup reader가 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/http/enterprise/review-shares-api.test.ts > 현재 인증만 사용한 로컬 출력 참조와 불변 취소 > 참조와 취소 사건을 실제 암호화 restore하고 자기일치 미등록필드 손상을 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ❯ |db| test/integration/http/enterprise/review-shares-api.test.ts (7 tests | 1 failed) 37701ms
+   ❯ 현재 인증만 사용한 로컬 출력 참조와 불변 취소 (7)
+     ✓ 정식 저장 출력만 참조하며 GET·반복 명령은 권한 grant나 새 사건을 만들지 않는다 10003ms
+     ✓ 취소는 단일 불변 사건이며 재전송 뒤에도 원래 receipt·파일·평가는 그대로다 3061ms
+     ✓ 원천 권리 회수와 역할 회수는 URL을 알아도 금액과 성공 replay를 차단한다 4314ms
+     ✓ 다른 조직·mode·중복 query·위조 hash·외부 수신처·추가 필드를 거부한다 3215ms
+     ✓ 다른 현재 사용자·익명·비활성 writer·취소된 생성 replay를 거부하며 미완료 명령은 사건0이다 4768ms
+     ✓ 같은 등록 감사의 실패는 생성과 취소를 원자 rollback하고 같은 key 재시도를 허용한다 4674ms
+     × 참조와 취소 사건을 실제 암호화 restore하고 자기일치 미등록필드 손상을 거부한다 7663ms
+stderr | test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > 전체행·payload·파일hash가 자기일치해도 forged_projection 손상을 실제 strict backup reader가 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > 전체행·payload·파일hash가 자기일치해도 forged_csv 손상을 실제 strict backup reader가 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ✓ |db| test/integration/db/enterprise/review-export-storage.test.ts (6 tests) 47981ms
+   ✓ 정식 영속 출력 저장과 원본 bytes 불변 (6)
+     ✓ receipt·artifact를 같은 production tx로 저장하고 두 조회에서 정확한 원본 bytes를 복원한다 6908ms
+     ✓ 원본 bytes 해시 위조·scope/ref 변조·readonly write·tx 실패는 receipt와 파일을 남기지 않는다 2622ms
+     ✓ 네 typed 고정 형식과 원본 CSV를 정식0037·production UoW·암호화 backup strict reader로 복원한다 20766ms
+     ✓ 전체행·payload·파일hash가 자기일치해도 extra_receipt_field 손상을 실제 strict backup reader가 거부한다 5953ms
+     ✓ 전체행·payload·파일hash가 자기일치해도 forged_projection 손상을 실제 strict backup reader가 거부한다 6036ms
+     ✓ 전체행·payload·파일hash가 자기일치해도 forged_csv 손상을 실제 strict backup reader가 거부한다 5693ms
+ ✓ |db| test/integration/http/enterprise/review-exports-api.test.ts (7 tests) 36549ms
+   ✓ 영속 고정 출력 HTTP·감사·멱등과 현재 권리 (7)
+     ✓ CSV를 원자 저장하고 같은 key/다른key의 같은 logical command는 한 파일과 감사만 남긴다 11202ms
+     ✓ 현재 권리 회수 뒤 기존 receipt·bytes는 불변이나 GET/download와 성공 replay는403이다 4547ms
+     ✓ restricted는 금액 원문 없이 저장하며 writer를 꺼도 기존 고정 reader/download는 유지한다 3328ms
+     ✓ 실제 Chromium PDF를 한 번 저장한 뒤 renderer 없이 동일 bytes/hash로 재방문 다운로드한다 7152ms
+     ✓ 렌더링 뒤 권리 회수와 size 초과·abort는 receipt/artifact/완료 감사0을 유지한다 3407ms
+     ✓ 실제 tx.audit 실패500은 receipt·artifact·성공 멱등을 rollback하며 같은key 재시도가 성공한다 3669ms
+     ✓ 다른org/mode와 중복·미등록 query·추가 body·잘못된 fingerprint·복귀 path를 거부한다 3241ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/review-shares-api.test.ts > 현재 인증만 사용한 로컬 출력 참조와 불변 취소 > 참조와 취소 사건을 실제 암호화 restore하고 자기일치 미등록필드 손상을 거부한다
+error: cannot execute ALTER TABLE in a read-only transaction
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:442:11
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:220:16
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pg-protocol/src/parser.ts:104:21
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:753:26
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/pglite.ts:706:14
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 19 passed (20)
+   Start at  08:05:05
+   Duration  81.15s (tests 92%, transform 5%, import 3%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/review-share-verification/green-results.json

@@ -1,0 +1,158 @@
+{
+  "updatedUtc": "2026-10-07T23:23:04.723697+00:00",
+  "baseline": "67d350fb6e62fa9898d7fa9010862173c1f0ddc3",
+  "scope": "demo synthetic; actual local PGlite/production UoW/registered audit/encrypted restore; existing authentication; customer deferred",
+  "tests": [
+    {
+      "command": "pnpm exec vitest run test/integration/http/enterprise/review-shares-api.test.ts --reporter=default --reporter=json --outputFile=.data/review-share-verification/green3-results.json",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "durationSeconds": 41.33,
+      "native": "share-results.json.raw"
+    },
+    {
+      "command": "pnpm exec vitest run test/unit/domain/platform/audit/audit-action.test.ts test/unit/application/platform/audit-recorder.test.ts test/unit/presentation/platform/audit-log.test.tsx --reporter=default --reporter=json --outputFile=.data/review-share-verification/audit-green-results.json",
+      "passed": 22,
+      "failed": 0,
+      "native": "audit-results.json.raw"
+    },
+    {
+      "scope": "Existing export HTTP7 and storage6 passed on0038 in combined command; overall command exit1 from the original combined backup fixture. This is scoped regression evidence, not a successful whole command.",
+      "passed": 13,
+      "native": "combined-fixture-results.json.raw"
+    }
+  ],
+  "checks": [
+    {
+      "command": "pnpm typecheck",
+      "exit": 0,
+      "proof": "typecheck.log"
+    },
+    {
+      "command": "pnpm exec eslint src/application/enterprise/ports/enterprise-review-export.ts src/application/enterprise/use-cases/enterprise-review-exports.ts src/domain/platform/audit/audit-action.ts src/infrastructure/db/backup.ts src/infrastructure/db/enterprise-review-export-unit-of-work.ts src/infrastructure/db/schema/index.ts src/infrastructure/http/routes/enterprise-composition.ts src/presentation/copy.ts src/app/api/organizations/[organizationId]/enterprise/review-shares/[shareId]/download/route.ts src/app/api/organizations/[organizationId]/enterprise/review-shares/[shareId]/revoke/route.ts src/app/api/organizations/[organizationId]/enterprise/review-shares/[shareId]/route.ts src/app/api/organizations/[organizationId]/enterprise/review-shares/route.ts src/application/enterprise/ports/enterprise-review-share.ts src/application/enterprise/use-cases/enterprise-review-shares.ts src/infrastructure/db/repositories/enterprise-review-share-repository.ts src/infrastructure/db/schema/enterprise-review-shares.ts src/infrastructure/http/routes/enterprise-review-shares-api.ts src/infrastructure/persistence/enterprise-review-share-schema.ts test/integration/http/enterprise/review-shares-api.test.ts test/unit/domain/platform/audit/audit-action.test.ts --max-warnings 0",
+      "exit": 0,
+      "proof": "scoped-lint.log"
+    },
+    {
+      "command": "pnpm exec prettier --check src/application/enterprise/ports/enterprise-review-export.ts src/application/enterprise/use-cases/enterprise-review-exports.ts src/domain/platform/audit/audit-action.ts src/infrastructure/db/backup.ts src/infrastructure/db/enterprise-review-export-unit-of-work.ts src/infrastructure/db/schema/index.ts src/infrastructure/http/routes/enterprise-composition.ts src/presentation/copy.ts src/app/api/organizations/[organizationId]/enterprise/review-shares/[shareId]/download/route.ts src/app/api/organizations/[organizationId]/enterprise/review-shares/[shareId]/revoke/route.ts src/app/api/organizations/[organizationId]/enterprise/review-shares/[shareId]/route.ts src/app/api/organizations/[organizationId]/enterprise/review-shares/route.ts src/application/enterprise/ports/enterprise-review-share.ts src/application/enterprise/use-cases/enterprise-review-shares.ts src/infrastructure/db/repositories/enterprise-review-share-repository.ts src/infrastructure/db/schema/enterprise-review-shares.ts src/infrastructure/http/routes/enterprise-review-shares-api.ts src/infrastructure/persistence/enterprise-review-share-schema.ts test/integration/http/enterprise/review-shares-api.test.ts test/unit/domain/platform/audit/audit-action.test.ts",
+      "exit": 0,
+      "proof": "format.log"
+    },
+    {
+      "command": "pnpm lint:arch",
+      "exit": 0,
+      "proof": "architecture.log"
+    },
+    {
+      "command": "pnpm db:check",
+      "exit": 0,
+      "tables": 141,
+      "proof": "db-check.log"
+    },
+    {
+      "command": "pnpm check:static",
+      "exit": 0,
+      "proof": "static.log"
+    }
+  ],
+  "build": {
+    "exit": 0,
+    "endUtc": "2026-10-07T23:16:21.3391149Z",
+    "command": "NEXT_DIST_DIR=.next/review-share-local pnpm build",
+    "tsconfigBackup": "C:\\Users\\aquap\\AppData\\Local\\Temp\\enterprise-review-share-tsconfig-before-build.json",
+    "startUtc": "2026-10-07T23:14:53.4730077Z"
+  },
+  "tsconfigRestore": "Exact pre-build bytes restored after semantic comparison limited to two isolated generated include entries.",
+  "sourceFiles": [
+    {
+      "path": "src/application/enterprise/ports/enterprise-review-export.ts",
+      "sha256LF": "afada856393130c2dd0a8de76697791415514688894bdd4987149b3afb2f8754"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/enterprise-review-exports.ts",
+      "sha256LF": "4d6d84c3c81dc136aeac2f4dedc5c30b963ecfcad213468a648ab69d141bcbb8"
+    },
+    {
+      "path": "src/domain/platform/audit/audit-action.ts",
+      "sha256LF": "9ad0b5dd1fd618dc8f57bdfb3b7f8e496286bd81496cf46d205757c98824941c"
+    },
+    {
+      "path": "src/infrastructure/db/backup.ts",
+      "sha256LF": "9db7a3b6e3c5cdd12aa261e11f195e5d9237e1f27a098028c4dbdce6508f2da8"
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-review-export-unit-of-work.ts",
+      "sha256LF": "7f29b129a0b9e9c3d6a3f7f9cc9199a10ae816d5728e4bebdc451271f078f6ad"
+    },
+    {
+      "path": "src/infrastructure/db/schema/index.ts",
+      "sha256LF": "7bd7cf026af30834f25a443eb56dd652527ab5261560de0e60707201ce74c6e0"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-composition.ts",
+      "sha256LF": "3a15dfe41e691375c9387b512f914f2a5c5715187fc8baa5bacd68feef38d354"
+    },
+    {
+      "path": "src/presentation/copy.ts",
+      "sha256LF": "0f05945cfb9729bba8c4530c87fa7b5407ba0d4505894f90e9e2152d95b9f7b9"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/review-shares/[shareId]/download/route.ts",
+      "sha256LF": "988cf8f7316fcee2df78a6274a1736e69a0488d30b2512b684fedfbdf224da46"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/review-shares/[shareId]/revoke/route.ts",
+      "sha256LF": "025526c00feeb62b19b8d98f66e347d9d9ecb0852074b10abe846305d8b40e45"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/review-shares/[shareId]/route.ts",
+      "sha256LF": "7de919a5affb86be222af108b96d5c1fc4383473e679859948adc42558a99cb3"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/review-shares/route.ts",
+      "sha256LF": "0c2827ddaf273c24695c6f0b669a0eaaeabdfd616c3508fdbb76f881d2788e56"
+    },
+    {
+      "path": "src/application/enterprise/ports/enterprise-review-share.ts",
+      "sha256LF": "c105d0fc624b217535d633706df71803f6f58d6b899e5bb9dfee2f3eb585b2e6"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/enterprise-review-shares.ts",
+      "sha256LF": "95ecf1c4c2d816e20bfd5ecb5406d5a2e8e733b6391d6c41c85fb4dd4ab36059"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-review-share-repository.ts",
+      "sha256LF": "506db8747c5f27159ded50f1ce20da7b860e05647152b684cc9a26bebb182758"
+    },
+    {
+      "path": "src/infrastructure/db/schema/enterprise-review-shares.ts",
+      "sha256LF": "5afcc63fd0184159b21b914c976169a0f367568dd8d1bf5715853277d3f2ff06"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-review-shares-api.ts",
+      "sha256LF": "38bca5058d2e5377970fa9e88a3379a271ecb1069571137041edd74a3884e581"
+    },
+    {
+      "path": "src/infrastructure/persistence/enterprise-review-share-schema.ts",
+      "sha256LF": "ff500f61ad9fcf32fe896bc368d341a82f97f00885f2a4e116b63401e3db9741"
+    },
+    {
+      "path": "test/integration/http/enterprise/review-shares-api.test.ts",
+      "sha256LF": "0801b5f8d6e7957b03a82b6c1043835b950ef24462365bd6f397ff4857bf13cb"
+    },
+    {
+      "path": "test/unit/domain/platform/audit/audit-action.test.ts",
+      "sha256LF": "66f4748875440c77ba228428275b154c45a122505d19ed43d3dd86f5cfcd2a1b"
+    }
+  ],
+  "migration": {
+    "path": "drizzle/0038_enterprise_review_shares.sql",
+    "sha256Raw": "678c680030e7f4f8f24b8071c5647ba4d82b02593c11226de49007362d8bd977"
+  },
+  "remaining": [
+    "Share UI/browser journey",
+    "Native PostgreSQL independent-session export/share race",
+    "Latest whole coverage and55/180 final acceptance"
+  ]
+}

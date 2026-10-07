@@ -6,6 +6,7 @@ import { ChromiumEnterpriseReviewPdfRenderer } from '@/infrastructure/enterprise
 import { createEnterpriseReviewRoutes } from './enterprise-reviews-api'
 import { createEnterpriseReviewPdfRoutes } from './enterprise-review-pdf-api'
 import { createEnterpriseReviewExportRoutes } from './enterprise-review-exports-api'
+import { createEnterpriseReviewShareRoutes } from './enterprise-review-shares-api'
 import type { EnterpriseReviewExportUnitOfWork } from '@/application/enterprise/ports/enterprise-review-export'
 import { DrizzleEnterpriseReviewExportUnitOfWork } from '@/infrastructure/db/enterprise-review-export-unit-of-work'
 import 'server-only'
@@ -324,6 +325,15 @@ export function enterpriseReviewExportDependencies() {
   }
 }
 let reviewExportRoutes: ReturnType<typeof createEnterpriseReviewExportRoutes> | null = null
+let reviewShareRoutes: ReturnType<typeof createEnterpriseReviewShareRoutes> | null = null
+export function enterpriseReviewShareRoute(
+  id: keyof ReturnType<typeof createEnterpriseReviewShareRoutes>,
+): RouteHandler {
+  return (request, context) => {
+    reviewShareRoutes ??= createEnterpriseReviewShareRoutes(enterpriseReviewExportDependencies())
+    return reviewShareRoutes[id](request, context)
+  }
+}
 export function enterpriseReviewExportRoute(
   id: keyof ReturnType<typeof createEnterpriseReviewExportRoutes>,
 ): RouteHandler {

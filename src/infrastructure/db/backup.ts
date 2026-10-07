@@ -28,6 +28,7 @@ import { DrizzleWorkloadMappingRepository } from './repositories/workload-mappin
 import { DrizzleWorkloadSplitPolicyRepository } from './repositories/workload-split-policy-repository'
 import { DrizzleEnterpriseReviewReader } from './repositories/enterprise-review-reader'
 import { DrizzleEnterpriseReviewExportRepository } from './repositories/enterprise-review-export-repository'
+import { DrizzleEnterpriseReviewShareRepository } from './repositories/enterprise-review-share-repository'
 
 const MAGIC = Buffer.from('ACDBBACK1')
 const MAX_SQL_BYTES = 512 * 1024 * 1024
@@ -279,7 +280,9 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
     false,
     new DrizzleEnterpriseReviewReader(db, common, observations),
   )
+  const reviewShares = new DrizzleEnterpriseReviewShareRepository(db)
   const readers: readonly [string, (scope: EnterpriseScope, id: string) => Promise<unknown>][] = [
+    ['enterprise_review_shares', (scope, id) => reviewShares.getById(scope, id)],
     ['enterprise_review_export_receipts', (scope, id) => reviewExports.getById(scope, id)],
     ['workload_split_policy_revisions', (scope, id) => splitPolicies.getRevision(scope, id)],
     [

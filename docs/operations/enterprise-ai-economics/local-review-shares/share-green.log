@@ -1,0 +1,36 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+stderr | test/integration/http/enterprise/review-shares-api.test.ts > 현재 인증만 사용한 로컬 출력 참조와 불변 취소 > 참조와 취소 사건을 실제 암호화 restore로 대사한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/http/enterprise/review-shares-api.test.ts > 현재 인증만 사용한 로컬 출력 참조와 불변 취소 > 독립 fixture의 자기일치 미등록필드 손상을 strict restore가 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ✓ |db| test/integration/http/enterprise/review-shares-api.test.ts (8 tests) 36346ms
+   ✓ 현재 인증만 사용한 로컬 출력 참조와 불변 취소 (8)
+     ✓ 정식 저장 출력만 참조하며 GET·반복 명령은 권한 grant나 새 사건을 만들지 않는다 8580ms
+     ✓ 취소는 단일 불변 사건이며 재전송 뒤에도 원래 receipt·파일·평가는 그대로다 2467ms
+     ✓ 원천 권리 회수와 역할 회수는 URL을 알아도 금액과 성공 replay를 차단한다 3240ms
+     ✓ 다른 조직·mode·중복 query·위조 hash·외부 수신처·추가 필드를 거부한다 2615ms
+     ✓ 다른 현재 사용자·익명·비활성 writer·취소된 생성 replay를 거부하며 미완료 명령은 사건0이다 3393ms
+     ✓ 같은 등록 감사의 실패는 생성과 취소를 원자 rollback하고 같은 key 재시도를 허용한다 3624ms
+     ✓ 참조와 취소 사건을 실제 암호화 restore로 대사한다 6872ms
+     ✓ 독립 fixture의 자기일치 미등록필드 손상을 strict restore가 거부한다 5554ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  08:10:59
+   Duration  41.33s (tests 88%, transform 8%, import 4%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/review-share-verification/green3-results.json

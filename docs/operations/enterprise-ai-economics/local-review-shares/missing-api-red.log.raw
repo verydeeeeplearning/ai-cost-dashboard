@@ -1,0 +1,25 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/review-shares-api.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/review-shares-api.test.ts [ test/integration/http/enterprise/review-shares-api.test.ts ]
+Error: Cannot find package '@/infrastructure/http/routes/enterprise-review-shares-api' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/http/enterprise/review-shares-api.test.ts
+ ❯ test/integration/http/enterprise/review-shares-api.test.ts:3:1
+      1| import { createHash,randomUUID } from 'node:crypto'
+      2| import { afterEach,describe,expect,it } from 'vitest'
+      3| import { createEnterpriseReviewShareRoutes } from '@/infrastructure/ht…
+       | ^
+      4| import { createEnterpriseReviewExportRoutes } from '@/infrastructure/h…
+      5| import { DrizzleEnterpriseReviewExportUnitOfWork } from '@/infrastruct…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  07:56:34
+   Duration  246ms (worker 98%, environment 2%)
+

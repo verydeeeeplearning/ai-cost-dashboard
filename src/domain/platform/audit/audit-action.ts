@@ -192,6 +192,18 @@ export const AUDIT_ACTION_SPECS = {
     true,
     true,
   ),
+  'enterprise.review_export_shared': spec('enterprise_review_share', [
+    'shareId',
+    'exportId',
+    'eventId',
+    'fingerprint',
+  ]),
+  'enterprise.review_export_share_revoked': spec('enterprise_review_share', [
+    'shareId',
+    'exportId',
+    'eventId',
+    'fingerprint',
+  ]),
   'enterprise.evaluation_exported': spec('enterprise_evaluation', [
     'runId',
     'format',
@@ -542,6 +554,18 @@ const ENTERPRISE_AUDIT_DETAILS = {
     previousDatasetRevisionId: uuid,
     datasetRevisionId: uuid,
     generation,
+  },
+  'enterprise.review_export_shared': {
+    shareId: uuid,
+    exportId: uuid,
+    eventId: uuid,
+    fingerprint: hash,
+  },
+  'enterprise.review_export_share_revoked': {
+    shareId: uuid,
+    exportId: uuid,
+    eventId: uuid,
+    fingerprint: hash,
   },
   'enterprise.evaluation_exported': {
     runId: uuid,

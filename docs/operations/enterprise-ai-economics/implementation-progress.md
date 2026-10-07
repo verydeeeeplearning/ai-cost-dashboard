@@ -262,3 +262,10 @@ strict저장repository의getCurrentDecision을읽기Pick/same-tx binding에추�
 정식0037/139tables·receipt/artifact·별도production UoW·명시POST/receipt GET/원본download GET·3Next·현재권리·등록감사·멱등·strict backup을 연결했다. actual PGlite/HTTP/Chromium 신규13+기존29=42시험 PASS(22:33:16UTC 시작117.06초), 실제PDF1시험 재확인과83640byte 원본/SHA8ab263f...를 보존했다. 네 고정형식의 암호화restore 및 자기일치 미등록필드/projection/CSV 손상3반례도PASS다. 전체type/소유lint0warning/arch1526·7695/dbcheck139/static 현재95fe·보관a57/productionbuild(22:37:27~22:38:46UTC) PASS. 원본tsconfig bytes를 보존했고 native 증거만 좁은 raw attribute/hash로 대사한다. [정확 API·42시험·actual PDF·남은범위](durable-review-exports/README.md)를 따른다. UI의 새 endpoint/원본binary 전달·로컬공유취소·PG두연결출력·최신whole coverage 및180최종은UNRUN이다.
 
 부모가 전달한 evidence-gap c5e61c3→bee0cba를통합했다. 신규55/own180시험과과거전체분모대비application30/infrastructure18분기증가는owner증거이며현재전체gate통과가아니다. observations owning후속을기다린다. 22:40환경알림뒤실제Git/파일조회exit0·기존static완료exit0·미커밋보존을확인했고명령을중복실행하지않았다. 사용자Desktopdirty·고객/운영/push/merge/배포보류를유지한다.
+
+
+## 2026-10-07T23:23:04.723697+00:00 현재 인증 공유 참조·취소 국소 검증
+
+0038/141tables·현재 인증만 사용하는 출력 참조·created/revoked 불변 사건·작성자 취소·현재권리 download/replay·동일tx 등록 감사를 구현했다. HTTP8와 감사22시험 PASS, 실제 암호화 복원/자기일치 미등록필드 거부도 PASS다. 기존 export13시험은 초기 combined 명령에서 국소 PASS였고 그 명령 전체의 fixture 실패를 숨기지 않았다. 전체type/변경lint warning0/format/arch1536·7739/dbcheck141/static95fe+a57/build23:14:53~23:16:21UTC PASS. 원래tsconfig bytes복원. [정확 API·RED/GREEN·raw 증거](local-review-shares/README.md)를 보존한다.
+
+coverage 두 워커 c5e61c3 및 e84f5f5→119ac99의 owning 파일만 모두 반영했다(현재HEAD67d350f). application30+97/infra18+6은 과거 native 분모의 국소 delta이며 최신 전체 gate PASS가 아니다. 부모 배정 UI는67d350f 별도worktree에서 영속 출력/receipt/원본 binary 브라우저를 수행한다. 공유·취소 browser/PG독립 세션/자동 원장bridge/최종whole·55/180 대사는 계속 진행한다. 공식180은50 local exact oraclePASS/130PARTIAL을 유지하며 국소 시험 수로 기능 완료를 선언하지 않는다. 원본 Desktop dirty·실고객·운영·push/merge/배포는 보존/보류한다.

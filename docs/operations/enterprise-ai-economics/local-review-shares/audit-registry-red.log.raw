@@ -1,0 +1,49 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |node| test/unit/domain/platform/audit/audit-action.test.ts (2 tests | 1 failed) 15ms
+   ❯ 감사 동작 표 (2)
+     × 계획의 모든 동작에 대상 종류와 details 항목이 정의되어 있다 10ms
+     ✓ 개정 ID가 필요한 동작을 계획의 표와 같이 표시한다 4ms
+ ✓ |node| test/unit/application/platform/audit-recorder.test.ts (15 tests) 12ms
+ ✓ |dom| test/unit/presentation/platform/audit-log.test.tsx (5 tests) 454ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/domain/platform/audit/audit-action.test.ts > 감사 동작 표 > 계획의 모든 동작에 대상 종류와 details 항목이 정의되어 있다
+AssertionError: expected [ 'actuals.periods_created', …(105) ] to deeply equal [ 'actuals.periods_created', …(103) ]
+
+- Expected
++ Received
+
+@@ -61,10 +61,12 @@
+    "enterprise.resource_pool_revised",
+    "enterprise.resource_usage_revised",
+    "enterprise.revenue_import_confirmed",
+    "enterprise.revenue_import_previewed",
+    "enterprise.revenue_import_replaced",
++   "enterprise.review_export_share_revoked",
++   "enterprise.review_export_shared",
+    "enterprise.service.created",
+    "enterprise.service.revised",
+    "enterprise.tca_evaluated",
+    "enterprise.workload_binding_revised",
+    "enterprise.workload_split_policy_revised",
+
+ ❯ test/unit/domain/platform/audit/audit-action.test.ts:359:52
+    357| describe('감사 동작 표', () => {
+    358|   it('계획의 모든 동작에 대상 종류와 details 항목이 정의되어 있다', () => {
+    359|     expect(Object.keys(AUDIT_ACTION_SPECS).sort()).toEqual(Object.keys…
+       |                                                    ^
+    360|     for (const [action, specification] of Object.entries(expected)) {
+    361|       expect(AUDIT_ACTION_SPECS[action as keyof typeof AUDIT_ACTION_SP…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 21 passed (22)
+   Start at  08:19:20
+   Duration  23.65s (environment 75%, setup 17%, transform 5%, tests 2%, import 1%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/review-share-verification/audit-results.json
