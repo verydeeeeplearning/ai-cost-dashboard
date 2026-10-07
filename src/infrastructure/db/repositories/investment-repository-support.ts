@@ -22,6 +22,8 @@ export type InvestmentIdentityTable =
   | 'enterprise_commercial_contracts'
   | 'enterprise_portfolios'
   | 'enterprise_baseline_mappings'
+  | 'enterprise_capital_plans'
+  | 'enterprise_contract_consumptions'
 export type InvestmentRow = Record<string, unknown>
 export const investmentIso = (value: unknown) => new Date(String(value)).toISOString()
 export const sameInvestmentId = (left: unknown, right: unknown) =>
