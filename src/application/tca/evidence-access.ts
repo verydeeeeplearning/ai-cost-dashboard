@@ -24,6 +24,25 @@ export async function requireTcaEvidenceAccess(
   lines: readonly CostLineRevision[],
   purpose: 'read' | 'process',
 ): Promise<readonly TcaFixedEvidence[]> {
+  if (boundary.fxPolicyRevisionId !== null) {
+    const fx = await tx.costLedgers.readFxReference?.(boundary, boundary.fxPolicyRevisionId)
+    if (fx === undefined) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+    if (fx === null) throw new PlatformError('INTEGRITY_VIOLATION')
+    if (fx.scope === 'organization')
+      await tx.currentAccess.requireReadAccess({
+        actor: context.actor,
+        organizationId: boundary.organizationId,
+        action: 'enterprise.read',
+        references: [
+          {
+            kind: 'organization',
+            organizationId: boundary.organizationId,
+            dataKind: 'organization_reference',
+          },
+        ],
+      })
+  }
+
   const result: TcaFixedEvidence[] = []
   for (const fixed of await readTcaEvidenceBindings(tx.evidence, boundary, lines)) {
     const source = fixed.binding.source

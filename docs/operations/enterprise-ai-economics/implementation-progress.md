@@ -193,3 +193,7 @@ UI 서버시험의process회수422를 정확403으로 요구해RED를재현하�
 ## 2026-10-07 고정 안건 대상 정식 저장 연결
 
 E03-2 leaf 872cfd1(통합 dfb33e5)을 반영했다. 0035에 두 외부 대상 table·복합 FK·불변/완전성 guard를 등록하고 137-table snapshot/journal을 생성했다. common read/write builder의 decisionTargets는 같은 tx의 strict 고정 reader이다. service JSON과 과거 고정 참조는 보존한다. 국소 증거와 현재권한/API/브라우저·전체 수용 판정은 decision-target-common-integration.md에서 구분한다. 고객/운영 연동은 보류한다.
+
+## 2026-10-07 고정 공개 환율 append0036
+
+기본/최신 환율 대신 불변 reference ID·hash·rate·원통화·보고통화를 앱과SQL에서 대사하는 고정 FX reader를 연결했다. 정식0036은 기존0026/0032를 수정하지 않으며 fixed evidence 권리검사를 유지한다. 실제 격리 PGlite FX4+lineage13+TC HTTP6=23시험 PASS(15:44:29UTC99.33초), 타입/lint/arch/dbcheck137/artifact49도 PASS다. 통과 수를 기능 완료로 환산하지 않는다. 구형 조직환율 mode 분류·배부/engine projection은 후속 범위이고 full E03-3/180 수용 완료는 선언하지 않는다. 상세 fixed-fx-integration.md에 합성/actual SQL/고객UNRUN을 구분했다.

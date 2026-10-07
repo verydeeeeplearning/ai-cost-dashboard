@@ -2,6 +2,7 @@ import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type { CostBoundaryRevision } from '@/domain/tca/cost-boundary-revision'
 import type { CostLineRevision } from '@/domain/tca/cost-line'
 import type { CostLedgerRevision } from '@/domain/tca/cost-ledger'
+import type { FixedTcaFxReference } from './fixed-fx-reference'
 
 export interface CostLedgerIdentity extends EnterpriseScope {
   readonly id: string
@@ -14,6 +15,8 @@ export interface CostLedgerIdentity extends EnterpriseScope {
 
 /** 현재 사용자·멤버십 권한은 서버 유스케이스가 같은 transaction 안에서 검사한다. */
 export interface CostLedgerRepository {
+  /** 구형 포트는 연결을 생략할 수 있으며 환율 채택은 미연결 시 거부한다. */
+  readFxReference?(scope: EnterpriseScope, revisionId: string): Promise<FixedTcaFxReference | null>
   insertLedger(ledger: CostLedgerIdentity): Promise<void>
   insertBoundaryRevision(revision: CostBoundaryRevision): Promise<void>
   insertCostLineRevision(revision: CostLineRevision): Promise<void>

@@ -25,7 +25,8 @@ import {
 import type { PlatformDatabase } from './platform-database'
 import { DrizzleBusinessServiceRepository } from './business-service-repository'
 import { DrizzleEnterpriseEvidenceRepository } from './enterprise-evidence-repository'
-import { readTcaEvidenceBindings } from '@/application/tca/fixed-evidence'
+import { readTcaEvidenceBindings, type TcaFixedEvidence } from '@/application/tca/fixed-evidence'
+import { readFixedTcaFxReference } from './tca-fixed-fx-reference'
 
 type Row = Record<string, unknown>
 const same = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b).toLowerCase()
@@ -64,7 +65,7 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
       throw new PlatformError('INTEGRITY_VIOLATION')
   }
   private unsupportedBoundary(value: CostBoundaryRevision, writing: boolean) {
-    if (value.fxPolicyRevisionId !== null || value.allocationPolicyRevisionId !== null)
+    if (value.allocationPolicyRevisionId !== null)
       throw new PlatformError(
         writing ? 'UNSUPPORTED_SCHEMA_VERSION' : 'INTEGRITY_VIOLATION',
         '고정 환산·배부 정책의 검증 저장소가 연결되지 않았습니다.',
@@ -72,7 +73,6 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
   }
   private unsupportedLine(value: CostLineRevision, writing: boolean) {
     if (
-      value.fx !== null ||
       value.scope.kind === 'shared_pool' ||
       value.origin === 'engine_projection' ||
       (value.origin !== 'manual_assumption' && value.evidence.length === 0)
@@ -80,6 +80,46 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
       throw new PlatformError(
         writing ? 'UNSUPPORTED_SCHEMA_VERSION' : 'INTEGRITY_VIOLATION',
         '환산·공유 자원·엔진 투영은 고정 검증 정책이 필요하며 원천 기반 비용행에는 근거가 필요합니다.',
+      )
+  }
+  readFxReference(scope: EnterpriseScope, revisionId: string) {
+    return readFixedTcaFxReference(this.database, scope, revisionId)
+  }
+  private async fxLineReference(
+    value: CostLineRevision,
+    boundary: CostBoundaryRevision,
+    bindings: readonly TcaFixedEvidence[],
+    writing: boolean,
+  ): Promise<void> {
+    const failure = () => new PlatformError(writing ? 'VALIDATION_FAILED' : 'INTEGRITY_VIOLATION')
+    const known = knownLineAmount(value.originalAmount)
+    if (value.fx === null) {
+      if (known !== undefined && known.currency !== boundary.reportingCurrency) throw failure()
+      return
+    }
+    if (!same(value.fx.revisionId, boundary.fxPolicyRevisionId)) throw failure()
+    const fx = await this.readFxReference(value, value.fx.revisionId)
+    if (
+      fx === null ||
+      value.fx.fromCurrency !== fx.from ||
+      value.fx.toCurrency !== fx.to ||
+      value.fx.rate !== fx.rate ||
+      fx.to !== boundary.reportingCurrency ||
+      (known !== undefined &&
+        (known.currency !== fx.from || known.currency === boundary.reportingCurrency))
+    )
+      throw failure()
+    if (
+      fx.scope === 'organization' &&
+      !bindings.some(
+        ({ binding }) =>
+          binding.evidence.context.scope === 'organization' &&
+          same(binding.evidence.referenceRevisionId, fx.revisionId),
+      )
+    )
+      throw new PlatformError(
+        writing ? 'UNSUPPORTED_SCHEMA_VERSION' : 'INTEGRITY_VIOLATION',
+        '구형 조직 환율은 같은 모드의 고정 근거로 분류해야 합니다.',
       )
   }
   private async evidenceReferences(
@@ -90,6 +130,7 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
   ) {
     const evidence = new DrizzleEnterpriseEvidenceRepository(this.database, this.inWriteTransaction)
     const bindings = await readTcaEvidenceBindings(evidence, boundary, [value])
+    await this.fxLineReference(value, boundary, bindings, writing)
     if (writing)
       for (const { binding } of bindings)
         await evidence.requireCurrentRights(
@@ -156,6 +197,21 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
   private async boundaryReferences(value: CostBoundaryRevision, writing: boolean) {
     this.unsupportedBoundary(value, writing)
     const failure = () => new PlatformError(writing ? 'NOT_FOUND' : 'INTEGRITY_VIOLATION')
+    if (value.fxPolicyRevisionId !== null) {
+      const fx = await this.readFxReference(value, value.fxPolicyRevisionId)
+      if (fx === null) throw failure()
+      if (fx.scope === 'organization')
+        throw new PlatformError(
+          writing ? 'UNSUPPORTED_SCHEMA_VERSION' : 'INTEGRITY_VIOLATION',
+          '조직 환율은 자료 모드를 고정하는 분류 연결이 필요합니다.',
+        )
+      if (
+        fx.to !== value.reportingCurrency ||
+        Date.parse(fx.createdAt) > Date.parse(value.createdAt) ||
+        Date.parse(`${fx.asOf}T00:00:00Z`) > Date.parse(value.createdAt)
+      )
+        throw new PlatformError(writing ? 'VALIDATION_FAILED' : 'INTEGRITY_VIOLATION')
+    }
     if (value.target.type === 'service') {
       const service = await new DrizzleBusinessServiceRepository(this.database).getRevision(
         value,
@@ -201,7 +257,7 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
     await this.parent('tca_boundary_revisions', value)
     const target = value.target
     await this.database.execute(
-      sql`insert into tca_boundary_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,target_type,project_id,service_id,service_revision_id,period_start,period_end,time_zone,reporting_currency,recognition_basis,tax_policy,fx_policy_revision_id,allocation_policy_revision_id) values(${value.id},${value.organizationId},${value.dataMode},${value.entityId},${value.revisionNo},${value.parentRevisionId},1,${value.payloadHash},${JSON.stringify(toTcaRevisionPayload(value))}::jsonb,${value.createdBy},${new Date(value.createdAt)},${target.type},${target.type === 'project' ? target.projectId : null},${target.type === 'service' ? target.serviceId : null},${target.type === 'service' ? target.serviceRevisionId : null},${new Date(value.period.start)},${new Date(value.period.end)},${value.period.timeZone},${value.reportingCurrency},${value.recognitionBasis},${value.taxPolicy},null,null)`,
+      sql`insert into tca_boundary_revisions(id,organization_id,data_mode,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,target_type,project_id,service_id,service_revision_id,period_start,period_end,time_zone,reporting_currency,recognition_basis,tax_policy,fx_policy_revision_id,allocation_policy_revision_id) values(${value.id},${value.organizationId},${value.dataMode},${value.entityId},${value.revisionNo},${value.parentRevisionId},1,${value.payloadHash},${JSON.stringify(toTcaRevisionPayload(value))}::jsonb,${value.createdBy},${new Date(value.createdAt)},${target.type},${target.type === 'project' ? target.projectId : null},${target.type === 'service' ? target.serviceId : null},${target.type === 'service' ? target.serviceRevisionId : null},${new Date(value.period.start)},${new Date(value.period.end)},${value.period.timeZone},${value.reportingCurrency},${value.recognitionBasis},${value.taxPolicy},${value.fxPolicyRevisionId},null)`,
     )
     if (target.type === 'project')
       for (const [position, id] of target.workloadIds.entries())
@@ -236,7 +292,7 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
       row.reporting_currency !== value.reportingCurrency ||
       row.recognition_basis !== value.recognitionBasis ||
       row.tax_policy !== value.taxPolicy ||
-      row.fx_policy_revision_id !== null ||
+      !nullable(row.fx_policy_revision_id, value.fxPolicyRevisionId) ||
       row.allocation_policy_revision_id !== null
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
