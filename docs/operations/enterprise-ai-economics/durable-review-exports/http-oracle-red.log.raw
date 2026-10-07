@@ -1,0 +1,41 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/review-exports-api.test.ts (7 tests | 1 failed) 27512ms
+   ❯ 영속 고정 출력 HTTP·감사·멱등과 현재 권리 (7)
+     ✓ CSV를 원자 저장하고 같은 key/다른key의 같은 logical command는 한 파일과 감사만 남긴다 8489ms
+     ✓ 현재 권리 회수 뒤 기존 receipt·bytes는 불변이나 GET/download와 성공 replay는403이다 3083ms
+     ✓ restricted는 금액 원문 없이 저장하며 writer를 꺼도 기존 고정 reader/download는 유지한다 2421ms
+     ✓ 실제 Chromium PDF를 한 번 저장한 뒤 renderer 없이 동일 bytes/hash로 재방문 다운로드한다 6055ms
+     ✓ 렌더링 뒤 권리 회수와 size 초과·abort는 receipt/artifact/완료 감사0을 유지한다 2261ms
+     ✓ 실제 tx.audit 실패500은 receipt·artifact·성공 멱등을 rollback하며 같은key 재시도가 성공한다 2702ms
+     × 다른org/mode와 중복·미등록 query·추가 body·잘못된 fingerprint·복귀 path를 거부한다 2498ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/review-exports-api.test.ts > 영속 고정 출력 HTTP·감사·멱등과 현재 권리 > 다른org/mode와 중복·미등록 query·추가 body·잘못된 fingerprint·복귀 path를 거부한다
+AssertionError: expected 422 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 422
+
+ ❯ test/integration/http/enterprise/review-exports-api.test.ts:284:78
+    282|       (await create(routes, body({ returnPath: 'https://outside.test/c…
+    283|     ).toBe(422)
+    284|     expect((await create(routes, body({ projection: 'permitted' }))).s…
+       |                                                                              ^
+    285|     expect(await counts()).toEqual({ receipts: 1, artifacts: 1, audits…
+    286|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  07:29:25
+   Duration  32.27s (tests 86%, transform 10%, import 5%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/review-export-verification/api-green1-results.json

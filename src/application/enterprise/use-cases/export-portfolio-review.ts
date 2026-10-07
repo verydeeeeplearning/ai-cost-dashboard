@@ -11,7 +11,9 @@ import type { EnterpriseReviewReport } from '../dtos/enterprise-reviews'
 import type {
   EnterpriseReviewReportRequest,
   EnterpriseReviewPdfRenderer,
+  EnterpriseReviewPacket,
 } from '../ports/enterprise-review-reader'
+import type { EnterpriseScope } from '@/domain/enterprise/context'
 import {
   assertReviewFilter,
   defaultEnterpriseReviewFilter,
@@ -56,6 +58,73 @@ const escapeHtml = (s: string) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;')
+/** 현재 권한 판단과 분리한 고정 projection이다. 저장·복원도 같은 직렬화를 사용한다. */
+export function enterpriseReviewReportValue(
+  scope: EnterpriseScope,
+  packet: EnterpriseReviewPacket,
+  projection: 'full' | 'restricted',
+  returnPosition: EnterpriseReviewReport['returnPosition'],
+): Omit<EnterpriseReviewReport, 'projectionHash'> {
+  if (!packet.fixed || !packet.document) throw new PlatformError('NOT_FOUND')
+  const full = projection === 'full'
+  return {
+    format: 'ai-cost-dashboard/enterprise-review-report',
+    version: 1,
+    scope,
+    fixed: packet.fixed,
+    engineRefs: packet.engineRefs,
+    name: full ? packet.candidate.name : '접근이 제한된 항목',
+    period: packet.candidate.period,
+    currency: packet.candidate.currency,
+    syntheticDependency: packet.syntheticDependency,
+    outputPolicy: {
+      version: 'enterprise-review-output/1',
+      projection,
+      maskedFields: full
+        ? []
+        : [
+            'document',
+            'total',
+            'difference',
+            'rank',
+            'ratio',
+            'cost',
+            'value',
+            'constraints',
+            'source_details',
+          ],
+    },
+    document: full ? packet.document : null,
+    restrictions: full ? [] : ['CURRENT_INPUT_ACCESS_RESTRICTED'],
+    returnPosition,
+  }
+}
+export function enterpriseReviewCsv(report: EnterpriseReviewReport): string {
+  const rows: string[][] = [
+    ['field', 'value'],
+    ['format', report.format],
+    ['version', String(report.version)],
+    ['runId', report.fixed.runId],
+    ['fingerprint', report.fixed.fingerprint],
+    ['fingerprintBasis', report.fixed.fingerprintBasis],
+    ['inputHash', report.fixed.inputHash],
+    ['resultHash', report.fixed.resultHash],
+    ['projectionHash', report.projectionHash],
+    ['engineVersion', report.fixed.engineVersion],
+    ['outputPolicy', report.outputPolicy.version],
+    ['projection', report.outputPolicy.projection],
+    ['dataMode', report.scope.dataMode],
+    ['syntheticDependency', String(report.syntheticDependency)],
+    ['name', report.name],
+    ['periodStart', report.period.start],
+    ['periodEnd', report.period.end],
+    ['currency', report.currency ?? ''],
+    ['returnPosition', JSON.stringify(report.returnPosition)],
+  ]
+  if (report.document) rows.push(['fixedDocument', JSON.stringify(report.document)])
+  else rows.push(['restriction', 'CURRENT_INPUT_ACCESS_RESTRICTED'])
+  return '\uFEFF' + rows.map((r) => r.map(reviewCsvCell).join(',')).join('\r\n') + '\r\n'
+}
 function printable(report: EnterpriseReviewReport) {
   return `<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escapeHtml(report.name)}</title></head><body><main><h1>${escapeHtml(report.name)}</h1><p>${escapeHtml(report.period.start)} — ${escapeHtml(report.period.end)}</p><p>고정 실행 ${escapeHtml(report.fixed.runId)} / ${escapeHtml(report.fixed.fingerprint)}</p><p>출력 정책 ${report.outputPolicy.version} · ${report.outputPolicy.projection} · 합성 의존 ${report.syntheticDependency ? '있음' : '없음'}</p><pre>${escapeHtml(JSON.stringify(report, null, 2))}</pre></main></body></html>`
 }
@@ -109,38 +178,12 @@ export class ExportPortfolioReview {
       )
       if (input.projection === 'full' && !allowed) throw new PlatformError('FORBIDDEN')
       const full = allowed && input.projection !== 'restricted',
-        policy = {
-          version: 'enterprise-review-output/1' as const,
-          projection: full ? ('full' as const) : ('restricted' as const),
-          maskedFields: full
-            ? []
-            : [
-                'document',
-                'total',
-                'difference',
-                'rank',
-                'ratio',
-                'cost',
-                'value',
-                'constraints',
-                'source_details',
-              ],
-        },
-        value = {
-          format: 'ai-cost-dashboard/enterprise-review-report' as const,
-          version: 1 as const,
-          scope: input.scope,
-          fixed: packet.fixed,
-          engineRefs: packet.engineRefs,
-          name: full ? packet.candidate.name : '접근이 제한된 항목',
-          period: packet.candidate.period,
-          currency: packet.candidate.currency,
-          syntheticDependency: packet.syntheticDependency,
-          outputPolicy: policy,
-          document: full ? packet.document : null,
-          restrictions: full ? [] : ['CURRENT_INPUT_ACCESS_RESTRICTED'],
-          returnPosition: safeReturn(input, packet.candidate.period),
-        }
+        value = enterpriseReviewReportValue(
+          input.scope,
+          packet,
+          full ? 'full' : 'restricted',
+          safeReturn(input, packet.candidate.period),
+        )
       return {
         ...value,
         projectionHash: await this.dependencies.hasher.sha256Hex(canonicalJson(value)),
@@ -149,33 +192,10 @@ export class ExportPortfolioReview {
   }
   async csv(c: RequestContext, input: EnterpriseReviewReportRequest) {
     if (input.projection === 'permitted') throw new PlatformError('VALIDATION_FAILED')
-    const report = await this.read(c, input),
-      rows: string[][] = [
-        ['field', 'value'],
-        ['format', report.format],
-        ['version', String(report.version)],
-        ['runId', report.fixed.runId],
-        ['fingerprint', report.fixed.fingerprint],
-        ['fingerprintBasis', report.fixed.fingerprintBasis],
-        ['inputHash', report.fixed.inputHash],
-        ['resultHash', report.fixed.resultHash],
-        ['projectionHash', report.projectionHash],
-        ['engineVersion', report.fixed.engineVersion],
-        ['outputPolicy', report.outputPolicy.version],
-        ['projection', report.outputPolicy.projection],
-        ['dataMode', report.scope.dataMode],
-        ['syntheticDependency', String(report.syntheticDependency)],
-        ['name', report.name],
-        ['periodStart', report.period.start],
-        ['periodEnd', report.period.end],
-        ['currency', report.currency ?? ''],
-        ['returnPosition', JSON.stringify(report.returnPosition)],
-      ]
-    if (report.document) rows.push(['fixedDocument', JSON.stringify(report.document)])
-    else rows.push(['restriction', 'CURRENT_INPUT_ACCESS_RESTRICTED'])
+    const report = await this.read(c, input)
     return {
       report,
-      content: '\uFEFF' + rows.map((r) => r.map(reviewCsvCell).join(',')).join('\r\n') + '\r\n',
+      content: enterpriseReviewCsv(report),
     }
   }
   async print(c: RequestContext, input: EnterpriseReviewReportRequest) {

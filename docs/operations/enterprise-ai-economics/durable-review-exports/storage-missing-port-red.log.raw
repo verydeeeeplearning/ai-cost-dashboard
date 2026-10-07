@@ -1,0 +1,26 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/review-export-storage.test.ts [ test/integration/db/enterprise/review-export-storage.test.ts ]
+Error: Cannot find package '@/infrastructure/db/enterprise-review-export-unit-of-work' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/test/integration/db/enterprise/review-export-storage.test.ts
+ ❯ test/integration/db/enterprise/review-export-storage.test.ts:3:1
+      1| import { createHash, randomUUID } from 'node:crypto'
+      2| import { afterEach, describe, expect, it } from 'vitest'
+      3| import { DrizzleEnterpriseReviewExportUnitOfWork } from '@/infrastruct…
+       | ^
+      4| import { ExportPortfolioReview } from '@/application/enterprise/use-ca…
+      5| import type { StoredEnterpriseReviewExport } from '@/application/enter…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'ERR_MODULE_NOT_FOUND' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  07:11:08
+   Duration  197ms (worker 97%, environment 3%)
+

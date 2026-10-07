@@ -1,0 +1,142 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ × |db| test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > receipt·artifact를 같은 production tx로 저장하고 두 조회에서 정확한 원본 bytes를 복원한다 5280ms
+   → [
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "format",
+      "version",
+      "actorUserId",
+      "logicalCommandId",
+      "commandHash",
+      "fixed",
+      "engineRefs",
+      "projectionHash",
+      "contentHash",
+      "outputPolicy",
+      "artifactFormat",
+      "storageReference",
+      "returnPosition",
+      "syntheticDependency"
+    ],
+    "path": [],
+    "message": "Unrecognized keys: \"format\", \"version\", \"actorUserId\", \"logicalCommandId\", \"commandHash\", \"fixed\", \"engineRefs\", \"projectionHash\", \"contentHash\", \"outputPolicy\", \"artifactFormat\", \"storageReference\", \"returnPosition\", \"syntheticDependency\""
+  }
+]
+ × |db| test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > 원본 bytes 해시 위조·scope/ref 변조·readonly write·tx 실패는 receipt와 파일을 남기지 않는다 1612ms
+   → expected [Function] to throw error including '합성 감사 실패' but got '[\n  {\n    "code": "unrecognized_key…'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > receipt·artifact를 같은 production tx로 저장하고 두 조회에서 정확한 원본 bytes를 복원한다
+ZodError: [
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "format",
+      "version",
+      "actorUserId",
+      "logicalCommandId",
+      "commandHash",
+      "fixed",
+      "engineRefs",
+      "projectionHash",
+      "contentHash",
+      "outputPolicy",
+      "artifactFormat",
+      "storageReference",
+      "returnPosition",
+      "syntheticDependency"
+    ],
+    "path": [],
+    "message": "Unrecognized keys: \"format\", \"version\", \"actorUserId\", \"logicalCommandId\", \"commandHash\", \"fixed\", \"engineRefs\", \"projectionHash\", \"contentHash\", \"outputPolicy\", \"artifactFormat\", \"storageReference\", \"returnPosition\", \"syntheticDependency\""
+  }
+]
+ ❯ readInvestmentIdentity src/infrastructure/db/repositories/investment-repository-support.ts:68:29
+     66|   const row = rows.rows[0]
+     67|   return row
+     68|     ? businessServiceSchema.parse({
+       |                             ^
+     69|         ...scope,
+     70|         id: String(row.id),
+ ❯ DrizzleEnterpriseReviewReader.getFixed src/infrastructure/db/repositories/enterprise-review-reader.ts:187:28
+ ❯ DrizzleEnterpriseReviewExportRepository.verify src/infrastructure/db/repositories/enterprise-review-export-repository.ts:50:20
+ ❯ DrizzleEnterpriseReviewExportRepository.insert src/infrastructure/db/repositories/enterprise-review-export-repository.ts:63:36
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { _zod: { def: [ { code: 'unrecognized_keys', keys: [ 'format', 'version', 'actorUserId', 'logicalCommandId', 'commandHash', 'fixed', 'engineRefs', 'projectionHash', 'contentHash', 'outputPolicy', 'artifactFormat', 'storageReference', 'returnPosition', 'syntheticDependency' ], path: [], message: 'Unrecognized keys: "format", "version", "actorUserId", "logicalCommandId", "commandHash", "fixed", "engineRefs", "projectionHash", "contentHash", "outputPolicy", "artifactFormat", "storageReference", "returnPosition", "syntheticDependency"' } ], constr: 'Function<ZodError>', traits: { constructor: 'Function<Set>', has: 'Function<has>', add: 'Function<add>', delete: 'Function<delete>', clear: 'Function<clear>', entries: 'Function<entries>', forEach: 'Function<forEach>', size: 2, values: 'Function<values>', keys: 'Function<values>', union: 'Function<union>', intersection: 'Function<intersection>', difference: 'Function<difference>', symmetricDifference: 'Function<symmetricDifference>', isSubsetOf: 'Function<isSubsetOf>', isSupersetOf: 'Function<isSupersetOf>', isDisjointFrom: 'Function<isDisjointFrom>' }, message: '[
+  {
+    "code": "unrecognized_keys",
+    "keys": [
+      "format",
+      "version",
+      "actorUserId",
+      "logicalCommandId",
+      "commandHash",
+      "fixed",
+      "engineRefs",
+      "projectionHash",
+      "contentHash",
+      "outputPolicy",
+      "artifactFormat",
+      "storageReference",
+      "returnPosition",
+      "syntheticDependency"
+    ],
+    "path": [],
+    "message": "Unrecognized keys: \"format\", \"version\", \"actorUserId\", \"logicalCommandId\", \"commandHash\", \"fixed\", \"engineRefs\", \"projectionHash\", \"contentHash\", \"outputPolicy\", \"artifactFormat\", \"storageReference\", \"returnPosition\", \"syntheticDependency\""
+  }
+]' }, issues: [ { code: 'unrecognized_keys', keys: [ 'format', 'version', 'actorUserId', 'logicalCommandId', 'commandHash', 'fixed', 'engineRefs', 'projectionHash', 'contentHash', 'outputPolicy', 'artifactFormat', 'storageReference', 'returnPosition', 'syntheticDependency' ], path: [], message: 'Unrecognized keys: "format", "version", "actorUserId", "logicalCommandId", "commandHash", "fixed", "engineRefs", "projectionHash", "contentHash", "outputPolicy", "artifactFormat", "storageReference", "returnPosition", "syntheticDependency"' } ], format: 'Function<anonymous>', flatten: 'Function<anonymous>', addIssue: 'Function<anonymous>', addIssues: 'Function<anonymous>', isEmpty: false }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |db| test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > 원본 bytes 해시 위조·scope/ref 변조·readonly write·tx 실패는 receipt와 파일을 남기지 않는다
+AssertionError: expected [Function] to throw error including '합성 감사 실패' but got '[\n  {\n    "code": "unrecognized_key…'
+
+- Expected
++ Received
+
+- 합성 감사 실패
++ [
++   {
++     "code": "unrecognized_keys",
++     "keys": [
++       "format",
++       "version",
++       "actorUserId",
++       "logicalCommandId",
++       "commandHash",
++       "fixed",
++       "engineRefs",
++       "projectionHash",
++       "contentHash",
++       "outputPolicy",
++       "artifactFormat",
++       "storageReference",
++       "returnPosition",
++       "syntheticDependency"
++     ],
++     "path": [],
++     "message": "Unrecognized keys: \"format\", \"version\", \"actorUserId\", \"logicalCommandId\", \"commandHash\", \"fixed\", \"engineRefs\", \"projectionHash\", \"contentHash\", \"outputPolicy\", \"artifactFormat\", \"storageReference\", \"returnPosition\", \"syntheticDependency\""
++   }
++ ]
+
+ ❯ test/integration/db/enterprise/review-export-storage.test.ts:95:6
+     93|         throw new Error('합성 감사 실패')
+     94|       }),
+     95|     ).rejects.toThrow('합성 감사 실패')
+       |      ^
+     96|     expect(
+     97|       await uow.readSnapshot((tx) => tx.reviewExports.getById(f.scope,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  07:17:26
+   Duration  11.15s (tests 63%, transform 27%, import 10%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/review-export-verification/storage-green-results.json

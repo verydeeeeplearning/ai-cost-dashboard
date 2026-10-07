@@ -1,0 +1,89 @@
+{
+  "receipt": {
+    "format": "ai-cost-dashboard/enterprise-review-export",
+    "version": 1,
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "id": "f5c90213-b54b-4eab-97ba-bee8cc1fd802",
+    "actorUserId": "00000000-0000-4000-8000-000000000101",
+    "logicalCommandId": "abb7b34e-e7ae-460c-909f-f553f6926f0c",
+    "commandHash": "ca30cf69607ca8bc962f9701458f16818fed007cb89874f9bec1288e545f5142",
+    "fixed": {
+      "kind": "portfolio",
+      "runId": "f398080e-0561-4261-8405-1c7e298c0585",
+      "revisionId": "a726c410-3c7f-4146-971f-92eca9ede68f",
+      "format": "ai-cost-dashboard/portfolio-evaluation",
+      "version": 1,
+      "engineVersion": "enterprise-portfolio-1.0.0",
+      "inputHash": "3538804d3d555208f43988c5d5eabe6bc4fc5fa899bbdb894b87d95d9ac4bdfc",
+      "resultHash": "811209aa801ebaedb997d42bced7124c8fa91fa5afc3ced62b0ca3cf3de1f06b",
+      "fingerprint": "829998cbeb97d7f3288f52acfa9b1aaa0b764180961fbc2d3b99c8e5ff2dc8a2",
+      "fingerprintBasis": "document_fingerprint"
+    },
+    "engineRefs": [
+      {
+        "kind": "portfolio",
+        "runId": "f398080e-0561-4261-8405-1c7e298c0585",
+        "revisionId": "a726c410-3c7f-4146-971f-92eca9ede68f",
+        "format": "ai-cost-dashboard/portfolio-evaluation",
+        "version": 1,
+        "engineVersion": "enterprise-portfolio-1.0.0",
+        "inputHash": "3538804d3d555208f43988c5d5eabe6bc4fc5fa899bbdb894b87d95d9ac4bdfc",
+        "resultHash": "811209aa801ebaedb997d42bced7124c8fa91fa5afc3ced62b0ca3cf3de1f06b",
+        "fingerprint": "829998cbeb97d7f3288f52acfa9b1aaa0b764180961fbc2d3b99c8e5ff2dc8a2",
+        "fingerprintBasis": "document_fingerprint"
+      },
+      {
+        "kind": "decision",
+        "runId": "0a3dea4e-4576-8095-828e-9e1c25e9f23e",
+        "revisionId": "fae26d37-7858-815f-892b-41bb7bc3301e",
+        "format": "ai-cost-dashboard/decision-evaluation",
+        "version": 1,
+        "engineVersion": "enterprise-decision-1.0.0",
+        "inputHash": "ef89a80df0738602bd8dd8b7803d1db0c0111e083412ca71f89f13f344949666",
+        "resultHash": "7d9820a2c74ddeb95b959196e01500aa210c0711ec6a655c173befb409c4509d",
+        "fingerprint": "4a308db64c9f7532fd90ae1fe097b731a7c15f07f06afd9108316201a8dc03bc",
+        "fingerprintBasis": "document_fingerprint"
+      }
+    ],
+    "projectionHash": "36d27968d48d40ed487d9b71311bd90798627abe80f08df3ee4aab43c9d91bce",
+    "contentHash": "8ab263f6a4e7006852ec59d49170384663a761767b6b10a0e35be37b0b484971",
+    "outputPolicy": {
+      "version": "enterprise-review-output/1",
+      "projection": "full",
+      "maskedFields": []
+    },
+    "artifactFormat": "pdf",
+    "storageReference": "enterprise-review-export/f5c90213-b54b-4eab-97ba-bee8cc1fd802",
+    "returnPosition": {
+      "scope": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo"
+      },
+      "path": "/enterprise/synthetic-server/screens/reviews",
+      "filter": {
+        "period": null,
+        "targetKind": null,
+        "status": null,
+        "search": "",
+        "limit": 20,
+        "sort": "created_desc_id_asc"
+      },
+      "period": {
+        "start": "2026-10-01T00:00:00Z",
+        "end": "2027-10-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "selection": {
+        "kind": "portfolio",
+        "runId": "f398080e-0561-4261-8405-1c7e298c0585"
+      }
+    },
+    "syntheticDependency": true,
+    "createdAt": "2026-10-07T00:00:00.000Z"
+  },
+  "proof": "actual Chromium → production UoW stored bytes → renderer absent HTTP download",
+  "data": "synthetic demo",
+  "bytes": 83640,
+  "sha256": "8ab263f6a4e7006852ec59d49170384663a761767b6b10a0e35be37b0b484971"
+}

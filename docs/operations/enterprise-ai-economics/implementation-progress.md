@@ -255,3 +255,10 @@ strict저장repository의getCurrentDecision을읽기Pick/same-tx binding에추�
 ## 현재 범위 55/180 재판정 · 2026-10-07T22:07:22.147889+00:00
 
 공통 영속 출력 포트 bf010bd 타입/소유 lint PASS. 실제 native 결과와 원문 oracle를 직접 대조하여 50 local PASS/130 PARTIAL_PASS로 기록했다. 모든180 원본ID/순서/oracle·실제 증거경로,55 원본ID/선행/완료의존성 보존을 검사했다. P01 서버의 Git committed raw PDF/PNG/JSON8개 SHA256/size 대사 PASS. 이는 새 전체회귀나 전체납품 완료가 아니다. app88.0286/infra79.8864 coverage gate RED 유지, 부모 배정 두 owning test worker의 후속commit을 기다리며 자동 원천 bridge·영속 출력·브라우저 동일고정값 대사를 계속한다. [행별 현재 판정](acceptance-current-review/README.md)을 따른다.
+
+
+## 2026-10-07 22:45 UTC 고정 출력 원본 영속 저장·암호화 복원
+
+정식0037/139tables·receipt/artifact·별도production UoW·명시POST/receipt GET/원본download GET·3Next·현재권리·등록감사·멱등·strict backup을 연결했다. actual PGlite/HTTP/Chromium 신규13+기존29=42시험 PASS(22:33:16UTC 시작117.06초), 실제PDF1시험 재확인과83640byte 원본/SHA8ab263f...를 보존했다. 네 고정형식의 암호화restore 및 자기일치 미등록필드/projection/CSV 손상3반례도PASS다. 전체type/소유lint0warning/arch1526·7695/dbcheck139/static 현재95fe·보관a57/productionbuild(22:37:27~22:38:46UTC) PASS. 원본tsconfig bytes를 보존했고 native 증거만 좁은 raw attribute/hash로 대사한다. [정확 API·42시험·actual PDF·남은범위](durable-review-exports/README.md)를 따른다. UI의 새 endpoint/원본binary 전달·로컬공유취소·PG두연결출력·최신whole coverage 및180최종은UNRUN이다.
+
+부모가 전달한 evidence-gap c5e61c3→bee0cba를통합했다. 신규55/own180시험과과거전체분모대비application30/infrastructure18분기증가는owner증거이며현재전체gate통과가아니다. observations owning후속을기다린다. 22:40환경알림뒤실제Git/파일조회exit0·기존static완료exit0·미커밋보존을확인했고명령을중복실행하지않았다. 사용자Desktopdirty·고객/운영/push/merge/배포보류를유지한다.

@@ -19,6 +19,6 @@ PDF helper의 response.text()는 arrayBuffer의 원본 bytes 전달로 바꿔야
 
 ## 영속 내보내기 계약
 
-`src/application/enterprise/ports/enterprise-review-export.ts`와 `reviews-common-integration/durable-export-contract.md`는 별도 ExportUoW·receipt/artifact·hash·권리·논리 명령 계약이다. 현재 command/factory/repository/0037 구현 완료를 뜻하지 않는다. 기존 read-only ReviewUoW는 확대하지 않는다. 통합 담당은 번호 SQL·journal·snapshot·schema index·strict backup·adapter/UoW·감사/config/composition/Next를 소유한다. 기존 인증·권리로 보호한 로컬 mock 공유 참조만 허용하며 실제 token/grant/외부 발송은 이번 승인 범위 밖이다.
+`src/application/enterprise/ports/enterprise-review-export.ts`와 `durable-review-exports/api-contract.md`는 별도 ExportUoW·receipt/artifact·hash·권리·논리 명령 계약이다. 통합 담당이 command/factory/repository/0037/strict backup/3Next를 연결해 로컬42시험과 actual production build를 검증했다. 기존 read-only ReviewUoW는 확대하지 않는다. 새 저장 endpoint의 화면 연결·로컬 공유 취소는 후속이다. 기존 인증·권리로 보호한 로컬 mock 참조만 허용하며 실제 token/grant/외부 발송은 이번 승인 범위 밖이다.
 
 55개 작업과 180개 기준은 실제 공개 자료/합성 자료/로컬 DB/브라우저/실고객 경계를 나눠 기록한다. CUSTOMER-01~05 보류를 mock 기능 미구현의 사유로 사용하지 않는다.

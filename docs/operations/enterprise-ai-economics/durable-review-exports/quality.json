@@ -1,0 +1,123 @@
+{
+  "updatedUtc": "2026-10-07T22:45:44.312590+00:00",
+  "baseline": "bee0cba391576c8671376ec5710be1d863c55a29",
+  "scope": "synthetic demo; actual local PGlite/production UoW/HTTP/Chromium; customer deferred",
+  "tests": {
+    "files": 4,
+    "passed": 42,
+    "failed": 0,
+    "startUtc": "2026-10-07T22:33:16.255000+00:00",
+    "commands": [
+      "pnpm exec vitest run test/integration/db/enterprise/review-export-storage.test.ts test/integration/http/enterprise/review-exports-api.test.ts test/integration/http/enterprise/enterprise-reviews-api.test.ts test/integration/http/enterprise/enterprise-review-common.test.ts --reporter=default --reporter=json --outputFile=.data/review-export-verification/green2-results.json"
+    ],
+    "native": "test-results.json.raw"
+  },
+  "checks": [
+    {
+      "command": "pnpm typecheck",
+      "exit": 0,
+      "proof": "typecheck.log"
+    },
+    {
+      "command": "pnpm exec eslint src/application/enterprise/use-cases/export-portfolio-review.ts src/infrastructure/db/backup.ts src/infrastructure/db/schema/index.ts src/infrastructure/http/routes/enterprise-composition.ts src/app/api/organizations/[organizationId]/enterprise/review-exports/[exportId]/download/route.ts src/app/api/organizations/[organizationId]/enterprise/review-exports/[exportId]/route.ts src/app/api/organizations/[organizationId]/enterprise/review-exports/route.ts src/application/enterprise/use-cases/enterprise-review-exports.ts src/infrastructure/db/enterprise-review-export-unit-of-work.ts src/infrastructure/db/repositories/enterprise-review-export-repository.ts src/infrastructure/db/schema/enterprise-review-exports.ts src/infrastructure/http/routes/enterprise-review-exports-api.ts src/infrastructure/persistence/enterprise-review-export-schema.ts test/integration/db/enterprise/review-export-storage.test.ts test/integration/http/enterprise/review-exports-api.test.ts --max-warnings 0",
+      "exit": 0,
+      "proof": "scoped-lint.log"
+    },
+    {
+      "command": "pnpm lint:arch",
+      "exit": 0,
+      "proof": "arch.log"
+    },
+    {
+      "command": "pnpm db:check",
+      "exit": 0,
+      "proof": "db-check.log"
+    },
+    {
+      "command": "pnpm check:static",
+      "exit": 0,
+      "proof": "static.log"
+    }
+  ],
+  "build": {
+    "endUtc": "2026-10-07T22:38:46.3758679Z",
+    "startUtc": "2026-10-07T22:37:27.6690144Z",
+    "exit": 0,
+    "tsconfigBackup": "C:\\Users\\aquap\\AppData\\Local\\Temp\\enterprise-review-export-tsconfig-before-build.json",
+    "command": "NEXT_DIST_DIR=.next/review-export-durable pnpm build"
+  },
+  "artifactRerun": {
+    "passed": 1,
+    "selectionSkipped": 6,
+    "native": "artifact-test-results.json.raw"
+  },
+  "remaining": [
+    "local authenticated share identity/revocation",
+    "11 screens/P01 browser new POST/receipt/original binary transport",
+    "native PostgreSQL independent connections export race",
+    "latest whole coverage and whole 180 acceptance"
+  ],
+  "tsconfigRestore": "exact pre-build bytes; semantic delta limited to own two generated includes",
+  "sourceFiles": [
+    {
+      "path": "src/application/enterprise/use-cases/export-portfolio-review.ts",
+      "sha256Raw": "394191461dc727e175e4eb212814d1e6b31eed64b5de7230cf69bd9f56293d69"
+    },
+    {
+      "path": "src/infrastructure/db/backup.ts",
+      "sha256Raw": "9bffb8974936c28c12f98e8a37e64cfb4bc4c0ade09b4ca095e532f0da0d8978"
+    },
+    {
+      "path": "src/infrastructure/db/schema/index.ts",
+      "sha256Raw": "c3248ca62707ee1a4a1516bf3dfb59027cdcaabeb559347b76e0fd67e0da98a3"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-composition.ts",
+      "sha256Raw": "9855d24f099f9d6300db51d44c06b72fa52f748bb109961c027ec90121ccae74"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/review-exports/[exportId]/download/route.ts",
+      "sha256Raw": "5b4acb24df7fe7f341dc815ce0471df0390d2092cc0e40e2a187ab1a83a41935"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/review-exports/[exportId]/route.ts",
+      "sha256Raw": "da5eef4e42067c32687eb973e6fa3a890274c9c37ce8ab8f945c05764a981e9a"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/review-exports/route.ts",
+      "sha256Raw": "5b7ff1d27f990196a03b1675272022c30a226ad301c3b825b71bf5d5c657209e"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/enterprise-review-exports.ts",
+      "sha256Raw": "1475b23444eb01d04d7cb6f20188ebfb3e92b2e4eaadd50d1592649825a69789"
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-review-export-unit-of-work.ts",
+      "sha256Raw": "8472ee2d5bdc26e5c92c572828158df16403456705a39eb5da8703bbbdebb52c"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-review-export-repository.ts",
+      "sha256Raw": "59ef3b714ce08aeb2d7e0a58c00c82f4c6c584e48a288548d807aa8484389a1c"
+    },
+    {
+      "path": "src/infrastructure/db/schema/enterprise-review-exports.ts",
+      "sha256Raw": "54c743bb81e29dc242d41752d0c1fb3abfc9fd11de3d518572292810a956471e"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-review-exports-api.ts",
+      "sha256Raw": "44bb813dee2fdaa70f223340f73015679895ca4bd34cb092e8217e8c52245c09"
+    },
+    {
+      "path": "src/infrastructure/persistence/enterprise-review-export-schema.ts",
+      "sha256Raw": "2e6d062de589749d55717637af68dd2eecd3d5f25f688387ccb32ecb204763cc"
+    },
+    {
+      "path": "test/integration/db/enterprise/review-export-storage.test.ts",
+      "sha256Raw": "44fe71861da5857acca8deed9a75d8a024126901b01465fb477c2e2178c0b46b"
+    },
+    {
+      "path": "test/integration/http/enterprise/review-exports-api.test.ts",
+      "sha256Raw": "bff0d0723a6de6fcd9c50204f0f442953accb93e3c84c863924068b52d724992"
+    }
+  ]
+}

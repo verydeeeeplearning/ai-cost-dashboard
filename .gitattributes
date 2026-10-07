@@ -10,3 +10,8 @@ docs/operations/enterprise-ai-economics/ui-worker-server-final/evidence/architec
 docs/operations/enterprise-ai-economics/ui-worker-server-final/evidence/owning-unit-final.log whitespace=-blank-at-eof
 docs/operations/enterprise-ai-economics/ui-worker-server-final/evidence/owning-unit.log whitespace=-blank-at-eof
 docs/operations/enterprise-ai-economics/ui-worker-server-final/evidence/typecheck.log whitespace=-blank-at-eof
+# 영속 출력 native 명령·시험·파일의 원본 bytes는 manifest로 검증한다.
+docs/operations/enterprise-ai-economics/durable-review-exports/*.log -text whitespace=-trailing-space,-space-before-tab,cr-at-eol
+docs/operations/enterprise-ai-economics/durable-review-exports/*.raw -text whitespace=-trailing-space,-space-before-tab,cr-at-eol
+docs/operations/enterprise-ai-economics/durable-review-exports/build-command.json -text whitespace=cr-at-eol
+docs/operations/enterprise-ai-economics/durable-review-exports/artifacts/* -text

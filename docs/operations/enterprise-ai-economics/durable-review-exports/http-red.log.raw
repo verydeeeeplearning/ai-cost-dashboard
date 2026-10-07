@@ -1,0 +1,142 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |db| test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > receipt·artifact를 같은 production tx로 저장하고 두 조회에서 정확한 원본 bytes를 복원한다 6644ms
+ × |db| test/integration/http/enterprise/review-exports-api.test.ts > 영속 고정 출력 HTTP·감사·멱등과 현재 권리 > CSV를 원자 저장하고 같은 key/다른key의 같은 logical command는 한 파일과 감사만 남긴다 6747ms
+   → {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-1"}: expected 500 to be 201 // Object.is equality
+ ✓ |db| test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > 원본 bytes 해시 위조·scope/ref 변조·readonly write·tx 실패는 receipt와 파일을 남기지 않는다 2319ms
+ × |db| test/integration/http/enterprise/review-exports-api.test.ts > 영속 고정 출력 HTTP·감사·멱등과 현재 권리 > 현재 권리 회수 뒤 기존 receipt·bytes는 불변이나 GET/download와 성공 replay는403이다 2527ms
+   → expected 500 to be 201 // Object.is equality
+ × |db| test/integration/http/enterprise/review-exports-api.test.ts > 영속 고정 출력 HTTP·감사·멱등과 현재 권리 > restricted는 금액 원문 없이 저장하며 writer를 꺼도 기존 고정 reader/download는 유지한다 2282ms
+   → {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-1"}: expected 500 to be 201 // Object.is equality
+ × |db| test/integration/http/enterprise/review-exports-api.test.ts > 영속 고정 출력 HTTP·감사·멱등과 현재 권리 > 실제 Chromium PDF를 한 번 저장한 뒤 renderer 없이 동일 bytes/hash로 재방문 다운로드한다 4071ms
+   → {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-1"}: expected 500 to be 201 // Object.is equality
+ ✓ |db| test/integration/http/enterprise/review-exports-api.test.ts > 영속 고정 출력 HTTP·감사·멱등과 현재 권리 > 렌더링 뒤 권리 회수와 size 초과·abort는 receipt/artifact/완료 감사0을 유지한다 2270ms
+ × |db| test/integration/http/enterprise/review-exports-api.test.ts > 영속 고정 출력 HTTP·감사·멱등과 현재 권리 > 실제 tx.audit 실패500은 receipt·artifact·성공 멱등을 rollback하며 같은key 재시도가 성공한다 2540ms
+   → expected 500 to be 201 // Object.is equality
+ × |db| test/integration/http/enterprise/review-exports-api.test.ts > 영속 고정 출력 HTTP·감사·멱등과 현재 권리 > 다른org/mode와 중복·미등록 query·추가 body·잘못된 fingerprint·복귀 path를 거부한다 1751ms
+   → expected 400 to be 404 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/review-exports-api.test.ts > 영속 고정 출력 HTTP·감사·멱등과 현재 권리 > CSV를 원자 저장하고 같은 key/다른key의 같은 logical command는 한 파일과 감사만 남긴다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-1"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/review-exports-api.test.ts:99:54
+     97|       key = randomUUID(),
+     98|       first = await create(routes, command, key)
+     99|     expect(first.status, JSON.stringify(first.body)).toBe(201)
+       |                                                      ^
+    100|     const r = first.body as EnterpriseReviewExportReceipt
+    101|     expect(await counts()).toEqual({ receipts: 1, artifacts: 1, audits…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/review-exports-api.test.ts > 영속 고정 출력 HTTP·감사·멱등과 현재 권리 > 현재 권리 회수 뒤 기존 receipt·bytes는 불변이나 GET/download와 성공 replay는403이다
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/review-exports-api.test.ts:133:26
+    131|       first = await create(routes, command, key),
+    132|       r = first.body as EnterpriseReviewExportReceipt
+    133|     expect(first.status).toBe(201)
+       |                          ^
+    134|     const saved = await f.database.client.query(
+    135|       'select r.payload,r.payload_hash,a.artifact_base64 from enterpri…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/review-exports-api.test.ts > 영속 고정 출력 HTTP·감사·멱등과 현재 권리 > restricted는 금액 원문 없이 저장하며 writer를 꺼도 기존 고정 reader/download는 유지한다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-1"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/review-exports-api.test.ts:155:52
+    153|     const made = await create(routes, body({ projection: 'restricted' …
+    154|       r = made.body as EnterpriseReviewExportReceipt
+    155|     expect(made.status, JSON.stringify(made.body)).toBe(201)
+       |                                                    ^
+    156|     const readOnly = createEnterpriseReviewExportRoutes({ ...deps, exp…
+    157|     expect((await create(readOnly, body())).status).toBe(422)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/review-exports-api.test.ts > 영속 고정 출력 HTTP·감사·멱등과 현재 권리 > 실제 Chromium PDF를 한 번 저장한 뒤 renderer 없이 동일 bytes/hash로 재방문 다운로드한다
+AssertionError: {"code":"INTEGRITY_VIOLATION","message":"변경 내용을 저장하지 못했다. 문제가 계속되면, 관리자에게 요청 ID를 전달한다.","retryable":false,"requestId":"project-http-1"}: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/review-exports-api.test.ts:169:52
+    167|       made = await create(routes, command),
+    168|       r = made.body as EnterpriseReviewExportReceipt
+    169|     expect(made.status, JSON.stringify(made.body)).toBe(201)
+       |                                                    ^
+    170|     const after = createEnterpriseReviewExportRoutes({
+    171|       ...deps,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/review-exports-api.test.ts > 영속 고정 출력 HTTP·감사·멱등과 현재 권리 > 실제 tx.audit 실패500은 receipt·artifact·성공 멱등을 rollback하며 같은key 재시도가 성공한다
+AssertionError: expected 500 to be 201 // Object.is equality
+
+- Expected
++ Received
+
+- 201
++ 500
+
+ ❯ test/integration/http/enterprise/review-exports-api.test.ts:263:57
+    261|     expect((await create(fail, command, key)).status).toBe(500)
+    262|     expect(await counts()).toEqual({ receipts: 0, artifacts: 0, audits…
+    263|     expect((await create(routes, command, key)).status).toBe(201)
+       |                                                         ^
+    264|   })
+    265|   it('다른org/mode와 중복·미등록 query·추가 body·잘못된 fingerprint·복귀 path를 거부한다',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/review-exports-api.test.ts > 영속 고정 출력 HTTP·감사·멱등과 현재 권리 > 다른org/mode와 중복·미등록 query·추가 body·잘못된 fingerprint·복귀 path를 거부한다
+AssertionError: expected 400 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 400
+
+ ❯ test/integration/http/enterprise/review-exports-api.test.ts:276:31
+    274|     ] as const) {
+    275|       const response = await download(routes, r.id, org, query)
+    276|       expect(response.status).toBe(status)
+       |                               ^
+    277|       expect(await response.text()).not.toContain(REVIEW_PRIVATE_AMOUN…
+    278|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  6 failed | 3 passed (9)
+   Start at  07:23:04
+   Duration  26.63s (tests 78%, transform 13%, import 9%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/review-export-verification/api-results.json

@@ -5,6 +5,9 @@ import { HmacEnterpriseReviewCursor } from '@/infrastructure/enterprise/enterpri
 import { ChromiumEnterpriseReviewPdfRenderer } from '@/infrastructure/enterprise/enterprise-review-pdf'
 import { createEnterpriseReviewRoutes } from './enterprise-reviews-api'
 import { createEnterpriseReviewPdfRoutes } from './enterprise-review-pdf-api'
+import { createEnterpriseReviewExportRoutes } from './enterprise-review-exports-api'
+import type { EnterpriseReviewExportUnitOfWork } from '@/application/enterprise/ports/enterprise-review-export'
+import { DrizzleEnterpriseReviewExportUnitOfWork } from '@/infrastructure/db/enterprise-review-export-unit-of-work'
 import 'server-only'
 import { createWorkloadMappingRoutes } from './enterprise-workload-mapping-api'
 import { recordWorkloadMappingAudit } from '@/application/enterprise/use-cases/workload-mappings'
@@ -298,5 +301,34 @@ export function enterpriseReviewRoute(
     }
     reviewRoutes ??= createEnterpriseReviewRoutes(enterpriseReviewDependencies())
     return reviewRoutes[id](request, context)
+  }
+}
+
+export function enterpriseReviewExportDependencies() {
+  const common = enterpriseReviewDependencies()
+  const database = getDatabase(getServerContainer().config)
+  const unavailable = async (): Promise<never> => {
+    throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+  }
+  const unitOfWork: EnterpriseReviewExportUnitOfWork = database.ok
+    ? new DrizzleEnterpriseReviewExportUnitOfWork(database.db)
+    : { run: unavailable, readSnapshot: unavailable, writeSnapshot: unavailable }
+  return {
+    ...common,
+    unitOfWork,
+    exportWriterEnabled: process.env.ENTERPRISE_REVIEW_EXPORT_WRITES_ENABLED === 'true',
+    artifactHasher: { sha256Bytes: common.hasher.sha256HexOfBytes.bind(common.hasher) },
+    idempotency: database.ok
+      ? { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher: common.hasher }
+      : undefined,
+  }
+}
+let reviewExportRoutes: ReturnType<typeof createEnterpriseReviewExportRoutes> | null = null
+export function enterpriseReviewExportRoute(
+  id: keyof ReturnType<typeof createEnterpriseReviewExportRoutes>,
+): RouteHandler {
+  return (request, context) => {
+    reviewExportRoutes ??= createEnterpriseReviewExportRoutes(enterpriseReviewExportDependencies())
+    return reviewExportRoutes[id](request, context)
   }
 }

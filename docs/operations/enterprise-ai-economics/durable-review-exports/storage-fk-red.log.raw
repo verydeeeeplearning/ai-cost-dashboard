@@ -1,0 +1,60 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ × |db| test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > receipt·artifact를 같은 production tx로 저장하고 두 조회에서 정확한 원본 bytes를 복원한다 3366ms
+   → Failed query: 
+ALTER TABLE "enterprise_review_export_receipts" ADD CONSTRAINT "fk_review_export_economic" FOREIGN KEY ("organization_id","data_mode","economic_revision_id") REFERENCES "public"."observation_revisions"("organization_id","data_mode","id") ON DELETE restrict ON UPDATE no action;
+
+
+params: 
+ × |db| test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > 원본 bytes 해시 위조·scope/ref 변조·readonly write·tx 실패는 receipt와 파일을 남기지 않는다 1ms
+   → Failed query: 
+ALTER TABLE "enterprise_review_export_receipts" ADD CONSTRAINT "fk_review_export_economic" FOREIGN KEY ("organization_id","data_mode","economic_revision_id") REFERENCES "public"."observation_revisions"("organization_id","data_mode","id") ON DELETE restrict ON UPDATE no action;
+
+
+params: 
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > receipt·artifact를 같은 production tx로 저장하고 두 조회에서 정확한 원본 bytes를 복원한다
+ FAIL  |db| test/integration/db/enterprise/review-export-storage.test.ts > 정식 영속 출력 저장과 원본 bytes 불변 > 원본 bytes 해시 위조·scope/ref 변조·readonly write·tx 실패는 receipt와 파일을 남기지 않는다
+Error: Failed query: 
+ALTER TABLE "enterprise_review_export_receipts" ADD CONSTRAINT "fk_review_export_economic" FOREIGN KEY ("organization_id","data_mode","economic_revision_id") REFERENCES "public"."observation_revisions"("organization_id","data_mode","id") ON DELETE restrict ON UPDATE no action;
+
+
+params: 
+ ❯ PglitePreparedQuery.queryWithCache node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/session.ts:73:11
+ ❯ node_modules/.pnpm/drizzle-orm@0.45.3_@electri_fdc20887411c2fe976489391090b9dcc/node_modules/src/pg-core/dialect.ts:102:7
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/src/base.ts:514:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { query: '
+ALTER TABLE "enterprise_review_export_receipts" ADD CONSTRAINT "fk_review_export_economic" FOREIGN KEY ("organization_id","data_mode","economic_revision_id") REFERENCES "public"."observation_revisions"("organization_id","data_mode","id") ON DELETE restrict ON UPDATE no action;
+
+', params: [] }
+Caused by: error: there is no unique constraint matching given keys for referenced table "observation_revisions"
+ ❯ pe.Ue node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:17959
+ ❯ pe.tt node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:15347
+ ❯ pe.parse node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/chunk-2BOC2OMW.js:1:14021
+ ❯ N.qe node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1762
+ ❯ node_modules/.pnpm/@electric-sql+pglite@0.5.8/node_modules/@electric-sql/pglite/dist/index.js:5:1155
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5922000
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2616044
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2648530
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:2649134
+ ❯ null.<anonymous> wasm:/wasm/0267bb86:1:5569870
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 167, severity: 'ERROR', code: '42830', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'tablecmds.c', routine: 'transformFkeyCheckAttrs', query: '
+ALTER TABLE "enterprise_review_export_receipts" ADD CONSTRAINT "fk_review_export_economic" FOREIGN KEY ("organization_id","data_mode","economic_revision_id") REFERENCES "public"."observation_revisions"("organization_id","data_mode","id") ON DELETE restrict ON UPDATE no action;
+
+', params: [], queryOptions: { rowMode: 'object', parsers: { '1082': 'Function<1082>', '1114': 'Function<1114>', '1115': 'Function<1115>', '1182': 'Function<1182>', '1184': 'Function<1184>', '1185': 'Function<1185>', '1186': 'Function<1186>', '1187': 'Function<1187>', '1231': 'Function<1231>' } } }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  07:16:01
+   Duration  8.41s (transform 44%, tests 41%, import 15%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/review-export-verification/storage-results.json
