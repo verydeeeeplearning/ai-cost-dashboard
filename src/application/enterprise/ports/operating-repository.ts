@@ -12,6 +12,8 @@ export interface OperatingExecutionProof {
   readonly roleId: string
   readonly minutes: string
   readonly laborDatasetRevisionId: string
+  readonly sourceLaborDatasetRevisionId: string
+  readonly sourceAvailableMinutes: string
   readonly datumBasis: 'observed'
   readonly syntheticDependency: false
   readonly dataReferences: readonly EnterpriseDataReference[]
@@ -38,7 +40,10 @@ export interface OperatingRepository {
     id: string,
     limit: number,
   ): Promise<readonly OperatingRecord[]>
-  validateSources(record: OperatingRecord): Promise<readonly EnterpriseDataReference[]>
+  validateSources(
+    record: OperatingRecord,
+    purpose?: 'read' | 'process',
+  ): Promise<readonly EnterpriseDataReference[]>
   saveRevision(
     scope: EnterpriseScope,
     input: {

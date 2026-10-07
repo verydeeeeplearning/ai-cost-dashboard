@@ -123,7 +123,42 @@ export class DrizzleEnterpriseOperatingRepository implements OperatingRepository
     const rows = await this.database.execute(
       sql`select * from enterprise_operating_revisions where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and id=${id}`,
     )
-    return rows.rows[0] ? this.revision(rows.rows[0]) : null
+    if (!rows.rows[0]) return null
+    const record = this.revision(rows.rows[0])
+    if (record.kind === 'redeployment_plan') {
+      const saved = await this.database.execute(
+        sql`select e.* from enterprise_redeployment_events e join enterprise_operating_revisions r on r.id=e.plan_revision_id where e.organization_id=${scope.organizationId} and e.data_mode=${scope.dataMode} and e.plan_id=${record.entityId} and r.revision_no<=${record.revisionNo}`,
+      )
+      if (saved.rows.length !== record.plan.events.length)
+        throw new PlatformError('INTEGRITY_VIOLATION')
+      for (const event of record.plan.events) {
+        const binding = record.eventBindings.find((b) => b.eventId === event.id)!,
+          row = saved.rows.find((row) => row.id === event.id)
+        if (
+          !row ||
+          row.capacity_source_id !== event.capacitySourceId ||
+          row.role_id !== event.roleId ||
+          row.target_service_id !== event.targetServiceId ||
+          row.target_service_revision_id !== binding.targetServiceRevisionId ||
+          !Decimal.parse(String(row.minutes)).equals(Decimal.parse(event.minutes)) ||
+          row.stage !== event.stage ||
+          row.previous_event_id !== event.previousEventId ||
+          row.claim_basis !== binding.claimBasis ||
+          row.calculation_run_id !==
+            (binding.execution?.kind === 'calculation_run'
+              ? binding.execution.calculationRunId
+              : null) ||
+          row.operational_execution_revision_id !==
+            (binding.execution?.kind === 'operational_execution'
+              ? binding.execution.revisionId
+              : null) ||
+          row.labor_dataset_revision_id !== binding.laborDatasetRevisionId ||
+          !equal(row.payload, { event, binding })
+        )
+          throw new PlatformError('INTEGRITY_VIOLATION')
+      }
+    }
+    return record
   }
   async list(scope: EnterpriseScope, serviceId: string, limit: number) {
     this.limit(limit)
@@ -147,6 +182,7 @@ export class DrizzleEnterpriseOperatingRepository implements OperatingRepository
     scope: EnterpriseScope,
     refs: readonly EnterpriseEvidenceRef[],
     target: string,
+    purpose: 'read' | 'process',
   ) {
     const references: EnterpriseDataReference[] = []
     for (const ref of refs) {
@@ -166,7 +202,11 @@ export class DrizzleEnterpriseOperatingRepository implements OperatingRepository
       await this.source().evidence.requireCurrentRights(
         context,
         b.source.id,
-        this.writable ? ['read', 'store', 'process'] : ['read'],
+        purpose === 'process'
+          ? this.writable
+            ? ['read', 'store', 'process']
+            : ['read', 'process']
+          : ['read'],
         this.now(),
       )
       references.push(
@@ -193,6 +233,7 @@ export class DrizzleEnterpriseOperatingRepository implements OperatingRepository
     id: string,
     serviceId: string,
     period: OperatingModelRecord['model']['period'],
+    purpose: 'read' | 'process',
   ) {
     const value = await this.source().measurements.getDatasetRevision(scope, id)
     if (
@@ -213,12 +254,19 @@ export class DrizzleEnterpriseOperatingRepository implements OperatingRepository
     await this.source().evidence.requireCurrentRights(
       { scope: 'organization', ...scope },
       batch.sourceRevisionId,
-      this.writable ? ['read', 'store', 'process'] : ['read'],
+      purpose === 'process'
+        ? this.writable
+          ? ['read', 'store', 'process']
+          : ['read', 'process']
+        : ['read'],
       this.now(),
     )
     return value
   }
-  async validateSources(input: OperatingRecord): Promise<readonly EnterpriseDataReference[]> {
+  async validateSources(
+    input: OperatingRecord,
+    purpose: 'read' | 'process' = this.writable ? 'process' : 'read',
+  ): Promise<readonly EnterpriseDataReference[]> {
     const r = operatingRecordSchema.parse(input),
       s = this.source(),
       service = await s.services.getRevision(r, r.serviceRevisionId)
@@ -235,10 +283,10 @@ export class DrizzleEnterpriseOperatingRepository implements OperatingRepository
       period.timeZone !== service.effectivePeriod.timeZone
     )
       throw new PlatformError('VALIDATION_FAILED')
-    const refs = await this.evidence(r, r.evidenceRefs, r.serviceRevisionId)
+    const refs = await this.evidence(r, r.evidenceRefs, r.serviceRevisionId, purpose)
     if (r.kind === 'operating_model') {
       if (r.laborDatasetRevisionId) {
-        const d = await this.labor(r, r.laborDatasetRevisionId, r.serviceId, period)
+        const d = await this.labor(r, r.laborDatasetRevisionId, r.serviceId, period, purpose)
         if (
           d.populationId !== r.model.populationId ||
           d.records.some(
@@ -263,7 +311,7 @@ export class DrizzleEnterpriseOperatingRepository implements OperatingRepository
       o.serviceRevisionId !== r.serviceRevisionId
     )
       throw new PlatformError('VALIDATION_FAILED')
-    refs.push(...(await this.validateSources(o)))
+    refs.push(...(await this.validateSources(o, purpose)))
     if (r.kind === 'demand_policy') {
       applyDemandPolicy(r, o.assisted.demand, r.policy)
       return refs
@@ -297,10 +345,13 @@ export class DrizzleEnterpriseOperatingRepository implements OperatingRepository
         period.timeZone !== target.effectivePeriod.timeZone
       )
         throw new PlatformError('VALIDATION_FAILED')
-      if (b.evidenceRef) refs.push(...(await this.evidence(r, [b.evidenceRef], o.id)))
+      if (b.evidenceRef)
+        refs.push(...(await this.evidence(r, [b.evidenceRef], o.serviceRevisionId, purpose)))
       if (e.stage !== 'observed' && b.claimBasis === 'actual')
         throw new PlatformError('VALIDATION_FAILED')
       if (b.execution?.kind === 'calculation_run') {
+        if (!b.execution.classificationBindingRevisionIds?.length)
+          throw new PlatformError('VALIDATION_REQUIRED')
         const f = await s.fixedReferences.readCalculationRun(r, b.execution)
         if (
           f.classification.status !== 'classified' ||
@@ -309,10 +360,23 @@ export class DrizzleEnterpriseOperatingRepository implements OperatingRepository
           b.claimBasis !== 'synthetic'
         )
           throw new PlatformError('VALIDATION_FAILED')
+        for (const id of f.classification.reviewedBindingRevisionIds) {
+          const binding = await s.services.getWorkloadBindingRevision(r, id)
+          if (
+            !binding ||
+            !sameOperatingPeriod(binding.sourceQuantity.period, period) ||
+            !binding.allocations.some(
+              (a) =>
+                a.serviceId === e.targetServiceId &&
+                a.serviceRevisionId === b.targetServiceRevisionId,
+            )
+          )
+            throw new PlatformError('VALIDATION_FAILED')
+        }
         refs.push(...f.dataReferences)
       }
       if (b.laborDatasetRevisionId) {
-        const d = await this.labor(r, b.laborDatasetRevisionId, e.targetServiceId, period)
+        const d = await this.labor(r, b.laborDatasetRevisionId, e.targetServiceId, period, purpose)
         refs.push({
           kind: 'organization',
           organizationId: r.organizationId,
@@ -336,7 +400,7 @@ export class DrizzleEnterpriseOperatingRepository implements OperatingRepository
           throw new PlatformError('VALIDATION_FAILED')
         if (b.claimBasis === 'actual') {
           const source = o.laborDatasetRevisionId
-            ? await this.labor(r, o.laborDatasetRevisionId, o.serviceId, period)
+            ? await this.labor(r, o.laborDatasetRevisionId, o.serviceId, period, purpose)
             : null
           if (
             !source ||
@@ -349,6 +413,32 @@ export class DrizzleEnterpriseOperatingRepository implements OperatingRepository
             !this.executions
           )
             throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+          const sourceRoleMinutes = (phase: 'baseline' | 'alternative') =>
+            source.records.reduce(
+              (sum, row) =>
+                row.kind === 'labor' &&
+                row.roleId === e.roleId &&
+                row.phase === phase &&
+                row.value.status === 'known'
+                  ? sum.plus(
+                      Decimal.parse(row.value.quantity).times(
+                        row.value.unit === 'person_hour' ? Decimal.parse('60') : Decimal.ONE,
+                      ),
+                    )
+                  : sum,
+              Decimal.ZERO,
+            )
+          const sourceSavings = sourceRoleMinutes('baseline').minus(
+            sourceRoleMinutes('alternative'),
+          )
+          const planSource = r.plan.sources.find(
+            (source) => source.capacitySourceId === e.capacitySourceId,
+          )!
+          if (
+            source.provenance.sourceKind !== 'labor_record' ||
+            sourceSavings.compare(Decimal.parse(planSource.availableMinutes)) < 0
+          )
+            throw new PlatformError('VALIDATION_FAILED')
           const proof = await this.executions.readExecution(r, b.execution.revisionId)
           if (
             !proof ||
@@ -361,7 +451,10 @@ export class DrizzleEnterpriseOperatingRepository implements OperatingRepository
             proof.minutes !== e.minutes ||
             proof.laborDatasetRevisionId !== d.id ||
             proof.datumBasis !== 'observed' ||
-            proof.syntheticDependency !== false
+            proof.syntheticDependency !== false ||
+            proof.sourceLaborDatasetRevisionId !== source.id ||
+            Decimal.parse(proof.sourceAvailableMinutes).compare(Decimal.parse(e.minutes)) < 0 ||
+            Decimal.parse(proof.sourceAvailableMinutes).compare(sourceSavings) > 0
           )
             throw new PlatformError('VALIDATION_FAILED')
           refs.push(...proof.dataReferences)
@@ -387,6 +480,11 @@ export class DrizzleEnterpriseOperatingRepository implements OperatingRepository
     // 같은 조직의 원천 용량 예약을 직렬화하여 계획 간 phantom을 막는다.
     await this.database.execute(
       sql`select id from organizations where id=${scope.organizationId} for update`,
+    )
+    // 단순 lock 뒤에도 repeatable-read snapshot은 유지된다. 의미값을 유지하는 행 버전
+    // guard로 오래된 경쟁 writer를 40001 재시도로 돌려 원천 예약 phantom을 차단한다.
+    await this.database.execute(
+      sql`update enterprise_operating_records set generation=generation where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and kind='operating_model'`,
     )
     const rows = await this.database.execute(
         sql`select * from enterprise_operating_records where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and id=${r.entityId} for update`,

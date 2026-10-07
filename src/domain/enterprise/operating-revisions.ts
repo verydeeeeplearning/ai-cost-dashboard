@@ -1,9 +1,15 @@
 import { InvalidInputError } from '@/domain/errors/domain-error'
 import { Decimal } from '@/domain/value-objects/decimal'
 import type { Money } from '@/domain/value-objects/money'
-import { assertBusinessService, type BusinessService } from './business-service'
+import {
+  assertBusinessService,
+  assertEnterpriseText,
+  type BusinessService,
+} from './business-service'
 import {
   assertEnterpriseScope,
+  assertEnterpriseUuid,
+  assertEnterpriseEvidenceRef,
   assertSameEnterpriseScope,
   type EnterpriseScope,
   type EnterpriseEvidenceRef,
@@ -88,6 +94,12 @@ export function sameOperatingPeriod(
 export function assertOperatingRecord(record: OperatingRecord): void {
   assertEnterpriseScope(record)
   assertEnterpriseRevision(record)
+  assertEnterpriseUuid(record.serviceId, 'serviceId')
+  assertEnterpriseUuid(record.serviceRevisionId, 'serviceRevisionId')
+  assertEnterpriseText(record.name, 'name', 200)
+  for (const ref of record.evidenceRefs) assertEnterpriseEvidenceRef(ref, record)
+  if (record.schemaVersion !== 1)
+    throw new InvalidInputError('schemaVersion', '지원하는 운영 개정 버전은 1입니다.')
   if (record.kind === 'operating_model') {
     assertSameEnterpriseScope(record, record.model.scope)
     assertSameEnterpriseScope(record, record.assisted.scope)
