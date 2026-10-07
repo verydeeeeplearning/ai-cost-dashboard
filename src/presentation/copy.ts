@@ -29,6 +29,7 @@ export const ORGANIZATION_ROLE_DESCRIPTIONS = {
 } as const
 
 export const AUDIT_ACTION_LABELS = {
+  'enterprise.baseline_mapping_revised': '고정 예산 분류 개정',
   'enterprise.resource_pool_revised': '공유 자원 개정',
   'enterprise.resource_usage_revised': '자원 사용 개정',
   'enterprise.resource_allocation_revised': '자원 배부 개정',

@@ -19,6 +19,12 @@ const evidenceSpec = (): AuditActionSpecification =>
 
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'enterprise.baseline_mapping_revised': spec(
+    'baseline_mapping',
+    ['baselineId', 'projectId', 'revisionId', 'generation'],
+    false,
+    true,
+  ),
   'enterprise.resource_pool_revised': revisionSpec('resource_pool'),
   'enterprise.resource_usage_revised': revisionSpec('resource_usage'),
   'enterprise.resource_allocation_revised': revisionSpec('resource_allocation'),
@@ -293,7 +299,7 @@ const codes = (value: unknown): boolean =>
   value.length <= 100 &&
   value.every((item) => typeof item === 'string' && /^[A-Z][A-Z0-9_]{0,79}$/.test(item))
 const reasonCode = (value: unknown): boolean =>
-  typeof value === 'string' && /^[A-Z][A-Z0-9_]{0,79}$/.test(value)
+  typeof value === 'string' && /^[A-Z][A-Z0-9_]{0,99}$/.test(value)
 const revisionDetails = {
   revisionId: uuid,
   generation,
@@ -314,6 +320,12 @@ const evaluationDetails = {
 const reservationDetails = { authorizationId: uuid, linkId: uuid, allocationId: uuid }
 
 const ENTERPRISE_AUDIT_DETAILS = {
+  'enterprise.baseline_mapping_revised': {
+    baselineId: uuid,
+    projectId: uuid,
+    revisionId: uuid,
+    generation,
+  },
   'enterprise.resource_pool_revised': revisionDetails,
   'enterprise.resource_usage_revised': revisionDetails,
   'enterprise.resource_allocation_revised': revisionDetails,

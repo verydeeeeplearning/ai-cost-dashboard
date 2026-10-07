@@ -48,6 +48,55 @@ function revisionInput(action: string, change: Partial<AuditRecordInput> = {}): 
 }
 
 describe('투자·근거 감사 입력 경계', () => {
+  it('고정 baseline 분류 개정은 원문 없이 현재 세대와 선택 이전 개정을 감사한다', async () => {
+    const events: NewAuditEvent[] = []
+    const input: AuditRecordInput = {
+      organizationId: targetId,
+      action: 'enterprise.baseline_mapping_revised',
+      targetId,
+      beforeRevisionId: null,
+      afterRevisionId: revisionId,
+      details: { baselineId: targetId, projectId: targetId, revisionId, generation: 1 },
+    }
+    const log = {
+      append: async (event: NewAuditEvent) => {
+        events.push(event)
+      },
+    }
+    await recordAuditEvent(context, input, log)
+    await expect(
+      recordAuditEvent(
+        context,
+        { ...input, details: { ...input.details, amount: '5000000' } },
+        log,
+      ),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+    expect(events).toHaveLength(1)
+  })
+
+  it('근거 상태 API의 100자 서버 사유 코드를 감사에 보존하고 범위를 넘으면 거부한다', async () => {
+    const events: NewAuditEvent[] = []
+    const input = revisionInput('enterprise.evidence.state_changed')
+    const log = {
+      append: async (event: NewAuditEvent) => {
+        events.push(event)
+      },
+    }
+    await recordAuditEvent(
+      context,
+      { ...input, details: { ...input.details, reasonCode: 'A'.repeat(100) } },
+      log,
+    )
+    await expect(
+      recordAuditEvent(
+        context,
+        { ...input, details: { ...input.details, reasonCode: 'A'.repeat(101) } },
+        log,
+      ),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+    expect(events).toHaveLength(1)
+  })
+
   it('최초 소비 개정은 이전 개정 없이 저장하고 변경 후 개정을 필수로 확인한다', async () => {
     const events: NewAuditEvent[] = []
     const input: AuditRecordInput = {

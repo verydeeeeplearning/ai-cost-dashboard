@@ -2,6 +2,10 @@ import { describe, expect, it } from 'vitest'
 import { AUDIT_ACTION_SPECS } from '@/domain/platform/audit/audit-action'
 
 const expected: Readonly<Record<string, { target: string; details: readonly string[] }>> = {
+  'enterprise.baseline_mapping_revised': {
+    target: 'baseline_mapping',
+    details: ['baselineId', 'projectId', 'revisionId', 'generation'],
+  },
   'enterprise.decision_case.created': {
     target: 'decision_case',
     details: ['revisionId', 'generation', 'dataMode'],
@@ -231,6 +235,7 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
 }
 
 const revisions: Readonly<Record<string, readonly [boolean, boolean]>> = {
+  'enterprise.baseline_mapping_revised': [false, true],
   'enterprise.decision_case.created': [false, true],
   'enterprise.decision_case.revised': [true, true],
   ...Object.fromEntries(
