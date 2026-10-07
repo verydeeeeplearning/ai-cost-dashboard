@@ -16,8 +16,12 @@ import { Money } from '@/domain/value-objects/money'
 import { type CostBoundaryRevision } from './cost-boundary-revision'
 import { knownLineAmount, type CostLineRevision } from './cost-line'
 
-function dateParts(at: string, zone: string) {
-  const parts = new Intl.DateTimeFormat('en-GB', {
+const dateFormatters = new Map<string, Intl.DateTimeFormat>()
+const DATE_FORMATTER_CACHE_LIMIT = 128
+function formatter(zone: string) {
+  const existing = dateFormatters.get(zone)
+  if (existing !== undefined) return existing
+  const created = new Intl.DateTimeFormat('en-GB', {
     timeZone: zone,
     year: 'numeric',
     month: 'numeric',
@@ -26,7 +30,15 @@ function dateParts(at: string, zone: string) {
     minute: 'numeric',
     second: 'numeric',
     hourCycle: 'h23',
-  }).formatToParts(new Date(at))
+  })
+  if (dateFormatters.size >= DATE_FORMATTER_CACHE_LIMIT)
+    dateFormatters.delete(dateFormatters.keys().next().value!)
+  dateFormatters.set(zone, created)
+  return created
+}
+
+function dateParts(at: string, zone: string) {
+  const parts = formatter(zone).formatToParts(new Date(at))
   const part = (type: string) => Number(parts.find((item) => item.type === type)?.value)
   if (
     part('hour') !== 0 ||

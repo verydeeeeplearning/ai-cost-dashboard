@@ -1,0 +1,56 @@
+import 'server-only'
+import { TCA_ENGINE_ARTIFACT_HASH } from '@/application/tca/engine-artifact'
+import { TCA_ENGINE_VERSION, TCA_POLICY_VERSION } from '@/application/tca/documents'
+import { evaluateTca, normalizeTcaScenario } from '@/application/tca/evaluate-tca'
+import { PlatformError } from '@/application/platform/platform-errors'
+import type { Hasher } from '@/application/ports/hasher'
+import { evaluateArchivedTca, normalizeArchivedTcaScenario } from './archives/tca-a57e3c.mjs'
+
+export const ARCHIVED_TCA_ARTIFACT_HASH =
+  'a57e3c1473717a42e4fb4e4ff3adcac48d598530960df32ed2523a3f136146c1'
+export const KNOWN_TCA_ARTIFACT_HASHES = [
+  TCA_ENGINE_ARTIFACT_HASH,
+  ARCHIVED_TCA_ARTIFACT_HASH,
+] as const
+
+/** 보관된 정확 버전만 선택한다. 파일 경로나 임의 모듈을 요청값에서 해석하지 않는다. */
+function engine(artifactHash: string | undefined) {
+  if (artifactHash === undefined || artifactHash === ARCHIVED_TCA_ARTIFACT_HASH)
+    return { evaluate: evaluateArchivedTca, normalize: normalizeArchivedTcaScenario }
+  if (artifactHash === TCA_ENGINE_ARTIFACT_HASH)
+    return { evaluate: evaluateTca, normalize: normalizeTcaScenario }
+  throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+}
+
+export function normalizeScenarioForTcaArtifact(
+  artifactHash: string | undefined,
+  scenario: Parameters<typeof normalizeTcaScenario>[0],
+) {
+  return engine(artifactHash).normalize(scenario)
+}
+
+export async function reproduceTcaForArtifact(
+  identity: {
+    readonly version: number
+    readonly engineVersion: string
+    readonly policyVersion: string
+    readonly engineArtifactHash?: string
+  },
+  input: Parameters<typeof evaluateTca>[0],
+  hasher: Hasher,
+) {
+  if (
+    identity.version !== 3 ||
+    identity.engineVersion !== TCA_ENGINE_VERSION ||
+    identity.policyVersion !== TCA_POLICY_VERSION
+  )
+    throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
+  const selected = engine(identity.engineArtifactHash)
+  try {
+    return await selected.evaluate(input, hasher)
+  } catch (error) {
+    if (error instanceof PlatformError) throw error
+    // 독립 보관 엔진의 예외 클래스를 현재 HTTP 경계에 그대로 전달하지 않는다.
+    throw new PlatformError('INTEGRITY_VIOLATION')
+  }
+}

@@ -39,6 +39,22 @@ const quantity: EnterpriseQuantity = {
 }
 
 describe('전사 공통 문맥', () => {
+  it('많은 유효 시간대를 확인한 뒤에도 잘못된 날짜·기간·시간대를 거부한다', () => {
+    for (const zone of Intl.supportedValuesOf('timeZone').slice(0, 135))
+      expect(() => assertEnterprisePeriod({ ...period, timeZone: zone })).not.toThrow()
+    expect(() => assertEnterprisePeriod(period)).not.toThrow()
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      expect(() => assertEnterprisePeriod({ ...period, start: '2026-02-30T00:00:00Z' })).toThrow(
+        InvalidInputError,
+      )
+      expect(() => assertEnterprisePeriod({ ...period, end: period.start })).toThrow(
+        InvalidInputError,
+      )
+      expect(() => assertEnterprisePeriod({ ...period, timeZone: 'Mars/Phobos' })).toThrow(
+        InvalidInputError,
+      )
+    }
+  })
   it('같은 조직과 자료 모드를 허용한다', () => {
     expect(() => assertEnterpriseScope(scope)).not.toThrow()
     expect(() => assertSameEnterpriseScope(scope, { ...scope })).not.toThrow()

@@ -1,5 +1,8 @@
 import 'server-only'
-import { TCA_ENGINE_ARTIFACT_HASH } from '@/application/tca/engine-artifact'
+import {
+  KNOWN_TCA_ARTIFACT_HASHES,
+  normalizeScenarioForTcaArtifact,
+} from '@/infrastructure/tca/engine-artifact-registry'
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
 import { canonicalJson } from '@/application/mappers/canonical-json'
@@ -9,7 +12,6 @@ import {
   type ResultDocument3,
 } from '@/application/tca/documents'
 import { PlatformError } from '@/application/platform/platform-errors'
-import { normalizeTcaScenario } from '@/application/tca/evaluate-tca'
 import {
   enterpriseCostValueSchema,
   enterpriseUuidSchema,
@@ -35,7 +37,7 @@ const evidenceBinding = z.strictObject({
   applicability: node,
 })
 const manifest = z.strictObject({
-  engineArtifactHash: z.literal(TCA_ENGINE_ARTIFACT_HASH).optional(),
+  engineArtifactHash: z.enum(KNOWN_TCA_ARTIFACT_HASHES).optional(),
   scenarioHash: hash,
   boundaryRevisionId: enterpriseUuidSchema,
   boundaryHash: hash,
@@ -94,7 +96,7 @@ export const tcaResultDocumentSchema = z.strictObject({
   format: z.literal('ai-cost-dashboard/result'),
   version: z.literal(3),
   engineVersion: z.literal(TCA_ENGINE_VERSION),
-  engineArtifactHash: z.literal(TCA_ENGINE_ARTIFACT_HASH).optional(),
+  engineArtifactHash: z.enum(KNOWN_TCA_ARTIFACT_HASHES).optional(),
   policyVersion: z.literal(TCA_POLICY_VERSION),
   scenario: z.unknown().transform((value, context) => {
     try {
@@ -120,7 +122,8 @@ export function parseTcaResultDocument(raw: unknown): ResultDocument3 {
   const bindings = document.inputManifest.evidenceBindings
   if (
     document.engineArtifactHash !== document.inputManifest.engineArtifactHash ||
-    sha(normalizeTcaScenario(document.scenario)) !== document.inputManifest.scenarioHash ||
+    sha(normalizeScenarioForTcaArtifact(document.engineArtifactHash, document.scenario)) !==
+      document.inputManifest.scenarioHash ||
     plan.boundaryRevisionId !== document.inputManifest.boundaryRevisionId ||
     plan.boundaryHash !== document.inputManifest.boundaryHash ||
     plan.ledgerRevisionId !== document.inputManifest.ledgerRevisionId ||

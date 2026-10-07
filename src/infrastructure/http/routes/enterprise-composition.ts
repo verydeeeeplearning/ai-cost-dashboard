@@ -25,7 +25,7 @@ import { DrizzleUnitOfWork } from '@/infrastructure/db/unit-of-work'
 import { DrizzleIdempotencyStore } from '@/infrastructure/db/repositories/idempotency-store'
 import { DrizzleEnterpriseCurrentAccessReader } from '@/infrastructure/db/repositories/enterprise-current-access-reader'
 import { BundledEnterprisePublicEvidenceReader } from '@/infrastructure/enterprise/bundled-public-evidence-reader'
-import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
+import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
 import { CryptoIdGenerator, SystemClock } from '@/infrastructure/system/system-services'
 import type { RouteHandler } from '../route'
 import { createEnterpriseServiceRoutes } from './enterprise-services-api'
@@ -54,7 +54,7 @@ export function enterpriseDependencies() {
   const identityWork: UnitOfWork<IdentityTransactionalPorts> = database.ok
     ? new DrizzleUnitOfWork(database.db)
     : { run: unavailable }
-  const hasher = new Sha256Hasher()
+  const hasher = new NodeSha256Hasher()
   return {
     ...container.routes,
     ...container.identity(identityWork),

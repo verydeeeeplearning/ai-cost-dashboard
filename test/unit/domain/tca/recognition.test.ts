@@ -6,6 +6,27 @@ import { Decimal } from '@/domain/value-objects/decimal'
 import { fixture, id, money } from './ledger-fixture'
 
 describe('달력 기간과 현금 시점별 비용 인식', () => {
+  it('시간대 formatter가 교체돼도 같은 기간의 금액과 자정 거부가 유지된다', () => {
+    const { boundary, ledger } = fixture()
+    const line = { ...ledger.lines[8]!, recognitionPolicy: 'equal_months' as const }
+    const before = recognizeCostLine(line, boundary)
+    for (const zone of Intl.supportedValuesOf('timeZone').slice(0, 135)) {
+      const localLine = { ...line, servicePeriod: { ...line.servicePeriod, timeZone: zone } }
+      const localBoundary = { ...boundary, period: { ...boundary.period, timeZone: zone } }
+      try {
+        recognizeCostLine(localLine, localBoundary)
+      } catch (error) {
+        expect(error).toMatchObject({ code: 'INVALID_INPUT', field: 'period' })
+      }
+    }
+    expect(recognizeCostLine(line, boundary)).toEqual(before)
+    expect(() =>
+      recognizeCostLine(
+        { ...line, servicePeriod: { ...line.servicePeriod, start: '2026-10-01T00:01:00Z' } },
+        boundary,
+      ),
+    ).toThrow()
+  })
   it('환산 전 기간 소수를 먼저 반올림해 환율만큼 오차를 키우지 않는다', () => {
     const { boundary, ledger } = fixture()
     const line = {

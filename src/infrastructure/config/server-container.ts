@@ -37,7 +37,7 @@ import {
 import { BundledCompanionData } from '@/infrastructure/reference-data/current-data'
 import { ReleaseBenchmarkRepository } from '@/infrastructure/reference-data/release-benchmark-snapshots'
 import { ReleaseGpuPriceCatalogs } from '@/infrastructure/reference-data/release-gpu-price-catalogs'
-import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
+import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
 import { CryptoIdGenerator } from '@/infrastructure/system/system-services'
 import type { ModelPerformanceRepository } from '@/application/ports/model-performance-repository'
 import { createBundledModelPerformanceRepository } from '@/infrastructure/reference-data/bundled-benchmarks'
@@ -128,7 +128,7 @@ export function createServerContainer(
       ? null
       : new ReleaseBenchmarkRepository({
           reader: repositories.publishedBenchmarks,
-          hasher: new Sha256Hasher(),
+          hasher: new NodeSha256Hasher(),
         })
   const releaseGpuPrices =
     repositories === null

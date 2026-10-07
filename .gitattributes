@@ -3,3 +3,5 @@
 *.jpg binary
 *.xlsx binary
 *.docx binary
+# CPU profile summary is raw measured evidence; preserve its original CRLF bytes.
+docs/operations/enterprise-ai-economics/performance/node-profile-summary.json -text whitespace=cr-at-eol

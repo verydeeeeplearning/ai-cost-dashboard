@@ -208,3 +208,14 @@ baseline34f6020 실제HTTP에서 resource/contract/portfolio viewer조회200·ed
 기존 로컬 PostgreSQL16.15 image의 자기 임시 컨테이너에 정식0000~0036을 적용해37개 journal hash/시각과137개 public table을 대사했다. production Operating UoW의 실제 두 연결에서 같은 head 경쟁과 동일5200분 원천의4000+4000분 예약 경쟁2시험이 PASS했다. 첫 transaction만 commit하고 오래된 snapshot은40001, 새 transaction은CAS false 또는용량초과로 거부했다. 실패 identity/revision/event/audit는0건이며 과거 고정 문서는 보존된다. 컨테이너는 --rm/localhost 전용이며 검증 후 자기 컨테이너만 종료했다. [native PostgreSQL 증거](postgres-concurrency/README.md)는 합성 demo 및 운영/고객 미검증 경계를 명시한다.
 
 전체 회귀는646파일6395시험 중3실패를 확인했다. 고정FX의 미존재ID oracle, 신규migration의 snake_case 이름, 기존 최소13px와 다른CSS11곳을 수리했다. SQL 바이트·hash·journal 시각은 유지하고 이름/tag만 교정했다. 정식0035 fixture의 DDL 재실행을 제거한29시험과 수리 영향6파일26시험이 PASS했다. 현재13px에서 실제Chromium18/18, 11화면×7해상도·200%/키보드·mock 저장/재방문/정정/충돌도PASS했다. [전체 회귀 RED와 scoped GREEN](full-regression/README.md)에 원문 및35개 raw 화면자료hash를 보존한다. 빌드/static/dbcheck137·타입/변경lint는PASS이며 전체lint는0오류/구형7경고다. raw 증거/generator 상수는 byte검사를 유지하며 자동서식에서만 좁게 제외했다. 전체coverage 회귀를 이어 실행한다. 통과 수를55기능/180수용 완료로 환산하지 않는다.
+
+
+## 2026-10-07 전체 시험 GREEN·coverage 분기 RED와 고정 엔진 성능 수리
+
+0f52c30 전체coverage는646파일PASS/1skip,6395시험PASS/2skip/실패0였고1197.05초다. domain89.4256<90/application86.2609<90/infrastructure79.4691<80의 분기 기준으로 명령exit1이었다. [정확 집계](full-regression/coverage-baseline.json)를 보존하고 전역 기준은 낮추지 않았다. 고정 target 권한 그래프의 범위/원천 교집합/순환/실행분류/상한25반례를 보강했다. 전체coverage GREEN은 아직 선언하지 않는다.
+
+규모 RED와 CPU profile에서 반복 IANA 확인의 병목을 확인했다. 서버 표준Node SHA256과 최대128개의 시간대 확인/formatter 재사용으로 최종95fe 엔진의 TC1000행50업무p95=109.910ms<300, Portfolio100업무30안건90대안24개월2만행p95=135.371ms<2000으로 통과했다(각warm30). 최초 평가는151.707/153.133ms며 프로세스·DB·HTTP cold start는 별도다. [모든 raw 표본·범위](performance/README.md)를 보존했다. 실제20개 공급가격/Goodput 후보 평가·대량 수입·DB/HTTP/UI 성능은 미검증이다.
+
+source identity 변경 전a57의49개 원문+독립bundleSHA7985770...를append-only보관하고 finite exact registry로 연결했다. old골든전체JSON과 실제SQL의oldartifact 복원/새쓰기 거부/문서·해시·지문 불변을 검증했다. current95fe 또는archiveda57만 허용하며 미등록조합과 자체일치 archive 위조도 거부한다. [보관 엔진 증거](tca-engine-artifact.md)에 날짜/원가/현재권한/CSV/FX/lineage/Portfolio 및 생산 build 검증을 기록한다. SQL 이행과 운영 DB, 고객 연결은 변경하지 않았다. 전체55/180제품판정은 유지한다.
+
+최종95fe production build 후 동일 서버 경로의 actual Chromium9/9도 PASS(17:41:07.581UTC,39.311초)다. fresh disk PGlite·합성 demo·mock identity에서 TC/Economic 고정 조회·현재권한·CSV·측정 정정·감사 rollback·같은 키 재시도를 검증했다. [23개 원본 byte 증거](performance/server-browser-manifest.json)를 고정했으며 전11화면 서버 연결/Clerk/실고객 판정은 미실행으로 유지한다. 자기3183 서버만 종료했다.

@@ -11,7 +11,7 @@ import { getServerContainer } from '@/infrastructure/config/server-container'
 import { getDatabase } from '@/infrastructure/db/client'
 import { DrizzleIdempotencyStore } from '@/infrastructure/db/repositories/idempotency-store'
 import { DrizzleUnitOfWork } from '@/infrastructure/db/unit-of-work'
-import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
+import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
 import type { RouteHandler } from '@/infrastructure/http/route'
 import { CryptoIdGenerator, SystemClock } from '@/infrastructure/system/system-services'
 import { RegisteredSourceConnectors } from '@/infrastructure/ingestion/registered-source-connectors'
@@ -146,7 +146,7 @@ function billingDependencies(): BillingApiDependencies {
           throw new PlatformError('PLATFORM_NOT_CONFIGURED')
         },
       }
-  const hasher = new Sha256Hasher()
+  const hasher = new NodeSha256Hasher()
   return {
     ...container.routes,
     ...container.identity(unitOfWork),
@@ -204,7 +204,7 @@ function exchangeRateDependencies(): ExchangeRateApiDependencies {
           throw new PlatformError('PLATFORM_NOT_CONFIGURED')
         },
       }
-  const hasher = new Sha256Hasher()
+  const hasher = new NodeSha256Hasher()
   return {
     ...container.routes,
     ...container.identity(unitOfWork),
@@ -228,7 +228,7 @@ function projectDependencies(): ProjectApiDependencies {
           throw new PlatformError('PLATFORM_NOT_CONFIGURED')
         },
       }
-  const hasher = new Sha256Hasher()
+  const hasher = new NodeSha256Hasher()
   return {
     ...container.routes,
     ...container.identity(unitOfWork),
@@ -283,7 +283,7 @@ function identityDependencies() {
           idempotency: {
             store: new DrizzleIdempotencyStore(database.db),
             unitOfWork,
-            hasher: new Sha256Hasher(),
+            hasher: new NodeSha256Hasher(),
           },
         }
       : {}),
@@ -452,7 +452,7 @@ function catalogDependencies() {
           throw new PlatformError('PLATFORM_NOT_CONFIGURED')
         },
       }
-  const hasher = new Sha256Hasher()
+  const hasher = new NodeSha256Hasher()
   const source = database.ok ? new DbReleaseDocumentSource(database.db) : { read: async () => null }
   return {
     ...container.routes,

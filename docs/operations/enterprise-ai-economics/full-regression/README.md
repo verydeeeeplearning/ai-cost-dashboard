@@ -19,3 +19,6 @@
 서식 검사는 브라우저runner 원본JSON과 hash 검증자료를 재포맷하지 않도록 명시한 좁은 제외 규칙을 사용한다. TCA generated 상수는 generator의 정확byte 검사로 검증하고 순수엔진49개 source hash를 변경하지 않는다. 로컬Next dev의자동tsconfig include 변경은 자기서버 종료후원래HEAD로복원했다. 전체coverage 회귀는 별도로 진행한다.
 
 이름 전후 증거의sha256은 실행 workspace의 실제 바이트이며gitBlobSha256은Git의정규화된LF바이트이다. 각수준에서전후가동일함을별도로대사했다. 새35개브라우저자료는모두staged Git blob도manifest의raw SHA256과일치했다. 전역Git줄바꿈설정과원래SQL내용은수정하지않았다.
+
+
+후속 전체 coverage는 HEAD0f52c30에서646파일PASS/1skip,6395시험PASS/2skip/실패0,1197.05초였다. 두 skip은 기본 실행에 native PostgreSQL 전용 포트가 없어서 발생했으며 별도 실제 두 연결 시험은2PASS다. 명령은 분기 coverage 기준 미달 때문에exit1이었다. [정확 집계](coverage-baseline.json)는 domain89.4256%<90, application86.2609%<90, infrastructure79.4691%<80과 추가 필요한35/330/52분기를 기록한다. 전역 기준은 낮추지 않았다. 이후 고정 대상 그래프의 권한 교집합·잘못된 범위·실행 분류·순환·조회 상한25반례를 보강했으며 전 제품/수용 기준 완료로 환산하지 않는다.

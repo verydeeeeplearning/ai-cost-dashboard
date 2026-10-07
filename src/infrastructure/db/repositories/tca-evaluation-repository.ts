@@ -7,7 +7,7 @@ import type {
   TcaEvaluationRepository,
 } from '@/application/tca/ports/tca-evaluation-repository'
 import { TCA_ENGINE_VERSION, TCA_POLICY_VERSION } from '@/application/tca/documents'
-import { evaluateTca } from '@/application/tca/evaluate-tca'
+import { reproduceTcaForArtifact } from '@/infrastructure/tca/engine-artifact-registry'
 import { readTcaEvidenceBindings, type TcaFixedEvidence } from '@/application/tca/fixed-evidence'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { PlatformError } from '@/application/platform/platform-errors'
@@ -81,7 +81,8 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
         throw new PlatformError('INTEGRITY_VIOLATION')
       evidenceBindings.push({ ...fixed, processingRights })
     }
-    let reproduced = await evaluateTca(
+    let reproduced = await reproduceTcaForArtifact(
+      document,
       { input: document.scenario, boundary, ledger, definition, evidenceBindings },
       hasher,
     )

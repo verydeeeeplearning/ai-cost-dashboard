@@ -79,6 +79,10 @@ const FIXED_PUBLIC_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,199}$/
 const TIMESTAMP_PATTERN =
   /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})(?:\.(\d{1,3}))?(Z|[+-]\d{2}:\d{2})$/
 
+// 유효한 IANA 이름 확인만 재사용한다. 날짜·시각·기간 검사는 매 호출에 수행한다.
+const validatedTimeZones = new Set<string>()
+const TIME_ZONE_CACHE_LIMIT = 128
+
 export function assertEnterpriseUuid(value: string, field = 'id'): void {
   if (typeof value !== 'string' || !UUID_PATTERN.test(value)) {
     throw new InvalidInputError(field, '식별자는 유효한 UUID여야 한다.')
@@ -153,10 +157,15 @@ export function assertEnterprisePeriod(period: EnterprisePeriod): void {
   ) {
     throw new InvalidInputError('period.timeZone', '기간의 시간대는 IANA 시간대여야 한다.')
   }
-  try {
-    new Intl.DateTimeFormat('en', { timeZone: period.timeZone })
-  } catch {
-    throw new InvalidInputError('period.timeZone', '기간의 시간대는 유효한 IANA 시간대여야 한다.')
+  if (!validatedTimeZones.has(period.timeZone)) {
+    try {
+      new Intl.DateTimeFormat('en', { timeZone: period.timeZone })
+    } catch {
+      throw new InvalidInputError('period.timeZone', '기간의 시간대는 유효한 IANA 시간대여야 한다.')
+    }
+    if (validatedTimeZones.size >= TIME_ZONE_CACHE_LIMIT)
+      validatedTimeZones.delete(validatedTimeZones.values().next().value!)
+    validatedTimeZones.add(period.timeZone)
   }
 }
 

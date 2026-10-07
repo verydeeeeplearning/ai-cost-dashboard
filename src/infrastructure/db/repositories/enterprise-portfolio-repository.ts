@@ -11,7 +11,7 @@ import type { EvaluatePortfolioInput } from '@/application/enterprise/dtos/portf
 import type { AlternativeRevision } from '@/domain/enterprise/alternative'
 import type { ResourcePoolRevision, ResourceUsageRevision } from '@/domain/enterprise/resource-pool'
 import { evaluatePortfolioReview } from '@/application/enterprise/use-cases/evaluate-portfolio'
-import { Sha256Hasher } from '@/infrastructure/hashing/sha256-hasher'
+import { NodeSha256Hasher } from '@/infrastructure/hashing/node-sha256-hasher'
 import { assertSameEnterpriseScope, type EnterpriseScope } from '@/domain/enterprise/context'
 import type { BusinessService } from '@/domain/enterprise/business-service'
 import type { PortfolioRevision } from '@/domain/enterprise/portfolio'
@@ -282,7 +282,7 @@ export class DrizzleEnterprisePortfolioRepository implements PortfolioRepository
       throw new PlatformError('INTEGRITY_VIOLATION')
     const recomputed = await evaluatePortfolioReview(
       await this.inputs(portfolio),
-      new Sha256Hasher(),
+      new NodeSha256Hasher(),
     )
     assertInvestmentRows(document, recomputed)
     return document
