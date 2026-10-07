@@ -47,6 +47,7 @@ export interface PortfolioBudgetLinkRepository {
     scope: EnterpriseScope,
     input: {
       readonly expectedAuthorizationId: string
+      readonly expectedMappingRevisionId?: string | null
       readonly expectedCurrentLinkId: string | null
       readonly next: BudgetCommitmentLink
       readonly superseded: BudgetCommitmentLink | null

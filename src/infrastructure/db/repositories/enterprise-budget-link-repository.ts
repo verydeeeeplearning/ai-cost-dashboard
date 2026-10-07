@@ -329,7 +329,7 @@ export class DrizzleEnterpriseBudgetLinkRepository
       if (!link) throw new PlatformError('INTEGRITY_VIOLATION')
       links.push(link)
     }
-    return links
+    return links.filter((link) => link.status === 'reserved' || link.status === 'linked')
   }
   private async insertLink(
     scope: EnterpriseScope,
@@ -411,6 +411,16 @@ export class DrizzleEnterpriseBudgetLinkRepository
         sql`select id from enterprise_budget_links where allocation_id=${input.next.allocationId} limit 1`,
       )
       if (previous.rows[0]) throw new PlatformError('STALE_REVISION')
+    }
+    if (input.expectedMappingRevisionId !== undefined && input.next.baseline !== null) {
+      await this.lockCurrentApprovedBaseline(scope, input.next.baseline.projectId)
+      const row = (
+        await this.database.execute(
+          sql`select m.current_revision_id from enterprise_baseline_mapping_sources s join enterprise_baseline_mappings m on m.id=s.mapping_id and m.organization_id=s.organization_id and m.data_mode=s.data_mode where s.baseline_id=${input.next.baseline.id} and s.organization_id=${scope.organizationId} and s.data_mode=${scope.dataMode}`,
+        )
+      ).rows[0]
+      if (!sameInvestmentId(row?.current_revision_id ?? null, input.expectedMappingRevisionId))
+        throw new PlatformError('STALE_REVISION')
     }
     const links = await this.currentLinks(scope, portfolio.entityId)
     summarizeBudgetCommitments(

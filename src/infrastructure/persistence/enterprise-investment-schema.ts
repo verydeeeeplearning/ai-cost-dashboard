@@ -210,6 +210,8 @@ export const portfolioRevisionSchema = z
   })
   .superRefine(check(assertPortfolioRevision)) satisfies z.ZodType<PortfolioRevision>
 export const portfolioDecisionRecordSchema = z.strictObject({
+  disposition: z.enum(['selected', 'deferred', 'validation_requested']).optional(),
+  followUpConditions: z.array(z.string().min(1).max(1000)).max(100).optional(),
   ...enterpriseScopeSchema.shape,
   id: enterpriseUuidSchema,
   portfolioRevisionId: enterpriseUuidSchema,

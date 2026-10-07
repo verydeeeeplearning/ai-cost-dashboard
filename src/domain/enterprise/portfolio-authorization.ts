@@ -17,6 +17,8 @@ export interface PortfolioEvaluationRef extends EnterpriseScope {
 }
 export interface PortfolioDecisionRecord extends PortfolioEvaluationRef {
   readonly id: string
+  readonly disposition?: 'selected' | 'deferred' | 'validation_requested'
+  readonly followUpConditions?: readonly string[]
   readonly selectedChoiceIds: readonly string[]
   readonly reason: string
   readonly recordedAt: string
@@ -79,7 +81,13 @@ export function assertPortfolioDecisionRecord(
     record.evaluationRunId !== evaluation.evaluationRunId ||
     record.fingerprint !== evaluation.fingerprint ||
     !record.reason.trim() ||
-    record.selectedChoiceIds.some((id) => !allowedChoiceIds.includes(id))
+    record.selectedChoiceIds.some((id) => !allowedChoiceIds.includes(id)) ||
+    (record.disposition !== undefined &&
+      !['selected', 'deferred', 'validation_requested'].includes(record.disposition)) ||
+    (record.disposition !== undefined &&
+      record.disposition !== 'selected' &&
+      record.selectedChoiceIds.length > 0) ||
+    (record.followUpConditions ?? []).some((condition) => !condition.trim())
   )
     throw new InvalidInputError('selection', '선택 사건은 고정 조합 평가와 이유를 보존해야 한다.')
 }

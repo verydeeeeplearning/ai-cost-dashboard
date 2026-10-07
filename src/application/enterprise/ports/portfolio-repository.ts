@@ -14,6 +14,10 @@ export interface StoredPortfolioEvaluation extends EnterpriseScope {
   readonly document: PortfolioEvaluationDocument
 }
 export interface PortfolioRepository {
+  getCurrentDecision(
+    scope: EnterpriseScope,
+    portfolioId: string,
+  ): Promise<PortfolioDecisionRecord | null>
   getDecision(scope: EnterpriseScope, id: string): Promise<PortfolioDecisionRecord | null>
   getAuthorization(scope: EnterpriseScope, id: string): Promise<PortfolioAuthorizationRecord | null>
   getCurrentAuthorization(

@@ -437,6 +437,16 @@ export class DrizzleEnterprisePortfolioRepository implements PortfolioRepository
     await this.lockPortfolio(value, portfolio.entityId)
     const current = await this.getCurrentAuthorization(value, portfolio.entityId)
     if (!sameInvestmentId(current?.id ?? null, input.expectedCurrentAuthorizationId)) return false
+    const active = (
+      await this.database.execute(
+        sql`select link.id from enterprise_budget_allocations allocation join enterprise_budget_links link on link.id=allocation.current_link_id where allocation.portfolio_id=${portfolio.entityId} and allocation.organization_id=${value.organizationId} and allocation.data_mode=${value.dataMode} and link.status in ('reserved','linked') limit 1`,
+      )
+    ).rows[0]
+    if (active)
+      throw new PlatformError(
+        'VALIDATION_FAILED',
+        '현재 예약·연결을 명시 해제한 뒤 투자 승인을 대체해야 합니다.',
+      )
     if (
       !sameInvestmentId(value.supersedesAuthorizationId, input.expectedCurrentAuthorizationId) ||
       value.limit.currency !== portfolio.currency ||
@@ -456,6 +466,17 @@ export class DrizzleEnterprisePortfolioRepository implements PortfolioRepository
       sql`update enterprise_portfolio_authorization_heads set authorization_id=${value.id} where portfolio_id=${portfolio.entityId}`,
     )
     return true
+  }
+  async getCurrentDecision(
+    scope: EnterpriseScope,
+    portfolioId: string,
+  ): Promise<PortfolioDecisionRecord | null> {
+    const row = (
+      await this.database.execute(
+        sql`select head.decision_record_id from enterprise_portfolio_authorization_heads head join enterprise_portfolios portfolio on portfolio.id=head.portfolio_id where portfolio.id=${portfolioId} and portfolio.organization_id=${scope.organizationId} and portfolio.data_mode=${scope.dataMode}`,
+      )
+    ).rows[0]
+    return row?.decision_record_id ? this.getDecision(scope, String(row.decision_record_id)) : null
   }
   async getDecision(scope: EnterpriseScope, id: string): Promise<PortfolioDecisionRecord | null> {
     const rows = await this.database.execute(
