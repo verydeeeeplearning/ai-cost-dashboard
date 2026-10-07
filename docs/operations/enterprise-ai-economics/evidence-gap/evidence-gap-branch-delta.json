@@ -1,0 +1,3407 @@
+{
+  "format": "ai-cost-dashboard/evidence-gap-branch-delta",
+  "version": 1,
+  "worktreeHead": "d367d566d0f443f9a2e8aa7719015431cd2169f2",
+  "measuredWholeHead": "35f28ba273defc577cb948b596393f8a83a9c3c6",
+  "originalFullNativeSha256": "d2ab6d307e3da18fe6f669d9594b5d3d9c0f932a43b73b9acea47b41a02cca81",
+  "method": "동일한 8개 소스와 V8 branch map을 확인하고 원래 전체 측정의 hit=0 arm만 집계",
+  "latestWholeGateStatus": "UNRUN",
+  "originalWholeNativeExtraction": "8개 해당 record를 추출한 subset; 원래 전체 파일 hash는 별도 보존",
+  "newAgainstWholeBaseline": {
+    "application": 30,
+    "infrastructure": 18,
+    "total": 48
+  },
+  "newAgainstScopedBefore": {
+    "application": 33,
+    "infrastructure": 19,
+    "total": 52
+  },
+  "lostAgainstScopedBefore": {
+    "application": 0,
+    "infrastructure": 0,
+    "total": 0
+  },
+  "remainingWholeBaselineMissingInSelectedSources": {
+    "application": 1,
+    "infrastructure": 54,
+    "total": 55
+  },
+  "scopedBefore": {
+    "total": {
+      "covered": 456,
+      "total": 597,
+      "percent": 76.38190954773869
+    },
+    "application": {
+      "covered": 135,
+      "total": 173,
+      "percent": 78.03468208092485
+    },
+    "infrastructure": {
+      "covered": 321,
+      "total": 424,
+      "percent": 75.70754716981132
+    }
+  },
+  "scopedAfter": {
+    "total": {
+      "covered": 508,
+      "total": 597,
+      "percent": 85.09212730318258
+    },
+    "application": {
+      "covered": 168,
+      "total": 173,
+      "percent": 97.10982658959537
+    },
+    "infrastructure": {
+      "covered": 340,
+      "total": 424,
+      "percent": 80.18867924528301
+    }
+  },
+  "frozenBaselineProjection": {
+    "application": {
+      "oldCovered": 8015,
+      "oldTotal": 9105,
+      "required": 90,
+      "newAgainstWholeBaseline": 30,
+      "unionCovered": 8045,
+      "unionPercent": 88.35804503020319,
+      "remainingToOldThreshold": 150,
+      "currentWholeGateStatus": "UNRUN"
+    },
+    "infrastructure": {
+      "oldCovered": 8154,
+      "oldTotal": 10207,
+      "required": 80,
+      "newAgainstWholeBaseline": 18,
+      "unionCovered": 8172,
+      "unionPercent": 80.06270206720878,
+      "remainingToOldThreshold": 0,
+      "currentWholeGateStatus": "UNRUN"
+    }
+  },
+  "sourceHashes": [
+    {
+      "path": "src/application/enterprise/access.ts",
+      "sha256": "e3874975aaae2faf4a8240743f91c85b4e471d4533b6306e115333ec4a37f07c",
+      "identicalAtBothHeadsAndCurrentCheckout": true
+    },
+    {
+      "path": "src/application/enterprise/evidence-access.ts",
+      "sha256": "9a978a29c9900c2f06eb2a7c8a3884c906db3761d55336a2b9918a2689e57f1b",
+      "identicalAtBothHeadsAndCurrentCheckout": true
+    },
+    {
+      "path": "src/application/enterprise/resolve-input-manifest.ts",
+      "sha256": "77cd15d7de28a6e4d9bbc4a5f082b25f330442ccba0ae4e494f38c125a8bdf86",
+      "identicalAtBothHeadsAndCurrentCheckout": true
+    },
+    {
+      "path": "src/application/enterprise/use-cases/list-required-evidence.ts",
+      "sha256": "68b85745bedc1d151422a1dffacc1b271aece90e5d16c0d226c0775402024158",
+      "identicalAtBothHeadsAndCurrentCheckout": true
+    },
+    {
+      "path": "src/application/enterprise/use-cases/review-document-extraction.ts",
+      "sha256": "de2d9e954a70270db94925416815bc9e930eec17f54194e9ce95a20acea384b0",
+      "identicalAtBothHeadsAndCurrentCheckout": true
+    },
+    {
+      "path": "src/application/enterprise/use-cases/review-public-reference.ts",
+      "sha256": "51d31f70607d94c874e8e37c62ec40ed159144e1b84009e5d3606773f0cc71ba",
+      "identicalAtBothHeadsAndCurrentCheckout": true
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "sha256": "4b5b251d776f7242ba2a1697c406dd35fac12c170d5c7b9d0c0b1f21208a1d67",
+      "identicalAtBothHeadsAndCurrentCheckout": true
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "sha256": "c110ed3486d7de4ec0fdfa21d29739dd28405fd0a33302e11ca5bde1ee88b11d",
+      "identicalAtBothHeadsAndCurrentCheckout": true
+    }
+  ],
+  "testHashes": [
+    {
+      "path": "test/support/enterprise-evidence-gap.ts",
+      "sha256": "609f2a585a0f91bf5e1c628cb16e2b779b1bcf234dd5cfa11dfd3639972468c2"
+    },
+    {
+      "path": "test/unit/application/enterprise/evidence-gap-manifest.test.ts",
+      "sha256": "5e07fca9a531cc7691770b351f183362528dc1ae70a762a1ebd86fd09a7a3593"
+    },
+    {
+      "path": "test/unit/application/enterprise/evidence-gap-current-access.test.ts",
+      "sha256": "9080138b472c4ab384380d3fabbab4fab84829ca3b38f6e9c649aac94f764e63"
+    },
+    {
+      "path": "test/unit/application/platform/evidence-gap-audit-display.test.ts",
+      "sha256": "a8bcf294ec658a1f2f07ea77aff4ebf5c05e220e1b035c5608a3028e761a59b2"
+    },
+    {
+      "path": "test/unit/infrastructure/persistence/evidence-gap-storage-integrity.test.ts",
+      "sha256": "1f943e14a401e9596442796a07afb2e77bc8bd288c18089ed63579547d1acee0"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "evidence-gap-native-baseline.json.raw",
+      "bytes": 152383,
+      "sha256": "676b988a6400c9e088c36a6ffed2b1edf3bf46add917b0edd821d3ef4de5aa2f"
+    },
+    {
+      "path": "before/coverage-final.json.raw",
+      "bytes": 152124,
+      "sha256": "351f6df3d40db9c091787a672b0a0fdcceddcdee6a9248c69e62089c4be7fd8a"
+    },
+    {
+      "path": "before/coverage-summary.json.raw",
+      "bytes": 3392,
+      "sha256": "3819d93e985d4db631b48880cc55a79817c22f466f68e6dbf37933ff27e733b9"
+    },
+    {
+      "path": "after/coverage-final.json.raw",
+      "bytes": 152236,
+      "sha256": "e663347b2409f3ed1702512228cacaa7f81d3fad89b96df6efa6339435ef95ee"
+    },
+    {
+      "path": "after/coverage-summary.json.raw",
+      "bytes": 3379,
+      "sha256": "65dd49eb6c653b9225177868e5023e237676a653a4ac1656cdc83c614bd74f29"
+    }
+  ],
+  "fileSummary": [
+    {
+      "path": "src/application/enterprise/access.ts",
+      "wholeBaseline": {
+        "covered": 30,
+        "total": 32
+      },
+      "scopedBefore": {
+        "covered": 29,
+        "total": 32
+      },
+      "scopedAfter": {
+        "covered": 31,
+        "total": 32
+      },
+      "wholeBaselineMissing": 2,
+      "newAgainstWholeBaseline": 2,
+      "newAgainstScopedBefore": 2,
+      "remainingWholeBaselineMissing": 0
+    },
+    {
+      "path": "src/application/enterprise/evidence-access.ts",
+      "wholeBaseline": {
+        "covered": 7,
+        "total": 8
+      },
+      "scopedBefore": {
+        "covered": 5,
+        "total": 8
+      },
+      "scopedAfter": {
+        "covered": 6,
+        "total": 8
+      },
+      "wholeBaselineMissing": 1,
+      "newAgainstWholeBaseline": 1,
+      "newAgainstScopedBefore": 1,
+      "remainingWholeBaselineMissing": 0
+    },
+    {
+      "path": "src/application/enterprise/resolve-input-manifest.ts",
+      "wholeBaseline": {
+        "covered": 32,
+        "total": 39
+      },
+      "scopedBefore": {
+        "covered": 32,
+        "total": 39
+      },
+      "scopedAfter": {
+        "covered": 39,
+        "total": 39
+      },
+      "wholeBaselineMissing": 7,
+      "newAgainstWholeBaseline": 7,
+      "newAgainstScopedBefore": 7,
+      "remainingWholeBaselineMissing": 0
+    },
+    {
+      "path": "src/application/enterprise/use-cases/list-required-evidence.ts",
+      "wholeBaseline": {
+        "covered": 27,
+        "total": 33
+      },
+      "scopedBefore": {
+        "covered": 27,
+        "total": 33
+      },
+      "scopedAfter": {
+        "covered": 33,
+        "total": 33
+      },
+      "wholeBaselineMissing": 6,
+      "newAgainstWholeBaseline": 6,
+      "newAgainstScopedBefore": 6,
+      "remainingWholeBaselineMissing": 0
+    },
+    {
+      "path": "src/application/enterprise/use-cases/review-document-extraction.ts",
+      "wholeBaseline": {
+        "covered": 1,
+        "total": 2
+      },
+      "scopedBefore": {
+        "covered": 1,
+        "total": 2
+      },
+      "scopedAfter": {
+        "covered": 2,
+        "total": 2
+      },
+      "wholeBaselineMissing": 1,
+      "newAgainstWholeBaseline": 1,
+      "newAgainstScopedBefore": 1,
+      "remainingWholeBaselineMissing": 0
+    },
+    {
+      "path": "src/application/enterprise/use-cases/review-public-reference.ts",
+      "wholeBaseline": {
+        "covered": 9,
+        "total": 12
+      },
+      "scopedBefore": {
+        "covered": 8,
+        "total": 12
+      },
+      "scopedAfter": {
+        "covered": 11,
+        "total": 12
+      },
+      "wholeBaselineMissing": 3,
+      "newAgainstWholeBaseline": 3,
+      "newAgainstScopedBefore": 3,
+      "remainingWholeBaselineMissing": 0
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "wholeBaseline": {
+        "covered": 36,
+        "total": 47
+      },
+      "scopedBefore": {
+        "covered": 33,
+        "total": 47
+      },
+      "scopedAfter": {
+        "covered": 46,
+        "total": 47
+      },
+      "wholeBaselineMissing": 11,
+      "newAgainstWholeBaseline": 10,
+      "newAgainstScopedBefore": 13,
+      "remainingWholeBaselineMissing": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "wholeBaseline": {
+        "covered": 352,
+        "total": 424
+      },
+      "scopedBefore": {
+        "covered": 321,
+        "total": 424
+      },
+      "scopedAfter": {
+        "covered": 340,
+        "total": 424
+      },
+      "wholeBaselineMissing": 72,
+      "newAgainstWholeBaseline": 18,
+      "newAgainstScopedBefore": 19,
+      "remainingWholeBaselineMissing": 54
+    }
+  ],
+  "newWholeBranches": [
+    {
+      "path": "src/application/enterprise/access.ts",
+      "branchId": "0",
+      "arm": 2,
+      "type": "switch",
+      "location": {
+        "start": {
+          "line": 45,
+          "column": 4
+        },
+        "end": {
+          "line": 46,
+          "column": null
+        }
+      },
+      "sourceLine": "case 'any_permission':",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/access.ts",
+      "branchId": "0",
+      "arm": 4,
+      "type": "switch",
+      "location": {
+        "start": {
+          "line": 49,
+          "column": 4
+        },
+        "end": {
+          "line": 49,
+          "column": null
+        }
+      },
+      "sourceLine": "case 'verified_email':",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/evidence-access.ts",
+      "branchId": "3",
+      "arm": 1,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 16,
+          "column": 12
+        },
+        "end": {
+          "line": 16,
+          "column": null
+        }
+      },
+      "sourceLine": ": 'organization_reference'",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/resolve-input-manifest.ts",
+      "branchId": "1",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 50,
+          "column": 4
+        },
+        "end": {
+          "line": 56,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 4
+    },
+    {
+      "path": "src/application/enterprise/resolve-input-manifest.ts",
+      "branchId": "7",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 74,
+          "column": 6
+        },
+        "end": {
+          "line": 74,
+          "column": null
+        }
+      },
+      "sourceLine": "if (visiting.has(identity)) throw new PlatformError('DEPENDENCY_CYCLE')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/resolve-input-manifest.ts",
+      "branchId": "8",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 75,
+          "column": 6
+        },
+        "end": {
+          "line": 75,
+          "column": null
+        }
+      },
+      "sourceLine": "if (nodes.has(identity)) return",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/resolve-input-manifest.ts",
+      "branchId": "9",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 76,
+          "column": 6
+        },
+        "end": {
+          "line": 76,
+          "column": null
+        }
+      },
+      "sourceLine": "if (nodes.size >= 256) throw new PlatformError('VALIDATION_FAILED')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/resolve-input-manifest.ts",
+      "branchId": "11",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 87,
+          "column": 6
+        },
+        "end": {
+          "line": 87,
+          "column": null
+        }
+      },
+      "sourceLine": "if (node === null) throw new PlatformError('NOT_FOUND')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/resolve-input-manifest.ts",
+      "branchId": "14",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 99,
+          "column": 6
+        },
+        "end": {
+          "line": 100,
+          "column": null
+        }
+      },
+      "sourceLine": "if (!/^[A-Za-z][A-Za-z0-9_.-]{0,199}$/.test(input.field))",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/resolve-input-manifest.ts",
+      "branchId": "18",
+      "arm": 1,
+      "type": "if",
+      "location": {
+        "start": {},
+        "end": {}
+      },
+      "sourceLine": "",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/use-cases/list-required-evidence.ts",
+      "branchId": "3",
+      "arm": 2,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 81,
+          "column": 46
+        },
+        "end": {
+          "line": 81,
+          "column": null
+        }
+      },
+      "sourceLine": "(!view.current.uses.read.allowed && view.current.uses.read.reason !== 'unconfirmed')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 2
+    },
+    {
+      "path": "src/application/enterprise/use-cases/list-required-evidence.ts",
+      "branchId": "4",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 84,
+          "column": 14
+        },
+        "end": {
+          "line": 84,
+          "column": null
+        }
+      },
+      "sourceLine": "? 'unknown'",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/use-cases/list-required-evidence.ts",
+      "branchId": "5",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 86,
+          "column": 16
+        },
+        "end": {
+          "line": 86,
+          "column": null
+        }
+      },
+      "sourceLine": "? 'withdrawn'",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 2
+    },
+    {
+      "path": "src/application/enterprise/use-cases/list-required-evidence.ts",
+      "branchId": "6",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 88,
+          "column": 18
+        },
+        "end": {
+          "line": 88,
+          "column": null
+        }
+      },
+      "sourceLine": "? 'restricted'",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 2
+    },
+    {
+      "path": "src/application/enterprise/use-cases/list-required-evidence.ts",
+      "branchId": "13",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 105,
+          "column": 14
+        },
+        "end": {
+          "line": 105,
+          "column": null
+        }
+      },
+      "sourceLine": "? null",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 2
+    },
+    {
+      "path": "src/application/enterprise/use-cases/list-required-evidence.ts",
+      "branchId": "14",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 116,
+          "column": 8
+        },
+        "end": {
+          "line": 120,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 2
+    },
+    {
+      "path": "src/application/enterprise/use-cases/review-document-extraction.ts",
+      "branchId": "0",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 34,
+          "column": 13
+        },
+        "end": {
+          "line": 34,
+          "column": null
+        }
+      },
+      "sourceLine": "? ('review_layout' as const)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/use-cases/review-public-reference.ts",
+      "branchId": "2",
+      "arm": 1,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 26,
+          "column": 12
+        },
+        "end": {
+          "line": 26,
+          "column": null
+        }
+      },
+      "sourceLine": ": 'exchange_reference'",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 6
+    },
+    {
+      "path": "src/application/enterprise/use-cases/review-public-reference.ts",
+      "branchId": "3",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 27,
+          "column": 4
+        },
+        "end": {
+          "line": 28,
+          "column": null
+        }
+      },
+      "sourceLine": "if (purpose !== expected || /^(latest|current|head)$/i.test(request.revisionId))",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 4
+    },
+    {
+      "path": "src/application/enterprise/use-cases/review-public-reference.ts",
+      "branchId": "5",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 30,
+          "column": 4
+        },
+        "end": {
+          "line": 30,
+          "column": null
+        }
+      },
+      "sourceLine": "if (reference === null) throw new PlatformError('NOT_FOUND')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "3",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 37,
+          "column": 45
+        },
+        "end": {
+          "line": 37,
+          "column": 50
+        }
+      },
+      "sourceLine": "? (query.group === 'calculation' ? [] : await tx.audit.list(organizationId, query)).map(",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "6",
+      "arm": 1,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 56,
+          "column": 54
+        },
+        "end": {
+          "line": 56,
+          "column": null
+        }
+      },
+      "sourceLine": "displayName: user?.displayName ?? null,",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 7
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "8",
+      "arm": 6,
+      "type": "switch",
+      "location": {
+        "start": {
+          "line": 110,
+          "column": 4
+        },
+        "end": {
+          "line": 111,
+          "column": null
+        }
+      },
+      "sourceLine": "default:",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "9",
+      "arm": 1,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 89,
+          "column": 8
+        },
+        "end": {
+          "line": 89,
+          "column": null
+        }
+      },
+      "sourceLine": "null",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "10",
+      "arm": 1,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 93,
+          "column": 96
+        },
+        "end": {
+          "line": 93,
+          "column": null
+        }
+      },
+      "sourceLine": "(await tx.invitations.findInOrganizations(event.target.id, [organizationId]))?.email ?? null",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "12",
+      "arm": 1,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 97,
+          "column": 94
+        },
+        "end": {
+          "line": 97,
+          "column": null
+        }
+      },
+      "sourceLine": "return userId === undefined ? null : ((await tx.users.findById(userId))?.displayName ?? null)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "13",
+      "arm": 1,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 100,
+          "column": 72
+        },
+        "end": {
+          "line": 100,
+          "column": null
+        }
+      },
+      "sourceLine": "return (await tx.users.findById(event.target.id))?.displayName ?? null",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "15",
+      "arm": 1,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 103,
+          "column": 95
+        },
+        "end": {
+          "line": 103,
+          "column": null
+        }
+      },
+      "sourceLine": "? ((await tx.projects.findInOrganizations(event.target.id, [organizationId]))?.name ?? null)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "16",
+      "arm": 1,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 109,
+          "column": 10
+        },
+        "end": {
+          "line": 109,
+          "column": null
+        }
+      },
+      "sourceLine": ": null",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "17",
+      "arm": 1,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 108,
+          "column": 12
+        },
+        "end": {
+          "line": 108,
+          "column": null
+        }
+      },
+      "sourceLine": "null)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "6",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 75,
+          "column": 4
+        },
+        "end": {
+          "line": 90,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 2
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "10",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 106,
+          "column": 4
+        },
+        "end": {
+          "line": 106,
+          "column": null
+        }
+      },
+      "sourceLine": "if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "11",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 111,
+          "column": 4
+        },
+        "end": {
+          "line": 112,
+          "column": null
+        }
+      },
+      "sourceLine": "if (enterpriseEvidenceRevisionHash(value) !== value.payloadHash)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "18",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 185,
+          "column": 4
+        },
+        "end": {
+          "line": 186,
+          "column": null
+        }
+      },
+      "sourceLine": "if (value.generation !== 0 || value.currentRevisionId !== null)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "21",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 209,
+          "column": 4
+        },
+        "end": {
+          "line": 214,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "24",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 217,
+          "column": 6
+        },
+        "end": {
+          "line": 222,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "30",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 251,
+          "column": 4
+        },
+        "end": {
+          "line": 256,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "40",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 312,
+          "column": 4
+        },
+        "end": {
+          "line": 318,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "47",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 344,
+          "column": 4
+        },
+        "end": {
+          "line": 362,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "61",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 423,
+          "column": 4
+        },
+        "end": {
+          "line": 428,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "101",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 629,
+          "column": 4
+        },
+        "end": {
+          "line": 641,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "105",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 644,
+          "column": 6
+        },
+        "end": {
+          "line": 649,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "116",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 688,
+          "column": 4
+        },
+        "end": {
+          "line": 689,
+          "column": null
+        }
+      },
+      "sourceLine": "if (row.catalog_evidence_id !== null || row.catalog_scope_key !== null)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "118",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 690,
+          "column": 4
+        },
+        "end": {
+          "line": 694,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "120",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 699,
+          "column": 4
+        },
+        "end": {
+          "line": 699,
+          "column": null
+        }
+      },
+      "sourceLine": "if (body === undefined) return null",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "121",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 701,
+          "column": 4
+        },
+        "end": {
+          "line": 702,
+          "column": null
+        }
+      },
+      "sourceLine": "if (body.raw_bytes_hash !== hash(bytes) || body.byte_length !== bytes.byteLength)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 2
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "124",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 725,
+          "column": 4
+        },
+        "end": {
+          "line": 733,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "137",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 816,
+          "column": 4
+        },
+        "end": {
+          "line": 825,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    }
+  ],
+  "newScopedBranches": [
+    {
+      "path": "src/application/enterprise/access.ts",
+      "branchId": "0",
+      "arm": 2,
+      "type": "switch",
+      "location": {
+        "start": {
+          "line": 45,
+          "column": 4
+        },
+        "end": {
+          "line": 46,
+          "column": null
+        }
+      },
+      "sourceLine": "case 'any_permission':",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/access.ts",
+      "branchId": "0",
+      "arm": 4,
+      "type": "switch",
+      "location": {
+        "start": {
+          "line": 49,
+          "column": 4
+        },
+        "end": {
+          "line": 49,
+          "column": null
+        }
+      },
+      "sourceLine": "case 'verified_email':",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/evidence-access.ts",
+      "branchId": "3",
+      "arm": 1,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 16,
+          "column": 12
+        },
+        "end": {
+          "line": 16,
+          "column": null
+        }
+      },
+      "sourceLine": ": 'organization_reference'",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/resolve-input-manifest.ts",
+      "branchId": "1",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 50,
+          "column": 4
+        },
+        "end": {
+          "line": 56,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 4
+    },
+    {
+      "path": "src/application/enterprise/resolve-input-manifest.ts",
+      "branchId": "7",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 74,
+          "column": 6
+        },
+        "end": {
+          "line": 74,
+          "column": null
+        }
+      },
+      "sourceLine": "if (visiting.has(identity)) throw new PlatformError('DEPENDENCY_CYCLE')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/resolve-input-manifest.ts",
+      "branchId": "8",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 75,
+          "column": 6
+        },
+        "end": {
+          "line": 75,
+          "column": null
+        }
+      },
+      "sourceLine": "if (nodes.has(identity)) return",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/resolve-input-manifest.ts",
+      "branchId": "9",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 76,
+          "column": 6
+        },
+        "end": {
+          "line": 76,
+          "column": null
+        }
+      },
+      "sourceLine": "if (nodes.size >= 256) throw new PlatformError('VALIDATION_FAILED')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/resolve-input-manifest.ts",
+      "branchId": "11",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 87,
+          "column": 6
+        },
+        "end": {
+          "line": 87,
+          "column": null
+        }
+      },
+      "sourceLine": "if (node === null) throw new PlatformError('NOT_FOUND')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/resolve-input-manifest.ts",
+      "branchId": "14",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 99,
+          "column": 6
+        },
+        "end": {
+          "line": 100,
+          "column": null
+        }
+      },
+      "sourceLine": "if (!/^[A-Za-z][A-Za-z0-9_.-]{0,199}$/.test(input.field))",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/resolve-input-manifest.ts",
+      "branchId": "18",
+      "arm": 1,
+      "type": "if",
+      "location": {
+        "start": {},
+        "end": {}
+      },
+      "sourceLine": "",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/use-cases/list-required-evidence.ts",
+      "branchId": "3",
+      "arm": 2,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 81,
+          "column": 46
+        },
+        "end": {
+          "line": 81,
+          "column": null
+        }
+      },
+      "sourceLine": "(!view.current.uses.read.allowed && view.current.uses.read.reason !== 'unconfirmed')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 2
+    },
+    {
+      "path": "src/application/enterprise/use-cases/list-required-evidence.ts",
+      "branchId": "4",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 84,
+          "column": 14
+        },
+        "end": {
+          "line": 84,
+          "column": null
+        }
+      },
+      "sourceLine": "? 'unknown'",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/use-cases/list-required-evidence.ts",
+      "branchId": "5",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 86,
+          "column": 16
+        },
+        "end": {
+          "line": 86,
+          "column": null
+        }
+      },
+      "sourceLine": "? 'withdrawn'",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 2
+    },
+    {
+      "path": "src/application/enterprise/use-cases/list-required-evidence.ts",
+      "branchId": "6",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 88,
+          "column": 18
+        },
+        "end": {
+          "line": 88,
+          "column": null
+        }
+      },
+      "sourceLine": "? 'restricted'",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 2
+    },
+    {
+      "path": "src/application/enterprise/use-cases/list-required-evidence.ts",
+      "branchId": "13",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 105,
+          "column": 14
+        },
+        "end": {
+          "line": 105,
+          "column": null
+        }
+      },
+      "sourceLine": "? null",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 2
+    },
+    {
+      "path": "src/application/enterprise/use-cases/list-required-evidence.ts",
+      "branchId": "14",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 116,
+          "column": 8
+        },
+        "end": {
+          "line": 120,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 2
+    },
+    {
+      "path": "src/application/enterprise/use-cases/review-document-extraction.ts",
+      "branchId": "0",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 34,
+          "column": 13
+        },
+        "end": {
+          "line": 34,
+          "column": null
+        }
+      },
+      "sourceLine": "? ('review_layout' as const)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/enterprise/use-cases/review-public-reference.ts",
+      "branchId": "2",
+      "arm": 1,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 26,
+          "column": 12
+        },
+        "end": {
+          "line": 26,
+          "column": null
+        }
+      },
+      "sourceLine": ": 'exchange_reference'",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 6
+    },
+    {
+      "path": "src/application/enterprise/use-cases/review-public-reference.ts",
+      "branchId": "3",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 27,
+          "column": 4
+        },
+        "end": {
+          "line": 28,
+          "column": null
+        }
+      },
+      "sourceLine": "if (purpose !== expected || /^(latest|current|head)$/i.test(request.revisionId))",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 4
+    },
+    {
+      "path": "src/application/enterprise/use-cases/review-public-reference.ts",
+      "branchId": "5",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 30,
+          "column": 4
+        },
+        "end": {
+          "line": 30,
+          "column": null
+        }
+      },
+      "sourceLine": "if (reference === null) throw new PlatformError('NOT_FOUND')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "3",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 37,
+          "column": 45
+        },
+        "end": {
+          "line": 37,
+          "column": 50
+        }
+      },
+      "sourceLine": "? (query.group === 'calculation' ? [] : await tx.audit.list(organizationId, query)).map(",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "6",
+      "arm": 1,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 56,
+          "column": 54
+        },
+        "end": {
+          "line": 56,
+          "column": null
+        }
+      },
+      "sourceLine": "displayName: user?.displayName ?? null,",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 7
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "8",
+      "arm": 5,
+      "type": "switch",
+      "location": {
+        "start": {
+          "line": 105,
+          "column": 4
+        },
+        "end": {
+          "line": 109,
+          "column": null
+        }
+      },
+      "sourceLine": "case 'scenario':",
+      "wholeBaselineHits": 10,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 2
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "8",
+      "arm": 6,
+      "type": "switch",
+      "location": {
+        "start": {
+          "line": 110,
+          "column": 4
+        },
+        "end": {
+          "line": 111,
+          "column": null
+        }
+      },
+      "sourceLine": "default:",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "9",
+      "arm": 1,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 89,
+          "column": 8
+        },
+        "end": {
+          "line": 89,
+          "column": null
+        }
+      },
+      "sourceLine": "null",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "10",
+      "arm": 1,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 93,
+          "column": 96
+        },
+        "end": {
+          "line": 93,
+          "column": null
+        }
+      },
+      "sourceLine": "(await tx.invitations.findInOrganizations(event.target.id, [organizationId]))?.email ?? null",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "12",
+      "arm": 1,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 97,
+          "column": 94
+        },
+        "end": {
+          "line": 97,
+          "column": null
+        }
+      },
+      "sourceLine": "return userId === undefined ? null : ((await tx.users.findById(userId))?.displayName ?? null)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "13",
+      "arm": 1,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 100,
+          "column": 72
+        },
+        "end": {
+          "line": 100,
+          "column": null
+        }
+      },
+      "sourceLine": "return (await tx.users.findById(event.target.id))?.displayName ?? null",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "15",
+      "arm": 1,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 103,
+          "column": 95
+        },
+        "end": {
+          "line": 103,
+          "column": null
+        }
+      },
+      "sourceLine": "? ((await tx.projects.findInOrganizations(event.target.id, [organizationId]))?.name ?? null)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "16",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 106,
+          "column": 38
+        },
+        "end": {
+          "line": 108,
+          "column": null
+        }
+      },
+      "sourceLine": "return hasProjectRepositories(tx)",
+      "wholeBaselineHits": 10,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "16",
+      "arm": 1,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 109,
+          "column": 10
+        },
+        "end": {
+          "line": 109,
+          "column": null
+        }
+      },
+      "sourceLine": ": null",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "17",
+      "arm": 0,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 106,
+          "column": 38
+        },
+        "end": {
+          "line": 107,
+          "column": null
+        }
+      },
+      "sourceLine": "return hasProjectRepositories(tx)",
+      "wholeBaselineHits": 10,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "17",
+      "arm": 1,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 108,
+          "column": 12
+        },
+        "end": {
+          "line": 108,
+          "column": null
+        }
+      },
+      "sourceLine": "null)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "6",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 75,
+          "column": 4
+        },
+        "end": {
+          "line": 90,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 2
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "10",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 106,
+          "column": 4
+        },
+        "end": {
+          "line": 106,
+          "column": null
+        }
+      },
+      "sourceLine": "if (!parsed.success) throw new PlatformError('INTEGRITY_VIOLATION')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "11",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 111,
+          "column": 4
+        },
+        "end": {
+          "line": 112,
+          "column": null
+        }
+      },
+      "sourceLine": "if (enterpriseEvidenceRevisionHash(value) !== value.payloadHash)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "18",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 185,
+          "column": 4
+        },
+        "end": {
+          "line": 186,
+          "column": null
+        }
+      },
+      "sourceLine": "if (value.generation !== 0 || value.currentRevisionId !== null)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "21",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 209,
+          "column": 4
+        },
+        "end": {
+          "line": 214,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "24",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 217,
+          "column": 6
+        },
+        "end": {
+          "line": 222,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "29",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 250,
+          "column": 4
+        },
+        "end": {
+          "line": 250,
+          "column": null
+        }
+      },
+      "sourceLine": "if (result === null) return null",
+      "wholeBaselineHits": 5,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 2
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "30",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 251,
+          "column": 4
+        },
+        "end": {
+          "line": 256,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "40",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 312,
+          "column": 4
+        },
+        "end": {
+          "line": 318,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "47",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 344,
+          "column": 4
+        },
+        "end": {
+          "line": 362,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "61",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 423,
+          "column": 4
+        },
+        "end": {
+          "line": 428,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "101",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 629,
+          "column": 4
+        },
+        "end": {
+          "line": 641,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "105",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 644,
+          "column": 6
+        },
+        "end": {
+          "line": 649,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "116",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 688,
+          "column": 4
+        },
+        "end": {
+          "line": 689,
+          "column": null
+        }
+      },
+      "sourceLine": "if (row.catalog_evidence_id !== null || row.catalog_scope_key !== null)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "118",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 690,
+          "column": 4
+        },
+        "end": {
+          "line": 694,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "120",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 699,
+          "column": 4
+        },
+        "end": {
+          "line": 699,
+          "column": null
+        }
+      },
+      "sourceLine": "if (body === undefined) return null",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "121",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 701,
+          "column": 4
+        },
+        "end": {
+          "line": 702,
+          "column": null
+        }
+      },
+      "sourceLine": "if (body.raw_bytes_hash !== hash(bytes) || body.byte_length !== bytes.byteLength)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 2
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "124",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 725,
+          "column": 4
+        },
+        "end": {
+          "line": 733,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "137",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 816,
+          "column": 4
+        },
+        "end": {
+          "line": 825,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 1
+    }
+  ],
+  "remainingWholeBranches": [
+    {
+      "path": "src/application/platform/use-cases/organizations/list-audit-events.ts",
+      "branchId": "11",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 97,
+          "column": 36
+        },
+        "end": {
+          "line": 97,
+          "column": 45
+        }
+      },
+      "sourceLine": "return userId === undefined ? null : ((await tx.users.findById(userId))?.displayName ?? null)",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "13",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 124,
+          "column": 4
+        },
+        "end": {
+          "line": 129,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "27",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 233,
+          "column": 4
+        },
+        "end": {
+          "line": 238,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "33",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 269,
+          "column": 4
+        },
+        "end": {
+          "line": 269,
+          "column": null
+        }
+      },
+      "sourceLine": "if (row === undefined) throw new PlatformError('NOT_FOUND')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "36",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 277,
+          "column": 4
+        },
+        "end": {
+          "line": 282,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "55",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 385,
+          "column": 4
+        },
+        "end": {
+          "line": 385,
+          "column": null
+        }
+      },
+      "sourceLine": "if (control === null) throw new PlatformError('NOT_FOUND')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "58",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 393,
+          "column": 4
+        },
+        "end": {
+          "line": 399,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "63",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 437,
+          "column": 4
+        },
+        "end": {
+          "line": 437,
+          "column": null
+        }
+      },
+      "sourceLine": "if (control === null) throw new PlatformError('NOT_FOUND')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "64",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 438,
+          "column": 4
+        },
+        "end": {
+          "line": 442,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "66",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 445,
+          "column": 4
+        },
+        "end": {
+          "line": 451,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "67",
+      "arm": 3,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 449,
+          "column": 8
+        },
+        "end": {
+          "line": 449,
+          "column": null
+        }
+      },
+      "sourceLine": "['available', 'unconfirmed'].includes(value.state))",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "69",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 455,
+          "column": 6
+        },
+        "end": {
+          "line": 461,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "76",
+      "arm": 1,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 486,
+          "column": 57
+        },
+        "end": {
+          "line": 486,
+          "column": null
+        }
+      },
+      "sourceLine": "if (control.state !== 'available' && !(allowDraft && control.state === 'unconfirmed'))",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "78",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 490,
+          "column": 4
+        },
+        "end": {
+          "line": 490,
+          "column": null
+        }
+      },
+      "sourceLine": "if (control.currentRightsRevisionId === null) throw new PlatformError('VALIDATION_REQUIRED')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "79",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 492,
+          "column": 4
+        },
+        "end": {
+          "line": 492,
+          "column": null
+        }
+      },
+      "sourceLine": "if (rights === null) throw new PlatformError('INTEGRITY_VIOLATION')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "81",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 515,
+          "column": 4
+        },
+        "end": {
+          "line": 521,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "86",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 540,
+          "column": 6
+        },
+        "end": {
+          "line": 540,
+          "column": null
+        }
+      },
+      "sourceLine": "if (!same(current.id, rights.id)) throw new PlatformError('VALIDATION_BLOCKED')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "91",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 561,
+          "column": 8
+        },
+        "end": {
+          "line": 561,
+          "column": null
+        }
+      },
+      "sourceLine": "if (existing === undefined) throw new PlatformError('INTEGRITY_VIOLATION')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "92",
+      "arm": 1,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 584,
+          "column": 13
+        },
+        "end": {
+          "line": 584,
+          "column": null
+        }
+      },
+      "sourceLine": "} else throw new PlatformError('VALIDATION_FAILED')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "93",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 564,
+          "column": 8
+        },
+        "end": {
+          "line": 570,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "95",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 574,
+          "column": 8
+        },
+        "end": {
+          "line": 581,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "107",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 650,
+          "column": 11
+        },
+        "end": {
+          "line": 655,
+          "column": null
+        }
+      },
+      "sourceLine": "} else if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "111",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 664,
+          "column": 6
+        },
+        "end": {
+          "line": 670,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "113",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 675,
+          "column": 6
+        },
+        "end": {
+          "line": 675,
+          "column": null
+        }
+      },
+      "sourceLine": "if (file === null) return null",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "114",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 676,
+          "column": 6
+        },
+        "end": {
+          "line": 685,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "127",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 735,
+          "column": 6
+        },
+        "end": {
+          "line": 736,
+          "column": null
+        }
+      },
+      "sourceLine": "if (capture.storage.kind !== 'catalog' || value.context.scope !== 'public')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "129",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 743,
+          "column": 6
+        },
+        "end": {
+          "line": 749,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "131",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 757,
+          "column": 4
+        },
+        "end": {
+          "line": 757,
+          "column": null
+        }
+      },
+      "sourceLine": "if (value.captureRevisionId === value.id) throw new PlatformError('VALIDATION_FAILED')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "140",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 832,
+          "column": 4
+        },
+        "end": {
+          "line": 855,
+          "column": null
+        }
+      },
+      "sourceLine": "if (target.type === 'catalog_reference') {",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "141",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 833,
+          "column": 6
+        },
+        "end": {
+          "line": 833,
+          "column": null
+        }
+      },
+      "sourceLine": "if (context.scope !== 'public') throw new PlatformError('VALIDATION_FAILED')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "141",
+      "arm": 1,
+      "type": "if",
+      "location": {
+        "start": {},
+        "end": {}
+      },
+      "sourceLine": "",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "142",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 837,
+          "column": 6
+        },
+        "end": {
+          "line": 837,
+          "column": null
+        }
+      },
+      "sourceLine": "if (found.rows.length !== 1) throw new PlatformError('NOT_FOUND')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "142",
+      "arm": 1,
+      "type": "if",
+      "location": {
+        "start": {},
+        "end": {}
+      },
+      "sourceLine": "",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "143",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 839,
+          "column": 6
+        },
+        "end": {
+          "line": 839,
+          "column": null
+        }
+      },
+      "sourceLine": "if (context.scope !== 'organization') throw new PlatformError('VALIDATION_FAILED')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "145",
+      "arm": 1,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 845,
+          "column": 16
+        },
+        "end": {
+          "line": 845,
+          "column": null
+        }
+      },
+      "sourceLine": ": 'enterprise_resource_pool_revisions',",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "147",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 850,
+          "column": 6
+        },
+        "end": {
+          "line": 854,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "150",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 859,
+          "column": 4
+        },
+        "end": {
+          "line": 859,
+          "column": null
+        }
+      },
+      "sourceLine": "if (evidence === null) throw new PlatformError('NOT_FOUND')",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "151",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 861,
+          "column": 4
+        },
+        "end": {
+          "line": 873,
+          "column": null
+        }
+      },
+      "sourceLine": "if (value.reviewedAs !== 'general_reference') {",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "152",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 863,
+          "column": 60
+        },
+        "end": {
+          "line": 863,
+          "column": 84
+        }
+      },
+      "sourceLine": "value.reviewedAs === 'executed_customer_contract' ? 'commercial_contract' : 'telemetry'",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "152",
+      "arm": 1,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 863,
+          "column": 84
+        },
+        "end": {
+          "line": 863,
+          "column": null
+        }
+      },
+      "sourceLine": "value.reviewedAs === 'executed_customer_contract' ? 'commercial_contract' : 'telemetry'",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "153",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 864,
+          "column": 6
+        },
+        "end": {
+          "line": 872,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "153",
+      "arm": 1,
+      "type": "if",
+      "location": {
+        "start": {},
+        "end": {}
+      },
+      "sourceLine": "",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "154",
+      "arm": 0,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 865,
+          "column": 8
+        },
+        "end": {
+          "line": 865,
+          "column": null
+        }
+      },
+      "sourceLine": "evidence.context.scope !== 'organization' ||",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "154",
+      "arm": 1,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 866,
+          "column": 8
+        },
+        "end": {
+          "line": 866,
+          "column": null
+        }
+      },
+      "sourceLine": "evidence.context.dataMode !== 'customer' ||",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "154",
+      "arm": 2,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 867,
+          "column": 8
+        },
+        "end": {
+          "line": 867,
+          "column": null
+        }
+      },
+      "sourceLine": "evidence.provenance.sourceKind !== expected ||",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "154",
+      "arm": 3,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 868,
+          "column": 8
+        },
+        "end": {
+          "line": 868,
+          "column": null
+        }
+      },
+      "sourceLine": "dependencies.capture.capture.mode !== 'stored' ||",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "154",
+      "arm": 4,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 869,
+          "column": 8
+        },
+        "end": {
+          "line": 869,
+          "column": null
+        }
+      },
+      "sourceLine": "dependencies.capture.capture.byteLength === 0 ||",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "154",
+      "arm": 5,
+      "type": "binary-expr",
+      "location": {
+        "start": {
+          "line": 870,
+          "column": 8
+        },
+        "end": {
+          "line": 870,
+          "column": null
+        }
+      },
+      "sourceLine": "evidence.provenance.syntheticDependency",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "155",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 880,
+          "column": 4
+        },
+        "end": {
+          "line": 884,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "159",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 892,
+          "column": 6
+        },
+        "end": {
+          "line": 896,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "161",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 928,
+          "column": 46
+        },
+        "end": {
+          "line": 928,
+          "column": 53
+        }
+      },
+      "sourceLine": "target.type === 'catalog_reference' ? null : target.entityId,",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "164",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 936,
+          "column": 46
+        },
+        "end": {
+          "line": 936,
+          "column": 66
+        }
+      },
+      "sourceLine": "target.type === 'catalog_reference' ? target.revisionId : null,",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "165",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 937,
+          "column": 46
+        },
+        "end": {
+          "line": 937,
+          "column": 57
+        }
+      },
+      "sourceLine": "target.type === 'catalog_reference' ? 'public' : null,",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "169",
+      "arm": 0,
+      "type": "if",
+      "location": {
+        "start": {
+          "line": 961,
+          "column": 4
+        },
+        "end": {
+          "line": 977,
+          "column": null
+        }
+      },
+      "sourceLine": "if (",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "branchId": "171",
+      "arm": 0,
+      "type": "cond-expr",
+      "location": {
+        "start": {
+          "line": 967,
+          "column": 46
+        },
+        "end": {
+          "line": 967,
+          "column": 53
+        }
+      },
+      "sourceLine": "target.type === 'catalog_reference' ? null : target.entityId,",
+      "wholeBaselineHits": 0,
+      "scopedBeforeHits": 0,
+      "scopedAfterHits": 0
+    }
+  ]
+}

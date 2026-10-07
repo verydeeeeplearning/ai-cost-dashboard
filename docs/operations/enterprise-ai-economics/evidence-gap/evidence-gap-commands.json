@@ -1,0 +1,98 @@
+{
+  "format": "ai-cost-dashboard/evidence-gap-commands",
+  "version": 1,
+  "baselineHead": "d367d566d0f443f9a2e8aa7719015431cd2169f2",
+  "existingTestFiles": [
+    "test/unit/application/enterprise/evidence-manifest.test.ts",
+    "test/unit/application/enterprise/evidence-fixed-view.test.ts",
+    "test/unit/application/enterprise/access.test.ts",
+    "test/unit/infrastructure/enterprise/document-extraction.test.ts",
+    "test/unit/infrastructure/enterprise/public-evidence.test.ts",
+    "test/unit/application/platform/use-cases/organizations/invitation-actions.test.ts",
+    "test/unit/application/platform/use-cases/projects/activity.test.ts",
+    "test/unit/infrastructure/persistence/enterprise-evidence-schema.test.ts",
+    "test/integration/db/enterprise/evidence-repository.test.ts",
+    "test/integration/db/enterprise/evidence-lifecycle.test.ts",
+    "test/integration/db/enterprise/evidence-recording.test.ts",
+    "test/unit/application/enterprise/evidence-rights-guards.test.ts"
+  ],
+  "newTestFiles": [
+    "test/unit/application/enterprise/evidence-gap-manifest.test.ts",
+    "test/unit/application/enterprise/evidence-gap-current-access.test.ts",
+    "test/unit/application/platform/evidence-gap-audit-display.test.ts",
+    "test/unit/infrastructure/persistence/evidence-gap-storage-integrity.test.ts"
+  ],
+  "newFixture": "test/support/enterprise-evidence-gap.ts",
+  "sourceIncludes": [
+    "src/application/enterprise/resolve-input-manifest.ts",
+    "src/application/enterprise/use-cases/list-required-evidence.ts",
+    "src/application/enterprise/use-cases/review-public-reference.ts",
+    "src/application/enterprise/use-cases/review-document-extraction.ts",
+    "src/application/enterprise/access.ts",
+    "src/application/enterprise/evidence-access.ts",
+    "src/application/platform/use-cases/organizations/list-audit-events.ts",
+    "src/infrastructure/db/repositories/enterprise-evidence-repository.ts"
+  ],
+  "commands": {
+    "before": "pnpm exec vitest run test/unit/application/enterprise/evidence-manifest.test.ts test/unit/application/enterprise/evidence-fixed-view.test.ts test/unit/application/enterprise/access.test.ts test/unit/infrastructure/enterprise/document-extraction.test.ts test/unit/infrastructure/enterprise/public-evidence.test.ts test/unit/application/platform/use-cases/organizations/invitation-actions.test.ts test/unit/application/platform/use-cases/projects/activity.test.ts test/unit/infrastructure/persistence/enterprise-evidence-schema.test.ts test/integration/db/enterprise/evidence-repository.test.ts test/integration/db/enterprise/evidence-lifecycle.test.ts test/integration/db/enterprise/evidence-recording.test.ts test/unit/application/enterprise/evidence-rights-guards.test.ts --coverage --coverage.reporter=json --coverage.reporter=json-summary --coverage.reporter=text --coverage.reportsDirectory=docs/operations/enterprise-ai-economics/evidence-gap/before --coverage.include=src/application/enterprise/resolve-input-manifest.ts --coverage.include=src/application/enterprise/use-cases/list-required-evidence.ts --coverage.include=src/application/enterprise/use-cases/review-public-reference.ts --coverage.include=src/application/enterprise/use-cases/review-document-extraction.ts --coverage.include=src/application/enterprise/access.ts --coverage.include=src/application/enterprise/evidence-access.ts --coverage.include=src/application/platform/use-cases/organizations/list-audit-events.ts --coverage.include=src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+    "after": "pnpm exec vitest run test/unit/application/enterprise/evidence-manifest.test.ts test/unit/application/enterprise/evidence-fixed-view.test.ts test/unit/application/enterprise/access.test.ts test/unit/infrastructure/enterprise/document-extraction.test.ts test/unit/infrastructure/enterprise/public-evidence.test.ts test/unit/application/platform/use-cases/organizations/invitation-actions.test.ts test/unit/application/platform/use-cases/projects/activity.test.ts test/unit/infrastructure/persistence/enterprise-evidence-schema.test.ts test/integration/db/enterprise/evidence-repository.test.ts test/integration/db/enterprise/evidence-lifecycle.test.ts test/integration/db/enterprise/evidence-recording.test.ts test/unit/application/enterprise/evidence-rights-guards.test.ts test/unit/application/enterprise/evidence-gap-manifest.test.ts test/unit/application/enterprise/evidence-gap-current-access.test.ts test/unit/application/platform/evidence-gap-audit-display.test.ts test/unit/infrastructure/persistence/evidence-gap-storage-integrity.test.ts --coverage --coverage.reporter=json --coverage.reporter=json-summary --coverage.reporter=text --coverage.reportsDirectory=docs/operations/enterprise-ai-economics/evidence-gap/after --coverage.include=src/application/enterprise/resolve-input-manifest.ts --coverage.include=src/application/enterprise/use-cases/list-required-evidence.ts --coverage.include=src/application/enterprise/use-cases/review-public-reference.ts --coverage.include=src/application/enterprise/use-cases/review-document-extraction.ts --coverage.include=src/application/enterprise/access.ts --coverage.include=src/application/enterprise/evidence-access.ts --coverage.include=src/application/platform/use-cases/organizations/list-audit-events.ts --coverage.include=src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+    "typecheck": "pnpm typecheck",
+    "eslint": "pnpm exec eslint test/support/enterprise-evidence-gap.ts test/unit/application/enterprise/evidence-gap-manifest.test.ts test/unit/application/enterprise/evidence-gap-current-access.test.ts test/unit/application/platform/evidence-gap-audit-display.test.ts test/unit/infrastructure/persistence/evidence-gap-storage-integrity.test.ts",
+    "architecture": "pnpm lint:arch",
+    "branchDelta": "node docs/operations/enterprise-ai-economics/evidence-gap/evidence-gap-branch-delta.mjs",
+    "reportScriptLint": "pnpm exec eslint docs/operations/enterprise-ai-economics/evidence-gap/evidence-gap-branch-delta.mjs",
+    "graft": "pnpm graft:map"
+  },
+  "outputs": "Append .raw to native coverage JSON after run; report script reads retained bytes",
+  "dataBoundary": {
+    "newTests": "typed synthetic ports + real domain/use-case/strict reader implementations",
+    "databaseFaultTests": "SQL execute port double; no SQL triggers disabled",
+    "existingRegressions": "17 actual PGlite evidence DB tests retained",
+    "customer": "synthetic customer-mode fixture; actual customer connectors unrun",
+    "public": "existing fixed public data untouched; exchange reference unit port explicitly synthetic"
+  },
+  "checks": {
+    "before": {
+      "filesPassed": 12,
+      "testsPassed": 125,
+      "durationSeconds": 21.18,
+      "exitCode": 1,
+      "reason": "scoped coverage below unchanged thresholds"
+    },
+    "after": {
+      "filesPassed": 16,
+      "testsPassed": 180,
+      "newTestsPassed": 55,
+      "durationSeconds": 19.46,
+      "exitCode": 0
+    },
+    "typecheck": {
+      "exitCode": 0
+    },
+    "eslint": {
+      "exitCode": 0
+    },
+    "architecture": {
+      "exitCode": 0,
+      "modules": 1516,
+      "dependencies": 7625
+    },
+    "latestWholeCoverage": "UNRUN",
+    "branchDelta": {
+      "exitCode": 0,
+      "wholeNewBranches": 48,
+      "scopedNewBranches": 52,
+      "lostScopedBranches": 0
+    },
+    "reportScriptLint": {
+      "exitCode": 0
+    },
+    "format": {
+      "exitCode": 0,
+      "scope": "new fixture/tests + authored JSON/MJS; repository ignores Markdown"
+    },
+    "graft": {
+      "exitCode": 0
+    }
+  }
+}

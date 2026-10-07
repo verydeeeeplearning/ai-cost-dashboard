@@ -1,0 +1,32 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-gap
+      Coverage enabled with v8
+
+
+ Test Files  16 passed (16)
+      Tests  180 passed (180)
+   Start at  07:09:39
+   Duration  19.46s (tests 69%, transform 17%, import 13%, worker 1%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   88.18 |    85.09 |     100 |   92.28 |
+ ...ion/enterprise |     100 |     96.2 |     100 |     100 |
+  access.ts        |     100 |    96.87 |     100 |     100 | 81
+  ...nce-access.ts |     100 |       75 |     100 |     100 | 10-12
+ ...rise/use-cases |     100 |    97.87 |     100 |     100 |
+  ...-reference.ts |     100 |    91.66 |     100 |     100 | 22
+ .../organizations |     100 |    97.87 |     100 |     100 |
+  ...dit-events.ts |     100 |    97.87 |     100 |     100 | 97
+ ...b/repositories |   83.08 |    80.18 |     100 |   88.85 |
+  ...repository.ts |   83.08 |    80.18 |     100 |   88.85 | ...91-896,960,977
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 88.18% ( 418/474 )
+Branches     : 85.09% ( 508/597 )
+Functions    : 100% ( 69/69 )
+Lines        : 92.28% ( 395/428 )
+================================================================================

@@ -1,0 +1,38 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-gap
+      Coverage enabled with v8
+
+
+ Test Files  12 passed (12)
+      Tests  125 passed (125)
+   Start at  07:09:24
+   Duration  21.18s (tests 82%, transform 9%, import 8%, worker 1%)
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   81.64 |    76.38 |     100 |   86.91 |
+ ...ion/enterprise |   92.04 |    83.54 |     100 |   96.15 |
+  access.ts        |   96.42 |    90.62 |     100 |   96.15 | 46
+  ...nce-access.ts |     100 |     62.5 |     100 |     100 | 10-14
+  ...t-manifest.ts |   89.09 |    82.05 |     100 |   95.83 | 56,100
+ ...rise/use-cases |   91.17 |    76.59 |     100 |   93.93 |
+  ...d-evidence.ts |      95 |    81.81 |     100 |      95 | 120
+  ...extraction.ts |     100 |       50 |     100 |     100 | 33
+  ...-reference.ts |      80 |    66.66 |     100 |   88.88 | 28
+ .../organizations |   90.47 |    70.21 |     100 |   90.47 |
+  ...dit-events.ts |   90.47 |    70.21 |     100 |   90.47 | 106-111
+ ...b/repositories |   77.34 |     75.7 |     100 |   83.44 |
+  ...repository.ts |   77.34 |     75.7 |     100 |   83.44 | ...91-896,960,977
+-------------------|---------|----------|---------|---------|-------------------
+
+=============================== Coverage summary ===============================
+Statements   : 81.64% ( 387/474 )
+Branches     : 76.38% ( 456/597 )
+Functions    : 100% ( 69/69 )
+Lines        : 86.91% ( 372/428 )
+================================================================================
+ERROR: Coverage for branches (78.03%) does not meet "src/application/**" threshold (90%)
+ERROR: Coverage for statements (77.34%) does not meet "src/infrastructure/**" threshold (80%)
+ERROR: Coverage for branches (75.7%) does not meet "src/infrastructure/**" threshold (80%)
