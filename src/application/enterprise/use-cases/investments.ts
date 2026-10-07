@@ -33,6 +33,7 @@ import {
   assertPortfolioDecisionRecord,
   assertPortfolioAuthorization,
   type PortfolioAuthorizationRecord,
+  type PortfolioDecisionRecord,
 } from '@/domain/enterprise/portfolio-authorization'
 import {
   assertBudgetCommitmentLink,
@@ -1537,6 +1538,47 @@ export class EnterpriseInvestments {
         tx,
       )
     })
+  }
+  /** 저장한 현재 선택을 읽으며 GET으로 선택·승인·감사 사건을 추가하지 않는다. */
+  async readCurrentDecision(
+    context: RequestContext,
+    input: { scope: EnterpriseScope; portfolioId: string },
+  ): Promise<PortfolioDecisionRecord | null> {
+    let references: readonly EnterpriseDataReference[] = []
+    const record = await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
+      await tx.currentAccess.requireReadAccess(
+        this.request(context, input.scope, 'enterprise.read'),
+      )
+      const identity = present(await tx.portfolios.getById(input.scope, input.portfolioId))
+      const decision = await tx.portfolios.getCurrentDecision(input.scope, identity.id)
+      if (decision !== null) {
+        const fixed = await this.fixed(
+          tx,
+          context,
+          {
+            ...input,
+            evaluationRunId: decision.evaluationRunId,
+            fingerprint: decision.fingerprint,
+          },
+          'enterprise.read',
+        )
+        references = fixed.references
+      } else {
+        const revision = present(
+          await tx.portfolios.getRevision(input.scope, present(identity.currentRevisionId)),
+        )
+        if (!same(revision.entityId, identity.id)) throw new PlatformError('INTEGRITY_VIOLATION')
+        references = (await this.loadPortfolioInputs(tx, context, revision, 'enterprise.read'))
+          .references
+      }
+      return decision
+    })
+    await this.dependencies.unitOfWork.readSnapshot((tx) =>
+      tx.currentAccess.requireReadAccess(
+        this.request(context, input.scope, 'enterprise.read', references),
+      ),
+    )
+    return record
   }
   async readEvaluation(
     context: RequestContext,

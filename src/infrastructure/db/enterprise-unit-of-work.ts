@@ -69,6 +69,7 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
       getRevision: portfolios.getRevision.bind(portfolios),
       getEvaluation: portfolios.getEvaluation.bind(portfolios),
       listEvaluations: portfolios.listEvaluations.bind(portfolios),
+      getCurrentDecision: portfolios.getCurrentDecision.bind(portfolios),
       getDecision: portfolios.getDecision.bind(portfolios),
       getAuthorization: portfolios.getAuthorization.bind(portfolios),
       getCurrentAuthorization: portfolios.getCurrentAuthorization.bind(portfolios),

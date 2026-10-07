@@ -1,0 +1,99 @@
+{
+  "baseHead": "9db83483564074ad9eef7c7ed452693f62e8003f",
+  "scope": "demo synthetic + actual formal-migration PGlite/production UoW, customer/production unrun",
+  "commands": [
+    {
+      "metadata": "red-command.json",
+      "exit": 1,
+      "startUtc": "2026-10-07T21:04:51.7514609Z",
+      "endUtc": "2026-10-07T21:05:02.9280717Z",
+      "command": "vitest portfolio-current-decision RED"
+    },
+    {
+      "metadata": "final-command.json",
+      "startUtc": "2026-10-07T21:08:12.9727120Z",
+      "command": "vitest current decision/original portfolio HTTP and DB",
+      "endUtc": "2026-10-07T21:08:31.0932466Z",
+      "exit": 0
+    },
+    {
+      "metadata": "typed-final-command.json",
+      "command": "vitest current decision after fixture UoW type correction",
+      "exit": 0,
+      "endUtc": "2026-10-07T21:11:43.6723680Z",
+      "startUtc": "2026-10-07T21:11:26.9497991Z"
+    },
+    {
+      "metadata": "typecheck-final-command.json",
+      "exit": 0,
+      "endUtc": "2026-10-07T21:11:42.5651187Z",
+      "command": "pnpm typecheck",
+      "startUtc": "2026-10-07T21:11:27.2736483Z"
+    },
+    {
+      "metadata": "lint-final-command.json",
+      "startUtc": "2026-10-07T21:11:29.8989274Z",
+      "endUtc": "2026-10-07T21:11:35.7869886Z",
+      "exit": 0,
+      "command": "eslint current decision six files max-warnings0"
+    },
+    {
+      "metadata": "architecture-command.json",
+      "endUtc": "2026-10-07T21:11:45.3711014Z",
+      "exit": 0,
+      "command": "pnpm lint:arch"
+    }
+  ],
+  "nativeLocalEvidence": [
+    {
+      "localPath": ".data/current-decision-verification/red.log",
+      "bytes": 4066,
+      "sha256": "11e2a103da4f5b78c79c3281713ea542ea67e11774eda7d1b06e902ee5b31d88"
+    },
+    {
+      "localPath": ".data/current-decision-verification/red-tests.json",
+      "bytes": 6007,
+      "sha256": "b96916f5432af3d78cf82280f6e2683f8a34747111c581709de20a62f4cec27c"
+    },
+    {
+      "localPath": ".data/current-decision-verification/green.log",
+      "bytes": 2530,
+      "sha256": "1ef7bca425c08f78a29b26b31ec83461897b68b1486627f68586d1dcf1644259"
+    },
+    {
+      "localPath": ".data/current-decision-verification/final.log",
+      "bytes": 2001,
+      "sha256": "b91594dd959691fcf6dfab5d3cf71ebbcaa9541281c70e6b2517f0976398d233"
+    },
+    {
+      "localPath": ".data/current-decision-verification/final-tests.json",
+      "bytes": 5615,
+      "sha256": "4e97614323fc8ea43ae862c8877c68038848a809212afdcb4711773e674e6986"
+    },
+    {
+      "localPath": ".data/current-decision-verification/typed-final.log",
+      "bytes": 1085,
+      "sha256": "a8fb8f180a8732582084ae302097572685656ed335d4457770bd3ba574b13795"
+    },
+    {
+      "localPath": ".data/current-decision-verification/typed-final-tests.json",
+      "bytes": 2853,
+      "sha256": "a060a9a604f3c795a33b9d06b00c80e92f7ad93b0c7014c30fa9a6a987bb03bb"
+    },
+    {
+      "localPath": ".data/current-decision-verification/typecheck.log",
+      "bytes": 2189,
+      "sha256": "71303f7f4b0960dcb0558a857b91e7fff1fac93ea2f83e65363ea54ab1fc6952"
+    },
+    {
+      "localPath": ".data/current-decision-verification/typecheck-corrected.log",
+      "bytes": 1871,
+      "sha256": "2ed458a733ca999614495dc0135af1081ef358bd08ca5011f88ee631e774b62d"
+    },
+    {
+      "localPath": ".data/current-decision-verification/typecheck-final.log",
+      "bytes": 127,
+      "sha256": "fdff423b93f3b202faf6f1f5c881df6f476d4768d15a00b1b8100be9bdbbcfac"
+    }
+  ]
+}

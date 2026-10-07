@@ -1,11 +1,11 @@
 {
-  "updatedUtc": "2026-10-07T20:48:29.9416569Z",
-  "head": "35f28ba273defc577cb948b596393f8a83a9c3c6",
+  "updatedUtc": "2026-10-07T21:14:33.917036+00:00",
+  "head": "9db83483564074ad9eef7c7ed452693f62e8003f",
   "lastCompletedCommand": {
-    "startUtc": "2026-10-07T20:47:20.4698767Z",
-    "endUtc": "2026-10-07T20:48:29.9416569Z",
     "exit": 0,
-    "command": "NEXT_DIST_DIR=.next/review-pdf-integration pnpm build"
+    "endUtc": "2026-10-07T21:11:42.5651187Z",
+    "command": "pnpm typecheck",
+    "startUtc": "2026-10-07T21:11:27.2736483Z"
   },
   "wholeTests": {
     "filesPassed": 664,
@@ -18,7 +18,7 @@
     "infrastructureBranches": 12,
     "domainPass": true
   },
-  "activeWork": "Common report contract/evidence finalization and commit; actual PDF/UoW 39 PASS, build/static/type/scopedlint/arch/Graft PASS",
+  "activeWork": "Current decision9+4 PASS; full type/lint/arch PASS; preparing common delivery commit and P01 canonical stored-report proof",
   "sourceThreadSendingToolExposed": false,
   "customerIntegration": "deferred",
   "coverageRepeated": false,
@@ -46,5 +46,17 @@
       "uncoveredBranches": [21, 12],
       "allowedChanges": "owning new test files/support/reports only; source/common unchanged"
     }
-  ]
+  ],
+  "commonReportDelivery": "9db83483564074ad9eef7c7ed452693f62e8003f",
+  "reportWorkerNext": {
+    "baseline": "9db83483564074ad9eef7c7ed452693f62e8003f",
+    "allowed": "own leaf receipt/share ports/usecase/HTTP/unnumbered DDL/tests/report; integration owns0037/schema/journal/backup/UoW/audit/composition",
+    "blocked": "none for leaf contract work; preserve existing auth and current rights"
+  },
+  "uiWorkerNext": {
+    "baseline": "9db83483564074ad9eef7c7ed452693f62e8003f",
+    "allowed": "own reviews client/panel/P01/S09 browser/helper factory wiring",
+    "contract": "reviews-common-integration/README.md",
+    "binaryTransport": "enterprise-ui-server.ts response.text must forward original arrayBuffer bytes for PDF; root has not edited UI helper"
+  }
 }

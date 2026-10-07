@@ -20,6 +20,7 @@ export interface EnterpriseInvestmentReadPorts {
   readonly commercialContracts: Pick<CommercialContractRepository, 'getById' | 'getRevision'>
   readonly portfolios: Pick<
     PortfolioRepository,
+    | 'getCurrentDecision'
     | 'getDecision'
     | 'getAuthorization'
     | 'getCurrentAuthorization'

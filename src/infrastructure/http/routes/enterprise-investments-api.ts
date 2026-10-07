@@ -799,6 +799,28 @@ export function createEnterpriseInvestmentRoutes(
       },
       dependencies,
     ),
+    portfolioCurrentDecision: defineRoute(
+      {
+        method: 'GET',
+        route: `${base}/portfolios/:portfolioId/current-decision`,
+        requires: ['database', 'auth'],
+        handle: async (context) => {
+          const parsed = query(
+            context.request,
+            z.strictObject({ dataMode: enterpriseDataModeSchema }),
+          )
+          return {
+            status: 200,
+            body: await commands.readCurrentDecision(
+              { ...(await requestContext()), requestId: context.requestId },
+              target(context.params, parsed),
+            ),
+            headers: { 'Cache-Control': 'private, no-store' },
+          }
+        },
+      },
+      dependencies,
+    ),
     portfolioDecide: defineMutationRoute(
       {
         method: 'POST',

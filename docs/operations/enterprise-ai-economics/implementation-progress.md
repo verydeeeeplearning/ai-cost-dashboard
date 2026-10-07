@@ -241,3 +241,8 @@ E05-6 407f73ad→a5d9eef를반영한뒤별도production읽기UoW·프로세스HM
 ## 2026-10-07 20:48 UTC 고정 보고 생산 조립·실제 PDF GREEN
 
 별도 production read UoW·같은 tx 고정 reader/current access·프로세스 요청 HMAC·5thinNextGET·실제ChromiumA4 PDF를 연결했다. 신규5+기존34=39시험 PASS(20:36:47.963~20:38:06.493UTC)이며4종저장문서→actualPDF→한국어/run/fingerprint/A4 parser, 렌더링뒤권리회수403/원본문서불변,restricted금액mask,GET감사·멱등무변경을검증했다. demo의실제검토위치return만정확허용하고customer-mode합성return은422다. 타입/소유lint0warning/arch1515·7624/static현재95fe·보관a57/Graft2213cards/생산build(20:47:20~20:48:29UTC) PASS다. [정확계약·39시험·4PDF raw hash](reviews-common-integration/README.md)를연결한다. 원본tsconfig를보존했고offlinePlaywrightruntime등록은download0/scripts0이다. durable출력0037/로컬공유/current decisionGET/실제S09·P01브라우저·canonical승인예산양성·전체coverage180판정은이어진행한다. 전체회귀6738PASS를커버리지통과나55기능완료로환산하지않는다.
+
+
+## 2026-10-07 21:12 UTC 현재 투자 선택 재방문 GET
+
+strict저장repository의getCurrentDecision을읽기Pick/same-tx binding에추가하고현재선택GET/factory/1Next경로를연결했다. 현재identity·고정평가·원천교집합과새snapshot현재권리를확인한뒤record/null을반환하며GET은선택·승인·예약·감사·멱등을작성하지않는다. 신규4+기존HTTP/DB5=9시험 PASS(21:08:12.973~21:08:31.093UTC),fixture교정뒤신규4재확인/전체type/소유lint0warning/arch1516·7625 PASS다. 실제membership회수는staleactor가있어도fresh읽기404이며과거문서는불변이다. [정확GET/원본RED·GREEN](portfolio-current-decision/README.md)을연결한다. S08/S09재방문브라우저·P01·전체coverage/180판정은후속이다.
