@@ -1,0 +1,155 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations-cross
+
+stderr | test/integration/http/enterprise/observation-cross-workflows.test.ts > E06 실제 E02·관측 UoW·등록 감사 HTTP 교차검증 > Economic1은 실제 ledger·dataset·value junction을 고정하며 정상 백업을 엄격 복원한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/http/enterprise/observation-cross-workflows.test.ts > E06 실제 E02·관측 UoW·등록 감사 HTTP 교차검증 > 변조 engine는 고정 reader와 실제 백업 복원에서 fallback 없이 실패한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/http/enterprise/observation-cross-workflows.test.ts > E06 실제 E02·관측 UoW·등록 감사 HTTP 교차검증 > 변조 value_hash는 고정 reader와 실제 백업 복원에서 fallback 없이 실패한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ❯ |db| test/integration/http/enterprise/observation-cross-workflows.test.ts (17 tests | 1 failed) 125025ms
+   ❯ E06 실제 E02·관측 UoW·등록 감사 HTTP 교차검증 (17)
+     ✓ measurement 확정·재방문·정정·동일키 반복과 stale CAS를 실제 감사와 대사한다 7515ms
+     ✓ 확정 직전 실제 E02 process 권리 회수는 저장을 거부하고 다른 조직 원천을 찾지 못한다 5768ms
+     ✓ 등록 audit_events의 실제 SQL 실패는 업무·감사·멱등을 함께 rollback한다 5631ms
+     ✓ Economic1은 실제 ledger·dataset·value junction을 고정하며 정상 백업을 엄격 복원한다 9282ms
+     ✓ 최신 value 반려는 과거 claim을 지정한 새 경제성을 미확인으로 만들고 과거 고정을 보존한다 6575ms
+     ✓ 같은 효과의 두 representative는 unknown이며 제외 개정의 고정 선택으로 중복 편익을 막는다 6441ms
+     ✓ Economic1 현재 process 권리·withdrawn 상태와 과거 read 권리 축을 구분한다 8995ms
+     × RED 현재 E02 process 권리 회수 뒤 Economic1 동일키 재전송도 거부해야 한다 7537ms
+     ✓ 변조 engine는 고정 reader와 실제 백업 복원에서 fallback 없이 실패한다 11319ms
+     ✓ 변조 value_hash는 고정 reader와 실제 백업 복원에서 fallback 없이 실패한다 10187ms
+     ✓ manual·deadline GET은 쓰지 않으며 명시 signal 반복 클릭은 한 원인으로 고정한다 6117ms
+     ✓ 실제 E02 corrected 상태를 evidence_event GET에 반영하고 signal을 자동 저장하지 않는다 6537ms
+     ✓ 실제 E02 rejected 상태를 evidence_event GET에 반영하고 signal을 자동 저장하지 않는다 6564ms
+     ✓ 실제 E02 withdrawn 상태를 evidence_event GET에 반영하고 signal을 자동 저장하지 않는다 6326ms
+     ✓ metric reader는 실제 확정 outcome 1을 사용하고 다른 단위·기간과 unsupported 지표를 미확인으로 둔다 5900ms
+     ✓ 독립 revenue CSV 정규화·확정·재방문·같은키 반복은 비용과 분리되고 합성 매출로 남는다 7150ms
+     ✓ 현재 membership 회수는 실제 권리·근거가 남아도 value GET과 멱등 replay를 거부한다 7177ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/observation-cross-workflows.test.ts > E06 실제 E02·관측 UoW·등록 감사 HTTP 교차검증 > RED 현재 E02 process 권리 회수 뒤 Economic1 동일키 재전송도 거부해야 한다
+AssertionError: expected { status: 201, …(2) } to match object { status: 403, …(1) }
+(32 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "body": {
+-     "code": "EVIDENCE_ACCESS_REVOKED",
++     "createdAt": "2026-11-01T00:00:00.000Z",
++     "createdBy": "00000000-0000-4000-8000-000000000101",
++     "dataMode": "demo",
++     "document": {
++       "cost": {
++         "amount": "54500000",
++         "knownPartial": null,
++         "missingFields": [],
++         "reasonCode": null,
++         "status": "calculated",
++       },
++       "currency": "KRW",
++       "dataMode": "demo",
++       "engineVersion": "enterprise-economic-1.0.0",
++       "format": "ai-cost-dashboard/economic-evaluation",
++       "inputHash": "46ae78a5c0a1ebcdb0da55600a917c058a6c91f5d1b561d57efcb759f58723bf",
++       "manifest": {
++         "boundaryHash": "2094336f9ba36dac491cdb4b392b075c22875b9161be12101daf349980e35fab",
++         "boundaryRevisionId": "00000000-0000-4000-8000-000000000003",
++         "costLedgerHash": "c6252e1d4de01a472a57bcbab0ddfe6dd59108239129196cc741eaa36458474b",
++         "costLedgerRevisionId": "00000000-0000-4000-8000-000000000004",
++         "definitionHash": "3d81797c2afa11d3f3b68f0570b52b93ed31c436c7af2763bc279ab54e1ba14f",
++         "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
++         "investmentAssumption": "10000000",
++         "outcomeDatasetHash": "fc97f8ccc7964811160869d19cfe0a2492a3b6543a36d734bf016fb19db89219",
++         "outcomeDatasetRevisionId": "0898c7e1-9c42-4cc9-a274-8d658c5fca50",
++         "valueRevisions": [
++           {
++             "id": "ce85e728-584d-4f63-9967-0d8a719c9fdb",
++             "payloadHash": "0154b77199a03d2d4428048f554d5bfbc7359eaef399bc24dd94154accb80b17",
++           },
++         ],
++       },
++       "organizationId": "00000000-0000-4000-8000-000000000201",
++       "outcome": {
++         "reasonCode": null,
++         "status": "calculated",
++         "value": "1",
++       },
++       "period": {
++         "end": "2026-11-01T00:00:00.000Z",
++         "start": "2026-10-01T00:00:00.000Z",
++         "timeZone": "UTC",
++       },
++       "policyVersion": "scope-value-1",
++       "restrictionCodes": [
++         "ROI_INVESTMENT_ASSUMPTION",
++       ],
++       "resultHash": "6f0acf45913ae5b77f2d0a5601ff977a3740b71df39619def996d4628e965576",
++       "roi": {
++         "basis": "investment_assumption",
++         "ratio": "0.55",
++         "reasonCode": null,
++         "status": "calculated",
+        },
+-   "status": 403,
++       "serviceId": "00000000-0000-4000-8000-000000001001",
++       "syntheticDependency": true,
++       "value": {
++         "basis": "assumed",
++         "netBenefit": "5500000",
++         "reasonCode": null,
++         "status": "calculated",
++       },
++       "version": 1,
++     },
++     "entityId": "d9ccaaf4-7a0a-4b8c-8cd4-e2f2866db034",
++     "id": "38095201-f3e0-4c04-9a05-aebf0f192e38",
++     "organizationId": "00000000-0000-4000-8000-000000000201",
++     "parentRevisionId": null,
++     "payloadHash": "91bce2ed676206b2ea79b5465a45629d1c292c4f0df96d4dd0776f21a68842e3",
++     "recordKind": "economic_evaluation",
++     "revisionNo": 1,
++     "schemaVersion": 1,
++     "serviceId": "00000000-0000-4000-8000-000000001001",
++   },
++   "status": 201,
+  }
+
+ ❯ test/integration/http/enterprise/observation-cross-workflows.test.ts:376:20
+    374|     const before = await totals()
+    375|     const replay = await http(f.routes.economicEvaluate, b.body, {}, s…
+    376|     expect(replay).toMatchObject({ status: 403, body: { code: 'EVIDENC…
+       |                    ^
+    377|     expect(await totals()).toEqual(before)
+    378|   })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  21:48:21
+   Duration  127.22s (tests 98%, transform 1%, import 1%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-observations-cross/docs/operations/enterprise-ai-economics/observations-cross/results-final.json
