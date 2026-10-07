@@ -1,0 +1,66 @@
+import type { EnterpriseReadPorts } from '@/application/enterprise/ports/enterprise-unit-of-work'
+import type { EnterpriseDataKind } from '@/application/enterprise/access'
+import type { RequestContext } from '@/application/platform/request-context'
+import { PlatformError } from '@/application/platform/platform-errors'
+import type { CostBoundaryRevision } from '@/domain/tca/cost-boundary-revision'
+import type { CostLineRevision } from '@/domain/tca/cost-line'
+import type { EnterpriseSourceKind } from '@/domain/enterprise/context'
+import { decideEnterpriseSourceUse } from '@/domain/enterprise/source-rights'
+import { readTcaEvidenceBindings, type TcaFixedEvidence } from './fixed-evidence'
+
+export const enterpriseDataKindForSource = (source: EnterpriseSourceKind): EnterpriseDataKind =>
+  source === 'organization_invoice'
+    ? 'billing'
+    : source === 'labor_record' || source === 'telemetry'
+      ? 'measurement'
+      : source === 'commercial_contract'
+        ? 'commercial_contract'
+        : 'organization_reference'
+/** 새 처리와 과거 조회의 이용권을 구분하고 비용 원천의 자료 권한을 확인한다. */
+export async function requireTcaEvidenceAccess(
+  tx: EnterpriseReadPorts,
+  context: RequestContext,
+  boundary: CostBoundaryRevision,
+  lines: readonly CostLineRevision[],
+  purpose: 'read' | 'process',
+): Promise<readonly TcaFixedEvidence[]> {
+  const result: TcaFixedEvidence[] = []
+  for (const fixed of await readTcaEvidenceBindings(tx.evidence, boundary, lines)) {
+    const source = fixed.binding.source
+    if (source.context.scope === 'organization')
+      await tx.currentAccess.requireReadAccess({
+        actor: context.actor,
+        organizationId: boundary.organizationId,
+        action: 'enterprise.read',
+        references: [
+          {
+            kind: 'organization',
+            organizationId: boundary.organizationId,
+            dataKind: enterpriseDataKindForSource(source.sourceKind),
+          },
+        ],
+      })
+    if (purpose === 'process') {
+      const processingRights = await tx.evidence.requireCurrentRights(
+        source.context,
+        source.id,
+        ['read', 'process', 'internal_report'],
+        context.now.toISOString(),
+      )
+      result.push({ ...fixed, processingRights })
+    } else {
+      const control = await tx.evidence.getSourceControl(source.context, source.id)
+      const rights = control?.currentRightsRevisionId
+        ? await tx.evidence.getRightsRevision(source.context, control.currentRightsRevisionId)
+        : null
+      if (
+        !rights ||
+        control?.state === 'access_restricted' ||
+        !decideEnterpriseSourceUse(rights, 'read', context.now.toISOString()).allowed
+      )
+        throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+      result.push(fixed)
+    }
+  }
+  return result
+}

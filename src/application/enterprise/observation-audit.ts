@@ -1,6 +1,7 @@
 import type { RequestContext } from '@/application/platform/request-context'
 import type { ObservationTransactionalPorts } from './ports/observation-unit-of-work'
 export interface ObservationAuditEvent {
+  readonly organizationId: string
   readonly action:
     | 'measurement.previewed'
     | 'measurement.validated'

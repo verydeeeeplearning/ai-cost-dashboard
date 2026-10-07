@@ -22,6 +22,15 @@ import type { RouteHandler } from '../route'
 import { createEnterpriseServiceRoutes } from './enterprise-services-api'
 import { createEnterpriseDecisionRoutes } from './enterprise-decisions-api'
 import { createEnterpriseEvidenceRoutes } from './enterprise-evidence-api'
+import { createEnterpriseObservationRoutes } from './enterprise-observations-api'
+import { createEnterpriseInvestmentRoutes } from './enterprise-investments-api'
+import { createEnterpriseInvestmentPlanRoutes } from './enterprise-investment-plans-api'
+import { createEnterpriseInvestmentComparisonRoutes } from './enterprise-investment-comparisons-api'
+import { DrizzleEnterpriseObservationUnitOfWork } from '@/infrastructure/db/enterprise-observation-unit-of-work'
+import { EnterpriseMeasurementParser } from '@/infrastructure/enterprise/measurement-parser'
+import { EnterpriseRevenueParser } from '@/infrastructure/enterprise/revenue-parser'
+import { recordEnterpriseObservationAudit } from '@/infrastructure/enterprise/observation-audit-recorder'
+import type { EnterpriseObservationUnitOfWork } from '@/application/enterprise/ports/observation-unit-of-work'
 
 export function enterpriseDependencies() {
   const container = getServerContainer()
@@ -63,6 +72,65 @@ export function enterpriseEvidenceDependencies() {
     evidenceWriterEnabled: process.env.ENTERPRISE_EVIDENCE_WRITES_ENABLED === 'true',
     publicEvidence: new BundledEnterprisePublicEvidenceReader(),
     recordEvidenceAudit: recordAuditEvent,
+  }
+}
+export function enterpriseObservationDependencies() {
+  const common = enterpriseDependencies()
+  const database = getDatabase(getServerContainer().config)
+  const unavailable = async (): Promise<never> => {
+    throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+  }
+  const unitOfWork: EnterpriseObservationUnitOfWork = database.ok
+    ? new DrizzleEnterpriseObservationUnitOfWork(database.db)
+    : { run: unavailable, readSnapshot: unavailable, writeSnapshot: unavailable }
+  return {
+    ...common,
+    unitOfWork,
+    measurementParser: new EnterpriseMeasurementParser(),
+    revenueParser: new EnterpriseRevenueParser(),
+    recordObservationAudit: recordEnterpriseObservationAudit,
+    idempotency: database.ok
+      ? { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher: common.hasher }
+      : undefined,
+  }
+}
+let observationRoutes: ReturnType<typeof createEnterpriseObservationRoutes> | null = null
+export function enterpriseObservationRoute(
+  id: keyof ReturnType<typeof createEnterpriseObservationRoutes>,
+): RouteHandler {
+  return (request, context) => {
+    observationRoutes ??= createEnterpriseObservationRoutes(enterpriseObservationDependencies())
+    return observationRoutes[id](request, context)
+  }
+}
+let investmentRoutes: ReturnType<typeof createEnterpriseInvestmentRoutes> | null = null
+export function enterpriseInvestmentRoute(
+  id: keyof ReturnType<typeof createEnterpriseInvestmentRoutes>,
+): RouteHandler {
+  return (request, context) => {
+    investmentRoutes ??= createEnterpriseInvestmentRoutes(enterpriseDependencies())
+    return investmentRoutes[id](request, context)
+  }
+}
+let investmentPlanRoutes: ReturnType<typeof createEnterpriseInvestmentPlanRoutes> | null = null
+export function enterpriseInvestmentPlanRoute(
+  id: keyof ReturnType<typeof createEnterpriseInvestmentPlanRoutes>,
+): RouteHandler {
+  return (request, context) => {
+    investmentPlanRoutes ??= createEnterpriseInvestmentPlanRoutes(enterpriseDependencies())
+    return investmentPlanRoutes[id](request, context)
+  }
+}
+let investmentComparisonRoutes: ReturnType<
+  typeof createEnterpriseInvestmentComparisonRoutes
+> | null = null
+export function enterpriseInvestmentComparisonRoute(
+  id: keyof ReturnType<typeof createEnterpriseInvestmentComparisonRoutes>,
+): RouteHandler {
+  return (request, context) => {
+    investmentComparisonRoutes ??=
+      createEnterpriseInvestmentComparisonRoutes(enterpriseDependencies())
+    return investmentComparisonRoutes[id](request, context)
   }
 }
 

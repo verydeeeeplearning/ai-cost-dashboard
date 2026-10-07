@@ -18,6 +18,7 @@ import { assertEnterpriseWriterEnabled } from '../capabilities'
 import { enterpriseRevisionHash } from '../revision-hash'
 import type { ObservationDependencies } from './observations'
 import type { ObservationTransactionalPorts } from '../ports/observation-unit-of-work'
+import { requireTcaEvidenceAccess } from '@/application/tca/evidence-access'
 export class EvaluateEconomicValue {
   constructor(private readonly dependencies: ObservationDependencies) {}
   async execute(
@@ -71,6 +72,7 @@ export class EvaluateEconomicValue {
           dataset.definitionRevisionId,
         )
       if (!boundary || !definition) throw new PlatformError('INTEGRITY_VIOLATION')
+      await requireTcaEvidenceAccess(tx, c, boundary, ledger.lines, 'process')
       assertSameEnterpriseScope(input.scope, boundary)
       assertSameEnterpriseScope(input.scope, dataset)
       if (
@@ -101,6 +103,7 @@ export class EvaluateEconomicValue {
             input.serviceId,
             'value_evidence',
             evidenceId,
+            c,
           )
         claims.push(value)
       }
@@ -238,6 +241,7 @@ export class EvaluateEconomicValue {
           tx,
           { ...c, actor },
           {
+            organizationId: input.scope.organizationId,
             action: 'observation.evaluated',
             targetId: fixed.entityId,
             revisionId: fixed.id,

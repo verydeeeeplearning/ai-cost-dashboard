@@ -41,6 +41,7 @@ import { assertEnterpriseWriterEnabled, type EnterpriseCapabilities } from '../c
 import { enterpriseRevisionHash } from '../revision-hash'
 import type { PlatformAction } from '@/domain/platform/access/required-permission'
 import type { EnterpriseDataReference } from '../access'
+import { requireTcaEvidenceAccess } from '@/application/tca/evidence-access'
 export interface ObservationDependencies {
   readonly unitOfWork: EnterpriseObservationUnitOfWork
   readonly hasher: Hasher
@@ -206,6 +207,7 @@ export class Observations {
           tx,
           { ...c, actor },
           {
+            organizationId: input.scope.organizationId,
             action: 'measurement.previewed',
             targetId: receipt.importId,
             revisionId: null,
@@ -257,6 +259,7 @@ export class Observations {
         tx,
         { ...c, actor },
         {
+          organizationId: input.scope.organizationId,
           action: 'measurement.validated',
           targetId: record.id,
           revisionId: null,
@@ -296,6 +299,7 @@ export class Observations {
         tx,
         { ...c, actor },
         {
+          organizationId: input.scope.organizationId,
           action: 'measurement.rejected',
           targetId: record.id,
           revisionId: null,
@@ -383,6 +387,7 @@ export class Observations {
         tx,
         { ...c, actor },
         {
+          organizationId: input.scope.organizationId,
           action: replacing ? 'measurement.replaced' : 'measurement.confirmed',
           targetId: fixed.entityId,
           revisionId: fixed.id,
@@ -470,6 +475,7 @@ export class Observations {
             fields.serviceId,
             'value_evidence',
             id,
+            c,
           )
       }
       if (fields.recordKind === 'review_condition')
@@ -478,6 +484,7 @@ export class Observations {
           fields.serviceId,
           'target_revision',
           fields.targetRevisionId,
+          c,
         )
       if (fields.recordKind === 'review_signal') {
         const condition = await tx.observations.getRevision(
@@ -512,6 +519,7 @@ export class Observations {
             fields.serviceId,
             'evaluation_run',
             fields.newEvaluationRunId,
+            c,
           )
       }
       if (fields.recordKind === 'commercial_plan') {
@@ -571,6 +579,7 @@ export class Observations {
         tx,
         { ...c, actor },
         {
+          organizationId: input.scope.organizationId,
           action: 'observation.revised',
           targetId: fixed.entityId,
           revisionId: fixed.id,
@@ -629,6 +638,51 @@ export class Observations {
             : null
         if (!revision || (input.entityId && revision.entityId !== input.entityId))
           throw new PlatformError('NOT_FOUND')
+        if (revision.recordKind === 'value_claim')
+          for (const id of revision.evidenceRevisionIds)
+            await tx.observationReferences.require(
+              input.scope,
+              revision.serviceId,
+              'value_evidence',
+              id,
+              c,
+              'read',
+            )
+        if (revision.recordKind === 'economic_evaluation') {
+          const manifest = revision.document.manifest
+          const ledger = await tx.costLedgers.getLedgerRevision(
+            input.scope,
+            manifest.costLedgerRevisionId,
+          )
+          const boundary = await tx.costLedgers.getBoundaryRevision(
+            input.scope,
+            manifest.boundaryRevisionId,
+          )
+          const dataset = await tx.measurements.getDatasetRevision(
+            input.scope,
+            manifest.outcomeDatasetRevisionId,
+          )
+          const source = dataset
+            ? await tx.measurements.getImport(input.scope, dataset.sourceImportId)
+            : null
+          if (!ledger || !boundary || !source) throw new PlatformError('INTEGRITY_VIOLATION')
+          await this.readableSource(tx, c, input.scope, source.sourceRevisionId)
+          await requireTcaEvidenceAccess(tx, c, boundary, ledger.lines, 'read')
+          for (const pin of manifest.valueRevisions) {
+            const value = await tx.observations.getRevision(input.scope, 'value_claim', pin.id)
+            if (!value || value.recordKind !== 'value_claim')
+              throw new PlatformError('INTEGRITY_VIOLATION')
+            for (const id of value.evidenceRevisionIds)
+              await tx.observationReferences.require(
+                input.scope,
+                value.serviceId,
+                'value_evidence',
+                id,
+                c,
+                'read',
+              )
+          }
+        }
         if (revision.recordKind === 'revenue_dataset') {
           const source = await tx.observations.getRevenueImport(
             input.scope,
@@ -663,7 +717,7 @@ export class Observations {
     scope: EnterpriseScope,
     sourceRevisionId: string,
   ) {
-    const rights = await tx.observationRights.current(scope, sourceRevisionId)
+    const rights = await tx.observationRights.current(scope, sourceRevisionId, 'read')
     if (!decideEnterpriseSourceUse(rights, 'read', c.now.toISOString()).allowed)
       throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
   }
@@ -729,12 +783,28 @@ export class Observations {
       action,
       references: refs,
     }
+    const used = new Map<string, EnterpriseDataReference>(
+      refs.map((reference) => [canonicalJson(reference), reference]),
+    )
     const value = await this.dependencies.unitOfWork.readSnapshot(async (tx) => {
       await tx.currentAccess.requireReadAccess(request)
-      return work(tx)
+      const tracked: ObservationReadPorts = {
+        ...tx,
+        currentAccess: {
+          requireReadAccess: async (access) => {
+            for (const reference of access.references ?? [])
+              used.set(canonicalJson(reference), reference)
+            return tx.currentAccess.requireReadAccess(access)
+          },
+        },
+      }
+      const result = await work(tracked)
+      for (const reference of tx.observationReferences.requiredReadReferences?.() ?? [])
+        used.set(canonicalJson(reference), reference)
+      return result
     })
     await this.dependencies.unitOfWork.readSnapshot((tx) =>
-      tx.currentAccess.requireReadAccess(request),
+      tx.currentAccess.requireReadAccess({ ...request, references: [...used.values()] }),
     )
     return value
   }
@@ -847,6 +917,7 @@ export class Observations {
           tx,
           { ...c, actor },
           {
+            organizationId: input.scope.organizationId,
             action: 'measurement.previewed',
             targetId: receipt.importId,
             revisionId: null,
@@ -875,6 +946,7 @@ export class Observations {
         tx,
         { ...c, actor },
         {
+          organizationId: scope.organizationId,
           action: 'measurement.validated',
           targetId: id,
           revisionId: null,
@@ -964,6 +1036,7 @@ export class Observations {
         tx,
         { ...c, actor },
         {
+          organizationId: input.scope.organizationId,
           action: input.expectedRevisionId ? 'measurement.replaced' : 'measurement.confirmed',
           targetId: fixed.entityId,
           revisionId: fixed.id,
@@ -992,6 +1065,7 @@ export class Observations {
         tx,
         { ...c, actor },
         {
+          organizationId: scope.organizationId,
           action: 'measurement.rejected',
           targetId: id,
           revisionId: null,

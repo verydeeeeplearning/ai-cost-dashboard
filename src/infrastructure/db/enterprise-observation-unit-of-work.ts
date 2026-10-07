@@ -1,0 +1,343 @@
+import 'server-only'
+import { sql } from 'drizzle-orm'
+import type {
+  EnterpriseObservationUnitOfWork,
+  ObservationReadPorts,
+  ObservationTransactionalPorts,
+  ObservationReferenceReader,
+  ObservationSourceRightsReader,
+} from '@/application/enterprise/ports/observation-unit-of-work'
+import type { EnterpriseReadPorts } from '@/application/enterprise/ports/enterprise-unit-of-work'
+import { PlatformError } from '@/application/platform/platform-errors'
+import type { RequestContext } from '@/application/platform/request-context'
+import {
+  assertEnterpriseUuid,
+  type EnterpriseScope,
+  type EnterpriseSourceKind,
+} from '@/domain/enterprise/context'
+import { enterpriseEvidenceScopeKey } from '@/domain/enterprise/evidence-source'
+import { decideEnterpriseSourceUse } from '@/domain/enterprise/source-rights'
+import { summarizeOutcomeMeasurements } from '@/domain/enterprise/measurement'
+import type { EnterpriseDataKind, EnterpriseDataReference } from '@/application/enterprise/access'
+import type { PlatformDatabase } from './repositories/platform-database'
+import { DrizzleEnterpriseEvidenceRepository } from './repositories/enterprise-evidence-repository'
+import { DrizzleEnterpriseObservationRepository } from './repositories/enterprise-observation-repository'
+import {
+  createEnterpriseReadPorts,
+  createEnterpriseTransactionalPorts,
+} from './enterprise-unit-of-work'
+
+const sourceDataKind = (kind: EnterpriseSourceKind): EnterpriseDataKind =>
+  kind === 'organization_invoice'
+    ? 'billing'
+    : kind === 'labor_record' || kind === 'telemetry'
+      ? 'measurement'
+      : kind === 'commercial_contract'
+        ? 'commercial_contract'
+        : 'organization_reference'
+
+/** 조직·mode의 실제 고정 source와 현재 head를 확인한다. 과거 조회는 processing 권리를 요구하지 않는다. */
+export class DrizzleObservationSourceRightsReader implements ObservationSourceRightsReader {
+  constructor(private readonly evidence: DrizzleEnterpriseEvidenceRepository) {}
+  async current(scope: EnterpriseScope, id: string, purpose: 'read' | 'process' = 'process') {
+    assertEnterpriseUuid(id)
+    const context = { ...scope, scope: 'organization' as const }
+    const source = await this.evidence.getSourceRevision(context, id)
+    const control = await this.evidence.getSourceControl(context, id)
+    if (!source || !control) throw new PlatformError('NOT_FOUND')
+    if (control.currentRightsRevisionId === null) throw new PlatformError('VALIDATION_REQUIRED')
+    if (
+      control.state === 'access_restricted' ||
+      (purpose === 'process' && control.state !== 'available')
+    )
+      throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+    const rights = await this.evidence.getRightsRevision(context, control.currentRightsRevisionId)
+    if (!rights || rights.sourceRevisionId !== source.id || rights.sourceKind !== source.sourceKind)
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    return rights
+  }
+}
+
+/** 등록한 typed reader로 같은 서비스의 고정 대상을 대사한다. */
+export class DrizzleObservationReferenceReader implements ObservationReferenceReader {
+  private readonly references = new Map<string, EnterpriseDataReference>()
+  requiredReadReferences() {
+    return [...this.references.values()]
+  }
+  constructor(
+    private readonly database: PlatformDatabase,
+    private readonly ports: EnterpriseReadPorts,
+    private readonly observations: DrizzleEnterpriseObservationRepository,
+    private readonly evidence: DrizzleEnterpriseEvidenceRepository,
+  ) {}
+  private async access(context: RequestContext, scope: EnterpriseScope, kind?: EnterpriseDataKind) {
+    if (kind !== undefined)
+      this.references.set(`${scope.organizationId}:${kind}`, {
+        kind: 'organization',
+        organizationId: scope.organizationId,
+        dataKind: kind,
+      })
+    await this.ports.currentAccess.requireReadAccess({
+      actor: context.actor,
+      organizationId: scope.organizationId,
+      action: 'enterprise.read',
+      references:
+        kind === undefined
+          ? []
+          : [{ kind: 'organization', organizationId: scope.organizationId, dataKind: kind }],
+    })
+  }
+  private async evidenceTarget(
+    scope: EnterpriseScope,
+    serviceId: string,
+    id: string,
+    sourceId = false,
+  ) {
+    const scopeKey = enterpriseEvidenceScopeKey({ ...scope, scope: 'organization' })
+    const result = await this.database.execute(
+      sql`select a.id as applicability_id,a.evidence_revision_id,a.target_revision_id from enterprise_applicability_revisions a join enterprise_evidence_revisions e on e.scope_key=a.evidence_scope_key and e.id=a.evidence_revision_id where a.scope_key=${scopeKey} and a.target_type='business_service' and a.target_entity_id=${serviceId} and a.status<>'not_applicable' and ${sourceId ? sql`e.source_revision_id=${id}` : sql`e.id=${id}`} order by a.id limit 1`,
+    )
+    const row = result.rows[0]
+    if (!row) return null
+    return this.evidence.readFixedEvidenceBinding(
+      { ...scope, scope: 'organization' },
+      String(row.evidence_revision_id),
+      String(row.applicability_id),
+      String(row.target_revision_id),
+    )
+  }
+  async require(
+    scope: EnterpriseScope,
+    serviceId: string,
+    kind: 'target_revision' | 'evaluation_run' | 'value_evidence',
+    id: string,
+    context?: RequestContext,
+    purpose: 'read' | 'process' = 'process',
+  ): Promise<void> {
+    if (!context) throw new PlatformError('INTEGRITY_VIOLATION')
+    assertEnterpriseUuid(id)
+    await this.access(context, scope)
+    if (!(await this.ports.services.getById(scope, serviceId))) throw new PlatformError('NOT_FOUND')
+    if (kind === 'evaluation_run') {
+      const tca = await this.ports.tcaEvaluations.getById(scope, id)
+      if (tca) {
+        const boundary = await this.ports.costLedgers.getBoundaryRevision(
+          scope,
+          tca.document.inputManifest.boundaryRevisionId,
+        )
+        if (boundary?.target.type !== 'service' || boundary.target.serviceId !== serviceId)
+          throw new PlatformError('NOT_FOUND')
+        await this.access(context, scope, 'billing')
+        return
+      }
+      const economic = await this.observations.getRevision(scope, 'economic_evaluation', id)
+      if (economic) {
+        if (economic.serviceId !== serviceId) throw new PlatformError('NOT_FOUND')
+        for (const data of ['billing', 'measurement', 'value'] as const)
+          await this.access(context, scope, data)
+        return
+      }
+      const decision = await this.ports.evaluations.getById(scope, id)
+      if (decision) {
+        const fixed = await this.ports.cases.getRevision(scope, decision.caseRevisionId)
+        if (
+          !fixed ||
+          fixed.targets.length === 0 ||
+          !fixed.targets.every(
+            (target) => target.type === 'service' && target.serviceId === serviceId,
+          )
+        )
+          throw new PlatformError('NOT_FOUND')
+        await this.access(context, scope, 'billing')
+        await this.access(context, scope, 'measurement')
+        return
+      }
+      throw new PlatformError('NOT_FOUND')
+    }
+    if (kind === 'target_revision') {
+      const service = await this.ports.services.getRevision(scope, id)
+      if (service) {
+        if (service.entityId !== serviceId) throw new PlatformError('NOT_FOUND')
+        return
+      }
+      const fixed = await this.ports.cases.getRevision(scope, id)
+      if (fixed) {
+        if (
+          fixed.targets.length === 0 ||
+          !fixed.targets.every(
+            (target) => target.type === 'service' && target.serviceId === serviceId,
+          )
+        )
+          throw new PlatformError('NOT_FOUND')
+        return
+      }
+      const alternative = await this.ports.cases.getAlternativeRevision(scope, id)
+      if (alternative) {
+        const c = await this.ports.cases.getRevision(scope, alternative.caseRevisionId)
+        if (
+          !c ||
+          c.targets.length === 0 ||
+          !c.targets.every((target) => target.type === 'service' && target.serviceId === serviceId)
+        )
+          throw new PlatformError('NOT_FOUND')
+        return
+      }
+    }
+    const dataset = await this.ports.measurements.getDatasetRevision(scope, id)
+    if (dataset) {
+      if (dataset.serviceId !== serviceId) throw new PlatformError('NOT_FOUND')
+      await this.access(context, scope, 'measurement')
+      const source = await this.ports.measurements.getImport(scope, dataset.sourceImportId)
+      if (!source) throw new PlatformError('INTEGRITY_VIOLATION')
+      const rights = await new DrizzleObservationSourceRightsReader(this.evidence).current(
+        scope,
+        source.sourceRevisionId,
+        purpose,
+      )
+      const uses =
+        purpose === 'read' ? (['read'] as const) : (['read', 'process', 'internal_report'] as const)
+      if (
+        !uses.every(
+          (use) => decideEnterpriseSourceUse(rights, use, context.now.toISOString()).allowed,
+        )
+      )
+        throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+      return
+    }
+    const binding =
+      (await this.evidenceTarget(scope, serviceId, id)) ??
+      (kind === 'target_revision' ? await this.evidenceTarget(scope, serviceId, id, true) : null)
+    if (!binding) throw new PlatformError('NOT_FOUND')
+    await this.access(context, scope, sourceDataKind(binding.source.sourceKind))
+    if (purpose === 'process')
+      await this.evidence.requireCurrentRights(
+        binding.source.context,
+        binding.source.id,
+        ['read', 'process', 'internal_report'],
+        context.now.toISOString(),
+      )
+    else {
+      const control = await this.evidence.getSourceControl(
+        binding.source.context,
+        binding.source.id,
+      )
+      const rights = control?.currentRightsRevisionId
+        ? await this.evidence.getRightsRevision(
+            binding.source.context,
+            control.currentRightsRevisionId,
+          )
+        : null
+      if (
+        !rights ||
+        control?.state === 'access_restricted' ||
+        !decideEnterpriseSourceUse(rights, 'read', context.now.toISOString()).allowed
+      )
+        throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+    }
+  }
+  async reviewData(
+    context: RequestContext,
+    scope: EnterpriseScope,
+    serviceId: string,
+    id: string,
+    condition: Parameters<NonNullable<ObservationReferenceReader['reviewData']>>[4],
+  ) {
+    await this.require(scope, serviceId, 'target_revision', id, context, 'read')
+    if (condition.kind === 'evidence_event') {
+      const binding =
+        (await this.evidenceTarget(scope, serviceId, id)) ??
+        (await this.evidenceTarget(scope, serviceId, id, true))
+      if (!binding) return {}
+      const control = await this.evidence.getSourceControl(
+        binding.source.context,
+        binding.source.id,
+      )
+      if (control?.state === 'withdrawn') return { event: 'withdrawn' }
+      if (control?.state === 'superseded') return { event: 'corrected' }
+      if (control?.currentStateRevisionId) {
+        const state = await this.evidence.getSourceState(
+          binding.source.context,
+          control.currentStateRevisionId,
+        )
+        if (state?.reasonCode === 'SOURCE_REJECTED') return { event: 'rejected' }
+      }
+      return {}
+    }
+    if (
+      condition.kind === 'metric' &&
+      ['valid_outcomes', 'completion_count'].includes(condition.metric)
+    ) {
+      const dataset = await this.ports.measurements.getDatasetRevision(scope, id)
+      if (!dataset || dataset.measurementKind !== 'outcome') return {}
+      const definition = await this.ports.measurements.getOutcomeDefinition(
+        scope,
+        dataset.definitionRevisionId,
+      )
+      if (!definition) throw new PlatformError('INTEGRITY_VIOLATION')
+      const summary = summarizeOutcomeMeasurements(dataset, definition)
+      return summary.status === 'calculated'
+        ? {
+            metric: {
+              metric: condition.metric,
+              value: summary.value,
+              period: dataset.period,
+              unit: definition.unit,
+            },
+          }
+        : {}
+    }
+    return {}
+  }
+}
+
+export class DrizzleEnterpriseObservationUnitOfWork implements EnterpriseObservationUnitOfWork {
+  constructor(private readonly database: PlatformDatabase) {}
+  readSnapshot<T>(work: (tx: ObservationReadPorts) => Promise<T>): Promise<T> {
+    return this.database.transaction(async (transaction) => {
+      const db = transaction as unknown as PlatformDatabase
+      await db.execute(sql`set transaction isolation level repeatable read read only`)
+      const common = createEnterpriseReadPorts(db)
+      const observations = new DrizzleEnterpriseObservationRepository(db, false)
+      const evidence = new DrizzleEnterpriseEvidenceRepository(db)
+      return work({
+        ...common,
+        observations: {
+          getRevision: observations.getRevision.bind(observations),
+          current: observations.current.bind(observations),
+          findSignal: observations.findSignal.bind(observations),
+          getRevenueImport: observations.getRevenueImport.bind(observations),
+        },
+        observationRights: new DrizzleObservationSourceRightsReader(evidence),
+        observationReferences: new DrizzleObservationReferenceReader(
+          db,
+          common,
+          observations,
+          evidence,
+        ),
+      })
+    })
+  }
+  writeSnapshot<T>(work: (tx: ObservationTransactionalPorts) => Promise<T>): Promise<T> {
+    return this.database.transaction(async (transaction) => {
+      const db = transaction as unknown as PlatformDatabase
+      await db.execute(sql`set transaction isolation level repeatable read read write`)
+      const common = createEnterpriseTransactionalPorts(db)
+      const observations = new DrizzleEnterpriseObservationRepository(db, true)
+      const evidence = new DrizzleEnterpriseEvidenceRepository(db, true)
+      return work({
+        ...common,
+        observations,
+        observationRights: new DrizzleObservationSourceRightsReader(evidence),
+        observationReferences: new DrizzleObservationReferenceReader(
+          db,
+          common,
+          observations,
+          evidence,
+        ),
+      })
+    })
+  }
+  run<T>(work: (tx: ObservationTransactionalPorts) => Promise<T>) {
+    return this.writeSnapshot(work)
+  }
+}

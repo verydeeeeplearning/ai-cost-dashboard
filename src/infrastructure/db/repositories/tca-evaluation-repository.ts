@@ -18,6 +18,7 @@ import {
   type EnterpriseScope,
 } from '@/domain/enterprise/context'
 import { parseTcaResultDocument } from '@/infrastructure/persistence/tca-result-schema'
+import { parseEnterpriseStoredDocument } from '@/infrastructure/persistence/enterprise-document-registry'
 import { DrizzleCostLedgerRepository } from './tca-ledger-repository'
 import { DrizzleEnterpriseMeasurementRepository } from './enterprise-measurement-repository'
 import { DrizzleEnterpriseEvidenceRepository } from './enterprise-evidence-repository'
@@ -40,7 +41,9 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
     assertEnterpriseUuid(record.id, 'id')
     assertEnterpriseUuid(record.createdBy, 'createdBy')
     assertEnterpriseTimestamp(record.createdAt, 'createdAt')
-    const document = parseTcaResultDocument(record.document)
+    const document = parseEnterpriseStoredDocument(record.document)
+    if (document.format !== 'ai-cost-dashboard/result' || document.version !== 3)
+      throw new PlatformError('INTEGRITY_VIOLATION')
     assertSameEnterpriseScope(record, document.scenario.tca)
     const manifest = document.inputManifest
     const ledgers = new DrizzleCostLedgerRepository(this.database)

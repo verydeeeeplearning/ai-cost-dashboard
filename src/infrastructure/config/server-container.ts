@@ -221,5 +221,12 @@ export function getEnterpriseCapabilities(): EnterpriseCapabilities {
     services: process.env.ENTERPRISE_SERVICE_WRITES_ENABLED === 'true',
     decisions: process.env.ENTERPRISE_DECISION_WRITES_ENABLED === 'true',
     decision_evaluations: process.env.ENTERPRISE_EVALUATION_WRITES_ENABLED === 'true',
+    resources: process.env.ENTERPRISE_RESOURCE_WRITES_ENABLED === 'true',
+    commercial_contracts: process.env.ENTERPRISE_CONTRACT_WRITES_ENABLED === 'true',
+    portfolios: process.env.ENTERPRISE_PORTFOLIO_WRITES_ENABLED === 'true',
+    measurements: process.env.ENTERPRISE_MEASUREMENT_WRITES_ENABLED === 'true',
+    values: process.env.ENTERPRISE_VALUE_WRITES_ENABLED === 'true',
+    revenue: process.env.ENTERPRISE_REVENUE_WRITES_ENABLED === 'true',
+    tca: process.env.ENTERPRISE_TCA_WRITES_ENABLED === 'true',
   })
 }

@@ -20,6 +20,8 @@ import { DrizzleTcaEvaluationRepository } from './repositories/tca-evaluation-re
 import { DrizzleCostLedgerRepository } from './repositories/tca-ledger-repository'
 import { DrizzleEnterpriseInvestmentPlanRepository } from './repositories/enterprise-investment-plan-repository'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
+import { DrizzleEnterpriseObservationRepository } from './repositories/enterprise-observation-repository'
+import type { ObservationKind } from '@/domain/enterprise/observation-record'
 
 const MAGIC = Buffer.from('ACDBBACK1')
 const MAX_SQL_BYTES = 512 * 1024 * 1024
@@ -259,6 +261,7 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
   const evaluations = new DrizzleEnterpriseEvaluationRepository(db)
   const measurements = new DrizzleEnterpriseMeasurementRepository(db)
   const tcaEvaluations = new DrizzleTcaEvaluationRepository(db)
+  const observations = new DrizzleEnterpriseObservationRepository(db)
   const costLedgers = new DrizzleCostLedgerRepository(db)
   const investmentPlans = new DrizzleEnterpriseInvestmentPlanRepository(db)
   const readers: readonly [string, (scope: EnterpriseScope, id: string) => Promise<unknown>][] = [
@@ -282,6 +285,31 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
     ['tca_cost_line_revisions', (scope, id) => costLedgers.getCostLineRevision(scope, id)],
     ['tca_ledger_revisions', (scope, id) => costLedgers.getLedgerRevision(scope, id)],
     ['tca_evaluations', (scope, id) => tcaEvaluations.getById(scope, id)],
+    ['observation_revenue_imports', (scope, id) => observations.getRevenueImport(scope, id)],
+    [
+      'observation_revisions',
+      async (scope, id) => {
+        const found = await pg.query<{ record_kind: ObservationKind }>(
+          'select record_kind from observation_revisions where id=$1 and organization_id=$2 and data_mode=$3',
+          [id, scope.organizationId, scope.dataMode],
+        )
+        const kind = found.rows[0]?.record_kind
+        if (
+          !kind ||
+          ![
+            'value_claim',
+            'review_condition',
+            'review_signal',
+            'customer_segment',
+            'commercial_plan',
+            'revenue_dataset',
+            'economic_evaluation',
+          ].includes(kind)
+        )
+          throw new Error('복원한 관측 자료 종류가 유효하지 않다.')
+        return observations.getRevision(scope, kind, id)
+      },
+    ],
     [
       'enterprise_capital_plan_revisions',
       (scope, id) => investmentPlans.getCapitalRevision(scope, id),

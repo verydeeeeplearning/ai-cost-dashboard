@@ -117,3 +117,13 @@ TC 입력7·결과3은 고정 결과 정의의 hash·기간·업무·모집단·
 근거 연결 원장에 대한 교차 RED를 두 단계로 보존했습니다. 기존 저장소의 blanket 거부를 `c1e4704`에서 실제 고정 출처·캡처·권리·적용 판단 대사로 바꿨지만, 실제 migrated disk PGlite는 기존0026 trigger에서 다시 실패했습니다. 기존0026은 변경하지 않고 추가0032에서 같은 참조 사슬 및 현재 권리·출처 상태를 검사하도록 갱신했습니다. TC manifest는 비용행 ID/hash뿐 아니라 source/capture(raw hash·mode·조회시각)/evidence/captureRights/processingRights/applicability ID/hash를 고정합니다. 새 실행 저장은 현재 read/process/internal_report 및 processingRights head를 확인하며 과거 조회는 고정 개정만 복원합니다.
 
 worker의 실제 diskDB 교차12시험이 통합에서 PASS했습니다. evidence=[]인 독립control6개를 근거 연결STRICT6개 대신 사용하지 않았습니다. source정정·철회·권리회수·만료 및 새 inputHash 저장 거부를 확인했습니다. TC owning·원장·실행25시험, 추가 migration을 적용한 원장·실행·관측26시험 및 db:check가 통과했습니다. 국소 합성 fixture이며 실제 고객 연결 검증을 의미하지 않습니다. 번호0031은 관측4table 복합FK와 불변·truncate 보호를 연결한 로컬 이행안입니다. 운영 DB에는 적용하지 않았습니다. 전체180 기준과11화면의 서버 연결 판정은 후속 검증입니다.
+
+### 2026-10-07 관측 actual UoW·권리·감사와 API 등록 checkpoint
+
+별도 관측 UoW가 공통 read/write 포트와 같은 repeatable-read transaction에 결합합니다. 측정·매출의 current rights는 실제 조직/mode source와 현재 권리 head·출처 상태를 읽습니다. process 회수/철회는 새 처리를 막고 현재 read 허용은 과거 고정 조회를 유지합니다. 편익 근거·서비스/안건/대안/dataset·TC/결정/Economic1 참조는 typed reader로 범위를 확인합니다. 후속 metric 판단은 실제 outcome dataset의 기간·지표·단위를 반환하고 근거 event는 현재 source state를 읽습니다. 미연결 판단은 undetermined이며 GET은 신호를 저장하지 않습니다.
+
+관측 감사 callback은 실제 플랫폼 사전과 같은 tx.audit를 사용합니다. 이벤트에 organizationId를 추가하여 조직을 추측하지 않으며 실패는 INTEGRITY_VIOLATION으로 전체 rollback합니다. source 관련 추가 자료 권한도 응답 직전 새 DB snapshot에서 다시 확인합니다. 경제성 신규 실행과 과거 조회는 비용·측정·편익 근거 이용권을 다시 검사합니다.
+
+투자/계약/포트폴리오/예산/소비/자본/비교와 관측/매출/Economic1의55개 leaf handler를 Next 경로로 등록했습니다. 이 수는 작업 완료 수가 아닙니다. writer 설정은 명시적 flag이며 기본 비활성입니다. 유한 문서 dispatcher는 구형 결과1~2 reader를 보존하고 TC3/Decision1/Portfolio1/Economic1을 정확한 reader로 연결합니다. 관측·매출의 strict reader도 로컬 복원에 연결했습니다.
+
+실제 common 관측 HTTP/DB·암호화 로컬 복원7개, 기존 관측 HTTP6개, Economic1/매출10개 = 4파일23시험이 통과했습니다. 유한 dispatcher·TC 복원·common 관측의3파일11시험, 기존 백업/관측4파일20시험, typecheck/owning lint/arch1395modules6947deps가 통과했습니다. 공통 시험은 실제 저장·감사·멱등·현재 DB 역할/권리·복원이며 문서 내용과 원천은 명시적 합성 fixture입니다. 실제 고객 연결, 독립 PostgreSQL session 경합, 관측의 전체 Economic1 서버 여정/11화면 연결 및 전체180 기준은 후속 교차검증입니다.

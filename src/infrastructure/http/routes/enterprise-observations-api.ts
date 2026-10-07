@@ -203,6 +203,7 @@ export function createEnterpriseObservationRoutes(d: EnterpriseObservationApiDep
           c.body.fields.serviceId,
           'value_evidence',
           revisionId,
+          c,
         )
     let source = c.body.fields?.sourceRevisionId
     if (c.params.importId) {
