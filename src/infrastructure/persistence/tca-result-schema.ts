@@ -9,11 +9,30 @@ import {
 } from '@/application/tca/documents'
 import { PlatformError } from '@/application/platform/platform-errors'
 import { normalizeTcaScenario } from '@/application/tca/evaluate-tca'
-import { enterpriseCostValueSchema, enterpriseUuidSchema } from './enterprise-context-schema'
+import {
+  enterpriseCostValueSchema,
+  enterpriseUuidSchema,
+  enterpriseEvidenceRefSchema,
+} from './enterprise-context-schema'
 import { parseTcaScenarioInput, tcaOutcomeSchema } from './tca-scenario-schema'
 
 const hash = z.string().regex(/^[a-f0-9]{64}$/)
 const fields = z.array(z.string().min(1).max(200)).max(10000)
+const node = z.strictObject({ id: enterpriseUuidSchema, hash })
+const evidenceBinding = z.strictObject({
+  lineRevisionId: enterpriseUuidSchema,
+  ref: enterpriseEvidenceRefSchema,
+  source: node.extend({ schemaVersion: z.string().min(1).max(200) }),
+  capture: node.extend({
+    mode: z.enum(['link_only', 'stored']),
+    rawBytesHash: hash.nullable(),
+    capturedAt: z.iso.datetime({ offset: true }).nullable(),
+  }),
+  evidence: node.extend({ referenceRevisionId: enterpriseUuidSchema.nullable() }),
+  captureRights: node,
+  processingRights: node,
+  applicability: node,
+})
 const manifest = z.strictObject({
   scenarioHash: hash,
   boundaryRevisionId: enterpriseUuidSchema,
@@ -21,6 +40,7 @@ const manifest = z.strictObject({
   ledgerRevisionId: enterpriseUuidSchema,
   ledgerHash: hash,
   costLineRevisions: z.array(z.strictObject({ id: enterpriseUuidSchema, hash })).max(10000),
+  evidenceBindings: z.array(evidenceBinding).max(10000),
   outcomeDefinition: z.strictObject({ id: enterpriseUuidSchema, hash }).nullable(),
   policyVersion: z.literal(TCA_POLICY_VERSION),
 })
@@ -94,6 +114,7 @@ export function parseTcaResultDocument(raw: unknown): ResultDocument3 {
   const document = parsed.data
   const refs = document.inputManifest.costLineRevisions
   const plan = document.scenario.tca
+  const bindings = document.inputManifest.evidenceBindings
   if (
     sha(normalizeTcaScenario(document.scenario)) !== document.inputManifest.scenarioHash ||
     plan.boundaryRevisionId !== document.inputManifest.boundaryRevisionId ||
@@ -103,6 +124,20 @@ export function parseTcaResultDocument(raw: unknown): ResultDocument3 {
     plan.outcomeDefinitionRevisionId !== (document.inputManifest.outcomeDefinition?.id ?? null) ||
     canonicalJson(plan.outcome) !== canonicalJson(document.result.outcome) ||
     new Set(refs.map((ref) => ref.id)).size !== refs.length ||
+    new Set(bindings.map((binding) => canonicalJson([binding.lineRevisionId, binding.ref])))
+      .size !== bindings.length ||
+    bindings.some(
+      (binding) =>
+        !refs.some((ref) => ref.id === binding.lineRevisionId) ||
+        binding.ref.revisionId !== binding.evidence.id ||
+        binding.ref.applicabilityRevisionId !== binding.applicability.id ||
+        (binding.ref.scope === 'organization' &&
+          (binding.ref.organizationId !== plan.organizationId ||
+            binding.ref.dataMode !== plan.dataMode)) ||
+        (binding.capture.mode === 'stored' &&
+          (binding.capture.rawBytesHash === null || binding.capture.capturedAt === null)) ||
+        (binding.capture.mode === 'link_only' && binding.capture.rawBytesHash !== null),
+    ) ||
     refs.length !== document.result.rows.length ||
     refs.some((ref, index) => ref.id !== document.result.rows[index]?.lineRevisionId) ||
     sha(document.inputManifest) !== document.inputHash ||

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { sql } from 'drizzle-orm'
+import { createEnterpriseTransactionalPorts } from '@/infrastructure/db/enterprise-unit-of-work'
 import { createTestDatabase } from './db'
 import { seedPlatformIdentity, ORG_ID, USER_ID } from './platform-db'
 import {
@@ -79,7 +80,14 @@ export async function createObservationFixture() {
     'docs/operations/enterprise-ai-economics/observations/observations-schema.sql',
     'utf8',
   )
-  await database.client.exec(source)
+  if (
+    (
+      await database.client.query<{ name: string | null }>(
+        "select to_regclass('observation_entities') as name",
+      )
+    ).rows[0]?.name === null
+  )
+    await database.client.exec(source)
   await database.client.exec(
     'create table observation_test_events(id uuid primary key,event jsonb not null)',
   )
@@ -117,6 +125,7 @@ export async function createObservationFixture() {
   const dbForPorts = new WeakMap<ObservationTransactionalPorts, PlatformDatabase>()
   const ports = (db: PlatformDatabase, write: boolean): ObservationTransactionalPorts => {
     const result: ObservationTransactionalPorts = {
+      ...createEnterpriseTransactionalPorts(db),
       services: new DrizzleBusinessServiceRepository(db, write),
       measurements: new DrizzleEnterpriseMeasurementRepository(db, write),
       observations: new DrizzleEnterpriseObservationRepository(db, write),

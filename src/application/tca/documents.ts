@@ -2,6 +2,7 @@ import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { EnterpriseCostValueDto } from '@/application/enterprise/dtos/context'
 import type { OutcomeDenominator } from '@/domain/enterprise/alternative'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
+import type { EnterpriseEvidenceRef } from '@/domain/enterprise/context'
 import type { CostLedgerEvaluation } from '@/domain/tca/cost-ledger'
 
 export const TCA_ENGINE_VERSION = 'tca-1.0.0'
@@ -28,8 +29,29 @@ export interface TcaInputManifest {
   readonly ledgerRevisionId: string
   readonly ledgerHash: string
   readonly costLineRevisions: readonly { readonly id: string; readonly hash: string }[]
+  readonly evidenceBindings: readonly TcaEvidenceBindingManifest[]
   readonly outcomeDefinition: { readonly id: string; readonly hash: string } | null
   readonly policyVersion: typeof TCA_POLICY_VERSION
+}
+export interface TcaEvidenceBindingManifest {
+  readonly lineRevisionId: string
+  readonly ref: EnterpriseEvidenceRef
+  readonly source: { readonly id: string; readonly hash: string; readonly schemaVersion: string }
+  readonly capture: {
+    readonly id: string
+    readonly hash: string
+    readonly mode: 'link_only' | 'stored'
+    readonly rawBytesHash: string | null
+    readonly capturedAt: string | null
+  }
+  readonly evidence: {
+    readonly id: string
+    readonly hash: string
+    readonly referenceRevisionId: string | null
+  }
+  readonly captureRights: { readonly id: string; readonly hash: string }
+  readonly processingRights: { readonly id: string; readonly hash: string }
+  readonly applicability: { readonly id: string; readonly hash: string }
 }
 export type TcaPlanResult = Omit<CostLedgerEvaluation, 'total' | 'unallocated' | 'rows'> & {
   readonly total: EnterpriseCostValueDto

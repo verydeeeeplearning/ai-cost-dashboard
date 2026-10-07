@@ -24,6 +24,8 @@ import {
 } from '@/infrastructure/persistence/tca-ledger-schema'
 import type { PlatformDatabase } from './platform-database'
 import { DrizzleBusinessServiceRepository } from './business-service-repository'
+import { DrizzleEnterpriseEvidenceRepository } from './enterprise-evidence-repository'
+import { readTcaEvidenceBindings } from '@/application/tca/fixed-evidence'
 
 type Row = Record<string, unknown>
 const same = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b).toLowerCase()
@@ -72,13 +74,30 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
     if (
       value.fx !== null ||
       value.scope.kind === 'shared_pool' ||
-      value.evidence.length !== 0 ||
-      value.origin !== 'manual_assumption'
+      value.origin === 'engine_projection' ||
+      (value.origin !== 'manual_assumption' && value.evidence.length === 0)
     )
       throw new PlatformError(
         writing ? 'UNSUPPORTED_SCHEMA_VERSION' : 'INTEGRITY_VIOLATION',
-        '가격·청구·원천 근거와 공유 자원의 고정 참조 검증이 아직 지원되지 않습니다.',
+        '환산·공유 자원·엔진 투영은 고정 검증 정책이 필요하며 원천 기반 비용행에는 근거가 필요합니다.',
       )
+  }
+  private async evidenceReferences(
+    value: CostLineRevision,
+    boundary: CostBoundaryRevision,
+    writing: boolean,
+    at = value.createdAt,
+  ) {
+    const evidence = new DrizzleEnterpriseEvidenceRepository(this.database, this.inWriteTransaction)
+    const bindings = await readTcaEvidenceBindings(evidence, boundary, [value])
+    if (writing)
+      for (const { binding } of bindings)
+        await evidence.requireCurrentRights(
+          binding.source.context,
+          binding.source.id,
+          ['read', 'process', 'internal_report'],
+          at,
+        )
   }
   private async parent(
     table: 'tca_boundary_revisions' | 'tca_cost_line_revisions',
@@ -232,6 +251,7 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
     await this.parent('tca_cost_line_revisions', value)
     const boundary = await this.getBoundaryRevision(value, value.boundaryRevisionId)
     if (boundary === null) throw new PlatformError('NOT_FOUND')
+    await this.evidenceReferences(value, boundary, true)
     let projectId: string | null = null
     if (value.scope.kind === 'direct_workload') {
       const source = await this.database.execute(
@@ -293,7 +313,12 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
     const result = await this.database.execute(
       sql`select l.*,w.project_workload_id as link_workload_id from tca_cost_line_revisions l left join tca_cost_line_workloads w on w.line_revision_id=l.id where l.id=${revisionId} and l.organization_id=${scope.organizationId} and l.data_mode=${scope.dataMode}`,
     )
-    return result.rows[0] === undefined ? null : this.line(result.rows[0])
+    if (result.rows[0] === undefined) return null
+    const value = this.line(result.rows[0])
+    const boundary = await this.getBoundaryRevision(scope, value.boundaryRevisionId)
+    if (boundary === null) throw new PlatformError('INTEGRITY_VIOLATION')
+    await this.evidenceReferences(value, boundary, false)
+    return value
   }
   async saveLedgerRevision(
     scope: EnterpriseScope,
@@ -321,6 +346,8 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
       throw new PlatformError('VALIDATION_FAILED')
     const boundary = await this.getBoundaryRevision(scope, value.boundaryRevisionId)
     if (boundary === null) throw new PlatformError('NOT_FOUND')
+    for (const line of value.lines)
+      await this.evidenceReferences(line, boundary, true, value.createdAt)
     evaluateCostLedger(boundary, value)
     if (value.lines.length > 0) {
       const persisted = await this.database.execute(
@@ -392,6 +419,7 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
     }
     const boundary = await this.getBoundaryRevision(scope, value.boundaryRevisionId)
     if (boundary === null) throw new PlatformError('INTEGRITY_VIOLATION')
+    for (const line of value.lines) await this.evidenceReferences(line, boundary, false)
     try {
       evaluateCostLedger(boundary, value)
     } catch {

@@ -26,7 +26,9 @@ import {
   type ScenarioInput7,
   type TcaInputManifest,
   type ResultDocument3,
+  type TcaEvidenceBindingManifest,
 } from './documents'
+import type { TcaFixedEvidence } from './fixed-evidence'
 
 export function normalizeTcaScenario(input: ScenarioInput7) {
   const { tca, ...base } = input
@@ -66,6 +68,7 @@ export async function evaluateTca(
     readonly boundary: CostBoundaryRevision
     readonly ledger: CostLedgerRevision
     readonly definition?: OutcomeDefinitionRevision | null
+    readonly evidenceBindings?: readonly TcaFixedEvidence[]
   },
   hasher: Hasher,
 ): Promise<ResultDocument3> {
@@ -85,6 +88,64 @@ export async function evaluateTca(
   await requireHash(boundary, hasher)
   await requireHash(ledger, hasher)
   for (const line of ledger.lines) await requireHash(line, hasher)
+  const fixedBindings = input.evidenceBindings ?? []
+  const evidenceBindings: TcaEvidenceBindingManifest[] = []
+  const used = new Set<TcaFixedEvidence>()
+  for (const line of ledger.lines)
+    for (const ref of line.evidence) {
+      const matches = fixedBindings.filter(
+        (fixed) =>
+          fixed.lineRevisionId === line.id && canonicalJson(fixed.ref) === canonicalJson(ref),
+      )
+      if (matches.length !== 1) throw new PlatformError('INTEGRITY_VIOLATION')
+      const fixed = matches[0]!
+      if (used.has(fixed)) throw new PlatformError('INTEGRITY_VIOLATION')
+      used.add(fixed)
+      const { source, capture, evidence, rights, applicability } = fixed.binding
+      const processingRights = fixed.processingRights ?? rights
+      if (
+        evidence.id !== ref.revisionId ||
+        applicability.id !== ref.applicabilityRevisionId ||
+        evidence.sourceRevisionId !== source.id ||
+        capture.sourceRevisionId !== source.id ||
+        evidence.captureRevisionId !== capture.id ||
+        evidence.rightsRevisionId !== rights.id ||
+        capture.rightsRevisionId !== rights.id ||
+        applicability.evidenceRevisionId !== evidence.id ||
+        processingRights.sourceRevisionId !== source.id ||
+        processingRights.sourceKind !== source.sourceKind ||
+        source.sourceKind !== ref.dataType ||
+        evidence.context.scope !== ref.scope ||
+        applicability.target.type !== 'business_service' ||
+        boundary.target.type !== 'service' ||
+        applicability.target.entityId !== boundary.target.serviceId ||
+        applicability.target.revisionId !== boundary.target.serviceRevisionId ||
+        applicability.status === 'not_applicable'
+      )
+        throw new PlatformError('INTEGRITY_VIOLATION')
+      for (const node of [source, capture, evidence, rights, processingRights, applicability])
+        await requireHash(node, hasher)
+      const node = (revision: { readonly id: string; readonly payloadHash: string }) => ({
+        id: revision.id,
+        hash: revision.payloadHash,
+      })
+      evidenceBindings.push({
+        lineRevisionId: line.id,
+        ref,
+        source: { ...node(source), schemaVersion: source.sourceSchemaVersion },
+        capture: {
+          ...node(capture),
+          mode: capture.capture.mode,
+          rawBytesHash: capture.capture.rawBytesHash,
+          capturedAt: capture.capture.capturedAt,
+        },
+        evidence: { ...node(evidence), referenceRevisionId: evidence.referenceRevisionId },
+        captureRights: node(rights),
+        processingRights: node(processingRights),
+        applicability: node(applicability),
+      })
+    }
+  if (used.size !== fixedBindings.length) throw new PlatformError('INTEGRITY_VIOLATION')
   const evaluated = evaluateCostLedger(boundary, ledger)
   const outcome = plan.outcome
   const definition = input.definition ?? null
@@ -134,6 +195,7 @@ export async function evaluateTca(
     ledgerRevisionId: ledger.id,
     ledgerHash: ledger.payloadHash,
     costLineRevisions: ledger.lines.map((line) => ({ id: line.id, hash: line.payloadHash })),
+    evidenceBindings,
     outcomeDefinition:
       definition === null ? null : { id: definition.id, hash: definition.payloadHash },
     policyVersion: TCA_POLICY_VERSION,

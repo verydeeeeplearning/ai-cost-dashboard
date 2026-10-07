@@ -7,6 +7,7 @@ import type {
 } from '@/application/tca/ports/tca-evaluation-repository'
 import { TCA_ENGINE_VERSION, TCA_POLICY_VERSION } from '@/application/tca/documents'
 import { evaluateTca } from '@/application/tca/evaluate-tca'
+import { readTcaEvidenceBindings, type TcaFixedEvidence } from '@/application/tca/fixed-evidence'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { PlatformError } from '@/application/platform/platform-errors'
 import {
@@ -19,6 +20,7 @@ import {
 import { parseTcaResultDocument } from '@/infrastructure/persistence/tca-result-schema'
 import { DrizzleCostLedgerRepository } from './tca-ledger-repository'
 import { DrizzleEnterpriseMeasurementRepository } from './enterprise-measurement-repository'
+import { DrizzleEnterpriseEvidenceRepository } from './enterprise-evidence-repository'
 import type { PlatformDatabase } from './platform-database'
 
 type Row = Record<string, unknown>
@@ -57,8 +59,26 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
       (definition === null || definition.payloadHash !== manifest.outcomeDefinition.hash)
     )
       throw new PlatformError('INTEGRITY_VIOLATION')
+    const evidenceRepository = new DrizzleEnterpriseEvidenceRepository(this.database)
+    const bindings = await readTcaEvidenceBindings(evidenceRepository, boundary, ledger.lines)
+    const evidenceBindings: TcaFixedEvidence[] = []
+    for (const fixed of bindings) {
+      const pin = manifest.evidenceBindings.find(
+        (entry) =>
+          entry.lineRevisionId === fixed.lineRevisionId &&
+          canonicalJson(entry.ref) === canonicalJson(fixed.ref),
+      )
+      if (pin === undefined) throw new PlatformError('INTEGRITY_VIOLATION')
+      const processingRights = await evidenceRepository.getRightsRevision(
+        fixed.binding.source.context,
+        pin.processingRights.id,
+      )
+      if (processingRights === null || processingRights.payloadHash !== pin.processingRights.hash)
+        throw new PlatformError('INTEGRITY_VIOLATION')
+      evidenceBindings.push({ ...fixed, processingRights })
+    }
     const reproduced = await evaluateTca(
-      { input: document.scenario, boundary, ledger, definition },
+      { input: document.scenario, boundary, ledger, definition, evidenceBindings },
       hasher,
     )
     if (canonicalJson(reproduced) !== canonicalJson(document))
@@ -69,6 +89,28 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
     if (!this.writable) throw new Error('TC 실행 저장은 쓰기 transaction에만 허용합니다.')
     const { document, definition } = await this.verify(record)
     const m = document.inputManifest
+    const evidence = new DrizzleEnterpriseEvidenceRepository(this.database, true)
+    for (const entry of m.evidenceBindings) {
+      const context =
+        entry.ref.scope === 'public'
+          ? { scope: 'public' as const }
+          : {
+              scope: 'organization' as const,
+              organizationId: record.organizationId,
+              dataMode: record.dataMode,
+            }
+      const currentRights = await evidence.requireCurrentRights(
+        context,
+        entry.source.id,
+        ['read', 'process', 'internal_report'],
+        record.createdAt,
+      )
+      if (
+        currentRights.id !== entry.processingRights.id ||
+        currentRights.payloadHash !== entry.processingRights.hash
+      )
+        throw new PlatformError('STALE_REVISION')
+    }
     await this.database.execute(sql`insert into tca_evaluations
       (id,organization_id,data_mode,boundary_revision_id,ledger_revision_id,definition_revision_id,definition_service_id,engine_version,policy_version,input_hash,result_hash,fingerprint,document,created_by,created_at)
       values (${record.id},${record.organizationId},${record.dataMode},${m.boundaryRevisionId},${m.ledgerRevisionId},${m.outcomeDefinition?.id ?? null},${definition?.serviceId ?? null},${document.engineVersion},${document.policyVersion},${document.inputHash},${document.resultHash},${document.fingerprint},${JSON.stringify(document)}::jsonb,${record.createdBy},${new Date(record.createdAt)})`)
