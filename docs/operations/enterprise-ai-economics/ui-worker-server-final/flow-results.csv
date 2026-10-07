@@ -1,0 +1,19 @@
+flow,status,evidence_mode,evidence
+S03-save-correct,pass,actual_local_http_db_synthetic,evidence/screen-browser-results.json
+mapping-create-cas-revisit,pass,actual_local_http_db_synthetic,evidence/screens/S03-service-mapping.json
+operations-demand-plan,pass,actual_local_http_db_synthetic,evidence/screens/S05-operations.json
+resource-repeat-click,pass,actual_local_http_db_synthetic,evidence/screens/S06-resource.json
+hypothesis-contract-save,pass,actual_local_http_db_synthetic_public_reference,evidence/screens/S07-contract.json
+decision-freeze-cancel-defer,pass,actual_local_http_db_synthetic,evidence/screens/S02-comparison.json; screens/S09-review.json
+portfolio-freeze-select-fixed-get-csv,pass,actual_local_http_db_synthetic,evidence/screens/S08-portfolio.json
+portfolio-selection-current-read-detail,unrun,unrun_contract_pending,
+TC-ledger-create-correct-old-run-preserved,pass,actual_local_http_db_synthetic,evidence/screens/S04-tca-csv.json
+TC-current-role-read-process-withdraw-CSV,pass,actual_local_http_db_synthetic,evidence/server-browser-results.json
+measurement-confirm-correct-old-revision,pass,actual_local_http_db_synthetic,evidence/server/measurement-correction-mobile.json
+Economic1-current-process-replay,pass,actual_local_http_db_synthetic,evidence/server/economic-replay-repair.json
+server-failure-audit-rollback-retry,pass,actual_local_http_db_synthetic,evidence/server/audit-rollback-retry.json
+product-conditions-correct-preview,pass,actual_local_http_db_synthetic,evidence/screens/S11-product.json
+11screen-mobile-back,pass,actual_browser_actual_http_synthetic,evidence/screen-browser-results.json
+demo-K01-09-P01-zoom-keyboard,pass,actual_browser_browser_demo_storage,evidence/demo-browser-results.json
+server-P01-fixed-report-print,unrun,unrun_other_owner,
+customer-Clerk-production-root,unrun,deferred_by_user,

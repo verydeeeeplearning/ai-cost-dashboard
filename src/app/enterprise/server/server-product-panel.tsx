@@ -20,6 +20,7 @@ import {
   ScreenPanel,
 } from '@/presentation/enterprise/screen-primitives'
 import styles from '@/presentation/enterprise/screens.module.css'
+import workspaceStyles from '@/presentation/enterprise/server-workspace.module.css'
 const api = new EnterpriseObservationRecordApiClient(serverWorkspaceApi)
 export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspaceBootstrap }) {
   const scope = b.scenario.tca,
@@ -29,7 +30,9 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
     ),
     [price, setPrice] = useState('1000'),
     [demand, setDemand] = useState('20000'),
-    [limit, setLimit] = useState('18000'),[cost,setCost]=useState('20000000'),[costComplete,setCostComplete]=useState(false)
+    [limit, setLimit] = useState('18000'),
+    [cost, setCost] = useState('20000000'),
+    [costComplete, setCostComplete] = useState(false)
   const command = useServerCommand(() => {
     setView(null)
     setPreview(null)
@@ -40,14 +43,20 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
       const v = await api.read(scope, 'commercial_plan', id, undefined, signal)
       signal.throwIfAborted()
       setView(v)
-      if(v.revision.recordKind==='commercial_plan'){setPrice(v.revision.fields.price??'');setDemand(v.revision.fields.demand??'');setLimit(v.revision.fields.unitLimit??'');setCost(v.revision.fields.cost.amount);setCostComplete(v.revision.fields.cost.complete)}
+      if (v.revision.recordKind === 'commercial_plan') {
+        setPrice(v.revision.fields.price ?? '')
+        setDemand(v.revision.fields.demand ?? '')
+        setLimit(v.revision.fields.unitLimit ?? '')
+        setCost(v.revision.fields.cost.amount)
+        setCostComplete(v.revision.fields.cost.complete)
+      }
     }
   }
   useServerInitialLoad(load, command.run)
   return (
     <ScreenPanel title="서버 상품 조건">
       <ScreenNotice title="사용자 가격 가정 · 합성 수요">
-        청구 단위·포함량·초과 차단을 명시합니다. 부분 원가 가정 2천만 원은 완전 원가나 실제 매출이
+        청구 단위·포함량·초과 차단과 원가 확인 범위를 기록합니다. 합성 미리보기는 실제 매출이
         아닙니다.
       </ScreenNotice>
       {command.error && <p role="alert">{command.error}</p>}
@@ -81,10 +90,30 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
           }}
         />
       </label>
-      <label className={styles.form}>상품 원가 가정<input value={cost} onChange={e=>{setCost(e.target.value);setPreview(null)}}/></label>
-      <label className={styles.form}><input type="checkbox" checked={costComplete} onChange={e=>{setCostComplete(e.target.checked);setPreview(null)}}/>합성 범위의 완전 원가 가정 확인</label>
+      <label className={styles.form}>
+        상품 원가 가정
+        <input
+          value={cost}
+          onChange={(e) => {
+            setCost(e.target.value)
+            setPreview(null)
+          }}
+        />
+      </label>
+      <label className={workspaceStyles.checkboxLabel}>
+        <input
+          type="checkbox"
+          checked={costComplete}
+          onChange={(e) => {
+            setCostComplete(e.target.checked)
+            setPreview(null)
+          }}
+        />
+        합성 범위의 완전 원가 가정 확인
+      </label>
       <ScreenAction
-        unavailable={command.busy}
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailable={command.busy || !!command.error}
         onClick={() =>
           void command.run(async (signal) => {
             let segmentId = serverRef('segmentRevision')
@@ -147,6 +176,7 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
         상품 조건 개정 저장
       </ScreenAction>
       <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
         unavailable={command.busy || !view}
         onClick={() =>
           void command.run(async (signal) => {
@@ -164,9 +194,31 @@ export function ServerProductPanel({ bootstrap: b }: { bootstrap: ServerWorkspac
           상품 고정 개정 {view.revision.id} · 세대 {view.generation} · 합성 의존
         </p>
       )}
-      {preview&&<div data-testid="commercial-preview"><p>상품 고정 조건 {preview.planRevisionId} · 실제 매출 아님</p>{preview.result.status==='unknown'?<p>미산정 · {preview.result.reasonCode}</p>:<><p>제공 {preview.result.deliveredUnits} {preview.result.unit} · 예상 매출 {preview.result.expectedRevenue} {preview.result.currency}</p><p>범위 차익 {preview.result.scopeMargin} · 단위 원가 {preview.result.unitCost??'분모 없음'} · 지원 비용 {preview.result.supportStatus}</p></>}</div>}
+      {preview && (
+        <div data-testid="commercial-preview">
+          <p>상품 고정 조건 {preview.planRevisionId} · 실제 매출 아님</p>
+          {preview.result.status === 'unknown' ? (
+            <p>미산정 · {preview.result.reasonCode}</p>
+          ) : (
+            <>
+              <p>
+                제공 {preview.result.deliveredUnits} {preview.result.unit} · 예상 매출{' '}
+                {preview.result.expectedRevenue} {preview.result.currency}
+              </p>
+              <p>
+                범위 차익 {preview.result.scopeMargin} · 단위 원가{' '}
+                {preview.result.unitCost ?? '분모 없음'} · 지원 비용 {preview.result.supportStatus}
+              </p>
+            </>
+          )}
+        </div>
+      )}
 
-      <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+      <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailable={command.busy}
+        onClick={() => void command.run(load)}
+      >
         현재 권한으로 상품 다시 조회
       </ScreenAction>
     </ScreenPanel>

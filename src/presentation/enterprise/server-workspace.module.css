@@ -1,0 +1,35 @@
+.screenNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.screenNav > a {
+  flex: 0 1 auto;
+  min-width: 0;
+  white-space: normal;
+  text-align: left;
+}
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.75rem;
+}
+.checkboxLabel > input {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  padding: 0;
+}
+@media (max-width: 800px) {
+  .screenNav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 480px) {
+  .screenNav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

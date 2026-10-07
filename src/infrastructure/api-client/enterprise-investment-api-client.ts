@@ -1,3 +1,4 @@
+import type { EnterprisePostDownload } from './enterprise-tca-api-client'
 import type { EnterpriseScopeDto } from '@/application/enterprise/dtos/context'
 import type {
   EnterpriseInvestments,
@@ -27,7 +28,10 @@ const segments = {
   portfolio: 'portfolios',
 } as const
 export class EnterpriseInvestmentApiClient {
-  constructor(private readonly api: PlatformApiClient) {}
+  constructor(
+    private readonly api: PlatformApiClient,
+    private readonly postDownload?: EnterprisePostDownload,
+  ) {}
   create(
     scope: EnterpriseScopeDto,
     kind: 'resource',
@@ -146,8 +150,22 @@ export class EnterpriseInvestmentApiClient {
     signal?: AbortSignal,
   ): Promise<PortfolioServerEvaluation> {
     return this.api.request(
-      `${enterpriseServerPath(scope, `portfolios/${id(portfolioId)}/evaluations/${id(runId)}`)}?${new URLSearchParams({dataMode:scope.dataMode,fingerprint})}`,
+      `${enterpriseServerPath(scope, `portfolios/${id(portfolioId)}/evaluations/${id(runId)}`)}?${new URLSearchParams({ dataMode: scope.dataMode, fingerprint })}`,
       { signal },
+    )
+  }
+  exportCsv(
+    scope: EnterpriseScopeDto,
+    portfolioId: string,
+    runId: string,
+    fingerprint: string,
+    signal?: AbortSignal,
+  ) {
+    if (!this.postDownload) throw new Error('서버 CSV 다운로드 연결이 필요합니다.')
+    return this.postDownload(
+      enterpriseServerPath(scope, `portfolios/${id(portfolioId)}/evaluations/${id(runId)}/export`),
+      { dataMode: scope.dataMode, fingerprint, format: 'csv' },
+      signal,
     )
   }
 }

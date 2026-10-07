@@ -5,3 +5,8 @@
 *.docx binary
 # CPU profile summary is raw measured evidence; preserve its original CRLF bytes.
 docs/operations/enterprise-ai-economics/performance/node-profile-summary.json -text whitespace=cr-at-eol
+# Preserve the native UI command transcripts, including the final blank line.
+docs/operations/enterprise-ai-economics/ui-worker-server-final/evidence/architecture.log whitespace=-blank-at-eof
+docs/operations/enterprise-ai-economics/ui-worker-server-final/evidence/owning-unit-final.log whitespace=-blank-at-eof
+docs/operations/enterprise-ai-economics/ui-worker-server-final/evidence/owning-unit.log whitespace=-blank-at-eof
+docs/operations/enterprise-ai-economics/ui-worker-server-final/evidence/typecheck.log whitespace=-blank-at-eof

@@ -34,7 +34,7 @@ export function ServerWorkloadPanel({ bootstrap: b }: { bootstrap: ServerWorkspa
     setBinding(null)
     setSplit(null)
   })
-  const load = async (signal: AbortSignal) => {
+  const load = async (signal: AbortSignal, restoreDraft = false) => {
     await api.source(scope, b.projectId, b.scenarioRevisionId, signal)
     const w = serverRef('workload')
     if (w) {
@@ -47,6 +47,10 @@ export function ServerWorkloadPanel({ bootstrap: b }: { bootstrap: ServerWorkspa
       const r = await api.readSplit(scope, s, undefined, signal)
       signal.throwIfAborted()
       setSplit(r)
+      if (restoreDraft) {
+        setShare(r.revision.allocations[0]?.share ?? '0')
+        setReason(r.revision.reason)
+      }
     }
     const a = serverRef('binding')
     if (a) {
@@ -55,7 +59,7 @@ export function ServerWorkloadPanel({ bootstrap: b }: { bootstrap: ServerWorkspa
       setBinding(r)
     }
   }
-  useServerInitialLoad(load, command.run)
+  useServerInitialLoad((signal) => load(signal, true), command.run)
   const fields = () => {
     if (!registration) throw new Error('고정 작업량 등록이 필요합니다.')
     const ratio = Decimal.parse(share),
@@ -91,7 +95,8 @@ export function ServerWorkloadPanel({ bootstrap: b }: { bootstrap: ServerWorkspa
         {b.workloadSource.inputHash}
       </p>
       <ScreenAction
-        unavailable={command.busy || !!registration}
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailable={command.busy || !!command.error || !!registration}
         onClick={() =>
           void command.run(async (signal) => {
             const source = await api.source(scope, b.projectId, b.scenarioRevisionId, signal)
@@ -129,6 +134,7 @@ export function ServerWorkloadPanel({ bootstrap: b }: { bootstrap: ServerWorkspa
         <input value={reason} onChange={(e) => setReason(e.target.value)} />
       </label>
       <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
         unavailable={command.busy || !registration || !reason.trim()}
         onClick={() =>
           void command.run(async (signal) => {
@@ -153,6 +159,7 @@ export function ServerWorkloadPanel({ bootstrap: b }: { bootstrap: ServerWorkspa
         분할 정책 개정 저장
       </ScreenAction>
       <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
         unavailable={command.busy || !split || !registration}
         onClick={() =>
           void command.run(async (signal) => {
@@ -199,7 +206,11 @@ export function ServerWorkloadPanel({ bootstrap: b }: { bootstrap: ServerWorkspa
           {binding.revision.splitPolicyRevisionId}
         </p>
       )}
-      <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+      <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailable={command.busy}
+        onClick={() => void command.run(load)}
+      >
         현재 권한으로 매핑 다시 조회
       </ScreenAction>
     </ScreenPanel>

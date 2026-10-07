@@ -15,6 +15,7 @@ import { ServerOperationsPanel } from '@/app/enterprise/server/server-operations
 import { ServerWorkloadPanel } from '@/app/enterprise/server/server-workload-panel'
 import { ServerInvestmentPanel } from '@/app/enterprise/server/server-investment-panel'
 import { ServerDecisionPanel } from '@/app/enterprise/server/server-decision-panel'
+import { ServerLedgerTcaPanel } from '@/app/enterprise/server/server-ledger-tca-panel'
 import { ServerProductPanel } from '@/app/enterprise/server/server-product-panel'
 import {
   serverScreenNames,
@@ -29,6 +30,7 @@ import {
 } from '@/app/enterprise/server/server-workspace-session'
 import { ServerDemoClient } from './server-demo-client'
 import styles from '@/presentation/enterprise/screens.module.css'
+import workspaceStyles from '@/presentation/enterprise/server-workspace.module.css'
 const services = new EnterpriseApiClient(serverWorkspaceApi)
 function Overview({ bootstrap: b }: { bootstrap: ServerWorkspaceBootstrap }) {
   const [list, setList] = useState<BusinessServiceListDto | null>(null),
@@ -114,7 +116,7 @@ export function ServerWorkspaceClient({ screenId }: { screenId: ServerScreenId }
           합성 자료를 실제 typed HTTP handler·격리 DB에 저장합니다. 고객 연동·실인증·운영 인수는
           별도입니다.
         </ScreenNotice>
-        <nav aria-label="서버 11개 화면" className={styles.actions}>
+        <nav aria-label="서버 11개 화면" className={workspaceStyles.screenNav}>
           {Object.entries(serverScreenNames).map(([id, label]) => (
             <ScreenLink key={id} href={`/enterprise/synthetic-server/screens/${id}`}>
               {label}
@@ -148,7 +150,8 @@ export function ServerWorkspaceClient({ screenId }: { screenId: ServerScreenId }
                 }
               />
             )}
-            {(screenId === 'economics' || screenId === 'actuals') && (
+            {screenId === 'economics' && <ServerLedgerTcaPanel bootstrap={bootstrap} />}
+            {screenId === 'actuals' && (
               <ServerDemoClient
                 embedded
                 initialScreen={screenId === 'actuals' ? '실적·경제성' : 'TC 고정'}

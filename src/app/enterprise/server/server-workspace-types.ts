@@ -14,6 +14,7 @@ import type {
 import type { EnterpriseWire } from '@/infrastructure/api-client/enterprise-wire'
 import type { WorkloadServerSource } from '@/infrastructure/api-client/enterprise-workload-mapping-api-client'
 export interface ServerWorkspaceBootstrap extends SyntheticServerBootstrap {
+  readonly ledgerDraft: import('@/infrastructure/api-client/enterprise-tca-ledger-api-client').TcaServerLedgerDraft
   readonly operatingService: BusinessServiceViewDto
   readonly operatingFields: EnterpriseWire<
     Extract<OperatingEditFields, { kind: 'operating_model' }>

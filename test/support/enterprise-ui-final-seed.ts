@@ -1,3 +1,4 @@
+import { TCA_CATEGORIES } from '@/domain/tca/cost-boundary-revision'
 import { fixedEvidenceRevision } from './enterprise-evidence'
 import { randomUUID } from 'node:crypto'
 import { valueOrThrow } from '@/application/errors'
@@ -33,6 +34,7 @@ import {
 export async function seedUiFinal(
   f: Awaited<ReturnType<typeof createUiServerFixture>>,
   deps: EnterpriseInvestmentApiDependencies,
+  cost: Awaited<ReturnType<typeof f.seedLedger>>,
 ): Promise<
   Omit<
     ServerWorkspaceBootstrap,
@@ -245,6 +247,50 @@ export async function seedUiFinal(
     resourceUsageRevisionIds: [],
   }
   return {
+    ledgerDraft: {
+      boundary: {
+        target: cost.boundary.target,
+        period: cost.boundary.period,
+        reportingCurrency: 'KRW',
+        recognitionBasis: 'period_cost',
+        taxonomyVersion: 'tca-taxonomy/1',
+        taxPolicy: 'exclude',
+        fxPolicyRevisionId: null,
+        allocationPolicyRevisionId: null,
+        categoryScope: TCA_CATEGORIES.map((categoryId) => ({
+          categoryId,
+          status: 'included',
+          reason: null,
+          ownerRole: 'finance',
+        })),
+        expectedInputs: [{ key: 'manual-api-assumption', categoryId: 'model_api', required: true }],
+      },
+      lines: [
+        {
+          sourceLineKey: 'manual-api-assumption',
+          categoryId: 'model_api',
+          legacyComponent: 'compute',
+          tags: [],
+          chargeType: 'charge',
+          originalAmount: { status: 'calculated', value: { amount: '5000000', currency: 'KRW' } },
+          fx: null,
+          quantity: null,
+          rate: null,
+          rateUnitQuantity: null,
+          servicePeriod: cost.boundary.period,
+          cashDate: null,
+          recognitionPolicy: 'as_reported',
+          recurrence: 'recurring',
+          inclusion: 'separate',
+          scope: { kind: 'unallocated' },
+          ownerRole: 'finance',
+          taxRecoverable: null,
+          evidence: [],
+          assumptions: ['합성 문의 API 월간 비용 가정'],
+          includedInLineKey: null,
+        },
+      ],
+    },
     operatingService,
     operatingFields,
     operatingPriceReference,
@@ -279,7 +325,14 @@ export async function seedUiFinal(
       termination: 'unknown',
       recognitionPolicyRevisionId: null,
       paymentEvents: [],
-      evidence: [{scope:'public',dataType:'official_price',revisionId:release.releaseId,applicabilityRevisionId:release.releaseId}],
+      evidence: [
+        {
+          scope: 'public',
+          dataType: 'official_price',
+          revisionId: release.releaseId,
+          applicabilityRevisionId: release.releaseId,
+        },
+      ],
     },
     portfolioFields: {
       name: '합성 투자 조합',

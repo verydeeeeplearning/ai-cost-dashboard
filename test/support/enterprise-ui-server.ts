@@ -1,3 +1,4 @@
+import { createEnterpriseTcaLedgerRoutes } from '@/infrastructure/http/routes/enterprise-tca-ledgers-api'
 import { seedUiFinal } from './enterprise-ui-final-seed'
 import { createEnterpriseOperationsRoutes } from '@/infrastructure/http/routes/enterprise-operations-api'
 import { createEnterpriseServiceRoutes } from '@/infrastructure/http/routes/enterprise-services-api'
@@ -105,6 +106,7 @@ async function main() {
     ...mappingRoutes,
     mappingList: mappingRoutes.list,
     ...createEnterpriseTcaRoutes(deps),
+    ...createEnterpriseTcaLedgerRoutes(deps),
     ...createEnterpriseInvestmentRoutes(deps),
     ...createEnterpriseInvestmentComparisonRoutes(deps),
     ...createEnterpriseObservationRoutes({
@@ -141,7 +143,7 @@ async function main() {
     expectedRevisionId: null,
     expectedGeneration: 0,
   })
-  const finalSeed = await seedUiFinal(fixture, deps)
+  const finalSeed = await seedUiFinal(fixture, deps, cost)
   const bootstrap: SyntheticServerBootstrap = {
     ...finalSeed,
     scenario,
@@ -217,7 +219,16 @@ async function main() {
       'portfolioEvaluationRead',
       ['portfolioId', 'evaluationRunId'],
     ],
+    [
+      'POST',
+      'portfolios/([^/]+)/evaluations/([^/]+)/export',
+      'portfolioExport',
+      ['portfolioId', 'evaluationRunId'],
+    ],
     ['POST', 'portfolios/([^/]+)/decisions', 'portfolioDecide', ['portfolioId']],
+    ['POST', 'tca-ledgers', 'tcaLedgerCreate', []],
+    ['POST', 'tca-ledgers/([^/]+)/revisions', 'tcaLedgerRevise', ['ledgerId']],
+    ['GET', 'tca-ledgers/([^/]+)', 'tcaLedgerRead', ['ledgerId']],
     ['POST', 'tca-evaluations/preview', 'tcaPreview', []],
     ['POST', 'tca-evaluations', 'tcaFreeze', []],
     ['GET', 'tca-evaluations/([^/]+)', 'tcaRead', ['runId']],

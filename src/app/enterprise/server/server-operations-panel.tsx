@@ -36,7 +36,7 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
     setPlan(null)
     setSensitivity(null)
   })
-  const read = async (signal: AbortSignal) => {
+  const read = async (signal: AbortSignal, restoreDraft = false) => {
     for (const [name, kind, set] of [
       ['model', 'operating_model', setModel],
       ['demand', 'demand_policy', setDemand],
@@ -47,10 +47,16 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         const v = await api.read(scope, kind, id, undefined, signal)
         signal.throwIfAborted()
         set(v)
+        if (restoreDraft) {
+          if (v.revision.kind === 'operating_model') setQ(v.revision.assisted.acceptedFraction)
+          if (v.revision.kind === 'demand_policy') setLimit(v.revision.policy.limit)
+          if (v.revision.kind === 'redeployment_plan' && v.revision.plan.events.length)
+            setMinutes(v.revision.plan.events.at(-1)!.minutes)
+        }
       }
     }
   }
-  useServerInitialLoad(read, command.run)
+  useServerInitialLoad((signal) => read(signal, true), command.run)
   const saveModel = () =>
     command.run(async (signal) => {
       const fields = {
@@ -85,7 +91,11 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         수용 비율
         <input value={q} onChange={(e) => setQ(e.target.value)} />
       </label>
-      <ScreenAction unavailable={command.busy} onClick={() => void saveModel()}>
+      <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailable={command.busy || !!command.error}
+        onClick={() => void saveModel()}
+      >
         운영 공수 개정 저장
       </ScreenAction>
       {model && (
@@ -102,6 +112,7 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         인건비·추가 비용은 합성 가정 USD 기준입니다.
       </p>
       <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
         unavailable={
           command.busy ||
           !model ||
@@ -157,6 +168,7 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         <input value={limit} onChange={(e) => setLimit(e.target.value)} />
       </label>
       <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
         unavailable={command.busy || !model}
         onClick={() =>
           void command.run(async (signal) => {
@@ -204,6 +216,7 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         재투입 계획 분<input value={minutes} onChange={(e) => setMinutes(e.target.value)} />
       </label>
       <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
         unavailable={command.busy || !model || !!plan}
         onClick={() =>
           void command.run(async (signal) => {
@@ -230,6 +243,7 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
         재투입 계획 저장
       </ScreenAction>
       <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
         unavailable={command.busy || !plan}
         onClick={() =>
           void command.run(async (signal) => {
@@ -276,7 +290,11 @@ export function ServerOperationsPanel({ bootstrap: b }: { bootstrap: ServerWorks
           </ScreenTable>
         </>
       )}
-      <ScreenAction unavailable={command.busy} onClick={() => void command.run(read)}>
+      <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailable={command.busy}
+        onClick={() => void command.run(read)}
+      >
         현재 권한으로 운영 다시 조회
       </ScreenAction>
     </ScreenPanel>

@@ -88,6 +88,7 @@ export function ServerDecisionPanel({
         </>
       )}
       <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
         unavailable={command.busy || !view}
         onClick={() =>
           void command.run(async (signal) => {
@@ -106,7 +107,11 @@ export function ServerDecisionPanel({
       >
         서버 대안 평가 미리보기
       </ScreenAction>
-      <ScreenAction unavailable={command.busy || !preview} onClick={() => setConfirm(true)}>
+      <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailable={command.busy || !preview}
+        onClick={() => setConfirm(true)}
+      >
         서버 대안 평가 고정 저장
       </ScreenAction>
       {preview && <p>미리보기 지문 {preview.previewFingerprint}</p>}
@@ -120,6 +125,7 @@ export function ServerDecisionPanel({
         <input value={reason} onChange={(e) => setReason(e.target.value)} />
       </label>
       <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
         unavailable={command.busy || !evaluation || !view || !reason.trim()}
         onClick={() =>
           void command.run(async (signal) => {
@@ -154,7 +160,11 @@ export function ServerDecisionPanel({
           기록 {record.id} · {record.selectionType} · {record.reason}
         </p>
       )}
-      <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+      <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailable={command.busy}
+        onClick={() => void command.run(load)}
+      >
         현재 권한으로 검토 다시 조회
       </ScreenAction>
       <ScreenDialog
@@ -162,8 +172,14 @@ export function ServerDecisionPanel({
         title="대안 평가 고정 저장 확인"
         onCancel={() => setConfirm(false)}
       >
-        <ScreenAction onClick={() => setConfirm(false)}>평가 고정 취소</ScreenAction>
         <ScreenAction
+          unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+          onClick={() => setConfirm(false)}
+        >
+          평가 고정 취소
+        </ScreenAction>
+        <ScreenAction
+          unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
           unavailable={command.busy}
           onClick={() => {
             setConfirm(false)

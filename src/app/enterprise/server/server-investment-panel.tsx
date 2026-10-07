@@ -1,4 +1,6 @@
 'use client'
+import type { ExportedFile } from '@/application/ports/result-exporter'
+import { EnterprisePostFileClient } from '@/infrastructure/api-client/enterprise-post-file-client'
 import { useState } from 'react'
 import {
   EnterpriseInvestmentApiClient,
@@ -10,6 +12,7 @@ import {
 import type { ServerWorkspaceBootstrap } from './server-workspace-types'
 import {
   serverWorkspaceApi,
+  localSyntheticToken,
   useServerCommand,
   useServerInitialLoad,
   serverRef,
@@ -22,7 +25,10 @@ import {
 } from '@/presentation/enterprise/screen-primitives'
 import { ScreenDialog } from '@/presentation/enterprise/screen-dialog'
 import styles from '@/presentation/enterprise/screens.module.css'
-const api = new EnterpriseInvestmentApiClient(serverWorkspaceApi)
+const files = new EnterprisePostFileClient({ getToken: localSyntheticToken }),
+  api = new EnterpriseInvestmentApiClient(serverWorkspaceApi, (path, body, signal) =>
+    files.download(path, body, signal),
+  )
 export function ServerInvestmentPanel({
   bootstrap: b,
   kind,
@@ -42,9 +48,11 @@ export function ServerInvestmentPanel({
     [preview, setPreview] = useState<PortfolioServerPreview | null>(null),
     [evaluation, setEvaluation] = useState<PortfolioServerEvaluation | null>(null),
     [selection, setSelection] = useState<PortfolioServerSelection | null>(null),
-    [confirm, setConfirm] = useState(false)
+    [confirm, setConfirm] = useState(false),
+    [file, setFile] = useState<ExportedFile | null>(null)
   const command = useServerCommand(() => {
     setView(null)
+    setFile(null)
     setPreview(null)
     setEvaluation(null)
     setSelection(null)
@@ -59,8 +67,8 @@ export function ServerInvestmentPanel({
       if (kind === 'portfolio') {
         const run = serverRef('portfolioRun')
         if (run) {
-          const fingerprint=serverRef('portfolioFingerprint')
-          if(!fingerprint)throw new Error('고정 평가 지문이 필요합니다.')
+          const fingerprint = serverRef('portfolioFingerprint')
+          if (!fingerprint) throw new Error('고정 평가 지문이 필요합니다.')
           const e = await api.readEvaluation(scope, id, run, fingerprint, signal)
           signal.throwIfAborted()
           setEvaluation(e)
@@ -92,6 +100,7 @@ export function ServerInvestmentPanel({
       else r = await api.create(scope, kind, { ...b.portfolioFields, name }, key, signal)
       signal.throwIfAborted()
       setView(r)
+      setFile(null)
       setPreview(null)
       setEvaluation(null)
       setSelection(null)
@@ -125,10 +134,18 @@ export function ServerInvestmentPanel({
           }}
         />
       </label>
-      <ScreenAction unavailable={command.busy || !name.trim()} onClick={() => void save()}>
+      <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailable={command.busy || !!command.error || !name.trim()}
+        onClick={() => void save()}
+      >
         서버 {kind === 'resource' ? '자원' : kind === 'contract' ? '계약' : '조합'} 개정 저장
       </ScreenAction>
-      <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+      <ScreenAction
+        unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+        unavailable={command.busy}
+        onClick={() => void command.run(load)}
+      >
         현재 권한으로 {kind === 'resource' ? '자원' : kind === 'contract' ? '계약' : '조합'} 다시
         조회
       </ScreenAction>
@@ -152,6 +169,7 @@ export function ServerInvestmentPanel({
       {kind === 'portfolio' && (
         <>
           <ScreenAction
+            unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
             unavailable={command.busy || !view}
             onClick={() =>
               void command.run(async (signal) => {
@@ -165,6 +183,7 @@ export function ServerInvestmentPanel({
             서버 조합 미리보기
           </ScreenAction>
           <ScreenAction
+            unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
             unavailable={command.busy || !preview || !view}
             onClick={() => setConfirm(true)}
           >
@@ -177,6 +196,7 @@ export function ServerInvestmentPanel({
             </p>
           )}
           <ScreenAction
+            unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
             unavailable={command.busy || !evaluation || !view}
             onClick={() =>
               void command.run(async (signal) => {
@@ -204,6 +224,33 @@ export function ServerInvestmentPanel({
           >
             고정 조합 선택 기록
           </ScreenAction>
+          <ScreenAction
+            unavailableReason="고정 조합과 현재 처리 상태를 확인해 주세요."
+            unavailable={command.busy || !evaluation || !view}
+            onClick={() =>
+              void command.run(async (signal) => {
+                if (!view || !evaluation) return
+                setFile(null)
+                const f = await api.exportCsv(
+                  scope,
+                  view.identity.id,
+                  evaluation.id,
+                  evaluation.document.fingerprint,
+                  signal,
+                )
+                signal.throwIfAborted()
+                setFile(f)
+              })
+            }
+          >
+            서버 조합 CSV 받기
+          </ScreenAction>
+          {file && (
+            <label className={styles.form}>
+              서버 조합 CSV 본문
+              <textarea aria-label="서버 조합 CSV 본문" readOnly value={file.content} rows={8} />
+            </label>
+          )}
           {selection && (
             <p data-testid="portfolio-selection">
               선택 {selection.id} · {selection.disposition} · 승인·예산 연결 전
@@ -215,8 +262,14 @@ export function ServerInvestmentPanel({
             onCancel={() => setConfirm(false)}
           >
             <p>현재 조합 세대와 미리보기 지문을 서버에서 다시 확인합니다.</p>
-            <ScreenAction onClick={() => setConfirm(false)}>조합 고정 취소</ScreenAction>
             <ScreenAction
+              unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
+              onClick={() => setConfirm(false)}
+            >
+              조합 고정 취소
+            </ScreenAction>
+            <ScreenAction
+              unavailableReason="입력·선행 저장과 현재 처리 상태를 확인해 주세요."
               unavailable={command.busy}
               onClick={() => {
                 setConfirm(false)
@@ -237,7 +290,7 @@ export function ServerInvestmentPanel({
                   signal.throwIfAborted()
                   setEvaluation(e)
                   rememberServerRef('portfolioRun', e.id)
-                  rememberServerRef('portfolioFingerprint',e.document.fingerprint)
+                  rememberServerRef('portfolioFingerprint', e.document.fingerprint)
                 })
               }}
             >

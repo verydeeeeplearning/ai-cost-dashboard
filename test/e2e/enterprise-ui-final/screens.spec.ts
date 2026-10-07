@@ -39,20 +39,22 @@ const control = async (request: APIRequestContext, data: unknown) => {
   const r = await request.post('/__ui-fixture/control', { headers, data })
   expect(r.status()).toBe(200)
 }
-test('11화면의 실제 합성 서버 저장·고정·정정·재방문·취소·반복 클릭', async ({ page, request }) => {
+test('업무 정의·요구 조건·활성화·작업량 매핑의 실제 저장과 정정', async ({ page, request }) => {
   await open(page, 'overview')
   await expect(page.getByRole('table', { name: '실제 서버 업무 목록' })).toBeVisible()
   await evidence(page, request, 'S01-overview')
   await open(page, 'service')
   await expect(page.getByTestId('service-revision')).toBeVisible()
-  const initialGeneration=Number((await page.getByTestId('service-revision').innerText()).match(/세대 (\d+)/)![1])
+  const initialGeneration = Number(
+    (await page.getByTestId('service-revision').innerText()).match(/세대 (\d+)/)![1],
+  )
   await page.getByLabel('업무 이름', { exact: true }).fill('서버 브라우저 문의 업무')
   await click(page, '업무 개정 저장')
-  await expect(page.getByTestId('service-revision')).toContainText(`세대 ${initialGeneration+1}`)
+  await expect(page.getByTestId('service-revision')).toContainText(`세대 ${initialGeneration + 1}`)
   await click(page, '완료 정의 고정 저장')
   await expect(page.getByTestId('definition-revision')).toContainText('개정 1')
   await click(page, '요구 조건 고정 저장')
-  const beforeActivation=await page.getByTestId('service-revision').innerText()
+  const beforeActivation = await page.getByTestId('service-revision').innerText()
   await click(page, '고정 조건으로 업무 활성화')
   await click(page, '활성화 취소')
   await expect(page.getByRole('dialog')).toBeHidden()
@@ -77,10 +79,11 @@ test('11화면의 실제 합성 서버 저장·고정·정정·재방문·취소
   await expect(page.getByTestId('binding-revision')).toContainText('미배분 10000')
   await page.reload()
   await expect(page.getByTestId('binding-revision')).toContainText('세대 2')
+  await expect(page.getByLabel('업무 배분 비율')).toHaveValue('0.5')
   await evidence(page, request, 'S03-service-mapping')
 })
 
-test('운영 공수·수요·재투입의 실제 저장과 정정',async({page,request})=>{
+test('운영 공수·수요·재투입의 실제 저장과 정정', async ({ page, request }) => {
   await open(page, 'operations')
   await click(page, '운영 공수 개정 저장')
   await expect(page.getByTestId('operating-revision')).toContainText('순공수 5200분')
@@ -102,10 +105,11 @@ test('운영 공수·수요·재투입의 실제 저장과 정정',async({page,r
   await expect(page.getByRole('table', { name: '서버 재투입 사건' })).toContainText('planned')
   await page.reload()
   await expect(page.getByTestId('operating-revision')).toContainText('세대 3')
+  await expect(page.getByLabel('수요 한도')).toHaveValue('19000')
   await evidence(page, request, 'S05-operations')
 })
 
-test('자원·대안·조합·TC·상품의 실제 고정 저장',async({page,request})=>{
+test('자원·대안·조합·TC·상품의 실제 고정 저장', async ({ page, request }) => {
   for (const [id, kind, label] of [['resources', '자원', '자원 이름']] as const) {
     await open(page, id)
     await page.getByLabel(label).fill(`브라우저 합성 ${kind}`)
@@ -153,8 +157,12 @@ test('자원·대안·조합·TC·상품의 실제 고정 저장',async({page,re
   await expect(page.getByTestId('portfolio-selection')).toContainText('승인·예산 연결 전')
   await page.reload()
   await expect(page.getByTestId('portfolio-fingerprint')).toBeVisible()
+  await click(page, '서버 조합 CSV 받기')
+  await expect(page.getByLabel('서버 조합 CSV 본문')).toContainText('fingerprint')
   await evidence(page, request, 'S08-portfolio')
   await open(page, 'economics')
+  await click(page, '비용 가정 원장 개정 저장')
+  await expect(page.getByTestId('editable-ledger-revision')).toContainText('세대 1')
   await click(page, '서버 TC 미리보기')
   await click(page, '서버 TC 고정 저장')
   await click(page, '고정 저장 확인')
@@ -164,11 +172,20 @@ test('자원·대안·조합·TC·상품의 실제 고정 저장',async({page,re
   await expect(page.getByLabel('서버 CSV 본문')).toContainText(
     await page.getByTestId('tca-fingerprint').innerText(),
   )
+  const oldFingerprint = await page.getByTestId('tca-fingerprint').innerText()
+  await page.getByLabel('월간 API 비용 가정').fill('6000000')
+  await click(page, '비용 가정 원장 개정 저장')
+  await expect(page.getByTestId('editable-ledger-revision')).toContainText('세대 2')
+  await expect(page.getByTestId('tca-fingerprint')).toHaveText(oldFingerprint)
+  await page.reload()
+  await expect(page.getByTestId('editable-ledger-revision')).toContainText('세대 2')
+  await expect(page.getByLabel('월간 API 비용 가정')).toHaveValue('6000000')
+  await expect(page.getByTestId('tca-fingerprint')).toHaveText(oldFingerprint)
+  await click(page, '서버 전체 CSV 받기')
+  await expect(page.getByLabel('서버 CSV 본문')).toContainText(oldFingerprint)
   await evidence(page, request, 'S04-tca-csv')
   await open(page, 'actuals')
-  await expect(
-    page.getByRole('region', { name: '서버 실적 확인·정정', exact: true }),
-  ).toBeVisible()
+  await expect(page.getByRole('region', { name: '서버 실적 확인·정정', exact: true })).toBeVisible()
   await evidence(page, request, 'S10-actuals')
   await open(page, 'product')
   await click(page, '상품 조건 개정 저장')
@@ -180,6 +197,13 @@ test('자원·대안·조합·TC·상품의 실제 고정 저장',async({page,re
   await expect(page.getByTestId('commercial-preview')).toBeVisible()
   await page.reload()
   await expect(page.getByTestId('commercial-plan-revision')).toContainText('세대 2')
+  await expect(page.getByLabel('완료당 가격 가정')).toHaveValue('1100')
+  await page.getByLabel('합성 범위의 완전 원가 가정 확인').check()
+  await click(page, '상품 조건 개정 저장')
+  await expect(page.getByTestId('commercial-plan-revision')).toContainText('세대 3')
+  await click(page, '서버 상품 조건 미리보기')
+  await expect(page.getByTestId('commercial-preview')).toContainText('예상 매출 18700000 KRW')
+  await expect(page.getByTestId('commercial-preview')).toContainText('범위 차익 -1300000')
   await evidence(page, request, 'S11-product')
 })
 test('현재 권리 회수·복원과 서버 실패는 화면 결과를 지우고 입력을 유지한다', async ({
@@ -194,6 +218,9 @@ test('현재 권리 회수·복원과 서버 실패는 화면 결과를 지우�
   await click(page, '운영 공수 개정 저장')
   await expect(page.locator('p[role=alert]')).toContainText('HTTP 403')
   await expect(page.getByTestId('operating-revision')).toHaveCount(0)
+  await expect(
+    page.getByRole('button', { name: '운영 공수 개정 저장', exact: true }),
+  ).toBeDisabled()
   await expect(page.getByLabel('수용 비율')).toHaveValue('0.65')
   await control(request, { role: 'admin' })
   await click(page, '현재 권한으로 운영 다시 조회')
@@ -211,6 +238,14 @@ test('11개 실제 서버 화면의 320px 모바일·뒤로가기', async ({ pag
   await page.setViewportSize({ width: 320, height: 720 })
   for (const id of Object.keys(names) as (keyof typeof names)[]) {
     await open(page, id)
+    if (id === 'operations') {
+      await page.getByLabel('수용 비율').fill('0.65')
+      await click(page, '운영 공수 개정 저장')
+      await expect(page.getByTestId('operating-revision')).toContainText('세대 1')
+      await page.reload()
+      await expect(page.getByLabel('수용 비율')).toHaveValue('0.65')
+      await expect(page.getByTestId('operating-revision')).toContainText('세대 1')
+    }
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth))
       .toBe(true)

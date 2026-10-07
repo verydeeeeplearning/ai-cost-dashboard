@@ -1,0 +1,93 @@
+{
+  "confirmed_at_utc": "2026-10-07T19:17:26Z",
+  "worktree": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-server-final",
+  "branch": "codex/windows-enterprise-ui-server-final",
+  "initial_base": "a355e3fbeedf35f1656df817c528307e97612ead",
+  "common_baseline": "bb91b460af4b9fe96468335ce1f6e9ffc20e3d01",
+  "port": 3188,
+  "database_kind": "actual migrated disk PGlite in own .data/ui-server-final/UUID",
+  "identity": "synthetic-session/mock actor, not Clerk",
+  "checks": [
+    {
+      "command": "pnpm exec vitest run <24 UI/demo/enterprise client owning files>",
+      "status": "pass",
+      "files": 24,
+      "tests": 114,
+      "log": "evidence/owning-unit-final.log"
+    },
+    {
+      "command": "pnpm exec playwright test --config test/support/enterprise-ui-final-playwright.config.ts",
+      "status": "pass",
+      "tests": 6,
+      "duration_seconds": 31.7,
+      "evidence": "evidence/screen-browser-results.json"
+    },
+    {
+      "command": "pnpm exec playwright test --config test/support/enterprise-ui-final-playwright.config.ts --grep 320px",
+      "status": "pass",
+      "tests": 1,
+      "supplementary_not_unique_test_count": true,
+      "duration_seconds": 9.4,
+      "evidence": "evidence/mobile-browser-results.json"
+    },
+    {
+      "command": "pnpm exec playwright test --config test/support/enterprise-ui-server-playwright.config.ts",
+      "status": "pass",
+      "tests": 9,
+      "duration_seconds": 27.9,
+      "evidence": "evidence/server-browser-results.json",
+      "scope_note": "standalone TC/measurement/Economic1 unchanged by later workspace-only visual/input/portfolio changes"
+    },
+    {
+      "command": "pnpm exec playwright test --config test/support/enterprise-ui-server-demo-playwright.config.ts",
+      "status": "pass",
+      "tests": 18,
+      "evidence": "evidence/demo-browser-results.json",
+      "scope_note": "existing browser demo store, not server storage"
+    },
+    {
+      "command": "pnpm typecheck",
+      "status": "pass",
+      "log": "evidence/typecheck.log"
+    },
+    {
+      "command": "pnpm exec eslint --max-warnings 0 <UI changed ts/tsx files>",
+      "status": "pass",
+      "warnings": 0,
+      "log": "evidence/scoped-eslint.log"
+    },
+    {
+      "command": "pnpm lint:arch",
+      "status": "pass",
+      "modules": 1494,
+      "dependencies": 7496,
+      "violations": 0,
+      "log": "evidence/architecture.log"
+    },
+    {
+      "command": "pnpm exec prettier --check <UI changed ts/tsx/css files>",
+      "status": "pass",
+      "log": "evidence/scoped-format.log"
+    }
+  ],
+  "unique_browser_tests": 33,
+  "criterion_status_preserved": {
+    "pass": 12,
+    "fail": 0,
+    "unrun": 168
+  },
+  "unrun": [
+    "full coverage/full lint/build/production DB check in this UI worktree",
+    "all 180 original oracles and 55 task acceptance",
+    "server P01 fixed report/print",
+    "portfolio selection current-read detail",
+    "customer/Clerk/production authentication and composition",
+    "actual execution/approval/payment/realized ROI"
+  ],
+  "resolved_prior_blocker": "TC process revoked successful replay now403; existing oracle unchanged; parent common repair included in baseline.",
+  "public_reference": {
+    "release": "2026-06-workbook",
+    "file": "src/infrastructure/reference-data/releases/2026-06-workbook.json",
+    "classification": "bundled fixed public reference with verification=unverified, not live price verification; organization labor/demand/cost are synthetic"
+  }
+}
