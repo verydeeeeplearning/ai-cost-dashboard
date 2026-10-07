@@ -1,0 +1,1314 @@
+{
+  "schemaVersion": 3,
+  "stage": "components",
+  "id": "components",
+  "title": "Plan and asset review · app/index.html",
+  "comp": {
+    "path": ".impeccable/mocks/decision/constraints-first.png",
+    "width": 1536,
+    "height": 1024
+  },
+  "specSha256": "5ef9927aefe2bd8c29302fe4339709871eb6417cb303f5d4429da74e092ce724",
+  "components": [
+    {
+      "id": "budget-bar",
+      "name": "Budget bar",
+      "kind": "chrome",
+      "role": "plan",
+      "box": {
+        "x": 0.1628,
+        "y": 0.5234,
+        "w": 0.1693,
+        "h": 0.0195
+      },
+      "note": "1천만원 한도와 초과를 표시하는 주황 데이터 막대",
+      "medium": "code",
+      "preview": {
+        "kind": "comp-crop"
+      },
+      "codeDrawn": false,
+      "dependencies": []
+    },
+    {
+      "id": "people-bar",
+      "name": "People bar",
+      "kind": "chrome",
+      "role": "plan",
+      "box": {
+        "x": 0.1628,
+        "y": 0.6572,
+        "w": 0.1686,
+        "h": 0.0166
+      },
+      "note": "150시간과 160시간 한도의 파랑 데이터 막대",
+      "medium": "code",
+      "preview": {
+        "kind": "comp-crop"
+      },
+      "codeDrawn": false,
+      "dependencies": []
+    }
+  ],
+  "codeRegions": [
+    {
+      "id": "nav",
+      "name": "Nav",
+      "kind": "chrome",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1426,
+        "h": 1
+      },
+      "note": "남색 전역 탐색 메뉴의 바탕과 정렬 영역"
+    },
+    {
+      "id": "nav-ground",
+      "name": "Nav ground",
+      "kind": "chrome",
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 0.1426,
+        "h": 1
+      },
+      "note": "전체 높이의 남색 탐색 바탕. 장식 그림이나 질감이 아닌 단색 UI 배경입니다."
+    },
+    {
+      "id": "brand",
+      "name": "Brand",
+      "kind": "text",
+      "box": {
+        "x": 0.013,
+        "y": 0.0166,
+        "w": 0.1178,
+        "h": 0.0234
+      },
+      "note": "AI 비용 의사결정 대시보드 제품 이름"
+    },
+    {
+      "id": "nav-0",
+      "name": "Nav 0",
+      "kind": "control",
+      "box": {
+        "x": 0.0065,
+        "y": 0.0625,
+        "w": 0.1289,
+        "h": 0.0459
+      },
+      "note": "전사 현황 탐색 버튼과 선 아이콘"
+    },
+    {
+      "id": "nav-1",
+      "name": "Nav 1",
+      "kind": "control",
+      "box": {
+        "x": 0.0065,
+        "y": 0.1133,
+        "w": 0.1289,
+        "h": 0.0459
+      },
+      "note": "업무·안건 탐색 버튼과 선 아이콘"
+    },
+    {
+      "id": "nav-2",
+      "name": "Nav 2",
+      "kind": "control",
+      "box": {
+        "x": 0.0065,
+        "y": 0.1641,
+        "w": 0.1289,
+        "h": 0.0459
+      },
+      "note": "대안·비용 탐색 버튼과 선 아이콘"
+    },
+    {
+      "id": "nav-3",
+      "name": "Nav 3",
+      "kind": "control",
+      "box": {
+        "x": 0.0065,
+        "y": 0.2148,
+        "w": 0.1289,
+        "h": 0.0459
+      },
+      "note": "자원·계약 탐색 버튼과 선 아이콘"
+    },
+    {
+      "id": "nav-4",
+      "name": "Nav 4",
+      "kind": "control",
+      "box": {
+        "x": 0.0065,
+        "y": 0.2656,
+        "w": 0.1289,
+        "h": 0.0459
+      },
+      "note": "투자·승인 탐색 버튼과 선 아이콘"
+    },
+    {
+      "id": "nav-5",
+      "name": "Nav 5",
+      "kind": "control",
+      "box": {
+        "x": 0.0065,
+        "y": 0.3164,
+        "w": 0.1289,
+        "h": 0.0459
+      },
+      "note": "실적·근거 탐색 버튼과 선 아이콘"
+    },
+    {
+      "id": "nav-collapse",
+      "name": "Nav collapse",
+      "kind": "control",
+      "box": {
+        "x": 0.0143,
+        "y": 0.9492,
+        "w": 0.1126,
+        "h": 0.0293
+      },
+      "note": "탐색 메뉴 접기 버튼"
+    },
+    {
+      "id": "header",
+      "name": "Header",
+      "kind": "chrome",
+      "box": {
+        "x": 0.1426,
+        "y": 0,
+        "w": 0.8574,
+        "h": 0.084
+      },
+      "note": "제목과 문맥 선택을 담는 흰 상단 영역"
+    },
+    {
+      "id": "lead-title",
+      "name": "Lead title",
+      "kind": "text",
+      "box": {
+        "x": 0.1582,
+        "y": 0.0156,
+        "w": 0.1243,
+        "h": 0.0273
+      },
+      "note": "AI 투자 배분 검토 한국어 화면 제목"
+    },
+    {
+      "id": "demo-badge",
+      "name": "Demo badge",
+      "kind": "control",
+      "box": {
+        "x": 0.2904,
+        "y": 0.0166,
+        "w": 0.0618,
+        "h": 0.0244
+      },
+      "note": "합성 시연 데이터 상태 표지"
+    },
+    {
+      "id": "subtitle",
+      "name": "Subtitle",
+      "kind": "text",
+      "box": {
+        "x": 0.1582,
+        "y": 0.0518,
+        "w": 0.2161,
+        "h": 0.0225
+      },
+      "note": "초기 실증 투자 묶음과 2026년 4분기 설명"
+    },
+    {
+      "id": "basis-label",
+      "name": "Basis label",
+      "kind": "text",
+      "box": {
+        "x": 0.6686,
+        "y": 0.0176,
+        "w": 0.0443,
+        "h": 0.0146
+      },
+      "note": "금액 기준 선택 필드의 레이블"
+    },
+    {
+      "id": "basis-select",
+      "name": "Basis select",
+      "kind": "control",
+      "box": {
+        "x": 0.668,
+        "y": 0.0352,
+        "w": 0.0742,
+        "h": 0.0322
+      },
+      "note": "현금 기준을 선택하는 표준 셀렉트"
+    },
+    {
+      "id": "currency-label",
+      "name": "Currency label",
+      "kind": "text",
+      "box": {
+        "x": 0.7546,
+        "y": 0.0176,
+        "w": 0.0443,
+        "h": 0.0146
+      },
+      "note": "표시 통화 선택 필드의 레이블"
+    },
+    {
+      "id": "currency-select",
+      "name": "Currency select",
+      "kind": "control",
+      "box": {
+        "x": 0.7546,
+        "y": 0.0352,
+        "w": 0.0579,
+        "h": 0.0322
+      },
+      "note": "KRW 통화를 선택하는 표준 셀렉트"
+    },
+    {
+      "id": "edit-status",
+      "name": "Edit status",
+      "kind": "control",
+      "box": {
+        "x": 0.8268,
+        "y": 0.0205,
+        "w": 0.0684,
+        "h": 0.042
+      },
+      "note": "편집 중을 표시하는 주황 상태 표지"
+    },
+    {
+      "id": "freeze-action",
+      "name": "Freeze action",
+      "kind": "control",
+      "box": {
+        "x": 0.9076,
+        "y": 0.0195,
+        "w": 0.0781,
+        "h": 0.0439
+      },
+      "note": "검토안 고정 주 행동 버튼"
+    },
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "kind": "chrome",
+      "box": {
+        "x": 0.1426,
+        "y": 0.084,
+        "w": 0.8574,
+        "h": 0.0498
+      },
+      "note": "제약 조건 검토와 대안 구성의 탭 행"
+    },
+    {
+      "id": "tab-0",
+      "name": "Tab 0",
+      "kind": "control",
+      "box": {
+        "x": 0.1576,
+        "y": 0.0928,
+        "w": 0.0703,
+        "h": 0.0381
+      },
+      "note": "제약 조건 검토 탭 버튼"
+    },
+    {
+      "id": "tab-1",
+      "name": "Tab 1",
+      "kind": "control",
+      "box": {
+        "x": 0.2292,
+        "y": 0.0928,
+        "w": 0.0651,
+        "h": 0.0381
+      },
+      "note": "대안 구성 탭 버튼"
+    },
+    {
+      "id": "tab-2",
+      "name": "Tab 2",
+      "kind": "control",
+      "box": {
+        "x": 0.3008,
+        "y": 0.0928,
+        "w": 0.0651,
+        "h": 0.0381
+      },
+      "note": "상세 근거 탭 버튼"
+    },
+    {
+      "id": "tab-3",
+      "name": "Tab 3",
+      "kind": "control",
+      "box": {
+        "x": 0.3724,
+        "y": 0.0928,
+        "w": 0.0651,
+        "h": 0.0381
+      },
+      "note": "검토 이력 탭 버튼"
+    },
+    {
+      "id": "constraints",
+      "name": "Constraints",
+      "kind": "chrome",
+      "box": {
+        "x": 0.1595,
+        "y": 0.1465,
+        "w": 0.1829,
+        "h": 0.8252
+      },
+      "note": "제약 목록과 금액·인력 요약의 흰 패널"
+    },
+    {
+      "id": "constraints-title",
+      "name": "Constraints title",
+      "kind": "text",
+      "box": {
+        "x": 0.1615,
+        "y": 0.1611,
+        "w": 0.1341,
+        "h": 0.0225
+      },
+      "note": "검토할 제약 조건 선택 패널 제목"
+    },
+    {
+      "id": "constraint-0",
+      "name": "Constraint 0",
+      "kind": "control",
+      "box": {
+        "x": 0.1621,
+        "y": 0.1982,
+        "w": 0.168,
+        "h": 0.0439
+      },
+      "note": "예산 한도와 초기 실증 배분 범위 라디오 선택과 설명"
+    },
+    {
+      "id": "constraint-1",
+      "name": "Constraint 1",
+      "kind": "control",
+      "box": {
+        "x": 0.1621,
+        "y": 0.2568,
+        "w": 0.168,
+        "h": 0.0439
+      },
+      "note": "엔지니어 투입 시간과 가용 인력 라디오 선택과 설명"
+    },
+    {
+      "id": "constraint-2",
+      "name": "Constraint 2",
+      "kind": "control",
+      "box": {
+        "x": 0.1621,
+        "y": 0.3154,
+        "w": 0.168,
+        "h": 0.0439
+      },
+      "note": "필수 포함 항목과 공통 기반 라디오 선택과 설명"
+    },
+    {
+      "id": "constraint-3",
+      "name": "Constraint 3",
+      "kind": "control",
+      "box": {
+        "x": 0.1621,
+        "y": 0.374,
+        "w": 0.168,
+        "h": 0.0439
+      },
+      "note": "품질·자료 준비 상태와 근거 라디오 선택과 설명"
+    },
+    {
+      "id": "constraint-divider",
+      "name": "Constraint divider",
+      "kind": "chrome",
+      "box": {
+        "x": 0.1634,
+        "y": 0.4385,
+        "w": 0.1686,
+        "h": 0.002
+      },
+      "note": "제약 선택과 요약 사이 얇은 구분선"
+    },
+    {
+      "id": "constraint-summary-title",
+      "name": "Constraint summary title",
+      "kind": "text",
+      "box": {
+        "x": 0.1628,
+        "y": 0.4521,
+        "w": 0.1172,
+        "h": 0.0215
+      },
+      "note": "선택한 조건 현황 요약 제목"
+    },
+    {
+      "id": "budget-label",
+      "name": "Budget label",
+      "kind": "text",
+      "box": {
+        "x": 0.1628,
+        "y": 0.4844,
+        "w": 0.0671,
+        "h": 0.0195
+      },
+      "note": "예산 사용 현황 지표 이름"
+    },
+    {
+      "id": "budget-limit",
+      "name": "Budget limit",
+      "kind": "text",
+      "box": {
+        "x": 0.2695,
+        "y": 0.4834,
+        "w": 0.0612,
+        "h": 0.0322
+      },
+      "note": "1천만원 예산 한도와 단위"
+    },
+    {
+      "id": "budget-warning",
+      "name": "Budget warning",
+      "kind": "text",
+      "box": {
+        "x": 0.1628,
+        "y": 0.5576,
+        "w": 0.1647,
+        "h": 0.0234
+      },
+      "note": "예산 1,000,000원 초과의 주황 경고 문구"
+    },
+    {
+      "id": "budget-values",
+      "name": "Budget values",
+      "kind": "text",
+      "box": {
+        "x": 0.1628,
+        "y": 0.585,
+        "w": 0.1686,
+        "h": 0.0205
+      },
+      "note": "11,000,000원과 10,000,000원의 비교 수량"
+    },
+    {
+      "id": "people-label",
+      "name": "People label",
+      "kind": "text",
+      "box": {
+        "x": 0.1628,
+        "y": 0.6309,
+        "w": 0.1185,
+        "h": 0.0205
+      },
+      "note": "엔지니어 투입 시간 지표 이름"
+    },
+    {
+      "id": "people-values",
+      "name": "People values",
+      "kind": "text",
+      "box": {
+        "x": 0.1628,
+        "y": 0.6816,
+        "w": 0.1439,
+        "h": 0.0205
+      },
+      "note": "150시간 대 160시간의 인력 수량"
+    },
+    {
+      "id": "shared-note",
+      "name": "Shared note",
+      "kind": "control",
+      "box": {
+        "x": 0.1628,
+        "y": 0.7109,
+        "w": 0.1693,
+        "h": 0.1006
+      },
+      "note": "공통 기반이 한 번 포함됨을 설명하는 상태 안내"
+    },
+    {
+      "id": "candidate-panel",
+      "name": "Candidate panel",
+      "kind": "chrome",
+      "box": {
+        "x": 0.3483,
+        "y": 0.1465,
+        "w": 0.6413,
+        "h": 0.6309
+      },
+      "note": "후보 표와 현재·저장 조합 비교의 흰 영역"
+    },
+    {
+      "id": "candidate-title",
+      "name": "Candidate title",
+      "kind": "text",
+      "box": {
+        "x": 0.36,
+        "y": 0.1621,
+        "w": 0.2057,
+        "h": 0.0234
+      },
+      "note": "후보 과제 및 현재 선택안 영역 제목"
+    },
+    {
+      "id": "candidate-description",
+      "name": "Candidate description",
+      "kind": "text",
+      "box": {
+        "x": 0.36,
+        "y": 0.1934,
+        "w": 0.3281,
+        "h": 0.0186
+      },
+      "note": "선택한 제약에 영향 주는 과제 강조 안내"
+    },
+    {
+      "id": "candidate-search",
+      "name": "Candidate search",
+      "kind": "control",
+      "box": {
+        "x": 0.7526,
+        "y": 0.1582,
+        "w": 0.1582,
+        "h": 0.0381
+      },
+      "note": "과제명과 설명 검색 필드"
+    },
+    {
+      "id": "candidate-columns",
+      "name": "Candidate columns",
+      "kind": "control",
+      "box": {
+        "x": 0.9167,
+        "y": 0.1582,
+        "w": 0.0625,
+        "h": 0.0381
+      },
+      "note": "표시 항목을 고르는 버튼"
+    },
+    {
+      "id": "candidate-table",
+      "name": "Candidate table",
+      "kind": "chrome",
+      "box": {
+        "x": 0.3574,
+        "y": 0.2217,
+        "w": 0.625,
+        "h": 0.3096
+      },
+      "note": "후보 A B C와 공통 S의 의미 있는 데이터 표"
+    },
+    {
+      "id": "head-select",
+      "name": "Head select",
+      "kind": "control",
+      "box": {
+        "x": 0.3581,
+        "y": 0.2275,
+        "w": 0.0286,
+        "h": 0.042
+      },
+      "note": "select 후보 표 머리글"
+    },
+    {
+      "id": "head-code",
+      "name": "Head code",
+      "kind": "text",
+      "box": {
+        "x": 0.388,
+        "y": 0.2275,
+        "w": 0.0293,
+        "h": 0.042
+      },
+      "note": "code 후보 표 머리글"
+    },
+    {
+      "id": "head-name",
+      "name": "Head name",
+      "kind": "text",
+      "box": {
+        "x": 0.418,
+        "y": 0.2275,
+        "w": 0.0788,
+        "h": 0.042
+      },
+      "note": "name 후보 표 머리글"
+    },
+    {
+      "id": "head-description",
+      "name": "Head description",
+      "kind": "text",
+      "box": {
+        "x": 0.4974,
+        "y": 0.2275,
+        "w": 0.1165,
+        "h": 0.042
+      },
+      "note": "description 후보 표 머리글"
+    },
+    {
+      "id": "head-cash",
+      "name": "Head cash",
+      "kind": "text",
+      "box": {
+        "x": 0.6146,
+        "y": 0.2275,
+        "w": 0.071,
+        "h": 0.042
+      },
+      "note": "cash 후보 표 머리글"
+    },
+    {
+      "id": "head-hours",
+      "name": "Head hours",
+      "kind": "text",
+      "box": {
+        "x": 0.6862,
+        "y": 0.2275,
+        "w": 0.0723,
+        "h": 0.042
+      },
+      "note": "hours 후보 표 머리글"
+    },
+    {
+      "id": "head-evidence",
+      "name": "Head evidence",
+      "kind": "text",
+      "box": {
+        "x": 0.7591,
+        "y": 0.2275,
+        "w": 0.1087,
+        "h": 0.042
+      },
+      "note": "evidence 후보 표 머리글"
+    },
+    {
+      "id": "head-status",
+      "name": "Head status",
+      "kind": "text",
+      "box": {
+        "x": 0.8685,
+        "y": 0.2275,
+        "w": 0.1133,
+        "h": 0.042
+      },
+      "note": "status 후보 표 머리글"
+    },
+    {
+      "id": "a-select",
+      "name": "A select",
+      "kind": "control",
+      "box": {
+        "x": 0.3613,
+        "y": 0.2783,
+        "w": 0.0221,
+        "h": 0.0479
+      },
+      "note": "후보 A의 select 셀 선택 또는 근거 조회"
+    },
+    {
+      "id": "a-code",
+      "name": "A code",
+      "kind": "text",
+      "box": {
+        "x": 0.3913,
+        "y": 0.2783,
+        "w": 0.0228,
+        "h": 0.0479
+      },
+      "note": "후보 A의 code 셀 표시 값"
+    },
+    {
+      "id": "a-name",
+      "name": "A name",
+      "kind": "text",
+      "box": {
+        "x": 0.4212,
+        "y": 0.2783,
+        "w": 0.0723,
+        "h": 0.0479
+      },
+      "note": "후보 A의 name 셀 표시 값"
+    },
+    {
+      "id": "a-description",
+      "name": "A description",
+      "kind": "text",
+      "box": {
+        "x": 0.5007,
+        "y": 0.2783,
+        "w": 0.11,
+        "h": 0.0479
+      },
+      "note": "후보 A의 description 셀 표시 값"
+    },
+    {
+      "id": "a-cash",
+      "name": "A cash",
+      "kind": "text",
+      "box": {
+        "x": 0.6178,
+        "y": 0.2783,
+        "w": 0.0645,
+        "h": 0.0479
+      },
+      "note": "후보 A의 cash 셀 표시 값"
+    },
+    {
+      "id": "a-hours",
+      "name": "A hours",
+      "kind": "text",
+      "box": {
+        "x": 0.6895,
+        "y": 0.2783,
+        "w": 0.0658,
+        "h": 0.0479
+      },
+      "note": "후보 A의 hours 셀 표시 값"
+    },
+    {
+      "id": "a-evidence",
+      "name": "A evidence",
+      "kind": "control",
+      "box": {
+        "x": 0.7624,
+        "y": 0.2783,
+        "w": 0.1022,
+        "h": 0.0479
+      },
+      "note": "후보 A의 evidence 셀 선택 또는 근거 조회"
+    },
+    {
+      "id": "a-status",
+      "name": "A status",
+      "kind": "text",
+      "box": {
+        "x": 0.8717,
+        "y": 0.2783,
+        "w": 0.1068,
+        "h": 0.0479
+      },
+      "note": "후보 A의 status 셀 표시 값"
+    },
+    {
+      "id": "b-select",
+      "name": "B select",
+      "kind": "control",
+      "box": {
+        "x": 0.3613,
+        "y": 0.3389,
+        "w": 0.0221,
+        "h": 0.0566
+      },
+      "note": "후보 B의 select 셀 선택 또는 근거 조회"
+    },
+    {
+      "id": "b-code",
+      "name": "B code",
+      "kind": "text",
+      "box": {
+        "x": 0.3913,
+        "y": 0.3389,
+        "w": 0.0228,
+        "h": 0.0566
+      },
+      "note": "후보 B의 code 셀 표시 값"
+    },
+    {
+      "id": "b-name",
+      "name": "B name",
+      "kind": "text",
+      "box": {
+        "x": 0.4212,
+        "y": 0.3389,
+        "w": 0.0723,
+        "h": 0.0566
+      },
+      "note": "후보 B의 name 셀 표시 값"
+    },
+    {
+      "id": "b-description",
+      "name": "B description",
+      "kind": "text",
+      "box": {
+        "x": 0.5007,
+        "y": 0.3389,
+        "w": 0.11,
+        "h": 0.0566
+      },
+      "note": "후보 B의 description 셀 표시 값"
+    },
+    {
+      "id": "b-cash",
+      "name": "B cash",
+      "kind": "text",
+      "box": {
+        "x": 0.6178,
+        "y": 0.3389,
+        "w": 0.0645,
+        "h": 0.0566
+      },
+      "note": "후보 B의 cash 셀 표시 값"
+    },
+    {
+      "id": "b-hours",
+      "name": "B hours",
+      "kind": "text",
+      "box": {
+        "x": 0.6895,
+        "y": 0.3389,
+        "w": 0.0658,
+        "h": 0.0566
+      },
+      "note": "후보 B의 hours 셀 표시 값"
+    },
+    {
+      "id": "b-evidence",
+      "name": "B evidence",
+      "kind": "control",
+      "box": {
+        "x": 0.7624,
+        "y": 0.3389,
+        "w": 0.1022,
+        "h": 0.0566
+      },
+      "note": "후보 B의 evidence 셀 선택 또는 근거 조회"
+    },
+    {
+      "id": "b-status",
+      "name": "B status",
+      "kind": "text",
+      "box": {
+        "x": 0.8717,
+        "y": 0.3389,
+        "w": 0.1068,
+        "h": 0.0566
+      },
+      "note": "후보 B의 status 셀 표시 값"
+    },
+    {
+      "id": "c-select",
+      "name": "C select",
+      "kind": "control",
+      "box": {
+        "x": 0.3613,
+        "y": 0.4033,
+        "w": 0.0221,
+        "h": 0.0566
+      },
+      "note": "후보 C의 select 셀 선택 또는 근거 조회"
+    },
+    {
+      "id": "c-code",
+      "name": "C code",
+      "kind": "text",
+      "box": {
+        "x": 0.3913,
+        "y": 0.4033,
+        "w": 0.0228,
+        "h": 0.0566
+      },
+      "note": "후보 C의 code 셀 표시 값"
+    },
+    {
+      "id": "c-name",
+      "name": "C name",
+      "kind": "text",
+      "box": {
+        "x": 0.4212,
+        "y": 0.4033,
+        "w": 0.0723,
+        "h": 0.0566
+      },
+      "note": "후보 C의 name 셀 표시 값"
+    },
+    {
+      "id": "c-description",
+      "name": "C description",
+      "kind": "text",
+      "box": {
+        "x": 0.5007,
+        "y": 0.4033,
+        "w": 0.11,
+        "h": 0.0566
+      },
+      "note": "후보 C의 description 셀 표시 값"
+    },
+    {
+      "id": "c-cash",
+      "name": "C cash",
+      "kind": "text",
+      "box": {
+        "x": 0.6178,
+        "y": 0.4033,
+        "w": 0.0645,
+        "h": 0.0566
+      },
+      "note": "후보 C의 cash 셀 표시 값"
+    },
+    {
+      "id": "c-hours",
+      "name": "C hours",
+      "kind": "text",
+      "box": {
+        "x": 0.6895,
+        "y": 0.4033,
+        "w": 0.0658,
+        "h": 0.0566
+      },
+      "note": "후보 C의 hours 셀 표시 값"
+    },
+    {
+      "id": "c-evidence",
+      "name": "C evidence",
+      "kind": "control",
+      "box": {
+        "x": 0.7624,
+        "y": 0.4033,
+        "w": 0.1022,
+        "h": 0.0566
+      },
+      "note": "후보 C의 evidence 셀 선택 또는 근거 조회"
+    },
+    {
+      "id": "c-status",
+      "name": "C status",
+      "kind": "text",
+      "box": {
+        "x": 0.8717,
+        "y": 0.4033,
+        "w": 0.1068,
+        "h": 0.0566
+      },
+      "note": "후보 C의 status 셀 표시 값"
+    },
+    {
+      "id": "s-select",
+      "name": "S select",
+      "kind": "control",
+      "box": {
+        "x": 0.3613,
+        "y": 0.4688,
+        "w": 0.0221,
+        "h": 0.0566
+      },
+      "note": "후보 S의 select 셀 선택 또는 근거 조회"
+    },
+    {
+      "id": "s-code",
+      "name": "S code",
+      "kind": "text",
+      "box": {
+        "x": 0.3913,
+        "y": 0.4688,
+        "w": 0.0228,
+        "h": 0.0566
+      },
+      "note": "후보 S의 code 셀 표시 값"
+    },
+    {
+      "id": "s-name",
+      "name": "S name",
+      "kind": "text",
+      "box": {
+        "x": 0.4212,
+        "y": 0.4688,
+        "w": 0.0723,
+        "h": 0.0566
+      },
+      "note": "후보 S의 name 셀 표시 값"
+    },
+    {
+      "id": "s-description",
+      "name": "S description",
+      "kind": "text",
+      "box": {
+        "x": 0.5007,
+        "y": 0.4688,
+        "w": 0.11,
+        "h": 0.0566
+      },
+      "note": "후보 S의 description 셀 표시 값"
+    },
+    {
+      "id": "s-cash",
+      "name": "S cash",
+      "kind": "text",
+      "box": {
+        "x": 0.6178,
+        "y": 0.4688,
+        "w": 0.0645,
+        "h": 0.0566
+      },
+      "note": "후보 S의 cash 셀 표시 값"
+    },
+    {
+      "id": "s-hours",
+      "name": "S hours",
+      "kind": "text",
+      "box": {
+        "x": 0.6895,
+        "y": 0.4688,
+        "w": 0.0658,
+        "h": 0.0566
+      },
+      "note": "후보 S의 hours 셀 표시 값"
+    },
+    {
+      "id": "s-evidence",
+      "name": "S evidence",
+      "kind": "control",
+      "box": {
+        "x": 0.7624,
+        "y": 0.4688,
+        "w": 0.1022,
+        "h": 0.0566
+      },
+      "note": "후보 S의 evidence 셀 선택 또는 근거 조회"
+    },
+    {
+      "id": "s-status",
+      "name": "S status",
+      "kind": "text",
+      "box": {
+        "x": 0.8717,
+        "y": 0.4688,
+        "w": 0.1068,
+        "h": 0.0566
+      },
+      "note": "후보 S의 status 셀 표시 값"
+    },
+    {
+      "id": "save-selection",
+      "name": "Save selection",
+      "kind": "control",
+      "box": {
+        "x": 0.3587,
+        "y": 0.543,
+        "w": 0.1309,
+        "h": 0.0371
+      },
+      "note": "선택한 항목으로 새 대안 저장 버튼"
+    },
+    {
+      "id": "selection-count",
+      "name": "Selection count",
+      "kind": "text",
+      "box": {
+        "x": 0.8171,
+        "y": 0.5518,
+        "w": 0.1113,
+        "h": 0.0205
+      },
+      "note": "B C S 세 항목 선택 상태"
+    },
+    {
+      "id": "clear-selection",
+      "name": "Clear selection",
+      "kind": "control",
+      "box": {
+        "x": 0.9284,
+        "y": 0.5439,
+        "w": 0.0514,
+        "h": 0.0361
+      },
+      "note": "현재 선택 해제 버튼"
+    },
+    {
+      "id": "comparison",
+      "name": "Comparison",
+      "kind": "chrome",
+      "box": {
+        "x": 0.3581,
+        "y": 0.5908,
+        "w": 0.6224,
+        "h": 0.1738
+      },
+      "note": "현재 선택안과 저장 대안 및 예산 경고의 비교 영역"
+    },
+    {
+      "id": "current-plan",
+      "name": "Current plan",
+      "kind": "text",
+      "box": {
+        "x": 0.3698,
+        "y": 0.6094,
+        "w": 0.1686,
+        "h": 0.1055
+      },
+      "note": "현재 B+C+S의 총비용 11백만원과 150시간"
+    },
+    {
+      "id": "saved-plan",
+      "name": "Saved plan",
+      "kind": "text",
+      "box": {
+        "x": 0.571,
+        "y": 0.6094,
+        "w": 0.1699,
+        "h": 0.1055
+      },
+      "note": "저장 A+C+S의 총비용 10백만원과 130시간"
+    },
+    {
+      "id": "load-plan",
+      "name": "Load plan",
+      "kind": "control",
+      "box": {
+        "x": 0.6615,
+        "y": 0.7217,
+        "w": 0.0768,
+        "h": 0.0332
+      },
+      "note": "저장 대안으로 불러오기 버튼"
+    },
+    {
+      "id": "comparison-warning",
+      "name": "Comparison warning",
+      "kind": "control",
+      "box": {
+        "x": 0.7669,
+        "y": 0.5996,
+        "w": 0.2109,
+        "h": 0.1357
+      },
+      "note": "예산 한도 초과와 조정 필요 조건 안내"
+    },
+    {
+      "id": "evidence-preview",
+      "name": "Evidence preview",
+      "kind": "chrome",
+      "box": {
+        "x": 0.3483,
+        "y": 0.7881,
+        "w": 0.6413,
+        "h": 0.1826
+      },
+      "note": "선택 과제의 근거 자료 미리보기 영역"
+    },
+    {
+      "id": "evidence-title",
+      "name": "Evidence title",
+      "kind": "text",
+      "box": {
+        "x": 0.3574,
+        "y": 0.7959,
+        "w": 0.1745,
+        "h": 0.0195
+      },
+      "note": "선택된 과제의 근거 자료 미리보기 제목"
+    },
+    {
+      "id": "evidence-candidate-0",
+      "name": "Evidence candidate 0",
+      "kind": "control",
+      "box": {
+        "x": 0.3581,
+        "y": 0.8213,
+        "w": 0.1204,
+        "h": 0.0342
+      },
+      "note": "근거를 확인할 선택 후보 B 버튼"
+    },
+    {
+      "id": "evidence-candidate-1",
+      "name": "Evidence candidate 1",
+      "kind": "control",
+      "box": {
+        "x": 0.3581,
+        "y": 0.8594,
+        "w": 0.1204,
+        "h": 0.0342
+      },
+      "note": "근거를 확인할 선택 후보 C 버튼"
+    },
+    {
+      "id": "evidence-candidate-2",
+      "name": "Evidence candidate 2",
+      "kind": "control",
+      "box": {
+        "x": 0.3581,
+        "y": 0.8975,
+        "w": 0.1204,
+        "h": 0.0342
+      },
+      "note": "근거를 확인할 선택 후보 S 버튼"
+    },
+    {
+      "id": "evidence-selected-title",
+      "name": "Evidence selected title",
+      "kind": "text",
+      "box": {
+        "x": 0.4961,
+        "y": 0.8154,
+        "w": 0.1758,
+        "h": 0.0244
+      },
+      "note": "현재 B 사내 문서 검색의 근거 제목"
+    },
+    {
+      "id": "evidence-actions",
+      "name": "Evidence actions",
+      "kind": "control",
+      "box": {
+        "x": 0.8099,
+        "y": 0.8008,
+        "w": 0.1712,
+        "h": 0.0322
+      },
+      "note": "자료 전체보기와 자료 부족 보완 요청 버튼"
+    },
+    {
+      "id": "evidence-tabs",
+      "name": "Evidence tabs",
+      "kind": "control",
+      "box": {
+        "x": 0.4967,
+        "y": 0.8477,
+        "w": 0.2018,
+        "h": 0.0244
+      },
+      "note": "원가·계약 근거와 품질 자료 탭"
+    },
+    {
+      "id": "evidence-table",
+      "name": "Evidence table",
+      "kind": "text",
+      "box": {
+        "x": 0.498,
+        "y": 0.876,
+        "w": 0.4831,
+        "h": 0.0869
+      },
+      "note": "자료명 유형 작성일 주요내용 상태의 근거 목록"
+    },
+    {
+      "id": "continuation",
+      "name": "Continuation",
+      "kind": "control",
+      "box": {
+        "x": 0.4655,
+        "y": 0.9746,
+        "w": 0.1855,
+        "h": 0.0225
+      },
+      "note": "더 많은 정보와 다음 검토 영역 안내"
+    },
+    {
+      "id": "workspace-gutter",
+      "name": "Workspace gutter",
+      "kind": "chrome",
+      "box": {
+        "x": 0.1426,
+        "y": 0.1338,
+        "w": 0.0169,
+        "h": 0.8662
+      },
+      "note": "탐색 메뉴와 제약 패널 사이의 회청색 본문 여백입니다. 글자나 그림이 없는 배경 폭입니다."
+    }
+  ]
+}
