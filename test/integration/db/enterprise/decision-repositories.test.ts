@@ -18,6 +18,17 @@ import {
   uid,
 } from '../../../unit/domain/enterprise/decision-fixtures'
 import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
+import type { DecisionCaseRevision } from '@/domain/enterprise/decision-case'
+import type { AlternativeRevision } from '@/domain/enterprise/alternative'
+import { DrizzleEnterpriseMeasurementRepository } from '@/infrastructure/db/repositories/enterprise-measurement-repository'
+import { DrizzleCostLedgerRepository } from '@/infrastructure/db/repositories/tca-ledger-repository'
+import { enterpriseMeasurementRevisionHash } from '@/infrastructure/persistence/enterprise-measurement-schema'
+import { computeTcaRevisionHash } from '@/infrastructure/persistence/tca-ledger-schema'
+import {
+  measurementDefinition,
+  measurementRequirement,
+} from '../../../support/enterprise-measurements'
+import { fixture as ledgerFixture } from '../../../unit/domain/tca/ledger-fixture'
 
 const scope = { organizationId: ORG_ID, dataMode: 'customer' as const }
 const hasher = {
@@ -92,8 +103,12 @@ describe('안건·대안·고정 평가 저장소', () => {
   })
   afterEach(async () => database.close())
 
-  async function save() {
-    const data = fixture()
+  async function save(
+    data: {
+      fixedCase: DecisionCaseRevision
+      alternatives: readonly AlternativeRevision[]
+    } = fixture(),
+  ) {
     await database.db.transaction(async (tx) => {
       const cases = new DrizzleDecisionCaseRepository(tx as unknown as PlatformDatabase, true)
       await cases.insert({
@@ -118,6 +133,129 @@ describe('안건·대안·고정 평가 저장소', () => {
     })
     return data
   }
+
+  async function policies(status: 'draft' | 'complete' = 'complete') {
+    const source = fixture().fixedCase
+    const definitionInput = {
+      ...measurementDefinition,
+      ...scope,
+      id: uid(20),
+      entityId: uid(120),
+      serviceId: uid(1),
+      period: source.period,
+      populationId: 'completed-inquiries',
+    }
+    const definition = {
+      ...definitionInput,
+      payloadHash: enterpriseMeasurementRevisionHash(definitionInput),
+    }
+    const requirementInput = {
+      ...measurementRequirement,
+      status,
+      ...scope,
+      id: uid(21),
+      entityId: uid(121),
+      serviceId: uid(1),
+      definitionRevisionId: definition.id,
+      period: source.period,
+      populationId: definition.populationId,
+    }
+    const requirement = {
+      ...requirementInput,
+      payloadHash: enterpriseMeasurementRevisionHash(requirementInput),
+    }
+    const boundaryInput = {
+      ...ledgerFixture().boundary,
+      ...scope,
+      id: uid(22),
+      entityId: uid(122),
+      createdBy: USER_ID,
+      target: { type: 'service' as const, serviceId: uid(1), serviceRevisionId: uid(2) },
+      period: source.period,
+    }
+    const boundary = { ...boundaryInput, payloadHash: computeTcaRevisionHash(boundaryInput) }
+    await database.db.transaction(async (raw) => {
+      const db = raw as unknown as PlatformDatabase
+      const measurements = new DrizzleEnterpriseMeasurementRepository(db, true)
+      await measurements.insertOutcomeDefinition(definition)
+      await measurements.insertRequirement(requirement)
+      await new DrizzleCostLedgerRepository(db, true).insertBoundaryRevision(boundary)
+    })
+    const refs = {
+      outcomeDefinitionRevisionId: definition.id,
+      requirementRevisionId: requirement.id,
+      costBoundaryRevisionId: boundary.id,
+    }
+    return { refs, definition, requirement, boundary }
+  }
+
+  it('미완성 품질 요구를 확정된 평가 조건으로 선택하지 않는다', async () => {
+    const { refs } = await policies('draft')
+    const source = fixture()
+    const value = { ...source.fixedCase, ...refs }
+    await expect(
+      save({
+        fixedCase: { ...value, payloadHash: computeDecisionCaseRevisionHash(value) },
+        alternatives: source.alternatives,
+      }),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+    expect(
+      (await database.client.query('select id from enterprise_decision_cases')).rows,
+    ).toHaveLength(0)
+  })
+
+  it('같은 업무·조직·모드·기간의 고정 정의·요구·비용 경계를 안건과 대안에 저장한다', async () => {
+    const { refs } = await policies()
+    const source = fixture()
+    const caseInput = { ...source.fixedCase, ...refs }
+    const fixedCase = { ...caseInput, payloadHash: computeDecisionCaseRevisionHash(caseInput) }
+    const alternatives = source.alternatives.map((source) => {
+      const value = {
+        ...source,
+        outcomeDefinitionRevisionId: refs.outcomeDefinitionRevisionId,
+        requirementRevisionId: refs.requirementRevisionId,
+      }
+      return { ...value, payloadHash: computeAlternativeRevisionHash(value) }
+    })
+    await save({ fixedCase, alternatives })
+    const reader = new DrizzleDecisionCaseRepository(database.db)
+    expect(await reader.getRevision(scope, fixedCase.id)).toEqual(fixedCase)
+    expect(await reader.getAlternativeRevision(scope, alternatives[0]!.id)).toEqual(alternatives[0])
+  })
+
+  it('없는 고정 요구 참조는 identity와 개정을 함께 되돌린다', async () => {
+    const { refs } = await policies()
+    const source = fixture()
+    const value = { ...source.fixedCase, ...refs, requirementRevisionId: uid(999) }
+    await expect(
+      save({
+        fixedCase: { ...value, payloadHash: computeDecisionCaseRevisionHash(value) },
+        alternatives: source.alternatives,
+      }),
+    ).rejects.toMatchObject({ code: 'NOT_FOUND' })
+    expect(
+      (await database.client.query('select id from enterprise_decision_cases')).rows,
+    ).toHaveLength(0)
+  })
+
+  it('정의·요구 참조가 안건의 기간과 다르면 고정 저장을 거부한다', async () => {
+    const { refs } = await policies()
+    const source = fixture()
+    const value = {
+      ...source.fixedCase,
+      ...refs,
+      period: { ...source.fixedCase.period, end: '2026-11-01T00:00:00Z' },
+    }
+    await expect(
+      save({
+        fixedCase: { ...value, payloadHash: computeDecisionCaseRevisionHash(value) },
+        alternatives: source.alternatives,
+      }),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+    expect(
+      (await database.client.query('select id from enterprise_decision_cases')).rows,
+    ).toHaveLength(0)
+  })
 
   it('순환된 안건·기준안·대안을 같은 transaction에 저장하고 scope별로 읽는다', async () => {
     const data = await save()

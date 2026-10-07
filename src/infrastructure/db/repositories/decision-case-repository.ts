@@ -17,6 +17,8 @@ import {
 } from '@/infrastructure/persistence/decision-case-schema'
 import { DrizzleEnterpriseFixedReferenceReader } from './enterprise-fixed-reference-reader'
 import { DrizzleBusinessServiceRepository } from './business-service-repository'
+import { DrizzleEnterpriseMeasurementRepository } from './enterprise-measurement-repository'
+import { DrizzleCostLedgerRepository } from './tca-ledger-repository'
 import type { PlatformDatabase } from './platform-database'
 
 type Row = Record<string, unknown>
@@ -25,16 +27,6 @@ const sameId = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b)
 const optionalId = (a: unknown, b: unknown) => (a === null || b === null ? a === b : sameId(a, b))
 const sameScope = (scope: EnterpriseScope, value: EnterpriseScope) =>
   sameId(scope.organizationId, value.organizationId) && scope.dataMode === value.dataMode
-const unsupportedPolicies = (value: {
-  outcomeDefinitionRevisionId: string | null
-  requirementRevisionId: string | null
-  costBoundaryRevisionId?: string | null
-  reviewPolicyRevisionId?: string | null
-}) =>
-  value.outcomeDefinitionRevisionId !== null ||
-  value.requirementRevisionId !== null ||
-  value.costBoundaryRevisionId != null ||
-  value.reviewPolicyRevisionId != null
 
 export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
   constructor(
@@ -48,6 +40,83 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
   private limit(value: number): void {
     if (!Number.isSafeInteger(value) || value < 1 || value > 100)
       throw new PlatformError('VALIDATION_FAILED')
+  }
+  private async policyReferences(
+    value: DecisionCaseRevision | AlternativeRevision,
+    targets: DecisionCaseRevision['targets'],
+    writing: boolean,
+  ): Promise<void> {
+    const failure = () => new PlatformError(writing ? 'VALIDATION_FAILED' : 'INTEGRITY_VIOLATION')
+    const missing = () => new PlatformError(writing ? 'NOT_FOUND' : 'INTEGRITY_VIOLATION')
+    const samePeriod = (period: DecisionCaseRevision['period']) =>
+      period.timeZone === value.period.timeZone &&
+      Date.parse(period.start) === Date.parse(value.period.start) &&
+      Date.parse(period.end) === Date.parse(value.period.end)
+    const containsService = (serviceId: string) =>
+      targets.some((target) => target.type === 'service' && sameId(target.serviceId, serviceId))
+    const measurements = new DrizzleEnterpriseMeasurementRepository(this.database)
+    const definition =
+      value.outcomeDefinitionRevisionId === null
+        ? null
+        : await measurements.getOutcomeDefinition(value, value.outcomeDefinitionRevisionId)
+    if (value.outcomeDefinitionRevisionId !== null && definition === null) throw missing()
+    if (
+      definition !== null &&
+      (!containsService(definition.serviceId) || !samePeriod(definition.period))
+    )
+      throw failure()
+    if (
+      definition !== null &&
+      'outcome' in value &&
+      value.outcome.status === 'calculated' &&
+      definition.status !== 'complete'
+    )
+      throw failure()
+    if (
+      definition !== null &&
+      'outcome' in value &&
+      value.outcome.status === 'calculated' &&
+      definition.status !== 'complete'
+    )
+      throw failure()
+    if (value.requirementRevisionId !== null) {
+      const requirement = await measurements.getRequirement(value, value.requirementRevisionId)
+      if (requirement === null) throw missing()
+      if (
+        !containsService(requirement.serviceId) ||
+        !samePeriod(requirement.period) ||
+        requirement.status !== 'complete' ||
+        requirement.status !== 'complete' ||
+        definition === null ||
+        !sameId(requirement.definitionRevisionId, definition.id)
+      )
+        throw failure()
+    }
+    if ('targets' in value) {
+      if (value.reviewPolicyRevisionId !== null)
+        throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
+      if (value.costBoundaryRevisionId !== null) {
+        const boundary = await new DrizzleCostLedgerRepository(this.database).getBoundaryRevision(
+          value,
+          value.costBoundaryRevisionId,
+        )
+        if (boundary === null) throw missing()
+        const target = boundary.target
+        if (
+          !samePeriod(boundary.period) ||
+          boundary.reportingCurrency !== value.currency ||
+          boundary.recognitionBasis !== value.costBasis ||
+          target.type !== 'service' ||
+          !targets.some(
+            (candidate) =>
+              candidate.type === 'service' &&
+              sameId(candidate.serviceId, target.serviceId) &&
+              sameId(candidate.serviceRevisionId, target.serviceRevisionId),
+          )
+        )
+          throw failure()
+      }
+    }
   }
   private metadata(
     row: Row,
@@ -161,6 +230,7 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
       .toSorted((a, b) => a.service_id.localeCompare(b.service_id))
     if (canonicalJson(targets.rows) !== canonicalJson(expected))
       throw new PlatformError('INTEGRITY_VIOLATION')
+    await this.policyReferences(value, value.targets, false)
     return value
   }
   async getRevision(
@@ -208,7 +278,7 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
       throw new PlatformError('VALIDATION_FAILED')
     if (computeDecisionCaseRevisionHash(value) !== value.payloadHash)
       throw new PlatformError('INTEGRITY_VIOLATION')
-    if (unsupportedPolicies(value) || value.targets.some((target) => target.type !== 'service'))
+    if (value.targets.some((target) => target.type !== 'service'))
       throw new PlatformError(
         'UNSUPPORTED_SCHEMA_VERSION',
         '대상·정의·정책의 typed 저장소가 준비되지 않았습니다.',
@@ -220,6 +290,7 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
       if (!ref || !sameScope(scope, target) || !sameId(ref.entityId, target.serviceId))
         throw new PlatformError('NOT_FOUND')
     }
+    await this.policyReferences(value, value.targets, true)
     await this.database.execute(
       sql`insert into enterprise_decision_case_revisions (id,organization_id,case_id,data_mode,revision_no,parent_revision_id,schema_version,payload_hash,name,state,baseline_alternative_revision_id,outcome_definition_revision_id,requirement_revision_id,cost_boundary_revision_id,review_policy_revision_id,period_start,period_end,time_zone,currency,cost_basis,deadline,payload,created_at,created_by) values (${value.id},${scope.organizationId},${value.entityId},${scope.dataMode},${value.revisionNo},${value.parentRevisionId},${value.schemaVersion},${value.payloadHash},${value.name},${value.state},${value.baselineAlternativeRevisionId},${value.outcomeDefinitionRevisionId},${value.requirementRevisionId},${value.costBoundaryRevisionId},${value.reviewPolicyRevisionId},${new Date(value.period.start)},${new Date(value.period.end)},${value.period.timeZone},${value.currency},${value.costBasis},${value.deadline === null ? null : new Date(value.deadline)},${JSON.stringify(value)}::jsonb,${new Date(value.createdAt)},${value.createdBy})`,
     )
@@ -291,10 +362,10 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
     if (!sameScope(scope, value)) throw new PlatformError('NOT_FOUND')
     if (computeAlternativeRevisionHash(value) !== value.payloadHash)
       throw new PlatformError('INTEGRITY_VIOLATION')
-    if (unsupportedPolicies(value)) throw new PlatformError('UNSUPPORTED_SCHEMA_VERSION')
     const caseValue = await this.getRevision(scope, value.caseRevisionId)
     if (!caseValue || !caseValue.alternativeRevisionIds.some((id) => sameId(id, value.id)))
       throw new PlatformError('NOT_FOUND')
+    await this.policyReferences(value, caseValue.targets, true)
     await this.validateComponentRefs(scope, value, caseValue)
     const previous = await this.database.execute(
       sql`select * from enterprise_decision_alternatives where id=${value.entityId} and organization_id=${scope.organizationId} and data_mode=${scope.dataMode} for update`,
@@ -406,6 +477,7 @@ export class DrizzleDecisionCaseRepository implements DecisionCaseRepository {
       throw new PlatformError('INTEGRITY_VIOLATION')
     const caseValue = await this.getRevision(value, value.caseRevisionId)
     if (!caseValue) throw new PlatformError('INTEGRITY_VIOLATION')
+    await this.policyReferences(value, caseValue.targets, false)
     try {
       await this.validateComponentRefs(value, value, caseValue)
     } catch {
