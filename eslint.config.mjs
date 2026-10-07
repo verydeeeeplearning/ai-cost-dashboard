@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     rules: { 'react/no-danger': 'error' },
   },
   globalIgnores([
+    '**/.design-autopilot/**',
     '.data/**',
     '.next/**',
     '.next-platform/**',

@@ -124,6 +124,8 @@ module.exports = {
     },
   ],
   options: {
+    // 화면 검사 도구의 복원용 소스 사본은 제품 모듈이 아니다.
+    exclude: { path: '(^|/)\\.design-autopilot/' },
     doNotFollow: { path: ['node_modules'] },
     tsPreCompilationDeps: true,
     tsConfig: { fileName: 'tsconfig.json' },

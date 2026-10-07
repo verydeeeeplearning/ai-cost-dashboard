@@ -61,7 +61,7 @@ export default defineConfig({
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
       // src/app은 Next.js 라우트(프레임워크 계층)이므로 E2E로 검증한다.
-      exclude: ['src/app/**', 'src/**/*.d.ts'],
+      exclude: ['src/app/**', 'src/**/*.d.ts', '**/.design-autopilot/**'],
       reporter: ['text', 'html', 'json-summary'],
       thresholds: {
         'src/domain/**': { statements: 90, branches: 90, functions: 90, lines: 90 },
