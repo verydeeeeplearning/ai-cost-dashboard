@@ -1,4 +1,5 @@
 import 'server-only'
+import { TCA_ENGINE_ARTIFACT_HASH } from '@/application/tca/engine-artifact'
 import { createHash } from 'node:crypto'
 import { sql } from 'drizzle-orm'
 import type {
@@ -80,10 +81,26 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
         throw new PlatformError('INTEGRITY_VIOLATION')
       evidenceBindings.push({ ...fixed, processingRights })
     }
-    const reproduced = await evaluateTca(
+    let reproduced = await evaluateTca(
       { input: document.scenario, boundary, ledger, definition, evidenceBindings },
       hasher,
     )
+    if (document.engineArtifactHash === undefined) {
+      const { engineArtifactHash: _artifact, ...historic } = reproduced
+      const { engineArtifactHash: _manifestArtifact, ...inputManifest } = historic.inputManifest
+      void _artifact
+      void _manifestArtifact
+      const inputHash = await hasher.sha256Hex(canonicalJson(inputManifest))
+      const fingerprint = await hasher.sha256Hex(
+        canonicalJson({
+          engineVersion: historic.engineVersion,
+          policyVersion: historic.policyVersion,
+          inputHash,
+          resultHash: historic.resultHash,
+        }),
+      )
+      reproduced = { ...historic, inputManifest, inputHash, fingerprint }
+    }
     if (canonicalJson(reproduced) !== canonicalJson(document))
       throw new PlatformError('INTEGRITY_VIOLATION')
     return { document, definition }
@@ -91,6 +108,8 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
   async insert(record: TcaEvaluationRecord): Promise<void> {
     if (!this.writable) throw new Error('TC 실행 저장은 쓰기 transaction에만 허용합니다.')
     const { document, definition } = await this.verify(record)
+    if (document.engineArtifactHash !== TCA_ENGINE_ARTIFACT_HASH)
+      throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
     const m = document.inputManifest
     const evidence = new DrizzleEnterpriseEvidenceRepository(this.database, true)
     for (const entry of m.evidenceBindings) {

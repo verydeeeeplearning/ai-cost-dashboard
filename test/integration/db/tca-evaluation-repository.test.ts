@@ -83,6 +83,61 @@ describe('TC 입력7·결과3의 고정 DB 실행', () => {
       },
     }
   }
+  it('기존 artifact 미기록 결과의 원래 입력해시·지문을 복원하고 새 저장에는 요구한다', async () => {
+    const { unitOfWork, record } = await seed()
+    const { engineArtifactHash: _artifact, ...old } = record.document
+    const { engineArtifactHash: _manifestArtifact, ...inputManifest } = old.inputManifest
+    void _artifact
+    void _manifestArtifact
+    const inputHash = await hasher.sha256Hex(canonicalJson(inputManifest))
+    const fingerprint = await hasher.sha256Hex(
+      canonicalJson({
+        engineVersion: old.engineVersion,
+        policyVersion: old.policyVersion,
+        inputHash,
+        resultHash: old.resultHash,
+      }),
+    )
+    const document = { ...old, inputManifest, inputHash, fingerprint }
+    // Represents an already saved pre-artifact row; current writers never create it.
+    await database.client.query(
+      `insert into tca_evaluations(id,organization_id,data_mode,boundary_revision_id,ledger_revision_id,definition_revision_id,definition_service_id,engine_version,policy_version,input_hash,result_hash,fingerprint,document,created_by,created_at)
+      values($1,$2,$3,$4,$5,null,null,$6,$7,$8,$9,$10,$11,$12,$13)`,
+      [
+        record.id,
+        record.organizationId,
+        record.dataMode,
+        inputManifest.boundaryRevisionId,
+        inputManifest.ledgerRevisionId,
+        document.engineVersion,
+        document.policyVersion,
+        document.inputHash,
+        document.resultHash,
+        document.fingerprint,
+        JSON.stringify(document),
+        record.createdBy,
+        record.createdAt,
+      ],
+    )
+    expect(
+      (
+        await unitOfWork.readSnapshot(({ tcaEvaluations }) =>
+          tcaEvaluations.getById(scope, record.id),
+        )
+      )?.document,
+    ).toEqual(document)
+    await expect(
+      unitOfWork.writeSnapshot(({ tcaEvaluations }) =>
+        tcaEvaluations.insert({ ...record, id: randomUUID(), document }),
+      ),
+    ).rejects.toMatchObject({ code: 'ENGINE_VERSION_UNAVAILABLE' })
+    const unchanged = await database.client.query<{
+      document: unknown
+      input_hash: string
+      fingerprint: string
+    }>('select document,input_hash,fingerprint from tca_evaluations where id=$1', [record.id])
+    expect(unchanged.rows[0]).toEqual({ document, input_hash: inputHash, fingerprint })
+  })
   it('고정 run을 저장하고 readonly 메서드만 제공하며 조직·모드로 격리한다', async () => {
     const { unitOfWork, record } = await seed()
     await unitOfWork.run(({ tcaEvaluations }) => tcaEvaluations.insert(record))
@@ -114,6 +169,7 @@ describe('TC 입력7·결과3의 고정 DB 실행', () => {
     const fingerprint = await hasher.sha256Hex(
       canonicalJson({
         engineVersion: record.document.engineVersion,
+        engineArtifactHash: record.document.engineArtifactHash,
         policyVersion: record.document.policyVersion,
         inputHash: record.document.inputHash,
         resultHash,

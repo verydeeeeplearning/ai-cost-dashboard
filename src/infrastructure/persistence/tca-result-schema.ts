@@ -1,4 +1,5 @@
 import 'server-only'
+import { TCA_ENGINE_ARTIFACT_HASH } from '@/application/tca/engine-artifact'
 import { createHash } from 'node:crypto'
 import { z } from 'zod'
 import { canonicalJson } from '@/application/mappers/canonical-json'
@@ -34,6 +35,7 @@ const evidenceBinding = z.strictObject({
   applicability: node,
 })
 const manifest = z.strictObject({
+  engineArtifactHash: z.literal(TCA_ENGINE_ARTIFACT_HASH).optional(),
   scenarioHash: hash,
   boundaryRevisionId: enterpriseUuidSchema,
   boundaryHash: hash,
@@ -92,6 +94,7 @@ export const tcaResultDocumentSchema = z.strictObject({
   format: z.literal('ai-cost-dashboard/result'),
   version: z.literal(3),
   engineVersion: z.literal(TCA_ENGINE_VERSION),
+  engineArtifactHash: z.literal(TCA_ENGINE_ARTIFACT_HASH).optional(),
   policyVersion: z.literal(TCA_POLICY_VERSION),
   scenario: z.unknown().transform((value, context) => {
     try {
@@ -116,6 +119,7 @@ export function parseTcaResultDocument(raw: unknown): ResultDocument3 {
   const plan = document.scenario.tca
   const bindings = document.inputManifest.evidenceBindings
   if (
+    document.engineArtifactHash !== document.inputManifest.engineArtifactHash ||
     sha(normalizeTcaScenario(document.scenario)) !== document.inputManifest.scenarioHash ||
     plan.boundaryRevisionId !== document.inputManifest.boundaryRevisionId ||
     plan.boundaryHash !== document.inputManifest.boundaryHash ||
@@ -144,6 +148,9 @@ export function parseTcaResultDocument(raw: unknown): ResultDocument3 {
     sha(document.result) !== document.resultHash ||
     sha({
       engineVersion: document.engineVersion,
+      ...(document.engineArtifactHash === undefined
+        ? {}
+        : { engineArtifactHash: document.engineArtifactHash }),
       policyVersion: document.policyVersion,
       inputHash: document.inputHash,
       resultHash: document.resultHash,

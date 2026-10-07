@@ -1,3 +1,4 @@
+import type { TCA_ENGINE_ARTIFACT_HASH } from './engine-artifact'
 import type { ScenarioInput } from '@/application/dtos/scenario-input'
 import type { EnterpriseCostValueDto } from '@/application/enterprise/dtos/context'
 import type { OutcomeDenominator } from '@/domain/enterprise/alternative'
@@ -23,6 +24,7 @@ export interface ScenarioInput7 extends Omit<ScenarioInput, 'schemaVersion'> {
 }
 
 export interface TcaInputManifest {
+  readonly engineArtifactHash?: typeof TCA_ENGINE_ARTIFACT_HASH
   readonly scenarioHash: string
   readonly boundaryRevisionId: string
   readonly boundaryHash: string
@@ -66,6 +68,7 @@ export interface ResultDocument3 {
   readonly format: 'ai-cost-dashboard/result'
   readonly version: 3
   readonly engineVersion: typeof TCA_ENGINE_VERSION
+  readonly engineArtifactHash?: typeof TCA_ENGINE_ARTIFACT_HASH
   readonly policyVersion: typeof TCA_POLICY_VERSION
   readonly scenario: ScenarioInput7
   readonly inputManifest: TcaInputManifest

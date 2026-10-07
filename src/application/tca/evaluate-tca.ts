@@ -1,3 +1,4 @@
+import { TCA_ENGINE_ARTIFACT_HASH } from './engine-artifact'
 import type { Hasher } from '@/application/ports/hasher'
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { normalizeScenarioBase } from '@/application/scenario/normalize-scenario-input'
@@ -189,6 +190,7 @@ export async function evaluateTca(
     else unitCost = unknownCost('TOTAL_COST_UNCONFIRMED', ['total'])
   } else if (outcome.status === 'not_applicable') unitCost = notApplicableCost(outcome.reasonCode)
   const inputManifest: TcaInputManifest = {
+    engineArtifactHash: TCA_ENGINE_ARTIFACT_HASH,
     scenarioHash: await hasher.sha256Hex(canonicalJson(normalizeTcaScenario(scenario))),
     boundaryRevisionId: boundary.id,
     boundaryHash: boundary.payloadHash,
@@ -213,6 +215,7 @@ export async function evaluateTca(
   const fingerprint = await hasher.sha256Hex(
     canonicalJson({
       engineVersion: TCA_ENGINE_VERSION,
+      engineArtifactHash: TCA_ENGINE_ARTIFACT_HASH,
       policyVersion: TCA_POLICY_VERSION,
       inputHash,
       resultHash,
@@ -222,6 +225,7 @@ export async function evaluateTca(
     format: 'ai-cost-dashboard/result',
     version: 3,
     engineVersion: TCA_ENGINE_VERSION,
+    engineArtifactHash: TCA_ENGINE_ARTIFACT_HASH,
     policyVersion: TCA_POLICY_VERSION,
     scenario,
     inputManifest,

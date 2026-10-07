@@ -162,6 +162,7 @@ describe('E02와 실제 원장·TC Result3 고정 기록의 교차검증', () =>
     const fingerprint = await f.deps.hasher.sha256Hex(
       canonicalJson({
         engineVersion: candidate.document.engineVersion,
+        engineArtifactHash: candidate.document.engineArtifactHash,
         policyVersion: candidate.document.policyVersion,
         inputHash,
         resultHash: candidate.document.resultHash,

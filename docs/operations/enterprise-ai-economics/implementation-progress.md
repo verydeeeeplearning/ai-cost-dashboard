@@ -151,3 +151,8 @@ CSV는 expectedFingerprint와 full/restricted 선택을 필수로 받습니다. 
 ### 2026-10-07 운영 최종 leaf와 서버 조립
 
 운영 최종 `7cd733d`를 `f2d561a`로 반영하고11개 Next경로/별도UoW/composition/현재권리/동일tx감사를 연결했습니다. 감사payload매핑은 application한구현을재사용하고실패는공통wrapper500으로rollback합니다. 통합0033가적용된실제PGlite에서HTTP/공통UoW/백업/strictrepo/domain4파일27시험과typecheck/변경lint/arch1423modules7072deps가통과했습니다. 자료는합성demo이며actualexecutionReader는null입니다. [통합보고서](operations/operations-integration.md)는worker시간표기의UTC오류와KST환산경계를기록합니다. 운영표23범위행(PASS17/UNRUN6)에서180공식ID에해당하는7개의국소PASS만병합했습니다. 보조OPS ID는공식기준수를늘리지않고중복기준의전체UNRUN도보존했습니다. 제품판정은전부UNRUN이며실제S05/전체TCA·채택/PG독립session은후속입니다.
+
+
+### 2026-10-07 TC 엔진 소스 아티팩트 고정
+
+순수TC엔진 runtime소스49개의LF정규화 바이트·경로·generatorHash를 고정하고신규Result3와inputManifest/inputHash/fingerprint에engineArtifactHash를기록했습니다. 신규writer는현재artifact만허용하고과거미기록Result3는원래문서·해시·지문으로복원하며새write를거부합니다. 자기해시가맞는다른artifact위조·header/manifest불일치·실제linked근거chain·현재권리HTTP·과거복원4파일34시험과typecheck/변경lint/arch/db:check/sourcecheck가통과했습니다. [소스artifact보고서](tca-engine-artifact.md)에정확hash와legacy경계를기록했습니다. 배포바이너리hash나전체제품180인수를주장하지않습니다.

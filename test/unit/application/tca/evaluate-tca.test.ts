@@ -1,3 +1,4 @@
+import { TCA_ENGINE_ARTIFACT_HASH } from '@/application/tca/engine-artifact'
 import { describe, expect, it } from 'vitest'
 import { evaluateTca, normalizeTcaScenario } from '@/application/tca/evaluate-tca'
 import { engineVersionOf } from '@/application/engine-version'
@@ -99,6 +100,35 @@ function linkedSample() {
 }
 
 describe('TC 입력7·결과3의 고정 평가', () => {
+  it('현재 소스 artifact를 manifest와 지문에 고정하고 자체 해시가 맞는 다른 artifact를 거부한다', async () => {
+    const hasher = new Sha256Hasher()
+    const document = await evaluateTca(sample(), hasher)
+    expect(document.engineArtifactHash).toBe(TCA_ENGINE_ARTIFACT_HASH)
+    expect(document.inputManifest.engineArtifactHash).toBe(TCA_ENGINE_ARTIFACT_HASH)
+    const inputManifest = { ...document.inputManifest, engineArtifactHash: 'a'.repeat(64) }
+    const inputHash = await hasher.sha256Hex(canonicalJson(inputManifest))
+    const fingerprint = await hasher.sha256Hex(
+      canonicalJson({
+        engineVersion: document.engineVersion,
+        engineArtifactHash: inputManifest.engineArtifactHash,
+        policyVersion: document.policyVersion,
+        inputHash,
+        resultHash: document.resultHash,
+      }),
+    )
+    expect(() =>
+      parseTcaResultDocument({
+        ...document,
+        engineArtifactHash: inputManifest.engineArtifactHash,
+        inputManifest,
+        inputHash,
+        fingerprint,
+      }),
+    ).toThrow()
+    const { engineArtifactHash: _manifestHash, ...unpinnedManifest } = document.inputManifest
+    void _manifestHash
+    expect(() => parseTcaResultDocument({ ...document, inputManifest: unpinnedManifest })).toThrow()
+  })
   it('연결 비용행의 출처·캡처·원문·권리·적용 판단을 입력 해시에 직접 고정한다', async () => {
     const data = linkedSample()
     const fixed = data.evidenceBindings[0]!
