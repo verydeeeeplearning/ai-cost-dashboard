@@ -17,8 +17,30 @@ const revisionSpec = (target: string): AuditActionSpecification =>
 const evidenceSpec = (): AuditActionSpecification =>
   spec('enterprise_evidence', ['revisionId', 'generation', 'dataMode', 'reasonCode'], false, true)
 
+const observationSpec = (afterRevision = false, beforeRevision = false) =>
+  spec(
+    'enterprise_observation',
+    ['revisionId', 'generation', 'recordKind', 'sourceHash'],
+    beforeRevision,
+    afterRevision,
+  )
+
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'enterprise.measurement.previewed': observationSpec(),
+  'enterprise.measurement.validated': observationSpec(),
+  'enterprise.measurement.rejected': observationSpec(),
+  'enterprise.measurement.confirmed': observationSpec(true),
+  'enterprise.measurement.replaced': observationSpec(true, true),
+  'enterprise.observation.revised': observationSpec(true),
+  'enterprise.observation.evaluated': observationSpec(true),
+  'enterprise.tca_evaluated': spec('tca_evaluation', [
+    'runId',
+    'inputHash',
+    'resultHash',
+    'fingerprint',
+    'schemaVersion',
+  ]),
   'enterprise.baseline_mapping_revised': spec(
     'baseline_mapping',
     ['baselineId', 'projectId', 'revisionId', 'generation'],
@@ -319,7 +341,49 @@ const evaluationDetails = {
 }
 const reservationDetails = { authorizationId: uuid, linkId: uuid, allocationId: uuid }
 
+const nullableUuid = (value: unknown) => value === null || uuid(value)
+const nullableHash = (value: unknown) => value === null || hash(value)
+const measurementKind = (value: unknown) =>
+  ['outcome', 'quality', 'labor', 'revenue_dataset'].includes(value as string)
+const observationKind = (value: unknown) =>
+  [
+    'value_claim',
+    'review_condition',
+    'review_signal',
+    'customer_segment',
+    'commercial_plan',
+    'revenue_dataset',
+  ].includes(value as string)
+const observationDetails = {
+  revisionId: nullableUuid,
+  generation,
+  recordKind: measurementKind,
+  sourceHash: nullableHash,
+}
+
 const ENTERPRISE_AUDIT_DETAILS = {
+  'enterprise.measurement.previewed': { ...observationDetails, generation: count },
+  'enterprise.measurement.validated': observationDetails,
+  'enterprise.measurement.rejected': observationDetails,
+  'enterprise.measurement.confirmed': { ...observationDetails, revisionId: uuid },
+  'enterprise.measurement.replaced': { ...observationDetails, revisionId: uuid },
+  'enterprise.observation.revised': {
+    ...observationDetails,
+    revisionId: uuid,
+    recordKind: observationKind,
+  },
+  'enterprise.observation.evaluated': {
+    ...observationDetails,
+    revisionId: uuid,
+    recordKind: (value: unknown) => value === 'economic_evaluation',
+  },
+  'enterprise.tca_evaluated': {
+    runId: uuid,
+    inputHash: hash,
+    resultHash: hash,
+    fingerprint: hash,
+    schemaVersion: (value: unknown) => value === 3,
+  },
   'enterprise.baseline_mapping_revised': {
     baselineId: uuid,
     projectId: uuid,

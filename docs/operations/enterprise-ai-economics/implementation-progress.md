@@ -107,3 +107,5 @@ E02의 22개 기준은 leaf oracle PASS 16개와 전체제품 UNRUN 6개로 구�
 UI 후속 `19a6349`를 `612324e`로 통합했습니다. 계약 전환·수요 보존·재투입 사건의 명시적 합성 브라우저 저장과 실제 고정 공개 출처 표시를 보존합니다. UI 판정은 PASS 12/FAIL 0/UNRUN 168이며 서버 저장·현재 권한·철회·CSV를 완료로 확대하지 않습니다. 180개 통합표는 leaf와 제품 판정을 분리한 채 이 증거를 연결했습니다.
 
 TC 입력7·결과3은 고정 결과 정의의 hash·기간·업무·모집단·단위를 대사합니다. 계획 분모의 observed 라벨은 거부합니다. 별도 `tca_evaluations`와 로컬 이행안 `0030`은 기존 calculation_runs를 변경하지 않고 고정 실행을 저장합니다. 저장·조회 시 strict reader와 실제 고정 원장 재계산을 대사하며 불변 UPDATE/DELETE/TRUNCATE, 조직·모드 격리, 전체 rollback을 검증합니다. ledger 외래키는 기존 복합 unique4(org/mode/id/boundary)에 맞췄습니다. 공통 UoW 포트 생성 함수를 분리하여 관측 adapter가 같은 transaction에 결합할 수 있게 했습니다. 번호 이행안은 격리 PGlite에만 적용했으며 운영 DB는 변경하지 않았습니다. HTTP·UI TC 연결과 유한 reader 등록은 후속으로 남습니다.
+
+관측 감사의 7개 사건과 TC 저장 사건을 공통 사전에 등록했습니다. 신규 미등록 RED 8개를 확인한 뒤 기존 투자·근거 감사와 함께 42개 시험, typecheck와 변경 lint가 통과했습니다. 본문·금액·개인정보는 허용하지 않으며 sourceHash/null, 고정 개정, 제한된 자료 종류만 기록합니다. 관측의 실제 callback/UoW 연결은 leaf 통합에서 이어갑니다.

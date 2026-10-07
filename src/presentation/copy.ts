@@ -29,6 +29,14 @@ export const ORGANIZATION_ROLE_DESCRIPTIONS = {
 } as const
 
 export const AUDIT_ACTION_LABELS = {
+  'enterprise.measurement.previewed': '측정 자료 미리보기',
+  'enterprise.measurement.validated': '측정 자료 검토',
+  'enterprise.measurement.rejected': '측정 자료 거절',
+  'enterprise.measurement.confirmed': '측정 자료 확정',
+  'enterprise.measurement.replaced': '측정 자료 대체',
+  'enterprise.observation.revised': '관측 개정',
+  'enterprise.observation.evaluated': '관측 경제성 평가',
+  'enterprise.tca_evaluated': 'TC 고정 평가 저장',
   'enterprise.baseline_mapping_revised': '고정 예산 분류 개정',
   'enterprise.resource_pool_revised': '공유 자원 개정',
   'enterprise.resource_usage_revised': '자원 사용 개정',
