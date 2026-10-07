@@ -85,6 +85,7 @@ export class DrizzleEnterpriseUnitOfWork implements EnterpriseUnitOfWork {
           getSource: evidence.getSource.bind(evidence),
           getSourceRevision: evidence.getSourceRevision.bind(evidence),
           getSourceControl: evidence.getSourceControl.bind(evidence),
+          getSourceState: evidence.getSourceState.bind(evidence),
           getRightsRevision: evidence.getRightsRevision.bind(evidence),
           getCapture: evidence.getCapture.bind(evidence),
           getEvidence: evidence.getEvidence.bind(evidence),

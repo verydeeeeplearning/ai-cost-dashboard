@@ -23,6 +23,7 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
     | 'getSource'
     | 'getSourceRevision'
     | 'getSourceControl'
+    | 'getSourceState'
     | 'getRightsRevision'
     | 'getCapture'
     | 'getEvidence'
