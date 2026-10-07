@@ -1,4 +1,8 @@
 import 'server-only'
+import { createWorkloadMappingRoutes } from './enterprise-workload-mapping-api'
+import { recordWorkloadMappingAudit } from '@/application/enterprise/use-cases/workload-mappings'
+import type { WorkloadMappingUnitOfWork } from '@/application/enterprise/ports/workload-mapping-unit-of-work'
+import { DrizzleWorkloadMappingUnitOfWork } from '@/infrastructure/db/enterprise-workload-mapping-unit-of-work'
 import { createEnterpriseServiceOutcomeRoutes } from './enterprise-service-outcomes-api'
 import type { OperatingUnitOfWork } from '@/application/enterprise/ports/operating-unit-of-work'
 import { DrizzleEnterpriseOperatingUnitOfWork } from '@/infrastructure/db/enterprise-operating-unit-of-work'
@@ -214,5 +218,33 @@ export function enterpriseServiceOutcomeRoute(
   return (request, context) => {
     serviceOutcomeRoutes ??= createEnterpriseServiceOutcomeRoutes(enterpriseDependencies())
     return serviceOutcomeRoutes[id](request, context)
+  }
+}
+
+export function enterpriseWorkloadMappingDependencies() {
+  const common = enterpriseDependencies()
+  const database = getDatabase(getServerContainer().config)
+  const unavailable = async (): Promise<never> => {
+    throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+  }
+  const unitOfWork: WorkloadMappingUnitOfWork = database.ok
+    ? new DrizzleWorkloadMappingUnitOfWork(database.db)
+    : { run: unavailable, readSnapshot: unavailable, writeSnapshot: unavailable }
+  return {
+    ...common,
+    unitOfWork,
+    audit: recordWorkloadMappingAudit,
+    idempotency: database.ok
+      ? { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher: common.hasher }
+      : undefined,
+  }
+}
+let workloadMappingRoutes: ReturnType<typeof createWorkloadMappingRoutes> | null = null
+export function enterpriseWorkloadMappingRoute(
+  id: keyof ReturnType<typeof createWorkloadMappingRoutes>,
+): RouteHandler {
+  return (request, context) => {
+    workloadMappingRoutes ??= createWorkloadMappingRoutes(enterpriseWorkloadMappingDependencies())
+    return workloadMappingRoutes[id](request, context)
   }
 }
