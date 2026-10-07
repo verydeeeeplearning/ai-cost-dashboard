@@ -2,11 +2,25 @@ import type { EnterpriseScope } from '@/domain/enterprise/context'
 import type {
   BudgetCommitmentLink,
   FixedProjectBaselineRef,
+  AllocationCashPayment,
 } from '@/domain/enterprise/budget-commitment-link'
 import type { PortfolioAuthorizationRecord } from '@/domain/enterprise/portfolio-authorization'
 
 /** 두 잠금과 링크 CAS·감사·멱등 완료를 같은 write transaction에서 실행해야 합니다. */
 export interface PortfolioBudgetLinkRepository {
+  /** 제품의 지급 기록 참조입니다. 외부 계정의 지급을 실행하지 않습니다. */
+  appendAllocationPayment(
+    scope: EnterpriseScope,
+    input: {
+      readonly allocationId: string
+      readonly contractRevisionId: string
+      readonly cashEventId: string
+    },
+  ): Promise<void>
+  listAllocationPayments(
+    scope: EnterpriseScope,
+    authorizationId: string,
+  ): Promise<readonly AllocationCashPayment[]>
   lockCurrentAuthorization(
     scope: EnterpriseScope,
     portfolioId: string,

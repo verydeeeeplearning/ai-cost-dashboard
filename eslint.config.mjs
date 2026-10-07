@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
   },
   globalIgnores([
     '**/.design-autopilot/**',
+    '_DELETE_REVIEW/**',
     '.data/**',
     '.next/**',
     '.next-platform/**',

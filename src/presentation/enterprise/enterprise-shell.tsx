@@ -1,0 +1,296 @@
+'use client'
+
+import { useState, type ReactNode } from 'react'
+import Link from 'next/link'
+import type {
+  EnterpriseScreenContextDto,
+  EnterpriseNavigationArea,
+} from '@/application/enterprise/dtos/screen-context'
+import styles from './enterprise-shell.module.css'
+
+type IconName =
+  | 'home'
+  | 'case'
+  | 'cost'
+  | 'resource'
+  | 'investment'
+  | 'evidence'
+  | 'chevron'
+  | 'search'
+  | 'warning'
+  | 'info'
+export function EnterpriseIcon({
+  name,
+  className,
+}: {
+  readonly name: IconName
+  readonly className?: string
+}) {
+  const paths: Record<IconName, ReactNode> = {
+    home: (
+      <>
+        <path d="m3 10 9-8 9 8" />
+        <path d="M5 9v12h5v-7h4v7h5V9" />
+      </>
+    ),
+    case: (
+      <>
+        <rect x="5" y="5" width="15" height="17" rx="2" />
+        <path d="M9 5V2m7 3V2M8 12l2 2 4-5m-3 8h5" />
+      </>
+    ),
+    cost: (
+      <>
+        <ellipse cx="10" cy="5" rx="7" ry="3" />
+        <path d="M3 5v13c0 4 14 4 14 0V5m-14 6c3 3 10 3 14 0" />
+        <path d="M19 12h3v9h-5v-6" />
+      </>
+    ),
+    resource: (
+      <>
+        <ellipse cx="10" cy="5" rx="7" ry="3" />
+        <path d="M3 5v13c0 3 8 4 11 2M17 5v6" />
+        <circle cx="18" cy="17" r="4" />
+      </>
+    ),
+    investment: (
+      <>
+        <ellipse cx="12" cy="5" rx="8" ry="3" />
+        <path d="M4 5v13c0 4 16 4 16 0V5M4 10c4 4 12 4 16 0M4 15c4 4 12 4 16 0" />
+      </>
+    ),
+    evidence: (
+      <>
+        <rect x="3" y="4" width="18" height="17" rx="2" />
+        <path d="m6 16 4-5 4 3 4-6m-3 0h3v3" />
+      </>
+    ),
+    chevron: <path d="m8 4 8 8-8 8" />,
+    search: (
+      <>
+        <circle cx="10" cy="10" r="6" />
+        <path d="m15 15 6 6" />
+      </>
+    ),
+    warning: (
+      <>
+        <path d="M12 3 2 21h20Z" />
+        <path d="M12 9v5m0 3v1" />
+      </>
+    ),
+    info: (
+      <>
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 11v6m0-10v1" />
+      </>
+    ),
+  }
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {paths[name]}
+    </svg>
+  )
+}
+const navigation = [
+  ['home', '전사 현황'],
+  ['case', '업무·안건'],
+  ['cost', '대안·비용'],
+  ['resource', '자원·계약'],
+  ['investment', '투자·승인'],
+  ['evidence', '실적·근거'],
+] as const
+
+export function EnterpriseShell({
+  dto,
+  children,
+  activeArea = 'investment',
+  tabs,
+  statusLabel = '편집 중',
+  action,
+  navHrefs,
+}: {
+  readonly dto: EnterpriseScreenContextDto
+  readonly children: ReactNode
+  readonly activeArea?: EnterpriseNavigationArea
+  readonly tabs?: readonly {
+    readonly label: string
+    readonly href: string
+    readonly current?: boolean
+  }[]
+  readonly statusLabel?: string
+  readonly action?: {
+    readonly label: string
+    readonly href?: string
+    readonly onClick?: () => void
+    readonly disabled?: boolean
+  }
+  readonly navHrefs?: Partial<Readonly<Record<EnterpriseNavigationArea, string>>>
+}) {
+  const [collapsed, setCollapsed] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const paths = {
+    home: '/enterprise/demo',
+    case: '/enterprise/demo/services/support',
+    cost: '/enterprise/demo/decision-cases/assist',
+    resource: '/enterprise/demo/resources/shared-eval',
+    investment: '/enterprise/demo/portfolios/q4-review',
+    evidence: '/enterprise/demo/services/support/actuals',
+  }
+  const activeTabs =
+    tabs ??
+    (dto.dataMode === 'customer'
+      ? []
+      : [
+          { label: '제약 조건 검토', href: '#main-content', current: true },
+          { label: '대안 구성', href: '#enterprise-candidate-title' },
+          { label: '상세 근거', href: '#enterprise-evidence-title' },
+          { label: '검토 이력', href: '/enterprise/demo/portfolios/q4-review/review' },
+        ])
+  return (
+    <div className={`${styles.shell} ${collapsed ? styles.collapsed : ''}`}>
+      <a className={styles.skip} href="#main-content">
+        본문으로 이동
+      </a>
+      <nav className={styles.rail} aria-label="전사 의사결정 메뉴">
+        <button
+          className={styles.mobileMenu}
+          type="button"
+          aria-expanded={mobileOpen}
+          aria-controls="enterprise-navigation"
+          aria-label="전사 메뉴"
+          onClick={() => setMobileOpen(!mobileOpen)}
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <path d="M3 5h18M3 12h18M3 19h18" />
+          </svg>
+        </button>
+        <span className={styles.mobileTitle}>{dto.title}</span>
+        <div className={styles.brand}>AI 비용 의사결정 대시보드</div>
+        <div
+          id="enterprise-navigation"
+          className={`${styles.navigation} ${mobileOpen ? styles.mobileOpen : ''}`}
+        >
+          {navigation.map(([icon, label]) => {
+            const href = navHrefs?.[icon] ?? (dto.dataMode === 'demo' ? paths[icon] : undefined)
+            return href ? (
+              <Link
+                key={icon}
+                className={icon === activeArea ? styles.active : undefined}
+                href={href}
+                aria-current={icon === activeArea ? 'page' : undefined}
+              >
+                <EnterpriseIcon name={icon} />
+                <span>{label}</span>
+              </Link>
+            ) : (
+              <button
+                key={icon}
+                type="button"
+                disabled
+                title="이 고객 공간에 연결된 화면이 없습니다."
+              >
+                <EnterpriseIcon name={icon} />
+                <span>{label}</span>
+              </button>
+            )
+          })}
+        </div>
+        <button
+          className={styles.collapse}
+          type="button"
+          onClick={() => setCollapsed(!collapsed)}
+          aria-expanded={!collapsed}
+          aria-label={collapsed ? '메뉴 펼치기' : '메뉴 접기'}
+        >
+          <EnterpriseIcon name="chevron" />
+          <span>{collapsed ? '메뉴 펼치기' : '메뉴 접기'}</span>
+        </button>
+      </nav>
+      <div className={styles.surface}>
+        <header className={styles.header}>
+          <div className={styles.titleBlock}>
+            <div className={styles.titleLine}>
+              <h1>{dto.title}</h1>
+              <span
+                className={styles.demo}
+                data-confirm={dto.dataMode === 'demo' ? 'synthetic' : 'customer'}
+              >
+                {dto.dataMode === 'demo' ? '합성 시연 데이터' : '고객 검토 자료'}
+              </span>
+            </div>
+            <p>{dto.periodLabel}</p>
+          </div>
+          <div className={styles.context}>
+            <label>
+              금액 기준
+              <select aria-label="금액 기준" defaultValue="cash">
+                <option value="cash">
+                  {dto.dataMode === 'demo' ? '현금 기준' : '기준 미확인'}
+                </option>
+              </select>
+            </label>
+            <label>
+              표시 통화
+              <select aria-label="표시 통화" defaultValue="KRW">
+                <option value="KRW">{dto.dataMode === 'demo' ? 'KRW' : '통화 미확인'}</option>
+              </select>
+            </label>
+          </div>
+          <span className={styles.editing}>
+            <EnterpriseIcon name="info" />
+            {statusLabel}
+          </span>
+          {action?.href ? (
+            <Link href={action.href} className={styles.freeze}>
+              {action.label}
+            </Link>
+          ) : (
+            <button
+              className={styles.freeze}
+              type="button"
+              disabled={action === undefined || action.disabled}
+              onClick={action?.onClick}
+              aria-describedby="enterprise-connection-state"
+            >
+              {action?.label ?? '검토안 고정'}
+            </button>
+          )}
+          <small className={styles.connection} id="enterprise-connection-state">
+            {dto.actions.freeze.reason}
+          </small>
+        </header>
+        {activeTabs.length > 0 && (
+          <nav className={styles.tabs} aria-label={`${dto.title} 메뉴`}>
+            {activeTabs.map((tab) => (
+              <Link key={tab.label} href={tab.href} aria-current={tab.current ? 'page' : undefined}>
+                {tab.label}
+              </Link>
+            ))}
+          </nav>
+        )}
+        <main id="main-content" tabIndex={-1} className={styles.main}>
+          {children}
+        </main>
+      </div>
+    </div>
+  )
+}

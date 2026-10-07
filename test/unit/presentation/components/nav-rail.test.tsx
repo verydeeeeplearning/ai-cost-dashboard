@@ -3,6 +3,15 @@ import { describe, expect, it, vi } from 'vitest'
 import { NavRail, NextStepLink } from '@/presentation/components/nav-rail'
 
 describe('NavRail', () => {
+  it('전사 합성 시연으로 이동할 때 현재 입력과 프로젝트 문맥을 전달하지 않는다', () => {
+    const hrefFor = vi.fn((path: string) => `${path}?s=private-input&projectId=private-project`)
+    render(<NavRail workflow currentPath="/mix" projectId="private-project" hrefFor={hrefFor} />)
+    expect(screen.getByRole('link', { name: '전사 투자·예산 시연' })).toHaveAttribute(
+      'href',
+      '/enterprise/demo',
+    )
+    expect(hrefFor).not.toHaveBeenCalledWith('/enterprise/demo')
+  })
   it('분석 도구에는 주 메뉴와 다른 경로만 표시하고 추가 기능의 시나리오 문맥을 유지한다', () => {
     render(<NavRail workflow currentPath="/hardware" hrefFor={(path) => `${path}?s=kept`} />)
     expect(screen.queryByText('상세 화면', { exact: true })).toBeNull()
@@ -135,6 +144,7 @@ describe('NavRail', () => {
       '/experiments?s=abc',
       '/catalog?s=abc',
       '/report?s=abc',
+      '/enterprise/demo',
     ])
     expect(within(nav).getByRole('link', { name: '검토 보고서' })).toHaveAttribute(
       'href',

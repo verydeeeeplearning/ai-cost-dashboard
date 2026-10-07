@@ -1,4 +1,8 @@
-# 로컬 코드 탐색 캐시와 기존 Git 제외 정책을 유지한다.
+# 로컬 코드 탐색 캐시를 배포하지 않는다.
+graft/
+.graft/
+.codex/config.toml
+# 기존 Git 제외 정책을 유지하며 CLI 업로드에서 검토 자료를 제외한다.
 # dependencies
 node_modules/
 
@@ -20,11 +24,6 @@ blob-report/
 *.tsbuildinfo
 
 # local tool state
-# 코드 탐색 캐시와 비활성 검토 자료는 커밋하지 않는다.
-graft/
-.graft/
-.codex/config.toml
-_DELETE_REVIEW/
 .pglite/
 playwright/.clerk/
 .omc/
@@ -49,3 +48,7 @@ Thumbs.db
 # python
 __pycache__/
 *.pyc
+
+# 비활성 검토·복원 자료와 로컬 Ruff 캐시
+_DELETE_REVIEW/
+.ruff_cache/

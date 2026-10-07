@@ -1,0 +1,22 @@
+
+> ai-cost-dashboard@0.1.0 lint C:\Users\aquap\Desktop\AI Cost Dashboard
+> eslint .
+
+
+C:\Users\aquap\Desktop\AI Cost Dashboard\src\presentation\components\catalog-screen.tsx
+  22:3  warning  'formatUnitPrice' is defined but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Desktop\AI Cost Dashboard\test\e2e\api-candidate.spec.ts
+  62:17  warning  '_id' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  62:35  warning  '_hash' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Desktop\AI Cost Dashboard\test\integration\infrastructure\http-reference-data-repository.test.ts
+  99:17  warning  '_id' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  99:35  warning  '_hash' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+C:\Users\aquap\Desktop\AI Cost Dashboard\test\unit\presentation\view-models\catalog-view.test.ts
+  33:24  warning  '_price' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  57:24  warning  '_price' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 7 problems (0 errors, 7 warnings)
+

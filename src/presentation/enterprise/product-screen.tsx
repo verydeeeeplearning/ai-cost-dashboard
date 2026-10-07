@@ -1,0 +1,180 @@
+'use client'
+
+import { useState } from 'react'
+import type { ProductScreenDto } from '@/application/enterprise/dtos/demo-screens'
+import {
+  ScreenPanel,
+  ScreenNotice,
+  ScreenTable,
+  ScreenTabs,
+  ScreenAction,
+  formatScreenAmount as amount,
+} from './screen-primitives'
+import styles from './screens.module.css'
+
+export interface ProductFields {
+  readonly price: string
+  readonly quantity: string
+  readonly totalCost: string
+}
+export function ProductScreen({
+  dto,
+  onCompare,
+  error,
+}: {
+  readonly dto: ProductScreenDto
+  readonly onCompare: (values: ProductFields) => void
+  readonly error?: string
+}) {
+  const [values, setValues] = useState<ProductFields>({
+      price: dto.price,
+      quantity: dto.quantity,
+      totalCost: dto.totalCost.amount,
+    }),
+    [tab, setTab] = useState('요금·한도')
+  if (dto.context.dataMode !== 'demo')
+    return (
+      <ScreenNotice title="고객 상품 자료 연결 필요">
+        실제 제공 단위·수요·가격 근거를 연결해 주세요.
+      </ScreenNotice>
+    )
+  const unit =
+    dto.unitCost.status === 'calculated' ? `${amount(dto.unitCost.value.amount)}원` : '미산정'
+  return (
+    <div className={styles.stack}>
+      <ScreenNotice title="초기 실증 투자와 별도의 상품 경제성 예시입니다">
+        고객 AI 상품 예시 · 별도 서비스 기간 · 합성 가정입니다. B 계약과 자동 결합하지 않습니다.
+      </ScreenNotice>
+      <ScreenPanel title="상품 제공 조건 (예시 입력)">
+        <div className={styles.threeColumns}>
+          <div className={styles.form}>
+            <label>
+              고객군
+              <input value="예시 고객군" readOnly />
+            </label>
+            <label>
+              제공 단위
+              <input value="유효 완료 1건" readOnly />
+            </label>
+            {[
+              ['price', '가상 가격 (원/건)'],
+              ['quantity', '예상 유효 완료 (건)'],
+              ['totalCost', '전체 서비스 비용 (원)'],
+            ].map(([key, label]) => (
+              <label key={key}>
+                {label}
+                <input
+                  inputMode="decimal"
+                  value={values[key as keyof ProductFields]}
+                  onChange={(event) => setValues({ ...values, [key!]: event.target.value })}
+                />
+              </label>
+            ))}
+            <label>
+              지원·환불 조건
+              <input value="미확인" readOnly />
+            </label>
+            <ScreenAction onClick={() => onCompare(values)}>제공 조건 비교</ScreenAction>
+            {error && (
+              <p className={styles.error} role="alert">
+                {error} 이전 미리보기를 유지합니다.
+              </p>
+            )}
+          </div>
+          <section aria-label="예상 비용 및 수익 (합성 예시)">
+            <h3>예상 비용 및 수익 (합성 예시)</h3>
+            <dl className={styles.definition}>
+              <div>
+                <dt>전체 서비스 비용</dt>
+                <dd>
+                  <strong>{amount(dto.totalCost.amount)}원</strong>
+                </dd>
+              </div>
+              <div>
+                <dt>결과당 비용</dt>
+                <dd>
+                  <strong>{unit}</strong>
+                </dd>
+              </div>
+              <div>
+                <dt>예상 수익</dt>
+                <dd>
+                  <strong>{amount(dto.revenue.amount)}원</strong>
+                </dd>
+              </div>
+              <div>
+                <dt>범위 내 차액</dt>
+                <dd>
+                  <strong>{amount(dto.difference.amount)}원</strong>
+                </dd>
+              </div>
+            </dl>
+          </section>
+          <ScreenNotice title="수요·가격 모두 합성 가정 · 실매출 없음" warning>
+            예상 수익과 범위 내 차액은 영업이익·실현 ROI가 아닙니다. 공개 경쟁 가격을 지불 의향으로
+            사용하지 않습니다.
+          </ScreenNotice>
+        </div>
+      </ScreenPanel>
+      <ScreenPanel title="요금 및 사용 한도 예시">
+        <ScreenTabs
+          labels={['요금·한도', '원가·지원', '품질 조건']}
+          current={tab}
+          onChange={setTab}
+        />
+        {tab === '요금·한도' ? (
+          <ScreenTable
+            label="고객 AI 상품의 합성 산술"
+            headings={['항목', '기준 값', '단위', '설명']}
+          >
+            <tr>
+              <th scope="row">가상 가격</th>
+              <td className={styles.number}>{amount(dto.price)}</td>
+              <td>원/건</td>
+              <td>시연에 입력한 가격 · 공식 가격 아님</td>
+            </tr>
+            <tr>
+              <th scope="row">예상 유효 완료</th>
+              <td className={styles.number}>{amount(dto.quantity)}</td>
+              <td>건</td>
+              <td>같은 서비스 기간의 합성 분모</td>
+            </tr>
+            <tr>
+              <th scope="row">전체 서비스 비용</th>
+              <td className={styles.number}>{amount(dto.totalCost.amount)}</td>
+              <td>원</td>
+              <td>합성 범위의 비용 원천</td>
+            </tr>
+            <tr>
+              <th scope="row">결과당 비용</th>
+              <td className={styles.number}>{unit}</td>
+              <td>원/건</td>
+              <td>분모 0이면 미산정</td>
+            </tr>
+            <tr>
+              <th scope="row">예상 수익</th>
+              <td className={styles.number}>{amount(dto.revenue.amount)}</td>
+              <td>원</td>
+              <td>가상 가격 × 예상 유효 완료</td>
+            </tr>
+            <tr className={styles.total}>
+              <th scope="row">범위 내 차액</th>
+              <td className={styles.number}>{amount(dto.difference.amount)}</td>
+              <td>원</td>
+              <td>예상 수익 − 전체 서비스 비용</td>
+            </tr>
+          </ScreenTable>
+        ) : tab === '원가·지원' ? (
+          <ScreenNotice title="지원·환불 조건 미확인">
+            추가 고객의 증분 부담과 환불·지원 범위를 확인해야 합니다. B의 원가나 계약을 이 상품의
+            근거로 연결하지 않습니다.
+          </ScreenNotice>
+        ) : (
+          <ScreenNotice title="상품 품질 조건 미확인">
+            청구 단위와 업무 성공 단위의 대응·완료·품질 조건을 확인해 주세요.
+          </ScreenNotice>
+        )}
+      </ScreenPanel>
+    </div>
+  )
+}

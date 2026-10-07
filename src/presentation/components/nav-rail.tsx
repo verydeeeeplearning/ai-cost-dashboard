@@ -148,6 +148,12 @@ export function NavRail({
           ))}
         </ul>
       )}
+      <div role="group" aria-label="전사 검토 시연" className={styles.management}>
+        <span className={styles.groupTitle}>전사 검토 시연</span>
+        <Link href="/enterprise/demo" className={styles.link}>
+          전사 투자·예산 시연
+        </Link>
+      </div>
       {management?.isSignedIn ? (
         <div role="group" aria-label="저장과 승인" className={styles.management}>
           <span className={styles.groupTitle}>저장과 승인</span>

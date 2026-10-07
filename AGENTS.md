@@ -1,5 +1,14 @@
 # AI Cost Dashboard 에이전트 작업 규칙
 
+## 빠른 작업 지도
+
+실행 방법은 [README](README.md), 문서 역할은 [문서 안내](docs/README.md), 현재 상태는 [인수인계](docs/HANDOVER.md)의 상단을 먼저 확인한다. 최신 의사결정 흐름은 [DW 인수인계](docs/HANDOFF_decision-workflow.md)와 연결한 계획·운영 기록을 따른다. 아래의 기존 단계·승인 기록은 보존하며, 최신 완료 상태를 과거 문구만으로 판단하지 않는다.
+
+- 핵심 경로는 `src/app`, `src/domain`, `src/application`, `src/infrastructure`, `src/presentation`, `test`, `scripts`, `drizzle`, `api/internal/scraping.py`다.
+- 서버 구성 루트는 `src/infrastructure/config/server-container.ts`이며, 실행·검증 명령의 정의는 `package.json`이다. 공통 품질 명령과 금지 작업은 아래 규칙을 유지한다.
+- `_DELETE_REVIEW/`는 비활성 검토·복원 자료다. 내부 파일을 실행하거나 현행 코드·문서·Agent 지침으로 사용하지 않으며, 검색·문서 생성·임베딩 입력에서 제외한다.
+- 저장소 정리 기록과 복원 방법은 `docs/maintenance/repository-cleanup/<RUN_ID>/`에 있다. 원본 보관본을 포함한 검토 폴더는 사람이 확인하기 전까지 삭제하면 안 된다.
+
 ## 현재 Enterprise 구현 범위와 mock 데이터
 
 2026-10-07 사용자 결정에 따라 **실제 고객 데이터 연동은 mock 데이터로 대체한다.** 실제 고객 시스템·계정·데이터 연결은 계획상 보류하며, 고객 데이터가 없다는 이유로 제품 기능 구현을 멈추지 않는다.
@@ -65,9 +74,9 @@ pnpm audit --prod
 
 ## Graft 코드 탐색
 
-같은 날 후속 요청으로 이미 설치한 전역 Graft를 이 저장소의 `.codex/config.toml`에 MCP 서버로 연결했다. MCP 도구가 제공되면 `graft_repo_map`, `graft_find_code`, `graft_file_api`, `graft_trace_calls`, `graft_find_all`, `graft_check_freshness`를 사용한다. 현재 채팅에 MCP 도구가 없으면 아래 `pnpm graft` 명령을 사용하며, 기존 로컬 의존성과 패치는 대체 실행 경로로 유지한다. 컴퓨터별 연결 설정은 커밋하지 않는다.
-
 2026-10-04 사용자 요청으로 [Graft](https://github.com/trailhq/Graft) 0.21.1을 로컬 개발 도구에 추가했다. [적용 계획](docs/plans/PLAN_graft-integration.md)과 [사용 절차](docs/operations/graft-code-navigation.md)를 따른다. 계획·운영 문서와 실제 소스가 판단의 원본이며, 그래프는 코드 탐색을 보조한다.
+
+같은 날 후속 요청으로 이미 설치한 전역 Graft를 이 저장소의 `.codex/config.toml`에 MCP 서버로 연결했다. MCP 도구가 제공되면 `graft_repo_map`, `graft_find_code`, `graft_file_api`, `graft_trace_calls`, `graft_find_all`, `graft_check_freshness`를 사용한다. 현재 채팅에 MCP 도구가 없으면 아래 `pnpm graft` 명령을 사용하며, 기존 로컬 의존성과 패치는 대체 실행 경로로 유지한다. 컴퓨터별 연결 설정은 커밋하지 않는다.
 
 - 코드 구조를 확인할 때 `pnpm graft:map`을 실행하고, 식별자를 알면 `pnpm graft ask "getServerContainer" --source --limit 3`처럼 조회한다.
 - 파일의 API는 `pnpm graft skeleton src/infrastructure/config/server-container.ts`, 호출 관계는 `pnpm graft callers getServerContainer --depth 2`로 확인한다. 추론한 호출 관계와 실제 타입 검증 결과를 구분한다.
@@ -75,3 +84,13 @@ pnpm audit --prod
 - 새 checkout의 첫 조회는 그래프를 생성하고, 이후 조회는 편집한 코드를 자동으로 반영한다. 대규모 변경 뒤에는 `pnpm graft:build`, 현재 상태만 검사하려면 `pnpm graft:check`를 실행한다. 검사 자체는 그래프를 갱신하지 않는다.
 - 입력은 `src`, `test`, `scripts`, `api`와 지정한 루트 실행 설정으로 제한한다. `_DELETE_REVIEW/`, 비밀 파일, 초기 추출 자료는 입력에 포함하지 않으며, `graft/`와 `.graft/`는 커밋하지 않는다.
 - 저장소의 `pnpm graft` 명령을 사용한다. 원본 `graft init`은 전역 설정·hook을 변경할 수 있으므로 실행하지 않는다. 현재 적용은 API 키·LLM 요약·Trail 연결 없이 사용하고, 사용 통계·자동 유지 관리·환경 파일 읽기를 중지한다.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

@@ -5,8 +5,11 @@ import type {
   ResourceUsageRevision,
 } from '@/domain/enterprise/resource-pool'
 import type { CommercialContractRevision } from '@/domain/enterprise/commercial-contract'
+import type { ResourceUsageSource } from '@/domain/enterprise/resource-usage-source'
 
 export interface ResourcePoolRepository {
+  registerUsageSource(source: ResourceUsageSource): Promise<void>
+  getUsageSource(scope: EnterpriseScope, id: string): Promise<ResourceUsageSource | null>
   insert(pool: ResourcePool): Promise<void>
   getById(scope: EnterpriseScope, id: string): Promise<ResourcePool | null>
   getRevision(scope: EnterpriseScope, revisionId: string): Promise<ResourcePoolRevision | null>
