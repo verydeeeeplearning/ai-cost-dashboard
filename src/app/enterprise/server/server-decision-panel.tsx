@@ -1,0 +1,194 @@
+'use client'
+import { useState } from 'react'
+import type {
+  DecisionCaseViewDto,
+  DecisionPreviewDto,
+} from '@/application/enterprise/dtos/decisions'
+import type {
+  DecisionEvaluationViewDto,
+  DecisionRecordDto,
+} from '@/application/enterprise/dtos/decision-commands'
+import { EnterpriseDecisionApiClient } from '@/infrastructure/api-client/enterprise-decision-api-client'
+import type { ServerWorkspaceBootstrap } from './server-workspace-types'
+import {
+  serverWorkspaceApi,
+  useServerCommand,
+  useServerInitialLoad,
+  serverRef,
+  rememberServerRef,
+} from './server-workspace-session'
+import {
+  ScreenAction,
+  ScreenNotice,
+  ScreenPanel,
+  ScreenTable,
+} from '@/presentation/enterprise/screen-primitives'
+import { ScreenDialog } from '@/presentation/enterprise/screen-dialog'
+import styles from '@/presentation/enterprise/screens.module.css'
+const api = new EnterpriseDecisionApiClient(serverWorkspaceApi)
+export function ServerDecisionPanel({
+  bootstrap: b,
+  review = false,
+}: {
+  bootstrap: ServerWorkspaceBootstrap
+  review?: boolean
+}) {
+  const scope = b.scenario.tca,
+    [view, setView] = useState<DecisionCaseViewDto | null>(null),
+    [preview, setPreview] = useState<DecisionPreviewDto | null>(null),
+    [evaluation, setEvaluation] = useState<DecisionEvaluationViewDto | null>(null),
+    [record, setRecord] = useState<DecisionRecordDto | null>(null),
+    [reason, setReason] = useState('합성 가정 검토 · 완전 비용·품질 근거 확인 필요'),
+    [confirm, setConfirm] = useState(false)
+  const command = useServerCommand(() => {
+    setView(null)
+    setPreview(null)
+    setEvaluation(null)
+    setRecord(null)
+  })
+  const load = async (signal: AbortSignal) => {
+    const v = await api.read(scope, b.decision.decisionCase.id, { signal })
+    signal.throwIfAborted()
+    setView(v)
+    const run = serverRef('decisionRun')
+    if (run) {
+      const e = await api.readEvaluation(scope, v.decisionCase.id, run, signal)
+      signal.throwIfAborted()
+      setEvaluation(e)
+    }
+    const r = serverRef('decisionRecord')
+    if (r) {
+      const saved = await api.readRecord(scope, v.decisionCase.id, r, signal)
+      signal.throwIfAborted()
+      setRecord(saved)
+    }
+  }
+  useServerInitialLoad(load, command.run)
+  return (
+    <ScreenPanel title={review ? '서버 고정 검토·선택' : '서버 대안 비교'}>
+      <ScreenNotice title="합성 후보 · 고정 서버 근거">
+        비용 경계와 품질은 미확인입니다. 현재 선택·보류 기록을 별도로 저장하고 승인으로 해석하지
+        않습니다.
+      </ScreenNotice>
+      {command.error && <p role="alert">{command.error}</p>}
+      {view && (
+        <>
+          <p>
+            안건 {view.revision.name} · 고정 개정 {view.revision.id}
+          </p>
+          <ScreenTable label="고정 서버 후보" headings={['후보', '비용 범위', '품질']}>
+            {view.alternatives.map((a) => (
+              <tr key={a.id}>
+                <th scope="row">{a.name}</th>
+                <td>{a.costCoverage}</td>
+                <td>{a.qualityRatio ?? '미확인'}</td>
+              </tr>
+            ))}
+          </ScreenTable>
+        </>
+      )}
+      <ScreenAction
+        unavailable={command.busy || !view}
+        onClick={() =>
+          void command.run(async (signal) => {
+            if (!view) return
+            const p = await api.preview(
+              scope,
+              view.decisionCase.id,
+              view.revision.id,
+              command.key('decision-preview', view.revision.id),
+              signal,
+            )
+            signal.throwIfAborted()
+            setPreview(p)
+          })
+        }
+      >
+        서버 대안 평가 미리보기
+      </ScreenAction>
+      <ScreenAction unavailable={command.busy || !preview} onClick={() => setConfirm(true)}>
+        서버 대안 평가 고정 저장
+      </ScreenAction>
+      {preview && <p>미리보기 지문 {preview.previewFingerprint}</p>}
+      {evaluation && (
+        <p data-testid="decision-fingerprint">
+          고정 평가 {evaluation.id} · 지문 {evaluation.document.fingerprint}
+        </p>
+      )}
+      <label className={styles.form}>
+        검토 기록 사유
+        <input value={reason} onChange={(e) => setReason(e.target.value)} />
+      </label>
+      <ScreenAction
+        unavailable={command.busy || !evaluation || !view || !reason.trim()}
+        onClick={() =>
+          void command.run(async (signal) => {
+            if (!evaluation || !view) return
+            const input = {
+              expectedCaseRevisionId: view.revision.id,
+              evaluationRunId: evaluation.id,
+              expectedCurrentDecisionRecordId: view.currentDecisionRecordId,
+              selectionType: 'defer' as const,
+              selectedAlternativeRevisionId: null,
+              reason,
+              conditions: ['완전 비용·품질 검증 후 재검토'],
+            }
+            const r = await api.record(
+              scope,
+              view.decisionCase.id,
+              input,
+              command.key('decision-record', input),
+              signal,
+            )
+            signal.throwIfAborted()
+            setRecord(r)
+            rememberServerRef('decisionRecord', r.id)
+            setView(await api.read(scope, view.decisionCase.id, { signal }))
+          })
+        }
+      >
+        고정 평가에 보류 기록 저장
+      </ScreenAction>
+      {record && (
+        <p data-testid="decision-record">
+          기록 {record.id} · {record.selectionType} · {record.reason}
+        </p>
+      )}
+      <ScreenAction unavailable={command.busy} onClick={() => void command.run(load)}>
+        현재 권한으로 검토 다시 조회
+      </ScreenAction>
+      <ScreenDialog
+        open={confirm}
+        title="대안 평가 고정 저장 확인"
+        onCancel={() => setConfirm(false)}
+      >
+        <ScreenAction onClick={() => setConfirm(false)}>평가 고정 취소</ScreenAction>
+        <ScreenAction
+          unavailable={command.busy}
+          onClick={() => {
+            setConfirm(false)
+            void command.run(async (signal) => {
+              if (!view || !preview) return
+              const input = {
+                expectedCaseRevisionId: view.revision.id,
+                previewFingerprint: preview.previewFingerprint,
+              }
+              const e = await api.freeze(
+                scope,
+                view.decisionCase.id,
+                input,
+                command.key('decision-freeze', input),
+                signal,
+              )
+              signal.throwIfAborted()
+              setEvaluation(e)
+              rememberServerRef('decisionRun', e.id)
+            })
+          }}
+        >
+          대안 평가 고정 저장 확인
+        </ScreenAction>
+      </ScreenDialog>
+    </ScreenPanel>
+  )
+}

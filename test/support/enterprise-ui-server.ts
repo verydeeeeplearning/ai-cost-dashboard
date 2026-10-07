@@ -1,3 +1,13 @@
+import { seedUiFinal } from './enterprise-ui-final-seed'
+import { createEnterpriseOperationsRoutes } from '@/infrastructure/http/routes/enterprise-operations-api'
+import { createEnterpriseServiceRoutes } from '@/infrastructure/http/routes/enterprise-services-api'
+import { createEnterpriseServiceOutcomeRoutes } from '@/infrastructure/http/routes/enterprise-service-outcomes-api'
+import { createWorkloadMappingRoutes } from '@/infrastructure/http/routes/enterprise-workload-mapping-api'
+import { createEnterpriseDecisionRoutes } from '@/infrastructure/http/routes/enterprise-decisions-api'
+import { DrizzleEnterpriseOperatingUnitOfWork } from '@/infrastructure/db/enterprise-operating-unit-of-work'
+import { DrizzleWorkloadMappingUnitOfWork } from '@/infrastructure/db/enterprise-workload-mapping-unit-of-work'
+import { recordOperatingAudit } from '@/application/enterprise/use-cases/enterprise-operations'
+import { recordWorkloadMappingAudit } from '@/application/enterprise/use-cases/workload-mappings'
 import { createServer } from 'node:http'
 import { randomUUID } from 'node:crypto'
 import { writeFile, mkdir } from 'node:fs/promises'
@@ -49,6 +59,8 @@ async function main() {
     unitOfWork,
     currentAccess,
     capabilities: enterpriseCapabilities({
+      operations: true,
+      workload_mappings: true,
       tca: true,
       services: true,
       decisions: true,
@@ -66,7 +78,32 @@ async function main() {
       hasher: fixture.dependencies.hasher,
     },
   }
+  const operatingUow = new DrizzleEnterpriseOperatingUnitOfWork(fixture.database.db, () =>
+      crossContext.now.toISOString(),
+    ),
+    mappingUow = new DrizzleWorkloadMappingUnitOfWork(fixture.database.db, () =>
+      crossContext.now.toISOString(),
+    )
+  const operatingRoutes = createEnterpriseOperationsRoutes({
+    ...deps,
+    unitOfWork: operatingUow,
+    idempotency: { ...deps.idempotency, unitOfWork: operatingUow },
+    audit: recordOperatingAudit,
+  })
+  const mappingRoutes = createWorkloadMappingRoutes({
+    ...deps,
+    unitOfWork: mappingUow,
+    idempotency: { ...deps.idempotency, unitOfWork: mappingUow },
+    audit: recordWorkloadMappingAudit,
+  })
   const routes = {
+    ...createEnterpriseServiceRoutes(deps),
+    ...createEnterpriseServiceOutcomeRoutes(deps),
+    ...createEnterpriseDecisionRoutes(deps),
+    ...operatingRoutes,
+    operatingList: operatingRoutes.list,
+    ...mappingRoutes,
+    mappingList: mappingRoutes.list,
     ...createEnterpriseTcaRoutes(deps),
     ...createEnterpriseInvestmentRoutes(deps),
     ...createEnterpriseInvestmentComparisonRoutes(deps),
@@ -104,7 +141,9 @@ async function main() {
     expectedRevisionId: null,
     expectedGeneration: 0,
   })
+  const finalSeed = await seedUiFinal(fixture, deps)
   const bootstrap: SyntheticServerBootstrap = {
+    ...finalSeed,
     scenario,
     serviceId: fixture.service.entityId,
     costLedgerRevisionId: cost.ledger.id,
@@ -116,10 +155,76 @@ async function main() {
     },
   }
   const entries: readonly [string, string, keyof typeof routes, string[]][] = [
+    ['POST', 'services', 'servicesCreate', []],
+    ['GET', 'services', 'servicesList', []],
+    ['GET', 'services/([^/]+)', 'serviceRead', ['serviceId']],
+    ['POST', 'services/([^/]+)/revisions', 'serviceRevise', ['serviceId']],
+    ['POST', 'services/([^/]+)/outcomes', 'serviceOutcomeSave', ['serviceId']],
+    ['GET', 'services/([^/]+)/outcomes/([^/]+)', 'serviceOutcomeRead', ['serviceId', 'revisionId']],
+    ['POST', 'operating-models/sensitivity', 'sensitivity', []],
+    ['POST', 'operating-models', 'modelCreate', []],
+    ['POST', 'operating-models/([^/]+)/revisions', 'modelRevise', ['recordId']],
+    ['GET', 'operating-models/([^/]+)', 'modelRead', ['recordId']],
+    ['POST', 'demand-policies', 'demandCreate', []],
+    ['POST', 'demand-policies/([^/]+)/revisions', 'demandRevise', ['recordId']],
+    ['GET', 'demand-policies/([^/]+)', 'demandRead', ['recordId']],
+    ['POST', 'redeployment-plans', 'redeploymentCreate', []],
+    ['GET', 'redeployment-plans/([^/]+)', 'redeploymentRead', ['recordId']],
+    ['POST', 'redeployment-plans/([^/]+)/events', 'eventAppend', ['recordId']],
+    ['GET', 'services/([^/]+)/operations', 'operatingList', ['serviceId']],
+    ['POST', 'project-workloads', 'register', []],
+    ['GET', 'project-workloads/([^/]+)', 'registration', ['projectWorkloadId']],
+    [
+      'GET',
+      'projects/([^/]+)/scenario-revisions/([^/]+)/workload-source',
+      'source',
+      ['projectId', 'scenarioRevisionId'],
+    ],
+    ['GET', 'project-workloads/([^/]+)/workload-bindings', 'mappingList', ['projectWorkloadId']],
+    ['POST', 'workload-bindings', 'createBinding', []],
+    ['POST', 'workload-bindings/([^/]+)/revisions', 'reviseBinding', ['recordId']],
+    ['GET', 'workload-bindings/([^/]+)', 'readBinding', ['recordId']],
+    ['POST', 'workload-split-policies', 'createSplitPolicy', []],
+    ['POST', 'workload-split-policies/([^/]+)/revisions', 'reviseSplitPolicy', ['recordId']],
+    ['GET', 'workload-split-policies/([^/]+)', 'readSplitPolicy', ['recordId']],
+    ['POST', 'decision-cases', 'casesCreate', []],
+    ['GET', 'decision-cases', 'casesList', []],
+    ['GET', 'decision-cases/([^/]+)', 'caseRead', ['caseId']],
+    ['POST', 'decision-cases/([^/]+)/revisions', 'caseRevise', ['caseId']],
+    ['POST', 'decision-cases/([^/]+)/evaluations/preview', 'decisionPreview', ['caseId']],
+    ['POST', 'decision-cases/([^/]+)/evaluations', 'decisionFreeze', ['caseId']],
+    [
+      'GET',
+      'decision-cases/([^/]+)/evaluations/([^/]+)',
+      'decisionEvaluationRead',
+      ['caseId', 'evaluationRunId'],
+    ],
+    ['POST', 'decision-cases/([^/]+)/decisions', 'decisionRecord', ['caseId']],
+    [
+      'GET',
+      'decision-cases/([^/]+)/decisions/([^/]+)',
+      'decisionRecordRead',
+      ['caseId', 'recordId'],
+    ],
+    ['POST', 'portfolios', 'portfolioCreate', []],
+    ['GET', 'portfolios/([^/]+)', 'portfolioRead', ['portfolioId']],
+    ['POST', 'portfolios/([^/]+)/revisions', 'portfolioRevise', ['portfolioId']],
+    ['POST', 'portfolios/([^/]+)/previews', 'portfolioPreview', ['portfolioId']],
+    ['POST', 'portfolios/([^/]+)/evaluations', 'portfolioFreeze', ['portfolioId']],
+    [
+      'GET',
+      'portfolios/([^/]+)/evaluations/([^/]+)',
+      'portfolioEvaluationRead',
+      ['portfolioId', 'evaluationRunId'],
+    ],
+    ['POST', 'portfolios/([^/]+)/decisions', 'portfolioDecide', ['portfolioId']],
     ['POST', 'tca-evaluations/preview', 'tcaPreview', []],
     ['POST', 'tca-evaluations', 'tcaFreeze', []],
     ['GET', 'tca-evaluations/([^/]+)', 'tcaRead', ['runId']],
     ['POST', 'tca-evaluations/([^/]+)/export', 'tcaExport', ['runId']],
+    ['POST', 'observations', 'observationRevise', []],
+    ['GET', 'observations/([^/]+)/([^/]+)', 'observationRead', ['recordKind', 'entityId']],
+    ['GET', 'commercial-plans/([^/]+)/preview', 'commercialPreview', ['revisionId']],
     ['POST', 'measurement-imports', 'measurementPreview', []],
     ['GET', 'measurement-imports/([^/]+)', 'measurementRead', ['importId']],
     ['POST', 'measurement-imports/([^/]+)/validate', 'measurementValidate', ['importId']],

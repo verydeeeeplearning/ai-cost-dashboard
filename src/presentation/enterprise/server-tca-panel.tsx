@@ -119,6 +119,12 @@ export function ServerTcaPanel({
           ) : (
             <>
               <p>
+                엔진 아티팩트{' '}
+                <span data-testid="engine-artifact-hash">
+                  {view.document.inputManifest?.engineArtifactHash ?? '과거 고정 결과 · 기록 없음'}
+                </span>
+              </p>
+              <p>
                 검토 {view.document.scenario.workloadSetId} · 총비용{' '}
                 {cost(view.document.result.total)}
               </p>

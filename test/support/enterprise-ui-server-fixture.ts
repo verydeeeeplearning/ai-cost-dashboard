@@ -65,8 +65,8 @@ export const crossContext = {
 
 /** 권리·참조·감사를 대체하지 않고, 번호 migration과 production UoW로 합성 자료를 저장한다. */
 export async function createUiServerFixture() {
-  await mkdir(resolve('.data/ui-server'), { recursive: true })
-  const dataDirectory = resolve('.data/ui-server', randomUUID())
+  await mkdir(resolve('.data/ui-server-final'), { recursive: true })
+  const dataDirectory = resolve('.data/ui-server-final', randomUUID())
   const client = new PGlite(dataDirectory)
   await client.waitReady
   const database: TestDatabase = { client, db: drizzle({ client }), close: () => client.close() }
