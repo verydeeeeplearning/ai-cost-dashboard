@@ -39,3 +39,15 @@ docs/design/tca-clustermax/
 
 # 병렬 작업 도구의 실행 상태는 제품 서식 검사 대상이 아니다.
 .omx/
+
+# 브라우저 runner/HTTP snapshot의 원본 바이트와 기록된 SHA256을 보존한다.
+docs/operations/enterprise-ai-economics/ui-integration/browser-results.json
+docs/operations/enterprise-ai-economics/ui-integration/evidence-manifest.json
+docs/operations/enterprise-ai-economics/ui-integration/final-stats.json
+docs/operations/enterprise-ai-economics/ui-integration/evidence/*.json
+docs/operations/enterprise-ai-economics/ui-worker/evidence/browser-results.json
+docs/operations/enterprise-ai-economics/ui-worker-followup/evidence/browser-results.json
+docs/operations/enterprise-ai-economics/ui-worker-server/evidence/*.json
+# generator가 정확한 바이트를 대사하는 고정 상수이며 check:static에서 검사한다.
+src/application/tca/engine-artifact.ts
+docs/operations/enterprise-ai-economics/full-regression/font-evidence/demo-browser-results.json

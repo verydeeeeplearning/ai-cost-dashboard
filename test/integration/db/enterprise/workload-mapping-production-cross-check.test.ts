@@ -101,7 +101,7 @@ describe('실제 0034·운영 UoW·엄격 복원 교차검증', () => {
     expect(applied.rows.map((r) => ({ hash: r.hash, createdAt: Number(r.created_at) }))).toEqual(
       expected.map((r) => ({ hash: r.hash, createdAt: r.when })),
     )
-    expect(expected.some((r) => r.tag === '0034_enterprise-workload-mapping')).toBe(true)
+    expect(expected.some((r) => r.tag === '0034_enterprise_workload_mapping')).toBe(true)
     const snapshot = JSON.parse(
       await readFile(`drizzle/meta/${expected.at(-1)!.tag.slice(0, 4)}_snapshot.json`, 'utf8'),
     ) as { tables: Record<string, { name: string; schema: string }> }

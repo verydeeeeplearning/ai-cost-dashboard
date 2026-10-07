@@ -1,6 +1,6 @@
 # 고정 공개 환율과 원통화 저장
 
-`0036_tca-fixed-fx`는 기존 이행을 수정하지 않고 고정 FX FK와 서버 환율 검사를 추가한다. reference_revisions의 선택한 불변 ID를 strict reader가 원문 구조·canonical SHA256·scope·논리 키·provider·공표 시각과 대사한다. 원장의 경계와 각 행은 같은 환율 ID, 원통화, 보고 통화와 rate를 가져야 한다. 환율 없는 외화 금액, 자기 해시만 맞춘 다른 rate, 다른 조직 reference, 고정 원문 hash 위조는 거부한다. SQL 직접 삽입도 같은 조건을 검사한다. 이전 E02 evidence/capture/권리/applicability guard는 유지한다.
+`0036_tca_fixed_fx`는 기존 이행을 수정하지 않고 고정 FX FK와 서버 환율 검사를 추가한다. reference_revisions의 선택한 불변 ID를 strict reader가 원문 구조·canonical SHA256·scope·논리 키·provider·공표 시각과 대사한다. 원장의 경계와 각 행은 같은 환율 ID, 원통화, 보고 통화와 rate를 가져야 한다. 환율 없는 외화 금액, 자기 해시만 맞춘 다른 rate, 다른 조직 reference, 고정 원문 hash 위조는 거부한다. SQL 직접 삽입도 같은 조건을 검사한다. 이전 E02 evidence/capture/권리/applicability guard는 유지한다.
 
 기본 organization_fx_policies와 최신 public 환율은 저장된 원장을 바꾸지 않는다. 합성 API 원금 10 USD와 고정 rate 1355.05의 저장/복원 값은 13550.5 KRW다. 이 시험의 기타 비용 분류는 'API 원통화 환산만 검증하는 합성 경계 범위 밖'으로 명시했으며 제품의 전체 TCA가 완성됐다는 증거로 사용하지 않는다. public FX payload는 기존 ECB 저장 형식의 fixture이며 외부 실시간 조회를 실행하지 않았다.
 

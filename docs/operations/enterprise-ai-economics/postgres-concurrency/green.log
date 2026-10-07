@@ -1,0 +1,9 @@
+RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |db| test/integration/db/enterprise/postgres-concurrency.test.ts > 실제 PostgreSQL 두 연결의 운영 저장 경쟁 > 같은 head의 두 개정은 하나만 commit하고 오래된 snapshot은40001, 새 transaction은CAS false다 199ms
+ ✓ |db| test/integration/db/enterprise/postgres-concurrency.test.ts > 실제 PostgreSQL 두 연결의 운영 저장 경쟁 > 서로 다른 계획이같은5200분을4000분씩예약하면경쟁저장은40001, 재시도는용량초과로취소된다 181ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  01:19:18
+   Duration  9.04s (tests 76%, transform 16%, import 9%)

@@ -1,6 +1,6 @@
 # 고정 안건 대상 공통 연결
 
-E03-2 leaf `872cfd1`을 `dfb33e5`로 반영하고 `0035_enterprise-decision-targets`에 두 외부 대상 junction, 유형별 복합 FK, 고정 부모 payload·기간·통화 대사, 누락 링크의 deferred guard와 불변 trigger를 등록했다. 스키마 snapshot은 137개 public table이다. 이전 이행 파일은 변경하지 않았다.
+E03-2 leaf `872cfd1`을 `dfb33e5`로 반영하고 `0035_enterprise_decision_targets`에 두 외부 대상 junction, 유형별 복합 FK, 고정 부모 payload·기간·통화 대사, 누락 링크의 deferred guard와 불변 trigger를 등록했다. 스키마 snapshot은 137개 public table이다. 이전 이행 파일은 변경하지 않았다.
 
 `createEnterpriseReadPorts`와 `createEnterpriseTransactionalPorts`는 같은 db/transaction의 `DrizzleDecisionTargetReader`를 `decisionTargets`로 제공한다. 포트의 optional 선언은 기존 service 전용 테스트 어댑터와의 호환성을 위한 것이며, production builder에는 항상 등록한다. 외부 대상의 사용자는 미연결 reader를 허용해서는 안 된다. reader는 현재 권한을 대신 판단하지 않는다.
 

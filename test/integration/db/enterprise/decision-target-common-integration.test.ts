@@ -107,7 +107,7 @@ describe('정식 0035와 공통 고정 대상 reader', () => {
     expect(applied.rows.map((r) => ({ hash: r.hash, when: Number(r.created_at) }))).toEqual(
       expectedMigrations().map((r) => ({ hash: r.hash, when: r.when })),
     )
-    expect(expectedMigrations().some((r) => r.tag === '0035_enterprise-decision-targets')).toBe(
+    expect(expectedMigrations().some((r) => r.tag === '0035_enterprise_decision_targets')).toBe(
       true,
     )
     const before = await database.client.query('select count(*)::int as count from audit_events')

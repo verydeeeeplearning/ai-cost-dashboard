@@ -433,7 +433,7 @@ describe('TCA 비용 원장의 고정 저장과 원자 head', () => {
       ]),
     ).rejects.toThrow()
   })
-  it('읽기 저장소는 쓰기를 거부하고 미지원 참조 UUID를 확정하지 않는다', async () => {
+  it('읽기 저장소는 쓰기를 거부하고 존재하지 않는 고정 환율 UUID를 확정하지 않는다', async () => {
     const value = input(),
       repo = new DrizzleCostLedgerRepository(database.db as unknown as PlatformDatabase)
     await expect(repo.insertLedger(value.identity)).rejects.toThrow()
@@ -442,6 +442,6 @@ describe('TCA 비용 원장의 고정 저장과 원자 head', () => {
       write((repo) =>
         repo.insertBoundaryRevision({ ...changed, payloadHash: computeTcaRevisionHash(changed) }),
       ),
-    ).rejects.toMatchObject({ code: 'UNSUPPORTED_SCHEMA_VERSION' })
+    ).rejects.toMatchObject({ code: 'NOT_FOUND' })
   })
 })

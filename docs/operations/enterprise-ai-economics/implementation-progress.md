@@ -201,3 +201,10 @@ E03-2 leaf 872cfd1(통합 dfb33e5)을 반영했다. 0035에 두 외부 대상 ta
 ## 2026-10-07 외부 target 현재권한 canary 수리
 
 baseline34f6020 실제HTTP에서 resource/contract/portfolio viewer조회200·editor생성201의 자료권한 누락을6RED로 확인했다. 고정 target/portfolio 그래프의 source별교집합을 모든 안건 명령·조회·성공replay·과거선택 읽기에 연결했다. 같은6canary+serviceAPI9+common저장2=17GREEN(15:54:24UTC21.08초); 권한회수403·복원후같은body/SQLJSONBtext/감사건수 보존, 새쓰기거부후0업무행을 검증했다. 전체타입/소유lint/arch1466·7325/artifact49 PASS. 국소증거는 decision-target-current-access/README.md 및 red.log, 전체제품/실고객완료로확대하지않는다.
+
+
+## 2026-10-07 실제 PostgreSQL 경쟁·전체 회귀 수리
+
+기존 로컬 PostgreSQL16.15 image의 자기 임시 컨테이너에 정식0000~0036을 적용해37개 journal hash/시각과137개 public table을 대사했다. production Operating UoW의 실제 두 연결에서 같은 head 경쟁과 동일5200분 원천의4000+4000분 예약 경쟁2시험이 PASS했다. 첫 transaction만 commit하고 오래된 snapshot은40001, 새 transaction은CAS false 또는용량초과로 거부했다. 실패 identity/revision/event/audit는0건이며 과거 고정 문서는 보존된다. 컨테이너는 --rm/localhost 전용이며 검증 후 자기 컨테이너만 종료했다. [native PostgreSQL 증거](postgres-concurrency/README.md)는 합성 demo 및 운영/고객 미검증 경계를 명시한다.
+
+전체 회귀는646파일6395시험 중3실패를 확인했다. 고정FX의 미존재ID oracle, 신규migration의 snake_case 이름, 기존 최소13px와 다른CSS11곳을 수리했다. SQL 바이트·hash·journal 시각은 유지하고 이름/tag만 교정했다. 정식0035 fixture의 DDL 재실행을 제거한29시험과 수리 영향6파일26시험이 PASS했다. 현재13px에서 실제Chromium18/18, 11화면×7해상도·200%/키보드·mock 저장/재방문/정정/충돌도PASS했다. [전체 회귀 RED와 scoped GREEN](full-regression/README.md)에 원문 및35개 raw 화면자료hash를 보존한다. 빌드/static/dbcheck137·타입/변경lint는PASS이며 전체lint는0오류/구형7경고다. raw 증거/generator 상수는 byte검사를 유지하며 자동서식에서만 좁게 제외했다. 전체coverage 회귀를 이어 실행한다. 통과 수를55기능/180수용 완료로 환산하지 않는다.

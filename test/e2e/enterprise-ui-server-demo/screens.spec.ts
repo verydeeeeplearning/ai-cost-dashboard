@@ -1,5 +1,6 @@
-// 기존 UI 소유 회귀를 전용3188에서 재실행합니다. 원본 시험은 수정하지 않습니다.
+// 기존 UI 회귀를 명시한 합성 서버 포트에서 실행한다.
 import { test, expect, chromium } from '@playwright/test'
+const uiOrigin = `http://127.0.0.1:${process.env.ENTERPRISE_UI_SERVER_PORT ?? '3188'}`
 const paths = [
   ['S01', '/enterprise/demo'],
   ['S02', '/enterprise/demo/services/support'],
@@ -216,7 +217,7 @@ test('11화면의 실제 브라우저 200% 확대·키보드·reduced motion', a
     await page.locator('select#zoomLevel').selectOption({ label: '200%' })
     await page.emulateMedia({ reducedMotion: 'reduce' })
     for (const [id, path] of paths) {
-      await page.goto(`http://127.0.0.1:3188${path}`)
+      await page.goto(`${uiOrigin}${path}`)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
       await expect.poll(() => page.evaluate(() => devicePixelRatio)).toBe(2)
       await expect
@@ -228,7 +229,7 @@ test('11화면의 실제 브라우저 200% 확대·키보드·reduced motion', a
           fullPage: true,
         })
     }
-    await page.goto('http://127.0.0.1:3188' + paths[9][1])
+    await page.goto(uiOrigin + paths[9][1])
     await page.keyboard.press('Tab')
     await page.keyboard.press('Enter')
     await expect(page.locator('main')).toBeVisible()

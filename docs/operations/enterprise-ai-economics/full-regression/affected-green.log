@@ -1,0 +1,66 @@
+RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |node| test/unit/infrastructure/db/migration-order.test.ts > 마이그레이션 파일 순서 > 파일 이름은 NNNN_snake_case.sql 형식이고, 번호가 0부터 1씩 증가한다 3ms
+ ✓ |node| test/unit/infrastructure/db/migration-order.test.ts > 마이그레이션 파일 순서 > journal의 항목 순서와 시각이 파일 번호 순으로 증가한다 2ms
+ ✓ |node| test/unit/presentation/styles/minimum-font-size.test.ts > 최소 글자 크기 > 스타일 파일의 글자 크기는 13px 이상이다 90ms
+ ✓ |node| test/unit/presentation/styles/minimum-font-size.test.ts > 최소 글자 크기 > 차트 설정의 글자 크기는 13px 이상이다 1256ms
+ ✓ |db| test/integration/db/tca-ledger-repository.test.ts > TCA 비용 원장의 고정 저장과 원자 head > 실제 서비스의 exact 개정만 경계로 채택한다 5372ms
+ ✓ |db| test/integration/db/tca-ledger-repository.test.ts > TCA 비용 원장의 고정 저장과 원자 head > 프로젝트 업무 FK와 비용행 연결을 실제 typed 행으로 보존한다 906ms
+ ✓ |db| test/integration/db/tca-ledger-repository.test.ts > TCA 비용 원장의 고정 저장과 원자 head > 저장소를 우회한 raw 분해도 원금 보존과 membership 누락을 검사한다 1308ms
+ ✓ |db| test/integration/db/tca-ledger-repository.test.ts > TCA 비용 원장의 고정 저장과 원자 head > 미확인 분해는 저장 뒤에도 역산 없이 부분합·합성 의존을 보존한다 1146ms
+ ✓ |db| test/integration/db/enterprise/workload-mapping-production-cross-check.test.ts > 실제 0034·운영 UoW·엄격 복원 교차검증 > 135개 public table과 실제 0034 적용 해시·복합 FK·읽기 포트를 확인한다 6214ms
+ ✓ |db| test/integration/db/tca-ledger-repository.test.ts > TCA 비용 원장의 고정 저장과 원자 head > 저장된 payload의 hash·엄격 형식 손상을 읽기에서 거부한다 1130ms
+ ✓ |db| test/integration/db/tca-ledger-repository.test.ts > TCA 비용 원장의 고정 저장과 원자 head > 모든 TCA 고정 개정·연결·identity의 TRUNCATE를 차단한다 811ms
+stderr | test/integration/db/enterprise/workload-mapping-production-cross-check.test.ts > 실제 0034·운영 UoW·엄격 복원 교차검증 > HTTP 저장 등록·정책·binding·감사를 135table 암호화 백업의 실제 strict reader로 복원한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ✓ |db| test/integration/db/tca-ledger-repository.test.ts > TCA 비용 원장의 고정 저장과 원자 head > 엄격한 Money·부분합·합성·행 순서를 보존하고 다른 조직·mode 읽기를 숨긴다 1052ms
+ ✓ |db| test/integration/db/tca-ledger-repository.test.ts > TCA 비용 원장의 고정 저장과 원자 head > head CAS 충돌은 새 개정과 membership을 하나도 저장하지 않는다 1220ms
+ ✓ |db| test/integration/db/tca-ledger-repository.test.ts > TCA 비용 원장의 고정 저장과 원자 head > 원문·economicEvent 중복과 분해 보존 실패는 transaction 전체를 되돌린다 1311ms
+ ✓ |db| test/integration/db/tca-ledger-repository.test.ts > TCA 비용 원장의 고정 저장과 원자 head > 가짜 hash·존재하지 않는 exact 행·다른 조직 FK를 채택하지 않는다 761ms
+ ✓ |db| test/integration/db/enterprise/workload-mapping-production-cross-check.test.ts > 실제 0034·운영 UoW·엄격 복원 교차검증 > HTTP 저장 등록·정책·binding·감사를 135table 암호화 백업의 실제 strict reader로 복원한다 6324ms
+ ✓ |db| test/integration/db/tca-ledger-repository.test.ts > TCA 비용 원장의 고정 저장과 원자 head > 과거 개정과 head generation을 SQL로 임의 수정하지 못한다 1251ms
+ ✓ |db| test/integration/db/tca-ledger-repository.test.ts > TCA 비용 원장의 고정 저장과 원자 head > 읽기 저장소는 쓰기를 거부하고 존재하지 않는 고정 환율 UUID를 확정하지 않는다 897ms
+stderr | test/integration/db/enterprise/workload-mapping-production-cross-check.test.ts > 실제 0034·운영 UoW·엄격 복원 교차검증 > 전체 행 해시가 맞아도 registration payload의 미등록 필드를 엄격 복원이 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+
+ ✓ |db| test/integration/db/enterprise/workload-mapping-production-cross-check.test.ts > 실제 0034·운영 UoW·엄격 복원 교차검증 > 전체 행 해시가 맞아도 registration payload의 미등록 필드를 엄격 복원이 거부한다 6711ms
+ ✓ |db| test/integration/db/tca-fixed-fx.test.ts > 고정 환율과 원장 원통화의 대사 > USD 원금과 고정 환율을 저장하고 최신 환율·기본 정책의 변경과 분리한다 5174ms
+ ✓ |db| test/integration/db/tca-fixed-fx.test.ts > 고정 환율과 원장 원통화의 대사 > 자기 해시가 맞더라도 서버 환율과 다른 환산 금액을 쓰지 못한다 803ms
+stderr | test/integration/db/enterprise/workload-mapping-production-cross-check.test.ts > 실제 0034·운영 UoW·엄격 복원 교차검증 > 전체 행 해시가 맞아도 policy payload의 미등록 필드를 엄격 복원이 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ✓ |db| test/integration/db/tca-fixed-fx.test.ts > 고정 환율과 원장 원통화의 대사 > 범위가 다른 조직 환율과 위조된 고정 원문 해시를 경계에 채택하지 못한다 779ms
+ ✓ |db| test/integration/db/tca-fixed-fx.test.ts > 고정 환율과 원장 원통화의 대사 > 저장소를 우회한 raw SQL도 환율의 원문과 원통화를 대사한다 790ms
+ ✓ |db| test/integration/db/enterprise/workload-mapping-production-cross-check.test.ts > 실제 0034·운영 UoW·엄격 복원 교차검증 > 전체 행 해시가 맞아도 policy payload의 미등록 필드를 엄격 복원이 거부한다 6087ms
+ ✓ |db| test/integration/db/enterprise/decision-target-common-integration.test.ts > 정식 0035와 공통 고정 대상 reader > 정식 이행 해시와 같은 tx의 외부 링크를 읽고 scope를 격리한다 4214ms
+stderr | test/integration/db/enterprise/decision-target-common-integration.test.ts > 정식 0035와 공통 고정 대상 reader > 암호화 복원도 정식 typed 링크와 strict case reader를 대사한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ✓ |db| test/integration/db/enterprise/decision-target-common-integration.test.ts > 정식 0035와 공통 고정 대상 reader > 암호화 복원도 정식 typed 링크와 strict case reader를 대사한다 4134ms
+
+ Test Files  6 passed (6)
+      Tests  26 passed (26)
+   Start at  01:25:37
+   Duration  40.10s (tests 85%, transform 8%, import 7%)

@@ -1,5 +1,6 @@
-// 기존 UI 소유 회귀를 전용3188에서 재실행합니다. 원본 시험은 수정하지 않습니다.
+// 기존 UI 회귀를 명시한 합성 서버 포트에서 실행한다.
 import { test, expect, chromium } from '@playwright/test'
+const uiOrigin = `http://127.0.0.1:${process.env.ENTERPRISE_UI_SERVER_PORT ?? '3188'}`
 const contract = '/enterprise/demo/commercial-contracts/contract-b',
   operations = '/enterprise/demo/services/support/operations',
   economics = '/enterprise/demo/decision-cases/assist/economics'
@@ -229,20 +230,20 @@ test('후속 패널의 실제 Chrome 200%·Tab/ShiftTab·모바일 폭·초점 �
   await page.goto('chrome://settings/appearance')
   await page.locator('select#zoomLevel').selectOption({ label: '200%' })
   for (const route of [contract, operations, economics]) {
-    await page.goto(`http://127.0.0.1:3188${route}`)
+    await page.goto(`${uiOrigin}${route}`)
     await expect.poll(() => page.evaluate(() => devicePixelRatio)).toBe(2)
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
       .toBe(true)
   }
-  await page.goto(`http://127.0.0.1:3188${operations}`)
+  await page.goto(`${uiOrigin}${operations}`)
   for (const tab of ['수요 정책', '재투입 계획']) {
     await page.getByRole('button', { name: tab, exact: true }).click()
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1))
       .toBe(true)
   }
-  await page.goto(`http://127.0.0.1:3188${economics}`)
+  await page.goto(`${uiOrigin}${economics}`)
   const panel = page.getByRole('region', { name: 'TC 비용·공급·기술·Goodput 상세' })
   await panel.getByRole('button', { name: '공개 기술 운영점', exact: true }).click()
   await expect(panel.getByRole('table', { name: '공개 기술 측정점' })).toBeVisible()

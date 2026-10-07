@@ -1,5 +1,4 @@
 import { randomUUID } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
 import type { DecisionTarget } from '@/domain/enterprise/decision-case'
 import type { ResourcePoolRevision } from '@/domain/enterprise/resource-pool'
 import type { CommercialContractRevision } from '@/domain/enterprise/commercial-contract'
@@ -19,12 +18,13 @@ import { createInvestmentFixture } from './enterprise-investments'
 export async function createDecisionTargetsFixture() {
   const fixture = await createInvestmentFixture('KRW', 'demo')
   const { scope, period, time, database } = fixture
-  await database.client.exec(
-    await readFile(
-      'docs/operations/enterprise-ai-economics/decision-targets/decision-targets.sql',
-      'utf8',
-    ),
+  const ready = await database.client.query<{ ready: boolean }>(
+    "select to_regclass('public.enterprise_decision_case_external_targets') is not null and to_regclass('public.enterprise_decision_component_external_targets') is not null as ready",
   )
+  if (ready.rows[0]?.ready !== true) {
+    await database.close()
+    throw new Error('정식0035 고정 안건 대상 migration이 필요합니다.')
+  }
   const metadata = () => ({
     ...scope,
     id: randomUUID(),
