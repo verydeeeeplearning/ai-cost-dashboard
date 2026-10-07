@@ -10,6 +10,12 @@ export interface EnterprisePublicReference {
   readonly sourceKind: EnterpriseSourceKind
   readonly sourceLocation: string
   readonly asOf: string
+  readonly timestamps: {
+    readonly retrievedAt: string | null
+    readonly measuredAt: string | null
+    readonly effectiveAt: string | null
+    readonly publishedAt: string | null
+  }
   readonly normalizedHash: string
   readonly parserVersion: string
   readonly rawBytesHash: null

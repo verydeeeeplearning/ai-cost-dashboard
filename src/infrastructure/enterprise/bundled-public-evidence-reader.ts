@@ -34,6 +34,12 @@ export class BundledEnterprisePublicEvidenceReader implements EnterprisePublicEv
         sourceKind: entry.source === 'public_list' ? 'official_price' : 'editorial_assessment',
         sourceLocation: entry.sourceRef,
         asOf: entry.asOf,
+        timestamps: {
+          retrievedAt: entry.asOf,
+          measuredAt: null,
+          effectiveAt: null,
+          publishedAt: null,
+        },
         normalizedHash: hash(raw),
         parserVersion: 'gpu-price-catalog/1',
         missingScope:
@@ -65,6 +71,12 @@ export class BundledEnterprisePublicEvidenceReader implements EnterprisePublicEv
         sourceKind: 'public_benchmark',
         sourceLocation: curve.runUrl ?? doc.source.apiBaseUrl,
         asOf: doc.source.retrievedAt,
+        timestamps: {
+          retrievedAt: doc.source.retrievedAt,
+          measuredAt: curve.date,
+          effectiveAt: null,
+          publishedAt: null,
+        },
         normalizedHash: hash(raw),
         parserVersion: 'benchmark-snapshot/1',
         missingScope:
@@ -96,6 +108,12 @@ export class BundledEnterprisePublicEvidenceReader implements EnterprisePublicEv
         sourceKind: 'public_statistics',
         sourceLocation: rate.sourceRef,
         asOf: rate.asOf,
+        timestamps: {
+          retrievedAt: null,
+          measuredAt: null,
+          effectiveAt: rate.asOf,
+          publishedAt: null,
+        },
         normalizedHash: hash(raw),
         parserVersion: 'reference-release/2',
         missingScope:

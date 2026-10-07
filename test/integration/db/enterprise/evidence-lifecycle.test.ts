@@ -19,13 +19,8 @@ describe('격리 DB의 근거 명령과 고정 조회', () => {
       currentAccess: f.currentAccess,
       clock: f.deps.clock,
     })
-  it('정정은 과거 고정 binding과 500만 원 예시 결과를 보존하고 이전 근거 신규 채택을 막는다', async () => {
+  it('정정은 DB의 과거 고정 binding을 보존하고 이전 근거 신규 채택을 막는다', async () => {
     const before = await reader().execute(f.actor, f.scope, f.query)
-    const storedResult = {
-      amount: '5000000',
-      evidenceRevisionId: f.evidence.id,
-      payloadHash: before.fixed.evidence.payloadHash,
-    }
     const result = await new ReviseEnterpriseEvidence(f.deps).execute(f.actor, f.context, {
       sourceId: f.source.entityId,
       expected: { revisionId: f.source.id, generation: 1 },
@@ -41,11 +36,6 @@ describe('격리 DB의 근거 명령과 고정 조회', () => {
       state: 'superseded',
       replacementRevisionId: result.source.id,
       newAdoptionAllowed: false,
-    })
-    expect(storedResult).toEqual({
-      amount: '5000000',
-      evidenceRevisionId: f.evidence.id,
-      payloadHash: before.fixed.evidence.payloadHash,
     })
     expect(
       await f.readUow.readSnapshot((tx) =>

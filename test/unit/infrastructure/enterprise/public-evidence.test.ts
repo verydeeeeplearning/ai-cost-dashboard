@@ -14,6 +14,12 @@ describe('실제 배포한 공개 고정자료 연결', () => {
       syntheticDependency: false,
       rawBytesHash: null,
       asOf: '2026-09-29',
+      timestamps: {
+        retrievedAt: '2026-09-29',
+        measuredAt: null,
+        effectiveAt: null,
+        publishedAt: null,
+      },
       conditions: { currency: 'USD', unit: 'gpu_hour', region: 'us-east-1', gpusPerUnit: '8' },
       values: { hourlyPerGpu: '6.88' },
     })
@@ -31,6 +37,12 @@ describe('실제 배포한 공개 고정자료 연결', () => {
     expect(result).toMatchObject({
       sourceKind: 'public_benchmark',
       coverage: 'partial',
+      timestamps: {
+        retrievedAt: benchmark.source.retrievedAt,
+        measuredAt: curve.date,
+        effectiveAt: null,
+        publishedAt: null,
+      },
       conditions: { model: curve.model, inputTokens: curve.isl, outputTokens: curve.osl },
       values: { points: curve.points },
     })
@@ -42,6 +54,12 @@ describe('실제 배포한 공개 고정자료 연결', () => {
       }),
     ).toMatchObject({
       asOf: '2026-09-25',
+      timestamps: {
+        retrievedAt: null,
+        measuredAt: null,
+        effectiveAt: '2026-09-25',
+        publishedAt: null,
+      },
       conditions: { baseCurrency: 'USD', quoteCurrency: 'KRW' },
       values: { rate: '1355.05' },
     })
