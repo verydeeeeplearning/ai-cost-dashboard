@@ -146,3 +146,8 @@ CSV는 expectedFingerprint와 full/restricted 선택을 필수로 받습니다. 
 ### 2026-10-07 Economic1 멱등 현재 권리 수리
 
 관측 교차 leaf `550dbc8`을 `b1333cd`로 통합했습니다. 실제17시험 중 성공응답 replay에서 process 회수를 우회하던1개RED를 보존하고 평가 생성과 replay의 입력 접근 검사를 공유하도록 수리했습니다. 동일 tx의 현재역할·자료접근·측정/원장/편익 근거 처리 권리를 재검사하고 저장 결과·성공 멱등 응답은 변경하지 않습니다. 기존17교차+4Economic DB시험21개와 typecheck/변경lint가 통과했습니다. 권리회수403·저장 JSON text 불변·과거 GET·권리복원 성공 replay를 강화했습니다. 상세 범위는 [수리 보고서](observations-cross/economic-replay-repair.md)에 있으며 독립 worker 후속 GREEN과 전체제품 기준은 별도입니다.
+
+
+### 2026-10-07 운영 최종 leaf와 서버 조립
+
+운영 최종 `7cd733d`를 `f2d561a`로 반영하고11개 Next경로/별도UoW/composition/현재권리/동일tx감사를 연결했습니다. 감사payload매핑은 application한구현을재사용하고실패는공통wrapper500으로rollback합니다. 통합0033가적용된실제PGlite에서HTTP/공통UoW/백업/strictrepo/domain4파일27시험과typecheck/변경lint/arch1423modules7072deps가통과했습니다. 자료는합성demo이며actualexecutionReader는null입니다. [통합보고서](operations/operations-integration.md)는worker시간표기의UTC오류와KST환산경계를기록합니다. 운영표23범위행(PASS17/UNRUN6)에서180공식ID에해당하는7개의국소PASS만병합했습니다. 보조OPS ID는공식기준수를늘리지않고중복기준의전체UNRUN도보존했습니다. 제품판정은전부UNRUN이며실제S05/전체TCA·채택/PG독립session은후속입니다.

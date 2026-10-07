@@ -1,4 +1,8 @@
 import 'server-only'
+import type { OperatingUnitOfWork } from '@/application/enterprise/ports/operating-unit-of-work'
+import { DrizzleEnterpriseOperatingUnitOfWork } from '@/infrastructure/db/enterprise-operating-unit-of-work'
+import { recordEnterpriseOperatingAudit } from '@/infrastructure/enterprise/operating-audit-recorder'
+import { createEnterpriseOperationsRoutes } from './enterprise-operations-api'
 import type { EnterpriseUnitOfWork } from '@/application/enterprise/ports/enterprise-unit-of-work'
 import type {
   IdentityTransactionalPorts,
@@ -171,5 +175,33 @@ export function enterpriseDecisionRoute(
   return (request, context) => {
     decisionRoutes ??= createEnterpriseDecisionRoutes(enterpriseDependencies())
     return decisionRoutes[id](request, context)
+  }
+}
+
+export function enterpriseOperatingDependencies() {
+  const common = enterpriseDependencies()
+  const database = getDatabase(getServerContainer().config)
+  const unavailable = async (): Promise<never> => {
+    throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+  }
+  const unitOfWork: OperatingUnitOfWork = database.ok
+    ? new DrizzleEnterpriseOperatingUnitOfWork(database.db)
+    : { run: unavailable, readSnapshot: unavailable, writeSnapshot: unavailable }
+  return {
+    ...common,
+    unitOfWork,
+    audit: recordEnterpriseOperatingAudit,
+    idempotency: database.ok
+      ? { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher: common.hasher }
+      : undefined,
+  }
+}
+let operatingRoutes: ReturnType<typeof createEnterpriseOperationsRoutes> | null = null
+export function enterpriseOperatingRoute(
+  id: keyof ReturnType<typeof createEnterpriseOperationsRoutes>,
+): RouteHandler {
+  return (request, context) => {
+    operatingRoutes ??= createEnterpriseOperationsRoutes(enterpriseOperatingDependencies())
+    return operatingRoutes[id](request, context)
   }
 }
