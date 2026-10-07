@@ -551,3 +551,65 @@
     break-inside: avoid;
   }
 }
+
+.hash {
+  overflow-wrap: anywhere;
+}
+.table td,
+.table th {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 700px) {
+  .button,
+  .primary {
+    min-height: 44px;
+  }
+}
+
+.dialog {
+  max-width: min(560px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 24px;
+  border: 1px solid var(--enterprise-line);
+  border-radius: 8px;
+  color: var(--enterprise-ink);
+  background: var(--enterprise-white);
+}
+.dialog::backdrop {
+  background: rgb(14 31 62 / 45%);
+}
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+@media print {
+  :global(body):has(.printPreviewRoot) {
+    background: white;
+  }
+  :global(body):has(.printPreviewRoot)
+    :global(div):has(> :global(nav[aria-label='전사 의사결정 메뉴'])) {
+    display: block;
+    min-height: 0;
+    background: white;
+  }
+  :global(body):has(.printPreviewRoot) :global(header),
+  :global(body):has(.printPreviewRoot) :global(nav),
+  :global(body):has(.printPreviewRoot) :global(a[href='#main-content']),
+  :global(body):has(.printPreviewRoot) :global(main) > :not(.printPreviewRoot),
+  .printPreviewRoot > :not(.reportRoot) {
+    display: none !important;
+  }
+  :global(body):has(.printPreviewRoot) :global(main) {
+    padding: 0;
+  }
+  .reportRoot {
+    border: none;
+    padding: 0;
+    background: white;
+  }
+  .reportRoot .definition > div {
+    grid-template-columns: 145px minmax(0, 1fr);
+  }
+}

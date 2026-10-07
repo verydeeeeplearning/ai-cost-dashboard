@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { FrozenReviewReport } from './frozen-review-report'
 import type { PortfolioScreenDto } from '@/application/enterprise/dtos/portfolio-screen'
 import type {
   DemoReviewDocument,
@@ -41,7 +42,7 @@ export function ReviewScreen({
   const name = fixed.codes.join(' + ')
   const records = selections.filter((record) => record.reviewId === review?.id)
   return (
-    <div className={styles.stack}>
+    <div className={`${styles.stack} ${printPreview ? styles.printPreviewRoot : ''}`}>
       <div className={styles.reviewSteps}>
         <span>1 초안 작성 · 대안 선택 및 검토</span>
         <strong>
@@ -209,34 +210,12 @@ export function ReviewScreen({
         </div>
       </div>
       {printPreview && (
-        <ScreenPanel title="AI 투자 검토서">
-          <p>
-            합성 시연 데이터 · 고정 검토 예시 · 2026년 4분기 · {fixed.codes.join('+')} · 초기 현금
-            기준 · KRW
-          </p>
-          <dl className={styles.definition}>
-            <div>
-              <dt>추가 현금 계획</dt>
-              <dd>{amount(fixed.cash.amount)}원</dd>
-            </div>
-            <div>
-              <dt>엔지니어 시간</dt>
-              <dd>{fixed.humanHours}시간</dd>
-            </div>
-            <div>
-              <dt>승인 범위</dt>
-              <dd>투자 한도 승인 전 · 프로젝트 예산 미연결</dd>
-            </div>
-            <div>
-              <dt>이유</dt>
-              <dd>{reason || '선택 이유 미기록'}</dd>
-            </div>
-          </dl>
-          <ScreenNotice title="전체 TCA·실현 성과가 아닙니다">
-            서명·승인·지급 완료를 나타내지 않습니다. 서버 보고서 저장과 내보내기는 연결되지
-            않았습니다.
-          </ScreenNotice>
-        </ScreenPanel>
+        <FrozenReviewReport
+          dto={dto}
+          review={review}
+          selections={records}
+          onPrint={() => window.print()}
+        />
       )}
     </div>
   )

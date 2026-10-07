@@ -1,6 +1,14 @@
 'use client'
 
 import { useState } from 'react'
+import { createDemoInvestmentPanels } from '@/application/enterprise/demo-investment-panels'
+import { ProductRevenuePanel } from '@/presentation/enterprise/product-revenue-panel'
+import { InvestmentExamples } from '@/presentation/enterprise/investment-examples'
+import { useDemoWorkspace } from './demo-workspace-state'
+import {
+  previewDemoActuals,
+  DEMO_ACTUALS_FIXTURE,
+} from '@/application/enterprise/demo-observations'
 import {
   createDemoOverview,
   createDemoService,
@@ -119,6 +127,7 @@ export function DemoResourceClient() {
       action={{ label: '투자 조합', href: paths.portfolio }}
     >
       <ResourceScreen dto={dto} />
+      <InvestmentExamples dto={createDemoInvestmentPanels()} resource />
     </EnterpriseShell>
   )
 }
@@ -140,6 +149,7 @@ export function DemoContractClient() {
       action={{ label: '비용 명세', href: paths.economics }}
     >
       <ContractScreen dto={dto} />
+      <InvestmentExamples dto={createDemoInvestmentPanels()} />
     </EnterpriseShell>
   )
 }
@@ -147,6 +157,7 @@ export function DemoReviewClient({ reviewId }: { readonly reviewId?: string }) {
   return <DemoSavedReviewClient reviewId={reviewId} />
 }
 export function DemoActualsClient() {
+  const store = useDemoWorkspace('B-CASH')
   const [dto] = useState(() => ({
     ...createDemoCashPlan(),
     context: demoScreenContext(
@@ -160,14 +171,20 @@ export function DemoActualsClient() {
       dto={dto.context}
       activeArea="evidence"
       tabs={[]}
-      statusLabel="실행 전 · 자료 미입수"
+      statusLabel="합성 시연 · 고객 연결 보류"
       action={{ label: '관련 안건 보기', href: paths.decision }}
     >
-      <ActualsScreen dto={dto} />
+      <ActualsScreen
+        dto={dto}
+        store={store}
+        onPreview={previewDemoActuals}
+        onLoadFixture={(kind) => DEMO_ACTUALS_FIXTURE[kind]}
+      />
     </EnterpriseShell>
   )
 }
 export function DemoProductClient() {
+  const store = useDemoWorkspace('P-PRODUCT')
   const [dto, setDto] = useState(createDemoProduct),
     [error, setError] = useState('')
   return (
@@ -179,6 +196,7 @@ export function DemoProductClient() {
     >
       <ProductScreen
         dto={dto}
+        store={store}
         error={error}
         onCompare={(values) => {
           try {
@@ -188,6 +206,11 @@ export function DemoProductClient() {
             setError('가격·완료 수·서비스 비용을 0 이상의 숫자로 입력해 주세요.')
           }
         }}
+      />
+      <ProductRevenuePanel
+        store={store}
+        onPreview={(text) => previewDemoActuals('revenue', text)}
+        fixture={DEMO_ACTUALS_FIXTURE.revenue}
       />
     </EnterpriseShell>
   )

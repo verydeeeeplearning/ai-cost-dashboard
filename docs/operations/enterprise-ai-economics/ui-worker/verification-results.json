@@ -1,0 +1,42 @@
+{
+  "runId": "UI-WIN-20261007-r1",
+  "checks": {
+    "owning": {
+      "status": "pass",
+      "files": 13,
+      "tests": 74,
+      "exitCode": 0
+    },
+    "browser": {
+      "status": "pass",
+      "tests": 13,
+      "exitCode": 0,
+      "renderChecks": 88,
+      "actualZoom": "Chrome setting 200%, devicePixelRatio=2"
+    },
+    "eslint": {
+      "status": "pass",
+      "scope": "25 owned code/test files",
+      "exitCode": 0
+    },
+    "prettier": {
+      "status": "pass",
+      "scope": "owned changed code files",
+      "exitCode": 0
+    },
+    "typecheck": {
+      "status": "pass",
+      "exitCode": 0
+    },
+    "lint:arch": {
+      "status": "pass",
+      "exitCode": 0,
+      "modules": 1242,
+      "dependencies": 6207
+    },
+    "fullServerCustomerAcceptance": {
+      "status": "unrun",
+      "reason": "UI-local synthetic scope; see README dependencies"
+    }
+  }
+}

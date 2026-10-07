@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { EnterpriseState } from './enterprise-state'
 import type { OverviewScreenDto } from '@/application/enterprise/dtos/demo-screens'
 import {
   ScreenPanel,
@@ -39,23 +40,17 @@ export function OverviewScreen({
   }
   if (dto.state !== 'ready')
     return (
-      <ScreenPanel
-        title={
+      <EnterpriseState
+        code={
           dto.state === 'loading'
-            ? '검토 항목을 불러오는 중입니다'
+            ? 'K02'
             : dto.state === 'forbidden'
-              ? '조회 권한이 필요합니다'
+              ? 'K04'
               : dto.state === 'error'
-                ? '검토 항목을 불러오지 못했습니다'
-                : '검토할 투자 묶음이 없습니다'
+                ? 'K09'
+                : 'K01'
         }
-      >
-        <p>
-          {dto.state === 'forbidden'
-            ? '허용된 대상과 권한을 담당자에게 확인해 주세요.'
-            : '기간·한도·후보를 준비하거나 합성 예시를 명시적으로 선택해 주세요.'}
-        </p>
-      </ScreenPanel>
+      />
     )
   const items = dto.items.filter(
     (item) =>

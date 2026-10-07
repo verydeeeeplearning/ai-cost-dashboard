@@ -93,19 +93,25 @@ export function DemoSavedReviewClient({ reviewId }: { readonly reviewId?: string
           주세요.
         </ScreenNotice>
       )}
-      <ReviewScreen
-        key={review?.id ?? 'example'}
-        dto={dto}
-        review={review}
-        selections={store.state?.selections ?? []}
-        requireStoredReview={store.storageConnected}
-        saving={store.saving}
-        onRecord={
-          review && store.storageConnected
-            ? (reason, conditions) => void store.saveSelection(review, reason, conditions)
-            : undefined
-        }
-      />
+      {store.loading ? (
+        <ScreenNotice title="시연 고정 기록 조회 중">
+          조회가 완료되면 선택 이유를 입력할 수 있습니다.
+        </ScreenNotice>
+      ) : (
+        <ReviewScreen
+          key={review?.id ?? 'example'}
+          dto={dto}
+          review={review}
+          selections={store.state?.selections ?? []}
+          requireStoredReview={store.storageConnected}
+          saving={store.saving}
+          onRecord={
+            review && store.storageConnected
+              ? (reason, conditions) => void store.saveSelection(review, reason, conditions)
+              : undefined
+          }
+        />
+      )}
     </EnterpriseShell>
   )
 }

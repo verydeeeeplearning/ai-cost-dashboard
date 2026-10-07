@@ -1,6 +1,11 @@
 'use client'
 
 import { useState } from 'react'
+import type {
+  DemoProductConditions,
+  DemoWorkspaceFeedback,
+} from '@/application/enterprise/dtos/demo-workspace'
+import { WorkspaceFeedback } from './workspace-feedback'
 import type { ProductScreenDto } from '@/application/enterprise/dtos/demo-screens'
 import {
   ScreenPanel,
@@ -21,27 +26,38 @@ export function ProductScreen({
   dto,
   onCompare,
   error,
+  store,
 }: {
   readonly dto: ProductScreenDto
   readonly onCompare: (values: ProductFields) => void
   readonly error?: string
+  readonly store?: DemoWorkspaceFeedback
 }) {
   const [values, setValues] = useState<ProductFields>({
       price: dto.price,
       quantity: dto.quantity,
       totalCost: dto.totalCost.amount,
     }),
-    [tab, setTab] = useState('요금·한도')
+    [tab, setTab] = useState('요금·한도'),
+    [conditions, setConditions] = useState({
+      included: '0',
+      limit: '30000',
+      support: '미확인',
+      refund: '미확인',
+      quality: '미확인',
+    })
   if (dto.context.dataMode !== 'demo')
     return (
       <ScreenNotice title="고객 상품 자료 연결 필요">
         실제 제공 단위·수요·가격 근거를 연결해 주세요.
       </ScreenNotice>
     )
+  const saved = store?.state?.documents.filter((item) => item.command.kind === 'product').at(-1)
   const unit =
     dto.unitCost.status === 'calculated' ? `${amount(dto.unitCost.value.amount)}원` : '미산정'
   return (
     <div className={styles.stack}>
+      {store && <WorkspaceFeedback store={store} />}
       <ScreenNotice title="초기 실증 투자와 별도의 상품 경제성 예시입니다">
         고객 AI 상품 예시 · 별도 서비스 기간 · 합성 가정입니다. B 계약과 자동 결합하지 않습니다.
       </ScreenNotice>
@@ -70,10 +86,61 @@ export function ProductScreen({
                 />
               </label>
             ))}
-            <label>
-              지원·환불 조건
-              <input value="미확인" readOnly />
-            </label>
+            {(
+              [
+                ['included', '포함량 (건)'],
+                ['limit', '사용 한도 (건)'],
+                ['support', '지원 조건'],
+                ['refund', '환불 조건'],
+                ['quality', '품질 조건'],
+              ] as const
+            ).map(([key, label]) => (
+              <label key={key}>
+                {label}
+                <input
+                  value={conditions[key]}
+                  maxLength={1000}
+                  onChange={(event) => setConditions({ ...conditions, [key]: event.target.value })}
+                />
+              </label>
+            ))}
+            <ScreenAction
+              unavailable={!store?.state || store.loading || store.saving}
+              onClick={() =>
+                void store?.save({
+                  kind: 'product',
+                  data: { ...values, ...conditions } as DemoProductConditions,
+                })
+              }
+            >
+              시연 상품 조건 저장
+            </ScreenAction>
+            {saved?.command.kind === 'product' && (
+              <>
+                <p>저장된 시연 조건 · {saved.savedAt} · 실제 고객 과금 아님</p>
+                <ScreenAction
+                  onClick={() => {
+                    if (saved.command.kind !== 'product') return
+                    const data = saved.command.data
+                    setValues({
+                      price: data.price,
+                      quantity: data.quantity,
+                      totalCost: data.totalCost,
+                    })
+                    setConditions({
+                      included: data.included,
+                      limit: data.limit,
+                      support: data.support,
+                      refund: data.refund,
+                      quality: data.quality,
+                    })
+                    onCompare(data)
+                  }}
+                >
+                  저장 조건 불러오기
+                </ScreenAction>
+              </>
+            )}
             <ScreenAction onClick={() => onCompare(values)}>제공 조건 비교</ScreenAction>
             {error && (
               <p className={styles.error} role="alert">
