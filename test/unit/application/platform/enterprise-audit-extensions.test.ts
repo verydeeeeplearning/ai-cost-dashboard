@@ -48,6 +48,29 @@ function revisionInput(action: string, change: Partial<AuditRecordInput> = {}): 
 }
 
 describe('투자·근거 감사 입력 경계', () => {
+  it('최초 소비 개정은 이전 개정 없이 저장하고 변경 후 개정을 필수로 확인한다', async () => {
+    const events: NewAuditEvent[] = []
+    const input: AuditRecordInput = {
+      organizationId: targetId,
+      action: 'enterprise.contract_consumption_revised',
+      targetId,
+      beforeRevisionId: null,
+      afterRevisionId: revisionId,
+      details: { contractRevisionId: targetId, consumptionRevisionId: revisionId, generation: 1 },
+    }
+    const log = {
+      append: async (event: NewAuditEvent) => {
+        events.push(event)
+      },
+    }
+    await recordAuditEvent(context, input, log)
+    await expect(
+      recordAuditEvent(context, { ...input, afterRevisionId: null }, log),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+    expect(events).toHaveLength(1)
+    expect(events[0]).toMatchObject({ beforeRevisionId: null, afterRevisionId: revisionId })
+  })
+
   it.each(revisionActions)(
     '첫 개정과 후속 개정을 같은 감사 계약으로 기록한다: %s',
     async (action) => {

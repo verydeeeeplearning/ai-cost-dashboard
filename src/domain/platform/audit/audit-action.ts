@@ -122,7 +122,7 @@ export const AUDIT_ACTION_SPECS = {
   'enterprise.contract_consumption_revised': spec(
     'contract_consumption',
     ['contractRevisionId', 'consumptionRevisionId', 'generation'],
-    true,
+    false,
     true,
   ),
   'model_performance.mapping_approved': spec('model_alias', [

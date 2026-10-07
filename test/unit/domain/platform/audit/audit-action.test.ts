@@ -257,7 +257,7 @@ const revisions: Readonly<Record<string, readonly [boolean, boolean]>> = {
   'enterprise.service.revised': [true, true],
   'enterprise.revenue_import_confirmed': [false, true],
   'enterprise.revenue_import_replaced': [true, true],
-  'enterprise.contract_consumption_revised': [true, true],
+  'enterprise.contract_consumption_revised': [false, true],
   'scenario.created': [false, true],
   'scenario.forked': [true, true],
   'scenario.archived': [true, false],
