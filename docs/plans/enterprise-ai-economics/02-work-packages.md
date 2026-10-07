@@ -1,6 +1,6 @@
 # 55개 실행 작업의 상세 명세
 
-상태는 **계획**이며 제품 구현은 미착수입니다. 상위 [구현계획](../PLAN_enterprise-ai-economics-implementation.md)의 55개 ID·범위·검증 목적을 유지하고 변경 파일·준비 산출물·반례·연결 순서를 구체화합니다. 기존 사실의 파일·행 근거는 [통합 계약](01-integration-contracts.md), 화면의 필드·행동은 [화면 구현계획](03-screen-implementation.md)을 함께 읽습니다.
+상태는 **로컬 구현 진행 중**입니다. 개별 완료와 남은 통합 검증은 아래 상태와 실행 원장으로 구분합니다. 상위 [구현계획](../PLAN_enterprise-ai-economics-implementation.md)의 55개 ID·범위·검증 목적을 유지하고 변경 파일·준비 산출물·반례·연결 순서를 구체화합니다. 기존 사실의 파일·행 근거는 [통합 계약](01-integration-contracts.md), 화면의 필드·행동은 [화면 구현계획](03-screen-implementation.md)을 함께 읽습니다.
 
 ## 1 작업을 시작하고 닫는 기준
 
