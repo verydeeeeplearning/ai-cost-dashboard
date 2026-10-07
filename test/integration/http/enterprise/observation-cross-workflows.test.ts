@@ -367,14 +367,35 @@ describe('E06 실제 E02·관측 UoW·등록 감사 HTTP 교차검증', () => {
     ).toMatchObject({ status: 403, body: { code: 'EVIDENCE_ACCESS_REVOKED' } })
   })
 
-  it('RED 현재 E02 process 권리 회수 뒤 Economic1 동일키 재전송도 거부해야 한다', async () => {
+  it('현재 E02 process 권리 회수 뒤 Economic1 동일키 재전송을 거부하고 저장 응답은 보존한다', async () => {
     const b = await economicBasis()
     const saved = await evaluation(b.body)
+    const successful = await http(f.routes.economicEvaluate, b.body, {}, saved.key)
+    expect(passed<EconomicEvaluationRevision>(successful)).toEqual(saved.revision)
+    const stored = () =>
+      f.database.client.query(
+        `select status,response_status,response_body::text from idempotency_keys where actor_user_id=$1 and key=$2`,
+        [USER_ID, saved.key],
+      )
+    const fixedResponse = (await stored()).rows
     await f.reviseRights({ process: 'denied' })
     const before = await totals()
     const replay = await http(f.routes.economicEvaluate, b.body, {}, saved.key)
     expect(replay).toMatchObject({ status: 403, body: { code: 'EVIDENCE_ACCESS_REVOKED' } })
     expect(await totals()).toEqual(before)
+    expect((await stored()).rows).toEqual(fixedResponse)
+    const historical = passed<ObservationViewDto>(
+      await http(f.routes.economicRead, undefined, { runId: saved.revision.id }),
+      200,
+    )
+    expect(historical.revision).toEqual(saved.revision)
+    await f.reviseRights({ process: 'allowed' })
+    expect(
+      passed<EconomicEvaluationRevision>(
+        await http(f.routes.economicEvaluate, b.body, {}, saved.key),
+      ),
+    ).toEqual(saved.revision)
+    expect((await stored()).rows).toEqual(fixedResponse)
   })
   it.each(['engine', 'value_hash'] as const)(
     '변조 %s는 고정 reader와 실제 백업 복원에서 fallback 없이 실패한다',

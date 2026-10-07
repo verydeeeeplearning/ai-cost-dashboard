@@ -141,3 +141,8 @@ TC 입력7의 미리보기·고정 저장·현재 제한 projection 조회·명�
 CSV는 expectedFingerprint와 full/restricted 선택을 필수로 받습니다. 상세 출력이 제한됐을 때 다른 범위 파일을 조용히 만들지 않습니다. full은 현재 내부 보고 이용권도 확인하고 감사에는 선택한 출력 정책과 fingerprint만 남깁니다. 운영 writer는 기본 비활성이며 신형 TC 저장은 구형 calculation_runs를 사용하지 않습니다. 실제 migrated disk PGlite HTTP6개와 기존 TC10개/DB3개=3파일19시험, typecheck/소유 lint/format/arch1409modules7023deps가 통과했습니다. 자료·actor runtime은 합성 fixture입니다. 파일 멱등 참조 adapter·공개 공유·P01/11화면 서버 대사·독립 PostgreSQL session 경쟁은 남습니다.
 
 [55개 현재 진행표](windows-task-dependencies.csv)는 최초 배정 상태에서 갱신했습니다. verified1은 Windows 기준선 검증이며 implemented27은 국소 소스 구현, in_progress27은 추가 코딩 또는 통합 작업입니다. 각 항목의 남은 API/reader/facade/UI/검증 범위를 별도 열에 기록했습니다. 이 수는 전체 기능 인수 완료 수가 아닙니다. [180개 증거표](integration-criterion-results.csv)는 leaf PASS76/UNRUN104이고 제품 판정은 모두UNRUN입니다. 실제 경로를 확인한 보고·시험 증거와 출처/fixture 경계를 연결하고 설명 문자열을 파일 경로로 취급하지 않습니다. TC/evidence 및 제한 CSV의 server_scope_status는 PARTIAL_PASS이며 해당 국소 범위가 전체 기준을 대신하지 않습니다.
+
+
+### 2026-10-07 Economic1 멱등 현재 권리 수리
+
+관측 교차 leaf `550dbc8`을 `b1333cd`로 통합했습니다. 실제17시험 중 성공응답 replay에서 process 회수를 우회하던1개RED를 보존하고 평가 생성과 replay의 입력 접근 검사를 공유하도록 수리했습니다. 동일 tx의 현재역할·자료접근·측정/원장/편익 근거 처리 권리를 재검사하고 저장 결과·성공 멱등 응답은 변경하지 않습니다. 기존17교차+4Economic DB시험21개와 typecheck/변경lint가 통과했습니다. 권리회수403·저장 JSON text 불변·과거 GET·권리복원 성공 replay를 강화했습니다. 상세 범위는 [수리 보고서](observations-cross/economic-replay-repair.md)에 있으며 독립 worker 후속 GREEN과 전체제품 기준은 별도입니다.

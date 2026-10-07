@@ -528,7 +528,14 @@ export function createEnterpriseObservationRoutes(d: EnterpriseObservationApiDep
         method: 'POST',
         route: `${base}/economic-evaluations`,
         schema: evaluateBody,
-        authorizeReplay: (c) => guard(c, 'economic'),
+        authorizeReplay: async (c) => {
+          if (!c.transaction) throw new PlatformError('INTEGRITY_VIOLATION')
+          await economic.authorizeReplay(
+            c,
+            { ...c.body, scope: scope(c.params, c.body.dataMode) },
+            c.transaction,
+          )
+        },
         handle: async (c) => ({
           status: 201,
           body: await economic.execute(

@@ -19,94 +19,112 @@ import { enterpriseRevisionHash } from '../revision-hash'
 import type { ObservationDependencies } from './observations'
 import type { ObservationTransactionalPorts } from '../ports/observation-unit-of-work'
 import { requireTcaEvidenceAccess } from '@/application/tca/evidence-access'
+export interface EconomicEvaluationInput {
+  readonly scope: EnterpriseScope
+  readonly serviceId: string
+  readonly costLedgerRevisionId: string
+  readonly outcomeDatasetRevisionId: string
+  readonly valueRevisionIds: readonly string[]
+  readonly investmentAssumption: string | null
+}
 export class EvaluateEconomicValue {
   constructor(private readonly dependencies: ObservationDependencies) {}
+
+  /** Replays check current access to fixed inputs without recalculating or changing saved results. */
+  async authorizeReplay(
+    c: RequestContext,
+    input: EconomicEvaluationInput,
+    transaction: ObservationTransactionalPorts,
+  ): Promise<void> {
+    await this.authorizedInputs(c, input, transaction)
+  }
+
+  private async authorizedInputs(
+    c: RequestContext,
+    input: EconomicEvaluationInput,
+    tx: ObservationTransactionalPorts,
+  ) {
+    assertEnterpriseWriterEnabled(this.dependencies.capabilities, 'values')
+    const actor = await tx.currentAccess.requireWriteAccess({
+      actor: c.actor,
+      organizationId: input.scope.organizationId,
+      action: 'economic_evaluation.run',
+      references: ['billing', 'measurement', 'value'].map((dataKind) => ({
+        kind: 'organization' as const,
+        organizationId: input.scope.organizationId,
+        dataKind: dataKind as 'billing' | 'measurement' | 'value',
+      })),
+    })
+    const ledger = await tx.costLedgers.getLedgerRevision(input.scope, input.costLedgerRevisionId),
+      dataset = await tx.measurements.getDatasetRevision(
+        input.scope,
+        input.outcomeDatasetRevisionId,
+      )
+    if (!ledger || !dataset) throw new PlatformError('NOT_FOUND')
+    const source = await tx.measurements.getImport(input.scope, dataset.sourceImportId)
+    if (!source) throw new PlatformError('INTEGRITY_VIOLATION')
+    const rights = await tx.observationRights.current(input.scope, source.sourceRevisionId)
+    if (
+      !['read', 'process', 'internal_report'].every(
+        (use) => decideEnterpriseSourceUse(rights, use as 'read', c.now.toISOString()).allowed,
+      )
+    )
+      throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+    const boundary = await tx.costLedgers.getBoundaryRevision(
+        input.scope,
+        ledger.boundaryRevisionId,
+      ),
+      definition = await tx.measurements.getOutcomeDefinition(
+        input.scope,
+        dataset.definitionRevisionId,
+      )
+    if (!boundary || !definition) throw new PlatformError('INTEGRITY_VIOLATION')
+    await requireTcaEvidenceAccess(tx, c, boundary, ledger.lines, 'process')
+    assertSameEnterpriseScope(input.scope, boundary)
+    assertSameEnterpriseScope(input.scope, dataset)
+    if (
+      boundary.target.type !== 'service' ||
+      boundary.target.serviceId !== input.serviceId ||
+      dataset.serviceId !== input.serviceId ||
+      boundary.period.start !== dataset.period.start ||
+      boundary.period.end !== dataset.period.end ||
+      boundary.period.timeZone !== dataset.period.timeZone
+    )
+      throw new PlatformError('COMPARISON_SCOPE_MISMATCH')
+    const unique = new Set(input.valueRevisionIds)
+    if (unique.size !== input.valueRevisionIds.length || unique.size > 100)
+      throw new PlatformError('VALIDATION_FAILED')
+    const claims: ValueClaimRevision[] = []
+    let currentValueRejected = false
+    for (const id of [...unique].sort()) {
+      const value = await tx.observations.getRevision(input.scope, 'value_claim', id)
+      if (!value || value.recordKind !== 'value_claim' || value.serviceId !== input.serviceId)
+        throw new PlatformError('NOT_FOUND')
+      const head = await tx.observations.current(input.scope, 'value_claim', value.entityId)
+      if (!head || head.revision.recordKind !== 'value_claim')
+        throw new PlatformError('INTEGRITY_VIOLATION')
+      currentValueRejected ||= head.revision.state === 'rejected'
+      for (const evidenceId of value.evidenceRevisionIds)
+        await tx.observationReferences.require(
+          input.scope,
+          input.serviceId,
+          'value_evidence',
+          evidenceId,
+          c,
+        )
+      claims.push(value)
+    }
+    return { actor, ledger, dataset, boundary, definition, claims, currentValueRejected }
+  }
+
   async execute(
     c: RequestContext,
-    input: {
-      readonly scope: EnterpriseScope
-      readonly serviceId: string
-      readonly costLedgerRevisionId: string
-      readonly outcomeDatasetRevisionId: string
-      readonly valueRevisionIds: readonly string[]
-      readonly investmentAssumption: string | null
-    },
+    input: EconomicEvaluationInput,
     transaction?: ObservationTransactionalPorts | null,
   ): Promise<EconomicEvaluationRevision> {
-    assertEnterpriseWriterEnabled(this.dependencies.capabilities, 'values')
     const work = async (tx: ObservationTransactionalPorts) => {
-      const actor = await tx.currentAccess.requireWriteAccess({
-        actor: c.actor,
-        organizationId: input.scope.organizationId,
-        action: 'economic_evaluation.run',
-        references: ['billing', 'measurement', 'value'].map((dataKind) => ({
-          kind: 'organization' as const,
-          organizationId: input.scope.organizationId,
-          dataKind: dataKind as 'billing' | 'measurement' | 'value',
-        })),
-      })
-      const ledger = await tx.costLedgers.getLedgerRevision(
-          input.scope,
-          input.costLedgerRevisionId,
-        ),
-        dataset = await tx.measurements.getDatasetRevision(
-          input.scope,
-          input.outcomeDatasetRevisionId,
-        )
-      if (!ledger || !dataset) throw new PlatformError('NOT_FOUND')
-      const source = await tx.measurements.getImport(input.scope, dataset.sourceImportId)
-      if (!source) throw new PlatformError('INTEGRITY_VIOLATION')
-      const rights = await tx.observationRights.current(input.scope, source.sourceRevisionId)
-      if (
-        !['read', 'process', 'internal_report'].every(
-          (use) => decideEnterpriseSourceUse(rights, use as 'read', c.now.toISOString()).allowed,
-        )
-      )
-        throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
-      const boundary = await tx.costLedgers.getBoundaryRevision(
-          input.scope,
-          ledger.boundaryRevisionId,
-        ),
-        definition = await tx.measurements.getOutcomeDefinition(
-          input.scope,
-          dataset.definitionRevisionId,
-        )
-      if (!boundary || !definition) throw new PlatformError('INTEGRITY_VIOLATION')
-      await requireTcaEvidenceAccess(tx, c, boundary, ledger.lines, 'process')
-      assertSameEnterpriseScope(input.scope, boundary)
-      assertSameEnterpriseScope(input.scope, dataset)
-      if (
-        boundary.target.type !== 'service' ||
-        boundary.target.serviceId !== input.serviceId ||
-        dataset.serviceId !== input.serviceId ||
-        boundary.period.start !== dataset.period.start ||
-        boundary.period.end !== dataset.period.end ||
-        boundary.period.timeZone !== dataset.period.timeZone
-      )
-        throw new PlatformError('COMPARISON_SCOPE_MISMATCH')
-      const unique = new Set(input.valueRevisionIds)
-      if (unique.size !== input.valueRevisionIds.length || unique.size > 100)
-        throw new PlatformError('VALIDATION_FAILED')
-      const claims: ValueClaimRevision[] = []
-      let currentValueRejected = false
-      for (const id of [...unique].sort()) {
-        const value = await tx.observations.getRevision(input.scope, 'value_claim', id)
-        if (!value || value.recordKind !== 'value_claim' || value.serviceId !== input.serviceId)
-          throw new PlatformError('NOT_FOUND')
-        const head = await tx.observations.current(input.scope, 'value_claim', value.entityId)
-        if (!head || head.revision.recordKind !== 'value_claim')
-          throw new PlatformError('INTEGRITY_VIOLATION')
-        currentValueRejected ||= head.revision.state === 'rejected'
-        for (const evidenceId of value.evidenceRevisionIds)
-          await tx.observationReferences.require(
-            input.scope,
-            input.serviceId,
-            'value_evidence',
-            evidenceId,
-            c,
-          )
-        claims.push(value)
-      }
+      const { actor, ledger, dataset, boundary, definition, claims, currentValueRejected } =
+        await this.authorizedInputs(c, input, tx)
       const costs = evaluateCostLedger(boundary, ledger),
         outcome = summarizeOutcomeMeasurements(dataset, definition)
       const basis = {
