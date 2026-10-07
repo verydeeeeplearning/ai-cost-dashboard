@@ -25,8 +25,8 @@
 
 ### E01-1 현재 HEAD·dirty 경로·구형 입력·결과·승인 금액 기준선 수집
 
-- [ ] **E01-1 검증 완료**
-- **책임 역할:** 플랫폼·호환성. **현재 상태:** planned.
+- [x] **E01-1 검증 완료**
+- **책임 역할:** 플랫폼·호환성. **현재 상태:** verified. 구형 입력·결과·승인 금액 기준선과 관련 회귀 121개를 확인했습니다. [검증 근거와 한계](../../operations/enterprise-ai-economics/baseline.md)를 함께 읽습니다.
 - **연결 선행:** 없음. 전체 완료가 아닌 필요한 계약 준비 여부를 확인합니다.
 - **착수에 필요한 산출물:** 현재 HEAD·브랜치와 구형 입력/결과·baseline의 비밀 없는 fixture가 식별돼 있어야 합니다.
 - **기존 연결 파일:** [scenario-input.ts](../../../src/application/dtos/scenario-input.ts), [scenario-schema.ts](../../../src/infrastructure/persistence/scenario-schema.ts), [result-document-schema.ts](../../../src/infrastructure/persistence/result-document-schema.ts), [unit-of-work.ts](../../../src/application/platform/ports/unit-of-work.ts), [unit-of-work.ts](../../../src/infrastructure/db/unit-of-work.ts), [platform-composition.ts](../../../src/infrastructure/http/routes/platform-composition.ts), [AGENTS.md](../../../AGENTS.md), [HANDOFF_decision-workflow.md](../../../docs/HANDOFF_decision-workflow.md), [package.json](../../../package.json), [0020_performance_model_mappings.sql](../../../drizzle/0020_performance_model_mappings.sql).
@@ -43,7 +43,7 @@
 ### E01-2 ID·기간·통화·분모·자료 출처·개정·상태 타입 및 오류 계약
 
 - [ ] **E01-2 검증 완료**
-- **책임 역할:** 플랫폼·호환성. **현재 상태:** planned.
+- **책임 역할:** 플랫폼·호환성. **현재 상태:** contract_ready. 공통 타입·엄격한 파서와 70개 국소 시험이 준비됐습니다. HTTP와 저장 경계의 통합 검증은 남아 있습니다.
 - **연결 선행:** E01-1. 전체 완료가 아닌 필요한 계약 준비 여부를 확인합니다.
 - **착수에 필요한 산출물:** ID·revision·기간·단위·자료 mode·상태·엄격한 DTO 계약이 문서와 타입으로 일치해야 합니다.
 - **기존 연결 파일:** [scenario-input.ts](../../../src/application/dtos/scenario-input.ts), [scenario-schema.ts](../../../src/infrastructure/persistence/scenario-schema.ts), [result-document-schema.ts](../../../src/infrastructure/persistence/result-document-schema.ts), [unit-of-work.ts](../../../src/application/platform/ports/unit-of-work.ts), [unit-of-work.ts](../../../src/infrastructure/db/unit-of-work.ts), [platform-composition.ts](../../../src/infrastructure/http/routes/platform-composition.ts).
