@@ -1,0 +1,101 @@
+{
+  "verification": "종료한 디스크 PGlite 재개방; 실제 strict UoW 복원과 저장 불변 문서 일치",
+  "databaseId": "3e6c6400-ae5b-49a0-b98a-ce5612a0767c",
+  "dataDir": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-cross\\.data\\evidence-cross\\3e6c6400-ae5b-49a0-b98a-ce5612a0767c",
+  "scope": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo"
+  },
+  "syntheticDependency": true,
+  "record": {
+    "id": "d31fafd7-d790-46de-86bd-12112a8a4055",
+    "version": 3,
+    "boundaryRevisionId": "00000000-0000-4000-8000-000000000003",
+    "ledgerRevisionId": "00000000-0000-4000-8000-000000000004",
+    "inputHash": "946a2dda699bafa127b81014f304a68af2faaf03e4bec9bd19ac690cbefbc8c1",
+    "resultHash": "c81c97106c3eb98bc60a76f8133d9ea56f1a1dddbc62f556e2fab177cf1df1e2",
+    "fingerprint": "82c6ff1b99e39d3755d85364c0174c8c6321aeb57101d1cb6dd0f43e22f61af8",
+    "inputManifest": {
+      "ledgerHash": "adc3dad2486e71bd484189f43f7f4bbcd74eaea7f99a25065608affb9e3269f2",
+      "boundaryHash": "60101fe7312500fe0b06c39c2656f79a45d2a611496f0af3a62631071018691b",
+      "scenarioHash": "e5bd010e295b71744544a74262b3e9ef863146bed9b574ecea7d50bc4936344a",
+      "policyVersion": "tca-recognition/1",
+      "evidenceBindings": [
+        {
+          "ref": {
+            "scope": "organization",
+            "dataMode": "demo",
+            "dataType": "telemetry",
+            "revisionId": "00000000-0000-4000-8000-000000002107",
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "applicabilityRevisionId": "00000000-0000-4000-8000-000000004303"
+          },
+          "source": {
+            "id": "00000000-0000-4000-8000-000000002102",
+            "hash": "4adba8255a932ba85afefcaf50ad4b44e28301744d4ad0863358ed88abd200a0",
+            "schemaVersion": "fixture/1"
+          },
+          "capture": {
+            "id": "00000000-0000-4000-8000-000000002105",
+            "hash": "633a2d8a427cfc31d7eaf0d6484e7ea80d093ea51c3a8b3ce23985c95e98276f",
+            "mode": "stored",
+            "capturedAt": "2026-10-07T00:00:00.000Z",
+            "rawBytesHash": "36634e3871b4e1e02c435538dc99da79ea228f412ada88ba9649f27c54a1ea58"
+          },
+          "evidence": {
+            "id": "00000000-0000-4000-8000-000000002107",
+            "hash": "a82792a467b6de00f3fd3b60a28b2524a729b559361ec8d20cf1d026da3a7dde",
+            "referenceRevisionId": null
+          },
+          "applicability": {
+            "id": "00000000-0000-4000-8000-000000004303",
+            "hash": "4011b002a79179eabb7d33073c2dcfa61f57064e16172614e7fdac49f9f2a952"
+          },
+          "captureRights": {
+            "id": "00000000-0000-4000-8000-000000002103",
+            "hash": "1b39d5c5a52c055bf4da45ac22a626ec2a17f53dc09bc97f6f86346185f49909"
+          },
+          "lineRevisionId": "00000000-0000-4000-8000-000000000020",
+          "processingRights": {
+            "id": "00000000-0000-4000-8000-000000002103",
+            "hash": "1b39d5c5a52c055bf4da45ac22a626ec2a17f53dc09bc97f6f86346185f49909"
+          }
+        }
+      ],
+      "ledgerRevisionId": "00000000-0000-4000-8000-000000000004",
+      "costLineRevisions": [
+        {
+          "id": "00000000-0000-4000-8000-000000000020",
+          "hash": "1a477bd143a692775027ea885d58bc150066b38d1f9a26d44eeb3b5ecd5552c9"
+        }
+      ],
+      "outcomeDefinition": null,
+      "boundaryRevisionId": "00000000-0000-4000-8000-000000000003"
+    },
+    "total": {
+      "value": {
+        "amount": "5000000",
+        "currency": "KRW"
+      },
+      "status": "calculated"
+    }
+  },
+  "currentLedgerHeads": [
+    {
+      "current_revision_id": "00000000-0000-4000-8000-000000008902",
+      "generation": 2
+    }
+  ],
+  "currentSourceControls": [
+    {
+      "source_revision_id": "00000000-0000-4000-8000-000000002102",
+      "state": "superseded",
+      "current_rights_revision_id": "00000000-0000-4000-8000-000000002103"
+    },
+    {
+      "source_revision_id": "3f7b7deb-4583-4100-b0f3-f51969807bdb",
+      "state": "unconfirmed",
+      "current_rights_revision_id": null
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { canonicalJson } from '@/application/mappers/canonical-json'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { ReviseEnterpriseEvidence } from '@/application/enterprise/use-cases/revise-evidence'
 import { ChangeEnterpriseEvidenceState } from '@/application/enterprise/use-cases/change-evidence-state'
@@ -146,6 +147,37 @@ describe('E02와 실제 원장·TC Result3 고정 기록의 교차검증', () =>
     expect(
       await f.uow.readSnapshot((tx) => tx.tcaEvaluations.getById(f.scope, saved.record.id)),
     ).toMatchObject({ document: saved.record.document })
+  })
+
+  it('STRICT: 해시를 자체 일관되게 다시 만든 원문 지문 위조도 저장된 서버 binding 대사에서 거부한다', async () => {
+    await f.saveRecords(true)
+    const before = await f.snapshot()
+    const candidate = await f.prepareCandidate()
+    const pin = candidate.document.inputManifest.evidenceBindings[0]!
+    const inputManifest = {
+      ...candidate.document.inputManifest,
+      evidenceBindings: [{ ...pin, capture: { ...pin.capture, rawBytesHash: 'c'.repeat(64) } }],
+    }
+    const inputHash = await f.deps.hasher.sha256Hex(canonicalJson(inputManifest))
+    const fingerprint = await f.deps.hasher.sha256Hex(
+      canonicalJson({
+        engineVersion: candidate.document.engineVersion,
+        policyVersion: candidate.document.policyVersion,
+        inputHash,
+        resultHash: candidate.document.resultHash,
+      }),
+    )
+    const forged = {
+      ...candidate,
+      document: { ...candidate.document, inputManifest, inputHash, fingerprint },
+    }
+    await expect(
+      f.uow.writeSnapshot((tx) => tx.tcaEvaluations.insert(forged)),
+    ).rejects.toMatchObject({ code: 'INTEGRITY_VIOLATION' })
+    const after = await f.snapshot()
+    expect(after.raw).toBe(before.raw)
+    expect(after.restored).toBe(before.restored)
+    expect((await f.database.client.query('select id from tca_evaluations')).rows).toHaveLength(1)
   })
 
   it('CONTROL: 근거 미연결 원장·실제 500만 원 TC 기록과 별도 binding은 양쪽 head 변경 뒤 불변이다', async () => {
