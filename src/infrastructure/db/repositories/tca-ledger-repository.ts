@@ -27,6 +27,8 @@ import { DrizzleBusinessServiceRepository } from './business-service-repository'
 import { DrizzleEnterpriseEvidenceRepository } from './enterprise-evidence-repository'
 import { readTcaEvidenceBindings, type TcaFixedEvidence } from '@/application/tca/fixed-evidence'
 import { readFixedTcaFxReference } from './tca-fixed-fx-reference'
+import { readFixedTcaPriceReference } from './tca-fixed-price-reference'
+import { projectPublicPriceLine } from '@/application/tca/public-price-source'
 
 type Row = Record<string, unknown>
 const same = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b).toLowerCase()
@@ -85,6 +87,9 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
   readFxReference(scope: EnterpriseScope, revisionId: string) {
     return readFixedTcaFxReference(this.database, scope, revisionId)
   }
+  readPriceReference(scope: EnterpriseScope, revisionId: string) {
+    return readFixedTcaPriceReference(this.database, scope, revisionId)
+  }
   private async fxLineReference(
     value: CostLineRevision,
     boundary: CostBoundaryRevision,
@@ -130,6 +135,58 @@ export class DrizzleCostLedgerRepository implements CostLedgerRepository {
   ) {
     const evidence = new DrizzleEnterpriseEvidenceRepository(this.database, this.inWriteTransaction)
     const bindings = await readTcaEvidenceBindings(evidence, boundary, [value])
+    if (value.origin === 'public_rate_estimate') {
+      const failure = () => new PlatformError(writing ? 'VALIDATION_FAILED' : 'INTEGRITY_VIOLATION')
+      const binding = bindings.length === 1 ? bindings[0]!.binding : null
+      if (
+        !binding ||
+        binding.source.sourceKind !== 'official_price' ||
+        binding.evidence.referenceRevisionId === null ||
+        binding.capture.storage.kind !== 'catalog' ||
+        value.quantity === null ||
+        value.scope.kind === 'shared_pool'
+      )
+        throw failure()
+      const fixed = await this.readPriceReference(value, binding.evidence.referenceRevisionId)
+      if (
+        !fixed ||
+        !fixed.price.evidenceIds.includes(binding.capture.storage.evidenceId) ||
+        Date.parse(fixed.createdAt) > Date.parse(value.createdAt)
+      )
+        throw failure()
+      const projected = projectPublicPriceLine(fixed.price, {
+        evidence: value.evidence[0]!,
+        quantity: value.quantity.value,
+        servicePeriod: value.servicePeriod,
+        cashDate: value.cashDate,
+        recognitionPolicy: value.recognitionPolicy,
+        ownerRole: value.ownerRole,
+        scope: value.scope,
+        taxRecoverable: value.taxRecoverable,
+      })
+      const exact = [
+        'sourceLineKey',
+        'categoryId',
+        'legacyComponent',
+        'originalAmount',
+        'quantity',
+        'rate',
+        'rateUnitQuantity',
+        'origin',
+        'provenance',
+        'evidenceLevel',
+        'inclusion',
+        'chargeType',
+        'recurrence',
+        'tags',
+        'assumptions',
+      ] as const
+      if (
+        value.includedInLineId !== null ||
+        exact.some((key) => canonicalJson(value[key]) !== canonicalJson(projected[key]))
+      )
+        throw failure()
+    }
     await this.fxLineReference(value, boundary, bindings, writing)
     if (writing)
       for (const { binding } of bindings)

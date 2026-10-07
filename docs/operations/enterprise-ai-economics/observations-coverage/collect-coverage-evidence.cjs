@@ -1,4 +1,6 @@
 async function main() {
+  // 이 실행 원문은 CommonJS(.cjs)이며 원본 V8 자료 수집에는 Node require를 사용한다.
+  /* eslint-disable @typescript-eslint/no-require-imports */
   // 신규 시험의 native coverage와 통합 원문을 읽기 전용으로 대사한다.
   const fs = require('node:fs')
   const path = require('node:path')

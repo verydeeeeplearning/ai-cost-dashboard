@@ -59,3 +59,19 @@ src/infrastructure/tca/archives/tca-a57e3c.mjs
 docs/operations/enterprise-ai-economics/performance/*.json
 docs/operations/enterprise-ai-economics/performance/server-browser-evidence/**/*.json
 docs/operations/enterprise-ai-economics/performance/server-browser-evidence/browser/.last-run.json
+
+# E06 native coverage·시험 원문은 source SHA·V8 위치·hit count를 보존한다.
+# source-price/verification.json의 6개 raw artifact SHA256으로 Git bytes를 검증한다.
+docs/operations/enterprise-ai-economics/observations-coverage/baseline-coverage-summary.json
+docs/operations/enterprise-ai-economics/observations-coverage/coverage-evidence.json
+docs/operations/enterprise-ai-economics/observations-coverage/fixture-calendar-trial-tests.json
+docs/operations/enterprise-ai-economics/observations-coverage/native-selected-branches.json
+docs/operations/enterprise-ai-economics/observations-coverage/owning-coverage-summary.json
+docs/operations/enterprise-ai-economics/observations-coverage/owning-tests.json
+
+# UI 최종 runner·HTTP·검증 manifest 원문은 owner의 SHA256 정책으로 별도 대사한다.
+# 텍스트는 CRLF→LF, PNG/PDF는 raw bytes이며 제품 소스는 계속 서식을 검사한다.
+docs/operations/enterprise-ai-economics/ui-worker-server-final/evidence/**/*.json
+docs/operations/enterprise-ai-economics/ui-worker-server-final/evidence-manifest.json
+docs/operations/enterprise-ai-economics/ui-worker-server-final/progress.json
+docs/operations/enterprise-ai-economics/ui-worker-server-final/verification-results.json

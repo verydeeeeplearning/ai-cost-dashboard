@@ -3,6 +3,7 @@ import type { CostBoundaryRevision } from '@/domain/tca/cost-boundary-revision'
 import type { CostLineRevision } from '@/domain/tca/cost-line'
 import type { CostLedgerRevision } from '@/domain/tca/cost-ledger'
 import type { FixedTcaFxReference } from './fixed-fx-reference'
+import type { FixedTcaPriceReference } from './fixed-price-reference'
 
 export interface CostLedgerIdentity extends EnterpriseScope {
   readonly id: string
@@ -17,6 +18,10 @@ export interface CostLedgerIdentity extends EnterpriseScope {
 export interface CostLedgerRepository {
   /** 구형 포트는 연결을 생략할 수 있으며 환율 채택은 미연결 시 거부한다. */
   readFxReference?(scope: EnterpriseScope, revisionId: string): Promise<FixedTcaFxReference | null>
+  readPriceReference?(
+    scope: EnterpriseScope,
+    revisionId: string,
+  ): Promise<FixedTcaPriceReference | null>
   insertLedger(ledger: CostLedgerIdentity): Promise<void>
   insertBoundaryRevision(revision: CostBoundaryRevision): Promise<void>
   insertCostLineRevision(revision: CostLineRevision): Promise<void>

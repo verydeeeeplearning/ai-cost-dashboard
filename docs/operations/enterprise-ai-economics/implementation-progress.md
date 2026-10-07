@@ -223,3 +223,9 @@ source identity 변경 전a57의49개 원문+독립bundleSHA7985770...를append-
 ## 2026-10-07 TC 시연 원장 편집·정정 API
 
 기존 정식 원장에 수동 demo 비용의 생성/조회/정정3Next 경로를 연결했다. 서버가 ID·개정·hash·원천 사건을 만들고 manual_assumption/assumed/syntheticDependency:true를 고정한다. 원장·경계·행·head·감사·멱등 완료는 같은 transaction이며 현재 source read/process·조직/모드·CAS·포함 관계·0/unknown을 대사한다. 500만 원 실행 저장 후600만 원 원장 정정에도 기존 실행의 SQL JSONB text/inputHash/resultHash/fingerprint를 보존했다. 편집HTTP9+감사37=46시험, 기존 TC HTTP6/원장9, 전체타입·소유lint·arch1475/7360·static 현재95fe/보관a57 및 생산build는PASS다. [정확 편집 DTO와 검증 범위](tca-ledger-editor.md)를 기록했다. 실제 S04 브라우저 연결·자동 engine/billing 투영·공유 배부·orgFX분류·180전체 수용은 미완성이며 capability·고객 수입·기존 fail-closed guard는 유지한다. SQL과 migration 번호는 추가하지 않았다.
+
+## 2026-10-07 공개 가격 원천·coverage 후속 통합
+
+E02 worker9217b65→통합6ff9d15는132신규시험을 현 통합에서PASS(18:48:49UTC,98.31초)했다. E06 worker167daa9→통합ca25a87은105신규시험을 현 통합에서PASS(19:13:22~19:18:45UTC,322.45초)했다. 모두 mock 자료+실제 로컬DB/HTTP/등록 감사 경계이며 국소coverage를 전역threshold 통과로 바꾸지 않는다. UI 최종58d1013→통합321476e의119개 경로를 원본 blob과 대사했다. API client7시험과 전체타입 PASS이며 owner 실제33브라우저+mobile1 및11화면 서버 결과를 보존했다. 83개 artifact는47개 텍스트의 CRLF→LF SHA,36개 PNG/PDF raw SHA/size,41개 JSON parse가 PASS다. 통합의 전체 브라우저 재실행과 전체180 판정은 별도다.
+
+공개 단가 자동 원천을 원장POST의optional publicRates에 연결했다. 저장한 catalog/evidence/applicability/reference ID에서 서버가 단가·수량 곱·원통화·분모·계획 라벨을 해석한다. 실제6.88USD×720=4953.6USD 합성 계획의 HTTP 저장·TC freeze·strict 복원/manifest와9000USD 위조 거부,권리process 회수403/과거read200을 검증했다. 효력·조건 미확인은 knownPartial을 보존하고 가정 수량을 고객 관측으로 승격하지 않는다. source95fe/보관a57 및 SQL 이행은 바뀌지 않았다. [검증 범위와 원본 bytes](source-price/verification.json)를 연결한다. 전체lint는0오류/58경고로 PASS다. 서식은 첫13파일 및 최종UI native44파일 RED를 보존한 뒤 작성 소스는 포맷하고 native 증거만 좁게 제외했다. E06 rawJSON6의 Git bytes/SHA256과 UI83개 manifest 정책은 별도 검증하며 전체format 재검사는 PASS다. 엔진/billing 투영·공유 배부·조직FX·E05-6/0037·전체gate·180판정은 이어 진행한다.

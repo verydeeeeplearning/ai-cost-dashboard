@@ -9,6 +9,9 @@ import {
 import {
   enterpriseDataModeSchema as mode,
   enterpriseUuidSchema as uuid,
+  enterpriseEvidenceRefSchema,
+  enterprisePeriodSchema,
+  enterpriseDecimalSchema,
 } from '@/infrastructure/persistence/enterprise-context-schema'
 import type { EnterpriseTcaApiDependencies } from './enterprise-tca-api'
 import { defineMutationRoute, defineRoute, type RouteParams } from '../route'
@@ -44,6 +47,24 @@ const body = z.strictObject({
   dataMode: mode,
   boundary: tcaBoundaryFieldsSchema,
   lines: z.array(tcaAssumptionLineFieldsSchema).max(1000),
+  publicRates: z
+    .array(
+      z.strictObject({
+        evidence: enterpriseEvidenceRefSchema,
+        quantity: enterpriseDecimalSchema,
+        servicePeriod: enterprisePeriodSchema,
+        cashDate: z.string().nullable(),
+        recognitionPolicy: z.enum(['as_reported', 'calendar_days', 'equal_months']),
+        ownerRole: z.string().min(1).max(200),
+        scope: z.discriminatedUnion('kind', [
+          z.strictObject({ kind: z.literal('unallocated') }),
+          z.strictObject({ kind: z.literal('direct_workload'), projectWorkloadId: uuid }),
+        ]),
+        taxRecoverable: z.boolean().nullable(),
+      }),
+    )
+    .max(1000)
+    .optional(),
 })
 const reviseBody = body.extend({
   expectedRevisionId: uuid,
@@ -66,6 +87,7 @@ export function createEnterpriseTcaLedgerRoutes(d: EnterpriseTcaApiDependencies)
     expectedGeneration: 0,
     boundary: value.boundary,
     lines: value.lines,
+    publicRates: value.publicRates ?? [],
   })
   const reviseInput = (params: RouteParams, value: z.infer<typeof reviseBody>): TcaLedgerEdit => ({
     ...createInput(params, value),

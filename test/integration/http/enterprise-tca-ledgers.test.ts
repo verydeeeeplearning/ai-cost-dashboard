@@ -15,6 +15,12 @@ import { createEnterpriseLineageFixedRecords } from '../../support/enterprise-li
 import { EVIDENCE_TIME, evidenceRights } from '../../support/enterprise-evidence'
 import { ORG_ID, SECOND_ORG_ID, USER_ID } from '../../support/platform-db'
 import { evaluateCostLedger } from '@/domain/tca/cost-ledger'
+import { seedTcaPublicPrice } from '../../support/enterprise-tca-public-price'
+import { fixedEvidenceRevision } from '../../support/enterprise-evidence'
+import { computeTcaRevisionHash } from '@/infrastructure/persistence/tca-ledger-schema'
+import { calculatedCost } from '@/domain/value-objects/cost-value'
+import { Decimal } from '@/domain/value-objects/decimal'
+import { Money } from '@/domain/value-objects/money'
 
 describe('TC 원장 편집의 실제 HTTP·개정·권한·원자 저장', () => {
   let f: Awaited<ReturnType<typeof createEnterpriseLineageFixedRecords>>
@@ -584,5 +590,196 @@ describe('TC 원장 편집의 실제 HTTP·개정·권한·원자 저장', () =>
       revisions: 2,
       audits: 2,
     })
+  })
+  async function publicDraft() {
+    const source = await seedTcaPublicPrice(f)
+    const manual = draft()
+    const fields = manual.lines[0]!
+    return {
+      source,
+      body: {
+        ...manual,
+        lines: [],
+        boundary: {
+          ...manual.boundary,
+          reportingCurrency: 'USD',
+          expectedInputs: [
+            { key: `public_price:${source.price.id}`, categoryId: 'compute', required: true },
+          ],
+          categoryScope: manual.boundary.categoryScope.map((c) => ({
+            ...c,
+            status: c.categoryId === 'compute' ? 'included' : 'not_applicable',
+            reason: c.categoryId === 'compute' ? null : '이 합성 범위에 해당 없음',
+          })),
+        },
+        publicRates: [
+          {
+            evidence: source.ref,
+            quantity: '720',
+            servicePeriod: fields.servicePeriod,
+            cashDate: null,
+            recognitionPolicy: fields.recognitionPolicy,
+            ownerRole: fields.ownerRole,
+            scope: { kind: 'unallocated' },
+            taxRecoverable: null,
+          },
+        ],
+      },
+    }
+  }
+  it('고정 공개 단가를 실제 catalog·binding에서 해석하고 원장에4953.6USD 가정으로 저장한다', async () => {
+    const p = await publicDraft(),
+      key = randomUUID()
+    const response = await call('tcaLedgerCreate', '', p.body, key)
+    expect(response.status).toBe(201)
+    const view = await response.json()
+    expect(view.revision.lines[0]).toMatchObject({
+      origin: 'public_rate_estimate',
+      evidenceLevel: 'mixed',
+      provenance: { sourceKind: 'official_price', syntheticDependency: true },
+      originalAmount: { status: 'calculated', value: { amount: '4953.6', currency: 'USD' } },
+      quantity: { value: '720', unit: 'gpu_hour' },
+      rate: { amount: '6.88', currency: 'USD' },
+    })
+    expect((await call('tcaLedgerCreate', '', p.body, key)).status).toBe(201)
+    const fixed = await f.uow.readSnapshot((tx) =>
+      tx.costLedgers.getLedgerRevision(f.scope, view.revision.id),
+    )
+    if (!fixed) throw new Error('실제 고정 원장 필요')
+    expect(evaluateCostLedger({ ...f.boundary, ...view.boundary }, fixed).total.status).toBe(
+      'calculated',
+    )
+    const scenario = {
+      ...syntheticScenario(),
+      schemaVersion: 7,
+      tca: {
+        ...f.scope,
+        boundaryRevisionId: view.boundary.id,
+        boundaryHash: view.boundary.payloadHash,
+        ledgerRevisionId: view.revision.id,
+        ledgerHash: view.revision.payloadHash,
+        policyVersion: 'tca-recognition/1',
+        outcomeDefinitionRevisionId: null,
+        outcome: { status: 'unknown', reasonCode: 'OUTCOME_UNCONFIRMED' },
+      },
+    }
+    const tc = createEnterpriseTcaRoutes(deps)
+    const invoke = (handler: 'tcaPreview' | 'tcaFreeze', body: unknown) =>
+      tc[handler](
+        new Request(`https://example.test/api/organizations/${ORG_ID}/enterprise/tca-evaluations`, {
+          method: 'POST',
+          headers: {
+            Origin: 'https://example.test',
+            Authorization: 'Bearer synthetic-session',
+            'Content-Type': 'application/json',
+            'Idempotency-Key': randomUUID(),
+          },
+          body: JSON.stringify(body),
+        }),
+        { params: Promise.resolve({ organizationId: ORG_ID }) },
+      )
+    const preview = await invoke('tcaPreview', { scenario })
+    expect(preview.status).toBe(200)
+    const document = await preview.json()
+    expect(document.result.total).toMatchObject({
+      status: 'calculated',
+      value: { amount: '4953.6', currency: 'USD' },
+    })
+    expect(document.inputManifest.evidenceBindings[0].evidence.referenceRevisionId).toBe(
+      p.source.price.id,
+    )
+    expect(document.inputManifest.evidenceBindings[0].source.id).toBe(p.source.source.id)
+    const frozen = await invoke('tcaFreeze', { scenario, previewFingerprint: document.fingerprint })
+    expect(frozen.status).toBe(201)
+    const record = await frozen.json()
+    const restored = await f.uow.readSnapshot((tx) => tx.tcaEvaluations.getById(f.scope, record.id))
+    expect(restored?.document).toEqual(document)
+    const before = await counts()
+    const lineValue = {
+      ...fixed.lines[0]!,
+      id: randomUUID(),
+      entityId: randomUUID(),
+      revisionNo: 1,
+      parentRevisionId: null,
+      originalAmount: calculatedCost(Money.of(Decimal.parse('9000'), 'USD')),
+    }
+    const forged = { ...lineValue, payloadHash: computeTcaRevisionHash(lineValue) }
+    await expect(
+      f.uow.writeSnapshot((tx) => tx.costLedgers.insertCostLineRevision(forged)),
+    ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+    expect(await counts()).toEqual(before)
+    expect(
+      (
+        await call(
+          'tcaLedgerRead',
+          `/${view.ledgerId}?dataMode=demo`,
+          undefined,
+          randomUUID(),
+          view.ledgerId,
+        )
+      ).status,
+    ).toBe(200)
+  })
+  it('공개 가격 원천의 현재 process 권리를 성공 replay에서도 검사하고 과거 read를 보존한다', async () => {
+    const p = await publicDraft(),
+      key = randomUUID()
+    const response = await call('tcaLedgerCreate', '', p.body, key)
+    expect(response.status).toBe(201)
+    const view = await response.json(),
+      before = await counts()
+    const rights = fixedEvidenceRevision({
+      ...p.source.rights,
+      id: randomUUID(),
+      revisionNo: 2,
+      parentRevisionId: p.source.rights.id,
+      permissions: { ...p.source.rights.permissions, process: 'denied' as const },
+    })
+    await f.uow.writeSnapshot((tx) =>
+      tx.evidence.saveRightsRevision(
+        { scope: 'public' },
+        { revision: rights, expectedRevisionId: p.source.rights.id, expectedGeneration: 1 },
+      ),
+    )
+    expect((await call('tcaLedgerCreate', '', p.body, key)).status).toBe(403)
+    expect(await counts()).toEqual(before)
+    expect(
+      (
+        await call(
+          'tcaLedgerRead',
+          `/${view.ledgerId}?dataMode=demo`,
+          undefined,
+          randomUUID(),
+          view.ledgerId,
+        )
+      ).status,
+    ).toBe(200)
+  })
+  it('호출자가 단가·관측 라벨·다른 출처를 넣어 공개 계획 원천을 바꿀 수 없다', async () => {
+    const p = await publicDraft(),
+      before = await counts(),
+      source = p.body.publicRates[0]!
+    for (const addition of [
+      { rate: '1' },
+      { evidenceLevel: 'observed' },
+      { origin: 'organization_record' },
+    ]) {
+      expect(
+        (
+          await call('tcaLedgerCreate', '', {
+            ...p.body,
+            publicRates: [{ ...source, ...addition }],
+          })
+        ).status,
+      ).toBe(400)
+    }
+    expect(
+      (
+        await call('tcaLedgerCreate', '', {
+          ...p.body,
+          publicRates: [{ ...source, evidence: f.query.ref }],
+        })
+      ).status,
+    ).toBe(422)
+    expect(await counts()).toEqual(before)
   })
 })

@@ -1,0 +1,125 @@
+{
+  "format": "ai-cost-dashboard/tca-public-price-verification",
+  "version": 1,
+  "baseIntegrationHead": "a5d9eef",
+  "scope": "synthetic demo data + actual catalog/evidence/current rights/production UoW/registered audit/HTTP/disk PGlite",
+  "publicSourceRun": {
+    "endUtc": "2026-10-07T19:29:53.5377733Z",
+    "exit": 0,
+    "command": "vitest public source unit + actual ledger HTTP with TC fixed restore",
+    "startUtc": "2026-10-07T19:28:42.1178710Z",
+    "passed": 18,
+    "failed": 0,
+    "files": 2,
+    "scope": "actual fixed TC restore included"
+  },
+  "fixedTcFollowup": {
+    "passed": 1,
+    "failed": 0,
+    "skipped": 11,
+    "startUtcMs": 1791400808520,
+    "scope": "TC preview/freeze/strict restore + fixed source/price manifest"
+  },
+  "e02OwningRecheck": {
+    "passed": 132,
+    "failed": 0,
+    "files": 5,
+    "startUtc": "2026-10-07T18:48:49Z",
+    "durationSeconds": 98.31
+  },
+  "e06OwningRecheck": {
+    "startUtc": "2026-10-07T19:13:22.4922189Z",
+    "exit": 0,
+    "command": "vitest E06 owning four files",
+    "endUtc": "2026-10-07T19:18:45.8317629Z",
+    "passed": 105,
+    "failed": 0,
+    "files": 4
+  },
+  "quality": {
+    "typecheck": "PASS",
+    "scopedEslint": "PASS, max-warnings 0",
+    "architecture": "PASS 1498 modules / 7523 dependencies (before E05-6 leaf)",
+    "static": "PASS current 95fe / archived a57; exact sources unchanged",
+    "wholeCoverage": "not rerun after both leaf deliveries yet; original thresholds unchanged",
+    "wholeFormat": {
+      "startUtc": "2026-10-07T19:47:41.9108922Z",
+      "exit": 0,
+      "command": "pnpm format:check",
+      "endUtc": "2026-10-07T19:48:30.1883969Z"
+    },
+    "wholeLint": {
+      "endUtc": "2026-10-07T19:48:33.8346245Z",
+      "exit": 0,
+      "command": "pnpm lint",
+      "startUtc": "2026-10-07T19:47:44.6458069Z",
+      "warnings": 58
+    }
+  },
+  "rawCoverageArtifacts": [
+    {
+      "path": "docs/operations/enterprise-ai-economics/observations-coverage/baseline-coverage-summary.json",
+      "bytes": 389201,
+      "sha256": "cbd14b615c17a2474167ec46a0e64de512525f533f8c069063e6655e196ac117",
+      "gitBytesMatch": true,
+      "jsonValid": true
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/observations-coverage/coverage-evidence.json",
+      "bytes": 192890,
+      "sha256": "87fb2d0f03790232f3542a672232cb1c65fa43b22191d962451f193a7f307bea",
+      "gitBytesMatch": true,
+      "jsonValid": true
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/observations-coverage/fixture-calendar-trial-tests.json",
+      "bytes": 11061819,
+      "sha256": "c93970a9b1c456e40b87d555f4edb50e67361e7112e204093d2338409292d892",
+      "gitBytesMatch": true,
+      "jsonValid": true
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/observations-coverage/native-selected-branches.json",
+      "bytes": 447386,
+      "sha256": "ccb650c1e81ddf8d885facd9b5e611be84cd194bae6cd7c57d9bfc8348d23ee2",
+      "gitBytesMatch": true,
+      "jsonValid": true
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/observations-coverage/owning-coverage-summary.json",
+      "bytes": 390722,
+      "sha256": "ce7689eb3d04a3e4378ef1aede1cdb9e437055c9af33d436467743082bdde9ea",
+      "gitBytesMatch": true,
+      "jsonValid": true
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/observations-coverage/owning-tests.json",
+      "bytes": 11060174,
+      "sha256": "6dbade1c21a1473c959fc204bbae7dea4d22b87d9fb79fe08076e6727e7f9992",
+      "gitBytesMatch": true,
+      "jsonValid": true
+    }
+  ],
+  "unrun": [
+    "11-screen final browser integration",
+    "full 55 tasks / 180 criteria",
+    "public source selection UI",
+    "engine/billing source bridge",
+    "shared allocation",
+    "organization FX classification",
+    "actual customers"
+  ],
+  "uiFinal": {
+    "workerCommit": "58d1013a5424b1663b793152136c3e32dd4c179f",
+    "integrationCommit": "321476ec1d1fbf8cc47b71f5c124e5be49caf09b",
+    "exactSourcePaths": 119,
+    "clientTestsPassed": 7,
+    "sourceTypecheckExit": 0,
+    "artifactsVerified": 83,
+    "hashPolicy": "SHA-256 text CRLF→LF normalization; binary raw bytes",
+    "textHashes": 47,
+    "binaryRawHashesAndSizes": 36,
+    "jsonParsed": 41,
+    "rootBrowserRerun": "pending; owning 33+mobile1 results preserved"
+  }
+}
