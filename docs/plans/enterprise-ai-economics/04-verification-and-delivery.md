@@ -1,5 +1,7 @@
 # 검증·통합·운영 이행 실행계획
 
+**2026-10-07 실행 변경:** 로컬 구현·검증이 진행 중이며 실행 결과는 [진행 기록](../../operations/enterprise-ai-economics/implementation-progress.md)에 있습니다. 실제 고객 연결·고객 환경 E2E는 [현재 범위 변경](05-current-delivery-scope.md)의 CUSTOMER-01~05로 보류합니다. 공개/합성 입력의 수용 기준·조직 격리·저장·회귀 검증은 계속합니다.
+
 상태는 **계획**입니다. [55개 작업 명세](02-work-packages.md)의 구현 결과를 [180개 기준 연결표](acceptance-task-map.csv), [기존 TC52](tc-work-package-map.csv), 확정한 화면과 대조합니다. 아래 명령과 시험은 구현 단계에서 수행할 계획이며, 이번 문서 작업에서 제품 시험을 실행했다는 뜻이 아닙니다.
 
 ## 1 착수 준비와 실행 순서

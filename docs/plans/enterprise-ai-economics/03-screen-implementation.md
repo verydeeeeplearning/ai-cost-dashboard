@@ -1,5 +1,7 @@
 # Enterprise 11개 화면 상세 구현계획
 
+**2026-10-07 실행 변경:** 현재 로컬 구현 중입니다. 실제 고객 데이터 연결은 [현재 범위 변경](05-current-delivery-scope.md)에 따라 보류하고, 공개/합성 화면과 시연 저장·검토 흐름을 먼저 완성합니다. 아래의 원래 고객 흐름은 삭제하지 않고 후속 연결 계약으로 보존합니다.
+
 작성일은 2026-10-07이며, 상태는 **구현계획·미착수**입니다. 이 문서는 확정한 S01~S11과 K01~K09·P01을 실제 Next 페이지, 클라이언트 연결, presentation, HTTP·유스케이스와 시험으로 옮기는 작업을 정의합니다. 페이지·컴포넌트·API·DB 코드는 이번 문서 작성에서 구현하지 않습니다.
 
 원본은 [통합 구현계획](../PLAN_enterprise-ai-economics-implementation.md), [화면 상세 명세](../../design/enterprise-ai-economics/uiux-design/SCREEN-CATALOG.md), [최종 화면 설계](../../design/enterprise-ai-economics/04-experience-and-screens.md), [확인한 대표 과업](../../design/enterprise-ai-economics/uiux-design/UX-BRIEF.md)입니다. 기존 TC 52개 작업·90개 기준, 신규 EE 기준과 E01~E08의 55개 작업을 유지합니다. 이 문서는 E07을 화면별 변경·검증 가능한 단위로 상세화하며 E03~E06의 계산·저장 책임을 화면에 복제하지 않습니다.
