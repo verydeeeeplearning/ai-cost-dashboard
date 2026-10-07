@@ -1,0 +1,213 @@
+{
+  "entry": "http://127.0.0.1:5173/",
+  "pages": [
+    "/#portfolio",
+    "/#overview",
+    "/#decision",
+    "/#economics",
+    "/#service",
+    "/#operations",
+    "/#resources",
+    "/#contracts",
+    "/#review",
+    "/#actuals",
+    "/#commercial"
+  ],
+  "viewports": [
+    390,
+    768,
+    1440,
+    1920
+  ],
+  "status": "draft_not_locked",
+  "entry_note": "구조·시각 방향 확정 후 시안 실행 주소를 고정한다. 운영 제품 경로가 아니다.",
+  "scenarios": [
+    {
+      "name": "investment-mix-within-constraints",
+      "steps": [
+        {
+          "goto": "/#portfolio"
+        },
+        {
+          "click": "[data-testid=reset-demo]"
+        },
+        {
+          "click": "[data-testid=fixture-a-c-s]"
+        },
+        {
+          "expect_text": "10,000,000원"
+        },
+        {
+          "expect_text": "130시간"
+        },
+        {
+          "expect_visible": "[data-testid=budget-summary]"
+        }
+      ]
+    },
+    {
+      "name": "budget-overrun-retains-people-check",
+      "steps": [
+        {
+          "goto": "/#portfolio"
+        },
+        {
+          "click": "[data-testid=reset-demo]"
+        },
+        {
+          "click": "[data-testid=fixture-b-c-s]"
+        },
+        {
+          "expect_text": "예산 1,000,000원 초과"
+        },
+        {
+          "expect_text": "150시간"
+        },
+        {
+          "expect_visible": "[data-testid=constraint-detail]"
+        }
+      ]
+    },
+    {
+      "name": "shared-dependency-not-auto-selected",
+      "steps": [
+        {
+          "goto": "/#portfolio"
+        },
+        {
+          "click": "[data-testid=reset-demo]"
+        },
+        {
+          "click": "[data-testid=fixture-b-without-s]"
+        },
+        {
+          "expect_text": "공통 기반 S가 필요합니다"
+        },
+        {
+          "expect_visible": "[data-testid=dependency-warning]"
+        }
+      ]
+    },
+    {
+      "name": "follow-evidence-return-to-mix",
+      "steps": [
+        {
+          "goto": "/#portfolio"
+        },
+        {
+          "click": "[data-testid=reset-demo]"
+        },
+        {
+          "click": "[data-testid=fixture-a-c-s]"
+        },
+        {
+          "click": "[data-testid=open-evidence]"
+        },
+        {
+          "expect_visible": "[data-testid=evidence-panel]"
+        },
+        {
+          "expect_text": "합성 시연 데이터"
+        },
+        {
+          "click": "[data-testid=evidence-close]"
+        },
+        {
+          "expect_hidden": "[data-testid=evidence-panel]"
+        },
+        {
+          "expect_text": "130시간"
+        }
+      ]
+    },
+    {
+      "name": "compare-frozen-mixes",
+      "steps": [
+        {
+          "goto": "/#portfolio"
+        },
+        {
+          "click": "[data-testid=reset-demo]"
+        },
+        {
+          "click": "[data-testid=compare-saved-plans]"
+        },
+        {
+          "expect_visible": "[data-testid=saved-plan-compare]"
+        },
+        {
+          "expect_text": "같은 기간·현금 기준"
+        },
+        {
+          "click": "[data-testid=close-plan-comparison]"
+        },
+        {
+          "expect_visible": "[data-testid=portfolio-workspace]"
+        }
+      ]
+    },
+    {
+      "name": "missing-data-is-not-zero",
+      "steps": [
+        {
+          "goto": "/#portfolio"
+        },
+        {
+          "click": "[data-testid=reset-demo]"
+        },
+        {
+          "click": "[data-testid=fixture-missing-data]"
+        },
+        {
+          "expect_text": "확인할 자료가 있습니다"
+        },
+        {
+          "expect_text": "합성 시연 데이터"
+        },
+        {
+          "expect_visible": "[data-testid=missing-data]"
+        }
+      ]
+    },
+    {
+      "name": "freeze-review-does-not-authorize",
+      "steps": [
+        {
+          "goto": "/#portfolio"
+        },
+        {
+          "click": "[data-testid=reset-demo]"
+        },
+        {
+          "click": "[data-testid=fixture-a-c-s]"
+        },
+        {
+          "click": "[data-testid=freeze-review]"
+        },
+        {
+          "expect_visible": "[data-testid=frozen-review]"
+        },
+        {
+          "expect_text": "투자 승인은 별도입니다"
+        }
+      ]
+    },
+    {
+      "name": "readonly-review-no-sensitive-detail",
+      "steps": [
+        {
+          "goto": "/#review"
+        },
+        {
+          "click": "[data-testid=readonly-review-mode]"
+        },
+        {
+          "expect_visible": "[data-testid=permission-note]"
+        },
+        {
+          "expect_text": "승인 권한이 없습니다"
+        }
+      ]
+    }
+  ]
+}
