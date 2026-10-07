@@ -1,4 +1,5 @@
 import 'server-only'
+import { createEnterpriseServiceOutcomeRoutes } from './enterprise-service-outcomes-api'
 import type { OperatingUnitOfWork } from '@/application/enterprise/ports/operating-unit-of-work'
 import { DrizzleEnterpriseOperatingUnitOfWork } from '@/infrastructure/db/enterprise-operating-unit-of-work'
 import { recordEnterpriseOperatingAudit } from '@/infrastructure/enterprise/operating-audit-recorder'
@@ -203,5 +204,15 @@ export function enterpriseOperatingRoute(
   return (request, context) => {
     operatingRoutes ??= createEnterpriseOperationsRoutes(enterpriseOperatingDependencies())
     return operatingRoutes[id](request, context)
+  }
+}
+
+let serviceOutcomeRoutes: ReturnType<typeof createEnterpriseServiceOutcomeRoutes> | null = null
+export function enterpriseServiceOutcomeRoute(
+  id: keyof ReturnType<typeof createEnterpriseServiceOutcomeRoutes>,
+): RouteHandler {
+  return (request, context) => {
+    serviceOutcomeRoutes ??= createEnterpriseServiceOutcomeRoutes(enterpriseDependencies())
+    return serviceOutcomeRoutes[id](request, context)
   }
 }

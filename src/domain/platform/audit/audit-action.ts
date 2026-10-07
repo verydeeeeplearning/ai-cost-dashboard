@@ -29,6 +29,8 @@ const observationSpec = (afterRevision = false, beforeRevision = false) =>
 
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'enterprise.outcome_definition_revised': operatingSpec('outcome_definition'),
+  'enterprise.requirement_revised': operatingSpec('workload_requirement'),
   'enterprise.operating_model_revised': operatingSpec('operating_model'),
   'enterprise.demand_policy_revised': operatingSpec('demand_policy'),
   'enterprise.redeployment_plan_revised': operatingSpec('redeployment_plan'),
@@ -318,6 +320,9 @@ const fields = (value: unknown): boolean =>
         'consumerScope',
         'organizationalUnitId',
         'effectivePeriod',
+        'lifecycleState',
+        'outcomeDefinitionRevisionIds',
+        'requirementRevisionId',
         'ownerRoleId',
         'projectWorkloadRevisionIds',
         'operatingModelRevisionId',
@@ -373,6 +378,8 @@ const observationDetails = {
 }
 
 const ENTERPRISE_AUDIT_DETAILS = {
+  'enterprise.outcome_definition_revised': { ...revisionDetails, serviceId: uuid },
+  'enterprise.requirement_revised': { ...revisionDetails, serviceId: uuid },
   'enterprise.operating_model_revised': { ...revisionDetails, serviceId: uuid },
   'enterprise.demand_policy_revised': { ...revisionDetails, serviceId: uuid },
   'enterprise.redeployment_plan_revised': { ...revisionDetails, serviceId: uuid },

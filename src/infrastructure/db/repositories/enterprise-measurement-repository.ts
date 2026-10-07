@@ -93,12 +93,33 @@ export class DrizzleEnterpriseMeasurementRepository implements EnterpriseMeasure
       row.time_zone === value.period.timeZone
     )
   }
+  private async revisionParent(
+    table: 'outcome_definition_revisions' | 'workload_requirement_revisions',
+    revision: OutcomeDefinitionRevision | WorkloadRequirementRevision,
+  ): Promise<void> {
+    const guard = await this.database.execute(
+      sql`update business_services set generation=generation where organization_id=${revision.organizationId} and data_mode=${revision.dataMode} and id=${revision.serviceId} and archived_at is null returning id`,
+    )
+    if (guard.rows.length !== 1) throw new PlatformError('NOT_FOUND')
+    const result = await this.database.execute(
+      sql`select id,revision_no from ${sql.raw(table)} where organization_id=${revision.organizationId} and data_mode=${revision.dataMode} and entity_id=${revision.entityId} order by revision_no desc limit 1`,
+    )
+    const latest = result.rows[0]
+    if (
+      latest === undefined
+        ? revision.parentRevisionId !== null || revision.revisionNo !== 1
+        : !sameId(latest.id, revision.parentRevisionId) ||
+          revision.revisionNo !== Number(latest.revision_no) + 1
+    )
+      throw new PlatformError('STALE_REVISION')
+  }
   async insertOutcomeDefinition(revision: OutcomeDefinitionRevision): Promise<void> {
     this.write()
     const value = outcomeDefinitionRevisionSchema.parse(revision)
     assertOutcomeDefinitionRevision(value)
     if (enterpriseMeasurementRevisionHash(value) !== value.payloadHash)
       throw new PlatformError('INTEGRITY_VIOLATION')
+    await this.revisionParent('outcome_definition_revisions', value)
     await this.database
       .execute(sql`insert into outcome_definition_revisions (id,organization_id,data_mode,service_id,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,status,outcome_kind,outcome_unit,unit,population_id,period_start,period_end,time_zone)
       values (${value.id},${value.organizationId},${value.dataMode},${value.serviceId},${value.entityId},${value.revisionNo},${value.parentRevisionId},${value.schemaVersion},${value.payloadHash},${JSON.stringify(value)}::jsonb,${value.createdBy},${new Date(value.createdAt)},${value.status},${value.outcomeKind},${value.outcomeUnit},${value.unit},${value.populationId},${new Date(value.period.start)},${new Date(value.period.end)},${value.period.timeZone})`)
@@ -132,6 +153,7 @@ export class DrizzleEnterpriseMeasurementRepository implements EnterpriseMeasure
     assertWorkloadRequirementRevision(value, definition)
     if (enterpriseMeasurementRevisionHash(value) !== value.payloadHash)
       throw new PlatformError('INTEGRITY_VIOLATION')
+    await this.revisionParent('workload_requirement_revisions', value)
     await this.database
       .execute(sql`insert into workload_requirement_revisions (id,organization_id,data_mode,service_id,entity_id,revision_no,parent_revision_id,schema_version,payload_hash,payload,created_by,created_at,definition_revision_id,status,unit,population_id,period_start,period_end,time_zone)
       values (${value.id},${value.organizationId},${value.dataMode},${value.serviceId},${value.entityId},${value.revisionNo},${value.parentRevisionId},${value.schemaVersion},${value.payloadHash},${JSON.stringify(value)}::jsonb,${value.createdBy},${new Date(value.createdAt)},${value.definitionRevisionId},${value.status},${value.unit},${value.populationId},${new Date(value.period.start)},${new Date(value.period.end)},${value.period.timeZone})`)

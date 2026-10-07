@@ -8,6 +8,9 @@ export interface BusinessServiceFieldsDto {
   readonly consumerScope: string
   readonly organizationalUnitId: string | null
   readonly effectivePeriod: EnterprisePeriod
+  readonly lifecycleState?: BusinessServiceRevision['lifecycleState']
+  readonly outcomeDefinitionRevisionIds?: readonly string[]
+  readonly requirementRevisionId?: string | null
 }
 export interface BusinessServiceViewDto {
   readonly service: BusinessService

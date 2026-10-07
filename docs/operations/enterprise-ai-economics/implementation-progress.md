@@ -156,3 +156,11 @@ CSV는 expectedFingerprint와 full/restricted 선택을 필수로 받습니다. 
 ### 2026-10-07 TC 엔진 소스 아티팩트 고정
 
 순수TC엔진 runtime소스49개의LF정규화 바이트·경로·generatorHash를 고정하고신규Result3와inputManifest/inputHash/fingerprint에engineArtifactHash를기록했습니다. 신규writer는현재artifact만허용하고과거미기록Result3는원래문서·해시·지문으로복원하며새write를거부합니다. 자기해시가맞는다른artifact위조·header/manifest불일치·실제linked근거chain·현재권리HTTP·과거복원4파일34시험과typecheck/변경lint/arch/db:check/sourcecheck가통과했습니다. [소스artifact보고서](tca-engine-artifact.md)에정확hash와legacy경계를기록했습니다. 배포바이너리hash나전체제품180인수를주장하지않습니다.
+
+
+### 2026-10-07 서비스 정의·요구 조건·활성화 명령
+
+결과정의/요구조건의typed불변저장·현재역할/measurement접근·부모개정대사·동일tx등록감사와2Next경로를연결했습니다. 서비스revise에서명시적으로고정정의/요구조건을채택해active가될수있으며과거service개정과측정은그대로입니다. 실제HTTP RED의감사필드whitelist를수리한뒤신규4+기존서비스/측정10=14시험,typecheck/sourceartifact검사가통과했습니다. [연결보고서](service-outcomes-integration.md)에정확API와합성fixture경계를기록했습니다. 프로젝트업무매핑/운영모델포인터/실제S03/PG두session은남아E03-1과180제품기준을완료로올리지않았습니다.
+
+
+서비스연결 후 기존Result1/2·decisionscenario계약+실제관측교차3파일44시험도통과했습니다. 변경ESLint warning0/arch1427modules7095deps이며 TCsourceartifact해시는유지됩니다.

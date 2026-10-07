@@ -43,6 +43,9 @@ const fields = {
 }
 const createBody = z.strictObject({ dataMode: enterpriseDataModeSchema, ...fields })
 const reviseBody = createBody.extend({
+  lifecycleState: z.enum(['proposed', 'active', 'suspended', 'retired']).optional(),
+  outcomeDefinitionRevisionIds: z.array(enterpriseUuidSchema).max(1000).optional(),
+  requirementRevisionId: enterpriseUuidSchema.nullable().optional(),
   expectedRevisionId: enterpriseUuidSchema,
   expectedGeneration: z.number().int().positive(),
 })

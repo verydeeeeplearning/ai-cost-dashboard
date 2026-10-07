@@ -29,6 +29,8 @@ export const ORGANIZATION_ROLE_DESCRIPTIONS = {
 } as const
 
 export const AUDIT_ACTION_LABELS = {
+  'enterprise.outcome_definition_revised': '업무 결과 정의 개정',
+  'enterprise.requirement_revised': '업무 요구 조건 개정',
   'enterprise.operating_model_revised': '업무 운영 모델 개정',
   'enterprise.demand_policy_revised': '수요 정책 개정',
   'enterprise.redeployment_plan_revised': '재투입 계획 개정',

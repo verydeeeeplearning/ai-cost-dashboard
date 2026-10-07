@@ -255,10 +255,14 @@ export class BusinessServices {
       payloadHash: '0'.repeat(64),
       createdAt: now.toISOString(),
       createdBy,
-      lifecycleState: previous?.lifecycleState ?? 'proposed',
-      outcomeDefinitionRevisionIds: previous?.outcomeDefinitionRevisionIds ?? [],
+      lifecycleState: input.fields.lifecycleState ?? previous?.lifecycleState ?? 'proposed',
+      outcomeDefinitionRevisionIds:
+        input.fields.outcomeDefinitionRevisionIds ?? previous?.outcomeDefinitionRevisionIds ?? [],
       operatingModelRevisionId: previous?.operatingModelRevisionId ?? null,
-      requirementRevisionId: previous?.requirementRevisionId ?? null,
+      requirementRevisionId:
+        input.fields.requirementRevisionId === undefined
+          ? (previous?.requirementRevisionId ?? null)
+          : input.fields.requirementRevisionId,
     }
     assertBusinessServiceRevision(revision)
     return {
