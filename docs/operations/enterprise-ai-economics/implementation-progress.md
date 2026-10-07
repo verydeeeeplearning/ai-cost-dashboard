@@ -109,3 +109,11 @@ UI 후속 `19a6349`를 `612324e`로 통합했습니다. 계약 전환·수요 �
 TC 입력7·결과3은 고정 결과 정의의 hash·기간·업무·모집단·단위를 대사합니다. 계획 분모의 observed 라벨은 거부합니다. 별도 `tca_evaluations`와 로컬 이행안 `0030`은 기존 calculation_runs를 변경하지 않고 고정 실행을 저장합니다. 저장·조회 시 strict reader와 실제 고정 원장 재계산을 대사하며 불변 UPDATE/DELETE/TRUNCATE, 조직·모드 격리, 전체 rollback을 검증합니다. ledger 외래키는 기존 복합 unique4(org/mode/id/boundary)에 맞췄습니다. 공통 UoW 포트 생성 함수를 분리하여 관측 adapter가 같은 transaction에 결합할 수 있게 했습니다. 번호 이행안은 격리 PGlite에만 적용했으며 운영 DB는 변경하지 않았습니다. HTTP·UI TC 연결과 유한 reader 등록은 후속으로 남습니다.
 
 관측 감사의 7개 사건과 TC 저장 사건을 공통 사전에 등록했습니다. 신규 미등록 RED 8개를 확인한 뒤 기존 투자·근거 감사와 함께 42개 시험, typecheck와 변경 lint가 통과했습니다. 본문·금액·개인정보는 허용하지 않으며 sourceHash/null, 고정 개정, 제한된 자료 종류만 기록합니다. 관측의 실제 callback/UoW 연결은 leaf 통합에서 이어갑니다.
+
+### 2026-10-07 관측·투자 leaf 및 실제 근거 사슬 DB 통합
+
+관측 최종 `1098dec`(통합 `8961fd6`)과 투자 최종 `086a522`(통합 `842fd76`)을 반영했습니다. 관측의 측정·매출·Economic1 저장 계약과 투자 조합·승인·예산·소비·자본 저장 계약을 보존했습니다. worker 보고의 국소 검증은 전체제품 수용 판정과 분리합니다.
+
+근거 연결 원장에 대한 교차 RED를 두 단계로 보존했습니다. 기존 저장소의 blanket 거부를 `c1e4704`에서 실제 고정 출처·캡처·권리·적용 판단 대사로 바꿨지만, 실제 migrated disk PGlite는 기존0026 trigger에서 다시 실패했습니다. 기존0026은 변경하지 않고 추가0032에서 같은 참조 사슬 및 현재 권리·출처 상태를 검사하도록 갱신했습니다. TC manifest는 비용행 ID/hash뿐 아니라 source/capture(raw hash·mode·조회시각)/evidence/captureRights/processingRights/applicability ID/hash를 고정합니다. 새 실행 저장은 현재 read/process/internal_report 및 processingRights head를 확인하며 과거 조회는 고정 개정만 복원합니다.
+
+worker의 실제 diskDB 교차12시험이 통합에서 PASS했습니다. evidence=[]인 독립control6개를 근거 연결STRICT6개 대신 사용하지 않았습니다. source정정·철회·권리회수·만료 및 새 inputHash 저장 거부를 확인했습니다. TC owning·원장·실행25시험, 추가 migration을 적용한 원장·실행·관측26시험 및 db:check가 통과했습니다. 국소 합성 fixture이며 실제 고객 연결 검증을 의미하지 않습니다. 번호0031은 관측4table 복합FK와 불변·truncate 보호를 연결한 로컬 이행안입니다. 운영 DB에는 적용하지 않았습니다. 전체180 기준과11화면의 서버 연결 판정은 후속 검증입니다.

@@ -10,9 +10,12 @@ import {
   uniqueIndex,
   uuid,
   customType,
+  type PgTableExtraConfigValue,
 } from 'drizzle-orm/pg-core'
 import { businessServices } from './enterprise-context'
 import { users } from './identity'
+import { tcaLedgerRevisions } from './tca-ledger'
+import { outcomeDefinitionRevisions, measurementDatasetRevisions } from './enterprise-measurements'
 const bytea = customType<{ data: Uint8Array }>({ dataType: () => 'bytea' })
 const scope = () => ({
   id: uuid('id').primaryKey(),
@@ -31,7 +34,34 @@ export const observationEntities = pgTable(
     targetRevisionId: uuid('target_revision_id'),
     causeKey: text('cause_key'),
   },
-  (t) => [
+  (t): PgTableExtraConfigValue[] => [
+    check('ck_observation_entity_mode', sql`${t.dataMode} in ('demo','customer')`),
+    check('ck_observation_entity_generation', sql`${t.generation}>=0`),
+    foreignKey({
+      name: 'fk_observation_current',
+      columns: [t.organizationId, t.dataMode, t.serviceId, t.recordKind, t.id, t.currentRevisionId],
+      foreignColumns: [
+        observationRevisions.organizationId,
+        observationRevisions.dataMode,
+        observationRevisions.serviceId,
+        observationRevisions.recordKind,
+        observationRevisions.entityId,
+        observationRevisions.id,
+      ],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'fk_observation_condition',
+      columns: [t.organizationId, t.dataMode, t.serviceId, t.conditionRevisionId],
+      foreignColumns: [
+        observationRevisions.organizationId,
+        observationRevisions.dataMode,
+        observationRevisions.serviceId,
+        observationRevisions.id,
+      ],
+    }).onDelete('restrict'),
+    uniqueIndex('ux_observation_signal_cause')
+      .on(t.organizationId, t.dataMode, t.conditionRevisionId, t.targetRevisionId, t.causeKey)
+      .where(sql`${t.recordKind}='review_signal'`),
     uniqueIndex('ux_observation_entity_owner').on(
       t.organizationId,
       t.dataMode,
@@ -67,7 +97,47 @@ export const observationRevenueImports = pgTable(
     generation: integer('generation').notNull().default(0),
     validationHash: text('validation_hash'),
   },
-  (t) => [
+  (t): PgTableExtraConfigValue[] => [
+    check('ck_observation_revenue_mode', sql`${t.dataMode} in ('demo','customer')`),
+    check(
+      'ck_observation_revenue_state',
+      sql`${t.state} in ('preview','validated','confirmed','rejected')`,
+    ),
+    check('ck_observation_revenue_generation', sql`${t.generation}>=0`),
+    check(
+      'ck_observation_revenue_hash',
+      sql`${t.sourceHash} ~ '^[a-f0-9]{64}$' and (${t.validationHash} is null or ${t.validationHash} ~ '^[a-f0-9]{64}$')`,
+    ),
+    check('ck_observation_revenue_bytes', sql`octet_length(${t.rawBytes})<=5242880`),
+    foreignKey({
+      name: 'fk_observation_revenue_service',
+      columns: [t.organizationId, t.serviceId, t.dataMode],
+      foreignColumns: [
+        businessServices.organizationId,
+        businessServices.id,
+        businessServices.dataMode,
+      ],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'fk_observation_revenue_definition',
+      columns: [t.organizationId, t.dataMode, t.serviceId, t.definitionRevisionId],
+      foreignColumns: [
+        outcomeDefinitionRevisions.organizationId,
+        outcomeDefinitionRevisions.dataMode,
+        outcomeDefinitionRevisions.serviceId,
+        outcomeDefinitionRevisions.id,
+      ],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'fk_observation_revenue_segment',
+      columns: [t.organizationId, t.dataMode, t.serviceId, t.segmentRevisionId],
+      foreignColumns: [
+        observationRevisions.organizationId,
+        observationRevisions.dataMode,
+        observationRevisions.serviceId,
+        observationRevisions.id,
+      ],
+    }).onDelete('restrict'),
     uniqueIndex('ux_observation_revenue_source').on(
       t.organizationId,
       t.dataMode,
@@ -101,7 +171,92 @@ export const observationRevisions = pgTable(
     boundaryRevisionId: uuid('boundary_revision_id'),
     outcomeDatasetRevisionId: uuid('outcome_dataset_revision_id'),
   },
-  (t) => [
+  (t): PgTableExtraConfigValue[] => [
+    check(
+      'ck_observation_revision_no',
+      sql`${t.revisionNo}>=1 and (${t.revisionNo}=1)=(${t.parentRevisionId} is null)`,
+    ),
+    check('ck_observation_revision_schema', sql`${t.schemaVersion}=1`),
+    check('ck_observation_revision_hash', sql`${t.payloadHash} ~ '^[a-f0-9]{64}$'`),
+    foreignKey({
+      name: 'fk_observation_parent',
+      columns: [
+        t.organizationId,
+        t.dataMode,
+        t.serviceId,
+        t.recordKind,
+        t.entityId,
+        t.parentRevisionId,
+      ],
+      foreignColumns: [
+        observationRevisions.organizationId,
+        observationRevisions.dataMode,
+        observationRevisions.serviceId,
+        observationRevisions.recordKind,
+        observationRevisions.entityId,
+        observationRevisions.id,
+      ],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'fk_observation_definition',
+      columns: [t.organizationId, t.dataMode, t.serviceId, t.definitionRevisionId],
+      foreignColumns: [
+        outcomeDefinitionRevisions.organizationId,
+        outcomeDefinitionRevisions.dataMode,
+        outcomeDefinitionRevisions.serviceId,
+        outcomeDefinitionRevisions.id,
+      ],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'fk_observation_segment',
+      columns: [t.organizationId, t.dataMode, t.serviceId, t.segmentRevisionId],
+      foreignColumns: [
+        observationRevisions.organizationId,
+        observationRevisions.dataMode,
+        observationRevisions.serviceId,
+        observationRevisions.id,
+      ],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'fk_observation_revision_condition',
+      columns: [t.organizationId, t.dataMode, t.serviceId, t.conditionRevisionId],
+      foreignColumns: [
+        observationRevisions.organizationId,
+        observationRevisions.dataMode,
+        observationRevisions.serviceId,
+        observationRevisions.id,
+      ],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'fk_observation_import',
+      columns: [t.organizationId, t.dataMode, t.serviceId, t.sourceImportId],
+      foreignColumns: [
+        observationRevenueImports.organizationId,
+        observationRevenueImports.dataMode,
+        observationRevenueImports.serviceId,
+        observationRevenueImports.id,
+      ],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'fk_observation_economic_cost',
+      columns: [t.organizationId, t.dataMode, t.costLedgerRevisionId, t.boundaryRevisionId],
+      foreignColumns: [
+        tcaLedgerRevisions.organizationId,
+        tcaLedgerRevisions.dataMode,
+        tcaLedgerRevisions.id,
+        tcaLedgerRevisions.boundaryRevisionId,
+      ],
+    }).onDelete('restrict'),
+    foreignKey({
+      name: 'fk_observation_economic_outcome',
+      columns: [t.organizationId, t.dataMode, t.serviceId, t.outcomeDatasetRevisionId],
+      foreignColumns: [
+        measurementDatasetRevisions.organizationId,
+        measurementDatasetRevisions.dataMode,
+        measurementDatasetRevisions.serviceId,
+        measurementDatasetRevisions.id,
+      ],
+    }).onDelete('restrict'),
     uniqueIndex('ux_observation_revision_owner').on(
       t.organizationId,
       t.dataMode,
@@ -141,7 +296,7 @@ export const observationEconomicValueRevisions = pgTable(
     valueRevisionId: uuid('value_revision_id').notNull(),
     position: integer('position').notNull(),
   },
-  (t) => [
+  (t): PgTableExtraConfigValue[] => [
     uniqueIndex('ux_observation_economic_position').on(t.economicRevisionId, t.position),
     uniqueIndex('ux_observation_economic_value').on(t.economicRevisionId, t.valueRevisionId),
     foreignKey({
