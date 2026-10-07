@@ -150,3 +150,9 @@ export {
   enterpriseOperatingRevisions,
   enterpriseRedeploymentEvents,
 } from './enterprise-operations'
+export {
+  projectWorkloadRegistrationRevisions,
+  workloadSplitPolicies,
+  workloadSplitPolicyRevisions,
+  workloadSplitAllocations,
+} from './enterprise-workload-mapping'

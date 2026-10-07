@@ -169,3 +169,8 @@ CSV는 expectedFingerprint와 full/restricted 선택을 필수로 받습니다. 
 ### 2026-10-07 업무 매핑 공통 계약 준비
 
 별도WorkloadMappingUnitOfWork 계약을 합의하고 capability/workload_mappings 기본false flag/감사3개를 준비했습니다. 원문·수량·금액을 감사details에 넣지 않고 최초before null/after UUID를 요구합니다. 전체감사사전의누락된기존14개와신규3개를명시인수표로갱신한뒤5파일47시험/typecheck/변경ESLint warning0가통과했습니다. [계약보고서](workload-mapping-common-contract.md)에범위를기록했습니다. 0034는매핑에예약하며leaf/동일tx감사/서버/S03저장검증은후속입니다. 55작업·180제품판정은변경하지않았습니다.
+
+
+### 2026-10-07 매핑 공통 UoW·0034·로컬 복원
+
+별도 매핑 UoW를 같은 tx에 결합하고0034의등록/분할4table·고정scenario head 복합FK·payload/hash/수량/기간/배분/선형head/immutable 보호를 연결했습니다. 정책 identity 보강16행은worker최종제안에서 포함했습니다. 원천table정의를 분리해schema순환을 제거했고 strict등록/정책reader를암호화로컬복원에연결했습니다. 신규common3+typed/domain/service17=20시험, 분리후common/typed5+관측교차17=22시험, typecheck/변경lint/arch/db:check135tables가통과했습니다. [공통연결보고서](workload-mapping-common-integration.md)에SQL개발중RED와교정·actual PGlite/demo합성경계를기록했습니다. 최종leaf/HTTP/Next10경로와S02/S03·독립PG경합은후속이며55/180제품완료판정은변경하지않았습니다.

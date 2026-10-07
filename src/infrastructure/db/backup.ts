@@ -23,6 +23,9 @@ import type { EnterpriseScope } from '@/domain/enterprise/context'
 import { DrizzleEnterpriseObservationRepository } from './repositories/enterprise-observation-repository'
 import type { ObservationKind } from '@/domain/enterprise/observation-record'
 import { DrizzleEnterpriseOperatingRepository } from './repositories/enterprise-operating-repository'
+import { createEnterpriseReadPorts } from './enterprise-unit-of-work'
+import { DrizzleWorkloadMappingRepository } from './repositories/workload-mapping-repository'
+import { DrizzleWorkloadSplitPolicyRepository } from './repositories/workload-split-policy-repository'
 
 const MAGIC = Buffer.from('ACDBBACK1')
 const MAX_SQL_BYTES = 512 * 1024 * 1024
@@ -266,7 +269,23 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
   const costLedgers = new DrizzleCostLedgerRepository(db)
   const investmentPlans = new DrizzleEnterpriseInvestmentPlanRepository(db)
   const operations = new DrizzleEnterpriseOperatingRepository(db)
+  const common = createEnterpriseReadPorts(db)
+  const mappings = new DrizzleWorkloadMappingRepository(db, false, common)
+  const splitPolicies = new DrizzleWorkloadSplitPolicyRepository(db, false, common.services)
   const readers: readonly [string, (scope: EnterpriseScope, id: string) => Promise<unknown>][] = [
+    ['workload_split_policy_revisions', (scope, id) => splitPolicies.getRevision(scope, id)],
+    [
+      'project_workload_registration_revisions',
+      async (scope, id) => {
+        const found = await pg.query<{ project_workload_id: string; scenario_revision_id: string }>(
+          'select project_workload_id,scenario_revision_id from project_workload_registration_revisions where id=$1 and organization_id=$2 and data_mode=$3',
+          [id, scope.organizationId, scope.dataMode],
+        )
+        const row = found.rows[0]
+        if (!row) return null
+        return mappings.getRegistration(scope, row.project_workload_id, row.scenario_revision_id)
+      },
+    ],
     ['enterprise_operating_revisions', (scope, id) => operations.getRevision(scope, id)],
     ['business_service_revisions', (scope, id) => services.getRevision(scope, id)],
     [

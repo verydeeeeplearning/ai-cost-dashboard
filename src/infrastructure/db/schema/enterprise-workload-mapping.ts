@@ -14,7 +14,7 @@ import {
 } from 'drizzle-orm/pg-core'
 import { users } from './identity'
 import { scenarios, scenarioRevisions } from './projects'
-import { projectWorkloadMappings } from './enterprise-workloads'
+import { projectWorkloadMappings } from './enterprise-workload-sources'
 import { businessServiceRevisions } from './enterprise-context'
 const sourceColumns = () => ({
   organizationId: uuid('organization_id').notNull(),
@@ -26,7 +26,7 @@ const sourceColumns = () => ({
 const creatorColumns = () => ({
   createdBy: uuid('created_by')
     .notNull()
-    .references(() => users.id),
+    .references(() => users.id, { onDelete: 'no action' }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
 })
 export const projectWorkloadRegistrationRevisions = pgTable(
@@ -72,8 +72,8 @@ export const projectWorkloadRegistrationRevisions = pgTable(
     }),
     foreignKey({
       name: 'fk_workload_registration_head',
-      columns: [t.organizationId, t.scenarioHeadRevisionId],
-      foreignColumns: [scenarioRevisions.organizationId, scenarioRevisions.id],
+      columns: [t.scenarioId, t.scenarioHeadRevisionId],
+      foreignColumns: [scenarioRevisions.scenarioId, scenarioRevisions.id],
     }),
     check('ck_workload_registration_mode', sql`${t.dataMode} in ('demo','customer')`),
     check(
