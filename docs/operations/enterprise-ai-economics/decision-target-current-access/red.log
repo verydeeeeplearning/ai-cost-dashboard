@@ -1,0 +1,60 @@
+RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ❯ |db| test/integration/http/enterprise/decision-target-access.test.ts (6 tests | 6 failed) 8708ms
+   ❯ 외부 안건 대상의 현재 자료 권한 (6)
+     × resource 조회와 성공 재전송은 현재 권리를 검사하고 원문을 보존한다 4904ms
+     × contract 조회와 성공 재전송은 현재 권리를 검사하고 원문을 보존한다 870ms
+     × portfolio 조회와 성공 재전송은 현재 권리를 검사하고 원문을 보존한다 792ms
+     × resource 생성은 editor의 캐시 admin 자격으로 자료 읽기를 우회하지 못한다 702ms
+     × contract 생성은 editor의 캐시 admin 자격으로 자료 읽기를 우회하지 못한다 738ms
+     × portfolio 생성은 editor의 캐시 admin 자격으로 자료 읽기를 우회하지 못한다 700ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-target-access.test.ts > 외부 안건 대상의 현재 자료 권한 > resource 조회와 성공 재전송은 현재 권리를 검사하고 원문을 보존한다
+ FAIL  |db| test/integration/http/enterprise/decision-target-access.test.ts > 외부 안건 대상의 현재 자료 권한 > contract 조회와 성공 재전송은 현재 권리를 검사하고 원문을 보존한다
+ FAIL  |db| test/integration/http/enterprise/decision-target-access.test.ts > 외부 안건 대상의 현재 자료 권한 > portfolio 조회와 성공 재전송은 현재 권리를 검사하고 원문을 보존한다
+AssertionError: expected 200 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 200
+
+ ❯ test/integration/http/enterprise/decision-target-access.test.ts:61:27
+     59|     await role('viewer')
+     60|     const denied=await get()
+     61|     expect(denied.status).toBe(403)
+       |                           ^
+     62|     expect(JSON.stringify(denied.body)).not.toContain('9876543')
+     63|     await role('editor')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  |db| test/integration/http/enterprise/decision-target-access.test.ts > 외부 안건 대상의 현재 자료 권한 > resource 생성은 editor의 캐시 admin 자격으로 자료 읽기를 우회하지 못한다
+ FAIL  |db| test/integration/http/enterprise/decision-target-access.test.ts > 외부 안건 대상의 현재 자료 권한 > contract 생성은 editor의 캐시 admin 자격으로 자료 읽기를 우회하지 못한다
+ FAIL  |db| test/integration/http/enterprise/decision-target-access.test.ts > 외부 안건 대상의 현재 자료 권한 > portfolio 생성은 editor의 캐시 admin 자격으로 자료 읽기를 우회하지 못한다
+AssertionError: expected 201 to be 403 // Object.is equality
+
+- Expected
++ Received
+
+- 403
++ 201
+
+ ❯ test/integration/http/enterprise/decision-target-access.test.ts:75:27
+     73|     await role('editor')
+     74|     const denied=await r.create()
+     75|     expect(denied.status).toBe(403)
+       |                           ^
+     76|     expect(JSON.stringify(denied.body)).not.toContain('9876543')
+     77|     expect((await f.database.client.query('select count(*)::int as cou…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  00:52:40
+   Duration  12.94s (tests 68%, transform 23%, import 9%)

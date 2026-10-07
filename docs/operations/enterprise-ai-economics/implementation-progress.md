@@ -197,3 +197,7 @@ E03-2 leaf 872cfd1(통합 dfb33e5)을 반영했다. 0035에 두 외부 대상 ta
 ## 2026-10-07 고정 공개 환율 append0036
 
 기본/최신 환율 대신 불변 reference ID·hash·rate·원통화·보고통화를 앱과SQL에서 대사하는 고정 FX reader를 연결했다. 정식0036은 기존0026/0032를 수정하지 않으며 fixed evidence 권리검사를 유지한다. 실제 격리 PGlite FX4+lineage13+TC HTTP6=23시험 PASS(15:44:29UTC99.33초), 타입/lint/arch/dbcheck137/artifact49도 PASS다. 통과 수를 기능 완료로 환산하지 않는다. 구형 조직환율 mode 분류·배부/engine projection은 후속 범위이고 full E03-3/180 수용 완료는 선언하지 않는다. 상세 fixed-fx-integration.md에 합성/actual SQL/고객UNRUN을 구분했다.
+
+## 2026-10-07 외부 target 현재권한 canary 수리
+
+baseline34f6020 실제HTTP에서 resource/contract/portfolio viewer조회200·editor생성201의 자료권한 누락을6RED로 확인했다. 고정 target/portfolio 그래프의 source별교집합을 모든 안건 명령·조회·성공replay·과거선택 읽기에 연결했다. 같은6canary+serviceAPI9+common저장2=17GREEN(15:54:24UTC21.08초); 권한회수403·복원후같은body/SQLJSONBtext/감사건수 보존, 새쓰기거부후0업무행을 검증했다. 전체타입/소유lint/arch1466·7325/artifact49 PASS. 국소증거는 decision-target-current-access/README.md 및 red.log, 전체제품/실고객완료로확대하지않는다.
