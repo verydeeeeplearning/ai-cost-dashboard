@@ -1,0 +1,117 @@
+import 'server-only'
+import { createHash } from 'node:crypto'
+import { sql } from 'drizzle-orm'
+import type {
+  TcaEvaluationRecord,
+  TcaEvaluationRepository,
+} from '@/application/tca/ports/tca-evaluation-repository'
+import { TCA_ENGINE_VERSION, TCA_POLICY_VERSION } from '@/application/tca/documents'
+import { evaluateTca } from '@/application/tca/evaluate-tca'
+import { canonicalJson } from '@/application/mappers/canonical-json'
+import { PlatformError } from '@/application/platform/platform-errors'
+import {
+  assertEnterpriseScope,
+  assertEnterpriseTimestamp,
+  assertEnterpriseUuid,
+  assertSameEnterpriseScope,
+  type EnterpriseScope,
+} from '@/domain/enterprise/context'
+import { parseTcaResultDocument } from '@/infrastructure/persistence/tca-result-schema'
+import { DrizzleCostLedgerRepository } from './tca-ledger-repository'
+import { DrizzleEnterpriseMeasurementRepository } from './enterprise-measurement-repository'
+import type { PlatformDatabase } from './platform-database'
+
+type Row = Record<string, unknown>
+const same = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b).toLowerCase()
+const hasher = {
+  sha256Hex: async (value: string) => createHash('sha256').update(value).digest('hex'),
+}
+
+/** 신규 TC 실행만 저장한다. 구형 calculation_runs와 현재 표시 projection을 섞지 않는다. */
+export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
+  constructor(
+    private readonly database: PlatformDatabase,
+    private readonly writable = false,
+  ) {}
+  private async verify(record: TcaEvaluationRecord) {
+    assertEnterpriseScope(record)
+    assertEnterpriseUuid(record.id, 'id')
+    assertEnterpriseUuid(record.createdBy, 'createdBy')
+    assertEnterpriseTimestamp(record.createdAt, 'createdAt')
+    const document = parseTcaResultDocument(record.document)
+    assertSameEnterpriseScope(record, document.scenario.tca)
+    const manifest = document.inputManifest
+    const ledgers = new DrizzleCostLedgerRepository(this.database)
+    const boundary = await ledgers.getBoundaryRevision(record, manifest.boundaryRevisionId)
+    const ledger = await ledgers.getLedgerRevision(record, manifest.ledgerRevisionId)
+    if (boundary === null || ledger === null) throw new PlatformError('INTEGRITY_VIOLATION')
+    const definition =
+      manifest.outcomeDefinition === null
+        ? null
+        : await new DrizzleEnterpriseMeasurementRepository(this.database).getOutcomeDefinition(
+            record,
+            manifest.outcomeDefinition.id,
+          )
+    if (
+      manifest.outcomeDefinition !== null &&
+      (definition === null || definition.payloadHash !== manifest.outcomeDefinition.hash)
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    const reproduced = await evaluateTca(
+      { input: document.scenario, boundary, ledger, definition },
+      hasher,
+    )
+    if (canonicalJson(reproduced) !== canonicalJson(document))
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    return { document, definition }
+  }
+  async insert(record: TcaEvaluationRecord): Promise<void> {
+    if (!this.writable) throw new Error('TC 실행 저장은 쓰기 transaction에만 허용합니다.')
+    const { document, definition } = await this.verify(record)
+    const m = document.inputManifest
+    await this.database.execute(sql`insert into tca_evaluations
+      (id,organization_id,data_mode,boundary_revision_id,ledger_revision_id,definition_revision_id,definition_service_id,engine_version,policy_version,input_hash,result_hash,fingerprint,document,created_by,created_at)
+      values (${record.id},${record.organizationId},${record.dataMode},${m.boundaryRevisionId},${m.ledgerRevisionId},${m.outcomeDefinition?.id ?? null},${definition?.serviceId ?? null},${document.engineVersion},${document.policyVersion},${document.inputHash},${document.resultHash},${document.fingerprint},${JSON.stringify(document)}::jsonb,${record.createdBy},${new Date(record.createdAt)})`)
+  }
+  private async read(row: Row): Promise<TcaEvaluationRecord> {
+    const record: TcaEvaluationRecord = {
+      id: String(row.id),
+      organizationId: String(row.organization_id),
+      dataMode: row.data_mode === 'demo' ? 'demo' : 'customer',
+      createdBy: String(row.created_by),
+      createdAt: new Date(row.created_at as Date | string).toISOString(),
+      document: parseTcaResultDocument(row.document),
+    }
+    const { document, definition } = await this.verify(record)
+    const m = document.inputManifest
+    if (
+      !['demo', 'customer'].includes(String(row.data_mode)) ||
+      !same(row.boundary_revision_id, m.boundaryRevisionId) ||
+      !same(row.ledger_revision_id, m.ledgerRevisionId) ||
+      !same(row.definition_revision_id, m.outcomeDefinition?.id ?? null) ||
+      !same(row.definition_service_id, definition?.serviceId ?? null) ||
+      row.engine_version !== document.engineVersion ||
+      row.policy_version !== document.policyVersion ||
+      row.input_hash !== document.inputHash ||
+      row.result_hash !== document.resultHash ||
+      row.fingerprint !== document.fingerprint
+    )
+      throw new PlatformError('INTEGRITY_VIOLATION')
+    return record
+  }
+  async getById(scope: EnterpriseScope, id: string): Promise<TcaEvaluationRecord | null> {
+    const result = await this.database.execute(
+      sql`select * from tca_evaluations where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and id=${id}`,
+    )
+    return result.rows[0] === undefined ? null : this.read(result.rows[0])
+  }
+  async findByInputHash(
+    scope: EnterpriseScope,
+    inputHash: string,
+  ): Promise<TcaEvaluationRecord | null> {
+    const result = await this.database.execute(
+      sql`select * from tca_evaluations where organization_id=${scope.organizationId} and data_mode=${scope.dataMode} and engine_version=${TCA_ENGINE_VERSION} and policy_version=${TCA_POLICY_VERSION} and input_hash=${inputHash}`,
+    )
+    return result.rows[0] === undefined ? null : this.read(result.rows[0])
+  }
+}

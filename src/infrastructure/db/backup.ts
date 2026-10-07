@@ -16,6 +16,7 @@ import { DrizzleBusinessServiceRepository } from './repositories/business-servic
 import { DrizzleDecisionCaseRepository } from './repositories/decision-case-repository'
 import { DrizzleEnterpriseEvaluationRepository } from './repositories/enterprise-evaluation-repository'
 import { DrizzleEnterpriseMeasurementRepository } from './repositories/enterprise-measurement-repository'
+import { DrizzleTcaEvaluationRepository } from './repositories/tca-evaluation-repository'
 import { DrizzleCostLedgerRepository } from './repositories/tca-ledger-repository'
 import { DrizzleEnterpriseInvestmentPlanRepository } from './repositories/enterprise-investment-plan-repository'
 import type { EnterpriseScope } from '@/domain/enterprise/context'
@@ -257,6 +258,7 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
   const cases = new DrizzleDecisionCaseRepository(db)
   const evaluations = new DrizzleEnterpriseEvaluationRepository(db)
   const measurements = new DrizzleEnterpriseMeasurementRepository(db)
+  const tcaEvaluations = new DrizzleTcaEvaluationRepository(db)
   const costLedgers = new DrizzleCostLedgerRepository(db)
   const investmentPlans = new DrizzleEnterpriseInvestmentPlanRepository(db)
   const readers: readonly [string, (scope: EnterpriseScope, id: string) => Promise<unknown>][] = [
@@ -279,6 +281,7 @@ async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): 
     ['tca_boundary_revisions', (scope, id) => costLedgers.getBoundaryRevision(scope, id)],
     ['tca_cost_line_revisions', (scope, id) => costLedgers.getCostLineRevision(scope, id)],
     ['tca_ledger_revisions', (scope, id) => costLedgers.getLedgerRevision(scope, id)],
+    ['tca_evaluations', (scope, id) => tcaEvaluations.getById(scope, id)],
     [
       'enterprise_capital_plan_revisions',
       (scope, id) => investmentPlans.getCapitalRevision(scope, id),

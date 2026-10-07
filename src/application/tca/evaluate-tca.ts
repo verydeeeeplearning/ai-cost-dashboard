@@ -17,6 +17,10 @@ import {
 import { Decimal } from '@/domain/value-objects/decimal'
 import { Money } from '@/domain/value-objects/money'
 import {
+  assertOutcomeDefinitionRevision,
+  type OutcomeDefinitionRevision,
+} from '@/domain/enterprise/outcome-definition'
+import {
   TCA_ENGINE_VERSION,
   TCA_POLICY_VERSION,
   type ScenarioInput7,
@@ -61,6 +65,7 @@ export async function evaluateTca(
     readonly input: ScenarioInput7
     readonly boundary: CostBoundaryRevision
     readonly ledger: CostLedgerRevision
+    readonly definition?: OutcomeDefinitionRevision | null
   },
   hasher: Hasher,
 ): Promise<ResultDocument3> {
@@ -82,9 +87,29 @@ export async function evaluateTca(
   for (const line of ledger.lines) await requireHash(line, hasher)
   const evaluated = evaluateCostLedger(boundary, ledger)
   const outcome = plan.outcome
+  const definition = input.definition ?? null
+  if (plan.outcomeDefinitionRevisionId !== null) {
+    if (definition === null || definition.id !== plan.outcomeDefinitionRevisionId)
+      throw new PlatformError('NOT_FOUND')
+    assertOutcomeDefinitionRevision(definition)
+    assertSameEnterpriseScope(plan, definition)
+    await requireHash(definition, hasher)
+    if (
+      boundary.target.type !== 'service' ||
+      definition.serviceId !== boundary.target.serviceId ||
+      !sameEnterprisePeriod(definition.period, boundary.period)
+    )
+      throw new PlatformError('VALIDATION_FAILED')
+  } else if (definition !== null) throw new PlatformError('VALIDATION_FAILED')
   let unitCost: CostValue = unknownCost('OUTCOME_NOT_MEASURED', ['outcome'])
   if (outcome.status === 'calculated') {
     if (
+      definition === null ||
+      definition.status !== 'complete' ||
+      definition.unit !== outcome.quantity.unit ||
+      definition.populationId !== outcome.quantity.populationId ||
+      definition.outcomeKind !== outcome.measurementKind ||
+      outcome.confidence !== 'assumed' ||
       outcome.definitionRevisionId !== plan.outcomeDefinitionRevisionId ||
       !sameEnterprisePeriod(outcome.quantity.period, boundary.period)
     )
@@ -109,6 +134,8 @@ export async function evaluateTca(
     ledgerRevisionId: ledger.id,
     ledgerHash: ledger.payloadHash,
     costLineRevisions: ledger.lines.map((line) => ({ id: line.id, hash: line.payloadHash })),
+    outcomeDefinition:
+      definition === null ? null : { id: definition.id, hash: definition.payloadHash },
     policyVersion: TCA_POLICY_VERSION,
   }
   const result = {

@@ -22,6 +22,143 @@ import { DrizzleEnterpriseBudgetLinkRepository } from './repositories/enterprise
 import { DrizzleEnterpriseEvidenceRepository } from './repositories/enterprise-evidence-repository'
 import { DrizzleEnterpriseEvidenceAccessReader } from './repositories/enterprise-evidence-access-reader'
 import { DrizzleEnterpriseInvestmentPlanRepository } from './repositories/enterprise-investment-plan-repository'
+import { DrizzleTcaEvaluationRepository } from './repositories/tca-evaluation-repository'
+
+/** 호출자가 연 transaction에 포트를 결합한다. 이 함수는 새 transaction을 열지 않는다. */
+export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadPorts {
+  const access = new DrizzleEnterpriseCurrentAccessReader(db)
+  const services = new DrizzleBusinessServiceRepository(db)
+  const cases = new DrizzleDecisionCaseRepository(db)
+  const evaluations = new DrizzleEnterpriseEvaluationRepository(db)
+  const measurements = new DrizzleEnterpriseMeasurementRepository(db)
+  const costLedgers = new DrizzleCostLedgerRepository(db)
+  const tcaEvaluations = new DrizzleTcaEvaluationRepository(db)
+  const resources = new DrizzleEnterpriseResourceRepository(db)
+  const portfolios = new DrizzleEnterprisePortfolioRepository(db)
+  const evidence = new DrizzleEnterpriseEvidenceRepository(db)
+  const commercialContracts = new DrizzleEnterpriseCommercialContractRepository(db, false, evidence)
+  const investmentPlans = new DrizzleEnterpriseInvestmentPlanRepository(db, false, evidence)
+  const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, false, evidence)
+  return {
+    tcaEvaluations: {
+      getById: tcaEvaluations.getById.bind(tcaEvaluations),
+      findByInputHash: tcaEvaluations.findByInputHash.bind(tcaEvaluations),
+    },
+    investmentPlans: {
+      getCapitalPlan: investmentPlans.getCapitalPlan.bind(investmentPlans),
+      getConsumption: investmentPlans.getConsumption.bind(investmentPlans),
+      getCapitalRevision: investmentPlans.getCapitalRevision.bind(investmentPlans),
+      getConsumptionRevision: investmentPlans.getConsumptionRevision.bind(investmentPlans),
+    },
+    resources: {
+      getById: resources.getById.bind(resources),
+      getRevision: resources.getRevision.bind(resources),
+      getUsageRevision: resources.getUsageRevision.bind(resources),
+      getUsageSource: resources.getUsageSource.bind(resources),
+      getContractRevision: resources.getContractRevision.bind(resources),
+    },
+    allocations: { getAllocationRevision: resources.getAllocationRevision.bind(resources) },
+    commercialContracts: {
+      getById: commercialContracts.getById.bind(commercialContracts),
+      getRevision: commercialContracts.getRevision.bind(commercialContracts),
+    },
+    portfolios: {
+      getById: portfolios.getById.bind(portfolios),
+      getRevision: portfolios.getRevision.bind(portfolios),
+      getEvaluation: portfolios.getEvaluation.bind(portfolios),
+      listEvaluations: portfolios.listEvaluations.bind(portfolios),
+      getDecision: portfolios.getDecision.bind(portfolios),
+      getAuthorization: portfolios.getAuthorization.bind(portfolios),
+      getCurrentAuthorization: portfolios.getCurrentAuthorization.bind(portfolios),
+    },
+    budgetLinks: {
+      listAllocationPayments: budgetLinks.listAllocationPayments.bind(budgetLinks),
+      readFixedApprovedBaseline: budgetLinks.readFixedApprovedBaseline.bind(budgetLinks),
+      listAuthorizationLinks: budgetLinks.listAuthorizationLinks.bind(budgetLinks),
+    },
+    baselineMappings: { getMappingRevision: budgetLinks.getMappingRevision.bind(budgetLinks) },
+    evidence: {
+      getSource: evidence.getSource.bind(evidence),
+      getSourceRevision: evidence.getSourceRevision.bind(evidence),
+      getSourceControl: evidence.getSourceControl.bind(evidence),
+      getSourceState: evidence.getSourceState.bind(evidence),
+      getRightsRevision: evidence.getRightsRevision.bind(evidence),
+      getCapture: evidence.getCapture.bind(evidence),
+      getEvidence: evidence.getEvidence.bind(evidence),
+      readFixedEvidenceBinding: evidence.readFixedEvidenceBinding.bind(evidence),
+      readCaptureBytes: evidence.readCaptureBytes.bind(evidence),
+      requireCurrentRights: evidence.requireCurrentRights.bind(evidence),
+    },
+    costLedgers: {
+      getLedger: costLedgers.getLedger.bind(costLedgers),
+      getBoundaryRevision: costLedgers.getBoundaryRevision.bind(costLedgers),
+      getCostLineRevision: costLedgers.getCostLineRevision.bind(costLedgers),
+      getLedgerRevision: costLedgers.getLedgerRevision.bind(costLedgers),
+    },
+    fixedReferences: new DrizzleEnterpriseFixedReferenceReader(db),
+    measurements: {
+      getOutcomeDefinition: measurements.getOutcomeDefinition.bind(measurements),
+      getRequirement: measurements.getRequirement.bind(measurements),
+      getImport: measurements.getImport.bind(measurements),
+      getDatasetRevision: measurements.getDatasetRevision.bind(measurements),
+      currentDataset: measurements.currentDataset.bind(measurements),
+    },
+    cases: {
+      list: cases.list.bind(cases),
+      getById: cases.getById.bind(cases),
+      getRevision: cases.getRevision.bind(cases),
+      listRevisions: cases.listRevisions.bind(cases),
+      getAlternativeRevision: cases.getAlternativeRevision.bind(cases),
+      listAlternativeRevisions: cases.listAlternativeRevisions.bind(cases),
+    },
+    evaluations: {
+      getById: evaluations.getById.bind(evaluations),
+      listByCaseRevision: evaluations.listByCaseRevision.bind(evaluations),
+      getDecisionRecord: evaluations.getDecisionRecord.bind(evaluations),
+      getCurrentDecisionRecord: evaluations.getCurrentDecisionRecord.bind(evaluations),
+    },
+    currentAccess: { requireReadAccess: (request) => access.requireReadAccess(request) },
+    services: {
+      getById: services.getById.bind(services),
+      list: services.list.bind(services),
+      getRevision: services.getRevision.bind(services),
+      listRevisions: services.listRevisions.bind(services),
+      getProjectWorkload: services.getProjectWorkload.bind(services),
+      getWorkloadBindings: services.getWorkloadBindings.bind(services),
+      getWorkloadBindingRevision: services.getWorkloadBindingRevision.bind(services),
+      listWorkloadBindingRevisions: services.listWorkloadBindingRevisions.bind(services),
+    },
+  }
+}
+
+export function createEnterpriseTransactionalPorts(
+  db: PlatformDatabase,
+): EnterpriseTransactionalPorts {
+  const resources = new DrizzleEnterpriseResourceRepository(db, true)
+  const evidence = new DrizzleEnterpriseEvidenceRepository(db, true)
+  const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, true, evidence)
+  return {
+    tcaEvaluations: new DrizzleTcaEvaluationRepository(db, true),
+    investmentPlans: new DrizzleEnterpriseInvestmentPlanRepository(db, true, evidence),
+    resources,
+    allocations: resources,
+    commercialContracts: new DrizzleEnterpriseCommercialContractRepository(db, true, evidence),
+    portfolios: new DrizzleEnterprisePortfolioRepository(db, true),
+    budgetLinks,
+    baselineMappings: budgetLinks,
+    evidence,
+    evidenceAccess: new DrizzleEnterpriseEvidenceAccessReader(db, true),
+    costLedgers: new DrizzleCostLedgerRepository(db, true),
+    currentAccess: new DrizzleEnterpriseCurrentAccessReader(db, true),
+    services: new DrizzleBusinessServiceRepository(db, true),
+    cases: new DrizzleDecisionCaseRepository(db, true),
+    fixedReferences: new DrizzleEnterpriseFixedReferenceReader(db),
+    measurements: new DrizzleEnterpriseMeasurementRepository(db, true),
+    evaluations: new DrizzleEnterpriseEvaluationRepository(db, true),
+    audit: new DrizzleAuditLog(db),
+    idempotency: new DrizzleIdempotencyStore(db),
+  }
+}
 
 /** 평가 입력·결과·감사·멱등 완료를 같은 쓰기 snapshot에서 처리한다. */
 export class DrizzleEnterpriseUnitOfWork implements EnterpriseUnitOfWork {
@@ -31,108 +168,7 @@ export class DrizzleEnterpriseUnitOfWork implements EnterpriseUnitOfWork {
     return this.database.transaction(async (transaction) => {
       const db = transaction as unknown as PlatformDatabase
       await db.execute(sql`set transaction isolation level repeatable read read only`)
-      const access = new DrizzleEnterpriseCurrentAccessReader(db)
-      const services = new DrizzleBusinessServiceRepository(db)
-      const cases = new DrizzleDecisionCaseRepository(db)
-      const evaluations = new DrizzleEnterpriseEvaluationRepository(db)
-      const measurements = new DrizzleEnterpriseMeasurementRepository(db)
-      const costLedgers = new DrizzleCostLedgerRepository(db)
-      const resources = new DrizzleEnterpriseResourceRepository(db)
-      const portfolios = new DrizzleEnterprisePortfolioRepository(db)
-      const evidence = new DrizzleEnterpriseEvidenceRepository(db)
-      const commercialContracts = new DrizzleEnterpriseCommercialContractRepository(
-        db,
-        false,
-        evidence,
-      )
-      const investmentPlans = new DrizzleEnterpriseInvestmentPlanRepository(db, false, evidence)
-      const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, false, evidence)
-      return work({
-        investmentPlans: {
-          getCapitalPlan: investmentPlans.getCapitalPlan.bind(investmentPlans),
-          getConsumption: investmentPlans.getConsumption.bind(investmentPlans),
-          getCapitalRevision: investmentPlans.getCapitalRevision.bind(investmentPlans),
-          getConsumptionRevision: investmentPlans.getConsumptionRevision.bind(investmentPlans),
-        },
-        resources: {
-          getById: resources.getById.bind(resources),
-          getRevision: resources.getRevision.bind(resources),
-          getUsageRevision: resources.getUsageRevision.bind(resources),
-          getUsageSource: resources.getUsageSource.bind(resources),
-          getContractRevision: resources.getContractRevision.bind(resources),
-        },
-        allocations: { getAllocationRevision: resources.getAllocationRevision.bind(resources) },
-        commercialContracts: {
-          getById: commercialContracts.getById.bind(commercialContracts),
-          getRevision: commercialContracts.getRevision.bind(commercialContracts),
-        },
-        portfolios: {
-          getById: portfolios.getById.bind(portfolios),
-          getRevision: portfolios.getRevision.bind(portfolios),
-          getEvaluation: portfolios.getEvaluation.bind(portfolios),
-          listEvaluations: portfolios.listEvaluations.bind(portfolios),
-          getDecision: portfolios.getDecision.bind(portfolios),
-          getAuthorization: portfolios.getAuthorization.bind(portfolios),
-          getCurrentAuthorization: portfolios.getCurrentAuthorization.bind(portfolios),
-        },
-        budgetLinks: {
-          listAllocationPayments: budgetLinks.listAllocationPayments.bind(budgetLinks),
-          readFixedApprovedBaseline: budgetLinks.readFixedApprovedBaseline.bind(budgetLinks),
-          listAuthorizationLinks: budgetLinks.listAuthorizationLinks.bind(budgetLinks),
-        },
-        baselineMappings: { getMappingRevision: budgetLinks.getMappingRevision.bind(budgetLinks) },
-        evidence: {
-          getSource: evidence.getSource.bind(evidence),
-          getSourceRevision: evidence.getSourceRevision.bind(evidence),
-          getSourceControl: evidence.getSourceControl.bind(evidence),
-          getSourceState: evidence.getSourceState.bind(evidence),
-          getRightsRevision: evidence.getRightsRevision.bind(evidence),
-          getCapture: evidence.getCapture.bind(evidence),
-          getEvidence: evidence.getEvidence.bind(evidence),
-          readFixedEvidenceBinding: evidence.readFixedEvidenceBinding.bind(evidence),
-          readCaptureBytes: evidence.readCaptureBytes.bind(evidence),
-          requireCurrentRights: evidence.requireCurrentRights.bind(evidence),
-        },
-        costLedgers: {
-          getLedger: costLedgers.getLedger.bind(costLedgers),
-          getBoundaryRevision: costLedgers.getBoundaryRevision.bind(costLedgers),
-          getCostLineRevision: costLedgers.getCostLineRevision.bind(costLedgers),
-          getLedgerRevision: costLedgers.getLedgerRevision.bind(costLedgers),
-        },
-        fixedReferences: new DrizzleEnterpriseFixedReferenceReader(db),
-        measurements: {
-          getOutcomeDefinition: measurements.getOutcomeDefinition.bind(measurements),
-          getRequirement: measurements.getRequirement.bind(measurements),
-          getImport: measurements.getImport.bind(measurements),
-          getDatasetRevision: measurements.getDatasetRevision.bind(measurements),
-          currentDataset: measurements.currentDataset.bind(measurements),
-        },
-        cases: {
-          list: cases.list.bind(cases),
-          getById: cases.getById.bind(cases),
-          getRevision: cases.getRevision.bind(cases),
-          listRevisions: cases.listRevisions.bind(cases),
-          getAlternativeRevision: cases.getAlternativeRevision.bind(cases),
-          listAlternativeRevisions: cases.listAlternativeRevisions.bind(cases),
-        },
-        evaluations: {
-          getById: evaluations.getById.bind(evaluations),
-          listByCaseRevision: evaluations.listByCaseRevision.bind(evaluations),
-          getDecisionRecord: evaluations.getDecisionRecord.bind(evaluations),
-          getCurrentDecisionRecord: evaluations.getCurrentDecisionRecord.bind(evaluations),
-        },
-        currentAccess: { requireReadAccess: (request) => access.requireReadAccess(request) },
-        services: {
-          getById: services.getById.bind(services),
-          list: services.list.bind(services),
-          getRevision: services.getRevision.bind(services),
-          listRevisions: services.listRevisions.bind(services),
-          getProjectWorkload: services.getProjectWorkload.bind(services),
-          getWorkloadBindings: services.getWorkloadBindings.bind(services),
-          getWorkloadBindingRevision: services.getWorkloadBindingRevision.bind(services),
-          listWorkloadBindingRevisions: services.listWorkloadBindingRevisions.bind(services),
-        },
-      })
+      return work(createEnterpriseReadPorts(db))
     })
   }
 
@@ -140,29 +176,7 @@ export class DrizzleEnterpriseUnitOfWork implements EnterpriseUnitOfWork {
     return this.database.transaction(async (transaction) => {
       const db = transaction as unknown as PlatformDatabase
       await db.execute(sql`set transaction isolation level repeatable read read write`)
-      const resources = new DrizzleEnterpriseResourceRepository(db, true)
-      const evidence = new DrizzleEnterpriseEvidenceRepository(db, true)
-      const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, true, evidence)
-      return work({
-        investmentPlans: new DrizzleEnterpriseInvestmentPlanRepository(db, true, evidence),
-        resources,
-        allocations: resources,
-        commercialContracts: new DrizzleEnterpriseCommercialContractRepository(db, true, evidence),
-        portfolios: new DrizzleEnterprisePortfolioRepository(db, true),
-        budgetLinks,
-        baselineMappings: budgetLinks,
-        evidence,
-        evidenceAccess: new DrizzleEnterpriseEvidenceAccessReader(db, true),
-        costLedgers: new DrizzleCostLedgerRepository(db, true),
-        currentAccess: new DrizzleEnterpriseCurrentAccessReader(db, true),
-        services: new DrizzleBusinessServiceRepository(db, true),
-        cases: new DrizzleDecisionCaseRepository(db, true),
-        fixedReferences: new DrizzleEnterpriseFixedReferenceReader(db),
-        measurements: new DrizzleEnterpriseMeasurementRepository(db, true),
-        evaluations: new DrizzleEnterpriseEvaluationRepository(db, true),
-        audit: new DrizzleAuditLog(db),
-        idempotency: new DrizzleIdempotencyStore(db),
-      })
+      return work(createEnterpriseTransactionalPorts(db))
     })
   }
 

@@ -28,6 +28,7 @@ export interface TcaInputManifest {
   readonly ledgerRevisionId: string
   readonly ledgerHash: string
   readonly costLineRevisions: readonly { readonly id: string; readonly hash: string }[]
+  readonly outcomeDefinition: { readonly id: string; readonly hash: string } | null
   readonly policyVersion: typeof TCA_POLICY_VERSION
 }
 export type TcaPlanResult = Omit<CostLedgerEvaluation, 'total' | 'unallocated' | 'rows'> & {

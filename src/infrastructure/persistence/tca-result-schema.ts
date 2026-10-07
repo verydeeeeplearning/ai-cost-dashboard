@@ -21,6 +21,7 @@ const manifest = z.strictObject({
   ledgerRevisionId: enterpriseUuidSchema,
   ledgerHash: hash,
   costLineRevisions: z.array(z.strictObject({ id: enterpriseUuidSchema, hash })).max(10000),
+  outcomeDefinition: z.strictObject({ id: enterpriseUuidSchema, hash }).nullable(),
   policyVersion: z.literal(TCA_POLICY_VERSION),
 })
 const resultSchema = z
@@ -99,6 +100,7 @@ export function parseTcaResultDocument(raw: unknown): ResultDocument3 {
     plan.boundaryHash !== document.inputManifest.boundaryHash ||
     plan.ledgerRevisionId !== document.inputManifest.ledgerRevisionId ||
     plan.ledgerHash !== document.inputManifest.ledgerHash ||
+    plan.outcomeDefinitionRevisionId !== (document.inputManifest.outcomeDefinition?.id ?? null) ||
     canonicalJson(plan.outcome) !== canonicalJson(document.result.outcome) ||
     new Set(refs.map((ref) => ref.id)).size !== refs.length ||
     refs.length !== document.result.rows.length ||

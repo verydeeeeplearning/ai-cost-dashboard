@@ -137,3 +137,4 @@ export {
   enterpriseContractConsumptionRevisions,
   enterpriseContractConsumptionEventClaims,
 } from './enterprise-investment-plans'
+export { tcaEvaluations } from './tca-evaluations'

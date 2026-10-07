@@ -101,3 +101,9 @@ E02의 22개 기준은 leaf oracle PASS 16개와 전체제품 UNRUN 6개로 구�
 ### 2026-10-07 TC 입력7·결과3 계약 checkpoint
 
 구형 입력3~6과 결과1~2 reader를 유지하고 별도 typed TC 입력7·결과3 reader와 `tca-1.0.0`/`tca-recognition/1` 계산 경로를 추가했습니다. 고정 경계·원장·각 비용 줄 해시를 대사하고 원장은 한 번만 합산합니다. 전체 비용 미확인 시 부분합을 유지하며 단위 비용을 확정하지 않습니다. 신규 결과는 구형 engine으로 fallback하지 않고 입력·manifest·결과·fingerprint 해시를 함께 검사합니다. 국소 6개 시험/typecheck/소유 lint/포맷이 통과했습니다. DB 고정 저장·유한 형식 registry·현재 권한 projection/API·UI 연결은 후속이므로 E01-3/E03 완료를 표시하지 않습니다.
+
+### 2026-10-07 TC 고정 실행 DB와 UI 후속 통합
+
+UI 후속 `19a6349`를 `612324e`로 통합했습니다. 계약 전환·수요 보존·재투입 사건의 명시적 합성 브라우저 저장과 실제 고정 공개 출처 표시를 보존합니다. UI 판정은 PASS 12/FAIL 0/UNRUN 168이며 서버 저장·현재 권한·철회·CSV를 완료로 확대하지 않습니다. 180개 통합표는 leaf와 제품 판정을 분리한 채 이 증거를 연결했습니다.
+
+TC 입력7·결과3은 고정 결과 정의의 hash·기간·업무·모집단·단위를 대사합니다. 계획 분모의 observed 라벨은 거부합니다. 별도 `tca_evaluations`와 로컬 이행안 `0030`은 기존 calculation_runs를 변경하지 않고 고정 실행을 저장합니다. 저장·조회 시 strict reader와 실제 고정 원장 재계산을 대사하며 불변 UPDATE/DELETE/TRUNCATE, 조직·모드 격리, 전체 rollback을 검증합니다. ledger 외래키는 기존 복합 unique4(org/mode/id/boundary)에 맞췄습니다. 공통 UoW 포트 생성 함수를 분리하여 관측 adapter가 같은 transaction에 결합할 수 있게 했습니다. 번호 이행안은 격리 PGlite에만 적용했으며 운영 DB는 변경하지 않았습니다. HTTP·UI TC 연결과 유한 reader 등록은 후속으로 남습니다.

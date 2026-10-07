@@ -9,6 +9,7 @@ import type { EnterpriseEvaluationRepository } from './enterprise-evaluation-rep
 import type { EnterpriseFixedReferenceReader } from './fixed-reference-reader'
 import type { EnterpriseMeasurementRepository } from './measurement-repository'
 import type { CostLedgerRepository } from '@/application/tca/ports/cost-ledger-repository'
+import type { TcaEvaluationRepository } from '@/application/tca/ports/tca-evaluation-repository'
 import type {
   EnterpriseInvestmentReadPorts,
   EnterpriseInvestmentWritePorts,
@@ -18,6 +19,7 @@ import type { EnterpriseEvidenceWriteContext } from './evidence-unit-of-work'
 
 /** 읽기 snapshot에는 감사·멱등 완료·개정 저장 포트를 제공하지 않는다. */
 export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
+  readonly tcaEvaluations: Pick<TcaEvaluationRepository, 'getById' | 'findByInputHash'>
   readonly evidence: Pick<
     EnterpriseEvidenceRepository,
     | 'getSource'
@@ -73,6 +75,7 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
 
 export interface EnterpriseTransactionalPorts
   extends TransactionalPorts, EnterpriseInvestmentWritePorts, EnterpriseEvidenceWriteContext {
+  readonly tcaEvaluations: TcaEvaluationRepository
   readonly costLedgers: CostLedgerRepository
   readonly fixedReferences: EnterpriseFixedReferenceReader
   readonly measurements: EnterpriseMeasurementRepository

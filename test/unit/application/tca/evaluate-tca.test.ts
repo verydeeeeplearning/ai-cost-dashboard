@@ -9,6 +9,8 @@ import { scenarioInputSchema } from '@/infrastructure/persistence/scenario-schem
 import { canonicalJson } from '@/application/mappers/canonical-json'
 import { fixture } from '../../domain/tca/ledger-fixture'
 import { syntheticScenario } from '../../../support/application'
+import { measurementDefinition } from '../../../support/enterprise-measurements'
+import { enterpriseMeasurementRevisionHash } from '@/infrastructure/persistence/enterprise-measurement-schema'
 
 function sample() {
   const source = fixture()
@@ -38,6 +40,78 @@ function sample() {
 }
 
 describe('TC 입력7·결과3의 고정 평가', () => {
+  it('단위 비용은 고정된 완성 정의·모집단·기간과 합성 가정 분모에서 산정한다', async () => {
+    const data = sample()
+    if (data.boundary.target.type !== 'service') throw new Error('서비스 fixture 필요')
+    const value = {
+      ...measurementDefinition,
+      organizationId: data.boundary.organizationId,
+      dataMode: data.boundary.dataMode,
+      serviceId: data.boundary.target.serviceId,
+      period: data.boundary.period,
+    }
+    const definition = { ...value, payloadHash: enterpriseMeasurementRevisionHash(value) }
+    const outcome = {
+      status: 'calculated' as const,
+      quantity: {
+        value: '10000',
+        unit: 'item' as const,
+        period: definition.period,
+        populationId: definition.populationId,
+      },
+      definitionRevisionId: definition.id,
+      cohortComplete: true,
+      measurementKind: definition.outcomeKind,
+      confidence: 'assumed' as const,
+    }
+    const input = {
+      ...data.input,
+      tca: { ...data.input.tca, outcomeDefinitionRevisionId: definition.id, outcome },
+    }
+    const result = await evaluateTca({ ...data, input, definition }, new Sha256Hasher())
+    expect(result.result.unitCost).toEqual({
+      status: 'calculated',
+      value: { amount: '5450', currency: 'KRW' },
+    })
+    expect(result.inputManifest.outcomeDefinition).toEqual({
+      id: definition.id,
+      hash: definition.payloadHash,
+    })
+    expect(parseTcaResultDocument(result)).toEqual(result)
+    const zero = await evaluateTca(
+      {
+        ...data,
+        definition,
+        input: {
+          ...input,
+          tca: {
+            ...input.tca,
+            outcome: { ...outcome, quantity: { ...outcome.quantity, value: '0' } },
+          },
+        },
+      },
+      new Sha256Hasher(),
+    )
+    expect(zero.result.unitCost).toEqual({
+      status: 'not_applicable',
+      reasonCode: 'ZERO_VALID_OUTCOMES',
+    })
+    await expect(evaluateTca({ ...data, input }, new Sha256Hasher())).rejects.toMatchObject({
+      code: 'NOT_FOUND',
+    })
+    for (const changed of [
+      { ...outcome, confidence: 'observed' as const },
+      { ...outcome, quantity: { ...outcome.quantity, populationId: 'other-cohort' } },
+    ]) {
+      await expect(
+        evaluateTca(
+          { ...data, definition, input: { ...input, tca: { ...input.tca, outcome: changed } } },
+          new Sha256Hasher(),
+        ),
+      ).rejects.toMatchObject({ code: 'VALIDATION_FAILED' })
+    }
+  })
+
   it('TC 입력은 구형 엔진으로 내려가지 않고 원장 행만 한 번 합산한다', async () => {
     const data = sample()
     const result = await evaluateTca(data, new Sha256Hasher())
