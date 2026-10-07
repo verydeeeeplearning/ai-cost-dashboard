@@ -206,12 +206,40 @@ describe('TC 실제 공통 HTTP·고정 조회·권한 제한·CSV', () => {
   })
   it('process 회수와 철회는 새 처리·성공 재전송을 막고 과거 read를 유지한다', async () => {
     const first = await freeze()
-    await rights('allowed', 'denied')
-    expect((await call('tcaPreview', '/preview', { scenario: candidate() })).status).not.toBe(200)
-    expect((await call('tcaFreeze', '', first.body, first.key)).status).not.toBe(201)
+    const immutable = await f.database.client.query(
+      'select document::text from tca_evaluations order by id',
+    )
+    const denied = await rights('allowed', 'denied')
+    expect((await call('tcaPreview', '/preview', { scenario: candidate() })).status).toBe(403)
+    const replay = await call('tcaFreeze', '', first.body, first.key)
+    expect(replay.status).toBe(403)
+    expect(await replay.json()).toMatchObject({ code: 'EVIDENCE_ACCESS_REVOKED' })
+    expect((await f.database.client.query('select id from tca_evaluations')).rows).toHaveLength(2)
     expect(await (await call('tcaRead', `/${saved.record.id}?dataMode=demo`)).json()).toMatchObject(
       { access: 'available', document: saved.record.document },
     )
+    await new ReviewEnterpriseSourceRights(f.deps).execute(
+      f.actor,
+      f.context,
+      f.source.id,
+      {
+        ...evidenceRights,
+        permissions: {
+          ...evidenceRights.permissions,
+          read: 'allowed',
+          process: 'allowed',
+          internal_report: 'allowed',
+        },
+      },
+      { revisionId: denied.id, generation: denied.revisionNo },
+    )
+    const restored = await call('tcaFreeze', '', first.body, first.key)
+    expect(restored.status).toBe(201)
+    expect(await restored.json()).toEqual(first.record)
+    expect(
+      (await f.database.client.query('select document::text from tca_evaluations order by id'))
+        .rows,
+    ).toEqual(immutable.rows)
     await new ChangeEnterpriseEvidenceState(f.deps).execute(
       f.actor,
       f.context,

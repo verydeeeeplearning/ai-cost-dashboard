@@ -41,12 +41,36 @@ export async function requireTcaEvidenceAccess(
         ],
       })
     if (purpose === 'process') {
-      const processingRights = await tx.evidence.requireCurrentRights(
-        source.context,
-        source.id,
-        ['read', 'process', 'internal_report'],
-        context.now.toISOString(),
-      )
+      let processingRights
+      try {
+        processingRights = await tx.evidence.requireCurrentRights(
+          source.context,
+          source.id,
+          ['read', 'process', 'internal_report'],
+          context.now.toISOString(),
+        )
+      } catch (error) {
+        if (!(error instanceof PlatformError) || error.code !== 'VALIDATION_BLOCKED') throw error
+        const control = await tx.evidence.getSourceControl(source.context, source.id)
+        const rights = control?.currentRightsRevisionId
+          ? await tx.evidence.getRightsRevision(source.context, control.currentRightsRevisionId)
+          : null
+        if (control?.state === 'access_restricted')
+          throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+        if (rights !== null) {
+          const denied = (['read', 'process', 'internal_report'] as const)
+            .map((use) => decideEnterpriseSourceUse(rights, use, context.now.toISOString()))
+            .filter((decision) => !decision.allowed)
+          if (
+            denied.some((decision) =>
+              ['denied', 'expired', 'not_effective'].includes(decision.reason),
+            )
+          )
+            throw new PlatformError('EVIDENCE_ACCESS_REVOKED')
+          if (denied.length > 0) throw new PlatformError('VALIDATION_REQUIRED')
+        }
+        throw error
+      }
       result.push({ ...fixed, processingRights })
     } else {
       const control = await tx.evidence.getSourceControl(source.context, source.id)

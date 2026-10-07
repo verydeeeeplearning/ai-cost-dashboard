@@ -174,3 +174,8 @@ CSV는 expectedFingerprint와 full/restricted 선택을 필수로 받습니다. 
 ### 2026-10-07 매핑 공통 UoW·0034·로컬 복원
 
 별도 매핑 UoW를 같은 tx에 결합하고0034의등록/분할4table·고정scenario head 복합FK·payload/hash/수량/기간/배분/선형head/immutable 보호를 연결했습니다. 정책 identity 보강16행은worker최종제안에서 포함했습니다. 원천table정의를 분리해schema순환을 제거했고 strict등록/정책reader를암호화로컬복원에연결했습니다. 신규common3+typed/domain/service17=20시험, 분리후common/typed5+관측교차17=22시험, typecheck/변경lint/arch/db:check135tables가통과했습니다. [공통연결보고서](workload-mapping-common-integration.md)에SQL개발중RED와교정·actual PGlite/demo합성경계를기록했습니다. 최종leaf/HTTP/Next10경로와S02/S03·독립PG경합은후속이며55/180제품완료판정은변경하지않았습니다.
+
+
+### 2026-10-07 TC 현재 이용권 replay 상태코드 수리
+
+UI 서버시험의process회수422를 정확403으로 요구해RED를재현하고TC공유guard에서권리회수/만료와미확인자료를구분했습니다. E02수집저장계약은유지합니다. 현재역할/이용권검사후기존멱등응답을반환하며권리복권후원래201/문서SQLtext불변도확인했습니다. 실제HTTP6시험과공유guard영향관측17시험/type/lint/arch/artifact검사가통과했습니다. [수리보고서](tca-replay-rights-repair.md)는이전약한not201 oracle한계와RED/GREEN·합성actualDB범위를기록합니다. 전체서버브라우저재검사/180제품인수는후속입니다.
