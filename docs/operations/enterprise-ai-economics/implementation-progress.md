@@ -164,3 +164,8 @@ CSV는 expectedFingerprint와 full/restricted 선택을 필수로 받습니다. 
 
 
 서비스연결 후 기존Result1/2·decisionscenario계약+실제관측교차3파일44시험도통과했습니다. 변경ESLint warning0/arch1427modules7095deps이며 TCsourceartifact해시는유지됩니다.
+
+
+### 2026-10-07 업무 매핑 공통 계약 준비
+
+별도WorkloadMappingUnitOfWork 계약을 합의하고 capability/workload_mappings 기본false flag/감사3개를 준비했습니다. 원문·수량·금액을 감사details에 넣지 않고 최초before null/after UUID를 요구합니다. 전체감사사전의누락된기존14개와신규3개를명시인수표로갱신한뒤5파일47시험/typecheck/변경ESLint warning0가통과했습니다. [계약보고서](workload-mapping-common-contract.md)에범위를기록했습니다. 0034는매핑에예약하며leaf/동일tx감사/서버/S03저장검증은후속입니다. 55작업·180제품판정은변경하지않았습니다.

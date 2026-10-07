@@ -29,6 +29,38 @@ const observationSpec = (afterRevision = false, beforeRevision = false) =>
 
 /** 감사 기록에 허용하는 동작과 필드의 단일 정의다. */
 export const AUDIT_ACTION_SPECS = {
+  'enterprise.project_workload_registered': spec(
+    'project_workload',
+    ['projectId', 'projectWorkloadId', 'scenarioRevisionId', 'revisionId', 'dataMode'],
+    false,
+    true,
+  ),
+  'enterprise.workload_binding_revised': spec(
+    'workload_binding',
+    [
+      'projectId',
+      'projectWorkloadId',
+      'scenarioRevisionId',
+      'revisionId',
+      'dataMode',
+      'generation',
+    ],
+    false,
+    true,
+  ),
+  'enterprise.workload_split_policy_revised': spec(
+    'workload_split_policy',
+    [
+      'projectId',
+      'projectWorkloadId',
+      'scenarioRevisionId',
+      'revisionId',
+      'dataMode',
+      'generation',
+    ],
+    false,
+    true,
+  ),
   'enterprise.outcome_definition_revised': operatingSpec('outcome_definition'),
   'enterprise.requirement_revised': operatingSpec('workload_requirement'),
   'enterprise.operating_model_revised': operatingSpec('operating_model'),
@@ -356,6 +388,13 @@ const evaluationDetails = {
   restrictionCodes: codes,
 }
 const reservationDetails = { authorizationId: uuid, linkId: uuid, allocationId: uuid }
+const workloadRegistrationDetails = {
+  projectId: uuid,
+  projectWorkloadId: uuid,
+  scenarioRevisionId: uuid,
+  revisionId: uuid,
+  dataMode: revisionDetails.dataMode,
+}
 
 const nullableUuid = (value: unknown) => value === null || uuid(value)
 const nullableHash = (value: unknown) => value === null || hash(value)
@@ -378,6 +417,9 @@ const observationDetails = {
 }
 
 const ENTERPRISE_AUDIT_DETAILS = {
+  'enterprise.project_workload_registered': workloadRegistrationDetails,
+  'enterprise.workload_binding_revised': { ...workloadRegistrationDetails, generation },
+  'enterprise.workload_split_policy_revised': { ...workloadRegistrationDetails, generation },
   'enterprise.outcome_definition_revised': { ...revisionDetails, serviceId: uuid },
   'enterprise.requirement_revised': { ...revisionDetails, serviceId: uuid },
   'enterprise.operating_model_revised': { ...revisionDetails, serviceId: uuid },

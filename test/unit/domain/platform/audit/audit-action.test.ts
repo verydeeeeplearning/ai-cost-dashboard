@@ -2,6 +2,64 @@ import { describe, expect, it } from 'vitest'
 import { AUDIT_ACTION_SPECS } from '@/domain/platform/audit/audit-action'
 
 const expected: Readonly<Record<string, { target: string; details: readonly string[] }>> = {
+  'enterprise.project_workload_registered': {
+    target: 'project_workload',
+    details: ['projectId', 'projectWorkloadId', 'scenarioRevisionId', 'revisionId', 'dataMode'],
+  },
+  ...Object.fromEntries(
+    ['workload_binding', 'workload_split_policy'].map((target) => [
+      `enterprise.${target}_revised`,
+      {
+        target,
+        details: [
+          'projectId',
+          'projectWorkloadId',
+          'scenarioRevisionId',
+          'revisionId',
+          'dataMode',
+          'generation',
+        ],
+      },
+    ]),
+  ),
+  ...Object.fromEntries(
+    [
+      ['outcome_definition', 'outcome_definition'],
+      ['requirement', 'workload_requirement'],
+      ['operating_model', 'operating_model'],
+      ['demand_policy', 'demand_policy'],
+      ['redeployment_plan', 'redeployment_plan'],
+    ].map(([action, target]) => [
+      `enterprise.${action}_revised`,
+      { target, details: ['serviceId', 'revisionId', 'generation', 'dataMode'] },
+    ]),
+  ),
+  'enterprise.redeployment_event_recorded': {
+    target: 'redeployment_plan',
+    details: ['serviceId', 'revisionId', 'generation', 'dataMode', 'eventId', 'stage'],
+  },
+  ...Object.fromEntries(
+    ['previewed', 'validated', 'rejected', 'confirmed', 'replaced'].map((action) => [
+      `enterprise.measurement.${action}`,
+      {
+        target: 'enterprise_observation',
+        details: ['revisionId', 'generation', 'recordKind', 'sourceHash'],
+      },
+    ]),
+  ),
+  ...Object.fromEntries(
+    ['revised', 'evaluated'].map((action) => [
+      `enterprise.observation.${action}`,
+      {
+        target: 'enterprise_observation',
+        details: ['revisionId', 'generation', 'recordKind', 'sourceHash'],
+      },
+    ]),
+  ),
+  'enterprise.tca_evaluated': {
+    target: 'tca_evaluation',
+    details: ['runId', 'inputHash', 'resultHash', 'fingerprint', 'schemaVersion'],
+  },
   'enterprise.baseline_mapping_revised': {
     target: 'baseline_mapping',
     details: ['baselineId', 'projectId', 'revisionId', 'generation'],
@@ -235,6 +293,23 @@ const expected: Readonly<Record<string, { target: string; details: readonly stri
 }
 
 const revisions: Readonly<Record<string, readonly [boolean, boolean]>> = {
+  ...Object.fromEntries(
+    [
+      'project_workload_registered',
+      'workload_binding_revised',
+      'workload_split_policy_revised',
+      'outcome_definition_revised',
+      'requirement_revised',
+      'operating_model_revised',
+      'demand_policy_revised',
+      'redeployment_plan_revised',
+      'redeployment_event_recorded',
+      'measurement.confirmed',
+      'observation.revised',
+      'observation.evaluated',
+    ].map((action) => [`enterprise.${action}`, [false, true] as const]),
+  ),
+  'enterprise.measurement.replaced': [true, true],
   'enterprise.baseline_mapping_revised': [false, true],
   'enterprise.decision_case.created': [false, true],
   'enterprise.decision_case.revised': [true, true],

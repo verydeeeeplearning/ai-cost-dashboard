@@ -229,5 +229,6 @@ export function getEnterpriseCapabilities(): EnterpriseCapabilities {
     revenue: process.env.ENTERPRISE_REVENUE_WRITES_ENABLED === 'true',
     tca: process.env.ENTERPRISE_TCA_WRITES_ENABLED === 'true',
     operations: process.env.ENTERPRISE_OPERATIONS_WRITES_ENABLED === 'true',
+    workload_mappings: process.env.ENTERPRISE_WORKLOAD_MAPPING_WRITES_ENABLED === 'true',
   })
 }

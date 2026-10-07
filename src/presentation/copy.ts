@@ -29,6 +29,9 @@ export const ORGANIZATION_ROLE_DESCRIPTIONS = {
 } as const
 
 export const AUDIT_ACTION_LABELS = {
+  'enterprise.project_workload_registered': '프로젝트 업무 등록',
+  'enterprise.workload_binding_revised': '서비스 업무 매핑 개정',
+  'enterprise.workload_split_policy_revised': '업무 분할 정책 개정',
   'enterprise.outcome_definition_revised': '업무 결과 정의 개정',
   'enterprise.requirement_revised': '업무 요구 조건 개정',
   'enterprise.operating_model_revised': '업무 운영 모델 개정',
