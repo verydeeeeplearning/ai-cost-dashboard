@@ -1,0 +1,238 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "test/support/enterprise-ui-v6v7-playwright.config.ts",
+      "repair.spec.ts",
+      "-g",
+      "수리 공유 자원|수리 계약"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-v6v7-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/repair-r14/browser-run/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r14\\browser-run\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "repair.spec.ts",
+      "file": "repair.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "수리 공유 자원: 300만 60/30 배부·중단·900만→700만 조직 비용",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 32810,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table', { name: '고정 공유 비용 배부' })\nExpected substring: \u001b[32m\"900000\"\u001b[39m\nReceived string:    \u001b[31m\"업무 고정 개정배부 금액2648a7f4-7eaa-4a9f-b904-cb54bcfa26671800000 KRW69de2ee0-a231-4d48-868c-a672794054980 KRW\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('table', { name: '고정 공유 비용 배부' }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table', { name: '고정 공유 비용 배부' })\u001b[22m\n\u001b[2m    61 × locator resolved to <table aria-label=\"고정 공유 비용 배부\" class=\"screens-module__Rtglhq__table\">…</table>\u001b[22m\n\u001b[2m       - unexpected value \"업무 고정 개정배부 금액2648a7f4-7eaa-4a9f-b904-cb54bcfa26671800000 KRW69de2ee0-a231-4d48-868c-a672794054980 KRW\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table', { name: '고정 공유 비용 배부' })\nExpected substring: \u001b[32m\"900000\"\u001b[39m\nReceived string:    \u001b[31m\"업무 고정 개정배부 금액2648a7f4-7eaa-4a9f-b904-cb54bcfa26671800000 KRW69de2ee0-a231-4d48-868c-a672794054980 KRW\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('table', { name: '고정 공유 비용 배부' }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table', { name: '고정 공유 비용 배부' })\u001b[22m\n\u001b[2m    61 × locator resolved to <table aria-label=\"고정 공유 비용 배부\" class=\"screens-module__Rtglhq__table\">…</table>\u001b[22m\n\u001b[2m       - unexpected value \"업무 고정 개정배부 금액2648a7f4-7eaa-4a9f-b904-cb54bcfa26671800000 KRW69de2ee0-a231-4d48-868c-a672794054980 KRW\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:253:66",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                      "column": 66,
+                      "line": 253
+                    },
+                    "snippet": "  251 |   await evidence(page, 'repair-resource-allocation-source-removal')\n  252 |   await page.reload()\n> 253 |   await expect(page.getByRole('table', { name: '고정 공유 비용 배부' })).toContainText('900000')\n      |                                                                  ^\n  254 | })\n  255 |\n  256 | test('수리 독립 승인: 완전 비용 고정 참조·취소·선택·승인·예약·해제·재조회 보류', async ({"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                        "column": 66,
+                        "line": 253
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('table', { name: '고정 공유 비용 배부' })\nExpected substring: \u001b[32m\"900000\"\u001b[39m\nReceived string:    \u001b[31m\"업무 고정 개정배부 금액2648a7f4-7eaa-4a9f-b904-cb54bcfa26671800000 KRW69de2ee0-a231-4d48-868c-a672794054980 KRW\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('table', { name: '고정 공유 비용 배부' }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('table', { name: '고정 공유 비용 배부' })\u001b[22m\n\u001b[2m    61 × locator resolved to <table aria-label=\"고정 공유 비용 배부\" class=\"screens-module__Rtglhq__table\">…</table>\u001b[22m\n\u001b[2m       - unexpected value \"업무 고정 개정배부 금액2648a7f4-7eaa-4a9f-b904-cb54bcfa26671800000 KRW69de2ee0-a231-4d48-868c-a672794054980 KRW\"\u001b[22m\n\n\n  251 |   await evidence(page, 'repair-resource-allocation-source-removal')\n  252 |   await page.reload()\n> 253 |   await expect(page.getByRole('table', { name: '고정 공유 비용 배부' })).toContainText('900000')\n      |                                                                  ^\n  254 | })\n  255 |\n  256 | test('수리 독립 승인: 완전 비용 고정 참조·취소·선택·승인·예약·해제·재조회 보류', async ({\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:253:66"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T05:16:37.904Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r14\\browser-run\\browser\\repair-수리-공유-자원-300만-60-30-배부·중단·900만→700만-조직-비용\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r14\\browser-run\\browser\\repair-수리-공유-자원-300만-60-30-배부·중단·900만→700만-조직-비용\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r14\\browser-run\\browser\\repair-수리-공유-자원-300만-60-30-배부·중단·900만→700만-조직-비용\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                    "column": 66,
+                    "line": 253
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5b96a1fb7df9ceb6ccbf-b3cc3a17985971d0d320",
+          "file": "repair.spec.ts",
+          "line": 202,
+          "column": 5
+        },
+        {
+          "title": "수리 계약: 해지불가 3개월 가정 잔여 지급·전환 누락 의무·과거 고정 보존",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 33735,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '고정 입력 투자 비교 결과', exact: true })\nExpected substring: \u001b[32m\"6,100,000 KRW\"\u001b[39m\nReceived string:    \u001b[31m\"동일 고정 참조 지문 a61e05b41536f4207d449380de90396d8aa739d17945d6b99c84d161302c34d5 · 계산 미리보기 · 승인·지급 기록 없음조직00000000-0000-4000-8000-000000000201자료 모드demo합성 의존예현금유지 현금-3,000,000 KRW유지 지급3,000,000 KRW전환 현금상태미확인사유TRANSITION_SCOPE_UNCONFIRMEDmissingFieldschange확인 부분-3,100,000 KRW전환 지급상태미확인사유TRANSITION_SCOPE_UNCONFIRMEDmissingFieldschange확인 부분3,100,000 KRW전환 증분 지급상태미확인사유REMAINING_OBLIGATIONS_OMITTEDmissingFieldschange확인 부분100,000 KRW기간 비용상태미확인사유RECOGNITION_POLICY_UNCONFIRMEDmissingFieldsrecognitionPolicyRevisionId유지 잔여 의무확인 잔여 의무0 KRW가정 잔여 의무3,000,000 KRW향후 확인 잔여 의무0 KRW향후 가정 잔여 의무3,000,000 KRW전환 잔여 의무확인 잔여 의무0 KRW가정 잔여 의무3,100,000 KRW향후 확인 잔여 의무0 KRW향후 가정 잔여 의무3,100,000 KRW누락 잔여 의무c9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:db927ab8-c85f-4ab3-b600-839aef5a571ec9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:f7fbafa1-c7a6-48fa-bb7b-6decb3655edfc9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:845c6701-dfd4-4ad5-8409-22f0a8388319\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '고정 입력 투자 비교 결과', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '고정 입력 투자 비교 결과', exact: true })\u001b[22m\n\u001b[2m    61 × locator resolved to <section aria-label=\"고정 입력 투자 비교 결과\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"동일 고정 참조 지문 a61e05b41536f4207d449380de90396d8aa739d17945d6b99c84d161302c34d5 · 계산 미리보기 · 승인·지급 기록 없음조직00000000-0000-4000-8000-000000000201자료 모드demo합성 의존예현금유지 현금-3,000,000 KRW유지 지급3,000,000 KRW전환 현금상태미확인사유TRANSITION_SCOPE_UNCONFIRMEDmissingFieldschange확인 부분-3,100,000 KRW전환 지급상태미확인사유TRANSITION_SCOPE_UNCONFIRMEDmissingFieldschange확인 부분3,100,000 KRW전환 증분 지급상태미확인사유REMAINING_OBLIGATIONS_OMITTEDmissingFieldschange확인 부분100,000 KRW기간 비용상태미확인사유RECOGNITION_POLICY_UNCONFIRMEDmissingFieldsrecognitionPolicyRevisionId유지 잔여 의무확인 잔여 의무0 KRW가정 잔여 의무3,000,000 KRW향후 확인 잔여 의무0 KRW향후 가정 잔여 의무3,000,000 KRW전환 잔여 의무확인 잔여 의무0 KRW가정 잔여 의무3,100,000 KRW향후 확인 잔여 의무0 KRW향후 가정 잔여 의무3,100,000 KRW누락 잔여 의무c9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:db927ab8-c85f-4ab3-b600-839aef5a571ec9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:f7fbafa1-c7a6-48fa-bb7b-6decb3655edfc9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:845c6701-dfd4-4ad5-8409-22f0a8388319\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '고정 입력 투자 비교 결과', exact: true })\nExpected substring: \u001b[32m\"6,100,000 KRW\"\u001b[39m\nReceived string:    \u001b[31m\"동일 고정 참조 지문 a61e05b41536f4207d449380de90396d8aa739d17945d6b99c84d161302c34d5 · 계산 미리보기 · 승인·지급 기록 없음조직00000000-0000-4000-8000-000000000201자료 모드demo합성 의존예현금유지 현금-3,000,000 KRW유지 지급3,000,000 KRW전환 현금상태미확인사유TRANSITION_SCOPE_UNCONFIRMEDmissingFieldschange확인 부분-3,100,000 KRW전환 지급상태미확인사유TRANSITION_SCOPE_UNCONFIRMEDmissingFieldschange확인 부분3,100,000 KRW전환 증분 지급상태미확인사유REMAINING_OBLIGATIONS_OMITTEDmissingFieldschange확인 부분100,000 KRW기간 비용상태미확인사유RECOGNITION_POLICY_UNCONFIRMEDmissingFieldsrecognitionPolicyRevisionId유지 잔여 의무확인 잔여 의무0 KRW가정 잔여 의무3,000,000 KRW향후 확인 잔여 의무0 KRW향후 가정 잔여 의무3,000,000 KRW전환 잔여 의무확인 잔여 의무0 KRW가정 잔여 의무3,100,000 KRW향후 확인 잔여 의무0 KRW향후 가정 잔여 의무3,100,000 KRW누락 잔여 의무c9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:db927ab8-c85f-4ab3-b600-839aef5a571ec9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:f7fbafa1-c7a6-48fa-bb7b-6decb3655edfc9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:845c6701-dfd4-4ad5-8409-22f0a8388319\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '고정 입력 투자 비교 결과', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '고정 입력 투자 비교 결과', exact: true })\u001b[22m\n\u001b[2m    61 × locator resolved to <section aria-label=\"고정 입력 투자 비교 결과\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"동일 고정 참조 지문 a61e05b41536f4207d449380de90396d8aa739d17945d6b99c84d161302c34d5 · 계산 미리보기 · 승인·지급 기록 없음조직00000000-0000-4000-8000-000000000201자료 모드demo합성 의존예현금유지 현금-3,000,000 KRW유지 지급3,000,000 KRW전환 현금상태미확인사유TRANSITION_SCOPE_UNCONFIRMEDmissingFieldschange확인 부분-3,100,000 KRW전환 지급상태미확인사유TRANSITION_SCOPE_UNCONFIRMEDmissingFieldschange확인 부분3,100,000 KRW전환 증분 지급상태미확인사유REMAINING_OBLIGATIONS_OMITTEDmissingFieldschange확인 부분100,000 KRW기간 비용상태미확인사유RECOGNITION_POLICY_UNCONFIRMEDmissingFieldsrecognitionPolicyRevisionId유지 잔여 의무확인 잔여 의무0 KRW가정 잔여 의무3,000,000 KRW향후 확인 잔여 의무0 KRW향후 가정 잔여 의무3,000,000 KRW전환 잔여 의무확인 잔여 의무0 KRW가정 잔여 의무3,100,000 KRW향후 확인 잔여 의무0 KRW향후 가정 잔여 의무3,100,000 KRW누락 잔여 의무c9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:db927ab8-c85f-4ab3-b600-839aef5a571ec9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:f7fbafa1-c7a6-48fa-bb7b-6decb3655edfc9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:845c6701-dfd4-4ad5-8409-22f0a8388319\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:423:5",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                      "column": 5,
+                      "line": 423
+                    },
+                    "snippet": "  421 |   await expect(\n  422 |     page.getByRole('region', { name: '고정 입력 투자 비교 결과', exact: true }),\n> 423 |   ).toContainText('6,100,000 KRW')\n      |     ^\n  424 |   await evidence(page, 'repair-contract-original-cash-oracle', {\n  425 |     keep: '3000000',\n  426 |     newPayments: '2100000',"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                        "column": 5,
+                        "line": 423
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '고정 입력 투자 비교 결과', exact: true })\nExpected substring: \u001b[32m\"6,100,000 KRW\"\u001b[39m\nReceived string:    \u001b[31m\"동일 고정 참조 지문 a61e05b41536f4207d449380de90396d8aa739d17945d6b99c84d161302c34d5 · 계산 미리보기 · 승인·지급 기록 없음조직00000000-0000-4000-8000-000000000201자료 모드demo합성 의존예현금유지 현금-3,000,000 KRW유지 지급3,000,000 KRW전환 현금상태미확인사유TRANSITION_SCOPE_UNCONFIRMEDmissingFieldschange확인 부분-3,100,000 KRW전환 지급상태미확인사유TRANSITION_SCOPE_UNCONFIRMEDmissingFieldschange확인 부분3,100,000 KRW전환 증분 지급상태미확인사유REMAINING_OBLIGATIONS_OMITTEDmissingFieldschange확인 부분100,000 KRW기간 비용상태미확인사유RECOGNITION_POLICY_UNCONFIRMEDmissingFieldsrecognitionPolicyRevisionId유지 잔여 의무확인 잔여 의무0 KRW가정 잔여 의무3,000,000 KRW향후 확인 잔여 의무0 KRW향후 가정 잔여 의무3,000,000 KRW전환 잔여 의무확인 잔여 의무0 KRW가정 잔여 의무3,100,000 KRW향후 확인 잔여 의무0 KRW향후 가정 잔여 의무3,100,000 KRW누락 잔여 의무c9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:db927ab8-c85f-4ab3-b600-839aef5a571ec9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:f7fbafa1-c7a6-48fa-bb7b-6decb3655edfc9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:845c6701-dfd4-4ad5-8409-22f0a8388319\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '고정 입력 투자 비교 결과', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '고정 입력 투자 비교 결과', exact: true })\u001b[22m\n\u001b[2m    61 × locator resolved to <section aria-label=\"고정 입력 투자 비교 결과\">…</section>\u001b[22m\n\u001b[2m       - unexpected value \"동일 고정 참조 지문 a61e05b41536f4207d449380de90396d8aa739d17945d6b99c84d161302c34d5 · 계산 미리보기 · 승인·지급 기록 없음조직00000000-0000-4000-8000-000000000201자료 모드demo합성 의존예현금유지 현금-3,000,000 KRW유지 지급3,000,000 KRW전환 현금상태미확인사유TRANSITION_SCOPE_UNCONFIRMEDmissingFieldschange확인 부분-3,100,000 KRW전환 지급상태미확인사유TRANSITION_SCOPE_UNCONFIRMEDmissingFieldschange확인 부분3,100,000 KRW전환 증분 지급상태미확인사유REMAINING_OBLIGATIONS_OMITTEDmissingFieldschange확인 부분100,000 KRW기간 비용상태미확인사유RECOGNITION_POLICY_UNCONFIRMEDmissingFieldsrecognitionPolicyRevisionId유지 잔여 의무확인 잔여 의무0 KRW가정 잔여 의무3,000,000 KRW향후 확인 잔여 의무0 KRW향후 가정 잔여 의무3,000,000 KRW전환 잔여 의무확인 잔여 의무0 KRW가정 잔여 의무3,100,000 KRW향후 확인 잔여 의무0 KRW향후 가정 잔여 의무3,100,000 KRW누락 잔여 의무c9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:db927ab8-c85f-4ab3-b600-839aef5a571ec9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:f7fbafa1-c7a6-48fa-bb7b-6decb3655edfc9b56d93-17fe-4290-a6b2-39d8fd3f9ba5:845c6701-dfd4-4ad5-8409-22f0a8388319\"\u001b[22m\n\n\n  421 |   await expect(\n  422 |     page.getByRole('region', { name: '고정 입력 투자 비교 결과', exact: true }),\n> 423 |   ).toContainText('6,100,000 KRW')\n      |     ^\n  424 |   await evidence(page, 'repair-contract-original-cash-oracle', {\n  425 |     keep: '3000000',\n  426 |     newPayments: '2100000',\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:423:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T05:17:11.808Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r14\\browser-run\\browser\\repair-수리-계약-해지불가-3개월-가정-잔여-지급·전환-누락-의무·과거-고정-보존\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r14\\browser-run\\browser\\repair-수리-계약-해지불가-3개월-가정-잔여-지급·전환-누락-의무·과거-고정-보존\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r14\\browser-run\\browser\\repair-수리-계약-해지불가-3개월-가정-잔여-지급·전환-누락-의무·과거-고정-보존\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                    "column": 5,
+                    "line": 423
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5b96a1fb7df9ceb6ccbf-49138411157da7dc552d",
+          "file": "repair.spec.ts",
+          "line": 361,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T05:16:37.346Z",
+    "duration": 69062.918,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "test/support/enterprise-ui-v6v7-playwright.config.ts",
+      "repair.spec.ts:45",
+      "operations-policy.spec.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-v6v7-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/repair-r12/browser-run/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r12\\browser-run\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "operations-policy.spec.ts",
+      "file": "operations-policy.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "운영 수요: 대기·거절·대체와 변경 한도의 실제 고정 개정, 운영 적용 구분",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 31631,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('demand-revision')\nExpected substring: \u001b[32m\"실제 한도 변경 \u001b[7m아님\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7m수요 개정 be14d33d-474a-447f-bd1a-c5ff5446553e · 요청 20000 · 처리 18000 · 대기 2000 · 거절 0 · 대체 0 · 품질 unchanged · \u001b[27m실제 한도 변경 \u001b[7m전\u001b[27m\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('demand-revision') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('demand-revision')\u001b[22m\n\u001b[2m    63 × locator resolved to <p data-testid=\"demand-revision\">…</p>\u001b[22m\n\u001b[2m       - unexpected value \"수요 개정 be14d33d-474a-447f-bd1a-c5ff5446553e · 요청 20000 · 처리 18000 · 대기 2000 · 거절 0 · 대체 0 · 품질 unchanged · 실제 한도 변경 전\"\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('demand-revision')\nExpected substring: \u001b[32m\"실제 한도 변경 \u001b[7m아님\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7m수요 개정 be14d33d-474a-447f-bd1a-c5ff5446553e · 요청 20000 · 처리 18000 · 대기 2000 · 거절 0 · 대체 0 · 품질 unchanged · \u001b[27m실제 한도 변경 \u001b[7m전\u001b[27m\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('demand-revision') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('demand-revision')\u001b[22m\n\u001b[2m    63 × locator resolved to <p data-testid=\"demand-revision\">…</p>\u001b[22m\n\u001b[2m       - unexpected value \"수요 개정 be14d33d-474a-447f-bd1a-c5ff5446553e · 요청 20000 · 처리 18000 · 대기 2000 · 거절 0 · 대체 0 · 품질 unchanged · 실제 한도 변경 전\"\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\operations-policy.spec.ts:60:55",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\operations-policy.spec.ts",
+                      "column": 55,
+                      "line": 60
+                    },
+                    "snippet": "  58 |     ] as const)\n  59 |       await expect(page.getByTestId('demand-revision')).toContainText(`${label} ${value[key]}`)\n> 60 |     await expect(page.getByTestId('demand-revision')).toContainText('실제 한도 변경 아님')\n     |                                                       ^\n  61 |     if (value.kind === 'alternative')\n  62 |       await expect(page.getByTestId('demand-revision')).toContainText('품질 unknown')\n  63 |     rows.push({ input: value, actual: await page.getByTestId('demand-revision').innerText() })"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\operations-policy.spec.ts",
+                        "column": 55,
+                        "line": 60
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('demand-revision')\nExpected substring: \u001b[32m\"실제 한도 변경 \u001b[7m아님\u001b[27m\"\u001b[39m\nReceived string:    \u001b[31m\"\u001b[7m수요 개정 be14d33d-474a-447f-bd1a-c5ff5446553e · 요청 20000 · 처리 18000 · 대기 2000 · 거절 0 · 대체 0 · 품질 unchanged · \u001b[27m실제 한도 변경 \u001b[7m전\u001b[27m\"\u001b[39m\nTimeout: 30000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('demand-revision') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('demand-revision')\u001b[22m\n\u001b[2m    63 × locator resolved to <p data-testid=\"demand-revision\">…</p>\u001b[22m\n\u001b[2m       - unexpected value \"수요 개정 be14d33d-474a-447f-bd1a-c5ff5446553e · 요청 20000 · 처리 18000 · 대기 2000 · 거절 0 · 대체 0 · 품질 unchanged · 실제 한도 변경 전\"\u001b[22m\n\n\n  58 |     ] as const)\n  59 |       await expect(page.getByTestId('demand-revision')).toContainText(`${label} ${value[key]}`)\n> 60 |     await expect(page.getByTestId('demand-revision')).toContainText('실제 한도 변경 아님')\n     |                                                       ^\n  61 |     if (value.kind === 'alternative')\n  62 |       await expect(page.getByTestId('demand-revision')).toContainText('품질 unknown')\n  63 |     rows.push({ input: value, actual: await page.getByTestId('demand-revision').innerText() })\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\operations-policy.spec.ts:60:55"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T05:12:41.119Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r12\\browser-run\\browser\\operations-policy-운영-수요-대기·거절·대체와-변경-한도의-실제-고정-개정-운영-적용-구분\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r12\\browser-run\\browser\\operations-policy-운영-수요-대기·거절·대체와-변경-한도의-실제-고정-개정-운영-적용-구분\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r12\\browser-run\\browser\\operations-policy-운영-수요-대기·거절·대체와-변경-한도의-실제-고정-개정-운영-적용-구분\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\operations-policy.spec.ts",
+                    "column": 55,
+                    "line": 60
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "91773d534ddb4057e202-ccaabd0f8cdf56723a91",
+          "file": "operations-policy.spec.ts",
+          "line": 5,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "repair.spec.ts",
+      "file": "repair.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "수리 TC: 900만×6개월·미확인1·0.001·작은 양수·큰 금액·drawer·과거 고정 보존",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9318,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T05:13:13.978Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5b96a1fb7df9ceb6ccbf-7c9bfb98a9ae8dc285ae",
+          "file": "repair.spec.ts",
+          "line": 45,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T05:12:40.417Z",
+    "duration": 43465.637,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

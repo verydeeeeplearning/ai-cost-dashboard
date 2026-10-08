@@ -1,0 +1,532 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\node_modules\\playwright\\cli.js",
+      "test",
+      "-c",
+      "test/support/enterprise-ui-v6v7-playwright.config.ts",
+      "repair.spec.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-v6v7-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/repair-r7/browser-run/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "repair.spec.ts",
+      "file": "repair.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "수리 TC: 900만×6개월·미확인1·0.001·작은 양수·큰 금액·drawer·과거 고정 보존",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 600,
+                  "error": {
+                    "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3192/enterprise/synthetic-server/screens/economics\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3192/enterprise/synthetic-server/screens/economics\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3192/enterprise/synthetic-server/screens/economics\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3192/enterprise/synthetic-server/screens/economics\", waiting until \"load\"\u001b[22m\n\n    at ready (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:10:14)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:37:9",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                      "column": 14,
+                      "line": 10
+                    },
+                    "snippet": "   8 |   base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise'\n   9 | async function ready(page: Page, screen: string) {\n> 10 |   await page.goto(`${root}/${screen}`)\n     |              ^\n  11 |   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()\n  12 |   await expect(page.getByRole('status').filter({ hasText: '서버 고정 참조 확인 중' })).toHaveCount(\n  13 |     0,"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                        "column": 14,
+                        "line": 10
+                      },
+                      "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3192/enterprise/synthetic-server/screens/economics\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3192/enterprise/synthetic-server/screens/economics\", waiting until \"load\"\u001b[22m\n\n\n   8 |   base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise'\n   9 | async function ready(page: Page, screen: string) {\n> 10 |   await page.goto(`${root}/${screen}`)\n     |              ^\n  11 |   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()\n  12 |   await expect(page.getByRole('status').filter({ hasText: '서버 고정 참조 확인 중' })).toHaveCount(\n  13 |     0,\n    at ready (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:10:14)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:37:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T04:43:34.541Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-TC-900만×6개월·미확인1·0-001·작은-양수·큰-금액·drawer·과거-고정-보존\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-TC-900만×6개월·미확인1·0-001·작은-양수·큰-금액·drawer·과거-고정-보존\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-TC-900만×6개월·미확인1·0-001·작은-양수·큰-금액·drawer·과거-고정-보존\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                    "column": 14,
+                    "line": 10
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5b96a1fb7df9ceb6ccbf-7c9bfb98a9ae8dc285ae",
+          "file": "repair.spec.ts",
+          "line": 33,
+          "column": 5
+        },
+        {
+          "title": "수리 실적: 공수·품질 종류별 HTTP 저장·정정·재방문과 합성 계획",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 563,
+                  "error": {
+                    "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3192/enterprise/synthetic-server/screens/actuals\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3192/enterprise/synthetic-server/screens/actuals\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3192/enterprise/synthetic-server/screens/actuals\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3192/enterprise/synthetic-server/screens/actuals\", waiting until \"load\"\u001b[22m\n\n    at ready (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:10:14)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:90:9",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                      "column": 14,
+                      "line": 10
+                    },
+                    "snippet": "   8 |   base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise'\n   9 | async function ready(page: Page, screen: string) {\n> 10 |   await page.goto(`${root}/${screen}`)\n     |              ^\n  11 |   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()\n  12 |   await expect(page.getByRole('status').filter({ hasText: '서버 고정 참조 확인 중' })).toHaveCount(\n  13 |     0,"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                        "column": 14,
+                        "line": 10
+                      },
+                      "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3192/enterprise/synthetic-server/screens/actuals\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3192/enterprise/synthetic-server/screens/actuals\", waiting until \"load\"\u001b[22m\n\n\n   8 |   base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise'\n   9 | async function ready(page: Page, screen: string) {\n> 10 |   await page.goto(`${root}/${screen}`)\n     |              ^\n  11 |   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()\n  12 |   await expect(page.getByRole('status').filter({ hasText: '서버 고정 참조 확인 중' })).toHaveCount(\n  13 |     0,\n    at ready (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:10:14)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:90:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T04:43:36.199Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-실적-공수·품질-종류별-HTTP-저장·정정·재방문과-합성-계획\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-실적-공수·품질-종류별-HTTP-저장·정정·재방문과-합성-계획\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-실적-공수·품질-종류별-HTTP-저장·정정·재방문과-합성-계획\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                    "column": 14,
+                    "line": 10
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5b96a1fb7df9ceb6ccbf-a9743db952709d81a563",
+          "file": "repair.spec.ts",
+          "line": 89,
+          "column": 5
+        },
+        {
+          "title": "수리 공유 자원: 300만 60/30 배부·중단·900만→700만 조직 비용",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 513,
+                  "error": {
+                    "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:3192\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3192/__ui-fixture/bootstrap\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
+                    "stack": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:3192\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3192/__ui-fixture/bootstrap\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:145:42",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                      "column": 42,
+                      "line": 145
+                    },
+                    "snippet": "  143 | })\n  144 | test('수리 공유 자원: 300만 60/30 배부·중단·900만→700만 조직 비용', async ({ page, request }) => {\n> 145 |   const bootstrap = await (await request.get('/__ui-fixture/bootstrap')).json()\n      |                                          ^\n  146 |   const created = await request.post(`${base}/services`, {\n  147 |     headers: { ...headers, Origin: 'http://127.0.0.1:3192', 'Idempotency-Key': randomUUID() },\n  148 |     data: {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                        "column": 42,
+                        "line": 145
+                      },
+                      "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:3192\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3192/__ui-fixture/bootstrap\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n\n  143 | })\n  144 | test('수리 공유 자원: 300만 60/30 배부·중단·900만→700만 조직 비용', async ({ page, request }) => {\n> 145 |   const bootstrap = await (await request.get('/__ui-fixture/bootstrap')).json()\n      |                                          ^\n  146 |   const created = await request.post(`${base}/services`, {\n  147 |     headers: { ...headers, Origin: 'http://127.0.0.1:3192', 'Idempotency-Key': randomUUID() },\n  148 |     data: {\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:145:42"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T04:43:37.738Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-공유-자원-300만-60-30-배부·중단·900만→700만-조직-비용\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-공유-자원-300만-60-30-배부·중단·900만→700만-조직-비용\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-공유-자원-300만-60-30-배부·중단·900만→700만-조직-비용\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                    "column": 42,
+                    "line": 145
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5b96a1fb7df9ceb6ccbf-b3cc3a17985971d0d320",
+          "file": "repair.spec.ts",
+          "line": 144,
+          "column": 5
+        },
+        {
+          "title": "수리 독립 승인: 완전 비용 고정 참조·취소·선택·승인·예약·해제·재조회 보류",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 552,
+                  "error": {
+                    "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:3192\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3192/__ui-fixture/repair-portfolio\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n",
+                    "stack": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:3192\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3192/__ui-fixture/repair-portfolio\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:202:37",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                      "column": 37,
+                      "line": 202
+                    },
+                    "snippet": "  200 |   request,\n  201 | }) => {\n> 202 |   const seed = await (await request.get('/__ui-fixture/repair-portfolio')).json()\n      |                                     ^\n  203 |   await ready(page, `portfolio?portfolio=${seed.portfolio.identity.id}`)\n  204 |   await expect(page.getByTestId('investment-revision')).toContainText(seed.portfolio.revision.id)\n  205 |   await click(page, '서버 조합 미리보기')"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                        "column": 37,
+                        "line": 202
+                      },
+                      "message": "Error: apiRequestContext.get: connect ECONNREFUSED 127.0.0.1:3192\nCall log:\n\u001b[2m  - → GET http://127.0.0.1:3192/__ui-fixture/repair-portfolio\u001b[22m\n\u001b[2m    - user-agent: Playwright/1.63.0 (x64; windows 10.0) node/22.20\u001b[22m\n\u001b[2m    - accept: */*\u001b[22m\n\u001b[2m    - accept-encoding: gzip,deflate,br\u001b[22m\n\n\n  200 |   request,\n  201 | }) => {\n> 202 |   const seed = await (await request.get('/__ui-fixture/repair-portfolio')).json()\n      |                                     ^\n  203 |   await ready(page, `portfolio?portfolio=${seed.portfolio.identity.id}`)\n  204 |   await expect(page.getByTestId('investment-revision')).toContainText(seed.portfolio.revision.id)\n  205 |   await click(page, '서버 조합 미리보기')\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:202:37"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T04:43:39.300Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-독립-승인-완전-비용-고정-참조·취소·선택·승인·예약·해제·재조회-보류\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-독립-승인-완전-비용-고정-참조·취소·선택·승인·예약·해제·재조회-보류\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-독립-승인-완전-비용-고정-참조·취소·선택·승인·예약·해제·재조회-보류\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                    "column": 37,
+                    "line": 202
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5b96a1fb7df9ceb6ccbf-de71ee9a54059151690b",
+          "file": "repair.spec.ts",
+          "line": 198,
+          "column": 5
+        },
+        {
+          "title": "수리 P01: A+C+S 1000만·130시간 → B+C+S 1100만·150시간과 선행 명시 포함",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 592,
+                  "error": {
+                    "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3192/enterprise/synthetic-server/screens/portfolio\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3192/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3192/enterprise/synthetic-server/screens/portfolio\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3192/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\u001b[22m\n\n    at ready (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:10:14)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:248:9",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                      "column": 14,
+                      "line": 10
+                    },
+                    "snippet": "   8 |   base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise'\n   9 | async function ready(page: Page, screen: string) {\n> 10 |   await page.goto(`${root}/${screen}`)\n     |              ^\n  11 |   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()\n  12 |   await expect(page.getByRole('status').filter({ hasText: '서버 고정 참조 확인 중' })).toHaveCount(\n  13 |     0,"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                        "column": 14,
+                        "line": 10
+                      },
+                      "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3192/enterprise/synthetic-server/screens/portfolio\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3192/enterprise/synthetic-server/screens/portfolio\", waiting until \"load\"\u001b[22m\n\n\n   8 |   base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise'\n   9 | async function ready(page: Page, screen: string) {\n> 10 |   await page.goto(`${root}/${screen}`)\n     |              ^\n  11 |   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()\n  12 |   await expect(page.getByRole('status').filter({ hasText: '서버 고정 참조 확인 중' })).toHaveCount(\n  13 |     0,\n    at ready (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:10:14)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:248:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T04:43:40.908Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-P01-A-C-S-1000만·-cde04-B-C-S-1100만·150시간과-선행-명시-포함\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-P01-A-C-S-1000만·-cde04-B-C-S-1100만·150시간과-선행-명시-포함\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-P01-A-C-S-1000만·-cde04-B-C-S-1100만·150시간과-선행-명시-포함\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                    "column": 14,
+                    "line": 10
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5b96a1fb7df9ceb6ccbf-fe415f00fb0355828941",
+          "file": "repair.spec.ts",
+          "line": 244,
+          "column": 5
+        },
+        {
+          "title": "수리 계약: 해지불가 3개월 가정 잔여 지급·전환 누락 의무·과거 고정 보존",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 569,
+                  "error": {
+                    "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3192/enterprise/synthetic-server/screens/contracts\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3192/enterprise/synthetic-server/screens/contracts\", waiting until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3192/enterprise/synthetic-server/screens/contracts\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3192/enterprise/synthetic-server/screens/contracts\", waiting until \"load\"\u001b[22m\n\n    at ready (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:10:14)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:297:9",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                      "column": 14,
+                      "line": 10
+                    },
+                    "snippet": "   8 |   base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise'\n   9 | async function ready(page: Page, screen: string) {\n> 10 |   await page.goto(`${root}/${screen}`)\n     |              ^\n  11 |   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()\n  12 |   await expect(page.getByRole('status').filter({ hasText: '서버 고정 참조 확인 중' })).toHaveCount(\n  13 |     0,"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                        "column": 14,
+                        "line": 10
+                      },
+                      "message": "Error: page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:3192/enterprise/synthetic-server/screens/contracts\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:3192/enterprise/synthetic-server/screens/contracts\", waiting until \"load\"\u001b[22m\n\n\n   8 |   base = '/api/organizations/00000000-0000-4000-8000-000000000201/enterprise'\n   9 | async function ready(page: Page, screen: string) {\n> 10 |   await page.goto(`${root}/${screen}`)\n     |              ^\n  11 |   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()\n  12 |   await expect(page.getByRole('status').filter({ hasText: '서버 고정 참조 확인 중' })).toHaveCount(\n  13 |     0,\n    at ready (C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:10:14)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts:297:9"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T04:43:42.568Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-계약-해지불가-3개월-가정-잔여-지급·전환-누락-의무·과거-고정-보존\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-계약-해지불가-3개월-가정-잔여-지급·전환-누락-의무·과거-고정-보존\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\repair-r7\\browser-run\\browser\\repair-수리-계약-해지불가-3개월-가정-잔여-지급·전환-누락-의무·과거-고정-보존\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\repair.spec.ts",
+                    "column": 14,
+                    "line": 10
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "5b96a1fb7df9ceb6ccbf-49138411157da7dc552d",
+          "file": "repair.spec.ts",
+          "line": 293,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T04:43:33.676Z",
+    "duration": 9992.258,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 6,
+    "flaky": 0
+  }
+}
