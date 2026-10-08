@@ -1,0 +1,34 @@
+[
+  {
+    "name": "lint-own",
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "eslint",
+      "--max-warnings=0",
+      "src/app/enterprise/server/server-investment-workflows-panel.tsx",
+      "src/infrastructure/api-client/enterprise-investment-workflows-api-client.ts",
+      "test/support/enterprise-ui-v6v7-server.ts",
+      "test/e2e/enterprise-ui-v6v7/baseline-mapping.spec.ts",
+      "test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-api-client.test.ts"
+    ],
+    "startedAt": "2026-10-08T08:29:07.520887+00:00",
+    "exitCode": 0
+  },
+  {
+    "name": "format-own",
+    "command": [
+      "pnpm.cmd",
+      "exec",
+      "prettier",
+      "--check",
+      "src/app/enterprise/server/server-investment-workflows-panel.tsx",
+      "src/infrastructure/api-client/enterprise-investment-workflows-api-client.ts",
+      "test/support/enterprise-ui-v6v7-server.ts",
+      "test/e2e/enterprise-ui-v6v7/baseline-mapping.spec.ts",
+      "test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-api-client.test.ts"
+    ],
+    "startedAt": "2026-10-08T08:29:18.682091+00:00",
+    "exitCode": 0
+  }
+]

@@ -1,0 +1,41 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7
+
+ ❯ |node| test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-api-client.test.ts (2 tests | 1 failed) 37ms
+   ❯ 기존 baseline mapping GET 소비 (2)
+     × 기존 fixed revision 경로·demo query·AbortSignal을 사용하며 승인 POST를 하지 않는다 33ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 3 passed (4)
+   Start at  17:19:03
+   Duration  493ms (transform 36%, tests 35%, import 23%, worker 6%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-api-client.test.ts > 기존 baseline mapping GET 소비 > 기존 fixed revision 경로·demo query·AbortSignal을 사용하며 승인 POST를 하지 않는다
+AssertionError: expected { method: 'GET', …(3) } to match object { method: 'GET', …(2) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+@@ -1,7 +1,6 @@
+  {
+-   "cache": "no-store",
+    "method": "GET",
+    "signal": AbortSignal {
+      Symbol(kEvents): Map {},
+      Symbol(events.maxEventTargetListeners): 0,
+      Symbol(events.maxEventTargetListenersWarned): false,
+
+ ❯ test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-api-client.test.ts:19:40
+     17|       `/api/organizations/${scope.organizationId}/enterprise/baseline-…
+     18|     )
+     19|     expect(fetcher.mock.calls[0]?.[1]).toMatchObject({ method: 'GET', …
+       |                                        ^
+     20|   })
+     21|   it('현재 read 거부를 숨기거나 다른 mapping으로 대체하지 않는다', async () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

@@ -1,0 +1,12 @@
+{
+  "command": [
+    "pnpm.cmd",
+    "exec",
+    "vitest",
+    "run",
+    "test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-api-client.test.ts",
+    "test/unit/infrastructure/api-client/enterprise-investment-workflows-api-client.test.ts",
+    "--maxWorkers=1"
+  ],
+  "exitCode": 1
+}

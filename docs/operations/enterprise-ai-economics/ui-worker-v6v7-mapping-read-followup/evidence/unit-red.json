@@ -1,0 +1,15 @@
+{
+  "checkpoint": "fdd105d725002105a9d070051f977daab9e7ecba",
+  "actualCommand": [
+    "pnpm.cmd",
+    "exec",
+    "vitest",
+    "run",
+    "test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-api-client.test.ts",
+    "--maxWorkers=1"
+  ],
+  "exitCode": 1,
+  "failedTests": 2,
+  "reason": "TypeError: client.readBaselineMapping is not a function",
+  "recordedFrom": "actual tool process40730 before implementation"
+}

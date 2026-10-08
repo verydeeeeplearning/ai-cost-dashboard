@@ -1,0 +1,55 @@
+{
+  "scope": "synthetic actor; existing production mappingCreate/read plus actual Next UI; no new endpoint, no enterprise approval/link",
+  "mapping": {
+    "baselineId": "b0063356-4ba4-47a3-b843-4f2fd78538dc",
+    "projectId": "956b2b8b-7612-486e-b359-747562f56669",
+    "sourceSnapshotHash": "55540392914a9ba42e68b04bc5699e3e5ad2681ad2567448f2e6c1b556f5f4e0",
+    "selectedPeriodIds": [
+      "Y1"
+    ],
+    "period": {
+      "start": "2026-09-01T00:00:00Z",
+      "end": "2026-10-01T00:00:00Z",
+      "timeZone": "UTC"
+    },
+    "budgetBasis": "period_cost",
+    "interpretation": "합성 원래 선택 기간의 명시적 검토 해석 · 승인/예약/link 없음",
+    "evidence": [
+      {
+        "scope": "public",
+        "dataType": "user_assumption",
+        "revisionId": "mapping-policy-synthetic-v1",
+        "applicabilityRevisionId": "selected-periods-review-v1"
+      }
+    ],
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "id": "ec9d82ff-9ec4-4d8c-9591-51bcaf43544b",
+    "entityId": "b059aecd-b4f1-4a33-91b4-0a111ef00639",
+    "revisionNo": 1,
+    "parentRevisionId": null,
+    "schemaVersion": 1,
+    "payloadHash": "7bc7f184d0bd5aa3c6e8bed94f71b285ddae01ab393640a487f0ce6ac3513989",
+    "createdAt": "2026-11-01T00:00:00.000Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101"
+  },
+  "restored": "고정 매핑 ec9d82ff-9ec4-4d8c-9591-51bcaf43544b · hash 7bc7f184d0bd5aa3c6e8bed94f71b285ddae01ab393640a487f0ce6ac3513989 · 개정 1\n\n기준선 b0063356-4ba4-47a3-b843-4f2fd78538dc · 프로젝트 956b2b8b-7612-486e-b359-747562f56669 · 원래 snapshot hash 55540392914a9ba42e68b04bc5699e3e5ad2681ad2567448f2e6c1b556f5f4e0\n\n선택 기간 Y1 · 2026-09-01T00:00:00Z ~ 2026-10-01T00:00:00Z · UTC · period_cost\n\n합성 원래 선택 기간의 명시적 검토 해석 · 승인/예약/link 없음 · 고정 근거 mapping-policy-synthetic-v1\n\n조회한 매핑의 고정 기준선 참조 사용\n\n참조 적용은 승인·예약·예산 연결을 저장하지 않습니다. 같은 금액·기간·기준 및 현재 권리는 연결 시 서버가 다시 확인합니다.",
+  "countsBeforeRead": {
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 2,
+    "audit": 33,
+    "completed_keys": 7
+  },
+  "readNoWrite": true,
+  "linked": false,
+  "accessRemovedDetailsHidden": true
+}

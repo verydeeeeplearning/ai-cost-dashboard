@@ -1,0 +1,85 @@
+{
+  "implementationCommit": "c118dd4935131534f826b89444708390a153ddb8",
+  "owningRegression": {
+    "status": "PASS",
+    "files": 24,
+    "passed": 107,
+    "failed": 0,
+    "evidence": "evidence/quality/owning-regression.json",
+    "stderrPreserved": true
+  },
+  "checks": [
+    {
+      "name": "typecheck",
+      "command": [
+        "pnpm.cmd",
+        "typecheck"
+      ],
+      "startedAt": "2026-10-08T08:29:07.998540+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "lint-arch",
+      "command": [
+        "pnpm.cmd",
+        "lint:arch"
+      ],
+      "startedAt": "2026-10-08T08:30:10.789073+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "lint-own",
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "eslint",
+        "--max-warnings=0",
+        "src/app/enterprise/server/server-investment-workflows-panel.tsx",
+        "src/infrastructure/api-client/enterprise-investment-workflows-api-client.ts",
+        "test/support/enterprise-ui-v6v7-server.ts",
+        "test/e2e/enterprise-ui-v6v7/baseline-mapping.spec.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-api-client.test.ts"
+      ],
+      "startedAt": "2026-10-08T08:29:07.520887+00:00",
+      "exitCode": 0
+    },
+    {
+      "name": "format-own",
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "prettier",
+        "--check",
+        "src/app/enterprise/server/server-investment-workflows-panel.tsx",
+        "src/infrastructure/api-client/enterprise-investment-workflows-api-client.ts",
+        "test/support/enterprise-ui-v6v7-server.ts",
+        "test/e2e/enterprise-ui-v6v7/baseline-mapping.spec.ts",
+        "test/unit/infrastructure/api-client/enterprise-ui-baseline-mapping-api-client.test.ts"
+      ],
+      "startedAt": "2026-10-08T08:29:18.682091+00:00",
+      "exitCode": 0
+    }
+  ],
+  "mappingBrowser": {
+    "status": "PASS",
+    "tests": 1,
+    "evidence": "evidence/browser-r3/browser-results.json",
+    "desktop": true,
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "screenshot": "evidence/browser-r3/baseline-mapping/mobile.png"
+    },
+    "mobileOverflowMatrix": "UNRUN in this followup; original55viewport proof remains in prior report"
+  },
+  "fullOriginal30BrowserSuite": {
+    "status": "UNRUN in this followup",
+    "previousPassed": 29,
+    "previousFailed": 1,
+    "previousFailure": "TC full CSV recognitionBasis column absent; integration repair pending"
+  },
+  "fullLint": "UNRUN",
+  "fullFormat": "UNRUN; preceding known global format failure preserved",
+  "realNextApiWrapper": "UNRUN; fixture intercept dispatches existing production factories",
+  "customerAcceptance": "UNRUN; synthetic actor/data only"
+}
