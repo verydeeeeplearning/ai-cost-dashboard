@@ -1,0 +1,18 @@
+{
+  "family": "contract",
+  "table": "enterprise_commercial_contract_revisions",
+  "data": "synthetic demo",
+  "ordinaryReader": "reject",
+  "oracle": "restore must reject strict invalid payload",
+  "restoreAccepted": false,
+  "status": "PASS",
+  "error": "INTEGRITY_VIOLATION",
+  "outerSnapshot": {
+    "schema": "public",
+    "name": "enterprise_commercial_contract_revisions",
+    "count": 1,
+    "contentHash": "aaea807f7846ada86e304bc4cf5c1baafbd981df20d4d7cbf8f5c2ace0e6ccc1"
+  },
+  "archiveHash": "0e704556c392caac9d3a1873c6d434b2c23f10e1f93d33c41e8e844461e4acab",
+  "boundary": "own in-memory PGlite; no product SQL or common backup code changes"
+}

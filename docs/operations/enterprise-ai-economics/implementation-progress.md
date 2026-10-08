@@ -293,3 +293,12 @@ UI5197f1e를8908b3a로통합하고96committedraw artifact SHA/bytes를확인했�
 V1/V2 worker6ce5a8d를341b3e1에반영하고 원본RED55artifactGitblob bytes/SHA를대사했습니다. writer source-control head잠금과 출력UoW40001 전체snapshot재시도로 B권리회수commit이먼저인순서·Aguard가먼저인순서·실제HTTP멱등reserve내부·membership제거를실제독립PostgreSQL16.14에서검증했습니다. owning1시험7순서39.86초PASS, 관련5파일41시험62.76초PASS, type/lint/format/archPASS입니다. native결과와scope는[current-rights-write-guard/README.md](current-rights-write-guard/README.md)에고정합니다. 전체EE-DATA-10과180기준의완료로승격하지않습니다. 기존report/file/raw기록을바꾸지않았고새권한을추가하지않았습니다. 원래HTTP는이미재시도오류를전파하여공통route제품수정은없습니다.
 
 parser/mapping고정개정사슬과raw보존만료실행이현재누락임을확인하여[data-lifecycle-integration-contract.md](data-lifecycle-integration-contract.md)에구현예정계약을기록했습니다. 권리만료시험은raw보존만료의증거가아닙니다. backup.ts의독립resource/contract/portfolio strict등록수리는부모가observations worker에임시이전했으며통합담당은전달전같은부분을수정하지않습니다. CUSTOMER-01~05/운영DB변경은계속보류입니다.
+
+
+## 2026-10-08 V5 integration checkpoint
+
+- Verification 278a930 -> 89984df; strict restore repair 77e2b16 -> e42bef3 integrated locally. Product change is three existing strict-reader registrations (six added lines) in backup.ts.
+- Current integration checkout: six owning files / 78 tests PASS (100.07s). Worker native artifacts81 match original Git blob/SHA256/bytes; original REDs preserved. Evidence: v5-integration-verification/README.md.
+- Current rights race repair 8b692ba: actual PostgreSQL16.14 seven scoped cases plus 41 related tests PASS; own isolated container stopped after verification, data preserved. This is not complete EE-DATA-10 adjudication.
+- Whole999283e: 6950PASS / 0FAIL / 2SKIP, process exit1 due application89.3155% (64 branches short). Complete current-source gate UNRUN. Original 180 criteria remain61PASS/119PARTIAL; no test-count completion conversion.
+- Source-next plan bridge: actual original run -> explicit workload classifications -> element rows -> same-transaction ledger -> TC manifest/strict restoration; producerHTTP/support/billing production consumption remains in progress. Latest draft producer API contract is legacy-plan-ledger-api-contract.md.

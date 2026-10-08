@@ -1,0 +1,20 @@
+{
+  "command": [
+    "pnpm.cmd",
+    "exec",
+    "vitest",
+    "run",
+    "test/integration/db/enterprise/v5-format-reader-matrix.test.ts",
+    "test/integration/db/enterprise/v5-reader-writer-restore.test.ts",
+    "test/integration/db/enterprise/v5-fixed-manifest-atomicity.test.ts",
+    "test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts",
+    "test/integration/infrastructure/v5-legacy-reader-matrix.test.ts",
+    "test/integration/db/enterprise/v5-restore-reader-integrity.test.ts",
+    "--reporter=default",
+    "--reporter=json",
+    "--outputFile=.data\\v5-post-integration\\owning.json"
+  ],
+  "startUtc": "2026-10-08T03:42:30.433843+00:00",
+  "endUtc": "2026-10-08T03:44:11.795738+00:00",
+  "exit": 0
+}

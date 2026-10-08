@@ -1,0 +1,212 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ✓ |node| test/integration/infrastructure/v5-legacy-reader-matrix.test.ts (12 tests) 165ms
+ ✓ |db| test/integration/db/enterprise/v5-fixed-manifest-atomicity.test.ts (6 tests) 17077ms
+   ✓ V5 고정 manifest·실제 저장 원자성과 renderer 경계 (6)
+     ✓ 평가 insert 뒤 실제 tx.audit 실패는 새 평가·감사를 함께 rollback하고 원래 manifest를 보존한다 398ms
+     ✓ 두 동시 logical commit은 하나의 receipt·원본 artifact·감사를 저장한다 2574ms
+     ✓ PDF 준비 renderer는 실제 write tx 밖에서만 호출되고 commit 안에서는 fetch·renderer가 호출되지 않는다 1212ms
+     ✓ artifact insert 후 감사 실패·renderer 중단은 부분 receipt·bytes·감사와 기존 고정 평가 변경을 남기지 않는다 1407ms
+     ✓ prepare 뒤 현재 권리 회수는 commit을 차단하며 기존 평가·출력 원본은 불변이다 986ms
+stderr | test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 실제 archive 복원·writer 차단·현재 권리
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > resource:format 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > resource:version 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > resource:organization 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > resource:mode 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > resource:reference 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > contract:format 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-reader-writer-restore.test.ts > V5 실제 archive 복원·writer 차단·현재 권리 > 현재 권리 회수 후 만든 archive도 원본을 복원하며 writer-off의 현재 민감 조회는 계속 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > contract:version 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > contract:organization 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > contract:mode 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > contract:reference 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > portfolio:format 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ✓ |db| test/integration/db/enterprise/v5-reader-writer-restore.test.ts (11 tests) 55279ms
+   ✓ V5 실제 archive 복원·writer 차단·현재 권리 (11)
+     ✓ portfolio: writer-off 복원 reader가 원래 receipt·bytes·hash를 보존한다 425ms
+     ✓ tca: writer-off 복원 reader가 원래 receipt·bytes·hash를 보존한다 2182ms
+     ✓ economic: writer-off 복원 reader가 원래 receipt·bytes·hash를 보존한다 2088ms
+     ✓ 복원 뒤 source internal_report 회수는 고정 manifest·원본 bytes를 보존하고 네 형식의 full 조회를 제한한다 5201ms
+     ✓ 현재 권리 회수 후 만든 archive도 원본을 복원하며 writer-off의 현재 민감 조회는 계속 거부한다 12164ms
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > portfolio:version 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > portfolio:organization 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > portfolio:mode 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-restore-reader-integrity.test.ts > V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 > portfolio:reference 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ✓ |db| test/integration/db/enterprise/v5-format-reader-matrix.test.ts (31 tests) 10660ms
+   ✓ V5 C01/EE-SYS-02: 실제 고정 문서의 parser/hash/engine/export 분리 행렬 (31)
+     ✓ tca CSV는 같은 고정 참조/engine/fingerprint의 원본을 사용한다 1842ms
+     ✓ economic CSV는 같은 고정 참조/engine/fingerprint의 원본을 사용한다 1896ms
+     ✓ portfolio CSV는 같은 고정 참조/engine/fingerprint의 원본을 사용한다 336ms
+ ✓ |db| test/integration/db/enterprise/v5-restore-reader-integrity.test.ts (15 tests) 49510ms
+   ✓ V5 최소 reader 등록의 format/version/org/mode/ref 복원 거부 (15)
+     ✓ resource:format 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 3358ms
+     ✓ resource:version 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 3223ms
+     ✓ resource:organization 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 2617ms
+     ✓ resource:mode 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 2675ms
+     ✓ resource:reference 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 2593ms
+     ✓ contract:format 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 2693ms
+     ✓ contract:version 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 2904ms
+     ✓ contract:organization 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 2479ms
+     ✓ contract:mode 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 2544ms
+     ✓ contract:reference 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 2688ms
+     ✓ portfolio:format 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 2598ms
+     ✓ portfolio:version 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 2771ms
+     ✓ portfolio:organization 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 2826ms
+     ✓ portfolio:mode 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 2830ms
+     ✓ portfolio:reference 내부 hash 자기일치 위조를 거부하고 원본 DB를 변경하지 않는다 3042ms
+stderr | test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > resource: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > contract: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+stderr | test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts > V5 신규 저장 가족 strict 복원 거부 회귀 > portfolio: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다
+Warning: search_path has been changed from public,drizzle to [object Object] public,drizzle {
+  rows: [ { search_path: 'public, drizzle' } ],
+  fields: [ { name: 'search_path', dataTypeID: 25 } ],
+  command: 'SHOW',
+  affectedRows: 0
+}
+
+ ✓ |db| test/integration/db/enterprise/v5-whole-family-restore-rejection.test.ts (3 tests) 21744ms
+   ✓ V5 신규 저장 가족 strict 복원 거부 회귀 (3)
+     ✓ resource: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다 4873ms
+     ✓ contract: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다 3208ms
+     ✓ portfolio: 일반 strict reader가 거부한 추가 필드는 self-consistent archive 복원도 거부한다 4018ms
+
+ Test Files  6 passed (6)
+      Tests  78 passed (78)
+   Start at  12:42:31
+   Duration  100.07s (tests 91%, import 6%, transform 3%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/v5-post-integration/owning.json

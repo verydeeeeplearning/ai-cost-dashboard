@@ -1,6 +1,6 @@
 {
-  "updatedUtc": "2026-10-08T03:22:14.985762+00:00",
-  "head": "341b3e1",
+  "updatedUtc": "2026-10-08T03:46:35.236346+00:00",
+  "head": "e42bef3",
   "lastCompletedCommand": {
     "command": "NEXT_DIST_DIR=.next/local-share-build pnpm build",
     "runnerPid": 68628,
@@ -11,10 +11,12 @@
     "tsconfigRestoreExit": 0
   },
   "wholeTests": {
-    "filesPassed": 664,
-    "passed": 6738,
+    "filesPassed": 681,
+    "passed": 6950,
     "skipped": 2,
-    "failed": 0
+    "failed": 0,
+    "sourceHead": "999283e",
+    "latestHeadGate": "UNRUN"
   },
   "coverageDeficit": {
     "applicationBranches": 64,
@@ -22,7 +24,7 @@
     "domainPass": true,
     "sourceHead": "999283eca01c348a1128c31aa399008a3f7a1b0b"
   },
-  "activeWork": "Integrate delivered support-charge/billing scope leaves; finish automatic source bridge in source-next; native full tests green but application coverage64 branches short. Final gate requires new complete source.",
+  "activeWork": "Source plan ledger producer command/API, support charge and billing production consumers; latest whole coverage requires completed fixed HEAD.",
   "sourceThreadSendingToolExposed": false,
   "customerIntegration": "deferred",
   "coverageRepeated": true,
@@ -67,7 +69,7 @@
     "proof": "durable-review-exports/README.md",
     "uiNewEndpointBrowser": "Worker5197f1 realChromium5+mobile1 PASS; committed artifacts96 verified; root current source integration done",
     "localShareRevocation": "Actual HTTP8 and browser4 PASS; production sameDB reopen PASS",
-    "newWholeCoverage": "RUNNING999283e"
+    "newWholeCoverage": "COMPLETED999283e_EXIT1_APPLICATION_COVERAGE"
   },
   "evidenceGap": {
     "worker": "c5e61c3fcafc6a8560f87cda1a5caad229d61fc8",
@@ -303,13 +305,15 @@
   "sourceProjection": {
     "worktree": "enterprise-integration-source-next",
     "base": "4100210",
-    "state": "uncommitted strict DB bridge checkpoint",
-    "owningTests": "5files41PASS19.99s",
+    "state": "uncommitted sameDB bridge; latest fixed-FX owning/type validation running",
+    "owningTests": "5files42PASS34.24s before fixed-FX enhancement",
     "sourceElementsToTC3": "actual same PGlite transaction original fixed run->registration proof->element rows->ledger->projectionBindings->savedTC3 strict restore",
     "nativeOldEngine": "95fe archive49sources preserved; source bridge new artifact105sources",
-    "apiUi": "PENDING",
+    "apiUi": "producerHTTP PENDING; draft legacy-plan-ledger-api-contract.md",
     "supportBillingConsumers": "PENDING",
-    "dbCheck": "running144table drift check"
+    "dbCheck": "PASS144tables before FX helper enhancement; schema unchanged by FX helper",
+    "relatedTests": "9files77PASS80.66s",
+    "currentPrivateAccess": "project.read + fixed organization catalog/measurement references added; dedicated private fixture pending"
   },
   "pendingLeafDeliveries": {
     "supportCharge": "c412244fa43b32a96dc90c7ac6dc946fe1ec7641",
@@ -332,26 +336,54 @@
   "rightsRace": {
     "workerSource": "6ce5a8d612d54b3ffd58130df6550f7328a1b3ac",
     "integration": "341b3e1",
-    "repair": "ready for local common commit",
+    "repair": "8b692ba9f76935ea76950640252714dd51396938 integrated",
     "nativePg": "actual PostgreSQL16.14 independent PID138/139 /localhost5551/acdb_rights_guard",
     "revocationFirst": "PASS 1 native test28.34s; old snapshot40001/fresh FORBIDDEN/no partial output",
     "guardFirst": "PASS:55P03 waits guard; store first/revoke later/next read403",
     "originalRed": "preserved unchanged in evidence-acceptance-v1-v2",
-    "fullCriterion": "EE-DATA-10 remains pending additional membership/HTTP/output matrix",
+    "fullCriterion": "native seven-case scope PASS; complete180 criterion remains separately adjudicated",
     "httpReservedRace": "PASS403/attempts2/no new output,audit,success key",
     "membershipRace": "PASS NOT_FOUND/attempts2/no new output",
     "nativeFinal": "1owningTest7scopeCases39.86sPASS;5files41related62.76sPASS",
     "quality": "type/scopedlintwarning0/format/archPASS",
-    "proof": "current-rights-write-guard/README.md"
+    "proof": "current-rights-write-guard/README.md",
+    "nativeContainer": "own acdb-integration-rights-20261008 stopped; data preserved"
   },
   "commonFileOwnership": {
     "backup.ts": {
-      "owner": "observations worker01a115c9-970b via parent",
-      "baseline": "341b3e1",
-      "scope": "strict backup resource/commercial/portfolio reader registration and owning tests/report",
-      "integrationFreeze": "No further root backup edits until delivery; source-next has independent import+legacy projection reader registration to preserve on later merge",
-      "exclude": "schema/SQL/journal/UoW/composition/official progress"
+      "owner": "integration",
+      "workerDelivery": "77e2b164569de77ab1175d934c37bb6a8efd042d",
+      "integration": "e42bef3",
+      "sourceNextMerge": "preserve two independent legacy projection import/reader entries"
     }
   },
-  "dataLifecycleContract": "data-lifecycle-integration-contract.md — planned, parser/mapping immutable revision binding and raw retention execution not implemented"
+  "dataLifecycleContract": "data-lifecycle-integration-contract.md — planned, parser/mapping immutable revision binding and raw retention execution not implemented",
+  "restoreFix": {
+    "source": "278a930 ->77e2b16",
+    "integration": "89984df ->e42bef3",
+    "sourceArtifactChecks": [
+      {
+        "directory": "v5-format-restore",
+        "source": "278a930ceb685f60ef4add69f8aa6a44c805f5f7",
+        "integrated": "89984df",
+        "checked": 46,
+        "mismatches": []
+      },
+      {
+        "directory": "v5-restore-reader-fix",
+        "source": "77e2b164569de77ab1175d934c37bb6a8efd042d",
+        "integrated": "e42bef3",
+        "checked": 35,
+        "mismatches": []
+      }
+    ],
+    "currentOwning": "6files78PASS100.07s",
+    "allFamilies": "partial; complete strict reader inventory pending"
+  },
+  "numericDecision": {
+    "source": "5f8f95550fecb72159d18a482d177a56468ccba8",
+    "integration": "ea838b0",
+    "workerScope": "36criteria15PASS19PARTIAL2UNRUN0FAIL; native artifacts41 hash verified",
+    "globalAcceptance": "61PASS/119PARTIAL unchanged pending original-oracle scope adjudication"
+  }
 }

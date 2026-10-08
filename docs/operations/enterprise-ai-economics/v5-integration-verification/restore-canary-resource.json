@@ -1,0 +1,18 @@
+{
+  "family": "resource",
+  "table": "enterprise_resource_pool_revisions",
+  "data": "synthetic demo",
+  "ordinaryReader": "reject",
+  "oracle": "restore must reject strict invalid payload",
+  "restoreAccepted": false,
+  "status": "PASS",
+  "error": "INTEGRITY_VIOLATION",
+  "outerSnapshot": {
+    "schema": "public",
+    "name": "enterprise_resource_pool_revisions",
+    "count": 1,
+    "contentHash": "8b01e8e30c0efa87505ec9f2439117c914c5ec13013cef513996c9a03b953626"
+  },
+  "archiveHash": "c08b5f9c2364e9458155d9d50f741502e959c81b72cef92ec361d5f076ab4b3b",
+  "boundary": "own in-memory PGlite; no product SQL or common backup code changes"
+}
