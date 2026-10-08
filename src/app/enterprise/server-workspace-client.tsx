@@ -14,6 +14,7 @@ import { ServerServicePanel } from '@/app/enterprise/server/server-service-panel
 import { ServerOperationsPanel } from '@/app/enterprise/server/server-operations-panel'
 import { ServerWorkloadPanel } from '@/app/enterprise/server/server-workload-panel'
 import { ServerInvestmentPanel } from '@/app/enterprise/server/server-investment-panel'
+import { ServerReviewOutputClient } from '@/app/enterprise/server/server-review-output-client'
 import { ServerDecisionPanel } from '@/app/enterprise/server/server-decision-panel'
 import { ServerLedgerTcaPanel } from '@/app/enterprise/server/server-ledger-tca-panel'
 import { ServerProductPanel } from '@/app/enterprise/server/server-product-panel'
@@ -131,6 +132,7 @@ export function ServerWorkspaceClient({ screenId }: { screenId: ServerScreenId }
             {(screenId === 'comparison' || screenId === 'reviews') && (
               <ServerDecisionPanel bootstrap={bootstrap} review={screenId === 'reviews'} />
             )}
+            {screenId === 'reviews' && <ServerReviewOutputClient />}
             {screenId === 'service' && (
               <>
                 <ServerServicePanel bootstrap={bootstrap} />

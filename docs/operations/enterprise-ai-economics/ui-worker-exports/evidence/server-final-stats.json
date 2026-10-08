@@ -1,0 +1,2284 @@
+{
+  "counts": {
+    "receipts": 7,
+    "artifacts": 7,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "audit": 27,
+    "completed_keys": 12
+  },
+  "rendererCalls": 3,
+  "reviewTarget": {
+    "scope": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo"
+    },
+    "kind": "portfolio",
+    "runId": "e040b525-3626-462e-8b9a-c1b1d1850b1c",
+    "expectedFingerprint": "5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f",
+    "returnPath": "/enterprise/synthetic-server/screens/reviews",
+    "returnPeriod": {
+      "start": "2026-10-01T00:00:00Z",
+      "end": "2027-01-01T00:00:00Z",
+      "timeZone": "UTC"
+    }
+  },
+  "journal": [
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2537f810-2c16-8a3e-8fb2-4bf0d5527c64",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "15c77638d5114a943ff5ff4746a8ccc421bc0c85cfd4a50b654294687912a87c",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "77550d54-3486-4c83-a76f-c9dc729a9e9a"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "142343c0-6efe-4dcf-bbe2-2f36f627d627"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports",
+      "query": "",
+      "status": 201,
+      "key": "b73c8e16-3160-4019-a116-968358418a49",
+      "bodyHash": "6d6a3f868c45f25c9f442ee8b5accc5933964c4097561367a7394e9aa29550d8",
+      "responseHash": "de1ff2ef8bffa4d673d21e663a5d314a997114018c68a43a9791e0073e650629",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "location": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/318a91eb-5e45-4a06-8baa-46dea5ced7bc?dataMode=demo",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "fa8c501d-ee7b-4a5c-9961-8f564f46b2de"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "840534d3-84a3-4650-854b-05c5e630c335"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/318a91eb-5e45-4a06-8baa-46dea5ced7bc",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "de1ff2ef8bffa4d673d21e663a5d314a997114018c68a43a9791e0073e650629",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "9604216f-7df6-46c6-b17d-a888774a184f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/318a91eb-5e45-4a06-8baa-46dea5ced7bc",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "de1ff2ef8bffa4d673d21e663a5d314a997114018c68a43a9791e0073e650629",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "61d55f3e-d4b8-4e28-ba8b-0f395cf1ecca"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/318a91eb-5e45-4a06-8baa-46dea5ced7bc/download",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "419f5d742f1bd752a266133a699cae80831b07c83e3353318c5333e8d5b6eca8",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-disposition": "attachment; filename=\"enterprise-review-318a91eb-5e45-4a06-8baa-46dea5ced7bc.pdf\"",
+        "content-type": "application/pdf",
+        "x-content-hash": "419f5d742f1bd752a266133a699cae80831b07c83e3353318c5333e8d5b6eca8",
+        "x-content-type-options": "nosniff",
+        "x-fixed-fingerprint": "5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f",
+        "x-output-policy": "enterprise-review-output/1-full",
+        "x-projection-hash": "a72bdef9efab439e89960d5bb5f621c84c3f60f5a3f633329632d1ba430b686c",
+        "x-request-id": "59d04dc7-1220-4985-a1ca-69d6c8c4f771"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "5dabf903-7ccd-4876-8f47-e2ce397871fe"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/318a91eb-5e45-4a06-8baa-46dea5ced7bc",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "de1ff2ef8bffa4d673d21e663a5d314a997114018c68a43a9791e0073e650629",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "5351987e-e4a9-4fdd-aff7-01dadd8503ec"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "c6a5ced2-f74d-46b0-a3ab-a5c558ef85eb"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/318a91eb-5e45-4a06-8baa-46dea5ced7bc",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "de1ff2ef8bffa4d673d21e663a5d314a997114018c68a43a9791e0073e650629",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "d6f81ea8-a032-4e60-8269-6f3e86bdfd0f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "d12f6b65-0d9f-4266-a042-25e634689d33"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/318a91eb-5e45-4a06-8baa-46dea5ced7bc",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "de1ff2ef8bffa4d673d21e663a5d314a997114018c68a43a9791e0073e650629",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "71042c33-7541-4d59-8663-117a540b4f09"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/318a91eb-5e45-4a06-8baa-46dea5ced7bc",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "de1ff2ef8bffa4d673d21e663a5d314a997114018c68a43a9791e0073e650629",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "e7077754-0ff1-4977-8d80-85c12da2738e"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/318a91eb-5e45-4a06-8baa-46dea5ced7bc/download",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "419f5d742f1bd752a266133a699cae80831b07c83e3353318c5333e8d5b6eca8",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-disposition": "attachment; filename=\"enterprise-review-318a91eb-5e45-4a06-8baa-46dea5ced7bc.pdf\"",
+        "content-type": "application/pdf",
+        "x-content-hash": "419f5d742f1bd752a266133a699cae80831b07c83e3353318c5333e8d5b6eca8",
+        "x-content-type-options": "nosniff",
+        "x-fixed-fingerprint": "5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f",
+        "x-output-policy": "enterprise-review-output/1-full",
+        "x-projection-hash": "a72bdef9efab439e89960d5bb5f621c84c3f60f5a3f633329632d1ba430b686c",
+        "x-request-id": "32ed8b87-b8d6-4d32-adf2-bf99a7da22b9"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "f761bede-cc91-4625-9195-a7546f498df3"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports",
+      "query": "",
+      "status": 201,
+      "key": "0f3c82c9-e5f3-41e9-bbd0-ff31a4e6b302",
+      "bodyHash": "b852a58c4c406de7cf40be9c63dcf4c244f030d42f397355007dbeb0d4c40b03",
+      "responseHash": "2576a968249aa9d4b4d42efc14ccfb8f1d8da2f9c36f2c18866d080938165ab7",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "location": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/2fa3497e-556a-435b-a9e2-c257e1315e4d?dataMode=demo",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "d27e0690-cbdc-4d9a-b33a-7d8465e7cf1c"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "d0cba66d-6736-464e-bf9d-bb7b94af1795"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/2fa3497e-556a-435b-a9e2-c257e1315e4d",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "2576a968249aa9d4b4d42efc14ccfb8f1d8da2f9c36f2c18866d080938165ab7",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "017b65db-c893-49b2-8522-a7ed3be04093"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/2fa3497e-556a-435b-a9e2-c257e1315e4d",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "2576a968249aa9d4b4d42efc14ccfb8f1d8da2f9c36f2c18866d080938165ab7",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "7247f46f-91b9-489e-8a7a-1508eab492e1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/2fa3497e-556a-435b-a9e2-c257e1315e4d/download",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "49a1feb32cac2befc4ce107a78f79e043f77cbc0d837dfcccfa1157753096c2f",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-disposition": "attachment; filename=\"enterprise-review-2fa3497e-556a-435b-a9e2-c257e1315e4d.csv\"",
+        "content-type": "text/csv; charset=utf-8",
+        "x-content-hash": "49a1feb32cac2befc4ce107a78f79e043f77cbc0d837dfcccfa1157753096c2f",
+        "x-content-type-options": "nosniff",
+        "x-fixed-fingerprint": "5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f",
+        "x-output-policy": "enterprise-review-output/1-full",
+        "x-projection-hash": "a72bdef9efab439e89960d5bb5f621c84c3f60f5a3f633329632d1ba430b686c",
+        "x-request-id": "a24a424f-f754-4400-901a-f60e158d5e39"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "772bd5a5-cb83-414f-be8b-982f5692f5eb"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "74525222-8984-46b5-b660-bc3b4ff5a5cb"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports",
+      "query": "",
+      "status": 201,
+      "key": "6049ec48-3223-4eb8-a08f-c530fd605d80",
+      "bodyHash": "a2fbadde67f876f696d7048c6b345261eecfb427ac2594ba1b4d5b2d83465aab",
+      "responseHash": "22d82ced54a21c8435ba794e01b00185d5b4043b4883ed35363d4373ecc5515f",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "location": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/76baec4c-c569-4e6e-b3dc-2d8d3a6567b0?dataMode=demo",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "b9561459-aee7-4fcd-834f-b01494b214cc"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "0cb9dba1-cc79-41a8-99b7-8dee62b0fbf3"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/76baec4c-c569-4e6e-b3dc-2d8d3a6567b0",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "22d82ced54a21c8435ba794e01b00185d5b4043b4883ed35363d4373ecc5515f",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "a55eda84-a56d-4c5c-b34b-03d99ffd5c2c"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/76baec4c-c569-4e6e-b3dc-2d8d3a6567b0",
+      "query": "?dataMode=demo",
+      "status": 403,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "a45df1dd46db175e0d92ab66d25aa7a4c6fcf1fd28d12b4dfaeca8a27de0a89c",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "ddc00670-316c-4cb5-8517-3bc78482c3ad"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/76baec4c-c569-4e6e-b3dc-2d8d3a6567b0",
+      "query": "?dataMode=demo",
+      "status": 403,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "35247e51b8051d8cacb0eb350f6e7eb7e5755db96c55d9252cbfa2d7df36e4f7",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "bcb7dcb5-bdc2-43b9-87d0-31d2f163be15"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/76baec4c-c569-4e6e-b3dc-2d8d3a6567b0/download",
+      "query": "?dataMode=demo",
+      "status": 403,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "2f21af4dffc20b8e397c8c2a2fa0358a08705b16c7c90f7e0f03ecb02460e9c8",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "43a58c5d-721b-46b3-bfe1-660903bed7b8"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports",
+      "query": "",
+      "status": 403,
+      "key": "6049ec48-3223-4eb8-a08f-c530fd605d80",
+      "bodyHash": "a9914253c82cc13104b2a11eb9e186b3c3e829b26e87d309570314613875613b",
+      "responseHash": "e063b10ade41574d95ca284813d3fdf971928fa425962d2d340df9c39ea5bc5f",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "5b769005-59cf-4eb1-9200-92cc77c4fe0b"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports",
+      "query": "",
+      "status": 201,
+      "key": "93cd0b1a-52ef-4d2d-ab38-c3e020fa6b32",
+      "bodyHash": "656ae343cbcf6231da163ac832c9771e8ebc941c9fd0c9931237c568b5cd47f9",
+      "responseHash": "e790941c6df120bc5785bba2233230f9dee3161b5378f2d01abd43ee6dff6f18",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "location": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/501691a9-1c61-4d95-8fb2-64d658198f18?dataMode=demo",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "8e692521-4092-4254-b5c2-038d96683d9e"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=restricted&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "e04cb6aa094c0a0eb5f2fc8fbd3838913b201f4ad01e7e5159a615f6cf2c5419",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "b714ccdf-cdf5-42b4-b69c-8e489b63a3d0"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/501691a9-1c61-4d95-8fb2-64d658198f18",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "e790941c6df120bc5785bba2233230f9dee3161b5378f2d01abd43ee6dff6f18",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "d967d93a-d010-4f4a-b345-950a2122fe7d"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/501691a9-1c61-4d95-8fb2-64d658198f18",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "e790941c6df120bc5785bba2233230f9dee3161b5378f2d01abd43ee6dff6f18",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "d0a7bf1b-c0df-45f0-9400-89d6338e58a2"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/501691a9-1c61-4d95-8fb2-64d658198f18/download",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "5e9ca9ada70c634aed4be2e9cf3ea0a51f9871597667d21596ca06b4755749c7",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-disposition": "attachment; filename=\"enterprise-review-501691a9-1c61-4d95-8fb2-64d658198f18.csv\"",
+        "content-type": "text/csv; charset=utf-8",
+        "x-content-hash": "5e9ca9ada70c634aed4be2e9cf3ea0a51f9871597667d21596ca06b4755749c7",
+        "x-content-type-options": "nosniff",
+        "x-fixed-fingerprint": "5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f",
+        "x-output-policy": "enterprise-review-output/1-restricted",
+        "x-projection-hash": "736c5bd39f73ecccb2b216d4c6cb44e30f854eff83aa93ee4b998329f0d3c142",
+        "x-request-id": "7ec1d50d-725a-4690-9227-9c6d406dde37"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=restricted&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "e04cb6aa094c0a0eb5f2fc8fbd3838913b201f4ad01e7e5159a615f6cf2c5419",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "d07b913c-24e8-4039-9d0f-54d2d7988968"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/501691a9-1c61-4d95-8fb2-64d658198f18",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "e790941c6df120bc5785bba2233230f9dee3161b5378f2d01abd43ee6dff6f18",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "c5bac757-0d70-4c88-bde4-7a33ca6c769b"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=restricted&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "e04cb6aa094c0a0eb5f2fc8fbd3838913b201f4ad01e7e5159a615f6cf2c5419",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "8a9b0915-77cc-444e-a221-2bc2579bc952"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/501691a9-1c61-4d95-8fb2-64d658198f18",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "e790941c6df120bc5785bba2233230f9dee3161b5378f2d01abd43ee6dff6f18",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "bb5a9cf1-1044-44d5-b837-3e3cd57b9b18"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/501691a9-1c61-4d95-8fb2-64d658198f18",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "e790941c6df120bc5785bba2233230f9dee3161b5378f2d01abd43ee6dff6f18",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "5928524b-423f-48ec-b1e6-39a771c55575"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/501691a9-1c61-4d95-8fb2-64d658198f18/download",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "5e9ca9ada70c634aed4be2e9cf3ea0a51f9871597667d21596ca06b4755749c7",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-disposition": "attachment; filename=\"enterprise-review-501691a9-1c61-4d95-8fb2-64d658198f18.csv\"",
+        "content-type": "text/csv; charset=utf-8",
+        "x-content-hash": "5e9ca9ada70c634aed4be2e9cf3ea0a51f9871597667d21596ca06b4755749c7",
+        "x-content-type-options": "nosniff",
+        "x-fixed-fingerprint": "5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f",
+        "x-output-policy": "enterprise-review-output/1-restricted",
+        "x-projection-hash": "736c5bd39f73ecccb2b216d4c6cb44e30f854eff83aa93ee4b998329f0d3c142",
+        "x-request-id": "775d60a7-385b-4ae0-bfb5-f3e689b20b71"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=restricted&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "e04cb6aa094c0a0eb5f2fc8fbd3838913b201f4ad01e7e5159a615f6cf2c5419",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "998bb23e-0b0b-4e0e-81eb-e0d67f94fa19"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "58280b2e-f212-408e-b1c0-0660beaa4d7b"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports",
+      "query": "",
+      "status": 500,
+      "key": "15af0a63-8767-42fe-a034-0283da3c4eac",
+      "bodyHash": "d7b21b953af6843134232248a0860113b469463842e493cec0c9996fbd4a099f",
+      "responseHash": "f0a1b6520e4bb18a071246aabbe3db2f407d8673829c199689d2cbcdbf0e0540",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "1c9329ac-dd82-4f9b-8686-b427f8f6f375"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports",
+      "query": "",
+      "status": 201,
+      "key": "15af0a63-8767-42fe-a034-0283da3c4eac",
+      "bodyHash": "d7b21b953af6843134232248a0860113b469463842e493cec0c9996fbd4a099f",
+      "responseHash": "6d647bc02a784771ce246bb7f85b50202f723932fa36ec6006504b9a85ac364c",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "location": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/7cc68abc-d2e8-49e5-adea-0037f4107747?dataMode=demo",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "c6e50177-1009-4bb6-a5c8-a9698ad11524"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "bfe7dc73-2fc6-4f89-aed4-c52860f9305d"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/7cc68abc-d2e8-49e5-adea-0037f4107747",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "6d647bc02a784771ce246bb7f85b50202f723932fa36ec6006504b9a85ac364c",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "f38e7add-a6f8-44eb-bf50-c90826d2f5d2"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/7cc68abc-d2e8-49e5-adea-0037f4107747",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "6d647bc02a784771ce246bb7f85b50202f723932fa36ec6006504b9a85ac364c",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "33f51346-aeaa-4846-81f1-1e939b8a89db"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/7cc68abc-d2e8-49e5-adea-0037f4107747/download",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "53273d6d58887c625473131a341b43f334e1d6a887ba3d3d87045add4f44543d",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-disposition": "attachment; filename=\"enterprise-review-7cc68abc-d2e8-49e5-adea-0037f4107747.pdf\"",
+        "content-type": "application/pdf",
+        "x-content-hash": "53273d6d58887c625473131a341b43f334e1d6a887ba3d3d87045add4f44543d",
+        "x-content-type-options": "nosniff",
+        "x-fixed-fingerprint": "5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f",
+        "x-output-policy": "enterprise-review-output/1-full",
+        "x-projection-hash": "a72bdef9efab439e89960d5bb5f621c84c3f60f5a3f633329632d1ba430b686c",
+        "x-request-id": "51ee2947-e4b0-4656-aa49-d084556175b9"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "7e8dcf6c-5667-4ebf-94a1-9307ca78d893"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "ee91cb9d-7a2f-4b72-a28e-e3c28ccf1a84"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports",
+      "query": "",
+      "status": 201,
+      "key": "5171b419-8d72-4ef8-be22-436e913bf5eb",
+      "bodyHash": "411ede5702318f29cea221438ead5f8004b1a9196b326c8c69bf63e0f2fd099b",
+      "responseHash": "1be5e334f38da2d7909cd952946cb38b8b2347cd71bc64af90cd6c35986afd44",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "location": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/1e98d39e-3030-49f3-9a4b-48c15f009945?dataMode=demo",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "9ed10aa0-3612-41ab-8482-6c0a1af9f7c5"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "b313b20d-fe58-49be-aa28-91c0a5357aa4"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/1e98d39e-3030-49f3-9a4b-48c15f009945",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "1be5e334f38da2d7909cd952946cb38b8b2347cd71bc64af90cd6c35986afd44",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "7c3e45b9-665f-4cdc-9ed9-37cdd478b7f1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/1e98d39e-3030-49f3-9a4b-48c15f009945",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "1be5e334f38da2d7909cd952946cb38b8b2347cd71bc64af90cd6c35986afd44",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "3a820421-a966-4910-909f-3d04d413e590"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/1e98d39e-3030-49f3-9a4b-48c15f009945/download",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "49a1feb32cac2befc4ce107a78f79e043f77cbc0d837dfcccfa1157753096c2f",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-disposition": "attachment; filename=\"enterprise-review-1e98d39e-3030-49f3-9a4b-48c15f009945.csv\"",
+        "content-type": "text/csv; charset=utf-8",
+        "x-content-hash": "49a1feb32cac2befc4ce107a78f79e043f77cbc0d837dfcccfa1157753096c2f",
+        "x-content-type-options": "nosniff",
+        "x-fixed-fingerprint": "5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f",
+        "x-output-policy": "enterprise-review-output/1-full",
+        "x-projection-hash": "a72bdef9efab439e89960d5bb5f621c84c3f60f5a3f633329632d1ba430b686c",
+        "x-request-id": "e8da2e37-87b0-4450-86ee-401da88f7ec4"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "66094d92-94a6-43ec-b9ce-7c66a8315e57"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/1e98d39e-3030-49f3-9a4b-48c15f009945",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "1be5e334f38da2d7909cd952946cb38b8b2347cd71bc64af90cd6c35986afd44",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "2a6dc503-ff49-4830-be99-17edcd0e97ab"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "2ece7013-c623-4325-90c1-21b866288ee7"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/1e98d39e-3030-49f3-9a4b-48c15f009945",
+      "query": "?dataMode=demo",
+      "status": 403,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "259268d79e368002c702c76f1e416c7215791317f5424aa40741d4d3f5387a7d",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "2554b75f-ad98-452c-b0ff-aa5fec608d11"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2537f810-2c16-8a3e-8fb2-4bf0d5527c64",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "15c77638d5114a943ff5ff4746a8ccc421bc0c85cfd4a50b654294687912a87c",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "d8135436-e6c1-495b-b549-846f9a43cfe4"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "3b87e33a-ddb5-4e04-b203-a96e3f8b1109"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2537f810-2c16-8a3e-8fb2-4bf0d5527c64/evaluations/preview",
+      "query": "",
+      "status": 200,
+      "key": "1db1ccb5-cd6c-4a0e-a607-14e7d1ff3677",
+      "bodyHash": "0647eceb27a408188d63e0a7c124775a49afe825bfd196fbbf0dd3f8fb759a75",
+      "responseHash": "c5912d827943bae3c2bbe79d59a76bb6dbf5c35f7a7e3bd7f9f220c9013dedbe",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "da2145d7-f4ec-4a74-b513-6f448ea89f6e"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2537f810-2c16-8a3e-8fb2-4bf0d5527c64/evaluations",
+      "query": "",
+      "status": 201,
+      "key": "ccf25fb5-9e61-48e9-9133-8edc90bdc2a2",
+      "bodyHash": "3b4fbf395e736d604fcab0e24882727fcc7afaeb8dd7a3cfb766e63b513454db",
+      "responseHash": "d49b4e63b2499d3aefdb37b4c9d98f93880f986a56d7c4fe8ebe163b1e7b2a8c",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "fb29ca95-7719-4217-98f1-a4225359eb77"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/decision/d0d400bf-4084-83bc-828e-40920e7461ac",
+      "query": "?dataMode=demo&expectedFingerprint=c261be25a3b92d5325b2be0a13b6bae008c71c2a7d09884805a63005dc18b814&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "9b9da091b77312b395bb960817465dbc219959c20b32d50d3e98458f5e063078",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "e706a730-725f-4116-9b62-93e3f85f5848"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports",
+      "query": "",
+      "status": 201,
+      "key": "22c8c66c-1b47-4362-8a2f-7072838beb0a",
+      "bodyHash": "1d0f520796ceb391908668b7a7be7c03348fbbe81c02c4edc95edef1dacece14",
+      "responseHash": "8528185911440ee25e8c2070863bcea31b02fe276bd0c4b5e51ae5601c95960b",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "location": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/81b37d61-f8a3-4438-bcbf-62f3f141dcf1?dataMode=demo",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "77a79f55-91f1-460d-9ad0-be741591ddec"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/decision/d0d400bf-4084-83bc-828e-40920e7461ac",
+      "query": "?dataMode=demo&expectedFingerprint=c261be25a3b92d5325b2be0a13b6bae008c71c2a7d09884805a63005dc18b814&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-09-01T00%3A00%3A00Z%22%2C%22end%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "9b9da091b77312b395bb960817465dbc219959c20b32d50d3e98458f5e063078",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "4311e15f-3c46-420d-a30f-c3e263d7392e"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/81b37d61-f8a3-4438-bcbf-62f3f141dcf1",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "8528185911440ee25e8c2070863bcea31b02fe276bd0c4b5e51ae5601c95960b",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "00e86fef-80fb-4fd0-b5e5-83dae7b570ab"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/81b37d61-f8a3-4438-bcbf-62f3f141dcf1",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "8528185911440ee25e8c2070863bcea31b02fe276bd0c4b5e51ae5601c95960b",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "2d86848c-6309-4a56-912c-6cbe8d6ea98d"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/81b37d61-f8a3-4438-bcbf-62f3f141dcf1/download",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "95ac3e1f1fe3942d87352e6555507b95d96d1daca1139c116e0de23d44cb2ee0",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-disposition": "attachment; filename=\"enterprise-review-81b37d61-f8a3-4438-bcbf-62f3f141dcf1.csv\"",
+        "content-type": "text/csv; charset=utf-8",
+        "x-content-hash": "95ac3e1f1fe3942d87352e6555507b95d96d1daca1139c116e0de23d44cb2ee0",
+        "x-content-type-options": "nosniff",
+        "x-fixed-fingerprint": "c261be25a3b92d5325b2be0a13b6bae008c71c2a7d09884805a63005dc18b814",
+        "x-output-policy": "enterprise-review-output/1-full",
+        "x-projection-hash": "2e34e4c4daedefdd3db3b94d54ce6551a0428b8cdc515191e0b9789372cb1c85",
+        "x-request-id": "00a451cb-1ca6-4f99-b8dc-2e177887a7ee"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/decision/d0d400bf-4084-83bc-828e-40920e7461ac",
+      "query": "?dataMode=demo&expectedFingerprint=c261be25a3b92d5325b2be0a13b6bae008c71c2a7d09884805a63005dc18b814&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-09-01T00%3A00%3A00Z%22%2C%22end%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "9b9da091b77312b395bb960817465dbc219959c20b32d50d3e98458f5e063078",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "f882f859-df4b-490d-9c4c-d2c16e11d7c6"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2537f810-2c16-8a3e-8fb2-4bf0d5527c64",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "15c77638d5114a943ff5ff4746a8ccc421bc0c85cfd4a50b654294687912a87c",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "7de10133-78db-434e-8ce6-29b7c66ea632"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports/81b37d61-f8a3-4438-bcbf-62f3f141dcf1",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "8528185911440ee25e8c2070863bcea31b02fe276bd0c4b5e51ae5601c95960b",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "018171c1-06a6-40c0-b291-6b7ca8b3927c"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2537f810-2c16-8a3e-8fb2-4bf0d5527c64/evaluations/d0d400bf-4084-83bc-828e-40920e7461ac",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "0214a6452123b999ffa4b4c8393c78df484dc6229efd58f2b58941a4036f0129",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "c0c5c8ab-0a63-4a2d-8a7c-303dd92b2c23"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/decision/d0d400bf-4084-83bc-828e-40920e7461ac",
+      "query": "?dataMode=demo&expectedFingerprint=c261be25a3b92d5325b2be0a13b6bae008c71c2a7d09884805a63005dc18b814&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnFilter=%7B%22period%22%3Anull%2C%22targetKind%22%3Anull%2C%22status%22%3Anull%2C%22search%22%3A%22%22%2C%22limit%22%3A20%2C%22sort%22%3A%22created_desc_id_asc%22%7D&returnPeriod=%7B%22start%22%3A%222026-09-01T00%3A00%3A00Z%22%2C%22end%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "9b9da091b77312b395bb960817465dbc219959c20b32d50d3e98458f5e063078",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "fd230575-03b5-4bc9-889f-11ee32601989"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/decision/d0d400bf-4084-83bc-828e-40920e7461ac",
+      "query": "?dataMode=demo&expectedFingerprint=0000000000000000000000000000000000000000000000000000000000000000&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews",
+      "status": 409,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "6598c7611380618bd033ef90c05ed6f1a225288b568e9890f6a902881b6aaa8c",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "7242be95-f4fd-4995-9645-b21baf02aa5b"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/review-exports",
+      "query": "",
+      "status": 409,
+      "key": "59029de7-8e5b-44c4-8277-81aaf6c9903c",
+      "bodyHash": "5b0d091758e408cef8f965347a5393b8c561626b439bace327d00e7af5e8c247",
+      "responseHash": "2e0a64a9c35751c3f0f0208b840531c6cd43e5c04dd078e83ee7c2e2cd5c6e39",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "e33ea2fd-d18b-480a-91cb-37dc07da9198"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services",
+      "query": "?dataMode=demo&limit=20",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "477483fcb277088d882fa431c6fa3614b61c3df8b96a079fd05e7bc052754042",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "2a9e5b45-34c7-4bb6-800d-2c3f640f6cbc"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2537f810-2c16-8a3e-8fb2-4bf0d5527c64",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "15c77638d5114a943ff5ff4746a8ccc421bc0c85cfd4a50b654294687912a87c",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "7c67b668-245f-4a3d-9764-d9a23bf52fb8"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services/984d2f54-a9d8-4c07-98b4-fb3ecfbc750b",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "ede72be449ec0facd43c6048b60428ba112c560b0016913480122450533afefa",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "80a74781-d42e-4e4d-a437-fbeb7032bdfb"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/projects/cc7f68ee-2e9f-44fa-8457-61af8634fa1c/scenario-revisions/e789fbea-08b0-4a5d-866e-2788c55b89a8/workload-source",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "caa5696f0cc3f1f2199eb952096d4002993066ecfdaf1924039197e764bfff89",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "0b7149c1-58ff-4703-b4a9-4f53e73fe99f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services/984d2f54-a9d8-4c07-98b4-fb3ecfbc750b",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "ede72be449ec0facd43c6048b60428ba112c560b0016913480122450533afefa",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "c2dd2912-5650-4c5e-aee3-145e5e2dee2e"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/operating-models",
+      "query": "",
+      "status": 201,
+      "key": "77f43a78-1182-47c3-800e-c40fd81dc6d5",
+      "bodyHash": "420960bf4d019474a02f79d978ed9bfcae501263c853c642449ba1265f78528d",
+      "responseHash": "ded46e7ae22f4718bc3fbf28984cfa815c450893aee6865f481eddbca99a84da",
+      "headers": {
+        "cache-control": "no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "72611c54-0e98-41c4-b528-e3c58f48bfa3"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/operating-models/2ca37385-af82-452d-992d-d86c35865825",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "646f6009d896f0ffea046da276329380ad3e86a33a706d93f24af5b224972cac",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "48d6996d-76bb-4b98-a2fa-89e62f1d0159"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/decision-cases/2537f810-2c16-8a3e-8fb2-4bf0d5527c64",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "15c77638d5114a943ff5ff4746a8ccc421bc0c85cfd4a50b654294687912a87c",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "e1974221-13ec-4a3b-9344-cb89e7972a4a"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/reviews/portfolio/e040b525-3626-462e-8b9a-c1b1d1850b1c",
+      "query": "?dataMode=demo&expectedFingerprint=5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f&projection=full&returnPath=%2Fenterprise%2Fsynthetic-server%2Fscreens%2Freviews&returnPeriod=%7B%22start%22%3A%222026-10-01T00%3A00%3A00Z%22%2C%22end%22%3A%222027-01-01T00%3A00%3A00Z%22%2C%22timeZone%22%3A%22UTC%22%7D",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "449c95af45b34c4c8fdbd9d5ba791256be99d34aa975ce180e1d7280bb56f8bf",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-content-type-options": "nosniff",
+        "x-request-id": "6585510a-5cb5-4fd0-a2be-808ad3d8aae0"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services/984d2f54-a9d8-4c07-98b4-fb3ecfbc750b",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "ede72be449ec0facd43c6048b60428ba112c560b0016913480122450533afefa",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "7eff324d-aed5-42c0-b907-905110c0ad6f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/projects/cc7f68ee-2e9f-44fa-8457-61af8634fa1c/scenario-revisions/e789fbea-08b0-4a5d-866e-2788c55b89a8/workload-source",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "caa5696f0cc3f1f2199eb952096d4002993066ecfdaf1924039197e764bfff89",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "7ce7d9e8-7fa4-4830-a887-55010edeea5f"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/services/984d2f54-a9d8-4c07-98b4-fb3ecfbc750b",
+      "query": "?dataMode=demo",
+      "status": 200,
+      "key": null,
+      "bodyHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "responseHash": "ede72be449ec0facd43c6048b60428ba112c560b0016913480122450533afefa",
+      "headers": {
+        "cache-control": "private, no-store",
+        "content-type": "application/json; charset=utf-8",
+        "x-request-id": "94fb47d0-b240-4da0-a044-187e62af3bc4"
+      }
+    }
+  ],
+  "logs": [
+    "{\"requestId\":\"2b2099a0-a83d-4119-980b-c03a9025e9af\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/portfolios\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"6194a956-65dd-4444-9e66-532d5163a45b\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/portfolios/:portfolioId/previews\",\"status\":200,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"854a6967-89e4-444f-92f7-cf05937881af\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/portfolios/:portfolioId/evaluations\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"c0cbb9ea-767f-4e38-82de-0bd34042cf05\",\"method\":\"POST\",\"route\":\"/api/projects\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"4732738f-1247-493a-9973-46e8f1b6612a\",\"method\":\"POST\",\"route\":\"/api/projects/:projectId/scenarios\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"77550d54-3486-4c83-a76f-c9dc729a9e9a\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/decision-cases/:caseId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"142343c0-6efe-4dcf-bbe2-2f36f627d627\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"fa8c501d-ee7b-4a5c-9961-8f564f46b2de\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"840534d3-84a3-4650-854b-05c5e630c335\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"9604216f-7df6-46c6-b17d-a888774a184f\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"61d55f3e-d4b8-4e28-ba8b-0f395cf1ecca\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"59d04dc7-1220-4985-a1ca-69d6c8c4f771\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId/download\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"5dabf903-7ccd-4876-8f47-e2ce397871fe\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"5351987e-e4a9-4fdd-aff7-01dadd8503ec\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"c6a5ced2-f74d-46b0-a3ab-a5c558ef85eb\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"d6f81ea8-a032-4e60-8269-6f3e86bdfd0f\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"d12f6b65-0d9f-4266-a042-25e634689d33\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"71042c33-7541-4d59-8663-117a540b4f09\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"e7077754-0ff1-4977-8d80-85c12da2738e\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"32ed8b87-b8d6-4d32-adf2-bf99a7da22b9\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId/download\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"f761bede-cc91-4625-9195-a7546f498df3\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"d27e0690-cbdc-4d9a-b33a-7d8465e7cf1c\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"d0cba66d-6736-464e-bf9d-bb7b94af1795\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"017b65db-c893-49b2-8522-a7ed3be04093\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"7247f46f-91b9-489e-8a7a-1508eab492e1\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"a24a424f-f754-4400-901a-f60e158d5e39\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId/download\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"772bd5a5-cb83-414f-be8b-982f5692f5eb\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"74525222-8984-46b5-b660-bc3b4ff5a5cb\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"b9561459-aee7-4fcd-834f-b01494b214cc\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"0cb9dba1-cc79-41a8-99b7-8dee62b0fbf3\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"a55eda84-a56d-4c5c-b34b-03d99ffd5c2c\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"ddc00670-316c-4cb5-8517-3bc78482c3ad\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":403,\"durationMs\":0,\"errorCode\":\"FORBIDDEN\"}",
+    "{\"requestId\":\"bcb7dcb5-bdc2-43b9-87d0-31d2f163be15\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":403,\"durationMs\":0,\"errorCode\":\"FORBIDDEN\"}",
+    "{\"requestId\":\"43a58c5d-721b-46b3-bfe1-660903bed7b8\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId/download\",\"status\":403,\"durationMs\":0,\"errorCode\":\"FORBIDDEN\"}",
+    "{\"requestId\":\"5b769005-59cf-4eb1-9200-92cc77c4fe0b\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports\",\"status\":403,\"durationMs\":0,\"errorCode\":\"FORBIDDEN\",\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"8e692521-4092-4254-b5c2-038d96683d9e\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"b714ccdf-cdf5-42b4-b69c-8e489b63a3d0\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"d967d93a-d010-4f4a-b345-950a2122fe7d\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"d0a7bf1b-c0df-45f0-9400-89d6338e58a2\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"7ec1d50d-725a-4690-9227-9c6d406dde37\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId/download\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"d07b913c-24e8-4039-9d0f-54d2d7988968\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"c5bac757-0d70-4c88-bde4-7a33ca6c769b\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"8a9b0915-77cc-444e-a221-2bc2579bc952\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"bb5a9cf1-1044-44d5-b837-3e3cd57b9b18\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"5928524b-423f-48ec-b1e6-39a771c55575\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"775d60a7-385b-4ae0-bfb5-f3e689b20b71\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId/download\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"998bb23e-0b0b-4e0e-81eb-e0d67f94fa19\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"58280b2e-f212-408e-b1c0-0660beaa4d7b\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"1c9329ac-dd82-4f9b-8686-b427f8f6f375\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports\",\"status\":500,\"durationMs\":0,\"errorCode\":\"INTEGRITY_VIOLATION\",\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"c6e50177-1009-4bb6-a5c8-a9698ad11524\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"bfe7dc73-2fc6-4f89-aed4-c52860f9305d\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"f38e7add-a6f8-44eb-bf50-c90826d2f5d2\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"33f51346-aeaa-4846-81f1-1e939b8a89db\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"51ee2947-e4b0-4656-aa49-d084556175b9\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId/download\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"7e8dcf6c-5667-4ebf-94a1-9307ca78d893\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"ee91cb9d-7a2f-4b72-a28e-e3c28ccf1a84\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"9ed10aa0-3612-41ab-8482-6c0a1af9f7c5\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"b313b20d-fe58-49be-aa28-91c0a5357aa4\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"7c3e45b9-665f-4cdc-9ed9-37cdd478b7f1\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"3a820421-a966-4910-909f-3d04d413e590\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"e8da2e37-87b0-4450-86ee-401da88f7ec4\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId/download\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"66094d92-94a6-43ec-b9ce-7c66a8315e57\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"2a6dc503-ff49-4830-be99-17edcd0e97ab\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"2ece7013-c623-4325-90c1-21b866288ee7\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"2554b75f-ad98-452c-b0ff-aa5fec608d11\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":403,\"durationMs\":0,\"errorCode\":\"FORBIDDEN\"}",
+    "{\"requestId\":\"d8135436-e6c1-495b-b549-846f9a43cfe4\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/decision-cases/:caseId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"3b87e33a-ddb5-4e04-b203-a96e3f8b1109\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"da2145d7-f4ec-4a74-b513-6f448ea89f6e\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/decision-cases/:caseId/evaluations/preview\",\"status\":200,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"fb29ca95-7719-4217-98f1-a4225359eb77\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/decision-cases/:caseId/evaluations\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"e706a730-725f-4116-9b62-93e3f85f5848\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"77a79f55-91f1-460d-9ad0-be741591ddec\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"4311e15f-3c46-420d-a30f-c3e263d7392e\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"00e86fef-80fb-4fd0-b5e5-83dae7b570ab\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"2d86848c-6309-4a56-912c-6cbe8d6ea98d\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"00a451cb-1ca6-4f99-b8dc-2e177887a7ee\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId/download\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"f882f859-df4b-490d-9c4c-d2c16e11d7c6\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"7de10133-78db-434e-8ce6-29b7c66ea632\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/decision-cases/:caseId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"018171c1-06a6-40c0-b291-6b7ca8b3927c\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports/:exportId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"c0c5c8ab-0a63-4a2d-8a7c-303dd92b2c23\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/decision-cases/:caseId/evaluations/:evaluationRunId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"fd230575-03b5-4bc9-889f-11ee32601989\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"7242be95-f4fd-4995-9645-b21baf02aa5b\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":409,\"durationMs\":0,\"errorCode\":\"FINGERPRINT_CHANGED\"}",
+    "{\"requestId\":\"e33ea2fd-d18b-480a-91cb-37dc07da9198\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/review-exports\",\"status\":409,\"durationMs\":0,\"errorCode\":\"FINGERPRINT_CHANGED\",\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"2a9e5b45-34c7-4bb6-800d-2c3f640f6cbc\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/services\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"7c67b668-245f-4a3d-9764-d9a23bf52fb8\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/decision-cases/:caseId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"80a74781-d42e-4e4d-a437-fbeb7032bdfb\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/services/:serviceId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"0b7149c1-58ff-4703-b4a9-4f53e73fe99f\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/projects/:projectId/scenario-revisions/:scenarioRevisionId/workload-source\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"c2dd2912-5650-4c5e-aee3-145e5e2dee2e\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/services/:serviceId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"72611c54-0e98-41c4-b528-e3c58f48bfa3\",\"method\":\"POST\",\"route\":\"/api/organizations/:organizationId/enterprise/operating-models\",\"status\":201,\"durationMs\":0,\"actorId\":\"00000000-0000-4000-8000-000000000101\"}",
+    "{\"requestId\":\"48d6996d-76bb-4b98-a2fa-89e62f1d0159\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/operating-models/:recordId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"e1974221-13ec-4a3b-9344-cb89e7972a4a\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/decision-cases/:caseId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"6585510a-5cb5-4fd0-a2be-808ad3d8aae0\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/reviews/:reportKind/:runId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"7eff324d-aed5-42c0-b907-905110c0ad6f\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/services/:serviceId\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"7ce7d9e8-7fa4-4830-a887-55010edeea5f\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/projects/:projectId/scenario-revisions/:scenarioRevisionId/workload-source\",\"status\":200,\"durationMs\":0}",
+    "{\"requestId\":\"94fb47d0-b240-4da0-a044-187e62af3bc4\",\"method\":\"GET\",\"route\":\"/api/organizations/:organizationId/enterprise/services/:serviceId\",\"status\":200,\"durationMs\":0}"
+  ],
+  "initialRunId": "82e2d9ec-d3c7-4942-adab-c9c879a61862",
+  "bootstrap": {
+    "ledgerDraft": {
+      "boundary": {
+        "target": {
+          "type": "service",
+          "serviceId": "00000000-0000-4000-8000-000000001001",
+          "serviceRevisionId": "81cd44d8-fe79-4d5c-8e67-5b37d86a15c1"
+        },
+        "period": {
+          "start": "2026-10-01T00:00:00Z",
+          "end": "2026-11-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "reportingCurrency": "KRW",
+        "recognitionBasis": "period_cost",
+        "taxonomyVersion": "tca-taxonomy/1",
+        "taxPolicy": "exclude",
+        "fxPolicyRevisionId": null,
+        "allocationPolicyRevisionId": null,
+        "categoryScope": [
+          {
+            "categoryId": "model_api",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "ai_seats",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "compute",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "facility_energy",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "data_search",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "platform",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "personnel",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "security_controls",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "model_development",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "change_management",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          },
+          {
+            "categoryId": "maintenance_support",
+            "status": "included",
+            "reason": null,
+            "ownerRole": "finance"
+          }
+        ],
+        "expectedInputs": [
+          {
+            "key": "manual-api-assumption",
+            "categoryId": "model_api",
+            "required": true
+          }
+        ]
+      },
+      "lines": [
+        {
+          "sourceLineKey": "manual-api-assumption",
+          "categoryId": "model_api",
+          "legacyComponent": "compute",
+          "tags": [],
+          "chargeType": "charge",
+          "originalAmount": {
+            "status": "calculated",
+            "value": {
+              "amount": "5000000",
+              "currency": "KRW"
+            }
+          },
+          "fx": null,
+          "quantity": null,
+          "rate": null,
+          "rateUnitQuantity": null,
+          "servicePeriod": {
+            "start": "2026-10-01T00:00:00Z",
+            "end": "2026-11-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "cashDate": null,
+          "recognitionPolicy": "as_reported",
+          "recurrence": "recurring",
+          "inclusion": "separate",
+          "scope": {
+            "kind": "unallocated"
+          },
+          "ownerRole": "finance",
+          "taxRecoverable": null,
+          "evidence": [],
+          "assumptions": [
+            "합성 문의 API 월간 비용 가정"
+          ],
+          "includedInLineKey": null
+        }
+      ]
+    },
+    "operatingService": {
+      "service": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "984d2f54-a9d8-4c07-98b4-fb3ecfbc750b",
+        "currentRevisionId": "2b91ff29-c44e-4a36-92ef-85a7b6afa943",
+        "generation": 1,
+        "createdAt": "2026-11-01T00:00:00Z",
+        "updatedAt": "2026-11-01T00:00:00Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "archivedAt": null
+      },
+      "revision": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "name": "월간 합성 문의 업무",
+        "purpose": "운영·수요·재투입 가정 검토",
+        "ownerRole": "operator",
+        "consumerScope": "합성 조직",
+        "organizationalUnitId": null,
+        "effectivePeriod": {
+          "start": "2026-09-01T00:00:00Z",
+          "end": "2026-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "id": "2b91ff29-c44e-4a36-92ef-85a7b6afa943",
+        "entityId": "984d2f54-a9d8-4c07-98b4-fb3ecfbc750b",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "20daecf53d58a363c94197fdd146e086917ee5ef93b4f4b3c2484964d0536f48",
+        "createdAt": "2026-11-01T00:00:00Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "lifecycleState": "proposed",
+        "outcomeDefinitionRevisionIds": [],
+        "operatingModelRevisionId": null,
+        "requirementRevisionId": null
+      }
+    },
+    "operatingFields": {
+      "kind": "operating_model",
+      "name": "합성 문의 운영",
+      "serviceId": "984d2f54-a9d8-4c07-98b4-fb3ecfbc750b",
+      "serviceRevisionId": "2b91ff29-c44e-4a36-92ef-85a7b6afa943",
+      "model": {
+        "period": {
+          "start": "2026-09-01T00:00:00Z",
+          "end": "2026-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "populationId": "monthly-inquiries",
+        "steps": [
+          {
+            "id": "review",
+            "executionMode": "assist",
+            "predecessorStepIds": [],
+            "inputUnit": "item",
+            "outputUnit": "item",
+            "humanMinutesPerItem": "3",
+            "processingMinutesPerItem": "0",
+            "waitingMinutesPerItem": "0",
+            "roleId": "operator",
+            "branch": null,
+            "retryPolicyId": "retry"
+          }
+        ],
+        "retryPolicies": [
+          {
+            "id": "retry",
+            "maxAdditionalAttempts": 1,
+            "retryFraction": "0.1"
+          }
+        ],
+        "branchGroups": [],
+        "capacities": [
+          {
+            "id": "operator-capacity",
+            "capacitySourceId": "monthly-operator",
+            "roleId": "operator",
+            "availableMinutes": "160000"
+          }
+        ],
+        "assignments": [
+          {
+            "stepId": "review",
+            "capacityId": "operator-capacity",
+            "minutes": "60000"
+          }
+        ]
+      },
+      "assisted": {
+        "demand": {
+          "value": "20000",
+          "unit": "item",
+          "period": {
+            "start": "2026-09-01T00:00:00Z",
+            "end": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "populationId": "monthly-inquiries"
+        },
+        "baselineMinutesPerItem": "8",
+        "reviewMinutesPerItem": "3",
+        "acceptedAdjustmentMinutesPerItem": "3",
+        "fallbackMinutesPerItem": "8",
+        "acceptedFraction": "0.7",
+        "retryPolicy": {
+          "id": "retry",
+          "maxAdditionalAttempts": 1,
+          "retryFraction": "0.1"
+        },
+        "inputTokensPerCall": "3000",
+        "outputTokensPerCall": "500",
+        "operationsMinutes": "4800",
+        "appliedEffectRefs": []
+      },
+      "pricing": {
+        "inputPricePerMillion": {
+          "amount": "1",
+          "currency": "USD"
+        },
+        "outputPricePerMillion": {
+          "amount": "5",
+          "currency": "USD"
+        },
+        "humanPricePerMinute": {
+          "amount": "0.4",
+          "currency": "USD"
+        },
+        "additionalCost": {
+          "amount": "10",
+          "currency": "USD"
+        }
+      },
+      "laborDatasetRevisionId": null,
+      "evidenceRefs": []
+    },
+    "operatingPriceReference": {
+      "releaseId": "2026-06-workbook",
+      "asOf": "2026-06",
+      "sourceRef": "Infra TCO!D37:E37",
+      "verification": "unverified"
+    },
+    "definitionFields": {
+      "status": "complete",
+      "outcomeKind": "completion",
+      "outcomeUnit": "처리완료",
+      "unit": "item",
+      "period": {
+        "start": "2026-09-01T00:00:00Z",
+        "end": "2026-10-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "populationId": "monthly-inquiries",
+      "deduplicationRule": "outcome_id",
+      "completionRule": "완료 상태의 고유 문의",
+      "qualityRule": null,
+      "sloRule": null,
+      "maxAttempts": 2,
+      "reworkDeadline": "2026-10-01T00:00:00Z",
+      "humanReviewPolicy": "완료 검수",
+      "failurePolicy": "실패 제외"
+    },
+    "projectId": "cc7f68ee-2e9f-44fa-8457-61af8634fa1c",
+    "scenarioRevisionId": "e789fbea-08b0-4a5d-866e-2788c55b89a8",
+    "workloadSource": {
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "dataMode": "demo",
+      "projectId": "cc7f68ee-2e9f-44fa-8457-61af8634fa1c",
+      "scenarioId": "3acbb8ad-036e-4adb-a8ad-0d3f72495aef",
+      "scenarioRevisionId": "e789fbea-08b0-4a5d-866e-2788c55b89a8",
+      "scenarioHeadRevisionId": "e789fbea-08b0-4a5d-866e-2788c55b89a8",
+      "scenarioGeneration": 1,
+      "inputHash": "aaa337b4f8d8d0d1dbb08fcf17a76ef2d1485d2727e2874cfb901eafdf5ef444",
+      "projectStatus": "active",
+      "scenarioStatus": "active",
+      "templateWorkloadIds": [
+        "agentic",
+        "data-analysis",
+        "productivity",
+        "research"
+      ],
+      "registeredWorkloads": []
+    },
+    "mappingEvidence": [
+      {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "scope": "organization",
+        "dataType": "telemetry",
+        "revisionId": "00000000-0000-4000-8000-000000002107",
+        "applicabilityRevisionId": "b65a14ca-4e32-4a5f-92c9-71c03b050fff"
+      }
+    ],
+    "decisionFields": {
+      "name": "합성 운영 도입 검토",
+      "purpose": "완전 비용과 품질 확인 전 가정 비교",
+      "decisionType": "operating_model",
+      "ownerRole": "운영",
+      "targets": [
+        {
+          "type": "service",
+          "serviceId": "984d2f54-a9d8-4c07-98b4-fb3ecfbc750b",
+          "serviceRevisionId": "2b91ff29-c44e-4a36-92ef-85a7b6afa943"
+        }
+      ],
+      "period": {
+        "start": "2026-09-01T00:00:00Z",
+        "end": "2026-10-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "currency": "KRW",
+      "costBasis": "period_cost",
+      "outcomeDefinitionRevisionId": null,
+      "requirementRevisionId": null,
+      "costBoundaryRevisionId": null,
+      "deadline": null,
+      "reviewPolicyRevisionId": null,
+      "constraints": [],
+      "baselineKey": "baseline",
+      "candidates": [
+        {
+          "key": "baseline",
+          "name": "기존 운영",
+          "changeType": "api",
+          "period": {
+            "start": "2026-09-01T00:00:00Z",
+            "end": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "costCoverage": "unknown",
+          "missingCostFields": [
+            "boundary"
+          ],
+          "qualityRatio": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_UNCONFIRMED"
+          },
+          "components": [
+            {
+              "target": {
+                "type": "service",
+                "serviceId": "984d2f54-a9d8-4c07-98b4-fb3ecfbc750b",
+                "serviceRevisionId": "2b91ff29-c44e-4a36-92ef-85a7b6afa943"
+              },
+              "execution": null,
+              "period": {
+                "start": "2026-09-01T00:00:00Z",
+                "end": "2026-10-01T00:00:00Z",
+                "timeZone": "UTC"
+              },
+              "humanMinutes": "40",
+              "costLines": []
+            }
+          ],
+          "assumptions": [],
+          "evidence": []
+        },
+        {
+          "key": "api",
+          "name": "보조 API",
+          "changeType": "api",
+          "period": {
+            "start": "2026-09-01T00:00:00Z",
+            "end": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "costCoverage": "unknown",
+          "missingCostFields": [
+            "boundary"
+          ],
+          "qualityRatio": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_UNCONFIRMED"
+          },
+          "components": [
+            {
+              "target": {
+                "type": "service",
+                "serviceId": "984d2f54-a9d8-4c07-98b4-fb3ecfbc750b",
+                "serviceRevisionId": "2b91ff29-c44e-4a36-92ef-85a7b6afa943"
+              },
+              "execution": null,
+              "period": {
+                "start": "2026-09-01T00:00:00Z",
+                "end": "2026-10-01T00:00:00Z",
+                "timeZone": "UTC"
+              },
+              "humanMinutes": "40",
+              "costLines": []
+            }
+          ],
+          "assumptions": [],
+          "evidence": []
+        }
+      ]
+    },
+    "decision": {
+      "decisionCase": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "id": "2537f810-2c16-8a3e-8fb2-4bf0d5527c64",
+        "currentRevisionId": "0f4a2cb7-514b-8431-884b-b6425f96ecb4",
+        "generation": 1,
+        "createdAt": "2026-11-01T00:00:00Z",
+        "updatedAt": "2026-11-01T00:00:00Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "archivedAt": null
+      },
+      "revision": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "name": "합성 운영 도입 검토",
+        "purpose": "완전 비용과 품질 확인 전 가정 비교",
+        "decisionType": "operating_model",
+        "ownerRole": "운영",
+        "targets": [
+          {
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "dataMode": "demo",
+            "type": "service",
+            "serviceId": "984d2f54-a9d8-4c07-98b4-fb3ecfbc750b",
+            "serviceRevisionId": "2b91ff29-c44e-4a36-92ef-85a7b6afa943"
+          }
+        ],
+        "period": {
+          "start": "2026-09-01T00:00:00Z",
+          "end": "2026-10-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "currency": "KRW",
+        "costBasis": "period_cost",
+        "outcomeDefinitionRevisionId": null,
+        "requirementRevisionId": null,
+        "costBoundaryRevisionId": null,
+        "deadline": null,
+        "reviewPolicyRevisionId": null,
+        "constraints": [],
+        "id": "0f4a2cb7-514b-8431-884b-b6425f96ecb4",
+        "entityId": "2537f810-2c16-8a3e-8fb2-4bf0d5527c64",
+        "revisionNo": 1,
+        "parentRevisionId": null,
+        "schemaVersion": 1,
+        "payloadHash": "f62cdd43b99b437e187d7dfc5939ca530e82f6f9a9df509cea618030df313632",
+        "createdAt": "2026-11-01T00:00:00Z",
+        "createdBy": "00000000-0000-4000-8000-000000000101",
+        "state": "reviewing",
+        "baselineAlternativeRevisionId": "9a7cc04c-b02d-8ae8-892f-31582427ba2a",
+        "alternativeRevisionIds": [
+          "9a7cc04c-b02d-8ae8-892f-31582427ba2a",
+          "c2196438-3acd-8b42-8d8a-8bf24151eac4"
+        ]
+      },
+      "alternatives": [
+        {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "9a7cc04c-b02d-8ae8-892f-31582427ba2a",
+          "entityId": "980b35bb-710f-8839-88c9-28bbac30827a",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "7a9d03f5c1f7b591df910391e91aa4cd22641d15118f010fd4e1a507aec4a2c1",
+          "createdAt": "2026-11-01T00:00:00Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "caseRevisionId": "0f4a2cb7-514b-8431-884b-b6425f96ecb4",
+          "name": "기존 운영",
+          "changeType": "api",
+          "period": {
+            "start": "2026-09-01T00:00:00Z",
+            "end": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "currency": "KRW",
+          "outcomeDefinitionRevisionId": null,
+          "requirementRevisionId": null,
+          "costCoverage": "unknown",
+          "missingCostFields": [
+            "boundary"
+          ],
+          "qualityRatio": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_UNCONFIRMED"
+          },
+          "components": [
+            {
+              "id": "10526df9-882f-87f8-8979-6583bbac521e",
+              "target": {
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "dataMode": "demo",
+                "type": "service",
+                "serviceId": "984d2f54-a9d8-4c07-98b4-fb3ecfbc750b",
+                "serviceRevisionId": "2b91ff29-c44e-4a36-92ef-85a7b6afa943"
+              },
+              "execution": null,
+              "period": {
+                "start": "2026-09-01T00:00:00Z",
+                "end": "2026-10-01T00:00:00Z",
+                "timeZone": "UTC"
+              },
+              "humanMinutes": "40",
+              "appliedEffectRefs": [],
+              "costLines": []
+            }
+          ],
+          "assumptions": [
+            {
+              "field": "manual_inputs",
+              "statement": "사용자가 입력한 비용·공수 가정입니다."
+            }
+          ],
+          "evidence": [],
+          "syntheticDependency": true
+        },
+        {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "demo",
+          "id": "c2196438-3acd-8b42-8d8a-8bf24151eac4",
+          "entityId": "f97fe98b-a250-8a79-8586-1a8578cf00fe",
+          "revisionNo": 1,
+          "parentRevisionId": null,
+          "schemaVersion": 1,
+          "payloadHash": "37c88df082d628d4cbbf8aa49ff29b0e99ea08ea6bb6d08f2b9c43cf4ebdfd3b",
+          "createdAt": "2026-11-01T00:00:00Z",
+          "createdBy": "00000000-0000-4000-8000-000000000101",
+          "caseRevisionId": "0f4a2cb7-514b-8431-884b-b6425f96ecb4",
+          "name": "보조 API",
+          "changeType": "api",
+          "period": {
+            "start": "2026-09-01T00:00:00Z",
+            "end": "2026-10-01T00:00:00Z",
+            "timeZone": "UTC"
+          },
+          "currency": "KRW",
+          "outcomeDefinitionRevisionId": null,
+          "requirementRevisionId": null,
+          "costCoverage": "unknown",
+          "missingCostFields": [
+            "boundary"
+          ],
+          "qualityRatio": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "OUTCOME_UNCONFIRMED"
+          },
+          "components": [
+            {
+              "id": "207d965f-eef3-8368-80d4-6733e822437c",
+              "target": {
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "dataMode": "demo",
+                "type": "service",
+                "serviceId": "984d2f54-a9d8-4c07-98b4-fb3ecfbc750b",
+                "serviceRevisionId": "2b91ff29-c44e-4a36-92ef-85a7b6afa943"
+              },
+              "execution": null,
+              "period": {
+                "start": "2026-09-01T00:00:00Z",
+                "end": "2026-10-01T00:00:00Z",
+                "timeZone": "UTC"
+              },
+              "humanMinutes": "40",
+              "appliedEffectRefs": [],
+              "costLines": []
+            }
+          ],
+          "assumptions": [
+            {
+              "field": "manual_inputs",
+              "statement": "사용자가 입력한 비용·공수 가정입니다."
+            }
+          ],
+          "evidence": [],
+          "syntheticDependency": true
+        }
+      ],
+      "currentDecisionRecordId": null
+    },
+    "resourceFields": {
+      "name": "합성 공유 GPU",
+      "lifecycle": "planned",
+      "kind": "gpu",
+      "period": {
+        "start": "2026-09-01T00:00:00Z",
+        "end": "2026-10-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "unit": "gpu_hour",
+      "populationId": "synthetic-support",
+      "capacity": null,
+      "currency": "KRW",
+      "costLines": []
+    },
+    "contractFields": {
+      "name": "합성 공급 조건",
+      "counterparty": "합성 공급자",
+      "status": "hypothesis",
+      "currency": "KRW",
+      "effectivePeriod": {
+        "start": "2026-09-01T00:00:00Z",
+        "end": "2026-10-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "publicPriceReleaseId": "2026-06-workbook",
+      "executedAt": null,
+      "renewalNoticeAt": null,
+      "renewalNoticeTimeZone": null,
+      "termination": "unknown",
+      "recognitionPolicyRevisionId": null,
+      "paymentEvents": [],
+      "evidence": [
+        {
+          "scope": "public",
+          "dataType": "official_price",
+          "revisionId": "2026-06-workbook",
+          "applicabilityRevisionId": "2026-06-workbook"
+        }
+      ]
+    },
+    "portfolioFields": {
+      "name": "합성 투자 조합",
+      "purpose": "가정 선택과 승인을 구분",
+      "period": {
+        "start": "2026-09-01T00:00:00Z",
+        "end": "2026-10-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "currency": "KRW",
+      "baselineRevisionId": null,
+      "choices": [
+        {
+          "id": "b3744b07-ebd9-4f19-8f10-b4c3420b8997",
+          "caseRevisionId": "0f4a2cb7-514b-8431-884b-b6425f96ecb4",
+          "alternativeRevisionId": "c2196438-3acd-8b42-8d8a-8bf24151eac4",
+          "evaluationRunId": "c9e010b7-13b4-862c-8f3a-a1c83cb12196",
+          "evaluationFingerprint": "c261be25a3b92d5325b2be0a13b6bae008c71c2a7d09884805a63005dc18b814",
+          "startsAt": "2026-09-01T00:00:00Z",
+          "readyAt": "2026-09-01T00:00:00Z",
+          "scale": "1",
+          "laborRoleId": "operator",
+          "required": false,
+          "dependsOnChoiceIds": [],
+          "exclusiveGroupId": null,
+          "resourceUsageRevisionIds": []
+        }
+      ],
+      "selectedChoiceIds": [
+        "b3744b07-ebd9-4f19-8f10-b4c3420b8997"
+      ],
+      "resourcePoolRevisionIds": [],
+      "constraints": []
+    },
+    "scenario": {
+      "schemaVersion": 7,
+      "releaseId": "synthetic-release",
+      "pricingCondition": "reserved_1_year",
+      "periods": [
+        {
+          "periodId": "Y1",
+          "employees": "1000"
+        },
+        {
+          "periodId": "Y2",
+          "employees": "2000"
+        }
+      ],
+      "selection": {
+        "chat": "api-basic",
+        "analysis": "gpu-rental",
+        "agent": "api-flagship"
+      },
+      "baselineSelection": {
+        "chat": "api-basic",
+        "analysis": "api-balanced",
+        "agent": "api-flagship"
+      },
+      "workloadSetId": "synthetic-set",
+      "workloads": [
+        {
+          "workloadId": "chat",
+          "requiredTier": "basic",
+          "dataRequirement": "any",
+          "participationRates": {
+            "Y1": "0.5",
+            "Y2": "0.5"
+          }
+        },
+        {
+          "workloadId": "analysis",
+          "requiredTier": "balanced",
+          "dataRequirement": "any",
+          "participationRates": {
+            "Y1": "0.2",
+            "Y2": "0.2"
+          }
+        },
+        {
+          "workloadId": "agent",
+          "requiredTier": "flagship",
+          "dataRequirement": "any",
+          "participationRates": {
+            "Y1": "0.1",
+            "Y2": "0.1"
+          }
+        }
+      ],
+      "tca": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo",
+        "boundaryRevisionId": "00000000-0000-4000-8000-000000000003",
+        "boundaryHash": "7016f8a81ee44ce81a3c6194ba13a36be275d2ec7a96728ad84d0a48120c902e",
+        "ledgerRevisionId": "00000000-0000-4000-8000-000000000004",
+        "ledgerHash": "c19fbb2e44a81fd0bfe25436f489116ea8b321353aa46da080437a769ed39725",
+        "policyVersion": "tca-recognition/1",
+        "outcomeDefinitionRevisionId": null,
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "SYNTHETIC_PLANNING"
+        }
+      }
+    },
+    "serviceId": "00000000-0000-4000-8000-000000001001",
+    "costLedgerRevisionId": "00000000-0000-4000-8000-000000000004",
+    "valueRevisionIds": [
+      "4d2de110-1b59-46f7-b6ac-e817764cebc1"
+    ],
+    "measurement": {
+      "fields": {
+        "serviceId": "00000000-0000-4000-8000-000000001001",
+        "definitionRevisionId": "00000000-0000-4000-8000-000000001002",
+        "measurementKind": "outcome",
+        "sourceRevisionId": "00000000-0000-4000-8000-000000002102",
+        "mappingRevisionId": "6e64df59-bfd5-491f-af48-20c9374c00e4",
+        "parserVersion": "enterprise-measurement-json/1",
+        "period": {
+          "start": "2026-10-01T00:00:00Z",
+          "end": "2026-11-01T00:00:00Z",
+          "timeZone": "UTC"
+        },
+        "populationId": "cohort-1",
+        "unit": "item",
+        "cohort": {
+          "cohortId": "cohort-1",
+          "basis": "cohort_complete",
+          "closed": true,
+          "observedUntil": "2026-11-01T00:00:00Z",
+          "expectedPopulationCount": "1"
+        },
+        "datumBasis": "assumed",
+        "provenance": {
+          "sourceKind": "telemetry",
+          "syntheticDependency": true
+        },
+        "completeness": {
+          "kind": "complete"
+        }
+      },
+      "sourceText": "[{\"kind\":\"outcome\",\"evaluationStage\":\"joint_quality_slo\",\"sourceRecordKey\":\"cross-0\",\"serviceId\":\"00000000-0000-4000-8000-000000001001\",\"definitionRevisionId\":\"00000000-0000-4000-8000-000000001002\",\"populationId\":\"cohort-1\",\"period\":{\"start\":\"2026-10-01T00:00:00.000Z\",\"end\":\"2026-11-01T00:00:00.000Z\",\"timeZone\":\"UTC\"},\"occurredAt\":\"2026-10-31T00:00:00.000Z\",\"outcomeId\":\"cross-0\",\"attemptNo\":1,\"status\":\"accepted\",\"qualityPassed\":true,\"sloPassed\":true,\"jointBasis\":\"direct_joint\",\"acceptedDraft\":false}]",
+      "sourceLocation": "upload:ui-server-synthetic"
+    }
+  },
+  "dataDirectory": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-exports\\.data\\ui-exports\\4c403441-bc60-4e5b-8eb8-5631b3846c73"
+}

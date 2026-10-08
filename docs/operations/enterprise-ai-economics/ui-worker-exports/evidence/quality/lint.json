@@ -1,0 +1,24 @@
+{
+  "command": [
+    "pnpm.cmd",
+    "exec",
+    "eslint",
+    "src/app/enterprise/server-workspace-client.tsx",
+    "src/app/enterprise/server/server-decision-panel.tsx",
+    "src/app/enterprise/server/server-review-output-client.tsx",
+    "src/app/enterprise/synthetic-server/review-output/page.tsx",
+    "src/infrastructure/api-client/enterprise-review-export-api-client.ts",
+    "src/presentation/enterprise/frozen-server-review-report.tsx",
+    "test/e2e/enterprise-ui-exports/exports.spec.ts",
+    "test/support/enterprise-ui-export-fixture.ts",
+    "test/support/enterprise-ui-export-portfolio.ts",
+    "test/support/enterprise-ui-export-server.ts",
+    "test/support/enterprise-ui-export-playwright.config.ts",
+    "test/unit/infrastructure/api-client/enterprise-review-export-api-client.test.ts",
+    "test/support/enterprise-ui-export-reopen.ts",
+    "--max-warnings",
+    "0"
+  ],
+  "exitCode": 0,
+  "durationSeconds": 53.86661720275879
+}

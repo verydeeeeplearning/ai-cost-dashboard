@@ -1,0 +1,212 @@
+{
+  "baseline": "67d350fb6e62fa9898d7fa9010862173c1f0ddc3",
+  "branch": "codex/windows-enterprise-ui-exports",
+  "worktree": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-exports",
+  "confirmedAtToolUtc": "2026-10-08 00:18:13 UTC",
+  "dataMode": "demo",
+  "sourceMode": "synthetic",
+  "actorMode": "synthetic_session_stub_with_actual_current_access_db_reader",
+  "browser": {
+    "newUniqueCases": 5,
+    "passed": 5,
+    "failed": 0,
+    "nativeStats": {
+      "startTime": "2026-10-08T00:06:09.133Z",
+      "duration": 197865.965,
+      "expected": 5,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "legacyRegressionCases": 1,
+    "legacyNativeStats": {
+      "startTime": "2026-10-08T00:10:32.071Z",
+      "duration": 10381.041000000001,
+      "expected": 1,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "unit": {
+    "files": 3,
+    "total": 26,
+    "passed": 26,
+    "failed": 0
+  },
+  "manualDbReopen": {
+    "status": "pass",
+    "mode": "actual_in_process_http_handler_pglite_reopen",
+    "writerEnabled": false,
+    "rendererCalls": 0,
+    "bytes": 90302,
+    "contentHash": "419f5d742f1bd752a266133a699cae80831b07c83e3353318c5333e8d5b6eca8",
+    "countsBefore": {
+      "receipts": 7,
+      "artifacts": 7,
+      "audit": 27,
+      "completed_keys": 12
+    },
+    "countsAfter": {
+      "receipts": 7,
+      "artifacts": 7,
+      "audit": 27,
+      "completed_keys": 12
+    }
+  },
+  "pdfContent": {
+    "file": "pf-q4-full.pdf",
+    "sha256": "419f5d742f1bd752a266133a699cae80831b07c83e3353318c5333e8d5b6eca8",
+    "receiptId": "318a91eb-5e45-4a06-8baa-46dea5ced7bc",
+    "fixedFingerprint": "5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f",
+    "pages": 6,
+    "checks": {
+      "10000000 KRW": true,
+      "7800분 (130시간)": true,
+      "직접비 참고": true,
+      "품질·기술 실측 미확인": true,
+      "선택·승인·지급·구매 실행은 별도": true,
+      "2026-10-01T00:00:00Z": true,
+      "2027-01-01T00:00:00Z": true,
+      "enterprise-portfolio-1.0.0": true,
+      "5c272d554a993413ec3d7ec6b76fe3b850fb8430afebe8537da178416e32d48f": true
+    }
+  },
+  "quality": {
+    "arch": {
+      "command": [
+        "pnpm.cmd",
+        "lint:arch"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 17.173704147338867
+    },
+    "build": {
+      "command": [
+        "pnpm.cmd",
+        "build"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 81.10490298271179
+    },
+    "format-write": {
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "prettier",
+        "--write",
+        "src/app/enterprise/server/server-review-output-client.tsx",
+        "src/app/enterprise/synthetic-server/review-output/page.tsx",
+        "src/infrastructure/api-client/enterprise-review-export-api-client.ts",
+        "src/presentation/enterprise/frozen-server-review-report.tsx",
+        "src/presentation/enterprise/review-output.module.css",
+        "test/e2e/enterprise-ui-exports/exports.spec.ts",
+        "test/support/enterprise-ui-export-fixture.ts",
+        "test/support/enterprise-ui-export-playwright.config.ts",
+        "test/support/enterprise-ui-export-portfolio.ts",
+        "test/support/enterprise-ui-export-server.ts",
+        "test/unit/infrastructure/api-client/enterprise-review-export-api-client.test.ts",
+        "src/app/enterprise/server-workspace-client.tsx",
+        "src/app/enterprise/server/server-decision-panel.tsx"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.9349138736724854
+    },
+    "format": {
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "prettier",
+        "--check",
+        "src/app/enterprise/server-workspace-client.tsx",
+        "src/app/enterprise/server/server-decision-panel.tsx",
+        "src/app/enterprise/server/server-review-output-client.tsx",
+        "src/app/enterprise/synthetic-server/review-output/page.tsx",
+        "src/infrastructure/api-client/enterprise-review-export-api-client.ts",
+        "src/presentation/enterprise/frozen-server-review-report.tsx",
+        "src/presentation/enterprise/review-output.module.css",
+        "test/e2e/enterprise-ui-exports/exports.spec.ts",
+        "test/support/enterprise-ui-export-fixture.ts",
+        "test/support/enterprise-ui-export-portfolio.ts",
+        "test/support/enterprise-ui-export-server.ts",
+        "test/support/enterprise-ui-export-playwright.config.ts",
+        "test/unit/infrastructure/api-client/enterprise-review-export-api-client.test.ts",
+        "test/support/enterprise-ui-export-reopen.ts"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 1.7990753650665283
+    },
+    "lint": {
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "eslint",
+        "src/app/enterprise/server-workspace-client.tsx",
+        "src/app/enterprise/server/server-decision-panel.tsx",
+        "src/app/enterprise/server/server-review-output-client.tsx",
+        "src/app/enterprise/synthetic-server/review-output/page.tsx",
+        "src/infrastructure/api-client/enterprise-review-export-api-client.ts",
+        "src/presentation/enterprise/frozen-server-review-report.tsx",
+        "test/e2e/enterprise-ui-exports/exports.spec.ts",
+        "test/support/enterprise-ui-export-fixture.ts",
+        "test/support/enterprise-ui-export-portfolio.ts",
+        "test/support/enterprise-ui-export-server.ts",
+        "test/support/enterprise-ui-export-playwright.config.ts",
+        "test/unit/infrastructure/api-client/enterprise-review-export-api-client.test.ts",
+        "test/support/enterprise-ui-export-reopen.ts",
+        "--max-warnings",
+        "0"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 53.86661720275879
+    },
+    "typecheck": {
+      "command": [
+        "pnpm.cmd",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 14.11978530883789
+    },
+    "unit": {
+      "command": [
+        "pnpm.cmd",
+        "exec",
+        "vitest",
+        "run",
+        "test/unit/infrastructure/api-client/enterprise-review-export-api-client.test.ts",
+        "test/unit/infrastructure/api-client/enterprise-post-file-client.test.ts",
+        "test/unit/infrastructure/api-client/platform-api-client.test.ts",
+        "--reporter=json",
+        "--outputFile=output/enterprise-ui-exports/unit-green.json"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 6.485499620437622
+    }
+  },
+  "priorAcceptanceLedger": {
+    "rows": 180,
+    "pass": 12,
+    "fail": 0,
+    "unrun": 168,
+    "statusesPreserved": true
+  },
+  "outsideScope": [
+    "real_customer_connection",
+    "real_auth_setup",
+    "actual_model_calls",
+    "local_sharing_cancel_new_api",
+    "full_tca_economic_browser_report_families",
+    "all180_acceptance",
+    "production_db",
+    "push_merge_deploy",
+    "user_print_screen_reader",
+    "performance_30_warm_samples"
+  ],
+  "ownServer": {
+    "session": 75577,
+    "interruptExitCode": 1,
+    "listener3188AfterStop": false,
+    "noOtherProcessesStopped": true
+  }
+}

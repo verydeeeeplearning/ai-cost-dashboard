@@ -1,0 +1,15 @@
+flow_id,flow,status,mode,evidence,observed,remaining
+EX-01,PF-Q4 고정 값·기간·통화·직접비·품질 미확인 대사,pass,synthetic_data_actual_execution,outputs/01-pdf.json;outputs/pdf-content-check.json,cash10000000KRW;7800min=130h;unknown quality;approval separate,real_auth/customer/production/full180 outside this result
+EX-02,출력 저장 취소,pass,synthetic_data_actual_execution,outputs/01-pdf.json;browser-results.json,cancel before POST;counts unchanged,real_auth/customer/production/full180 outside this result
+EX-03,반복 클릭 단일 receipt/artifact/audit,pass,synthetic_data_actual_execution,outputs/01-pdf.json,double click;receipt/artifact/audit delta1,real_auth/customer/production/full180 outside this result
+EX-04,실제 PDF/CSV bytes와 receipt hash,pass,synthetic_data_actual_execution,outputs/01-pdf.json;outputs/02-csv.json,actual Chromium PDF/browser downloads;SHA256 equals receipt,real_auth/customer/production/full180 outside this result
+EX-05,renderer 중지·재방문 원본 복원,pass,synthetic_data_actual_execution,outputs/02-csv.json,same stored PDF bytes/hash;rendererCalls unchanged,real_auth/customer/production/full180 outside this result
+EX-06,현재 internal_report 권리 회수,pass,synthetic_data_actual_execution,outputs/03-withdrawn.json,receipt GET/download/replay403;private view cleared;CSV choice retained,real_auth/customer/production/full180 outside this result
+EX-07,명시 제한 출력의 불변,pass,synthetic_data_actual_execution,outputs/04-restricted-restored.json,no amounts/costLines;rights restored bytes/hash remain restricted,real_auth/customer/production/full180 outside this result
+EX-08,503·감사500 rollback·같은 요청 재시도,pass,synthetic_data_actual_execution,outputs/05-retry.json,no half receipt/artifact/audit;same key/bodyHash;retry succeeds,real_auth/customer/production/full180 outside this result
+EX-09,320/390 모바일·Escape 취소·권리 회수,pass,synthetic_data_actual_execution,outputs/06-mobile-320.json;outputs/07-mobile-withdrawn.json,320 no overflow;390 revisit;Escape cancels;read withdrawal clears view,real_auth/customer/production/full180 outside this result
+EX-10,S09 고정 안건의 같은 실행 P01 CSV,pass,synthetic_data_actual_execution,outputs/08-decision-same-run.json,decision kind/runId/fingerprint match S09 fixed reference,real_auth/customer/production/full180 outside this result
+EX-11,검토 위치 scope·period·filter·selection 복원,pass,synthetic_data_actual_execution,outputs/10-return-position.json,URL metadata equals immutable receipt.returnPosition,real_auth/customer/production/full180 outside this result
+EX-12,stale 지문 GET·create409,pass,synthetic_data_actual_execution,outputs/09-stale-fingerprint.json,receipt/artifact counts unchanged;no wrong output generated,real_auth/customer/production/full180 outside this result
+EX-13,같은 DB 재개방 원본 복원·읽기 불변,pass,synthetic_data_actual_execution,outputs/reopened-original.json,writer off;rendererCalls0;receipt/PDF90302bytes same;counts7/7/27/12 unchanged,real_auth/customer/production/full180 outside this result
+EX-14,11개 기존 화면320px 저장·뒤로가기 회귀,pass,synthetic_data_actual_execution,legacy-mobile-results.json;legacy-mobile/,one native browser test;11screens;operation save/revisit;back,real_auth/customer/production/full180 outside this result

@@ -1,0 +1,15 @@
+{
+  "command": [
+    "pnpm.cmd",
+    "exec",
+    "vitest",
+    "run",
+    "test/unit/infrastructure/api-client/enterprise-review-export-api-client.test.ts",
+    "test/unit/infrastructure/api-client/enterprise-post-file-client.test.ts",
+    "test/unit/infrastructure/api-client/platform-api-client.test.ts",
+    "--reporter=json",
+    "--outputFile=output/enterprise-ui-exports/unit-green.json"
+  ],
+  "exitCode": 0,
+  "durationSeconds": 6.485499620437622
+}

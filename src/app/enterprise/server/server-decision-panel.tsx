@@ -19,6 +19,7 @@ import {
 } from './server-workspace-session'
 import {
   ScreenAction,
+  ScreenLink,
   ScreenNotice,
   ScreenPanel,
   ScreenTable,
@@ -119,6 +120,13 @@ export function ServerDecisionPanel({
         <p data-testid="decision-fingerprint">
           고정 평가 {evaluation.id} · 지문 {evaluation.document.fingerprint}
         </p>
+      )}
+      {review && evaluation && (
+        <ScreenLink
+          href={`/enterprise/synthetic-server/review-output?${new URLSearchParams({ organizationId: scope.organizationId, kind: 'decision', runId: evaluation.id, fingerprint: evaluation.document.fingerprint })}`}
+        >
+          현재 고정 안건의 P01 출력
+        </ScreenLink>
       )}
       <label className={styles.form}>
         검토 기록 사유
