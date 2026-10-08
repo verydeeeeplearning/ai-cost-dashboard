@@ -19,9 +19,14 @@ import type {
 import type { EnterpriseEvidenceRepository } from './evidence-repository'
 import type { EnterpriseEvidenceWriteContext } from './evidence-unit-of-work'
 import type { DecisionTargetReader } from './decision-target-reader'
+import type { SupportChargeRepository } from '@/application/tca/ports/support-charge-repository'
 
 /** 읽기 snapshot에는 감사·멱등 완료·개정 저장 포트를 제공하지 않는다. */
 export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
+  readonly supportCharges?: Pick<
+    SupportChargeRepository,
+    'getPolicy' | 'getPolicyRevision' | 'getCalculation' | 'findByOutputLine'
+  >
   readonly legacyPlanReplay?: LegacyPlanReplayReader
   readonly legacyPlanProjections?: Pick<
     LegacyPlanProjectionRepository,
@@ -89,6 +94,7 @@ export interface EnterpriseReadPorts extends EnterpriseInvestmentReadPorts {
 
 export interface EnterpriseTransactionalPorts
   extends TransactionalPorts, EnterpriseInvestmentWritePorts, EnterpriseEvidenceWriteContext {
+  readonly supportCharges?: SupportChargeRepository
   readonly legacyPlanReplay?: LegacyPlanReplayReader
   readonly legacyPlanProjections?: LegacyPlanProjectionRepository
   readonly decisionTargets?: DecisionTargetReader

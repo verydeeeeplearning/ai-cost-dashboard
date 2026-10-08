@@ -26,16 +26,18 @@ import { DrizzleEnterpriseEvidenceAccessReader } from './repositories/enterprise
 import { DrizzleEnterpriseInvestmentPlanRepository } from './repositories/enterprise-investment-plan-repository'
 import { DrizzleTcaEvaluationRepository } from './repositories/tca-evaluation-repository'
 import { DrizzleDecisionTargetReader } from './repositories/decision-target-reader'
+import { DrizzleSupportChargeRepository } from './repositories/support-charge-repository'
 
 /** 호출자가 연 transaction에 포트를 결합한다. 이 함수는 새 transaction을 열지 않는다. */
 export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadPorts {
+  const supportCharges = new DrizzleSupportChargeRepository(db)
   const legacyPlanProjections = new DrizzleLegacyPlanProjectionRepository(db)
   const access = new DrizzleEnterpriseCurrentAccessReader(db)
   const services = new DrizzleBusinessServiceRepository(db)
   const cases = new DrizzleDecisionCaseRepository(db)
   const evaluations = new DrizzleEnterpriseEvaluationRepository(db)
   const measurements = new DrizzleEnterpriseMeasurementRepository(db)
-  const costLedgers = new DrizzleCostLedgerRepository(db)
+  const costLedgers = new DrizzleCostLedgerRepository(db, false, supportCharges)
   const tcaEvaluations = new DrizzleTcaEvaluationRepository(db)
   const resources = new DrizzleEnterpriseResourceRepository(db)
   const portfolios = new DrizzleEnterprisePortfolioRepository(db)
@@ -44,6 +46,12 @@ export function createEnterpriseReadPorts(db: PlatformDatabase): EnterpriseReadP
   const investmentPlans = new DrizzleEnterpriseInvestmentPlanRepository(db, false, evidence)
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, false, evidence)
   return {
+    supportCharges: {
+      getPolicy: supportCharges.getPolicy.bind(supportCharges),
+      getPolicyRevision: supportCharges.getPolicyRevision.bind(supportCharges),
+      getCalculation: supportCharges.getCalculation.bind(supportCharges),
+      findByOutputLine: supportCharges.findByOutputLine.bind(supportCharges),
+    },
     legacyPlanReplay: new DrizzleLegacyPlanReplayReader(db),
     legacyPlanProjections: {
       getById: legacyPlanProjections.getById.bind(legacyPlanProjections),
@@ -153,7 +161,9 @@ export function createEnterpriseTransactionalPorts(
   const resources = new DrizzleEnterpriseResourceRepository(db, true)
   const evidence = new DrizzleEnterpriseEvidenceRepository(db, true)
   const budgetLinks = new DrizzleEnterpriseBudgetLinkRepository(db, true, evidence)
+  const supportCharges = new DrizzleSupportChargeRepository(db, true)
   return {
+    supportCharges,
     legacyPlanReplay: new DrizzleLegacyPlanReplayReader(db),
     legacyPlanProjections: new DrizzleLegacyPlanProjectionRepository(db, true),
     decisionTargets: new DrizzleDecisionTargetReader(db),
@@ -167,7 +177,7 @@ export function createEnterpriseTransactionalPorts(
     baselineMappings: budgetLinks,
     evidence,
     evidenceAccess: new DrizzleEnterpriseEvidenceAccessReader(db, true),
-    costLedgers: new DrizzleCostLedgerRepository(db, true),
+    costLedgers: new DrizzleCostLedgerRepository(db, true, supportCharges),
     currentAccess: new DrizzleEnterpriseCurrentAccessReader(db, true),
     services: new DrizzleBusinessServiceRepository(db, true),
     cases: new DrizzleDecisionCaseRepository(db, true),

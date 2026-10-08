@@ -1,0 +1,81 @@
+{
+  "sourceBase": "d4b44b63c33f37fb3ab61cac283b50d81ad7423a",
+  "tests": [
+    {
+      "command": "pnpm exec vitest run test/unit/application/tca/project-support-charge.test.ts test/unit/domain/tca/support-charge.test.ts test/unit/infrastructure/persistence/support-charge-policy-schema.test.ts --reporter=json --outputFile=.data/support-charge-consumer/green-projection.json",
+      "native": "native/green-projection.json.raw",
+      "exit": 0,
+      "physicalTestFiles": 3,
+      "tests": 51,
+      "pass": 51,
+      "fail": 0,
+      "skip": 0,
+      "vitestReportedSuiteCount": 6,
+      "utcMtime": "2026-10-08T05:42:12.938434+00:00"
+    },
+    {
+      "command": "pnpm exec vitest run test/integration/db/support-charge-repository.test.ts test/integration/db/tca-evaluation-repository.test.ts test/integration/db/tca-ledger-repository.test.ts test/integration/http/enterprise-support-charges.test.ts test/unit/application/tca/evaluate-tca.test.ts --reporter=json --outputFile=.data/support-charge-consumer/consumer-final.json",
+      "native": "native/consumer-final.json.raw",
+      "exit": 0,
+      "physicalTestFiles": 5,
+      "tests": 45,
+      "pass": 45,
+      "fail": 0,
+      "skip": 0,
+      "vitestReportedSuiteCount": 10,
+      "utcMtime": "2026-10-08T06:39:43.997365+00:00"
+    },
+    {
+      "command": "pnpm exec vitest run test/unit/infrastructure/persistence/tca-979-engine-replay.test.ts test/unit/infrastructure/persistence/tca-979-engine-integrity.test.ts test/unit/infrastructure/persistence/tca-95fe-engine-replay.test.ts test/unit/infrastructure/persistence/tca-95fe-archive-integrity.test.ts test/unit/infrastructure/persistence/tca-engine-artifact-registry.test.ts test/unit/infrastructure/persistence/legacy-projection-archive-integrity.test.ts test/integration/db/enterprise/acceptance-legacy-golden.test.ts test/integration/http/enterprise-legacy-plan-ledgers.test.ts test/integration/db/enterprise/legacy-plan-source-reader.test.ts --reporter=default --reporter=json --outputFile=.data/support-charge-consumer/archives-producer-final.json",
+      "native": "native/archives-producer-final.json.raw",
+      "exit": 0,
+      "physicalTestFiles": 9,
+      "tests": 57,
+      "pass": 57,
+      "fail": 0,
+      "skip": 0,
+      "vitestReportedSuiteCount": 21,
+      "utcMtime": "2026-10-08T06:47:58.204332+00:00"
+    }
+  ],
+  "quality": [
+    {
+      "command": "pnpm typecheck",
+      "exit": 0,
+      "native": "native/typecheck-green.log.raw",
+      "utcMtime": "2026-10-08T06:40:12.983829+00:00"
+    },
+    {
+      "command": "pnpm lint:arch",
+      "exit": 0,
+      "native": "native/arch-green.log.raw",
+      "utcMtime": "2026-10-08T06:40:23.498478+00:00"
+    },
+    {
+      "command": "pnpm db:check",
+      "exit": 0,
+      "native": "native/dbcheck-final.log.raw",
+      "utcMtime": "2026-10-08T06:32:26.953239+00:00"
+    },
+    {
+      "command": "pnpm tca:artifact:check",
+      "exit": 0,
+      "native": "native/artifact-green.log.raw",
+      "utcMtime": "2026-10-08T06:46:05.868052+00:00"
+    }
+  ],
+  "scopedLintAndFormat": {
+    "exit": 0,
+    "native": ["native/lint-green.log.raw", "native/format-green.log.raw"],
+    "scope": "changed source/test files, excluding raw evidence"
+  },
+  "fullLatestGate": "UNRUN",
+  "actual": "production UoW/registered audit/formal migrations/HTTP factories and disk PGlite synthetic demo",
+  "notVerified": [
+    "Next TCP/composition runtime",
+    "UI support selection/adoption/revisit",
+    "independent live PostgreSQL contention",
+    "real Clerk/customer/provider",
+    "all180 original criteria"
+  ]
+}

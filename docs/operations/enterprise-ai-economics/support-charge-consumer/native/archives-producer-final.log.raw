@@ -1,0 +1,44 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration
+
+ ??|node| test/unit/infrastructure/persistence/tca-95fe-archive-integrity.test.ts (4 tests) 13ms
+ ??|node| test/unit/infrastructure/persistence/tca-979-engine-integrity.test.ts (4 tests) 13ms
+ ??|node| test/unit/infrastructure/persistence/legacy-projection-archive-integrity.test.ts (4 tests) 22ms
+ ??|node| test/unit/infrastructure/persistence/tca-95fe-engine-replay.test.ts (7 tests) 103ms
+ ??|node| test/unit/infrastructure/persistence/tca-979-engine-replay.test.ts (7 tests) 107ms
+ ??|node| test/unit/infrastructure/persistence/tca-engine-artifact-registry.test.ts (7 tests) 113ms
+ ??|db| test/integration/http/enterprise-legacy-plan-ledgers.test.ts (5 tests) 33856ms
+   ??server fixed legacy source producer HTTP (5)
+     ??preview is read-only and stable; create/replay/read then explicit TC freeze preserve original run 17963ms
+     ??stale/forged fields and mode/organization/archival are rejected without partial ledger writes 3711ms
+     ??registered audit failure rolls back proof children, lines, ledger and success key 4048ms
+     ??fresh role/membership checks block new writes and reads; old storage is unchanged 3686ms
+     ??archival preserves fixed source lookup and writer-off preview while blocking new writes 4446ms
+ ??|db| test/integration/db/enterprise/acceptance-legacy-golden.test.ts (9 tests) 6050ms
+   ??V3 ?꾩냽: ?낅┰ 吏곷젹?붿? 蹂댁〈??援ы삎 golden (9)
+     ??[T01] ?꾩궗 湲곕낯???ㅼ젣 DB 怨듦컻 湲곗??뺣낫 怨꾩궛? 援ы삎 湲덉븸쨌洹쇨굅 hash瑜?蹂댁〈?쒕떎 456ms
+     ??[T01] ?먰솕 ?쒖떆? 湲곌컙蹂??덉궛???ㅼ젣 DB 怨듦컻 湲곗??뺣낫 怨꾩궛? 援ы삎 湲덉븸쨌洹쇨굅 hash瑜?蹂댁〈?쒕떎 326ms
+     ??[T01] 誘몄궛???④????ㅼ젣 DB 怨듦컻 湲곗??뺣낫 怨꾩궛? 援ы삎 湲덉븸쨌洹쇨굅 hash瑜?蹂댁〈?쒕떎 327ms
+     ??[T01] GPU 怨듭쑀 鍮꾩슜 諛곕텇???ㅼ젣 DB 怨듦컻 湲곗??뺣낫 怨꾩궛? 援ы삎 湲덉븸쨌洹쇨굅 hash瑜?蹂댁〈?쒕떎 376ms
+ ??|db| test/integration/db/enterprise/legacy-plan-source-reader.test.ts (10 tests) 52793ms
+   ???ㅼ젣 援ы삎 ?ㅽ뻾??mode ?깅줉 proof reader (3)
+     ??援ы삎 ?ㅽ뻾??mode瑜??먮룞 遺숈씠吏 ?딄퀬 紐⑤뱺 ?낅Т ?깅줉???붽뎄?쒕떎 6412ms
+     ??紐낆떆???꾩껜 demo ?깅줉 ?ㅻ쭔 ?ы쁽?섍퀬 customer쨌?ㅻⅨ 議곗쭅?쇰줈 ?꾩슜?섏? ?딅뒗??2218ms
+     ??怨좎젙 reader ?щ갑臾몄? ?먮낯쨌?깅줉쨌媛먯궗쨌硫깅벑???덈줈 ??ν븯吏 ?딅뒗??1748ms
+   ??怨좎젙 怨꾩궛?먯꽌 ?덈줈???먯옣 異쒖쿂 proof ?앹꽦 (1)
+     ???먮옒 湲덉븸쨌媛?빧룰린媛꽷룹뾽臾??깅줉????ы븯怨??꾧툑?쇱쓣 誘명솗?몄쑝濡??좎??쒕떎 2388ms
+   ???뺤떇0039 migration怨?怨꾩궛 ?먯옣 異쒖쿂??媛숈? DB transaction (4)
+     ???ㅼ젣 source ?ы쁽쨌?먯떇 李몄“瑜???ν븯怨?議고쉶媛 ??湲곕줉??留뚮뱾吏 ?딅뒗??4951ms
+     ??row 湲덉븸怨?record hash瑜??④퍡 ?꾩“?대룄 ?먮옒 怨꾩궛 source?먯꽌 蹂듭썝??嫄곕??쒕떎 2710ms
+     ??????ㅽ뙣??proof쨌rows쨌classification???④퍡 rollback?쒕떎 2311ms
+     ??怨꾪쉷 蹂닿? ??怨쇨굅 怨좎젙 proof???좎??섍퀬 ?좉퇋 泥섎━留?嫄곕??쒕떎 3005ms
+   ???먮옒 鍮꾩슜 ?붿냼 ???먯옣 ??TC3 ??μ쓽 strict bridge (2)
+     ??fixed plan elements retain original currency and fixed FX=false 12760ms
+     ??fixed plan elements retain original currency and fixed FX=true 14286ms
+
+ Test Files  9 passed (9)
+      Tests  57 passed (57)
+   Start at  15:46:57
+   Duration  60.86s (tests 84%, transform 10%, import 6%)
+
+JSON report written to C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-integration/.data/support-charge-consumer/archives-producer-final.json

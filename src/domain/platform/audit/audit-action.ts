@@ -92,6 +92,25 @@ export const AUDIT_ACTION_SPECS = {
     false,
     true,
   ),
+  'enterprise.support_policy_revised': spec(
+    'support_policy',
+    ['revisionId', 'generation', 'dataMode', 'boundaryRevisionId'],
+    false,
+    true,
+  ),
+  'enterprise.support_charge_recorded': spec(
+    'support_charge',
+    [
+      'calculationId',
+      'policyRevisionId',
+      'sourceLedgerRevisionId',
+      'lineRevisionId',
+      'dataMode',
+      'formulaVersion',
+    ],
+    false,
+    true,
+  ),
   'enterprise.baseline_mapping_revised': spec(
     'baseline_mapping',
     ['baselineId', 'projectId', 'revisionId', 'generation'],
@@ -476,6 +495,15 @@ const ENTERPRISE_AUDIT_DETAILS = {
     ...revisionDetails,
     boundaryRevisionId: uuid,
     lineCount: count,
+  },
+  'enterprise.support_policy_revised': { ...revisionDetails, boundaryRevisionId: uuid },
+  'enterprise.support_charge_recorded': {
+    calculationId: uuid,
+    policyRevisionId: uuid,
+    sourceLedgerRevisionId: uuid,
+    lineRevisionId: uuid,
+    dataMode: revisionDetails.dataMode,
+    formulaVersion: (value: unknown) => value === 'support-charge/1',
   },
   'enterprise.baseline_mapping_revised': {
     baselineId: uuid,

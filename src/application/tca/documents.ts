@@ -32,8 +32,23 @@ export interface TcaInputManifest {
   readonly costLineRevisions: readonly { readonly id: string; readonly hash: string }[]
   readonly evidenceBindings: readonly TcaEvidenceBindingManifest[]
   readonly projectionBindings?: readonly TcaProjectionBindingManifest[]
+  readonly supportBindings?: readonly TcaSupportBindingManifest[]
   readonly outcomeDefinition: { readonly id: string; readonly hash: string } | null
   readonly policyVersion: typeof TCA_POLICY_VERSION
+}
+
+export interface TcaSupportBindingManifest {
+  readonly lineRevisionId: string
+  readonly calculation: { readonly id: string; readonly hash: string }
+  readonly formulaVersion: 'support-charge/1'
+  readonly boundary: { readonly id: string; readonly hash: string }
+  readonly sourceLedger: { readonly id: string; readonly hash: string }
+  readonly policy: { readonly id: string; readonly hash: string }
+  readonly baseLineRevisions: readonly { readonly id: string; readonly hash: string }[]
+  readonly dependencyCalculations: readonly { readonly id: string; readonly hash: string }[]
+  readonly sourceCostLineRevisions: readonly { readonly id: string; readonly hash: string }[]
+  readonly sourceEvidenceBindings: readonly TcaEvidenceBindingManifest[]
+  readonly sourceProjectionBindings: readonly TcaProjectionBindingManifest[]
 }
 export interface TcaEvidenceBindingManifest {
   readonly lineRevisionId: string

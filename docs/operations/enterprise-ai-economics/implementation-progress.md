@@ -330,3 +330,10 @@ TCA979(51source)와 계획projection92(105source)를 별도 archive/finite dispa
 ## 2026-10-08 R1 기준안 없는 초안의 저장·재방문
 
 nullable 기준안과 후보0/1 작성 중 초안 저장·조회, BASELINE_MISSING/다음 입력, 명시적 선택 후 새 개정 평가·고정 및 과거 초안 bytes 보존을 productionUoW/정식migration 실제 PGlite HTTP로 연결했다. 원래 RED3FAIL/1PASS 및 후보0/1 RED1FAIL/4PASS → 최종6파일52시험PASS. type/scopedlint0warning/format/arch PASS. 증거 decision-readiness-consumer/README.md. demo+합성 customer-mode 계약이며 실제고객/Clerk/Next TCP/브라우저/livePG는 미실행. EE-FLOW-02 서버 oracle PASS, 화면과 전체 여정 판정은 후속이므로 전역61/119는 자동 승격하지 않는다. 부모 예약R3 원시3파일과T08 domain/parser2파일은 integration 미수정.
+
+
+### 2026-10-08 지원료 server consumer 국소 검증
+
+- 기준 d4b44b63 위에서 정식0041/5table, strict policy·calculation·base/dependency proof, 같은tx UoW/audit/idempotency, backup reader 및 TC supportBindings를 연결했다. 6HTTP factory와thinNext 등록 완료. 합성 demo 실제diskPGlite에서500만원+50만원=550만원 TC 저장/재조회/멱등, 정책정정/과거고정/원장CAS/권리회수/감사500 rollback을 검증했다.
+- projection/policy3파일51PASS, 최신HTTP/DB/TC5파일45PASS, 과거엔진·골든·plan producer9파일57PASS. type/scopedlint0warning/format/arch1616·8270/db149/artifact PASS. 원본RED/GREEN 및 SHA는 support-charge-consumer/README.md·artifact-manifest.json. 과거979/92/95fe 보존 bundle와goldens 수정없음.
+- T09 저장·계산·TC 국소 PASS만 기록한다. UI 소비·Next TCP/composition·livePG·전체180은unrun. T08 소비/billing projection+confirm signal/parser·mapping·raw retention은 후속. 공식61/119 자동승격 없음. 원본과공통소유권을보존하며 병렬UI는 parent가배정한다.

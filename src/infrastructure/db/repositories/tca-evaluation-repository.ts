@@ -1,4 +1,6 @@
 import { readTcaProjectionBindings } from '@/application/tca/fixed-projections'
+import { readTcaSupportBindings } from '@/application/tca/fixed-support-charges'
+import { DrizzleSupportChargeRepository } from './support-charge-repository'
 import { DrizzleLegacyPlanProjectionRepository } from './legacy-plan-projection-repository'
 import 'server-only'
 import { TCA_ENGINE_ARTIFACT_HASH } from '@/application/tca/engine-artifact'
@@ -87,6 +89,48 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
       new DrizzleLegacyPlanProjectionRepository(this.database),
       ledger.lines,
     )
+    const supportBindings = await readTcaSupportBindings(
+      new DrizzleSupportChargeRepository(this.database),
+      ledgers,
+      ledger.lines,
+      async (sourceBoundary, sourceLedger) => {
+        const rawBindings = await readTcaEvidenceBindings(
+          evidenceRepository,
+          sourceBoundary,
+          sourceLedger.lines,
+        )
+        const pin = manifest.supportBindings?.find(
+          (entry) => entry.sourceLedger.id === sourceLedger.id,
+        )
+        if (!pin) throw new PlatformError('INTEGRITY_VIOLATION')
+        const evidenceBindings: TcaFixedEvidence[] = []
+        for (const fixed of rawBindings) {
+          const evidencePin = pin.sourceEvidenceBindings.find(
+            (entry) =>
+              entry.lineRevisionId === fixed.lineRevisionId &&
+              canonicalJson(entry.ref) === canonicalJson(fixed.ref),
+          )
+          if (!evidencePin) throw new PlatformError('INTEGRITY_VIOLATION')
+          const processingRights = await evidenceRepository.getRightsRevision(
+            fixed.binding.source.context,
+            evidencePin.processingRights.id,
+          )
+          if (
+            !processingRights ||
+            processingRights.payloadHash !== evidencePin.processingRights.hash
+          )
+            throw new PlatformError('INTEGRITY_VIOLATION')
+          evidenceBindings.push({ ...fixed, processingRights })
+        }
+        return {
+          evidenceBindings,
+          projectionBindings: await readTcaProjectionBindings(
+            new DrizzleLegacyPlanProjectionRepository(this.database),
+            sourceLedger.lines,
+          ),
+        }
+      },
+    )
     let reproduced = await reproduceTcaForArtifact(
       document,
       {
@@ -96,6 +140,7 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
         definition,
         evidenceBindings,
         projectionBindings,
+        supportBindings,
       },
       hasher,
     )
@@ -126,14 +171,20 @@ export class DrizzleTcaEvaluationRepository implements TcaEvaluationRepository {
       throw new PlatformError('ENGINE_VERSION_UNAVAILABLE')
     const m = document.inputManifest
     const projectionRepository = new DrizzleLegacyPlanProjectionRepository(this.database)
-    for (const pin of m.projectionBindings ?? []) {
+    for (const pin of [
+      ...(m.projectionBindings ?? []),
+      ...(m.supportBindings?.flatMap((support) => support.sourceProjectionBindings) ?? []),
+    ]) {
       const p = await projectionRepository.getById(record, pin.projection.id)
       if (!p || p.payloadHash !== pin.projection.hash)
         throw new PlatformError('INTEGRITY_VIOLATION')
       await projectionRepository.requireCurrentProcessing(p, record.createdBy)
     }
     const evidence = new DrizzleEnterpriseEvidenceRepository(this.database, true)
-    for (const entry of m.evidenceBindings) {
+    for (const entry of [
+      ...m.evidenceBindings,
+      ...(m.supportBindings?.flatMap((support) => support.sourceEvidenceBindings) ?? []),
+    ]) {
       const context =
         entry.ref.scope === 'public'
           ? { scope: 'public' as const }

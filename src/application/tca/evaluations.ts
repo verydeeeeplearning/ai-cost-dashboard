@@ -1,4 +1,5 @@
 import { readTcaProjectionBindings } from './fixed-projections'
+import { readAccessibleTcaSupportBindings } from './support-charge-access'
 import type { Hasher } from '@/application/ports/hasher'
 import type { IdGenerator } from '@/application/ports/id-generator'
 import type { RequestContext } from '@/application/platform/request-context'
@@ -76,6 +77,12 @@ export class TcaEvaluations {
       ledger.lines,
       purpose,
     )
+    const supportBindings = await readAccessibleTcaSupportBindings(
+      tx,
+      context,
+      ledger.lines,
+      purpose,
+    )
     if (
       ledger.lines.some((line) => line.sourceProjection !== undefined) &&
       !tx.legacyPlanProjections
@@ -126,7 +133,15 @@ export class TcaEvaluations {
     await tx.currentAccess.requireReadAccess(
       this.request(context, scope, 'enterprise.read', references),
     )
-    return { boundary, ledger, definition, evidenceBindings, projectionBindings, references }
+    return {
+      boundary,
+      ledger,
+      definition,
+      evidenceBindings,
+      projectionBindings,
+      supportBindings,
+      references,
+    }
   }
   async authorizeReplay(
     context: RequestContext,

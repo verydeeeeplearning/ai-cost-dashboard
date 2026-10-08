@@ -1,3 +1,5 @@
+import { evidenceManifestForLines } from './evidence-manifest'
+import { supportManifestForLines, type TcaFixedSupportCharge } from './fixed-support-charges'
 import { projectionManifestForLines, type TcaFixedProjection } from './fixed-projections'
 import { TCA_ENGINE_ARTIFACT_HASH } from './engine-artifact'
 import type { Hasher } from '@/application/ports/hasher'
@@ -28,7 +30,6 @@ import {
   type ScenarioInput7,
   type TcaInputManifest,
   type ResultDocument3,
-  type TcaEvidenceBindingManifest,
 } from './documents'
 import type { TcaFixedEvidence } from './fixed-evidence'
 
@@ -72,6 +73,7 @@ export async function evaluateTca(
     readonly definition?: OutcomeDefinitionRevision | null
     readonly evidenceBindings?: readonly TcaFixedEvidence[]
     readonly projectionBindings?: readonly TcaFixedProjection[]
+    readonly supportBindings?: readonly TcaFixedSupportCharge[]
   },
   hasher: Hasher,
 ): Promise<ResultDocument3> {
@@ -93,64 +95,18 @@ export async function evaluateTca(
   for (const line of ledger.lines) await requireHash(line, hasher)
   for (const fixed of input.projectionBindings ?? []) await requireHash(fixed.projection, hasher)
   const projections = projectionManifestForLines(ledger.lines, input.projectionBindings ?? [])
-  const fixedBindings = input.evidenceBindings ?? []
-  const evidenceBindings: TcaEvidenceBindingManifest[] = []
-  const used = new Set<TcaFixedEvidence>()
-  for (const line of ledger.lines)
-    for (const ref of line.evidence) {
-      const matches = fixedBindings.filter(
-        (fixed) =>
-          fixed.lineRevisionId === line.id && canonicalJson(fixed.ref) === canonicalJson(ref),
-      )
-      if (matches.length !== 1) throw new PlatformError('INTEGRITY_VIOLATION')
-      const fixed = matches[0]!
-      if (used.has(fixed)) throw new PlatformError('INTEGRITY_VIOLATION')
-      used.add(fixed)
-      const { source, capture, evidence, rights, applicability } = fixed.binding
-      const processingRights = fixed.processingRights ?? rights
-      if (
-        evidence.id !== ref.revisionId ||
-        applicability.id !== ref.applicabilityRevisionId ||
-        evidence.sourceRevisionId !== source.id ||
-        capture.sourceRevisionId !== source.id ||
-        evidence.captureRevisionId !== capture.id ||
-        evidence.rightsRevisionId !== rights.id ||
-        capture.rightsRevisionId !== rights.id ||
-        applicability.evidenceRevisionId !== evidence.id ||
-        processingRights.sourceRevisionId !== source.id ||
-        processingRights.sourceKind !== source.sourceKind ||
-        source.sourceKind !== ref.dataType ||
-        evidence.context.scope !== ref.scope ||
-        applicability.target.type !== 'business_service' ||
-        boundary.target.type !== 'service' ||
-        applicability.target.entityId !== boundary.target.serviceId ||
-        applicability.target.revisionId !== boundary.target.serviceRevisionId ||
-        applicability.status === 'not_applicable'
-      )
-        throw new PlatformError('INTEGRITY_VIOLATION')
-      for (const node of [source, capture, evidence, rights, processingRights, applicability])
-        await requireHash(node, hasher)
-      const node = (revision: { readonly id: string; readonly payloadHash: string }) => ({
-        id: revision.id,
-        hash: revision.payloadHash,
-      })
-      evidenceBindings.push({
-        lineRevisionId: line.id,
-        ref,
-        source: { ...node(source), schemaVersion: source.sourceSchemaVersion },
-        capture: {
-          ...node(capture),
-          mode: capture.capture.mode,
-          rawBytesHash: capture.capture.rawBytesHash,
-          capturedAt: capture.capture.capturedAt,
-        },
-        evidence: { ...node(evidence), referenceRevisionId: evidence.referenceRevisionId },
-        captureRights: node(rights),
-        processingRights: node(processingRights),
-        applicability: node(applicability),
-      })
-    }
-  if (used.size !== fixedBindings.length) throw new PlatformError('INTEGRITY_VIOLATION')
+  const supports = await supportManifestForLines(
+    boundary,
+    ledger.lines,
+    input.supportBindings ?? [],
+    hasher,
+  )
+  const evidenceBindings = await evidenceManifestForLines(
+    boundary,
+    ledger.lines,
+    input.evidenceBindings ?? [],
+    hasher,
+  )
   const evaluated = evaluateCostLedger(boundary, ledger)
   const outcome = plan.outcome
   const definition = input.definition ?? null
@@ -203,6 +159,7 @@ export async function evaluateTca(
     costLineRevisions: ledger.lines.map((line) => ({ id: line.id, hash: line.payloadHash })),
     evidenceBindings,
     ...(projections.length === 0 ? {} : { projectionBindings: projections }),
+    ...(supports.length === 0 ? {} : { supportBindings: supports }),
     outcomeDefinition:
       definition === null ? null : { id: definition.id, hash: definition.payloadHash },
     policyVersion: TCA_POLICY_VERSION,

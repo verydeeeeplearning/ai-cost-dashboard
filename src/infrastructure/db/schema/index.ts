@@ -171,3 +171,5 @@ export {
   tcaLegacyProjectionRows,
   tcaLegacyProjectionClassifications,
 } from './tca-legacy-plan-projections'
+
+export * from './tca-support-charges'

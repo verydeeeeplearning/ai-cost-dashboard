@@ -54,6 +54,7 @@ import { recordEnterpriseObservationAudit } from '@/infrastructure/enterprise/ob
 import type { EnterpriseObservationUnitOfWork } from '@/application/enterprise/ports/observation-unit-of-work'
 import { createEnterpriseTcaRoutes } from './enterprise-tca-api'
 import { createEnterpriseTcaLedgerRoutes } from './enterprise-tca-ledgers-api'
+import { createEnterpriseSupportChargeRoutes } from './enterprise-support-charges-api'
 
 export function enterpriseDependencies() {
   const container = getServerContainer()
@@ -120,6 +121,15 @@ export function enterpriseObservationDependencies() {
 let observationRoutes: ReturnType<typeof createEnterpriseObservationRoutes> | null = null
 let tcaRoutes: ReturnType<typeof createEnterpriseTcaRoutes> | null = null
 let tcaLedgerRoutes: ReturnType<typeof createEnterpriseTcaLedgerRoutes> | null = null
+let supportChargeRoutes: ReturnType<typeof createEnterpriseSupportChargeRoutes> | null = null
+export function enterpriseSupportChargeRoute(
+  id: keyof ReturnType<typeof createEnterpriseSupportChargeRoutes>,
+): RouteHandler {
+  return (request, context) => {
+    supportChargeRoutes ??= createEnterpriseSupportChargeRoutes(enterpriseDependencies())
+    return supportChargeRoutes[id](request, context)
+  }
+}
 export function enterpriseTcaLedgerRoute(
   id: keyof ReturnType<typeof createEnterpriseTcaLedgerRoutes>,
 ): RouteHandler {
