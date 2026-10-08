@@ -1,4 +1,5 @@
 'use client'
+import { ServerBaselineMappingEditor } from './server-baseline-mapping-editor'
 import { useState, useRef } from 'react'
 import {
   EnterpriseInvestmentWorkflowsApiClient,
@@ -837,6 +838,21 @@ export function ServerInvestmentWorkflowsPanel({
             예산 프로젝트 ID
             <input value={projectId} onChange={(event) => setProjectId(event.target.value)} />
           </label>
+          <ServerBaselineMappingEditor
+            scope={scope}
+            projectId={projectId}
+            period={authorization?.period ?? revision.period}
+            currency={revision.currency}
+            budgetBasis={authorization?.budgetBasis ?? 'period_cost'}
+            parentBusy={blocked}
+            onSaved={(fixed) => {
+              setMapping(fixed)
+              setMappingId(fixed.id)
+              setBaselineId(fixed.baselineId)
+              setProjectId(fixed.projectId)
+              rememberServerRef(`baselineMapping-${view.identity.id}`, fixed.id)
+            }}
+          />
           <label className={styles.form}>
             기간·비용 기준 매핑 고정 개정
             <input

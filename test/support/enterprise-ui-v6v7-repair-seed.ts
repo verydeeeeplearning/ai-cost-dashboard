@@ -14,8 +14,10 @@ import { USER_ID } from './platform-db'
 export async function seedRepairApproval(
   f: Awaited<ReturnType<typeof createUiV6V7Fixture>>,
   deps: EnterpriseInvestmentApiDependencies,
+  options: { readonly currency?: 'KRW' | 'USD' } = {},
 ) {
-  const period = f.definition.period,
+  const currency = options.currency ?? 'KRW',
+    period = f.definition.period,
     time = crossContext.now.toISOString(),
     target = {
       type: 'service' as const,
@@ -54,7 +56,7 @@ export async function seedRepairApproval(
     entityId: randomUUID(),
     createdAt: time,
     createdBy: USER_ID,
-    reportingCurrency: 'KRW',
+    reportingCurrency: currency,
     period,
     target,
     categoryScope: ledgerFixture().boundary.categoryScope.map((row) => ({
@@ -81,7 +83,7 @@ export async function seedRepairApproval(
       ownerRole: 'operator',
       targets: [target],
       period,
-      currency: 'KRW',
+      currency,
       costBasis: 'period_cost',
       outcomeDefinitionRevisionId: definition.id,
       requirementRevisionId: requirement.id,
@@ -127,7 +129,7 @@ export async function seedRepairApproval(
                 includedInEconomicEventKey: null,
                 cost: {
                   status: 'calculated' as const,
-                  value: { amount: i === 0 ? '2000' : '1000', currency: 'KRW' },
+                  value: { amount: i === 0 ? '2000' : '1000', currency },
                 },
               },
             ],
@@ -183,7 +185,7 @@ export async function seedRepairApproval(
       name: '수리 정상 승인 합성 조합',
       purpose: '완전 비용 fixed refs',
       period,
-      currency: 'KRW',
+      currency,
       baselineRevisionId: null,
       choices: [choice],
       selectedChoiceIds: [choice.id],

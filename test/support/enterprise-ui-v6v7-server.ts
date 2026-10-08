@@ -1,3 +1,7 @@
+import { installUiNextHttpRuntime, readUiNextHttpRuntime } from './enterprise-ui-next-http-runtime'
+import { PlatformError } from '@/application/platform/platform-errors'
+import type { PlatformDatabase } from '@/infrastructure/db/repositories/platform-database'
+import { seedUiBudgetLinkJourney } from './enterprise-ui-journey-seed'
 import { createBudgetApiRoutes } from '@/infrastructure/http/routes/budget-api'
 import { DrizzleUnitOfWork } from '@/infrastructure/db/unit-of-work'
 import { ScenarioInputParserAdapter } from '@/infrastructure/parsers/scenario-input-parser'
@@ -29,7 +33,6 @@ import { recordWorkloadMappingAudit } from '@/application/enterprise/use-cases/w
 import { createServer } from 'node:http'
 import { randomUUID, createHash } from 'node:crypto'
 import { writeFile, mkdir } from 'node:fs/promises'
-import next from 'next'
 import { fileURLToPath } from 'node:url'
 import { createUiV6V7Fixture, crossContext, crossScope } from './enterprise-ui-v6v7-fixture'
 import { syntheticScenario } from './application'
@@ -223,6 +226,7 @@ async function main() {
   const repairSeed = await seedRepairApproval(fixture, deps)
   const finalSeed = await seedUiFinal(fixture, deps, cost)
   const legacySeed = await seedUiLegacy(fixture, deps, finalSeed)
+  const budgetLinkJourney = await seedUiBudgetLinkJourney(fixture, deps)
   const bootstrap: ServerWorkspaceBootstrap = {
     ...finalSeed,
     portfolioFields: repairPortfolioFields,
@@ -377,16 +381,56 @@ async function main() {
     ['POST', 'contract-transition-previews', 'contractTransitionPreview', []],
     ['POST', 'investment-cash-flow-previews', 'investmentCashFlowPreview', []],
   ]
+  const nextHttp = process.env.ENTERPRISE_UI_NEXT_HTTP === 'true'
+  if (nextHttp) {
+    await import('next/dist/server/node-environment')
+    const { createServerContainer } = await import('@/infrastructure/config/server-container')
+    const container = createServerContainer(
+      {
+        DATABASE_URL: `postgresql://postgres@localhost:${port}/isolated_fixture?sslmode=disable`,
+        NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: 'pk_test_fixture',
+        CLERK_SECRET_KEY: 'sk_test_fixture',
+      },
+      { database: fixture.database.db as unknown as PlatformDatabase, log: () => {} },
+    )
+    installUiNextHttpRuntime({
+      database: fixture.database.db as unknown as PlatformDatabase,
+      capabilities: deps.capabilities,
+      containerReads: 0,
+      databaseReads: 0,
+      actor: crossContext.actor,
+      container: {
+        ...container,
+        identity: () => ({
+          currentActor: {
+            current: async () => {
+              const actor = readUiNextHttpRuntime().actor
+              if (!actor) throw new PlatformError('UNAUTHENTICATED')
+              return actor
+            },
+          },
+          identityProvider: {
+            verifiedProfile: async () => {
+              throw new Error('실제 고객 인증은 보류')
+            },
+          },
+        }),
+      },
+    })
+  }
+  const nextRoot = fileURLToPath(new URL('../../', import.meta.url))
+  const { default: next } = await import('next')
   const application = next({
     dev: true,
     hostname: '127.0.0.1',
     port,
-    dir: fileURLToPath(new URL('../../', import.meta.url)),
+    dir: nextRoot,
+    ...(nextHttp ? { webpack: true } : {}),
   })
   await application.prepare()
   const handle = application.getRequestHandler()
   let failure = false
-  const journal: unknown[] = []
+  const journal: Array<{ transport?: string; [key: string]: unknown }> = []
   const stats = async () =>
     (
       await fixture.database.client.query(
@@ -396,10 +440,36 @@ async function main() {
   const server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url!, `http://127.0.0.1:${port}`)
+      if (url.pathname === '/__ui-fixture/next-http-status') {
+        res.setHeader('Content-Type', 'application/json')
+        res.end(
+          JSON.stringify(
+            nextHttp
+              ? {
+                  enabled: true,
+                  injection:
+                    'test-only DB resolver and synthetic actor; production route/composition/factory unchanged',
+                  containerReads: readUiNextHttpRuntime().containerReads,
+                  databaseReads: readUiNextHttpRuntime().databaseReads,
+                  actualNextRequests: journal.filter(
+                    (x) => x.transport === 'actual-next-http-webpack',
+                  ).length,
+                }
+              : { enabled: false },
+          ),
+        )
+        return
+      }
       if (url.pathname === '/__ui-fixture/legacy-seed') {
         res.setHeader('Cache-Control', 'private, no-store')
         res.setHeader('Content-Type', 'application/json')
         res.end(JSON.stringify(legacySeed))
+        return
+      }
+      if (url.pathname === '/__ui-fixture/budget-link-journey') {
+        res.setHeader('Cache-Control', 'private, no-store')
+        res.setHeader('Content-Type', 'application/json')
+        res.end(JSON.stringify(budgetLinkJourney))
         return
       }
       if (url.pathname === '/__ui-fixture/repair-portfolio') {
@@ -467,6 +537,8 @@ async function main() {
         for await (const chunk of req) text += String(chunk)
         const input = JSON.parse(text || '{}')
         if (url.pathname === '/__ui-fixture/control') {
+          if (nextHttp && Object.hasOwn(input, 'nextActor'))
+            readUiNextHttpRuntime().actor = input.nextActor === 'none' ? null : crossContext.actor
           if (input.permissions) await fixture.reviseRights(input.permissions)
           if (input.state)
             await fixture.reviseState({ state: input.state, reasonCode: 'UI_SYNTHETIC_STATE' })
@@ -496,6 +568,27 @@ async function main() {
         }
         res.statusCode = 404
         res.end()
+        return
+      }
+      if (nextHttp && req.headers['x-ui-next-http'] === '1' && url.pathname.startsWith('/api/')) {
+        const start = Date.now()
+        res.setHeader('X-UI-Test-Transport', 'actual-next-http-webpack')
+        await handle(req, res)
+        const { getRequestMeta } = await import('next/dist/server/request-meta')
+        const nextInitUrl = getRequestMeta(req, 'initURL')
+        process.stdout.write(
+          JSON.stringify({ uiNextOrigin: req.headers.origin, nextInitUrl }) + '\n',
+        )
+        journal.push({
+          transport: 'actual-next-http-webpack',
+          requestOrigin: req.headers.origin ?? null,
+          nextInitUrl,
+          method: req.method,
+          path: url.pathname,
+          query: url.search,
+          status: res.statusCode,
+          durationMs: Date.now() - start,
+        })
         return
       }
       const budgetMatch = url.pathname.match(/^\/api\/projects\/([^/]+)\/budget-baselines$/)

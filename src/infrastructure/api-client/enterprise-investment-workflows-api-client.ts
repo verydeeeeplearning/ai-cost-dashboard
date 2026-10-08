@@ -31,6 +31,12 @@ export type InvestmentAuthorization = EnterpriseWire<
   Awaited<ReturnType<EnterpriseInvestments['authorize']>>
 >
 export type InvestmentBudget = EnterpriseWire<Awaited<ReturnType<EnterpriseInvestments['budget']>>>
+export type InvestmentBaselineMappingFields = EnterpriseWire<
+  Parameters<EnterpriseInvestments['reviseBaselineMapping']>[1]['fields']
+>
+export type InvestmentSavedBaselineMapping = EnterpriseWire<
+  Awaited<ReturnType<EnterpriseInvestments['reviseBaselineMapping']>>
+>
 export type InvestmentBudgetState = EnterpriseWire<
   Awaited<ReturnType<ReadPortfolioBudgetState['budgetLinks']>>
 >
@@ -216,6 +222,14 @@ export class EnterpriseInvestmentWorkflowsApiClient {
       `${enterpriseServerPath(scope, `portfolios/${enterpriseId(portfolioId)}/budget-links`)}?${new URLSearchParams({ dataMode: scope.dataMode })}`,
       { signal },
     )
+  }
+  createBaselineMapping(
+    scope: EnterpriseScopeDto,
+    fields: InvestmentBaselineMappingFields,
+    key: string,
+    signal?: AbortSignal,
+  ): Promise<InvestmentSavedBaselineMapping> {
+    return this.post(scope, 'baseline-mappings', { fields }, key, signal)
   }
   readBaselineMapping(
     scope: EnterpriseScopeDto,
