@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react'
 import type { BusinessServiceListDto } from '@/application/enterprise/dtos/services'
 import { EnterpriseApiClient } from '@/infrastructure/api-client/enterprise-api-client'
-import { EnterpriseShell } from '@/presentation/enterprise/enterprise-shell'
+import { EnterpriseShell, enterpriseContextHref } from '@/presentation/enterprise/enterprise-shell'
+import { workspaceShellContext } from '@/app/enterprise/server/server-workspace-shell-context'
 import {
   ScreenAction,
   ScreenLink,
@@ -96,6 +97,20 @@ export function ServerWorkspaceClient({ screenId }: { screenId: ServerScreenId }
   }, [])
   return (
     <EnterpriseShell
+      context={bootstrap ? workspaceShellContext(bootstrap) : undefined}
+      activeArea={
+        screenId === 'overview'
+          ? 'home'
+          : screenId === 'service' || screenId === 'operations'
+            ? 'case'
+            : screenId === 'comparison' || screenId === 'economics'
+              ? 'cost'
+              : screenId === 'resources' || screenId === 'contracts'
+                ? 'resource'
+                : screenId === 'actuals' || screenId === 'product'
+                  ? 'evidence'
+                  : 'investment'
+      }
       dto={{
         title: serverScreenNames[screenId],
         periodLabel: '합성 자료 · 로컬 서버 고정 개정',
@@ -119,7 +134,13 @@ export function ServerWorkspaceClient({ screenId }: { screenId: ServerScreenId }
         </ScreenNotice>
         <nav aria-label="서버 11개 화면" className={workspaceStyles.screenNav}>
           {Object.entries(serverScreenNames).map(([id, label]) => (
-            <ScreenLink key={id} href={`/enterprise/synthetic-server/screens/${id}`}>
+            <ScreenLink
+              key={id}
+              href={enterpriseContextHref(
+                `/enterprise/synthetic-server/screens/${id}`,
+                bootstrap ? workspaceShellContext(bootstrap) : undefined,
+              )}
+            >
               {label}
             </ScreenLink>
           ))}

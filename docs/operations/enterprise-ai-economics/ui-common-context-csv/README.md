@@ -1,0 +1,13 @@
+# 공통 서버 문맥과 고정 TC CSV의 금액 기준
+
+UI26a63eb0→406b6d95와fdd105d7→8bc6e9e4를통합하고481개소스/증거의Gitblob SHA256을대사했다(제품15/native466). 부모가양도한shell2파일을유지하며공통root소비자는실제bootstrap문맥·screen별activeArea·11화면보조navigation에동일한typed문맥을전달한다. Query표시문맥을권한이나계산원본으로사용하지않는다.
+
+TcaEvaluations.exportCsv full출력에같은고정Result3의recognitionBasis를추가했다. fingerprint·행·금액·현재read/internal_report검사는유지한다. restricted출력은기준·금액을추가로노출하지않고빈열을유지한다. 실제HTTP6시험은전체행의열수/고정기준일치와restricted에서period_cost/nominal_cash/500만원/원문canary부재를검사한다. 고정document와hash를다시작성하지않는다.
+
+실제Chromium/Next page+TCP production factories/정식migration/PGlite에서mobile Escape/current/뒤로가기,5너비문맥,TC cash전환취소·새경계·미리보기/저장·과거불변·재방문·기준CSV의3시험PASS. 독립원래BudgetBaseline취소/2클릭1건/CAS409/read/revisit도1PASS다. 첫4실행은3PASS/1FAIL로보존했다. 마지막FAIL은격리server3197에기존test의literalOrigin3192를보내CSRF403이발생한fixture주소불일치다. 원래test는수정하지않고ignored임시복사본의Origin포트와helper상대경로만조정하여그대로의CAS409기대치를통과했다. 정확adaptation receipt와source copy를보존한다. 총고유4브라우저흐름PASS이지전체30·11화면최신gate완료로주장하지않는다.
+
+자신의3197server에만SIGINT를전달했고server-journal/DBdir가저장됐으며listener0을확인했다. PTY exit1은종료신호이며시험exit0과구분한다. 다른세션의프로세스/DB/cache를변경하지않았다. nativejournal과페이지/API판정은실제합성계약이다. thinNext API composition wrapper/실인증·실고객·운영/최신whole는미실행이다.
+
+공식180에서UX02는원래oracle와actualnative증거로PASS. UX08/EE-UX-04의과거실제반례는닫혔지만모든복합문맥/Goodput/보고의전체대사는남아PARTIAL이다. 원래FAIL과worker표는보존했다. 전역집계96PASS/0FAIL/84PARTIAL. EE-MODEL-11/EE-SYS-05의nativeold-snapshot503은정상retryable/rollback계약으로PARTIAL이며새요청회수거부와혼동하지않는다. 기능완료를시험수로환산하지않는다.
+
+전체typecheck/변경7파일ESLint0warning/format/architecture1627modules8336depsPASS. 추가승인·예산state read는부모배정observationworker가담당하고통합은factory composition등록만연결한다. 기존baseline mapping GET를재사용한다.

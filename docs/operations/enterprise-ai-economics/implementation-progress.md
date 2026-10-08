@@ -359,3 +359,8 @@ nullable 기준안과 후보0/1 작성 중 초안 저장·조회, BASELINE_MISSI
 ### 2026-10-08 공개 catalog와 고정 권리 binding 입력 경계
 
 독립d4증거69661030→78d58933의123개source/native Gitbytes검증. 원래provider manual참조는권리계보없는fixture로분리하고UUID조회전VALIDATION_REQUIRED 구조화거절. 양성fixture는실제고정가격/capture·합성권리·적용UUID대사, 원래RED보존. 새unit7+DBnegative1+provider8/canonical3/rights5=24PASS, type/lint0/archPASS. public-evidence-reference-boundary/README.md참조. nativeoldsnapshot40001→503은기존retryable계약/rollback/비노출충족으로보안결함이아니며공통UoW/SQL변경없음. 제한재시도·같은키재요청은후속.
+
+
+### 2026-10-08 공통 UI문맥·고정TC CSV 기준 소비
+
+UI406b6d95/8bc6e9e4 native466/source15 Gitbytes검증. commonroot typed문맥/activearea/context nav와고정CSV recognitionBasis 연결. 실제browsermobile/context/기준3+독립BudgetBaseline1PASS(첫Origin포트fixture403보존), actualCSVHTTP6PASS/full기준열/제한CSV비노출. type/lint0/format/archPASS. ui-common-context-csv/README.md참조. 공식180은96PASS/0FAIL/84PARTIAL, 이전FAIL증거/원래oracle보존. 추가승인·예산read는부모배정observationworker소유, 통합factory등록만수행. 최신whole/모든문맥/실Next APIwrapper는후속.

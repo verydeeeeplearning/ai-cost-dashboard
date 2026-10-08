@@ -339,6 +339,7 @@ export class TcaEvaluations {
         'projection',
         'dataMode',
         'syntheticDependency',
+        'recognitionBasis',
         'lineRevisionId',
         'status',
         'amount',
@@ -354,12 +355,13 @@ export class TcaEvaluations {
       fresh.dataMode,
     ]
     if (input.projection === 'restricted')
-      rows.push([...prefix, '', '', 'restricted', '', '', 'ACCESS_RESTRICTED'])
+      rows.push([...prefix, '', '', '', 'restricted', '', '', 'ACCESS_RESTRICTED'])
     else
       for (const row of fresh.document!.result.rows)
         rows.push([
           ...prefix,
           String(fresh.document!.result.syntheticDependency),
+          fresh.document!.result.recognitionBasis,
           row.lineRevisionId,
           row.cost.status,
           row.cost.status === 'calculated' ? row.cost.value.amount : '',

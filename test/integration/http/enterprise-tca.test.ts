@@ -198,6 +198,9 @@ describe('TC 실제 공통 HTTP·고정 조회·권한 제한·CSV', () => {
     expect(text).toContain('ACCESS_RESTRICTED')
     expect(text).not.toContain('5000000')
     expect(text).not.toContain('PRIVATE-TCA-CANARY')
+    expect(text).toContain('"syntheticDependency","recognitionBasis","lineRevisionId"')
+    expect(text).not.toContain('period_cost')
+    expect(text).not.toContain('nominal_cash')
     await f.database.client.query(
       "update memberships set status='removed',removed_at=now() where organization_id=$1 and user_id=$2",
       [ORG_ID, USER_ID],
@@ -258,7 +261,24 @@ describe('TC 실제 공통 HTTP·고정 조회·권한 제한·CSV', () => {
       projection: 'full',
     })
     expect(csv.status).toBe(200)
-    expect(await csv.text()).toContain('5000000')
+    const exported = await csv.text()
+    expect(exported).toContain('5000000')
+    const cells = exported
+      .replace(/^\uFEFF/, '')
+      .trim()
+      .split('\r\n')
+      .map((row) => row.split(',').map((value) => value.slice(1, -1)))
+    const basisColumn = cells[0]!.indexOf('recognitionBasis')
+    expect(basisColumn).toBeGreaterThan(-1)
+    expect(
+      cells
+        .slice(1)
+        .every(
+          (row) =>
+            row.length === cells[0]!.length &&
+            row[basisColumn] === saved.record.document.result.recognitionBasis,
+        ),
+    ).toBe(true)
   })
   it('현재 read 허용만으로 내부 보고 이용권 회수를 우회하지 않는다', async () => {
     await rights('allowed', 'allowed', 'denied')
