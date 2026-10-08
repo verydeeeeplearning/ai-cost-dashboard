@@ -31,6 +31,8 @@ import { DrizzleWorkloadSplitPolicyRepository } from './repositories/workload-sp
 import { DrizzleEnterpriseReviewReader } from './repositories/enterprise-review-reader'
 import { DrizzleEnterpriseReviewExportRepository } from './repositories/enterprise-review-export-repository'
 import { DrizzleEnterpriseReviewShareRepository } from './repositories/enterprise-review-share-repository'
+import { DrizzleEnterpriseEvidenceRepository } from './repositories/enterprise-evidence-repository'
+import { DrizzleEvidenceRetentionRepository } from './repositories/evidence-retention-repository'
 
 const MAGIC = Buffer.from('ACDBBACK1')
 const MAX_SQL_BYTES = 512 * 1024 * 1024
@@ -264,6 +266,61 @@ async function verifyBillingEvidence(pg: PGlite): Promise<void> {
 
 /** 행 대사에 더해 신규 형식의 strict reader와 내부 해시·typed 참조도 검사한다. */
 async function verifyEnterpriseDocuments(pg: PGlite, snapshot: BackupSnapshot): Promise<void> {
+  const evidenceDb = drizzle({
+    client: pg,
+  }) as unknown as import('./repositories/platform-database').PlatformDatabase
+  const retention = new DrizzleEvidenceRetentionRepository(evidenceDb)
+  for (const [table, read] of [
+    [
+      'enterprise_evidence_retention_policy_revisions',
+      (scope: EnterpriseScope, id: string) => retention.getPolicy(scope, id),
+    ],
+    [
+      'enterprise_evidence_raw_expiry_events',
+      (scope: EnterpriseScope, id: string) => retention.getExpiry(scope, id),
+    ],
+  ] as const) {
+    if (!snapshot.tables.some((t) => t.schema === 'public' && t.name === table)) continue
+    const rows = await pg.query<{
+      id: string
+      blob_id: string
+      organization_id: string
+      data_mode: 'demo' | 'customer'
+    }>(`select * from ${table}`)
+    for (const row of rows.rows)
+      if (
+        !(await read(
+          { organizationId: row.organization_id, dataMode: row.data_mode },
+          table === 'enterprise_evidence_raw_expiry_events' ? row.blob_id : row.id,
+        ))
+      )
+        throw new Error('복원한 보존 개정·만료 사건을 읽을 수 없다.')
+  }
+  if (
+    snapshot.tables.some(
+      (t) => t.schema === 'public' && t.name === 'enterprise_evidence_capture_revisions',
+    )
+  ) {
+    const evidence = new DrizzleEnterpriseEvidenceRepository(evidenceDb)
+    const rows = await pg.query<{
+      id: string
+      scope_key: string
+      organization_id: string | null
+      data_mode: 'demo' | 'customer' | null
+    }>('select id,scope_key,organization_id,data_mode from enterprise_evidence_capture_revisions')
+    for (const row of rows.rows) {
+      const context =
+        row.scope_key === 'public'
+          ? { scope: 'public' as const }
+          : {
+              scope: 'organization' as const,
+              organizationId: row.organization_id!,
+              dataMode: row.data_mode!,
+            }
+      if (!(await evidence.getCapture(context, row.id)))
+        throw new Error('복원한 고정 capture를 읽을 수 없다.')
+    }
+  }
   const db = drizzle({ client: pg })
   const services = new DrizzleBusinessServiceRepository(db)
   const cases = new DrizzleDecisionCaseRepository(db)

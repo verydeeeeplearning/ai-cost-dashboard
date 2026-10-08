@@ -1,0 +1,121 @@
+{
+  "baseline": "c1b1925f",
+  "files": [
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/evidence/captures/[captureRevisionId]/expiry/route.ts",
+      "bytes": 240,
+      "sha256": "465edf00ff5197d1432e14a5da38de4702f1903073b868695db1390bacca50e4"
+    },
+    {
+      "path": "src/app/api/organizations/[organizationId]/enterprise/evidence/captures/[captureRevisionId]/retention/route.ts",
+      "bytes": 307,
+      "sha256": "3f09572cb34462ffde906a3b177c768f69e78247bd4e62d7619fb5bc3bd43f8f"
+    },
+    {
+      "path": "src/application/enterprise/ports/evidence-retention.ts",
+      "bytes": 1985,
+      "sha256": "e887daa9277a8905872e34653b99ad4b5f07b15d5832411b2b0cfe5b5febf6e4"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/evidence-retention.ts",
+      "bytes": 7431,
+      "sha256": "fbbf9fcc83fe23a5bd32915e7367b9dcb11b1f9cc2f701d450b1cc1ea63f0455"
+    },
+    {
+      "path": "src/domain/enterprise/evidence-retention.ts",
+      "bytes": 3523,
+      "sha256": "93d86d5af2524908f41fbb774ab88ef646e6b3de80b7182d9fbf7f17d3584c64"
+    },
+    {
+      "path": "src/domain/platform/audit/audit-action.ts",
+      "bytes": 22951,
+      "sha256": "e8eff3f49571fce3d1c154b0c3ede0b0794d8e20d9093d9fd4d04ad94cabd11e"
+    },
+    {
+      "path": "src/infrastructure/db/backup.ts",
+      "bytes": 22512,
+      "sha256": "b0c44a4f3bed267e87bbcfce249a52456812f749439e75871cb2d6a775e51b1e"
+    },
+    {
+      "path": "src/infrastructure/db/evidence-retention-unit-of-work.ts",
+      "bytes": 2079,
+      "sha256": "a4ee328a1b9d4d86a10ab3e543e39c2caa27b3180f4cc73129cb127e8716978f"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+      "bytes": 40712,
+      "sha256": "f9bb026ba35d38d5dffb5a8b652029a73b7d9d71aade74cdf4906d0fbd5992a3"
+    },
+    {
+      "path": "src/infrastructure/db/repositories/evidence-retention-repository.ts",
+      "bytes": 12895,
+      "sha256": "a72da5ae40b237ba03dbebe67dde98b834f666eff878da4ca66a4fc4680adf71"
+    },
+    {
+      "path": "src/infrastructure/db/schema/enterprise-evidence-retention.ts",
+      "bytes": 4993,
+      "sha256": "8c9e118f9766bd1890141f793d11660cae5b581863e526ace71b670fcf034cf6"
+    },
+    {
+      "path": "src/infrastructure/db/schema/enterprise-evidence.ts",
+      "bytes": 18752,
+      "sha256": "231ad19317f44f20254e50bb9736ffba8c8da24132b195d925c393d74c8e653c"
+    },
+    {
+      "path": "src/infrastructure/db/schema/index.ts",
+      "bytes": 5480,
+      "sha256": "ba543acf15c7ff7c261c6ebf3798f33c933e39c6e1334744178dd619f3d88135"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-composition.ts",
+      "bytes": 18881,
+      "sha256": "656d1f7ffa400dc6eb2717a9a7799ac4d3b1cd1c806e6d24ee8652192585dae1"
+    },
+    {
+      "path": "src/infrastructure/http/routes/enterprise-evidence-retention-api.ts",
+      "bytes": 4694,
+      "sha256": "c4c7e3fafeb33c9683e4d567edb7d8990d2a731da039c3b6082bf619558f221a"
+    },
+    {
+      "path": "src/infrastructure/persistence/evidence-retention-schema.ts",
+      "bytes": 2600,
+      "sha256": "d452a710ef8a581664baf88f82c6081efe82799f163056d8f416d0cde5a6b938"
+    },
+    {
+      "path": "src/presentation/copy.ts",
+      "bytes": 142754,
+      "sha256": "4c00640d106e2ef7f79176ac8bb69f2b96a9ec75df810fc9cef62a9ec235652a"
+    },
+    {
+      "path": "test/integration/db/enterprise/evidence-retention.test.ts",
+      "bytes": 14236,
+      "sha256": "f388f366dc9a7859d9f558d32c52be36ee2c27d143ca08c168a82bee6a9379e6"
+    },
+    {
+      "path": "test/integration/enterprise/tca-evidence-retention-fixed-record.test.ts",
+      "bytes": 3139,
+      "sha256": "763db50294f94b6854f7c0d4c05c3bfe69627649ef534aec9bf7e7d08d3ed91f"
+    },
+    {
+      "path": "test/integration/http/enterprise-evidence-retention-entry.test.ts",
+      "bytes": 12493,
+      "sha256": "109ae5ac1855b59b334fbcd8b271254c6afc9fc10ac7da2abada49dc8a189b44"
+    },
+    {
+      "path": "drizzle/0042_enterprise_evidence_retention.sql",
+      "bytes": 18005,
+      "sha256": "7d1cf9920b0e6bed92699c36330c1404c0d7ebd8ebcd7e0bfd55112b5a3c661b"
+    },
+    {
+      "path": "drizzle/meta/0042_snapshot.json",
+      "bytes": 872247,
+      "sha256": "533e711d976763c84de0ea1d95f1ed60dc6b177a4348abcb44a7f12082efb311"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "bytes": 6542,
+      "sha256": "34e99d08e6a657b145e1d109a3c55cb3329df28894b0252d5ec26cf60cbf869e"
+    }
+  ],
+  "hashBasis": "staged Git blob bytes; native artifacts preserve original bytes separately"
+}

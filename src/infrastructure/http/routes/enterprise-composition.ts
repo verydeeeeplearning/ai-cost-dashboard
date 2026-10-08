@@ -56,6 +56,9 @@ import type { EnterpriseObservationUnitOfWork } from '@/application/enterprise/p
 import { createEnterpriseTcaRoutes } from './enterprise-tca-api'
 import { createEnterpriseTcaLedgerRoutes } from './enterprise-tca-ledgers-api'
 import { createEnterpriseSupportChargeRoutes } from './enterprise-support-charges-api'
+import { createEvidenceRetentionRoutes } from './enterprise-evidence-retention-api'
+import { DrizzleEvidenceRetentionUnitOfWork } from '@/infrastructure/db/evidence-retention-unit-of-work'
+import type { EvidenceRetentionUnitOfWork } from '@/application/enterprise/ports/evidence-retention'
 
 export function enterpriseDependencies() {
   const container = getServerContainer()
@@ -97,6 +100,33 @@ export function enterpriseEvidenceDependencies() {
     evidenceWriterEnabled: process.env.ENTERPRISE_EVIDENCE_WRITES_ENABLED === 'true',
     publicEvidence: new BundledEnterprisePublicEvidenceReader(),
     recordEvidenceAudit: recordAuditEvent,
+  }
+}
+function evidenceRetentionDependencies() {
+  const common = enterpriseDependencies(),
+    database = getDatabase(getServerContainer().config)
+  const unavailable = async (): Promise<never> => {
+    throw new PlatformError('PLATFORM_NOT_CONFIGURED')
+  }
+  const unitOfWork: EvidenceRetentionUnitOfWork = database.ok
+    ? new DrizzleEvidenceRetentionUnitOfWork(database.db)
+    : { run: unavailable, readSnapshot: unavailable }
+  return {
+    ...common,
+    unitOfWork,
+    retentionWriterEnabled: process.env.ENTERPRISE_EVIDENCE_RETENTION_WRITES_ENABLED === 'true',
+    idempotency: database.ok
+      ? { store: new DrizzleIdempotencyStore(database.db), unitOfWork, hasher: common.hasher }
+      : undefined,
+  }
+}
+let retentionRoutes: ReturnType<typeof createEvidenceRetentionRoutes> | null = null
+export function enterpriseEvidenceRetentionRoute(
+  id: keyof ReturnType<typeof createEvidenceRetentionRoutes>,
+): RouteHandler {
+  return (request, context) => {
+    retentionRoutes ??= createEvidenceRetentionRoutes(evidenceRetentionDependencies())
+    return retentionRoutes[id](request, context)
   }
 }
 export function enterpriseObservationDependencies() {

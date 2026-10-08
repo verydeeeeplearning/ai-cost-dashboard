@@ -17,3 +17,8 @@
 ## 소유권과 검증
 
 통합 담당만 공통 port/UoW/schema/numbered SQL/journal/backup/manifest/감사/API 등록을 수정합니다. source-next의0039·0040 자동 계획 bridge 뒤에 migration 번호를 확정합니다. worker는 독립 fixture/수용 반례를 추가할 수 있으며 공통 DTO를 복제하지 않습니다. parser/mapping 정정 후 과거 문서 불변, 자기일치 변환 hash 위조, 현재 권리 회수, 만료 전 거부·정확 만료·hold·공유 blob·조직/mode 격리·rollback·재전송·원문 부재와 백업 strict 복원을 검증합니다. 실제 고객 파싱·보존 운영은 보류이고 로컬 합성 제품 경로는 완료 대상입니다.
+
+
+## 2026-10-08 보존 단계의 실제 구현
+
+원문 보존의 로컬 합성 서버/API/정식0042/strict backup 단계는 [evidence-retention-consumer](evidence-retention-consumer/README.md)와 [정확API](evidence-retention-consumer/api-contract.md)를 따른다. 위의 parser/mapping 고정 변환 사슬은 여전히 구현 예정이다. 보존 단계의 native PostgreSQL 두 세션·브라우저 UI와 고객/운영은 별도 미실행이며 이 문서 전체를 완료로 올리지 않는다.

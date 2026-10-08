@@ -389,3 +389,8 @@ e810a4ae→ddbd48dd source/native53 Gitbytes 일치. 중앙 registry와 기존 w
 ### 2026-10-08 공개 tail 한도 API 전달
 
 실제 Next 공개 GET export/중앙 구성에4개 TTFT·ITL value/unit query를 전달했다. 부분·중복query400, 기존 한도 없는 응답 보존, actual154→64/90의 동일 원문행·hash·조건·권리·syntheticfalse 대사. 단위 없는64p99는undetermined/null이며 공동 통과율·고객 품질을 추정하지 않는다. 최초 RED1FAIL3SKIP→실제entry4+app3+공개기존3=10PASS, type/2TS scopedlintwarning0/format/arch1630·8372 exit0. public-tail-latency-api/README.md와 원래native manifest 참조. 예전3flow 증거는 보존하고 최신4flow findings를 별도 저장했다. 저장TC/보고/UI와 fullG04·latestwhole은후속, 공식96/0/84 유지다.
+
+
+### 2026-10-08 로컬 합성 원문 보존·hold·만료 서버 소비
+
+0042 불변 정책/CAS head/만료event와 nullable blob tombstone, 전체 공유capture policy manifest, same-row generation 경합 guard를 연결했다. demo라도 비합성 근거가 있으면 SQL거부, 공개catalog·customer 쓰기는 제외한다. 등록event 없는null·삭제·부활을 금지하고 재수집은새blob이다. 같은tx 관리자/업무/감사/멱등, 실제Next3handler와중앙등록, 원문부재 strictreader/backup연결. owning3files13PASS+기존6files38PASS=9files51PASS, 실제disk PGlite TC의원장/Result3/binding JSON/hash/fingerprint불변·암호화복원PASS. 정책/eventhash를다시계산한unknownfield손상복원거부, currentrights회수·hold·CAS·감사실패rollback검증. type/20TSlint0/format/arch1640·8440/dbcheck152/artifactsPASS. evidence-retention-consumer README/API/native/source manifest 참조. 최초경로/생성SQL순서/기존오류기대값실패로그는원본보존하며제품완료근거로환산하지않는다. nativePG두connection·브라우저UI·실고객/운영·parser/mapping·전체55/180/latestwhole은후속이다. 공식96/0/84유지.

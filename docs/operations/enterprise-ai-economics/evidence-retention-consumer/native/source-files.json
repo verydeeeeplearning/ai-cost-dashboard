@@ -1,0 +1,22 @@
+[
+  "src/app/api/organizations/[organizationId]/enterprise/evidence/captures/[captureRevisionId]/expiry/route.ts",
+  "src/app/api/organizations/[organizationId]/enterprise/evidence/captures/[captureRevisionId]/retention/route.ts",
+  "src/application/enterprise/ports/evidence-retention.ts",
+  "src/application/enterprise/use-cases/evidence-retention.ts",
+  "src/domain/enterprise/evidence-retention.ts",
+  "src/domain/platform/audit/audit-action.ts",
+  "src/infrastructure/db/backup.ts",
+  "src/infrastructure/db/evidence-retention-unit-of-work.ts",
+  "src/infrastructure/db/repositories/enterprise-evidence-repository.ts",
+  "src/infrastructure/db/repositories/evidence-retention-repository.ts",
+  "src/infrastructure/db/schema/enterprise-evidence-retention.ts",
+  "src/infrastructure/db/schema/enterprise-evidence.ts",
+  "src/infrastructure/db/schema/index.ts",
+  "src/infrastructure/http/routes/enterprise-composition.ts",
+  "src/infrastructure/http/routes/enterprise-evidence-retention-api.ts",
+  "src/infrastructure/persistence/evidence-retention-schema.ts",
+  "src/presentation/copy.ts",
+  "test/integration/db/enterprise/evidence-retention.test.ts",
+  "test/integration/enterprise/tca-evidence-retention-fixed-record.test.ts",
+  "test/integration/http/enterprise-evidence-retention-entry.test.ts"
+]

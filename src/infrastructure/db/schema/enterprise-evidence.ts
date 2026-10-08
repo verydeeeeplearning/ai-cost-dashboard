@@ -224,17 +224,20 @@ export const enterpriseEvidenceRawBlobs = pgTable(
     id: uuid('id').primaryKey(),
     rawBytesHash: text('raw_bytes_hash').notNull(),
     byteLength: integer('byte_length').notNull(),
-    rawBytes: bytes('raw_bytes').notNull(),
+    rawBytes: bytes('raw_bytes'),
+    retentionGeneration: integer('retention_generation').notNull().default(0),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   },
   (t) => [
     ...scopeForeignKeys('blob', t),
     uniqueIndex('ux_evidence_blob_scope').on(t.scopeKey, t.id),
-    uniqueIndex('ux_evidence_blob_hash').on(t.scopeKey, t.rawBytesHash),
+    uniqueIndex('ux_evidence_blob_hash')
+      .on(t.scopeKey, t.rawBytesHash)
+      .where(sql`${t.rawBytes} is not null`),
     scopeCheck('ck_evidence_blob_scope', t),
     check(
       'ck_evidence_blob_bytes',
-      sql`${t.byteLength} between 0 and 5242880 and octet_length(${t.rawBytes})=${t.byteLength} and encode(sha256(${t.rawBytes}),'hex')=${t.rawBytesHash}`,
+      sql`${t.retentionGeneration}>=0 and ${t.byteLength} between 0 and 5242880 and (${t.rawBytes} is null or (octet_length(${t.rawBytes})=${t.byteLength} and encode(sha256(${t.rawBytes}),'hex')=${t.rawBytesHash}))`,
     ),
   ],
 )

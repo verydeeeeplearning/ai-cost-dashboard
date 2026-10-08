@@ -37,6 +37,7 @@ import {
 } from '@/infrastructure/persistence/enterprise-evidence-schema'
 import type { PlatformDatabase } from './platform-database'
 import { DbEvidenceStore } from './db-evidence-store'
+import { readEvidenceRawExpiry } from './evidence-retention-repository'
 type Row = Record<string, unknown>
 type Parser<T> = { safeParse(input: unknown): { success: true; data: T } | { success: false } }
 const same = (a: unknown, b: unknown) => String(a).toLowerCase() === String(b).toLowerCase()
@@ -551,13 +552,13 @@ export class DrizzleEnterpriseEvidenceRepository implements EnterpriseEvidenceRe
         assertEnterpriseSourceCapture(rights, value.capture, value.createdAt, observed)
         const scope = this.scope(value.context)
         const inserted = await this.database.execute(
-          sql`insert into enterprise_evidence_raw_blobs(scope_key,organization_id,data_mode,id,raw_bytes_hash,byte_length,raw_bytes,created_at) values(${scope.key},${scope.organizationId},${scope.dataMode},${value.id},${observed.hash},${observed.byteLength},${Buffer.from(rawBytes)},${new Date(value.createdAt)}) on conflict(scope_key,raw_bytes_hash) do nothing returning id`,
+          sql`insert into enterprise_evidence_raw_blobs(scope_key,organization_id,data_mode,id,raw_bytes_hash,byte_length,raw_bytes,created_at) values(${scope.key},${scope.organizationId},${scope.dataMode},${value.id},${observed.hash},${observed.byteLength},${Buffer.from(rawBytes)},${new Date(value.createdAt)}) on conflict(scope_key,raw_bytes_hash) where raw_bytes is not null do nothing returning id`,
         )
         const existing =
           inserted.rows[0] ??
           (
             await this.database.execute(
-              sql`select id from enterprise_evidence_raw_blobs where scope_key=${scope.key} and raw_bytes_hash=${observed.hash}`,
+              sql`select id from enterprise_evidence_raw_blobs where scope_key=${scope.key} and raw_bytes_hash=${observed.hash} and raw_bytes is not null`,
             )
           ).rows[0]
         if (existing === undefined) throw new PlatformError('INTEGRITY_VIOLATION')
@@ -644,9 +645,10 @@ export class DrizzleEnterpriseEvidenceRepository implements EnterpriseEvidenceRe
     if (value.capture.mode === 'stored') {
       const body = await this.captureBody(row, value)
       if (
-        body === null ||
-        hash(body) !== value.capture.rawBytesHash ||
-        body.byteLength !== value.capture.byteLength
+        (body === null && value.storage.kind !== 'native') ||
+        (body !== null &&
+          (hash(body) !== value.capture.rawBytesHash ||
+            body.byteLength !== value.capture.byteLength))
       )
         throw new PlatformError('INTEGRITY_VIOLATION')
     } else if (
@@ -698,7 +700,18 @@ export class DrizzleEnterpriseEvidenceRepository implements EnterpriseEvidenceRe
         sql`select raw_bytes,raw_bytes_hash,byte_length from enterprise_evidence_raw_blobs where scope_key=${enterpriseEvidenceScopeKey(value.context)} and id=${row.blob_id}`,
       ),
       body = found.rows[0]
-    if (body === undefined) return null
+    if (body === undefined) throw new PlatformError('INTEGRITY_VIOLATION')
+    if (body.raw_bytes === null) {
+      if (value.context.scope !== 'organization') throw new PlatformError('INTEGRITY_VIOLATION')
+      const event = await readEvidenceRawExpiry(this.database, value.context, String(row.blob_id))
+      if (
+        event === null ||
+        event.rawBytesHash !== value.capture.rawBytesHash ||
+        event.byteLength !== value.capture.byteLength
+      )
+        throw new PlatformError('INTEGRITY_VIOLATION')
+      return null
+    }
     const bytes = new Uint8Array(body.raw_bytes as Uint8Array)
     if (body.raw_bytes_hash !== hash(bytes) || body.byte_length !== bytes.byteLength)
       throw new PlatformError('INTEGRITY_VIOLATION')
