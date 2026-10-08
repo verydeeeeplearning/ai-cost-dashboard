@@ -1,0 +1,323 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config",
+      "test/support/enterprise-evidence-acceptance-playwright.config.ts"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance\\test\\support\\enterprise-evidence-acceptance-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/e2e/enterprise-evidence-acceptance",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/.data/evidence-acceptance-v1-v2/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance/test/e2e/enterprise-evidence-acceptance",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance\\.data\\evidence-acceptance-v1-v2\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "v1.spec.ts",
+      "file": "v1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "V1: 민감 금액 양성 대조와 제한 CSV·PDF·화면 및 비인증 공유의 비노출",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 28412,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:31:43.106Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aa9f07b15c9146d82775-082ae7ad31be95c462ec",
+          "file": "v1.spec.ts",
+          "line": 136,
+          "column": 5
+        },
+        {
+          "title": "V1: 성공 뒤 권리 회수는 저장 파일·고정 hash를 보존하고 GET·download·replay·화면 캐시를 차단한다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20082,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:32:11.846Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aa9f07b15c9146d82775-5a21b078ed48b4b02fec",
+          "file": "v1.spec.ts",
+          "line": 215,
+          "column": 5
+        },
+        {
+          "title": "V1: 역할 네 종류와 원천 이용권의 교집합을 실제 HTTP에서 확인한다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 34331,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:32:31.951Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aa9f07b15c9146d82775-ae6da3ed5b34313bb6ea",
+          "file": "v1.spec.ts",
+          "line": 251,
+          "column": 5
+        },
+        {
+          "title": "V1: 동일 명령 replay·본문 충돌·fingerprint와 조직/mode 은폐는 저장 수를 보존한다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10073,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:33:06.294Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aa9f07b15c9146d82775-347b566a7078685eead6",
+          "file": "v1.spec.ts",
+          "line": 279,
+          "column": 5
+        },
+        {
+          "title": "V1: 서버 결과 정의의 역할 제한과 별도 브라우저 시연 측정 계획을 구분한다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "timedOut",
+                  "duration": 90634,
+                  "error": {
+                    "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m",
+                    "stack": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "message": "\u001b[31mTest timeout of 90000ms exceeded.\u001b[39m"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance\\test\\e2e\\enterprise-evidence-acceptance\\v1.spec.ts",
+                        "column": 72,
+                        "line": 396
+                      },
+                      "message": "Error: locator.click: Test timeout of 90000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: '시연 측정 계획 저장', exact: true })\u001b[22m\n\u001b[2m    - locator resolved to <button disabled type=\"button\" title=\"서버 기능이 연결되지 않았습니다.\" class=\"screens-module__Rtglhq__button\">시연 측정 계획 저장</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    154 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m        - element is not enabled\u001b[22m\n\u001b[2m      - retrying click action\u001b[22m\n\u001b[2m        - waiting 500ms\u001b[22m\n\n\n  394 |   await page.getByLabel('첫 확인일', { exact: true }).fill('2026-11-15')\n  395 |   await page.getByLabel('자료 담당 역할', { exact: true }).fill('합성 자료 담당자 V1')\n> 396 |   await page.getByRole('button', { name: '시연 측정 계획 저장', exact: true }).click()\n      |                                                                        ^\n  397 |   await expect(page.getByText('저장된 시연 계획:', { exact: false })).toContainText(\n  398 |     '합성 자료 담당자 V1',\n  399 |   )\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance\\test\\e2e\\enterprise-evidence-acceptance\\v1.spec.ts:396:72"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:33:16.377Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance\\.data\\evidence-acceptance-v1-v2\\browser\\v1-V1-서버-결과-정의의-역할-제한과-별도-브라우저-시연-측정-계획을-구분한다\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance\\.data\\evidence-acceptance-v1-v2\\browser\\v1-V1-서버-결과-정의의-역할-제한과-별도-브라우저-시연-측정-계획을-구분한다\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-evidence-acceptance\\.data\\evidence-acceptance-v1-v2\\browser\\v1-V1-서버-결과-정의의-역할-제한과-별도-브라우저-시연-측정-계획을-구분한다\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "aa9f07b15c9146d82775-c4d89806285828c0f628",
+          "file": "v1.spec.ts",
+          "line": 332,
+          "column": 5
+        },
+        {
+          "title": "V1: 과대 수입 요청은 확정 전에 거부하고 화면의 이전 요청은 이동 뒤 적용하지 않는다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2556,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T02:34:48.942Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "aa9f07b15c9146d82775-fa75e51930245f74fd79",
+          "file": "v1.spec.ts",
+          "line": 418,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T02:31:42.459Z",
+    "duration": 189483.296,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

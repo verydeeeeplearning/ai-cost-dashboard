@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "baselineCommit": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+  "sqlRepairAncestor": "50daa1a871733cba2311af31a24851c1ac048bda",
+  "status": "hashes are actual file bytes; manifest excludes itself",
+  "recordedUtc": "2026-10-08T02:55:50.808Z",
+  "runtime": {
+    "node": "22.20.0",
+    "pnpm": "10.29.2",
+    "vitest": "5.0.2",
+    "pglite": "0.5.8",
+    "postgres": "16.14",
+    "playwright": "1.63.0"
+  },
+  "nativeOutputRightsResult": "FAIL; PID143/144; receipt/artifact/audit1→2,completed1→1",
+  "criterionCounts": {
+    "PASS": 0,
+    "PARTIAL": 33,
+    "FAIL": 1,
+    "UNRUN": 4
+  },
+  "format": {
+    "status": "PASS",
+    "scope": "6 new TypeScript +7 new reports; captured files not reformatted"
+  },
+  "cleanup": {
+    "ownHttpPort3181": "graceful shutdown confirmed session9382 exit0",
+    "ownNativeContainer": "2390c82a573edec4b08336a437c4784833d2d60a1460b1ce1d7d29b9e47c4937 stopped exit0",
+    "otherProcessesChanged": false
+  },
+  "records": [
+    {
+      "path": "AGENTS.md",
+      "kind": "existing_criterion_or_boundary",
+      "bytes": 12297,
+      "sha256": "a1f9e73bc7806cdfe2428927e51eaa59684cc31f37140d27a956f38607cbb391"
+    },
+    {
+      "path": "docs/design/enterprise-ai-economics/acceptance.csv",
+      "kind": "existing_criterion_or_boundary",
+      "bytes": 28037,
+      "sha256": "21b3febe9d0b830f043bfa31782fd821b12ab6d6cab6f7ccd5c88986c7a9d3da"
+    },
+    {
+      "path": "docs/design/tca-clustermax/evidence/benchmark-sample-observed.json",
+      "kind": "actual_existing_public_fixed",
+      "bytes": 518660,
+      "sha256": "9345db1698d444e30ec9a422d6a62394ed47b906066c295933acb66a150d9eef"
+    },
+    {
+      "path": "docs/design/tca-clustermax/evidence/public-probes.json",
+      "kind": "actual_existing_public_fixed",
+      "bytes": 65223,
+      "sha256": "f20564f0328f4c15c7848f125a945dcf6c33383b4762938d01c57d2b35db685c"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/.gitattributes",
+      "kind": "new_worker_report",
+      "bytes": 120,
+      "sha256": "c7af86778281b9d56ad8c1a3a7b7d06a0d22026d2a6832b44b4eb73567543378"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/acceptance-findings.json",
+      "kind": "new_worker_report",
+      "bytes": 41131,
+      "sha256": "d2ac1f5f7686af2b995fd2eecaaf316e830760df819d211df013e9e7723897f6"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence-pg-findings.json",
+      "kind": "new_worker_report",
+      "bytes": 3005,
+      "sha256": "d3be4e2054f7ade451642bc4552c316f0cb03b75a6b3460a4f818da89f438ef0"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence-pg-findings.md",
+      "kind": "new_worker_report",
+      "bytes": 4624,
+      "sha256": "6a84885c0990b96430eb48024033a0da6b37cc1ca12fcb0bc278cc315dc782f9"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence-v1-findings.json",
+      "kind": "new_worker_report",
+      "bytes": 21295,
+      "sha256": "39315abf588aea958c849a4816aa67d44f5e43ac3a7284c13f015174a2630fc2"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence-v2-findings.json",
+      "kind": "new_worker_report",
+      "bytes": 17767,
+      "sha256": "ae4c32f644d6221dd193d8594f932d3a8f8fa04d7381f7cd72e84a6d095e168d"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence-v2-findings.md",
+      "kind": "new_worker_report",
+      "bytes": 12334,
+      "sha256": "522965d76c6319b50fd7dda31fbc1d312209e32ac5f5926e9f705b64328c6478"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser-full-results.json.raw",
+      "kind": "captured_artifact",
+      "bytes": 12798,
+      "sha256": "7b75afe5b296ca8469d660e47a419fa1eb4ac7c4788c9b3386ea3d08288d8c60"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser-plan-final-results.json.raw",
+      "kind": "captured_artifact",
+      "bytes": 3562,
+      "sha256": "b3f8912fea78f32b34a12f7905ef230fa436337006205a4a6b27cdf3bdc5738a"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser/01-restricted-output.json",
+      "kind": "captured_artifact",
+      "bytes": 200857,
+      "sha256": "4e1123ba8df2a3c894c115da5b4c41089a228a04e4700ac38b45c4238106f5b7"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser/01-restricted-output.png",
+      "kind": "captured_artifact",
+      "bytes": 179898,
+      "sha256": "998dae981ed689a2a479f532cfd928f639a7a847f8457d73bf621318d4f1eea7"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser/02-rights-revoked.json",
+      "kind": "captured_artifact",
+      "bytes": 215040,
+      "sha256": "e2c292b4f368dde4f8b6f5418ad55860cf2281e776aca7df1e9a6fa845870bb2"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser/02-rights-revoked.png",
+      "kind": "captured_artifact",
+      "bytes": 50058,
+      "sha256": "ad3c6977a0b6095931c28f8773c15db8fc2beb36e8c91ba3103e47ad2ca6ddb7"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser/03-role-rights-matrix.json",
+      "kind": "captured_artifact",
+      "bytes": 1490,
+      "sha256": "2d86ead6bb09c7c118156446d980688b680158f032197014ccb9e75b8e5fe02f"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser/04-isolation-idempotency.json",
+      "kind": "captured_artifact",
+      "bytes": 5173,
+      "sha256": "1ca39eb38a4770d7ba9f1594e28dae0540ac84807059295c9d9edd29e8b565d0"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser/05-editor-plan.json",
+      "kind": "captured_artifact",
+      "bytes": 255007,
+      "sha256": "a60be737cf23d752d84c794a19d4c6cbfd5acc0bb514e88f2657be369d360de2"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser/05-editor-plan.png",
+      "kind": "captured_artifact",
+      "bytes": 148887,
+      "sha256": "79c5154f375941eec692861ee761581cf91d03b0843e8122aac9fb1488f47bf3"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser/06-size-navigation.json",
+      "kind": "captured_artifact",
+      "bytes": 247728,
+      "sha256": "6b595104899883d60e0d6f50050c9ba178e0326a9076720453ed70aa0909c7f3"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser/06-size-navigation.png",
+      "kind": "captured_artifact",
+      "bytes": 36358,
+      "sha256": "d265e4431cc81154d0b13a0234b8dddfea326c6a862bf1a16dc3e88ac48fd558"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser/full-positive-pdf-text.txt",
+      "kind": "captured_artifact",
+      "bytes": 12508,
+      "sha256": "89093f9d14a8e7445d754d5af4bbcddd44256422c1541104415a9f392d1bde92"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser/full-positive.pdf",
+      "kind": "captured_artifact",
+      "bytes": 90338,
+      "sha256": "af2e7cf7d2a21cb964a9d38227b82b7838ca72bbee6a1074933cb9c3ca7c2aad"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser/restricted-pdf-text.txt",
+      "kind": "captured_artifact",
+      "bytes": 4273,
+      "sha256": "2e910bb43032be6fa22dfc2b2f87a33e2e73d3aa6a497e47cb1d063c42807a7a"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser/restricted.csv",
+      "kind": "captured_artifact",
+      "bytes": 1347,
+      "sha256": "4700425d73e1530beda2630755d602e0053ee3e8eb8898f52ad1f5a35de4f729"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/browser/restricted.pdf",
+      "kind": "captured_artifact",
+      "bytes": 70404,
+      "sha256": "6d5030210540895a81c9dca58672a99f75251e31673e7134a9935f687d291ad2"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/logs/architecture.log",
+      "kind": "captured_artifact",
+      "bytes": 249,
+      "sha256": "48fddf3abe6944326fcc06f798a923b11331db15c20229053a8459f247cc3ff8"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/logs/browser-full-run.log",
+      "kind": "captured_artifact",
+      "bytes": 5433,
+      "sha256": "5299c0326df4ee2b69f6c81d6eaeb38b200e84314e7b9229b29cc183ed46a18e"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/logs/browser-plan-final.log",
+      "kind": "captured_artifact",
+      "bytes": 409,
+      "sha256": "2a0ad54445e6c5874a84c6af3c1e2a5f4960b6e02cc30b4b2151ec18899a46f7"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/logs/native-pg.log",
+      "kind": "captured_artifact",
+      "bytes": 1778,
+      "sha256": "565e572369e40af44373fb6d5726026f9ce1414b35a17af6061e134f7728f682"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/logs/related-regressions.log",
+      "kind": "captured_artifact",
+      "bytes": 237,
+      "sha256": "eca5280deffc8a04a91973513ab9258a344e759f1ecee58c2d245d4822894a22"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/logs/scoped-eslint-result.json",
+      "kind": "captured_artifact",
+      "bytes": 562,
+      "sha256": "15f115c944e9290ec2263532bcaadc118e5603de210db43f78bd5f654763af8d"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/logs/sql-repair-cross-regression.log",
+      "kind": "captured_artifact",
+      "bytes": 3937,
+      "sha256": "5f032f0182fd0ec0683941dd7b431423242df5553e435b949421391a317084bd"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/logs/typecheck.log",
+      "kind": "captured_artifact",
+      "bytes": 135,
+      "sha256": "405e068826827666aa0483128ab865611e428edfe3752b4cc07a91b42e2cf790"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/logs/v2-owning.log",
+      "kind": "captured_artifact",
+      "bytes": 6509,
+      "sha256": "d6afd103cfe17d3a723fc72109361ca9ec803de4a21a5c31b9337e344097b1c2"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/evidence/server-journal.json.raw",
+      "kind": "captured_artifact",
+      "bytes": 167160,
+      "sha256": "2ca6a068f88626eb062dfab31bba7ca82f535d703727600f9b99f2b38966dacb"
+    },
+    {
+      "path": "docs/operations/enterprise-ai-economics/evidence-acceptance-v1-v2/README.md",
+      "kind": "new_worker_report",
+      "bytes": 14249,
+      "sha256": "353087af4326c4b7cb6df4978786a7577b4b2a4398637cc163746f172f1c71e8"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/05-current-delivery-scope.md",
+      "kind": "existing_criterion_or_boundary",
+      "bytes": 6296,
+      "sha256": "591a6b88c845764007d57d45198dcbdf1012466d36cdcfc33917f3023026657b"
+    },
+    {
+      "path": "docs/plans/enterprise-ai-economics/acceptance-task-map.csv",
+      "kind": "existing_criterion_or_boundary",
+      "bytes": 226191,
+      "sha256": "49fde30805e2d882ff67fd3e9a1c525af84b2bb70602f1cf21d9994eb468e32d"
+    },
+    {
+      "path": "docs/plans/tca-clustermax/acceptance-implementation.csv",
+      "kind": "existing_criterion_or_boundary",
+      "bytes": 43925,
+      "sha256": "34c502f5692c2d3e33cdd0e579a469c6de59652fba2163ce8100eb3fc523949e"
+    },
+    {
+      "path": "src/app/enterprise/demo-workspace-state.tsx",
+      "kind": "existing_criterion_or_boundary",
+      "bytes": 3061,
+      "sha256": "8ff2d7ba69c801acfd3bcf0053a93cf859a003ef7e4ff2593f703cca6694be0f"
+    },
+    {
+      "path": "src/application/enterprise/use-cases/enterprise-review-exports.ts",
+      "kind": "existing_criterion_or_boundary",
+      "bytes": 10872,
+      "sha256": "4d6d84c3c81dc136aeac2f4dedc5c30b963ecfcad213468a648ab69d141bcbb8"
+    },
+    {
+      "path": "src/infrastructure/db/enterprise-review-export-unit-of-work.ts",
+      "kind": "existing_criterion_or_boundary",
+      "bytes": 3185,
+      "sha256": "7f29b129a0b9e9c3d6a3f7f9cc9199a10ae816d5728e4bebdc451271f078f6ad"
+    },
+    {
+      "path": "src/infrastructure/reference-data/gpu-prices/2026-10.json",
+      "kind": "actual_existing_public_fixed",
+      "bytes": 56129,
+      "sha256": "24d26cb0bfd7282708d41b7d1b846a34baa3f3212c69212697065a991385c6e2"
+    },
+    {
+      "path": "src/infrastructure/reference-data/releases/2026-06-workbook.json",
+      "kind": "actual_existing_public_fixed",
+      "bytes": 54330,
+      "sha256": "68caabe8809562c11b4dcec7852f9c78508e99414d837744fe2c45f04cb86754"
+    },
+    {
+      "path": "test/e2e/enterprise-evidence-acceptance/v1.spec.ts",
+      "kind": "new_worker_test_or_support",
+      "bytes": 19733,
+      "sha256": "56ee35a36f6315489e74dd17537436741439cdc77db7e28c024182f13bba0f9f"
+    },
+    {
+      "path": "test/integration/db/enterprise/evidence-acceptance-pg-rights.test.ts",
+      "kind": "new_worker_test_or_support",
+      "bytes": 10499,
+      "sha256": "6df485f58c738891ed7df3fad802e73a7104bde8ea403885eb989a1476d64925"
+    },
+    {
+      "path": "test/integration/db/enterprise/evidence-acceptance-v2.test.ts",
+      "kind": "new_worker_test_or_support",
+      "bytes": 27568,
+      "sha256": "409cf690822491ec506698346644d3028937b5bbf6d4b3acb93f8e2f464897f8"
+    },
+    {
+      "path": "test/integration/enterprise/lineage-fixed-records.test.ts",
+      "kind": "existing_criterion_or_boundary",
+      "bytes": 14497,
+      "sha256": "11b3a09d1da9fe6bc6aadff464b45c0425849d1d049b6b67e40fbee5dc0c50c0"
+    },
+    {
+      "path": "test/support/enterprise-evidence-acceptance-pg.ts",
+      "kind": "new_worker_test_or_support",
+      "bytes": 11210,
+      "sha256": "5e1d546827e815abee930177f85f5bd56c8df6a749430dad9518f0b414209cec"
+    },
+    {
+      "path": "test/support/enterprise-evidence-acceptance-playwright.config.ts",
+      "kind": "new_worker_test_or_support",
+      "bytes": 743,
+      "sha256": "8812abd0c525abcc4c810c0690b2475b8c7670d9897dfb873e4c4ad60e4aebcd"
+    },
+    {
+      "path": "test/support/enterprise-evidence-acceptance-v2.ts",
+      "kind": "new_worker_test_or_support",
+      "bytes": 2794,
+      "sha256": "241bc40b40f750dfd085f0089348668d36f5bad3fc00d5bfdbe304fa08003cd1"
+    },
+    {
+      "path": "test/support/enterprise-lineage-fixed-records.ts",
+      "kind": "existing_criterion_or_boundary",
+      "bytes": 11099,
+      "sha256": "210acb56470d49ec404d00a9a3bee1785b325e5a957e00a24e6b214108137bd4"
+    }
+  ]
+}

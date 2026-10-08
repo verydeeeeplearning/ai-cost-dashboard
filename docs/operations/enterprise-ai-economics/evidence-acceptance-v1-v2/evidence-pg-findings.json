@@ -1,0 +1,83 @@
+{
+  "data": "synthetic demo customer stand-ins; no real customer records",
+  "database": "actual native PostgreSQL; localhost:5549/acdb_integration",
+  "connectionA": {
+    "pid": 143,
+    "version": "PostgreSQL 16.14 (Debian 16.14-1.pgdg13+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit",
+    "database": "acdb_integration",
+    "server_version": "16.14 (Debian 16.14-1.pgdg13+1)"
+  },
+  "connectionB": {
+    "pid": 144,
+    "database": "acdb_integration"
+  },
+  "transport": "production Route Handler called with Request; no TCP HTTP server",
+  "criterionOverallPass": false,
+  "baseline": {
+    "status": 201,
+    "counts": {
+      "receipts": 1,
+      "artifacts": 1,
+      "audits": 1,
+      "completed": 1
+    },
+    "receiptId": "861c1d73-6a0f-4e96-87ea-1c463bc6465f",
+    "contentHash": "f5d89de9e5e81cbcb23cb4c295d81821123aaa6919a39cd8232aa54787b4eb2b",
+    "replay": "same key same receipt; changed projection same key 409"
+  },
+  "prepareThenRevoke": {
+    "result": "PASS for this narrow case",
+    "commitError": "FORBIDDEN",
+    "replayStatus": 403,
+    "downloadStatus": 403,
+    "counts": {
+      "receipts": 1,
+      "artifacts": 1,
+      "audits": 1,
+      "completed": 1
+    },
+    "fixedRunAndStorageUnchanged": true
+  },
+  "actualRendererThenRevoke": {
+    "result": "PASS for this narrow case",
+    "renderer": "actual local ChromiumEnterpriseReviewPdfRenderer",
+    "pdfBytes": 90266,
+    "routeStatus": 403,
+    "counts": {
+      "receipts": 1,
+      "artifacts": 1,
+      "audits": 1,
+      "completed": 1
+    },
+    "noPartialStorage": true
+  },
+  "liveWriteSnapshotRace": {
+    "result": "FAIL acceptance expectation: A stored full output after B revocation committed",
+    "timing": "A native production writeSnapshot repeatable-read established; B saves rights revision and commits; A production commit executes in existing tx",
+    "expected": "FORBIDDEN with no new receipt/artifact/export audit",
+    "actual": "full receipt/artifact/export audit committed from earlier repeatable-read rights snapshot",
+    "receiptId": "a774d127-b45b-43c2-9d2d-10b1cf67fa2c",
+    "counts": {
+      "receipts": 2,
+      "artifacts": 2,
+      "audits": 2,
+      "completed": 1
+    },
+    "subsequentFreshRead": "FORBIDDEN",
+    "historicalFixedRunUnchanged": true,
+    "routeIdempotency": "UNRUN for live race; direct use-case commit has no route completed idempotency write",
+    "limitation": "test injects barrier before commit inside supported write ports; no production routes, migrations or locks changed"
+  },
+  "unrun": [
+    "real customer data/effect",
+    "external sharing",
+    "expiry and source correction matrix",
+    "TCP HTTP on PostgreSQL",
+    "full criterion acceptance matrices",
+    "live race inside actual HTTP route idempotency reservation"
+  ],
+  "acceptanceAssertionFailure": {
+    "name": "AssertionError",
+    "message": "expected { receipts: 2, artifacts: 2, …(2) } to deeply equal { receipts: 1, artifacts: 1, …(2) }"
+  }
+}

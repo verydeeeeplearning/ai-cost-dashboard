@@ -1,0 +1,38 @@
+test/support/enterprise-evidence-acceptance-v2.ts 74ms (unchanged)
+test/integration/db/enterprise/evidence-acceptance-v2.test.ts 122ms
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 고정 공개자료의 참고 경계 > P01 같은 H100의 실제 공급자·지역·상품 조건을 독립 식별한다 44ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 고정 공개자료의 참고 경계 > A03/P02/P03 실제154행을 64선택90제외하고 고객 품질·재고·미측정 성공률을 승격하지 않는다 170ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 고정 공개자료의 참고 경계 > P04/P05/EE-MODEL-08 실제 공개 요금을 수동 참고로만 반환하고 고객 품질·공급 가용성 채택을 거부한다 6ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 고정 공개자료의 참고 경계 > EE-DATA-03 null 원문·측정·발행 시각과 조회/효력일 및 parser를 분리한다 68ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 고정 공개자료의 참고 경계 > A10 고정자료 없는 새 후보는 과거 공개 ID와 내용/hash를 바꾸지 않는다 8ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 PGlite adapter와 합성 근거 > EE-DATA-03 원문 JSON와 재직렬화 hash를 구분하여 실제 바이트를 보존한다 10067ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 PGlite adapter와 합성 근거 > EE-DATA-01 customer 공간 public_statistics의 출처·확보·합성 축을 독립 저장한다 3473ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 PGlite adapter와 합성 근거 > EE-DATA-01 customer 공간 labor_record의 출처·확보·합성 축을 독립 저장한다 3539ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 PGlite adapter와 합성 근거 > EE-DATA-01 customer 공간 user_assumption의 출처·확보·합성 축을 독립 저장한다 3769ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 PGlite adapter와 합성 근거 > EE-DATA-01 customer 공간 synthetic_fixture의 출처·확보·합성 축을 독립 저장한다 4233ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 PGlite adapter와 합성 근거 > EE-DATA-03 직접 고정 source/capture/rights/applicability 사슬이 평가와 CSV에 유지된다 6379ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 PGlite adapter와 합성 근거 > A05/EE-DATA-08 같은 고정 비용행의 unknown를 실제 평가에서 구분한다 3921ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 PGlite adapter와 합성 근거 > A05/EE-DATA-08 같은 고정 비용행의 zero를 실제 평가에서 구분한다 4042ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 PGlite adapter와 합성 근거 > A05/EE-DATA-08 같은 고정 비용행의 not_applicable를 실제 평가에서 구분한다 4530ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 PGlite adapter와 합성 근거 > EE-DATA-04 미확인 권리 수입은 전체 rollback하고 source 정정의 기대 generation 충돌을 보존한다 4635ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 PGlite adapter와 합성 근거 > A10/P06/EE-DATA-12 access_restricted 뒤 과거 평가 ID/내용/hash를 보존하고 신규 채택을 막는다 4908ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 PGlite adapter와 합성 근거 > A10/P06/EE-DATA-12 withdrawn 뒤 과거 평가 ID/내용/hash를 보존하고 신규 채택을 막는다 4157ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 PGlite adapter와 합성 근거 > EE-DATA-12 권리 만료는 원문을 삭제하지 않고 원문 조회와 신규 평가를 제한한다 4404ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 PGlite adapter와 합성 근거 > EE-SYS-10 중단 transaction의 부분 평가 저장은 남지 않고 재시도는 1건만 저장한다 5160ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 PGlite adapter와 합성 근거 > EE-DATA-08 질문별 missing·검토한 제외·근거있는0을 실제 DB 조회에서 구분한다 4478ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 실제 PGlite adapter와 합성 근거 > EE-SYS-12 모의 원천상태 장애 중 실제 고정 평가조회와 무관 업무입력은 유지한다 4509ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 부분 원문과 시연 전환의 합성 계약 > EE-DATA-05 실제 CSV parser는 정상 원량·명시적0·거부행을 분리하고 열 변경을 차단한다 9ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 부분 원문과 시연 전환의 합성 계약 > EE-DATA-11/EE-FLOW-10 PF-Q4 준비 복제는 새 customer ID와 감사 관계만 남긴다 2ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 부분 원문과 시연 전환의 합성 계약 > EE-DATA-11/EE-FLOW-10 B-CASH 준비 복제는 새 customer ID와 감사 관계만 남긴다 1ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 부분 원문과 시연 전환의 합성 계약 > EE-DATA-11/EE-FLOW-10 OPS-MONTH 준비 복제는 새 customer ID와 감사 관계만 남긴다 1ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 부분 원문과 시연 전환의 합성 계약 > EE-DATA-11/EE-FLOW-10 P-PRODUCT 준비 복제는 새 customer ID와 감사 관계만 남긴다 1ms
+ ✓ |db| test/integration/db/enterprise/evidence-acceptance-v2.test.ts > V2 부분 원문과 시연 전환의 합성 계약 > EE-DATA-11 고객 report는 demo 내부 input을 거부하고 derivedFrom 감사 관계와 public input을 구분한다 3ms
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  11:03:23
+   Duration  82.71s (tests 93%, import 4%, transform 3%)
+

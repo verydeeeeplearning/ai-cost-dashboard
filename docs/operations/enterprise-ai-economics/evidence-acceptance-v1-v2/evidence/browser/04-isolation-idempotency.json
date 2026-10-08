@@ -1,0 +1,137 @@
+{
+  "receipt": {
+    "format": "ai-cost-dashboard/enterprise-review-export",
+    "version": 1,
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "demo",
+    "id": "524a0403-742c-465b-b44c-d8443b320b1c",
+    "actorUserId": "00000000-0000-4000-8000-000000000101",
+    "logicalCommandId": "d1dbdd2e-0498-45df-89c8-e7fdd17d7c25",
+    "commandHash": "93d9bae1163a278203d861aac85594c3dc456049b348a4736c8ca55c225ec40b",
+    "fixed": {
+      "kind": "portfolio",
+      "runId": "23f28312-d6dc-43dd-9e0a-9fb7c3bc2538",
+      "revisionId": "f5ae0a3e-cf84-45b5-b106-5b1f73e509c6",
+      "format": "ai-cost-dashboard/portfolio-evaluation",
+      "version": 1,
+      "engineVersion": "enterprise-portfolio-1.0.0",
+      "inputHash": "31e82f4d1f401160131f028ac7d88c26d350f24f2299b22607b97b18c098f6d3",
+      "resultHash": "a0f3df5565c8bffba81340d31a2b915097ac84dbf7a9ccabc4b724a9fb471cf3",
+      "fingerprint": "c2b8b37f44f52b461705d3e27fed933e78265fa3a9722cbd740ed2c72fcf83d6",
+      "fingerprintBasis": "document_fingerprint"
+    },
+    "engineRefs": [
+      {
+        "kind": "portfolio",
+        "runId": "23f28312-d6dc-43dd-9e0a-9fb7c3bc2538",
+        "revisionId": "f5ae0a3e-cf84-45b5-b106-5b1f73e509c6",
+        "format": "ai-cost-dashboard/portfolio-evaluation",
+        "version": 1,
+        "engineVersion": "enterprise-portfolio-1.0.0",
+        "inputHash": "31e82f4d1f401160131f028ac7d88c26d350f24f2299b22607b97b18c098f6d3",
+        "resultHash": "a0f3df5565c8bffba81340d31a2b915097ac84dbf7a9ccabc4b724a9fb471cf3",
+        "fingerprint": "c2b8b37f44f52b461705d3e27fed933e78265fa3a9722cbd740ed2c72fcf83d6",
+        "fingerprintBasis": "document_fingerprint"
+      },
+      {
+        "kind": "decision",
+        "runId": "9abbd92b-02f6-8f10-8439-b6a35faeeb16",
+        "revisionId": "89668ac8-397d-822c-898d-f2789a5dbd04",
+        "format": "ai-cost-dashboard/decision-evaluation",
+        "version": 1,
+        "engineVersion": "enterprise-decision-1.0.0",
+        "inputHash": "d75992c17a621b743e388a561b966d362dff744098a9fef76cb5553a94df55b0",
+        "resultHash": "b21b4a70ef7a7088e87af171db0bdf1692a7bf715f06922b730370c2bab5618d",
+        "fingerprint": "6542fe0fcb5f75b4c3ed19d09301e45b44fe1b6c2e87955621f5b1655dfc2a05",
+        "fingerprintBasis": "document_fingerprint"
+      },
+      {
+        "kind": "decision",
+        "runId": "88b54e73-ac50-8e1f-8a60-9be278436142",
+        "revisionId": "94b19cae-7c2c-8120-896f-2f309461764b",
+        "format": "ai-cost-dashboard/decision-evaluation",
+        "version": 1,
+        "engineVersion": "enterprise-decision-1.0.0",
+        "inputHash": "dafb91421e7ff4cb35a70c7ac1d64aa30854d8432e1cb0620b667ea8113b471c",
+        "resultHash": "f97e75d3933a379e61d660dc5b613d48e17bd0de0681563d195930faa064e4f5",
+        "fingerprint": "f31e84e12bc5b05c8da52ac0f4622efc9034526c87b48d45814925e992077a9d",
+        "fingerprintBasis": "document_fingerprint"
+      },
+      {
+        "kind": "decision",
+        "runId": "35fad756-b87f-8d76-81c2-189c9496b523",
+        "revisionId": "59a32edf-1d29-88ee-8944-69a1e75e153e",
+        "format": "ai-cost-dashboard/decision-evaluation",
+        "version": 1,
+        "engineVersion": "enterprise-decision-1.0.0",
+        "inputHash": "9196c1bcdb8ec188d2ac333628dff8ee19a9f70457127d3921ab307c0a2d3e24",
+        "resultHash": "1354d1fe67c23785d5ca328af53ce2e7d2511659baa47ea0d2b0a68068280353",
+        "fingerprint": "eb1ff606861024aaecfe36123b07cd8683fa626728a19c96f98bf64a7ec43fba",
+        "fingerprintBasis": "document_fingerprint"
+      }
+    ],
+    "projectionHash": "3cd2311506a28ab33763c9c028cfc7cd8b7d6e87e3c416129ce55488ca1cbb8a",
+    "contentHash": "d0b21061bde6d9a4fc7a40f24e87b0e30fc697fcafa6f5e675afbe55ca2d227c",
+    "outputPolicy": {
+      "version": "enterprise-review-output/1",
+      "projection": "full",
+      "maskedFields": []
+    },
+    "artifactFormat": "csv",
+    "storageReference": "enterprise-review-export/524a0403-742c-465b-b44c-d8443b320b1c",
+    "returnPosition": {
+      "scope": {
+        "organizationId": "00000000-0000-4000-8000-000000000201",
+        "dataMode": "demo"
+      },
+      "path": "/enterprise/synthetic-server/screens/reviews",
+      "filter": {
+        "period": null,
+        "targetKind": null,
+        "status": null,
+        "search": "",
+        "limit": 20,
+        "sort": "created_desc_id_asc"
+      },
+      "period": {
+        "start": "2026-10-01T00:00:00Z",
+        "end": "2027-01-01T00:00:00Z",
+        "timeZone": "UTC"
+      },
+      "selection": {
+        "kind": "portfolio",
+        "runId": "23f28312-d6dc-43dd-9e0a-9fb7c3bc2538"
+      }
+    },
+    "syntheticDependency": true,
+    "createdAt": "2026-11-01T00:00:00.000Z"
+  },
+  "before": {
+    "receipts": 19,
+    "artifacts": 19,
+    "shares": 2,
+    "share_events": 2,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "audit": 40,
+    "completed_keys": 36
+  },
+  "after": {
+    "receipts": 20,
+    "artifacts": 20,
+    "shares": 2,
+    "share_events": 2,
+    "tca": 1,
+    "imports": 0,
+    "datasets": 0,
+    "economic": 0,
+    "audit": 41,
+    "completed_keys": 38
+  },
+  "crossStatuses": [
+    404,
+    404
+  ]
+}

@@ -1,0 +1,37 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-evidence-acceptance
+
+ 횞 |db| test/integration/db/enterprise/evidence-acceptance-pg-rights.test.ts > ?뺤떇 PG ???곌껐 쨌 異쒕젰怨??꾩옱 沅뚮━ 寃쏀빀 > 以鍮꽷톜enderer ??B 泥좏쉶??李⑤떒?섍퀬 湲곗〈 write snapshot??沅뚮━ 媛?쒖꽦 ?쒓퀎瑜??ы쁽?쒕떎 53946ms
+   ??expected { receipts: 2, artifacts: 2, ??2) } to deeply equal { receipts: 1, artifacts: 1, ??2) }
+
+??렞??렞??렞??Failed Tests 1 ??렞??렞??렞??
+ FAIL  |db| test/integration/db/enterprise/evidence-acceptance-pg-rights.test.ts > ?뺤떇 PG ???곌껐 쨌 異쒕젰怨??꾩옱 沅뚮━ 寃쏀빀 > 以鍮꽷톜enderer ??B 泥좏쉶??李⑤떒?섍퀬 湲곗〈 write snapshot??沅뚮━ 媛?쒖꽦 ?쒓퀎瑜??ы쁽?쒕떎
+AssertionError: expected { receipts: 2, artifacts: 2, ??2) } to deeply equal { receipts: 1, artifacts: 1, ??2) }
+
+- Expected
++ Received
+
+  {
+-   "artifacts": 1,
+-   "audits": 1,
++   "artifacts": 2,
++   "audits": 2,
+    "completed": 1,
+-   "receipts": 1,
++   "receipts": 2,
+  }
+
+ ??test/integration/db/enterprise/evidence-acceptance-pg-rights.test.ts:206:25
+    204|       ]
+    205|       // ?뚯닔 commit ???좉퇋 ???湲덉??쇰뒗 ?섏슜 怨꾩빟??寃?ы븳?? ?꾩옱 ?쒗뭹 寃고븿? RED濡?蹂댁〈?쒕떎.
+    206|       expect(afterLive).toEqual(baselineCounts)
+       |                         ^
+    207|     } catch (error) {
+    208|       findings[findings.liveWriteSnapshotRace ? 'acceptanceAssertionFa??
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[1/1]??
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  11:24:51
+   Duration  64.62s (tests 84%, import 11%, transform 4%)
+
