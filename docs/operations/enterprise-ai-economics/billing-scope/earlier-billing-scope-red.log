@@ -1,0 +1,19 @@
+
+ RUN  v5.0.2 C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-billing-scope
+
+ ??|node| test/unit/domain/enterprise/billing-scope-counterfactual.test.ts (0 test)
+
+??렞??렞??렞 Failed Suites 1 ??렞??렞??렞??
+ FAIL  |node| test/unit/domain/enterprise/billing-scope-counterfactual.test.ts [ test/unit/domain/enterprise/billing-scope-counterfactual.test.ts ]
+Error: Cannot find package '@/domain/enterprise/billing-scope-comparison' imported from C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-billing-scope/test/unit/domain/enterprise/billing-scope-counterfactual.test.ts
+ ??test/unit/domain/enterprise/billing-scope-counterfactual.test.ts:2:1
+      1| import { describe, expect, it } from 'vitest'
+      2| import { explainBillingVariance } from '@/domain/enterprise/billing-sc??       | ^
+      3| const basis = {
+      4|   organizationId: '11111111-1111-4111-8111-111111111111', dataMode: 'd??
+??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞??렞[1/1]??
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  10:58:00
+   Duration  273ms (worker 97%, environment 3%)

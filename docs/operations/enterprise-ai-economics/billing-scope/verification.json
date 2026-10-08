@@ -1,0 +1,63 @@
+{
+  "cwd": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-billing-scope",
+  "baseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+  "files": [
+    "src/domain/enterprise/billing-scope-comparison.ts",
+    "src/application/enterprise/ports/billing-scope-reader.ts",
+    "src/application/enterprise/dtos/billing-scope-comparison.ts",
+    "src/application/enterprise/use-cases/compare-billing-scope.ts",
+    "src/infrastructure/db/repositories/billing-scope-reader.ts",
+    "test/support/billing-scope-fixture.ts",
+    "test/unit/domain/enterprise/billing-scope-contract.test.ts",
+    "test/unit/domain/enterprise/billing-scope-counterfactual.test.ts",
+    "test/integration/application/platform/enterprise/billing-scope-comparison.test.ts",
+    "test/integration/db/enterprise/billing-scope-correction-signal.test.ts"
+  ],
+  "results": [
+    {
+      "name": "owning-tests",
+      "command": "pnpm exec vitest run test/unit/domain/enterprise/billing-scope-contract.test.ts test/unit/domain/enterprise/billing-scope-counterfactual.test.ts test/integration/application/platform/enterprise/billing-scope-comparison.test.ts test/integration/db/enterprise/billing-scope-correction-signal.test.ts --reporter=json --outputFile docs/operations/enterprise-ai-economics/billing-scope/test-results.json",
+      "exitCode": 0,
+      "status": "PASS",
+      "startedAt": "2026-10-08T02:19:14.869Z",
+      "completedAt": "2026-10-08T02:19:43.266Z",
+      "evidence": "docs/operations/enterprise-ai-economics/billing-scope/owning-tests.log"
+    },
+    {
+      "name": "typecheck",
+      "command": "pnpm typecheck",
+      "exitCode": 0,
+      "status": "PASS",
+      "startedAt": "2026-10-08T02:19:43.268Z",
+      "completedAt": "2026-10-08T02:19:59.575Z",
+      "evidence": "docs/operations/enterprise-ai-economics/billing-scope/typecheck.log"
+    },
+    {
+      "name": "lint-arch",
+      "command": "pnpm lint:arch",
+      "exitCode": 0,
+      "status": "PASS",
+      "startedAt": "2026-10-08T02:19:59.576Z",
+      "completedAt": "2026-10-08T02:20:16.963Z",
+      "evidence": "docs/operations/enterprise-ai-economics/billing-scope/lint-arch.log"
+    },
+    {
+      "name": "lint-owned",
+      "command": "pnpm exec eslint src/domain/enterprise/billing-scope-comparison.ts src/application/enterprise/ports/billing-scope-reader.ts src/application/enterprise/dtos/billing-scope-comparison.ts src/application/enterprise/use-cases/compare-billing-scope.ts src/infrastructure/db/repositories/billing-scope-reader.ts test/support/billing-scope-fixture.ts test/unit/domain/enterprise/billing-scope-contract.test.ts test/unit/domain/enterprise/billing-scope-counterfactual.test.ts test/integration/application/platform/enterprise/billing-scope-comparison.test.ts test/integration/db/enterprise/billing-scope-correction-signal.test.ts --max-warnings=0",
+      "exitCode": 0,
+      "status": "PASS",
+      "startedAt": "2026-10-08T02:20:16.964Z",
+      "completedAt": "2026-10-08T02:20:26.385Z",
+      "evidence": "docs/operations/enterprise-ai-economics/billing-scope/lint-owned.log"
+    },
+    {
+      "name": "format-owned",
+      "command": "pnpm exec prettier --check src/domain/enterprise/billing-scope-comparison.ts src/application/enterprise/ports/billing-scope-reader.ts src/application/enterprise/dtos/billing-scope-comparison.ts src/application/enterprise/use-cases/compare-billing-scope.ts src/infrastructure/db/repositories/billing-scope-reader.ts test/support/billing-scope-fixture.ts test/unit/domain/enterprise/billing-scope-contract.test.ts test/unit/domain/enterprise/billing-scope-counterfactual.test.ts test/integration/application/platform/enterprise/billing-scope-comparison.test.ts test/integration/db/enterprise/billing-scope-correction-signal.test.ts docs/operations/enterprise-ai-economics/billing-scope/verify.mjs docs/operations/enterprise-ai-economics/billing-scope/contract.md docs/operations/enterprise-ai-economics/billing-scope/report.md",
+      "exitCode": 0,
+      "status": "PASS",
+      "startedAt": "2026-10-08T02:20:26.386Z",
+      "completedAt": "2026-10-08T02:20:27.288Z",
+      "evidence": "docs/operations/enterprise-ai-economics/billing-scope/format-owned.log"
+    }
+  ]
+}

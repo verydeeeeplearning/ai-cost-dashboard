@@ -1,0 +1,73 @@
+{
+  "physicalInputs": "synthetic",
+  "files": [
+    {
+      "path": "src/domain/enterprise/billing-scope-comparison.ts",
+      "sha256Utf8Lf": "796feb677691c5efb2f1edcc9ecc3dd01ddc341de328c23d42efe5921beca678",
+      "bytesUtf8Lf": 10816
+    },
+    {
+      "path": "src/application/enterprise/ports/billing-scope-reader.ts",
+      "sha256Utf8Lf": "be06ff280c2355e97e33b3c6981f4455faab05e010c4143b52dd7bd9b882623c",
+      "bytesUtf8Lf": 2801
+    },
+    {
+      "path": "src/application/enterprise/dtos/billing-scope-comparison.ts",
+      "sha256Utf8Lf": "2908a8ded5b5b800f482476403fbfd9d7f17be55dd34ef2ab009d416ba41be6c",
+      "bytesUtf8Lf": 925
+    },
+    {
+      "path": "src/application/enterprise/use-cases/compare-billing-scope.ts",
+      "sha256Utf8Lf": "32c32efe750c205b0957ba850922774b198bc06b2176aae489a7656b92bf1612",
+      "bytesUtf8Lf": 5820
+    },
+    {
+      "path": "src/infrastructure/db/repositories/billing-scope-reader.ts",
+      "sha256Utf8Lf": "836c6d29afc3b75c31cfc2c0d9f984b6608941661cc80d3c0e2768a9d3924009",
+      "bytesUtf8Lf": 5722
+    },
+    {
+      "path": "test/support/billing-scope-fixture.ts",
+      "sha256Utf8Lf": "cef195d85e5834b7300c8102e412610dd90071f2993e9b7179e79333b48b1fa1",
+      "bytesUtf8Lf": 7335
+    },
+    {
+      "path": "test/unit/domain/enterprise/billing-scope-contract.test.ts",
+      "sha256Utf8Lf": "333e34e73843e0633065f8787fa943d3f15312bb59f552e39e9e941c955cf6ab",
+      "bytesUtf8Lf": 8556
+    },
+    {
+      "path": "test/unit/domain/enterprise/billing-scope-counterfactual.test.ts",
+      "sha256Utf8Lf": "5e99b162ea236a6f9cb2463b0d28ed69afdd377cce845a6c9a56ca9586cc2f0d",
+      "bytesUtf8Lf": 3148
+    },
+    {
+      "path": "test/integration/application/platform/enterprise/billing-scope-comparison.test.ts",
+      "sha256Utf8Lf": "db52a07b348e2c1f967d998b6ef48eb993f61c37b4da89376f404c9698a26266",
+      "bytesUtf8Lf": 13391
+    },
+    {
+      "path": "test/integration/db/enterprise/billing-scope-correction-signal.test.ts",
+      "sha256Utf8Lf": "8d0c24a75e0ac64d6ffc082941e3a4ede80bce50bf7fc2ac7b1b67b80ddb2dff",
+      "bytesUtf8Lf": 5851
+    }
+  ],
+  "owningTests": {
+    "fail": 0,
+    "files": 4,
+    "pass": 51
+  },
+  "baseline": "4100210013e64103328e4c6eef8b3bf8d2f8f419",
+  "localAdapters": "actual",
+  "integration": {
+    "commonComposition": "UNRUN",
+    "currentSourceRights": "UNRUN",
+    "customerAcceptance": "UNRUN",
+    "http": "UNRUN",
+    "projection": "UNRUN",
+    "automaticCorrectionSignal": "UNRUN",
+    "browser": "UNRUN"
+  },
+  "worktree": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-billing-scope",
+  "branch": "codex/windows-enterprise-billing-scope"
+}
