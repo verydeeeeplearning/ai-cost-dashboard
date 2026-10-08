@@ -1,0 +1,1751 @@
+{
+  "scope": "customer mode synthetic fixed inputs; actual compiled Next/UoW/formal0046 isolatedPGlite; live customer deferred",
+  "first": {
+    "id": "4b814776-a088-4ade-a494-0d43ca9e30f1",
+    "format": "ai-cost-dashboard/customer-review-materials",
+    "period": {
+      "end": "2026-10-08T22:26:02.902Z",
+      "start": "2026-10-01T00:00:00.000Z",
+      "timeZone": "UTC"
+    },
+    "dataMode": "customer",
+    "reviewId": "ca2b92fb-eef1-44c8-9608-794171fb7720",
+    "createdAt": "2026-10-08T22:28:10.201Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+    "generation": 1,
+    "derivedFrom": {
+      "relationship": "audit_only",
+      "fixtureRevisionId": "DEMO-PF-Q4-r1"
+    },
+    "payloadHash": "db2e0179e458aaa56643a7a265b9c3c6a22bf4831e356a8700abf97ee6f0434a",
+    "completeness": "partial",
+    "requirements": [
+      {
+        "key": "investment",
+        "status": "partial",
+        "materials": [
+          {
+            "period": {
+              "end": "2026-10-08T22:26:02.902Z",
+              "start": "2026-10-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "lineage": [
+              {
+                "dataMode": "customer",
+                "revisionId": "ce2175fe-c235-45f7-b9ec-3a604e3abef5",
+                "payloadHash": "3669ce57bc876c38743ffcb1c598e7cd403d81db2269e942614dcb5650ff2df9",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "29109967-a3a1-43b4-8cc7-3eb05a961108",
+                "payloadHash": "0b9d3d162277e85a6e484eda8d6389df45583bebda2f171c6b0237ac2dacd7b2",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "756c02ae-3014-43f7-a3b9-6a1a4200158e",
+                "payloadHash": "b1640ddc67fd9d8eb70f57e8b8cc3e744bf473c2ee252c28ca1f94409b36d871",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "11a17692-2fca-42d2-9e11-c7c806736bb1",
+                "payloadHash": "c5333c2e92015abfb1bd88c4f299e5e6bae01b6104fe6f96bf622daa962b96f5",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "7445d197-038c-45c2-9773-5994efc1d5dc",
+                "payloadHash": "97c58e148603f5b263fc160a7a5f723edade92c5984ab8b43d7223cd1f12dd85",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "4be22daa-94dd-4d5d-9828-b57d2dbb79d4",
+                "payloadHash": "6f7d25758dc5cb24930bee76c7f3ac4f115656f950e6cd585ffb7053819aca26",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "c612bc8e-22d5-49e4-8b33-999b4bc564b3",
+                "payloadHash": "840fefcaa28c1c5aefaf20d1a23c871c2214af55391f3680dc81367af62c2960",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "460bc0d4-58fb-45b4-91e7-1b668792d8c5",
+                "payloadHash": "80d286919111cdd2d46daee9a02ee19d53e31c5ab60c5e93bc23b18aa550ad9e",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              }
+            ],
+            "dataMode": "customer",
+            "reference": {
+              "kind": "tca_ledger",
+              "revisionId": "ce2175fe-c235-45f7-b9ec-3a604e3abef5",
+              "payloadHash": "3669ce57bc876c38743ffcb1c598e7cd403d81db2269e942614dcb5650ff2df9"
+            },
+            "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+            "fixedSources": [
+              {
+                "reference": {
+                  "scope": "organization",
+                  "dataMode": "customer",
+                  "dataType": "synthetic_fixture",
+                  "revisionId": "c612bc8e-22d5-49e4-8b33-999b4bc564b3",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "applicabilityRevisionId": "460bc0d4-58fb-45b4-91e7-1b668792d8c5"
+                },
+                "rightsRevisionId": "4be22daa-94dd-4d5d-9828-b57d2dbb79d4"
+              }
+            ],
+            "schemaVersion": 1,
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "providedFields": [
+              {
+                "path": "lines",
+                "field": "incrementalCash",
+                "semantic": "same_period_incremental_cash",
+                "valueHash": "c1b078bb6b345868acaf9e84d7f226d03c3079d1cb2fdaa421964b0cfbd2ded7",
+                "lineageRevisionIds": [
+                  "ce2175fe-c235-45f7-b9ec-3a604e3abef5",
+                  "29109967-a3a1-43b4-8cc7-3eb05a961108",
+                  "756c02ae-3014-43f7-a3b9-6a1a4200158e",
+                  "11a17692-2fca-42d2-9e11-c7c806736bb1",
+                  "7445d197-038c-45c2-9773-5994efc1d5dc",
+                  "4be22daa-94dd-4d5d-9828-b57d2dbb79d4",
+                  "c612bc8e-22d5-49e4-8b33-999b4bc564b3",
+                  "460bc0d4-58fb-45b4-91e7-1b668792d8c5"
+                ]
+              }
+            ],
+            "unavailableReason": null,
+            "nativeSchemaVersion": 1,
+            "syntheticDependency": true
+          }
+        ],
+        "disposition": "required",
+        "missingFields": [
+          "investmentLimit",
+          "dependencies"
+        ],
+        "providedFields": [
+          "incrementalCash"
+        ],
+        "requiredFields": [
+          "investmentLimit",
+          "incrementalCash",
+          "dependencies"
+        ]
+      }
+    ],
+    "approvalState": "not_approved",
+    "missingFields": [
+      "investment.investmentLimit",
+      "investment.dependencies"
+    ],
+    "schemaVersion": 1,
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "parentRevisionId": null,
+    "publicReferences": [],
+    "reviewRevisionId": "fdbd73b1-865f-4858-9c21-51c725e7aa7e",
+    "customerConnection": "CUSTOMER-01~05",
+    "syntheticDependency": true,
+    "submittedRequirementKeys": [
+      "investment"
+    ],
+    "unsubmittedRequirementKeys": [],
+    "remainingSyntheticDependencies": [
+      "investment.investmentLimit",
+      "investment.dependencies",
+      "investment.incrementalCash"
+    ]
+  },
+  "firstEval": {
+    "id": "55ff5d75-7ed8-494d-9635-e89990a1f726",
+    "run": {
+      "runId": "b11a8378-8977-403e-b527-729d2cf6a98e",
+      "format": "ai-cost-dashboard/result",
+      "period": {
+        "end": "2026-10-08T22:26:02.902Z",
+        "start": "2026-10-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "version": 3,
+      "dataMode": "customer",
+      "inputHash": "e3bb721ed80b6c84ed06cf8651190606dd27a0ad336ababd816910cb46b9741b",
+      "nextInput": [
+        "investment.investmentLimit",
+        "investment.dependencies"
+      ],
+      "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+      "resultHash": "fcfe386652c9877049ed08fb8be3fd62dea09bbf02565b6307b234750c352548",
+      "resultState": "partial",
+      "engineVersion": "tca-1.0.0",
+      "missingFields": [
+        "investment.investmentLimit",
+        "investment.dependencies"
+      ],
+      "evaluationKind": "tca",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "materialRevisionId": "4b814776-a088-4ade-a494-0d43ca9e30f1",
+      "syntheticDependency": true,
+      "materialManifestHash": "db2e0179e458aaa56643a7a265b9c3c6a22bf4831e356a8700abf97ee6f0434a",
+      "remainingSyntheticDependencies": [
+        "investment.investmentLimit",
+        "investment.dependencies",
+        "investment.incrementalCash"
+      ]
+    },
+    "format": "ai-cost-dashboard/customer-review-evaluation-link",
+    "dataMode": "customer",
+    "reviewId": "ca2b92fb-eef1-44c8-9608-794171fb7720",
+    "createdAt": "2026-10-08T22:28:23.302Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "payloadHash": "c2759de220c16c84f4c58d8605ab2facab242f46d761e6025c059be6bfcf7d2b",
+    "resultLabel": "synthetic_dependent",
+    "approvalState": "not_approved",
+    "schemaVersion": 1,
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "reviewRevisionId": "fdbd73b1-865f-4858-9c21-51c725e7aa7e",
+    "customerConnection": "CUSTOMER-01~05",
+    "materialRevisionId": "4b814776-a088-4ade-a494-0d43ca9e30f1",
+    "materialManifestHash": "db2e0179e458aaa56643a7a265b9c3c6a22bf4831e356a8700abf97ee6f0434a"
+  },
+  "firstNative": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "customer",
+    "runId": "b11a8378-8977-403e-b527-729d2cf6a98e",
+    "createdAt": "2026-10-08T22:28:23.302Z",
+    "fingerprint": "a696c7534a9071194566e0b4d3adb784a85eb44a3352db7a319b0f2a190ab335",
+    "schemaVersion": 3,
+    "projectionPolicyVersion": "enterprise-tca-1",
+    "access": "available",
+    "restrictionCodes": [],
+    "document": {
+      "format": "ai-cost-dashboard/result",
+      "version": 3,
+      "engineVersion": "tca-1.0.0",
+      "engineArtifactHash": "953320efdaa5d103627c2935ffcf7110e483638a797f27ee76b7cbb4bede1441",
+      "policyVersion": "tca-recognition/1",
+      "scenario": {
+        "schemaVersion": 7,
+        "releaseId": "3022e51859ffa8c89c21cc8a8bce7b723abc0d6880c9b355147afaf1135d99ed",
+        "pricingCondition": "on_demand",
+        "periods": [],
+        "selection": {},
+        "baselineSelection": {},
+        "workloadSetId": "material-4b814776-a088-4ade-a494-0d43ca9e30f1",
+        "workloads": [],
+        "tca": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "customer",
+          "boundaryRevisionId": "29109967-a3a1-43b4-8cc7-3eb05a961108",
+          "boundaryHash": "0b9d3d162277e85a6e484eda8d6389df45583bebda2f171c6b0237ac2dacd7b2",
+          "ledgerRevisionId": "ce2175fe-c235-45f7-b9ec-3a604e3abef5",
+          "ledgerHash": "3669ce57bc876c38743ffcb1c598e7cd403d81db2269e942614dcb5650ff2df9",
+          "policyVersion": "tca-recognition/1",
+          "outcomeDefinitionRevisionId": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "CUSTOMER_REVIEW_OUTCOME_UNCONFIRMED"
+          }
+        }
+      },
+      "inputManifest": {
+        "engineArtifactHash": "953320efdaa5d103627c2935ffcf7110e483638a797f27ee76b7cbb4bede1441",
+        "scenarioHash": "997136fc460b0b3690b3fc8d18df369117d06c360d5e99464276f5470646e796",
+        "boundaryRevisionId": "29109967-a3a1-43b4-8cc7-3eb05a961108",
+        "boundaryHash": "0b9d3d162277e85a6e484eda8d6389df45583bebda2f171c6b0237ac2dacd7b2",
+        "ledgerRevisionId": "ce2175fe-c235-45f7-b9ec-3a604e3abef5",
+        "ledgerHash": "3669ce57bc876c38743ffcb1c598e7cd403d81db2269e942614dcb5650ff2df9",
+        "costLineRevisions": [
+          {
+            "id": "756c02ae-3014-43f7-a3b9-6a1a4200158e",
+            "hash": "b1640ddc67fd9d8eb70f57e8b8cc3e744bf473c2ee252c28ca1f94409b36d871"
+          }
+        ],
+        "evidenceBindings": [
+          {
+            "lineRevisionId": "756c02ae-3014-43f7-a3b9-6a1a4200158e",
+            "ref": {
+              "scope": "organization",
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "customer",
+              "dataType": "synthetic_fixture",
+              "revisionId": "c612bc8e-22d5-49e4-8b33-999b4bc564b3",
+              "applicabilityRevisionId": "460bc0d4-58fb-45b4-91e7-1b668792d8c5"
+            },
+            "source": {
+              "id": "11a17692-2fca-42d2-9e11-c7c806736bb1",
+              "hash": "c5333c2e92015abfb1bd88c4f299e5e6bae01b6104fe6f96bf622daa962b96f5",
+              "schemaVersion": "synthetic-native-json/1"
+            },
+            "capture": {
+              "id": "7445d197-038c-45c2-9773-5994efc1d5dc",
+              "hash": "97c58e148603f5b263fc160a7a5f723edade92c5984ab8b43d7223cd1f12dd85",
+              "mode": "stored",
+              "rawBytesHash": "3f89b36d12c6d2e211bfce4c21f3d088ff9f9a331d5f433058ec03834e57498b",
+              "capturedAt": "2026-10-08T22:26:02.902Z"
+            },
+            "evidence": {
+              "id": "c612bc8e-22d5-49e4-8b33-999b4bc564b3",
+              "hash": "840fefcaa28c1c5aefaf20d1a23c871c2214af55391f3680dc81367af62c2960",
+              "referenceRevisionId": null
+            },
+            "captureRights": {
+              "id": "4be22daa-94dd-4d5d-9828-b57d2dbb79d4",
+              "hash": "6f7d25758dc5cb24930bee76c7f3ac4f115656f950e6cd585ffb7053819aca26"
+            },
+            "processingRights": {
+              "id": "4be22daa-94dd-4d5d-9828-b57d2dbb79d4",
+              "hash": "6f7d25758dc5cb24930bee76c7f3ac4f115656f950e6cd585ffb7053819aca26"
+            },
+            "applicability": {
+              "id": "460bc0d4-58fb-45b4-91e7-1b668792d8c5",
+              "hash": "80d286919111cdd2d46daee9a02ee19d53e31c5ab60c5e93bc23b18aa550ad9e"
+            }
+          }
+        ],
+        "outcomeDefinition": null,
+        "policyVersion": "tca-recognition/1"
+      },
+      "inputHash": "e3bb721ed80b6c84ed06cf8651190606dd27a0ad336ababd816910cb46b9741b",
+      "resultHash": "fcfe386652c9877049ed08fb8be3fd62dea09bbf02565b6307b234750c352548",
+      "fingerprint": "a696c7534a9071194566e0b4d3adb784a85eb44a3352db7a319b0f2a190ab335",
+      "result": {
+        "total": {
+          "status": "unknown",
+          "reasonCode": "LEDGER_INPUTS_MISSING",
+          "missingFields": [
+            "category.ai_seats",
+            "category.compute",
+            "category.facility_energy",
+            "category.data_search",
+            "category.platform",
+            "category.personnel",
+            "category.security_controls",
+            "category.model_development",
+            "category.change_management",
+            "category.maintenance_support"
+          ],
+          "knownPartial": {
+            "amount": "10",
+            "currency": "USD"
+          }
+        },
+        "recognitionBasis": "nominal_cash",
+        "rows": [
+          {
+            "lineRevisionId": "756c02ae-3014-43f7-a3b9-6a1a4200158e",
+            "sourceLineKey": "synthetic-incremental-cash",
+            "economicEventId": "ea9855f4-05a3-4ac2-a388-d819983ec439",
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "10",
+                "currency": "USD"
+              }
+            },
+            "includedInTotal": true
+          }
+        ],
+        "completeness": {
+          "status": "partial",
+          "requiredCount": 1,
+          "resolvedCount": 1,
+          "missingFields": [
+            "category.ai_seats",
+            "category.compute",
+            "category.facility_energy",
+            "category.data_search",
+            "category.platform",
+            "category.personnel",
+            "category.security_controls",
+            "category.model_development",
+            "category.change_management",
+            "category.maintenance_support"
+          ]
+        },
+        "syntheticDependency": true,
+        "evidenceLevels": [
+          "assumed"
+        ],
+        "excludedCategories": [],
+        "unallocated": {
+          "status": "calculated",
+          "value": {
+            "amount": "10",
+            "currency": "USD"
+          }
+        },
+        "claimEligibility": {
+          "boundaryTotal": false,
+          "realizedSavings": false
+        },
+        "unitCost": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED",
+          "missingFields": [
+            "outcome"
+          ]
+        },
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "CUSTOMER_REVIEW_OUTCOME_UNCONFIRMED"
+        }
+      }
+    },
+    "sourceWarnings": []
+  },
+  "externalValue": {
+    "id": "e3fc268c-68dd-4e42-869c-b00b96a42bbc",
+    "format": "ai-cost-dashboard/customer-review-materials",
+    "period": {
+      "end": "2026-10-08T22:26:02.902Z",
+      "start": "2026-10-01T00:00:00.000Z",
+      "timeZone": "UTC"
+    },
+    "dataMode": "customer",
+    "reviewId": "ca2b92fb-eef1-44c8-9608-794171fb7720",
+    "createdAt": "2026-10-08T22:28:38.089Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+    "generation": 2,
+    "derivedFrom": {
+      "relationship": "audit_only",
+      "fixtureRevisionId": "DEMO-PF-Q4-r1"
+    },
+    "payloadHash": "133056d667c17204736f12efae5f68af8f15bbba161924bf1b25190cd7b14648",
+    "completeness": "partial",
+    "requirements": [
+      {
+        "key": "investment",
+        "status": "partial",
+        "materials": [
+          {
+            "period": {
+              "end": "2026-10-08T22:26:02.902Z",
+              "start": "2026-10-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "lineage": [
+              {
+                "dataMode": "customer",
+                "revisionId": "cccf038d-190a-43b1-86c0-618f4d503ffc",
+                "payloadHash": "ee6919f1175b508a15d5b8d3379282e5afda6234482fd2d9efc6a18f557a7bdd",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "a4f34645-931c-4326-9ad3-920f9fd77f36",
+                "payloadHash": "e73863d8b67abc61e17498ebf099c859cdb9d48675fd9154ffe6fe98f103e66a",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "64de0965-ce88-4214-9cf0-94611b0d9d31",
+                "payloadHash": "5a204835e907f37d9b754fbada05e341cf18a4ff9fa43933ec9a6d52698090f9",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "476758eb-6c77-4fac-b554-01fa807ffa41",
+                "payloadHash": "5450cb08ce4d9d57e78adf5f4dda8fa3fcbce260586d7521066359cdfaa0615e",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "e102db7d-665e-4e61-a670-fcdd53b2c449",
+                "payloadHash": "ef5ed7fac7116bd1b272e9c3fddc1dc862b6da612689d851aa8fffa56a107a5c",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "a5087abf-d9f4-4e4d-bc2a-a53719b85121",
+                "payloadHash": "414d8066edb90c48f74d59397910a796e9426e6dd032a180fe75188d977de6ec",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "00a79351-229d-423e-82cb-ede9c84c6943",
+                "payloadHash": "f3fb633d7b6faba8f493061bc14008002f609bf9177a22896e975625de46c8d6",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "48dbc235-1493-4f08-8e29-8d06fe6f3ad0",
+                "payloadHash": "ce43e54b0d70d2cd91739ba969d6494115b9e18fbf4354a23c811d5851e16f40",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              }
+            ],
+            "dataMode": "customer",
+            "reference": {
+              "kind": "tca_ledger",
+              "revisionId": "cccf038d-190a-43b1-86c0-618f4d503ffc",
+              "payloadHash": "ee6919f1175b508a15d5b8d3379282e5afda6234482fd2d9efc6a18f557a7bdd"
+            },
+            "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+            "fixedSources": [
+              {
+                "reference": {
+                  "scope": "organization",
+                  "dataMode": "customer",
+                  "dataType": "synthetic_fixture",
+                  "revisionId": "00a79351-229d-423e-82cb-ede9c84c6943",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "applicabilityRevisionId": "48dbc235-1493-4f08-8e29-8d06fe6f3ad0"
+                },
+                "rightsRevisionId": "a5087abf-d9f4-4e4d-bc2a-a53719b85121"
+              }
+            ],
+            "schemaVersion": 1,
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "providedFields": [
+              {
+                "path": "lines",
+                "field": "incrementalCash",
+                "semantic": "same_period_incremental_cash",
+                "valueHash": "4e6a2e74057d49475b8f7fb7c97e0638a4065c8fe0547b08e781b4f54d03813a",
+                "lineageRevisionIds": [
+                  "cccf038d-190a-43b1-86c0-618f4d503ffc",
+                  "a4f34645-931c-4326-9ad3-920f9fd77f36",
+                  "64de0965-ce88-4214-9cf0-94611b0d9d31",
+                  "476758eb-6c77-4fac-b554-01fa807ffa41",
+                  "e102db7d-665e-4e61-a670-fcdd53b2c449",
+                  "a5087abf-d9f4-4e4d-bc2a-a53719b85121",
+                  "00a79351-229d-423e-82cb-ede9c84c6943",
+                  "48dbc235-1493-4f08-8e29-8d06fe6f3ad0"
+                ]
+              }
+            ],
+            "unavailableReason": null,
+            "nativeSchemaVersion": 1,
+            "syntheticDependency": true
+          }
+        ],
+        "disposition": "required",
+        "missingFields": [
+          "investmentLimit",
+          "dependencies"
+        ],
+        "providedFields": [
+          "incrementalCash"
+        ],
+        "requiredFields": [
+          "investmentLimit",
+          "incrementalCash",
+          "dependencies"
+        ]
+      }
+    ],
+    "approvalState": "not_approved",
+    "missingFields": [
+      "investment.investmentLimit",
+      "investment.dependencies"
+    ],
+    "schemaVersion": 1,
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "parentRevisionId": "4b814776-a088-4ade-a494-0d43ca9e30f1",
+    "publicReferences": [],
+    "reviewRevisionId": "fdbd73b1-865f-4858-9c21-51c725e7aa7e",
+    "customerConnection": "CUSTOMER-01~05",
+    "syntheticDependency": true,
+    "submittedRequirementKeys": [
+      "investment"
+    ],
+    "unsubmittedRequirementKeys": [],
+    "remainingSyntheticDependencies": [
+      "investment.investmentLimit",
+      "investment.dependencies",
+      "investment.incrementalCash"
+    ]
+  },
+  "second": {
+    "id": "43b1b956-eac9-40f4-bd99-edc2c5dcb6b5",
+    "format": "ai-cost-dashboard/customer-review-materials",
+    "period": {
+      "end": "2026-10-08T22:26:02.902Z",
+      "start": "2026-10-01T00:00:00.000Z",
+      "timeZone": "UTC"
+    },
+    "dataMode": "customer",
+    "reviewId": "ca2b92fb-eef1-44c8-9608-794171fb7720",
+    "createdAt": "2026-10-08T22:28:41.113Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+    "generation": 3,
+    "derivedFrom": {
+      "relationship": "audit_only",
+      "fixtureRevisionId": "DEMO-PF-Q4-r1"
+    },
+    "payloadHash": "4db4e649b54a69c75d70f2b827a00d9107a496669d964280ca0fbf32e505bfbd",
+    "completeness": "partial",
+    "requirements": [
+      {
+        "key": "investment",
+        "status": "partial",
+        "materials": [
+          {
+            "period": {
+              "end": "2026-10-08T22:26:02.902Z",
+              "start": "2026-10-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "lineage": [
+              {
+                "dataMode": "customer",
+                "revisionId": "cccf038d-190a-43b1-86c0-618f4d503ffc",
+                "payloadHash": "ee6919f1175b508a15d5b8d3379282e5afda6234482fd2d9efc6a18f557a7bdd",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "a4f34645-931c-4326-9ad3-920f9fd77f36",
+                "payloadHash": "e73863d8b67abc61e17498ebf099c859cdb9d48675fd9154ffe6fe98f103e66a",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "64de0965-ce88-4214-9cf0-94611b0d9d31",
+                "payloadHash": "5a204835e907f37d9b754fbada05e341cf18a4ff9fa43933ec9a6d52698090f9",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "476758eb-6c77-4fac-b554-01fa807ffa41",
+                "payloadHash": "5450cb08ce4d9d57e78adf5f4dda8fa3fcbce260586d7521066359cdfaa0615e",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "e102db7d-665e-4e61-a670-fcdd53b2c449",
+                "payloadHash": "ef5ed7fac7116bd1b272e9c3fddc1dc862b6da612689d851aa8fffa56a107a5c",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "a5087abf-d9f4-4e4d-bc2a-a53719b85121",
+                "payloadHash": "414d8066edb90c48f74d59397910a796e9426e6dd032a180fe75188d977de6ec",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "00a79351-229d-423e-82cb-ede9c84c6943",
+                "payloadHash": "f3fb633d7b6faba8f493061bc14008002f609bf9177a22896e975625de46c8d6",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "48dbc235-1493-4f08-8e29-8d06fe6f3ad0",
+                "payloadHash": "ce43e54b0d70d2cd91739ba969d6494115b9e18fbf4354a23c811d5851e16f40",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              }
+            ],
+            "dataMode": "customer",
+            "reference": {
+              "kind": "tca_ledger",
+              "revisionId": "cccf038d-190a-43b1-86c0-618f4d503ffc",
+              "payloadHash": "ee6919f1175b508a15d5b8d3379282e5afda6234482fd2d9efc6a18f557a7bdd"
+            },
+            "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+            "fixedSources": [
+              {
+                "reference": {
+                  "scope": "organization",
+                  "dataMode": "customer",
+                  "dataType": "synthetic_fixture",
+                  "revisionId": "00a79351-229d-423e-82cb-ede9c84c6943",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "applicabilityRevisionId": "48dbc235-1493-4f08-8e29-8d06fe6f3ad0"
+                },
+                "rightsRevisionId": "a5087abf-d9f4-4e4d-bc2a-a53719b85121"
+              }
+            ],
+            "schemaVersion": 1,
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "providedFields": [
+              {
+                "path": "lines",
+                "field": "incrementalCash",
+                "semantic": "same_period_incremental_cash",
+                "valueHash": "4e6a2e74057d49475b8f7fb7c97e0638a4065c8fe0547b08e781b4f54d03813a",
+                "lineageRevisionIds": [
+                  "cccf038d-190a-43b1-86c0-618f4d503ffc",
+                  "a4f34645-931c-4326-9ad3-920f9fd77f36",
+                  "64de0965-ce88-4214-9cf0-94611b0d9d31",
+                  "476758eb-6c77-4fac-b554-01fa807ffa41",
+                  "e102db7d-665e-4e61-a670-fcdd53b2c449",
+                  "a5087abf-d9f4-4e4d-bc2a-a53719b85121",
+                  "00a79351-229d-423e-82cb-ede9c84c6943",
+                  "48dbc235-1493-4f08-8e29-8d06fe6f3ad0"
+                ]
+              }
+            ],
+            "unavailableReason": null,
+            "nativeSchemaVersion": 1,
+            "syntheticDependency": true
+          }
+        ],
+        "disposition": "required",
+        "missingFields": [
+          "investmentLimit",
+          "dependencies"
+        ],
+        "providedFields": [
+          "incrementalCash"
+        ],
+        "requiredFields": [
+          "investmentLimit",
+          "incrementalCash",
+          "dependencies"
+        ]
+      }
+    ],
+    "approvalState": "not_approved",
+    "missingFields": [
+      "investment.investmentLimit",
+      "investment.dependencies"
+    ],
+    "schemaVersion": 1,
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "parentRevisionId": "e3fc268c-68dd-4e42-869c-b00b96a42bbc",
+    "publicReferences": [],
+    "reviewRevisionId": "fdbd73b1-865f-4858-9c21-51c725e7aa7e",
+    "customerConnection": "CUSTOMER-01~05",
+    "syntheticDependency": true,
+    "submittedRequirementKeys": [
+      "investment"
+    ],
+    "unsubmittedRequirementKeys": [],
+    "remainingSyntheticDependencies": [
+      "investment.investmentLimit",
+      "investment.dependencies",
+      "investment.incrementalCash"
+    ]
+  },
+  "secondEval": {
+    "id": "6b73b4c4-1e27-4c16-91e6-7b2926708049",
+    "run": {
+      "runId": "1b45ad33-7d0b-4918-9b34-28a9b9a8349f",
+      "format": "ai-cost-dashboard/result",
+      "period": {
+        "end": "2026-10-08T22:26:02.902Z",
+        "start": "2026-10-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "version": 3,
+      "dataMode": "customer",
+      "inputHash": "8f5c25a65011d00994fedbc3ecdaa9c060f48e3630db4f236b899103eb82d525",
+      "nextInput": [
+        "investment.investmentLimit",
+        "investment.dependencies"
+      ],
+      "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+      "resultHash": "bcebcdeba4507fc150bbc71b6267b2eb37966d6a667f796f97f39fd52212f541",
+      "resultState": "partial",
+      "engineVersion": "tca-1.0.0",
+      "missingFields": [
+        "investment.investmentLimit",
+        "investment.dependencies"
+      ],
+      "evaluationKind": "tca",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "materialRevisionId": "43b1b956-eac9-40f4-bd99-edc2c5dcb6b5",
+      "syntheticDependency": true,
+      "materialManifestHash": "4db4e649b54a69c75d70f2b827a00d9107a496669d964280ca0fbf32e505bfbd",
+      "remainingSyntheticDependencies": [
+        "investment.investmentLimit",
+        "investment.dependencies",
+        "investment.incrementalCash"
+      ]
+    },
+    "format": "ai-cost-dashboard/customer-review-evaluation-link",
+    "dataMode": "customer",
+    "reviewId": "ca2b92fb-eef1-44c8-9608-794171fb7720",
+    "createdAt": "2026-10-08T22:28:44.240Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "payloadHash": "c2aa73a6f6fc3134397dffa8647251edcb044845182c6a4cfb1f34abfc2d9212",
+    "resultLabel": "synthetic_dependent",
+    "approvalState": "not_approved",
+    "schemaVersion": 1,
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "reviewRevisionId": "fdbd73b1-865f-4858-9c21-51c725e7aa7e",
+    "customerConnection": "CUSTOMER-01~05",
+    "materialRevisionId": "43b1b956-eac9-40f4-bd99-edc2c5dcb6b5",
+    "materialManifestHash": "4db4e649b54a69c75d70f2b827a00d9107a496669d964280ca0fbf32e505bfbd"
+  },
+  "secondNative": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "customer",
+    "runId": "1b45ad33-7d0b-4918-9b34-28a9b9a8349f",
+    "createdAt": "2026-10-08T22:28:44.240Z",
+    "fingerprint": "8631285b3b2f15872f60d6a150bfbc3c98799fcc1ad5ac6e3b56824008b5fa03",
+    "schemaVersion": 3,
+    "projectionPolicyVersion": "enterprise-tca-1",
+    "access": "available",
+    "restrictionCodes": [],
+    "document": {
+      "format": "ai-cost-dashboard/result",
+      "version": 3,
+      "engineVersion": "tca-1.0.0",
+      "engineArtifactHash": "953320efdaa5d103627c2935ffcf7110e483638a797f27ee76b7cbb4bede1441",
+      "policyVersion": "tca-recognition/1",
+      "scenario": {
+        "schemaVersion": 7,
+        "releaseId": "b053453a59bbe6d609a9404f57edfb3c4df33b8ff75ab5a32c6b549dc97b5441",
+        "pricingCondition": "on_demand",
+        "periods": [],
+        "selection": {},
+        "baselineSelection": {},
+        "workloadSetId": "material-43b1b956-eac9-40f4-bd99-edc2c5dcb6b5",
+        "workloads": [],
+        "tca": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "customer",
+          "boundaryRevisionId": "a4f34645-931c-4326-9ad3-920f9fd77f36",
+          "boundaryHash": "e73863d8b67abc61e17498ebf099c859cdb9d48675fd9154ffe6fe98f103e66a",
+          "ledgerRevisionId": "cccf038d-190a-43b1-86c0-618f4d503ffc",
+          "ledgerHash": "ee6919f1175b508a15d5b8d3379282e5afda6234482fd2d9efc6a18f557a7bdd",
+          "policyVersion": "tca-recognition/1",
+          "outcomeDefinitionRevisionId": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "CUSTOMER_REVIEW_OUTCOME_UNCONFIRMED"
+          }
+        }
+      },
+      "inputManifest": {
+        "engineArtifactHash": "953320efdaa5d103627c2935ffcf7110e483638a797f27ee76b7cbb4bede1441",
+        "scenarioHash": "4ccc073212f33fb518eb00ed7aa522a2c36c2ff7b12e52a6780392e09ad2301c",
+        "boundaryRevisionId": "a4f34645-931c-4326-9ad3-920f9fd77f36",
+        "boundaryHash": "e73863d8b67abc61e17498ebf099c859cdb9d48675fd9154ffe6fe98f103e66a",
+        "ledgerRevisionId": "cccf038d-190a-43b1-86c0-618f4d503ffc",
+        "ledgerHash": "ee6919f1175b508a15d5b8d3379282e5afda6234482fd2d9efc6a18f557a7bdd",
+        "costLineRevisions": [
+          {
+            "id": "64de0965-ce88-4214-9cf0-94611b0d9d31",
+            "hash": "5a204835e907f37d9b754fbada05e341cf18a4ff9fa43933ec9a6d52698090f9"
+          }
+        ],
+        "evidenceBindings": [
+          {
+            "lineRevisionId": "64de0965-ce88-4214-9cf0-94611b0d9d31",
+            "ref": {
+              "scope": "organization",
+              "organizationId": "00000000-0000-4000-8000-000000000201",
+              "dataMode": "customer",
+              "dataType": "synthetic_fixture",
+              "revisionId": "00a79351-229d-423e-82cb-ede9c84c6943",
+              "applicabilityRevisionId": "48dbc235-1493-4f08-8e29-8d06fe6f3ad0"
+            },
+            "source": {
+              "id": "476758eb-6c77-4fac-b554-01fa807ffa41",
+              "hash": "5450cb08ce4d9d57e78adf5f4dda8fa3fcbce260586d7521066359cdfaa0615e",
+              "schemaVersion": "synthetic-native-json/1"
+            },
+            "capture": {
+              "id": "e102db7d-665e-4e61-a670-fcdd53b2c449",
+              "hash": "ef5ed7fac7116bd1b272e9c3fddc1dc862b6da612689d851aa8fffa56a107a5c",
+              "mode": "stored",
+              "rawBytesHash": "7d907314ff3b9bae69b8882b714289a3e244cff114a634c97a5d0978e4edd633",
+              "capturedAt": "2026-10-08T22:26:02.902Z"
+            },
+            "evidence": {
+              "id": "00a79351-229d-423e-82cb-ede9c84c6943",
+              "hash": "f3fb633d7b6faba8f493061bc14008002f609bf9177a22896e975625de46c8d6",
+              "referenceRevisionId": null
+            },
+            "captureRights": {
+              "id": "a5087abf-d9f4-4e4d-bc2a-a53719b85121",
+              "hash": "414d8066edb90c48f74d59397910a796e9426e6dd032a180fe75188d977de6ec"
+            },
+            "processingRights": {
+              "id": "a5087abf-d9f4-4e4d-bc2a-a53719b85121",
+              "hash": "414d8066edb90c48f74d59397910a796e9426e6dd032a180fe75188d977de6ec"
+            },
+            "applicability": {
+              "id": "48dbc235-1493-4f08-8e29-8d06fe6f3ad0",
+              "hash": "ce43e54b0d70d2cd91739ba969d6494115b9e18fbf4354a23c811d5851e16f40"
+            }
+          }
+        ],
+        "outcomeDefinition": null,
+        "policyVersion": "tca-recognition/1"
+      },
+      "inputHash": "8f5c25a65011d00994fedbc3ecdaa9c060f48e3630db4f236b899103eb82d525",
+      "resultHash": "bcebcdeba4507fc150bbc71b6267b2eb37966d6a667f796f97f39fd52212f541",
+      "fingerprint": "8631285b3b2f15872f60d6a150bfbc3c98799fcc1ad5ac6e3b56824008b5fa03",
+      "result": {
+        "total": {
+          "status": "unknown",
+          "reasonCode": "LEDGER_INPUTS_MISSING",
+          "missingFields": [
+            "category.ai_seats",
+            "category.compute",
+            "category.facility_energy",
+            "category.data_search",
+            "category.platform",
+            "category.personnel",
+            "category.security_controls",
+            "category.model_development",
+            "category.change_management",
+            "category.maintenance_support"
+          ],
+          "knownPartial": {
+            "amount": "20",
+            "currency": "USD"
+          }
+        },
+        "recognitionBasis": "nominal_cash",
+        "rows": [
+          {
+            "lineRevisionId": "64de0965-ce88-4214-9cf0-94611b0d9d31",
+            "sourceLineKey": "synthetic-incremental-cash",
+            "economicEventId": "00ffdc8f-fdb4-4624-bf20-6f2975b3ce6d",
+            "cost": {
+              "status": "calculated",
+              "value": {
+                "amount": "20",
+                "currency": "USD"
+              }
+            },
+            "includedInTotal": true
+          }
+        ],
+        "completeness": {
+          "status": "partial",
+          "requiredCount": 1,
+          "resolvedCount": 1,
+          "missingFields": [
+            "category.ai_seats",
+            "category.compute",
+            "category.facility_energy",
+            "category.data_search",
+            "category.platform",
+            "category.personnel",
+            "category.security_controls",
+            "category.model_development",
+            "category.change_management",
+            "category.maintenance_support"
+          ]
+        },
+        "syntheticDependency": true,
+        "evidenceLevels": [
+          "assumed"
+        ],
+        "excludedCategories": [],
+        "unallocated": {
+          "status": "calculated",
+          "value": {
+            "amount": "20",
+            "currency": "USD"
+          }
+        },
+        "claimEligibility": {
+          "boundaryTotal": false,
+          "realizedSavings": false
+        },
+        "unitCost": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED",
+          "missingFields": [
+            "outcome"
+          ]
+        },
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "CUSTOMER_REVIEW_OUTCOME_UNCONFIRMED"
+        }
+      }
+    },
+    "sourceWarnings": []
+  },
+  "network": [
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions",
+      "key": "013b96e6-657f-4d70-8859-efd5eedef406",
+      "body": {
+        "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-10-08T22:26:02.902Z",
+          "timeZone": "UTC"
+        },
+        "expectedRevisionId": null,
+        "expectedGeneration": 0,
+        "changes": [
+          {
+            "requirementKey": "investment",
+            "references": [
+              {
+                "kind": "tca_ledger",
+                "revisionId": "ce2175fe-c235-45f7-b9ec-3a604e3abef5",
+                "payloadHash": "3669ce57bc876c38743ffcb1c598e7cd403d81db2269e942614dcb5650ff2df9"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions",
+      "key": "013b96e6-657f-4d70-8859-efd5eedef406",
+      "body": {
+        "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+        "period": {
+          "start": "2026-10-01T00:00:00.000Z",
+          "end": "2026-10-08T22:26:02.902Z",
+          "timeZone": "UTC"
+        },
+        "expectedRevisionId": null,
+        "expectedGeneration": 0,
+        "changes": [
+          {
+            "requirementKey": "investment",
+            "references": [
+              {
+                "kind": "tca_ledger",
+                "revisionId": "ce2175fe-c235-45f7-b9ec-3a604e3abef5",
+                "payloadHash": "3669ce57bc876c38743ffcb1c598e7cd403d81db2269e942614dcb5650ff2df9"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "key": "2380e1af-7364-4f2e-939c-7307adbc6496",
+      "body": {
+        "materialRevisionId": "4b814776-a088-4ade-a494-0d43ca9e30f1",
+        "expectedGeneration": 1,
+        "evaluationKind": "tca"
+      }
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "key": "2380e1af-7364-4f2e-939c-7307adbc6496",
+      "body": {
+        "materialRevisionId": "4b814776-a088-4ade-a494-0d43ca9e30f1",
+        "expectedGeneration": 1,
+        "evaluationKind": "tca"
+      }
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions",
+      "key": "0a2d7d3f-aad2-4445-9fb8-c6a49a18bae0",
+      "body": {
+        "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+        "period": {
+          "end": "2026-10-08T22:26:02.902Z",
+          "start": "2026-10-01T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "expectedRevisionId": "4b814776-a088-4ade-a494-0d43ca9e30f1",
+        "expectedGeneration": 1,
+        "changes": [
+          {
+            "requirementKey": "investment",
+            "references": [
+              {
+                "kind": "tca_ledger",
+                "revisionId": "cccf038d-190a-43b1-86c0-618f4d503ffc",
+                "payloadHash": "ee6919f1175b508a15d5b8d3379282e5afda6234482fd2d9efc6a18f557a7bdd"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions",
+      "key": "2d1e9f64-06b7-4636-8fc4-0e260416b9e2",
+      "body": {
+        "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+        "period": {
+          "end": "2026-10-08T22:26:02.902Z",
+          "start": "2026-10-01T00:00:00.000Z",
+          "timeZone": "UTC"
+        },
+        "expectedRevisionId": "e3fc268c-68dd-4e42-869c-b00b96a42bbc",
+        "expectedGeneration": 2,
+        "changes": [
+          {
+            "requirementKey": "investment",
+            "references": [
+              {
+                "kind": "tca_ledger",
+                "revisionId": "cccf038d-190a-43b1-86c0-618f4d503ffc",
+                "payloadHash": "ee6919f1175b508a15d5b8d3379282e5afda6234482fd2d9efc6a18f557a7bdd"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "key": "4801e631-6f0d-4df6-8b58-390a2bc03c5e",
+      "body": {
+        "materialRevisionId": "43b1b956-eac9-40f4-bd99-edc2c5dcb6b5",
+        "expectedGeneration": 3,
+        "evaluationKind": "tca"
+      }
+    },
+    {
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "key": "72a10f38-223d-446e-9b2a-c813bde7b03f",
+      "body": {
+        "materialRevisionId": "43b1b956-eac9-40f4-bd99-edc2c5dcb6b5",
+        "expectedGeneration": 3,
+        "evaluationKind": "economic"
+      }
+    }
+  ],
+  "before": {
+    "billing_heads": 0,
+    "billing_imports": 0,
+    "billing_admissions": 0,
+    "billing_mapping_revisions": 0,
+    "review_signals": 0,
+    "customer_materials": 0,
+    "customer_evaluations": 0,
+    "customer_material_commands": 0,
+    "customer_reviews": 0,
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 2,
+    "datasets": 2,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 38,
+    "completed_keys": 2
+  },
+  "after": {
+    "billing_heads": 0,
+    "billing_imports": 0,
+    "billing_admissions": 0,
+    "billing_mapping_revisions": 0,
+    "review_signals": 0,
+    "customer_materials": 3,
+    "customer_evaluations": 2,
+    "customer_material_commands": 5,
+    "customer_reviews": 1,
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 3,
+    "imports": 2,
+    "datasets": 2,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 46,
+    "completed_keys": 2
+  },
+  "transport": [
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews",
+      "query": "",
+      "status": 201,
+      "durationMs": 9007
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 2981
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 49
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions",
+      "query": "",
+      "status": 201,
+      "durationMs": 4055
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 194
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 47
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions",
+      "query": "",
+      "status": 201,
+      "durationMs": 1424
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/4b814776-a088-4ade-a494-0d43ca9e30f1?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/4b814776-a088-4ade-a494-0d43ca9e30f1",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 4475
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/4b814776-a088-4ade-a494-0d43ca9e30f1?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/4b814776-a088-4ade-a494-0d43ca9e30f1",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 550
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "query": "",
+      "status": 201,
+      "durationMs": 4694
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 171
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 39
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/4b814776-a088-4ade-a494-0d43ca9e30f1?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/4b814776-a088-4ade-a494-0d43ca9e30f1",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 732
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "query": "",
+      "status": 201,
+      "durationMs": 2034
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/55ff5d75-7ed8-494d-9635-e89990a1f726?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/55ff5d75-7ed8-494d-9635-e89990a1f726",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 3648
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/55ff5d75-7ed8-494d-9635-e89990a1f726?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/55ff5d75-7ed8-494d-9635-e89990a1f726",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 3197
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions",
+      "query": "",
+      "status": 201,
+      "durationMs": 1783
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions",
+      "query": "",
+      "status": 409,
+      "durationMs": 149
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/e3fc268c-68dd-4e42-869c-b00b96a42bbc?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/e3fc268c-68dd-4e42-869c-b00b96a42bbc",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 713
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions",
+      "query": "",
+      "status": 201,
+      "durationMs": 1564
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/43b1b956-eac9-40f4-bd99-edc2c5dcb6b5?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/43b1b956-eac9-40f4-bd99-edc2c5dcb6b5",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 592
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/43b1b956-eac9-40f4-bd99-edc2c5dcb6b5?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/43b1b956-eac9-40f4-bd99-edc2c5dcb6b5",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 482
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "query": "",
+      "status": 201,
+      "durationMs": 2508
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 905
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 1055
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "query": "",
+      "status": 201,
+      "durationMs": 2149
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "query": "",
+      "status": 409,
+      "durationMs": 40
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "query": "",
+      "status": 422,
+      "durationMs": 332
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 191
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/43b1b956-eac9-40f4-bd99-edc2c5dcb6b5?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/43b1b956-eac9-40f4-bd99-edc2c5dcb6b5",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 668
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 1166
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/4b814776-a088-4ade-a494-0d43ca9e30f1?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/4b814776-a088-4ade-a494-0d43ca9e30f1",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 674
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/55ff5d75-7ed8-494d-9635-e89990a1f726?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/55ff5d75-7ed8-494d-9635-e89990a1f726",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 1248
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/4b814776-a088-4ade-a494-0d43ca9e30f1?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/4b814776-a088-4ade-a494-0d43ca9e30f1",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 639
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/55ff5d75-7ed8-494d-9635-e89990a1f726?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/55ff5d75-7ed8-494d-9635-e89990a1f726",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 1147
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720",
+      "query": "?dataMode=customer",
+      "status": 404,
+      "durationMs": 53
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 44
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/43b1b956-eac9-40f4-bd99-edc2c5dcb6b5?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/43b1b956-eac9-40f4-bd99-edc2c5dcb6b5",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 706
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 1196
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": "http://localhost:3192",
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "method": "POST",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations",
+      "query": "",
+      "status": 422,
+      "durationMs": 686
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 1152
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 52
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/43b1b956-eac9-40f4-bd99-edc2c5dcb6b5?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/43b1b956-eac9-40f4-bd99-edc2c5dcb6b5",
+      "query": "?dataMode=customer",
+      "status": 403,
+      "durationMs": 313
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049",
+      "query": "?dataMode=customer",
+      "status": 403,
+      "durationMs": 401
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 44
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/43b1b956-eac9-40f4-bd99-edc2c5dcb6b5?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/43b1b956-eac9-40f4-bd99-edc2c5dcb6b5",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 712
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 1197
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 60
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 50
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/43b1b956-eac9-40f4-bd99-edc2c5dcb6b5?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/43b1b956-eac9-40f4-bd99-edc2c5dcb6b5",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 602
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 1252
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 644
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 40
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/43b1b956-eac9-40f4-bd99-edc2c5dcb6b5?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/material-revisions/43b1b956-eac9-40f4-bd99-edc2c5dcb6b5",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 782
+    },
+    {
+      "transport": "actual-next-http-webpack",
+      "requestOrigin": null,
+      "nextInitUrl": "http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049?dataMode=customer",
+      "method": "GET",
+      "path": "/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/ca2b92fb-eef1-44c8-9608-794171fb7720/evaluations/6b73b4c4-1e27-4c16-91e6-7b2926708049",
+      "query": "?dataMode=customer",
+      "status": 200,
+      "durationMs": 1338
+    }
+  ],
+  "checks": {
+    "cancelNoWrite": true,
+    "lostMaterialAckSameKeyBodyAfterReload": true,
+    "lostEvaluationAckSameKeyBodyAfterReload": true,
+    "repeatedClickOneCommand": true,
+    "cas409DraftPreserved": true,
+    "newNativeResult3": true,
+    "oldMaterialLinkRunUnchanged": true,
+    "sameKeyReplay": true,
+    "otherBody409": true,
+    "missingEconomic422NoWrite": true,
+    "currentMember404": true,
+    "currentSourceProcess422Read200": true,
+    "currentSourceRead403Recovery": true,
+    "revisit": true,
+    "back": true,
+    "mobile390": true
+  },
+  "wholeJ08": "Representative partial replacement PASS; original whole compound acceptance not promoted"
+}

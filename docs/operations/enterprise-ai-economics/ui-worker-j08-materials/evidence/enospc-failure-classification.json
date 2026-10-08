@@ -1,0 +1,41 @@
+{
+  "failedRun": "browser-final-enabled",
+  "results": {
+    "pass": 1,
+    "fail": 3,
+    "skip": 0
+  },
+  "resource": "Playwright ENOSPC writes/mkdir/copy and corrupted trace zip; webpack cache+compiler ENOSPC logs",
+  "elements": [],
+  "serverSignals": [
+    " POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/3564ffbd-0eb9-4f52-b46c-2b896319fd3b/evaluations 409 in 28ms (next.js: 7ms, proxy.ts: 6ms, application-code: 15ms)",
+    " POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/3564ffbd-0eb9-4f52-b46c-2b896319fd3b/evaluations 422 in 252ms (next.js: 15ms, proxy.ts: 8ms, application-code: 229ms)",
+    " POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/3564ffbd-0eb9-4f52-b46c-2b896319fd3b/evaluations 422 in 472ms (next.js: 19ms, proxy.ts: 7ms, application-code: 446ms)",
+    " GET /enterprise/synthetic-server/prepare-customer-review 200 in 400ms (next.js: 70ms, application-code: 330ms)",
+    " GET /enterprise/synthetic-server/prepare-customer-review 200 in 839ms (next.js: 377ms, application-code: 462ms)",
+    " POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/1fd7a9cc-7dbd-43f6-b9ed-01349948de2e/evaluations 201 in 2.8s (next.js: 777ms, proxy.ts: 11ms, application-code: 2.0s)",
+    " POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/1fd7a9cc-7dbd-43f6-b9ed-01349948de2e/evaluations 201 in 507ms (next.js: 133ms, proxy.ts: 8ms, application-code: 366ms)",
+    " GET /enterprise/synthetic-server/prepare-customer-review 200 in 648ms (next.js: 180ms, application-code: 468ms)",
+    " POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/9e759b2f-65ff-4bbe-a474-e92d7eb9f430/evaluations 201 in 1913ms (next.js: 17ms, proxy.ts: 9ms, application-code: 1887ms)",
+    "<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOSPC: no space left on device, write",
+    " POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/9e759b2f-65ff-4bbe-a474-e92d7eb9f430/evaluations 201 in 2.1s (next.js: 19ms, proxy.ts: 8ms, application-code: 2.1s)",
+    " POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/9e759b2f-65ff-4bbe-a474-e92d7eb9f430/evaluations 503 in 648ms (next.js: 20ms, proxy.ts: 7ms, application-code: 621ms)",
+    " GET /enterprise/synthetic-server/prepare-customer-review 200 in 46ms (next.js: 5ms, application-code: 41ms)",
+    " POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/cc703bbd-0a9c-4c9f-851f-b43c2ad578bb/evaluations 201 in 1659ms (next.js: 21ms, proxy.ts: 9ms, application-code: 1629ms)",
+    " POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/cc703bbd-0a9c-4c9f-851f-b43c2ad578bb/evaluations 201 in 348ms (next.js: 22ms, proxy.ts: 8ms, application-code: 318ms)",
+    " GET /enterprise/synthetic-server/prepare-customer-review 200 in 56ms (next.js: 5ms, application-code: 51ms)",
+    " GET /enterprise/synthetic-server/prepare-customer-review 200 in 42ms (next.js: 4ms, application-code: 38ms)",
+    "殊?[Error: ENOSPC: no space left on device, write] {",
+    "  code: 'ENOSPC',",
+    "[Error: ENOSPC: no space left on device, write] {",
+    "  code: 'ENOSPC',",
+    "[Error: ENOSPC: no space left on device, write] {",
+    "  code: 'ENOSPC',",
+    "<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOSPC: no space left on device, write",
+    "<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: ENOSPC: no space left on device, write"
+  ],
+  "classification": "NativeTC element absence and initial panel absence are retained as UI observations during resource failure. No standalone source/type/root defect established. Same final source in freshDB sufficientspace actual full4cases PASS. Initial-review/page compilation failure coincides with compiler ENOSPC; precise missingelement request traceback not intact due truncatedtrace.",
+  "successfulFollowup": "browser-final-enabled-r2 expected4/unexpected0/skipped0",
+  "nativeTcMissingElementPrecededBy": "Actual Next evaluation POST503 is present in server log. Responsebody/request traceback not intact in truncated trace; no invented errorcode.",
+  "initialPanelMissingElementContext": "Compiler ENOSPC/page resource write failures logged; no standalone root rendering defect demonstrated."
+}

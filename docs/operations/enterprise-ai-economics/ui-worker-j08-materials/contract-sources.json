@@ -1,0 +1,72 @@
+{
+  "worktree": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7",
+  "branch": "codex/windows-enterprise-ui-v6v7",
+  "ownImplementation": {
+    "sha": "24273521ae5e32e97d0cb082e69ad2b9b06467dd",
+    "files": [
+      "src/app/enterprise/server/customer-review-preparation-client.tsx",
+      "src/app/enterprise/server/server-customer-review-initial-panel.tsx",
+      "src/app/enterprise/server/server-customer-review-materials-panel.tsx",
+      "src/app/enterprise/server/server-workspace-types.ts",
+      "src/infrastructure/api-client/enterprise-customer-material-api-client.ts",
+      "test/e2e/enterprise-ui-v6v7/customer-materials.spec.ts",
+      "test/support/enterprise-ui-j08-material-playwright.config.ts",
+      "test/support/enterprise-ui-j08-materials.ts",
+      "test/support/enterprise-ui-v6v7-server.ts",
+      "test/unit/infrastructure/api-client/enterprise-ui-customer-material-api-client.test.ts"
+    ],
+    "parentContract": "e2b0bbe76b0c42b283ffd7c682f5fb2514f8a9a7",
+    "receivingOnlyDoNotPick": "71b15df0dfd2b13b4dd36f62d2bf56c01cdd8bd2",
+    "productionBuild": "UNRUN pause requested during disk investigation",
+    "nextAction": "Report native6PASS plus resource failures without large execution"
+  },
+  "priorJ07": {
+    "source": "bdab44b12f4a2f93f598ec7614c01f0649185afb",
+    "report": "6d1d92c36de099859bdd537a09006239f7e1626f",
+    "files": 11
+  },
+  "parentMaterialsContract": "e2b0bbe76b0c42b283ffd7c682f5fb2514f8a9a7",
+  "typedImports": [
+    "src/domain/enterprise/customer-review-materials.ts",
+    "src/application/enterprise/use-cases/revise-customer-review-materials.ts",
+    "src/application/tca/evaluations.ts"
+  ],
+  "strictFactory": "src/infrastructure/http/routes/enterprise-customer-review-materials-api.ts",
+  "receivingOnlyDoNotPick": [
+    "39f2a00127c576af66dbd7476458f3a2b5d17bfa",
+    "71b15df0dfd2b13b4dd36f62d2bf56c01cdd8bd2"
+  ],
+  "exactParentLeafCount": 22,
+  "selectiveCommonWiring": "Parent-authorized receipt only: exact imports/materials composition block and schema export appended; keep separate from UI source commit. No backup adapter received.",
+  "endpointBase": "/api/organizations/{organizationId}/enterprise/customer-reviews/{reviewId}",
+  "handlers": [
+    {
+      "method": "POST",
+      "path": "/material-revisions",
+      "body": "Pick<ReviseCustomerReviewMaterialsInput,serviceId|period|expectedRevisionId|expectedGeneration|changes>",
+      "returns": "CustomerReviewMaterialRevision",
+      "key": "UUID Idempotency-Key"
+    },
+    {
+      "method": "GET",
+      "path": "/material-revisions/{revisionId}?dataMode=customer",
+      "returns": "CustomerReviewMaterialRevision"
+    },
+    {
+      "method": "POST",
+      "path": "/evaluations",
+      "body": "Pick<EvaluateCustomerReviewMaterialsInput,materialRevisionId|expectedGeneration|evaluationKind>",
+      "returns": "CustomerReviewEvaluationLink",
+      "key": "UUID Idempotency-Key"
+    },
+    {
+      "method": "GET",
+      "path": "/evaluations/{evaluationLinkId}?dataMode=customer",
+      "returns": "CustomerReviewEvaluationLink"
+    }
+  ],
+  "casConflict": "409 details.currentHead revisionId/generation; preserve draft and explicitly adopt current head",
+  "writerFlag": "ENTERPRISE_CUSTOMER_REVIEW_WRITES_ENABLED; default false",
+  "parentReportedOnly": "Parent materials 18 and related169 with3 overlap PASS; not independently rerun by this UI worker. Own checkout is the selective receipt atop previous UI baseline, not the entire e2 parent tree.",
+  "scope": "E07-2~8 and E08-4 UI-owned followup; no full55/180 acceptance or customer sign-off claim"
+}

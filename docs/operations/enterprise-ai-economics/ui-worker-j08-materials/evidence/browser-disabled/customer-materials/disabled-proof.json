@@ -1,0 +1,73 @@
+{
+  "before": {
+    "billing_heads": 0,
+    "billing_imports": 0,
+    "billing_admissions": 0,
+    "billing_mapping_revisions": 0,
+    "review_signals": 0,
+    "customer_materials": 0,
+    "customer_evaluations": 0,
+    "customer_material_commands": 0,
+    "customer_reviews": 0,
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 2,
+    "datasets": 2,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 38,
+    "completed_keys": 2
+  },
+  "after": {
+    "billing_heads": 0,
+    "billing_imports": 0,
+    "billing_admissions": 0,
+    "billing_mapping_revisions": 0,
+    "review_signals": 0,
+    "customer_materials": 0,
+    "customer_evaluations": 0,
+    "customer_material_commands": 0,
+    "customer_reviews": 0,
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 1,
+    "imports": 2,
+    "datasets": 2,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 38,
+    "completed_keys": 2
+  },
+  "responses": [
+    {
+      "path": "material-revisions",
+      "status": 422,
+      "body": {
+        "code": "ENGINE_VERSION_UNAVAILABLE",
+        "message": "요청한 계산 엔진 버전으로 계산할 수 없다.",
+        "retryable": false,
+        "requestId": "ded65ce2-9471-4edf-951c-2e22576ccd6e"
+      }
+    },
+    {
+      "path": "evaluations",
+      "status": 422,
+      "body": {
+        "code": "ENGINE_VERSION_UNAVAILABLE",
+        "message": "요청한 계산 엔진 버전으로 계산할 수 없다.",
+        "retryable": false,
+        "requestId": "5fa6965c-51ac-4d76-b9fd-54e250d5f552"
+      }
+    }
+  ],
+  "scope": "Synthetic writer off; actual compiled Next HTTP"
+}

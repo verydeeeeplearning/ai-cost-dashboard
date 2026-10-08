@@ -1,0 +1,21 @@
+[codex/windows-enterprise-ui-v6v7 71b15df0] chore: 승인된 J08 자료·native 평가 leaf 수신(UI 전용)
+ 24 files changed, 34381 insertions(+)
+ create mode 100644 drizzle/0046_customer_review_materials.sql
+ create mode 100644 drizzle/meta/0046_snapshot.json
+ create mode 100644 src/app/api/organizations/[organizationId]/enterprise/customer-reviews/[reviewId]/evaluations/[evaluationLinkId]/route.ts
+ create mode 100644 src/app/api/organizations/[organizationId]/enterprise/customer-reviews/[reviewId]/evaluations/route.ts
+ create mode 100644 src/app/api/organizations/[organizationId]/enterprise/customer-reviews/[reviewId]/material-revisions/[revisionId]/route.ts
+ create mode 100644 src/app/api/organizations/[organizationId]/enterprise/customer-reviews/[reviewId]/material-revisions/route.ts
+ create mode 100644 src/application/enterprise/ports/customer-review-evaluation-dispatcher.ts
+ create mode 100644 src/application/enterprise/ports/customer-review-material-repository.ts
+ create mode 100644 src/application/enterprise/ports/customer-review-material-resolver.ts
+ create mode 100644 src/application/enterprise/ports/customer-review-material-unit-of-work.ts
+ create mode 100644 src/application/enterprise/use-cases/revise-customer-review-materials.ts
+ create mode 100644 src/domain/enterprise/customer-review-materials.ts
+ create mode 100644 src/infrastructure/db/customer-review-material-unit-of-work.ts
+ create mode 100644 src/infrastructure/db/repositories/customer-review-material-repository.ts
+ create mode 100644 src/infrastructure/db/repositories/customer-review-material-resolver.ts
+ create mode 100644 src/infrastructure/db/repositories/customer-review-native-dispatcher.ts
+ create mode 100644 src/infrastructure/db/schema/customer-review-materials.ts
+ create mode 100644 src/infrastructure/http/routes/enterprise-customer-review-materials-api.ts
+ create mode 100644 src/infrastructure/persistence/customer-review-material-schema.ts

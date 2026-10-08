@@ -1,0 +1,96 @@
+
+Running 4 tests using 1 worker
+
+(node:78068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:137:5 ??J08 遺遺??먯옣 援먯껜쨌??TC쨌怨쇨굅 遺덈?쨌?묐떟?좎떎쨌CAS 珥덉븞쨌?꾩옱沅뚰븳쨌紐⑤컮??(55.0s)
+(node:73604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:441:5 ??J08 ?덉쭏 ?쇰? ?쒖텧怨?紐낆떆 ?쒓굅??誘몄엯?샕룻빀???섏〈쨌怨쇨굅 ?됯?瑜?蹂댁〈?쒕떎 (9.5s)
+  x  3 test\e2e\enterprise-ui-v6v7\customer-preparation.spec.ts:4:5 ??J08 以鍮?怨꾩빟留??ㅽ뻾: 鍮??앸퀎?먃룸??낆닔쨌遺遺?mock 釉뚮씪?곗? 湲곕줉 쨌 痍⑥냼/諛섎났/紐⑤컮???щ갑臾?쨌 ?쒕쾭 蹂듭젣 誘몄떎??(7.3s)
+(node:70820) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:46:5 ??J08 珥덇린 ?낅젰?쒕쭔 ?ㅼ젣 ?쒕쾭 ??Β룹쓳?듭쑀??媛숈?UUID?ъ떆?꽷룻쁽?ш텒?쑣룹옱諛⑸Ц쨌mock遺꾨━쨌紐⑤컮??(33.0s)
+
+
+  1) test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:137:5 ??J08 遺遺??먯옣 援먯껜쨌??TC쨌怨쇨굅 遺덈?쨌?묐떟?좎떎쨌CAS 珥덉븞쨌?꾩옱沅뚰븳쨌紐⑤컮??
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: '怨좎젙 ?먮즺 遺遺?援먯껜쨌???됯?', exact: true }).getByTestId('customer-native-tca')
+    Expected substring: "?뚮젮吏?遺遺?20 USD"
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: '怨좎젙 ?먮즺 遺遺?援먯껜쨌???됯?', exact: true }).getByTestId('customer-native-tca') with timeout 30000ms
+      - waiting for getByRole('region', { name: '怨좎젙 ?먮즺 遺遺?援먯껜쨌???됯?', exact: true }).getByTestId('customer-native-tca')
+
+
+      279 |   expect(second.value.payloadHash).not.toBe(first.value.payloadHash)
+      280 |   await confirm(page, 'evaluation')
+    > 281 |   await expect(p.getByTestId('customer-native-tca')).toContainText('?뚮젮吏?遺遺?20 USD')
+          |                                                      ^
+      282 |   const secondEval = await readEvaluation(page, request),
+      283 |     secondNative = await native(request, secondEval)
+      284 |   expect(secondEval.run.runId).not.toBe(firstEval.run.runId)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:281:54
+
+    Error: apiRequestContext._wrapApiCall: ENOSPC: no space left on device, write
+
+    Error: apiRequestContext._wrapApiCall: ENOSPC: no space left on device, write
+
+    Error: browserContext._wrapApiCall: ENOSPC: no space left on device, write
+
+    Error: End of central directory record signature not found. Either not a zip file, or file is truncated.
+
+  2) test\e2e\enterprise-ui-v6v7\customer-preparation.spec.ts:4:5 ??J08 以鍮?怨꾩빟留??ㅽ뻾: 鍮??앸퀎?먃룸??낆닔쨌遺遺?mock 釉뚮씪?곗? 湲곕줉 쨌 痍⑥냼/諛섎났/紐⑤컮???щ갑臾?쨌 ?쒕쾭 蹂듭젣 誘몄떎??
+
+    Error: browserContext.close: ENOSPC: no space left on device, write
+
+    Error: ENOSPC: no space left on device, mkdir 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\output\enterprise-ui-v6v7\j08-materials\browser-final-enabled\browser\customer-preparation-J08-以-c81d4-쨌-痍⑥냼-諛섎났-紐⑤컮???щ갑臾?쨌-?쒕쾭-蹂듭젣-誘몄떎??
+
+    attachment #1: trace (application/zip) ?????????????????????????????????????????????????????????
+    output\enterprise-ui-v6v7\j08-materials\browser-final-enabled\browser\customer-preparation-J08-以-c81d4-쨌-痍⑥냼-諛섎났-紐⑤컮???щ갑臾?쨌-?쒕쾭-蹂듭젣-誘몄떎??trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace output\enterprise-ui-v6v7\j08-materials\browser-final-enabled\browser\customer-preparation-J08-以-c81d4-쨌-痍⑥냼-諛섎났-紐⑤컮???щ갑臾?쨌-?쒕쾭-蹂듭젣-誘몄떎??trace.zip
+
+    ????????????????????????????????????????????????????????????????????????????????????????????????
+
+  3) test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:46:5 ??J08 珥덇린 ?낅젰?쒕쭔 ?ㅼ젣 ?쒕쾭 ??Β룹쓳?듭쑀??媛숈?UUID?ъ떆?꽷룻쁽?ш텒?쑣룹옱諛⑸Ц쨌mock遺꾨━쨌紐⑤컮??
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator: getByRole('region', { name: '?쒕쾭 珥덇린 怨좉컼 ?낅젰?????, exact: true }).getByRole('button', { name: '???쒕쾭 珥덇린 ?낅젰??????뺤씤', exact: true })
+    Expected: enabled
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeEnabled" getByRole('region', { name: '?쒕쾭 珥덇린 怨좉컼 ?낅젰?????, exact: true }).getByRole('button', { name: '???쒕쾭 珥덇린 ?낅젰??????뺤씤', exact: true }) with timeout 30000ms
+      - waiting for getByRole('region', { name: '?쒕쾭 珥덇린 怨좉컼 ?낅젰?????, exact: true }).getByRole('button', { name: '???쒕쾭 珥덇린 ?낅젰??????뺤씤', exact: true })
+
+
+      60 |   const panel = page.getByRole('region', { name: '?쒕쾭 珥덇린 怨좉컼 ?낅젰?????, exact: true }),
+      61 |     open = panel.getByRole('button', { name: '???쒕쾭 珥덇린 ?낅젰??????뺤씤', exact: true })
+    > 62 |   await expect(open).toBeEnabled()
+         |                      ^
+      63 |   await open.click()
+      64 |   await page.getByRole('button', { name: '?쒕쾭 珥덇린 ?낅젰?????痍⑥냼', exact: true }).click()
+      65 |   expect((await stats(request)).counts).toEqual(before.counts)
+        at C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:62:22
+
+    Error: apiRequestContext._wrapApiCall: ENOSPC: no space left on device, copyfile 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\output\enterprise-ui-v6v7\j08-materials\browser-final-enabled\browser\.playwright-artifacts-2\traces\0bdcaaae20eb235251e3-08258bd4a0d6c4f9cf1c-recording2.network' -> 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\output\enterprise-ui-v6v7\j08-materials\browser-final-enabled\browser\.playwright-artifacts-2\traces\0bdcaaae20eb235251e3-08258bd4a0d6c4f9cf1c-recording2-pwnetcopy-1.network'
+
+    Error: apiRequestContext._wrapApiCall: ENOSPC: no space left on device, write
+
+    Error: browserContext._wrapApiCall: ENOSPC: no space left on device, copyfile 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\output\enterprise-ui-v6v7\j08-materials\browser-final-enabled\browser\.playwright-artifacts-2\traces\0bdcaaae20eb235251e3-08258bd4a0d6c4f9cf1c.network' -> 'C:\Users\aquap\Documents\Codex\2026-10-07\task\enterprise-ui-v6v7\output\enterprise-ui-v6v7\j08-materials\browser-final-enabled\browser\.playwright-artifacts-2\traces\0bdcaaae20eb235251e3-08258bd4a0d6c4f9cf1c-pwnetcopy-1.network'
+
+    Error: End of central directory record signature not found. Either not a zip file, or file is truncated.
+
+  3 failed
+    test\e2e\enterprise-ui-v6v7\customer-materials.spec.ts:137:5 ??J08 遺遺??먯옣 援먯껜쨌??TC쨌怨쇨굅 遺덈?쨌?묐떟?좎떎쨌CAS 珥덉븞쨌?꾩옱沅뚰븳쨌紐⑤컮??
+    test\e2e\enterprise-ui-v6v7\customer-preparation.spec.ts:4:5 ??J08 以鍮?怨꾩빟留??ㅽ뻾: 鍮??앸퀎?먃룸??낆닔쨌遺遺?mock 釉뚮씪?곗? 湲곕줉 쨌 痍⑥냼/諛섎났/紐⑤컮???щ갑臾?쨌 ?쒕쾭 蹂듭젣 誘몄떎??
+    test\e2e\enterprise-ui-v6v7\customer-review-server.spec.ts:46:5 ??J08 珥덇린 ?낅젰?쒕쭔 ?ㅼ젣 ?쒕쾭 ??Β룹쓳?듭쑀??媛숈?UUID?ъ떆?꽷룻쁽?ш텒?쑣룹옱諛⑸Ц쨌mock遺꾨━쨌紐⑤컮??
+  1 passed (1.8m)

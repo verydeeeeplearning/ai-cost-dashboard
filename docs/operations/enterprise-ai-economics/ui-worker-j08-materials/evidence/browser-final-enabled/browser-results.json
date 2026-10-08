@@ -1,0 +1,330 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config=test/support/enterprise-ui-j08-material-playwright.config.ts",
+      "--grep-invert=writer 비활성"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-j08-material-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/j08-materials/browser-final-enabled/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+        "testIgnore": [],
+        "testMatch": [
+          "customer-materials.spec.ts",
+          "customer-review-server.spec.ts",
+          "customer-preparation.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j08-materials\\browser-final-enabled\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "customer-materials.spec.ts",
+      "file": "customer-materials.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안·현재권한·모바일",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 55027,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-native-tca')\nExpected substring: \u001b[32m\"알려진 부분 20 USD\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-native-tca') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-native-tca')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-native-tca')\nExpected substring: \u001b[32m\"알려진 부분 20 USD\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-native-tca') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-native-tca')\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts:281:54",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts",
+                      "column": 54,
+                      "line": 281
+                    },
+                    "snippet": "  279 |   expect(second.value.payloadHash).not.toBe(first.value.payloadHash)\n  280 |   await confirm(page, 'evaluation')\n> 281 |   await expect(p.getByTestId('customer-native-tca')).toContainText('알려진 부분 20 USD')\n      |                                                      ^\n  282 |   const secondEval = await readEvaluation(page, request),\n  283 |     secondNative = await native(request, secondEval)\n  284 |   expect(secondEval.run.runId).not.toBe(firstEval.run.runId)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts",
+                        "column": 54,
+                        "line": 281
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-native-tca')\nExpected substring: \u001b[32m\"알려진 부분 20 USD\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-native-tca') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-native-tca')\u001b[22m\n\n\n  279 |   expect(second.value.payloadHash).not.toBe(first.value.payloadHash)\n  280 |   await confirm(page, 'evaluation')\n> 281 |   await expect(p.getByTestId('customer-native-tca')).toContainText('알려진 부분 20 USD')\n      |                                                      ^\n  282 |   const secondEval = await readEvaluation(page, request),\n  283 |     secondNative = await native(request, secondEval)\n  284 |   expect(secondEval.run.runId).not.toBe(firstEval.run.runId)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts:281:54"
+                    },
+                    {
+                      "message": "Error: apiRequestContext._wrapApiCall: ENOSPC: no space left on device, write"
+                    },
+                    {
+                      "message": "Error: apiRequestContext._wrapApiCall: ENOSPC: no space left on device, write"
+                    },
+                    {
+                      "message": "Error: browserContext._wrapApiCall: ENOSPC: no space left on device, write"
+                    },
+                    {
+                      "message": "Error: End of central directory record signature not found. Either not a zip file, or file is truncated."
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T22:17:39.897Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts",
+                    "column": 54,
+                    "line": 281
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2acf759a79d044c280ef-4632f8a7d3841ac259e9",
+          "file": "customer-materials.spec.ts",
+          "line": 137,
+          "column": 5
+        },
+        {
+          "title": "J08 품질 일부 제출과 명시 제거는 미입수·합성 의존·과거 평가를 보존한다",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9536,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T22:18:35.761Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "2acf759a79d044c280ef-c937725459232e79c79a",
+          "file": "customer-materials.spec.ts",
+          "line": 441,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "customer-preparation.spec.ts",
+      "file": "customer-preparation.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J08 준비 계약만 실행: 빈 식별자·미입수·부분 mock 브라우저 기록 · 취소/반복/모바일 재방문 · 서버 복제 미실행",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 7299,
+                  "error": {
+                    "message": "Error: browserContext.close: ENOSPC: no space left on device, write",
+                    "stack": "Error: browserContext.close: ENOSPC: no space left on device, write"
+                  },
+                  "errors": [
+                    {
+                      "message": "Error: browserContext.close: ENOSPC: no space left on device, write"
+                    },
+                    {
+                      "message": "Error: ENOSPC: no space left on device, mkdir 'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j08-materials\\browser-final-enabled\\browser\\customer-preparation-J08-준-c81d4-·-취소-반복-모바일-재방문-·-서버-복제-미실행'"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T22:18:45.572Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j08-materials\\browser-final-enabled\\browser\\customer-preparation-J08-준-c81d4-·-취소-반복-모바일-재방문-·-서버-복제-미실행\\trace.zip"
+                    }
+                  ]
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "79c3b152fb48b2ef6970-426a49fbfb26e5653ff4",
+          "file": "customer-preparation.spec.ts",
+          "line": 4,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "customer-review-server.spec.ts",
+      "file": "customer-review-server.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J08 초기 입력서만 실제 서버 저장·응답유실 같은UUID재시도·현재권한·재방문·mock분리·모바일",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 32954,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-review-server.spec.ts:62:22",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-review-server.spec.ts",
+                      "column": 22,
+                      "line": 62
+                    },
+                    "snippet": "  60 |   const panel = page.getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }),\n  61 |     open = panel.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\n> 62 |   await expect(open).toBeEnabled()\n     |                      ^\n  63 |   await open.click()\n  64 |   await page.getByRole('button', { name: '서버 초기 입력서 저장 취소', exact: true }).click()\n  65 |   expect((await stats(request)).counts).toEqual(before.counts)"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-review-server.spec.ts",
+                        "column": 22,
+                        "line": 62
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeEnabled\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\nExpected: enabled\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeEnabled\" getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true }) with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }).getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\u001b[22m\n\n\n  60 |   const panel = page.getByRole('region', { name: '서버 초기 고객 입력서 저장', exact: true }),\n  61 |     open = panel.getByRole('button', { name: '새 서버 초기 입력서 저장 확인', exact: true })\n> 62 |   await expect(open).toBeEnabled()\n     |                      ^\n  63 |   await open.click()\n  64 |   await page.getByRole('button', { name: '서버 초기 입력서 저장 취소', exact: true }).click()\n  65 |   expect((await stats(request)).counts).toEqual(before.counts)\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-review-server.spec.ts:62:22"
+                    },
+                    {
+                      "message": "Error: apiRequestContext._wrapApiCall: ENOSPC: no space left on device, copyfile 'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j08-materials\\browser-final-enabled\\browser\\.playwright-artifacts-2\\traces\\0bdcaaae20eb235251e3-08258bd4a0d6c4f9cf1c-recording2.network' -> 'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j08-materials\\browser-final-enabled\\browser\\.playwright-artifacts-2\\traces\\0bdcaaae20eb235251e3-08258bd4a0d6c4f9cf1c-recording2-pwnetcopy-1.network'"
+                    },
+                    {
+                      "message": "Error: apiRequestContext._wrapApiCall: ENOSPC: no space left on device, write"
+                    },
+                    {
+                      "message": "Error: browserContext._wrapApiCall: ENOSPC: no space left on device, copyfile 'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j08-materials\\browser-final-enabled\\browser\\.playwright-artifacts-2\\traces\\0bdcaaae20eb235251e3-08258bd4a0d6c4f9cf1c.network' -> 'C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j08-materials\\browser-final-enabled\\browser\\.playwright-artifacts-2\\traces\\0bdcaaae20eb235251e3-08258bd4a0d6c4f9cf1c-pwnetcopy-1.network'"
+                    },
+                    {
+                      "message": "Error: End of central directory record signature not found. Either not a zip file, or file is truncated."
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T22:18:53.469Z",
+                  "annotations": [],
+                  "attachments": [],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-review-server.spec.ts",
+                    "column": 22,
+                    "line": 62
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0bdcaaae20eb235251e3-08258bd4a0d6c4f9cf1c",
+          "file": "customer-review-server.spec.ts",
+          "line": 46,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T22:17:39.293Z",
+    "duration": 107622.336,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

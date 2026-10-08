@@ -1,0 +1,245 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\node_modules\\playwright\\cli.js",
+      "test",
+      "--config=test/support/enterprise-ui-j08-material-playwright.config.ts",
+      "--grep=부분 원장|품질 일부"
+    ],
+    "configFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\support\\enterprise-ui-j08-material-playwright.config.ts",
+    "rootDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/output/enterprise-ui-v6v7/j08-materials/browser-enabled-r2/browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/aquap/Documents/Codex/2026-10-07/task/enterprise-ui-v6v7/test/e2e/enterprise-ui-v6v7",
+        "testIgnore": [],
+        "testMatch": [
+          "customer-materials.spec.ts",
+          "customer-review-server.spec.ts",
+          "customer-preparation.spec.ts"
+        ],
+        "timeout": 300000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j08-materials\\browser-enabled-r2\\browser-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "customer-materials.spec.ts",
+      "file": "customer-materials.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "J08 부분 원장 교체·새 TC·과거 불변·응답유실·CAS 초안·현재권한·모바일",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 300000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 15691,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m403\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m403\u001b[39m\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts:168:31",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts",
+                      "column": 31,
+                      "line": 168
+                    },
+                    "snippet": "  166 |   await page.route('**/material-revisions', async (route) => {\n  167 |     const response = await route.fetch()\n> 168 |     expect(response.status()).toBe(201)\n      |                               ^\n  169 |     lostMaterial = await response.json()\n  170 |     await route.fulfill({\n  171 |       status: 503,"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts",
+                        "column": 31,
+                        "line": 168
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m201\u001b[39m\nReceived: \u001b[31m403\u001b[39m\n\n  166 |   await page.route('**/material-revisions', async (route) => {\n  167 |     const response = await route.fetch()\n> 168 |     expect(response.status()).toBe(201)\n      |                               ^\n  169 |     lostMaterial = await response.json()\n  170 |     await route.fulfill({\n  171 |       status: 503,\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts:168:31"
+                    },
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts",
+                        "column": 38,
+                        "line": 177
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByRole('alert')\nExpected substring: \u001b[32m\"HTTP 503\"\u001b[39m\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByRole('alert') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByRole('alert')\u001b[22m\n\u001b[2m  - Test ended.\u001b[22m\n\n\n  175 |   })\n  176 |   await confirm(page, 'material', true)\n> 177 |   await expect(p.getByRole('alert')).toContainText('HTTP 503')\n      |                                      ^\n  178 |   expect(network).toHaveLength(1)\n  179 |   const afterLostMaterial = await stats(request)\n  180 |   expect(afterLostMaterial.counts.customer_materials).toBe(\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts:177:38"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T22:02:02.321Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j08-materials\\browser-enabled-r2\\browser\\customer-materials-J08-부분--f3063-·과거-불변·응답유실·CAS-초안·현재권한·모바일\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j08-materials\\browser-enabled-r2\\browser\\customer-materials-J08-부분--f3063-·과거-불변·응답유실·CAS-초안·현재권한·모바일\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j08-materials\\browser-enabled-r2\\browser\\customer-materials-J08-부분--f3063-·과거-불변·응답유실·CAS-초안·현재권한·모바일\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts",
+                    "column": 31,
+                    "line": 168
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2acf759a79d044c280ef-4632f8a7d3841ac259e9",
+          "file": "customer-materials.spec.ts",
+          "line": 137,
+          "column": 5
+        },
+        {
+          "title": "J08 품질 일부 제출과 명시 제거는 미입수·합성 의존·과거 평가를 보존한다",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 180000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 32712,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-material-fixed')\nExpected substring: \u001b[32m\"quality.reviewMinutes\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-material-fixed') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-material-fixed')\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-material-fixed')\nExpected substring: \u001b[32m\"quality.reviewMinutes\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-material-fixed') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-material-fixed')\u001b[22m\n\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts:452:58",
+                    "location": {
+                      "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts",
+                      "column": 58,
+                      "line": 452
+                    },
+                    "snippet": "  450 |   await p.getByLabel('quality · 합성 최종 품질 모집단 1건', { exact: true }).check()\n  451 |   await confirm(page, 'material')\n> 452 |   await expect(p.getByTestId('customer-material-fixed')).toContainText('quality.reviewMinutes')\n      |                                                          ^\n  453 |   const first = await readMaterial(page, request)\n  454 |   expect(first.value.requirements[0]!.providedFields).toEqual([\n  455 |     'qualityPopulation',"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts",
+                        "column": 58,
+                        "line": 452
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-material-fixed')\nExpected substring: \u001b[32m\"quality.reviewMinutes\"\u001b[39m\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-material-fixed') with timeout 30000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('region', { name: '고정 자료 부분 교체·새 평가', exact: true }).getByTestId('customer-material-fixed')\u001b[22m\n\n\n  450 |   await p.getByLabel('quality · 합성 최종 품질 모집단 1건', { exact: true }).check()\n  451 |   await confirm(page, 'material')\n> 452 |   await expect(p.getByTestId('customer-material-fixed')).toContainText('quality.reviewMinutes')\n      |                                                          ^\n  453 |   const first = await readMaterial(page, request)\n  454 |   expect(first.value.requirements[0]!.providedFields).toEqual([\n  455 |     'qualityPopulation',\n    at C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts:452:58"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-10-08T22:02:18.974Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "screenshot",
+                      "contentType": "image/png",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j08-materials\\browser-enabled-r2\\browser\\customer-materials-J08-품질--8b904-시-제거는-미입수·합성-의존·과거-평가를-보존한다\\test-failed-1.png"
+                    },
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j08-materials\\browser-enabled-r2\\browser\\customer-materials-J08-품질--8b904-시-제거는-미입수·합성-의존·과거-평가를-보존한다\\error-context.md"
+                    },
+                    {
+                      "name": "trace",
+                      "contentType": "application/zip",
+                      "path": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\output\\enterprise-ui-v6v7\\j08-materials\\browser-enabled-r2\\browser\\customer-materials-J08-품질--8b904-시-제거는-미입수·합성-의존·과거-평가를-보존한다\\trace.zip"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "C:\\Users\\aquap\\Documents\\Codex\\2026-10-07\\task\\enterprise-ui-v6v7\\test\\e2e\\enterprise-ui-v6v7\\customer-materials.spec.ts",
+                    "column": 58,
+                    "line": 452
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "2acf759a79d044c280ef-c937725459232e79c79a",
+          "file": "customer-materials.spec.ts",
+          "line": 441,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-10-08T22:02:01.896Z",
+    "duration": 50402.876000000004,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,474 @@
+{
+  "first": {
+    "id": "914318ca-1253-4246-946f-f8905b6ab769",
+    "format": "ai-cost-dashboard/customer-review-materials",
+    "period": {
+      "end": "2026-10-08T22:26:02.902Z",
+      "start": "2026-10-01T00:00:00.000Z",
+      "timeZone": "UTC"
+    },
+    "dataMode": "customer",
+    "reviewId": "6ac109fa-ee9f-49a6-9e22-c3330e2f8137",
+    "createdAt": "2026-10-08T22:29:24.356Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+    "generation": 1,
+    "derivedFrom": {
+      "relationship": "audit_only",
+      "fixtureRevisionId": "DEMO-OPS-MONTH-r1"
+    },
+    "payloadHash": "bfc1abc8c28da9600cb60927c6bbfeee5eba56b63380661193cf97281ed917c0",
+    "completeness": "partial",
+    "requirements": [
+      {
+        "key": "quality",
+        "status": "partial",
+        "materials": [
+          {
+            "period": {
+              "end": "2026-10-08T22:26:02.902Z",
+              "start": "2026-10-01T00:00:00.000Z",
+              "timeZone": "UTC"
+            },
+            "lineage": [
+              {
+                "dataMode": "customer",
+                "revisionId": "e1be668f-a621-4ff6-9fc7-2f255865d8a7",
+                "payloadHash": "66c163b086e5b41c02430c2295acf3666d865823482f158968dfd7019696bae6",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "d11371b4-f755-4f96-ab26-70e8d28872a2",
+                "payloadHash": "a071ca12a7f602234c8bdbf7229ac279154af7b819617fdcfb9c302727294456",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "b7e7bdee-833a-4df3-9eec-eba2fe39f0ca",
+                "payloadHash": "86ea084657cf0077197d9200dba4d9021b3a89887b4ad1ddd89c72a7ab068bb9",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "b97ac81c-a89c-4ddf-af69-89dc1b193524",
+                "payloadHash": "d5048b43b36af82caa8fbe49db7366e0610228931d3356eac9bd3ffdd0dfb57b",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "094c2488-c512-4031-8866-5351620cb345",
+                "payloadHash": "9a3646dc89db462a8f0eca4edae669de48a1987e0652ce2b4eeeb1a26101bd16",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "922ad1e7-a3fe-47fb-aa7c-5b8ceae79582",
+                "payloadHash": "0911799c25a5f3c41278da3c71a66ea2ba110f1f6738d4b854114bc50fb3f9c7",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              },
+              {
+                "dataMode": "customer",
+                "revisionId": "4b51c17c-c5dd-4abe-80c2-88d697f40acc",
+                "payloadHash": "cb4a3e683dc6bb9a852d0662e447061f08adf16d1c1858456243312b55a64969",
+                "organizationId": "00000000-0000-4000-8000-000000000201",
+                "syntheticDependency": true
+              }
+            ],
+            "dataMode": "customer",
+            "reference": {
+              "kind": "measurement_dataset",
+              "revisionId": "e1be668f-a621-4ff6-9fc7-2f255865d8a7",
+              "payloadHash": "66c163b086e5b41c02430c2295acf3666d865823482f158968dfd7019696bae6"
+            },
+            "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+            "fixedSources": [
+              {
+                "reference": {
+                  "scope": "organization",
+                  "dataMode": "customer",
+                  "dataType": "synthetic_fixture",
+                  "revisionId": "922ad1e7-a3fe-47fb-aa7c-5b8ceae79582",
+                  "organizationId": "00000000-0000-4000-8000-000000000201",
+                  "applicabilityRevisionId": "4b51c17c-c5dd-4abe-80c2-88d697f40acc"
+                },
+                "rightsRevisionId": "094c2488-c512-4031-8866-5351620cb345"
+              }
+            ],
+            "schemaVersion": 1,
+            "organizationId": "00000000-0000-4000-8000-000000000201",
+            "providedFields": [
+              {
+                "path": "records.outcome.status",
+                "field": "acceptedOutcomes",
+                "semantic": "accepted_outcome_count",
+                "valueHash": "8d67d884806be05aced9167daf9464c3e1e36375f4919a531de9c15e6641163b",
+                "lineageRevisionIds": [
+                  "e1be668f-a621-4ff6-9fc7-2f255865d8a7",
+                  "d11371b4-f755-4f96-ab26-70e8d28872a2",
+                  "b7e7bdee-833a-4df3-9eec-eba2fe39f0ca",
+                  "b97ac81c-a89c-4ddf-af69-89dc1b193524",
+                  "094c2488-c512-4031-8866-5351620cb345",
+                  "922ad1e7-a3fe-47fb-aa7c-5b8ceae79582",
+                  "4b51c17c-c5dd-4abe-80c2-88d697f40acc"
+                ]
+              }
+            ],
+            "unavailableReason": null,
+            "nativeSchemaVersion": 1,
+            "syntheticDependency": true
+          }
+        ],
+        "disposition": "required",
+        "missingFields": [
+          "qualityPopulation",
+          "reviewMinutes"
+        ],
+        "providedFields": [
+          "acceptedOutcomes"
+        ],
+        "requiredFields": [
+          "qualityPopulation",
+          "acceptedOutcomes",
+          "reviewMinutes"
+        ]
+      }
+    ],
+    "approvalState": "not_approved",
+    "missingFields": [
+      "quality.qualityPopulation",
+      "quality.reviewMinutes"
+    ],
+    "schemaVersion": 1,
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "parentRevisionId": null,
+    "publicReferences": [],
+    "reviewRevisionId": "db9d66a2-46a6-428c-82c1-a1816829529e",
+    "customerConnection": "CUSTOMER-01~05",
+    "syntheticDependency": true,
+    "submittedRequirementKeys": [
+      "quality"
+    ],
+    "unsubmittedRequirementKeys": [],
+    "remainingSyntheticDependencies": [
+      "quality.qualityPopulation",
+      "quality.reviewMinutes",
+      "quality.acceptedOutcomes"
+    ]
+  },
+  "firstEval": {
+    "id": "4d5d9db6-88c3-4476-93da-7715b8d289b9",
+    "run": {
+      "runId": "32499e37-fe48-449f-bf8d-23731e190c07",
+      "format": "ai-cost-dashboard/result",
+      "period": {
+        "end": "2026-10-08T22:26:02.902Z",
+        "start": "2026-10-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "version": 3,
+      "dataMode": "customer",
+      "inputHash": "d8e6e0596c614dbee1f7b87d28698149a6a3d4421dd9a331418feeab25ffb98a",
+      "nextInput": [
+        "quality.qualityPopulation",
+        "quality.reviewMinutes"
+      ],
+      "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+      "resultHash": "b8c674a7d61a63fa85ce8c2523d536e534ab1b4e6c729e47ab4638b7b0af8258",
+      "resultState": "partial",
+      "engineVersion": "tca-1.0.0",
+      "missingFields": [
+        "quality.qualityPopulation",
+        "quality.reviewMinutes"
+      ],
+      "evaluationKind": "tca",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "materialRevisionId": "914318ca-1253-4246-946f-f8905b6ab769",
+      "syntheticDependency": true,
+      "materialManifestHash": "bfc1abc8c28da9600cb60927c6bbfeee5eba56b63380661193cf97281ed917c0",
+      "remainingSyntheticDependencies": [
+        "quality.qualityPopulation",
+        "quality.reviewMinutes",
+        "quality.acceptedOutcomes"
+      ]
+    },
+    "format": "ai-cost-dashboard/customer-review-evaluation-link",
+    "dataMode": "customer",
+    "reviewId": "6ac109fa-ee9f-49a6-9e22-c3330e2f8137",
+    "createdAt": "2026-10-08T22:29:27.302Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "payloadHash": "980b0e71406280df3c6dc12f9f89bd8c7f8ad7fea8736781e3c63924f693f931",
+    "resultLabel": "synthetic_dependent",
+    "approvalState": "not_approved",
+    "schemaVersion": 1,
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "reviewRevisionId": "db9d66a2-46a6-428c-82c1-a1816829529e",
+    "customerConnection": "CUSTOMER-01~05",
+    "materialRevisionId": "914318ca-1253-4246-946f-f8905b6ab769",
+    "materialManifestHash": "bfc1abc8c28da9600cb60927c6bbfeee5eba56b63380661193cf97281ed917c0"
+  },
+  "firstNative": {
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "dataMode": "customer",
+    "runId": "32499e37-fe48-449f-bf8d-23731e190c07",
+    "createdAt": "2026-10-08T22:29:27.302Z",
+    "fingerprint": "3b154e86ecd5473cc43c2b50cd1bd4f4e938e568302dcd565da67d7dc0a4ad20",
+    "schemaVersion": 3,
+    "projectionPolicyVersion": "enterprise-tca-1",
+    "access": "available",
+    "restrictionCodes": [],
+    "document": {
+      "format": "ai-cost-dashboard/result",
+      "version": 3,
+      "engineVersion": "tca-1.0.0",
+      "engineArtifactHash": "953320efdaa5d103627c2935ffcf7110e483638a797f27ee76b7cbb4bede1441",
+      "policyVersion": "tca-recognition/1",
+      "scenario": {
+        "schemaVersion": 7,
+        "releaseId": "45c175aadc42869854aafe8a4d37b5e1540f20514a19af25fa7e894d2a6f5662",
+        "pricingCondition": "on_demand",
+        "periods": [],
+        "selection": {},
+        "baselineSelection": {},
+        "workloadSetId": "material-914318ca-1253-4246-946f-f8905b6ab769",
+        "workloads": [],
+        "tca": {
+          "organizationId": "00000000-0000-4000-8000-000000000201",
+          "dataMode": "customer",
+          "boundaryRevisionId": "28dc0420-3616-491e-8c73-b12941082780",
+          "boundaryHash": "6acc952f7944cab2a14ec382c8e32eb420c444d30d915bb01ddbfc9507a9418e",
+          "ledgerRevisionId": "71a79e26-447b-4508-a26d-a1a7833c7045",
+          "ledgerHash": "1f536f12e7660bb65938af6c59632d509dd13cb755aa2e7ba6d1979cbd79a445",
+          "policyVersion": "tca-recognition/1",
+          "outcomeDefinitionRevisionId": null,
+          "outcome": {
+            "status": "unknown",
+            "reasonCode": "CUSTOMER_REVIEW_OUTCOME_UNCONFIRMED"
+          }
+        }
+      },
+      "inputManifest": {
+        "engineArtifactHash": "953320efdaa5d103627c2935ffcf7110e483638a797f27ee76b7cbb4bede1441",
+        "scenarioHash": "c4465e6b8b6c4bc8cfd1940b9feafc71d805954c9a6318c5830ebf079bd8cc13",
+        "boundaryRevisionId": "28dc0420-3616-491e-8c73-b12941082780",
+        "boundaryHash": "6acc952f7944cab2a14ec382c8e32eb420c444d30d915bb01ddbfc9507a9418e",
+        "ledgerRevisionId": "71a79e26-447b-4508-a26d-a1a7833c7045",
+        "ledgerHash": "1f536f12e7660bb65938af6c59632d509dd13cb755aa2e7ba6d1979cbd79a445",
+        "costLineRevisions": [
+          {
+            "id": "5cbfde66-a0c6-4db2-a4d1-6f884eb12389",
+            "hash": "08399f15f65a8d535d056f4ddae2ea437da150c539e5021575f7678d1c31c4a9"
+          }
+        ],
+        "evidenceBindings": [],
+        "outcomeDefinition": null,
+        "policyVersion": "tca-recognition/1"
+      },
+      "inputHash": "d8e6e0596c614dbee1f7b87d28698149a6a3d4421dd9a331418feeab25ffb98a",
+      "resultHash": "b8c674a7d61a63fa85ce8c2523d536e534ab1b4e6c729e47ab4638b7b0af8258",
+      "fingerprint": "3b154e86ecd5473cc43c2b50cd1bd4f4e938e568302dcd565da67d7dc0a4ad20",
+      "result": {
+        "total": {
+          "status": "unknown",
+          "reasonCode": "INCLUSION_UNCONFIRMED",
+          "missingFields": [
+            "customer-review-missing-cost"
+          ]
+        },
+        "recognitionBasis": "period_cost",
+        "rows": [
+          {
+            "lineRevisionId": "5cbfde66-a0c6-4db2-a4d1-6f884eb12389",
+            "sourceLineKey": "customer-review-missing-cost",
+            "economicEventId": "152335a7-3bf8-47a6-af1b-bc352c55b13a",
+            "cost": {
+              "status": "unknown",
+              "reasonCode": "INCLUSION_UNCONFIRMED",
+              "missingFields": [
+                "customer-review-missing-cost"
+              ]
+            },
+            "includedInTotal": true
+          }
+        ],
+        "completeness": {
+          "status": "partial",
+          "requiredCount": 1,
+          "resolvedCount": 0,
+          "missingFields": [
+            "category.ai_seats",
+            "category.compute",
+            "category.facility_energy",
+            "category.data_search",
+            "category.platform",
+            "category.personnel",
+            "category.security_controls",
+            "category.model_development",
+            "category.change_management",
+            "category.maintenance_support",
+            "customer-review-missing-cost"
+          ]
+        },
+        "syntheticDependency": true,
+        "evidenceLevels": [
+          "assumed"
+        ],
+        "excludedCategories": [],
+        "unallocated": {
+          "status": "unknown",
+          "reasonCode": "INCLUSION_UNCONFIRMED",
+          "missingFields": [
+            "customer-review-missing-cost"
+          ]
+        },
+        "claimEligibility": {
+          "boundaryTotal": false,
+          "realizedSavings": false
+        },
+        "unitCost": {
+          "status": "unknown",
+          "reasonCode": "OUTCOME_NOT_MEASURED",
+          "missingFields": [
+            "outcome"
+          ]
+        },
+        "outcome": {
+          "status": "unknown",
+          "reasonCode": "CUSTOMER_REVIEW_OUTCOME_UNCONFIRMED"
+        }
+      }
+    },
+    "sourceWarnings": []
+  },
+  "removed": {
+    "id": "b5e540be-d7b3-4cda-b6e5-113eb19accd9",
+    "format": "ai-cost-dashboard/customer-review-materials",
+    "period": {
+      "end": "2026-10-08T22:26:02.902Z",
+      "start": "2026-10-01T00:00:00.000Z",
+      "timeZone": "UTC"
+    },
+    "dataMode": "customer",
+    "reviewId": "6ac109fa-ee9f-49a6-9e22-c3330e2f8137",
+    "createdAt": "2026-10-08T22:29:30.905Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+    "generation": 2,
+    "derivedFrom": {
+      "relationship": "audit_only",
+      "fixtureRevisionId": "DEMO-OPS-MONTH-r1"
+    },
+    "payloadHash": "3538701e96b6f9d405d551e3ecab693c85b227df4cfaac8a09a58b862841f976",
+    "completeness": "unknown",
+    "requirements": [
+      {
+        "key": "quality",
+        "status": "missing",
+        "materials": [],
+        "disposition": "required",
+        "missingFields": [
+          "qualityPopulation",
+          "acceptedOutcomes",
+          "reviewMinutes"
+        ],
+        "providedFields": [],
+        "requiredFields": [
+          "qualityPopulation",
+          "acceptedOutcomes",
+          "reviewMinutes"
+        ]
+      }
+    ],
+    "approvalState": "not_approved",
+    "missingFields": [
+      "quality.qualityPopulation",
+      "quality.acceptedOutcomes",
+      "quality.reviewMinutes"
+    ],
+    "schemaVersion": 1,
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "parentRevisionId": "914318ca-1253-4246-946f-f8905b6ab769",
+    "publicReferences": [],
+    "reviewRevisionId": "db9d66a2-46a6-428c-82c1-a1816829529e",
+    "customerConnection": "CUSTOMER-01~05",
+    "syntheticDependency": true,
+    "submittedRequirementKeys": [],
+    "unsubmittedRequirementKeys": [
+      "quality"
+    ],
+    "remainingSyntheticDependencies": [
+      "quality.qualityPopulation",
+      "quality.acceptedOutcomes",
+      "quality.reviewMinutes"
+    ]
+  },
+  "secondEval": {
+    "id": "e3426662-32c8-4ccc-866e-c64d312328fc",
+    "run": {
+      "runId": "f18724eb-f1d1-4dfa-9965-24b167087bf8",
+      "format": "ai-cost-dashboard/result",
+      "period": {
+        "end": "2026-10-08T22:26:02.902Z",
+        "start": "2026-10-01T00:00:00.000Z",
+        "timeZone": "UTC"
+      },
+      "version": 3,
+      "dataMode": "customer",
+      "inputHash": "055344e7e43c3f80e50ff3cc8ba8e3c8052b22f6aca3a26a40e571a8565e5acc",
+      "nextInput": [
+        "quality.qualityPopulation",
+        "quality.acceptedOutcomes",
+        "quality.reviewMinutes"
+      ],
+      "serviceId": "6eaa4982-400c-4aa3-ab1e-abacbf988cc6",
+      "resultHash": "1ca613030c0e26add17789d54860d1f30f067364138167048ef820e047465b6c",
+      "resultState": "unknown",
+      "engineVersion": "tca-1.0.0",
+      "missingFields": [
+        "quality.qualityPopulation",
+        "quality.acceptedOutcomes",
+        "quality.reviewMinutes"
+      ],
+      "evaluationKind": "tca",
+      "organizationId": "00000000-0000-4000-8000-000000000201",
+      "materialRevisionId": "b5e540be-d7b3-4cda-b6e5-113eb19accd9",
+      "syntheticDependency": true,
+      "materialManifestHash": "3538701e96b6f9d405d551e3ecab693c85b227df4cfaac8a09a58b862841f976",
+      "remainingSyntheticDependencies": [
+        "quality.qualityPopulation",
+        "quality.acceptedOutcomes",
+        "quality.reviewMinutes"
+      ]
+    },
+    "format": "ai-cost-dashboard/customer-review-evaluation-link",
+    "dataMode": "customer",
+    "reviewId": "6ac109fa-ee9f-49a6-9e22-c3330e2f8137",
+    "createdAt": "2026-10-08T22:29:31.882Z",
+    "createdBy": "00000000-0000-4000-8000-000000000101",
+    "payloadHash": "c7bb8fd138ba57c005ddc9ee2f39259b70bb1a4497fba08b07efbeb668db7688",
+    "resultLabel": "synthetic_dependent",
+    "approvalState": "not_approved",
+    "schemaVersion": 1,
+    "organizationId": "00000000-0000-4000-8000-000000000201",
+    "reviewRevisionId": "db9d66a2-46a6-428c-82c1-a1816829529e",
+    "customerConnection": "CUSTOMER-01~05",
+    "materialRevisionId": "b5e540be-d7b3-4cda-b6e5-113eb19accd9",
+    "materialManifestHash": "3538701e96b6f9d405d551e3ecab693c85b227df4cfaac8a09a58b862841f976"
+  },
+  "checks": {
+    "partialAcceptedOutcomesOnlyQualityPopulationReviewMinutesMissing": true,
+    "syntheticDependencyTrue": true,
+    "explicitEmptyRemoval": true,
+    "unsubmittedMissingMaintained": true,
+    "newRun": true,
+    "oldNativeRunUnchanged": true,
+    "approvalNotApproved": true
+  },
+  "scope": "synthetic customer-mode typed native sources; no live customer"
+}

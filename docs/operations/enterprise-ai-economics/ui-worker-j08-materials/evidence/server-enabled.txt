@@ -1,0 +1,35 @@
+UI_NEXT_CONFIG_INJECTED
+??Running next.config took 21ms
+UI_NEXT_WEBPACK true nodejs
+UI_NEXT_WEBPACK true edge
+UI_NEXT_WEBPACK false undefined
+UI_NEXT_CONFIG_INJECTED
+UI V6/V7 synthetic HTTP/DB server http://127.0.0.1:3192
+??Compiling /enterprise/synthetic-server/prepare-customer-review ...
+ GET /enterprise/synthetic-server/prepare-customer-review 200 in 7.1s (next.js: 6.5s, application-code: 596ms)
+ GET /enterprise/synthetic-server/prepare-customer-review 200 in 92ms (next.js: 10ms, application-code: 83ms)
+ GET /enterprise/synthetic-server/prepare-customer-review 200 in 450ms (next.js: 146ms, application-code: 304ms)
+UI_NEXT_REPLACE server-container
+UI_NEXT_REPLACE client
+??Compiling /api/organizations/[organizationId]/enterprise/customer-reviews ...
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews 201 in 5.9s (next.js: 5.2s, proxy.ts: 249ms, application-code: 423ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/28ca6f60-42fe-4444-8f89-c93918d7847f?dataMode=customer 200 in 2.8s (next.js: 2.4s, proxy.ts: 8ms, application-code: 402ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/28ca6f60-42fe-4444-8f89-c93918d7847f?dataMode=customer"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/28ca6f60-42fe-4444-8f89-c93918d7847f?dataMode=customer 200 in 41ms (next.js: 19ms, proxy.ts: 7ms, application-code: 14ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/28ca6f60-42fe-4444-8f89-c93918d7847f?dataMode=customer"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/28ca6f60-42fe-4444-8f89-c93918d7847f/material-revisions 403 in 3.1s (next.js: 2.5s, proxy.ts: 8ms, application-code: 557ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/28ca6f60-42fe-4444-8f89-c93918d7847f/material-revisions"}
+ GET /enterprise/synthetic-server/prepare-customer-review 200 in 457ms (next.js: 124ms, application-code: 334ms)
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews 201 in 127ms (next.js: 89ms, proxy.ts: 12ms, application-code: 25ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/9f01d08b-59db-4292-a191-e7f4e64361ef?dataMode=customer 200 in 109ms (next.js: 87ms, proxy.ts: 6ms, application-code: 16ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/9f01d08b-59db-4292-a191-e7f4e64361ef?dataMode=customer"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/9f01d08b-59db-4292-a191-e7f4e64361ef?dataMode=customer 200 in 27ms (next.js: 7ms, proxy.ts: 7ms, application-code: 14ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/9f01d08b-59db-4292-a191-e7f4e64361ef?dataMode=customer"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/9f01d08b-59db-4292-a191-e7f4e64361ef/material-revisions 403 in 209ms (next.js: 19ms, proxy.ts: 8ms, application-code: 182ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/9f01d08b-59db-4292-a191-e7f4e64361ef/material-revisions"}
+ POST /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/28ca6f60-42fe-4444-8f89-c93918d7847f/material-revisions 403 in 202ms (next.js: 15ms, proxy.ts: 9ms, application-code: 178ms)
+{"uiNextOrigin":"http://localhost:3192","nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/customer-reviews/28ca6f60-42fe-4444-8f89-c93918d7847f/material-revisions"}
+ GET /api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledger-revisions/67b48974-4f96-4130-bdfb-5974c3d7307f?dataMode=customer 400 in 4.2s (next.js: 3.8s, proxy.ts: 9ms, application-code: 348ms)
+{"nextInitUrl":"http://127.0.0.1:3192/api/organizations/00000000-0000-4000-8000-000000000201/enterprise/tca-ledger-revisions/67b48974-4f96-4130-bdfb-5974c3d7307f?dataMode=customer"}

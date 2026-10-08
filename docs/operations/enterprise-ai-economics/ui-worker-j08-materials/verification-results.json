@@ -1,0 +1,286 @@
+{
+  "owningTests": {
+    "status": "PASS",
+    "files": 31,
+    "passed": 127,
+    "failed": 0,
+    "pending": 0,
+    "command": "pnpm exec vitest run <31 exact files in evidence/owning-files.json> --reporter=json --outputFile=<dedicated output>",
+    "evidence": "evidence/owning-regression.json"
+  },
+  "newClientContractTests": {
+    "status": "PASS",
+    "passed": 2,
+    "initialRed": "Missing module before test execution; not counted as executed failing tests",
+    "evidence": "evidence/api-client-green.json"
+  },
+  "browserFinal": {
+    "status": "PASS",
+    "uniqueCases": 6,
+    "enabled": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "evidence/browser-final-enabled-r2/browser-results.json"
+    },
+    "disabled": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "evidence": "evidence/browser-disabled/browser-results.json"
+    },
+    "notInflated": "Earlier main/quality successes retained but not added to final six. Existing initial and browser preparation flows included in the six.",
+    "checks": {
+      "cancelNoWrite": true,
+      "lostMaterialAckSameKeyBodyAfterReload": true,
+      "lostEvaluationAckSameKeyBodyAfterReload": true,
+      "repeatedClickOneCommand": true,
+      "cas409DraftPreserved": true,
+      "newNativeResult3": true,
+      "oldMaterialLinkRunUnchanged": true,
+      "sameKeyReplay": true,
+      "otherBody409": true,
+      "missingEconomic422NoWrite": true,
+      "currentMember404": true,
+      "currentSourceProcess422Read200": true,
+      "currentSourceRead403Recovery": true,
+      "revisit": true,
+      "back": true,
+      "mobile390": true
+    },
+    "qualityChecks": {
+      "partialAcceptedOutcomesOnlyQualityPopulationReviewMinutesMissing": true,
+      "syntheticDependencyTrue": true,
+      "explicitEmptyRemoval": true,
+      "unsubmittedMissingMaintained": true,
+      "newRun": true,
+      "oldNativeRunUnchanged": true,
+      "approvalNotApproved": true
+    },
+    "transport": "Actual Chromium, webpack-compiled Next router/proxy/API wrappers, production factories/native dispatcher/UoW and formal0046 migrated isolated PGlite.",
+    "data": "Synthetic organization/actor/auth/current-rights controls and native customer-mode fixed inputs. No live customer, real approval or payment."
+  },
+  "typecheck": {
+    "status": "PASS",
+    "command": "pnpm typecheck",
+    "evidence": "evidence/typecheck-r3.txt",
+    "scope": "After source key guard and closed-period fixture fixes. Later label/test/screenshot refinements passed scoped lint/format."
+  },
+  "lint": {
+    "status": "PASS",
+    "files": 10,
+    "command": "pnpm exec eslint <10 exact owning files>",
+    "evidence": "evidence/lint-own-final-r2.txt"
+  },
+  "format": {
+    "status": "PASS",
+    "files": 10,
+    "command": "pnpm exec prettier --check <10 exact owning files>",
+    "evidence": "evidence/format-own-final-r2.txt"
+  },
+  "architecture": {
+    "status": "PASS",
+    "command": "pnpm lint:arch",
+    "modules": 1701,
+    "dependencies": 8866,
+    "evidence": "evidence/lint-arch.txt"
+  },
+  "productionBuild": {
+    "status": "UNRUN",
+    "command": "pnpm build",
+    "reason": "Parent requested pause of additional large build/coverage/DB copies while investigating disk headroom loss. No new build started after pause. J07 earlier build PASS is historical, not J08 build validation."
+  },
+  "afterBuildTypecheck": {
+    "status": "UNRUN",
+    "reason": "J08 production build paused; ordinary owning typecheck above PASS."
+  },
+  "historicalBrowserRuns": [
+    {
+      "run": "browser-disabled",
+      "status": "PASS",
+      "stats": {
+        "startTime": "2026-10-08T22:36:36.992Z",
+        "duration": 28224.473,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "command": [
+        "test",
+        "--config=test/support/enterprise-ui-j08-material-playwright.config.ts",
+        "--grep=writer 비활성"
+      ],
+      "evidence": "evidence/browser-disabled/browser-results.json"
+    },
+    {
+      "run": "browser-enabled",
+      "status": "FAIL",
+      "stats": {
+        "startTime": "2026-10-08T22:00:11.635Z",
+        "duration": 73204.461,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "command": [
+        "test",
+        "--config=test/support/enterprise-ui-j08-material-playwright.config.ts",
+        "--grep=부분 원장|품질 일부"
+      ],
+      "evidence": "evidence/browser-enabled/browser-results.json"
+    },
+    {
+      "run": "browser-enabled-r2",
+      "status": "FAIL",
+      "stats": {
+        "startTime": "2026-10-08T22:02:01.896Z",
+        "duration": 50402.876000000004,
+        "expected": 0,
+        "skipped": 0,
+        "unexpected": 2,
+        "flaky": 0
+      },
+      "command": [
+        "test",
+        "--config=test/support/enterprise-ui-j08-material-playwright.config.ts",
+        "--grep=부분 원장|품질 일부"
+      ],
+      "evidence": "evidence/browser-enabled-r2/browser-results.json"
+    },
+    {
+      "run": "browser-enabled-r3",
+      "status": "FAIL",
+      "stats": {
+        "startTime": "2026-10-08T22:13:37.702Z",
+        "duration": 81223.683,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "command": [
+        "test",
+        "--config=test/support/enterprise-ui-j08-material-playwright.config.ts",
+        "--grep=부분 원장|품질 일부"
+      ],
+      "evidence": "evidence/browser-enabled-r3/browser-results.json"
+    },
+    {
+      "run": "browser-final-enabled",
+      "status": "FAIL",
+      "stats": {
+        "startTime": "2026-10-08T22:17:39.293Z",
+        "duration": 107622.336,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 3,
+        "flaky": 0
+      },
+      "command": [
+        "test",
+        "--config=test/support/enterprise-ui-j08-material-playwright.config.ts",
+        "--grep-invert=writer 비활성"
+      ],
+      "evidence": "evidence/browser-final-enabled/browser-results.json"
+    },
+    {
+      "run": "browser-final-enabled-r2",
+      "status": "PASS",
+      "stats": {
+        "startTime": "2026-10-08T22:27:45.975Z",
+        "duration": 120548.167,
+        "expected": 4,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "command": [
+        "test",
+        "--config=test/support/enterprise-ui-j08-material-playwright.config.ts",
+        "--grep-invert=writer 비활성"
+      ],
+      "evidence": "evidence/browser-final-enabled-r2/browser-results.json"
+    },
+    {
+      "run": "browser-quality-r4",
+      "status": "PASS",
+      "stats": {
+        "startTime": "2026-10-08T22:16:32.121Z",
+        "duration": 25248.093,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "command": [
+        "test",
+        "--config=test/support/enterprise-ui-j08-material-playwright.config.ts",
+        "--grep=품질 일부"
+      ],
+      "evidence": "evidence/browser-quality-r4/browser-results.json"
+    }
+  ],
+  "retainedFailures": [
+    {
+      "run": "browser-enabled",
+      "status": "FAIL",
+      "reason": "Exact select label locator failed; explicit aria-label fixed."
+    },
+    {
+      "run": "browser-enabled-r2",
+      "status": "FAIL",
+      "reason": "Fixture future checkedAt vs current clock caused real EVIDENCE_ACCESS_REVOKED403. Fix fixture clock; no source guard weakened.",
+      "evidence": "evidence/material-403-body.json"
+    },
+    {
+      "run": "server-enabled-r2",
+      "status": "FAIL",
+      "reason": "Zod rework deadline before updated period end; no browser tests executed on this startup. Fix own closed period and row occurrence.",
+      "evidence": "evidence/server-enabled-r2.txt"
+    },
+    {
+      "run": "browser-enabled-r3",
+      "status": "FAIL",
+      "reason": "Main passed; quality oracle incorrectly assumed qualityPopulation. Correct oracle to acceptedOutcomes only; server semantics unchanged."
+    },
+    {
+      "run": "browser-final-enabled",
+      "status": "FAIL",
+      "passed": 1,
+      "failed": 3,
+      "reason": "Playwright/webpack/compiler ENOSPC and corrupted/truncated trace output; missing TC20 element and initial panel kept as UI observations. Native evaluation POST503 logged; no intact response/request trace proving its exact error code or single cause. Same final source fresh isolated DB later full4PASS.",
+      "evidence": "evidence/enospc-failure-classification.json"
+    }
+  ],
+  "bounds": {
+    "representativeJ08": "PASS partial replacement/removal with synthetic-dependent native TC, current rights, CAS, old fixed values and mobile",
+    "wholeJ08": "UNRUN original compound journey; positive public pointer, commercial/revenue materials and successful Economic/full combined path not verified",
+    "wholeJ07": "FAIL retained same billing-service outcome/value joining and original combined new TC/Economic/report manifest not proved",
+    "wholeC10": "UNRUN retained original compound acceptance",
+    "liveCustomer": "UNRUN deferred",
+    "pgTwoSession": "UNRUN not claimed",
+    "backupRestore": "UNRUN adapter not received",
+    "full180": "Parent owns; not adjudicated here"
+  },
+  "serverShutdown": {
+    "normalExit": true,
+    "port": 3192,
+    "currentListeners": 0,
+    "startupFailureExit": 1,
+    "dbCacheEvidence": "All preserved; no delete, move, force-stop or DB copy during pause",
+    "evidence": [
+      "evidence/final-enabled-shutdown.json",
+      "evidence/disabled-shutdown.json",
+      "evidence/server-final/server-journal.json",
+      "evidence/server-disabled/server-journal.json"
+    ]
+  },
+  "reportMetadataFormat": {
+    "status": "PASS",
+    "initialAttempt": "PowerShell pnpm shim collapsed the file array into one path: exit2/no files matched; no native artifacts changed. Kept report-format-write.txt.",
+    "correctedCommand": "pnpm exec prettier --write docs/operations/enterprise-ai-economics/ui-worker-j08-materials/*.json docs/operations/enterprise-ai-economics/ui-worker-j08-materials/*.md",
+    "evidence": "report-format-write-r2.txt"
+  }
+}

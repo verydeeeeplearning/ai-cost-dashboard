@@ -1,0 +1,147 @@
+{
+  "scope": "actual browser + application prepare + browser-only immutable mock drafts; no server clone, customer data, observations, approval or payment",
+  "originalOracle": "J08 server clone remains UNRUN/blocked",
+  "before": {
+    "billing_heads": 0,
+    "billing_imports": 0,
+    "billing_admissions": 0,
+    "billing_mapping_revisions": 0,
+    "review_signals": 0,
+    "customer_materials": 5,
+    "customer_evaluations": 4,
+    "customer_material_commands": 9,
+    "customer_reviews": 2,
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 5,
+    "imports": 2,
+    "datasets": 2,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 55,
+    "completed_keys": 2
+  },
+  "after": {
+    "billing_heads": 0,
+    "billing_imports": 0,
+    "billing_admissions": 0,
+    "billing_mapping_revisions": 0,
+    "review_signals": 0,
+    "customer_materials": 5,
+    "customer_evaluations": 4,
+    "customer_material_commands": 9,
+    "customer_reviews": 2,
+    "receipts": 0,
+    "artifacts": 0,
+    "shares": 0,
+    "share_events": 0,
+    "tca": 5,
+    "imports": 2,
+    "datasets": 2,
+    "economic": 0,
+    "revenue_imports": 0,
+    "revenue_datasets": 0,
+    "baselines": 0,
+    "audit": 55,
+    "completed_keys": 2
+  },
+  "saved": {
+    "format": "browser-customer-review-preparation",
+    "generation": 2,
+    "records": [
+      {
+        "id": "0d37462e-1617-496f-b966-027b648d449f",
+        "preparation": {
+          "id": "6d8a9bf1-ef18-441e-bfdc-3836f617fe9b",
+          "revisionId": "9d1c1a82-bee1-4f5a-b21d-6118682f1a66",
+          "dataMode": "customer",
+          "status": "connection_deferred",
+          "customerConnection": "CUSTOMER-01~03",
+          "derivedFrom": {
+            "fixtureRevisionId": "DEMO-OPS-MONTH-r1",
+            "relationship": "audit_only"
+          },
+          "internalValues": {},
+          "observations": [],
+          "publicReferences": [],
+          "requirements": [
+            {
+              "key": "quality",
+              "question": "같은 모집단에서 품질과 사람 공수를 확인했나요?",
+              "ownerRole": "업무 책임자",
+              "requiredFields": [
+                "qualityPopulation",
+                "acceptedOutcomes",
+                "reviewMinutes"
+              ],
+              "disposition": "required",
+              "missingReason": "고객 자료는 미입수이며 실제 연결은 보류 중입니다.",
+              "fixed": null,
+              "status": "missing"
+            }
+          ],
+          "syntheticDependency": false
+        },
+        "mockInputs": [],
+        "syntheticDependency": false,
+        "execution": "browser_preparation_only",
+        "commandKey": "0594cc45-ca5d-4163-a737-999e40f7fa84"
+      },
+      {
+        "id": "566fb9e5-a656-40da-a2f2-931855227526",
+        "preparation": {
+          "id": "6d8a9bf1-ef18-441e-bfdc-3836f617fe9b",
+          "revisionId": "9d1c1a82-bee1-4f5a-b21d-6118682f1a66",
+          "dataMode": "customer",
+          "status": "connection_deferred",
+          "customerConnection": "CUSTOMER-01~03",
+          "derivedFrom": {
+            "fixtureRevisionId": "DEMO-OPS-MONTH-r1",
+            "relationship": "audit_only"
+          },
+          "internalValues": {},
+          "observations": [],
+          "publicReferences": [],
+          "requirements": [
+            {
+              "key": "quality",
+              "question": "같은 모집단에서 품질과 사람 공수를 확인했나요?",
+              "ownerRole": "업무 책임자",
+              "requiredFields": [
+                "qualityPopulation",
+                "acceptedOutcomes",
+                "reviewMinutes"
+              ],
+              "disposition": "required",
+              "missingReason": "고객 자료는 미입수이며 실제 연결은 보류 중입니다.",
+              "fixed": null,
+              "status": "missing"
+            }
+          ],
+          "syntheticDependency": false
+        },
+        "mockInputs": [
+          {
+            "field": "acceptedOutcomes",
+            "value": "12000",
+            "sourceKind": "synthetic_fixture",
+            "status": "mock_draft"
+          }
+        ],
+        "syntheticDependency": true,
+        "execution": "browser_preparation_only",
+        "commandKey": "af7e0e15-3154-4f39-bfe2-329a401f9d75"
+      }
+    ]
+  },
+  "apiWrites": [],
+  "cancelNoWrite": true,
+  "repeatedClickSingleRecord": true,
+  "mobileReloadBackRestored": true,
+  "serverClone": "UNRUN: no persisted clone API at received common checkpoint",
+  "customer": "connection_deferred"
+}
