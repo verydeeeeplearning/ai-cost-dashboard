@@ -451,3 +451,7 @@ J08 e2b0bbe7 native61/source24 committed bytes 검증은 불일치0이다. 전�
 ### 2026-10-08 production 의존성 audit 패치
 
 Next/eslint16.3.8·source-map-js1.2.2·sharp0.35.5 고정으로 audit8(high3/moderate4/low1)→0이다. webpack+생성validator+TypeScript build/type/lint/format/arch/static 및 실제 route·DB3파일15시험PASS, 원본tsconfig bytes 복원, 과거TC/billing parser artifact 보존을 확인했다. full-regression/security-patch-1638/README.md 참조. 앞선 collection정체의 원인은 확정하지 않았고 최신 whole는 worker2로 재실행한다. 원래180은96/0/84이고 UI 후속/실고객/nativePG/billing facade 등은 계속 별도 판정한다.
+
+### 2026-10-08 전체 gate ENOSPC와 공간 조율 중단
+
+cf94f203 workers2 전체 실행은 C:0GiB로 로그 기록이 실패해 exit1이며 최종 JSON/coverage는 생성되지 않았다. 제품 FAIL이나 coverage 미달로 판정하지 않는다. 소스2891 및 기존 보고서3개의 원본 해시는 유지됐다. 소유 종료 Next 출력4곳과 문서 미참조 반복 coverage DB417곳을 정리한 뒤 부모의 후보 보존/UI 조율 지시에 즉시 소유 정리 PID42624만 중단했다. 남은264후보와 종류별 최신40DB·원본 증거·재개방 DB·사용자 output은 보존하고 C:약29.875GiB를 확인했다. 전체 재실행은 준비만 했으며 시작하지 않았다. 상세 native 원본/경로/해시는 full-regression/disk-space-recovery/README.md에 연결한다. 공간 회복 뒤 Docker도 시작 불가로 J08 nativePG는 UNRUN이다. UI 후속 반영과 최종HEAD gate, 원래180 판정은 부모의 순서 조율 후 이어가며 현재96/0/84는 자동 승격하지 않는다.

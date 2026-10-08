@@ -1,6 +1,6 @@
 {
-  "updatedUtc": "2026-10-08T22:14:57.645Z",
-  "head": "e2b0bbe76b0c42b283ffd7c682f5fb2514f8a9a7",
+  "updatedUtc": "2026-10-08T22:17:27.036Z",
+  "head": "cf94f203436df1cde1e196ef569988a5db135d8e",
   "lastCompletedCommand": {
     "command": "pnpm lint:arch",
     "state": "completed",
@@ -21,7 +21,7 @@
     "domainPass": true,
     "sourceHead": "999283eca01c348a1128c31aa399008a3f7a1b0b"
   },
-  "activeWork": "Next16.3.8 security patch verified (production audit0/build/routes15); prepare exact freeze and latest whole maxWorkers2. Parent UI continues J08.",
+  "activeWork": "Frozen cf94f203 full coverage maxWorkers2 running; dependency audit0/build/routes15/gates verified. Parent UI J08 integration continues; defer new source receipt until candidate finishes.",
   "sourceThreadSendingToolExposed": false,
   "customerIntegration": "deferred",
   "coverageRepeated": true,
@@ -741,21 +741,38 @@
     },
     "nativePg": {
       "state": "UNRUN_ENVIRONMENT_BLOCKER",
-      "reason": "Docker engine API/_ping HTTP500; no own container ID; no other service restart"
+      "reason": "Docker Desktop engine API/_ping HTTP500; after space recovery docker version still says unable to start; no own container ID; no other service restart"
     }
   },
   "wholeLatestCandidate": {
-    "head": "e2b0bbe76b0c42b283ffd7c682f5fb2514f8a9a7",
-    "state": "ABORTED_NO_PROGRESS",
-    "runnerPid": 76816,
+    "head": "cf94f203436df1cde1e196ef569988a5db135d8e",
+    "state": "COMPLETED_ENVIRONMENT_FAILURE",
+    "runnerPid": 5636,
     "sourceFiles": 2891,
-    "maxWorkers": 1,
-    "commandFile": ".data/integration-full-e2b0bbe-20261008/command.json",
+    "maxWorkers": 2,
+    "commandFile": ".data/integration-full-cf94f20-workers2-20261008/command.json",
     "priorEvidencePreserved": 3,
     "thresholdsChanged": false,
     "testExclusionsChanged": false,
-    "proof": "full-regression/preserved-artifact-gates/README.md",
-    "runtimeSourceChanged": 0
+    "previousInterrupted": "full-regression/preserved-artifact-gates/README.md",
+    "exit": 1,
+    "reason": "ENOSPC: C: free0GiB; native wrapper could not append run.log; no final whole test or coverage verdict",
+    "sourceUnchanged": true,
+    "sourceVerificationExit": 0,
+    "endUtc": "2026-10-08T22:18:10.7715794Z",
+    "diskRecovery": {
+      "state": "PAUSED_FOR_PARENT_UI_COORDINATION",
+      "freeGiBAtStop": 29.875,
+      "removedOwnCompletedBuildOutputs": 4,
+      "completedClosedCoverageDeletesRecorded": 417,
+      "remainingCandidatesRetained": 264,
+      "retainedNewestCoverageDatabases": 40,
+      "proof": "full-regression/disk-space-recovery/README.md",
+      "fullRetryStarted": false,
+      "sourceUnchanged": true,
+      "nativeAndDurableEvidencePreserved": true
+    },
+    "next": "Parent coordinates UI build/browser and final-HEAD whole run; fresh cf94 retry prepared only, not launched"
   },
   "latestDiagnostic": {
     "lint": {
@@ -803,8 +820,9 @@
     "arch": 0,
     "static": 0,
     "tsconfigOriginalBytesRestored": true,
-    "wholeLatest": "PENDING frozen next checkpoint/maxWorkers2",
+    "wholeLatest": "UNRUN_COMPLETED_GATE: whole attempt failed ENOSPC; local15/build/gates remain verified",
     "customer": "deferred",
-    "proof": "full-regression/security-patch-1638/README.md"
+    "proof": "full-regression/security-patch-1638/README.md",
+    "commit": "cf94f203436df1cde1e196ef569988a5db135d8e"
   }
 }
